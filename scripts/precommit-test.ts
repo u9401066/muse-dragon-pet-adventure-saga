@@ -21,6 +21,7 @@ interface Rule {
 }
 
 const RULES: Rule[] = [
+  { pattern: /^(assets\/(battle\/worn|map\/party|ref\/atelier)\/|src\/(ui\/(battle-art|world\/BattleScene)|content\/(gear|goods\/))|tests\/headwear)/, label: '頭盔穿戴', tests: ['./tests/headwear.smoke.ts'] },
   { pattern: /^(src\/(engine\/streets|content\/(maps|quests|traces)|ui\/world\/(board|backdrop|passers|ZoneScene))|assets\/map\/(streets|horizon)\/|scripts\/streets|tests\/streets)/, label: '街景的房屋與路人', tests: ['./tests/streets.smoke.ts'] },
   { pattern: /^(assets\/map\/aisles\/|scripts\/check-quests|src\/ui\/world\/ZoneScene|src\/engine\/map\.ts)/, label: '互動通道', tests: ['./assets/map/aisles/aisles.smoke.ts'] },
   { pattern: /^(src\/ui\/[Oo]pening|assets\/opening\/|tests\/opening)/, label: '開場動畫', tests: ['./tests/opening.smoke.ts'] },
@@ -132,7 +133,8 @@ if (contentJson.size > 0) {
 
 // 3) 增量 smoke + edge test
 if (tests.size > 0) {
-  execSync(`bun test ${[...tests].join(' ')}`, { stdio: 'inherit' });
+  // 好幾個人同時用一臺電腦時，走遍全書的檢查會超過預設的 5 秒；放寬等候，檢查的內容不變
+  execSync(`bun test --timeout 120000 ${[...tests].join(' ')}`, { stdio: 'inherit' });
 }
 
 // 4) 只重跑這次有改地圖、任務或痕跡的地區，不寫回資料。

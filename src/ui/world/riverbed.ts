@@ -75,17 +75,20 @@ export function mouth(g:CanvasRenderingContext2D, path:readonly (readonly [numbe
   g.translate(x*S,y*S);
   g.rotate(Math.atan2(y-b,x-a));
   const h=half*S;
-  const blend=g.createLinearGradient(-2*h,0,2.7*h,0);
-  blend.addColorStop(0,'#417e8000');
-  blend.addColorStop(.39,'#427e80');
-  blend.addColorStop(.64,'#438888');
-  blend.addColorStop(1,'#499d9900');
-  g.beginPath();
-  g.moveTo(-2*h,-.83*h);
-  g.quadraticCurveTo(.88*h,-.83*h,2.7*h,-1.68*h);
-  g.lineTo(2.7*h,1.68*h);
-  g.quadraticCurveTo(.88*h,.83*h,-2*h,.83*h);
-  g.fillStyle=blend; g.fill(); g.lineWidth=1;
+  // 重疊的橢圓逐漸沒入湖海，邊緣不可留下筆直的色塊。
+  for(const offset of [0,.63,1.22]) {
+    g.save();
+    g.translate(offset*h,0);
+    g.scale(h*(sea?1.86:1.52),h*(.99+offset*.2));
+    const blend=g.createRadialGradient(0,0,0,0,0,1);
+    blend.addColorStop(0,'#417f81');
+    blend.addColorStop(.57,'#428285');
+    blend.addColorStop(.8,'#4c9598bd');
+    blend.addColorStop(1,'#66a3a400');
+    g.fillStyle=blend;g.globalAlpha=offset>1 ? .64 : 1;
+    g.fillRect(-1,-1,2,2);g.restore();
+  }
+  g.lineWidth=1;
   for(let n=0;n<34;n++) {
     const u=(sample(n,1,23)-.45)*4*h,v=(sample(n,4,17)-.5)*h*1.6;
     g.strokeStyle=n%3?'#b1d9c553':'#16454e52';

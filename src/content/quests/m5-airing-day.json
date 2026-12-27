@@ -464,7 +464,7 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "determined",
-      "text": "退到樹這邊來！大門鎖了十六年，牠已經忘了門是什麼樣子，把大家當成小偷了。你念牠的真名，我守著。",
+      "text": "退到樹這邊來！大門一到晚上就鎖，牠推了十六年都推不開，已經忘了門是什麼樣子，把大家當成小偷了。你念牠的真名，我守著。",
       "en": "Come back to the trees. It forgot what a door looks like. You read, and I will guard you.",
       "listen": "forgot",
       "next": "c08"
@@ -612,8 +612,8 @@
     },
     "d06": {
       "type": "narration",
-      "text": "下午，紙快要乾了。大家都在問同一件事：等紙收回去，書庫的大門要不要再鎖上？有人贊成，有人反對，還各寫了一張紙，貼在老樹的樹幹上。",
-      "en": "Should they lock the library again? There are two papers on the big tree.",
+      "text": "下午，紙快要乾了。大家都在問同一件事：等紙收回去，書庫的大門要像這陣子一樣開著，還是跟從前一樣鎖起來？有人贊成開，有人贊成鎖，還各寫了一張紙，貼在老樹的樹幹上。",
+      "en": "Should the library stay open, or should they lock it again? There are two papers on the big tree.",
       "next": "p02"
     },
     "p02": {
@@ -790,16 +790,16 @@
     "f02": {
       "type": "line",
       "speaker": "cyrus",
-      "text": "看門的事，也排我一天吧。……下雨天就好，下雨天沒有人想來。",
-      "en": "Give me one day, too. A rainy day will be fine, because nobody wants to come then.",
-      "listen": "rainy",
+      "text": "看見漏水就喊。……這一條，請寫大一點。",
+      "en": "Call out when you see water. Please write that line bigger.",
+      "listen": "water",
       "next": "f03"
     },
     "f03": {
       "type": "narration",
-      "text": "諾拉有點驚訝。她在表的最後面加了一格，寫上「下雨天」，再寫上老師的名字。那支大鑰匙用不到了，貝絲把它拿去壓酸菜。",
-      "en": "Nora writes \"rainy days\" and her teacher's name. The big key goes to the kitchen.",
-      "listen": "rainy",
+      "text": "諾拉有點驚訝。她把那一條重新描粗，又在旁邊畫了一滴水。那支大鑰匙用不到了，貝絲把它拿去壓酸菜。",
+      "en": "Nora makes that line darker and draws a drop of water. The big key goes to the kitchen.",
+      "listen": "water",
       "next": "e00"
     },
     "g01": {
@@ -1012,7 +1012,7 @@
       "type": "ending",
       "endingId": "two-doors-open",
       "title": "書庫大門從此不上鎖了",
-      "entry": "水從三樓流了好幾天，一直沒有人發現，因為書庫的門鎖著。漢娜和十四個村民都來幫忙，有人頂著烤盤，有人抬著澡盆，一疊一疊把書傳出去。紙晾在林子裡，有人把羊念成十二「顆」，旁邊的老阿嬤馬上教他念對。大門後來不鎖了，賽勒斯說，下雨天排他看門。",
+      "entry": "水從三樓流了好幾天，一直沒有人發現，因為書庫的門鎖著。漢娜和十四個村民都來幫忙，有人頂著烤盤，有人抬著澡盆，一疊一疊把書傳出去。紙晾在林子裡，有人把羊念成十二「顆」，旁邊的老阿嬤馬上教他念對。大門後來不鎖了，那支大鑰匙被貝絲拿去壓酸菜。",
       "rewards": [
         {
           "kind": "coins",

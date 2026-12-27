@@ -143,6 +143,7 @@
 |---|---|
 | [world-map.md](world-map.md) | 大地圖設計 |
 | [鏡湖與湖心島](../assets/map/height074/island.md) 🔒 | 高度、面積與水下遺跡預留位置 |
+| [全境水系](../assets/map/height074/README.md) | [候選支流](../assets/map/height074/tributaries.md)、[道路與溪流交點](../assets/map/height074/crossing-plan.md) |
 | [world-scale.md](world-scale.md) | 世界多大、各地多少人、城鎮地圖要多大、街景怎麼擺才夠密 |
 | [town-renewal.md](town-renewal.md) | 全部城鎮翻新表：27 張地圖與 30 個小站各該多大，長明城與三燈港怎麼加城區 |
 | [street-art-list.md](street-art-list.md) | 給 Codex 的街景素材單：154 張不能進去的房子、圍牆、田地與人群 |
@@ -157,6 +158,8 @@
 | [ui-kit.md](ui-kit.md) | 介面元件清單 |
 | [audio.md](audio.md) | 音效與音樂 |
 | [`audio-bible.md`](audio-bible.md) | 音訊總設定：配樂、配音、特效、環境音的規劃與審查關卡（Muse） |
+| [`music-selection-contract.md`](music-selection-contract.md) | 選曲與新增音樂的標準：主曲〈王國大道〉為主軸、授權、情緒分級、審查關卡，新增音樂由 Muse 負責 |
+| [`music-licensed-candidates.md`](music-licensed-candidates.md) | 公開授權音樂候選：成品曲與公版古譜，還沒有採用任何一首 |
 | [music-timbre-plan.md](music-timbre-plan.md) | 配樂的樂器音色與編曲總綱（Muse） |
 
 ## 美術與配音清單
@@ -189,6 +192,8 @@
 | [playtest.md](playtest.md) | 試玩版怎麼執行、怎麼裝進 space |
 | [platform.md](platform.md) | 平臺、備用入口與容量 |
 | [packs.md](packs.md) | 走到哪一區才下載哪一區 |
+| [standalone-plan.md](standalone-plan.md) | 能不能變成單機版：離線網頁、電腦版、手機 App 的比較與順序 |
+| [save-vault.md](save-vault.md) | 存檔放在哪裡、留幾份舊的、怎麼搬到別的裝置 |
 | [audit-structure.md](audit-structure.md) | 模組與疊床架屋檢查：現況、重複的地方、目標結構、給 Codex 的交件規則 |
 | [audit-assets.md](audit-assets.md) | 素材管理、健康檢查 `bun run doctor`，以及看到怪的地方怎麼回報 |
 | [muse-tasks.md](muse-tasks.md) | 給 Muse 的任務單 |

@@ -71,7 +71,7 @@
       "object": "rhodes",
       "ending": "told-him",
       "talk": [
-        "「這一本是我的。」羅德把手放在本子上，「裡面有一個人很固執。……我正在改。」他把披風的扣子扣起來了，天還沒有下雨。"
+        "「這一本是我的。」羅德把手放在本子上，「裡面有一個人很固執。……我正在改。」他把披風的釦子扣起來了，天還沒有下雨。"
       ]
     },
     {
@@ -123,7 +123,7 @@
     },
     "a04": {
       "type": "narration",
-      "text": "那是一個很厚的本子，有的是信紙背面，有的是包糖的紙，大小都不一樣，用縫銅扣的線縫在一起。昨天夜裡，線斷了。哈根把最後一頁翻給你看，字擠著字，只剩最外面細細一條紙邊是空的。",
+      "text": "那是一個很厚的本子，有的是信紙背面，有的是包糖的紙，大小都不一樣，用縫銅釦的線縫在一起。昨天夜裡，線斷了。哈根把最後一頁翻給你看，字擠著字，只剩最外面細細一條紙邊是空的。",
       "en": "It was a very thick notebook, made of old letters and candy paper, sewn with button thread. Last night the thread broke. The last page is full, even in the corners.",
       "next": "a05"
     },

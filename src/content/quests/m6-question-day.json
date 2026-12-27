@@ -332,7 +332,7 @@
     "c06": {
       "type": "narration",
       "text": "席恩把伊蓮說的話抄了三張，一個村子一張。抄到日子的地方，他把紙的下半截往上摺，外面再寫一行字。他抬頭問她，另外兩個日子要不要也寫。伊蓮說，要寫。",
-      "en": "Cian copies everything three times, one page for each village. He folds the part with the date. \"Should I write the other two dates as well?\" he asks. \"Yes,\" says Elaine.",
+      "en": "Sean copies everything three times, one page for each village. He folds the part with the date. \"Should I write the other two dates as well?\" he asks. \"Yes,\" says Elaine.",
       "listen": "folds",
       "next": "p01"
     },
@@ -567,7 +567,7 @@
     "d04": {
       "type": "narration",
       "text": "席恩翻開他的簿子，把今年數的念出來。去年春天，六顆。前幾天晚上再數，三顆。皮帽家的大女兒說，那三顆她看過，小桶教她的，有一顆叫「阿嬤的蘿蔔」。",
-      "en": "Cian reads this year's numbers. Last spring there were six small stars, and now there are three. The oldest daughter knows one of them. Little Tub showed it to her.",
+      "en": "Sean reads this year's numbers. Last spring there were six small stars, and now there are three. The oldest daughter knows one of them. Little Tub showed it to her.",
       "listen": "oldest",
       "next": "d05"
     },

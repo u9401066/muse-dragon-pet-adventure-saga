@@ -10,7 +10,7 @@ const say = (w: SeaWord, whole: boolean) => { const s = { key: whole ? w.key : '
 
 /** 把字標在句子裡 */
 function Line({ w }: { w: SeaWord }) {
-  const at = w.en.search(new RegExp(`(?<![\\w-])${w.word}(?![\\w-])`));
+  const hit = new RegExp(`(^|[^\\w-])${w.word}(?![\\w-])`).exec(w.en), at = hit ? hit.index + hit[1]!.length : -1;
   return <q lang="en">{at < 0 ? w.en : <>{w.en.slice(0, at)}<b>{w.word}</b>{w.en.slice(at + w.word.length)}</>}</q>;
 }
 

@@ -162,7 +162,7 @@
     },
     "b01": {
       "type": "narration",
-      "text": "老人轉過頭來。他的頭髮灰白，舊大衣上少了一顆銅扣子，腋下夾著兩本厚厚的航海簿。他先看希爾薇，再看你，最後看見幼龍，還按了按帽沿，跟牠打招呼。村裡的人都叫他船長。",
+      "text": "老人轉過頭來。他的頭髮灰白，舊大衣上少了一顆銅釦子，腋下夾著兩本厚厚的航海簿。他先看希爾薇，再看你，最後看見幼龍，還按了按帽沿，跟牠打招呼。村裡的人都叫他船長。",
       "en": "The old man had grey hair and an old coat. One button was missing. He said hello to the dragon, too.",
       "next": "b02"
     },
@@ -189,7 +189,7 @@
     },
     "b04b": {
       "type": "narration",
-      "text": "「書庫有一本燈語簿被借走了，」你說，「借書條上沒有寫名字，只畫了一個小小的船錨。」船長低下頭，看著自己大衣上的扣子。每一顆扣子上，都有一個小小的船錨。",
+      "text": "「書庫有一本燈語簿被借走了，」你說，「借書條上沒有寫名字，只畫了一個小小的船錨。」船長低下頭，看著自己大衣上的釦子。每一顆釦子上，都有一個小小的船錨。",
       "en": "\"Someone took a lamp book from the library,\" you said. \"He drew a small anchor.\" There was an anchor on every button of his coat.",
       "next": "b05"
     },
@@ -926,7 +926,7 @@
     },
     "h04": {
       "type": "narration",
-      "text": "他走的時候，把手上的燈留在窗邊，正好照著那一頁。紙乾了一點，邊角慢慢捲起來。No 的旁邊，露出一排小小的黑點，昨天還看不清楚的。",
+      "text": "他走的時候，把手上的燈留在窗邊，正好照著那一頁。紙乾了一點，邊角慢慢捲起來。No 的旁邊，露出一排小小的黑點，白天還看不清楚的。",
       "en": "He left his lamp by the window. The paper got dry. Next to \"No,\" there was a line of small dots.",
       "next": "end-b"
     },

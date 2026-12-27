@@ -93,7 +93,7 @@
     {
       "object": "boat-tag",
       "talk": [
-        "船牌最上面那一行，還是空的。瑪莎每天擦一次，怕字哪天回來了，沾到灰。",
+        "船牌上「啟航」的後面，還是空的。瑪莎每天擦一次，怕字哪天回來了，沾到灰。",
         "左邊那一副，是瑪莎她爸爸的，一袋蘆花，兩塊都到齊了。右邊新釘的釘子還空著，留給珂拉手上的那一塊。"
       ]
     }
@@ -304,8 +304,8 @@
     "b02a": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "今天是一月八日，就是珂拉船牌上刻的那個日子。每年這一天，我都會煮最大的一鍋。",
-      "en": "It is January the eighth. This is Cora’s day. I make a big pot of soup.",
+      "text": "今天是一月八日，就是珂拉船牌上刻的那個日子。每年到了這一天，我都會煮最大的一鍋。從前我自己也不知道為什麼。",
+      "en": "It is January the eighth. This is Cora’s day. I make a big pot of soup every year. Before, I did not know why.",
       "next": "b03"
     },
     "b03": {
@@ -1146,7 +1146,7 @@
       "type": "line",
       "speaker": "sailor",
       "expr": "determined",
-      "text": "對！安諾看北邊，老漁夫看南邊，確定只有這一條船。三根燈柱一起打，就不會有人以為是別的港口。我們自己看，自己說！",
+      "text": "對！安諾看北邊，希爾薇看南邊，確定只有這一條船。三根燈柱一起打，就不會有人以為是別的港口。我們自己看，自己說！",
       "en": "Yes! We look north. We look south. Only one ship! Then we say it with three lamps.",
       "next": "m11"
     },
@@ -1276,7 +1276,7 @@
     },
     "r05": {
       "type": "narration",
-      "text": "大家往碼頭走，天還是黑的。安諾爬上船匠棚的屋頂看北邊，老漁夫的太太站在沙灘看南邊。兩個人都舉手：海上只有一條船，就是藍帆的那一條。",
+      "text": "大家往碼頭走，天還是黑的。安諾爬上船匠棚的屋頂看北邊，希爾薇站在沙灘看南邊。兩個人都舉手：海上只有一條船，就是藍帆的那一條。",
       "en": "They look north. They look south. There is only one ship. Good!",
       "next": "o02"
     },

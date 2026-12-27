@@ -72,6 +72,7 @@
 | 潮塔 | Tide Tower | | 路塔 | Road Tower |
 | 酒杯小妖 | cup imp | | 羊皮飛龍 | paper dragon |
 | 朵兒（漁村的女孩） | Dorrie | | 朵拉（過路站） | Dora |
+| 席恩 | Sean（不寫 Cian，念起來不像席恩） | | 廚娘桑雅 | Sonia |
 | 尼可 | Nico（不寫 Niko） | | 鹹草尾 | Saltgrass End |
 | 風籤 | weather note | | 明日晴，風如常 | Sunny tomorrow, wind as usual. |
 | 洛恩（國名） | the Kingdom of Long | | 立國時的祝福 | Long live … |

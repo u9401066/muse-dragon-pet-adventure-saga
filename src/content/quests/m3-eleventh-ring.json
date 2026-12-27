@@ -193,7 +193,7 @@
       "type": "line",
       "speaker": "elder",
       "expr": "smile",
-      "text": "你們兩個，一年才見一次面，就只說風嗎？快進來！水都要燒乾了！",
+      "text": "你們兩個，半年沒見面了，就只說風嗎？快進來！水都要燒乾了！",
       "en": "Come in, you two! The hot water is waiting!",
       "next": "a07"
     },
@@ -737,7 +737,7 @@
     },
     "e03a": {
       "type": "narration",
-      "text": "桌上有一個倒扣的杯子，是她的。她把它翻過來，底下壓著一封信，是你和奧登寫的：「今年春天，我們在等妳。」「茶一直都有。」她看了好久，把信摺好，和那包茶葉收在一起。",
+      "text": "桌上有一個倒扣的杯子，是她的。她把它翻過來，底下壓著一封信，是你和奧登寫的。紙淋溼過，又乾了，變得皺皺的，字都還在：「今年春天，我們在等妳。」「茶一直都有。」她看了好久，把信摺好，和那包茶葉收在一起。",
       "next": "e04"
     },
     "e03b": {
@@ -1087,7 +1087,7 @@
     "h07c": {
       "type": "line",
       "speaker": "shepherd",
-      "text": "我不太會寫字。我畫羊行不行？羊擠成一團，就是要變天。",
+      "text": "我不太會寫字。我畫羊可以嗎？羊擠成一團，就是要變天。",
       "en": "I do not write well. Can I draw sheep? Sheep close together means bad weather.",
       "next": "h07d"
     },
@@ -1095,8 +1095,8 @@
       "type": "line",
       "speaker": "elder",
       "expr": "smile",
-      "text": "行！那我第一個寫。我就寫：前天晚上那麼大的風，籤上說沒有。",
-      "en": "Yes! I will go first. I will write: big wind last night. The slip said no wind.",
+      "text": "可以啊！那我第一個寫。我就寫：前天晚上那麼大的風，籤上說沒有。",
+      "en": "Yes! I will go first. I will write: big wind two nights ago. The slip said no wind.",
       "next": "h08"
     },
     "h08": {

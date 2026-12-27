@@ -61,4 +61,6 @@ export const side = new Set([
   'q5-worm-hiccups--t01', // 巨人從後方伸手追趕奔跑的村民
   'q5-worm-hiccups--t02', // 白色書蠹全身特寫
   'q5-worst-dish--t01', // 牆上浮出兩個人影，桌邊的人驚得摀住嘴
+  'q7-cold-water--b05', // 有人掉進冰冷的水裡，只露出一隻手
+  'q7-three-hearths--d12', // 半夜雨夾雪，大人趴在帆布上，表情痛苦
 ]);

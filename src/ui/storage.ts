@@ -1,5 +1,6 @@
 /** 試玩版的儲存位置：登入 claude.ai 時存在個人資料區，否則存在瀏覽器 */
 import type { Backend } from '../save/book.ts';
+import { keep } from './vault.ts';
 
 interface Snap { exists: boolean; data(): Record<string, unknown> | undefined; metadata: { fromCache: boolean } }
 interface Doc { get(): Promise<Snap>; set(d: Record<string, unknown>): Promise<void>; delete(): Promise<void> }
@@ -40,8 +41,12 @@ function device(): Backend | null {
   } catch { return null; }
   return {
     where: 'device',
-    read: async (slot) => { const t = localStorage.getItem(key(slot)); return t === null ? null : JSON.parse(t) as unknown; },
-    write: async (slot, save) => localStorage.setItem(key(slot), JSON.stringify(save)),
+    read: async (slot) => { const t = localStorage.getItem(key(slot)); if (t === null) return null; /* 壞掉的原文照樣交出去，由讀檔那一步認出來，不拖累另外兩本 */ try { return JSON.parse(t) as unknown; } catch { return t; } },
+    write: async (slot, save) => {
+      localStorage.setItem(key(slot), JSON.stringify(save));
+      // 三本書的代號直接從文字裡找，不必整本解開
+      void keep(save, Array.from({ length: SLOTS }, (_, i) => /"book":"([0-9a-f]+)"/.exec(localStorage.getItem(key(i)) ?? '')?.[1] ?? ''));
+    },
     remove: async (slot) => localStorage.removeItem(key(slot)),
   };
 }

@@ -12,7 +12,7 @@
   "status": "published",
   "zone": "road-tower",
   "giver": "哈根",
-  "note": "命令架上夾著十二條命令，每一條都蓋了十次章。哈根把架子的扣子打開，說要撤就得一戶一戶問，問你們誰要一起走。",
+  "note": "命令架上夾著十二條命令，每一條都蓋了十次章。哈根把架子的釦子打開，說要撤就得一戶一戶問，問你們誰要一起走。",
   "needs": [
     "done:ch-g6-whose-order"
   ],
@@ -136,7 +136,7 @@
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "命令架上夾著十二張紙。封路的五張，撤哨的三張，搬村的四張。哈根把扣子一個一個打開，紙拿下來，架子上留下十二個比較白的方塊，跟旁邊的木頭顏色不一樣。",
+      "text": "命令架上夾著十二張紙。封路的五張，撤哨的三張，搬村的四張。哈根把釦子一個一個打開，紙拿下來，架子上留下十二個比較白的方塊，跟旁邊的木頭顏色不一樣。",
       "en": "There were twelve orders on the shelf. Five closed the roads, three closed the posts, and four moved the villages. Hagen took them all down.",
       "listen": "twelve",
       "next": "a02"

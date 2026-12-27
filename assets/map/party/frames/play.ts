@@ -16,7 +16,9 @@ const poses = new WeakMap<CanvasImageSource, Pose>();
 export function bounds(actor: string) {
   const tiny = actor === 'dragon', wide = actor === 'juvenile';
   const w = tiny ? 144 : wide ? 232 : 200, h = tiny ? 128 : 232;
-  return { w, h, left: (size-w)/2, top: tiny ? 124 : wide ? 20 : 12 };
+  // 可拆的高盔和紅纓留到頂，原畫鞋底最深在 228，沿用相同大小的貼圖。
+  const top = actor === 'sylvie' || actor === 'road-3-coat' ? 0 : 12;
+  return { w, h, left: (size-w)/2, top: tiny ? 124 : wide ? 20 : top };
 }
 function draw(source: HTMLImageElement, actor: string, paint: Attach): Cell {
   const { w,h,left,top } = bounds(actor);

@@ -184,7 +184,7 @@
 1. 守護只有 2 顆星時常常來不及存到；大招答對也會受傷，孩子可能覺得挫折，等試玩回饋調整。
 2. 音效已接上（`docs/audio.md`），音量待實機確認。
 
-**交件前：** `bun run typecheck`、`bun test ./tests/duel.smoke.ts ./tests/save.smoke.ts`，再用 `bun run demo` 產生 `dist/demo.html` 實際打完六位對手各一場。
+**交件前：** `bun run typecheck`、`bun test ./tests/duel.smoke.ts ./tests/save.smoke.ts`，再用 `bun run demo` 產生 `dist/game/`，用靜態伺服器打開，實際打完六位對手各一場。
 
 ## 裝備與用品的接點（2026-12-25）
 

@@ -187,8 +187,8 @@
     "a08": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "二十一年？難怪！上個月我跟貝嬸吵橋是誰的爺爺造的，想翻鎮史給她看，怎麼找都找不到！",
-      "en": "Twenty-one years? Now I know! Beth and I had a fight. Who built the bridge? I wanted to look in the book.",
+      "text": "二十一年？這麼久了！上個月我跟貝嬸又吵起來，吵橋是誰的爺爺造的。我還跟她說，等書回來，我翻給她看！",
+      "en": "Twenty-one years? That is so long! Beth and I had a fight again. Who built the bridge? I said, wait for the book. Then you will see!",
       "next": "a08a"
     },
     "a08a": {

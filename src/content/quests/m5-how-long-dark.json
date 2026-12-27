@@ -168,7 +168,7 @@
       "talk": [
         "那天晚上起了浪，我把繩子往後拉了三次。聽故事的人都忘了要往後退，浪沒有忘。",
         "今天的粉筆字改過了。先看牌子，再去玩。",
-        "他大衣上那顆扣子找到了，是我縫回去的。綁繩子他很會，縫扣子就不會了。"
+        "他大衣上那顆釦子找到了，是我縫回去的。綁繩子他很會，縫釦子就不會了。"
       ]
     }
   ],
@@ -189,7 +189,7 @@
     },
     "a02b": {
       "type": "narration",
-      "text": "你們到船長家裡喝粥，把從沉船拿回來的簿子放在窗邊晾。船長昨晚沒有睡好，眼睛紅紅的，可是大衣扣得整整齊齊。少了扣子的地方，用一截細繩綁著。",
+      "text": "你們到船長家裡喝粥，把從沉船拿回來的簿子放在窗邊晾。船長昨晚沒有睡好，眼睛紅紅的，可是大衣扣得整整齊齊。少了釦子的地方，用一截細繩綁著。",
       "en": "You took the wet book to the captain's house. His eyes were red, but his coat was very neat.",
       "next": "a03"
     },
@@ -523,16 +523,16 @@
     },
     "c03": {
       "type": "narration",
-      "text": "你數了一遍，希爾薇和朵兒也各數了一遍，三個人都一樣。只有幼龍說是八。朵兒湊過去，輕輕吹了一口氣，有一個黑點長出六隻腳，走掉了。",
-      "en": "You counted seven. Sylvie and Dorrie counted seven. The dragon counted eight, but one dot had legs and walked away.",
+      "text": "你數了一遍，希爾薇和朵兒也各數了一遍，三個人都一樣。只有幼龍說是八。朵兒湊過去，用指甲輕輕一撥，多出來的那個點就滾走了，是一粒芝麻。",
+      "en": "You counted seven. Sylvie and Dorrie counted seven. The dragon counted eight, but one dot rolled away. It was a sesame seed.",
       "next": "c04"
     },
     "c04": {
       "type": "line",
       "speaker": "dragon",
       "expr": "surprised",
-      "text": "……好吧，是七。那隻蟲站得一動也不動，太像一個點了。",
-      "en": "Seven. That bug was standing very still.",
+      "text": "……好吧，是七。那一粒，是我早上吃東西掉下去的。",
+      "en": "All right, seven. That one fell from my breakfast.",
       "next": "p03"
     },
     "p03": {
@@ -949,7 +949,7 @@
     },
     "k01": {
       "type": "narration",
-      "text": "你把兩本簿子疊在一起，用諾拉給的油布包好。船長搖一搖空了的鐵盒，底下掉出一顆銅扣子，上面有個小小的船錨。那就是他大衣上少的那一顆，他找了好多年！",
+      "text": "你把兩本簿子疊在一起，用諾拉給的油布包好。船長搖一搖空了的鐵盒，底下掉出一顆銅釦子，上面有個小小的船錨。那就是他大衣上少的那一顆，他找了好多年！",
       "en": "You put the two books together. Something fell out of the box. It was the button from his coat!",
       "next": "k02"
     },

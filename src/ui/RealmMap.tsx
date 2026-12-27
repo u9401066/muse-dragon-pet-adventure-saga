@@ -5,6 +5,7 @@ import levels from '../../assets/maps/kingdom-height.webp';
 import { beacon, towerHills } from '../engine/landform/towers.ts';
 import { benchmarks } from '../engine/landform/spurs.ts';
 import { riverHistory, riverHint, riverCaption } from './river-history.ts';
+import { WaterChart, readWater } from './WaterChart.tsx';
 import { Geography, waterNote } from './Geography.tsx';
 import { mapHint } from './terrain-notes.ts';
 import { heights } from '../engine/landform/index.ts';
@@ -38,13 +39,13 @@ const WHY: Record<Exclude<Ride, 'ok'>, string> = {
 
 export function RealmMap({ head, save, at, zone, target, onRide, onWalk }: { /** 面板的分頁列 */ head: ReactNode; save: SaveData; at: readonly [number, number]; /** 人在城鎮裡時，是哪一座 */ zone: Zone | null; target: Zone | undefined; onRide: (z: Zone) => void; /** 沿著大道自己走過去；人在城鎮裡時沒有 */ onWalk?: ((z: Zone) => void) | undefined }) {
   const [pick, setPick] = useState<Zone | null>(null), { progress } = save, [W, H] = kingdom.size;
-  const [chart, setChart] = useState<'map'|'terrain'|'river'>('map');
-  const topo=chart!=='map', compare=chart==='river';
+  const [chart, setChart] = useState<'map'|'terrain'|'water'|'river'>('map');
+  const topo=chart!=='map', compare=chart==='river', hydro=chart==='water';
   const [probe, setProbe] = useState<readonly [number,number]>();
   const [book, setBook]=useState(false);
   const [focus, setFocus]=useState<readonly [number,number]>();
   const locate=(at:readonly [number,number])=>{
-    setBook(false);setChart('terrain');setPick(null);setProbe(at);setFocus([at[0],at[1]]);
+    setBook(false);setChart(hydro?'water':'terrain');setPick(null);setProbe(at);setFocus([at[0],at[1]]);
   };
   const me = zone ? stopOf(zone) : at;
   const offers = onOffer(quests, progress).filter((q) => q.thread !== 'main').map((q) => ({ q, state: stateOf(q, progress) }));
@@ -63,6 +64,7 @@ export function RealmMap({ head, save, at, zone, target, onRide, onWalk }: { /**
   const height = topo && !hidden && realm().isLand(...location) ? heights().elevation(...location) : 0;
   const read = (x:number, y:number) => {
     setPick(null);
+    if(hydro) { setProbe(readWater([x,y])?.at ?? [x,y]); return; }
     // 縮成全圖後，一個螢幕像素可能跨過整個三角點。
     const hill=towerHills.find(t=>Math.hypot(x-t.at[0],y-t.at[1])<=6);
     const islet = Math.hypot(x-beacon[0],y-beacon[1])<=4;
@@ -71,23 +73,27 @@ export function RealmMap({ head, save, at, zone, target, onRide, onWalk }: { /**
   return (
     <section className="sheet map survey">{head}
       <div className="atlas-tools charts" role="group" aria-label="選擇地圖">
-        <button type="button" aria-pressed={!book && !topo} onClick={()=>{setBook(false);setChart('map');setFocus(undefined);}}>王國全圖</button>
+        <button type="button" aria-label="王國全圖" aria-pressed={!book && !topo} onClick={()=>{setBook(false);setChart('map');setFocus(undefined);}}>王國<b>全圖</b></button>
         <button type="button" aria-pressed={!book && chart==='terrain'} onClick={()=>{setBook(false);setChart('terrain');setFocus(undefined);}}>等高線圖</button>
-        <button type="button" aria-pressed={!book && compare} onClick={()=>{setBook(false);setFocus(undefined);setPick(null);setProbe(undefined);setChart('river');}}>河道今昔</button>
+        <button type="button" aria-pressed={!book && hydro} onClick={()=>{setBook(false);setChart('water');setFocus(undefined);setPick(null);}}>水文圖</button>
+        <button type="button" aria-label="河道今昔" aria-pressed={!book && compare} onClick={()=>{setBook(false);setFocus(undefined);setPick(null);setProbe(undefined);setChart('river');}}>河道<b>今昔</b></button>
         <button type="button" aria-pressed={book} onClick={()=>setBook(!book)}>地理誌</button>
       </div>
       <div className="atlas-body">
       {book && <Geography at={location} name={pick?.name ?? (probe ? '測量點' : zone?.name ?? '這裡')} locate={locate}/>}
-      <ZoomSheet focus={compare ? bend : focus} onRead={topo ? read : undefined} me={me} size={kingdom.size} kmPerUnit={kingdom.geo.kmPerUnit}><img draggable={false} src={topo ? levels : mapImage} alt={topo ? "洛恩王國等高線圖" : "洛恩王國全圖"} />
+      <ZoomSheet focus={compare ? bend : focus} onRead={topo ? read : undefined} me={me} size={kingdom.size} kmPerUnit={kingdom.geo.kmPerUnit}><img draggable={false} src={topo ? levels : mapImage} alt={hydro ? "洛恩王國水文圖" : topo ? "洛恩王國等高線圖" : "洛恩王國全圖"} />
         {compare && <Channels/>}
-        {spots.map((s) => <button key={s.z.id} type="button" className={`stop ${s.been ? 'been' : ''} ${pick === s.z ? 'on' : ''}`} style={css(stopOf(s.z))} aria-label={s.z.name} onClick={() => setPick(s.z)}>
+        {hydro && <WaterChart/>}
+        {!hydro && spots.map((s) => <button key={s.z.id} type="button" className={`stop ${s.been ? 'been' : ''} ${pick === s.z ? 'on' : ''}`} style={css(stopOf(s.z))} aria-label={s.z.name} onClick={() => setPick(s.z)}>
           {s.goal ? <b className="main">！</b> : s.taken ? <b className="taken">！</b> : s.open ? <b className="open">？</b> : null}</button>)}
-        {realm().stations.filter((s) => progress.flags.includes(stampOf(s.id))).map((s) => <span key={s.id} className="camp" style={css(s.isle ?? s.at)}>{s.name}</span>)}
+        {!hydro && realm().stations.filter((s) => progress.flags.includes(stampOf(s.id))).map((s) => <span key={s.id} className="camp" style={css(s.isle ?? s.at)}>{s.name}</span>)}
         {probe && !pick && <span className="probe" aria-label="測量點" style={css(probe)} />}
         <i style={css(me)} aria-label="你在這裡" /></ZoomSheet>
       <p className="reading" aria-live="polite">{compare && !pick && !probe ? riverCaption : topo ?
         hidden ? '白霧遮住了這一帶，先到別處量量看。' :
-        <>{pick?.name ?? (probe ? (benchmarks.some(p=>p===probe) ? '三角點' : '測量點') : '目前位置')}　海拔約 {Math.round(height)} 公尺<br/>{compare ? (riverHint(location, progress) ?? riverCaption) : probe || pick ? (!pick && waterNote(location) || mapHint(location)) : '點圖測高。低地每 50 公尺一條線，從 200 公尺起每 200 公尺一條。'}</> :
+        <>{pick?.name ?? (probe ? (benchmarks.some(p=>p===probe) ? '三角點' : '測量點') : '目前位置')}　海拔約 {Math.round(height)} 公尺<br/>{compare ? (riverHint(location, progress) ?? riverCaption) :
+          hydro ? (probe && !pick && (readWater(probe)?.note || waterNote(probe)) || '箭頭朝下游，淺藍細線是推估的溪流。點河道查看水量。') :
+          probe || pick ? (!pick && waterNote(location) || mapHint(location)) : '點圖測高。低地每 50 公尺一條線，從 200 公尺起每 200 公尺一條。'}</> :
         <>褐線是聯絡道，虛線是航線。<br/>切換等高線圖，看看哪段路沿著山腰走。</>}</p>
       {info && ride ? <div className="picked"><div><p><b>{info.z.name}</b></p><p className="soft">{[
           info.goal && (following?.zone === info.z.id ? `〈${following.title}〉還在等你` : '接下來的故事在這裡'),
@@ -95,7 +101,7 @@ export function RealmMap({ head, save, at, zone, target, onRide, onWalk }: { /**
           ride !== 'ok' && WHY[ride]].filter(Boolean).join('　') || '去過的地方。'}</p></div>
           {onWalk && ride !== 'here' && ride !== 'closed' && <button type="button" className="quiet" onClick={() => onWalk(info.z)}>沿路走</button>}
           {ride === 'ok' && <button type="button" className="go" onClick={() => onRide(info.z)}>搭驛馬</button>}</div>
-        : <p className="soft">點一座去過的城鎮，可以搭驛馬直接到，也可以沿著大道走過去。</p>}
+        : <p className="soft">{hydro ? '細線只標出地勢往下的河段，尚未確認的地方會留白。' : '點一座去過的城鎮，可以搭驛馬直接到，也可以沿著大道走過去。'}</p>}
       </div>
     </section>
   );

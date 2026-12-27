@@ -485,7 +485,7 @@
     },
     "c15": {
       "type": "narration",
-      "text": "你把背包的扣子打開，又扣起來。打開，又扣起來。老先生已經洗到第五枝筆了，一共只有六枝。",
+      "text": "你把背包的釦子打開，又扣起來。打開，又扣起來。老先生已經洗到第五枝筆了，一共只有六枝。",
       "en": "You open your bag. You close it. You open it again.",
       "next": "c16"
     },

@@ -90,3 +90,27 @@ test('從路上撤下的十處：看過的人手札還翻得到，地圖上不�
   for (const w of pastPages) { expect(pageAt.has(w.id), w.id).toBe(false); expect(existsSync(w.url), w.id).toBe(true); }
   expect(artPacks()['wayside-past']).toHaveLength(past.length);
 });
+
+import { waysideGround } from '../assets/maps/wayside/ground.ts';
+
+test('路旁見聞依實體底緣落地，木牌用牌腳，已裁邊的新圖保留原比例', () => {
+  // 768 × 640 舊圖，透明度至少一半且占實體寬度 15% 的最後一列。
+  const bottom = new Map<string,number>([['turtle-lookout',536],['estuary-sketch',546],
+    ['snow-marker',559],['amber-spring',577],['rain-gauge',563]] as const);
+  let anchored = 0;
+  for (const w of roadPages) {
+    const m = waysideGround(w.id, w.tall);
+    expect(m.tall, w.id).toBe(w.tall);
+    const row = bottom.get(w.id);
+    if (row) {
+      anchored++;
+      expect(m.foot * 640,w.id).toBeCloseTo(row, 4);
+      expect(m.inset,w.id).toBeLessThanOrEqual(2);
+      expect(m.shade,w.id).toBeWithin(.60,.70);
+    } else {
+      expect(m.foot,w.id).toBe(w.tall === null ? .97 : .94);
+      expect(m.flatten,w.id).toBe(false);
+    }
+  }
+  expect(anchored).toBe(bottom.size);
+});
