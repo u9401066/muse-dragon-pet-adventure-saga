@@ -1,0 +1,476 @@
+{
+  "questId": "q6-lamp-too-bright",
+  "title": "塔燈太亮大家睡不著",
+  "curriculum": [
+    "數 S-6-3",
+    "自 INg-III-2",
+    "社 Aa-III-1"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "tide-tower",
+  "giver": "拉斯",
+  "note": "潮塔的燈終於亮了，全碼頭高興了一個晚上，然後發現沒有人睡得著。半夜一點，拉斯頭上套著一個鍋子來敲門。",
+  "needs": [
+    "done:m6-first-hello"
+  ],
+  "cast": {
+    "las": "拉斯",
+    "nico": "尼可",
+    "maree": "瑪芮",
+    "gull-girl": "數海鷗的女孩",
+    "lamp-moth": "船燈蛾",
+    "dock-worker": "扛木頭的船工"
+  },
+  "solo": true,
+  "beats": [
+    {
+      "object": "pot-helmet",
+      "at": "a01",
+      "until": "b01",
+      "objective": "七月四日半夜，有人敲門，敲的人頭上套著一個鍋子。出去看看碼頭怎麼了"
+    },
+    {
+      "object": "south-glass",
+      "at": "b01",
+      "until": "c01",
+      "objective": "燈光自己會暗，暗的地方還會換。上塔頂的燈室，看看玻璃窗"
+    },
+    {
+      "object": "pot-helmet",
+      "at": "c01",
+      "objective": "找到遮燈的了。跟拉斯回廚房，拿那三塊有洞的砧板"
+    }
+  ],
+  "adds": [
+    {
+      "id": "pot-helmet",
+      "kind": "clue",
+      "sprite": "detail-hall-bench",
+      "name": "廚房門口的長椅",
+      "at": [
+        9,
+        12
+      ],
+      "talk": [
+        "椅子上放著一個鍋子，裡面墊了毛巾。拉斯說這是戴的，不是煮的，雖然他有一次搞錯了。"
+      ]
+    },
+    {
+      "id": "south-glass",
+      "kind": "clue",
+      "sprite": "shelf",
+      "name": "朝南的玻璃窗",
+      "at": [
+        4,
+        6
+      ],
+      "room": "lamp-room",
+      "talk": [
+        "從這裡看出去全部都是海。玻璃擦得很乾淨，只有右上角留著一點點亮亮的粉。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "las",
+      "ending": "boards-back",
+      "talk": [
+        "我現在切菜，用新的砧板，沒有洞，掛不起來，滑來滑去。……可是我昨天睡了八個鐘頭。八個！我醒過來，還以為我生病了。"
+      ]
+    },
+    {
+      "object": "las",
+      "ending": "curtains",
+      "talk": [
+        "我的窗簾有三層，兩層不夠。白天也很好用，中午一拉，誰都不知道廚房裡有沒有人。……有人！不要在外面偷吃！"
+      ]
+    },
+    {
+      "object": "dock-man",
+      "talk": [
+        "昨天晚上海上有兩條船進來。燈在那裡，一閃，一閃。我翻個身，又睡著了。……以前沒有燈的時候，我反而常常醒過來。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "合歡山為什麼把燈罩起來",
+    "kind": "place",
+    "text": "南投的合歡山，晚上抬頭看得見銀河。二〇一九年，它通過國際暗天協會的認證，是臺灣第一座暗空公園。為了讓天空黑下來，清境有二十八家民宿說好，晚上九點以後把不需要的燈關掉，有的還替燈裝上遮光罩，光照地上，不照天上。路要亮，人才不會跌倒，天空要暗，才看得見星星，把光放在需要的地方，兩邊都可以有。你家附近有沒有哪一盞燈，一半都照到天上去了？晚上去看星星，要跟著大人，手電筒照自己的腳邊。",
+    "sketch": [
+      "照天上的燈",
+      "加一個罩子",
+      "照腳邊",
+      "銀河"
+    ],
+    "sources": [
+      "https://news.pts.org.tw/article/440591"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "七月四日，潮塔的燈亮了。大家又唱又跳，抱來抱去，十點鐘回家躺好，十點零五分，全部的人都把眼睛睜開了。塔頂在跟海上的船說話，一亮，一暗，一亮，一暗，亮的時候，連牆上的釘子都有影子。",
+      "en": "On July 4th, the great lamp was lit at last. Everyone sang and danced and went to bed at ten. At five past ten, everyone opened their eyes again. Bright, dark, bright, dark. Even the nails on the wall had shadows.",
+      "listen": "shadows",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "半夜一點，有人敲你的門，咚，咚，咚，聲音怪怪的。你打開門，拉斯站在外面，頭上套著一個煮湯的鍋子，鍋子的把手在兩邊，像一對耳朵。他說他沒有敲門，是門太矮，他撞到的。",
+      "en": "At one in the morning, there was a strange noise at your door. Bong, bong, bong. It was Las, with a soup pot on his head. \"I didn't knock,\" he said. \"Your door is too low for me.\"",
+      "listen": "strange",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "las",
+      "text": "戴著就不亮了。可是戴著，也不能躺。……我試過側躺，會滾。我試過趴著，喘不過氣。我這一輩子沒有這麼恨過我自己的鍋子。",
+      "en": "With the pot on, it's dark. But with the pot on, I can't lie down. I've tried it on my side, and I rolled out of bed. I have never been so angry with my own pot.",
+      "listen": "rolled",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "外面的人比白天還要多。有人把床單蒙在頭上走路，撞到另外一條床單，歐文把他們兩個都拉離水邊。海鷗以為天亮了，全部站在屋頂上叫，叫三聲，天黑了，牠們閉嘴，又天亮了，再叫。數海鷗的女孩抱著枕頭，眼睛底下黑黑的。",
+      "en": "Outside, there were more people than in the daytime. Two people with bed sheets on their heads bumped into each other, and Owen pulled them both away from the water. The gulls thought it was morning, and then night, and then morning again, so they never stopped shouting.",
+      "listen": "daytime",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "gull-girl",
+      "text": "牠們今天已經上班十七次了！我數到不想數了！",
+      "en": "The gulls have started work seventeen times tonight! I'm too tired to count them any more!",
+      "listen": "count",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "dock-worker",
+      "text": "燈亮了，我很高興，我真的很高興。可是有沒有人可以去跟它說，高興一下就好？還有，它一直自己暗掉，一定是那個尼可在上面打瞌睡。",
+      "en": "I'm happy about the lamp. I really am. But could somebody ask it to be a little less happy? And it keeps going dark all by itself. I bet that Nico is asleep up there.",
+      "listen": "less",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "你覺得奇怪。尼可說過，他是晚上才會醒的人。你和拉斯提著燈，一家一家去問，誰被照到，什麼時候亮，什麼時候暗。反正沒有一家在睡覺，不用怕吵醒誰。小龍負責記住，牠說牠的頭很空，裝得下。",
+      "en": "That was strange. Nico was wide awake every night. So you and Las went from door to door and asked everyone what they saw, and when. You didn't wake anyone up, because nobody was asleep.",
+      "listen": "awake",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "半夜一點，大家說的話",
+      "text": "（一家一家問來的。說的時候，每個人都把頭伸出窗外，頭髮都亂七八糟。）\n\n晒網的小屋，碼頭最東邊：「亮死了！只有十二點半的時候，暗了好一陣子。我正要睡著，它又亮了，氣得我把枕頭丟出去。後來想想，我只有一個枕頭。」\n\n修帆的人，住在小屋旁邊：「我也是，十二點半暗的。暗到我以為我瞎了。我還跟我太太說再見。」\n\n拉斯，廚房，碼頭正中間：「十二點四十分。暗的時候，我把鍋子拿下來，想躺平。一躺平，亮了。它是不是在看我？」\n\n船工，住在船塢旁邊，最西邊：「十二點五十分，暗了。我兒子說太好了，大家快點睡。大家躺好，數一二三，睡。數到三，又亮了。」\n\n河對岸來的太太，住在船塢後面：「也是十二點五十分。我把窗子關了。關了還是亮，窗子有縫。」\n\n起來上廁所的老水手，站在石階上，看得見塔頂：「我從十二點半站到現在。那盞燈，一直都有亮啊。亮這邊，暗那邊。我以為是我的眼睛太老了。」\n\n海上，南邊，有一條船打燈來，一點整打的：\n“We cannot see your light from the south. Are you all right?”\n（我們從南邊看不見你們的燈。你們還好嗎？）",
+      "questions": [
+        {
+          "id": "q6-lamp-too-bright-p01-1",
+          "level": "infer",
+          "prompt": "照大家說的話排一排，暗掉的地方有什麼規律？",
+          "choices": [
+            "每一家都在同一個時候暗，又在同一個時候亮",
+            "先東邊，再中間，再西邊，暗的地方在移動",
+            "離塔越近的那一家，就暗得越久",
+            "沒有規律，每個人說的都不一樣"
+          ],
+          "answer": 1,
+          "explanation": "晒網小屋十二點半，拉斯的廚房四十分，船塢五十分，一點整換成南邊的海上。暗的地方像在繞著塔走。"
+        },
+        {
+          "id": "q6-lamp-too-bright-p01-2",
+          "level": "infer",
+          "prompt": "尼可打燈語，是拉一塊擋板，把整盞燈遮住。要是他打瞌睡，擋板關著，大家會看到什麼？",
+          "choices": [
+            "只有晒網的小屋會暗掉，別家都亮",
+            "只有海上的船看不見，岸上全都亮",
+            "每一家和海上，都在同一個時候暗",
+            "暗的地方會從東邊換到西邊去"
+          ],
+          "answer": 2,
+          "explanation": "擋板一關，四面都沒有光。可是老水手看見的是「亮這邊，暗那邊」，所以擋住燈的東西，一次只擋得了一面。"
+        },
+        {
+          "id": "q6-lamp-too-bright-p01-3",
+          "level": "interpret",
+          "prompt": "南邊那條船問 “Are you all right?” 他們在擔心什麼？",
+          "choices": [
+            "擔心碼頭上的人太吵，會睡不好",
+            "擔心自己打的燈語，尼可看不懂",
+            "擔心燈太亮，把他們的船照壞",
+            "燈不見了，怕塔上的人出了事"
+          ],
+          "answer": 3,
+          "explanation": "all right 是「還好嗎」。他們靠這盞燈找路，燈從南邊不見了，第一個想到的，是點燈的人怎麼了。"
+        }
+      ],
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "有東西在繞圈圈！先擋東邊，再擋中間，再擋西邊！……不是尼可。尼可沒有那麼寬。",
+      "en": "Something is going around and around! First it covers the east, then the middle, then the west! It can't be Nico. Nico isn't that wide.",
+      "listen": "covers",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "一百二十級。拉斯的鍋子在樓梯上撞了四次。第三張小椅子上，瑪芮的斗篷蓋著一個人，頭歪在一邊，睡得很沉。她是全碼頭唯一睡著的。拉斯把鍋子抱在懷裡，一步一步用腳尖走過去，鍋蓋還是響了一下。",
+      "en": "A hundred and twenty steps. On a small chair, Maree was fast asleep under her cloak. She was the only person on the whole pier who was sleeping. Las held the pot tight and walked past her on his toes.",
+      "listen": "toes",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "nico",
+      "text": "我沒有打瞌睡！我連眼睛都沒有眨！……我打過去的字，南邊那條船沒有回。我以為是他們睡著了。",
+      "en": "I haven't been asleep! I haven't even blinked! I sent them three messages, but the ship in the south didn't answer. I thought they were the ones who were asleep.",
+      "listen": "answer",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "燈室四面都是玻璃，大燈站在中間，它不會轉，光往每一面跑。你用手遮著眼睛，一面一面看。東邊，沒有。西邊，沒有。南邊那一面，玻璃是暗的，上面貼著一大片毛茸茸的東西，格子一格亮，一格暗，在呼吸。",
+      "en": "The lamp room had glass on every side, and the great lamp stood in the middle. You covered your eyes and looked at each window. The one in the south was dark. Something big and soft was sitting on the glass, and it was breathing.",
+      "listen": "breathing",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "lamp-moth",
+      "text": "太亮。他們說，太亮。我遮。……那邊也說太亮。我去遮那邊。這邊又亮了。我只有一個。三邊都遮過了，累了。這邊沒有人喊，我停在這裡喘氣。",
+      "en": "Too bright, they said. So I covered it. Then the other side said, too bright, so I went over there. Then this side was bright again. There's only one of me. I was tired. Nobody was shouting on this side, so I stopped here to rest.",
+      "listen": "side",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "牠聽見你的聲音，翅膀張開來，比拉斯的床單還大。牠慌了，在燈和玻璃中間撞來撞去，粉掉下來，像下雪，光一下子碎成好幾百片。尼可用背擋住大燈，大喊燈是熱的，不要靠近。小龍已經站到你前面去了。",
+      "en": "It heard you and opened its wings. They were bigger than a bed sheet. It flew against the glass again and again, and the light broke into pieces. \"The lamp is hot! Stay back!\" shouted Nico. The dragon jumped in front of you.",
+      "listen": "wings",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "battle",
+      "foe": "lamp-moth",
+      "tune": {
+        "level": 6
+      },
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "「三長兩短，平安入港。」你把牠的全名念完，大蛾在南邊的窗臺上停下來，翅膀慢慢收好。南邊的窗亮了。過了幾口氣那麼久，黑黑的海上，很遠很遠的地方，有一點小小的光，亮了三下長的，兩下短的。尼可的肩膀一下子鬆下來。",
+      "en": "You said its whole name. The moth sat down by the south window and folded its wings. The light went out over the sea again. Far away, a tiny light answered: three long, two short. \"They're safe,\" said Nico.",
+      "listen": "folded",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "lamp-moth",
+      "text": "有人在外面。我沒有看見。我只聽見裡面的。",
+      "en": "There was somebody out there. I didn't see them. I only heard the people inside.",
+      "listen": "inside",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "南邊那條船",
+      "text": "尼可跑到大燈旁邊，拉開銅門，一下，一下，打得很快。打完他把手按在銅門上，等。\n\n「停滿七下，再打第二次。」他說。他在數。小龍也在數，爪子按在地板上。\n\n第五下的時候，南邊的光亮了。\n\n尼可一個字一個字念出來。他念海語，念完再用華語說一次，聲音有一點不穩。\n\n「我們……以為你們……把燈熄了。」\n\n黑黑的海上，那一點光繼續閃。\n\n「船上十七個人，有三個小孩。燈不見以後，我們在原地轉，不敢往前，前面有石頭。船長說，再等一下，要是還沒有，就掉頭回外海，等天亮。」\n\n外海今天晚上的浪有多高，尼可沒有念，他只是看了一下窗子外面。\n\n拉斯把鍋子從頭上拿下來了，抱在肚子前面。\n\n「問他們，」他說，「現在看得到嗎？」\n\n尼可打過去。停。一，二，三，四。\n\n“Yes, we can.”\n\n過了一下，又一句。這一句打得比較慢，像換了一個人打，打錯兩次。\n\n“We can see it. Mom says I can sleep now.”\n\n大蛾趴在窗臺上，觸角低低的，碰到玻璃。牠看著那一點光，看它閃完，看它變成一點點，慢慢往港口這邊過來。牠把右邊翅膀往旁邊挪了挪，雖然那裡本來就沒有擋到。\n\n「那個小孩，」小龍說，「是今天晚上第一個睡著的。」\n\n「第二個。」拉斯說，指指樓梯下面。",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "las",
+      "text": "不能怪牠。喊太亮的，我喊得最大聲。戴著鍋子喊的，還有回音。",
+      "en": "Don't blame the moth. I shouted the loudest. I had a pot on my head, so I shouted everything twice.",
+      "listen": "loudest",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "大家坐在地板上休息。大蛾把一片翅膀墊在大燈旁邊，尼可發現銅座底下有一圈刻痕，被灰塵塞滿了。他用袖子擦，擦出字來。銅座的一邊，還有三組小小的洞，一組四個，排成方形，洞裡面都是鏽。",
+      "en": "You all sat down on the floor. Nico rubbed the dust off the foot of the lamp, and there were words under it. On one side of the metal, there were also three groups of small holes. Each group had four holes, in a square.",
+      "listen": "holes",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "刻在燈座底下的字",
+      "text": "（要趴著看。刻的人不只一個，刻的日子隔了很多年。）\n\n【最上面一圈，海語，刻得最深】\n“The light is for the people who are still out there.”\n（這盞燈，是給還在外面的人的。）\n\n【底下，另一個人刻的】\n屋子裡的人也要睡覺。\n我量過了。站在燈旁邊，把看得見的房子全部圈起來，從最東邊的一間，到最西邊的一間，一百二十度。\n剩下的全部是海。\n我在這一百二十度裝了三塊木板，鎖在這三組洞上，離燈火一隻手臂遠，不可以再近。船看得見，我媽媽也睡得著。\n\n【再底下，字比較新，歪歪的】\n修倉庫那年沒有木頭，木板先借走了。用完會還。\n\n【旁邊，很小，不知道誰刻的】\n借的人搬走了。木板呢？\n有人看到，請拿回來。三塊，厚的，一塊四個洞，洞在角落。不可以拿去燒。\n\n【最下面，刻得最淺，像用指甲刮的】\n我找過床底下、船底下、羊底下。\n羊是別人的，牠很生氣。\n沒有木板的日子，我用毯子遮。毯子會熱，會冒煙，差一點出事。不可以學我。\n後來我就叫大家把窗子關好。大家罵了我一個冬天。",
+      "questions": [
+        {
+          "id": "q6-lamp-too-bright-p02-1",
+          "level": "infer",
+          "prompt": "朝岸的木板裝上去以後，一圈三百六十度裡面，海上的船看得見燈的有多少？",
+          "choices": [
+            "三分之一，因為木板占了三塊",
+            "二分之一，因為岸上和海上各一半",
+            "三分之二，兩百四十度沒遮",
+            "全部，因為燈的光會繞過木板"
+          ],
+          "answer": 2,
+          "explanation": "三百六十減一百二十，是兩百四十。兩百四十是三百六十的三分之二。船都在那三分之二裡。"
+        },
+        {
+          "id": "q6-lamp-too-bright-p02-2",
+          "level": "infer",
+          "prompt": "那三塊木板，現在最可能變成什麼樣子？要從哪裡找起？",
+          "choices": [
+            "早就沉到海底了，要請很會游泳的人去撈",
+            "被刻字的人帶走了，要寫信去問",
+            "還藏在燈室裡，要把地板一片一片翻開找",
+            "被誰拿來用，找角落有四個洞的厚木板"
+          ],
+          "answer": 3,
+          "explanation": "刻字說「借走了」，沒有說壞掉。厚厚的、角落有洞，會有人覺得很好用，說不定天天都看得到。"
+        }
+      ],
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "拉斯趴著看完，很久沒有爬起來。你以為他終於睡著了。後來他坐起來，臉上的表情，跟他發現湯裡有一隻襪子的那一天一樣。他把鍋子戴回頭上，說他要下去一趟，叫你們跟他來，不要問。",
+      "en": "Las read the last line. He didn't get up for some time, and you thought he had fallen asleep at last. Then he sat up and put the pot back on his head. \"I have to go downstairs,\" he said. \"Come with me, and don't ask.\"",
+      "listen": "downstairs",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "拉斯的廚房牆上，掛著三塊砧板，又厚又重，一塊切魚，一塊切菜，一塊切洋蔥，掛在釘子上，四個角落各有一個洞。他說他剛來的時候在倉庫找到的，心裡還想，誰這麼體貼，連掛的洞都打好了，還打了四個。",
+      "en": "Three thick boards hung on the kitchen wall. One was for fish, one for vegetables, and one for onions. Each had four holes in the corners. \"I found them in the storeroom,\" said Las. \"I thought somebody had made the holes for me.\"",
+      "listen": "corners",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "las",
+      "text": "我用它們切了好幾萬顆洋蔥。我每天都在喊燈怎麼不亮，燈亮了，我又喊怎麼這麼亮。……原來答案在我的砧板上。",
+      "en": "I've cut thousands of onions on them. All these years, I asked why the lamp was dark. Then tonight, I asked why it was so bright. And the answer was hanging in my kitchen.",
+      "listen": "answer",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那個洋蔥的，裝上去以後，燈會不會流眼淚？",
+      "en": "If you put the onion board up there, will the lamp start to cry?",
+      "listen": "onion",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "外面，修帆的人和晒網小屋的人也來了，肩膀上扛著一大捲破帆布。他們說睡不著，兩個人就縫起來了，縫了一塊窗簾，掛上去，黑得連自己的手都找不到，可以睡，不過早上醒來不知道是早上。他們問大家要不要。",
+      "en": "Outside, two neighbors came along with a big roll of old sail. \"We couldn't sleep, so we made a curtain,\" they said. \"It's wonderful. The room is so dark that you can't find your own hand. Does anyone want one?\"",
+      "listen": "curtain",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "nico",
+      "text": "木板裝回去，岸上就全黑了。晚一點回來的人，要自己提燈。……不裝，碼頭整夜都看得見路，可是每一家都要自己掛窗簾。",
+      "en": "If the boards go back, the whole shore will be dark. People who come home late must carry a lamp. If they don't, the pier stays bright all night, but every house needs its own curtains.",
+      "listen": "shore",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "天快亮了，來的人越來越多，坐滿了長椅，坐到地上去。每個人都打呵欠，一個傳一個，傳到小龍那裡，火星都打出來了。有人說要黑，有人說要亮。上夜班的人說，亮著，他走路就不會掉到水裡。大家看你。",
+      "en": "More and more people came and sat on the ground. A yawn went from one to the next, all the way around to the dragon. Some wanted the dark. Some wanted the light. Then they all looked at you.",
+      "listen": "yawn",
+      "next": "ch1"
+    },
+    "ch1": {
+      "type": "choice",
+      "prompt": "今天晚上，要怎麼睡？",
+      "options": [
+        {
+          "text": "三塊木板還給大燈，岸上就讓它黑",
+          "next": "d01a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-boards-back"
+            }
+          ]
+        },
+        {
+          "text": "燈就這樣亮著，每家自己掛窗簾",
+          "next": "d01b"
+        }
+      ]
+    },
+    "d01a": {
+      "type": "narration",
+      "text": "天亮以後，大燈熄了，涼了，尼可和船工才把木板裝上去，孩子站在門口遞釘子。四個洞，一個也不差，連切魚的那一塊都對得準準的。大蛾繞著看了一圈，停在切洋蔥的那塊木板後面，那裡最暗，牠把翅膀收起來，馬上就睡著了。",
+      "en": "In the morning, when the lamp was cold, Nico and the dockworker put the boards back. You passed them the nails from the door. Every hole matched. The moth sat down behind the onion board and fell asleep at once.",
+      "listen": "matched",
+      "next": "d02"
+    },
+    "d01b": {
+      "type": "narration",
+      "text": "修帆的人在石階旁邊擺了一張桌子，帆布一捲，剪刀兩把，天還沒有全亮，隊伍就排到木樁那邊了。每一家的窗子都不一樣大，大家拿繩子量好了帶來。有一個人量了門，有一個人量的是狗屋，他說狗也沒有睡。",
+      "en": "The sailmaker put a table by the steps. Before the sun was up, a long line of people stood there with pieces of string to show how big their windows were. One man had measured his dog's house. \"He didn't sleep, either,\" he said.",
+      "listen": "string",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "las",
+      "text": "都不要走！反正沒有人睡，我來煮粥。……鍋子拿來。不是這一個，這一個是戴的。算了，就這一個。",
+      "en": "Don't go home, anyone! Nobody's sleeping, so I'll cook some rice soup. Give me a pot. No, not that one. That's my hat. Oh, never mind. That one will do.",
+      "listen": "cook",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "……早。我睡得好好。你們怎麼都在這裡？",
+      "en": "Good morning. I slept so well. Why are you all here?",
+      "listen": "slept",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "石階上坐了一長排的人，端著碗，頭髮亂七八糟，全部轉過頭看著她。誰也不知道要從哪裡說起。數海鷗的女孩想說，才說了一個「有」字，就打了一個好大的呵欠。拉斯舀了一碗粥，遞給瑪芮，粥裡有一股淡淡的，鍋子戴了一整夜的味道。",
+      "en": "A long row of tired people turned and looked at her. No one knew where to begin. The gull girl opened her mouth to explain, but only a huge yawn came out. Las gave Maree a bowl.",
+      "listen": "explain",
+      "next": "br"
+    },
+    "br": {
+      "type": "branch",
+      "if": {
+        "flag": "q6-boards-back"
+      },
+      "then": "z1",
+      "else": "z2"
+    },
+    "z1": {
+      "type": "ending",
+      "endingId": "boards-back",
+      "title": "切洋蔥的砧板回塔頂上班了",
+      "entry": "遮燈的是一隻大蛾，牠聽見我們喊太亮，就飛來飛去替我們遮，把南邊的光也遮掉，船就看不見燈了。三塊砧板本來就是燈的木板，裝回去以後，岸上黑黑的，海上亮亮的。晚回來的人要自己提燈，所以每一家門口都掛著一盞。瑪芮說塔頂有洋蔥的味道，尼可說，那是大家睡得很好的味道。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 8
+        }
+      ]
+    },
+    "z2": {
+      "type": "ending",
+      "endingId": "curtains",
+      "title": "窗簾攤第一天就排到木樁",
+      "entry": "燈還是那麼亮，一亮，一暗，跟海上聊天聊到天亮。每家的窗簾都是破帆縫的，有的上面還有船的號碼，從外面看，碼頭像停了四十條船。沒有人喊太亮，蛾也不用飛了。上夜班的人現在走路都抬著頭。海鷗沒有窗簾，牠們自己想了辦法，全部搬到塔的背面去睡，數海鷗的女孩每天要多走一百步。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 8
+        }
+      ]
+    }
+  }
+}

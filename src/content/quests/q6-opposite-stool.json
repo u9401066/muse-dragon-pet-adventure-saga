@@ -1,0 +1,492 @@
+{
+  "questId": "q6-opposite-stool",
+  "title": "老婆婆要找對面的凳子",
+  "curriculum": [
+    "國 Ac-III-3",
+    "綜 Cc-III-4"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "scale-tower",
+  "giver": "佩格揹來的老婆婆",
+  "note": "老婆婆要去對門村，約瑟就住在對門村。本來三句話就能講完，他們卻吵了一個晚上。",
+  "needs": [
+    "done:m6-three-keys"
+  ],
+  "cast": {
+    "stool-granny": "佩格揹來的老婆婆",
+    "joseph": "約瑟",
+    "joanna": "喬安",
+    "peg": "佩格"
+  },
+  "beats": [
+    {
+      "object": "stool-granny",
+      "at": "a01",
+      "objective": "十二月十七日夜裡，門房傳出好大的聲音。老婆婆說約瑟是假的，去勸一勸"
+    }
+  ],
+  "adds": [
+    {
+      "id": "stool-granny",
+      "kind": "npc",
+      "sprite": "elder",
+      "name": "佩格揹來的老婆婆",
+      "at": [
+        13,
+        6
+      ],
+      "when": "before",
+      "talk": [
+        "對門村的人最愛講話了，我朋友一封信寫八頁。那個人從剛才到現在，只講了四個字。"
+      ]
+    },
+    {
+      "id": "joseph",
+      "kind": "npc",
+      "sprite": "elder",
+      "name": "約瑟",
+      "at": [
+        15,
+        6
+      ],
+      "when": "before",
+      "talk": [
+        "對面好。……等。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "letter-box",
+      "talk": [
+        "箱子上寫著：「往南，隔天出發。」下面新釘了一塊小木牌：「往對門村的，請寫清楚是單號還是雙號。」"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "太陽每天換位子",
+    "kind": "why",
+    "text": "太陽從東邊出來，這句話只說對了一半。夏天，它從東邊偏北的地方升起，冬天從東邊偏南的地方升起，只有春分和秋分前後，才差不多在正東。所以同一扇朝東的窗戶，冬天晒得到床，夏天可能只晒得到地板。你可以挑一扇早上有太陽的窗戶，在地上貼一小塊膠帶，記下早上七點半光照到哪裡，寫上日期，一個月以後再看一次。看地上的光就好，眼睛不要直接看太陽。",
+    "sketch": [
+      "夏天偏北",
+      "冬天偏南",
+      "在地上貼一塊"
+    ],
+    "sources": [
+      "https://www.hko.gov.hk/tc/education/astronomy-and-time/astronomy/00736-Understanding-the-Sun-Path-The-Figure-8-in-the-Sky.html"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "十二月十七日夜裡，佩格揹來的老婆婆坐在門房，兩隻腳泡在一盆溫水裡，腳趾頭還紅紅的。約瑟坐在她對面。他一輩子不愛說話，今天從早到晚只說了「對面好」跟「等」。現在，連喬安都放下抹布，跑到門口來聽。",
+      "en": "It is the night of December seventeenth. The old woman Peg carried here is sitting with her feet in a tub of warm water, and Joseph is sitting across from her. He never says much. All day long, he has said nothing but \"Hello, over there\" and \"Wait.\" But now even Joanna has put down her cloth to come and listen.",
+      "listen": "tub",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "stool-granny",
+      "text": "他說他住在對門村。假的！我朋友就住在對門村，她寫信給我寫了四十年，村子裡有幾隻雞我都知道！",
+      "en": "He says he comes from Opposite. He's lying! My friend lives there. She has written to me for forty years. I even know how many hens they've got!",
+      "listen": "lying",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "joseph",
+      "text": "……妳問。",
+      "en": "Ask me, then.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "stool-granny",
+      "text": "好！早上坐在門口剝豆子，太陽晒哪裡？",
+      "en": "All right! You sit at your door in the morning, shelling beans. Where do you feel the sun?",
+      "listen": "beans",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "joseph",
+      "text": "臉。",
+      "en": "On my face.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "stool-granny",
+      "text": "不對！早上門口是陰的，下午才晒臉！……好，那你家門口是什麼？",
+      "en": "Wrong! There's no sun at the door in the morning. It only gets there in the afternoon! Well then, what do you see from your door?",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "joseph",
+      "text": "山。隔著一條溪谷，好大一座。",
+      "en": "A mountain. A big one, across the valley.",
+      "listen": "mountain",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "stool-granny",
+      "text": "河！門一打開就是河！……你們看，他兩題都答錯。",
+      "en": "The river! You open the door, and there's the river! You see? He got both of them wrong.",
+      "listen": "river",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "joseph",
+      "text": "沒有錯。妳說的是對面。",
+      "en": "I'm not wrong. You're talking about the other side.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "stool-granny",
+      "text": "誰的對面？",
+      "en": "The other side of what?",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "joseph",
+      "text": "我的。",
+      "en": "Of me.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "stool-granny",
+      "text": "你的對面坐著我！",
+      "en": "I'm on the other side of you!",
+      "listen": "side",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "小龍的頭轉過來又轉過去，轉到後來要用爪子扶著。約瑟深深吸了一口氣，你從來沒有看過他準備講這麼長的話。他說，對門村本來是一條街，單號一排，雙號一排，門對著門。四一四年，大水把中間的街沖走了，單號往西邊山上搬，雙號往東邊河邊搬。",
+      "en": "The dragon looks from one to the other until he has to hold his own head still. Joseph takes a deep breath. \"It used to be one street,\" he says. \"Odd numbers on one side, even numbers on the other. In four fourteen, a flood took the street away. We moved west, up the mountain. They moved east, to the river.\"",
+      "listen": "flood",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "narration",
+      "text": "說完，他喝了一大口水。老婆婆擦乾腳，套上襪子，湊過來聽。你拿一塊木炭，在地上畫了兩排房子，單號的門朝東，雙號的門朝西，中間空著一大塊。約瑟說，從一號走到二號，現在要走六天，街寬了一點。隔了這麼遠，門還是對著門。",
+      "en": "Then he drinks a whole cup of water, as if he has walked for miles. The old woman dries her feet and comes closer. You take a piece of charcoal and draw two rows of houses on the floor. One row looks east, and the other looks west. \"It takes six days to cross the street now,\" says Joseph. \"It got a little wider.\" But the doors still face each other.",
+      "listen": "charcoal",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "choice",
+      "prompt": "老婆婆的朋友，門口早上是陰的，下午才晒得到太陽。她住在哪裡？",
+      "options": [
+        {
+          "text": "單號那一排",
+          "next": "a16x"
+        },
+        {
+          "text": "雙號那一排",
+          "next": "a16"
+        },
+        {
+          "text": "兩排中間的那條街",
+          "next": "a16y"
+        }
+      ]
+    },
+    "a16x": {
+      "type": "narration",
+      "text": "你請約瑟站在單號的門口，面朝東，把燈放在東邊當早上的太陽。燈照在他的臉上，亮得他瞇起眼睛。他說對，每天早上都是這樣。那就不是這一排了。老婆婆自己站到另一排的門口去。",
+      "en": "You ask Joseph to stand at a door in the odd row. You hold up a lamp in the east for the morning sun. It shines right in his face, and he shuts his eyes. \"Every morning,\" he says. So it can't be this row. The old woman goes to stand at a door in the other one.",
+      "listen": "lamp",
+      "next": "a16"
+    },
+    "a16y": {
+      "type": "narration",
+      "text": "你的手指放在中間空白的地方。約瑟搖搖頭，說那裡現在是一條很深的溝，只有水，還有一隻很兇的鵝。你把燈舉起來當太陽，老婆婆站起來，兩排房子的門口都去站站看，看燈什麼時候照到她的臉。",
+      "en": "You point at the empty place in the middle. \"There's nothing there now but water,\" says Joseph, \"and a very angry goose.\" So you hold up a lamp for the sun. The old woman tries standing at a door in each row, to see when the light falls on her face.",
+      "listen": "goose",
+      "next": "a16"
+    },
+    "a16": {
+      "type": "narration",
+      "text": "她站在雙號的門口，面朝西。燈在東邊，她的臉暗暗的。你把燈繞到西邊，當成下午，她的臉一下子亮了。她說，對，就是這樣。然後她看見了，正對著她的是約瑟。原來你是對面，她說。約瑟點點頭，說他一開始就講了。喬安用袖子摀住嘴巴。",
+      "en": "She stands at a door in the even row. While the lamp is in the east, her face stays dark. You carry it around to the west for the afternoon, and her face lights up. \"Yes!\" she says. \"Just like that!\" Then she sees who is standing right in front of her. \"Oh,\" she says slowly. \"So you're the other side.\" \"That's what I said,\" says Joseph. Joanna covers her mouth with her sleeve.",
+      "listen": "covers",
+      "next": "a17"
+    },
+    "a17": {
+      "type": "line",
+      "speaker": "stool-granny",
+      "text": "那她住幾號？……我不知道。我寫信只寫「對門村，煮飯會燒焦的那一位」，每次都寄得到。",
+      "en": "So what's her number? I don't know. I just write, \"To the one who burns her dinner, Opposite.\" It always gets there.",
+      "listen": "burns",
+      "next": "a18"
+    },
+    "a18": {
+      "type": "narration",
+      "text": "她從衣服最裡面拿出一包信，用一條藍布條綁著，邊邊都摸得毛毛的。四十年前，她在市集跟一個女孩同桌吃麵，那個女孩先替她拉開凳子，說了一聲對面好，兩個人就聊到收攤。後來再也沒有見過面，只有寫信。",
+      "en": "From inside her coat, she takes out a bundle of letters tied with a strip of blue cloth. Forty years ago, she sat down at a market to eat a bowl of noodles. A girl pulled out the stool for her and said, \"Hello, over there.\" They talked until the market closed. They never met again. But they write.",
+      "listen": "noodles",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "她寫來的信，挑幾封",
+      "text": "【四〇二年　春】\n我家對面有一張凳子，每天吃飯，那邊的人也幫我拉開一張。我今天飯又燒焦了，她從對面聞到，端了一碗過來。她沒有笑我，她是走到門口才笑的。\n\n【四一四年　春】\n隔壁的狗又跑過街去，偷了人家一隻藍襪子。對面的隔壁那一位，在門口罵了一個下午，狗在我家床底下聽。妳不要說出去。\n我們這一排，再過去就沒有人家了，所以狗只能躲我這裡。\n\n【四一四年　秋】\n今年搬家，忙，寫短一點。新家門口有河。早上陰陰的，很舒服，下午晒得要命。飯沒有燒焦，因為沒有心情煮。\n\n【四一五年　春】\n妳問我，對面的人好不好。\n我今天要去劈柴。\n\n【四一五年　秋】\n妳又問了一次。\n我還在劈柴。\n\n【四二八年　夏】\n我對面還是放著一張凳子。空的。鄰居問我為什麼不收起來，我說，收起來，我就不知道要對誰吃飯了。\n\n【四二九年　春】\n有一件大事！我去年冬天才知道的，寫了三張紙都講不清楚。等我把事情弄明白，秋天那封信，一次告訴妳。妳要坐著看。\n飯燒焦了兩次，都是因為想這件事。\n\n（旁邊有老婆婆的字，寫得很用力。）\n九月，沒有信。十月，沒有信。十一月，我把鞋子拿出來補。\n腳是我的，路是大家的，走看看。",
+      "questions": [
+        {
+          "id": "q6-opposite-stool-p01-1",
+          "level": "infer",
+          "prompt": "四一五年，她連著兩次回信都說在劈柴。真正的意思是什麼？",
+          "choices": [
+            "她搬到河邊以後，柴比以前更難找了",
+            "她住的那一排，規定秋天每一家都要劈柴",
+            "她不想再寫信，隨便找一件事來說",
+            "她以為對面的人都不在了，說不出口"
+          ],
+          "answer": 3,
+          "explanation": "大水以後，兩邊都以為對方沒有活下來。約瑟那一排的人，還有蘇菲那一排的人，人家一問起，他們就說要去劈柴。"
+        },
+        {
+          "id": "q6-opposite-stool-p01-2",
+          "level": "infer",
+          "prompt": "四二九年春天說的「大事」，最可能是哪一件？",
+          "choices": [
+            "她家的飯從今以後終於不會燒焦了",
+            "她要搬回以前那條街去住",
+            "對面那一排的人，原來都還在",
+            "隔壁的狗把藍襪子還回來了"
+          ],
+          "answer": 2,
+          "explanation": "去年冬天，約瑟和蘇菲在通鋪碰了面，兩邊才知道對方都活著。這件事很大，三張紙寫不完。"
+        },
+        {
+          "id": "q6-opposite-stool-p01-3",
+          "level": "interpret",
+          "prompt": "她說收起凳子，「我就不知道要對誰吃飯了」。那張空凳子，對她來說是什麼？",
+          "choices": [
+            "留給外地客人坐的位子",
+            "替一個人留著的位子",
+            "一件捨不得丟的舊東西",
+            "用來提醒自己不要燒焦飯"
+          ],
+          "answer": 1,
+          "explanation": "她每天對著它吃飯，就像對面還有人。凳子空著，位子卻不是隨便誰的。"
+        }
+      ],
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "約瑟把四一四年春天那一封拿起來，看著「藍襪子」三個字，看到嘴角動了一下。偷襪子的，是二號的狗，襪子是一號的，一號到現在都還在氣。去年冬天，兩邊的人好不容易碰了面，一整個晚上講的都是這種事，整張桌子的人都聽到了。",
+      "en": "Joseph picks up the letter with the blue sock in it. The corner of his mouth moves. \"That was the dog at number two,\" he says. \"And it was number one's sock. He's still angry about it.\" Last winter, the two sides met again and talked all night about dogs and socks. A whole table of people heard it.",
+      "listen": "corner",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "choice",
+      "prompt": "二號的狗住在她「隔壁」，過了二號，那一排就沒有人家了。她住幾號？",
+      "options": [
+        {
+          "text": "三號",
+          "next": "b03x"
+        },
+        {
+          "text": "四號",
+          "next": "b03"
+        },
+        {
+          "text": "六號",
+          "next": "b03y"
+        }
+      ]
+    },
+    "b03x": {
+      "type": "narration",
+      "text": "你指著三號，約瑟搖搖手指。三號在他們這一排，門對著她的門，她的飯燒焦了，就是三號聞到的。你在地上把雙號那一排重新數一次，二，四，六。二號在最邊邊，隔壁只有一家。",
+      "en": "You point at number three. Joseph shakes his head. Three is an odd number, so it's in his own row. When her dinner burned, that was the house that could smell it. You count the other row again. Two, four, six. Number two is at the very end, so there is only one house next to it.",
+      "listen": "row",
+      "next": "b03"
+    },
+    "b03y": {
+      "type": "narration",
+      "text": "你指著六號，約瑟搖搖頭。六號跟二號中間還隔著一家，狗要多跑一個門，才躲得進去。二號在最邊邊，再過去就沒有人家，所以跟牠做鄰居的，只有一戶。你在地上那個小方格裡，寫了一個字。",
+      "en": "You point at number six. Joseph shakes his head. There is another house in between. Number two is at the very end of the row, so that dog has only one neighbor. You write a number inside the little square on the floor.",
+      "listen": "neighbor",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "joseph",
+      "text": "四號。……去年蘇菲說，四號一年燒壞兩個鍋子。我們那邊的三號聽了，笑到坐在地上，後來就哭了。",
+      "en": "Number four. Last winter, Sophie told me that number four burns two pots a year. When I got home, I told number three. She laughed so hard she had to sit down. And then she cried.",
+      "listen": "pots",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "老婆婆低著頭，用手指把那個小方格描了一遍。寄了四十年的信，她今天才知道是四號。她問，那四號現在好不好？約瑟張開嘴，又閉起來。去年冬天還好好的，十月蘇菲來數麥子，大家忙著搬袋子，他沒有問到。他不知道，就說不知道。",
+      "en": "The old woman draws her finger around the little square on the floor. After forty years of letters, she has a number at last. \"And is she well?\" she asks. Joseph opens his mouth and shuts it again. Last winter, she was. In October, Sophie was here, but everyone was carrying sacks, and he never asked. \"I don't know,\" he says.",
+      "listen": "square",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "沒有人說話，爐子裡的柴爆了一聲。約瑟站起來，走到門口，把他早上放在石階上的那張空凳子拿進來，上面還有雪。他用袖子擦乾淨，放在桌子的另一邊，拉開，請她坐。他自己坐回這一邊，手放在膝蓋上。",
+      "en": "Nobody speaks. A piece of wood cracks in the stove. Joseph goes out to the steps and comes back with the empty stool that he set there this morning. There is still snow on it. He wipes it dry with his sleeve, puts it on the other side of the table, and pulls it out for her.",
+      "listen": "sleeve",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "joseph",
+      "text": "對面好。",
+      "en": "Hello, over there.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "老婆婆坐下來，兩隻腳碰到地。她先看桌子，再看對面的人，把手放在桌面上，摸了摸，又放回去。佩格端著湯站在旁邊，不敢走過去，怕湯灑出來，也怕吵到他們。",
+      "en": "The old woman sits down, and both her feet touch the floor. She looks at the table, and then at the man across from her. She lays her hand on the table for a moment. Peg stands there with the soup, and she doesn't dare to take another step.",
+      "listen": "dare",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "stool-granny",
+      "text": "就是這樣，沒有錯。……可是人不對。",
+      "en": "Yes. This is just how it was. But you're the wrong person.",
+      "listen": "wrong",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "joseph",
+      "text": "嗯。我對面，本來也不是妳。",
+      "en": "I know. You're not mine, either.",
+      "next": "b09b"
+    },
+    "b09b": {
+      "type": "line",
+      "speaker": "peg",
+      "text": "對不起……湯會涼。你們先喝，喝完再說。",
+      "en": "Sorry. The soup is getting cold. Drink first, and then you can talk.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "兩個人看著對方，忽然都笑了。佩格把湯放下來，一人一碗。老婆婆喝了一口，夾起一片有洞的高麗菜，說蟲比她先吃過了，蟲很會挑。喝完，她把信一封一封綁回去，說她明天就要出發，喬安馬上把她的鞋子收走了。",
+      "en": "They look at each other, and suddenly they both laugh. Peg puts down the soup, a bowl for each of them. The old woman lifts out a piece of cabbage with a hole in it. \"A worm got here before me,\" she says. \"It has good taste.\" Then she ties up her letters and says that she is leaving in the morning. Joanna takes away her shoes at once.",
+      "listen": "cabbage",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "joanna",
+      "text": "妳的腳都還沒有好，誰說妳可以走？先養幾天，等達克看過路。……妳也要先想好，是要往哪裡走。",
+      "en": "With those feet? You're not going anywhere until they're better and Dirk has checked the road. While you're waiting, you can decide where you want to go.",
+      "listen": "decide",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "往東的路，要到春天才會通。約瑟想了想，說西邊有車，他可以帶她去見三號。三號跟四號對面坐了幾十年，四號的事，沒有人比她更清楚。老婆婆聽完，望著門口的信箱，過了一下，轉過頭來，問你會怎麼做。",
+      "en": "The road to the east is closed until spring. \"There's a cart going west,\" says Joseph. \"You could come and meet number three. She sat across from your friend for years. Nobody knows her better.\" The old woman looks out at the letter box by the door. Then she turns to you. \"What would you do?\"",
+      "listen": "closed",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "choice",
+      "prompt": "春天以前，去不了東邊。",
+      "options": [
+        {
+          "text": "「先去西邊，跟三號一起過冬。春天，兩個人一起去找她。」",
+          "next": "c01a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-stool-west"
+            }
+          ]
+        },
+        {
+          "text": "「住在這裡等。先寫一封信，跟春天第一輛車走。」",
+          "next": "c01b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-stool-wait"
+            }
+          ]
+        }
+      ]
+    },
+    "c01a": {
+      "type": "narration",
+      "text": "過了幾天，她的腳好了，雪也停了，達克看過往西的路，她才坐上車，約瑟在旁邊走，走一段就問她冷不冷。到了山上，三號的桌子對面，凳子已經拉開了。她們一整個冬天都在講同一個人，講到燒焦的飯，連鄰居都跑來聽。",
+      "en": "A few days later, her feet are better, and the snow has stopped. Dirk checks the road, and she rides west in the cart, with Joseph walking beside her. When they get there, number three has already pulled out a stool. All winter long, the two of them talk about the same person. When they get to the burned dinners, even the neighbors come to listen.",
+      "listen": "rides",
+      "next": "c02"
+    },
+    "c01b": {
+      "type": "narration",
+      "text": "老婆婆當天晚上就寫信問四號好不好，寫了八頁，要等春天第一輛往東的車。喬安在門房給她鋪了一張床。她閒不住，每天到煮湯的棚子裡挑菜，嫌巴特切得太大塊。巴特說她很煩，過了兩天，又跑來問她蘿蔔要切多大。",
+      "en": "The old woman writes to number four that very night. \"Are you well?\" she asks, and it takes her eight pages. The letter will go with the first cart in spring. Joanna makes up a bed for her by the stove, but she can't sit still. Every day, she washes greens in the soup shed and tells Bart that his pieces are too big. \"What a pain she is!\" says Bart. Two days later, he comes to ask her how big a radish should be.",
+      "listen": "pain",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "不過那都是後來的事。那天晚上，睡覺以前，約瑟走過來，跟你借一枝筆。他這輩子沒有寄過信。他弟弟搬到東邊那麼久，他每次都說，等見了面再講就好。他坐在燈下，寫一個字，停一下，寫了三個字，就把紙摺起來。",
+      "en": "But that all comes later. That night, before bed, Joseph comes to borrow a pen. He has never sent a letter in his life. He sits under the lamp. He writes a word, and stops, and writes another. Then he folds up the paper. It is a very short letter.",
+      "listen": "folds",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "你替他在外面寫地址，對門村，東邊，雙號，四號。信要等春天的車才會走，他還是現在就投進箱子裡，彎下腰，聽不見掉下去的聲音。老婆婆問他寫了什麼。他說沒有什麼，就是跟人家打一聲招呼。你在摺起來以前看到了，寫的是「對面好」。",
+      "en": "You write the address for him. \"Opposite. East side. Number four.\" It won't leave until spring, but he drops it in the box right away. He bends down to listen, but there isn't a sound. \"What did you write?\" asks the old woman. \"Not much,\" he says. \"I just said hello.\" You saw it before he folded it. It said, \"Hello, over there.\"",
+      "listen": "address",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "branch",
+      "if": {
+        "flag": "q6-stool-west"
+      },
+      "then": "x01",
+      "else": "x02"
+    },
+    "x01": {
+      "type": "ending",
+      "endingId": "stool-west",
+      "title": "四號的對面",
+      "entry": "老婆婆找了四十年的朋友，住在對門村東邊，四號。約瑟住西邊，坐在她對面吃飯的人，不對。冬天她去了西邊，跟三號一起等春天。秋天那封信為什麼沒有來，還不知道。約瑟寄了一封信，寫了三個字。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        }
+      ]
+    },
+    "x02": {
+      "type": "ending",
+      "endingId": "stool-wait",
+      "title": "寄到東邊四號的信",
+      "entry": "佩格揹來的老婆婆問了約瑟兩題，說他是假的。她要找的朋友，寫了四十年的信，從來沒有說自己住幾號。我們從藍襪子推出來是四號。她寫了八頁的信問四號好不好，留在衡塔挑菜，等春天的車。秋天那封信為什麼沒有來，還不知道。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        }
+      ]
+    }
+  }
+}

@@ -25,7 +25,8 @@ test('四年級雞舍、水尺、腳印、黃鳥與通風口跟著支線進度�
     expect(last).toBe(first+(id==='qb-cage'?'-singing':id==='qb-vent'?'-clear':''));
     for (const k of [first,last]) {
       expect(zoneSheets([first])).toContain(k);
-      expect(packs['map-g4-stops']).toContain(SHEETS[k]!.url);
+      // 三區的小圖合計超過上限時，會各自留在原區的圖包
+      expect(['map-g4-stops','map-seven-wells','map-evening-bell','map-cloud-pasture'].flatMap(name=>packs[name]??[])).toContain(SHEETS[k]!.url);
     }
   }
 });

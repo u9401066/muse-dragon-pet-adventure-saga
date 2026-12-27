@@ -1,3 +1,5 @@
+import { fitting, inherits, templates } from '../../assets/battle/worn/templates.ts';
+import { adjust, equipped } from '../../assets/battle/worn/placement.ts';
 import { thread } from '../../assets/battle/worn/thread.ts';
 import { gentle } from '../../assets/gentle/mode.ts';
 import { familiar } from '../../assets/gentle/display.ts';
@@ -432,10 +434,14 @@ const blades: Readonly<Record<string, [number, number, number, number]>> = {
   'debt-sword': [188, 307, 497, 21],
   'granary-watch-blade': [146, 354, 493, 13],
 };
+export function bladeOf(id: string) {
+  const parent = inherits(id);
+  return templates[id]?.blade ?? blades[id] ?? (parent ? templates[parent]?.blade ?? blades[parent] : undefined);
+}
 /** 原畫的手指與握柄留在前景。沿著劍鍔朝握柄留一小段，僅顯示替換的劍身和護手。
  * 戰鬥畫布與行囊 CSS 共用同一組邊界，座標為商品圖寬高的比例。 */
 export function bladeClip(item: Worn): readonly (readonly [number, number])[] | undefined {
-  const points = blades[item.id];
+  const points = bladeOf(item.id);
   if (!points) return undefined;
   const [gx, gy, tx, ty] = points;
   const slope = (tx - gx) / (gy - ty);
@@ -443,18 +449,25 @@ export function bladeClip(item: Worn): readonly (readonly [number, number])[] | 
   return [[0, 0], [1, 0], [1, 1], [(1 - left) / slope, 1], [0, left]];
 }
 
-export function mountOf(texture: string, item: Worn): Mount | undefined {
+export function baseMount(key: string, item: Worn): Mount | undefined {
   if (bodyPiece(item)) return undefined;
-  const slot = item.id === 'guard-scarf' ? 'scarf' : item.slot;
-  const mount = mounts[texture.replace(/^actor-/, '').replace(/^(juvenile|young|adult|ancient)-[a-z]+-/, '$1-')]?.[slot];
-  // 戰鬥中的大龍著色圖以原尺寸一半合成，位置與配件大小跟著換算。
-  if (mount && texture.includes('-glaze-')) return { ...mount, x: mount.x / 2, y: mount.y / 2, width: mount.width / 2 };
+  const slot = (inherits(item.id) ?? item.id) === 'guard-scarf' ? 'scarf' : item.slot;
+  const mount = mounts[key]?.[slot];
   if (!mount || slot !== 'weapon') return mount;
   // 商品圖上劍身朝右上方，旋轉後讓劍鍔到劍尖對準底圖。
-  const [gx, gy, tx, ty] = blades[item.id] ?? [145, 361, 476, 32];
+  const [gx, gy, tx, ty] = bladeOf(item.id) ?? [145, 361, 476, 32];
   const dx = tx - gx, dy = ty - gy;
   return {
     ...mount, originX: gx / 512, originY: gy / 512,
     angle: mount.angle - Math.atan2(dy, dx), width: mount.width * 512 / Math.hypot(dx, dy),
   };
+}
+
+/** 校正以完整原畫為準，戰鬥和行囊共用；著色龍最後才縮成一半。 */
+export function mountOf(texture: string, item: Worn): Mount | undefined {
+  const key = texture.replace(/^actor-/, '').replace(/^(juvenile|young|adult|ancient)-[a-z]+-/, '$1-');
+  const origin = baseMount(key, item);
+  if (!origin) return;
+  const m = adjust(origin, fitting(equipped, item.id, key));
+  return texture.includes('-glaze-') ? { ...m, x: m.x / 2, y: m.y / 2, width: m.width / 2 } : m;
 }

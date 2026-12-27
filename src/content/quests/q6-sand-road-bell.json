@@ -290,8 +290,8 @@
     "a10": {
       "type": "narration",
       "text": "外礁離岸邊九百公尺。溼沙子不好走，一分鐘大約走四十五公尺，去一趟要二十分鐘，回來也要二十分鐘。你拿起掉在地上的一小截炭筆，在桶子上算給大家看。今天的水，從十一點十分往前數七十五分鐘，往後數七十五分鐘。",
-      "en": "The reef was nine hundred metres away. On wet sand, you could walk about forty-five metres in a minute. So it would take twenty minutes each way. You did the sums on a bucket.",
-      "listen": "metres",
+      "en": "The reef was nine hundred meters away. On wet sand, you could walk about forty-five meters in a minute. So it would take twenty minutes each way. You did the sums on a bucket.",
+      "listen": "meters",
       "next": "ch1"
     },
     "ch1": {
@@ -401,14 +401,14 @@
     "b04": {
       "type": "narration",
       "text": "繩子綁好了，船工走第一個，接著是你、小龍、蒂莉，拉斯走最後，跟你們隔著一長段繩子。十點零五分，蒂莉把沙漏翻過來。沙子很硬，腳踩下去只留下淺淺的印子。小龍說，這條路比國王大道還好走。",
-      "en": "At five past ten, you all set out on one rope. The worker went first, and Las walked far behind you. The sand was hard and smooth. \"This is easy!\" said the dragon.",
+      "en": "At five past ten, you all set out on one rope. The dockworker went first, and Las walked far behind you. The sand was hard and smooth. \"This is easy!\" said the dragon.",
       "listen": "smooth",
       "next": "b05"
     },
     "b05": {
       "type": "narration",
       "text": "走了一百公尺，你回頭看，兩根柱子還是一根。兩百公尺，也是一根。你照著做，一步也沒有偏。可是船工的腳印變深了。再走幾步，你自己的鞋子拔出來的時候，啵的一聲，有水從洞裡冒上來。",
-      "en": "After two hundred metres, you looked back. The two posts were still one. You were doing everything right. But the footprints in front of you were getting deeper, and water came up in them.",
+      "en": "After two hundred meters, you looked back. The two posts were still one. You were doing everything right. But the footprints in front of you were getting deeper, and water came up in them.",
       "listen": "deeper",
       "next": "b06"
     },
@@ -424,7 +424,7 @@
     "b07": {
       "type": "narration",
       "text": "船工的小腿一下子陷進去半截。他沒有拔，站在那裡搖一隻腳，再搖另一隻。風從旁邊吹過來，後面有人在喊。拉斯站得遠遠的，兩隻手圍在嘴巴旁邊，一個字一個字往這邊丟。",
-      "en": "The worker's leg went down into the sand. He didn't pull. He moved one foot, and then the other. Behind you, Las was shouting something into the wind.",
+      "en": "The dockworker's leg went down into the sand. He didn't pull. He moved one foot, and then the other. Behind you, Las was shouting something into the wind.",
       "listen": "shouting",
       "next": "b08"
     },
@@ -467,7 +467,7 @@
     "b10": {
       "type": "narration",
       "text": "先退再說。你把手舉起來，讓前面和後面都看得到。蒂莉把沙漏塞進衣服裡，兩隻手抓緊繩子。船工站在最前面，也就是陷得最深的地方，他還有心情說，幸好今天穿的是舊鞋。",
-      "en": "You had to go back first. You put up your hand so that everyone could see it. The worker was in the deepest place. \"I'm glad these are my old shoes,\" he said.",
+      "en": "You had to go back first. You put up your hand so that everyone could see it. The dockworker was in the deepest place. \"I'm glad these are my old shoes,\" he said.",
       "listen": "deepest",
       "next": "t02"
     },
@@ -489,7 +489,7 @@
     "c01": {
       "type": "narration",
       "text": "你們退回岸邊。拉斯說，他走在最後面，蹲下來綁鞋帶，一抬頭，看見白柱子前面的石頭堆裡，好像還有一個矮矮的東西，跟你們對的那一根不在一起。歐文從船塢跑過來，手上還拿著刨子，問你們怎麼這麼快就回來了。",
-      "en": "You went back to the shore. \"I bent down to tie my shoe,\" said Las, \"and I saw another thing in the rocks, a very low one.\" Then Owen came running from the ship house.",
+      "en": "You went back to the shore. \"I bent down to tie my shoe,\" said Las, \"and I saw another thing in the rocks, a very low one.\" Then Owen came running from the boat shed.",
       "listen": "bent",
       "next": "c02"
     },
@@ -574,7 +574,7 @@
       "type": "line",
       "speaker": "dragon",
       "text": "才差三公尺，差一點點而已啊，為什麼會走到那麼遠的地方去？",
-      "en": "It was only three metres from the right place. That's nothing! So why did we end up so far away from the sand road?",
+      "en": "It was only three meters from the right place. That's nothing! So why did we end up so far away from the sand road?",
       "listen": "end",
       "next": "ch3"
     },
@@ -595,14 +595,14 @@
     "c07a": {
       "type": "narration",
       "text": "歐文撿起兩根小樹枝，擺在沙上，開口只有一根手指寬。他順著樹枝往外畫，越畫越開，畫到他的鞋子那裡，已經塞得下一條小龍了。三百公尺是十個三十公尺，再加上本來的三公尺，偏了三十三公尺，早就走到軟沙的正中間了。",
-      "en": "Owen put two small sticks on the sand and drew two lines from them. The lines moved apart. The farther they went, the wider the space became. After three hundred metres, you were thirty-three metres away!",
+      "en": "Owen put two small sticks on the sand and drew two lines from them. The lines moved apart. The farther they went, the wider the space became. After three hundred meters, you were thirty-three meters away!",
       "listen": "apart",
       "next": "c08"
     },
     "c07b": {
       "type": "narration",
       "text": "三百公尺，十個三十公尺，多偏三十公尺，加上本來的三公尺，一共三十三公尺。歐文在沙上畫了兩條線，頭靠得那麼近，畫到他的鞋子旁邊，中間已經塞得下一條小龍。沙路不寬，你們早就走到外面去了。",
-      "en": "Three metres for every thirty metres. After three hundred metres, you were thirty-three metres away from the line. The sand road was not very wide. You had left it a long time ago.",
+      "en": "Three meters for every thirty meters. After three hundred meters, you were thirty-three meters away from the line. The sand road was not very wide. You had left it a long time ago.",
       "listen": "wide",
       "next": "c08"
     },
@@ -617,7 +617,7 @@
     "d01": {
       "type": "narration",
       "text": "船工換了一雙鞋，拿一根長木竿走在前面，先戳戳沙子，硬的才踩。歐文的紅布擋在白柱子前面，疊成一根。你每走五十步就回頭一次。有一回紅布往左邊跑出來一點點，你不用等人喊，就往左邊讓了兩步。",
-      "en": "The worker tested the sand with a long pole before every step. You looked back often. The red cloth stood right in front of the white post. Once it moved a little to the left, so you moved to the left, too. The sand stayed hard.",
+      "en": "The dockworker tested the sand with a long pole before every step. You looked back often. The red cloth stood right in front of the white post. Once it moved a little to the left, so you moved to the left, too. The sand stayed hard.",
       "listen": "cloth",
       "next": "d01a"
     },
@@ -663,7 +663,7 @@
     "d03": {
       "type": "narration",
       "text": "船工爬上去看。鐘的底下本來有兩條皮帶，一條綁鐘，一條牽著一塊浮木。水漲起來，浮木往上抬，就會拉一下鐘。現在兩條皮帶都爛了，浮木卡在石縫裡，一點點水聲，一隻海鷗，都能把它扯得噹噹亂響。",
-      "en": "The worker climbed up. Two leather straps held the bell and a piece of floating wood. When the tide came in, the wood went up and rang the bell. But both straps had gone bad.",
+      "en": "The dockworker climbed up. Two leather straps held the bell and a piece of floating wood. When the tide came in, the wood went up and rang the bell. But both straps had gone bad.",
       "listen": "straps",
       "next": "d04"
     },
@@ -748,7 +748,7 @@
     "d11": {
       "type": "narration",
       "text": "船工說，他懂。他大女兒小時候發燒，他一個晚上起來摸她的額頭，摸了二十幾次，後來連枕頭都覺得是燙的。鐘不知道發燒是什麼，可是很認真地「噹」了一聲。",
-      "en": "\"I understand,\" said the worker. \"When my daughter was sick, I touched her head twenty times in one night. In the end, even the pillow felt hot.\" The bell answered him very softly.",
+      "en": "\"I understand,\" said the dockworker. \"When my daughter was sick, I touched her head twenty times in one night. In the end, even the pillow felt hot.\" The bell answered him very softly.",
       "listen": "pillow",
       "next": "t01"
     },
@@ -776,7 +776,7 @@
     "d14": {
       "type": "narration",
       "text": "九百除以三十六，二十五分鐘。同樣要在十二點十分以前上岸，抬著鐘就得提早五分鐘離開，十一點四十五分。蒂莉說布條她有，她的頭巾很長。船工說背鐘他也行，他每天背的木頭都比這個重。",
-      "en": "It would take twenty-five minutes with the bell, so you had to leave at a quarter to twelve. Tilly offered her long scarf. \"I can carry the bell,\" said the worker. \"My wood is heavier.\"",
+      "en": "It would take twenty-five minutes with the bell, so you had to leave at a quarter to twelve. Tilly offered her long scarf. \"I can carry the bell,\" said the dockworker. \"My wood is heavier.\"",
       "listen": "quarter",
       "next": "d15"
     },
@@ -811,7 +811,7 @@
     "e01": {
       "type": "narration",
       "text": "拉斯拿長竿走最前面探路，你跟在他後面看紅布、數步子，再來是蒂莉。船工背著鐘走最後，走一步，鐘就小小地「嗡」一聲。小龍走在旁邊，用頭替他托著鐘的屁股，一路托到岸邊。",
-      "en": "Las walked in front and tested the sand. You came next and watched the red cloth. The worker walked last, with the bell on his back. It hummed at every step, and the dragon pushed it up with its head.",
+      "en": "Las walked in front and tested the sand. You came next and watched the red cloth. The dockworker walked last, with the bell on his back. It hummed at every step, and the dragon pushed it up with its head.",
       "listen": "pushed",
       "next": "e02"
     },
@@ -885,7 +885,7 @@
     "g01": {
       "type": "narration",
       "text": "那天晚上，半桶淡菜煮了一大鍋湯。拉斯在每一碗裡數五顆，數完發現自己那碗只剩湯。歐文沒有來喝。你們去船塢找他，他把八條船剩下的木頭翻出來，挑了一根長的，一根短的，正在刨。",
-      "en": "That evening, half a bucket of mussels made a big pot of soup. Owen didn't come to eat. You found him in the ship house. He had chosen one long piece of wood and one short piece.",
+      "en": "That evening, half a bucket of mussels made a big pot of soup. Owen didn't come to eat. You found him in the boat shed. He had chosen one long piece of wood and one short piece.",
       "listen": "chosen",
       "next": "g02"
     },

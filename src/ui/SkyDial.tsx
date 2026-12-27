@@ -1,5 +1,6 @@
 /** 右上角的小天空：太陽和月亮走到哪裡，下面是現在真正的時間。點一下，用一句話說清楚（docs/sky.md） */
 import { useEffect, useState } from 'react';
+import { seasons } from '../../assets/map/daylight/calendar.ts';
 import { sun } from '../../assets/map/daylight/sun.ts';
 import { clockText, litPath, moonAlong, moonName, moonPhase, PART_NAME, partOf, spokenTime, sunAlong } from '../engine/heavens.ts';
 
@@ -14,7 +15,7 @@ export function skyWords(hour: number, now: Date): string {
   const phase = moonPhase(now), up = moonAlong(hour, phase) !== null, name = moonName(phase);
   const shape = name.startsWith('漸漸') ? `今天的月亮正${name.slice(0, 4)}` : `今天的月亮是${name}`;
   const moon = name === '新月' ? '今天是新月，看不見月亮。' : `${shape}，${up ? '抬頭就看得到' : '還沒升上來'}。`;
-  return `你那邊現在是${spokenTime(now)}。故事裡是${PART_NAME[partOf(hour)]}。${moon}`;
+  return `你那邊現在是${spokenTime(now)}。故事裡是${sun.term ? seasons[sun.term].name + "的" : ""}${PART_NAME[partOf(hour)]}。${moon}`;
 }
 
 export function SkyDial({ onTell }: { onTell: (text: string) => void }) {

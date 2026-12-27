@@ -98,7 +98,7 @@
     "a01": {
       "type": "narration",
       "text": "六月十三日下午，一對兄妹用兩根圓木頭，把一條小船從石階推到歐文面前。船翻過來，板子一塊深一塊淺。哥哥十四歲，妹妹十一歲，兩個人的褲子都溼到腰。妹妹說，它叫餅乾，因為它一碰到水就軟掉。",
-      "en": "On the afternoon of June 13th, a brother and a sister pushed a small boat to Owen. Their trousers were wet. \"Her name is Biscuit,\" said the girl, \"because she goes soft in water.\"",
+      "en": "On the afternoon of June 13th, a brother and a sister pushed a small boat to Owen. Their pants were wet. \"Her name is Biscuit,\" said the girl, \"because she goes soft in water.\"",
       "listen": "biscuit",
       "next": "a02"
     },
@@ -228,7 +228,7 @@
       "type": "line",
       "speaker": "boat-sister",
       "text": "當然是！外婆坐在魚上面的時候，它就叫餅乾，媽媽也叫它餅乾。沒有哪一天有人說，好，從今天起這是新的船了。",
-      "en": "Of course it is! Grandma called it Biscuit when she was little, and so did Mum. Nobody ever stood up and said, \"From today, this is a new boat.\"",
+      "en": "Of course it is! Grandma called it Biscuit when she was little, and so did Mom. Nobody ever stood up and said, \"From today, this is a new boat.\"",
       "listen": "grandma",
       "next": "ch1"
     },
@@ -323,7 +323,7 @@
     "b13": {
       "type": "narration",
       "text": "拆下來的那塊舊板子靠在牆邊。歐文說爛了，拿去燒掉。後來有一天，你在船塢看到木匠的工作桌，每樣工具都有畫好的框框，那個空了很久的框框裡，躺著一把新的尺。尺有一點彎，有一頭刻著兩個歪歪的字。",
-      "en": "Owen said the old board was good for nothing but the fire. But one day, you walked past his table in the ship house. One tool had always been missing. Now there was a new ruler, and it had two words on it.",
+      "en": "Owen said the old board was good for nothing but the fire. But one day, you walked past his table in the boat shed. One tool had always been missing. Now there was a new ruler, and it had two words on it.",
       "listen": "ruler",
       "next": "z1"
     },

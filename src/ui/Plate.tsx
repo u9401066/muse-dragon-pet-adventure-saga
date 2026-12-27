@@ -18,5 +18,16 @@ function PageImage({ src }: { src: string }) {
     return () => { live = false; };
   }, [src]);
   if (gone) return null;
+  // 塔門的刻痕只在布蘭認出這個字的那一頁出現，兩筆跟圖一起縮放。
+  if (url && src.includes('m6-beside-the-gate--a13.')) {
+    const strokes = 'M735 205 Q729 321 662 375 M725 270 Q744 337 785 355';
+    return <span style={{ display: 'block', position: 'relative', marginBottom: 14 }}>
+      <img className="plate" src={url} alt="雨水沖開墨，石碑上露出刻著的「人」字。" style={{ marginBottom: 0 }} />
+      <svg viewBox="0 0 1080 720" aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }} fill="none" strokeLinecap="round">
+        <path d={strokes} transform="translate(2 4)" stroke="#ffe6ba" strokeWidth="13" opacity=".5" />
+        <path d={strokes} stroke="#251d19" strokeWidth="13" opacity=".88" />
+      </svg>
+    </span>;
+  }
   return url ? <img className="plate" src={url} alt="" /> : <div className="plate wait" aria-hidden="true" />;
 }

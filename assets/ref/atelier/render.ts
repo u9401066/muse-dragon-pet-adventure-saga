@@ -4,7 +4,7 @@ import { bounds, columns, count, size } from '../../map/party/frames/play.ts';
 import { directions, poses, type Adjustment } from '../../battle/worn/armor/fitting.ts';
 
 declare global {
-  interface Window { studio: { art:Record<string,string>; names:Record<string,string> } }
+  interface Window { studio: { art:Record<string,string>; names:Record<string,string>; parts:import('./parts.ts').Parts } }
 }
 const sources:Record<string,HTMLImageElement>={};
 export async function image(url:string) {

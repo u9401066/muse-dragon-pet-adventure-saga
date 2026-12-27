@@ -407,7 +407,7 @@
     "c03": {
       "type": "narration",
       "text": "船工接著往下喊。聲音撞到彎彎的石牆，又彈回來，前一個字的尾巴疊在後一個字上面。你聽見的是：「Send up fif──cups。」中間那一截，像被誰咬了一口。你和歐文互相看了一眼。你剛剛也以為是五十。",
-      "en": "The worker shouted it down the stairs. The sound hit the round wall and came back. You heard, \"Send up fif... cups.\" The middle was gone. You thought it was fifty, too.",
+      "en": "The dockworker shouted it down the stairs. The sound hit the round wall and came back. You heard, \"Send up fif... cups.\" The middle was gone. You thought it was fifty, too.",
       "listen": "middle",
       "next": "c04"
     },
@@ -488,7 +488,7 @@
     "d01": {
       "type": "narration",
       "text": "第二天早上，第一句話是「白漆三桶」。船工說完，歐文念一遍，船工點頭，歐文才往下說。傳到底，太陽都照進門口了，拉斯的麵糰也多發了一倍。可是送到船塢的漆，真的是三桶，一桶也沒有多。",
-      "en": "The next morning, the message was \"Three buckets of white paint.\" Everyone said it back first. It was slow, but three buckets came to the ship house, and not one more.",
+      "en": "The next morning, the message was \"Three buckets of white paint.\" Everyone said it back first. It was slow, but three buckets came to the boat shed, and not one more.",
       "listen": "buckets",
       "next": "d02"
     },

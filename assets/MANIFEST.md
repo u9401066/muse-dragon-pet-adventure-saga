@@ -503,6 +503,184 @@
 | `map/traces/plot-mint-1.webp` | 菜圃・薄荷・冒芽 | 192×184 WebP，透明背景 | 13186 | `a5469cddeaba1964d473e9467ef01fbacb7d75d0915c77d67cb692d69ef5ba94` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
 | `map/traces/plot-mint-2.webp` | 菜圃・薄荷・長大 | 192×184 WebP，透明背景 | 14490 | `3b4688c4bfd2eba5525ceb93262ac5beb8a3787aee1c42acb48c382fb4b375c3` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
 | `map/traces/plot-mint-3.webp` | 菜圃・薄荷・可收成 | 192×184 WebP，透明背景 | 17156 | `cdef2cdb42676a50f26a617ab0347878d6337bec07c53588df7cdf375bdb7a6e` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-loofah-1.webp` | 菜圃・絲瓜・冒芽 | 192×280 WebP，透明背景 | 20016 | `fe0b47484bd7c1f980b1252ac56c357779e2993736e88d86fb7a0309f638a4f9` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-loofah-2.webp` | 菜圃・絲瓜・長大 | 192×280 WebP，透明背景 | 31024 | `bd35568f67e0c6dc8787c300236fe6b1bbdc24c9dfda1759f3bad33db926a54f` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-loofah-3.webp` | 菜圃・絲瓜・可收成 | 192×280 WebP，透明背景 | 32092 | `203cee925f7e2cc68e95411e7274afe208b6ec08a909550f48a01608f80133c0` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-potato-1.webp` | 菜圃・馬鈴薯・冒芽 | 192×184 WebP，透明背景 | 14606 | `7755cdd9b6ef994b39c13f833ecbae3559dae3958151bc54b4a37ad0ca8fa28b` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-potato-2.webp` | 菜圃・馬鈴薯・長大 | 192×184 WebP，透明背景 | 18570 | `02ebc1d0f213653614b6b520bbe6d3f90e156bfedae4fca6ef96d485a5af93ab` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-potato-3.webp` | 菜圃・馬鈴薯・可收成 | 192×184 WebP，透明背景 | 18756 | `8fc7871bd9cb4bbf6b5a428c9444f08f8d1f570c306ddb2734c5e0209aaf940b` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-bean-sprout-1.webp` | 菜圃・豆芽・冒芽 | 192×184 WebP，透明背景 | 15698 | `d7b26030099e590918e8e79a4a72be3f4bfa07e55a70d9042b20a2457c60c494` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-bean-sprout-2.webp` | 菜圃・豆芽・長大 | 192×184 WebP，透明背景 | 16226 | `07f8a5a117076ebc763b3cd72a554d499dcc169b94b95bb901ab02ef0826e937` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-bean-sprout-3.webp` | 菜圃・豆芽・可收成 | 192×184 WebP，透明背景 | 17790 | `9cfa262c6cf542830a3e2bac3327f0148b1c8206879fcb066d2ba1187982474b` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-water-spinach-1.webp` | 菜圃・空心菜・冒芽 | 192×184 WebP，透明背景 | 16462 | `53a571875e9df6aa602d2ec39013d0ce07102cea4b343854b0ead65a7bc29316` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-water-spinach-2.webp` | 菜圃・空心菜・長大 | 192×184 WebP，透明背景 | 18062 | `f7814f7713dcaf646128abe496a991109ce7ba3abe9042bcdf16b13b5beee0e5` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-water-spinach-3.webp` | 菜圃・空心菜・可收成 | 192×184 WebP，透明背景 | 21626 | `527e30c5ee185a3ef205376d37edd1ea7202370c5778c396048283e2b9940045` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-tomato-1.webp` | 菜圃・番茄・冒芽 | 192×184 WebP，透明背景 | 14810 | `e783d48e2f8eae9b34aba10245e17d3df21c5a84a1b1316b40aef57c3eae7fe5` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-tomato-2.webp` | 菜圃・番茄・長大 | 192×184 WebP，透明背景 | 18098 | `ef6edd1bd6628b920ad64fbf0cc85984c16f334d10b19751884220aa8cccd5f1` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-tomato-3.webp` | 菜圃・番茄・可收成 | 192×184 WebP，透明背景 | 18902 | `45baaefe4ac924cc8b4c32aa9443997b363f758edaa8ab96f6f99bab51fe2915` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-wheat-1.webp` | 菜圃・小麥・冒芽 | 192×184 WebP，透明背景 | 17262 | `72582e1b0e9000c16d41043c94d5e2320c255ea69da330a788f1e4db45a5620b` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-wheat-2.webp` | 菜圃・小麥・長大 | 192×184 WebP，透明背景 | 21380 | `29312a87033096d29728e1fe7762dbcc8d4a54358e827cb4c2770783061e6a39` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-wheat-3.webp` | 菜圃・小麥・可收成 | 192×184 WebP，透明背景 | 21246 | `5cc52ba93b480880cf6a1a05bd212bdc3e06de04f445551f3c0ab2c4e4a9161c` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-sunflower-1.webp` | 菜圃・向日葵・冒芽 | 192×184 WebP，透明背景 | 14000 | `717829d52b2c7c5da9ab8f421de4f936a64b42babe9f1dc3692a0fb7558a8375` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-sunflower-2.webp` | 菜圃・向日葵・長大 | 192×280 WebP，透明背景 | 29614 | `60638c4fb2883b5e4de3e8eb27a5811f0082a4fb7a4715aaf49700b836265c7d` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-sunflower-3.webp` | 菜圃・向日葵・可收成 | 192×280 WebP，透明背景 | 32832 | `07d77dff1eb4cbe0cc839c59323a1f5ed78817bb2e222a9be2423de848284058` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-strawberry-1.webp` | 菜圃・草莓・冒芽 | 192×184 WebP，透明背景 | 13922 | `d9e0c6ae50fad6678386cb5441e5d3e4a31eff5dac88a5ecc6b0a454f09bd78b` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-strawberry-2.webp` | 菜圃・草莓・長大 | 192×184 WebP，透明背景 | 16764 | `6332d2494bd78d00bdd3c6ac761abfcfe62e446ad0d816074029a92dd1b24e43` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-strawberry-3.webp` | 菜圃・草莓・可收成 | 192×184 WebP，透明背景 | 17248 | `fed6435627c36e8972dbc9cac3f71bfdcd333df5842081b59ee9da384c50ceff` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/crumbs-sill.webp` | 書塔・窗臺的麵包屑 | 168×99 WebP，透明背景 | 9520 | `46f84fdd28e7294e0b545dd8e34f4b36574d3f6236cc9b72a2c4c0d77ff9b675` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/narrow-prints.webp` | 書塔・路口的靴印 | 168×212 WebP，透明背景 | 22508 | `a7730d88a352da68812dd22a8b91a0457372367318989f7311a6f048cffeb36d` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/two-sticks.webp` | 書塔・兩根小樹枝 | 168×147 WebP，透明背景 | 9932 | `1900e3386a466fead2718e18cc8ce38822260e9ce9e073c32c8447415434cb00` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/question-jar.webp` | 書塔・問問題的罐子 | 168×184 WebP，透明背景 | 13320 | `2ebd37000b4676b12d23eeba38d72f4fa20a23093f42c98746d8f264cff3e52c` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/hen-nest.webp` | 書塔・不肯起來的母雞 | 168×118 WebP，透明背景 | 11562 | `a67e5b24b8b988068d6640f0b24f66b7a12a7f2d9a4105210b4969cdb6714511` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/chicks-three.webp` | 書塔・剛出殼的小雞 | 168×97 WebP，透明背景 | 9444 | `e28df2cb9c1ebbeae9d40d3cce3525f0c76933d46bf45a40aceb64b3aff6b9b7` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/chicks-line.webp` | 書塔・母雞和小雞 | 168×59 WebP，透明背景 | 5842 | `12e645f2f40e91b01075d89deabe5e3c3ef181e36bfa9163e57f66417ca1702f` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/ink-flowers.webp` | 書塔・洗筆井邊的花 | 168×167 WebP，透明背景 | 19632 | `1e84b791aa08e103f0946176a8915b6c04690fdeee7939bf1e0c5f9f80f4ffe4` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/strawberry-basket.webp` | 書塔・紙車上的草莓 | 168×132 WebP，透明背景 | 14086 | `665b1d9160665590934bde41e7e588d33c4e8f52a628d45aaf4a007504abd393` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/path-bent.webp` | 梨坡關・草地上的靴印 | 168×191 WebP，透明背景 | 19246 | `d85a001792ed7b0e4a7930cb90e020dfc54cb59385ab0f6e3b8c420324ed6057` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/path-narrow.webp` | 梨坡關・窄窄的路 | 168×195 WebP，透明背景 | 20352 | `c13c66397578bdc55e187541a73c6c7a23b0d5ceb6dc4547ba5a220ae2bb1644` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/path-wide.webp` | 梨坡關・踩寬的路 | 168×189 WebP，透明背景 | 18354 | `842c6347e38c0fed8f967aa0919291fe7feeeb409fa076c2fa5109f15dfbe862` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/robin-stake.webp` | 梨坡關・木樁上的小鳥 | 168×236 WebP，透明背景 | 13066 | `eaeb88689a7b2d5e6d89372ebcbfdfaf4af04371be0e19ec23eeb6304089e363` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/berry-dish.webp` | 梨坡關・一碟野莓 | 168×119 WebP，透明背景 | 9786 | `a56352f4cd35a6f9fe256ec6ec87955b4310662357514d4901f56ae788aa89c1` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/patch-curtain.webp` | 梨坡關・拼布門簾 | 168×146 WebP，透明背景 | 12188 | `31d466f2b399b4737067337aa6e2b706090634e4af69a4d6ec742dc745c695e5` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/shout-line.webp` | 梨坡關・比誰喊得遠 | 168×147 WebP，透明背景 | 14422 | `4d72619ca9c955b8f50c9d67aa4e10fa4a0cc2a6061b5c92b8dc4b7a90f947b9` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/small-broom-flowers.webp` | 路塔・石頭堆前的小掃帚 | 168×152 WebP，透明背景 | 18686 | `c652a325079b80270045b6b349dedab3290fcf771630ec21586bca67e13c42a2` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/staff-rack.webp` | 路塔・門邊的手杖 | 168×159 WebP，透明背景 | 20392 | `1412c2b3b4f072999301c59068054d6afc2c3ebbcc174b19825a7dde1fcdb574` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/melon-seedling.webp` | 路塔・長了瓜苗的車 | 330×273 WebP，透明背景 | 34080 | `f64794042b1b5806177aca832fe35e87036134721ed51b259fe8fc343be7a5af` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/melon-flower.webp` | 路塔・開黃花的車 | 330×273 WebP，透明背景 | 39986 | `5d1d13fa28d16a9ae39c589666cca9ecf545e0a72d98d169f162010ba655f26a` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/melon-fruit.webp` | 路塔・結了瓜的車 | 330×274 WebP，透明背景 | 37454 | `dad0cf373a92dd4da3ceacacb4f24df167c839085fe641f6d878545b2e98fc6c` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/sour-apples.webp` | 路塔・井邊的小蘋果 | 168×133 WebP，透明背景 | 12138 | `5923b4b29ad847716a2d2318a77953e0e4c8ed9fef7d7a604fe54180c9d7db94` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/stove-cat.webp` | 路塔・進來的貓 | 168×151 WebP，透明背景 | 12982 | `a9f9c5ac2f4784f800177c64c54b40ed4cac968759d17ef58adce9a3797116f1` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/stone-path.webp` | 路塔・石頭排的小路 | 168×148 WebP，透明背景 | 12980 | `95ed092adf9afb5436fa259d60e99b20cdec7f4eaa1deb1100a85541bbbcd8f6` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/rope-mat.webp` | 路塔・紅繩腳墊 | 168×109 WebP，透明背景 | 11694 | `51faedbda5296ba440d12eecc2d06c0c215065489b86ab646f4e79f17f20bea8` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/crawl-crab.webp` | 衡塔・粉筆線的尾巴 | 168×144 WebP，透明背景 | 12164 | `8a220409e8af6eb6192b26e80060cc5d8ae2359de3c27efea40418d3e7a6cb13` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/crutch.webp` | 衡塔・當馬騎的拐杖 | 168×258 WebP，透明背景 | 17624 | `13f07221d376b142cbffa281ba2fabb526f8d53a951c47353f6b09cd6e55e996` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/fire-ring.webp` | 衡塔・燒黑的圓圈 | 168×129 WebP，透明背景 | 11382 | `b1fc61e9e71128f5fa15ff81900d14fb40741f30c9c031dd77480eef34090cd6` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/barrow.webp` | 衡塔・洗好的獨輪車 | 168×164 WebP，透明背景 | 9700 | `59e866fa303b25daca81f7ef9dfda600d2ee891c32abadfe83815c471e498ddd` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/wheat-seed.webp` | 衡塔・車輪印裡的麥粒 | 168×151 WebP，透明背景 | 9926 | `58b7f9a9c0cb1c5e6314ed13b057776d09dd0c7cceea3414f60426c82766e274` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/wheat-short.webp` | 衡塔・車輪印裡的麥苗 | 168×161 WebP，透明背景 | 10770 | `37492484cfd6df87af77c05c409fc3e4395483f898fb92ef96fff622642b10a0` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/wheat-ankle.webp` | 衡塔・結霜的麥苗 | 168×171 WebP，透明背景 | 15520 | `45c8e9f8ad3c36ca71adbccbff3fb0f095c52ab1bd74a2a64de62336735736c6` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/board-beans.webp` | 衡塔・豆子棋 | 168×133 WebP，透明背景 | 10538 | `7bc48bdbdafc7123f77d53078117df76edb41f087d7da31791a40ee3af506bbc` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/yellow-dog.webp` | 衡塔・排隊的黃狗 | 168×206 WebP，透明背景 | 10738 | `f7eda4f6d0d92fc059374120697c69f2f5a63a17b9866938c88999a149aa8a15` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/onion-strings.webp` | 衡塔・梁上的洋蔥 | 168×167 WebP，透明背景 | 16408 | `c72a6853b73eb458ede91bbb390c408dfb04da58a9624200dc58ed6b90df1f86` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/potato-cup.webp` | 七井礦場・冒芽的番薯 | 168×246 WebP，透明背景 | 15328 | `e1816b5b9b1018568cd2a397c653fecd2e44af776e7c6ddb2226a29e319a7b50` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/blanket-loom-1.webp` | 雲上牧場・剛起頭的毯子 | 168×192 WebP，透明背景 | 18740 | `eafc99c4fbac5f7ed1d5070f6f87d7a7fbc99c2231601b603b9e984c2f6a5baa` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/blanket-loom-2.webp` | 雲上牧場・織到一半的毯子 | 168×192 WebP，透明背景 | 16878 | `95fa4c55f2ca0b020f5c3104f2493c0809ee18512e78e5e88987715d1cf541d3` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/blanket-loom-3.webp` | 雲上牧場・七戶的毯子 | 168×197 WebP，透明背景 | 19818 | `3ca2b9bda7bd915a858f531449ef6aec84532186d164e15734746bd44a7ded43` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/hoof-flowers.webp` | 雲上牧場・蹄印裡的小白花 | 168×157 WebP，透明背景 | 18638 | `3cee11062705bbed70bc248af237665a88121ce16c5a828918984be954fdec2c` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/green-cape.webp` | 岔路旅店・門邊的深綠色斗篷 | 168×203 WebP，透明背景 | 11132 | `0e6926f91932214820e7f0071ab74fdd6f5158edb3831902e2ac68f44d8ab619` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/cough-sheet.webp` | 岔路旅店・有嘴巴的歌譜 | 168×179 WebP，透明背景 | 15444 | `ba09f08badd8ac1d359795d55e51370802476a1a87b17e4d4651cf894ce58461` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/quiet-sheet.webp` | 岔路旅店・空兩拍的歌譜 | 168×179 WebP，透明背景 | 14430 | `4994a70a2e0008d698db1a0f75e9f6b4634d487ff5e73740e5c24daf0fc2838a` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/donkey-clinic.webp` | 東橋遺址・釘在柱子上的木板 | 168×168 WebP，透明背景 | 14728 | `0d956769559863babd760603290c4e20a10489fe2323fccd86ef20a700f9a72c` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/smithy-wooden-horse.webp` | 東境哨站・爐子邊的小木馬 | 168×176 WebP，透明背景 | 15288 | `6b7952ee3f05c0937dd4ef4f444605766f8f4edc1d61ff5d808f12a780e4bc69` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/deck-potato-1.webp` | 晚鐘號・破桶裡的馬鈴薯 | 168×167 WebP，透明背景 | 16064 | `dfeea5c53c096f0276ca6bf036b27b56cce1aa8f77313f139e08e4834d40a464` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/rock-flower.webp` | 晚鐘號・石縫裡的黃花 | 168×161 WebP，透明背景 | 15614 | `23fbc2fb8b471f4127073fdb7353dd8fa6bf762e68a21c8864698fd6461dcbdb` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/shell-game.webp` | 晚鐘號・貝殼棋 | 168×161 WebP，透明背景 | 14672 | `472f0695aaa211b249854296b846a6114d1e9928b638e214101bd5026d8e95df` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/deck-potato-2.webp` | 晚鐘號・開花的破桶子 | 168×194 WebP，透明背景 | 20232 | `5f6cc6b459633e6ebe10910a0a6852b8702ce1d233bb82120c5f5f607494aedd` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/deck-potato-3.webp` | 晚鐘號・挖馬鈴薯的日子 | 168×142 WebP，透明背景 | 14318 | `2c7539aa6b5ca3eb9513c424fc97a95a7cd1ed96eaeab6802f9e8658ee40a8ec` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/rope-ring.webp` | 晚鐘號・等船的繩圈 | 168×159 WebP，透明背景 | 14176 | `35cd3112929eeb925e9134d30f2976ad7b1eeb0f49f622e11102f78c1986f0dc` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/little-moths.webp` | 晚鐘號・三隻小蛾 | 168×163 WebP，透明背景 | 11148 | `d6c755f31fe67dd00c93a69dd973834fc16066711b995cda23a37872e21dcc95` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/fog-bottle.webp` | 晚鐘號・裝霧的瓶子 | 168×146 WebP，透明背景 | 11102 | `466aa7ff9840d46577b5c46fbec7b2fdb0a3fc2cadd59a93010bfced7daf1ee9` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/horn-spoons.webp` | 晚鐘號・借來的角 | 168×151 WebP，透明背景 | 13446 | `7c06191662884be5e5d7ef99a1d387c6f389c6969bec087e10096292cd8f9989` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/nightcap.webp` | 晚鐘號・船首像的睡帽 | 168×166 WebP，透明背景 | 15474 | `0f71b31e78080f2dbc8a11cdbf7937b194896194e19a0d63210324f90344b68e` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/shark-bread.webp` | 晚鐘號・軟軟的鯊魚麵包 | 168×107 WebP，透明背景 | 10358 | `98765243e8e4ec9ba23fd162c106a5ca21796834e1e621665361670781e327a8` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/paper-wings.webp` | 晚鐘號・小龍的代班翅膀 | 168×142 WebP，透明背景 | 14900 | `561a5aff4026d491a10395c90f0fd4cfc27d193ee70b50a8d690415a555119dd` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/patched-net.webp` | 晚鐘號・小水手補的網 | 168×169 WebP，透明背景 | 25342 | `3590b9ff308f96d6d9b733bec71dc98d22de71032792e9e76cd401460938edb7` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/ladder-step.webp` | 長明塔・讀紙用的小梯子 | 168×190 WebP，透明背景 | 18436 | `5578639e31eb2abad64c2a9ca84c9fa7d51d6e1f8044865ae4690dd7783b99c7` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/chopstick-pot.webp` | 長明塔・筆筒裡的筷子 | 168×189 WebP，透明背景 | 17216 | `e63d763a3c802854c34f39e81c1dbfd6a53ea1cdca35e61c2ca30d9f77793f1b` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/foot-prints-line.webp` | 長明塔・排隊的腳印 | 168×166 WebP，透明背景 | 14008 | `a94e216eb18d5153ae26d2f5fe832bf31a4338f75c2f979227fa6e1d13a5b621` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/small-bell-board.webp` | 長明塔・黑板旁的小鈴鐺 | 168×213 WebP，透明背景 | 19528 | `75ac1ee3e342288ae61a3f86979f00170659379e0590fa33e39621725b24e494` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/dragon-cushion.webp` | 長明塔・牆角的舊坐墊 | 168×143 WebP，透明背景 | 13958 | `1c51fd80fce6f8fbf51b9cafbf5ff5c532dc10c160134fe50bc67ff701c1a515` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/rice-cake-wall.webp` | 長明塔・牆上的米糕 | 168×151 WebP，透明背景 | 14418 | `4d70117a6a27b09ad8d840141f0618d3a3dc915bdca15fd943b1d9a3f5999ee9` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/drag-marks.webp` | 長明塔・拖椅子的印子 | 168×148 WebP，透明背景 | 11414 | `25952ec80dd71dc9472929370371f87d21975cb0da3b302d249095732a6594b5` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/swallow-mud.webp` | 長明塔・屋簷下的泥巴 | 168×173 WebP，透明背景 | 12654 | `a4d7086f23a00f10c8871fc41ab58f75597e13eae60247dab466ff548b58aafe` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/swallow-nest.webp` | 長明塔・燕子的窩 | 168×173 WebP，透明背景 | 12940 | `328e52bcfd88f3343396c18889b538c723ca9a9758880121c036457e4557fcb6` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/swallow-chicks.webp` | 長明塔・四張黃嘴巴 | 168×172 WebP，透明背景 | 14424 | `a987bb252e319e7926a5c097a55f3422107e95b141ef4b4f6fee7716edaaabc4` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/bean-cups.webp` | 長明塔・窗臺的豆苗 | 168×149 WebP，透明背景 | 14606 | `9a3d30c7dd6d9bcd0de41332ddf51ccbfbcd55b7e7e7049a59fcd138b5c0c796` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/queue-goose.webp` | 長明塔・排隊的鵝 | 168×312 WebP，透明背景 | 20188 | `972dd547157e7c6230aa452f9f59c09c628b28887d64903f12aae424c296070e` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/dipped-candles.webp` | 長明塔・剛浸好的蠟燭 | 168×145 WebP，透明背景 | 15218 | `972da2fccda78014be1aed3682f0ef84adb34896fb6c7b7f0296f30a0c7fc70a` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/six-stones.webp` | 長明塔・開會的遊戲 | 168×147 WebP，透明背景 | 14182 | `3b37e772a5e652882509583c176b3b520d2cd2b1dc7d35f51231cf11438e26f9` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/dragon-rolls.webp` | 長明塔・龍形麵包 | 168×148 WebP，透明背景 | 15304 | `06d3ac70560517ac8d6b5251b1fd51df990a055227e69767094229e55161a5c9` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/crumb-mouse.webp` | 灰渡・給老鼠的麵包屑 | 168×138 WebP，透明背景 | 13002 | `8b886ee66f08ca445adf22b9c7487dd89f5b961ce11daae93a6bf408f933f8f9` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/kneel-board.webp` | 灰渡・門前的矮木板 | 168×111 WebP，透明背景 | 11828 | `cf1d26de92ea5539de70950eac7236ff58537e0ba63852dfb8073d4961d6f0d8` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/trim-grass.webp` | 灰渡・石階邊的草 | 168×149 WebP，透明背景 | 16128 | `143f5479192a7e2c8a4a83c1d1cb78e7ae57e2379c874e48d5bdcea52c618328` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/rope-knot.webp` | 灰渡・柱子上的新繩結 | 168×230 WebP，透明背景 | 22968 | `9cf5a1f9869485cb9c152e01aeaebe4a13d1cafe10ba8769a48c857a1d6b6319` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/lamp-rings.webp` | 灰渡・木板上的圓印 | 168×113 WebP，透明背景 | 12102 | `a6f719c01370984fbc4d2852776d32666eb35735041b94e6f4124d3324d98532` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/magpie-one.webp` | 灰渡・枯樹上的喜鵲 | 168×188 WebP，透明背景 | 21076 | `efa61213ab46f58356dbc24fec823d4cc1b78dca60269fadc2aacae18ea2cd76` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/magpie-twigs.webp` | 灰渡・樹上的細樹枝 | 168×188 WebP，透明背景 | 21486 | `6ee4169bda805e9f18270b3e179a269e4c10d88d15375d1e5206ce05b535e6c2` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/magpie-two.webp` | 灰渡・搭到一半的窩 | 168×181 WebP，透明背景 | 20166 | `6339394aaef160d21ebec1996402679da6561579d31d6f29e80b4518b609f879` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/dandelion.webp` | 灰渡・石頭縫裡的蒲公英 | 168×149 WebP，透明背景 | 14378 | `6b42ca548c665b7d2c2434dfdebf77b4f13c79a18adcd87809e11bd3f045f9b0` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/dandelion-bare.webp` | 灰渡・蒲公英的桿子 | 168×145 WebP，透明背景 | 14012 | `689ae315c4c926ffae74e09b16287b715d18055575f6fd457477a2a1bba066c7` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/puddle-prints.webp` | 灰渡・水窪旁的腳印 | 168×155 WebP，透明背景 | 14476 | `6e938ca17b7d6185860c090d7ee1c7a522c2bf9c48fdc6d801f6afe8a5ae5de0` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/pear-peel.webp` | 晚梨村・一整條梨皮 | 168×286 WebP，透明背景 | 20596 | `bef78493446dbc06d9e8b1b73e336788f2d9b7e2a8bcb8ed032aa3cc6a1d2075` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/egg-barrel.webp` | 晚梨村・裝了蛋的小木桶 | 168×219 WebP，透明背景 | 16202 | `41c7c0d1d47a8d30fe442991c572cae694567c5ae4bb089c08a78608dabb833d` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/borrowed-chairs.webp` | 晚梨村・借來的椅子 | 330×197 WebP，透明背景 | 34902 | `d3d5de84f1c1e88aab1dda4179d5063321cc91940d855371b4af6c3dbcdb6b6d` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/crust-dish.webp` | 晚梨村・留給小龍的麵包邊 | 168×137 WebP，透明背景 | 12280 | `92f41fda7efd2e3bca7e817e282e7fadd03677e24b8bb25ffc08d95a9a1d1ebc` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/milepost-gift.webp` | 晚梨村・路樁旁的梨 | 168×153 WebP，透明背景 | 15924 | `c12054236a6b2cd747e9c8f4c60334964852136c3339f13d1da3a3d25dce2518` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/pear-twig.webp` | 晚梨村・插著樹枝的土 | 168×152 WebP，透明背景 | 11040 | `17e4a29c87276c1332981c22e53bd23c53a192ff7a74fce5707ffb8dc1c4b46a` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/pear-blanket.webp` | 晚梨村・蓋著稻草的土 | 168×147 WebP，透明背景 | 13380 | `6b5fbbf62e7064685199267f39bd4c8e182efc8f39db5ee8e8c2115e1557b126` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/pear-sprout.webp` | 晚梨村・冒芽的梨籽 | 168×111 WebP，透明背景 | 11426 | `507b5e959c4ba91388ea0f970f1b958eb4fbbc9f09328f5f5eb6c8b6d89781ae` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/rabbit-gate.webp` | 晚梨村・羊圈裡的兔子 | 168×153 WebP，透明背景 | 16628 | `b33fe9a262e1a27e6f6bf2447e8565bb11c9608ac3440fd7a674ea725c247375` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/dyed-yarn.webp` | 晚梨村・梨葉染的毛線 | 168×160 WebP，透明背景 | 16550 | `623b4227e22441829a30a8f9ea2d69deda91281b566fdfabf8fd7c4803789340` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/pear-strings.webp` | 晚梨村・屋簷下的梨乾 | 168×214 WebP，透明背景 | 20956 | `65704781cc8bfa879a72fc73e04fb0cb370620f1059abfa11ae2f107f00dab0b` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/smoke-stool.webp` | 石磨鎮・看煙的凳子 | 168×171 WebP，透明背景 | 14766 | `9952b3ec5ef6a44e13b894f62414071ab35ae3735e9d9423d3d708ca5a6cac1d` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/whose-turn.webp` | 石磨鎮・今天輪到誰家 | 168×104 WebP，透明背景 | 12706 | `80a24f03d7a2024c96b85aec8d46b46b39851644efe1ed3cbe7bb14436f1f44a` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/snow-bricks.webp` | 北倉鎮・排好的雪磚 | 168×126 WebP，透明背景 | 8492 | `2abcfb7c39bb19413ebff08936544964a9d21b2980225c5209f7e2bec0bc8c0c` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/snow-ring.webp` | 北倉鎮・圍起來的雪牆 | 168×138 WebP，透明背景 | 11974 | `e0038c6ec1bb65a2e44fe7bee4662c3a791ab17dba745733f7bd90658321092f` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/snow-house.webp` | 北倉鎮・蓋好的雪屋 | 168×164 WebP，透明背景 | 12644 | `b53699269441e037a14ec0d187e958e77970e45d7f23072cbb8ee8cc352bbbc6` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/luffa-1.webp` | 舊渡口・牆腳的絲瓜苗 | 168×188 WebP，透明背景 | 15062 | `cccc62469022229b754b970d84aabd403be74d80229935979a5d4ad301cbaee1` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/luffa-2.webp` | 舊渡口・開花的絲瓜 | 168×175 WebP，透明背景 | 23528 | `48d38118f5ad3fefe33d881246c0ce6323635196b4f09af5c72a07c884d0bcf0` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/luffa-3.webp` | 舊渡口・垂下來的絲瓜 | 168×160 WebP，透明背景 | 20980 | `18e552eee3d56f43e9bd8d4b6dca2a783c8bb6b3ac0e4cd07f07f3d6e264c371` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/boat-shoes.webp` | 舊渡口・放鞋子的小船 | 168×136 WebP，透明背景 | 11680 | `e48519975e6a839300d65a2afcc2d9cc47c41639d773c7bf25f11395f3d588e7` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/hen-on-eggs.webp` | 舊渡口・坐在石頭上的雞 | 168×161 WebP，透明背景 | 14056 | `4ce12c8bee13aa84f9a2ab3b24929330095d55f636e574e4b6d25a21deff14d1` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/pea-barrel-1.webp` | 羊皮紙坊・破木桶裡的豆苗 | 168×133 WebP，透明背景 | 12222 | `4b0263574226b02266a7cbfac82fc37fc2d80583059872f4fb5639a29efed127` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/pea-barrel-2.webp` | 羊皮紙坊・開花的豌豆 | 168×186 WebP，透明背景 | 22222 | `ec3d69b2767ec41653c251da9d38e9e71dc268218488f117f137808e4a6ac654` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/pea-barrel-3.webp` | 羊皮紙坊・結了豆莢的豌豆 | 168×173 WebP，透明背景 | 20490 | `f3dc17ab2792720f515d82991dbdcf725000bd0968a4ed7b020360835c112bc4` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/ear-cap.webp` | 羊皮紙坊・羊耳朵帽 | 168×174 WebP，透明背景 | 10700 | `03fd365f045d027fc5803da9637da111f4475deb5fa64e8dbc5c6423730676db` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/paper-wyverns.webp` | 羊皮紙坊・邊角摺的小飛龍 | 168×143 WebP，透明背景 | 16126 | `313886c59ba9f48fdb5d192a25a53921737f1820654b8da93337a452546b9c16` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/stone-chime.webp` | 七井礦場・石頭琴 | 168×106 WebP，透明背景 | 9872 | `ad474ce352708dfba4e3ed5b8bfbed0b0feb7d59d2a999bcb98d0c7b7b216843` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/potato-vine.webp` | 七井礦場・爬上窗框的番薯藤 | 168×272 WebP，透明背景 | 21494 | `670e282dd1b659e0a4a8dd7bd28a38c3d230596a38f1fe3b34433c7de70cb362` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/potato-cuttings.webp` | 七井礦場・分出去的番薯枝 | 168×85 WebP，透明背景 | 9678 | `16a083722924e4c38a3db7f8ee0050b412995dd2f2a56e315455648ab869410c` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/snow-well.webp` | 七井礦場・雪堆的井 | 168×162 WebP，透明背景 | 10436 | `bdd629fce0a463c577b3d6622901f07cb7ee2955021604774400ff248b3d2bfa` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/stone-sun.webp` | 七井礦場・畫在石壁上的太陽 | 168×150 WebP，透明背景 | 12908 | `c79f01919ca6657ca1445527be6e97b3d6243b40198ab2fe3030316b5cc98d34` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/padded-pole.webp` | 七井礦場・墊了布的扁擔 | 168×123 WebP，透明背景 | 9068 | `9a7848aff005f56465a1f63f34cb7cf8bb73e622d5983d987309fa46675aa1dd` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/bark-ramp.webp` | 七井礦場・箱子走的斜板 | 168×165 WebP，透明背景 | 13766 | `b82f7c79c2479ce2ca6d76af2951455e6c3806eab1fe209f08d02f947ed53ed8` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/half-feather-hat.webp` | 七井礦場・只剩半根的羽毛 | 168×156 WebP，透明背景 | 11304 | `3652298534b3794e8abac4dbdc3d2c46f85b090e89a8e90fca0c3202dff4e907` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/bean-chess.webp` | 七井礦場・豆子棋 | 168×143 WebP，透明背景 | 11760 | `a1dbc271439a26ab3d69582a2fec585cc20def5f90715d8a1d38acc2ec96a5bb` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/cup-flower.webp` | 七井礦場・破杯子裡的花苗 | 168×194 WebP，透明背景 | 15090 | `1cc874669f253e837704afdcf013e40a6f0a2ec2e8367281f4f6799f37367e7f` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/net-hammock.webp` | 七井礦場・掛在樹中間的網 | 168×114 WebP，透明背景 | 11600 | `52d7750b0e1f052fc710c3be0815ac4a0322f54d569157faf96177fca34e0636` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/boot-bed.webp` | 七井礦場・娃娃的靴子床 | 168×167 WebP，透明背景 | 11780 | `214f02b4fff09a6ea6707307b4780051347eb6407712f8e87e8d52186749ea5f` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/iron-face.webp` | 七井礦場・會長鬍子的臉 | 168×166 WebP，透明背景 | 13358 | `d208d383d9417ec2d7c3e404dae490f6c3f7bc62a6554bb5ab1a0b0ace844b71` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/cup-stack.webp` | 星塔・疊起來的杯子 | 168×264 WebP，透明背景 | 19216 | `d2d7cc83a7415049d18079d3e123a504966cdad06b0586803c3509b2da3c8da9` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/bent-nails.webp` | 星塔・一罐彎釘子 | 168×168 WebP，透明背景 | 10988 | `a48a8116ede0831bdf85bcd864be5d2a454f117beb662101bae5e50f47e13b9f` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/brass-tube.webp` | 星塔・窗邊的銅筒子 | 168×146 WebP，透明背景 | 9910 | `ab9f60762d2a913cb39ef66d266c927472663edf71e0b94af80f90425fed4be0` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/snowdrop-tip.webp` | 星塔・雪裡的綠尖尖 | 168×137 WebP，透明背景 | 9922 | `416982ab3ed39cc51948732a441d8c21174bd34cd312784a4f415ae42d4935b9` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/snowdrop-bud.webp` | 星塔・低頭的花苞 | 168×154 WebP，透明背景 | 11108 | `02d86966b3865cc7a1750e6474531c3823346bc295d455ef27b6a870aeb75755` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/snowdrop-bloom.webp` | 星塔・五朵雪滴花 | 168×131 WebP，透明背景 | 11930 | `2f0cc40d905b6d5d4fbd82fac81eed7eefbd30e86aed9b5c223aa52860c0e2c9` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/goat-on-table.webp` | 星塔・桌上的羊 | 168×197 WebP，透明背景 | 12636 | `bd493b4f3eff080b856ff6364a3ada5bd849fa7383ecfd514f7797c3c3aa9179` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/snowmen-line.webp` | 星塔・排隊的雪人 | 168×54 WebP，透明背景 | 7056 | `0881ac85bf34881a661383365482bdf0b9da77ee84454259792f720ff26de283` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/barrel-sled.webp` | 星塔・木桶片雪橇 | 168×126 WebP，透明背景 | 9064 | `5aa6c7807e0d7928dbdc332e2bce2bc2feeebefbc9a318443ae45e6431ecfffb` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/fourth-rule.webp` | 三燈港・新刻的規矩 | 168×165 WebP，透明背景 | 12644 | `04edac796155e0500c9117bcd8f6b8cbc169ec0ca544956e1b28c21e38983bfe` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/happy-mackerel.webp` | 三燈港・兩條小鯖魚 | 168×210 WebP，透明背景 | 14954 | `5abccb25b2e2606633cbf142d9c11e955ff1071771f28a35a21f80f61a0ae06a` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/boat-tags.webp` | 潮塔・一串船的木牌 | 168×83 WebP，透明背景 | 9446 | `050d4d27a5b674d61c1e0f1461284287332a68fedee769c862af11889eb19f76` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/gull-eggs.webp` | 潮塔・草堆裡的三顆蛋 | 168×148 WebP，透明背景 | 17076 | `45efcd033d1445ceaa9ac10565817027817ab955dad78e781778b17a31d281dc` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/gull-chicks.webp` | 潮塔・三隻小海鷗 | 168×155 WebP，透明背景 | 15568 | `ddfdd1eed96c86391154292d443dd901e5883c960e755267f1559249122397e7` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/gull-hop.webp` | 潮塔・學飛的小海鷗 | 168×131 WebP，透明背景 | 11864 | `7dff06fb045d6fcadde3f712b69aef2ec609cd96de0476db4bc7cdfea78fb896` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/tiny-boats.webp` | 潮塔・手指長的船 | 168×90 WebP，透明背景 | 9130 | `bdda14c143dc15be202f21df1b009e674a5298df983cad1fd57c522cb4f77d54` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/kettles-row.webp` | 塔前廣場・排隊的水壺 | 168×71 WebP，透明背景 | 6470 | `8f03e6239d6b6cb63567c49349fa130167208d1cd50e26f87eff0907e5e9019f` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/bowls-helmet.webp` | 塔前廣場・倒扣的碗 | 168×63 WebP，透明背景 | 5008 | `817a3e124704409012c3bb178b23c8e39db0cc1648a7999cdf2c41cd8391d0b1` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/sparrow-bath.webp` | 塔前廣場・爪印裡的水 | 168×165 WebP，透明背景 | 14976 | `f5e68319e9444cf573a100227cb79178289f12d6f97552fbb2fc05634c755513` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/cloth-strips.webp` | 塔前廣場・包手指的布條 | 168×121 WebP，透明背景 | 8996 | `b082f1800193c94aec829cf9610034fa9db5d256ce3639daf9211303ec4ffa41` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/clean-stone.webp` | 塔前廣場・乾淨的石板 | 168×159 WebP，透明背景 | 12674 | `331edb31c66210c9ee23787b19a0e0e95bb57e612e0aae0b8714a187834a8da0` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/duty-box.webp` | 塔前廣場・值日的小木盒 | 168×168 WebP，透明背景 | 12954 | `a094ef19f8f4363605ed1a3347fd7c75f22c1ef24b17922bbeaf59d564f2f301` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/big-hat.webp` | 塔前廣場・太大的帽子 | 168×169 WebP，透明背景 | 8286 | `85a79bee5cadb41b310245eebb25bde24d2efe49c81ecfd8fc038bba77b0bc65` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/pear-tub.webp` | 塔前廣場・水桶裡的梨樹苗 | 168×246 WebP，透明背景 | 15000 | `f0da8500a8704c0138ea550152039f1eafae02daece3369a681cd1ee5d1391b7` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/pear-tub-quilt.webp` | 塔前廣場・圍著棉被的樹苗 | 168×203 WebP，透明背景 | 14754 | `6c2eaffa9613e15ff4040e39433d3da48e32c1d78a222e87074eece61e14eb11` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/pear-old.webp` | 塔前廣場・很老的梨樹 | 168×180 WebP，透明背景 | 19044 | `a215ecea890ecf58c0dbc595f4b19b445a1433f5ad669d9acfeb7ec2071cd2bb` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/map-chalk.webp` | 塔前廣場・跳地圖 | 168×149 WebP，透明背景 | 12356 | `4592a29c2b456bf8e2f022864492a2c93b3b897c247474e9567932c493532d6f` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/map-carved.webp` | 塔前廣場・刻在地上的地圖 | 168×149 WebP，透明背景 | 11502 | `f0e5b9e161b2f463eec2dea6d89df738e00b1625e1ddb0df7b6fcab5c1fc100d` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/roasted-apples.webp` | 塔前廣場・爐邊的蘋果 | 168×83 WebP，透明背景 | 8034 | `f60b0b3e389246abe2f40fd7090ce60b60c47b4604dc55b0cf083fb9ce5c9d98` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/patch-blanket.webp` | 塔前廣場・拼起來的毯子 | 168×142 WebP，透明背景 | 12242 | `0d9fe97ecca82f617a8678f823070a63c6bf96ab4c322f309dbc3d5fcd4234e9` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/swallow-row.webp` | 塔前廣場・一整排燕子窩 | 330×100 WebP，透明背景 | 17784 | `3faf70b8be917722eeb7dcfdce03002c071f2e78092653d92b7df542f30f088c` | ImageGen 原創、ImageMagick 分切與轉檔 |
 | `map/traces/bird-nest.webp` | 世界的痕跡・空巢 | 168×111 WebP，透明背景 | 13928 | `c19906ed970759e6718433577d20bfca669552dbbd3f02532d0d907835b36436` | ImageGen 原創，ImageMagick 分切與轉檔 |
 | `map/traces/bread-basket.webp` | 世界的痕跡・蓋布的餅籃 | 168×137 WebP，透明背景 | 14550 | `d4d734a6a73861e351ad40acc6b70a92e76b150751ef4caa434bc1ec8ac7813b` | ImageGen 原創，ImageMagick 分切與轉檔 |
 | `map/traces/bunting.webp` | 世界的痕跡・拉起來的彩旗 | 330×104 WebP，透明背景 | 17378 | `38e1eaae9cb9f775bd5c15b18820602dbbc167834844939901c9d37ce14c8071` | ImageGen 原創，ImageMagick 分切與轉檔 |
@@ -3325,7 +3503,7 @@
 | `scenes/m6-four-villages--t02.webp` | 〈四個村子一戶一戶問〉t02 | 1080×720 WebP，不透明 | 180614 | `daa0e534d4ac973c3e4d5c75781dd2aa217f24cdcb3c8b8646bb8f1c7368d9eb` | ImageGen 原創、ImageMagick 製版。農具屋門後，男孩提燈照著木板上的炭筆印。 |
 | `scenes/m6-great-wind-chart--t01.webp` | 〈伊蓮讀到大風九日〉t01 | 1080×720 WebP，不透明 | 175552 | `3fa860ff63db8fbdaab08a13035f003c5c4ad7e22875a01be1a6358b79148a46` | ImageGen 原創、ImageMagick 製版。塔頂夜風裡，伊蓮用石塊壓著大張羊皮紙。 |
 | `scenes/m6-great-wind-chart--t02.webp` | 〈伊蓮讀到大風九日〉t02 | 1080×720 WebP，不透明 | 188512 | `605ea43185f3b0052efa65fbfc10114241cebc8d002eec12041b000c758a75e6` | ImageGen 原創、ImageMagick 製版。暮色裡，伊蓮光著一隻腳敲門，遠處洪水漲到橋邊。 |
-| `scenes/m6-hundred-copies--c21.webp` | 〈錯字也抄了一百份〉c21 | 1080×720 WebP，不透明 | 189598 | `e35dd9002c6fb3cddfea4565fdd0fed097ce0f35919a00aace6476abac1ee85f` | ImageGen 原創、ImageMagick 製版。小龍用爪子沾了泥，往拆下來的木板上寫字。 |
+| `scenes/m6-hundred-copies--c21.webp` | 〈錯字也抄了一百份〉c21 | 1080×720 WebP，不透明 | 218334 | `910b899583bb9a3bef9865a4f8fb1021d259a98017e20372f63beccada8f371b` | ImageGen 原創、ImageMagick 製版。紙車阿姨把小龍寫過字的車板緊緊抱在懷裡。 |
 | `scenes/m6-hundred-copies--d18.webp` | 〈錯字也抄了一百份〉d18 | 1080×720 WebP，不透明 | 136514 | `6f2b07f4210eeb05b1998ca893f9fb7d7de4a9050fb9e3274be387057a4cef61` | ImageGen 原創、ImageMagick 製版。只剩一張斜桌亮著燈，老人扳開寫僵了的手指。 |
 | `scenes/m6-i-do-not-agree--d17a.webp` | 〈羅德交出關門的鑰匙〉d17a | 1080×720 WebP，不透明 | 187188 | `edd9b104181323753a016d43598e36276de26243a91ecde00002966c5df3719a` | ImageGen 原創、ImageMagick 製版。里程石旁，老元帥向霧中的人揮手。 |
 | `scenes/ch-g4-eighth-well--d24.webp` | 〈第八口井的水最甜〉d24 | 1080×720 WebP，不透明 | 140540 | `2690cdbe0299eaa9bac0a3cfd39dfbb934d3d79cc0b90e1148d2c183974928ce` | ImageGen 原創、ImageMagick 製版。礦工們拿著帽子，沿著長桌站成兩排。小龍也站在椅子上，兩頰鼓鼓的。 |

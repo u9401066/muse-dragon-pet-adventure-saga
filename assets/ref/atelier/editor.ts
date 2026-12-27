@@ -1,3 +1,5 @@
+import { fitting } from '../../battle/worn/templates.ts';
+import { setupTools } from "./tools.ts";
 import { limits,neutral,validate,type Adjustment,type Fittings } from '../../battle/worn/armor/fitting.ts';
 import saved from '../../battle/worn/armor/fittings.ts';
 import { anchors,canvas,frames,image,inspect,labels,original,pose,ready,render,title,type State } from './render.ts';
@@ -12,7 +14,7 @@ let art:Record<string,HTMLImageElement>={};
 let id=ids[0]!, compare=false, playing=0, zoom=1, panX=0, panY=0;
 const s:State={mode:0,at:0,hat:false};
 const part=(state=s)=>pose(state).part;
-const values=(state=s)=>draft[id]?.[part(state)] ?? neutral;
+const values=(state=s)=>fitting(draft,id,part(state)) ?? neutral;
 const cloth=()=>art[id] ?? original(id);
 const note=(text='')=>el('status').textContent=text;
 const pressed=(b:HTMLElement,selected:boolean)=>b.setAttribute('aria-pressed',String(selected));
@@ -81,7 +83,7 @@ function draw(){
   hero.width=Math.round(w*ratio);hero.height=Math.round(h*ratio);
   const g=hero.getContext('2d')!;
   g.scale(ratio,ratio);
-  const adjustment=compare ? base[id]?.[part()]??neutral : values();
+  const adjustment=compare ? fitting(base,id,part())??neutral : values();
   const img=compare?original(id):cloth();
   const c=render(s,id,img,adjustment);
   const width=s.mode?256:720,height=s.mode?256:614.4;
@@ -268,6 +270,7 @@ el('inspect').onclick=()=>{
 };
 async function start(){
   await ready();
+  setupTools(stop);
   el('total').textContent=String(ids.length).padStart(2,'0');
   ids.forEach(key=>{
     const b=button('rack',names[key]!,()=>{id=key;focus();});

@@ -144,7 +144,7 @@
     "a03": {
       "type": "narration",
       "text": "高臺在第五條船旁邊，離地三公尺，上面有十二個人在補船，從早上做到現在，汗一滴一滴滴在木板上。本來是四個大力士抬鍋子上去，可是樓梯太窄，鍋子卡在第三級，四個人和一鍋湯一起倒退下來。",
-      "en": "The platform was three metres high, and twelve hungry people were working on it. First, four strong men had tried to carry the pot up. But the stairs were too narrow, and they had to come down backwards.",
+      "en": "The platform was three meters high, and twelve hungry people were working on it. First, four strong men had tried to carry the pot up. But the stairs were too narrow, and they had to come down backwards.",
       "listen": "narrow",
       "next": "a04"
     },
@@ -159,7 +159,7 @@
     "a05": {
       "type": "narration",
       "text": "繩子的尾巴在他手上繞了兩圈，再也沒有多的了。鍋底離地兩公尺半，還差半公尺。船工的臉很紅，手臂在發抖，他不敢放手，也不敢去擦汗。小龍飛到鍋子旁邊聞了一下，鍋子轉得更快了。",
-      "en": "He had no rope left, only the end around his hand. The pot was two and a half metres up. It needed half a metre more. The dragon flew up to smell it, and the pot turned even faster.",
+      "en": "He had no rope left, only the end around his hand. The pot was two and a half meters up. It needed half a meter more. The dragon flew up to smell it, and the pot turned even faster.",
       "listen": "needed",
       "next": "ch1"
     },
@@ -187,7 +187,7 @@
     "a06b": {
       "type": "narration",
       "text": "兩個大人抓住繩子，船工這才敢喘氣。歐文看了一眼鍋子底下，臉都白了，有個小孩正站在正下面，張著嘴巴等。他把小孩拉走，拿白漆桶在地上畫了一個大圈，叫所有的人站到圈外。",
-      "en": "Two adults took hold of the rope, and the worker could breathe again. Then Owen saw a small boy right under the pot, waiting with his mouth open. He pulled him away and painted a big white circle on the floor.",
+      "en": "Two adults took hold of the rope, and the dockworker could breathe again. Then Owen saw a small boy right under the pot, waiting with his mouth open. He pulled him away and painted a big white circle on the floor.",
       "listen": "pulled",
       "next": "a07"
     },
@@ -218,14 +218,14 @@
       "type": "line",
       "speaker": "dock-worker",
       "text": "我再去借兩公尺繩子就好了嘛。……借不到。繩子全部綁在帆上了。",
-      "en": "I only need two more metres of rope. That's all! But I've asked everyone. Every piece of rope is tied to a sail today.",
+      "en": "I only need two more meters of rope. That's all! But I've asked everyone. Every piece of rope is tied to a sail today.",
       "listen": "tied",
       "next": "b01"
     },
     "b01": {
       "type": "narration",
       "text": "歐文說，大鍋子不要拿來試，先做小的。你們去堆舊東西的角落，用木棍搭了一個矮架子，提了一桶沙當湯。女孩把兩條細繩拉直，一公尺一個結，說她數，誰都不准搶。小龍當力氣最小的那個人。",
-      "en": "\"Never test your ideas with the real pot,\" said Owen. \"Make a small one first.\" You built a little frame and used a bucket of sand for soup. The gull girl tied a knot in the string at every metre.",
+      "en": "\"Never test your ideas with the real pot,\" said Owen. \"Make a small one first.\" You built a little frame and used a bucket of sand for soup. The gull girl tied a knot in the string at every meter.",
       "listen": "knot",
       "next": "b02"
     },
@@ -311,7 +311,7 @@
       "type": "line",
       "speaker": "shipwright",
       "text": "有道理。……我量一下。把手到中間，四十公分。中間這根軸，從中心到邊邊，八公分。",
-      "en": "That makes sense. Let me measure it. From the middle to the handle, it's forty centimetres. This inside part is only eight centimetres, from the middle to the edge.",
+      "en": "That makes sense. Let me measure it. From the middle to the handle, it's forty centimeters. This inside part is only eight centimeters, from the middle to the edge.",
       "listen": "measure",
       "next": "ch2"
     },
@@ -332,21 +332,21 @@
     "b07a": {
       "type": "narration",
       "text": "船工說，那就是白白省的囉？女孩說不會有那麼好的事，剛才十二乘了兩次都是十二。她在把手上綁一條紅毛線，轉一圈，沿著毛線走過的路量，兩公尺半。中間的繩子只捲了五十公分。",
-      "en": "\"So it's free?\" asked the worker. \"Nothing is free,\" said the girl. She tied red wool to a handle and turned the wheel once. The handle travelled two and a half metres. The rope moved only fifty centimetres.",
+      "en": "\"So it's free?\" asked the dockworker. \"Nothing is free,\" said the girl. She tied red wool to a handle and turned the wheel once. The handle traveled two and a half meters. The rope moved only fifty centimeters.",
       "listen": "free",
       "next": "b08"
     },
     "b07b": {
       "type": "narration",
       "text": "女孩說，試試看才知道。她在把手上綁一條紅毛線，轉一圈，沿著毛線走過的路量，兩公尺半。中間的繩子只捲了五十公分。五倍，一點也沒有少。船工說，這個輪子也很小氣，不過它小氣得比較聰明。",
-      "en": "\"Let's test it,\" said the girl. She tied red wool to a handle and turned the wheel once. The handle travelled two and a half metres. The rope moved only fifty centimetres. \"That's five times more,\" she said.",
-      "listen": "travelled",
+      "en": "\"Let's test it,\" said the girl. She tied red wool to a handle and turned the wheel once. The handle traveled two and a half meters. The rope moved only fifty centimeters. \"That's five times more,\" she said.",
+      "listen": "traveled",
       "next": "b08"
     },
     "b08": {
       "type": "narration",
       "text": "多走的路，手在原地繞圈圈就走完了，不用退到門外面去，繩子也只要夠從上面垂到地上就好。船工聽到這裡，丟下破桶子，跑去鋸木頭。歐文在後面追著喊，叫他先量，先量再鋸。",
-      "en": "Your hands had to travel far, but they only went around and around in one place. And you didn't need any extra rope. The worker ran off to cut some wood. \"Measure it first!\" shouted Owen.",
+      "en": "Your hands had to travel far, but they only went around and around in one place. And you didn't need any extra rope. The dockworker ran off to cut some wood. \"Measure it first!\" shouted Owen.",
       "listen": "extra",
       "next": "c00"
     },

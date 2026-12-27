@@ -1,0 +1,993 @@
+{
+  "questId": "q6-one-cart-of-paper",
+  "title": "五十一個人搬一車紙",
+  "curriculum": [
+    "數 N-6-7",
+    "綜 Bb-III-1",
+    "社 Cc-III-1"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "book-tower",
+  "giver": "送紙來的阿姨",
+  "note": "紙車陷在離書塔九百步的泥巴裡，再一個鐘頭就要下雨。車上有六十綁白紙，塔裡有四十個從來沒有搬過東西的人。",
+  "needs": [
+    "done:m6-name-by-name"
+  ],
+  "cast": {
+    "paper-carrier": "送紙來的阿姨",
+    "rosa": "羅莎",
+    "leaf-sweeper": "掃落葉的老先生",
+    "apprentice": "諾拉",
+    "teo": "泰歐",
+    "copy-boy": "佩里",
+    "amy": "艾咪",
+    "connie": "康妮",
+    "wood": "伍德",
+    "lia": "莉亞",
+    "loose-page-restored": "最前面的一頁"
+  },
+  "solo": true,
+  "beats": [
+    {
+      "object": "oc-rosa",
+      "at": "a01",
+      "until": "b01",
+      "objective": "五月十九日下午，羅莎衝進安靜的抄寫廳，喊她們家的車倒了。快去問清楚"
+    },
+    {
+      "object": "map-table",
+      "at": "b01",
+      "until": "c01",
+      "objective": "離下雨還有一個鐘頭。跟諾拉算一算，怎麼搬才來得及"
+    },
+    {
+      "object": "oc-line",
+      "at": "c01",
+      "until": "d01",
+      "objective": "三十個人從塔門口一路站到林子裡。去第一個位子，把第一綁紙傳出去"
+    },
+    {
+      "object": "oc-line",
+      "at": "d01",
+      "until": "e01",
+      "objective": "有一張會飛的書頁，抱著白紙不肯放。去問牠在做什麼"
+    },
+    {
+      "object": "oc-line",
+      "at": "e01",
+      "until": "g01",
+      "objective": "雨比老先生說的早到。算一算，外面還有多少紙"
+    },
+    {
+      "object": "oc-line",
+      "at": "g01",
+      "objective": "五月二十日早上。伍德數紙，少了一綁。去看羅莎的點數紙"
+    }
+  ],
+  "adds": [
+    {
+      "id": "oc-rosa",
+      "kind": "npc",
+      "sprite": "girl",
+      "name": "羅莎",
+      "at": [
+        9,
+        9
+      ],
+      "room": "copy-hall",
+      "when": "before",
+      "talk": [
+        "九百步，我數的！五百以後是老先生幫我數的！"
+      ]
+    },
+    {
+      "id": "oc-line",
+      "kind": "clue",
+      "sprite": "detail-floor-marks",
+      "name": "排隊的腳印",
+      "at": [
+        18,
+        14
+      ],
+      "when": "before",
+      "talk": [
+        "地上用木炭畫了一個一個圓圈，三十步一個，一直畫到大門外面。每個圓圈裡站一個人。"
+      ]
+    },
+    {
+      "id": "oc-wall",
+      "kind": "clue",
+      "sprite": "noticeboard",
+      "name": "搬紙那天的牆",
+      "at": [
+        18,
+        14
+      ],
+      "when": "after",
+      "talk": [
+        "牆上釘著羅莎的點數紙，十個「正」字，再加兩筆，一筆也沒有漏。有人在旁邊畫了一雙溼透的鞋子。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "oc-wall",
+      "ending": "dry-paper-wet-people",
+      "talk": [
+        "牆上貼著〈搬紙歌〉，只有兩句，旁邊寫著：「天晴可以唱快一點，下雨要唱慢一點。」",
+        "下面掛著一排還沒有乾的襪子，三十幾隻，有一隻穿在小木牌上，寫著：「誰的？」"
+      ]
+    },
+    {
+      "object": "oc-wall",
+      "ending": "wrinkled-paper-pictures",
+      "talk": [
+        "牆上貼了一排皺皺的紙，每一張都畫了東西。有一張順著皺紋畫了海浪，有一張畫了伍德的額頭。",
+        "樓梯口還放著一疊，壓著一張小紙條：「皺的。想畫什麼，自己拿。」"
+      ]
+    },
+    {
+      "object": "paper-aunt",
+      "talk": [
+        "那棵樹鋸開了，路也鋪了碎石。下次車子進來，你聽聲音就知道，喀啦喀啦的，是我。",
+        "他們說，以後每次紙車來，抄字的人輪流出來搬，一次十個，十個回去，再換十個。灰灰現在看到人多的地方，就會停下來等他們唱歌。"
+      ]
+    },
+    {
+      "object": "wood-pile",
+      "talk": [
+        "旁邊多了一堆新鋸的枯木，一段一段，切口黃黃的。木匠用粉筆在上面寫了：「不要燒，我要看一看。」"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "一排人搬完兩千本書",
+    "kind": "life",
+    "text": "二〇一八年十月，英國的南安普敦有一家小書店要搬家。房租愈來愈貴，店員和客人一起募款，買下同一條街上的一間舊銀行，離原來的店大約一百五十公尺。搬書那天，本來只有十個人，抱著書跑過去，再空著手跑回來。後來來幫忙的人愈來愈多，至少有兩百五十個，大家就換了一個方法，從舊店門口一路排到新店門口，一本一本，用手傳過去。那一天傳了大約兩千本。站在隊伍裡的人說，看到這麼多住在附近的人一起做一件事，真了不起。下次班上要搬課本，可以先排一條線試試看，走道要留給別人過，一次拿得動的就好，不要跑。",
+    "sketch": [
+      "舊店的門口",
+      "一本一本傳",
+      "以前的銀行"
+    ],
+    "sources": [
+      "https://learningenglish.voanews.com/a/british-store-forms-human-chain-to-move-books/4640044.html"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "en": "On the afternoon of May nineteenth, forty pens are moving quietly in the copying hall. Then the door bangs open. \"It fell over!\" shouts Rosa. Forty pens jump.",
+      "listen": "pens",
+      "text": "五月十九日下午，抄寫廳安靜得聽得見四十枝筆在走路。門砰的一聲打開，羅莎衝進來，兩條腿都是泥巴，大喊一聲：「倒了！」四十枝筆一起跳起來，四十張紙上，多了四十條長長的墨線，每一條都不一樣長。",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "rosa",
+      "expr": "excited",
+      "en": "A tree fell down! Mom's fine! The mule's fine! But I can't see the wheels of our cart!",
+      "text": "樹倒了！媽媽沒有倒！灰灰也沒有倒！可是車子的輪子不見了！",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "en": "The wheels are still there, but they're deep in the mud. The old man comes in behind her. A dead tree fell across the forest road, he says, and the cart got stuck.",
+      "listen": "mud",
+      "text": "輪子沒有不見，是陷進泥巴裡，看不到了。掃落葉的老先生喘著氣跟在後面進來，補了她沒有說的地方。林子裡一棵枯樹給風吹斷，橫在路上，紙車要繞過去，後面兩個輪子就滑進旁邊的爛泥，愈拉愈深。",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "leaf-sweeper",
+      "en": "Nobody's hurt, and the mule is safe. We grown-ups will take care of the tree and the cart. But what about the paper? The wind has stopped, but I can smell rain.",
+      "text": "人沒事，騾子也解下來了。樹跟車我們大人來弄。急的是上面那些紙。風停了，可是你聞聞看，都是水的味道。",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "dragon",
+      "en": "I smell it too! And I smell frogs! They're very happy!",
+      "text": "我也聞到了！還有一點點青蛙的味道！青蛙很高興！",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "en": "The old man looks at the clouds in the west. \"One hour,\" he says. Forty people look at the window. Then they look at the paper on their desks.",
+      "text": "老先生走到窗戶旁邊，伸出手，看了看西邊的雲，說再一個鐘頭。他說話的時候沒有很大聲，可是全廳的人都聽到了。四十個人看看窗戶，又看看自己桌上的紙，那張紙，就是從那輛車上搬下來的。",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "「妳從那邊跑過來，跑了多遠？」",
+          "next": "a08a"
+        },
+        {
+          "text": "「車上的紙有多少？妳們上車以前，數過沒有？」",
+          "next": "a08b"
+        }
+      ],
+      "prompt": "羅莎站在門口，泥水從她的裙子滴下來，滴成一小圈。她看看左邊，又看看右邊，這裡的人好多，可是沒有一個站起來。你走過去，先問她："
+    },
+    "a08a": {
+      "type": "line",
+      "speaker": "rosa",
+      "en": "Nine hundred steps! I counted! But I forgot what comes after five hundred, so he helped me.",
+      "text": "九百步！我用數的！數到五百，我忘記五百後面是什麼，老先生就幫我數。",
+      "next": "a09"
+    },
+    "a08b": {
+      "type": "line",
+      "speaker": "rosa",
+      "en": "Sixty bundles! I counted them! I can write that number, and I can count it too!",
+      "text": "六十綁！我數的！我會寫，也會數，今天的六十比上次的整齊！",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "en": "You give her some water and ask her to tell it again from the beginning. She talks, and you write. When she gets something wrong, the old man coughs.",
+      "listen": "coughs",
+      "text": "你請她坐下來，喝一杯水，把看到的從頭再說一次，她說，你寫，老先生在旁邊聽，說錯的地方他就咳一聲。她說到一半站起來，比了一下泥巴有多深，比到自己的膝蓋，想了想，又往上移了一點點。",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "羅莎說的，老先生咳了四次",
+      "text": "（我先說，再來是老先生。羅莎。）\n\n我們今天早上有出發。這一車本來是六月的，媽媽說六月會一直下雨，早一點送來比較好。\n灰灰吃了兩根紅蘿蔔，媽媽吃了一個餅，我吃了兩個。\n上車以前，我數過，六十綁。一綁是一百張，用繩子綁一個媽媽的結，抱起來跟一隻胖貓一樣重，不會動的那一種。\n車子上面有蓋一塊布，可是布破了一個洞，跟我的頭一樣大。我知道，因為我有試過。\n走到林子裡，風好大。喀啦！那棵樹就躺下來了。它躺得很慢，我們都有看見，所以沒有壓到誰。\n（咳。老先生說，它躺得很快，是她們停得早。阿姨聽見樹的聲音不對，就拉住了騾子。）\n\n後來車子要從旁邊過，輪子就下去了。媽媽說不要拉了，灰灰的腳會斷掉，就把牠解開，牽到草地上。\n媽媽叫我站在大石頭上不要動。我有不要動。\n（咳。她動了。她跑來找我。）\n那是因為媽媽說，去找人！\n（這個沒有咳。）\n\n我一路數，從大石頭到塔的門口，九百步。有一段爛爛的，大概六十步，踩下去會咕嘟一聲。\n（咳。那是二十步。她踩了三次。）\n\n【老先生的樹和雲】\n風停了，我才敢讓她跑這一趟。路邊的樹我一棵一棵看過，只有倒下來的那一棵不行。\n西邊那一塊，底下是平的，黑的，一個鐘頭到。\n我看雲看了五十年，通常差不多。有時候差很多。\n要是打雷，就什麼都不要管，全部的人馬上進屋子裡。紙再買就有。\n那一棵上面，還有一根粗的樹枝架在半空中，沒有鋸開以前，誰也不可以從底下走。\n（咳。這一次是我自己咳的。）",
+      "glossary": [
+        {
+          "word": "咕嘟",
+          "meaning": "東西沉進水裡或泥巴裡的聲音"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q6-one-cart-of-paper-p01-1",
+          "level": "infer",
+          "prompt": "羅莎說爛泥巴有六十步，老先生說二十步。為什麼會差這麼多？",
+          "choices": [
+            "她忘記五百後面的數，後面全部都是亂數",
+            "她的腳比較小，三步加起來，才有老先生的一步那麼長",
+            "她在那裡來回踩了三次，把每一次都算進去",
+            "老先生沒有走過那一段，他是用看的猜的"
+          ],
+          "answer": 2,
+          "explanation": "二十步踩三次，就是六十步。她沒有亂說，只是把走過的都算了。要鋪木板的話，準備二十步的就夠了。"
+        },
+        {
+          "id": "q6-one-cart-of-paper-p01-2",
+          "level": "evaluate",
+          "prompt": "老先生說「我看雲看了五十年，通常差不多。有時候差很多。」聽到這句話，安排的時候該怎麼做？",
+          "choices": [
+            "他看了五十年，所以雨一定剛好在一個鐘頭的時候下",
+            "他有時候差很多，所以完全不必聽他的",
+            "等雨真的下來了，再開始想要怎麼搬",
+            "照一個鐘頭準備，可是要多留一點時間"
+          ],
+          "answer": 3,
+          "explanation": "看雲是有用的經驗，不是時鐘。照他說的準備，再多留一點，萬一雨早到，才不會慌。"
+        },
+        {
+          "id": "q6-one-cart-of-paper-p01-3",
+          "level": "interpret",
+          "prompt": "最後一次咳嗽，老先生說「是我自己咳的」。他為什麼要特別說？",
+          "choices": [
+            "他跑得太急，喉嚨很乾，想請羅莎也替他倒一杯水",
+            "怕大家以為樹枝那一段是說錯的，不去注意",
+            "他發現自己把樹枝說成了樹，想改過來",
+            "他覺得羅莎說得太久，想叫她先停一下"
+          ],
+          "answer": 1,
+          "explanation": "前面每咳一聲，都是在說「這裡不對」。這一次說的是「誰也不可以從底下走」，很重要，不能讓人以為是說錯的，所以他要講清楚。"
+        }
+      ],
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "en": "The hall is still quiet. Then someone speaks from the stairs. It's Cyrus, with wet ink on his hands. \"The words can wait for an hour,\" he says. \"Put your coats on.\"",
+      "listen": "stairs",
+      "text": "念完了，廳裡還是很安靜。諾拉把筆放下，正要開口，樓梯上有人先說話了。賽勒斯站在上面，手上的墨還是溼的，不知道聽了多久。他看著羅莎腳邊那一圈泥水，說：「字可以等一個鐘頭。外套要穿。」",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "en": "Forty chairs move back at the same time. It sounds like thunder, and the dragon goes under a table. Now everybody is standing up, and nobody knows what to do next.",
+      "text": "四十張椅子一起往後推，聲音大得像打雷，小龍馬上鑽到桌子底下，過了一下，又自己走出來，說牠只是下去找東西。四十個人都站起來了，站得很整齊，然後他們發現，沒有人知道接下來要做什麼。",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "teo",
+      "expr": "excited",
+      "en": "Easy! We all run there, take a bundle each, and run back! Forty people, two trips!",
+      "text": "很簡單！大家一起跑過去，一人抱一綁，再跑回來！四十個人，跑兩趟就好了！",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "line",
+      "speaker": "leaf-sweeper",
+      "expr": "determined",
+      "en": "Forty people, on one narrow road, running both ways? I don't need any clouds to tell me what will happen. You'll all fall over.",
+      "text": "四十個人在一條窄路上，來的來，去的去，跑起來？我不用看雲也知道，會倒一地。",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "en": "Nora clears the big table. \"I've moved a thousand books,\" she says, \"and I did it wrong twice. So I have experience.\" Wood turns over his sandglass.",
+      "text": "諾拉把地圖桌清空，拿了三枝不同顏色的粉筆。她說她在書庫搬過一千本書，搬錯過兩次，所以她有經驗。伍德把沙漏放在桌子中間，倒過來，沙開始往下掉。他說沙一粒一粒掉，每一粒都是錢，不要浪費。",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "en": "The road is narrow. Amy has checked, and people carrying paper can walk one hundred steps in a minute. So nine hundred steps take nine minutes. Nora puts a circle around the numbers.",
+      "listen": "circle",
+      "text": "路很窄，泥巴那一段鋪了木板以後，只容得下一個人站著，讓另外一個人過。艾咪量過，大家抱著東西，不跑步，一分鐘走一百步。九百步就是九分鐘。諾拉把這幾個數寫在桌上，圈起來，說後面的都從這裡算。",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "teo",
+      "expr": "determined",
+      "en": "Then let's choose the twelve strongest people. They can walk there and back, and the rest can stay out of the way. I'm number one.",
+      "text": "那就挑十二個最有力氣的，來回走。其他人不要去擠。……我算第一個。",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "「先算要走幾趟，每一趟的來回都要算。」",
+          "next": "b05a"
+        },
+        {
+          "text": "「空著手走回去拿下一綁，那段路也要花時間。」",
+          "next": "b05b"
+        }
+      ],
+      "prompt": "十二個人，六十綁紙，一趟搬十二綁。泰歐已經把袖子捲起來，在給大家看他的手臂。艾咪看了一眼，說那是墨水。你說："
+    },
+    "b05a": {
+      "type": "line",
+      "speaker": "apprentice",
+      "en": "Sixty divided by twelve is five trips. They walk there and they walk back. Theo, I'll work out your plan first, and write it on the left.",
+      "text": "六十除以十二，五趟。去要走，回來也要走。……泰歐，你說的，我把它算到底，寫在左邊。",
+      "next": "b06"
+    },
+    "b05b": {
+      "type": "line",
+      "speaker": "apprentice",
+      "en": "Yes. The road is just as long when your hands are empty. I forgot that when I moved the books.",
+      "text": "對，手上沒有東西的時候，路也一樣長。我第一次搬書，就是忘記算這個。",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "en": "Nora works on the left side, and you work on the right. The idea on the right is Rosa's. \"Why do the people have to walk?\" she asked. \"The paper can walk!\"",
+      "text": "你們分兩邊算，她算左邊，你算右邊。右邊是羅莎說的。她剛才坐在旁邊喝水，喝完問，為什麼人要走來走去，紙走就好了啊，她們村子傳水救火都是這樣，桶子自己會走，人站著。全部的人都轉過去看她。",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "兩種搬法",
+      "text": "【左邊：泰歐的，十二個人來回走】\n走路一趟，九分鐘。\n第一趟，空手走過去，九分。\n搬回來五次，五個九分。\n中間空手走回去拿，四次，四個九分。\n九加四十五加三十六，一共九十分鐘。\n（泰歐說，他可以走快一點。艾咪說，那你後面那個人也要快一點。泰歐問後面那個人是誰。是伍德。）\n\n【右邊：羅莎的，三十個人排一條線】\n九百步，三十個人，一個人管三十步。\n走到自己的位子，最遠的要九分。\n第一綁紙，從車子傳到塔裡，還是九百步，還是九分。\n第二綁不用再等九分。前面的人一放手，走回來三十步，接下一綁。去三十步，回三十步，一共六十步，零點六分。\n所以第一綁到了以後，每隔零點六分，就會到一綁。\n後面還有五十九綁，五十九乘零點六，三十五點四分。\n九加九加三十五點四，一共五十三點四分鐘。\n\n【中間的線上，大家寫的話】\n佩里：不好意思，想請問，要是有一個人慢下來，會怎麼樣？\n諾拉：全部的人都會慢下來。\n泰歐：那要是有一個人很快呢？\n諾拉：他會站在那裡等。\n泰歐：喔。\n\n【還要的人】\n車子那邊，要大人，把紙搬下車，六個。\n塔門口，要接、要數、要蓋布，八個。\n廚房煮薑湯，看門，七個。\n三十加六加八加七，五十一個。\n小龍要求寫進去。五十一個人，和一條龍。",
+      "questions": [
+        {
+          "id": "q6-one-cart-of-paper-p02-1",
+          "level": "infer",
+          "prompt": "左邊要九十分鐘，右邊只要五十三點四分鐘。省下來的，主要是哪一段時間？",
+          "choices": [
+            "每一個人空著手，走很長的路回去拿",
+            "把紙從車子上搬下來，一綁一綁綁好的時間",
+            "第一綁紙從車子那裡走到塔的時間",
+            "最遠的人從塔走到自己位子的時間"
+          ],
+          "answer": 0,
+          "explanation": "左邊的人每一趟都要空手走九百步。右邊的人放了手，只要走回三十步。第一綁紙一樣要走九分，走到位子也一樣要九分。"
+        },
+        {
+          "id": "q6-one-cart-of-paper-p02-2",
+          "level": "evaluate",
+          "prompt": "五十三點四分鐘，比一個鐘頭少。諾拉在旁邊寫了「剛好，不夠好」。她在擔心什麼？",
+          "choices": [
+            "三十個人站在路上，會覺得很無聊",
+            "五十三點四分鐘不是整數，寫起來不好看",
+            "雲要是早一點到，或有人慢了，就來不及",
+            "右邊的人比左邊的多，薑湯可能不夠喝"
+          ],
+          "answer": 2,
+          "explanation": "算出來的，是每個人都不出錯的時候。老先生說過雲「有時候差很多」，佩里也問，有一個人慢了會怎樣。只剩六分多鐘，太少了。"
+        },
+        {
+          "id": "q6-one-cart-of-paper-p02-3",
+          "level": "interpret",
+          "prompt": "「泰歐：喔。」他這時候最可能明白了什麼？",
+          "choices": [
+            "在這條線上，一個人跑得再快也沒有用",
+            "諾拉不喜歡他，所以不讓他站在前面",
+            "他的力氣不夠大，應該要去廚房煮湯",
+            "他本來的方法比較好，只是諾拉和艾咪都聽不懂"
+          ],
+          "answer": 0,
+          "explanation": "前一句是「他會站在那裡等」。泰歐本來想當最有力氣的那一個，可是大家要一樣快，紙才會一直往前走。"
+        }
+      ],
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "en": "Fifty-three point four minutes. That isn't much better than an hour. Nora puts the chalk in your hand. \"I'll choose the people,\" she says. \"You tell us what to do first.\"",
+      "text": "五十三點四，還要扣掉鋪木板的時間。大家看著沙漏，上面的沙少了一塊。諾拉把粉筆塞到你手上，說她負責排人，你負責說先後，哪一件先做，哪一件後做，說錯了，後面的人就要站在那裡等。",
+      "next": "x01"
+    },
+    "x01": {
+      "type": "order",
+      "items": [
+        "大人把騾子牽遠，把斷樹旁邊用繩子圍起來",
+        "在爛泥巴那二十步鋪上木板",
+        "三十個人走到自己的圓圈裡站好",
+        "大人把紙從車上搬下來，交給第一個孩子",
+        "紙到了塔門口，羅莎畫一筆，再搬進去蓋好"
+      ],
+      "hint": "先讓路安全，人才走過去。",
+      "explanation": "路不安全，人不能過去；木板沒有鋪好，走到一半會陷下去；人還沒有站好，紙下了車就只能放在泥巴上。每一件都在等前面那一件。",
+      "prompt": "把搬紙要做的事排好先後，後面的人才不用站著等。",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "connie",
+      "expr": "determined",
+      "en": "Listen! No running! No climbing on the tree! Stay five steps away from the cart and the mule! If you hear thunder, or a branch cracking, leave the paper and come back!",
+      "text": "聽好！不准跑！不准爬樹！車子和騾子五步以外才能站！聽到打雷，或是樹枝喀啦響，紙放下，人回來！誰敢回頭撿，名字寫進日誌！",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "lia",
+      "en": "I want to be in the line too! I'm strong! I carry my hen every day!",
+      "text": "我也要排！我抱得動！我每天都抱母雞！",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "en": "Nora asks Leah to walk to the next circle. Thirty steps for the others are forty-five steps for her. \"Rosa needs someone to sharpen her charcoal,\" says Nora. \"Can you do that?\"",
+      "listen": "charcoal",
+      "text": "諾拉蹲下來，請莉亞從這個圓圈走到下一個。別人走三十步，她走了四十五步，走到一半還停下來拉襪子。諾拉沒有說不行，她說塔門口缺一個人，要站在羅莎旁邊，幫她把木炭削尖，她一個人沒辦法又畫又削。",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "en": "Everyone puts on a coat at the same time. Theo wanted to be first, but now he walks to the middle. \"The middle is the most boring place,\" he says. \"I'll take it.\"",
+      "text": "大家在門口穿外套，穿得亂七八糟，有人扣到別人的釦子上去了。泰歐最快，他本來要站最前面，看了看路，自己走到隊伍的中間。他說前面的人先接到紙，後面的人先看到塔，中間最無聊，那就他來好了。",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "en": "The carpenter and Caspar go first with the boards. The old man puts a rope around the broken tree. The thirty of you have to wait. The mud makes funny noises.",
+      "listen": "rope",
+      "text": "木匠跟卡斯帕扛著木板先走，老先生拿著繩子，把斷樹那一邊圍起來。三十個人等在路口，伸長了脖子看，誰也不准先過去。木板一塊接一塊放下去，泥巴咕嘟咕嘟地叫，小龍也學著叫。",
+      "next": "c01a"
+    },
+    "c01a": {
+      "type": "narration",
+      "en": "The boards cover sixteen steps of mud, and four are missing. Then Wood walks out with something big and flat. It's the top of his own desk. He puts it down in the mud himself.",
+      "listen": "desk",
+      "text": "木板鋪到爛泥巴的第十六步，就沒有了，還差四步。泰歐說宿舍走廊有一塊很大的規矩牌，康妮看了他一眼，他就不說了。過了一下，伍德從塔裡走出來，抱著他帳桌的桌板，彎下腰，自己把它放進泥巴裡，用腳踩了踩。",
+      "next": "c01b"
+    },
+    "c01b": {
+      "type": "line",
+      "speaker": "wood",
+      "en": "Walk on the left. There's some ink on the right, and you might slip. What are you looking at? I can wash a desk. You can't wash paper.",
+      "text": "走左邊。右邊有一塊墨水，會滑。……看什麼？桌子洗得掉，紙洗不掉。",
+      "next": "c01c"
+    },
+    "c01c": {
+      "type": "narration",
+      "en": "Now thirty people find their places, one by one. You're at the front, five steps from the cart. The first bundle is dry and warm.",
+      "listen": "bundle",
+      "text": "路鋪滿了，三十個人才走過去，走到一個圓圈就留下一個。你站第一個，離車子最近，隔著五步。阿姨把一綁紙交給卡斯帕，卡斯帕交給你，紙還是乾的，熱熱的，有太陽的味道。",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "paper-carrier",
+      "en": "One hundred sheets. Take your time. This paper has crossed six bridges and two rivers, and it's never been wet.",
+      "text": "一百張，慢慢來。我這些紙走過六座橋，過過兩次河，從來沒有溼過。",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "en": "You walk thirty steps and give the bundle to Zoe. She walks thirty steps too, and so on. Amy is the last one. But when you bring the eighteenth bundle, Zoe is still holding the seventeenth.",
+      "text": "你抱著紙走三十步，交給柔伊，柔伊走三十步，交給下一個，一個傳一個，最後一個是艾咪。走回來的時候，下一綁已經在等你了。到了第十八綁，你走到柔伊面前，柔伊的手上還抱著第十七綁，沒有人來接。",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "teo",
+      "en": "Don't look at me! Perry won't take mine!",
+      "text": "（從隊伍中間喊過來）不要看我！是佩里不接我的！",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "走過去，看佩里在做什麼",
+          "next": "c07a"
+        },
+        {
+          "text": "站在原來的地方，請前面的人一個一個傳話過來",
+          "next": "c07b"
+        }
+      ],
+      "prompt": "往前面看，十幾個人都站著，一人抱著一綁紙，沒有一個在走。佩里站在中間，正在跟泰歐鞠躬。天上的雲比剛才近了一點。你決定："
+    },
+    "c07a": {
+      "type": "narration",
+      "en": "You walk over and watch. Perry isn't being lazy. He says thank you, and he says sorry, and he asks if it was heavy. Then he says thank you again.",
+      "text": "你把紙抱好，走過去看。佩里沒有偷懶，他流了好多汗。泰歐把紙遞過來，他先說謝謝，再說不好意思讓你拿這麼久，再問重不重，接過去以後，又回頭說一次謝謝。說完，他才開始走，走得很快。",
+      "next": "c08"
+    },
+    "c07b": {
+      "type": "narration",
+      "en": "The message goes both ways. You hear, \"Perry is saying thank you.\" By the time it gets to the tower, it's \"Perry is looking for crabs.\"",
+      "listen": "message",
+      "text": "話往兩邊傳。傳到你這裡的是「佩里在說謝謝」，傳到塔門口，已經變成「佩里在找螃蟹」。你走過去一看就懂了，佩里每接一綁，都要說謝謝，說不好意思，再問重不重，全部說完才走。",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "copy-boy",
+      "expr": "sad",
+      "en": "I'm sorry. I know I'm slow. But when someone gives me something, I have to say thank you. If I don't, my hands won't move.",
+      "text": "對不起，我知道我很慢。可是人家拿東西給我，我不說謝謝，手就會停住，接不下來。",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "謝謝你呀不客氣",
+      "text": "沒有人罵他。也沒有人想得出來該怎麼辦。\n\n「你不能在心裡說嗎？」泰歐問。\n\n「我試過了。」佩里說，「在心裡說，會說得更久。」\n\n後面的人把紙換到另外一隻手，前面有人踢石頭。泰歐抱著他那綁紙，抱了太久，手開始抖，一抖，紙就碰在佩里的手臂上，一下，一下。\n\n「謝謝。」佩里說，因為他聽見了一聲，就以為有人給他東西。\n\n一下。\n\n「謝謝。」\n\n小龍本來坐在路邊替大家看雨，牠的尾巴動了起來，照著一樣的時候，拍在木板上。咚。謝謝。咚。謝謝。\n\n諾拉的眼睛亮了。她在塔門口那一頭，聽不見，可是她看見整條線上，有好幾個人的頭，開始一點一點的。\n\n「佩里！」你說，「你可以說謝謝。可是要邊走邊說，一步一個字！」\n\n「那泰歐要說什麼？」\n\n「我說，不客氣。」泰歐說。\n\n「一樣，邊走回去邊說！」\n\n佩里把紙抱好，深深吸了一口氣。\n\n「謝——謝——你——呀——」他走了四步。\n\n「不——客——氣——」泰歐往回走，走了三步，少一步，差點踢到自己，他補了一個「啊」。\n\n這幾個字往前傳，傳到最後面的艾咪，又傳回來，多了一句。艾咪說，七個字太短，要再接七個。一個人走三十步，唱兩遍，再跨兩步，剛好三十。抄寫廳的人，別的不會，數格子最會。於是第一綁紙走過去的時候，三十個人都聽見了，第二綁走過去的時候，三十個人都會了。\n\n「謝謝你呀不客氣，\n下一綁呀在哪裡！」\n\n第二遍念到「裡」，再跨兩步，手伸出去，紙剛好到。\n\n佩里走在隊伍的正中間，抱著紙，大聲說謝謝。他一輩子沒有這麼大聲過，也沒有一個人叫他快一點。\n\n唱到第八次，不知道是誰先加快的。",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "en": "The bundles move along, and Rosa draws one line for each of them. After the twenty-eighth line, she looks up and waits. The song has stopped.",
+      "listen": "waits",
+      "text": "紙一綁一綁地走，走得比沙漏還順。塔門口那一頭，羅莎趴在石階上，紙到了一綁，她就畫一筆，舌頭伸出來一點點。畫到第二十八筆，她抬起頭等第二十九，等了又等，紙沒有來。你在車子這一頭，只聽見歌唱到一半，一段一段地停掉。",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "en": "There's a fight up ahead! A piece of paper is stealing our paper! It's very big, and it's hugging the little ones!",
+      "text": "前面打起來了！有一張紙在搶紙！是一張很大很大的紙，牠在抱小紙！",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "en": "Caspar takes your place, and you walk up the line. Near the tower, a giant old page is floating with a broken chain. It has two bundles, and it wants Amy's. Amy's feet are almost off the ground.",
+      "listen": "floating",
+      "text": "你把位子交給卡斯帕，沿著路邊走過去。快到塔門口的地方，半空中飄著一張舊書頁，比門板還大，拖著半截鐵鍊。牠抱著第二十九綁和第三十綁，還要拿艾咪手上的。艾咪不放，腳都快要離地了，諾拉從後面抱住她。",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "amy",
+      "expr": "determined",
+      "en": "Let go! This paper is for writing! There's nothing on it yet! Why do you want it?",
+      "text": "你放手！這是要寫字的紙！上面什麼都還沒有，你搶它們做什麼！",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "en": "The page shakes. It turns over to show you its front, and then its back. Both sides are empty. When it talks, some of the words are missing.",
+      "listen": "empty",
+      "text": "書頁聽到「什麼都還沒有」，抖了一下，把紙抱得更緊。牠把自己翻過來，給你們看牠的正面，又翻過去，給你們看反面。兩面都是空的，舊舊的，黃黃的，一個字也沒有。牠說話一段一段的，像缺了好幾行。",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "「你以為它們是你的家人？」",
+          "next": "d07a"
+        },
+        {
+          "text": "「你是哪一本書的？你記得自己是第幾頁嗎？」",
+          "next": "d07b"
+        }
+      ],
+      "prompt": "「都沒有字……都沒有頁碼……走散了……跟我回家……」牠說。諾拉說，不要跟牠拉，會跌倒。你先叫艾咪放手，再抬頭看著牠，說："
+    },
+    "d07a": {
+      "type": "narration",
+      "en": "The page stops. \"All the other pages have words and numbers,\" it says. \"I don't. Today I smelled sixty bundles just like me, and I was so happy.\"",
+      "text": "書頁不飄了，停在你的面前，四個角垂下來。牠說，書裡面的每一頁都有字，都有頁碼，它們知道自己站在哪裡，只有牠沒有。牠飛了好多地方，今天在林子裡聞到六十綁跟牠一樣的，一個字都沒有的，牠好高興。",
+      "next": "d08"
+    },
+    "d07b": {
+      "type": "narration",
+      "en": "\"The others are page one, page two, page eighty,\" it says. \"I have no number, so I must be lost. These have no numbers either. I can lead them home.\"",
+      "text": "書頁想了很久，四個角一個一個垂下來。牠說別人是第一頁、第二頁、第八十頁，牠從頭找到尾，身上沒有號碼。沒有號碼就是走散的，所以牠看到六十綁沒有號碼的，就想，它們一定也在找家，牠可以帶路。",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "en": "Nora has mended many books. She looks at the round corner and the four small holes. \"This kind of page never has a number,\" she says quietly. \"It isn't a lost one.\"",
+      "text": "諾拉把艾咪拉到旁邊，先喘了幾口氣。她在書庫修過書，她瞇著眼睛，看牠那個磨得圓圓的角，看牠邊邊的四個線孔，看了一下，嘴角彎起來。她小聲跟你說，這一種頁，本來就沒有號碼，也不是走散的。",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "apprentice",
+      "en": "Every book has one of you. You come right after the cover, before the story begins. You're the first page that people touch. That's why your corner is so round.",
+      "text": "每一本書都有你。打開封面，還沒有開始寫的那一頁，摸書的人第一個碰到的就是你。角都給人摸圓了。",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "en": "The page looks down at its round corner. It can't believe you. It floats back, higher and higher, with the two bundles. The dragon jumps up and bites the end of the chain. You take out the heartstone.",
+      "listen": "chain",
+      "text": "書頁低頭看自己的角，真的是圓的。牠不敢相信，抱著兩綁紙一直往後退，愈退愈高，鐵鍊拖在石頭路上噹噹響，再退就要飄過圍牆去了。小龍跳起來，咬住鐵鍊的尾巴。你握住心石。",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "battle",
+      "foe": "loose-page",
+      "tune": {
+        "level": 6
+      },
+      "next": "d12"
+    },
+    "d12": {
+      "type": "narration",
+      "en": "The chain opens and falls on the grass. The page puts the two bundles down very carefully. \"Will these little ones have words one day?\" it asks. \"Yes,\" says Amy.",
+      "text": "「此頁歸書，永不離鏈。」念完，鐵鍊自己鬆開，掉在草地上。書頁攤平了，輕輕把兩綁紙放回木板，擺得很整齊，還替最上面那一張把翹起來的角撫平。牠問，那這些小的，以後也會有字嗎？艾咪說會。",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "line",
+      "speaker": "loose-page-restored",
+      "en": "Then I can't take them away. They haven't even started yet. It's going to rain, isn't it? I'm very big. I can hold up that old cloth with the hole in it.",
+      "text": "那我不能帶它們走，它們還沒有開始呢。……要下雨了，對不對？我很大。我可以拉著那塊破布。",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "narration",
+      "en": "It flies to the cart and holds the cloth over the paper. The old man puts his hat in the hole. The line moves again, and the song is faster now.",
+      "listen": "faster",
+      "text": "牠飛到紙車上，抓著油布的兩個角，把它拉得平平的。布上那個跟羅莎的頭一樣大的洞，老先生脫下帽子，剛好塞住。隊伍又動起來了，這一次歌唱得更快，因為剛才停的那幾下，大家心裡都有數，要補回來。",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "narration",
+      "en": "From the front, you can see the whole line. Each person only walks thirty steps, there and back. But the paper goes all the way to the tower.",
+      "text": "你走回第一個位子，回頭看得見整條線。三十個人，有的抱著紙往前，有的空著手往回，走到圓圈剛好碰頭，手一伸，就分開。從遠遠的地方看，每個人都只在自己那三十步裡走來走去，可是那些紙，一路走到塔裡去了。",
+      "next": "d16"
+    },
+    "d16": {
+      "type": "line",
+      "speaker": "teo",
+      "en": "So this is how paper walks! Next bundle! Stop daydreaming!",
+      "text": "（從中間喊過來）原來紙是這樣走路的！……下一綁！不要發呆！",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "en": "The first drop falls on Perry's nose. \"Thank you,\" he says. There's still a little sand in Wood's glass. The rain is five minutes early.",
+      "listen": "drop",
+      "text": "第一滴雨，掉在佩里的鼻子上。他說了一聲謝謝。第二滴、第三滴，掉在木板上，一個一個黑點。伍德在塔門口看沙漏，上面還有一點沙。雨沒有看沙漏，它提早了五分鐘。",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "line",
+      "speaker": "leaf-sweeper",
+      "en": "It's early! I can read clouds, but I'm not a clock! No thunder yet. Everybody, listen. If you hear thunder, shout!",
+      "text": "早到了！我說過，我會看雲，可是我不是時鐘！……沒有聽到雷。大家聽著，誰聽到雷就喊！",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "line",
+      "speaker": "rosa",
+      "en": "I have seven groups of five, and two more! I didn't make a mistake!",
+      "text": "（一個傳一個，從塔門口唱過來）我有——七個正——還有——兩筆——！沒有算錯——！",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "narration",
+      "en": "Rosa's message comes nine hundred steps down the line, and this time it's right, because they sing it. There are eight more on the cart. \"Then how many are on the road?\" asks her mother.",
+      "text": "羅莎的話傳了九百步，這一次一個字也沒有傳錯，因為大家用唱的。你在車子這一頭聽到了。阿姨掀開油布的一角，車上還有八綁。塔裡有多少，車上有多少，都知道了。她問你，那路上呢？",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "order",
+      "prompt": "雨愈來愈密。把想的步驟排好，算出現在還在路上、抱在大家手裡的有幾綁。",
+      "items": [
+        "一個正字是五筆，七個正是三十五",
+        "再加兩筆，已經進塔的有三十七綁",
+        "一車本來有六十綁，減三十七，剩二十三",
+        "剩下的二十三綁裡，有八綁還在車上",
+        "二十三減八，路上還有十五綁"
+      ],
+      "hint": "先看羅莎的正字，再用一車的六十去減。",
+      "explanation": "塔裡三十七，車上八，路上十五，加起來剛好六十。三十個人，有一半抱著紙往前走，一半空著手走回來，路上十五綁，也對得起來。",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "narration",
+      "en": "The fifteen bundles on the road are safe under people's coats. But eight are still on the cart. If you bring them in now, people will be out in the rain for more than ten minutes.",
+      "text": "路上那十五綁已經在走了，每個人把紙塞進外套裡，彎著腰抱，不會停下來。麻煩的是車上那八綁。你站在離車子五步的地方，算給阿姨聽，全部搬完，還要再淋十幾分鐘的雨。阿姨看看紙，再看看你溼掉的頭髮。",
+      "next": "e06b"
+    },
+    "e06b": {
+      "type": "line",
+      "speaker": "leaf-sweeper",
+      "expr": "determined",
+      "en": "There's no thunder, the wind has stopped, and the rain is still light. That's why we can ask you. If it rains harder, or you hear thunder, everyone goes in. Don't wait for me to say it.",
+      "text": "沒有雷，風也停了，雨還小，這樣才可以問你們。雨一變大，或是響一聲雷，全部進屋，不用再問我。",
+      "next": "e07"
+    },
+    "e07": {
+      "type": "line",
+      "speaker": "paper-carrier",
+      "en": "You can buy more paper. If you get wet, you'll be cold all night. But it's your paper, so you decide.",
+      "text": "紙是用錢買得到的。人淋溼了，要冷一個晚上，明天手也沒有力氣。……可是這是你們的紙，你們說。",
+      "next": "e08"
+    },
+    "e08": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "「再傳八綁，走慢一點！打雷就停！搬完馬上換衣服！」",
+          "next": "f01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-paper-dry"
+            }
+          ]
+        },
+        {
+          "text": "「不要搬了！大家現在就進去！」",
+          "next": "g00",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-paper-left"
+            }
+          ]
+        }
+      ],
+      "prompt": "沒有雷聲，只有雨。小龍的耳朵豎得直直的在聽。後面的人都在看你，歌停在「在哪裡」。你喊："
+    },
+    "f01": {
+      "type": "narration",
+      "en": "The boards are wet, so they sing slowly and carefully, one word for each step. The giant page flies over the paper with the cloth on its back. At the door, Connie puts a towel on every wet head, and nobody can go out again.",
+      "listen": "towel",
+      "text": "歌又唱起來。板子滑，歌反而唱得慢，一個字踩穩了，才唱下一個字。書頁披著油布，跟著紙一段一段飛，替它們擋雨。康妮站在塔門口，先進門的就不准再出去，頭上蓋一條毛巾。留在外面的人，三十步走成了四十步。",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "紙是乾的，人是溼的",
+      "text": "最後一綁紙進門，是卡斯帕抱進來的。他關上門，外面嘩的一聲，雨才真的下大了，像有人在天上把一桶水全部倒掉。\n\n走廊上站著四十四個人，一起滴水。\n\n紙是乾的。伍德一綁一綁摸過去，摸到最後一綁，他把手套脫掉，用手背再摸一次，點了點頭。\n\n「去換衣服！」康妮喊，「全部！不換的不准喝湯！」\n\n大家擠去換衣服，衣服不夠，舊的窗簾也拿出來了。泰歐披著一條有流蘇的，走起路來很像一位老公爵。小龍說牠沒有衣服可以換，牠要直接喝湯。\n\n維達煮了兩大鍋薑湯，切了整整一盆的薑。第一口下去，走廊上到處都是吸氣的聲音，嘶，嘶，每個人的耳朵都紅起來。阿姨捧著碗，坐在地上，靠著那一堆乾紙，她的鞋子裡倒出來半杯泥水。\n\n「我送紙送了二十年，」她說，「都是我一個人卸貨。你們的門一直關著，我以為裡面的人都很老。」\n\n「我們以為紙是自己來的。」艾咪說。\n\n說完她自己先愣了一下。她抄過不知道多少張，沒有想過它們是怎麼到桌上的。\n\n襪子沒有地方晾，就在走廊拉了一條繩子，一隻一隻掛上去，滴滴答答，滴在康妮準備的盆子裡。那聲音一直響到晚上。佩里躺在床上聽，被子鼓起來一大塊，大家都以為那是枕頭。忽然他坐了起來。\n\n「你們聽，」他說，「牠們滴的是那首歌。」\n\n全宿舍的人都閉著嘴巴聽。\n\n滴滴答答滴滴答。真的是七個字。",
+      "next": "g01"
+    },
+    "g00": {
+      "type": "narration",
+      "en": "Everybody walks back. Nobody runs. The page wants to stay and look after the eight bundles. \"You're paper too!\" shouts Amy. \"Come inside!\"",
+      "text": "大家抱著手上的紙往塔裡走，一步也沒有跑。阿姨把八綁紙堆到車子最高的地方，書頁把破布蓋好，壓上石頭。牠還想留下來守著，艾咪站在雨裡跟牠招手：「你也是紙啊！快點進來！」牠這才想起來。",
+      "next": "t03"
+    },
+    "t03": {
+      "type": "tale",
+      "title": "皺掉的八綁",
+      "text": "雨下了一整個晚上。\n\n康妮在門口發毛巾，維達煮了一鍋薑湯，大家只溼了頭髮和肩膀，早早就上床了。阿姨和羅莎睡在客房。半夜，阿姨起來，站在窗戶旁邊看林子那邊，什麼也看不見。\n\n天亮以後雨停了。大人去把紙抱回來，八綁裡面，兩綁好好的，六綁從邊邊開始，一波一波，皺得像老先生的額頭。\n\n「不能抄了。」伍德摸著紙說，「筆走過去會跳。」\n\n阿姨說這六綁不算錢，紙是在她的車上溼的。伍德說怎麼可以不算錢，車子進了林子，就是進了書塔的地。一個要少收，一個要多付，兩個人算來算去，最後各付一半，誰也不滿意，誰也沒有話說。\n\n皺掉的紙疊在牆邊，艾咪每走過去一次，就看一眼。六綁，六百張，她說她心裡皺皺的。\n\n中午，那疊紙不見了。\n\n它搬到了樓梯口，用一塊石頭壓著，石頭底下有一張小小的紙條，字寫得很漂亮，一筆也沒有歪。\n\n「皺的。想畫什麼，自己拿。」\n\n大家站在樓梯口，看那張紙條。每個人都認得那是誰的字。樓上的門關著，裡面有寫字的聲音。\n\n第一個拿的是莉亞。她把紙轉過來，轉過去，說這裡有海浪了，她只要畫船。佩里也拿了一張，他想了很久，順著紙上那一條一條的紋路，畫了一塊田。泰歐畫伍德的額頭，畫完趕快翻過去蓋住，伍德已經看見了。\n\n「像嗎？」泰歐問。\n\n伍德把那張紙拿起來，離得遠一點看。\n\n「我的比較多條。」他說。",
+      "next": "g01"
+    },
+    "g01": {
+      "type": "narration",
+      "en": "On the morning of May twentieth, the sky is blue. You can hear someone sawing the old tree. The giant page has gone home to its book. But Wood is still counting.",
+      "listen": "sawing",
+      "text": "五月二十日早上，中午還沒到的時候，還有一件事。天藍得像洗過，林子裡傳來鋸木頭的聲音，一下長，一下短，是木匠和卡斯帕。書頁回到牠的那本書裡去了，走以前，在每一綁白紙上面都躺了一下。只有伍德沒有在看天，他在倉庫門口，一直數。",
+      "next": "g02"
+    },
+    "g02": {
+      "type": "line",
+      "speaker": "wood",
+      "en": "The last eight bundles are over there. The others had already left the cart when the rain came, so there should be fifty-two. I've counted four times. There are only fifty-one.",
+      "text": "昨天車上最後那八綁，我另外放。下雨的時候已經離開車子的，應該有五十二綁。我數了四次，五十一。",
+      "next": "g03"
+    },
+    "g03": {
+      "type": "line",
+      "speaker": "rosa",
+      "expr": "determined",
+      "en": "It's fifty-two! I drew one line for each bundle, and I didn't miss any!",
+      "text": "是五十二！我一綁畫一筆，一綁也沒有漏！",
+      "next": "g04"
+    },
+    "g04": {
+      "type": "narration",
+      "en": "Wood doesn't say that she's wrong, but he looks at her small hands. Rosa takes out her paper. She can't write many words, so she drew pictures too. You read it line by line.",
+      "text": "伍德看看她，沒有說她算錯，可是他看了一下她的手，那隻手很小，手指上都是木炭。羅莎把她的點數紙從懷裡拿出來，摺得很小，打開的時候掉了一點炭粉。她會寫的字不多，不會寫的，旁邊就用畫的。你把它攤平，一行一行念。",
+      "next": "p03"
+    },
+    "p03": {
+      "type": "passage",
+      "title": "羅莎的點數紙",
+      "text": "（一個正字是五綁。會寫的字她用寫的，不會寫的她用畫的，她在旁邊說，我替她補上去。）\n\n正正\n（莉亞削的木炭太尖，斷了兩次。她說下一枝會好。）\n第一綁，紙很燙。艾咪拿進來，放下，走掉。\n第四綁，等好久。（畫了一隻螃蟹。她說她也不知道為什麼，大家都在說螃蟹。）\n第五綁，他們開始唱歌了。\n\n正正\n第十三綁，他們愈唱愈快，我也畫得比較快。\n第十九綁，泰歐從中間喊，說他一次傳了兩綁。進來的只有一綁，我畫一筆。\n\n正正\n第二十八綁，然後沒有了。\n（畫了一張很大的紙，有四個角，臉很難過。）\n第二十九綁，來了，角摸得很平。有一點舊書的味道。\n\n正正\n第三十七綁，水。（畫了五個點。）\n第四十綁，紙在衣服裡面，人看起來很胖。每一個都很胖。\n\n正正\n第四十三綁，康妮阿姨的手套掉下來，不算。\n第四十八綁，佩里。他說謝謝。我說不客氣，可是我在畫，說得很小聲，他可能沒有聽到。\n（畫了一個人，抱著紙。前面每一個人，她都畫了兩隻空空的手，走掉。這一個沒有。）\n第五十綁，紙乾，人溼。\n\n兩筆\n第五十二綁，我看外面，地上的圓圈都給雨擦掉了。\n\n（最底下，寫得最大，也最整齊。）\n紙六十減八。羅莎。\n（後面那八綁，是伍德先生自己數的。）",
+      "questions": [
+        {
+          "id": "q6-one-cart-of-paper-p03-1",
+          "level": "infer",
+          "prompt": "羅莎畫的「兩隻空空的手，走掉」，表示什麼？",
+          "choices": [
+            "那個人忘了帶紙來，只好空著手走掉",
+            "那個人唱歌唱得太累，不想再搬紙了",
+            "那個人把紙弄丟了，所以手上是空的",
+            "那個人已經把紙放下，回去接下一綁了"
+          ],
+          "answer": 3,
+          "explanation": "第一綁寫著「放下，走掉」。紙放下了，手才會空。前面每一個人都是這樣，只有第四十八綁的那個人，手上還抱著紙。"
+        },
+        {
+          "id": "q6-one-cart-of-paper-p03-2",
+          "level": "infer",
+          "prompt": "羅莎數到五十二綁，伍德在倉庫數到五十一綁。最可能是為什麼？",
+          "choices": [
+            "泰歐一次傳了兩綁，羅莎只畫了一筆",
+            "佩里抱著紙進了門，卻一直沒有放下來",
+            "第四十三綁其實是一隻手套，羅莎把它算成了紙",
+            "羅莎畫到後面太累，把一綁畫成了兩綁"
+          ],
+          "answer": 1,
+          "explanation": "第四十八綁進了門，畫了一筆，可是畫裡的佩里還抱著它。手套她寫了「不算」，泰歐喊兩綁，她看見一綁就只畫一筆，這兩個地方都沒有錯。"
+        },
+        {
+          "id": "q6-one-cart-of-paper-p03-3",
+          "level": "evaluate",
+          "prompt": "伍德想知道這張點數紙信不信得過。哪一點最有力？",
+          "choices": [
+            "字寫得最大、最整齊的，是她自己的名字",
+            "她會寫的字不多，不會寫的都用畫的，所以不會說謊",
+            "她畫的書頁臉很難過，跟真的一模一樣",
+            "掉下來的手套、泰歐喊的兩綁，都騙不了她"
+          ],
+          "answer": 3,
+          "explanation": "泰歐喊兩綁，她寫「進來的只有一綁」。手套掉下來，她寫「不算」。她不是聽別人說的，是自己看見才畫。"
+        }
+      ],
+      "next": "g05"
+    },
+    "g05": {
+      "type": "testify",
+      "speaker": "wood",
+      "prompt": "伍德把算盤抱在胸前，說了四句。拿羅莎的紙，請他再看一次。",
+      "claims": [
+        {
+          "text": "倉庫裡，我親手數了四次，都是五十一綁。"
+        },
+        {
+          "text": "天那麼暗，紙來得那麼快，她一定有多畫的地方。",
+          "evidence": "glove",
+          "reply": "連手套都分得出來……不錯。她比我去年請的那一個還仔細。"
+        },
+        {
+          "text": "進了門的紙，全部都放下來了，不會有別的地方。",
+          "evidence": "hands",
+          "reply": "沒有放下？……佩里呢？你們今天早上，有沒有人看見佩里？"
+        },
+        {
+          "text": "最後那八綁，我是另外放的，沒有混在一起。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "glove",
+          "title": "第四十三綁",
+          "quote": "康妮阿姨的手套掉下來，不算。"
+        },
+        {
+          "id": "hands",
+          "title": "第四十八綁的畫",
+          "quote": "前面每一個人，她都畫了兩隻空空的手，走掉。這一個沒有。"
+        }
+      ],
+      "next": "g06"
+    },
+    "g06": {
+      "type": "narration",
+      "en": "You find Perry in the dormitory. He is sitting on his bed with a bundle of paper in his arms. He had his soup with it, and he slept with it too.",
+      "listen": "arms",
+      "text": "你們在宿舍找到佩里。他坐在床上，衣服換過了，頭髮乾了，兩隻手抱著一綁紙，抱得整整齊齊，紙的旁邊還放著一個空的湯碗。他昨天抱著它喝湯，抱著它睡了一個晚上，說睡得不太好，有一點硬。看到這麼多人，他嚇得站起來。",
+      "next": "g07"
+    },
+    "g07": {
+      "type": "line",
+      "speaker": "copy-boy",
+      "en": "I said thank you, but nobody said \"You're welcome.\" So I thought it wasn't my turn to put it down yet.",
+      "text": "我說了謝謝，沒有人跟我說不客氣。我想，那可能還沒有輪到我放。",
+      "next": "g08"
+    },
+    "g08": {
+      "type": "line",
+      "speaker": "rosa",
+      "expr": "surprised",
+      "en": "I did say it! I was just too quiet! You're welcome! You're welcome! You're welcome!",
+      "text": "我有說！我說得很小聲！……不客氣！不客氣！不客氣！",
+      "next": "g09"
+    },
+    "g09": {
+      "type": "narration",
+      "en": "Perry's hands open at the first \"You're welcome.\" Rosa doesn't add a line. She draws two empty hands next to number forty-eight. Then Wood opens his book for her.",
+      "text": "佩里聽到第一聲，手就鬆開了，紙放到羅莎的面前，剛剛好。羅莎從口袋裡拿出木炭，蹲下來，沒有再畫一筆，她在第四十八綁的旁邊，補了兩隻空空的手。伍德把帳本翻開，請她在上面寫一個數字。",
+      "next": "g10"
+    },
+    "g10": {
+      "type": "line",
+      "speaker": "wood",
+      "expr": "smile",
+      "en": "Sixty bundles, and not one missing. You write this line. From now on, please count for us every time. The pay is one chestnut cake.",
+      "listen": "sixty",
+      "text": "六十，一綁不少。這一行妳來寫。以後紙車到，都請妳點。點一次，一個栗子餅，寫在帳上，不可以賒。",
+      "next": "g11"
+    },
+    "g11": {
+      "type": "narration",
+      "en": "In the afternoon, the paper lady leaves on a new stone road. Ten apprentices walk with her. Next time, ten of them will carry the paper, and then another ten.",
+      "text": "下午，阿姨要上路了，林子裡那一段已經鋪了碎石。送她出去的有十個人，從門口一路走到大石頭，說他們先認認路，下次輪到他們搬。諾拉說，紙車一個月來兩次，十個十個輪，四十個人，兩個月就輪完一回。",
+      "next": "g12"
+    },
+    "g12": {
+      "type": "branch",
+      "if": {
+        "flag": "q6-paper-dry"
+      },
+      "then": "h01",
+      "else": "h02"
+    },
+    "h01": {
+      "type": "narration",
+      "en": "The mule walks over the new stones. Somebody starts the song, and the mule slows down to follow it. Rosa sits on the cart with her chestnut cake, and sings along.",
+      "text": "灰騾子走過碎石路，喀啦，喀啦。走在旁邊的十個人不知道誰先開口的，謝謝你呀不客氣。牠的耳朵轉過來，腳步慢下來，剛好一步一個字。羅莎坐在車上，手裡抱著一個栗子餅，也跟著唱，唱到「在哪裡」，指著前面的彎路。",
+      "next": "h03"
+    },
+    "h03": {
+      "type": "ending",
+      "endingId": "dry-paper-wet-people",
+      "title": "走廊上一排溼襪子",
+      "entry": "九百步的路，六十綁紙，十二個人來回要九十分鐘，三十個人排一條線只要五十三點四分鐘。佩里的謝謝變成一首歌。雨來得早，老先生說可以，我們才慢慢傳完八綁，紙全部是乾的，人全部是溼的。少掉的那一綁，佩里抱著睡了一夜。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        }
+      ]
+    },
+    "h02": {
+      "type": "narration",
+      "en": "Rosa has a wrinkled picture from Leah. There's a ship on the waves, and it carries sixty bundles. When the cart moves over the stones, the ship seems to move too.",
+      "text": "羅莎的手裡捲著一張皺皺的紙，是莉亞送她的，海浪上面有一艘船，船上載著六十綁東西，數得出來。她把它貼在車篷裡面，貼在收據的旁邊。車子走過碎石路，搖來搖去，畫上的船看起來也在走。",
+      "next": "h04"
+    },
+    "h04": {
+      "type": "ending",
+      "endingId": "wrinkled-paper-pictures",
+      "title": "皺掉的紙可以畫海浪",
+      "entry": "紙車陷在九百步外，三十個人排成一條線傳紙，佩里的謝謝變成一首歌。雨提早到，我請大家先進屋，八綁留在車上，皺了六綁。皺紙放在樓梯口，誰都可以拿去畫，莉亞說上面本來就有海浪。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        }
+      ]
+    }
+  }
+}

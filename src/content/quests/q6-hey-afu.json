@@ -1,0 +1,309 @@
+{
+  "questId": "q6-hey-afu",
+  "title": "阿福聽不慣自己的名字",
+  "curriculum": [
+    "國 Ad-III-2"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "scale-tower",
+  "giver": "阿福的太太",
+  "note": "有一位太太在廣場中間喊「阿福」，喊到嗓子都啞了。",
+  "needs": [
+    "done:m6-own-walls"
+  ],
+  "cast": {
+    "afu": "阿福",
+    "afu-wife": "阿福的太太",
+    "thomas": "湯瑪"
+  },
+  "beats": [
+    {
+      "object": "afu-wife",
+      "at": "a01",
+      "objective": "九月二十二日夜裡，有一位太太一直在喊「阿福」。去幫她找人"
+    }
+  ],
+  "adds": [
+    {
+      "id": "afu-wife",
+      "kind": "npc",
+      "sprite": "woman",
+      "name": "阿福的太太",
+      "at": [
+        10,
+        20
+      ],
+      "when": "before",
+      "talk": [
+        "阿福！阿——福！……你有沒有看到我先生？高高的，手很大，衣服上有一塊藍的補丁。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "dragon-cart",
+      "talk": [
+        "車把上綁著一塊小木牌，寫著「慢慢」，字很大，一筆一筆描過。小龍說，自從它有了名字，拉起來就比較不重。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "很吵也聽得見的兩個字",
+    "kind": "why",
+    "text": "班上好吵，有人在後面小聲講到你的名字，你是不是一下子就回頭了？科學家做過這樣的實驗，請人戴上耳機，兩隻耳朵聽不同的話，只專心聽一邊，把那一邊的話跟著念出來。沒有在聽的那一邊，偷偷放進他的名字。大約三個人裡面，有一個會發現。一九五九年做過一次，後來別人重做，結果差不多。所以有人叫了你三次你才聽見，也許是你太專心了，也許你就是另外那兩個人。想叫一個專心的人，走到他看得見的地方，再叫他。",
+    "sketch": [
+      "兩隻耳朵",
+      "三個人",
+      "一個聽見"
+    ],
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC8908911"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "九月二十二日夜裡，外牆上剛寫滿了數目，廣場的火一堆一堆蓋起來。有一位太太站在糧車旁邊，兩隻手圍著嘴巴，一直喊：「阿福！阿福！湯要冷了！」她喊到嗓子都啞了。她旁邊站著一位高高的大哥，也很著急，踮著腳幫她往遠的地方看。",
+      "en": "It is late on September twenty-second. A woman is standing near the carts and shouting. \"Afu! Afu! Your soup is getting cold!\" She has almost lost her voice. Next to her stands a tall man, who looks worried, too. He is on his toes, trying to see as far as he can.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "afu",
+      "text": "妳在找誰？阿福長什麼樣子？妳說清楚一點，我幫妳去那邊問。",
+      "en": "Who are you looking for? What does this Afu look like? Tell me, and I'll go and ask over there.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "afu-wife",
+      "expr": "weary",
+      "text": "……高高的，手很大，站在我旁邊，現在正在問我阿福長什麼樣子。",
+      "en": "He's tall, with big hands. He's standing next to me, and right now he's asking me what Afu looks like.",
+      "listen": "hands",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "大哥轉頭看看左邊，又看看後面。過了一下，他把手指放在自己的胸口上，嘴巴張得圓圓的。你想起來了，長桌那幾天，他說從小人家都叫他「欸」，沒有正式的名字，是你替他寫上「阿福」的，第七八一行。才過了幾天。",
+      "en": "The man looks to his left and then behind him. Slowly, he points at himself, and his mouth falls open. Now you remember. A few days ago, at the long table, he told you that everyone had always called him \"Hey.\" You were the one who wrote down his new name, on line 781.",
+      "listen": "points",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "afu",
+      "text": "喔，我！……對不起，我想說，這個阿福怎麼這麼不聽話，太太叫那麼久。",
+      "en": "Oh, me! I'm sorry. I was just thinking, \"This Afu is a bad husband. His poor wife has been calling and calling.\"",
+      "listen": "husband",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "他剛說完，隔著三堆火，有人對著自己的朋友隨便喊了一聲：「欸！」大哥馬上轉過去，答得好大聲：「在！」轉得太快，脖子喀的一聲。太太嘆了一口氣，說你看吧，一個晚上回了四十幾次頭，每一次都不是叫他，叫他的那個他一次也沒有聽見。",
+      "en": "Then someone three fires away calls to a friend. \"Hey!\" \"Here I am!\" shouts the tall man, and he turns so fast that his neck cracks. His wife sighs. \"He's done that forty times tonight,\" she says. \"It was never for him. And when it is for him, he doesn't hear it.\"",
+      "listen": "cracks",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "這個我會治！我以前也不會聽名字。人家喊「小龍」，我都以為是在叫別的小龍，後來發現沒有別的。",
+      "en": "I know how to fix this! I used to be the same. When people called \"Dragon!\" I thought they meant some other dragon. Then I found out there wasn't one.",
+      "listen": "fix",
+      "next": "a07x"
+    },
+    "a07x": {
+      "type": "narration",
+      "text": "太太說，今天去打水的時候也是這樣。她在井邊喊阿福，有三個不認識的人回頭，問她是不是需要幫忙，就是沒有他。他那時候蹲在旁邊幫人家提桶子，聽見了，還跟人家說，有一個叫阿福的，好像走丟了，大家注意一下。",
+      "en": "\"It was the same at the well today,\" says his wife. \"I called for Afu, and three strangers came to help me. But not him! He was right there, carrying somebody's bucket. He even told people, 'A man named Afu is lost. Please keep an eye out for him.'\"",
+      "listen": "strangers",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "他們請你坐下來喝半碗湯。脖子僵住的地方，太太用一塊溫溫的布幫他敷著，叫他不要再轉。你問他，為什麼小時候沒有名字。他摸摸頭，說也沒有什麼，就是名字用完了。太太把布翻一面，說，你要講就從頭講，人家才聽得懂。",
+      "en": "They give you half a bowl of soup, and his wife puts a warm cloth on his neck. \"Why didn't you have a name when you were little?\" you ask. \"It's nothing much,\" he says. \"They just ran out.\" \"Start from the beginning,\" says his wife, \"or nobody will understand.\"",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "名字用完了的那一家",
+      "text": "（阿福講的，他太太在旁邊改。你記下來的。）\n\n我爸爸愛熱鬧，想要很多小孩，一結婚就先把名字想好了，想了五個，寫在門板後面，阿一、阿滿、阿吉、阿樂、阿順。生一個，就去門後面領一個。\n\n然後生了我。\n\n我爸爸去門後面看，沒有了。他說，等一下喔，我再想。\n\n（太太：他家的人說「等一下」，都很久。）\n\n那幾天要收麥子，大家忙，看見我在籃子裡，就說，欸，來，喝水。欸，不要哭。我就不哭了。我媽媽說，你看，他知道是在叫他。\n\n後來我爸爸真的想過。有一次想叫阿平，隔壁生了一個，先用走了。有一次想叫阿安，我們家的牛已經叫阿安。他很不好意思，說，總不能叫你去跟牛商量。\n\n再後來我就大了。欸，去關門。欸，你長高了。欸，你什麼時候娶太太。我聽得很習慣，也沒有覺得少什麼。\n\n（太太：我嫁給他那天，有人在門口喊，新郎叫什麼名字！我張開嘴巴，全部的人都在等我。我說，欸。大家笑到下雨了都沒有發現。）\n\n我爸爸老了以後，有一天坐在門口，看了我好久，說，我是不是還欠你一樣東西。\n\n我說沒有啊。\n\n他說有，就在嘴巴邊邊，想不起來。\n\n我說爸，不急。",
+      "questions": [
+        {
+          "id": "q6-hey-afu-p01-1",
+          "level": "infer",
+          "prompt": "他真的從小就沒有人在意他的名字嗎？哪裡可以看出來？",
+          "choices": [
+            "有人在意，他爸爸老了還記得這件事",
+            "沒有人在意，因為他們只有五個名字",
+            "有人在意，隔壁的人把阿平這個名字讓給他用",
+            "沒有人在意，因為他自己說不缺什麼"
+          ],
+          "answer": 0,
+          "explanation": "爸爸想過阿平、阿安，都不能用；到老了還說「我是不是還欠你一樣東西」。那個名字一直沒有取成，可是一直有人掛在心上。"
+        },
+        {
+          "id": "q6-hey-afu-p01-2",
+          "level": "infer",
+          "prompt": "他聽見「欸」會馬上回頭，除了習慣，從故事裡還可以找到什麼原因？",
+          "choices": [
+            "他耳朵不好，只聽得見短的聲音",
+            "他怕別人罵他，所以每一次都回得很快",
+            "從他睡在籃子裡，全家就這樣叫他",
+            "他的哥哥姊姊也叫「欸」，他要搶著先回答"
+          ],
+          "answer": 2,
+          "explanation": "「欸」這個字底下，有媽媽哄他，有爸爸叫他，也有結婚那天的笑聲。別人聽起來很隨便，他聽了一輩子，每一次都真的是在叫他。"
+        }
+      ],
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "太太說，取了名字以後他好高興，晚上躺在車上，自己小聲念，阿福，阿福，念到睡著。可是別人一叫，他就不認得了。小龍說那就要練。牠要你把名字偷偷藏在別的話裡面，讓他的耳朵先習慣那個聲音，再叫真的那一個。",
+      "en": "\"He was so happy with his new name,\" says his wife. \"He lies in the cart at night and says it to himself until he falls asleep. But when I say it, he doesn't know who that is.\" \"Then he needs practice!\" says the dragon. \"Hide the name inside other words.\"",
+      "listen": "practice",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "你先說，你這件衣服好好看。大哥說：「在！」你說，阿伯腳痛，誰來扶一下。他又說：「在！」還站起來要去扶。小龍說，屋頂上有蝙蝠。他說在，在，在，答得越來越快，臉上都是笑，說這個好簡單嘛。",
+      "en": "You start with words that sound like his name. \"That looks good on you.\" \"Here!\" says the tall man. You try another one, and another. \"Here! Here! Here!\" He answers every time, faster and faster. \"But this is easy!\" he says, and he is smiling all over his face.",
+      "listen": "easy",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "choice",
+      "prompt": "小龍搶著要出題。哪一句裡面藏了「福」的聲音？",
+      "options": [
+        {
+          "text": "「這塊布洗得很乾淨。」",
+          "next": "a12x"
+        },
+        {
+          "text": "「那幅畫掛歪了。」",
+          "next": "a12"
+        },
+        {
+          "text": "「我的肚子好餓。」",
+          "next": "a12x"
+        }
+      ]
+    },
+    "a12x": {
+      "type": "narration",
+      "text": "大哥認真聽完，搖搖頭，沒有回答。小龍催他，他說沒有叫我啊，布是布，肚子是肚子，差很多。他請你再念一次「那幅畫」，念到第二個字，他的手就舉起來了。小龍小聲問你，現在到底是誰在教誰。",
+      "en": "He listens carefully and shakes his head. \"That wasn't me,\" he says. \"It's close, but it isn't the same.\" Then he makes you say the other one again, and his hand goes up at once. \"Who's the teacher here?\" whispers the dragon.",
+      "listen": "whispers",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "太太看準了，趁他答得正順，用跟剛才一樣的聲音叫：「阿福。」大哥笑著等下一題。她又叫了一次。他還在等。過了一下，他轉過頭問你，她怎麼不出題了？太太把臉埋在手裡，肩膀一直抖，不知道是在哭還是在笑。",
+      "en": "His wife sees her chance. \"Afu,\" she says, in just the same voice. The tall man smiles and waits for the next one. \"Afu,\" she says again. He is still waiting. \"Why has she stopped?\" he asks you. She puts her face in her hands, and her shoulders shake.",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "湯瑪拿著一碗湯從旁邊走過，腳上那雙大了兩號的鞋啪嗒啪嗒響，也坐下來聽。聽完，他說他覺得不奇怪。他認識一位先生，人家叫了他好幾年「大人」，他都答應，有一次有人叫他的名字，他愣了好久，才想起來那是他自己。",
+      "en": "Thomas walks by in shoes that are too big for him, and he sits down to listen. \"It isn't so strange,\" he says. \"I know a man who answered to 'sir' for many years. One day somebody used his real name, and it took him quite a while to remember who that was.\"",
+      "listen": "remember",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "line",
+      "speaker": "thomas",
+      "text": "新的字剛描上去，都是溼的。不要一直去摸它，放著，它自己會乾。",
+      "en": "When you paint a new word on a wall, it's wet. Don't keep touching it. Leave it there, and it'll dry by itself.",
+      "listen": "touching",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "narration",
+      "text": "你們就不練了。大哥閒不下來，看見什麼都想幫忙叫一叫。那輛載麥子的小車，走起來吱吱叫，他說它叫「慢慢」。漏水的桶子叫「小雨」。煮湯棚那口缺了一角的鍋，他想了好一會兒，說叫「還可以」。每一樣他都蹲下來，先跟它說一聲。",
+      "en": "So you all stop practicing. But he can't sit still, and he starts to give names to things. The little cart is called Slowly. The bucket with a hole in it is Light Rain. He thinks hard about the old pot with a broken edge. \"Not Too Bad,\" he says at last. Each time, he bends down and tells it first.",
+      "listen": "bucket",
+      "next": "a15x"
+    },
+    "a15x": {
+      "type": "narration",
+      "text": "數帽子的小女孩拿著本子跟在後面，他取一個，她寫一個。寫到木牌、繩子、最上面那顆石頭都有了，她問，那我呢？大哥很認真地看了看她，說，妳已經有了嘛，不要貪心。她想了一下，說也對，就把那一頁撕下來，送給他。",
+      "en": "The little girl follows him with her notebook and writes down every name. The board gets one, and so does the rope. \"What about me?\" she asks. He looks at her for a while. \"You've already got one,\" he says. \"Don't be greedy.\" She thinks that is fair, so she gives him the page.",
+      "listen": "greedy",
+      "next": "a16"
+    },
+    "a16": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "為什麼要先跟它說？它又不會回答。",
+      "en": "Why do you tell them first? They can't even answer.",
+      "listen": "answer",
+      "next": "a17"
+    },
+    "a17": {
+      "type": "line",
+      "speaker": "afu",
+      "text": "總要讓它知道一下嘛。……人家以後叫它，它才知道是好的意思。",
+      "en": "Well, it's only fair to let them know. Then, when somebody calls them, they'll know it's meant kindly.",
+      "listen": "kindly",
+      "next": "a18"
+    },
+    "a18": {
+      "type": "narration",
+      "text": "夜深了，你站起來要回去睡覺。太太把鍋子裡剩的湯倒進碗裡，沒有抬頭，也沒有特別大聲，用的是每天晚上都在用的那種聲音。她說：「阿福，湯要冷了。」",
+      "en": "It is very late now, and you get up to go to bed. His wife pours the last of the soup into a bowl. She does not look up, and she does not raise her voice. She says it the way she says things every night. \"Afu, your soup is getting cold.\"",
+      "listen": "pours",
+      "next": "a19"
+    },
+    "a19": {
+      "type": "narration",
+      "text": "「喔，來了。」大哥說。他走過去坐下，端起碗，喝了一口，又喝了一口，說今天的蘿蔔比較甜。喝到一半，他停住了，湯匙還在嘴巴裡。他看看他太太，看看你，眼睛慢慢睜大。小龍用兩隻爪子摀住嘴巴，憋得全身都在抖。",
+      "en": "\"Coming,\" says the tall man. He sits down, takes the bowl, and drinks. He says that the radish is sweet tonight. Then, halfway through, he stops with the spoon still in his mouth. His eyes get bigger and bigger. The dragon holds both paws over his own mouth.",
+      "listen": "spoon",
+      "next": "a20"
+    },
+    "a20": {
+      "type": "line",
+      "speaker": "afu",
+      "text": "……妳剛才叫我什麼？",
+      "en": "What did you just call me?",
+      "next": "a21"
+    },
+    "a21": {
+      "type": "line",
+      "speaker": "afu-wife",
+      "text": "沒什麼。快喝。",
+      "en": "Oh, nothing. Drink your soup.",
+      "next": "a22"
+    },
+    "a22": {
+      "type": "narration",
+      "text": "他低下頭繼續喝，喝得很慢，喝完了，把空碗放在膝蓋上，兩隻大手圍著它。他說，要是他爸爸還在，他就可以跟他說，不用想了，找到了，就在嘴巴邊邊。太太沒有說話，伸手把他脖子上的布拿下來，重新浸了熱水，再幫他敷上去。",
+      "en": "He goes on drinking, very slowly. When the bowl is empty, he holds it in his big hands. \"If my father were still here,\" he says, \"I could tell him that he can stop looking. We've found it.\" His wife says nothing. She takes the cloth from his neck, makes it warm again, and puts it back.",
+      "next": "a23"
+    },
+    "a23": {
+      "type": "narration",
+      "text": "你走出去好遠，還聽得見他們兩個在說話。太太說，那以後「欸」就不要了。他說，不要丟掉嘛，用了三十幾年了，還好好的。太太說，好，那留在家裡用，只有我可以叫，別人都不准。他說，好。隔著三堆火，有人喊了一聲欸。這一次，他沒有回頭。",
+      "en": "You can still hear them as you walk away. \"So we won't need 'Hey' anymore,\" she says. \"Don't throw it away,\" he answers. \"I've had it for thirty years, and it still works.\" \"All right. We'll keep it at home, and only I may use it.\" Then, three fires away, someone shouts, \"Hey!\" This time, he does not turn around.",
+      "listen": "throw",
+      "next": "a24"
+    },
+    "a24": {
+      "type": "ending",
+      "endingId": "afu-soup",
+      "title": "阿福喝湯喝到一半",
+      "entry": "阿福聽了一輩子的「欸」，別人叫他新名字，他還幫忙找人。練了一個晚上都沒有用，後來他太太說湯要冷了，他就來了，喝到一半才發現自己答應了。小車現在叫慢慢，漏水的桶叫小雨，缺角的鍋叫還可以。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 20
+        }
+      ]
+    }
+  }
+}

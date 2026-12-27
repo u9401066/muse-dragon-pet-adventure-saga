@@ -1,0 +1,524 @@
+{
+  "questId": "q6-eleven-gifts",
+  "title": "十一鎮的回禮",
+  "curriculum": [
+    "國 Ac-III-3",
+    "社 Ce-III-2",
+    "數 N-6-5"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "scale-tower",
+  "giver": "巴特",
+  "note": "糧車裝滿回禮回來，標籤全給雪水泡糊了。巴特想煮晚餐，他只想知道哪些可以吃。",
+  "needs": [
+    "done:m6-three-keys"
+  ],
+  "cast": {
+    "bart": "巴特",
+    "dirk": "達克",
+    "joanna": "喬安"
+  },
+  "beats": [
+    {
+      "object": "grain-cart",
+      "at": "a01",
+      "until": "d01",
+      "objective": "十二月十七日傍晚，巴特打開糧車的車板，一顆高麗菜滾了出來。去幫忙"
+    },
+    {
+      "object": "soup-shed",
+      "at": "d01",
+      "objective": "六件回禮都找到主人了。回煮湯的棚子，跟巴特說晚餐要怎麼煮"
+    }
+  ],
+  "changes": [
+    {
+      "object": "soup-shed",
+      "ending": "gift-tonight",
+      "talk": [
+        "鍋蓋背面寫滿了字，第一行是：「先問這個能不能吃。」上次那一鍋有高麗菜、鹹蛋和芥菜。巴特說，沒有人知道下一鍋是什麼味道，他也不知道。"
+      ]
+    },
+    {
+      "object": "soup-shed",
+      "ending": "gift-shelf",
+      "talk": [
+        "棚子裡多了一個架子，分成十一格，每一格貼著一個鎮的名字。松尾那一格特別遠，用蓋子蓋著，上面再壓一塊石頭。"
+      ]
+    },
+    {
+      "object": "tower-door",
+      "talk": [
+        "屋簷缺掉的那一角補好了。別的瓦是灰的，只有那一片是紅的，下雪的時候，隔好遠就看得到。"
+      ]
+    },
+    {
+      "object": "measure",
+      "talk": [
+        "量麥石斗戴著一頂藍色的小毛帽，剛好遮住斗口那條裂縫。你想看看帽子裡面，牠往旁邊讓了一步。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "鼓起來的罐頭不能吃",
+    "kind": "life",
+    "text": "巴特開罐子以前，先看蓋子有沒有鼓起來，我們在家也用得到。有一種細菌叫肉毒桿菌，不用空氣也能活，密封的罐頭和真空包要是沒有做好，它就在裡面長，還會做出很厲害的毒素。罐頭兩頭鼓起來，就算沒有過期也不能吃，不要打開，也不要試一口，拿去給大人看。真空包裝的食品，買回家要快點放進冰箱，吃以前請大人煮滾十分鐘以上。一歲以下的寶寶也不可以吃蜂蜜，因為蜂蜜裡可能有這種細菌的孢子。",
+    "sketch": [
+      "鼓起來不要吃",
+      "快放冰箱",
+      "煮滾十分鐘"
+    ],
+    "sources": [
+      "https://www.fda.gov.tw/TC/PublishOtherEpaperContent.aspx?id=1589&tid=5392"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "十二月十七日傍晚，塔門剛鎖好，雪還在下。巴特把糧車的車板打開，要拿他的大鍋子，一顆高麗菜從裡面滾出來，滾過雪地，停在小龍的腳前面。後面還有東西要掉出來，達克趕快用背頂住。",
+      "en": "It is the evening of December seventeenth. The tower is locked again, and the snow is still falling. Bart opens the back of the grain cart, and a cabbage rolls out. It rolls across the snow and stops at the dragon's feet. More things want to follow it, so Dirk pushes his back against them.",
+      "listen": "cabbage",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "dirk",
+      "text": "不是我裝的喔！我們去的時候裝麥子，回來的時候，每個鎮都往上面塞東西，我說裝不下了，他們說，那就再塞一下。",
+      "en": "I didn't pack this! We took grain to the towns, and on the way back, every one of them put something in. \"There's no more room,\" I told them. \"Then push!\" they said.",
+      "listen": "room",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "除了高麗菜，還有一罐東西，用布和繩子封著，隔著三步就聞得到。一頂藍色的小毛帽，小得連小栗都戴不下。一片紅色的屋瓦。一麻袋的麵餅，硬得可以敲鐘。還有一個木箱，裡面一顆一顆圓圓的，外面包著灰。",
+      "en": "Besides the cabbage, there is a jar tied up with cloth. You can smell it from three steps away. There is a blue wool hat, much too small for any child. There is one red roof tile. There is a sack of flat bread, as hard as wood. And there is a box of round things covered in ash.",
+      "listen": "ash",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "每一件本來都綁著標籤，寫著是哪一個鎮送的，為什麼送。路上下了四天的雪，標籤溼了又乾，乾了又溼，現在墨水全部暈開，有的掉下來，黏在別的東西上。喬安拿一張起來對著燈看，上面剩下三個字，還有一朵很大的藍花。",
+      "en": "Each thing had a label, to say where it came from and why. But it has snowed for four days on the road. The labels got wet, and dried, and got wet again. Some of them have fallen off. Joanna holds one up to the lamp. There are three words left on it, and a big blue stain.",
+      "listen": "label",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "我不管誰送的，我只問一件事。哪些可以吃？今天晚上有一百三十個人要喝湯，我的鍋子裡現在只有水！",
+      "en": "I don't care who sent what. I've got just one question. Which of these can we eat? A hundred and thirty people want soup tonight, and there's nothing in my pot but water!",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "joanna",
+      "text": "你先不要切。不知道是誰送的，我怎麼寫謝謝？……那罐臭的，也先不要開。",
+      "en": "Don't cut anything yet. How can I write and say thank you, if I don't know who to thank? And don't open that smelly jar, either.",
+      "listen": "smelly",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "她把六張標籤攤在車板上，請你一個字一個字認。認得出來的，她寫在紙上，認不出來的就點一點。車上的東西，達克也一樣一樣拿起來看，看到什麼就說什麼。你把兩邊都抄在一起，抄到一半，手凍得要一直呵氣。",
+      "en": "She lays the six labels on the cart, and you try to read them, one word at a time. She writes down whatever you can make out. Dirk picks up the gifts, one after another, and tells you everything he sees. You copy it all onto one sheet, and you have to keep blowing on your fingers.",
+      "listen": "whatever",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "六張標籤，六件東西",
+      "text": "【標籤剩下的字】\n甲、「……坡。第十九戶種的，第二十戶幫忙澆水。蟲先吃過了，沒有……」\n乙、「請用力……今年第一次用這個倉……松頭鎮」\n丙、「給最小的那一位。……冷……它不會自己說。」\n丁、「補好了，剩一塊。這一塊是你們的。」\n戊、「……八十三張。路上餓了可以先吃，不要客氣。」\n己、「一戶一個，四十六……這次換我們送。」\n\n【東西的樣子】（達克說的）\n高麗菜。葉子上有洞。很重，好像很得意。\n一罐臭臭的。布蓋子綁得很緊。蓋子是平的，沒有鼓起來，也沒有漏。拿的時候請把頭轉過去，我是說真的。\n藍色小帽子。裡面縫著一小塊布，跟我鑰匙外面包的那一塊一樣。\n紅屋瓦一片。上面有一個手指印，是做的時候按到的。\n麵餅一袋。袋口的繩結上結了一整塊冰，沒有破。\n木箱。圓圓的，包著灰，裡面會晃的有一個，其他都不會。數了兩次，四十六。\n\n【大家先說的】\n巴特：丁是麵餅的。「剩一塊，這一塊是你們的」，一定是吃剩的。\n小龍：甲是帽子的，因為有洞。\n巴特又說：乙也是麵餅的。「請用力」，這個餅，不用力真的咬不動。\n小龍又說：丙是給我的。我是全國最小的一條龍。\n喬安：你上個月還說，你是全國最大的一條。\n小龍：兩個都對。\n達克：「松頭鎮」？我跑車跑了十幾年，沒有這個鎮啊。\n達克又說：己是不是屋瓦？一戶一個……可是屋瓦只有一片，要怎麼分給四十六戶？\n喬安：袋口凍住了，打不開。餅很硬，我隔著麻袋一張一張摸，摸得出來。三十八張。標籤寫八十三張。\n\n（寫到這裡，大家都轉過頭去看小龍。）",
+      "questions": [
+        {
+          "id": "q6-eleven-gifts-p01-1",
+          "level": "infer",
+          "prompt": "巴特說丁是麵餅的標籤。哪兩個字最能看出他弄錯了？",
+          "choices": [
+            "剩一",
+            "補好",
+            "你們",
+            "一塊"
+          ],
+          "answer": 1,
+          "explanation": "餅沒有破，不用補。需要「補好」的是屋頂，剩下來的那一塊，是一片瓦。"
+        },
+        {
+          "id": "q6-eleven-gifts-p01-2",
+          "level": "infer",
+          "prompt": "全國沒有「松頭鎮」。這張標籤最可能是怎麼一回事？",
+          "choices": [
+            "有一個新的鎮，達克還沒有去過",
+            "有人想騙大家，故意寫了一個假的地方",
+            "喬安把兩張標籤疊在一起念了",
+            "是松尾鎮，他們把自己寫錯了"
+          ],
+          "answer": 3,
+          "explanation": "你去過松尾鎮，他們在糧倉的牆上，也把自己的名字寫成「松頭」，楊樹鎮的人還跑來笑。會這樣寫的，只有他們。"
+        },
+        {
+          "id": "q6-eleven-gifts-p01-3",
+          "level": "interpret",
+          "prompt": "丙說「它不會自己說」。「它」最不可能是誰？",
+          "choices": [
+            "還不會說話的嬰兒",
+            "量麥石斗",
+            "一直講話的小龍",
+            "木頭做的東西"
+          ],
+          "answer": 2,
+          "explanation": "「它不會自己說」，是說它冷了也不會告訴別人。小龍冷的時候，會說很多次。"
+        }
+      ],
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "三十八張，少了四十五張。這一路上，睡在那袋麵餅旁邊的一直是小龍，牠說牠要保護它們。達克摸著鬍子，很客氣地看著天空，問牠鼻子上白白的是什麼。小龍說是雪。達克說雪會化掉。小龍馬上用爪子把鼻子擦乾淨。",
+      "en": "Thirty-eight, not eighty-three. That means forty-five are missing. All the way here, someone slept right beside that sack. He said that he was guarding it. Dirk looks at the sky and strokes his beard. \"What's that white stuff on your nose?\" he asks politely. \"Snow!\" says the dragon.",
+      "listen": "guarding",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "我沒有吃！我有想，可是我沒有吃！想又不會讓它變少！",
+      "en": "I didn't eat them! I thought about it, but I didn't! Thinking doesn't make them disappear!",
+      "listen": "disappear",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "小龍的眼睛溼溼的，看著你。你有一點心虛，因為你剛才心裡也想，大概就是牠。這次你先不說話，把那袋麵餅拖到燈底下，從袋口看起。在楊樹鎮看過的那面牆，忽然就跑到你的眼睛前面來。",
+      "en": "The dragon's eyes are wet, and he looks at you. You feel bad, because you had the same thought. So this time you don't say anything. You pull the sack of bread under the lamp, and you start with the knot. Then you remember a certain wall in Poplar Town.",
+      "listen": "knot",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "testify",
+      "speaker": "dirk",
+      "prompt": "達克替大家問小龍。哪兩句站不住？拿出你看見的東西。",
+      "claims": [
+        {
+          "text": "標籤上寫八十三張，車上只有三十八張，那就是少了四十五張。",
+          "evidence": "wall",
+          "reply": "三十八，寫成八十三……對喔！他們寫自己有幾戶，也是這樣寫的！"
+        },
+        {
+          "text": "這四天，睡在麵餅旁邊的一直是小龍。"
+        },
+        {
+          "text": "牠半夜一定打開過袋子。",
+          "evidence": "ice",
+          "reply": "整塊的冰，裂都沒有裂。……這個結，出了楊樹鎮就沒有人碰過。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "wall",
+          "title": "楊樹鎮倉庫的牆",
+          "quote": "三十八戶，你們寫八十三戶！"
+        },
+        {
+          "id": "ice",
+          "title": "袋口的繩結",
+          "quote": "袋口的繩結上結了一整塊冰，沒有破。"
+        },
+        {
+          "id": "finger",
+          "title": "屋瓦上的手指印",
+          "quote": "上面有一個手指印，是做的時候按到的。"
+        }
+      ],
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "楊樹鎮有三十八戶，一戶做一張餅，剛剛好三十八張，一張也沒有少，是寫的人又把字寫反了。達克蹲下來，把自己的帽子拿掉，跟小龍說對不起。小龍把頭抬得好高，等大家都說完了，才問，那牠現在可不可以吃一張。",
+      "en": "There are thirty-eight homes in Poplar Town, and each one baked one flat bread. Nothing is missing. They just wrote the number backward again! Dirk takes off his hat and says that he's sorry. The dragon holds his head very high. \"Now may I have one?\" he asks.",
+      "listen": "backward",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "剩下的就好認了。高麗菜是長坡的，第十九戶是羅倫家，第二十戶是巴力家，兩家一起種一顆，還一起餵了蟲。你想到他們兩個蹲在菜園裡嫌來嫌去的樣子。木箱裡是銅鍋鎮的蛋，外面那層是草木灰和鹽，已經醃好了。",
+      "en": "The rest is easier. The cabbage comes from Long Slope. Lorren grew it, and his neighbor Barry watered it, and together they fed a few worms. You can just hear them fighting over it. The box is from Copper Pot, and it is full of salted eggs.",
+      "listen": "worms",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "joanna",
+      "text": "四十六戶，一戶一個蛋。……那位老鐵匠出生的那天，他們也是這樣送的。這次，他把蛋還給我們了。",
+      "en": "Forty-six homes, and one egg from each. That's what they did on the day the old smith was born. Now he's sending them on to us.",
+      "listen": "born",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "小毛帽是七井的米菈織的，裡面那塊布，跟達克包鑰匙的一模一樣。可是送給誰呢？大家看來看去，找最小的那一位。小栗回長坡去了，廣場上最小的是一個兩個月大的嬰兒，帽子拿過去比，太扁了，套不進去。",
+      "en": "Milla from Seven Wells knitted the little blue hat. But who is it for? \"For the smallest one,\" says the label. You look around for the smallest person on the square, and that is a baby of two months. You hold the hat next to his head. It's too flat, and it won't go on.",
+      "listen": "knitted",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "choice",
+      "prompt": "「給最小的那一位。它不會自己說冷。」帽子是給誰的？",
+      "options": [
+        {
+          "text": "巴特的木勺",
+          "next": "b10x"
+        },
+        {
+          "text": "量糧棚旁邊的量麥石斗",
+          "next": "b10"
+        },
+        {
+          "text": "小龍的尾巴尖",
+          "next": "b10y"
+        }
+      ]
+    },
+    "b10x": {
+      "type": "narration",
+      "text": "巴特真的把帽子套在木勺上，看起來很像一個瘦瘦的人。他說不行，勺子要下鍋，帽子會有湯的味道。喬安說，米菈做東西以前，一定會先量。你想想看，她家的秤放在七井的倉裡，她整天看的都是什麼東西？",
+      "en": "Bart puts the hat on his spoon. It looks just like a very thin man. \"No good,\" he says. \"It'll taste of soup.\" \"Milla always measures first,\" says Joanna. What does Milla have in her barn at home? What does she look at every day?",
+      "listen": "measures",
+      "next": "b09"
+    },
+    "b10y": {
+      "type": "narration",
+      "text": "小龍把尾巴尖塞進去，剛好，牠好高興。過了一下，牠自己把帽子拿下來，說不對，牠冷的時候都會說，今天就說了七次。喬安點點頭，說你想想看，有誰站在外面站了一整個秋天，一次也沒有說過。",
+      "en": "The dragon puts the end of his tail in it. It fits, and he is delighted. Then he takes it off again. \"No,\" he says. \"When I'm cold, I tell you. I've told you seven times today.\" Joanna nods. \"Then who has stood out here all autumn,\" she asks, \"and never said so once?\"",
+      "listen": "autumn",
+      "next": "b09"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "量麥石斗站在棚子邊，頭上積了一層雪。牠在這裡站了一整個秋天，八十圈的麥子有一半是牠量的。你把雪撥掉，把帽子戴上去，不大不小，剛好遮住斗口那條會進冷風的細縫。牠沒有動，過了一會兒，往你的腿邊靠了一點點。",
+      "en": "The little stone measure is standing by the shed with snow on its head. It has been there all autumn, and it has measured half the grain on this square. You brush off the snow and put on the hat. It fits perfectly. The measure doesn't move. Then, very slowly, it leans against your leg.",
+      "listen": "leans",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "只剩下屋瓦和那一罐。屋瓦是北倉的，你想起他們的倉頂破了一個大洞，抬頭就看得見雲。現在補好了，剩下一塊。喬安把標籤又看了一遍，走到外面，抬頭看塔門上面的屋簷。那裡缺了一角，缺了好幾年，一下雨就滴水。",
+      "en": "Only the tile and the jar are left. The tile is from North Barn. When you were there, you could see the clouds through the hole in their roof. Now they have mended it, with one tile to spare. Joanna goes outside and looks up. There is a gap in the roof above the tower door. It has dripped for years.",
+      "listen": "gap",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "joanna",
+      "text": "我從來沒有跟人家說過。……他們來排隊的時候看見的。",
+      "en": "I never told anybody about that. They must have seen it when they were standing in line.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "天快黑了，屋簷上又是雪又是冰，希爾薇說今天誰都不准爬。瓦片先靠在門邊。約瑟把繩子拿出來，一頭繞在塔裡的石柱上，自己抓著另一頭往後倒，試了三次，明天早上要用的。灰灰的門邊，多了一塊紅的，一點也不搭。",
+      "en": "It is almost dark, and there is snow and ice on the roof. \"Nobody climbs up there today,\" says Sylvie. So they lean the tile against the wall beside the door. Joseph ties one end of a rope to a stone pillar inside the tower and tests it three times. He will need it tomorrow. The wall is gray, and the tile is bright red. It doesn't match at all.",
+      "listen": "match",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "那一罐，巴特自己來。他先看蓋子，平的，沒有鼓起來，再叫每一個人退到五步外面。小龍沒有退，牠說牠很勇敢，牠聞過沼澤，也聞過達克的襪子。巴特說好吧，把繩子解開，掀起了一個小小的角。",
+      "en": "Bart opens the jar himself. First he looks at the lid. It is flat, and that's good. Then he tells everyone to move five steps back. But not the dragon. \"I'm brave,\" he says. \"I've smelled a swamp. I've smelled Dirk's socks!\" \"All right,\" says Bart. He lifts up one small corner of the cloth.",
+      "listen": "swamp",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "小龍聞了一下。牠什麼話都沒有說，很慢很慢地坐下來，再很慢很慢地躺到雪地上，四隻腳朝著天空。過了好一會兒，牠睜開一隻眼睛，說牠看見了牠的阿嬤。小龍沒有見過牠的阿嬤。",
+      "en": "The dragon takes one sniff. He doesn't say a word. Slowly, he sits down. Slowly, he lies back in the snow with all four feet in the air. After a long while, he opens one eye. \"I saw my grandmother,\" he says. He has never met his grandmother.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "bart",
+      "expr": "excited",
+      "text": "芥菜！是醃芥菜！蓋子平平的，沒有漏，顏色也對！……切碎，煮滾很久很久，整鍋湯都會醒過來！",
+      "en": "It's mustard greens! They're nice and sour! The lid was flat, and nothing leaked. We'll chop them up and boil them for a long, long time, and they'll wake up the whole pot!",
+      "listen": "sour",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "標籤上那句「請用力」，後面掉的是「蓋緊」。松尾鎮的糧倉空了二十幾年，十月才又打開，第一次放進去的就是這一缸菜。他們太高興，把自己的鎮名又寫錯了。喬安抄到「松頭鎮」，停了一下，照樣寫上去，一個字也沒有改。",
+      "en": "So that's what the label said. \"Please push the lid down hard!\" The barn in Pinetail was empty for more than twenty years. They opened it again in October, and this was the first thing they put in. Joanna copies the label. They spelled the name of their own town wrong, and she copies that, too, just the way it is.",
+      "listen": "spelled",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "六件都弄清楚了，車板底下還有五個鎮的，豆子、蒜、柴、蜂蜜，還有對門村的薑，兩塊，用不一樣的紙包著。巴特把四十六顆蛋一顆一顆搖過，會晃的那一顆另外放，不吃，其他的洗掉灰，煮熟。然後他捲起袖子，轉過來找你。",
+      "en": "Now you know all six, and there are five more under the boards. There are beans, garlic, firewood, a jar of honey, and two pieces of ginger, each in its own paper. Bart shakes the eggs, one after another. One of them moves inside, so he puts it aside. Nobody will eat that one. He washes the ash off the others and boils them. Then he rolls up his sleeves and turns to you.",
+      "listen": "ginger",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "全部煮下去，今天晚上一定好吃得不得了。可是煮完就沒有了。……你們明天一早就要走，你說，怎麼辦？",
+      "en": "If I cook it all, tonight's soup will be wonderful. But then it'll be gone. You're leaving first thing in the morning. What do you say?",
+      "listen": "wonderful",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "choice",
+      "prompt": "十一個鎮的東西都在車板上，水滾了。",
+      "options": [
+        {
+          "text": "「全部煮。一百三十個人都在，就是今天。」",
+          "next": "e01a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-gift-tonight"
+            }
+          ]
+        },
+        {
+          "text": "「煮一半，留一半。以後來的人，也會想吃。」",
+          "next": "e01b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-gift-shelf"
+            }
+          ]
+        }
+      ]
+    },
+    "e01a": {
+      "type": "narration",
+      "text": "巴特說好，把圍裙綁緊，全部下鍋。高麗菜撕開，熟的鹹蛋剝殼切碎，芥菜先煮滾好久，麵餅掰成一塊一塊丟進去，泡軟了像雲。蜂蜜沒有放，他說他還沒有瘋。八十個白白的圓點中間，又升起了一堆火，大家端著碗圍過來。",
+      "en": "\"Right!\" says Bart, and he ties his apron. In goes the cabbage. In go the eggs, without their shells, and the greens and the ginger. The flat bread breaks into pieces and turns as soft as clouds. The honey stays out. \"I'm not crazy,\" he says. There are eighty white circles on the square, and now a fire burns in the middle of them.",
+      "listen": "crazy",
+      "next": "t01"
+    },
+    "e01b": {
+      "type": "narration",
+      "text": "巴特想了想，說好，一樣切一半。他煮他的，喬安拿木板釘了一個架子，分成十一格，每一格貼一個名字。她說，誰來，都可以帶走一樣別的鎮的東西，放下一樣自己家的。蜂蜜留一整罐，因為巴特不知道蜂蜜要怎麼煮湯。",
+      "en": "Bart thinks it over, and then he cuts everything in half. While he cooks, Joanna puts up a shelf with eleven places, and each one has the name of a town. \"Anyone who comes can take something from another town,\" she says, \"and leave something from their own.\"",
+      "listen": "shelf",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "一百三十個人站著吃",
+      "text": "沒有人坐得下來，雪太厚了，大家就站著吃。\n\n一百三十個人圍著一堆火，有的是塔附近的人，有的是今天來看開門的，有的本來只是路過，聞到味道就不走了。那位長明城來的先生也端了一碗。他聞了聞，用很小的湯匙舀了一點點，抿了一下。\n\n「這是什麼湯？」他問。\n\n「十一鎮鍋。」巴特說。這個名字是他當場想的。\n\n「哪一鎮的做法？」\n\n「沒有一鎮這樣做的。」巴特很驕傲，「每一鎮的人來看，都會說我煮錯了。」\n\n那位先生把小湯匙收起來，兩隻手捧著碗喝。\n\n佩格揹來的老婆婆坐在最靠近火的箱子上。她用筷子夾起一塊高麗菜，夾得高高的，給旁邊的人看。「你看，這麼大塊。」她說，「這是要給牛吃的嗎？」巴特假裝沒有聽見，下一勺的菜就切小了。\n\n有人咬到鹹蛋，叫了一聲。有人問那個酸酸的是什麼，再一碗。達克把麵餅泡在湯裡，泡到鬍子都溼了。小龍坐在你旁邊，牠領到一張完整的餅，沒有泡，用兩隻前腳捧著，看了又看。\n\n「你怎麼不吃？」\n\n「我在想。」小龍說，「現在我想它，它也不會變少。」牠把餅舉起來，對著火看，「可是我一吃，它就會變少了。好難喔。」\n\n牠又想了一下，把餅掰成兩半，大的那一半放在你的碗上。\n\n火小下去的時候，雪也停了。靠在門邊的那塊紅瓦蓋著薄薄的雪，還是看得見。喬安站在門邊，拿著一張紙，在寫謝謝。她寫了十一張，寫到最後一張，墨水凍住了，她把瓶子放進自己的袖子裡，等它化開。",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "narration",
+      "text": "吃完，巴特把鍋蓋翻過來，要把做法寫在背面，免得明年忘記。他拿著炭筆站在那裡，問你第一行要寫什麼，水嗎？你想起那顆滾過雪地的高麗菜，那罐讓小龍看見阿嬤的東西，還有那片紅瓦。",
+      "en": "When it is all gone, Bart turns over the lid of his pot. He wants to write down how he made it. \"What comes first?\" he asks. \"Water?\" You think of the cabbage in the snow, and the jar, and the red tile.",
+      "listen": "lid",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "鍋蓋背面",
+      "text": "【十一鎮鍋】\n\n一、先問這個能不能吃。\n二、不能吃的，問問看是要放在哪裡的。\n三、蓋子鼓起來的，漏的，不要開，也不要聞，去叫大人。小龍說牠還是想聞。不可以。\n四、水先滾。\n五、高麗菜用手撕，不要切太大塊。（這一行不是我寫的。）\n六、有殼的，敲開以前先數一數。一戶一個，數目很要緊。\n七、醃的東西要煮滾，煮很久，煮到最怕臭的那個人自己走過來。\n八、餅最後放。放以前，不要問少了幾張。\n九、鹽先不要加。大家都已經加過了。\n\n【每次少兩樣，多三樣，味道都不會一樣。】\n\n今天這一鍋，長坡、松尾、楊樹、銅鍋、對門村（兩塊薑，兩邊一定要一起放，不然會吵架），還有別的，寫不下了。\n七井送的沒有下鍋，戴在頭上。\n北倉送的也沒有下鍋，明天要上屋頂。\n\n吃的人，一百三十個。吃完來跟我說好吃的，一百二十九個。\n有一個人說，菜太大塊。",
+      "questions": [
+        {
+          "id": "q6-eleven-gifts-p02-1",
+          "level": "infer",
+          "prompt": "第五條旁邊寫「這一行不是我寫的」。最可能是誰寫的？",
+          "choices": [
+            "佩格揹來的那位老婆婆",
+            "長明城來的那位先生",
+            "負責裝車的達克",
+            "站在門邊寫謝謝的喬安"
+          ],
+          "answer": 0,
+          "explanation": "她在火邊夾著一大塊高麗菜，說這是要給牛吃的嗎。最後說「菜太大塊」的那個人，多半也是她。"
+        },
+        {
+          "id": "q6-eleven-gifts-p02-2",
+          "level": "infer",
+          "prompt": "第九條為什麼說「大家都已經加過了」？",
+          "choices": [
+            "巴特煮湯的時候，每個人都偷偷跑來加了鹽",
+            "醃芥菜和鹹蛋裡面本來就有鹽",
+            "雪水是鹹的，煮出來就有味道",
+            "喬安在標籤上寫過，不可以再放鹽"
+          ],
+          "answer": 1,
+          "explanation": "芥菜和蛋都是用鹽醃過的，一起下鍋，湯就夠鹹了。那些鹽是各鎮的人幾個月以前加的。"
+        },
+        {
+          "id": "q6-eleven-gifts-p02-3",
+          "level": "evaluate",
+          "prompt": "巴特寫「不能吃的，問問看是要放在哪裡的」。這一條，跟今天哪一件事最像？",
+          "choices": [
+            "小龍聞了罐子以後，躺在雪地上",
+            "達克把帽子拿下來，跟小龍說對不起",
+            "紅瓦下不了鍋，正好補上屋簷",
+            "楊樹鎮把三十八寫成八十三"
+          ],
+          "answer": 2,
+          "explanation": "瓦片不能吃，本來以為是送錯了。問清楚以後，才知道它有一個等了好幾年的地方。"
+        }
+      ],
+      "next": "e02c"
+    },
+    "e02c": {
+      "type": "narration",
+      "text": "第二天早上，雪停了。達克先把屋簷的雪和冰掃下來，壓住梯腳。約瑟腰上綁著繩子，另一頭還繞在塔裡的石柱上，希爾薇拉著，一點一點放。瓦片塞進去，剛剛好。喬安說這樣好，以後跟人家說路，就說有一塊紅瓦的那一座。",
+      "en": "The next morning, the snow has stopped. Dirk sweeps the roof clean and holds the ladder. Joseph ties the rope around his waist. The other end is still tied to the pillar, and Sylvie holds it tight while he climbs. The tile fits perfectly. \"Good,\" says Joanna. \"Now I can tell people, 'Look for the tower with the red tile.'\"",
+      "listen": "sweeps",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "branch",
+      "if": {
+        "flag": "q6-gift-tonight"
+      },
+      "then": "f01a",
+      "else": "f01b"
+    },
+    "f01a": {
+      "type": "narration",
+      "text": "你們要出發了。巴特坐在刮得乾乾淨淨的鍋子旁邊，對著空空的車板，忽然慌起來，問說明年有人來，要拿什麼給人家看。喬安說，給他們看鍋蓋。你們跟著木柴車往北走，走到路口，還看得見他坐在門邊，把第九條的字描粗。",
+      "en": "It is time for you to go. Bart looks at his clean pot and the empty cart, and suddenly he is worried. \"What will I show people next year?\" he asks. \"Show them the lid,\" says Joanna. You go north with the wood cart. When you look back, he is sitting by the door, making his letters darker.",
+      "listen": "worried",
+      "next": "x01"
+    },
+    "f01b": {
+      "type": "narration",
+      "text": "架子上九格放了東西，七井和北倉那兩格貼著紙條：「在外面，自己去看。」長明城來的先生拿走一顆銅鍋鎮的蛋，摸摸口袋，沒有什麼可以放，就把那支很小的湯匙留下來。你們往北走，走到路口，還看得見架子上有一點亮亮的。",
+      "en": "Nine of the places on the shelf are full. On the other two, there are notes. \"It's outside. Go and look.\" The man from Everlight City takes an egg from Copper Pot. He has nothing from home to leave, so he puts down his very small spoon. Then you go north. From the road, you can still see something shining there.",
+      "listen": "shining",
+      "next": "x02"
+    },
+    "x01": {
+      "type": "ending",
+      "endingId": "gift-tonight",
+      "title": "先問這個能不能吃",
+      "entry": "六件回禮的標籤都糊了。楊樹鎮把三十八張餅寫成八十三張，害小龍給人家懷疑。松尾鎮的芥菜很臭，很好吃。北倉送來一片紅瓦，補上了塔門缺的那一角。十一鎮的東西一次煮完，一百三十個人站在雪地裡吃。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        }
+      ]
+    },
+    "x02": {
+      "type": "ending",
+      "endingId": "gift-shelf",
+      "title": "十一格的架子",
+      "entry": "巴特只想知道哪些可以吃，偏偏標籤全糊了。楊樹鎮把三十八張餅寫成八十三張，害小龍給人家懷疑。松尾鎮的芥菜很臭，很好吃。北倉送來一片紅瓦，補上了塔門缺的那一角。一半煮湯，一半放上架子，誰來都可以換一樣走。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        }
+      ]
+    }
+  }
+}

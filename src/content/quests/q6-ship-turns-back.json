@@ -165,7 +165,7 @@
     "a03": {
       "type": "narration",
       "text": "你順著他的湯勺看過去。海上有一條藍色的船，尾巴翹翹的，離石階三百公尺，屁股對著大家。船帆收得好好的，也沒有人在划。船頭有一個木頭做的女人，張著嘴，歌聲一小截一小截飄過來。",
-      "en": "You looked where his spoon was pointing. A blue ship lay three hundred metres away, with its back to everyone. There was a wooden woman on the front of it, and she was singing.",
+      "en": "You looked where his spoon was pointing. A blue ship lay three hundred meters away, with its back to everyone. There was a wooden woman on the front of it, and she was singing.",
       "listen": "front",
       "next": "a04"
     },
@@ -263,7 +263,7 @@
     "a09": {
       "type": "narration",
       "text": "藍色的船慢慢轉過來，對著石階開。兩百八十公尺，兩百五十公尺。看得見甲板上有一個女孩，辮子甩來甩去，兩隻手緊緊抱著舵。大家都不敢喘氣。船工把兩個小孩往後面拉，拉到石階最上面。",
-      "en": "The blue ship turned slowly and came toward the steps. A girl with long braids was holding the wheel with both arms. Everyone stopped breathing. The worker pulled two small children back.",
+      "en": "The blue ship turned slowly and came toward the steps. A girl with long braids was holding the wheel with both arms. Everyone stopped breathing. The dockworker pulled two small children back.",
       "listen": "toward",
       "next": "a10"
     },
@@ -278,7 +278,7 @@
     "a11": {
       "type": "narration",
       "text": "剩兩百公尺的時候，舵從女孩手裡滑出去，自己轉了三圈。整條船像被誰拉住了尾巴，畫了一個大大的彎，又把屁股對著你們。岸上一起發出好長的一聲「唉」。船上傳來一聲更長的，還踢了什麼東西，咚。",
-      "en": "Two hundred metres away, the wheel jumped out of her hands and turned by itself. The ship made a big circle and showed you its back again. \"Ohhh,\" said everyone on the shore.",
+      "en": "Two hundred meters away, the wheel jumped out of her hands and turned by itself. The ship made a big circle and showed you its back again. \"Ohhh,\" said everyone on the shore.",
       "listen": "wheel",
       "next": "a12"
     },
@@ -368,7 +368,7 @@
     "b04": {
       "type": "narration",
       "text": "你跑到船邊，對著岸上比手勢，兩隻手舉起來，擋在眼睛前面。船工看了看，把敲過的那口鐵鍋倒過來，擋在燈前面。船首像的歌停了一拍。舵慢慢轉回來，船頭也慢慢轉回來。雪莉張大嘴巴，看著舵，又看著你。",
-      "en": "You made signs at the shore until the worker understood. He took the iron pot and put it in front of the lamp. The singing stopped for a moment. Then the wheel turned slowly back by itself.",
+      "en": "You made signs at the shore until the dockworker understood. He took the iron pot and put it in front of the lamp. The singing stopped for a moment. Then the wheel turned slowly back by itself.",
       "listen": "understood",
       "next": "b05"
     },
@@ -607,7 +607,7 @@
     "d01": {
       "type": "narration",
       "text": "太陽爬得很高了。拉斯先把你和小龍載回石階。他說十一點水最滿，過了十一點，水就往外退，沒有風，就沒有東西推她進來了。今天只剩下這一次機會。船工把鐵鍋從燈前面拿開，鍋子燙燙的，他不准小孩碰。",
-      "en": "Las rowed you back to the steps. \"The water is highest at eleven,\" he said. \"After that, it runs out again, and nothing will push her in. This is our last chance today.\" The worker moved the hot pot away from the lamp.",
+      "en": "Las rowed you back to the steps. \"The water is highest at eleven,\" he said. \"After that, it runs out again, and nothing will push her in. This is our last chance today.\" The dockworker moved the hot pot away from the lamp.",
       "listen": "chance",
       "next": "d02"
     },
@@ -767,7 +767,7 @@
     "f01": {
       "type": "narration",
       "text": "外婆把手伸出來，手掌朝外，五根手指張開。這個手勢，她只對船首像比。沒有手勢，就唱回家。看見手勢，就唱回頭。她們練了一個下午，拉斯在旁邊擦汗，手一抬，船首像馬上大喊回頭，嚇得他把毛巾掉進湯裡。",
-      "en": "The captain held up her hand with the fingers open. This was the sign. Without it, the song was about coming home. They practised all afternoon. When Las lifted his hand to wipe his face, she shouted, \"Turn around!\"",
+      "en": "The captain held up her hand with the fingers open. This was the sign. Without it, the song was about coming home. They practiced all afternoon. When Las lifted his hand to wipe his face, she shouted, \"Turn around!\"",
       "listen": "sign",
       "next": "f02"
     },
@@ -792,7 +792,7 @@
       "speaker": "shelly",
       "expr": "excited",
       "text": "你們岸上的人早餐吃得好慢！魚夾麵包，拿了就可以走！……你要就說啊。要用海語說，不會的站旁邊先練！",
-      "en": "You land people eat breakfast so slowly! Fish in bread, and off you go! If you want one, ask for it. But ask in my language, or stand over there and practise!",
+      "en": "You land people eat breakfast so slowly! Fish in bread, and off you go! If you want one, ask for it. But ask in my language, or stand over there and practice!",
       "listen": "language",
       "next": "g03"
     },

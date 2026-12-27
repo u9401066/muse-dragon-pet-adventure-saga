@@ -74,12 +74,13 @@ export function aimsOf(save: SaveData, zone: Zone) {
   const trail = followed?.trail ?? goal?.trail ?? scene?.trail ?? local.find((l) => l.state === 'taken' && l.beat?.trail)?.beat?.trail ?? null;
   /** 上方說的、「帶路」走的是同一件事：跟著的支線最優先，再來是主線、已接下的支線 */
   const aim = followed ?? goal ?? scene ?? local.find((l) => l.state === 'taken')?.beat;
-  const heading = following ? zoneById(following.zone)  : shut ? undefined : nextStop(journey(grade), quests, p, grade);
+  const mainStop = shut ? undefined : nextStop(journey(grade), quests, p, grade);
+  const heading = following ? zoneById(following.zone) : mainStop;
   // 下一站就在這座城裡：帶到通往那裡的門，不必出城
   const door = heading ? (viewOf(zone, p).exits ?? []).findIndex((e) => e.to === heading.id || (inCastle(heading) && !!e.to && zoneById(e.to).home)) : -1;
   const waiting = local.filter((l) => l.state === 'open').length, parts = partsDone(journey(grade), quests, p, grade);
   return {
-    goal, pins, trail, following, aim, heading, about: aim ? (aim === goal || aim === scene ? { side: false, title: '' } : { side: true, title: following?.zone === zone.id ? following.title : local.find((l) => l.beat === aim)?.q.title ?? '' }) : null, restored: told.ending !== null,
+    goal, pins, trail, following, aim, heading, mainStop, about: aim ? (aim === goal || aim === scene ? { side: false, title: '' } : { side: true, title: following?.zone === zone.id ? following.title : local.find((l) => l.beat === aim)?.q.title ?? '' }) : null, restored: told.ending !== null,
     guide: aim ? (!aim.trail && !hidden(aim.object) ? aim.object : undefined) : door >= 0 ? `exit-${door}` : undefined,
     /** 這裡沒有要做的事時，說清楚下一站 */
     onward: following ? `〈${following.title}〉還在${zoneById(following.zone).name}等你` : heading && heading.id !== zone.id ? door >= 0 ? `接下來去${heading.name}，${inCastle(zone) ? '先走回大街' : '往塔的方向走'}` : `接下來去${heading.name}，按「離開」上路` : waiting ? `還有 ${waiting} 個人想找你幫忙` : '可以四處走走，或回到大地圖',
