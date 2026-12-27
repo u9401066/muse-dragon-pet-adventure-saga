@@ -14,7 +14,7 @@ import tideTower from '../../ref/expedition/tower-tide.webp';
 import stable from '../bld-stable.webp';
 import smithy from '../smithy.webp';
 import vergeAtlas from '../route-depth/verge.webp';
-import { atlas, pieces } from '../route-depth/banks.ts';
+import { atlas, heaps, pieces } from '../route-depth/banks.ts';
 import trades from '../town-life/trades.webp';
 import { sheet } from '../town-life/atlas.ts';
 import { layout } from '../town-life/layout.ts';
@@ -35,7 +35,8 @@ import granary from './granary.webp';
 import school from './school.webp';
 import rose from './rose.webp';
 import vacant from './vacant.webp';
-import lodge from '../streets/ridge/empty-b.webp';
+import lodge from '../traces/empty-lodge.webp';
+import { fits } from '../traces/sheet.ts';
 import bridge from './bridge.webp';
 import bankA from './bank-a.webp';
 import bankB from './bank-b.webp';
@@ -241,6 +242,7 @@ function placeKeys(id: string): string[] {
   const t = towns[id];
   const keys = t ? [...new Set([...Object.values(t.houses), ...t.trees, ...t.edges, ...(t.ledges ?? []), ...(t.extras ?? []), ...(t.rock ? [t.rock] : [])])].map(k => 'town-' + k) : [];
   if (pieces[id]) keys.push(atlas);
+  keys.push(...(heaps[id] ?? []).map(h => 'trace-' + h.art));
   if (layout[id]) keys.push(sheet);
   const workshop = workshops[id];
   if (workshop) keys.push(workshop.key);
@@ -265,7 +267,7 @@ const points: Partial<Record<Art, Partial<Sheet>>> = {
   granary: { foot: .954, words: {text:'一百二十日', x:292, y:364, size:84}, windows:[[108,45]] },
   mill: { foot:.943, chimney:[16,156], windows:[[-56,40],[8,40],[-15,109]] },
   rose: { foot:.942, chimney:[-37,136], windows:[[-37,43],[38,43],[3,89]] },
-  vacant: { foot:.94 }, lodge: { scale:.5 }, school: { foot:.938, windows:[[-39,37],[39,37]] },
+  vacant: { foot:.94 }, lodge: fits['empty-lodge'], school: { foot:.938, windows:[[-39,37],[39,37]] },
   ...cityPoints,
   'great-gate': { scale:gateArt.scale, foot:gateArt.foot, windows:gateArt.windows }, 'market-hall': { scale:hallArt.scale, foot:hallArt.foot }, 'banyan-square': { scale:.9, foot:.97 }, 'wall-houses': { scale:.68, foot:.985 },
   fisher: { scale:.45 },
