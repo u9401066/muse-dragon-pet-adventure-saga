@@ -472,8 +472,8 @@
     },
     "b34": {
       "type": "narration",
-      "text": "「這一豎，走到最後，它自己轉回來了。」小學徒坐得直直的，把那張紙放在膝蓋上，不准別人碰。你心裡暖暖的，原來當老師是這種感覺。",
-      "en": "You find one good line in his word. He sits up and smiles.",
+      "text": "「這一豎，走到最後，它自己轉回來了。」咦，這句話你在地窖裡聽過，連慢慢說的口氣都一樣。小學徒坐得直直的，把那張紙放在膝蓋上，不准別人碰。",
+      "en": "You find one good line in his word. You sound just like the old man. The small boy sits up and smiles.",
       "next": "b35"
     },
     "b35": {

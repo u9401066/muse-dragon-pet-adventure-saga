@@ -458,8 +458,8 @@
     },
     "b17": {
       "type": "narration",
-      "text": "葛蘭把紙拿過去，從第一行看到最後一行，又回到第一行。你知道他在想什麼，因為他的簿子上從來沒有這種東西，他的簿子每一頁都只有一個數目。",
-      "en": "Glenn reads the paper twice. You know what he is thinking. In his books there is only ever one number on each line.",
+      "text": "葛蘭把紙拿過去，從第一行看到最後一行，又回到第一行。他的簿子你翻過，每一頁都只有一個數目。這張紙上光是數麥袋，就寫了四個不一樣的數目，一個也沒有擦掉。",
+      "en": "Glenn reads the paper twice. In his books there is only ever one number on each page. This page has four different numbers for the same sacks, and nobody has rubbed any of them out.",
       "next": "b18"
     },
     "b18": {

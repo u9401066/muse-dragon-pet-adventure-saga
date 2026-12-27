@@ -313,8 +313,8 @@
     },
     "b14": {
       "type": "narration",
-      "text": "「你們去就好。」愛爾莎說，「我還要顧鍋子。」可是鍋子早就空了。夜裡你下樓喝水，看見她坐在門邊，膝蓋上放著一雙很舊的軟底靴，看了又看。其實她也想去。",
-      "en": "\"You go. I have to watch my pot,\" said Elsa. But the pot was empty. That night, she sat with her old boots.",
+      "text": "「你們去就好。」愛爾莎說，「我還要顧鍋子。」可是鍋子早就空了。夜裡你下樓喝水，看見她坐在門邊，膝蓋上放著一雙很舊的軟底靴，看了又看。她把靴帶繫好，又解開。",
+      "en": "\"You go. I have to watch my pot,\" said Elsa. But the pot was empty. That night, she sat by the door with her old boots on her knees.",
       "next": "c01"
     },
     "c01": {
@@ -654,8 +654,8 @@
       "type": "line",
       "speaker": "elsa",
       "expr": "sad",
-      "text": "其實，圖上的渡口，我找到過。隊伍過了河床，第一天早上我就找到了，可是我沒有發現。",
-      "en": "I did find the ferry. I found it on the very first morning, but I did not know.",
+      "text": "其實，圖上的渡口，我到過。隊伍過了河床，第一天早上我就到了，可是我沒有認出來。",
+      "en": "I was at the ferry. I was there on the very first morning, but I did not know it.",
       "listen": "morning",
       "next": "t02"
     },

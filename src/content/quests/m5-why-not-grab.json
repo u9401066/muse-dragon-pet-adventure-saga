@@ -175,7 +175,7 @@
     },
     "b01": {
       "type": "narration",
-      "text": "貝琪坐在鋪位上補襪子。你問她今天有沒有想過，走進糧房多拿一把。她針也沒有停，馬上就回答了，好像早就在等人來問。",
+      "text": "貝琪坐在鋪位上補襪子。你問她今天有沒有想過，走進糧房多拿一把。她馬上就回答了，手裡的針一下也沒有停，連頭都沒有抬。",
       "en": "Becky is on her bed with a sock and a needle. You ask, \"Did you think about taking some wheat today?\" She answers at once.",
       "next": "b02"
     },
@@ -411,7 +411,7 @@
     },
     "c01": {
       "type": "narration",
-      "text": "半夜，你還沒有睡著，一直在想那句話。通鋪外面有一點光。葛蘭坐在大廳的書桌旁，看見你站在門口，把另外一張椅子拉開了。",
+      "text": "半夜，你還沒有睡著，一直在想葛蘭問的那句話：為什麼不搶？通鋪外面有一點光。葛蘭坐在大廳的書桌旁，看見你站在門口，把另外一張椅子拉開了。",
       "en": "It is midnight, but you cannot sleep. You keep thinking about his question. There is a light in the hall. Glenn sees you and pulls out a chair.",
       "next": "c02"
     },

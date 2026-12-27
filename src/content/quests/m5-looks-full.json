@@ -408,7 +408,7 @@
     },
     "b01": {
       "type": "narration",
-      "text": "塌下來的草袋旁邊立著一個木架，架上放著一本薄簿子。封面上的字你認得，一筆一劃都很用力，跟門口的倉門簿一樣，是看門人寇爾寫的。",
+      "text": "塌下來的草袋旁邊立著一個木架，架上放著一本薄簿子。封面上的字你認得，一筆一畫都很用力，跟門口的倉門簿一樣，是看門人寇爾寫的。",
       "next": "b02",
       "en": "There is a thin book on a wooden stand. You know this writing. Every line is strong and careful, just like the book at the gate. Cole wrote it."
     },
@@ -916,9 +916,9 @@
     },
     "e01": {
       "type": "narration",
-      "text": "莫里把掉在地上的帽子撿起來，拍掉灰，沒有戴，塞進懷裡。空盔甲跟在他後面，他走一步，牠也走一步。看來牠也想陪他去。",
+      "text": "莫里把掉在地上的帽子撿起來，拍掉灰，沒有戴，塞進懷裡。空盔甲跟在他後面，他走一步，牠也走一步。他停下來，牠也停下來。",
       "next": "e02",
-      "en": "Mori picks up his hat and puts it in his coat. The armor walks behind him, step by step. Maybe it wants to go with him."
+      "en": "Mori picks up his hat and puts it in his coat. The armor walks behind him, step by step. When he stops, it stops, too."
     },
     "e02": {
       "type": "branch",

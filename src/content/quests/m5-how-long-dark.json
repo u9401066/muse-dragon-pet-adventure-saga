@@ -366,7 +366,7 @@
     },
     "b01": {
       "type": "narration",
-      "text": "小燈臺裡又窄又圓，十一級樓梯貼著牆往上轉。守燈的里歐是朵兒的爸爸。聽你們問起小黑點，他把你們領到牆邊，提起燈一照，整面牆都漆著字。",
+      "text": "小燈臺裡又窄又圓，十一級樓梯貼著牆，一圈一圈往上轉。守燈的里歐是朵兒的爸爸。聽你們問起小黑點，他把你們領到牆邊，提起燈一照，整面牆都漆著字。",
       "en": "Leo was Dorrie's father, and he looked after the lamp. He held up a light. There were words all over the wall.",
       "next": "b02"
     },
@@ -508,7 +508,7 @@
     },
     "c01": {
       "type": "narration",
-      "text": "里歐把書桌清出來，讓兩本簿子並排攤開。沉船那一本全乾了，昨天看不清楚的地方，露出一個一個小黑點。船長站得遠遠的，不敢靠過來。",
+      "text": "里歐把書桌清出來，讓兩本簿子並排攤開。從沉船撈回來的那一本全乾了，昨天看不清楚的地方，露出一個一個小黑點。船長站得遠遠的，不敢靠過來。",
       "en": "Leo put the two books on his desk. Now you could see the small dots in the old one.",
       "next": "c02"
     },

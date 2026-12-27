@@ -60,7 +60,7 @@
       "object": "visitor-book",
       "ending": "soft-doors",
       "talk": [
-        "簿子旁邊放著一塊折好的厚布，中午的時候，就塞在門縫裡，門關起來一點聲音也沒有。",
+        "簿子旁邊放著一塊摺好的厚布，中午的時候，就塞在門縫裡，門關起來一點聲音也沒有。",
         "門後面貼了一張紙，紫色的手指印還在上面：“PLEASE CLOSE THE DOOR SLOWLY.”"
       ]
     },
@@ -416,7 +416,7 @@
     "c04": {
       "type": "line",
       "speaker": "becca",
-      "text": "所以大家在拉繩子的時候，他是剛剛才去睡覺的。他前面已經走了一整個晚上……",
+      "text": "原來大家拉繩子的時候，他才剛剛躺下去睡。他前面已經走了一整個晚上……",
       "en": "So he was working all night. When they started to work, he was just going to bed.",
       "listen": "night",
       "next": "c05"

@@ -109,7 +109,7 @@
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "六月二十八日，風停了，旗桿上那條褪色的緞帶垂了下來。船長說它掛了十六年，趁今天沒有風，要好好洗一洗。海菈端來一盆淡水，朵兒拿了肥皂，比爾什麼也沒拿，搶著要解那個結。",
+      "text": "六月二十八日，風停了，旗桿上那條褪色的緞帶垂了下來。船長說它掛了十六年，今天總算拿得下來，要好好洗一洗。海菈端來一盆淡水，朵兒拿了肥皂，比爾什麼也沒拿，搶著要解那個結。",
       "en": "There was no wind that day. \"Let's wash the ribbon,\" said the captain. Bill wanted to open the knot.",
       "listen": "wash",
       "next": "a02"
@@ -355,7 +355,7 @@
     },
     "c01": {
       "type": "narration",
-      "text": "晚上，朵兒要早睡，由你陪里歐擦燈。小燈臺的燈後面有一面彎彎的銅鏡，火只有一點點，鏡子把往後跑的光全部收起來，送到海上去。你扶著鏡子，里歐用軟布一圈一圈地擦。",
+      "text": "晚上，朵兒要早睡，由你陪里歐擦燈。小燈臺的燈後面有一面彎彎的銅鏡，火只有一點點，鏡子把往後跑的光收起來，送到海上去。你扶著鏡子，里歐用軟布一圈一圈地擦。",
       "en": "That evening, you helped Leo with the lamp. There was a mirror behind the fire. It sent the light to the sea.",
       "next": "c02"
     },
@@ -576,7 +576,7 @@
     },
     "d16": {
       "type": "narration",
-      "text": "「渡船欲開矣」是渡口話，催人趕快上船的時候喊的。沒有人接話。希爾薇放下手上的網，走過去，蹲在老婆婆前面。你忽然知道她要說什麼了。",
+      "text": "「渡船欲開矣」是渡口話，催人趕快上船的時候喊的。沒有人接話，只聽見海鳥在屋頂上叫。希爾薇放下手上的網，走過去，蹲在老婆婆前面。",
       "en": "Nobody answered. Sylvie put down her net. She sat down in front of the old woman.",
       "next": "d17"
     },

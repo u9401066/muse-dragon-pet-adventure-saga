@@ -99,7 +99,7 @@
     "a10": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "他守了十年一塊大家都不看的牌子，漆還是描得這麼漂亮。羅德大人知不知道，這條小路早就走成大路了？",
+      "text": "這塊牌子大家都不看，他卻守了十年，漆還描得這麼漂亮。羅德大人知不知道，這條小路早就走成大路了？",
       "en": "He has kept that sign bright for ten years, and nobody reads it. Does Lord Rhodes know how busy this small path is?",
       "next": "b01"
     },
@@ -510,8 +510,8 @@
     },
     "c17": {
       "type": "narration",
-      "text": "可是你已經在點頭了。這一年你學會了一件事：你把名單的事藏在心裡五十五天，最後希爾薇還是知道了，藏著的那些日子一點用也沒有。所以有話就要說，馬上說。這有什麼難的？",
-      "en": "But you are already nodding. Last summer you kept a secret for fifty-five days, and it helped nobody. So now you believe you should always speak at once.",
+      "text": "可是你已經在點頭了。名單的事，你藏在心裡五十五天，最後希爾薇還是知道了，藏著的那些日子一點用也沒有。這一次你不藏了。有話就要說，馬上說，到市集就說。這有什麼難的？",
+      "en": "But you are already nodding. Last summer you kept a secret for fifty-five days, and it helped nobody. This time you will speak at once. How hard can it be?",
       "listen": "secret",
       "next": "c18"
     },

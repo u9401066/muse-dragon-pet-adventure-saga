@@ -170,7 +170,7 @@
     "b03": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "你認得字吧？造船簿就在檯子上，你看了就知道。不要念出聲音，安諾在外面，會聽見。",
+      "text": "你認得字吧？造船簿就在檯子上，你看了就知道。不要念出聲，安諾在外面，會聽見。",
       "en": "Can you read? My book is on the table. Please do not read out loud.",
       "listen": "table",
       "next": "p01"

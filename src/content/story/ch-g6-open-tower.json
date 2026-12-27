@@ -251,8 +251,8 @@
     "b16": {
       "type": "line",
       "speaker": "apprentice",
-      "text": "老師也是這樣說的。……他還說，我不必問。我本來沒有要問，是你們問了，我才覺得應該問。",
-      "en": "My teacher said the same. He also said I did not need to ask. Now I think I should.",
+      "text": "老師也是這樣說的。……他還說，我不必問。請借單我寫了三張，哪一天要，三張都空著，我一次也沒有問。你們問了，我才覺得應該問。",
+      "en": "My teacher said the same. He also said I did not need to ask. I wrote three of these, and I left the date empty every time. Now I think I should ask.",
       "next": "b17"
     },
     "b17": {

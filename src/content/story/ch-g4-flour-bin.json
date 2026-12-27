@@ -276,8 +276,8 @@
     },
     "b09a": {
       "type": "narration",
-      "text": "你幫他們一個一個想。礦場沒有做錯事，船廠餓了兩天，拉斯把麵粉給了餓肚子的人，衡塔的木頭先被拿走了。每一個人說的都有道理，可是晚餐還是海帶。",
-      "en": "You thought about it. The mine did nothing wrong. The builders were hungry. Las was kind. The Scale Tower was angry about the wood. But dinner was still seaweed.",
+      "text": "你幫他們一個一個想。礦場沒有做錯事，卻少了木頭和麵粉。衡塔生氣了，就把船廠的糧扣下來。船廠的人餓了兩天，拉斯把麵粉給了他們。你想了一圈，低頭看看自己的碗，晚餐還是海帶。",
+      "en": "You thought about it. The mine did nothing wrong. The Scale Tower was angry about the wood. The builders were hungry. Las was kind. Then you looked at your bowl. Dinner was still seaweed.",
       "next": "b09b"
     },
     "b09b": {
@@ -470,8 +470,8 @@
     "d04": {
       "type": "line",
       "speaker": "nico",
-      "text": "我還以為自己每天都少睡一點，是年紀大了。原來是跨過了一天。你會算，那你幫我數次數，今晚還有十次。",
-      "en": "So I work into the next day! You are good with numbers. Can you count for me? There are ten more tonight.",
+      "text": "我還以為是年紀大了，怎麼一天比一天睏。原來我每天打完燈，都已經過了半夜，是明天了！你會算，那你幫我數，今晚還要打十次。",
+      "en": "I thought I was just getting old. But I work into the next day! You are good with numbers. Can you count for me? There are ten more tonight.",
       "listen": "count",
       "next": "d05"
     },

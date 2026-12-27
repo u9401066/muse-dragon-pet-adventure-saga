@@ -239,7 +239,7 @@
     },
     "b01": {
       "type": "narration",
-      "text": "第二天走到傍晚，路越來越陡，連石堆都結了冰。轉過最後一個彎，你看見星塔了。從崖頂看，它只有一根針那麼細，現在你要把頭仰到最後面，才看得到頂。",
+      "text": "第二天走到傍晚，路越來越陡，連石堆都結了冰。轉過最後一個彎，你看見星塔了。從崖頂看，它只有一根針那麼細，現在你要把頭抬得高高的，才看得到頂。",
       "en": "You walk all the next day. The road is steep and icy. Then you see the star tower. From the cliff it was as thin as a needle. Now it is so tall!",
       "next": "b02"
     },
@@ -413,7 +413,7 @@
     },
     "e01": {
       "type": "narration",
-      "text": "二月二十八日早上，石堆犬在岔路口一直叫。你們跑過去，看見洛克牽著騾子，從西坡走下來。騾子背上坐著一個人，裹著三條毯子，嘴巴一直沒有停。",
+      "text": "二月二十八日早上，石堆犬在岔路口一直叫。你們跑過去，看見洛克牽著騾子，從西坡走下來。騾子背上坐著一個人，裹著三條毯子，一路說個不停。",
       "en": "On the morning of February 28, the cairn hound is barking. Locke comes down the west hill with his mule. Someone sits on it in three blankets. She never stops talking.",
       "next": "e02"
     },

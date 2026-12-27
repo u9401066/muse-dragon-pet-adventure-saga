@@ -109,7 +109,7 @@
     "c21": {"type": "line", "speaker": "dirk", "text": "這杯是第四口，牙齒會痛。這杯是第七口，有樹葉的味道。這杯……呸，第三口，洗礦的！誰拿給我的？", "en": "This is Well Four. My teeth hurt! This is Well Seven. I can taste leaves. And this... yuck! Well Three!", "next": "c22"},
     "c22": {"type": "narration", "text": "七杯喝完，他全部說對了，一杯也沒有錯。大家拍手。達克把帽子戴回頭上，臉上卻沒有笑。", "en": "He drinks all seven. He is right every time. Everyone claps. But Dirk does not smile.", "next": "c23"},
     "c23": {"type": "line", "speaker": "dirk", "text": "可是，沒有一杯是第八口的。那個味道不一樣，喝下去，喉嚨會涼很久。我不會記錯。", "en": "But Well Eight is not here. It tastes different. It stays cool in your throat. I know it.", "next": "c24"},
-    "c24": {"type": "narration", "text": "你把七個杯子一個一個翻過來看，數字都對。達克的舌頭沒有騙人。那麼，他真的喝過一口井，而那口井不在這裡。", "en": "You look under all the cups. His tongue does not lie. So he did drink from Well Eight. But Well Eight is not here.", "next": "c25"},
+    "c24": {"type": "narration", "text": "你把七個杯子一個一個翻過來看，杯底的數字全都對。達克的舌頭沒有認錯，這裡的七口井，他每一口都認得。那麼，那種喝下去喉嚨會涼很久的水，他到底是在哪裡喝到的？", "en": "You look under all the cups. He knows the water from all seven wells. So where did he drink that cool water?", "next": "c25"},
     "c25": {"type": "line", "speaker": "dragon", "text": "七口井，單子上卻有一千桶。那第八口井的水，是誰寫上去的？", "en": "Seven wells, but a thousand buckets. So who wrote down Well Eight?", "next": "c26"},
     "c26": {"type": "line", "speaker": "sylvie", "text": "單子是管水的人寫的。昨天那張紙上，最後寫著他的名字。", "en": "One man writes that sheet. His name was at the end.", "next": "d01"},
     "d01": {"type": "narration", "text": "第一口井的旁邊，一個瘦瘦的老礦工正把一條繩子放進井裡。他就是赫姆，管了二十年的水。他提起繩子，用手指摸到溼的地方，在牆上劃了一條線。", "en": "A thin old miner puts a rope into the well. He is Hemm. He looks after the water. He finds the wet part with his fingers.", "next": "d02"},

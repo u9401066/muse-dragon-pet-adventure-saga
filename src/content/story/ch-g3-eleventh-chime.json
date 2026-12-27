@@ -1061,8 +1061,8 @@
     "k16": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "我們不剪布條，也不問她為什麼。可是，還是可以幫她做一點什麼。",
-      "en": "We don't cut. We don't ask. But we can still do something for her.",
+      "text": "您答應過她，我們就不剪布條。等她來了，我們也不問她為什麼。可是，一定還有別的事，是我們可以幫她做的。",
+      "en": "You made a promise, so we don't cut. We don't ask. But we can still do something for her.",
       "next": "f10"
     },
     "f10": {

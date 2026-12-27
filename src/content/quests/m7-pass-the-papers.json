@@ -141,8 +141,8 @@
     },
     "a07": {
       "type": "narration",
-      "text": "你也以為。你等了一下，沒有等到。伊蓮好像想說，可是她看看左邊，看看右邊，好像不知道應該先跟誰說。那張紙上寫的人，沒有一個坐在這張桌子旁邊。",
-      "en": "So did you. You wait a little longer. Elaine seems to want to, but she looks left and right as if she doesn't know who to say it to. None of the people who wrote those words is sitting at this table.",
+      "text": "你也以為。你等了一下，沒有等到。伊蓮張開嘴，看看左邊，看看右邊，又把嘴巴閉起來。寫那些字的人，沒有一個坐在這張桌子旁邊。",
+      "en": "So did you. You wait a little longer. Elaine opens her mouth. She looks left and right, and then she closes it again. None of the people who wrote those words is sitting at this table.",
       "next": "a07b"
     },
     "a07b": {

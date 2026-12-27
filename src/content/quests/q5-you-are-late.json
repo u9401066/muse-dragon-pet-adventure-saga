@@ -185,8 +185,8 @@
     "a07": {
       "type": "line",
       "speaker": "dragon",
-      "text": "同一句話，有時候聽起來像關門，有時候又像開門？",
-      "en": "The same words can close a door, or open it?",
+      "text": "明明是同一句話，怎麼中午一喊，十一個人都跑了，傍晚再喊，卻一個人也沒有跑？",
+      "en": "It is the same sentence. At noon, eleven people ran. In the evening, nobody ran. Why?",
       "next": "a08"
     },
     "a08": {

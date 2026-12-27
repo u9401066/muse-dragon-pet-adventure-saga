@@ -397,7 +397,7 @@
     },
     "d03": {
       "type": "narration",
-      "text": "招牌上什麼也沒有，是一塊白白的木板。可是你看得見，上面還有四個很淡很淡的字。",
+      "text": "爸爸看著的那塊招牌，對他來說什麼也沒有，只是一塊白白的木板。可是你看得見，上面還有四個很淡很淡的字。",
       "en": "The sign is a white board to him. But you can still see the words on it.",
       "next": "d04"
     },
@@ -712,8 +712,8 @@
     "c05": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "寫這兩張紙的人，一定也遇到了麻煩，兩個地方我們都會去，去問清楚字為什麼會不見，問完就回家。你比較想知道哪一張後來怎麼樣了？",
-      "en": "We will go to both places and ask why the words are gone. Then we will come home. Which paper do you want to know more about?",
+      "text": "寫這兩張紙的人，一定也遇到了麻煩。兩個地方我們都會去，問清楚字為什麼會不見，問完就回家。哪一張，你比較放不下心？",
+      "en": "We will go to both places and ask why the words are gone. Then we will come home. Which paper do you worry about more?",
       "next": "c06"
     },
     "c06": {

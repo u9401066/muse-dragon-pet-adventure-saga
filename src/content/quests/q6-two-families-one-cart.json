@@ -432,7 +432,7 @@
     },
     "c01e": {
       "type": "narration",
-      "text": "最後試小龍的。牠說坐到左邊車頭上去，看到車子想往右，就大聲罵它。牠罵得很有禮貌，罵了一整圈，回到原來的地方，嗓子啞了。牠從車上爬下來，躺到你旁邊，順手拿了一個杯子，在地上推來推去。",
+      "text": "最後試小龍的。牠說坐到左邊車頭上去，看到車子想往右，就大聲罵它。牠罵得很有禮貌，罵了一整圈，回到原來的地方，聲音啞了。牠從車上爬下來，躺到你旁邊，順手拿了一個杯子，在地上推來推去。",
       "en": "The dragon went last. It sat on the front of the cart and shouted, \"Left, please!\" all the way around the circle. When it came back, it had no voice. It lay down beside you and pushed a cup around on the ground.",
       "listen": "voice",
       "next": "c02"
@@ -602,7 +602,7 @@
     "c09": {
       "type": "line",
       "speaker": "bread-dad",
-      "text": "圓的。怎麼了？……你們為什麼這樣看我。先來我家吃晚餐啦，我太太煮了燉豆子。",
+      "text": "圓的。怎麼了？……你們為什麼這樣看我？先來我家吃晚餐啦，我太太煮了燉豆子。",
       "en": "Yes, it was. Why? And why are you all looking at me like that? Come and have dinner at my house. My wife has made bean stew.",
       "listen": "dinner",
       "next": "d01"

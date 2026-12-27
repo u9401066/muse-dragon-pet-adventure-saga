@@ -236,7 +236,7 @@
     {"n":233,"at":"m6-thirty-nine/b02","en":"Then the other four all looked at me.","zh":"然後另外四個人都看著我。","own":true,"w":["me","我"],"x":[["her","她"],["him","他"],["you","你"]],"o":["p601234576","d102134567","s505123467"]},
     {"n":234,"at":"m6-thirty-nine/cy1","en":"Cyrus looks up, and blinks slowly.","zh":"賽勒斯抬起頭，很慢地眨了一下眼睛。","w":["slowly","慢"],"x":[["quickly","快"],["sadly","難過"],["happily","高興"]]},
     {"n":235,"at":"m6-thirty-nine/ea1","en":"The dragon lifts its chin from your knee.","zh":"小龍把下巴從你的膝蓋上抬起來。","w":["knee","膝蓋"],"x":[["hand","手"],["desk","書桌"],["bed","床"]],"o":["v201342567","p501234675","d601234576"]},
-    {"n":236,"at":"m6-thirty-nine/ea4a","en":"When you call their names at night, can they hear you?","zh":"您晚上叫他們的名字，他們聽得見您嗎？","own":true,"w":["hear","聽","聽得見"],"x":[["see","看","看得見"],["answer","回答","會回答"],["help","幫","會幫"]]},
+    {"n":236,"at":"m6-thirty-nine/ea4a","en":"When you call their names at night, can they hear you?","zh":"你晚上叫他們的名字，他們聽得見你嗎？","own":true,"w":["hear","聽","聽得見"],"x":[["see","看","看得見"],["answer","回答","會回答"],["help","幫","會幫"]]},
     {"n":237,"at":"m6-thirty-nine/ea4b","en":"I call them very quietly.","zh":"我很小聲地叫他們。","own":true,"w":["quietly","小聲"],"x":[["loudly","大聲"],["slowly","慢"],["kindly","溫柔"]],"o":["v102134","a301243","s110234"]},
     {"n":238,"at":"m6-thirty-nine/ea9","en":"I found them homes in other towns.","zh":"我在別的鎮上幫他們找到家。","own":true,"w":["homes","家"],"x":[["jobs","工作"],["beds","床"],["food","食物"]],"o":["v10213456","a50123465","p40123564"]},
     {"n":239,"at":"m6-three-keys/a01","en":"It has twelve nails, but there is only one key.","zh":"上面有十二根釘子，可是只有一把鑰匙。","own":true,"w":["key","鑰匙","一把鑰匙"],"x":[["hat","帽子","一頂帽子"],["lamp","燈","一盞燈"],["map","地圖","一張地圖"]]},

@@ -439,8 +439,8 @@
     "c09b": {
       "type": "line",
       "speaker": "girl",
-      "text": "如果只有五支，那盒釘子怎麼會用不完？木匠留了一盒釘子在馬廄的架子底下，我去拖出來！",
-      "en": "Only five signs? Then why are there so many nails? He left a box under the shelf. I will get it!",
+      "text": "真的只有五支嗎？我記得木匠留了一盒釘子，說是給路標用的，就在馬廄的架子底下。我去拖出來，看看他準備了多少根！",
+      "en": "Only five signs? I remember a box of nails. The sign maker left it under the shelf. I will get it! How many nails did he need?",
       "next": "c10"
     },
     "c10": {

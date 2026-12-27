@@ -502,7 +502,7 @@
     },
     "d01": {
       "type": "narration",
-      "text": "帳房裡積了厚厚一層灰。帳箱沒有上鎖，掀開箱蓋，最上面放著一張鑲藍邊的羊皮紙，折得四四方方，看得出折的人很用心。",
+      "text": "帳房裡積了厚厚一層灰。帳箱沒有上鎖，掀開箱蓋，最上面放著一張鑲藍邊的羊皮紙，摺得四四方方，看得出摺的人很用心。",
       "next": "d02",
       "en": "The room upstairs is full of dust. The box is not locked. On top, you find a paper with a blue line around it. Someone folded it with great care."
     },

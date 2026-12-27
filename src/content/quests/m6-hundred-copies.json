@@ -620,8 +620,8 @@
     },
     "d04": {
       "type": "narration",
-      "text": "大家都不敢動。艾咪把頭低得很低。你等著他問，是誰沒有對，是誰對了又沒有說。學徒庭的老師碰到這種事，一定會這樣問。",
-      "en": "Everyone waits. You think that he will ask who should have seen it.",
+      "text": "大家都不敢動。艾咪把頭低得很低。你等著他問：是誰沒有跟原稿核對？是誰看出那個字寫錯了，卻沒有說？學徒庭的老師碰到這種事，一定會這樣問。",
+      "en": "Everyone waits. Amy looks down. You think that he will ask who did not check, and who saw it and said nothing.",
       "next": "d05"
     },
     "d05": {

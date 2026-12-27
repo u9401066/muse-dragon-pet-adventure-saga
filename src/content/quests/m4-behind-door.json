@@ -25,7 +25,7 @@
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "一月五日，晚上吹起小風。尼可借你一盞有蓋子的小手燈，讓你練習打字。甲板上冷得手指發麻，你想起島上那間燈室，門口有一塊石頭，坐起來剛剛好，風也吹不到。",
+      "text": "一月五日，晚上吹起小風。尼可借你一盞有蓋子的小手燈，讓你練習打燈語。甲板上冷得手指發麻，你想起島上那間燈室，門口有一塊石頭，坐起來剛剛好，風也吹不到。",
       "en": "It was January fifth. Niko gave you a small lamp with a lid. You wanted to practise. It was too cold on the ship. You remembered the stone by the lamp house.",
       "next": "a02"
     },

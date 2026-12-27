@@ -303,7 +303,7 @@
     },
     "b05": {
       "type": "narration",
-      "text": "你轉過頭去問小龍，霧鐘的名字，你唸給漢克……你的話停在一半。小龍不在你旁邊。牠剛才明明在的。",
+      "text": "你轉過頭去問小龍：「霧鐘的名字，你念給漢克……」話說到一半，你停住了。小龍不在你旁邊。牠剛才明明還在的。",
       "en": "You turn around to ask the dragon for the bell's name. You stop in the middle of the sentence. The dragon isn't there. It was beside you a moment ago.",
       "next": "b06"
     },
