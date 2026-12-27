@@ -1,3 +1,4 @@
+import { fitting } from '../templates.ts';
 import { armors, type Armor } from './atlas.ts';
 import saved from './fittings.ts';
 import { neutral, type Fittings } from './fitting.ts';
@@ -47,7 +48,7 @@ function exclude(g:Brush, outline:Cut) {
 export function layout(a: Armor, view:number, fit:Pattern, part:string) {
   const {width,hem,shoulder} = armors[a.id]!;
   const [left,top,end,bottom,span,angle] = fit.seam;
-  const tune = a.adjustment ?? (saved as Fittings)[a.id]?.[part] ?? neutral;
+  const tune = a.adjustment ?? fitting(saved as Fittings, a.id, part) ?? neutral;
   const rear = view===3, height=bottom-top;
   const w = span * (rear ? 1 : width) * (tune.width/100);
   const length = height*(rear ? 1 : hem)*(tune.length/100);

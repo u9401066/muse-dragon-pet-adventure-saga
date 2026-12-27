@@ -1,3 +1,4 @@
+import { fitting } from '../../battle/worn/templates.ts';
 import { adjust, equipped as pins, stepMount, walkingKey, type Layer } from '../../battle/worn/placement.ts';
 /** 隊伍行走圖。玩家仍穿黃斗篷，盾與劍掛在希爾薇身上。和戰鬥、行囊讀同一份實際穿戴。 */
 import { dragonProfile } from '../../dragon/growth.ts';
@@ -68,7 +69,7 @@ export async function compose({stage, look, gear: equipped}: Dress, read = loadI
     if (!id || !img) return;
     const original = stepMount(actor, face, frame, slot, id);
     if (!original) return;
-    const m = adjust(original, pins[id]?.[walkingKey(actor, face)]);
+    const m = adjust(original, fitting(pins, id, walkingKey(actor, face)));
     g.save(); g.translate(m.x,m.y); g.rotate(m.angle);
     g.drawImage(img,-m.width/2,-m.width/2,m.width,m.width); g.restore();
   };

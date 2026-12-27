@@ -1,11 +1,12 @@
+import { formatVersion, templates } from '../../battle/worn/templates.ts';
 /** 只在美術端產生可攜式單檔，不加入玩家圖包。從專案根目錄執行。 */
 import { resolve } from 'node:path';
 import saved from '../../battle/worn/armor/fittings.ts';
 import { armors } from '../../battle/worn/armor/atlas.ts';
-import { directions, validate } from '../../battle/worn/armor/fitting.ts';
+import { cuts, directions, validate } from '../../battle/worn/armor/fitting.ts';
 import { equipped, type Layer } from '../../battle/worn/placement.ts';
-import { actions, bodies, checkPins, slotNames, type Parts } from './parts.ts';
-import { baseMount, bladeClip, bodyPiece, wardrobe } from '../../../src/ui/battle-art.ts';
+import { actions, bodies, checkPins, pinKeys, slotNames, type Parts } from './parts.ts';
+import { baseMount, bladeOf, bladeClip, bodyPiece, wardrobe } from '../../../src/ui/battle-art.ts';
 
 const here=import.meta.dir;
 const target=process.argv[2] ?? 'dist/atelier.html';
@@ -20,10 +21,28 @@ for(const item of wardrobe){
     if(!m)throw Error('找不到掛點 '+item.id+'/'+key);
     points[key]=m;
   }
-  parts[item.id]={name:item.name,slot,points,clip:bladeClip(item)};
+  parts[item.id]={name:item.name,slot,points,blade:bladeOf(item.id),clip:bladeClip(item)};
+}
+const slots=new Map(Object.entries(parts).map(([id,p])=>[id,String(p.slot)]));
+for(const id of ids)slots.set(id,'armor');
+for(const [id,{from,blade}] of Object.entries(templates)){
+  if(!slots.has(id))throw Error('未登記的裝備 '+id);
+  if(from!==undefined && (slots.get(id)!==slots.get(from)||id===from||templates[from]?.from!==undefined))
+    throw Error('樣板必須是同部位的原始裝備 '+id);
+  if(blade && (slots.get(id)!=='weapon'||blade.length!==4||!blade.every(v=>Number.isFinite(v)&&v>=0&&v<=512)
+     ||blade[2]-blade[0]<32||blade[1]-blade[3]<32))throw Error('請確認劍鍔與劍尖座標 '+id);
 }
 checkPins(equipped,parts);
-if(target==='--apply-pins'){
+if(target==='--catalog'){
+  const entries=[...slots].map(([id,slot])=>({
+    id,slot,from:templates[id]?.from,blade:slot==='weapon'?bladeOf(id):undefined,
+    keys:slot==='armor'?cuts:pinKeys(parts[id]!,id)
+  }));
+  const output=process.argv[3]??'dist/atelier-catalog.json';
+  if(!output.endsWith('.json'))throw Error('請指定 JSON 檔名');
+  await Bun.write(output,JSON.stringify({version:formatVersion,entries},null,2)+'\n');
+  console.log('已列出',entries.length,'件可校正裝備');
+}else if(target==='--apply-pins'){
   const input=process.argv[3];
   if(!input)throw Error('請指定掛點校正檔');
   const patch:unknown=await Bun.file(input).json();

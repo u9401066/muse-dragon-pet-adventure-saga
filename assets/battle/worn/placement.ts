@@ -1,3 +1,4 @@
+import { inherits } from './templates.ts';
 import saved from './pins.ts';
 
 export type Mount = {x:number; y:number; width:number; angle:number; originX:number; originY:number};
@@ -18,14 +19,14 @@ export function stepMount(actor:string, face:string, frame:number, slot:Layer, i
   const side=face==='-side', back=face==='-back', moving=frame>=0;
   const t=frame*Math.PI/4, sway=moving?Math.cos(t):0, drop=moving?Math.sin(t*2)*2:0;
   const at=(x:number,y:number,width:number,angle=0)=>({x,y,width,angle,originX:.5,originY:.5});
-  if(slot==='helm')return at(side?133:128,(moving?41:43)+drop,54,side?.13:0);
+  if(slot==='helm')return at(side?133:128,(moving?41:43)+drop,54,side ? .13 : 0);
   if(slot==='weapon')return at(side?111:back?146:90,(back?108:155)+drop,99,back?-.2:side?-1.25:2.65);
   if(slot==='shield')return at(side?128+sway*10:back?123:161,(back?99:124)+drop,68,side?-.18+sway*.12:.04);
   if(slot==='charm')return back?undefined:at(side?148:128,82+drop,19);
   const small=actor==='dragon', bob=moving?Math.sin(frame*Math.PI/2)*(small?1:2):0;
   const x=!side?128:moving?(small?151:187):(small?140:162);
   const y=(moving&&side?small?172:114:small?174:112)+bob;
-  if(slot==='cape')return at(side?x-(moving?small?15:23:small?12:28):x,y+(small?5:12),(small?37:72)*(id==='guard-scarf'?.72:1));
+  if(slot==='cape')return at(side?x-(moving?small?15:23:small?12:28):x,y+(small?5:12),(small?37:72)*((inherits(id) ?? id) === 'guard-scarf' ? .72 : 1));
   if(back)return;
   if(slot==='bell')return at(x+(side?small?9:18:0),y+(small?12:21),small?17:31);
   return at(side?(moving?small?152:193:small?156:198):128,(small?moving&&side?143:151:side?53:65)+bob,small?20:37);

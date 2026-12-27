@@ -7,9 +7,9 @@
 <header>
   <svg viewBox="0 0 40 46" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 2 37 8v15Q35 35 20 44 5 35 3 23V8Z M20 8 32 12v10Q30 31 20 38 10 31 8 22V12Z"/><path fill="currentColor" d="m20 12 2 8 6 2-6 2-2 8-2-8-6-2 6-2z"/></svg>
   <h1>希爾薇的試衣間</h1><span>歸名物語　／　美術工坊</span>
-  <nav><button id="undo" title="復原上一個步驟" disabled>↶ 復原</button><button id="open">載入校正</button><button id="save" class="gold">匯出校正檔 ↓</button></nav>
+  <button id="switcher">武器與配件</button><nav><button id="undo" title="復原上一個步驟" disabled>↶ 復原</button><button id="open">載入校正</button><button id="save" class="gold">匯出校正檔 ↓</button></nav>
 </header>
-<main>
+<main id="armor">
   <aside>
     <h2>鎧甲櫃 <small id="total"></small></h2>
     <div id="rack"></div>
@@ -40,6 +40,42 @@
     <button id="inspect">檢查全部姿勢</button>
     <button id="texture">下載四面 WebP</button>
     <output id="status" role="status"></output>
+  </article>
+</main>
+<main hidden id="tools">
+  <aside>
+    <h2>裝備櫃 <small id="amount"></small></h2>
+    <select id="category" aria-label="裝備部位"></select>
+    <div id="pieces"></div>
+  </aside>
+  <section>
+    <div class="bar">
+      <div class="group" id="mViews"></div>
+      <select id="body" aria-label="角色與服裝"></select>
+      <label><input id="markers" type="checkbox" checked>控制點</label>
+    </div>
+    <div class="stage">
+      <div class="tag"><b id="chosen"></b><span id="stance"></span></div>
+      <div class="magnify"><button id="smaller" aria-label="縮小掛點">−</button><output id="ratio"></output><button id="larger" aria-label="放大掛點">＋</button></div>
+      <canvas id="view" aria-label="拖曳掛點定位，拖曳外圈控制點調整角度與大小"></canvas>
+      <div class="help">拖動圓心定位　·　外點調整角度與大小</div>
+    </div>
+    <div id="poses"></div>
+    <div class="bar bottom">
+      <button id="run">▶ 播放</button><button id="undoPin">↶ 復原</button>
+      <button id="before">對照原版</button><button id="proof">匯出動作表</button>
+    </div>
+  </section>
+  <article>
+    <h2>掛點校正 <button id="clearPin">重設此姿勢</button></h2>
+    <div id="sample"><img alt="" id="pinArt"><div><b id="mountLabel"></b><p id="coords"></p></div></div>
+    <div id="tuning"></div>
+    <p id="rules"></p>
+    <button id="auditPins">檢查全部姿勢</button>
+    <button id="readPins">載入掛點</button>
+    <button id="writePins">匯出這件裝備 ↓</button>
+    <output id="message" role="status"></output>
+    <input id="pinFile" type="file" accept=".json" hidden>
   </article>
 </main>
 <input type="file" id="art" accept="image/webp,image/png" hidden>
