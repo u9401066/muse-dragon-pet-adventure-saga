@@ -7,6 +7,7 @@ import type { SaveData } from '../save/types.ts';
 import type { Overlay } from './flow.ts';
 import { Leave } from './Leave.tsx';
 import { Choices } from './Quiz.tsx';
+import { refreshing, tried as triedOnce } from './stale-page.ts';
 import { Take } from './Take.tsx';
 import type { Wait } from './useNotice.ts';
 import type { Play } from './usePlay.ts';
@@ -43,11 +44,10 @@ export const Conflict = ({ mine, other, onMine, onOther }: { mine: SaveData; oth
     <div className="row"><button type="button" className="quiet" onClick={onMine}>用這裡的</button>
       <button type="button" className="go" onClick={onOther}>用另一份</button></div></section>;
 
-const REFRESHED = 'dragon-refreshed';
 /** 這一頁是舊版，存著的那一本是新版寫的：先不寫，請人重新整理。整理過還是一樣，才讓孩子選擇接著寫 */
 export function Newer({ onGoOn }: { onGoOn: () => void }) {
-  const [tried] = useState(() => { try { return sessionStorage.getItem(REFRESHED) !== null; } catch { return true; } });
-  const refresh = () => { try { sessionStorage.setItem(REFRESHED, '1'); } catch { /* 記不住也沒關係 */ } location.reload(); };
+  const [tried] = useState(triedOnce);
+  const refresh = () => { refreshing(); location.reload(); };
   return <section className="sheet low top" role="alert"><h2>遊戲更新了</h2>
     <p>這本書已經用新版的遊戲寫過，這一頁還是舊的。為了不弄丟新的內容，現在先不寫進去。</p>
     <p className="soft">{tried ? '重新整理還是看到這一頁，可以過幾分鐘再試。想先玩，也可以用這一版接著寫，新版寫的那一份會先收在「搬存檔與備份」。' : '重新整理，就能接著玩。剛才在這一頁走的一小段，可能要再走一次。'}</p>

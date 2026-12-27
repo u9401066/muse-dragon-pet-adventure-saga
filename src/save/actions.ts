@@ -420,10 +420,13 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       loot(inside);
       break;
     }
-    case 'plant':
-      if (progress.plots[action.zone] || !content.plot?.(action.zone)?.some((c) => c.id === action.crop)) return refuse('unknown');
+    case 'plant': {
+      const kinds = content.plot?.(action.zone), had = progress.plots[action.zone]?.crop;
+      // 種著已經沒有的作物，地就算空著，可以重種
+      if (kinds?.some((c) => c.id === had) || !kinds?.some((c) => c.id === action.crop)) return refuse('unknown');
       progress.plots[action.zone] = { crop: action.crop, from: answeredOf(progress) };
       break;
+    }
     case 'harvest': {
       const mine = progress.plots[action.zone], crop = content.plot?.(action.zone)?.find((c) => c.id === mine?.crop);
       if (!mine || !crop) return refuse('unknown');

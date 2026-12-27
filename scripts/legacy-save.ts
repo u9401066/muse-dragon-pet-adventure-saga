@@ -4,7 +4,7 @@
  * 用那一版自己的規則和劇本，把一個虛構的孩子玩到一半，寫進 dev-saves/legacy/<版號>.json。
  * tests/save-safety.smoke.ts 會確認每一份都讀得進來、進度還在。每次出版收一份（docs/save-vault.md）。
  */
-import { mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
@@ -17,7 +17,7 @@ type Act = Record<string, unknown> & { type: string };
 const day = (n: number) => new Date(Date.UTC(2026, 11, 20 + n, 11));
 
 async function play(dir: string): Promise<unknown> {
-  const json = <T>(f: string) => JSON.parse(readFileSync(join(dir, f), 'utf-8')) as T;
+  const has = (f: string) => existsSync(join(dir, f)), json = <T>(f: string) => JSON.parse(readFileSync(join(dir, f), 'utf-8')) as T;
   const all = (d: string) => readdirSync(join(dir, d), { recursive: true }).map(String).filter((f) => f.endsWith('.json')).sort().map((f) => json<Record<string, unknown>>(`${d}/${f}`));
   const { apply } = await import(join(dir, 'src/save/actions.ts')) as { apply: (s: unknown, a: Act, now: Date, c: unknown) => { save: unknown; refused: string | null } };
   const { defaultSave } = await import(join(dir, 'src/save/types.ts')) as { defaultSave: (name: string, grade: number, at: Date) => { sync: Record<string, unknown> } };
@@ -27,6 +27,8 @@ async function play(dir: string): Promise<unknown> {
   const finds = json<{ foes: Record<string, string> }>('src/content/finds.json').foes;
   const goods = [json<{ items: Record<string, unknown>[] }>('src/content/items.json'), json<{ items: Record<string, unknown>[] }>('src/content/gear.json'), ...all('src/content/goods')].flatMap((f) => (f as { items?: Record<string, unknown>[] }).items ?? []);
   const items = new Map(goods.map((i) => [i.id as string, i])), shops = json<{ shops: { id: string; stock: string[]; local?: Record<string, string[]> }[] }>('src/content/shops.json').shops;
+  // 有地可種的版本才有這一份；種的東西用那一版真的有的作物
+  const beds = has('src/content/plots.json') ? json<{ crops: { id: string; steps: number[] }[]; places: { zone: string; crops: string[] }[] }>('src/content/plots.json') : { crops: [], places: [] };
   const bank = new Map(all('data/questions').flatMap((f) => { const { subject, questions } = f as { subject?: string; questions?: { id: string; subject?: string; answer: number; difficulty?: number; unitId?: string }[] }; return (questions ?? []).map((q) => [q.id, { difficulty: 1, ...q, unit: q.unitId, subject: q.subject ?? subject ?? 'chinese', again: true }] as const); }));
   const ids = (t: Tale) => t.questId ?? t.taleId ?? t.chapterId!, tales = new Map([...quests, ...roads, ...stories].map((t) => [ids(t), t]));
   const asked = new Map([...tales.values()].flatMap((t) => Object.values(t.nodes).flatMap((n) => (n.questions ?? []).map((q) => [q.id, { subject: 'chinese', difficulty: 1, answer: q.answer }] as const))));
@@ -34,7 +36,7 @@ async function play(dir: string): Promise<unknown> {
     question: (id: string) => bank.get(id) ?? asked.get(id), foe: (id: string) => foes.find((f) => f.id === id), item: (id: string) => items.get(id), shop: (id: string) => shops.find((s) => s.id === id),
     ending: (t: string, e: string) => { const n = tales.get(t)?.nodes[e]; return n?.type === 'ending' ? { coins: n.reward?.coins ?? 5, items: (n.reward?.items ?? []).filter((i) => items.has(i)), quest: t.startsWith('q') } : undefined; },
     chest: (z: string, o: string) => { const loot = zones.find((e) => e.id === z)?.objects?.find((e) => e.id === o)?.loot; return loot && { coins: loot.coins ?? 0, items: loot.items ?? [] }; },
-    plot: () => [{ id: 'star-berry', steps: [1, 2, 3] }], chore: () => true, talk: () => true, haggle: () => ({ id: 'h', band: 'low', says: 'Hi', prompt: '？', choices: ['a', 'b', 'c'], answer: 1, explanation: '。' }), sets: [], leaves: (id: string) => finds[id],
+    plot: (z: string) => beds.places.find((b) => b.zone === z)?.crops.flatMap((id) => beds.crops.filter((c) => c.id === id)), chore: () => true, talk: () => true, haggle: () => ({ id: 'h', band: 'low', says: 'Hi', prompt: '？', choices: ['a', 'b', 'c'], answer: 1, explanation: '。' }), sets: [], leaves: (id: string) => finds[id],
   };
   let save: unknown = defaultSave('測試冒險者', 3, day(0)), today = 0;
   const did = new Map<string, number>();
@@ -64,6 +66,8 @@ async function play(dir: string): Promise<unknown> {
   };
   act({ type: 'sign', name: '測試冒險者', first: true }); act({ type: 'callDragon', name: '小星' });
   for (const s of stories.slice(0, 3)) read(ids(s));
+  // 早一點種，收尾時已經可以收了，另一塊才剛種下
+  const [early, late] = beds.places; if (early) act({ type: 'plant', zone: early.zone, crop: early.crops[0]! });
   const live = quests.filter((q) => q.status === 'published' && (q.beats?.length ?? 0) > 1);
   // 四年級以後的裝備能打三次，也走一條國一的
   for (const q of [...live.slice(0, 14), ...live.filter((e) => /^[mq]7-/.test(e.questId!)).slice(0, 2)]) { today = Math.min(6, today + 1); read(q.questId!); }
@@ -86,7 +90,8 @@ async function play(dir: string): Promise<unknown> {
   for (const i of items.values()) if (i.kind === 'decor') { const s = shops.find((e) => e.stock.includes(i.id as string)); if (s) act({ type: 'buy', shop: s.id, item: i.id }); }
   for (const i of items.values()) { act({ type: i.kind === 'decor' ? 'place' : 'equip', item: i.id }); }
   for (const p of ['風車嶺', '白楊渡']) act({ type: 'survey', place: p });
-  act({ type: 'plant', zone: 'everlight', crop: 'star-berry' }); act({ type: 'chore', zone: 'everlight', id: 'sweep' }); act({ type: 'overheard', id: 'o1', version: '' });
+  if (late) act({ type: 'plant', zone: late.zone, crop: late.crops[0]! });
+  act({ type: 'chore', zone: 'everlight', id: 'sweep' }); act({ type: 'overheard', id: 'o1', version: '' });
   act({ type: 'bookmark', key: 'r3-01', mark: { q: 1, y: 2 } });
   for (const a of ['tick', 'feed', 'pet', 'play', 'train'] as const) act({ type: a });
   act({ type: 'text', size: 'large' }); act({ type: 'time', mode: 'relaxed' }); act({ type: 'subtitle', mode: 'both' });

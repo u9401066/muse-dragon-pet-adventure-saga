@@ -88,6 +88,8 @@ export const foeById = (id: string): Foe => need(foes.find((f) => f.id === id), 
 
 /** 種一塊地：能種的東西與每個地方的那一塊 */
 export const { crops, places: plots } = plotFileSchema.parse(plotJson);
+/** 存檔裡種的東西；現在沒有這種作物，就當作空的地 */
+export const cropIn = (mine: { crop: string } | undefined): Crop | undefined => mine && crops.find((c) => c.id === mine.crop);
 export const cropById = (id: string): Crop => need(crops.find((c) => c.id === id), `作物 ${id}`);
 /** 名字石：每個地方最多一塊 */
 export const { stones } = stoneFileSchema.parse(stoneJson);

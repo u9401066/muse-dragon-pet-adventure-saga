@@ -1,5 +1,7 @@
 /** 第一個小時：第一場戰鬥的題目、離線的小龍、前情提要、底部列與走路提示 */
 import { expect, test } from 'bun:test';
+import { createElement as h } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { readFileSync } from 'node:fs';
 import { firstFight } from '../src/engine/first.ts';
 import { isLost } from '../src/engine/gen.ts';
@@ -8,11 +10,16 @@ import { apply, tended } from '../src/save/actions.ts';
 import { parseSave } from '../src/save/schema.ts';
 import { roamTick } from '../src/save/server.ts';
 import { defaultSave, type SaveData } from '../src/save/types.ts';
-import { content, cropById, firstQuestions, foes, homeZone, lookup, plots } from '../src/ui/content.ts';
+import { content, cropById, firstQuestions, foes, homeZone, lookup, plots, plotAt, zoneById, zones } from '../src/ui/content.ts';
+import { unmet } from '../src/engine/quest.ts';
+import { viewOf } from '../src/ui/aims.ts';
+import { handy } from '../src/ui/Nearby.tsx';
+import { missedCount, pagesOf } from '../src/ui/pages.ts';
+import { Recap } from '../src/ui/Recap.tsx';
+import { Status } from '../src/ui/Status.tsx';
 import { afterNext, HELLOS, helloFrom, passingBy, recapDue } from '../src/ui/welcome.ts';
 import { practiceSet } from '../assets/gentle/quiz.ts';
 import { flagOfTip, tipNow, TIPS } from '../src/ui/first-tips.ts';
-import { missedCount } from '../src/ui/pages.ts';
 import { lookOf, pass, REST_MS, SHOW_MS, START, type Hint } from '../src/ui/walk-tip.ts';
 import { gauge } from '../src/ui/gauge.ts';
 import '../src/ui/packs-all.ts';
@@ -136,4 +143,35 @@ test('FPS 平常收著，版號連點五下才出現；回報照樣帶', () => {
   // 每個畫面都看得到版號，不能跟著 FPS 一起收起來
   expect(readFileSync('src/ui/App.tsx', 'utf8')).toMatch(/className="stamp"[^\n]*VERSION/);
   expect(readFileSync('src/ui/Safe.tsx', 'utf8')).toContain('gauge.line()');
+});
+
+test('種過的作物後來沒有了：前情提要、鎮上都照常打開，那塊地可以重種', () => {
+  const s = read(fresh(), { [homeZone.story]: { beat: homeZone.beats.length, at: null, ending: 'e', turns: [] } }), zone = plots[0]!.zone;
+  const old: SaveData = { ...s, progress: { ...s.progress, plots: { [zone]: { crop: 'star-berry', from: 0 } } } };
+  expect(passingBy(old, zone, T0)).toEqual([]);
+  expect(viewOf(zoneById(zone), old.progress).objects.find((o) => o.id === 'my-plot')?.sprite).toBe('trace-plot-0');
+  const crop = plotAt(zone)!.crops[0]!, sown = apply(old, { type: 'plant', zone, crop }, T0, content);
+  expect([sown.refused, sown.save.progress.plots[zone]?.crop, apply(sown.save, { type: 'plant', zone, crop }, T0, content).refused]).toEqual([null, crop, 'unknown']);
+});
+test('序章以前就上路的舊存檔：早就認識希爾薇和小龍，在哪裡打開都看得到她們', () => {
+  const old = parseSave(JSON.parse(readFileSync('dev-saves/legacy/v2-midgame.json', 'utf-8'))), now = new Date(Date.parse(old.sync.updatedAt) + 86_400_000);
+  const saw = (s: SaveData, zone = homeZone) => pagesOf({ shelf: { save: s, act: () => {} }, walk: { where: 'zone', zone }, trip: {}, overlay: null, show: () => {} } as never).scene.alone;
+  expect(helloFrom(old, now)).toContain('小傢伙');
+  expect(renderToStaticMarkup(h(Recap, { save: old, here: 'millstone', place: '石磨鎮', next: '', onClose: () => {} }))).toContain('你們停在石磨鎮');
+  expect([saw(old), saw(old, zoneById('millstone'))]).toEqual([false, false]);
+  const door: SaveData = { ...old, dragon: { ...old.dragon, breaths: ['fire'] } };
+  expect(passingBy(door, 'millstone', now).join()).toContain('長明塔底');
+  // 回頭補看序章，她們不會忽然不見
+  const back: SaveData = { ...old, progress: { ...old.progress, story: { ...old.progress.story, [homeZone.story]: { beat: 0, at: 'n2', ending: null, turns: [] } } } };
+  expect([saw(back), !!helloFrom(back, now)]).toEqual([false, true]);
+  // 新的一本照舊：遇見以前只有自己；城裡的委託不算上路
+  const page = { beat: 0, at: 'n2', ending: null, turns: [] };
+  expect([saw(fresh()), saw(read(fresh(), { [homeZone.story]: page })), unmet(homeZone, read(fresh(), { [homeZone.story]: page, 'q3-error-wall': page }).progress, zones)]).toEqual([true, true, true]);
+});
+test('旁邊有行動按鈕時，旅伴先不說「幫我選一招」', () => {
+  const walk = { where: 'zone', near: null, guiding: false, place: null, beside: null, wayside: null, shadow: null } as const, some = {} as never;
+  expect([handy(walk), handy({ ...walk, near: some }), handy({ ...walk, near: some, guiding: true })]).toEqual([false, true, false]);
+  expect([handy({ ...walk, where: 'kingdom' }), ...(['place', 'beside', 'wayside', 'shadow'] as const).map((k) => handy({ ...walk, where: 'kingdom', [k]: some }))]).toEqual([false, true, true, true, true]);
+  const says = (quiet: boolean) => renderToStaticMarkup(h(Status, { save: fresh(), alone: false, heed: { sylvie: true, dragon: false, hungry: false, grow: false }, open: false, quiet, onOpen: () => {}, onTold: () => {} }));
+  expect([says(true).includes('幫我選一招'), says(false).includes('幫我選一招')]).toEqual([true, false]);
 });

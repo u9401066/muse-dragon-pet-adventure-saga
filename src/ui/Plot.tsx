@@ -7,7 +7,7 @@ import { countOf, type GameAction } from '../save/actions.ts';
 import type { SaveData } from '../save/types.ts';
 import { TRACE } from './art-list.ts';
 import { sound } from './audio.ts';
-import { cropById, crops, plotAt } from './content.ts';
+import { cropById, cropIn, crops, plotAt } from './content.ts';
 import { Plate } from './Plate.tsx';
 import { voice } from './voice.ts';
 
@@ -21,7 +21,7 @@ const Learned = ({ crop }: { crop: Crop }) => <aside className="remark"><small>æ
   <p><button type="button" className="seaword" onClick={() => voice.say({ key: '', en: crop.line, speaker: '' })}><span><b lang="en">{crop.en}</b>ã€€{crop.name}</span><q lang="en">{crop.line}</q></button></p></aside>;
 
 export function PlotSheet({ zone, save, act, onClose }: { zone: Zone; save: SaveData; act: (a: GameAction) => boolean; onClose: () => void }) {
-  const place = plotAt(zone.id)!, { progress } = save, mine = progress.plots[zone.id], crop = mine && cropById(mine.crop), answered = answeredOf(progress);
+  const place = plotAt(zone.id)!, { progress } = save, mine = progress.plots[zone.id], crop = cropIn(mine), answered = answeredOf(progress);
   const stage = mine && crop ? growthOf(crop, mine.from, answered) : 0, [picked, setPicked] = useState<Crop | null>(null), [said, setSaid] = useState<{ name: string; said: string } | null>(null);
   const spare = place.crops.map(cropById).filter((c) => countOf(save, cropItem(c.id)) > 0), people = place.give.filter((g) => zone.objects.some((o) => o.name === g.name));
   const left = mine && crop && stage < 3 ? crop.steps[stage as 0 | 1 | 2] - (answered - mine.from) : 0;

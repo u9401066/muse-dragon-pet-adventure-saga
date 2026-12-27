@@ -16,7 +16,7 @@ import { Fights } from './Fights.tsx';
 import { Forge } from './Forge.tsx';
 import { Hearts } from './Hearts.tsx';
 import { Hud, routeOf } from './Hud.tsx';
-import { Nearby } from './Nearby.tsx';
+import { handy, Nearby } from './Nearby.tsx';
 import { Evolve } from './Nest.tsx';
 import { Overheard } from './Overheard.tsx';
 import { needPacks, zonePacks } from './packs.ts';
@@ -145,7 +145,7 @@ export function App({ backend, onPlay }: { backend?: Backend | undefined; /** æª
       {save && (o?.kind === 'bag' || o?.kind === 'panel') && <Panels play={play} save={save} o={o} />}
       {save && heed && (free || o?.kind === 'bag' || o?.kind === 'panel') && !(scene.town && trip.later(zone)) &&
         <Dock open={o?.kind === 'bag' ? 'bag' : panel} leave={scene.town && !scene.early} missed={missed} onPress={pages.press}>
-          <Status save={save} alone={scene.alone} heed={scene.early ? { ...heed, hungry: false, grow: false } : heed} open={panel === 'mates'} quiet={free && !toast && !wait}
+          <Status save={save} alone={scene.alone} heed={scene.early ? { ...heed, hungry: false, grow: false } : heed} open={panel === 'mates'} quiet={free && !toast && !wait && !handy(walk)}
             onTold={() => act({ type: 'flag', flag: TIP_LEARN })}
             onOpen={() => pages.openPanel('mates')} /></Dock>}
       {save && <Overlays play={play} save={save} />}

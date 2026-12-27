@@ -4,10 +4,10 @@ import { absent } from '../engine/company.ts';
 import { awakened } from '../engine/breath.ts';
 import { doorOf } from '../engine/hearts.ts';
 import { answeredOf, growthOf, RIPE } from '../engine/plots.ts';
-import { departure } from '../engine/quest.ts';
+import { departure, unmet } from '../engine/quest.ts';
 import { taipeiDate } from '../save/actions.ts';
 import type { SaveData } from '../save/types.ts';
-import { cropById, heartOf, homeZone, plots, quests, zoneById } from './content.ts';
+import { cropIn, heartOf, homeZone, plots, quests, zoneById, zones } from './content.ts';
 
 /** 讀過任何一頁，隔六小時以上再打開，就先接上故事 */
 export const recapDue = (save: SaveData, now: Date): boolean => beenAway(save.sync.updatedAt, now) && lastRead(quests, save.progress) !== undefined;
@@ -25,16 +25,18 @@ export const HELLOS: readonly ((name: string) => string)[] = [
 /** 隔天以上回來，已經認識小龍、牠也在身邊的時候才有；一天換一句 */
 export function helloFrom(save: SaveData, now: Date): string | undefined {
   const { progress, dragon, sync } = save, today = taipeiDate(now);
-  if (!beenAway(sync.updatedAt, now) || taipeiDate(new Date(sync.updatedAt)) >= today || departure(homeZone, progress).alone || absent('dragon', progress)) return undefined;
+  if (!beenAway(sync.updatedAt, now) || taipeiDate(new Date(sync.updatedAt)) >= today || unmet(homeZone, progress, zones) || absent('dragon', progress)) return undefined;
   return HELLOS[Math.floor(Date.parse(today) / 86_400_000) % HELLOS.length]!(dragon.name || '小龍');
 }
 
 /** 最多兩行，沒有就是空的。先說種的東西，再說石門；人在的地方排前面 */
 export function passingBy(save: SaveData, here: string | null, now: Date): string[] {
   const { progress } = save, answered = answeredOf(progress);
-  const ripe = plots.flatMap(({ zone }) => { const mine = progress.plots[zone], crop = mine && cropById(mine.crop); return crop && growthOf(crop, mine.from, answered) === RIPE ? [{ zone, crop }] : []; })
+  const ripe = plots.flatMap(({ zone }) => { const mine = progress.plots[zone], crop = cropIn(mine); return mine && crop && growthOf(crop, mine.from, answered) === RIPE ? [{ zone, crop }] : []; })
     .sort((a, b) => Number(b.zone === here) - Number(a.zone === here)).map(({ zone, crop }) => `${zoneById(zone).name}：你種的${crop.name}可以收了。`);
-  const awake = departure(homeZone, progress).locked || absent('dragon', progress) ? [] : awakened(save).filter((b) => doorOf(save, b, taipeiDate(now)) === 'open');
+  // 還在走序章，龍巢去不了，先不提石門
+  const early = unmet(homeZone, progress, zones) || (here === homeZone.id && departure(homeZone, progress).locked);
+  const awake = early || absent('dragon', progress) ? [] : awakened(save).filter((b) => doorOf(save, b, taipeiDate(now)) === 'open');
   const doors = awake.length ? [`長明塔底：${awake.slice(0, 2).map((b) => heartOf(b).door).join('和')}今天醒著。`] : [];
   return [...ripe.slice(0, doors.length ? 1 : 2), ...doors];
 }

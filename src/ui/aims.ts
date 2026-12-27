@@ -11,7 +11,7 @@ import { beatNow } from '../engine/retell.ts';
 import { answeredOf, growthOf, plotObject } from '../engine/plots.ts';
 import { stoneObject } from '../engine/stones.ts';
 import { tend } from '../engine/folk.ts';
-import { chapterTitle, cropById, folkAt, plotAt, stoneAt, inCastle, inMist, journey, quests, traceFiles, zoneById, zones } from './content.ts';
+import { chapterTitle, cropIn, folkAt, plotAt, stoneAt, inCastle, inMist, journey, quests, traceFiles, zoneById, zones } from './content.ts';
 import type { Pin } from './world/ZoneScene.ts';
 
 type Progress = SaveData['progress'];
@@ -37,9 +37,9 @@ const older = (z: Zone, p: Progress): Zone => p.flags.some((f) => f === volumeFl
   ? { ...z, objects: z.objects.map(grow), rooms: z.rooms?.map((r) => ({ ...r, objects: r.objects.map(grow) })) } : z;
 /** 擺上那一小塊地；格子正好被任務佔著，就先讓給任務 */
 const tilled = (z: Zone, p: Progress): Zone => {
-  const place = plotAt(z.id), mine = p.plots[z.id];
+  const place = plotAt(z.id), mine = p.plots[z.id], crop = cropIn(mine);
   if (!place || z.objects.some((o) => o.at[0] === place.at[0] && o.at[1] === place.at[1])) return z;
-  return { ...z, objects: [...z.objects, mine ? plotObject(place, cropById(mine.crop), growthOf(cropById(mine.crop), mine.from, answeredOf(p))) : plotObject(place, undefined, 0)] };
+  return { ...z, objects: [...z.objects, mine && crop ? plotObject(place, crop, growthOf(crop, mine.from, answeredOf(p))) : plotObject(place, undefined, 0)] };
 };
 /** 擺上名字石；一樣先讓給任務 */
 const marked = (z: Zone): Zone => {

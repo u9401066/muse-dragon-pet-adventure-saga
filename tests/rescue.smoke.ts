@@ -9,8 +9,10 @@ import { held } from '../src/ui/held.ts';
 import { guardLoop, type Loop } from '../src/ui/loop-guard.ts';
 import { hide, mishapLines, mishaps, noteMishap } from '../src/ui/mishaps.ts';
 import { Broken, lastSave } from '../src/ui/Safe.tsx';
-import { Stuck } from '../src/ui/Sheets.tsx';
+import { Newer, Stuck } from '../src/ui/Sheets.tsx';
+import { refreshing, settled } from '../src/ui/stale-page.ts';
 import { Load } from '../src/ui/Title.tsx';
+import { dropBook } from '../src/ui/useShelf.ts';
 import { asides, dropAsides, setAside } from '../src/ui/vault.ts';
 
 const g = globalThis as unknown as { localStorage?: unknown }, was = g.localStorage;
@@ -65,6 +67,14 @@ describe('出錯頁', () => {
       .toEqual(['none', 'saved', 1, 'lost', 'lost', 'flaw', 'nowhere']);
     for (const s of [good, full, hang, flawed, nowhere]) s.book.close();
   });
+  test('另一個分頁先存了：照實說，也不會說成「再存一次」就好', async () => {
+    let stored: SaveData | null = null;
+    const b: Backend = { where: 'device', read: async () => stored, write: async (_, s) => { stored = structuredClone(s); }, remove: async () => {} };
+    const open = () => new Book(b, 0, defaultSave(), content, () => {}, undefined, 60_000), mine = open(), theirs = open();
+    await theirs.saveNow(); mine.act({ type: 'sound', on: false });
+    expect([await lastSave(mine), mine.state, await lastSave(mine)]).toEqual(['conflict', 'conflict', 'conflict']);
+    mine.close(); theirs.close();
+  });
   test('還沒存好以前，不會說已經存好了', () => {
     held.book = shelf('full').book;
     const page = renderToStaticMarkup(h(Broken));
@@ -84,7 +94,31 @@ describe('短紙條', () => {
   });
 });
 
+test('重新整理過還是同一版，才給「先用這一版」；換了版或書正常打開過，就從頭算', () => {
+  const g2 = globalThis as unknown as { sessionStorage?: unknown }, had = g2.sessionStorage, box = new Map<string, string>();
+  g2.sessionStorage = { getItem: (k: string) => box.get(k) ?? null, setItem: (k: string, v: string) => { box.set(k, v); }, removeItem: (k: string) => { box.delete(k); } };
+  const goOn = () => renderToStaticMarkup(h(Newer, { onGoOn: () => {} })).includes('先用這一版');
+  try {
+    expect(goOn()).toBe(false);
+    refreshing(); expect(goOn()).toBe(true);
+    // 同一個分頁第二次遇到更新
+    settled(); expect(goOn()).toBe(false);
+    refreshing(); for (const k of box.keys()) box.set(k, '版本 0.0.1（別的一版）');
+    expect(goOn()).toBe(false);
+  } finally { g2.sessionStorage = had; }
+});
+
 describe('原文', () => {
+  test('原文收不起來就不刪；帶走以後說要刪才真的刪。好的書照刪', async () => {
+    const gone: number[] = [], b: Backend = { where: 'device', read: async () => null, write: async () => {}, remove: async (n) => { gone.push(n); } };
+    const torn = { broken: true as const, raw: '{"player":', later: false };
+    plug(true);
+    expect([await dropBook(b, 0, torn), gone]).toEqual([false, []]);
+    expect([await dropBook(b, 0, torn, true), gone]).toEqual([true, [0]]);
+    expect([await dropBook(b, 2, { save: defaultSave() }), gone]).toEqual([true, [0, 2]]);
+    plug();
+    expect([await dropBook(b, 1, torn), gone, (await asides()).map((a) => a.text)]).toEqual([true, [0, 2, 1], ['{"player":']]);
+  });
   test('資料庫不能用時收在存檔旁邊；同一份只收一次；存不進去會說', async () => {
     plug();
     await setAside(1, '{"player":'); await setAside(1, '{"player":'); await setAside(0, { version: 9 });
@@ -94,7 +128,7 @@ describe('原文', () => {
     await expect(setAside(0, 'x')).rejects.toThrow('滿了');
   });
   test('讀不出來的書：先看到「帶走原檔」，刪除收在後面', () => {
-    const none = () => {}, page = (later: boolean) => renderToStaticMarkup(h(Load, { slots: [{ broken: true, raw: '{', later }, null, null], where: 'device', ready: true, onOpen: none, onRemove: none, onCarry: none }));
+    const none = () => {}, page = (later: boolean) => renderToStaticMarkup(h(Load, { slots: [{ broken: true, raw: '{', later }, null, null], where: 'device', ready: true, onOpen: none, onRemove: async () => true, onCarry: none }));
     expect(page(false)).toMatch(/讀不出來.*帶走原檔.*<details>.*刪除/);
     expect(page(true)).toMatch(/新版的遊戲寫的.*重新整理.*帶走原檔.*<details>.*刪除/);
   });

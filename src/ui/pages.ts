@@ -5,10 +5,10 @@ import { fought } from '../engine/first.ts';
 import { nextStage } from '../engine/growth.ts';
 import { canLearn } from '../engine/skilltree.ts';
 import type { SaveData } from '../save/types.ts';
-import { missedIn } from './content.ts';
+import { missedIn, zones } from './content.ts';
 import type { DockKey } from './Dock.tsx';
 import type { Overlay } from './flow.ts';
-import { departure } from '../engine/quest.ts';
+import { departure, unmet } from '../engine/quest.ts';
 import { calling, panelOf, PANELS, tabsOf, type PanelId, type Tab } from './panels.ts';
 import type { Shelf } from './useShelf.ts';
 import type { Travel } from './useTravel.ts';
@@ -21,13 +21,13 @@ export const missedCount = (save: SaveData | null | undefined): number => (save 
 
 export function pagesOf({ shelf: { save, act }, walk: { where, zone }, trip, overlay: o, show }: Reader) {
   /** 底部列要提醒的事 */
-  const town = where === 'zone', gate = town && save ? departure(zone, save.progress) : null;
+  const town = where === 'zone', gate = town && save ? departure(zone, save.progress) : null, alone = town && save ? unmet(zone, save.progress, zones) : !save;
   const heed = save && {
     // 還沒遇見她以前，不提她
-    sylvie: !gate?.alone && !absent('sylvie', save.progress) && canLearn(save, 'sylvie'), dragon: canLearn(save, 'dragon'),
+    sylvie: !alone && !absent('sylvie', save.progress) && canLearn(save, 'sylvie'), dragon: canLearn(save, 'dragon'),
     hungry: save.dragon.needs.hunger < 30, grow: !!nextStage(save)?.ready,
   };
-  const scene = { alone: gate?.alone ?? !save, early: !!gate?.locked, town };
+  const scene = { alone, early: !!gate?.locked, town };
   const learn = !!heed && (heed.sylvie || (!scene.alone && heed.dragon)), care = !!heed && !scene.alone && !scene.early && (heed.hungry || heed.grow);
   const missed = missedCount(save);
   const panel = o?.kind === 'panel' ? panelOf(o.tab) : null;

@@ -41,6 +41,12 @@ export function departure(z: Zone, p: Pick<Progress, 'story'>) {
   return { alone, locked: true, next: stepOf(z.story, z.beats, p) };
 }
 
+/** 序章是後來才加的：沒有序章紀錄、別的故事卻已經開始，就是早就上路的舊存檔 */
+const setOut = (home: Zone, p: Pick<Progress, 'story'>): boolean => !p.story[home.story] && Object.keys(p.story).length > 0;
+/** 還沒遇見希爾薇和小龍。去過城外的舊存檔早就認識她們，回頭補看序章時也不會忽然不見 */
+export const unmet = (z: Zone, p: Pick<Progress, 'story'>, zones: readonly Zone[]): boolean =>
+  departure(z, p).alone && !setOut(z, p) && !zones.some((o) => !o.home && p.story[o.story]);
+
 /** 一個地方同時進行（等人接或已接下）的支線上限。再多，孩子就不知道該先找誰 */
 export const AT_ONCE = 4;
 /** 只快取劇本不變的先決條件與深度。圖包換了陣列就重算，玩家進度每次重讀。 */
@@ -136,7 +142,7 @@ export const nextStop = (route: readonly Zone[], quests: readonly Quest[], p: Pr
   // 序章是後來才加的：已經上路的舊存檔不必回頭補，但後面幾卷在長明城的戲照走
   const home = route.find((z) => z.home);
   // 已在走序章時，手上多一件委託也不能把下一站提前指到城外。
-  const begun = home && !p.story[home.story] && Object.keys(p.story).length > 0;
+  const begun = home && setOut(home, p);
   return route.find((z) => z.grade <= grade && !closedTo(z, p) && (z.home && begun ? !!actOf(quests, z.id, p, route) : unfinished(z, quests, p, route)));
 };
 /** 自己這一卷的主線走完了哪幾部。前一部沒走完，後一部不算；還封著的地方也不算。看過結尾頁的，之後補了新的幕也算走完 */

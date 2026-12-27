@@ -3,17 +3,17 @@ import { gentleText } from '../../assets/gentle/display.ts';
 import { lastRead, lastWords } from '../engine/chart.ts';
 import { boardOf } from './aims.ts';
 import { actNote } from './saga.ts';
-import { departure } from '../engine/quest.ts';
+import { unmet } from '../engine/quest.ts';
 import { retell } from '../engine/retell.ts';
 import type { SaveData } from '../save/types.ts';
-import { homeZone, nameOf, quests, scriptOf } from './content.ts';
+import { homeZone, nameOf, quests, scriptOf, zones } from './content.ts';
 import { afterNext, passingBy } from './welcome.ts';
 
 export function Recap({ save, hello, place, here, next, onClose }: { save: SaveData; /** 隔天回來，小龍跑過來 */ hello?: string | undefined; /** 在哪個地方裡；路上是 null */ here: string | null; /** 你們現在在哪裡 */ place: string; /** 接下來要做的事 */ next: string; onClose: () => void }) {
   const id = lastRead(quests, save.progress), script = id ? scriptOf(id) : null, state = id ? save.progress.story[id] : undefined;
   const words = script && !state!.ending ? lastWords(retell(script, state)) : null, end = script && state!.ending ? Object.values(script.nodes).find((n) => n.type === 'ending' && n.endingId === state!.ending) : null;
   const now = boardOf(save, '').main, why = now?.next && next.includes(now.next) ? actNote(now.id)?.before : undefined;
-  const alone = departure(homeZone, save.progress).alone, news = passingBy(save, here, new Date());
+  const alone = unmet(homeZone, save.progress, zones), news = passingBy(save, here, new Date());
   return (
     <section className="sheet low recap">
       <h2>前情提要</h2>

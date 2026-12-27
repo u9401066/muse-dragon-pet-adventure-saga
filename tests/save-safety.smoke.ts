@@ -1,6 +1,8 @@
 /** 存檔安全：寫錯一格不會毀掉整本、舊頁面不蓋過新存檔、存不進去要說、各版本的舊存檔都讀得進來（docs/save-vault.md） */
 import { afterEach, describe, expect, spyOn, test } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
+import { createElement as h } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { levelOf } from '../src/engine/growth.ts';
 import { stepOf } from '../src/engine/quest.ts';
 import { beatNow, placeOf, retell } from '../src/engine/retell.ts';
@@ -11,7 +13,9 @@ import type { Content } from '../src/save/actions.ts';
 import { EDITION, newer } from '../src/save/edition.ts';
 import { flawsOf, parseSave, tagOf } from '../src/save/schema.ts';
 import { defaultSave, type SaveData } from '../src/save/types.ts';
-import { quests, scriptOf, tales, zones } from '../src/ui/content.ts';
+import { crops, quests, scriptOf, tales, zones } from '../src/ui/content.ts';
+import { Recap } from '../src/ui/Recap.tsx';
+import { helloFrom, passingBy, recapDue } from '../src/ui/welcome.ts';
 import '../src/ui/packs-all.ts';
 
 const none: Content = { question: () => undefined, foe: () => undefined, ending: () => undefined, item: () => undefined, shop: () => undefined, chest: () => undefined, haggle: () => ({ id: 'h', band: 'low', says: 'Hi', prompt: '？', choices: ['a', 'b'], answer: 1, explanation: '。' }) };
@@ -202,5 +206,14 @@ describe('出版過的版本留下來的存檔', () => {
     book.close();
     const { sync: _a, ...kept } = parseSave(box.v), { sync: _b, ...was } = s;
     expect(kept).toEqual(was);
+  });
+  for (const f of files) test(`${f}：隔天打開，前情提要畫得出來`, () => {
+    const s = parseSave(JSON.parse(readFileSync(`dev-saves/legacy/${f}`, 'utf-8'))), now = new Date(Date.parse(s.sync.updatedAt) + 86_400_000);
+    for (const { crop } of Object.values(s.progress.plots)) expect(crops.map((c) => c.id)).toContain(crop);
+    expect([recapDue(s, now), !!helloFrom(s, now)]).toEqual([true, true]);
+    const news = passingBy(s, null, now), page = renderToStaticMarkup(h(Recap, { save: s, hello: helloFrom(s, now), here: null, place: '路上', next: '四處走走', onClose: () => {} }));
+    expect(page).toContain('你們停在路上');
+    for (const line of news) expect(page).toContain(line);
+    if (Object.keys(s.progress.plots).length) expect(news[0]).toContain('可以收了');
   });
 });
