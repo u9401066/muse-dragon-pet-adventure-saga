@@ -2666,6 +2666,12 @@
 | `map/prop-big-soup-bowl.webp` | 大湯碗，小木船架在木架上 | 196×92 WebP | 9186 | `eb71865e44eb6c4ca097d4961580f3dd27c61e759519da48e890d2d156524ea5` | ImageGen 原創、ImageMagick 製版。微俯視中古寫實，左上光，透明底，大湯碗，小木船架在木架上 |
 | `map/prop-q310-tilly.webp` | 蒂莉的六座圓頂沙城，各插海草 | 158×56 WebP | 6062 | `27339a0e8c8dc9ab31680956f18cbc24b86848ed255097440ee7955ab3d23489` | ImageGen 原創、ImageMagick 製版。微俯視中古寫實，左上光，透明底，蒂莉的六座圓頂沙城，各插海草 |
 | `map/prop-q310-sylvie.webp` | 希爾薇的兩座城門與方磚沙城 | 170×84 WebP | 8246 | `519aca827fcb35a2c6cbcd34723f5c6e335cbd1fbba348ab2651822400a1d9d1` | ImageGen 原創、ImageMagick 製版。微俯視中古寫實，左上光，透明底，希爾薇的兩座城門與方磚沙城 |
+| `map/streets/landmark/great-gate.webp` | 南門市集高低雙塔與門洞 | 768×631 WebP | 175546 | `b318fe9e1311cdf8a9495f331340c7e8e9c51619eef19546ee0cd617a59ae864` | Codex 以 ImageGen 原創，透明底 |
+| `map/streets/landmark/market-hall.webp` | 南門木柱長市場 | 864×296 WebP | 125252 | `f88696589e8c37dc07c479254a5e9905eddc90196dbc0070e4970e522da20483` | Codex 以 ImageGen 原創，透明底 |
+| `map/streets/landmark/quay-wall.webp` | 魚市岸壁與繫船鐵環 | 768×143 WebP | 63016 | `bf3e3016dae29c15627df2e54995863ed7a5a5d0cb920fe758d53c0f0acb9859` | Codex 以 ImageGen 原創，透明底 |
+| `map/streets/landmark/fish-hall.webp` | 低簷魚市與漁網 | 768×291 WebP | 106158 | `1fd710b87dd24b395a5c89b485d961440792b58cd019fd83460a62ad076119e6` | Codex 以 ImageGen 原創，透明底 |
+| `map/streets/landmark/stair-street.webp` | 坡上街石階與臨街人家 | 480×628 WebP | 162448 | `fbf5eacd9c718fa690e64646187fb91f0ed8be17229922c97f5a0d521bee289b` | Codex 以 ImageGen 原創，透明底 |
+| `map/streets/landmark/ship-a.webp` | 三燈港收帆貨船 | 576×371 WebP | 87528 | `88efb822e0169093abcbc1a977af45bd9c92d0fa5aa2666f667442f1e4c3af88` | Codex 以 ImageGen 原創，透明底 |
 | `map/old-city/castle-hall.webp` | 長明城舊城・空城堡灰石尖頂、開一半的木門與磨凹的臺階 | 970x982 WebP，透明背景 | 256602 | `8c7a4929ce2ebf4ba5308ff38ca88be964425a897e4de9f9d7a7c87a6d3e522b` | ImageGen 原創、ImageMagick 製版。中古奇幻、左上日光，寫實石材與臺灣山林。 |
 | `map/old-city/dragon-tower.webp` | 長明城舊城・塔燈旁的石龍，尾巴繞過塔身 | 300x982 WebP，透明背景 | 106444 | `f4b157ba42b3d1f521c4653de54e42bb7d1b0b001667d77aac1c5b0d98e6cbf1` | ImageGen 原創、ImageMagick 製版。中古奇幻、左上日光，寫實石材與臺灣山林。 |
 | `map/old-city/castle-twin.webp` | 長明城舊城・黃石雙塔堡，窗外晒著衣物 | 578x586 WebP，透明背景 | 121478 | `9c22cf4540d08badf1ee607db6a5e20406ddb6102a69ee99cb1572e54aeb3788` | ImageGen 原創、ImageMagick 製版。中古奇幻、左上日光，寫實石材與臺灣山林。 |
