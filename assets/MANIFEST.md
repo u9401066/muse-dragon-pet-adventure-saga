@@ -2850,6 +2850,10 @@
 | `scenes/q4-captains-cushion--t01.webp` | 〈船長的墊子沒有寄回來〉t01 | 1080×720 WebP，不透明 | 190258 | `1d0008756ebb2bc8e0b2bf31ee2695a3fed93628e42cdf288f3e5e54fcc958dc` | ImageGen 原創、ImageMagick 製版。船長在有釦子的新墊子上坐下，小水手摀住嘴，轉過頭來看你。 |
 | `scenes/q4-captain-storm--t01.webp` | 〈史東船長遇到 storm〉t01 | 1080×720 WebP，不透明 | 200646 | `b22e2f8bd00ba87d3e96127bfcc68adae671bd89d7be77755594e1f877dd1139` | ImageGen 原創、ImageMagick 製版。拉斯瞇起眼睛看炭筆畫，躺在床上的怪物背上兩面帆、頭上一面帆，手裡端著熱茶。 |
 | `scenes/q4-captain-storm--t02.webp` | 〈史東船長遇到 storm〉t02 | 1080×720 WebP，不透明 | 196192 | `afff32dbc959f0b863c5c4d083ee9f7763ee06538a8958febedebc83556040de` | ImageGen 原創、ImageMagick 製版。三十九年前，窗外大風大雨，三個水手敲鍋唱歌，史東船長翻過身繼續睡。 |
+| `scenes/q4-four-white-jars--a01.webp` | 〈四個沒有字的白罐子〉a01 | 1080×720 WebP，不透明 | 210248 | `2c589d5275ee5a713437f144ae973d8bfff01838d309805965e5d3599e2a5c2c` | ImageGen 原創、ImageMagick 製版。早飯時間，紙坊的學徒拿白煎餅敲桌子，煎餅沒破，桌面倒凹了。 |
+| `scenes/q4-four-white-jars--b04.webp` | 〈四個沒有字的白罐子〉b04 | 1080×720 WebP，不透明 | 187082 | `67e0a876da0321258d1b3e0ad481b785657c7b096a63a32bef4b38fe0b947464` | ImageGen 原創、ImageMagick 製版。白線那頭，師傅和海瑟戴長手套，蒙住口鼻，四個白罐子上都沒了字條。 |
+| `scenes/q4-foam-by-the-trough--c05.webp` | 〈水槽邊的白泡泡〉c05 | 1080×720 WebP，不透明 | 143174 | `0de83ae0fc4cbaabf6cc4e7f07369dfd6bf6b672666393cb70e8e94f78f175f2` | ImageGen 原創、ImageMagick 製版。海瑟掀開燈上的紅布，石槽邊的小褐蛙鼓起下巴。 |
+| `scenes/q4-foam-by-the-trough--e04.webp` | 〈水槽邊的白泡泡〉e04 | 1080×720 WebP，不透明 | 159766 | `9c21ae511490891bf7c54b54726ea02565561361a5165b17941a01b93648f2cc` | ImageGen 原創、ImageMagick 製版。第一隻蝌蚪從葉尖滑下來，雨水裡漾開一個小圈圈。 |
 | `scenes/ch-g3-millstone-wall--p01.webp` | 三上〈牆縫裡的信〉閱讀頁 | 1080×720 WebP，不透明 | 210122 | `7f5b42d8bc3a6842094ccdcd83c7efb99a477671f3a6bc29114396cd3d0367a0` | ImageGen 原創、ImageMagick 製版。孩子拿到的信，右上角覆灰泥，信文由遊戲排版 |
 | `scenes/ch-g3-millstone-wall--n08.webp` | 三上〈牆上的數字〉轉折 | 1080×720 WebP，不透明 | 216292 | `ab45c23350dca05ed44fd357b2e797f91e3d90cb915f3e144146bcd1045794c0` | ImageGen 原創、Sharp 製版。半邊褪白的石牛踏出磨坊，蘿絲護著小布躲到屋簷下 |
 | `scenes/ch-g3-millstone-wall--n12d.webp` | 三上〈牆上的數字〉結局 | 1080×720 WebP，不透明 | 217458 | `78bd32c9e9844ff714d1ad71a5635d1a3307645440db4368cb6a9f695b7ede87` | ImageGen 原創、Sharp 製版。石階午餐，湯瑪捧碗，蘿絲看著小布分半塊麵包給幼龍 |

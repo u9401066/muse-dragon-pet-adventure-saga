@@ -220,6 +220,8 @@ const pages = [
   'q4-captain-storm t01 t02',
   'q4-captains-cushion a04 t01',
   'q4-counting-bowls c02',
+  'q4-foam-by-the-trough c05 e04',
+  'q4-four-white-jars a01 b04',
   'q5-across-the-street a01 c04a e10 s01b t01 t02',
   'q5-already-paid c05 t01',
   'q5-armor-fitting b01 b16',
