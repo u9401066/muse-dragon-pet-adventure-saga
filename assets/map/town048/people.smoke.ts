@@ -3,11 +3,15 @@ import { files } from '../../../src/content/maps/index.ts';
 import { files as tasks } from '../../../src/content/quests/index.ts';
 import { questSchema, zoneSchema } from '../../../src/content/schema.ts';
 import { bodyOf, SHEETS } from '../../../src/ui/world/props.ts';
+import { PEOPLE } from '../../../src/ui/art.ts';
 import { PER_METER } from '../scale.ts';
 import { neighbourScale, neighbours } from './people.ts';
 
 const zones = files.map(f => zoneSchema.parse(f));
 const quests = tasks.map(f => questSchema.parse(f));
+
+/** 還沒說出名字以前和說出以後是同一個人；雙胞胎本來就長得一樣 */
+const who = (name: string) => (name === '安琪' ? PEOPLE.安妮! : PEOPLE[name] ?? name);
 
 test('同一場景的住民含任務加人，異名人物不重複使用同一套立牌', () => {
   const repeats: string[] = [];
@@ -19,8 +23,8 @@ test('同一場景的住民含任務加人，異名人物不重複使用同一�
         if (o.kind !== 'npc') continue;
         const key = bodyOf(o);
         if (!key.startsWith('npc-')) continue;
-        if (actors.has(key) && actors.get(key) !== o.name) repeats.push(room.id+' '+key);
-        actors.set(key,o.name);
+        if (actors.has(key) && actors.get(key) !== who(o.name)) repeats.push(room.id+' '+key+' '+o.name);
+        actors.set(key,who(o.name));
       }
     }
   }

@@ -38,7 +38,7 @@ const cast: Record<string,string> = {
   杜克:'ferryman', 席妮:'pena', 戴夫:'barlow', 凱雅:'emma', 新來的燒水工:'barlow', 做起司的一家:'bess', 守路的人:'hunter', 戴帽子的人:'traveller', 伙房的大嬸:'bess', 送紙來的阿姨:'apron',
   戴皮帽的人:'hunt', 守牌子的人:'flax',
   康妮:'mona', 伍德:'percy', 卡斯帕:'dugan', 法蘭:'old-courier', 羅莎:'braid-girl', 騎驢子的醫生:'traveller', 木匠:'ewan', 送牛奶的阿嬤:'granny-wa', 桃麗:'tilda',
-  芙洛阿嬤:'granny-wa', 羅比:'window-boy', 艾佛:'dugan', 席格:'barlow', 餵雞的小貴:'window-boy', 蓋文:'ewan', 安妮:'braid-girl', 安琪:'ochre', 莎莉:'pena', 迷路的人:'percy', 培恩:'percy', 諾恩:'traveller', 葛萊:'hunt', 奧利:'indigo', 鋪路的大鬍子:'barney', 吉博:'barney', 洛倫:'flax', 路克:'cobbler', 波莉:'emma', 傑普:'shipwright',
+  芙洛阿嬤:'granny-wa', 羅比:'window-boy', 艾佛:'dugan', 席格:'barlow', 餵雞的小貴:'toby', 蓋文:'ewan', 安妮:'braid-girl', 安琪:'braid-girl', 莎莉:'pena', 迷路的人:'percy', 培恩:'percy', 諾恩:'traveller', 葛萊:'hunt', 奧利:'nida', 鋪路的大鬍子:'bigg', 吉博:'bigg', 洛倫:'flax', 路克:'cobbler', 波莉:'emma', 傑普:'shipwright',
 };
 const role: Record<string,string> = {
   man:'flax', woman:'apron', elder:'indigo', sailor:'shipwright', girl:'ochre', boy:'bill',
