@@ -1,5 +1,6 @@
 /** 主線與長路插圖中，經過審圖後在安心模式改用遠景的段落。 */
 export const main = new Set([
+  'm6-four-villages--d08', // 月下的巨人俯看河床
   'm6-twelve-years--t01', // 風浪裡伸向救生船的手
   'm7-dragon-recites--t02', // 蛋殼外逼近的人影
   'm6-market-stone--t02', // 老人險些從結冰的橋上摔下去

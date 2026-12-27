@@ -1,0 +1,17 @@
+diff --git a/src/ui/Plate.tsx b/src/ui/Plate.tsx
+index ee1e99fa..7ccb2666 100644
+--- a/src/ui/Plate.tsx
++++ b/src/ui/Plate.tsx
+@@ -19,4 +19,12 @@ function PageImage({ src }: { src: string }) {
+   }, [src]);
+   if (gone) return null;
++  if (url && src.includes('q4-master-lost-voice--d06.')) {
++    return <span style={{ display: 'block', position: 'relative', marginBottom: 14 }}>
++      <img className="plate" src={url} alt="墨跡在草地上聚成一個金色的「問」字。" style={{ marginBottom: 0 }} />
++      <svg viewBox="0 0 1080 720" aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }}>
++        <text x="527" y="440" textAnchor="middle" fill="#ffe5a0" fontSize="280" style={{ fontFamily: 'inherit', textShadow: '0 0 18px #ffc55a' }}>問</text>
++      </svg>
++    </span>;
++  }
+   // 塔門的刻痕只在布蘭認出這個字的那一頁出現，兩筆跟圖一起縮放。
+   if (url && src.includes('m6-beside-the-gate--a13.')) {
