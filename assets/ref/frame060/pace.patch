@@ -267,9 +267,18 @@ index 9cc982c5..ef0f1499 100644
    useLayoutEffect(() => {
      sun.term = term;
 diff --git a/src/ui/useWalk.ts b/src/ui/useWalk.ts
-index 28fa5483..2dab693c 100644
+index 28fa5483..b5b5e6d5 100644
 --- a/src/ui/useWalk.ts
 +++ b/src/ui/useWalk.ts
+@@ -1,7 +1,7 @@
+ /** 走在世界裡：把 Phaser 開起來，記住人在哪裡、腳邊有什麼。進出地區在 useTravel.ts */
+ import { useEffect, useRef, useState, type RefObject } from 'react';
+ import { type Encounter, RoadWatch } from '../../assets/battle/encounters/road.ts';
+-import { watchMedia } from '../../assets/runtime/monitor.ts';
++import { watchFrames, watchMedia } from '../../assets/runtime/monitor.ts';
+ import type { Zone } from '../content/schema.ts';
+ import type { Book } from '../save/book.ts';
+ import { sound } from './audio.ts';
 @@ -21,6 +21,25 @@ export const TOWNS: PlaceMark[] = [...places, ...realm().stations.map((s) => ({
 
  export type Where = 'title' | 'kingdom' | 'zone';
@@ -318,10 +327,11 @@ index 28fa5483..2dab693c 100644
      if (spot.current === 'kingdom' && !hold.on && !document.hidden && book.current?.save.settings.encounters && !attire.resting) {
        const encounter = road.current?.advance(t.at, realm().ground(...t.at), stops.current, book.current.save, foes, performance.now());
        // 只在路旁冒出按鈕，不打斷走路；不理牠，再走一小段就不見了
-@@ -63,20 +80,24 @@ export function useWalk({ book, tell }: { book: RefObject<Book | null>; tell: (t
+@@ -63,20 +80,25 @@ export function useWalk({ book, tell }: { book: RefObject<Book | null>; tell: (t
    useEffect(() => {
      let alive = true;
      World.boot(stage.current!).then((w) => { if (alive) setWorld(w); }, (e: unknown) => { console.error('世界啟動失敗', e); setFailed(true); });
++    const stopFrames = watchFrames();
 +    let stopStats = watchMedia(0);
      const off = [
        on('guiding', setGuiding), on('near', setNear), on('place', setPlace), on('spot', setBeside), on('mark', setWayside),
@@ -337,7 +347,7 @@ index 28fa5483..2dab693c 100644
        on('travel', step),
      ];
 -    return () => { alive = false; off.forEach((f) => f()); };
-+    return () => { alive = false; stopStats?.(); off.forEach((f) => f()); };
++    return () => { alive = false; stopFrames?.(); stopStats?.(); off.forEach((f) => f()); };
    }, []);
 
    return {

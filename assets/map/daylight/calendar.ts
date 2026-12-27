@@ -40,8 +40,8 @@ export function lightHour(hour: number, term: Term) {
 const scenery: Record<string, Partial<Record<Term, string>>> = {
   millstone: { first: '穀穗', second: '新秧', summer: '稻浪' },
   'three-lamps-harbor': { winter: '季風', summer: '晴浪' },
-  'north-store': { winter: '積雪', second: '融雪' },
-  'thunder-cliff': { second: '山霧', summer: '積雲' },
+  'north-store': { first: '初霜', winter: '積雪', second: '融雪' },
+  'thunder-cliff': { winter: '雪霧', second: '山霧', summer: '積雲' },
   'late-pear': { first: '梨果', second: '梨花' },
 };
 export const sceneryOf = (zone: string, term: Term) => scenery[zone]?.[term];
