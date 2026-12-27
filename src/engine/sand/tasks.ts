@@ -5,7 +5,7 @@ import { at, DT, H, N, step, TOP, total, tray, W, wash, type Shape, type Spring,
 export type Prop = { kind: 'wheel' | 'hut'; x: number; y: number };
 export type Id = 'free' | 'wheel' | 'lake' | 'huts' | 'ridge' | 'slow';
 export interface Task {
-  id: Id; name: string; /** 要做到什麼 */ goal: string; /** 做到以後才說的一兩句 */ after: string;
+  id: Id; name: string; /** 要做到什麼 */ goal: string; /** 做到以後才說的一兩句；辦法不只一種，所以要寫成怎麼做到都說得通 */ after: string;
   shape: Shape; springs: readonly Spring[]; props: readonly Prop[];
   /** 按一次下雨：下幾秒、整盤每秒幾公分、泉水另外多出幾倍 */ shower: { name: string; secs: number; rain: number; surge: number };
 }
@@ -27,26 +27,26 @@ export const TASKS: readonly Task[] = [
     shape: (x, y) => 9.6 - y * .09 + Math.min(3.4, Math.abs(x - winding(y)) * .2) + bump(x, y, 8, 20, 8, 2.4) + bump(x, y, 40, 34, 9, 3) - bump(x, y, 26, 36, 10, 3.6) + bump(x, y, 12, 56, 7, 2.2) + rough(x, y),
   },
   {
-    id: 'wheel', name: '讓水車轉起來', goal: '把溪水引到水車那裡，每秒 20 毫升以上。', after: '水只往低處走。你挖的溝比旁邊低，它就變成了新的溪。',
+    id: 'wheel', name: '讓水車轉起來', goal: '把溪水引到水車那裡，每秒 20 毫升以上。', after: '水只往低處流。你改了高低，溪水就改走新的路。',
     props: [{ kind: 'wheel', x: 36, y: 50 }], springs: spring(12, 3, 50), shower: RAIN,
     shape: (x, y) => 9 - y * .085 + Math.min(1.6, Math.abs(x - 12 - 2 * Math.sin(y / 9)) * .3) - Math.max(0, x - 26) * .05 + rough(x, y) * .6,
   },
   {
-    id: 'lake', name: '做一座湖', goal: '圍出一座湖，讓裡面裝到 500 毫升。', after: '水要先裝滿最低的缺口，才會流出去。湖有多大，看的是缺口有多高。',
+    id: 'lake', name: '做一座湖', goal: '圍出一座湖，讓裡面裝到 500 毫升。', after: '水漲到最低的缺口，才會流出去。缺口愈高、湖底愈深，裝得下的水就愈多。',
     props: [], springs: spring(24, 3, 60), shower: RAIN, shape: valley,
   },
   {
-    id: 'huts', name: '三間小屋不進水', goal: '按「漲大水」，讓三間小屋從頭到尾都不進水。', after: '只擋一段，水會從旁邊繞過去。兩頭都接到高的地方才擋得住；把河挖深，水也比較不會漫出來。',
+    id: 'huts', name: '三間小屋不進水', goal: '按「漲大水」，讓三間小屋從頭到尾都不進水。', after: '水會從低的地方繞過去。把水擋在外面、把地墊高、把河挖深，都是辦法。',
     props: [{ kind: 'hut', x: 35, y: 34 }, { kind: 'hut', x: 39, y: 42 }, { kind: 'hut', x: 35, y: 50 }], springs: spring(20, 3, 30), shower: { name: '漲大水', secs: 14, rain: 0, surge: 7 },
     shape: (x, y) => 5 - y * .035 + Math.min(1.1, Math.abs(x - 20 - 4 * Math.sin(y / 11)) * .22) + rough(x, y) * .35,
   },
   {
-    id: 'ridge', name: '雨往哪一邊', goal: '下一場雨，讓左邊流出來的水是右邊的兩倍。', after: '雨落在山稜的哪一邊，就往哪一邊流。你把山稜挪了位置，分到的雨就跟著變。',
+    id: 'ridge', name: '雨往哪一邊', goal: '下一場雨，讓下面左半邊流出去的水，是右半邊的兩倍。', after: '水只往低處流。你改了高低，兩邊分到的水就跟著變。',
     props: [], springs: [], shower: RAIN,
     shape: (x, y) => 6 - y * .06 + Math.min(1.5, Math.min(Math.abs(x - 12), Math.abs(x - 35)) * .16) + rough(x, y) * .3,
   },
   {
-    id: 'slow', name: '把大水變小', goal: '下一場雨，讓盤尾最大的一股水不超過每秒 120 毫升，但是雨水至少要流出去一半。', after: '水沒有變少，只是慢慢流出去。先讓它停在凹地裡，下游就不會一下子漲起來。',
+    id: 'slow', name: '把大水變小', goal: '下一場雨，讓下面流出去的水最多每秒 120 毫升，但是雨水至少要流出去一半。', after: '水沒有不見。有的慢慢流出去，有的還留在盤子裡，所以下游不會一下子漲起來。',
     props: [], springs: [], shower: RAIN, shape: valley,
   },
 ];
@@ -60,7 +60,7 @@ export function fromLand(meters: (x: number, y: number) => number, [left, top, w
 }
 
 export interface Run {
-  task: Task; t: Tray; /** 走了幾步 */ steps: number; /** 這一場還要下幾步 */ left: number; /** 下過幾場 */ showers: number;
+  task: Task; t: Tray; /** 走了幾步 */ steps: number; /** 這一場還要下幾步 */ left: number; /** 下過幾場 */ showers: number; /** 這一場還沒下完就按了停，不算數 */ cut: boolean;
   /** 沙會被水帶走 */ wash: boolean;
   /** 盤尾每秒流出幾毫升（取約四分之一秒的平均） */ flow: number; /** 這一場最大的一股 */ peak: number;
   /** 水車那裡每秒幾毫升 */ wheel: number; /** 湖裡有幾毫升 */ lake: number; /** 每間小屋門口的水深 */ wet: number[]; /** 這一場裡進過水的小屋 */ hit: boolean[];
@@ -69,14 +69,17 @@ export interface Run {
 }
 const half = (t: Tray): [number, number] => { let a = 0, b = 0; for (let x = 0; x < W; x++) if (x < W / 2) a += t.out[x]!; else b += t.out[x]!; return [a, b]; };
 
-export function begin(task: Task, z?: ArrayLike<number>): Run {
+/** z、h：接著玩上次留下的沙和水 */
+export function begin(task: Task, z?: ArrayLike<number>, h?: ArrayLike<number>): Run {
   const huts = task.props.filter((p) => p.kind === 'hut');
-  return { task, t: tray(z?.length === N ? (x, y) => z[at(x, y)]! : task.shape), steps: 0, left: 0, showers: 0, wash: false, flow: 0, peak: 0, wheel: 0, lake: 0, wet: huts.map(() => 0), hit: huts.map(() => false), sides: [0, 0], from: [0, 0], held: 0, done: false };
+  const t = tray(z?.length === N ? (x, y) => z[at(x, y)]! : task.shape);
+  if (h?.length === N) { t.h.set(h); t.poured = total(t.h); }
+  return { task, t, steps: 0, left: 0, showers: 0, cut: false, wash: false, flow: 0, peak: 0, wheel: 0, lake: 0, wet: huts.map(() => 0), hit: huts.map(() => false), sides: [0, 0], from: [0, 0], held: 0, done: false };
 }
-/** 下一場雨；正在下就停 */
+/** 下一場雨；正在下就停，這一場就不算 */
 export function shower(r: Run): void {
-  if (r.left > 0) { r.left = 0; return; }
-  r.left = Math.round(r.task.shower.secs / DT); r.showers++; r.peak = 0; r.from = half(r.t); r.sides = [0, 0]; r.hit = r.hit.map(() => false); r.held = 0;
+  if (r.left > 0) { r.left = 0; r.cut = true; return; }
+  r.left = Math.round(r.task.shower.secs / DT); r.showers++; r.cut = false; r.peak = 0; r.from = half(r.t); r.sides = [0, 0]; r.hit = r.hit.map(() => false); r.held = 0;
 }
 
 /** 門口的水超過這麼深，就算進水了 */
@@ -100,17 +103,19 @@ export function advance(r: Run): void {
   if (task.id === 'lake' && r.steps % 30 === 0) r.lake = Math.max(0, ...lakes(t.z, t.h, drain(t.z)).map((l) => l.holds));
   if (!r.done && met(r)) r.done = true;
 }
-/** 雨停了多久（秒） */
-const since = (r: Run): number => { r.held = r.showers > 0 && r.left === 0 ? r.held + DT : 0; return r.held; };
+/** 整場雨下完以後過了多久（秒）；提早按停的不算 */
+const since = (r: Run): number => { r.held = r.showers > 0 && r.left === 0 && !r.cut ? r.held + DT : 0; return r.held; };
+/** 雨停以後等幾秒才看結果，讓水有時間流出去 */
+export const WAIT = { huts: 1, ridge: 6, slow: 12 } as const;
 function met(r: Run): boolean {
   const hold = (ok: boolean, secs: number): boolean => { r.held = ok ? r.held + DT : 0; return r.held >= secs; };
   switch (r.task.id) {
     case 'free': return false;
     case 'wheel': return hold(r.wheel >= 20, 2);
     case 'lake': return hold(r.lake >= 500, 1);
-    case 'huts': return since(r) >= 1 && !r.hit.some(Boolean);
-    case 'ridge': return since(r) >= 6 && r.sides[0] >= 2 * r.sides[1] && r.sides[0] > 200;
-    case 'slow': return since(r) >= 12 && r.peak <= 120 && r.sides[0] + r.sides[1] >= .5 * rainOf(r.task);
+    case 'huts': return since(r) >= WAIT.huts && !r.hit.some(Boolean);
+    case 'ridge': return since(r) >= WAIT.ridge && r.sides[0] >= 2 * r.sides[1] && r.sides[0] > 200;
+    case 'slow': return since(r) >= WAIT.slow && r.peak <= 120 && r.sides[0] + r.sides[1] >= .5 * rainOf(r.task);
   }
 }
 /** 一場雨一共下幾毫升 */

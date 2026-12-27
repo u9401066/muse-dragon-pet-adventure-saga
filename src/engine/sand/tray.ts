@@ -5,6 +5,8 @@
 export const W = 48, H = 72, N = W * H;
 /** 沙最高堆到幾公分；一步是幾秒 */
 export const TOP = 14, DT = 1 / 120;
+/** 推力最多只算這麼深：一步固定 1/120 秒，超過約 7 公分就會愈推愈大，水面變成一格高一格低；取 3，深水的小波紋也平得比較快 */
+const PUSH = 3;
 const G = 981, ROUGH = 1.2, DRAG = .02, THIN = .002, FAST = 40;
 
 export interface Tray {
@@ -31,7 +33,7 @@ export function tray(shape: Shape): Tray {
 function face(q: number, zp: number, hp: number, zr: number, hr: number): number {
   const e = zp + hp, er = zr + hr, d = (e > er ? e : er) - (zp > zr ? zp : zr);
   if (d <= THIN) return 0;
-  q = (q - G * DT * d * (er - e)) / (1 + (DT * (ROUGH + DRAG * Math.abs(q))) / (d * d));
+  q = (q - G * DT * (d > PUSH ? PUSH : d) * (er - e)) / (1 + (DT * (ROUGH + DRAG * Math.abs(q))) / (d * d));
   const most = d * FAST;
   return q > most ? most : q < -most ? -most : q;
 }

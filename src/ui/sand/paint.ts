@@ -21,11 +21,23 @@ const sheet = (k: number) => { const c = document.createElement('canvas'); c.wid
 
 export function painter(canvas: HTMLCanvasElement) {
   const g = canvas.getContext('2d')!, land = sheet(KIND), wet = sheet(WET);
-  let thin = new Path2D(), bold = new Path2D(), ways: [number, Path2D][] = [], size = 0, turn = 0;
+  let thin = new Path2D(), bold = new Path2D(), marks: [string, number, number][] = [], ways: [number, Path2D][] = [], size = 0, big = 0, turn = 0;
   const tone = new Float32Array(N);
   /** 順水漂的小筆畫：位置和剩下的時間 */
   const drift = Array.from({ length: LEAVES }, () => ({ x: 0, y: 0, left: 0 }));
   const X = (x: number): number => (x + .5) * size;
+
+  /** 粗線上寫幾公分。從幾個固定的地方找最近的線，推沙時數字才不會到處跳 */
+  function label(text: string, list: number[]): void {
+    for (const [ax, ay] of [[9, 12], [38, 12], [9, 36], [38, 36], [9, 60], [38, 60]] as const) {
+      let best = 10, spot: [number, number] | null = null;
+      for (let i = 0; i < list.length; i += 4) {
+        const x = (list[i]! + list[i + 2]!) / 2, y = (list[i + 1]! + list[i + 3]!) / 2, far = Math.hypot(x - ax, y - ay);
+        if (far < best && x > 2 && x < W - 3 && y > 2 && y < H - 3) { best = far; spot = [x, y]; }
+      }
+      if (spot && marks.every(([, x, y]) => Math.hypot(x - spot[0], y - spot[1]) > 6)) marks.push([text, ...spot]);
+    }
+  }
 
   /** 沙變了才重畫：底色、等高線、雨水匯集的路 */
   function ground({ t: { z } }: Run): void {
@@ -38,7 +50,8 @@ export function painter(canvas: HTMLCanvasElement) {
     });
     land.g.putImageData(land.img, 0, 0);
     const trace = (list: number[]): Path2D => { const path = new Path2D(); for (let i = 0; i < list.length; i += 4) { path.moveTo(X(list[i]!), X(list[i + 1]!)); path.lineTo(X(list[i + 2]!), X(list[i + 3]!)); } return path; };
-    thin = trace(contours(z, 1, (n) => n % 5 !== 0)); bold = trace(contours(z, 1, (n) => n % 5 === 0));
+    thin = trace(contours(z, 1, (n) => n % 5 !== 0)); bold = new Path2D(); marks = [];
+    for (const v of [5, 10]) { const list = contours(z, 1, (n) => n === v); bold.addPath(trace(list)); label(`${v}`, list); }
     const { gather, to } = drain(z), sets = [20, 60, 180, 540, Infinity];
     ways = sets.slice(0, -1).map((low, k) => {
       const path = new Path2D();
@@ -105,6 +118,12 @@ export function painter(canvas: HTMLCanvasElement) {
     g.restore();
   }
 
+  /** 淹在深水裡的線看不清楚，那裡就不寫數字 */
+  function numbers({ t: { h } }: Run): void {
+    g.font = `700 ${big}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = big * .4; g.strokeStyle = '#ecd6ac'; g.fillStyle = INK;
+    for (const [text, x, y] of marks) if (h[at(Math.round(x), Math.round(y))]! < 1) { g.strokeText(text, X(x), X(y)); g.fillText(text, X(x), X(y)); }
+  }
+
   function rain(): void {
     g.strokeStyle = '#2f6a8c'; g.globalAlpha = .45; g.lineWidth = 1.5; g.beginPath();
     for (let k = 0; k < 70; k++) { const x = Math.random() * canvas.width, y = Math.random() * canvas.height; g.moveTo(x, y); g.lineTo(x - size * .35, y + size * 1.6); }
@@ -113,15 +132,16 @@ export function painter(canvas: HTMLCanvasElement) {
 
   /** fresh：沙變過，底圖要重畫 */
   return function draw(r: Run, view: View, fresh: boolean): void {
-    if (size !== canvas.width / W) { size = canvas.width / W; fresh = true; }
+    if (size !== canvas.width / W) { size = canvas.width / W; big = Math.round(Math.max(size * 2, 11 * canvas.width / (canvas.clientWidth || canvas.width))); fresh = true; }
     if (fresh) ground(r);
     water(r);
     g.imageSmoothingEnabled = true; g.lineCap = 'round';
     g.drawImage(land.c, 0, 0, canvas.width, canvas.height);
     if (view.lines) { g.strokeStyle = '#7a4a22'; g.globalAlpha = .5; g.lineWidth = Math.max(1, size / 9); g.stroke(thin); g.globalAlpha = .85; g.lineWidth = Math.max(1.5, size / 5); g.stroke(bold); g.globalAlpha = 1; }
     g.drawImage(wet.c, 0, 0, canvas.width, canvas.height);
+    if (view.lines) numbers(r);
     if (view.paths) { g.strokeStyle = '#1d4a6ecc'; for (const [w, path] of ways) { g.lineWidth = w; g.stroke(path); } }
-    else flow(r, view.still);
+    flow(r, view.still);
     if (!view.still) turn += Math.min(.14, r.wheel * .0022);
     let hut = 0;
     for (const p of r.task.props) prop(r, p, p.kind === 'hut' && r.hit[hut++] === true);

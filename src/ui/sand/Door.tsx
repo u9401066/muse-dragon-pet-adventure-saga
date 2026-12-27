@@ -3,7 +3,7 @@ import { useEffect, useState, type ComponentType } from 'react';
 import { again } from '../../../assets/runtime/steady.ts';
 import './sand.css';
 
-type Props = { /** 設定裡開著「減少動態」 */ still: boolean; onClose: () => void };
+type Props = { /** 要減少動態：手機的設定，或遊戲裡選了一律減少 */ still: boolean; onClose: () => void };
 let Table: ComponentType<Props> | null = null;
 
 export function Sand(props: Props) {
