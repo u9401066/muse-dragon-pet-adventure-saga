@@ -3,9 +3,10 @@
  * 動作只說「做了什麼」，獎勵一律在這裡計算；試玩版在頁面執行，
  * 正式版由 server action 以同一個函式重算，不採信前端的數字（SPEC §5）。
  */
+import { RIPE, THANKS, YIELD, answeredOf, cropItem, growthOf } from '../engine/plots.ts';
 import { REGALIA, regaliaState } from '../engine/regalia.ts';
 import { mayEnd, mayMark } from '../engine/trigger.ts';
-import type { Foe, GearSet, Haggle, Item, Shop } from '../content/schema.ts';
+import type { Crop, Foe, GearSet, Haggle, Item, Shop } from '../content/schema.ts';
 import type { Difficulty } from '../engine/battle.ts';
 import { sylvieLevel } from '../engine/battle.ts';
 import { gateOf, skillsOf, type Who } from '../engine/skilltree.ts';
@@ -69,6 +70,10 @@ export type GameAction =
   /** 用掉一個旅途用品 */
   | { type: 'use'; item: string }
   | { type: 'open'; zone: string; object: string }
+  /** 在這個地方的那一小塊地撒種、收成；把收成送給一個人 */
+  | { type: 'plant'; zone: string; crop: string }
+  | { type: 'harvest'; zone: string }
+  | { type: 'give'; zone: string; item: string }
   /** 在城堡某個房間找到牠 */
   | { type: 'found'; room: RoomSlug }
   /** 以下只能由伺服器排程發出，不接受前端呼叫 */
@@ -113,6 +118,8 @@ export interface Content {
   sets?: readonly GearSet[];
   shop(id: string): Shop | undefined;
   chest(zone: string, object: string): Loot | undefined;
+  /** 這個地方的地能種什麼 */
+  plot?(zone: string): readonly Pick<Crop, 'id' | 'steps'>[] | undefined;
   /** 某一天的議價題 */
   haggle(date: string, grade: number): Haggle;
   /** 對手復名後留下的材料 */
@@ -396,6 +403,25 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       loot(inside);
       break;
     }
+    case 'plant':
+      if (progress.plots[action.zone] || !content.plot?.(action.zone)?.some((c) => c.id === action.crop)) return refuse('unknown');
+      progress.plots[action.zone] = { crop: action.crop, from: answeredOf(progress) };
+      break;
+    case 'harvest': {
+      const mine = progress.plots[action.zone], crop = content.plot?.(action.zone)?.find((c) => c.id === mine?.crop);
+      if (!mine || !crop) return refuse('unknown');
+      if (growthOf(crop, mine.from, answeredOf(progress)) < RIPE) return refuse('not-ready');
+      delete progress.plots[action.zone];
+      progress.grown[crop.id] = (progress.grown[crop.id] ?? 0) + 1;
+      loot({ coins: 0, items: Array.from({ length: YIELD }, () => cropItem(crop.id)) });
+      break;
+    }
+    case 'give':
+      if (!action.item.startsWith(cropItem('')) || !content.plot?.(action.zone) || countOf(save, action.item) < 1) return refuse('unknown');
+      give(action.item, -1);
+      progress.helped[action.zone] = (progress.helped[action.zone] ?? 0) + 1;
+      gains.coins += THANKS;
+      break;
     case 'pet': care('pet'); break; // 睡著也可以輕輕摸
     case 'play': case 'train':
       if (dragon.sleeping) return refuse('sleeping');

@@ -6,6 +6,7 @@ import { STATION, PORTRAIT } from './art-list.ts';
 import { EchoBook } from '../../assets/map/memory/Book.tsx';
 import { Changes } from './Changes.tsx';
 import { FoeBook, metFoes } from './FoeBook.tsx';
+import { CropShelf } from './Plot.tsx';
 import { WaysideBook } from './Wayside.tsx';
 import { useState, type ReactNode } from 'react';
 import { HeardBook } from './Overheard.tsx';
@@ -87,6 +88,7 @@ export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDicta
       {roads.length > 0 && <h3>走過的大道</h3>}
       {roads.map((r) => <article key={r.id}><p><b>{r.name}</b></p><p className="soft">{r.end ? '從這頭走到了那頭' : `最遠走到${r.far}`}，路邊的小路看過 {r.forks} 條，一共有 10 條。</p>
         {tales.filter((t) => t.region === r.id && t.stop && progress.story[t.taleId]).sort((a, b) => a.stop! - b.stop!).map((t) => <p key={t.taleId}>〈{gentleText(t.title)}〉{progress.story[t.taleId]!.ending ? '' : '　還沒聽完'} {reread(t.taleId)}</p>)}</article>)}
+      <CropShelf grown={progress.grown} />
       <WaysideBook flags={progress.flags} />
       {people.length > 0 && <h3>想起來的人</h3>}
       {people.map((p) => <article key={p.name}><p><b>{p.name}</b></p><p>{p.note}</p></article>)}

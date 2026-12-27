@@ -3,6 +3,7 @@ import { gentleName, gentleText } from '../../assets/gentle/display.ts';
 import type { Zone } from '../content/schema.ts';
 import { apart } from '../engine/company.ts';
 import { TILE } from '../engine/map.ts';
+import { PLOT } from '../engine/plots.ts';
 import { closedTo, nextTale } from '../engine/quest.ts';
 import { surveyQuestion } from '../engine/survey.ts';
 import { scriptAt } from '../engine/trigger.ts';
@@ -47,6 +48,7 @@ function InTown({ play, near, save }: { play: Play; near: Near; save: SaveData }
       world!.zoneScene.openChest(near.id);
     }
     if (script) return show(resume(script));
+    if (near.id === PLOT) return show({ kind: 'plot' });
     if (near.kind === 'foe') return attire.resting ? tell('小龍還躺著，不能陪你喚名。先回晚梨村看看牠。') : show({ kind: 'ask', o: near });
     // 第一次仔細看，可能會發現小東西
     if (foundAt(zone.id, near.id) && !save.progress.opened.includes(`${zone.id}/${near.id}`))

@@ -7,7 +7,8 @@ import { activeTraces, leaveTraces, kingdomShare, shareOf, stageOf } from '../en
 import { questZones } from '../content/catalog.ts';
 import { actOf, beatOf, closedTo, sealed, tooEarly, turnTo, dress, nextStop, onOffer, partsDone, passed, stateOf, stepOf, trackedOf, volumeFlag } from '../engine/quest.ts';
 import type { SaveData } from '../save/types.ts';
-import { chapterTitle, inCastle, inMist, journey, quests, traceFiles, zoneById, zones } from './content.ts';
+import { answeredOf, growthOf, plotObject } from '../engine/plots.ts';
+import { chapterTitle, cropById, plotAt, inCastle, inMist, journey, quests, traceFiles, zoneById, zones } from './content.ts';
 import type { Pin } from './world/ZoneScene.ts';
 
 type Progress = SaveData['progress'];
@@ -16,11 +17,17 @@ type Progress = SaveData['progress'];
 export const grow = (o: ZoneObject): ZoneObject => (o.id === 'lulu' ? { ...o, sprite: 'npc-lulu-grown|girl' } : o);
 const older = (z: Zone, p: Progress): Zone => p.flags.some((f) => f === volumeFlag(6) || f === volumeFlag(7))
   ? { ...z, objects: z.objects.map(grow), rooms: z.rooms?.map((r) => ({ ...r, objects: r.objects.map(grow) })) } : z;
+/** 擺上那一小塊地；格子正好被任務佔著，就先讓給任務 */
+const tilled = (z: Zone, p: Progress): Zone => {
+  const place = plotAt(z.id), mine = p.plots[z.id];
+  if (!place || z.objects.some((o) => o.at[0] === place.at[0] && o.at[1] === place.at[1])) return z;
+  return { ...z, objects: [...z.objects, mine ? plotObject(place, cropById(mine.crop), growthOf(cropById(mine.crop), mine.from, answeredOf(p))) : plotObject(place, undefined, 0)] };
+};
 export const viewOf = (raw: Zone, p: Progress): Zone => {
   const z = older(raw, p);
   const offer = onOffer(quests, p), goal = stepOf(z.story, z.beats, p);
   const busy = new Set([...(goal ? [goal.object] : []), ...offer.filter((q) => q.zone === z.id && stateOf(q, p) !== 'done').flatMap((q) => { const b = beatOf(q, p); return b ? [b.object] : []; })]);
-  const shown = leaveTraces(dress(present(z, !!p.story[z.story]?.ending), offer, p), townOf(z, p)?.traces ?? [], busy);
+  const shown = leaveTraces(tilled(dress(present(z, !!p.story[z.story]?.ending), offer, p), p), townOf(z, p)?.traces ?? [], busy);
   // 希爾薇離開的那段日子，鎮上也找不到她；正要去找她的那一幕除外
   const gone = absent('sylvie', p), here = (o: ZoneObject) => !(gone && o.name === '希爾薇' && !busy.has(o.id));
   const left = gone ? { ...shown, objects: shown.objects.filter(here), rooms: shown.rooms?.map((r) => ({ ...r, objects: r.objects.filter(here) })) } : shown;

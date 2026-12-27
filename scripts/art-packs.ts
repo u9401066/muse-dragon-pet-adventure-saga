@@ -8,19 +8,22 @@ import { readdirSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import '../src/ui/packs-all.ts';
 import { roadTales } from '../src/content/catalog.ts';
-import { traceFiles, itemById, kingdom, quests, zones } from '../src/ui/content.ts';
+import { crops, plotAt, traceFiles, itemById, kingdom, quests, zones } from '../src/ui/content.ts';
 import { SKILL_ART, STATION, WAYSIDE } from '../src/ui/art-list.ts';
 import { markObject, roadTraces, stations, waysides } from '../src/ui/realm.ts';
 import { roadFile, roadKeys } from '../src/ui/road/art.ts';
 import { LAND_ART } from '../src/ui/world/land-art.ts';
 import { COMPANIONS } from '../src/ui/avatars.ts';
 import { artOf } from '../src/engine/trace.ts';
+import { plotSprites } from '../src/engine/plots.ts';
 import { bodyOf, partySheets, settle, SHEETS, suitSheets, zoneSheets } from '../src/ui/world/props.ts';
 
 const root = resolve(import.meta.dir, '..', 'assets');
 const LAND_FILES = LAND_ART.map((k) => resolve(roadFile(k)));
 /** 頭像與插圖一包多大。試玩頁最多 512 個檔案，五個年級的圖要放得下，包就不能切太小 */
 const PACK = 3 * 1024 * 1024;
+/** 那一小塊地每一階的圖 */
+const plotKeys = (zone: string): string[] => { const p = plotAt(zone); return p ? plotSprites(p, crops).map(settle) : []; };
 export function artPacks(): Record<string, string[]> {
   // 也當對話頭像的圖要留成單獨的檔案，<img> 才能直接用
   const alone = new Set(Object.values(COMPANIONS).map((f) => resolve(f)));
@@ -35,7 +38,7 @@ export function artPacks(): Record<string, string[]> {
   const party = new Set([...partySheets(), ...suitSheets()]), where = new Map<string, Set<string>>();
   for (const z of zones) {
     const objects = [...z.objects, ...(z.rooms ?? []).flatMap((r) => r.objects), ...quests.filter((q) => q.zone === z.id).flatMap((q) => q.adds ?? [])];
-    for (const key of zoneSheets([...sceneryKeys(z.id), ...objects.flatMap((o) => [o.sprite, bodyOf(o)]), ...(traceFiles.find((f) => f.zone === z.id)?.traces ?? []).flatMap((x) => (x.sprite ? [settle(artOf(x))] : []))])) where.set(key, (where.get(key) ?? new Set()).add(z.id));
+    for (const key of zoneSheets([...sceneryKeys(z.id), ...plotKeys(z.id), ...objects.flatMap((o) => [o.sprite, bodyOf(o)]), ...(traceFiles.find((f) => f.zone === z.id)?.traces ?? []).flatMap((x) => (x.sprite ? [settle(artOf(x))] : []))])) where.set(key, (where.get(key) ?? new Set()).add(z.id));
   }
   // 大道旁的痕跡：只有一個鎮用的圖，也收進王國自己的包，走在路上不必下載整個鎮
   const marks = new Set(zoneSheets(roadTraces.map((t) => bodyOf(markObject(t)))).filter((k) => roadTraces.some((t) => bodyOf(markObject(t)) === k)));

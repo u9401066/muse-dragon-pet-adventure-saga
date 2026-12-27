@@ -946,3 +946,27 @@ export const habitFileSchema = z.object({ habits: z.array(z.object({
   all: z.string().min(1).max(60),
 }).strict()).min(1) }).strict();
 export type Habit = z.infer<typeof habitFileSchema>['habits'][number];
+
+/** 種一塊地：可以種的東西，與每個地方的那一小塊地（docs/plots.md） */
+const cropSchema = z.object({
+  id: z.string().regex(/^[a-z-]+$/), name: z.string().min(1).max(4), en: z.string().min(1).max(20),
+  /** 種下以後又答過幾題，才冒芽、長大、可以收 */
+  steps: z.tuple([z.number().int().min(1), z.number().int(), z.number().int().max(80)]).refine(([a, b, c]) => a < b && b < c, '要一階比一階久'),
+  food: z.object({ hunger: z.number().int().min(5).max(45), mood: z.number().int().min(4).max(22) }).strict(),
+  /** 剛種下、冒芽、長大、可以收，各看得到什麼 */
+  looks: z.array(z.string().min(6).max(48)).length(4),
+  /** 收成時告訴孩子的一件真事 */
+  fact: z.string().min(20).max(90),
+  /** 收成時寫進手札的一句海語 */
+  line: z.string().regex(/^[A-Z][A-Za-z ,'!.]+[.!]$/).max(48),
+}).strict();
+export const plotFileSchema = z.object({
+  crops: z.array(cropSchema).min(1),
+  places: z.array(z.object({
+    zone: z.string(), name: z.string().min(3).max(10), soil: z.string().min(6).max(40), at: z.tuple([z.number().int(), z.number().int()]),
+    crops: z.array(z.string()).min(1).max(2),
+    give: z.array(z.object({ name: z.string().min(1).max(8), said: z.string().min(6).max(50) }).strict()).length(2),
+  }).strict()).min(1),
+}).strict();
+export type Crop = z.infer<typeof cropSchema>;
+export type Plot = z.infer<typeof plotFileSchema>['places'][number];
