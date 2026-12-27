@@ -45,3 +45,13 @@ bun assets/ref/art-review070/review.ts --out /tmp/qa --decisions /tmp/marks.json
 | 合計 | 754 | 752 | 2 |
 
 兩處均為石磨鎮試擺。請 Claude 在放置 ridge/front-b 和 ridge/side-a 時移開門口的樹根與樹蕨，再看手機截圖和門前動線。只改配置時也須手動更新這兩條紀錄，無須重畫房子。
+
+## 核對網頁交件
+
+審查過的圖是否出現在某次建置，請用同一份程式與素材先執行 `bun run web`，再從根目錄執行以下指令。
+
+```sh
+bun assets/ref/art-review070/review.ts --out /tmp/qa --web dist/web
+```
+
+coverage.csv 會將已審紀錄、舊紀錄缺原圖、目前的審查狀態與建置內的實際檔案放在同一列。依 SHA-256 比對，所以可以認出檔名被打包器改過的圖。壓縮過、轉檔或嵌進程式的圖可能找不到。相同圖檔入包只代表該內容能下載，仍需檢查遊戲中的掛點。參考圖也可能和上線圖共用內容，請先對照用途再決定是否移除。
