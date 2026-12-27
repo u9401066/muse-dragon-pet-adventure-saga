@@ -1,6 +1,7 @@
+import { onBridge } from '../crossings070/bridges.ts';
 import type { Zone } from '../../../src/content/schema.ts';
 import { groundAt, TILE } from '../../../src/engine/map.ts';
-import { HALF, SCALE, type Realm } from '../../../src/engine/realm.ts';
+import { SCALE, type Realm } from '../../../src/engine/realm.ts';
 
 type Surface = 'meadow' | 'forest' | 'autumn' | 'earth' | 'snow' | 'sand' | 'hard' | 'sea';
 
@@ -17,12 +18,7 @@ export function surface(area: Realm | Zone, x: number, y: number, ground: string
   if (ground === 'b') return 'sea';
   const a = x / SCALE, b = y / SCALE;
   if (ground === '=') {
-    for (const bridge of area.bridges) {
-      const dx = x - bridge.at[0] * SCALE, dy = y - bridge.at[1] * SCALE;
-      if (Math.abs(dx) + Math.abs(dy) > 190) continue;
-      const u = Math.cos(bridge.angle), v = Math.sin(bridge.angle);
-      if (Math.abs(u * dx + v * dy) <= HALF.river * SCALE + 50 && Math.abs(v * dx - u * dy) <= HALF.road * SCALE + 3) return 'hard';
-    }
+    if (onBridge(area,x,y) || area.isLake(a,b) || area.rivers.near(a,b,1.82)?.line === area.rivers.lines.length-1) return 'hard';
     // 城鎮、驛站周圍也算大道，石階前不揚起整片塵土。
     return area.verge(a, b) <= .12 ? 'earth' : 'hard';
   }
