@@ -10,8 +10,8 @@ test('全境戶外泥路仍通過各格中心，橋面、山壁、樹叢、石�
   let soil=0, checked=0, tracks=0;
   for(const file of files) {
     const zone=zoneSchema.parse(file);
-    const {floor}=outskirts(zone,5);
-    const cols=floor.rows[0]!.length, rows=floor.rows.length+5;
+    const {floor,high:rows}=outskirts(zone);
+    const cols=floor.rows[0]!.length;
     const {is}=surface(floor,rows);
     const road=is('dirt','cobble');
     const loops=contours(cols,rows,road,(c,r)=>floor.rows[Math.min(r,floor.rows.length-1)]![c]!);

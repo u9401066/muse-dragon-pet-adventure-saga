@@ -3,7 +3,8 @@ import type Phaser from 'phaser';
 import type { Zone } from '../../../src/content/schema.ts';
 import { TILE } from '../../../src/engine/map.ts';
 import type { Props } from '../../../src/ui/world/props.ts';
-import { NORTH } from './terrain.ts';
+import { partKey } from '../../../src/ui/world/board.ts';
+import { NORTH, SKYLINE } from './bounds.ts';
 import mill from './millstone.webp';
 import port from './three-lamps-harbor.webp';
 import snow from './silent-granary.webp';
@@ -69,18 +70,19 @@ export function mountVista(scene: Phaser.Scene, zone: Zone, dpr: number, props: 
     props.make(key,()=>soften(scene.textures.get(source).getSourceImage() as HTMLImageElement));
   }
   if (scene.textures.exists(source)) scene.textures.remove(source);
-  // 遠景只佔北側場外的五格。地板在 -10，山林、屋頂和所有人都在遠景之前。
+  // 遠景只佔北側場外最上面的五格，落腳在地圖以北三格；中間那三格蓋得到背景房屋。
+  // 地板在 -10，山林、屋頂和所有人都在遠景之前。
   // 水平方向保留緩慢的視差，垂直方向交給相機，沿側邊或南門走時不會再浮上來。
-  const height=NORTH*TILE;
-  const img=scene.add.image(0,-height,key).setDepth(-9).setOrigin(0).setScrollFactor(0,1);
+  const foot=-SKYLINE*TILE, height=(NORTH-SKYLINE)*TILE;
+  const img=scene.add.image(0,foot-height,key).setDepth(-9).setOrigin(0).setScrollFactor(0,1);
   const land = hillsOf(zone);
   const still = (scene.sys.settings.data as { still?: boolean } | undefined)?.still ?? false;
-  const ridge = land ? scene.add.image(0, -RISE, props.make('ridge-' + zone.id, () => foothills(zone, scene.textures, dpr)))
+  const ridge = land ? scene.add.image(0, foot - RISE, props.make('ridge-' + zone.id, () => foothills(zone, scene.textures, dpr)))
     .setOrigin(0).setDepth(-8.9).setDisplaySize(ridgeWidth(zone), RISE) : undefined;
-  if (scene.textures.exists(zone.id + '-ground')) {
+  if (scene.textures.exists(partKey(zone.id, 0))) {
     for (const centre of passes(zone)) {
-      const key = props.make('north-bend-' + zone.id + '-' + centre, () => headland(scene.textures, zone, centre, height, width));
-      scene.add.image(centre, -PASS, key).setOrigin(.5, 0).setDepth(-8.8).setDisplaySize(SPUR, PASS);
+      const key = props.make('north-bend-' + zone.id + '-' + centre, () => headland(scene.textures, zone, centre, width));
+      scene.add.image(centre, foot - PASS, key).setOrigin(.5, 0).setDepth(-8.8).setDisplaySize(SPUR, PASS);
     }
   }
   let lastWidth = -1, lastX = NaN;

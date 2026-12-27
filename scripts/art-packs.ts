@@ -47,7 +47,8 @@ export function artPacks(): Record<string, string[]> {
   const camps = new Map(stations.map(s => ['st-' + s.id, 'stations-' + s.region]));
   const pack = new Map<string, string>();
   for (const [key, s] of Object.entries(SHEETS)) {
-    const file = resolve(s!.url), used = where.get(key), name = camps.get(key.replace(/^npc-/, '')) ?? (party.has(key) ? 'map-party' : marks.has(key) && (used?.size ?? 0) < 2 ? 'map-marks' : used?.size === 1 ? `map-${[...used][0]}` : used?.size === 2 ? 'map-shared' : used ? 'map-common' : 'map-rest');
+    // 街景一區一包：各區的檔名相同（front-a…），同一區的城鎮也只下載一次
+    const file = resolve(s!.url), used = where.get(key), street = /\/map\/streets\/([^/]+)\//.exec(file)?.[1], name = street ? `streets-${street}` : camps.get(key.replace(/^npc-/, '')) ?? (party.has(key) ? 'map-party' : marks.has(key) && (used?.size ?? 0) < 2 ? 'map-marks' : used?.size === 1 ? `map-${[...used][0]}` : used?.size === 2 ? 'map-shared' : used ? 'map-common' : 'map-rest');
     if (file.startsWith(`${root}/map/`) && !(pack.has(file) && pack.get(file) !== 'map-rest')) pack.set(file, name);
   }
   // 散在不同城鎮的舊陳設改放共用包，避免進屋要讀其他鎮的圖。新圖另在進屋才取用。

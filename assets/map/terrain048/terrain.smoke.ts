@@ -11,8 +11,8 @@ const zones = files.map(z => zoneSchema.parse(z));
 test('地板預查與實際地貌一致，包含地圖外沿、道路轉角與操作鈕下方', () => {
   let checked=0;
   for (const zone of zones) {
-    const {floor}=outskirts(zone,5);
-    const rows=floor.rows.length+5, cols=floor.rows[0]!.length;
+    const {floor,high:rows}=outskirts(zone);
+    const cols=floor.rows[0]!.length;
     const {is,kinds}=surface(floor,rows);
     const flags=[...kinds].map(kind=>({kind,has:is(kind)}));
     for (let r=-1;r<=rows;r++) for (let c=-1;c<=cols;c++) {

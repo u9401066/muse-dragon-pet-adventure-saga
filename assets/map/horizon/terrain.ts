@@ -2,20 +2,21 @@ import { TILE } from '../../../src/engine/map.ts';
 import type { Zone } from '../../../src/content/schema.ts';
 import { towns } from '../millstone/scenery.ts';
 
-import { SIDE, NORTH } from './bounds.ts';
-export { SIDE, NORTH };
+import { cut } from '../../../src/ui/world/board.ts';
+import { BED, SIDE, SOUTH } from './bounds.ts';
+export { BED, NORTH, SIDE, SKYLINE, SOUTH } from './bounds.ts';
 
-/** 場外地面只給畫筆讀。人物、出口、尋路和存檔都用原圖。 */
-export function outskirts(zone: Zone, south: number) {
+/** 場外地面只給畫筆讀。人物、出口、尋路和存檔都用原圖。floor 已經含北邊和兩側，南邊另外多畫 SOUTH 列。 */
+export function outskirts(zone: Zone) {
   const rows = zone.rows.map(row => row[0]!.repeat(SIDE) + row + row.at(-1)!.repeat(SIDE));
-  rows.unshift(...Array<string>(NORTH).fill(rows[0]!));
+  rows.unshift(...Array<string>(BED).fill(rows[0]!));
   const floor = {
-    ...zone, rows, objects: zone.objects.map(o => ({ ...o, at: [o.at[0]+SIDE, o.at[1]+NORTH] as [number, number] })),
+    ...zone, rows, objects: zone.objects.map(o => ({ ...o, at: [o.at[0]+SIDE, o.at[1]+BED] as [number, number] })),
   };
-  // 單邊不超過 4096。大圖以每格整數像素繪製，避免接縫累積誤差。
-  const size = Math.max(rows[0]!.length, rows.length + south);
-  const scale = Math.min(TILE*2, Math.floor(4096 / size)) / TILE;
-  return { floor, scale };
+  // 每格幾個像素沿用外框加寬以前的算法，畫質和從前一樣。加寬以後整片超過 4096，切成幾塊畫。
+  const wide = rows[0]!.length, high = rows.length + SOUTH;
+  const cell = Math.min(TILE*2, Math.floor(4096 / Math.max(zone.rows[0]!.length + 4, zone.rows.length + 10)));
+  return { floor, scale: cell / TILE, high, parts: cut(wide, high, cell) };
 }
 
 /** 迎風岩脊有高低、裂縫和背風的小片樹叢，避免逐格重複同一座尖峰。 */

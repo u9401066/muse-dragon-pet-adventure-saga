@@ -5,6 +5,7 @@ import { cover, surface, texture, vergeLight } from '../../../assets/map/terrain
 import { coping, recess, threshold, wallShade } from '../../../assets/map/terrain048/interior.ts';
 import { deck, interior } from '../../../assets/map/terrain048/wood.ts';
 import { TILE, tileAt } from '../../engine/map.ts';
+import type { Sheetlike } from './board.ts';
 import { canvas, Ink, INK } from './ink.ts';
 
 import { abutment, dirtRoad, gravel } from '../../../assets/map/paths049/soil.ts';
@@ -62,19 +63,20 @@ const flower = (ink: Ink, x: number, y: number, c: string) => { ink.line([[x, y]
 
 /** 戶外地面。rows 可以多畫幾列，讓道路與樹林延伸到操作鈕底下 */
 export function drawGround(zone: Zone, rows: number, scale: number, tiles: Tiles): HTMLCanvasElement {
-  const work = groundLayers(zone, rows, scale, tiles);
+  const work = groundLayers(zone, rows, scale, tiles, canvas);
   let step = work.next();
   while (!step.done) step = work.next();
   return step.value;
 }
 
-export function* groundLayers(zone: Zone, rows: number, scale: number, tiles: Tiles): Generator<void, HTMLCanvasElement> {
+/** open 決定畫在哪裡：一張畫布，或 board.ts 切好的幾塊 */
+export function* groundLayers<S extends Sheetlike>(zone: Zone, rows: number, scale: number, tiles: Tiles, open: (w: number, h: number, scale: number, draw: (ink: Ink) => void, seed: number) => S): Generator<void, S> {
   const cols = zone.rows[0]!.length, W = cols * T, H = rows * T;
   const { is, kinds } = surface(zone, rows);
   const cell = (c: number, r: number) => tileAt(zone, Math.min(Math.max(c, 0), cols - 1), Math.min(Math.max(r, 0), zone.rows.length - 1));
   let brush!: Ink;
-  const el = canvas(W, H, scale, ink => { brush = ink; }, 11);
-  // 先配置整張畫布再讓出主執行緒。材質、路緣與碎石須同一輪畫完，
+  const el = open(W, H, scale, ink => { brush = ink; }, 11);
+  // 先配置整片畫布再讓出主執行緒。材質、路緣與碎石須同一輪畫完，
   // 否則 Chromium 會在半途先做一次抗鋸齒，石階邊緣會有細微色差。
   yield;
   layers(brush);

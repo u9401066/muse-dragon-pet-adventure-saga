@@ -7,9 +7,9 @@ const stamp = (z: Zone) => JSON.stringify([z.id, z.rows, z.ground, z.water, z.te
   z.objects.filter(o => o.kind === 'building').map(o => [o.at, o.size])]);
 
 /** 等立牌時先鋪一張底圖。新目的地會撤掉舊工作，不讓慢網路回來的舊圖蓋掉新圖。 */
-export class FloorDraft {
+export class FloorDraft<S extends { width: number } = HTMLCanvasElement> {
   private id = 0;
-  private ready?: { key: string; image: HTMLCanvasElement };
+  private ready?: { key: string; image: S };
   private discard() {
     this.id++;
     if (this.ready) {
@@ -27,7 +27,7 @@ export class FloorDraft {
     this.discard();
     return null;
   }
-  async prepare(zone: Zone | undefined, tiles: Promise<void>, paint: (zone: Zone) => Generator<void, HTMLCanvasElement>) {
+  async prepare(zone: Zone | undefined, tiles: Promise<void>, paint: (zone: Zone) => Generator<void, S>) {
     this.discard();
     if (!zone) return;
     const id = this.id, key = stamp(zone);
