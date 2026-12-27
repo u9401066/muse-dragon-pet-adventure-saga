@@ -2780,6 +2780,14 @@
 | `scenes/m6-burned-soup--ax1.webp` | 〈希爾薇留下的一鍋湯〉ax1 | 1080×720 WebP，不透明 | 196568 | `96a080b1428306172fc923674c8522073c0ea13508be721d937d4b02c001776b` | ImageGen 原創、ImageMagick 製版。胡蘿蔔切得大小不一，孩子正放鹽，小龍看著鍋子。 |
 | `scenes/m6-eleven-names--c04.webp` | 〈床板後面十一個名字〉c04 | 1080×720 WebP，不透明 | 208614 | `5c03e2e43bde771f466d053c0a99a0d78bc5b9469a64584cc94928f2f941c8ba` | ImageGen 原創、ImageMagick 製版。洗碗的手還沾著水珠，維達在圍裙上擦出兩道水痕。 |
 | `scenes/m6-hundred-copies--d06a.webp` | 〈錯字也抄了一百份〉d06a | 1080×720 WebP，不透明 | 199722 | `c49ff0c3dbc6aafd785ba938356e0acb560d29bf3cc66f0fe1da86f92e50425b` | ImageGen 原創、ImageMagick 製版。艾咪捏著圍裙的邊，墨沾上了布摺。 |
+| `scenes/s3-last-cup--b01.webp` | 〈路邊的茶亭〉b01 | 1080×720 WebP，不透明 | 217092 | `fe599c13f95d59472bedd10ffde16c97d3ac9ebb2641fcf2f432335044cf8f24` | ImageGen 原創、ImageMagick 製版。幼龍探頭鑽進銅壺，挑碗的女人還在睡。 |
+| `scenes/s3-last-cup--b08b.webp` | 〈路邊的茶亭〉b08b | 1080×720 WebP，不透明 | 212328 | `6acb1c1070f591d8398ac982e2904ac7168576d2dc0589c9d5df8afe28083ba3` | ImageGen 原創、ImageMagick 製版。碗倒扣在桌上，傑克澆熄火堆，幼龍咬緊繩頭綁柴。 |
+| `scenes/s3-sweating-wall--a04.webp` | 〈會流汗的牆〉a04 | 1080×720 WebP，不透明 | 209644 | `55eacb23b4b80696661d34af9ba3cd973d7b346e69bf61de9a286d58b420bb4e` | ImageGen 原創、ImageMagick 製版。上田積水映雲，中田乾裂，下田還有人倒退著插秧。 |
+| `scenes/s3-sweating-wall--b06.webp` | 〈會流汗的牆〉b06 | 1080×720 WebP，不透明 | 218672 | `0ac67cd184440d0ab0f0396ec54eee5ca87f879329ec50d759decf84a9320033` | ImageGen 原創、ImageMagick 製版。大家捧著碗等到入夜，看見黑白石牆交界鑽出一滴水。 |
+| `scenes/ch-g7-bread-still-hot--b05.webp` | 〈麵包還是熱的〉b05 | 1080×720 WebP，不透明 | 201444 | `56ca11826c7dbbaf01a4be976f5a4a0844992ca113b09e41b49c9b81c70729fe` | ImageGen 原創、ImageMagick 製版。炘妮和孩子並肩跪著，從最底下開始讀，幼龍用尾巴擋風。 |
+| `scenes/ch-g5-empty-chair--t01.webp` | 〈司庫的空椅子〉t01 | 1080×720 WebP，不透明 | 207824 | `7d1d98a2770388cecf641a529d467987665b93b78e1b954748d8f5ddf5fa7ec0` | ImageGen 原創、ImageMagick 製版。礦場糧倉前排隊領糧，鐵牌握在手裡，井邊還留著手印。 |
+| `scenes/m6-beside-the-gate--b14.webp` | 〈希爾薇走回長明塔〉b14 | 1080×720 WebP，不透明 | 163176 | `e2aec4b5397707e6e4b314ee4ed65cba5f515531219fd474dc8cce62d20dc3ad` | ImageGen 原創、ImageMagick 製版。塔門燈火照著雨中的石碑，希爾薇手指停在兩道刻痕上。 |
+| `scenes/m6-not-one-less--a03.webp` | 〈五個人簽下的假話〉a03 | 1080×720 WebP，不透明 | 208358 | `b02a9b106c9a03e47f0e503ca619dc51726a85f531cb3d92102c264b94040401` | ImageGen 原創、ImageMagick 製版。書架前的希爾薇聽到「那個地方」，原本撥著緞帶的手停了下來。 |
 | `scenes/ch-g3-millstone-wall--p01.webp` | 三上〈牆縫裡的信〉閱讀頁 | 1080×720 WebP，不透明 | 210122 | `7f5b42d8bc3a6842094ccdcd83c7efb99a477671f3a6bc29114396cd3d0367a0` | ImageGen 原創、ImageMagick 製版。孩子拿到的信，右上角覆灰泥，信文由遊戲排版 |
 | `scenes/ch-g3-millstone-wall--n08.webp` | 三上〈牆上的數字〉轉折 | 1080×720 WebP，不透明 | 216292 | `ab45c23350dca05ed44fd357b2e797f91e3d90cb915f3e144146bcd1045794c0` | ImageGen 原創、Sharp 製版。半邊褪白的石牛踏出磨坊，蘿絲護著小布躲到屋簷下 |
 | `scenes/ch-g3-millstone-wall--n12d.webp` | 三上〈牆上的數字〉結局 | 1080×720 WebP，不透明 | 217458 | `78bd32c9e9844ff714d1ad71a5635d1a3307645440db4368cb6a9f695b7ede87` | ImageGen 原創、Sharp 製版。石階午餐，湯瑪捧碗，蘿絲看著小布分半塊麵包給幼龍 |
