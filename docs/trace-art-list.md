@@ -325,7 +325,7 @@
 | `goose-notice` | 找鵝的紙條 | 釘在木板上的小紙條，畫著一隻用虛線描出來的鵝 | `q6-every-voice` | `detail-name-slips` |
 | `apron-peg` | 出借的圍裙 | 木釘上掛著一條舊圍裙，別著一張小紙條 | `q6-every-voice` | `trace-mittens-nail` |
 | `walk-riddle` | 猜腳印 | 雪地上一排腳印，兩個近，一個遠 | `q6-every-voice` | `detail-floor-marks` |
-| `green-ring` | 留著綠圈的碗 | 空的陶碗，碗底黏著一小圈綠色的葉子 | `q6-garlic-sprout` | `trace-warm-bowl` |
+| `green-ring` | 留著綠葉的碗 | 空的陶碗，碗底黏著一小片扁扁的綠葉子 | `q6-garlic-sprout` | `trace-warm-bowl` |
 | `garlic-rope` | 編到一半的草繩 | 掛在釘子上的草編繩，歪歪扭扭，中間留著三個圈 | `q6-garlic-sprout` | `detail-rope-ends` |
 
 ### 六年級支線〈書塔〉〈衡塔〉〈潮塔〉〈路塔〉加的（72 張；不在上面 265 張的編號裡）
