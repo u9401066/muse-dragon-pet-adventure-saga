@@ -19,52 +19,78 @@ type Win = Pick<Window, 'history' | 'addEventListener' | 'removeEventListener'>;
 /** 再按一次才離開，等這麼久 */
 export const AGAIN = 2000;
 
+/** 原本那一格上面墊幾格。畫面忙的時候，瀏覽器會先收下好幾下返回，只墊一格就退出去了 */
+export const DEEP = 4;
+/** 按了返回，過一下才走回最上面 */
+export const REST = 150;
+
 /**
- * 網址紀錄永遠只有兩格：原本那一格，和上面墊著的一格。返回會退到原本那一格，處理完再往前走回來。
- * 不重新 pushState，因為沒有碰過畫面就加的紀錄，瀏覽器會跳過去。墊的那一格也等第一次點畫面才放。
+ * 網址紀錄固定是原本那一格，加上面墊的 DEEP 格。返回會往下退一格，處理完再走回最上面。
+ * 不重新 pushState，因為沒有碰過畫面就加的紀錄，瀏覽器會跳過去。墊的也等第一次點畫面才放。
  * step：退一層，已經到底就回傳 false；warn：說「再按一次就離開」。
+ * stay：等「再按一次」的時候蓋上了新的畫面，就不等了。
  */
-export function watchBack(win: Win, { step, warn }: { step: () => boolean; warn: () => void }): () => void {
-  const { history } = win, padded = () => (history.state as { pad?: boolean } | null)?.pad === true;
-  let again: ReturnType<typeof setTimeout> | undefined;
-  const calm = () => { clearTimeout(again); again = undefined; };
-  /** 回傳 true：第二次按，真的要離開 */
-  const back = () => {
-    if (step()) { calm(); return false; }
-    if (again !== undefined) { calm(); return true; }
-    warn();
-    again = setTimeout(() => { calm(); if (!padded()) history.go(1); }, AGAIN);
-    return false;
+export function watchBack(win: Win, { step, warn }: { step: () => boolean; warn: () => void }): { stop: () => void; stay: () => void } {
+  const { history } = win, depth = () => Number((history.state as { pad?: number } | null)?.pad ?? 0);
+  /** ask：說完「再按一次」在等；leave：正在離開 */
+  let mode: 'play' | 'ask' | 'leave' = 'play', wait: ReturnType<typeof setTimeout> | undefined, rest: ReturnType<typeof setTimeout> | undefined;
+  /** 上次在第幾格，或正要走去第幾格（比它低才是有人按了返回）；laid：上面真的有墊著的 */
+  let at = depth(), laid = at > 0;
+  const to = (next: typeof mode) => { clearTimeout(wait); mode = next; if (next !== 'play') wait = setTimeout(() => { to('play'); walk(); }, AGAIN); };
+  /** 平常待在最上面；等「再按一次」時待在原本那一格，下一次返回由瀏覽器自己離開，分頁裡只有遊戲時也關得掉 */
+  const walk = (tries = 10) => {
+    clearTimeout(rest); rest = undefined;
+    const goal = mode === 'ask' ? 0 : DEEP, now = depth();
+    if (mode === 'leave' || !laid) return;
+    at = goal;
+    if (now === goal) return;
+    history.go(goal - now);
+    // 畫面忙的時候會走不成，往上多試幾次；往下不重走，走兩次就離開了
+    if (goal && tries) later(REST * 2, tries - 1);
   };
+  const later = (ms = REST, tries?: number) => { rest ??= setTimeout(() => walk(tries), ms); };
   const onPop = () => {
-    if (padded()) return;
-    if (back()) history.go(-1);
-    // 說完「再按一次」就停在原本那一格等，第二次返回由瀏覽器自己離開；分頁裡只有遊戲時也關得掉
-    else if (again === undefined) history.go(1);
+    const from = at;
+    at = depth(); laid ||= at > 0;
+    // 往上或停在原處的是自己走的；等「再按一次」時還沒退到底，就再往下走
+    if (at < from && mode === 'play' && !step()) { warn(); to('ask'); }
+    later();
   };
   const onKey = (e: KeyboardEvent) => {
     if (e.key !== 'Escape' || e.repeat || e.isComposing) return;
-    // 分頁裡只有遊戲，沒有上一頁可以回：只關面板，不說做不到的話
-    if (history.length <= (padded() ? 2 : 1)) return void step();
-    if (back()) history.go(padded() ? -2 : -1);
+    // 分頁裡只有遊戲，沒有上一頁可以回，或已經在離開了：只關面板，不說做不到的話
+    if (step() || mode === 'leave' || history.length <= (laid ? DEEP : 0) + 1) return;
+    if (mode === 'ask') { to('leave'); history.go(-depth() - 1); } else { warn(); to('ask'); later(); }
   };
   const onClick = (e: Event) => {
-    if (!e.isTrusted || padded()) return;
-    calm();
-    try { history.pushState({ pad: true }, ''); } catch { /* 外層網頁不准改紀錄：返回照瀏覽器原本的做 */ }
+    if (!e.isTrusted) return;
+    to('play');
+    try { while (depth() < DEEP) { history.pushState({ pad: depth() + 1 }, ''); laid = true; } } catch { /* 外層網頁不准改紀錄：返回照瀏覽器原本的做 */ }
+    at = depth();
   };
   // 已經在離開了，上一頁載得慢也不要把人拉回來
-  win.addEventListener('beforeunload', calm);
+  const onLeave = () => { to('leave'); clearTimeout(wait); };
+  // 從別的網頁按「前進」回來，畫面可能原封不動接著用
+  const onShow = () => { to('play'); at = depth(); later(); };
+  win.addEventListener('beforeunload', onLeave); win.addEventListener('pageshow', onShow);
   win.addEventListener('popstate', onPop); win.addEventListener('keydown', onKey, true); win.addEventListener('click', onClick, true);
-  return () => {
-    calm(); win.removeEventListener('beforeunload', calm);
-    win.removeEventListener('popstate', onPop); win.removeEventListener('keydown', onKey, true); win.removeEventListener('click', onClick, true);
+  return {
+    stay: () => { if (mode === 'ask') { to('play'); walk(); } },
+    stop: () => {
+      clearTimeout(wait); clearTimeout(rest); win.removeEventListener('beforeunload', onLeave); win.removeEventListener('pageshow', onShow);
+      win.removeEventListener('popstate', onPop); win.removeEventListener('keydown', onKey, true); win.removeEventListener('click', onClick, true);
+    },
   };
 }
 
 /** open：有東西蓋在地圖或封面上 */
 export function useBack(open: boolean, warn: () => void) {
-  const now = useRef({ open, warn });
+  const now = useRef({ open, warn }), watch = useRef<ReturnType<typeof watchBack>>(undefined);
   now.current = { open, warn };
-  useEffect(() => watchBack(window, { step: () => stepBack(document, now.current.open), warn: () => now.current.warn() }), []);
+  useEffect(() => {
+    watch.current = watchBack(window, { step: () => stepBack(document, now.current.open), warn: () => now.current.warn() });
+    return () => watch.current?.stop();
+  }, []);
+  // 走著走著自己跳出來的畫面，沒有點過也要接得住返回
+  useEffect(() => { if (open) watch.current?.stay(); }, [open]);
 }
