@@ -34,19 +34,19 @@ const plain = (s: string) => s.replace(/\u001b\[[0-9;]*m/g, '');
 /** 把 bun test 的輸出翻成白話：哪一項壞了、實際拿到什麼 */
 export function failures(text: string): Finding[] {
   const out: Finding[] = [];
-  let file = '', notes: string[] = [];
+  let file = '', path = '', notes: string[] = [];
   for (const line of plain(text).split('\n')) {
-    const head = /(?:^|\/)([\w-]+)\.smoke\.ts:$/.exec(line);
-    if (head) { file = head[1]!; notes = []; continue; }
+    const head = /^(.*\/)?([\w-]+)\.(smoke|edge)\.ts:$/.exec(line);
+    if (head) { file = head[2]!; path = `${head[1] ?? 'tests/'}${file}.${head[3]}.ts`; notes = []; continue; }
     if (/^\(pass\)/.test(line)) { notes = []; continue; }
     const got = /^\+\s+(.*[^\s[\]{},].*)$/.exec(line)?.[1] ?? /^(?:error: (?!expect\()|Received: )(.*)$/.exec(line)?.[1];
     if (got && !/^(\d+|Received\s+\+.*)$/.test(got)) notes.push(got.trim().replace(/,$/, ''));
     // 超時寫在失敗的下一行：是電腦忙，不是遊戲壞
-    if (/timed out after/.test(line) && out.length) out.push({ must: false, what: '電腦太忙，這一項沒有檢查完', at: [/（(.*)）$/.exec(out.pop()!.what)?.[1] ?? file], fix: `等一下執行 bun test ./tests/${file}.smoke.ts` });
+    if (/timed out after/.test(line) && out.length) out.push({ must: false, what: '電腦太忙，這一項沒有檢查完', at: [/（(.*)）$/.exec(out.pop()!.what)?.[1] ?? file], fix: `等一下執行 bun test ./${path}` });
     const failed = /^\(fail\) (.*?)(?: \[[\d.]+ms\])?$/.exec(line);
     if (!failed) continue;
-    const [what, fix] = CHECKS[file] ?? ['檢查沒有通過', `執行 bun test ./tests/${file}.smoke.ts 看細節`];
-    out.push({ must: true, what: `${what}（${failed[1]}）`, at: notes.length ? notes : [`tests/${file}.smoke.ts`], fix });
+    const [what, fix] = (path.startsWith('assets/') ? undefined : CHECKS[file]) ?? ['檢查沒有通過', `執行 bun test ./${path} 看細節`];
+    out.push({ must: true, what: `${what}（${failed[1]}）`, at: notes.length ? notes : [path], fix });
     notes = [];
   }
   return out;
@@ -56,8 +56,10 @@ async function run(cmd: string[]): Promise<{ text: string; ok: boolean }> {
   const [a, b] = await Promise.all([new Response(p.stdout).text(), new Response(p.stderr).text()]);
   return { text: `${a}\n${b}`, ok: await p.exited === 0 };
 }
-async function tested(names: readonly string[], only?: string): Promise<Finding[]> {
-  const { text, ok } = await run(['bun', 'test', '--timeout', '60000', ...(only ? ['-t', only] : []), ...names.map((n) => `./tests/${n}.smoke.ts`)]), found = failures(text);
+/** 美術夾裡的測試：家具、鎮民的步伐、窗光、海浪……。assets/ref 是一次性的稽核，不算 */
+export const artTests = (): string[] => [...new Bun.Glob('assets/**/*.{smoke,edge}.ts').scanSync(root)].filter((f) => !f.startsWith('assets/ref/')).sort();
+async function tested(files: readonly string[], only?: string): Promise<Finding[]> {
+  const { text, ok } = await run(['bun', 'test', '--timeout', '60000', ...(only ? ['-t', only] : []), ...files.map((f) => `./${f}`)]), found = failures(text);
   return ok || found.length ? found : [{ must: true, what: '檢查自己跑不起來，多半是有檔案不見了或寫壞了', at: plain(text).split('\n').filter((l) => /error|Cannot find/i.test(l)).slice(0, 5), fix: '先執行 bun run typecheck' }];
 }
 /** 走路、擺放、觸發：scripts/check-quests.ts 已經會說人話，也會建議搬到哪裡 */
@@ -146,9 +148,9 @@ export function print(found: readonly Finding[], all = false): string {
 }
 
 if (import.meta.main) {
-  const began = performance.now(), names = Object.keys(CHECKS), rest = names.filter((n) => n !== 'streets');
-  // 三組一起跑，四核心的電腦約半分鐘。街景只看排好的結果；重排全國要多花十五秒，改排法時提交前會跑
-  const later = [walked(), tested(['streets'], '背景房屋|間數|代號都有圖|路人不擋路'), tested(rest)], scan = await album(), { found, site, waiting } = ours(typeof scan === 'string' ? null : scan);
+  const began = performance.now(), names = Object.keys(CHECKS), at = (n: string) => `tests/${n}.smoke.ts`, rest = names.filter((n) => n !== 'streets').map(at);
+  // 三組一起跑，四核心的電腦約半分鐘；美術夾的一百多支測試也在這裡跑，約十秒。街景只看排好的結果；重排全國要多花十五秒，改排法時提交前會跑
+  const later = [walked(), tested([at('streets')], '背景房屋|間數|代號都有圖|路人不擋路'), tested([...rest, ...artTests()])], scan = await album(), { found, site, waiting } = ours(typeof scan === 'string' ? null : scan);
   if (typeof scan === 'string') found.push({ must: true, what: '圖的清冊跑不起來', at: [scan], fix: '執行 bun assets/ref/scene-check071/scan.ts 看細節' });
   const load = heavy(), all = [...stale(), ...owed(), ...built(), ...load.found, ...found, ...(await Promise.all(later)).flat()], must = all.filter((f) => f.must).length;
   if (all.length) console.log(print(all, process.argv.includes('--list')));
