@@ -30,6 +30,7 @@ const RULES: Rule[] = [
   { pattern: /^(src\/engine\/(englishgen|gen[.-])|tests\/englishgen)/, label: '英語出題', tests: ['./tests/englishgen.smoke.ts'] },
   { pattern: /^(src\/engine\/(heardgen|mathgen-core)|src\/content\/(heard|story|quests|roads|schema)|src\/ui\/content\.ts|scripts\/list-content|tests\/heardgen)/, label: '聽過的海語', tests: ['./tests/heardgen.smoke.ts'] },
   { pattern: /^(src\/engine\/(loregen|gen[.-])|tests\/loregen|src\/content\/knowledge|data\/knowledge\/)/, label: '知識卡出題', tests: ['./tests/loregen.smoke.ts'] },
+  { pattern: /^(src\/(content\/|ui\/(Parents|ForParents|Title|Report))|scripts\/(plan|novel|volume)\.ts|data\/curriculum)/, label: '給家長的說明', tests: ['./tests/parents.smoke.ts'] },
   { pattern: /^(src\/(content|engine)|data\/(questions|knowledge)|scripts\/fonts|src\/ui\/fonts)\//, label: '字型', tests: ['./tests/font.smoke.ts'] },
   // 動手題沿用各科的句型與字詞表，戰鬥抽題也要確認沒有混進來
   { pattern: /^(src\/engine\/(hands|gen\.ts|made|mathgen|chinesegen-(words|lines)|englishgen-(core|words))|src\/save\/(actions|server)|src\/ui\/(Hands|Practice|content)|data\/knowledge\/|tests\/hands)/, label: '動手題', tests: ['./tests/hands.smoke.ts'] },

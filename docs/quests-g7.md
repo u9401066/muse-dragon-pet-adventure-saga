@@ -130,7 +130,7 @@
 ## 2. 晚梨村
 
 - **M7-1-4〈兩個人說得一樣〉**｜課綱：數 G-7-1、社 歷A-IV-1、綜 童 Ca-IV-2｜`ch-g7-two-say-the-same`
-- **M7-1-5〈康拉送來從缺單〉**｜課綱：國 Bd-IV-3、綜 童 Ca-IV-2、社 歷Ba-IV-1｜`m7-blank-slips`
+- **M7-1-5〈康拉送來從缺單〉**｜課綱：國 Bd-IV-1、綜 童 Ca-IV-2、社 歷Ba-IV-1｜`m7-blank-slips`
 - **M7-1-6〈一夜寫完二十一個名字〉**｜課綱：國 Ac-IV-3、英 Ae-IV-7｜`m7-wrote-alone`
 - **M7-1-7〈小船名冊對上了門〉**｜課綱：數 N-7-9、社 地Af-IV-1、英 Ac-IV-1｜`m7-little-boats`
 - **M7-1-8〈康拉寫下半個名字〉**｜課綱：國 Ba-IV-1、國 Ab-IV-3、社 公Ba-IV-1｜`m7-half-name`

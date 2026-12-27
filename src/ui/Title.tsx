@@ -8,6 +8,7 @@ import type { SaveData, TimeMode } from '../save/types.ts';
 import { sound } from './audio.ts';
 import { Carry } from './Carry.tsx';
 import { Credits } from './Credits.tsx';
+import { ForParents } from './ForParents.tsx';
 import { zones } from './content.ts';
 import { GAME } from './game.ts';
 import { STAMP } from './version.ts';
@@ -33,7 +34,7 @@ export function SoundChoice({ on, onChange }: { on: boolean; onChange: (on: bool
 function Ahead({ src }: { src: string }) { useArt(src); return null; }
 
 /** 首頁翻到哪一頁。front 是一打開看到的，其他都從那裡進去 */
-type Leaf = 'front' | 'new' | 'load' | 'carry' | 'menu' | 'credits';
+type Leaf = 'front' | 'new' | 'load' | 'carry' | 'menu' | 'credits' | 'parents';
 type Kept = { slot: number; save: SaveData };
 const placeOf = (save: SaveData) => zones.find((z) => z.id === save.player.mapPos?.zone)?.name ?? '洛恩王國';
 const keptIn = (slots: Slot[] | null): Kept[] => (slots ?? []).flatMap((s, slot) => (s && 'save' in s ? [{ slot, save: s.save }] : []));
@@ -107,9 +108,11 @@ export function Title({ slots, where, ready, failed, error, onOpen, onNew, onPra
       <button type="button" className="quiet" onClick={onPractice}>學科練習</button>
       <button type="button" className="quiet" onClick={() => setOpening('watch')}>看開場</button>
       {slots && !error && <button type="button" className="quiet" onClick={() => turn('carry')}>搬存檔</button>}
+      <button type="button" className="quiet" onClick={() => turn('parents')}>給家長的說明</button>
       <button type="button" className="quiet" onClick={() => turn('credits')}>製作群與致謝</button>
       {noise}<GentleChoice />{back()}<p className="soft">{STAMP}</p>
     </>,
+    parents: () => <>{back('menu')}<ForParents />{back('menu')}</>,
     credits: () => <>{back('menu')}<Credits finished={read} onNovel={onNovel} /></>,
   };
   return (

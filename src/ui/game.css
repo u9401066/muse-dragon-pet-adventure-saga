@@ -352,3 +352,7 @@ details.done { margin-top: 14px; } details.done summary { cursor: pointer; min-h
 @keyframes read-in { to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
 /* 章名：上下兩條金線，像書背 */
 .intro h2, .part h2, .ending h2 { padding: 9px 0; text-align: center; background: linear-gradient(90deg, #0000, #b98a35 18% 82%, #0000) 0 0/100% 1.5px no-repeat, linear-gradient(90deg, #0000, #b98a35 18% 82%, #0000) 0 100%/100% 1.5px no-repeat; }
+
+/* 給家長的說明 */
+.parents { display: grid; gap: 12px; text-align: left; } .parents .grow p { margin: 0; line-height: 1.75; font-size: 16px; } .parents .grow p + p { margin-top: 8px; } .parents h3 { margin: 0 0 6px; font: 700 19px/1.5 var(--kai); }
+.plan { padding: 6px 0; border-bottom: 1px solid #3a281733; } .plan summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; cursor: pointer; } .plan summary b { font-size: 18px; } .plan summary span { font-size: 15px; color: var(--soft); text-align: right; } .plan ul { padding: 0; } .plan h4 { margin: 12px 0 4px; font: 700 17px var(--kai); } .plan section b { margin-right: 10px; }

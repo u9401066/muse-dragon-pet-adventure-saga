@@ -6,6 +6,7 @@ import { levelAt } from '../engine/reach.ts';
 import { STANDING, standing } from '../engine/study.ts';
 import type { SaveData, Subject } from '../save/types.ts';
 import { readingLevels } from './content.ts';
+import { ForParents } from './ForParents.tsx';
 import { clearOdd, oddOnes } from './odd.ts';
 
 const SUBJECTS: readonly (readonly [Subject, string])[] = [['chinese', '國語'], ['math', '數學'], ['english', '英語'], ['science', '自然'], ['social', '社會']];
@@ -32,7 +33,7 @@ function OddList() {
 }
 
 export function Report({ head, save }: { /** 面板的分頁列 */ head: ReactNode; save: SaveData }) {
-  const { progress } = save, days = progress.dailyStudy, most = Math.max(1, ...days.map((d) => d.answered)), owed = Object.keys(progress.review).length;
+  const [more, setMore] = useState(false), { progress } = save, days = progress.dailyStudy, most = Math.max(1, ...days.map((d) => d.answered)), owed = Object.keys(progress.review).length;
   const levels = LEVELS.map(([id, name, what]) => {
     const all = readingLevels().filter(([, l]) => l === id).map(([q]) => q), right = all.filter((q) => progress.seen[q]).length, wrong = all.filter((q) => !progress.seen[q] && progress.wrongBook.includes(q)).length;
     return { id, name, what, right, tried: right + wrong };
@@ -41,6 +42,7 @@ export function Report({ head, save }: { /** 面板的分頁列 */ head: ReactNo
     <section className="sheet nest report">{head}
       <div className="scroll">
         <p className="soft">這一頁給大人看。「很熟」是最近十題大多答對；「還在練」的單元，之後會多遇到一點。</p>
+        <details className="grow" onToggle={(e) => setMore(e.currentTarget.open)}><summary><b>這本書怎麼安排</b><span>份量、題目、一次玩多久</span></summary>{more && <ForParents />}</details>
         {SUBJECTS.map(([id, name]) => {
           const mine = progress.subjects[id], units = unitsToShow(id, progress);
           return <details key={id} className="grow" open={mine.answered > 0}><summary><b>{name}</b><span>{mine.answered ? `答過 ${mine.answered} 題，對 ${mine.correct} 題・題目大約在${GRADE[levelAt(mine.reach)]}` : '還沒遇到'}</span></summary>

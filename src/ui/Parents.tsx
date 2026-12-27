@@ -1,0 +1,46 @@
+/** 給家長的說明：這本書怎麼安排、孩子會讀到多少、練到什麼（docs/parents.md）。數字由 bun run content 產生；不寫地名、人名與結局 */
+import planJson from '../content/plan.json';
+import type { Plan } from '../content/plan.ts';
+
+const { perHour, volumes } = planJson as Plan;
+const GRADE: Record<number, string> = { 3: '三年級', 4: '四年級', 5: '五年級', 6: '六年級', 7: '國一' };
+const wan = (n: number) => `${(n / 10000).toFixed(1)} 萬字`, hours = (n: number) => `${Math.round(n / perHour)} 小時`;
+const sum = (f: (v: Plan['volumes'][number]) => number) => volumes.reduce((n, v) => n + f(v), 0);
+/** 一段故事平均讀多久：每分鐘 250 字 */
+const minutes = Math.round(sum((v) => v.main.chars) / sum((v) => v.acts) / 250 / 5) * 5;
+
+export function Parents() {
+  return <>
+    <div className="grow"><h3>這是什麼樣的遊戲</h3>
+      <p>這是一本可以走進去的長篇小說。孩子跟著故事走，讀信、讀告示、聽人說話，再想辦法幫忙。大部分的時間都在讀。</p>
+      <p>五個年級是同一個故事，從三年級讀到國一。愈往後，要讀的愈長，要想的也愈多。每個孩子都從第一章開始，不用先選年級。</p>
+      <p>這一頁只說安排，不說劇情，可以放心看。</p></div>
+    <div className="grow"><h3>五個年級的份量</h3>
+      {volumes.map((v) => <details key={v.grade} className="plan"><summary><b>{GRADE[v.grade]}</b><span>主線 {v.acts} 段・約 {wan(v.main.chars)}</span></summary>
+        <ul>
+          <li><span>主線大約要玩</span><b>{hours(v.main.chars)}</b></li>
+          <li><span>文章裡的閱讀題</span><b>{v.main.questions} 題</b></li>
+          <li><span>主線的戰鬥</span><b>{v.main.fights} 場</b></li>
+          {v.sides > 0 && <li><span>自己選要不要做的故事</span><b>{v.sides} 篇・約 {wan(v.side.chars)}</b></li>}
+          {v.books > 0 && <li><span>書庫裡的短文</span><b>{v.books} 篇</b></li>}
+        </ul>
+        {v.terms.map((t) => <section key={t.term}><h4>{t.term}　{t.acts} 段</h4>
+          {t.skills.map((s) => <p key={s.subject}><b>{s.subject}</b>{s.list.join('、')}</p>)}</section>)}
+      </details>)}
+      <p className="soft">時數是用字數算的估計，還沒有很多孩子實測過。讀得慢一點、快一點都很正常。學期底下列的，是故事裡會用到的本領。整理時參考 108 課綱，不是官方教材。</p></div>
+    <div className="grow"><h3>一次玩多久</h3>
+      <p>一段主線光是讀，大約 {minutes} 分鐘，再加上走路和戰鬥。隨時可以停，下次會從同一頁接著讀。</p>
+      <p>沒有每天簽到，也不會因為幾天沒來就少東西。沒有廣告，也沒有要花錢的地方。</p></div>
+    <div className="grow"><h3>題目怎麼出</h3>
+      <p>戰鬥會出國語、數學、英語、自然、社會的題目。一開始都從三年級出，孩子答得穩了，才慢慢加深；連續答錯，就退回來一點。五科分開算。</p>
+      <p>答錯的題會說明為什麼，隔幾天再混進來考一次。連續三次都對，才算學會。</p>
+      <p>文章裡的閱讀題有四種：找出寫到的事、推出沒寫的事、說明人物為什麼這樣做、判斷寫得好不好。</p></div>
+    <div className="grow"><h3>陪孩子的時候</h3>
+      <p>可以問他：「你為什麼這樣選？」「是哪一句話讓你這樣想的？」這比問他對了幾題，更能知道他讀懂了沒有。</p>
+      <p>輸了不會扣東西，太難也能先離開。他想停在同一個地方很久，也沒有關係。</p></div>
+    <div className="grow"><h3>先讓你知道</h3>
+      <p>故事會談到忘記、想念、離別、大風雪和洪水。沒有血腥的畫面，壞掉的事也會有人一起修。</p>
+      <p>孩子如果怕某些畫面，可以在設定裡打開「安心顯示」。</p>
+      <p>想看他練得怎麼樣，進到遊戲以後，點右上角的齒輪，打開「學習」那一頁。那裡不排名次。</p></div>
+  </>;
+}
