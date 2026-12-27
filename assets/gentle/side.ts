@@ -1,5 +1,8 @@
 /** 已核對的支線插圖中，這些畫面在安心模式改用當地遠景。 */
 export const side = new Set([
+  'q5-river-moved-my-field--f05', // 石像鬼蹲在門柱上
+  'q5-armor-goes-home--d03', // 門前空盔甲
+  'q5-armor-goes-home--d16', // 湯碗前低頭的空盔甲
   'q4-wages-in-the-net--t02', // 補網蟹近景與安心模式的補網籃不同
   'q4-net-nest--d06', // 鳥窩旁伸出大螯
   'q4-rope-shed-crab--d10', // 南瓜下揮動的大螯
