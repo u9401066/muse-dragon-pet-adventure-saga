@@ -1,3 +1,5 @@
+import { paintPause } from '../../../assets/runtime/paintPause.ts';
+import { spans } from '../../../assets/map/kingdom048/segments.ts';
 import { stationPaths } from '../../../assets/map/banks054/stations.ts';
 import { stopGround } from '../../../assets/map/banks054/stops.ts';
 import { storyGround } from '../../../assets/map/banks054/banks.ts';
@@ -42,6 +44,36 @@ export interface Growth { key: string; x: number; y: number; w: number; h: numbe
 export class Ground {
   private shore: Path2D | null = null;
   private patterns = new Map<string, CanvasPattern>();
+  // 只提前鋪中心周圍四塊的底色和地貌。城門、腳印、路肩和迷霧等進場後再讀。
+  private first = new Map<string, Generator<void, HTMLCanvasElement>>();
+  async prime(at: Pt) {
+    const x = Math.floor(at[0] * S / TILE - .5), y = Math.floor(at[1] * S / TILE - .5);
+    for (let j = y; j <= y + 1; j++) for (let i = x; i <= x + 1; i++) {
+      const draw = this.layers(i, j, true);
+      // 這兩段只取三張地表材質與不變的地形。與地圖背景預繪用同一份筆畫。
+      for (let pass = 0; pass < 2; pass++) {
+        draw.next();
+        await paintPause();
+      }
+      this.first.set(i + '/' + j, draw);
+    }
+  }
+  finishEntry() { this.first.clear(); }
+
+  private samplePixel?: Paint | null;
+  /** Chromium 可能等到投影時才把底色與漸層一口氣畫完。背景磚在兩個停筆點
+   * 讓瀏覽器先取一次畫布快照；目標只用一個像素，不讀回像素，也不改原畫布。 */
+  private submit(source: HTMLCanvasElement): void {
+    if (this.samplePixel === undefined) {
+      const scratch = document.createElement('canvas');
+      scratch.width = scratch.height = 1;
+      this.samplePixel = scratch.getContext('2d');
+    }
+    const g = this.samplePixel;
+    if (!g) return;
+    g.drawImage(source, 0, 0, 1, 1, 0, 0, 1, 1);
+    g.clearRect(0, 0, 1, 1);
+  }
   private mask = document.createElement('canvas');
   private layer = document.createElement('canvas');
   readonly crossings: ReturnType<typeof bridgeSites>;
@@ -148,7 +180,12 @@ export class Ground {
 
   /** 只有 el 與 g 隨筆畫跨幀。共用的 mask、layer 必須在同段內建好並貼完，
    * 這樣縮放或轉向時就能插隊製作另一塊前景地磚。 */
-  *layers(i: number, j: number): Generator<void, HTMLCanvasElement> {
+  *layers(i: number, j: number, background = false): Generator<void, HTMLCanvasElement> {
+    const key = i + '/' + j, draw = this.first.get(key);
+    if (draw) {
+      this.first.delete(key);
+      return yield* draw;
+    }
     const el = document.createElement('canvas'); el.width = el.height = TILE + PAD * 2;
     const g = el.getContext('2d', { alpha: false })!, X = i * TILE, Y = j * TILE, realm = this.realm;
     g.translate(PAD - X, PAD - Y); g.lineJoin = g.lineCap = 'round';
@@ -183,7 +220,7 @@ export class Ground {
     const place = (h: Paint) => { h.imageSmoothingEnabled = true; h.imageSmoothingQuality = 'high'; h.drawImage(this.mask, X - step, Y - step, N * step, N * step); };
     g.fillStyle = texture('ground-grass', '#839053'); rect();
     for (const [index, key] of [[0, 'ground-snow'], [4, 'ground-dirt']] as const) {
-      if (!near.some((w) => w[index]! > 0.02)) continue;
+      if (!near.some((w) => w[index]! > 0.12)) continue;
       const h = this.layer.getContext('2d')!; h.setTransform(1, 0, 0, 1, 0, 0); h.clearRect(0, 0, full, full); h.translate(PAD - X, PAD - Y);
       spread((w) => [0, 0, 0, min(1, max(0, (w[index]! - 0.12) * 1.7)) * (index === 4 ? 0.82 : 1)]); h.globalCompositeOperation = 'source-over'; place(h);
       h.globalCompositeOperation = 'source-in'; h.fillStyle = texture(key, index ? '#e3c988' : '#d1dce5'); h.fillRect(x0, y0, full, full); h.globalCompositeOperation = 'source-over';
@@ -191,6 +228,7 @@ export class Ground {
     }
     spread((w) => { const a = w.reduce((s, n, k) => s + n * LOOK[k]!.tint[3], 0), c = [0, 1, 2].map((q) => w.reduce((s, n, k) => s + n * LOOK[k]!.tint[q]! * LOOK[k]!.tint[3], 0) / (a || 1)); return [c[0]!, c[1]!, c[2]!, a]; });
     place(g);
+    if (background) this.submit(el);
     yield;
     const at = (x: number, y: number) => near[min(N - 1, max(0, floor((y - Y) / step + 1))) * N + min(N - 1, max(0, floor((x - X) / step + 1)))]!;
     const lookAt = (x: number, y: number, t: number): Look => { const w = at(x, y); let s = 0; for (let k = 0; k < 6; k++) if ((s += w[k]!) > t) return LOOK[k]!; return LOOK[5]!; };
@@ -200,6 +238,7 @@ export class Ground {
     // 山腳的碎石坡，往山裡越來越深
     this.grid(X, Y, 46, 110, (x, y, t) => { if (realm.massif(x / S, y / S) > 0.3 + t(3) * 0.2) wash(x, y, 56 + t(4) * 40, 40 + t(5) * 22, at(x, y)[0]! > 0.4 ? '#5c6c80' : '#5a5346', 0.4); });
 
+    if (background) this.submit(el);
     yield;
     slopes(g, this.mask, X, Y, TILE);
 
@@ -325,15 +364,18 @@ export class Ground {
   /** 沿著附近的折線每隔幾像素走一步；n 是全線的編號，換一塊也不會變 */
   private along(lines: Lines, X: number, Y: number, gap: number, draw: (x: number, y: number, n: number, angle: number) => void): void {
     const pad = lines === this.realm.roads ? 104 : 80;
-    lines.lines.forEach((line, k) => {
-      let rest = 0, n = 0;
-      for (let i = 1; i < line.length; i++) {
+    // 多留一像素容納浮點誤差，入選後仍逐段用原條件判定。
+    for (const block of spans(lines, gap)) {
+      if (block.right < X - pad - 1 || block.left > X + TILE + pad + 1 || block.bottom < Y - pad - 1 || block.top > Y + TILE + pad + 1) continue;
+      const k = block.line, line = lines.lines[k]!;
+      let { rest, n } = block;
+      for (let i = block.first; i < block.end; i++) {
         const a = line[i - 1]!, b = line[i]!, len = hypot(b[0] - a[0], b[1] - a[1]) * S, far = a[0] * S < X - pad - len || a[0] * S > X + TILE + pad + len || a[1] * S < Y - pad - len || a[1] * S > Y + TILE + pad + len;
         const angle = far ? 0 : Math.atan2(b[1] - a[1], b[0] - a[0]);
         for (; rest < len; rest += gap, n++) if (!far) draw((a[0] + ((b[0] - a[0]) * rest) / len) * S, (a[1] + ((b[1] - a[1]) * rest) / len) * S, n + k * 7919, angle);
         rest -= len;
       }
-    });
+    }
   }
   private ripples(g: Paint, X: number, Y: number): void {
     this.grid(X, Y, 15, 20, (x, y, t) => {

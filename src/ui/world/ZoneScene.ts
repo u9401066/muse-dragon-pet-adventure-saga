@@ -1,3 +1,4 @@
+import { stance } from '../../../assets/map/aisles/stance.ts';
 import { lettered, mapFont } from '../../../assets/map/lettering.ts';
 import type { Move } from '../../engine/react.ts';
 import { nudge } from './react.ts';
@@ -34,7 +35,8 @@ import { Halo } from './halo.ts';
 import { approach, atGate, nearest, doorstep, gatesOf, groundAt, isBlocked, roomZone, routeTo, safePosition, standTiles, step, TILE, type Gate } from '../../engine/map.ts';
 import { Air, drawAir, frameAir, type Lights } from './air.ts';
 import { Clues } from './clues.ts';
-import { drawGround, drawRoom } from './ground.ts';
+import { FloorDraft } from '../../../assets/map/town048/floor.ts';
+import { drawGround, drawRoom, groundLayers } from './ground.ts';
 import { INK } from './ink.ts';
 import { ABOVE_DECK, attire, boots, deck, emit, hold, stick, type Near, type Ground } from './link.ts';
 import { overlaps, sheltered } from '../../../assets/map/sightline/view.ts';
@@ -43,7 +45,8 @@ import { bodyOf, isDrawn, Props, settle, SHEETS, spriteOf } from './props.ts';
 import { artOf } from '../../engine/trace.ts';
 import { gestureFrame } from '../../../assets/map/gestures/index.ts';
 import { CYCLE as VISIT_CYCLE, errand, turnTo, type Turn } from '../../../assets/map/gestures/revisits.ts';
-import { frameAt } from './gait.ts';
+import { patrol as patrolStops, type Stop } from '../../../assets/map/folk066/route.ts';
+import { advance, footFrame } from '../../../assets/map/folk066/step.ts';
 import { Blank, CYCLE, face as turnFigure, footShade, Pace, Party, stature } from './walker.ts';
 
 /** 鎮上現在的樣子；劇情走完一段、對手復名以後換上 */
@@ -65,9 +68,9 @@ export interface Pin { id: string; kind: 'main' | 'taken' | 'open'; /** 要自�
 /** 主線是火漆印，支線是藍灰信紙；還沒接下的支線多一個問號 */
 const PIN = { main: ['！', '#8f2d1b', 'icon-pin-main'], taken: ['！', '#2f5d7c', 'icon-pin-quest'], open: ['？', '#2f5d7c', 'icon-pin-quest'] } as const;
 /** 會動的角色：對手在原地徘徊，有 path 的鎮民在幾個點之間走動 */
-interface Actor { setPose?: ReturnType<typeof mapFigure>; visit?: Turn; shade?: Phaser.GameObjects.Image; o: ZoneObject; img: Phaser.GameObjects.Image; home: { x: number; y: number }; goal: { x: number; y: number }; stops: { x: number; y: number }[]; leg: number; rest: number; /** 走過的距離，用來推進步伐 */ went?: number; tag?: Phaser.GameObjects.Text; /** 名牌離腳底的高度 */ rise?: number }
+interface Actor { setPose?: ReturnType<typeof mapFigure>; visit?: Turn; shade?: Phaser.GameObjects.Image; o: ZoneObject; img: Phaser.GameObjects.Image; home: { x: number; y: number }; goal: { x: number; y: number }; stops: Stop[]; leg: number; rest: number; /** 步伐週期進度，轉向時沿用 */ turns?: number; tag?: Phaser.GameObjects.Text; /** 名牌離腳底的高度 */ rise?: number }
 // 借用失名者立牌的角色轉身時沿用當前貼圖，不能由走路畫格換回舊模樣。
-const face: typeof turnFigure = (img, who, dx, dy, frame) => turnFigure(img, mapFacing(img, who), dx, dy, frame);
+const face: typeof turnFigure = (img, who, dx, dy, frame, still) => turnFigure(img, mapFacing(img, who), dx, dy, frame, still);
 /** 人走到後面會變半透明的立牌 */
 interface Cover { img: Phaser.GameObjects.Image; l: number; r: number; t: number; b: number; hide: boolean; faded: number }
 
@@ -132,6 +135,14 @@ export class ZoneScene extends Phaser.Scene {
   private passing = false;
   constructor() { super('zone'); }
 
+  private readonly draft = new FloorDraft();
+  prepareFloor(zone: Zone | undefined, materials: Promise<void>) {
+    return this.draft.prepare(zone, materials, z => {
+      const { floor, scale } = outskirts(z, SOUTH);
+      return groundLayers(floor, floor.rows.length + SOUTH, scale, new Props(this.textures).draftTile);
+    });
+  }
+
   create(data: ZoneInit): void {
     const room = data.room ?? null;
     this.inspection.clear();
@@ -149,7 +160,7 @@ export class ZoneScene extends Phaser.Scene {
     const north = room ? 0 : NORTH, side = room ? 0 : SIDE;
     const { floor, scale } = room ? { floor: map, scale: 2 } : outskirts(map, SOUTH);
     const ground = this.add.image(-side * TILE, -north * TILE, props.make(`${data.zone.id}-${room ?? 'ground'}`, () => {
-      const el = room ? drawRoom(map, scale, props.tile) : drawGround(floor, floor.rows.length + SOUTH, scale, props.tile);
+      const el = room ? drawRoom(map, scale, props.tile) : this.draft.take(map) ?? drawGround(floor, floor.rows.length + SOUTH, scale, props.tile);
       return finishFloor(el, map, room, north, this.textures, side, scale);
     })).setOrigin(0).setScale(1/scale).setDepth(-10);
     this.motion = room || data.still ? null : new StreetMotion(this, map);
@@ -341,7 +352,7 @@ export class ZoneScene extends Phaser.Scene {
   }
   /** 人物與對手 */
   private cast(o: ZoneObject, x: number, y: number): void {
-    const foot = { x, y: y - TILE / 2 }, stops = [foot, ...(o.path ?? []).map(([c, r]) => ({ x: (c + 0.5) * TILE, y: (r + 0.5) * TILE }))];
+    const foot = { x, y: y - TILE / 2 }, stops = patrolStops(this.map, foot, o.path);
     if (o.kind === 'npc') {
       // 還沒有正式圖、只用程式畫的動物（牧羊犬）要先畫出來
       const resting = o.id === 'king-dog' && this.d.completed?.includes('q5-king-retires') && this.textures.exists('npc-king-dog-rest');
@@ -608,17 +619,37 @@ export class ZoneScene extends Phaser.Scene {
       }
     }
     if (a.visit) { delete a.visit; img.setRotation(0); face(img, bodyOf(a.o), 0, 1); }
-    if (near) { face(img, bodyOf(a.o), dx, dy); if (a.o.path) img.setRotation(0); return; }
-    if (!a.o.path || this.targets.has(a.o.id) || this.walk?.target === a.o.id) return;
+    if (near) { face(img, bodyOf(a.o), dx, dy); if (patrol) { img.setRotation(0); delete a.turns; } return; }
+    if (!patrol) return;
+    // 帶路或任務鎖定時不留下抬著的腳。減少動態時仍會走路，但不搖晃。
+    const stop = () => {
+      if (a.turns !== undefined) {
+        const view = img.texture.key.replace(/(?:~quiet)?~walk$/, '');
+        if (img.scene.textures.exists(view)) img.setTexture(view);
+        delete a.turns;
+      }
+      img.setRotation(0);
+    };
+    if (this.targets.has(a.o.id) || this.walk?.target === a.o.id) { stop(); return; }
     if (a.rest > 0) { a.rest -= dt; return; }
-    const to = a.stops[a.leg]!, cx = img.x, cy = img.y - 20, ex = to.x - cx, ey = to.y - cy, d = Math.hypot(ex, ey);
-    if (d < 3) { a.leg = (a.leg + 1) % a.stops.length; a.rest = 1800 + ((a.leg * 977 + time) % 2600); img.setRotation(0); face(img, bodyOf(a.o), 0, 1); return; }
-    const v = Math.min(d, dt * 0.036), q = step(this.map, cx, cy, (ex / d) * v, (ey / d) * v);
-    if (Math.hypot(q.x - cx, q.y - cy) < v * 0.2) { a.leg = (a.leg + 1) % a.stops.length; return; }
-    a.went = (a.went ?? 0) + Math.hypot(q.x - cx, q.y - cy);
-    face(img, bodyOf(a.o), ex, ey, this.d.still ? undefined : frameAt(a.went, CYCLE.folk));
-    // 還沒有步伐的人，照舊輕輕左右晃
-    img.setPosition(q.x, q.y + 20).setDepth(q.y + 20).setRotation(this.d.still || img.texture.key.endsWith('~walk') ? 0 : Math.sin(time / 130) * 0.04);
+    const cx = img.x, cy = img.y - 20;
+    let to = a.stops[a.leg]!;
+    if (to.bend && Math.hypot(to.x-cx,to.y-cy) < .01) {
+      a.leg = (a.leg + 1) % a.stops.length;
+      to = a.stops[a.leg]!;
+    }
+    const ex = to.x - cx, ey = to.y - cy, d = Math.hypot(ex, ey);
+    if (d < .01) { a.leg = (a.leg + 1) % a.stops.length; a.rest = 1800 + ((a.leg * 977 + time) % 2600); stop(); return; }
+    const v = Math.min(d, dt * .036);
+    if (!v) return;
+    const q = step(this.map, cx, cy, (ex / d) * v, (ey / d) * v);
+    const mx = q.x - cx, my = q.y - cy, moved = Math.hypot(mx, my);
+    if (moved < v * .2) { a.leg = (a.leg + 1) % a.stops.length; stop(); return; }
+    // 碰到牆時可能只有一軸能移動，以實際走過的方向與長度踏步。
+    const body = bodyOf(a.o);
+    a.turns = advance(a.turns ?? 0, moved, body, img.scaleX, mx, my);
+    face(img, body, mx, my, footFrame(body, a.turns), this.d.still);
+    img.setPosition(q.x, q.y + 20).setDepth(q.y + 20).setRotation(0);
   }
   /** 失名者：在原地附近徘徊 */
   private roam(a: Actor, dt: number): void {
@@ -665,17 +696,25 @@ export class ZoneScene extends Phaser.Scene {
     if (!object && !gate) { this.wanted = id; return emit('hint', '墨線還在慢慢長回來，等一下就能出發。'); }
     if (any && object && !gate && (object.kind === 'clue' || object.kind === 'npc' ||
         (object.kind === 'chest' && !this.underground(object) && !this.d.opened.includes(id)))) this.inspection.add(id);
-    const goals: [number, number][] = [];
+    const route = (goals: [number, number][]) => routeTo(this.map, this.party.x, this.party.y, goals);
     const way = gate && approach(this.map, gate);
-    if (way) goals.push(way.tile);
+    let steps = way ? route([way.tile]) : [];
     if (object && !gate) {
       const actor = this.actors.find(a => a.o === object);
       const at: [number, number] = actor ? [Math.floor(actor.img.x / TILE), Math.floor((actor.img.y - 20) / TILE)] : object.at;
-      // 有些位置剛好在門口，按鈕會變成「走進屋裡」；優先帶到手邊就是目標的那幾格
-      const spots = standTiles({ ...object, at }), clear = spots.filter(([c, r]) => this.closest((c + 0.5) * TILE, (r + 0.5) * TILE) === object);
-      goals.push(...(clear.some(([c, r]) => !isBlocked(this.map, c, r)) ? clear : spots));
+      const spots = standTiles({ ...object, at }).filter(([c, r]) => !isBlocked(this.map, c, r));
+      const selected = (x: number, y: number) => this.closest(x, y) === object;
+      // 先試可抵達的格心。若門口搶走了按鈕，沿著同一格再挪半步，不改門的感應距離。
+      steps = route(spots.filter(([c, r]) => selected((c + .5) * TILE, (r + .5) * TILE)));
+      if (!steps.length) {
+        steps = route(spots.filter(tile => stance(tile, selected)));
+        const end = steps.at(-1);
+        if (end) {
+          const point = stance([Math.floor(end[0] / TILE), Math.floor(end[1] / TILE)], selected);
+          if (point) steps.push(point);
+        } else steps = route(spots);
+      }
     }
-    const steps = routeTo(this.map, this.party.x, this.party.y, goals);
     if (!steps.length) { this.inspection.clear(); return emit('hint', '這裡走不過去，換個地方再試試。'); }
     if (gate && gate.edge && way) steps.push(way.end);
     this.walk = { target: gate ? gate.id : id, steps };

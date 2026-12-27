@@ -62,10 +62,25 @@ const flower = (ink: Ink, x: number, y: number, c: string) => { ink.line([[x, y]
 
 /** 戶外地面。rows 可以多畫幾列，讓道路與樹林延伸到操作鈕底下 */
 export function drawGround(zone: Zone, rows: number, scale: number, tiles: Tiles): HTMLCanvasElement {
+  const work = groundLayers(zone, rows, scale, tiles);
+  let step = work.next();
+  while (!step.done) step = work.next();
+  return step.value;
+}
+
+export function* groundLayers(zone: Zone, rows: number, scale: number, tiles: Tiles): Generator<void, HTMLCanvasElement> {
   const cols = zone.rows[0]!.length, W = cols * T, H = rows * T;
   const { is, kinds } = surface(zone, rows);
   const cell = (c: number, r: number) => tileAt(zone, Math.min(Math.max(c, 0), cols - 1), Math.min(Math.max(r, 0), zone.rows.length - 1));
-  return canvas(W, H, scale, (ink) => {
+  let brush!: Ink;
+  const el = canvas(W, H, scale, ink => { brush = ink; }, 11);
+  // 先配置整張畫布再讓出主執行緒。材質、路緣與碎石須同一輪畫完，
+  // 否則 Chromium 會在半途先做一次抗鋸齒，石階邊緣會有細微色差。
+  yield;
+  layers(brush);
+  return el;
+
+  function layers(ink: Ink) {
     const g = ink.g, each = (has: Has, fn: (x: number, y: number, c: number, r: number) => void) => { for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) if (has(c, r)) fn(c * T, r * T, c, r); };
     const snowy = zone.ground === 'snow';
     g.fillStyle = texture(g,tiles(snowy ? 'snow' : 'grass'),1.76,1.36);
@@ -118,7 +133,7 @@ export function drawGround(zone: Zone, rows: number, scale: number, tiles: Tiles
       else if (p < 0.36) { gravel(g, a, b, ink.rnd(2.5, 4.5)); gravel(g, a + 8, b + 3, 2); }
     });
     each(is('dirt'), (x, y) => { if (ink.rnd() < 0.26) gravel(g, x + ink.rnd(6, T - 6), y + ink.rnd(6, T - 6), ink.rnd(1.2, 2.8)); });
-  }, 11);
+  }
 }
 
 /** 室內：石牆、木樑、拱窗與地板。牆的正面只畫在看得到地板的那一側 */

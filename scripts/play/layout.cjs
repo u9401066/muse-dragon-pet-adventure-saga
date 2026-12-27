@@ -41,6 +41,12 @@ const look = () => {
       if (top && !e.contains(top) && !top.contains(e) && !top.closest('.toast')) { const sheet = top.closest('.sheet,.cover,.veil,.novel,.talk,.panel'); if (!sheet || sheet.contains(e)) out.push(`按鈕被蓋住 ${name(e)} ← ${name(top)}`); }
     }
   }
+  // 六、首頁的按鈕不可以蓋到封面的三個人：腳底在原圖 73% 高的地方，裁切方式照 opening.css（50% 72%）
+  const art = root.querySelector('.title .jacket img'), front = root.querySelector('.title .binding.front');
+  if (art && front && art.naturalWidth) {
+    const w = art.clientWidth, h = art.clientHeight, k = Math.max(w / art.naturalWidth, h / art.naturalHeight), feet = art.naturalHeight * k * 0.73 - (art.naturalHeight * k - h) * 0.72, top = front.getBoundingClientRect().top;
+    if (h > w && top < feet - 4) out.push(`首頁按鈕蓋到封面人物 ${Math.round(top)}＜${Math.round(feet)}`);
+  }
   return [...new Set(out)];
 };
 

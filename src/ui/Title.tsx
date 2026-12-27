@@ -54,7 +54,7 @@ function Load({ slots, ready, onOpen, onRemove, onCarry }: { slots: Slot[]; read
           <p><b>這本書讀不出來</b>原本的內容還留著，沒有被改動。</p>
           <button type="button" className="quiet" onClick={() => setDrop(i)}>刪除</button>
         </> : <>
-          <button type="button" className="go" disabled={!ready} onClick={() => onOpen(i)}>
+          <button type="button" className="go" data-muted={quiet(s.save)} disabled={!ready} onClick={() => onOpen(i)}>
             <b>第 {i + 1} 本　{STAGE_NAME[s.save.dragon.stage]} {levelOf(s.save.dragon.xp)} 級</b>
             <span>{placeOf(s.save)}　{day(s.save.sync.updatedAt)}</span></button>
           <button type="button" className="quiet" aria-label={`刪除第 ${i + 1} 本`} onClick={() => setDrop(i)}>刪除</button>
@@ -64,6 +64,9 @@ function Load({ slots, ready, onOpen, onRemove, onCarry }: { slots: Slot[]; read
     <button type="button" className="quiet" onClick={onCarry}>把存檔搬到別的裝置</button>
   </>;
 }
+
+/** 存檔關了聲音，按下去就不要先響一聲 */
+const quiet = (save: SaveData) => !(sound.chosen ?? save.settings.sound) || undefined;
 
 export function Title({ slots, where, ready, failed, error, onOpen, onNew, onPractice, onNovel, onRemove, onRetry, onTake }: {
   slots: Slot[] | null; where: Backend['where']; ready: boolean; failed: boolean; error: boolean;
@@ -83,11 +86,11 @@ export function Title({ slots, where, ready, failed, error, onOpen, onNew, onPra
       : error ? <><p className="note">暫時讀不到存檔。你的進度沒有消失，請稍後再試。</p><button type="button" className="go" onClick={onRetry}>再試一次</button></>
       : !slots ? <p>正在找你的書…</p>
       : <>
-        {last && <div className="book"><button type="button" className="go" disabled={!ready} onClick={() => onOpen(last.slot)}>
+        {where === 'none' && <p className="note">{KEPT.none}</p>}
+        {last && <div className="book"><button type="button" className="go" data-muted={quiet(last.save)} disabled={!ready} onClick={() => onOpen(last.slot)}>
           <b>{ready ? '繼續' : '準備中…'}</b><span>第 {last.slot + 1} 本　{placeOf(last.save)}　{day(last.save.sync.updatedAt)}</span></button></div>}
-        <button type="button" className={last ? 'quiet' : 'go'} onClick={() => turn('new')}>新遊戲</button>
-        {used && <button type="button" className="quiet" onClick={() => turn('load')}>讀取存檔</button>}
         {read && <button type="button" className="quiet" onClick={onNovel}>讀《{GAME.name}》全書</button>}
+        {!last && <button type="button" className="go" onClick={() => turn('new')}>新遊戲</button>}
       </>,
     new: () => <>
       <h2>新遊戲</h2>
@@ -97,7 +100,7 @@ export function Title({ slots, where, ready, failed, error, onOpen, onNew, onPra
         {noise}<GentleChoice />
         <p className="soft">之後在遊戲裡的「設定」，隨時都能改。</p></>}
     </>,
-    load: () => <><h2>讀取存檔</h2>{slots && <Load slots={slots} ready={ready} onOpen={onOpen} onRemove={onRemove} onCarry={() => turn('carry')} />}{back()}</>,
+    load: () => <><h2>讀取存檔</h2>{slots && <Load slots={slots} ready={ready} onOpen={onOpen} onRemove={onRemove} onCarry={() => turn('carry')} />}{back()}{slots && !error && <p className="soft">{KEPT[where]}</p>}</>,
     carry: () => slots && <Carry slots={slots} onTake={onTake} onBack={() => turn('load')} />,
     menu: () => <>
       <h2>選單</h2>
@@ -105,7 +108,7 @@ export function Title({ slots, where, ready, failed, error, onOpen, onNew, onPra
       <button type="button" className="quiet" onClick={() => setOpening('watch')}>看開場</button>
       {slots && !error && <button type="button" className="quiet" onClick={() => turn('carry')}>搬存檔</button>}
       <button type="button" className="quiet" onClick={() => turn('credits')}>製作群與致謝</button>
-      {noise}<GentleChoice />{back()}
+      {noise}<GentleChoice />{back()}<p className="soft">{STAMP}</p>
     </>,
     credits: () => <>{back('menu')}<Credits finished={read} onNovel={onNovel} /></>,
   };
@@ -116,8 +119,10 @@ export function Title({ slots, where, ready, failed, error, onOpen, onNew, onPra
       <h1 className="book-name"><span><BookName /><small>{GAME.tagline}</small></span></h1>
       <div key={leaf} className={`binding ${leaf}`}>
         {pages[leaf]()}
-        {leaf === 'front' && <><button type="button" className="quiet" onClick={() => turn('menu')}>選單</button>
-          <p className="soft">{slots && !error && <>{KEPT[where]}<br /></>}<b>{STAMP}</b></p></>}
+        {leaf === 'front' && <div className="choices">
+          {last && !failed && <button type="button" className="quiet" onClick={() => turn('new')}>新遊戲</button>}
+          {used && !failed && <button type="button" className="quiet" onClick={() => turn('load')}>讀取存檔</button>}
+          <button type="button" className="quiet" onClick={() => turn('menu')}>選單</button></div>}
       </div>
     </section>
   );

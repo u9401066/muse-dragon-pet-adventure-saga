@@ -40,7 +40,7 @@
       "sprite": "shelf",
       "name": "有轉盤的藥櫃",
       "at": [
-        2,
+        1,
         6
       ],
       "room": "galley",

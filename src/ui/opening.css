@@ -75,8 +75,14 @@
 }
 .phone .title h1.book-name small { margin-top: 8px; }
 .phone .title > .binding { position: relative; margin-top: 76vh; margin-top: 76dvh; padding-top: 14px; }
-/* 首頁：一打開只有幾個大按鈕，貼著畫面下緣；其他頁拉高一點，內容多的可以往上捲 */
-.phone .title > .binding.front { margin-top: auto; }
+/* 首頁不放紙板：封面的三個人站在畫面六到七成高的地方，按鈕只放在他們腳下的路上 */
+.phone .title > .binding.front { margin-top: auto; padding: 0 14px calc(12px + env(safe-area-inset-bottom)); gap: 8px; min-height: 0; background: none; border: 0; box-shadow: none; }
+.phone .title > .binding.front::before, .phone .title > .binding.front::after { content: none; }
+.phone .title .front button { box-shadow: 0 3px 10px #1b0d04a8; }
+.phone .title .front .choices { display: flex; gap: 8px; }
+.phone .title .front .choices button { flex: 1; min-width: 0; min-height: 46px; padding: 6px 4px; }
+.phone .title .front > p, .phone .title .front > .note { background: #fff6dcf0; border-radius: 10px; padding: 8px 12px; }
+/* 其他頁有字要讀，才鋪紙板；拉高一點，內容多的可以往上捲 */
 .phone .title > .binding:not(.front) { margin-top: 42vh; margin-top: 42dvh; min-height: 58vh; min-height: 58dvh; align-content: start; }
 .phone .title .binding h2 { text-align: center; }
 .phone .title .binding .row button { padding-inline: 6px; }

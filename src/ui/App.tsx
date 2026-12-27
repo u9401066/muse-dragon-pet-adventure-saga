@@ -43,8 +43,10 @@ import { Lookout } from './Wayside.tsx';
 const TIP = 'tip-walk';
 /** 整個畫面的點擊聲；閱讀時換成翻頁聲 */
 const click = (e: React.MouseEvent) => {
-  sound.unlock();
   const b = (e.target as Element).closest('button, label, .novel .tap');
+  // 讀取靜音存檔時，等候讀檔的這次點擊也應保持安靜。
+  if (b?.hasAttribute('data-muted')) return;
+  sound.unlock();
   if (b) sound.play(b.matches('.bubble, .book .go, .letter .go, .tap') ? 'page' : 'tap');
 };
 

@@ -1,6 +1,7 @@
 import { childFrame, stride as childStride } from '../../../assets/map/party/apprentice.ts';
 import { foot } from '../../../assets/map/party/appearance.ts';
 import { groundOrigin } from '../../../assets/map/party/march.ts';
+import { FogUpload } from '../../../assets/map/atlas/fogUpload.ts';
 import { Mist } from '../../../assets/map/atlas/Mist.ts';
 /** 玩家、希爾薇與幼龍：走路彈跳、翻面、跟隨。大地圖與小鎮共用 */
 import { figureScale, PERSON_FOOT } from '../../../assets/map/scale.ts';
@@ -15,10 +16,10 @@ import { SHEETS } from './props.ts';
 
 const VIEWS: Record<string, readonly [string, string, string]> = {};
 /** 依方向換成正面、側面或背面；沒有側面與背面圖的人只左右翻面 */
-export function face(img: Phaser.GameObjects.Image, who: string, dx: number, dy: number, /** 走路的第幾格；站著時不填 */ frame?: number): void {
+export function face(img: Phaser.GameObjects.Image, who: string, dx: number, dy: number, /** 走路的第幾格；站著時不填 */ frame?: number, quiet = false): void {
   const [side, back, front] = (VIEWS[who] ??= [`${who}-side`, `${who}-back`, who]), level = Math.abs(dx) > Math.abs(dy) * 0.9, want = level ? side : dy < 0 ? back : front;
   const key = img.scene.textures.exists(want) ? want : front;
-  if (frame === undefined || !img.visible || img.alpha === 0 || !stepTo(img, key, frame)) { if (img.texture.key !== key) img.setTexture(key); }
+  if (frame === undefined || !img.visible || img.alpha === 0 || !stepTo(img, key, frame, quiet)) { if (img.texture.key !== key) img.setTexture(key); }
   img.setFlipX(level && dx < 0);
 }
 
@@ -199,6 +200,7 @@ export class Party {
 /** 白蝕：蓋在世界上的紙。走過的地方擦開，墨線與顏色長回來 */
 export class Blank {
   private mist: Mist;
+  private upload = new FogUpload();
   private paper: ImageData;
   private dirty = false;
   private tex: Phaser.Textures.CanvasTexture;
@@ -210,7 +212,7 @@ export class Blank {
     if (!kept && scene.textures.exists(key)) scene.textures.remove(key);
     this.tex = kept ? (scene.textures.get(key) as Phaser.Textures.CanvasTexture) : scene.textures.createCanvas(key, Math.ceil(w / cell), Math.ceil(h / cell))!;
     const g = this.tex.context;
-    this.paper = kept ? g.getImageData(0,0,this.tex.width,this.tex.height) : g.createImageData(this.tex.width,this.tex.height);
+    this.paper = kept ? g.getImageData(0,0,this.tex.width,this.tex.height) : this.tex.imageData;
     this.mist = new Mist(this.paper, kept);
     this.dirty = !kept;
     this.image = scene.add.image(0, 0, key).setOrigin(0).setDisplaySize(this.tex.width * cell, this.tex.height * cell).setDepth(90000).setAlpha(alpha);
@@ -219,10 +221,11 @@ export class Blank {
     if (!force && r === this.last.r && Math.hypot(x - this.last.x, y - this.last.y) < this.cell * 0.8) return;
     this.last = { x, y, r };
     const [cx, cy, cr] = [(x - this.image.x) / this.cell, (y - this.image.y) / this.cell, r / this.cell];
+    // 舊足跡累積到最後一筆再整張上色。平常只交回這一步可能擦到的範圍。
+    const full = this.dirty;
     if (this.mist.clear(cx, cy, cr)) this.dirty = true;
     if (refresh && this.dirty) {
-      this.tex.context.putImageData(this.paper,0,0);
-      this.tex.refresh();
+      this.upload.paint(this.tex, this.paper, cx, cy, cr, full);
       this.dirty = false;
     }
   }

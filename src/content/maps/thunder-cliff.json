@@ -366,7 +366,7 @@
       "sprite": "cairn",
       "name": "路旁的石堆",
       "at": [
-        12,
+        11,
         17
       ],
       "talk": [
@@ -941,7 +941,7 @@
           "sprite": "candles",
           "name": "燭臺",
           "at": [
-            2,
+            1,
             5
           ],
           "talk": [

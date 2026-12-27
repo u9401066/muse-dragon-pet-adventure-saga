@@ -18,7 +18,7 @@
     {"object": "lamp-door", "at": "d01", "objective": "去門口告訴她，十九個人都平安了。希爾薇陪你去"}
   ],
   "adds": [
-    {"id": "pot-on-deck", "kind": "clue", "sprite": "barrel", "name": "放井水的小桶子", "at": [7, 3], "room": "galley", "when": "after", "talk": ["小女孩走以前，從鍋子裡倒了一點井水給拉斯。拉斯裝進小桶子，蓋子壓得緊緊的，誰也不准碰。"]}
+    {"id": "pot-on-deck", "kind": "clue", "sprite": "barrel", "name": "放井水的小桶子", "at": [7, 2], "room": "galley", "when": "after", "talk": ["小女孩走以前，從鍋子裡倒了一點井水給拉斯。拉斯裝進小桶子，蓋子壓得緊緊的，誰也不准碰。"]}
   ],
   "changes": [
     {"object": "las", "talk": ["杯子我自己會洗。……你們兩個，以後要是問得出來那個人叫什麼，記得告訴我。", "吃完記得把碗掛起來。船會晃，碗放在桌上，會自己走掉。"]},

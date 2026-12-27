@@ -37,7 +37,7 @@
       "object": "vote-jar",
       "at": "c01",
       "until": "d01",
-      "objective": "打開桌上的陶罐，數一數麥粒"
+      "objective": "打開書桌旁的陶罐，數一數麥粒"
     },
     {
       "object": "door-bench",
@@ -73,7 +73,7 @@
       "name": "封著泥的陶罐",
       "at": [
         4,
-        3
+        2
       ],
       "room": "schoolroom",
       "talk": [

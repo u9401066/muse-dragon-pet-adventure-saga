@@ -8,6 +8,7 @@
  */
 import { execSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
+import { checkChanged } from '../assets/map/aisles/changed.ts';
 
 interface Rule {
   pattern: RegExp;
@@ -19,6 +20,7 @@ interface Rule {
 }
 
 const RULES: Rule[] = [
+  { pattern: /^(assets\/map\/aisles\/|scripts\/check-quests|src\/ui\/world\/ZoneScene|src\/engine\/map\.ts)/, label: '互動通道', tests: ['./assets/map/aisles/aisles.smoke.ts'] },
   { pattern: /^(src\/ui\/[Oo]pening|assets\/opening\/|tests\/opening)/, label: '開場動畫', tests: ['./tests/opening.smoke.ts'] },
   { pattern: /^src\/engine\//, label: '引擎', tests: ['./tests/engine.smoke.ts', './tests/engine.edge.ts', './tests/stats.smoke.ts', './tests/zone.smoke.ts', './tests/duel.smoke.ts', './tests/save.smoke.ts', './tests/quest.smoke.ts', './tests/trace.smoke.ts'] },
   { pattern: /^(src\/engine\/(mathgen|gen[.-])|tests\/(mathgen|figure-reader))/, label: '數學出題', tests: ['./tests/mathgen.smoke.ts'] },
@@ -47,6 +49,7 @@ const RULES: Rule[] = [
   { pattern: /^(src\/engine\/(retell|quest)|src\/content\/(schema|quests\/m7-(beds-and-boats|before-daybreak|open-granary|last-shift))|tests\/relive)/, label: '重演灰渡那一夜', tests: ['./tests/relive.smoke.ts'] },
   // 新對手要先登記替身；出題、插圖與戰鬥畫面變動時，也要確認安心顯示照樣能用
   { pattern: /^(assets\/(gentle\/|foes\/gentle-|scenes\/|battle\/masters\/|runtime\/capacity\/battle)|src\/content\/(foes|story\/|quests\/|roads\/)|src\/engine\/(duel\.ts|hearts|regalia)|src\/ui\/(art|avatars|battle-art|battle\/|BattlePanel|content\.ts|world\/(foe-map|ZoneScene|BattleScene)))/, label: '安心顯示', tests: ['gentle', 'review', 'trials', 'world'].map((n) => `./assets/gentle/${n}.smoke.ts`) },
+  { pattern: /^(assets\/(map\/(atlas|kingdom048|route-depth|town048|folk066)|maps\/station-fit|runtime\/paintPause)|src\/ui\/world|src\/content\/maps)[/.]/, label: '分段鋪地與鎮民巡路', tests: ['./assets/map/atlas/fogUpload.smoke.ts', './assets/map/atlas/mist-start.smoke.ts', './assets/map/kingdom048/ripples.smoke.ts', './assets/map/kingdom048/segments.smoke.ts', './assets/map/route-depth/steps.smoke.ts', './assets/map/town048/floor.smoke.ts', './assets/maps/station-fit/frame.smoke.ts', './assets/map/folk066/patrol.smoke.ts'] },
   { pattern: /^src\/ui\//, label: '畫面', tests: ['./tests/engine.smoke.ts', './tests/leave.smoke.ts'] },
   { pattern: /^(src\/ui\/(Wayside|realm|world\/country)|src\/engine\/realm|src\/content\/maps\/kingdom|assets\/maps\/wayside\/|tests\/wayside)/, label: '王國大道', tests: ['./tests/wayside.smoke.ts', './tests/realm.smoke.ts'] },
   { pattern: /^src\/ui\/audio/, label: '聲音', tests: ['./tests/audio.smoke.ts'] },
@@ -110,5 +113,8 @@ if (contentJson.size > 0) {
 if (tests.size > 0) {
   execSync(`bun test ${[...tests].join(' ')}`, { stdio: 'inherit' });
 }
+
+// 4) 只重跑這次有改地圖、任務或痕跡的地區，不寫回資料。
+await checkChanged(codeFiles);
 
 console.log('[precommit] 通過');

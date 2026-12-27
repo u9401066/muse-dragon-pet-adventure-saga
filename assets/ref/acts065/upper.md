@@ -1,0 +1,73 @@
+# 六年級與國一主線逐幕抽讀
+
+依 grade 與 thread 篩出 67 幕，每幕選讀至少兩個正文節點。表列一處觀察供定位，未逐句精讀全部 5,528 個節點。另就提案核對前後文。每區幕次採原稿 act，開章另列。
+
+| 年級 | 地區 | 幕 | 代號 | 篇名 | 節點 | 編輯意見 |
+|---|---|---|---|---|---|---|
+| 6 | book-tower | 2 | m6-hundred-copies | 錯字也抄了一百份 | d04 | 「誰沒有對」可能誤讀成答錯，交代是核對原稿。 |
+| 6 | book-tower | 3 | m6-ten-days | 你念他抄的十天 | cz2 | 賽勒斯掌下的書縫對應五刀，留著葛蘭先前說過的出處。 |
+| 6 | book-tower | 4 | m6-eleven-names | 床板後面十一個名字 | d13a | 劃掉「是他害的」是諾拉自己區分事實與推論的動作，保留。 |
+| 6 | book-tower | 5 | m6-not-allowed | 老師不准我們問 | bt5 | 賽勒斯不躲眼睛只點頭，毋須再把眼神當作誠實的證據。 |
+| 6 | book-tower | 6 | m6-not-one-less | 五個人簽下的假話 | d02 | 「嘴巴就張開過一次」須連 d03 看，指想開口沒說完，不能改成已提出反對。 |
+| 6 | book-tower | 7 | m6-thirty-nine | 賽勒斯叫出三十九個人 | d05a | 五人的去向各不同，留下桌底麥袋，避免再補一段結論。 |
+| 6 | book-tower | 8 | m6-no-answer | 你一句也答不出來 | c13a | 敲哪一扇門把查錯的難處說得清楚，保留具體提問。 |
+| 6 | book-tower | 9 | m6-fold-corner | 急信摺角上的名字 | c05c | 蠟下的「請代為照看」回扣找信，保留她親口念出來。 |
+| 6 | book-tower | 10 | m6-burned-soup | 希爾薇留下的一鍋湯 | a09d | 兩次「一定會」先替希爾薇和孩子決定反應，可保留怕腳冷當掩飾。 |
+| 6 | book-tower | 11 | m6-name-by-name | 去找牆上那十一個人 | c06 | 只敢問梅花比直接說想家有力，保留信仍封著。 |
+| 6 | everlight | 12 | m6-beside-the-gate | 希爾薇走回長明塔 | b14 | 摸到兩筆才慢慢說五個字，保留手指的停頓。 |
+| 6 | road-tower | 2 | m6-four-villages | 四個村子一戶一戶問 | b05a | 「房子真的很好」再說一遍，聽得出不敢辜負人，應留。 |
+| 6 | road-tower | 3 | m6-i-do-not-agree | 羅德交出關門的鑰匙 | b04 | 炭筆放在枕底比說「記取教訓」具體，保留。 |
+| 6 | scale-tower | 2 | m6-forty-sacks | 一夜少了四十袋 | c26 | 前面數目、門都相同已足夠，磨刀石能不能磨掉盾牌凹痕要核物理動作。 |
+| 6 | scale-tower | 3 | m6-broken-leg | 扛著麥子逃走的一家 | c07 | 留葛蘭嘴唇動的反應，未必得說雙方想到同一句。 |
+| 6 | scale-tower | 4 | m6-nine-days-grain | 葛蘭算出九天的糧 | c05 | 二十五尚無單位，暫留袋和瓢的猜想，勿提前補答案。 |
+| 6 | scale-tower | 5 | m6-one-list | 一本簿子記不完兩千人 | b14 | 佩格補「河邊」能對照藍線的空格，保留小字。 |
+| 6 | scale-tower | 6 | m6-own-walls | 湯瑪把數目寫在牆上 | b08d | 核對一鎮要兩個月，保留林妮放下紙捲前的停頓。 |
+| 6 | scale-tower | 7 | m6-eighty-rings | 兩千人分成八十圈 | b17 | 先看同一張紙上幾個數字，下一格再讓葛蘭自己開口。 |
+| 6 | scale-tower | 8 | m6-nine-short | 還有九袋沒有回來 | b15 | 四個人推獨輪車已見心意，末句可試讀刪減。 |
+| 6 | scale-tower | 9 | m6-bread-first | 蘿絲切給葛蘭的麵包 | d08 | 兩個「好像」替葛蘭猜心，改讓解鑰匙的動作接下一句。 |
+| 6 | scale-tower | 10 | m6-three-keys | 三把鑰匙交給三個人 | c03 | 繩子綁了又解是林妮猶豫的過程，重複有用。 |
+| 6 | star-tower | 2 | m6-market-stone | 站在市集石頭上喊 | a06 | 眼睛看筆記卻沒聽進橋的提醒，能預示下一個麻煩。 |
+| 6 | star-tower | 3 | m6-oscar-bridge | 斷了一隻手的奧斯卡 | c20 | 綠帽子把魯本與奧斯卡接起來，保留十五年前與地點。 |
+| 6 | star-tower | 4 | m6-great-wind-chart | 伊蓮讀到大風九日 | d14a | 去年搶答和如今改口互相映照，保留「先不要」。 |
+| 6 | star-tower | 5 | m6-first-fire | 伊蓮自己點了警火 | a05 | 不必直接宣布知道席恩想什麼，留手按銅鈴的回憶。 |
+| 6 | star-tower | 6 | m6-two-fewer | 山上只少了兩盞燈 | b09a | 人聽見「兩天份」就走，機率只聽一半是戲眼，勿刪。 |
+| 6 | star-tower | 7 | m6-question-day | 問塔日的門打開了 | b01 | 橋上人當年會怎麼做無法證實，改成疑問，也拿掉集體讀心。 |
+| 6 | star-tower | 8 | m6-who-cried | 蛋裡聽見有人哭 | b07 | 眼睛亮卻沒流淚、說話慢下來，留嗓音變化，少解釋一次感受。 |
+| 6 | tide-tower | 2 | m6-thirtieth-name | 寫到第三十個名字 | a12a | 「半個不到」與看手的動作保留，不用代她說明心情。 |
+| 6 | tide-tower | 3 | m6-twelve-years | 瑪芮寫了十二年名單 | d07b | 等對方願意聽的動作已有分量，可試讀拿掉「這一件最難」。 |
+| 6 | tide-tower | 4 | m6-one-ninety-one | 蒂莉數出一百九十一人 | b22c | 兩次「大家都」像整齊的結語，但「比分船位還難算」有幼龍的口氣，宜留後句。 |
+| 6 | tide-tower | 5 | m6-first-hello | 潮塔的燈又亮了 | a15 | 眾人喊膝蓋不好、不能坐一起，聽得出公開寫名單跟當年有何不同。 |
+| 7 | everlight-tower | 2 | m7-pass-the-papers | 五張紙在桌上傳一圈 | a07 | 伊蓮看向左右已足夠，不必連用兩次「好像」。 |
+| 7 | everlight-tower | 3 | m7-dragon-recites | 小龍背出立誓那一夜 | c01 | 「每個人都知道了」與「只有一個人不知道」抽象對舉，可讓視線落在當事人身上。 |
+| 7 | everlight-tower | 4 | m7-three-days | 圓桌吵了三天 | a08 | 五位塔主與玩家要分開算，整理「一起吵吵不出」的斷句。 |
+| 7 | everlight-tower | 5 | m7-two-sheets | 兩張紙放過一夜 | c38 | 「去坐你從前那間教室」不自然，改「到你以前的教室上課」。 |
+| 7 | everlight-tower | 6 | m7-ask-everything | 大家什麼都來問他 | c09b | 兩次答「好」連到木槌等下一句，重複有用。 |
+| 7 | everlight-tower | 7 | m7-wrong-word | 黑板上那個錯字 | a05a | 先對日期再讀到第七字，勿提前補出錯字。 |
+| 7 | everlight-tower | 8 | m7-high-chair | 喝茶的人坐過高椅子 | b29a | 葡萄乾有七顆是他記得的私事，能把人和稱號分開。 |
+| 7 | everlight-tower | 9 | m7-house-to-house | 搬小凳子去問人家 | a15 | 推凳子讓兩人靠近比「一句很好的話」具體，可不評那句話好壞。 |
+| 7 | everlight-tower | 10 | m7-old-pen | 國王交出舊筆 | a01 | 三枝筆都插在頭髮上還找筆，這個笑點不必解釋她多累。 |
+| 7 | greyford | 2 | m7-read-doors | 門上寫了五天的事 | c09 | 先拍平再照樣弄皺毯子，回扣不動原物的約定，別當成多餘動作。 |
+| 7 | greyford | 3 | m7-beds-and-boats | 三百一十二人的床位 | c08 | 一百二十一與一百八十七是兩個不同群組，保留唱歌和問候辨認人。 |
+| 7 | greyford | 4 | m7-lamp-log | 燈手最後一行海語 | a05 | 第四、第七、第九級各有動作，保留數到一千又數錯兩次的玩笑。 |
+| 7 | greyford | 5 | m7-five-doors | 五扇門最底下的字 | d14 | 第十七道壓進掌心，末尾「好像裡面有東西」可斟酌刪去。 |
+| 7 | greyford | 6 | m7-river-register | 渡口簿放回架子上 | d05a | 「他」緊接汀娜容易看錯人，英文指向賽勒斯，須明寫姓名。 |
+| 7 | greyford | 7 | m7-blue-door | 藍門口有一雙小鞋 | b08 | 從七日讀到十日動作變慢，留額頭靠上藍門的反應。 |
+| 7 | greyford | 8 | m7-late-ferry | 芬恩去對岸接珂拉 | c06 | 怕風吹熄和實際沒有風的反差可留，小龍提烤焦的餅也合身分。 |
+| 7 | greyford | 9 | m7-before-daybreak | 碼頭上念一百二十一個名字 | v20 | 敲第二次才有回應的考驗比說「不能放棄」具體，保留。 |
+| 7 | late-pear | 2 | m7-blank-slips | 康拉送來從缺單 | c09 | 希爾薇問「可是門裡那個人呢？」已核為主人定稿，照留。 |
+| 7 | late-pear | 3 | m7-wrote-alone | 一夜寫完二十一個名字 | d02 | 九十七張都是空白的部分須說清楚，留大印反覆蓋「從缺」的節奏。 |
+| 7 | late-pear | 4 | m7-little-boats | 小船名冊對上了門 | d11 | 瑪琪記起另兩位客人請小船代寫，留意人名清楚分組。 |
+| 7 | late-pear | 5 | m7-half-name | 康拉寫下半個名字 | b13 | 「嘴巴裡什麼也沒有」像在說食物，宜改「一句話也說不出來」。 |
+| 7 | late-pear | 6 | m7-fog-bell-silent | 霧鐘那天沒有響 | d22b | 端杯的人講接手老龍的負擔，保留「伸手」的具體動作。 |
+| 7 | late-pear | 7 | m7-read-the-road | 五百個名字寫到天亮 | b19 | 「大家都知道您是誰」與沒人遞紙對照，值得留。 |
+| 7 | pear-pass | 2 | m7-boot-circles | 羅德對著白喊名字 | c02a | 窗臺磨溝可支持攀繩推論，但光憑磨痕不能證明每年都是羅德，複核其他物證。 |
+| 7 | pear-pass | 3 | m7-count-yourselves | 葛蘭叫大家自己數 | d05 | 十五句只連出八公里，讓圖上停筆的位置留下疑問。 |
+| 7 | tower-square | 2 | m7-road-signs-back | 康拉把路標插回去 | c58 | 拐杖三下也算，是朵絲阿嬤參與的方式，留這個小例外。 |
+| 7 | tower-square | 3 | m7-empty-seat | 瑪芮划小船回頭接人 | b49 | 罐蓋喀喀響足以顯出用力，留鹽罐，不代孩子說傷心。 |
+| 7 | tower-square | 4 | m7-open-granary | 葛蘭開倉煮粥 | a39 | 葛蘭能背出日期和幾勺，真正的反應是沒說出口，保留收聲。 |
+| 7 | tower-square | 5 | m7-nine-oclock | 九點，桌上三樣東西 | n16b | 重申鱗片上的紋路仍在，可把顏色與紋路合併說明。 |
+| 7 | tower-square | 6 | m7-names-on-door | 四十幾個人頂著門 | c11 | 「人」字只剩兩筆可配畫面，須保留門縫一指寬。 |
+| 7 | tower-square | 7 | m7-who-missed-it | 賽勒斯簽上自己的名字 | b25 | 指尖停在「至今」旁邊已經夠了，可以拿掉猜灰塵的比喻。 |
+| 7 | tower-square | 8 | m7-close-from-outside | 有人從外面關上門 | c24 | 四十盞已熄、一盞仍亮，核對燈的總數是否為四十一，避免錯讀。 |
+| 7 | tower-square | 9 | m7-last-shift | 輪值表上空一格 | a84 | 輪值記錄極短是筆記語體，與對話碎句分開審。 |
+| 7 | tower-square | 10 | m7-pick-up-the-pen | 三個空格裡的名字 | a46 | 「我一直都念得到」是多年後才說出口的秘密，保留重複。 |

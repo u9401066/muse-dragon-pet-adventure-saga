@@ -1,3 +1,4 @@
+import { fitOf, paint, STEPS } from '../../../assets/map/folk066/step.ts';
 import { apprenticeFrames } from '../../../assets/map/party/apprentice.ts';
 import { drawnFrames } from '../../../assets/map/party/frames/play.ts';
 import { dragonStep } from '../../../assets/map/party/march.ts';
@@ -33,8 +34,8 @@ const BUILDS: Readonly<Record<string, Partial<Build>>> = {
   sylvie: SKIRT, 'road-3': SKIRT, 'road-3-coat': SKIRT, 'road-3-helm': SKIRT,
   dragon: { hip: 0.55 }, juvenile: { hem: 0.7, hip: 0.5, reach: 0.55 },
 };
-/** 量過衣襬、走得出步伐的人；其他人仍用左右輕晃 */
-export const canStride = (who: string): boolean => who in BUILDS;
+/** 量過衣襬、走得出步伐的人 */
+export const canStride = (who: string): boolean => !!fitOf(who) || who in BUILDS;
 export const buildOf = (who: string): Build => ({ ...(who === 'dragon' || who === 'juvenile' ? DRAGON : PERSON), ...BUILDS[who] });
 
 /** 某一格兩條腿的角度（弧度，正數往前）、抬腳與身體起伏 */
@@ -59,27 +60,29 @@ function boxOf(key: string, img: CanvasImageSource, w: number, h: number): Box {
 }
 
 /** 有側面或背面圖的人才走得出步伐；第一次用到才畫，之後重複使用 */
-export function strides(textures: Phaser.Textures.TextureManager, key: string): string | null {
+export function strides(textures: Phaser.Textures.TextureManager, key: string, quiet = false): string | null {
   if (key.startsWith('party-') && textures.exists(key)) {
     const drawn = drawnFrames(textures,key);
     if (drawn) return drawn;
   }
-  const name = `${key}~walk`;
+  const name = key + (quiet ? '~quiet~walk' : '~walk');
   if (textures.exists(name)) return name;
   if (/^player(?:-side|-back)?$/.test(key) && textures.exists(key)) return apprenticeFrames(textures, key, name) ?? null;
   const actor = key.replace(/^party-.*-(dragon|juvenile|sylvie)(?=-side$|-back$|$)/, '$1').replace(/-(side|back)$/, '');
   if (!canStride(actor) || !textures.exists(key)) return null;
   const src = textures.get(key).getSourceImage() as HTMLImageElement, W = src.width, H = src.height, side = key.endsWith('-side');
-  const build = buildOf(actor), PAD = build.beast ? 44 : 14;
+  const build = buildOf(actor), folk = fitOf(actor), count = folk ? STEPS : FRAMES;
+  const PAD = build.beast ? 44 : folk && side && !folk.half ? 36 : folk && !side ? 26 : 14;
   const b = boxOf(key, src, W, H), fw = b.w + PAD * 2, fh = b.h + PAD;
   // 少年龍展翼後單行可能超過舊手機的 2048 貼圖上限。
-  const columns = fw * FRAMES > 2048 ? FRAMES / 2 : FRAMES;
-  const el = document.createElement('canvas'); el.width = fw * columns; el.height = fh * FRAMES / columns;
+  const columns = folk ? 6 : fw * FRAMES > 2048 ? FRAMES / 2 : FRAMES;
+  const el = document.createElement('canvas'); el.width = fw * columns; el.height = fh * count / columns;
   const g = el.getContext('2d')!; g.imageSmoothingQuality = 'high';
-  for (let i = 0; i < FRAMES; i++) {
+  for (let i = 0; i < count; i++) {
     const x = (i % columns) * fw, y = Math.floor(i / columns) * fh;
     g.save(); g.beginPath(); g.rect(x, y, fw, fh); g.clip(); g.translate(x + PAD, y + PAD / 2);
-    if (build.beast) dragonStep(g, src, b, side, i, FRAMES);
+    if (folk) paint(g, src, b, folk, side, key.endsWith('-back'), i, quiet);
+    else if (build.beast) dragonStep(g, src, b, side, i, FRAMES);
     else (side ? drawSide : drawFront)(g, src, b, build, pose(i));
     g.restore();
   }
@@ -87,7 +90,7 @@ export function strides(textures: Phaser.Textures.TextureManager, key: string): 
   if (!tex) return null;
   tex.add('__BASE', 0, 0, 0, el.width, el.height);
   // 格子裡只存身體附近的像素，但對齊方式和原圖完全一樣
-  for (let i = 0; i < FRAMES; i++) tex.add(i, 0, (i % columns) * fw, Math.floor(i / columns) * fh, fw, fh)!.setTrim(W, H, b.x - PAD, b.y - PAD / 2, fw, fh);
+  for (let i = 0; i < count; i++) tex.add(i, 0, (i % columns) * fw, Math.floor(i / columns) * fh, fw, fh)!.setTrim(W, H, b.x - PAD, b.y - PAD / 2, fw, fh);
   return name;
 }
 
@@ -136,9 +139,9 @@ function drawFront(g: CanvasRenderingContext2D, src: HTMLImageElement, b: Box, k
   g.translate(0, lift); g.transform(1, 0, p.lead * 0.022, 1, -p.lead * 0.022 * hem * 0.6, 0);
   g.drawImage(src, b.x, b.y, b.w, hem, 0, 0, b.w, hem);
 }
-/** 換上這一格；沒有步伐可用時回傳 false，由呼叫的人改用原本的搖晃 */
-export function stepTo(img: Phaser.GameObjects.Image, key: string, frame: number): boolean {
-  const name = strides(img.scene.textures, key);
+/** 換上這一格；沒有步伐可用時回傳 false，由呼叫的人保留原來的朝向圖 */
+export function stepTo(img: Phaser.GameObjects.Image, key: string, frame: number, quiet = false): boolean {
+  const name = strides(img.scene.textures, key, quiet);
   if (!name) return false;
   if (img.texture.key !== name || Number(img.frame.name) !== frame) img.setTexture(name, frame);
   // 貼上逐格圖後，已沒有角色引用這個方向的臨時步態。

@@ -3,7 +3,7 @@ import { TownPaths } from '../../../assets/map/footpaths/paths.ts';
 import { prepareTerrace, takeTerrace, terrace } from '../../../assets/map/watch050/terrace.ts';
 import { sheet as watchSheet } from '../../../assets/map/watch050/layout.ts';
 import { atGate } from '../../../assets/map/living049/gate.ts';
-import { TileDraft, groundKeys } from '../../../assets/map/kingdom048/draft.ts';
+import { TileDraft, groundKeys, groundPlan, nextFrame } from '../../../assets/map/kingdom048/draft.ts';
 import { EdgeWork, fixedCanvas } from '../../../assets/map/kingdom048/edge.ts';
 import { MapTextures } from '../../../assets/map/kingdom048/residency.ts';
 import { PlantLayout } from '../../../assets/maps/turns/planting.ts';
@@ -57,10 +57,13 @@ export function cityGate(home: boolean) {
 
 let held: Art | null = null;
 /** 地面、樹石與橋：第一次走進王國時載入，之後一直留著 */
-export async function landArt(): Promise<Art> {
+export async function landArt(prime?: (art: Art) => Promise<void>): Promise<Art> {
   if (held) return held;
   const art: Art = {};
-  await Promise.all(LAND_ART.map(async (k) => { const img = await loadImage(roadFile(k)).catch(() => null); if (img) art[k] = img; }));
+  const load = async (k: string) => { const img = await loadImage(roadFile(k)).catch(() => null); if (img) art[k] = img; };
+  const base = new Set(['ground-grass', 'ground-snow', 'ground-dirt']);
+  const ground = Promise.all([...base].map(load)).then(() => prime?.(art));
+  await Promise.all([ground, ...LAND_ART.filter(k => !base.has(k)).map(load)]);
   if (!art['ground-grass'] || !art['ground-dirt']) throw new Error('王國的地面沒有下載完整');
   return (held = art);
 }
@@ -105,8 +108,10 @@ export class Country {
   private ground: Ground;
   private tiles = new Map<string, Image>();
   private readonly edge = new EdgeWork();
-  private readonly draft = new TileDraft(key => this.lay(key));
+  private readonly draft = new TileDraft((key, background) => this.lay(key, background));
   private readonly layout = new PlantLayout();
+  private lastView?: { x: number; y: number };
+  private resumeTile = () => this.draft.resume();
   private groves = new Map<string, Image[]>();
   private span = 0;
   private wanted = new Set<Fixture>();
@@ -126,11 +131,11 @@ export class Country {
     }, fixture ? src.width * src.height * 4 : 0);
   }
 
-  constructor(private scene: Phaser.Scene, private realm: Realm, art: Art, tales: () => readonly Tale[], marks: readonly Mark[], private still: boolean, private density: number, party: ConstructorParameters<typeof Sight>[1], private shadows: Shadows) {
+  constructor(private scene: Phaser.Scene, private realm: Realm, art: Art, tales: () => readonly Tale[], marks: readonly Mark[], private still: boolean, private density: number, party: ConstructorParameters<typeof Sight>[1], private shadows: Shadows, first?: Ground) {
     this.relief = new Relief(realm, TILE, routeWeight);
     this.sight = new Sight(scene, party);
     this.paths = new TownPaths(realm);
-    this.ground = new Ground(realm, art);
+    this.ground = first ?? new Ground(realm, art);
     // 地面與岸線由 Ground 直接取原圖烘製，不必再放一份到 Phaser。
     for (const [k, img] of Object.entries(art)) {
       const id = 'land-' + k;
@@ -237,13 +242,13 @@ export class Country {
     }
     return frame;
   }
-  private *lay(key: string): Generator<void, void> {
+  private *lay(key: string, background: boolean): Generator<void | typeof nextFrame, void> {
     const [i, j] = key.split('/').map(Number) as [number, number], id = `soil-${key}`, { scene } = this;
     if (!scene.textures.exists(id)) {
-      const soil = yield* this.ground.layers(i, j);
+      const soil = yield* this.ground.layers(i, j, background);
       yield;
       const projected = this.relief.project(soil, i, j);
-      yield;
+      yield nextFrame;
       fixedCanvas(scene.textures, id, projected);
     }
     const img = scene.add.image(i * TILE + TILE / 2, j * TILE + TILE / 2, id).setDepth(-10);
@@ -288,12 +293,13 @@ export class Country {
     }
     for (const k of groundKeys(x, y, w, h, 80, TILE)) if (!this.tiles.has(k)) this.draft.finish(k);
     // 每次查視野時，地磚和一整排樹可能同時要補。保留必畫範圍，外圍改分幀準備。
+    const plan = groundPlan(x, y, w, h, TILE, this.tiles, this.lastView);
+    this.lastView = { x, y };
     this.edge.plan(
       canopy(box, this.span, TILE, 96).filter(k => !this.groves.has(k)),
-      this.draft.keep(groundKeys(x, y, w, h, 330, TILE).filter(k => !this.tiles.has(k))),
+      this.draft.keep(plan.queue, plan.buffer),
     );
-    const keep = new Set(groundKeys(x, y, w, h, 800, TILE));
-    for (const k of [...this.tiles.keys()]) if (!keep.has(k)) this.drop(k);
+    for (const k of this.tiles.keys()) if (!plan.keep(k)) this.drop(k);
     for (const f of this.fixtures) {
       const close = nearby(box, f, this.wanted.has(f));
       if (close) this.wanted.add(f); else this.wanted.delete(f);
@@ -389,7 +395,7 @@ export class Country {
   }
   /** 樹梢隨風輕擺；遮擋只淡化在人物輪廓內 */
   update(time: number, party: Party): void {
-    if (!this.draft.resume()) this.edge.step(this.plant, this.draft.start);
+    this.edge.step(this.plant, this.draft.start, this.resumeTile);
     const cam = this.scene.cameras.main, view = cam.worldView;
     for (const [f, item] of this.built) {
       const { img, name } = item;

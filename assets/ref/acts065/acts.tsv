@@ -1,0 +1,633 @@
+﻿識別碼	年級	類別	地點	幕次	標題	任務段	節點	有中文節點	本篇中文欄	關聯欄	用語提示	口吻提示	候選欄	內容指紋
+ch-g0-last-line	3	主線	長明城	章檔	書上的字不見了	8	101	101	141	33	1	2	3	33cc7fe73570a02a
+ch-g3-millstone-wall	3	主線	石磨鎮	章檔	糧倉牆上的數字	2	79	78	133	16	0	2	2	f9f4094600a3fe03
+m3-line-46	3	主線	石磨鎮	2	一百車麥子	6	119	116	275	18	0	3	3	602be3a99a1cbfb4
+m3-stone-measure	3	主線	石磨鎮	3	市場角落的凹洞	4	71	70	156	5	0	0	0	22f66b1fe397a6bc
+m3-black-white	3	主線	石磨鎮	4	投麥粒那一晚	5	108	106	242	15	1	0	1	17ccdbba4d0c7cc8
+q3-three-lines	3	主線	石磨鎮	5	艾妲的歌少一句	4	68	68	132	28	0	0	0	e30b60ce3d9f0223
+q3-black-grain	3	主線	石磨鎮	6	口袋裡的黑麥粒	2	71	69	131	5	0	3	3	552370f0e3f9276d
+m3-sky-slip	3	主線	石磨鎮	7	十格都寫晴	4	68	66	204	4	0	2	2	a5b67ae00ddf5099
+m3-town-book	3	主線	石磨鎮	8	架子上的一張借條	3	78	77	182	5	0	0	0	b895e4fd8a0e5d1d
+m3-growing-granary	3	主線	石磨鎮	9	糧倉裡的鬼	7	124	122	295	25	0	2	2	9dd61cd4e6f11a02
+m3-rope-count	3	主線	石磨鎮	10	單子上寫著夠	4	79	78	182	5	0	0	0	62344d200486215f
+m3-rider-north	3	主線	石磨鎮	11	湯瑪的第三封信	5	133	126	292	31	0	0	0	5522f57d300ca13a
+m3-empty-bowl	3	主線	石磨鎮	12	有人坐過那張凳子	4	71	68	176	4	1	0	1	192a36adec9b7f8d
+ch-g3-harbor-bowl	3	主線	三燈港	章檔	第五個碗	6	92	89	202	51	0	0	0	7270d4aeb19eca9d
+m3-thirty-one-boats	3	主線	三燈港	2	三十一條船和一張籤	4	60	59	172	4	1	0	1	a8e2f87ad2b9fe5f
+m3-ship-that-waits	3	主線	三燈港	3	不靠岸的船	5	137	134	269	61	0	1	1	09068d48486d02bf
+m3-thirty-seven-lamps	3	主線	三燈港	4	三十七家的燈	3	58	57	165	4	0	1	1	473974ce1f0de1fb
+m3-said-river-mouth	3	主線	三燈港	5	河口是我亂說的	5	66	64	157	5	0	2	2	c26b1135b23ae884
+m3-blank-column	3	主線	三燈港	6	少一行的船牌	5	130	128	272	50	0	2	2	559baa7d6fc69d49
+m3-new-year-table	3	主線	三燈港	7	圍爐桌上的五個碗	4	61	59	150	6	0	0	0	9f7a68fb86d562f1
+m3-fourth-post	3	主線	三燈港	8	第四個停船的地方	5	107	105	262	45	1	1	2	3c80abc2a06a6920
+m3-sixteen-years-late	3	主線	三燈港	9	陪芬恩上大船	5	161	157	281	26	0	3	3	b56a09e1e0c26dc3
+m3-two-long-planks	3	主線	三燈港	10	最後兩根長木頭	4	64	63	171	5	0	0	0	d2008e51b8f2192b
+m3-lamps-by-turns	3	主線	三燈港	11	港口的孩子輪流守燈	6	55	53	144	5	0	0	0	93bee8ec4495cc39
+ch-g3-missing-sign	3	主線	岔路旅店	章檔	找回第六支路標	7	77	76	212	43	0	2	2	7d01bdf2049157e1
+m3-five-roads	3	主線	岔路旅店	2	羅德修的五條大路	5	65	64	182	5	1	1	2	f8cdaa9b8fef4df1
+m3-singing-road	3	主線	岔路旅店	3	唱著歌找里程石	7	125	123	296	65	0	2	2	eba1f72d32a79c99
+m3-eighteen-letters	3	主線	岔路旅店	4	換馬亭的十八封信	6	125	121	290	29	0	1	1	45b553238657ab3a
+q3-always-east	3	主線	岔路旅店	5	老客人的椅子	4	57	55	139	39	0	0	0	8c22d5e8ab59971e
+m3-linnie-letter	3	主線	岔路旅店	6	林妮送來大書記的信	5	70	69	156	4	0	1	1	e0208e264ddaa1bc
+m3-sign-gone	3	主線	岔路旅店	7	第六支路標不見了	6	152	148	324	78	0	0	0	e211141aa4c8b1ea
+m3-what-to-write	3	主線	岔路旅店	8	路牌上該寫什麼	7	125	119	283	19	0	0	0	b912eca4e812cb5c
+m3-second-letter	3	主線	岔路旅店	9	哈洛自己寫了一封回信	6	48	47	154	4	1	0	1	ad7f6120152500fc
+m3-third-guest	3	主線	岔路旅店	10	第三位客人的斗篷	6	68	66	142	5	0	0	0	7aa50058f6c7735b
+ch-g3-eleventh-chime	3	主線	風鈴哨塔	章檔	第十一個風鈴	6	145	142	283	49	0	4	4	025b9ce11fea395e
+m3-walking-griffin	3	主線	風鈴哨塔	2	走路的獅鷲	6	121	118	275	43	0	1	1	2bce46200ab0496d
+ch-g3-never-out	3	主線	東境哨站	章檔	找綁布條的女人	6	125	123	248	49	0	5	5	1ef3666c86e0d28d
+m3-eleventh-ring	3	主線	風鈴哨塔	4	解開第十一個風鈴	6	121	116	253	36	0	2	2	0377fc9b80273d10
+m3-four-small-things	3	主線	東境哨站	5	大地圖上的四條線	5	93	90	227	33	0	4	4	6d16f87760b68b05
+m3-thirty-steps	3	主線	東境哨站	6	三十步外的雪堆	4	92	89	178	4	0	3	3	eca0e967e58a1e71
+m3-ten-steps	3	主線	東境哨站	7	走到第十步	4	88	86	170	6	0	1	1	40e33df64514aa67
+m3-banked-fire	3	主線	東境哨站	8	封好的爐火	3	78	76	175	4	0	0	0	6acf723539270094
+m3-home-lamps	3	主線	東境哨站	9	數到第四十一盞燈	2	87	86	170	5	0	0	0	9aba91bc7ebf7601
+ch-g4-eighth-well	4	主線	七井礦場	章檔	第八口井的水最甜	4	118	117	183	61	0	1	1	a478e092c723ddb9
+m4-thirty-sacks	4	主線	七井礦場	2	達克留著綁袋子的麻繩	4	99	99	175	48	0	1	1	5f43d50f1bb92d09
+m4-walking-beam	4	主線	七井礦場	3	舊梁站起來走掉了	4	98	97	175	52	0	1	1	b8b5e29b431762b1
+m4-easy-sums	4	主線	七井礦場	4	伙房把帳交給學徒算	4	89	89	169	60	1	0	1	50bba8a16a54ab50
+m4-one-spoon	4	主線	七井礦場	5	米菈家的秤少了一勺	4	85	84	186	61	0	1	1	a87deec57ae4135c
+m4-read-aloud	4	主線	七井礦場	6	學徒當眾念出領糧單	3	92	91	162	53	0	0	0	8af7c27220b6162a
+m4-three-sacks	4	主線	七井礦場	7	天沒亮有人搬走三袋	4	77	76	167	60	0	1	1	81a44e8d5113e70a
+m4-month-of-water	4	主線	七井礦場	8	學徒替米菈家挑水	4	93	92	193	67	1	1	1	ed96b6167cdc4590
+m4-thumbprints	4	主線	七井礦場	9	四十八戶在井邊按手印	4	80	79	171	65	0	0	0	e80c2bca808eee84
+ch-g4-flour-bin	4	主線	晚鐘號	章檔	燈船的麵粉桶是空的	4	69	69	125	58	0	0	0	0815e36016cbd9ec
+m4-white-line	4	主線	晚鐘號	2	船邊畫著一道白線	4	75	73	149	51	0	0	0	712aa4401ab76e61
+m4-behind-door	4	主線	晚鐘號	3	燈室門後有人教燈語	4	85	85	156	58	0	0	0	89aebba890e3acf7
+m4-moth-lamp	4	主線	晚鐘號	4	大蛾吃掉一半的燈光	4	57	56	162	61	0	0	0	33be48fd7bf74c86
+m4-half-sentence	4	主線	晚鐘號	5	學徒半夜打完那句話	3	75	75	112	48	0	3	3	98d074fd943cd55c
+m4-one-seat	4	主線	晚鐘號	6	拉斯的船還剩一個位子	4	71	70	140	51	0	0	0	4717229715d62c01
+m4-wax-seal	4	主線	晚鐘號	7	門縫推出一本燈語表	3	65	65	165	57	0	0	0	8e1f4694600e4abb
+ch-g4-clean-paper	4	主線	羊皮紙坊	章檔	紙坊把舊紙刮得雪白	4	97	96	152	56	0	2	2	6790782b38355d07
+m4-same-word	4	主線	羊皮紙坊	2	地窖的老先生只寫一個字	3	92	92	144	57	0	1	1	7627a46f6bf73f99
+m4-twelve-years	4	主線	羊皮紙坊	3	老先生背箱子走了十二年	3	88	88	163	59	0	1	1	40b643951a02d147
+m4-scraped-sheep	4	主線	羊皮紙坊	4	碎皮縫的羊叫人刮牠	4	77	76	144	60	0	3	3	0dbea95aecb362af
+m4-waiting-cabinet	4	主線	羊皮紙坊	5	諾拉把一櫃紙排到最後	3	77	77	136	52	0	1	1	e2533f233c21d579
+m4-half-rubbing	4	主線	羊皮紙坊	6	諾拉只給學徒看半句話	3	79	79	161	56	0	2	2	23896350c466b7f1
+m4-read-to-him	4	主線	羊皮紙坊	7	老先生問空白寫什麼	3	76	76	121	49	0	2	2	d50fa1f7a69fe294
+m4-empty-racks	4	主線	羊皮紙坊	8	諾拉坐上運紙的車	4	74	72	156	60	1	3	4	e4cacb80c0f0d353
+m4-unscraped-sheet	4	主線	羊皮紙坊	9	師傅送一張沒刮過的紙	4	97	95	149	55	0	3	3	ccd4fde84abd6e4b
+ch-g4-unseen-river	4	主線	雲上牧場	章檔	羊走到看不見的河邊	4	89	89	155	58	0	1	1	8043dd3f2f65cdfe
+m4-sunny-tomorrow	4	主線	雲上牧場	2	路過的女人說會放晴	4	90	89	160	55	0	1	1	dc28a5c1797552ba
+m4-dry-the-lambs	4	主線	雲上牧場	3	巴肯教學徒擦乾小羊	4	83	82	175	49	0	1	1	9dc6b227374b0430
+m4-extra-boots	4	主線	雲上牧場	4	牧場的靴子自己走了	4	93	91	157	52	0	0	0	d04770a67661433a
+ch-g4-grass-boat	4	主線	舊渡口	章檔	舊渡口的船停在草地上	4	91	91	149	66	0	4	4	a177066039b65bef
+m4-boot-mender	4	主線	舊渡口	2	補靴子的老兵罵一條船	4	97	96	160	48	2	1	3	1539aa1526b404e2
+m4-two-maps	4	主線	舊渡口	3	兩張地圖上的河搬了家	4	85	84	170	52	1	1	2	ba422851fd7c4966
+m4-five-slips	4	主線	舊渡口	4	學徒拿五張紙條對人	4	83	83	164	46	1	2	3	25e227793410bea8
+m5-three-letters	5	主線	長明城	2	三封沒寄的信	4	80	79	170	5	0	1	1	6dff613fbab644f4
+ch-g5-empty-chair	5	主線	北倉鎮	章檔	司庫的空椅子	4	64	63	139	9	0	0	0	c92b7fd6aaf304d2
+m5-red-rope	5	主線	北倉鎮	2	紅繩後面的路	3	61	61	159	6	0	1	1	809a9fe2aaaf5837
+ch-g5-silent-granary	5	主線	無聲穀窖	章檔	葛蘭大人的帳本	6	103	101	269	36	2	3	5	059c498b2c1acc5b
+m5-snowbound	5	主線	無聲穀窖	2	大雪封山	5	111	110	317	58	0	2	2	77931e31be4b989c
+m5-one-more-scoop	5	主線	無聲穀窖	3	每戶多交一勺	3	61	61	182	4	0	1	1	eff626c67384aa77
+m5-average-sixteen	5	主線	無聲穀窖	4	平均十六袋	5	76	74	254	42	0	3	3	878ebaaf662d9e84
+m5-looks-full	5	主線	無聲穀窖	5	下層窖的麥袋牆	5	81	78	226	59	0	2	2	b42b88094db5eec0
+m5-count-together	5	主線	無聲穀窖	6	最冷的一夜	6	167	156	451	61	0	4	4	84a71876bb29d92e
+m5-why-not-grab	5	主線	無聲穀窖	7	為什麼不搶	4	87	82	181	6	0	3	3	8ed9fb0aec9897cc
+ch-g5-cliff-line	5	主線	雷痕崖	章檔	那天到底有沒有打雷	4	78	76	230	50	0	2	2	39f76c2b44edaafc
+m5-bells-go-home	5	主線	雷痕崖	2	守鈴老人抱鈴回家	4	76	75	179	3	0	0	0	24405a0c182eb649
+m5-eight-bells	5	主線	雷痕崖	3	八個借來的鈴	6	113	108	306	55	0	2	2	0d0dcdb16ebd88a3
+m5-unlit-hill	5	主線	雷痕崖	4	沒有點火的北山頭	5	85	83	262	27	0	5	5	9a7cd256be8e73cf
+m5-back-of-the-slip	5	主線	雷痕崖	5	天氣籤的背面	5	107	105	276	72	0	2	2	7fd8610830d88850
+m5-bridge-hat	5	主線	雷痕崖	6	橋上那頂帽子	4	78	77	165	3	2	0	2	7a788b1cacb633ee
+m5-our-own-lamp	5	主線	雷痕崖	7	三座山頭的燈約	5	106	103	267	33	1	1	2	4947b6228900830c
+m5-is-there-wind	5	主線	雷痕崖	8	外面有風嗎	4	75	72	171	3	0	2	2	6055e3cf263a14d9
+ch-g5-missing-word	5	主線	封印書庫	章檔	書庫裡的急信	5	79	75	252	83	1	5	5	a600f7254e5d0bf5
+m5-give-back-my-words	5	主線	封印書庫	2	幫舊紙找主人	6	91	89	273	38	0	0	0	7ef888bf39223e4e
+m5-three-spoons	5	主線	封印書庫	3	三匙抄成三碗	5	55	55	185	3	0	2	2	e6ed130c2e6fc1c2
+m5-thirty-seventh	5	主線	封印書庫	4	重抄那一夜的信	6	101	98	280	18	1	2	2	322e9e00440af902
+m5-three-hundred	5	主線	封印書庫	5	桌上的三百封信	5	59	58	170	3	0	0	0	fe9c4441ba65be6a
+m5-not-one-wrong	5	主線	封印書庫	6	三百二十六張告示	6	92	89	267	28	0	0	0	931d5d13fc977b0d
+q5-endless-list	5	主線	封印書庫	7	抄不完的名單	5	50	50	168	13	0	1	1	70d4f3f2f709bf8b
+m5-airing-day	5	主線	封印書庫	8	搶救書庫的舊書	5	86	81	257	37	0	1	1	00ed518ffbc6f2ba
+m5-seventeen-slips	5	主線	封印書庫	9	十七張待查	4	42	42	175	3	0	0	0	c3c6aadc2abef91a
+m5-nine-wrong-copies	5	主線	封印書庫	10	抄錯的退咳藥方	5	52	51	167	3	0	1	1	4a25e90b81d5843f
+m5-window-room	5	主線	封印書庫	11	書塔有窗的房間	5	54	53	164	3	0	2	2	9ac0ea3e0fb14d6d
+ch-g5-low-tide	5	主線	回頭礁	章檔	船長沒還的燈語簿	6	102	98	195	86	0	2	2	77e90b44c48d4118
+m5-how-long-dark	5	主線	回頭礁	2	岸上的燈說了什麼	6	81	79	245	43	0	1	1	a0a32b6e815017da
+m5-thirty-seven-lamps	5	主線	回頭礁	3	三十七種打燈法	4	59	58	165	3	0	0	0	69f70dbac570ad18
+m5-crossed-out-name	5	主線	回頭礁	4	名單上畫掉的一行	4	64	63	151	3	0	1	1	054fccd0a0f7d521
+ch-g5-river-moved	5	主線	東橋遺址	章檔	河搬走了	6	93	91	227	44	0	3	3	e61c13adad684294
+m5-left-hand-sun	5	主線	東橋遺址	2	伊達阿嬤找不到門	5	63	63	149	3	1	0	1	6b16d84e6115d6d8
+m5-still-holding	5	主線	東橋遺址	3	斷橋下的石巨人	6	98	91	268	51	0	4	4	ab83c6657fb6fbbf
+m5-same-winter	5	主線	東橋遺址	4	桌上的五份紀錄	6	77	75	212	14	0	3	3	f7a083eb89e63f95
+m5-fifty-five-days	5	主線	東橋遺址	5	朵兒念出畫掉的名字	6	64	64	161	3	0	0	0	1a17f9503862d195
+ch-g6-open-tower	6	主線	衡塔	章檔	衡塔的麥子堆到屋頂	4	87	84	145	53	1	0	1	a4f3511ca61fffe2
+m6-forty-sacks	6	主線	衡塔	2	一夜少了四十袋	3	71	71	161	51	0	1	1	28e94c35b5c83b06
+m6-broken-leg	6	主線	衡塔	3	扛著麥子逃走的一家	4	72	71	171	47	0	1	1	439dc9dd18095ae8
+m6-nine-days-grain	6	主線	衡塔	4	葛蘭算出九天的糧	2	62	62	152	42	0	2	2	bb28771484df06ff
+m6-one-list	6	主線	衡塔	5	一本簿子記不完兩千人	4	69	69	174	45	0	0	0	3c88b6893343091a
+m6-own-walls	6	主線	衡塔	6	湯瑪把數目寫在牆上	4	60	59	157	44	0	0	0	9571f2b097b2ccc2
+m6-eighty-rings	6	主線	衡塔	7	兩千人分成八十圈	4	67	66	175	55	0	1	1	35879432eb4ec8d4
+m6-nine-short	6	主線	衡塔	8	還有九袋沒有回來	4	67	67	169	43	0	4	4	42b59d5460fb6928
+m6-bread-first	6	主線	衡塔	9	蘿絲切給葛蘭的麵包	4	71	71	178	51	0	0	0	c8788c4ecc0bc438
+m6-three-keys	6	主線	衡塔	10	三把鑰匙交給三個人	4	85	81	191	48	0	1	1	b07571d7b50a8e14
+ch-g6-no-winter-road	6	主線	星塔	章檔	冬天不准上星塔	3	72	71	124	59	0	2	2	2dcd7e70bc8df0b6
+m6-market-stone	6	主線	星塔	2	站在市集石頭上喊	4	65	65	137	39	0	2	2	bdddd8fd6cda6ae6
+m6-oscar-bridge	6	主線	星塔	3	斷了一隻手的奧斯卡	4	66	66	133	51	1	2	3	bb0ad823acc1a120
+m6-great-wind-chart	6	主線	星塔	4	伊蓮讀到大風九日	4	76	76	138	54	0	0	0	77bded23bdde4ae2
+m6-first-fire	6	主線	星塔	5	伊蓮自己點了警火	4	68	67	134	47	1	0	1	e5242b62c3101077
+m6-two-fewer	6	主線	星塔	6	山上只少了兩盞燈	4	57	56	142	47	0	1	1	b6e442e804196ed4
+m6-question-day	6	主線	星塔	7	問塔日的門打開了	4	67	67	154	45	0	1	1	dc0ef49bac17a4ac
+m6-who-cried	6	主線	星塔	8	蛋裡聽見有人哭	4	68	68	141	44	0	1	1	cf340ca9d7f19bc7
+ch-g6-window-room	6	主線	書塔	章檔	書塔那間有窗的房間	3	87	86	149	50	0	0	0	fcec52e40cbe2243
+m6-hundred-copies	6	主線	書塔	2	錯字也抄了一百份	4	92	91	174	39	0	0	0	015e3f7164f684bb
+m6-ten-days	6	主線	書塔	3	你念他抄的十天	4	80	79	163	47	1	2	2	a024cad1cbd5fff9
+m6-eleven-names	6	主線	書塔	4	床板後面十一個名字	4	83	83	161	47	1	1	2	fc05c3c9842e5a77
+m6-not-allowed	6	主線	書塔	5	老師不准我們問	3	75	75	156	44	0	0	0	8cc9106796a8e3cd
+m6-not-one-less	6	主線	書塔	6	五個人簽下的假話	3	52	52	132	51	2	0	2	f4767ee3e1fee10a
+m6-thirty-nine	6	主線	書塔	7	賽勒斯叫出三十九個人	2	64	64	136	43	2	1	3	6c4431b2461e45e0
+m6-no-answer	6	主線	書塔	8	你一句也答不出來	3	66	65	141	44	0	2	2	cc214e03e51e52ea
+m6-fold-corner	6	主線	書塔	9	急信摺角上的名字	3	52	52	123	46	0	2	2	deb6deb4a5f27662
+m6-burned-soup	6	主線	書塔	10	希爾薇留下的一鍋湯	4	81	81	156	47	0	2	2	713475705e502f1d
+m6-name-by-name	6	主線	書塔	11	去找牆上那十一個人	5	47	47	168	49	0	7	7	77a40c6f345e8ce3
+ch-g6-eight-ships	6	主線	潮塔	章檔	潮塔的八條大船	4	75	74	167	51	2	2	4	9915a7d05626ba15
+m6-thirtieth-name	6	主線	潮塔	2	寫到第三十個名字	4	80	80	170	43	1	2	3	c06472edf42252d9
+m6-twelve-years	6	主線	潮塔	3	瑪芮寫了十二年名單	2	72	72	150	55	0	2	2	2d9eff7b07939420
+m6-one-ninety-one	6	主線	潮塔	4	蒂莉數出一百九十一人	4	82	81	190	52	0	1	1	7d786e25eb7c9448
+m6-first-hello	6	主線	潮塔	5	潮塔的燈又亮了	4	99	98	190	49	0	2	2	5dbd7b5753aa5233
+ch-g6-whose-order	6	主線	路塔	章檔	羅德問是誰下的令	5	87	86	164	56	1	1	2	823e93096226d8f8
+m6-four-villages	6	主線	路塔	2	四個村子一戶一戶問	5	92	90	184	57	1	2	3	170aaf1a1c15b6de
+m6-i-do-not-agree	6	主線	路塔	3	羅德交出關門的鑰匙	4	88	88	191	53	0	4	4	65c55cb1f21b1a54
+m6-beside-the-gate	6	主線	長明城	12	希爾薇走回長明塔	7	105	105	225	41	0	1	1	cc21545a9edbb500
+ch-g7-our-side-latch	7	主線	梨坡關	章檔	門閂在我們這一邊	2	97	97	170	47	0	1	1	d786f0ce1c3761bd
+m7-boot-circles	7	主線	梨坡關	2	羅德對著白喊名字	4	91	89	169	50	0	2	2	825704a51f3065ff
+m7-count-yourselves	7	主線	梨坡關	3	葛蘭叫大家自己數	4	86	86	188	49	0	0	0	a646b3bbb06ad3b5
+ch-g7-two-say-the-same	7	主線	晚梨村	章檔	兩個人說得一樣	2	96	93	160	50	0	1	1	f3ea6f5e44bce0a5
+m7-blank-slips	7	主線	晚梨村	2	康拉送來從缺單	3	113	112	200	48	0	2	2	a053c14820c9968e
+m7-wrote-alone	7	主線	晚梨村	3	一夜寫完二十一個名字	4	110	108	178	48	0	6	6	ff256e89180d9c5f
+m7-little-boats	7	主線	晚梨村	4	小船名冊對上了門	4	76	75	185	39	1	4	5	95dfbc2c1c98c6ff
+m7-half-name	7	主線	晚梨村	5	康拉寫下半個名字	3	80	79	176	43	1	3	4	7d799bb2bd9ac6a6
+m7-fog-bell-silent	7	主線	晚梨村	6	霧鐘那天沒有響	4	90	90	162	47	0	2	2	9b8bf6add4cd316c
+m7-read-the-road	7	主線	晚梨村	7	五百個名字寫到天亮	3	94	94	172	37	0	2	2	8cc35554d00fb4f2
+ch-g7-bread-still-hot	7	主線	灰渡	章檔	麵包還是熱的	5	58	58	146	44	0	3	3	688c11eb85c8fc87
+m7-read-doors	7	主線	灰渡	2	門上寫了五天的事	4	51	51	176	46	1	3	4	b2d1bda7f6a9e869
+m7-beds-and-boats	7	主線	灰渡	3	三百一十二人的床位	4	86	85	215	67	0	0	0	460d95f4ad90f42a
+m7-lamp-log	7	主線	灰渡	4	燈手最後一行海語	3	36	36	122	47	0	2	2	567781fd0db7a1aa
+m7-five-doors	7	主線	灰渡	5	五扇門最底下的字	4	41	41	160	48	0	3	3	37b4424b3ce396a7
+m7-river-register	7	主線	灰渡	6	渡口簿放回架子上	3	38	38	128	52	0	2	2	c49315e54f28423d
+m7-blue-door	7	主線	灰渡	7	藍門口有一雙小鞋	4	48	48	120	51	0	0	0	60d24acec9cbe766
+m7-late-ferry	7	主線	灰渡	8	芬恩去對岸接珂拉	4	44	42	108	48	0	0	0	0e4c177681e50682
+m7-before-daybreak	7	主線	灰渡	9	碼頭上念一百二十一個名字	4	84	76	228	63	3	4	7	939fa922c8e8a7d6
+ch-g7-wind-from-east	7	主線	塔前廣場	章檔	東邊起風了	2	110	110	187	58	0	2	2	6fd6cc84d450e8c1
+m7-road-signs-back	7	主線	塔前廣場	2	康拉把路標插回去	3	117	116	211	52	0	3	3	025b63a9c6eff432
+m7-empty-seat	7	主線	塔前廣場	3	瑪芮划小船回頭接人	3	123	122	206	49	1	3	3	bba4c37bc4009241
+m7-open-granary	7	主線	塔前廣場	4	葛蘭開倉煮粥	4	135	130	228	45	0	1	1	658af08fc68ec82e
+m7-nine-oclock	7	主線	塔前廣場	5	九點，桌上三樣東西	2	107	99	186	50	0	4	4	1bc3ae0b923485dd
+m7-names-on-door	7	主線	塔前廣場	6	四十幾個人頂著門	3	125	122	223	44	0	4	4	d6ae7d5c3bb6d953
+m7-who-missed-it	7	主線	塔前廣場	7	賽勒斯簽上自己的名字	3	111	111	206	45	0	4	4	d9b9da07b46ed8f5
+m7-close-from-outside	7	主線	塔前廣場	8	有人從外面關上門	3	139	137	219	49	1	3	4	23e5e50b74da39ab
+m7-last-shift	7	主線	塔前廣場	9	輪值表上空一格	4	128	122	208	54	0	3	3	d31299409d5bf878
+m7-pick-up-the-pen	7	主線	塔前廣場	10	三個空格裡的名字	4	113	113	204	34	0	4	4	271b533c5ccbb645
+ch-g7-sixth-chair	7	主線	長明塔	章檔	五位塔主都來了	2	87	87	138	56	0	0	0	e1620a0adb6b4f87
+m7-pass-the-papers	7	主線	長明塔	2	五張紙在桌上傳一圈	3	94	94	197	49	1	1	2	b86b33a011eec7e3
+m7-dragon-recites	7	主線	長明塔	3	小龍背出立誓那一夜	3	93	93	151	47	0	0	0	b2cdc3258da1266c
+m7-three-days	7	主線	長明塔	4	圓桌吵了三天	4	105	97	162	50	0	1	1	3353a5c38157ad77
+m7-two-sheets	7	主線	長明塔	5	兩張紙放過一夜	3	88	88	150	48	0	2	2	32f725c75480827b
+m7-ask-everything	7	主線	長明塔	6	大家什麼都來問他	3	79	78	152	51	0	0	0	51410ec5934dd4f0
+m7-wrong-word	7	主線	長明塔	7	黑板上那個錯字	3	84	84	150	47	0	0	0	9cb214d8e7921f07
+m7-high-chair	7	主線	長明塔	8	喝茶的人坐過高椅子	3	135	135	193	51	1	2	3	aa6cff9fc1671fe4
+m7-house-to-house	7	主線	長明塔	9	搬小凳子去問人家	4	78	77	157	51	1	0	1	09bc4a3403817ef2
+m7-old-pen	7	主線	長明塔	10	國王交出舊筆	4	105	105	168	42	0	2	2	0f982c6a8cb9d7c1
+q3-backward-knot	3	支線	三燈港		反著打的結	3	37	37	95	19	0	0	0	afe71970cd335f58
+q3-big-bear	3	支線	三燈港		船上有一隻熊	3	40	38	98	0	0	0	0	7718da86a73f64de
+q3-cheap-rope	3	支線	三燈港		丹尼的新繩子	3	56	53	119	37	0	0	0	540b02e80b8a0924
+q3-crab-school	3	支線	三燈港		補網蟹開班了	3	39	39	90	5	0	0	0	0c7c82a90dab4e99
+q3-first-nap	3	支線	三燈港		漢克睡午覺	3	38	38	89	10	0	0	0	386156a5da6d5022
+q3-five-fifths	3	支線	三燈港		魚派不見了	4	68	68	131	30	0	2	2	e252a9aacd879c60
+q3-forty-second-boat	3	支線	三燈港		第四十二條船	3	43	43	98	19	0	3	3	1a1b6acf4906a51d
+q3-fourth-bell	3	支線	三燈港		第四聲鐘	5	119	115	254	37	0	2	2	dd58730c75e4a114
+q3-half-poem	3	支線	三燈港		情詩的下半首	3	52	51	150	38	0	0	0	f4975c64b6b593e1
+q3-hat-not-lost	3	支線	三燈港		老船工不丟東西了	3	44	44	91	15	0	1	1	0ab0ba5869cc2ab6
+q3-last-boat	3	支線	三燈港		布魯諾喊過河	3	34	34	97	29	0	0	0	7ed239008ea261d6
+q3-light-box	3	支線	三燈港		瑪露要的箱子	4	72	66	145	0	0	0	0	c38abde72f27215b
+q3-loose-ropes	3	支線	三燈港		半夜鬆繩子的人	5	83	82	180	0	0	2	2	4849a010d1d23329
+q3-next-borrower	3	支線	三燈港		歐文的銅幣罐	3	92	91	202	5	0	1	1	0046597e007ae4b0
+q3-old-biscuit	3	支線	三燈港		老驢子擋住水井	3	89	82	153	0	0	0	0	9710c7fbf510e969
+q3-red-cheek	3	支線	三燈港		瑪莎的臉紅一邊	3	36	35	78	10	0	1	1	7057123776b6ca79
+q3-reed-broom	3	支線	三燈港		蘇娜的蘆花掃帚	4	109	107	274	35	0	1	1	775504a7e1e294aa
+q3-sand-castle	3	支線	三燈港		沙城比賽	3	53	52	118	5	0	1	1	0e797ec8f110cdfe
+q3-sea-on-which-side	3	支線	三燈港		海在哪一邊	3	21	21	81	5	0	0	0	b5f1e2f2584e43a6
+q3-shell-queue	3	支線	三燈港		寄居蟹等搬家	3	50	50	105	25	0	3	3	1ef9bdc43ece5079
+q3-slip-soup	3	支線	三燈港		手滑湯	4	75	75	214	0	0	2	2	24fe721b8cc4c451
+q3-soup-soap	3	支線	三燈港		會冒泡的魚湯	3	50	50	112	0	0	0	0	45dddee9001100e5
+q3-taste-of-fish	3	支線	三燈港		幼龍保管魚乾	3	41	41	88	5	0	0	0	2ab2957821087c76
+q3-two-bows	3	支線	三燈港		兩頭都是船頭	3	54	54	124	15	0	2	2	647bfe5100a26474
+q3-uneven-braids	3	支線	三燈港		蒂莉的兩條辮子	3	34	34	87	10	0	0	0	0ef0c3720a00db61
+q3-unsold-boat	3	支線	三燈港		歐文不肯賣船	3	19	19	71	15	0	0	0	208d5348a3255429
+q3-wet-prints	3	支線	三燈港		溼腳印	4	53	53	116	25	0	2	2	f78bd1823f739ba7
+q3-afraid-of-dark	3	支線	岔路旅店		怕黑的光點	3	44	44	94	0	0	0	0	9f261e14e61c123c
+q3-cough-song	3	支線	岔路旅店		全村一起咳嗽的歌	5	77	76	169	0	0	3	3	99d889ac70232443
+q3-downstream-window	3	支線	岔路旅店		珮娜洗被單	2	30	30	87	0	0	0	0	7a40c9ec8b593e33
+q3-duck-strike	3	支線	岔路旅店		鴨子不肯下水了	6	113	111	246	0	0	1	1	2809590cc18628aa
+q3-first-errand	3	支線	岔路旅店		信使馬的第一趟差事	5	117	115	255	0	0	4	4	261e5949b634baa7
+q3-fourth-passage	3	支線	岔路旅店		吹到第四段就走音	3	40	40	88	19	0	0	0	6e9364b1fd5f8d9a
+q3-gray-horse-deal	3	支線	岔路旅店		和灰馬講條件	3	50	49	96	5	0	0	0	aabc18ef1c6767dd
+q3-hat-bandits	3	支線	岔路旅店		旅店門口的強盜	4	40	39	111	0	0	1	1	8cc5d832629fb166
+q3-hide-the-boot	3	支線	岔路旅店		左靴又不見了	3	40	40	91	0	0	1	1	07c774564eff7e73
+q3-honey-at-bottom	3	支線	岔路旅店		不甜的茶	2	20	20	57	0	0	1	1	7dfcbb569c6a9187
+q3-imp-keeper	3	支線	岔路旅店		酒杯小妖來管帳	3	44	44	117	0	0	2	2	56d4d6872b626705
+q3-left-boot-guest	3	支線	岔路旅店		留下左靴的客人	3	59	58	126	0	0	0	0	6bc3f340e4060099
+q3-misplaced-letter	3	支線	岔路旅店		哈洛撿到一封信	4	39	38	108	5	0	2	2	5d2f6dcb58f7c2b7
+q3-no-marks	3	支線	岔路旅店		沒有標點的木牌	3	54	54	119	0	0	0	0	905c5b6e90ca3446
+q3-one-satchel	3	支線	岔路旅店		老信使的空信袋	3	40	40	85	0	0	0	0	558356e4aa965325
+q3-pillow-trade	3	支線	岔路旅店		換枕頭的客人	3	59	59	129	0	0	1	1	27ddcd5f5ff8d6e4
+q3-roof-whistle	3	支線	岔路旅店		屋頂上的哨子	3	44	44	107	0	0	1	1	d255577848e5a442
+q3-salt-and-sand	3	支線	岔路旅店		米洛打翻了鹽	3	41	41	105	0	0	1	1	6d8fc1a1204b10b5
+q3-straw-toll	3	支線	岔路旅店		過溪要給一根麥稈	4	59	59	134	0	0	1	1	d8212658386364b6
+q3-tall-tales	3	支線	岔路旅店		吹牛大會	5	108	104	264	0	0	1	1	07ff99e4a18a77ee
+q3-thirteenth-room	3	支線	岔路旅店		第十三號房	6	116	115	263	0	0	0	0	628796d3ea3527f1
+q3-twelve-keys	3	支線	岔路旅店		哈洛想寄一封信	3	28	28	71	0	0	0	0	cb420378fb0db8af
+q3-crying-ribbon	3	支線	東境哨站		每天早上都哭的布條	3	25	25	85	0	0	0	0	6e6624a9b1b414fa
+q3-dry-cloth	3	支線	東境哨站		淹不溼的手帕	3	52	49	118	15	0	1	1	b4a096c03d77c457
+q3-early-roll-call	3	支線	東境哨站		戰旗的早點名	4	37	36	92	10	0	0	0	87456036a7abe719
+q3-east-on-top	3	支線	東境哨站		東邊在上面的地圖	4	48	46	110	30	0	0	0	cbfb4f79e5d3ac3b
+q3-extra-button	3	支線	東境哨站		多縫的一顆釦子	2	24	24	68	0	0	0	0	1033e2260d052658
+q3-fifth-smell	3	支線	東境哨站		幼龍聞箱子	2	31	31	77	19	0	1	1	4efbc354c3ee83cc
+q3-forge-stays	3	支線	東境哨站		搬不走的爐子	2	25	24	67	0	0	0	0	1f65cb576237640c
+q3-honest-needle	3	支線	東境哨站		總是指錯的針	3	34	33	101	9	0	0	0	8885e0951a1a73b9
+q3-oar-soup	3	支線	東境哨站		多姆的涼凍	3	37	37	109	30	0	0	0	3cafd40629c536a7
+q3-one-fat-letter	3	支線	東境哨站		八封信黏在一起	3	36	35	119	24	0	1	1	82c22dc0c719f087
+q3-pot-pupil	3	支線	東境哨站		小獅鷲聽見敲鍋子	2	21	21	67	10	0	0	0	3a27ab4021992008
+q3-sixteen-soles	3	支線	東境哨站		元帥的十四雙靴底	3	28	27	86	1	0	0	0	5a675343c3a553a5
+q3-thirty-six-squares	3	支線	東境哨站		補好一條藍裙子	5	62	60	134	10	0	1	1	a3d58247de052eb5
+q3-well-rope	3	支線	東境哨站		井繩快斷了	4	60	60	132	44	0	1	1	cc440770cab1ffaa
+q3-who-goes-first	3	支線	東境哨站		誰先下哨	6	94	93	232	10	0	2	2	3a87932e8dffef1e
+q3-ahoy-downstream	3	支線	石磨鎮		朝下游喊一聲	3	41	41	97	0	0	1	1	6eca9209fb09d7cc
+q3-eight-homes	3	支線	石磨鎮		八塊還是八戶	4	60	59	138	0	0	1	1	5ba284af1f2f1ec7
+q3-error-wall	3	支線	石磨鎮		錯字牆	2	32	32	75	0	0	0	0	8b052945a9304234
+q3-ferry-goose	3	支線	石磨鎮		只肯坐船的鵝	5	112	108	240	1	0	1	1	2bda2b201398daac
+q3-first-loaf	3	支線	石磨鎮		希爾薇的第一條麵包	3	35	35	105	0	0	2	2	247867d9bea25641
+q3-fourth-leg	3	支線	石磨鎮		木馬的第四條腿	6	127	126	256	0	0	2	2	53b13eb90fe2d82e
+q3-half-boat	3	支線	石磨鎮		半船麥子	3	37	36	101	1	0	0	0	e78495d4f7145e32
+q3-held-hand	3	支線	石磨鎮		老樹人手上的鳥巢	3	43	43	96	0	0	0	0	eb2fe278cd28b2f1
+q3-high-sill	3	支線	石磨鎮		膝蓋高的門檻	4	39	39	115	1	0	0	0	aa01e887b98ef763
+q3-home-three-times	3	支線	石磨鎮		回家三次的路隊	5	80	80	173	0	0	1	1	373ed74ce45d65cc
+q3-ink-trap	3	支線	石磨鎮		小布要抓吃字怪物	5	38	38	108	0	0	1	1	a225176e9a3eb4fb
+q3-lost-ring	3	支線	石磨鎮		追回木頭圓圈	3	54	53	116	0	0	3	3	dfa6c84dc102fca3
+q3-mill-scale	3	支線	石磨鎮		磨坊的秤	4	26	25	86	10	0	0	0	6e6f3586fa43193e
+q3-not-flour	3	支線	石磨鎮		那不算麵粉	5	128	125	247	0	0	0	0	7207d027820570c7
+q3-oiled-boots	3	支線	石磨鎮		空屋門上的冬靴	6	163	158	302	0	0	3	3	3bf597e9b22a6ac4
+q3-ox-day-off	3	支線	石磨鎮		石牛的休假日	4	71	70	130	5	0	0	0	a0256436759d5953
+q3-seventeenth-brush	3	支線	石磨鎮		湯瑪找新的事做	3	39	39	91	0	0	0	0	af1f7e332c5b22ce
+q3-sill-guest	3	支線	石磨鎮		飛龍送字條	3	45	45	87	0	0	0	0	96a883a2897fcaf1
+q3-teaching-knots	3	支線	石磨鎮		艾妲教打結	2	34	34	87	1	0	1	1	2e4b07817aecd679
+q3-three-spoons	3	支線	石磨鎮		湯匙變成搖鈴	2	35	35	82	0	0	0	0	5ae7dc60f832a033
+q3-wind-cakes	3	支線	石磨鎮		奈德的果餅發霉了	3	38	35	111	0	0	0	0	fa689c31b0e78cea
+q3-griffin-landing	3	支線	風鈴哨塔		獅鷲學降落	5	88	86	247	20	0	0	0	2c79e50afcb2bd7d
+q3-leaf-says	3	支線	風鈴哨塔		問風草準不準	4	54	53	137	15	0	0	0	c73c3569b8f4f7c9
+q3-mister-east	3	支線	風鈴哨塔		洛可來塔上送帽子	2	22	20	57	0	0	0	0	2723200d1dba9bdb
+q3-ravens-friend	3	支線	風鈴哨塔		渡鴉的朋友	7	118	114	250	39	0	1	1	482301a06fa179e1
+q3-sylvie-rests	3	支線	風鈴哨塔		希爾薇放假	4	54	53	112	15	0	4	4	851a3eadb07a8703
+q3-three-sheep	3	支線	風鈴哨塔		安塞替人看羊	5	92	91	241	29	0	2	2	5aa530ab385ad15b
+q3-wind-names	3	支線	風鈴哨塔		阿嬤替風取名字	2	29	28	75	0	0	4	4	d4c83478538ff6cf
+q4-box-delivers	4	支線	七井礦場		舊箱子挨家送單子	3	55	54	107	0	0	0	0	5b44252f88c2ea1c
+q4-cart-race	4	支線	七井礦場		推車大賽	5	106	105	232	0	0	3	3	91c86771dac81478
+q4-chalk-line	4	支線	七井礦場		床腳的粉筆線	5	102	102	232	5	0	2	2	7bd2a1caf9b9a239
+q4-dented-pots	4	支線	七井礦場		芬恩的湯鍋敲凹了	2	25	25	62	0	0	2	2	f4a0135dedb6e4b6
+q4-dirk-boots	4	支線	七井礦場		達克最小的那雙靴子	2	34	34	74	0	0	2	2	41629650c1640e8e
+q4-evan-practices	4	支線	七井礦場		艾文練習說不要	4	46	46	97	0	0	0	0	2920ba0a8eae3574
+q4-granny-by-ear	4	支線	七井礦場		阿嬤用耳朵認路	5	100	99	224	0	1	2	3	e7fe57a89f195ef2
+q4-grinding-stones	4	支線	七井礦場		米菈的媽媽磨石頭	2	30	30	68	0	0	0	0	a10fa36de470c36f
+q4-horse-socks	4	支線	七井礦場		信使馬穿四隻襪子	2	23	23	62	0	0	1	1	066558486c283e05
+q4-line-boy	4	支線	七井礦場		小弟弟每天畫一條線	2	23	23	62	0	0	0	0	5340ca4e4f616bdb
+q4-miners-cook	4	支線	七井礦場		礦工輪流煮飯	5	101	101	232	0	1	3	4	f653da100d58a1d5
+q4-name-pictures	4	支線	七井礦場		名牌板上多了一顆蘿蔔	4	47	46	97	0	0	0	0	e8c60c33612b5001
+q4-night-chess	4	支線	七井礦場		棋子半夜自己走	3	49	49	96	0	0	2	2	4a29f0594af82bd2
+q4-one-bucket	4	支線	七井礦場		一桶水用幾次	4	45	45	104	0	0	6	6	b0555bf76ed99ac5
+q4-overslept	4	支線	七井礦場		全礦場睡過頭	3	55	53	122	0	0	1	1	34c6afb6da1a7c32
+q4-quiet-bird	4	支線	七井礦場		坑口的黃鳥不唱歌	3	38	38	106	0	0	1	1	bf729832ca945463
+q4-rocking-bed	4	支線	七井礦場		杭特要一張會搖的床	4	43	43	102	0	0	1	1	f41c6938ab33995e
+q4-rope-shed-crab	4	支線	七井礦場		繩子房裡有螃蟹	4	51	50	112	0	0	3	3	8e48262620e1a49d
+q4-same-rope	4	支線	七井礦場		繩子一樣長的菜圃	3	49	48	117	0	0	1	1	6d11f7ebc5f29b51
+q4-six-one-shoe	4	支線	七井礦場		六個人找一隻鞋	2	22	22	65	0	0	0	0	8aea308698a55c0b
+q4-sock-fire	4	支線	七井礦場		小羅回去拿襪子	3	48	48	109	0	0	1	1	c325611a44785fb0
+q4-spoon-tail	4	支線	七井礦場		湯匙全黏在小龍身上	3	55	55	123	5	0	0	0	bef961c1c0f1270f
+q4-tooth-in-beans	4	支線	七井礦場		牙齒掉進豆子桶	2	32	32	85	0	0	1	1	d1c295c596299dc1
+q4-torben-morning	4	支線	七井礦場		托本跟人說早安	2	23	23	61	0	0	1	1	3ed31610992346bd
+q4-ask-the-captain	4	支線	晚鐘號		不要摸船長的頭	3	35	35	94	0	0	1	1	819b18ae11e24c02
+q4-bell-company	4	支線	晚鐘號		大家輪流陪霧鐘聊天	4	36	35	105	0	0	0	0	362018b9627ca782
+q4-bottled-fog	4	支線	晚鐘號		芬恩賣瓶裝的霧	2	16	16	57	0	0	0	0	2de755dd154678b3
+q4-captain-fish	4	支線	晚鐘號		船長一天吃幾條魚	3	30	29	86	0	0	0	0	f146690e8ba3cceb
+q4-captain-storm	4	支線	晚鐘號		史東船長遇到 storm	3	28	28	92	0	0	0	0	1f2c78ff8bd57827
+q4-captains-cushion	4	支線	晚鐘號		船長的墊子沒有寄回來	2	18	18	59	5	0	1	1	3ec4d31467b63d41
+q4-dragon-in-the-fog	4	支線	晚鐘號		霧裡站著一隻大龍	3	41	41	109	0	0	2	2	13d13d2fbe532a89
+q4-early-bell	4	支線	晚鐘號		小水手把晚鐘敲早了	2	19	19	64	0	0	0	0	5c2ecd86b096a863
+q4-figurehead-song	4	支線	晚鐘號		船首像練新歌	2	17	17	60	0	0	0	0	b5aac6d98b2595ac
+q4-front-tooth	4	支線	晚鐘號		老水手少一顆門牙	3	19	19	66	0	0	0	0	3e47afdc829c3940
+q4-knocking-cook	4	支線	晚鐘號		敲船板的廚子	5	79	79	187	0	1	2	3	7410ff496cf89300
+q4-letter-on-canvas	4	支線	晚鐘號		爸爸寫在帆布背面的信	2	26	26	88	5	0	0	0	4812c7df8c3b360a
+q4-medicine-lock	4	支線	晚鐘號		拉斯切到手，藥櫃打不開	2	32	32	95	5	0	1	1	25d48fb645083836
+q4-moth-day-off	4	支線	晚鐘號		大蛾請假的那一晚	3	20	20	70	5	0	0	0	918aa6f3d0909512
+q4-new-sailor-test	4	支線	晚鐘號		新水手要找六塊刻字的木頭	6	83	82	196	0	0	0	0	75c6589774e1afeb
+q4-nico-night-off	4	支線	晚鐘號		尼可放假的晚上	2	20	20	65	0	0	0	0	33874e8562e4401b
+q4-rain-barrel	4	支線	晚鐘號		雨水桶的水被舀走九次	3	28	27	102	0	0	0	0	f02cb7d0991aca78
+q4-ten-goats	4	支線	晚鐘號		燈船來了十隻山羊	6	82	82	211	5	0	1	1	e0b2463e8eec901c
+q4-wages-in-the-net	4	支線	晚鐘號		縫進網裡的工錢	5	74	73	199	0	0	1	1	c768ad3f3937181c
+q4-wet-paint	4	支線	晚鐘號		三個漁夫坐到白漆	3	30	30	89	0	0	0	0	e898b8e921f5fb5d
+q4-cat-on-trial	4	支線	羊皮紙坊		貓三年沒抓到老鼠	4	36	36	91	9	0	0	0	9218f35a14f36e43
+q4-counting-bowls	4	支線	羊皮紙坊		小學徒接著數碗	3	29	29	83	5	0	0	0	cdb1f35e2d0ec9b5
+q4-dragon-receipt	4	支線	羊皮紙坊		小龍想要一張收條	3	33	33	73	0	0	3	3	1ddc16bc994a2bc5
+q4-foam-by-the-trough	4	支線	羊皮紙坊		水槽邊的白泡泡	5	43	43	92	0	0	1	1	9613fdeb9de1158b
+q4-follow-the-donkey	4	支線	羊皮紙坊		跟著驢子去送紙	5	99	98	221	5	0	1	1	61ea423df43b2d40
+q4-four-white-jars	4	支線	羊皮紙坊		四個沒有字的白罐子	4	37	37	88	5	0	0	0	3a03eb6c69f3aff1
+q4-gargoyle-riddles	4	支線	羊皮紙坊		石像鬼出字謎	3	44	43	120	0	0	2	2	4b1114d5449ecce3
+q4-half-eaten-order	4	支線	羊皮紙坊		訂單被咬掉一半	4	43	43	112	0	0	3	3	4330aa05dba33f10
+q4-laundry-list	4	支線	羊皮紙坊		一張洗衣單	5	96	96	226	0	0	0	0	5d7c9e76c492d960
+q4-master-lost-voice	4	支線	羊皮紙坊		師傅三天不能說話	5	98	97	233	0	0	0	0	be86fa805c2f235d
+q4-masters-drawer	4	支線	羊皮紙坊		師傅留著一抽屜小東西	3	28	28	73	0	0	0	0	e801bb538697070e
+q4-missing-dictionary	4	支線	羊皮紙坊		字書少了一本	4	42	42	93	0	0	3	3	2ae0e85023ba4314
+q4-notice-donkey	4	支線	羊皮紙坊		布告說要捉驢子	5	42	42	102	0	0	0	0	f72514824318d15b
+q4-one-and-half-bowls	4	支線	羊皮紙坊		鍋子裡少了一碗半	4	47	46	110	0	0	0	0	9e9b7105f7945aad
+q4-ox-sixty-years-late	4	支線	羊皮紙坊		石牛遲到了六十年	3	39	38	100	0	0	1	1	98cbb8761b0f6227
+q4-paper-for-the-wall	4	支線	羊皮紙坊		客人要買沒刮過的紙	3	33	33	74	0	0	1	1	652525be83639417
+q4-ring-twice	4	支線	羊皮紙坊		午餐的鈴要搖兩次	4	32	32	71	0	0	2	2	91ba60e49dec22dc
+q4-sheep-says-no	4	支線	羊皮紙坊		羊說什麼都是「不」	4	37	37	88	5	0	0	0	fa09888f26079e0b
+q4-stitched-donkeys	4	支線	羊皮紙坊		誰縫了油布上的小驢子	4	37	37	76	0	0	1	1	a06b99839a6b165e
+q4-thirty-seven-names	4	支線	羊皮紙坊		車伕的名字寫了三十七次	4	46	46	99	0	0	1	1	c0594f155baccda2
+q4-this-side-up	4	支線	羊皮紙坊		芬恩的箱子放反了	3	32	31	77	0	0	1	1	bcea0ab7f2870e7e
+q4-twelve-combs	4	支線	羊皮紙坊		十二把羊毛梳子	4	41	41	96	0	0	0	0	24e9285b2742184f
+q4-two-line-letters	4	支線	羊皮紙坊		大學徒的信只有兩句	4	34	34	101	0	0	0	0	de4d74137550b7d6
+q4-who-wastes-more	4	支線	羊皮紙坊		誰浪費得多	5	101	101	222	0	0	3	3	716697496e66384c
+q4-crab-sign	4	支線	舊渡口		歐黛的螃蟹牌子掛反了	2	24	24	63	0	1	1	2	241f6c9c03b8ec47
+q4-dragon-map	4	支線	舊渡口		小龍的地圖上湯鍋最大	3	38	37	88	0	0	1	1	b7a190f74b65ff76
+q4-dry-ditch	4	支線	舊渡口		晴天的乾溝來了水	3	33	33	92	5	0	2	2	2559a01724d264e3
+q4-fourteen-seats	4	支線	舊渡口		老兵的十四塊石頭坐滿了	4	26	26	61	0	0	1	1	68bade3f9faef5cb
+q4-fourth-bell	4	支線	舊渡口		敲第四下鐘，對岸有狗叫	3	47	47	97	0	0	1	1	a2dad80d66f89eb3
+q4-hens-ferry	4	支線	舊渡口		三隻雞不肯坐船過河	3	33	33	89	0	0	1	1	497bcb92aa9d4272
+q4-leaky-kettles	4	支線	舊渡口		芬恩的水壺每一個都漏水	2	21	21	63	0	0	0	0	195c1a34931a90b9
+q4-missing-post	4	支線	舊渡口		河岸石柱少了一根	5	77	76	188	5	0	1	1	d222172c77c4f55d
+q4-net-nest	4	支線	舊渡口		補網蟹要補有鳥窩的洞	4	40	39	84	0	0	0	0	7409dad65be9e7a2
+q4-oar-goes-west	4	支線	舊渡口		埃德抱著槳出門了	5	111	109	226	0	0	2	2	3d6282e5c7f3405d
+q4-shells-for-hens	4	支線	舊渡口		女孩不肯敲碎河蚌殼	2	29	29	60	0	0	3	3	fa48682c84457662
+q4-song-fare	4	支線	舊渡口		小龍用唱歌付船錢	3	32	31	79	0	0	0	0	50b16b9aec2ad5d8
+q4-cheese-race	4	支線	雲上牧場		起司滾了一圈又回來	3	38	38	94	0	0	1	1	93387294822e4393
+q4-cloud-home	4	支線	雲上牧場		小弟弟要帶一朵雲回家	3	35	35	83	0	0	1	1	896a442a588f97bc
+q4-dragon-sheep	4	支線	雲上牧場		小龍說牠是一隻羊	4	36	36	91	0	0	0	0	3c563ac61f6a7794
+q4-half-a-sock	4	支線	雲上牧場		女孩三年只織出半隻襪子	3	16	16	55	5	0	1	1	f015bb3b8f638b8c
+q4-half-a-trough	4	支線	雲上牧場		牧場的水槽只剩半槽水	5	100	99	202	0	0	3	3	62e39418eff3eaec
+q4-quiet-shepherd	4	支線	雲上牧場		劈柴的叔叔第一天看羊	2	26	26	60	0	0	0	0	12825f754e84a4ef
+q4-rain-words	4	支線	雲上牧場		下雨會寫字的羊	3	36	36	90	0	0	0	0	e7c9e60a2f56e9de
+q4-sheepdog-words	4	支線	雲上牧場		牧羊犬為什麼一直坐著	4	44	40	91	0	0	2	2	c3a22ac0823fd328
+q4-sheepproof-hat	4	支線	雲上牧場		芬恩做了一頂羊不吃的帽子	2	27	27	70	0	0	0	0	6710de9ea6f9b933
+q4-sleepy-ewe	4	支線	雲上牧場		牧舍那隻羊白天都在睡	2	21	21	59	0	0	1	1	afbf24fef96ae241
+q4-walking-star	4	支線	雲上牧場		北邊有一顆星星在走	4	37	37	98	5	0	0	0	0abec077de315300
+q4-wool-tree	4	支線	雲上牧場		穿羊毛的樹	5	82	81	195	0	0	1	1	236b496714d5b0ec
+q5-dog-that-waits	5	支線	回頭礁		會等人的狗	3	22	22	65	15	0	0	0	4c128bf857ad2203
+q5-grab-the-coin	5	支線	回頭礁		撈得到就送你	3	35	35	92	5	0	1	1	765a043f54258773
+q5-one-knot	5	支線	回頭礁		半夜誰划船	5	67	63	187	0	0	1	1	8454db995da2669d
+q5-one-small-dot	5	支線	回頭礁		停石的由來	3	25	25	70	19	0	1	1	9df99ddfc38b1e97
+q5-only-one-light	5	支線	回頭礁		海上有幾盞燈	3	37	37	96	24	0	0	0	697935b754607a9d
+q5-rainbow-steps	5	支線	回頭礁		踩彩虹的孩子	6	74	73	222	25	0	1	1	28abdf6b80000cb1
+q5-three-tubs	5	支線	回頭礁		三桶魚	3	34	33	90	15	0	1	1	b4cb3acda356f373
+q5-tie-your-shoe	5	支線	回頭礁		船首像學新歌	3	26	26	68	16	0	1	1	4eb40fd535411b72
+q5-two-logbooks	5	支線	回頭礁		船長的兩本簿子	5	81	80	236	28	0	2	2	1600ac7248ad56b1
+q5-upside-down-boat	5	支線	回頭礁		每年漂來的小木桶	5	84	83	187	0	0	2	2	2d021d04f9e76933
+q5-water-looks-back	5	支線	回頭礁		幼龍怕水	3	35	32	89	16	0	3	3	8a59b0d64f4431c5
+q5-you-are-late	5	支線	回頭礁		黑鳥說你遲到了	4	31	31	99	25	0	2	2	1a506d6c8f1ea07b
+q5-cloth-edge	5	支線	封印書庫		布邊上的字	3	23	23	64	0	0	0	0	62126e24e2400944
+q5-dragon-card	5	支線	封印書庫		幼龍的借書證	3	36	35	77	0	0	1	1	f03b4c52f8910b60
+q5-dragon-writes	5	支線	封印書庫		龍寫的第一個字	3	38	38	90	0	0	2	2	f821b50f27eea1fe
+q5-florys-needle	5	支線	封印書庫		諾拉學補書	3	24	24	74	0	0	0	0	ec3053d67e23a358
+q5-forty-one-keys	5	支線	封印書庫		四十一把鑰匙	3	39	38	89	0	0	0	0	5e3b7250beae167b
+q5-letter-moves-in	5	支線	封印書庫		「不」字找新家	4	29	29	93	0	0	2	2	50a4bc0c5e5d75f4
+q5-missing-dot	5	支線	封印書庫		墨方少了一個點	3	37	37	108	0	0	0	0	16917a01d071d25e
+q5-no-such-place	5	支線	封印書庫		查無此地	5	76	73	228	0	0	1	1	f559ac1039501834
+q5-purple-words	5	支線	封印書庫		諾拉桌上的白紙條	4	43	43	111	0	0	0	0	c627b40cf9998c0f
+q5-quiet-contest	5	支線	封印書庫		安靜比賽	3	32	31	99	0	0	0	0	0cadcf856c68c4c7
+q5-rainy-shoes	5	支線	封印書庫		下雨就抱鞋子	3	36	35	77	0	0	0	0	ada949eaf8876b69
+q5-returned-poem	5	支線	封印書庫		被退回的詩	3	27	26	91	10	0	0	0	2823a125a4894a3c
+q5-second-bend	5	支線	封印書庫		奇普送錯信了	3	39	37	112	0	0	0	0	3a3346d862c2a166
+q5-sleepy-joe	5	支線	封印書庫		瞌睡喬	4	52	51	124	0	0	0	0	4c8b5ae94e6ecb01
+q5-snail-knight	5	支線	封印書庫		蝸牛騎士	5	95	94	215	0	0	1	1	8dc221e7be39a5a7
+q5-tome-goes-out	5	支線	封印書庫		鎖鏈書想出門	4	37	37	107	0	0	0	0	f30d64bc9c72527d
+q5-true-hand	5	支線	封印書庫		大書記的親筆	7	97	95	224	0	0	1	1	dc1bba8db0a5234d
+q5-twice-copied	5	支線	封印書庫		洋蔥送太多了	3	19	19	69	0	0	0	0	f4e9e983ac53515e
+q5-two-pots	5	支線	封印書庫		兩鍋湯	3	24	23	82	0	0	0	0	05a478256414b71d
+q5-whose-seal	5	支線	封印書庫		華特領印章	3	41	40	102	0	0	1	1	69c54ccd3d8ce0fb
+q5-window-desk	5	支線	封印書庫		空盔甲守椅子	4	32	31	107	0	0	0	0	958f8ffe57c680e8
+q5-worm-hiccups	5	支線	封印書庫		書蠹打嗝了	5	82	81	208	0	0	2	2	a54cee6edd920c90
+q5-armor-goes-home	5	支線	東橋遺址		送盔甲回家	5	74	73	206	18	0	4	4	60814228c7224c69
+q5-burping-neighbor	5	支線	東橋遺址		會打嗝的泥	3	33	33	88	5	0	0	0	fcd277f7c816b316
+q5-cork-and-brag	5	支線	東橋遺址		最會游泳的擺渡人	3	33	32	101	24	0	0	0	7178606abcf71768
+q5-empty-shoulders	5	支線	東橋遺址		石巨人睡不著	4	29	29	97	0	0	2	2	ca02cd6c105f7c99
+q5-good-morning-giant	5	支線	東橋遺址		跟石巨人說早安	3	21	21	71	0	0	0	0	454e84f1d153932a
+q5-half-lullaby	5	支線	東橋遺址		半首搖籃曲	3	35	35	113	24	0	1	1	102b1d0327926f63
+q5-nobody-crosses	5	支線	東橋遺址		哈爾想蓋小橋	5	74	72	226	19	0	2	2	4bb6249800f030f3
+q5-not-one-missing	5	支線	東橋遺址		敏蒂巡藥包	6	103	102	235	0	0	4	4	1691a2c323819709
+q5-one-more-handful	5	支線	東橋遺址		多放一把酸葉	3	25	25	68	14	0	1	1	ede6b51cf1f3b80e
+q5-river-moved-my-field	5	支線	東橋遺址		河把我的田搬走了	3	33	31	113	20	0	0	0	83238037c7477e41
+q5-sixteen-years-wages	5	支線	東橋遺址		十六年的工錢	3	58	56	123	39	0	0	0	93be60ee4c67c136
+q5-third-layer-spoon	5	支線	東橋遺址		泥牆裡有人喊冤枉	3	36	35	109	0	0	0	0	e4488921a2358cd2
+q5-three-inn-signs	5	支線	東橋遺址		客棧三塊招牌	2	19	19	70	10	0	0	0	387b7aed040c8c29
+q5-across-the-street	5	支線	無聲穀窖		兩個對門村	4	98	95	213	0	1	3	4	45df5a488447d616
+q5-already-paid	5	支線	無聲穀窖		有人付過了	4	38	37	125	0	0	3	3	51bee9bc1a34469b
+q5-armor-fitting	5	支線	無聲穀窖		替空盔甲改肩膀	2	26	26	70	0	0	0	0	370e9330ad2d61f9
+q5-bins-that-hum	5	支線	無聲穀窖		空倉會打呼	3	36	35	106	0	0	1	1	e67194bc4ed68d54
+q5-eleven-donkeys	5	支線	無聲穀窖		十一頭驢子	6	85	83	254	0	0	2	2	22febca59d0974f7
+q5-first-grain	5	支線	無聲穀窖		地板縫裡的麥子	3	27	27	78	0	0	3	3	151017568b991df6
+q5-first-word	5	支線	無聲穀窖		米菈寫的「湯」字	3	28	28	81	0	0	2	2	10f2aa26b5c4fcb4
+q5-honest-measure	5	支線	無聲穀窖		太老實的石斗	4	92	91	204	0	0	0	0	338407acbef4e7da
+q5-kole-went-east	5	支線	無聲穀窖		寇爾往東去了	5	30	30	118	21	0	0	0	97600bed8d99ae78
+q5-miras-lamp	5	支線	無聲穀窖		米菈寫信給爸爸	4	36	34	139	34	0	1	1	52b76ee4ef778c7a
+q5-mountain-sill	5	支線	無聲穀窖		山上的高門檻	4	80	78	224	0	0	0	0	46592bb4c1a3b3dd
+q5-not-for-sale	5	支線	無聲穀窖		芬恩不賣的陶哨	3	31	31	74	0	0	1	1	87af7772b2156cb2
+q5-playing-glenn	5	支線	無聲穀窖		扮葛蘭大人	3	23	23	65	0	0	2	2	22e7c64708219a18
+q5-pot-of-beans	5	支線	無聲穀窖		一鍋豆子有幾顆	3	50	48	98	0	0	1	1	482e0c5af474e8fb
+q5-rope-cutter	5	支線	無聲穀窖		吊籃的繩子又斷了	4	72	71	182	0	0	0	0	ab0f9c4978fd24f3
+q5-straw-day-off	5	支線	無聲穀窖		稻草騎士請假	4	28	27	102	0	0	0	0	9c3f2f6d4f76e747
+q5-ten-days	5	支線	無聲穀窖		莫里帶口信	3	24	24	78	0	0	0	0	82a53d7e40a25b66
+q5-that-salt	5	支線	無聲穀窖		那鍋湯太鹹了	3	23	22	84	0	0	1	1	53f16ec51353380c
+q5-three-ladles	5	支線	無聲穀窖		三支勺子	2	36	35	102	0	0	0	0	684e1f84ad7f70e7
+q5-two-hinge-recipes	5	支線	無聲穀窖		穀窖的門又叫了	3	25	24	76	0	0	1	1	8df8e247801a235b
+q5-upside-down-guests	5	支線	無聲穀窖		地窖抓賊	3	42	42	120	0	0	1	1	8780eb162d9832d2
+q5-winch-sisters	5	支線	無聲穀窖		絞盤姊妹	3	31	31	79	0	0	0	0	e9c3447437ecbfb0
+q5-worst-dish	5	支線	無聲穀窖		最難吃的餅	3	43	42	115	0	0	3	3	b05316d8e8cc4e40
+q5-brothers-wall	5	支線	雷痕崖		兩兄弟的牆	3	18	18	80	5	0	1	1	38182656a38058f5
+q5-cians-gloves	5	支線	雷痕崖		席恩的手套	3	38	37	83	0	0	0	0	52fdc922876e84fb
+q5-crooked-hat	5	支線	雷痕崖		葛妲的歪帽子	3	35	34	76	0	0	0	0	67a383a4e8be620f
+q5-ewe-forecast	5	支線	雷痕崖		老母羊的預報	3	47	45	107	0	0	0	0	35b707de07b61e07
+q5-grays-gate	5	支線	雷痕崖		小灰逃家	4	41	41	97	0	0	3	3	56bde937d436024b
+q5-hiccup-thunder	5	支線	雷痕崖		小雷鳥學打雷	4	70	69	167	0	0	3	3	8751267ae2dc0920
+q5-hound-finds-home	5	支線	雷痕崖		石堆犬找家	4	44	44	98	14	0	0	0	40ad9711de55beeb
+q5-king-retires	5	支線	雷痕崖		國王退休	4	67	67	168	0	0	1	1	c73f47f89b979e05
+q5-lamp-on-the-cairn	5	支線	雷痕崖		石頭上的燈	3	31	31	86	0	0	1	1	dd4e4c27ae44e341
+q5-missing-wool	5	支線	雷痕崖		少掉的羊毛	5	77	76	195	0	0	1	1	f05f54a0c9d0d624
+q5-near-and-fast	5	支線	雷痕崖		艾克和席恩比走路	3	32	31	100	0	0	0	0	dd2defcd900e0c8c
+q5-no-birthday	5	支線	雷痕崖		幫亞倫找生日	3	31	31	107	0	0	3	3	7ac8b56175d08e92
+q5-one-step-late	5	支線	雷痕崖		替葛妲送襪子	5	89	83	189	0	0	2	2	b5739f741f887dee
+q5-seven-spills	5	支線	雷痕崖		鹽販翻車記	3	26	26	82	0	0	1	1	22d737729a283c7b
+q5-sir-roundbelly	5	支線	雷痕崖		圓肚爵士	4	36	35	94	0	0	1	1	61000ba4121d6b8d
+q5-sorry-donkey	5	支線	雷痕崖		向驢子道歉	4	35	33	95	0	0	2	2	5aaa094573640928
+q5-steady-shepherd	5	支線	雷痕崖		來借宿的信使	3	22	21	75	16	0	0	0	cb89c4c7b4b38b51
+q5-stranded-eel	5	支線	雷痕崖		你這條擱淺的鰻魚	3	37	37	142	0	0	0	0	b4ca426af5562605
+q5-sylvie-day-off	5	支線	雷痕崖		希爾薇放假	4	40	39	106	0	0	0	0	f61f48a6cca580e3
+q5-three-rings	5	支線	雷痕崖		芬恩找恩人	4	50	50	108	0	0	1	1	45be3065684fd284
+q5-thunder-knocks	5	支線	雷痕崖		雷鳥敲門	3	44	40	79	0	0	0	0	c0e9744392f3ec1a
+q5-turning-the-wood	5	支線	雷痕崖		托維的柴堆	3	34	34	90	0	0	1	1	64438763911d3756
+q5-who-is-missing	5	支線	雷痕崖		妮莎數羊	3	38	38	91	0	0	0	0	ae839fee784a01c7
+q6-attic-table	6	支線	星塔		把家搬上閣樓的人	4	76	76	223	5	0	2	2	cb60da66a95b9ebb
+q6-bronze-rim	6	支線	星塔		缺了一截的銅圈	6	89	88	241	5	0	4	4	163bfd1313fd40dc
+q6-every-voice	6	支線	星塔		學別人說話的年輕人	2	31	30	85	5	0	0	0	5601f2b331957e93
+q6-fat-candles	6	支線	星塔		胖蠟燭賣得太便宜了	3	35	34	132	5	0	2	2	782b216417291ad2
+q6-garlic-sprout	6	支線	星塔		牆角的蒜頭自己發芽了	2	31	30	85	5	0	1	1	133071e3b6fc445e
+q6-half-burnt	6	支線	星塔		洛克的湯每次只焦一半	2	26	26	78	5	0	2	2	855dac650b412766
+q6-jumping-chestnuts	6	支線	星塔		栗子一直從鐵盤上跳走	3	42	42	129	5	3	0	3	c3a11eaa8b740f9d
+q6-north-is-finn	6	支線	星塔		芬恩的指北針都指著他	3	46	46	99	5	0	1	1	0c8631d7da112fad
+q6-sign-duty	6	支線	星塔		小龍替人守一天牌子	2	31	30	85	5	1	1	2	5e0273e1ea3e0024
+q6-six-headaches	6	支線	星塔		六個孩子一起頭痛	4	47	47	130	5	0	1	1	bc85ce49b4eedb90
+q6-snow-stall	6	支線	星塔		小龍猜明天下不下雪	5	96	96	239	5	0	3	3	dfe69b12a4ac4b71
+q6-snowman-coat	6	支線	星塔		幫雪人穿外套會不會融	3	46	45	152	5	1	0	1	a142f9552863e606
+q6-soup-round	6	支線	星塔		熱湯送到八家還是熱的	3	43	41	140	5	0	3	3	a94d2346bbf69a07
+q6-star-shift	6	支線	星塔		值夜的人說星星偷跑	3	35	35	139	5	0	0	0	eef55b72362f56fe
+q6-two-suppers	6	支線	星塔		三腳貓每天吃兩頓晚餐	2	36	36	97	5	0	0	0	c1e25bed17ca5934
+q6-walk-straight	6	支線	星塔		直直走也會走回原地	6	79	77	214	5	0	2	2	9a626d15c9fa2919
+q6-whose-snow	6	支線	星塔		布告上的雪該堆哪一邊	3	37	35	122	5	0	3	3	713e6d43f32d6a93
+q6-blankets-for-books	6	支線	書塔		替書蓋被子的人	5	68	68	203	5	0	2	2	4c9bda3b734ad3ef
+q6-cheese-like-the-moon	6	支線	書塔		起司招牌寫得太好了	4	42	42	136	5	0	2	2	898d57587b9e3f4f
+q6-doctors-hand	6	支線	書塔		醫生看不懂自己的字	2	23	23	72	5	0	2	2	3ce7380b2e2f0deb
+q6-draw-a-bean	6	支線	書塔		海語信寄了三次	4	52	51	156	5	0	2	2	754fea7f5f09023b
+q6-fifth-up-fifth-down	6	支線	書塔		紙價漲兩成又降兩成	4	46	46	133	5	0	0	0	e54cfbe10e7e4b43
+q6-hen-in-the-hall	6	支線	書塔		莉亞的母雞進抄寫廳	4	45	45	127	5	0	1	1	4cba2b2b9b6b42e1
+q6-leaf-on-the-bucket	6	支線	書塔		水桶上要放一片葉子	3	41	41	101	5	0	0	0	1ebd8f846c0b58c4
+q6-leaves-in-spring	6	支線	書塔		春天掃不完的落葉	4	48	48	132	5	0	1	1	e732e07788dffca8
+q6-lent-to-everyone	6	支線	書塔		借了三十一年的書	5	85	84	217	5	0	2	2	69f69d79812b465e
+q6-moving-commas	6	支線	書塔		宿舍的標點會搬家	6	92	91	236	5	0	1	1	0df1569ee59924a3
+q6-nobody-likes-it	6	支線	書塔		維達煮了一道怪菜	2	26	26	80	5	0	2	2	4328e9d620a32afd
+q6-one-cart-of-paper	6	支線	書塔		五十一個人搬一車紙	6	88	86	225	5	0	5	5	5aa439c569944a2d
+q6-one-line-more	6	支線	書塔		抄本背面的悄悄話	3	48	48	109	5	0	0	0	f996ff8d366b004a
+q6-soup-every-ten-days	6	支線	書塔		十天才准喝一次湯	4	53	52	127	5	0	0	0	2148fab9a3b1161c
+q6-spare-board	6	支線	書塔		木匠多刨了一塊木牌	2	23	23	77	5	0	1	1	d258364631d026b5
+q6-ten-equal-pens	6	支線	書塔		芬恩賣十枝一樣長的筆	2	23	23	69	5	0	0	0	a2e3d61f4d318b66
+q6-ten-wrong-words	6	支線	書塔		老先生的信十個字錯三個	1	28	28	77	5	0	0	0	44085d5ba8b09e1e
+q6-two-old-shops	6	支線	書塔		兩家都說自己是老店	4	49	48	151	5	0	2	2	703f113955c5851e
+q6-verse-by-the-well	6	支線	書塔		井邊的詩每天多一句	4	47	47	147	5	0	3	3	5bd13da5653377b5
+q6-boat-of-scallions	6	支線	潮塔		舊船艙裡長出三排蔥	2	24	24	66	5	0	2	2	b199b18305d1253d
+q6-fifty-cups	6	支線	潮塔		五十個杯子送上塔頂	3	49	48	108	5	0	1	1	34f51522d3851a70
+q6-heave-ho	6	支線	潮塔		芬恩要賣一個新的字	2	29	28	76	5	0	2	2	03be9d4f0f918d95
+q6-lamp-too-bright	6	支線	潮塔		塔燈太亮大家睡不著	3	37	35	100	5	0	1	1	33b968cc86288730
+q6-las-floats	6	支線	潮塔		六十六歲的拉斯學漂浮	2	23	22	66	5	0	0	0	e0b8c74c62a336cb
+q6-one-legged-gulls	6	支線	潮塔		十四隻獨腳海鷗	2	30	29	89	5	1	0	1	4cbfad1437285c4e
+q6-one-old-plank	6	支線	潮塔		船板換光了還是同一條船	2	26	26	73	5	1	0	1	9c2ec5c34f6ce03c
+q6-planks-at-night	6	支線	潮塔		刨好的木板又變毛了	4	55	54	149	5	1	3	4	16ca84000d923614
+q6-pot-in-the-air	6	支線	潮塔		一鍋綠豆湯吊在半空中	3	42	41	104	5	0	0	0	dd9ff53c1feb19b7
+q6-sand-road-bell	6	支線	潮塔		退潮時走沙路去修鐘	4	81	78	193	5	1	0	1	a52ed6cc32f3137e
+q6-seven-harbour-cup	6	支線	潮塔		七個港的小船比誰裝得多	3	33	32	97	5	0	1	1	68437988670a66fb
+q6-ship-turns-back	6	支線	潮塔		不肯進港的船	3	71	68	178	5	0	6	6	0fb3dabad95d27c2
+q6-tail-stuck	6	支線	潮塔		小龍的尾巴黏在船上	3	48	47	116	5	0	1	1	67c0fb05544f2725
+q6-thirty-shouts	6	支線	潮塔		藤壺騎士喊了三十次上岸	2	31	30	101	5	1	5	6	e9afbe697287e1e3
+q6-box-and-barrel	6	支線	衡塔		方箱和圓桶	5	78	76	191	7	0	0	0	13627d67d542a2b6
+q6-eleven-gifts	6	支線	衡塔		十一鎮的回禮	2	41	40	117	5	0	0	0	b68f788b84e62652
+q6-empty-sacks	6	支線	衡塔		三百個空袋子	5	84	83	201	9	0	1	1	33b23d94f8dee4d1
+q6-glenn-asleep	6	支線	衡塔		葛蘭要數什麼才睡得著	4	40	40	107	9	0	5	5	65cc71dc8474d681
+q6-goat-shed	6	支線	衡塔		量糧棚裡的黑山羊	2	42	41	119	5	0	0	0	16363239b072931d
+q6-hey-afu	6	支線	衡塔		阿福聽不慣自己的名字	1	28	28	61	5	2	0	2	922992de920a5d05
+q6-hide-seek	6	支線	衡塔		捉迷藏少找到一個	4	84	80	205	5	0	1	1	0809635c9f64b6d1
+q6-hug-sacks	6	支線	衡塔		抱著別人的袋子睡	2	47	46	114	5	0	0	0	efe451628830f3bc
+q6-las-rehearses	6	支線	衡塔		拉斯練習跟瑪芮說話	1	27	27	63	9	0	0	0	a3474add92960d1a
+q6-ledger-ducks	6	支線	衡塔		帳本邊邊的鴨子	4	39	38	121	5	0	1	1	f6276e4e33222d9e
+q6-opposite-stool	6	支線	衡塔		老婆婆要找對面的凳子	1	44	43	92	5	0	3	3	2228eed5e1bf6382
+q6-pumpkin-queue	6	支線	衡塔		南瓜也來排隊	3	41	40	107	5	0	0	0	d2053a3229594d13
+q6-ring-snore	6	支線	衡塔		第十七圈的三種打呼	3	44	42	110	5	0	1	1	9eb32cfb3c0c66da
+q6-same-knife	6	支線	衡塔		葛蘭每天來磨同一把刀	3	44	43	110	5	0	2	2	8269c7c98f7d2d2b
+q6-short-crutch	6	支線	衡塔		多出來的三支拐杖	3	50	49	105	5	1	2	3	c50255d5ab2eb603
+q6-soup-stick	6	支線	衡塔		湯籤換到一床棉被	5	77	75	188	5	0	2	2	ecf791f560cbb4e8
+q6-three-left	6	支線	衡塔		芬恩剩下三個蘋果	1	26	26	69	5	0	0	0	78f46ae584e84465
+q6-twenty-one	6	支線	衡塔		小栗數到二十一	1	26	26	62	5	0	1	1	7e3a61a5a1ef0d87
+q6-two-more-seats	6	支線	衡塔		替弟弟先排的兩個位子	1	29	29	68	5	0	0	0	f3ce0dc24c4a9a9b
+q6-two-old-mu	6	支線	衡塔		雙橋到底有幾個老木	5	91	89	218	5	0	0	0	1f1f5cded64e62de
+q6-two-schools	6	支線	衡塔		廣場上開了兩間學校	3	47	45	115	5	0	1	1	857a37c560e07306
+q6-beans-in-the-wall	6	支線	路塔		哈根的豆子從牆縫發芽	1	27	27	68	5	0	1	1	653fe7a8d373d991
+q6-boots-for-spring	6	支線	路塔		說好春天來拿的小靴子	2	27	27	75	5	0	1	1	8bc12855e60406d4
+q6-first-time-past-the-bar	6	支線	路塔		守路的人沒走過前面的路	2	23	23	66	5	0	2	2	745c395d18e0ba6f
+q6-house-with-no-door	6	支線	路塔		洗衣服的太太家沒有門	2	23	23	65	5	0	2	2	4986a177ed10bead
+q6-marshal-dragon	6	支線	路塔		小龍當了半天元帥	3	31	29	92	5	0	2	2	d96b08bf6b0f88ea
+q6-milestone-twelve	6	支線	路塔		里程石說還有十二公里	3	54	52	110	5	0	1	1	c856bae9bc4e43ce
+q6-pole-across	6	支線	路塔		撐竿過河都漂到下游去	2	47	47	100	5	0	2	2	fe0e7025352889aa
+q6-same-duty-list	6	支線	路塔		十年都輪到搬走的人掃地	3	33	31	88	5	0	2	2	ae8f36ce63217101
+q6-ten-steps-a-day	6	支線	路塔		每天鋪十步路	4	80	80	188	5	1	1	2	13c52253c6c66aee
+q6-twelve-cups	6	支線	路塔		少一個杯子誰都不准喝水	3	42	42	104	5	0	0	0	33a849ef7fbde081
+q6-two-families-one-cart	6	支線	路塔		兩家人搶一輛長草的車	4	79	76	183	5	1	3	4	037fbe48797f5163
+q6-who-is-in-the-middle	6	支線	路塔		四個村子搶著當中間	3	26	25	90	5	0	1	1	49a124d794a4d48d
+s3-eleventh-key	3	旅途	banyan-market		第十一把鑰匙	0	31	31	95	0	0	0	0	bbc659df7352d9a1
+s3-one-bowl-left	3	旅途	cloud-sea-hut		誰還沒回來喝湯	0	30	30	81	0	0	1	1	e746963a5d857f16
+s3-three-wet-steps	3	旅途	covered-walk		雨廊街的麵包店	0	27	27	76	0	0	0	0	5eb3a85d478a8e8e
+s3-second-wagon	3	旅途	flower-carts		寄不到的信	0	27	27	76	0	0	0	0	40e6b0e6e8cebdf5
+s3-last-cup	3	旅途	free-tea		路邊的茶亭	0	32	32	90	0	0	0	0	9491dca9ab3a2443
+s3-tomorrows-flowers	3	旅途	gold-lily-slope		採花姊妹和畫家	0	30	30	84	0	0	0	0	609f57eba9d5d7ae
+s3-cleanest-bowl	3	旅途	jelly-well		小徒弟做涼凍	0	32	32	89	0	0	0	0	e65b5cf416413867
+s3-borrowed-street	3	旅途	lantern-market		夜市不見了	0	32	32	82	0	0	0	0	e11f0af2e812a763
+s3-two-hands	3	旅途	long-net-beach		我有兩隻手	0	34	30	87	10	0	0	0	6978d7c2ee6a5134
+s3-seat-of-the-river	3	旅途	melon-sandbar		河邊那塊空地	0	34	34	96	0	0	1	1	6f7da17249294fb8
+w3-broken-tiles-white-salt	3	旅途	old-riverbed		尤娜專收破碗	0	31	31	77	0	0	1	1	0b05d23651e6da86
+w3-last-on-the-ferry	3	旅途	old-riverbed		渡船只剩一個位子	0	31	31	79	0	0	1	1	5da28bbc95e13f38
+w3-river-that-carries	3	旅途	old-riverbed		河水變灰了	0	36	36	87	0	0	1	1	1c5bedee08f8d7b2
+w3-village-with-two-stories	3	旅途	old-riverbed		古洛村的名字	0	34	34	87	0	0	1	1	e53c6289780e874c
+w3-well-that-bites	3	旅途	old-riverbed		地窖裡的龍	0	36	36	79	0	0	1	1	3cfa1d041c119533
+s3-ten-empty-shells	3	旅途	oyster-racks		十串空殼	0	40	37	95	0	0	0	0	bc863fcae4317038
+s3-stolen-weight	3	旅途	persimmon-racks		柿子變輕了	0	31	31	82	0	0	1	1	938a7aac7e13afcb
+w3-extra-bowl	3	旅途	silver-ridge		第八個碗	0	27	27	67	0	0	0	0	80371b13863757b8
+w3-names-under-bridge	3	旅途	silver-ridge		橋下的魚回不了家	0	28	28	75	0	0	1	1	de36f09727e59ea1
+w3-rain-on-the-other-side	3	旅途	silver-ridge		山那邊在下雨	0	28	28	79	0	0	0	0	abf0eb7515268eb7
+w3-red-rope-in-fog	3	旅途	silver-ridge		霧裡的紅繩	0	35	35	85	0	0	0	0	b7f3468162a02570
+w3-uphill-water	3	旅途	silver-ridge		會爬坡的水	0	30	30	71	0	0	0	0	041ed710a87e0367
+s3-forty-nine	3	旅途	spoonbill-marsh		沼澤邊數鳥	0	31	30	77	15	0	0	0	bcf1cd5148e57fe0
+s3-everyone-out-of-step	3	旅途	swaying-bridge		鼓號隊過不了橋	0	30	30	79	0	0	3	3	3da37cbbb3030aa9
+s3-sweating-wall	3	旅途	thousand-steps		會流汗的牆	0	32	32	93	0	0	0	0	d9e7dfacf7544bb6
+w3-a-rope-please	3	旅途	three-lamps		幫安格斯修船	0	37	33	82	10	0	0	0	4033299fe5c1413a
+w3-fish-that-keeps-its-word	3	旅途	three-lamps		守信用的魚	0	31	31	82	0	1	0	1	5ca8609c551965b8
+w3-full-moon-crossing	3	旅途	three-lamps		讓螃蟹先過馬路	0	29	29	69	0	0	1	1	9a60b9fdb65808f3
+w3-house-to-let	3	旅途	three-lamps		空屋出租	0	33	33	73	0	0	1	1	ed0ed9e96601bc33
+w3-three-bowls	3	旅途	three-lamps		艾德娜阿嬤的三個碗	0	34	29	73	15	0	0	0	9acf84c7ff1d965f
+s3-pick-a-lie	3	旅途	turtle-back-isle		幫我挑一個謊話	0	40	37	92	19	0	0	0	443264f1304728d7
+w3-dots-on-the-window	3	旅途	whisperwood		點滿白點的窗	0	27	27	62	0	0	1	1	efdc36249c7da4c0
+w3-paper-from-bark	3	旅途	whisperwood		瑟琳做紙寫信	0	31	31	79	0	0	2	2	299493ef144fa707
+w3-roots-at-the-door	3	旅途	whisperwood		老屋和大樹	0	31	31	71	0	0	0	0	ca5bcf00a5ce7fe9
+w3-sir-log	3	旅途	whisperwood		木頭爵士	0	32	32	70	0	0	1	1	0c76915b10b5f948
+w3-umbrella-older-than-kings	3	旅途	whisperwood		長眼睛的樹	0	28	28	71	0	0	1	1	5a3177ed6be062bf
+w3-hired-the-wind	3	旅途	windcut		雷米找風	0	26	26	69	0	0	0	0	a09cf8776a0840eb
+w3-left-by-the-ice	3	旅途	windcut		溪邊的小房客	0	31	31	71	0	0	1	1	15150569b8e5abd5
+w3-the-lake-that-goes-away	3	旅途	windcut		地圖上的湖	0	26	26	71	0	0	0	0	718d2bf669e0b6d3
+w3-two-honest-bells	3	旅途	windcut		法比安賣新鈴	0	28	28	68	0	0	0	0	a3a0b6e09c9466a0
+w3-walking-pinecone	3	旅途	windcut		會走的松果	0	28	28	82	0	0	2	2	23b97f10b88d8236
+s5-they-come-tonight	5	旅途	dark-beach		沙灘上的怪印子	0	30	29	77	14	0	2	2	39bc8fe441fdf82a
+s5-paid-for-hollow	5	旅途	green-bamboo		你賣我一根空的	0	30	30	87	0	0	0	0	2cbf2debfe40bda1
+s5-runaway-pencils	5	旅途	hanging-pencils		離家出走的筆	0	32	32	87	5	0	2	2	75d47d2cd3732ebe
+s5-rain-stays-for-dinner	5	旅途	hundred-ponds		下塘的水漲了	0	34	32	87	0	1	0	1	db0aa8847ab6c8c5
+s5-what-a-coincidence	5	旅途	hundred-ponds		真巧，又是你	0	30	30	83	0	0	1	1	6cb50d8229c8bddf
+s5-no-stars-no-pay	5	旅途	lights-out-hill		看不到，退錢	0	35	35	96	0	0	3	3	432c25423d821539
+s5-who-was-cut-first	5	旅途	marble-gorge		三個徒弟看岩壁	0	31	31	88	0	0	0	0	766a44b753d6f999
+s5-goats-ate-my-house	5	旅途	moon-gullies		十一隻羊舔牆	0	33	33	88	0	0	0	0	54197ca6426f44a3
+w5-after-the-big-wind	5	旅途	old-riverbed		奧拉不敲鐘	0	27	27	78	0	0	0	0	2637c59db1c927bc
+w5-no-name-on-the-stone	5	旅途	old-riverbed		四個村子搶恩人	0	30	30	88	0	0	0	0	86d8269ea394e94d
+w5-numbered-villages	5	旅途	old-riverbed		編了號的村子	0	33	33	86	0	0	2	2	512a2cf4bd5bf654
+w5-the-sea-moved-out	5	旅途	old-riverbed		麥田裡的碼頭	0	25	25	88	0	0	1	1	a5f160f86a04fa37
+w5-whose-fault-was-the-bridge	5	旅途	old-riverbed		都怪那座橋	0	30	30	89	0	0	1	1	04f0e67a0ede83a1
+s5-first-page-in-the-middle	5	旅途	oldest-tree		大樹的日記	0	33	33	89	0	0	0	0	a02062c2df7d2555
+s5-ash-in-the-sugar	5	旅途	ox-sugar-mill		糖裡加了灰	0	27	27	80	0	0	0	0	9f8a064e1952ded8
+s5-tidy-stone-coins	5	旅途	seashell-pass		太整齊的石錢	0	33	33	92	0	0	0	0	971155578560282a
+s5-thirty-jars-too-many	5	旅途	seven-storey-light		石塔多了三十罐油	0	31	30	75	0	0	0	0	332a74993e6f286b
+w5-both-shorter	5	旅途	silver-ridge		哪條路比較近	0	30	30	84	0	0	0	0	eba51041d2060101
+w5-empty-fold	5	旅途	silver-ridge		沒有羊的羊圈	0	32	32	84	0	0	1	1	6f4292fb6ac9fe3d
+w5-shells-on-the-ridge	5	旅途	silver-ridge		三號吊籃	0	35	35	95	0	0	1	1	1492c15481229ad2
+w5-three-names-one-peak	5	旅途	silver-ridge		一座山，三個名字	0	29	29	87	0	0	0	0	0f11e246020964ac
+w5-tracks-going-in	5	旅途	silver-ridge		只進不出的腳印	0	32	32	96	0	0	0	0	59f468494c9820ff
+s5-the-nose-that-quit	5	旅途	smoking-vale		庫伯聞不到臭味了	0	37	37	101	0	0	1	1	37c2fd6cd5cf4a91
+s5-bumped-three-times	5	旅途	switchback		帽匠的投訴信	0	32	32	88	0	0	1	1	565f52054e26404a
+w5-before-the-bell	5	旅途	three-lamps		敲鐘之前	0	32	32	76	15	0	0	0	07af83dcc76fd8bd
+w5-counting-in-the-fog	5	旅途	three-lamps		在霧裡數數	0	44	44	98	0	0	1	1	9c75c515879224f7
+w5-heart-shaped-wall	5	旅途	three-lamps		維克補石牆	0	30	30	79	0	0	1	1	65dd5d5ccdd853d7
+w5-lamp-owed	5	旅途	three-lamps		欠了五十年的燈	0	32	28	87	0	0	0	0	43eda67df77a46cf
+w5-measuring-the-queen	5	旅途	three-lamps		量女王的脖子	0	33	31	84	0	0	0	0	0059df82d7790a99
+s5-one-at-a-time	5	旅途	walled-garden		高麗菜倒了二十二棵	0	28	28	85	0	0	2	2	93d31951b34841c9
+w5-bitten-tea	5	旅途	whisperwood		被蟲咬過的茶	0	26	26	74	0	0	4	4	7b25414061b72c05
+w5-blue-comes-late	5	旅途	whisperwood		洛蒂的染坊	0	29	28	75	0	0	0	0	09ae1e149bd20e8a
+w5-four-coats	5	旅途	whisperwood		四衣樹的畫像	0	22	22	84	0	0	0	0	385aa77f5877de30
+w5-the-box-that-smells	5	旅途	whisperwood		不怕蟲的老木箱	0	31	31	88	0	0	1	1	09c424595383a26c
+w5-the-little-tower-of-words	5	旅途	whisperwood		瓦倫撿字紙	0	35	35	92	0	0	0	0	e3cefcd6edfdf657
+w5-a-word-to-stop-the-wind	5	旅途	windcut		埡口的鎮風石	0	29	28	81	0	0	1	1	e81cece76008e9f1
+w5-borrowed-road	5	旅途	windcut		借路鷹	0	31	31	80	0	0	0	0	84b10a14be8fda85
+w5-letters-in-the-grass	5	旅途	windcut		草叢裡的暗號	0	33	33	85	0	0	0	0	f956ceb4cb4ea540
+w5-no-mason-was-here	5	旅途	windcut		石柱要繳稅	0	35	34	92	0	0	0	0	e92827e85213db2b
+w5-people-who-lean	5	旅途	windcut		斜著走的人	0	28	28	78	0	0	1	1	40c3334d97cb8544

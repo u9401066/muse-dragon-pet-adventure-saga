@@ -1,3 +1,5 @@
+import { Ripples } from '../../../assets/map/kingdom048/ripples.ts';
+import { FOG } from '../../../assets/map/atlas/Mist.ts';
 import { bankGuard } from '../../../assets/map/banks054/channel.ts';
 import { Shadows } from '../../../assets/map/route-depth/shadows.ts';
 import { routeWeight } from '../../../assets/maps/route-land/route.ts';
@@ -11,15 +13,15 @@ import { latLon } from '../../engine/map.ts';
 import { paceOf, sample, SCALE, STROLL, type Pt, type Realm } from '../../engine/realm.ts';
 import { Country, type Mark, type Tale } from './country.ts';
 import { ABOVE_DECK, boots, deck, emit, hold, stick, type PlaceMark, type SpotMark } from './link.ts';
-import type { Art } from './land.ts';
+import type { Art, Ground } from './land.ts';
 import { Blank, CYCLE, Pace, Party } from './walker.ts';
 
-const S = SCALE, FOG = 96;
+const S = SCALE;
 const NAMES: Record<string, string> = { '=': '王國大道', b: '航線', '.': '原野', t: '森林' };
 /** 五區與王畿的風：雪、林間的光點、草屑、落葉、海風、花瓣。[顏色, 橫風, 落速, 大小] */
 const AIR: readonly (readonly [number, number, number, number])[] = [[0xffffff, 14, 30, 1.7], [0xf3f28e, 8, -3, 1.4], [0xffebbf, 90, 9, 1.6], [0xdfa346, 40, 13, 1.8], [0xf8f4df, 26, 10, 1.3], [0xfbe3b4, 22, 11, 1.5]];
 
-export interface KingdomInit { realm: Realm; art: Art; at: [number, number]; walked: [number, number][]; places: PlaceMark[]; tales: () => readonly Tale[]; /** 大道旁的痕跡 */ marks: readonly Mark[]; big: number; dpr: number; still: boolean }
+export interface KingdomInit { realm: Realm; art: Art; first?: Ground | undefined; at: [number, number]; walked: [number, number][]; places: PlaceMark[]; tales: () => readonly Tale[]; /** 大道旁的痕跡 */ marks: readonly Mark[]; big: number; dpr: number; still: boolean }
 
 export class KingdomScene extends Phaser.Scene {
   private d!: KingdomInit;
@@ -33,6 +35,7 @@ export class KingdomScene extends Phaser.Scene {
   /** 靠近畫面的船沿，蓋住人的腳，看起來才坐在船裡 */
   private rim!: Phaser.GameObjects.Image;
   private blank!: Blank;
+  private ripples = new Ripples();
   private shimmer!: Phaser.GameObjects.Graphics;
   private air!: Phaser.GameObjects.Graphics;
   private biome = 5;
@@ -40,7 +43,7 @@ export class KingdomScene extends Phaser.Scene {
   private spot = -1;
   private mark: string | null = null;
   /** 能進去、能停下來看的地方 */
-  private halos: { at: readonly [number, number]; halo: Halo }[] = [];
+  private halos: { at: readonly [number, number]; halo: Halo; state: number }[] = [];
   private tick = 0;
   private stuck = 0;
   private stalled = 0;
@@ -62,7 +65,7 @@ export class KingdomScene extends Phaser.Scene {
     this.daylight = new Outdoors(this, still, this.party);
     this.shadows = new Shadows(this, () => this.daylight.light);
     for (const body of [this.party.hero, this.party.dragon, this.party.guide]) this.shadows.track(body, 'team');
-    this.country = new Country(this, realm, data.art, data.tales, data.marks, still, data.dpr, this.party, this.shadows);
+    this.country = new Country(this, realm, data.art, data.tales, data.marks, still, data.dpr, this.party, this.shadows, data.first);
     const paths = this.country.paths;
     [x, y] = paths.restore([x, y]);
     this.party.constrain = bankGuard(realm, this.party, paths.constrain);
@@ -75,7 +78,7 @@ export class KingdomScene extends Phaser.Scene {
     this.shimmer = this.add.graphics().setDepth(-8);
     this.air = this.add.graphics().setDepth(89980).setScrollFactor(1);
     this.boat = this.add.image(0, 0, 'boat').setOrigin(0.5, 0.85).setScale(0.3).setVisible(false);
-    this.halos = [...data.places.flatMap((q) => [q.at, ...(q.isle ? [q.isle] : [])].map((at) => ({ at, wide: 92, kind: 'door' as const }))), ...realm.spots.map((s) => ({ at: s.at, wide: 64, kind: 'folk' as const })), ...data.marks.map((m) => ({ at: m.at, wide: 56, kind: 'folk' as const }))].map(({ at, wide, kind }) => ({ at, halo: new Halo(this, kind, wide, still) }));
+    this.halos = [...data.places.flatMap((q) => [q.at, ...(q.isle ? [q.isle] : [])].map((at) => ({ at, wide: 92, kind: 'door' as const }))), ...realm.spots.map((s) => ({ at: s.at, wide: 64, kind: 'folk' as const })), ...data.marks.map((m) => ({ at: m.at, wide: 56, kind: 'folk' as const }))].map(({ at, wide, kind }) => ({ at, state: -1, halo: new Halo(this, kind, wide, still) }));
     this.rim = this.add.image(0, 0, 'boat').setVisible(false);
     this.blank = new Blank(this, 'kingdom-blank', W * S, H * S, FOG, 0.62);
     this.blank.image.setDepth(89990);
@@ -85,6 +88,7 @@ export class KingdomScene extends Phaser.Scene {
     emit('guiding', false);
     cam.startFollow(this.party, false, 0.14, 0.14, 0, 24); this.compose(true);
     this.country.stream(this.party.x - cam.followOffset.x, this.party.y - cam.followOffset.y, cam.width / cam.zoom, cam.height / cam.zoom);
+    data.first?.finishEntry();
     this.party.moveTo(this.party.x, this.party.y, 16);
   }
 
@@ -175,7 +179,15 @@ export class KingdomScene extends Phaser.Scene {
     rim.setVisible(sea && edge < 1).setTexture(boat.texture.key).setOrigin(boat.originX, boat.originY).setPosition(boat.x, boat.y).setScale(boat.scaleX).setFlipX(boat.flipX).setRotation(boat.rotation).setDepth(this.party.y + 2);
     rim.setCrop(0, boat.height * edge, boat.width, boat.height * (1 - edge));
     this.party.dragon.setAlpha(sea ? 0 : 1); this.party.guide.setAlpha(sea ? 0 : 1);
-    for (const { at: [a, b], halo } of this.halos) { const far = Math.hypot(a - p.x, b - p.y); halo.update(a * S, b * S, b * S - 40, far < 2, far < 90, time); }
+    // 王國光圈只有門口與居民兩種，沒有任務光圈的脈動。只在跨過距離門檻時更新。
+    for (const marker of this.halos) {
+      const [a, b] = marker.at, dx = a - p.x, dy = b - p.y;
+      const far = Math.abs(dx) >= 90 || Math.abs(dy) >= 90 ? Infinity : Math.hypot(dx, dy);
+      const state = far < 2 ? 2 : far < 90 ? 1 : 0;
+      if (state === marker.state) continue;
+      marker.state = state;
+      marker.halo.update(a * S, b * S, b * S - 40, state === 2, state > 0, time);
+    }
     this.country.update(time, this.party);
     this.blank.wipe(this.party.x, this.party.y, 11 * S * (1 + boots.sight));
     if (!still && !hold.on) this.breathe(time);
@@ -198,14 +210,10 @@ export class KingdomScene extends Phaser.Scene {
 
   /** 水面的短波與空中的飛絮：以世界座標取樣，鏡頭移動時不會跟著跑 */
   private breathe(time: number): void {
-    const view = this.cameras.main.worldView, { realm } = this.d, t = time / 1000, g = this.shimmer.clear(), a = this.air.clear(), step = 58;
-    for (let j = Math.floor(view.y / step); j * step < view.bottom; j++) for (let i = Math.floor(view.x / step); i * step < view.right; i++) {
-      const n = sample(i, j, 5), x = (i + n) * step, y = (j + sample(i, j, 6)) * step, wave = Math.sin(t * 1.3 + n * 40);
-      if (wave < 0.1) continue;
-      const c = realm.ground(x / S, y / S); if (c !== '~' && c !== 'b') continue;
-      const w = 7 + 11 * sample(i, j, 7), dx = (t * 7 + n * 30) % 14;
-      g.lineStyle(1.6, 0xeafffb, 0.44 * wave).beginPath().arc(x + dx, y + w * 0.5, w, Math.PI * 1.27, Math.PI * 1.73).strokePath();
-    }
+    const view = this.cameras.main.worldView, { realm } = this.d, t = time / 1000, g = this.shimmer.clear(), a = this.air.clear();
+    this.ripples.draw(realm, view, t, (x, y, w, wave) => {
+      g.lineStyle(1.6, 0xeafffb, 0.44 * wave).beginPath().arc(x, y, w, Math.PI * 1.27, Math.PI * 1.73).strokePath();
+    });
     const [color, wind, fall, size] = AIR[this.biome]!, W = view.width + 20, H = view.height + 20, wrap = (v: number, from: number, len: number) => v - Math.floor((v - from) / len) * len;
     for (let i = 0; i < 26; i++) {
       const p = sample(i, 3, 9) * 100, deep = 0.6 + sample(i, 3, 11) * 0.7, x = wrap(sample(i, 3, 41) * 4423 + deep * t * wind + Math.sin(t + p) * 10, view.x - 10, W), y = wrap(sample(i, 3, 72) * 3523 + deep * t * fall + Math.cos(p + t * 0.7) * 6, view.y - 10, H);

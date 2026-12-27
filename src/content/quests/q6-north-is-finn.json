@@ -16,7 +16,7 @@
     {"object": "village-board", "at": "c01", "objective": "帶一個指北針走到布告板那裡，離攤子二十步，再看一次"}
   ],
   "adds": [
-    {"id": "red-yarn-line", "kind": "clue", "sprite": "detail-rope-ends", "name": "雪地上的紅毛線", "at": [11, 16], "when": "after", "talk": ["一條紅毛線拉得直直的，兩頭用石頭壓住。線的這一邊立著小木牌：「看針請站外面。」", "木牌底下有人用樹枝補了一行：「看 Mr. North 請站裡面。」"]}
+    {"id": "red-yarn-line", "kind": "clue", "sprite": "detail-rope-ends", "name": "雪地上的紅毛線", "at": [11, 15], "when": "after", "talk": ["一條紅毛線拉得直直的，兩頭用石頭壓住。線的這一邊立著小木牌：「看針請站外面。」", "木牌底下有人用樹枝補了一行：「看 Mr. North 請站裡面。」"]}
   ],
   "changes": [
     {"object": "finn", "talk": ["“Step over the red line, please!” 要看針，請站到紅線外面。要跟我握手的，裡面請。", "剛才又有一個小孩問我，北方先生晚上睡覺的時候，頭朝哪一邊。這個問題很好，我還在想。"]},

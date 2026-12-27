@@ -18,11 +18,14 @@ export class EdgeWork {
     this.trees = trees;
     this.soil = soil;
   }
-  step(plant: (key: string) => void, lay: (key: string) => void) {
-    if (this.pause) { this.pause = false; return; }
+  /** 樹冠只比必畫區提早 96 像素入列。分幀的地磚往往要十多幀才畫完，
+   * 讓樹冠可以插隊，樹冠之間仍隔一幀，空出的那一幀接著鋪地。 */
+  step(plant: (key: string) => void, lay: (key: string) => void, resume?: () => boolean) {
+    if (this.pause) { this.pause = false; resume?.(); return; }
     const tree = this.trees.shift();
     if (tree !== undefined) plant(tree);
     else {
+      if (resume?.()) return;
       const tile = this.soil.shift();
       if (tile === undefined) return;
       lay(tile);

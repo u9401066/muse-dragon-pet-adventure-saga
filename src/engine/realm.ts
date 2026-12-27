@@ -314,11 +314,43 @@ export class Realm {
     if (!this.graph) {
       const pts: Pt[] = [], links: number[][] = [], ends: number[] = [];
       for (const l of [...this.roads.lines, ...this.trails.lines]) { const base = pts.length; l.forEach((p, i) => { pts.push(p); links.push([]); if (i) { links[base + i]!.push(base + i - 1); links[base + i - 1]!.push(base + i); } }); ends.push(base, pts.length - 1); }
-      // 站口與小路口都在別條路上，把端點接起來
-      for (const e of ends) { let b = -1, d = 1.6; pts.forEach((p, i) => { if (abs(i - e) < 4) return; const q = hypot(p[0] - pts[e]![0], p[1] - pts[e]![1]); if (q < d) { d = q; b = i; } }); if (b >= 0) { links[e]!.push(b); links[b]!.push(e); } }
+      // 端點只接 1.6 單位內的路。首次按「沿路走」時暫借格網找鄰點，
+      // 同距離仍選原始序號最小的點，建完圖不再保留這份索引。
+      const cells = new Map<number, number[]>(), size = Lines.CELL;
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i]!, key = floor(p[0] / size) * 4096 + floor(p[1] / size);
+        const cell = cells.get(key);
+        if (cell) cell.push(i); else cells.set(key, [i]);
+      }
+      for (const e of ends) {
+        const [x, y] = pts[e]!;
+        let b = -1, d = 1.6;
+        for (let u = floor((x - 1.6) / size); u <= floor((x + 1.6) / size); u++) {
+          for (let v = floor((y - 1.6) / size); v <= floor((y + 1.6) / size); v++) {
+            const cell = cells.get(u * 4096 + v);
+            if (!cell) continue;
+            for (const i of cell) {
+              if (abs(i - e) < 4) continue;
+              const p = pts[i]!, q = hypot(p[0] - x, p[1] - y);
+              if (q < d || (q === d && i < b)) { d = q; b = i; }
+            }
+          }
+        }
+        if (b >= 0) { links[e]!.push(b); links[b]!.push(e); }
+      }
       this.graph = { pts, links };
     }
-    const { pts, links } = this.graph, nearest = (p: Pt) => pts.reduce((b, q, i) => (hypot(q[0] - p[0], q[1] - p[1]) < hypot(pts[b]![0] - p[0], pts[b]![1] - p[1]) ? i : b), 0);
+    const { pts, links } = this.graph;
+    const nearest = ([x, y]: Pt) => {
+      let b = 0, d = Infinity;
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i]!, dx = p[0] - x, dy = p[1] - y;
+        if (abs(dx) >= d || abs(dy) >= d) continue;
+        const q = hypot(dx, dy);
+        if (q < d) { b = i; d = q; }
+      }
+      return b;
+    };
     const a = nearest(from), z = nearest(to), dist = new Float64Array(pts.length).fill(Infinity), prev = new Int32Array(pts.length).fill(-1), open = new Set([a]);
     dist[a] = 0;
     while (open.size) {

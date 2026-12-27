@@ -39,7 +39,7 @@
       "sprite": "ledger",
       "name": "鎖起來的詩冊",
       "at": [
-        2,
+        1,
         5
       ],
       "room": "library-hall",
@@ -54,7 +54,7 @@
       "sprite": "ledger",
       "name": "攤開的學徒詩冊",
       "at": [
-        2,
+        1,
         5
       ],
       "room": "library-hall",

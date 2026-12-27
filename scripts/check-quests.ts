@@ -5,10 +5,16 @@
  *   觸發：前置任務存在、不繞圈、旗標有人設、每一段都走得到結尾
  *   課綱：每份任務都標了條目，而且和大綱一致
  *   擺放：門口沒被擋、任務目標走得到、東西沒疊在一起、同一個人沒有同時出現兩次
+ *   通道：地區出口、房門和可互動物件的停步點，以及橫直都要大幅繞行的單格障礙
  * 擺放有問題時會建議最近的空位；加 --fix 直接改進任務檔。
  */
+import { inspect } from '../assets/map/aisles/check.ts';
+import { plotObject } from '../src/engine/plots.ts';
+import { stoneObject } from '../src/engine/stones.ts';
+import plots from '../src/content/plots.json';
+import stones from '../src/content/stones.json';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { questSchema, storyChapterSchema, traceFileSchema, zoneSchema, type TraceFile, type Quest, type StoryNode, type Zone, type ZoneObject } from '../src/content/schema.ts';
+import { plotFileSchema, stoneFileSchema, questSchema, storyChapterSchema, traceFileSchema, zoneSchema, type TraceFile, type Quest, type StoryNode, type Zone, type ZoneObject } from '../src/content/schema.ts';
 import { gatesOf, nearest, objectsOf, present, reachable, roomZone, standTiles, tileAt, TILE } from '../src/engine/map.ts';
 import { printsAlong } from '../src/engine/trail.ts';
 import { codeOf, entries, idOf, outlines, scripts as written } from './quest-progress.ts';
@@ -88,6 +94,18 @@ export function checkCurriculum(): Problem[] {
 const cells = (o: ZoneObject): string[] => Array.from({ length: (o.size?.[0] ?? 1) * (o.size?.[1] ?? 1) }, (_, i) => `${o.at[0] + (i % (o.size?.[0] ?? 1))},${o.at[1] + Math.floor(i / (o.size?.[0] ?? 1))}`);
 const solid = (o: ZoneObject) => (o.kind === 'clue' || o.kind === 'npc' || o.kind === 'chest') && !o.buried;
 
+const beds = plotFileSchema.parse(plots).places;
+const tablets = stoneFileSchema.parse(stones).stones;
+/** 依照遊戲畫面順序，田地、名字石先讓給已在場的任務物件，再擺任務痕跡。 */
+function extras(zone: Zone) {
+  const bed = beds.find(b => b.zone === zone.id), stone = tablets.find(s => s.zone === zone.id);
+  const objects = [...zone.objects];
+  for (const add of [bed && plotObject(bed, undefined, 0), stone && stoneObject(stone)]) {
+    if (add && !objects.some(o => o.at[0] === add.at[0] && o.at[1] === add.at[1])) objects.push(add);
+  }
+  return { ...zone, objects };
+}
+
 /** 這個地點在一種進度下的樣子；done 是已完成的任務 */
 function sceneOf(zone: Zone, quests: readonly Quest[], done: ReadonlySet<string>, file?: TraceFile, ends?: ReadonlyMap<string, string[]>, turn = 0): { zone: Zone; active: Quest[]; missing: string[] } {
   const p = defaultSave().progress;
@@ -98,7 +116,7 @@ function sceneOf(zone: Zone, quests: readonly Quest[], done: ReadonlySet<string>
   const here = quests.filter((q) => q.zone === zone.id);
   // 做過某件事才擺上去的東西，也一律擺上去檢查
   p.flags.push(...here.flatMap((q) => q.adds ?? []).flatMap((o) => o.flag ?? []));
-  const active = here.filter((q) => ['open', 'taken'].includes(stateOf(q, p))), town = dress(present(zone, done.has(zone.story)), here, p);
+  const active = here.filter((q) => ['open', 'taken'].includes(stateOf(q, p))), town = extras(dress(present(zone, done.has(zone.story)), here, p));
   if (!file) return { zone: town, active, missing: [] };
   const wanted = activeTraces(file, p, stageOf(file, shareOf(zone, quests, p))), after = leaveTraces(town, wanted, new Set(active.flatMap((q) => q.beats.map((b) => b.object))));
   const there = new Set(objectsOf(after).flatMap((o) => [o.id, ...(o.left ?? []).map((t) => t.id)]));
@@ -116,13 +134,20 @@ function checkScene(zone: Zone, active: readonly Quest[], owner: (id: string) =>
     }
     // 任務目標旁邊至少有一格，站上去按鈕給的就是它
     const gates = gatesOf(zone, room);
-    for (const o of map.objects) if (targets.has(o.id) && !o.buried && !(o.kind === 'npc' && o.path)) {
+    for (const issue of inspect(map, gates, way)) {
+      const quest = owner(issue.object);
+      out.push({ where: name, what: issue.what, object: issue.object, ...(quest ? { quest } : {}) });
+    }
+    // 建築和對手沿用原本的格心檢查，其他靜態互動物件已逐件檢查。
+    for (const o of map.objects) if (targets.has(o.id) && !o.buried && (o.kind === 'building' || o.kind === 'foe')) {
       const spots = standTiles(o).filter((c) => way.has(c.join(',')));
       if (spots.length && !spots.some(([c, r]) => nearest(map.objects, gates, (c + 0.5) * TILE, (r + 0.5) * TILE, new Set([o.id])) === o)) out.push({ where: name, what: `站在「${o.name}」旁邊，按鈕卻不是它（任務目標）`, ...tag(o) });
     }
     // 轉折點與中間的每一個腳印都要踩得到
     if (!room) for (const q of active) for (const b of q.beats) if (b.trail) {
-      const steps = [...b.trail.way, ...printsAlong(b.trail.way).map((p) => [Math.floor(p.x / TILE), Math.floor(p.y / TILE)] as const)].map((c) => c.join(','));
+      const steps = [b.trail, ...(b.trail.others ?? [])].flatMap(({ way }) => [
+        ...way, ...printsAlong(way).map((p) => [Math.floor(p.x / TILE), Math.floor(p.y / TILE)] as const),
+      ]).map((c) => c.join(','));
       for (const c of new Set(steps)) if (!way.has(c)) out.push({ where: name, what: `〈${q.title}〉的線索經過 [${c}]，那裡被擋住了`, quest: q.questId });
     }
     const people = map.objects.filter((o) => o.kind === 'npc');

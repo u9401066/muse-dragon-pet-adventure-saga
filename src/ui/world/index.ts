@@ -106,16 +106,19 @@ export class World {
   /** 希爾薇換裝：圖到了，地圖上的她才換 */
   async dress(suit: string): Promise<void> { attire.suit = suit; if (suit !== 'sylvie') await this.sheets(suitSheets(suit)); }
   /** 走進地區之前先備好那裡要用的圖 */
-  async prepare(sprites: readonly string[]): Promise<void> {
+  async prepare(sprites: readonly string[], zone?: ZoneInit['zone']): Promise<void> {
     const keys = sprites.length ? zoneSheets(sprites) : [];
     this.towns.plan(keys);
-    await Promise.all([this.basics, this.sheets(keys, true)]);
+    // 先排五種地面材質，立牌仍並行，不等待整鎮載完才開始繪製。
+    const tiles = this.sheets(keys.filter(k => k.startsWith('ground-')), true);
+    const base = this.zoneScene.prepareFloor(zone, tiles);
+    await Promise.all([this.basics, tiles, base, this.sheets(keys.filter(k => !k.startsWith('ground-')), true)]);
   }
   private releasePrevious(): void {
     const {textures} = this.game;
     this.game.events.once('postrender', this.towns.afterSwitch(key => {
       forgetBounds(key);
-      for (const id of [key + '~walk',key]) if (textures.exists(id)) textures.remove(id);
+      for (const id of [key + '~quiet~walk',key + '~walk',key]) if (textures.exists(id)) textures.remove(id);
     }));
   }
 

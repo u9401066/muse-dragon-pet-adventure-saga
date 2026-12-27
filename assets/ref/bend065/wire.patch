@@ -1,0 +1,143 @@
+diff --git a/src/ui/world/KingdomScene.ts b/src/ui/world/KingdomScene.ts
+index 0dfb3321..86b894e0 100644
+--- a/src/ui/world/KingdomScene.ts
++++ b/src/ui/world/KingdomScene.ts
+@@ -1,2 +1,3 @@
++import { Ripples } from '../../../assets/map/kingdom048/ripples.ts';
+ import { FOG } from '../../../assets/map/atlas/Mist.ts';
+ import { bankGuard } from '../../../assets/map/banks054/channel.ts';
+@@ -35,4 +36,5 @@ export class KingdomScene extends Phaser.Scene {
+   private rim!: Phaser.GameObjects.Image;
+   private blank!: Blank;
++  private ripples = new Ripples();
+   private shimmer!: Phaser.GameObjects.Graphics;
+   private air!: Phaser.GameObjects.Graphics;
+@@ -42,5 +44,5 @@ export class KingdomScene extends Phaser.Scene {
+   private mark: string | null = null;
+   /** 能進去、能停下來看的地方 */
+-  private halos: { at: readonly [number, number]; halo: Halo }[] = [];
++  private halos: { at: readonly [number, number]; halo: Halo; state: number }[] = [];
+   private tick = 0;
+   private stuck = 0;
+@@ -77,5 +79,5 @@ export class KingdomScene extends Phaser.Scene {
+     this.air = this.add.graphics().setDepth(89980).setScrollFactor(1);
+     this.boat = this.add.image(0, 0, 'boat').setOrigin(0.5, 0.85).setScale(0.3).setVisible(false);
+-    this.halos = [...data.places.flatMap((q) => [q.at, ...(q.isle ? [q.isle] : [])].map((at) => ({ at, wide: 92, kind: 'door' as const }))), ...realm.spots.map((s) => ({ at: s.at, wide: 64, kind: 'folk' as const })), ...data.marks.map((m) => ({ at: m.at, wide: 56, kind: 'folk' as const }))].map(({ at, wide, kind }) => ({ at, halo: new Halo(this, kind, wide, still) }));
++    this.halos = [...data.places.flatMap((q) => [q.at, ...(q.isle ? [q.isle] : [])].map((at) => ({ at, wide: 92, kind: 'door' as const }))), ...realm.spots.map((s) => ({ at: s.at, wide: 64, kind: 'folk' as const })), ...data.marks.map((m) => ({ at: m.at, wide: 56, kind: 'folk' as const }))].map(({ at, wide, kind }) => ({ at, state: -1, halo: new Halo(this, kind, wide, still) }));
+     this.rim = this.add.image(0, 0, 'boat').setVisible(false);
+     this.blank = new Blank(this, 'kingdom-blank', W * S, H * S, FOG, 0.62);
+@@ -178,5 +180,13 @@ export class KingdomScene extends Phaser.Scene {
+     rim.setCrop(0, boat.height * edge, boat.width, boat.height * (1 - edge));
+     this.party.dragon.setAlpha(sea ? 0 : 1); this.party.guide.setAlpha(sea ? 0 : 1);
+-    for (const { at: [a, b], halo } of this.halos) { const far = Math.hypot(a - p.x, b - p.y); halo.update(a * S, b * S, b * S - 40, far < 2, far < 90, time); }
++    // 王國光圈只有門口與居民兩種，沒有任務光圈的脈動。只在跨過距離門檻時更新。
++    for (const marker of this.halos) {
++      const [a, b] = marker.at, dx = a - p.x, dy = b - p.y;
++      const far = Math.abs(dx) >= 90 || Math.abs(dy) >= 90 ? Infinity : Math.hypot(dx, dy);
++      const state = far < 2 ? 2 : far < 90 ? 1 : 0;
++      if (state === marker.state) continue;
++      marker.state = state;
++      marker.halo.update(a * S, b * S, b * S - 40, state === 2, state > 0, time);
++    }
+     this.country.update(time, this.party);
+     this.blank.wipe(this.party.x, this.party.y, 11 * S * (1 + boots.sight));
+@@ -201,12 +211,8 @@ export class KingdomScene extends Phaser.Scene {
+   /** 水面的短波與空中的飛絮：以世界座標取樣，鏡頭移動時不會跟著跑 */
+   private breathe(time: number): void {
+-    const view = this.cameras.main.worldView, { realm } = this.d, t = time / 1000, g = this.shimmer.clear(), a = this.air.clear(), step = 58;
+-    for (let j = Math.floor(view.y / step); j * step < view.bottom; j++) for (let i = Math.floor(view.x / step); i * step < view.right; i++) {
+-      const n = sample(i, j, 5), x = (i + n) * step, y = (j + sample(i, j, 6)) * step, wave = Math.sin(t * 1.3 + n * 40);
+-      if (wave < 0.1) continue;
+-      const c = realm.ground(x / S, y / S); if (c !== '~' && c !== 'b') continue;
+-      const w = 7 + 11 * sample(i, j, 7), dx = (t * 7 + n * 30) % 14;
+-      g.lineStyle(1.6, 0xeafffb, 0.44 * wave).beginPath().arc(x + dx, y + w * 0.5, w, Math.PI * 1.27, Math.PI * 1.73).strokePath();
+-    }
++    const view = this.cameras.main.worldView, { realm } = this.d, t = time / 1000, g = this.shimmer.clear(), a = this.air.clear();
++    this.ripples.draw(realm, view, t, (x, y, w, wave) => {
++      g.lineStyle(1.6, 0xeafffb, 0.44 * wave).beginPath().arc(x, y, w, Math.PI * 1.27, Math.PI * 1.73).strokePath();
++    });
+     const [color, wind, fall, size] = AIR[this.biome]!, W = view.width + 20, H = view.height + 20, wrap = (v: number, from: number, len: number) => v - Math.floor((v - from) / len) * len;
+     for (let i = 0; i < 26; i++) {
+diff --git a/src/ui/world/country.ts b/src/ui/world/country.ts
+index 2ec99efc..9f6a485a 100644
+--- a/src/ui/world/country.ts
++++ b/src/ui/world/country.ts
+@@ -4,5 +4,5 @@ import { prepareTerrace, takeTerrace, terrace } from '../../../assets/map/watch0
+ import { sheet as watchSheet } from '../../../assets/map/watch050/layout.ts';
+ import { atGate } from '../../../assets/map/living049/gate.ts';
+-import { TileDraft, groundKeys } from '../../../assets/map/kingdom048/draft.ts';
++import { TileDraft, groundKeys, groundPlan, nextFrame } from '../../../assets/map/kingdom048/draft.ts';
+ import { EdgeWork, fixedCanvas } from '../../../assets/map/kingdom048/edge.ts';
+ import { MapTextures } from '../../../assets/map/kingdom048/residency.ts';
+@@ -111,4 +111,6 @@ export class Country {
+   private readonly draft = new TileDraft((key, background) => this.lay(key, background));
+   private readonly layout = new PlantLayout();
++  private lastView?: { x: number; y: number };
++  private resumeTile = () => this.draft.resume();
+   private groves = new Map<string, Image[]>();
+   private span = 0;
+@@ -241,5 +243,5 @@ export class Country {
+     return frame;
+   }
+-  private *lay(key: string, background: boolean): Generator<void, void> {
++  private *lay(key: string, background: boolean): Generator<void | typeof nextFrame, void> {
+     const [i, j] = key.split('/').map(Number) as [number, number], id = `soil-${key}`, { scene } = this;
+     if (!scene.textures.exists(id)) {
+@@ -247,5 +249,5 @@ export class Country {
+       yield;
+       const projected = this.relief.project(soil, i, j);
+-      yield;
++      yield nextFrame;
+       fixedCanvas(scene.textures, id, projected);
+     }
+@@ -292,10 +294,11 @@ export class Country {
+     for (const k of groundKeys(x, y, w, h, 80, TILE)) if (!this.tiles.has(k)) this.draft.finish(k);
+     // 每次查視野時，地磚和一整排樹可能同時要補。保留必畫範圍，外圍改分幀準備。
++    const plan = groundPlan(x, y, w, h, TILE, this.tiles, this.lastView);
++    this.lastView = { x, y };
+     this.edge.plan(
+       canopy(box, this.span, TILE, 96).filter(k => !this.groves.has(k)),
+-      this.draft.keep(groundKeys(x, y, w, h, 330, TILE).filter(k => !this.tiles.has(k))),
++      this.draft.keep(plan.queue, plan.buffer),
+     );
+-    const keep = new Set(groundKeys(x, y, w, h, 800, TILE));
+-    for (const k of [...this.tiles.keys()]) if (!keep.has(k)) this.drop(k);
++    for (const k of this.tiles.keys()) if (!plan.keep(k)) this.drop(k);
+     for (const f of this.fixtures) {
+       const close = nearby(box, f, this.wanted.has(f));
+@@ -393,5 +396,5 @@ export class Country {
+   /** 樹梢隨風輕擺；遮擋只淡化在人物輪廓內 */
+   update(time: number, party: Party): void {
+-    if (!this.draft.resume()) this.edge.step(this.plant, this.draft.start);
++    this.edge.step(this.plant, this.draft.start, this.resumeTile);
+     const cam = this.scene.cameras.main, view = cam.worldView;
+     for (const [f, item] of this.built) {
+diff --git a/src/ui/world/walker.ts b/src/ui/world/walker.ts
+index 7c111234..effb5e24 100644
+--- a/src/ui/world/walker.ts
++++ b/src/ui/world/walker.ts
+@@ -2,4 +2,5 @@ import { childFrame, stride as childStride } from '../../../assets/map/party/app
+ import { foot } from '../../../assets/map/party/appearance.ts';
+ import { groundOrigin } from '../../../assets/map/party/march.ts';
++import { FogUpload } from '../../../assets/map/atlas/fogUpload.ts';
+ import { Mist } from '../../../assets/map/atlas/Mist.ts';
+ /** 玩家、希爾薇與幼龍：走路彈跳、翻面、跟隨。大地圖與小鎮共用 */
+@@ -200,4 +201,5 @@ export class Party {
+ export class Blank {
+   private mist: Mist;
++  private upload = new FogUpload();
+   private paper: ImageData;
+   private dirty = false;
+@@ -224,11 +226,5 @@ export class Blank {
+     if (this.mist.clear(cx, cy, cr)) this.dirty = true;
+     if (refresh && this.dirty) {
+-      const g = this.tex.context;
+-      if (full) g.putImageData(this.paper, 0, 0);
+-      else {
+-        const left = Math.floor(cx - cr), top = Math.floor(cy - cr);
+-        g.putImageData(this.paper, 0, 0, left, top, Math.ceil(cx + cr) - left, Math.ceil(cy + cr) - top);
+-      }
+-      this.tex.refresh();
++      this.upload.paint(this.tex, this.paper, cx, cy, cr, full);
+       this.dirty = false;
+     }

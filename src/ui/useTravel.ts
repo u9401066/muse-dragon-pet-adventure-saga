@@ -10,7 +10,7 @@ import { calmedIn } from '../engine/trigger.ts';
 import { aheadOf } from './ahead.ts';
 import { completedOf, freshIn, grow, viewOf, type Aims } from './aims.ts';
 import { WAYSIDE } from './art-list.ts';
-import { crops, folkAt, plotAt, FAR, foes, mistOf, quests, traceFiles } from './content.ts';
+import { crops, folkAt, plotAt, FAR, foes, kingdom, mistOf, quests, traceFiles } from './content.ts';
 import { plotSprites } from '../engine/plots.ts';
 import { gateOf, home, START, type Overlay } from './flow.ts';
 import { needPacks, zonePacks } from './packs.ts';
@@ -18,8 +18,10 @@ import { markObject, marksIn, realm, roadsAt, talesIn, waysides } from './realm.
 import type { Notice } from './useNotice.ts';
 import type { Shelf } from './useShelf.ts';
 import { TOWNS, type Walk } from './useWalk.ts';
+import { prepareMist } from '../../assets/map/atlas/Mist.ts';
+import { SCALE, type Pt } from '../engine/realm.ts';
+import { Ground, type Art } from './world/land.ts';
 import { landArt, type Mark } from './world/country.ts';
-import type { Art } from './world/land.ts';
 import { hold } from './world/link.ts';
 import { bodyOf, settle } from './world/props.ts';
 
@@ -51,7 +53,17 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
   /** 王國的地面與樹石；第一次走出城時下載 */
   const land = useRef<Art | null>(null);
   /** 走上大地圖以前：地面樹石，還有走在路上的三個夥伴 */
-  const fetchLand = async () => { const [art] = await Promise.all([landArt(), world!.prepare([])]); land.current = art; };
+  const first = useRef<Ground | undefined>(undefined);
+  const fetchLand = async (start: Pt = at.current) => {
+    let floor: Ground | undefined;
+    const artReady = landArt(async art => {
+      floor = new Ground(realm(), art);
+      await floor.prime(start);
+    });
+    const [art] = await Promise.all([artReady, world!.prepare([]), prepareMist(kingdom.size, SCALE)]);
+    first.current = floor;
+    land.current = art;
+  };
   useEffect(() => { hold.on = overlay !== null || wait !== null || where === 'title'; }, [overlay, wait, where]);
 
   /** 走動時每 6 秒記一次位置；離開頁面時立刻寫入 */
@@ -93,10 +105,11 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
     const { progress } = book.current!.save, step = mistOf(progress);
     stops.current = [...TOWNS, ...FAR.filter((f) => f.step <= step)];
     world!.kingdom({
-      realm: realm().retreat(step), art: land.current, at: at.current, walked: walked.current, places: stops.current,
+      realm: realm().retreat(step), art: land.current, first: first.current, at: at.current, walked: walked.current, places: stops.current,
       tales: () => talesIn(book.current!.save.progress),
       marks: [...marksIn(progress).map((t) => ({ id: t.id, at: t.at, sprite: bodyOf(markObject(t)) })), ...views], big: big(),
     });
+    first.current = undefined;
     walk.clear(); show(null); walk.setWhere('kingdom');
   };
 
@@ -124,7 +137,7 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
     explored.current = [...progress.explored[z.id] ?? []];
     inside.current = z; walk.setZone(z); walk.setPlace(null); show(null); walk.setWhere('zone');
   };
-  const fetchZone = async (z: Zone) => { await needPacks(zonePacks(z.id)); await world!.prepare(spritesOf(z)); void aheadOf(z.id); };
+  const fetchZone = async (z: Zone) => { await needPacks(zonePacks(z.id)); await world!.prepare(spritesOf(z), z); void aheadOf(z.id); };
   const enter = (z: Zone, from: [number, number] | null = null) => ready(() => fetchZone(z), () => goZone(z, from));
   /** 搭驛馬到去過的地方 */
   const ride = (z: Zone) => {

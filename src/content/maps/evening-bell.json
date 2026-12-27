@@ -69,7 +69,7 @@
     {"id": "reef-stone", "kind": "clue", "sprite": "stone", "name": "畫白圈的礁石", "at": [21, 10], "talk": ["石頭上畫了一個白圈，漲潮的時候，圈圈會不見。看不到圈圈，就不要往下走。"]},
     {"id": "islet-cairn", "kind": "clue", "sprite": "cairn", "name": "疊起來的石頭", "at": [25, 15], "talk": ["每一個冬天來過的人，都在這裡放一顆石頭。最上面那一顆是新的，還沒有長青苔。"]},
     {"id": "old-anchor", "kind": "clue", "sprite": "anchor", "name": "生鏽的船錨", "at": [28, 13], "talk": ["船錨比小龍還大。小龍想把它拔起來，拔了一下，坐到地上。"]},
-    {"id": "road-anvil", "kind": "clue", "sprite": "anvil", "name": "路砧", "at": [22, 15], "forge": true, "talk": ["小燈島的路砧，海風一吹就生鏽，所以上面總是抹著一層厚厚的魚油。", "希爾薇敲了一下，海鷗全部飛起來，過了一會兒，又全部坐回來。"]},
+    {"id": "road-anvil", "kind": "clue", "sprite": "anvil", "name": "路砧", "at": [21, 15], "forge": true, "talk": ["小燈島的路砧，海風一吹就生鏽，所以上面總是抹著一層厚厚的魚油。", "希爾薇敲了一下，海鷗全部飛起來，過了一會兒，又全部坐回來。"]},
     {"id": "siren", "kind": "foe", "sprite": "siren", "name": "浮木堆裡的船首像", "at": [26, 16], "foe": "prow-siren"},
     {"id": "crab", "kind": "foe", "sprite": "net-crab-blank", "name": "夾著繩子的螃蟹", "at": [20, 14], "foe": "net-crab"},
     {"id": "chest-deck", "kind": "chest", "sprite": "chest", "name": "甲板角落的箱子", "at": [12, 19], "talk": ["箱子已經空了。貓跳進去坐好，看起來不打算出來。"], "loot": {"coins": 20, "items": ["harbor-fish"]}},

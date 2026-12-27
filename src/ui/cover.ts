@@ -39,8 +39,8 @@ export function coverOf({ shelf, notice, walk, trip, resume, show }: Desk) {
     await needPacks(savePacks(data));
     const z = fresh ? homeZone : zones.find((e) => e.id === data.player.mapPos?.zone);
     if (fresh) await needPacks(zonePacks(homeZone.id));
-    if (z) await walk.world!.prepare(trip.spritesOf(z));
-    else await trip.fetchLand();
+    if (z) await walk.world!.prepare(trip.spritesOf(z), z);
+    else await trip.fetchLand(data.player.mapPos?.zone === 'kingdom' ? data.player.mapPos.at : START);
   }, () => open(slot, data, fresh));
   return {
     openBook,

@@ -47,7 +47,7 @@
       "sprite": "noticeboard",
       "name": "打招呼的板子",
       "at": [
-        6,
+        7,
         12
       ],
       "when": "after",

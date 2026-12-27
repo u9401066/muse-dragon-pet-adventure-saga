@@ -238,11 +238,17 @@ export class Props {
     if (!this.textures.exists(key)) { fixedCanvas(this.textures, key, draw()); this.made.add(key); }
     return key;
   }
+  /** 等地區立牌時，備用材質只畫進底圖，不提前登記到還在使用的場景。 */
+  readonly draftTile: Tiles = kind => this.material(kind) ?? { img: drawMaterial(kind), unit: 2 };
   /** 可拼接的地面材質；正式圖登記為 ground-grass 等 */
-  readonly tile: Tiles = (kind: Material): Tile => {
+  private material(kind: Material): Tile | undefined {
     const key = `ground-${kind}`, sheet = SHEETS[key];
     if (sheet && this.textures.exists(key)) return { img: this.textures.get(key).getSourceImage() as HTMLImageElement, unit: 1 / (sheet.scale ?? 0.25) };
-    return { img: this.textures.get(this.make(key, () => drawMaterial(kind))).getSourceImage() as HTMLCanvasElement, unit: 2 };
+    return undefined;
+  }
+  readonly tile: Tiles = kind => {
+    const key = `ground-${kind}`;
+    return this.material(kind) ?? { img: this.textures.get(this.make(key, () => drawMaterial(kind))).getSourceImage() as HTMLCanvasElement, unit: 2 };
   };
   clear(): void { for (const k of this.made) if (this.textures.exists(k)) this.textures.remove(k); this.made.clear(); }
 }
