@@ -100,8 +100,8 @@
 
 | 事情 | 現在 | 建議留 | 害處 |
 |---|---|---|---|
-| 哪張圖給哪個人 | `ui/art.ts`、`ui/avatars.ts`、`town048/people.ts`、`world/props.ts` 的例外、`world/figures.ts`、`gentle/world.ts` | `people.ts` 併成唯一的人物表，其他由它推算 | **真的有害。** 120 筆登記裡約 29 筆已經不生效，看不出來 |
-| 人的身高 | `station-heights`、`scale` 舊表、`people` 的 `metres` 與 `pixels`、`verge/sizing` 的 `heights`、對手的 `height` | 併進同一張人物表 | **真的有害。** `ZoneScene.ts:399` 要試四層；`verge/sizing` 的 23 筆現在一筆都沒生效 |
+| 哪張圖給哪個人 | `ui/art.ts`、`ui/avatars.ts`、`town048/people.ts`、`world/props.ts` 的例外、`world/figures.ts`、`gentle/world.ts` | `people.ts` 併成唯一的人物表，其他由它推算 | **真的有害。** 不生效的借圖 29 筆已刪（0.7.0）。六處還沒合併 |
+| 人的身高 | `station-heights`、`scale` 舊表、`people` 的 `metres` 與 `pixels`、對手的 `height` | 併進同一張人物表 | `verge/sizing` 的 23 筆一筆都沒生效，已整張刪掉，`people` 也刪了 14 筆（0.7.0）；`ZoneScene` 從試四層變三層 |
 | 圖的原始尺寸 | `station-fit/sizes.ts` 自動產生（0.7.0 起） | 已合成一份 | 原本手抄，量測時 65 張裡有 2 張過期。換圖後跑 `bun run content` |
 | 哪張圖給哪個建築或物件 | `details.ts`（190 筆手寫）、errands、old-city、props055、after049、roomart069、rooms069、millstone、ratio048、streets | 照 `streets/catalog` 的做法：每夾一份 `sheet.ts`，由登記程式收齊 | 有害，新增一張要找對表 |
 | 王國裡哪裡不能走 | `src/engine/kingdom-walk.ts` 一個入口（0.7.0 起），依序問地形、屋牆、橋、搭船 | 已併進規則層 | 原本散在三個美術夾，場景自己照順序拼 |
@@ -170,7 +170,7 @@ assets/ref/     參考圖與一次性紀錄，遊戲不能引用
 | 1 擋住新的一層 | 這次已做 | 5 | 低 | 架構檢查 | 很值得 |
 | 2 解開循環 | **已做（0.7.0）**：抽出 `vistas` 資料表，清空檢查裡的例外 | 3 | 低 | 架構檢查、遠景測試；32 張地圖的圖單、樹石落點前後逐字相同 | 值得 |
 | 3 尺寸自動量 | **已做（0.7.0）**：`bun run content` 從檔頭量主景寬高，寫進 `station-fit/sizes.ts`；刪掉手抄表、聚落資料和街景 `sheet.ts` 裡的尺寸。圖換過沒重跑，`tests/reading.smoke.ts` 會擋 | 14 | 低 | 30 站與 28 座城鎮主景的落點、取景前後逐字相同 | 值得 |
-| 4 人物一張表 | 圖、別名、身高合併，刪失效的筆數 | 約 8 | 中 | 639 個地圖人物，前後各印一份「圖＋高度」逐筆比對，必須完全相同 | 很值得，加人從四處變一處 |
+| 4 人物一張表 | **先刪失效的（0.7.0 已做）**，共 66 筆；圖、別名、身高合併還沒做 | 約 8 | 中 | 898 個人物的「圖＋高度」前後逐筆相同 | 合併等專屬立牌這一批到齊再做：借圖表會隨正式圖變短，現在合併只是搬一份快要清空的表 |
 | 5 裝飾清單 | 見上 | 約 13 | 中 | 截圖比對、反覆進出 | 值得，也是往後加特效的前提 |
 | 6 移動規則回到規則層 | **已做（0.7.0）**：每一步只經過 `kingdom-walk.ts` 的 `walk`，屋牆在 `walls`、橋在 `bridges`、溪水在 `creeks`；以後的窄路也接在這裡 | 25 | 中 | 新舊各走同樣的 52.7 萬步，每步落點、擋橋、提示、問船逐位元相同 | 值得 |
 | 7 逐夾搬家 | 每次一個功能，順序：人物、天光、地面、布景、王國 | 每次 10–25 | 低但繁瑣 | 型別檢查、架構檢查、同夾測試 | 改到那個功能時才搬 |
