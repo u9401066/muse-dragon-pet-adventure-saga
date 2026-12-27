@@ -66,6 +66,7 @@
 | [quests-g3.md](quests-g3.md) 🔒 | 三年級任務大綱 |
 | [quests-g4.md](quests-g4.md) 🔒 | 四年級任務大綱 |
 | [quests-g5.md](quests-g5.md) 🔒 | 五年級任務大綱 |
+| [quests-g6.md](quests-g6.md) 🔒 | 六年級任務大綱 |
 | [quest-progress.md](quest-progress.md) | 寫到哪裡、連續任務、課綱涵蓋（自動產生） |
 | [long-roads.md](long-roads.md) | 長路與路邊故事 |
 | [stations.md](stations.md) | 王國三十個小站 |
