@@ -18,9 +18,11 @@ import { bodyOf, isDrawn, SHEETS, zoneSheets } from '../src/ui/world/props.ts';
 import { FIGURES } from '../src/ui/world/figures.ts';
 import { foes } from '../src/content/foes.json';
 import { volumeFlag } from '../src/engine/quest.ts';
+import { leaveTraces } from '../src/engine/trace.ts';
 import { defaultSave } from '../src/save/types.ts';
 import { viewOf } from '../src/ui/aims.ts';
 import { zones } from '../src/ui/content.ts';
+import { traceSheets } from '../src/ui/realm.ts';
 
 test('石磨鎮閒聊共用小布的立繪，劇本保留表情，皮普不借小布的臉', () => {
   const boy = objectsOf(zoneSchema.parse(millstone)).find(o => o.id === 'bram')!;
@@ -89,6 +91,15 @@ test('每一位鎮民在地圖上都畫得出來，不會變成黑色方框', ()
   }).map((o) => `${o.name}：${bodyOf(o)}`);
   expect(blank).toEqual([]);
 }, 30_000);
+
+test('做完事才出現的人和東西，擺出來要用的立牌都先備好了，不會變成黑色方塊', () => {
+  const missing = traces.map((f) => traceFileSchema.parse(f)).flatMap((f) => f.traces.filter((t) => t.kind !== 'swap' && t.kind !== 'move' && !t.on).flatMap((t) => {
+    const town = zones.find((z) => z.id === f.zone)!, bare = { ...town, objects: [], exits: [], rooms: town.rooms?.map((r) => ({ ...r, objects: [] })) };
+    const ready = traceSheets([t]);
+    return objectsOf(leaveTraces(bare, [t])).filter((o) => !ready.includes(bodyOf(o))).map((o) => `${o.name}：${bodyOf(o)}`);
+  }));
+  expect(missing).toEqual([]);
+});
 
 test('孩子和大人不共用名字：臉、立牌和身高都照名字找，同名就會變成同一個人', () => {
   const cast = [
