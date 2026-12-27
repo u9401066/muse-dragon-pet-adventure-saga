@@ -4824,7 +4824,7 @@
 
 ## 六年級支線的新人物
 
-### 六年級支線〈星塔〉：6 人
+### 六年級支線〈星塔〉：8 人
 
 ### 皮帽人的太太 `fur-hat-wife`
 
@@ -4852,14 +4852,14 @@
 
 ### 鏟雪的哥登 `gordon`
 
-南岸村子的人，每天第一個到橋上鏟雪。四十六歲，男，1.76 公尺。出場：`q6-whose-snow`（大綱，還沒有寫全文）。
+南岸村子的人，每天第一個到橋上鏟雪。四十六歲，男，1.76 公尺。出場：`q6-whose-snow`，`q6-soup-round`、`q6-attic-table` 用旁白提到。
 
 - 臉與髮：長臉，下巴有一道凹，沙褐色頭髮剪得很短，睫毛上常常沾著雪
 - 衣著：墨綠厚外套，腰上綁一條麻繩，兩隻手套不同顏色
 - 隨身物：一把木柄磨得發亮的大雪鏟
 - 姿態與脾氣：講理由一定要伸出手指，講到第三個就忘了第一個
 - 立繪：neutral、determined、smile
-- 地圖：正面立牌一張（先借用 `man`）
+- 地圖：不上地圖，只有臺詞（先借用 `man`）
 - 外觀：`a stubborn good-natured south-bank villager of forty-six, long face, cleft chin, short sandy hair, snow on his eyelashes, dark green heavy coat tied with rope, mismatched gloves, a big wooden snow shovel with a shiny worn handle`
 
 ### 大桶 `big-tub`
@@ -4876,7 +4876,7 @@
 
 ### 中桶 `middle-tub`
 
-奧斯卡的二孫子。十歲，男，1.38 公尺。出場：`q6-jumping-chestnuts`、`q6-walk-straight`、`q6-soup-round`、`q6-snowman-coat`（委託人）。
+奧斯卡的二孫子。十歲，男，1.38 公尺。出場：`q6-jumping-chestnuts`、`q6-walk-straight`、`q6-soup-round`、`q6-snowman-coat`（委託人）、`q6-attic-table`。
 
 - 臉與髮：圓臉，雀斑，淺褐色頭髮，耳朵後面夾著一枝炭筆，臉上常有炭灰
 - 衣著：藍灰色毛衣，深綠外套，釦子每一顆都不一樣
@@ -4888,7 +4888,7 @@
 
 ### 披肩太太的婆婆 `shawl-mother`
 
-披著毛線披肩的太太的婆婆，住在北岸河邊。八十三歲，女，1.48 公尺。出場：`q6-soup-round`。
+披著毛線披肩的太太的婆婆，住在北岸河邊。八十三歲，女，1.48 公尺。出場：`q6-soup-round`、`q6-every-voice`（委託人）、`q6-attic-table`。
 
 - 臉與髮：瘦長臉，滿臉笑紋，白髮用一條紅毛線綁成小髻
 - 衣著：三層毛衣，最外面是灰紫色，膝蓋上蓋著羊皮
@@ -4896,7 +4896,31 @@
 - 姿態與脾氣：耳朵不好，聽錯了也接得下去；同一個故事會講三遍，每一遍都很高興
 - 立繪：smile
 - 地圖：不上地圖，只有臺詞（先借用 `elder`）
-- 外觀：`a tiny merry grandmother of eighty-one, thin long face full of laugh lines, white hair in a small bun tied with red yarn, three layers of sweaters, sheepskin over her knees, knitting two tiny socks in different colours, one hand cupped behind her ear`
+- 外觀：`a tiny merry grandmother of eighty-three, thin long face full of laugh lines, white hair in a small bun tied with red yarn, three layers of sweaters, sheepskin over her knees, knitting two tiny socks in different colours, one hand cupped behind her ear`
+
+### 學人說話的年輕人 `mimic`
+
+山腳村子的年輕人，全村的聲音都會學，連羊也會。住在橋的北邊。二十歲，男，1.74 公尺。出場：`q6-every-voice`，主線〈十次裡大約有三次〉〈山上只少了兩盞燈〉和 `q6-soup-round`、`q6-attic-table` 用旁白提到。
+
+- 臉與髮：長臉，大嘴巴，眉毛會各動各的，紅褐色捲髮亂亂的
+- 衣著：芥末黃短外套，紅格子圍巾，褲腳塞在靴子裡
+- 隨身物：一本小小的走路簿
+- 姿態與脾氣：站不住，走兩步跳一下，講到不好意思的事會抓頭
+- 立繪：neutral、sad、smile
+- 地圖：不上地圖，只有臺詞（先借用 `man`）
+- 外觀：`a lively lanky village mimic of twenty, long rubbery face, wide mouth, independent expressive eyebrows, messy red-brown curls, mustard short coat, red checked scarf, trousers tucked into boots, a tiny notebook in his hand`
+
+### 織毛線太太的先生 `young-husband`
+
+和太太住在橋邊，孩子春天要出生。二十六歲，男，1.73 公尺。出場：`q6-garlic-sprout`，`q6-soup-round`、`q6-attic-table` 用旁白提到。
+
+- 臉與髮：圓下巴，淺棕色短髮，耳朵容易凍紅
+- 衣著：棕色厚背心，袖子捲起來，兩隻靴子不同一雙（左腳那隻是借的）
+- 隨身物：一把小刀和一截草繩
+- 姿態與脾氣：手很巧又怕做醜，擔心的時候話會變多
+- 立繪：neutral、sad、smile
+- 地圖：不上地圖，只有臺詞（先借用 `man`）
+- 外觀：`a gentle worried young villager of twenty-six, round chin, short light brown hair, cold-red ears, thick brown vest with rolled sleeves, mismatched boots, a small knife and a bit of straw rope`
 
 沿用的角色：`finn`、`cian`、`locke`、`elaine`、`molly`、`oscar`、`oscar-wife`、`little-tub`、`yorn`、`brom`、`shawl-woman`、`fur-hat-man`、`chestnut-girl`、`young-wife`、`sign-man`、`wood-man`、`candle-man`。
 <!-- 六年級支線〈星塔〉 結束 -->

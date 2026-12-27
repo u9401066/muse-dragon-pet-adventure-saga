@@ -498,6 +498,7 @@ export const questZones: readonly { id: string; zone: string; /** 只有主線 *
   {"id":"q5-worm-hiccups","zone":"sealed-library"},
   {"id":"q5-worst-dish","zone":"silent-granary"},
   {"id":"q5-you-are-late","zone":"turnback-reef"},
+  {"id":"q6-attic-table","zone":"star-tower"},
   {"id":"q6-beans-in-the-wall","zone":"road-tower"},
   {"id":"q6-blankets-for-books","zone":"book-tower"},
   {"id":"q6-boots-for-spring","zone":"road-tower"},
@@ -506,8 +507,11 @@ export const questZones: readonly { id: string; zone: string; /** 只有主線 *
   {"id":"q6-doctors-hand","zone":"book-tower"},
   {"id":"q6-draw-a-bean","zone":"book-tower"},
   {"id":"q6-empty-sacks","zone":"scale-tower"},
+  {"id":"q6-every-voice","zone":"star-tower"},
+  {"id":"q6-fat-candles","zone":"star-tower"},
   {"id":"q6-fifth-up-fifth-down","zone":"book-tower"},
   {"id":"q6-fifty-cups","zone":"tide-tower"},
+  {"id":"q6-garlic-sprout","zone":"star-tower"},
   {"id":"q6-glenn-asleep","zone":"scale-tower"},
   {"id":"q6-goat-shed","zone":"scale-tower"},
   {"id":"q6-half-burnt","zone":"star-tower"},
@@ -551,6 +555,7 @@ export const questZones: readonly { id: string; zone: string; /** 只有主線 *
   {"id":"q6-two-suppers","zone":"star-tower"},
   {"id":"q6-verse-by-the-well","zone":"book-tower"},
   {"id":"q6-walk-straight","zone":"star-tower"},
+  {"id":"q6-whose-snow","zone":"star-tower"},
 ];
 /** 長路上的路邊故事：在哪一條路的第幾個路口 */
 export const roadTales: readonly { id: string; title: string; region: string; stop?: number; station?: string; grade: number; note: string; needs?: readonly string[]; /** 讀完會得到的東西 */ gifts?: readonly string[] }[] = [

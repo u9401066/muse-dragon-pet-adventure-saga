@@ -440,6 +440,7 @@ import q5WindowDesk from './q5-window-desk.json';
 import q5WormHiccups from './q5-worm-hiccups.json';
 import q5WorstDish from './q5-worst-dish.json';
 import q5YouAreLate from './q5-you-are-late.json';
+import q6AtticTable from './q6-attic-table.json';
 import q6BeansInTheWall from './q6-beans-in-the-wall.json';
 import q6BlanketsForBooks from './q6-blankets-for-books.json';
 import q6BootsForSpring from './q6-boots-for-spring.json';
@@ -448,8 +449,11 @@ import q6CheeseLikeTheMoon from './q6-cheese-like-the-moon.json';
 import q6DoctorsHand from './q6-doctors-hand.json';
 import q6DrawABean from './q6-draw-a-bean.json';
 import q6EmptySacks from './q6-empty-sacks.json';
+import q6EveryVoice from './q6-every-voice.json';
+import q6FatCandles from './q6-fat-candles.json';
 import q6FifthUpFifthDown from './q6-fifth-up-fifth-down.json';
 import q6FiftyCups from './q6-fifty-cups.json';
+import q6GarlicSprout from './q6-garlic-sprout.json';
 import q6GlennAsleep from './q6-glenn-asleep.json';
 import q6GoatShed from './q6-goat-shed.json';
 import q6HalfBurnt from './q6-half-burnt.json';
@@ -493,6 +497,7 @@ import q6TwoOldShops from './q6-two-old-shops.json';
 import q6TwoSuppers from './q6-two-suppers.json';
 import q6VerseByTheWell from './q6-verse-by-the-well.json';
 import q6WalkStraight from './q6-walk-straight.json';
+import q6WhoseSnow from './q6-whose-snow.json';
 export const files: readonly unknown[] = [
   m3BankedFire,
   m3BlackWhite,
@@ -935,6 +940,7 @@ export const files: readonly unknown[] = [
   q5WormHiccups,
   q5WorstDish,
   q5YouAreLate,
+  q6AtticTable,
   q6BeansInTheWall,
   q6BlanketsForBooks,
   q6BootsForSpring,
@@ -943,8 +949,11 @@ export const files: readonly unknown[] = [
   q6DoctorsHand,
   q6DrawABean,
   q6EmptySacks,
+  q6EveryVoice,
+  q6FatCandles,
   q6FifthUpFifthDown,
   q6FiftyCups,
+  q6GarlicSprout,
   q6GlennAsleep,
   q6GoatShed,
   q6HalfBurnt,
@@ -988,4 +997,5 @@ export const files: readonly unknown[] = [
   q6TwoSuppers,
   q6VerseByTheWell,
   q6WalkStraight,
+  q6WhoseSnow,
 ];

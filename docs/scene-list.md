@@ -2132,6 +2132,18 @@
 | `q6-walk-straight--t02` | 章回頁 | 白茫茫的濃霧，六個人牽著同一條繩子，圍著一根綁布的竹竿坐著；很遠的高處有一點黃黃的燈光 | `player`、`sylvie`、`cian`、`dragon`、`wood-man`、`fur-hat-man` |
 | `q6-star-shift--t01` | 章回頁 | 晚上的塔後，小龍坐在雪地上牠坐出來的洞裡，張著嘴仰頭；東邊的山頭像一排牙齒，剛露出一點藍白色的星光（獵戶座先升起的那一邊肩膀）；洛克手上的沙漏還沒有翻 | `dragon`、`locke`、`cian`、`player` |
 | `q6-soup-round--t01` | 章回頁 | 門口掛著兩頂綠帽子的小屋，白煙從雙層木桶裡衝出來；老先生鼓著臉吹湯匙，奧斯卡太太扶著奧斯卡的肩膀笑彎了腰，中桶在旁邊寫字 | `candle-man`、`oscar-wife`、`oscar`、`middle-tub`、`sylvie`、`player`、`dragon` |
+
+### 六年級支線〈星塔〉第三批：7 張
+
+| 節點 | 種類 | 畫面 | 出場 |
+|---|---|---|---|
+| `q6-fat-candles--t01` | 章回頁 | 傍晚的小屋，桌上一根歪歪的蠟燭；老先生戴著厚手套，把小鍋子從裝熱水的大鍋子裡提出來，大桶和孩子站在桌子的另一邊，小龍的鼻子從門外伸進來，鼻子上綁著圍巾 | `candle-man`、`big-tub`、`player`、`dragon` |
+| `q6-whose-snow--t01` | 章回頁 | 大晴天的雪坡，兩個大人擠在同一個圓桶蓋裡滑下來，太太的毛線披肩飛起來蓋住男人的臉；坡頂的孩子排成一排，小龍的鼻子還伸在前面；坡底平平的，希爾薇站在旁邊看著 | `gordon`、`shawl-woman`、`sylvie`、`oscar`、`dragon`、`player` |
+| `q6-attic-table--t01` | 章回頁 | 傍晚的二樓，地上兩排空空的毯子，中間一條路；老人坐在窗邊光光的地板上，窗臺上一盞四面玻璃的燈，孩子和小龍坐在他旁邊，窗外的橋上有一個提燈的小人影 | `yorn`、`player`、`dragon` |
+| `q6-attic-table--t02` | 章回頁 | 深夜，同一個二樓睡滿了人；窗邊的燈轉得很小，老人靠著牆，年輕太太坐在旁邊織一隻很小的黃襪子，小龍睡在別人中間 | `yorn`、`young-wife`、`player`、`dragon` |
+| `q6-attic-table--t03` | 章回頁 | 二樓點著三盞燈，大家靠牆坐成兩排做手工，小桶站在中間的路上，手裡抓著剪刀、鈕釦和半塊餅乾；戴皮帽的人脫了鞋在補褲子 | `little-tub`、`shawl-woman`、`fur-hat-man`、`mimic`、`yorn`、`dragon` |
+| `q6-every-voice--t01` | 章回頁 | 日落的村子，年輕人兩腳打得很開，彎腰鑽過一個看不見的門；門口的老婆婆指著他大笑，羊皮滑到地上，一圈人提著水桶安靜地看 | `mimic`、`shawl-mother`、`oscar-wife`、`player`、`dragon` |
+| `q6-garlic-sprout--t01` | 章回頁 | 雪地的牆角立著半個一邊高一邊低的木桶，圍著三棵小小的蒜苗；年輕太太拿著鍋鏟站在廚房門口，一群人和小龍一起往後退 | `young-wife`、`young-husband`、`oscar`、`little-tub`、`dragon`、`player` |
 <!-- 六年級支線〈星塔〉 結束 -->
 
 <!-- 六年級支線 書塔 開始 -->
