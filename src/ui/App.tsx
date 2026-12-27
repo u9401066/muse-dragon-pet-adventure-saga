@@ -33,6 +33,8 @@ import { Telling } from './Telling.tsx';
 import { Title } from './Title.tsx';
 import { type Play, usePlay } from './usePlay.ts';
 import { BUILD, VERSION } from './version.ts';
+import { finishedOf, Novel } from './book/Novel.tsx';
+import { readAll } from '../engine/novel.ts';
 import { ChoreSheet } from './Folk.tsx';
 import { PlotSheet } from './Plot.tsx';
 import { StoneSheet } from './Stones.tsx';
@@ -101,7 +103,7 @@ export function App({ backend }: { backend?: Backend | undefined }) {
       <div ref={walk.stage} className="stage" />
       {where === 'title' && <Title slots={shelf.slots} where={shelf.backend?.where ?? 'none'} ready={!!world} failed={walk.failed} error={shelf.error}
         onOpen={(i) => { const s = shelf.slots![i]; if (s && 'save' in s) cover.openBook(i, s.save); }} onNew={cover.begin}
-        onPractice={() => show({ kind: 'practice' })} onRetry={shelf.list} onRemove={shelf.remove} onTake={shelf.take} />}
+        onPractice={() => show({ kind: 'practice' })} onNovel={() => play.novel()} onRetry={shelf.list} onRemove={shelf.remove} onTake={shelf.take} />}
 
       {free && <Hud play={play} />}
       {free && <button type="button" className="cog" aria-label="系統：存檔、設定、說明" onClick={() => pages.openPanel('system')} />}
@@ -124,6 +126,7 @@ export function App({ backend }: { backend?: Backend | undefined }) {
             onOpen={() => pages.openPanel('mates')} /></Dock>}
       {save && <Overlays play={play} save={save} />}
       {o?.kind === 'practice' && <Practice save={null} onAnswer={() => { /* 從封面進來的不留紀錄 */ }} onClose={() => show(null)} />}
+      {o?.kind === 'novel' && <Novel save={save ? (readAll(save.progress) ? save : null) : finishedOf(shelf.slots)} onClose={() => show(o.back ? { kind: 'panel', tab: o.back } : null)} />}
       {wait && <Waiting wait={wait} onLater={notice.later} />}
       {where !== 'title' && book.current?.state === 'conflict' &&
         <Conflict mine={save!} other={book.current.other!} onMine={() => void book.current!.keepMine()} onOther={cover.backToTitle} />}

@@ -71,7 +71,7 @@ function Page(sheet: Sheet) {
       where: shelf.backend!.where, slot: book.current!.slot, state: book.current!.state, savedAt: book.current!.savedAt,
       onSave: () => { trip.mark(); return book.current!.saveNow(); }, onLeave: cover.backToTitle,
     }} /></Leaf>;
-    case 'settings': return <Settings head={head} save={save} act={act} />;
+    case 'settings': return <Settings head={head} save={save} act={act} onNovel={() => play.novel('settings')} />;
     case 'report': return <Report head={head} save={save} />;
     case 'help': return <Leaf head={head}><Guide /></Leaf>;
   }

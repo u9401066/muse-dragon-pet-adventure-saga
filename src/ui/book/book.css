@@ -1,0 +1,29 @@
+/* 電子小說：像一般的書，內文大、行距寬，紙頁和手札才加框 */
+.phone > .sheet.ebook { inset: 0; z-index: 9; padding: calc(8px + env(safe-area-inset-top)) 0 calc(10px + env(safe-area-inset-bottom)); gap: 0; border: 0; border-radius: 0; box-shadow: none; background: #fbf4e2; overflow: hidden; --t: 1; }
+.phone > .ebook[data-text=small] { --t: .9; } .phone > .ebook[data-text=large] { --t: 1.22; }
+.ebook header { flex: none; display: flex; align-items: center; gap: 10px; padding: 0 14px 8px; border-bottom: 1px solid #c9b183; }
+.ebook header .quiet { min-height: 44px; padding: 4px 14px; } .ebook header h2 { flex: 1; min-width: 0; margin: 0; padding: 0; border: 0; font: 700 17px/1.35 var(--kai); color: #6b4a22; background: none; }
+.ebook .scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 16px 20px 28px; }
+.ebook footer { flex: none; padding: 8px 14px 0; border-top: 1px solid #c9b183; } .ebook footer .quiet { min-height: 46px; } .ebook footer .quiet:disabled { opacity: .4; }
+.ebook h1 { margin: 10px 0 22px; text-align: center; font: 900 calc(27px * var(--t))/1.4 var(--song); color: #5a2413; text-wrap: balance; }
+.ebook .scroll > p, .ebook .told p { margin: 0 0 .85em; font: calc(19px * var(--t))/1.95 var(--kai); text-indent: 2em; text-align: justify; }
+.ebook .scroll > p.verse, .ebook .verse { white-space: pre-line; text-indent: 0; text-align: left; }
+.ebook .scroll > p.says { text-indent: 0; padding-left: 1em; } .ebook .says b { margin-right: .5em; font: 700 .86em/1 var(--kai); color: #8a3a1e; }
+.ebook .says.you b { color: #2d5a4a; } .ebook .scroll > p.did { text-indent: 0; padding-left: 1em; color: #2d5a4a; }
+.ebook .scroll > p.soft { text-indent: 0; font: 15px/1.7 var(--kai); text-align: left; }
+.ebook .scroll > .word, .ebook .found .word { text-indent: 0; text-align: center; font: 700 calc(23px * var(--t))/1.6 var(--kai); letter-spacing: .12em; color: #7a2413; } .ebook .found .word { font-family: var(--brush); } .ebook .word span { display: block; }
+.ebook .found { margin: 1.2em 0; padding: 12px 14px; border-block: 1px solid #c9b183; } .ebook .found p { margin: 0; font: calc(18px * var(--t))/1.9 var(--kai); }
+.ebook blockquote, .ebook aside { margin: 1.2em 0; padding: 14px 16px; background: #fffdf6; border: 1px solid #d3bd8e; border-radius: 3px; }
+.ebook blockquote h4, .ebook aside h4 { margin: 0 0 8px; font: 700 calc(17px * var(--t))/1.5 var(--kai); color: #6b4a22; } .ebook blockquote p, .ebook aside p { margin: 0 0 .7em; font: calc(18px * var(--t))/1.85 var(--kai); white-space: pre-line; } .ebook blockquote ol { margin: 0; padding-left: 1.6em; font: calc(18px * var(--t))/1.85 var(--kai); }
+.ebook[data-print] blockquote p { font: 500 calc(17px * var(--t))/1.9 'Song Text', var(--kai); }
+.ebook aside { background: #f3e8ca; border-style: dashed; margin-top: 2em; }
+.ebook .told h3 { margin: 1.4em 0 .8em; text-align: center; font: 700 calc(21px * var(--t))/1.5 var(--kai); }
+.ebook .scroll > .when { text-indent: 0; text-align: center; font-size: calc(16px * var(--t)); color: #6b4a22; }
+.ebook .plate { display: block; width: 100%; height: auto; margin: 0 0 14px; border-radius: 3px; }
+.ebook .tabs { display: flex; gap: 8px; margin-bottom: 14px; } .ebook .tabs button { flex: 1; min-height: 46px; font: 700 18px/1.3 var(--kai); border: 1px solid #b89a63; border-radius: 4px; background: none; color: #6b4a22; } .ebook .tabs .on { background: #6b3a1c; color: #fff6dc; }
+.ebook .scroll > .go { width: 100%; margin-bottom: 12px; } .ebook section h3 { margin: 22px 0 6px; font: 700 20px/1.5 var(--kai); color: #5a2413; }
+.ebook details { border-bottom: 1px solid #ddc99c; } .ebook summary { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; min-height: 46px; padding: 9px 0; cursor: pointer; font: 18px/1.5 var(--kai); } .ebook summary small { color: #6b5433; font-size: 14px; }
+.ebook details ol { margin: 0 0 10px; padding-left: 2.1em; } .ebook details li button { width: 100%; min-height: 44px; padding: 6px 4px; text-align: left; font: 18px/1.5 var(--kai); background: none; border: 0; color: inherit; } .ebook li .here { font-weight: 700; color: #8a3a1e; }
+.ebook fieldset { margin-top: 18px; }
+.ebook .tag { display: inline-block; margin: 6px 0 2px; padding: 2px 8px; min-height: 28px; font: 13px/1.5 monospace; color: #2f5f7a; background: #e4eef0; border: 0; border-radius: 3px; } .ebook .scroll > .proof, .ebook .scroll > .other { text-indent: 0; font: 14px/1.6 var(--sans, sans-serif); color: #2f5f7a; text-align: left; margin-bottom: 4px; }
+.ebook .unseen p { font: 15px/1.7 var(--kai); } .ebook .unseen code { margin-right: 8px; color: #2f5f7a; }

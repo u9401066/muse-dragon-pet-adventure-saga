@@ -58,7 +58,7 @@ const LATE_OK: readonly string[] = [
 const FIVE_ZONES = ['east-bridge', 'sealed-library', 'silent-granary', 'thunder-cliff', 'turnback-reef'];
 const forThird = (f: string): boolean => {
   const [dir, name] = f.replace('src/content/', '').split('/') as [string, string?];
-  if (f.startsWith('data/')) return false;
+  if (f.startsWith('data/') || dir === 'novel.json') return false; // 電子小說的目錄收了五卷的篇名
   if (dir === 'traces' || dir === 'folk') return !FIVE_ZONES.some((z) => name === `${z}.json`);
   return !/^(?:ch-g[5-7]|[mqwser][5-7]-)/.test(name ?? '');
 };

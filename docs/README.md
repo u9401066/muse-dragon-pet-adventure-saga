@@ -112,6 +112,7 @@
 | [vanished.md](vanished.md) | 消失的知識：從少了什麼去想 |
 | [difficulty.md](difficulty.md) | 難度怎麼分 |
 | [practice.md](practice.md) | 學科練習 |
+| [ebook.md](ebook.md) | 電子小說：整個故事排成一本書 |
 | [english-voice.md](english-voice.md) | 英文配音與聽寫 |
 
 ## 戰鬥與成長

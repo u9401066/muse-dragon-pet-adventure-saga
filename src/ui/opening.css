@@ -75,6 +75,10 @@
 }
 .phone .title h1.book-name small { margin-top: 8px; }
 .phone .title > .binding { position: relative; margin-top: 76vh; margin-top: 76dvh; padding-top: 14px; }
+/* 首頁：一打開只有幾個大按鈕，貼著畫面下緣；其他頁拉高一點，內容多的可以往上捲 */
+.phone .title > .binding.front { margin-top: auto; }
+.phone .title > .binding:not(.front) { margin-top: 42vh; margin-top: 42dvh; min-height: 58vh; min-height: 58dvh; align-content: start; }
+.phone .title .binding h2 { text-align: center; }
 .phone .title .binding .row button { padding-inline: 6px; }
 .phone .title .binding .row .go { flex: 1.65; }
 .phone .title .binding > p { text-align: center; text-wrap: balance; }

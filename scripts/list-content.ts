@@ -71,4 +71,6 @@ if (import.meta.main) {
   writeFileSync(`${root}/src/content/banks.ts`, bankIndex());
   writeFileSync(`${root}/src/content/catalog.ts`, catalogIndex());
   writeFileSync(`${root}/src/ui/art-list.ts`, artIndex());
+  // 電子小說的目錄要照整個故事走一遍，最後才排
+  writeFileSync(`${root}/src/content/novel.json`, (await import('./novel.ts')).novelIndex());
 }

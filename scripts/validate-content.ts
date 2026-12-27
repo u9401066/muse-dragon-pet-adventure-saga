@@ -8,10 +8,14 @@ import { overheardFileSchema } from '../src/content/overheard.ts';
 let failed = false;
 /** 手稿圖的標示位置：每則 2–5 個 [左右, 上下] 百分比 */
 const markFileSchema = z.record(z.array(z.tuple([z.number().min(0).max(100), z.number().min(0).max(100)])).min(2).max(5));
+/** 電子小說：手寫的章名，與自動排出來的目錄（docs/ebook.md） */
+const partFileSchema = z.object({ volumes: z.array(z.object({ volume: z.number().int().min(3).max(7), terms: z.record(z.enum(['home', 'first', 'winter', 'second', 'summer']), z.string().min(2).max(24)) }).strict()).length(5) }).strict();
+const sectionSchema = z.object({ title: z.string().min(1), sub: z.string().min(1), leaves: z.array(z.object({ id: z.string().min(1), title: z.string().min(1), pack: z.string().min(1), ending: z.string().min(1), turns: z.array(z.string()) }).strict()).min(1) }).strict();
+const novelFileSchema = z.array(z.object({ volume: z.number().int().min(3).max(7), title: z.string(), main: z.array(sectionSchema).min(4), side: z.array(sectionSchema) }).strict()).length(5);
 for (const path of process.argv.slice(2)) {
   const data: unknown = JSON.parse(readFileSync(path, 'utf-8'));
   const has = (key: string) => typeof data === 'object' && data !== null && key in data;
-  const schema = path.endsWith('assets/notes/marks.json') ? markFileSchema : has('overheard') ? overheardFileSchema : has('crops') ? plotFileSchema : has('stones') ? stoneFileSchema : has('habits') ? habitFileSchema : has('threads') ? clueFileSchema : has('ponders') ? ponderFileSchema : has('acts') ? narrationFileSchema : has('lines') ? heardFileSchema : has('questId') ? questSchema : has('taleId') ? roadTaleSchema : has('chapterId') ? storyChapterSchema : has('readingId') ? readingSchema : has('regions') ? kingdomSchema
+  const schema = path.endsWith('assets/notes/marks.json') ? markFileSchema : path.endsWith('content/novel.json') ? novelFileSchema : has('volumes') ? partFileSchema : has('overheard') ? overheardFileSchema : has('crops') ? plotFileSchema : has('stones') ? stoneFileSchema : has('habits') ? habitFileSchema : has('threads') ? clueFileSchema : has('ponders') ? ponderFileSchema : has('acts') ? narrationFileSchema : has('lines') ? heardFileSchema : has('questId') ? questSchema : has('taleId') ? roadTaleSchema : has('chapterId') ? storyChapterSchema : has('readingId') ? readingSchema : has('regions') ? kingdomSchema
     : has('greet') ? folkFileSchema
     : has('terrain') ? terrainSchema : has('lanes') ? shapeSchema : has('traces') ? (has('stages') ? traceFileSchema : roadTraceFileSchema) : has('stations') ? stationFileSchema : has('waysides') ? waysideFileSchema : has('rows') ? zoneSchema : has('placed') ? findFileSchema : has('foes') ? foeFileSchema : has('sets') ? setFileSchema : has('items') ? itemFileSchema : has('shops') ? shopFileSchema : has('hearts') ? heartFileSchema : has('haggles') ? haggleFileSchema : questionFileSchema;
   const result = schema.safeParse(data);
