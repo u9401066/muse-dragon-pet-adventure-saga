@@ -431,6 +431,32 @@
 | `portraits/boy-sad.webp` | 小布（難過） | 888×1024 WebP，透明背景 | 163488 | `b7de028c6db7bde9fe6f09abdb3f6ca756b67acda3d397535d466d831d4ad147` | ImageGen、ImageMagick，中古奇幻半身立繪，左上暖色輪廓光，八歲男孩，過大補丁軟帽、金棕捲髮、缺一顆門牙，雙手拉著赭黃披肩，難過 |
 | `portraits/mira-neutral.webp` | 米菈（平常） | 866×1024 WebP，透明背景 | 134680 | `dd1a216498cd25683087684e803b9cbb8d4fcaebcc276f99e72592d755d9eebf` | ImageGen、ImageMagick，中古奇幻半身立繪，左上暖色輪廓光，十歲礦工女兒，深棕短髮、磚紅斗篷與深藍衣袖，手捧擦亮的黃銅小礦燈，平常 |
 | `portraits/mira-smile.webp` | 米菈（笑） | 866×1024 WebP，透明背景 | 134750 | `e27ed3b54f49b87aca9aea844d8b193fce16e8cc67543965e862fec66d0e875e` | ImageGen、ImageMagick，中古奇幻半身立繪，左上暖色輪廓光，十歲礦工女兒，深棕短髮、磚紅斗篷與深藍衣袖，手捧擦亮的黃銅小礦燈，笑 |
+| `scenes/ch-g0-last-line--e01.webp` | 送別・長明城門 | 741×494 WebP | 144930 | `6170aef6e4db9f5afe3cc82569a6d23cc31b6be2f9c1f68e0950aef896ae6af1` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `scenes/m3-lamps-by-turns--end1.webp` | 送別・三燈港山坡 | 741×494 WebP | 147792 | `7fb5af00829e00143a1b65372e28716f780e7e528d1abeac3014674fe25fd887` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `scenes/m3-third-guest--z01.webp` | 送別・路標下的燈 | 741×494 WebP | 132284 | `8fb3853183dec0cd467fdb62d9f49a86fb1619c27c261b4f83ecc35c2619b2e2` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `scenes/m3-home-lamps--z01.webp` | 送別・點燈人 | 741×494 WebP | 133738 | `283f2b8b6d40f0f62156f872165fbc50b743d9ead75a7c1ce2865042f3a60df1` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `scenes/m4-thumbprints--x01.webp` | 送別・礦場手札 | 741×494 WebP | 110256 | `1cb7412fff8434d89e1c22adad64182d39e5ae728a02be1e0dcd284862fa8061` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `scenes/m4-wax-seal--x01.webp` | 送別・晚鐘號 | 741×494 WebP | 104502 | `4dce1124de3a352f3db527c2350c7613c5963612b35630b93a87c66387f1a8bf` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `scenes/m4-unscraped-sheet--z01.webp` | 送別・紙坊東路 | 741×494 WebP | 144184 | `2cc1620e00cf4c405ce9da1e2e72ee557e50db37725f76c668c07c2ea3017bda` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `scenes/m4-five-slips--x01.webp` | 送別・梨籽和五張紙條 | 741×494 WebP | 118724 | `c9b1e55e594293ed81f974b7f6626db99185b9d9a52049363f370fb90d9748e8` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `scenes/m5-why-not-grab--e01.webp` | 送別・山腳藥草師 | 741×494 WebP | 123794 | `d97ba9e3d9e0f13ae4062244cc23e0c5af8a0808e850c39a8b9618507ee52fe3` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `scenes/m5-is-there-wind--z01.webp` | 送別・洛克收好紙 | 741×494 WebP | 92324 | `e853999540a9f56e663a58ed29bcf88c6539e904041af2b595b7d29daeb2cbe5` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `scenes/m5-window-room--z01.webp` | 送別・書庫揮別 | 741×494 WebP | 121560 | `7cfc548e99df02389c3f653977f4e9481c8717f443a1a95b5a7a81fe9b6c0884` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `scenes/m5-fifty-five-days--end-a.webp` | 送別・沒填完的學徒單 | 741×494 WebP | 94398 | `a4e930396c721556e83898256aa750a4478551f057936d7ae848b78022c9effb` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `scenes/m6-three-keys--end.webp` | 送別・衡塔窗戶 | 741×494 WebP | 134038 | `7c96b049e952b099733614a7ec528a9afbe9a37a407ddc48f93e96ea81c4ce59` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `scenes/m6-who-cried--end-a.webp` | 送別・橋上回望 | 741×494 WebP | 134046 | `afdeab3a32a30e6a7934d8c0f4ceb48f04c33d962541201830e01cdf627b84ae` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `scenes/m6-name-by-name--e08.webp` | 送別・東邊的星 | 741×494 WebP | 104402 | `1b98041f5aa40d0f921300b211b6306882fedb113d5b0ba46c469113e366ca09` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `scenes/m6-beside-the-gate--end-a.webp` | 送別・鹽罐旁的鑰匙 | 741×494 WebP | 74930 | `f061da7d38699db0decd0e8bbf5e5c5af25d51e598599959fc613f2fde903d88` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `scenes/m7-read-the-road--end.webp` | 送別・紅緞帶 | 741×494 WebP | 124904 | `e3d5b6a85b737bc0df4bd25c4a4f707c34712e857008396a7667df9e07975459` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `scenes/m7-before-daybreak--e01.webp` | 送別・空白名冊 | 741×494 WebP | 100866 | `056ea1404da56d50460f2c1bc9e39eba01e782c2cc8de709d34a74ced44f6047` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `scenes/m7-old-pen--e01.webp` | 送別・床邊的襪子 | 741×494 WebP | 86978 | `7decb199d2038a60fd7c9d17119873e965ec4a3c3db16c8e5f03b9e5bd170ca6` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `scenes/m7-pick-up-the-pen--d33.webp` | 送別・下一行 | 741×494 WebP | 114630 | `ec38683f05c33bd0af9eee0813f025a6135e5e46f46ee92fe0382cde2195bf60` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `scenes/m3-empty-bowl--d03.webp` | 送別・湯瑪交繩 | 1080×720 WebP | 187192 | `a17d27007bdf385d6ce625f421b09c759eab81cd2ea883142b7e1aed166eeea4` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `scenes/m3-empty-bowl--d11.webp` | 送別・圍巾打兩個結 | 1080×720 WebP | 196724 | `f388c93792ab793f2abdbdef10fa354812b90dd4b9685cca6f321f2ce4fc5d93` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `scenes/m3-empty-bowl--d12a.webp` | 送別・塞進行囊的心意 | 1080×720 WebP | 184702 | `0cb95d8f0cc916dec25456c299dfd19420d1407ca3c09bbfa96105b139ea56c3` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `scenes/m3-empty-bowl--d13.webp` | 送別・小布在路標停下 | 1080×720 WebP | 247932 | `954234e32d571325f85627b2cdeca20137cdadf4dd62ff0e9ba097e0ce5f0f4e` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `scenes/m3-empty-bowl--d14.webp` | 送別・空凳旁的熱湯 | 1080×720 WebP | 187712 | `c8662656a0bd66830a13318d644e2b87a025c1aeeb171972b70600d86e473cf0` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `scenes/m3-empty-bowl--z01.webp` | 送別・橋那頭的石磨鎮 | 1080×720 WebP | 274672 | `3ea5c5530cc13ade5a0eff0d83e8d9c08c2dab6e790369c9d9bb353d5f44c899` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
 | `scenes/ch-g5-silent-granary--t01.webp` | 第四十一頁・第一章〈車輪唱歌的路〉 | 1080×720 WebP，不透明 | 196268 | `3b8a267016660d1adb305b58a5d37988ea81023262b97e42bf871b492158364a` | ImageGen、ImageMagick，參照補頁人與幼龍的地圖背影，午夜從石屋門口仰望雪線，山壁外有紅火、內有黃燈，深藍水彩與墨線淡入羊皮紙 |
 | `map/player.webp` | 補頁人正面 | 512×768 WebP，透明背景 | 7156 | `9b9f1496cf3ff8c8ad9b6206ad0287c74190abf221872f406a5b766b16fc47fc` | ImageGen、ImageMagick，中古奇幻地圖立牌，黃褐兜帽遮臉，皮革行囊，懷抱旅人手札，正面，光從左上來，無地面影子 |
 | `map/player-side.webp` | 補頁人右側面 | 512×768 WebP，透明背景 | 7410 | `8b3b3b436f74437eabce4ccd78047cf49b1e499096150fcde6f679989a3a220a` | ImageGen、ImageMagick，中古奇幻地圖立牌，黃褐兜帽遮臉，皮革行囊，懷抱旅人手札，右側面，光從左上來，無地面影子 |
