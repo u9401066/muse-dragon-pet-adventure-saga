@@ -1673,6 +1673,19 @@
 - 地圖：雷痕崖，第五幕結束後站在路口木板西邊（目前借用 `apprentice`）。輪廓是短罩袍加斜背皮袋，主色灰藍配芥末黃
 - 外觀：`a thin earnest seventeen-year-old medieval tower apprentice, freckled nose, short dark brown curly hair sticking out under a mustard-yellow knitted cap, knee-length grey-blue hooded robe, dark brown leg wraps and sturdy boots, white parchment dust on his cuffs, old leather satchel worn crosswise, small wooden whistle on a cord around his neck, holding a little notebook wrapped in waxed cloth`
 
+### 柯迪 `cody`
+
+雷痕崖數雷聲的男孩。八歲，男，1.25 公尺。（原本也叫羅倫，跟衡塔斷了腿的爸爸 `lorren` 撞名；兩人不同，2026-12-27 改。）
+
+- 臉與髮：圓臉，耳朵凍得紅紅的，淺棕色短髮被風吹得往後翹
+- 衣著：深綠色厚毛衣，灰色圍巾繞兩圈，羊毛綁腿，舊皮靴
+- 隨身物：沒有；兩隻手扳著指頭
+- 姿態與脾氣：抬頭看遠遠的雲，嘴裡一直在數，跟他說話也不會停
+- 關係：住在雷痕崖，沒有任務
+- 立繪：neutral
+- 地圖：雷痕崖的路邊，痕跡物件 `tr-counting-boy`（目前借用 `boy`）
+- 外觀：`a medieval mountain boy of eight, round face, ears red from the cold, short light brown hair blown back by the wind, thick dark green sweater, grey scarf wrapped twice, wool leg wraps and old leather boots, counting on his fingers and gazing up at distant clouds`
+
 ### 蘇娜 `suna`
 
 三燈港賣掃帚的，掃帚一掃就掉白絮。四十六歲，女，1.60 公尺。劇本暫用通用小人 `woman`。
@@ -4652,7 +4665,7 @@
 - 外觀：`a tiny grandmother in plum-red wool with a very long grey scarf, her round-faced son in a faded brick-red coat behind her, and a serious nine-year-old boy standing on a wooden crate with a sheet of paper stuck to his hat`
 ### 天平衛士 `scale-sentinel`
 〈衡塔〉。喚回名字以後留在塔底的石衛士，不必另畫：用 `monster-list.md` 批次六 `scale-sentinel` 的復名圖。
-- 地圖：已用 `scale-sentinel-restored`。圖上兩個秤盤都垂在手邊、各有一隻麻雀，文字是「秤盤都放在地上，左邊有一隻」，下次重畫復名圖時照文字
+- 地圖：已用 `scale-sentinel-restored`。圖上兩個秤盤都垂在手邊、各有一隻麻雀，地圖上的短句已改成一樣（2026-12-27），不必為地圖重畫。戰鬥結束那句還是「放到地上、左邊一隻」（`foes.json` 的 `restored`），要一起改
 ### 從長明城來的爺爺 `city-grandpa`
 〈衡塔〉。四一二年冬天在長明城吃過那些麥子的人。七十多歲，男，1.66 公尺。
 - 臉與髮：寬臉，眼皮很厚，鬍子剪得整齊

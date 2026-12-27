@@ -106,6 +106,8 @@ export const PEOPLE: Readonly<Record<string, string>> = {
   班諾: 'benno', 韋德: 'wade', 潮塔的採買: 'tide-buyer', 喬安: 'joanna', 諾頓: 'norton', 路易: 'louis', 老亨: 'old-heng', 補網的老婆婆: 'net-granny', 伊達阿嬤: 'granny-ida', 雷尼: 'renny', 戴帽子的人: 'slip-hat',
   // 衡塔。丹娜和三燈港的黛娜是兩個人
   扛空袋子的叔叔: 'queue-man', 排隊的小女孩: 'queue-girl', 煮湯的太太: 'queue-cook', 有三個弟弟的男孩: 'queue-boy', 從長明城來的爺爺: 'city-grandpa', 長坡來的鄰居: 'neighbor-bali', 羅倫: 'lorren', 羅倫的太太: 'lorren-wife', 丹娜: 'lorren-dana', 漢姆: 'ham', 七井來的太太: 'well-wife', 銅鍋鎮的老鐵匠: 'kettle-smith', 圈長們: 'ring-leaders',
+  // 雷痕崖數雷聲的男孩，原本也叫羅倫，和衡塔斷了腿的爸爸撞名
+  柯迪: 'cody',
   // 星塔。鏟雪的哥登和長明城的戈登是兩個人；提燈的人就是奧斯卡
   趕柴車的叔叔: 'wood-carter', 守牌子的人: 'sign-man', 賣熱栗子的女孩: 'chestnut-girl', 披著毛線披肩的太太: 'shawl-woman', 毛線披肩太太: 'shawl-woman', 披肩太太的婆婆: 'shawl-mother', 戴皮帽的人: 'fur-hat-man', 皮帽人的太太: 'fur-hat-wife', 賣蠟燭的老先生: 'candle-man', 奧斯卡太太: 'oscar-wife', 提燈的人: 'oscar', 大桶: 'big-tub', 中桶: 'middle-tub', 小桶: 'little-tub', 磨刀的布洛: 'brom', 織毛線的太太: 'young-wife', 織毛線太太的先生: 'young-husband', 學人說話的年輕人: 'mimic', 鏟雪的哥登: 'snow-gordon',
   // 書塔、潮塔、路塔、長明塔
