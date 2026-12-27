@@ -149,6 +149,7 @@
 | 文件 | 內容 |
 |---|---|
 | [world-map.md](world-map.md) | 大地圖設計 |
+| [road-contract.md](road-contract.md) 🔒 | 重新鋪路要守的事：公里數、天數、方向、橋與水、路邊故事的地形、要跟著搬的檔 |
 | [world-scale.md](world-scale.md) | 世界多大、各地多少人、城鎮地圖要多大、街景怎麼擺才夠密 |
 | [town-renewal.md](town-renewal.md) | 全部城鎮翻新表：27 張地圖與 30 個小站各該多大，長明城與三燈港怎麼加城區 |
 | [street-art-list.md](street-art-list.md) | 給 Codex 的街景素材單：154 張不能進去的房子、圍牆、田地與人群 |
