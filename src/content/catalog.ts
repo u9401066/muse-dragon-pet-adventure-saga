@@ -506,6 +506,8 @@ export const questZones: readonly { id: string; zone: string; /** 只有主線 *
   {"id":"q6-fifty-cups","zone":"tide-tower"},
   {"id":"q6-glenn-asleep","zone":"scale-tower"},
   {"id":"q6-goat-shed","zone":"scale-tower"},
+  {"id":"q6-half-burnt","zone":"star-tower"},
+  {"id":"q6-jumping-chestnuts","zone":"star-tower"},
   {"id":"q6-leaf-on-the-bucket","zone":"book-tower"},
   {"id":"q6-moving-commas","zone":"book-tower"},
   {"id":"q6-north-is-finn","zone":"star-tower"},
@@ -517,7 +519,10 @@ export const questZones: readonly { id: string; zone: string; /** 只有主線 *
   {"id":"q6-sign-duty","zone":"star-tower"},
   {"id":"q6-six-headaches","zone":"star-tower"},
   {"id":"q6-snow-stall","zone":"star-tower"},
+  {"id":"q6-snowman-coat","zone":"star-tower"},
   {"id":"q6-soup-every-ten-days","zone":"book-tower"},
+  {"id":"q6-soup-round","zone":"star-tower"},
+  {"id":"q6-star-shift","zone":"star-tower"},
   {"id":"q6-tail-stuck","zone":"tide-tower"},
   {"id":"q6-ten-steps-a-day","zone":"road-tower"},
   {"id":"q6-ten-wrong-words","zone":"book-tower"},
@@ -526,6 +531,7 @@ export const questZones: readonly { id: string; zone: string; /** 只有主線 *
   {"id":"q6-twenty-one","zone":"scale-tower"},
   {"id":"q6-two-old-mu","zone":"scale-tower"},
   {"id":"q6-two-suppers","zone":"star-tower"},
+  {"id":"q6-walk-straight","zone":"star-tower"},
 ];
 /** 長路上的路邊故事：在哪一條路的第幾個路口 */
 export const roadTales: readonly { id: string; title: string; region: string; stop?: number; station?: string; grade: number; note: string; needs?: readonly string[]; /** 讀完會得到的東西 */ gifts?: readonly string[] }[] = [

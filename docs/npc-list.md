@@ -4824,7 +4824,7 @@
 
 ## 六年級支線的新人物
 
-### 六年級支線〈星塔〉：3 人
+### 六年級支線〈星塔〉：6 人
 
 ### 皮帽人的太太 `fur-hat-wife`
 
@@ -4862,7 +4862,43 @@
 - 地圖：正面立牌一張（先借用 `man`）
 - 外觀：`a stubborn good-natured south-bank villager of forty-six, long face, cleft chin, short sandy hair, snow on his eyelashes, dark green heavy coat tied with rope, mismatched gloves, a big wooden snow shovel with a shiny worn handle`
 
-沿用的角色：`finn`、`cian`、`locke`、`elaine`、`molly`、`oscar`、`oscar-wife`、`little-tub`、`yorn`、`brom`、`shawl-woman`、`fur-hat-man`、`chestnut-girl`、`young-wife`、`sign-man`。
+### 大桶 `big-tub`
+
+奧斯卡的大孫子，中桶和小桶的哥哥。十四歲，男，1.62 公尺。出場：`q6-soup-round`、`q6-snowman-coat`，`q6-jumping-chestnuts`、`q6-walk-straight` 用旁白提到。
+
+- 臉與髮：圓臉，下巴剛長出幾根軟軟的鬍子，深褐色短髮睡得東翹西翹
+- 衣著：磚紅色厚上衣，袖子短了一截，皮圍裙是阿公的舊圍裙改的
+- 隨身物：肩膀上永遠扛著一塊桶板
+- 姿態與脾氣：什麼事都想用跑的；嘴巴硬，心很軟，看著兩個弟弟
+- 立繪：neutral、smile
+- 地圖：不上地圖，只有臺詞（先借用 `man`）
+- 外觀：`a sturdy cheerful cooper's grandson of fourteen, round face, a few soft first whiskers, messy dark brown hair, brick red wool shirt with sleeves too short, cut-down leather apron, a barrel stave over his shoulder`
+
+### 中桶 `middle-tub`
+
+奧斯卡的二孫子。十歲，男，1.38 公尺。出場：`q6-jumping-chestnuts`、`q6-walk-straight`、`q6-soup-round`、`q6-snowman-coat`（委託人）。
+
+- 臉與髮：圓臉，雀斑，淺褐色頭髮，耳朵後面夾著一枝炭筆，臉上常有炭灰
+- 衣著：藍灰色毛衣，深綠外套，釦子每一顆都不一樣
+- 隨身物：用兩片桶板夾起來的簿子
+- 姿態與脾氣：先想再講，看到不對的地方會停一下；寫字比哥哥好，會記帳，愛問為什麼
+- 立繪：neutral、sad、smile
+- 地圖：不上地圖，只有臺詞（先借用 `boy`）
+- 外觀：`a thoughtful freckled cooper's grandson of ten, round face, light brown hair, charcoal pencil behind his ear, charcoal smudge on his cheek, blue-grey sweater, dark green coat with mismatched buttons, a notebook bound between two barrel staves`
+
+### 披肩太太的婆婆 `shawl-mother`
+
+披著毛線披肩的太太的婆婆，住在北岸河邊。八十三歲，女，1.48 公尺。出場：`q6-soup-round`。
+
+- 臉與髮：瘦長臉，滿臉笑紋，白髮用一條紅毛線綁成小髻
+- 衣著：三層毛衣，最外面是灰紫色，膝蓋上蓋著羊皮
+- 隨身物：織到一半的小襪子，兩隻顏色不一樣
+- 姿態與脾氣：耳朵不好，聽錯了也接得下去；同一個故事會講三遍，每一遍都很高興
+- 立繪：smile
+- 地圖：不上地圖，只有臺詞（先借用 `elder`）
+- 外觀：`a tiny merry grandmother of eighty-one, thin long face full of laugh lines, white hair in a small bun tied with red yarn, three layers of sweaters, sheepskin over her knees, knitting two tiny socks in different colours, one hand cupped behind her ear`
+
+沿用的角色：`finn`、`cian`、`locke`、`elaine`、`molly`、`oscar`、`oscar-wife`、`little-tub`、`yorn`、`brom`、`shawl-woman`、`fur-hat-man`、`chestnut-girl`、`young-wife`、`sign-man`、`wood-man`、`candle-man`。
 <!-- 六年級支線〈星塔〉 結束 -->
 
 ## 國一主線的新人物（7 人）

@@ -448,6 +448,8 @@ import q6EmptySacks from './q6-empty-sacks.json';
 import q6FiftyCups from './q6-fifty-cups.json';
 import q6GlennAsleep from './q6-glenn-asleep.json';
 import q6GoatShed from './q6-goat-shed.json';
+import q6HalfBurnt from './q6-half-burnt.json';
+import q6JumpingChestnuts from './q6-jumping-chestnuts.json';
 import q6LeafOnTheBucket from './q6-leaf-on-the-bucket.json';
 import q6MovingCommas from './q6-moving-commas.json';
 import q6NorthIsFinn from './q6-north-is-finn.json';
@@ -459,7 +461,10 @@ import q6SandRoadBell from './q6-sand-road-bell.json';
 import q6SignDuty from './q6-sign-duty.json';
 import q6SixHeadaches from './q6-six-headaches.json';
 import q6SnowStall from './q6-snow-stall.json';
+import q6SnowmanCoat from './q6-snowman-coat.json';
 import q6SoupEveryTenDays from './q6-soup-every-ten-days.json';
+import q6SoupRound from './q6-soup-round.json';
+import q6StarShift from './q6-star-shift.json';
 import q6TailStuck from './q6-tail-stuck.json';
 import q6TenStepsADay from './q6-ten-steps-a-day.json';
 import q6TenWrongWords from './q6-ten-wrong-words.json';
@@ -468,6 +473,7 @@ import q6TwelveCups from './q6-twelve-cups.json';
 import q6TwentyOne from './q6-twenty-one.json';
 import q6TwoOldMu from './q6-two-old-mu.json';
 import q6TwoSuppers from './q6-two-suppers.json';
+import q6WalkStraight from './q6-walk-straight.json';
 export const files: readonly unknown[] = [
   m3BankedFire,
   m3BlackWhite,
@@ -918,6 +924,8 @@ export const files: readonly unknown[] = [
   q6FiftyCups,
   q6GlennAsleep,
   q6GoatShed,
+  q6HalfBurnt,
+  q6JumpingChestnuts,
   q6LeafOnTheBucket,
   q6MovingCommas,
   q6NorthIsFinn,
@@ -929,7 +937,10 @@ export const files: readonly unknown[] = [
   q6SignDuty,
   q6SixHeadaches,
   q6SnowStall,
+  q6SnowmanCoat,
   q6SoupEveryTenDays,
+  q6SoupRound,
+  q6StarShift,
   q6TailStuck,
   q6TenStepsADay,
   q6TenWrongWords,
@@ -938,4 +949,5 @@ export const files: readonly unknown[] = [
   q6TwentyOne,
   q6TwoOldMu,
   q6TwoSuppers,
+  q6WalkStraight,
 ];

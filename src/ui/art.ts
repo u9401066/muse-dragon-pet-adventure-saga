@@ -33,7 +33,7 @@ export const PEOPLE: Readonly<Record<string, string>> = {
   // 四年級支線的失名者
   擋路的石像鬼: 'gate-gargoyle-blank', 守柵門的石像鬼: 'gate-gargoyle-restored', 碗櫃裡的酒杯小妖: 'tankard-imp-blank', 站在鍋邊的酒杯小妖: 'tankard-imp-restored', 到處掉字的羊皮飛龍: 'parchment-wyvern-blank', 羊皮飛龍: 'parchment-wyvern-restored', 停不下來的石牛: 'stone-ox-blank', 石牛魔像: 'stone-ox-restored', 養傷的信使馬: 'lost-courier-horse-restored', 板子底下的墨漬: 'ink-wraith-blank', 墨漬鬼影: 'ink-wraith-restored', 雪地裡的一團繩子: 'net-crab-blank', 霧鐘: 'fog-bell-restored', 舊箱子: 'chest-mimic-restored',
   擋路的老樹: 'old-treant-blank', 坡下的老樹: 'old-treant-restored', 一團墨: 'ink-wraith-blank', 漂亮的字: 'ink-wraith-restored', 土裡的石牛: 'stone-ox-blank', 磨石粉的石牛: 'stone-ox-restored', 到處亂跑的石堆犬: 'cairn-hound-blank', 坐在路口的石堆犬: 'cairn-hound-restored', 石像鬼: 'gate-gargoyle-restored', 蹲著的石像鬼: 'gate-gargoyle-blank', 守雞舍的石像鬼: 'gate-gargoyle-restored', 躲在桶子後面的小妖: 'tankard-imp-blank', 伙房的酒杯小妖: 'tankard-imp-restored',
-  蹲在牌子旁邊的石像鬼: 'gate-gargoyle-restored', 坐在岔路口的石堆犬: 'cairn-hound-restored',
+  蹲在牌子旁邊的石像鬼: 'gate-gargoyle-restored', 坐在岔路口的石堆犬: 'cairn-hound-restored', 稻草騎士: 'straw-guard-restored', 提燈的稻草騎士: 'straw-guard-restored', 村口的空盔甲: 'hollow-armor-restored',
   石斗: 'grain-measure-restored', 守風的石像鬼: 'gate-gargoyle-restored', 舉著木板的盔甲: 'hollow-armor-blank', 放下手的盔甲: 'hollow-armor-restored', 請假的稻草騎士: 'straw-guard-restored', 北坡的老樹人: 'old-treant-restored', 石牛: 'stone-ox-restored', 小飛龍: 'parchment-wyvern-restored', 船首像: 'prow-siren-restored',
   蘇娜: 'suna', 丹尼: 'danny', 妲雅: 'daya', 老漁夫的太太: 'fisher-wife', 丹尼的太太: 'danny-wife', 補網蟹: 'net-crab-restored', 不肯退房的補網蟹: 'net-crab-restored',
   守著蘆花的老樹人: 'old-treant-restored', 看家的老樹人: 'old-treant-restored',
