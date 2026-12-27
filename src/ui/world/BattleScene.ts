@@ -631,7 +631,7 @@ export class BattleScene extends Phaser.Scene {
       const c = Math.cos(img.rotation), s = Math.sin(img.rotation);
       return { x: img.x + dx0 * c - dy0 * s, y: img.y + dy0 * c + dx0 * s };
     };
-    if (airs[0]) breathe(this, airs[0], mouthAt, { x: this.foe.x, y: this.mid(this.foe) }, this.m, combo);
+    if (airs[0]) breathe(this, airs[0], mouthAt, { x: this.foe.x, y: this.mid(this.foe) }, this.m, combo, this.h);
     stream(this, particles, this.m, this.d.vigor, combo, this.foe.x, this.mid(this.foe), mouthAt, {
       step: t => { for (const layer of layers) layer?.step(t); },
       destroy: () => { for (const layer of layers) layer?.destroy(); },
@@ -869,6 +869,6 @@ export class BattleScene extends Phaser.Scene {
     this.tweens.add({ targets: whole, alpha: 1, duration: 1100 });
     this.tweens.add({ targets: img, alpha: 0, delay: 200, duration: 900 });
     this.burst(this.foe.x, this.mid(this.foe), 0xe2a33a, 30, 140);
-    rise(this, { x: this.foe.x, y: this.foe.y }, Math.min(this.h * .4, (this.foe.y - this.mid(this.foe)) * 2));
+    rise(this, { x: this.foe.x, y: this.foe.y }, Math.min(this.h * .4, (this.foe.y - this.mid(this.foe)) * 2), this.h);
   }
 }

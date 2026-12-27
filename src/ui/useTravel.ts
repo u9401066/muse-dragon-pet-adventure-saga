@@ -31,7 +31,7 @@ const plotKeys = (zone: string): string[] => { const p = plotAt(zone); return p 
 /** 走進一個地區以前要先備好的圖 */
 const spritesOf = (z: Zone) => [
   ...sceneryKeys(z.id), ...(z.ground ? [`ground-${z.ground}`] : []),
-  ...[...objectsOf(z).flatMap((o) => [o, grow(o)]), ...quests.filter((q) => q.zone === z.id).flatMap((q) => q.adds ?? [])].map((o) => bodyOf(o)),
+  ...[...objectsOf(z).flatMap((o) => [o, grow(o)]), ...quests.filter((q) => q.zone === z.id).flatMap((q) => q.adds ?? [])].flatMap((o) => [bodyOf(o), ...(o.foe ? [`${o.foe}-blank`] : [])]),
   ...(folkAt(z.id)?.chores ?? []).flatMap((c) => c.after.sprite ?? []),
   ...(traceFiles.find((t) => t.zone === z.id)?.traces ?? []).flatMap((t) => (t.sprite ? [settle(artOf(t))] : [])),
   ...plotKeys(z.id),
@@ -65,7 +65,11 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
     land.current = art;
   };
   useEffect(() => on('ferry', offer => show({ kind: 'ferry', offer })), [show]);
-  useEffect(() => { hold.on = overlay !== null || wait !== null || where === 'title'; }, [overlay, wait, where]);
+  useEffect(() => {
+    hold.on = overlay !== null || wait !== null || where === 'title';
+    // 地圖被蓋住時停下來；戰鬥和路旁的影子照常，換地方的時候也要動
+    world?.cover(where !== 'title' && wait === null && overlay !== null && overlay.kind !== 'battle' && overlay.kind !== 'road');
+  }, [world, overlay, wait, where]);
 
   /** 走動時每 6 秒記一次位置；離開頁面時立刻寫入 */
   const mark = () => {
@@ -134,6 +138,7 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
     if (spot.current !== 'zone' || now === shown.current) return;
     shown.current = now;
     const v = view(inside.current);
+    world!.stir();
     world!.zoneScene.refresh({ zone: v, completed: completed(), fresh: freshIn(v, book.current!.save.progress), calmed: calmed(inside.current) });
   };
   const goZone = (z: Zone, from: [number, number] | null = null) => {
@@ -184,6 +189,8 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
   /** 沿著大道自動走過去；搖桿一推就停 */
   const walkTo = (to: readonly [number, number]) => { if (!world!.kingdomScene.walkTo(to)) tell('這裡沒有路通往那邊'); };
   useEffect(() => { const to = bound.current; if (free && to && where === 'kingdom') { bound.current = null; walkTo(to); } }, [free, where]);
+  // 在設定裡改了「減少動態」：關掉面板以後，地圖照新的設定重畫
+  useEffect(() => { if (free && world?.stale) { if (where === 'zone') goZone(zone, world.zoneScene.where); else if (land.current) goKingdom(); } }, [free]);
   useEffect(() => { const id = errand.current; if (free && id) { errand.current = null; world!.zoneScene.guideTo(id, true); } }, [free]);
 
   return {

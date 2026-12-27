@@ -102,6 +102,8 @@ article { padding: 12px 0; border-bottom: 1px solid #3a281755; } .sheet.map { pa
 @keyframes arrive { 0% { opacity: 0; transform: translateY(8px); } 16%, 74% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+/* 遊戲設定選「一律減少」時同樣處理 */
+html[data-still] *, html[data-still] *::before, html[data-still] *::after { animation: none !important; transition: none !important; }
 
 /* 小說頁：手抄本的一頁 */
 .tale { border: 3px double var(--ink); } .tale h2 { text-align: center; color: var(--red); padding-bottom: 10px; border-bottom: 1px solid #3a281755; } .tale .scroll { padding: 0 4px; } .tale p { clear: both; text-indent: 2em; margin-bottom: .7em; line-height: 2; }

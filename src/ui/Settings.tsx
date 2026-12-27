@@ -8,6 +8,7 @@ import { SoundChoice, TimeChoice } from './Title.tsx';
 import { GentleChoice } from '../../assets/gentle/Control.tsx';
 import { SkyChoice } from '../../assets/map/daylight/SkyChoice.tsx';
 import { RichChoice } from './world/fx/RichChoice.tsx';
+import { StillChoice } from './StillChoice.tsx';
 import { voice } from './voice.ts';
 import { readAll } from '../engine/novel.ts';
 import { Credits } from './Credits.tsx';
@@ -30,6 +31,7 @@ export function Settings({ head, save, act, onNovel }: { /** 面板的分頁列 
         <p className="soft">一句一句：按一下，下一句接在同一頁下面。整段：先把這一段全部排出來，讀完再往下走。讀故事的時候也可以換。</p>
         <TimeChoice value={settings.time} onChange={(mode) => act({ type: 'time', mode })} />
         <GentleChoice />
+        <StillChoice />
         <SkyChoice />
         <RichChoice />
         <SoundChoice on={settings.sound} onChange={(on) => act({ type: 'sound', on })} />

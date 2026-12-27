@@ -1,7 +1,7 @@
 /** 城鎮、室內的人物與線索共用。地圖在戰鬥時只睡著，選單切換也要立刻換圖。 */
 import type Phaser from 'phaser';
 import { foeSkin } from '../../src/ui/battle-art.ts';
-import { foeOnMap, PER_METER, scaleOf } from '../../src/ui/world/foe-map.ts';
+import { foeOnMap, foeReady, PER_METER, scaleOf } from '../../src/ui/world/foe-map.ts';
 import { gentleBody } from './display.ts';
 import { gentle, onGentle } from './mode.ts';
 
@@ -34,19 +34,21 @@ export function mapFigure(img: Picture, id: string, zone: string, height: number
       img.setTexture(base.key).setOrigin(.5, base.foot).setScale(base.scale);
       return;
     }
-    const tall = height * PER_METER, calm = gentle();
+    const tall = height * PER_METER, calm = gentle(), skin = foeSkin(id, zone);
+    const show = (key: string) => {
+      img.setTexture(key).setOrigin(.5, .97).setScale(scaleOf(height));
+      label?.(tall + 8);
+    };
+    const near = calm ? null : foeReady(textures, skin, pose);
+    if (near) { show(near); return; }
     img.setTexture(mapBody(textures, id, pose)).setOrigin(.5, .95);
     // 一般顯示照原來的做法：墨線圖維持進場時的大小，正式圖好了才定身高和名牌。
     img.setScale(calm ? tall / Math.max(1, img.height) : base.scale);
     if (calm) img.scene.tweens?.killTweensOf(img);
     if (calm || turn > 1) label?.(tall + 8);
-    const skin = foeSkin(id, zone);
     if (calm && !skin.startsWith('gentle-')) return;
     void foeOnMap(textures, skin, pose).then(key => {
-      if (key && turn === ticket && img.active && textures.exists(key)) {
-        img.setTexture(key).setOrigin(.5, .97).setScale(scaleOf(height));
-        label?.(tall + 8);
-      }
+      if (key && turn === ticket && img.active && textures.exists(key)) show(key);
     });
   }
   const off = onGentle(paint);
