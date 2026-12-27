@@ -816,30 +816,30 @@
 | `ref/npc-cora.webp` | 三燈港人物設定稿：珂拉 | 1600×1000 WebP | 158524 | `ae2f4444fbe51ae00f167c93e19398d345667b5e40823c0f08baa19285d5633a` | ImageGen、ImageMagick、SVG，回憶中十五歲的少女，唱歌時張著嘴，深棕雙辮、旅行斗篷與布包，身高 1.56 公尺，對照希爾薇 1.60 公尺剪影 |
 | `map/npc-finn.webp` | 芬恩地圖立牌 | 512×768 WebP，透明背景 | 13082 | `6c066bc3438e123b61a1047aae1fece97f52b1e67639df81b37fec57d4ab2129` | ImageGen、ImageMagick，中古歐洲奇幻，海民商人，頭巾、金耳環與比肩膀寬的木背架，正面站姿，依立繪配色，左上光，無地面陰影 |
 | `map/npc-clerk.webp` | C14 燭匠地圖立牌，正面 | 512×768 WebP，透明背景 | 12584 | `90cf1cc816c346694e0e91562a12e634ee9806dad5caf523ee9ff66905551ff2` | ImageGen、ImageMagick，依燭匠設定圖與頭像統一灰金色髮髻、燭芯鑷子、紅裙與芥末黃蠟漬圍裙，手持燭臺，正面，沿用舊圖 217 像素實高與腳底定位 |
-| `map/house-b.webp` | 石磨鎮民宅乙 | 576×640 WebP，透明背景 | 83022 | `ebb725f04cbe6d62ab2aa105776c269817aeac3351e781df0abbfd6533a504cc` | ImageGen、ImageMagick，中古歐洲奇幻，藍灰石板屋頂、苔綠窗板與紫花，正面微俯、左上光、深褐粗輪廓，無地面陰影 |
-| `map/house-c.webp` | 石磨鎮民宅丙 | 576×640 WebP，透明背景 | 83978 | `0235ad82c3acd07cef5075f9d44d63e0743b5953a59564b9965683ff04a6aafb` | ImageGen、ImageMagick，中古歐洲奇幻，金黃茅草屋頂、紅窗板與閣樓，正面微俯、左上光、深褐粗輪廓，無地面陰影 |
-| `map/inn.webp` | 岔路旅店 | 576×696 WebP，透明背景 | 84252 | `55f6d616cafa41b887b1d9d5c16b05aebec05e521e99483b2d50d2f7b1e75762` | ImageGen、ImageMagick，中古歐洲奇幻，雙層紅瓦旅店，木杯招牌與暖窗，正面微俯、左上光、深褐粗輪廓，無地面陰影 |
+| `map/house-b.webp` | 石磨鎮民宅乙 | 576×640 WebP，透明背景 | 100298 | `fab7b99b731adfc6b70f2df015daf2e0c7590083453e7b634b1fa2aa481956b6` | ImageGen、ImageMagick，中古歐洲奇幻，藍灰石板屋頂、苔綠窗板與紫花，正面微俯、左上光、深褐粗輪廓，無地面陰影，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
+| `map/house-c.webp` | 石磨鎮民宅丙 | 576×640 WebP，透明背景 | 104384 | `6846e8581a1b5f77e78cf7868048dc09856359219fae8dad6b3f9da27f8043b5` | ImageGen、ImageMagick，中古歐洲奇幻，金黃茅草屋頂、紅窗板與閣樓，正面微俯、左上光、深褐粗輪廓，無地面陰影，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
+| `map/inn.webp` | 岔路旅店 | 576×696 WebP，透明背景 | 104766 | `fff5962d90a46c310ea38961da5bdf8129e5019ca66e793b41cf6593fe297534` | ImageGen、ImageMagick，中古歐洲奇幻，雙層紅瓦旅店，木杯招牌與暖窗，正面微俯、左上光、深褐粗輪廓，無地面陰影，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
 | `map/smithy.webp` | 鐵匠鋪 | 576×698 WebP，透明背景 | 96486 | `131fc4a57854f03c7df83fe958eff3da7366aae9169db3bd1768e5c0db8af565` | Codex 以 ImageGen 參考原圖重繪，保留門階與原屋形，改繪爐火、木樑與石牆 |
-| `map/mill.webp` | 水磨坊 | 768×648 WebP，透明背景 | 114722 | `82090953798405199330cd91cadcda5db05b5c918c79b8ca4d76134a599e45cd` | ImageGen、ImageMagick，中古歐洲奇幻，紅瓦木桁架磨坊、圓磨盤、吊索與大型木水車，正面微俯、左上光、深褐粗輪廓，無地面陰影 |
-| `map/granary.webp` | 石磨鎮糧倉 | 1152×544 WebP，透明背景 | 125136 | `652858c11ddc5bfa86b02e1287735994dace8fda5bfba2af42b428a145a05110` | ImageGen、ImageMagick，中古歐洲奇幻，陶瓦屋頂、鐵門釘與空白石灰牆，牆面預留文字位置，正面微俯、左上光、深褐粗輪廓，無地面陰影 |
+| `map/mill.webp` | 水磨坊 | 768×648 WebP，透明背景 | 133710 | `093b56e34eafc4b397446c240a1225b1f6bb9cf9d85449cb72383011e7bd1054` | ImageGen、ImageMagick，中古歐洲奇幻，紅瓦木桁架磨坊、圓磨盤、吊索與大型木水車，正面微俯、左上光、深褐粗輪廓，無地面陰影，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
+| `map/granary.webp` | 石磨鎮糧倉 | 1152×544 WebP，透明背景 | 136172 | `80ce86eeb921bdc5f22732aa47d97cb53f1b7f518fb34d3b0f87900a00c3e92a` | ImageGen、ImageMagick，中古歐洲奇幻，陶瓦屋頂、鐵門釘與空白石灰牆，牆面預留文字位置，正面微俯、左上光、深褐粗輪廓，無地面陰影，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
 | `map/ground-dirt.webp` | 泥路材質 | 512×512 WebP | 182030 | `7185adde542ded5aa53c1167600002919df955b48869e1681dac0602eb9b5bfb` | ImageGen、ImageMagick，Node.js，俯視四公尺見方低對比手繪，淡赭色乾土、細沙與稀疏碎石，雙軸最小色差接縫與餘弦混合，四邊逐像素對齊，無損 WebP |
 | `map/ground-snow.webp` | 雪地材質 | 512×512 WebP | 103138 | `050b89f898477be22edce346a4f1e5627ef41c349ff94aa3f03b3154be7b7e40` | ImageGen、ImageMagick，Node.js，俯視四公尺見方低對比手繪，細緻雪紋與冰藍陰影，雙軸最小色差接縫與餘弦混合，四邊逐像素對齊，無損 WebP |
 | `map/ground-cobble.webp` | 卵石路材質 | 512×512 WebP | 189012 | `3769afd134af8b4550bf8c79e1a80b47dcf3002f5f77cc337d81cc17f10f1ce8` | ImageGen、ImageMagick，Node.js，俯視四公尺見方低對比手繪，橢圓石子鋪路，灰褐泥縫，雙軸最小色差接縫與餘弦混合，四邊逐像素對齊，無損 WebP |
 | `map/ground-stone.webp` | 石板地材質 | 512×512 WebP | 168286 | `a992287aeda057c1eff8fe66682da5c91a6f77d698bebea24a9df11f5a64141b` | ImageGen、ImageMagick，Node.js，俯視四公尺見方低對比手繪，灰米色石板、錯開接縫，磨舊的邊角，四邊逐像素對齊，無損 WebP |
 | `map/ground-plank.webp` | 木地板材質 | 512×512 WebP | 161928 | `b14f59b6293b36fec3565274ad4f750f649b71c889cb749d3afee14438d29e28` | ImageGen、ImageMagick，Node.js，俯視四公尺見方低對比手繪，橫鋪橡木地板，暖棕木紋與樹節，雙軸最小色差接縫與餘弦混合，四邊逐像素對齊，無損 WebP |
-| `map/in-hearth.webp` | 石砌壁爐 | 356×440 WebP，透明背景 | 53288 | `793fc5cae249fe2317bca53dc1d6e14f92eeb02c5ea9d4951ca916e5421ae36c` | ImageGen、ImageMagick，中古奇幻室內立牌，明火、懸在爐心的黑鐵燉鍋與銅壺，正面略俯視、左上光、無地面陰影 |
-| `map/in-bookshelf.webp` | 橡木書架 | 188×344 WebP，透明背景 | 23770 | `24c53a8dfd2106fc800d29302781bd6e35f545830e1d61b469590694ed69029b` | ImageGen、ImageMagick，中古奇幻室內立牌，四層精裝書、紅繩卷軸與百合木雕，正面略俯視、左上光、無地面陰影 |
-| `map/in-desk.webp` | 書桌 | 192×188 WebP，透明背景 | 12250 | `bb47dfdd39ce017187d1ba3ebf1e67d9f4e118f29ee9a22078a54d5aaae82019` | ImageGen、ImageMagick，中古奇幻室內立牌，攤開的帳冊、紅書籤、墨水壺、鵝毛筆與兩截殘燭，正面略俯視、左上光、無地面陰影 |
-| `map/in-bed.webp` | 拼布床鋪 | 160×304 WebP，透明背景 | 18108 | `f5c1e9a5bd6bf5d52b808bf2423e1d7f960e24fee0174a387c29582b1f29b37a` | ImageGen、ImageMagick，中古奇幻室內立牌，奶白枕頭與紅金藍綠舊布被，長向朝下，正面略俯視、左上光、無地面陰影 |
+| `map/in-hearth.webp` | 石砌壁爐 | 356×440 WebP，透明背景 | 49264 | `f09abc3dce2cb46cc91f7edce9d110ebcfa56434ef1d6f7b962ab58f779ec4f8` | ImageGen、ImageMagick，中古奇幻室內立牌，明火、懸在爐心的黑鐵燉鍋與銅壺，正面略俯視、左上光、無地面陰影，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
+| `map/in-bookshelf.webp` | 橡木書架 | 188×344 WebP，透明背景 | 21080 | `b24f7e1275af525e07f66bc32b22f5e2f09d5ec60e130f9a9b736be720456800` | ImageGen、ImageMagick，中古奇幻室內立牌，四層精裝書、紅繩卷軸與百合木雕，正面略俯視、左上光、無地面陰影，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
+| `map/in-desk.webp` | 書桌 | 192×188 WebP，透明背景 | 10190 | `f37a3ac416969a747ae3608167acdd218ce74bfb277a3accd190ea7e352c41a6` | ImageGen、ImageMagick，中古奇幻室內立牌，攤開的帳冊、紅書籤、墨水壺、鵝毛筆與兩截殘燭，正面略俯視、左上光、無地面陰影，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
+| `map/in-bed.webp` | 拼布床鋪 | 160×304 WebP，透明背景 | 16426 | `3074865f052a1d1409185ab9b56824f228294a4100388625df2c105f53b9da3b` | ImageGen、ImageMagick，中古奇幻室內立牌，奶白枕頭與紅金藍綠舊布被，長向朝下，正面略俯視、左上光、無地面陰影，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
 | `map/in-table.webp` | 矮桌和凳子 | 364×232 WebP，透明背景 | 25832 | `f01e66446bd1c3576488b5e9fc950962c0f9858d88580eaa267a19a877bc184b` | ImageGen、ImageMagick，中古奇幻室內立牌，長桌下收著矮凳，燭淚從桌角垂到桌腳，正面略俯視、左上光、無地面陰影，Codex 依 roomart069 寫實木紋與麻布質感重繪 |
 | `map/in-ladder.webp` | 閣樓木梯 | 168×440 WebP，透明背景 | 20694 | `1837935474ec932119ef33af49f6ba7d5d19d62b94f6f45ca3d077d79a839fee` | ImageGen、ImageMagick，中古奇幻室內立牌，麻繩綁住兩端的九級木梯，踏板間鏤空，正面略俯視、左上光、無地面陰影，Codex 依 roomart069 寫實木紋與麻布質感重繪 |
 | `map/in-sacks.webp` | 麥袋與空麻袋 | 324×236 WebP，透明背景 | 23282 | `76ab35f0fb08dd5f562c7e3274c874b2f256b594f2793c489d143c2a2bb1c35e` | ImageGen、ImageMagick，中古奇幻室內立牌，兩個草繩結與折好的空麻袋，布上織著雙紅條，正面略俯視、左上光、無地面陰影，Codex 依 roomart069 寫實木紋與麻布質感重繪 |
-| `map/in-door.webp` | 石拱木門 | 232×328 WebP，透明背景 | 29040 | `a00a487568f8ed60f829fbaae6733f496a51b8d8d171b1af7c702f99b85f1ced` | ImageGen、ImageMagick，中古奇幻室內立牌，圓拱石框、直木板、兩道鍛鐵鉸鏈與圓門環，正面略俯視、左上光、無地面陰影 |
-| `map/prop-barrel.webp` | 木桶 | 128×176 WebP，透明背景 | 9422 | `4c5dc59afb3afee1355e6ea0792573abcb8eecd1f9e391e1b962169c66ff6efe` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，三道鐵箍、木塞與橡木桶板 |
-| `map/prop-crate.webp` | 木箱 | 168×192 WebP，透明背景 | 12404 | `25e82e97b62771c7d5845c59b89a41aebf51dbddace97efcbd1dcc177147d658` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，交叉木撐、鐵護角 |
-| `map/prop-cart.webp` | 糧車 | 320×272 WebP，透明背景 | 25722 | `b3b03c5fc5a4d3218b2a7bb27bc76fc750a967be607d7d1bcbd7c1cd55c14fc4` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，兩輪木車、鐵箍輪輻與兩袋麥子 |
+| `map/in-door.webp` | 石拱木門 | 232×328 WebP，透明背景 | 44574 | `a6d7de3b04bef93b0d77b814856b99b91e6e42d65c5e839198477c69ce5478eb` | ImageGen、ImageMagick，中古奇幻室內立牌，圓拱石框、直木板、兩道鍛鐵鉸鏈與圓門環，正面略俯視、左上光、無地面陰影，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
+| `map/prop-barrel.webp` | 木桶 | 128×176 WebP，透明背景 | 8676 | `50b539ceaefff69ea9b42246af0366b111fdc11bbd1cc9e304ecc219e3811d8c` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，三道鐵箍、木塞與橡木桶板，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
+| `map/prop-crate.webp` | 木箱 | 168×192 WebP，透明背景 | 11244 | `0093e518a19d7269cfc4549015d25878f116527f14c55e7e567438780ff7f392` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，交叉木撐、鐵護角，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
+| `map/prop-cart.webp` | 糧車 | 320×272 WebP，透明背景 | 23636 | `4c8c58e7ff8a695de101f4a22598c2082b861b6fe50aba1d74b6aa6746a15dfd` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，兩輪木車、鐵箍輪輻與兩袋麥子，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
 | `map/prop-haystack.webp` | 乾草堆 | 240×256 WebP，透明背景 | 21250 | `c77b07339b69009117583bfe2fe60fb123d20263f8ba5ae0429e357c7b928be9` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，繩綁木樁與金黃色乾草 |
-| `map/prop-signpost.webp` | 木路標 | 240×240 WebP，透明背景 | 9480 | `27f1bef8616d4a9b3d80a0200df5fffe68025248abfdd0f7bf94bd8104334979` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，向左的留白箭頭木牌與鐵箍木柱 |
+| `map/prop-signpost.webp` | 木路標 | 240×240 WebP，透明背景 | 9636 | `e4fabcba0dc5a9f7ded5c7b3d07f8dc36b0dd00eebda3e1ae0856d64a5b931ea` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，向左的留白箭頭木牌與鐵箍木柱，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
 | `map/traces/plot-radish-1.webp` | 菜圃・白蘿蔔・冒芽 | 192×184 WebP，透明背景 | 13696 | `2f0c7a4333f4a24cb0fb8dd437aa64abe3673d9fb1c91c520af1f79c6e06458d` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
 | `map/traces/plot-radish-2.webp` | 菜圃・白蘿蔔・長大 | 192×184 WebP，透明背景 | 15144 | `b7d3f3773693feb1e54ba9a62ec980167e3f2f8a3d9388a33c8b11dbd24f6b24` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
 | `map/traces/plot-radish-3.webp` | 菜圃・白蘿蔔・可收成 | 192×184 WebP，透明背景 | 18124 | `69a51a8c098413d3b9c4cb4f725981b46c453f756509fc444de07669b7771e40` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
@@ -1077,15 +1077,15 @@
 | `map/traces/stake-row.webp` | 世界的痕跡・量河的木樁 | 168×173 WebP，透明背景 | 13496 | `95ffa1b75a97abb6a7288c218d1411f9bca80d82fc4d975091b67fff7fd0bee7` | ImageGen 原創，ImageMagick 分切與轉檔 |
 | `map/traces/chime-two-rounds.webp` | 世界的痕跡・包著兩圈布的風鈴 | 86×192 WebP，透明背景 | 6418 | `03871d739d7d54bbcc74ef3b6e1a6e8e1ff4d2bf4da49c329a63392efa6e8a42` | ImageGen 原創，ImageMagick 分切與轉檔 |
 | `map/traces/straw-bales.webp` | 世界的痕跡・拆開的草袋 | 330×217 WebP，透明背景 | 39276 | `a798577fc2533153443bca5dbe44c19c6deb66346fa341435d296e0d92988b19` | ImageGen 原創，ImageMagick 分切與轉檔 |
-| `map/prop-noticeboard.webp` | 告示板 | 264×248 WebP，透明背景 | 19252 | `09155323754d475d244a68d08ee483643405d1bc09692de0e8bf969579123a30` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，陶瓦小簷、三份留白羊皮紙、緋紅蠟印 |
+| `map/prop-noticeboard.webp` | 告示板 | 264×248 WebP，透明背景 | 19262 | `168945cbb3269054a3d53978193823ad32147a3a614f6dc4888ab7182a8a5d95` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，陶瓦小簷、三份留白羊皮紙、緋紅蠟印，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
 | `map/prop-brazier.webp` | 火盆 | 144×216 WebP，透明背景 | 11156 | `402a37d5ce09b0f038cb01e3d6c0c736bf3b625821279a757a83aef61f5b4da6` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，鍛鐵架、炭火與橘黃火舌 |
 | `map/prop-gravestone.webp` | 墓碑 | 136×168 WebP，透明背景 | 7764 | `0d529e5a9e44ef40bdf318ff8073950daec02a56621bd77e5a964306dc16180b` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，圓拱砂岩碑、淺雕麥穗與青苔 |
-| `map/prop-fence.webp` | 木柵欄 | 400×180 WebP，透明背景 | 23830 | `a1e2f72c75c0e6d2ade62c8fbba5a92b52f0f88709ed24232abf4e6e105a6a2b` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，四根木柱與兩根橫木、鍛鐵釘 |
-| `map/prop-stall.webp` | 市集攤位 | 388×320 WebP，透明背景 | 37402 | `818ec56f5a53d84925e3ac3cd55315eccc29cb6ebdce0735a9d96cfe31abe075` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，緋紅米白條紋棚布、木台、蘋果、梨與麵包 |
+| `map/prop-fence.webp` | 木柵欄 | 400×180 WebP，透明背景 | 24974 | `2aac038e8f4597b8cd326e4bf762c5175114ad8f49424aa610b4feaec3e0b673` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，四根木柱與兩根橫木、鍛鐵釘，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
+| `map/prop-stall.webp` | 市集攤位 | 388×320 WebP，透明背景 | 38730 | `c14141110f2922ae82e28f80ee0749d77e98bb6096877f9c61c003d52a13ba88` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，緋紅米白條紋棚布、木台、蘋果、梨與麵包，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
 | `map/prop-lamp.webp` | 街燈 | 112×336 WebP，透明背景 | 26368 | `1d71744794cfb8a3d57ee94dfde528c9152be22165cf8c2f201d92336ae1acaf` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，石座、木柱、尖頂銅燈，燈芯未點亮 |
 | `map/prop-lamp-lit.webp` | 街燈點亮 | 112×336 WebP，透明背景 | 26990 | `14732c14f45bfaf8b09038a732ad2effd4be3463d3809913affa616c9cb3b49d` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，石座、木柱、尖頂銅燈，玻璃內的燭光 |
-| `map/prop-chest.webp` | 木寶箱 | 208×216 WebP，透明背景 | 45120 | `d0bd5c2c840da36abb9fade94a480746ffa0612c16c165cd61eaadcdf9f3a883` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，胡桃木箱、弧形箱蓋、鐵箍與黃銅鎖孔 |
-| `map/prop-chest-open.webp` | 木寶箱開啟 | 208×216 WebP，透明背景 | 52120 | `0f242afde33f01bbd143dc26cf6d1a97f377e55aa06633fbe18a1a701b41e01f` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，胡桃木箱、弧形箱蓋向上掀起、內裡空蕩、鐵箍與黃銅鎖孔 |
+| `map/prop-chest.webp` | 木寶箱 | 208×216 WebP，透明背景 | 12312 | `9b6901d4d6390a651b30ce8f283b5dec2ccc00e71bf39ba21dd9a4e875e57ec7` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，胡桃木箱、弧形箱蓋、鐵箍與黃銅鎖孔，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
+| `map/prop-chest-open.webp` | 木寶箱開啟 | 208×216 WebP，透明背景 | 14190 | `8a227a688bc00b43c2066bc3a825902fca31b9e66d618c4ecac7c747a96cd820` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，胡桃木箱、弧形箱蓋向上掀起、內裡空蕩、鐵箍與黃銅鎖孔，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
 | `map/tree-oak-1.webp` | 夏綠橡樹甲 | 388×548 WebP，透明背景 | 36654 | `ad75c1ca0a6ad969f16ff97e8c83dbf2f02cb2de4c260210ca5703093afa55ee` | ImageGen、ImageMagick，中古歐洲奇幻，挺立老橡樹與層疊嫩綠樹冠，大色塊明暗、深色輪廓，光從左上來，無地面投影 |
 | `map/tree-oak-2.webp` | 夏綠橡樹乙 | 524×460 WebP，透明背景 | 40076 | `e7f4be355929e3a77ef0f5d169220447c73e21282764ef0e7d950618432db7a5` | ImageGen、ImageMagick，中古歐洲奇幻，古橡樹雙幹向外分岔，明亮寬冠，大色塊明暗、深色輪廓，光從左上來，無地面投影 |
 | `map/tree-oak-3.webp` | 夏綠橡樹丙 | 652×432 WebP，透明背景 | 33602 | `67fb915939021cd6c683ceb89579092eb5055387853a5ecefa11d8498129d454` | ImageGen、ImageMagick，中古歐洲奇幻，迎風曲幹橡樹，深綠樹冠向右舒展，大色塊明暗、深色輪廓，光從左上來，無地面投影 |
@@ -1102,19 +1102,19 @@
 | `battle/cloud-pasture.webp` | 雲上牧場，高山草坡與雲海 | 1600×900 WebP | 342764 | `3f34b1ae4960a05a3dd02e761321600f5eb32b0066478a617bc5f748b0f566fe` | ImageGen 原創、ImageMagick 製版，四年級戰鬥背景。 |
 | `battle/old-ferry.webp` | 舊渡口，枯水河床與斷纜 | 1600×900 WebP | 311280 | `ead47ede5a7fa39f70f56eb34145fa47fdb99626728b6488487aa14d80c2cf8a` | ImageGen 原創、ImageMagick 製版，四年級戰鬥背景。 |
 | `battle/thunder-cliff.webp` | 雷痕崖戰鬥背景 | 1600×900 WebP | 325792 | `5c6844bbadd852f4dfd1985e589a5632691cd85c483a98fb51b4260b44a7cec0` | ImageGen、ImageMagick，暴風前的高原，東歪的樹與石堆路標，遠方雲下閃過一道細光 |
-| `map/prop-bin.webp` | 穀窖的空倉格 | 576×516 WebP，透明背景 | 73748 | `ff78fa575f12c5c7247e935f6e6674768cce3803fab96723327e459da9a0a2b5` | ImageGen、ImageMagick，小地圖戶外立牌，略俯視、左上光、無地面投影，圓木空倉與石檻，正中有鐵環活板 |
-| `map/prop-stone-wall.webp` | 兩兄弟的石牆 | 384×152 WebP，透明背景 | 20306 | `7204e0f14536c52e86ba4d27159dc49b54f451ef27c3df952f5c500d9ff8908a` | ImageGen、ImageMagick，小地圖戶外立牌，略俯視、左上光、無地面投影，交錯乾砌的石塊，頂端用扁石壓平 |
+| `map/prop-bin.webp` | 穀窖的空倉格 | 576×516 WebP，透明背景 | 90208 | `adb3374bf7f283f3a0a5f7c063849155ad9528e4883830dbef79dd8949452489` | ImageGen、ImageMagick，小地圖戶外立牌，略俯視、左上光、無地面投影，圓木空倉與石檻，正中有鐵環活板，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
+| `map/prop-stone-wall.webp` | 兩兄弟的石牆 | 384×152 WebP，透明背景 | 27714 | `90201983d9b9e38f978fd72d007a80fbf4a14a4e9689af4a93d909c3edec87f1` | ImageGen、ImageMagick，小地圖戶外立牌，略俯視、左上光、無地面投影，交錯乾砌的石塊，頂端用扁石壓平，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
 | `map/prop-dead-tree.webp` | 雷劈過的枯樹 | 344×392 WebP，透明背景 | 26852 | `da0fa87701eedd1f9d857aa30fc2cb9f04574002b2398dee9eb1dca3213df810` | ImageGen、ImageMagick，小地圖戶外立牌，略俯視、左上光、無地面投影，灰白枯枝、斷木和貫穿樹皮的焦痕 |
 | `map/prop-boat-hull.webp` | 架在岸上的小船 | 480×420 WebP，透明背景 | 35152 | `45b82e7e5a81db233b522e8a8f3dbca08359b368b25b6236c9f632e6fc5ff176` | ImageGen、ImageMagick，小地圖戶外立牌，略俯視、左上光、無地面投影，木墩托起船底，船舷漆成海藍色，短桅桿還沒掛上帆 |
-| `map/prop-net.webp` | 港口的漁網 | 344×308 WebP，透明背景 | 35348 | `4fb9a827a7b059314cf72f7d2ec84ce4c34b92efcf2234678bb986dcfce1e084` | ImageGen、ImageMagick，小地圖戶外立牌，略俯視、左上光、無地面投影，紅藍線補過的漁網，三顆浮子與小木牌 |
-| `map/prop-fishrack.webp` | 曬魚架 | 360×284 WebP，透明背景 | 24416 | `4c3379bcae2583366d221e5737a2e24a54152ade137d2cb50aa9d07e20fafb58` | ImageGen、ImageMagick，小地圖戶外立牌，略俯視、左上光、無地面投影，一排銀魚中間留出少了一條魚的空位 |
+| `map/prop-net.webp` | 港口的漁網 | 344×308 WebP，透明背景 | 60598 | `f1c4041316f64005aacdca5e0aa443db9f2bb2a9dd8b960630d5c511888c091a` | ImageGen、ImageMagick，小地圖戶外立牌，略俯視、左上光、無地面投影，紅藍線補過的漁網，三顆浮子與小木牌，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
+| `map/prop-fishrack.webp` | 曬魚架 | 360×284 WebP，透明背景 | 37660 | `6974852de6136a22492b90ee54f555e39e19deaab8ef1ad9eaa62d15c72761fb` | ImageGen、ImageMagick，小地圖戶外立牌，略俯視、左上光、無地面投影，一排銀魚中間留出少了一條魚的空位，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
 | `map/prop-anchor.webp` | 舊船錨 | 188×232 WebP，透明背景 | 9200 | `e0724979420ff2dcebabb305157340dd148de5c10af080d497843c2779d99184` | ImageGen、ImageMagick，小地圖戶外立牌，略俯視、左上光、無地面投影，斑駁鐵錨、橫木和勾住錨尖的一截海草 |
-| `map/in-shelf-jars.webp` | 陶罐架 | 188×248 WebP，透明背景 | 14982 | `90b63787da29a19887c674eb348de1cb3f0ac1e9bb5daa087ecea40b62e05d59` | ImageGen、ImageMagick，小地圖室內立牌，略俯視、左上光、無地面投影，三層木架上的彩釉陶器 |
-| `map/in-table-bread.webp` | 擺著麥餅的矮桌 | 364×232 WebP，透明背景 | 18742 | `3a3c866aa54d05097cad2306fe5016032b1a401e317fed6fb00da9402bcceaf5` | ImageGen、ImageMagick，小地圖室內立牌，略俯視、左上光、無地面投影，左側點燭，五塊留著拇指印的麥餅與藍陶壺 |
-| `map/in-candles.webp` | 三叉燭臺 | 136×276 WebP，透明背景 | 7008 | `f21256baab69c7790981ac25bc74ccd8c8dad8c43077cf2d87b73de938c4a3c6` | ImageGen、ImageMagick，小地圖室內立牌，略俯視、左上光、無地面投影，鍛鐵架上三支淌著燭淚的蠟燭 |
+| `map/in-shelf-jars.webp` | 陶罐架 | 188×248 WebP，透明背景 | 16252 | `1d5db190061043cd03396ff82d72f165cfcc5bbf0004b7ce9122b80d49d8bca3` | ImageGen、ImageMagick，小地圖室內立牌，略俯視、左上光、無地面投影，三層木架上的彩釉陶器，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
+| `map/in-table-bread.webp` | 擺著麥餅的矮桌 | 364×232 WebP，透明背景 | 21444 | `fca389d45a1057b9427dd6c1b8302d63c6a2a2d57b7a0e191be35d2e636cc562` | ImageGen、ImageMagick，小地圖室內立牌，略俯視、左上光、無地面投影，左側點燭，五塊留著拇指印的麥餅與藍陶壺，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
+| `map/in-candles.webp` | 三叉燭臺 | 136×276 WebP，透明背景 | 14142 | `3af34615f9376953ed5964590716fc6013c52a801bbe2fdca9a6db5728a0ac51` | ImageGen、ImageMagick，小地圖室內立牌，略俯視、左上光、無地面投影，鍛鐵架上三支淌著燭淚的蠟燭，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
 | `map/in-tally.webp` | 刻著記號的石板 | 176×236 WebP，透明背景 | 16408 | `2a552ebef826038828c31a513624882c4a3c1cac083890546885a126edc3da47` | ImageGen、ImageMagick，小地圖室內立牌，略俯視、左上光、無地面投影，石面上只刻劃計數記號，無文字 |
-| `map/in-spindle.webp` | 蘿絲的紡車 | 188×196 WebP，透明背景 | 11070 | `9b75660d29243a27e53cdf038cbb6488c4a31d44152acd23b02e395abba1567c` | ImageGen、ImageMagick，小地圖室內立牌，略俯視、左上光、無地面投影，木輪與纏著羊毛線的紡錘 |
-| `map/in-brushes.webp` | 牆邊的一罐刷子 | 116×140 WebP，透明背景 | 5006 | `a0dc8884a210936c06d3d0701c47f56f62a2b8eee538cf07f6d535bd5dc791b8` | ImageGen、ImageMagick，小地圖室內立牌，略俯視、左上光、無地面投影，有磨損痕跡的寬頭木刷與鐵箍木罐 |
+| `map/in-spindle.webp` | 蘿絲的紡車 | 188×196 WebP，透明背景 | 22484 | `9615ad5fc8730dae03f574e1545f9e39f84f4817c0350e6d7c27f9d027da1037` | ImageGen、ImageMagick，小地圖室內立牌，略俯視、左上光、無地面投影，木輪與纏著羊毛線的紡錘，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
+| `map/in-brushes.webp` | 牆邊的一罐刷子 | 116×140 WebP，透明背景 | 8402 | `0a23c53e7416fe420cf753e4e4892a19cda123c6bfdbfe9e76b8fd97902417bc` | ImageGen、ImageMagick，小地圖室內立牌，略俯視、左上光、無地面投影，有磨損痕跡的寬頭木刷與鐵箍木罐，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
 | `map/in-measure-box.webp` | 量麥的方斗 | 128×132 WebP，透明背景 | 7186 | `3157208ac2b5435eda2495bc3ec1e51e9248e9ac180ca22870869d6d21902beb` | ImageGen、ImageMagick，小地圖室內立牌，略俯視、左上光、無地面投影，裝滿麥粒的木斗，斗口光亮，兩道鐵箍固定，Codex 依 roomart069 寫實木紋與麻布質感重繪 |
 | `map/roomart069/rice-sacks.webp` | 一排五袋紮緊的糧食 | 400×166 WebP，透明背景 | 26300 | `e3c8d1b90c99b25eca932b51c4306081926fd46add4933a2af52b706c0d094d6` | ImageGen 原創、ImageMagick 分切轉檔。提示：中古奇幻寫實室內物件，正面俯視 30 度，左上光，一排五袋紮緊的糧食，無地影、無文字 |
 | `map/roomart069/grain-bin.webp` | 裝滿麥子的木斗和木杓 | 360×372 WebP，透明背景 | 49190 | `9136efb82d9a51d30cb363551ed3c4530ce98eaa73b2dafc6aa068fba7e5d725` | ImageGen 原創、ImageMagick 分切轉檔。提示：中古奇幻寫實室內物件，正面俯視 30 度，左上光，裝滿麥子的木斗和木杓，無地影、無文字 |
@@ -1601,9 +1601,9 @@
 | `portraits/cyrus-weary.webp` | C6 封印書庫・賽勒斯・疲倦 | 893x1024 WebP，透明背景 | 156154 | `ce7baea00b27ca7c34c60f6aae38c169bf69098804e65a94bbb1d96a82e669fb` | ImageGen、ImageMagick，依本作角色頭像、立牌與人物設定製作半身立繪 |
 | `portraits/cyrus-exposed.webp` | C6 封印書庫・賽勒斯・被問倒 | 893x1024 WebP，透明背景 | 145626 | `d46bfd80ef392b04c9ec613578f0c70ec67d0553481348aba298ceb607e98aae` | ImageGen、ImageMagick，依本作角色頭像、立牌與人物設定製作半身立繪 |
 | `portraits/granny-ink-sad.webp` | C6 封印書庫・墨婆婆・難過 | 873x1024 WebP，透明背景 | 145342 | `2b05af760d8827c5734f9a5931e7c346f6f27f2e0822960e08d7d02458228c39` | ImageGen、ImageMagick，依本作角色頭像、立牌與人物設定製作半身立繪 |
-| `map/prop-tower.webp` | C3 長明城・長明塔 | 720×990 WebP，透明背景 | 107566 | `af91baf2ec4b26be4e29577f1540d4460747c06322b638f204728b7112ae3c65` | ImageGen，依小地圖既有建築繪製，石砌塔身、塔頂明火、正門透出暗縫，正面無影 |
-| `map/prop-bell.webp` | C3 長明城・早課鐘架 | 256×368 WebP，透明背景 | 34346 | `1be872dcf4ed1f4c391b3d64e9dac26956b0f705706fea22ef55e534d216eecf` | ImageGen，依小地圖既有建築繪製，紅瓦木架、青銅鐘與麻繩，正面無影 |
-| `map/bldg-school.webp` | C3 長明城・學徒庭 | 576×640 WebP，透明背景 | 99816 | `d42afc0c49d7f8d1e459698a8219e3b7d0e5750250755094222c972e39e46fee` | ImageGen，依小地圖既有建築繪製，尖拱窗、門上無字木書牌，正面無影 |
+| `map/prop-tower.webp` | C3 長明城・長明塔 | 720×990 WebP，透明背景 | 77334 | `05d53bb5902ae3571d9fc9dc8f357504da29567a2033fabaf5c49e95b5957858` | ImageGen，依小地圖既有建築繪製，石砌塔身、塔頂明火、正門透出暗縫，正面無影，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
+| `map/prop-bell.webp` | C3 長明城・早課鐘架 | 256×368 WebP，透明背景 | 47336 | `f89472a29f3f634734a8fbf6dabbd91fac0329356306e8773aca10d217061585` | ImageGen，依小地圖既有建築繪製，紅瓦木架、青銅鐘與麻繩，正面無影，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
+| `map/bldg-school.webp` | C3 長明城・學徒庭 | 576×640 WebP，透明背景 | 96794 | `aa3bc1f0aa64545d33b6d354113e4b4a7d777576049ce2e8048b82af99740db4` | ImageGen，依小地圖既有建築繪製，尖拱窗、門上無字木書牌，正面無影，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
 | `scenes/ch-g0-last-line--t00.webp` | 序章〈最後一行〉章回頁 | 1080×720 WebP，不透明 | 207308 | `12ce3dbe9b470f19b5561a05eb098c519201ecf3092c33c3567ac282e8ea71b6` | ImageGen、ImageMagick，長明城清晨的燭匠吹熄街燈，孩子抱書跑過石板路，水彩墨線淡入羊皮紙 |
 | `map/npc-lulu-back.webp` | 露露背面立牌 | 512×768 WebP，透明背景 | 4802 | `22efeeb0a5a92172aeee83589001c46fc681b334e7feaef7d0ab4f05d1da6eac` | ImageGen 原創，ImageMagick 製版。每公尺 128 像素，腳底對齊 0.94 |
 | `map/npc-lulu-side.webp` | 露露右側面立牌 | 512×768 WebP，透明背景 | 4452 | `27e8a0e9ab4a12c155f3930328ae08a9f93bd075acf613d223f4767d913c38de` | ImageGen 原創，ImageMagick 製版。每公尺 128 像素，腳底對齊 0.94 |
@@ -2527,7 +2527,7 @@
 | `map/prop-bows-crate.webp` | C3 三燈港・擺滿小船的木箱 | 144x128 WebP，透明背景 | 10312 | `86d840a0dcd6798a5605881e8d529cc2a7420c8d4f211d5b7d8ec1abd4383b60` | ImageGen、ImageMagick，依三燈港場景與劇情製作地圖立牌 |
 | `map/bld-old-beacon.webp` | C3 雷痕崖・舊烽火台 | 612×524 WebP，透明背景 | 119468 | `5d0dc99ff00aa9573053f892a8c45bd717149bfda0a19c175fc8aa51701d1d40` | ImageGen、ImageMagick，中古歐洲寫實奇幻，風雪山巔的圓石屋與無扶手左階，橡木門旁懸鐵鈴，屋頂蓋起未燃柴堆，正面略俯視，左上光，無地面陰影 |
 | `map/in-eb-receipts.webp` | C3 雷痕崖・八張借鈴字據 | 100×64 WebP，透明背景 | 4080 | `3e2072e78ef7ed373d60dca79dc5262ea4d2005a71606d77caaff579f3591e85` | ImageGen、ImageMagick，中古歐洲寫實奇幻，八張封蠟小紙依八方圍成空心圈，俯視無字，正面略俯視，左上光，無地面陰影 |
-| `map/in-eb-hourglass.webp` | C3 雷痕崖・數鈴用的小沙漏 | 36×48 WebP，透明背景 | 1412 | `2c6829172117e09f8fe27b85c12f034012a4ec1a532ea231b514e50e92384421` | ImageGen、ImageMagick，中古歐洲寫實奇幻，小木架玻璃沙漏下壓無字紙條，正面略俯視，左上光，無地面陰影 |
+| `map/in-eb-hourglass.webp` | C3 雷痕崖・數鈴用的小沙漏 | 108×144 WebP，透明背景 | 6856 | `85b4c1c5b0861515b2920f5ea595ba6377b9badfb2c373182bb46ff9f3520105` | ImageGen、ImageMagick，中古歐洲寫實奇幻，小木架玻璃沙漏下壓無字紙條，正面略俯視，左上光，無地面陰影，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
 | `map/in-uh-rule-wall.webp` | C3 雷痕崖・牆上的守火規約 | 208×244 WebP，透明背景 | 25454 | `d994be57863ef086ebdd845aff07074c917f9cf49191c084e4f37289fae8fe8a` | ImageGen、ImageMagick，中古歐洲寫實奇幻，灰色石板刻鑿短痕，下半留白，正面略俯視，左上光，無地面陰影 |
 | `map/in-uh-letters.webp` | C3 雷痕崖・裝舊信的木箱 | 88×84 WebP，透明背景 | 4042 | `ecd445316b1d3dc6972cdf65c33ef6a90cc09b8529b0c4711faecaf5297f02e6` | ImageGen、ImageMagick，中古歐洲寫實奇幻，開蓋橡木箱，信件用麻繩分捆繫好，正面略俯視，左上光，無地面陰影 |
 | `map/in-uh-fire-book.webp` | C3 雷痕崖・床頭的火簿 | 156×112 WebP，透明背景 | 8166 | `85fe1fc3e3da4eb02987f73221d1933c1ec41d039fdbec55a622a3e299da25d8` | ImageGen、ImageMagick，中古歐洲寫實奇幻，紅褐封皮舊簿並列，攤開其中一本，正面略俯視，左上光，無地面陰影 |
@@ -3048,14 +3048,14 @@
 | `ref/expedition/r1-09.webp` | 銀脊山脈・山那邊在下雨 | 768×640 WebP | 96302 | `869d7775c08bf880a1ce1e0c6ce592828f40d9c6a6c7471f725e051addcfc559` | ImageGen 原創、ImageMagick 製版。`w3-rain-on-the-other-side`，寫實奇幻半俯視地標，左上光，腳點 (384, 602)，透明去背 |
 | `ref/expedition/r1-10.webp` | 銀脊山脈・一座山，三個名字 | 768×640 WebP | 118054 | `639273c6a74e86988ef3ec4abb235ef02dbfea21eeff7031fae9097dc5e99728` | ImageGen 原創、ImageMagick 製版。`w5-three-names-one-peak`，寫實奇幻半俯視地標，左上光，腳點 (384, 602)，透明去背 |
 | `map/errands/bandit-hats.webp` | 掉在地上的帽子 | 77×56 WebP，透明背景 | 2956 | `8fa9c90a0de76374cc7ba65602cd50eeaaee86bfe02c50cc542d94be7e99c8f6` | ImageGen 原創、Sharp 製版。倒著的草帽下壓著白尾端的藍色長羽。 |
-| `map/errands/bandit-sign.webp` | 新掛的木牌 | 90×136 WebP，透明背景 | 5628 | `a00827ffd7a8183c69e2405d4456acea1b4bc4a5a1a91d5c39d74f2915aea532` | ImageGen 原創、Sharp 製版。自製向量圖，帽子打叉，旁邊站著長尾藍鳥，取材自臺灣藍鵲。 |
+| `map/errands/bandit-sign.webp` | 新掛的木牌 | 90×136 WebP，透明背景 | 4442 | `bc3d88e8cc6557ddb4203aae576fbb2dd412ec2c03961f64cb3b3ebc72d12fe3` | ImageGen 原創、Sharp 製版。手繪圖案，帽子打叉，旁邊站著長尾藍鳥，取材自臺灣藍鵲。，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
 | `map/errands/bend-hole.webp` | 一個很大的坑 | 187×105 WebP，透明背景 | 10270 | `41b8b3185034dd9b808bfbe022e0708aaa58ce8d06f85f18e17e691da8f426ff` | ImageGen 原創、Sharp 製版。溼土翻起，圍著空空的樹坑，不露斷根。 |
 | `map/errands/boot-armor-after.webp` | 穿回左靴的空盔甲 | 164×259 WebP，透明背景 | 17006 | `8d2d921b16d88c34ae700718a42a80b451db5769ff4967c2022dbe7e2b366d34` | ImageGen 原創、Sharp 製版。沿用專案空盔甲設定，重新穿好配對的兩隻鐵靴。 |
 | `scenes/q3-left-boot-guest--c07.webp` | 搬開靴子後的空盔甲 | 720×480 WebP，透明背景 | 60592 | `42147dcac8dd6b58b770960eed727a1a8feed19a82bd167c7bf3df56600b8e00` | ImageGen 原創、Sharp 製版。沿用專案空盔甲設定，右腳穿著鐵靴，左腳露出空接頭，揭曉時使用。 |
 | `map/errands/boot-armor.webp` | 門邊的空盔甲 | 173×259 WebP，透明背景 | 19156 | `31309417f5c13c8c96affcf0255d1cac01332e2c2ff80a8c10efd2955f043927` | ImageGen 原創、Sharp 製版。沿用專案空盔甲設定，旅店門口的靴子堆掩住雙腳。 |
 | `map/errands/desk-window.webp` | 靠窗的桌子 | 149×147 WebP，透明背景 | 9226 | `7663729d4b2455a8679a86ca88bb5f6cfeca8fd91cc93d8ebdc49207bed5e8ad` | ImageGen 原創、Sharp 製版。桌腳刻著小船，桌面上一枝鵝毛筆。 |
 | `map/errands/duck-pail.webp` | 剩菜桶 | 85×98 WebP，透明背景 | 5188 | `a13f64deb89ec31a72515465f08d7131054a4358fcbf65b19d3d91bdc98b110b` | ImageGen 原創、Sharp 製版。刷洗一新的提桶，提把後面留一張信紙。 |
-| `map/errands/duck-pails-after.webp` | 兩只有蓋子的桶子 | 162×98 WebP，透明背景 | 8532 | `9bdf73ebc341d8cbcc278be628747d94e2fda6a81d6755b8a2e33a13be24a725` | ImageGen 原創、Sharp 製版。自製向量記號，左桶畫豬，右桶畫草。 |
+| `map/errands/duck-pails-after.webp` | 兩只有蓋子的桶子 | 162×98 WebP，透明背景 | 7050 | `3bf2443c896ddc89d08dc5b634f52e565133f69c3a632906ac651492d77e02be` | ImageGen 原創、Sharp 製版。手繪記號，左桶畫豬，右桶畫草。，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
 | `map/errands/duck-treant-awake.webp` | 池邊的老樹人 | 222×300 WebP，透明背景 | 36360 | `67f3ca9caca2b2bf33d10aebd24f4458856089924936144e20ff450f81874ac2` | ImageGen 原創、Sharp 製版。沿用專案老樹人設定，張開雙手，枝頭留下綠芽和一片蘿蔔葉。 |
 | `map/errands/duck-treant.webp` | 抱著菜葉的老樹人 | 217×300 WebP，透明背景 | 40592 | `f6c12b33b3cf5e36c6990c31c69f215f13d3903424fc1a54c8b06da6b9b47ee1` | ImageGen 原創、Sharp 製版。沿用專案老樹人設定，光禿枝頭，懷抱軟爛的菜葉，根間浮著水紋。 |
 | `map/errands/duck-tubs.webp` | 兩個木盆 | 162×52 WebP，透明背景 | 4636 | `0eae55f8e6d0331a3b7160ad933698a0ceb4686061e6dad9f819ddcd28171530` | ImageGen 原創、Sharp 製版。井邊倒扣晾著的同尺寸淺木盆，盆底朝上。 |
@@ -3064,7 +3064,7 @@
 | `map/errands/md-thorne.webp` | 索恩的小墨車 | 218×204 WebP，透明背景 | 23602 | `69cc55ef774afbf4eea3885ff31f77ddf18d513a269d251124d08750bd9735a3` | ImageGen 原創、Sharp 製版。木輪車上掛著深淺不同的墨水瓶。 |
 | `map/errands/nowhere-table.webp` | 鋪著大地圖的桌子 | 200×154 WebP，透明背景 | 13608 | `d16d0c8e68bce69da2024bd0e119a37dff31ea3890e2a590f2adbc77fdf046c2` | ImageGen 原創、Sharp 製版。四本書壓住地圖四角，東邊放一口空陶盆。 |
 | `map/errands/quiet-post.webp` | 看鳥的長凳 | 187×83 WebP，透明背景 | 5794 | `fd135eb22a37515a8a7163516b02c08fd567c365bb07359db06aa31a536194c2` | ImageGen 原創、Sharp 製版。無靠背的舊木凳，一頭放著深色寫字板。 |
-| `map/errands/quiet-sign.webp` | 裝訂坊前的牌子 | 129×164 WebP，透明背景 | 8398 | `4c37bf17b828d9d1b1d55a56d4e86bc04f4b9176e91c348ae44b7094c6212f0c` | ImageGen 原創、Sharp 製版。自製向量圖，帽子、長尾藍鳥和一支指往後方的彎箭頭。 |
+| `map/errands/quiet-sign.webp` | 裝訂坊前的牌子 | 129×164 WebP，透明背景 | 6730 | `f8c8c6f3ae2ececf91d3d42e1209167ace7c48fc809abb94c08aae240d4aefea` | ImageGen 原創、Sharp 製版。手繪圖案，帽子、長尾藍鳥和一支指往後方的彎箭頭。，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
 | `map/errands/r13-stairs.webp` | 上樓的樓梯 | 154×300 WebP，透明背景 | 19552 | `5d34fc76a1bf19bb338af48fcd612f9584ce058153f8b791f74bdcaa42f476fa` | ImageGen 原創、Sharp 製版。窄木梯底下藏一扇小門，最下一階貼著紙條。 |
 | `map/errands/straw-pile-after.webp` | 空了大半的麥稈棚 | 213×191 WebP，透明背景 | 14532 | `c6801ab34a1d232af0ab9d0d90d554a82f9638b2c5492f3954e02cbc83b7a308` | ImageGen 原創、Sharp 製版。剩四捆舊稈和最右邊一捆新稈，棚架中間留空。 |
 | `map/errands/straw-pile.webp` | 魯伯的麥稈棚 | 213×191 WebP，透明背景 | 15524 | `4036a8618a40fc6ad61b2ce0ed4bac30c87d7b9fc17d882a868066f10c074efc` | ImageGen 原創、Sharp 製版。十六捆麥稈依年份自左向右由灰轉黃，每捆掛著木牌。 |
@@ -6088,12 +6088,12 @@
 | `map/traces/price-pegs.webp` | 世界的痕跡・掛價錢的木牌 | 168×70 WebP，透明背景 | 7422 | `3e56eca9140a9b5cf8fd98409939f67ce63c5cbf83f5202f91c6c7500b8ae055` | ImageGen 原創，ImageMagick 分切與轉檔 |
 | `map/traces/mittens-nail.webp` | 世界的痕跡・低釘上的小手套 | 168×195 WebP，透明背景 | 13236 | `e071c31aa041fb95400f8adc2570755b355fd1e0b3ec923758ff811e8404e09c` | ImageGen 原創，ImageMagick 分切與轉檔 |
 | `map/traces/hat-branch.webp` | 世界的痕跡・掛在枝上的帽子 | 168×149 WebP，透明背景 | 15086 | `4942a699b906765db6aa8a6769716722b4fce09e9dd940975493552139b0a0df` | ImageGen 原創，ImageMagick 分切與轉檔 |
-| `map/traces/wheat-door.webp` | 世界的痕跡・麥子色的窄門 | 130×201 WebP，透明背景 | 13602 | `28a49982f52df125f3ddeb9814693f14d7e68b66424cab60510043ee7de999a4` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/wheat-door.webp` | 世界的痕跡・麥子色的窄門 | 130×201 WebP，透明背景 | 12044 | `572308149eda51c13a94e3091d37d43fedf46d5a5a39ffa28ed68c32005a6db6` | ImageGen 原創，ImageMagick 分切與轉檔，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
 | `map/traces/note-pouch.webp` | 世界的痕跡・飛龍的小布袋 | 168×164 WebP，透明背景 | 14372 | `50e8872e9aa19e78251729c3b9a69eede2a13d5a180e3b7edf1cc2a5806ad642` | ImageGen 原創，ImageMagick 分切與轉檔 |
 | `map/traces/knots-stone.webp` | 世界的痕跡・綁滿繩結的石頭 | 168×168 WebP，透明背景 | 16868 | `cd5f2aa6c8c934a5e11920141dc3dab65fe1a1d090772fba818d634de66d8162` | ImageGen 原創，ImageMagick 分切與轉檔 |
 | `map/traces/ferry-picture.webp` | 世界的痕跡・畫著船的木板 | 168×120 WebP，透明背景 | 14200 | `348bb48925c6eb2b55617a03bab343e3ae64b6a1c4d8282e4065b2111000d277` | ImageGen 原創，ImageMagick 分切與轉檔 |
 | `map/traces/boots-door.webp` | 世界的痕跡・門邊的靴子 | 168×171 WebP，透明背景 | 17672 | `dee227c258b5d9f4528c6238b2d8e4260b569fdeb228c5f1a10e680874d0e76c` | ImageGen 原創，ImageMagick 分切與轉檔 |
-| `map/traces/letter-planks.webp` | 世界的痕跡・半圈船板座位 | 323×173 WebP，透明背景 | 20316 | `eea248852ef9a427b0072ab490bc088cc245ef846d8810ca8ab22bf258f8bf5b` | Codex 原創，逐件繪製 SVG 後轉 WebP |
+| `map/traces/letter-planks.webp` | 世界的痕跡・半圈船板座位 | 323×173 WebP，透明背景 | 20068 | `9553c25c57693094431ca08addd6845d6e8543ef376bf9a305c370709a9eb5c5` | Codex 原創，逐件繪製 SVG 後轉 WebP，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
 | `map/traces/step-board.webp` | 世界的痕跡・三個步驟的木片 | 99×201 WebP，透明背景 | 10828 | `030a20f3a4c1849ad337d028302102ca4ba451982ace42bf43ea936e2dd11df3` | ImageGen 原創，ImageMagick 分切與轉檔 |
 | `map/traces/pie-slice.webp` | 世界的痕跡・烤焦邊的派 | 168×128 WebP，透明背景 | 11012 | `ddfc45917517532d2c86daae59797c7cdc7790c65e7ba335398f934d9d03cb40` | ImageGen 原創，ImageMagick 分切與轉檔 |
 | `map/traces/red-buoys.webp` | 世界的痕跡・紅色浮桶 | 330×209 WebP，透明背景 | 29974 | `149099a1715e39ef85fd6c83d792d310aa7278d349aa03c5b2cc8d5dce459afa` | ImageGen 原創，ImageMagick 分切與轉檔 |
