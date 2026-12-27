@@ -136,7 +136,7 @@ describe('原文', () => {
     await expect(setAside(0, 'x')).rejects.toThrow('滿了');
   });
   test('讀不出來的書：先看到「帶走原檔」，刪除收在後面', () => {
-    const none = () => {}, page = (later: boolean) => renderToStaticMarkup(h(Load, { slots: [{ broken: true, raw: '{', later }, null, null], where: 'device', ready: true, onOpen: none, onRemove: async () => true, onCarry: none }));
+    const none = () => {}, page = (later: boolean) => renderToStaticMarkup(h(Load, { slots: [{ broken: true, raw: '{', later }, null, null], where: 'device', ready: true, onOpen: none, onRemove: async () => true, onCarry: none, onBack: none }));
     expect(page(false)).toMatch(/讀不出來.*帶走原檔.*<details>.*刪除/);
     expect(page(true)).toMatch(/新版的遊戲寫的.*重新整理.*帶走原檔.*<details>.*刪除/);
   });

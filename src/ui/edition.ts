@@ -34,6 +34,8 @@ export async function reopen(): Promise<boolean> {
 }
 
 export const UNKEPT = '這裡存不起來。重新打開，這本書就會不見。', UNSAVED = '現在存不進去，等一下再按一次。', AWAY = '現在連不上，等一下再試。';
+/** 在地圖或封面按返回時說的話。存不起來的地方，離開以前要先講明白 */
+export const parting = (risky: boolean): string => (risky ? '這裡存不起來，離開以後這本書就會不見。再按一次就離開' : '再按一次就離開');
 /** 換上新的一版：先存檔再重新打開。不能重新打開就回傳原因。risky：書只放在記憶體裡（存檔位置是 none，寫入也會說成功） */
 export async function changeover(risky: boolean, save: (() => Promise<boolean>) | null, open = reopen): Promise<string | null> {
   if (risky) return UNKEPT;

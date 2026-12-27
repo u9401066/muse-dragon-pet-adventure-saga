@@ -58,9 +58,10 @@ export function Carry({ slots, onTake, onBack }: { slots: readonly Slot[]; /** �
       {raws.map((r) => <div key={r.at + r.slot} className="lift"><p>{when(r.at)}<br />第 {r.slot + 1} 本　沒辦法翻開，先收起來的原檔</p>
         <button type="button" className="quiet" onClick={() => saveFile('原檔', r.slot, r.text)}>帶走原檔</button></div>)}
       {wipe ? <div className="lift"><p>要把這些舊存檔{raws.length > 0 && '和原檔'}全部清掉嗎？正在玩的書不會動到。</p>
-        <button type="button" className="quiet" onClick={() => setWipe(false)}>留著</button>
+        <button type="button" data-back className="quiet" onClick={() => setWipe(false)}>留著</button>
         <button type="button" className="quiet danger" onClick={() => { setWipe(false); void Promise.all([...[...new Set(old.map((k) => k.book))].map(forget), dropAsides()]).then(() => Promise.all([kept(), asides()])).then(([k, r]) => { setOld(k); setRaws(r); }); }}>清掉</button></div>
         : <button type="button" className="quiet" onClick={() => setWipe(true)}>清掉舊存檔</button>}</>}
-    <button type="button" data-back className="quiet" onClick={onBack}>回去</button>
+    {/* 正在問要不要清掉：返回先收起這一問 */}
+    <button type="button" data-back={!wipe || undefined} className="quiet" onClick={onBack}>回去</button>
   </div>;
 }

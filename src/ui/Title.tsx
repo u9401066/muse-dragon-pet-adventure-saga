@@ -46,7 +46,7 @@ const keptIn = (slots: Slot[] | null): Kept[] => (slots ?? []).flatMap((s, slot)
 export const latest = (slots: Slot[] | null): Kept | undefined => keptIn(slots).sort((a, b) => b.save.sync.updatedAt.localeCompare(a.save.sync.updatedAt))[0];
 
 /** 讀取存檔：三本書排在一起，可以打開、刪掉，也能搬到別的裝置 */
-export function Load({ slots, where, ready, onOpen, onRemove, onCarry }: { slots: Slot[]; where: Backend['where']; ready: boolean; onOpen: (slot: number) => void; /** 原檔收不起來時不會刪，回傳 false；sure 是孩子已經帶走原檔，還是要刪 */ onRemove: (slot: number, sure?: boolean) => Promise<boolean>; onCarry: () => void }) {
+export function Load({ slots, where, ready, onOpen, onRemove, onCarry, onBack }: { slots: Slot[]; where: Backend['where']; ready: boolean; onOpen: (slot: number) => void; /** 原檔收不起來時不會刪，回傳 false；sure 是孩子已經帶走原檔，還是要刪 */ onRemove: (slot: number, sure?: boolean) => Promise<boolean>; onCarry: () => void; onBack: () => void }) {
   const [drop, setDrop] = useState<number | null>(null), [stuck, setStuck] = useState<number[]>([]), [taken, setTaken] = useState<number[]>([]);
   /** 原檔收不起來，但孩子已經帶走一份 */
   const sure = (i: number) => stuck.includes(i) && taken.includes(i);
@@ -56,7 +56,7 @@ export function Load({ slots, where, ready, onOpen, onRemove, onCarry }: { slots
       <div key={i} className={s && 'broken' in s ? 'book torn' : 'book'}>
         {drop === i ? <>
           <p><b>要刪掉這本書嗎？</b>{'broken' in s ? sure(i) ? '原檔收不起來，刪掉以後，這臺裝置上就沒有了。先看看剛才帶走的那一份還在不在。' : '原檔會移到「搬存檔與備份」最下面。最好先按「帶走原檔」，以後還有機會救回來。' : where === 'device' ? '進度還會在「搬存檔與備份」裡留三十天，「想一想」寫的字會馬上刪掉。' : '刪掉後無法復原。'}</p>
-          <button type="button" className="quiet" onClick={() => setDrop(null)}>留著</button>
+          <button type="button" data-back className="quiet" onClick={() => setDrop(null)}>留著</button>
           <button type="button" className="quiet danger" onClick={() => remove(i)}>刪掉</button>
         </> : 'broken' in s ? <>
           <p><b>第 {i + 1} 本{s.later ? '是新版的遊戲寫的' : '讀不出來'}</b>{s.later ? '這一頁還是舊的。重新整理，就能翻開。' : '原本的內容還留著，沒有被改動。先帶走原檔，再到「搬存檔與備份」拿回前幾天的進度。'}</p>
@@ -73,6 +73,8 @@ export function Load({ slots, where, ready, onOpen, onRemove, onCarry }: { slots
       </div>))}
     {slots.every((s) => !s) && <p>這裡還沒有存檔。</p>}
     <button type="button" className="quiet" onClick={onCarry}>搬存檔與備份</button>
+    {/* 正在問要不要刪：返回先收起這一問 */}
+    <button type="button" data-back={drop === null || undefined} className="quiet" onClick={onBack}>返回</button>
   </>;
 }
 
@@ -111,7 +113,7 @@ export function Title({ slots, where, ready, failed, error, onOpen, onNew, onPra
         {noise}<GentleChoice />
         <p className="soft">之後在遊戲裡的「設定」，隨時都能改。</p></>}
     </>,
-    load: () => <><h2>讀取存檔</h2>{slots && <Load slots={slots} where={where} ready={ready} onOpen={onOpen} onRemove={onRemove} onCarry={() => turn('carry')} />}{back()}{slots && !error && <p className="soft">{KEPT[where]}</p>}</>,
+    load: () => <><h2>讀取存檔</h2>{slots ? <Load slots={slots} where={where} ready={ready} onOpen={onOpen} onRemove={onRemove} onCarry={() => turn('carry')} onBack={() => turn('front')} /> : back()}{slots && !error && <p className="soft">{KEPT[where]}</p>}</>,
     carry: () => slots && <><h2>搬存檔與備份</h2><Carry slots={slots} onTake={onTake} onBack={() => turn('load')} /></>,
     menu: () => <>
       <h2>選單</h2>

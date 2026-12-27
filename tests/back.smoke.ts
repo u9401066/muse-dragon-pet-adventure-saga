@@ -5,6 +5,9 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import '../src/ui/packs-all.ts';
 import { AGAIN, DEEP, REST, stepBack, watchBack } from '../src/ui/back.ts';
 import { defaultSave } from '../src/save/types.ts';
+import { parting } from '../src/ui/edition.ts';
+import { Broken } from '../src/ui/Safe.tsx';
+import { Load } from '../src/ui/Title.tsx';
 import { Bag } from '../src/ui/Bag.tsx';
 import { readings, zones, scriptOf } from '../src/ui/content.ts';
 import { Drill, Journal } from '../src/ui/Journal.tsx';
@@ -150,9 +153,9 @@ describe('每一層怎麼退', () => {
     ['換版紙條', '等一下', () => h(Renewed, { onLater: none })],
   ])('%s：只登記一顆關閉鈕，按一次剛好退一層', (_, name, page) => { expect(shuts(page())).toEqual([name]); });
   test('整個遊戲只有 back.ts 聽 Esc，不然按一次會關掉兩層', async () => {
-    const heard: string[] = [];
-    for (const f of new Bun.Glob('**/*.{ts,tsx}').scanSync(`${import.meta.dir}/../src`)) if (/'Escape'|"Escape"|data-esc/.test(await Bun.file(`${import.meta.dir}/../src/${f}`).text())) heard.push(f);
-    expect(heard).toEqual(['ui/back.ts']);
+    const root = `${import.meta.dir}/..`, heard: string[] = [];
+    for (const dir of ['src', 'assets/map/atlas', 'assets/battle/encounters']) for (const f of new Bun.Glob(`${dir}/**/*.{ts,tsx}`).scanSync(root)) if (/'Escape'|"Escape"|data-esc/.test(await Bun.file(`${root}/${f}`).text())) heard.push(f);
+    expect(heard).toEqual(['src/ui/back.ts']);
   });
   test('只按最上面、沒有被蓋住的那一顆；沒登記的畫面不動，也不離開', () => {
     const pressed: string[] = [], layer = (name: string, back = 'true', inert = false) => ({ dataset: { back }, closest: () => (inert ? {} : null), click: () => pressed.push(name) });
@@ -161,6 +164,21 @@ describe('每一層怎麼退', () => {
     expect(stepBack(page(layer('底'), layer('過場', 'hold')), true)).toBe(true);
     expect(pressed).toEqual(['上']);
     expect(stepBack(page(), true)).toBe(true); expect(stepBack(page(), false)).toBe(false);
+  });
+  test('出錯頁蓋住時不動：自己擋著，也排在 App 所有蓋著的畫面後面', async () => {
+    expect(top(h(Broken))).toBe('hold');
+    const app = await Bun.file(`${import.meta.dir}/../src/ui/App.tsx`).text(), at = app.lastIndexOf('<Broken />');
+    for (const under of ['<Telling ', '<Fights ', '<Panels ', '<Overlays ', '<Practice ', '<Novel ', '<Waiting ', '<Conflict ', '<Newer ', '<Stuck ']) expect(app.lastIndexOf(under)).toBeLessThan(at);
+  });
+  test('刪掉書、清掉舊存檔以前的那一問：開著的時候，外面的返回鈕讓開', async () => {
+    const read = (f: string) => Bun.file(`${import.meta.dir}/../src/ui/${f}.tsx`).text(), load = h(Load, { slots: [{ save }, null, null], where: 'device', ready: true, onOpen: none, onRemove: async () => true, onCarry: none, onBack: none });
+    expect(top(load)).toBe('返回');
+    expect(await read('Title')).toMatch(/data-back className="quiet" onClick=\{\(\) => setDrop\(null\)\}>留著[^]*data-back=\{drop === null \|\| undefined\}/);
+    expect(await read('Carry')).toMatch(/data-back className="quiet" onClick=\{\(\) => setWipe\(false\)\}>留著[^]*data-back=\{!wipe \|\| undefined\}/);
+  });
+  test('存不起來的地方，離開以前先說這本書會不見', () => {
+    expect(parting(false)).toBe('再按一次就離開');
+    expect(parting(true)).toContain('這本書就會不見');
   });
   test('戰鬥照原本的按鈕退', async () => {
     const read = (f: string) => Bun.file(`${import.meta.dir}/../src/ui/battle/${f}.tsx`).text();

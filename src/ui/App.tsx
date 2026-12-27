@@ -21,6 +21,7 @@ import { Hud, routeOf } from './Hud.tsx';
 import { handy, Nearby } from './Nearby.tsx';
 import { Evolve } from './Nest.tsx';
 import { Overheard } from './Overheard.tsx';
+import { parting } from './edition.ts';
 import { needPacks, zonePacks } from './packs.ts';
 import { Panels } from './Panels.tsx';
 import { PartEnd } from './PartEnd.tsx';
@@ -122,7 +123,7 @@ export function App({ backend, onPlay }: { backend?: Backend | undefined; /** �
   useEffect(() => onPlay?.(play));
   useSheetFocus(o);
   // 真的離開以前先記下位置、存好
-  useBack(!!o || !!wait, () => { notice.tell('再按一次就離開'); trip.mark(); void book.current?.flush(); });
+  useBack(!!o || !!wait, () => { notice.tell(parting(play.edition.risky)); trip.mark(); void book.current?.flush(); });
   const desk = deskOf(play), tipped = !!save?.progress.flags.includes(TIP);
   // 有提示、帶路、對手或任務就在手邊時，路上的話都讓開
   const hush = !free || !!book.current?.stuck || wait || guiding || toast || scene.alone || scene.early || near?.kind === 'foe' || (near && near.id === aims?.guide) || !tipped;
@@ -148,7 +149,6 @@ export function App({ backend, onPlay }: { backend?: Backend | undefined; /** �
 
       {save && <Telling play={play} save={save} />}
       {save && <Fights play={play} save={save} />}
-      {walk.lost && <Broken />}
       {save && (o?.kind === 'bag' || o?.kind === 'panel') && <Panels play={play} save={save} o={o} />}
       {save && heed && (free || o?.kind === 'bag' || o?.kind === 'panel') && !(scene.town && trip.later(zone)) &&
         <Dock open={o?.kind === 'bag' ? 'bag' : panel} leave={scene.town && !scene.early} missed={missed} onPress={pages.press}>
@@ -163,6 +163,8 @@ export function App({ backend, onPlay }: { backend?: Backend | undefined; /** �
         <Conflict mine={save!} other={book.current.other!} onMine={() => void book.current!.keepMine()} onOther={cover.backToTitle} />}
       {where !== 'title' && book.current?.state === 'newer' && <Newer onGoOn={() => void book.current!.goOn()} />}
       {where !== 'title' && book.current?.stuck && <Stuck book={book.current} show={free} />}
+      {/* 蓋住整個畫面，排在最後面，返回才不會按到底下看不見的關閉鈕 */}
+      {walk.lost && <Broken />}
       <small className="stamp" aria-hidden="true">{VERSION}・{BUILD}</small>
     </main></EditionContext.Provider></DeskContext.Provider>
   );

@@ -5,7 +5,7 @@ import { waterAt } from '../../assets/map/banks054/channel.ts';
 import shape from '../content/maps/kingdom-shape.json';
 import stationsJson from '../content/maps/kingdom-stations.json';
 import marksJson from '../content/maps/kingdom-traces.json';
-import { type RoadTrace, roadTraceSchema, stationFileSchema, waysideFileSchema, type ZoneObject } from '../content/schema.ts';
+import { type RoadTrace, roadTraceSchema, type Trace, stationFileSchema, waysideFileSchema, type ZoneObject } from '../content/schema.ts';
 import waysidesJson from '../content/maps/kingdom-waysides.json';
 import { apart } from '../engine/company.ts';
 import { Realm, type Pt, type Shape } from '../engine/realm.ts';
@@ -14,6 +14,7 @@ import type { RoadMark, SaveData } from '../save/types.ts';
 import { kingdom, talesOn, terrain } from './content.ts';
 import { endOf, regionOf, trekOn } from './road/walk.ts';
 import { WIDTH } from '../../assets/maps/expedition/route.ts';
+import { bodyOf, settle } from './world/props.ts';
 import type { Tale } from './world/country.ts';
 import type { SpotMark } from './world/link.ts';
 
@@ -46,7 +47,9 @@ export const realm = (): Realm => (built ??= new Realm(kingdom, shape as unknown
 export const roadTraces: RoadTrace[] = marksJson.traces.map((t) => roadTraceSchema.parse(t));
 export const marksIn = (p: SaveData['progress']): RoadTrace[] => activeTraces({ traces: roadTraces }, p, 0);
 /** 走近時當成一件可以讀的東西 */
-export const markObject = (t: RoadTrace): ZoneObject => ({ id: t.id, kind: t.kind === 'npc' ? 'npc' : 'clue', sprite: artOf(t), name: t.name, at: [0, 0], talk: t.talk });
+export const markObject = (t: RoadTrace | Trace): ZoneObject => ({ id: t.id, kind: t.kind === 'npc' ? 'npc' : 'clue', sprite: artOf(t), name: t.name ?? '', at: [0, 0], talk: t.talk });
+/** 一個地方的痕跡要先備好的圖。人的立牌照名字找，只備 sprite 會變成黑色方塊 */
+export const traceSheets = (traces: readonly Trace[]): string[] => traces.flatMap((t) => (t.sprite ? [settle(artOf(t)), bodyOf(markObject(t))] : []));
 
 /** 收下的旅行木章，記在旗標裡 */
 export const stampOf = (id: string) => `stamp:${id}`;

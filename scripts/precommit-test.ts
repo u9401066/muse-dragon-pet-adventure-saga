@@ -61,7 +61,9 @@ const RULES: Rule[] = [
   { pattern: /^src\/ui\//, label: '畫面', tests: ['./tests/engine.smoke.ts', './tests/leave.smoke.ts'] },
   { pattern: /^(src\/ui\/(Wayside|realm|world\/country)|src\/engine\/realm|src\/content\/maps\/kingdom|assets\/maps\/wayside\/|tests\/wayside)/, label: '王國大道', tests: ['./tests/wayside.smoke.ts', './tests/realm.smoke.ts'] },
   { pattern: /^(src\/engine\/(spot|tries|mathgen-lost)|src\/ui\/(focus|back|Quiz|Practice|StoryPanel|Journal|Panels|content)|src\/content\/(story|quests|roads|readings)|tests\/reply)/, label: '答題以後', tests: ['./tests/reply.smoke.ts'] },
-  { pattern: /^(src\/ui\/(back|App|Leave|Sheets|StoryPanel|Telling|Dictation|Opening|Ribbon|Title|Renewed|Practice|Journal|Notes|Retelling|Bag|focus|battle\/)|tests\/back)/, label: '返回退一層', tests: ['./tests/back.smoke.ts'] },
+  // 哪一張畫面都可能多一顆關閉鈕、多聽一次 Esc，所以整個 src/ui/ 都看
+  { pattern: /^(src\/ui\/|assets\/(map\/atlas|battle\/encounters)\/|tests\/back)/, label: '返回退一層', tests: ['./tests/back.smoke.ts'] },
+  { pattern: /^(src\/ui\/world\/fx\/|assets\/map\/daylight\/sun|tests\/fx)/, label: '光影與特效', tests: ['./tests/fx.smoke.ts'] },
   { pattern: /^src\/ui\/audio/, label: '聲音', tests: ['./tests/audio.smoke.ts'] },
   { pattern: /^data\/[^/]+\.json$/, label: '課綱與 schema', tests: ['./tests/content.smoke.ts'] },
   { pattern: /^(src\/content\/(narration|story|quests|schema)|src\/ui\/(saga|Tasks|StoryPanel)|tests\/saga)/, label: '主線旁白', tests: ['./tests/saga.smoke.ts'] },
