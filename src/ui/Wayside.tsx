@@ -21,11 +21,11 @@ export function Lookout({ id, onClose }: { id: string; onClose: () => void }) {
 }
 
 export function WaysideBook({ flags }: { flags: readonly string[] }) {
-  const [open, setOpen] = useState(''), seen = (w: { id: string }) => flags.includes(lookedAt(w.id)), now = roadPages.filter(seen), found = [...now, ...pastPages.filter(seen)];
+  const [open, setOpen] = useState(''), seen = (w: { id: string }) => flags.includes(lookedAt(w.id)), old = pastPages.filter(seen), found = [...roadPages.filter(seen), ...old];
   if (!found.length) return null;
   return <><h3>沿路看見的</h3>
     {found.map((w) => <article key={w.id}>
       <button type="button" className="found" aria-expanded={open === w.id} onClick={() => setOpen(open === w.id ? '' : w.id)}><span><b>{w.name}</b><small>{open === w.id ? '收起' : '翻開'}</small></span></button>
       {open === w.id && <Leaf of={w} open />}</article>)}
-    <p className="soft">看過 {now.length} 處。沿途一共有 {roadPages.length} 處。</p></>;
+    <p className="soft">看過 {found.length} 處。沿途一共有 {roadPages.length + old.length} 處。</p></>;
 }
