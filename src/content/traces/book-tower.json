@@ -1,0 +1,29 @@
+{
+ "zone": "book-tower",
+ "stages": [
+  {"share": 0, "text": "院子裡好安靜，連掃地的人都踮著腳走。抄寫廳傳出沙沙的聲音，四十枝筆一起動，又一起停。", "see": ["抄好的紙夾在繩子上晾", "洗筆的水在石頭上流成黑黑的一條", "廚房的煙囪一早就有煙", "一片葉子漂在水桶裡"]},
+  {"share": 0.34, "text": "有人在井邊小聲問：「你今天抄了什麼？」被問的人想了好久，想不出來，兩個人都摀著嘴巴笑。", "see": ["母雞坐在新稻草上，不肯起來", "井邊的石頭縫開了小花", "柴堆旁邊掛著一雙大手套", "有人在窗臺外撒麵包屑"]},
+  {"share": 0.67, "text": "吃午餐的時候，院子裡有人在吵一隻鳥叫什麼名字。吵到湯都涼了，鳥也飛走了，還沒有吵出來。", "see": ["三隻小雞溼溼的，剛站起來", "抄寫廳的紙邊上多了一隻打瞌睡的貓", "石椅上放著一本誰都可以寫的簿子", "一隻母雞在翻蔥"]},
+  {"share": 1, "text": "到處都是說話的聲音。母雞帶著小雞走進抄寫廳，沒有人趕牠們，只有人抬頭問：「牠們要找誰？」", "see": ["罐子裡塞滿了問題", "兩個學徒坐在舊攤子後面收糖", "運紙的車多載了一籃草莓", "有一張紙上印著小雞的腳印", "掃落葉的老先生坐下來聽人讀信"]}
+ ],
+ "traces": [
+  {"id": "tr-crumb-bird", "from": "done:ch-g6-window-room", "kind": "prop", "sprite": "detail-basket", "name": "窗臺的麵包屑", "at": [7, 3], "size": [1, 1], "room": "window-room", "on": "window-desk", "talk": ["窗臺外面撒著麵包屑。一隻褐色的小鳥每天來兩次，第二次會先用嘴巴敲敲窗框，再坐下來等。"], "art": "crumbs-sill：窗臺外撒著麵包屑，一隻小褐鳥低頭在啄（1×1 格）"},
+  {"id": "tr-people-in-boots", "from": "done:m6-hundred-copies", "kind": "prop", "sprite": "detail-note-stack", "name": "練習寫「人」的紙", "at": [9, 13], "size": [1, 1], "on": "copy-board", "talk": ["有人夾了一張練習的紙，上面寫了一整排「人」，每一個都穿著靴子。最後一個有四隻靴子，艾咪說那是小龍。"], "art": "note-line：兩根短木棍拉一條細繩，用木夾夾著一排小字條（1×1 格）"},
+  {"id": "tr-big-gloves", "from": "done:m6-ten-days", "kind": "prop", "sprite": "detail-spare-boots", "name": "柴堆旁的大手套", "at": [5, 11], "size": [1, 1], "on": "wood-pile", "talk": ["柴堆旁邊掛著一雙大手套，裡面塞著一張紙條：「手冷的先戴。」最小的學徒戴上去，整隻手臂都不見了。"], "art": "gloves-nail：牆上一根釘子掛著一雙手縫的厚毛線手套，大拇指勾在一起（另出只剩一隻的版本）（1×1 格）"},
+  {"id": "tr-bean-test", "from": "done:m6-eleven-names", "kind": "prop", "sprite": "detail-loft-pebbles", "name": "不會滾的豆子", "at": [1, 4], "size": [1, 1], "room": "window-room", "on": "window-room-bed", "talk": ["床腳多墊了一片木頭，豆子放在地上就不會滾走了。小龍試了十一顆，第十二顆牠說不用試，就吃掉了。"], "art": null},
+  {"id": "tr-sleeping-moth", "from": "done:m6-not-allowed", "kind": "prop", "sprite": "detail-lamp-stand", "name": "燈座上的蛾", "at": [10, 2], "size": [1, 1], "room": "back-room", "on": "back-lamp", "talk": ["一隻灰色的蛾睡在燈座上，翅膀收得很整齊。來添油的人都把手放得很輕，先繞過牠，再倒油。"], "art": null},
+  {"id": "tr-digging-hen", "from": "done:m6-not-one-less", "kind": "prop", "sprite": "detail-basket", "name": "被翻開的菜畦", "at": [21, 4], "size": [1, 1], "on": "back-house", "talk": ["後面屋子的窗板打開了，窗臺下有學徒種的一排蔥。母雞剛剛來過，蔥全部躺在地上，蟲一隻也沒有了。"], "art": null},
+  {"id": "tr-anyone-book", "from": "done:m6-thirty-nine", "kind": "prop", "sprite": "detail-look-book", "name": "石椅上的簿子", "at": [19, 17], "size": [1, 1], "on": "stone-bench", "talk": ["簿子上寫著：「你認識的人，請寫一個。」今天寫的是一位賣魚的太太，她走路很快，笑的時候會先拍桌子。"], "art": "open-notebook：攤開的手縫小簿子，頁上只有墨線和小圖，夾著一截炭筆（1×1 格）"},
+  {"id": "tr-one-more-bowl", "from": "done:m6-no-answer", "kind": "prop", "sprite": "detail-soup-table", "name": "多出來的碗", "at": [7, 5], "size": [1, 1], "room": "guest-room", "on": "kitchen-table", "talk": ["廚房的桌上多了一副碗。維達說多一個人很簡單，水多加一瓢就好。小龍馬上問，那要是多一條龍呢？"], "art": "warm-bowl：一個冒煙的木碗，碗底壓著一張摺起的字條（1×1 格）"},
+  {"id": "tr-straight-prints", "from": "done:m6-fold-corner", "kind": "prop", "sprite": "detail-floor-marks", "name": "路口的靴印", "at": [10, 2], "size": [1, 1], "on": "north-road", "talk": ["一排窄窄的靴印往北邊去，每一步都一樣寬。旁邊有一排小爪印，走到路口就停下來了。沒有人把它掃掉。"], "art": "narrow-prints：草地上一排窄窄的靴印走得很直，旁邊一排小爪印走到一半就停（貼地）（1×1 格）"},
+  {"id": "tr-crooked-sticks", "from": "done:m6-burned-soup", "kind": "prop", "sprite": "detail-pass-cloth", "name": "兩根小樹枝", "at": [15, 3], "size": [1, 1], "talk": ["草地上插著兩根小樹枝，站在中間剛好是直的，小龍練習站隊用的。左邊那根有咬過的印子，牠說是樹枝先歪的。"], "art": "two-sticks：草地上直直插著兩根小樹枝，中間隔一條龍的寬度，其中一根有牙印（1×1 格）"},
+  {"id": "tr-question-jar", "from": "done:m6-name-by-name", "kind": "prop", "sprite": "detail-jar-notes", "name": "問問題的罐子", "at": [3, 7], "size": [1, 1], "room": "copy-hall", "on": "short-table", "talk": ["矮桌上放了一個陶罐，想問什麼就寫一張丟進去。今天第一張寫著：「墨水為什麼不能喝？」", "第二張寫著：「剛才是誰喝了？」"], "art": "question-jar：寬口陶罐裝滿摺起來的小紙條，罐口還插著一枝筆（1×1 格）"},
+  {"id": "tr-hen-family", "from": "stage:1", "kind": "prop", "sprite": "straw", "name": "不肯起來的母雞", "at": [2, 10], "size": [1, 1], "talk": ["雞舍裡鋪了新的稻草，母雞坐著不肯起來，誰靠近就瞪誰。最小的學徒只好倒退著走出去，一邊走一邊說對不起。"], "art": "hen-nest：一隻褐色母雞坐在新稻草窩裡，眼睛瞪著前面（1×1 格）"},
+  {"id": "tr-hen-family-2", "from": "stage:2", "kind": "swap", "sprite": "straw", "name": "剛出殼的小雞", "replaces": "tr-hen-family", "talk": ["三隻小雞溼溼的，站起來，又坐下去。學徒們排隊來看，一個人只能看十個數，有人數得特別慢。"], "art": "chicks-three：稻草窩裡三隻溼溼的小雞和裂開的蛋殼，母雞站在旁邊（1×1 格）"},
+  {"id": "tr-hen-family-3", "from": "stage:3", "kind": "swap", "sprite": "straw", "name": "母雞和小雞", "replaces": "tr-hen-family", "talk": ["小雞長出硬硬的羽毛了。有一隻踩到墨水，在空白的紙邊走了一整排腳印，每一步都很清楚。", "那張紙沒有丟掉，夾在繩子上晾著，跟抄好的放在一起。"], "art": "chicks-line：母雞後面跟著三隻半大的小雞，最後一隻腳上沾著墨，踩出一排腳印（1×1 格）"},
+  {"id": "tr-ink-flowers", "from": "stage:1", "kind": "prop", "sprite": "detail-window-pot", "name": "洗筆井邊的花", "at": [10, 17], "size": [1, 1], "on": "ink-well", "talk": ["黑石頭的縫裡長出一叢小花，花瓣的邊邊是灰黑色的。掃落葉的老先生說，大概是喝墨水長大的。"], "art": "ink-flowers：黑石頭縫裡一叢小野花，花瓣邊是灰黑色（1×1 格）"},
+  {"id": "tr-margin-cat", "from": "stage:2", "kind": "prop", "sprite": "detail-look-book", "name": "紙邊的貓", "at": [11, 4], "size": [1, 1], "room": "copy-hall", "on": "copy-desk-b", "talk": ["有人在紙邊畫了一隻打瞌睡的貓，尾巴垂到第三行去。檢查的人看了很久，在旁邊寫：「第三行正確。貓太胖。」"], "art": "open-notebook：攤開的手縫小簿子，頁上只有墨線和小圖，夾著一截炭筆（1×1 格）"},
+  {"id": "tr-candy-letters", "from": "stage:3", "kind": "prop", "sprite": "detail-notice-new", "name": "一封一顆糖", "at": [23, 13], "size": [1, 1], "on": "old-stall", "talk": ["舊攤子上擺了一塊新牌子：「代寫書信，一封一顆糖。」兩個小學徒坐在後面，第一封就把名字寫錯，退了一顆糖。"], "art": "paper-pinned：一張邊角捲起的羊皮紙，用木釘釘住；紙上只畫墨線，不寫字（1×1 格）"},
+  {"id": "tr-flat-berries", "from": "stage:3", "kind": "prop", "sprite": "detail-basket", "name": "紙車上的草莓", "at": [16, 19], "size": [1, 1], "on": "paper-cart", "talk": ["車上除了白紙，還有一籃草莓。阿姨說，紙一張都不能壓到，草莓可以。結果大家都挑扁的吃，說比較甜。"], "art": "strawberry-basket：編籃裡裝著紅草莓，幾顆壓扁了，底下墊著白紙（1×1 格）"}
+ ]
+}

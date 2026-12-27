@@ -1,0 +1,27 @@
+{
+ "zone": "star-tower",
+ "stages": [
+  {"share": 0, "text": "雪把腳步聲都蓋住了，只聽得見塔上的風鈴。有人扛著一把椅子上樓，走兩步，停下來喘一口氣。", "see": ["市集只有三個攤子", "烤栗子的手套冒著熱氣", "窗臺上有一隻貓在看你", "塔門上貼著一張舊紙"]},
+  {"share": 0.34, "text": "敲門的聲音變多了。門一開，先問的都是「要不要進來烤火」，烤暖了，才問你來做什麼。", "see": ["雪地裡冒出三個綠色的尖尖", "守火人的窗臺上放著熱栗子", "橋的欄杆上釘了一塊小木板", "有人替石頭鋪了爐灰"]},
+  {"share": 0.67, "text": "兩個屋頂還蓋著帆布，底下已經在煮湯了。釘子敲一下，隔壁就有人喊：「歪了啦！」", "see": ["約恩的桌子搬到外面晒太陽，上面站著一隻羊", "橋頭排著四個雪人", "一罐彎彎的釘子", "綠葉中間垂著一個花苞"]},
+  {"share": 1, "text": "塔門開著，問事情的人在樓梯上坐成一排。有人來問天氣，也有人來問，貓可不可以一起進來。", "see": ["五朵白花低著頭", "孩子拖著桶子做的雪橇往上爬", "銅筒子前面排著矮矮的人", "木桶店門口種了一桶蔥", "問完的人還留在那裡喝湯"]}
+ ],
+ "traces": [
+  {"id": "tr-swept-bends", "from": "done:ch-g6-no-winter-road", "kind": "prop", "sprite": "detail-boots-broom", "name": "掃過的小路", "at": [7, 11], "size": [1, 1], "on": "left-path", "talk": ["小路的雪掃得乾乾淨淨，每個彎都插了一根樹枝。你問是誰掃的，洛克說是風。掃把還靠在他的門邊滴水。"], "art": null},
+  {"id": "tr-ash-smile", "from": "done:m6-market-stone", "kind": "prop", "sprite": "detail-floor-marks", "name": "石頭旁邊的爐灰", "at": [12, 17], "size": [1, 1], "on": "market-stone", "talk": ["石頭旁邊鋪了一圈爐灰，站上去就不會滑。有人用鞋尖在灰裡畫了一張笑臉，每天都被踩掉，每天又有一張新的。"], "art": null},
+  {"id": "tr-rail-words", "from": "done:m6-oscar-bridge", "kind": "prop", "sprite": "detail-relay-roster", "name": "欄杆上的小木板", "at": [10, 19], "size": [1, 1], "on": "bridge-rail", "talk": ["小木板上寫著：「先停一下。手扶好。一個一個走。」底下有人替「走」字畫了一雙小靴子，左腳跟右腳畫反了。"], "art": "paper-pinned：一張邊角捲起的羊皮紙，用木釘釘住；紙上只畫墨線，不寫字（1×1 格）"},
+  {"id": "tr-radish-stars", "from": "done:m6-great-wind-chart", "kind": "prop", "sprite": "detail-look-book", "name": "小桶畫的星圖", "at": [5, 5], "size": [1, 1], "room": "star-room", "on": "star-desk", "talk": ["小桶的星圖攤在桌上。「阿嬤的蘿蔔」旁邊又多了三顆星，叫作「阿嬤的鍋子」、「鍋蓋」，還有「我沒有打破」。"], "art": "open-notebook：攤開的手縫小簿子，頁上只有墨線和小圖，夾著一截炭筆（1×1 格）"},
+  {"id": "tr-night-cups", "from": "done:m6-first-fire", "kind": "prop", "sprite": "detail-vote-jar", "name": "疊起來的杯子", "at": [20, 7], "size": [1, 1], "on": "fire-altar", "talk": ["火臺旁邊疊著一排木杯，是等風的那一夜大家喝熱水用的。洗到最後一個，杯口有一排小小的牙印，小龍看著別的地方。"], "art": "cup-stack：一排木杯疊成小塔，最邊邊那個杯口缺一角（1×1 格）"},
+  {"id": "tr-bent-nails", "from": "done:m6-two-fewer", "kind": "prop", "sprite": "detail-nail-box", "name": "一罐彎釘子", "at": [23, 17], "size": [1, 1], "on": "market-house", "talk": ["罐子裡都是修屋頂敲彎的釘子。孩子拿石頭把釘子敲直，敲直十根，可以換一顆栗子。今天已經有人來換第三次了。"], "art": "bent-nails：寬口陶罐裝滿彎彎的鐵釘，旁邊一塊扁石頭（1×1 格）"},
+  {"id": "tr-barrel-onions", "from": "done:m6-question-day", "kind": "prop", "sprite": "detail-sprout-pot", "name": "種蔥的舊桶", "at": [4, 14], "size": [1, 1], "on": "barrel-shop", "talk": ["木桶店門口排著新箍好的水桶，每個都先裝滿水放一夜。只有一個舊桶裝不了水，奧斯卡在裡面種了蔥。"], "art": null},
+  {"id": "tr-nose-print", "from": "done:m6-who-cried", "kind": "prop", "sprite": "detail-look-book", "name": "窗邊的銅筒子", "at": [12, 2], "size": [1, 1], "room": "star-room", "on": "watch-window", "talk": ["洛克的銅筒子架在窗邊，底下多墊了一塊木頭，矮的人也看得到。筒子口有一個圓圓的鼻子印，還是溼的。"], "art": "brass-tube：擦亮的銅筒子架在窗臺的木座上，底下多墊一塊木頭（1×1 格）"},
+  {"id": "tr-snowdrop", "from": "stage:1", "kind": "prop", "sprite": "detail-glow-grass", "name": "雪裡的綠尖尖", "at": [4, 16], "size": [1, 1], "talk": ["雪裡冒出三個綠色的小尖尖，好像誰把筆插在地上。有人用小石頭圍了一圈，怕掃雪的時候把它們掃掉。"], "art": "snowdrop-tip：雪地裡冒出三個綠色的小尖，周圍一圈小石頭（1×1 格）"},
+  {"id": "tr-snowdrop-2", "from": "stage:2", "kind": "swap", "sprite": "detail-glow-grass", "name": "低頭的花苞", "replaces": "tr-snowdrop", "talk": ["葉子長高了，中間垂著一個白色的花苞。颳大風的那一夜，有人拿鍋子蓋住它，鍋子到現在還放在旁邊。"], "art": "snowdrop-bud：雪裡一小叢細長的綠葉，垂著一個白色花苞，旁邊一個倒扣的鍋子（1×1 格）"},
+  {"id": "tr-snowdrop-3", "from": "stage:3", "kind": "swap", "sprite": "detail-window-pot", "name": "五朵雪滴花", "replaces": "tr-snowdrop", "talk": ["雪滴花開了，一共五朵，頭都低低的。小桶趴在雪上，把臉湊到花的底下看，說裡面有綠色的線。"], "art": "snowdrop-bloom：雪裡五朵低著頭的白色雪滴花，旁邊一圈小石頭（1×1 格）"},
+  {"id": "tr-hand-chestnuts", "from": "stage:1", "kind": "prop", "sprite": "detail-basket", "name": "暖手的栗子", "at": [20, 12], "size": [1, 1], "on": "fire-hut", "talk": ["窗臺上放著三顆熱栗子，給走過去的人暖手，到了市集要放回籃子裡。可是每天放回去的，都只剩兩顆。"], "art": null},
+  {"id": "tr-table-goat", "from": "stage:2", "kind": "prop", "sprite": "sheep", "name": "桌上的羊", "at": [7, 15], "size": [1, 1], "talk": ["約恩把淋溼的桌子搬到外面晒，一隻羊跳上去站著。他推了三次，羊往旁邊讓一點，留一個角給他放杯子。"], "art": "goat-on-table：一隻山羊站在晒太陽的木桌上，桌角放著一個杯子（1×1 格）"},
+  {"id": "tr-snowmen-queue", "from": "stage:2", "kind": "prop", "sprite": "stone", "name": "排隊的雪人", "at": [9, 22], "size": [1, 1], "talk": ["四個雪人在橋頭排成一排，都戴著木桶的蓋子。孩子說，他們在等對面的人先過，等了一個下午了。"], "art": "snowmen-line：四個小雪人排成一直排，頭上都戴著木桶蓋（1×1 格）"},
+  {"id": "tr-barrel-sled", "from": "stage:3", "kind": "prop", "sprite": "detail-stable-planks", "name": "木桶片雪橇", "at": [6, 14], "size": [1, 1], "talk": ["雪橇是用舊桶子的木片做的，兩頭翹翹的。從坡上滑到橋頭要數到十一，有人數到九就到了，因為他數得比較快。"], "art": "barrel-sled：用桶子木片做的小雪橇，兩頭翹起，繫一條繩子（1×1 格）"},
+  {"id": "tr-soup-asker", "from": "stage:3", "kind": "npc", "sprite": "elder", "name": "哈伯特", "at": [16, 12], "size": [1, 1], "talk": ["「我是來問天氣的。」他把帽子上的雪拍掉，「問完了，可是樓上有湯，我就又問了一題。第二題我還沒有想好。」"], "art": null}
+ ]
+}
