@@ -1,3 +1,4 @@
+import { dimensions } from './dimensions.ts';
 /** 從專案根目錄執行。只寫報表，不會把機器檢查自動升為人眼通過。 */
 import { coverage } from './coverage.ts';
 import { board } from './board.ts';
@@ -28,6 +29,7 @@ function rows(text:string){
 }
 const goods=rows(list('docs/art-goods-*.md').map(read).join('\n')), scenes=rows(read('docs/scene-list.md'));
 const streets=rows(read('docs/street-art-list.md'));
+const landmarkSpecs=read("docs/town-renewal.md").split("\n").filter(row=>row.startsWith("|"));
 const actors=new Map<string,string>();
 for(const block of read('docs/npc-list.md').split(/^### /m)){
   const id=block.split('\n')[0]?.match(/\x60([\w-]+)\x60/)?.[1];
@@ -66,18 +68,10 @@ function identity(file:string) {
   if(file.startsWith('assets/items/item-'))return {group:'goods/'+id.slice(5),ref:[goods.get(id.slice(5))]};
   if(file.startsWith('assets/map/streets/')){
     const area=file.split('/')[3]!;
+    if(area==="landmark")return {group:"streets/landmark",ref:[scale,landmarkSpecs.filter(row=>row.includes("\x60"+id+"\x60"))]};
     return {group:'streets/'+area,ref:[scale,streets.get(area),streets.get(id.replace(/-snow$/,'').replace(/-([b-d])$/,'-a'))]};
   }
   return {group:file.split('/').slice(1,3).join('/'),ref:[]};
-}
-// 常用 WebP 檔頭。這是尺寸篩查，完整解碼仍交給遊戲測試。
-function dimensions(data:Buffer){
-  if(data.length<30||data.toString('ascii',0,4)!=='RIFF'||data.toString('ascii',8,12)!=='WEBP')return;
-  switch(data.toString('ascii',12,16)){
-    case 'VP8X':return [1+data.readUIntLE(24,3),1+data.readUIntLE(27,3)];
-    case 'VP8 ':return [data.readUInt16LE(26)&16383,data.readUInt16LE(28)&16383];
-    case 'VP8L':return [1+(data.readUInt16LE(21)&16383),1+((data.readUInt32LE(21)>>>14)&16383)];
-  }
 }
 const bySha=new Map<string,string[]>(), byFamily=new Map<string,string[]>();
 const git=(...a:string[])=>execFileSync('git',a,{encoding:'utf8',maxBuffer:64*1024*1024}).trim().split('\n').filter(Boolean);
