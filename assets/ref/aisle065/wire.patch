@@ -1,0 +1,619 @@
+diff --git a/scripts/check-quests.ts b/scripts/check-quests.ts
+index 64b13618..0fbfe926 100644
+--- a/scripts/check-quests.ts
++++ b/scripts/check-quests.ts
+@@ -6,8 +6,14 @@
+  *   課綱：每份任務都標了條目，而且和大綱一致
+  *   擺放：門口沒被擋、任務目標走得到、東西沒疊在一起、同一個人沒有同時出現兩次
++ *   通道：地區出口、房門和可互動物件的停步點，以及橫直都要大幅繞行的單格障礙
+  * 擺放有問題時會建議最近的空位；加 --fix 直接改進任務檔。
+  */
++import { inspect } from '../assets/map/aisles/check.ts';
++import { plotObject } from '../src/engine/plots.ts';
++import { stoneObject } from '../src/engine/stones.ts';
++import plots from '../src/content/plots.json';
++import stones from '../src/content/stones.json';
+ import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+-import { questSchema, storyChapterSchema, traceFileSchema, zoneSchema, type TraceFile, type Quest, type StoryNode, type Zone, type ZoneObject } from '../src/content/schema.ts';
++import { plotFileSchema, stoneFileSchema, questSchema, storyChapterSchema, traceFileSchema, zoneSchema, type TraceFile, type Quest, type StoryNode, type Zone, type ZoneObject } from '../src/content/schema.ts';
+ import { gatesOf, nearest, objectsOf, present, reachable, roomZone, standTiles, tileAt, TILE } from '../src/engine/map.ts';
+ import { printsAlong } from '../src/engine/trail.ts';
+@@ -89,4 +95,16 @@ const cells = (o: ZoneObject): string[] => Array.from({ length: (o.size?.[0] ??
+ const solid = (o: ZoneObject) => (o.kind === 'clue' || o.kind === 'npc' || o.kind === 'chest') && !o.buried;
+
++const beds = plotFileSchema.parse(plots).places;
++const tablets = stoneFileSchema.parse(stones).stones;
++/** 依照遊戲畫面順序，田地、名字石先讓給已在場的任務物件，再擺任務痕跡。 */
++function extras(zone: Zone) {
++  const bed = beds.find(b => b.zone === zone.id), stone = tablets.find(s => s.zone === zone.id);
++  const objects = [...zone.objects];
++  for (const add of [bed && plotObject(bed, undefined, 0), stone && stoneObject(stone)]) {
++    if (add && !objects.some(o => o.at[0] === add.at[0] && o.at[1] === add.at[1])) objects.push(add);
++  }
++  return { ...zone, objects };
++}
++
+ /** 這個地點在一種進度下的樣子；done 是已完成的任務 */
+ function sceneOf(zone: Zone, quests: readonly Quest[], done: ReadonlySet<string>, file?: TraceFile, ends?: ReadonlyMap<string, string[]>, turn = 0): { zone: Zone; active: Quest[]; missing: string[] } {
+@@ -99,5 +117,5 @@ function sceneOf(zone: Zone, quests: readonly Quest[], done: ReadonlySet<string>
+   // 做過某件事才擺上去的東西，也一律擺上去檢查
+   p.flags.push(...here.flatMap((q) => q.adds ?? []).flatMap((o) => o.flag ?? []));
+-  const active = here.filter((q) => ['open', 'taken'].includes(stateOf(q, p))), town = dress(present(zone, done.has(zone.story)), here, p);
++  const active = here.filter((q) => ['open', 'taken'].includes(stateOf(q, p))), town = extras(dress(present(zone, done.has(zone.story)), here, p));
+   if (!file) return { zone: town, active, missing: [] };
+   const wanted = activeTraces(file, p, stageOf(file, shareOf(zone, quests, p))), after = leaveTraces(town, wanted, new Set(active.flatMap((q) => q.beats.map((b) => b.object))));
+@@ -117,5 +135,10 @@ function checkScene(zone: Zone, active: readonly Quest[], owner: (id: string) =>
+     // 任務目標旁邊至少有一格，站上去按鈕給的就是它
+     const gates = gatesOf(zone, room);
+-    for (const o of map.objects) if (targets.has(o.id) && !o.buried && !(o.kind === 'npc' && o.path)) {
++    for (const issue of inspect(map, gates, way)) {
++      const quest = owner(issue.object);
++      out.push({ where: name, what: issue.what, object: issue.object, ...(quest ? { quest } : {}) });
++    }
++    // 建築和對手沿用原本的格心檢查，其他靜態互動物件已逐件檢查。
++    for (const o of map.objects) if (targets.has(o.id) && !o.buried && (o.kind === 'building' || o.kind === 'foe')) {
+       const spots = standTiles(o).filter((c) => way.has(c.join(',')));
+       if (spots.length && !spots.some(([c, r]) => nearest(map.objects, gates, (c + 0.5) * TILE, (r + 0.5) * TILE, new Set([o.id])) === o)) out.push({ where: name, what: `站在「${o.name}」旁邊，按鈕卻不是它（任務目標）`, ...tag(o) });
+@@ -123,5 +146,7 @@ function checkScene(zone: Zone, active: readonly Quest[], owner: (id: string) =>
+     // 轉折點與中間的每一個腳印都要踩得到
+     if (!room) for (const q of active) for (const b of q.beats) if (b.trail) {
+-      const steps = [...b.trail.way, ...printsAlong(b.trail.way).map((p) => [Math.floor(p.x / TILE), Math.floor(p.y / TILE)] as const)].map((c) => c.join(','));
++      const steps = [b.trail, ...(b.trail.others ?? [])].flatMap(({ way }) => [
++        ...way, ...printsAlong(way).map((p) => [Math.floor(p.x / TILE), Math.floor(p.y / TILE)] as const),
++      ]).map((c) => c.join(','));
+       for (const c of new Set(steps)) if (!way.has(c)) out.push({ where: name, what: `〈${q.title}〉的線索經過 [${c}]，那裡被擋住了`, quest: q.questId });
+     }
+diff --git a/scripts/precommit-test.ts b/scripts/precommit-test.ts
+index 06f96756..23a46745 100644
+--- a/scripts/precommit-test.ts
++++ b/scripts/precommit-test.ts
+@@ -9,4 +9,5 @@
+ import { execSync } from 'node:child_process';
+ import { existsSync } from 'node:fs';
++import { checkChanged } from '../assets/map/aisles/changed.ts';
+
+ interface Rule {
+@@ -20,4 +21,5 @@ interface Rule {
+
+ const RULES: Rule[] = [
++  { pattern: /^(assets\/map\/aisles\/|scripts\/check-quests|src\/ui\/world\/ZoneScene|src\/engine\/map\.ts)/, label: '互動通道', tests: ['./assets/map/aisles/aisles.smoke.ts'] },
+   { pattern: /^(src\/ui\/[Oo]pening|assets\/opening\/|tests\/opening)/, label: '開場動畫', tests: ['./tests/opening.smoke.ts'] },
+   { pattern: /^src\/engine\//, label: '引擎', tests: ['./tests/engine.smoke.ts', './tests/engine.edge.ts', './tests/stats.smoke.ts', './tests/zone.smoke.ts', './tests/duel.smoke.ts', './tests/save.smoke.ts', './tests/quest.smoke.ts', './tests/trace.smoke.ts'] },
+@@ -112,3 +114,6 @@ if (tests.size > 0) {
+ }
+
++// 4) 只重跑這次有改地圖、任務或痕跡的地區，不寫回資料。
++await checkChanged(codeFiles);
++
+ console.log('[precommit] 通過');
+diff --git a/src/content/maps/crossroads-inn.json b/src/content/maps/crossroads-inn.json
+index fb7b79a0..8e121ad9 100644
+--- a/src/content/maps/crossroads-inn.json
++++ b/src/content/maps/crossroads-inn.json
+@@ -183,5 +183,5 @@
+       "at": [
+         19,
+-        18
++        19
+       ],
+       "talk": [
+@@ -366,5 +366,5 @@
+       "name": "等人來領的包裹",
+       "at": [
+-        2,
++        1,
+         8
+       ],
+@@ -828,5 +828,5 @@
+           "at": [
+             6,
+-            3
++            4
+           ],
+           "talk": [
+diff --git a/src/content/maps/east-post.json b/src/content/maps/east-post.json
+index 36f31e8b..a8eb8c04 100644
+--- a/src/content/maps/east-post.json
++++ b/src/content/maps/east-post.json
+@@ -643,5 +643,5 @@
+       "name": "舊船底下的箱子",
+       "at": [
+-        12,
++        11,
+         30
+       ],
+diff --git a/src/content/maps/evening-bell.json b/src/content/maps/evening-bell.json
+index f33c957e..68cffbc4 100644
+--- a/src/content/maps/evening-bell.json
++++ b/src/content/maps/evening-bell.json
+@@ -70,5 +70,5 @@
+     {"id": "islet-cairn", "kind": "clue", "sprite": "cairn", "name": "疊起來的石頭", "at": [25, 15], "talk": ["每一個冬天來過的人，都在這裡放一顆石頭。最上面那一顆是新的，還沒有長青苔。"]},
+     {"id": "old-anchor", "kind": "clue", "sprite": "anchor", "name": "生鏽的船錨", "at": [28, 13], "talk": ["船錨比小龍還大。小龍想把它拔起來，拔了一下，坐到地上。"]},
+-    {"id": "road-anvil", "kind": "clue", "sprite": "anvil", "name": "路砧", "at": [22, 15], "forge": true, "talk": ["小燈島的路砧，海風一吹就生鏽，所以上面總是抹著一層厚厚的魚油。", "希爾薇敲了一下，海鷗全部飛起來，過了一會兒，又全部坐回來。"]},
++    {"id": "road-anvil", "kind": "clue", "sprite": "anvil", "name": "路砧", "at": [21, 15], "forge": true, "talk": ["小燈島的路砧，海風一吹就生鏽，所以上面總是抹著一層厚厚的魚油。", "希爾薇敲了一下，海鷗全部飛起來，過了一會兒，又全部坐回來。"]},
+     {"id": "siren", "kind": "foe", "sprite": "siren", "name": "浮木堆裡的船首像", "at": [26, 16], "foe": "prow-siren"},
+     {"id": "crab", "kind": "foe", "sprite": "net-crab-blank", "name": "夾著繩子的螃蟹", "at": [20, 14], "foe": "net-crab"},
+diff --git a/src/content/maps/everlight-tower.json b/src/content/maps/everlight-tower.json
+index 10ccb61c..8b94c130 100644
+--- a/src/content/maps/everlight-tower.json
++++ b/src/content/maps/everlight-tower.json
+@@ -53,5 +53,5 @@
+     {"id": "bread-shop7", "kind": "building", "sprite": "house", "name": "麵包店", "at": [2, 13], "size": [3, 2], "talk": ["門上用粉筆寫著全家的名字，一共五個。早上開門以前，他們先念一遍，再去揉麵。"]},
+     {"id": "tower-steps", "kind": "clue", "sprite": "noticeboard", "name": "塔門口的木板", "at": [9, 7], "talk": ["木板上寫著：「問塔日。什麼都可以問。答不出來，我們會說不知道。」底下簽了五個名字，第五個的墨還是溼的。"], "later": ["問的人排到大街上。最後一張紙摺了很多年才打開：「你們會不會累？」"]},
+-    {"id": "bran-chair", "kind": "clue", "sprite": "desk", "name": "布蘭的椅子", "at": [15, 7], "talk": ["一張舊椅子，扶手上掛著盾牌。講好坐一個月，椅腳下的石板已經磨出四個小坑。"]},
++    {"id": "bran-chair", "kind": "clue", "sprite": "desk", "name": "布蘭的椅子", "at": [14, 7], "talk": ["一張舊椅子，扶手上掛著盾牌。講好坐一個月，椅腳下的石板已經磨出四個小坑。"]},
+     {"id": "east-lookout", "kind": "clue", "sprite": "ladder", "name": "看城牆外面的梯子", "at": [22, 18], "talk": ["爬上去就看得見東邊的田。田埂的那一頭，草的顏色比昨天淡了一點。"], "later": ["爬上去就看得見東邊的田。更遠的地方有一條白線，看起來很細，好像一根放在地上的繩子。"]},
+     {"id": "east-gate7", "kind": "clue", "sprite": "fence", "name": "東門", "at": [22, 22], "size": [2, 1], "talk": ["門開著，守門的人換了。寇爾貼了一張表，每個人守多久、誰來接，都寫得清清楚楚。"]},
+diff --git a/src/content/maps/late-pear.json b/src/content/maps/late-pear.json
+index 29dcd66b..529c84e9 100644
+--- a/src/content/maps/late-pear.json
++++ b/src/content/maps/late-pear.json
+@@ -64,5 +64,5 @@
+     {"id": "village-stone", "kind": "clue", "sprite": "cairn", "name": "村子的界石", "at": [2, 18], "talk": ["石頭上刻著三個字，只有你看得見：晚梨村。底下還有一行：「梨晚熟，人不急。」"]},
+     {"id": "sheep-pen", "kind": "clue", "sprite": "fence", "name": "羊圈", "at": [21, 5], "size": [2, 1], "talk": ["羊圈的門是開的，裡面沒有羊。欄杆上掛著六個鈴鐺，一個也沒有響。"]},
+-    {"id": "village-well", "kind": "clue", "sprite": "well", "name": "村子中間的水井", "at": [13, 18], "talk": ["水桶停在井口，繩子繃得緊緊的，好像有人正要把它拉上來。"], "later": ["水桶拉上來了。裡面的水是十五年前的，喝起來一樣是甜的。"]},
++    {"id": "village-well", "kind": "clue", "sprite": "well", "name": "村子中間的水井", "at": [12, 18], "talk": ["水桶停在井口，繩子繃得緊緊的，好像有人正要把它拉上來。"], "later": ["水桶拉上來了。裡面的水是十五年前的，喝起來一樣是甜的。"]},
+     {"id": "name-board", "kind": "clue", "sprite": "noticeboard", "name": "貼名字的木板", "at": [17, 15], "talk": ["大家把記得的名字寫在紙條上，貼在這裡。同一個名字有兩張紙條、寫得一樣，就用線連起來。", "有一張紙條寫了又劃掉，劃掉又寫，最後畫了一個問號。"], "later": ["二十一條線，一條也沒有斷。"]},
+     {"id": "street-table", "kind": "clue", "sprite": "desk", "name": "對名字的桌子", "at": [12, 15], "talk": ["桌子是歐珀家借來的，桌面有一道一道刀痕。大家坐在這裡對名字，墨水旁邊總是放著一碗梨。"]},
+diff --git a/src/content/maps/sealed-library.json b/src/content/maps/sealed-library.json
+index 60cc1967..66215345 100644
+--- a/src/content/maps/sealed-library.json
++++ b/src/content/maps/sealed-library.json
+@@ -631,5 +631,5 @@
+           "at": [
+             9,
+-            8
++            9
+           ],
+           "talk": [
+@@ -714,5 +714,5 @@
+           "at": [
+             9,
+-            3
++            2
+           ],
+           "talk": [
+diff --git a/src/content/maps/three-lamps-harbor.json b/src/content/maps/three-lamps-harbor.json
+index f6933dd7..67a35ea4 100644
+--- a/src/content/maps/three-lamps-harbor.json
++++ b/src/content/maps/three-lamps-harbor.json
+@@ -390,5 +390,5 @@
+       "name": "貝殼堆",
+       "at": [
+-        2,
++        1,
+         21
+       ],
+diff --git a/src/content/maps/thunder-cliff.json b/src/content/maps/thunder-cliff.json
+index 7a7f18e3..98b4274c 100644
+--- a/src/content/maps/thunder-cliff.json
++++ b/src/content/maps/thunder-cliff.json
+@@ -367,5 +367,5 @@
+       "name": "路旁的石堆",
+       "at": [
+-        12,
++        11,
+         17
+       ],
+@@ -942,5 +942,5 @@
+           "name": "燭臺",
+           "at": [
+-            2,
++            1,
+             5
+           ],
+diff --git a/src/content/maps/tower-square.json b/src/content/maps/tower-square.json
+index 73eee8c3..4e6e6721 100644
+--- a/src/content/maps/tower-square.json
++++ b/src/content/maps/tower-square.json
+@@ -62,5 +62,5 @@
+     {"id": "road-anvil-last", "kind": "clue", "sprite": "anvil", "name": "路砧", "at": [17, 14], "talk": ["鐵匠把所有的鍋子都補好了，正在磨一把裁紙刀。他說是喝茶的那個人拿來的。"], "forge": true},
+     {"id": "mother7", "kind": "npc", "sprite": "woman", "name": "媽媽", "at": [19, 16], "talk": ["「衣服領子裡都有名字，我昨天又檢查了一遍。你的，露露的，你爸爸的。我自己的，你幫我縫。」"]},
+-    {"id": "father7", "kind": "npc", "sprite": "man", "name": "爸爸", "at": [19, 18], "talk": ["「以前一條街四十一盞，我一個人點。現在滿街的人都在幫我扛燈，我反而不知道手要放哪裡。」"]},
++    {"id": "father7", "kind": "npc", "sprite": "man", "name": "爸爸", "at": [18, 18], "talk": ["「以前一條街四十一盞，我一個人點。現在滿街的人都在幫我扛燈，我反而不知道手要放哪裡。」"]},
+     {"id": "lulu7", "kind": "npc", "sprite": "npc-lulu-grown|girl", "name": "露露", "at": [16, 18], "talk": ["她拿著一張寫了「補夜人」的紙。大家都說少了幾筆，她說：「我沒有寫錯。」"]},
+     {"id": "waiting-man7", "kind": "npc", "sprite": "man", "name": "等路的人", "at": [7, 17], "talk": ["「九天。跟上一次一樣。」他把茶杯收進袖子裡。「這次喝茶的人比較多。」"]},
+diff --git a/src/content/quests/m3-black-white.json b/src/content/quests/m3-black-white.json
+index c15a0634..69f1d5ea 100644
+--- a/src/content/quests/m3-black-white.json
++++ b/src/content/quests/m3-black-white.json
+@@ -38,5 +38,5 @@
+       "at": "c01",
+       "until": "d01",
+-      "objective": "打開桌上的陶罐，數一數麥粒"
++      "objective": "打開書桌旁的陶罐，數一數麥粒"
+     },
+     {
+@@ -74,5 +74,5 @@
+       "at": [
+         4,
+-        3
++        2
+       ],
+       "room": "schoolroom",
+diff --git a/src/content/quests/m3-blank-column.json b/src/content/quests/m3-blank-column.json
+index 92421813..9b5b8acb 100644
+--- a/src/content/quests/m3-blank-column.json
++++ b/src/content/quests/m3-blank-column.json
+@@ -114,6 +114,6 @@
+               ],
+               [
+-                15,
+-                13
++                14,
++                12
+               ],
+               [
+diff --git a/src/content/quests/m3-fourth-post.json b/src/content/quests/m3-fourth-post.json
+index eee6bf66..efe364ca 100644
+--- a/src/content/quests/m3-fourth-post.json
++++ b/src/content/quests/m3-fourth-post.json
+@@ -73,5 +73,5 @@
+             "way": [
+               [
+-                13,
++                11,
+                 17
+               ],
+@@ -95,5 +95,5 @@
+               ],
+               [
+-                18,
++                17,
+                 15
+               ],
+diff --git a/src/content/quests/m3-singing-road.json b/src/content/quests/m3-singing-road.json
+index 10e81b8d..b20026be 100644
+--- a/src/content/quests/m3-singing-road.json
++++ b/src/content/quests/m3-singing-road.json
+@@ -92,5 +92,5 @@
+               [
+                 17,
+-                15
++                14
+               ],
+               [
+diff --git a/src/content/quests/m3-stone-measure.json b/src/content/quests/m3-stone-measure.json
+index 96f6130d..678ea49e 100644
+--- a/src/content/quests/m3-stone-measure.json
++++ b/src/content/quests/m3-stone-measure.json
+@@ -53,5 +53,5 @@
+       "at": [
+         0,
+-        10
++        7
+       ],
+       "talk": [
+diff --git a/src/content/quests/m3-walking-griffin.json b/src/content/quests/m3-walking-griffin.json
+index a38e91d4..ee0afcf3 100644
+--- a/src/content/quests/m3-walking-griffin.json
++++ b/src/content/quests/m3-walking-griffin.json
+@@ -74,9 +74,9 @@
+               [
+                 16,
+-                22
++                23
+               ],
+               [
+-                15,
+-                26
++                16,
++                27
+               ],
+               [
+@@ -91,6 +91,6 @@
+             "way": [
+               [
+-                20,
+-                25
++                21,
++                24
+               ],
+               [
+diff --git a/src/content/quests/m4-one-seat.json b/src/content/quests/m4-one-seat.json
+index d73633dd..1bf9a29e 100644
+--- a/src/content/quests/m4-one-seat.json
++++ b/src/content/quests/m4-one-seat.json
+@@ -19,5 +19,5 @@
+   ],
+   "adds": [
+-    {"id": "pot-on-deck", "kind": "clue", "sprite": "barrel", "name": "放井水的小桶子", "at": [7, 3], "room": "galley", "when": "after", "talk": ["小女孩走以前，從鍋子裡倒了一點井水給拉斯。拉斯裝進小桶子，蓋子壓得緊緊的，誰也不准碰。"]}
++    {"id": "pot-on-deck", "kind": "clue", "sprite": "barrel", "name": "放井水的小桶子", "at": [7, 2], "room": "galley", "when": "after", "talk": ["小女孩走以前，從鍋子裡倒了一點井水給拉斯。拉斯裝進小桶子，蓋子壓得緊緊的，誰也不准碰。"]}
+   ],
+   "changes": [
+diff --git a/src/content/quests/m5-count-together.json b/src/content/quests/m5-count-together.json
+index 17818266..aca30381 100644
+--- a/src/content/quests/m5-count-together.json
++++ b/src/content/quests/m5-count-together.json
+@@ -70,5 +70,5 @@
+               ],
+               [
+-                8,
++                9,
+                 21
+               ],
+@@ -93,5 +93,5 @@
+               [
+                 11,
+-                20
++                19
+               ]
+             ],
+diff --git a/src/content/quests/m5-give-back-my-words.json b/src/content/quests/m5-give-back-my-words.json
+index afbd6f92..55a0dc3b 100644
+--- a/src/content/quests/m5-give-back-my-words.json
++++ b/src/content/quests/m5-give-back-my-words.json
+@@ -100,10 +100,10 @@
+               ],
+               [
+-                13,
+-                14
++                14,
++                13
+               ],
+               [
+-                14,
+-                17
++                15,
++                16
+               ]
+             ],
+@@ -173,6 +173,6 @@
+       "name": "希達",
+       "at": [
+-        9,
+-        3
++        10,
++        2
+       ],
+       "room": "library-hall",
+@@ -264,5 +264,5 @@
+       "name": "芙莉",
+       "at": [
+-        2,
++        1,
+         4
+       ],
+diff --git a/src/content/quests/m5-not-one-wrong.json b/src/content/quests/m5-not-one-wrong.json
+index e028ea64..32afa833 100644
+--- a/src/content/quests/m5-not-one-wrong.json
++++ b/src/content/quests/m5-not-one-wrong.json
+@@ -91,5 +91,5 @@
+               [
+                 10,
+-                11
++                10
+               ],
+               [
+diff --git a/src/content/quests/m5-window-room.json b/src/content/quests/m5-window-room.json
+index f636934b..e716eea9 100644
+--- a/src/content/quests/m5-window-room.json
++++ b/src/content/quests/m5-window-room.json
+@@ -61,5 +61,5 @@
+       "name": "外牆的石板",
+       "at": [
+-        5,
++        4,
+         6
+       ],
+diff --git a/src/content/quests/m6-beside-the-gate.json b/src/content/quests/m6-beside-the-gate.json
+index fe84e68a..cc8d056e 100644
+--- a/src/content/quests/m6-beside-the-gate.json
++++ b/src/content/quests/m6-beside-the-gate.json
+@@ -79,5 +79,5 @@
+       "name": "塔門旁的碑",
+       "at": [
+-        18,
++        19,
+         9
+       ],
+diff --git a/src/content/quests/m7-little-boats.json b/src/content/quests/m7-little-boats.json
+index e703cdee..aa82deb7 100644
+--- a/src/content/quests/m7-little-boats.json
++++ b/src/content/quests/m7-little-boats.json
+@@ -59,5 +59,5 @@
+       "name": "蒂莉",
+       "at": [
+-        13,
++        12,
+         16
+       ],
+diff --git a/src/content/quests/m7-read-doors.json b/src/content/quests/m7-read-doors.json
+index 768d7a56..3eedc0ac 100644
+--- a/src/content/quests/m7-read-doors.json
++++ b/src/content/quests/m7-read-doors.json
+@@ -72,5 +72,5 @@
+       "at": [
+         17,
+-        23
++        22
+       ],
+       "talk": [
+diff --git a/src/content/quests/q4-ask-the-captain.json b/src/content/quests/q4-ask-the-captain.json
+index 3900c268..a9b4db15 100644
+--- a/src/content/quests/q4-ask-the-captain.json
++++ b/src/content/quests/q4-ask-the-captain.json
+@@ -48,5 +48,5 @@
+       "name": "打招呼的板子",
+       "at": [
+-        6,
++        7,
+         12
+       ],
+diff --git a/src/content/quests/q4-bell-company.json b/src/content/quests/q4-bell-company.json
+index f2010ba4..d37752bf 100644
+--- a/src/content/quests/q4-bell-company.json
++++ b/src/content/quests/q4-bell-company.json
+@@ -70,5 +70,5 @@
+       "at": [
+         29,
+-        12
++        11
+       ],
+       "when": "after",
+diff --git a/src/content/quests/q4-medicine-lock.json b/src/content/quests/q4-medicine-lock.json
+index 1566d063..6e11f0a1 100644
+--- a/src/content/quests/q4-medicine-lock.json
++++ b/src/content/quests/q4-medicine-lock.json
+@@ -41,5 +41,5 @@
+       "name": "有轉盤的藥櫃",
+       "at": [
+-        2,
++        1,
+         6
+       ],
+diff --git a/src/content/quests/q5-dragon-card.json b/src/content/quests/q5-dragon-card.json
+index 8a3d2ebd..dace74de 100644
+--- a/src/content/quests/q5-dragon-card.json
++++ b/src/content/quests/q5-dragon-card.json
+@@ -43,5 +43,5 @@
+       "name": "珀西",
+       "at": [
+-        5,
++        4,
+         3
+       ],
+diff --git a/src/content/quests/q5-grab-the-coin.json b/src/content/quests/q5-grab-the-coin.json
+index 799dccec..337ad690 100644
+--- a/src/content/quests/q5-grab-the-coin.json
++++ b/src/content/quests/q5-grab-the-coin.json
+@@ -46,5 +46,5 @@
+       "name": "裝滿水的木盆",
+       "at": [
+-        12,
++        11,
+         10
+       ],
+diff --git a/src/content/quests/q5-returned-poem.json b/src/content/quests/q5-returned-poem.json
+index ce768535..ad73339f 100644
+--- a/src/content/quests/q5-returned-poem.json
++++ b/src/content/quests/q5-returned-poem.json
+@@ -40,5 +40,5 @@
+       "name": "鎖起來的詩冊",
+       "at": [
+-        2,
++        1,
+         5
+       ],
+@@ -55,5 +55,5 @@
+       "name": "攤開的學徒詩冊",
+       "at": [
+-        2,
++        1,
+         5
+       ],
+diff --git a/src/content/quests/q6-lamp-too-bright.json b/src/content/quests/q6-lamp-too-bright.json
+index 93a01fe2..879ea059 100644
+--- a/src/content/quests/q6-lamp-too-bright.json
++++ b/src/content/quests/q6-lamp-too-bright.json
+@@ -52,5 +52,5 @@
+       "at": [
+         9,
+-        12
++        11
+       ],
+       "talk": [
+diff --git a/src/content/quests/q6-nobody-likes-it.json b/src/content/quests/q6-nobody-likes-it.json
+index 169eb38c..2c2d2f6a 100644
+--- a/src/content/quests/q6-nobody-likes-it.json
++++ b/src/content/quests/q6-nobody-likes-it.json
+@@ -43,5 +43,5 @@
+       "at": [
+         8,
+-        3
++        2
+       ],
+       "room": "guest-room",
+diff --git a/src/content/quests/q6-north-is-finn.json b/src/content/quests/q6-north-is-finn.json
+index b0f1d48b..480ebee9 100644
+--- a/src/content/quests/q6-north-is-finn.json
++++ b/src/content/quests/q6-north-is-finn.json
+@@ -17,5 +17,5 @@
+   ],
+   "adds": [
+-    {"id": "red-yarn-line", "kind": "clue", "sprite": "detail-rope-ends", "name": "雪地上的紅毛線", "at": [11, 16], "when": "after", "talk": ["一條紅毛線拉得直直的，兩頭用石頭壓住。線的這一邊立著小木牌：「看針請站外面。」", "木牌底下有人用樹枝補了一行：「看 Mr. North 請站裡面。」"]}
++    {"id": "red-yarn-line", "kind": "clue", "sprite": "detail-rope-ends", "name": "雪地上的紅毛線", "at": [11, 15], "when": "after", "talk": ["一條紅毛線拉得直直的，兩頭用石頭壓住。線的這一邊立著小木牌：「看針請站外面。」", "木牌底下有人用樹枝補了一行：「看 Mr. North 請站裡面。」"]}
+   ],
+   "changes": [
+diff --git a/src/content/quests/q6-pole-across.json b/src/content/quests/q6-pole-across.json
+index 35dd801a..54186306 100644
+--- a/src/content/quests/q6-pole-across.json
++++ b/src/content/quests/q6-pole-across.json
+@@ -57,5 +57,5 @@
+       "name": "掛葉子的竿子",
+       "at": [
+-        18,
++        17,
+         21
+       ],
+diff --git a/src/content/traces/parchment-mill.json b/src/content/traces/parchment-mill.json
+index 7eb6dd04..c5db9a78 100644
+--- a/src/content/traces/parchment-mill.json
++++ b/src/content/traces/parchment-mill.json
+@@ -12,5 +12,5 @@
+   {"id": "tr-pea-flowers", "from": "stage:2", "kind": "swap", "sprite": "detail-window-pot", "name": "開花的豌豆", "at": [9, 14], "size": [1, 1], "replaces": "tr-pea-barrel", "talk": ["豌豆爬到木架上，細細的鬚繞了三圈。白花開了七朵，蜜蜂一來，班森就搬著椅子躲得遠遠的。"], "art": "pea-barrel-2：同一個矮木桶，豌豆藤爬上插在桶裡的細木架，開著七朵小白花（1×1 格）"},
+   {"id": "tr-yard-squares", "from": "stage:2", "kind": "prop", "sprite": "detail-floor-marks", "name": "院子裡的格子", "at": [17, 13], "size": [1, 1], "talk": ["地上用白粉畫了十個格子，跳到第十格要單腳站著，念一個字。念錯了就回到第一格。大學徒已經在第九格站很久了。"], "art": "chalk-game：石板地上用粉筆畫的跳格子，旁邊放一顆扁石頭（貼地，不擋視線）（1×1 格）"},
+-  {"id": "tr-salt-lady", "from": "stage:2", "kind": "npc", "sprite": "woman", "name": "薇達", "at": [20, 13], "size": [1, 1], "talk": ["「我來找一張醃魚的單子，是我自己寫的。寫完我就把它跟舊紙一起賣掉了。」", "她嘆了一口氣。「回家煮了三次，三次都太鹹。師傅說單子還沒有刮，叫我坐著等。」"], "art": null},
++  {"id": "tr-salt-lady", "from": "stage:2", "kind": "npc", "sprite": "woman", "name": "薇達", "at": [19, 13], "size": [1, 1], "talk": ["「我來找一張醃魚的單子，是我自己寫的。寫完我就把它跟舊紙一起賣掉了。」", "她嘆了一口氣。「回家煮了三次，三次都太鹹。師傅說單子還沒有刮，叫我坐著等。」"], "art": null},
+   {"id": "tr-pea-pods", "from": "stage:3", "kind": "swap", "sprite": "detail-window-pot", "name": "結了豆莢的豌豆", "at": [9, 14], "size": [1, 1], "replaces": "tr-pea-barrel", "talk": ["豆莢鼓起來了，用手指一按，啵的一聲。木架上夾著一張紙：「還不可以吃。」", "紙的下面有五個空豆莢，剝得乾乾淨淨。"], "art": "pea-barrel-3：同一個矮木桶和木架，藤上掛滿鼓鼓的綠豆莢，桶邊夾著一張空白紙條（1×1 格）"},
+   {"id": "tr-shed-flags", "from": "stage:3", "kind": "prop", "sprite": "detail-air-rack", "name": "晾皮棚的小旗", "at": [18, 14], "size": [1, 1], "on": "drying-shed", "talk": ["最小的碎皮都剪成三角形，串成一排小旗。有一面上還留著半個字，大家猜是「船」，海瑟說比較像一張臉。"], "art": "bunting：一條繩子拉著七、八面三角小布旗，緋紅、深藍、舊金相間，微微飄動（2×1 格）"},
+diff --git a/src/content/traces/road-tower.json b/src/content/traces/road-tower.json
+index 259007d7..123582b0 100644
+--- a/src/content/traces/road-tower.json
++++ b/src/content/traces/road-tower.json
+@@ -26,5 +26,5 @@
+   {"id": "tr-river-sticks", "from": "done:q6-pole-across", "ending": "one-thing-each", "kind": "prop", "sprite": "town-logs", "name": "河裡撈來的樹枝", "at": [17, 22], "size": [1, 1], "talk": ["過河的人從岸上勾起來的樹枝，晒乾了堆在這裡。有人拿去燒水，有人拿去釣魚，羊拿走了最長的一根，沒有說要做什麼。"], "art": null},
+   {"id": "tr-boot-bean", "from": "done:q6-beans-in-the-wall", "kind": "prop", "sprite": "detail-sprout-pot", "name": "種在靴子裡的豆苗", "at": [4, 4], "size": [1, 1], "room": "boot-room", "on": "boot-bench", "talk": ["矮桌上有一隻補不好的舊靴子，裝了土，長著一棵豆苗。鞋帶拉到窗邊綁著，豆苗已經爬到第三個結了。"], "art": "boot-beanstalk：一隻舊皮靴裝著土，長出一棵豆苗，沿著拉直的鞋帶往上爬（1×1 格）"},
+-  {"id": "tr-how-long-table", "from": "done:q6-milestone-twelve", "kind": "prop", "sprite": "detail-shift-board", "name": "走多久的表", "at": [2, 16], "size": [1, 1], "talk": ["「到橋，走新路。大人，三個鐘頭四十五分。帶小孩，五個鐘頭。騎馬，一個鐘頭十五分。帶一隻一直停下來聞花的龍，兩天。」"], "art": null},
++  {"id": "tr-how-long-table", "from": "done:q6-milestone-twelve", "kind": "prop", "sprite": "detail-shift-board", "name": "走多久的表", "at": [1, 16], "size": [1, 1], "talk": ["「到橋，走新路。大人，三個鐘頭四十五分。帶小孩，五個鐘頭。騎馬，一個鐘頭十五分。帶一隻一直停下來聞花的龍，兩天。」"], "art": null},
+   {"id": "tr-first-steps", "from": "done:q6-boots-for-spring", "kind": "prop", "sprite": "detail-ruts", "name": "來回三趟的鞋印", "at": [9, 6], "size": [1, 1], "room": "boot-room", "talk": ["地上有一排小小的鞋印，從架子跑到門口，跑了三趟，最後一步是跳出去的。妮塔用椅子圍起來，今天不准掃這裡。"], "art": "tiny-footprints：泥地上一排小孩的鞋印，來回交錯（貼地）（1×1 格）"},
+   {"id": "tr-two-bells", "from": "done:q6-two-families-one-cart", "ending": "by-turns", "kind": "prop", "sprite": "bell", "name": "掛著兩個鈴的木竿", "at": [9, 18], "size": [1, 1], "talk": ["大的鈴噹噹響，是搬家車。小的鈴叮叮響，是獨輪車。底下的牌子寫著今天誰載什麼，字被改過好多次。", "叮叮叮，小的又先到了。推車的孩子說不是他快，是大車要讓路。"], "art": "two-bells-post：一根木竿掛著一大一小兩個銅鈴（1×1 格）"},
+diff --git a/src/content/traces/scale-tower.json b/src/content/traces/scale-tower.json
+index 4b9aa377..f2515bc3 100644
+--- a/src/content/traces/scale-tower.json
++++ b/src/content/traces/scale-tower.json
+@@ -53,5 +53,5 @@
+   {"id": "tr-wall-ducks", "from": "done:q6-ledger-ducks", "kind": "prop", "sprite": "detail-charcoal-marks", "name": "牆上的鴨子", "at": [8, 5], "size": [1, 1], "on": "outer-wall", "talk": ["外牆的石頭上畫著一隻鴨子，後面跟著一顆長了兩隻腳的蘿蔔。後來每下一次雨，就有人多畫一隻，隊伍已經快要走到轉角了。"], "art": "wall-ducks：石牆上用炭筆畫的一排小鴨子，第二隻是長了兩隻腳的蘿蔔（1×1 格）"},
+   {"id": "tr-not-bad-pot", "from": "done:q6-hey-afu", "kind": "prop", "sprite": "detail-pot-beans", "name": "叫「還可以」的鍋子", "at": [25, 9], "size": [1, 1], "on": "soup-shed", "talk": ["缺了一角的鍋子掛著一塊小牌子，寫著它的名字：「還可以」。有人問今天的湯好不好喝，煮湯的太太就用勺子指指牌子。"], "art": "chipped-pot：邊緣缺了一角的黑鐵湯鍋，把手上綁著一塊空白小木牌（1×1 格）"},
+-  {"id": "tr-burnt-bean-pot", "from": "done:q6-las-rehearses", "kind": "prop", "sprite": "detail-pot-beans", "name": "專門煮焦的小鍋", "at": [23, 12], "size": [1, 1], "talk": ["巴特多擺了一個小鍋，專門用來煮焦香豆子湯。鍋蓋上寫著：「黃的好，黑的不要。」還沒有開始煮，旁邊已經有七個碗在排隊。"], "art": "small-pot-bowls：矮爐子上一個小鐵鍋，旁邊七個空木碗排成一排（1×1 格）"},
++  {"id": "tr-burnt-bean-pot", "from": "done:q6-las-rehearses", "kind": "prop", "sprite": "detail-pot-beans", "name": "專門煮焦的小鍋", "at": [22, 12], "size": [1, 1], "talk": ["巴特多擺了一個小鍋，專門用來煮焦香豆子湯。鍋蓋上寫著：「黃的好，黑的不要。」還沒有開始煮，旁邊已經有七個碗在排隊。"], "art": "small-pot-bowls：矮爐子上一個小鐵鍋，旁邊七個空木碗排成一排（1×1 格）"},
+   {"id": "tr-lidded-pot", "from": "done:q6-soup-stick", "ending": "stick-today", "kind": "prop", "sprite": "detail-pot-beans", "name": "蓋著蓋子的小鍋", "at": [23, 9], "size": [1, 1], "on": "soup-shed", "talk": ["小鍋坐在小火上，蓋著蓋子，上面放一顆洋蔥。鍋邊寫著：「給還在路上的人。」有一次洋蔥滾下來，三個人同時舉手說不是我。"], "art": "onion-lid-pot：一個蓋著蓋子的小鐵鍋，蓋子正中間放一顆洋蔥，旁邊一個倒扣的乾淨木碗（1×1 格）"},
+   {"id": "tr-stick-jar", "from": "done:q6-soup-stick", "ending": "stick-always", "kind": "prop", "sprite": "detail-vote-jar", "name": "空的竹筒", "at": [23, 9], "size": [1, 1], "on": "soup-shed", "talk": ["從前裝湯籤的竹筒。現在裡面有一把湯勺、一隻左腳的襪子、半截蠟燭，都是巴特找不到的東西。他還在到處找。"], "art": "bamboo-jar：掛在木釘上的大竹筒，筒口露出一把湯勺、一隻條紋襪子和半截蠟燭（1×1 格）"},
+diff --git a/src/ui/world/ZoneScene.ts b/src/ui/world/ZoneScene.ts
+index 945c0242..883446df 100644
+--- a/src/ui/world/ZoneScene.ts
++++ b/src/ui/world/ZoneScene.ts
+@@ -1,2 +1,3 @@
++import { stance } from '../../../assets/map/aisles/stance.ts';
+ import { lettered, mapFont } from '../../../assets/map/lettering.ts';
+ import type { Move } from '../../engine/react.ts';
+@@ -666,15 +667,23 @@ export class ZoneScene extends Phaser.Scene {
+     if (any && object && !gate && (object.kind === 'clue' || object.kind === 'npc' ||
+         (object.kind === 'chest' && !this.underground(object) && !this.d.opened.includes(id)))) this.inspection.add(id);
+-    const goals: [number, number][] = [];
++    const route = (goals: [number, number][]) => routeTo(this.map, this.party.x, this.party.y, goals);
+     const way = gate && approach(this.map, gate);
+-    if (way) goals.push(way.tile);
++    let steps = way ? route([way.tile]) : [];
+     if (object && !gate) {
+       const actor = this.actors.find(a => a.o === object);
+       const at: [number, number] = actor ? [Math.floor(actor.img.x / TILE), Math.floor((actor.img.y - 20) / TILE)] : object.at;
+-      // 有些位置剛好在門口，按鈕會變成「走進屋裡」；優先帶到手邊就是目標的那幾格
+-      const spots = standTiles({ ...object, at }), clear = spots.filter(([c, r]) => this.closest((c + 0.5) * TILE, (r + 0.5) * TILE) === object);
+-      goals.push(...(clear.some(([c, r]) => !isBlocked(this.map, c, r)) ? clear : spots));
++      const spots = standTiles({ ...object, at }).filter(([c, r]) => !isBlocked(this.map, c, r));
++      const selected = (x: number, y: number) => this.closest(x, y) === object;
++      // 先試可抵達的格心。若門口搶走了按鈕，沿著同一格再挪半步，不改門的感應距離。
++      steps = route(spots.filter(([c, r]) => selected((c + .5) * TILE, (r + .5) * TILE)));
++      if (!steps.length) {
++        steps = route(spots.filter(tile => stance(tile, selected)));
++        const end = steps.at(-1);
++        if (end) {
++          const point = stance([Math.floor(end[0] / TILE), Math.floor(end[1] / TILE)], selected);
++          if (point) steps.push(point);
++        } else steps = route(spots);
++      }
+     }
+-    const steps = routeTo(this.map, this.party.x, this.party.y, goals);
+     if (!steps.length) { this.inspection.clear(); return emit('hint', '這裡走不過去，換個地方再試試。'); }
+     if (gate && gate.edge && way) steps.push(way.end);
