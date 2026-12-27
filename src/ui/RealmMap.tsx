@@ -9,6 +9,7 @@ import { MountainChart, peakNote } from './Mountains.tsx';
 import { nearestPeak, reliefOf } from '../engine/landform/mountains.ts';
 import { WaterChart, readWater } from './WaterChart.tsx';
 import { Geography, waterNote } from './Geography.tsx';
+import { isReef } from '../engine/landform/reefs.ts';
 import { mapHint } from './terrain-notes.ts';
 import { heights } from '../engine/landform/index.ts';
 import { townStreams } from '../engine/landform/townwater.ts';
@@ -114,6 +115,7 @@ export function RealmMap({ head, save, at, zone, target, onRide, onWalk }: { /**
     if(peaks) { setProbe(nearestPeak([x,y],10)?.peak.at ?? [x,y]); return; }
     if(hydro) { setProbe(readWater([x,y])?.at ?? [x,y]); return; }
     // 縮成全圖後，一個螢幕像素可能跨過整個三角點。
+    if(!realm().isLand(x,y)&&isReef(x,y)){setProbe([x,y]);return;}
     const hill=towerHills.find(t=>Math.hypot(x-t.at[0],y-t.at[1])<=6);
     const islet = Math.hypot(x-beacon[0],y-beacon[1])<=4;
     setProbe(hill?.at ?? (islet ? beacon : benchmarks.find(([u,v])=>Math.hypot(x-u,y-v)<=8)) ?? [x,y]);
@@ -142,6 +144,8 @@ export function RealmMap({ head, save, at, zone, target, onRide, onWalk }: { /**
         <i style={css(me)} aria-label="你在這裡" /></ZoomSheet>
       <p className="reading" aria-live="polite">{compare && !pick && !probe ? riverCaption : topo ?
         hidden ? '白霧遮住了這一帶，先到別處量量看。' :
+        probe && !pick && !peaks && !compare && !hydro && !realm().isLand(...probe) && isReef(...probe) ?
+        <>海角的礁岩　這裡沒有量過水深。<br/>對照岸上的山稜，看看哪一列礁岩順著它伸進海裡。</> :
         <>{pick?.name ?? (probe ? (benchmarks.some(p=>p===probe) ? '三角點' : '測量點') : '目前位置')}　海拔約 {Math.round(height)} 公尺<br/>{compare ? (riverHint(location, progress) ?? riverCaption) :
           peaks ? peakNote(location,level) : hydro ? (probe && !pick && (readWater(probe)?.note || waterNote(probe)) || '箭頭朝下游，淺藍細線是推估的溪流。點河道查看水量。') :
           probe || pick ? (!pick && waterNote(location) || mapHint(location)) : '點圖測高。低地每 50 公尺一條線，從 200 公尺起每 200 公尺一條。'}</> :

@@ -1,3 +1,4 @@
+import { reefs } from '../../../src/engine/landform/reefs.ts';
 import { outletPath } from '../../../src/engine/landform/outlet.ts';
 import { lakeIsland, islandContours, islandPeak } from '../../../src/engine/landform/island.ts';
 import { tarnBank } from '../../../src/engine/landform/alpine.ts';
@@ -48,6 +49,14 @@ for (let i=20;i>=1;i--) {
   if(i%5===0)shore+=stroke(coast,'#f7f1cb',i*2.7,.17,'1.2 5');
 }
 shore+=stroke(coast,'#40605a',9,.65)+stroke(coast,'#f3df9a',6)+stroke(coast,'#76582e',2);
+// 礁石是海面符號。和行走畫面採用同一份位置，兩種底圖都畫在岸線外。
+for(const row of reefs)for(const [x,y,size] of row){
+  shore+=`<g transform="translate(${x} ${y}) scale(${size*1.45})">
+    <ellipse rx="2.8" ry="1.8" fill="#85ddc9" opacity=".72"/>
+    <path d="M-2.5 .45Q-.1 2.7 2.3 .4" fill="none" stroke="#fffbdc" stroke-width=".65"/>
+    <path d="M-1.6 .4L-.6 -1.3 .5 -1.1 1.4 .5 .5 .85Z" fill="#292720" stroke="#332a1c" stroke-width=".45"/>
+    <path d="M-1.4 .2L-.55 -1.1 .4 -.97 .2 -.2Z" fill="#bda985"/></g>`;
+}
 const dry=route(r.dry.lines[0]!);
 water+=stroke(dry,'#855431',6,.43)+stroke(dry,'#d6b481',4)+stroke(dry,'#795737',1,.9,'1 5');
 // 與水文圖共用可見河段，地形測線用較淡的筆色。推估溪流在切到水文圖時才疊上。
@@ -169,6 +178,7 @@ for(const {name,x,y,file,w,h} of places){
   if(name==='長明城')labels+=text(600,850,name,34,red,6);
   else if(name==='北倉鎮')labels+=text(638,345,name,18);
   else if(name==='騎士校場')labels+=text(723,1123,name,21);
+  else if(name==='路塔')labels+=text(x-21,y+31,name,21);
   else if(name==='星塔')labels+=text(topo?973:950,437,name,20);
   else if(topo && name==='舊渡口')labels+=text(816,971,name,21);
   else if(name==='東橋遺址')labels+=topo?text(820,1068,name,21):text(953,1102,name,20);
@@ -240,7 +250,7 @@ if(topo){
   const field=heights();
   for(const {name,at:[x,y]} of towerHills) {
     const height=String(Math.round(field.elevation(x,y)));
-    labels+=name==='星塔'?text(x+26,y-16,height,16,ink,0):text(x+24,y-9,height,15,ink,0);
+    labels+=name==='路塔'?text(x+28,y-22,height,15,ink,0):name==='星塔'?text(x+26,y-16,height,16,ink,0):text(x+24,y-9,height,15,ink,0);
   }
   const [ix,iy]=beacon;
   labels+=`<circle cx="${ix}" cy="${iy}" r="3.1" fill="${ink}" stroke="${paper}"/>`+text(ix+17,iy-3,'84',14);

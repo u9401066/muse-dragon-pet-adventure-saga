@@ -1,3 +1,4 @@
+import { reefs } from '../../engine/landform/reefs.ts';
 import { paintIsland } from './island.ts';
 import { onIsland } from '../../engine/landform/island.ts';
 import { riparian } from './riparian.ts';
@@ -280,6 +281,26 @@ export class Ground {
       if (coast) { line(rim, '#b1dacdaa', 34); line(rim, '#fffae88c', 8); }
       yield;
       this.ripples(g, X, Y);
+      // 只在海角附近的地磚畫。礁群按王國座標固定，相鄰地磚共享浪線和陰影。
+      if(cx>1038&&cx<1125&&cy>1204&&cy<1319){
+        for(const row of reefs)for(const [u,v,k] of row){
+          const x=u*S,y=v*S,w=72*k;
+          if(x<X-110||x>X+TILE+110||y<Y-110||y>Y+TILE+110)continue;
+          wash(x,y,w*1.25,w*.71,'#61cdbe',.76);
+          wash(x,y+4,w*.68,w*.31,'#123f43',.8);
+          g.save();
+          g.strokeStyle='#fffce9cd';
+          g.lineWidth=2;
+          for(const r of [.54,.71]){
+            g.beginPath();
+            g.ellipse(x,y,w*r,w*r*.48,-.13,-.34,2.4);
+            g.stroke();
+          }
+          g.restore();
+          stamp('rock-b',x+w*.29,y+w*.12,w*.61,w*.4,true);
+          stamp('rock-a',x-w*.13,y+w*.12,w*.9,w*.63,k<.65);
+        }
+      }
       g.restore();
       // 礁石沿岸線成簇散開，石頭本身維持直立。以整條岸線的編號取樣，換磚仍接得上。
       if (coast) this.along(realm.coast, X, Y, 78, (x, y, n, angle) => {
