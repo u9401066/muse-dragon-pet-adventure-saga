@@ -5449,7 +5449,7 @@
 <!-- 四年級支線 結束 -->
 
 <!-- 六年級支線 書塔 開始 -->
-## 六年級支線的新人物：書塔（6 人，加 1 位只有名字）
+## 六年級支線的新人物：書塔（11 人，加 1 位只有名字）
 
 ### 泰歐 `teo`
 
@@ -5512,6 +5512,64 @@
 同一個寫法的還有：〈宿舍的標點會搬家〉走廊裡的空盔甲（`hollow-armor-blank`）、提燈的空盔甲（`hollow-armor-restored`）；〈十天才准喝一次湯〉算錯帳的酒杯小妖（`tankard-imp-blank`）、算對帳的酒杯小妖（`tankard-imp-restored`）；〈抄本背面的悄悄話〉羽筆鷹女（`quill-harpy-restored`，主線〈一百份告示〉的同一位）。
 
 坦西（Tansy）是〈海語信寄了三次〉寫信的女孩，十一歲，住在一片沙洲上，只在信裡出現，不說話，不需要立繪。她自己畫的樣子是兩隻手舉起來，頭髮給風吹成一條線。
+### 法蘭 `fran`
+
+〈借了三十一年的書〉。養牛種田的老農，走三天的路來還一本書。六十七歲，男，1.66 公尺。
+- 臉與髮：晒成紅褐色的圓臉，眉毛又長又白，頭頂禿了，兩邊的白髮蓋住耳朵
+- 衣著：寬草帽，補過的棕色厚外套，鞋底黏著兩種顏色的泥
+- 隨身物：一大袋帶葉子的蘿蔔
+- 姿態與脾氣：對書說話跟對牛說話一樣，先哄再講；欠了東西就睡不好；常常想起太太，不直接說
+- 立繪：需要，三種表情（平常、嚇一跳、難過）
+- 地圖：抄寫廳，正面立牌一張（先借用 `old-courier`）
+- 外觀：`a gentle old medieval farmer of sixty-seven, round sun-browned face, long white eyebrows, bald on top with white hair over the ears, wide straw hat, patched brown coat, muddy boots, a big sack of leafy turnips on his back`
+
+### 羅莎 `rosa`
+
+〈紙價漲兩成又降兩成〉。送紙來的阿姨的女兒，跟著車到處走，學會什麼字就到處找那個字。九歲，女，1.29 公尺。
+- 臉與髮：圓臉，黑頭髮剪到下巴，臉頰上常常有一道墨
+- 衣著：土黃色背心改小的，裡面是淡綠長衫
+- 隨身物：一張摺得很皺的告示
+- 姿態與脾氣：看到字就用手指描；寫字會把舌頭伸出來一點點
+- 立繪：需要，兩種表情（平常、笑）
+- 地圖：戶外，正面立牌一張（先借用 `girl`）
+- 外觀：`a curious medieval girl of nine, round face, chin-length black hair, a smear of ink on her cheek, ochre vest cut down from an adult's, pale green tunic, holding a crumpled notice`
+
+### 騎驢子的醫生 `donkey-doctor`
+
+〈醫生看不懂自己的字〉，主線〈一百份告示〉也有他。五十八歲，男，1.72 公尺。
+- 臉與髮：長臉，眼睛下面有眼袋，灰色短鬍子剪得一邊高一邊低
+- 衣著：深棕長大衣，釦子扣錯一顆，鞋子上都是泥
+- 隨身物：藥箱，一疊寫得看不懂的單子
+- 姿態與脾氣：累，可是藥的事一步也不省；笑自己笑得很快
+- 立繪：需要，兩種表情（平常、嚇一跳）
+- 地圖：抄寫廳，正面立牌一張（先借用 `traveller`）
+- 外觀：`a tired kind medieval country doctor of fifty-eight, long face, bags under his eyes, unevenly trimmed short grey beard, long dark brown coat buttoned wrong, muddy boots, leather medicine case`
+
+### 木匠 `tower-carpenter`
+
+〈木匠多刨了一塊木牌〉，主線替書塔做名字牌的那一位。跟石磨鎮、潮塔的木匠都不是同一個人。五十二歲，男，1.76 公尺。
+- 臉與髮：寬臉，耳朵很大，棕髮剪得很短，耳朵後面夾一枝鉛色的炭筆
+- 衣著：麻布圍裙，口袋裡塞滿木屑
+- 隨身物：摸得黑黑的小簿子
+- 姿態與脾氣：話少，做壞的東西他都想得出用處；不好意思的時候會去研究牆壁
+- 立繪：需要，一種表情（平常）
+- 地圖：戶外，正面立牌一張（先借用 `ewan`）
+- 外觀：`a quiet broad-faced medieval carpenter of fifty-two, large ears, cropped brown hair, charcoal stick behind one ear, linen apron with pockets full of wood shavings, a small worn notebook`
+
+### 木匠的小徒弟 `plane-boy`
+
+〈木匠多刨了一塊木牌〉。跟著木匠半年，還沒有自己做過東西。十二歲，男，1.48 公尺。
+- 臉與髮：瘦臉，沙色頭髮沾滿木屑，緊張的時候耳朵會紅
+- 衣著：太大的灰圍裙，袖子捲了三摺
+- 隨身物：抱著刨刀、尺和砂紙
+- 姿態與脾氣：先說對不起再說話；磨東西會磨到忘記停
+- 立繪：需要，兩種表情（平常、嚇一跳）
+- 地圖：不上地圖
+- 外觀：`a nervous medieval carpenter's apprentice boy of twelve, thin face, sandy hair full of wood shavings, oversized grey apron, sleeves rolled three times, arms full of a plane, a ruler and sandpaper`
+
+### 咬袖子的書 `chained-tome-blank`
+
+〈借了三十一年的書〉。書名《一年要做的事》，書背有兩個從前釘鐵鍊的小洞，第四十頁有牛的口水印。名字想起來以後叫「想起名字的書」（`chained-tome-restored`）。圖沿用 `chained-tome`。
 <!-- 六年級支線 書塔 結束 -->
 <!-- 六年級支線 -->
 ### 六年級支線

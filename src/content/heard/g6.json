@@ -300,6 +300,13 @@
     {"n":338,"at":"q6-walk-straight/d15","en":"Bring him inside and call me.","zh":"帶他到裡面，然後叫我。","own":true,"w":["inside","裡面"],"x":[["outside","外面"],["upstairs","樓上"],["downstairs","樓下"]]},
     {"n":339,"at":"q6-star-shift/c03","en":"I was not lazy, and the star did not cheat!","zh":"我沒有偷懶，星星也沒有作弊！","own":true,"w":["star","星星"],"x":[["dog","狗"],["cook","廚師"],["teacher","老師"]]},
     {"n":340,"at":"q6-soup-round/a12","en":"It must be the same person and the same bowl every time.","zh":"每次都要是同一個人和同一個碗。","own":true,"w":["bowl","碗"],"x":[["spoon","湯匙"],["chair","椅子"],["hat","帽子"]]},
-    {"n":341,"at":"q6-snowman-coat/a05","en":"The snowman can wait, but you cannot.","zh":"雪人可以等，可是你不行。","own":true,"w":["wait","等"],"x":[["dance","跳舞"],["read","看書"],["sing","唱歌"]]}
+    {"n":341,"at":"q6-snowman-coat/a05","en":"The snowman can wait, but you cannot.","zh":"雪人可以等，可是你不行。","own":true,"w":["wait","等"],"x":[["dance","跳舞"],["read","看書"],["sing","唱歌"]]},
+    {"n":367,"at":"q6-lent-to-everyone/a03","en":"He is sixty-seven, and he walked for three days to get here.","zh":"他六十七歲，走了三天才到這裡。","own":true,"w":["walked","走"],"x":[["ran","跑"],["slept","睡"],["swam","游"]]},
+    {"n":368,"at":"q6-leaves-in-spring/a03","en":"Can I sit down too?","zh":"我也可以坐下嗎？","own":true,"w":["sit down","坐下"],"x":[["stand up","站起來"],["go home","回家"],["eat lunch","吃午餐"]]},
+    {"n":369,"at":"q6-hen-in-the-hall/d02","en":"There are eight eggs on a bed of feathers and old paper.","zh":"羽毛和舊紙鋪成的窩上有八顆蛋。","own":true,"w":["eggs","蛋"],"x":[["apples","蘋果"],["beans","豆子"],["coins","銅幣"]]},
+    {"n":370,"at":"q6-fifth-up-fifth-down/a06","en":"The wheels have blocks under them, and the mule is eating grass.","zh":"輪子底下墊著木塊，騾子在吃草。","own":true,"w":["grass","草"],"x":[["bread","麵包"],["fish","魚"],["soup","湯"]]},
+    {"n":371,"at":"q6-doctors-hand/a08","en":"Sylvie comes in with some water for the donkey.","zh":"希爾薇帶著要給驢子喝的水走進來。","own":true,"w":["donkey","驢子"],"x":[["hen","母雞"],["dragon","小龍"],["cat","貓"]]},
+    {"n":372,"at":"q6-ten-equal-pens/a03","en":"Finn measures them again.","zh":"芬恩又量了一次。","own":true,"w":["measures","量"],"x":[["counts","數"],["washes","洗"],["paints","塗"]]},
+    {"n":373,"at":"q6-spare-board/a03","en":"He can't burn it.","zh":"他捨不得燒它。","own":true,"w":["burn","燒"],"x":[["sell","賣"],["cut","切"],["carry","搬"]]}
   ]
 }

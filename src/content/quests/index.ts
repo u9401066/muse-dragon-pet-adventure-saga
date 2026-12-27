@@ -443,14 +443,19 @@ import q5YouAreLate from './q5-you-are-late.json';
 import q6BeansInTheWall from './q6-beans-in-the-wall.json';
 import q6BlanketsForBooks from './q6-blankets-for-books.json';
 import q6BronzeRim from './q6-bronze-rim.json';
+import q6DoctorsHand from './q6-doctors-hand.json';
 import q6DrawABean from './q6-draw-a-bean.json';
 import q6EmptySacks from './q6-empty-sacks.json';
+import q6FifthUpFifthDown from './q6-fifth-up-fifth-down.json';
 import q6FiftyCups from './q6-fifty-cups.json';
 import q6GlennAsleep from './q6-glenn-asleep.json';
 import q6GoatShed from './q6-goat-shed.json';
 import q6HalfBurnt from './q6-half-burnt.json';
+import q6HenInTheHall from './q6-hen-in-the-hall.json';
 import q6JumpingChestnuts from './q6-jumping-chestnuts.json';
 import q6LeafOnTheBucket from './q6-leaf-on-the-bucket.json';
+import q6LeavesInSpring from './q6-leaves-in-spring.json';
+import q6LentToEveryone from './q6-lent-to-everyone.json';
 import q6MovingCommas from './q6-moving-commas.json';
 import q6NorthIsFinn from './q6-north-is-finn.json';
 import q6OneLineMore from './q6-one-line-more.json';
@@ -464,8 +469,10 @@ import q6SnowStall from './q6-snow-stall.json';
 import q6SnowmanCoat from './q6-snowman-coat.json';
 import q6SoupEveryTenDays from './q6-soup-every-ten-days.json';
 import q6SoupRound from './q6-soup-round.json';
+import q6SpareBoard from './q6-spare-board.json';
 import q6StarShift from './q6-star-shift.json';
 import q6TailStuck from './q6-tail-stuck.json';
+import q6TenEqualPens from './q6-ten-equal-pens.json';
 import q6TenStepsADay from './q6-ten-steps-a-day.json';
 import q6TenWrongWords from './q6-ten-wrong-words.json';
 import q6ThreeLeft from './q6-three-left.json';
@@ -919,14 +926,19 @@ export const files: readonly unknown[] = [
   q6BeansInTheWall,
   q6BlanketsForBooks,
   q6BronzeRim,
+  q6DoctorsHand,
   q6DrawABean,
   q6EmptySacks,
+  q6FifthUpFifthDown,
   q6FiftyCups,
   q6GlennAsleep,
   q6GoatShed,
   q6HalfBurnt,
+  q6HenInTheHall,
   q6JumpingChestnuts,
   q6LeafOnTheBucket,
+  q6LeavesInSpring,
+  q6LentToEveryone,
   q6MovingCommas,
   q6NorthIsFinn,
   q6OneLineMore,
@@ -940,8 +952,10 @@ export const files: readonly unknown[] = [
   q6SnowmanCoat,
   q6SoupEveryTenDays,
   q6SoupRound,
+  q6SpareBoard,
   q6StarShift,
   q6TailStuck,
+  q6TenEqualPens,
   q6TenStepsADay,
   q6TenWrongWords,
   q6ThreeLeft,
