@@ -16,7 +16,7 @@ export type Tune = Extract<StoryNode, { type: 'battle' }>['tune'];
 export type Fight = { /** 開戰前走過、還沒存的岔路；贏了才記 */ turns?: readonly string[]; foe: string; /** 劇本只替這一場改的條件 */ tune?: Tune; object: string | null; next: string | null; script: string | null; /** 正在解咒的物品 */ curse?: string; /** 心石試煉的哪一層；開戰時就定下來 */ heart?: { breath: Breath; layer: number; won: number } };
 export type Overlay =
   | { kind: 'story'; script: string; /** 這是第幾段；走完時只記這一段 */ beat?: number; at: string; until?: string | undefined; /** 走完以後再走一次：走完以前世界照舊 */ again?: true | undefined }
-  | { kind: 'talk'; o: ZoneObject; line: number }
+  | { kind: 'talk'; o: ZoneObject; line: number; /** 見面先說的一句 */ hello?: string | undefined }
   | { kind: 'ask'; o: ZoneObject }
   | { kind: 'battle'; fight: Fight; start: Start; /** 第幾次開打，重來時整個畫面換新的 */ run: number }
   | { kind: 'camp'; fight: Fight; missed: Question[] }
@@ -24,7 +24,7 @@ export type Overlay =
   | { kind: 'survey'; q: SurveyQuestion; picked: number[]; place: string }
   | { kind: 'evolve'; from: DragonStage; to: DragonStage; look: string; heart: Breath }
   | { kind: 'hearts'; at: Breath | null; won: boolean }
-  | { kind: 'part'; part: Part } | { kind: 'closed'; zone: Zone } | { kind: 'wayside'; id: string } | { kind: 'plot' }
+  | { kind: 'part'; part: Part } | { kind: 'closed'; zone: Zone } | { kind: 'wayside'; id: string } | { kind: 'plot' } | { kind: 'chore'; on: string }
   | { kind: 'shop'; id: string } | { kind: 'forge' } | { kind: 'dictation'; script: string; /** 從手札進來的，聽完回手札 */ back?: Tab } | { kind: 'bag' } | { /** 四組分頁的面板 */ kind: 'panel'; tab: Tab; /** 剛換好樣子，龍巢先說的一句話 */ say?: string } | { kind: 'recap' } | { kind: 'practice' } | { kind: 'posts' } | { kind: 'again'; script: string };
 
 /** 對手跟著龍一起變壯，[第一次遇到, 找回名字以後再來練習]。只加血量，不加攻擊；模擬過，龍越大還是越好打（docs/growth.md） */

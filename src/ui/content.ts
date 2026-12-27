@@ -16,7 +16,7 @@ import kingdomJson from '../content/maps/kingdom.json';
 import terrainJson from '../content/maps/kingdom-terrain.json';
 import { files as zoneFiles } from '../content/maps/index.ts';
 import type { Pack } from '../content/pack.ts';
-import { findFileSchema, habitFileSchema, foeFileSchema, haggleFileSchema, heardFileSchema, heartFileSchema, isSea, itemFileSchema, kingdomSchema, plotFileSchema, questionFileSchema, questSchema, readingSchema, ROAD_STOPS, roadTaleSchema, setFileSchema, shopFileSchema, storyChapterSchema, traceFileSchema, terrainSchema, zoneSchema, type Crop, type Plot, type Foe, type HeardLine, type Heart, type Item, type Quest, type Question, type QuestionFile, type Reading, type ReadingLevel, type Remark, type RoadTale, type StoryChapter, type StoryNode, type TraceFile, type Zone } from '../content/schema.ts';
+import { type FolkFile, folkFileSchema, findFileSchema, habitFileSchema, foeFileSchema, haggleFileSchema, heardFileSchema, heartFileSchema, isSea, itemFileSchema, kingdomSchema, plotFileSchema, questionFileSchema, questSchema, readingSchema, ROAD_STOPS, roadTaleSchema, setFileSchema, shopFileSchema, storyChapterSchema, traceFileSchema, terrainSchema, zoneSchema, type Crop, type Plot, type Foe, type HeardLine, type Heart, type Item, type Quest, type Question, type QuestionFile, type Reading, type ReadingLevel, type Remark, type RoadTale, type StoryChapter, type StoryNode, type TraceFile, type Zone } from '../content/schema.ts';
 import plotJson from '../content/plots.json';
 import { foodOf } from '../engine/plots.ts';
 import setJson from '../content/sets.json';
@@ -56,6 +56,9 @@ export const scripts: (StoryChapter | Quest | RoadTale)[] = [];
 export const tales: RoadTale[] = [];
 /** 每個地方四階的樣子，與每件事留下的痕跡 */
 export const traceFiles: TraceFile[] = [];
+/** 認得你的人、順手幫忙、雙語牌子；跟著地區包下載 */
+export const folkFiles: FolkFile[] = [];
+export const folkAt = (zone: string): FolkFile | undefined => folkFiles.find((f) => f.zone === zone);
 /** 一條長路的十個路口：第幾個路口是哪個故事，還沒寫的是 undefined */
 /** 小站的故事。一站可以有好幾則：第一則隨時聽得到，回訪的寫 needs，接在前一則後面 */
 export const talesAt = (station: string) => roadTales.filter((t) => t.station === station);
@@ -277,6 +280,7 @@ export function addPack(raw: Pack): void {
   const w = raw.tales.map((e) => roadTaleSchema.parse(e)).filter((e) => e.status === 'published' && !tales.some((o) => o.taleId === e.taleId));
   for (const h of raw.heard.map((e) => heardFileSchema.parse(e))) heardLists.set(h.grade, [...new Map([...(heardLists.get(h.grade) ?? []), ...h.lines].map((l) => [l.n, l])).values()].sort((a, b) => a.n - b.n));
   const m = raw.traces.map((e) => traceFileSchema.parse(e)).filter((e) => !traceFiles.some((o) => o.zone === e.zone));
+  folkFiles.push(...raw.folk.map((e) => folkFileSchema.parse(e)).filter((e) => !folkAt(e.zone)));
   traceFiles.push(...m); stories.push(...s); quests.push(...q); tales.push(...w); scripts.push(...s, ...q, ...w); banks.push(...b); readings.push(...r);
   b.forEach(indexBank); r.forEach(indexReading);
   for (const e of [...s, ...q, ...w]) { indexScript(e); indexHeard(e); }
@@ -323,6 +327,7 @@ export const content: Content = {
     return loot && { coins: loot.coins ?? 0, items: loot.items ?? [] };
   },
   plot: (zone) => plotAt(zone)?.crops.map(cropById),
+  chore: (zone, id) => !!folkAt(zone)?.chores.some((c) => c.id === id),
   haggle(date, grade) {
     const list = haggles.filter((h) => h.band === (grade >= 5 ? 'high' : 'low'));
     return list[Math.floor(Date.parse(date) / 86_400_000) % list.length]!;

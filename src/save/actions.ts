@@ -3,6 +3,7 @@
  * 動作只說「做了什麼」，獎勵一律在這裡計算；試玩版在頁面執行，
  * 正式版由 server action 以同一個函式重算，不採信前端的數字（SPEC §5）。
  */
+import { choreReady, TIP } from '../engine/folk.ts';
 import { RIPE, THANKS, YIELD, answeredOf, cropItem, growthOf } from '../engine/plots.ts';
 import { REGALIA, regaliaState } from '../engine/regalia.ts';
 import { mayEnd, mayMark } from '../engine/trigger.ts';
@@ -72,6 +73,7 @@ export type GameAction =
   | { type: 'open'; zone: string; object: string }
   /** 在這個地方的那一小塊地撒種、收成；把收成送給一個人 */
   | { type: 'plant'; zone: string; crop: string }
+  | { type: 'chore'; zone: string; id: string }
   | { type: 'harvest'; zone: string }
   | { type: 'give'; zone: string; item: string }
   /** 在城堡某個房間找到牠 */
@@ -120,6 +122,8 @@ export interface Content {
   chest(zone: string, object: string): Loot | undefined;
   /** 這個地方的地能種什麼 */
   plot?(zone: string): readonly Pick<Crop, 'id' | 'steps'>[] | undefined;
+  /** 這個地方有沒有這件可以幫的忙 */
+  chore?(zone: string, id: string): boolean;
   /** 某一天的議價題 */
   haggle(date: string, grade: number): Haggle;
   /** 對手復名後留下的材料 */
@@ -422,6 +426,15 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       progress.helped[action.zone] = (progress.helped[action.zone] ?? 0) + 1;
       gains.coins += THANKS;
       break;
+    case 'chore': {
+      const done = progress.chores[action.id], answered = answeredOf(progress);
+      if (!content.chore?.(action.zone, action.id)) return refuse('unknown');
+      if (!choreReady(done, answered)) return refuse('not-ready');
+      progress.chores[action.id] = { times: (done?.times ?? 0) + 1, from: answered };
+      progress.helped[action.zone] = (progress.helped[action.zone] ?? 0) + 1;
+      gains.coins += TIP;
+      break;
+    }
     case 'pet': care('pet'); break; // 睡著也可以輕輕摸
     case 'play': case 'train':
       if (dragon.sleeping) return refuse('sleeping');

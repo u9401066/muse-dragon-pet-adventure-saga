@@ -627,7 +627,7 @@ export const zoneSchema = z
     }
   });
 export type Zone = z.infer<typeof zoneSchema>;
-export type ZoneObject = Zone['objects'][number] & { /** 遊戲中才加上：疊在這裡的痕跡 */ left?: readonly Trace[]; /** 遊戲中才加上：樣子換過了，先讀新的字 */ changed?: boolean; /** 遊戲中才加上：牆上改寫的字 */ wall?: Trace['wall'] };
+export type ZoneObject = Zone['objects'][number] & { /** 遊戲中才加上：疊在這裡的痕跡 */ left?: readonly Trace[]; /** 遊戲中才加上：樣子換過了，先讀新的字 */ changed?: boolean; /** 遊戲中才加上：牆上改寫的字 */ wall?: Trace['wall']; /** 遊戲中才加上：孩子剛幫過忙，先讀這幾句 */ tended?: readonly string[] };
 
 // ── 託付：支線（docs/story-format.md）──────────────────────────
 
@@ -972,4 +972,44 @@ export const plotFileSchema = z.object({
   }).strict()).min(1),
 }).strict();
 export type Crop = z.infer<typeof cropSchema>;
+
+/** 認得你的人、順手幫忙、雙語牌子（docs/folk.md）：src/content/folk/<地方>.json */
+const said = z.string().min(4).max(60);
+/** 幫忙要做的一件小事。排先後與配對都照正確的寫，出題時才打散 */
+const deedSchema = z.discriminatedUnion('kind', [
+  z.object({ kind: z.literal('order'), items: z.array(z.string().min(1).max(22)).min(3).max(6) }).strict(),
+  z.object({ kind: z.literal('match'), pairs: z.array(z.tuple([z.string().min(1).max(16), z.string().min(1).max(20)])).min(3).max(5) }).strict(),
+  z.object({ kind: z.literal('number'), answer: z.string().regex(/^\d+(\.\d+)?$|^\d+\/\d+$/), unit: z.string().max(4).optional() }).strict(),
+  z.object({ kind: z.literal('tiles'), words: z.array(z.string().min(1).max(12)).min(3).max(8), /** 用不到的 */ spare: z.array(z.string().min(1).max(12)).max(3).default([]), end: z.string().max(1).default(''), /** 海語牌子：字和字中間空一格 */ sea: z.boolean().default(false), /** 其他也通的排法 */ also: z.array(z.string()).default([]) }).strict(),
+  z.object({ kind: z.literal('typo'), text: z.string().min(8).max(40), /** [寫錯的字, 正確的字] */ fix: z.array(z.tuple([z.string().length(1), z.string().length(1)])).min(1).max(3) }).strict(),
+]);
+const roundSchema = z.object({ prompt: z.string().min(10).max(160), deed: deedSchema, /** 做錯時的提醒，不說出答案 */ hint: z.string().min(6).max(60), /** 做完以後對方說的話 */ thanks: said }).strict();
+const choreSchema = z.object({
+  id: z.string().regex(/^c-[a-z0-9-]+$/), /** 按鈕上的字，動詞開頭 */ name: z.string().min(2).max(8),
+  /** 走到哪個物件旁邊會看到 */ on: z.string().min(1), /** 開口的人；沒有人就是牌子或字條 */ by: z.string().min(1).max(8), ask: z.string().min(12).max(120),
+  rounds: z.array(roundSchema).length(3),
+  /** 做完以後，再去看那樣東西讀到的字；sprite 是換上的圖，不寫就不換 */
+  after: z.object({ talk: z.array(said).min(1).max(2), sprite: z.string().min(1).optional() }).strict(),
+}).strict();
+export const folkFileSchema = z.object({
+  zone: z.string().min(1),
+  /** 人物物件代號 → 各種招呼。known 是幫過兩次忙，dear 是五次 */
+  greet: z.record(z.array(z.object({ when: z.enum(['any', 'dawn', 'day', 'dusk', 'night', 'known', 'dear']), text: said }).strict()).min(4)),
+  chores: z.array(choreSchema).min(3),
+  /** 牌子上的海語。en 照牌子的寫法 */
+  signs: z.array(z.object({ on: z.string().min(1), en: z.string().regex(/^[A-Z][A-Za-z ',.!?0-9]*$/).max(28), zh: z.string().min(1).max(16) }).strict()).min(2),
+}).strict().superRefine((f, ctx) => {
+  const bad = (path: (string | number)[], message: string) => ctx.addIssue({ code: 'custom', path, message });
+  for (const [id, lines] of Object.entries(f.greet)) for (const w of ['known', 'dear'] as const) if (!lines.some((l) => l.when === w)) bad(['greet', id], `要有一句 ${w}`);
+  f.chores.forEach((c, i) => c.rounds.forEach(({ deed: d }, n) => {
+    const at = ['chores', i, 'rounds', n];
+    if (d.kind === 'typo') for (const [x] of d.fix) if (d.text.split(x).length !== 2) bad(at, `錯字「${x}」要剛好出現一次`);
+    if (d.kind === 'order' && new Set(d.items).size !== d.items.length) bad(at, '排先後不可以有一樣的東西');
+    if (d.kind === 'match' && (new Set(d.pairs.map((p) => p[0])).size !== d.pairs.length || new Set(d.pairs.map((p) => p[1])).size !== d.pairs.length)) bad(at, '配對兩邊都不可以重複');
+  }));
+  if (new Set(f.chores.map((c) => c.id)).size !== f.chores.length || new Set(f.chores.map((c) => c.on)).size !== f.chores.length) bad(['chores'], '代號與地點都不可以重複');
+});
+export type FolkFile = z.infer<typeof folkFileSchema>;
+export type Chore = FolkFile['chores'][number];
+export type Deed = z.infer<typeof deedSchema>;
 export type Plot = z.infer<typeof plotFileSchema>['places'][number];
