@@ -42,6 +42,8 @@ export class KingdomScene extends Phaser.Scene {
   private halos: { at: readonly [number, number]; halo: Halo }[] = [];
   private tick = 0;
   private stuck = 0;
+  private stalled = 0;
+  private corners = 0;
   private stepped = 0;
   /** 沿路走：還沒走完的路點 */
   private path: Pt[] = [];
@@ -50,16 +52,22 @@ export class KingdomScene extends Phaser.Scene {
 
   create(data: KingdomInit): void {
     this.d = data; this.near = null; this.spot = -1; this.mark = null; this.path = []; this.greeted.clear(); this.stuck = 0; this.tick = 999;
-    const { realm, still } = data, [W, H] = realm.k.size, [x, y] = realm.settle(...data.at), cam = this.cameras.main;
+    const { realm, still } = data, [W, H] = realm.k.size, cam = this.cameras.main;
+    let [x, y] = realm.settle(...data.at);
     cam.setBackgroundColor('#22748a').setBounds(0, 0, W * S, H * S);
     const fit = () => cam.setZoom(data.dpr * lens(cam.width / data.dpr, cam.height / data.dpr)); fit();
     this.scale.on('resize', fit); this.events.once('shutdown', () => { this.scale.off('resize', fit); this.path = []; emit('guiding', false); });
     this.party = new Party(this, x * S, y * S, 64, still, data.big);
-    this.groundTrail = still ? null : new GroundTrail(this, this.party.x, this.party.y, CYCLE.hero / 2, realm);
     this.daylight = new Outdoors(this, still, this.party);
     this.shadows = new Shadows(this, () => this.daylight.light);
     for (const body of [this.party.hero, this.party.dragon, this.party.guide]) this.shadows.track(body, 'team');
     this.country = new Country(this, realm, data.art, data.tales, data.marks, still, data.dpr, this.party, this.shadows);
+    const paths = this.country.paths;
+    [x, y] = paths.restore([x, y]);
+    this.party.constrain = paths.constrain;
+    const dx = x*S - this.party.x, dy = y*S - this.party.y;
+    for (const p of [this.party, this.party.hero, this.party.guide, this.party.dragon]) { p.x += dx; p.y += dy; }
+    this.groundTrail = still ? null : new GroundTrail(this, this.party.x, this.party.y, CYCLE.hero / 2, realm);
     this.party.lift = this.country.relief.lift;
     if (this.groundTrail) this.groundTrail.lift = this.party.lift;
     this.party.interest = () => this.country.interest(this.party.dragon);
@@ -93,8 +101,14 @@ export class KingdomScene extends Phaser.Scene {
   /** 沿著路走到一個地方；搖桿一推就取消 */
   walkTo(to: Pt): boolean {
     const { realm } = this.d, here: Pt = [this.party.x / S, this.party.y / S];
+    this.country.paths.release(); this.stalled = 0;
     this.path = realm.route(here, to).filter((_, i) => i % 2 === 0);
-    if (this.path.length) this.path.push(to);
+    if (this.path.length) {
+      this.path.push(to);
+      this.path = this.country.paths.join(here, this.path);
+      this.corners = this.country.paths.turns;
+      if (!this.path.length) emit('hint', '前面有房子，繞到路旁再按「沿路走」。');
+    }
     // 腳邊的故事已經看見了，不必一出發就停
     realm.spots.forEach((s, i) => { if (Math.hypot(s.mouth[0] - here[0], s.mouth[1] - here[1]) < 3) this.greeted.add(i); });
     emit('guiding', this.path.length > 0);
@@ -106,7 +120,7 @@ export class KingdomScene extends Phaser.Scene {
 
   private steer(): { x: number; y: number } {
     const here = [this.party.x / S, this.party.y / S] as const;
-    while (this.path.length && Math.hypot(this.path[0]![0] - here[0], this.path[0]![1] - here[1]) < 0.55) this.path.shift();
+    while (this.path.length && Math.hypot(this.path[0]![0] - here[0], this.path[0]![1] - here[1]) < (this.corners > 0 ? .18 : .55)) { this.path.shift(); if (this.corners > 0) this.corners--; }
     const to = this.path[0];
     if (!to) { emit('guiding', false); return { x: 0, y: 0 }; }
     const { realm, tales } = this.d, i = realm.spots.findIndex((s, n) => !this.greeted.has(n) && Math.hypot(s.mouth[0] - here[0], s.mouth[1] - here[1]) < 1.1);
@@ -122,17 +136,26 @@ export class KingdomScene extends Phaser.Scene {
     if (push < 0.5 || hold.on || went > want * 0.25) { this.stuck = 0; return; }
     const before = this.stuck; this.stuck += dt;
     if (before >= 350 || this.stuck < 350) return;
+    if (this.country.paths.against(x, y, stick.x, stick.y)) return emit('hint', '前面是牆，沿著屋邊繞到門口吧。');
     for (let i = 1; i <= 8; i++) { const g = this.d.realm.ground(x + (stick.x / push) * i * 0.2, y + (stick.y / push) * i * 0.2); if (!paceOf(g)) return emit('blocked', g); }
   }
   override update(time: number, delta: number): void {
     const { realm, still } = this.d, dt = Math.min(delta, 50), x = this.party.x / S, y = this.party.y / S, pushed = Math.hypot(stick.x, stick.y) > 0.12;
     if (hold.on) this.pace.stop();
     if (pushed && this.path.length) this.halt();
-    const want = hold.on ? { x: 0, y: 0 } : this.path.length ? this.steer() : stick, go = still || this.path.length ? want : this.pace.toward(want.x, want.y, dt);
-    const v = hold.on ? 0 : (STROLL * (1 + boots.pace) * dt) / 1000 / S, p = realm.step(x, y, go.x * v, go.y * v), went = Math.hypot(p.x - x, p.y - y);
-    this.feel(dt, went, v * Math.hypot(go.x, go.y), x, y);
+    const paths = this.country.paths;
+    if (hold.on) paths.release();
+    const assist = hold.on || this.path.length ? null : paths.assist(x, y, stick);
+    if (assist) this.pace.stop();
+    const want = hold.on ? { x: 0, y: 0 } : this.path.length ? this.steer() : stick;
+    const go = assist ?? (still || this.path.length ? want : this.pace.toward(want.x, want.y, dt));
+    const v = hold.on ? 0 : (STROLL * (1 + boots.pace) * dt) / 1000 / S, p = paths.step(x, y, go.x * v, go.y * v), went = Math.hypot(p.x - x, p.y - y);
+    if (!assist && !this.path.length) this.feel(dt, went, v * Math.hypot(go.x, go.y), x, y);
+    else this.stuck = 0;
     // 沿路走時若被卡住，就停下來讓孩子自己走
-    if (this.path.length && !hold.on && went < v * 0.05) { if ((this.stuck += dt) > 900) { this.stuck = 0; this.halt(); } }
+    if (!hold.on && (this.path.length || assist) && (go.x || go.y) && went < v * 0.05) {
+      if ((this.stalled += dt) > 900) { this.stalled = 0; this.halt(); paths.release(); }
+    } else this.stalled = 0;
     this.shadows.strength = routeWeight(realm, p.x * S, p.y * S);
     this.party.ringStrength = 1 - .62 * this.shadows.strength;
     this.party.moveTo(p.x * S, p.y * S, dt, hold.on);
@@ -161,7 +184,7 @@ export class KingdomScene extends Phaser.Scene {
     this.country.stream(this.party.x - cam.followOffset.x, this.party.y - cam.followOffset.y, cam.width / cam.zoom, cam.height / cam.zoom);
     this.biome = realm.biomeAt(p.x, p.y, 0.5);
     let found: PlaceMark | null = null, best = 3.6;
-    for (const q of this.d.places) { const d = Math.min(Math.hypot(q.at[0] - p.x, q.at[1] - p.y), q.isle ? Math.hypot(q.isle[0] - p.x, q.isle[1] - p.y) : 99); if (d < best) { best = d; found = q; } }
+    for (const q of this.d.places) { const d = Math.min(this.country.paths.approach(q.at, p.x, p.y), Math.hypot(q.at[0] - p.x, q.at[1] - p.y), q.isle ? Math.hypot(q.isle[0] - p.x, q.isle[1] - p.y) : 99); if (d < best) { best = d; found = q; } }
     if (found !== this.near) emit('place', (this.near = found));
     const spot = realm.spots.findIndex((s) => Math.hypot(s.at[0] - p.x, s.at[1] - p.y) < 2);
     if (spot !== this.spot) { this.spot = spot; const s = realm.spots[spot]; emit('spot', s ? ({ region: s.region, fork: s.fork } satisfies SpotMark) : null); }

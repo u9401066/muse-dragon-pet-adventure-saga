@@ -63,6 +63,7 @@ export class Party {
   private readonly guideSize: number;
   private guideWent = 0;
   interest?: Attention;
+  constrain?: (body: { x: number; y: number }) => void;
   private readonly pause = new Pause();
   private readonly poses: Poses;
   private readonly skins: Skins;
@@ -159,6 +160,7 @@ export class Party {
     }
     // 到了就低頭刨土
     this.dragon.setRotation(this.lure && far < 12 && !this.still ? Math.sin(this.scene.time.now / 70) * 0.09 : 0);
+    this.constrain?.(this.dragon);
     this.dragon.setDepth(this.dragon.y - 0.5);
     this.shades[1]!.setPosition(this.dragon.x, this.dragon.y + 1).setDepth(this.dragon.y - 1.5).setAlpha(this.dragon.alpha).setVisible(this.dragon.visible);
     this.dragon.scaleY = this.dragon.scaleX * (this.still || held || ran ? 1 : 1 + Math.sin(this.scene.time.now / (pause.gesture === 'rest' ? 540 : 260)) * 0.02);
@@ -187,6 +189,7 @@ export class Party {
     this.guideWent += ran;
     if (ran > 0.015) face(guide, who, dx, dy, this.still ? undefined : frameAt(this.guideWent, CYCLE.guide));
     else if (guide.texture.key.endsWith('~walk') || guide.texture.key.replace(/-(side|back)$/, '') !== who) face(guide, who, this.x - guide.x, this.y - guide.y);
+    this.constrain?.(guide);
     guide.setDepth(guide.y - 0.2);
     this.shades[2]!.setPosition(guide.x, guide.y + 1).setDepth(guide.y - 1.2).setAlpha(guide.alpha).setVisible(guide.visible);
   }

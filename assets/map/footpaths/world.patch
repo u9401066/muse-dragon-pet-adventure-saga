@@ -1,0 +1,150 @@
+diff --git a/src/ui/world/KingdomScene.ts b/src/ui/world/KingdomScene.ts
+index 7fc6ff1d..b26da95e 100644
+--- a/src/ui/world/KingdomScene.ts
++++ b/src/ui/world/KingdomScene.ts
+@@ -43,4 +43,6 @@ export class KingdomScene extends Phaser.Scene {
+   private tick = 0;
+   private stuck = 0;
++  private stalled = 0;
++  private corners = 0;
+   private stepped = 0;
+   /** 沿路走：還沒走完的路點 */
+@@ -51,14 +53,20 @@ export class KingdomScene extends Phaser.Scene {
+   create(data: KingdomInit): void {
+     this.d = data; this.near = null; this.spot = -1; this.mark = null; this.path = []; this.greeted.clear(); this.stuck = 0; this.tick = 999;
+-    const { realm, still } = data, [W, H] = realm.k.size, [x, y] = realm.settle(...data.at), cam = this.cameras.main;
++    const { realm, still } = data, [W, H] = realm.k.size, cam = this.cameras.main;
++    let [x, y] = realm.settle(...data.at);
+     cam.setBackgroundColor('#22748a').setBounds(0, 0, W * S, H * S);
+     const fit = () => cam.setZoom(data.dpr * lens(cam.width / data.dpr, cam.height / data.dpr)); fit();
+     this.scale.on('resize', fit); this.events.once('shutdown', () => { this.scale.off('resize', fit); this.path = []; emit('guiding', false); });
+     this.party = new Party(this, x * S, y * S, 64, still, data.big);
+-    this.groundTrail = still ? null : new GroundTrail(this, this.party.x, this.party.y, CYCLE.hero / 2, realm);
+     this.daylight = new Outdoors(this, still, this.party);
+     this.shadows = new Shadows(this, () => this.daylight.light);
+     for (const body of [this.party.hero, this.party.dragon, this.party.guide]) this.shadows.track(body, 'team');
+     this.country = new Country(this, realm, data.art, data.tales, data.marks, still, data.dpr, this.party, this.shadows);
++    const paths = this.country.paths;
++    [x, y] = paths.restore([x, y]);
++    this.party.constrain = paths.constrain;
++    const dx = x*S - this.party.x, dy = y*S - this.party.y;
++    for (const p of [this.party, this.party.hero, this.party.guide, this.party.dragon]) { p.x += dx; p.y += dy; }
++    this.groundTrail = still ? null : new GroundTrail(this, this.party.x, this.party.y, CYCLE.hero / 2, realm);
+     this.party.lift = this.country.relief.lift;
+     if (this.groundTrail) this.groundTrail.lift = this.party.lift;
+@@ -94,6 +102,12 @@ export class KingdomScene extends Phaser.Scene {
+   walkTo(to: Pt): boolean {
+     const { realm } = this.d, here: Pt = [this.party.x / S, this.party.y / S];
++    this.country.paths.release(); this.stalled = 0;
+     this.path = realm.route(here, to).filter((_, i) => i % 2 === 0);
+-    if (this.path.length) this.path.push(to);
++    if (this.path.length) {
++      this.path.push(to);
++      this.path = this.country.paths.join(here, this.path);
++      this.corners = this.country.paths.turns;
++      if (!this.path.length) emit('hint', '前面有房子，繞到路旁再按「沿路走」。');
++    }
+     // 腳邊的故事已經看見了，不必一出發就停
+     realm.spots.forEach((s, i) => { if (Math.hypot(s.mouth[0] - here[0], s.mouth[1] - here[1]) < 3) this.greeted.add(i); });
+@@ -107,5 +121,5 @@ export class KingdomScene extends Phaser.Scene {
+   private steer(): { x: number; y: number } {
+     const here = [this.party.x / S, this.party.y / S] as const;
+-    while (this.path.length && Math.hypot(this.path[0]![0] - here[0], this.path[0]![1] - here[1]) < 0.55) this.path.shift();
++    while (this.path.length && Math.hypot(this.path[0]![0] - here[0], this.path[0]![1] - here[1]) < (this.corners > 0 ? .18 : .55)) { this.path.shift(); if (this.corners > 0) this.corners--; }
+     const to = this.path[0];
+     if (!to) { emit('guiding', false); return { x: 0, y: 0 }; }
+@@ -123,4 +137,5 @@ export class KingdomScene extends Phaser.Scene {
+     const before = this.stuck; this.stuck += dt;
+     if (before >= 350 || this.stuck < 350) return;
++    if (this.country.paths.against(x, y, stick.x, stick.y)) return emit('hint', '前面是牆，沿著屋邊繞到門口吧。');
+     for (let i = 1; i <= 8; i++) { const g = this.d.realm.ground(x + (stick.x / push) * i * 0.2, y + (stick.y / push) * i * 0.2); if (!paceOf(g)) return emit('blocked', g); }
+   }
+@@ -129,9 +144,17 @@ export class KingdomScene extends Phaser.Scene {
+     if (hold.on) this.pace.stop();
+     if (pushed && this.path.length) this.halt();
+-    const want = hold.on ? { x: 0, y: 0 } : this.path.length ? this.steer() : stick, go = still || this.path.length ? want : this.pace.toward(want.x, want.y, dt);
+-    const v = hold.on ? 0 : (STROLL * (1 + boots.pace) * dt) / 1000 / S, p = realm.step(x, y, go.x * v, go.y * v), went = Math.hypot(p.x - x, p.y - y);
+-    this.feel(dt, went, v * Math.hypot(go.x, go.y), x, y);
++    const paths = this.country.paths;
++    if (hold.on) paths.release();
++    const assist = hold.on || this.path.length ? null : paths.assist(x, y, stick);
++    if (assist) this.pace.stop();
++    const want = hold.on ? { x: 0, y: 0 } : this.path.length ? this.steer() : stick;
++    const go = assist ?? (still || this.path.length ? want : this.pace.toward(want.x, want.y, dt));
++    const v = hold.on ? 0 : (STROLL * (1 + boots.pace) * dt) / 1000 / S, p = paths.step(x, y, go.x * v, go.y * v), went = Math.hypot(p.x - x, p.y - y);
++    if (!assist && !this.path.length) this.feel(dt, went, v * Math.hypot(go.x, go.y), x, y);
++    else this.stuck = 0;
+     // 沿路走時若被卡住，就停下來讓孩子自己走
+-    if (this.path.length && !hold.on && went < v * 0.05) { if ((this.stuck += dt) > 900) { this.stuck = 0; this.halt(); } }
++    if (!hold.on && (this.path.length || assist) && (go.x || go.y) && went < v * 0.05) {
++      if ((this.stalled += dt) > 900) { this.stalled = 0; this.halt(); paths.release(); }
++    } else this.stalled = 0;
+     this.shadows.strength = routeWeight(realm, p.x * S, p.y * S);
+     this.party.ringStrength = 1 - .62 * this.shadows.strength;
+@@ -162,5 +185,5 @@ export class KingdomScene extends Phaser.Scene {
+     this.biome = realm.biomeAt(p.x, p.y, 0.5);
+     let found: PlaceMark | null = null, best = 3.6;
+-    for (const q of this.d.places) { const d = Math.min(Math.hypot(q.at[0] - p.x, q.at[1] - p.y), q.isle ? Math.hypot(q.isle[0] - p.x, q.isle[1] - p.y) : 99); if (d < best) { best = d; found = q; } }
++    for (const q of this.d.places) { const d = Math.min(this.country.paths.approach(q.at, p.x, p.y), Math.hypot(q.at[0] - p.x, q.at[1] - p.y), q.isle ? Math.hypot(q.isle[0] - p.x, q.isle[1] - p.y) : 99); if (d < best) { best = d; found = q; } }
+     if (found !== this.near) emit('place', (this.near = found));
+     const spot = realm.spots.findIndex((s) => Math.hypot(s.at[0] - p.x, s.at[1] - p.y) < 2);
+diff --git a/src/ui/world/country.ts b/src/ui/world/country.ts
+index de1ff9a0..4463be3d 100644
+--- a/src/ui/world/country.ts
++++ b/src/ui/world/country.ts
+@@ -1,2 +1,3 @@
++import { TownPaths } from '../../../assets/map/footpaths/paths.ts';
+ import { prepareTerrace, takeTerrace, terrace } from '../../../assets/map/watch050/terrace.ts';
+ import { sheet as watchSheet } from '../../../assets/map/watch050/layout.ts';
+@@ -105,4 +106,5 @@ export class Country {
+   private span = 0;
+   private wanted = new Set<Fixture>();
++  readonly paths: TownPaths;
+   private fixtures: Fixture[] = [];
+   private built = new Map<Fixture, Landmark>();
+@@ -123,4 +125,5 @@ export class Country {
+     this.relief = new Relief(realm, TILE, routeWeight);
+     this.sight = new Sight(scene, party);
++    this.paths = new TownPaths(realm);
+     this.ground = new Ground(realm, art);
+     // 地面與岸線由 Ground 直接取原圖烘製，不必再放一份到 Phaser。
+@@ -169,5 +172,9 @@ export class Country {
+       const [mx, my] = big?.[0] === 'castle' ? [x, y - 96] : setback(realm, x, y, width, height, sea);
+       const gate = { at: { x, y }, x: mx, y: my, width, height };
+-      if (!sea) this.ground.entries.push({ x, y, base: { x: mx, y: my, width }, doorX: mx + (block?.dx ?? (key === 'relief-millstone' ? -6 : 0)), doorY: my + (block?.dy ?? -4) });
++      if (!sea) {
++        const dx = block?.dx ?? (key === 'relief-millstone' ? -6 : 0);
++        this.paths.add(gate, dx);
++        this.ground.entries.push({ x, y, base: { x: mx, y: my, width }, doorX: mx + dx, doorY: my + (block?.dy ?? -4) });
++      }
+       taken.push([mx, my, width / 2]);
+       this.fixtures.push({ key, url: block ? RELIEF[block.id]! : big ? RELIEF[big[0]]! : roadFile(key), x: mx, y: my, width, label: () => s.name, main: true, gate });
+@@ -195,4 +202,6 @@ export class Country {
+       const [px, py] = s.isle ? [s.isle[0] * S, s.isle[1] * S + 60] : setback(this.realm, x, y, width, height, false);
+       const gate = { at: { x, y }, x: px, y: py, width, height };
++      // 市集、屋舍有實牆。觀景點、農田與離島仍照原本的地形走。
++      if (!s.isle && ['cloud-sea-hut','covered-walk','walled-garden','banyan-market','ox-sugar-mill','free-tea','lantern-market'].includes(s.id)) this.paths.add(gate);
+       this.fixtures.push({ key, url, x: px, y: py, ...(STATION[s.id] ? { width } : {}), label: () => s.name, main: true, gate });
+       const items = [s.id + '-a', s.id + '-b'], spans = items.map(id => (widths[id] ?? 1) * PER_METER);
+diff --git a/src/ui/world/walker.ts b/src/ui/world/walker.ts
+index 87c099c8..5d17c480 100644
+--- a/src/ui/world/walker.ts
++++ b/src/ui/world/walker.ts
+@@ -64,4 +64,5 @@ export class Party {
+   private guideWent = 0;
+   interest?: Attention;
++  constrain?: (body: { x: number; y: number }) => void;
+   private readonly pause = new Pause();
+   private readonly poses: Poses;
+@@ -160,4 +161,5 @@ export class Party {
+     // 到了就低頭刨土
+     this.dragon.setRotation(this.lure && far < 12 && !this.still ? Math.sin(this.scene.time.now / 70) * 0.09 : 0);
++    this.constrain?.(this.dragon);
+     this.dragon.setDepth(this.dragon.y - 0.5);
+     this.shades[1]!.setPosition(this.dragon.x, this.dragon.y + 1).setDepth(this.dragon.y - 1.5).setAlpha(this.dragon.alpha).setVisible(this.dragon.visible);
+@@ -188,4 +190,5 @@ export class Party {
+     if (ran > 0.015) face(guide, who, dx, dy, this.still ? undefined : frameAt(this.guideWent, CYCLE.guide));
+     else if (guide.texture.key.endsWith('~walk') || guide.texture.key.replace(/-(side|back)$/, '') !== who) face(guide, who, this.x - guide.x, this.y - guide.y);
++    this.constrain?.(guide);
+     guide.setDepth(guide.y - 0.2);
+     this.shades[2]!.setPosition(guide.x, guide.y + 1).setDepth(guide.y - 1.2).setAlpha(guide.alpha).setVisible(guide.visible);

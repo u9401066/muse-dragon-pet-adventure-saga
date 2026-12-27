@@ -1,3 +1,4 @@
+import { TownPaths } from '../../../assets/map/footpaths/paths.ts';
 import { prepareTerrace, takeTerrace, terrace } from '../../../assets/map/watch050/terrace.ts';
 import { sheet as watchSheet } from '../../../assets/map/watch050/layout.ts';
 import { atGate } from '../../../assets/map/living049/gate.ts';
@@ -104,6 +105,7 @@ export class Country {
   private groves = new Map<string, Image[]>();
   private span = 0;
   private wanted = new Set<Fixture>();
+  readonly paths: TownPaths;
   private fixtures: Fixture[] = [];
   private built = new Map<Fixture, Landmark>();
   private pending = new Set<Fixture>();
@@ -122,6 +124,7 @@ export class Country {
   constructor(private scene: Phaser.Scene, private realm: Realm, art: Art, tales: () => readonly Tale[], marks: readonly Mark[], private still: boolean, private density: number, party: ConstructorParameters<typeof Sight>[1], private shadows: Shadows) {
     this.relief = new Relief(realm, TILE, routeWeight);
     this.sight = new Sight(scene, party);
+    this.paths = new TownPaths(realm);
     this.ground = new Ground(realm, art);
     // 地面與岸線由 Ground 直接取原圖烘製，不必再放一份到 Phaser。
     for (const [k, img] of Object.entries(art)) {
@@ -168,7 +171,11 @@ export class Country {
       const height = h * width / w;
       const [mx, my] = big?.[0] === 'castle' ? [x, y - 96] : setback(realm, x, y, width, height, sea);
       const gate = { at: { x, y }, x: mx, y: my, width, height };
-      if (!sea) this.ground.entries.push({ x, y, base: { x: mx, y: my, width }, doorX: mx + (block?.dx ?? (key === 'relief-millstone' ? -6 : 0)), doorY: my + (block?.dy ?? -4) });
+      if (!sea) {
+        const dx = block?.dx ?? (key === 'relief-millstone' ? -6 : 0);
+        this.paths.add(gate, dx);
+        this.ground.entries.push({ x, y, base: { x: mx, y: my, width }, doorX: mx + dx, doorY: my + (block?.dy ?? -4) });
+      }
       taken.push([mx, my, width / 2]);
       this.fixtures.push({ key, url: block ? RELIEF[block.id]! : big ? RELIEF[big[0]]! : roadFile(key), x: mx, y: my, width, label: () => s.name, main: true, gate });
       // 新聚落圖已包含工坊、木料與樹叢，避免把同一棵樹或攤車再畫到入口。
@@ -194,6 +201,8 @@ export class Country {
       const [w, h] = sizes[key] ?? [256, 190], width = widthOf(s.id), height = h * width / w;
       const [px, py] = s.isle ? [s.isle[0] * S, s.isle[1] * S + 60] : setback(this.realm, x, y, width, height, false);
       const gate = { at: { x, y }, x: px, y: py, width, height };
+      // 市集、屋舍有實牆。觀景點、農田與離島仍照原本的地形走。
+      if (!s.isle && ['cloud-sea-hut','covered-walk','walled-garden','banyan-market','ox-sugar-mill','free-tea','lantern-market'].includes(s.id)) this.paths.add(gate);
       this.fixtures.push({ key, url, x: px, y: py, ...(STATION[s.id] ? { width } : {}), label: () => s.name, main: true, gate });
       const items = [s.id + '-a', s.id + '-b'], spans = items.map(id => (widths[id] ?? 1) * PER_METER);
       const seats = arrange(gate.at, gate, width, [26, ...spans], (a, b) =>
