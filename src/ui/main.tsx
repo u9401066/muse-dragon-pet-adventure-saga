@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import type { Backend } from '../save/book.ts';
 import { App } from './App.tsx';
 import { Safe } from './Safe.tsx';
+import type { Play } from './usePlay.ts';
 import '../../assets/ui/controls.ts';
 import './game.css';
 import './pack.css';
@@ -24,4 +25,14 @@ function hostBackend(): Backend | undefined {
 }
 
 trackViewport(window);
-createRoot(document.getElementById('root')!).render(<Safe><App backend={hostBackend()} /></Safe>);
+const root = createRoot(document.getElementById('root')!);
+const start = () => root.render(<Safe><App backend={hostBackend()} /></Safe>);
+// 檢查面板另外一包，網址加上 ?debug=1 才下載；平常的網址完全沒有它
+if (new URLSearchParams(location.search).has('debug')) {
+  let now: Play | null = null;
+  const read = () => now;
+  void Promise.all([import('./Peek.tsx'), import('./peek.ts')]).then(([{ Peek }, { record }]) => {
+    record();
+    root.render(<><Safe><App backend={hostBackend()} onPlay={(p) => { now = p; }} /></Safe><Peek read={read} /></>);
+  }, start);
+} else start();

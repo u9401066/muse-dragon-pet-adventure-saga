@@ -16,7 +16,7 @@
   "needs": [
     "done:m7-late-ferry"
   ],
-  "cast": {
+  "cast": { "tilly": "蒂莉", "ada": "艾妲",
     "granny-ink": "汀娜",
     "edd": "埃德",
     "bread-girl": "炘妮",

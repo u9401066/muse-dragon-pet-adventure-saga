@@ -286,8 +286,8 @@
     },
     "a13d": {
       "type": "narration",
-      "text": "兩個人都轉過頭來看你。你想幫披肩太太說話，又想起戴皮帽的人家裡，真的有兩個孩子在咳嗽。你說，我也不知道，你家跟她家不一樣。戴皮帽的人哼了一聲，好像沒有剛才那麼生氣了。",
-      "en": "They both look at you. You want to help her, but his children really are coughing. \"I don't know,\" you say. \"Your two houses are different.\" He seems a little less angry.",
+      "text": "你正想幫披肩太太說話，她自己先停住了。她從籃子裡拿出一小包薑糖，塞到戴皮帽的人手上，說這個給咳嗽的孩子含著，下次你還是應該去。戴皮帽的人哼了一聲，糖倒是收下了。",
+      "en": "You want to help her, but she stops first. She takes a small bag of ginger candy from her basket. \"This is for the children who are coughing,\" she says. \"But next time, you should still go.\" He keeps the candy.",
       "listen": "coughing",
       "next": "a13e"
     },
@@ -552,6 +552,18 @@
       "text": "你想再勸他，又想起第三封信的背面，伊蓮寫的那幾個字。你問他，那你屋子裡有沒有結實的桌子？他愣了一下，說有。你說，風大的時候躲到桌子底下。他點點頭，把門關上了。",
       "en": "You want to ask him again, but you remember Elaine's answer to his letter. \"Do you have a strong table?\" you say. \"If the wind gets bad, go under it.\" He nods and closes the door.",
       "listen": "strong",
+      "next": "b16a"
+    },
+    "b16a": {
+      "type": "narration",
+      "text": "門又開了一條縫，伸出來一隻小手。是他家的大女兒，她把一張摺好的紙塞給你，紙上寫著八個名字，最後一個寫得好小，小到擠在邊邊。",
+      "en": "The door opens again, just a little. His oldest girl gives you a piece of paper. There are eight names on it.",
+      "next": "b16b"
+    },
+    "b16b": {
+      "type": "narration",
+      "text": "「洛克點名的時候，會叫到我們家。」她說得很快，一直回頭看，「我們沒有去，他就會以為我們都不見了。你跟他說，八個都在，在二樓。」說完她把手縮回去，門又關上了。",
+      "en": "\"When Locke calls our names, tell him we are all here. We are upstairs,\" she says. Then she closes the door.",
       "next": "t01"
     },
     "t01": {
@@ -615,6 +627,12 @@
       "text": "戴皮帽的是一家。學人說話的那個年輕人是一家，他的兩個朋友陪他玩了一夜的牌。閃到腰的那一家，是真的走不動。每一家都有自己的理由，你在手札上一家一家寫下來，沒有打勾，也沒有打叉。",
       "en": "Each of the three had a reason. One was still angry, one wanted to play cards, and one had a bad back. You write the reasons in your book, and you do not mark them right or wrong.",
       "listen": "reason",
+      "next": "t03"
+    },
+    "t03": {
+      "type": "tale",
+      "title": "學公雞叫的人",
+      "text": "記到學人說話的那一家，洛克跟井邊的老先生吵起來了。\n\n洛克的簿子上寫著：「沒有上山。」\n\n「他有上山。」老先生用枴杖敲敲地板，「我怎麼上去的？我自己長翅膀飛上去的嗎？是他揹的，從我家門口，一直揹到空地。他還嫌我重。」\n\n「可是天亮我去點名的時候，他不在。」洛克把簿子翻給他看，「我點了兩次，兩次都不在。」\n\n那個年輕人就坐在旁邊鋸木板，頭低低的，假裝沒有聽見。\n\n後來問清楚了，兩個人都沒有說錯。昨天傍晚，他揹著老先生走到空地，把人放下來，擦擦汗，看見大家都在掛燈，就又一個人走下山。\n\n「為什麼不留下來？」你問。\n\n「我在井邊學她講話，學了好幾天。」他抓抓頭，「大家都笑得好大聲。結果我自己坐在那裡，他們就要換過來笑我了。」\n\n「你平常不是最會笑人家？」小龍說。\n\n「所以我才知道啊。」\n\n洛克不肯改簿子。他說，要是寫成「有上山」，下次大家都學他，上去走一圈就回家，屋頂掉下來，算誰的？老先生說，你要是寫「沒有上山」，下次他就不揹了，我這把老骨頭，算誰的？\n\n你拿著手札，筆一直沒有放下去。\n\n這時候有人在後面說話了，是那位年輕的太太，她還裹著席恩的長袍。\n\n「昨天半夜，」她說，「我們躲在桌子底下，外面黑得什麼都看不見。後來我聽見公雞叫。我跟我先生說，天快亮了，再撐一下。又叫了一次，天還是黑的。我還想，這隻雞怎麼那麼笨。」\n\n大家互相看來看去。這一帶的雞，昨天下午就全部帶上山了。\n\n年輕人的耳朵越來越紅。他說，他們家的樓下也進了水，三個人坐在二樓打牌，聽見對面的屋頂飛走了。他們把門打開，水已經到腰，走不出去。他喊那對夫妻的名字，風太大，喊什麼都像在哭。他就想，要學一種很尖、傳得很遠的。\n\n「我學了四十幾次。」他說，「學到後來，我朋友說，不像了，像鴨子。」\n\n「第三次以後，就不太像了。」那位太太說，「可是我一直在等下一次。」\n\n她笑了一下，笑著笑著，用長袍的袖子擦眼睛。她問他：「你叫什麼名字？我住在你對面兩年，只聽過人家叫你『那個學人說話的』。」\n\n「藍尼。」他說。這一次，他用的是自己的聲音。\n\n你把三件事都寫下來了，一件一行。傍晚，揹井邊的老先生上山。天亮點名，不在。半夜，學公雞叫，四十幾次。最前面寫上名字。\n\n洛克看了半天，把他的簿子推過來，請你在「沒有上山」的旁邊，也照這樣抄一遍。他的格子太小，抄不下，他就在紙邊畫了一隻公雞。\n\n「那是鴨子吧？」小龍說。",
       "next": "d03"
     },
     "d03": {

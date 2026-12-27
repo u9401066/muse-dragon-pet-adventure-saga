@@ -76,7 +76,7 @@
     "a08": {
       "type": "narration",
       "text": "那條船畫的是十二個人的線。他們也看見水過線了，可是沒有人肯叫誰下船。船上的人都是鄰居，從小看到大，要叫誰等下一趟？根本沒有下一趟。",
-      "en": "The line was for twelve. They saw the water. But they did not say, \"Get off.\" They were all neighbours. And there was no next boat.",
+      "en": "The line was for twelve. They saw the water. But they did not say, \"Get off.\" They were all neighbors. And there was no next boat.",
       "next": "a09"
     },
     "a09": {
@@ -112,6 +112,12 @@
       "speaker": "dragon",
       "text": "你的眼淚掉進麵裡了。沒關係，拉斯說麵包本來就要加鹽。",
       "en": "There is water from your eyes in the bread. It is all right. Bread needs salt.",
+      "next": "t03"
+    },
+    "t03": {
+      "type": "tale",
+      "title": "麵粉上的村子",
+      "text": "桌子上撒了一層麵粉，等著放麵團。有一個叔叔坐在旁邊，把一隻腳藏在毯子底下，用手指在麵粉上畫了一個方塊。\n\n「我們家的門在這裡，」他說，「會卡住。要先往上抬，再推。」\n\n他太太湊過來看。「你畫錯邊了。門對著海，你把它畫到後面去了。」她擦掉，重新畫一個。\n\n旁邊的人都圍過來了。\n\n「我家在你家後面，我天天聽你們家在推門。」\n\n「中間晒魚網的架子呢？」\n\n「這裡是狗睡覺的地方。」那個很高的哥哥說，「不對，這裡也是。……牠每一家門口都睡過。」\n\n三個方塊，一個架子，還有一條彎彎的路，路上有一個坑，下雨天一定會有人踩進去。大家吵著那個坑在左邊還是右邊，吵了好久。後來老阿嬤把腳伸出來，左腳動一動，右腳動一動，說是左邊，她踩過最多次。\n\n抱鍋子的小女孩站到椅子上，在正中間按了一個手指印。\n\n「井。」她說。\n\n畫好了。大家看著桌子，誰也不敢呼吸，怕把它吹走。\n\n「最上面要寫名字吧，」小水手說，「地圖都有寫。」\n\n叔叔的手指停在麵粉上面，停了一會兒，又縮回來。沒有人催他。\n\n拉斯端著一大盆麵團過來。他看了桌子一眼，把盆子放到地上，自己也坐到地上，就在那裡揉了起來。\n\n「桌子有人在用，」他說，「你們那邊，小聲一點，我的麵要睡覺。」",
       "next": "b01"
     },
     "b01": {
@@ -181,12 +187,24 @@
       ],
       "hint": "從第一趟排到第三趟。",
       "explanation": "第一趟八個，第二趟八個，第三趟三個。八加八再加三，剛好十九個人，一個也沒有少。",
+      "next": "t04"
+    },
+    "t04": {
+      "type": "tale",
+      "title": "船頭的位子",
+      "text": "第一趟船要開了。那個五歲的男孩站在棧道上，不肯走，一直看著你。\n\n「他要跟你說話，」抱鍋子的小女孩說，「你要蹲下來，他才會說。」\n\n你蹲下來。他把嘴巴湊到你的耳朵旁邊，熱熱的，癢癢的。\n\n「燈是我先看到的。」他說。\n\n「那天晚上嗎？」\n\n他點頭。「大人都閉著眼睛。我跟阿嬤說，有燈。阿嬤說，在哪裡？我就用手指，一直指，一直指。」他把手指伸出來給你看，指尖凍得紅紅的，還沒有好。\n\n你說不出話。你把他的手包在你的手裡。\n\n「它叫我們過去。」他說，「可是它沒有說，有石頭。」\n\n海浪拍著棧道。小龍在旁邊，尾巴動也不動。\n\n「對，」你說，「它沒有說。」\n\n「下次要說。」\n\n「好。」\n\n他看看你的臉，好像在看你有沒有騙人。看完了，他把手抽回去，自己走到船頭坐好，坐在那個看得到燈的位子上。大白天，燈沒有點，他還是抬頭看了一下。\n\n小女孩沒有馬上跟過去。她把鍋蓋打開，倒了一點水在拉斯的碗裡，倒得很慢，眼睛一直盯著。\n\n「給你們的，」她說，「不可以煮湯喔。」\n\n拉斯兩隻手捧著那個碗。平常什麼都拿去煮的人，這次找了一個小桶子來裝，蓋子壓了三次。",
       "next": "b09"
     },
     "b09": {
       "type": "narration",
       "text": "小船跑了三趟，漁夫再把空船划回來。前兩趟出發以前，都有一個孩子趴在船邊看線，看完大聲喊：「沒有碰到！」第三趟沒有小孩，換你來喊。",
       "en": "The boat made three trips. Before each trip, a child looked at the line. \"It is dry!\" they shouted. The last trip had no children. So you did it.",
+      "next": "b09b"
+    },
+    "b09b": {
+      "type": "narration",
+      "text": "第三趟要開的時候，拉斯忽然從廚房衝出來，手上抓著一隻小小的襪子，還是溫的。拿槳的老人把它放進帽子裡，帶過去了。過了一會兒，大漁船上有人舉起一隻光溜溜的小腳，對著你們搖。",
+      "en": "Before the last trip, Las ran out with one small sock. It was still warm. The old man took it in his hat. Soon, a small bare foot waved at you from the big boat.",
       "next": "b09a"
     },
     "b09a": {
@@ -290,6 +308,12 @@
       "type": "narration",
       "text": "漁村的人都走了，廚房空得好奇怪。地上掃得乾乾淨淨，十九個碗洗好了，掛成一排。桌上只有你和小龍的兩個碗，拉斯那一碗，還在爐子上，一口也沒有動。",
       "en": "The kitchen was empty now. Nineteen clean bowls were in a line. Las did not eat his soup.",
+      "next": "c01a"
+    },
+    "c01a": {
+      "type": "narration",
+      "text": "大桌子只擦了一半。另外一半還留著那個用手指畫的村子，三個方塊，一個手指印。邊邊有一點糊了。拉斯經過的時候，都會側著身體走。",
+      "en": "Half the table was clean. On the other half, there was still a village in flour. Las walked past it very carefully.",
       "next": "c02"
     },
     "c02": {

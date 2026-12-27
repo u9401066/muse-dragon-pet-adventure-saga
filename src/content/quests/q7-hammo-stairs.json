@@ -14,7 +14,7 @@
   "needs": [
     "done:m7-pass-the-papers"
   ],
-  "cast": {
+  "cast": { "linnie": "林妮",
     "miner-hammo": "哈莫",
     "glenn": "葛蘭",
     "hagen": "哈根",

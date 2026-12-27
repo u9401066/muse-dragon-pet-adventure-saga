@@ -7,6 +7,41 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 **每個場景有哪些人、物件、觸發什麼、還缺哪張圖，看 [`scene-objects.md`](scene-objects.md)**（程式產生，永遠是最新的）。
 **整部作品要畫什麼，看 [`production-list.md`](production-list.md)**（怪物、塔主、場景、人物四張總表，分七批）。本檔是目前這一批的細節。
 
+## 交件規則（2026-12-27 起，每一包都照這個）
+
+查過 `assets/` 裡 3 萬行程式後訂的，理由在 [`audit-structure.md`](audit-structure.md)。
+
+**1. 圖交到 `assets/`，畫法改在原來的程式。**
+新資料夾只放圖和一份 `sheet.ts`（代號、檔案、占格、腳點、窗光）。夾名寫這是什麼，不加編號。
+正例：`assets/map/streets/landmark/`。反例：為了一種新鋪面再開一個帶編號的程式夾。
+
+**2. 程式照性質放。**
+能不能走、會發生什麼：`src/engine/`，不碰 Phaser 和瀏覽器。怎麼畫、怎麼動：`src/ui/world/`。給玩家讀的字：`src/content/`。
+正例：搭船，規則在 `engine/ferry.ts`，船在 `ui/world/ferry.ts`。
+反例：全遊戲共用的字型程式曾經放在 `assets/map/`，已搬到 `src/ui/world/lettering.ts`。
+
+**3. 先找有沒有同樣的東西，用取代，不用疊加。**
+先跑 `bun run modules <檔案>` 看誰在用。新做法接上時，同一次交件就刪掉舊做法。
+正例：新碼頭取代 `wharf()`。反例：身高表四份並存。
+
+**4. 不要在程式裡寫死某個人或某間房子的代號。** 寫進地圖或任務資料。地區用代號找，不用第幾個。
+
+**5. 數字不要手抄。** 圖的寬高、比例、擺放算式都從共用的那一份取得。
+
+**6. 直接改在分支上，不附 `.patch`。** 會撞到別人的檔案時，在開工單說明，由 Claude 接。
+
+**7. 會重跑的工具放 `scripts/`，只跑一次的放 `assets/ref/`。**
+`assets/ref/` 裡的東西不互相依賴，遊戲也不引用。工具要沿用遊戲的規則，不另寫一套。
+反例：`scene-check071` 依賴 `art-review070`。
+
+**8. 測試放在同一夾，檔名 `*.smoke.ts`，提交時會自動跑。** 不要測會隨內容增加的總數。`assets/ref/` 的測試不會自動跑。
+
+**9. 每夾說明一段就好：** 這是什麼、誰在用、怎麼重做。
+
+**交件前跑：** `bun run content`、`bun test ./tests/architecture.smoke.ts`、`bun run precommit`。
+
+架構檢查會自動擋下第一條與「遊戲引用 `assets/ref/`」。其餘靠收件時看。
+
 ## 0.7.0 街景（2026-12-27，最新，請先做第一批）
 
 - **城鎮要看起來真的住了人**：154 張不能進去的房子、圍牆、田地和人群。圖單、規格、先後順序在 [`street-art-list.md`](street-art-list.md)，為什麼這樣定在 [`world-scale.md`](world-scale.md)。分支 `agent/codex/streets-070`。

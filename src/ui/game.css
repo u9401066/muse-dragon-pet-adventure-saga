@@ -14,12 +14,33 @@
 @font-face { font-family: 'Uncial Game'; src: url('./fonts/uncial-game.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Black Game'; src: url('./fonts/black-game.woff2') format('woff2'); font-display: swap; }
 :root { --ink: #3a2817; --soft: #6b5234; --paper: #f5ead0; --deep: #ecdcb4; --red: #8f2d1b; --green: #55652c; --line: 2px solid var(--ink);
-  --kai: 'Kai Game', 'BiauKai', 'DFKai-SB', serif; --song: 'Song Game', 'Kai Game', 'Noto Serif TC', serif; --brush: 'Brush Game', 'Kai Game', serif; --sans: 'Round Game', system-ui, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; color-scheme: light; }
+  color-scheme: light;
+  /* 字型只在這裡排定順序。地圖也從根元素讀取 --kai 和 --sans。 */
+  --kai: 'Kai Game', 'BiauKai', 'DFKai-SB', serif;
+  --sans: 'Round Game', system-ui, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+  --song: 'Song Game', 'Kai Game', 'Noto Serif TC', serif;
+  --brush: 'Brush Game', 'Kai Game', serif;
+  --print: 'Song Text', var(--kai);
+  --sign: 'Sign Game', var(--kai);
+  --learner: Andika, var(--sans);
+  --sea: Georgia, 'Noto Serif', 'Droid Serif', 'Times New Roman', serif;
+  --quint: 'Quint Game', var(--song);
+  --vibes: 'Vibes Game', Georgia, serif;
+  --mono: monospace;
+  --offline-serif: 'BiauKai', 'DFKai-SB', 'Noto Serif TC', serif;
+  /* 盧恩會與一般文字混排，依題目或範例另接 --sans 或 --kai。 */
+  --rune: 'Rune Game';
+  --seal: 'Seal Game', var(--kai);
+  --uncial: 'Uncial Game', serif;
+  --black: 'Black Game', serif;
+  --li: 'Moe Li', var(--kai);
+}
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; background: #2a1d12; overflow: hidden; overscroll-behavior: none; }
+html, body { font-family: var(--sans); margin: 0; height: 100%; background: #2a1d12; overflow: hidden; overscroll-behavior: none; }
 .phone { position: relative; width: 100%; max-width: 480px; height: 100dvh; margin: 0 auto; overflow: hidden; background: var(--deep); color: var(--ink); font: 17px/1.7 var(--sans); -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
 .stage { position: absolute; inset: 0; } .stage canvas { display: block; }
 .phone p, .phone h1, .phone h2 { margin: 0; } h1, h2 { font-family: var(--kai); line-height: 1.35; text-wrap: balance; } h2 { font-size: 24px; }
+input, textarea, select { font-family: inherit; }
 button { font: inherit; color: inherit; touch-action: manipulation; cursor: pointer; } button:disabled { cursor: default; }
 :focus-visible { outline: 3px solid #2f6a8c; outline-offset: 2px; }
 .soft, .count { color: var(--soft); font-size: 15px; }
@@ -52,7 +73,7 @@ article { padding: 12px 0; border-bottom: 1px solid #3a281755; } .sheet.map { pa
 
 .toast { position: absolute; left: 50%; top: calc(8px + env(safe-area-inset-top)); transform: translateX(-50%); z-index: 12; width: max-content; max-width: 90%; padding: 6px 16px; background: var(--ink); color: #fbf4dc; border-radius: 6px; font-weight: 700; font-size: 16px; pointer-events: none; animation: rise .3s ease-out; } @keyframes rise { from { opacity: 0; } } .toast.low { top: auto; bottom: calc(92px + env(safe-area-inset-bottom)); }
 .got { font-weight: 700; color: var(--green); }
-.carry { display: grid; gap: 8px; } .carry p, .carry h3 { margin: 0; } .carry textarea { width: 100%; font: 13px/1.5 monospace; padding: 8px; border: var(--line); border-radius: 6px; background: #fffaf0; color: inherit; word-break: break-all; user-select: text; -webkit-user-select: text; }
+.carry { display: grid; gap: 8px; } .carry p, .carry h3 { margin: 0; } .carry textarea { width: 100%; font: 13px/1.5 var(--mono); padding: 8px; border: var(--line); border-radius: 6px; background: #fffaf0; color: inherit; word-break: break-all; user-select: text; -webkit-user-select: text; }
 .book { display: flex; gap: 8px; align-items: center; } .book > .go { flex: 1; text-align: left; line-height: 1.45; } .book .go b, .book .go span { display: block; } .book .go span { font-size: 14px; font-weight: 400; } .book .quiet { padding: 8px 14px; font-size: 15px; } .book p { flex: 1; line-height: 1.5; font-size: 15px; } .book p b { display: block; } .danger { color: var(--red); border-color: var(--red); }
 .nest .scroll > * + * { margin-top: 10px; } .den { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 10px 8px 12px; background: radial-gradient(#fffaea, var(--deep)); border-radius: 6px; } .den img { height: min(28vh, 230px); max-width: 100%; object-fit: contain; } .den p { font-family: var(--kai); font-size: 18px; min-height: 1.7em; } .hop { animation: hop .5s ease-out; } @keyframes hop { 30% { transform: translateY(-14px) rotate(-3deg); } 60% { transform: none; } 75% { transform: translateY(-6px) rotate(2deg); } }
 .nest h2 small { margin-left: 10px; font: 700 17px var(--sans); color: var(--soft); } .nest h3 { margin: 0 0 6px; font: 700 18px/1.5 var(--kai); } .need { display: grid; grid-template-columns: 42px 1fr 72px; gap: 10px; align-items: center; font-size: 15px; line-height: 1.4; } .need i { height: 14px; border: 1.5px solid var(--ink); border-radius: 4px; background: #fffaea; overflow: hidden; } .need i b { display: block; height: 100%; background: var(--green); transition: width .35s; } .need i b.low { background: var(--red); } .need span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -89,7 +110,7 @@ article { padding: 12px 0; border-bottom: 1px solid #3a281755; } .sheet.map { pa
 .found { font: inherit; color: inherit; display: block; width: 100%; padding: 12px 2px; border: 0; border-bottom: 1px solid #3a281744; background: none; text-align: left; line-height: 1.5; } .found > span { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; } .found b { font-family: var(--kai); font-size: 20px; } .found > span + span { color: var(--soft); font-size: 15px; } .found small { flex: none; }
 
 /* 海語讀物 */
-.letter.sea h2, .sea .scroll p[lang=en] { font-family: Georgia, 'Noto Serif', 'Droid Serif', 'Times New Roman', serif; } .sea .scroll p[lang=en] { line-height: 1.75; } .sea .scroll p.verse { margin-left: 0; padding-left: 0; border-left: 0; } .sea .scroll .zh { font-size: calc(17px * var(--t)); line-height: 1.75; margin: -6px 0 1.3em; padding-left: 10px; border-left: 3px solid #c9b68a; color: #4d3a20; }
+.letter.sea h2, .sea .scroll p[lang=en] { font-family: var(--sea); } .sea .scroll p[lang=en] { line-height: 1.75; } .sea .scroll p.verse { margin-left: 0; padding-left: 0; border-left: 0; } .sea .scroll .zh { font-size: calc(17px * var(--t)); line-height: 1.75; margin: -6px 0 1.3em; padding-left: 10px; border-left: 3px solid #c9b68a; color: #4d3a20; }
 .aids { display: flex; flex-wrap: wrap; gap: 6px; } .aids:empty { display: none; } .aids .quiet { flex: 1 0 auto; width: auto; margin: 0; padding: 4px 10px; } .phone .aids .quiet.on { background: var(--ink); color: #fbf4dc; }
 
 /* 配音、對證、排序、聽寫 */
@@ -337,17 +358,17 @@ details.done { margin-top: 14px; } details.done summary { cursor: pointer; min-h
 /* 問題和題目一樣，用課本的字形 */
 .phone h2.ask { font-family: var(--kai); font-weight: 700; }
 /* 誰寫的、寫在什麼上面（src/ui/hand.ts、docs/fonts.md） */
-.letter.print .scroll p { font-family: 'Song Text', var(--kai); font-weight: 500; }
-.letter .sign { display: block; text-align: right; text-indent: 0; padding-right: .4em; font: calc(29px * var(--t))/1.5 'Sign Game', var(--kai); color: #3b2a4a; }
-.letter .script { display: block; text-indent: 0; font: calc(30px * var(--t))/1.35 'Vibes Game', Georgia, serif; color: #2c3f63; } .letter p:last-of-type .script { padding-left: 30%; }
-.letter.ship h2 { font-family: 'Quint Game', var(--song); font-weight: 400; font-size: 27px; }
+.letter.print .scroll p { font-family: var(--print); font-weight: 500; }
+.letter .sign { display: block; text-align: right; text-indent: 0; padding-right: .4em; font: calc(29px * var(--t))/1.5 var(--sign); color: #3b2a4a; }
+.letter .script { display: block; text-indent: 0; font: calc(30px * var(--t))/1.35 var(--vibes); color: #2c3f63; } .letter p:last-of-type .script { padding-left: 30%; }
+.letter.ship h2 { font-family: var(--quint); font-weight: 400; font-size: 27px; }
 .veil { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; }
 .on-notice .veil { padding: 9px 11px; background: linear-gradient(100deg, #7a5532, #936a41 40%, #6d4a2a); border-radius: 5px; box-shadow: inset 0 0 0 1px #4d3219; } .on-notice .veil .scroll { padding: 8px 10px; background: #f6e8c4; border-radius: 2px; }
 .on-stone .veil { padding: 8px 14px; background: linear-gradient(160deg, #dcd8cc, #c6c1b3 55%, #d5d0c2); border: 1px solid #8d887a; border-radius: 12px 9px 14px 8px; } .on-stone .veil p { color: #35322b; text-shadow: 0 1px 0 #fffb; }
 .on-slate .veil { padding: 8px 14px; background: linear-gradient(170deg, #3a4344, #2c3435); border: 6px solid #8a6237; border-radius: 6px; } .on-slate .veil p { color: #f3f1e6; } .on-slate .veil .verse { border-color: #f3f1e666; } .on-slate .veil .term { color: #ffe2a0; }
 :is(.on-stone, .on-slate, .on-notice) .veil .verse { margin-left: 0; padding-left: 0; border-left: 0; }
 /* 讀懂的瞬間：由上往下，看不懂的字退掉，讀得懂的浮上來 */
-.old-ink { position: absolute; inset: 0; pointer-events: none; overflow: hidden; } .old-ink b { font-family: 'Seal Game'; font-weight: 400; color: #6d3a26; } .old-ink span { filter: blur(3.5px); opacity: .6; }
+.old-ink { position: absolute; inset: 0; pointer-events: none; overflow: hidden; } .old-ink b { font-family: var(--seal); font-weight: 400; color: #6d3a26; } .old-ink span { filter: blur(3.5px); opacity: .6; }
 .veil.east .scroll, .veil.lost .scroll { -webkit-mask: linear-gradient(#000 0 38%, #0000 62%) 0 100%/100% 300% no-repeat; mask: linear-gradient(#000 0 38%, #0000 62%) 0 100%/100% 300% no-repeat; animation: read-in 2.4s .5s ease-in-out both; }
 .veil.east .old-ink { -webkit-mask-image: linear-gradient(#0000 0 38%, #000 62%); mask-image: linear-gradient(#0000 0 38%, #000 62%); }
 @keyframes read-in { to { -webkit-mask-position: 0 0; mask-position: 0 0; } }

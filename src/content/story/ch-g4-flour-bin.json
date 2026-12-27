@@ -88,7 +88,7 @@
     "a07d": {
       "type": "narration",
       "text": "爐子旁邊坐著一隻灰色的胖貓。小水手說牠就叫船長，因為每次有人喊「船長」，牠都比真的船長先到。",
-      "en": "A fat grey cat sat by the fire. Its name was Captain. When people called the captain, the cat always came first.",
+      "en": "A fat gray cat sat by the fire. Its name was Captain. When people called the captain, the cat always came first.",
       "next": "a08"
     },
     "a08": {
@@ -249,8 +249,8 @@
     },
     "b06": {
       "type": "narration",
-      "text": "希爾薇拿出手札翻了翻。九月，船廠拿走礦場的坑木和麵粉。衡塔知道了，就把要給船廠的糧扣下來。船廠沒有東西吃，就來找晚鐘號。",
-      "en": "Sylvie opened her notebook. The ship builders took wood and flour from the mine. So the Scale Tower stopped their food. Then the ship builders came here.",
+      "text": "你拿出手札翻了翻。九月，船廠拿走礦場的坑木和麵粉。衡塔知道了，就把要給船廠的糧扣下來。船廠沒有東西吃，就來找晚鐘號。",
+      "en": "You opened your notebook. The ship builders took wood and flour from the mine. So the Scale Tower stopped their food. Then the ship builders came here.",
       "next": "b07"
     },
     "b07": {
@@ -276,8 +276,8 @@
     },
     "b09a": {
       "type": "narration",
-      "text": "你幫他們一個一個想。礦場沒有做錯事，卻少了木頭和麵粉。衡塔生氣了，就把船廠的糧扣下來。船廠的人餓了兩天，拉斯把麵粉給了他們。你想了一圈，低頭看看自己的碗，晚餐還是海帶。",
-      "en": "You thought about it. The mine did nothing wrong. The Scale Tower was angry about the wood. The builders were hungry. Las was kind. Then you looked at your bowl. Dinner was still seaweed.",
+      "text": "你想幫他們找出是誰不對。礦場沒有做錯事，船廠的人是真的餓了，拉斯看到他們的臉，也不能不給。你想了一圈，低頭看看自己的碗，晚餐還是海帶。",
+      "en": "You wanted to know who was wrong. The mine did nothing wrong. The builders were really hungry. Las saw their faces, so he had to help. Then you looked at your bowl. Dinner was still seaweed.",
       "next": "b09b"
     },
     "b09b": {
@@ -304,8 +304,8 @@
     },
     "b11": {
       "type": "narration",
-      "text": "你帶著木牌去問人。賣東西的芬恩剛把布蓋在貨架上，看見你走過來，指指那塊布。",
-      "en": "You asked Finn. He sold things on the island. He just put a cloth over his shop.",
+      "text": "你帶著木牌去問人。芬恩也在這裡！他說七井的鍋子賣完了，換來海邊擺攤，今天早上先搭漁船過來的。他剛把布蓋在貨架上，看見你走過來，指指那塊布。",
+      "en": "You asked Finn. Yes, Finn was here, too! He had no more pots to sell at the mine, so he came to the sea on a fishing boat this morning. He just put a cloth over his shop.",
       "next": "b12"
     },
     "b12": {
@@ -544,7 +544,7 @@
     "d14": {
       "type": "narration",
       "text": "小水手的灰貓從座位上站起來，伸了一個懶腰，跳回甲板。沒有人笑，大家好像都覺得這樣才對。",
-      "en": "The grey cat stood up. It jumped back to the ship. No one laughed.",
+      "en": "The gray cat stood up. It jumped back to the ship. No one laughed.",
       "next": "d14a"
     },
     "d14a": {

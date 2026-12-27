@@ -4822,6 +4822,27 @@
 - 衣著：舊的騎兵短外套，斜背著信筒
 - 地圖：正面立牌一張（先借用 `sailor`）
 - 外觀：`a dutiful courier rider of forty, neat short beard, pale hat line on his forehead, old cavalry jacket, a sealed document tube on a strap`
+### 漢姆 `ham`
+〈衡塔〉。榆林鎮來排隊的人，家裡四個人，第四十六圈的圈長。一張紙自己簽兩次的那一位。出場：`m6-eighty-rings`。三十八歲，男，1.74 公尺。
+- 臉與髮：長方臉，兩道眉毛快要連在一起，深褐色短鬍子，額頭有三條橫的皺紋
+- 衣著：深綠色厚布外套，手肘補過，釦子全部扣好，連最上面那一顆也扣
+- 隨身物：一張摺過很多次的紙，兩隻手擋在前面
+- 姿態與脾氣：不相信陌生人，講話衝，講的都是真的；數東西很仔細，會數兩次
+- 關係：前年鎮上被外地來的人騙走十八袋麥子，錢到現在沒有拿到
+- 立繪：需要，三種表情（平常、生氣、難過）
+- 地圖：不上地圖，只有臺詞
+- 外觀：`a wary medieval farmer of thirty-eight, long rectangular face, thick eyebrows nearly meeting, short dark brown beard, three deep forehead lines, dark green heavy cloth coat with patched elbows buttoned to the very top, shielding a much-folded blank sheet of paper with both hands`
+
+### 七井來的太太 `well-wife`
+〈衡塔〉。七井礦工的太太，在自己鎮的牆上寫「每一袋都少一勺」的那一位。跟米菈的媽媽不是同一個人。出場：`m6-own-walls`。四十三歲，女，1.58 公尺。
+- 臉與髮：寬下巴，嘴唇抿得很緊，黑褐色頭髮編成一條粗辮子盤在頭上，有幾根白的
+- 衣著：磚紅色粗布衣，袖口磨出毛邊，深灰圍裙，鞋子上有洗不掉的紅土
+- 隨身物：一小塊木炭，手指頭都是黑的
+- 姿態與脾氣：話不多，說出口就不收回去；肯聽別人講完，聽完會自己改
+- 關係：先生大歉收那年把自己的份讓給她，下坑的時候頭昏，摔斷三根肋骨；跟達克同一個礦場，講話不客氣
+- 立繪：需要，三種表情（平常、生氣、溫柔）
+- 地圖：不上地圖，只有臺詞
+- 外觀：`a stubborn medieval miner's wife of forty-three, broad jaw, firmly pressed lips, dark brown hair with a few grey strands in a thick braid wound around her head, brick-red coarse wool dress with frayed cuffs, dark grey apron, red clay on her shoes, a small stick of charcoal in blackened fingers`
 
 ## 六年級支線的新人物
 

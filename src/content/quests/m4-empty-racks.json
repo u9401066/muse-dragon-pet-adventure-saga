@@ -124,7 +124,7 @@
     "a01": {
       "type": "narration",
       "text": "院子裡停了四輛車，馬的鼻子噴著白氣。幾個你沒有看過的人，穿著乾淨的灰衣服，把倉庫裡的紙一捆一捆搬出來，搬得很輕，一張也沒有掉。",
-      "en": "Four carts are in the yard. Men in grey carry the paper out.",
+      "en": "Four carts are in the yard. Men in gray carry the paper out.",
       "listen": "carry",
       "next": "a02"
     },
@@ -146,6 +146,12 @@
       "type": "narration",
       "text": "念給羊聽過，師傅說要先放旁邊的那一疊，也搬上車了。羊跟在搬的人後面，一路說：「不！不！」那個人停下來，很客氣地讓牠先過，然後繼續搬。",
       "en": "The sheep says, \"No! No!\" But they do not stop.",
+      "next": "a04a"
+    },
+    "a04a": {
+      "type": "narration",
+      "text": "牆上那張〈為什麼要留〉沒有人拿，寫得滿滿的，還在上面。壓紙的扁石頭滾到地上，大學徒蹲下去，把它撿起來，握在手裡。",
+      "en": "The list is still on the wall. The sheets are gone. The big girl picks up the stone and holds it.",
       "next": "a05"
     },
     "a05": {
@@ -302,7 +308,13 @@
     "b02": {
       "type": "narration",
       "text": "一個穿灰衣服的人站在她面前，彎著腰，手上拿著一張單子，用鉛筆在上面打勾。他的聲音很溫和。",
-      "en": "A man in grey talks to her. His voice is kind.",
+      "en": "A man in gray talks to her. His voice is kind.",
+      "next": "b02a"
+    },
+    "b02a": {
+      "type": "narration",
+      "text": "他問諾拉坐車會不會頭暈，又問她冷不冷，把自己的圍巾拿下來，鋪在木板上，說這樣比較好坐。鋪好了，他再低頭看單子，一項也沒有漏掉。",
+      "en": "He is kind to her. He puts his own scarf on the seat for her. Then he looks at his list again.",
       "next": "b03"
     },
     "b03": {
@@ -387,7 +399,7 @@
     "c03": {
       "type": "narration",
       "text": "牠落在路中間，張開翅膀，把整條路都擋住了。原來牠每天看著舊紙一車一車來，刮乾淨，一車一車走。今天沒有刮就走，牠以為是要拿去丟掉。",
-      "en": "It stands in the road. It thinks the paper is rubbish.",
+      "en": "It stands in the road. It thinks the paper is trash.",
       "next": "c04"
     },
     "c04": {
@@ -644,6 +656,51 @@
       "speaker": "dragon",
       "text": "我的石頭不在。……她帶走了。",
       "en": "My stone is not here. ... She took it.",
+      "next": "d18a"
+    },
+    "d18a": {
+      "type": "narration",
+      "text": "大學徒站在門口，抱著一疊字帖，眼睛腫腫的。月底的字帖今天要送去學校，她幫忙再數一次，數到一半，裡面掉出一張摺好的小紙。",
+      "en": "The big girl is at the door. She has the copy sheets for the school. A small paper fell out of them.",
+      "next": "d18b"
+    },
+    "d18b": {
+      "type": "line",
+      "speaker": "girl",
+      "expr": "sad",
+      "text": "她寫給師傅的。……我看了。你也看。",
+      "en": "She wrote it to the master. ... I read it. You read it, too.",
+      "next": "t04"
+    },
+    "t04": {
+      "type": "tale",
+      "title": "夾在字帖裡的紙",
+      "text": "師傅：\n\n　　月底的字帖抄好了，我的兩百張，都抄了兩遍。大家的我也順便對過，有幾張改了，寫在這裡。\n\n　　大學徒的第十二張，把「中午」寫成「中牛」，已經改好了。\n\n　　大學徒的第三十一張漏了一行，我補在旁邊。她那天牙齒痛，請不要說是她。\n\n　　小學徒的第八張，「紙」寫得太大，壓到隔壁的字。我沒有改。他寫得很高興，請師傅自己跟他說。\n\n　　凱雅的第五張，格子畫歪了，我重畫過。她剪紙剪得很直，只有格子不直。\n\n　　我的第一百四十張，少寫了一個「等」。我抄的時候在想別的事，對不起，已經補上去了。\n\n　　大學徒每個月都會錯兩、三張，我都有改。她不知道，所以不用告訴她。\n\n　　靠窗第二個夾子鬆了，皮會掉下來。碗我今天數了三次，都是十個。\n\n　　明天早上，我有一件事要跟師傅說。我會自己去說。……我會自己去說。\n\n　　　　　　　　　　　諾拉　五月八日晚上",
+      "glossary": [
+        {
+          "word": "字帖",
+          "meaning": "給人照著練習寫字的本子"
+        }
+      ],
+      "next": "d18c"
+    },
+    "d18c": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "我一直以為，我從來不會抄錯。",
+      "en": "I always thought I never made mistakes.",
+      "next": "d18d"
+    },
+    "d18d": {
+      "type": "narration",
+      "text": "她把那張小紙摺好，放進圍裙的口袋，跟粉筆放在一起。走到門口，她又回來，把諾拉的椅子推進桌子底下，推到剛剛好的地方。",
+      "en": "She puts the paper in her pocket. At the door, she turns around. She comes back and puts Nora's chair under the desk.",
+      "next": "t05"
+    },
+    "t05": {
+      "type": "tale",
+      "title": "第十個碗",
+      "text": "傍晚收工，海瑟洗碗，洗到最後少了一個。她抬頭數人，也少了一個。小學徒不見了。\n\n大家提著燈分頭去找。你和小龍跟著希爾薇，沿著輪子的印子往前走，走過橋，走過三棵柳樹，天都黑了，才看見路邊有一團白白的東西。那是他的圍裙。小學徒坐在石頭上，懷裡抱著諾拉的碗。\n\n「我想，車子上面那麼重，一定走得很慢，」他說，「我走快一點，就追得上。她還沒有喝粥。」\n\n「粥呢？」小龍問。\n\n小學徒低頭看看碗。\n\n「裝得太滿了，我走一步，它就灑一步，我只好先喝一口。走到那棵樹，又喝一口。」他吸了吸鼻子，「後來就沒有了。可是碗也要拿給她呀，她每天都要數的。」\n\n路的前面黑黑的，連輪子的聲音都沒有。你蹲下來，看見他的鞋子裡都是沙，兩隻腳跟都磨破了。\n\n「她會不會以為，我們都不要她了？」他問。\n\n你想說不會。你張開嘴，發現自己不知道。\n\n希爾薇蹲下來，把小學徒背在背上，往回走。小龍把碗頂在頭上，剛好卡在兩支角的中間。走了好久，看得見紙坊的燈了。海瑟站在橋頭，沒有罵人，把小學徒接過去，在他的鼻子上擦了一把。\n\n那個碗洗好，放回架子上。小學徒站在前面，用手指一個一個點過去。\n\n「十個。」他說。\n\n他又從頭點了一遍。\n\n「……十個。」",
       "next": "ch02"
     },
     "ch02": {

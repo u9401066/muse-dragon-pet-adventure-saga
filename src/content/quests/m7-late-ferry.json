@@ -16,7 +16,7 @@
   "needs": [
     "done:m7-blue-door"
   ],
-  "cast": {
+  "cast": { "tilly": "蒂莉",
     "edd": "埃德",
     "cora": "珂拉",
     "granny-ink": "汀娜"

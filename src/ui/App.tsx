@@ -6,6 +6,7 @@ import { nextStop } from '../engine/quest.ts';
 import { taipeiDate } from '../save/actions.ts';
 import type { Backend } from '../save/book.ts';
 import type { SaveData } from '../save/types.ts';
+import { useEffect } from 'react';
 import { Arrive } from './Arrive.tsx';
 import { sound } from './audio.ts';
 import { content, homeZone, journey, quests, stoneAt, zones } from './content.ts';
@@ -77,6 +78,18 @@ function Overlays({ play, save }: { play: Play; save: SaveData }) {
     case 'shop': return <Shop shop={content.shop(o.id)!} zone={zone.id} save={save} onClose={close}
       act={(a) => { const r = act(a); if (a.type === 'haggle') cheer(r.gains); return r; }} />;
     case 'forge': return <Forge save={save} act={act} onClose={close} />;
+    case 'ferry': {
+      const { destination, guided, choose } = o.offer;
+      const answer = (board: boolean) => { choose(board); close(); };
+      return <section className="sheet low" role="dialog" aria-labelledby="ferry-heading">
+        <h2 id="ferry-heading">三燈灣航線</h2>
+        <p>要搭船往{destination}嗎？{guided ? '船會沿著航線前進，推動搖桿就能自己掌舵。' : '上船後，推動搖桿就能掌舵。'}</p>
+        <div className="row">
+          <button type="button" className="quiet" onClick={() => answer(false)}>留在岸上</button>
+          <button type="button" className="go" onClick={() => answer(true)}>搭船</button>
+        </div>
+      </section>;
+    }
     case 'survey': return <Survey play={play} o={o} />;
     case 'hearts': return <Hearts save={save} today={taipeiDate(new Date())} at={o.at} won={o.won} onAt={(at) => show({ kind: 'hearts', at, won: false })}
       onEnter={battle.descend} onClose={() => turn('nest')} />;
@@ -99,10 +112,11 @@ function Overlays({ play, save }: { play: Play; save: SaveData }) {
 }
 
 /** backend：由外層提供存檔位置（Muse space）；沒有就自動選帳號或瀏覽器 */
-export function App({ backend }: { backend?: Backend | undefined }) {
+export function App({ backend, onPlay }: { backend?: Backend | undefined; /** 檢查面板用（main.tsx），平常沒有 */ onPlay?: ((play: Play) => void) | undefined }) {
   const play = usePlay(backend), { shelf, notice, walk, trip, cover, pages, aims, overlay: o, show } = play;
   const { book, save, act } = shelf, { toast, wait } = notice, { free } = trip, { heed, scene, panel, missed } = pages;
   const { world, where, zone, near, guiding } = walk;
+  useEffect(() => onPlay?.(play));
   const desk = deskOf(play), tipped = !!save?.progress.flags.includes(TIP);
   // 有提示、帶路、對手或任務就在手邊時，路上的話都讓開
   const hush = !free || wait || guiding || toast || scene.alone || scene.early || near?.kind === 'foe' || (near && near.id === aims?.guide) || !tipped;

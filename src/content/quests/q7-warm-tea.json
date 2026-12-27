@@ -14,7 +14,7 @@
   "needs": [
     "done:m7-dragon-recites"
   ],
-  "cast": {
+  "cast": { "hagen": "哈根",
     "rhodes": "羅德",
     "elaine": "伊蓮",
     "glenn": "葛蘭"

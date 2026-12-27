@@ -26,3 +26,19 @@ test('直式圖先填滿畫面，寬、窄手機的運鏡全程不露黑邊', ()
     }
   }
 });
+
+test('開場的封面、標語、旁白與書頁用楷體，街景浮字用宋體，縮好的字型沒有漏字', async () => {
+  const { GAME } = await import('../src/ui/game.ts');
+  const read = async (name: string) => new Set(await Bun.file(`${import.meta.dir}/../src/ui/fonts/${name}.txt`).text());
+  const kai = await read('chars'), song = await read('titles');
+  const missing = new Set<string>();
+  function check(text: string, chars: Set<string>) {
+    for (const c of text) if (/[\u3400-\u9fff]/.test(c) && !chars.has(c)) missing.add(c);
+  }
+  check(GAME.name + GAME.tagline, kai);
+  for (const shot of SHOTS) {
+    check(shot.say, kai);
+    for (const word of shot.words ?? []) check(word.text, shot.gone ? song : kai);
+  }
+  expect([...missing]).toEqual([]);
+});

@@ -47,7 +47,7 @@ function inscription(src: string) {
   }
   if (src.includes('q4-master-lost-voice--d06.')) return {
     alt: '墨跡在草地上聚成一個金色的「問」字。',
-    ink: <text x="527" y="440" textAnchor="middle" fill="#ffe5a0" fontSize="280" style={{ fontFamily: 'var(--brush, var(--kai))', textShadow: '0 0 18px #ffc55a' }}>問</text>,
+    ink: <text x="527" y="440" textAnchor="middle" fill="#ffe5a0" fontSize="280" style={{ fontFamily: 'var(--brush)', textShadow: '0 0 18px #ffc55a' }}>問</text>,
   };
   if (src.includes('q4-missing-dictionary--d07.')) return {
     alt: '妮可摸著椅背補板上刻得很深的「妮可」兩字。',
@@ -57,13 +57,13 @@ function inscription(src: string) {
   if (src.includes('q4-thirty-seven-names--d02.')) return {
     alt: '戴夫歪著頭看車篷，整面只寫著「戴夫」兩字。',
     ink: <text x="540" y="273" textAnchor="middle" fill="#36241c" opacity=".9" fontSize="226" fontWeight="bold"
-      style={{ fontFamily: 'var(--sign, var(--kai))' }}>戴夫</text>,
+      style={{ fontFamily: 'var(--sign)' }}>戴夫</text>,
   };
   if (src.includes('q5-upside-down-boat--e05.')) {
     // 只在排完句子、船靠近以後顯示。文字取自同篇 m01 的六張紙條。
     const lines = ['SAM! My half of the boat is finished.', 'First, please stop the ship for one hour.', 'Then Hella and I will come out to you.'];
     return { alt: '撐起的帆布上寫著「' + lines.join(' ') + '」', ink:
-      <g fill="#352119" textAnchor="middle" fontSize="46" fontWeight="bold" style={{ fontFamily: 'var(--learner, Andika, sans-serif)' }}>
+      <g fill="#352119" textAnchor="middle" fontSize="46" fontWeight="bold" style={{ fontFamily: 'var(--learner)' }}>
         {lines.map((line, i) => <text key={line} x="539" y={378 + 88 * i} textLength={line.length * 20} lengthAdjust="spacingAndGlyphs">{line}</text>)}
       </g> };
   }

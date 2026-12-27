@@ -36,7 +36,7 @@
       "type": "line",
       "speaker": "las",
       "text": "要白的，不要灰的。買以前先拍一拍袋子。裡面要是有蟲，牠會自己出來跟你打招呼！",
-      "en": "Buy the white flour, not the grey one. Hit the bag first. Is there a bug in it? It will say hello!",
+      "en": "Buy the white flour, not the gray one. Hit the bag first. Is there a bug in it? It will say hello!",
       "next": "a03"
     },
     "a03": {
@@ -547,7 +547,7 @@
     "d05": {
       "type": "narration",
       "text": "第三趟載人。你、希爾薇和芬恩剛才坐空船過去，幫忙綁好最後幾箱東西。你們三個、兩個漁夫、芬恩那箱貨，剛好六份，加上划船的兩個，水正好停在白線上。這時候，箱子後面走出一隻灰貓。",
-      "en": "You, Sylvie and Finn went back to help. Now it was time to go home. There were you three, two fishermen, and one box. The water was just on the line. Then a grey cat came out.",
+      "en": "You, Sylvie and Finn went back to help. Now it was time to go home. There were you three, two fishermen, and one box. The water was just on the line. Then a gray cat came out.",
       "next": "d06"
     },
     "d06": {
@@ -619,8 +619,8 @@
     },
     "e05": {
       "type": "narration",
-      "text": "門縫底下，有一條細細的光。光裡有一個影子走過來，停住了，又走回去。你坐起來揉揉眼睛。那扇門後面，有人。",
-      "en": "There was a thin light under the door. A shadow moved there. It stopped, and it went back. Someone was behind that door.",
+      "text": "門縫底下，有一條細細的光。光裡有一個影子走過來，停住了，又走回去。你坐起來揉揉眼睛。你上船十幾天了，第一次看見那裡亮著燈。那扇門後面，真的有人。",
+      "en": "There was a thin light under the door. A shadow moved there. It stopped, and it went back. You never saw a light there before. Someone really was behind that door.",
       "next": "b99"
     },
     "b99": {

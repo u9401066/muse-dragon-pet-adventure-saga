@@ -7,7 +7,8 @@
  * 新增模組時同步更新下方對照表（先做後報標記）。
  */
 import { execSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
+import { dirname } from 'node:path';
 import { checkChanged } from '../assets/map/aisles/changed.ts';
 
 interface Rule {
@@ -65,10 +66,26 @@ const RULES: Rule[] = [
   { pattern: /^(src\/content\/|tests\/wording)/, label: '用詞與年份', tests: ['./tests/wording.smoke.ts'] },
   { pattern: /^(src\/content|assets)\//, label: '內容', tests: ['./tests/content.smoke.ts', './tests/objects.smoke.ts', './tests/zone.smoke.ts', './tests/quest.smoke.ts', './tests/trace.smoke.ts', './tests/reading.smoke.ts'], validateJson: true },
   { pattern: /^src\/content\/(readings\/|schema)/, label: '書庫', tests: ['./tests/reading.smoke.ts'] },
+  { pattern: /^(src|assets|scripts\/modules)[/.].*tsx?$/, label: '模組界線', tests: ['./tests/architecture.smoke.ts'] },
   { pattern: /^daemon\//, label: 'daemon', tests: ['./tests/engine.smoke.ts'] },
+  { pattern: /^(scripts\/(doctor|assets)|src\/ui\/([Pp]eek|main|App)|assets\/(runtime\/monitor|ref\/(scene-check071|art-review070))|tests\/doctor)/, label: '健康檢查與檢查面板', tests: ['./tests/doctor.smoke.ts', './assets/runtime/monitor.smoke.ts'] },
   // 共用型別/schema 變更：受影響模組全部（仍不跑無關模組）
   { pattern: /^(package\.json|tsconfig\.json)$/, label: '共用設定', tests: ['./tests/engine.smoke.ts', './tests/save.smoke.ts'] },
 ];
+
+/**
+ * 不必登記就會跑的測試：改到的測試檔本身，以及 assets/ 裡離那個檔最近的測試（同一夾，沒有就往上找）。
+ * assets/ref 是一次性的稽核，內容改版後本來就會過期，不在這裡跑。
+ */
+function nearby(file: string): string[] {
+  if (/\.(smoke|edge)\.ts$/.test(file) && !file.startsWith('assets/ref/')) return existsSync(file) ? ['./' + file] : [];
+  if (!/^assets\/(?!ref\/)/.test(file)) return [];
+  for (let dir = dirname(file); dir.includes('/'); dir = dirname(dir)) {
+    const found = existsSync(dir) ? readdirSync(dir).filter((f) => /\.(smoke|edge)\.ts$/.test(f)) : [];
+    if (found.length) return found.map((f) => `./${dir}/${f}`);
+  }
+  return [];
+}
 
 function stagedFiles(): string[] {
   try {
@@ -93,6 +110,7 @@ const tests = new Set<string>();
 const labels = new Set<string>();
 const contentJson = new Set<string>(); // 只驗題庫/劇本檔，不含課綱、schema、存檔等其他 JSON
 for (const file of codeFiles) {
+  nearby(file).forEach((t) => tests.add(t));
   for (const rule of RULES) {
     if (rule.pattern.test(file)) {
       labels.add(rule.label);
@@ -104,8 +122,8 @@ for (const file of codeFiles) {
 
 console.log(`[precommit] 變更模組：${[...labels].join('、') || '（未對照，僅 typecheck）'}`);
 
-// 1) 增量 typecheck（草稿版先全專案 tsc，模組長大後再縮小範圍）
-execSync('bun x tsc --noEmit', { stdio: 'inherit' });
+// 1) 增量 typecheck：上次的結果留在 precommit.tsbuildinfo（不進 git），只重查有變的檔和受牽連的檔
+execSync('bun x tsc --noEmit --incremental --tsBuildInfoFile precommit.tsbuildinfo', { stdio: 'inherit' });
 
 // 2) 題庫/內容 JSON schema 驗證（只驗變更檔）
 if (contentJson.size > 0) {

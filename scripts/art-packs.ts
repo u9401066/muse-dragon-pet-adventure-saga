@@ -77,6 +77,8 @@ export function artPacks(): Record<string, string[]> {
   }
   // 新聚落隨附近城鎮取圖。沿用原圖包名稱和數量，避免只進王城就下載各境的屋群。
   const towns = new Map(blocks.map(b => [b.id + '.webp', 'map-' + b.pack]));
+  // 出長明城就會一起看到的兩張固定同包，不隨檔案順序輪到別包。
+  for (const f of ['castle', 'watch-hill']) towns.set(f + '.webp', 'map-realm-1');
   readdirSync(`${root}/maps/depth`).filter((x) => x.endsWith('.webp')).sort().filter((f) => !LAND_FILES.includes(`${root}/maps/depth/${f}`)).forEach((f, i) => put(towns.get(f) ?? `map-realm-${1 + (i % 2)}`, `${root}/maps/depth/${f}`));
   // 失名者：每一種的所有姿勢一包
   for (const f of readdirSync(`${root}/foes`).filter((x) => x.endsWith('.webp')).sort()) put(`foe-${f.replace(/-[a-z]+\.webp$/, '')}`, `${root}/foes/${f}`);

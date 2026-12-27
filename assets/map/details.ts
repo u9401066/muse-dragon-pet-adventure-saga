@@ -297,7 +297,7 @@ export const details: Readonly<Record<string, Sheet>> = {
   'detail-dou-mat': { url: artDouMat },
   'detail-dou-oil': { url: artDouOil },
   'detail-driftwood': { url: artDriftwood },
-  'detail-eb-hourglass': { url: artEbHourglass },
+  'detail-eb-hourglass': { url: artEbHourglass, scale: .15 },
   'detail-eb-receipts': { url: artEbReceipts },
   'detail-fair-notes': { url: artFairNotes },
   'detail-fire-straw': { url: artFireStraw },

@@ -28,7 +28,11 @@
     "peg": "佩格",
     "joanna": "喬安",
     "dana": "丹娜",
-    "thomas": "湯瑪"
+    "thomas": "湯瑪",
+    "neighbor-bali": "長坡來的鄰居",
+    "round-wife": "圓臉的太太",
+    "rose": "蘿絲",
+    "ham": "漢姆"
   },
   "beats": [
     {
@@ -155,6 +159,26 @@
       "type": "narration",
       "text": "廣場另外一頭又有人吵起來了。有個人說他那一鎮要先領，因為路最遠。另外一個人說憑什麼。你看不見他們的臉，中間隔著一千多個人，你只看見很多帽子，一頂一頂轉過去看。",
       "en": "Across the square, two people begin to shout. You cannot see their faces. You only see many, many hats, all turning to look.",
+      "next": "a02a"
+    },
+    "a02a": {
+      "type": "line",
+      "speaker": "neighbor-bali",
+      "text": "我們長坡全是上坡！扛著麥子要走三、四天，再晚幾天，山上就下雪了。路遠的先領，哪裡不對？",
+      "en": "We live far away, up in the hills. Snow will come soon. Why can't we go first?",
+      "next": "a02b"
+    },
+    "a02b": {
+      "type": "line",
+      "speaker": "round-wife",
+      "text": "我們住得近，兩個早上就搬完了，搬完把地方讓出來給你們，不是更快？你們先，我們兩百個人還要在這裡多擠好幾天！",
+      "en": "We live near here. We can finish in two mornings, and then you will have more room. Isn't that faster?",
+      "next": "a02c"
+    },
+    "a02c": {
+      "type": "narration",
+      "text": "兩邊都有人點頭，點頭的還是同一批人。小龍的頭轉過來，轉過去，牠說牠覺得兩個都對，問你可不可以兩個都先。你說不可以。",
+      "en": "People nod at both of them. \"They are both right,\" says the dragon. \"Can they both go first?\" You say no.",
       "next": "a03"
     },
     "a03": {
@@ -493,6 +517,12 @@
       "speaker": "niall",
       "text": "第一條，不准說「應該是」。第二條，不准說「差不多」。第三條，要上廁所的現在先去。",
       "en": "Rule one: do not say \"maybe.\" Rule two: do not say \"almost.\" Rule three: if you need the toilet, go now.",
+      "next": "t03"
+    },
+    "t03": {
+      "type": "tale",
+      "title": "誰先喝第一碗",
+      "text": "中午，圈和圈之間多出來一樣東西。\n\n數麥子的紙旁邊，第九圈又貼了一張：「第九圈的規矩：端湯來的時候，小孩先喝。」隔壁第十圈看見了，也貼了一張：「第十圈的規矩：端湯來的時候，老人先喝。」\n\n兩張紙貼在同一塊木板上，中間只隔一根釘子，走過去的人都停下來看。不久，兩個圈長就站在木板前面了。\n\n第九圈的圈長是一位年輕的媽媽，從北倉來的，手上抱一個，腳邊站一個。「小孩不會忍。」她說，「大人餓了會說等一下，他餓了只會哭。哭了，二十五個人都不用睡。」\n\n第十圈的圈長是一位拄著拐杖的老先生，松尾來的。「會哭才好。」他說，「哭了，大家就知道他餓。老人不哭。你問他，他就說不餓，你信了，下一次就不問了。」\n\n「老人家可以自己說啊。」\n\n「我就是老人家。」他敲敲拐杖，「我告訴妳，我不會說。」\n\n兩個人都轉過頭來找葛蘭。葛蘭端著一碗湯，正要回塔裡去，給他們叫住了。\n\n「衡塔的規矩是，一個人一瓢。」他說，「沒有寫誰先。我……沒有想過喝湯還有先後。」\n\n「煮湯的先喝！」諾姆在第二圈那邊喊，「煮的人餓昏了，鍋子會焦！」尼爾站在木箱上，說應該抽籤，抽籤最公平，他可以馬上做八十根籤。小龍說，誰離鍋子最近誰先。牠說這句話的時候，離鍋子很近。\n\n你也想不出來。你跟希爾薇說，兩邊都有道理，那是不是要大家舉手。希爾薇搖搖頭，她問兩位圈長，今天這一餐，可不可以換過來試試看，第九圈讓老人先，第十圈讓小孩先，喝完再來這裡說。\n\n「就一餐。」年輕的媽媽說。\n\n「就一餐。」老先生說。\n\n一個鐘頭以後，兩個人又站在木板前面，誰也不先開口。\n\n「我們圈裡第三家的阿公，」年輕的媽媽說，「手會抖。湯從鍋子那邊端過來，走到位子上，就只剩下半碗了。他平常都排最後，等我們看到他的時候，碗是空的，他說喝完了，我們就以為他喝完了。」她把懷裡的孩子換了一邊抱，「今天他第一個端，我兒子走在他旁邊，看著他灑了一路。」\n\n老先生摸摸鬍子。「我們那邊，小孩先喝完，就跑去玩了。」他說，「從前他們沒喝到，都坐在旁邊看，看你的碗。讓三個小孩看著，誰喝得下去？今天我喝了兩碗。」\n\n圍著的人都笑了。後來那兩張紙都沒有拿下來。第九圈那一張底下，多了一行：「老人的湯，請人端過去。」第十圈那一張底下也多了一行：「小孩先，老人才喝得慢。」筆跡是兩個圈長的，不過年輕媽媽寫到老先生那一張上面去了，老先生寫的是她那一張。下午走過去的人，有的圈抄這一張，有的圈抄那一張，第二十三圈兩張都抄，再加一條：「狗最後。」\n\n葛蘭一直站在那裡看。他手上那碗湯，已經沒有冒煙了。他轉過頭，看見喬安站在他後面，手上拿著一個空托盤，跟平常一樣。\n\n「妳都什麼時候喝？」他問。\n\n「等您喝完。」喬安說。\n\n葛蘭低頭看看那碗湯。他一碗湯，有時候要喝一個下午，喝到忘記。三十幾年來，他從來沒有問過這一句。\n\n「……我今天喝快一點。」他說。",
       "next": "c01"
     },
     "c01": {
@@ -608,7 +638,7 @@
     "p02": {
       "type": "passage",
       "title": "牆上八十張紙，抄下其中六張",
-      "text": "（木板最上面寫著：八十圈，八十張，兩個人簽名。一家幾個人，照圈裡坐的順序寫。）\n\n【第七圈】石磨、松尾。\n六、五、五、四、五，一共二十五人。五十袋。\n簽名：湯瑪、阿福\n\n【第十二圈】銅鍋、七井。\n四、七、三、六、五，一共二十五人。五十袋。\n簽名：約拿、達克（畫了一個圓圈和一根棍子）\n\n【第二十三圈】楊樹、雙橋。\n五、五、五、五、五，一共二十五人。五十袋。\n（本來有一家寫八個人，後來改了。有三個弟弟的男孩說：「我先寫兩個以後的。」）\n簽名：貝倫、賣掃把的老木\n\n【第三十一圈】白樺、雙橋。\n六、四、五、五、四，一共二十五人。五十袋。\n（有一位太太說，不用寫她，她坐在外面就好。）\n簽名：敏娜、馬丁\n\n【第四十六圈】榆林。\n五、六、四、五、五，一共二十五人。五十袋。\n簽名：漢姆、漢姆\n\n【第八十圈】長坡、楊樹。在煮湯的棚子裡數的。\n六、五、四、五、五，一共二十五人。五十袋。\n簽名：羅倫（請丹娜寫的）、漢斯",
+      "text": "（木板最上面寫著：八十圈，八十張，兩個人簽名。一家幾個人，照圈裡坐的順序寫。）\n\n【第七圈】石磨、松尾。\n六、五、五、四、五，一共二十五人。五十袋。\n簽名：湯瑪、阿福\n\n【第十二圈】銅鍋、七井。\n四、七、三、六、五，一共二十五人。五十袋。\n簽名：約拿、達克（畫了一個圓圈和一根棍子）\n\n【第二十三圈】楊樹、雙橋。\n五、四、六、五、五，一共二十五人。五十袋。\n（有一家本來寫六個人，後來改成四個。有三個弟弟的男孩說：「我先寫了兩個以後的。」）\n簽名：貝倫、賣掃把的老木\n\n【第三十一圈】白樺、雙橋。\n六、四、五、五、四，一共二十五人。五十袋。\n（有一位太太說，不用寫她，她坐在外面就好。）\n簽名：敏娜、馬丁\n\n【第四十六圈】榆林。\n五、六、四、五、五，一共二十五人。五十袋。\n簽名：漢姆、漢姆\n\n【第八十圈】長坡、楊樹。在煮湯的棚子裡數的。\n六、五、四、五、五，一共二十五人。五十袋。\n簽名：羅倫、漢斯（都請丹娜寫的）",
       "questions": [
         {
           "id": "m6-eighty-rings-p02-1",
@@ -697,6 +727,51 @@
       "speaker": "peg",
       "text": "那後面的人……後面沒有人了喔？那好。那我就坐一下。",
       "en": "And the people behind me? Oh, there is no one behind me. All right. Then I will sit for a little while.",
+      "next": "d07a"
+    },
+    "d07a": {
+      "type": "narration",
+      "text": "第四十六圈那邊有人在大聲說話。漢姆站在木板前面，兩隻手擋著他那張紙。那上面全部是榆林的人，簽名也是他自己簽了兩次。喬安請他們拆開來重坐，他不肯。",
+      "en": "There is a loud voice at ring forty-six. Everyone in Ham's ring is from the same town, and he signed the paper twice.",
+      "next": "d07b"
+    },
+    "d07b": {
+      "type": "line",
+      "speaker": "ham",
+      "text": "前年有外地人來我們鎮上收麥子，說好月底給錢，十八袋，載走了，人到今天還沒有回來。我不是愛騙人，我是怕人家騙。我們自己數，哪裡不好？",
+      "en": "Two years ago, some strangers took eighteen sacks from our town and never paid. I do not cheat. I am afraid of people who do.",
+      "next": "d07c"
+    },
+    "d07c": {
+      "type": "narration",
+      "text": "你本來準備好要說規矩，聽完就說不出口了。這件事是真的，旁邊幾個榆林的人都低著頭。他數的數目也是對的，五十袋，達克剛才去看過，一袋也沒有多。",
+      "en": "You wanted to talk about the rules, but now you can't. His story is true, and his number is right, too.",
+      "next": "d07d"
+    },
+    "d07d": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "你數得對，我相信。可是等一下有人走過來，不認識你，他要怎麼相信？……你怕外地人。後面那些外地人，也在怕你。",
+      "en": "You counted right. I believe you. But other people do not know you. You are afraid of strangers, and they are afraid of you.",
+      "next": "d07e"
+    },
+    "d07e": {
+      "type": "narration",
+      "text": "漢姆的手放下來一半。他說，那找一個人來數，可是他要自己挑。他往人群裡看了好久，太會講話的不要，不敢看他眼睛的也不要，最後他指著一位滿手麵粉、正好走過去的太太。",
+      "en": "Ham thinks. \"All right,\" he says. \"Someone else can count, but I will choose.\" He points at a woman with flour on her hands.",
+      "next": "d07f"
+    },
+    "d07f": {
+      "type": "line",
+      "speaker": "rose",
+      "text": "我？我只是路過。……好啦，袋子在哪裡？先說好，我數東西很大聲，你們這一鍋是誰煮的？鹽是不是打翻了？",
+      "en": "Me? I am only walking by. All right, where are the sacks? I count very loudly. And who made this soup? It is too salty!",
+      "next": "d07g"
+    },
+    "d07g": {
+      "type": "narration",
+      "text": "蘿絲從第一袋數到第五十袋，全廣場都聽得見。數到五十，漢姆也跟著她一起喊。喊完，他把下面那個漢姆畫掉，把筆遞給她，又叫人多盛了一碗湯，問她是不是真的那麼鹹。",
+      "en": "Rose counts to fifty, and the whole square can hear her. Ham shouts the last number with her. Then he gives her the pen.",
       "next": "t02"
     },
     "t02": {

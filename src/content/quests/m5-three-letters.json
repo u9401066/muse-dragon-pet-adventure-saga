@@ -768,7 +768,7 @@
       "speaker": "bran",
       "expr": "smile",
       "text": "去吧。你們先到礦場看看，衡塔就在再北邊一點。路上小心，不要用跑的。",
-      "en": "Go. Visit the mine first. The Grain Tower is a little north of it. Be careful, and do not run.",
+      "en": "Go. Visit the mine first. The Scale Tower is a little north of it. Be careful, and do not run.",
       "next": "d20"
     },
     "d20": {

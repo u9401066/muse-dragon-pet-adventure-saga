@@ -47,12 +47,23 @@ export const sizes: Readonly<Record<string,number>> = {
 
 type Make = (key: string, draw: () => HTMLCanvasElement) => string;
 type Image = HTMLImageElement | HTMLCanvasElement;
-export function facade(name: string, key: string, sheet: Sheet, image: Image, make: Make): Look {
+/** 讓製圖清冊與實際畫布共用門檻、腳點和取樣尺寸。 */
+export function facadeSize(name: string, sheet: Sheet, image: Pick<Image,'width'|'height'>) {
   const base = name.replace(/-lit$/, ''), opening = openings[base];
   const original = sheet.scale ?? SHEET_SCALE, scale = sizes[name] ?? original;
   const anchor = sheet.foot ?? .97, ground = foot[name] ?? anchor;
-  if (!opening && anchor === ground && scale === original) return {key,scale,foot:anchor,spots:sheet};
   const lift = opening ? Math.max(0, target - opening * scale / original) : 0;
+  const w = Math.min(image.width, Math.ceil(image.width*scale*2));
+  const outScale = image.width*scale/w;
+  const h = Math.round((image.height*scale+lift)/outScale);
+  return {opening, original, scale, anchor, ground, lift, w, h, outScale,
+    width:image.width*scale, height:lift?h*outScale:image.height*scale,
+    foot:lift?1-(1-ground)*image.height*scale/(h*outScale):ground};
+}
+
+export function facade(name: string, key: string, sheet: Sheet, image: Image, make: Make): Look {
+  const {opening,original,scale,anchor,ground,lift,w,h,outScale,foot:origin} = facadeSize(name,sheet,image);
+  if (!opening && anchor === ground && scale === original) return {key,scale,foot:anchor,spots:sheet};
   const ratio = scale/original, gap = (ground-anchor)*image.height*scale;
   // 門檻不動。只在木門直板和兩側牆身間補足高度，保留拱頂和上層樓面比例。
   const low = 7, high = (opening ?? 0)*ratio - 2;
@@ -66,9 +77,6 @@ export function facade(name: string, key: string, sheet: Sheet, image: Image, ma
   if (sheet.fire) spots.fire = [sheet.fire[0]*ratio,adjusted(sheet.fire[1]),sheet.fire[2]*ratio];
   if (!lift) return {key, scale, foot:ground, spots};
   // 同一棟只做一次。雙倍取樣，原圖更小時不放大快取。離開地區由 Props.clear 釋放。
-  const w = Math.min(image.width, Math.ceil(image.width*scale*2));
-  const outScale = image.width*scale/w;
-  const h = Math.round((image.height*scale+lift)/outScale);
   const texture = make(key+'~entry', () => {
     const el = document.createElement('canvas');
     el.width = w; el.height = h;
@@ -81,5 +89,5 @@ export function facade(name: string, key: string, sheet: Sheet, image: Image, ma
     }
     return el;
   });
-  return {key:texture,scale:outScale,foot:1-(1-ground)*image.height*scale/(h*outScale),spots};
+  return {key:texture,scale:outScale,foot:origin,spots};
 }
