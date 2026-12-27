@@ -1,0 +1,17 @@
+diff --git a/src/ui/art.ts b/src/ui/art.ts
+index 2927d2ed..c3cca42f 100644
+--- a/src/ui/art.ts
++++ b/src/ui/art.ts
+@@ -84,6 +84,12 @@ export const GROWN: ReadonlySet<string> = new Set(['lulu-grown', 'lulu-old']);
+ /** 劇情插圖：assets/scenes/<章節編號>--<節點>.webp。小說頁、閱讀、旁白與臺詞都能放，沒有圖就只顯示文字 */
+ /** 分支結尾共用構圖，將來有單獨插圖時優先使用。 */
+ const shared: Record<string, string> = {
++  // 問題本身不放插圖。第一次攤開物證時，先讓孩子看清楚再選或拼。
++  'ch-g5-river-moved--b09': 'ch-g5-river-moved--m01',
++  'm3-sign-gone--c09': 'm3-sign-gone--c10',
++  'm3-ship-that-waits--c41': 'm3-ship-that-waits--m01',
++  'm3-four-small-things--e15': 'm3-four-small-things--e16',
++  'q5-turning-the-wood--b04': 'q5-turning-the-wood--m01',
+   'w3-roots-at-the-door--t3': 'w3-roots-at-the-door--h3',
+   'w3-roots-at-the-door--k3': 'w3-roots-at-the-door--h3',
+   'w5-shells-on-the-ridge--h02': 'w5-shells-on-the-ridge--h01',
