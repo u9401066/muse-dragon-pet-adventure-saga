@@ -17,7 +17,7 @@
   ],
   "cast": {
     "miro": "米羅",
-    "rosa": "羅莎",
+    "lola": "蘿拉",
     "pear-chief": "梨樹村的村長",
     "bowl-chief": "石碗村的村長",
     "carpenter": "木匠師傅",
@@ -149,8 +149,8 @@
     "a04": {
       "type": "line",
       "speaker": "miro",
-      "text": "我也不知道她叫羅莎。她今天辮子綁得比較高，這件事我也沒有注意到。",
-      "en": "I don't know that her name is Rosa, either. And I did not see that her braid is higher than usual today.",
+      "text": "我也不知道她叫蘿拉。她今天辮子綁得比較高，這件事我也沒有注意到。",
+      "en": "I don't know that her name is Lola, either. And I did not see that her braid is higher than usual today.",
       "listen": "braid",
       "next": "a05"
     },
@@ -170,8 +170,8 @@
     },
     "a06x": {
       "type": "narration",
-      "text": "阿嬤還告訴你，有一天晚上，羅莎的手套飛過去掉在他們的火堆邊。米羅撿起來，走了二十步，恭恭敬敬交給希爾薇，說這是一位不認識的小姐掉的。羅莎的爸爸箍桶師傅在旁邊聽見了，還稱讚他，說梨樹村也有這麼老實的年輕人。",
-      "en": "One night, says the granny, Rosa's glove landed by his fire. Miro picked it up and gave it to Sylvie. \"A lady I don't know lost this,\" he said. Rosa's father was standing right there. \"What an honest young man!\" he said.",
+      "text": "阿嬤還告訴你，有一天晚上，蘿拉的手套飛過去掉在他們的火堆邊。米羅撿起來，走了二十步，恭恭敬敬交給希爾薇，說這是一位不認識的小姐掉的。蘿拉的爸爸箍桶師傅在旁邊聽見了，還稱讚他，說梨樹村也有這麼老實的年輕人。",
+      "en": "One night, says the granny, Lola's glove landed by his fire. Miro picked it up and gave it to Sylvie. \"A lady I don't know lost this,\" he said. Lola's father was standing right there. \"What an honest young man!\" he said.",
       "listen": "honest",
       "next": "a07"
     },
@@ -336,8 +336,8 @@
     },
     "b10": {
       "type": "narration",
-      "text": "沒有人喊話了。帽子過了好一會兒，才一頂一頂戴回去。米羅跟羅莎隔著十步站著，忘了要假裝。後來是梨樹村的村長先咳了一聲，說，那到底差多少，總要有一個數目吧，不然明天又要吵。大家都覺得很有道理，說到數目，他們就不必看對方的臉了。",
-      "en": "Nobody is shouting now. It is a long time before the hats go back on. Miro and Rosa have forgotten to pretend. Then one chief coughs. \"Well, how big is the difference?\" he says. \"We need a number, or we'll be fighting again tomorrow.\" Everyone agrees. It is much easier to talk about numbers.",
+      "text": "沒有人喊話了。帽子過了好一會兒，才一頂一頂戴回去。米羅跟蘿拉隔著十步站著，忘了要假裝。後來是梨樹村的村長先咳了一聲，說，那到底差多少，總要有一個數目吧，不然明天又要吵。大家都覺得很有道理，說到數目，他們就不必看對方的臉了。",
+      "en": "Nobody is shouting now. It is a long time before the hats go back on. Miro and Lola have forgotten to pretend. Then one chief coughs. \"Well, how big is the difference?\" he says. \"We need a number, or we'll be fighting again tomorrow.\" Everyone agrees. It is much easier to talk about numbers.",
       "next": "b10x"
     },
     "b10x": {
@@ -665,13 +665,13 @@
     },
     "d11": {
       "type": "narration",
-      "text": "這時候，米羅跟羅莎手牽著手，站在棚子門口。兩個爸爸看看他們的手，再看看他們的臉。箍桶師傅說，妳不是說妳不認識他嗎？羅莎說，今天早上才認識的。木匠師傅問，那手怎麼牽得這麼熟練？整個量糧棚的人都低下頭，假裝在找東西。",
-      "en": "Just then, Miro and Rosa come to the door, hand in hand. The two fathers stare at them. \"You said you didn't know him!\" says the barrel maker. \"I met him this morning,\" says Rosa. Everyone in the shed looks down and pretends to look for something on the floor.",
+      "text": "這時候，米羅跟蘿拉手牽著手，站在棚子門口。兩個爸爸看看他們的手，再看看他們的臉。箍桶師傅說，妳不是說妳不認識他嗎？蘿拉說，今天早上才認識的。木匠師傅問，那手怎麼牽得這麼熟練？整個量糧棚的人都低下頭，假裝在找東西。",
+      "en": "Just then, Miro and Lola come to the door, hand in hand. The two fathers stare at them. \"You said you didn't know him!\" says the barrel maker. \"I met him this morning,\" says Lola. Everyone in the shed looks down and pretends to look for something on the floor.",
       "next": "d12"
     },
     "d12": {
       "type": "line",
-      "speaker": "rosa",
+      "speaker": "lola",
       "text": "牌子上寫，箱子和桶子弄清楚以前不准。現在弄清楚了。……爸，巴特先生說，麵包再不吃就要硬了。",
       "en": "The sign says we can't marry until the box and the barrel are settled. Well, now they are. And Dad, Mister Bart says the bread is getting hard.",
       "next": "d13"
@@ -690,8 +690,8 @@
     },
     "d13y": {
       "type": "narration",
-      "text": "羅莎的臉紅到耳朵。她把另外一隻手從背後拿出來，手上是早上翻了七次的那隻手套，縫線全都拆開了，她說她太緊張，翻到把它翻壞了。兩個師傅一起湊過去看，一個說這個要用皮線，一個說用麻線就可以，又吵了起來，這一次是搶著要幫她縫。",
-      "en": "Rosa's face turns red. She shows them the glove that she turned over seven times. \"I was so nervous that I broke it,\" she says. The two fathers lean over to look. \"It needs leather thread!\" says one. \"No, cotton!\" says the other. Now they are fighting about who gets to fix it.",
+      "text": "蘿拉的臉紅到耳朵。她把另外一隻手從背後拿出來，手上是早上翻了七次的那隻手套，縫線全都拆開了，她說她太緊張，翻到把它翻壞了。兩個師傅一起湊過去看，一個說這個要用皮線，一個說用麻線就可以，又吵了起來，這一次是搶著要幫她縫。",
+      "en": "Lola's face turns red. She shows them the glove that she turned over seven times. \"I was so nervous that I broke it,\" she says. The two fathers lean over to look. \"It needs leather thread!\" says one. \"No, cotton!\" says the other. Now they are fighting about who gets to fix it.",
       "listen": "fix",
       "next": "e01"
     },
@@ -712,7 +712,7 @@
     "t02": {
       "type": "tale",
       "title": "麥稈鋪的路",
-      "text": "小龍負責撒花。\n\n這是牠自己要求的，牠說牠從小就很會撒東西。花是下午寇爾帶著孩子們，去大路旁邊採的，紫的黃的白的，裝了滿滿一籃。希爾薇跟牠講了三次，要等新娘子走出來，巴特敲第三下，才可以撒。\n\n巴特敲了第一下。\n\n花全部飛到天上去了。\n\n塔門口一個人也沒有，只有喬安站在那裡，手上還拿著抹布，頭上肩膀上都是花。她站了一下，把抹布收到背後，很端正地對大家點了點頭。廣場上的人笑得東倒西歪。小龍趴在地上，用兩隻前腳把花一朵一朵掃回籃子裡，掃得太急，麥稈也掃進去了。\n\n「再來一次。」牠說，「剛才那次是練習。」\n\n第二次，牠把籃子的把手咬在嘴裡，免得自己太早撒。\n\n羅莎從塔裡走出來，穿的是平常的衣服，洗過，頭上戴著一圈乾掉的小白花，是石碗村的阿姨們趕出來的。米羅站在路的另一頭，早上那塊不是他的手帕，還抓在手上。兩邊的村子站在路的兩邊，左邊看得見右邊，右邊也看得見左邊，中間只隔著這條麥稈路。\n\n路很窄。羅莎走到一半，石碗村的村長伸長脖子要看，踩到了路邊的草，往前跌了一步，一腳踏到對面去了。\n\n兩邊的人都不笑了。\n\n他站在梨樹村的人中間，不知道要不要退回去。梨樹村的村長看看他的腳，往旁邊挪了一點，說：「那邊看不清楚吧？這邊比較清楚。」\n\n後來大家就站亂了。\n\n巴特敲第三下的時候，花跟麥稈一起落下來。小龍撒得很好，一朵也沒有剩，牠自己鼻子上也有一朵。小石斗坐在最前面，身上綁了一條紅布，有人問牠，這兩個人合不合？\n\n「我只會量麥子。」牠說。\n\n牠看了一下，又說：「不過，沒有零頭。」\n\n阿嬤坐在推車上，手裡拿著一顆水煮蛋。她把蛋剝開，分成兩半，一半給左邊那個小孩，一半給右邊那個小孩，兩個都不認識。",
+      "text": "小龍負責撒花。\n\n這是牠自己要求的，牠說牠從小就很會撒東西。花是下午寇爾帶著孩子們，去大路旁邊採的，紫的黃的白的，裝了滿滿一籃。希爾薇跟牠講了三次，要等新娘子走出來，巴特敲第三下，才可以撒。\n\n巴特敲了第一下。\n\n花全部飛到天上去了。\n\n塔門口一個人也沒有，只有喬安站在那裡，手上還拿著抹布，頭上肩膀上都是花。她站了一下，把抹布收到背後，很端正地對大家點了點頭。廣場上的人笑得東倒西歪。小龍趴在地上，用兩隻前腳把花一朵一朵掃回籃子裡，掃得太急，麥稈也掃進去了。\n\n「再來一次。」牠說，「剛才那次是練習。」\n\n第二次，牠把籃子的把手咬在嘴裡，免得自己太早撒。\n\n蘿拉從塔裡走出來，穿的是平常的衣服，洗過，頭上戴著一圈乾掉的小白花，是石碗村的阿姨們趕出來的。米羅站在路的另一頭，早上那塊不是他的手帕，還抓在手上。兩邊的村子站在路的兩邊，左邊看得見右邊，右邊也看得見左邊，中間只隔著這條麥稈路。\n\n路很窄。蘿拉走到一半，石碗村的村長伸長脖子要看，踩到了路邊的草，往前跌了一步，一腳踏到對面去了。\n\n兩邊的人都不笑了。\n\n他站在梨樹村的人中間，不知道要不要退回去。梨樹村的村長看看他的腳，往旁邊挪了一點，說：「那邊看不清楚吧？這邊比較清楚。」\n\n後來大家就站亂了。\n\n巴特敲第三下的時候，花跟麥稈一起落下來。小龍撒得很好，一朵也沒有剩，牠自己鼻子上也有一朵。小石斗坐在最前面，身上綁了一條紅布，有人問牠，這兩個人合不合？\n\n「我只會量麥子。」牠說。\n\n牠看了一下，又說：「不過，沒有零頭。」\n\n阿嬤坐在推車上，手裡拿著一顆水煮蛋。她把蛋剝開，分成兩半，一半給左邊那個小孩，一半給右邊那個小孩，兩個都不認識。",
       "next": "e02x"
     },
     "e02x": {

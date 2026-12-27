@@ -34,7 +34,7 @@ const cast: Record<string,string> = {
   來聽消息的人:'pearl', 羅倫:'torben', 六口人家的爸爸:'barney',
   唱歌的女孩:'ochre', 排隊的小女孩:'braid-girl', 綁辮子的女孩:'braid-girl',
   牧場的大嬸:'apron', 撿羊毛的女孩:'ochre', 來玩的牧場孩子:'braid-girl',
-  趕車的大叔:'barlow', 第十七圈的圈長:'hunt', 第六十二圈的圈長:'mona', 第六十三圈的圈長:'ewan', 米羅:'bruno', 磨刀的蓓塔:'emma', 阿福的太太:'pena',
+  趕車的大叔:'barlow', 第十七圈的圈長:'hunt', 第六十二圈的圈長:'mona', 第六十三圈的圈長:'ewan', 米羅:'bruno', 磨刀的蓓塔:'emma', 阿福的太太:'pena', 戴草帽的老先生:'old-fisher', 佩格揹來的老婆婆:'granny-ink',
   杜克:'ferryman', 席妮:'pena', 戴夫:'barlow', 凱雅:'emma', 新來的燒水工:'barlow', 做起司的一家:'bess', 守路的人:'hunter', 戴帽子的人:'traveller', 伙房的大嬸:'bess', 送紙來的阿姨:'apron',
   戴皮帽的人:'hunt', 守牌子的人:'flax',
   康妮:'mona', 伍德:'percy', 卡斯帕:'dugan', 法蘭:'old-courier', 羅莎:'braid-girl', 騎驢子的醫生:'traveller', 木匠:'ewan', 送牛奶的阿嬤:'bess', 桃麗:'apron',

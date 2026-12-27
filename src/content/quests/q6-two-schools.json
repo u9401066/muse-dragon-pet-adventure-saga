@@ -1,0 +1,569 @@
+{
+  "questId": "q6-two-schools",
+  "title": "廣場上開了兩間學校",
+  "curriculum": [
+    "數 N-6-2",
+    "綜 Bb-III-1",
+    "國 Bd-III-3"
+  ],
+  "grade": 6,
+  "thread": "companion",
+  "status": "published",
+  "zone": "scale-tower",
+  "giver": "尼爾",
+  "note": "尼爾開了一間學校，第一堂課教十二條規矩，念完只剩下兩個學生。隔壁丹娜那一間，坐滿了。",
+  "needs": [
+    "done:m6-nine-short"
+  ],
+  "cast": {
+    "niall": "尼爾",
+    "dana": "丹娜",
+    "kettle-smith": "銅鍋鎮的老鐵匠",
+    "quill-harpy": "只會抄的鷹女"
+  },
+  "beats": [
+    {
+      "object": "niall",
+      "at": "a01",
+      "until": "b01",
+      "objective": "十月二日中午，尼爾站在木箱上念規矩，底下只坐著小龍和一隻狗。去聽聽看"
+    },
+    {
+      "object": "dana-school",
+      "at": "b01",
+      "until": "c01",
+      "objective": "隔著兩堆火，丹娜那邊坐滿了人。去上一堂她的課"
+    },
+    {
+      "object": "niall",
+      "at": "c01",
+      "objective": "十月三日早上，十二張撿柴的紙發出去了，六十個小孩卻跑到同一棵樹下。去看看"
+    }
+  ],
+  "adds": [
+    {
+      "id": "niall",
+      "kind": "npc",
+      "sprite": "boy",
+      "name": "尼爾",
+      "at": [
+        14,
+        11
+      ],
+      "when": "before",
+      "talk": [
+        "第一條，不可以遲到。……你剛才沒有聽到我說上課嗎？那就是遲到了。"
+      ]
+    },
+    {
+      "id": "dana-school",
+      "kind": "npc",
+      "sprite": "girl",
+      "name": "丹娜",
+      "at": [
+        17,
+        10
+      ],
+      "when": "before",
+      "talk": [
+        "我沒有開學校。我只是在這裡裝車子，他們自己坐下來的。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "outer-wall",
+      "ending": "school-one",
+      "talk": [
+        "牆邊掛著一塊用門板做的黑板。最上面寫著三條規矩，下面今天教的是：「一、二、三，抬。」抬字寫錯了，有人幫忙改。"
+      ]
+    },
+    {
+      "object": "outer-wall",
+      "ending": "school-two",
+      "talk": [
+        "牆邊掛著一塊用門板做的黑板。左邊寫著「上午，怎麼裝車」，右邊寫著「下午，怎麼吵架」。右邊的位子已經有人先放了帽子。"
+      ]
+    },
+    {
+      "object": "road-anvil",
+      "talk": [
+        "鐵砧旁邊的柴疊成十二疊，一樣高。老鐵匠說他打了五十年的鐵，沒有用過這麼整齊的柴，有一點捨不得燒。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "三年級和四年級一起上課",
+    "kind": "life",
+    "text": "臺灣有些國小很小，全校不到五十個學生，有的年級只有兩三個人。這樣的學校，可以請不同年級的學生坐在同一間教室，一起上同一節課，叫做混齡教學。規定裡還寫，合起來的人數，以不超過十六人為原則。大的教小的，教的人要先把事情想清楚，才講得出來，常常自己也多學一次。下次弟弟妹妹或學弟妹問你功課，先請他說說看，他是怎麼想的，再開始教。",
+    "sketch": [
+      "不到五十人",
+      "坐在一起",
+      "大的教小的"
+    ],
+    "sources": [
+      "https://edu.law.moe.gov.tw/LawContent.aspx?id=GL002242"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "十月二日中午，尼爾站在木箱上，手裡拿著一張好長的紙，念到最後一條。他九歲，從山南跟著阿嬤來，凡事都要先訂規矩。他早上開了一間學校，來了三十一個學生。現在底下坐著小龍，還有一隻黃狗，狗睡著了。",
+      "en": "It is noon on October second. Niall stands on a box and reads from a very long sheet of paper. He is nine years old, and he likes to have rules for everything. This morning, he opened a school, and thirty-one children came. Now there are only two students left. One is the dragon, and the other is a dog. The dog is asleep.",
+      "listen": "sheet",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "niall",
+      "text": "第十二條，念完了。下課！……還有人在嗎？",
+      "en": "Rule number twelve. That's the end! Class is over. Is anybody still there?",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我在！我全部都聽完了！我的屁股好痛！",
+      "en": "I'm here! I listened to all of it! My bottom hurts!",
+      "listen": "bottom",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "尼爾從木箱上下來，臉紅紅的，指著隔了兩堆火的地方要你看。羅倫家的丹娜坐在地上，沒有木箱，也沒有紙，旁邊圍了好多小孩，你數了一下，三十一個都在那裡，後面還多坐了兩排。她沒有請人家來，是他們自己走過去坐下的。",
+      "en": "Niall gets down. His face is red. He points at something two fires away. Dana is sitting on the ground there, without a box and without any paper. All thirty-one of his students are sitting around her, and there are two more rows behind them. She never asked them to come.",
+      "listen": "rows",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "niall",
+      "text": "這叫做不公平競爭。她沒有規矩，也沒有說那是學校，人家就都去了。你去兩邊各上一堂，再跟我說哪裡不公平。",
+      "en": "That's called unfair competition! She has no rules. She doesn't even call it a school! You go to both, and then tell me what's so unfair about it.",
+      "listen": "unfair",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "尼爾學校第一堂，規矩",
+      "text": "（一共十二條，全部念完才可以下課。）\n\n一、不可以遲到。還沒有鐘，所以聽到我說「上課」的時候，你要是還沒有坐好，就是遲到了。\n二、說話先舉手。小龍舉手以前，要先看後面，早上打到兩個人。\n三、上課不可以吃東西。\n四、兩個人要同一樣東西，先放在地上，兩個人都退一步，再說。\n五、先說自己要什麼，不要先說別人是什麼。\n六、聽不懂，要說聽不懂。不可以點頭。\n七、不可以說「我媽媽說」，除非她真的說過。\n八、東西少了，先找，再罵人。\n九、數錯了，不要擦掉。（瓦阿嬤教的。）\n十、下課才可以去廁所。\n十一、很急的話，不用管第十條。\n十二、規矩不可以超過十條。\n\n【旁邊有人寫字】\n我上完了。我記得第三條。我不同意第三條。（小龍說的，請人代寫。）\n請問這間學校，除了規矩，還教什麼？\n　　（尼爾的字）第二堂就會教。\n第二堂是哪一天？\n　　（尼爾的字）等有人上完第一堂。\n第四條好用。早上有兩個人搶一條毯子，我說第四條，他們就放下來了。放下來以後，毯子給狗拿去睡了。",
+      "questions": [
+        {
+          "id": "q6-two-schools-p01-1",
+          "level": "infer",
+          "prompt": "十二條裡面，哪一條看起來最像是真的發生過什麼事，才寫進去的？",
+          "choices": [
+            "第一條，因為他很不喜歡別人遲到",
+            "第三條，因為上課吃東西會掉屑屑",
+            "第十一條，早上一定有人很急",
+            "第十二條，因為他覺得十條最好看"
+          ],
+          "answer": 2,
+          "explanation": "第十條寫好了，後面馬上又補一條說「很急的話，不用管」。多半是寫完以後，真的有人等不到下課。"
+        },
+        {
+          "id": "q6-two-schools-p01-2",
+          "level": "interpret",
+          "prompt": "有人問「第二堂是哪一天」，尼爾說等有人上完第一堂。這就是學生愈來愈少的原因。為什麼？",
+          "choices": [
+            "一直在學規矩，等不到真正要學的",
+            "第二堂要先付錢，大家付不起",
+            "第二堂太難了，大家都不敢去上",
+            "尼爾根本不想教，只想站在木箱上面"
+          ],
+          "answer": 0,
+          "explanation": "大家來學校，是想學一點什麼。規矩是幫忙大家好好學的，可是第一堂全部都是規矩，學的那一部分還沒有來，人就走了。"
+        },
+        {
+          "id": "q6-two-schools-p01-3",
+          "level": "evaluate",
+          "prompt": "「規矩不可以超過十條」寫在第十二條。如果只能留三條，你會怎麼挑，才最幫得上忙？",
+          "choices": [
+            "留最前面的三條，因為比較早寫的一定比較重要",
+            "留沒有它就會打起來、出事的",
+            "留字最少的，念起來最快",
+            "留尼爾最喜歡的三條，因為學校是他開的"
+          ],
+          "answer": 1,
+          "explanation": "條文多，不一定管用。想想看，哪一條拿掉以後，真的會有人受傷、有人吵架，那一條就值得留下來。"
+        }
+      ],
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "丹娜的學校沒有名字。她面前有一輛很小的車，是用木箱蓋和兩個線軸做的，前面伸出兩根長車把，人要走在前面拉。她在輪子上畫了一條線，叫一個小孩放石頭進去，一顆一顆放。輪子陷到那條線，她就說停，再放，就拉不動了。",
+      "en": "Dana's school has no name. She has made a tiny cart from the lid of a box, with two long handles in front, because you walk ahead and pull it. There is a line on each wheel. A child puts in stones, one by one, and the wheels go deeper and deeper into the sand. When they reach the line, she says, \"Stop. Any more, and you'll never get it moving.\"",
+      "listen": "deeper",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "dana",
+      "text": "上坡以前，重的往前面挪。放在後面，車把會翹起來，你就抓不住了。……有人拉過車嗎？你來試。",
+      "en": "Before you go uphill, move the heavy things to the front. If they're at the back, the handles go up in the air. Who has pulled a cart before? Come and try.",
+      "listen": "uphill",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "小孩一個接一個去試，連大人都蹲在後面看。你也試了一次，真的，石頭往後挪一點，車把就自己往上跑。丹娜講得很少，手一直在動。她說的那些，都不是從書上看來的，她在路上拉過，也看過別人拉不動。",
+      "en": "One after another, the children try it, and even some of the grown-ups come to watch. You try it, too. She's right! You move one stone to the back, and up go the handles. Dana doesn't say much. She didn't read any of this in a book. She has been on the road, and she has pulled.",
+      "listen": "handles",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "小龍也坐過來了，牠跟尼爾說牠只是來看看。課上到一半，最後一排忽然有人大叫，兩個男孩抓著同一條繩子，一個往左邊拉，一個往右邊拉，旁邊的人馬上分成兩邊，開始幫忙拉。小推車給人踩了一腳。",
+      "en": "In the middle of the lesson, someone shouts. Two boys at the back have got hold of the same rope. One pulls to the left, and the other pulls to the right. At once, everyone around them takes sides and starts to pull, too. Somebody steps on the little cart.",
+      "listen": "lesson",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "dana",
+      "text": "你們……不要這樣。你們不要這樣！",
+      "en": "Hey, don't do that. Don't do that!",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "沒有人聽見。丹娜站起來，手抓著裙子，嘴巴張開又閉上。裝車子她什麼都會，這個她不會。你正要跑過去，有一個人從你旁邊衝過去了，比你還快，手上那張長長的紙在後面飛，像一條尾巴。",
+      "en": "Nobody hears her. Dana stands there, holding on to her skirt. She knows everything about carts, but she doesn't know what to do about this. You start to run. But someone else is faster. He rushes past you with a long sheet of paper flying behind him like a tail.",
+      "listen": "rushes",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "niall",
+      "text": "第四條！放在地上！兩個人都退一步！……不是你，你叫什麼，你也退！",
+      "en": "Rule four! Put it on the ground! Both of you, one step back! No, not you. Well, all right, you, too!",
+      "listen": "step",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "上午上過課的那幾個人，手一鬆，真的退了一步，另外一邊的人看見了，也跟著退。繩子躺在地上，忽然變成一條很普通的繩子。兩個男孩看著它，一個說他要綁水桶，一個說他要跳繩，那就綁完再跳。",
+      "en": "The ones who were in his class this morning let go and step back. The others see them, and they step back, too. The rope lies on the ground. Now it is just an ordinary piece of rope. \"I want it for my bucket,\" says one boy. \"I want to jump with it,\" says the other. \"Then you go first,\" they decide.",
+      "listen": "ordinary",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "尼爾喘著氣，發現自己站在丹娜的學校正中間。丹娜看著他手上的紙，看了一會兒。她把踩扁的小推車撿起來，把輪子扳回去，沒有看他，問了一句，那是第幾條？尼爾說第四條，又說，其實只有這條最好用。",
+      "en": "Niall is out of breath. Then he sees that he is standing right in the middle of Dana's school. Dana picks up her little cart and pushes the wheel back into place. \"Which one was that?\" she asks, without looking at him. \"Number four,\" says Niall. \"It's the only really good one.\"",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "你還在想該怎麼跟尼爾說，老鐵匠就來了。他是銅鍋鎮的，肩膀跟門一樣寬。早上他在廣場架了一個爐子，要打一樣很要緊的東西，火三天三夜不能熄，柴卻只夠燒一個晚上。大人都在裝冬糧，要到明天早上才抽得出人。",
+      "en": "Before you can say anything, the old smith from Copper Pot comes along. This morning, he built a furnace on the square. He is going to make something very important, and the fire must burn for three days and three nights. But he only has wood for one, and all the grown-ups are busy with the winter grain until tomorrow.",
+      "listen": "furnace",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "kettle-smith",
+      "text": "聽說這裡有兩間學校。……兩間合起來，有沒有人會撿柴？",
+      "en": "I hear there are two schools here. Put them together, and would anybody know how to gather wood?",
+      "listen": "gather",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "六十個小孩全部舉手，小龍舉手以前，先看了後面。希爾薇說可以，不過要照她的來：只撿掉在地上的乾樹枝，戴手套，先用棍子撥一撥，看有沒有蛇和蜂，只走到看得見塔的地方，一組一個大人。小的三十六個，大的二十四個，每一組都要一樣。",
+      "en": "Sixty hands go up. Sylvie says yes, but there are rules. Wear gloves. Take only dry wood from the ground, and poke it with a stick first, in case there are snakes or bees. Always stay where you can see the tower. And every group needs a grown-up. There are thirty-six little ones and twenty-four big ones, and every group must have the same number of each.",
+      "listen": "poke",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "choice",
+      "prompt": "人愈少愈好照顧，所以組數要愈多愈好。最多可以分成幾組？",
+      "options": [
+        {
+          "text": "六組",
+          "next": "b14x"
+        },
+        {
+          "text": "十二組",
+          "next": "b14"
+        },
+        {
+          "text": "十八組",
+          "next": "b14y"
+        }
+      ]
+    },
+    "b14x": {
+      "type": "narration",
+      "text": "六組分得平，一組六個小的、四個大的。可是一組就有十個小孩，希爾薇看看小龍，搖搖頭，說一個大人看十個，一轉頭就少一個。能不能再分細一點？你把兩個數目寫在地上，六組每一組都還可以再切成兩半。",
+      "en": "Six groups would work. Each one would have six little ones and four big ones. But ten children for one grown-up? \"You turn your head, and one is gone,\" says Sylvie. You write the numbers on the ground. Each of those groups can still be cut in half.",
+      "listen": "half",
+      "next": "b14"
+    },
+    "b14y": {
+      "type": "narration",
+      "text": "小的分成十八組，一組兩個，剛剛好。大的有二十四個，分成十八組，一組一個，剩下六個人站在旁邊，不知道要去哪裡。尼爾說這不公平。你把兩邊都分得完的數目找出來，一、二、三、四、六、十二，最大的是十二。",
+      "en": "With eighteen groups, there are two little ones in each. That works. But then there are twenty-four big ones, and six of them are left over. \"That's not fair!\" says Niall. You look for the numbers that work for both. One, two, three, four, six, and twelve. Twelve is the biggest.",
+      "listen": "biggest",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "narration",
+      "text": "十二組，一組三個小的、兩個大的，再加一個大人。塔附近畫成十二塊地方，一組拿一張紙，寫著要去哪裡，柴要怎麼裝車。尼爾寫，丹娜寫，你也寫，三個人輪流，寫到天黑才寫完，塗得亂七八糟，全部都要重抄一遍。",
+      "en": "So there will be twelve groups, each with three little ones, two big ones, and a grown-up. You draw a map with twelve places on it. Every group will get a sheet that tells them where to go and how to load the cart. Niall writes, Dana writes, and you write, too. By dark, all twelve are done. But they are such a mess that somebody will have to copy them.",
+      "listen": "load",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "line",
+      "speaker": "quill-harpy",
+      "text": "我來抄。我抄過一萬頁，一個字也沒有錯過。……你說什麼，我就抄什麼。",
+      "en": "I will copy them. I have copied ten thousand pages, and I have never made a mistake. Whatever you say, I copy.",
+      "listen": "copied",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "narration",
+      "text": "她站在木箱上，不知道什麼時候來的，有翅膀，翅膀上的羽毛一根一根都是筆。她的字真的很漂亮。你們太累了，把十二張草稿都交給她，說拜託妳了。她也說，拜託妳了。說完，她拿起最上面那一張，就開始寫。",
+      "en": "She is standing on the box, and nobody saw her come. She has wings, and every feather is a pen. Her writing really is beautiful. You are all so tired that you give her the twelve pages. \"Thank you so much,\" you say. \"Thank you so much,\" she says. She picks up the page on top and begins to write.",
+      "listen": "feather",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "十月三日早上起霧，希爾薇不准大家出發。等霧散了，看得見塔頂了，六十個小孩才拿著紙，跟著十二個大人的車，熱熱鬧鬧地走了。過了一會兒，你抬頭一看，北邊那棵老橡樹底下黑壓壓的，十二組全部都在。樹底下總共有七根樹枝。",
+      "en": "On the morning of October third, there is fog, and Sylvie makes everyone wait. Only when they can see the top of the tower do they set off, sixty children with their sheets of paper, and twelve grown-ups with the carts. A little later, you look up. Under the old oak in the north, there is a big, dark crowd. All twelve groups are there. And under the tree, there are seven sticks.",
+      "listen": "crowd",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "你跑過去，把紙一張一張收來看。第一組，北邊的老橡樹。第二組，北邊的老橡樹。第三組也是。十二張一模一樣，連尼爾寫錯又畫掉的那個字，都畫掉了十二次。木箱上的鷹女還在抄，抄得頭也不抬。",
+      "en": "You run over and look at the sheets. Group one, the old oak in the north. Group two, the old oak in the north. Group three, the same. All twelve are exactly alike. Niall crossed out one word on the first page, and she has crossed it out twelve times. She is still up on her box, and she is still copying.",
+      "listen": "crossed",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "niall",
+      "text": "妳抄錯了！十二張應該不一樣！",
+      "en": "You got it wrong! They were all supposed to be different!",
+      "listen": "supposed",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "quill-harpy",
+      "text": "你抄錯了！十二張應該不一樣！",
+      "en": "You got it wrong! They were all supposed to be different!",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "她學得好像，連尼爾的手怎麼揮都學了。大家笑出來，她愣了一下，也學大家笑，笑完，眼睛裡慌慌的，好像在找下一句可以抄的話。找不到，她的翅膀就張開來，幾百枝筆尖一起對著你們，墨水滴在地上，都是字。",
+      "en": "She sounds just like him. She even waves her arms the way he does. Everyone laughs, so she copies that, too. Then she looks around with fear in her eyes, as if she needs something new to copy. She can't find it. Her wings open wide, and hundreds of pens point straight at you.",
+      "listen": "hundreds",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "希爾薇叫大人把小孩帶到車子後面去。尼爾不肯走，他站在你背後，手抓著你的衣服，很小聲地在念什麼，你聽了一下，是第六條，聽不懂，要說聽不懂。你拿出心石，看著她的翅膀，那些字擠在一起，沒有一句是她的。",
+      "en": "Sylvie sends the children behind the carts. Niall won't go. He holds on to your coat and whispers something, again and again. It is rule number six. \"If you don't understand, say so.\" You take out your stone. You look at the words on her wings, and not one of them is her own.",
+      "listen": "whispers",
+      "next": "b20"
+    },
+    "b20": {
+      "type": "battle",
+      "foe": "quill-harpy",
+      "tune": {
+        "level": 5
+      },
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "「我寫我見，不只照抄。」念完，墨水一滴一滴收回筆尖裡去。她把翅膀收好，站在木箱上，看著那棵老橡樹，看著底下的人，好像現在才發現那裡有一棵樹。她沒有跟著你說話。過了好一會兒，她問了一句，是她自己的。",
+      "en": "The ink runs back up into her pens. She folds her wings and stands there, looking at the old oak and at all the people under it. She seems to be seeing the tree for the first time. She doesn't say what you say anymore. After a while, she asks a question, and it is her own.",
+      "listen": "question",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "quill-harpy",
+      "text": "那棵樹，為什麼是歪的？",
+      "en": "Why does that tree lean to one side?",
+      "listen": "lean",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "沒有人知道，以前也沒有人問過。丹娜說大概是風。尼爾已經蹲在地上重寫了，十二張，這一次你們三個人分著寫，一張一張念過，再交出去。鷹女說她不抄了，她想去看一看，看完要是寫得出來，再拿給你們。",
+      "en": "Nobody knows. Nobody has ever asked. \"The wind, I think,\" says Dana. Niall is already writing again. This time, the three of you share the twelve sheets, and you read each one out before you give it away. \"I won't copy today,\" says the harpy. \"I want to go and look.\"",
+      "listen": "share",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "我看見的",
+      "text": "（羽筆鷹女寫的。她寫了很久，中間停下來好幾次。）\n\n十月三日早上有霧。等到霧散了，大家才出發。\n\n六十個小孩站在同一棵樹下面，是我害的。十二張紙，寫的是十二個地方。我看了第一張，就照著第一張抄，抄得很漂亮。我抄過一萬頁，從來沒有人問我，妳寫的這個地方，妳去看過嗎？\n\n我今天去看了。\n\n我看見一個很小的孩子，扛一根比他還長的樹枝，轉過來，打到兩個人，轉過去，又打到一個。他說了三次對不起，每一次都說得很認真。後來有個大人教他用拖的，就沒有再打到人了。\n\n我看見有人把重的柴放在車子後面，車把翹起來，拉車的叔叔掛在上面，兩隻腳碰不到地。他沒有受傷，他說，再來一次。\n\n我看見兩個男孩要同一根樹枝。一個喊「第四條」，兩個人就把它放在地上，各退一步。退完，第三個孩子把它撿走了。\n\n我看見一個大人在數小孩，數到五，笑一下，再從頭數。他一路都在數。我數了他數幾次，二十六次。\n\n我看見高的那個老師在教人過下坡，教到一半，她看著南邊那條路，沒有聲音了。大家都在等。圓臉的那個老師忽然說：「第二條，說話先舉手。」大家就趕快舉手，舉了很久，也不知道要問什麼。後來高的那個老師說：「好了，放下來。下坡的時候，車子倒過來，讓車先下去。人站在高的那一邊拉住，要兩個大人一起。」\n\n我看見柴疊好了，十二疊，一樣高。\n\n我看見那棵樹朝南邊歪。我問了六個人為什麼，有六種說法，都很好聽。我把六種都記下來了，沒有一種抄錯。\n\n我不知道這樣寫對不對。沒有東西可以讓我照著看。",
+      "questions": [
+        {
+          "id": "q6-two-schools-p02-1",
+          "level": "interpret",
+          "prompt": "尼爾為什麼忽然叫大家舉手？",
+          "choices": [
+            "他想讓大家知道，他的規矩比較有用",
+            "他忘記現在是丹娜在上課",
+            "有人一直講話，吵到他了",
+            "他在替丹娜爭取一點時間"
+          ],
+          "answer": 3,
+          "explanation": "丹娜看著南邊的路，說不下去了。尼爾沒有問她怎麼了，他找一件事給大家做，讓大家不要一直看著她。"
+        },
+        {
+          "id": "q6-two-schools-p02-2",
+          "level": "infer",
+          "prompt": "她說她抄得「很漂亮」，可是六十個人還是走錯了。問題出在哪裡？",
+          "choices": [
+            "她沒有發現十二張說的不一樣",
+            "尼爾寫的字太醜，她一個字也看不懂",
+            "她故意寫錯，想看大家迷路",
+            "老橡樹自己換了位置，紙上來不及改"
+          ],
+          "answer": 0,
+          "explanation": "每一個字都沒有抄錯，可是她沒有想過這些字是什麼意思，也沒有看下一張。字對了，事情還是錯了。"
+        },
+        {
+          "id": "q6-two-schools-p02-3",
+          "level": "evaluate",
+          "prompt": "最後一句「沒有東西可以讓我照著看」，她心裡最可能是什麼感覺？",
+          "choices": [
+            "很生氣，因為沒有人願意借她看",
+            "很得意，因為她已經寫得比大家好",
+            "有一點怕，也有一點新鮮",
+            "覺得很無聊，想趕快回去抄舊的書"
+          ],
+          "answer": 2,
+          "explanation": "她一輩子都有一張可以照著抄的紙。這是第一次，寫得對不對，要靠她自己看見的來決定。"
+        }
+      ],
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "傍晚，十二疊柴疊在鐵砧旁邊，一樣高。老鐵匠從左邊看到右邊，又從右邊看到左邊，說了一聲「嗯」。站在他旁邊的孫子說，這是阿公最高興的樣子。爐子的火轟的一聲旺起來，照得每個小孩的臉都紅紅的。",
+      "en": "That evening, twelve stacks of wood stand beside the anvil, all the same height. The old smith looks at them from left to right, and then from right to left. \"Hm,\" he says. \"That means he's very, very happy,\" says his grandson. The fire roars up, and all the children's faces turn red in its light.",
+      "listen": "stacks",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "小孩都問，明天還有沒有學校。尼爾看看丹娜，丹娜看看尼爾。尼爾說，合起來就好了啊，他當校長。丹娜說她不要校長。那分開好了，一個上午，一個下午。兩個人說著說著聲音就大起來，後來不約而同，一起退了一步，看著你。",
+      "en": "\"Will there be school tomorrow?\" the children ask. Niall looks at Dana, and Dana looks at Niall. \"Let's have one big school,\" says Niall, \"and I'll be the headmaster.\" \"No headmaster,\" says Dana. \"Then let's have two.\" Their voices get louder and louder. Suddenly, they both take one step back. And they look at you.",
+      "listen": "headmaster",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "choice",
+      "prompt": "明天的學校，要怎麼開？",
+      "options": [
+        {
+          "text": "「合成一間。先教事情，要用到規矩的時候，再教規矩。」",
+          "next": "e01a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-school-one"
+            }
+          ]
+        },
+        {
+          "text": "「上午丹娜，下午尼爾。教自己最會的那一樣。」",
+          "next": "e01b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-school-two"
+            }
+          ]
+        }
+      ]
+    },
+    "e01a": {
+      "type": "narration",
+      "text": "第二天，兩個人為了誰敲鐘，吵了一個下午。其實沒有鐘，敲的是巴特的鍋蓋。十二條規矩要由丹娜一條一條准，准到最後剩下三條，第二條，第四條，第六條。尼爾問她為什麼留第六條，她說，因為她自己也常常點頭。",
+      "en": "The next day, they fight all afternoon about who will ring the bell. They don't even have a bell. It is the lid of Bart's pot. Dana goes through Niall's twelve rules, and in the end, only three are left. One of them is number six. \"Why did you keep that?\" asks Niall. \"Because I nod, too,\" she says.",
+      "listen": "nod",
+      "next": "e02a"
+    },
+    "e02a": {
+      "type": "narration",
+      "text": "後來上課是這樣的。丹娜教裝車，有人聽不懂，尼爾就喊第六條，那個人就要說「我聽不懂」，大家幫他拍手。小龍喊得最多，牠其實都聽懂了，牠喜歡有人拍手。最後一排的位子，每天都有大人先來坐。",
+      "en": "This is how it goes. Dana teaches, and when somebody doesn't understand, Niall calls out, \"Rule six!\" Then that person says, \"I don't understand,\" and everyone claps. The dragon says it more than anybody else. He understands perfectly well. He just likes the clapping.",
+      "listen": "claps",
+      "next": "e03"
+    },
+    "e01b": {
+      "type": "narration",
+      "text": "上午丹娜教裝車，坐滿了。下午輪到尼爾，他站在木箱上，把那張長長的紙撕掉一大半，只留第四條和第五條，改了一個名字，叫做「怎麼吵架才不會打起來」。他低著頭，不敢看有幾個人。等他抬起頭，後面還有人站著。",
+      "en": "In the morning, Dana teaches carts, and every seat is taken. In the afternoon, it is Niall's turn. He tears off most of his long sheet and keeps only two rules. He calls his class \"How to Shout Without Hitting.\" He is afraid to look up. When he does, there are people standing at the back.",
+      "listen": "tears",
+      "next": "e02b"
+    },
+    "e02b": {
+      "type": "narration",
+      "text": "站著的多半是大人。巴特來了，賣蔥的阿姨來了，有一對剛剛吵過架的夫妻，坐在兩頭，中間隔著六個人。尼爾請他們上來示範，先說自己要什麼。先生說他要睡覺，太太說她也是，他們吵了一個早上，要的是同一件事。",
+      "en": "Most of them are grown-ups. A husband and wife have just had a fight, and they sit six people apart. Niall asks them to come up and show the class. \"First, say what you want,\" he tells them. \"I want to sleep,\" says the husband. \"So do I,\" says his wife. They have been shouting all morning about the very same thing.",
+      "listen": "husband",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "narration",
+      "text": "有人拆了一塊舊門板，刷成黑的，掛在外牆上當黑板。住在塔附近的小孩，從前要上學得走兩天，現在走到牆邊就好。喬安說，等大家都走了，她可以每五天來教一次寫字，附近農家有位大姊姊會算數，她去問問看。",
+      "en": "Somebody finds an old door, paints it black, and hangs it on the outer wall. The children who live near the tower used to walk two days to get to a school. Now they only have to walk to the wall. \"When everyone has gone home, I could come every five days and teach them to write,\" says Joanna.",
+      "listen": "paints",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "line",
+      "speaker": "niall",
+      "text": "我七號就要回山南了。……門板那麼重，我又帶不走，就留給你們用。規矩我帶走，我都記得。",
+      "en": "I'm going home on the seventh. The door is too heavy to carry, so you can keep it. I'll take the rules. I know them all by heart.",
+      "listen": "heart",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "branch",
+      "if": {
+        "flag": "q6-school-one"
+      },
+      "then": "x01",
+      "else": "x02"
+    },
+    "x01": {
+      "type": "ending",
+      "endingId": "school-one",
+      "title": "我聽不懂，拍手",
+      "entry": "尼爾的學校有十二條規矩，沒有東西教。丹娜很會教，一有人打架就不知道怎麼辦。他們帶六十個小孩分成十二組去撿柴，鷹女把十二張紙抄成一樣的。後來兩間合成一間，規矩剩三條，說「我聽不懂」的人有人拍手。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        }
+      ]
+    },
+    "x02": {
+      "type": "ending",
+      "endingId": "school-two",
+      "title": "怎麼吵架才不會打起來",
+      "entry": "廣場上同時開了兩間學校，一間只教規矩，一間連一條規矩也沒有。他們帶六十個小孩分成十二組去撿柴，鷹女把十二張紙抄成一樣的，大家全擠在同一棵樹下。後來上午教裝車，下午教吵架，下午也坐滿了，多半是大人。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        }
+      ]
+    }
+  }
+}

@@ -450,6 +450,7 @@ import q6BronzeRim from './q6-bronze-rim.json';
 import q6CheeseLikeTheMoon from './q6-cheese-like-the-moon.json';
 import q6DoctorsHand from './q6-doctors-hand.json';
 import q6DrawABean from './q6-draw-a-bean.json';
+import q6ElevenGifts from './q6-eleven-gifts.json';
 import q6EmptySacks from './q6-empty-sacks.json';
 import q6EveryVoice from './q6-every-voice.json';
 import q6FatCandles from './q6-fat-candles.json';
@@ -465,6 +466,7 @@ import q6HenInTheHall from './q6-hen-in-the-hall.json';
 import q6HeyAfu from './q6-hey-afu.json';
 import q6HideSeek from './q6-hide-seek.json';
 import q6HouseWithNoDoor from './q6-house-with-no-door.json';
+import q6HugSacks from './q6-hug-sacks.json';
 import q6JumpingChestnuts from './q6-jumping-chestnuts.json';
 import q6LampTooBright from './q6-lamp-too-bright.json';
 import q6LasFloats from './q6-las-floats.json';
@@ -482,6 +484,7 @@ import q6OneCartOfPaper from './q6-one-cart-of-paper.json';
 import q6OneLeggedGulls from './q6-one-legged-gulls.json';
 import q6OneLineMore from './q6-one-line-more.json';
 import q6OneOldPlank from './q6-one-old-plank.json';
+import q6OppositeStool from './q6-opposite-stool.json';
 import q6PlanksAtNight from './q6-planks-at-night.json';
 import q6PoleAcross from './q6-pole-across.json';
 import q6PotInTheAir from './q6-pot-in-the-air.json';
@@ -492,12 +495,14 @@ import q6SameKnife from './q6-same-knife.json';
 import q6SandRoadBell from './q6-sand-road-bell.json';
 import q6SevenHarbourCup from './q6-seven-harbour-cup.json';
 import q6ShipTurnsBack from './q6-ship-turns-back.json';
+import q6ShortCrutch from './q6-short-crutch.json';
 import q6SignDuty from './q6-sign-duty.json';
 import q6SixHeadaches from './q6-six-headaches.json';
 import q6SnowStall from './q6-snow-stall.json';
 import q6SnowmanCoat from './q6-snowman-coat.json';
 import q6SoupEveryTenDays from './q6-soup-every-ten-days.json';
 import q6SoupRound from './q6-soup-round.json';
+import q6SoupStick from './q6-soup-stick.json';
 import q6SpareBoard from './q6-spare-board.json';
 import q6StarShift from './q6-star-shift.json';
 import q6TailStuck from './q6-tail-stuck.json';
@@ -509,8 +514,10 @@ import q6ThreeLeft from './q6-three-left.json';
 import q6TwelveCups from './q6-twelve-cups.json';
 import q6TwentyOne from './q6-twenty-one.json';
 import q6TwoFamiliesOneCart from './q6-two-families-one-cart.json';
+import q6TwoMoreSeats from './q6-two-more-seats.json';
 import q6TwoOldMu from './q6-two-old-mu.json';
 import q6TwoOldShops from './q6-two-old-shops.json';
+import q6TwoSchools from './q6-two-schools.json';
 import q6TwoSuppers from './q6-two-suppers.json';
 import q6VerseByTheWell from './q6-verse-by-the-well.json';
 import q6WalkStraight from './q6-walk-straight.json';
@@ -968,6 +975,7 @@ export const files: readonly unknown[] = [
   q6CheeseLikeTheMoon,
   q6DoctorsHand,
   q6DrawABean,
+  q6ElevenGifts,
   q6EmptySacks,
   q6EveryVoice,
   q6FatCandles,
@@ -983,6 +991,7 @@ export const files: readonly unknown[] = [
   q6HeyAfu,
   q6HideSeek,
   q6HouseWithNoDoor,
+  q6HugSacks,
   q6JumpingChestnuts,
   q6LampTooBright,
   q6LasFloats,
@@ -1000,6 +1009,7 @@ export const files: readonly unknown[] = [
   q6OneLeggedGulls,
   q6OneLineMore,
   q6OneOldPlank,
+  q6OppositeStool,
   q6PlanksAtNight,
   q6PoleAcross,
   q6PotInTheAir,
@@ -1010,12 +1020,14 @@ export const files: readonly unknown[] = [
   q6SandRoadBell,
   q6SevenHarbourCup,
   q6ShipTurnsBack,
+  q6ShortCrutch,
   q6SignDuty,
   q6SixHeadaches,
   q6SnowStall,
   q6SnowmanCoat,
   q6SoupEveryTenDays,
   q6SoupRound,
+  q6SoupStick,
   q6SpareBoard,
   q6StarShift,
   q6TailStuck,
@@ -1027,8 +1039,10 @@ export const files: readonly unknown[] = [
   q6TwelveCups,
   q6TwentyOne,
   q6TwoFamiliesOneCart,
+  q6TwoMoreSeats,
   q6TwoOldMu,
   q6TwoOldShops,
+  q6TwoSchools,
   q6TwoSuppers,
   q6VerseByTheWell,
   q6WalkStraight,

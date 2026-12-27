@@ -70,12 +70,12 @@ export const PEOPLE: Readonly<Record<string, string>> = {
   汀娜: 'granny-ink', 赫姆: 'hemm', 尼可: 'nico', 珂拉: 'cora', 埃德: 'edd', 佩格: 'peg', 羅德: 'rhodes', 約恩: 'yorn', 炘妮: 'bread-girl', 莉絲: 'sitter-liss', 葛瑞: 'grinder-grey', 小蘆: 'ribbon-woman', 小八: 'little-eight', 哈維: 'captain',
   // 六年級支線（docs/npc-list.md）
   大鬍子的大哥: 'big-beard', 修車的大叔: 'cart-fixer', 賣掃把的老木: 'broom-mu', 賣畚箕的老木: 'pan-mu', 趕車的大叔: 'birch-driver', 管糧車的大哥: 'cart-boss', 第十七圈的圈長: 'ring-head', 說話小聲的太太: 'soft-wife', 第六十二圈的圈長: 'other-head', 帶蘿蔔的阿嬤: 'radish-granny', 放石子的小男孩: 'stone-boy', 新婚的先生: 'groom', 新婚的太太: 'bride', 養羊的阿伯: 'goat-uncle', 黑山羊: 'black-goat', 很有學問的先生: 'arrow-man', 小栗: 'little-chestnut',
+  織襪子的阿婆: 'sock-granny', 留著籤的女孩: 'stick-girl', 排第一個的大叔: 'front-uncle', 戴草帽的老先生: 'straw-elder', 圓臉的太太: 'round-wife', 瘦瘦的先生: 'thin-man', 男孩的弟弟: 'queue-brother', 男孩的媽媽: 'queue-mother', 腳痠的阿伯: 'sore-uncle', 佩格揹來的老婆婆: 'stool-granny', 只會抄的鷹女: 'quill-harpy-restored', 疊歪的三個錫杯: 'tankard-imp-restored', 兩村的小石斗: 'grain-measure-restored', 破破的舊戰旗: 'torn-banner-restored', 飛走的說明頁: 'loose-page-restored',
+  米羅: 'miro', 蘿拉: 'lola', 梨樹村的村長: 'pear-chief', 石碗村的村長: 'bowl-chief', 木匠師傅: 'carpenter', 箍桶師傅: 'cooper', 第六十三圈的圈長: 'paper-head', 第六十一圈的圈長: 'sleeve-head', 豆豆的姊姊: 'bean-sister', 豆豆: 'bean-boy', 編草蚱蜢的小女孩: 'grass-girl', 撿柴車的車夫: 'firewood-driver', 補鞋的大叔: 'shoe-uncle', 單腳站的先生: 'one-foot', 打瞌睡的阿嬤: 'nap-granny', 顧稻草人的男孩: 'straw-boy', 抱嬰兒的太太: 'baby-mother', 種南瓜的大嬸: 'pumpkin-aunt', 磨刀的蓓塔: 'beta', 阿福: 'afu', 阿福的太太: 'afu-wife',
   // 六年級支線（潮塔、路塔；docs/npc-list.md）
   修船的哥哥: 'boat-brother', 修船的妹妹: 'boat-sister', 雷夫: 'ralph', 想撐船的男孩: 'pole-boy', 男孩的爸爸: 'pole-father', 數海鷗的女孩: 'gull-girl',
   量東西的酒杯小妖: 'tankard-imp-restored', 外礁的霧鐘: 'fog-bell-restored', 水蛇: 'river-serpent-restored', 會唱歌的船首像: 'prow-siren-restored',
   雪莉: 'shelly', 雪莉的外婆: 'shelly-grandma', 戴貝殼的男孩: 'sea-kid', 雷尼的阿姨: 'renny-aunt', 妮塔: 'nita', 烤麵包的爸爸: 'bread-dad', 種菜的媽媽: 'garden-mom',
-  兩村的小石斗: 'grain-measure-restored', 破破的舊戰旗: 'torn-banner-restored', 飛走的說明頁: 'loose-page-restored',
-  米羅: 'miro', 梨樹村的村長: 'pear-chief', 石碗村的村長: 'bowl-chief', 木匠師傅: 'carpenter', 箍桶師傅: 'cooper', 第六十三圈的圈長: 'paper-head', 第六十一圈的圈長: 'sleeve-head', 豆豆的姊姊: 'bean-sister', 豆豆: 'bean-boy', 編草蚱蜢的小女孩: 'grass-girl', 撿柴車的車夫: 'firewood-driver', 補鞋的大叔: 'shoe-uncle', 單腳站的先生: 'one-foot', 打瞌睡的阿嬤: 'nap-granny', 顧稻草人的男孩: 'straw-boy', 抱嬰兒的太太: 'baby-mother', 種南瓜的大嬸: 'pumpkin-aunt', 磨刀的蓓塔: 'beta', 阿福: 'afu', 阿福的太太: 'afu-wife',
   船工的大兒子: 'dock-son', 戴草帽的男孩: 'village-boy', 抱南瓜的女孩: 'village-girl', 船燈蛾: 'lamp-moth-restored', 沒有軍隊的戰旗: 'torn-banner-restored',
   布蘭: 'bran', 茉莉: 'molly', 老師: 'teacher', 皮普: 'pip', 希爾薇: 'sylvie',
 };

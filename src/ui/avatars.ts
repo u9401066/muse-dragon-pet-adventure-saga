@@ -43,6 +43,7 @@ export const COMPANIONS: Readonly<Record<string, string>> = {
   'chest-mimic-blank': mimicBlank, 'loose-page-restored': page, 'chest-mimic-restored': mimic, 'old-treant-blank': treantBlank, 'parchment-wyvern-blank': wyvernBlank,
   'old-treant-restored': treant, 'stone-ox-restored': ox, 'parchment-wyvern-restored': wyvern, 'prow-siren-restored': siren, 'net-crab-restored': crab, 'net-crab-blank': crabBlank, 'fog-bell-restored': fogBell, 'half-thunderbird-restored': thunderbird,
   'river-serpent-restored': riverSerpent,
+  
   'quill-harpy-restored': harpy, 'chained-tome-blank': tomeBlank, 'chained-tome-restored': tome,
   'lamp-moth-restored': lampMoth, 'torn-banner-restored': tornBanner,
   'lost-courier-horse-blank': horseBlank, 'ink-wraith-blank': wraithBlank, 'ink-wraith-restored': wraith, 'stone-ox-blank': oxBlank, 'cairn-hound-blank': houndBlank,
