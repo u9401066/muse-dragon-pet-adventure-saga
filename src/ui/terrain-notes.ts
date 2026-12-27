@@ -41,6 +41,7 @@ export function mapHint([x,y]:readonly [number,number]) {
   if(town)return views[town.name]!;
   if(near(beacon,4))return '七層石塔在島上，船停在南邊。兩地相差多高？';
   if(near(crater.center,47)) return '環形谷的等高線在南邊留了一個缺口。';
+  if(y>956 && y<=1070 && Math.abs(x-525)<28) return '這是南嶺東段。找一找山脊在哪裡轉向北方。';
   if(near(saddle,18)) return '這是埡口。沿山稜往兩旁量，哪邊更高？';
   if(near(southBasin,34)) return '這裡是盆地。往西北找找看，水能流到哪裡？';
   if(y>1070 && y<1220 && Math.abs(y+.625*x-1400)<32) return '沿著南嶺找一找，哪裡比較容易翻過去？';

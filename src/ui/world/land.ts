@@ -293,8 +293,15 @@ export class Ground {
       for(const [i,half] of creekHalf.entries()) {
         const p=strokes(channels,X,Y,90,false,i), w=half*S*2;
         line(p,'#432f2366',w+12); line(p,'#bca67b',w+6); line(p,'#d9d8ab',w+3);
-        line(p,water,w); line(p,'#15384e44',w*.7); line(p,'#b1e3cf44',w*.2);
+        line(p,water,w); line(p,'#15384e27',w*.73); line(p,'#15384e29',w*.42);
       }
+      this.along(channels,X,Y,21,(x,y,n,angle)=>{
+        const side=sample(n,8,44)<.5 ? -1 : 1;
+        const d=side*(15+sample(n,9,42)*10), a=x-d*sin(angle), b=y+d*cos(angle);
+        wash(a,b,19,14,sample(n,7,8)<.5?'#bfa677':'#708752',.48);
+        wash(x,y,14,14,sample(n,2,9)<.5?'#133e58':'#91ddd9',.25);
+        if(sample(n,7,42)>.56) stamp('rock-a',a,b+4,15,10,side<0);
+      });
     };
     if (realm.rivers.near(cx, cy, 12)) {
       const w = HALF.river * S * 2, river = strokes(realm.rivers, X, Y, 150), lake = realm.rivers.lines.at(-1)!, pond = new Path2D();

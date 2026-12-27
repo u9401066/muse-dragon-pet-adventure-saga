@@ -7,7 +7,10 @@ import { brooks } from '../../../src/engine/landform/brooks.ts';
 import { climate } from '../../../src/engine/landform/climate.ts';
 import { realm } from '../../../src/ui/realm.ts';
 import { spans } from '../crossings070/bridges.ts';
-import { SCALE } from '../../../src/engine/realm.ts';
+import { spill } from './lake.ts';
+import { coastalSpur,easternSpur } from '../../../src/engine/landform/spurs.ts';
+import { southRidge,saddle } from '../../../src/engine/landform/south.ts';
+import { SCALE, length, paceOf } from '../../../src/engine/realm.ts';
 
 test('重新分水，分流只算一次，四條水路連同直接排入湖海的水量吻合',async()=>{
   const d=drainage();
@@ -18,6 +21,10 @@ test('重新分水，分流只算一次，四條水路連同直接排入湖海�
   expect(Math.abs(total(1)+d.direct-d.land)).toBeLessThan(.003);
   expect(Math.abs(total(3)+d.directWater-d.totalWater)).toBeLessThan(.003);
   const upstream=d.stations[0]!.filter(row=>row[0]<=d.fork).at(-1)!;
+  expect(d.lakeArea).toBeCloseTo(404,0);
+  expect(d.lakeWater).toBeLessThan(d.directWater);
+  expect(d.lakeRain).toBeGreaterThan(0);
+  expect(spill().level).toBeCloseTo(spill(2).level,0);
   expect(d.transferred).toBeCloseTo(upstream[3]*share,2);
   expect(reaches[3]![0]![3]).toBeGreaterThanOrEqual(d.transferred);
 },30000);
@@ -73,4 +80,16 @@ test('地理誌使用王國緯度與地勢，西面來風遇山增雨，背風�
     expect(c.runoff).toBeLessThan(c.rain);
     expect(c.seasons.reduce((a,b)=>a+b,0)).toBeCloseTo(c.rain);
   }
+});
+
+test('南嶺兩端向低丘延伸，東段留林坡，三燈港與山口仍可走',()=>{
+  const line=[...coastalSpur.slice(1,-1),...southRidge,...easternSpur.slice(1,-1)].map(([x,y]):[number,number]=>[x,y]);
+  expect(length(line)*.25).toBeCloseTo(97.22,1);
+  const h=heights().elevation;
+  expect(h(...line[0]!)).toBeLessThan(600);
+  expect(h(...line.at(-1)!)).toBeLessThan(600);
+  expect(h(525,1025)).toBeGreaterThan(1100);
+  expect(h(525,1025)).toBeLessThan(1500);
+  expect(h(590,1105)).toBeLessThan(100);
+  expect(paceOf(realm().ground(...saddle))).toBeGreaterThan(0);
 });

@@ -411,3 +411,19 @@ details.done { margin-top: 14px; } details.done summary { cursor: pointer; min-h
 .nature .ask-field { border-left:3px solid #566843; padding:5px 11px; margin:12px 0; color:#374b2f; background:#d6ddb14d; }
 .nature :is(a, summary) { display:block; min-height:44px; padding:9px 0; color:#564221; cursor:pointer; }
 .nature summary { display:list-item; }
+.survey .atlas-body { position: relative; display: flex; flex-direction: column; flex: 1; min-height: 0; gap: 7px; }
+.survey .geo-book ~ * { visibility: hidden; }
+.survey .geo-book { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 8px 12px; font: 17px/1.65 var(--kai); color: #482c19; }
+.geo-book h2 { text-align: center; margin: 3px auto; font-size: 24px; letter-spacing: .16em; }
+.geo-book h3 { font-size: 19px; color: #79341a; border-top: 1px solid #90673380; padding-top: 9px; margin: 14px 0 4px; }
+.geo-book p { margin: 6px 0; }
+.geo-book figure { margin: 10px 0; padding: 8px 12px; background: #dfbe7433; border-block: 1px solid #ab7d3a77; font-size: 15px; }
+.geo-book .rain-bar { display: grid; grid-template-columns: 1.3em 1fr 4.5em; gap: 6px; align-items: center; text-align: right; }
+.rain-bar span { height: 11px; background: linear-gradient(90deg,#32686b,#5b9090); border-radius: 0 5px 5px 0; }
+.geo-book summary, .geo-book button { min-height: 44px; padding: 8px 0; font: 700 16px/1.5 var(--kai); border-bottom: 1px solid #8c592749; cursor: pointer; color: #254e4d; }
+.geo-book button { display: flex; align-items: center; justify-content: space-between; width: 100%; background: none; border-width: 0 0 1px; box-shadow: none; border-radius: 0; }
+.geo-book button span { font-weight: 400; font-size: 15px; }
+@media (max-width: 390px) { .survey .charts button { padding-inline: 2px; font-size: 14px; } }
+@media (max-height: 620px) {
+  .survey .atlas-body > p.soft { display: none; }
+}

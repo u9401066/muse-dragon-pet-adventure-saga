@@ -12,6 +12,8 @@ export function ZoomSheet({ children, me, size, kmPerUnit, onRead, focus }: {
   onRead?: ((x:number,y:number)=>void) | undefined;
   children: ReactNode; me: readonly [number, number]; size: readonly [number, number]; kmPerUnit: number;
 }) {
+  const read=useRef(onRead);
+  useLayoutEffect(()=>{read.current=onRead;},[onRead]);
   const frame = useRef<HTMLDivElement>(null), paper = useRef<HTMLDivElement>(null), scale = useRef<HTMLSpanElement>(null);
   const act = useRef<(command: Command) => void>(() => {});
   const centerView = useRef<(x:number,y:number)=>void>(()=>{});
@@ -92,12 +94,23 @@ export function ZoomSheet({ children, me, size, kmPerUnit, onRead, focus }: {
       // 全圖上的按鈕仍保持 44 像素。兩個按鈕重疊時，選手指最靠近的地點。
       const tapped = (e.target as Element).closest('button.stop');
       if (!tapped) return;
+      // 手機可能把圈外的觸點吸到城鎮。讀圖時用原本落指的位置，保留圈內 44 像素。
+      const original=read.current && (e as PointerEvent).pointerType==='touch';
+      const frame=box.getBoundingClientRect();
+      const px=original ? frame.left+start.x : e.clientX, py=original ? frame.top+start.y : e.clientY;
       let nearest = tapped, best = Infinity;
       for (const option of Array.from(page.querySelectorAll<HTMLButtonElement>('button.stop'))) {
         const r = option.getBoundingClientRect();
-        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) continue;
-        const d = Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2);
+        if (px < r.left || px > r.right || py < r.top || py > r.bottom) continue;
+        const d = Math.hypot(px - r.left - r.width / 2, py - r.top - r.height / 2);
         if (d < best) { best = d; nearest = option; }
+      }
+      if(original && best===Infinity) {
+        e.stopPropagation();
+        const r=page.getBoundingClientRect();
+        if(px>=r.left && px<=r.right && py>=r.top && py<=r.bottom)
+          read.current?.((px-r.left)*w/r.width,(py-r.top)*h/r.height);
+        return;
       }
       if (nearest !== tapped) { e.stopPropagation(); (nearest as HTMLButtonElement).click(); }
     }, { signal, capture: true });

@@ -31,7 +31,7 @@ export function drainage(step = 1) {
   const levels = new Int32Array(size), parent = new Int32Array(size).fill(-1);
   const order: number[] = [], queue: number[][] = [];
   const offsets = [-1,1,-w,w,-w-1,-w+1,w-1,w+1];
-  let land=0, direct=0, totalWater=0, directWater=0;
+  let land=0, direct=0, totalWater=0, directWater=0, lakeWater=0, lakeRain=0, lakeArea=0;
   function put(p:number, from:number) {
     parent[p]=from;
     const z=levels[p]=Math.max(levels[p]!,levels[from]!);
@@ -40,7 +40,9 @@ export function drainage(step = 1) {
   const count = new Int32Array(size);
   for (let p=0;p<size;p++) {
     const x=(p%w+.5)*step, y=(Math.floor(p/w)+.5)*step;
-    const dry=world.isLand(x,y) && !world.isLake(x,y);
+    const lake=world.isLake(x,y);
+    const dry=world.isLand(x,y) && !lake;
+    if(lake) { lakeArea+=area; lakeRain+=climate(heights(),x,y).rain*area; }
     if (dry) {
       count[p]=1; land+=area;
       // 一公里氣候格。地形格保持較細，水量以千立方公尺計。
@@ -71,7 +73,10 @@ export function drainage(step = 1) {
       if(r>=0) {
         local[r]![source[p]!]!+=count[p]!*area;
         water[r]![source[p]!]!+=runoff[p]!;
-      } else { direct+=count[p]!*area; directWater+=runoff[p]!; }
+      } else {
+        direct+=count[p]!*area; directWater+=runoff[p]!;
+        if(world.isLake((p%w+.5)*step,(Math.floor(p/w)+.5)*step)) lakeWater+=runoff[p]!;
+      }
       continue;
     }
     let best=0, down=parent[p]!;
@@ -125,13 +130,53 @@ export function drainage(step = 1) {
     }
     return rows;
   });
-  return { stations, land, direct, fork, diverted, transferred, totalWater, directWater, tributaries };
+  return { stations, land, direct, fork, diverted, transferred, totalWater, directWater, lakeWater, lakeRain, lakeArea, tributaries };
 }
 
 export function table(rows:ReturnType<typeof drainage>['stations']) {
   return '// 由 assets/map/height074/runoff.ts 產生。起點序號、等效集水面積（平方公里）、每公里落差（公尺）、年水量（千立方公尺）。\n'+
     'export const reaches: [number,number,number,number][][] = [\n'+rows.map(line=>'  '+JSON.stringify(line)+',').join('\n')+'\n];\n';
 }
+/** 先磨掉八方向格網的折角。河彎若使局部水流倒轉，收回偏移量再驗。 */
+function meander(path:[number,number][]) {
+  const h=heights().elevation;
+  const base=path.flatMap(([x,y],i):[number,number][]=>{
+    if(!i) return [[x,y]];
+    const [a,b]=path[i-1]!;
+    return [[(a+x)/2,(b+y)/2],[x,y]];
+  });
+  let smooth=base;
+  for(let k=0;k<10;k++) {
+    const last=smooth;
+    smooth=last.map(([x,y],i)=>{
+      const a=last[i-1], b=last[i+1];
+      return a && b ? [(a[0]+2*x+b[0])/4,(a[1]+2*y+b[1])/4] : [x,y];
+    });
+  }
+  const bend=smooth.map(([x,y],i):[number,number]=>{
+    const a=smooth[i-1],b=smooth[i+1];
+    if(!a || !b)return [x,y];
+    const w=.25*Math.sin(i/5)+.12*Math.sin(i/2.3);
+    return [x+w*(b[1]-a[1]),y-w*(b[0]-a[0])];
+  });
+  for(const t of [1,.75,.5,.25,0]){
+    const trail=base.map(([x,y],i):[number,number]=>i===base.length-1 ? [x,y] :
+      [+(x+t*(bend[i]![0]-x)).toFixed(3),+(y+t*(bend[i]![1]-y)).toFixed(3)]);
+    let prior=h(...trail[0]!);
+    if(trail.every(([x,y],i)=>{
+      if(!i)return true;
+      const [a,b]=trail[i-1]!;
+      for(let n=1;n<=8;n++){
+        const z=h(a+(x-a)*n/8,b+(y-b)*n/8);
+        if(z>prior+.00001) return false;
+        prior=z;
+      }
+      return true;
+    })) return trail;
+  }
+  throw Error('支流向上爬，請核對河床');
+}
+
 // 依匯流口認河。鏡湖西北的平坦窪地到坡降穩定處才開始畫溪。
 export function tributaryTable(data:ReturnType<typeof drainage>) {
   const selections:[string,number,number,number,number][]=[
@@ -141,7 +186,7 @@ export function tributaryTable(data:ReturnType<typeof drainage>) {
   const rows=selections.map(([name,r,x,y,start])=>{
     const t=data.tributaries.find(t=>t.r===r && Math.hypot(t.path.at(-1)![0]-x,t.path.at(-1)![1]-y)<1);
     if(!t)throw Error(name+'的匯流口已變，請重新核對');
-    return {name,r,area:+t.area.toFixed(2),flow:+t.flow.toFixed(2),path:t.path.slice(start)};
+    return {name,r,area:+t.area.toFixed(2),flow:+t.flow.toFixed(2),path:meander(t.path.slice(start))};
   });
   return '// 由 assets/map/height074/runoff.ts 產生。流量為匯流前的年平均推估。\n'+
     'export const brooks: {name:string;r:number;area:number;flow:number;path:[number,number][]}[] = [\n'+
