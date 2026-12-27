@@ -1,5 +1,7 @@
 /** 已核對的支線插圖中，這些畫面在安心模式改用當地遠景。 */
 export const side = new Set([
+  'q6-bronze-rim--t03', // 雪夜裡的石堆犬
+  'q6-planks-at-night--p01', // 藤壺騎士的腳甲特寫
   'q6-moving-commas--t03', // 走廊後方的空盔甲
   'q5-armor-fitting--p01', // 坐在椅子上等量身的空盔甲
   'q5-window-desk--p01', // 空椅旁的盔甲
