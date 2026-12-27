@@ -29,7 +29,7 @@
     "a01": {
       "type": "narration",
       "text": "二月一日早上，尼可沒有起來吃早餐。他躺在床上，臉紅得像煮過的蝦子，額頭燙燙的。希爾薇把溼毛巾放在他頭上，他閉著眼睛，手指還在棉被上一下一下地數。",
-      "en": "On February first, Niko did not get up. His face was red and hot. Sylvie put a wet cloth on his head. His finger was still counting on the blanket.",
+      "en": "On February first, Nico did not get up. His face was red and hot. Sylvie put a wet cloth on his head. His finger was still counting on the blanket.",
       "next": "a02"
     },
     "a02": {
@@ -202,7 +202,7 @@
     "a12b": {
       "type": "narration",
       "text": "你也想回他一句，可是不知道要打什麼。老水手說，在海上，人家說謝謝，你就把燈亮一下，意思是我收到了。你亮了一下。漁船也亮了一下。你又亮了一下。尼可在船艙裡喊：「夠了，會沒完沒了！」",
-      "en": "You wanted to answer. \"Just one light,\" said the old sailor. So you gave one light. The boat gave one light. You gave one light again. \"Stop!\" shouted Niko from his bed. \"This will never end!\"",
+      "en": "You wanted to answer. \"Just one light,\" said the old sailor. So you gave one light. The boat gave one light. You gave one light again. \"Stop!\" shouted Nico from his bed. \"This will never end!\"",
       "next": "a12a"
     },
     "a12a": {
@@ -216,13 +216,13 @@
       "speaker": "sylvie",
       "expr": "smile",
       "text": "他們在謝你，不是謝尼可喔。站了三個晚上，累不累？",
-      "en": "They said thank you to you, not to Niko. Three nights! Are you tired?",
+      "en": "They said thank you to you, not to Nico. Three nights! Are you tired?",
       "next": "a14"
     },
     "a14": {
       "type": "narration",
       "text": "你說一點也不累。吃完魚，你一口氣跑到尼可床邊，把那條漁船的事說了兩遍。尼可喝著拉斯煮的薑湯，臉已經沒有那麼紅了。",
-      "en": "\"Not at all!\" you said. Then you ran to Niko. You told him about the boat two times. His face was not so red now.",
+      "en": "\"Not at all!\" you said. Then you ran to Nico. You told him about the boat two times. His face was not so red now.",
       "next": "a15"
     },
     "a15": {
@@ -383,7 +383,7 @@
     "c03": {
       "type": "narration",
       "text": "你跳回燈架。不可以過來，那裡有石頭！你抓住擋板，手卻停在那裡。「不可以」要怎麼打？N 和 O，你的練習紙上都有，可是沒有一個人教過你，尼可還叫你不要打。你的手停了一下，就那麼一下。",
-      "en": "You jumped back to the lamp. You wanted to say, \"Do not come!\" But how? You knew two letters, N and O. But no one taught you that word. \"Do not use it,\" Niko said that day. Your hand stopped for a moment.",
+      "en": "You jumped back to the lamp. You wanted to say, \"Do not come!\" But how? You knew two letters, N and O. But no one taught you that word. \"Do not use it,\" Nico said that day. Your hand stopped for a moment.",
       "next": "c04"
     },
     "c04": {
@@ -502,7 +502,7 @@
     "c15c": {
       "type": "narration",
       "text": "你端著熱水走進船艙。尼可裹著三條毯子，只露出眼睛，牙齒喀喀響。你站在他旁邊，想說對不起，杯子裡的水一直晃出來。",
-      "en": "You took hot water to Niko. He had three blankets, but he was still so cold. You wanted to say sorry. The water moved in the cup.",
+      "en": "You took hot water to Nico. He had three blankets, but he was still so cold. You wanted to say sorry. The water moved in the cup.",
       "next": "c15d"
     },
     "c15d": {
@@ -522,7 +522,7 @@
     "c15g": {
       "type": "narration",
       "text": "拉斯罵得很兇，手卻輕得像在剝一顆煮得太軟的蛋。尼可說，他有在數，腳頂著石頭，每次數到二十，浪就會退一點，再從一開始數。他數了三次二十，那條船就過去了。拉斯說，下次要數，回到船上再數。",
-      "en": "Las was loud, but his hands were very soft. \"I counted,\" said Niko. \"At twenty, the wave went back a little. I did that three times.\"",
+      "en": "Las was loud, but his hands were very soft. \"I counted,\" said Nico. \"At twenty, the wave went back a little. I did that three times.\"",
       "next": "c15e"
     },
     "c15e": {
@@ -540,7 +540,7 @@
     "c17": {
       "type": "narration",
       "text": "接下來是「回答」那一格。尼可空了八年的那一格。你想了很久，寫了一個字：「有。」然後你把簿子合起來，額頭靠在封面上。",
-      "en": "Next was the empty space for the answer. Niko had no answer for eight years. You wrote one word. \"Yes.\" Then you closed the book and put your head on it.",
+      "en": "Next was the empty space for the answer. Nico had no answer for eight years. You wrote one word. \"Yes.\" Then you closed the book and put your head on it.",
       "next": "c18"
     },
     "c18": {
