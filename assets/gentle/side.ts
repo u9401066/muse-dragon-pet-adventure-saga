@@ -1,5 +1,6 @@
 /** 已核對的支線插圖中，這些畫面在安心模式改用當地遠景。 */
 export const side = new Set([
+  'q6-house-with-no-door--a01', // 屋頂上被風吹起的空衣服像無頭人影
   'q5-empty-shoulders--t01', // 石巨人俯身靠近孩子
   'q3-griffin-landing--t01', // 大樹長出人臉，靠近孩子們
   'q5-armor-goes-home--a06', // 乾河床上獨坐的空盔甲
