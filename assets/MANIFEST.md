@@ -2670,7 +2670,7 @@
 | `scenes/ch-g4-eighth-well--d01.webp` | 〈第八口井的水最甜〉d01 | 1080×720 WebP，不透明 | 192874 | `d788b765620dd1a6843a6e25f2e5b4f701daaa931e6789b7d0b61c7ae1171763` | ImageGen 原創、ImageMagick 製版。老礦工赫姆摸到繩子溼掉的地方，指尖和石牆上的白線一樣高。 |
 | `scenes/s3-ten-empty-shells--a04.webp` | 〈十串空殼〉a04 | 1080×720 WebP，不透明 | 203710 | `aada05022a78bcb886e5e3ba7de1dbf3fc31fff0dc7e0ad91a31a7a7722c235c` | ImageGen 原創、ImageMagick 製版。葛倫掀開籃上溼布，露出灰白蚵殼，麻繩從每片殼中央穿過。 |
 | `scenes/m3-stone-measure--o11a.webp` | 〈市場角落的凹洞〉o11a | 1080×720 WebP，不透明 | 208306 | `368f385f46ee9973b2aa86523428de0b50ebbfbbb733d09801f4d0ebb314d0e9` | ImageGen 原創、ImageMagick 製版。木斗與石斗並排，兩指橫放對照木斗的高低差。 |
-| `scenes/m3-fourth-post--a01.webp` | 〈第四個停船的地方〉a01 | 1080×720 WebP，不透明 | 207270 | `02728ac177b898e5565d290ef5c91b67b8ca81427bf54b2bd1013c5a9569f8b5` | ImageGen 原創、ImageMagick 製版。安諾沿著繫船石點數四道繩痕，海上的位置仍看不見。 |
+| `scenes/m3-fourth-post--a01.webp` | 〈第四個停船的地方〉a01 | 1080×720 WebP，不透明 | 216780 | `0de8ea52fcbba104297da6abd881b316e7b7a40d48878218d026a81416579ffc` | ImageGen 原創、ImageMagick 製版。四道繩痕寬窄不同，最細的一道長了藤壺。 |
 | `scenes/m3-black-white--c01.webp` | 〈投麥粒那一晚〉c01 | 1080×720 WebP，不透明 | 187918 | `6ceb7662201f0cf24a4810be34fff40221c468c85fa71cf6895345514bdc7d04` | ImageGen 原創、ImageMagick 製版。罐口封泥正中央壓著一枚拇指印，旁邊放著小木槌。 |
 | `scenes/s3-ten-empty-shells--a06.webp` | 〈十串空殼〉a06 | 1080×720 WebP，不透明 | 208490 | `d26b83c4991b00d250d9219ea3efdb969d7b678e5ac3ee6a3a703eb3385e0c9c` | ImageGen 原創、ImageMagick 製版。葛倫漲紅著臉，奧菲婆婆只顧查看籃上藍布的溼度，希爾薇守在一旁。 |
 | `scenes/s3-ten-empty-shells--b02.webp` | 〈十串空殼〉b02 | 1080×720 WebP，不透明 | 209530 | `fcb06ee17e03883065a767a6e9858b058312633c92fbfbdaff004631298fbe98` | ImageGen 原創、ImageMagick 製版。眾人圍看殼上八個小圓點，其中兩個張開細縫。 |
@@ -2715,6 +2715,18 @@
 | `scenes/m3-ten-steps--d06.webp` | 〈走到第十步〉d06 | 1080×720 WebP，不透明 | 171766 | `b91a91bdfb89963ae06357f9c8a221032db45d21fdaf03cdab71f08a22cd53b8` | ImageGen 原創、ImageMagick 製版。一小截蠟燭還亮著，幼龍挨著枕頭，聽孩子再說一次名字。 |
 | `scenes/m3-thirty-steps--d02.webp` | 〈三十步外的雪堆〉d02 | 1080×720 WebP，不透明 | 214088 | `8bf2193a1b48116191dfef6f119aa9dac1408b57450dbc78c351b310a1ccaf0f` | ImageGen 原創、ImageMagick 製版。舊船繩中段有幾處磨得發亮，幼龍湊過鼻尖來聞。 |
 | `scenes/m3-ten-steps--t01.webp` | 〈走到第十步〉t01 | 1080×720 WebP，不透明 | 188616 | `2bca3c8da2e51d79bb7dd833263394d1ee9edaaba10d3e1f1b29e3bc67b4eea5` | ImageGen 原創、ImageMagick 製版。希爾薇繫著繩子，牽孩子踏過漸漸發白的芒草，前方只剩一根歪木樁。 |
+| `scenes/m7-ask-everything--b16.webp` | 〈大家什麼都來問他〉b16 | 1080×720 WebP，不透明 | 206082 | `ff4a920cd72fbd86a85c93b0b86d720d2956781fe8e682179ddaf97a0bcc6264` | ImageGen 原創、ImageMagick 製版。兩扇關著的門前，銀白龍尾捲起一塊米糕。 |
+| `scenes/m7-pick-up-the-pen--d30.webp` | 〈三個空格裡的名字〉d30 | 1080×720 WebP，不透明 | 204240 | `ec87128d3a0ea7024a196114c015269e1209700b210ebeb809aae44caa49573d` | ImageGen 原創、ImageMagick 製版。百年後的石井前，孩子攤開老書，銀龍讓出一塊陰影。 |
+| `scenes/m7-names-on-door--b13.webp` | 〈四十幾個人頂著門〉b13 | 1080×720 WebP，不透明 | 212768 | `c6bece8bad6af14c7e95c3292d880b898a044bcf3349ad91b6a523c6b0f7c046` | ImageGen 原創、ImageMagick 製版。裴兒踩著木椅，學徒庭的黑板密密麻麻寫滿了名字。 |
+| `scenes/m7-read-doors--a12.webp` | 〈門上寫了五天的事〉a12 | 1080×720 WebP，不透明 | 210344 | `c0df9dc03a814ea1c22c587872f24fca1457ea54eb5ff97630dca90414e0c610` | ImageGen 原創、ImageMagick 製版。灰渡新井頂下的木板，粉筆字擦過又寫，上頭一行比較亮。 |
+| `scenes/m3-ten-steps--t02.webp` | 〈走到第十步〉t02 | 1080×720 WebP，不透明 | 196768 | `6c048d1c328b7981950ce4b867bdc22a28fd1f531bb59b964bd64f9a8998885d` | ImageGen 原創、ImageMagick 製版。幼龍在石頭上喊，四個人拉住繩子，希爾薇往前伸手。 |
+| `scenes/m3-fourth-post--p02.webp` | 〈第四個停船的地方〉p02 | 1080×720 WebP，不透明 | 208322 | `acf8e3cab107d196784f5d3b5a41fca20efa730c32ae06e2832be41c71e8d0d1` | ImageGen 原創、ImageMagick 製版。漢克的潮水簿攤在窗前，一輪滿月照著海面。 |
+| `scenes/m3-fourth-post--p03.webp` | 〈第四個停船的地方〉p03 | 1080×720 WebP，不透明 | 217940 | `ad77ed924188226d255f752b68c2cbc2abcef6f910fb0292c53e2c2bf4cd08e4` | ImageGen 原創、ImageMagick 製版。低潮月光下，淺水裡露出彎彎的玄武岩石滬。 |
+| `scenes/m3-growing-granary--p01.webp` | 〈糧倉裡的鬼〉p01 | 1080×720 WebP，不透明 | 211658 | `941298abb45ed2b4e73ab4d72b9fb9a84ba3e8ff3ea64a6ee93b6e279f139bae` | ImageGen 原創、ImageMagick 製版。冬夜的糧倉裡，湯瑪留下的帳簿攤在燈旁。 |
+| `scenes/m3-growing-granary--p02.webp` | 〈糧倉裡的鬼〉p02 | 1080×720 WebP，不透明 | 211098 | `b676b3c35ff240771cb08fef427d75da5c74280ee047b8e5c31e111b40d7f5b7` | ImageGen 原創、ImageMagick 製版。薄湯食譜攤在湯鍋旁，蕪菁已切開，留給孩子比較作法。 |
+| `scenes/m3-growing-granary--p03.webp` | 〈糧倉裡的鬼〉p03 | 1080×720 WebP，不透明 | 207380 | `58f923981f81422c064a12a7c40cdad26440d204dd57a0f0d19418487e50e92e` | ImageGen 原創、ImageMagick 製版。夜帳翻到末頁，窗外簷雪初融，山櫻花開。 |
+| `scenes/m3-fourth-post--p01.webp` | 〈第四個停船的地方〉p01 | 1080×720 WebP，不透明 | 207588 | `232eb5d2faceb2c3b6333f6139f59626aab0a1c8ce7e9bffb158243ae1c78890` | ImageGen 原創、ImageMagick 製版。繩結和木板並排，石頭上留著藤壺和粗鹽。 |
+| `scenes/m3-thirty-one-boats--b01.webp` | 〈三十一條船和一張籤〉b01 | 1080×720 WebP，不透明 | 212742 | `1bba5ef299a994348b8d566334137744220b8dc8a09ae0a01388e2ca3036edc3` | ImageGen 原創、ImageMagick 製版。船匠從抽屜裡展開大紙，紙角缺了一塊。 |
 | `scenes/ch-g3-millstone-wall--p01.webp` | 三上〈牆縫裡的信〉閱讀頁 | 1080×720 WebP，不透明 | 210122 | `7f5b42d8bc3a6842094ccdcd83c7efb99a477671f3a6bc29114396cd3d0367a0` | ImageGen 原創、ImageMagick 製版。孩子拿到的信，右上角覆灰泥，信文由遊戲排版 |
 | `scenes/ch-g3-millstone-wall--n08.webp` | 三上〈牆上的數字〉轉折 | 1080×720 WebP，不透明 | 216292 | `ab45c23350dca05ed44fd357b2e797f91e3d90cb915f3e144146bcd1045794c0` | ImageGen 原創、Sharp 製版。半邊褪白的石牛踏出磨坊，蘿絲護著小布躲到屋簷下 |
 | `scenes/ch-g3-millstone-wall--n12d.webp` | 三上〈牆上的數字〉結局 | 1080×720 WebP，不透明 | 217458 | `78bd32c9e9844ff714d1ad71a5635d1a3307645440db4368cb6a9f695b7ede87` | ImageGen 原創、Sharp 製版。石階午餐，湯瑪捧碗，蘿絲看著小布分半塊麵包給幼龍 |
