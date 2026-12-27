@@ -27,6 +27,7 @@ import { sizes } from '../../../assets/maps/station-fit/sizes.ts';
 import { setback } from '../../../assets/maps/station-fit/verge.ts';
 import type { Party } from './walker.ts';
 import { BOARD, boardOf } from '../../../assets/maps/wayside/board.ts';
+import { waysideGround } from '../../../assets/maps/wayside/ground.ts';
 import scaleTable from '../../../assets/maps/stations/prop-widths.ts';
 import { NPC, STATION } from '../art-list.ts';
 import { landmarkOf, roadFile } from '../road/art.ts';
@@ -42,7 +43,7 @@ const S = SCALE, widths: Readonly<Record<string, number>> = scaleTable;
 export interface Tale { region: number; fork: number; title: string; done: boolean }
 /** 大道旁走近就能讀的東西。痕跡用 sprite（立牌）；觀察牌用 view，圖擺在路外，at 仍是路上讀得到的位置 */
 export interface Mark { id: string; reach?: number | undefined; at: readonly [number, number]; sprite?: string; view?: { url: string; at: readonly [number, number]; tall: number | null } }
-interface Fixture { /** 地圖物件的立牌（world/props.ts） */ sheet?: Sheet; key: string; url: string; x: number; y: number; /** 指定寬度；沒有時照門的高度換算 */ width?: number; label?: () => string; main?: boolean; resident?: boolean; gate?: Gate; /** 觀察牌：幾公尺高，null 是裱在木牌上。前面的樹要讓開 */ tall?: number | null }
+interface Fixture { /** 地圖物件的立牌（world/props.ts） */ sheet?: Sheet; key: string; url: string; x: number; y: number; /** 指定寬度；沒有時照門的高度換算 */ width?: number; label?: () => string; main?: boolean; resident?: boolean; gate?: Gate; /** 觀察牌與路旁見聞的落腳點，tall 為 null 時裱在木牌上 */ way?: ReturnType<typeof waysideGround> }
 interface Landmark { court?: ReturnType<typeof terrace>; parts: Phaser.GameObjects.GameObject[]; img: Image; shade?: Image; name?: Phaser.GameObjects.Text; rise: number }
 
 // 在長明城先解碼城門。首次使用或換鎮即放手，沿用地標原有的貼圖回收。
@@ -172,7 +173,7 @@ export class Country {
       this.fixtures.push({ key, url: roadFile(key), x: site.x, y: site.y, ...(/^r\d-/.test(key) ? { width: site.width } : {}), label: () => { const t = tale(); return t ? `${t.done ? '✓ ' : ''}${t.title}` : ''; } });
     }
     this.pitch();
-    for (const m of marks) if (m.view) this.fixtures.push({ key: `way-${m.id}`, url: m.view.url, x: m.view.at[0] * S, y: m.view.at[1] * S, tall: m.view.tall });
+    for (const m of marks) if (m.view) this.fixtures.push({ key: `way-${m.id}`, url: m.view.url, x: m.view.at[0] * S, y: m.view.at[1] * S, way: waysideGround(m.id, m.view.tall) });
     for (const m of marks) { const sheet = m.sprite && SHEETS[m.sprite]; if (sheet) this.fixtures.push({ key: `mark-${m.sprite}`, url: sheet.url, x: m.at[0] * S, y: m.at[1] * S, sheet }); }
     scene.events.once('shutdown', () => this.destroy());
   }
@@ -372,13 +373,19 @@ export class Country {
         const img = gate?.image ?? ((gate && await gate.pending) || await loadImage(f.url));
         if (this.gone || !this.wanted.has(f)) return;
         if (!scene.textures.exists(id)) {
-          if (f.tall === null) fixedCanvas(scene.textures, id, boardOf(img));
+          if (f.way?.tall === null) fixedCanvas(scene.textures, id, boardOf(img));
           else scene.textures.addImage(id, img);
           this.own(id, true);
         }
       }
       if (this.gone || !this.wanted.has(f)) return;
-      const img = scene.add.image(f.x, f.y, id).setOrigin(0.5, f.sheet ? f.sheet.foot ?? 0.97 : f.resident || f.tall ? PERSON_FOOT : 0.97).setDepth(f.y), scale = f.sheet ? f.sheet.scale ?? SHEET_SCALE : f.resident ? figureScale(f.key) : f.tall !== undefined ? (f.tall ?? BOARD) * PER_METER / img.height : f.width ? f.width / img.width : objectScale(f.key, img.height), parts: Phaser.GameObjects.GameObject[] = [img];
+      // 路旁見聞與腳影一起隨路肩起伏，前後排序仍和人物一樣使用原地面座標。
+      const { way } = f;
+      const y = way ? f.y - this.relief.lift(f.x, f.y) : f.y;
+      const foot = way?.foot ?? f.sheet?.foot ?? (f.resident ? PERSON_FOOT : .97);
+      const img = scene.add.image(f.x, y, id).setOrigin(.5, foot);
+      const scale = f.sheet ? f.sheet.scale ?? SHEET_SCALE : f.resident ? figureScale(f.key) : way ? (way.tall ?? BOARD) * PER_METER / img.height : f.width ? f.width / img.width : objectScale(f.key, img.height);
+      const parts: Phaser.GameObjects.GameObject[] = [img];
       const release = this.local.use(id);
       if (release) img.once('destroy', release);
       img.setScale(scale).setDepth(f.y - sill(f.key, img.displayHeight));
@@ -391,10 +398,12 @@ export class Country {
       const item: Landmark = { img, parts, rise: late ? 0 : 1 };
       img.setAlpha(item.rise);
       if (!grounded) {
-        item.shade = footShade(scene, f.resident ? 24 : img.displayWidth * 0.94).setPosition(f.x, f.y - 4).setDepth(-5).setAlpha(item.rise);
+        const width = f.resident ? 24 : img.displayWidth * (way?.shade ?? .94);
+        item.shade = footShade(scene, width).setPosition(f.x, y - (way?.inset ?? 4)).setDepth(-5).setAlpha(item.rise);
+        if (way?.flatten) item.shade.displayHeight = width * .22;
         parts.push(item.shade);
       }
-      if (routeWeight(this.realm, f.x, f.y) > .1 && !f.tall)
+      if (routeWeight(this.realm, f.x, f.y) > .1 && !way?.tall)
         this.shadows.track(img, f.resident ? 'folk' : img.displayHeight > 112 ? 'house' : 'verge');
       this.write(f, item);
       this.built.set(f, item);
