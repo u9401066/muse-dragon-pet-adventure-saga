@@ -1,5 +1,6 @@
 /** 故事讀到哪裡：記下進度、從上次停下的地方接著讀，一卷讀完就翻到下一卷。畫面在 Telling.tsx */
 import { useEffect, useState } from 'react';
+import { placeOf } from '../engine/retell.ts';
 import { playable } from '../engine/trigger.ts';
 import type { Aims } from './aims.ts';
 import { quests, scriptOf } from './content.ts';
@@ -20,9 +21,10 @@ export function useStory({ shelf: { book, act, refresh }, notice: { ready, hush 
     act({ type: 'story', chapter: id, beat: beat ?? stand(id, again).beat, at: next, turns, again });
   /** 從上次停下的地方接著走這份劇本的目前一段。走完的不會再演，除非指定要翻到哪一格 */
   const resume = (id: string, at?: string, again?: true): Overlay | null => {
-    const s = stand(id, again), b = scriptOf(id).beats[s.beat];
+    const s = stand(id, again), spot = placeOf(scriptOf(id), s, at ?? s.at);
     if (!again && at === undefined && !playable(s as { beat: number; at: string | null; ending?: string | null })) return null;
-    return b ? { kind: 'story', script: id, beat: s.beat, at: at ?? s.at ?? b.at, until: b.until, again } : null;
+    // 段數照存檔原來的數記，進度才接得下去
+    return spot && { kind: 'story', script: id, beat: s.beat, ...spot, again };
   };
   /** 從手札再走一次：一段接一段讀下去，不必走回原來的地方 */
   const rerun = (id: string) => ready(() => needPacks(zonePacks(quests.find((q) => q.questId === id)!.zone)), () => {

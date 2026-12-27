@@ -18,7 +18,7 @@ import { useSheetFocus } from './focus.ts';
 import { Forge } from './Forge.tsx';
 import { Hearts } from './Hearts.tsx';
 import { Hud, routeOf } from './Hud.tsx';
-import { Nearby } from './Nearby.tsx';
+import { handy, Nearby } from './Nearby.tsx';
 import { Evolve } from './Nest.tsx';
 import { Overheard } from './Overheard.tsx';
 import { needPacks, zonePacks } from './packs.ts';
@@ -29,9 +29,9 @@ import { lookedAt } from './realm.ts';
 import { Recap } from './Recap.tsx';
 import { EditionContext, Renewed } from './Renewed.tsx';
 import { Broken } from './Safe.tsx';
-import { Closed, Conflict, Survey, Waiting } from './Sheets.tsx';
+import { Closed, Conflict, Newer, Stuck, Survey, Waiting } from './Sheets.tsx';
 import { Shop } from './Shop.tsx';
-import { Status } from './Status.tsx';
+import { Status, TIP_LEARN } from './Status.tsx';
 import { Stick } from './Stick.tsx';
 import { Telling } from './Telling.tsx';
 import { Title } from './Title.tsx';
@@ -108,7 +108,7 @@ function Overlays({ play, save }: { play: Play; save: SaveData }) {
         }} />;
     }
     case 'closed': return <Closed zone={o.zone} onClose={close} />;
-    case 'recap': return <Recap save={save} place={where === 'zone' ? zone.name : '路上'} onClose={close}
+    case 'recap': return <Recap save={save} hello={o.hello} here={where === 'zone' ? zone.id : null} place={where === 'zone' ? zone.name : '路上'} onClose={close}
       next={where === 'zone' ? aims?.aim?.objective ?? aims?.onward ?? '' : routeOf(travel, aims) ?? '四處走走，看看還有誰想找你幫忙'} />;
     default: return null;
   }
@@ -125,7 +125,7 @@ export function App({ backend, onPlay }: { backend?: Backend | undefined; /** �
   useBack(!!o || !!wait, () => { notice.tell('再按一次就離開'); trip.mark(); void book.current?.flush(); });
   const desk = deskOf(play), tipped = !!save?.progress.flags.includes(TIP);
   // 有提示、帶路、對手或任務就在手邊時，路上的話都讓開
-  const hush = !free || wait || guiding || toast || scene.alone || scene.early || near?.kind === 'foe' || (near && near.id === aims?.guide) || !tipped;
+  const hush = !free || !!book.current?.stuck || wait || guiding || toast || scene.alone || scene.early || near?.kind === 'foe' || (near && near.id === aims?.guide) || !tipped;
 
   return (<DeskContext.Provider value={desk}><EditionContext.Provider value={play.edition}>
     <main className="phone" data-text={desk.size} onClick={click}>
@@ -133,7 +133,7 @@ export function App({ backend, onPlay }: { backend?: Backend | undefined; /** �
       {where === 'title' && <Title slots={shelf.slots} where={shelf.backend?.where ?? 'none'} ready={!!world} failed={walk.failed} error={shelf.error}
         onOpen={(i) => { const s = shelf.slots![i]; if (s && 'save' in s) cover.openBook(i, s.save); }} onNew={cover.begin}
         onPractice={() => show({ kind: 'practice' })} onNovel={() => play.novel()} onRetry={shelf.list} onRemove={shelf.remove} onTake={shelf.take} fresh={play.edition.fresh} />}
-      {free && play.edition.fresh && !toast && <Renewed onLater={play.edition.later} />}
+      {free && play.edition.fresh && !toast && !book.current?.stuck && <Renewed onLater={play.edition.later} />}
 
       {free && <Hud play={play} />}
       {free && <button type="button" className="cog" aria-label="系統：存檔、設定、說明" onClick={() => pages.openPanel('system')} />}
@@ -152,7 +152,8 @@ export function App({ backend, onPlay }: { backend?: Backend | undefined; /** �
       {save && (o?.kind === 'bag' || o?.kind === 'panel') && <Panels play={play} save={save} o={o} />}
       {save && heed && (free || o?.kind === 'bag' || o?.kind === 'panel') && !(scene.town && trip.later(zone)) &&
         <Dock open={o?.kind === 'bag' ? 'bag' : panel} leave={scene.town && !scene.early} missed={missed} onPress={pages.press}>
-          <Status save={save} alone={scene.alone} heed={scene.early ? { ...heed, hungry: false, grow: false } : heed} open={panel === 'mates'}
+          <Status save={save} alone={scene.alone} heed={scene.early ? { ...heed, hungry: false, grow: false } : heed} open={panel === 'mates'} quiet={free && !toast && !wait && !handy(walk)}
+            onTold={() => act({ type: 'flag', flag: TIP_LEARN })}
             onOpen={() => pages.openPanel('mates')} /></Dock>}
       {save && <Overlays play={play} save={save} />}
       {o?.kind === 'practice' && <Practice save={null} onAnswer={() => { /* 從封面進來的不留紀錄 */ }} onClose={() => show(null)} />}
@@ -160,6 +161,8 @@ export function App({ backend, onPlay }: { backend?: Backend | undefined; /** �
       {wait && <Waiting wait={wait} onLater={notice.later} />}
       {where !== 'title' && book.current?.state === 'conflict' &&
         <Conflict mine={save!} other={book.current.other!} onMine={() => void book.current!.keepMine()} onOther={cover.backToTitle} />}
+      {where !== 'title' && book.current?.state === 'newer' && <Newer onGoOn={() => void book.current!.goOn()} />}
+      {where !== 'title' && book.current?.stuck && <Stuck book={book.current} show={free} />}
       <small className="stamp" aria-hidden="true">{VERSION}・{BUILD}</small>
     </main></EditionContext.Provider></DeskContext.Provider>
   );

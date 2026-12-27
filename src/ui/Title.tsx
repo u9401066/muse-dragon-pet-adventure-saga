@@ -13,11 +13,13 @@ import { zones } from './content.ts';
 import { GAME } from './game.ts';
 import { Outside } from './Outside.tsx';
 import { Renewed } from './Renewed.tsx';
+import { saveFile } from './Take.tsx';
+import { textOf } from './vault.ts';
 import { STAMP } from './version.ts';
 import { BookName, COVER, Cover, Opening, SHOTS, useArt } from './Opening.tsx';
 
-/** broken：讀不懂的存檔，原檔保留 */
-export type Slot = { save: SaveData } | { broken: true } | null;
+/** broken：讀不懂的存檔，原檔保留；later：是更新的遊戲寫的 */
+export type Slot = { save: SaveData } | { broken: true; raw: unknown; later: boolean } | null;
 export const TIMES: readonly (readonly [TimeMode, string])[] = [['standard', '標準'], ['relaxed', '加長'], ['off', '不限時']];
 const KEPT = { cloud: '進度存在你的帳號，換手機也能接著玩', device: '進度存在這臺裝置的瀏覽器', none: '這裡無法保存進度，關掉頁面就會重來' };
 const day = (iso: string) => new Date(iso).toLocaleDateString('zh-TW', { month: 'long', day: 'numeric' });
@@ -44,18 +46,24 @@ const keptIn = (slots: Slot[] | null): Kept[] => (slots ?? []).flatMap((s, slot)
 export const latest = (slots: Slot[] | null): Kept | undefined => keptIn(slots).sort((a, b) => b.save.sync.updatedAt.localeCompare(a.save.sync.updatedAt))[0];
 
 /** 讀取存檔：三本書排在一起，可以打開、刪掉，也能搬到別的裝置 */
-function Load({ slots, where, ready, onOpen, onRemove, onCarry }: { slots: Slot[]; where: Backend['where']; ready: boolean; onOpen: (slot: number) => void; onRemove: (slot: number) => void; onCarry: () => void }) {
-  const [drop, setDrop] = useState<number | null>(null);
+export function Load({ slots, where, ready, onOpen, onRemove, onCarry }: { slots: Slot[]; where: Backend['where']; ready: boolean; onOpen: (slot: number) => void; /** 原檔收不起來時不會刪，回傳 false；sure 是孩子已經帶走原檔，還是要刪 */ onRemove: (slot: number, sure?: boolean) => Promise<boolean>; onCarry: () => void }) {
+  const [drop, setDrop] = useState<number | null>(null), [stuck, setStuck] = useState<number[]>([]), [taken, setTaken] = useState<number[]>([]);
+  /** 原檔收不起來，但孩子已經帶走一份 */
+  const sure = (i: number) => stuck.includes(i) && taken.includes(i);
+  const remove = (i: number) => { setDrop(null); void onRemove(i, sure(i)).then((ok) => { if (!ok) setStuck((all) => [...all, i]); }); };
   return <>
     {slots.map((s, i) => s && (
-      <div key={i} className="book">
+      <div key={i} className={s && 'broken' in s ? 'book torn' : 'book'}>
         {drop === i ? <>
-          <p><b>要刪掉這本書嗎？</b>{where === 'device' ? '進度還會在「搬存檔與備份」裡留三十天，「想一想」寫的字會馬上刪掉。' : '刪掉後無法復原。'}</p>
+          <p><b>要刪掉這本書嗎？</b>{'broken' in s ? sure(i) ? '原檔收不起來，刪掉以後，這臺裝置上就沒有了。先看看剛才帶走的那一份還在不在。' : '原檔會移到「搬存檔與備份」最下面。最好先按「帶走原檔」，以後還有機會救回來。' : where === 'device' ? '進度還會在「搬存檔與備份」裡留三十天，「想一想」寫的字會馬上刪掉。' : '刪掉後無法復原。'}</p>
           <button type="button" className="quiet" onClick={() => setDrop(null)}>留著</button>
-          <button type="button" className="quiet danger" onClick={() => { setDrop(null); onRemove(i); }}>刪掉</button>
+          <button type="button" className="quiet danger" onClick={() => remove(i)}>刪掉</button>
         </> : 'broken' in s ? <>
-          <p><b>這本書讀不出來</b>原本的內容還留著，沒有被改動。可以到「搬存檔與備份」，拿回前幾天的進度。</p>
-          <button type="button" className="quiet" onClick={() => setDrop(i)}>刪除</button>
+          <p><b>第 {i + 1} 本{s.later ? '是新版的遊戲寫的' : '讀不出來'}</b>{s.later ? '這一頁還是舊的。重新整理，就能翻開。' : '原本的內容還留著，沒有被改動。先帶走原檔，再到「搬存檔與備份」拿回前幾天的進度。'}</p>
+          <div className="row">{s.later && <button type="button" className="go" onClick={() => location.reload()}>重新整理</button>}
+            <button type="button" className="quiet" onClick={() => { saveFile('原檔', i, textOf(s.raw)); setTaken((all) => [...all, i]); }}>帶走原檔</button></div>
+          {stuck.includes(i) && <p className="soft" role="status">{sure(i) ? '這臺裝置收不了原檔，所以先沒有刪。到「檔案」或「下載」裡看看，找得到帶走的那一份，再刪這一本。' : '原檔還收不起來，先沒有刪。請先按「帶走原檔」。'}</p>}
+          {!(stuck.includes(i) && !sure(i)) && <details><summary>不要這一本了</summary><button type="button" className="quiet danger" onClick={() => setDrop(i)}>刪除</button></details>}
         </> : <>
           <button type="button" className="go" data-muted={quiet(s.save)} disabled={!ready} onClick={() => onOpen(i)}>
             <b>第 {i + 1} 本　{STAGE_NAME[s.save.dragon.stage]} {levelOf(s.save.dragon.xp)} 級</b>
@@ -73,7 +81,7 @@ const quiet = (save: SaveData) => !(sound.chosen ?? save.settings.sound) || unde
 
 export function Title({ slots, where, ready, failed, error, onOpen, onNew, onPractice, onNovel, onRemove, onRetry, onTake, fresh = false }: {
   slots: Slot[] | null; where: Backend['where']; ready: boolean; failed: boolean; error: boolean;
-  onOpen: (slot: number) => void; onNew: (slot: number) => void; onPractice: () => void; /** 翻開電子小說 */ onNovel: () => void; onRemove: (slot: number) => void; onRetry: () => void; onTake: ((slot: number, save: SaveData) => Promise<boolean>) | null; /** 有新的一版 */ fresh?: boolean;
+  onOpen: (slot: number) => void; onNew: (slot: number) => void; onPractice: () => void; /** 翻開電子小說 */ onNovel: () => void; onRemove: (slot: number, sure?: boolean) => Promise<boolean>; onRetry: () => void; onTake: ((slot: number, save: SaveData) => Promise<boolean>) | null; /** 有新的一版 */ fresh?: boolean;
 }) {
   /** 開場播完要做什麼：watch 回到選單，new 開新的一本 */
   const [opening, setOpening] = useState<'watch' | 'new' | null>(null);

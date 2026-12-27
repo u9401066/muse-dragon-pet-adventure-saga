@@ -974,6 +974,10 @@ export const ponderFileSchema = z.object({ ponders: z.array(z.object({
 export type Ponder = z.infer<typeof ponderFileSchema>['ponders'][number];
 export type PonderPage = Ponder['pages'][number];
 
+/** 全書第一場戰鬥的題號，五科各一份（first-fight.json）；題目本身在題庫裡 */
+const firstIds = (subject: string) => z.array(z.string().regex(new RegExp(`^${subject}-g3-`))).min(15);
+export const firstFightSchema = z.object({ math: firstIds('math'), chinese: firstIds('chinese'), english: firstIds('english'), science: firstIds('science'), social: firstIds('social') }).strict();
+
 /** 冒險裡的龍做過一件事以後學到的習慣（src/engine/paths.ts）。只寫牠現在怎麼做，不替孩子下評語 */
 export const habitFileSchema = z.object({ habits: z.array(z.object({
   quest: z.string().min(1),

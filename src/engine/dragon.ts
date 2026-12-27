@@ -11,6 +11,8 @@ import type { DragonNeeds } from '../save/types.ts';
 export type NeedKey = keyof DragonNeeds;
 
 export const NEED_FLOOR = 5; // 衰減下限（SPEC §2.1）
+/** 沒開著遊戲時的下限：回來看到的小龍不餓、不難過。上次結算超過這麼多小時就算離開 */
+export const REST_FLOOR = 40, REST_HOURS = 1;
 export const DECAY_PER_HOUR = { hunger: 4, energy: 3, moodWhenHungry: 2 } as const;
 
 export function clampNeeds(needs: DragonNeeds, floor = 0): DragonNeeds {
@@ -18,13 +20,16 @@ export function clampNeeds(needs: DragonNeeds, floor = 0): DragonNeeds {
   return { hunger: c(needs.hunger), energy: c(needs.energy), mood: c(needs.mood), bond: c(needs.bond) };
 }
 
-/** 依時間差結算衰減；離線照常衰減但停在下限 5。 */
-export function decayNeeds(needs: DragonNeeds, hours: number): DragonNeeds {
+/** 飽食、精神、心情不低於 floor；親密不補 */
+export const lifted = (needs: DragonNeeds, floor = REST_FLOOR): DragonNeeds => ({ hunger: Math.max(floor, needs.hunger), energy: Math.max(floor, needs.energy), mood: Math.max(floor, needs.mood), bond: needs.bond });
+
+/** 依時間差結算衰減；一直玩著停在下限 5，離開的時候（floor 給 REST_FLOOR）停在 40。 */
+export function decayNeeds(needs: DragonNeeds, hours: number, floor = NEED_FLOOR): DragonNeeds {
   const next = { ...needs };
-  next.hunger -= DECAY_PER_HOUR.hunger * hours;
+  next.hunger = Math.max(floor, next.hunger - DECAY_PER_HOUR.hunger * hours);
   next.energy -= DECAY_PER_HOUR.energy * hours;
   if (next.hunger < 30) next.mood -= DECAY_PER_HOUR.moodWhenHungry * hours;
-  return clampNeeds(next, NEED_FLOOR);
+  return lifted(clampNeeds(next, NEED_FLOOR), floor);
 }
 
 type ModifierKey = 'hunger_low' | 'energy_low' | 'energy_high' | 'bond_high' | null;

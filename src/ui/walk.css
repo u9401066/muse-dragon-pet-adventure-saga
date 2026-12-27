@@ -70,6 +70,7 @@
 .stick { position: absolute; width: 116px; height: 116px; margin: -58px; border-radius: 50%; pointer-events: none; }
 .stick i { position: absolute; left: 50%; top: 50%; width: 50px; height: 50px; margin: -25px; border-radius: 50%; }
 .phone .walk-tip { position: absolute; z-index: 1; left: 0; right: 0; bottom: calc(var(--dock) + 70px); text-align: center; font: 700 17px/1.5 var(--kai); color: #fff6dc; text-shadow: 0 0 3px #2a1505, 0 0 6px #2a1505, 0 1px 4px #2a1505; opacity: .92; pointer-events: none; animation: tip-in 1s ease-out both; }
+.phone .walk-tip.fading { opacity: 0; animation: none; transition: opacity .7s; }
 @keyframes tip-in { from { opacity: 0; } }
 
 /* 面板：讓出底部列。沒有分頁列的內頁（讀信、重讀、作答）用整個畫面，底部列先收起來 */
@@ -108,3 +109,18 @@
 
 /* 版號：截圖時看得到是哪一版，不擋手指 */
 .stamp { position: absolute; right: 6px; top: calc(env(safe-area-inset-top) + 1px); z-index: 60; font-size: 10px; line-height: 1.2; color: #f6ebcd; opacity: .7; text-shadow: 0 0 3px #1b120a, 0 0 2px #1b120a; pointer-events: none; }
+
+/* 存不進去的短紙條：和提示放同一個地方，不擋小地圖、搖桿與行動按鈕 */
+.unsaved { position: absolute; z-index: 3; top: calc(var(--top) + 94px); left: 8px; right: 108px; max-width: 300px; display: grid; gap: 6px; padding: 10px 12px; font: 16px/1.5 var(--kai); background: var(--paper); border: 2px solid var(--ink); border-radius: 8px; box-shadow: 0 2px 8px #0005; }
+.unsaved p { margin: 0; } .unsaved button { min-height: 44px; padding: 6px 12px; font-size: 16px; }
+.phone:has(> .unsaved) > :is(.overheard, .arrive) { visibility: hidden; }
+
+/* 第一次可以學技能：希爾薇在自己的頭上說一句 */
+.phone .pal-says { position: absolute; left: 6px; bottom: calc(100% + 8px); padding: 6px 12px; border-radius: 8px; color: #fff6dc; background: #2a1505e0; font: 16px/1.5 var(--kai); white-space: nowrap; pointer-events: none; animation: tip-in .6s ease-out both; }
+.phone .pal-says::after { content: ''; position: absolute; left: 24px; top: 100%; border: 7px solid transparent; border-top-color: #2a1505e0; border-bottom: 0; }
+.dock .pals { position: relative; }
+/* 版號：看起來是一行字，連點五下會多顯示 FPS */
+.phone .edition { min-height: 44px; padding: 0; font: inherit; color: inherit; text-align: left; background: none; border: 0; box-shadow: none; }
+.phone .edition + span { display: block; }
+/* 前情提要：好消息和「接下來」分開一點 */
+.recap .passing { margin-top: 12px; } .recap .passing b { color: var(--red); } .recap .passing p { margin: 2px 0 0; }

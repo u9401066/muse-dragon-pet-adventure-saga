@@ -1,12 +1,16 @@
 /** 從下面升起來的短紙條：測繪、封住的路口、東西沒送到、另一臺裝置有新進度 */
+import { useState } from 'react';
 import type { Zone } from '../content/schema.ts';
 import { levelOf } from '../engine/growth.ts';
+import type { Book } from '../save/book.ts';
 import type { SaveData } from '../save/types.ts';
 import type { Overlay } from './flow.ts';
 import { Leave } from './Leave.tsx';
 import { Choices } from './Quiz.tsx';
 import { UNKEPT, type Fault } from './edition.ts';
 import { useReopen } from './Renewed.tsx';
+import { refreshing, tried as triedOnce } from './stale-page.ts';
+import { Take } from './Take.tsx';
 import type { Wait } from './useNotice.ts';
 import type { Play } from './usePlay.ts';
 
@@ -53,3 +57,27 @@ export const Conflict = ({ mine, other, onMine, onOther }: { mine: SaveData; oth
     <p className="soft">這裡：{levelOf(mine.dragon.xp)} 級　另一份：{levelOf(other.dragon.xp)} 級</p>
     <div className="row"><button type="button" className="quiet" onClick={onMine}>用這裡的</button>
       <button type="button" className="go" onClick={onOther}>用另一份</button></div></section>;
+
+/** 這一頁是舊版，存著的那一本是新版寫的：先不寫，請人重新整理。整理過還是一樣，才讓孩子選擇接著寫 */
+export function Newer({ onGoOn }: { onGoOn: () => void }) {
+  const [tried] = useState(triedOnce);
+  const refresh = () => { refreshing(); location.reload(); };
+  return <section className="sheet low top" role="alert" data-back="hold"><h2>遊戲更新了</h2>
+    <p>這本書已經用新版的遊戲寫過，這一頁還是舊的。為了不弄丟新的內容，現在先不寫進去。</p>
+    <p className="soft">{tried ? '重新整理還是看到這一頁，可以過幾分鐘再試。想先玩，也可以用這一版接著寫，新版寫的那一份會先收在「搬存檔與備份」。' : '重新整理，就能接著玩。剛才在這一頁走的一小段，可能要再走一次。'}</p>
+    <div className="row">{tried && <button type="button" className="quiet" onClick={onGoOn}>先用這一版</button>}
+      <button type="button" className="go" onClick={refresh}>重新整理</button></div></section>;
+}
+
+const REST = 600_000;
+/** 連續存不進去時的短紙條。只在走路時出現，不擋路；存成功就不見了 */
+export function Stuck({ book, show }: { book: Book; /** 沒有別的東西蓋著 */ show: boolean }) {
+  const [seen, setSeen] = useState(0), { risky } = useReopen();
+  if (!show || Date.now() - seen < REST) return null;
+  const flawed = book.flaws.length > 0;
+  return <aside className="unsaved" role="status"><b>書現在寫不進去</b>
+    <p>{flawed ? risky ? `剛才有一個地方記錯了，後面的進度寫不進去。${UNKEPT}` : '剛才有一個地方記錯了。上次存好的還在，重新打開，會從那裡接著玩。' : '可能是手機滿了。先帶走一份，比較安心。遊戲會一直再試。'}</p>
+    {/* 有一格不對就存不進去，不能先存再重新打開；存著的那份還在，直接打開就好 */}
+    {flawed ? !risky && <button type="button" className="go" onClick={() => location.reload()}>重新打開</button> : <Take slot={book.slot} save={book.save} />}
+    <button type="button" data-back className="quiet" onClick={() => setSeen(Date.now())}>收起來</button></aside>;
+}

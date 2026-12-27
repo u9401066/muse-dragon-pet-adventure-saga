@@ -145,6 +145,7 @@ GitHub repo（`u9401066/muse-dragon-pet-adventure-saga`）是
 | `dev-saves/midgame.json` | 中期：少年龍、數區解鎖、裝備/道具齊全、任務進行中 |
 | `dev-saves/full-evolution.json` | 全進化：古龍三分支各一份（`flame/star/guardian`）或單檔含三分支快照，成就近全滿 |
 | `dev-saves/guest.json` | 訪客：guest player + 自己的龍 + contributions 範例列 |
+| `dev-saves/legacy/<版本>.json` | 出版過的版本各寫一份，確認舊存檔讀得進來（`bun run legacy-save <提交>`，見 `docs/save-vault.md`） |
 
 - 格式 = `saves.dataJson` 的 SaveData 快照 + 拆表範例列
   （mastery/quests/inventory 等），附 `dev-saves/README.md`

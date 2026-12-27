@@ -217,3 +217,9 @@
   .battle .foe-head .bar { grid-area: 1 / 2; }
   .battle .foe-head .warn { grid-area: 1 / 1; padding-inline: 5px; line-height: 1.35; }
 }
+/* 全書第一場的三句提示：放在對手腳下的空地，不接手指，離題目、預告、幼龍和年級小字都遠（FirstTips.tsx） */
+.first-tip { position: absolute; z-index: 4; inset: 0 0 auto; height: 45%; display: flex; align-items: flex-end; justify-content: flex-end; padding: 0 8px 26px; pointer-events: none; }
+.phone:has(> .battle[data-fit="2"]) > .first-tip { height: 35%; }
+.first-tip p { display: flex; align-items: center; gap: 6px; max-width: 216px; margin: 0; padding: 4px 8px 4px 5px; border-radius: 8px; color: #fff6dc; background: #2a1505d9; font: 15px/1.4 var(--kai); animation: tip-in .5s ease-out both; }
+.first-tip .face { flex: none; width: 32px; height: 32px; font-size: 16px; }
+.phone:has(.ask-quit, .name-grid, .after) > .first-tip { visibility: hidden; }

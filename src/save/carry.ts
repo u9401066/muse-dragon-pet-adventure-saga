@@ -1,5 +1,5 @@
 /** 把一本存檔變成一段可以複製的文字，貼到別的裝置或網址就能接著玩 */
-import { parseSave } from './schema.ts';
+import { parseSave, tagOf } from './schema.ts';
 import type { SaveData } from './types.ts';
 
 const HEAD = '歸名物語存檔';
@@ -18,12 +18,17 @@ export async function packSave(save: SaveData): Promise<string> {
 
 /** 前後多了別的字、中間被換行都讀得懂；讀不懂時丟出給孩子看的說明 */
 export async function unpackSave(text: string): Promise<SaveData> {
-  const flat = text.replace(/\s+/g, ''), m = new RegExp(`${HEAD}:([zp]):([0-9a-z]+):([A-Za-z0-9+/=]+)`).exec(flat);
-  if (!m) throw new Error('這段文字不是存檔。請回到原來的地方，再複製一次。');
-  if (mark(m[3]!) !== m[2]) throw new Error('存檔少了一截。請再複製一次，要從頭到尾整段一起貼上。');
-  if (m[1] === 'z' && typeof DecompressionStream === 'undefined') throw new Error('這個瀏覽器太舊，打不開存檔。請換一個瀏覽器。');
+  // 「帶走原檔」帶走的是沒有包裝過的原文；遊戲修好以後，可以再搬回來
+  const plain = /^\s*\{/.test(text);
+  const flat = plain ? '' : text.replace(/\s+/g, ''), m = new RegExp(`${HEAD}:([zp]):([0-9a-z]+):([A-Za-z0-9+/=]+)`).exec(flat);
+  if (!m && !plain) throw new Error('這段文字不是存檔。請回到原來的地方，再複製一次。');
+  if (m && mark(m[3]!) !== m[2]) throw new Error('存檔少了一截。請再複製一次，要從頭到尾整段一起貼上。');
+  if (m?.[1] === 'z' && typeof DecompressionStream === 'undefined') throw new Error('這個瀏覽器太舊，打不開存檔。請換一個瀏覽器。');
+  let later = false;
   try {
-    const bytes = from64(m[3]!);
-    return parseSave(JSON.parse(new TextDecoder().decode(m[1] === 'z' ? await through(bytes, new DecompressionStream('gzip')) : bytes)));
+    const bytes = m && from64(m[3]!), raw: unknown = JSON.parse(bytes ? new TextDecoder().decode(m[1] === 'z' ? await through(bytes, new DecompressionStream('gzip')) : bytes) : text);
+    later = tagOf(raw).later;
+    if (!later) return parseSave(raw);
   } catch (e) { console.warn('搬來的存檔讀不出來', e); throw new Error('這份存檔打不開。原來那一本還在，沒有受到影響。'); }
+  throw new Error('這份存檔是新版的遊戲寫的，這一頁還是舊的。請重新整理，再搬一次。');
 }

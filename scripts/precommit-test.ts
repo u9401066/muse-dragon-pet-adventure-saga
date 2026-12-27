@@ -21,6 +21,7 @@ interface Rule {
 }
 
 const RULES: Rule[] = [
+  { pattern: /^(src\/(engine\/(first|chart|dragon|plots|hearts)|content\/first-fight|save\/(actions|server)|ui\/(welcome|Recap|cover|first-tips|FirstTips|walk-tip|Stick|gauge|Settings|Safe|Status|pages|content|Fights))|data\/questions\/|assets\/battle\/encounters\/|tests\/first-hour)/, label: '第一個小時', tests: ['./tests/first-hour.smoke.ts'] },
   { pattern: /^(assets\/(battle\/worn|map\/party|ref\/atelier)\/|src\/(ui\/(battle-art|world\/BattleScene)|content\/(gear|goods\/))|tests\/headwear)/, label: '頭盔穿戴', tests: ['./tests/headwear.smoke.ts'] },
   { pattern: /^(src\/(engine\/streets|content\/(maps|quests|traces)|ui\/world\/(board|backdrop|passers|ZoneScene))|assets\/map\/(streets|horizon)\/|scripts\/streets|tests\/streets)/, label: '街景的房屋與路人', tests: ['./tests/streets.smoke.ts'] },
   { pattern: /^(assets\/map\/aisles\/|scripts\/check-quests|src\/ui\/world\/ZoneScene|src\/engine\/map\.ts)/, label: '互動通道', tests: ['./assets/map/aisles/aisles.smoke.ts'] },
@@ -41,7 +42,8 @@ const RULES: Rule[] = [
   { pattern: /^src\/engine\/made\.ts/, label: '現出的題目', tests: ['./tests/pool.smoke.ts'] },
   { pattern: /^src\/dragon\//, label: '養成', tests: ['./tests/engine.smoke.ts', './tests/engine.edge.ts'] },
   { pattern: /^(src\/questions|data\/questions|data\/examples)\//, label: '題庫', tests: ['./tests/content.smoke.ts'], validateJson: true },
-  { pattern: /^(src\/save|dev-saves|server\/src\/db)\//, label: '存檔', tests: ['./tests/save.smoke.ts', './tests/engine.edge.ts'] },
+  { pattern: /^(src\/save|dev-saves|server\/src\/db)\//, label: '存檔', tests: ['./tests/save.smoke.ts', './tests/save-safety.smoke.ts', './tests/engine.edge.ts'] },
+  { pattern: /^(src\/(save\/|engine\/(retell|quest|trigger)|ui\/(Safe|Sheets|Title|Carry|Take|Record|mishaps|peek|loop-guard|held|vault|storage|useShelf|useStory))|scripts\/legacy-save|tests\/(rescue|save-safety))/, label: '存檔安全與出錯頁', tests: ['./tests/save-safety.smoke.ts', './tests/rescue.smoke.ts', './tests/storage.smoke.ts'] },
   { pattern: /^(assets\/map\/(daylight|memory|motion|horizon|atlas|continuity)|assets\/items\/learning|src\/ui\/world)\//, label: '天色、回音與地景', tests: ['./assets/map/daylight/daylight.smoke.ts', './assets/map/memory/echoes.smoke.ts', './assets/map/motion/shore.smoke.ts', './assets/map/horizon/terrain.smoke.ts', './assets/map/atlas/atlas.smoke.ts', './assets/map/continuity/set.smoke.ts', './assets/items/learning/practice.smoke.ts'] },
   { pattern: /^(src\/ui\/(aims|Tasks|Journal|Practice|content|realm|Changes)|src\/engine\/(quest|steady|made)|data\/curriculum\.json|tests\/(board|practice))/, label: '任務頁與練習', tests: ['./tests/board.smoke.ts', './tests/practice.smoke.ts', './tests/trace.smoke.ts'] },
   { pattern: /^(src\/ui\/(thumb|Stick|panels|Ribbon|Dock|Status|App|Hud|Nearby|Panels|pages|useWalk|useTravel)|tests\/walk)/, label: '走路介面', tests: ['./tests/walk.smoke.ts'] },

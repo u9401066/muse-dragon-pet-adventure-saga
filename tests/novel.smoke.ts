@@ -66,7 +66,7 @@ describe('內文', () => {
 describe('首頁', () => {
   const at = (day: string, ...done: string[]) => { const save = defaultSave(); save.sync.updatedAt = day; for (const id of done) save.progress.story[id] = { beat: 1, at: null, ending: 'x', turns: [] }; return { save }; };
   test('「繼續」是最近玩的那一本，讀不懂的存檔跳過', () => {
-    expect(latest([at('2026-01-01'), { broken: true }, at('2026-02-01')])?.slot).toBe(2);
+    expect(latest([at('2026-01-01'), { broken: true, raw: null, later: false }, at('2026-02-01')])?.slot).toBe(2);
     expect(latest([null, null, null])).toBeUndefined();
   });
   test('走完最後一幕才有全書，用讀完的那一本', () => {

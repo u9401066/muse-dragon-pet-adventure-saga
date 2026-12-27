@@ -1,6 +1,6 @@
 /** 試玩版的儲存位置：登入 claude.ai 時存在個人資料區，否則存在瀏覽器 */
 import type { Backend } from '../save/book.ts';
-import { keep } from './vault.ts';
+import { keep, setAside } from './vault.ts';
 
 interface Snap { exists: boolean; data(): Record<string, unknown> | undefined; metadata: { fromCache: boolean } }
 interface Doc { get(): Promise<Snap>; set(d: Record<string, unknown>): Promise<void>; delete(): Promise<void> }
@@ -32,7 +32,7 @@ async function cloud(host: Host): Promise<Backend | null> {
       return null;
     },
     write: (slot, save) => doc(slot).set(plain(save)),
-    remove: (slot) => doc(slot).delete(),
+    remove: (slot) => doc(slot).delete(), aside: setAside,
   };
 }
 function device(): Backend | null {
@@ -47,7 +47,7 @@ function device(): Backend | null {
       // 三本書的代號直接從文字裡找，不必整本解開
       void keep(save, Array.from({ length: SLOTS }, (_, i) => /"book":"([0-9a-f]+)"/.exec(localStorage.getItem(key(i)) ?? '')?.[1] ?? ''));
     },
-    remove: async (slot) => localStorage.removeItem(key(slot)),
+    remove: async (slot) => localStorage.removeItem(key(slot)), aside: setAside,
   };
 }
 function memory(): Backend {

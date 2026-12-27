@@ -5,12 +5,12 @@ import { remember } from '../../assets/map/memory/echoes.ts';
 import { sceneryKeys } from '../../assets/map/millstone/scenery.ts';
 import type { Zone } from '../content/schema.ts';
 import { objectsOf } from '../engine/map.ts';
-import { departure } from '../engine/quest.ts';
+import { departure, unmet } from '../engine/quest.ts';
 import { artOf } from '../engine/trace.ts';
 import { calmedIn } from '../engine/trigger.ts';
 import { aheadOf } from './ahead.ts';
 import { completedOf, freshIn, gateHint, grow, viewOf, type Aims } from './aims.ts';
-import { crops, folkAt, plotAt, FAR, foes, kingdom, mistOf, quests, traceFiles } from './content.ts';
+import { crops, folkAt, plotAt, FAR, foes, kingdom, mistOf, quests, traceFiles, zones } from './content.ts';
 import { plotSprites } from '../engine/plots.ts';
 import { gateOf, home, START, type Overlay } from './flow.ts';
 import { still } from './motion.ts';
@@ -134,7 +134,7 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
   /** 劇情走完一段後，把新出現或消失的東西換上 */
   const redress = () => {
     const z = inside.current;
-    if (spot.current === 'zone' && z.home && !departure(z, book.current!.save.progress).alone) world!.zoneScene.befriend();
+    if (spot.current === 'zone' && z.home && !unmet(z, book.current!.save.progress, zones)) world!.zoneScene.befriend();
     const now = looks(z);
     if (spot.current !== 'zone' || now === shown.current) return;
     shown.current = now;
@@ -148,7 +148,7 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
     shown.current = looks(z);
     world!.zone({
       zone: view(z), explored: progress.explored[z.id] ?? [], completed: completed(), fresh: freshIn(view(z), progress), foes, childGrade: player.grade,
-      restored: solved || !!z.home, alone: departure(z, progress).alone || later(z), calmed: calmed(z), opened, at: from, big: big(),
+      restored: solved || !!z.home, alone: unmet(z, progress, zones) || later(z), calmed: calmed(z), opened, at: from, big: big(),
     });
     explored.current = [...progress.explored[z.id] ?? []];
     inside.current = z; walk.setZone(z); walk.setPlace(null); show(null); walk.setWhere('zone');

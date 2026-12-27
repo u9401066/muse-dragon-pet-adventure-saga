@@ -7,10 +7,11 @@ import { activeTraces, leaveTraces, kingdomShare, shareOf, stageOf } from '../en
 import { questZones } from '../content/catalog.ts';
 import { actOf, beatOf, closedTo, departure, sealed, tooEarly, turnTo, dress, nextStop, onOffer, partsDone, passed, stateOf, stepOf, trackedOf, volumeFlag } from '../engine/quest.ts';
 import type { SaveData } from '../save/types.ts';
+import { beatNow } from '../engine/retell.ts';
 import { answeredOf, growthOf, plotObject } from '../engine/plots.ts';
 import { stoneObject } from '../engine/stones.ts';
 import { tend } from '../engine/folk.ts';
-import { chapterTitle, cropById, folkAt, plotAt, stoneAt, inCastle, inMist, journey, quests, traceFiles, zoneById, zones } from './content.ts';
+import { chapterTitle, cropIn, folkAt, plotAt, stoneAt, inCastle, inMist, journey, quests, traceFiles, zoneById, zones } from './content.ts';
 import type { Pin } from './world/ZoneScene.ts';
 
 type Progress = SaveData['progress'];
@@ -36,9 +37,9 @@ const older = (z: Zone, p: Progress): Zone => p.flags.some((f) => f === volumeFl
   ? { ...z, objects: z.objects.map(grow), rooms: z.rooms?.map((r) => ({ ...r, objects: r.objects.map(grow) })) } : z;
 /** 擺上那一小塊地；格子正好被任務佔著，就先讓給任務 */
 const tilled = (z: Zone, p: Progress): Zone => {
-  const place = plotAt(z.id), mine = p.plots[z.id];
+  const place = plotAt(z.id), mine = p.plots[z.id], crop = cropIn(mine);
   if (!place || z.objects.some((o) => o.at[0] === place.at[0] && o.at[1] === place.at[1])) return z;
-  return { ...z, objects: [...z.objects, mine ? plotObject(place, cropById(mine.crop), growthOf(cropById(mine.crop), mine.from, answeredOf(p))) : plotObject(place, undefined, 0)] };
+  return { ...z, objects: [...z.objects, mine && crop ? plotObject(place, crop, growthOf(crop, mine.from, answeredOf(p))) : plotObject(place, undefined, 0)] };
 };
 /** 擺上名字石；一樣先讓給任務 */
 const marked = (z: Zone): Zone => {
@@ -127,7 +128,7 @@ const taskOf = (q: Quest, p: Progress): Task => {
 const actTask = (z: Zone, p: Progress): Task | undefined => {
   const s = p.story[z.story];
   if (s?.ending) { const q = actOf(quests, z.id, p, zones); return q && taskOf(q, p); }
-  const step = s?.beat ?? 0, b = z.beats[step];
+  const step = beatNow(z.beats.length, s), b = z.beats[step];
   return { id: z.story, title: chapterTitle(z.story), zone: z.id, place: z.name, ...(b ? { next: b.objective } : {}), step, steps: z.beats.length, ...(b && !b.trail ? { object: b.object } : {}) };
 };
 const zoneOfTable = () => quests.find((q) => q.questId === TABLE.quest)?.zone;

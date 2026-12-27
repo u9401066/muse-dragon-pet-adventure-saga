@@ -6,7 +6,7 @@ import type { ZoneObject } from '../content/schema.ts';
 import { hasAgain, marksOf } from '../engine/paths.ts';
 import { objectsOf } from '../engine/map.ts';
 import { changedTalk, has } from '../engine/quest.ts';
-import { retell } from '../engine/retell.ts';
+import { beatNow, retell } from '../engine/retell.ts';
 import type { SaveData } from '../save/types.ts';
 import { sawFlags, townOf } from './aims.ts';
 import { PEOPLE } from './art.ts';
@@ -54,7 +54,7 @@ function Tale({ play, save, o }: Page<'story'>) {
   /** 離開以後回來找誰接著讀 */
   const finder = () => {
     if (o.again) return '翻開手札，再按一次「再走一次」';
-    const object = script.beats[stand(o.script).beat]?.object, near = tale ? undefined : objectsOf(trip.view(zone)).find((e) => e.id === object);
+    const object = script.beats[beatNow(script.beats.length, stand(o.script))]?.object, near = tale ? undefined : objectsOf(trip.view(zone)).find((e) => e.id === object);
     return near ? `回來${near.kind === 'npc' ? '找' : '看'}「${near.name}」` : '再走回這裡';
   };
   return <Speech.Provider value={{ on: save.settings.voice, subtitle: save.settings.subtitle, sea: save.settings.sea }}>

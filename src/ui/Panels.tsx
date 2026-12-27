@@ -67,7 +67,7 @@ function Page(sheet: Sheet) {
     case 'town': return world && <TownMap head={head} zone={trip.view(zone)} points={trip.explored.current} pins={trip.pins} here={world.zoneScene.where}
       onGo={(id) => { trip.errand.current = id; show(null); }} />;
     case 'record': return <Leaf head={head}><Record save={save} keep={{
-      where: shelf.backend!.where, slot: book.current!.slot, state: book.current!.state, savedAt: book.current!.savedAt,
+      where: shelf.backend!.where, slot: book.current!.slot, state: book.current!.state, flawed: book.current!.flaws.length > 0, savedAt: book.current!.savedAt,
       onSave: () => { trip.mark(); return book.current!.saveNow(); }, onLeave: cover.backToTitle,
     }} /></Leaf>;
     case 'settings': return <Settings head={head} save={save} act={act} onNovel={() => play.novel('settings')} />;

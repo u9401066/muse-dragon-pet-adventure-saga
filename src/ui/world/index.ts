@@ -11,6 +11,7 @@ import { dataUri, FIGURES, FOE_ART, loadImage } from './figures.ts';
 import { Nap } from './nap.ts';
 import { loadDrawn, loadSheet, mount, ready } from './sheet.ts';
 import { foeSkin } from '../battle-art.ts';
+import { guardLoop, type Loop } from '../loop-guard.ts';
 import { still } from '../motion.ts';
 import { foeOnMap } from './foe-map.ts';
 import { gentle } from '../../../assets/gentle/mode.ts';
@@ -66,6 +67,8 @@ export class World {
       audio: { noAudio: true },
       input: { mouse: false, touch: false, keyboard: false },
     });
+    // 一格出錯就跳過去；一直出錯才請孩子重新打開
+    guardLoop(game.loop as unknown as Loop, () => emit('lost'));
     await new Promise<void>((ok) => { if (game.isBooted && game.textures.exists('__WHITE')) ok(); else game.events.once('ready', () => ok()); });
     for (const [key, img] of images) if (img) game.textures.addImage(key, img);
     game.scene.add('kingdom', KingdomScene); game.scene.add('zone', ZoneScene); game.scene.add('battle', BattleScene);

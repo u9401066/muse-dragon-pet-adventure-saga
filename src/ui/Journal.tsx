@@ -28,6 +28,7 @@ import { walked } from './road/walk.ts';
 import { Page, Reading } from './StoryPanel.tsx';
 import { Jumps } from './Ribbon.tsx';
 import { type Lead, Tasks } from './Tasks.tsx';
+import { missedCount } from './pages.ts';
 import { voice } from './voice.ts';
 import { memory } from './knight.ts';
 import { useReturn } from './focus.ts';
@@ -108,7 +109,7 @@ export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDicta
 /** 接在「練習」下面：寫錯的題。只有戰鬥和練習的選擇題會排回來（docs/difficulty.md 第 5 節），別的要說清楚去哪裡再試 */
 export function Missed({ save, onOpen }: { save: SaveData; /** 翻回那一頁 */ onOpen: (id: string) => void }) {
   const missed = practiceSet(missedIn(save.progress.wrongBook));
-  return <><h3 id="to-missed">寫錯的題{missed.length > 0 && <small>　{missed.length} 題</small>}</h3>
+  return <><h3 id="to-missed">寫錯的題{missedCount(save) > 0 && <small>　{missed.length} 題</small>}</h3>
     {missed.length === 0 ? <p>第一頁寫著：「錯了，就寫下來。」後面的羊皮紙還是空白的。</p> : <>
       <p className="soft">再答一次，答對了，這一條就會劃掉。戰鬥和練習的選擇題，劃掉以後過幾天還會再來找你。文章題、聽寫和動手題不會自己回來，想試的時候再試。</p>
       {missed.map((q) => <article key={q.id}><p>{gentleText(q.prompt)}</p><p><b>{q.real && '還沒回來以前：'}{gentleText(q.right)}</b></p><p className="soft">{gentleText(q.explanation)}</p>

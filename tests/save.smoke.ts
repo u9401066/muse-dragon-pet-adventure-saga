@@ -147,8 +147,8 @@ describe('edge：結算', () => {
     for (let i = 0; i < 20; i++) d = run(d, T0, { type: 'pet' });
     expect([d.dragon.needs.bond, d.dragon.needs.mood]).toEqual([15, 100]);
   });
-  test('離線一個月停在下限；時鐘倒退不扣也不補；每日以臺北時間換日', () => {
-    expect(run(s, later(720), { type: 'tick' }).dragon.needs.hunger).toBe(5);
+  test('離線一個月小龍也不餓；時鐘倒退不扣也不補；每日以臺北時間換日', () => {
+    expect(run(s, later(720), { type: 'tick' }).dragon.needs.hunger).toBe(40);
     expect(run(s, later(-50), { type: 'tick' }).dragon.needs).toEqual(s.dragon.needs);
     expect([taipeiDate(new Date('2026-12-24T15:59:00Z')), taipeiDate(new Date('2026-12-24T16:00:00Z'))]).toEqual(['2026-12-24', '2026-12-25']);
   });
@@ -160,7 +160,7 @@ describe('edge：結算', () => {
     for (const type of ['feed', 'play', 'train'] as const) expect(apply(nap, { type }, T0, content).refused).toBe('sleeping');
     expect(run(nap, later(2), { type: 'tick' }).dragon).toMatchObject({ sleeping: true, needs: { energy: 50 } });
     expect(run(nap, later(5.5), { type: 'tick' }).dragon).toMatchObject({ sleeping: false, needs: { energy: 74 } });
-    expect(run(nap, later(720), { type: 'tick' }).dragon.needs.energy).toBe(5);
+    expect(run(nap, later(720), { type: 'tick' }).dragon.needs.energy).toBe(40);
   });
   test('找龍每次停留只加一次親密；工作只進希爾薇且每日封頂', () => {
     const away = run(s, T0, { type: 'roam', room: 'mo-fa-ta', line: '在書架後面探頭' });
