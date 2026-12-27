@@ -441,20 +441,31 @@ import q5WormHiccups from './q5-worm-hiccups.json';
 import q5WorstDish from './q5-worst-dish.json';
 import q5YouAreLate from './q5-you-are-late.json';
 import q6BeansInTheWall from './q6-beans-in-the-wall.json';
+import q6BoatOfScallions from './q6-boat-of-scallions.json';
 import q6BootsForSpring from './q6-boots-for-spring.json';
 import q6FiftyCups from './q6-fifty-cups.json';
+import q6FirstTimePastTheBar from './q6-first-time-past-the-bar.json';
 import q6HeaveHo from './q6-heave-ho.json';
+import q6HouseWithNoDoor from './q6-house-with-no-door.json';
+import q6LampTooBright from './q6-lamp-too-bright.json';
+import q6LasFloats from './q6-las-floats.json';
+import q6MarshalDragon from './q6-marshal-dragon.json';
 import q6MilestoneTwelve from './q6-milestone-twelve.json';
 import q6OneLeggedGulls from './q6-one-legged-gulls.json';
 import q6OneOldPlank from './q6-one-old-plank.json';
+import q6PlanksAtNight from './q6-planks-at-night.json';
 import q6PoleAcross from './q6-pole-across.json';
 import q6PotInTheAir from './q6-pot-in-the-air.json';
+import q6SameDutyList from './q6-same-duty-list.json';
 import q6SandRoadBell from './q6-sand-road-bell.json';
+import q6SevenHarbourCup from './q6-seven-harbour-cup.json';
 import q6ShipTurnsBack from './q6-ship-turns-back.json';
 import q6TailStuck from './q6-tail-stuck.json';
 import q6TenStepsADay from './q6-ten-steps-a-day.json';
+import q6ThirtyShouts from './q6-thirty-shouts.json';
 import q6TwelveCups from './q6-twelve-cups.json';
 import q6TwoFamiliesOneCart from './q6-two-families-one-cart.json';
+import q6WhoIsInTheMiddle from './q6-who-is-in-the-middle.json';
 export const files: readonly unknown[] = [
   m3BankedFire,
   m3BlackWhite,
@@ -898,18 +909,29 @@ export const files: readonly unknown[] = [
   q5WorstDish,
   q5YouAreLate,
   q6BeansInTheWall,
+  q6BoatOfScallions,
   q6BootsForSpring,
   q6FiftyCups,
+  q6FirstTimePastTheBar,
   q6HeaveHo,
+  q6HouseWithNoDoor,
+  q6LampTooBright,
+  q6LasFloats,
+  q6MarshalDragon,
   q6MilestoneTwelve,
   q6OneLeggedGulls,
   q6OneOldPlank,
+  q6PlanksAtNight,
   q6PoleAcross,
   q6PotInTheAir,
+  q6SameDutyList,
   q6SandRoadBell,
+  q6SevenHarbourCup,
   q6ShipTurnsBack,
   q6TailStuck,
   q6TenStepsADay,
+  q6ThirtyShouts,
   q6TwelveCups,
   q6TwoFamiliesOneCart,
+  q6WhoIsInTheMiddle,
 ];

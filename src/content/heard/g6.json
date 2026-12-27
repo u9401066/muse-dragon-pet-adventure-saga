@@ -281,6 +281,17 @@
     {"n":401,"at":"q6-heave-ho/b04","en":"She laughed so hard!","zh":"她笑得好用力！","own":true,"w":["laughed", "笑"],"x":[["cried", "哭"], ["pushed", "推"], ["worked", "工作"]]},
     {"n":402,"at":"q6-milestone-twelve/c04","en":"The road is hiding under the grass?","zh":"路藏在草底下？","own":true,"w":["road", "路"],"x":[["cat", "貓"], ["key", "鑰匙"], ["frog", "青蛙"]]},
     {"n":403,"at":"q6-two-families-one-cart/a06","en":"Did you cry, too?","zh":"你也哭了嗎？","own":true,"w":["cry","哭"],"x":[["laugh","笑"],["sleep","睡"],["sing","唱歌"]]},
-    {"n":404,"at":"q6-boots-for-spring/a06a","en":"But I remember feet.","zh":"可是我記得腳。","own":true,"w":["feet", "腳"],"x":[["names", "名字"], ["songs", "歌"], ["faces", "臉"]]}
+    {"n":404,"at":"q6-boots-for-spring/a06a","en":"But I remember feet.","zh":"可是我記得腳。","own":true,"w":["feet", "腳"],"x":[["names", "名字"], ["songs", "歌"], ["faces", "臉"]]},
+    {"n":405,"at":"q6-planks-at-night/d05","en":"I told you rough was good.","zh":"我跟你說過，粗粗的很好。","own":true,"w":["rough","粗粗的"],"x":[["cold","冷冷的"],["sweet","甜甜的"],["quiet","安靜的"]]},
+    {"n":406,"at":"q6-thirty-shouts/b05","en":"Everybody's looking the wrong way!","zh":"大家都看錯方向了！","own":true,"w":["wrong","錯"],"x":[["same","一樣"],["right","對"],["other","另一個"]]},
+    {"n":407,"at":"q6-seven-harbour-cup/c04","en":"What you counted isn't called full.","zh":"你們數的，那個不叫滿。","own":true,"w":["full","滿"],"x":[["small","小"],["heavy","重"],["clean","乾淨"]]},
+    {"n":408,"at":"q6-lamp-too-bright/b04","en":"There's only one of me.","zh":"我只有一個。","own":true,"w":["one","一個"],"x":[["two","兩個"],["three","三個"],["ten","十個"]]},
+    {"n":409,"at":"q6-las-floats/b13","en":"The sky is so big.","zh":"天空好大。","own":true,"w":["sky","天空"],"x":[["pot","鍋子"],["moon","月亮"],["ship","船"]]},
+    {"n":410,"at":"q6-boat-of-scallions/b12","en":"She said it's too salty.","zh":"她說，太鹹了。","own":true,"w":["salty","鹹"],"x":[["sweet","甜"],["hot","燙"],["small","小"]]},
+    {"n":411,"at":"q6-same-duty-list/b10","en":"I can't bend down.","zh":"我彎不下去。","own":true,"w":["bend","彎"],"x":[["sit","坐"],["fall","倒"],["lie","躺"]]},
+    {"n":412,"at":"q6-marshal-dragon/b07","en":"I thought they were back.","zh":"我以為他們回來了。","own":true,"w":["back","回來"],"x":[["asleep","睡著"],["hungry","餓"],["lost","迷路"]]},
+    {"n":413,"at":"q6-who-is-in-the-middle/a04","en":"I couldn't make it small.","zh":"我沒有辦法把它畫小。","own":true,"w":["small","小"],"x":[["round","圓"],["red","紅"],["tall","高"]]},
+    {"n":414,"at":"q6-first-time-past-the-bar/a07","en":"Is he fishing for us?","zh":"他是不是在釣我們？","own":true,"w":["fishing","釣"],"x":[["looking","找"],["cooking","煮"],["singing","唱歌"]]},
+    {"n":415,"at":"q6-house-with-no-door/b11","en":"Excuse me, is anybody home?","zh":"請問，有人在家嗎？","own":true,"w":["home","在家"],"x":[["hungry","餓"],["awake","醒著"],["hurt","受傷"]]}
   ]
 }

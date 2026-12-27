@@ -1,0 +1,431 @@
+{
+  "questId": "q6-marshal-dragon",
+  "title": "小龍當了半天元帥",
+  "curriculum": [
+    "社 Ac-III-4",
+    "國 Ac-III-3"
+  ],
+  "grade": 6,
+  "thread": "companion",
+  "status": "published",
+  "zone": "road-tower",
+  "giver": "守路的人",
+  "note": "紅繩剪掉了，守路的人不知道現在要聽誰的。小龍站到石頭上說聽牠的，牠只是開玩笑，結果大家都當真了。",
+  "needs": [
+    "done:m6-four-villages"
+  ],
+  "cast": {
+    "road-keeper": "守路的人",
+    "hagen": "哈根",
+    "torn-banner": "沒有軍隊的戰旗",
+    "step-girl": "踩石頭的女孩"
+  },
+  "solo": true,
+  "beats": [
+    {
+      "object": "soup-fire",
+      "at": "a01",
+      "until": "b01",
+      "objective": "路口飄來燒焦的味道，十二個守路的人卻都坐在地上，動也不動。去問問怎麼了"
+    },
+    {
+      "object": "flag-post",
+      "at": "b01",
+      "until": "c01",
+      "objective": "塔前面的舊旗子不見了，坐著的隊伍卻越來越長。去旗桿那邊找牠"
+    },
+    {
+      "object": "soup-fire",
+      "at": "c01",
+      "objective": "旗子聽懂了，可是十二個人還坐著。回到大鍋旁邊，想辦法把命令收回來"
+    }
+  ],
+  "adds": [
+    {
+      "id": "soup-fire",
+      "kind": "clue",
+      "sprite": "town-pots",
+      "name": "路口的大鍋",
+      "at": [
+        20,
+        16
+      ],
+      "when": "before",
+      "talk": [
+        "鍋子裡黑黑的一圈。哈根說，刮一刮，上面那一半還是湯，下面那一半是炭。"
+      ]
+    },
+    {
+      "id": "flag-post",
+      "kind": "clue",
+      "sprite": "detail-post",
+      "name": "塔前的旗桿",
+      "at": [
+        12,
+        9
+      ],
+      "when": "before",
+      "talk": [
+        "旗桿底下磨得很亮，很多人在這裡站過。旁邊的草地上，有一整排屁股壓過的印子。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "rope-guard",
+      "ending": "one-by-one",
+      "talk": [
+        "牠來跟我說不算的時候，我請牠吃了半個餅，牠請我教牠打結。……後來我們講到天黑，我才想起來，我可以站起來了。"
+      ]
+    },
+    {
+      "object": "rope-guard",
+      "ending": "big-notice",
+      "talk": [
+        "那張紙還貼著，紙邊都捲起來了。每天都有人來看，看的是底下那個簽名。牠說那是一個很漂亮的「龍」字，我看是一塊餅。"
+      ]
+    },
+    {
+      "object": "hagen",
+      "talk": [
+        "我說該吃飯了，有人問我，為什麼。……我當了三十幾年的副官，沒有人問過我這個。我想了半天，我說，因為我餓了。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "早上說好，晚上又改",
+    "kind": "word",
+    "text": "兩千多年前，漢朝有一位大臣寫信給皇帝，說種田的人好苦，收稅的命令早上才發，晚上就改了，大家來不及準備，只好賣田賣房子。後來「朝令夕改」就變成一句成語，說的是規定改來改去，讓人不知道要聽哪一個。日文也有這句話，寫成「朝令暮改」。規定錯了，當然可以改。改的時候，要說清楚哪裡錯了，從什麼時候開始算，還要讓每一個照著做的人都知道。你當過班長或小隊長嗎？說出去的話，你收回來過嗎？",
+    "sketch": [
+      "早上的命令",
+      "晚上又改了",
+      "朝令夕改",
+      "為什麼要改"
+    ],
+    "sources": [
+      "https://zh.wikisource.org/wiki/論貴粟疏",
+      "https://hugkum.sho.jp/336709"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "八月十二日傍晚，紅繩剛剪掉，路口擠滿看熱鬧的人，大鍋子裡煮著晚餐要喝的湯。你去洗個手回來，路口變矮了。所有的人都坐在地上，坐得整整齊齊。提水的人坐著，水桶放在頭上。連馬都坐著，坐得很不開心。",
+      "en": "On the evening of August 12th, you went to wash your hands. When you came back, everyone at the crossing was sitting on the ground in neat rows. Even the horse was sitting, and it didn't look happy.",
+      "listen": "rows",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "學、學徒。你回來了。……你聽我說，我是開玩笑的。真的，我只是開玩笑。",
+      "en": "You're back! Listen, it was only a joke. Really, it was only a joke.",
+      "listen": "joke",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "小龍站在一塊大石頭上，背上披著一截紅繩，像一條太短的披風。牠笑得很難看。守路的人坐在最前面，背挺得直直的，告訴你事情是這樣的：繩子沒有了，牌子也沒有字了，十二個人站在那裡，不知道手要放在哪裡。",
+      "en": "The dragon stood on a big stone with a piece of red rope on its back. The road keeper sat in the front row. \"The rope was gone,\" he said, \"and the sign was blank. We didn't know what to do with our hands.\"",
+      "listen": "blank",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "road-keeper",
+      "text": "我就問，那現在聽誰的？……牠說，聽我的。我們就排好了。排好以後，心裡好舒服。",
+      "en": "So I asked, \"Who do we listen to now?\" And the dragon said, \"Me!\" So we all stood in a line, and it felt so good.",
+      "listen": "line",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "元帥小龍的三道命令",
+      "text": "（守路的人用炭筆寫在木欄上。沒有人叫他寫，他說手癢。）\n\n第一道：\n全部的人都要吃飽。\n（說完，大家拍手。湯放上去煮了，料加了兩倍，火也加了兩倍。）\n\n第二道：\n太陽下山以前，誰都不准站著。\n（牠說這句的時候打了一個呵欠，牠是看大家站了十年，太累了。）\n高個子問：那走路算不算站著？\n元帥說：算！走路就是一直站著，一直換地方站。\n矮個子問：蹲著呢？\n元帥說：蹲著是……快要站著。也算！\n\n第三道：\n我說好，大家就要說好。\n（這一道最好學。元帥說「好不好？」大家說「好！」元帥說「好好笑喔」，大家也說「好！」元帥打了一個噴嚏，大家也說「好！」）\n\n【後來發生的事】\n四點半，有人說，湯是不是應該攪一攪？\n大家看第二道。大家都坐著。\n四點四十分，有人說，好像有一點味道。\n元帥說：「不好了！」\n大家說：「好！」\n四點五十分，元帥說：「不算！不算！剛才的都不算！大家快起來，好不好？」\n大家說：「好！」\n然後大家繼續坐著，因為太陽還沒有下山。\n\n【旁邊用石頭刮的一行，字很大】\n我只是路過，要去買鹽。有一塊紅布摸了我一下，現在我也坐著。為什麼？",
+      "questions": [
+        {
+          "id": "q6-marshal-dragon-p01-1",
+          "level": "infer",
+          "prompt": "湯會燒焦，要把哪幾件事合在一起，才說得清楚？",
+          "choices": [
+            "只有第一道，因為料和火都加得太多了",
+            "料多火大，又沒有人可以站起來攪湯",
+            "只有第三道，因為大家說「好」太大聲",
+            "料放得太少，鍋子又放在太陽下面晒"
+          ],
+          "answer": 1,
+          "explanation": "第一道讓火和料都變成兩倍，第二道讓每一個人都坐著。兩道分開看，都沒有什麼，碰在一起，湯就焦了。"
+        },
+        {
+          "id": "q6-marshal-dragon-p01-2",
+          "level": "infer",
+          "prompt": "小龍喊「大家快起來，好不好？」大家也說好，為什麼還是坐著？",
+          "choices": [
+            "大家都沒有聽到牠後面說的那半句",
+            "大家坐得太久，腳麻了，才站不起來",
+            "大家照第三道回答，心裡還是照第二道做",
+            "大家在生牠的氣，故意要讓牠著急一下"
+          ],
+          "answer": 2,
+          "explanation": "第三道只教大家「說好」。嘴巴說好是在遵守第三道，太陽還沒有下山，身體就繼續遵守第二道。"
+        },
+        {
+          "id": "q6-marshal-dragon-p01-3",
+          "level": "evaluate",
+          "prompt": "要是小龍現在再說一句「第四道：前面三道全部不算」，最可能怎麼樣？",
+          "choices": [
+            "大家馬上站起來，因為第四道比較新",
+            "大家說「好」，然後問，是哪一種不算",
+            "大家不理牠，因為元帥只能說三道命令",
+            "太陽會提早下山，大家就可以回家了"
+          ],
+          "answer": 1,
+          "explanation": "剛才牠已經喊過「不算」，大家也說「好」了，可是什麼都沒有變。光多說一句還不夠，要讓人聽懂為什麼。"
+        }
+      ],
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "你還沒有讀完，哈根就從塔門裡跑出來了，手上套著兩隻厚手套，一面跑一面喊火！火！他跑過兩排坐著的人，把大鍋子從火上端下來，放到沙地上，又用水把火澆熄。做完了，他才轉過來，喘著氣，看著大家。",
+      "en": "Hagen came running out of the tower with thick gloves on. He lifted the big pot off the fire and put the fire out with water. Only then did he turn around and look at everybody.",
+      "listen": "gloves",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "不管誰下的命令，鍋子著火了，就要站起來！……不對，還沒有著火，也要站起來！你們鼻子都坐在地上了嗎？",
+      "en": "I don't care who gave the order! When a pot is burning, you stand up! Did you sit on your noses, too?",
+      "listen": "burning",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "沒有人站起來。有一個人小小聲說，可是，太陽還沒有下山。哈根看看太陽，看看大家，又看看小龍背上那截紅繩。他沒有罵牠。他摸摸鬍子，說，下命令很容易，一口氣就下完了。收命令的辦法，他倒是會背，你要不要聽？",
+      "en": "No one got up. \"But the sun is still up,\" somebody whispered. Hagen looked at the red rope on the dragon's back, but he didn't shout at it. \"Giving an order takes one breath,\" he said. \"Do you want to know how to take one back?\"",
+      "listen": "breath",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "step-girl",
+      "text": "等一下！你們有沒有覺得，坐著的人變多了？那個賣瓜的，剛剛沒有在這裡！還有那隻羊！",
+      "en": "Wait a minute! Aren't there more people sitting down now? That melon seller wasn't here before. And look at that goat!",
+      "listen": "melon",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "旗桿光禿禿的，上面的舊旗子不見了。路那邊一片紅紅的東西正在草地上跑，飛快地捲住一個過路的老伯，輕輕往下一按，老伯就坐在隊伍最後面了。他的帽子歪了，旗子回過頭，替他扶正，又去捲下一個。",
+      "en": "The old flag was gone from its post. Something large and red was running across the grass. It rolled an old man up, sat him down gently at the end of the line, and put his hat straight. Then it went to find the next one.",
+      "listen": "gently",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "torn-banner",
+      "text": "有人下命令了！有人下命令了！排好！坐好！你，屁股要對齊！",
+      "en": "Somebody gave an order! Somebody gave an order! Get in line! Sit down! You there, keep it straight!",
+      "listen": "order",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "不算了啦！我收回來！你聽我說，不算！不算！",
+      "en": "It doesn't count any more! I take it back! Listen to me! It doesn't count!",
+      "listen": "count",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "旗子一聽見牠的聲音，高興得啪一聲張開，比屋頂還寬，旗桿往地上一敲，全部的人都抖了一下。牠看見你還站著。只有你還站著，還有小龍。牠鼓起來，像吃了一肚子的風，朝你們兩個捲過來。小龍張開翅膀，擋在你前面。",
+      "en": "When it heard the dragon's voice, the flag opened with a snap. It was wider than a roof. Then it saw that you were still on your feet. It filled itself with wind and came at you both.",
+      "listen": "wider",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "battle",
+      "foe": "torn-banner",
+      "tune": {
+        "level": 6
+      },
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "「旗在人在，旗倒人扶。」你念完，風停了，旗子慢慢垂下來，落在草地上，變成一塊很舊、補過很多次的紅布。牠用一個角碰碰旁邊的老伯，摸到老伯沒有槍，也沒有盾牌，只有一籃要送人的豆子，豆子還翻倒了一半。",
+      "en": "You read its whole name. The wind dropped, and the flag sank down onto the grass. It touched the old man beside it. He had no sword and no shield, only a basket of beans, and half of them were on the ground.",
+      "listen": "shield",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "torn-banner",
+      "text": "……不是我的兵。我好久沒有聽到命令了。我以為他們回來了。",
+      "en": "These aren't my soldiers. I hadn't heard an order for so long. I thought they were back.",
+      "listen": "soldiers",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "對不起。不是真的命令，是我亂說的。……我沒有想到有人會等這麼久。",
+      "en": "I'm sorry. It wasn't a real order. I was only playing. I didn't know that somebody had waited so long to hear one.",
+      "listen": "playing",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "旗子沒有生氣。牠把角捲起來，幫老伯把豆子一顆一顆掃回籃子裡，掃得比誰都快。老伯站起來，拍拍屁股，說謝謝，說他坐一下也好，他從早上走到現在。小龍數了數，後來被捲進來的有七個，都讓牠一個一個扶起來了。",
+      "en": "The flag wasn't angry. It rolled up one corner and swept the beans back into the basket. \"I needed to sit down, anyway,\" said the old man. The dragon helped all seven of them to their feet.",
+      "listen": "swept",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "七個路人站起來了。十二個守路的人還坐著，湯都涼了，他們的影子拉得好長。小龍跑到他們面前，張開嘴，又閉上。牠現在知道，牠說什麼，他們都會說好。哈根坐到大鍋旁邊，清清喉嚨，把那個辦法背出來。",
+      "en": "Seven people were on their feet, but the twelve road keepers were still sitting. The dragon opened its mouth and closed it again. Whatever it said, they would only say \"Yes!\" So Hagen cleared his throat and began.",
+      "listen": "cleared",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "收命令的辦法",
+      "text": "（哈根背的。他說這是他當副官第一天，廚房的老師傅教他的，不是書上的。）\n\n下命令，一個人，一口氣。\n收命令，要三樣東西。\n\n第一樣，找得到人。\n命令傳給幾個人，就要收回來幾次。漏掉一個，那個人會一直做下去。\n從前有個廚房長，說今天不用洗碗。隔天他自己記得洗了，忘了跟小徒弟說。小徒弟三個月沒有洗碗。後來那一疊碗高得碰到屋頂，最底下的黏在一起，拔不開，大家搬去當門擋，用到現在。\n\n第二樣，說得出為什麼。\n只說「不算了」，人家會想，是我做錯了嗎？還是你明天又要算了？\n那個廚房長後來去跟小徒弟說，不用洗，是因為那天沒有水。小徒弟說：「喔，那有水的時候呢？」\n你看，他要是第一天就說，後面都不用收。\n\n第三樣，是自己去的。\n叫別人去收，收回來的，是別人的話。\n廚房長本來叫我去跟小徒弟說。我去了，小徒弟說：「好，可是我要等廚房長來說。」他等了三天，連晚上也坐在碗旁邊等。\n\n【哈根背完，自己加的】\n我沒有收過命令。我只送過。\n送出去的，有的現在還在路上走。\n（他說到這裡，看了看路口那根光光的木欄，把手套脫下來，摺好。）",
+      "questions": [
+        {
+          "id": "q6-marshal-dragon-p02-1",
+          "level": "infer",
+          "prompt": "小徒弟問「那有水的時候呢？」哈根為什麼說，第一天就說，後面都不用收？",
+          "choices": [
+            "小徒弟很聰明，不用教就會自己洗碗",
+            "知道了原因，人就會自己判斷什麼時候停",
+            "第一天的水比較多，碗洗起來比較輕鬆",
+            "廚房長第一天說話很大聲，大家都聽得到"
+          ],
+          "answer": 1,
+          "explanation": "知道是「沒有水」，有水的那天，自然就會去洗。原因跟命令一起傳出去，命令不用收，自己就會停。"
+        },
+        {
+          "id": "q6-marshal-dragon-p02-2",
+          "level": "interpret",
+          "prompt": "「送出去的，有的現在還在路上走。」哈根說這句話，在想什麼？",
+          "choices": [
+            "他想起自己有幾封信，寄到今天都還沒有到",
+            "他擔心送命令的馬太老了，在路上走得很慢",
+            "他送過的命令，有人到現在還在照著做",
+            "他希望自己也能跟著那些命令，去遠地方走走"
+          ],
+          "answer": 2,
+          "explanation": "前面說，漏掉一個人，那個人會一直做下去。哈根看著木欄，想的是他自己送出去的那些。"
+        }
+      ],
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "十二個人，一個人說兩分鐘，二十四分鐘就好了嘛！……可是要說為什麼。為什麼呢？因為我想當元帥，好好玩。這樣說會不會很丟臉？",
+      "en": "Twelve people, two minutes each. That's only twenty-four minutes! But I have to say why. I wanted to be a marshal because it was fun. Is that too silly to say?",
+      "listen": "silly",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "丟臉。……可是這個為什麼很好懂，他們一聽就明白了。",
+      "en": "Yes, it is. But it's easy to understand. They'll get it at once.",
+      "listen": "understand",
+      "next": "ch1"
+    },
+    "ch1": {
+      "type": "choice",
+      "prompt": "這三道命令，小龍要怎麼收回來？",
+      "options": [
+        {
+          "text": "走到每個人面前，自己一個一個說",
+          "next": "d01a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-one-by-one"
+            }
+          ]
+        },
+        {
+          "text": "寫一張大大的告示，說清楚為什麼，簽上名",
+          "next": "d01b"
+        }
+      ]
+    },
+    "d01a": {
+      "type": "narration",
+      "text": "牠從第一個開始。對不起，不算了，因為我只是想玩。第一個人站起來，伸伸腿，請牠吃了一塊餅。第二個人站起來，說他腳麻，要牠陪他走一圈。第三個人聽完，跟牠說起他家的狗。二十四分鐘，你看著太陽，心裡想，不可能的。",
+      "en": "It started with the first man. \"I'm sorry. It doesn't count, because I was only playing.\" He stood up and gave the dragon some bread. The second man asked for a walk. The third man talked about his dog.",
+      "listen": "bread",
+      "next": "t01"
+    },
+    "d01b": {
+      "type": "narration",
+      "text": "你幫牠磨墨，牠用尾巴寫，一個字跟臉盆一樣大：「剛才的三道都不算。因為我只是想玩。湯焦掉是我害的。」寫到底下要簽名，牠停下來了，問能不能不簽。哈根搖搖頭。牠簽了，墨水從爪子流到手肘，十二個人都伸長脖子看。",
+      "en": "You made the ink, and it wrote with its tail. \"The three orders don't count. I was only playing. The burned soup is my fault.\" At the bottom, it stopped. \"Do I have to sign it?\" Hagen nodded. So it did.",
+      "listen": "sign",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "第十二個人",
+      "text": "最後一個是守路的人。\n\n別人都站起來了，揉著膝蓋，圍在大鍋旁邊，用湯匙刮上面還能喝的那一半。只有他還坐在原來的地方，背一樣挺得直直的。\n\n小龍走過去，坐在他旁邊。\n\n「不算了。」牠說，「你可以站起來了。因為我只是想玩。」\n\n「我知道。」守路的人說，「我聽懂了。」\n\n他還是沒有動。\n\n太陽碰到山了。他的影子跟木欄的影子連在一起，從路的這一邊，拉到路的那一邊。\n\n「我是在想，」他說，「站起來以後，要做什麼。」\n\n小龍想了一下。這種事，牠從來沒有想過，因為牠每次站起來，都是去找吃的。\n\n「你以前站在這裡，都在做什麼？」\n\n「跟人家說，不可以過去。」\n\n「那現在可以過去了啊。」\n\n「對啊。」守路的人說，「所以我沒有話可以說了。」\n\n這時候，那個抱著豆子的老伯又走回來了。他在路口轉了一圈，左邊看看，右邊看看，拿不定主意。守路的人看著他，看了一下，手撐著地，站起來了。\n\n他自己也沒有發現。\n\n「你要去哪裡？」他問。\n\n「第二村，」老伯說，「我孫子在那邊。天快黑了，我怕走錯。」\n\n「直走，過了水溝有兩條，走右邊那條。」守路的人比了比，比完，手還舉在半空中。他看看手，看看天，再看看那籃豆子。\n\n「我陪你走一段好了，」他說，「我去拿燈。」\n\n他拿了燈，叫了一個同伴，三個人就走了。走了十幾步，他又跑回來，問小龍：「這個，不用等命令吧？」\n\n小龍的嘴巴裡塞著餅，只好搖頭，搖得很用力。",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "step-girl",
+      "text": "焦的湯好難喝喔！……再給我一碗。這個黑黑的脆脆的，還有沒有？",
+      "en": "This burned soup tastes terrible! Can I have another bowl? Is there any more of the black, crunchy part?",
+      "listen": "crunchy",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "旗子回到旗桿上去了，是牠自己要回去的。牠說站得高，看得到路。晚上起風，牠沒有點名，也沒有叫誰坐好，只是朝著第二村的方向飄。不久，那邊有一盞燈，一搖一搖地走回來，守路的人遠遠就在喊，送到了，送到了。",
+      "en": "The flag went back up its post, because it wanted to see the road. When the night wind came, it pointed toward the second village. Soon, a lamp came back along the road. \"He's home!\" the road keeper shouted. \"He's home!\"",
+      "listen": "toward",
+      "next": "br"
+    },
+    "br": {
+      "type": "branch",
+      "if": {
+        "flag": "q6-one-by-one"
+      },
+      "then": "z1",
+      "else": "z2"
+    },
+    "z1": {
+      "type": "ending",
+      "endingId": "one-by-one",
+      "title": "二十四分鐘的事，說了一個半鐘頭",
+      "entry": "小龍的命令是一個一個收回來的，收完，牠肚子圓得站不起來，因為每個人都請牠吃東西。守路的人在矮凳旁邊插了一塊牌子：「要去哪裡？我陪你走一段。」沒有人叫他們寫，十二個人自己排了班。小龍說牠不要當元帥了，元帥要收的東西太多。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 8
+        }
+      ]
+    },
+    "z2": {
+      "type": "ending",
+      "endingId": "big-notice",
+      "title": "全村都看見小龍寫的「龍」字",
+      "entry": "告示上寫：「剛才的三道都不算。因為我只是想玩。」識字的念給不識字的聽，念一次，站起來一排。最底下的簽名大得像一塊餅，牠每次路過都用身體擋住。旁邊後來多了一塊牌子，是守路的人自己想的：「要去哪裡？我陪你走一段。」他也簽了名，簽得很小。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 8
+        }
+      ]
+    }
+  }
+}

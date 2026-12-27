@@ -1,0 +1,314 @@
+{
+  "questId": "q6-las-floats",
+  "title": "六十六歲的拉斯學漂浮",
+  "curriculum": [
+    "社 Aa-III-1",
+    "英 Ac-III-2"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "tide-tower",
+  "giver": "拉斯",
+  "note": "拉斯在船上煮了二十幾年的湯，水一過腰就全身硬掉。他拿一條麵包請你保密，然後請你教他漂浮。",
+  "needs": [
+    "done:m6-one-ninety-one"
+  ],
+  "cast": {
+    "las": "拉斯",
+    "tilly": "蒂莉",
+    "dock-worker": "扛木頭的船工",
+    "barnacle-knight": "藤壺騎士",
+    "maree": "瑪芮"
+  },
+  "solo": true,
+  "beats": [
+    {
+      "object": "cork-vests",
+      "at": "a01",
+      "until": "b01",
+      "objective": "拉斯在廚房後面對你招手，手上拿著一條麵包，樣子很可疑。去看看"
+    },
+    {
+      "object": "calm-corner",
+      "at": "b01",
+      "objective": "大人都到了，背心也綁好了。到石階旁邊水最平的那個角落"
+    }
+  ],
+  "adds": [
+    {
+      "id": "cork-vests",
+      "kind": "clue",
+      "sprite": "detail-air-rack",
+      "name": "掛軟木背心的木架",
+      "at": [
+        5,
+        11
+      ],
+      "talk": [
+        "四件軟木背心，三件小的，一件特別大，兩邊各加了一塊布。縫線還很新，是拉斯自己半夜縫的。"
+      ]
+    },
+    {
+      "id": "calm-corner",
+      "kind": "clue",
+      "sprite": "detail-wash-basin",
+      "name": "石階旁邊的平水",
+      "at": [
+        5,
+        10
+      ],
+      "when": "before",
+      "talk": [
+        "這個角落有石頭圍著，浪進不來。木樁上畫了一條線，水不可以超過大人的腰。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "las",
+      "talk": [
+        "二十秒。你看到木板上寫的嗎？二十！……昨天有一朵雲長得很像湯鍋，我多看了一下，就二十了。"
+      ]
+    },
+    {
+      "object": "tilly",
+      "talk": [
+        "拉斯躺在水上的時候，肚子露出來，像一座島。海鷗停過一次。他沒有動，他說那是客人。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "掉到水裡，先躺平",
+    "kind": "life",
+    "text": "人的肺裡有空氣，躺平的時候，身體會自己浮起來一點，臉剛好露在水面上，可以呼吸。這叫仰漂。萬一掉到水裡，不要一直踢、一直抓，那樣很快就沒有力氣。頭往後仰，肚子挺起來，手腳張開，大口吸氣，等人來救。在游泳池，找老師和大人陪著，就可以練習。會漂，不等於可以自己下水。看見別人掉下去，也不要跳下去，要大叫，打一一九，丟會浮的東西給他，像寶特瓶、救生圈。",
+    "sketch": [
+      "頭往後",
+      "肚子挺起來",
+      "大口吸氣",
+      "丟浮的東西"
+    ],
+    "sources": [
+      "https://www.nownews.com/news/6218373"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "七月一日傍晚，太陽還晒得石頭發燙，幾個孩子在碼頭上比賽，看誰的溼腳印乾得慢。拉斯站在廚房後門對你招手，招得很小，左右看了看，從圍裙底下拿出一條麵包，塞給你。他說，先吃，吃了就不准說出去。",
+      "en": "On the evening of July 1st, Las stood at the back door of the kitchen and waved at you, very secretly. He took a loaf of bread from under his apron. \"Eat it first,\" he said. \"Once you've eaten it, you can't tell anyone.\"",
+      "listen": "secretly",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "las",
+      "text": "……我不會游泳。水一過腰，我全身就硬得像木頭。木頭還會浮，我不會。",
+      "en": "I can't swim. When the water comes above my waist, I go as stiff as wood. But wood can float, and I can't.",
+      "listen": "float",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "可是你在船上煮了二十幾年的湯！你有沒有掉下去過？",
+      "en": "But you cooked soup on a ship for more than twenty years! Did you ever fall in?",
+      "listen": "cooked",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "las",
+      "text": "我很小心。我走路都抱著鍋子。……我六十六了。蒂莉才幾歲，天天在水裡翻跟斗。我只想躺一下，躺在上面，看看是什麼感覺。",
+      "en": "I was very careful. I always held on to a pot. But I'm sixty-six now, and I watch Tilly doing somersaults in the sea every day. I only want to lie on top of it once and see how it feels.",
+      "listen": "careful",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "你說好，可是有一條，要有大人在。你去找船工，船工說好，再去找藤壺騎士，騎士也說好。你跟他們說這是祕密。船工點點頭，回家只跟他太太說。他太太只跟補帆的人說。補帆的人很會保密，只跟碼頭這一邊的人說。",
+      "en": "You agreed, but only if some grown-ups came, too. So you asked the dock worker, and you told him it was a secret. He told only his wife. She told only the sailmaker. And the sailmaker told only this side of the pier.",
+      "listen": "secret",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "dock-worker",
+      "text": "我也不太會漂。……我是去幫忙的喔，我先說。我只是順便看一下，怎麼躺。",
+      "en": "I'm not very good at floating, either. But I'm only going there to help. I'll just watch how it's done.",
+      "listen": "watch",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "石階旁邊有一個角落，三面都是大石頭，浪進不來，水平得像一碗放涼的湯。木樁上有一條線，水到大人的腰。拉斯穿著軟木背心走出來，一抬頭，石階上坐了一長排的人，都帶了點心，前面還留了一個位子給騎士。",
+      "en": "By the steps, there was a corner with big stones on three sides. The water was quiet there, and only as deep as a grown-up's waist. Las came out in his cork vest and looked up. A long row of people sat on the steps, and they had brought snacks.",
+      "listen": "snacks",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "las",
+      "text": "……我的麵包白給了。",
+      "en": "I gave that bread away for nothing.",
+      "listen": "nothing",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "tilly",
+      "text": "沒關係啦！我們沒有來看你，我們是來看夕陽的！……夕陽在另外一邊。喔。",
+      "en": "Don't worry! We aren't here to watch you. We came to see the sunset! Oh. The sunset's on the other side.",
+      "listen": "sunset",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "你也穿上軟木背心，跟著下水。船工站在左邊，歐文站在右邊，水都只到他們的腰，船工手裡抓著一塊綁了繩子的軟木。騎士站在石階最底下，槍頭朝下，站得比平常還直。拉斯吸一口氣，往後一躺，大叫：「我躺了！」",
+      "en": "You put on a cork vest, too. The dock worker stood on the left and Owen on the right. One of them held a piece of cork on a rope. The knight watched from the lowest step. Las lay back and shouted, \"I'm lying down!\"",
+      "listen": "lowest",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "他把氣全部喊出去了，屁股往下一沉，整個人坐到水底，水只到他的下巴。兩個大人一人一邊，馬上把他拉起來。他吐了一口水，說好鹹，誰煮的。第二次，他沒有喊，可是他把自己抱得緊緊的，像一顆球，球也坐到水底去了。",
+      "en": "He shouted out all his air and sat down on the bottom. The two men pulled him up at once. \"That's too salty,\" said Las. \"Who cooked it?\" The second time, he didn't shout, but he rolled himself up like a ball. The ball sat down, too.",
+      "listen": "ball",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "“Fill your chest, lie back, and let the sea hold you.”",
+      "en": "Fill your chest, lie back, and let the sea hold you.",
+      "listen": "chest",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "瑪芮抱著一捲繩子路過，丟下這一句就走了。拉斯的海語只聽得懂跟吃有關的。fill，裝滿，他懂。chest，胸口，他也懂。他想了一下，爬上岸，跑回廚房，回來的時候，胸口的兩個口袋都塞滿了麵包，鼓得像兩個枕頭。",
+      "en": "Maree walked past with a roll of rope and didn't stop. Las only knows sea words about food. He knew \"fill\", and he knew \"chest\". He climbed out and ran to the kitchen. When he came back, both pockets on his chest were full of bread.",
+      "listen": "pockets",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "las",
+      "text": "裝滿了。現在呢？",
+      "en": "It's full. What do I do now?",
+      "listen": "full",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "石階上笑倒了一排。麵包泡了水，一塊一塊漂出來，小魚都來了，全場只有小龍在心疼。你忍住笑，跟他說，裝滿的是空氣，不是麵包，後面還有兩句。蒂莉站起來，說她來教，學費是一碗湯，今天先欠著。",
+      "en": "The people on the steps laughed until they fell over. Bits of bread came out of his pockets, and all the little fish came to eat. \"Fill it with air,\" you told him, \"not bread.\" Then Tilly stood up. \"I'll teach him,\" she said. \"It costs one bowl of soup.\"",
+      "listen": "costs",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "蒂莉老師的第一堂課",
+      "text": "（我一句一句念給拉斯聽。括號裡是拉斯問的。船工說他也要學，所以多抄了一份。）\n\n第一句\n“Fill your chest.”\n吸一大口氣，停在胸口。你的身體裡就有一個看不見的軟木塞。\n（拉斯問：可以說話嗎？不可以，一說話，軟木塞就跑出去了。）\n（拉斯問：可以說「好」嗎？……不可以。）\n\n第二句\n“Lie back.”\n頭往後放，耳朵泡進水裡。耳朵進去了，屁股才會上來。\n很多人只肯躺一半，把頭抬起來看自己的腳。頭一抬，腳就沉下去，然後他就更想看他的腳。\n（拉斯問：那我的腳還在不在，怎麼知道？）\n（我說，你的腳跟了你六十六年，它不會跑。）\n（拉斯問：頭髮會不會溼？）（……拉斯，你站在海裡耶。）\n\n第三句\n“Let the sea hold you.”\n這句最難。不是叫你去做什麼，是叫你不要做。手不要抓，腳不要踢，什麼都不要幫忙。\n（拉斯問：它要是不托呢？）\n（我說，旁邊有兩個大人，後面有我們，石階上還有一個騎士。它不托，我們托。）\n\n【老師說，最後這一條要用大的字】\n會漂了，也不可以自己下水。\n要兩個大人在，才可以下去。這一條，六十六歲的也一樣。",
+      "questions": [
+        {
+          "id": "q6-las-floats-p01-1",
+          "level": "infer",
+          "prompt": "拉斯第一次大叫「我躺了！」就沉下去了。照第一句來看，是為什麼？",
+          "choices": [
+            "他叫得太大聲，把旁邊的人都嚇跑了",
+            "他把胸口的空氣全部喊出去了",
+            "他沒有把耳朵泡進水裡面去",
+            "他的背心太大，兩邊的線都鬆掉了"
+          ],
+          "answer": 1,
+          "explanation": "一說話，軟木塞就跑出去了。他是用喊的，胸口的氣一下子全都沒有了。"
+        },
+        {
+          "id": "q6-las-floats-p01-2",
+          "level": "infer",
+          "prompt": "很多人「只肯躺一半」，結果腳越沉越低。照第二句說的，是怎麼一回事？",
+          "choices": [
+            "腳本來就比頭重，怎麼躺都一定會先沉",
+            "抬頭看腳，腳就沉，腳沉了，又更想看",
+            "耳朵泡到水會痛，所以才把頭抬起來",
+            "躺一半的人氣吸得不夠，軟木塞太小了"
+          ],
+          "answer": 1,
+          "explanation": "越擔心越看，越看越沉，自己繞了一圈。要把頭放下去，不看，這個圈才會停下來。"
+        },
+        {
+          "id": "q6-las-floats-p01-3",
+          "level": "interpret",
+          "prompt": "蒂莉說第三句最難。對拉斯這樣的人，難在哪裡？",
+          "choices": [
+            "難在海語太長，他只聽得懂跟吃有關的",
+            "難在他手腳沒有力氣，沒有辦法抓緊東西",
+            "難在他要放心，不能自己抓著什麼",
+            "難在水太淺，躺下去就會碰到底"
+          ],
+          "answer": 2,
+          "explanation": "他在船上連走路都抱著鍋子。叫他什麼都不抓，把自己交給水，比叫他用力難多了。"
+        }
+      ],
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "第三次。你的手托在他的背後，水底下，他的背硬得像門板。你念第一句，他吸氣。你念第二句，他的耳朵沉到水裡，眼睛閉得緊緊的。你念第三句，門板慢慢變軟了。你放開一根手指，再一根，再一根。",
+      "en": "The third time, you held your hand under his back. It was as hard as a door. You said the first line, and he breathed in. You said the second line, and his ears went under. At the third line, the door grew soft. You took away one finger, and then another.",
+      "listen": "breathed",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "tilly",
+      "text": "一、二、三、四……不要看腳！……五、六、七！七秒！",
+      "en": "One, two, three, four. Don't look at your feet! Five, six, seven! Seven seconds!",
+      "listen": "seconds",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "第七秒，他睜開眼睛。他沒有看腳，他看著上面。然後他就忘記吸氣了，兩個大人一把將他撈起來。石階上的人拍手拍到點心都掉進水裡。拉斯站在水裡，水從鬍子滴下來，他還抬著頭，也不管別人在笑什麼。",
+      "en": "At the seventh second, he opened his eyes. He didn't look at his feet. He looked up. Then he forgot to breathe, and the men caught him. Everyone on the steps clapped, but Las was still looking at the sky.",
+      "listen": "clapped",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "las",
+      "text": "天空好大。……我以前都在看鍋子。",
+      "en": "The sky is so big. All those years, I only looked at my pot.",
+      "listen": "sky",
+      "next": "b13b"
+    },
+    "b13b": {
+      "type": "narration",
+      "text": "石階上的人都抬起頭來看。天空還是昨天那個天空，有兩片雲，一片長的，一片圓的，可是大家看了好一陣子，點心都忘了吃。數到二十幾個人的時候，有人的脖子痠了，發出哎唷一聲，大家才又低下頭，找自己的鞋子。",
+      "en": "Everyone on the steps looked up, too. It was the same sky as yesterday, with one long cloud and one round one. But they all kept looking until somebody's neck hurt. \"Ow!\" he said. Then they looked down and found their shoes.",
+      "listen": "cloud",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "line",
+      "speaker": "barnacle-knight",
+      "text": "七秒，守望無事。……再來。我站得住。",
+      "en": "Seven seconds. All is well. Again. I can stand here all night.",
+      "listen": "stand",
+      "next": "z1"
+    },
+    "z1": {
+      "type": "ending",
+      "endingId": "twenty-seconds",
+      "title": "拉斯今天二十秒，海鷗沒有來",
+      "entry": "碼頭的木板上多寫了一行：「拉斯，今天幾秒」。第一天七，第二天十二，第三天二十。第三天，來學的大人有五個，每一個都說自己是陪別人來的，誰也說不出來陪的是哪一個。蒂莉收了五碗湯，全部是拉斯煮的，她說當老師好飽。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 6
+        }
+      ]
+    }
+  }
+}

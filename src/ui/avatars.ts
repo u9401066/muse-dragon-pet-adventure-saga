@@ -16,6 +16,8 @@ import siren from '../../assets/foes/prow-siren-restored.webp';
 import crab from '../../assets/foes/net-crab-restored.webp';
 import crabBlank from '../../assets/foes/net-crab-blank.webp';
 import fogBell from '../../assets/foes/fog-bell-restored.webp';
+import lampMoth from '../../assets/foes/lamp-moth-restored.webp';
+import tornBanner from '../../assets/foes/torn-banner-restored.webp';
 import riverSerpent from '../../assets/foes/river-serpent-restored.webp';
 import thunderbird from '../../assets/foes/half-thunderbird-restored.webp';
 import mimicBlank from '../../assets/foes/chest-mimic-blank.webp';
@@ -36,7 +38,7 @@ export const COMPANIONS: Readonly<Record<string, string>> = {
   'lost-courier-horse-restored': horse, 'tankard-imp-blank': cups, 'tankard-imp-restored': imp,
   'grain-measure-restored': measure, 'gate-gargoyle-restored': gargoyle, 'gate-gargoyle-blank': gargoyleBlank, 'cairn-hound-restored': cairnHound, 'hollow-armor-blank': armorBlank, 'hollow-armor-restored': armor, 'straw-guard-restored': straw,
   'chest-mimic-blank': mimicBlank, 'loose-page-restored': page, 'chest-mimic-restored': mimic, 'old-treant-blank': treantBlank, 'parchment-wyvern-blank': wyvernBlank,
-  'old-treant-restored': treant, 'stone-ox-restored': ox, 'parchment-wyvern-restored': wyvern, 'prow-siren-restored': siren, 'river-serpent-restored': riverSerpent, 'net-crab-restored': crab, 'net-crab-blank': crabBlank, 'fog-bell-restored': fogBell, 'half-thunderbird-restored': thunderbird,
+  'old-treant-restored': treant, 'stone-ox-restored': ox, 'parchment-wyvern-restored': wyvern, 'prow-siren-restored': siren, 'river-serpent-restored': riverSerpent, 'net-crab-restored': crab, 'net-crab-blank': crabBlank, 'fog-bell-restored': fogBell, 'lamp-moth-restored': lampMoth, 'torn-banner-restored': tornBanner, 'half-thunderbird-restored': thunderbird,
   'lost-courier-horse-blank': horseBlank, 'ink-wraith-blank': wraithBlank, 'ink-wraith-restored': wraith, 'stone-ox-blank': oxBlank, 'cairn-hound-blank': houndBlank,
 };
 export function avatarOf(code: string): string | undefined {

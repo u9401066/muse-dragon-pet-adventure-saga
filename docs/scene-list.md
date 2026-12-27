@@ -2129,6 +2129,15 @@
 | `q6-two-families-one-cart--t01` | 章回頁 | 院子裡，一個木車輪平躺在木樁上掛滿襪子；小龍在旁邊張開兩隻手，手臂和翅膀上也掛著襪子，兩家大人滾著另一個車輪走過 | `bread-dad`、`garden-mom`、`hagen`、`dragon` |
 | `q6-two-families-one-cart--t02` | 章回頁 | 傍晚門外的圓桌，風掀起藍格子桌布，露出十二根車輪木條和一圈鐵邊；爸爸抓著桌布愣住，種菜的媽媽噴出水來 | `bread-dad`、`garden-mom`、`hagen`、`carlo`、`dragon` |
 | `q6-two-families-one-cart--t03` | 章回頁 | 天剛亮的路上，信使馬拉著車筆直往前走，後面兩道直直的車輪印；你和十四歲的女孩坐在車尾晃腳，遠遠有第三村的炊煙 | `lost-courier-horse-restored`、`bread-dad`、`dragon` |
+| `q6-planks-at-night--t01` | 章回頁 | 船塢裡，早晨的低光從大門照進來，你和小龍趴在地上看木架，最底下的木條上有四種大小的白色手印，旁邊一只倒放的木桶；歐文提著燈站在門口 | `shipwright`、`dragon` |
+| `q6-planks-at-night--t02` | 章回頁 | 半夜的船塢，船工蹲在木粉裡，輕輕打開最小女兒長水泡的手；其他三個孩子低著頭，歐文假裝咳嗽，拉斯抱著茶壺忍笑 | `dock-worker`、`gull-girl`、`dock-son`、`shipwright`、`las` |
+| `q6-planks-at-night--t03` | 章回頁 | 船塢裡，兩塊木板一頭墊高，光的那塊底下一堆刨花冒出小龍的兩隻角；最小的女孩光著腳走在毛毛的那塊板子上，船工蹲在旁邊張開兩隻手準備接她 | `gull-girl`、`dock-worker`、`shipwright`、`las`、`dragon` |
+| `q6-thirty-shouts--t01` | 章回頁 | 沙洲上，二十個孩子兩個兩個牽著手走向石階，拉斯走最前面，船工倒著走在最後；藤壺騎士站在最低的石階上，手套掌心朝上伸出去，水已經碰到牠的靴子 | `las`、`dock-son`、`dock-worker`、`barnacle-knight`、`dragon` |
+| `q6-seven-harbour-cup--t01` | 章回頁 | 水池邊，一圈孩子趴著看油布小船，水面剛好碰到船身的炭筆線；戴貝殼的男孩指著線上面那一公分，小龍鼓著臉憋氣，船長的腳泡在水裡 | `sea-kid`、`tilly`、`gull-girl`、`captain`、`dragon` |
+| `q6-lamp-too-bright--t01` | 章回頁 | 塔頂燈室的夜裡，尼可手按著大燈的銅門往南看，黑黑的海上有一點光；大蛾趴在窗台上，拉斯把鍋子抱在肚子前面 | `nico`、`las`、`lamp-moth-restored`、`dragon` |
+| `q6-same-duty-list--t01` | 章回頁 | 天快亮的守路人宿舍，羅德披著補過的紅披風掃地，十二雙靴子排得整整齊齊；樓梯底下擠滿憋著氣的人和一副空盔甲，腳都露在外面 | `rhodes`、`hagen`、`road-keeper`、`hollow-armor-restored`、`dragon` |
+| `q6-marshal-dragon--t01` | 章回頁 | 夕陽下的路口，別人都圍著大鍋子，只有守路的人還坐在地上，小龍坐在他旁邊，嘴裡塞著餅；抱著豆子的老伯在路口左看右看 | `road-keeper`、`dragon` |
+| `q6-who-is-in-the-middle--t01` | 章回頁 | 長桌上一張大地圖，四堆豆子放在四個村子上，抱南瓜的女孩把一顆豆子放在手心，戴草帽的男孩舉起來的手停在半空中 | `village-girl`、`village-boy`、`renny`、`step-girl`、`elsa` |
 <!-- 六年級支線（潮塔、路塔） 結束 -->
 
 ## 3. 戰鬥背景

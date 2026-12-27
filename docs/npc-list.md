@@ -5516,5 +5516,41 @@
 - 地圖：不放在地圖上
 - 外觀：`a sturdy sunburnt farmer mother of forty-three, dark brown hair pinned up with a forgotten wooden stick, dark green shirt, muddy trousers and boots, one hand on her hip and a bunch of fresh greens in the other, medieval fantasy village`
 
-沿用的角色：`shipwright`、`las`、`maree`、`tilly`、`dock-worker`、`gull-girl`、`far-bank-woman`、`finn`、`barnacle-knight`、`road-keeper`、`moved-woman`、`step-girl`、`hagen`、`carlo`、`elsa`、`captain`（哈維船長，掛名「船長」）、`renny`、`order-rider`；失名者復名後沿用 `tankard-imp-restored`（量東西的酒杯小妖）、`fog-bell-restored`（外礁的霧鐘）、`river-serpent-restored`（水蛇）、`cairn-hound-restored`（石堆犬）、`lost-courier-horse-restored`（信使馬）。早歸號「會唱歌的船首像」沒有失名，暫用 `prow-siren-restored`，和四年級晚鐘號的船首像不是同一個。數海鷗的女孩在 `q6-sand-road-bell` 是扛木頭的船工的小女兒。
+### 船工的大兒子 `dock-son`
+
+扛木頭的船工四個孩子裡最大的一個。十三歲，男，1.58 公尺。出場：`q6-planks-at-night`、`q6-thirty-shouts`。
+
+- 臉與髮：晒得很黑，短頭髮翹起一撮，鼻子脫皮
+- 衣著：爸爸的舊襯衫改短，袖子捲到手肘，褲管溼溼的
+- 隨身物：一個裝沙子的木桶
+- 姿態與脾氣：說話像在當隊長；弟弟妹妹的手一定牽著；道歉的時候看旁邊
+- 立繪：neutral、surprised、sad、determined、smile
+- 地圖：不放在地圖上
+- 外觀：`a deeply tanned boy of thirteen with short dark hair sticking up at the back and a peeling nose, an oversized old shirt with rolled sleeves, wet trouser legs, holding a wooden bucket of sand, medieval fantasy harbour`
+
+### 戴草帽的男孩 `village-boy`
+
+第二村來的孩子，地圖畫得最仔細，連鵝都畫了。十一歲，男，1.45 公尺。出場：`q6-who-is-in-the-middle`。
+
+- 臉與髮：圓臉，門牙有縫，草帽壓得低低的
+- 衣著：淺褐色背心，膝蓋補了一塊綠布
+- 隨身物：一捲接了三張紙的地圖
+- 姿態與脾氣：算得快，講得更快；看到別人難過就把手放下來
+- 立繪：neutral、excited、sad、smile
+- 地圖：不放在地圖上
+- 外觀：`a round-faced boy of eleven with a gap between his front teeth, a low straw hat, light brown vest, a green patch on one knee, holding a very long rolled paper map, medieval fantasy village`
+
+### 抱南瓜的女孩 `village-girl`
+
+第四村來的孩子，家裡有一位走不了遠路的阿公。十二歲，女，1.50 公尺。出場：`q6-who-is-in-the-middle`。
+
+- 臉與髮：紅褐色長辮子，額頭很高，臉上有泥巴
+- 衣著：深藍色厚裙子，羊毛襪，一看就是從比較冷的地方來的
+- 隨身物：一顆大南瓜
+- 姿態與脾氣：南瓜不離手；不服氣的時候先安靜一下，再說一句很重的話
+- 立繪：neutral、determined、sad、smile
+- 地圖：不放在地圖上
+- 外觀：`a twelve-year-old girl with long reddish-brown braids, a high forehead and a smudge of mud on her cheek, thick dark blue dress, woollen socks, hugging a big orange pumpkin, medieval fantasy village`
+
+沿用的角色：`shipwright`、`las`、`maree`、`tilly`、`dock-worker`、`gull-girl`、`far-bank-woman`、`finn`、`barnacle-knight`、`road-keeper`、`moved-woman`、`step-girl`、`hagen`、`carlo`、`elsa`、`captain`（哈維船長，掛名「船長」）、`renny`、`order-rider`；失名者復名後沿用 `tankard-imp-restored`（量東西的酒杯小妖）、`fog-bell-restored`（外礁的霧鐘）、`river-serpent-restored`（水蛇）、`cairn-hound-restored`（石堆犬）、`lost-courier-horse-restored`（信使馬）、`lamp-moth-restored`（船燈蛾）、`hollow-armor-restored`（空盔甲）、`torn-banner-restored`（沒有軍隊的戰旗）。早歸號「會唱歌的船首像」沒有失名，暫用 `prow-siren-restored`，和四年級晚鐘號的船首像不是同一個。數海鷗的女孩在 `q6-sand-road-bell` 是扛木頭的船工的小女兒。
 <!-- 六年級支線（潮塔、路塔） 結束 -->

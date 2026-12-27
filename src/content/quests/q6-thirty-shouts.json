@@ -1,0 +1,432 @@
+{
+  "questId": "q6-thirty-shouts",
+  "title": "藤壺騎士喊了三十次上岸",
+  "curriculum": [
+    "數 N-6-7",
+    "健 Ba-III-2",
+    "社 Aa-III-1"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "tide-tower",
+  "giver": "船工的大兒子",
+  "note": "藤壺騎士自己跑來當看水的人，兩天喊了三十次上岸，害大家白跑二十九次。現在沙洲上有人躺著裝死，說牠再喊也不起來了。",
+  "needs": [
+    "done:ch-g6-eight-ships"
+  ],
+  "cast": {
+    "dock-son": "船工的大兒子",
+    "barnacle-knight": "藤壺騎士",
+    "dock-worker": "扛木頭的船工",
+    "las": "拉斯",
+    "gull-girl": "數海鷗的女孩"
+  },
+  "solo": true,
+  "beats": [
+    {
+      "object": "bucket-row",
+      "at": "a01",
+      "until": "b01",
+      "objective": "沙灘上有人在吵架，一邊是二十個孩子，一邊是一副盔甲。去聽聽看"
+    },
+    {
+      "object": "back-gully",
+      "at": "b01",
+      "objective": "大家都看前面的海。繞到沙洲後面，看看靠岸的那條溝"
+    }
+  ],
+  "adds": [
+    {
+      "id": "bucket-row",
+      "kind": "clue",
+      "sprite": "detail-basket",
+      "name": "一排玩沙的桶子",
+      "at": [
+        24,
+        10
+      ],
+      "talk": [
+        "桶子排成一排，桶底朝上。有一個桶子上寫著：「洗過了。是笑別人的那一個洗的。」"
+      ]
+    },
+    {
+      "id": "back-gully",
+      "kind": "clue",
+      "sprite": "stone",
+      "name": "沙洲後面的溝",
+      "at": [
+        26,
+        10
+      ],
+      "when": "before",
+      "talk": [
+        "退潮的時候，這條溝只剩一點點水，跳一下就過去了。溝邊的石頭上，海草都朝著岸的方向躺。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "net-house",
+      "ending": "two-kinds",
+      "talk": [
+        "門口的板子重新寫過了。“One bang: look at the water. Three bangs: come back.” 敲一下，看水。敲三下，回來。",
+        "屋頂上晾著一張大網，網子中間坐著一隻海鷗。"
+      ]
+    },
+    {
+      "object": "net-house",
+      "ending": "red-cloth",
+      "talk": [
+        "門口的板子重新寫過了。“When the water reaches the red cloth, walk back.” 水碰到紅布，就走回來。紅布是新的，紅得很遠都看得見。",
+        "屋頂上晾著一張大網，網子中間坐著一隻海鷗。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "看起來最平靜的那一條",
+    "kind": "place",
+    "text": "臺灣的海邊，有時候兩邊都是白白的浪花，中間有一條平平的、沒有浪。那裡看起來最好玩，其實可能是離岸流。浪把水推上岸，水要回到海裡，就擠成一條往外流，會把人帶到遠遠的地方。去海邊玩，先看旗子和告示牌，只在有救生員、有開放的地方下水，大人要在身邊，手伸出去就碰得到。萬一被帶走，不要跟水比力氣往回游，臉朝上漂著，揮手，大聲叫。在岸上看見的人，不要跳下去，去叫救生員，打一一九。",
+    "sketch": [
+      "兩邊有浪花",
+      "中間平平的",
+      "往外流",
+      "叫救生員"
+    ],
+    "sources": [
+      "https://www.storm.mg/lifestyle/4518647",
+      "https://edu.cwa.gov.tw/PopularScience/"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "六月十日，還沒有到中午，沙子已經燙得要踮著腳走。潮水退得遠遠的，露出一大片沙洲，全碼頭的孩子都在上面挖洞。突然有一個聲音，大得像鐘掉下來：「上岸！現在！」二十個孩子丟下鏟子，全部往回跑。",
+      "en": "On June 10th, the tide was far out, and all the children were digging on the sandbank. Then a huge voice shouted, \"Out of the water! Now!\" Twenty children dropped everything and ran.",
+      "listen": "digging",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "他們跑到石階，回過頭看。海還在好遠好遠的地方，亮亮的一條線，動也沒有動。有一隻螃蟹從他們丟下的桶子旁邊走過去，走得很悠閒。大家喘著氣，全部轉過頭，瞪著站在石階上的藤壺騎士。",
+      "en": "At the steps, they turned around. The sea was still very far away. It was just a thin line of light. A crab walked slowly past their buckets. Everyone looked at the knight.",
+      "listen": "buckets",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dock-son",
+      "text": "第二十九次！昨天十六次，今天十三次！我們一個城堡都沒有蓋完過！護城河挖了九條，每一條都只有一半！",
+      "en": "That's twenty-nine times! Sixteen yesterday, and thirteen today! We haven't finished one single castle!",
+      "listen": "castle",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "barnacle-knight",
+      "text": "海，會來。我以前，喊太晚。現在，喊早一點。",
+      "en": "The sea will come. Once, I shouted too late. Now I shout early.",
+      "listen": "late",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "船工的大兒子十三歲，是孩子裡面最大的，晒得像一塊烤餅。他不是在鬧脾氣，他手上有證據，一片板子，是他兩天來記的。騎士也有，刻在自己的腿上。兩邊一起推到你面前。拉斯一面切西瓜一面說，這樣好了，我來當判官，你們一個一個講。",
+      "en": "The ship worker's oldest son was thirteen. He had kept a list for two days. The knight had one, too, cut into the iron of its leg. \"All right,\" said Las, and he cut up a watermelon. \"I'll be the judge. Speak one at a time.\"",
+      "listen": "judge",
+      "next": "a05a"
+    },
+    "a05a": {
+      "type": "line",
+      "speaker": "las",
+      "text": "判官就是我。西瓜一人一片，說謊的人沒有。……騎士，你的那一片我先幫你留著。",
+      "en": "I am the judge here. One piece of watermelon each, and none for anyone who lies. Knight, I'll keep yours for you.",
+      "listen": "judge",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "西瓜桌旁邊的審判",
+      "text": "（判官：拉斯。你負責把兩邊說的話記下來。）\n\n判官：誰先？\n大兒子：我！昨天玩兩個鐘頭，牠喊十六次！最短的一次，隔四分鐘！每一次跑回石階，水都還在天邊！\n判官：有沒有人受傷？\n大兒子：有！妹妹跌倒，膝蓋破皮。跌倒的時候她在跑，不是在玩水！\n判官：騎士，換你。昨天為什麼喊？\n騎士：（看左腿）有一個小的，背對海。喊。有一個小的，挖洞，挖到只剩下頭。喊。有雲。喊。海鷗全部飛起來。喊。\n判官：有雲也喊？\n騎士：雲很大。\n大兒子：你們看！\n判官：安靜。那個挖洞的，挖到只剩下頭的，是誰？\n小龍：是我。我在找比較涼的沙子。\n判官：今天呢？\n騎士：（看右腿）水的線，比昨天這個時候近。喊。溝裡的石頭，早上是乾的，現在溼一半。喊。\n大兒子：石頭溼了也要喊？石頭本來就會溼！\n騎士：後來，有三個沒有回來。我喊大聲一點。後來，七個沒有回來。喊更大聲。\n判官：那第二十九次，怎麼大家都回來了？\n騎士：他們聽我的話。我很高興。\n大兒子：……那次是因為你在切西瓜。\n（騎士看了看西瓜，沒有說話。）\n判官：這個案子，本官覺得很難。先吃西瓜。",
+      "questions": [
+        {
+          "id": "q6-thirty-shouts-p01-1",
+          "level": "infer",
+          "prompt": "今天回來的人越來越少。照兩邊說的話，最可能是為什麼？",
+          "choices": [
+            "太陽太大，沙子燙得大家跑不動了",
+            "白跑太多次，大家不相信那聲音了",
+            "騎士喊得比昨天小聲，聽不清楚",
+            "大的孩子叫小的不要聽騎士的話"
+          ],
+          "answer": 1,
+          "explanation": "騎士其實越喊越大聲。可是每一次水都還很遠，聽多了，就當作沒有聽見。第二十九次會回來，是為了西瓜。"
+        },
+        {
+          "id": "q6-thirty-shouts-p01-2",
+          "level": "infer",
+          "prompt": "騎士說的理由裡面，哪一條最值得馬上去看一看？",
+          "choices": [
+            "有一個小的背對著海在玩沙",
+            "天上飄來了一大片白白的，很大的雲",
+            "溝裡的石頭，早上乾，現在溼一半",
+            "海鷗在同一個時候全部飛起來"
+          ],
+          "answer": 2,
+          "explanation": "別的理由都是牠在擔心。只有這一條是量得出來的變化，乾的變成溼的，表示水已經從那邊過來了。"
+        },
+        {
+          "id": "q6-thirty-shouts-p01-3",
+          "level": "evaluate",
+          "prompt": "大兒子覺得，二十九次都白跑，以後就不用聽了。這個想法哪裡站不住？",
+          "choices": [
+            "二十九次是他自己數的，說不定數錯了",
+            "騎士比他們年紀大，本來就應該要聽",
+            "白跑也可以練習，跑步對身體有好處",
+            "前面都沒有事，不表示下一次也沒有"
+          ],
+          "answer": 3,
+          "explanation": "前面喊錯，是真的。可是水不會因為前面喊錯，就不來。要去看水，不能只數喊了幾次。"
+        }
+      ],
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "你抬起頭，正要問溝在哪裡，孩子們已經又跑出去了。大兒子走在最後面，他一屁股坐到沙子上，躺平，把帽子蓋在臉上，宣布說，從現在起，他是一塊木頭，木頭聽不見。旁邊馬上又躺下六塊木頭。",
+      "en": "Before you could ask about the gully, the children had run out again. The oldest boy lay down on the sand with his hat on his face. \"I'm a log now,\" he said. \"Logs can't hear.\" Six more logs lay down beside him.",
+      "listen": "logs",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "dock-worker",
+      "text": "那是我兒子。……我去跟他說。你去後面看看，騎士說的那條溝。順便算一算，他們從最遠的地方走回來，要多久。",
+      "en": "That's my son. I'll talk to him. You go and look at the gully behind the sandbank. And find out how long it takes to walk back from the far end.",
+      "listen": "behind",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "船工和拉斯都到了沙洲上。你沿著沙洲從最遠的地方走回石階，一步一步量，三百二十公尺。牽著最小的孩子走，一分鐘大約四十公尺。晒網小屋門口有一塊舊板子，寫著海語，旁邊掛著一條布，白白的，在風裡飄。",
+      "en": "The two men walked out to the children. You measured the way back: three hundred and twenty meters. With small children, you could walk forty meters a minute. By the net house, there was an old board.",
+      "listen": "measured",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "板子上寫著：“When the water reaches the red cloth, walk back before you count to a hundred.” 水碰到紅布，數到一百以前，就要往回走。可是旁邊只有這條白布。你翻開縫線，裡面是紅的。",
+      "en": "The board said, \"When the water reaches the red cloth, walk back before you count to a hundred.\" But there was no red cloth, only a white one. You looked inside the fold. There, it was still red.",
+      "listen": "reaches",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "gull-girl",
+      "text": "它褪色了！我每天經過，還以為是誰的手帕忘記收。……那紅布以前綁在哪裡？",
+      "en": "The sun washed the color out! I walk past it every day. I thought somebody forgot a handkerchief. So where was the red cloth tied before?",
+      "listen": "tied",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "拉著布的那根繩子，另外一頭往下，垂到沙洲後面靠岸的那條溝裡。你們跑過去。早上女孩一跳就過得去的溝，現在水淹到她的腳踝，而且一直在流，往裡面流，安安靜靜的，一點浪花也沒有。前面的海，還是遠遠的一條線。",
+      "en": "The rope went down into the gully between the sandbank and the shore. This morning, the girl could jump across it. Now water was running in, quietly, without a single wave. In front, the sea still looked far away.",
+      "listen": "quietly",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "水從後面來！大家都在看前面！……學徒，他們那邊看不到這裡！",
+      "en": "The water's coming from behind! Everybody's looking the wrong way! Apprentice, they can't see it from over there!",
+      "listen": "wrong",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "就在這時候，石階上傳來第三十聲：「上岸！現在！」聲音跟前面二十九次一模一樣大。沙洲上，跑的人沒有幾個。七塊木頭躺得平平的，有一塊還舉起手，搖了搖。你數溝裡的石頭，水每過一下，就吃掉一塊。",
+      "en": "Just then, the thirtieth shout came from the steps. \"Out of the water! Now!\" It was exactly as loud as the first twenty-nine. Seven logs didn't move. One of them lifted a hand and waved.",
+      "listen": "thirtieth",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "水從後面進來了。走回去要八分鐘，溝再十二分鐘就淹過膝蓋。先做什麼，後做什麼？",
+      "items": [
+        "不要自己跑出去，站在石階這邊，大聲叫沙洲上的船工和拉斯",
+        "指著後面的溝喊：「水在後面！」讓大人知道往哪裡看",
+        "大人把孩子叫起來數人數，大的牽小的，桶子不撿",
+        "大家一起走最高的那一條沙，走回石階",
+        "上了石階，再數一次，一個也不能少"
+      ],
+      "hint": "你在岸上，大人在沙洲上。先讓大人知道，再一起走，到了還要數一次。",
+      "explanation": "先叫大人，還要說清楚水在哪一邊。桶子可以再買，所以不撿。走以前數一次，到了再數一次，才知道有沒有少人。",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "dock-worker",
+      "text": "起來！全部起來！……這塊木頭是我生的，我知道他聽得見！水在後面，牽好你妹妹，走！",
+      "en": "Up! Everybody up! This log is my own son, and I know he can hear me! The water's behind us. Hold your sister's hand and walk!",
+      "listen": "hold",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "三百二十公尺",
+      "text": "後來大兒子說，那三百二十公尺，是他走過最長的路。\n\n拉斯走在最前面，手上還抓著切西瓜的刀鞘，刀子他先插回桶子裡了。他走沙洲中間最高的那一條，走幾步就用腳跺一跺，踩到硬的才往前。船工走在最後面，倒著走，眼睛一直看著後面。\n\n中間是二十個孩子，大的牽小的，兩個兩個。沒有人跑。拉斯說不可以跑，跑了會跌倒，跌倒了要停下來，停下來更慢。\n\n「我的桶子！」有人喊。\n\n「桶子會自己游泳。」拉斯說，「走。」\n\n大兒子左手牽妹妹，右手牽弟弟。走到一半，他回過頭看了一眼。剛才他當木頭的地方，沙子已經變成深色的，亮亮的，然後那塊沙子上有了天空。他看見自己的帽子漂起來，轉了半圈。\n\n他的手抓得很緊，妹妹說：「哥，痛。」\n\n「對不起。」他說。可是他沒有放鬆。\n\n石階上，藤壺騎士站在最前面那一級，水已經碰到牠的鐵靴子。牠沒有再喊了。牠伸出一隻手套，手心朝上，放在那裡。第一個走到的孩子抓住它，借一下力，跳上石階。第二個，第三個。小龍蹲在旁邊，大聲地數。\n\n「十八、十九……二十！」\n\n船工最後一個上來。他的褲管溼到小腿。他叫大家站好，又從頭數了一遍。二十。他再數一遍。二十。數完，他就坐下去了，用手抹臉，手在抖。\n\n八分鐘。\n\n你回頭看那條溝。早上的石頭一塊也看不見了，水是綠色的，很平，平得像一條路。再過四分鐘，它就會淹過膝蓋。二十個人看著它，連小龍都閉上了嘴巴。\n\n大兒子走到騎士前面。他沒有帽子可以拿下來，就摸了摸頭髮。\n\n「你喊的，」他說，「這一次是對的。」\n\n騎士想了很久。\n\n「你們，」牠說，「回來了。很好。」",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "西瓜還在桌上，切好了，沒有人拿。過了一下，數海鷗的女孩問騎士，既然看得到溝，為什麼不喊「水在後面」？騎士看看自己的手套。牠說，牠只會兩句話，以前的船長只教牠兩句。大兒子張開嘴，又閉起來。",
+      "en": "Nobody touched the watermelon. \"You could see the gully,\" said the girl. \"Why didn't you shout, 'The water's behind you'?\" The knight looked at its gloves. \"I know two shouts,\" it said. \"They only taught me two.\"",
+      "listen": "gloves",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "dock-son",
+      "text": "……那我教你第三句。可是還是不行，要是每隔四分鐘喊一次，教幾句都沒有用。我們到底要聽什麼？",
+      "en": "Then I'll teach you a third one. But that won't be enough. If you shout every four minutes, we'll stop listening again. What should we listen for?",
+      "listen": "listening",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "孩子們圍成一圈討論，討論得比蓋城堡還要認真。有人說騎士眼睛最好，讓牠繼續喊，不過不能每一次都喊得一樣。有人說紅布本來就在那裡，不如自己看，騎士站在旁邊就好。船工說兩種都可以，可是大人一定要在。",
+      "en": "The children sat in a circle and talked. \"The knight has the best eyes,\" said some, \"but it needs different signals.\" \"We should watch the cloth ourselves,\" said others. \"Either way,\" said their father, \"two adults must be there.\"",
+      "listen": "signals",
+      "next": "ch1"
+    },
+    "ch1": {
+      "type": "choice",
+      "prompt": "以後在沙洲上玩，要怎麼知道該回來？",
+      "options": [
+        {
+          "text": "還是由騎士看，敲一下是「看水」，敲三下才是「回來」",
+          "next": "b11a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-two-kinds"
+            }
+          ]
+        },
+        {
+          "text": "溝邊綁新的紅布，孩子輪流看，騎士站在旁邊",
+          "next": "b11b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-red-cloth"
+            }
+          ]
+        }
+      ]
+    },
+    "b11a": {
+      "type": "narration",
+      "text": "拉斯捐出一個破鍋子。騎士敲一下，噹，孩子們抬頭看溝，水還遠，低頭繼續挖。整個下午牠只敲了四次一下，沒有敲過三下。牠說牠的手很想敲。大兒子就教牠，很想敲的時候，先數到十。",
+      "en": "Las gave the knight a broken pot. One bang: everyone looked up at the gully, and then went on digging. The knight banged four times that afternoon, but never three in a row. \"My hand wants to,\" it said.",
+      "listen": "bang",
+      "next": "b12"
+    },
+    "b11b": {
+      "type": "narration",
+      "text": "新的紅布綁在溝邊的標竿上，紅得刺眼。孩子兩個兩個輪班，一班數五百下。第一班是女孩和她哥哥，他們兩個瞪著紅布，連眨眼睛都輪流。騎士站在後面，也瞪著，牠沒有眼皮，所以牠從來不用輪流。",
+      "en": "They tied new red cloth to a pole by the gully. The children took turns, two at a time. The girl and her brother were first, and they even took turns blinking. The knight never had to blink at all.",
+      "listen": "blinking",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "傍晚，大家坐在石階上寫規矩，是玩水的人自己寫的，大人只准改錯字。一共五條，寫在西瓜皮上，後來怕爛掉，又抄到木板上。騎士聽他們念，念到一條，點一次頭，頭盔咔咔響。念到第五條，牠沒有聽懂，請他們再念一次。",
+      "en": "That evening, the children wrote their own rules on a piece of watermelon skin. There were five. The knight nodded at each one. It didn't understand the last one, so they read it again.",
+      "listen": "rules",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "沙洲的五條規矩",
+      "text": "（玩的人寫的。原稿寫在西瓜皮上，已經被小龍吃掉了，這是抄的。）\n\n一、下去以前，先請大人量後面的溝。\n大人用腳踩。水到大人的腳踝，今天就不下去，在石階上玩。石階上也可以蓋城堡，只是要自己提沙子。\n（不要看前面的海。前面的海會騙人，它看起來永遠很遠。）\n\n二、兩個大人，一個在前面，一個在後面。\n大人說要去拿東西，要等另外一個大人來。\n帽子蓋在臉上的大人，不算大人。\n拉斯說他切西瓜也算在，不算。切西瓜的時候眼睛在看西瓜。\n\n三、最遠走到插棍子的地方。\n那裡走回來要八分鐘。溝裡的水從看見到淹過膝蓋，十二分鐘。\n八分鐘走回來，還剩四分鐘。\n四分鐘不是拿來撿桶子的。是拿來等走最慢的那個人。\n\n四、聽到要回來，就回來。\n不用先問是不是真的。先回來，再問。\n白跑了，可以請喊的人吃西瓜，也可以叫他唱歌。\n可是下一次，還是要回來。\n\n五、笑別人先上岸的人，要去洗桶子。全部的桶子。\n\n【簽名】\n二十個名字，一個龍腳印，一個手套印。\n\n【後來加的，字很大，每一筆都用力】\n規矩很好。我每天來。\n有椅子。我不坐。",
+      "questions": [
+        {
+          "id": "q6-thirty-shouts-p02-1",
+          "level": "infer",
+          "prompt": "要是有一個孩子走得特別慢，走回來要十一分鐘，照這幾條規矩，應該怎麼改最安全？",
+          "choices": [
+            "不用改，十一分鐘還是比十二分鐘少一點",
+            "不用改，叫他聽到聲音以後用跑的就可以",
+            "把第三條的四分鐘改成拿來撿大家的桶子",
+            "棍子往石階這邊移，讓他也能八分鐘走到"
+          ],
+          "answer": 3,
+          "explanation": "十一分鐘只剩一分鐘可以等，太少了。跑會跌倒，也不行。把最遠的地方移近，留下來的時間才夠。"
+        },
+        {
+          "id": "q6-thirty-shouts-p02-2",
+          "level": "interpret",
+          "prompt": "第四條說「白跑了，可是下一次，還是要回來」。這一條最想防的是哪一件事？",
+          "choices": [
+            "有人跑太快，在沙灘上跌倒",
+            "白跑幾次以後，大家就不當真",
+            "喊的人喊到後來，嗓子會痛",
+            "大家要有西瓜吃，才肯走回來"
+          ],
+          "answer": 1,
+          "explanation": "這就是那天早上發生的事：喊了二十九次都沒有事，第三十次就有人躺著不動。他們把它寫下來，提醒自己。"
+        }
+      ],
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "dock-son",
+      "text": "第五條是寫給我的啦。……二十個桶子，我已經洗完了。",
+      "en": "Rule number five is really for me. I've already washed them. All twenty buckets.",
+      "listen": "washed",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "narration",
+      "text": "石階上多了一張小凳子，是大兒子搬來的，剛好放在騎士的腳邊。騎士低頭看了它一會兒。牠還是站著。可是隔天早上，凳子上放著一顆很白很圓的藤壺，擺在正中間，旁邊沒有人，也沒有留字。",
+      "en": "The boy brought a small stool and put it by the knight's feet. The knight looked down at it, but it didn't sit. The next morning, there was one round white shell in the middle of the stool.",
+      "listen": "stool",
+      "next": "br"
+    },
+    "br": {
+      "type": "branch",
+      "if": {
+        "flag": "q6-two-kinds"
+      },
+      "then": "z1",
+      "else": "z2"
+    },
+    "z1": {
+      "type": "ending",
+      "endingId": "two-kinds",
+      "title": "敲一下是看水",
+      "entry": "騎士喊了二十九次，海都沒有來，第三十次，海從後面來了。現在牠敲破鍋子，敲一下，大家抬頭看溝，敲三下，大家牽手走回來。昨天牠敲了三下，全部的人八分鐘就上了石階，沒有人問是不是真的。上來以後，城堡被水推倒了，他們說這樣最好看。騎士學會了第三句話：「水在後面。」牠每天練習，對著海鷗練。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 8
+        }
+      ]
+    },
+    "z2": {
+      "type": "ending",
+      "endingId": "red-cloth",
+      "title": "紅布綁回溝邊去了",
+      "entry": "舊的紅布晒成白的，沒有人看得懂那塊板子，只剩騎士一個人在那裡著急。新的紅布有二十個人輪流看。看竿子的時候不能玩，所以大家都說很無聊，可是沒有人蹺班。昨天水碰到紅布，是最小的那個先看見的，她喊得比騎士還大聲。騎士站在後面，沒有喊，牠轉過頭來看她，頭盔咔咔響了兩聲。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 8
+        }
+      ]
+    }
+  }
+}
