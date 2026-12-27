@@ -45,6 +45,8 @@ const cast: Record<string,string> = {
   伯恩:'barlow', 埃德的新幫手:'dugan', 培登:'dugan', 提默:'danny', 歐利:'danny', 米米:'braid-girl', 皮恩:'old-fisher', 嘉黛:'emma',
   葛楚:'emma', 黛娜:'marin', 葛雅阿嬤:'granny-ink', 丹尼的太太:'pena', 海妮:'mona', 尼諾:'window-boy', 老漁夫的太太:'bess',
   奧拉夫:'dugan', 奈達:'pena', 班吉:'bill', 畢利:'bill', 跳地圖的孩子:'window-boy',
+  // 登記了自己的代號，專屬立牌還沒畫好。原本借 clerk、shepherd 的樣子，性別對不上的換成對得上的
+  潮塔的採買:'torben', 喬安:'peggy', 諾頓:'ewan', 趕驢的人:'hunt', 補靴子的老兵:'old-courier',
 };
 const role: Record<string,string> = {
   man:'flax', woman:'apron', elder:'indigo', sailor:'shipwright', girl:'ochre', boy:'bill',
@@ -87,6 +89,7 @@ const metres: Readonly<Record<string,number>> = {
   康妮:1.63, 伍德:1.7, 卡斯帕:1.88, 法蘭:1.66, 羅莎:1.29, 騎驢子的醫生:1.72, 木匠:1.76, 送牛奶的阿嬤:1.52, 桃麗:1.61,
   葛楚:1.63, 黛娜:1.57, 葛雅阿嬤:1.5, 丹尼的太太:1.6, 海妮:1.66, 尼諾:1.05, 老漁夫的太太:1.58, 伊戈:1.68, 保羅:1.76, 喬迪:1.4,
   嘉黛:1.7, 皮恩:1.7, 奧拉夫:1.82, 奈達:1.6, 班吉:1.36, 畢利:1.36, 跳地圖的孩子:1.48,
+  潮塔的採買:1.74, 喬安:1.6, 諾頓:1.72, 趕驢的人:1.7,
 };
 export function neighbourScale(o: ZoneObject, body: string): number | undefined {
   if (neighbour(o) !== body) return;

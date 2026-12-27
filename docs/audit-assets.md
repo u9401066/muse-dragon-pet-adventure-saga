@@ -1,6 +1,6 @@
 # 素材管理與快速找錯
 
-2026-12-27 檢查。素材清點與容量量在 0.6.15（417c7622）；加入 Codex 的清冊工具後，工具與面板在 4d7cdae0 重跑一次，兩邊數字不同時會寫明。
+2026-12-27 檢查。素材清點與容量量在 0.6.15（417c7622）；加入 Codex 的清冊工具後，工具與面板在 4d7cdae0 重跑一次，兩邊數字不同時會寫明。同一天在 7565e342 上做完「登記與接線」，做了什麼、剩下什麼寫在[第五節](#五登記與接線2026-12-27)；下面的數字已換成做完以後的。
 
 ## 先說結論
 
@@ -22,8 +22,8 @@
 | 馬上做 | 0.7.0 做 | 以後做 | 不要做 |
 |---|---|---|---|
 | 補十句的人名（下面有清單） | `publish-web.sh` 先跑 `bun run doctor`，有一定要修的就停 | 主線完結後，再決定閒置表情圖要不要留 | 不要把所有素材資訊併成一張大表 |
-| 收下 doctor 與檢查面板 | 98 個沒有代號的人補進 `PEOPLE`，不然圖交來也不會出現 | `capacity/audit.ts` 的 480 檔預算退役 | 不要自動刪「沒用到」的圖 |
-| 出版前手動跑一次 doctor | MANIFEST 補 41 列來源 | 超過 800 MB 時，把閒置圖移出網站 | 不要為了容量壓低圖片品質 |
+| 收下 doctor 與檢查面板 | ✅ 沒有代號的人補進 `PEOPLE`（第五節） | `capacity/audit.ts` 的 480 檔預算退役 | 不要自動刪「沒用到」的圖 |
+| 出版前手動跑一次 doctor | ✅ MANIFEST 補 41 列來源 | 超過 800 MB 時，把閒置圖移出網站 | 不要為了容量壓低圖片品質 |
 | | 主人決定配音範圍 | | 不要把五個檢查工具寫成一個 |
 
 各項的代價：
@@ -90,15 +90,15 @@
 | MANIFEST 有登記、沒有檔案 | 0 | 6,785 列（417c7622） |
 | 指紋不符 | 0 | |
 | 插圖對到不存在的劇情 | 0 | 3,139 張全部對得上 |
-| 在用、MANIFEST 沒有登記 | 41 | 417c7622 時是 89 |
+| 在用、MANIFEST 沒有登記 | 0 | 417c7622 時是 89，2026-12-27 補完最後 41 列 |
 | 有立牌、不在地圖上的人 | 56 人 | 多半只在對話出現，不算錯 |
-| 沒有臺詞用到的表情 | 79 張 | 例：`aileen-sad`、`orla-sad` |
-| 沒有地區用到的圖 | 2 | `house-a`、`prop-gravestone` |
-| 放在 assets、沒有接進遊戲 | 89 | 戰鬥裝備舊稿、大地圖底稿等 |
+| 沒有臺詞用到的表情 | 79 張 | 逐張的建議在第五節 |
+| 沒有地區用到的圖 | 1 | `prop-gravestone`，原因在第五節 |
+| 放在 assets、沒有接進遊戲 | 81 | 逐類的原因在第五節 |
 | 內容相同 | 1 組 | `q3-eight-homes--t01`、`t02`，194 KB，故意共用 |
 | 尺寸或容量不合規格 | 29 | 23 張插圖、6 張收成物品，看起來清楚就不必重畫 |
-| 沒有代號的說話者 | 98 人 | 圖交來也接不上 |
-| 有代號、還在等圖 | 165 人 | 等交件 |
+| 沒有代號的說話者 | 0 | 2026-12-27 補完 |
+| 有代號、還在等圖 | 283 人 | 等交件，清單在 [`scene-objects.md`](scene-objects.md) 的「要畫的人物」 |
 
 「沒用到」是照登記與劇本推算，動態組出來的名稱可能誤列。刪除前要逐張查，所以 doctor 只放在「要看一下」。
 
@@ -198,3 +198,101 @@
 - 故意擋掉立牌，面板列出 `檔案 map/npc-thomas.webp（404）` 與 `地圖 npc-thomas（黑框）`，和畫面上的黑塊一致。
 - 存檔裡的孩子與小龍名字沒有出現在複製的文字裡。
 - 限制：它不是密碼鎖，知道網址寫法的人都能打開。沒有在真的 iPhone 上試過。插圖故意不放和忘了放，它分不出來。
+
+## 五、登記與接線（2026-12-27）
+
+### 說話的人都有代號了
+
+`src/ui/art.ts` 的 `PEOPLE` 補了 111 個名字，地圖上的稱呼也一起登記。代號照 `docs/npc-list.md`。11 個已經有圖，現在會直接顯示：班諾（就是旅店的老客人）、沒有人的腳印、碎皮縫的羊、紙摺的飛龍、藤壺騎士（含坐在渡船邊的）、石橋巨人、塞壬像，以及三種稱呼的獅鷲。其餘 100 個等 Codex 交圖，圖放進資料夾就會出現，不必再改程式。
+
+- **撞名改掉的三個代號**（只改給 Codex 的清單，劇本代號沒動）：衡塔的丹娜改 `lorren-dana`，不和三燈港的黛娜 `dana` 共用；鏟雪的哥登改 `snow-gordon`，不和長明城的戈登 `gordon` 共用；紡羊毛的阿嬤改 `wool-granny`，不再借 `elder`。
+- **同一個人，兩種稱呼**：來玩的牧場孩子＝趕車家的女孩；提燈的人＝奧斯卡；披著毛線披肩的太太＝毛線披肩太太。
+- **故意分開的**：門後的女人（瑪芮）、補靴子的老兵（羅德）、練字的老先生（賽勒斯）、路過的女人（伊蓮）各用自己的代號。不然一開口就看得出是誰。
+- 還沒喚回名字時說的話，改用戰鬥前的圖：`m4-scraped-sheep` 三句、`m4-empty-racks` 一句、`ch-g6-eight-ships` 一句。
+- 潮塔的採買、喬安、諾頓、趕驢的人原本借到性別不對的立牌，換成合適的鄰居立牌（`assets/map/town048/people.ts`）。
+
+### 這次接上的圖
+
+| 圖 | 接到哪裡 |
+|---|---|
+| `foes/scraped-sheep-blank`、`-restored` | 紙坊地圖上那隻背對你的羊，原本是一隻普通的灰羊 |
+| `foes/scale-sentinel-restored` | 衡塔底層的天平衛士，原本是一塊石頭。圖上兩個秤盤都垂著、各有一隻麻雀；文字是秤盤放在地上、左邊一隻。下次重畫時照文字 |
+| `map/prop-mill-door` | 〈字書少了一本〉的水車小屋。門邊有一塊小木片，和文字一樣；原本是指路牌 |
+| `map/in-door` | 〈想砸塔的人來修樓梯〉樓梯底下的小門，縮成 1.4 公尺；原本是木箱 |
+| `foes/` 的藤壺騎士、石巨人、獅鷲、沒有人的腳印 | 對話人像 |
+
+接圖時在瀏覽器裡看到一個舊問題，一起修了（`assets/gentle/world.ts`）：站在地圖上的失名者，例如老樹人、信使馬、酒杯小妖，正式圖載好以後會被上下拉長或壓扁；玩家走近、牠轉過來時，又會換回墨線圖。現在換圖時大小跟著重算，轉身也留住正式圖。
+
+### 交了但沒有接的，和原因
+
+| 圖 | 為什麼不接 |
+|---|---|
+| `map/prop-gravestone` | 石頭上刻麥穗。塔門旁的碑要刻「我在，門就在」五個字，而且跟人一樣高，不是這塊 |
+| `map/wild/` 六張（九孔橋、田壟、石階、牆腳的果樹、井、寬石板路） | 圖很好，是給大地圖用的。山脈和地形還沒定稿，現在放會再搬一次。地形合併後照 `wild-traces-list.md` 放 |
+| `foes/` 的 `gate-lion`、`ink-carp`、`lost-goose`、`paper-kite`、`stele-turtle` 各三張 | 早期的東方風對手，美術定為中世紀奇幻後換成現在的對手 |
+| `battle/gear/` 六張 | 舊的疊圖做法，已由現在的裝備圖取代 |
+| `items/pack/art/bound`、`knight` | 行囊封面的試作 |
+| `map/bush`、`map/tree-oak`、`map/millstone/candles`、`herbs` | 已有同一種東西的新圖 |
+| `maps/kingdom/` 十六張、`maps/depth/walk/` 十六張、`maps/depth/` 的 `arch-bridge`、`plank-bridge`、`summit` | 舊大地圖的底圖和地標，已換成現在的地形 |
+| `phone.jpg`、`preview.webp`、`compare.webp`、`revisits.webp`、`exit.jpg` 等 11 張 | 交件時的實機截圖，不是遊戲用圖 |
+| `items/src/item-star-berry.svg` | 測試用的原始檔 |
+
+### 沒用到的表情：建議用在哪一句
+
+一張都不刪。在那一句加上 `"expr"` 就會出現。改之前請連前後兩三句一起讀，語氣對才加。
+
+`worried`、`angry` 不在 `src/content/schema.ts` 的表情清單裡，現在寫了會擋下來。要用這五張，先把這兩個字加進清單，並在 `art.ts` 的 `NEAR` 給沒有這張圖的人退路（`worried` 退 `sad`、`angry` 退 `determined`）。
+
+| 人 | 閒置的圖 | 建議 |
+|---|---|---|
+| 愛琳 | sad、surprised | `w5-before-the-bell` d01「今天不開船。對不起。」用 sad；b10「海在吼」用 surprised |
+| 阿爾多 | determined、smile | `w3-dots-on-the-window` a04 被丟帳單用 determined；x3 教人照顧鳥用 smile |
+| 安瑟 | sad、smile | `m5-thirty-seventh` b09「我一直不敢說」用 sad，e14「我想起來了」用 smile |
+| 巴提 | surprised | `q3-lost-ring` d5「一千三百六十公斤？」 |
+| 包曼 | smile | 沒有合適的句子。x5 答應寫同一頁時勉強可用，現在是 surprised |
+| 碧翠 | determined、gentle | `w3-walking-pinecone` a02「站住！那是我的松果！」用 determined；x5「要出門吃飯的媽媽」用 gentle |
+| 柏塔 | gentle | `w5-no-name-on-the-stone` g02「好名字」，現在是 smile，換哪一張都可以 |
+| 布洛 | excited、smile | `q3-tall-tales` d06a 問爪子用 smile。excited 最適合 c04 吹牛，但那是對證畫面，沒有 `expr` 欄位 |
+| 柯琳 | gentle、worried | `m5-airing-day` d03e 找到退咳的藥方用 worried；`q5-cloth-edge` a02「剪吧」用 gentle |
+| 賽勒斯 | exposed | 停下來想起一件事的樣子。`q7-lords-dishes` b08（現在是 weary）、`m6-thirty-nine` a04（現在是 sad） |
+| 多格 | determined、surprised | `w5-the-sea-moved-out` a03「笑了四十年」用 determined；surprised 沒有合適的句子 |
+| 狄倫 | smile | `w3-fish-that-keeps-its-word` a04 |
+| 埃米爾 | gentle | `w3-umbrella-older-than-kings` b03「它沒有在看我」 |
+| 法比安 | sad、surprised | `w3-two-honest-bells` b11 想買舊鈴用 sad；b01 被說說謊用 surprised |
+| 芙洛阿嬤 | gentle | `q7-flo-candy` b05、`q7-robbie-age` e09 |
+| 芙莉 | sad、surprised | `m5-thirty-seventh` f03「你也從來沒有問過我」用 sad；`q5-florys-needle` c02 發現夾了東西用 surprised |
+| 蓋柏 | smile | `w3-uphill-water` a07「不過看完要稱讚我」 |
+| 嘉黛 | gentle | `w3-names-under-bridge` a07「那裡是牠的家」 |
+| 甘特 | smile、surprised | `q3-imp-keeper` b07c 悄悄送一雙用 smile；a04 用 surprised |
+| 葛蘭 | exposed | `m5-average-sixteen` h03「你說的是下層窖？」、`m6-forty-sacks` a08「我要怎麼記？」，現在都是 sad |
+| 漢娜 | surprised | `m5-airing-day` b11b「做大水了！」 |
+| 赫伯 | surprised、weary | `q5-worm-hiccups` b08「原來是一根直管子」用 surprised；b03 兩隻手都在忙用 weary |
+| 荷塔 | gentle、sad、smile | `w3-roots-at-the-door` b05 想起爸爸用 gentle；b06「我騙他說，拔了」用 sad；smile 沒有合適的句子 |
+| 希達 | surprised | `m5-give-back-my-words` d02 只錯一個字 |
+| 霍斯 | determined、smile、surprised | `w5-whose-fault-was-the-bridge` a01「我要告橋！」用 determined；e05 幫母雞說話用 smile；e02「我改告河」用 surprised |
+| 裘莎 | determined | `w3-extra-bowl` a08「不准丟！」 |
+| 露卡 | smile、worried | `m3-sign-gone` d18 關心哈洛的腰用 smile；c12「我不想說」用 worried |
+| 盧登 | worried | `m3-sign-gone` d21「忽然忘記自己是誰」、`m3-what-to-write` d04b |
+| 瑪芮 | exposed | `m6-twelve-years` d04「我敲不下去」、`m6-first-hello` c03d，現在都是 sad |
+| 馬汀 | surprised | `m5-give-back-my-words` c03「話不能這樣說」。最適合的 c05 是對證畫面，沒有 `expr` 欄位 |
+| 馬提 | surprised | `m3-sign-gone` e03「二十六個？」 |
+| 梅寶 | surprised | `q3-roof-whistle` a03 有人在屋頂吹哨子 |
+| 蒙提 | smile | `w3-house-to-let` b06 |
+| 摩頓 | gentle | `w3-river-that-carries` e03「會。」 |
+| 麥隆 | excited、surprised | `w3-sir-log` b06 小聲說牠是鳥用 surprised；excited 沒有合適的句子 |
+| 娜雅 | gentle、sad、surprised | `w5-numbered-villages` d02 等果子變甜用 gentle；b04「只剩一棵了」用 sad；b07「什麼門？」用 surprised |
+| 諾曼 | smile、surprised | `q5-worm-hiccups` c04 講給自己聽用 smile；c14「原來就是他！」用 surprised |
+| 奧拉 | determined、sad、smile | 只有一句：`w5-after-the-big-wind` a04「誰也不准下去」用 determined。另兩張等她有新的句子 |
+| 珮娜 | smile | `q3-downstream-window` b06「被子是乾的！」 |
+| 菲力 | determined、excited、sad | `w3-last-on-the-ferry` a03「我排第一個！」用 determined；b05 小聲說用 sad；b06「快上去！」用 excited |
+| 菲比 | smile、worried | `q5-tome-goes-out` b06 自己縫的用 smile；b04「他的眉毛好兇」用 worried |
+| 雷蒙 | smile | 只有一句「我沒有寫錯」，配笑臉不太合，先留著 |
+| 雷米 | smile、surprised | `w3-hired-the-wind` b07「原來」用 surprised；a01 用 smile |
+| 蘿達 | angry、exposed | `q5-two-pots` b02 說自己那一鍋用 angry；b04「算我說錯」用 exposed |
+| 羅德 | exposed | 拿著紙、皺眉想不起來。`ch-g7-our-side-latch` e31c「手上也有圖」，現在是 sad |
+| 露比 | smile | `w5-counting-in-the-fog` b02「我叫露比！」 |
+| 桑德 | gentle | `w5-measuring-the-queen` e04「有一大球毛線」 |
+| 瑟拉 | gentle | `w5-a-word-to-stop-the-wind` a05 |
+| 瑟琳 | gentle、smile | `w3-paper-from-bark` a04 說起弟弟用 gentle；b05「字要寫大一點」用 smile |
+| 雅妮 | surprised | `w3-red-rope-in-fog` e02「尾巴這麼長啊！」，現在是 gentle |
+| 尤娜 | determined | `w3-broken-tiles-white-salt` a08「補好了，才能倒」 |

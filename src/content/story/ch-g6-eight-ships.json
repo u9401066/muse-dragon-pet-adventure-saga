@@ -19,6 +19,7 @@
     "shipwright": "歐文",
     "las": "拉斯",
     "barnacle-knight": "藤壺騎士",
+    "barnacle-knight-blank": "藤壺騎士",
     "far-bank-woman": "從河對岸來的太太"
   },
   "startNode": "t01",
@@ -57,7 +58,7 @@
     },
     "t04": {
       "type": "line",
-      "speaker": "barnacle-knight",
+      "speaker": "barnacle-knight-blank",
       "expr": "determined",
       "text": "“You will be late! Go to the ships!” 你們要遲到了！快上船！大的坐右邊，小的坐左邊！",
       "en": "You will be late! Go to the ships! Big ones on the right, small ones on the left!",

@@ -100,7 +100,7 @@
 | `masters-drawer` | 師傅的矮櫃 | `detail-not-drawer` | 三個抽屜的矮木櫃，最下面那個關不緊；完成後旁邊有一個小木盒，1×1 |
 | `soup-imp` | 碗櫃裡的酒杯小妖 | `tankard-imp-blank` | 三個錫杯疊成的小妖，手上抓著木湯匙，1×1（完成前） |
 | `soup-imp-friend` | 站在鍋邊的酒杯小妖 | `tankard-imp-restored` | 同一隻，扠腰站好，旁邊一本小帳本，1×1（完成後） |
-| `wheel-hut` | 水車小屋 | `detail-mill-door` | 小木屋的門和一扇擦得很乾淨的窗，窗臺上有包起來的小刻刀和木屑，1×1 |
+| `wheel-hut` | 水車小屋 | `detail-mill-door` | 小木屋的門和一扇擦得很乾淨的窗，窗臺上有包起來的小刻刀和木屑，1×1（先用 `map/prop-mill-door`） |
 | `dave` | 戴夫 | `man` | 見上面，1×1 |
 | `dave-wagon` | 運新紙的大車 | `cart` | 有布篷的大車，車篷一層灰；完成後灰上一個很大的「戴夫」（字由程式疊上）和一個小爪印，1×1 |
 | `riddle-gargoyle` | 擋路的石像鬼 | `gate-gargoyle-blank` | 蹲著，翅膀張開碰到兩邊晾架，1×1（完成前） |

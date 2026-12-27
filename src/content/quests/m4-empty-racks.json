@@ -23,7 +23,8 @@
     "girl": "大學徒",
     "carter": "趕驢的人",
     "sheep": "碎皮縫的羊",
-    "wyvern": "紙摺的飛龍"
+    "wyvern": "紙摺的飛龍",
+    "parchment-wyvern-blank": "紙摺的飛龍"
   },
   "beats": [
     {
@@ -390,7 +391,7 @@
     },
     "c02": {
       "type": "line",
-      "speaker": "wyvern",
+      "speaker": "parchment-wyvern-blank",
       "text": "不可以丟！不可以丟！上面有字！",
       "en": "Do not throw them away! They have words!",
       "listen": "throw",

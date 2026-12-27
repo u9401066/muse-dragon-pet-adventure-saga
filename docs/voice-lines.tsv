@@ -1302,7 +1302,7 @@ ch-g5-silent-granary/s06e.mp3	glenn	... Please leave tomorrow morning.
 ch-g5-silent-granary/s07.mp3	narrator	You wake up at night. The lamp is still on. Glenn is on the floor, picking up the pieces of the bowl. You do not go to him.
 ch-g6-eight-ships/t02.mp3	tilly	We are here! Get out and stretch your legs. My grandmother says this light once reached our kitchen.
 ch-g6-eight-ships/t03.mp3	narrator	The tide was out. A tall shadow stood up on the wet stones. Water ran out of it.
-ch-g6-eight-ships/t04.mp3	barnacle-knight	You will be late! Go to the ships! Big ones on the right, small ones on the left!
+ch-g6-eight-ships/t04.mp3	barnacle-knight-blank	You will be late! Go to the ships! Big ones on the right, small ones on the left!
 ch-g6-eight-ships/t05.mp3	narrator	It was a suit of old armour full of sea water. It pushed the dragon toward the ships.
 ch-g6-eight-ships/t06.mp3	dragon	Wait! I just got off a ship! It has the wrong dragon. Hurry, its hands are cold!
 ch-g6-eight-ships/t07.mp3	narrator	No one stood in front of you this time. So the dragon did.
@@ -5031,7 +5031,7 @@ m4-empty-racks/b04.mp3	narrator	Two rubbings? The letter did not say that. How c
 m4-empty-racks/b05.mp3	narrator	You run to the cart. "Nora, I ..."
 m4-empty-racks/b06.mp3	narrator	The cart starts to go. You cannot hold it.
 m4-empty-racks/c01.mp3	narrator	The big paper wyvern flies down.
-m4-empty-racks/c02.mp3	wyvern	Do not throw them away! They have words!
+m4-empty-racks/c02.mp3	parchment-wyvern-blank	Do not throw them away! They have words!
 m4-empty-racks/c03.mp3	narrator	It stands in the road. It thinks the paper is trash.
 m4-empty-racks/c04.mp3	narrator	The horses are afraid. The last cart goes down to the stream!
 m4-empty-racks/c05.mp3	sylvie	I will hold the cart! You talk to it!
@@ -6035,11 +6035,11 @@ m4-scraped-sheep/a11.mp3	narrator	The sheep is gone. But there are round white m
 m4-scraped-sheep/b01.mp3	narrator	Nora stands in front of the sheep. Her arms are open.
 m4-scraped-sheep/b02.mp3	apprentice	No. ... No!
 m4-scraped-sheep/b03.mp3	narrator	Nora is afraid. But she does not move.
-m4-scraped-sheep/b04.mp3	sheep	Move! I want the white water in the stream!
+m4-scraped-sheep/b04.mp3	scraped-sheep-blank	Move! I want the white water in the stream!
 m4-scraped-sheep/b05.mp3	apprentice	That water can hurt you.
-m4-scraped-sheep/b06.mp3	sheep	But then I will be white.
+m4-scraped-sheep/b06.mp3	scraped-sheep-blank	But then I will be white.
 m4-scraped-sheep/b07.mp3	narrator	The sheep looks at your pen. It thinks you have a knife.
-m4-scraped-sheep/b08.mp3	sheep	You do it! Quick! Make me clean!
+m4-scraped-sheep/b08.mp3	scraped-sheep-blank	You do it! Quick! Make me clean!
 m4-scraped-sheep/b09.mp3	narrator	It runs to you. There are words on its back.
 m4-scraped-sheep/b11.mp3	narrator	You read it. Now thin lines come up on its body.
 m4-scraped-sheep/b12.mp3	narrator	The sheep looks at itself for a long time.

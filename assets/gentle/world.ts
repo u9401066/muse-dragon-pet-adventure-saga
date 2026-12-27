@@ -8,8 +8,16 @@ import { gentle, onGentle } from './mode.ts';
 type Pose = 'blank' | 'restored';
 type Picture = Phaser.GameObjects.Image;
 const managed = new WeakSet<Picture>();
+/** 失名者只有一個方向。轉身時留住現在的圖，不然正式圖會換回墨線圖，大小還是正式圖的 */
 export function mapFacing(img: Picture, who: string): string {
-  return gentle() && managed.has(img) ? img.texture.key : who;
+  return managed.has(img) ? img.texture.key : who;
+}
+/** 換圖就換大小，呼吸也照新的大小重來。沿用舊的呼吸，會把新圖上下拉長或壓扁 */
+function resize(img: Picture, scale: number) {
+  const tweens = img.scene.tweens, breathing = !!tweens?.getTweensOf(img).length;
+  if (breathing) tweens.killTweensOf(img);
+  img.setScale(scale);
+  if (breathing) tweens.add({ targets: img, scaleY: scale * 1.02, duration: 900 + img.x, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
 }
 
 /** 正式圖下載前就決定替身。部分後期失名者沒有墨線圖，不能拿不存在的貼圖當備援。 */
@@ -36,15 +44,16 @@ export function mapFigure(img: Picture, id: string, zone: string, height: number
     }
     const tall = height * PER_METER, calm = gentle();
     img.setTexture(mapBody(textures, id, pose)).setOrigin(.5, .95);
-    // 一般顯示照原來的做法：墨線圖維持進場時的大小，正式圖好了才定身高和名牌。
-    img.setScale(calm ? tall / Math.max(1, img.height) : base.scale);
+    // 一般顯示照原來的做法：墨線圖維持進場時的大小，正式圖好了才定身高和名牌。沒有墨線圖的先借替身，照身高縮。
     if (calm) img.scene.tweens?.killTweensOf(img);
+    resize(img, calm || img.texture.key !== base.key ? tall / Math.max(1, img.height) : base.scale);
     if (calm || turn > 1) label?.(tall + 8);
     const skin = foeSkin(id, zone);
     if (calm && !skin.startsWith('gentle-')) return;
     void foeOnMap(textures, skin, pose).then(key => {
       if (key && turn === ticket && img.active && textures.exists(key)) {
-        img.setTexture(key).setOrigin(.5, .97).setScale(scaleOf(height));
+        img.setTexture(key).setOrigin(.5, .97);
+        resize(img, scaleOf(height));
         label?.(tall + 8);
       }
     });

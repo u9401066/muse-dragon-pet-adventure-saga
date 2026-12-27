@@ -77,7 +77,7 @@
     {
       "id": "scale-sentinel",
       "kind": "npc",
-      "sprite": "stone",
+      "sprite": "scale-sentinel-restored",
       "name": "天平衛士",
       "at": [
         9,

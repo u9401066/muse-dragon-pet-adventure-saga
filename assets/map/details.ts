@@ -32,6 +32,8 @@ import artBreadBoard from './in-bread-board.webp';
 import artContractBox from './in-contract-box.webp';
 import artDishPrize from './in-dish-prize.webp';
 import artDoorBench from './in-door-bench.webp';
+import stoneDoor from './in-door.webp';
+import millDoor from './prop-mill-door.webp';
 import artDouBeans from './in-dou-beans.webp';
 import artDouCandles from './in-dou-candles.webp';
 import artDouMat from './in-dou-mat.webp';
@@ -343,6 +345,9 @@ export const details: Readonly<Record<string, Sheet>> = {
   'detail-milestone': { url: artMilestone },
   // 磨坊側門已有建築，門前只留蘿絲釘的指路牌，避免擋到後一格的秤具。
   'detail-mill-door': { url: post, scale: .15 },
+  // 水車小屋的門邊有一塊木片，正好是這張磨坊的門；樓梯底下的門很矮，只有 1.4 公尺
+  'detail-wheel-hut': { url: millDoor, scale: .23 },
+  'detail-stair-dark': { url: stoneDoor, scale: .137 },
   'detail-mill-wheel-stone': { url: artMillWheelStone },
   'detail-mori-cart': { url: artMoriCart },
   'detail-nail-box': { url: artNailBox },
