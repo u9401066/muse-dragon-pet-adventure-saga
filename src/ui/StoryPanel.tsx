@@ -26,6 +26,7 @@ import { useHere, useNext } from './focus.ts';
 import { flourish, handOf, printed, type Hand, type Ink } from './hand.ts';
 import { Leave } from './Leave.tsx';
 import { glide } from './motion.ts';
+import { LookoutCall } from './LookoutCall.tsx';
 import { Veil } from './Veil.tsx';
 import { Remark } from './Notes.tsx';
 import { TowerReply } from '../../assets/battle/masters/TowerReply.tsx';
@@ -341,7 +342,7 @@ export function StoryPanel({ story, again, hear, onLeave, finder, at, until, hol
     case 'tale': return <Page key={id} tale node={node} grade={grade} art={taleArt(story.id, id)} done="翻到下一頁" keep={`${story.id}/${id}`} onDone={() => { desk.mark(`${story.id}/${id}`, null); go(node.next); }} />;
     case 'passage': return <Reading key={id} grade={grade} back={back} keep={`${story.id}/${id}`} node={node} art={taleArt(story.id, id)} onAnswer={onAnswer} onDone={() => go(node.next)} />;
     case 'testify': return <Testimony key={id} back={back} node={node} story={story} onDone={() => go(node.next)} />;
-    case 'recall': return <Recall key={id} back={back} node={node} onDone={() => go(node.next)} />;
+    case 'recall': return node.show === 'lookout' ? <LookoutCall key={id} back={back} node={node} onDone={() => go(node.next)} /> : <Recall key={id} back={back} node={node} onDone={() => go(node.next)} />;
     case 'write': return <Write key={id} back={back} node={node} onDone={() => go(node.next)} />;
     case 'mend': return <Mend key={id} back={back} node={node} onDone={() => go(node.next)} />;
     case 'order': return <Order key={id} back={back} node={node} onDone={() => go(node.next)} />;

@@ -12,6 +12,7 @@ import { DeskContext } from './desk.ts';
 import { DragonNow } from './DragonFigure.tsx';
 import { Entry } from './Entry.tsx';
 import { Face } from './Face.tsx';
+import { Lookout } from './LookoutCall.tsx';
 
 // 只改閱讀時顯示的字，孩子取的名字、作答和劇情紀錄都照原樣保留。
 const display = (text: string) => gentle() ? gentleText(text) : text;
@@ -26,19 +27,19 @@ export const Mark = ({ of, prev }: { of: StoryNode; prev?: StoryNode | undefined
 export function Para({ story, id, node, prev, faces = false, children }: { story: Script; id: string; node: Flow; /** 前一格 */ prev?: StoryNode | undefined; /** 名字旁邊放小頭像 */ faces?: boolean; children?: ReactNode }) {
   const names = useContext(DeskContext), art = taleArt(story.id, id), who = node.type === 'line' && !(prev?.type === 'line' && prev.speaker === node.speaker) ? node.speaker : null, name = who && plateOf(who, story, id, names.dragon);
   const mark = markOf(node);
-  return <><Mark of={node} prev={prev} />{art && <Plate src={art} />}{node.type === 'narration' && node.show && <DragonNow />}
+  return <><Mark of={node} prev={prev} />{art && <Plate src={art} />}{node.type === 'narration' && node.show && (node.show === 'lookout' ? <Lookout /> : <DragonNow />)}
     {who && <p className="speaker">{faces && <Face code={faceOf(who, story.cast)} name={name!} expr={node.type === 'line' ? node.expr : undefined} />}<b>{name}</b></p>}
     <p className={`${node.type === 'line' ? 'says' : 'tells'}${mark ? ` ${mark}` : ''}`}>{children ?? named(display(node.text), names)}</p></>;
 }
 
-function One({ t: { id, node, chosen }, prev, story }: { t: Told; prev?: StoryNode | undefined; story: Script }) {
+function One({ t: { id, node, chosen, open }, prev, story }: { t: Told; prev?: StoryNode | undefined; story: Script }) {
   const art = taleArt(story.id, id);
   switch (node.type) {
     case 'narration': case 'line': return <Para story={story} id={id} node={node} prev={prev} />;
     case 'tale': case 'passage': return <article><h3>{display(node.title)}</h3>{art && <Plate src={art} />}{paras(display(node.text))}</article>;
     case 'choice': return <><Mark of={node} prev={prev} /><p className="soft">{display(node.prompt)}{chosen && <><br />你選了：{display(chosen)}</>}</p></>;
     case 'testify': return <article><Mark of={node} prev={prev} /><p className="soft">{display(node.prompt)}</p>{node.claims.map((c) => <p key={c.text}><b>{plateOf(node.speaker, story, id)}</b>　{display(c.text)}</p>)}</article>;
-    case 'recall': return <article><p className="soft">{display(node.prompt)}</p><p>{display(node.answer)}</p></article>;
+    case 'recall': return <article><p className="soft">{display(node.prompt)}</p>{/* 還沒填完，不能先看到答案 */ !open && <p>{display(node.answer)}</p>}</article>;
     case 'write': return <p className="soft">{display(node.prompt)}</p>;
     case 'order': return <p className="soft">{display(node.prompt)}</p>;
     case 'mend': return <p className="soft">{display(node.prompt)}</p>;

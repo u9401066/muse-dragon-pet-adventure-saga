@@ -2,6 +2,7 @@ import { sceneFor } from '../../assets/gentle/scenes.ts';
 /** 對話立繪與小說頁插圖。圖放進資料夾後執行 bun run content 就會登記；沒有半身立繪的人物改用專屬小圖 */
 export { avatarOf } from './avatars.ts';
 import { PORTRAIT, SCENE } from './art-list.ts';
+import hill from '../../assets/map/height074/optic/hill.webp';
 
 /** 劇本用通用小人登場的人物（cast），在這裡對到他自己的立繪代號。清單見 docs/portrait-list.md */
 export const PEOPLE: Readonly<Record<string, string>> = {
@@ -153,8 +154,11 @@ const shared: Record<string, string> = {
   'w5-both-shorter--g04': 'w5-both-shorter--f03',
   'w5-three-names-one-peak--g03': 'w5-three-names-one-peak--f02',
 };
+/** 爬上小山丘看見望海鏡的那一格。圖和手札的透鏡小註共用，放在地形那一夾 */
+const LOOKOUT = 'm3-ship-that-waits--d18a';
 export const taleArt = (chapter: string, node: string): string | undefined => {
   const key = `${chapter}--${node}`, other = shared[key];
+  if (key === LOOKOUT) return hill;
   const actual = SCENE[key] || !other ? key : other;
   return sceneFor(actual, SCENE[actual]);
 };

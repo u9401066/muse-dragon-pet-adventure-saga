@@ -4,11 +4,11 @@
    "grade": 3,
    "acts": 43,
    "main": {
-    "chars": 261057,
+    "chars": 261412,
     "fights": 21,
     "questions": 362
    },
-   "told": 228265,
+   "told": 228620,
    "hours": [
     18,
     25
@@ -95,7 +95,7 @@
     {
      "term": "寒假",
      "acts": 11,
-     "chars": 66855,
+     "chars": 67210,
      "skills": [
       {
        "subject": "國語",
@@ -290,11 +290,11 @@
    "grade": 4,
    "acts": 40,
    "main": {
-    "chars": 240469,
+    "chars": 240470,
     "fights": 11,
     "questions": 195
    },
-   "told": 221854,
+   "told": 221855,
    "hours": [
     17,
     23
@@ -368,7 +368,7 @@
     {
      "term": "寒假",
      "acts": 9,
-     "chars": 52148,
+     "chars": 52149,
      "skills": [
       {
        "subject": "國語",

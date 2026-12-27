@@ -1,13 +1,17 @@
 import { expect, test } from 'bun:test';
+import { createElement as h } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { silent, storyChapterSchema } from '../src/content/schema.ts';
 import { apply } from '../src/save/actions.ts';
 import { defaultSave } from '../src/save/types.ts';
 import { content, foeById, scriptOf, zoneById } from '../src/ui/content.ts';
 import { named } from '../src/engine/names.ts';
+import { retell } from '../src/engine/retell.ts';
 import { rival, type Fight } from '../src/ui/flow.ts';
 import '../src/ui/packs-all.ts';
 import { objectsOf } from '../src/engine/map.ts';
 import { viewOf } from '../src/ui/aims.ts';
+import { Retelling } from '../src/ui/Retelling.tsx';
 import { BACK, BLANK, forgottenIn, her, memory, SHUT, veil } from '../src/ui/knight.ts';
 
 const end = { type: 'ending', endingId: 'e1', title: '完', entry: '字'.repeat(50) };
@@ -58,4 +62,21 @@ test('關門那一幕的旁白，和印著名字的那一句，都不念出聲',
 test('尾聲重念的第一句，和序章的第一頁一字不差', () => {
   const first = scriptOf('ch-g0-last-line').nodes.t00, again = scriptOf(BACK).nodes.d31;
   expect(JSON.stringify(first)).toContain((again as { text: string }).text);
+});
+test('望海鏡：先喚名才看得見塔；舊存檔停在哪一格，都走得到第一根燈柱', () => {
+  const { nodes } = scriptOf('m3-ship-that-waits');
+  const after = (id: string): string | undefined => { const n = nodes[id]!; return 'next' in n ? n.next : 'options' in n ? n.options[0]!.next : undefined; };
+  const on = (id: string) => { const seen = [id]; while (seen.at(-1) !== 'd26' && seen.length < 20) seen.push(after(seen.at(-1)!)!); return seen; };
+  for (const id of ['d18', 'd19', 'd20', 'd21', 'd22', 'd23a', 'd23b', 'd24', 'd25']) expect([id, on(id).at(-1)]).toEqual([id, 'd26']);
+  const walk = on('d18'), call = nodes.d18b!;
+  expect([call.type, 'show' in call && call.show, 'answer' in call && call.answer]).toEqual(['recall', 'lookout', '望海鏡']);
+  expect(walk.indexOf('d18b')).toBeLessThan(walk.indexOf('d19'));
+});
+test('名字還沒填完，往回看不會先印出答案；填完以後照樣看得到', () => {
+  const story = scriptOf('m3-ship-that-waits');
+  const seen = (at: string | null, beat = 3) => renderToStaticMarkup(h(Retelling, { story, told: retell(story, { beat, at, ending: null, turns: ['d16a/0', 'd23a/0'].slice(0, at === 'd18b' || at === 'd19' ? 1 : 2) }), done: '接著讀', onClose: () => undefined }));
+  expect(seen('d18b')).toContain('這支大鏡筒的名字是什麼');
+  expect(seen('d18b')).not.toContain('望海鏡');
+  expect(seen('d19')).toContain('望海鏡');
+  expect(seen(null, 4)).toContain('望海鏡');
 });

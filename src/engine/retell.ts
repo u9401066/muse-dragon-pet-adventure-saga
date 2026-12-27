@@ -2,7 +2,7 @@
 import type { StoryNode, Zone } from '../content/schema.ts';
 import type { StoryProgress } from '../save/types.ts';
 
-export interface Told { id: string; node: StoryNode; /** 第幾段 */ beat: number; /** 選擇題選了哪一句 */ chosen?: string }
+export interface Told { id: string; node: StoryNode; /** 第幾段 */ beat: number; /** 選擇題選了哪一句 */ chosen?: string; /** 正停在這一格，還沒做完 */ open?: true }
 /** 存檔只記岔路：選擇記「下一個節點/第幾個選項」，分岔記「下一個節點」 */
 export const turnOf = (next: string, option?: number): string => (option === undefined ? next : `${next}/${option}`);
 
@@ -40,6 +40,7 @@ export function retell(script: { nodes: Readonly<Record<string, StoryNode>>; bea
     }
     // 還沒讀到的不能先露出來
     const here = beat === now ? part.map((t) => t.id).lastIndexOf(s.at!) : part.length - 1;
+    if (beat === now && part[here]) part[here].open = true;
     out.push(...part.slice(0, here + 1));
   }
   return out;

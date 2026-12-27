@@ -135,7 +135,7 @@ const storyNodeSchema = z.discriminatedUnion('type', [
     type: z.literal('narration'),
     scene: z.string().optional(),
     text: z.string().min(1),
-    /** 文字上面放冒險的龍現在的樣子，帶著認名的紋路（src/ui/DragonFigure.tsx） */ show: z.literal('dragon').optional(),
+    /** 文字上面放冒險的龍現在的樣子，帶著認名的紋路（src/ui/DragonFigure.tsx） */ show: z.enum(['dragon', /** 小山丘上的望海鏡，已經喚名，可以對準塔再放大 */ 'lookout']).optional(),
     ...voiced, ...marked,
     next: z.string().min(1),
   }),
@@ -225,6 +225,8 @@ const storyNodeSchema = z.discriminatedUnion('type', [
   /** 填回去：點字卡，把缺的名字填進空格。almost 是另一個說得通的答案，填了有人回話，再填一次 */
   z.object({
     type: z.literal('recall'),
+    /** lookout：叫的是小山丘上的望海鏡。填對名字，鏡片上的霧才散（src/ui/LookoutCall.tsx） */
+    show: z.literal('lookout').optional(),
     prompt: z.string().min(1),
     answer: z.string().min(2).max(6),
     tiles: z.array(z.string().length(1)).min(4).max(14),
