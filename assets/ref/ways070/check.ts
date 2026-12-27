@@ -62,6 +62,7 @@ for(const fps of [30,60]) for(const reverse of [false,true]) {
     assert(path.length);
     path.push(to);
     let step = 0, last = 0;
+    const intervals: number[] = [];
     const found = new Set<string>();
     const tick = Math.ceil(fps*.14), speed=STROLL/SCALE/fps;
     for(const q of path) while(dist(p,q)>=.55) {
@@ -70,6 +71,7 @@ for(const fps of [30,60]) for(const reverse of [false,true]) {
         const id=stop?.name ?? nearestMark(marks,...p)?.id;
         if(id && (stop || ids.has(id)) && !found.has(id)) {
           if(found.size) {
+            intervals.push((step-last)/fps);
             longest=Math.max(longest,(step-last)/fps);
             if((step-last)/fps<15) console.log('短段',Array.from(found).at(-1),id,(step-last)/fps);
             shortest=Math.min(shortest,(step-last)/fps);
@@ -83,6 +85,8 @@ for(const fps of [30,60]) for(const reverse of [false,true]) {
       assert(++step<600*fps,'未抵達 '+to);
     }
     assert(dist(p,to)<.55);
+    // 長路容許疏密，避免日後又把每一站切成等距。
+    assert(Math.max(...intervals)-Math.min(...intervals)>1, "整條道路接近等距 "+to);
     assert(stops.some(s=>dist(s.at,to)<3.6 && found.has(s.name)), '終點沒有按鈕 '+to);
   }
   console.log(fps,reverse?'回程':'去程',seen.size,'處，間隔秒數',shortest.toFixed(2),longest.toFixed(2));
