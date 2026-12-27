@@ -7,7 +7,7 @@ import { DialogueImages, upcoming } from '../../assets/runtime/dialogue.ts';
 import { Plate } from './Plate.tsx';
 import { cluesFrom } from './clues.ts';
 import { Entry, Phrases } from './Entry.tsx';
-import { Fragment, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, type ReactNode, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import type { StoryNode } from '../content/schema.ts';
 import { faceOf, taleArt } from './art.ts';
 import { content, itemById, nameOf, type Script } from './content.ts';
@@ -33,11 +33,12 @@ const STANCE: Record<string, { stand: string; yield: string } | undefined> = { g
 type Passage = Extract<StoryNode, { type: 'passage' }>;
 
 /** 走在路上和人閒聊、看東西：一次一句 */
-export function Bubble({ who, face, text, onNext }: { who: string; /** 立繪代號；東西沒有 */ face?: string | undefined; text: string; onNext: () => void }) {
+export function Bubble({ who, face, text, onNext, below }: { who: string; /** 立繪代號；東西沒有 */ face?: string | undefined; text: string; onNext: () => void; /** 對話框上面多放的一小塊 */ below?: ReactNode }) {
   // 上一頁的連點不能把剛出現的這句也翻掉
   const born = useRef(performance.now());
   return (
     <div className="talk">
+      {below}
       <button type="button" className="bubble" onClick={() => { if (performance.now() - born.current >= 250) onNext(); }}>
         {face !== undefined && <Face code={face} name={who} />}
         <span className="words"><b>{who}</b><span>{text}</span></span>

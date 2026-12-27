@@ -313,3 +313,5 @@ details.done { margin-top: 14px; } details.done summary { cursor: pointer; min-h
 
 /* 種一塊地 */
 .plot .bed { height: 150px; } .plot .bed .plate { max-height: 134px; image-rendering: auto; } .plot .seeds { display: grid; gap: 10px; } .plot .seeds small { display: block; font: 15px/1.5 var(--sans); }
+.talk .sign { margin: 0 0 8px; box-shadow: 0 2px 6px #0004; }
+.made span { display: block; font-weight: 700; }
