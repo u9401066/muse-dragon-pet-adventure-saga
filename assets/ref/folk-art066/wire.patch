@@ -1,0 +1,62 @@
+diff --git a/src/ui/world/ZoneScene.ts b/src/ui/world/ZoneScene.ts
+index 1e01ec9d..c3c411d1 100644
+--- a/src/ui/world/ZoneScene.ts
++++ b/src/ui/world/ZoneScene.ts
+@@ -46,4 +46,6 @@ import { CYCLE as VISIT_CYCLE, errand, turnTo, type Turn } from '../../../assets
+ import { patrol as patrolStops, type Stop } from '../../../assets/map/folk066/route.ts';
+ import { advance, footFrame } from '../../../assets/map/folk066/step.ts';
++import { requestWalk, standingView } from '../../../assets/map/folk066/originals.ts';
++import { loadImage } from './figures.ts';
+ import { Blank, CYCLE, face as turnFigure, footShade, Pace, Party, stature } from './walker.ts';
+
+@@ -67,5 +69,5 @@ export interface Pin { id: string; kind: 'main' | 'taken' | 'open'; /** 要自
+ const PIN = { main: ['！', '#8f2d1b', 'icon-pin-main'], taken: ['！', '#2f5d7c', 'icon-pin-quest'], open: ['？', '#2f5d7c', 'icon-pin-quest'] } as const;
+ /** 會動的角色：對手在原地徘徊，有 path 的鎮民在幾個點之間走動 */
+-interface Actor { setPose?: ReturnType<typeof mapFigure>; visit?: Turn; shade?: Phaser.GameObjects.Image; o: ZoneObject; img: Phaser.GameObjects.Image; home: { x: number; y: number }; goal: { x: number; y: number }; stops: Stop[]; leg: number; rest: number; /** 步伐週期進度，轉向時沿用 */ turns?: number; tag?: Phaser.GameObjects.Text; /** 名牌離腳底的高度 */ rise?: number }
++interface Actor { setPose?: ReturnType<typeof mapFigure>; visit?: Turn; shade?: Phaser.GameObjects.Image; o: ZoneObject; img: Phaser.GameObjects.Image; home: { x: number; y: number }; goal: { x: number; y: number }; stops: Stop[]; leg: number; rest: number; /** 步伐週期進度，轉向時沿用 */ turns?: number; walkRequested?: boolean; tag?: Phaser.GameObjects.Text; /** 名牌離腳底的高度 */ rise?: number }
+ // 借用失名者立牌的角色轉身時沿用當前貼圖，不能由走路畫格換回舊模樣。
+ const face: typeof turnFigure = (img, who, dx, dy, frame, still) => turnFigure(img, mapFacing(img, who), dx, dy, frame, still);
+@@ -615,5 +617,5 @@ export class ZoneScene extends Phaser.Scene {
+     const stop = () => {
+       if (a.turns !== undefined) {
+-        const view = img.texture.key.replace(/(?:~quiet)?~walk$/, '');
++        const view = standingView(img.texture.key, img.frame.name);
+         if (img.scene.textures.exists(view)) img.setTexture(view);
+         delete a.turns;
+@@ -622,4 +624,8 @@ export class ZoneScene extends Phaser.Scene {
+     };
+     if (this.targets.has(a.o.id) || this.walk?.target === a.o.id) { stop(); return; }
++    if (!this.d.still && !a.walkRequested) {
++      requestWalk(this.textures, bodyOf(a.o), loadImage);
++      a.walkRequested = true;
++    }
+     if (a.rest > 0) { a.rest -= dt; return; }
+     const cx = img.x, cy = img.y - 20;
+diff --git a/src/ui/world/gait.ts b/src/ui/world/gait.ts
+index 7b6f8ab7..fbae451f 100644
+--- a/src/ui/world/gait.ts
++++ b/src/ui/world/gait.ts
+@@ -1,2 +1,3 @@
++import { useWalk } from '../../../assets/map/folk066/originals.ts';
+ import { fitOf, paint, STEPS } from '../../../assets/map/folk066/step.ts';
+ import { apprenticeFrames } from '../../../assets/map/party/apprentice.ts';
+@@ -142,4 +143,5 @@ function drawFront(g: CanvasRenderingContext2D, src: HTMLImageElement, b: Box, k
+ /** 換上這一格；沒有步伐可用時回傳 false，由呼叫的人保留原來的朝向圖 */
+ export function stepTo(img: Phaser.GameObjects.Image, key: string, frame: number, quiet = false): boolean {
++  if (!quiet && useWalk(img, key, frame)) return true;
+   const name = strides(img.scene.textures, key, quiet);
+   if (!name) return false;
+diff --git a/src/ui/world/index.ts b/src/ui/world/index.ts
+index cab40174..903652d0 100644
+--- a/src/ui/world/index.ts
++++ b/src/ui/world/index.ts
+@@ -1,2 +1,3 @@
++import { releaseWalk } from '../../../assets/map/folk066/originals.ts';
+ import { towns } from '../../../assets/map/millstone/scenery.ts';
+ import { steady } from '../../../assets/runtime/steady.ts';
+@@ -116,4 +117,5 @@ export class World {
+     this.game.events.once('postrender', this.towns.afterSwitch(key => {
+       forgetBounds(key);
++      releaseWalk(textures, key);
+       for (const id of [key + '~quiet~walk',key + '~walk',key]) if (textures.exists(id)) textures.remove(id);
+     }));
