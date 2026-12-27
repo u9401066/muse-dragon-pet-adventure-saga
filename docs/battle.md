@@ -255,3 +255,10 @@ bun run typecheck
 - 15 位新對手的蓄力紋章放在 `assets/battle/foes-040-g{4,6,7}.ts`。重擊沿用 140 毫秒命中點，每招共用一個時鐘，至多五片。格擋以盾緣為界，減少動態保留預告和換姿勢。
 - 七井礦場的老馬用獨立圖片快取，其他地點保留原馬。圖鑑、戰鬥規則與存檔仍共用信使馬代號。Claude 整合時請 `git apply assets/battle/seven-wells-horse.patch`，讓小地圖線索與戰鬥顯示同一匹馬，再執行 `bun run content` 和 `bun run objects`。
 - 驗收可跑 `bun test ./tests/duel.smoke.ts ./assets/battle/signature.smoke.ts ./assets/runtime/capacity/capacity.smoke.ts`。
+
+### 戰前換裝與走路圖核對（2026-12-27）
+
+- 戰前按「換好了」再開始喚名。按「離開・重來」展開「查看本場裝備」，能對照開戰時的穿戴和含技能的全隊加成。走速與探路範圍只在探索時生效。不限時的場次不顯示秒數加成。
+- 先讀實際穿戴欄位。空甲穿禮甲，換甲採旅衣五姿，雨盔有整套姿勢。另六件甲與手套、靴子、腰帶、戒指依實物取色，沿姿勢局部合成，並未替每件另畫五套立繪。戰鬥重用一張 480 × 410 的畫布，換裝或變姿才重畫。
+- 城鎮、大地圖、長路共用三面站姿及八格步態。背面看不到胸前飾物、腰帶扣、龍鈴和額飾。蛋不掛裝備。新增服飾時一起檢查 `assets/battle/worn/thread.ts`、`assets/map/party/appearance.ts` 及 `assets/battle/worn/fit.smoke.ts`。
+- 實測用石磨鎮羊皮飛龍、雨盔、皮背心與鍋蓋盾。消失題原本就讓整個舞台褪色，應靠輪廓和暫停明細確認裝備。退回再開戰或改穿禮甲時，前一套的材質不能留下。

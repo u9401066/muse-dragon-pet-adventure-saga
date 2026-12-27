@@ -171,6 +171,7 @@
 | [muse-tasks.md](muse-tasks.md) | 給 Muse 的任務單 |
 | [muse-report.md](muse-report.md) | Muse 的實機回報 |
 | [release-0.5.md](release-0.5.md) | 0.5.0 檢查表 |
+| [release-0.6.md](release-0.6.md) | 0.6.0 檢查表：和世界互動 |
 | [release-0.4.md](release-0.4.md) | 0.4.0 檢查表 |
 | [release-0.3.md](release-0.3.md) | 0.3.0 檢查表 |
 | [release-0.2.md](release-0.2.md) | 0.2.0 檢查表與版本編號規則 |

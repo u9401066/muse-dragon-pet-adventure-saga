@@ -1,5 +1,5 @@
 /** 支線與劇情旗標：純函式，不碰畫面（docs/story-format.md） */
-import { apart } from './company.ts';
+import { apart, shelved } from './company.ts';
 import type { Quest, StoryNode, Zone, ZoneObject } from '../content/schema.ts';
 import type { SaveData } from '../save/types.ts';
 
@@ -22,7 +22,7 @@ export function stateOf(q: Quest, p: Progress): QuestState {
   const s = p.story[q.questId];
   if (s?.ending) return 'done';
   // 旅伴不在身邊的那幾幕，委託先收著
-  if (q.thread !== 'main' && apart(p)) return 'hidden';
+  if (q.thread !== 'main' && shelved(q, p)) return 'hidden';
   if (s && (s.beat > 0 || s.at)) return 'taken';
   return (q.needs ?? []).every((f) => has(p, f)) ? 'open' : 'hidden';
 }

@@ -39,3 +39,23 @@ test('小圖包只收同一路線，超重、同名、混入待機姿勢都保�
     if (!['foe-parchment-wyvern','foe-old-treant'].includes(key)) expect(packs[key]).toEqual(source[key]);
   }
 });
+
+test('同路對手保留全部姿勢，安心圖獨立。缺包、重名和超過一 MiB 時不合併', () => {
+  const groups:Record<string,string[]> = {
+    'foe-net-crab':['crab-charge.webp','crab-blank.webp'], 'foe-fog-bell':['bell-blank.webp'],
+    'foe-gentle':['substitute.webp'], 'foe-lamp-moth':['moth.webp'],
+    'foe-door-keeper':['a/door.webp'], 'foe-leaning-wall':['b/door.webp'],
+    'foe-tide-choir':['heavy.webp'], 'foe-last-footprint':['print.webp'],
+  };
+  const initial=structuredClone(groups);
+  const bytes=(f:string)=>f==='heavy.webp'?1024*1024:256*1024;
+  groupChapters(groups,bytes);
+  const first=structuredClone(groups);
+  groupChapters(groups,bytes);
+  expect(groups).toEqual(first);
+  expect(Object.values(groups).flat().sort()).toEqual(Object.values(initial).flat().sort());
+  expect(groups['foe-route-net-crab']).toEqual(['crab-charge.webp','crab-blank.webp','bell-blank.webp']);
+  for (const [k,files] of Object.entries(initial)) {
+    if (!['foe-net-crab','foe-fog-bell'].includes(k)) expect(groups[k]).toEqual(files);
+  }
+});

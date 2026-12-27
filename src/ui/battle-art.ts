@@ -1,3 +1,4 @@
+import { thread } from '../../assets/battle/worn/thread.ts';
 import { gentle } from '../../assets/gentle/mode.ts';
 import { familiar } from '../../assets/gentle/display.ts';
 import { tokens, wheel } from '../../assets/gentle/art.ts';
@@ -133,7 +134,7 @@ import type { Perks } from '../engine/gear.ts';
 import { itemFileSchema, type Gear } from '../content/schema.ts';
 import gearFile from '../content/gear.json';
 import itemFile from '../content/items.json';
-import { DRAGON_SLOTS, type DragonStage, type SaveData, type Slot } from '../save/types.ts';
+import type { DragonStage, SaveData, Slot } from '../save/types.ts';
 import { files as goods } from '../content/goods/index.ts';
 import { BACKDROP, ITEM, LOOK, WORN } from './art-list.ts';
 import dragonIdle from '../../assets/battle/actors/dragon-idle.webp';
@@ -322,14 +323,13 @@ export function battleBackdrop(scene: string, w: number, h: number, width: numbe
 }
 
 export type BattleEquipment = Partial<SaveData['equipment']>;
-// 行囊和試穿使用同一份圖表。只有已量好穿戴座標的部位才出現在戰鬥中。
-const fittedSlots = new Set<Slot>(['weapon', 'shield', 'charm', ...DRAGON_SLOTS]);
+// 行囊和試穿使用同一份圖表。貼身件由人物本體合成，其他裝備依掛點繪製。
 const roadHelm = 'rain-brim-helm', roadCoat = 'wayfarer-quilted-coat';
-const bodyParts = new Set([roadHelm, roadCoat]);
+const bodyParts = new Set([roadHelm, roadCoat, ...Object.keys(thread)]);
 // 頭盔的行囊圖有內襯和下巴扣，穿戴改用留出臉部的側面圖。
 const fittedArt = (id: string) => WORN['detail-' + id];
 export const wardrobe = [gearFile, itemFile, ...goods].flatMap(file => itemFileSchema.parse(file).items)
-  .filter((g): g is Gear => g.kind === 'gear' && (fittedSlots.has(g.slot) || bodyParts.has(g.id) || (g.slot === 'helm' && !!fittedArt(g.id))) && !!ITEM[g.id])
+  .filter((g): g is Gear => g.kind === 'gear' && !!ITEM[g.id])
   .map(g => ({ ...g, url: fittedArt(g.id) ?? ITEM[g.id]! }));
 export type Worn = typeof wardrobe[number];
 
@@ -338,7 +338,7 @@ export const suitPoses = ['idle', 'windup', 'attack', 'guard', 'hurt'] as const;
 
 /** 盔甲是完整姿勢。缺了任一動作，整套沿用禮甲，以免出劍時突然換衣。 */
 export function suitOf(items: readonly Worn[]): string {
-  const helm = items.some(i => i.id === roadHelm), coat = items.some(i => i.id === roadCoat);
+  const helm = items.some(i => i.id === roadHelm), coat = items.some(i => i.slot === 'armor');
   if (!helm && !coat) return 'sylvie';
   const id = helm && coat ? 'road-3' : helm ? 'road-3-helm' : 'road-3-coat';
   return suitPoses.every(p => WORN[id + '-' + p]) ? id : 'sylvie';
@@ -354,7 +354,7 @@ export function outfitFromPerks(perks: Perks): BattleEquipment {
   for (const item of wardrobe) {
     if (bodyPiece(item)) continue;
     const { kind, amount } = item.perk;
-    const matches = wardrobe.filter((g) => g.perk.kind === kind && g.perk.amount === amount);
+    const matches = wardrobe.filter((g) => !bodyPiece(g) && g.perk.kind === kind && g.perk.amount === amount);
     if (matches.length === 1 && perks[kind] === amount) outfit[item.slot] = item.id;
     if (kind === 'stars' && perks.stars === 2) outfit[item.slot] = item.id;
   }
