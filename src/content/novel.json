@@ -566,7 +566,7 @@
 ]},
 {"volume":6,"title":"",
 "main":[
-{"title":"第十三章　衡塔的鑰匙","sub":"上學期　衡塔、長明城","leaves":[
+{"title":"第十三章　衡塔的鑰匙","sub":"上學期　衡塔","leaves":[
 {"id":"ch-g6-open-tower","title":"衡塔的麥子堆到屋頂","pack":"scale-tower","ending":"open-both","turns":["c06b","d12a/0","end-both"]},
 {"id":"m6-forty-sacks","title":"一夜少了四十袋","pack":"scale-tower","ending":"half-door","turns":["c04a/0"]},
 {"id":"m6-broken-leg","title":"扛著麥子逃走的一家","pack":"scale-tower","ending":"nineteenth-home","turns":[]},
@@ -576,8 +576,7 @@
 {"id":"m6-eighty-rings","title":"兩千人分成八十圈","pack":"scale-tower","ending":"eighty-fires","turns":["a10a/0"]},
 {"id":"m6-nine-short","title":"還有九袋沒有回來","pack":"scale-tower","ending":"nine-short","turns":["b08a/0"]},
 {"id":"m6-bread-first","title":"蘿絲切給葛蘭的麵包","pack":"scale-tower","ending":"three-hundred-twelve","turns":[]},
-{"id":"m6-three-keys","title":"三把鑰匙交給三個人","pack":"scale-tower","ending":"three-locks","turns":["a11a/0","b10a/0","v00a","r01"]},
-{"id":"m6-beside-the-gate","title":"希爾薇走回長明塔","pack":"everlight","ending":"beside-the-gate","turns":["a10a/0","b06/0","d07a/0","e12d/0","f07a/0","end-a/0"]}
+{"id":"m6-three-keys","title":"三把鑰匙交給三個人","pack":"scale-tower","ending":"three-locks","turns":["a11a/0","b10a/0","v00a","r01"]}
 ]},
 {"title":"第十四章　八個銅鈴","sub":"寒假　星塔","leaves":[
 {"id":"ch-g6-no-winter-road","title":"冬天不准上星塔","pack":"star-tower","ending":"go-tell-them","turns":["c02a/0"]},
@@ -602,7 +601,7 @@
 {"id":"m6-burned-soup","title":"希爾薇留下的一鍋湯","pack":"book-tower","ending":"stand-crooked","turns":["ax1/0","bx1/0","cx1/0"]},
 {"id":"m6-name-by-name","title":"去找牆上那十一個人","pack":"book-tower","ending":"ten-found","turns":[]}
 ]},
-{"title":"第十六章　我在，人就在","sub":"暑假　潮塔、路塔","leaves":[
+{"title":"第十六章　我在，人就在","sub":"暑假　潮塔、路塔、長明城","leaves":[
 {"id":"ch-g6-eight-ships","title":"潮塔的八條大船","pack":"tide-tower","ending":"show-me","turns":["b06/0","d18a/0"]},
 {"id":"m6-thirtieth-name","title":"寫到第三十個名字","pack":"tide-tower","ending":"torn-paper","turns":["a12a/0","b04a/0","b07a/0","b12a/0","b15a/0","c03b/0","d06a/0"]},
 {"id":"m6-twelve-years","title":"瑪芮寫了十二年名單","pack":"tide-tower","ending":"the-line","turns":["b03a/0","c01b/0","d07a/0","e01/0"]},
@@ -610,7 +609,8 @@
 {"id":"m6-first-hello","title":"潮塔的燈又亮了","pack":"tide-tower","ending":"first-hello","turns":["a20a/0","b13a/0","c17a/0","d03g/0","d13b/0"]},
 {"id":"ch-g6-whose-order","title":"羅德問是誰下的令","pack":"road-tower","ending":"say-it-again","turns":["b08a/0","c12a/0","d08/0","e19a/0"]},
 {"id":"m6-four-villages","title":"四個村子一戶一戶問","pack":"road-tower","ending":"sixty-doors","turns":["b05a/0","b15a/0","c03a","c09a/0","d07a/0","e06/0"]},
-{"id":"m6-i-do-not-agree","title":"羅德交出關門的鑰匙","pack":"road-tower","ending":"grey-ferry","turns":["a08d/0","a12a/0","c13b/0","d06a/0","d12g/0","d17a/0"]}
+{"id":"m6-i-do-not-agree","title":"羅德交出關門的鑰匙","pack":"road-tower","ending":"grey-ferry","turns":["a08d/0","a12a/0","c13b/0","d06a/0","d12g/0","d17a/0"]},
+{"id":"m6-beside-the-gate","title":"希爾薇走回長明塔","pack":"everlight","ending":"beside-the-gate","turns":["a10a/0","b06/0","d07a/0","e12d/0","f07a/0","end-a/0"]}
 ]}
 ],
 "side":[

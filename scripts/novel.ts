@@ -50,8 +50,11 @@ export function novel(): Volume[] {
     if (!p.flags.includes(`volume-${volume}`)) p.flags.push(`volume-${volume}`);
     const file = read<{ title?: string; acts: Record<string, unknown> }>(`narration/g${volume}.json`), acts = Object.keys(file.acts);
     const where = (id: string) => zones.find((z) => z.story === id || z.id === quests.find((q) => q.questId === id)?.zone)!;
+    /** 每一幕算哪一段：序章自己一段；別的幕回到長明城，就跟著前一幕走，一卷的開頭算上學期 */
+    const termOf = new Map<string, string>();
+    for (const [i, id] of acts.entries()) { const z = where(id); termOf.set(id, !z.home ? z.term : z.story === id ? 'home' : i > 0 && termOf.get(acts[i - 1]!) !== 'home' ? termOf.get(acts[i - 1]!)! : 'first'); }
     const main = Object.entries(terms).map(([term, title]): Section => {
-      const mine = acts.filter((id) => { const z = where(id); return term === 'home' ? !!z.home && z.story === id : z.term === term && z.story !== zones.find((h) => h.home)!.story || (term === 'first' && !!z.home && z.story !== id); });
+      const mine = acts.filter((id) => termOf.get(id) === term);
       const places = [...new Set(mine.map((id) => where(id).name))];
       return { title, sub: term === 'home' ? places.join('、') : `${TERM_NAME[term as keyof typeof TERM_NAME]}　${places.join('、')}`, leaves: mine.map((id) => {
         const s = stories.find((c) => c.chapterId === id), q = quests.find((c) => c.questId === id), z = where(id);

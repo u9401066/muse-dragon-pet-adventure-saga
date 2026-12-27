@@ -49,6 +49,11 @@ describe('內文', () => {
     expect(r).toEqual({ ending: 'z', turns: ['b/1', 'c/0'] });
     expect(lay(retell(s, { beat: 9, at: null, ending: 'z', turns: r.turns })).map((p) => [p.kind, 'text' in p ? p.text : ''])).toEqual([['tells', '他看著你。'], ['did', '錯的'], ['says', '再想想。'], ['you', '「對的。」'], ['says', '好。'], ['diary', '寫完了']]);
   });
+  test('回到長明城的那一幕留在原來的先後：六年級最後一幕收在第十六章最後，不會提早說破', () => {
+    const six = book.find((v) => v.volume === 6)!.main;
+    expect(six.at(-1)!.leaves.at(-1)!.id).toBe('m6-beside-the-gate');
+    expect(six[0]!.leaves.map((l) => l.id)).not.toContain('m6-beside-the-gate');
+  });
   test('提示只留故事，引號放進引號', () => {
     expect(lead('船停了。你要怎麼做？')).toBe('船停了。');
     expect(lead('你要怎麼做？')).toBe('');
