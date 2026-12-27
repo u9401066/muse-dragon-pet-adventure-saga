@@ -442,6 +442,7 @@ import q5WorstDish from './q5-worst-dish.json';
 import q5YouAreLate from './q5-you-are-late.json';
 import q6BeansInTheWall from './q6-beans-in-the-wall.json';
 import q6BlanketsForBooks from './q6-blankets-for-books.json';
+import q6BootsForSpring from './q6-boots-for-spring.json';
 import q6BronzeRim from './q6-bronze-rim.json';
 import q6DoctorsHand from './q6-doctors-hand.json';
 import q6DrawABean from './q6-draw-a-bean.json';
@@ -451,18 +452,23 @@ import q6FiftyCups from './q6-fifty-cups.json';
 import q6GlennAsleep from './q6-glenn-asleep.json';
 import q6GoatShed from './q6-goat-shed.json';
 import q6HalfBurnt from './q6-half-burnt.json';
+import q6HeaveHo from './q6-heave-ho.json';
 import q6HenInTheHall from './q6-hen-in-the-hall.json';
 import q6JumpingChestnuts from './q6-jumping-chestnuts.json';
 import q6LeafOnTheBucket from './q6-leaf-on-the-bucket.json';
 import q6LeavesInSpring from './q6-leaves-in-spring.json';
 import q6LentToEveryone from './q6-lent-to-everyone.json';
+import q6MilestoneTwelve from './q6-milestone-twelve.json';
 import q6MovingCommas from './q6-moving-commas.json';
 import q6NorthIsFinn from './q6-north-is-finn.json';
+import q6OneLeggedGulls from './q6-one-legged-gulls.json';
 import q6OneLineMore from './q6-one-line-more.json';
 import q6OneOldPlank from './q6-one-old-plank.json';
 import q6PoleAcross from './q6-pole-across.json';
+import q6PotInTheAir from './q6-pot-in-the-air.json';
 import q6RingSnore from './q6-ring-snore.json';
 import q6SandRoadBell from './q6-sand-road-bell.json';
+import q6ShipTurnsBack from './q6-ship-turns-back.json';
 import q6SignDuty from './q6-sign-duty.json';
 import q6SixHeadaches from './q6-six-headaches.json';
 import q6SnowStall from './q6-snow-stall.json';
@@ -478,6 +484,7 @@ import q6TenWrongWords from './q6-ten-wrong-words.json';
 import q6ThreeLeft from './q6-three-left.json';
 import q6TwelveCups from './q6-twelve-cups.json';
 import q6TwentyOne from './q6-twenty-one.json';
+import q6TwoFamiliesOneCart from './q6-two-families-one-cart.json';
 import q6TwoOldMu from './q6-two-old-mu.json';
 import q6TwoSuppers from './q6-two-suppers.json';
 import q6WalkStraight from './q6-walk-straight.json';
@@ -925,6 +932,7 @@ export const files: readonly unknown[] = [
   q5YouAreLate,
   q6BeansInTheWall,
   q6BlanketsForBooks,
+  q6BootsForSpring,
   q6BronzeRim,
   q6DoctorsHand,
   q6DrawABean,
@@ -934,18 +942,23 @@ export const files: readonly unknown[] = [
   q6GlennAsleep,
   q6GoatShed,
   q6HalfBurnt,
+  q6HeaveHo,
   q6HenInTheHall,
   q6JumpingChestnuts,
   q6LeafOnTheBucket,
   q6LeavesInSpring,
   q6LentToEveryone,
+  q6MilestoneTwelve,
   q6MovingCommas,
   q6NorthIsFinn,
+  q6OneLeggedGulls,
   q6OneLineMore,
   q6OneOldPlank,
   q6PoleAcross,
+  q6PotInTheAir,
   q6RingSnore,
   q6SandRoadBell,
+  q6ShipTurnsBack,
   q6SignDuty,
   q6SixHeadaches,
   q6SnowStall,
@@ -961,6 +974,7 @@ export const files: readonly unknown[] = [
   q6ThreeLeft,
   q6TwelveCups,
   q6TwentyOne,
+  q6TwoFamiliesOneCart,
   q6TwoOldMu,
   q6TwoSuppers,
   q6WalkStraight,

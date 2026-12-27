@@ -307,6 +307,13 @@
     {"n":370,"at":"q6-fifth-up-fifth-down/a06","en":"The wheels have blocks under them, and the mule is eating grass.","zh":"輪子底下墊著木塊，騾子在吃草。","own":true,"w":["grass","草"],"x":[["bread","麵包"],["fish","魚"],["soup","湯"]]},
     {"n":371,"at":"q6-doctors-hand/a08","en":"Sylvie comes in with some water for the donkey.","zh":"希爾薇帶著要給驢子喝的水走進來。","own":true,"w":["donkey","驢子"],"x":[["hen","母雞"],["dragon","小龍"],["cat","貓"]]},
     {"n":372,"at":"q6-ten-equal-pens/a03","en":"Finn measures them again.","zh":"芬恩又量了一次。","own":true,"w":["measures","量"],"x":[["counts","數"],["washes","洗"],["paints","塗"]]},
-    {"n":373,"at":"q6-spare-board/a03","en":"He can't burn it.","zh":"他捨不得燒它。","own":true,"w":["burn","燒"],"x":[["sell","賣"],["cut","切"],["carry","搬"]]}
+    {"n":373,"at":"q6-spare-board/a03","en":"He can't burn it.","zh":"他捨不得燒它。","own":true,"w":["burn","燒"],"x":[["sell","賣"],["cut","切"],["carry","搬"]]},
+    {"n":398,"at":"q6-one-legged-gulls/b12","en":"I'll sit very, very close to it.","zh":"我會坐得離它非常、非常近。","own":true,"w":["close", "近"],"x":[["high", "高"], ["far", "遠"], ["low", "低"]]},
+    {"n":399,"at":"q6-ship-turns-back/e02","en":"My eyes are very good.","zh":"我的眼睛很好。","own":true,"w":["eyes", "眼睛"],"x":[["ears", "耳朵"], ["hands", "手"], ["teeth", "牙齒"]]},
+    {"n":400,"at":"q6-pot-in-the-air/c02","en":"I can leave my tail down here!","zh":"我可以把尾巴留在下面這裡！","own":true,"w":["tail", "尾巴"],"x":[["hat", "帽子"], ["shoes", "鞋子"], ["bowl", "碗"]]},
+    {"n":401,"at":"q6-heave-ho/b04","en":"She laughed so hard!","zh":"她笑得好用力！","own":true,"w":["laughed", "笑"],"x":[["cried", "哭"], ["pushed", "推"], ["worked", "工作"]]},
+    {"n":402,"at":"q6-milestone-twelve/c04","en":"The road is hiding under the grass?","zh":"路藏在草底下？","own":true,"w":["road", "路"],"x":[["cat", "貓"], ["key", "鑰匙"], ["frog", "青蛙"]]},
+    {"n":403,"at":"q6-two-families-one-cart/a06","en":"Did you cry, too?","zh":"你也哭了嗎？","own":true,"w":["cry","哭"],"x":[["laugh","笑"],["sleep","睡"],["sing","唱歌"]]},
+    {"n":404,"at":"q6-boots-for-spring/a06a","en":"But I remember feet.","zh":"可是我記得腳。","own":true,"w":["feet", "腳"],"x":[["names", "名字"], ["songs", "歌"], ["faces", "臉"]]}
   ]
 }
