@@ -198,7 +198,7 @@
       "speaker": "dragon",
       "expr": "surprised",
       "text": "尼可的九點是中午！那現在就是下午！他應該要吃點心！",
-      "en": "Nine at night is noon for Niko! So now it is afternoon. He needs a snack!",
+      "en": "Nine at night is noon for Nico! So now it is afternoon. He needs a snack!",
       "listen": "afternoon",
       "next": "ch1"
     },

@@ -250,7 +250,7 @@
     "b01": {
       "type": "narration",
       "text": "吃過早餐，你們去找尼可。他坐在燈架底下擦擋板，嘴巴一直在動，在數自己擦了幾下。你問他有沒有聽過拉斯敲木板。他數完才抬頭，說聽過，他還寫下來了。",
-      "en": "After breakfast, you go to Niko. He is cleaning the lamp. He counts in a small voice. You ask, \"Do you hear Las at night?\" He counts to the end first. Then he looks up. \"Yes. I wrote it down.\"",
+      "en": "After breakfast, you go to Nico. He is cleaning the lamp. He counts in a small voice. You ask, \"Do you hear Las at night?\" He counts to the end first. Then he looks up. \"Yes. I wrote it down.\"",
       "next": "b02"
     },
     "b02": {
@@ -349,7 +349,7 @@
     "c01": {
       "type": "narration",
       "text": "「聲音很空」是什麼意思？尼可在燈架底下，拉斯在船艙裡，中間隔了好幾層木頭，他怎麼聽得出來？你決定自己試試看。船艙裡能敲的東西很多，你先找那個麵粉桶。",
-      "en": "\"It sounds empty.\" What does that mean? Niko was up at the lamp. Las was down here. How did he know? You want to try it. There are many things here you can knock on. You start with the flour barrel.",
+      "en": "\"It sounds empty.\" What does that mean? Nico was up at the lamp. Las was down here. How did he know? You want to try it. There are many things here you can knock on. You start with the flour barrel.",
       "next": "c02"
     },
     "c02": {
@@ -674,13 +674,13 @@
     "f01": {
       "type": "narration",
       "text": "第二天下午，你們在船尾開會，參加的有你、小龍、小水手、希爾薇、尼可和老水手。貓也來了，牠坐在開會的紙上。今天晚上十點，拉斯會再問一次，這一次，每一扇門後面都要有人回答。",
-      "en": "The next afternoon, you have a meeting. You, the dragon, the cabin boy, Sylvie, Niko and the old sailor. The cat comes, too. He sits on the paper. Las will ask again at ten. This time, every door has to answer.",
+      "en": "The next afternoon, you have a meeting. You, the dragon, the cabin boy, Sylvie, Nico and the old sailor. The cat comes, too. He sits on the paper. Las will ask again at ten. This time, every door has to answer.",
       "next": "f02"
     },
     "f02": {
       "type": "narration",
       "text": "尼可一直沒有說話。輪到他，他先數了一下，才開口。他說他每天晚上都在上面問一句話，問了八年，沒有人回答。他竟然不知道，下面也有一個人每天在問，問的就是他。",
-      "en": "Niko does not talk for a long time. Then he says, \"I ask a question up there every night. I asked it for eight years. Nobody answered.\" And he did not know this. Down here, someone asked every night, too. He asked about Niko.",
+      "en": "Nico does not talk for a long time. Then he says, \"I ask a question up there every night. I asked it for eight years. Nobody answered.\" And he did not know this. Down here, someone asked every night, too. He asked about Nico.",
       "next": "f03"
     },
     "f03": {
@@ -752,7 +752,7 @@
     "g01": {
       "type": "narration",
       "text": "十點鐘，走道上傳來腳步聲。你坐在床上，背貼著牆壁，指節已經準備好了。小龍的鼻子離木板只有一根手指那麼遠。第一扇門是尼可的，他今天提早把燈擦好了。叩叩，叩。你聽見拉斯停下來，像平常一樣等著。",
-      "en": "Ten o'clock. You hear feet. You sit on your bed, and your hand is ready. The dragon's nose is near the wood. The first door is Niko's. He finished his lamp early today. Knock, knock. Knock. Las stops and waits, like every night.",
+      "en": "Ten o'clock. You hear feet. You sit on your bed, and your hand is ready. The dragon's nose is near the wood. The first door is Nico's. He finished his lamp early today. Knock, knock. Knock. Las stops and waits, like every night.",
       "next": "t04"
     },
     "t04": {

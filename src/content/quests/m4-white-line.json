@@ -29,7 +29,7 @@
     "a01": {
       "type": "narration",
       "text": "十二月二十四日，拉斯把船廠付的錢全部倒在桌上。這個月三燈港的麵粉漲價了，那包錢只夠買八袋。尼可倒了一半的錢包，小水手拿出三個銅板，其中一個黏著貓毛，才湊滿十二袋。",
-      "en": "It was December twenty-fourth. Las put the money on the table. But flour was not cheap now. It was only enough for eight bags. Niko and the cabin boy gave some money, too. Now they could buy twelve.",
+      "en": "It was December twenty-fourth. Las put the money on the table. But flour was not cheap now. It was only enough for eight bags. Nico and the cabin boy gave some money, too. Now they could buy twelve.",
       "next": "a02"
     },
     "a02": {
@@ -50,7 +50,7 @@
       "speaker": "cabin-boy",
       "expr": "excited",
       "text": "我喊一二三，你就放繩子。要一起放喔！上次尼可在數別的東西，船就站起來了。",
-      "en": "I say one, two, three. Then you let the rope go. Do it with me! Last time Niko was counting, and the boat stood up!",
+      "en": "I say one, two, three. Then you let the rope go. Do it with me! Last time Nico was counting, and the boat stood up!",
       "next": "a05"
     },
     "a05": {
@@ -614,7 +614,7 @@
     "e04": {
       "type": "narration",
       "text": "東西全部搬完，天已經黑了。你累得躺在甲板上，不想動。船首像在前面小聲地唱歌，尼可的燈一亮一暗。你轉過頭，看見島上那間燈室。",
-      "en": "It was night. All the work was done. You were on the deck. The wooden woman sang quietly. Niko's lamp went on and off. You looked at the lamp house on the island.",
+      "en": "It was night. All the work was done. You were on the deck. The wooden woman sang quietly. Nico's lamp went on and off. You looked at the lamp house on the island.",
       "next": "e05"
     },
     "e05": {

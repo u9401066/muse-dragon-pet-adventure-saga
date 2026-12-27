@@ -26,7 +26,7 @@
     "a01": {
       "type": "narration",
       "text": "一月五日，晚上吹起小風。尼可借你一盞有蓋子的小手燈，讓你練習打燈語。甲板上冷得手指發麻，你想起島上那間燈室，門口有一塊石頭，坐起來剛剛好，風也吹不到。",
-      "en": "It was January fifth. Niko gave you a small lamp with a lid. You wanted to practise. It was too cold on the ship. You remembered the stone by the lamp house.",
+      "en": "It was January fifth. Nico gave you a small lamp with a lid. You wanted to practise. It was too cold on the ship. You remembered the stone by the lamp house.",
       "next": "a02"
     },
     "a02": {
@@ -428,7 +428,7 @@
     "c01": {
       "type": "narration",
       "text": "一月十八日，尼可讓你站到大燈前面，自己跟漁船說一次話。你把練習紙壓在欄杆上，手心都是汗。遠遠的海上，有一條漁船正要找地方過夜。",
-      "en": "It was January eighteenth. Niko gave you the big lamp. \"You talk to that boat,\" he said. Your hands were wet.",
+      "en": "It was January eighteenth. Nico gave you the big lamp. \"You talk to that boat,\" he said. Your hands were wet.",
       "next": "o01"
     },
     "o01": {
@@ -462,7 +462,7 @@
     "c03a": {
       "type": "narration",
       "text": "漁船又閃了幾下，這次打得很快。尼可一邊看，一邊念給你聽：「他問，今天是誰打的燈。」你的臉燙燙的。尼可把手燈塞給你，要你自己回答。",
-      "en": "The boat had one more question. \"He asks, who is on the lamp today?\" said Niko. Your face was hot. \"You tell him,\" he said.",
+      "en": "The boat had one more question. \"He asks, who is on the lamp today?\" said Nico. Your face was hot. \"You tell him,\" he said.",
       "next": "c03b"
     },
     "c03b": {
@@ -475,7 +475,7 @@
     "c04": {
       "type": "narration",
       "text": "你說是門後的人教的。尼可看了島上一眼，把手套拉緊，沒有再問。你想起那個一直沒學到的字，就拿出練習紙來。",
-      "en": "You told him about the woman behind the door. Niko looked at the island. He did not ask more. Then you took out your paper.",
+      "en": "You told him about the woman behind the door. Nico looked at the island. He did not ask more. Then you took out your paper.",
       "next": "c05"
     },
     "c05": {
@@ -487,7 +487,7 @@
     "c06": {
       "type": "narration",
       "text": "尼可看著那兩個字母，看了很久。你等他說對，或是不對。他把紙拿過去，摺起來，摺得很小，再放回你的手心。",
-      "en": "Niko looked at the two letters for a long time. He did not say yes. He did not say no. He folded the paper very small. He put it in your hand.",
+      "en": "Nico looked at the two letters for a long time. He did not say yes. He did not say no. He folded the paper very small. He put it in your hand.",
       "next": "c07"
     },
     "c07": {
@@ -514,7 +514,7 @@
     "c10": {
       "type": "narration",
       "text": "你想問，那對方要等多久才知道？可是尼可已經開始數拍子了。那天晚上，南邊一樣沒有回答。你看著那片黑，忽然不知道那邊是看不見，還是不想說。",
-      "en": "\"How long must they wait?\" you wanted to ask. But Niko was counting again. The south did not answer that night. Could they not see it? Or did they not want to say so?",
+      "en": "\"How long must they wait?\" you wanted to ask. But Nico was counting again. The south did not answer that night. Could they not see it? Or did they not want to say so?",
       "next": "d01"
     },
     "d01": {
@@ -583,7 +583,7 @@
     "d08": {
       "type": "narration",
       "text": "你趕快站起來替她看。你說，有，尼可打開擋板了，亮一下，關上，現在是長的。他在問：“Can you see the light?”",
-      "en": "You stood up fast. You looked for her. \"Yes, there is,\" you said. \"Niko is asking, can you see the light?\"",
+      "en": "You stood up fast. You looked for her. \"Yes, there is,\" you said. \"Nico is asking, can you see the light?\"",
       "next": "d09"
     },
     "d09": {
