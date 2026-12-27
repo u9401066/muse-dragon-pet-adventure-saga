@@ -92,7 +92,7 @@
       "room": "guest-room",
       "when": "after",
       "talk": [
-        "窗臺上的小盆子，土裡鑽出一個彎彎的綠點。木牌上寫著：“Do not eat me.” 是寫給小龍看的。"
+        "窗臺上的小盆子，土還平平的，艾咪一天來看六次。木牌上寫著：“Do not eat me.” 是寫給小龍看的。"
       ]
     }
   ],
@@ -114,7 +114,7 @@
     {
       "object": "finn",
       "talk": [
-        "“Bean! B, e, a, n. Free word today!” 豆子這個字，今天不用錢。"
+        "“Bean! B, e, a, n. This word is free today!” 豆子這個字，今天不用錢。"
       ]
     }
   ],
@@ -204,8 +204,8 @@
     "a09": {
       "type": "line",
       "speaker": "finn",
-      "en": "English! I can read. One word, one coin.",
-      "text": "“English! I can read. One word, one coin.” 這是海語，我會讀。念一個字，收一枚銅幣。",
+      "en": "This is English! I can read it. One word costs one coin.",
+      "text": "“This is English! I can read it. One word costs one coin.” 這是海語，我會讀。念一個字，收一枚銅幣。",
       "next": "a10"
     },
     "a10": {
@@ -321,7 +321,7 @@
     "b03b": {
       "type": "narration",
       "en": "\"Small words. You know them!\" he says. He tries to show you \"the\" with his hands. He can't. So he gives you \"beans\" for free.",
-      "text": "芬恩看看你，再看看銅幣，把頭巾往後推。他說：“Small words. You know!” 這幾個小的，你本來就會。他指指自己，說 my，指指你，說 you，說到 the 的時候，兩手一攤，半天比不出來，最後自己笑了，免費送你一個 beans。",
+      "text": "芬恩看看你，再看看銅幣，把頭巾往後推。他說：“They are small words. You know them!” 這幾個小的，你本來就會。他指指自己，說 my，指指你，說 you，說到 the 的時候，兩手一攤，半天比不出來，最後自己笑了，免費送你一個 beans。",
       "next": "b04"
     },
     "b03c": {
@@ -586,8 +586,8 @@
     "d06": {
       "type": "line",
       "speaker": "finn",
-      "en": "You read it. You wrote it. No money. Good!",
-      "text": "“You read it. You wrote it. No money. Good!” 是你讀的，也是你寫的，不收錢。很好！",
+      "en": "You read it, and you wrote it. You don't have to pay me. Good job!",
+      "text": "“You read it, and you wrote it. You don't have to pay me. Good job!” 是你讀的，也是你寫的，不收錢。做得好！",
       "next": "d07"
     },
     "d07": {

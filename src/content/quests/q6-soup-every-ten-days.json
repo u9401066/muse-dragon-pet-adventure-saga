@@ -296,8 +296,8 @@
     "b07": {
       "type": "line",
       "speaker": "finn",
-      "en": "Nice soup. Hot soup. Why does nobody eat it?",
-      "text": "“Nice soup. Hot soup. Why does nobody eat it?” 湯很好，還很熱，為什麼不喝？",
+      "en": "This is nice soup, and it's still hot. Why does nobody eat it?",
+      "text": "“This is nice soup, and it's still hot. Why does nobody eat it?” 湯很好，還很熱，為什麼不喝？",
       "next": "b08"
     },
     "b08": {
@@ -539,8 +539,8 @@
     "d14": {
       "type": "line",
       "speaker": "finn",
-      "en": "Soap! I sold ten! Good day! Very good day!",
-      "text": "“Soap! I sold ten! Good day! Very good day!” 肥皂賣了十塊，今天真是好日子！",
+      "en": "I sold ten bars of soap! This is a very good day!",
+      "text": "“I sold ten bars of soap! This is a very good day!” 肥皂賣了十塊，今天真是好日子！",
       "next": "d15"
     },
     "d15": {
