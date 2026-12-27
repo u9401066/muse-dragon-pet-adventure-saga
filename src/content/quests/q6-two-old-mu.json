@@ -1,0 +1,954 @@
+{
+  "questId": "q6-two-old-mu",
+  "title": "雙橋到底有幾個老木",
+  "curriculum": [
+    "國 Ac-III-3",
+    "數 N-6-5",
+    "社 Ac-III-4"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "scale-tower",
+  "giver": "寇爾",
+  "note": "寇爾的簿子上又多了兩個老木，兩個都堅持自己是真的那一個。加上前面兩行，雙橋到底有幾個老木？",
+  "needs": [
+    "done:m6-one-list"
+  ],
+  "cast": {
+    "kober": "寇爾",
+    "bart": "巴特",
+    "joanna": "喬安",
+    "girl": "排隊的小女孩",
+    "big-beard": "大鬍子的大哥",
+    "cart-fixer": "修車的大叔",
+    "broom-mu": "賣掃把的老木",
+    "pan-mu": "賣畚箕的老木"
+  },
+  "beats": [
+    {
+      "object": "kober",
+      "at": "a01",
+      "until": "b01",
+      "objective": "寇爾寫到一半，把筆放下來，朝你招手。去看看他的簿子"
+    },
+    {
+      "object": "bart",
+      "at": "b01",
+      "until": "c01",
+      "objective": "巴特說，剛剛有一個老木來喝了兩次湯。去鍋子旁邊問清楚"
+    },
+    {
+      "object": "long-table",
+      "at": "c01",
+      "until": "d01",
+      "objective": "天亮了。把大家說的話排在長桌上，對一對時間"
+    },
+    {
+      "object": "straw-heap",
+      "at": "d01",
+      "until": "e01",
+      "objective": "喬安看見一個老木在乾草堆睡覺。去看看他還在不在"
+    },
+    {
+      "object": "mu-cart",
+      "at": "e01",
+      "objective": "兩個老木都說對方是假的。請他們到同一輛車子旁邊，把話說清楚"
+    }
+  ],
+  "adds": [
+    {
+      "id": "mu-cart",
+      "kind": "clue",
+      "sprite": "cart",
+      "name": "載竹子的車",
+      "at": [
+        8,
+        21
+      ],
+      "when": "before",
+      "talk": [
+        "車上一半是細細的竹枝，一半是剖開的竹片。都是竹子，不仔細看，會以為是同一個人的。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "kober",
+      "ending": "mu-ask-later",
+      "talk": [
+        "簿子邊邊那一欄，叫「還在問」。寫進去的人，湯照喝，位子照坐。昨天有三個，今天剩一個。",
+        "從前我守門，不清楚的人一律不讓他進來。現在想一想，我那時候也不知道自己擋了誰。"
+      ]
+    },
+    {
+      "object": "kober",
+      "ending": "mu-wait-with",
+      "talk": [
+        "簿子最前面多了一條規矩：「問清楚以前，陪他等。」昨天我陪一個人等了一碗湯的時間，他教我怎麼挑竹子。",
+        "從前我守門，叫人家在外面等。我從來沒有想過，我可以出去跟他一起等。"
+      ]
+    },
+    {
+      "object": "bart",
+      "talk": [
+        "那兩個老木現在一起來端湯，還會互相嫌對方喝得太慢。我問他們要不要用一個大碗，他們一起說不要。"
+      ]
+    },
+    {
+      "object": "queue-kid",
+      "talk": [
+        "我現在數人，不數帽子了。帽子會放在畚箕上面。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "三萬多個淑芬",
+    "kind": "word",
+    "text": "雙橋的兩個老木是編的，可是同一個名字很多人用，在臺灣是真的。內政部在二〇二三年公布過一次統計：全國名字叫「淑芬」的女生最多，有三萬一千八百七十九人；男生最多的是「家豪」，有一萬四千零三十八人。這樣的名字，大家開玩笑叫它「菜市場名」，意思是在菜市場喊一聲，會有好幾個人回頭。同一班有兩個人同名的時候，老師會加上座號，朋友會加上綽號，都跟寇爾想的是同一件事：名字一樣，人不一樣，要找一個別的地方來分。你的名字，是誰取的呢？",
+    "sketch": [
+      "掃把",
+      "畚箕",
+      "同一個名字",
+      "兩個人"
+    ],
+    "sources": [
+      "https://www.ris.gov.tw/info-liferay/app/channel/pressReleaseDetail/23303697"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "九月十九日傍晚。寇爾坐在量糧棚的長桌後面，替你寫後半本簿子。他寫得很慢，每寫一行，就抬頭看一眼對面的人，問完還會把那一行念給人家聽。你偷偷算過，他寫三行的時間，你可以寫五行。你的手還包著布，坐在旁邊，看得腳都麻了。",
+      "en": "It is the evening of September nineteenth, and Cole is writing the second half of the list. He looks up at each person and reads the line back to them. He is much slower than you were.",
+      "listen": "slower",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "可是他把筆放下來，朝你招手的時候，你的心還是跳了一下。你在這本簿子上已經錯過三十七次，漏過一家人。寇爾從來不罵人，他只會把手指放在紙上，等你自己看見。現在他的兩隻手，放在兩個不同的地方。",
+      "en": "Then he puts down his pen and waves at you, and your heart jumps. You already made thirty-seven mistakes in this book. Cole has one finger on one line, and one finger on another.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "這一行是中午寫的，這一行是剛剛寫的。你念念看。",
+      "en": "I wrote this line at noon, and I wrote that one just now. Please read them to me.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "第一〇二一行：「老木，雙橋，五人（真的那一個）。」第一〇八八行：「老木，雙橋，五人（真的那一個）。」連括號裡面的字都一樣，中間只隔了六十六行。你又念了一次，念到第二個「真的那一個」，小龍噗的一聲笑出來，口水噴在你的手背上。",
+      "en": "Line one thousand twenty-one says, \"Old Mu, Twin Bridges, five people, the real one.\" Line one thousand eighty-eight says exactly the same thing. The dragon laughs so hard that he wets your hand.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "兩個都是真的！那假的那一個在哪裡？",
+      "en": "They are both the real one! So where is the fake one?",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "括號裡的字，是他們自己要我加的。兩個人都很生氣，兩個人說的話也一樣：雙橋有人冒用他的名字，已經好多年了。",
+      "en": "They told me to add those words themselves. Both of them were angry, and both of them said that someone in Twin Bridges has been using his name for years.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "你忽然想起來，趕快把簿子往前翻。三百一十四行，賣掃把的老木，雙橋，五人。三百一十五行，賣畚箕的老木，雙橋，五人。那是你自己寫的，一行接著一行。你那時候還覺得自己很細心，連他們賣什麼都寫上去了。",
+      "en": "You remember something and turn back the pages. Line three hundred fourteen is an Old Mu who sells brooms, and the next line is an Old Mu who sells dustpans. You wrote both of them yourself.",
+      "listen": "brooms",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "所以一共有四行。……你寫的時候，看見的是兩個人，還是一個人來了兩次？",
+      "en": "So now there are four lines. When you wrote these two, did you see two men, or did one man come twice?",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "你張開嘴，想說當然是兩個人。你記得一把掃把靠在桌腳，掃把的毛掃到你的膝蓋，很癢。你記得有人說「老木」，你說「您剛才說過了」，那個人說「我哪有，我才剛到」。聲音呢？臉呢？你想了又想，只想得起一雙手，手指頭上都是竹子刮的細痕。",
+      "en": "You want to say, \"Two, of course.\" You remember a broom against the table, and a voice, and two hands with little cuts from bamboo. But you cannot remember any face at all.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "你那三天都沒有抬頭。連約拿都看出來了，所以才會來講第二次。你跟寇爾說，你不知道。說這三個字，比你想的還要難，說完以後，耳朵燙燙的。寇爾點點頭，他也沒有說沒關係，他把你旁邊的凳子拉近一點。",
+      "en": "You never looked up during those three days. \"I don't know,\" you say, and it is harder to say than you thought. Cole only nods and pulls your stool a little closer.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "big-beard",
+      "text": "四行？一行五個人，一個人兩袋。那不就是……四十袋！",
+      "en": "Four lines? That is five people a line, and two sacks each. That makes... forty sacks!",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "說話的是一位大鬍子的大哥，他本來在旁邊等著綁車子。四十這個數目，在這個廣場上不能亂說。一個星期以前，右邊那一堆就是少了四十袋，消息跑過繩子的時候，還變成四百袋。附近的人馬上全部轉過頭來，有兩個人把自己的袋子抱起來了。",
+      "en": "The man with the big beard should not have said that number here. Only last week, forty sacks disappeared from the tower. Everyone near the table turns around, and two people pick up their bags.",
+      "listen": "forty",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "line",
+      "speaker": "big-beard",
+      "text": "我是雙橋來的，我最清楚。我們雙橋只有一個老木，賣掃把的，就住在東橋旁邊。另外三行都是騙人的！看門的，你把它們塗掉就對了！",
+      "en": "I come from Twin Bridges, so I should know. We have only one Old Mu, and he sells brooms by the east bridge. The other three lines are lies, so just cross them out!",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "narration",
+      "text": "他說得那麼肯定，旁邊的人都在點頭。你也想趕快把這件事弄好。你拿起筆，沾了墨，想在三百一十五行上面先畫一條細細的線。可是你的手包著布，筆尖一滑，一大滴墨掉下去，把整個「木」字蓋住了，黑黑圓圓的一塊，還慢慢長大。",
+      "en": "He sounds so sure that you pick up your pen to draw a thin line through number three hundred fifteen. But your hand is still wrapped in cloth. A big drop of ink falls and covers the whole name.",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "……先不要塗。",
+      "en": "Please don't cross out anything yet.",
+      "next": "a16"
+    },
+    "a16": {
+      "type": "narration",
+      "text": "他說得太晚了。你拿袖子去吸，袖子黑了，那一塊也沒有變小。寇爾看著它，沒有嘆氣。他說，他守門的時候，有一次把一個人擋在外面，後來才知道是廚房新來的，人家手上那條魚都臭掉了。他說完，把筆從你手上拿過去，洗乾淨。",
+      "en": "He is too late. \"Once I kept a man outside the gate,\" Cole tells you, \"and he was only the new cook. The fish in his hands went bad.\" He takes your pen and washes it.",
+      "next": "a17"
+    },
+    "a17": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "雙橋我沒有去過。四行裡面有幾個人，我不知道，你也不知道，那位大哥……他說他知道。我們先去問看過的人。",
+      "en": "I have never been to Twin Bridges. I don't know how many men are in these four lines, and neither do you. Let's ask the people who really saw them.",
+      "next": "a18"
+    },
+    "a18": {
+      "type": "narration",
+      "text": "話還沒有說完，煮湯的棚子那邊就吵起來了。巴特的聲音本來就大，現在更大，整個廣場都聽得見他在喊：「你喝過了！你剛剛才喝過！湯還是我舀的！」另外一個聲音喊回來：「我哪有！我現在才來！」",
+      "en": "Before he can finish, there is shouting from the soup shed. \"You already had your soup! I filled your bowl myself!\" Bart yells. \"I did not! I just got here!\" yells another voice.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "你跑到鍋子旁邊的時候，那個人已經走了。巴特一手拿著長木勺，一手扠腰，圓圓的肚子氣得一上一下。他說，天剛要黑的時候，有一個老木來喝湯，喝了一碗半，誇他芋頭煮得鬆。過不了多久，同一個老木又來排隊，還說自己今天連一滴水都沒有喝。",
+      "en": "When you get there, the man is already gone. Bart says an Old Mu came for soup before dark, and he liked it very much. Then the same Old Mu came again and said he had not eaten all day.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "我跟他說，你喝過了。他說，喝過的是假的。我就問啊，那你是誰？他說，我是真的！湯也不喝，就這樣走掉了！",
+      "en": "I told him he already ate, and he said the one who ate was a fake. So who are you? I asked him. He said, \"I'm the real one!\" Then he walked off without any soup!",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "更奇怪的還在後面。第一個老木在車子那邊聽說有人冒充他，氣得說，事情弄清楚以前，他再也不來端湯。一個只喝了一碗半，一個一口也沒有喝到，兩個都很有志氣，兩個都說自己住在「車子那邊」。廣場上的車子，有一百多輛。",
+      "en": "It gets even stranger. The first Old Mu heard about this, and now he says he will not come for soup again until it is clear. One of them had a bowl and a half, and the other had nothing. Both of them are sleeping \"over by the carts,\" and there are more than a hundred carts.",
+      "listen": "stranger",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "我看見了。他戴一頂灰色的帽子，帽子上有補一塊布。",
+      "en": "I saw him! He has a gray hat with a patch on it.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "對！第一個也是灰帽子！",
+      "en": "Yes! The first one had a gray hat, too!",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "第二個也是啊。……今天那邊有一個人在賣帽子，三個銅板一頂，全部都是灰色的，全部都有補過。我數到十九頂。",
+      "en": "So did the second one. A man was selling hats there today, and they were all gray, and they all had patches. I counted nineteen of them.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "巴特把木勺插回鍋子裡，插得太用力，湯濺到他的圍裙上。他從架子上拿下兩個碗，裝了兩碗滿滿的湯，蓋上蓋子，排在你和寇爾面前。熱氣從蓋子旁邊跑出來，聞得到洋蔥跟芋頭。小龍的脖子伸得好長，希爾薇用一根手指把牠推回去。",
+      "en": "Bart fills two bowls to the top, covers them, and puts them in front of you and Cole. You can smell onion and taro. The dragon stretches his neck, and Sylvie pushes it back with one finger.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "我煮了一輩子的湯，沒有讓人餓著睡覺過。可是你們那本簿子要是說他們騙人，我明天就要被大家罵。你們說，這兩碗給不給？",
+      "en": "I have cooked all my life, and nobody goes to sleep hungry near my pot. But if your book says they are lying, people will shout at me tomorrow. So do I give them these bowls or not?",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "後面還有好多人在排隊，大家都不說話了，連碗也不敲了。你看得出來，有些人想看你怎麼說，有些人肚子也很餓。要是只有一個老木，他今天晚上就多喝了一碗。要是有兩個，就有一個人被當成騙子，還餓著肚子。",
+      "en": "Everyone in line is watching you now. If there is only one Old Mu, he will get an extra bowl tonight. But if there are two of them, then an honest man is called a liar and goes to bed hungry.",
+      "listen": "honest",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "choice",
+      "prompt": "寇爾也看著你。他沒有要替你決定的意思。",
+      "options": [
+        {
+          "text": "「兩碗都先給。弄錯了，我去跟大家說。」",
+          "next": "b11a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-old-mu-give"
+            }
+          ]
+        },
+        {
+          "text": "「兩碗先溫著，誰也不要罵。我們去陪他們等。」",
+          "next": "b11b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-old-mu-wait"
+            }
+          ]
+        }
+      ]
+    },
+    "b11a": {
+      "type": "narration",
+      "text": "排在第三個的太太說這樣不公平，你的手心都是汗，可是你沒有把話收回來。巴特把袖子捲起來，說好，那就給，要罵連他一起罵。你說，要是真的弄錯，你明天站到石頭上，自己跟大家說是你決定的。寇爾在簿子的邊邊畫了一條直線，隔出窄窄的一欄，在最上面寫了三個字：「還在問」。",
+      "en": "\"That's not fair,\" says a woman in line. Your hands are wet, but you do not take it back. \"If I am wrong, I will tell everyone tomorrow that it was me,\" you say. Cole makes a new column in the book and calls it \"still asking.\"",
+      "next": "b12a"
+    },
+    "b12a": {
+      "type": "narration",
+      "text": "小女孩一手一碗，幫你送到車子那邊去。車子太多了，她就一輛一輛問：「請問有沒有真的老木？」問到第七輛有人答應，問到第十五輛又有人答應。天黑了，她只看得見兩頂灰帽子，說話的聲音都悶悶的。她說，兩個人都說了謝謝，也都說了「叫那個假的不要喝」。",
+      "en": "The little girl takes the bowls to the carts. \"Is there a real Old Mu here?\" she asks at each one. Two gray hats say yes. Both say thank you, and both say, \"Don't give any to the fake one!\"",
+      "next": "b13a"
+    },
+    "b13a": {
+      "type": "narration",
+      "text": "第二天一早，兩個碗都放在巴特的架子上，洗得很乾淨。一個碗的邊邊，綁了一枝細細的竹枝，綁成小刷子的樣子，可以拿來刷鍋底。另外一個碗，放在一片編得很密的小竹墊上。巴特拿著刷子跟竹墊，看了半天，也不知道要不要繼續生氣。",
+      "en": "The next morning, both bowls are back and very clean. One has a tiny brush tied to it, made of thin bamboo. The other one is sitting on a small bamboo mat. Bart cannot decide if he is still angry.",
+      "next": "c01"
+    },
+    "b11b": {
+      "type": "narration",
+      "text": "寇爾想了一下，說他可以。他守了十六年的門，都是叫人家在外面等，從來沒有走出去陪過。巴特把兩碗湯放回爐子邊，蓋子蓋好。你跟寇爾分頭走，一輛車一輛車地問，問到腳都痠了，才在兩個離得很遠的地方，各找到一頂灰帽子。",
+      "en": "Cole says he can do that. He made people wait outside a gate for sixteen years, but he never went out to wait with them. You each take one side of the camp, and at last each of you finds a gray hat.",
+      "next": "b12b"
+    },
+    "b12b": {
+      "type": "narration",
+      "text": "你陪的那一個不肯說話，坐在車子後面，手一直沒有停，把竹枝一把一把捆起來，捆得很緊。等到巴特的第三鍋都見底了，他才說，你坐的地方會漏水，過來一點。寇爾回來的時候，袖子上黏著細細的竹絲。他說他那一個也不說話，手也沒有停。",
+      "en": "Your man will not talk. He only ties thin bamboo sticks together, very tightly, all evening. When Cole comes back, there are bamboo hairs on his sleeve. \"Mine did not talk, either,\" he says, \"and his hands never stopped.\"",
+      "next": "b13b"
+    },
+    "b13b": {
+      "type": "narration",
+      "text": "後來你們把溫著的湯端過去，說這碗不算誰騙誰的，是等人的時候喝的。兩個人都喝了。第二天早上，寇爾在簿子最前面寫了一條新的規矩：「問清楚以前，陪他等。」寫完，他看著這行字，又加了三個字：「我也去。」",
+      "en": "Later, you bring them the warm soup. \"This is not for the real one or the fake one,\" you say. \"It is for waiting.\" The next morning, Cole writes a new rule in the front of the book: \"Until we know, wait with them.\"",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "九月二十日早上，你把長桌擦乾淨。巴特、修車的大叔、喬安，還有那個數帽子的小女孩，昨天傍晚都看過老木，寇爾一個一個去問，把他們說的話寫在一張紙上。他寫的時候不加自己的意見，連人家說「我也不知道啦」都照寫。",
+      "en": "It is the morning of September twentieth. Four people saw an Old Mu yesterday evening, and Cole asked them all about it. He wrote down exactly what they said, even when they said, \"Oh, I don't really know.\"",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "cart-fixer",
+      "text": "我就是照實說啊。老木人很好，他幫我掃車底下的泥，掃得比我太太還乾淨。這種人怎麼會騙糧？",
+      "en": "I only said what I saw. Old Mu is a good man, and he swept under my cart better than my wife does. Why would he steal grain?",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "大鬍子的大哥也來了，他後面還跟著一個瘦瘦的男人，也是雙橋人。兩個人本來站在一起，一聽見對方說的話，就各往旁邊挪了一大步，好像站在旁邊的人身上有味道。寇爾把他們說的也寫上去，請你從頭念一次。",
+      "en": "The man with the big beard comes back with a thin man, who is from Twin Bridges, too. When they hear each other's words, they each take one big step away. Cole adds their words to the paper.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "昨天傍晚，誰在哪裡看見老木",
+      "text": "（寇爾問，寇爾寫。沒有替他們改。）\n\n【巴特】在煮湯的棚子，廣場最東邊。\n「天快黑了，我看不清楚鍋底，正要喊人拿燈，塔門那盞大燈就亮了。燈亮的時候，他正把碗伸過來，灰帽子，手很粗。我說來得好，看得見了。他喝了一碗半。」\n\n【修車的大叔】在量糧棚，廣場最西邊。\n「他拿掃把幫我掃車子底下的泥。本來掃好了，後來塔門的燈一亮，他說，這樣看清楚了，還有，就蹲下去再掃一次。灰帽子。我們一邊掃一邊聊，聊今年竹子長蟲。他說今天好倒楣，去到哪裡都有人說他來過了。」\n\n【喬安】在塔門口。\n「大燈是我點的。每天點燈以前，我會先往廣場看一圈，看看有沒有人睡在路中間。我看見乾草堆那邊有人睡著了，灰帽子蓋在臉上，旁邊的人說那是老木的位子。睡得很熟，打呼打得好大聲。」\n\n【數帽子的小女孩】在排隊的木牌旁邊。\n「老木在看木牌。他的碗掛在腰上，碗邊還黏著一塊芋頭。他看完字，把芋頭吃掉，就往車子那邊走了。灰帽子，當然是灰帽子。」\n\n【東橋來的大鬍子】\n「雙橋只有一個老木，住東橋，賣掃把。我從小買到大。」\n\n【西橋來的瘦子】\n「雙橋只有一個老木，住西橋，賣畚箕。我家用的就是他的，用了十二年，只換過一次邊。」\n\n【我問：東橋到西橋多遠？】\n大鬍子說：「要翻一個坡，走大半天。沒有事誰要過去？」\n瘦子說：「我三十年沒去過東橋了。那邊的人講話都很大聲。」\n\n【我又問：你們怎麼知道，另外一邊沒有老木？】\n大鬍子說：「沒有聽說過啊。」\n瘦子說：「有的話，一定會有人告訴我。」",
+      "questions": [
+        {
+          "id": "q6-two-old-mu-p01-1",
+          "level": "infer",
+          "prompt": "四個人都說看見了老木。可是有一件事，四個人都沒有說到，是哪一件？",
+          "choices": [
+            "他戴的是什麼帽子",
+            "他那時候在做什麼",
+            "他的臉長什麼樣子",
+            "他人在哪一個地方"
+          ],
+          "answer": 2,
+          "explanation": "帽子、地方、在做什麼，四段都有。臉卻一段也沒有寫，乾草堆那一個，帽子還蓋在臉上。他們認的是灰帽子和一雙粗手，並沒有認臉。"
+        },
+        {
+          "id": "q6-two-old-mu-p01-2",
+          "level": "infer",
+          "prompt": "塔門的燈亮起來的那一刻，巴特和修車的大叔都看見了老木。從這兩段話，最多可以確定什麼？",
+          "choices": [
+            "老木跑得很快，兩邊都去了",
+            "那時候至少有兩個人被叫做老木",
+            "他們兩個裡面，一定有一個人說謊",
+            "老木先掃完地，才去喝湯"
+          ],
+          "answer": 1,
+          "explanation": "一個在廣場最東邊，一個在最西邊，同一刻，一個人不可能在兩個地方。兩個證人說的都說得出細節，沒有理由說誰說謊，只能確定那時候至少有兩個人。"
+        },
+        {
+          "id": "q6-two-old-mu-p01-3",
+          "level": "interpret",
+          "prompt": "大鬍子和瘦子都說「只有一個」，說的卻不是同一個人。最說得通的解釋是哪一個？",
+          "choices": [
+            "兩個人各認識自己那邊的，沒有去過另一邊",
+            "兩個人串通好，想要多領一點糧",
+            "雙橋其實沒有人叫做老木",
+            "老木在東橋賣掃把，搬到西橋改賣畚箕"
+          ],
+          "answer": 0,
+          "explanation": "兩座橋中間要「走大半天」，瘦子還說他「三十年沒去過東橋」。他們說的都是自己看得見的那一邊，只是把「我只認識一個」說成了「只有一個」。"
+        }
+      ],
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "你把四個地方畫在桌上，鍋子，車子，乾草堆，還有木牌。喬安看完就點燈，睡得那麼熟的人不會一下子跑到別處，所以燈亮的時候，四個地方都有一頂灰帽子。你的心跳得好快。簿子上是四行，人也是四個，這樣就全部對起來了！",
+      "en": "You draw four places on the table: the pot, the carts, the straw, and the wooden board. Joanna lit the lamp right after she saw the sleeping man, so he was still there. That makes a gray hat in every place. Four lines and four men! It all fits, and your heart beats fast.",
+      "listen": "fits",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "四個老木！雙橋的人好懶喔，取一個名字，大家一起用。",
+      "en": "Four Old Mus! The people in Twin Bridges are so lazy. They made one name, and everybody uses it.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "big-beard",
+      "text": "四個？我住在那裡四十年，我會不知道有四個？",
+      "en": "Four? I have lived there for forty years. How could I not know about four of them?",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "寇爾沒有說對，也沒有說不對。他把那張紙轉過來，推到你面前，手指點了點你剛才畫的那四個圈，問你一句話：「燈亮的時候。每一個人都是這樣說的嗎？」你本來要說是，話到嘴邊，又把紙拿起來，一個人一個人重新讀。",
+      "en": "Cole does not say yes or no. He turns the paper around and asks you one question. \"Did every one of them say it was when the lamp came on?\" You start to say yes. Then you read the paper again.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "choice",
+      "prompt": "重讀一次以後，哪一個圈可以先拿掉？",
+      "options": [
+        {
+          "text": "小女孩看見的那一個。她沒有說是什麼時候",
+          "next": "c09a"
+        },
+        {
+          "text": "修車的大叔看見的那一個。他們只是在聊天",
+          "next": "c09b"
+        }
+      ]
+    },
+    "c09a": {
+      "type": "narration",
+      "text": "你去問小女孩。她說，那時候燈早就亮了，不然她怎麼看得見芋頭。你用手指在桌上從鍋子走到木牌，很近。喝完湯的老木把碗掛回腰上，走過去看牌子，一點也不奇怪。那塊芋頭就是巴特鍋子裡的。這兩個圈，是同一個人。",
+      "en": "You ask the girl. The lamp was already on, she says, or how could she see the taro? So the man at the board had just come from Bart's pot. Those two circles are the same man.",
+      "next": "c10"
+    },
+    "c09b": {
+      "type": "narration",
+      "text": "寇爾請你再念一次。「塔門的燈一亮，他說，這樣看清楚了。」大叔說得很明白，時間拿不掉。你往下找，才看見小女孩那一段根本沒有提到燈。你去問她，她說燈早就亮了，不然她怎麼看得見芋頭。喝完湯的人走去看木牌，那是同一個人。",
+      "en": "You read the cart man's words again, and he does talk about the lamp. But the girl never said a word about it! You ask her, and she says the lamp was already on. So the man at the board had just come from the pot.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "小女孩又想起來，那個老木走掉以後，她才聽見巴特在喊「你喝過了」。你把一個圈擦掉，桌上留下灰灰的一塊，四個變成三個。大鬍子的大哥不說話了，他看著最西邊那個圈，瘦子看著最東邊那個圈。他們兩個往中間挪了半步，自己都沒有發現。",
+      "en": "The girl remembers one more thing. That man walked away first, and only after that did she hear Bart shouting. You wipe one circle off the table, so four men become three. The two men from Twin Bridges are quiet now. They each move half a step closer, but they do not notice it.",
+      "listen": "wipe",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "order",
+      "prompt": "把昨天傍晚的事排出先後，看看第二個來要湯的人，是從哪裡來的",
+      "items": [
+        "喬安往廣場看一圈，乾草堆那邊有人在睡覺",
+        "塔門的燈亮了，東邊有人伸出碗，西邊有人說「看清楚了」",
+        "喝過湯的老木走到木牌前面，碗邊黏著一塊芋頭",
+        "又有一個老木來排隊，說他今天連一滴水都沒喝"
+      ],
+      "hint": "先找點燈以前，再找燈一亮。最後兩件，想想小女孩先看見、後聽見什麼",
+      "explanation": "小女孩先看見喝過湯的老木走掉，後來才聽見巴特在喊。所以後來排隊的，是在量糧棚掃完地的那一個。他說他還沒有喝，說的是真話。",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "line",
+      "speaker": "cart-fixer",
+      "text": "啊，對！他掃完地，說肚子餓，要去喝湯。我還跟他說，今天有芋頭！",
+      "en": "Oh, that's right! He finished sweeping, and he said he was hungry. I even told him there was taro today!",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "narration",
+      "text": "你把這一句話也寫上去。昨天晚上被巴特喊「你喝過了」的那個人，掃了一個傍晚的地，一口湯都沒有喝到，還被人當成騙子。巴特不在這裡，可是你想到他等一下聽見會是什麼表情，就覺得最好由寇爾去說。寇爾想了想，說他們兩個一起去。",
+      "en": "You write that down, too. The man Bart yelled at last night had worked all evening, and he had not had one drop of soup. Someone will have to tell Bart. \"We will go together,\" says Cole.",
+      "listen": "drop",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "joanna",
+      "text": "要是有人在乾草堆睡到現在，都沒有起來吃早餐……我覺得，我們應該先去看看他。",
+      "en": "If that man has been sleeping since last night, and he did not even get up for breakfast... I think we should go and check on him.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "喬安說完，大家都用跑的。乾草堆在廣場的西邊，草已經重新攏過了，高高的一堆。灰帽子還在那裡，蓋在一張看不見的臉上，底下是寬寬的肩膀，圓圓的肚子，用一條舊毯子蓋著。帽子底下傳出來的聲音，呼，嚕，呼，嚕，很有精神。",
+      "en": "Everyone runs to the straw. The gray hat is still there. Under it you can see wide shoulders and a round belly, covered with an old blanket. And yes, something is snoring very loudly.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "老木師傅？……老木師傅，早安。天亮了。",
+      "en": "Mister Mu? Good morning, Mister Mu. The sun is up.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "沒有回答，打呼也沒有停。希爾薇蹲下來，先說了一聲「對不起」，才伸手去搖他的肩膀。肩膀發出喀啦喀啦的聲音。她嚇了一跳，把毯子拉開，肩膀掉下來了，是一個畚箕。肚子也掉下來了，是三個疊在一起的畚箕。",
+      "en": "There is no answer. \"Excuse me,\" says Sylvie, and she touches his shoulder. It makes a dry, cracking sound. She pulls off the blanket, and the shoulder falls down. It is a dustpan! The belly is three more dustpans.",
+      "listen": "dustpan",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "大家都不敢動。小龍躲在寇爾後面，只露出一隻眼睛，問老木是不是壞掉了。這時候打呼的聲音從畚箕後面傳出來，還是呼，嚕，呼，嚕。希爾薇把草撥開，草裡面躺著那隻叫大黃的狗，四隻腳朝天，睡得嘴巴都歪了。",
+      "en": "Nobody moves. \"Is Old Mu broken?\" asks the dragon. But the snoring still goes on. Sylvie opens the straw, and there is the yellow dog, on his back, with four feet in the air.",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "joanna",
+      "text": "……我昨天晚上，還怕吵醒他，走路踮著腳尖。",
+      "en": "Last night I walked past on the tips of my toes, because I did not want to wake him up.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "三個減一個。剩兩個！老木愈來愈少了，我們要趕快，不然等一下就沒有了！",
+      "en": "Three minus one is two! There are fewer and fewer Old Mus. We have to hurry, or soon there will be none at all!",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "你笑得蹲在地上。笑完，你想到桌上那本簿子。四個減一個，減一個，是兩個，一個在最東邊喝湯，一個在最西邊掃地。所以你的那兩行沒有寫錯，三百一十四行是一個人，三百一十五行也是一個人。你終於有兩行是對的，其中一行，你昨天親手把它塗黑了。",
+      "en": "You laugh until you have to sit down. Then you think about the book. There really are two men, so your two lines were right after all. And yesterday you covered one of them with ink.",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "廣場另外一邊有人尖叫。長桌旁邊的人都跳開了，墨水瓶倒在地上，簿子自己翻開來，紙頁啪啦啪啦響。三百一十五行那一塊黑黑圓圓的墨，從紙上站了起來，長出兩隻手，一把抓住旁邊人的袖子，抓到誰，誰的袖子就黑一塊。",
+      "en": "Someone screams on the other side of the square. The black spot on line three hundred fifteen is standing up from the page! It has two hands, and it leaves ink on everyone it touches.",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "是昨天那個字。它本來好好的在那一行裡面，是我們說它是假的，還把它蓋住了。……不要拿布去擦牠，牠最怕的就是這個。",
+      "en": "It is the word from yesterday. It was sitting in its own line, and we called it a fake and covered it up. Don't use the cloth. That is what it fears most.",
+      "next": "b1"
+    },
+    "b1": {
+      "type": "battle",
+      "foe": "ink-wraith",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "牠的真名回來了。牠變小，變薄，最後縮成一個端端正正的「木」字，自己走回簿子上，在三百一十五行躺下來。周圍還留著一圈淡淡的墨印，怎麼樣也去不掉。寇爾說不用去了，他在旁邊寫：「這裡塗錯過。九月十九日，塗的人知道了。」",
+      "en": "Its true name comes back. It gets smaller and thinner until it is just one neat word, and it lies down in its own line again. A light ring of ink stays on the page. \"We crossed this out by mistake,\" Cole writes next to it.",
+      "listen": "mistake",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "你看著那圈墨印，心裡還有一件事卡住。人是兩個，沒有錯。可是為什麼他們兩個都要再來登記一次，還要寫「真的那一個」？寇爾也在想。他說，是他自己問的。昨天有人來，他說「老木寫過了」，那個人的臉馬上就紅了，說：「誰寫的？」",
+      "en": "One thing still does not fit. Why did both of them come back and write \"the real one\"? Cole thinks about it. \"I told each of them that Old Mu was already on the list,\" he says. \"And each of them asked me, 'Who wrote that?'\"",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "我以為我在幫他們省時間。原來我是在跟他們說，有人偷了你的名字。",
+      "en": "I thought I was saving them time. But I was really telling them that someone stole their name.",
+      "next": "d16"
+    },
+    "d16": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那你去跟他們說啊，說沒有人偷。你說完，我們就可以去吃飯了。",
+      "en": "Then go and tell them that nobody stole it. After you say that, we can all go and eat.",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "narration",
+      "text": "可是外面已經等不及了。昨天晚上大鬍子那一句「四十袋」，過了一個晚上，早就跑到繩子最後面去了，跑回來的時候變成「老木偷了四十袋」。一大群人站在量糧棚前面，有人的袋子又抱在胸前。大鬍子站在最前面，臉色不太好看。",
+      "en": "But outside, people cannot wait any longer. Last night's \"forty sacks\" went all the way down the line, and it came back as \"Old Mu stole forty sacks.\" The man with the beard stands in front, and he does not look happy.",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "line",
+      "speaker": "big-beard",
+      "text": "我沒有說他偷，我是說……唉，大家問我，我就再說一遍。你聽聽看，哪裡不對，你告訴我。",
+      "en": "I never said he stole anything. I only said... oh, well. I'll say it all again, and you tell me where I am wrong.",
+      "next": "x03"
+    },
+    "x03": {
+      "type": "testify",
+      "speaker": "big-beard",
+      "prompt": "大鬍子把他想的從頭說一遍。哪幾句站不住？拿出寇爾記的話。",
+      "claims": [
+        {
+          "text": "昨天塔門的燈一亮，有一個老木正在鍋子旁邊等湯。"
+        },
+        {
+          "text": "他接過湯，就跑去量糧棚掃地，所以那兩個人看見的是同一個。",
+          "evidence": "fixer",
+          "reply": "……也是燈一亮。從最東邊到最西邊，誰也跑不了那麼快。"
+        },
+        {
+          "text": "雙橋從東橋到西橋，一共只有一個老木。",
+          "evidence": "thin",
+          "reply": "……原來你家用的是另外一個人做的畚箕。你怎麼不早講？"
+        },
+        {
+          "text": "他們兩家要是都是真的，一共就是十個人，二十袋，沒有多領。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "bart",
+          "title": "巴特說的",
+          "quote": "燈亮的時候，他正把碗伸過來，灰帽子，手很粗。"
+        },
+        {
+          "id": "fixer",
+          "title": "修車的大叔說的",
+          "quote": "後來塔門的燈一亮，他說，這樣看清楚了，還有，就蹲下去再掃一次。"
+        },
+        {
+          "id": "thin",
+          "title": "西橋的瘦子說的",
+          "quote": "雙橋只有一個老木，住西橋，賣畚箕。"
+        },
+        {
+          "id": "girl",
+          "title": "小女孩說的",
+          "quote": "老木在看木牌。他的碗掛在腰上，碗邊還黏著一塊芋頭。"
+        }
+      ],
+      "next": "d15"
+    },
+    "d15": {
+      "type": "narration",
+      "text": "大鬍子把四句話想完，自己轉過身去，對著後面那一大群人喊：「沒有四十袋！是我算錯！」他喊得真的很大聲，連塔頂的窗戶都有人探出頭來。前面的人把話往後傳，你一路聽著，傳到最後一圈，還是「沒有四十袋」，這一次沒有變。",
+      "en": "The man with the beard thinks it over. Then he turns around and shouts, \"There are no forty sacks! I was wrong!\" You listen as the words go down the line. This time, they do not change on the way.",
+      "listen": "wrong",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "中午，你請兩個老木到同一輛車子旁邊來。兩個人從兩邊走過來，看見對方，一起停住。一樣高，一樣的灰帽子，手指頭上一樣都是竹子刮的細痕。只有臉完全不像，一個臉長，一個臉圓。大鬍子跟瘦子各站在自己的老木後面，也不說話了。",
+      "en": "At noon, you ask both men to come to the same cart. They stop at the same time and stare. They have the same height, the same gray hat, and the same little cuts on their hands. Only their faces are different.",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "line",
+      "speaker": "broom-mu",
+      "text": "就是你！二十年了，我總算看到你長什麼樣子了！",
+      "en": "So it's you! After twenty years, I finally get to see your face!",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "line",
+      "speaker": "pan-mu",
+      "text": "這句話應該是我說的吧？你用我的名字，還賣那種會掉毛的掃把！",
+      "en": "Hey, that's my line! You use my name, and then you sell brooms that lose their hair!",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "line",
+      "speaker": "broom-mu",
+      "text": "我的掃把才不會掉毛！……是掉一點點，新的才會。",
+      "en": "My brooms do not lose their hair! Well, only a little, and only when they're new.",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "narration",
+      "text": "吵起來了。他們吵的方式很特別，一個人說一件事，另外一個人就張大眼睛，說：「那個是你？」說到第三次，希爾薇跟寇爾要了兩張紙，請他們先不要吵，各自把這二十年碰到的怪事寫下來。兩個人背對背坐在車子兩邊，寫得很用力。",
+      "en": "They argue in a very strange way. Each time one of them tells a story, the other one says, \"That was you?\" So Sylvie gives them two pieces of paper. \"Please write down every strange thing that happened,\" she says.",
+      "listen": "argue",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "兩個老木的怪事",
+      "text": "【賣掃把的老木寫的】　東橋，五口人\n\n一、大女兒八歲那年，有人送來六個紅蛋，恭喜我家女兒滿月。我說她八歲了。送的人說，不要客氣。蛋很好吃。\n\n二、每年下霜以前，鐵匠都來問我，十二個畚箕好了沒有。我說我不做畚箕。他說，好啦，知道你忙，慢慢來。\n\n三、前年去剪頭髮，師傅說，你不是昨天才剪過？他說完看看我的頭，自己也很害怕。\n\n四、市集上有人塞給我一頂小孩的帽子，說：「上次你掉的。」我家沒有那麼小的孩子。帽子我還留著，藍色的。我每年都帶去市集，想還給他，每年都碰不到那個人。\n\n【賣畚箕的老木寫的】　西橋，五口人\n\n一、有人拿一把禿掉的掃把來找我，要我賠。我連一把掃把都沒有賣過。我賠了他三個銅板，因為他一直站在門口。\n\n二、鐵匠說好要十二個畚箕，我做好了，他一直沒有來拿。每年都這樣。我太太把畚箕拿去種蔥，現在我家門口有一整排蔥。\n\n三、小女兒滿月，岳母說她有送六個紅蛋。我說沒有收到。她說有。我們兩個，為了這六個蛋，三年沒有說話。\n\n四、我去市集，有一位不認識的太太瞪我，從街頭瞪到街尾。後來我才聽賣菜的說，她是在等我跟她打招呼。我又不認識她，要打什麼招呼？\n\n【寫到最後，兩個人各加了一行】\n掃把老木：瞪你的那個人，是我太太。她回家問我，為什麼在街上假裝不認識她。我說我一整天都在家裡，她不信。\n畚箕老木：小女兒的帽子，是藍色的，我太太織的。她哭了一個晚上。",
+      "glossary": [
+        {
+          "word": "禿",
+          "meaning": "毛掉光了"
+        },
+        {
+          "word": "岳母",
+          "meaning": "太太的媽媽"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q6-two-old-mu-p02-1",
+          "level": "infer",
+          "prompt": "掃把老木收到的東西裡，哪兩樣本來是要給畚箕老木家的？",
+          "choices": [
+            "三個銅板和一把禿掉的掃把",
+            "十二個畚箕和門口的一整排蔥",
+            "六個紅蛋和十二個畚箕",
+            "六個紅蛋和藍色的小帽子"
+          ],
+          "answer": 3,
+          "explanation": "兩張紙要對著看。岳母送的六個紅蛋，畚箕老木說沒有收到，掃把老木說很好吃；藍色的小帽子，是畚箕老木的太太織給小女兒的，掃把老木一直留著。"
+        },
+        {
+          "id": "q6-two-old-mu-p02-2",
+          "level": "infer",
+          "prompt": "鐵匠每年都弄錯同一件事。他弄錯的地方是什麼？",
+          "choices": [
+            "他把畚箕說成了掃把，所以東西一直做錯",
+            "他跟西橋的老木訂，卻跑去問東橋的老木",
+            "他忘了自己去年已經付過錢，每年都再訂一次",
+            "他記錯了下霜的日子，去的時候人家還沒做好"
+          ],
+          "answer": 1,
+          "explanation": "畚箕老木說「鐵匠說好要十二個畚箕，我做好了，他一直沒有來拿」，掃把老木說「鐵匠都來問我」。他每年都去東橋問，做好的畚箕一直留在西橋。"
+        },
+        {
+          "id": "q6-two-old-mu-p02-3",
+          "level": "infer",
+          "prompt": "兩張紙對起來，哪一件事讓一家人不說話最久？",
+          "choices": [
+            "剪頭髮的師傅認錯人",
+            "市集上沒有打招呼",
+            "禿掉的掃把要人家賠",
+            "六個紅蛋送錯了地方"
+          ],
+          "answer": 3,
+          "explanation": "六個蛋送到了掃把老木家，畚箕老木的岳母說有送，他說沒收到，「三年沒有說話」。別的怪事，文章裡都沒有說鬧了那麼久。"
+        },
+        {
+          "id": "q6-two-old-mu-p02-4",
+          "level": "interpret",
+          "prompt": "兩個老木這二十年，各自以為是怎麼一回事？",
+          "choices": [
+            "以為對方很有錢，想要找他合夥做生意",
+            "以為雙橋的人都喜歡跟老實人開玩笑",
+            "以為自己記性愈來愈差，什麼事都忘了",
+            "以為有人冒用自己的名字，害自己倒楣"
+          ],
+          "answer": 3,
+          "explanation": "兩個人都要寇爾加上「真的那一個」，又都說有人冒用他的名字。紙上的怪事，每一件都讓他們更相信有個假的人。"
+        }
+      ],
+      "next": "e06"
+    },
+    "e06": {
+      "type": "narration",
+      "text": "兩個人交換紙，低頭讀對方的。大家等著看誰先生氣。掃把老木讀到第三條，不動了。他把紙放在膝蓋上，兩隻手在褲子上擦了擦。他說，那六個蛋是他吃的，一個人吃了四個，太太跟大女兒一人一個。他抬頭看著對面的人，下巴一直抖。",
+      "en": "They trade papers and read. Everyone waits to see who will get angry first. The broom seller stops at number three. \"I ate those eggs,\" he says slowly. \"I ate four of them all by myself.\"",
+      "next": "e07"
+    },
+    "e07": {
+      "type": "line",
+      "speaker": "broom-mu",
+      "text": "三年啊……。我那時候還跟太太說，真好，不知道是誰這麼客氣。",
+      "en": "For three whole years... And I told my wife, \"How nice! I wonder who is being so kind to us.\"",
+      "next": "e08"
+    },
+    "e08": {
+      "type": "line",
+      "speaker": "pan-mu",
+      "text": "你太太瞪我那一次，我回家想了三天。我還去問人家，我是不是長得很討厭。",
+      "en": "When your wife stared at me, I worried about it for three days. I even asked people if I had an ugly face.",
+      "next": "e09"
+    },
+    "e09": {
+      "type": "narration",
+      "text": "有人先笑了，是瘦子。他笑得靠到大鬍子身上，大鬍子也在笑，鬍子一抖一抖。後來兩個老木也笑了，一邊笑一邊吵，吵那個禿掉的掃把是不是買很多年了，用太久當然會禿。掃把老木從車上挑了一把最密的，塞給對面的人。",
+      "en": "The thin man laughs first, and then the man with the beard. Then both Old Mus are laughing and arguing at the same time. The broom seller takes his best broom and pushes it into the other man's hands.",
+      "next": "e10"
+    },
+    "e10": {
+      "type": "line",
+      "speaker": "broom-mu",
+      "text": "蛋我還不出來了，賠你一把掃把。不會掉毛的。……會掉一點點。",
+      "en": "I can't give you back the eggs, so take this broom. It won't lose any hair. Well, maybe a little.",
+      "next": "e11"
+    },
+    "e11": {
+      "type": "line",
+      "speaker": "pan-mu",
+      "text": "那我賠你什麼？你又沒有欠我……等一下，你家用什麼裝灰塵？",
+      "en": "Then what should I give you? You don't owe me any... Wait a minute. What do you use to pick up the dust?",
+      "next": "e12"
+    },
+    "e12": {
+      "type": "narration",
+      "text": "掃把老木說，用一塊木板，鏟起來，常常漏掉一半。畚箕老木說，他家掃地用的是一把舊的葉子，掃不到牆角。兩個人看著手上的掃把，再看著車上那一排畚箕，都沒有說話。小龍的眼睛愈睜愈大，好像有什麼東西就要從牠的嘴巴裡跳出來。",
+      "en": "The broom seller uses an old board, and half of the dust falls off. The dustpan seller sweeps his house with a bunch of leaves. They look at the broom, and then they look at the dustpans.",
+      "next": "e13"
+    },
+    "e13": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你們怎麼不一起賣！",
+      "en": "Why don't you just sell them together?!",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "老木和老木",
+      "text": "後來的事情發生得很快。\n\n那天下午，兩輛車推到了一起。兩輛車本來就很像，都裝竹子，都少了一個把手，連擋泥板破掉的地方都一樣。大鬍子說，你看，我們會弄錯，也不能全怪我們。瘦子說，對啊。這是他們兩個第一次說一樣的話，說完，兩個人都有一點不好意思，就一起去搬竹子。\n\n兩個老木蹲在地上，拿一根燒過的樹枝，在木板上寫招牌。第一個問題就卡住了。招牌要寫誰的名字？寫「老木」，人家還是會問，是哪一個老木。寫「掃把老木和畚箕老木」，木板不夠長。掃把老木說，那寫他的就好，他年紀比較大。畚箕老木問他幾歲。兩個人一報，同年。再報月份，又是同一個月。\n\n「你幾號？」\n\n「初九。」\n\n「……我初九半夜。」\n\n「半夜算初十。」\n\n「算初九！」\n\n這件事他們吵到太陽快下山。小女孩本來蹲在旁邊看，看到腳麻了，說，那你們就寫兩次嘛。\n\n所以招牌上寫的是：「老木和老木」。\n\n第一組賣給了修車的大叔。他把掃把跟畚箕拿在手上，左手一個，右手一個，拿回車子底下去掃泥。掃完，他沒有像從前那樣，把那堆泥掃到隔壁的車子底下，因為現在有東西可以裝了。隔壁的人走過來看，看了一會兒，問他多少錢買的。\n\n第二組賣給巴特。第三組賣給喬安，她要拿去掃塔門口。喬安付錢的時候，問了一個大家都沒有想到的問題。她說，以後要是有人喊「老木」，你們兩個誰要答應？\n\n兩個老木互相看了看。\n\n「先答應的那個去。」掃把老木說。\n\n「去了，發現是找他的，」畚箕老木說，「就幫他把話帶回來。」\n\n喬安點點頭，把這兩句話記在她的紙上。她後來說，她做書吏三十幾年，聽人家講過好多種分東西的辦法，這是第一次聽到有人這樣分一個名字。\n\n天黑以前，掃把老木從車子底下翻出一個布包，拿到另外一輛車去。布包打開來，是一頂藍色的小帽子，毛線的，邊邊有一點脫線。畚箕老木沒有說話，把帽子放在自己的手掌上。他的小女兒現在十一歲了，那頂帽子只夠蓋住她的一個拳頭。\n\n「我拿回去給她媽媽看。」他說。\n\n說完，他把帽子戴在自己的灰帽子上面，戴了一個晚上，誰笑他，他都不肯拿下來。",
+      "glossary": [
+        {
+          "word": "書吏",
+          "meaning": "替官府抄寫、管帳的人"
+        }
+      ],
+      "next": "e14"
+    },
+    "e14": {
+      "type": "narration",
+      "text": "寇爾把一〇二一和一〇八八兩行畫掉，畫得很直，旁邊寫上：「見三一四、三一五。」四行二十個人，現在是兩家十個人，四十袋變回二十袋。大鬍子的大哥站在桌子前面，把帽子拿下來，說他有一句話，想請寇爾也寫上去。",
+      "en": "Cole draws a straight line through his two extra lines. Twenty people become ten again, and forty sacks become twenty. The man with the big beard takes off his hat. \"Please write down one more thing for me,\" he says.",
+      "listen": "extra",
+      "next": "e15"
+    },
+    "e15": {
+      "type": "line",
+      "speaker": "big-beard",
+      "text": "就寫，我說錯了。雙橋有兩個老木，我只認識一個。……另外那個，我現在認識了。",
+      "en": "Write that I was wrong. There are two Old Mus in Twin Bridges, and I only knew one of them. Now I know the other one, too.",
+      "next": "e16"
+    },
+    "e16": {
+      "type": "narration",
+      "text": "瘦子說，那他也要。他說他三十年沒去過東橋，這次回去，要跟大鬍子的車一起走，順便去看看東橋的人講話是不是真的那麼大聲。大鬍子說：「哪有很大聲！」整個量糧棚的人都轉過頭來。",
+      "en": "The thin man wants to say the same thing. He has not seen the east bridge in thirty years, so he will go home with the other man's cart. \"People there are so loud,\" he says. \"WE ARE NOT LOUD!\" shouts the man with the beard.",
+      "next": "p03"
+    },
+    "p03": {
+      "type": "passage",
+      "title": "簿子邊邊的幾行字",
+      "text": "（寇爾的簿子，九月二十日，寫在格子外面。）\n\n這兩天學到的，記下來，免得下次又忘。\n\n一、有人說「只有一個」，要再問他一句：「你去過另外一邊嗎？」他沒有騙人。他把他看得見的，全部都說了。\n\n二、四個人都說看見了，先不要高興。要問他們，看見的是不是同一個時候。兩個人在同一刻、離得很遠的地方，看見同一個名字，才算是兩個人。\n\n三、數目剛好對上的時候，最容易出錯。四行，四頂灰帽子。寫簿子的孩子高興得臉都亮了。那四頂帽子裡面，有一頂底下是畚箕，兩頂底下是同一個人。\n\n四、不要跟人家說：「你寫過了。」我說了兩次，兩個人都以為名字給人偷走了。下次要說：「這裡有一位跟您同名的，您看看，是您嗎？」\n\n五、塗掉一個名字，只要一滴墨。放回去，花了我們兩天，還有一隻狗、四個畚箕、兩碗湯。以後要塗以前，先去看一看那個人。看不到人，就先空著，寫上「還沒有看到」。空一行不會怎麼樣，紙還很多，不夠再去跟喬安要。\n\n　　我在穀窖守門的時候，門簿上寫過很多次「可疑」。我現在一個一個回想，沒有一個我是真的走過去問的。都是站在門裡面寫的。\n\n六、有人生氣，不一定是心虛。被冤枉的人，也是那個樣子。我看了十六年的門，到昨天還分不出來。\n\n七、（這一條是孩子寫的，字比較歪。）\n要抬頭。\n\n八、（巴特要我寫的，他怕忘記。）\n欠那兩位老木一人一句對不起。跟第一位說：你沒有喝兩次。跟第二位說：你真的還沒有喝。兩句不一樣，不可以說反。\n\n九、（這一條不知道是誰寫的，有爪印。）\n畚箕不會打呼。",
+      "questions": [
+        {
+          "id": "q6-two-old-mu-p03-1",
+          "level": "interpret",
+          "prompt": "第一條、第二條和第五條，教的其實是同一種本事。哪一句說得最準？",
+          "choices": [
+            "看起來多出來的，先塗掉，以後再慢慢補回來",
+            "先找說話最大聲的人問，他知道的一定最多",
+            "先看數目對不對，對上了，就不必一個一個再問",
+            "先弄清楚人家看見了哪裡、什麼時候，沒看見的先空著"
+          ],
+          "answer": 3,
+          "explanation": "第一條問的是「你去過另外一邊嗎」，第二條問的是「是不是同一個時候」，第五條說看不到人就先空著。三條都在提醒，看見多少，就只能說多少。"
+        },
+        {
+          "id": "q6-two-old-mu-p03-2",
+          "level": "interpret",
+          "prompt": "第一條說「他沒有騙人」。寇爾是在說誰？",
+          "choices": [
+            "大鬍子和瘦子，他們只說了自己看得見的",
+            "巴特，他說同一個老木來喝了兩次湯",
+            "兩個老木，他們都要他寫上「真的那一個」",
+            "修車的大叔，他說老木人好，不會騙糧"
+          ],
+          "answer": 0,
+          "explanation": "說「只有一個」的是東橋的大鬍子和西橋的瘦子。他們沒有去過另一邊，把知道的都說了，只是知道得不夠多。"
+        },
+        {
+          "id": "q6-two-old-mu-p03-3",
+          "level": "evaluate",
+          "prompt": "第三條說「數目剛好對上的時候，最容易出錯」。這兩天發生的事，哪一件最能說明這句話？",
+          "choices": [
+            "兩個老木同年同月生，連日子都一樣",
+            "三十七個寫了兩次的人，後來都找出來了",
+            "四行配上四頂灰帽子，以為是四個人，就不想再查了",
+            "四十袋和塔裡少掉的四十袋，是同一批麥子"
+          ],
+          "answer": 2,
+          "explanation": "四行和四頂灰帽子一樣多，看起來全部對上了，其實一頂帽子底下是畚箕，還有兩頂是同一個人。那四十袋只是數目剛好一樣，跟塔裡少掉的沒有關係。"
+        }
+      ],
+      "next": "e17"
+    },
+    "e17": {
+      "type": "narration",
+      "text": "傍晚，兩個老木一起來端湯，一前一後。前面那個喊：「老木，兩碗！」後面那個喊：「老木，也兩碗！」巴特舉著勺子，勺子在半空中停了好一會兒，不知道要先往哪一邊倒。最後他把整個鍋子往前一推，叫他們自己裝。",
+      "en": "That evening, the two men come for their soup together. \"Two bowls for Old Mu!\" shouts the first. \"Two bowls for Old Mu, too!\" shouts the second. Bart looks left and right, and then he just pushes the whole pot at them.",
+      "next": "e18"
+    },
+    "e18": {
+      "type": "branch",
+      "if": {
+        "flag": "q6-old-mu-give"
+      },
+      "then": "x01",
+      "else": "x02"
+    },
+    "x01": {
+      "type": "ending",
+      "endingId": "mu-ask-later",
+      "title": "兩個老木合開一個攤子",
+      "entry": "簿子上有四個老木，兩個都說自己是真的。我們問了四個人，數出四頂灰帽子，後來有一頂底下是畚箕，兩頂是同一個人。雙橋有兩個老木，二十年都不認識。那天晚上我先把兩碗湯都送出去了，手心流了好多汗。寇爾的簿子現在有一欄，叫「還在問」。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        }
+      ]
+    },
+    "x02": {
+      "type": "ending",
+      "endingId": "mu-wait-with",
+      "title": "兩個老木一起賣掃把和畚箕",
+      "entry": "我塗黑了一個名字，才知道它是真的。雙橋有兩個老木，一個賣掃把，一個賣畚箕，中間隔著一個坡，二十年都以為對方是騙子。那天晚上寇爾跟我出去陪他們等，兩個人都不說話，手都沒有停。現在簿子最前面寫著：「問清楚以前，陪他等。」",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        }
+      ]
+    }
+  }
+}

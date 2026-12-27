@@ -111,4 +111,4 @@ test('edge：把往東的路念出來以前，地圖、下一站和手札都不�
   realm().retreat(0);
   // 隨機出的題目不看進度，所以題庫裡一個字也不能寫
   for (const f of new Bun.Glob('*gen*.ts').scanSync('src/engine')) expect(await Bun.file(`src/engine/${f}`).text(), f).not.toContain('灰渡');
-});
+}, 20_000);

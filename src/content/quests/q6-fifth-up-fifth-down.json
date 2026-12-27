@@ -1,0 +1,574 @@
+{
+  "questId": "q6-fifth-up-fifth-down",
+  "title": "紙價漲兩成又降兩成",
+  "curriculum": [
+    "數 N-6-8",
+    "數 N-5-10",
+    "社 Ad-III-1"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "book-tower",
+  "giver": "送紙來的阿姨",
+  "note": "送紙來的阿姨坐在車上不肯卸貨。她不識字，可是她說錢袋變輕了。管帳的伍德說，漲多少就降多少，等於沒有變。",
+  "needs": [
+    "done:q6-lent-to-everyone"
+  ],
+  "cast": {
+    "paper-carrier": "送紙來的阿姨",
+    "wood": "伍德",
+    "rosa": "羅莎",
+    "veda": "維達"
+  },
+  "solo": true,
+  "beats": [
+    {
+      "object": "paper-aunt",
+      "at": "a01",
+      "until": "b01",
+      "objective": "三月三十一日早上，紙車停在院子裡，阿姨坐在紙上面不下來。去問怎麼了"
+    },
+    {
+      "object": "ff-books",
+      "at": "b01",
+      "until": "c01",
+      "objective": "看看伍德的帳本，也看看阿姨的繩子"
+    },
+    {
+      "object": "paper-cart",
+      "at": "c01",
+      "until": "d01",
+      "objective": "在車板上，用銅幣一枚一枚排給兩個人看"
+    },
+    {
+      "object": "ff-books",
+      "at": "d01",
+      "objective": "算出一共少了多少，再想一個兩邊都點頭的辦法"
+    }
+  ],
+  "adds": [
+    {
+      "id": "ff-books",
+      "kind": "clue",
+      "sprite": "ledger",
+      "name": "伍德搬出來的帳本",
+      "at": [
+        18,
+        19
+      ],
+      "when": "before",
+      "talk": [
+        "帳本攤在石椅旁邊的木箱上，用兩顆石頭壓著，風才不會翻頁。旁邊放著一條打了很多結的繩子。"
+      ]
+    },
+    {
+      "id": "ff-rosa",
+      "kind": "npc",
+      "sprite": "girl",
+      "name": "羅莎",
+      "at": [
+        18,
+        19
+      ],
+      "when": "after",
+      "talk": [
+        "我會寫「紙」，會寫「六十」。下次要學「車」，車有輪子，應該比較好寫。",
+        "媽媽說，收據以後都是我寫。第一張她貼在車篷裡面，叫我不可以摸，漿糊還沒有乾。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "paper-aunt",
+      "ending": "paid-in-full",
+      "talk": [
+        "新的馬套，我去跟皮匠訂了，要紅的，要有鈴鐺。灰灰聽見了，今天走路都把頭抬高。",
+        "我現在數錢，先問一句，拿哪一個來算？那個管帳的聽到就站直了。"
+      ]
+    },
+    {
+      "object": "paper-aunt",
+      "ending": "half-and-lessons",
+      "talk": [
+        "羅莎今天上了第一課，出來的時候，連耳朵上都有墨。她說下一次，要寫我的名字給我看。",
+        "我說我的名字有什麼好寫的。……我把錢袋裡空出一個位子了，要放那張紙。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "打八折，英文說二十",
+    "kind": "word",
+    "text": "同樣的東西，同樣便宜那麼多，中文和英文說的數字不一樣。店門口寫「八折」，意思是一百元的東西，付八十元就好，中文說的是你還要付多少。英文寫的是 20% off，off 在這裡是拿掉的意思，說的是替你拿掉了多少。所以打八折是 20% off，不是 80% off。要是真的看到 80% off，那是一百元只要付二十元，是打兩折，趕快再看一次，說不定是店家寫錯了。伍德和阿姨吵的也是這種事，數字都沒有錯，要先問清楚，那個數字在說哪一邊，又是拿什麼來算的。",
+    "sketch": [
+      "八折：付八十",
+      "off：拿掉",
+      "先問：在說哪邊"
+    ],
+    "sources": [
+      "https://tw.blog.voicetube.com/archives/66185/cp%e5%80%bc%e7%9a%84%e8%8b%b1%e6%96%87%e5%88%b0%e5%ba%95%e6%80%8e%e9%ba%bc%e8%aa%aa%ef%bc%9f/"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "en": "On the morning of March thirty-first, two people are having a staring contest. One is on top of a cart of paper. The other is Wood. The mule blinks first.",
+      "listen": "mule",
+      "text": "三月三十一日早上，院子裡有兩個人在比賽誰先眨眼睛。送紙來的阿姨坐在一車紙的最上面，兩手抱在胸前。伍德站在車子前面，頭抬得高高的，手上抱著帳本。拉車的灰騾子先眨了，沒有人理牠。",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "paper-carrier",
+      "expr": "determined",
+      "en": "The money is wrong. The paper stays on the cart.",
+      "text": "錢不對，紙不下車。",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "wood",
+      "expr": "determined",
+      "en": "The money is not wrong! It went up by a fifth, and then it went down by a fifth. So nothing has changed!",
+      "text": "錢沒有不對！十月漲兩成，十一月降兩成，漲多少就降多少，等於沒有變！我一筆一筆都有記！",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "paper-carrier",
+      "en": "I can't read, but my hands know. Last fall, my money bag was this heavy. Now it's a little lighter. It has been lighter for five months.",
+      "text": "我不識字，可是我的手知道。去年秋天的錢袋，提起來是這麼重。現在的錢袋，提起來輕一點點。五個月了，每次都輕一點點。",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "dragon",
+      "en": "I know that feeling! My bread keeps getting lighter too! But that's because I keep biting it.",
+      "text": "我也有這種感覺！我的麵包也愈來愈輕！……可是那是因為我一直在咬。",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "en": "The wheels have blocks under them, and the mule is eating grass. A small round face looks out. It's Rosa, the paper lady's daughter.",
+      "text": "車輪前後都墊好了木塊，灰騾子也解下來，綁在涼香木旁邊，踩著一地的紅葉子吃草。車上探出一張圓圓的小臉，是阿姨的女兒羅莎，九歲，手裡抓著一張皺皺的告示，正在用手指頭描上面的字。她看見你，馬上把告示舉起來給你看。",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "rosa",
+      "en": "I can read \"fire\"! And \"water\"! There's another one that I know, but it won't let me say it.",
+      "text": "我會認「火」！還有「水」！還有一個字，我認得它，可是它不讓我念。",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "「阿姨，您說輕了一點點，是多少？」",
+          "next": "a09a"
+        },
+        {
+          "text": "「伍德先生，價錢為什麼漲，又為什麼降？」",
+          "next": "a09b"
+        }
+      ],
+      "prompt": "伍德和阿姨都不肯先開口，院子裡只聽得見騾子嚼草。你走到兩個人中間，說："
+    },
+    "a09a": {
+      "type": "line",
+      "speaker": "paper-carrier",
+      "en": "I used to need two hands to carry the money for one cart of paper. Now I can carry it in one hand, and hold Rosa's hand with the other. How much is that?",
+      "text": "一車紙的錢，從前要兩隻手提。現在我用右手提，左手還可以牽她。你說，少了多少？",
+      "next": "a10"
+    },
+    "a09b": {
+      "type": "line",
+      "speaker": "wood",
+      "en": "In October the river covered the road, so the cart went the long way round. In November the road was open again, so the price came down.",
+      "text": "十月河水淹了路，紙車要繞山路，所以漲。十一月路通了，就降回來。這個連小學徒都知道。",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "en": "Up a fifth, then down a fifth. It's like walking up two stairs and then down two stairs. You think Wood is right. But she hands you the bag.",
+      "listen": "stairs",
+      "text": "漲兩成，再降兩成。你在心裡想了一遍，走上去兩級樓梯，再走下來兩級，不就站在原來的地方嗎？伍德說得很對。你差一點就要點頭了，可是阿姨把錢袋遞給你，叫你自己提提看，說你的手也會知道。",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "veda",
+      "en": "How long is this going to take? I have no paper for my pies. Shall I wrap them in your account book?",
+      "text": "你們要吵多久？我包餡餅的紙用完了，今天的餡餅要包在什麼裡面？包在帳本裡嗎？",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "en": "Wood opens his account book on a wooden box. The paper lady puts down a long rope with many knots in it. \"This is my account book,\" she says.",
+      "listen": "knots",
+      "text": "伍德把帳本抱得更緊了。他搬來一個木箱當桌子，翻到去年十月，請你自己看。阿姨從腰上解下一條長長的繩子，也放在木箱上，繩子上打滿了結，有大有小，有的還綁著一小段乾草。她說，這是她的帳本。",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "兩本帳",
+      "text": "【伍德的帳本】\n\n紙，一綁五十銅。用了八年，沒有改過。\n\n八月，有兩綁紙角溼了，退回去。隔天早上，補來兩綁乾的，還多送一個南瓜。\n\n十月，河水淹了路，紙車要繞兩天的山路。議定，漲兩成。一綁六十銅。\n\n十一月，路通了，不必再繞。議定，降兩成，回到原來的價錢。一綁四十八銅。\n\n十二月、一月、二月、三月，同上。\n\n【阿姨的繩子，她摸著說，羅莎幫忙數，你寫】\n\n一個結是一車。一車六十綁，每次都一樣，我不多帶，也不少帶。\n\n從這一頭開始摸。這一段比較黑，羅莎小時候拿去咬過，有一個結咬不見了，我知道它在，因為我記得那天下雨。\n\n這裡綁了乾草，是十月，繞山路那個月。兩個結，兩車。那個月錢比較多，可是我換了兩個車輪，灰灰的鞋也磨平了。說好的，繞路就多給一點，這個我沒有話說。\n\n乾草過去，十一月，兩個結。他那天說，路好了，價錢回到從前。我說好，本來就應該這樣。\n\n十二月兩個，一月兩個，這裡有一個打得很醜，是下雪，手凍僵了。二月兩個，三月兩個，第二個就是今天這一車，錢他剛才先拿給我了。\n\n從十一月開始，每一次提錢袋，都輕一點點。我想，是不是我的力氣變大了。\n\n（羅莎數完，說乾草後面一共十個結。阿姨說對，不用再數了。羅莎還是再數了一次。）",
+      "glossary": [
+        {
+          "word": "議定",
+          "meaning": "兩邊說好了"
+        },
+        {
+          "word": "同上",
+          "meaning": "跟上面那一行一樣"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q6-fifth-up-fifth-down-p01-1",
+          "level": "retrieve",
+          "prompt": "十一月那天，兩個人說好的是什麼？",
+          "choices": [
+            "路通了，以後就不用再送紙來",
+            "路通了，價錢要回到從前那樣",
+            "紙車要繞山路，多給兩成的錢",
+            "紙一綁四十八銅，以後都不改"
+          ],
+          "answer": 1,
+          "explanation": "帳本寫「回到原來的價錢」，阿姨也說「他那天說，路好了，價錢回到從前」。兩個人說好的事一樣。四十八銅是帳本上寫的，阿姨並沒有聽過這個數。"
+        },
+        {
+          "id": "q6-fifth-up-fifth-down-p01-2",
+          "level": "infer",
+          "prompt": "照帳本上寫的，價錢真的「回到原來」了嗎？",
+          "choices": [
+            "沒有，原來是五十銅，後來是四十八銅",
+            "有，漲兩成再降兩成，剛好互相抵掉",
+            "沒有，後來是六十銅，比原來還要多",
+            "有，從頭到尾，一綁紙都是五十銅"
+          ],
+          "answer": 0,
+          "explanation": "第一行寫「一綁五十銅」，十一月寫「一綁四十八銅」。「回到原來的價錢」和「四十八銅」寫在同一行，伍德抄了五個月，沒有發現它們對不起來。"
+        },
+        {
+          "id": "q6-fifth-up-fifth-down-p01-3",
+          "level": "interpret",
+          "prompt": "阿姨說「我想，是不是我的力氣變大了」。她這樣說，心裡是怎麼想的？",
+          "choices": [
+            "很高興，因為她搬紙搬到愈來愈有力氣",
+            "想跟伍德比賽，看誰可以提比較重的",
+            "覺得奇怪，可是先懷疑是自己弄錯了",
+            "早就算好少了多少，故意不說出來"
+          ],
+          "answer": 2,
+          "explanation": "錢袋輕了，她沒有馬上說伍德不對，先想是不是自己的力氣變了。她等了五個月才開口，因為她不識字，怕說錯。"
+        }
+      ],
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "wood",
+      "expr": "surprised",
+      "en": "Fifty. Forty-eight. How did those two numbers get on the same page?",
+      "text": "……五十。四十八。……這兩個字，怎麼會站在同一頁？",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "en": "He checks every step. A fifth of sixty is twelve, and sixty minus twelve is forty-eight. Every step is right, but the answer isn't fifty.",
+      "text": "他把帳本拿近，又拿遠。他說他沒有算錯，六十的兩成是十二，六十減十二，就是四十八，乘的、減的，每一步都對。每一步都對，走到最後卻不在原來的地方。他急得在木箱旁邊走來走去，把騾子的草踩扁了。",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "paper-carrier",
+      "en": "Don't read it to me. I can't follow it that way. Show me with coins.",
+      "text": "不要念給我聽。念的我聽不懂。你排給我看。",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "en": "The paper lady wipes the back of the cart. Wood pours his coins onto it. First, you lay out fifty coins. That was the old price.",
+      "listen": "coins",
+      "text": "阿姨爬下來，把車尾的木板擦乾淨。伍德從懷裡拿出一袋銅幣，倒在板子上。羅莎把手洗了才來幫忙，小龍也洗了，牠洗的是鼻子，因為牠要用鼻子推。你先請他們排出一綁紙從前的價錢，五十枚，一枚也不能少。",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "十排裡拿兩排的數目，加上去",
+          "next": "c03a"
+        },
+        {
+          "text": "加兩枚就好，因為是「兩」成",
+          "next": "c03b"
+        }
+      ],
+      "prompt": "五十枚排好了，一排五枚，剛好十排。十月要漲兩成。伍德問大家，這兩成，要從哪裡看出來？"
+    },
+    "c03a": {
+      "type": "narration",
+      "en": "Two rows make ten coins. Rosa adds ten more. Now there are sixty.",
+      "text": "兩排是十枚。羅莎把新的十枚放上去，一共六十枚。阿姨點點頭，十月就是這個樣子，兩個車輪，加一副新的鞋。",
+      "next": "c04"
+    },
+    "c03b": {
+      "type": "narration",
+      "en": "Rosa adds two coins, and then she takes them away. \"No, a fifth means two parts out of ten,\" she says. \"That's how Mom cuts a pie for ten workers.\" So she adds ten.",
+      "text": "羅莎加了兩枚上去，看了看，自己又拿下來。她說不對，成是把東西分成十份，拿其中幾份。十排拿兩排，要十枚。她怎麼知道的？她說媽媽分餅給十個工人，都是這樣分的。",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "en": "Now it's November. Wood takes away two rows, and there are fifty left. \"You see?\" he says. Then he looks at his book. It says forty-eight.",
+      "text": "現在是十一月，要降兩成。伍德伸手，從旁邊拿走兩排，十枚，剛好剩下五十。他說你們看，這不就回來了嗎。說完，他自己低頭看看帳本，帳本上寫的是四十八。他的手停在半空中，手裡還握著那十枚。",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "dragon",
+      "en": "Those two rows are from the old lines! There are more coins now, so they have to line up again!",
+      "text": "你剛才拿走的那兩排，是從前的兩排！現在比較多人，要重新排隊！",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "en": "The dragon pushes all sixty coins into ten new rows. Now there are six in each row. Wood takes two rows away. That's twelve coins, not ten.",
+      "listen": "rows",
+      "text": "小龍用鼻子把六十枚推成一堆，重新排成十排，這一次，一排有六枚。羅莎先看懂了，她拍了一下手。你請伍德再拿一次兩排，他拿走十二枚，放在手心裡，看了看，沒有說話。板子上剩下四十八枚。",
+      "next": "x01"
+    },
+    "x01": {
+      "type": "order",
+      "items": [
+        "從前，一綁五十枚，十排，一排五枚",
+        "十月加兩排，加十枚，變成六十枚",
+        "六十枚重新排成十排，一排六枚",
+        "十一月拿走兩排，拿走十二枚",
+        "剩下四十八枚，比從前少兩枚"
+      ],
+      "hint": "加的那兩排，和拿走的那兩排，一排的數目一樣嗎？",
+      "explanation": "漲的時候，兩成是拿五十來算，一排五枚。降的時候，兩成是拿六十來算，一排六枚。一樣叫兩成，拿來算的數不同，加上去的是十枚，拿走的是十二枚。",
+      "prompt": "把一綁紙的價錢，照先後排出來。",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "paper-carrier",
+      "en": "They're both called a fifth, but one is small and one is big. My hands were right.",
+      "text": "同樣叫兩成，一個小，一個大。……我的手沒有騙我。",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "en": "Wood sits down. After thirty years with numbers, he is ashamed. Then he stands up again and takes off his hat.",
+      "listen": "ashamed",
+      "text": "伍德在石椅上坐下來，把帳本放在膝蓋上。他說他最怕欠別人錢，還理直氣壯地念給人家聽，今天這兩樣他都做了。說完他站起來，走到阿姨面前，把帽子拿下來。",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "wood",
+      "expr": "sad",
+      "en": "It was my mistake. I didn't mean to cheat you, but you got less money. That's a fact, and I'm sorry.",
+      "text": "是我算錯。我沒有要騙妳，可是妳少拿了錢，這是真的。對不起。",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "paper-carrier",
+      "en": "All right. Then show me how much is missing. This time, I'll lay out the coins myself.",
+      "text": "……好。那你算給我看，一共少了多少。這次我自己排。",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "en": "That's two coins for each bundle, and sixty bundles in a cart. Rosa counts ten knots. Wood writes down the answer. It's one thousand, two hundred coins.",
+      "text": "一綁少兩枚，一車六十綁，一車就少一百二十枚。她的繩子上，乾草後面有十個結。羅莎用手指按著，一個結，一個結，數過去，伍德在紙上寫，兩個人同時停下來，一個說十，一個說一千兩百。",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "wood",
+      "en": "Twelve hundred! Wait. In October I paid ten more for each bundle. That was twelve hundred too. So doesn't it all come out even?",
+      "text": "一千兩百！……等一下。十月那個月，我一綁多付十枚，兩車，也是一千兩百枚。這樣一來一去，不就……",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "「十月多的錢是繞路的錢，那是另外說好的。」",
+          "next": "d04a"
+        },
+        {
+          "text": "「先問一問，十月多的錢，是買什麼的？」",
+          "next": "d04b"
+        }
+      ],
+      "prompt": "數目真的一樣。伍德看著你，有一點點高興，又有一點不好意思。阿姨的手又抱回胸前了。你說："
+    },
+    "d04a": {
+      "type": "line",
+      "speaker": "paper-carrier",
+      "en": "Right! Two wheels, a set of iron shoes, and four extra days! That money was gone before I got home!",
+      "text": "對！兩個車輪，一副鐵鞋，多走了四天！那筆錢，早就用在路上了！",
+      "next": "d05"
+    },
+    "d04b": {
+      "type": "line",
+      "speaker": "paper-carrier",
+      "en": "It paid for two wheels, the mule's iron shoes, and four more days of food in the hills. There was nothing left.",
+      "text": "買兩個車輪，買灰灰的鐵鞋，還有我們兩個人在山上多吃的四天飯。沒有剩。",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "en": "Wood writes \"long way round\" next to October. The two numbers are the same, but they are for different things. Then he turns more pages. \"Oh no,\" he says.",
+      "text": "伍德把那一筆圈起來，在旁邊寫「繞路」。兩個數目一樣大，剛好而已，要做的事不一樣，不可以拿來互相抵掉。寫完他又翻到別頁去，愈翻愈快。他說糟了，他每一筆漲漲降降，都是用這個方法算的。",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "伍德重新算一遍",
+      "text": "（三月三十一日，坐在院子裡，算到中午。）\n\n一、廚房的油。\n從前一罐一百銅。去年降一成，今年漲一成。我一直寫「同原價」，給他九十九銅，以為就是原價。\n重算：一百，降成九十，漲成九十九。\n賣油的人每一罐少拿一銅。明天寫信告訴他。\n\n二、蠟燭。\n漲一成，沒有降過。\n這一筆是對的。我看了四次，不敢相信。\n\n三、維達買菜的錢。\n去年漲兩成，今年降兩成。她從前一個月有五十銅，現在我給她四十八銅。\n奇怪，她買的菜一樣也沒少，也沒有來跟我說。去問她。\n她說：「我早就發現少兩枚，我自己去跟賣魚的講價，講回來的。我以為你故意要考我。」\n少給的，補她。\n\n四、我自己的薪水。\n前年塔裡沒有錢，我自己先少領一成。去年錢夠了，加回一成。\n從前一百銅，現在九十九銅。\n我自己發薪水，發了十四個月，一個月少發給我一枚。\n我一次也沒有發現。\n\n（寫到這裡，中間空了兩行。）\n\n小龍問，那十四枚要不要還給我自己。\n我說，要。\n牠說，左手還給右手嗎。\n我想了很久，買了十四個栗子餅，請大家吃。\n\n晚上我要把這張紙貼在帳房門口，給學徒看。要讓他們知道，每一步都算對，也會走錯地方。\n\n以後寫「幾成」，後面一定要多寫一句：拿哪一個來算。",
+      "glossary": [
+        {
+          "word": "同原價",
+          "meaning": "跟原來的價錢一樣"
+        },
+        {
+          "word": "薪水",
+          "meaning": "做事得到的錢"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q6-fifth-up-fifth-down-p02-1",
+          "level": "infer",
+          "prompt": "油是「先降一成，再漲一成」，紙是「先漲兩成，再降兩成」。這兩個一樣的地方是什麼？",
+          "choices": [
+            "最後都比原來少，因為兩次拿來算的數不同",
+            "最後都比原來多，因為中間有漲過一次價錢",
+            "最後都回到原來，因為漲和降的成數一樣",
+            "一個變多，一個變少，要看是誰先漲誰先降"
+          ],
+          "answer": 0,
+          "explanation": "油從一百變九十九，紙從五十變四十八，都少了。油漲的那一成，是拿九十來算，只有九枚。先漲先降都一樣，兩次拿來算的，不是同一個數。"
+        },
+        {
+          "id": "q6-fifth-up-fifth-down-p02-2",
+          "level": "evaluate",
+          "prompt": "伍德為什麼連蠟燭那一筆也看了四次？",
+          "choices": [
+            "蠟燭太貴，他捨不得付這麼多的錢",
+            "他的眼睛看不清楚，要別人念給他聽",
+            "賣蠟燭的人來過，說他少付了一銅",
+            "剛剛發現自己錯了很多，不敢太快相信"
+          ],
+          "answer": 3,
+          "explanation": "他剛發現自己用錯方法，所以對的也要再看。「我看了四次，不敢相信」，好笑，可是這是管帳的人該有的小心。"
+        }
+      ],
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "en": "Wood brings chestnut cakes for everyone, and now it's easier to talk. He has only half of the money today. The paper lady looks at Rosa, who is still reading.",
+      "text": "栗子餅來了，吵架的事就談得快多了。伍德說欠的錢他一定還，只是帳房裡今天沒有一千兩百枚，現在拿得出一半。阿姨咬了一口餅，看看車上的羅莎，她又在描那張告示，描到「念」字，就停下來。",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "rosa",
+      "en": "Mom, when I can write, I'll do it. He writes one, and we write one. If they're the same, nobody has to fight.",
+      "text": "媽媽，等我會寫字，換我來寫。這樣他寫一張，我們也寫一張。兩張一樣，就不用吵架了。",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "en": "Both of them stop eating. \"I never thought of that,\" says Wood. The paper lady asks you what would be fair.",
+      "listen": "fair",
+      "text": "兩個大人都不吃餅了。伍德看著這個九歲的女孩，說這個辦法，他管帳三十年，沒有想到過。阿姨也轉過頭去看，好像今天早上帶來的，是另外一個孩子。她問你，你看，這筆錢怎麼還比較好？",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "「欠多少，還多少。今天先還一半，下一車全部還清。」",
+          "next": "e01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-paper-full"
+            }
+          ]
+        },
+        {
+          "text": "「還一半的錢，另外一半，換羅莎來塔裡學寫字，好不好？」",
+          "next": "f01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-paper-lessons"
+            }
+          ]
+        }
+      ],
+      "prompt": "阿姨不急著走了，紙也已經搬下來一半。伍德把筆準備好，等你說。你說："
+    },
+    "e01": {
+      "type": "narration",
+      "en": "Wood writes down what he owes, and reads it aloud. Then he gives the pen to Rosa. She lies down on the cart and writes one too.",
+      "listen": "owes",
+      "text": "伍德在帳上寫：「欠紙錢一千兩百銅，拿從前的五十銅來算。今付六百，下一車付六百。」他念一句，阿姨點一次頭。他把筆遞給羅莎，請她也寫一張。羅莎趴在車板上，舌頭伸出來一點點，寫了很久。",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "第一張收據",
+      "text": "羅莎寫的第一張收據，只有三個字。\n\n「紙六十。」\n\n紙字的左邊寫得比車輪還大，右邊就沒有地方了，擠成一小團，六字很漂亮，十字寫完，她高興得多畫了一條線，看起來像土。伍德說這一條要擦掉，不然會變成六土。\n\n「六土是多少？」小龍問。\n\n「沒有這個數。」\n\n「那比較大還是比較小？」\n\n阿姨把收據舉起來，對著太陽看。她不認得字，可是她說這一張她看得懂，因為她知道是誰寫的。她把它貼在車篷的裡面，坐在駕車的位子上，一抬頭就看得到。\n\n第二車是四月中來的。伍德站在門口等，這一車的三千枚，加上欠的六百枚，裝成一袋，他先自己提了提，再請阿姨提。\n\n阿姨用一隻手提起來，提了一下，換成兩隻手。\n\n「對了。」她說。\n\n五月的早上，院子裡叮叮噹噹，你以為是廚房在搬鍋子。灰騾子走進大門，脖子上掛著一副新的馬套，皮是紅的，還有兩個小鈴鐺。牠把頭抬得很高，經過水井的時候，停下來照了照自己。\n\n車篷裡面，收據貼了一整排。最後一張寫著：「紙六十。拿五十銅來算。」每一個字都站在自己的位子上，只有「算」字太難，多了一隻腳。\n\n「牠現在走路都用跳的。」羅莎說，「媽媽叫牠慢一點，紙會掉。」",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "ending",
+      "endingId": "paid-in-full",
+      "title": "錢袋要用兩隻手提",
+      "entry": "漲兩成再降兩成，伍德說等於沒有變。我們用銅幣排出來，五十枚變四十八枚，因為兩次拿來算的數不一樣。伍德道了歉，把一千兩百枚全部還清。羅莎寫了第一張收據，騾子也有新的馬套了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 15
+        }
+      ]
+    },
+    "f01": {
+      "type": "narration",
+      "en": "\"How much are writing lessons?\" asks the paper lady. \"They're free,\" says Wood. \"No,\" she says. \"We're trading. Write it down.\" So he does.",
+      "listen": "trading",
+      "text": "阿姨沒有馬上回答。她問伍德，學字要多少錢，伍德說不用錢。她說那不可以，不用錢的，就不是換的，要寫清楚。伍德就寫：「欠一千兩百銅，付六百。其餘六百，以教字抵，教到她會為止。」",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "教到她會為止",
+      "text": "羅莎的第一堂課，學的是「紙」。\n\n老師是伍德，他準備了一塊小黑板，字寫得很正。羅莎看了看，說這個她天天坐在上面。她拿起筆，寫了一個紙，左邊大得像車輪，右邊沒有地方了。\n\n「先寫小一點。」伍德說。\n\n「可是紙很大。」\n\n伍德想了一下，把黑板換成大的。\n\n第一堂課結束，她寫了收據，三個字，「紙六十」。阿姨把收據貼在車篷裡面，開車的時候一抬頭就看得到。騾子轉彎的時候她在看，差一點開進水溝。\n\n後來每次紙車來，羅莎就進塔裡一個下午。卸完紙，阿姨坐在門口等，等的時候編繩子。佩里教她念，艾咪教她寫，泰歐教她把寫壞的字改成一隻鳥。\n\n「我教你們打結好不好？」有一天羅莎說，「這樣才是換的。」\n\n於是抄寫廳有八個人學會了記車子的結，還有綁騾子的結。泰歐綁得太緊，解不開，那天下午，有一張椅子一直跟著他。\n\n天氣熱起來以後，你又遇見一次紙車。羅莎跳下來，跑到你面前，手上拿著一張紙，摺得很小。她說這張不是收據。\n\n打開來，上面寫著兩個字：「羅莎」。莎字的草長得很高。\n\n「另外一張在媽媽那裡。」她說。\n\n你往車上看。阿姨坐在駕車的位子，低著頭，手裡有一張小小的紙。上面寫的是她自己的名字，她用手指頭跟著字走，走了一次，再走一次。灰騾子等了很久，回過頭來看她怎麼還不走。",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "ending",
+      "endingId": "half-and-lessons",
+      "title": "用六百枚銅幣換寫字",
+      "entry": "阿姨不識字，可是她的手知道錢袋輕了。五十漲兩成是六十，六十降兩成是四十八，漲和降拿的不是同一個數。伍德欠的錢還一半，另外一半換羅莎來學字，她教大家打結，泰歐把自己綁在椅子上。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 15
+        }
+      ]
+    }
+  }
+}
