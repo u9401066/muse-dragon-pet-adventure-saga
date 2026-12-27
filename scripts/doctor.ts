@@ -8,6 +8,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs
 import { tmpdir } from 'node:os';
 import { faceless, faultOf, idle, MB, registered, root, scanned, sharedFaces, speeches, unnamed, wiring, type Scan } from './assets.ts';
 import { artIndex, bankIndex, indexOf, LISTS, sizeIndex } from './list-content.ts';
+import { owed } from './proof.ts';
 
 /** what：發生什麼事；at：在哪裡；fix：怎麼修 */
 export interface Finding { must: boolean; what: string; at: string[]; fix: string }
@@ -141,7 +142,7 @@ if (import.meta.main) {
   // 三組一起跑，四核心的電腦約半分鐘。街景只看排好的結果；重排全國要多花十五秒，改排法時提交前會跑
   const later = [walked(), tested(['streets'], '背景房屋|間數|代號都有圖|路人不擋路'), tested(rest)], scan = await album(), { found, site, waiting } = ours(typeof scan === 'string' ? null : scan);
   if (typeof scan === 'string') found.push({ must: true, what: '圖的清冊跑不起來', at: [scan], fix: '執行 bun assets/ref/scene-check071/scan.ts 看細節' });
-  const all = [...stale(), ...built(), ...found, ...(await Promise.all(later)).flat()], must = all.filter((f) => f.must).length;
+  const all = [...stale(), ...owed(), ...built(), ...found, ...(await Promise.all(later)).flat()], must = all.filter((f) => f.must).length;
   if (all.length) console.log(print(all, process.argv.includes('--list')));
   if (process.argv.includes('--list') && waiting.length) console.log(`\n還在等圖、先顯示姓名第一個字的人（${waiting.length}）\n     ${waiting.join('、')}`);
   console.log(`\n${must ? `✗ 有 ${must} 件一定要修` : '✓ 沒有一定要修的'}。還在等臉的有 ${waiting.length} 人，整站約 ${Math.round(site / MB)} MB（上限 900），${Math.round((performance.now() - began) / 1000)} 秒`);

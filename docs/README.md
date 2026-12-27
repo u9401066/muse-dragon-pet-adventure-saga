@@ -14,6 +14,7 @@
 | [ARCHITECTURE.md](../ARCHITECTURE.md) | 技術架構與模組邊界 |
 | [ROADMAP.md](../ROADMAP.md) | 先做什麼、做到什麼算完成 |
 | [AGENTS.md](../AGENTS.md) | 協作規範，動手前必讀 |
+| [text-contract.md](text-contract.md) | 文字合約：改了故事的字，要看哪裡、怎麼蓋章、什麼時候擋 |
 | [CHANGELOG.md](../CHANGELOG.md) | 每一版改了什麼 |
 | [stats.md](stats.md) | 任務、文本、題庫、物品與美術的數字（自動產生） |
 

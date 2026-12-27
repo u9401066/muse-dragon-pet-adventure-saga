@@ -10,6 +10,7 @@ import { execSync } from 'node:child_process';
 import { existsSync, readdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { checkChanged } from '../assets/map/aisles/changed.ts';
+import { check, treeOf } from './proof-core.ts';
 
 interface Rule {
   pattern: RegExp;
@@ -67,6 +68,8 @@ const RULES: Rule[] = [
   { pattern: /^(src\/content\/|tests\/wording)/, label: '用詞與年份', tests: ['./tests/wording.smoke.ts'] },
   { pattern: /^(src\/content|assets)\//, label: '內容', tests: ['./tests/content.smoke.ts', './tests/objects.smoke.ts', './tests/zone.smoke.ts', './tests/quest.smoke.ts', './tests/trace.smoke.ts', './tests/reading.smoke.ts'], validateJson: true },
   { pattern: /^(src\/(engine\/mends|content\/(mends|maps\/|traces\/)|ui\/(Mend|aims))|tests\/mends)/, label: '一起蓋', tests: ['./tests/mends.smoke.ts'] },
+  { pattern: /^(src\/content\/(story|quests|roads|clues|narration|novel)|scripts\/novel|src\/engine\/novel|src\/ui\/clues)/, label: '小說、線索與人名', tests: ['./tests/novel.smoke.ts', './tests/clues.smoke.ts', './tests/names.smoke.ts'] },
+  { pattern: /^(scripts\/proof|data\/(canon|proof)\/)/, label: '文字合約', tests: ['./tests/proof.smoke.ts'] },
   { pattern: /^src\/content\/(readings\/|schema)/, label: '書庫', tests: ['./tests/reading.smoke.ts'] },
   { pattern: /^(src|assets|scripts\/modules)[/.].*tsx?$/, label: '模組界線', tests: ['./tests/architecture.smoke.ts'] },
   { pattern: /^daemon\//, label: 'daemon', tests: ['./tests/engine.smoke.ts'] },
@@ -100,7 +103,17 @@ function stagedFiles(): string[] {
   }
 }
 
-const files = process.argv.slice(2).length > 0 ? process.argv.slice(2) : stagedFiles();
+const named = process.argv.slice(2), files = named.length > 0 ? named : stagedFiles();
+
+// 文字合約（docs/text-contract.md）：登記過的原句還在不在、有沒有太早說破。設定集是 .md，所以要在「僅文件」之前查。
+// 看的是準備提交的那一份：只加入一部分改動，或加入以後又把檔案改回來，也查得到
+const proof = check(files, treeOf(named.length > 0 ? null : ''));
+if (proof?.look.length) console.log(`[precommit] 文字合約，要看一下（不擋）：\n${proof.look.join('\n')}`);
+if (proof?.bad.length) {
+  console.error(`[precommit] 文字合約沒過：\n${proof.bad.join('\n')}`);
+  process.exit(1);
+}
+
 const codeFiles = files.filter((f) => !f.endsWith('.md')); // 文件不跑測試
 
 if (codeFiles.length === 0) {

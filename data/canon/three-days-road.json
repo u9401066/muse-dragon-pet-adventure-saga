@@ -1,0 +1,15 @@
+{
+  "id": "three-days-road",
+  "say": "岔路旅店往東南的第六條路，要走三天，第二天有人賣梨。",
+  "cites": [
+    ["m3-singing-road/p03", "往東南　（　　　　）　三日路"],
+    ["m3-singing-road/p03", "第二天，路邊有人賣梨"],
+    ["旁白:m3-singing-road", "往東南再走三天就到了"],
+    ["線索:cl-blank", "往東南再走三天就到了"],
+    ["m3-singing-road/t03", "要走三天。第二天有人賣梨"],
+    ["m3-eighteen-letters/g03", "往這邊走三天"],
+    ["m3-what-to-write/v05", "「三日路」三個字"],
+    ["ch-g3-missing-sign/c13", "就在東南邊"]
+  ],
+  "seen": {"mark":"1090f841","day":"2026-12-27","by":"Claude","saw":"p03 對 t03：都是三天、第二天賣梨；旁白、線索、g03、v05 都一樣；c13 都是東南"}
+}

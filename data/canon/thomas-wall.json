@@ -1,0 +1,14 @@
+{
+  "id": "thomas-wall",
+  "say": "湯瑪不懂牆上那五個字，天天描了十四年；三年級弄懂以後，不用再天天描。",
+  "todo": "六年級 m6-one-list/t02、m6-own-walls/t01、m6-own-walls/t02、m6-eighty-rings/a12 還寫描了十七年、一天也沒有停，和三年級的「不用再天天描」對不上",
+  "cites": [
+    ["ch-g3-millstone-wall/n03", "每天早上都來描一遍"],
+    ["ch-g3-millstone-wall/n13b", "他不用再天天來描牆了"],
+    ["線索:cl-fading", "描了十四年"],
+    ["m3-rider-north/d09f", "我在牆上描了十四年"],
+    ["q3-seventeenth-brush/a03", "他不用再天天描牆"],
+    ["q3-seventeenth-brush/a05", "他描了十四年，習慣了"]
+  ],
+  "seen": {"mark":"166aaf4e","day":"2026-12-27","by":"Claude","saw":"n13b 對 a03；d09f、a05、線索都是十四年；六年級四格不合，寫在 todo"}
+}

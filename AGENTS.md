@@ -138,7 +138,8 @@ pre-commit 的增量 edge case test 與 smoke test，速度優先、抓大放小
 | `src/ui/**` | 畫面 smoke（主要頁面能渲染） |
 | `src/content/**`、`assets/**` | 資料載入 smoke |
 | 共用型別/schema 變更 | 上述受影響模組全部（仍不跑無關模組） |
-| 文件（`*.md`） | 不跑測試 |
+| `scripts/proof*`、`data/canon/**`、`data/proof/**` | 文字合約 smoke |
+| 文件（`*.md`） | 不跑測試；登記過的設定集仍會比對原句 |
 
 判定腳本放 `scripts/precommit-test.ts`，路徑對照表寫在腳本內，
 新增模組時同步更新對照表（屬「先做後報」標記事項）。
@@ -153,6 +154,15 @@ pre-commit 的增量 edge case test 與 smoke test，速度優先、抓大放小
   `*.edge.ts`），沒有測試的新模組不進 PR。
 - Hook 壞掉或誤擋：先修 hook（屬不用問範圍），不要繞過；
   修不好就在 issue 回報並標記主人。
+
+## 改故事的字（文字合約，2026-12-27 主人要求）
+
+做法在 [`docs/text-contract.md`](docs/text-contract.md)。
+
+1. 改完先跑 `bun run proof diff`，照清單把每一處看過，該改的一起改。
+2. 提交被擋時，先看它列出的其他格子，不要只把登記改成新句子。
+3. 讀完改過的那一節才 `bun run proof ok`。沒讀完就留著：待校閱不擋提交，只擋出版。
+4. 會在第二個地方出現的數目、日期、「誰什麼時候知道」，登記到 `data/canon/`。
 
 ## Repo remote 備份與 dev 存檔（2026-12-24 主人定案）
 

@@ -39,13 +39,15 @@
     "lines": "bun run scripts/check-lines.ts",
     "quests": "bun run scripts/check-quests.ts",
     "progress": "bun run scripts/quest-progress.ts",
+    "proof": "bun run scripts/proof.ts",
     "voice": "bun run scripts/list-voice.ts",
     "demo": "bun run scripts/build-demo.ts",
     "web": "bun run scripts/build-demo.ts web",
     "publish-web": "bash scripts/publish-web.sh"
   },
   "simple-git-hooks": {
-    "pre-commit": "bun run scripts/precommit-test.ts"
+    "pre-commit": "bun run scripts/precommit-test.ts",
+    "pre-merge-commit": "[ ! -f scripts/proof.ts ] || bun run scripts/proof.ts check"
   },
   "type": "module",
   "version": "0.6.17"

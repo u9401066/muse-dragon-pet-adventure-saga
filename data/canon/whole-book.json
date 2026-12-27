@@ -1,0 +1,22 @@
+{
+  "id": "whole-book",
+  "say": "整本書會刮白，那時風要颳九天。日子是四三一年八月三十一日夜裡，風從八月二十二日夜裡開始。",
+  "cites": [
+    ["ch-g6-open-tower/c12", "三百年前有過一次，風颳了九天"],
+    ["m6-question-day/t02", "八月三十一日夜裡"],
+    ["m6-question-day/t02", "從八月二十二日夜裡開始颳風，一共九天"],
+    ["m6-question-day/p01", "四三一年八月二十二日夜裡，開始颳大風"],
+    ["旁白:m6-question-day", "四三一年八月三十一日夜裡"],
+    ["線索:cl-g6-which-day", "四三一年八月三十一日夜裡"],
+    ["旁白:ch-g6-window-room", "8 月 31 日夜裡刮白"],
+    ["ch-g6-window-room/t01", "明年八月三十一日"],
+    ["m6-nine-days-grain/a08", "三百年前颳過九天的風"],
+    ["ch-g7-wind-from-east/a29", "八月二十二日夜。東風，很大。會颳九天"],
+    ["m7-last-shift/a44", "八月三十一日，值日的人"]
+  ],
+  "hide": [
+    {"word":"刮白", "until":"ch-g6-open-tower/c12"},
+    {"word":"刮頁", "until":"ch-g6-open-tower/c12"}
+  ],
+  "seen": {"mark":"e166e886","day":"2026-12-27","by":"Claude","saw":"t02、p01、a29、旁白、線索的日子都一樣；八月二十二到三十一剛好九夜；c12 對 a08 都是三百年前"}
+}

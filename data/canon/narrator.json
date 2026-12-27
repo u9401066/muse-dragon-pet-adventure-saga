@@ -1,0 +1,16 @@
+{
+  "id": "narrator",
+  "say": "旁白是長大以後的龍，在念主角寫的回憶錄。書上寫「我」，牠念成「你」。尾聲才說破。",
+  "cites": [
+    ["m7-pick-up-the-pen/a32", "把哪一個字改掉了"],
+    ["m7-pick-up-the-pen/a40", "書上寫的都是「我」。我一直念成「你」"],
+    ["m7-pick-up-the-pen/a03", "牠會念書給你聽"],
+    ["WORLD.md", "旁白就是牠，尾聲才說破"],
+    ["docs/canon-v5.md", "就是龍在念這本書給後世的玩家聽"]
+  ],
+  "hide": [
+    {"word":"念成「你」", "until":"m7-pick-up-the-pen/a32"},
+    {"word":"回憶錄", "until":"m7-pick-up-the-pen/a32"}
+  ],
+  "seen": {"mark":"0e263f4d","day":"2026-12-27","by":"Claude","saw":"a32 的答案對 a40；WORLD.md 對 canon-v5；尾聲以前沒有出現「念成「你」」"}
+}

@@ -1,0 +1,14 @@
+{
+  "id": "millstone-cart",
+  "say": "石磨鎮到長明城，搭車一天。主角第一次去沒有遇到順路的車，沿河走了一天一夜。",
+  "cites": [
+    ["m3-rider-north/f01", "往南，搭車一天，長明城"],
+    ["m3-rider-north/後來3", "往南，搭車一天，長明城"],
+    ["q3-three-lines/後來3", "往南，搭車一天，長明城"],
+    ["q3-ahoy-downstream/後來2", "往南，搭車一天，長明城"],
+    ["src/content/maps/millstone.json", "往南，搭車一天，長明城"],
+    ["ch-g3-millstone-wall/t01", "一輛順路的車也沒有遇到，走了一天一夜"],
+    ["docs/main-g3.md", "「往南，搭車一天」寫的是搭車的時間"]
+  ],
+  "seen": {"mark":"612d804e","day":"2026-12-28","by":"Claude（合併的人）","saw":"四塊路標都是搭車一天，英文 one day south by cart 一樣；對 t01 走路要一天一夜；劇本、旁白、線索、地圖裡沒有別處寫這段路要幾天"}
+}

@@ -1,0 +1,14 @@
+{
+  "id": "town-households",
+  "say": "石磨鎮街上 37 戶；連山谷裡的散戶，全鎮九百人。全國 13,500 人。",
+  "cites": [
+    ["旁白:m3-black-white", "全鎮三十七戶"],
+    ["m3-black-white/p01", "今晚全鎮三十七戶都來了"],
+    ["m3-black-white/c14", "全鎮三十七戶，都只投了一粒"],
+    ["m3-rope-count/d01", "三十七戶，一戶補一袋"],
+    ["旁白:m3-rope-count", "三十七戶各補一袋"],
+    ["m6-own-walls/b03", "全鎮九百個人"],
+    ["docs/world-scale.md", "石磨鎮街上只有三十七戶"]
+  ],
+  "seen": {"mark":"970951a5","day":"2026-12-27","by":"Claude","saw":"p01、c14、d01、兩則旁白都是三十七戶；b03 九百人含散戶，對 world-scale"}
+}

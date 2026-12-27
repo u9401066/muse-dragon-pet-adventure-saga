@@ -1,0 +1,16 @@
+{
+  "id": "stores-merged",
+  "say": "四〇六年，葛蘭把小地方的倉併到大倉，全國只由衡塔一本帳來數。",
+  "todo": "併倉以前少多少，兩處說法不同：ch-g5-empty-chair/t05 是衡塔收一百袋不見八袋，m7-pass-the-papers/t01 是小地方的倉一百袋被老鼠吃掉三十袋。要是不同的事，請各寫清楚",
+  "cites": [
+    ["ch-g5-empty-chair/p02", "右上角寫著四〇六年春天"],
+    ["ch-g5-empty-chair/p02", "您說小地方的倉要併到大倉"],
+    ["ch-g5-empty-chair/t05", "小地方的倉關掉，麥子併到大倉"],
+    ["m5-fifty-five-days/p01", "各地的小倉，今年起併到大倉"],
+    ["m5-fifty-five-days/p01", "丙是隔一年，所以是四百零六年"],
+    ["m7-pass-the-papers/t01", "那幾年，小地方的倉"],
+    ["docs/canon-v5.md", "糧倉：併到大倉去"],
+    ["docs/tower-lords.md", "小地方的併到大倉去"]
+  ],
+  "seen": {"mark":"a2c74c3d","day":"2026-12-27","by":"Claude","saw":"p02 四〇六年春天對五十五天 p01 的算法、canon-v5、tower-lords；少多少的說法不同，寫在 todo"}
+}

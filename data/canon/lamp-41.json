@@ -1,0 +1,17 @@
+{
+  "id": "lamp-41",
+  "say": "爸爸每天點 41 盞街燈，第 41 盞在家門口。",
+  "cites": [
+    ["ch-g3-harbor-bowl/t00", "第四十一盞就在東門邊，在你家門口"],
+    ["ch-g3-harbor-bowl/t00", "四十一盞"],
+    ["m3-new-year-table/t02", "四十一盞燈"],
+    ["m3-home-lamps/t01", "第四十一盞在你家門口"],
+    ["旁白:m3-home-lamps", "第四十一盞燈底下"],
+    ["q7-second-lamplighter/a07t", "第四十一盞在你們家門口"],
+    ["q7-second-lamplighter/a08", "一個人點完四十一盞"],
+    ["m7-ask-everything/t02", "從十二盞變成四十一盞"],
+    ["m7-open-granary/c06", "四十一盞，你每一盞都記得"],
+    ["m7-last-shift/t02", "她點到第四十一盞"]
+  ],
+  "seen": {"mark":"d64cd105","day":"2026-12-27","by":"Claude","saw":"t00、t01、a07t 都在家門口；t02、c06、a08 都是四十一盞"}
+}

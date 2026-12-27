@@ -1,0 +1,18 @@
+{
+  "id": "lulu-age",
+  "say": "露露在序章四歲，三年級暑假五歲，五年級六歲，六年級八歲，刮頁那年九歲，五百年七十八歲。",
+  "cites": [
+    ["m3-home-lamps/b07", "露露五歲了"],
+    ["m5-three-letters/a07", "露露六歲了"],
+    ["m5-red-rope/t01", "露露也是六歲"],
+    ["ch-g6-window-room/t01", "露露八歲了"],
+    ["m6-beside-the-gate/f03", "她八歲了"],
+    ["m7-open-granary/c13", "露露。九歲"],
+    ["m7-open-granary/c14", "她才四歲"],
+    ["m7-names-on-door/t01", "她今年九歲"],
+    ["q7-barrel-hoop/b02", "大風那一年，露露九歲"],
+    ["m7-last-shift/d02", "她今年七十八歲"],
+    ["docs/canon-v5.md", "妹妹露露**，序章時四歲"]
+  ],
+  "seen": {"mark":"78231f67","day":"2026-12-27","by":"Claude","saw":"426 年四歲往後推，逐格算過 427、428、430、431、500 年，都對"}
+}

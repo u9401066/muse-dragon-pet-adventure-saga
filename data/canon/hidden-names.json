@@ -1,0 +1,17 @@
+{
+  "id": "hidden-names",
+  "say": "後來才說破的名字：艾薇是希爾薇的本名，蕾雅是綁鈴的人，緘默之誓是五位塔主立的。",
+  "cites": [
+    ["m6-fold-corner/a10", "艾薇"],
+    ["WORLD.md", "六年級讀到「艾薇」瞞了一晚"],
+    ["ch-g7-bread-still-hot/f09", "蕾雅，過河三天，順便買線"],
+    ["WORLD.md", "留到國一才說"],
+    ["m7-dragon-recites/p1", "緘默之誓"]
+  ],
+  "hide": [
+    {"word":"艾薇", "until":"m6-fold-corner/a10"},
+    {"word":"蕾雅", "until":"ch-g7-bread-still-hot/f08"},
+    {"word":"緘默", "until":"m7-dragon-recites/p1"}
+  ],
+  "seen": {"mark":"f9b75ce8","day":"2026-12-27","by":"Claude","saw":"a10、f09、p1 對全部劇本：這三個詞沒有更早出現"}
+}

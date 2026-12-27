@@ -1,0 +1,15 @@
+{
+  "id": "player-name",
+  "say": "孩子的名字整本書只印一次，在最後一夜簽完名以後，那一格只有名字。",
+  "cites": [
+    ["m7-last-shift/a44", "把你的名字寫在這一格"],
+    ["m7-last-shift/d25", "{name}"],
+    ["docs/ending-program.md", "玩家的名字只印一次"],
+    ["docs/canon-v5.md", "全書只印出來一次"],
+    ["docs/story-format.md", "全書只准用在尾聲那一格"]
+  ],
+  "only": [
+    ["{name}", "m7-last-shift/d25"]
+  ],
+  "seen": {"mark":"e9f8e22d","day":"2026-12-27","by":"Claude","saw":"全部劇本只有 d25 用到 {name}；a44 對 d25；三份文件說法一樣"}
+}
