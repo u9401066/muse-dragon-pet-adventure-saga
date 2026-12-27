@@ -7234,3 +7234,7 @@
 一隻白鵝，0.7 公尺，站得很直，脖子伸得長長的。不會說人話，只會叫兩聲。出場：`q7-goose-in-line`。跟石磨鎮的伯爵夫人不是同一隻。
 - 地圖：現用 `npc-goose`，可以沿用，不急著畫；故事後的水盆旁邊有牠的白羽毛。
 - 外觀：`a very upright white goose standing in a queue, long neck stretched up, orange bill, one loose white feather, storybook style`
+
+### 龍（尾聲） `old-dragon`
+一百歲的大龍，全書最後一節 `m7-pick-up-the-pen`。圖單在 `codex-tasks.md` 的「尾聲 `coda-040`」：四種表情（平常、微笑、難過、驚訝），看得出是小龍長大的。
+- 立繪：需要。還沒有圖以前，對話框只顯示「龍」字，不借用小龍的臉。

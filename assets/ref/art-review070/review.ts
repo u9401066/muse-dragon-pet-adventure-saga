@@ -1,4 +1,5 @@
 /** 從專案根目錄執行。只寫報表，不會把機器檢查自動升為人眼通過。 */
+import { coverage } from './coverage.ts';
 import { board } from './board.ts';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -162,3 +163,4 @@ if(input){
   report('verified',marks.sort((a,b)=>a.file.localeCompare(b.file)).map(({file,sha,context,status,note})=>({file,sha,context,status,note,reviewer})));
 }
 if(option('--board'))board(out,option('--board'),entries,overlays,Number(option('--page')||1));
+if(option('--web'))coverage(option('--web'),out,entries,missing);

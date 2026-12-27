@@ -16,6 +16,9 @@
   "needs": [
     "done:m7-last-shift"
   ],
+  "cast": {
+    "dragon": "龍"
+  },
   "beats": [
     {
       "object": "yard-book",
