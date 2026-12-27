@@ -1,5 +1,6 @@
 /** 已核對的支線插圖中，這些畫面在安心模式改用當地遠景。 */
 export const side = new Set([
+  'q5-empty-shoulders--t01', // 石巨人俯身靠近孩子
   'q3-griffin-landing--t01', // 大樹長出人臉，靠近孩子們
   'q5-armor-goes-home--a06', // 乾河床上獨坐的空盔甲
   'q5-nobody-crosses--c05', // 月下持劍的空盔甲
