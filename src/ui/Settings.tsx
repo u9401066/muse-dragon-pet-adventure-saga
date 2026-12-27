@@ -14,13 +14,17 @@ const SUBTITLES: readonly [Subtitle, string][] = [['zh', '中文'], ['both', '�
 const TALKS: readonly [TalkMode, string][] = [['quiet', '安靜'], ['normal', '適中'], ['chatty', '健談'], ['off', '關']];
 
 
-/** 掛名只寫角色與產品名，不寫作者的姓名（AGENTS.md） */
+/** 名字與致敬的話由作者親自指定（2026-12-27），要改先問作者（AGENTS.md） */
 export const CREDITS: readonly (readonly [string, string])[] = [
-  ['作者', '企劃、監製與世界觀定案'],
+  ['高子平', '作者。企劃、監製與世界觀定案'],
+  ['Yui', '五年級。出點子、試玩'],
+  ['yuki', '三年級。出點子、試玩'],
   ['Claude', '程式、劇本、題庫與系統設計'],
   ['Codex', '美術、戰鬥演出與商品'],
   ['Muse', '英文配音、實機測試、戰鬥平衡與插圖'],
 ];
+
+const TRIBUTE = '不務正業的醫師工程師，透過 AI，終於有機會致敬劍灣的三位醫師前輩。';
 
 export function Settings({ head, save, act }: { /** 面板的分頁列 */ head: ReactNode; save: SaveData; act: (a: GameAction) => void }) {
   const { settings } = save;
@@ -50,7 +54,7 @@ export function Settings({ head, save, act }: { /** 面板的分頁列 */ head: 
         <p className="soft">石磨鎮第一章有錄好的英文配音。其他地方{voice.canSay('') ? '先用這臺裝置的英文語音代替。' : '還沒有配音，這臺裝置也沒有英文語音，所以聽不到聲音。'}長篇的信和故事不配音，讓孩子自己讀；海語的紙頁可以按「念給我聽」。</p>
 
         <p className="soft">{STAMP}</p>
-        <div className="grow credits"><h3>製作群</h3><ul>{CREDITS.map(([who, what]) => <li key={who}><b>{who}</b><span>{what}</span></li>)}</ul></div>
+        <div className="grow credits"><h3>製作群</h3><ul>{CREDITS.map(([who, what]) => <li key={who}><b>{who}</b><span>{what}</span></li>)}</ul><p className="tribute">{TRIBUTE}<small>高子平</small></p></div>
         <div className="grow"><h3>來源與致謝</h3><p className="soft">英文配音由 Muse 的文字轉語音工具產生，是 AI 生成語音，不是真人聲音。圖片由 Codex 與 Muse 以 AI 繪圖工具製作。音樂與音效為本作原創。字型為芫荽（SIL Open Font License 1.1）。</p></div>
       </div>
     </section>

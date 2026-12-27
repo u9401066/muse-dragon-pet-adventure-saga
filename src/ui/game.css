@@ -149,7 +149,7 @@ img.stone { object-fit: contain; }
 .steps { display: flex; gap: 8px; margin: 8px 0 14px; padding: 0; list-style: none; } .steps li { flex: 1; display: grid; justify-items: center; padding: 10px 4px; border: 1.5px solid rgb(59 42 24 / .35); border-radius: 6px; opacity: .6; } .steps .got, .steps [aria-current] { opacity: 1; } .steps [aria-current] { border-color: var(--ink); background: rgb(255 246 214 / .7); } .steps span { font-size: 14px; }
 .gem { display: grid; align-content: center; justify-items: center; text-align: center; gap: 8px; } .gem .stone { width: 150px; height: 170px; filter: drop-shadow(0 0 18px rgb(255 222 130 / .9)); }
 .pickstone { display: inline-flex; white-space: nowrap; align-items: center; gap: 8px; } .pickstone .stone { width: 26px; height: 30px; }
-.credits li { gap: 14px; } .credits li b { flex: 0 0 64px; } .credits li span { flex: 1; }
+.credits li { gap: 14px; } .credits li b { flex: 0 0 64px; } .credits li span { flex: 1; } .tribute { margin: 14px 0 0; padding: 12px 14px; font: 19px/1.8 var(--kai); border-left: 3px solid #b88a4a; background: #fff8e4; } .tribute small { display: block; text-align: right; font-size: 16px; }
 
 /* 往回看 */
 .sheet.retell { z-index: 12; } .retell .told + .told { margin-top: 10px; } .retell .told.next { border-top: 1px solid var(--soft); padding-top: 14px; margin-top: 18px; } .retell .told p { margin: 0 0 8px; } .retell article { border: 0; padding: 0; }
