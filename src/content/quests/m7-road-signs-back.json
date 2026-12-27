@@ -268,7 +268,7 @@
     "b01": {
       "type": "narration",
       "text": "東門開著，寇爾舉著燈站在門邊，大白天也舉著。他說，燈舉著，遠的人才知道門是開的。羅德的隊伍排在大路上，看不見尾巴。",
-      "en": "The east gate is open. Kober is holding a lamp in the middle of the day. “People far away must see that the gate is open,” he says.",
+      "en": "The east gate is open. Cole is holding a lamp in the middle of the day. “People far away must see that the gate is open,” he says.",
       "next": "b02"
     },
     "b02": {
@@ -314,7 +314,7 @@
     "b08": {
       "type": "narration",
       "text": "六百四十個人一家一家走進東門。寇爾問名字，問到誰，誰就自己說。輪到朵絲，她還趴在羅德背上，把臉湊到燈前面。",
-      "en": "The people go through the gate, family by family. Everyone tells Kober a name. Doss is still on the marshal's back.",
+      "en": "The people go through the gate, family by family. Everyone tells Cole a name. Doss is still on the marshal's back.",
       "next": "b09"
     },
     "b09": {
@@ -444,7 +444,7 @@
     "b51": {
       "type": "narration",
       "text": "裴兒從口袋裡拿出一張摺好的紙。她說，這是綁在大橡樹那支牌子上的，她先替大家保管。外面寫著：「給寇爾，核對用。」是她哥哥的字，所以她覺得她可以先看。",
-      "en": "Perle takes a folded paper out of her pocket. It was on the sign by the oak tree. On it are the words, “For Kober, to check.” She says that she can read it first, because it is from her brother.",
+      "en": "Perle takes a folded paper out of her pocket. It was on the sign by the oak tree. On it are the words, “For Cole, to check.” She says that she can read it first, because it is from her brother.",
       "next": "b52"
     },
     "b52": {

@@ -85,7 +85,7 @@
       "object": "cm-sign",
       "ending": "dog-moved-out",
       "talk": [
-        "招牌寫著：「很臭的起司。隔壁的狗昨天搬家了。」",
+        "招牌寫著：「很臭的起司。隔壁的狗昨天搬家了。」旁邊有一行小字：「後來又搬回來了。」",
         "有一隻黃狗坐在招牌底下，對著起司流口水。牠就是隔壁的狗。"
       ]
     },
@@ -160,13 +160,13 @@
           "next": "a07b"
         }
       ],
-      "prompt": "招牌上寫著三句話：「明亮如月，香飄十里，入口如雲。」你從頭念到尾，又從頭念了一遍。你想先問誰？"
+      "prompt": "招牌上寫著三句話：「皎潔如月，香飄十里，入口如雲。」你從頭念到尾，又從頭念了一遍。你想先問誰？"
     },
     "a07a": {
       "type": "line",
       "speaker": "moon-waiter",
       "en": "A moon, of course. The sign says it's as bright as the moon. When it lights up, I'll hang it over my stairs.",
-      "text": "月亮啊。上面寫的，明亮如月。等它亮了，我就把它掛在樓梯上面。",
+      "text": "月亮啊。上面寫的，皎潔如月。等它亮了，我就把它掛在樓梯上面。",
       "next": "a08"
     },
     "a07b": {
@@ -230,13 +230,13 @@
           "level": "infer",
           "prompt": "第二張的客人，是看了招牌上哪一句才買的？",
           "choices": [
-            "「明亮如月」，她想把大廳照得很亮",
-            "「香飄十里」，她想讓大廳聞起來很香",
-            "「入口如雲」，她要給客人當軟點心",
-            "三句都有，她想讓客人慢慢欣賞書法"
+            "「皎潔如月」，嫁女兒要把大廳照得又白又亮",
+            "「香飄十里」，嫁女兒要大廳很香",
+            "「入口如雲」，想請客人吃軟軟的點心",
+            "三句都有，想讓客人慢慢欣賞書法"
           ],
           "answer": 1,
-          "explanation": "她「擺在大廳的三個角落，想讓客人一進門就聞到」。她要的是香味，結果客人聞到的是「靴子」。"
+          "explanation": "信上說「擺在大廳的三個角落，想讓客人一進門就聞到」。要的是香味，結果客人聞到的是「靴子」。"
         },
         {
           "id": "q6-cheese-like-the-moon-p01-2",
@@ -244,7 +244,7 @@
           "prompt": "三個人都來退錢。信裡有兩個地方，說的卻是起司好吃，是哪兩個？",
           "choices": [
             "羊都睡到外面，客人坐到院子裡吃飯",
-            "養羊的人買最大的，媽媽一次買三塊",
+            "養羊的人買最大的，嫁女兒的人一次買三塊",
             "舅公說靴子忘了拿，孫子說可以泡湯",
             "新郎想留一塊，阿公把裡面都吃完了"
           ],
@@ -259,7 +259,7 @@
             "有人聞到味道，就想起沒洗的靴子",
             "有人牙齒很少，咬起來要花很多時間",
             "有人把它掛在羊圈的正中間，當作燈",
-            "有人把它泡在湯裡，吃得一點不剩"
+            "有人把它泡在湯裡，連湯一起，吃得一點不剩"
           ],
           "answer": 2,
           "explanation": "養羊的人要的是「不必點火的燈」，知道是起司就不會掛了。味道和軟硬，知道了也還是一樣。"
@@ -299,15 +299,15 @@
     "b06": {
       "type": "line",
       "speaker": "milk-granny",
-      "en": "Yesterday's sign told lies. Today's sign says nothing at all. \"Tasty\"? Everybody who sells food says that.",
-      "text": "昨天那一塊太會騙人，今天這一塊什麼也沒說。好吃，誰賣東西不說好吃？賣鞋油的也說好吃。",
+      "en": "The first sign told lies. This one says nothing at all. \"Tasty\"? Everybody who sells food says that.",
+      "text": "剛才那一塊太會騙人，這一塊什麼也沒說。好吃，誰賣東西不說好吃？賣鞋油的也說好吃。",
       "next": "b07"
     },
     "b07": {
       "type": "narration",
-      "en": "Granny cuts a small piece for herself, and she closes her eyes. Nora asks a new question. \"What does it really taste like?\" Granny's mouth is full, so she points to her nose, and then to her tummy.",
+      "en": "Granny cuts a small piece for herself, and she closes her eyes. Nora asks a new question. \"What does it really taste like?\" Granny can't find the words, so she points to her nose, and then to her tummy.",
       "listen": "tummy",
-      "text": "阿嬤坐在車子後面，自己切了一小塊來吃，吃得瞇起眼睛。諾拉看著她，問了一個今天早上沒有人問過的問題：阿嬤，那它到底吃起來怎麼樣？阿嬤嘴裡還有東西，沒辦法回答，用手比了比鼻子，又比了比肚子。",
+      "text": "阿嬤坐在車子後面，自己切了一小塊來吃，吃得瞇起眼睛。諾拉看著她，問了一個今天早上沒有人問過的問題：阿嬤，那它到底吃起來怎麼樣？阿嬤想了半天，找不到一個字，用手比了比鼻子，又比了比肚子。",
       "next": "c01"
     },
     "c01": {
@@ -319,7 +319,7 @@
     "c02": {
       "type": "line",
       "speaker": "milk-granny",
-      "en": "First, tell me. Does milk make anyone sick? A sore tummy counts, and so does an itchy skin. This is made from milk, so don't force yourself.",
+      "en": "First, tell me. Does milk make anyone sick? A sore tummy counts, and so does itchy skin. This is made from milk, so don't force yourself.",
       "text": "先說好，誰喝了牛奶會不舒服？肚子痛的，身上會癢的，都算。這個是牛奶做的，不要硬吃。",
       "next": "c03"
     },
@@ -348,7 +348,7 @@
     "p02": {
       "type": "passage",
       "title": "佩里一個字也沒有改的紀錄",
-      "text": "（五月十七日下午。照他們說的寫。寫的時候有幾句我覺得不太禮貌，對不起。佩里。）\n\n【第一塊】\n\n泰歐：好臭！誰的腳？\n\n伍德：我認為，這個東西已經過世了。\n\n諾拉：我想起書庫那個漏水的角落。……等一下，後面有一點甜。\n\n小龍：我的舌頭跑掉了！誰去幫我追！\n\n（中間休息，大家喝水。泰歐問可不可以拿掉布，看看自己吃的是什麼。諾拉說不可以，看了就會想到腳。）\n\n【第二塊】\n\n泰歐：還是臭。中間軟軟的，像奶油，有一點鹹。\n\n伍德：我不想再吃了。這一塊我只是要確定一下，我是不是真的不想。\n\n諾拉：不要想著它的味道，先咬，再呼吸。這樣就換成堅果的味道了。\n\n小龍：舌頭回來了。它說它要留下來。\n\n【第三塊】\n\n泰歐：有沒有麵包？\n\n伍德：第三塊確定的結果，跟第二塊一樣。請再給我一塊。\n\n諾拉：（沒有說話，因為嘴巴裡有東西。）\n\n小龍：還有嗎？\n\n【第四塊】\n\n泰歐：我找到麵包了！\n\n伍德：這是第四塊，我是幫別人確定的。\n\n諾拉：阿嬤，您放了多久？（阿嬤說三個月，每三天用鹽水擦一次，擦的時候要跟它說話。）\n\n小龍：我不要蒙眼睛了，我要看著它吃。\n\n（記完以後，伍德先生經過我的桌子，請我把他那幾行改成「味道尚可」。我說我答應過，不可以改。對不起。）",
+      "text": "（五月十七日下午。照他們說的寫。寫的時候有幾句我覺得不太禮貌，對不起。佩里。）\n\n【第一塊】\n\n泰歐：好臭！誰的腳？\n\n伍德：我認為，這個東西已經過世了。\n\n諾拉：我想起書庫那個漏水的角落。……等一下，後面有一點甜。\n\n小龍：我的舌頭跑掉了！誰去幫我追！\n\n（中間休息，大家喝水。泰歐問可不可以拿掉布，看看自己吃的是什麼。諾拉說不可以，看了就會想到腳。）\n\n【第二塊】\n\n泰歐：還是臭。中間軟軟的，像奶油，有一點鹹。\n\n伍德：我不想再吃了。這一塊我只是要確定一下，我是不是真的不想。\n\n諾拉：不要想著它的味道，先咬，再呼吸。這樣就換成堅果的味道了。\n\n小龍：舌頭回來了。它說它要留下來。\n\n【第三塊】\n\n泰歐：有沒有麵包？\n\n伍德：第三塊確定的結果，跟第二塊一樣。請再給我一塊。\n\n諾拉：（舉起一根手指。我問是「等一下」還是「再一塊」，她搖頭，又點頭。）\n\n小龍：還有嗎？\n\n【第四塊】\n\n泰歐：我找到麵包了！\n\n伍德：這是第四塊，我是幫別人確定的。\n\n諾拉：阿嬤，您放了多久？（阿嬤說三個月，每三天用鹽水擦一次，擦的時候要跟它說話。）\n\n小龍：我不要蒙眼睛了，我要看著它吃。\n\n（記完以後，伍德先生經過我的桌子，請我把他那幾行改成「味道尚可」。我說我答應過，不可以改。對不起。）",
       "glossary": [
         {
           "word": "過世",
@@ -384,7 +384,7 @@
             "每一塊都說很甜，都要配麵包才吃"
           ],
           "answer": 1,
-          "explanation": "第一塊有人問「誰的腳」，有人說「已經過世了」。到了第三塊，一個要麵包，一個「請再給我一塊」，一個嘴巴沒有空，一個問「還有嗎」。"
+          "explanation": "第一塊有人問「誰的腳」，有人說「已經過世了」。到了第三塊，一個要麵包，一個「請再給我一塊」，一個舉手指要再一塊，一個問「還有嗎」。"
         },
         {
           "id": "q6-cheese-like-the-moon-p02-3",
@@ -392,7 +392,7 @@
           "prompt": "伍德請佩里改成「味道尚可」。要是改了，會少掉什麼？",
           "choices": [
             "看不出他是塔裡管帳的，年紀很大",
-            "看不出起司放了三個月，要擦鹽水",
+            "看不出起司放了三個月，每三天要擦一次鹽水",
             "看不出他先受不了，後來連吃四塊",
             "看不出他是蒙著眼睛，還是有偷看"
           ],
@@ -411,14 +411,14 @@
           "text": "我從頭到尾坐得很直，沒有從板凳上掉下來。"
         },
         {
-          "text": "我吃了一塊就知道，這種東西我不會再碰。",
-          "evidence": "third",
-          "reply": "「請再給我一塊」……我有說「請」，所以很有禮貌。好，是我說的。"
+          "text": "我只吃了三塊，就把布拿下來了。",
+          "evidence": "kid",
+          "reply": "……對，還有第四塊。管帳的人自己數錯，這一句千萬不要寫下來。"
         },
         {
           "text": "後面那幾塊，我都是為了工作，心裡一點也不想吃。",
-          "evidence": "kid",
-          "reply": "那個……幫別人確定，要確定到第四塊。……阿嬤，一塊賣多少？"
+          "evidence": "third",
+          "reply": "「請再給我一塊」……我有說「請」，所以很有禮貌。好啦，是我自己想吃。阿嬤，一塊賣多少？"
         },
         {
           "text": "佩里寫字很快，而且他不肯改我那幾行。"
@@ -468,9 +468,9 @@
     },
     "d01": {
       "type": "narration",
-      "en": "The next morning, the board is clean and dry. The man is still there. \"There were no clouds last night,\" he says, \"but it still didn't light up. Then I got hungry, and I took a bite of the moon.\"",
+      "en": "The next morning, the man is still there. \"There were no clouds last night, but it didn't light up,\" he says. Granny gives him a small piece from her cart. He takes a bite, and looks at his moon.",
       "listen": "bite",
-      "text": "五月十八日早上，木板刨乾淨了，漆也乾了。坐在草地上的那個人還在，毯子摺得比昨天整齊。他說昨天晚上沒有雲，它還是沒有亮，不過他半夜肚子餓，忍不住把月亮的邊邊咬了一口。說到這裡，他停下來，有一點不好意思。",
+      "text": "五月十八日早上，木板刨乾淨了，漆也乾了。坐在草地上的那個人還在，毯子摺得比昨天整齊。他說昨天晚上沒有雲，它還是沒有亮，阿嬤看他餓了一個晚上，從車上切了一小塊新的給他。他咬了一口，看看手上的，又看看布上的那個月亮。",
       "next": "d02"
     },
     "d02": {
@@ -483,9 +483,9 @@
     },
     "d03": {
       "type": "narration",
-      "en": "Granny offers him his money, but he buys another one. \"I'll put it on the top step,\" he says. \"I won't need a light. My nose will tell me when I'm there.\"",
-      "listen": "step",
-      "text": "阿嬤把錢退給他，他不要，又買了一塊。他拿著兩塊起司，說他想通了，樓梯還是很暗，可是把這個放在最上面一階，不必點燈，他閉著眼睛也知道走到了沒有。大家想了一下，發現他說得很有道理。",
+      "en": "Granny offers him his money, but he buys a fresh one to eat. \"The old one got wet, so I'll hang it at the top of my stairs,\" he says. \"I'll hold the rail, and my nose will tell me when I'm there.\"",
+      "listen": "rail",
+      "text": "阿嬤把錢退給他，他不要，又買了一塊。新的拿來吃，淋過雨的那一塊不能吃了，他說他想通了，要掛在樓梯頂的鉤子上。他走樓梯的時候，手扶著欄杆，鼻子聞到了，就知道到了。",
       "next": "d04"
     },
     "d04": {
@@ -523,8 +523,8 @@
     },
     "e01": {
       "type": "narration",
-      "en": "Amy starts laughing when she writes \"dog,\" so the word looks a little shaky. The first person walks past. Then he comes back, reads it again, and looks for the dog.",
-      "text": "艾咪寫到「狗」字，自己先笑出來，筆畫抖了一下，尾巴翹得老高，她說這樣剛好，不用改。招牌一立起來，第一個走過去的人又走回來，念了一遍，抬頭找狗。",
+      "en": "Amy starts laughing when she writes \"dog,\" so the word looks a little shaky. The first person reads it, and looks for the dog under the cart. He bumps noses with the dragon.",
+      "text": "艾咪寫到「狗」字，自己先笑出來，筆畫抖了一下，尾巴翹得老高，她說這樣剛好，不用改。招牌一立起來，第一個經過的人念到一半，彎下腰，往車子底下找狗，跟小龍的鼻子撞在一起。",
       "next": "t01"
     },
     "t01": {

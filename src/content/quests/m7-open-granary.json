@@ -549,14 +549,14 @@
     "b03": {
       "type": "narration",
       "text": "你跟著人群走到東門。快六點了，最後一批搬東西的人剛走進來，寇爾舉著燈站在門邊。他從早上就站在那裡，背挺得直直的，像門的一部分。",
-      "en": "You go to the east gate. It is almost six o'clock. Kober is still standing there with his lamp. He has been there since morning, as straight as the gate itself.",
+      "en": "You go to the east gate. It is almost six o'clock. Cole is still standing there with his lamp. He has been there since morning, as straight as the gate itself.",
       "next": "b04"
     },
     "b04": {
       "type": "line",
       "speaker": "dragon",
       "text": "寇爾，你有沒有去上廁所？",
-      "en": "Kober, did you go to the toilet?",
+      "en": "Cole, did you go to the toilet?",
       "next": "b05"
     },
     "b05": {
@@ -569,7 +569,7 @@
     "b06": {
       "type": "narration",
       "text": "牆上貼著換班的表。你找到他的名字，後面寫著托本，時間是六點五分。現在還差一點點六點。白就在門外一百步的地方，路燈的光照過去，照到那裡就沒有了。",
-      "en": "The list is on the wall. After Kober's name, it says “Torben, 6:05.” It is not six yet. The white is one hundred steps away. The light of the lamp just stops there.",
+      "en": "The list is on the wall. After Cole's name, it says “Torben, 6:05.” It is not six yet. The white is one hundred steps away. The light of the lamp just stops there.",
       "next": "b07"
     },
     "b07": {
@@ -595,7 +595,7 @@
     "b10": {
       "type": "narration",
       "text": "後面有腳步聲。托本一邊跑一邊擦嘴巴，衣服上還沾著粥。寇爾看了一眼牆上的鐘。五點……不，六點整。他早到了五分鐘。",
-      "en": "You hear steps. Torben is running and cleaning his mouth. There is porridge on his shirt. Kober looks at the clock. He is five minutes early.",
+      "en": "You hear steps. Torben is running and cleaning his mouth. There is porridge on his shirt. Cole looks at the clock. He is five minutes early.",
       "next": "b11"
     },
     "b11": {
@@ -608,14 +608,14 @@
     "b12": {
       "type": "narration",
       "text": "寇爾沒有說話，手把燈握得好緊。托本有一點緊張，想了想，把衣服拉好，站直，照希爾薇教的那樣，先叫名字。",
-      "en": "Kober does not speak. He holds the lamp tightly. Torben remembers what Sylvie taught them. He stands up straight and calls the name first.",
+      "en": "Cole does not speak. He holds the lamp tightly. Torben remembers what Sylvie taught them. He stands up straight and calls the name first.",
       "next": "b13"
     },
     "b13": {
       "type": "line",
       "speaker": "torben",
       "text": "寇爾。",
-      "en": "Kober.",
+      "en": "Cole.",
       "next": "b14"
     },
     "b14": {
@@ -641,7 +641,7 @@
     "b17": {
       "type": "narration",
       "text": "他真的去了。他走到一半，回頭看了一次。托本舉著燈，對他揮揮手，叫他快去，粥在左邊第三口鍋。寇爾就沒有再回頭了。",
-      "en": "And he really goes. Halfway there, he looks back once. Torben waves at him and says that the best porridge is in the third pot. Kober does not look back again.",
+      "en": "And he really goes. Halfway there, he looks back once. Torben waves at him and says that the best porridge is in the third pot. Cole does not look back again.",
       "next": "b18"
     },
     "b18": {

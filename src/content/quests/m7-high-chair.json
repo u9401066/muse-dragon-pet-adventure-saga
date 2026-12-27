@@ -234,14 +234,14 @@
     "a23": {
       "type": "narration",
       "text": "小布一直站在蘿絲後面，他好像覺得沒有事了，擠到前面來，下巴放在桌上。K，他說，名字是 K 開頭的！凱特！凱文！葛蘭想了想，說，寇爾也是。",
-      "en": "Little Bu has been hiding behind Rose. Now he pushes through to the front and puts his chin on the table. \"It starts with a K!\" he says. \"Kate! Kevin!\" Glenn thinks about it. \"There's Kober,\" he says.",
+      "en": "Little Bu has been hiding behind Rose. Now he pushes through to the front and puts his chin on the table. \"It starts with a K!\" he says. \"Kate! Kevin!\" Glenn thinks about it. \"There's Cole,\" he says.",
       "next": "a24"
     },
     "a24": {
       "type": "line",
       "speaker": "elaine",
-      "text": "前面有一個 the。……名字的前面，不會有 the。你不會說 the Kober。",
-      "en": "But there's a \"the\" in front of it. You don't put \"the\" before a name. You wouldn't say \"the Kober.\"",
+      "text": "前面有一個 the。……名字的前面，不會有 the。你不會說 the Cole。",
+      "en": "But there's a \"the\" in front of it. You don't put \"the\" before a name. You wouldn't say \"the Cole.\"",
       "next": "a25"
     },
     "a25": {

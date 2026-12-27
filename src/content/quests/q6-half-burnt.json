@@ -1,0 +1,53 @@
+{
+  "questId": "q6-half-burnt",
+  "title": "洛克的湯每次只焦一半",
+  "curriculum": ["自 INa-III-8", "自 INc-III-4"],
+  "grade": 6,
+  "thread": "companion",
+  "status": "published",
+  "zone": "star-tower",
+  "giver": "洛克",
+  "note": "洛克的蘿蔔湯，左邊焦了，右邊還是生的。他說這是祕方，煮了四年，自己也不知道為什麼。",
+  "needs": ["done:ch-g6-no-winter-road"],
+  "cast": {"apprentice": "洛克", "copyist": "席恩", "elaine": "伊蓮"},
+  "beats": [
+    {"object": "radish-pot", "at": "a01", "until": "b01", "objective": "觀星室裡有人在吵誰吃焦的、誰吃生的。上樓去看看那鍋湯"},
+    {"object": "star-hearth", "at": "b01", "objective": "站在粉筆線後面，看洛克一次改一樣，找出湯為什麼只焦一半"}
+  ],
+  "adds": [
+    {"id": "radish-pot", "kind": "clue", "sprite": "detail-pot-beans", "name": "洛克的湯鍋", "at": [7, 4], "room": "star-room", "talk": ["一個圓圓的銅鍋，左邊燻得比右邊黑。鍋底釘著一塊燻黑的小銅牌，好像刻了字。"]}
+  ],
+  "changes": [
+    {"object": "radish-pot", "talk": ["鍋子邊邊刻了一道記號，旁邊放著沙漏。沙子漏完，洛克就戴上厚手套，把有記號的那一邊轉過去。", "鍋子旁邊多了一個罐子，裝著薄薄脆脆的蘿蔔片。蓋子上寫：“One slice each, dragon!” 底下有一個爪印，表示牠看過了。"]},
+    {"object": "locke", "talk": ["今天的湯，兩邊都熟了！老師喝了兩碗！我數過，真的是兩碗！", "小龍叫我每天留一片焦的給牠。我說那要故意焦，很難。牠說我以前都不用故意。"]}
+  ],
+  "remark": {"title": "微波爐的盤子為什麼會轉", "kind": "why", "text": "洛克轉的是鍋子，你家的微波爐也在做同一件事。微波爐裡面的熱，分布得並不平均：有的地方熱得很快，有的地方幾乎不會熱。荷蘭有一間大學的老師做過實驗，不讓盤子轉，放進一整盤起司片，熱一下就拿出來。有幾塊起司已經化開了，旁邊的卻還是一整片。所以微波爐才要有轉盤，讓每一邊都輪流經過熱的地方。這是老師做的，家裡的轉盤不要拿掉。你家熱便當的時候，可以請大人停下來攪一攪再熱，看看中間是不是還冷冷的。盤子很燙，要請大人拿。", "sketch": ["轉盤", "熱的地方", "不熱的地方", "起司片"], "sources": ["https://interactivetextbooks.tudelft.nl/showthephysics/demos/demo49/demo49.html"]},
+  "nodes": {
+    "a01": {"type": "narration", "text": "十二月二十六日中午，觀星室的桌子上多了一條粉筆線，從鍋子中間畫過去。線的左邊，蘿蔔黑得像木炭。線的右邊，蘿蔔白得像剛從田裡拔出來。小龍、席恩和洛克站在桌子旁邊，正在搶位子。", "en": "It is noon on December twenty-sixth. The radish soup is black on the left and white on the right. Everyone wants to choose a seat first.", "listen": "noon", "next": "a02"},
+    "a02": {"type": "line", "speaker": "dragon", "expr": "determined", "text": "左邊是我的！焦的有兩種味道，生的一種也沒有。", "en": "The left side is mine! Burnt radish has two tastes, and raw radish has none.", "next": "a03"},
+    "a03": {"type": "line", "speaker": "copyist", "text": "我昨天喝了三碗焦的。今天請讓我嚼生的，我想知道牙齒還在不在。", "en": "I had three burnt bowls yesterday. Today, please give me the raw side. I want to see if my teeth still work.", "listen": "raw", "next": "a04"},
+    "a04": {"type": "narration", "text": "席恩夾起一片白的，咬下去，喀的一聲，連窗邊的伊蓮都回頭看。她端著自己的碗，走過來，不左不右，剛好從粉筆線上舀了一杓，又走回去站著喝。她舀得又快又準，一看就知道練了很多年。", "en": "Cian bites a white slice, and it goes crack. Then Elaine comes over and takes her soup from the middle, right on the line. She has done this for years.", "listen": "middle", "next": "a05"},
+    "a05": {"type": "line", "speaker": "apprentice", "text": "這是祕方！一鍋兩種口味！……好啦，不是。四年了，我每次都只焦一半，我也不知道為什麼。", "en": "It is a secret recipe! One pot, two tastes! All right, it is not. For four years I have burned only half of it, and I do not know why.", "listen": "half", "next": "a06"},
+    "a06": {"type": "narration", "text": "洛克說，一定是火太大，今天晚餐他把火弄小就好。席恩把鍋子轉過來看，說你看，左邊的銅比較黑，是這個鍋子有一邊特別薄。小龍說兩個都不對，是蘿蔔自己有的愛吃火，有的不愛。三個人都覺得自己猜中了，又開始吵。", "en": "Locke thinks that the fire is too big. Cian thinks that one side of the pot is too thin. The dragon says that some radishes love fire.", "listen": "thin", "next": "a07"},
+    "a07": {"type": "choice", "prompt": "離晚餐還有一個下午，一整鍋湯不能一直煮壞。你想怎麼找原因？", "options": [{"text": "少放一點，一次只切六片來試", "next": "a08"}, {"text": "三個人的辦法一起用，比較快", "next": "a09"}]},
+    "a08": {"type": "narration", "text": "你說，不用煮一整鍋。六片一樣厚的蘿蔔，在鍋底排成一圈，加一點點水，用指甲在上面刻一到六，哪一片焦了，一看就知道。洛克的眼睛亮起來，說這樣煮壞了也只壞六片。小龍馬上問，壞的那幾片歸誰。", "en": "You say that six slices are enough. You put them in a ring and number them, so you can see which ones get burnt.", "listen": "ring", "next": "b01"},
+    "a09": {"type": "narration", "text": "洛克捲起袖子就要動手，席恩把他攔住。三樣一起改，湯要是好了，你也不知道是哪一樣做對了，明天還是會焦。他拿出六片一樣厚的蘿蔔，排成一圈，刻上一到六，說我們一次改一樣，煮壞了也只壞六片。", "en": "Cian stops him. If you change three things together, you will never know which one worked. So he cuts only six slices and numbers them.", "listen": "worked", "next": "b01"},
+    "b01": {"type": "narration", "text": "希爾薇拿起桌上的粉筆，在爐子前面的地板上再畫一條線，離火有兩步遠，叫你和小龍站在線的後面，手不可以伸過去。碰鍋子的事都由洛克來，他戴著又厚又乾的手套。鍋子掛在爐子上面的鐵鉤，底下躺著今天的那一根柴。", "en": "Sylvie draws a second line on the floor, two steps from the fire. You and the dragon must stay behind it. Only Locke, in thick dry gloves, may touch the pot.", "listen": "gloves", "next": "b02"},
+    "b02": {"type": "narration", "text": "第一次照平常那樣煮。洛克站在鍋子前面，拿著長湯匙，嘴巴還在講話，頭已經抬起來了。你順著他的眼睛看過去，那是窗戶。他看雲，看鳥，看伊蓮有沒有皺眉頭，每次低下頭來，都只攪靠近自己手邊的那一點點。", "en": "Locke starts to cook, but his eyes are on the window. He watches the clouds and the birds, and he stirs only the part near his hand.", "listen": "window", "next": "p01"},
+    "p01": {"type": "passage", "title": "六片蘿蔔，試了三次", "text": "（席恩記。蘿蔔排成一圈，一號最靠近柴，四號最遠，靠窗。每次煮一個沙漏那麼久。）\n\n【第一次　照平常的樣子】\n一號、二號、六號，焦。三號、四號、五號，咬不動。\n洛克一共抬頭看窗外十九次。他說沒有那麼多。小龍說有，牠有用爪子數。\n\n【第二次　只把火弄小，別的不變】\n一號，焦。其他五片，咬不動。\n洛克原來說「火小一點就好」。火小了，焦的少兩片，生的多兩片。他看著那個盤子，沒有講話，大約數到五那麼久，這是今天最長的一次。\n\n【第三次　火跟第一次一樣，只把鍋子先轉半圈再放上去】\n要是我猜得對，鍋子薄的那一邊現在到了右邊，右邊就會焦。\n結果還是靠近柴的三片焦了。右邊的，一樣咬不動。\n所以跟鍋子沒有關係，是我猜錯了。鍋子左邊會黑，是因為它每天都用同一邊對著火，四年沒有換過。\n\n【老師說的】\n我們三個在猜的時候，老師一直站在窗邊。她沒有回頭，只說了一句：「先寫下來再猜。你們先猜了，等一下就只看得見自己猜的。」\n所以我把三個人原來的猜法寫在這張紙的背面，摺起來，最後再打開。\n\n【還要查的】\n柴只有一根，躺在爐子的左邊。老師說一次燒一根，這個不可以改。\n那麼，火一直都在左邊，鍋子一直都不動，人一直都在看窗戶。這三樣裡面，總有一樣可以改。\n\n【旁邊】\n第三次洗鍋子的時候，我們把鍋底那塊小銅牌擦乾淨了。洛克說，芬恩賣他鍋子的時候就有了，他一直以為是價錢。上面刻著：“Please turn me around. My left side is hot, and my right side is lonely.”\n（小龍的口水滴在這裡，不是湯。焦的七片，都是牠吃的。）", "questions": [{"id": "q6-half-burnt-p01-1", "level": "retrieve", "prompt": "第二次把火弄小以後，結果怎麼樣？", "choices": ["每一片都煮得剛剛好", "焦的變多，生的變少", "只焦一片，生的更多", "換成右邊那三片焦掉了"], "answer": 2, "explanation": "第二次：「一號，焦。其他五片，咬不動。」火小了，離柴遠的那幾片更煮不熟。"}, {"id": "q6-half-burnt-p01-2", "level": "infer", "prompt": "哪一次的結果，可以證明席恩原來猜錯了？", "choices": ["第一次，焦的都在左邊那一半", "第三次，鍋子轉了，焦的還是靠柴的", "第二次，火變小以後，只有一片焦掉", "第一次，洛克抬頭看了十九次窗戶"], "answer": 1, "explanation": "席恩以為是鍋子有一邊比較薄。鍋子換了方向，焦的卻沒有跟著鍋子跑，還是在靠近柴的地方。"}, {"id": "q6-half-burnt-p01-3", "level": "interpret", "prompt": "為什麼每一次試的時候，都要寫「別的不變」或「跟第一次一樣」？", "choices": ["這樣每一片蘿蔔才會一起煮熟", "這樣蘿蔔才會每一片都切得一樣厚", "這樣同一片蘿蔔才可以再煮一次", "這樣結果不同，才知道是誰造成的"], "answer": 3, "explanation": "一次只改一樣，湯變了，就是改的那一樣造成的。兩樣一起改，就分不出來了。"}, {"id": "q6-half-burnt-p01-4", "level": "evaluate", "prompt": "要讓六片都熟，又不違反老師的規定，哪一個辦法最好？", "choices": ["煮到一半，把鍋子轉到另外一邊", "在爐子的右邊，再多放一根柴進去", "煮久一點，等右邊三片熟了再停", "把火弄得更小，蓋上蓋子慢慢等"], "answer": 0, "explanation": "規定一次一根柴，不能加。煮更久，左邊會更焦。轉一轉鍋子，兩邊就能輪流靠近火。"}], "next": "b03"},
+    "b03": {"type": "choice", "prompt": "火在左邊，鍋子不動。最後一次，你要改哪一樣？", "options": [{"text": "請洛克煮到一半，把鍋子轉半圈", "next": "b05"}, {"text": "請洛克煮到一半，把柴搬到右邊", "next": "b04"}]},
+    "b04": {"type": "narration", "text": "洛克拿起火鉗，才碰到那根柴，火星就啪的一聲跳出來，落在粉筆線前面。希爾薇一腳踩熄，說燒著的柴不要搬來搬去。大家看著那根柴，又看著上面的鍋子。鍋子掛在鉤子上，用手推一下，自己就會轉。", "en": "When Locke touches the burning wood, red sparks jump out. Sylvie says that nobody should move it. The pot, however, can turn on its hook.", "listen": "sparks", "next": "b05"},
+    "b05": {"type": "narration", "text": "第四次，沙子漏到一半，洛克戴著手套，把鍋子輕輕推了半圈。別的都跟第一次一樣，火一樣大，柴在左邊，洛克也照樣抬頭看窗戶。席恩很想叫他專心，忍住了，因為說好一次只改一樣。小龍替他數，十九次。", "en": "Halfway through, Locke turns the pot around. Nothing else changes. He even looks out of the window nineteen times again, and the dragon counts.", "listen": "around", "next": "b06"},
+    "b06": {"type": "narration", "text": "沙子漏完，六片蘿蔔倒在盤子裡，一號到六號，全都軟軟的，邊邊有一點金黃色。大家一人一片。洛克把那一片含在嘴巴裡，捨不得吞，說原來蘿蔔是甜的。他煮了四年，今天第一次吃到。", "en": "All six slices are soft and a little golden. Locke keeps his slice in his mouth for a long time. He never knew that radish was sweet.", "listen": "golden", "next": "b06a"},
+    "b06a": {"type": "line", "speaker": "copyist", "text": "那張紙的背面打開吧。洛克猜火太大，我猜鍋子太薄，小龍猜蘿蔔愛吃火。……三個人，零個對。", "en": "Now let us open the paper. Locke guessed the fire, I guessed the pot, and the dragon guessed the radish. We were all wrong.", "listen": "guessed", "next": "b06b"},
+    "b06b": {"type": "narration", "text": "洛克指著鍋底那塊小銅牌，問希爾薇，這個鍋子到底賣多少錢。希爾薇念了一遍，笑到要扶著椅背。她說，答案四年來一直釘在鍋子底下。洛克的臉比第一號蘿蔔還要黑。", "en": "Locke shows Sylvie the little metal plate, because he thinks it is the price. She laughs so hard that she has to hold a chair. The answer had been under the pot for four years!", "listen": "plate", "next": "b06c"},
+    "b06c": {"type": "line", "speaker": "apprentice", "text": "它寫什麼？它到底寫什麼啦！你們念給我聽，我保證不生氣！", "en": "What does it say? Please tell me what it says! I promise I will not be angry!", "listen": "promise", "next": "b06d"},
+    "b06d": {"type": "line", "speaker": "dragon", "text": "它說：「請把我轉一轉。我的左邊好燙，我的右邊好寂寞。」……洛克，你的鍋子比你先知道耶。", "en": "It says, \"Please turn me around.\" Your pot knew the answer before you did, Locke.", "listen": "knew", "next": "b07"},
+    "b07": {"type": "line", "speaker": "dragon", "expr": "sad", "text": "焦的呢？……沒有了？一片也沒有？你們有沒有問過我？", "en": "Where are the burnt ones? All gone? Not even one? Did anybody ask me?", "next": "b08"},
+    "b08": {"type": "narration", "text": "晚餐那一鍋，小龍用翅膀把窗戶擋住，洛克只好看著湯，每一邊都攪，沙漏翻一次，就轉一次鍋子。伊蓮端著碗走過來，照老樣子往正中間舀。她喝了一口，停住了，低頭看看碗，又走回鍋子旁邊。這一次她從左邊舀，再從右邊舀，第二碗也喝得乾乾淨淨。", "en": "At dinner, the dragon covers the window with his wings. Elaine takes soup from the middle, as always. She stops and looks at her bowl. Then she comes back and fills it from both sides.", "listen": "both", "next": "b09"},
+    "b09": {"type": "line", "speaker": "apprentice", "text": "老師！您喝兩碗！您說話啊，說好喝，或是說不好喝！", "en": "Master! You had two bowls! Say something! Say that it is good, or say that it is bad!", "next": "b09a"},
+    "b09a": {"type": "narration", "text": "席恩用手肘碰碰他，叫他先呼吸。洛克吸了一口氣，兩隻手抓著圍裙，站得很直。觀星室裡只聽得見沙漏的聲音。伊蓮把空碗放在桌上，剛好放在那條粉筆線上，看了看，用袖子把線擦掉了。", "en": "Locke holds his breath and waits. Elaine puts her empty bowl on the chalk line. Then she looks at the line and wipes it away with her sleeve.", "listen": "wipes", "next": "b10"},
+    "b10": {"type": "line", "speaker": "elaine", "text": "……以後可以不用站在中間了。", "en": "From now on, I will not have to stand in the middle.", "next": "z01"},
+    "z01": {"type": "ending", "endingId": "turn-the-pot", "title": "沙漏翻一次，鍋子轉半圈", "entry": "洛克在鍋子邊邊刻了一道記號，才記得轉到哪裡。小龍為了焦蘿蔔生了一個晚上的氣，隔天洛克把蘿蔔切得跟紙一樣薄，放在熱鍋底慢慢烘，烘得又脆又香，裝進罐子裡。小龍吃了一片，說好吧，這個算焦的親戚。", "rewards": [{"kind": "coins", "amount": 20}, {"kind": "item", "id": "soup-jar"}]}
+  }
+}
