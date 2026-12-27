@@ -2106,7 +2106,7 @@
 <!-- 四年級支線 結束 -->
 
 <!-- 六年級支線 書塔 開始 -->
-### 六年級支線：書塔（7 條）
+### 六年級支線：書塔（14 條）
 
 | 節點 | 種類 | 畫面 | 出場 |
 |---|---|---|---|
@@ -2126,6 +2126,26 @@
 | `q6-draw-a-bean--t01` | 章回頁 | 抄寫廳裡，艾咪一邊讀信一邊用袖子擦笑出來的眼淚，信上畫著一排歪歪的豆苗和跳舞的小人；飛龍站在桶子邊上 | `amy`、`copy-boy`、`player`、`parchment-wyvern`、`dragon` |
 | `q6-draw-a-bean--t02` | 章回頁 | 艾咪把信舉在頭上繞著長桌跑，信上畫著開花的豆苗和一個頭髮給風吹直的女孩；桌上一顆胖胖的種子 | `amy`、`copy-boy`、`player`、`parchment-wyvern`、`dragon` |
 | `q6-ten-wrong-words--t01` | 章回頁 | 床邊，老先生把信拿得很遠在念，小龍咬著他的袖子；床上的琴恩臉朝著另外一邊，笑得用手拍被子 | `leaf-sweeper`、`jean`、`apprentice`、`player`、`dragon` |
+| `q6-lent-to-everyone--a01` | 轉折 | 抄寫廳裡拔河，一邊是戴草帽、背一袋蘿蔔的老農，一邊是六個學徒抱著一本咬住他袖子的大書 | `fran`、`chained-tome`、`copy-boy`、`wood`、`player`、`dragon` |
+| `q6-lent-to-everyone--t04` | 章回頁 | 晚上的廚房，大家圍著桌上攤開的書輪流念笑話；老農抱著一頭看不見的驢子，維達笑得把鍋蓋碰到地上 | `fran`、`chained-tome`、`copy-boy`、`amy`、`wood`、`veda`、`player`、`dragon` |
+| `q6-lent-to-everyone--t01` | 章回頁 | 算盤旁邊，老農把手比到小龍的肩膀那麼高；維達拿著鍋鏟，艾咪舉著手，伍德提著筆 | `fran`、`wood`、`veda`、`amy`、`player`、`dragon` |
+| `q6-lent-to-everyone--t02` | 章回頁 | 擺得很擠的一格筆記旁立著一張借條，小龍用沾了墨的爪子蓋印子，伍德在旁邊看 | `wood`、`player`、`dragon` |
+| `q6-lent-to-everyone--t03` | 章回頁 | 窗邊的矮架子上，大書往前躺平、自己翻開第一頁；老農把草帽上的雞毛夾進書裡 | `fran`、`chained-tome`、`wood`、`player`、`dragon` |
+| `q6-leaves-in-spring--a01` | 轉折 | 滿地紅葉的院子，老先生舉著掃帚，跟口袋裡掉出葉子的泰歐一前一後繞著水井走 | `leaf-sweeper`、`teo`、`player`、`dragon` |
+| `q6-leaves-in-spring--t01` | 章回頁 | 早上灑過水的院子，樹上全是亮亮的新葉；老先生指著牆上一排畫著笑臉的零 | `leaf-sweeper`、`player`、`dragon` |
+| `q6-leaves-in-spring--t02` | 章回頁 | 樹下一圈紅葉，莉亞只剩兩條辮子露在外面，小龍從石椅上飛撲下來；老先生拿著耙子看別的地方 | `leaf-sweeper`、`lia`、`girl`、`teo`、`player`、`dragon` |
+| `q6-hen-in-the-hall--a01` | 轉折 | 抄寫廳空出一個大圓圈，墨水架底下的箱子裡坐著豎起羽毛的咖啡色母雞，學徒們擠在圈外 | `teo`、`copy-boy`、`amy`、`lia`、`player`、`dragon` |
+| `q6-hen-in-the-hall--t01` | 章回頁 | 莉亞站在凳子上自己拍手，四十個人跟著拍；後面的箱子裡，母雞站了起來 | `lia`、`amy`、`copy-boy`、`connie`、`teo`、`player`、`dragon` |
+| `q6-hen-in-the-hall--t02` | 章回頁 | 母雞帶著六隻小雞排成一列，從一排抄寫桌底下走過，四十枝筆一起舉在半空中 | `amy`、`player`、`dragon` |
+| `q6-hen-in-the-hall--t03` | 章回頁 | 早上的院子，母雞和六隻小雞從一隻雞高的小門出來，莉亞排在最後面，走得一樣慢 | `lia`、`player`、`dragon` |
+| `q6-fifth-up-fifth-down--a01` | 轉折 | 院子裡，阿姨抱著手坐在一車紙的最上面，伍德抱著帳本抬頭瞪她；灰騾子站在中間 | `paper-carrier`、`wood`、`rosa`、`player`、`dragon` |
+| `q6-fifth-up-fifth-down--c06` | 轉折 | 車尾的木板上，小龍用鼻子把銅幣推成十排，伍德的手心裡放著十二枚，羅莎拍手 | `rosa`、`wood`、`paper-carrier`、`player`、`dragon` |
+| `q6-fifth-up-fifth-down--t01` | 章回頁 | 灰騾子戴著紅馬套和兩個小鈴鐺，在水井邊照自己；車篷裡面貼著一整排收據 | `rosa`、`paper-carrier`、`player`、`dragon` |
+| `q6-fifth-up-fifth-down--t02` | 章回頁 | 阿姨坐在駕車的位子上低著頭，用手指跟著一張小紙上的字走；羅莎跑來，舉著自己的名字 | `paper-carrier`、`rosa`、`player`、`dragon` |
+| `q6-doctors-hand--t01` | 章回頁 | 晚上的抄寫廳，小龍學驢子走路，屁股往上顛；艾咪拿著單子對照，醫生坐在桌前第一次好好寫字 | `donkey-doctor`、`amy`、`copy-boy`、`sylvie`、`player`、`dragon` |
+| `q6-ten-equal-pens--t01` | 章回頁 | 廚房的大鍋裡只露出兩隻龍角，希爾薇、主角和佩里蹲在外面刷，芬恩舉著一條小手帕 | `sylvie`、`copy-boy`、`finn`、`teo`、`player`、`dragon` |
+| `q6-spare-board--t01` | 章回頁 | 塔門口的臺階上，小徒弟低頭看帳本上自己的那一行工錢；旁邊一塊木牌，一個角特別圓 | `tower-carpenter`、`plane-boy`、`lia`、`player`、`dragon` |
+| `q6-spare-board--t02` | 章回頁 | 草窩旁掛著「大姊」的木牌，最後一撇翹得像尾巴；母雞伸頭啄了它一下，莉亞拍手 | `tower-carpenter`、`plane-boy`、`lia`、`player`、`dragon` |
 <!-- 六年級支線 書塔 結束 -->
 
 ## 3. 戰鬥背景

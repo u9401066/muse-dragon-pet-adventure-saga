@@ -273,6 +273,13 @@
     {"n":363,"at":"q6-moving-commas/a04","en":"There are feathers in every bowl.","zh":"每個碗裡都有羽毛。","own":true,"w":["feathers","羽毛"],"x":[["chestnuts","栗子"],["beans","豆子"],["apples","蘋果"]]},
     {"n":364,"at":"q6-one-line-more/c01","en":"Its tail is still outside.","zh":"牠的尾巴還在外面。","own":true,"w":["tail","尾巴"],"x":[["nose","鼻子"],["foot","腳"],["head","頭"]]},
     {"n":365,"at":"q6-soup-every-ten-days/d15","en":"They all have two bowls of soup.","zh":"他們每個人都喝了兩碗湯。","own":true,"w":["soup","湯"],"x":[["tea","茶"],["milk","牛奶"],["water","水"]]},
-    {"n":366,"at":"q6-ten-wrong-words/b03","en":"You turn the letter over.","zh":"你把信翻過來。","own":true,"w":["letter","信"],"x":[["plate","盤子"],["box","盒子"],["book","書"]]}
+    {"n":366,"at":"q6-ten-wrong-words/b03","en":"You turn the letter over.","zh":"你把信翻過來。","own":true,"w":["letter","信"],"x":[["plate","盤子"],["box","盒子"],["book","書"]]},
+    {"n":367,"at":"q6-lent-to-everyone/a03","en":"He is sixty-seven, and he walked for three days to get here.","zh":"他六十七歲，走了三天才到這裡。","own":true,"w":["walked","走"],"x":[["ran","跑"],["slept","睡"],["swam","游"]]},
+    {"n":368,"at":"q6-leaves-in-spring/a03","en":"Can I sit down too?","zh":"我也可以坐下嗎？","own":true,"w":["sit down","坐下"],"x":[["stand up","站起來"],["go home","回家"],["eat lunch","吃午餐"]]},
+    {"n":369,"at":"q6-hen-in-the-hall/d02","en":"There are eight eggs on a bed of feathers and old paper.","zh":"羽毛和舊紙鋪成的窩上有八顆蛋。","own":true,"w":["eggs","蛋"],"x":[["apples","蘋果"],["beans","豆子"],["coins","銅幣"]]},
+    {"n":370,"at":"q6-fifth-up-fifth-down/a06","en":"The wheels have blocks under them, and the mule is eating grass.","zh":"輪子底下墊著木塊，騾子在吃草。","own":true,"w":["grass","草"],"x":[["bread","麵包"],["fish","魚"],["soup","湯"]]},
+    {"n":371,"at":"q6-doctors-hand/a08","en":"Sylvie comes in with some water for the donkey.","zh":"希爾薇帶著要給驢子喝的水走進來。","own":true,"w":["donkey","驢子"],"x":[["hen","母雞"],["dragon","小龍"],["cat","貓"]]},
+    {"n":372,"at":"q6-ten-equal-pens/a03","en":"Finn measures them again.","zh":"芬恩又量了一次。","own":true,"w":["measures","量"],"x":[["counts","數"],["washes","洗"],["paints","塗"]]},
+    {"n":373,"at":"q6-spare-board/a03","en":"He can't burn it.","zh":"他捨不得燒它。","own":true,"w":["burn","燒"],"x":[["sell","賣"],["cut","切"],["carry","搬"]]}
   ]
 }

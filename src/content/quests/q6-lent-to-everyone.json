@@ -1,0 +1,951 @@
+{
+  "questId": "q6-lent-to-everyone",
+  "title": "借了三十一年的書",
+  "curriculum": [
+    "國 Bd-III-3",
+    "數 N-6-8",
+    "國 Ad-III-4"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "book-tower",
+  "giver": "法蘭",
+  "note": "老農法蘭走了三天來還書，罰金一萬一千三百一十五枚銅幣。書咬住他的袖子，誰也拉不開。",
+  "needs": [
+    "done:m6-burned-soup"
+  ],
+  "cast": {
+    "fran": "法蘭",
+    "wood": "伍德",
+    "veda": "維達",
+    "amy": "艾咪",
+    "copy-boy": "佩里",
+    "chained-tome-blank": "咬袖子的書",
+    "chained-tome-restored": "想起名字的書"
+  },
+  "solo": true,
+  "beats": [
+    {
+      "object": "le-fran",
+      "at": "a01",
+      "until": "b01",
+      "objective": "三月二十八日中午，抄寫廳裡有人在跟一本書拔河。去幫忙"
+    },
+    {
+      "object": "le-desk",
+      "at": "b01",
+      "until": "c01",
+      "objective": "到伍德的帳桌，把借書的規矩從頭讀一遍"
+    },
+    {
+      "object": "le-fran",
+      "at": "c01",
+      "until": "d01",
+      "objective": "三月二十九日早上。跟法蘭一起翻那本書，看頁邊寫了什麼"
+    },
+    {
+      "object": "le-desk",
+      "at": "d01",
+      "until": "e01",
+      "objective": "伍德找出一本舊的罰金簿。去看看從前是怎麼罰的"
+    },
+    {
+      "object": "le-fran",
+      "at": "e01",
+      "objective": "三月三十日。書又咬人了。想一想，牠每次咬人以前，發生過什麼事"
+    }
+  ],
+  "adds": [
+    {
+      "id": "le-fran",
+      "kind": "npc",
+      "sprite": "elder",
+      "name": "法蘭",
+      "at": [
+        10,
+        8
+      ],
+      "room": "copy-hall",
+      "when": "before",
+      "talk": [
+        "蘿蔔你拿去吃，不用錢。書的事，我慢慢還。"
+      ]
+    },
+    {
+      "id": "le-desk",
+      "kind": "clue",
+      "sprite": "ledger",
+      "name": "伍德的帳桌",
+      "at": [
+        13,
+        9
+      ],
+      "room": "copy-hall",
+      "when": "before",
+      "talk": [
+        "一把大算盤，一本借書簿。借書簿的第一頁寫著借書的規矩，一共八條。"
+      ]
+    },
+    {
+      "id": "le-shelf",
+      "kind": "clue",
+      "sprite": "bookshelf",
+      "name": "種田的人寫的書",
+      "at": [
+        13,
+        9
+      ],
+      "room": "copy-hall",
+      "when": "after",
+      "talk": [
+        "新清出來的一格，擺著三十一本薄薄的筆記，紙邊都沾著泥。第一本的借條上是維達的名字，她要種豆子。",
+        "有一本封面寫著「小牛」。翻開第一頁：「先洗手。不要急，牠比你急。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "le-shelf",
+      "ending": "book-in-village",
+      "talk": [
+        "格子最旁邊立著一張借條：「書在村子裡。要看的人，請走三天，有蘿蔔湯。」",
+        "借條後面多了兩個名字，都不是村子裡的人。"
+      ]
+    },
+    {
+      "object": "le-shelf",
+      "ending": "book-two-homes",
+      "talk": [
+        "格子最旁邊空著一個位子，寬度剛好放一本大書。小木牌上寫著：「春天在家，冬天出門。」",
+        "現在是牠在家的時候。牠睡在位子上，書頁一張一合，頁邊又多了一行新的字。"
+      ]
+    },
+    {
+      "object": "soup-pot",
+      "talk": [
+        "大湯鍋掛在一條鐵鍊上，要高就高，要低就低。維達說，廚房離書架很遠，那本書聽不見。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "站在路邊的小圖書館",
+    "kind": "place",
+    "text": "有一種圖書館只有一個木箱那麼大，站在人家的門口，沒有館員，也不用借書證。看到喜歡的，打開小門就可以拿走，看完放回來，或者換一本自己的書進去。二〇〇九年，美國威斯康辛州有一個叫陶德的人，他的媽媽當過老師，很愛看書。媽媽過世以後，他用木板做了一間小小的學校，像從前那種只有一間教室的，裡面裝滿書，插在自己家的草地上紀念她。鄰居看了很喜歡，也想要一個。後來這種小箱子愈來愈多，很多國家都有。箱子裡的書少了，不一定是壞事，那表示有人正在看。",
+    "sketch": [
+      "像小學校的木箱",
+      "一根柱子",
+      "拿一本，放一本"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Little_Free_Library"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "en": "At noon on March twenty-eighth, there is a tug of war in the hall. An old farmer is on one side. A book is on the other.",
+      "listen": "farmer",
+      "text": "三月二十八日中午，抄寫廳裡有人在拔河。一邊是一個戴草帽的老農，另外一邊是一本書。書咬著他左邊的袖子，銅釦扣得緊緊的。六個學徒抱著書往後拉，老農往前一步，書就往前一步，誰也沒有贏。",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "dragon",
+      "en": "I want to pull too! Which side has the turnips? I'm on that side!",
+      "text": "我也要拉！哪一邊有蘿蔔？我要站有蘿蔔的那一邊！",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "en": "The farmer is called Fran. He is sixty-seven, and he walked for three days to get here. He talks to the book the way you talk to a frightened cow.",
+      "listen": "cow",
+      "text": "蘿蔔在老農的背後，滿滿一大袋，葉子都露在外面。他叫法蘭，六十七歲，走了三天的路，鞋底的泥有兩種顏色。他一直跟大家說對不起，又一直低頭跟書說，沒事，沒事，到了，到了，像在哄一頭不肯過橋的牛。",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "wood",
+      "expr": "determined",
+      "en": "Everybody stop! You're bending the corners! And keep your fingers away. Those are metal clasps!",
+      "text": "統統住手！書角已經彎了，再拉就要賠了！手也不要伸進去，那是銅釦，會夾人！",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "請法蘭把外套脫下來",
+          "next": "a06a"
+        },
+        {
+          "text": "問問書，牠想要什麼",
+          "next": "a06b"
+        },
+        {
+          "text": "拿一根蘿蔔跟牠換",
+          "next": "a06c"
+        }
+      ],
+      "prompt": "大家都放開手，書還是咬著不放。法蘭的左手舉在半空中，動也不敢動。你決定："
+    },
+    "a06a": {
+      "type": "narration",
+      "en": "Fran takes his coat off, very slowly. Now he is free, and the book has only an empty sleeve.",
+      "listen": "sleeve",
+      "text": "法蘭先抽出右手，再慢慢把左手從袖子裡退出來。人出來了，外套留給書。書咬著一隻空袖子，愣了一下，好像沒有想到可以這樣。學徒們拍起手來，佩里替法蘭拿來一條毯子，披在他的肩上。",
+      "next": "a07"
+    },
+    "a06b": {
+      "type": "line",
+      "speaker": "chained-tome-blank",
+      "en": "I won't go up. Don't make that noise. I won't go up.",
+      "text": "不上去。……不要響。不上去。",
+      "next": "a06d"
+    },
+    "a06c": {
+      "type": "narration",
+      "en": "The book doesn't want a turnip. The dragon does. \"Just take the coat off!\" says Veda from the door.",
+      "text": "你把蘿蔔舉到書的面前，書聞也不聞。小龍聞了，聞完蘿蔔就少了一半。維達從門口探頭進來看了一眼，說你們在忙什麼，衣服給咬住，把衣服脫掉不就好了。",
+      "next": "a06d"
+    },
+    "a06d": {
+      "type": "narration",
+      "en": "Fran takes off his coat and leaves it with the book. \"It lived in my house for thirty-one years,\" he says. \"It never bit anyone.\"",
+      "text": "法蘭聽了，先抽出右手，再把左手從袖子裡慢慢退出來。書還咬著，只是袖子裡已經沒有人了。佩里拿來一條毯子，披在法蘭的肩上。法蘭說，這本書在他家裡住了三十一年，從來沒有咬過人。",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "fran",
+      "en": "I borrowed this book from you. Last week I found the note, and I saw that it was late. So I walked here to say sorry.",
+      "text": "這本書是我跟你們借的。前幾天整理櫃子，看到借條，才知道早就該還了。我不好意思用寄的，就自己走來了。",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "wood",
+      "en": "I'm glad you brought it back. When was it due? The fine is one coin for each day. That's fair.",
+      "text": "有還就好。哪一天到期？我替你算一算。逾期一天，罰一枚銅幣，很公道的。",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "en": "Fran gives him the note. The book was due on March twenty-eighth, in the year 399. Today is March twenty-eighth, 430.",
+      "text": "法蘭把借條遞過去。紙黃得像落葉，上面寫著：三九九年三月二十八日到期。伍德看一看紙，又看一看牆上的月曆。今天是四三〇年三月二十八日。他把袖子捲起來，叫艾咪去拿最大的那一把算盤。",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "en": "Wood does the sum on his abacus, and his face goes white. He does it again. Then he asks Amy to try it on paper.",
+      "listen": "paper",
+      "text": "算珠啪啪啪響了好一陣子。三十一年，一年三百六十五天，伍德算了一遍，臉白了。他把算盤搖乾淨，再算一遍，臉更白了。第三遍他叫艾咪算，艾咪寫在紙上，把紙轉過來給大家看，沒有人念出來。",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "amy",
+      "expr": "surprised",
+      "en": "Eleven thousand, three hundred and fifteen. If we sold every bowl, pot and chair here, we still wouldn't have that much.",
+      "text": "一萬一千三百一十五枚。我們塔裡的碗、鍋子、椅子全部賣掉，也沒有那麼多。",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "wood",
+      "en": "I didn't count the extra days in the leap years. Those are a present.",
+      "text": "每四年會多出來一天，那幾天我沒有算。就當作送你的。",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "line",
+      "speaker": "fran",
+      "en": "Thank you, that's kind. That must be half a tower! I'll pay three coins today, and the rest later.",
+      "text": "謝謝，謝謝你。……那，這樣夠買半座塔了吧？我今天先付三枚，剩下的，我慢慢還。",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "narration",
+      "en": "He puts three coins on the table in a neat line. \"At three coins a day, it will take ten years,\" says the dragon. For once, Wood hopes his sum is wrong.",
+      "text": "他真的把三枚銅幣排在桌上，排得很整齊，還用袖子擦過。小龍替他算，一天還三枚，要還十年。伍德看著那三枚銅幣，不敢收，也不敢不收。他一輩子管帳，第一次希望自己算錯了。",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "line",
+      "speaker": "copy-boy",
+      "en": "Excuse me, please. Mr. Wood, are there any more words after that rule?",
+      "text": "不好意思，借過。伍德先生，請問那條規矩，後面還有沒有字？",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "en": "There are eight rules on the first page. Wood knows them so well that he never reads them. He pushes the book over to you.",
+      "text": "借書的規矩貼在借書簿的第一頁，一共八條，是蓋塔的時候定的。伍德背得很熟，熟到已經很多年沒有打開來看。他把書推到你面前，說看就看，規矩又不會自己長出字來。小龍馬上把鼻子貼上去，看有沒有在長。",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "借書的規矩",
+      "text": "【借書規矩　八條】\n\n一、借書者，書其名、書其日。不識字者，畫一物為記。\n\n二、一人一次一本。抱兩本者，退其一。\n\n三、書不可近火，不可近湯，不可與貓同寢。\n\n四、頁邊可留字，不可罵人。\n\n五、欲借而書已出者，書其名於簿，待書歸，告之。\n\n六、書價三十六銅。損一頁，賠其十之一。\n\n七、逾一日，罰一銅。罰不過其半。\n\n八、書自歸其架，乃為還。\n\n（旁邊有不同的人寫的小字，有的墨已經淡了。）\n\n第一條旁邊：前面的「書」是寫下來，後面的「書」還是寫下來，都不是一本書。我問過三個人才懂。\n\n第二條旁邊：有人把兩本書用繩子綁在一起，說這樣算一本。不算。\n\n第三條旁邊：貓自己進來的，不能算我的錯。\n\n第三條旁邊，另外一個人：貓不識字，你識字。\n\n第四條旁邊：有人在《大船的帆》裡寫「這本書好無聊」。我查過，不算罵人，算罵書，也請不要。\n\n第五條旁邊：告訴人家書回來了，要走到他家門口去說。站在塔上喊，不算。\n\n第七條旁邊：（這裡滴到一滴湯，下面半句看不清楚。請見第三條。）\n\n第八條旁邊：書要自己願意待在架子上，才算還完了。上次那本兵法書跳下來三次，我陪牠坐了一晚，念了一段給牠聽，牠才肯睡。",
+      "glossary": [
+        {
+          "word": "書其名",
+          "meaning": "寫下他的名字"
+        },
+        {
+          "word": "退其一",
+          "meaning": "把其中一本還回去"
+        },
+        {
+          "word": "與貓同寢",
+          "meaning": "跟貓一起睡覺"
+        },
+        {
+          "word": "損",
+          "meaning": "弄壞"
+        },
+        {
+          "word": "逾",
+          "meaning": "超過"
+        },
+        {
+          "word": "乃為還",
+          "meaning": "這樣才算還了"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q6-lent-to-everyone-p01-1",
+          "level": "interpret",
+          "prompt": "第五條「欲借而書已出者，書其名於簿」，說的是哪一種人該怎麼做？",
+          "choices": [
+            "書弄丟的人，要把書名寫在簿子上賠",
+            "不識字的人，請別人替他寫自己的名字",
+            "想借的書給人借走了，先在簿子上留名字",
+            "借書的人要出門，得把書先還回來"
+          ],
+          "answer": 2,
+          "explanation": "「欲借」是想借，「書已出」是書已經給人借出去了。「書其名」是寫下名字，等書回來再通知他。後面第三十一年的事，會用到這一條。"
+        },
+        {
+          "id": "q6-lent-to-everyone-p01-2",
+          "level": "infer",
+          "prompt": "照第八條和旁邊的小字，法蘭今天這樣，算不算已經還書了？",
+          "choices": [
+            "還不算，書咬著袖子，沒有自己回架上",
+            "算，他已經把書帶進抄寫廳的門",
+            "算，只要他先付三枚銅幣就好",
+            "還不算，因為他忘了在簿子上寫名字"
+          ],
+          "answer": 0,
+          "explanation": "第八條說「書自歸其架，乃為還」，書要自己回到架子上，還要願意待著，才算還完。現在牠咬著一隻袖子不放。"
+        },
+        {
+          "id": "q6-lent-to-everyone-p01-3",
+          "level": "retrieve",
+          "prompt": "只看這一頁，第七條寫了哪兩件事？",
+          "choices": [
+            "過一天罰一銅；弄壞一頁要另外賠",
+            "過一天罰一銅；罰的錢有一個上限",
+            "過一天罰一銅；不識字的人不用罰",
+            "過一天罰一銅；付不出來可以慢慢還"
+          ],
+          "answer": 1,
+          "explanation": "「逾一日，罰一銅」是前半句，「罰不過其半」是後半句，罰的錢不可以超過某一個數的一半。伍德一直只背了前面。"
+        }
+      ],
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "en": "\"The fine may not be more than its half.\" Wood stares at the page. For all these years, he only remembered the first part.",
+      "text": "「罰不過其半。」你念出來的時候，伍德的手停在算盤上面。他把第七條看了一遍，又看一遍，用指甲刮刮紙，字沒有掉。他六十一歲，天天翻這本簿子，居然一直以為第七條只有五個字。",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "wood",
+      "expr": "surprised",
+      "en": "There's a limit! Only half! Half of eleven thousand, three hundred and fifteen is five thousand, six hundred and fifty-seven and a half.",
+      "text": "原來罰金有上限！只要一半！一萬一千三百一十五的一半，是……五千六百五十七枚半。",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "dragon",
+      "en": "How do you pay half a coin? Do you bite it?",
+      "text": "半枚怎麼付？咬一口嗎？",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "en": "Five thousand coins is still far too many. But Fran is happy. \"It's half already!\" he says. \"What a lucky day!\"",
+      "text": "大家剛剛鬆了一口氣，又一起把氣吸回去。五千多枚，跟一萬多枚一樣，都是付不出來的數。法蘭倒是很高興，他說一下子就少了一半，今天運氣真好。他說話的時候，眼睛一直看著那本書。",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "fran",
+      "en": "May I ask something? In my village, that word means \"its.\" Half of what, then? I thought it meant the book.",
+      "text": "我想問一句。那個「其」，我們村子裡是說「它的」。它的一半……是誰的一半？我以為，說的是這本書。",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "en": "Wood says it means half of the fine. Fran says it means half of the book's price. You read it three times. Both ideas can work!",
+      "text": "伍德說當然是罰金，前面剛說完罰，後面才說其。法蘭說前面第六條剛說完書，後面才說其。你把兩個人的話放在一起念，念了三次，發現麻煩了，兩邊都讀得通。同樣六個字，一邊要五千多枚，一邊只要十八枚。",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "「先看別條的『其』，指的是什麼。」",
+          "next": "b09a"
+        },
+        {
+          "text": "「這句話我也看不出來，我們再找別的東西。」",
+          "next": "b09b"
+        }
+      ],
+      "prompt": "兩個人都轉過來看你。伍德的臉上寫著「拜託」，法蘭的臉上也寫著「拜託」。你說："
+    },
+    "b09a": {
+      "type": "narration",
+      "en": "You check the other rules. In rule six, \"its\" means the price of the book. \"But that's rule six,\" says Wood. \"This is rule seven.\"",
+      "text": "你們一條一條往上找。「退其一」是抱著的兩本書，「賠其十之一」是書價，「書其名」是借書的人。每一條都不一樣，都要看前面在說什麼。最近的一個是第六條，說的是書價。伍德說那是第六條，不是第七條，中間隔著一條線。",
+      "next": "b10"
+    },
+    "b09b": {
+      "type": "narration",
+      "en": "Perry draws a circle around every \"its.\" Each one means something different. The nearest one means the price of the book.",
+      "text": "你說看不出來，兩個大人反而都放心了，因為他們也看不出來。佩里把「其」在八條裡面一個一個圈起來，每一個指的都不一樣，有的是人，有的是書，有的是價錢。最近的一個在第六條，說的是書價。伍德說隔了一條，不能算。",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "wood",
+      "expr": "sad",
+      "en": "I don't want his money. But if I guess today, what do I tell the next person? I can't change the books just because I feel sorry for someone.",
+      "text": "我也不想拿他的錢。可是我今天說十八，明天有人借走一百本，說付十八就好，我要怎麼說？帳不可以看誰可憐就改。",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "en": "You draw a line on some paper. Wood goes on one side and Fran on the other. Fran nods. \"He's right,\" he says. Then Veda calls everyone to lunch.",
+      "text": "你在紙上畫一條線，左邊寫伍德，右邊寫法蘭。伍德的這一句，你寫在左邊的第一行。法蘭也點頭，說這話有道理，他們村子借犁也是這樣，今天對一個人鬆，明天犁就回不來了。維達在門口喊，不管欠多少，飯要先吃。",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "en": "Fran sleeps in the guest room, and the book sleeps in his coat. At night you hear him reading aloud. When he stops, a page turns by itself.",
+      "listen": "aloud",
+      "text": "法蘭把整袋蘿蔔扛進廚房，說不能白吃人家的飯。那天晚上他睡在客房，書睡在他的外套裡。半夜你聽見隔壁有聲音，很低，一個字一個字，是法蘭在念書。念到一個地方，兩邊都停了一下，然後有一頁自己翻過去。",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "en": "On March twenty-ninth, there is turnip soup for breakfast. The book is still not on its shelf, so Wood must add one more coin.",
+      "text": "三月二十九日，早餐喝蘿蔔湯。伍德整晚沒睡好，眼睛下面有兩塊黑的，他說照規矩，書沒有回到架子上，今天要再加一銅。法蘭趕快把第四枚銅幣拿出來，排在另外三枚的旁邊，還是排得很整齊。",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "fran",
+      "en": "Why don't you look inside the book? It can tell you better than I can. There is writing in the margins, and not all of it is mine.",
+      "text": "您要不要自己看看這本書？牠比我會說。頁邊都有字，有些是我寫的，有些不是。",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "en": "The book is called Things to Do in a Year. It tells you how to mend a fence and how to help a cow. There are even some jokes.",
+      "listen": "fence",
+      "text": "書的名字叫《一年要做的事》，一月到十二月，什麼時候修籬笆，什麼時候醃菜，小牛生不出來怎麼辦，中間還夾著幾個笑話。封面磨得發亮，書背有兩個舊舊的小洞。法蘭的手一放上去，書就自己打開了。",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "寫在頁邊的三十一年",
+      "text": "（字有大有小，墨有黑有灰，有一行是用木炭寫的。）\n\n三九九年，四月。\n書上說四月種豆。我們村子冷，四月種，死光。五月再種。\n\n四〇二年，冬。\n借給東邊第二家，三個月。回來的時候，書裡夾著餅乾屑。問他，他說沒有。\n\n四〇二年，冬（另外一個人寫的，字歪向一邊）。\n有。對不起。餅乾是薑的。\n\n四〇八年，十二月。\n下大雪，路不見了。全村都到我家烤火，一個人念一頁，不識字的人負責翻。念到賣驢子的笑話，大家笑得太用力，把火吹熄了。\n\n四一二年，二月。\n小牛生不出來。半夜。照第四十頁做，我太太念，我做。天亮的時候生出來了，會站。取名字叫四十。\n\n四一九年，八月。\n我太太的眼睛看不清楚字了。以後換我念。她說我念得太快，像在趕鴨子。\n\n四二三年，八月。\n今天也念了一頁。今天沒有人說我念得太快。\n\n四二三年，九月（許多人寫的，每一行的字都不一樣）。\n我們來聽法蘭念書。\n我也來。我帶椅子。\n他念得真的太快。\n\n四二九年，二月。\n四十老了，牠的女兒生小牛。我拿著書站在旁邊，沒有用到，牠自己生了。\n\n四三〇年，三月。\n整理櫃子，借條從第四十頁後面掉出來。三十一年。我的臉好燙。明天出發。\n\n（下面還有一行，是用很小的字補的。）\n書不用帶外套，我怕牠冷，還是包了。",
+      "questions": [
+        {
+          "id": "q6-lent-to-everyone-p02-1",
+          "level": "infer",
+          "prompt": "四二三年八月寫「今天沒有人說我念得太快」。這一行，可能是發生了什麼事？",
+          "choices": [
+            "他練習了四年，終於念得比較慢了",
+            "那天下大雪，村子裡沒有人過來",
+            "他太太不在了，沒有人這樣笑他了",
+            "他太太的眼睛好了，換她自己念"
+          ],
+          "answer": 2,
+          "explanation": "四年前寫著「她說我念得太快，像在趕鴨子」。他一樣念，說這句話的人卻沒有出聲。下個月，許多人帶著椅子來聽他念書。他沒有寫明白，只能從前後看出來。"
+        },
+        {
+          "id": "q6-lent-to-everyone-p02-2",
+          "level": "interpret",
+          "prompt": "那個月，為什麼有人故意寫下「他念得真的太快」？",
+          "choices": [
+            "嫌他念得不好，想請別人來念",
+            "提醒後來借書的人，要慢慢看",
+            "罵他把書借得太久，還沒有還",
+            "用太太笑過他的話，陪他好過一點"
+          ],
+          "answer": 3,
+          "explanation": "這句話從前是他太太說的。那天「許多人」都來了，還帶椅子，有人照著說了同一句，像把空下來的那個位子坐一坐。"
+        },
+        {
+          "id": "q6-lent-to-everyone-p02-3",
+          "level": "evaluate",
+          "prompt": "法蘭想說「這本書沒有白白逾期」。哪一段最有力？",
+          "choices": [
+            "他怕書冷，用自己的外套把書包起來",
+            "全村的人一起念，還照書救過一頭小牛",
+            "書上說四月種豆，他知道要改成五月",
+            "他整理櫃子的時候，自己發現了借條"
+          ],
+          "answer": 1,
+          "explanation": "要說明書有用，就要拿書做了什麼事。大雪那天全村輪流念，半夜照第四十頁做，小牛才生出來。包外套看得出他疼書，可是沒有說到書的用處。"
+        }
+      ],
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "amy",
+      "expr": "sad",
+      "en": "I have copied many books. I thought the best kind of book was a clean one that nobody had touched.",
+      "text": "我抄過很多書。我以前以為，書最好的樣子，就是乾乾淨淨，一個字都沒有人碰過。",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "dragon",
+      "en": "There's a wet mark on page forty. Did Forty do that?",
+      "text": "第四十頁有口水印。是四十的嗎？",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "fran",
+      "expr": "smile",
+      "en": "As soon as she stood up, she came over and licked the book. Forty loved this book.",
+      "text": "牠一站起來，就先過來舔書。四十最喜歡這本書了。",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "en": "You write down everything the book did in the village. Not one page is torn. You are sure that Wood will say yes. But he opens the back of his book.",
+      "text": "你把右邊那一欄寫滿了。法蘭的書讓一個村子看了三十一年，有餅乾屑，有小牛的口水，沒有破掉一頁。你寫完，覺得這樣就夠了，伍德看完也會點頭。你把紙拿去給他看，他看得很仔細，看完，把借書簿翻到最後面。",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "wood",
+      "en": "This list is for people who wanted a book that wasn't here. Seven people asked for this one. One of them came three times. Her cow was in trouble too.",
+      "listen": "list",
+      "text": "這一欄是「想借，書不在」。三十一年，這本書有七個人來問過。有一個來了三次，她家的牛也生不出來。",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "en": "Fran turns his hat in his hands. \"What happened to that cow?\" he asks. The list doesn't say.",
+      "text": "法蘭坐著，手放在膝蓋上，草帽拿在手裡轉了一圈，又轉回來。他問那頭牛後來怎麼樣了。伍德說簿子上沒有寫。法蘭把這句話又問了一次，這次不是在問伍德。廳裡只有筆的聲音，連筆的聲音都變小了。",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "fran",
+      "expr": "sad",
+      "en": "I only saw what it did for us. I never thought about the people who were waiting here. Please write that down on his side.",
+      "text": "我只看到書在我們村子裡做的事。書不在這裡，也有人等。……這一條，請你替我寫在他那一邊。",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "en": "You write it on Wood's side. Now both lists are the same length. \"Let's have a race,\" says the dragon. Nobody agrees.",
+      "text": "你把七個人寫進左邊那一欄。兩欄現在差不多一樣長，你從中間看過去，哪一邊都不輕。小龍說乾脆比賽跑步，跑贏的算對，伍德說牠要是跑贏了，難道罰金要給牠嗎。小龍說牠沒有想那麼遠，不過可以。",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "en": "After lunch, Wood brings up an old book from the cellar. It shows how people paid their fines long ago. \"Now nobody has to guess,\" he says.",
+      "listen": "cellar",
+      "text": "吃過午餐，伍德從地窖搬上來一本罰金簿，灰塵厚得可以寫字，艾咪真的在上面寫了一個「厚」。他說這是從前管帳的人記的，前面的人怎麼罰，我們就怎麼罰，誰也不用猜。他自己先看到一行，眼睛亮了。",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "wood",
+      "expr": "excited",
+      "en": "Here! In the year 378, the book was forty days late, and the fine was twenty. Twenty is half of forty! I was right!",
+      "text": "有了！三七八年，逾期四十天，罰二十。四十的一半，剛好二十！「其」就是罰金，我沒有說錯！",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "en": "Fran nods. \"Yes, half of forty is twenty,\" he says. He turns his pocket out. There is a button and two seeds. You take the book and start from the top.",
+      "text": "法蘭湊過去看，數了數手指頭，點點頭，說對，四十的一半是二十，那就是五千多枚了。他伸手到口袋裡，摸了一下，把口袋整個翻出來給伍德看，裡面有一顆鈕釦，和兩顆種子。你把罰金簿接過來，從第一行開始看。",
+      "next": "p03"
+    },
+    "p03": {
+      "type": "passage",
+      "title": "從前的罰金簿",
+      "text": "【罰金簿　管帳的人記】\n\n三七一年，《廚房的規矩》，書價三十六銅。\n逾十日，罰十銅。\n（借書的人說，他以為規矩是給廚房的，跟他沒有關係。）\n\n三七八年，《星星的名字》，書價四十銅。\n逾四十日，罰二十銅。\n（他每天晚上抬頭看星星，看到忘了低頭看日子。）\n\n三八二年，《怎樣不迷路》，書價三十六銅。\n逾十五日，罰十五銅。\n（他說他在回來的路上迷路了。我沒有笑。我等他走了才笑。後來他又借了一次，這次帶著他弟弟一起來還。）\n\n三八五年，《大船的帆》，書價三十六銅。\n逾九十日，罰十八銅。\n（真的去坐船了。書回來的時候有海的味道，晒了三天。）\n\n三九〇年，《說笑話的方法》，書價二十銅。\n逾三十日，罰十銅。\n（他想用一個笑話來抵。我聽了。罰十銅。）\n\n（簿子的最後一頁，另外寫著幾行字。）\n定規矩的時候，大家吵過要罰多少。有人說，書弄丟了，賠一本的錢就好，還書還得晚，總不能罰得比弄丟還要多，不然誰還要還呢？\n\n管帳的第一年，我也以為罰得愈多，書回來得愈快。後來有一個人欠了太多，不敢來了，書也不敢來了。少收一點錢，書會回家。多收一點錢，只有錢會回家，有時候連錢也不回家。",
+      "glossary": [
+        {
+          "word": "抵",
+          "meaning": "拿一樣東西，代替該付的錢"
+        },
+        {
+          "word": "逾",
+          "meaning": "超過"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q6-lent-to-everyone-p03-1",
+          "level": "infer",
+          "prompt": "如果「其」是罰金，三七一年逾期十天，應該只罰多少？簿子上寫的一樣嗎？",
+          "choices": [
+            "應該罰五銅，可是簿子上寫罰十銅",
+            "應該罰十銅，跟簿子上寫的一樣多",
+            "應該罰十八銅，可是簿子上只罰十銅",
+            "應該罰二十銅，簿子上少寫了一半"
+          ],
+          "answer": 0,
+          "explanation": "罰金的一半，十天就是五銅。簿子上寫著「逾十日，罰十銅」，一枚也沒有減。照伍德的讀法，這一行說不通。"
+        },
+        {
+          "id": "q6-lent-to-everyone-p03-2",
+          "level": "infer",
+          "prompt": "三七八年那一行，為什麼會讓伍德以為自己讀對了？",
+          "choices": [
+            "管帳的人那一天把書價寫錯了一個字",
+            "看星星的人自己多付了十枚銅幣",
+            "書價和天數剛好都是四十，一半一樣多",
+            "那一年的規矩，跟別的年都不一樣"
+          ],
+          "answer": 2,
+          "explanation": "「書價四十銅」「逾四十日」，兩個數碰巧一樣，兩種讀法都會算出二十。只看這一行，分不出誰對。要多看幾行，才分得出來。"
+        },
+        {
+          "id": "q6-lent-to-everyone-p03-3",
+          "level": "evaluate",
+          "prompt": "哪一行最能證明「其」是書價？",
+          "choices": [
+            "《大船的帆》逾九十日，書價三十六，罰十八",
+            "《怎樣不迷路》逾十五日，一共罰了十五",
+            "《星星的名字》逾四十日，一共罰了二十",
+            "《廚房的規矩》逾十日，一共罰了十銅"
+          ],
+          "answer": 0,
+          "explanation": "九十天要是減一半，該罰四十五。簿子上只罰十八，剛好是三十六的一半，就停住了。另外三行，有的還沒有碰到上限，有的兩種讀法都說得通。"
+        }
+      ],
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "en": "You test both ideas on all five lines. Wood's idea fails on four of them. Fran's idea works every time.",
+      "text": "你把五行抄在紙上，每一行用兩種讀法各算一次。照伍德的讀法，五行錯了四行。照法蘭的讀法，五行全對。伍德拿起筆，自己又算了一遍，算到大船那一行，放下筆，用手按了按後腦的頭髮。",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "wood",
+      "en": "I saw one line and shouted, \"Here!\" I've told my students not to do that for thirty years. Now I've done it. It's eighteen coins.",
+      "text": "看一行就說「有了」，這是我們管帳的人最怕的毛病。我罵學徒罵了三十年，今天輪到我。……十八枚。",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "fran",
+      "expr": "surprised",
+      "en": "Eighteen? I have four already! I only need fourteen more. I can sell three ducks!",
+      "text": "十八？我有四枚。那只差十四枚！我回去賣三隻鴨子就有了！",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "en": "Everyone laughs. Wood goes to the tall shelf and picks up the old chain to make room. It rattles.",
+      "listen": "chain",
+      "text": "大家都笑了，伍德笑到要扶著桌子。艾咪跑去把那個「厚」字擦掉，寫上「十八」。法蘭把草帽戴起來，說那就請書回家吧。伍德走到大書架前面，把架子上的鐵鍊拿下來，準備替牠空出位子。鐵鍊碰到架子，嘩啦一聲。",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "en": "The book jumps up and bites Wood's sleeve! He has three coats on today, so it takes him a while to get out.",
+      "text": "書從桌子上跳起來，一口咬住伍德的袖子，比昨天還緊。伍德叫了一聲，趕快脫外套，他今天穿了三件，脫得滿頭大汗。小龍在旁邊替他算，第一件，第二件。法蘭看著書，又看看自己空空的兩隻手，不知道該跟誰說對不起。",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "veda",
+      "en": "It doesn't want to come back. It has heard jokes in a village for thirty-one years. I wouldn't come back either.",
+      "text": "牠不想回來。換成我，在一個村子聽了三十一年笑話，我也不想回來。",
+      "next": "d09b"
+    },
+    "d09b": {
+      "type": "narration",
+      "en": "That evening, everyone wants to hear the joke that blew out the fire. The book opens to the right page by itself.",
+      "listen": "joke",
+      "text": "晚上廚房的爐子還熱著，學徒們不肯去睡，要聽那個把火吹熄的笑話。法蘭說他一個人念不好，要大家輪流。書放在桌子中間，自己翻到了十一月。",
+      "next": "t04"
+    },
+    "t04": {
+      "type": "tale",
+      "title": "賣驢子",
+      "text": "第一個念的是佩里，他念以前先跟驢子說了對不起。\n\n「有一個人，養了一頭驢子。驢子很懶，走三步，停兩步，看到草就吃，看到水就躺。他氣壞了，把驢子牽到市場，請一個會說話的人替他賣。」\n\n佩里把書推給艾咪。艾咪念得很漂亮，每個字都站得直直的。\n\n「會說話的人站到箱子上，大聲喊：『大家來看！這頭驢子，天還沒有亮就起床！背三袋麥子，走一天也不喘！吃得少，不挑嘴，下雨天會自己走回家！』圍過來的人愈來愈多。」\n\n下面一頁輪到伍德。他說管帳的人不念笑話，說完就把書拉過去了。\n\n「一個胖太太說，我出二十銅。後面有人喊，三十銅。會說話的人又喊：『牠還會認路！主人喝醉了，牠會停下來等！』有人就喊了五十銅。」\n\n「主人站在最前面，聽得嘴巴都合不起來。」伍德念到這裡，自己先笑了，念不下去，把書推給法蘭。\n\n法蘭沒有看書，他背得出來。他把草帽拿下來，學那個人的樣子，抱住一頭看不見的驢子。\n\n「『不賣了，不賣了！』他說，『這麼好的驢子，我找了十年！』他把驢子牽回家，走三步，停兩步。」\n\n維達笑得把鍋蓋碰到地上，鍋蓋滾了一圈，噹噹噹地響。書只是抬頭看了一下。過了一會兒，她把水桶掛回牆上，提把的小鍊子叮的一聲，書整本縮起來，縮進法蘭的外套裡，過了好幾頁的時間，才把一個角伸出來。\n\n「牠想睡了。」法蘭說。\n\n大家都說對，很晚了。只有小龍還在問，那頭驢子後來有沒有吃飽。",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "en": "Everyone thinks that the book will miss Fran. But in bed, you start to wonder. If it only misses Fran, why did it bite Wood?",
+      "listen": "wonder",
+      "text": "維達說得很有道理，大家都覺得，書是捨不得法蘭。那天晚上，書還是包在他的外套裡，他又念了兩頁，念得很慢。你躺在床上想，要是牠只是捨不得，為什麼連伍德也咬呢？伍德又沒有要帶牠走。",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "en": "On March thirtieth, there is a shout from the kitchen. Perry is standing there with the book on his sleeve. \"I only said good morning!\" he says.",
+      "text": "三月三十日，天剛亮，廚房傳來一聲大叫。佩里舉著一隻手站在門口，袖子上掛著那本書。他說他只是去打水，什麼也沒有做，經過的時候還跟牠說早安了。法蘭跑過來，鞋子穿錯了邊，連聲說這孩子平常很乖的。",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "咬的都是誰",
+          "next": "e03a"
+        },
+        {
+          "text": "咬人以前，正在做什麼",
+          "next": "e03b"
+        }
+      ],
+      "prompt": "佩里脫下外套，換上毯子。這三天，三個人給咬了。你把三次寫下來排在一起，想找出哪裡一樣。你先看："
+    },
+    "e03a": {
+      "type": "narration",
+      "en": "Fran, Wood and Perry have nothing in common. Even their sleeves are different colors. So you ask what each of them was doing.",
+      "text": "一個是法蘭，一個是伍德，一個是佩里。一個養牛，一個管帳，一個對水桶也會說謝謝。三個人找不出哪裡一樣，連袖子的顏色都不同。你把這一欄畫掉，改寫他們在做什麼。",
+      "next": "e04"
+    },
+    "e03b": {
+      "type": "narration",
+      "en": "You ask all three to do it again, step by step. Perry even yawns again. The dragon is the judge.",
+      "text": "你請三個人把那時候的事重新做一次，一步也不要跳過。佩里很認真，連打呵欠也做了一次。小龍站在書的旁邊，自己說要當裁判，牠說牠耳朵很好，誰偷懶牠都聽得見。",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "line",
+      "speaker": "fran",
+      "en": "I had just come in. A boy was moving some books, and he put a chain on the floor. It rattled. Then the book bit me.",
+      "text": "我那天剛進門。走到架子前面，有個孩子在搬書，把鍊子放到地上。嘩啦。牠就咬上來了。",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "line",
+      "speaker": "copy-boy",
+      "en": "I was carrying the bucket. There is a little chain on the handle.",
+      "text": "我拿水桶。水桶的提把上，有一條小鍊子。",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "line",
+      "speaker": "wood",
+      "expr": "surprised",
+      "en": "And yesterday, I had just taken down the chain.",
+      "text": "……我昨天，也是剛把鍊子拿下來。",
+      "next": "e07"
+    },
+    "e07": {
+      "type": "narration",
+      "en": "Long ago, all the books here were chained to the shelves. You turn the book over. The two small holes are the same size as the nails.",
+      "listen": "nails",
+      "text": "大家一起轉頭，看著大書架。書塔從前的書都用鐵鍊鎖在架子上，鎖得太久，有的書背都長出了洞。你把《一年要做的事》翻過來，書背那兩個舊舊的小洞，大小跟鍊子的釘子一模一樣。",
+      "next": "e08"
+    },
+    "e08": {
+      "type": "line",
+      "speaker": "dragon",
+      "en": "It isn't trying to hurt us! It hears a chain and gets scared, so it grabs the nearest person. I grab you when there's thunder!",
+      "text": "牠不是要咬人！牠聽見鍊子，怕得要命，就抓住離牠最近的那個人！我打雷的時候也抓你！",
+      "next": "e09"
+    },
+    "e09": {
+      "type": "narration",
+      "en": "\"I won't go up. Don't make that noise.\" It told you on the first day, but nobody understood. Now its title is fading. You take out the heartstone.",
+      "listen": "fading",
+      "text": "昨天晚上鍋蓋掉下來，牠不怕，小鍊子叮的一聲，牠就縮起來了。牠第一天就說過，不上去，不要響。那時候大家忙著算錢。書還咬著佩里的外套，銅釦一直抖，封面上的書名，一個字一個字淡下去，後面露出一塊空白。你握住心石。",
+      "next": "e10"
+    },
+    "e10": {
+      "type": "battle",
+      "foe": "chained-tome",
+      "tune": {
+        "level": 6
+      },
+      "next": "e11"
+    },
+    "e11": {
+      "type": "narration",
+      "en": "Old words come back: \"Lent to all who love books.\" The clasps open, one by one. The book leans on Fran's hand, and then on Perry's.",
+      "listen": "clasps",
+      "text": "空白的地方浮出一行舊字：「願借所有愛書之人。」銅釦一個一個彈開，佩里的外套掉到地上。書攤在桌子中間喘氣，書頁一起一落。法蘭把手放上去，書靠了一下他的手，又轉過來，也靠了一下佩里的。",
+      "next": "e12"
+    },
+    "e12": {
+      "type": "line",
+      "speaker": "chained-tome-restored",
+      "en": "I'm sorry. When I heard that sound, I thought I'd have to stand up there again. Nobody would ever turn my pages.",
+      "text": "對不起。我聽見那個聲音，就以為又要站在上面，站很久很久，沒有人翻。",
+      "next": "e13"
+    },
+    "e13": {
+      "type": "line",
+      "speaker": "fran",
+      "en": "Why didn't you tell me? Oh, you did. I'm good at listening to cows. I'm slower with books.",
+      "text": "你怎麼不早說？……對，你說了。我只會聽牛說話，書說的，我聽得慢。",
+      "next": "e14"
+    },
+    "e14": {
+      "type": "line",
+      "speaker": "wood",
+      "expr": "determined",
+      "en": "The chains are coming down today, all of them. Children, stand back. I'll wear gloves. Iron is heavy when it falls.",
+      "text": "鍊子拆掉。今天就拆，一條也不留。孩子們站遠一點，我戴手套，鐵東西掉下來會砸到腳。",
+      "next": "e15"
+    },
+    "e15": {
+      "type": "narration",
+      "en": "Wood pulls out the nails and wraps each chain in cloth, so it makes no noise. Veda takes the biggest one. \"I've needed this for eight years,\" she says.",
+      "text": "伍德踩著梯子，用鉗子把釘子一根一根拔起來，再拿布包住鍊子，慢慢放進籃子裡，一點聲音也沒有。書站在桌邊，看著他拔，每拔掉一根，牠就往前挪一小步。最大的那條鍊子，維達拿去了，她說她等這樣的東西等了八年。",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "十四枚銅幣",
+      "text": "鍊子拆完，法蘭還是記得他欠十四枚銅幣。\n\n伍德說，這幾天的蘿蔔可以算錢。法蘭說不行，蘿蔔是送的，送的東西不可以拿來算，算了就不是送的。伍德說那鴨子可以慢慢賣。法蘭說也不行，慢慢賣，又要逾期了。\n\n兩個人都很會講道理，所以講了一個早上。\n\n「法蘭先生，」艾咪舉起手，「您剛才說，書上寫四月種豆，你們村子要五月。還有別的地方也不一樣嗎？」\n\n「多了。」法蘭說，「書上說醃菜放七天，我們那裡水冷，要放十天。書上說母雞怕雷，我家那隻不怕，牠怕帽子。這些頁邊寫不下，我都另外記在本子上，一年一本。」\n\n伍德的算盤放下來了。\n\n「一年一本？」\n\n「三十一本。」法蘭把手比了一比，大概比到小龍的肩膀那麼高，「字很醜。都是種田的事，沒有人要看的。」\n\n維達從廚房走出來，手上還拿著鍋鏟。「我要看！我種了三年的豆子，三年都死光！書上寫四月！」\n\n「妳種在哪裡？」法蘭問。\n\n「後門旁邊，照不到太陽的那一塊。」\n\n「那要六月。」法蘭說。\n\n維達站在那裡，把三年的豆子都想了一遍。\n\n伍德把規矩翻到第五條，又翻到最後面，那一欄有七個名字。他說，罰金罰的是讓別人等，那麼還的時候，就該還給等的人。三十一本筆記放在書塔，誰來了都可以借，尤其是牛生不出來的。\n\n「有三本專門寫牛。」法蘭馬上說，「一本寫小牛，一本寫大牛，還有一本寫四十。」\n\n「只寫四十？」\n\n「牠跟別的牛不一樣。」\n\n小龍問有沒有一本寫蘿蔔。法蘭說有兩本。小龍想了想，說那牠現在也愛看書了。\n\n伍德在帳上寫：「罰十八銅。已付四銅。餘十四銅，以書抵。」他寫到「書」字，停下來，看了看法蘭那雙沾著泥的手，在前面又補了幾個字。艾咪探頭去看，念出來給大家聽。\n\n「以其所寫之書抵。」",
+      "glossary": [
+        {
+          "word": "抵",
+          "meaning": "拿一樣東西，代替該付的錢"
+        },
+        {
+          "word": "其所寫之書",
+          "meaning": "他自己寫的書"
+        }
+      ],
+      "next": "e16"
+    },
+    "e16": {
+      "type": "narration",
+      "en": "One thing is left. The book must go back to its shelf by itself. It looks at the shelf. Then it looks at Fran.",
+      "text": "還有一件事沒有說好。照第八條，書要自己回到架子上，才算還完。大家看著書，書看看架子，又看看法蘭。架子上已經沒有鍊子了，牠往前走一步，退回來，又往前走一步，書頁翻得沙沙響，拿不定主意。",
+      "next": "e17"
+    },
+    "e17": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "「讓牠住在村子裡，書塔留筆記，要看的人去村子看。」",
+          "next": "f01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-lent-village"
+            }
+          ]
+        },
+        {
+          "text": "「冬天到村子裡聽笑話，春天回書塔補頁，給別人借。」",
+          "next": "g01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-lent-both"
+            }
+          ]
+        }
+      ],
+      "prompt": "法蘭說他聽書塔的，伍德說他聽書的，書說牠聽大家的。最後大家都看你。你手上那張紙，左邊寫著七個等書的人，右邊寫著一個村子。你說："
+    },
+    "f01": {
+      "type": "narration",
+      "en": "Wood writes in the front of the book, \"Lent to everyone.\" Under that he adds, \"Please bring it back when nobody in the village reads it.\"",
+      "listen": "everyone",
+      "text": "伍德想了很久，在書的扉頁寫了一行字：「借所有人。」下面沒有寫到期的日子。法蘭說這樣不行，總要有一個日子。伍德就再加一行：「村子裡的人都不看了，請還。」法蘭看了看，說那大概不會還了。",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "line",
+      "speaker": "fran",
+      "expr": "smile",
+      "en": "Anyone may come to our village to read it. It's a three-day walk. There's a bed, and there's soup. Bring a joke, and you'll get another bowl.",
+      "text": "我們村子歡迎人家來看書。走路三天，有床，有湯。帶笑話來的，湯多一碗。",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "書在路上",
+      "text": "法蘭回去的那天早上，書自己跳進他的背袋裡，把頭露在外面。\n\n佩里替牠墊了一條毛巾。艾咪把書裡那些快掉的頁都縫緊了，縫到第四十頁，她沒有洗掉那塊口水印，只在旁邊寫：「四十，四一二年二月。請勿擦掉。」\n\n送到門口，伍德把手伸出來，法蘭以為要付錢，趕快去摸口袋。伍德只是要跟他握手。\n\n「鴨子不要賣。」伍德說。\n\n「不賣。」法蘭說，「四月底，我把筆記送過來。走三天，回去三天，剛好趕得上種豆。」\n\n「你們那裡不是要五月？」\n\n「你記住了！」法蘭高興得把草帽拿下來，又戴回去。\n\n五月，你回書塔過夜的那幾天，格子裡已經擺滿了三十一本筆記，擺得很擠，有一本是用魚鉤釘起來的。維達借走了第一本，過了三天又來續借，說法蘭叫她等到六月才種，豆子都還沒有下土，她怎麼能還。\n\n格子最旁邊立著一張借條，上面寫著，書在村子裡，要看的人請走三天。借條後面簽了兩個名字，你都不認得。伍德說，一個是南邊來的，家裡養羊，她問牛的那一頁，羊能不能用。\n\n「能不能用？」你問。\n\n「她還沒有回來。」伍德說，「她托人帶了一句話，說她到了，法蘭念得太快，她要多住兩天。」\n\n小龍把那張借條看了三遍。牠問，多住兩天，湯是不是也多兩天。伍德說應該是。小龍就在借條的最下面，用爪子沾了墨，蓋了一個印子。\n\n伍德問牠這是什麼意思。\n\n「我也要借。」小龍說，「你先幫我排著。」",
+      "next": "f03"
+    },
+    "f03": {
+      "type": "ending",
+      "endingId": "book-in-village",
+      "title": "書住在有笑話的地方",
+      "entry": "法蘭逾期三十一年，罰金從一萬一千多枚，讀到最後只要十八枚，差別就在一個「其」字。書咬人是因為怕鐵鍊的聲音。現在牠住在村子裡，書塔留下三十一本種田的筆記，想看書的人要走三天，還有湯喝。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        }
+      ]
+    },
+    "g01": {
+      "type": "narration",
+      "en": "Wood writes in the front of the book, \"Lent to everyone.\" From spring to fall it will live in the tower. In winter, Fran will come and take it home.",
+      "listen": "winter",
+      "text": "伍德在書的扉頁寫了一行字：「借所有人。」又在下面畫了兩格，左邊寫春，右邊寫冬。春天到秋天在書塔，等的人來了就可以借。第一場雪以前，法蘭來接牠，回村子裡烤火、聽笑話，還可以順便補一補頁邊的字。",
+      "next": "g02"
+    },
+    "g02": {
+      "type": "line",
+      "speaker": "chained-tome-restored",
+      "en": "Then I have two homes. Will you remember to call me before it snows? I forget the time when I'm reading.",
+      "text": "那我有兩個家。……下雪以前，你們會記得叫我嗎？我一看書就會忘記時間。",
+      "next": "t03"
+    },
+    "t03": {
+      "type": "tale",
+      "title": "牠的位子",
+      "text": "書第一次自己走上架子，走了四次才走好。\n\n第一次走到一半，牠聽見伍德的鑰匙響，掉頭就跑，躲進法蘭的草帽裡。伍德把鑰匙拿下來，用手帕包住，放到廚房去了，那天他有三個門打不開。\n\n第二次，牠上去了，馬上又下來。牠說太高，看不見人。伍德就換了一格矮的，在窗子旁邊，看得見院子裡那隻咖啡色的母雞。\n\n第三次牠嫌太擠。\n\n第四次，牠站好了，等了一下，沒有人來鎖牠。牠往前倒，躺平，自己翻開第一頁，像一隻貓把肚子露出來。\n\n「書自歸其架。」伍德說，「乃為還。」他拿起筆，在三九九年那一行的後面，寫了一個「還」字。寫完他吹了吹墨，三十一年的帳，他吹得特別輕。\n\n法蘭在架子前面站了一會兒。他說，那我走了，下雪以前來。走到門口又轉回來，把草帽上的一根雞毛夾進第四十頁，說這樣牠比較好認路。\n\n那天下午，第一個來借的是一個送羊毛的婦人。她在借書簿上看見，三十一年來有七個人等過這本書，嚇了一跳，說那她是不是要排在後面。伍德說不用，今天沒有人。她把書抱在懷裡，問能不能借兩個晚上，她家的羊快要生了，書上寫的是牛。\n\n「羊比較小，書拿遠一點看就好了。」維達說。她這幾天跟著法蘭學種豆子，現在覺得自己什麼都懂一點。\n\n四月底，三十一本筆記送來了，在那一格的旁邊擺成一長排。五月你回書塔過夜，看見書睡在位子上，封面隨著呼吸一高一低。你翻到第四十頁，雞毛還在，底下多了一行新的字，墨很黑。\n\n「四三〇年，四月。羊也可以用。兩隻。」",
+      "glossary": [
+        {
+          "word": "書自歸其架",
+          "meaning": "書自己回到牠的架子上"
+        },
+        {
+          "word": "乃為還",
+          "meaning": "這樣才算還了"
+        }
+      ],
+      "next": "g03"
+    },
+    "g03": {
+      "type": "ending",
+      "endingId": "book-two-homes",
+      "title": "春天在家冬天出門",
+      "entry": "規矩上「罰不過其半」的「其」，指的是書價，我們比了五行舊帳才確定。法蘭的書不咬人了，牠從前給鐵鍊鎖過，怕那個聲音。牠春天住書塔，冬天回村子聽笑話，第四十頁現在連羊也可以用。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        }
+      ]
+    }
+  }
+}

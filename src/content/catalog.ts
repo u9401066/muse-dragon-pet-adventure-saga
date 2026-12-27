@@ -499,11 +499,18 @@ export const questZones: readonly { id: string; zone: string; /** 只有主線 *
   {"id":"q5-worst-dish","zone":"silent-granary"},
   {"id":"q5-you-are-late","zone":"turnback-reef"},
   {"id":"q6-blankets-for-books","zone":"book-tower"},
+  {"id":"q6-doctors-hand","zone":"book-tower"},
   {"id":"q6-draw-a-bean","zone":"book-tower"},
+  {"id":"q6-fifth-up-fifth-down","zone":"book-tower"},
+  {"id":"q6-hen-in-the-hall","zone":"book-tower"},
   {"id":"q6-leaf-on-the-bucket","zone":"book-tower"},
+  {"id":"q6-leaves-in-spring","zone":"book-tower"},
+  {"id":"q6-lent-to-everyone","zone":"book-tower"},
   {"id":"q6-moving-commas","zone":"book-tower"},
   {"id":"q6-one-line-more","zone":"book-tower"},
   {"id":"q6-soup-every-ten-days","zone":"book-tower"},
+  {"id":"q6-spare-board","zone":"book-tower"},
+  {"id":"q6-ten-equal-pens","zone":"book-tower"},
   {"id":"q6-ten-wrong-words","zone":"book-tower"},
 ];
 /** 長路上的路邊故事：在哪一條路的第幾個路口 */

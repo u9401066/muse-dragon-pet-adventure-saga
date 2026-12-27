@@ -441,11 +441,18 @@ import q5WormHiccups from './q5-worm-hiccups.json';
 import q5WorstDish from './q5-worst-dish.json';
 import q5YouAreLate from './q5-you-are-late.json';
 import q6BlanketsForBooks from './q6-blankets-for-books.json';
+import q6DoctorsHand from './q6-doctors-hand.json';
 import q6DrawABean from './q6-draw-a-bean.json';
+import q6FifthUpFifthDown from './q6-fifth-up-fifth-down.json';
+import q6HenInTheHall from './q6-hen-in-the-hall.json';
 import q6LeafOnTheBucket from './q6-leaf-on-the-bucket.json';
+import q6LeavesInSpring from './q6-leaves-in-spring.json';
+import q6LentToEveryone from './q6-lent-to-everyone.json';
 import q6MovingCommas from './q6-moving-commas.json';
 import q6OneLineMore from './q6-one-line-more.json';
 import q6SoupEveryTenDays from './q6-soup-every-ten-days.json';
+import q6SpareBoard from './q6-spare-board.json';
+import q6TenEqualPens from './q6-ten-equal-pens.json';
 import q6TenWrongWords from './q6-ten-wrong-words.json';
 export const files: readonly unknown[] = [
   m3BankedFire,
@@ -890,10 +897,17 @@ export const files: readonly unknown[] = [
   q5WorstDish,
   q5YouAreLate,
   q6BlanketsForBooks,
+  q6DoctorsHand,
   q6DrawABean,
+  q6FifthUpFifthDown,
+  q6HenInTheHall,
   q6LeafOnTheBucket,
+  q6LeavesInSpring,
+  q6LentToEveryone,
   q6MovingCommas,
   q6OneLineMore,
   q6SoupEveryTenDays,
+  q6SpareBoard,
+  q6TenEqualPens,
   q6TenWrongWords,
 ];

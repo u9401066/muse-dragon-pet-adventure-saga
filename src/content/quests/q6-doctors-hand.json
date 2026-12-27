@@ -1,0 +1,312 @@
+{
+  "questId": "q6-doctors-hand",
+  "title": "醫生看不懂自己的字",
+  "curriculum": [
+    "國 Ab-III-9",
+    "健 Ba-III-3"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "book-tower",
+  "giver": "騎驢子的醫生",
+  "note": "騎驢子的醫生拿來一張單子，請書塔抄成看得懂的樣子。單子是他自己寫的。",
+  "needs": [
+    "done:m6-hundred-copies"
+  ],
+  "cast": {
+    "donkey-doctor": "騎驢子的醫生",
+    "amy": "艾咪",
+    "sylvie": "希爾薇",
+    "copy-boy": "佩里"
+  },
+  "beats": [
+    {
+      "object": "dh-doctor",
+      "at": "a01",
+      "until": "b01",
+      "objective": "三月四日傍晚，騎驢子的醫生拿著一張紙，在抄寫廳裡轉來轉去。去問他要找誰"
+    },
+    {
+      "object": "amy",
+      "at": "b01",
+      "objective": "艾咪抄好了，還是沒有人看得懂。大家一起一塊一塊認"
+    }
+  ],
+  "adds": [
+    {
+      "id": "dh-doctor",
+      "kind": "npc",
+      "sprite": "man",
+      "name": "騎驢子的醫生",
+      "at": [
+        7,
+        9
+      ],
+      "room": "copy-hall",
+      "when": "before",
+      "talk": [
+        "驢子在外面等。牠等人比我有耐心。"
+      ]
+    },
+    {
+      "id": "dh-form",
+      "kind": "clue",
+      "sprite": "detail-book-pile",
+      "name": "醫生的新藥單",
+      "at": [
+        7,
+        9
+      ],
+      "room": "copy-hall",
+      "when": "after",
+      "talk": [
+        "一疊畫好格子的紙：「給誰。一天幾次。一次多少。吃幾天。看不清楚，去問誰。」最後一格，每一張都先寫好了：「問我。」",
+        "最底下有一行小字：「寫的時候，請先從驢子上下來。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "amy",
+      "talk": [
+        "醫生上次來拿單子，拿了一百張。他說寫字的時候，驢子也休息，現在驢子很喜歡他寫字。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "藥袋上一定有的字",
+    "kind": "life",
+    "text": "下次看完醫生，把藥袋拿來讀一讀，上面的字是法律規定要寫的。臺灣的《藥師法》說，藥師把藥交給病人的時候，要在袋子或盒子上寫清楚：這是誰的藥，藥叫什麼名字、有多少，要怎麼吃，治什麼用的，要小心什麼，還有是哪一家藥局、哪一位藥師、在哪一天配的。先看名字，兄弟姊妹一起感冒的時候，袋子長得很像，拿錯就糟了。再看怎麼吃，一天幾次，是飯前還是飯後。藥一定要由大人拿給你吃。字看不清楚，或是忘記吃過了沒有，都不要猜，請大人打袋子上的電話去問，問的人不會覺得你很麻煩。",
+    "sketch": [
+      "先看名字",
+      "一天幾次",
+      "看不清楚就問"
+    ],
+    "sources": [
+      "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0030066&flno=19"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "en": "On the evening of March fourth, a donkey calls outside, and the doctor walks in. He looks at a piece of paper from the top, the bottom and the back.",
+      "listen": "doctor",
+      "text": "三月四日傍晚，門外的驢子先叫了一聲，醫生才走進來。他的大衣扣錯了一顆釦子，手上舉著一張紙，把紙正著看，倒著看，又拿到燈的前面，從背後看。艾咪問他要找誰，他說，他要找一個認得字的人。",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "donkey-doctor",
+      "en": "Please copy this for me, so that people can read it. This person's writing is terrible.",
+      "text": "請幫我抄一份，抄成看得懂的樣子。這個人寫的字，實在太可怕了。",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "amy",
+      "en": "Of course. May I ask who wrote it?",
+      "text": "好的。請問，這是誰寫的？",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "donkey-doctor",
+      "en": "I did.",
+      "text": "我。",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "en": "Amy never laughs when she's working. The dragon looks at the paper. \"This word is a crab,\" it says. \"And this one is a crab falling down.\"",
+      "listen": "crab",
+      "text": "艾咪沒有笑，她抄字的時候都不笑。她把紙鋪平，削好筆，一筆一筆照著描，抄得滿頭大汗。小龍把下巴放在桌子上看，說這個字像一隻螃蟹，這個字像兩隻螃蟹，這個字，是螃蟹跌倒了。",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "en": "Amy puts the new copy next to the old one. Every crab is there, with all its legs. She even drew the soup stain.",
+      "text": "抄好了。艾咪吹乾墨水，把新的這張和舊的那張並排放在一起。醫生看左邊，再看右邊。每一隻螃蟹都在，腳一隻也沒有少，連紙上的一滴湯，她也用淡淡的墨畫了一個圓。只是線條乾淨多了。",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "donkey-doctor",
+      "expr": "surprised",
+      "en": "How beautiful. My writing has never looked so good. But I still can't read a word of it.",
+      "text": "……真漂亮。我從來沒有寫得這麼漂亮過。可是我還是一個字也看不懂。",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "en": "Sylvie comes in with some water for the donkey. \"In the knights, we never skip a word that we can't read,\" she says. \"We ask the person who wrote it.\"",
+      "listen": "skip",
+      "text": "希爾薇剛從院子進來，手上還提著一桶要給驢子喝的水。她把水放下，擦乾手，繞著桌子走了半圈，又走回來。她說騎士團傳命令，看不清楚的字不可以跳過去，要停下來，叫寫的人自己說。大家一起看醫生。",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "donkey-doctor",
+      "expr": "sad",
+      "en": "This morning, I knew what it said. At noon, the donkey and I both knew. Now, maybe only the donkey knows.",
+      "text": "早上寫的時候，我知道。中午，我和驢子知道。現在，可能只剩驢子知道了。",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "en": "There are five lines, for five families. You cover the page with white paper and show only one word at a time.",
+      "text": "紙上一共五行，是他今天要告訴五戶人家的話。他已經送完藥了，明天要去看他們好了沒有，到了門口總不能問人家，我昨天叫你做什麼。你把紙轉向自己，拿一張白紙蓋住，只露出一個字，請大家一塊一塊看。",
+      "next": "b01a"
+    },
+    "b01a": {
+      "type": "line",
+      "speaker": "copy-boy",
+      "en": "I'll try one first. There are three drops on the left, so it's about water. I'm sorry, but there's a crab in the water.",
+      "text": "我先試一個。這個字，左邊有三點，是水。……對不起，水裡面好像有一隻螃蟹。",
+      "next": "b01b"
+    },
+    "b01b": {
+      "type": "narration",
+      "en": "\"Forget the crab,\" says Sylvie. \"What else is next to the water?\" The doctor thinks that he has seen this crab before. You take a pen and write everything down.",
+      "text": "希爾薇說，那就先不要管螃蟹，看看水的旁邊還有什麼。上面是方的，下面是扁的。她用手指頭在桌上描，描到一半，醫生的眉毛動了一下，他說這隻螃蟹有一點眼熟。你趕快拿起筆，大家說一塊，你就寫一塊。",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "一塊一塊認出來的單子",
+      "text": "（你寫下大家說的話。）\n\n第一行，六個字。\n第三個字，左邊三點，右邊上面一個「日」，下面像一個盤子。佩里說是「湯」。希爾薇說湯的下面沒有盤子。\n艾咪想了一下，說，是「溫」。醫生拍了一下桌子，想起來了：「腳泡溫水，早晚。」那是橋頭的阿嬤。\n\n第二行，七個字。\n第一個字，左邊是「木」，右邊看起來是一個「反」。認出是「板」，就猜得到是木匠。醫生說對，木匠給板子夾到手：「板子慢慢搬，不急。」\n\n第三行，五個字。\n第四個字，外面一個大口，裡面一個小口。小龍說那是一個人把嘴巴張開，裡面還有一個嘴巴。是「回」。「三天後回來。」給誰的，醫生也想起來了，是磨坊的小孩，膝蓋跌破了。\n\n第四行，七個字。\n後面五個字好認，「不吃芹菜了」。前面兩個字，第一個左邊是「馬」，右邊擠成一團。佩里說，會不會是很重要的藥，吃了就不可以碰芹菜？大家都不敢說話，艾咪把那五個字寫得特別大。\n\n第五行，十個字。\n「牧羊的，藥，飯後，」這幾個字看得出來。後面寫「一天」，再後面是一個數目。\n那個數目，有兩條橫線，中間沾到湯。湯的底下，可能還有一條線，也可能沒有。\n\n後面還有一個字，是「次」。\n\n（寫到這裡，醫生把燈移過來，看了很久，又移回去。）",
+      "glossary": [
+        {
+          "word": "橫線",
+          "meaning": "從左邊畫到右邊的線"
+        },
+        {
+          "word": "磨坊",
+          "meaning": "把麥子磨成粉的地方"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q6-doctors-hand-p01-1",
+          "level": "interpret",
+          "prompt": "他們認出「溫」，不是「湯」，靠的是哪一個地方？",
+          "choices": [
+            "右邊的下面有一個像盤子的部分",
+            "左邊有三點水，湯字就沒有三點水",
+            "醫生早上說過，阿嬤喜歡喝熱湯",
+            "紙上沾到湯，所以不可能再寫湯"
+          ],
+          "answer": 0,
+          "explanation": "希爾薇說「湯的下面沒有盤子」。兩個字左邊都有三點，右邊的上面都有「日」，只有「溫」的下面有「皿」，就是盤子。"
+        },
+        {
+          "id": "q6-doctors-hand-p01-2",
+          "level": "infer",
+          "prompt": "第四行那個「左邊是馬」的字，後面接「子不吃芹菜了」。最可能是什麼？",
+          "choices": [
+            "媽，說的是磨坊小孩的媽媽不吃菜",
+            "驢，說的是外面那頭驢子不吃芹菜",
+            "騎，醫生提醒自己不要邊騎邊吃菜",
+            "罵，有人因為不吃芹菜，被罵了一頓"
+          ],
+          "answer": 1,
+          "explanation": "左邊是「馬」、右邊一大團，後面又接「子」，就是「驢子」。大家想成很重要的藥，是因為前面三行都在說病人。媽的左邊是「女」，不是「馬」。"
+        },
+        {
+          "id": "q6-doctors-hand-p01-3",
+          "level": "evaluate",
+          "prompt": "第五行的數目看不清楚。哪一種做法最好？",
+          "choices": [
+            "寫「二」，因為看得最清楚的是兩條線",
+            "寫「三」，因為別人的藥大多是三次",
+            "不要猜，去問吃藥的人和開藥的人",
+            "空著不寫，讓牧羊的人自己決定就好"
+          ],
+          "answer": 2,
+          "explanation": "湯的底下「可能還有一條線，也可能沒有」，看多久都一樣。藥吃多了、吃少了都不好，只能去問清楚。"
+        }
+      ],
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "donkey-doctor",
+      "en": "\"The donkey won't eat celery now.\" Yes! This morning it spat some into my shoe, so I made a note.",
+      "text": "「驢子不吃芹菜了。」……對！今天早上牠把芹菜吐在我的鞋子裡！我怕忘記，就趕快寫下來。",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "dragon",
+      "en": "That's the most important line of all! I'm on the donkey's side!",
+      "text": "那是最重要的一行！我支持牠！",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "en": "Everybody laughs. Then you look at the last line again. Is it a two or a three? \"Let's vote!\" says the dragon. The doctor picks up his hat.",
+      "listen": "vote",
+      "text": "大家笑了一陣，才想起來還有第五行。佩里說看起來像二，艾咪說像三，你從旁邊看，覺得也像二，站起來再看，又像三。小龍要大家投票。醫生沒有投，他把釦子重新扣好，拿起了帽子。",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "「您心裡覺得是二，還是三？」",
+          "next": "b06a"
+        },
+        {
+          "text": "「牧羊的人住得遠嗎？」",
+          "next": "b06b"
+        }
+      ],
+      "prompt": "外面的天快要黑了。希爾薇已經走過去，把牆上那盞有罩子的燈拿下來。你問醫生："
+    },
+    "b06a": {
+      "type": "line",
+      "speaker": "donkey-doctor",
+      "en": "I think it's two. But I can't give medicine because of what I think. I'll ask him, and count how many are left.",
+      "text": "我覺得是二。可是「我覺得」不可以拿來開藥。我去問他，再看看他的藥還剩幾包，兩邊對得起來，才算數。",
+      "next": "b07"
+    },
+    "b06b": {
+      "type": "line",
+      "speaker": "donkey-doctor",
+      "en": "Just over that hill. But I'd go even if it were far. With medicine, nobody should guess. Not even me.",
+      "text": "過了那個山坡就到。就算很遠也要去。藥的事，只要有一點點看不清楚，就不可以猜，誰都一樣，我也一樣。",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "sylvie",
+      "en": "I'll go with you. It's dark, and the donkey is tired. I'll carry the lamp, and you can watch the road.",
+      "text": "我陪您去。天黑了，驢子也累了一天。燈我來提，您看路就好。",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "en": "Amy looks at her copy. Every line is right, but it still wouldn't help the shepherd. She turns it over, takes a ruler, and draws some boxes.",
+      "text": "他們走了以後，艾咪一直看著自己抄的那一張。她抄得一條線也沒有錯，可是要是那個人拿到的是這一張，他還是不知道該吃幾次。她把紙翻到背面，拿起尺，開始畫格子，一格，一格，畫得很慢。",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "驢子走路的樣子",
+      "text": "門再打開的時候，廚房的碗都洗完了。希爾薇把燈掛回牆上，驢子在外面喝了整整一桶水。\n\n醫生的鞋子上都是泥，臉卻笑得很開。他說好險，好險他去問了。數目是二，沒有錯，可是他記錯了別的事。他本來以為明天還要再吃一天，牧羊的人把藥包拿出來一數，剛好吃完了，今天就可以停。\n\n「要是沒去呢？」佩里問。\n\n「我明天就會再給他一包。」醫生說。他坐下來，把帽子放在膝蓋上，「我當了三十年醫生，還好我的腿比我的字可靠。」\n\n艾咪把畫好的紙推到他的面前。上面一格一格，前面的字都寫好了：給誰。一天幾次。一次多少。吃幾天。他只要填數目。最後還有一格，寫著：看不清楚，去問誰。\n\n醫生拿起筆，在最後那一格填了一個「我」。\n\n三個人湊過去看。那個「我」有七隻腳，還跌倒了。\n\n「奇怪，」你說，「您坐在這裡寫，又沒有人催您。」\n\n「我從來沒有坐著寫過字。」醫生說，「我都在驢子上寫的。」\n\n小龍馬上跳下椅子，走到驢子平常走的那條路上，學牠走路給大家看。一步，一步，走到第三步，屁股往上一顛。艾咪把舊的那張紙拿來對，她的手指頭順著字走：一筆，一筆，第三筆往上一跳。一筆，一筆，第三筆又跳。\n\n五行字，每一行都是這樣。\n\n「這不是螃蟹，」艾咪說，「這是驢子。」\n\n醫生把桌子扶好，兩隻腳踩在地板上，慢慢地、好好地，再寫了一次「我」。\n\n這一次，誰都看得懂。他自己看了好幾眼，把那張紙吹乾，摺起來，收進胸前的口袋，說要拿回去給他太太看。",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "ending",
+      "endingId": "boxes-for-the-doctor",
+      "title": "看不清楚就不要猜",
+      "entry": "醫生看不懂自己寫的單子，艾咪照著抄，螃蟹一隻也沒有少。我們認出四行，第四行是驢子不吃芹菜。最後一行是藥，醫生不猜，走過山坡去問。他的字會跳，是因為他每次都坐在驢子上寫。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 10
+        }
+      ]
+    }
+  }
+}
