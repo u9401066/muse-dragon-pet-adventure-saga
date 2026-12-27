@@ -183,6 +183,19 @@ img.stone { object-fit: contain; }
 
 /* 小站：全圖上的小字，與手札裡的木章 */
 .sheetmap .camp { position: absolute; transform: translate(-50%, -50%); font-size: 11px; line-height: 1; padding: 3px 5px; border-radius: 9px; color: #6b2c1c; background: #f7ecd0d9; border: 1px solid #a5482f8c; white-space: nowrap; pointer-events: none; }
+.atlas-window .sheetmap .stop::before, .atlas-window .sheetmap i { transform: scale(var(--pin)); }
+.atlas-window .sheetmap .camp { transform: translate(-50%, -50%) scale(var(--pin)); }
+.atlas-window .sheetmap .stop > b { top: calc(22px - 20px * var(--pin)); transform: translate(-50%, -50%) scale(var(--pin)); }
+/* 王國全圖的工具列在紙張外，縮放不會擋住地名。 */
+.atlas-window { flex: 1; min-height: 128px; position: relative; overflow: clip; touch-action: none; cursor: grab; background: #d6c39e55; }
+.atlas-window:active { cursor: grabbing; }
+.atlas-window .sheetmap { position: absolute; left: 0; top: 0; }
+.atlas-window .sheetmap img { pointer-events: none; }
+.atlas-tools { display: flex; flex: none; gap: 4px; align-items: center; }
+.atlas-tools button { border: 1px solid #754724; background: linear-gradient(#fff6df,#ead1a4); box-shadow: inset 0 0 0 2px #fff3d599, 0 2px 2px #5529193b; border-radius: 6px; white-space: nowrap; font: 700 16px var(--sans); height: 44px; padding: 0 6px; flex: auto; }
+.atlas-tools button[aria-label] { font-size: 22px; flex: 0 0 44px; }
+.atlas-tools span { flex: 0 0 64px; font-size: 13px; text-align: center; }
+.atlas-tools span::after { content: ''; display: block; height: 5px; width: var(--measure); margin: 0 auto; border: solid #644323; border-width: 0 2px 2px; box-sizing: border-box; }
 .stamps { display: flex; flex-wrap: wrap; gap: 8px; }
 .stamps span { padding: 9px 11px; border: 2px solid #a5402c; border-radius: 48% 52% 50% 47%; color: #a5402c; font-size: 15px; transform: rotate(-3deg); }
 .stamps span:nth-child(even) { transform: rotate(2deg); }

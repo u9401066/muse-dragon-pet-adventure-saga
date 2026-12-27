@@ -1,5 +1,6 @@
 /** 王國全圖：去過的地方、故事與委託在哪裡，以及驛馬（docs/world-map.md） */
-import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
+import { ZoomSheet } from '../../assets/map/atlas053/zoom.tsx';
 import mapImage from '../../assets/maps/kingdom.webp';
 import type { Zone } from '../content/schema.ts';
 import { rideTo, visited, type Ride } from '../engine/chart.ts';
@@ -15,10 +16,8 @@ const WHY: Record<Exclude<Ride, 'ok'>, string> = {
 };
 
 export function RealmMap({ head, save, at, zone, target, onRide, onWalk }: { /** 面板的分頁列 */ head: ReactNode; save: SaveData; at: readonly [number, number]; /** 人在城鎮裡時，是哪一座 */ zone: Zone | null; target: Zone | undefined; onRide: (z: Zone) => void; /** 沿著大道自己走過去；人在城鎮裡時沒有 */ onWalk?: ((z: Zone) => void) | undefined }) {
-  const box = useRef<HTMLDivElement>(null), [pick, setPick] = useState<Zone | null>(null), { progress } = save, [W, H] = kingdom.size;
+  const [pick, setPick] = useState<Zone | null>(null), { progress } = save, [W, H] = kingdom.size;
   const me = zone ? stopOf(zone) : at;
-  // 打開時把自己放在畫面中央
-  useLayoutEffect(() => { const el = box.current!, w = (el.firstElementChild as HTMLElement).offsetWidth; el.scrollTo((w * me[0]) / W - el.clientWidth / 2, (w * me[1]) / W - el.clientHeight / 2); }, []);
   const offers = onOffer(quests, progress).filter((q) => q.thread !== 'main').map((q) => ({ q, state: stateOf(q, progress) }));
   const road = !!zone || realm().byRoad(...at);
   // 塔前的幾張圖在長明城裡，目標標在城上
@@ -32,11 +31,11 @@ export function RealmMap({ head, save, at, zone, target, onRide, onWalk }: { /**
   const css = ([x, y]: readonly [number, number]) => ({ left: `${(x / W) * 100}%`, top: `${(y / H) * 100}%` });
   return (
     <section className="sheet map">{head}
-      <div className="scroll" ref={box}><div className="sheetmap"><img src={mapImage} alt="洛恩王國全圖" />
+      <ZoomSheet me={me} size={kingdom.size} kmPerUnit={kingdom.geo.kmPerUnit}><img draggable={false} src={mapImage} alt="洛恩王國全圖" />
         {spots.map((s) => <button key={s.z.id} type="button" className={`stop ${s.been ? 'been' : ''} ${pick === s.z ? 'on' : ''}`} style={css(stopOf(s.z))} aria-label={s.z.name} onClick={() => setPick(s.z)}>
           {s.goal ? <b className="main">！</b> : s.taken ? <b className="taken">！</b> : s.open ? <b className="open">？</b> : null}</button>)}
         {realm().stations.filter((s) => progress.flags.includes(stampOf(s.id))).map((s) => <span key={s.id} className="camp" style={css(s.at)}>{s.name}</span>)}
-        <i style={css(me)} aria-label="你在這裡" /></div></div>
+        <i style={css(me)} aria-label="你在這裡" /></ZoomSheet>
       {info && ride ? <div className="picked"><div><p><b>{info.z.name}</b></p><p className="soft">{[
           info.goal && (following?.zone === info.z.id ? `〈${following.title}〉還在等你` : '接下來的故事在這裡'),
           info.taken > 0 && !(info.goal && following?.zone === info.z.id && info.taken === 1) && `答應了 ${info.taken} 件事`, info.open > 0 && `有 ${info.open} 個人想找你幫忙`,
