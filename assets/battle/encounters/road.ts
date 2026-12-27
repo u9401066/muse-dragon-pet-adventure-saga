@@ -3,13 +3,15 @@ import { KIND_SUBJECT } from '../../../src/engine/foe.ts';
 import type { SaveData, Subject } from '../../../src/save/types.ts';
 import { realm } from '../../../src/ui/realm.ts';
 
+import { paceOf, SCALE, STROLL } from '../../../src/engine/realm.ts';
+
 type Point = readonly [number, number];
-/** 以王國地圖座標計算，每走十單位的機率。未列的地形不遇敵。 */
+/** 地形影響足跡累積速度。未列的地形不遇敵。 */
 const routes = {
-  '=': { chance: .065, scene: 'open-road', lead: '石板路上，忽然多了一道影子。' },
-  '.': { chance: .09, scene: 'open-road', lead: '草叢窸窣作響，幼龍停下了腳步。' },
-  t: { chance: .115, scene: 'whisperwood', lead: '樹梢沒有風，葉子卻在低聲說話。' },
-  b: { chance: .075, scene: 'turnback-reef', lead: '浪花拍上船舷，水面浮起一道影子。' },
+  '=': { weight: 1, scene: 'open-road', lead: '石板路上，忽然多了一道影子。' },
+  '.': { weight: 1.1, scene: 'open-road', lead: '草叢窸窣作響，幼龍停下了腳步。' },
+  t: { weight: 1.2, scene: 'whisperwood', lead: '樹梢沒有風，葉子卻在低聲說話。' },
+  b: { weight: 1.05, scene: 'turnback-reef', lead: '浪花拍上船舷，水面浮起一道影子。' },
 } as const;
 type Ground = keyof typeof routes;
 export interface Encounter { foe: Foe; scene: string; lead: string; maxDifficulty: 2 | 3 }
@@ -54,11 +56,20 @@ export function sheltered(at: Point, stops: readonly Stop[]) {
     realm().spots.some(s => near(s.mouth, 4) || near(s.at, 4));
 }
 
+/** 以未穿加速裝的腳程折算。前一段不抽，之後愈走愈容易碰到。 */
+const rates = {
+  rare: { rest: 39, spread: 17 },
+  normal: { rest: 21, spread: 9 },
+  often: { rest: 14, spread: 6 },
+};
+type Frequency = keyof typeof rates;
+
 /** 只保留本次旅程的步程，不改存檔。每次讀檔新建，進出城池只重新定位。 */
 export class RoadWatch {
   private readonly visits = new Map<Subject, number>();
   private last?: Point;
-  private rest = 26;
+  private walked = 0;
+  private exposed = 0;
   private until = 0;
 
   arrive(at: Point): void { this.last = at; }
@@ -70,15 +81,21 @@ export class RoadWatch {
     const step = Math.hypot(at[0] - old[0], at[1] - old[1]);
     // travel 約每 140 毫秒一次。略過浮點抖動、重新定位或傳送。
     if (step < .001 || step > 3) return;
-    const distance = step - this.rest;
-    this.rest = Math.max(0, -distance);
-    if (distance <= 0 || now < this.until || sheltered(at, stops)) return;
+    // 舊存檔仍尊重原本的開關。設定接線前沒有頻率欄位，沿用適中。
+    const { encounterRate } = save.settings as { encounterRate?: Frequency };
+    const rate = rates[encounterRate ?? 'normal'];
     const terrain = ground as Ground;
-    // 依真正走過的距離換算，避免低幀率或走得慢時反而遇敵更多。
-    const chance = 1 - (1 - routes[terrain].chance) ** (distance / 10);
+    const travel = step * SCALE / (STROLL * paceOf(terrain));
+    this.walked += travel;
+    const eligible = Math.min(travel, this.walked - rate.rest);
+    if (eligible <= 0 || now < this.until || sheltered(at, stops)) return;
+    // 只有安全區外的有效腳程參與機率。計算這一步新增的風險，同段拆成幾幀都一樣。
+    const extra = eligible * routes[terrain].weight;
+    const chance = -Math.expm1(-extra * (2 * this.exposed + extra) / (2 * rate.spread ** 2));
+    this.exposed += extra;
     if (random() >= chance) return;
     const found = opponent(terrain, save, foes, random, this.visits);
-    if (found) { this.rest = 105; this.until = now + 35_000; }
+    if (found) { this.walked = this.exposed = 0; this.until = now + 12_000; }
     return found;
   }
 }

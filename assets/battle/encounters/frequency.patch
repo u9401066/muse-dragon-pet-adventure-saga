@@ -1,0 +1,163 @@
+diff --git a/src/save/actions.ts b/src/save/actions.ts
+index 7fe8de67..81d71377 100644
+--- a/src/save/actions.ts
++++ b/src/save/actions.ts
+@@ -22,7 +22,7 @@ import { AIR_XP, airOf, levelOf, lightsOf, nextStage } from '../engine/growth.ts
+ import { gradeOf, reachAfter } from '../engine/reach.ts';
+ import { owedBy, reviewed, schedule, unitAfter } from '../engine/study.ts';
+ import { applyAnswer, WORK_XP, workXpGain, type WorkEvent } from '../engine/mastery.ts';
+-import { ROOMS, type DragonStage, type Pace, type RoomSlug, type SaveData, type SeaStep, type Subject, type Subtitle, type TalkMode, type TextSize, type TimeMode } from './types.ts';
++import { ROOMS, type DragonStage, type Pace, type RoomSlug, type SaveData, type SeaStep, type Subject, type Subtitle, type TalkMode, type EncounterRate, type TextSize, type TimeMode } from './types.ts';
+
+ export type GameAction =
+   /** choice 為題庫原始的選項索引 */
+@@ -90,7 +90,7 @@ export type GameAction =
+   | { type: 'callDragon'; name: string }
+   | { type: 'sound'; on: boolean }
+   | { type: 'voice'; on: boolean }
+-  | { type: 'encounters'; on: boolean }
++  | { type: 'encounters'; on: boolean; rate?: EncounterRate }
+   | { type: 'autoSkills'; on: boolean }
+   | { type: 'text'; size: TextSize }
+   | { type: 'pace'; pace: Pace }
+@@ -505,7 +505,10 @@ export function apply(before: SaveData, action: GameAction, now: Date, content:
+     case 'callDragon': { const name = tidy(action.name); if (name) save.dragon.name = name; break; }
+     case 'voice': save.settings.voice = action.on; break;
+     case 'autoSkills': save.settings.autoSkills = action.on; break;
+-    case 'encounters': save.settings.encounters = action.on; break;
++    case 'encounters':
++      save.settings.encounters = action.on;
++      if (action.rate) save.settings.encounterRate = action.rate;
++      break;
+     case 'text': save.settings.text = action.size; break;
+     case 'pace': save.settings.pace = action.pace; break;
+     case 'talk': save.settings.talk = action.mode; break;
+diff --git a/src/save/schema.ts b/src/save/schema.ts
+index f5e2cf50..82001703 100644
+--- a/src/save/schema.ts
++++ b/src/save/schema.ts
+@@ -7,7 +7,7 @@ import type { Foe } from '../content/schema.ts';
+ import { NAME_MAX, tidy } from '../engine/names.ts';
+ import { reachFrom } from '../engine/reach.ts';
+ import { volumeFlag } from '../engine/quest.ts';
+-import { defaultSave, SLOTS, SUBJECTS, PACES, SEA_STEPS, TALK_MODES, TEXT_SIZES, type SaveData, type Subject, type SubjectProgress } from './types.ts';
++import { defaultSave, ENCOUNTER_RATES, SLOTS, SUBJECTS, PACES, SEA_STEPS, TALK_MODES, TEXT_SIZES, type SaveData, type Subject, type SubjectProgress } from './types.ts';
+
+ const count = z.number().int().nonnegative();
+ const worn = z.string().nullable();
+@@ -65,7 +65,7 @@ export const saveSchema: z.ZodType<SaveData, z.ZodTypeDef, unknown> = z.object({
+   daily: z.object({ date: z.string(), careXp: count, careBond: count, workXp: count, found: count, practiced: z.array(z.string()), haggled: z.enum(['won', 'lost']).nullable(), rested: z.boolean().default(false) }),
+   settings: z.object({
+     autoSkills: z.boolean().default(true),
+-    encounters: z.boolean().default(true), text: z.enum(TEXT_SIZES).default('medium'), pace: z.enum(PACES).default('line'), talk: z.enum(TALK_MODES).default('normal'),
++    encounters: z.boolean().default(true), encounterRate: z.enum(ENCOUNTER_RATES).default('normal'), text: z.enum(TEXT_SIZES).default('medium'), pace: z.enum(PACES).default('line'), talk: z.enum(TALK_MODES).default('normal'),
+     sound: z.boolean(), reducedMotion: z.boolean(), zhuyin: z.boolean(), time: z.enum(['standard', 'relaxed', 'off']),
+     // 後來才加的設定：舊存檔沒有時補上預設值，不必升版
+     voice: z.boolean().default(true), subtitle: z.enum(['zh', 'both', 'en', 'listen']).default('zh'), sea: z.enum(SEA_STEPS).default('few'),
+diff --git a/src/save/server.ts b/src/save/server.ts
+index e5ada95f..0f281a0c 100644
+--- a/src/save/server.ts
++++ b/src/save/server.ts
+@@ -9,7 +9,7 @@ import { reflex } from '../engine/dragon.ts';
+ import { NAME_MAX, UNNAMED } from '../engine/names.ts';
+ import { apply, SERVER_ONLY, type Content, type GameAction, type Refusal } from './actions.ts';
+ import { parseSave } from './schema.ts';
+-import { defaultSave, PACES, ROOMS, SEA_STEPS, TALK_MODES, TEXT_SIZES, type RoomSlug, type SaveData } from './types.ts';
++import { defaultSave, ENCOUNTER_RATES, PACES, ROOMS, SEA_STEPS, TALK_MODES, TEXT_SIZES, type RoomSlug, type SaveData } from './types.ts';
+
+ const text = z.string().min(1).max(80), point = z.tuple([z.number().finite(), z.number().finite()]);
+ const bare = <T extends string>(type: T) => z.object({ type: z.literal(type) });
+@@ -20,7 +20,7 @@ const actionSchema = z.discriminatedUnion('type', [
+   z.object({ type: z.literal('dictate'), id: text, text: z.string().max(80) }),
+   z.object({ type: z.literal('hand'), id: text, text: z.string().max(400), duel: z.boolean().optional() }),
+   z.object({ type: z.literal('autoSkills'), on: z.boolean() }),
+-  z.object({ type: z.literal('voice'), on: z.boolean() }), z.object({ type: z.literal('encounters'), on: z.boolean() }), z.object({ type: z.literal('text'), size: z.enum(TEXT_SIZES) }), z.object({ type: z.literal('pace'), pace: z.enum(PACES) }),
++  z.object({ type: z.literal('voice'), on: z.boolean() }), z.object({ type: z.literal('encounters'), on: z.boolean(), rate: z.enum(ENCOUNTER_RATES).optional() }), z.object({ type: z.literal('text'), size: z.enum(TEXT_SIZES) }), z.object({ type: z.literal('pace'), pace: z.enum(PACES) }),
+   z.object({ type: z.literal('talk'), mode: z.enum(TALK_MODES) }), z.object({ type: z.literal('sea'), step: z.enum(SEA_STEPS) }), z.object({ type: z.literal('overheard'), id: text, version: z.string().max(20) }),
+   z.object({ type: z.literal('bookmark'), key: text, mark: z.object({ q: z.number().int().min(0).max(30), y: z.number().int().min(0).max(999) }).nullable() }), z.object({ type: z.literal('subtitle'), mode: z.enum(['zh', 'both', 'en', 'listen']) }),
+   z.object({ type: z.literal('win'), foe: text, road: z.literal(true).optional() }), z.object({ type: z.literal('look'), look: text }),
+diff --git a/src/save/types.ts b/src/save/types.ts
+index 1d7b1681..a3a40d26 100644
+--- a/src/save/types.ts
++++ b/src/save/types.ts
+@@ -107,6 +107,8 @@ export type TextSize = (typeof TEXT_SIZES)[number];
+ /** 讀對話的方式：一句一句接上來，或一次展開整段 */
+ export const PACES = ['line', 'whole'] as const;
+ export type Pace = (typeof PACES)[number];
++export const ENCOUNTER_RATES = ['rare', 'normal', 'often'] as const;
++export type EncounterRate = (typeof ENCOUNTER_RATES)[number];
+ /** 路上的話多久聽見一次（src/engine/overheard.ts 的 TALK） */
+ export const TALK_MODES = ['quiet', 'normal', 'chatty', 'off'] as const;
+ export type TalkMode = (typeof TALK_MODES)[number];
+@@ -237,6 +239,7 @@ export interface SaveData {
+     };
+     /** 大地圖上會不會遇見失名者的影子（SPEC §2.11） */
+     encounters: boolean;
++    encounterRate?: EncounterRate;
+     /** 換題時由希爾薇和龍選招，依存檔記住上次的選擇。 */
+     autoSkills: boolean;
+     /** 閱讀文字的大小 */
+@@ -305,7 +308,7 @@ export function defaultSave(playerName: string = UNNAMED.player, grade: Grade =
+     visitorLog: [],
+     workXpLog: [],
+     daily: { date: '', careXp: 0, careBond: 0, workXp: 0, found: 0, practiced: [], haggled: null, rested: false },
+-    settings: { sound: true, reducedMotion: false, zhuyin: grade <= 3, time: 'standard', voice: true, subtitle: 'zh', sea: 'few', encounters: true, autoSkills: true, text: 'medium', pace: 'line', talk: 'normal' },
++    settings: { sound: true, reducedMotion: false, zhuyin: grade <= 3, time: 'standard', voice: true, subtitle: 'zh', sea: 'few', encounters: true, encounterRate: 'normal', autoSkills: true, text: 'medium', pace: 'line', talk: 'normal' },
+     sync: { rev: 0, updatedAt: now, deviceId: 'dev', batches: [], book: '' },
+   };
+ }
+diff --git a/src/ui/Settings.tsx b/src/ui/Settings.tsx
+index 72c2a48b..eadeb556 100644
+--- a/src/ui/Settings.tsx
++++ b/src/ui/Settings.tsx
+@@ -33,9 +33,10 @@ export function Settings({ head, save, act, onNovel }: { /** 面板的分頁列
+         <SoundChoice on={settings.sound} onChange={(on) => act({ type: 'sound', on })} />
+         <fieldset><legend>英文配音</legend>{([[true, '開啟'], [false, '關閉']] as const).map(([v, t]) => (
+           <label key={t}><input type="radio" name="voice" checked={settings.voice === v} onChange={() => act({ type: 'voice', on: v })} />{t}</label>))}</fieldset>
+-        <fieldset><legend>路上遇見影子</legend>{([[true, '會'], [false, '不會']] as const).map(([v, t]) => (
+-          <label key={t}><input type="radio" name="encounters" checked={settings.encounters === v} onChange={() => act({ type: 'encounters', on: v })} />{t}</label>))}</fieldset>
+-        <p className="soft">在大地圖上走遠路，偶爾會遇見失名者的影子。可以練習，也可以繞開，不管輸贏，東西都不會少。</p>
++        <fieldset className="wrap"><legend>路上遇見影子</legend>{([['rare', '偶爾'], ['normal', '適中'], ['often', '常常'], ['off', '關閉']] as const).map(([v, t]) => (
++          <label key={v}><input type="radio" name="encounters" checked={(settings.encounters ? settings.encounterRate ?? 'normal' : 'off') === v}
++            onChange={() => act(v === 'off' ? { type: 'encounters', on: false } : { type: 'encounters', on: true, rate: v })} />{t}</label>))}</fieldset>
++        <p className="soft">在大地圖上走一段路，可能會遇見失名者的影子。想練習就點一下，也可以繼續走。停下來休息時，影子不會跑來找你。</p>
+         <fieldset className="wrap"><legend>路上的話</legend>{TALKS.map(([v, t]) => (
+           <label key={v}><input type="radio" name="talk" checked={settings.talk === v} onChange={() => act({ type: 'talk', mode: v })} />{t}</label>))}</fieldset>
+         <p className="soft">在城鎮裡走路的時候，偶爾會聽見旅伴說一兩句話，不用停下來。聽過的都收在手札的「見聞」裡。</p>
+diff --git a/src/ui/useWalk.ts b/src/ui/useWalk.ts
+index b5b5e6d5..63bd2919 100644
+--- a/src/ui/useWalk.ts
++++ b/src/ui/useWalk.ts
+@@ -65,6 +65,11 @@ export function useWalk({ book, tell }: { book: RefObject<Book | null>; tell: (t
+   const inside = useRef(zone);
+   inside.current = zone;
+
++  const enabled = book.current?.save.settings.encounters;
++  useEffect(() => {
++    road.current?.arrive(at.current);
++    if (!enabled) { shadowAt.current = null; setShadow(null); }
++  }, [enabled]);
+   const step = (t: Travel) => {
+     at.current = t.at; meter.travel(t);
+     if (spot.current === 'kingdom' && !hold.on && !document.hidden && book.current?.save.settings.encounters && !attire.resting) {
+diff --git a/tests/chart.smoke.ts b/tests/chart.smoke.ts
+index 5a168151..55b0f803 100644
+--- a/tests/chart.smoke.ts
++++ b/tests/chart.smoke.ts
+@@ -96,3 +96,16 @@ test('上次說到：先說讀到一半的，再說最近寫完的；每份劇
+   expect(beenAway('2026-12-24T21:59:00Z', now)).toBe(true);
+   expect(beenAway('2026-12-25T00:00:00Z', now)).toBe(false);
+ });
++
++test('影子頻率跟著存檔，舊版關閉不會被打開，伺服器驗證可選值', async () => {
++  const { settleBatch } = await import('../src/save/server.ts');
++  const old = defaultSave('測',3), now = new Date('2026-12-27T01:23:00Z');
++  delete old.settings.encounterRate;
++  old.settings.encounters = false;
++  const from = parseSave(old);
++  expect(from.settings).toMatchObject({encounters:false, encounterRate:'normal'});
++  const batch = (rate:string) => ({id:'試走', actions:[{type:'encounters',on:true,rate}]});
++  const saved = settleBatch(from,batch('often'),now,content).save;
++  expect(parseSave(saved).settings).toMatchObject({encounters:true, encounterRate:'often'});
++  expect(() => settleBatch(from,batch('invalid'),now,content)).toThrow();
++});
