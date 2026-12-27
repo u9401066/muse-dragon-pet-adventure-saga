@@ -3,11 +3,11 @@
  * 檢查來源網址還打不打得開：bun run links（docs/truth.md）
  * 手動或出版前才跑，不放進提交檢查。每個網站同時只開一個、隔一下再開下一個；結果寫進 docs/links.md。
  *   bun run links                 全部檢查一次
- *   bun run links again           只重查上次沒有過的（上次的結果在 dist/links.json）
+ *   bun run links again           只重查上次沒有過的（每一個網址的結果記在 data/links.json，要一起提交）
  *   bun run links nps.gov m5-     只查網址或出處含有這些字的，其他沿用上次的結果
  */
 import { lookup } from 'node:dns/promises';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { citedIn } from './cited.ts';
 
@@ -15,7 +15,7 @@ const LIMIT = { /** 同時開幾個網站 */ sites: 8, /** 同一個網站，兩
 /** ok 打得開；dead 找不到這一頁、網域不見了，要換；look 不讓程式看、太慢或怪怪的，要請人打開看一眼 */
 type State = 'ok' | 'dead' | 'look';
 interface Found { state: State; why: string }
-const KEPT = 'dist/links.json';
+const KEPT = 'data/links.json';
 
 const rest = (ms: number) => new Promise((r) => { setTimeout(r, ms); });
 const get = (url: string) => fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(LIMIT.wait), headers: { 'User-Agent': 'Mozilla/5.0 (compatible; link-check/1.0)', 'Accept-Language': 'zh-TW,zh;q=0.9,en;q=0.7' } });
@@ -81,7 +81,8 @@ if (import.meta.main) {
   for (const u of todo) { const h = new URL(u).hostname; byHost.set(h, [...(byHost.get(h) ?? []), u]); }
   const sites = [...byHost].sort((a, b) => b[1].length - a[1].length);
   let n = 0;
-  const keep = () => { mkdirSync('dist', { recursive: true }); writeFileSync(KEPT, JSON.stringify(found, null, 1)); };
+  /** 一個網址一行，照字母排，改了哪幾個看得出來；已經不用的不留 */
+  const keep = () => writeFileSync(KEPT, `{\n${Object.keys(found).filter((u) => all.has(u)).sort().map((u) => `${JSON.stringify(u)}: ${JSON.stringify(found[u])}`).join(',\n')}\n}\n`);
   const tell = (u: string, f: Found) => { found[u] = f; n++; if (f.state !== 'ok') console.log(`${n}/${todo.length} ${f.state === 'dead' ? '✗' : '？'} ${f.why}　${u}`); };
   console.log(`要查 ${todo.length} 個網址，${sites.length} 個網站`);
   await Promise.all(Array.from({ length: LIMIT.sites }, async () => {

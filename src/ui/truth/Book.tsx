@@ -3,9 +3,10 @@ import { useEffect, useRef, useState } from 'react';
 import { gentleText } from '../../../assets/gentle/display.ts';
 import truthJson from '../../content/truth.json';
 import type { Truth } from '../../content/truth.ts';
-import { shelf } from '../../engine/truth.ts';
+import { booksFor, shelf } from '../../engine/truth.ts';
 import type { SaveData } from '../../save/types.ts';
-import { needPacks, savePacks } from '../packs.ts';
+import { readings } from '../content.ts';
+import { bankOf, needPacks, savePacks } from '../packs.ts';
 import type { Reader } from './doors.tsx';
 import { type Place, places, slipsAt } from './slips.ts';
 import { Sources } from './Sources.tsx';
@@ -23,7 +24,10 @@ const One = ({ t }: { t: Truth }) => <details className="fact"><summary><b>{gent
   {t.sources.length ? <><h4>從哪裡查來的</h4><Sources list={t.sources.map(({ from, ...s }) => ({ ...s, name: from }))} /></> : <p className="soft">這一條全部是編的，所以沒有來源。</p>}</details>;
 
 function World({ progress, every }: { progress: Progress | null; every: boolean }) {
-  return <>{shelf(ALL, progress, every).map(({ grade, list, left }) => <section key={grade}><h3>{GRADE[grade]}</h3>
+  /** 有幾條要讀完書庫的短文才出現，那一包可能還沒下載。拿不到就先算在「還有幾條」裡 */
+  const [, ready] = useState(false);
+  useEffect(() => { if (every || !progress) return; let on = true; void needPacks(booksFor(ALL, progress).map(bankOf)).then(() => { if (on) ready(true); }, () => undefined); return () => { on = false; }; }, [every, progress]);
+  return <>{shelf(ALL, progress, every, readings).map(({ grade, list, left }) => <section key={grade}><h3>{GRADE[grade]}</h3>
     {list.map((t) => <One key={t.id} t={t} />)}
     {left > 0 && <p className="soft">{list.length ? '還有' : '有'} {left} 條，讀到那裡才會出現。</p>}</section>)}</>;
 }
@@ -56,8 +60,8 @@ function Slips({ save, every }: { save: SaveData | null; every: boolean }) {
 export default function Book({ save, who, onClose }: { save: SaveData | null; who: Reader; onClose: () => void }) {
   const [every, setEvery] = useState<boolean | null>(who === 'child' ? false : null), [tab, setTab] = useState<'world' | 'slips'>('world');
   const head = useRef<HTMLHeadingElement>(null), page = useRef<HTMLDivElement>(null);
-  // 打開時停在標題，闔上就回到剛才按的那一顆
-  useEffect(() => { const from = document.activeElement as HTMLElement | null; head.current?.focus({ preventScroll: true }); return () => { if (from?.isConnected) from.focus({ preventScroll: true }); }; }, []);
+  // 打開時停在標題，闔上就回到剛才按的那一顆。從設定頁來的，那一頁會整頁重開，原來的按鈕已經不在了，要等它排好再找同一顆
+  useEffect(() => { const from = document.activeElement as HTMLElement | null; head.current?.focus({ preventScroll: true }); return () => { if (from?.isConnected && from !== document.body) from.focus({ preventScroll: true }); else setTimeout(() => document.querySelector<HTMLElement>('[data-truth]')?.focus()); }; }, []);
   useEffect(() => { page.current?.scrollTo(0, 0); }, [tab, every]);
   return <section className="sheet truth" role="dialog" aria-modal="true" aria-labelledby="truth-head"><Style />
     <header><button type="button" className="quiet" data-back onClick={onClose}>闔上</button><h2 id="truth-head" ref={head} tabIndex={-1}>真的有這種事</h2></header>
