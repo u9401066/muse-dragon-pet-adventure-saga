@@ -5980,3 +5980,58 @@
 | `map/wheel055/salt2.webp` | 海水又漫過岩石，白邊不見了。 | 640×320 WebP | 57682 | `de003a2dc74c62e6c16ba94d4684d5538f37ae15e45638e93a50f6179d0544f0` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
 | `map/wheel055/nets0.webp` | 一格格網眼中間有幾條斷線，露出一個大洞。 | 640×320 WebP | 61810 | `95fa9df471afb6f6471600414cb960e2368b578b5ddebe13d840a9c0e61592bc` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
 | `map/wheel055/nets2.webp` | 削好的木片放在漁網旁，寬度剛好是一格。 | 640×320 WebP | 54896 | `68a84fc28b904f63ef7d050daae4063c60b98f42ef9a2b1c46c8f65b3ff8fd07` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
+
+## 四、六年級的食物與龍巢擺設（48 件）
+
+原創美術使用 OpenAI ImageGen，分切、透明邊界與 WebP 編碼使用 Sharp，交由遊戲依物品代號登記。
+
+| 檔案 | 名稱 | 尺寸與格式 | 位元組 | SHA-256 | 畫面 |
+|---|---|---|---:|---|---|
+| `items/item-pit-rice-ball.webp` | 酸菜糯米飯糰 | 256×256 WebP | 18368 | `7fac8eb3e879d270bae2598ac35c161b14b5522ae3b53cce2177b0fef372ac3c` | 拳頭大的糯米飯糰，咬了一口，露出酸菜、蘿蔔乾和炸得金黃的脆條，用竹葉托著 |
+| `items/item-gold-squash-threads.webp` | 金瓜炒米絲 | 256×256 WebP | 20956 | `8f94973a10c9eaa38984da60bdefe036029cc8eaab0888dd80655a2863e47c0d` | 木盤裡一座金黃色的細米絲，拌著南瓜絲，邊上幾塊焦脆的鍋底，冒熱氣 |
+| `items/item-shivering-bean-curd.webp` | 抖抖豆凍 | 256×256 WebP | 16700 | `f148f0178a1ab8b72edf33e632d19c4d49c334c98c0fdf90d377f1fd4faccb27` | 陶碗裡雪白滑嫩的豆凍，淋琥珀色薑糖水，上面一匙煮軟的花生，表面微微晃動 |
+| `items/item-seven-small-buckets.webp` | 七個小水桶 | 256×256 WebP | 11668 | `6c4606564a86fdb7b682271d4dfc91003c1ec56bef7b7642e2371a69bf8d8d44` | 橫木上八個鉤子，掛七個小木桶，最右邊的鉤子空著，桶身有一到七道刻痕 |
+| `items/item-open-bamboo-birdhouse.webp` | 沒有門的竹鳥屋 | 256×256 WebP | 21202 | `22a614e65b015f602f95ef1ffd99531f0c4764b952e4d362c2e64572fbd097e8` | 圓頂竹編鳥屋，竹絲細密，正面是沒有門的圓洞，裡面鋪一點乾草，沒有鳥 |
+| `items/item-red-brick-stove.webp` | 紅磚小灶 | 256×256 WebP | 20234 | `e75b2abf5b3bff285e5a2ef3216a0490f7736f170acab3f34d8be371a0e8cd51` | 紅磚砌的小灶，拱形灶口裡有橘色火光，上面放一個小陶鍋，灰縫不太整齊 |
+| `items/item-brown-ginger-cake.webp` | 黑糖薑糕 | 256×256 WebP | 20106 | `7491643e2a171860f19e7a26918c2b61f6cf0101df89a629a6c56242156599d4` | 切成方塊的深褐色蒸糕，表面油亮有氣孔，旁邊兩片薑 |
+| `items/item-oyster-thread-soup.webp` | 蚵仔細麵湯 | 256×256 WebP | 20396 | `881d638040ed6d06f80842438881c03866d94aa3f3c29952bc89fa80bd78c885` | 粗陶碗裡濃稠的褐色細麵湯，五六顆飽滿的蚵仔，一點蒜泥和綠葉，冒熱氣 |
+| `items/item-longest-night-balls.webp` | 長夜圓子湯 | 256×256 WebP | 17952 | `23fabcdc637f6d1b7d3c5a02b8a36640a355eef2b52a70cb887812c28039b2f6` | 紅豆甜湯裡紅白兩色的小圓子，其中一顆捏了兩個小耳朵，木匙放在碗邊 |
+| `items/item-bottled-evening-bell.webp` | 瓶子裡的晚鐘號 | 256×256 WebP | 11414 | `571fa2d717519873daf28568ade274e03f308c744f864cfea2b23660f00fe29d` | 橫放的透明玻璃瓶，裡面一艘紅色小燈船，船中央有一盞燈和一口鐘，瓶塞是軟木 |
+| `items/item-wave-iron-window.webp` | 浪花鐵窗 | 256×256 WebP | 23278 | `be0c9358bee821803bd6688c09cb211a96d9ad6a9e17df948a2e8bc35fb2854a` | 白漆鐵條彎成浪花、兩條魚和一隻海鷗的窗格，地上有同樣形狀的影子 |
+| `items/item-rocking-lightship.webp` | 會搖的小燈船 | 256×256 WebP | 17706 | `775585e8db9987687ce9332c35069b600c17010290f33a8f3d53db63c82e7a22` | 搖椅底座的紅色木頭小船，中間一根矮燈柱，船裡鋪藍白條紋軟墊 |
+| `items/item-radish-omelette.webp` | 蘿蔔乾煎蛋 | 256×256 WebP | 18870 | `31ce268a40a1d9e4e33a347936375ac61bb640cac84f2c83818ff216b11ef601` | 平底鍋裡金黃色厚煎蛋，邊緣焦脆，看得見褐色蘿蔔乾粒，正在翻面 |
+| `items/item-dimple-rice-cake.webp` | 凹肚子米糕 | 256×256 WebP | 19478 | `9b1394afef12d6ecdd7a4568849214be586e4e2f6ae4f3cbb3d87a21fe86631f` | 小陶碗裡白色蒸米糕，中央凹窩裝著醬汁和炒香的碎肉，旁邊一支竹片 |
+| `items/item-see-through-wrap.webp` | 透光薄餅捲 | 256×256 WebP | 17030 | `cbc1464cc08e6ee69043d63f51f39fb30dc1c9eef5e2455099dbba757cb7d541` | 薄到透光的白餅皮捲成筒，斜切，露出豆芽、蛋絲、紅蘿蔔絲和花生糖粉 |
+| `items/item-offcut-pinwheel.webp` | 紙邊小風車 | 256×256 WebP | 14846 | `607d0536bb169aaa3f6b7fda6d1a98643fff0c9e8544527e6c1cef851f702c3e` | 羊皮紙邊摺的四葉風車，葉片上有零碎墨跡，插在細木棍上，做轉動的樣子 |
+| `items/item-tiny-receipt-box.webp` | 小收條箱 | 256×256 WebP | 16752 | `f18182a0c3e51d9a6acfb75b7854d5b7bc43ab807ca8b272a54fc34d65f99a89` | 小木箱，蓋子半開，側面的縫吐出一條空白紙條，箱子有四隻短腳 |
+| `items/item-bark-paper-screen.webp` | 樹皮紙小屏風 | 256×256 WebP | 21424 | `cdb360e87385b68ff3f9fd888eca96fcbd8ae2d5c97e0366d72c2a6ab2898f9d` | 三扇小屏風，紙面看得見一絲絲樹皮纖維，後面有暖光透過來，木框深棕 |
+| `items/item-basin-goat-milk.webp` | 盆裝熱羊奶 | 256×256 WebP | 15800 | `3adb5b7f9d379950fe92ae0571fbad494b4c7d4ada7197630cfc02dc9c2caa55` | 矮寬的木盆裝滿熱羊奶，表面一層皺皺的奶皮，盆邊有一圈小齒痕，冒熱氣 |
+| `items/item-dried-yam-porridge.webp` | 番薯絲熱粥 | 256×256 WebP | 16638 | `b2f967e9ae997718cbc8d26efa5045c1db3ecadc3e414ed942fdbbc2a9298a9a` | 大陶碗裡濃稠白粥，混著金黃色番薯絲，木湯匙直直站在裡面 |
+| `items/item-smiling-steamed-cake.webp` | 會笑的蒸糕 | 256×256 WebP | 15986 | `fb66c7fb33cee2dff71e353725302b1052cccbc6426879bf0ddb61d73f6ffccf` | 淺褐色圓蒸糕，頂上裂成三瓣，像咧開嘴，墊一片葉子，不要畫眼睛 |
+| `items/item-mussel-shell-mobile.webp` | 河蚌殼吊飾 | 256×256 WebP | 16820 | `0144a2a8c16bd463e95febdc7512797bd1c848c9239e1238a7107a4fe645a172` | 圓形木枝垂下長短不一的河蚌殼，內側有珍珠彩光，旁邊幾點彩虹光斑 |
+| `items/item-big-flower-quilt.webp` | 大花布棉被 | 256×256 WebP | 21766 | `ec7f8a8a868fde40dfb7cf32b130370c154a8469ac6bddfb8ebae3d84c51e989` | 大紅底、粉白大花與綠葉的厚棉被，摺起一角，下面鼓起一小團，露出一點白羊毛 |
+| `items/item-wool-cloud-bed.webp` | 羊毛雲朵床 | 256×256 WebP | 15704 | `a162180ad655889c8b49a621573e592027fa5813d0546af02b72a681b0512eb0` | 蓬鬆羊毛堆成雲朵形的床，矮木床頭掛一塊空白小木牌，中間有淺淺的凹洞 |
+| `items/item-toasted-flour-paste.webp` | 炒麥糊 | 256×256 WebP | 17020 | `22182876c2903b8134e681d7399303375d96a3182a3131feca2770157b14b504` | 厚陶碗裝著茶褐色的濃糊，表面光亮冒熱氣，碗邊有一圈喝過的痕跡，旁邊放木匙 |
+| `items/item-three-pot-ladle-soup.webp` | 湯棚三鍋湯 | 256×256 WebP | 19188 | `705b7589ec830b63c840a1d17e0175a0b17fc3013e71503e92176c90fa1f7c86` | 木碗裝著濃湯，看得見芋頭塊、香腸片和一大塊橘色南瓜，湯面有油光 |
+| `items/item-malt-flake-cake.webp` | 麥芽酥餅 | 256×256 WebP | 19512 | `149c132554cb2349dd67776b32826c710d257ff067bc32f3785d3ce411923e5f` | 圓形酥餅，從中間掰開，餅皮一層一層很薄，中間的麥芽糖拉出金色的絲，盤子裡有碎屑 |
+| `items/item-big-round-sieve.webp` | 大圓竹篩 | 256×256 WebP | 23172 | `f6e337cf38e132edff047c63e0ebabf35bcf7bac464c6b46583778009b94a29e` | 寬邊大圓竹篩，細竹條交錯編成方格，邊框用藤皮綁緊，微微有手工的不整齊。大小夠幼龍蜷著躺 |
+| `items/item-whelp-scale.webp` | 幼龍的小天平 | 256×256 WebP | 16064 | `2f4e8f407fd22a6a1e8b754c2a00ed84a47e6754f7b282356c4dd1832b1fcaa9` | 木柱小天平，兩個黃銅小盤，左盤空空只留一點紅色果汁，右盤放著一小堆麥粒，沉到底 |
+| `items/item-eleven-town-wall.webp` | 十一鎮燈牆 | 256×256 WebP | 18206 | `d7f6c74604d8d0710ba308334a221b64e11d0719f2e9a5385e4c0789cfffd206` | 灰石砌成的迷你城牆，微微彎成弧形，十一個拱形小洞，其中三個點著蠟燭，石頭顏色各不相同 |
+| `items/item-jumping-chestnut-cake.webp` | 跳栗餅 | 256×256 WebP | 21214 | `bc23c697a6110850bf33b86bfc96f974ef342647b38af31b333aea6af8989012` | 圓鼓鼓的金黃煎餅，邊緣焦脆，咬開一口露出淡黃色栗子泥，冒著熱氣，墊著一片大葉子 |
+| `items/item-seared-radish-cake.webp` | 煎得赤赤的蘿蔔糕 | 256×256 WebP | 21078 | `2e674dcfdeb4bff26456bb729313fca8837436663defc0611f7982133c6ea6e9` | 三片厚厚的白色方糕，兩面煎成焦黃色，切面看得見蘿蔔絲，鐵盤上還有一點油泡 |
+| `items/item-black-herb-jelly.webp` | 黑草熱凍 | 256×256 WebP | 18494 | `ac75a8d2f807a9236945f5c9a7a8a991a88fa4edd2f218236eddc647a4c5384e` | 陶碗裝著黑得發亮的熱湯，上面浮著花生、紫色芋頭塊和幾顆小圓子，冒白煙，碗邊已經有一圈凍起來 |
+| `items/item-dragon-barrel.webp` | 裝龍的木桶 | 256×256 WebP | 22432 | `d5e6ce10a9531057790b6169cbfadf45728ac065f6d325f103e6bb14c0353d68` | 矮胖的木桶，鐵箍有一點歪，桶板間看得見細縫，裡面鋪著舊毯子 |
+| `items/item-attic-hoist.webp` | 閣樓吊籃 | 256×256 WebP | 19670 | `0ecf04750998171e4c222956a6e9568d163b51184c55dd2e5371583d2be8ea49` | 木梁上掛一個有溝的木滑輪，繩子垂下一個方形藤籃，籃裡放著一塊餅乾，旁邊有綁繩的木樁 |
+| `items/item-eight-wind-chime.webp` | 八方小風鈴 | 256×256 WebP | 15382 | `2e0a622be72f9aac2d069767f0a6404607b5a30c3af5f573df26b5074f90058b` | 八角木架，每個角垂下一個小銅鈴，其中一個鈴綁著藍線當北方，中間掛一顆木星星 |
+| `items/item-midnight-bean-gruel.webp` | 半夜的豆子粥 | 256×256 WebP | 19356 | `a2e7df867687a2a35a81f90c90d13b11cf23586cf8c8b1a26cd3dac2c0ed5e2d` | 小陶鍋裝著稠稠的紅豆米粥，旁邊的木鍋蓋上放著五顆豆子，一支木勺，一盞快燒完的燈 |
+| `items/item-open-book-bun.webp` | 翻開的夾肉包 | 256×256 WebP | 18350 | `0661fabb73b0382a60b2dd1b4ac74baa2788ad2872cc615733326bb61ed3d0a2` | 白色扁圓蒸餅對摺，夾一塊油亮的醬色燉肉、切碎的酸菜和花生粉，香菜一小片，冒熱氣，放在小木板上 |
+| `items/item-rubbed-seed-jelly.webp` | 搓出來的涼凍 | 256×256 WebP | 18090 | `13e8cd26ec3dc18aa591bab197c3a56e0c02dfc8ff90de17c6c6283cfc9b1bab` | 玻璃碗裡是淡金色的透明軟凍，切成不規則的塊，淋蜂蜜，放一片檸檬，旁邊有一個裝籽的小布包 |
+| `items/item-hatching-nest.webp` | 孵蛋中草窩 | 256×256 WebP | 21700 | `e250741cbee22f0ddbe762b6c37becc86b13bec5a91588f39a3bce35b301ab15` | 稻草編的大圓窩，邊緣插著幾根雞毛，前面掛一塊歪歪的木牌（字由程式另加，牌面留白） |
+| `items/item-lying-read-lamp.webp` | 躺著用的讀書燈 | 256×256 WebP | 15944 | `0dfdbc3fdc4923f708153806ccae4d1398a476d07da7c02e86deeff178c14bdf` | 黃銅檯燈，三節可以彎的燈臂，燈罩是貝殼片，底座是一疊書的形狀，燈臂上夾著一根羽毛書籤 |
+| `items/item-flower-tile-desk.webp` | 花磚小書桌 | 256×256 WebP | 20014 | `183b48d9134fd3981281789b63519cfac84127cce364c7b8e6a8f63a426df940` | 矮木書桌，桌面鑲六塊彩釉花磚，桃紅、草綠、湖藍的花果圖案，每塊不一樣，右下角那塊上下顛倒，有一塊補過裂痕 |
+| `items/item-halfway-mung-soup.webp` | 半樓綠豆湯 | 256×256 WebP | 20360 | `9624aae9fef3e3e2efc7a5c96a7449a57fa29b1f5c3e5306e5e9526df49a0537` | 大陶碗裝著涼的綠豆湯，綠豆開花，湯色淡綠，碗外結著水珠，放在石階上，旁邊一支長柄勺 |
+| `items/item-fish-belly-congee.webp` | 魚肚鹹粥 | 256×256 WebP | 17138 | `546fd1661590ebd52c147f8fb4cc0eb9a300a958497de8c6cec6d1b81713137b` | 深碗裝著清粥，上面一大片銀皮白肉的魚肚，油光發亮，撒蔥花和胡椒，旁邊放一個小碟子裝挑出來的魚刺 |
+| `items/item-puffed-yam-balls.webp` | 炸番薯胖圓 | 256×256 WebP | 20024 | `5a3cdf8a7d212b89df35e968fb67438f0e7ea6b9c2b4dbe15b826f6147d6de0f` | 一紙袋金黃色的炸圓球，表面光滑有小泡，有一顆咬開，裡面是空的，橘黃色薄皮 |
+| `items/item-four-maker-chair.webp` | 四種腳的椅子 | 256×256 WebP | 17518 | `c7f2cd884f5bbe1b6392ad294c9b8c97239186d1378263a93534aeec3bf48794` | 木頭小扶手椅，四隻腳形狀都不同：一隻圓、一隻方、一隻有螺旋、一隻刻了魚，微微歪向一邊 |
+| `items/item-coral-low-wall.webp` | 洞洞石小矮牆 | 256×256 WebP | 24488 | `3125157fe4bed041ae5b4ff4d62707140474e2b74dcfb3f903013703845ba5e3` | 白灰色珊瑚石疊成的弧形矮牆，石頭滿是小孔，縫裡長一棵小青菜，圍起來的地方鋪著草蓆 |
+| `items/item-old-lantern-nightlight.webp` | 舊燈罩夜燈 | 256×256 WebP | 16838 | `10e253963030acb9eb25c502a07d8cff28535fc813174aa1ffb7fe0cdc3ab667` | 大型多面玻璃燈罩，銅框有海水鏽痕，一格玻璃有細裂紋，用鉛條補過。裡面一根小蠟燭，光斑灑開 |
