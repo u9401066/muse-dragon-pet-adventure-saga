@@ -3,7 +3,7 @@ const pages = [
   'ch-g0-last-line a08 b01 b03 b13 t00 t01',
   'ch-g3-eleventh-chime d10 h11 k03 k12 t01 t02 t03',
   'ch-g3-harbor-bowl g01 k01 n05 t01 t02 t03 x01 y01',
-  'ch-g3-millstone-wall n02 n08 n10 n12d n13d t01',
+  'ch-g3-millstone-wall n02 n05 n08 n10 n12d n13d p01 t01',
   'ch-g3-missing-sign c01 m05 s01 t01 t02 t03 t04 t05 x01 y01',
   'ch-g3-never-out c10 e06 h08 t01 t02 t03',
   'ch-g4-clean-paper t01',
