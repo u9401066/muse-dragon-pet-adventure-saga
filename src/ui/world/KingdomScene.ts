@@ -6,6 +6,8 @@ import { Shadows } from '../../../assets/map/route-depth/shadows.ts';
 import { routeWeight } from '../../../assets/maps/route-land/route.ts';
 /** 王國：五個大區、海岸與王畿連成一片，每區從這頭走到那頭約五分鐘（docs/world-map.md） */
 import { Halo } from './halo.ts';
+import { Clouds } from './fx/clouds.ts';
+import { pace } from './fx/level.ts';
 import Phaser from 'phaser';
 import { Trail as GroundTrail } from '../../../assets/map/atlas/Trail.ts';
 import { align, mayPass, onBridge, walking } from '../../../assets/map/crossings070/bridges.ts';
@@ -40,6 +42,7 @@ export class KingdomScene extends Phaser.Scene {
   private ripples = new Ripples();
   private shimmer!: Phaser.GameObjects.Graphics;
   private air!: Phaser.GameObjects.Graphics;
+  private clouds: Clouds | null = null;
   private biome = 5;
   private near: PlaceMark | null = null;
   private spot = -1;
@@ -87,6 +90,7 @@ export class KingdomScene extends Phaser.Scene {
     this.party.interest = () => this.country.interest(this.party.dragon);
     this.shimmer = this.add.graphics().setDepth(-8);
     this.air = this.add.graphics().setDepth(89980).setScrollFactor(1);
+    this.clouds = still ? null : Clouds.make(this, 89985);
     this.boat = this.add.image(0, 0, 'boat').setOrigin(0.5, 0.85).setScale(0.3).setVisible(false);
     // 新增的見聞共用一圈提示，走到附近才亮。每幀不再逐一更新 68 圈。
     this.roadside = new Halo(this, 'folk', 48, still);
@@ -190,6 +194,7 @@ export class KingdomScene extends Phaser.Scene {
     this.party.moveTo(p.x * S, p.y * S, dt, hold.on);
     this.compose(false);
     this.daylight.update(delta, this.party, hold.on);
+    this.clouds?.update(dt, hold.on, this.daylight.light);
     const ground = realm.ground(p.x, p.y), sea = ground === 'b';
     this.groundTrail?.update(this.party.x, this.party.y, ground, dt);
     if (!sea && (this.stepped += went * S) > CYCLE.hero / 2) { this.stepped %= CYCLE.hero / 2; emit('step', onBridge(realm,p.x*S,p.y*S)?.gate.material ?? (ground === '=' ? 'stone' : 'grass')); }
@@ -232,7 +237,7 @@ export class KingdomScene extends Phaser.Scene {
     this.roadside.update((art?.[0] ?? 0) * S, (art?.[1] ?? 0) * S, (art?.[1] ?? 0) * S - 40, true, !!art, time);
     if (mark !== this.mark) emit('mark', (this.mark = mark));
     emit('travel', { ...latLon(realm.k, [p.x, p.y]), terrain: NAMES[ground] ?? '岸邊', at: [p.x, p.y] });
-    emit('fps', this.game.loop.actualFps);
+    emit('fps', this.game.loop.actualFps); pace(this.game.loop.actualFps);
   }
 
   /** 水面的短波與空中的飛絮：以世界座標取樣，鏡頭移動時不會跟著跑 */

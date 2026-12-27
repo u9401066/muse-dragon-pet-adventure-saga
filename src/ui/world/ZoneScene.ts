@@ -58,6 +58,8 @@ import { restPose } from '../../../assets/map/folk066/routine.ts';
 import { sun } from '../../../assets/map/daylight/sun.ts';
 import { requestWalk, standingView } from '../../../assets/map/folk066/originals.ts';
 import { loadImage } from './figures.ts';
+import { pace } from './fx/level.ts';
+import { TownWater } from './fx/water.ts';
 import { Blank, CYCLE, face as turnFigure, footShade, Pace, Party, stature } from './walker.ts';
 
 /** 鎮上現在的樣子；劇情走完一段、對手復名以後換上 */
@@ -106,6 +108,7 @@ export class ZoneScene extends Phaser.Scene {
   private daylight: Outdoors | null = null;
   private localLight?: StreetLight;
   private motion: StreetMotion | null = null;
+  private water: TownWater | null = null;
   private sunShadows: Shadows | null = null;
   private blank: Blank | null = null;
   private actors: Actor[] = [];
@@ -188,6 +191,7 @@ export class ZoneScene extends Phaser.Scene {
     })).setOrigin(0).setScale(.5).setDepth(-10);
     else this.lawn(map);
     this.motion = room || data.still ? null : new StreetMotion(this, map);
+    this.water = room || data.still ? null : TownWater.make(this, map);
     this.sunShadows = !room && pieces[map.id] ? new Shadows(this, () => this.daylight!.light) : null;
     if (this.sunShadows) for (const item of dressBanks(this, map)) {
       this.tinted.push(item);
@@ -245,6 +249,7 @@ export class ZoneScene extends Phaser.Scene {
     this.clearAir = undefined;
     this.streetAir(lights, W, H);
     this.daylight = room ? null : new Outdoors(this, data.still, this.party, lights, map.id, map);
+    if (this.daylight) this.daylight.bodies = [this.party.hero, this.party.guide, this.party.dragon];
     this.frame(W, H, !!room);
     if (room) mountRoom(this, map, room, dpr, HUD_TOP, below());
     else if (this.daylight) this.daylight.setHorizon(mountVista(this, map, dpr, props));
@@ -846,6 +851,7 @@ export class ZoneScene extends Phaser.Scene {
     this.air.update(time, dt, this.daylight?.update(delta, party, held));
     this.localLight?.update(dt, held);
     this.motion?.update(time, dt, p.x, p.y, this.d.restored);
+    if (this.water && this.daylight) this.water.update(dt, held, this.daylight.light, this.daylight.gleams());
     if (this.busy) return;
     if (this.owed) { const now = this.owed; this.owed = null; return this.refresh(now); }
     // 走到房間門口的最外緣，直接走出去
@@ -868,7 +874,7 @@ export class ZoneScene extends Phaser.Scene {
     const best = this.closest(p.x, p.y);
     if (this.walk && best?.id === this.walk.target) this.stopWalk();
     if (best !== this.near) emit('near', (this.near = best));
-    emit('fps', this.game.loop.actualFps);
+    emit('fps', this.game.loop.actualFps); pace(this.game.loop.actualFps);
   }
 
   /** 腳下的聲音：木地板與橋是木頭，石板與卵石是石頭，其餘是草與泥 */

@@ -162,6 +162,7 @@
 | 文件 | 內容 |
 |---|---|
 | [codex-tasks.md](codex-tasks.md) | 給 Codex 的工作包，先看這一份 |
+| [audit-engine.md](audit-engine.md) | 效能量測、引擎功能清單、畫面效果的做法與路線圖 |
 | [art-tasks.md](art-tasks.md) | 最早的美術任務單 |
 | [production-list.md](production-list.md) 🔒 | 製作總表：怪物、塔主、場景、人物 |
 | [scene-list.md](scene-list.md) 🔒 | 劇情插圖清單 |

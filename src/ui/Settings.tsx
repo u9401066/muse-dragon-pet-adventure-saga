@@ -7,6 +7,7 @@ import { PACING, SIZES } from './desk.ts';
 import { SoundChoice, TimeChoice } from './Title.tsx';
 import { GentleChoice } from '../../assets/gentle/Control.tsx';
 import { SkyChoice } from '../../assets/map/daylight/SkyChoice.tsx';
+import { RichChoice } from './world/fx/RichChoice.tsx';
 import { voice } from './voice.ts';
 import { readAll } from '../engine/novel.ts';
 import { Credits } from './Credits.tsx';
@@ -30,6 +31,7 @@ export function Settings({ head, save, act, onNovel }: { /** 面板的分頁列 
         <TimeChoice value={settings.time} onChange={(mode) => act({ type: 'time', mode })} />
         <GentleChoice />
         <SkyChoice />
+        <RichChoice />
         <SoundChoice on={settings.sound} onChange={(on) => act({ type: 'sound', on })} />
         <fieldset><legend>英文配音</legend>{([[true, '開啟'], [false, '關閉']] as const).map(([v, t]) => (
           <label key={t}><input type="radio" name="voice" checked={settings.voice === v} onChange={() => act({ type: 'voice', on: v })} />{t}</label>))}</fieldset>

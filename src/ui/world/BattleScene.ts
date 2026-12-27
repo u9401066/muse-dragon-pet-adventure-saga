@@ -21,6 +21,7 @@ import { bladeClip, battleBackdrop, battleScale, foeMeasure, foeSkin, bodyPiece,
 import { canvas, INK, WASH } from './ink.ts';
 import { spell, warmSpells } from '../../../assets/battle/spells/paint.ts';
 import { chainLight } from '../../../assets/battle/trials/light.ts';
+import { breathe, rise } from './fx/ember.ts';
 import { stream } from '../../../assets/battle/stream.ts';
 import { armorFor, type Armor } from '../../../assets/battle/worn/armor/atlas.ts';
 import { fitBattle, thread } from '../../../assets/battle/worn/thread.ts';
@@ -535,13 +536,15 @@ export class BattleScene extends Phaser.Scene {
     // 只有本命合擊才附帶法術。主氣息畫在對手身邊，副氣息若有回春，另在我方冒芽。
     const layers = (gifts ? airs : []).filter((air, i) => i === 0 || air === 'wood')
       .map(air => spell(this, air, this.m, this.w, this.h * .93, this.sylvie.img, { x: this.foe.x, y: this.mid(this.foe) }));
-    stream(this, particles, this.m, this.d.vigor, combo, this.foe.x, this.mid(this.foe), () => {
+    const mouthAt = () => {
       const mouth = img.texture.key.endsWith('-breath');
       const dx0 = mouth ? (this.mouth[0] * unit - img.displayOriginX) * img.scaleX : 0;
       const dy0 = mouth ? (this.mouth[1] * unit - img.displayOriginY) * img.scaleY : -this.dragon.tall * .76;
       const c = Math.cos(img.rotation), s = Math.sin(img.rotation);
       return { x: img.x + dx0 * c - dy0 * s, y: img.y + dy0 * c + dx0 * s };
-    }, {
+    };
+    if (airs[0]) breathe(this, airs[0], mouthAt, { x: this.foe.x, y: this.mid(this.foe) }, this.m, combo);
+    stream(this, particles, this.m, this.d.vigor, combo, this.foe.x, this.mid(this.foe), mouthAt, {
       step: t => { for (const layer of layers) layer?.step(t); },
       destroy: () => { for (const layer of layers) layer?.destroy(); },
     });
@@ -778,5 +781,6 @@ export class BattleScene extends Phaser.Scene {
     this.tweens.add({ targets: whole, alpha: 1, duration: 1100 });
     this.tweens.add({ targets: img, alpha: 0, delay: 200, duration: 900 });
     this.burst(this.foe.x, this.mid(this.foe), 0xe2a33a, 30, 140);
+    rise(this, { x: this.foe.x, y: this.foe.y }, Math.min(this.h * .4, (this.foe.y - this.mid(this.foe)) * 2));
   }
 }
