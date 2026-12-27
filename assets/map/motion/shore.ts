@@ -1,7 +1,7 @@
 import type Phaser from 'phaser';
 import type { Zone } from '../../../src/content/schema.ts';
 import { TILE } from '../../../src/engine/map.ts';
-import { SIDE } from '../horizon/terrain.ts';
+import { SIDE, SOUTH } from '../horizon/bounds.ts';
 import { Reflections, routeWater } from './water.ts';
 import { Brushes } from './brush.ts';
 
@@ -16,7 +16,7 @@ export function shore(zone: Zone) {
   const occupied = new Set(zone.objects.map(o => o.at.join(',')));
   let seed = 8527;
   const rand = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
-  for (let r = 0; r < h + 5; r++) for (let c = -SIDE; c < w + SIDE; c++) {
+  for (let r = 0; r < h + SOUTH; r++) for (let c = -SIDE; c < w + SIDE; c++) {
     const cell = tile(c,r), x = (c+.5)*TILE, y = (r+.5)*TILE;
     const add = (kind: Mark['kind'], dx = 0, dy = 0, bank = 0, wide = false) => {
       marks.push({kind, x: x+dx, y: y+dy, seed: rand(), bank, wide});

@@ -7,6 +7,9 @@ import { canopyShade } from '../horizon/foothills.ts';
 /** 城鎮地貌沿用原始格子。只在建立場景時繪一次，所有道路、門口及任務範圍仍由地圖決定。 */
 import type Phaser from 'phaser';
 import type { Zone } from '../../../src/content/schema.ts';
+import type { Sheetlike } from '../../../src/ui/world/board.ts';
+import { kindOf } from '../../../src/engine/streets.ts';
+import { streetOf } from '../streets/index.ts';
 import { TILE as T } from '../../../src/engine/map.ts';
 import { towns } from './scenery.ts';
 import { masonry } from '../verge/masonry.ts';
@@ -30,8 +33,8 @@ const marks: Record<string, Mark[]> = {
   'sealed-library': [['pots', 5.28, 10.22, 36], ['pots', 14.73, 10.23, 36]],
 };
 
-export function finishFloor(el: HTMLCanvasElement, zone: Zone, room: string | null,
-  north: number, textures: Phaser.Textures.TextureManager, side=0, scale=2): HTMLCanvasElement {
+export function finishFloor<S extends Sheetlike>(el: S, zone: Zone, room: string | null,
+  north: number, textures: Phaser.Textures.TextureManager, side=0, scale=2): S {
   const art = towns[zone.id];
   if (!art) return el;
   const g = el.getContext('2d')!, h = zone.rows.length, w = zone.rows[0]!.length;
@@ -149,6 +152,15 @@ export function finishFloor(el: HTMLCanvasElement, zone: Zone, room: string | nu
     const [a,b]=o.size, x=(o.at[0]+a*.5)*T, y=(o.at[1]+b)*T;
     wash(x+9,y,a*T*.63,19,'#30221bc9');
     if (!snow) for (const edge of [-1,1]) stamp(art.edges[0]!,x+edge*(a*T*.48),y+5,22,.95,edge===1);
+  }
+  // 背景房屋的地基：屋前踩實的泥土，牆腳壓一道短影，牆角長草。
+  const yard = art.edges.find(id => id !== 'lily');
+  for (const { art: code, at: [c,r] } of streetOf(zone.id).houses) {
+    const { size: [a,b], tall } = kindOf(code), x=(c+a/2)*T, y=(r+b)*T;
+    if (!tall) continue;
+    if (tall > 2) wash(x,y+10,a*T*.52,24,snow?'#6153473d':'#6b4c2c66');
+    wash(x+7,y-3,a*T*.58,tall > 2 ? 17 : 10,'#30221bc4');
+    if (!snow && yard) for (const edge of [-1,1]) stamp(yard,x+edge*a*T*.47,y+4,20+(c*5+r*3&7),.95,edge===1);
   }
   if (zone.id === 'millstone' || zone.id === 'everlight') {
     // 在峭壁底下留下陰溼的土坡。幾叢臺灣百合和林下灌木順著坡腳長。

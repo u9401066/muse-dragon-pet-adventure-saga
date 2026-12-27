@@ -1,0 +1,47 @@
+{
+  "zone": "millstone",
+  "houses": [
+    {"art":"ridge/front-c","at":[2,-3]},
+    {"art":"ridge/front-a","at":[5,-3]},
+    {"art":"ridge/side-b","at":[3,-1]},
+    {"art":"ridge/side-a","at":[5,-1]},
+    {"art":"ridge/front-c","at":[7,0]},
+    {"art":"ridge/alley","at":[10,0],"flip":true},
+    {"art":"ridge/side-b","at":[12,-1]},
+    {"art":"ridge/row-b","at":[14,0]},
+    {"art":"ridge/side-a","at":[-3,1],"flip":true},
+    {"art":"ridge/front-d","at":[-1,2]},
+    {"art":"ridge/side-a","at":[16,2]},
+    {"art":"ridge/empty-a","at":[18,3]},
+    {"art":"ridge/front-b","at":[-5,5],"flip":true},
+    {"art":"ridge/front-a","at":[-2,5]},
+    {"art":"ridge/field-a","at":[16,5]},
+    {"art":"ridge/front-d","at":[-3,12],"flip":true},
+    {"art":"ridge/empty-b","at":[16,12]},
+    {"art":"ridge/shed","at":[19,12]},
+    {"art":"ridge/empty-b","at":[-3,16],"flip":true},
+    {"art":"ridge/side-a","at":[16,16]},
+    {"art":"ridge/front-a","at":[18,17]},
+    {"art":"ridge/side-b","at":[-4,19],"flip":true},
+    {"art":"ridge/empty-a","at":[-2,20]},
+    {"art":"ridge/wall-a","at":[11,23],"flip":true},
+    {"art":"ridge/side-b","at":[14,21]},
+    {"art":"ridge/shed","at":[16,22]},
+    {"art":"ridge/row-a","at":[-1,24]},
+    {"art":"ridge/side-a","at":[10,24],"flip":true},
+    {"art":"ridge/row-a","at":[12,25]},
+    {"art":"ridge/field-c","at":[-1,26]},
+    {"art":"ridge/side-b","at":[3,26]}
+  ],
+  "folk": [
+    {"look":"flax","at":[5,5],"path":[[8,5]]},
+    {"look":"apron","at":[5,20],"path":[[5,18]]},
+    {"look":"indigo","at":[8,16],"path":[[8,18]]},
+    {"look":"apron","at":[8,9],"path":[[8,5]]},
+    {"look":"ochre","at":[8,6],"path":[[8,8]]},
+    {"look":"flax","at":[7,18],"path":[[7,16],[5,18]]}
+  ],
+  "groups": [
+    {"art":"common/folk-10","at":[9,18]}
+  ]
+}
