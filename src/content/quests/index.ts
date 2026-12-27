@@ -440,6 +440,12 @@ import q5WindowDesk from './q5-window-desk.json';
 import q5WormHiccups from './q5-worm-hiccups.json';
 import q5WorstDish from './q5-worst-dish.json';
 import q5YouAreLate from './q5-you-are-late.json';
+import q6BronzeRim from './q6-bronze-rim.json';
+import q6NorthIsFinn from './q6-north-is-finn.json';
+import q6SignDuty from './q6-sign-duty.json';
+import q6SixHeadaches from './q6-six-headaches.json';
+import q6SnowStall from './q6-snow-stall.json';
+import q6TwoSuppers from './q6-two-suppers.json';
 export const files: readonly unknown[] = [
   m3BankedFire,
   m3BlackWhite,
@@ -882,4 +888,10 @@ export const files: readonly unknown[] = [
   q5WormHiccups,
   q5WorstDish,
   q5YouAreLate,
+  q6BronzeRim,
+  q6NorthIsFinn,
+  q6SignDuty,
+  q6SixHeadaches,
+  q6SnowStall,
+  q6TwoSuppers,
 ];
