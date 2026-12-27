@@ -5968,5 +5968,11 @@
 | `map/wheel055/dust1.webp` | 門縫還在，光暗了下來，看不見剛才的灰塵了。 | 640×320 WebP | 34832 | `6367515ade8f60a041c76edffa3ac0f5904deaee8b26556c7eb0d744355f2931` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
 | `map/wheel055/salt1.webp` | 岩石上的小水窪乾了，留下幾圈白邊。 | 640×320 WebP | 59780 | `1c108003b32c18471047a5fa8cfce8af456ddd9243ab8543a3c3d41b4e60e0a2` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
 | `map/wheel055/salt2.webp` | 海水又漫過岩石，白邊不見了。 | 640×320 WebP | 57682 | `de003a2dc74c62e6c16ba94d4684d5538f37ae15e45638e93a50f6179d0544f0` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
+| `map/wild/field-ridges.webp` | 長田壟間的小黃花 | 896×512 WebP | 217072 | `2efab86ff2a55b2c0d0c9725c96a7db0e5b7aeceedddf8a5cef7ce7e24077a50` | OpenAI ImageGen 原創，提示詞見 [野外](ref/wild070/prompts.txt)，ImageMagick 轉檔 |
+| `map/wild/wall-ring.webp` | 矮牆裡的果樹 | 512×384 WebP | 95836 | `6d623d9f06e8dffcd39e390bad542181259c20d00d40e1b82e176cbd31134fbb` | OpenAI ImageGen 原創，提示詞見 [野外](ref/wild070/prompts.txt)，ImageMagick 轉檔 |
+| `map/wild/street-of-doorsteps.webp` | 六塊石階與蜥蜴 | 896×384 WebP | 134986 | `db1d3eeb8c4bd9a398d905fa863ec6a0c2fdcec65d388e664b8a41f6eb3f3255` | OpenAI ImageGen 原創，提示詞見 [野外](ref/wild070/prompts.txt)，ImageMagick 轉檔 |
+| `map/wild/well-alone.webp` | 井邊兩隻鳥 | 160×141 WebP | 14274 | `d9643352962b62130da09de26f57f5ad652a19e535cfcdfeec84a2f3a28dd9da` | OpenAI ImageGen 原創，提示詞見 [野外](ref/wild070/prompts.txt)，ImageMagick 轉檔 |
+| `map/wild/wide-road.webp` | 石板縫裡的蒲公英 | 768×448 WebP | 157448 | `d8543d99ac7cfb22a0c5ddb4c9fdd0a3be8ec383be764c206328cefa9ba857f1` | OpenAI ImageGen 原創，提示詞見 [野外](ref/wild070/prompts.txt)，ImageMagick 轉檔 |
+| `map/wild/bridge-too-big.webp` | 九孔橋與溪鴨 | 1024×384 WebP | 144832 | `3fa76dcb132a850f208eec6fdf5668dc7213b35ea0ba8b04862eef8cc569c0a2` | OpenAI ImageGen 原創，提示詞見 [野外](ref/wild070/prompts.txt)，ImageMagick 轉檔 |
 | `map/wheel055/nets0.webp` | 一格格網眼中間有幾條斷線，露出一個大洞。 | 640×320 WebP | 61810 | `95fa9df471afb6f6471600414cb960e2368b578b5ddebe13d840a9c0e61592bc` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
 | `map/wheel055/nets2.webp` | 削好的木片放在漁網旁，寬度剛好是一格。 | 640×320 WebP | 54896 | `68a84fc28b904f63ef7d050daae4063c60b98f42ef9a2b1c46c8f65b3ff8fd07` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
