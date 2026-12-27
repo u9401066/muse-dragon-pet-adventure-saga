@@ -698,6 +698,7 @@ const pages = [
   'q7-wet-rope c06 d01b t01',
   'q7-white-sheet c10 d04',
   'm4-fifth-letter x01',
+  'q7-stranger-sheep t01',
 ];
 export const reviewed = new Set(pages.flatMap(line => {
   const [chapter, ...nodes] = line.split(' ');

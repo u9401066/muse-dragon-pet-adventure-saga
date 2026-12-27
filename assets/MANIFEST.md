@@ -1572,7 +1572,7 @@
 | `scenes/q7-pair-of-pears--b12.webp` | 盤子上兩顆烤梨戴著毛線小帽，小龍正用爪子把帽子轉正；門檻上的女人還拿著棒針，大叔歪著頭看 | 1080×720 WebP | 165996 | `a8bfc1c01f886ff338e6bcc554ba1e0382f0f0af00efd11c37a96a8a18d98916` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
 | `scenes/q7-pia-chair--t01.webp` | 織毛線的女人站在一級長著青苔的石階前，沒有踩上去，後面的屋門用一筐梨擋著，開得大大的 | 1080×720 WebP | 186912 | `fdd3186a552bf144eaecd9a9ea89cb266414308b6f45f26ef32b16ef2fc0b5c8` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
 | `scenes/q7-robbie-age--t01.webp` | 元旦過後的石板路，小男孩只穿了一隻鞋子追出來，揹著包袱的阿嬤回頭對他說話 | 1080×720 WebP | 184334 | `0c1efcc322e6f573e86c20781b4421caeff2eb7f89c35ec66a16e8ed63ff121f` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
-| `scenes/q7-stranger-sheep--t01.webp` | 風大的夜裡，一隻跛腳的狗把鼻子放在門縫底下，門外坡上六隻羊擠在一起 | 1080×720 WebP | 171056 | `295ba67d72872c31ae78bc7a81270a7055c763e0da000b39b0fb6e7fdc6406d8` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-stranger-sheep--t01.webp` | 風大的夜裡，一隻跛腳的狗把鼻子放在門縫底下，門外坡上六隻羊擠在一起 | 1080×720 WebP | 174078 | `4f71db959e9188f5e1532802c897aec41b60eda991c5ec24d61a966dfd00cdc2` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
 | `scenes/q7-three-eggs--t01.webp` | 下雨的山路上，戴斗笠的男人推著一車擠在同一邊的雞，車子歪歪地往左偏，後面留下一大圈車輪印 | 1080×720 WebP | 183204 | `7211b856f5b4c8a800c82cb97b62425e545a2fc0982f3f8bbdaa136a63ef1a89` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
 | `scenes/q7-cut-palm--t01.webp` | 碼頭石階上，埃德單腳跪著，兩隻手隔著摺厚的白布包住培登舉高的手，旁邊圍一圈人；主角退後一步，兩手背在後面；小龍站在白線後面。不畫血流 | 1080×720 WebP | 176576 | `374f70d545d55ad9c935154ff0c321c2db06d8402d754979d2f9c1cdb1b7c3d9` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
 | `scenes/q7-cold-water--b05.webp` | 埃德趴在結霜的石階上伸出槳，培登抓著他的皮帶，雷夫抓著培登；主角站在白線後面，正把綁著繩子、蓋緊的空水桶丟出去；水面上一條橘紅色頭巾和一隻手 | 1080×720 WebP | 185278 | `142882ff3f4af443daa223ddc291e0b446f3820b1f83ec67cf7490edbb65374a` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
