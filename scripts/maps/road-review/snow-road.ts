@@ -7,12 +7,9 @@ export { snowRoad };
 const town:Pt=[587,337], cellar:Pt=[655,440];
 const shoulder=(t:number,s:number):Pt=>[587+.6*t+.8*s,337+.8*t-.6*s];
 
-// 舊徑只供勘查，平時封閉。北倉在北端，但繞行處在車道西南方的對岸山肩。
-// 正北側是雪崩起滑坡。建議稱「北倉舊徑」，林帶須另補，現行林地遮罩沒有涵蓋這裡。
+// 由鎮北走 1.03 公里到候選松林，再折回車道西南的山肩。地形能通，舊徑仍封閉。
 export const winterPath:Pt[]=[
-  town, shoulder(20,-7), shoulder(48,-12), shoulder(60.25,-16.75),
-  shoulder(64.5,-12), shoulder(71,-17.5), shoulder(75.25,-11),
-  shoulder(86.5,-14.5), shoulder(110,-15), cellar,
+  town,[588,333],[591,334],shoulder(45,-4),shoulder(75,-4),shoulder(106,-4),cellar,
 ];
 
 if(import.meta.main){

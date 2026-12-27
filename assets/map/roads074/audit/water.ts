@@ -2,7 +2,7 @@ import { SCALE, type Pt } from '../../../../src/engine/realm.ts';
 import { courses,courseNames } from '../../../../src/engine/landform/hydrograph.ts';
 import { crossSection,section } from '../../../../src/engine/landform/river.ts';
 import { brooks } from '../../../../src/engine/landform/brooks.ts';
-import { inferredStreams } from '../../../../src/engine/landform/network.ts';
+import { channelsOf } from './streams.ts';
 import { spans,flagOf } from '../../crossings070/bridges.ts';
 import { drainage, type FlowGrid } from '../../height074/runoff.ts';
 import { routes,world,z,distance,unit,write } from './routes.ts';
@@ -13,7 +13,7 @@ const mains=courses(world);
 const channels=[
  ...mains.map((path,i)=>({path,key:courseNames[i]!,source:'河段',i})),
  ...brooks.map(({name,path},i)=>({key:name,source:'溪口上限',path,i})),
- ...inferredStreams().map(({path},i)=>({path,key:'推估溪'+i,source:'格網',i})),
+
 ];
 type Channel=typeof channels[number]&{ flow?:readonly number[] };
 type Segment={water:Channel,a:Pt,b:Pt,index:number};
@@ -21,9 +21,22 @@ function cells(a:Pt,b:Pt,fn:(k:number)=>void) {
   for(let x=Math.floor(Math.min(a[0],b[0])/8);x<=Math.floor(Math.max(a[0],b[0])/8);x++)
     for(let y=Math.floor(Math.min(a[1],b[1])/8);y<=Math.floor(Math.max(a[1],b[1])/8);y++)fn(x*4096+y);
 }
-export function waterIndex(extra:readonly Channel[]=[]){
+export function waterIndex(extra:readonly Channel[]=[],grid?:FlowGrid){
  const bins=new Map<number,Segment[]>();
- for(const water of [...channels,...extra]){
+ const names=new Map<number,string>();
+ if(grid)for(const river of extra){
+   if(!river.flow)continue;
+   const [x,y]=river.path[0]!;
+   let k=Math.floor(y)*grid.w+Math.floor(x);
+   if(!Number.isFinite(k)||k<0||k>=grid.parent.length)throw Error('溪源超出格網 '+river.key);
+   while(grid.parent[k]!==k){
+     if(names.has(k))throw Error('兩條命名溪共用同一格或流向成環 '+river.key);
+     names.set(k,river.key);
+     k=grid.parent[k]!;
+   }
+ }
+ const added=grid?[...channelsOf(grid,names),...extra.filter(w=>!w.flow)]:extra;
+ for(const water of [...channels,...added]){
   const {path}=water;
   for(let i=1;i<path.length;i++){
     const a=path[i-1]!,b=path[i]!,seg={water,a,b,index:i-1};
@@ -59,6 +72,25 @@ function banks(p:Pt,a:Pt,b:Pt,metres:number){
   const step=metres/(unit*1000*distance(a,b)),dx=(b[1]-a[1])*step,dy=(a[0]-b[0])*step;
   return Math.abs(z(p[0]+dx,p[1]+dy)-z(p[0]-dx,p[1]-dy));
 }
+// 上下游各取至多五公里的河床落差，遇河源、交會點或海岸即截短。
+function slope(water:Channel,index:number,p:Pt){
+  function end(inc:number){
+    let d=0,a=p;
+    for(let i=index+(inc>0?1:0);i>=0&&i<water.path.length;i+=inc){
+      const b=water.path[i]!,step=distance(a,b)*unit;
+      if(!step)continue;
+      if(step+d>=5){
+        const t=(5-d)/step;
+        return {d:5,h:z(a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1]))};
+      }
+      d+=step;a=b;
+      if(!world.isLand(...a))break;
+    }
+    return {d,h:z(...a)};
+  }
+  const a=end(-1),b=end(1);
+  return (a.h-b.h)/(a.d+b.d);
+}
 function mark(flow:number,width:number,depth:number,speed:number,bank:number,angle:number){
   if(angle<35||bank>5)return '先另找兩岸緩坡或正交處';
   if(width>45&&speed<1.2&&bank<1.5)return '渡船候選，核枯水與洪水';
@@ -67,22 +99,27 @@ function mark(flow:number,width:number,depth:number,speed:number,bank:number,ang
   if(depth<.23&&speed<.45&&width<7)return '踏石候選，雨季禁涉';
   return width<6?'石板小橋':'木橋';
 }
-export function describe({p,km,angle,seg:{a,b,water,index}}:ReturnType<typeof scan>[number],grid:FlowGrid){
+export function measure({p,km,angle,seg:{a,b,water,index}}:ReturnType<typeof scan>[number],grid:FlowGrid){
   const {key,source,i}=water;
   const idx=(pt:Pt)=>Math.floor(pt[1])*grid.w+Math.floor(pt[0]);
-  const fall=(z(...a)-z(...b))/(distance(a,b)*unit);
+  const fall=slope(water,index,p);
   const upper=source==='溪口上限';
   const f=water.flow,t=distance(a,p)/distance(a,b);
   const flow=f?f[index]!*(1-t)+f[index+1]!*t:upper?brooks[i]!.flow:grid.runoff[idx(a)]!/31557.6;
-  const info=source==='河段'?crossSection(mains[i]!,i,p):fall>0?section(0,fall,flow*31557.6):undefined;
-  const w=info?.width, q=info?.flow??flow;
+  const q=source==='河段'?crossSection(mains[i]!,i,p)!.flow:flow;
+  const info=fall>0&&q>0?section(0,fall,q*31557.6):undefined;
+  const w=info?.width;
   const bank=w?banks(p,a,b,w/2+10):null;
-  const advice=info&&bank!==null?mark(q,info.width,info.depth,info.speed,bank,angle):'緩流段待量河槽';
-  return [km.toFixed(3),key,...p.map(t=>t.toFixed(3)),angle.toFixed(1),source,q.toFixed(3),w?.toFixed(2)??'待測',bank?.toFixed(2)??'待測',banks(p,a,b,125).toFixed(2),banks(p,a,b,1000).toFixed(2),advice];
+  const advice=q<1?'涵洞、石板或踏石':info&&bank!==null?mark(q,info.width,info.depth,info.speed,bank,angle):'緩流段待量河槽';
+  const row=[km.toFixed(3),key,...p.map(t=>t.toFixed(3)),angle.toFixed(1),source,q.toFixed(3),w?.toFixed(2)??'待測',bank?.toFixed(2)??'待測',banks(p,a,b,125).toFixed(2),banks(p,a,b,1000).toFixed(2),advice];
+  return {row,q,info,bank,fall};
+}
+export function describe(hit:ReturnType<typeof scan>[number],grid:FlowGrid){
+  return measure(hit,grid).row;
 }
 export const header='距起點公里,水系,X,Y,夾角度,流量口徑,年均立方公尺每秒,估寬公尺,兩岸高差公尺,各退125公尺高差,各退1公里高差,初篩';
 // 遊戲橋面中心離實際路河交點可達 146 公尺。盤點和新路複查都用原路河心交點配對。
-const roadHits=()=>routes.flatMap(r=>scan(r.path).map(h=>({r,h})));
+const roadHits=(bins=original)=>routes.flatMap(r=>scan(r.path,bins).map(h=>({r,h})));
 export function namedBridges(existing=roadHits()){
   return spans(world).map(b=>{
     const p:Pt=[b.x/SCALE,b.y/SCALE];
@@ -92,7 +129,7 @@ export function namedBridges(existing=roadHits()){
   });
 }
 if(import.meta.main)drainage(1,g=>{
-  const existing=roadHits();
+  const index=waterIndex([],g),existing=roadHits(index);
   const bridges=namedBridges(existing).map(({b,...hit})=>{
     const row=describe(hit.h,g);
     if(String(row.at(-1)).includes('渡船'))row[row.length-1]='保留有名橋，另查旁渡';
@@ -101,7 +138,7 @@ if(import.meta.main)drainage(1,g=>{
   if(bridges.length!==8||new Set(bridges.map(b=>b[0])).size!==8)throw Error('八橋對應異常');
   write('bridges','存檔旗標,名稱,現材質,道路,'+header,bridges);
   write('existing','代號,道路,'+header,existing.map(({r,h})=>[r.id,r.name,...describe(h,g)]));
-  const rows=goals.flatMap(([a,b],i)=>scan([point(a),point(b)]).map(h=>[i+1,a,b,...describe(h,g)]));
+  const rows=goals.flatMap(([a,b],i)=>scan([point(a),point(b)],index).map(h=>[i+1,a,b,...describe(h,g)]));
   write('screen','故事序,起點,終點,'+header,rows);
   console.log(bridges.length,existing.length,rows.length);
 });
