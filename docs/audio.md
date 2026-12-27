@@ -20,7 +20,7 @@
 
 ## 音效
 
-`right` 答對、`wrong` 答錯（兩個溫和的低音）、`slash` 劍擊、`guard` 守護與擋下、`breath` 龍息、`combo` 合擊、`hurt` 受傷、`naming` 復名、`chest` 開箱、`coin` 金幣、`page` 翻頁、`tap` 按鈕、`feed` 餵食、`pet` 摸摸與陪玩、`level` 升級、`evolve` 進化、`step-grass`／`step-stone`／`step-wood` 腳步。
+`right` 答對、`wrong` 答錯（兩個溫和的低音）、`slash` 劍擊、`guard` 守護與擋下、`breath` 龍息、`combo` 合擊、`hurt` 受傷、`naming` 復名、`chest` 開箱、`coin` 銅幣、`page` 翻頁、`tap` 按鈕、`feed` 餵食、`pet` 摸摸與陪玩、`level` 升級、`evolve` 進化、`step-grass`／`step-stone`／`step-wood` 腳步。
 
 `App.tsx` 最外層統一處理按鈕聲：按鈕自己已有音效時，不會再多一聲 `tap`。
 腳步聲由場景呼叫 `emit('step', 'grass' | 'stone' | 'wood')`（`src/ui/world/link.ts`），大約每走半格一次。

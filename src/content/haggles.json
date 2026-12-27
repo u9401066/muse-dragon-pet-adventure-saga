@@ -188,9 +188,9 @@
       "says": "Three jars cost twenty-seven coins, so one jar costs nine.",
       "prompt": "一罐要多少錢？",
       "choices": [
-        "三枚金幣",
-        "九枚金幣",
-        "二十七枚金幣"
+        "三枚銅幣",
+        "九枚銅幣",
+        "二十七枚銅幣"
       ],
       "answer": 1,
       "explanation": "one jar costs nine 是「一罐九枚」，27÷3＝9。"

@@ -48,7 +48,7 @@ export function Grown({ name, stage, level }: { name: string; stage: DragonStage
   return url ? <LevelUp name={name} portrait={url} level={level} gain={nextStep(stage, level)} /> : null;
 }
 
-/** 得到的東西：同樣的合在一起。金幣不是物品，寫在下面那一行 */
+/** 得到的東西：同樣的合在一起。銅幣不是物品，寫在下面那一行 */
 export function Loot({ items }: { items: readonly string[] }) {
   const ids = [...new Set(items)].filter((id) => itemById(id)), urls = useUrls(ids.map((id) => iconOf(itemById(id)!)));
   return <LootCard items={ids.flatMap((id, i) => (urls[i] ? [{ image: urls[i], name: itemById(id)!.name, quantity: items.filter((x) => x === id).length }] : []))} />;

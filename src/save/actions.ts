@@ -27,11 +27,11 @@ import { ROOMS, type DragonStage, type Pace, type RoomSlug, type SaveData, type 
 
 export type GameAction =
   /** choice 為題庫原始的選項索引 */
-  /** drill：學科練習，只記學習紀錄與錯題，不給經驗和金幣 */
+  /** drill：學科練習，只記學習紀錄與錯題，不給經驗和銅幣 */
   | { type: 'answer'; id: string; choice: number; drill?: true }
   /** 聽寫：id 為「listen:<劇本>/<節點>」 */
   | { type: 'dictate'; id: string; text: string }
-  /** 動手題（docs/practice.md）：text 是把作答寫成的文字。只有學科練習會送，一律不給經驗和金幣 */
+  /** 動手題（docs/practice.md）：text 是把作答寫成的文字。只有學科練習會送，一律不給經驗和銅幣 */
   | { type: 'hand'; id: string; text: string; /** 在戰鬥裡作答，和平常的題目一樣有經驗 */ duel?: boolean | undefined }
   | { type: 'win'; foe: string; /** 路上的影子：只長氣息，不算找回名字 */ road?: true | undefined }
   /** 落敗；back 為這一場念回的真名比例，保留三分之一 */

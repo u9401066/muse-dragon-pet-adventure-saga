@@ -115,7 +115,7 @@ export function Bag({ save, act, onHome, homeNearby, onLift, onClose }: { save: 
 
   return (
     <section className="pack" style={ART} aria-label="行囊">
-      <header><img src={bagArt} alt="" /><h2>行囊</h2><span className="coins" aria-label={`${save.player.coins} 金幣`}><img src={coins} alt="" />{save.player.coins}</span></header>
+      <header><img src={bagArt} alt="" /><h2>行囊</h2><span className="coins" aria-label={`${save.player.coins} 銅幣`}><img src={coins} alt="" />{save.player.coins}</span></header>
       <div className="stand">
         <Figure save={save} dragon={who === 'dragon'} />
         <div className="rack">{RACK[who][0].map(cell)}</div>

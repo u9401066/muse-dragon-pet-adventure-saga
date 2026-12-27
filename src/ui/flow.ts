@@ -91,4 +91,4 @@ export const stopOf = (zone: Zone) => zone.home ? home : stopNamed((zone.ward ? 
 export const gateOf = (z: Zone): [number, number] => (stopOf(z) === home ? START : [stopOf(z).at[0], stopOf(z).at[1] + 1.6]);
 
 export const airText = ({ breath, xp, level }: NonNullable<Gains['air']>) => `${BREATH[breath].name} +${xp}${level ? `，升到 ${level} 級` : ''}`;
-export const gainText = (g: Gains) => [g.xp && `經驗 +${g.xp}`, g.air && airText(g.air), g.berries && `星莓 +${g.berries}`, g.coins && `金幣 ${g.coins > 0 ? '+' : ''}${g.coins}`, ...[...new Set(g.items)].map((i) => { const n = g.items.filter((e) => e === i).length; return `得到${itemById(i)?.name ?? i}${n > 1 ? ` ×${n}` : ''}`; }), g.level && `升到 ${g.level} 級`].filter(Boolean).join('　');
+export const gainText = (g: Gains) => [g.xp && `經驗 +${g.xp}`, g.air && airText(g.air), g.berries && `星莓 +${g.berries}`, g.coins && `銅幣 ${g.coins > 0 ? '+' : ''}${g.coins}`, ...[...new Set(g.items)].map((i) => { const n = g.items.filter((e) => e === i).length; return `得到${itemById(i)?.name ?? i}${n > 1 ? ` ×${n}` : ''}`; }), g.level && `升到 ${g.level} 級`].filter(Boolean).join('　');

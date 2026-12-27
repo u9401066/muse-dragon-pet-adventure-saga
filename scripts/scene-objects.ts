@@ -44,7 +44,7 @@ export function rowsOf(zone: Zone): Row[] {
   return all.map(({ o, where, q }) => {
     const beats = [...(q ? [] : zone.beats.filter((b) => b.object === o.id).map(() => '主線第一幕')), ...mine.flatMap((k) => k.beats.filter((b) => b.object === o.id && (!q || q === k)).map((b) => `〈${k.title}〉${k.beats.indexOf(b) === 0 ? '開始' : ''}`))];
     const found = q ? undefined : spots[o.id], foe = o.foe ? foeById(o.foe) : undefined;
-    const triggers = [...new Set(beats), ...(foe ? [`戰鬥：${foe.name}`] : []), ...(o.shop ? ['商店'] : []), ...(o.door ? [`進入${names.get(o.door.to)}`] : []), ...(o.loot ? [`拿到${[...(o.loot.items ?? []).map((i) => itemById(i)?.name ?? i), ...(o.loot.coins ? [`${o.loot.coins} 金幣`] : [])].join('、')}`] : []), ...(found ? [`發現${itemById(found)?.name ?? found}`] : [])];
+    const triggers = [...new Set(beats), ...(foe ? [`戰鬥：${foe.name}`] : []), ...(o.shop ? ['商店'] : []), ...(o.door ? [`進入${names.get(o.door.to)}`] : []), ...(o.loot ? [`拿到${[...(o.loot.items ?? []).map((i) => itemById(i)?.name ?? i), ...(o.loot.coins ? [`${o.loot.coins} 銅幣`] : [])].join('、')}`] : []), ...(found ? [`發現${itemById(found)?.name ?? found}`] : [])];
     const silent = !o.talk && !triggers.length, art = artOf(o);
     return { id: o.id, name: o.name, kind: KIND[o.kind], where, quest: q ? `〈${q.title}〉` : '', triggers, text: o.talk ? `有${o.later || mine.some((k) => k.changes.some((c) => c.object === o.id)) ? '，故事後會變' : ''}` : triggers.length ? '由劇情說明' : o.kind === 'building' ? '純景物' : '**沒有**', art: art.art, needArt: art.need, needText: silent && o.kind !== 'building' };
   });

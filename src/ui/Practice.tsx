@@ -58,7 +58,7 @@ export function Practice({ head, below, save, onAnswer, onClose }: { /** 從手�
       {head && <Jumps list={[['pick', '自己挑題目', 0], ['missed', '寫錯的題', save ? practiceSet(missedIn(save.progress.wrongBook)).length : 0]]} />}
       <div className="scroll">
         {head && <h3 id="to-pick">自己挑題目</h3>}
-        <p className="soft">一次十題，不計時，答完馬上看解說。{save ? '練習不會得到經驗和金幣，答錯的題目會記進手札。' : '從封面進來的練習不會留下紀錄。'}</p>
+        <p className="soft">一次十題，不計時，答完馬上看解說。{save ? '練習不會得到經驗和銅幣，答錯的題目會記進手札。' : '從封面進來的練習不會留下紀錄。'}</p>
         {chips('科目', SUBJECTS, subject, (v) => { setSubject(v); setUnit(null); })}
         {chips('年級', GRADES, grade, (v) => { setGrade(v); setUnit(null); })}
         {chips('題目', offered, kind, setSource)}

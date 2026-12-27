@@ -40,13 +40,13 @@ export interface Behavior {
 /** 行為表（原 pet.py 八項，台詞改幼龍口吻） */
 export const BEHAVIORS: readonly Behavior[] = [
   { name: '覓食', weight: 10, modifier: 'hunger_low',
-    lines: ['肚子咕嚕叫，繞著星莓果籃轉圈', '用鼻子拱了拱空碗，抬頭看你', '聞到城堡灶房飄來的香味，尾巴搖個不停', '盯著金幣堆，好像在想能不能吃'],
+    lines: ['肚子咕嚕叫，繞著星莓果籃轉圈', '用鼻子拱了拱空碗，抬頭看你', '聞到城堡灶房飄來的香味，尾巴搖個不停', '盯著銅幣堆，好像在想能不能吃'],
     effects: { hunger: -2 } },
   { name: '打盹', weight: 10, modifier: 'energy_low',
     lines: ['蜷成一團，尾巴蓋住鼻子', '打了個大呵欠，眼皮越來越重', '趴在緋紅小披風上睡著了', '鼻孔冒出一個小小的火星泡泡'],
     effects: { energy: 6, mood: 2 } },
   { name: '撒嬌', weight: 12, modifier: 'bond_high',
-    lines: ['蹭了蹭你的手，發出滿足的呼嚕聲', '把頭靠在你腳邊，不肯走', '用翅膀輕輕拍你，要你摸摸', '把最亮的金幣推到你面前'],
+    lines: ['蹭了蹭你的手，發出滿足的呼嚕聲', '把頭靠在你腳邊，不肯走', '用翅膀輕輕拍你，要你摸摸', '把最亮的銅幣推到你面前'],
     effects: { mood: 5, bond: 1 } },
   { name: '探險', weight: 10, modifier: 'energy_high',
     lines: ['鑽到魔法塔的羊皮卷堆後面探頭探腦', '追著光塵跑了一圈，撲了個空', '飛到隘口方向繞了一圈又回來', '在裝備間抱著小盾牌擺姿勢'],

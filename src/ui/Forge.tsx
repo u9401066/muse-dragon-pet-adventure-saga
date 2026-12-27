@@ -32,7 +32,7 @@ export function Forge({ save, act, onClose }: { save: SaveData; act: (a: GameAct
 
   if (one) return (
     <section className="sheet bag forge">
-      <div className="top"><h2>{nameOf(one)}</h2><span className="coins">{save.player.coins} 金幣</span></div>
+      <div className="top"><h2>{nameOf(one)}</h2><span className="coins">{save.player.coins} 銅幣</span></div>
       <div className="scroll">
         {done && anvil && <p className="hammer"><AnvilWork action={times === 1 ? 'polish' : 'engrave'} anvil={anvil} /></p>}
         <article className="item"><ItemFrame state={FINISH[times]!} name={nameOf(one)}><ItemIcon item={one} /></ItemFrame><div><b>{perkText(forged(one, tempered))}</b>
@@ -42,13 +42,13 @@ export function Forge({ save, act, onClose }: { save: SaveData; act: (a: GameAct
           {one.perk.kind === 'time' && save.settings.time === 'off' && <p>開啟計時後才會多出作答時間。</p>}
           <p>{need.name}之後：<b>{perkText(forged(one, { [one.id]: times + 1 }))}</b></p>
           {!cap && <p className="soft">穿上這件，全身加起來會從 {share(before)} 變成 {share(after)}。</p>}
-          <p className="soft">挑 {need.materials} 份材料放上鐵砧（{tray.length}／{need.materials}），另外要 {need.coins} 金幣。用掉的材料拿不回來。</p>
+          <p className="soft">挑 {need.materials} 份材料放上鐵砧（{tray.length}／{need.materials}），另外要 {need.coins} 銅幣。用掉的材料拿不回來。</p>
           {stuff.map(({ i, count }) => { const used = tray.filter((x) => x === i.id).length; return (
             <article className="item" key={i.id}><ItemIcon item={i} alt="" /><div><b>{i.name}<small>還有 {count - used} 份</small></b><p className="soft">{i.text}</p></div>
               <div className="do"><button type="button" className="quiet" aria-label={`放上${i.name}`} disabled={used >= count || tray.length >= need.materials} onClick={() => setTray([...tray, i.id])}>放上{used > 0 && ` ×${used}`}</button>
                 {used > 0 && <button type="button" className="quiet" aria-label={`拿回${i.name}`} onClick={() => { const n = tray.lastIndexOf(i.id); setTray(tray.filter((_, k) => k !== n)); }}>拿回</button>}</div></article>); })}
           {total < need.materials && <p className="note">材料還不夠。想起名字的對手會留下一份，每天第一次找牠練習，也會再給一份。</p>}
-          {save.player.coins < need.coins && <p className="note">還差 {need.coins - save.player.coins} 枚金幣。</p>}
+          {save.player.coins < need.coins && <p className="note">還差 {need.coins - save.player.coins} 枚銅幣。</p>}
         </>}
       </div>
       <div className="row"><button type="button" className="quiet" onClick={back}>看別件</button>
@@ -59,7 +59,7 @@ export function Forge({ save, act, onClose }: { save: SaveData; act: (a: GameAct
   );
   return (
     <section className="sheet bag forge">
-      <div className="top"><h2>路砧</h2><span className="coins">{save.player.coins} 金幣</span></div>
+      <div className="top"><h2>路砧</h2><span className="coins">{save.player.coins} 銅幣</span></div>
       <p>選一件裝備。每件可以打磨一次，再刻銘一次，料子厚的還能鑲邊。不會失敗，也不會弄壞。手上有 {total} 份材料。</p>
       <div className="scroll">
         {gear.length === 0 && <p className="soft">行囊裡還沒有可以打磨的裝備。</p>}

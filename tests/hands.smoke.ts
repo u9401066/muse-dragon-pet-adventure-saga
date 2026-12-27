@@ -161,7 +161,7 @@ test('動手題不會漏進只認得四選一的地方', () => {
   expect(pools.filter((q) => q.id.includes('-gen-hand-')).map((q) => q.id)).toEqual([]);
 });
 
-test('錯題本：答錯會記、看得到題目和答案、下一回會再出現，答對就劃掉；不給經驗和金幣', () => {
+test('錯題本：答錯會記、看得到題目和答案、下一回會再出現，答對就劃掉；不給經驗和銅幣', () => {
   const now = new Date('2026-12-25T00:00:00Z'), s = defaultSave(now.toISOString()), act = (save: typeof s, a: GameAction) => apply(save, a, now, content);
   for (const kind of ['number', 'line', 'typo', 'tiles', 'order', 'match'] as const) {
     const h = only(kind)[0]!, m = handById(h.id)!, bad = act(s, { type: 'hand', id: h.id, text: '0' });

@@ -21,7 +21,7 @@ export function Record({ save, keep }: { save: SaveData; keep: Keeping }) {
     ['目前在', at], ['旅伴', `${her()} ${sylvie.level} 級、${dragon.name || '幼龍'}（${STAGE_NAME[dragon.stage]}）${levelOf(dragon.xp)} 級`],
     ['讀完的章節', ended.length ? ended.map((z) => chapterTitle(z.story)).join('、') : '還沒有'],
     ['完成的故事', `主線 ${acts.filter((q) => q.thread === 'main').length} 幕、託付 ${acts.filter((q) => q.thread !== 'main').length} 件`],
-    ['撿到的文字', `讀過 ${readings.filter((r) => finished(r, p)).length} 篇`], ['答過的題', `${all} 題，答對 ${right} 題`], ['金幣、星莓', `${save.player.coins} 枚、${countOf(save, 'star-berry')} 顆`],
+    ['撿到的文字', `讀過 ${readings.filter((r) => finished(r, p)).length} 篇`], ['答過的題', `${all} 題，答對 ${right} 題`], ['銅幣、星莓', `${save.player.coins} 枚、${countOf(save, 'star-berry')} 顆`],
   ];
   return <>
     <div className="grow"><h3>存檔</h3>

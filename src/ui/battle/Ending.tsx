@@ -38,7 +38,7 @@ export function Ending({ bout: { props, round: { duel, over, known }, turn: { go
           : `希爾薇收劍，帶著龍回到你身邊。「先休息一下，${stays}。」你的東西一樣都沒有少。`}</p>
         {named && <p className="note">你想出了剩下的字，大聲喊出牠的真名，牠立刻停了下來。</p>}
         <p className="soft">作答 {duel.answered} 題，答對 {duel.correct} 題</p>
-        <p className="got">經驗 +{got.xp}{got.air && `　${airText(got.air)}`}{got.coins > 0 && `　金幣 +${got.coins}`}{got.level > 0 && `　${pet}升到 ${got.level} 級`}</p>
+        <p className="got">經驗 +{got.xp}{got.air && `　${airText(got.air)}`}{got.coins > 0 && `　銅幣 +${got.coins}`}{got.level > 0 && `　${pet}升到 ${got.level} 級`}</p>
         {got.level > 0 && <Grown name={pet} stage={team.stage} level={got.level} />}
         <DragonXP size="result" xp={growth.xp} before={growth.xp - got.xp} />
         <Loot items={[...Array.from({ length: got.berries }, () => BERRY), ...got.items]} /></div>

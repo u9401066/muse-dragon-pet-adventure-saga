@@ -193,7 +193,7 @@ describe('edge：結算', () => {
 describe('edge：物品、裝備、商店', () => {
   const s = { ...defaultSave('測試', 3, T0) };
   const go = (x: SaveData, a: GameAction) => apply(x, a, T0, content);
-  test('金幣不夠、已有裝備、非賣品都買不到；失敗時存檔不變', () => {
+  test('銅幣不夠、已有裝備、非賣品都買不到；失敗時存檔不變', () => {
     const poor = go({ ...s, player: { ...s.player, coins: 7 } }, { type: 'buy', shop: 'finn', item: 'star-berry' });
     expect([poor.refused, poor.save.player.coins, berries(poor.save)]).toEqual(['poor', 7, 3]);
     const one = go(s, { type: 'buy', shop: 'finn', item: 'blade' });
@@ -209,7 +209,7 @@ describe('edge：物品、裝備、商店', () => {
     expect([sold.player.coins, countOf(sold, 'blade'), sold.equipment.weapon]).toEqual([27, 0, null]);
     expect(go(s, { type: 'equip', item: 'blade' }).refused).toBe('unknown');
   });
-  test('路砧：材料與金幣剛好扣掉，兩次為止；金幣不夠、材料不是材料、有記號的都擋下', () => {
+  test('路砧：材料與銅幣剛好扣掉，兩次為止；銅幣不夠、材料不是材料、有記號的都擋下', () => {
     const rich = { ...go(s, { type: 'buy', shop: 'finn', item: 'blade' }).save };
     rich.player = { ...rich.player, coins: 80 }; rich.inventory = [...rich.inventory, { item: 'flint', count: 5 }, { item: 'bark', count: 2 }];
     const temper = (x: SaveData, ...w: string[]) => go(x, { type: 'temper', item: 'blade', with: w });
@@ -441,7 +441,7 @@ test('所有人都從第一卷讀起：序章兩張紙不改程度，翻到下�
   expect(parseSave({ ...before, player: { ...before.player, grade: 5 }, progress: { ...before.progress, flags: ['part-one-read'] } }).progress.flags.sort()).toEqual(['part-one-read-5', 'volume-5']);
 });
 
-test('手札練習只記學習紀錄，伺服器重算不會多送金幣與經驗，喚名仍照常結算', () => {
+test('手札練習只記學習紀錄，伺服器重算不會多送銅幣與經驗，喚名仍照常結算', () => {
   const s = defaultSave('旅人', 3, T0);
   const practice: GameAction[] = [
     { type: 'answer', id: 'warmup', choice: 1, drill: true },

@@ -21,7 +21,7 @@ test('可以只練一個單元，或只練消失的知識', () => {
   expect(practiceQuestions('math', 3, unit, 'all').every((q) => q.unitId === unit)).toBe(true);
   for (const s of SUBJECTS) expect(practiceQuestions(s, 5, null, 'lost').length, s).toBeGreaterThanOrEqual(10);
 });
-test('練習不給經驗和金幣，錯題照記', () => {
+test('練習不給經驗和銅幣，錯題照記', () => {
   const q = practiceQuestions('math', 3, null, 'bank')[0]!, right = q.answer as number, s = defaultSave(now.toISOString());
   const good = apply(s, { type: 'answer', id: q.id, choice: right, drill: true }, now, content);
   expect([good.save.dragon.xp, good.save.sylvie.knightXp, good.save.player.coins]).toEqual([s.dragon.xp, s.sylvie.knightXp, s.player.coins]);

@@ -39,7 +39,7 @@ tests/          # 規則與內容測試
 - 上面幾條由 `tests/architecture.smoke.ts` 檢查，違反就擋提交。
 - `bun run modules` 列出哪些程式會進遊戲、哪些沒人用；後面加檔案路徑，可以看它被誰用到。
 
-**一個動作怎麼走：** 畫面送出 `GameAction` → `save/actions.ts` 結算出新存檔（拒絕會附理由）→ `Book` 排隊寫入。Muse space 用同一份 `actions.ts` 在伺服器重算，所以畫面不能自己加金幣。
+**一個動作怎麼走：** 畫面送出 `GameAction` → `save/actions.ts` 結算出新存檔（拒絕會附理由）→ `Book` 排隊寫入。Muse space 用同一份 `actions.ts` 在伺服器重算，所以畫面不能自己加銅幣。
 
 **長路與路邊故事：** 故事檔在 `content/roads/`，格式是 `roadTaleSchema`；路線、霧、比例尺與地形沿用 Codex 的 `assets/maps/expedition/`。位置代號是 `road/<大區>`，存在 `progress.roads`；故事進度和支線一樣存在 `progress.story`。細節見 [`docs/long-roads.md`](docs/long-roads.md)。
 
@@ -105,7 +105,7 @@ leaderboard  { playerId FK 唯一, nickname, sparksTotal, updatedAt }
   （mastery、contributions、battle_log、leaderboard），
   其餘遊戲狀態存 `saves.dataJson` 全量快照，讀寫快、遷移簡單；
   拆表資料與快照在同一 transaction 寫入，避免不一致。
-- **獎勵伺服器結算**：金幣/XP/掉落/友誼火花一律 server 依
+- **獎勵伺服器結算**：銅幣/XP/掉落/友誼火花一律 server 依
   掉落表與封頂計算後寫 DB，前端只送事件不申報金額；
   contributions 以 `idempotencyKey` 唯一索引防重送灌水。
 - **訪客隔離**：所有查詢以 playerId 為界；訪客只能讀寫自己
