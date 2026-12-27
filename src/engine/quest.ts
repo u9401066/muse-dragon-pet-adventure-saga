@@ -42,23 +42,44 @@ export function departure(z: Zone, p: Pick<Progress, 'story'>) {
 
 /** 一個地方同時進行（等人接或已接下）的支線上限。再多，孩子就不知道該先找誰 */
 export const AT_ONCE = 4;
-/** 前面排了幾件事：淺的先出現，後來才開放的不會把先出現的擠掉 */
-const depthOf = (q: Quest, all: ReadonlyMap<string, Quest>): number =>
-  Math.max(0, ...(q.needs ?? []).map((f) => { const from = all.get(f.split(':')[1] ?? ''); return 1 + (from ? depthOf(from, all) : 0); }));
+/** 只快取劇本不變的先決條件與深度。圖包換了陣列就重算，玩家進度每次重讀。 */
+const offerIndex = new WeakMap<readonly Quest[], Map<Quest, { needs: string[]; depth: number }>>();
+function offersOf(quests: readonly Quest[]) {
+  const ready = offerIndex.get(quests);
+  if (ready) return ready;
+  const all = new Map(quests.map(q => [q.questId, q]));
+  const byQuest = new Map<Quest, { needs: string[]; depth: number }>();
+  function rank(q: Quest): number {
+    const known = byQuest.get(q);
+    if (known) return known.depth;
+    const needs = (q.needs ?? []).map(f => f.split(':')[1] ?? '');
+    const depth = Math.max(0, ...needs.map(id => { const from = all.get(id); return 1 + (from ? rank(from) : 0); }));
+    byQuest.set(q, { needs, depth });
+    return depth;
+  }
+  for (const q of quests) if (q.thread !== 'main') rank(q);
+  offerIndex.set(quests, byQuest);
+  return byQuest;
+}
 /**
  * 現在看得到的任務。主線、已接下與做完的都在；還沒接的支線，每個地方補到 AT_ONCE 條為止，
  * 而且同一個人身上一次只有一件事。做完一條，下一條才出現。
  */
 export function onOffer(quests: readonly Quest[], p: Progress): Quest[] {
-  const all = new Map(quests.map((q) => [q.questId, q])), state = new Map(quests.map((q) => [q, stateOf(q, p)])), kept = new Set(quests.filter((q) => q.thread === 'main' || state.get(q) !== 'open'));
+  const ranks = offersOf(quests), state = new Map(quests.map((q) => [q, stateOf(q, p)])), kept = new Set(quests.filter((q) => q.thread === 'main' || state.get(q) !== 'open'));
   const count = new Map<string, number>(), busy = new Set<string>();
   const take = (q: Quest) => { kept.add(q); count.set(q.zone, (count.get(q.zone) ?? 0) + 1); busy.add(`${q.zone}/${q.beats[0]!.object}`); };
   const side = quests.filter((q) => q.thread !== 'main');
   side.filter((q) => state.get(q) === 'taken').forEach(take);
-  // 同一層先取較早解鎖的任務。story 按結局完成順序寫入，和 changedTalk 相同。
+  // 先取較早解鎖的任務，避免後來才開放的短支線擠掉舊委託。story 按結局完成順序寫入，和 changedTalk 相同。
   const order = new Map(Object.keys(p.story).map((id, i) => [id, i + 1]));
-  const since = (q: Quest) => Math.max(0, ...(q.needs ?? []).map(f => order.get(f.split(':')[1] ?? '') ?? 0));
-  for (const { q } of side.filter((q) => state.get(q) === 'open').map((q) => ({ q, depth: depthOf(q, all), start: since(q) })).sort((a, b) => a.depth - b.depth || a.start - b.start))
+  const choices = side.filter(q => state.get(q) === 'open').map(q => {
+    const { needs, depth } = ranks.get(q)!;
+    const start = Math.max(0, ...needs.map(id => order.get(id) ?? 0));
+    return { q, start, depth };
+  });
+  choices.sort((a, b) => a.start - b.start || a.depth - b.depth || (a.q.questId < b.q.questId ? -1 : a.q.questId > b.q.questId ? 1 : 0));
+  for (const { q } of choices)
     if ((count.get(q.zone) ?? 0) < AT_ONCE && !busy.has(`${q.zone}/${q.beats[0]!.object}`)) take(q);
   return quests.filter((q) => kept.has(q));
 }

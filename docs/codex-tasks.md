@@ -12,6 +12,11 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 - **城鎮要看起來真的住了人**：154 張不能進去的房子、圍牆、田地和人群。圖單、規格、先後順序在 [`street-art-list.md`](street-art-list.md)，為什麼這樣定在 [`world-scale.md`](world-scale.md)。分支 `agent/codex/streets-070`。
 - 先交長明城、銀脊山脈和路人，共 52 張。位置資料和程式由 Claude 接，不必附補丁。
 
+## 0.7.0 都城與海港的地標（2026-12-27，最新）
+
+- **長明城加三個城區、三燈港加兩個城區**：24 張地標，圖單在 [`town-renewal.md`](town-renewal.md) 第六節。分支 `agent/codex/city-harbor-070`，先交六張看風格。
+- **街景的後兩批照常畫**，順序改成 `bay`（三燈港要用）先，再 `ridge` 雪天版、`river`、`wood`、`wind`。全部 27 張地圖各放幾間，看同一份的第四節。
+
 ## 0.7.0 野外痕跡（2026-12-27，可以跟街景同時做）
 
 - **大路旁邊要看得出以前住過很多人**：16 張，圖單和原則在 [`wild-traces-list.md`](wild-traces-list.md)。分支 `agent/codex/wild-traces-070`。先交六張看風格。

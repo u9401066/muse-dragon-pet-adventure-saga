@@ -143,6 +143,7 @@
 |---|---|
 | [world-map.md](world-map.md) | 大地圖設計 |
 | [world-scale.md](world-scale.md) | 世界多大、各地多少人、城鎮地圖要多大、街景怎麼擺才夠密 |
+| [town-renewal.md](town-renewal.md) | 全部城鎮翻新表：27 張地圖與 30 個小站各該多大，長明城與三燈港怎麼加城區 |
 | [street-art-list.md](street-art-list.md) | 給 Codex 的街景素材單：154 張不能進去的房子、圍牆、田地與人群 |
 | [wild-traces-list.md](wild-traces-list.md) | 野外痕跡圖單（16 張）：大路旁邊以前有人住過的樣子 |
 | [small-map.md](small-map.md) | 城鎮、野外、室內 |
