@@ -1,4 +1,6 @@
 import { armors, type Armor } from './atlas.ts';
+import saved from './fittings.ts';
+import { neutral, type Fittings } from './fitting.ts';
 type Brush = CanvasRenderingContext2D;
 type Cut = readonly number[];
 /** 領口、下襬中心，基本寬度，肩線坡度。繪製前把前臂、劍和下巴留在前景。 */
@@ -41,19 +43,29 @@ function exclude(g:Brush, outline:Cut) {
   g.closePath(); g.clip('evenodd');
 }
 
-function dress(g: Brush, a: Armor, view:number, fit:Pattern, belt?:string) {
+/** 編輯器的拖曳點和遊戲採同一組位置。遮罩固定在身體上，只有衣料跟著修正。 */
+export function layout(a: Armor, view:number, fit:Pattern, part:string) {
   const {width,hem,shoulder} = armors[a.id]!;
-  const [x,y,end,bottom,span,slope] = fit.seam;
-  const rear = view===3, w = span * (rear ? 1 : width), length = (bottom-y)*(rear ? 1 : hem);
+  const [left,top,end,bottom,span,angle] = fit.seam;
+  const tune = a.adjustment ?? (saved as Fittings)[a.id]?.[part] ?? neutral;
+  const rear = view===3, height=bottom-top;
+  const w = span * (rear ? 1 : width) * (tune.width/100);
+  const length = height*(rear ? 1 : hem)*(tune.length/100);
+  return { x:left+tune.x, y:top+tune.y, w, length, shoulder, height,
+    slope:angle+tune.slope/100, lean:(end-left)/height+tune.drift/length };
+}
+
+function dress(g: Brush, a: Armor, view:number, fit:Pattern, part:string, belt?:string) {
+  const {x,y,w,length,shoulder,height,slope,lean} = layout(a,view,fit,part);
   g.save();
   for (const edge of fit.keep ?? []) exclude(g, edge);
   const draw = () => {
     g.save();
-    g.transform(1,slope,(end-x)/(bottom-y),1,x,y);
+    g.transform(1,slope,lean,1,x,y);
     g.drawImage(a.image,view*192+2,2,188,240,-w/2,0,w,length);
     // 腰帶跟著軀幹轉動，前臂及劍仍在腰帶前面。
     if (belt) {
-      g.translate(0,(bottom-y)*.68);
+      g.translate(0,height*.68);
       g.fillStyle = belt;
       g.fillRect(-w*.36,-6,w*.71,12);
       g.strokeStyle = '#e5b265';
@@ -66,19 +78,24 @@ function dress(g: Brush, a: Armor, view:number, fit:Pattern, belt?:string) {
   if (fit.arm.length) exclude(g,fit.arm);
   draw(); g.restore();
   // 立領、毛皮與金屬護肩包在袖子外。舉劍時上臂必須在最前面。
-  if (shoulder && fit.arm.length && fit.arm[1]! >= y-10 && fit.arm[0]! > 5) {
+  if (shoulder && fit.arm.length && fit.arm[1]! >= fit.seam[1]-10 && fit.arm[0]! > 5) {
     g.beginPath(); g.rect(x-w/2,y-20,w*.43,20+length*shoulder); g.clip(); draw();
   }
   g.restore();
 }
 
 /** 座標依 720 × 614.4 參考圖左 180、上 120 的裁片量測。 */
-export function battleArmor(g:Brush, a:Armor, key:string, belt?:string) {
+export function battlePattern(key:string) {
   const found = /^actor-road-3(-coat)?-(idle|windup|guard|attack|hurt)$/.exec(key);
   if (!found) return;
   const fit=(found[1] ? bare : helm)[found[2]!]!;
+  return {fit, part:(found[1] ? '' : 'helm-')+found[2], view:1};
+}
+export function battleArmor(g:Brush, a:Armor, key:string, belt?:string) {
+  const pattern = battlePattern(key);
+  if (!pattern) return;
   g.save(); g.scale(g.canvas.width/720,g.canvas.height/614.4); g.translate(180,120);
-  dress(g,a,1,fit,belt); g.restore();
+  dress(g,a,pattern.view,pattern.fit,pattern.part,belt); g.restore();
 }
 
 // 原畫正面、側面、背面的八格肩線與下襬各自量測，最後一格接回第一格。
@@ -87,24 +104,33 @@ const side = [139,137,136,136,138,139,138,137];
 const sway = [0,2,0,-2,-1,2,0,-2];
 const tail = [1,-1,-6,-5,-1,3,5,4];
 const wrist = [[161,115],[157,125],[151,128],[156,124],[167,115],[166,119],[158,124],[147,127]];
-export function walkingArmor(g:Brush, a:Armor, face:string, frame:number) {
+function walkFit(face:string, frame:number):Pattern {
   const still = frame < 0, rise = still ? 0 : sway[frame]!;
   if (face === '-back') {
     const x = still ? 127 : 126 + [0,0,-2,-1,1,2,0,0][frame]!;
     const floor = still ? 183 : 180+rise;
-    dress(g,a,3,{seam:[x,83+rise,x+(still ? 0 : tail[frame]!),floor,86,0],arm:[],
-      keep:[[x-28,62,x+28,62,x+21,90+rise,x+1,113+rise,x-14,103+rise,x-25,93+rise]]});
+    return {seam:[x,83+rise,x+(still ? 0 : tail[frame]!),floor,86,0],arm:[],
+      keep:[[x-28,62,x+28,62,x+21,90+rise,x+1,113+rise,x-14,103+rise,x-25,93+rise]]};
   } else if (face === '-side') {
     const x=still ? 137 : side[frame]!, [wx,wy]=still ? [151,128] : wrist[frame]!;
-    dress(g,a,2,{seam:[x,56+rise,x-6,130+rise,36,.14],
+    return {seam:[x,56+rise,x-6,130+rise,36,.14],
       arm:[x-13,62+rise,x+1,64+rise,x+1,89+rise,wx!+3,wy!-9,wx!-6,wy!+4,x-12,101+rise],
-      keep:[[x-24,30,x-4,30,x-12,74,x-34,104]]});
+      keep:[[x-24,30,x-4,30,x-12,74,x-34,104]]};
   } else {
     const x=still ? 133 : front[frame]!;
     const near=still ? 96 : [117,115,107,112,96,94,94,93][frame]!;
     const far=still ? 166 : [165,165,162,164,148,146,145,148][frame]!;
-    dress(g,a,0,{seam:[x,56+rise,x,121+rise,51,0],
+    return {seam:[x,56+rise,x,121+rise,51,0],
       arm:[x-28,64+rise,x-17,67+rise,x-17,90+rise,near+7,117,near+2,131,near-7,131,x-31,88],
-      keep:[[x+16,75,x+26,70,x+32,93,far+9,132,far-7,132,far-7,112,x+15,89]]});
+      keep:[[x+16,75,x+26,70,x+32,93,far+9,132,far-7,132,far-7,112,x+15,89]]};
   }
+}
+
+export function walkingPattern(face:string, frame:number) {
+  const [view,part] = face === '-back' ? [3,'back'] as const : face === '-side' ? [2,'side'] as const : [0,'front'] as const;
+  return {view,part,fit:walkFit(face,frame)};
+}
+export function walkingArmor(g:Brush, a:Armor, face:string, frame:number) {
+  const {view,part,fit} = walkingPattern(face,frame);
+  dress(g,a,view,fit,part);
 }
