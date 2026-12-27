@@ -76,7 +76,7 @@
   "remark": {
     "title": "寫錯字寫出來的 OK",
     "kind": "word",
-    "text": "OK 大概是全世界最多人聽得懂的字，它的來歷很好笑。一八三〇年代，美國波士頓的報紙流行一種玩笑，故意把字拼錯，再縮成幾個字母。all correct 的意思是「全部正確」，有人偏偏寫成 oll korrect，縮成 o.k.，一八三九年三月二十三日印在報紙上。同一批玩笑大多被忘記了，只有它留下來。新的字就是這樣來的，有人先用，別人覺得好用，也跟著用。你們班上有沒有一個字，只有你們班才懂？",
+    "text": "OK 大概是全世界最多人聽得懂的字，它的來歷很好笑。一八三〇年代，美國波士頓的報紙流行一種玩笑，故意把字拼錯，再縮成幾個字母。all correct 的意思是「全部正確」，有人偏偏寫成 oll korrect，縮成 o.k.，一八三九年三月二十三日印在報紙上。同一批玩笑大多被忘記了，只有它留下來。新的字就是這樣來的，有人先用，別人覺得好用，也跟著用。嘿侯也有一個很像的親戚，英語裡的 heigh-ho，是從前的人嘆氣時說的，芬恩的字典太薄，沒有收。你們班上有沒有一個字，只有你們班才懂？",
     "sketch": [
       "o.k.",
       "舊報紙",
@@ -137,8 +137,8 @@
     "a07": {
       "type": "line",
       "speaker": "las",
-      "text": "亂講，是「開飯」。那天我端著湯走過來，他們喊了一聲嘿侯，全部的人就跑過來拿碗。我現在每天中午都這樣喊，一喊就來，比敲鍋子還快。",
-      "en": "Nonsense! It means \"food is ready\". I came along with my soup, they shouted \"Heyho!\", and everyone ran over with a bowl. Now I shout it every day at noon. It works better than a bell.",
+      "text": "亂講，是「開飯」。那天我端著湯走過來，他們喊了一聲嘿侯，全部的人就跑過來拿碗。我這兩天中午都這樣喊，一喊就來，比敲鍋子還快。",
+      "en": "Nonsense! It means \"food is ready\". I came along with my soup, they shouted \"Heyho!\", and everyone ran over with a bowl. I shouted it at noon yesterday, too. It works better than a bell.",
       "listen": "ready",
       "next": "a08"
     },
@@ -161,8 +161,8 @@
     "a10": {
       "type": "line",
       "speaker": "captain",
-      "text": "我一直以為，是「天亮了」。我那天還在睡，聽見好大一聲「嘿侯」，睜開眼睛，天就亮了。",
-      "en": "I always thought it meant \"good morning\". I was asleep that day. I heard a loud \"Heyho!\", I opened my eyes, and the sun was up.",
+      "text": "我還以為，是「天亮了」。我那天還在睡，聽見好大一聲「嘿侯」，睜開眼睛，天就亮了。",
+      "en": "I thought it meant \"good morning\". I was asleep that day. I heard a loud \"Heyho!\", I opened my eyes, and the sun was up.",
       "listen": "asleep",
       "next": "ch1"
     },
@@ -267,8 +267,8 @@
     "b03": {
       "type": "line",
       "speaker": "captain",
-      "text": "這樣看，我也沒有說錯。那天早上，它就是把我叫醒了嘛。",
-      "en": "Then I wasn't wrong, was I? That word really did wake me up.",
+      "text": "拉繩子喊的啊。……那我要在床邊綁一條繩子。叫得醒我的字，全碼頭就這一個。",
+      "en": "So it's for pulling ropes. Then I'll tie a rope beside my bed. No other word on this pier can wake me up.",
       "listen": "wake",
       "next": "b04"
     },
@@ -368,7 +368,7 @@
       "type": "ending",
       "endingId": "empty-card",
       "title": "芬恩賣空白的卡片賣光了",
-      "entry": "有人寫「魚咬鉤了」，有人寫「我在這裡」，還有一張被風吹到我的腳邊，上面寫著「生日快樂」。芬恩把每一張都借回來抄，抄到手痠。他發現他付了墨水，付了紙，還要付時間，算了一算，這門生意賺了三枚銅幣，全部拿去買拉斯的麵包了。",
+      "entry": "有人寫「魚咬鉤了」，有人寫「我在這裡」，還有一張被風吹到我的腳邊，上面寫著「生日快樂」。芬恩把每一張都借回來抄，抄到手痠。他發現墨水要錢，紙更貴，算了一算，這門生意賺了三枚銅幣，全部拿去買拉斯的麵包了。",
       "rewards": [
         {
           "kind": "coins",

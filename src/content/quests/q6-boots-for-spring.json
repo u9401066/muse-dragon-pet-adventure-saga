@@ -10,7 +10,7 @@
   "status": "published",
   "zone": "road-tower",
   "giver": "卡洛",
-  "note": "架子上有一雙很小的靴子，紙條寫著：春天來拿。那是十一年前的春天。今天來了一個高高的女孩，想用桃子換鞋帶。",
+  "note": "架子上有一雙很小的靴子，說好春天來拿。那是十一年前的春天。今天來了一個高高的女孩，想用桃子換鞋帶。",
   "needs": [
     "done:ch-g6-whose-order"
   ],
@@ -69,7 +69,7 @@
     {
       "object": "carlo",
       "talk": [
-        "我問她，為什麼不去學別的。她說，她想知道十一年前，有人怎麼看出來她的右腳短一點。……我說，看就是了。她每天坐在門口看別人的腳，看到人家都不敢從這裡走。"
+        "我問她，為什麼不去學別的。她說，她想知道十一年前，有人怎麼看出來她右腳不敢用力。……我說，看就是了。她每天坐在門口看別人的腳，看到人家都不敢從這裡走。"
       ]
     },
     {
@@ -82,7 +82,7 @@
   "remark": {
     "title": "還能走路的舊鞋",
     "kind": "life",
-    "text": "你穿不下的鞋子，說不定可以再走很遠的路。臺灣有一個「舊鞋救命」的活動，從二〇一四年開始，把舊鞋送到非洲東部的山區，那裡的泥土裡有一種沙蚤，會從腳底鑽進去，赤著腳走路的孩子常常因此受傷。要送的鞋子得是乾淨的、沒有破的，兩隻綁在一起，拖鞋和高跟鞋都不收。整理鞋櫃的時候，找大人一起看看。送之前先洗乾淨，再自己問一句：這一雙，我願意拿給朋友穿嗎？",
+    "text": "你穿不下的鞋子，說不定可以再走很遠的路。臺灣有一個「舊鞋救命」的活動，從二〇一四年開始，把舊鞋送到非洲東部的山區，那裡的泥土裡有一種沙蚤，會從腳底鑽進去，赤著腳走路的孩子常常因此受傷。要送的鞋子得是乾淨的、沒有破的，兩隻綁在一起，拖鞋和高跟鞋都不收，收的種類有時候會變，先看活動網站的公告。整理鞋櫃的時候，找大人一起看看。送之前先洗乾淨，再自己問一句：這一雙，我願意拿給朋友穿嗎？",
     "sketch": [
       "兩隻綁一起",
       "洗乾淨",
@@ -156,22 +156,22 @@
     },
     "a06b": {
       "type": "narration",
-      "text": "最上面那一格放著一雙小小的靴子，比你的手掌長一點，皮上過油，擦得很亮。右邊的鞋跟，比左邊的高了一點點，要蹲下來才看得出來。卡洛把它拿下來，吹了吹，上面根本沒有灰塵。",
-      "en": "On the top shelf stood a pair of tiny boots, not much longer than your hand. The heel on the right boot was just a little higher than the left one. Carlo took them down and blew on them, but there was no dust.",
+      "text": "最上面那一格放著一雙小小的靴子，比你的手掌長一點，皮上過油，擦得很亮。右邊的鞋跟，比左邊的高了一點點，要歪著頭看才看得出來。卡洛走過去，對著架子吹了吹，上面根本沒有灰塵。",
+      "en": "On the top shelf stood a pair of tiny boots, not much longer than your hand. The heel on the right boot was just a little higher than the left one. Carlo blew on the shelf, but there was no dust.",
       "listen": "heel",
       "next": "b01"
     },
     "b01": {
       "type": "narration",
-      "text": "靴子裡面塞著一張紙條。卡洛說，他從東邊搬來的時候，路上翻了一次車，好幾張紙條混在一起了，他全部收著，沒有丟。哪一張是這一雙的，他自己知道，可是他不說。他把一疊紙條交給你，叫你看看。",
-      "en": "There was no note in the boots. \"My cart fell over once, on the way here,\" said Carlo, \"and all my notes got mixed up. I know which one goes with this pair. But I want you to tell me.\"",
+      "text": "卡洛把架子最上面那雙小靴子拿下來，右邊的鞋跟高一點點。靴子裡沒有紙條。他說，搬來的時候翻了一次車，好幾張紙條混在一起了，他全部收著。哪一張是這一雙的，他自己知道，可是他不說，他叫你看看。",
+      "en": "Carlo took down a tiny pair of boots. The right heel was a little higher. There was no note inside. \"My cart fell over once,\" he said, \"and all my notes got mixed up. I know which one goes with this pair. But I want you to tell me.\"",
       "listen": "note",
       "next": "p01"
     },
     "p01": {
       "type": "passage",
       "title": "等人來拿的靴子",
-      "text": "（卡洛的紙條，四張。上面的字寫得很用力。）\n\n【一】\n四百一十九年，冬天。女孩，六歲。\n左邊的鞋跟墊高。她站著的時候，身體往右邊歪。\n媽媽付的錢。說好春天來拿。\n雪還沒有化，那個村子就搬走了。\n\n【二】\n四百一十九年，冬天。男孩，六歲。\n右邊的鞋跟墊高，他生下來右腿就短一點。\n爸爸付了一半。後來爸爸來拿走了，另外一半用一隻雞付的。\n雞很兇。\n\n【三】\n四百一十九年，冬天。女孩，六歲。\n從樹上掉下來，扭到右腳，不肯躺著。走路的時候，右腳不敢用力。\n右邊的鞋跟墊高一點點，踩下去比較不痛。再過一年長好了，就可以拿掉。\n媽媽付了錢，全部付清。女孩說她春天自己來拿，不要媽媽陪。\n我問她認不認得路。她說聞得到皮的味道就到了。\n雪還沒有化，那個村子就搬走了。\n\n【四】\n四百二十年，冬天。女孩，五歲。\n右邊的鞋跟墊高。媽媽說不急。\n我說我也不急。她隔了兩年才來，腳長大了，我重新做了一雙，舊的她沒有帶走。\n舊的那一雙，我拆了，皮拿去補別的鞋。\n\n（最後面，另外寫了一行小字。）\n有人叫我把沒有人拿的鞋賣掉。我說好，每年都說好。\n我只會等。等不到也不是她的錯。桃子熟的時候，我會想到她。",
+      "text": "（卡洛的紙條，四張。上面的字寫得很用力。）\n\n【一】\n四百一十九年，年初。女孩，六歲。\n左邊的鞋跟墊高。她站著的時候，身體往左邊歪。\n媽媽付的錢。說好春天來拿。\n雪還沒有化，那個村子就搬走了。\n\n【二】\n四百一十九年，年初。男孩，六歲。\n右邊的鞋跟墊高，他生下來右腿就短一點。\n爸爸付了一半。後來爸爸來拿走了，另外一半用一隻雞付的。\n雞很兇。\n\n【三】\n四百一十九年，年初。女孩，六歲。\n從樹上掉下來，扭到右腳，不肯躺著。走路的時候，右腳不敢用力。\n右邊的鞋跟墊高一點點，踩下去比較不痛。再過一年長好了，就可以拿掉。\n媽媽付了錢，全部付清。女孩說她春天自己來拿，不要媽媽陪。\n我問她認不認得路。她說聞得到皮的味道就到了。\n雪還沒有化，那個村子就搬走了。\n\n【四】\n四百二十年，年初。女孩，五歲。\n右邊的鞋跟墊高。媽媽說不急。\n我說我也不急。她隔了兩年才來，腳長大了，我重新做了一雙，舊的她沒有帶走。\n舊的那一雙，我拆了，皮拿去補別的鞋。\n\n（最後面，另外寫了一行小字。）\n有人叫我把沒有人拿的鞋賣掉。我說好，每年都說好。\n我只會等。等不到也不是她的錯。桃子熟的時候，我會想到她。",
       "glossary": [
         {
           "word": "付清",
@@ -212,19 +212,19 @@
           "choices": [
             "她今年看起來十六、七歲",
             "她帶了一籃桃子來換東西",
-            "她說這間店裡有皮的味道",
+            "她在卡洛面前一點也不怕",
             "她從樹上掉下來，扭到右腳"
           ],
           "answer": 3,
-          "explanation": "年紀一樣的人很多，桃子和皮的味道也不稀奇。從樹上掉下來，又扭到右腳，這兩件事她剛才自己說過。"
+          "explanation": "年紀一樣的人很多，帶桃子、不怕生的人也不稀奇。從樹上掉下來，又扭到右腳，這兩件事她剛才自己說過。"
         }
       ],
       "next": "b02"
     },
     "b02": {
       "type": "narration",
-      "text": "你把第三張遞過去，沒有念出來。妮塔接過來，自己看。她看得很慢，看到「不要媽媽陪」，噗的一聲笑出來，再往下看，就不笑了。她拿起一隻小靴子，把手放進去，放到第三根手指就卡住了。",
-      "en": "You gave her the third note and didn't say anything. She read it slowly. She laughed out loud at one line. Then she stopped laughing. She put her hand into one of the boots, but only three fingers went in.",
+      "text": "你把第三張遞過去，沒有念出來。妮塔接過來，自己看。她看得很慢，看到「不要媽媽陪」，噗的一聲笑出來，再往下看，就不笑了。她拿起一隻小靴子，把手伸進去，手指一下子就頂到鞋頭了。",
+      "en": "You gave her the third note and didn't say anything. She read it slowly. She laughed out loud at one line. Then she stopped laughing. She put her hand into one of the boots, and her fingers touched the end at once.",
       "listen": "fingers",
       "next": "b03"
     },
@@ -321,30 +321,30 @@
     "c04": {
       "type": "line",
       "speaker": "carlo",
-      "text": "先學打洞。錐子我來拿，用完放回我這裡。妳看著線，不要看手。……對。歪了。歪了沒關係，再打一個。",
-      "en": "First, learn to make holes. The sharp tool stays with me when you're not using it. Watch the line, not your hand. Good. That one's crooked. It doesn't matter. Make another one.",
+      "text": "先學打洞。錐子用完，放回我這裡。扶皮的那隻手，離遠一點。看著線。……對。歪了。歪了沒關係，再打一個。",
+      "en": "First, learn to make holes. Give the sharp tool back to me when you finish. Keep your other hand far away from it, and watch the line. Good. That one's crooked. It doesn't matter. Make another one.",
       "listen": "sharp",
       "next": "c05"
     },
     "c05": {
       "type": "narration",
-      "text": "小靴子換了新的鞋帶，右邊墊高的那一塊，卡洛拆下來了。他說，一年以後就該拿掉的，慢了十年。傍晚，洗衣服的太太的孫子扶著門框，搖搖晃晃，想走又不敢走。妮塔看了看他的腳，又看了看架子。",
-      "en": "Carlo put new laces in the little boots and took off the extra piece under the right heel. \"She doesn't need it now,\" he said. That evening, a baby stood in the doorway. He wanted to walk, but he didn't dare.",
-      "listen": "dare",
+      "text": "小靴子換了新的鞋帶，右邊墊高的那一塊，卡洛拆下來了。他說，一年以後就該拿掉的，慢了十年。傍晚，一個五、六歲的男孩赤著腳從門口經過，路還燙，他踮著腳，跳一下，叫一聲。妮塔看了看他的腳，又看了看架子。",
+      "en": "Carlo put new laces in the little boots and took off the extra piece under the right heel. \"She doesn't need it now,\" he said. That evening, a small boy came past with no shoes on. The road was still hot, so he hopped and said \"Ow!\" at every step.",
+      "listen": "hopped",
       "next": "c06"
     },
     "c06": {
       "type": "line",
       "speaker": "nita",
-      "text": "借你！只有借喔。會走了就要還，下一個還在等。",
-      "en": "You can borrow them! But only borrow. When you can walk, bring them back. Somebody else is waiting.",
+      "text": "借你！只有借喔。穿不下了就要還，下一個還在等。",
+      "en": "You can borrow them! But only borrow. When they get too small, bring them back. Somebody else is waiting.",
       "listen": "borrow",
       "next": "c07"
     },
     "c07": {
       "type": "narration",
-      "text": "小孩穿上靴子，低頭看了好久，走了一步，坐下去，又站起來，走了三步。卡洛沒有抬頭，可是他的槌子停了。妮塔在紙條背面寫上今天的日子，寫「第一家」，寫完問卡洛，下面要不要多畫幾條線。他說，多畫幾條。",
-      "en": "The baby took one step and sat down. Then he got up and took three. Carlo didn't look up, but his hammer stopped. Nita wrote \"First family\" on the back of the note and drew some empty lines under it.",
+      "text": "男孩穿上靴子，低頭看看，踩了一步，等著，沒有燙。他又踩一步，然後就在路上來回跑，跑了三趟。卡洛沒有抬頭，可是他的槌子停了。妮塔在紙條背面寫上今天的日子，寫「第一家」，寫完問卡洛，下面要不要多畫幾條線。他說，多畫幾條。",
+      "en": "The boy took one step and waited. It wasn't hot! Then he ran up and down the road three times. Carlo didn't look up, but his hammer stopped. Nita wrote \"First family\" on the back of the note and drew some empty lines under it.",
       "listen": "step",
       "next": "z1"
     },
@@ -352,7 +352,7 @@
       "type": "ending",
       "endingId": "boots-lent",
       "title": "十一年後春天的靴子出門了",
-      "entry": "她說她聞到皮的味道才跑進來的，本來只是想躲太陽。八月我們再經過，架子上空出來的那一格，放著她自己做的第一雙，兩隻都是右腳，一隻大一隻小。卡洛看了半天，只說縫得很直。她高興得多掃了一次地，又掃出來三根釘子，兩根是彎的。",
+      "entry": "她說她聞到皮的味道才跑進來的，本來只是想躲太陽。八月我們再經過，架子上空出來的那一格，放著她自己做的第一雙，兩隻都是右腳，一隻大一隻小。卡洛翻過來，又翻過去，只說縫得很直。她高興得多掃了一次地，又掃出來三根釘子，兩根是彎的。",
       "rewards": [
         {
           "kind": "coins",

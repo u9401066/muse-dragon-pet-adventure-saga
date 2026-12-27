@@ -120,7 +120,7 @@
       "object": "tide-steps",
       "ending": "home-song",
       "talk": [
-        "石階邊坐了一排小孩，腳泡在水裡唱歌，每天都唱同一句：“Come in and dry your feet!” 唱的人自己的腳都是溼的。"
+        "石階邊坐了一排小孩，腳泡在水裡，每天唱同一句：“Come in and dry your feet!” 唱的人腳都是溼的。拉斯坐在最底下那一級，浪一大，就把全部的人趕上來。"
       ]
     },
     {
@@ -134,7 +134,7 @@
   "remark": {
     "title": "聽錯的歌詞也有名字",
     "kind": "word",
-    "text": "把歌詞聽成別的意思，英語裡有一個專門的字，叫 mondegreen。有一位美國作家小時候聽媽媽念一首老詩，最後一句是「把他放在草地上」（laid him on the green），她聽成「還有蒙德格林小姐」（Lady Mondegreen），還替那位不存在的小姐難過了好久。一九五四年，她寫文章講了這件事，大家就用這個名字來叫聽錯的歌詞。歌聽錯了，笑一笑就好，搭船的時候可不行。上船先聽船員說救生衣放在哪裡、怎麼穿，沒聽清楚，就請他再說一次。",
+    "text": "把歌詞聽成別的意思，英語裡有一個專門的字，叫 mondegreen。有一位美國作家小時候聽媽媽念一首老詩，最後一句是「把他放在草地上」（laid him on the green），她聽成「還有蒙德格林夫人」（Lady Mondegreen），還替那位不存在的夫人難過了好久。一九五四年，她寫文章講了這件事，大家就用這個名字來叫聽錯的歌詞。歌聽錯了，笑一笑就好，搭船的時候可不行。上船先聽船員說救生衣放在哪裡、怎麼穿，沒聽清楚，就請他再說一次。",
     "sketch": [
       "真的歌詞",
       "聽成的",
@@ -164,7 +164,7 @@
     },
     "a03": {
       "type": "narration",
-      "text": "你順著他的湯勺看過去。海上有一條藍色的船，尾巴翹翹的，離石階三百公尺，屁股對著大家。船帆收得好好的，也沒有人在划。船頭有一個木頭做的女人，張著嘴，風把她的歌聲一小截一小截吹過來。",
+      "text": "你順著他的湯勺看過去。海上有一條藍色的船，尾巴翹翹的，離石階三百公尺，屁股對著大家。船帆收得好好的，也沒有人在划。船頭有一個木頭做的女人，張著嘴，歌聲一小截一小截飄過來。",
       "en": "You looked where his spoon was pointing. A blue ship lay three hundred metres away, with its back to everyone. There was a wooden woman on the front of it, and she was singing.",
       "listen": "front",
       "next": "a04"
@@ -195,7 +195,7 @@
     "p01": {
       "type": "passage",
       "title": "老碼頭的迎客規矩",
-      "text": "（紙很舊，中間破了一個洞，拉斯用麵糊黏起來。紙角被什麼東西啃過，拉斯說不是他。）\n\n一、船還沒有到，先點燈。石階旁邊掛一盞，白天也點。海上霧大，人家遠遠看見燈，就知道有人在等。\n\n二、海民上岸，先敲雪。用長刷子，敲肩膀，敲帽子，敲靴子。敲完再擁抱，不然兩個人都會溼。\n\n三、再洗腳。在船上住久了的人，腳是冰的。\n一個人一桶，一桶十五瓢。熱水兩瓢，就要配冷水三瓢，照這樣加到滿。\n大人先把手肘放進去試。手肘說可以，才可以。\n\n四、洗腳的時候，不可以問人家路上的事。等他自己說。路上如果很順利，他會一直說。如果他只說「水很熱」，就再替他加一瓢。\n\n五、腳擦乾，才可以喝湯。湯要濃。\n\n六、海民的孩子第一次上岸，走路會搖，那是因為地不會動，他不習慣。不可以笑。想笑的人，去後面看鍋子。\n\n七、他們過完年就要走。走的那天，桶子要洗乾淨，倒過來放，讓他們在船上看得見。這是在說，明年還有。\n\n【拉斯用鉛筆寫的】\n今天是七月，沒有雪。可是第二條沒有寫「有雪才敲」，我還是把刷子準備好了。\n海民都是冬天來，沒有人在夏天來過。希望他們不要問我雪在哪裡。",
+      "text": "（紙很舊，中間破了一個洞，拉斯用麵糊黏起來。紙角被什麼東西啃過，拉斯說不是他。）\n\n一、船還沒有到，先點燈。石階旁邊掛一盞，白天也點。海上霧大，人家遠遠看見燈，就知道有人在等。\n\n二、海民上岸，先敲雪。用長刷子，敲肩膀，敲帽子，敲靴子。敲完再擁抱，不然兩個人都會溼。\n\n三、再洗腳。在船上住久了的人，腳是冰的。\n一個人一桶，一桶十五瓢。先倒冷水三瓢，再加溫熱的水兩瓢，照這樣加到滿。燒滾的水不可以直接倒。\n大人先把手肘放進去試。手肘說可以，才可以。\n\n四、洗腳的時候，不可以問人家路上的事。等他自己說。路上如果很順利，他會一直說。如果他只說「水很熱」，就再替他加一瓢。\n\n五、腳擦乾，才可以喝湯。湯要濃。\n\n六、海民的孩子第一次上岸，走路會搖，那是因為地不會動，他不習慣。不可以笑。想笑的人，去後面看鍋子。\n\n七、他們過完年就要走。走的那天，桶子要洗乾淨，倒過來放，讓他們在船上看得見。這是在說，明年還有。\n\n【拉斯用鉛筆寫的】\n今天是七月，沒有雪。可是第二條沒有寫「有雪才敲」，我還是把刷子準備好了。\n海民都是冬天來過年。夏天來住下的，一個也沒有。希望他們不要問我雪在哪裡。",
       "glossary": [
         {
           "word": "瓢",
@@ -262,7 +262,7 @@
     },
     "a09": {
       "type": "narration",
-      "text": "藍色的船慢慢轉過來，對著石階開。兩百八十公尺，兩百五十公尺。你看得見甲板上有一個女孩，辮子在風裡亂甩，兩隻手緊緊抱著舵。大家都不敢喘氣。船工把兩個小孩往後面拉，拉到石階最上面。",
+      "text": "藍色的船慢慢轉過來，對著石階開。兩百八十公尺，兩百五十公尺。看得見甲板上有一個女孩，辮子甩來甩去，兩隻手緊緊抱著舵。大家都不敢喘氣。船工把兩個小孩往後面拉，拉到石階最上面。",
       "en": "The blue ship turned slowly and came toward the steps. A girl with long braids was holding the wheel with both arms. Everyone stopped breathing. The worker pulled two small children back.",
       "listen": "toward",
       "next": "a10"
@@ -308,12 +308,12 @@
     "t01": {
       "type": "tale",
       "title": "床都不會動，你們怎麼睡",
-      "text": "繩梯放下來了。拉斯先爬，你第二個，小龍用飛的，只有一層樓高，牠還是喘了很久。\n\n甲板上有一個女孩，正在跟船吵架。\n\n「我把妳的海草刮掉，妳就會好了是不是？」她對著船頭喊，「還是妳要塗油？妳說啊！」\n\n船頭的木頭女人沒有回頭。她只有上半身，從船的最前面長出來，藍色的頭髮漆掉了一塊。她看著海，很有禮貌地唱她的歌。\n\n女孩轉過身，看見你們。她赤著腳，腳底厚得像鞋底。「你們是岸上的人。」她說得很快，「我是雪莉。你們的床是不是真的不會動？那你們怎麼睡得著？我外婆說的，我不相信。不會動，你怎麼知道自己在睡覺？」\n\n「我們眼睛閉起來。」你說。\n\n「就這樣？」\n\n「就這樣。」\n\n她看著你，像在看一種很勇敢的動物。\n\n「我的床會動。」小龍說，「我睡在學徒旁邊，他一直翻身。」\n\n「那個好。」雪莉點頭，「那個比較像床。」\n\n後面的艙門打開了。一位很老的船長走出來，拄著一根舊槳當拐杖，膝蓋咔咔響。她先看拉斯，再看拉斯手上的湯勺。拉斯出門太急，忘記放下來了。\n\n「你就是每次都點燈的那個胖子。」她說。\n\n「我就是。」拉斯說，「妳就是每次都回頭的那條船。」\n\n「我不是船，我是船長。」外婆說，「船不聽我的，十七年了。這孩子從出生到現在，每個港口都只看過屁股。」\n\n「是港口只看過我們的屁股！」雪莉說。",
+      "text": "繩梯放下來了。拉斯先爬，你第二個，小龍用飛的，只有一層樓高，牠還是喘了很久。\n\n甲板上有一個女孩，正在跟船吵架。\n\n「我把妳的海草刮掉，妳就會好了是不是？」她對著船頭喊，「還是妳要塗油？妳說啊！」\n\n船頭的木頭女人沒有回頭。她只有上半身，從船的最前面長出來，藍色的頭髮漆掉了一塊。她看著海，很有禮貌地唱她的歌。\n\n女孩轉過身，看見你們。她赤著腳，腳底厚得像鞋底。「你們是岸上的人。」她說得很快，「我是雪莉。你們的床是不是真的不會動？那你們怎麼睡得著？我外婆說的，我不相信。不會動，你怎麼知道自己在睡覺？」\n\n「我們眼睛閉起來。」你說。\n\n「就這樣？」\n\n「就這樣。」\n\n她看著你，像在看一種很勇敢的動物。\n\n「我的床會動。」小龍說，「我睡在學徒旁邊，他一直翻身。」\n\n「那個好。」雪莉點頭，「那個比較像床。」\n\n後面的艙門打開了。一位很老的船長走出來，拄著一根舊槳當拐杖，膝蓋咔咔響。她先看拉斯，再看拉斯手上的湯勺。拉斯出門太急，忘記放下來了。\n\n「你就是每次都點燈的，拿湯勺的那個。」她說。\n\n「我就是。」拉斯說，「妳就是每次都回頭的那條船。」\n\n「我不是船，我是船長。」外婆說，「船不聽我的，十七年了。這孩子從出生到現在，每個港口都只看過屁股。」\n\n「是港口只看過我們的屁股！」雪莉說。",
       "next": "b03"
     },
     "b03": {
       "type": "narration",
-      "text": "外婆說，舵找人修過三次，帆也換過，查不出哪裡壞。雪莉不相信查不出來。今天早上的每一次，她都記下來了，字擠得像一群趕著上船的螞蟻。她把本子塞給你，自己跑去檢查舵，邊跑邊跟你解釋，你一個字也沒聽到。",
+      "text": "外婆說，舵找人修過三次，帆也換過，查不出哪裡壞。雪莉不相信查不出來。今天早上的每一次，她都記下來了，字擠在一起，一個疊著一個。她把本子塞給你，自己跑去檢查舵，邊跑邊跟你解釋，你一個字也沒聽到。",
       "en": "\"The wheel has been fixed three times,\" said the grandmother, \"and nobody can find what's wrong.\" Shelly pushed her notebook into your hands. She had written down everything that happened that morning.",
       "listen": "happened",
       "next": "p02"
@@ -321,7 +321,7 @@
     "p02": {
       "type": "passage",
       "title": "三次掉頭",
-      "text": "（早歸號，七月一日，雪莉寫的。外婆說要寫清楚，不可以寫罵人的話。）\n\n【第一次】五點半。天剛亮。\n東北風，小小的。潮水往岸上漲。舵：外婆。帆：升一半。\n六百公尺，三百，一百，五十公尺！從來沒有這麼近過！石階上一個人也沒有，黑黑的，只有海鷗。\n這時候，一個胖胖的人從屋子裡跑出來，提著一盞燈，大喊：「歡迎！歡迎！」\n船馬上掉頭。外婆拉舵，拉不住。\n\n【第二次】七點。\n東北風，跟剛才一樣。潮水還在漲。舵：舅舅。帆：全部收起來，改用槳。\n兩百公尺就掉頭了。燈掛在竿子上，岸上的人在敲鍋子，敲得很難聽。\n\n【第三次】九點。\n沒有風了。潮水還在漲。舵：我！我用兩隻手抱住舵。帆和槳都不用，讓水慢慢推。\n兩百公尺掉頭。舵自己從我手裡跑掉，轉了三圈。\n燈還在竿子上。這次多了花。\n\n【舵】沒有壞。【帆】沒有破。【船底】海草很長，可是海草不會叫船掉頭。\n\n【別的地方】\n平常我們停在南邊的沙灘。那裡沒有人住，晚上黑漆漆的，船每次都乖乖進去，一次也沒有掉頭。舅舅說，她大概是不喜歡人。\n\n【船首像】\n在唱歌。她每天都唱，從我出生唱到現在，我早就不聽了。\n\n【心得】\n罵人的話我寫在另外一張。",
+      "text": "（早歸號，七月一日，雪莉寫的。外婆說要寫清楚，不可以寫罵人的話。）\n\n【第一次】五點半。天剛亮。\n東北風，小小的。潮水往岸上漲。舵：外婆。帆：升一半。\n六百公尺，三百，一百，五十公尺！從來沒有這麼近過！石階上一個人也沒有，黑黑的，只有海鷗。\n這時候，一個穿圍裙的人從屋子裡跑出來，提著一盞燈，大喊：「歡迎！歡迎！」\n船馬上掉頭。外婆拉舵，拉不住。\n\n【第二次】七點。\n東北風，跟剛才一樣。潮水還在漲。舵：舅舅。帆：全部收起來，改用槳。\n兩百公尺就掉頭了。燈掛在竿子上，岸上的人在敲鍋子，敲得很難聽。\n\n【第三次】九點。\n沒有風了。潮水還在漲。舵：我！我用兩隻手抱住舵。帆和槳都不用，讓水慢慢推。\n兩百公尺掉頭。舵自己從我手裡跑掉，轉了三圈。\n燈還在竿子上。這次多了花。\n\n【舵】沒有壞。【帆】沒有破。【船底】海草很長，可是海草不會叫船掉頭。\n\n【別的地方】\n平常我們停在南邊的一個小灣，錨一放，就睡在船上。那裡沒有人住，灣邊全是爛泥，下不去。晚上黑漆漆的，船每次都乖乖進去，一次也沒有掉頭。舅舅說，她大概是不喜歡人。\n\n【船首像】\n在唱歌。她每天都唱，從我出生唱到現在，我早就不聽了。\n\n【心得】\n罵人的話我寫在另外一張。",
       "questions": [
         {
           "id": "q6-ship-turns-back-p02-1",
@@ -357,18 +357,18 @@
             "請更多人站在石階上，敲更大聲的鍋子",
             "請外婆再掌一次舵，看她拉不拉得住",
             "人都站著，把燈熄掉，看船會不會進來",
-            "把船開去南邊沙灘，看它還會不會停"
+            "把船開去南邊小灣，看它還會不會停"
           ],
           "answer": 2,
-          "explanation": "沙灘上又沒有人，又沒有燈，兩件事混在一起。留下人，只拿掉燈，才分得出船怕的是哪一個。"
+          "explanation": "小灣裡又沒有人，又沒有燈，兩件事混在一起。留下人，只拿掉燈，才分得出船怕的是哪一個。"
         }
       ],
       "next": "b04"
     },
     "b04": {
       "type": "narration",
-      "text": "你跑到船邊，對著岸上比手勢，把手當成帽子，蓋住燈。船工看了半天，把自己的帽子拿下來，戴在燈上。船首像的歌停了一拍。舵慢慢轉回來，船頭也慢慢轉回來。雪莉張大嘴巴，看著舵，又看著你。",
-      "en": "You made signs at the shore until the worker understood. He took off his hat and put it over the lamp. The singing stopped for a moment. Then the wheel turned slowly back by itself.",
+      "text": "你跑到船邊，對著岸上比手勢，兩隻手舉起來，擋在眼睛前面。船工看了看，把敲過的那口鐵鍋倒過來，擋在燈前面。船首像的歌停了一拍。舵慢慢轉回來，船頭也慢慢轉回來。雪莉張大嘴巴，看著舵，又看著你。",
+      "en": "You made signs at the shore until the worker understood. He took the iron pot and put it in front of the lamp. The singing stopped for a moment. Then the wheel turned slowly back by itself.",
       "listen": "understood",
       "next": "b05"
     },
@@ -403,7 +403,7 @@
     },
     "b06b": {
       "type": "narration",
-      "text": "外婆看了你一眼，點點頭，用舊槳敲敲甲板，叫大家安靜。她說這麼多年來，上船修東西的人都先看舵，沒有一個先聽歌的。她自己也很久沒有好好聽了，每天都在響的東西，聽久了就像海浪。",
+      "text": "外婆看了你一眼，點點頭，用舊槳敲敲甲板，叫大家安靜。她說這麼多年來，上船修東西的人都先看舵，沒有一個先聽歌的。她自己也很久沒有好好聽了，每天都在響的東西，聽久了，耳朵就不管它了。",
       "en": "The old captain nodded. \"Everyone who came to help looked at the wheel first,\" she said. \"Nobody listened to the song. I stopped listening, too. When you hear something every day, it turns into the sound of the sea.\"",
       "listen": "song",
       "next": "b07"
@@ -503,7 +503,7 @@
     },
     "c03": {
       "type": "narration",
-      "text": "外婆沒有馬上回答。她走到船頭，把手放在木頭女人的肩膀上。漆掉的地方底下有一道很深的凹痕，像被很大、很硬的東西撞過。外婆用拇指摸著它，說，她從前真的會唱。她是從那一天開始唱錯的。",
+      "text": "外婆沒有馬上回答。她走到船頭，把手放在木頭女人的肩膀上。漆掉的地方底下有一道很深的凹痕，是被很大、很硬的東西撞出來的。外婆用拇指摸著它，說，她從前真的會唱。她是從那一天開始唱錯的。",
       "en": "The captain put her hand on the wooden shoulder. There was a deep mark under the blue paint. \"She used to sing it right,\" she said. \"It changed on one winter day. I know which day it was.\"",
       "listen": "shoulder",
       "next": "t02"
@@ -511,20 +511,20 @@
     "t02": {
       "type": "tale",
       "title": "那一天的回頭",
-      "text": "「十七年前，冬天。」外婆說，「天還沒亮，霧很厚。我們要進一個港，燈就在正前面，黃黃的，小小的一點。她在唱第二段，唱得好高興，大家都在找襪子，要上岸過年了。」\n\n她停下來，換一隻手拄著槳。\n\n「然後岸上有人喊。」\n\n「喊什麼？」雪莉問。看她的樣子，她也沒有聽過。\n\n「“Turn around! Go away!” 喊得聲音都破了。我們聽不懂，明明燈在前面啊，為什麼叫我們走？我那時候還想，這個港口的人怎麼這麼兇。」\n\n船首像還在唱她的歌。風小了一點。\n\n「霧裡有一塊冰。」外婆說，「跟房子一樣大，白的，在白的霧裡面，漂在我們跟燈的中間。我們一點也沒看見，岸上的人站得高，看見了。我去抓舵，可是船那麼重，來不及。是她先轉的。」\n\n她拍了拍那個木頭肩膀。\n\n「她聽見『回頭』，就回頭了。唱到一半，後面那句『進來』還含在嘴裡，她就硬把它吞回去，整條船跟著她扭過來。冰擦過她的肩膀，削掉這麼大一塊漆。船上十一個人，一個也沒有掉下去。」\n\n你看著那道凹痕。凹痕的邊邊已經磨得很圓了。\n\n「後來呢？」小龍說。\n\n「後來霧散了，我們也走遠了。我不知道喊的是誰，沒有謝到他。」外婆說，「從那天起，她看見燈在前面，就唱『回頭』。我以為她是嚇壞了，不喜歡港口。她救過我們，我就順著她，她不要進港，我們就不進。」\n\n雪莉半天沒有說話，這對她來說很難得。\n\n「妳應該問她啊。」後來她說。\n\n「我問過。」外婆說，「她只會唱歌，她又唱一次給我聽。」",
+      "text": "「十七年前，冬天。」外婆說，「天還沒亮，霧很厚。我們要進一個港，燈就在正前面，黃黃的，小小的一點。她在唱第二段，唱得好高興，大家都在找襪子，要上岸過年了。」\n\n她停下來，換一隻手拄著槳。\n\n「然後岸上有人喊。」\n\n「喊什麼？」雪莉問。看她的樣子，她也沒有聽過。\n\n「“Turn around! Go away!” 喊得聲音都破了。我們聽不懂，明明燈在前面啊，為什麼叫我們走？我那時候還想，這個港口的人怎麼這麼兇。」\n\n船首像還在唱她的歌。\n\n「霧裡有一塊冰。」外婆說，「跟房子一樣大，白的，在白的霧裡面，漂在我們跟燈的中間。我們一點也沒看見，岸上的人站得高，看見了。我去抓舵，可是船那麼重，來不及。是她先轉的。」\n\n她拍了拍那個木頭肩膀。\n\n「她聽見『回頭』，就回頭了。唱到一半，後面那句『進來』還含在嘴裡，她就硬把它吞回去，整條船跟著她扭過來。冰擦過她的肩膀，削掉這麼大一塊漆。船上十一個人，一個也沒有掉下去。」\n\n你看著那道凹痕。凹痕的邊邊已經磨得很圓了。\n\n「後來呢？」小龍說。\n\n「後來霧散了，我們也走遠了。我不知道喊的是誰，沒有謝到他。」外婆說，「從那天起，她看見燈在前面，就唱『回頭』。我以為她是嚇壞了，不喜歡港口。她救過我們，我就順著她，她不要進港，我們就不進。」\n\n雪莉半天沒有說話，這對她來說很難得。\n\n「所以那一天，那一句唱得正好。」她後來說，「今天唱同一句，我們就跑到外海去了。」\n\n「湯也是這樣。」拉斯說，「冬天放薑，大家都誇我。七月放，大家都瞪我。」",
       "next": "c04"
     },
     "c04": {
       "type": "line",
       "speaker": "dragon",
-      "text": "那她沒有唱錯。那一天是對的。……是後來沒有人跟她說，冰已經沒有了。",
-      "en": "Then it wasn't a mistake. On that day, it was the right song. It's just that nobody ever told her the ice was gone.",
-      "listen": "ice",
+      "text": "所以她每次看到燈，都在躲那塊冰！躲了十七年！冰早就化成水了，說不定我們昨天還划過它！",
+      "en": "So every time she sees a light, she's running away from that ice! For seventeen years! It melted long ago. Maybe we rowed over it yesterday!",
+      "listen": "melted",
       "next": "c05"
     },
     "c05": {
       "type": "narration",
-      "text": "雪莉蹲到船頭旁邊，蹲得很低，才看得見船首像的臉。她從小在這條船上長大，罵過她、踢過她，在她頭髮上晒過襪子，卻沒有這樣看過她。木頭的眼睛一直看著前面，一下也沒有眨，像在找什麼。",
+      "text": "雪莉蹲到船頭旁邊，蹲得很低，才看得見船首像的臉。她從小在這條船上長大，罵過她、踢過她，在她頭髮上晒過襪子，卻沒有這樣看過她。木頭的眼睛一直看著前面，一下也沒有眨。",
       "en": "Shelly sat down low, so that she could see the wooden face. She had shouted at it, and she had dried her socks on it. But she had never really looked. The eyes were still searching the water.",
       "listen": "searching",
       "next": "c06"
@@ -532,24 +532,24 @@
     "c06": {
       "type": "line",
       "speaker": "shelly",
-      "text": "喂。……冰化掉了。化掉十七年了。我都長這麼大了。前面沒有東西，只有一個很會煮湯的胖子。",
-      "en": "Hey. The ice melted. It melted seventeen years ago. Look how big I am now. There's nothing in front of us but a fat man who makes good soup.",
+      "text": "喂。……冰化掉了。化掉十七年了。我都長這麼大了。前面沒有東西，只有一個拿湯勺的，湯煮得還不錯。",
+      "en": "Hey. The ice melted. It melted seventeen years ago. Look how big I am now. There's nothing in front of us but a man with a soup spoon, and his soup isn't bad.",
       "listen": "melted",
       "next": "c07"
     },
     "c07": {
       "type": "line",
       "speaker": "singing-prow",
-      "text": "……沒有冰？可是，燈在前面，有人說，回頭。我聽得很清楚。後來就沒有人說別的了。",
-      "en": "No ice? But there was a light ahead, and someone said, \"Turn around.\" I heard it clearly. After that, nobody told me anything else.",
-      "listen": "else",
+      "text": "……沒有冰？可是，燈在前面，有人說，回頭。我聽得很清楚。我就很用力回頭。……冰真的走了？",
+      "en": "No ice? But there was a light ahead, and someone said, \"Turn around.\" I heard it clearly, so I turned as hard as I could. Is the ice really gone?",
+      "listen": "clearly",
       "next": "c08"
     },
     "c08": {
       "type": "line",
       "speaker": "shelly-grandma",
-      "text": "是我沒有說。我現在說。……妳把那首歌，從頭跟我唱一遍。",
-      "en": "I should have told you. I'm telling you now. Sing it with me, from the very beginning.",
+      "text": "那天妳救了十一個人，我還沒有謝妳。謝謝妳。……冰走了，不用再躲了。來，從頭跟我唱一遍。",
+      "en": "That day, you saved eleven people, and I never thanked you. Thank you. The ice is gone now. Come, sing it with me, from the very beginning.",
       "listen": "beginning",
       "next": "o01"
     },
@@ -575,7 +575,7 @@
     },
     "c10": {
       "type": "narration",
-      "text": "拉斯把船划到她背後，你舉起燈。她看不見燈，只看見黑黑的海，她唱「回頭」，唱對了。拉斯再把船划到她前面，你又舉起燈。她張開嘴，停住，船身抖了一下。雪莉在上面趴著，幫她把後半句先說出來。",
+      "text": "拉斯把船划到她背後，你舉起燈。她看不見燈，只看見空空的海，她唱「回頭」，唱對了。拉斯再把船划到她前面，你又舉起燈。她張開嘴，停住，船身抖了一下。雪莉在上面趴著，幫她把後半句先說出來。",
       "en": "Las rowed behind her, and you held up the lamp. \"Turn around,\" she sang. That was right. Then he rowed in front of her. She opened her mouth and stopped. Shelly whispered the next words to her.",
       "listen": "behind",
       "next": "c11"
@@ -606,8 +606,8 @@
     },
     "d01": {
       "type": "narration",
-      "text": "太陽爬得很高了。拉斯先把你和小龍載回石階。他說十一點水最滿，過了十二點半，石階旁邊的水就不夠深了，今天只剩下這一次機會。船工把帽子從燈上拿下來，帽子裡面熱熱的，他說戴起來很舒服。",
-      "en": "Las rowed you back to the steps. \"The water is highest at eleven,\" he said. \"After half past twelve, it won't be deep enough. This is our last chance today.\" The worker took his hat off the lamp.",
+      "text": "太陽爬得很高了。拉斯先把你和小龍載回石階。他說十一點水最滿，過了十一點，水就往外退，沒有風，就沒有東西推她進來了。今天只剩下這一次機會。船工把鐵鍋從燈前面拿開，鍋子燙燙的，他不准小孩碰。",
+      "en": "Las rowed you back to the steps. \"The water is highest at eleven,\" he said. \"After that, it runs out again, and nothing will push her in. This is our last chance today.\" The worker moved the hot pot away from the lamp.",
       "listen": "chance",
       "next": "d02"
     },
@@ -635,27 +635,27 @@
     },
     "d03a": {
       "type": "narration",
-      "text": "你把燈芯捻高，兩隻手把燈舉過頭頂。白天的燈光很淡，像一小塊奶油。你不知道她看不看得見，就又踮起腳尖。後面有一隻手伸過來，托住你的手肘，再後面又有一隻手托住那個人的，誰也沒有說話。",
+      "text": "你把燈芯捻高，兩隻手把燈舉過頭頂。白天的燈光很淡。你不知道她看不看得見，就又踮起腳尖。後面有一隻手伸過來，托住你的手肘，再後面又有一隻手托住那個人的，誰也沒有說話。",
       "en": "You turned up the flame and held the lamp high above your head. By day, the light was as pale as butter. Someone behind you held your elbow, and someone behind them did the same.",
       "listen": "flame",
       "next": "t03"
     },
     "d03b": {
       "type": "narration",
-      "text": "你把燈提到臉旁邊，熱氣烘著你的耳朵。小龍也把臉湊過來，擠在燈的另外一邊，還把牙齒露出來，牠說這樣比較親切。拉斯叫牠把嘴巴閉上。你聽見後面一個一個都把帽子摘下來，讓臉露出來。",
-      "en": "You held the lamp next to your face. The dragon pushed its face in on the other side and showed all its teeth. \"That's friendly,\" it said. \"Close your mouth,\" said Las.",
+      "text": "你把燈提到跟臉一樣高，離開一個手臂遠。小龍站到燈的另外一邊，也離一個手臂遠，把牙齒全部露出來，牠說這樣比較親切。拉斯叫牠把嘴巴閉上。你聽見後面一個一個都把帽子摘下來，讓臉露出來。",
+      "en": "You held the lamp as high as your face, one arm away. The dragon stood on the other side and showed all its teeth. \"That's friendly,\" it said. \"Close your mouth,\" said Las.",
       "listen": "friendly",
       "next": "t03"
     },
     "t03": {
       "type": "tale",
       "title": "第四次",
-      "text": "沒有人敲鍋子。拉斯把鍋蓋都收走了。\n\n船轉過來，對著石階。兩百八十公尺。兩百五十公尺。水往岸上慢慢推，沒有風，帆收著，槳也收著，只有水在推它。雪莉站在舵旁邊，兩隻手背在背後，她說好了，這次她不碰。\n\n兩百公尺。\n\n早上每一次，都是在這裡。\n\n舵動了一下。數海鷗的女孩抓住爸爸的褲子。\n\n「如果燈在你前面──」歌聲傳過來，傳到這裡，斷了。\n\n船慢下來了。它停在那個地方，左邊晃一下，右邊晃一下，像一個人站在別人家門口，手舉起來要敲門，又放下去。你的手酸得要命。你不敢動。你想喊「進來」，喉嚨裡已經準備好了，可是拉斯把手放在你的肩膀上，搖了搖頭。\n\n甲板上，雪莉也沒有喊。她把自己的一隻腳抬起來，放在欄杆上，很慢很慢地，用袖子擦。\n\n「──進來，」歌說，「把腳擦乾。」\n\n一百五十。一百。女孩用氣音在數，數得太快，數到自己前面去了。五十。早上最近的那一次，就是五十。\n\n二十。\n\n你看得見船首像的臉了。她的鼻子缺了一小塊，嘴巴張得很開。她看著燈，一直看著，一路看到你的面前，看到要低下頭才看得見。拉斯拿長槳頂住船身，船工把繩子套上木樁，繞了三圈。\n\n咚。船碰到石階，很輕，像有人把杯子放在桌上。\n\n還是沒有人出聲。大家忽然不知道該怎麼辦了，十七年來練習的，都是嘆氣。\n\n「現在可以敲鍋子了嗎？」小龍問。\n\n拉斯把鍋蓋還給大家。",
+      "text": "沒有人敲鍋子。拉斯把鍋蓋都收走了。\n\n船轉過來，對著石階。兩百八十公尺。兩百五十公尺。水往岸上慢慢推，沒有風，帆收著，槳也收著，只有水在推它。雪莉站在舵旁邊，兩隻手背在背後，她說好了，這次她不碰。\n\n兩百公尺。\n\n早上每一次，都是在這裡。\n\n舵動了一下。數海鷗的女孩抓住爸爸的褲子。\n\n「如果燈在你前面──」歌聲傳過來，傳到這裡，斷了。\n\n船慢下來了。它停在那個地方，左邊晃一下，右邊晃一下。你的手酸得要命。你不敢動。你想喊「進來」，喉嚨裡已經準備好了，可是拉斯把手放在你的肩膀上，搖了搖頭。\n\n甲板上，雪莉也沒有喊。她把自己的一隻腳抬起來，放在欄杆上，很慢很慢地，用袖子擦。\n\n「──進來，」歌說，「把腳擦乾。」\n\n一百五十。一百。女孩用氣音在數，數得太快，數到自己前面去了。五十。早上最近的那一次，就是五十。\n\n二十。\n\n你看得見船首像的臉了。她的鼻子缺了一小塊，嘴巴張得很開。她看著燈，一直看著，一路看到你的面前，看到要低下頭才看得見。拉斯拿長槳頂住船身，船工把繩子套上木樁，繞了三圈。\n\n咚。船碰到石階，很輕，像有人把杯子放在桌上。\n\n還是沒有人出聲。大家忽然不知道該怎麼辦了，十七年來練習的，都是嘆氣。\n\n「現在可以敲鍋子了嗎？」小龍問。\n\n拉斯把鍋蓋還給大家。",
       "next": "d04"
     },
     "d04": {
       "type": "narration",
-      "text": "雪莉從船上跳下來，站在石階上，晃了一下，又晃一下，兩隻手張開，像走在繩子上。她低頭看自己的腳，看了好久，抬起一隻，又踩下去。石頭沒有動。旁邊有個小孩要笑，被他媽媽輕輕捏了一下。",
+      "text": "雪莉從船上跳下來，站在石階上，晃了一下，又晃一下，兩隻手張得開開的。她低頭看自己的腳，抬起一隻，又踩下去。石頭沒有動。旁邊有個小孩要笑，被他媽媽輕輕捏了一下。",
       "en": "Shelly jumped onto the steps. She held out her arms, as if she were walking on a rope. She looked down at her feet. The ground didn't move at all, and she couldn't stop swaying.",
       "listen": "ground",
       "next": "d05"
@@ -686,7 +686,7 @@
     },
     "d06": {
       "type": "narration",
-      "text": "照規矩，要先敲雪。拉斯舉著長刷子，看看外婆的肩膀，又看看太陽，汗從他的下巴滴下來。外婆站得直直的，等著。他只好很認真地在她肩膀上敲了三下，敲下來一點鹽。雪莉搶走另外一把刷子，跑回去刷船底的海草了。",
+      "text": "照規矩，要先敲雪。拉斯舉著長刷子，看看外婆的肩膀，又看看太陽，汗從他的下巴滴下來。外婆站得直直的，等著。他只好很認真地在她肩膀上敲了三下，敲下來一點鹽。雪莉搶走另外一把刷子，跑回去刷船邊的海草了。",
       "en": "The rules said, \"Brush off the snow first.\" Las looked at the hot sun. The old captain stood still and waited. So he brushed her shoulders three times, very seriously, and a little salt fell down.",
       "listen": "brush",
       "next": "d07"
@@ -751,8 +751,8 @@
     },
     "e01": {
       "type": "narration",
-      "text": "歌變短了，只剩下一段，誰都學得會。到了下午，石階上坐了一整排小孩，腳泡在水裡，跟著她大聲唱擦腳的那一句。外婆把繡著第一段的那半塊布摺好，交給雪莉。她說，以後前面有沒有冰，就靠妳的眼睛了。",
-      "en": "The song was short now, and anyone could learn it. By the afternoon, a whole row of children was singing it. The captain gave Shelly the other half of the cloth. \"From now on,\" she said, \"your eyes must look for the ice.\"",
+      "text": "歌變短了，只剩下一段，誰都學得會。到了下午，石階上坐了一整排小孩，腳泡在水裡，跟著她大聲唱擦腳的那一句。拉斯坐在最底下那一級看著，浪一大，就把全部的人趕上來。外婆把繡著第一段的那半塊布摺好，交給雪莉。她說，以後前面有沒有冰，就靠妳的眼睛了。",
+      "en": "The song was short now, and anyone could learn it. By the afternoon, a whole row of children was singing it on the steps, with Las below them to watch the waves. The captain gave Shelly the other half of the cloth. \"From now on,\" she said, \"your eyes must look for the ice.\"",
       "listen": "ice",
       "next": "e02"
     },
@@ -823,7 +823,7 @@
       "type": "ending",
       "endingId": "home-song",
       "title": "回頭號改名字，叫回早餐號",
-      "entry": "十一點，水最滿的時候，那條船進來了。它在兩百公尺的地方停了一下，雪莉把一隻腳放在欄杆上擦。後來石階邊就多了一口鍋，每天早上排隊排到木板那裡，海鷗站在屋頂上看，一隻也不敢下來，因為小龍也在排。歌只剩下一段，全碼頭的小孩都會唱，唱得很大聲，腳都是溼的。",
+      "entry": "快十一點，水還在漲，那條船進來了。它在兩百公尺的地方停了一下，雪莉把一隻腳放在欄杆上擦。後來石階邊就多了一口鍋，每天早上排隊排到木板那裡，海鷗站在屋頂上看，一隻也不敢下來，因為小龍也在排。歌只剩下一段，全碼頭的小孩都會唱，唱得很大聲，腳都是溼的，拉斯坐在最底下那一級替他們看浪。",
       "rewards": [
         {
           "kind": "coins",
