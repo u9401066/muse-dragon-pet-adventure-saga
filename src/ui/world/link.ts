@@ -1,5 +1,6 @@
 /** React 與 Phaser 的唯一接點：搖桿輸入、靠近的物件、手機效能 */
 import type { ZoneObject } from '../../content/schema.ts';
+import type { Passage } from '../../engine/ferry.ts';
 import type { Gate } from '../../engine/map.ts';
 
 export interface PlaceMark { name: string; at: readonly [number, number]; grade: number; /** 蓋在小島上的小站：島心 */ isle?: readonly [number, number] | null }
@@ -14,6 +15,7 @@ export type Near = ZoneObject | Gate;
 export type Ground = 'grass' | 'stone' | 'wood';
 
 export interface LinkEvents {
+  ferry: (offer: Passage) => void;
   guiding: (active: boolean) => void;
   near: (o: Near | null) => void;
   /** 走進一個地方：地名與題辭 */
@@ -52,7 +54,7 @@ export const boots = { pace: 0, sight: 0 };
 /** 希爾薇身上的行裝：立牌的名字（world/props.ts）；圖還沒到時畫面沿用平常的盔甲 */
 export const attire = { suit: 'sylvie', /** 希爾薇這段路不在身邊（src/engine/company.ts） */ away: false, /** 小龍這段路留在別的地方休息 */ resting: false };
 
-const handlers: { [K in keyof LinkEvents]: Set<LinkEvents[K]> } = { guiding: new Set(), near: new Set(), arrive: new Set(), tread: new Set(), place: new Set(), spot: new Set(), mark: new Set(), travel: new Set(), blocked: new Set(), fps: new Set(), lost: new Set(), step: new Set(), hint: new Set(), toll: new Set() };
+const handlers: { [K in keyof LinkEvents]: Set<LinkEvents[K]> } = { ferry: new Set(), guiding: new Set(), near: new Set(), arrive: new Set(), tread: new Set(), place: new Set(), spot: new Set(), mark: new Set(), travel: new Set(), blocked: new Set(), fps: new Set(), lost: new Set(), step: new Set(), hint: new Set(), toll: new Set() };
 
 export function on<K extends keyof LinkEvents>(key: K, fn: LinkEvents[K]): () => void {
   handlers[key].add(fn);

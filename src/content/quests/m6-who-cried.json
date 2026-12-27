@@ -554,19 +554,25 @@
       "text": "你們拼好一封，席恩照著抄了二十四份。名單上有四個名字畫了框，是已經不在的人。他把那四封也放進背袋，說他們家裡也許還有孩子，知道鈴放在哪裡。",
       "en": "You mend the letter, and Cian copies it twenty-four times. Four of the names have a box around them, because those people have died. He will visit their families too.",
       "listen": "mend",
+      "next": "t03"
+    },
+    "t03": {
+      "type": "tale",
+      "title": "四十一個名字",
+      "text": "席恩把那本舊的領錢簿子也拿下來了，對著名單一個一個找。\n\n四一〇年發工錢的時候，守鈴的一共有四十一個人。現在找得到地方寄信的，剩下二十四個。他每寫好一個信封，就把簿子上那個人旁邊的小字念一遍。那些字是伊蓮當年走一家寫一家的，字很小，每個人只有一兩句。\n\n「三燈港，敲鐘的老船工。」席恩念，「他說，總算可以睡到天亮了。說完又問我，那他早上起來要做什麼。」\n\n「後來他早上起來做什麼？」小龍問。\n\n簿子上沒有寫。\n\n「石磨鎮，守鈴的一對姊妹。姊姊收下了，妹妹把門關上。妹妹問我，籤要是錯了，我去找誰？我說，找我。」\n\n洛克停下手上的漿糊。「那她有來找過嗎？」\n\n「沒有。」席恩翻了翻門簿，「二十年，沒有。」\n\n坐在旁邊等著一起上路的魯本，本來只是聽，聽到這裡，他把綠帽子拿下來，放在膝蓋上。雷痕崖那一帶的人他都認得。有一個畫了框的名字，是老亨。\n\n「老亨的鈴，還掛在他以前那張床的床頭。」魯本說，「還有一家，拿去當門鈴了，客人來了就搖。再下去那家，做了三年的飯鈴，搖一下，全家回來吃飯。有一個人把鈴埋在後院，說不想看到它。他有告訴我埋在哪一棵樹底下。」\n\n席恩馬上拿筆。魯本說一家，他就在信封背面記一家。飯鈴。門鈴。後院，第二棵李子樹。記到後來，四十一個名字，倒有十三個旁邊多了字。\n\n有一個名字，魯本也不認得。第三十四行，白樺鎮，旁邊寫著：「他把鈴擦乾淨交給我，我說不用交，他說，那我也不知道要放哪裡。」伊蓮當年沒有寫他的鈴後來放在哪裡，也沒有寫他有沒有家人。席恩在這一行旁邊空了三格，用鉛筆寫：「還不知道。會去問。」小龍說，牠可以幫忙聞，生鏽的鈴很好認。\n\n「你們去請，」魯本說，「他們會把鈴挖出來嗎？我不知道。當初叫人家收起來，是伊蓮大人一家一家走去說的。現在要請人家，寄一封信就夠了嗎？」\n\n「我會走路去。」席恩說，「一家一家，信拿在手上。」\n\n「那我覺得這封信少了一句。」洛克把剛拼好的那張推過來，「老師，您沒有寫對不起。」\n\n大家轉過頭，才看見伊蓮站在樓梯口，不知道站多久了。\n\n「我寫過。」她說，「前面撕掉的那幾張，第一句都是對不起。」\n\n「那為什麼要撕掉？這一句最重要啊！」\n\n「我寫了對不起，他們拿到信，就得想要怎麼回我。說沒關係，心裡又不想。不說，又怕失禮。」伊蓮走下來，把那張拼好的信拿起來看，漿糊還是溼的，字歪歪地接在一起，「我這次只是要請人家幫忙。幫不幫，他們自己選。」\n\n「可是不寫，他們會以為您不知道自己錯了。」洛克說。他今天一點也不肯讓。\n\n魯本看看這個，又看看那個。他推過人，找那個人找了快一年，這種事他想過很多。「我是覺得，」他慢慢地說，「我那時候最怕的，是他說沒關係。他要是說沒關係，我就不知道要做什麼了。他叫我陪他去走橋，我就好多了。」\n\n伊蓮拿著信，站在那裡想。想完，她坐下來，在「四一〇年，我叫你把鈴收起來」那一行底下，補了很短的一句：「那時候我沒有聽你說完。」\n\n她問洛克，這樣可不可以。\n\n洛克念了兩遍，點點頭。席恩把二十四份一張一張拿回來，都補上這一句。\n\n「石磨鎮那一封，給我。」她又說。她在信封背面，自己寫了一行：「妳問過我，籤要是錯了，去找誰。我在，門沒有關。」\n\n寫完她就上樓去了，走得很快，好像忘了拿什麼東西。",
       "next": "d04"
     },
     "d04": {
       "type": "line",
       "speaker": "copyist",
-      "text": "我一個一個去請。雷痕崖順路，葛妲那一串羊鈴，也要請。……她會罵我怎麼現在才來。我先把腳擦乾淨再進去。",
-      "en": "I will visit them one by one. I must also ask Gerda about her sheep bells. She will shout at me for coming so late, so I will clean my feet first.",
+      "text": "雷痕崖順路，葛妲那一串羊鈴，也要請。……她會罵我怎麼現在才來。我先把腳擦乾淨再進去。",
+      "en": "I must also ask Gerda about her sheep bells. She will shout at me for coming so late, so I will clean my feet first.",
       "listen": "sheep",
       "next": "d05"
     },
     "d05": {
       "type": "narration",
-      "text": "伊蓮從樓上下來，手裡拿著一個細細長長的東西，用那塊灰布包著。她走到洛克面前，沒有說什麼，直接放在他手上。布滑下來，是觀星臺上那支看星星的銅筒子，擦得好亮。",
+      "text": "伊蓮再從樓上下來的時候，手裡拿著一個細細長長的東西，用那塊灰布包著。她走到洛克面前，沒有說什麼，直接放在他手上。布滑下來，是觀星臺上那支看星星的銅筒子，擦得好亮。",
       "en": "Elaine comes down with something long, wrapped in the old grey cloth. She puts it in Locke's hands. It is the brass star tube from the roof, and it shines.",
       "listen": "brass",
       "next": "d06"
@@ -628,8 +634,8 @@
     "d13": {
       "type": "line",
       "speaker": "elaine",
-      "text": "那一夜是賽勒斯寫的，他寫，我也簽了名。後面的事，我一個人說不完。你們要是想知道怎麼擋，也得問他。他寫的那一夜，我也簽了名。",
-      "en": "Cyrus wrote it that night, and I signed my name. I can't tell you the rest alone. If you want to know how to stop the white page, you must ask him.",
+      "text": "那一頁是賽勒斯寫回去的，他寫，我也簽了名。後面的事，我一個人說不完。你們要是想知道怎麼擋，也得問他。他寫的那一天，我也簽了名。",
+      "en": "Cyrus wrote that page back, and I signed my name. I can't tell you the rest alone. If you want to know how to stop the white page, you must ask him.",
       "listen": "signed",
       "next": "d14"
     },

@@ -156,6 +156,7 @@
 | [trigger.md](trigger.md) | 同一件事只演一次 |
 | [ui-kit.md](ui-kit.md) | 介面元件清單 |
 | [audio.md](audio.md) | 音效與音樂 |
+| [`audio-bible.md`](audio-bible.md) | 音訊總設定：配樂、配音、特效、環境音的規劃與審查關卡（Muse） |
 | [music-timbre-plan.md](music-timbre-plan.md) | 配樂的樂器音色與編曲總綱（Muse） |
 
 ## 美術與配音清單
@@ -188,6 +189,8 @@
 | [playtest.md](playtest.md) | 試玩版怎麼執行、怎麼裝進 space |
 | [platform.md](platform.md) | 平臺、備用入口與容量 |
 | [packs.md](packs.md) | 走到哪一區才下載哪一區 |
+| [audit-structure.md](audit-structure.md) | 模組與疊床架屋檢查：現況、重複的地方、目標結構、給 Codex 的交件規則 |
+| [audit-assets.md](audit-assets.md) | 素材管理、健康檢查 `bun run doctor`，以及看到怪的地方怎麼回報 |
 | [muse-tasks.md](muse-tasks.md) | 給 Muse 的任務單 |
 | [muse-report.md](muse-report.md) | Muse 的實機回報 |
 | [release-0.5.md](release-0.5.md) | 0.5.0 檢查表 |

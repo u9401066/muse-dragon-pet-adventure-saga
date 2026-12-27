@@ -2,6 +2,7 @@
 import { describe, expect, test } from 'bun:test';
 import '../src/ui/packs-all.ts';
 import { existsSync } from 'node:fs';
+import { Boarding, seaStops } from '../src/engine/ferry.ts';
 import { paceOf, SCALE, STROLL, length } from '../src/engine/realm.ts';
 import type { Zone } from '../src/content/schema.ts';
 import { defaultSave } from '../src/save/types.ts';
@@ -112,3 +113,79 @@ test('edge：把往東的路念出來以前，地圖、下一站和手札都不�
   // 隨機出的題目不看進度，所以題庫裡一個字也不能寫
   for (const f of new Bun.Glob('*gen*.ts').scanSync('src/engine')) expect(await Bun.file(`src/engine/${f}`).text(), f).not.toContain('灰渡');
 }, 20_000);
+
+test('兩岸手動出海先停下，拒絕後能退回，選搭船才離岸，海上讀檔可直接靠岸', () => {
+  const piers = seaStops(r);
+  expect(piers.map(p => p.destination)).toEqual(['晚鐘號', '回頭礁']);
+  for (const pier of piers) {
+    const trip = new Boarding(), x = pier.x / SCALE, y = pier.y / SCALE;
+    const dx = .04 * Math.cos(pier.angle), dy = .04 * Math.sin(pier.angle);
+    const move = (forward: number) => r.step(x, y, dx * forward, dy * forward);
+    const next = move(1), offer = trip.step(r, x, y, next, true);
+    expect(next).toEqual({ x, y });
+    expect(offer?.guided).toBe(false);
+    expect(offer?.destination).toBe(pier.destination);
+    offer!.choose(false);
+    const held = move(1);
+    expect(trip.step(r, x, y, held, true)).toBeUndefined();
+    expect(held).toEqual({ x, y });
+    const back = move(-1);
+    expect(trip.step(r, x, y, back, true)).toBeUndefined();
+    expect(back).not.toEqual({ x, y });
+    trip.step(r, x, y, move(0), false);
+    trip.step(r, x, y, move(1), true)!.choose(true);
+    const sailing = move(0);
+    trip.step(r, x, y, sailing, false);
+    expect(r.ground(sailing.x, sailing.y)).toBe('b');
+    const [a, b] = r.settle(sailing.x, sailing.y), landing = r.step(a, b, -dx, -dy);
+    expect(new Boarding().step(r, a, b, landing, true)).toBeUndefined();
+    expect(r.isLand(landing.x, landing.y)).toBe(true);
+  }
+});
+
+test('沿路走往返三燈港與潮塔，每趟只問一次，確認後能走完航線', () => {
+  const town = kingdom.regions[4]!.stops, port = town[0]!, tower = town[3]!;
+  for (const [from, to] of [[port, tower], [tower, port]] as const) {
+    const trip = new Boarding(), prompts: string[] = [];
+    let [x, y] = from.at;
+    for (const [a, b] of r.route(from.at, to.at)) {
+      for (let i = 0; i < 40 && Math.hypot(a - x, b - y) > .15; i++) {
+        const d = Math.hypot(a - x, b - y), next = r.step(x, y, .07 * (a - x) / d, .07 * (b - y) / d);
+        const offer = trip.step(r, x, y, next, false, to.at);
+        if (offer) {
+          expect(offer.guided).toBe(true);
+          expect(next).toEqual({ x, y });
+          prompts.push(offer.destination);
+          offer.choose(true);
+        }
+        ({ x, y } = next);
+      }
+    }
+    expect(prompts).toEqual([to.name]);
+    expect(Math.hypot(x - to.at[0], y - to.at[1])).toBeLessThan(2);
+  }
+});
+
+test('碼頭外的淺灘不能直接開船，島上仍可回航', () => {
+  const world = realm().retreat(4);
+  const prompts:string[] = [];
+  const trip = new Boarding(s=>prompts.push(s));
+  const pier = seaStops(world)[0]!;
+  const x=pier.x/SCALE + 3, y=pier.y/SCALE;
+  let sy=y-10;
+  while (sy<y+10 && world.isLand(x,sy+.04)) sy+=.04;
+  expect(world.isLand(x,sy)).toBe(true);
+  const next={x,y:sy+.04};
+  expect(world.ground(next.x,next.y)).toBe('b');
+  expect(trip.step(world,x,sy,next,true)).toBeUndefined();
+  expect(next).toEqual({x,y:sy});
+  expect(prompts[0]).toContain('碼頭');
+  for (const station of world.stations.filter(s=>s.isle)) {
+    const [ix,iy]=station.isle!;
+    let shore=iy;
+    while (shore<iy+9 && world.isLand(ix,shore+.04))shore+=.04;
+    const sea={x:ix,y:shore+.04};
+    expect(world.ground(sea.x,sea.y)).toBe('b');
+    expect(new Boarding().step(world,ix,shore,sea,true)?.destination).toBe('三燈灣主航線');
+  }
+});

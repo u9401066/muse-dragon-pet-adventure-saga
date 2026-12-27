@@ -23,7 +23,7 @@ import { prepareMist } from '../../assets/map/atlas/Mist.ts';
 import { SCALE, type Pt } from '../engine/realm.ts';
 import { Ground, type Art } from './world/land.ts';
 import { landArt, type Mark } from './world/country.ts';
-import { hold } from './world/link.ts';
+import { hold, on } from './world/link.ts';
 import { bodyOf, settle } from './world/props.ts';
 
 /** 大道旁的觀察牌：圖擺在路外，走在路上就讀得到 */
@@ -65,6 +65,7 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
     first.current = floor;
     land.current = art;
   };
+  useEffect(() => on('ferry', offer => show({ kind: 'ferry', offer })), [show]);
   useEffect(() => { hold.on = overlay !== null || wait !== null || where === 'title'; }, [overlay, wait, where]);
 
   /** 走動時每 6 秒記一次位置；離開頁面時立刻寫入 */
@@ -72,8 +73,10 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
     const b = book.current;
     if (!b || spot.current === 'title') return;
     const town = spot.current === 'zone', id = town ? inside.current.id : 'kingdom', old = b.save.player.mapPos;
-    const now = town ? world!.zoneScene.where : at.current.map((n) => Math.round(n * 10) / 10) as [number, number];
-    if (old?.zone === id && Math.hypot(old.at[0] - now[0], old.at[1] - now[1]) < (town ? 4 : 0.5)) return;
+    let now = town ? world!.zoneScene.where : at.current.map((n) => Math.round(n * 10) / 10) as [number, number];
+    // 岸邊四捨五入可能把人存到船上。剛靠岸或剛出航也要記下來。
+    if (!town && realm().isLand(...now) !== realm().isLand(...at.current)) now = at.current;
+    if (old?.zone === id && (town || realm().isLand(...old.at) === realm().isLand(...now)) && Math.hypot(old.at[0] - now[0], old.at[1] - now[1]) < (town ? 4 : 0.5)) return;
     b.act({
       type: 'move', zone: id, at: now, walked: [...walked.current],
       ...(id === 'kingdom' ? { road: roadsAt(now, b.save.progress.roads) ?? undefined } : { explored: [...explored.current] }),

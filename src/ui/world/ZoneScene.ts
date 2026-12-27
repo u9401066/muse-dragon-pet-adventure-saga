@@ -1,6 +1,6 @@
 import { mayPass, townBridge } from '../../../assets/map/crossings070/bridges.ts';
 import { stance } from '../../../assets/map/aisles/stance.ts';
-import { lettered, mapFont } from '../../../assets/map/lettering.ts';
+import { lettered, mapFont } from './lettering.ts';
 import type { Move } from '../../engine/react.ts';
 import { nudge } from './react.ts';
 import { StreetLight } from '../../../assets/map/living049/light.ts';

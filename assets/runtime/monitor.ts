@@ -18,7 +18,9 @@ export function frameSummary(values: Float64Array) {
 }
 
 export function watchFrames() {
-  if (typeof window === 'undefined' || !new URLSearchParams(window.location.search).has('frameStats')) return;
+  const asked = typeof window === 'undefined' ? null : new URLSearchParams(window.location.search);
+  // debug 是檢查面板（src/ui/Peek.tsx），也要看畫格
+  if (!asked?.has('frameStats') && !asked?.has('debug')) return;
   const monitor = window as Window & { museFrameStats?: (reset?: boolean) => ReturnType<typeof frameSummary> };
   const samples = new Float64Array(900);
   let last: number | null = null, next = 0, id = 0;

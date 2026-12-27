@@ -61,7 +61,7 @@ for p in sorted(Path('src/content').rglob('*.json')):
             for x in v:
                 walk(x)
     walk(json.loads(p.read_text(encoding='utf-8')))
-names |= regalia
+names |= regalia | han(Path('src/content/crossings.ts').read_text(encoding='utf-8'))  # 過橋喚名也用毛筆字
 FACES = {
     'round-game': ('Huninn.ttf', (every | latin) - OLD_FORMS, None),
     'round-fix': ('GoRound.ttf', OLD_FORMS, {'wght': 470}),

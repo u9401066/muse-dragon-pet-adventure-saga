@@ -68,6 +68,8 @@
 | 信使莉芙 | rider | | 老信使 | courier |
 | 換馬亭 | horse house | | 糧倉 | 三年級 grain house，五年級 granary |
 | 大書記 | Head Writer | | 書塔 | Book Tower |
+| 衡塔 | Scale Tower | | 星塔 | Star Tower |
+| 潮塔 | Tide Tower | | 路塔 | Road Tower |
 | 酒杯小妖 | cup imp | | 羊皮飛龍 | paper dragon |
 | 朵兒（漁村的女孩） | Dorrie | | 朵拉（過路站） | Dora |
 | 尼可 | Nico（不寫 Niko） | | 鹹草尾 | Saltgrass End |

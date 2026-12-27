@@ -8,12 +8,12 @@
   transform: scale(var(--tz)) translate(calc(var(--tx) * -100%),calc(var(--ty) * -100%));
   animation: shot-move var(--secs) ease-in-out both;
 }
-.opening .reel img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.opening .reel :is(.near,.far,img) { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
 .opening .shot::after { content: ''; position: absolute; inset: 0; background: radial-gradient(120% 70% at 50% 42%, #0000 45%, #120b06b8 88%), linear-gradient(#120b0600 62%, #120b06e6 88%); }
 .opening [data-scene='gone'] .near { animation: sign-move var(--secs) ease-in-out both; }
 .opening [data-scene='still'] .near { animation: focus-hand 1.4s ease-out both; }
 .opening [data-scene='still'] .far { animation: school-dim 2s ease-out both; }
-.opening:not([data-calm]) [data-scene='egg'] .far { animation: egg-glow var(--secs) ease-in-out both; }
+.opening:not([data-calm]) [data-scene='egg'] .far { animation: egg-glow var(--secs) ease-in-out both, egg-crack 2.4s; }
 .opening [data-scene='egg'] .near { animation: drift var(--secs) ease-in-out both; }
 .opening .word {
   position: absolute; z-index: 1; white-space: nowrap;
@@ -21,24 +21,28 @@
   color: #fff4cf; text-shadow: 0 0 10px #2a1405, 0 1px 3px #2a1405, 0 0 22px #ffcf6b;
   transform: translate(-50%,-50%) rotate(var(--turn)); animation: word-in 1.1s ease-out var(--at) both;
 }
-.opening .word.gone { animation: word-gone 2.1s ease-in var(--at) both; }
+.opening .word.gone { font-family: var(--song); font-weight: 900; animation: word-gone 2.1s ease-in var(--at) both; }
 .opening [data-scene='still'] .word, .opening [data-scene='names'] .word { font-size: clamp(14px,4.3vw,20px); letter-spacing: .02em; }
 @media (prefers-reduced-motion: reduce) { .opening .word.gone { display: none; } }
-.opening [data-scene='names'] .near ~ .word,
-.opening [data-scene='still'] .near ~ .word { color: #3a1c08; text-shadow: 0 0 14px #ffd98a, 0 0 4px #fff3cf, 0 0 2px white; }
+.opening [data-scene='names'] .near:has(img) ~ .word,
+.opening [data-scene='still'] .near:has(img) ~ .word { color: #3a1c08; text-shadow: 0 0 14px #ffd98a, 0 0 4px #fff3cf, 0 0 2px white; }
 .opening .say {
   position: absolute; z-index: 2; inset: auto 19px calc(8% + env(safe-area-inset-bottom));
   text-align: center; text-wrap: balance; pointer-events: none;
   font: 700 calc(clamp(20px,5.9vw,24px) * var(--t,1))/1.6 var(--kai); letter-spacing: .04em;
-  text-shadow: 0 1px 6px #000; animation: word-in 1.2s ease-out .4s both;
+  text-shadow: 0 1px 6px #000, 0 1px 2px #120b06;
 }
+.opening .shot[data-fallback] :is(.word,.say) { font-family: var(--offline-serif); }
 .opening .turn { position: absolute; inset: 0; z-index: 1; width: 100%; border: 0; background: none; box-shadow: none; }
-.opening .skip { position: absolute; z-index: 3; top: calc(14px + env(safe-area-inset-top)); right: 14px; min-height: 44px; color: #4b2a12; }
+.opening .skip { background: #fff3d9ed; position: absolute; z-index: 3; top: calc(14px + env(safe-area-inset-top)); right: 14px; min-height: 44px; color: #4b2a12; }
 .opening .name { position: absolute; z-index: 2; inset: 0; display: grid; justify-items: center; pointer-events: none; }
 .opening .name .go { pointer-events: auto; align-self: end; margin-bottom: calc(10vh + env(safe-area-inset-bottom)); animation: word-in .8s ease-out 2.9s both; }
 .opening .name h1 span { display: inline-block; animation: name-in 1.1s ease-out var(--at) both; }
 .opening .name p { position: absolute; top: calc(9% + clamp(48px,15vw,68px) * 1.2 + 8px); animation: word-in 1.2s ease-out 2.3s both; }
 .opening > .jacket { animation: shot-in 1.1s ease-out both; }
+/* 圖層、浮字、換幕和裂光音效共用瀏覽器的動畫時間軸。 */
+.opening[data-paused] * { animation-play-state: paused !important; }
+@keyframes egg-crack { from {} to {} }
 @keyframes shot-in { from { opacity: 0; } }
 @keyframes shot-out { to { opacity: 0; } }
 @keyframes shot-move { from { transform: scale(var(--fz)) translate(calc(var(--fx) * -100%), calc(var(--fy) * -100%)); } }

@@ -133,6 +133,12 @@
       "expr": "smile",
       "text": "戳了兩次。你的皮太厚，針彎了。",
       "en": "I did, two times. Your skin is too hard. Look at my needle.",
+      "next": "t03"
+    },
+    "t03": {
+      "type": "tale",
+      "title": "第一個晚上，十五次",
+      "text": "（尼可說，每打一次，就要在簿子後面記一筆。你照著記了。旁邊直直的字，是希爾薇寫的。）\n\n第一次　手很抖。字母沒有抖。\n第二次　小龍問，好了沒有。\n第三次　漁船問浪大不大。燈轉錯，又轉回來。\n第四次　小龍問，好了沒有。\n第五次　換手套。溼的那一雙結冰了，可以自己站在地上。\n第六次　小龍說牠一點也不睏。\n第七次　小龍睡著了。\n第八次　她拿毯子給我，自己沒有拿。（我不冷。）\n第九次　她的牙齒在響。（那是風。）\n第十次　我們兩個蓋一條。\n第十一次　南邊好像亮了一下。是星星。沒有把大家叫起來。\n第十二次　老水手咳了一聲。原來他在。\n第十三次　眼睛很痛。在心裡背九九乘法，背到七八就忘了。（五十六。）\n第十四次　差一點早打。看了鐘，還有一分鐘。等。\n第十五次　打完了。\n\n你在後面多寫了一句：「尼可每天都這樣，打了八年。」\n\n希爾薇看了，把你的筆拿過去。她算了一下，寫在旁邊：一年三百六十五個晚上，八年，兩千九百二十個，再乘十五次。\n\n她停在那裡，沒有往下乘。你們一起回頭看。船艙的窗戶裡，尼可睡著了，一隻手放在棉被外面，手指還在一下，一下，慢慢地敲。",
       "next": "a10a"
     },
     "a10a": {
@@ -166,6 +172,19 @@
       "type": "narration",
       "text": "你說好。你想，你本來就一直看著海啊，南邊的海，你看得眼睛都酸了。",
       "en": "\"All right,\" you said. You always looked at the sea. You looked to the south all night.",
+      "next": "a10f"
+    },
+    "a10f": {
+      "type": "line",
+      "speaker": "door-voice",
+      "text": "“Count the boats. Count again.” 先數有幾條船。數完，再數一次。",
+      "en": "Count the boats. Count again.",
+      "next": "a10g"
+    },
+    "a10g": {
+      "type": "narration",
+      "text": "你回頭看看海。下午的海上空空的，一條船也沒有。小龍很快就數完了，牠說零條，再數一次，還是零條。你笑了，門後的人沒有笑。",
+      "en": "You looked at the sea. There were no boats. \"Zero,\" said the dragon. \"I counted again. Zero.\" You laughed. She did not.",
       "next": "a10"
     },
     "a10": {
@@ -231,6 +250,12 @@
       "expr": "smile",
       "text": "你打得比我穩，交給你就好。",
       "en": "You are better than me. The lamp is yours now.",
+      "next": "t04"
+    },
+    "t04": {
+      "type": "tale",
+      "title": "漏掉的第九次",
+      "text": "尼可坐起來一點，把枕頭墊在背後。他說，他第一年，漏過一次。\n\n「第九次。」他說，「我坐下來，想說只坐一下。醒來的時候，已經要打第十次了。」\n\n「有人發現嗎？」小龍問。\n\n「我想沒有。海上黑黑的，一條船也沒有看到。我就把剩下的打完，去睡覺，誰也沒有說。」\n\n他喝了一口薑湯。\n\n「天亮以後，外面停著一條小船。船上是一對父子，頭髮上都是霜。那個爸爸說，他們照著燈回來，走到一半，該亮的時候沒有亮。他想，是不是我看錯方向了？他就不敢再往前，把船停在那裡等。」\n\n「燈後來又亮了啊。」你說。\n\n「對，可是他不敢相信了。他說，也許是另外一盞燈。」尼可看著杯子，「他們在外面等了一整晚。小的那個還在換牙，一整晚都在替他爸爸數，亮了，沒亮，亮了，沒亮。」\n\n「他有沒有罵你？」\n\n「沒有。他跟我說，早安，你昨天晚上話比較少喔。」\n\n小龍想笑，看看尼可的臉，沒有笑出來。\n\n「我後來就站著打，不坐了。」尼可說，「我們這邊只是一亮一暗。可是外面看到的人，會照著它走。漏一次，他就停下來。打錯了，他就走錯。」\n\n你很用力地點頭。「我沒有漏，」你說，「我也沒有打錯。」\n\n「我知道，」尼可說，「我躺在這裡有數。」\n\n你想，那就沒有問題了。你把他的空杯子拿去洗，走路的時候，手指還在杯子上，一長一短地敲著。",
       "next": "a16"
     },
     "a16": {
@@ -430,8 +455,8 @@
     },
     "c08": {
       "type": "narration",
-      "text": "船上滿了，就不能打這半句。你那時候回頭看了晚鐘號，看了床，數了吊床。你從頭到尾，都沒有想到要往海上看。",
-      "en": "\"When the boat is full, you cannot say it.\" You looked at your ship. You counted the beds. You never looked at the sea.",
+      "text": "船上滿了，就不能打這半句。你那時候回頭看了晚鐘號，看了床，數了吊床。你從頭到尾，都沒有想到要往海上看。先數有幾條船，她教過你的。",
+      "en": "\"When the boat is full, you cannot say it.\" You looked at your ship. You counted the beds. You never looked at the sea. \"Count the boats,\" she told you.",
       "next": "c09"
     },
     "c09": {
@@ -496,7 +521,7 @@
     "c15a": {
       "type": "narration",
       "text": "希爾薇走過來，把自己的披風圍在你身上，手放在你的背後，沒有拿開。她沒有說沒關係，也沒有罵你。她說：「先去換襪子。等一下我們一起煮熱水。」",
-      "en": "Sylvie put her cape on you. She did not say, \"It is all right.\" She was not angry, too. \"Change your socks first,\" she said. \"Then we will make hot water.\"",
+      "en": "Sylvie put her cape on you. She did not say, \"It is all right.\" She was not angry, either. \"Change your socks first,\" she said. \"Then we will make hot water.\"",
       "next": "c15c"
     },
     "c15c": {

@@ -2,7 +2,7 @@
 
 由 `scripts/notes/import.py` 產生，不要手改。畫法、尺寸、交件方式看 `docs/notes.md` 的〈手稿圖〉。
 
-共 406 張，已交 0 張。地方與從前 68、山海鳥獸 71、東西的道理 111、字與話 63、過日子 93。
+共 408 張，已交 0 張。地方與從前 68、山海鳥獸 71、東西的道理 111、字與話 64、過日子 94。
 
 ## 地方與從前
 
@@ -1846,6 +1846,13 @@
 - 畫面：怎麼運作的分解圖：上排兩盞附蓋子的提燈，左邊蓋子打開有光，右邊蓋子關上。下排在黑底上畫三個光的記號：短、短、長，長的那一道是短的三倍。標示指到短光、長光、兩盞燈。不寫字母。
 - prompt: Naturalist-notebook ink and light watercolor sketch, explanatory drawing of two shuttered signal lanterns, one with shutter open glowing, one closed; below on a dark strip three light marks: short, short, long, the long one three times the length, no letters, no text in image
 
+### ⬜ `m4-scraped-sheep`　一個晚上長一寸
+
+- 故事：〈碎皮縫的羊叫人刮牠〉
+- 標示：1. 搖籃、2. 唱歌的人、3. 書上的十首
+- 畫面：一個竹編的搖籃掛在屋簷下，旁邊有一雙手輕輕推著（不畫臉）。右下角攤著一本舊書，左右兩頁各有五段淡淡的橫線，代表收進書裡的十首歌，不寫字。
+- prompt: A woven bamboo cradle hanging under a wooden eave, two hands gently pushing it, no face shown, beside it an old open book with ten small blocks of blank ruled lines, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
 ### ⬜ `m4-sunny-tomorrow`　會報天氣的俗語
 
 - 故事：〈路過的女人說會放晴〉
@@ -2253,6 +2260,13 @@
 - 標示：1. 躲開風、2. 脫掉溼的、3. 換上乾的、4. 戴帽子
 - 畫面：四個小圖連成一排：孩子走進擋風的小屋、把滴水的外套掛起來、套上乾的厚毛衣、戴上毛帽和圍巾。旁邊畫一隻正被乾布擦肚子的小羊當對照。人物穿著要整齊，換衣服只畫外套。
 - prompt: Four step sketch of a child staying warm: entering a sheltered hut, hanging a dripping coat, putting on a dry sweater, adding a woolly hat and scarf, with a lamb being towelled dry alongside, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `m4-easy-sums`　繫在腰上的木牌
+
+- 故事：〈伙房把帳交給學徒算〉
+- 標示：1. 木牌、2. 坑口、3. 空的鉤子
+- 畫面：坑口的木架旁邊掛著一塊板子，上面兩排小鉤子，大部分掛著空白的小木牌，有兩個鉤子是空的。前景放大畫一塊長方形小木牌，上面穿著一條細繩，牌面不寫字。
+- prompt: A timber-framed mine entrance with a board of small hooks beside it, most hooks holding blank wooden tags and two hooks empty, in the foreground one enlarged small rectangular wooden tag on a cord, one naturalist-notebook sketch, pencil and light watercolour, no text in image
 
 ### ⬜ `m4-fifth-letter`　幫對方付好的郵票
 

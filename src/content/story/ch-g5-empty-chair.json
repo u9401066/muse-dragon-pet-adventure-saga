@@ -20,7 +20,7 @@
     "a01": {
       "type": "narration",
       "text": "衡塔是一座灰色的方塔，腳下圍著一個小鎮，叫北倉鎮。塔門開著，門邊的木架上掛著一排鐵牌，風一吹就叮叮噹噹響。",
-      "en": "The Grain Tower is a square gray tower. A small town stands at its feet. By the door, iron tags ring in the wind.",
+      "en": "The Scale Tower is a square gray tower. A small town stands at its feet. By the door, iron tags ring in the wind.",
       "next": "a02"
     },
     "a02": {

@@ -78,9 +78,10 @@ test('主支線的鎮民、說話者和證人都有對應圖像，進地區時�
 });
 
 test('每一位鎮民在地圖上都畫得出來，不會變成黑色方框', () => {
+  const tasks = quests.map((q) => questSchema.parse(q));
   const blank = maps.flatMap((file) => {
     const town = zoneSchema.parse(file);
-    return [...objectsOf(town), ...quests.map((q) => questSchema.parse(q)).filter((q) => q.zone === town.id).flatMap((q) => q.adds ?? [])];
+    return [...objectsOf(town), ...tasks.filter((q) => q.zone === town.id).flatMap((q) => q.adds ?? [])];
   }).filter((o) => o.kind === 'npc').filter((o) => {
     const key = bodyOf(o), foe = /^(.+)-(blank|restored)$/.exec(key)?.[1];
     return !(key === 'sylvie' || key in FIGURES || SHEETS[key] || isDrawn(key) || foes.some((f) => f.id === foe));

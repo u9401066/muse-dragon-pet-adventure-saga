@@ -2,7 +2,8 @@
 import { expect, test } from 'bun:test';
 import { Glob } from 'bun';
 import { readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
+import { ENTRIES, graph, loops, reach } from '../scripts/modules.ts';
 
 const files = [...new Glob('src/**/*.{ts,tsx}').scanSync('.')].filter((f) => !f.endsWith('.d.ts')).sort();
 const source = new Map(files.map((f) => [f, readFileSync(f, 'utf-8')]));
@@ -46,4 +47,29 @@ test('封面不必等出題程式：主程式碰不到句型與知識卡，只�
   const seen = new Set<string>(), walk = (f: string): void => { if (seen.has(f) || !source.has(f)) return; seen.add(f); for (const g of uses(f, false)) walk(g); };
   walk('src/ui/main-packs.ts');
   expect([...seen].filter((f) => /engine\/(made|hands|loregen|\w+gen-g\d\w*|makers-all)\.ts$|content\/knowledge\.ts$/.test(f))).toEqual([]);
+});
+
+// 遊戲用到的 assets/ 程式。分工見 docs/audit-structure.md，全貌用 bun run modules 看
+const all = graph(), game = [...reach(all, ENTRIES)].sort();
+/** 已經有遊戲程式的資料夾。只可以變少：改行為就改原來那一份，不要在旁邊再開一層 */
+const HOMES = new Set(`battle battle/encounters battle/masters battle/spells battle/trials battle/worn battle/worn/armor dragon dragon/crest gentle
+  items/checks items/economy items/icons items/learning items/pack map map/after049 map/aisles map/atlas map/atlas053 map/banks054 map/continuity map/craft049
+  map/crossings070 map/daylight map/errands map/folk066 map/footpaths map/gestures map/gestures/dragon map/harbor070 map/horizon map/kingdom048 map/living049
+  map/memory map/millstone map/motion map/old-city map/party map/party/frames map/paths049 map/props055 map/ratio048 map/road051 map/roomart069 map/roomqa069
+  map/rooms069 map/route-depth map/sightline map/streets map/streets/city map/streets/common map/streets/ridge map/terrain048 map/town-life map/town048 map/verge
+  map/watch050 map/wheel055 maps/boroughs maps/depth maps/expedition maps/grounding maps/route-land maps/station-fit maps/station-life maps/stations maps/turns
+  maps/ways070 maps/wayside opening runtime runtime/capacity ui ui/legacy voice`.split(/\s+/).map((d) => 'assets/' + d));
+
+test('assets 不再多長一層：新資料夾只放圖和 sheet.ts，畫法改在原來的檔案', () => {
+  expect(game.filter((f) => f.startsWith('assets/') && !HOMES.has(dirname(f)) && basename(f) !== 'sheet.ts')).toEqual([]);
+});
+
+test('遊戲不引用草稿與稽核（assets/ref）', () => {
+  expect(game.filter((f) => f.startsWith('assets/ref/'))).toEqual([]);
+});
+
+test('遊戲用到的 assets 程式也沒有新的循環引用', () => {
+  // 山景的底圖表和城鎮布景互相借資料，拆出資料表之後把這裡清空
+  const known = ['assets/map/horizon/foothills.ts', 'assets/map/horizon/terrain.ts', 'assets/map/horizon/vista.ts', 'assets/map/millstone/scenery.ts'];
+  expect(loops(all, game).filter((ring) => !ring.split(' → ').every((f) => known.includes(f)))).toEqual([]);
 });

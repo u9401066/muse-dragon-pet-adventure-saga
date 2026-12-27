@@ -9,7 +9,8 @@ from pathlib import Path
 
 from fontTools import subset
 
-files = [*Path('src/content').rglob('*.json'), *Path('src/ui').rglob('*.ts*'), *Path('src/engine').rglob('*.ts'), *Path('data/questions').glob('*.json'), *Path('data/knowledge').glob('*.json')]
+files = [*Path('src/content').rglob('*.json'), *Path('src/ui').rglob('*.ts*'), *Path('src/engine').rglob('*.ts'), *[p for p in Path('assets').rglob('*.ts*') if '/ref/' not in str(p) and '.smoke.' not in p.name],  # 美術夾裡也有給孩子讀的字
+         *Path('data/questions').glob('*.json'), *Path('data/knowledge').glob('*.json')]
 chars = {c for f in files for c in f.read_text(encoding='utf-8') if c.isprintable()} | {chr(c) for c in range(32, 127)}
 options = subset.Options(flavor='woff2', layout_features=['*'], name_IDs=[0, 13, 14])
 font = subset.load_font(sys.argv[1], options)

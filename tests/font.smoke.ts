@@ -13,6 +13,9 @@ test('劇本、題庫、出題程式與知識卡的字都在字型裡', async ()
   for (const pattern of ['src/content/**/*.json', 'src/engine/**/*.ts', 'data/questions/*.json', 'data/knowledge/*.json'])
     for await (const file of new Glob(pattern).scan(root))
       for (const c of await Bun.file(`${root}/${file}`).text()) if (/[\u3105-\u312f\u3400-\u9fff]/.test(c) && !have.has(c)) missing.set(c, file);
+  // 美術夾裡也有給孩子讀的字；參考圖與測試不算
+  for await (const file of new Glob('assets/**/*.{ts,tsx}').scan(root)) if (!/\/ref\/|\.smoke\./.test(file))
+    for (const c of await Bun.file(`${root}/${file}`).text()) if (/[\u3105-\u312f\u3400-\u9fff]/.test(c) && !have.has(c)) missing.set(c, file);
   expect([...missing].slice(0, 20)).toEqual([]);
 });
 

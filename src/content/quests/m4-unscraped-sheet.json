@@ -524,8 +524,8 @@
     },
     "c04": {
       "type": "narration",
-      "text": "大學徒正要罵人，忽然停下來。她看看手上的紙，看了好久。那是她早上抄的，一整張，一個錯字也沒有。",
-      "en": "The girl looks at her own paper.",
+      "text": "大學徒正要罵人，忽然停下來。她看看手上的紙，看了好久。那是她早上抄的，一整張，看起來一個錯字也沒有。",
+      "en": "The girl looks at her own paper. It looks perfect.",
       "next": "c05"
     },
     "c05": {

@@ -2,7 +2,7 @@ import gold from '../../assets/opening/cover-gold.webp';
 import { Lettering } from '../../assets/opening/Lettering.tsx';
 import { gentle } from '../../assets/gentle/mode.ts';
 /** 五幕各用一對同原點的遠、近景。字與旁白由程式呈現（docs/opening.md）。 */
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import sky from '../../assets/opening/cover-sky.webp';
 import city from '../../assets/opening/cover-city.webp';
 import lamp from '../../assets/opening/cover-lamp.webp';
@@ -20,6 +20,7 @@ import pillar from '../../assets/opening/s4-front.webp';
 import road from '../../assets/opening/s5-back.webp';
 import group from '../../assets/opening/s5-front.webp';
 import { sound } from './audio.ts';
+import { canWarm } from '../../assets/runtime/media.ts';
 import { urlNow, urlOf } from './bundle.ts';
 import { GAME } from './game.ts';
 
@@ -79,31 +80,75 @@ const vars = (s: Shot): CSSProperties => {
   return { '--fx': fx, '--fy': fy, '--fz': fz, '--tx': tx, '--ty': ty, '--tz': tz, '--secs': `${s.secs}s` } as CSSProperties;
 };
 
+/** 只多準備下一格。圖包晚到時，已掛好的圖層沿用當下運鏡進度。 */
+async function prepareLayer(src: string) {
+  const image = new Image();
+  image.src = await urlOf(src);
+  await image.decode?.();
+}
+
 /** onDone：看完或略過 */
 export function Opening({ onDone }: { onDone: () => void }) {
   const [still] = useState(reduced), calm = gentle();
   const [at, setAt] = useState(0), title = at >= SHOTS.length, shot = SHOTS[at];
+  const [started, start] = useState({ at: -1, fallback: false }), waiting = !!shot && started.at !== at;
+  const [hidden, hide] = useState(() => document.hidden);
+  const root = useRef<HTMLElement>(null);
   useEffect(() => {
+    const visibility = () => hide(document.hidden);
+    document.addEventListener('visibilitychange', visibility);
+    visibility();
+    return () => document.removeEventListener('visibilitychange', visibility);
+  }, []);
+  useEffect(() => {
+    if (!shot || !root.current) return;
+    let active = true;
+    // 只等這一幕實際用到的字型，不等其他頁面。斷線仍可看字、翻頁或略過。
+    const type = Array.from(root.current.querySelectorAll<HTMLElement>('.say, .shot:not(.out) .word'), node => {
+      const css = getComputedStyle(node);
+      return document.fonts?.load(`${css.fontWeight} ${css.fontSize} ${css.fontFamily}`, node.textContent ?? '');
+    });
+    let fontsReady = false;
+    const fonts = Promise.all(type).then(() => { fontsReady = true; });
+    const begin = () => {
+      if (!active) return;
+      active = false;
+      clearTimeout(timeout);
+      // 本幕播到一半才送到的字型留到下一幕用，避免換行或書頁上的字跳位。
+      start({ at, fallback: !fontsReady });
+    };
+    const timeout = setTimeout(begin, 800);
+    void Promise.allSettled([prepareLayer(shot.image), prepareLayer(shot.front), fonts]).then(begin);
+    return () => { active = false; clearTimeout(timeout); };
+  }, [at, shot]);
+  useEffect(() => {
+    if (waiting) return;
     if (!shot) { sound.play('naming'); return; }
     if (shot.id === 'egg' && still && !calm) sound.play('evolve');
     else if (at > 0) sound.play('page');
-    if (still) return;
-    const glow = shot.id === 'egg' && !calm ? setTimeout(() => sound.play('evolve'), 2400) : undefined;
-    const t = setTimeout(() => setAt(at + 1), shot.secs * 1000);
-    return () => { clearTimeout(glow); clearTimeout(t); };
-  }, [at, shot, still, calm]);
-  return <section className="opening" data-calm={calm || undefined} data-shot={shot?.id ?? 'title'} role="dialog" aria-modal="true" aria-label="開場">
-    {SHOTS.map((s, i) => (i === at || (!still && i === at - 1)) && <div key={s.id} data-scene={s.id} className={i === at ? 'shot' : 'shot out'} style={vars(s)} aria-hidden="true">
-      <div className="reel">
-        <Art src={s.image} layer="far" /><Art src={s.front} layer="near" />
+    const next = SHOTS[at + 1];
+    if (next && !still && canWarm()) void Promise.allSettled([prepareLayer(next.image), prepareLayer(next.front)]);
+  }, [at, shot, still, calm, waiting]);
+  return <section ref={root} className="opening" data-calm={calm || undefined} data-shot={shot?.id ?? 'title'}
+    data-paused={hidden || waiting || undefined} role="dialog" aria-modal="true" aria-label="開場">
+    {SHOTS.map((s, i) => (i === at || (!still && i === at - 1)) && <div key={s.id} data-scene={s.id} className={i === at ? 'shot' : 'shot out'} style={vars(s)} data-fallback={started.at === i && started.fallback || undefined}
+      onAnimationEnd={event => {
+        // 只接受本幕運鏡的結束事件，點擊切掉的上一幕不能再推進一格。
+        if (i !== at || still || waiting) return;
+        if (event.animationName === 'shot-move') setAt(i + 1);
+        if (event.animationName === 'egg-crack' && !calm) sound.play('evolve');
+      }}>
+      <div className="reel" aria-hidden="true">
+        <div className="far"><Art src={s.image} layer="art" /></div>
+        <div className="near"><Art src={s.front} layer="art" /></div>
         {s.words?.map((w) => <b key={w.text} className={s.gone ? 'word gone' : 'word'} style={{ left: `${w.x}%`, top: `${w.y}%`, '--at': `${w.at}s`, '--turn': `${w.turn ?? 0}deg` } as CSSProperties}>{w.text}</b>)}
       </div>
+      {i === at && <p className="say" role="status">{s.say}</p>}
     </div>)}
     {title && <Cover />}
     <button type="button" className="turn" onClick={() => title ? onDone() : setAt(at + 1)} aria-label={title ? '翻開第一頁' : '下一格'} />
-    {title ? <div className="name"><h1><BookName /></h1><p>{GAME.tagline}</p>
-      <button type="button" className="go" onClick={onDone}>翻開第一頁</button></div>
-      : shot && <p key={shot.id} className="say" role="status">{shot.say}</p>}
+    {title && <div className="name"><h1><BookName /></h1><p>{GAME.tagline}</p>
+      <button type="button" className="go" onClick={onDone}>翻開第一頁</button></div>}
     {!title && <button type="button" className="quiet skip" onClick={onDone}>略過</button>}
   </section>;
 }

@@ -181,8 +181,8 @@
 .battle-kit img { width: 40px; height: 40px; object-fit: contain; }
 .battle-kit small { display: block; font-size: 13px; }
 /* 還沒喚回的字：不同的失名者，寫的是不同年代的字（src/ui/battle/script.ts） */
-.old { display: block; font-weight: 400; color: #7a5a35; pointer-events: none; } .old.rune { font-family: 'Rune Game'; color: #28658f; } .old.seal { font-family: 'Seal Game'; color: #5d5a50; }
-.old.type { font-family: var(--song); font-weight: 900; transform: scaleX(-1); opacity: .6; } .old.uncial { font-family: 'Uncial Game'; opacity: .6; } .old.black { font-family: 'Black Game'; opacity: .6; }
+.old { display: block; font-weight: 400; color: #7a5a35; pointer-events: none; } .old.rune { font-family: var(--rune); color: #28658f; } .old.seal { font-family: var(--seal); color: #5d5a50; }
+.old.type { font-family: var(--song); font-weight: 900; transform: scaleX(-1); opacity: .6; } .old.uncial { font-family: var(--uncial); opacity: .6; } .old.black { font-family: var(--black); opacity: .6; }
 .old.faded { font-family: var(--brush); font-weight: 700; opacity: .75; -webkit-mask: linear-gradient(115deg, #0000 34%, #000 60%); mask: linear-gradient(115deg, #0000 34%, #000 60%); }
 .phone .whole { font-family: var(--brush); font-weight: 700; font-size: 29px; line-height: 1.35; }
 /* 題目和選項的字形要跟課本一樣 */

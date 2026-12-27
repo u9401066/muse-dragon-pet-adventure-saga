@@ -280,7 +280,7 @@
    "grade": 4,
    "acts": 40,
    "main": {
-    "chars": 223587,
+    "chars": 240479,
     "fights": 11,
     "questions": 195
    },
@@ -295,7 +295,7 @@
     {
      "term": "上學期",
      "acts": 10,
-     "chars": 55325,
+     "chars": 58639,
      "skills": [
       {
        "subject": "數學",
@@ -347,7 +347,7 @@
     {
      "term": "寒假",
      "acts": 9,
-     "chars": 49567,
+     "chars": 52148,
      "skills": [
       {
        "subject": "國語",
@@ -404,7 +404,7 @@
     {
      "term": "下學期",
      "acts": 11,
-     "chars": 59416,
+     "chars": 65262,
      "skills": [
       {
        "subject": "國語",
@@ -469,7 +469,7 @@
     {
      "term": "暑假",
      "acts": 10,
-     "chars": 59279,
+     "chars": 64430,
      "skills": [
       {
        "subject": "國語",
@@ -783,13 +783,13 @@
    "grade": 6,
    "acts": 40,
    "main": {
-    "chars": 276378,
+    "chars": 299679,
     "fights": 19,
     "questions": 260
    },
    "sides": 81,
    "side": {
-    "chars": 366595,
+    "chars": 366585,
     "fights": 24,
     "questions": 440
    },
@@ -798,7 +798,7 @@
     {
      "term": "上學期",
      "acts": 10,
-     "chars": 66830,
+     "chars": 75468,
      "skills": [
       {
        "subject": "國語",
@@ -836,7 +836,7 @@
     {
      "term": "寒假",
      "acts": 9,
-     "chars": 59117,
+     "chars": 66594,
      "skills": [
       {
        "subject": "國語",
@@ -880,7 +880,7 @@
     {
      "term": "下學期",
      "acts": 11,
-     "chars": 78246,
+     "chars": 82019,
      "skills": [
       {
        "subject": "國語",
@@ -915,7 +915,7 @@
     {
      "term": "暑假",
      "acts": 10,
-     "chars": 72185,
+     "chars": 75598,
      "skills": [
       {
        "subject": "國語",
