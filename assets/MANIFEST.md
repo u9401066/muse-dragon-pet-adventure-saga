@@ -1031,6 +1031,12 @@
 | `scenes/ch-g0-last-line--a08.webp` | 序章〈最後一行〉轉折 | 1080×720 WebP，不透明 | 210424 | `8a10ab6c4a6c92c4cbb5c986c47311a817600773d237cf70b9271dd82b8de5e9` | ImageGen、ImageMagick，孩子按著空白書頁，最後一行墨跡亮起，水彩墨線淡入羊皮紙 |
 | `scenes/ch-g0-last-line--b03.webp` | 序章〈最後一行〉・椅腳旁，濕漉漉的幼龍從緋紅披風下探頭 | 1080x720 WebP，不透明 | 207230 | `c6e7e1eb75e145599bb484d1821de1d256da23a39edff2b6f7350a08373bb27d` | ImageGen 原創、ImageMagick 製版。寫實奇幻手抄本，窗光從左上照進空廳。 |
 | `scenes/ch-g3-millstone-wall--t01.webp` | 三上〈牆上的數字〉章回頁 | 1080×720 WebP，不透明 | 202474 | `9eae21320462debad23d94257d460728ac1a8e2ee8616e3d4877a9052263e3f3` | ImageGen、ImageMagick，橋頭空白石碑亮起微光，幼龍嘴邊掛著蘋果皮，水彩墨線淡入羊皮紙 |
+| `battle/worn/armor/oar-leather-vest.webp` | 希爾薇・划槳皮甲・正面、斜面、側面與背面 | 768×244 WebP，透明背景 | 50398 | `70890bacb0de9e8580d05e5d4afa00713f58845bd9cfa87c28b84c7d71ea7131` | ImageGen 原創，依裝備原圖製作，裁切、校正肩線與下襬 |
+| `battle/worn/armor/laundry-day-vest.webp` | 希爾薇・雙層棉甲・正面、斜面、側面與背面 | 768×244 WebP，透明背景 | 59652 | `7944c0c7f77715cc44a604548729ad578f1c6ac25a24900758c73c969df8d023` | ImageGen 原創，依裝備原圖製作，裁切、校正肩線與下襬 |
+| `battle/worn/armor/cliff-fleece-armor.webp` | 希爾薇・高原羊皮甲・正面、斜面、側面與背面 | 768×244 WebP，透明背景 | 57888 | `c644fa6ed5af38c6ab577616e0d8b523f7409f8226b8c205e712bb783f1cdbb7` | ImageGen 原創，依裝備原圖製作，裁切、校正肩線與下襬 |
+| `battle/worn/armor/snowpass-coat.webp` | 希爾薇・雪嶺補丁甲・正面、斜面、側面與背面 | 768×244 WebP，透明背景 | 52320 | `63b8708dc58a4730cfca8d931179863cf53a3be10744c7ca8641ffa65a3d2542` | ImageGen 原創，依裝備原圖製作，裁切、校正肩線與下襬 |
+| `battle/worn/armor/too-heavy-armor.webp` | 希爾薇・越走越重的鎧甲・正面、斜面、側面與背面 | 768×244 WebP，透明背景 | 45052 | `ab271da384576976d7dc30d8b85db487cacfc65fd97dc9dee6564cb4bfc2fc90` | ImageGen 原創，依裝備原圖製作，裁切、校正肩線與下襬 |
+| `battle/worn/armor/crooked-bark-armor.webp` | 希爾薇・歪樹皮甲・正面、斜面、側面與背面 | 768×244 WebP，透明背景 | 55804 | `e390ee8cfb4e94fba893a821962fe3255d340fb30301b2f1da3fecbcb3e30f94` | ImageGen 原創，依裝備原圖製作，裁切、校正肩線與下襬 |
 | `battle/worn/road-3-coat-idle.webp` | 希爾薇・絎縫衣・待機 | 1200×1024 WebP，透明背景 | 127634 | `0b757885ca8d23b5a495da77dfd0fb7e9dc87eea50aab35320e685b1ff6a0823` | ImageGen 原創，依角色與物品設定製作，切圖、校正比例與對位 |
 | `battle/worn/road-3-coat-windup.webp` | 希爾薇・絎縫衣・蓄力 | 1200×1024 WebP，透明背景 | 153368 | `8dc1e3bf7c8255ae0a08d3802737a685bb087c2e606cc7008da46e4e78d109eb` | ImageGen 原創，依角色與物品設定製作，切圖、校正比例與對位 |
 | `battle/worn/road-3-coat-attack.webp` | 希爾薇・絎縫衣・出劍 | 1200×1024 WebP，透明背景 | 146564 | `4cd85050a6e3d0906fe4588bfef1831ad96cd068970da21d58425a2b9758c0f3` | ImageGen 原創，依角色與物品設定製作，切圖、校正比例與對位 |

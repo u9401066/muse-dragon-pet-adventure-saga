@@ -1,5 +1,6 @@
 /** 行囊正式版只讀主線存檔，與獨立負重試玩沒有相依。 */
 import { GUARD, REGALIA, TRUE_NAME, regaliaState } from '../../battle/worn/regalia.ts';
+import { ArmorPreview } from './ArmorPreview.tsx';
 import { useState } from 'react';
 import { DRAGON_SLOTS, type SaveData, type Slot } from '../../../src/save/types.ts';
 import { STAGE_NAME } from '../../../src/engine/growth.ts';
@@ -78,6 +79,7 @@ export function Figure({ save, dragon }: { save: SaveData; dragon: boolean }) {
   const scale = ACTOR_ART.sylvie!.perMeter / ACTOR_ART[actor]!.perMeter;
   return <div className={'dressed ' + actor} aria-hidden="true" style={{ width: 'calc(var(--figure-width) * ' + scale + ')' }}>
     <img className={coverFeet ? 'body booted' : 'body'} alt="" src={skin !== failed ? skin ?? base : base} onError={() => setFailed(skin)} />
+    {!dragon && <ArmorPreview suit={shown} id={save.equipment.armor}/>}
     {!dragon && <Details suit={shown} equipment={save.equipment}/>}
     {items.map(item => {
       const m = mountOf(shown + '-idle', item);

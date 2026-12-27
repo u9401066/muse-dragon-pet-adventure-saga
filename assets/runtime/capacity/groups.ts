@@ -1,4 +1,5 @@
 /** 僅在建置時執行。待機圖直接供龍巢、行囊顯示，其餘按同時使用的姿勢收圖。 */
+import { armors } from '../../battle/worn/armor/atlas.ts';
 import { resolve } from 'node:path';
 import { cycles } from '../../map/party/frames/files.ts';
 import { FORM, LIFE, LOOK, WORN } from '../../../src/ui/art-list.ts';
@@ -8,6 +9,7 @@ import { stageTextures } from '../../dragon/battle.ts';
 
 export function addArtGroups(put: (name: string, file: string) => void) {
   // 分包版把旅裝與起始隊伍分開。原圖網站按角色和朝向讀取。
+  for (const {url} of Object.values(armors)) put('knight-armor',resolve(url));
   for (const [id, views] of Object.entries(cycles)) {
     for (const file of views) put(id.startsWith('road-') ? 'walk-suit' : 'walk-party', resolve(file));
   }
