@@ -6,6 +6,7 @@ import { basename } from 'node:path';
 const LIMIT = 1400 * 1024;
 export function groupChapters(groups: Record<string, string[]>, bytes = (file: string) => statSync(file).size) {
   groupRoadArt(groups,bytes);
+  groupEncounters(groups, bytes);
   const batches = new Map<string, { name: string; size: number }[]>();
   for (const [name, files] of Object.entries(groups)) {
     if (!name.startsWith('scene-') || !files.length) continue;
@@ -48,5 +49,34 @@ function groupRoadArt(groups: Record<string, string[]>, bytes: (file:string) => 
     if (files.reduce((total,f) => total + bytes(f), 0) > 384 * 1024) continue;
     groups[target] = files;
     for (const key of parts) delete groups[key];
+  }
+}
+
+/** 試玩頁的檔案數有限。只合併同一段旅程中常一起遇到的對手。
+ * 網頁版仍逐張取得。安心替身與既有的跨區蓄力圖各自保留，避免為了替身載入原圖。 */
+function groupEncounters(groups: Record<string, string[]>, bytes: (file: string) => number) {
+  const stops = [
+    ['net-crab', 'fog-bell'],
+    ['lost-courier-horse', 'windless-griffin', 'torn-banner'],
+    ['beam-giant', 'lamp-moth', 'scraped-sheep'],
+    ['river-serpent', 'waiting-boots'],
+    ['cairn-hound', 'straw-guard', 'grain-measure'],
+    ['loose-page', 'bookworm', 'chained-tome'],
+    ['prow-siren', 'half-thunderbird', 'barnacle-knight'],
+    ['ink-wraith', 'bridge-colossus'],
+    ['scale-sentinel', 'star-hound', 'quill-harpy'],
+    ['tide-choir', 'last-footprint'],
+    ['pass-latch', 'absent-slip', 'nodding-gavel'],
+    ['door-keeper', 'leaning-wall'],
+  ];
+  for (const ids of stops) {
+    const name='foe-route-'+ids[0];
+    const keys=ids.map(id=>'foe-'+id);
+    if (groups[name] || !keys.every(k=>groups[k]?.length)) continue;
+    const files=keys.flatMap(k=>groups[k]!);
+    if (new Set(files.map(f=>basename(f))).size!==files.length) continue;
+    if (files.reduce((n,f)=>n+bytes(f),0)>1024*1024) continue;
+    groups[name]=files;
+    for(const k of keys) delete groups[k];
   }
 }
