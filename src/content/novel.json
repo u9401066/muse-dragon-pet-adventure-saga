@@ -108,6 +108,12 @@
 {"id":"q3-crab-school","title":"補網蟹開班了","pack":"three-lamps-harbor","ending":"lesson-one-done","turns":["a05a/0","c07a/0"]},
 {"id":"q3-first-nap","title":"漢克睡午覺","pack":"three-lamps-harbor","ending":"all-was-well","turns":["a10a/0","b06a/0","c08a/0"]}
 ]},
+{"title":"魚市大街","sub":"lamp-harbor-quay","leaves":[
+{"id":"q3-forty-baskets","title":"幼龍買了四十簍魚","pack":"lamp-harbor-quay","ending":"dana-shouted","turns":["b05a/0","c14a/0","d05a/0","e05a/0","g01/0"]}
+]},
+{"title":"坡上街","sub":"lamp-harbor-hill","leaves":[
+{"id":"q3-stone-says-thanks","title":"牆上的石頭會說謝謝","pack":"lamp-harbor-hill","ending":"stone-faces-out","turns":["b05a/0","b17a/0","c06a/0","d06a/0","f01/0"]}
+]},
 {"title":"岔路旅店","sub":"crossroads-inn","leaves":[
 {"id":"q3-afraid-of-dark","title":"怕黑的光點","pack":"crossroads-inn","ending":"lights-out","turns":["a10a/0","b08a/0","c09a/0"]},
 {"id":"q3-downstream-window","title":"珮娜洗被單","pack":"crossroads-inn","ending":"dry-blankets","turns":["b05a/0"]},
@@ -309,6 +315,12 @@
 {"id":"q4-moth-day-off","title":"大蛾請假的那一晚","pack":"evening-bell","ending":"dragon-will-sub","turns":["b03a/0","z01/0"]},
 {"id":"q4-nico-night-off","title":"尼可放假的晚上","pack":"evening-bell","ending":"four-oclock","turns":["b04a/0","z01/0"]},
 {"id":"q4-ten-goats","title":"燈船來了十隻山羊","pack":"evening-bell","ending":"coats-and-goats","turns":["a11a/0","b09a/0","d03a/0","g07a/0","e05a/0","f01a/0","z01/0"]}
+]},
+{"title":"魚市大街","sub":"lamp-harbor-quay","leaves":[
+{"id":"q4-crooked-boat-eyes","title":"七條船的眼睛歪了","pack":"lamp-harbor-quay","ending":"eyes-look-home","turns":["a12a/0","b05a/0","c05a/0","e03a/0","f01/0"]}
+]},
+{"title":"坡上街","sub":"lamp-harbor-hill","leaves":[
+{"id":"q4-one-step-more","title":"石階街多了一階","pack":"lamp-harbor-hill","ending":"name-on-step","turns":["a07a/0","d03a/0","d08a/0","e06a/0","k01/0"]}
 ]},
 {"title":"羊皮紙坊","sub":"parchment-mill","leaves":[
 {"id":"q4-cat-on-trial","title":"貓三年沒抓到老鼠","pack":"parchment-mill","ending":"sleeping-is-its-job","turns":["b06/0","d05/0"]},

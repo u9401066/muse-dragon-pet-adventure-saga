@@ -1,0 +1,718 @@
+{
+  "questId": "q3-stone-says-thanks",
+  "title": "牆上的石頭會說謝謝",
+  "curriculum": [
+    "自 INa-II-2",
+    "國 Bb-II-2",
+    "社 Af-II-1"
+  ],
+  "grade": 3,
+  "thread": "daily",
+  "remark": {
+    "title": "船肚子裡的石頭",
+    "kind": "place",
+    "text": "保羅坐的那條空船，肚子裡裝滿了石頭。從前往來臺灣海峽的帆船也這樣做。船在對岸把貨卸完，變得太輕，風浪大的時候容易翻，船主就在當地買石頭，放在船底壓著，叫做「壓艙石」。宜蘭頭城的老人家說，船回到臺灣，要裝新的貨，石頭就搬下來，賣給人家鋪路或蓋房子。臺北的艋舺龍山寺，大門裡面的廣場，地上鋪的就是壓艙石，你去的時候可以低頭找一找。你也可以在水盆裡放兩個瘦高的塑膠杯，一個空的，一個杯底鋪滿小石頭，用手扶著，再一起放開，看哪一個站得比較穩。保羅和葛雅阿嬤的事是編的。",
+    "sketch": [
+      "空空的船",
+      "船底的石頭",
+      "搬下來的石頭",
+      "鋪成的路"
+    ],
+    "sources": [
+      "https://news.ltn.com.tw/news/local/paper/284550",
+      "https://ed.arte.gov.tw/uploadfile/Book/1510_Stone_01240146.pdf",
+      "https://old.lungshan.org.tw/tw/03_1_2_art.php"
+    ]
+  },
+  "status": "published",
+  "zone": "lamp-harbor-hill",
+  "giver": "葛雅阿嬤",
+  "note": "菜園的石頭牆倒了一角。哪一顆石頭是誰搬的，葛雅阿嬤全都記得，只有一顆黑石頭，她怎麼想也想不起來。",
+  "needs": [
+    "done:ch-g3-harbor-bowl"
+  ],
+  "cast": {
+    "elder": "葛雅阿嬤",
+    "small-boy": "尼諾",
+    "woman": "海妮",
+    "boy": "喬迪",
+    "sailor": "保羅"
+  },
+  "remembers": {
+    "name": "保羅",
+    "note": "十五歲生病，在倉庫喝了九天的高麗菜湯。葛雅阿嬤以為他叫三丘，叫了三十一年。"
+  },
+  "beats": [
+    {
+      "object": "gaia",
+      "at": "a01",
+      "until": "b01",
+      "objective": "坡上的菜園倒了一個牆角，葛雅阿嬤正在跟石頭說話。去看看她"
+    },
+    {
+      "object": "hill-well",
+      "at": "b01",
+      "until": "c01",
+      "objective": "把黑石頭拿到水井邊，洗掉上面的泥巴"
+    },
+    {
+      "object": "henny",
+      "at": "c01",
+      "until": "d01",
+      "objective": "爬到看船的高臺，問海妮三十一年前來過哪些船"
+    },
+    {
+      "object": "jody",
+      "at": "d01",
+      "until": "e01",
+      "objective": "回到水井那條街，問喬迪每個星期一的高麗菜是替誰買的"
+    },
+    {
+      "object": "gaia",
+      "at": "e01",
+      "objective": "保羅跑上去了！快跟到葛雅阿嬤的菜園"
+    }
+  ],
+  "adds": [
+    {
+      "id": "nino",
+      "kind": "npc",
+      "sprite": "small-boy",
+      "name": "尼諾",
+      "at": [
+        18,
+        23
+      ],
+      "talk": [
+        "我八歲，我搬得動這麼大的石頭！……這麼大的也可以，只是要休息。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "gaia",
+      "talk": [
+        "保羅星期一都自己上來。他喝湯，我就教他種高麗菜。他種的那一顆，小得跟蒜頭一樣！",
+        "我現在會說海語了。“Thank you.” 你聽，我說得好不好？隔壁的人以為我在叫三丘。"
+      ]
+    },
+    {
+      "object": "nino",
+      "talk": [
+        "我搬了一顆石頭上來，搬到一半沒有哭。阿嬤說，這一顆叫尼諾的石頭。",
+        "保羅叔叔陪我玩木杯，看哪一個先倒。我們玩到袖子都溼了。"
+      ]
+    },
+    {
+      "object": "wall-field",
+      "ending": "stone-faces-out",
+      "talk": [
+        "白白的石頭中間，有一顆平平的黑石頭，上面刻著：“THANK YOU FOR THE SOUP. P.” 旁邊有人放了一顆很小的高麗菜。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "昨天晚上風很大，葛雅阿嬤的菜園倒了一個牆角，石頭滾得到處都是。阿嬤蹲在地上，把石頭一顆一顆撿回來。她每撿一顆，就跟那顆石頭說一句話。",
+      "en": "The wind broke the garden wall. Grandma Gaia picks up the stones. She talks to them!",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "elder",
+      "expr": "gentle",
+      "text": "你是我先生搬的，你最重。你是丹尼小時候搬的，搬到一半就哭了。你啊，你是我自己搬的，放在最下面。",
+      "en": "My husband carried you. Little Danny carried you.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "石頭聽得懂嗎？",
+      "en": "Can stones hear you?",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "聽不懂啊，我是怕我自己忘記。這面牆有三百多顆石頭，都是大家從海邊一顆一顆搬上來的。哪一顆是誰搬的，我都記得。",
+      "en": "I know who carried every stone.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "阿嬤的孫子尼諾今年八歲，也在幫忙。他抱起一顆石頭，抱到一半，忽然停下來。那顆石頭又黑又平，跟別的石頭都不一樣，別的石頭全是白白的，上面有好多小洞。",
+      "en": "Her grandson Nino finds a black stone. The other stones are white.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "small-boy",
+      "text": "阿嬤，這顆是誰搬的？",
+      "en": "Who carried this one?",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "葛雅阿嬤接過石頭，翻過來，又翻過去。她把手放在上面摸了好久，眉頭皺得越來越緊。",
+      "en": "She looks at the stone for a long time.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "elder",
+      "expr": "surprised",
+      "text": "奇怪……這一顆，我不知道。我種菜種了五十年，第一次有一顆石頭，我叫不出是誰的。",
+      "en": "I don’t know this stone!",
+      "listen": "stone",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "說不定是它自己走來的！",
+      "en": "Maybe it walked here!",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "determined",
+      "text": "這附近的海邊，我沒有看過黑色的石頭。它一定是從很遠的地方來的。底下好像有刻東西，可是被泥巴塞滿了。我們拿去井邊洗一洗。",
+      "en": "Something is under the mud. Let’s wash it.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "水井就在菜園下面。希爾薇打了一桶水上來，尼諾拿刷子，幼龍負責說「這裡還有」。泥巴一塊一塊掉下來，石頭上慢慢出現了幾條直直的線。",
+      "en": "You wash the stone. Lines come out.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "small-boy",
+      "text": "一、二、三……有九條線！旁邊還有字，可是我看不懂，不是我們的字。",
+      "en": "Nine lines! And words!",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "真的有字。刻得歪歪的，有的深，有的淺，刻的人大概沒有什麼力氣。你用手指把最後一點泥巴摳掉。上面寫著：“THANK YOU FOR THE SOUP. P.”",
+      "en": "“THANK YOU FOR THE SOUP. P.”",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "choice",
+      "prompt": "這是海語。你認得哪一個字？",
+      "options": [
+        {
+          "text": "THANK YOU，謝謝你",
+          "next": "b05a"
+        },
+        {
+          "text": "SOUP，湯",
+          "next": "b05b"
+        }
+      ]
+    },
+    "b05a": {
+      "type": "narration",
+      "text": "“THANK YOU” 是謝謝你，碼頭邊的水手常常這樣說。你大聲念了出來：“Thank you!”",
+      "en": "You read it out loud. “Thank you!”",
+      "next": "b06"
+    },
+    "b05b": {
+      "type": "narration",
+      "text": "“SOUP” 是湯，瑪莎的旅店門口就寫著這個字。謝謝你的湯！你從頭念了一次，念得很大聲：“Thank you for the soup!”",
+      "en": "You read it out loud. “Thank you for the soup!”",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "匡啷一聲，葛雅阿嬤手上的水瓢掉在地上。她站在你們後面，不知道什麼時候跟來的。她看著你，眼睛張得好大。",
+      "en": "Clang! Grandma Gaia drops her cup.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "elder",
+      "expr": "surprised",
+      "text": "你怎麼知道那個孩子的名字？",
+      "en": "How do you know that child’s name?",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "什麼孩子？",
+      "en": "What child?",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "三丘啊！你剛才不是喊他嗎？三丘！三十一年了，我沒有跟別人說過，你怎麼會知道？",
+      "en": "“San-kiu!” You just called him!",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "你們全部愣住了。三丘？你剛才說的明明是 “Thank you”。你又念了一次，慢慢的。Thank... you。三……丘。希爾薇忽然摀住嘴巴，因為兩個聽起來真的好像。",
+      "en": "“Thank you.” “San-kiu.” They sound the same!",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "gentle",
+      "text": "阿嬤，“Thank you” 不是名字。那是海語的「謝謝你」。",
+      "en": "It is not a name. It means “thank you”.",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "葛雅阿嬤慢慢在井邊坐下來。她一輩子都在坡上種菜，海語一句也不會。她說，三十一年前的冬天，倉庫裡躺著一個外國來的孩子，病得很重。大家怕被傳染，都不敢靠近。她就每天晚上煮一碗高麗菜湯，放在門口。",
+      "en": "Long ago, a child was sick. Gaia made soup for him.",
+      "listen": "soup",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "elder",
+      "expr": "sad",
+      "text": "我敲敲門，就趕快走開。門裡面都會傳出一個好小的聲音：「三丘。」每天晚上都說一次。我想，這孩子真有禮貌，怕我忘記他的名字。原來……他是在跟我說謝謝啊。",
+      "en": "Every night he said, “San-kiu.” I thought it was his name.",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那他真正的名字叫什麼？",
+      "en": "What is his real name?",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "不知道。後來門打開，人已經走了。我連他長什麼樣子都沒有看過，我叫了他三十一年的三丘！",
+      "en": "I don’t know. I never saw his face.",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "choice",
+      "prompt": "石頭上最後還有一個字母：P。這個 P 可能是什麼？",
+      "options": [
+        {
+          "text": "是他名字開頭的字母",
+          "next": "b17a"
+        },
+        {
+          "text": "是石頭的名字",
+          "next": "b17b"
+        }
+      ]
+    },
+    "b17a": {
+      "type": "narration",
+      "text": "希爾薇點點頭。水手在自己的箱子上，常常只刻一個字母，就是名字開頭的那一個。所以那個孩子的名字，海語一定是用 P 開頭。",
+      "en": "His name starts with P!",
+      "next": "b18"
+    },
+    "b17b": {
+      "type": "narration",
+      "text": "幼龍跟石頭打招呼：「P，你好！」石頭沒有回答。希爾薇說，水手在自己的箱子上，常常只刻一個字母，就是名字開頭的那一個。所以那個孩子的名字，應該是用 P 開頭。",
+      "en": "Hello, P! ...No. His name starts with P.",
+      "next": "b18"
+    },
+    "b18": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "determined",
+      "text": "外國的孩子，一定是坐船來的。高臺上看船的海妮，家裡三代都在記船。我們去問她，三十一年前的冬天，來過哪些船。",
+      "en": "He came on a ship. Let’s ask Henny.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "你們爬了好多階梯，到了看船的高臺底下，海妮正在擦板子。聽完你們的話，她走進亭子，從椅子底下拉出一個大箱子，裡面全是簿子，一年一本。",
+      "en": "Henny has a big box. It is full of old books.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "三十一年前，是我爸爸在這裡看船。他什麼都寫，連哪一天海鷗吃了他的午餐，都寫下來。……找到了，是這一本。",
+      "en": "My father wrote everything down.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "看船簿",
+      "text": "【第一天】\n灰鷗號進港。船上沒有貨，船肚子裡鋪滿了黑石頭。船長說，空船太輕，風一吹就會翻，所以要放石頭，船才坐得穩。\n有一個十五歲的水手生病發燒，被抬進倉庫。大家怕被傳染，沒有人敢進去。\n\n【第二天】\n早上我從倉庫門口走過，看到一個空碗，是我們這裡的碗。昨天晚上有人送吃的給他。是誰呢？\n\n【第三天】\n又有一個空碗。我問了整條街，每個人都說不是自己。\n\n【第八天】\n空碗舔得好乾淨，貓來看了一眼就走了。\n\n【第九天】\n孩子會走路了。灰鷗號要載鹽回去，鹽很重，船不會再翻，石頭就用不到了。水手把黑石頭一塊一塊搬下來。\n那個孩子跟船長要了一塊。船長問他要做什麼，他說：「我要送人。我沒有別的東西可以送。」\n\n【第十天】\n天還沒亮，灰鷗號就開走了。倉庫裡的床單摺得很整齊，門口放著一個空碗，洗得好乾淨。\n\n【第十一天】\n今天沒有空碗。",
+      "glossary": [
+        {
+          "word": "傳染",
+          "meaning": "把病傳給別人"
+        },
+        {
+          "word": "船肚子",
+          "meaning": "船身裡面放東西的地方"
+        },
+        {
+          "word": "發燒",
+          "meaning": "身體生病，變得很燙"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q3-stone-says-thanks-p01-1",
+          "level": "retrieve",
+          "prompt": "船長為什麼要在空船裡放黑石頭？",
+          "choices": [
+            "石頭可以賣很多錢",
+            "要拿石頭來蓋房子",
+            "船重一點，才不會翻",
+            "水手喜歡收集石頭"
+          ],
+          "answer": 2,
+          "explanation": "船長說：「空船太輕，風一吹就會翻，所以要放石頭，船才坐得穩。」"
+        },
+        {
+          "id": "q3-stone-says-thanks-p01-2",
+          "level": "infer",
+          "prompt": "第九天，水手為什麼把石頭搬下船？",
+          "choices": [
+            "石頭壓壞了船的地板",
+            "船要載很重的鹽，不用石頭了",
+            "港口的人說黑石頭很漂亮",
+            "船長生氣，叫他們丟掉"
+          ],
+          "answer": 1,
+          "explanation": "簿子上寫：「鹽很重，船不會再翻，石頭就用不到了。」"
+        },
+        {
+          "id": "q3-stone-says-thanks-p01-3",
+          "level": "infer",
+          "prompt": "第三天，每個人都說送飯的不是自己。葛雅阿嬤為什麼不說？",
+          "choices": [
+            "大家怕被傳染，她怕別人擔心",
+            "她忘記自己煮過湯了",
+            "她覺得自己煮的湯不好喝",
+            "她不認識寫簿子的人"
+          ],
+          "answer": 0,
+          "explanation": "大家都怕被傳染，不敢靠近倉庫。她要是說出來，別人會擔心，也可能不讓她再去。所以三十一年來，她都沒有跟別人說。"
+        },
+        {
+          "id": "q3-stone-says-thanks-p01-4",
+          "level": "interpret",
+          "prompt": "「我沒有別的東西可以送。」從這句話可以知道什麼？",
+          "choices": [
+            "他不想送東西給別人",
+            "他覺得石頭比湯好吃",
+            "他想把石頭賣給船長",
+            "他很想道謝，可是什麼都沒有"
+          ],
+          "answer": 3,
+          "explanation": "他生病被留在倉庫，身上沒有錢，也沒有禮物。可是他想謝謝送湯的人，就要了一塊船上不用的石頭。"
+        }
+      ],
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "第九天！石頭上也有九條線！一條線就是一碗湯！",
+      "en": "Nine days, nine lines, nine bowls of soup!",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "尼諾不太相信石頭可以讓船坐得更穩。海妮就端來一盆水，放上兩個瘦瘦高高的木杯，一個是空的，一個底下鋪滿了小石頭。她用手扶著，數到三，一起放開。",
+      "en": "Two tall cups on the water. One has stones. Let go!",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "choice",
+      "prompt": "兩個木杯，哪一個會先倒？",
+      "options": [
+        {
+          "text": "空的那一個",
+          "next": "c06a"
+        },
+        {
+          "text": "放石頭的那一個",
+          "next": "c06b"
+        }
+      ]
+    },
+    "c06a": {
+      "type": "narration",
+      "text": "一放手，空杯子馬上倒下去，喝了一肚子的水。放石頭的杯子搖了兩下，又站好了。你猜對了，底下重一點，就比較不容易倒。",
+      "en": "The empty cup falls over. The heavy one is fine.",
+      "next": "c07"
+    },
+    "c06b": {
+      "type": "narration",
+      "text": "一放手，倒下去的是空杯子！放石頭的搖了兩下，又站好了。原來底下重一點，就比較不容易倒。尼諾又試了五次，每一次都一樣，袖子全溼了。",
+      "en": "The empty cup falls over! The heavy one is fine.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "簿子上沒有寫那個孩子叫什麼。我爸爸連海鷗吃了他的午餐都寫，就是忘了問人家的名字！可是名字用 P 開頭，又愛喝高麗菜湯……",
+      "en": "His name starts with P. He likes cabbage soup...",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "海妮想了一下，往樓梯下面指。挑水的喬迪剛好走過來，肩膀上挑著兩桶水，其中一桶的上面，還放著一顆好大的高麗菜。",
+      "en": "Jody comes up the stairs. He has a big cabbage.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "我想到一件事。喬迪每個星期一，都會跟葛雅阿嬤買一顆高麗菜。可是喬迪家自己就有種高麗菜！",
+      "en": "Jody buys a cabbage every Monday. But he has cabbages at home!",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "你們追上喬迪，問他高麗菜是替誰買的。喬迪把水桶放下來，抓抓頭，看看左邊，又看看右邊。",
+      "en": "Who is the cabbage for?",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "我答應過他不說的。他給我兩枚銅幣跑腿，又多給我一枚，叫我不要跟阿嬤講是誰買的。",
+      "en": "I can’t tell you. I promised.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那你不要說，我來猜！你點頭就好！他是不是賣東西的？",
+      "en": "I will guess! Is he a shopkeeper?",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "喬迪的嘴巴閉得緊緊的，頭點了一下。",
+      "en": "Jody nods.",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "choice",
+      "prompt": "名字用 P 開頭，坐船來的，在港口賣東西。你想他是誰？",
+      "options": [
+        {
+          "text": "賣外國東西的保羅，Paul",
+          "next": "d06a"
+        },
+        {
+          "text": "賣海菜餅的老闆",
+          "next": "d06b"
+        }
+      ]
+    },
+    "d06a": {
+      "type": "narration",
+      "text": "喬迪的頭點得好用力，草帽都掉下來了。「我什麼都沒有說喔！」他說，「是你們自己猜到的！」",
+      "en": "It is Paul! Jody nods and nods.",
+      "next": "d07"
+    },
+    "d06b": {
+      "type": "narration",
+      "text": "喬迪搖搖頭，指了指自己的嘴巴，做出 P 的樣子，噗，噗，噗。賣東西的，P……是保羅！Paul！喬迪趕快點頭。「我什麼都沒有說喔！」",
+      "en": "No. P... P... Paul! Jody nods and nods.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "保羅的店裡，有一桶醃高麗菜，旁邊畫著九條線。他說自己十五歲那年坐船來，全部都對上了。可是他為什麼要叫別人來買，自己不來呢？",
+      "en": "It is Paul. But why doesn’t he come here?",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "他說他的腳不好，樓梯太多。可是我看過他追一隻偷魚的貓，從魚市追到倉庫，跑得比我還快！",
+      "en": "He says his legs are bad. But he can run!",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "爬樓梯的人",
+      "text": "你們跑到保羅的雜貨店，只問了一句：「葛雅阿嬤牆上的那顆黑石頭，是不是你刻的？」\n\n保羅放下茶壺，門也沒有關，就跟著你們走。走到樓梯最下面，他卻停住了，抬頭往上看。\n\n「一百二十階。」他說，「我的腳真的不太好。」\n\n「你昨天才追過貓。」喬迪說。\n\n保羅不說話了。他把圍裙拿下來，摺好，又打開，再摺一次。\n\n幼龍歪著頭看他。「你是不是不想去？」\n\n「我想去。」保羅說，「我想了三十一年。」\n\n他說，那時候他刻了一整天的石頭，手都破了皮。那天晚上，送湯的人走了以後，他趴在窗戶上看，看見一盞小小的燈爬上樓梯，停在一個菜園旁邊。\n\n天還沒亮，他就爬上山坡，找到那個菜園。他不會說這裡的話，也不敢敲門，就把石頭放在菜園的牆上，字朝著外面，這樣她一走出來就看得見。\n\n六年以後，他又坐船回來。一下船，他就跑上山坡去看。\n\n「石頭還在。」保羅說，「可是翻過去了，有字的那一面朝著裡面，還塗了泥巴。我想，啊，她看過了。她不喜歡，所以翻過去，不要看見我。」\n\n「所以你就不敢去找她了？」希爾薇問。\n\n「我每天都想，明天去。明天又想，明天再去。」保羅看著自己的手，「後來過了好多年，就更不敢了。我只敢買高麗菜。」\n\n「不是那樣！」尼諾從你們後面鑽出來，喊得好大聲，「阿嬤根本不知道！她今天才看到字！剛剛才洗乾淨的！」\n\n保羅慢慢抬起頭。\n\n「今天？」\n\n「今天！」\n\n保羅把摺好的圍裙塞進喬迪手裡，開始爬樓梯。他一次爬兩階，誰也追不上他。",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "葛雅阿嬤的窗戶冒著白白的煙，好香。她在煮高麗菜湯。她說，不管那個孩子在哪裡，今天就是想煮一鍋。保羅跑到菜園門口，喘得說不出話來。",
+      "en": "Gaia is making cabbage soup. Paul is at the gate.",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "你是賣茶壺的保羅吧？怎麼跑成這樣，快坐下。",
+      "en": "You are Paul from the shop. Sit down.",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "narration",
+      "text": "保羅沒有坐。他看看阿嬤，又看看她手上的那個碗。一樣的碗，邊邊有一條藍線。他張開嘴巴，說出來的是海語，跟三十一年前一樣，小小聲的。",
+      "en": "Paul sees the bowl. It is the same bowl.",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "line",
+      "speaker": "sailor",
+      "expr": "gentle",
+      "text": "“Thank you.”",
+      "en": "Thank you.",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "narration",
+      "text": "鍋子裡的湯咕嚕咕嚕響。葛雅阿嬤手上的湯匙停在半空中。過了好久，她往前走一步，瞇起眼睛，把保羅的臉從左邊看到右邊，又從右邊看到左邊。",
+      "en": "Gaia looks at him for a long time.",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "line",
+      "speaker": "elder",
+      "expr": "surprised",
+      "text": "三丘？……原來就是你！原來你長這個樣子！",
+      "en": "San-kiu? It is you! So this is your face!",
+      "next": "e07"
+    },
+    "e07": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "阿嬤，我不叫三丘。我叫保羅，P，保羅。那九天的湯，我每一碗都記得。第四天的湯裡面，還有一塊肉。",
+      "en": "My name is Paul. I remember every bowl.",
+      "next": "e08"
+    },
+    "e08": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "那一塊肉，是我從我先生的碗裡偷夾出來的！他找了好久！",
+      "en": "I took that meat from my husband’s bowl!",
+      "next": "e09"
+    },
+    "e09": {
+      "type": "narration",
+      "text": "保羅笑了，笑到一半又一直擦眼睛。阿嬤說，她沒有把石頭翻過去。他走的那天早上下大雨，牆倒了，她急著疊回去，那顆石頭上都是泥巴，她沒看見上面有字。",
+      "en": "She did not turn the stone. It fell in the rain, and it was muddy.",
+      "next": "e10"
+    },
+    "e10": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那你們兩個，一個以為他叫三丘，一個以為阿嬤不喜歡石頭。你們早一點說話就好了嘛！",
+      "en": "You two should talk more!",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "尼諾要把這顆石頭的事說給全家聽。幫他照先後排好。",
+      "items": [
+        "灰鷗號載著黑石頭來到港口",
+        "阿嬤每天晚上送湯，送了九天",
+        "保羅在石頭上刻字，放到牆上",
+        "下大雨，牆倒了，石頭沾滿泥巴",
+        "今天把石頭洗乾淨，念出上面的字"
+      ],
+      "hint": "石頭先要來到港口，後面的事才會發生。",
+      "explanation": "石頭先跟著船來。保羅喝了九天的湯才刻字，刻完放到牆上。後來下雨牆倒了，字才被泥巴蓋住，一直到今天。",
+      "next": "e11"
+    },
+    "e11": {
+      "type": "narration",
+      "text": "湯煮好了，一個人一碗，幼龍那碗最大。牆角就剩最後一個空位，剛好是黑石頭的大小。葛雅阿嬤捧著石頭，問保羅和尼諾，要怎麼放才好。",
+      "en": "The soup is ready. Where should the stone go?",
+      "next": "e12"
+    },
+    "e12": {
+      "type": "choice",
+      "prompt": "你覺得，這顆石頭放在哪裡最好？",
+      "options": [
+        {
+          "text": "放回牆上，有字的那一面朝外",
+          "next": "f01"
+        },
+        {
+          "text": "放在餐桌上，拿來壓鍋蓋",
+          "next": "h01"
+        }
+      ]
+    },
+    "f01": {
+      "type": "narration",
+      "text": "保羅把石頭放進牆角，字朝著外面。尼諾用手推一推，好穩。現在誰從菜園旁邊走過去，都看得到上面寫著：“THANK YOU FOR THE SOUP.”",
+      "en": "Now everyone can read it.",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "line",
+      "speaker": "elder",
+      "expr": "gentle",
+      "text": "這一顆，是保羅搬的。好了，現在每一顆我都知道了。",
+      "en": "Paul carried this one. Now I know every stone.",
+      "next": "end1"
+    },
+    "end1": {
+      "type": "ending",
+      "endingId": "stone-faces-out",
+      "title": "保羅的石頭有字的那一面朝外",
+      "entry": "葛雅阿嬤的牆上有一顆黑石頭，不知道是誰搬的。洗乾淨以後，上面刻著海語「謝謝你的湯」。三十一年前，保羅坐船來，生病了，阿嬤送了九天的湯。他每天說 “Thank you”，阿嬤以為他叫三丘！現在石頭放回牆上，字朝著外面，誰都看得見。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 22
+        },
+        {
+          "kind": "item",
+          "id": "star-berry"
+        }
+      ]
+    },
+    "h01": {
+      "type": "narration",
+      "text": "保羅把石頭放在鍋蓋上，不大不小，蓋子再也不會跳起來了。尼諾說，牆角的洞，他明天去海邊搬一顆新的石頭來補，他要自己搬，搬到一半也不會哭。",
+      "en": "The stone sits on the pot. Nino will find a new stone for the wall.",
+      "next": "h02"
+    },
+    "h02": {
+      "type": "line",
+      "speaker": "elder",
+      "expr": "gentle",
+      "text": "好，那新的那一顆，就是尼諾搬的。這一顆，是保羅搬的。我都記住了。",
+      "en": "I will remember.",
+      "next": "end2"
+    },
+    "end2": {
+      "type": "ending",
+      "endingId": "stone-on-pot",
+      "title": "保羅的石頭壓在湯鍋的蓋子上",
+      "entry": "三丘原來叫保羅！三十一年前，他坐船來，生了病，葛雅阿嬤送了九天的湯。他每天說 “Thank you”，阿嬤聽成「三丘」，就這樣叫了三十一年。他留下一顆石頭，刻著海語「謝謝你的湯」。現在石頭壓在湯鍋上，保羅每個星期一都自己爬上來喝湯。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 22
+        },
+        {
+          "kind": "item",
+          "id": "star-berry"
+        }
+      ]
+    }
+  }
+}

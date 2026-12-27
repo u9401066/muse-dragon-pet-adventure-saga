@@ -10,7 +10,7 @@ group('weigh',35,2900,'rose peg elsa counting-girl market-girl');
 group('read',32,3500,'paper-boy copyist conrad bess');
 group('watch',34,3200,'gerda ferryman las old-sailor hal dorn pip-tower');
 group('mend',37,2800,'pasture-people hather sheila molly arno evan mira nisha');
-group('play',46,2000,'pasture-girl bram pasture-visitor road-girl queue-kid dorrie bill');
+group('play',46,2000,'pasture-girl bram pasture-visitor road-girl queue-kid dorrie bill jody');
 const visitor: Role = { job:'watch', speed:36, pause:2600 };
 export const roleOf = (id:string) => profiles.get(id) ?? visitor;
 export const scheduled = (id:string) => profiles.has(id);

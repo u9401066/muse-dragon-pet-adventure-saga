@@ -47,7 +47,7 @@ test('長明城沒有委託，也不先說後面幾卷還會回來', () => {
 test('總數對得起來：每一疊加起來，就是存檔裡走完的故事', () => {
   // 全部走完，再逐一核對；五卷都要算得對
   for (const grade of [3, 4, 5, 6, 7] as const) {
-    const s = past(), done = [...zones.map((z) => z.story), ...quests.map((q) => q.questId)]; s.player.grade = grade;
+    const s = past(), done = [...new Set(zones.map((z) => z.story)), ...quests.map((q) => q.questId)]; s.player.grade = grade;
     for (const id of done) s.progress.story[id] ??= at(9, 'end');
     const piles = pilesOf(s), n = (f: (z: (typeof piles)[number]) => number) => piles.reduce((sum, z) => sum + f(z), 0);
     expect(n((z) => z.main.done) + n((z) => z.side.done)).toBe(done.length);

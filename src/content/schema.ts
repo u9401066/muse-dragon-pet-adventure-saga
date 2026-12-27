@@ -592,6 +592,8 @@ export const zoneSchema = z
     /** 同一季有兩個以上的地方時，先去哪一個；小的在前，不寫就照檔名 */
     seq: z.number().int().positive().optional(),
     story: z.string().min(1),
+    /** 城區：屬於哪一座城（地圖代號）。沒有自己的主線，story 寫那座城的、beats 留空；霧散了沒、大家心情好不好都跟著那座城（docs/small-map.md） */
+    ward: z.string().min(1).optional(),
     /** 進入地點時浮現的一行題辭 */
     epigraph: z.string().min(1).max(30).optional(),
     /** 一字一格：# 山壁 T 樹 ~ 水 H 建築（皆不可走） . 草地 = 路 : 石板 B 橋；W _ D 只用在室內 */
@@ -623,6 +625,7 @@ export const zoneSchema = z
     const ids = new Set(all);
     for (const o of [...zone.objects, ...rooms.flatMap((r) => r.objects)]) if (o.buried && (o.kind !== 'chest' || !o.loot)) bad('objects', `${o.id}：只有放了東西的 chest 可以埋起來`);
     for (const b of zone.beats) if (!ids.has(b.object)) bad('beats', `找不到物件 ${b.object}`);
+    if (zone.ward && zone.beats.length) bad('beats', '城區沒有自己的主線，beats 要留空');
     const doors = zone.objects.flatMap((o) => (o.door ? [o.door.to] : []));
     for (const to of doors) if (!rooms.some((r) => r.id === to)) bad('rooms', `找不到房間 ${to}`);
     for (const r of rooms) {

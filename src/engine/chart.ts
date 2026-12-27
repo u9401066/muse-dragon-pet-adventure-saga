@@ -37,8 +37,8 @@ export function spotOn(zone: Zone, id: string): [number, number] | null {
 
 // ── 驛馬 ─────────────────────────────────────────────
 
-/** 去過的地方：記過足跡，或那裡的故事已經開始（更新前的存檔沒有足跡） */
-export const visited = (z: Zone, p: SaveData['progress']): boolean => !!p.explored[z.id]?.length || !!p.story[z.story];
+/** 去過的地方：記過足跡，或那裡的故事已經開始（更新前的存檔沒有足跡）。城區借用那座城的故事，只看足跡 */
+export const visited = (z: Zone, p: SaveData['progress']): boolean => !!p.explored[z.id]?.length || (!z.ward && !!p.story[z.story]);
 export type Ride = 'ok' | 'here' | 'unknown' | 'closed' | 'wild';
 export function rideTo(z: Zone, here: string | null, road: boolean, p: SaveData['progress']): Ride {
   if (closedTo(z, p)) return 'closed';

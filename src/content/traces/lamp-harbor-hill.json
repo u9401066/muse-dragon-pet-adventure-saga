@@ -1,0 +1,181 @@
+{
+  "zone": "lamp-harbor-hill",
+  "stages": [
+    {
+      "share": 0,
+      "text": "從坡上往下看，只看得到一片白白的霧。大家一有空就走到門口，看看霧散了沒有。",
+      "see": [
+        "數船的板子上一條線也沒有",
+        "晒衣繩是空的，衣服都乾不了",
+        "石階溼溼的，走路要扶著牆"
+      ]
+    },
+    {
+      "share": 0.34,
+      "text": "看得見海了！孩子們趴在牆上數船，數錯了就從頭再數一次。",
+      "see": [
+        "板子上又畫滿了線",
+        "褲子在風裡面踢腿",
+        "晒魚架上排滿了小魚"
+      ]
+    },
+    {
+      "share": 0.67,
+      "text": "樓梯上整天都有人上上下下。走累的人坐在亭子裡，不認識的人也會聊起來。",
+      "see": [
+        "亭子裡多了幾塊坐墊",
+        "喬迪的水桶換了新的",
+        "有人在樓梯轉角放了一壺水"
+      ]
+    },
+    {
+      "share": 1,
+      "text": "傍晚的時候，家家戶戶開著門煮飯。船進港，樓上喊一聲，樓下喊一聲，一直喊到海邊。",
+      "see": [
+        "每一扇窗戶都亮著",
+        "高臺底下，有人陪海妮一起數船",
+        "石階洗得乾乾淨淨，字都看得見"
+      ]
+    }
+  ],
+  "traces": [
+    {
+      "id": "tr-hill-dry-line",
+      "from": "done:ch-g3-harbor-bowl",
+      "kind": "prop",
+      "sprite": "fishrack",
+      "name": "晒滿襪子的繩子",
+      "at": [
+        13,
+        33
+      ],
+      "size": [
+        1,
+        1
+      ],
+      "talk": [
+        "霧散的那一天，全街的人一起洗衣服。繩子不夠用，連晒魚架都借來晒襪子。襪子到現在聞起來還有一點魚味。"
+      ],
+      "art": "sock-rack：晒魚的木架，上面夾著大大小小的襪子（1×1 格）"
+    },
+    {
+      "id": "tr-hill-first-tally",
+      "from": "done:ch-g3-harbor-bowl",
+      "kind": "prop",
+      "sprite": "tally",
+      "name": "霧散那天的板子",
+      "at": [
+        23,
+        9
+      ],
+      "size": [
+        1,
+        1
+      ],
+      "on": "ship-count",
+      "talk": [
+        "這塊板子海妮捨不得擦。上面寫著：「第十一天。看得見了。出去十條，回來十條。」"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-hill-thank-you",
+      "from": "done:q3-stone-says-thanks",
+      "kind": "prop",
+      "sprite": "detail-cabbage-patch",
+      "name": "保羅種的高麗菜",
+      "at": [
+        21,
+        20
+      ],
+      "size": [
+        1,
+        1
+      ],
+      "talk": [
+        "一棵小小的高麗菜，跟蒜頭差不多大。旁邊插著牌子：“Paul’s cabbage. Please be kind.” 保羅的高麗菜，請對它好一點。"
+      ],
+      "art": "tiny-cabbage：一小格土，中間一棵拳頭大的高麗菜，旁邊插一塊空白小木牌（1×1 格）"
+    },
+    {
+      "id": "tr-hill-soup-bowl",
+      "from": "done:q3-stone-says-thanks",
+      "ending": "stone-on-pot",
+      "kind": "prop",
+      "sprite": "crate",
+      "name": "藍邊的湯碗",
+      "at": [
+        22,
+        26
+      ],
+      "size": [
+        1,
+        1
+      ],
+      "on": "gaia-house",
+      "talk": [
+        "窗戶外面放著兩個碗，邊邊都有一條藍線。一個是葛雅阿嬤的，一個是保羅的。星期一才會有湯。"
+      ],
+      "art": "blue-rim-bowls：窗臺上兩個木碗，碗邊一圈藍線（1×1 格）"
+    },
+    {
+      "id": "tr-hill-nino-stone",
+      "from": "done:q3-stone-says-thanks",
+      "ending": "stone-faces-out",
+      "kind": "prop",
+      "sprite": "stone",
+      "name": "尼諾練習的石頭",
+      "at": [
+        20,
+        23
+      ],
+      "size": [
+        1,
+        1
+      ],
+      "talk": [
+        "一排石頭從小排到大，都是尼諾搬上來的。最大的那一顆上面寫著：「這顆休息了七次。」"
+      ],
+      "art": "nino-stones：五顆由小到大排成一排的灰白石頭（1×1 格）"
+    },
+    {
+      "id": "tr-hill-lona-flowers",
+      "from": "done:q4-one-step-more",
+      "kind": "prop",
+      "sprite": "detail-notice-new",
+      "name": "寄到北邊的信",
+      "at": [
+        9,
+        21
+      ],
+      "size": [
+        1,
+        1
+      ],
+      "talk": [
+        "牆上貼著信的草稿，改了好多次：「蘿娜妳好，我叫喬迪，我也是挑東西的。妳的石頭很好走。」",
+        "最下面是一排小小的手印，樓梯上的孩子都按了。"
+      ],
+      "art": "letter-wall：石牆上貼著一張寫滿的紙，下排是小小的彩色手印，不要有字（1×1 格）"
+    },
+    {
+      "id": "tr-hill-resting-mat",
+      "from": "done:q4-one-step-more",
+      "kind": "prop",
+      "sprite": "crate",
+      "name": "大家休息的坐墊",
+      "at": [
+        6,
+        22
+      ],
+      "size": [
+        1,
+        1
+      ],
+      "talk": [
+        "矮石階旁邊多了一疊坐墊，誰走累了都可以拿一個。最底下的那一個，咬痕是龍的。"
+      ],
+      "art": "stair-cushions：牆角一疊四個補丁坐墊（1×1 格）"
+    }
+  ]
+}

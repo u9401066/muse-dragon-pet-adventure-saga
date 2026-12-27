@@ -9,6 +9,8 @@ import eveningBell from './evening-bell.json';
 import everlightTower from './everlight-tower.json';
 import everlight from './everlight.json';
 import greyford from './greyford.json';
+import lampHarborHill from './lamp-harbor-hill.json';
+import lampHarborQuay from './lamp-harbor-quay.json';
 import latePear from './late-pear.json';
 import millstone from './millstone.json';
 import northStore from './north-store.json';
@@ -37,6 +39,8 @@ export const files: readonly unknown[] = [
   everlightTower,
   everlight,
   greyford,
+  lampHarborHill,
+  lampHarborQuay,
   latePear,
   millstone,
   northStore,

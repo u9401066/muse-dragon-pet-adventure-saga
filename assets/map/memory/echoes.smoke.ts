@@ -9,7 +9,7 @@ import { echoes, remember, routes } from './echoes.ts';
 test('各地回音都能從入口走到，不改碰撞，每種結局都對得上正式劇本', () => {
   expect(new Set(routes.map(r=>r.id)).size).toBe(routes.length);
   expect(new Set(routes.map(r=>r.to+'/'+r.object)).size).toBe(routes.length);
-  expect(new Set(routes.map(r=>r.to))).toEqual(new Set(zones.map(z=>z.id)));
+  expect(new Set(routes.map(r=>r.to))).toEqual(new Set(zones.filter(z=>!z.ward).map(z=>z.id)));
   for (const r of routes) {
     const z = present(zoneById(r.to),true), o = z.objects.find(o=>o.id===r.object)!;
     expect(o?.talk?.length,r.id).toBeGreaterThan(0);

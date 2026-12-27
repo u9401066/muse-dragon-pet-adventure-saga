@@ -9,8 +9,9 @@ import { sceneryKeys } from '../millstone/scenery.ts';
 import { afterKeys, plan, positions } from './plan.ts';
 
 test('各地原地交件、進屋與讀回存檔的擺設一致，無須先看過痕跡', () => {
-  expect(Object.keys(plan).sort()).toEqual(zones.map(z => z.id).sort());
+  expect(Object.keys(plan).sort()).toEqual(zones.filter(z => !z.ward).map(z => z.id).sort());
   for (const z of zones) {
+    if (z.ward) continue; // 城區的回訪變化都放在痕跡裡
     const list = plan[z.id]!;
     const keys = zoneSheets(sceneryKeys(z.id));
     for (const key of afterKeys(z.id)) expect(keys, z.id).toContain(key);

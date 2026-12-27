@@ -7234,3 +7234,150 @@
 一隻白鵝，0.7 公尺，站得很直，脖子伸得長長的。不會說人話，只會叫兩聲。出場：`q7-goose-in-line`。跟石磨鎮的伯爵夫人不是同一隻。
 - 地圖：現用 `npc-goose`，可以沿用，不急著畫；故事後的水盆旁邊有牠的白羽毛。
 - 外觀：`a very upright white goose standing in a queue, long neck stretched up, orange bill, one loose white feather, storybook style`
+
+## 三燈港新城區的新人物（11 人）
+
+魚市大街與坡上街，2026-12-27。十一個人都還沒有圖，先用通用外貌頂著。畫好以後照代號放，`src/ui/art.ts` 已經登記，不用改程式。丹尼的太太、老漁夫的太太、泰德、鹽販用現有的圖。
+
+### 葛楚 `gertrude`
+
+魚市喊價的人。五十五歲，女，1.63 公尺。
+
+- 臉與髮：圓臉，紅紅的臉頰，灰棕色頭髮盤在頭頂
+- 衣著：深藍厚裙，袖子捲到手肘，皮圍裙
+- 隨身物：一本溼溼的簿子，夾在圍裙上的炭筆
+- 姿態與脾氣：嗓門大，手掌常常放在耳朵後面聽
+- 關係：跟黛娜在〈幼龍買了四十簍魚〉
+- 立繪：neutral、gentle、surprised
+- 地圖：要（站在魚市前面，0.85 公尺寬以內）
+- 外觀：`a sturdy medieval fish-market auctioneer woman of fifty-five, round ruddy face, grey-brown hair pinned up, dark blue thick wool dress with rolled sleeves, leather apron, damp ledger under one arm, one hand cupped behind her ear`
+
+### 黛娜 `dana`
+
+自己划小船捕魚的女孩。十六歲，女，1.57 公尺。
+
+- 臉與髮：瘦臉，晒黑的皮膚，黑髮綁成一條短辮
+- 衣著：褪色的藍布上衣，長褲捲到小腿，赤腳穿草鞋
+- 隨身物：一張小小的漁網，邊上綁著藍布
+- 姿態與脾氣：低著頭，說話很小聲；在海上聲音很亮
+- 關係：葛楚叫她的魚「最後那一堆」
+- 立繪：neutral、sad、determined
+- 地圖：要
+- 外觀：`a shy medieval fisher girl of sixteen, thin sun-browned face, short black braid, faded blue linen tunic, trousers rolled to the calf, straw sandals, hugging a small mended fishing net with a scrap of blue cloth tied to it, modest practical clothes`
+
+### 伊戈 `igor`
+
+畫船眼睛的老人。七十二歲，男，1.68 公尺。
+
+- 臉與髮：長臉，白鬍子上沾著一點黑漆，深深的眼袋
+- 衣著：洗到發白的灰上衣，滿是漆點的長圍裙
+- 隨身物：一把細刷子，插在圍裙口袋裡
+- 姿態與脾氣：說話慢，手會抖，看東西先歪頭
+- 關係：漁夫都催過他
+- 立繪：neutral、sad、smile
+- 地圖：要
+- 外觀：`an old medieval boat-eye painter of seventy-two, long gentle face, white beard with a fleck of black paint, faded grey tunic, long apron covered in paint spots, thin brushes in the pocket, slightly trembling hand`
+
+### 保羅 `paul`
+
+賣外國東西的店主人，海民。四十六歲，男，1.76 公尺。
+
+- 臉與髮：方臉，沙色短髮開始變白，笑起來眼角有皺紋
+- 衣著：深綠色背心，白襯衫，圍裙摺得很整齊
+- 隨身物：一把茶壺
+- 姿態與脾氣：熱情，愛說海語；想道歉的時候會一直摺東西
+- 關係：十五歲時喝了葛雅阿嬤九天的湯
+- 立繪：neutral、smile、gentle
+- 地圖：要（店裡）
+- 外觀：`a friendly foreign shopkeeper and former sailor of forty-six, square face, sandy hair going grey, laugh lines, dark green wool vest over a cream shirt, neatly folded apron, holding a copper teapot, medieval`
+
+### 葛雅阿嬤 `gaia`
+
+種菜的老人。七十九歲，女，1.50 公尺。
+
+- 臉與髮：臉小小的，皺紋很多，白髮包在褐色頭巾裡
+- 衣著：土黃色長裙，膝蓋補過，手指縫都是泥
+- 隨身物：一顆石頭，或一碗藍邊的湯
+- 姿態與脾氣：跟石頭和高麗菜說話，什麼都記得
+- 關係：尼諾的阿嬤
+- 立繪：neutral、gentle、surprised、sad
+- 地圖：要
+- 外觀：`a tiny medieval gardener grandmother of seventy-nine, deeply wrinkled kind face, white hair under a brown headscarf, ochre long dress patched at the knees, soil on her fingers, holding a wooden bowl with a blue rim`
+
+### 海妮 `henny`
+
+在高臺上看船的人。四十五歲，女，1.70 公尺。
+
+- 臉與髮：瘦長臉，被風吹得有點紅，淺棕色頭髮綁緊
+- 衣著：灰藍色斗篷，厚靴子
+- 隨身物：一塊板子和一枝粉筆
+- 姿態與脾氣：眼睛常常瞇著看遠處，說話很準
+- 關係：她爸爸從前也看船
+- 立繪：neutral、sad
+- 地圖：要
+- 外觀：`a medieval harbor ship-watcher woman of forty-five, lean wind-reddened face, light brown hair tied tight, grey-blue hooded cloak, thick boots, holding a wooden tally board and chalk, squinting into the distance`
+
+### 喬迪 `jody`
+
+替人挑水的男孩。十三歲，男，1.50 公尺。
+
+- 臉與髮：圓鼻子，晒得黑黑的，棕色短髮壓在草帽下
+- 衣著：補過的麻布上衣，短褲，綁腿
+- 隨身物：一根竹竿，兩邊各一個水桶
+- 姿態與脾氣：話不多，做事認真，心裡在意就臉紅
+- 關係：跟媽媽租丹尼家後面的房間
+- 立繪：neutral、determined、smile
+- 地圖：要（會走路）
+- 外觀：`a medieval water-carrier boy of thirteen, tanned round-nosed face, short brown hair under a straw hat, patched linen tunic, short trousers and leg wraps, carrying a pole with two small wooden buckets`
+
+### 尼諾 `nino`
+
+葛雅阿嬤的孫子。八歲，男，1.22 公尺。
+
+- 臉與髮：圓臉，門牙缺一顆，頭髮翹翹的
+- 衣著：棕色短上衣，膝蓋沾泥
+- 隨身物：一顆比手掌大一點的石頭
+- 姿態與脾氣：什麼都想自己搬
+- 關係：葛雅阿嬤的孫子
+- 立繪：neutral
+- 地圖：要
+- 外觀：`a cheerful medieval boy of eight, round face, one missing front tooth, tousled dark hair, brown short tunic, muddy knees, proudly hugging a white stone`
+
+### 帕弗 `pavo`
+
+修石階的石匠。四十二歲，男，1.78 公尺。
+
+- 臉與髮：寬下巴，短黑鬍子，眉毛上有石粉
+- 衣著：灰色厚上衣，皮手套插在腰帶
+- 隨身物：長鐵棍、鑿子
+- 姿態與脾氣：說話直，講道理；難過時背對著人
+- 關係：爸爸和爺爺也是石匠
+- 立繪：neutral、sad
+- 地圖：不需要（劇情裡站在石階旁）
+- 外觀：`a broad-jawed medieval stonemason of forty-two, short black beard, stone dust on his eyebrows, thick grey tunic, leather gloves tucked in his belt, holding a long iron bar and a chisel`
+
+### 船上的廚師 `ship-cook`
+
+外國大船上的廚師，只說海語。五十歲上下，男，1.78 公尺。
+
+- 臉與髮：寬臉，兩邊的鬍子往上翹，頭上綁著白布
+- 衣著：白色圍裙，藍白條紋的厚上衣
+- 隨身物：一支大木湯匙
+- 姿態與脾氣：愛揮手，買東西以前先聞一聞
+- 關係：在〈幼龍買了四十簍魚〉裡買走十二簍小魚
+- 立繪：neutral、smile
+- 地圖：不用，只有說話時的立繪
+- 外觀：`a cheerful medieval ship cook of about fifty, broad face, upturned moustache, white cloth tied round his head, blue and white striped wool shirt, white apron, big wooden spoon, storybook style`
+
+### 賣餅的老闆 `pancake-man`
+
+在魚市街上烙餅的人。四十歲上下，男，1.70 公尺。
+
+- 臉與髮：圓臉，下巴沾著麵粉，黑色短髮
+- 衣著：土黃色短上衣，袖子捲得很高，沾滿麵粉的圍裙
+- 隨身物：一支木鏟
+- 姿態與脾氣：說話快，先算錢再笑
+- 關係：在〈幼龍買了四十簍魚〉裡買走最後十簍，做小魚餅
+- 立繪：neutral、smile
+- 地圖：不用，只有說話時的立繪
+- 外觀：`a round-faced medieval pancake seller of about forty, flour on his chin, short black hair, ochre tunic with high rolled sleeves, floury apron, wooden spatula, storybook style`

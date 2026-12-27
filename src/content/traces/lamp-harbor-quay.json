@@ -1,0 +1,163 @@
+{
+  "zone": "lamp-harbor-quay",
+  "stages": [
+    {
+      "share": 0,
+      "text": "霧好濃，岸邊一條船也沒有出去。魚市空空的，價錢牌上只寫著：今天沒有魚。",
+      "see": [
+        "魚簍疊得好高，都是空的",
+        "吊貨的大輪子停著，上面有蜘蛛網",
+        "每一條船都綁得緊緊的"
+      ]
+    },
+    {
+      "share": 0.34,
+      "text": "霧散了，天還沒亮，漁船就排著隊出去。傍晚回來的時候，魚市又聽得到喊價了。",
+      "see": [
+        "白天岸邊的船少了一半",
+        "價錢牌上寫滿了魚的名字",
+        "大輪子又開始轉"
+      ]
+    },
+    {
+      "share": 0.67,
+      "text": "外國來的大船多了，街上什麼話都聽得到。聽不懂的時候，大家就用手比，用畫的。",
+      "see": [
+        "攤子的牌子上有兩種字",
+        "木箱從吊貨架一路排到倉庫",
+        "孩子們在學怎麼數 one, two, three"
+      ]
+    },
+    {
+      "share": 1,
+      "text": "太陽下山，船一條接一條進港。每一條船靠岸，喊價的人都會喊出船的名字，還有是誰開的。",
+      "see": [
+        "船頭的眼睛都擦得亮亮的",
+        "小魚餅的攤子前面排著長長的隊",
+        "沒有人的魚叫做「那一堆」了"
+      ]
+    }
+  ],
+  "traces": [
+    {
+      "id": "tr-quay-first-catch",
+      "from": "done:ch-g3-harbor-bowl",
+      "kind": "prop",
+      "sprite": "detail-notice-new",
+      "name": "第一天的魚價",
+      "at": [
+        16,
+        14
+      ],
+      "size": [
+        1,
+        1
+      ],
+      "on": "price-board",
+      "talk": [
+        "霧散了以後的第一天，葛楚寫的價錢牌還留著：“Fish! Fish! Fish!” 魚！魚！魚！後面忘了寫多少錢。"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-quay-wheel-web",
+      "from": "done:ch-g3-harbor-bowl",
+      "kind": "prop",
+      "sprite": "tally",
+      "name": "大輪子上的紙條",
+      "at": [
+        31,
+        20
+      ],
+      "size": [
+        1,
+        1
+      ],
+      "on": "crane",
+      "talk": [
+        "「蜘蛛請往上搬。明天開工。」底下畫了一個箭頭，指著屋簷。屋簷下真的有一張新的蜘蛛網。"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-quay-dana-stool",
+      "from": "done:q3-forty-baskets",
+      "ending": "dana-shouted",
+      "kind": "prop",
+      "sprite": "crate",
+      "name": "葛楚的矮木箱",
+      "at": [
+        24,
+        15
+      ],
+      "size": [
+        1,
+        1
+      ],
+      "talk": [
+        "喊價的大木箱旁邊，多了一個矮的。葛楚現在會先走下來，坐在這裡，一個一個問：「你叫什麼名字？」"
+      ],
+      "art": "low-crate：及膝高的舊木箱，上面放一塊縫補過的坐墊（1×1 格）"
+    },
+    {
+      "id": "tr-quay-dana-cloth",
+      "from": "done:q3-forty-baskets",
+      "ending": "dana-banner",
+      "kind": "prop",
+      "sprite": "detail-notice-new",
+      "name": "寫著名字的布",
+      "at": [
+        24,
+        18
+      ],
+      "size": [
+        1,
+        1
+      ],
+      "on": "fish-baskets",
+      "talk": [
+        "一條繩子上掛著好幾塊布，每一塊都寫著船的名字。說話小聲的人，都把名字掛在這裡。",
+        "有一塊布上印著四個龍腳印。"
+      ],
+      "art": "name-cloths：兩根竹竿間拉一條繩，掛著四塊大小不同的白布，布角有龍腳印，不要有字（1×1 格）"
+    },
+    {
+      "id": "tr-quay-eye-boards",
+      "from": "done:q4-crooked-boat-eyes",
+      "kind": "prop",
+      "sprite": "detail-boat-tag",
+      "name": "漁夫畫的眼睛",
+      "at": [
+        41,
+        17
+      ],
+      "size": [
+        1,
+        1
+      ],
+      "talk": [
+        "七塊木板靠在牆邊，每一塊都畫著眼睛，圓的、扁的、有一隻還長了睫毛。漁夫每個星期來練習一次。"
+      ],
+      "art": "eye-boards：七塊小木板斜靠著牆，每塊畫一隻不一樣的船眼（1×1 格）"
+    },
+    {
+      "id": "tr-quay-tea-table",
+      "from": "done:q4-crooked-boat-eyes",
+      "kind": "prop",
+      "sprite": "barrel",
+      "name": "等漆乾的人坐的",
+      "at": [
+        38,
+        17
+      ],
+      "size": [
+        1,
+        1
+      ],
+      "talk": [
+        "倒扣的木桶上放著一壺茶和七個杯子。旁邊的牌子寫著：「漆還沒乾。先喝茶。」"
+      ],
+      "art": "tea-barrel：倒扣的木桶當桌子，上面一把陶壺、七個小杯（1×1 格）"
+    }
+  ]
+}
