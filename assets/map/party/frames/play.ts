@@ -1,6 +1,7 @@
 import type Phaser from 'phaser';
 import type { View } from '../appearance.ts';
 import { cycles } from './files.ts';
+import { still } from '../../../../src/ui/motion.ts';
 
 /** 原畫以角色腳點配準。只為當前穿戴、實際朝向製作貼圖。 */
 export const size = 256, count = 8, columns = 4;
@@ -39,7 +40,7 @@ function draw(source: HTMLImageElement, actor: string, paint: Attach): Cell {
 
 /** 各方向獨立完成，網路慢或單張缺圖時保留原步態。舊存檔的圖不會寫到新的立牌上。 */
 export function prepare(standing: HTMLCanvasElement, actor: string, face: View, read: Read, attach: Attach) {
-  if (typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (still()) return;
   const file = cycles[actor]?.[face === '' ? 0 : face === '-side' ? 1 : 2];
   if (!file) return;
   const pose: Pose = {};

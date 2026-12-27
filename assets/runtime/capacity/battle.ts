@@ -18,6 +18,8 @@ export class BattleImages {
   private readonly owned = new Set<string>();
   private ticket = 0;
   cancel() { this.ticket++; }
+  /** 第幾次準備。等別的圖時又有人要開戰，就看得出來 */
+  get turn() { return this.ticket; }
 
   async prepare(data: { stage: DragonStage; crest?: Crest; look?: string; scene: string; foe: { id: string } },
     store: Store, load: (url: string) => Promise<HTMLImageElement>, canRelease: boolean) {

@@ -23,6 +23,7 @@ import { sound } from './audio.ts';
 import { canWarm } from '../../assets/runtime/media.ts';
 import { urlNow, urlOf } from './bundle.ts';
 import { GAME } from './game.ts';
+import { still } from './motion.ts';
 
 /** 圖先等比填滿手機，再放大 zoom 倍，將 (x, y) 對準畫面中心。 */
 type View = readonly [x: number, y: number, zoom: number];
@@ -62,7 +63,7 @@ function Art({ src, layer }: { src: string; layer: string }) {
   return url ? <img key={again} className={layer} src={url} alt="" onError={() => { if (again < 5) setTimeout(() => setAgain(again + 1), 1500 * (again + 1)); }} /> : null;
 }
 
-const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduced = still;
 export function Cover() {
   const [still] = useState(() => reduced() || !window.CSS?.supports('animation-name', 'cover-push'));
   const there = useArt(still ? flat : sky);

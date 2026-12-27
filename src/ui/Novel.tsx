@@ -13,10 +13,11 @@ import { Para } from './Retelling.tsx';
 import { cardFor, SeaCard } from './SeaCard.tsx';
 import { Speech, voice, type Spoken } from './voice.ts';
 import { silent } from '../content/schema.ts';
+import { still } from './motion.ts';
 
 /** 句子上下留的空，免得貼著邊 */
 const PAD = 10;
-const glide = (): ScrollBehavior => (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+const glide = (): ScrollBehavior => (still() ? 'auto' : 'smooth');
 
 export function Novel({ story, lines, rest, foot, onReach, onNext, onBack }: {
   story: Script; /** 讀到的格子 */ lines: readonly string[];

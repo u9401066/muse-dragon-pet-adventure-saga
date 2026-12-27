@@ -13,6 +13,11 @@ const gentleKeys = new Map<string, string>();
 // 不同遊戲實例有各自的貼圖庫。舊存檔仍在下載的圖不可誤當成新實例已經載好。
 const pending = new WeakMap<Phaser.Textures.TextureManager, Map<string, Promise<string | null>>>();
 
+/** 縮圖已經在手邊就直接給圖名，進場第一格就能用，不必先擺替身 */
+export function foeReady(textures: Pick<Phaser.Textures.TextureManager, 'exists'>, id: string, pose: 'blank' | 'restored'): string | null {
+  const key = `map-${id}-${pose}`;
+  return textures.exists(key) ? key : null;
+}
 /** 回傳可用的圖名；沒有正式圖或讀取失敗時為 null，沿用墨線圖 */
 export function foeOnMap(textures: Phaser.Textures.TextureManager, id: string, pose: 'blank' | 'restored'): Promise<string | null> {
   // 安心版兩種狀態共用同一張縮圖，鍵名與一般版分開。
