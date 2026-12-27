@@ -5970,3 +5970,6 @@
 | `map/wheel055/salt2.webp` | 海水又漫過岩石，白邊不見了。 | 640×320 WebP | 57682 | `de003a2dc74c62e6c16ba94d4684d5538f37ae15e45638e93a50f6179d0544f0` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
 | `map/wheel055/nets0.webp` | 一格格網眼中間有幾條斷線，露出一個大洞。 | 640×320 WebP | 61810 | `95fa9df471afb6f6471600414cb960e2368b578b5ddebe13d840a9c0e61592bc` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
 | `map/wheel055/nets2.webp` | 削好的木片放在漁網旁，寬度剛好是一格。 | 640×320 WebP | 54896 | `68a84fc28b904f63ef7d050daae4063c60b98f42ef9a2b1c46c8f65b3ff8fd07` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
+
+### 王國橋梁 0.7.0
+石磨鎮石橋、繩欄木橋和東橋刻字橋墩為原創透明 WebP。見 [橋梁盤點與圖檔紀錄](ref/bridge-audit070/README.md)。

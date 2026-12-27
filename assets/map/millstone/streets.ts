@@ -172,7 +172,7 @@ export function finishFloor(el: HTMLCanvasElement, zone: Zone, room: string | nu
       stamp('fern',x+14,y+9,26+(c*13)%19,.96,c%3===0);
     }
     wash(389,731,89,62,'#0e322ee0');
-    stamp('bridge',8*T,15*T+2,112,.5);
+    stamp('bridge',8*T,15*T,138,.5);
   }
   if (zone.id === 'three-lamps-harbor') {
     // 棧橋有岔路。每一格都沿用原有 B 格，外圍才繪繫纜樁。
