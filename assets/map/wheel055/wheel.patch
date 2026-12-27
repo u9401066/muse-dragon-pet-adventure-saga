@@ -1,0 +1,94 @@
+diff --git a/src/content/overheard.json b/src/content/overheard.json
+index e568d118..c7fe5fe8 100644
+--- a/src/content/overheard.json
++++ b/src/content/overheard.json
+@@ -181,8 +181,8 @@
+           "spot": "水車旁",
+           "area": [4, 11, 4, 3],
+           "lines": [
+-            { "who": "road", "text": "水車上多了一片新木板，水聲裡少了一個響。" },
+-            { "who": "dragon", "text": "我等了三圈，它都沒有打嗝。" }
++            { "who": "road", "text": "水車上有一片木板，顏色比旁邊的淺得多。" },
++            { "who": "dragon", "text": "希爾薇，就是那一片！……咦？怎麼不打嗝了？" }
+           ]
+         },
+         {
+diff --git a/src/engine/overheard.ts b/src/engine/overheard.ts
+index c805ded5..07f4d5c4 100644
+--- a/src/engine/overheard.ts
++++ b/src/engine/overheard.ts
+@@ -14,11 +14,12 @@ export const TALK = {
+   /** 剛走進一個地方、剛關掉面板或說到一半被打斷，先安靜一會兒 */
+   settle: 6_000,
+   /** 一句停在畫面上的時間：底數加上每個字 */
+-  line: 1_600, perChar: 130,
++  line: 2_300, perChar: 180, minimum: 4_000, picture: 2_500,
+ } as const;
+
+-/** 一句話要留多久，第二句才接上（或收起來） */
+-export const lineTime = (text: string): number => TALK.line + text.length * TALK.perChar;
++/** 短句也能讀完。有圖時只在第一句多留一次看圖的時間。 */
++export const lineTime = (text: string, picture = false): number =>
++  Math.max(TALK.minimum, TALK.line + text.length * TALK.perChar) + (picture ? TALK.picture : 0);
+
+ /** 選定版本以後的一段話；version 是空字串時就是沒有分支的那一種 */
+ export interface Said { id: string; version: string; zone: string; spot: string; lines: Talk['lines']; note?: string | undefined }
+diff --git a/src/ui/Overheard.tsx b/src/ui/Overheard.tsx
+index 54770e37..7b6becce 100644
+--- a/src/ui/Overheard.tsx
++++ b/src/ui/Overheard.tsx
+@@ -1,4 +1,5 @@
+ /** 路上聽見的話：在城鎮裡自由走動，經過合適的地方，畫面角落淡出一兩句。不用按、不擋手指（規則在 src/engine/overheard.ts） */
++import { Picture, pictures } from '../../assets/map/wheel055/Picture.tsx';
+ import { useEffect, useRef, useState } from 'react';
+ import { heardTalks, lineTime, nextTalk, quietLeft, TALK, type Said } from '../engine/overheard.ts';
+ import type { GameAction } from '../save/actions.ts';
+@@ -42,13 +43,16 @@ export function Overheard({ zone, open, indoors, save, act }: { /** 不在城鎮
+       s.left = quietLeft(s.left, dt, true, mode);
+       if (s.left > 0 || !s.at || t - s.moved > 500) return;
+       const said = nextTalk(overheard, zone, save.progress, s.at);
+-      if (said) show({ said, shown: 1, fading: false }, lineTime(said.lines[0]!.text));
++      if (said) show({ said, shown: 1, fading: false }, lineTime(said.lines[0]!.text, !!pictures[said.id]));
+     }, TICK);
+     return () => { clearInterval(beat); off.forEach((f) => f()); };
+   }, []);
+   // 面板一打開就讓位，不等下一拍
+   if (!talk || !zone || (!open && !talk.fading)) return null;
+-  return <aside className={talk.fading ? 'overheard fading' : 'overheard'} aria-live="polite">{talk.said.lines.slice(0, talk.shown).map((l) => <p key={l.text}><Words line={l} /></p>)}</aside>;
++  return <aside className={talk.fading ? 'overheard fading' : 'overheard'} aria-live="polite">
++    <Picture key={talk.said.id} id={talk.said.id} />
++    {talk.said.lines.slice(0, talk.shown).map((l) => <p key={l.text}><Words line={l} /></p>)}
++  </aside>;
+ }
+
+ /** 手札：聽過的話可以再看一次。沒聽過的不提，也不寫還差幾段 */
+@@ -58,6 +62,7 @@ export function HeardBook({ save }: { save: SaveData }) {
+   return <details className="changes talks"><summary><b>路上聽見的話</b></summary>
+     {zones.filter((z) => list.some((t) => t.zone === z.id)).map((z) => <article key={z.id}><p><b>{z.name}</b></p>
+       {list.filter((t) => t.zone === z.id).map((t) => <details key={t.id}><summary><small>{t.spot}</small><Words line={t.lines[0]!} /></summary>
++        <Picture id={t.id} book />
+         <p><Words line={t.lines[1]!} /></p>{t.note && <p className="soft">{t.note}</p>}</details>)}
+     </article>)}</details>;
+ }
+diff --git a/src/ui/overheard.css b/src/ui/overheard.css
+index d27280a4..e86a4af2 100644
+--- a/src/ui/overheard.css
++++ b/src/ui/overheard.css
+@@ -14,3 +14,17 @@
+
+ .talks details { border-top: 1px dotted rgba(75,52,22,.35); } .talks details summary { padding: .6em 0; } .talks details p { margin: .35em 0; } .talks details b { margin-right: 6px; }
+ .talks summary small { margin-right: 8px; color: var(--soft); } .talks details p { padding-left: 1.1em; }
++
++/* 旅途小景和手札共用同一幅畫。矮螢幕留位置給隊伍和操作鈕。 */
++.talk-picture { position: relative; overflow: hidden; border-radius: 5px; margin: 0; }
++.talk-picture img { display: block; width: 100%; height: auto; }
++.talk-picture span { position: absolute; left: 73%; bottom: 21%; transform: rotate(-9deg); color: #ffefbd; font: bold 19px var(--kai); text-shadow: -1px -1px 1px #45260f, 1px 1px 2px #24150d, 0 0 5px #24150d; }
++.talks .talk-picture { margin: 0 auto; max-width: 460px; }
++.overheard .talk-picture { width: min(100%, 24dvh); margin-inline: auto; }
++@media (max-height: 670px), (max-height: 760px) and (max-width: 355px) {
++  .overheard .talk-picture { width: min(100%, 120px); }
++  .overheard .talk-picture span { font-size: 16px; bottom: 12%; left: calc(50% + 26px); }
++}
++@media (max-height: 520px) {
++  .overheard .talk-picture { display: none; }
++}

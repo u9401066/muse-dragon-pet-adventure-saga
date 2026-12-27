@@ -3422,3 +3422,20 @@
 | `map/craft049/hills.webp` | 城鎮工坊與生活器具九件 | 480×480 WebP，透明背景 | 103112 | `b68e09d65c65fa010d95868d58987dc05cbf9b05f942ae618a41a9c2cf7f120e` | Codex 使用 OpenAI 影像生成工具繪製專案原創圖，分切與轉檔 |
 | `map/craft049/peaks.webp` | 城鎮工坊與生活器具九件 | 480×480 WebP，透明背景 | 92334 | `2fcf20772088cf1208534d9c95b1001f636145eab339743b73b862bcc51ab39e` | Codex 使用 OpenAI 影像生成工具繪製專案原創圖，分切與轉檔 |
 | `map/living049/exit.jpg` | 長明城進出比較，僅供驗收 | 880×472 JPEG | 114255 | `765a930acdad81aa21efe4896185b3bee86172594bf2e77393fc448f68c6884c` | Codex 擷取本專案的 Phaser 實景，未納入遊戲載入清單 |
+| `map/wheel055/loose.webp` | 石磨鎮水車初訪，裂板拍水 | 640×320 WebP | 76612 | `8df27d4543cab86eeec2c6188f654df501f1eafb0e4d64afe59e773864323845` | Codex 以 ImageGen 原創，依遊戲劇情繪製並轉為 WebP |
+| `map/wheel055/mended.webp` | 石磨鎮水車回訪，換上淺色新木板 | 640×320 WebP | 75540 | `e9b458fb3e05c07d4d84ece53d7d6e59b92f3b89603e2b2ece19daa3109b16f8` | Codex 以 ImageGen 原創，依遊戲劇情繪製並轉為 WebP |
+| `map/wheel055/rain0.webp` | 街道一邊是乾的，另一邊的石板上還積著水。 | 640×320 WebP | 54352 | `a4e60c94902293ae89c0e60da04155f85de1daeb243d90f5fb5dd4a7c71c82a5` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
+| `map/wheel055/rain1.webp` | 屋簷下的靴子一雙挨著一雙，鞋尖都朝著街。 | 640×320 WebP | 45296 | `108801a96ca3964c6b984f63ac3c5e94a8812806b2c760566494c3ca25cabd19` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
+| `map/wheel055/blue0.webp` | 三隻長尾藍鵲排成一列，飛過溪谷。 | 640×320 WebP | 51570 | `e6fc80a3dae8a43c69f4bca38e48f48e11d45316ee6496d80c935cec71da838f` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
+| `map/wheel055/blue1.webp` | 兩隻長尾藍鵲停在矮枝上，其中一隻正餵短尾的小鳥。 | 640×320 WebP | 54010 | `40daf94c8dc843a8421974ba57ff8aa46b615f3a0580c3906c81732ce9159b2d` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
+| `map/wheel055/blue2.webp` | 藍鵲歪著頭，長長的尾羽拖過樹枝。 | 640×320 WebP | 50826 | `6e07dc1275c377ea981d40f90bf5cc8e55165194e62b45d7f9efcade6bfd1a3c` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
+| `map/wheel055/measure1.webp` | 碗裡的麥子堆得尖尖的，直木條抵著碗口。 | 640×320 WebP | 53318 | `888e183f26d51824516007bf10d2d6267f8f009f6e823bbfaeaf71b98c638406` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
+| `map/wheel055/measure2.webp` | 麥子刮得跟碗口一樣平，一隻小手把木條遞給大人。 | 640×320 WebP | 52906 | `4e60c3959117832b90c1b09b15e9f7e458270217fc2c7d55fee25080fe8a9036` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
+| `map/wheel055/boots0.webp` | 石門外的兩隻靴子裡，各有一顆圓石頭。 | 640×320 WebP | 53526 | `03fbac7e32a03973740538231c1c3139d1d2c6fd26fef0f19f90a6c6475291ef` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
+| `map/wheel055/boots2.webp` | 同一雙靴子還在門外，裡頭空了。 | 640×320 WebP | 53068 | `cfca4d0d8ff054a619f8a413fbb262f0bb5c1232304479aa4b20512e4557a941` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
+| `map/wheel055/dust0.webp` | 陽光從門縫照進來，一粒粒灰塵在光裡飄。 | 640×320 WebP | 42750 | `bf31916a690874f94f3f264ad5203c76462b0fba1c41642f0b0f5be48dfbc03c` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
+| `map/wheel055/dust1.webp` | 門縫還在，光暗了下來，看不見剛才的灰塵了。 | 640×320 WebP | 34832 | `6367515ade8f60a041c76edffa3ac0f5904deaee8b26556c7eb0d744355f2931` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
+| `map/wheel055/salt1.webp` | 岩石上的小水窪乾了，留下幾圈白邊。 | 640×320 WebP | 59780 | `1c108003b32c18471047a5fa8cfce8af456ddd9243ab8543a3c3d41b4e60e0a2` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
+| `map/wheel055/salt2.webp` | 海水又漫過岩石，白邊不見了。 | 640×320 WebP | 57682 | `de003a2dc74c62e6c16ba94d4684d5538f37ae15e45638e93a50f6179d0544f0` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
+| `map/wheel055/nets0.webp` | 一格格網眼中間有幾條斷線，露出一個大洞。 | 640×320 WebP | 61810 | `95fa9df471afb6f6471600414cb960e2368b578b5ddebe13d840a9c0e61592bc` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
+| `map/wheel055/nets2.webp` | 削好的木片放在漁網旁，寬度剛好是一格。 | 640×320 WebP | 54896 | `68a84fc28b904f63ef7d050daae4063c60b98f42ef9a2b1c46c8f65b3ff8fd07` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
