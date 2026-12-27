@@ -130,3 +130,75 @@ Machaut 等低成本公版譜），城鎮／節慶／營火用 CC0 成品曲快�
 
 採用任一首前：下載存證（曲目頁 URL、授權標籤、檔案名、版本年份、編者），
 量測時長、實聽 loop 接點、與配音 ducking 混音測試，Credits 署名一次列清。
+
+## 五、2026-12-27 篩選結果（Apache 2.0 相容＋故事適合性）
+
+主人裁決流程：專案為 Apache 2.0，先以授權相容過濾，再以故事適合性過濾，
+每位置最多 3 首附試聽挑選。
+
+### 授權過濾（Apache 2.0 相容性）
+
+- **保留 CC0**：無條件使用，與 Apache 2.0 並存無衝突，免署名（仍建議 Credits 列名溯源）。
+- **保留 CC BY 4.0 / 3.0**：可商用可改作，義務只有署名與標示變更；資產本身不被
+  Apache 2.0 重新授權，須在 Credits／NOTICE 逐首列名，勿宣稱整包皆 Apache。
+  CC BY 3.0 另注意 DRM 技術限制條款，遊戲不加 DRM 即無礙。
+- **保留公版樂曲自演**：作曲家卒年最晚 1907，台灣公版；VSCO 2 CE 取樣 CC0。
+  試聽渲染為憑公版知識默寫編曲，正式採用前須對 IMSLP 原譜逐音核對。
+- **排除**：CC-BY-SA（改作同授權與 Apache 散布衝突）、GPL、Pixabay（非 CC、
+  standalone 禁令與 Content ID 風險）、FreePD（已關站無存證）、授權不明者。
+  本輪因此剔除閱讀位 Pixabay 豎琴曲，該位置只剩 2 首。
+
+### 故事過濾（星火王國／希爾薇＋幼龍／國小學科冒險／溫暖不恐怖）
+
+剔除或降優先：大編制史詩壓迫感（boss 兩首成品保留試聽但標降優先）、
+恐怖幽暗過重、現代電子音色過強（Battle Theme A、Drunken Sailor FM 合成保留
+但標音色風險）。優先 modal／民謠／魯特琴豎琴木笛編制。
+
+### 每位置候選（試聽合輯順序即下表順序，片段各 35 秒，合輯間隔 1 秒）
+
+試聽檔在主人本機 `music-preview/candidates-<位置>.mp3`，不進 repo
+（二進位與授權存證選定後再處理）。
+
+| 位置 | # | 曲目 | 授權 | 選取原因（故事／循環／中世紀化） |
+|---|---|---|---|---|
+| 主曲/大地圖 main | 1 | Medieval: Exploration／RandomMind | CC0 | 探索民謠即王國大道氛圍；中段 loop；本身合用 |
+| | 2 | Thatched Villagers／MacLeod | CC BY 4.0 | 茅屋鄉村溫暖，幼龍同行感；裁中段 crossfade |
+| | 3 | Belle qui tiens ma vie／Arbeau（公版自演） | 公版 | 騎士帕凡，希爾薇主題感最強；反覆段 loop 佳；木笛化已做 |
+| 城鎮 town | 1 | Village Consort／MacLeod | CC BY 4.0 | 作者自述像素中世紀村莊，編制全對；loop 中高 |
+| | 2 | Medieval: Market Day／RandomMind | CC0 | 市集日常；免署名；確認 loop 檔 |
+| | 3 | Ronde／Susato（公版自演，風格近似） | 公版 | 市集圓舞；loop 極佳；正式採用須對譜 |
+| 閱讀/書庫 reading | 1 | Suonatore di Liuto／MacLeod | CC BY 4.0 | 魯特琴小品，燭下抄本；尾音 crossfade |
+| | 2 | Lachrimae／Dowland（公版自演） | 公版 | 淚滴動機安靜專注；第一段 loop；豎琴代魯特琴 |
+| 戰鬥 battle | 1 | Medieval: Battle／RandomMind | CC0 | 中世紀戰鬥本身合用；實聽接點；勿嚇國小玩家音量克制 |
+| | 2 | Battle Theme A／cynicmusic | CC0 | RPG 回合制熟悉感；編制偏現代為風險 |
+| | 3 | La bataille／Susato（公版自演，輪廓近似） | 公版 | 號角鼓聲擬戰，答題戰鬥不血腥；加速 loop；須對譜 |
+| Boss boss | 1 | Boss Battle Music／SubspaceAudio | CC0 | seamless loop 明示；大編制降優先，壓迫感需試聽裁決 |
+| | 2 | Five Armies／MacLeod | CC BY 4.0 | 銅管高潮；漸強難 loop；大編制降優先 |
+| | 3 | 山魔王殿堂／Grieg（公版自演） | 公版 | 地精洞窟潛行，霧將軍詼諧不恐怖；低音撥奏漸強，結尾轉暖 |
+| 港口 harbor | 1 | Drunken Sailor／TheOuterLinux | CC0 | 傳統船歌旋律對題；全曲僅 19 秒短 loop；FM 音色風險，附 MIDI 可重演 |
+| | 2 | Port Horizon／MacLeod | CC BY 4.0 | 港灣黃昏平靜段；編制偏現代抒情 |
+| | 3 | Come Again／Dowland（公版自演） | 公版 | 旅人歸來魯特琴歌，三燈港敘事感；任一節 loop |
+| 雪山 snow | 1 | Snowland Town／Matthew Pablo | CC-BY 3.0 | 雪地城鎮奇幻民謠；選豎琴木管段 |
+| | 2 | Frost Waltz／MacLeod | CC BY 4.0 | 冰晶圓舞；Celesta 現代感風險 |
+| | 3 | 冬 Largo／Vivaldi（公版自演） | 公版 | 爐火看雪，撥奏雨聲即雪落；整段 loop 可 |
+| 夜晚營火 campfire | 1 | Folk Round／MacLeod | CC BY 4.0 | 作者描述如中世紀營火；canon 利循環 |
+| | 2 | The Bard's Tale／RandomMind | CC0 | 吟遊詩人說書底樂；附 loop 檔 |
+| | 3 | Wiegenlied／Brahms（公版自演） | 公版 | 搖籃曲溫暖，幼龍睡前；任一節 loop |
+| 節慶 festival | 1 | Enchanted Festival／Matthew Pablo | CC-BY 3.0 | 風笛哨笛魯特琴慶典編制全對；有 loop 版 |
+| | 2 | King's Feast／RandomMind | CC0 | 王室宴席；附 loop 檔；免署名 |
+| | 3 | Bransle Gay／Praetorius（公版自演，近似） | 公版 | 農民圓舞；loop 極佳；須對譜 |
+| 龍巢 nest | 1 | Angevin／MacLeod | CC BY 4.0 | 長笛魯特琴合唱，古龍莊嚴；選段 loop |
+| | 2 | Dragon and Toast／MacLeod | CC BY 4.0 | 極簡幼龍日常，可愛取向；選段淡入淡出 |
+| | 3 | Kyrie／Machaut（公版自演，簡化） | 公版 | 中世紀等節奏莊嚴，龍巢時代感最強；須對譜重編 |
+| 演奏廳 concert | 1 | Canon for Two Renaissance Harps／MacLeod | CC BY 4.0 | 雙文藝復興豎琴正是演奏廳招牌；整首播放 |
+| | 2 | Teller of the Tales／MacLeod | CC BY 4.0 | 吟遊詩人說書，廳內表演感 |
+| | 3 | Canon in D／Pachelbel（公版自演） | 公版 | 頑固低音天生 loop，卡農層疊展示音色庫 |
+
+### 待辦（選定後）
+
+1. Incompetech 曲目逐首補曲目頁授權存證（本輪僅 Canon 查到明文 CC BY 4.0，
+   其餘依站方標準條款）。
+2. 公版自演正式版對 IMSLP 原譜逐音核對（Susato／Praetorius／Machaut
+   本輪為風格近似，辨識度不保證）。
+3. Credits／NOTICE 逐首署名格式定版；CC0 自願列名。
+4. loop 接點實聽、答題 ducking 混音、真機音量測試。
