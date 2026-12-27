@@ -1,3 +1,4 @@
+import { mayPass, townBridge } from '../../../assets/map/crossings070/bridges.ts';
 import { stance } from '../../../assets/map/aisles/stance.ts';
 import { lettered, mapFont } from '../../../assets/map/lettering.ts';
 import type { Move } from '../../engine/react.ts';
@@ -21,7 +22,7 @@ import { stands } from '../../../assets/map/errands/stands.ts';
 import { towns } from '../../../assets/map/millstone/scenery.ts';
 import { finishFloor } from '../../../assets/map/millstone/streets.ts';
 import { StreetMotion } from '../../../assets/map/millstone/motion.ts';
-import { NORTH, SIDE, outskirts, outcrop } from '../../../assets/map/horizon/terrain.ts';
+import { BED, NORTH, SIDE, SOUTH, outskirts, outcrop } from '../../../assets/map/horizon/terrain.ts';
 import { mountVista } from '../../../assets/map/horizon/vista.ts';
 import { Outdoors } from '../../../assets/map/daylight/outdoors.ts';
 import { mountRoom } from '../../../assets/map/verge/room.ts';
@@ -39,7 +40,11 @@ import { approach, nearest, doorstep, gatesOf, groundAt, isBlocked, roomZone, ro
 import { Air, drawAir, frameAir, type Lights } from './air.ts';
 import { Clues } from './clues.ts';
 import { FloorDraft } from '../../../assets/map/town048/floor.ts';
-import { drawGround, drawRoom, groundLayers } from './ground.ts';
+import { giveBack, raise } from './backdrop.ts';
+import { Board, partKey, spread } from './board.ts';
+import { Passers } from './passers.ts';
+import { cleared } from '../../../assets/map/streets/index.ts';
+import { drawRoom, groundLayers, type Tiles } from './ground.ts';
 import { INK } from './ink.ts';
 import { ABOVE_DECK, attire, boots, deck, emit, hold, stick, type Near, type Ground } from './link.ts';
 import { overlaps, sheltered } from '../../../assets/map/sightline/view.ts';
@@ -81,8 +86,6 @@ const face: typeof turnFigure = (img, who, dx, dy, frame, still) => turnFigure(i
 interface Cover { img: Phaser.GameObjects.Image; l: number; r: number; t: number; b: number; hide: boolean; faded: number }
 
 const TREES = ['oak', 'oak', 'pine', 'oak', 'birch', 'oak', 'pine'] as const;
-/** 地圖南邊多畫幾列，人走到最南端時不會被底部列和行動按鈕蓋住 */
-const SOUTH = 5;
 /** 上方提示列佔去的高度，與下方底部列加行動按鈕佔去的高度 */
 const HUD_TOP = 74, below = () => deck.height + ABOVE_DECK;
 const COOL = Phaser.Display.Color.ValueToColor(0xc3cddd), WARM = Phaser.Display.Color.ValueToColor(0xffefd2);
@@ -107,6 +110,7 @@ export class ZoneScene extends Phaser.Scene {
   private blank: Blank | null = null;
   private actors: Actor[] = [];
   private residents: Resident[] = [];
+  private passers: Passers | null = null;
   private covers: Cover[] = [];
   private sight: Phaser.GameObjects.Image[] = [];
   private gates: Gate[] = [];
@@ -142,12 +146,24 @@ export class ZoneScene extends Phaser.Scene {
   private passing = false;
   constructor() { super('zone'); }
 
-  private readonly draft = new FloorDraft();
+  private readonly draft = new FloorDraft<Board>();
   prepareFloor(zone: Zone | undefined, materials: Promise<void>) {
-    return this.draft.prepare(zone, materials, z => {
-      const { floor, scale } = outskirts(z, SOUTH);
-      return groundLayers(floor, floor.rows.length + SOUTH, scale, new Props(this.textures).draftTile);
-    });
+    return this.draft.prepare(zone, materials, z => this.pave(z, new Props(this.textures).draftTile));
+  }
+  private pave(zone: Zone, tiles: Tiles) {
+    const { floor, scale, high, parts } = outskirts(zone);
+    return groundLayers(floor, high, scale, tiles, spread(parts));
+  }
+  /** 街上的地面切成幾塊，合起來是一整片 */
+  private lawn(map: Zone): void {
+    const { scale, parts } = outskirts(map), keys = parts.map((_, i) => partKey(map.id, i));
+    if (!keys.every(k => this.textures.exists(k))) {
+      let board = this.draft.take(map);
+      if (!board) { const work = this.pave(map, this.props.tile); let next = work.next(); while (!next.done) next = work.next(); board = next.value; }
+      finishFloor(board, map, null, BED, this.textures, SIDE, scale);
+      keys.forEach((k, i) => this.props.make(k, () => board.sheets[i]!));
+    }
+    parts.forEach((p, i) => this.tinted.push(this.add.image(p.x / scale - SIDE * TILE, p.y / scale - BED * TILE, keys[i]!).setOrigin(0).setScale(1 / scale).setDepth(-10)));
   }
 
   create(data: ZoneInit): void {
@@ -165,20 +181,23 @@ export class ZoneScene extends Phaser.Scene {
     const lights: Lights = { windows: [], fires: [], chimneys: [] };
     // 戶外延伸四面地景，地面與迷霧共用原點。
     const north = room ? 0 : NORTH, side = room ? 0 : SIDE;
-    const { floor, scale } = room ? { floor: map, scale: 2 } : outskirts(map, SOUTH);
-    const ground = this.add.image(-side * TILE, -north * TILE, props.make(`${data.zone.id}-${room ?? 'ground'}`, () => {
-      const el = room ? drawRoom(map, scale, props.tile) : this.draft.take(map) ?? drawGround(floor, floor.rows.length + SOUTH, scale, props.tile);
-      finishFloor(el, map, room, north, this.textures, side, scale);
-      if (room) finishRoom(el, map, room, scale);
+    if (room) this.add.image(0, 0, props.make(`${data.zone.id}-${room}`, () => {
+      const el = finishFloor(drawRoom(map, 2, props.tile), map, room, 0, this.textures, 0, 2);
+      finishRoom(el, map, room, 2);
       return el;
-    })).setOrigin(0).setScale(1/scale).setDepth(-10);
+    })).setOrigin(0).setScale(.5).setDepth(-10);
+    else this.lawn(map);
     this.motion = room || data.still ? null : new StreetMotion(this, map);
     this.sunShadows = !room && pieces[map.id] ? new Shadows(this, () => this.daylight!.light) : null;
     if (this.sunShadows) for (const item of dressBanks(this, map)) {
       this.tinted.push(item);
       this.sunShadows.track(item, 'verge');
     }
-    if (!room) { this.tinted.push(ground); this.wilds(); this.light(data.zone.lamp, lights); }
+    if (!room) {
+      this.wilds();
+      raise(this, map, props, (key, x, y, scale, foot, flat) => { if (!flat) return this.stand(key, x, y, scale, foot, 8); const img = this.add.image(x, y, key).setOrigin(0.5, foot).setScale(scale); this.tinted.push(img); return img; });
+       this.light(data.zone.lamp, lights);
+    }
     this.glints.clear();
     this.street = new StreetSet();
     if (room) for (const o of map.objects) { this.place(o, lights); this.lay(o); }
@@ -207,6 +226,8 @@ export class ZoneScene extends Phaser.Scene {
     }
     if (room) this.party.ringStrength = .40;
     this.localLight = new StreetLight(this, map, !!room, data.still, [this.party.hero, this.party.guide, this.party.dragon], lights);
+    this.passers = room ? null : new Passers(this, map, data.still);
+    for (const img of this.passers?.images ?? []) this.sunShadows?.track(img, 'folk');
     this.party.look(room ? -1 : 1);
     this.party.dragon.setVisible(!data.alone && !attire.resting); this.party.together = !data.alone; this.party.apart = map.objects.some((o) => o.name === '希爾薇'); this.party.guide.setVisible(!data.alone && !attire.away && !this.party.apart);
     if (room) this.dusk(room, W, H, lights);
@@ -227,7 +248,9 @@ export class ZoneScene extends Phaser.Scene {
     this.frame(W, H, !!room);
     if (room) mountRoom(this, map, room, dpr, HUD_TOP, below());
     else if (this.daylight) this.daylight.setHorizon(mountVista(this, map, dpr, props));
-    this.cameras.main.startFollow(this.party, false, 0.14, 0.14, 0, north * 7);
+    if (!room) giveBack(this, map);
+    // 街上把人放低一點，留出上方的視野
+    this.cameras.main.startFollow(this.party, false, 0.14, 0.14, 0, room ? 0 : 35);
     this.cameras.main.centerOn(at[0], at[1]);
     if (!data.still && (room || data.back) && !data.quiet) this.cameras.main.fadeIn(260, 18, 11, 6);
     const resize = () => this.frame(W, H, !!room);
@@ -264,7 +287,7 @@ export class ZoneScene extends Phaser.Scene {
   private frame(W: number, H: number, indoors: boolean): void {
     const cam = this.cameras.main, w = this.scale.width / this.d.dpr, h = this.scale.height / this.d.dpr;
     if (!indoors) {
-      const north = NORTH * TILE, side = Math.min(SIDE * TILE, w * .27);
+      const north = NORTH * TILE, side = Math.min(SIDE * TILE, w * .5);
       cam.setBounds(-side, -north, W + side * 2, H + SOUTH * TILE + north);
       return;
     }
@@ -274,11 +297,11 @@ export class ZoneScene extends Phaser.Scene {
 
   /** 場外林帶已畫進地面，只為場內會遮擋角色的山壁與樹建立立牌 */
   private wilds(): void {
-    const { rows } = this.map, cols = rows[0]!.length;
+    const map = cleared(this.map), { rows } = map, cols = rows[0]!.length;
     for (let r = 0; r < rows.length; r++) for (let c = 0; c < cols; c++) {
       const t = rows[r]![c], h = c * 7 + r * 13 + 210, n = (h % 3) + 1;
       if (t !== '#' && t !== 'T') continue;
-      const shape = outcrop(this.map, c, r);
+      const shape = outcrop(map, c, r);
       if (shape && this.textures.exists('town-' + shape.id)) {
         const key = 'town-' + shape.id, source = this.textures.get(key).getSourceImage();
         this.stand(key, shape.x, shape.y, shape.width/source.width, .96, 6, true).setFlipX(shape.flip);
@@ -427,6 +450,7 @@ export class ZoneScene extends Phaser.Scene {
     const c = Phaser.Display.Color.Interpolate.ColorWithColor(COOL, WARM, 100, k * 100), tint = Phaser.Display.Color.GetColor(c.r, c.g, c.b);
     for (const i of this.tinted) i.setTint(tint);
     this.localLight?.tone(tint);
+    this.passers?.tone(tint);
   }
 
   /** 在房間裡 */
@@ -560,6 +584,7 @@ export class ZoneScene extends Phaser.Scene {
       if (fire) lights.fires.push([this.lamp.x + fire[0], this.lamp.y - fire[1], fire[2]]);
     }
     this.streetObjects(lights);
+    this.passers?.refresh(zone);
     for (const id of calmed) this.calm(id);
     this.streetAir(lights, zone.rows[0]!.length * TILE, zone.rows.length * TILE);
     this.daylight?.relight(lights);
@@ -789,6 +814,13 @@ export class ZoneScene extends Phaser.Scene {
         else { p.x = party.x; p.y = party.y; }
       }
     } else if (this.nudge && !this.crowded(p.x, p.y)) this.nudge = 0;
+    if (!this.d.room && (p.x!==party.x || p.y!==party.y)) {
+      const b = townBridge(map,p.x,p.y);
+      if (b && !townBridge(map,party.x,party.y)) {
+        if (mayPass(b)) emit('hint',b.name);
+        else { p.x=party.x; p.y=party.y; this.stopWalk(); }
+      }
+    }
     this.stride += Math.hypot(p.x - party.x, p.y - party.y);
     if (this.stride > CYCLE.hero / 2) { this.stride %= CYCLE.hero / 2; emit('step', this.sole(p.x, p.y)); }
     party.moveTo(p.x, p.y, dt, held);
@@ -803,6 +835,7 @@ export class ZoneScene extends Phaser.Scene {
       a.shade?.setPosition(a.img.x, a.img.y).setDepth(a.img.depth - 1).setVisible(a.img.visible).setAlpha(a.img.alpha);
       a.tag?.setPosition(a.img.x, a.img.y - (a.rise ?? 62) + (this.d.still ? 0 : Math.sin(time / 400) * 2));
     }
+    this.passers?.update(dt, sun.now, held, flow, this.cameras.main.worldView);
     this.pin(time); this.glow(time);
     this.clues.hear(p.x, p.y, dt, held);
     this.sniff?.setPosition(party.dragon.x, party.dragon.y - (this.d.big > 1 ? 55 : 30));
@@ -841,7 +874,8 @@ export class ZoneScene extends Phaser.Scene {
   /** 腳下的聲音：木地板與橋是木頭，石板與卵石是石頭，其餘是草與泥 */
   private sole(x: number, y: number): Ground {
     const c = Math.floor(x / TILE), r = Math.floor(y / TILE), tile = this.map.rows[r]?.[c];
-    if (tile === '_' || tile === 'B') return 'wood';
+    if (tile === 'B') return townBridge(this.map,x,y)?.material ?? 'wood';
+    if (tile === '_') return 'wood';
     if (this.d.room) return 'stone';
     const g = groundAt(this.map, c, r);
     return g === 'flag' || g === 'cobble' ? 'stone' : 'grass';

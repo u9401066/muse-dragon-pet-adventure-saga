@@ -1,0 +1,97 @@
+import { expect, test } from 'bun:test';
+import { drawn, faceOf, hasArt, sourcesOf } from '../assets/map/streets/catalog.ts';
+import { cleared, streetKeys } from '../assets/map/streets/index.ts';
+import { sceneryKeys } from '../assets/map/millstone/scenery.ts';
+import { arrange, keepOf, written } from '../scripts/streets.ts';
+import { files as streetFiles } from '../src/content/maps/streets/index.ts';
+import { files as mapFiles } from '../src/content/maps/index.ts';
+import { streetSchema, zoneSchema } from '../src/content/schema.ts';
+import { isBlocked } from '../src/engine/map.ts';
+import { about, cellsOf, COMPANIES, CROWD, faults, homesSeen, inside, kindOf, mayBuild, peopleIn, PLANS, porchOf, touching } from '../src/engine/streets.ts';
+import { cut } from '../src/ui/world/board.ts';
+
+const zones = new Map(mapFiles.map((f) => zoneSchema.parse(f)).map((z) => [z.id, z]));
+const streets = streetFiles.map((f) => streetSchema.parse(f));
+
+test('背景房屋不佔可走的格子、不擋門口與任何任務物件，相鄰的不重複', () => {
+  expect(streets.map((s) => s.zone).sort()).toEqual(['everlight', 'millstone']);
+  for (const s of streets) {
+    const zone = zones.get(s.zone)!;
+    expect(faults(zone, s.houses, keepOf(zone))).toEqual([]);
+    for (const h of s.houses) for (const [c, r] of cellsOf(h)) if (inside(zone, c, r)) expect(isBlocked(zone, c, r)).toBe(true);
+    for (const [i, a] of s.houses.entries()) for (const b of s.houses.slice(i + 1)) if (touching(a, b)) expect(faceOf(a.art)).not.toBe(faceOf(b.art));
+  }
+});
+
+test('間數照 docs/world-scale.md：石磨鎮 37 間、長明城 60 間', () => {
+  const count = Object.fromEntries(streets.map((s) => [s.zone, homesSeen(zones.get(s.zone)!, s.houses)]));
+  expect(count).toEqual({ millstone: 37, everlight: 60 });
+});
+
+test('每個代號都有圖，進那張地圖以前就會載入', () => {
+  for (const s of streets) {
+    const codes = [...s.houses, ...s.groups].map((x) => x.art), keys = new Set(sceneryKeys(s.zone));
+    expect(codes.filter((c) => !hasArt(c))).toEqual([]);
+    expect(sourcesOf(codes).filter((k) => !keys.has(k))).toEqual([]);
+    expect(sceneryKeys(s.zone).length).toBe(keys.size);
+    // 房子底下和門前那一排不再長樹石，門才看得清楚
+    const bare = cleared(zones.get(s.zone)!);
+    for (const h of s.houses) for (const [c, r] of [...cellsOf(h), ...porchOf(h)]) if (inside(bare, c, r)) expect(bare.rows[r]![c]).not.toMatch(/[#T]/);
+  }
+  // 正式圖佔的格子要和規則層說的一樣，圖才不會蓋到別格
+  for (const [code, d] of Object.entries(drawn)) {
+    if (code.startsWith('common/')) { expect(Object.keys(COMPANIES)).toContain(code); expect([...d.tiles]).toEqual([2, 1]); }
+    else expect([...d.tiles]).toEqual([...kindOf(code).size]);
+  }
+  // 沒開的地圖不多載
+  expect(streetKeys('evening-bell')).toEqual([]);
+});
+
+test('路人不擋路、不佔任務位置，同一組只出現一次，早晚人數不同', () => {
+  for (const s of streets) {
+    const zone = zones.get(s.zone)!, keep = new Set(keepOf(zone).map((c) => c.join())), porch = new Set(s.houses.flatMap(porchOf).map((c) => c.join())), stood = new Set<string>();
+    expect(peopleIn(s)).toBeLessThanOrEqual(CROWD);
+    expect(new Set(s.groups.map((g) => g.art)).size).toBe(s.groups.length);
+    for (const { at: [c, r] } of s.groups) for (const x of [c, c + 1]) {
+      expect(isBlocked(zone, x, r)).toBe(false);
+      // 站在路邊或空地，路面留給人走
+      expect(zone.rows[r]![x]).toMatch(/[.:]/);
+      expect(keep.has(`${x},${r}`) || porch.has(`${x},${r}`)).toBe(false);
+      stood.add(`${x},${r}`);
+    }
+    for (const f of s.folk) for (const [c, r] of [f.at, ...f.path]) {
+      expect(isBlocked(zone, c, r)).toBe(false);
+      expect(keep.has(`${c},${r}`) || stood.has(`${c},${r}`)).toBe(false);
+    }
+    const out = (hour: number, wet = false) => { const now = about(s, hour, wet); return { all: peopleIn({ folk: s.folk.filter((_, i) => now.folk[i]), groups: s.groups.filter((_, i) => now.groups[i]) }), stalls: s.groups.filter((g, i) => now.groups[i] && COMPANIES[g.art]!.open).length }; };
+    const day = peopleIn(s) / 1.2;
+    expect(out(17.5).all).toBe(peopleIn(s));
+    expect(Math.abs(out(12).all - day)).toBeLessThanOrEqual(1.5);
+    expect(Math.abs(out(7).all - day * 0.7)).toBeLessThanOrEqual(1.5);
+    expect(Math.abs(out(22).all - day * 0.2)).toBeLessThanOrEqual(1.5);
+    expect([out(22).stalls, out(12, true).stalls]).toEqual([0, 0]);
+  }
+  for (const id of ['everlight-tower', 'tower-square', 'late-pear']) expect(peopleIn(arrange(zones.get(id)!))).toBe(0);
+});
+
+test('每個地區都排得出來，結果每次相同，不蓋在水上、路上或出城的路旁', () => {
+  for (const id of Object.keys(PLANS)) {
+    const zone = zones.get(id)!, once = arrange(zone);
+    if (streets.some((x) => x.zone === id)) expect(written(arrange(zone))).toBe(written(once));
+    expect(streetSchema.parse(JSON.parse(written(once)))).toEqual(once);
+    expect(faults(zone, once.houses, keepOf(zone))).toEqual([]);
+    expect([...once.houses, ...once.groups].filter((h) => !hasArt(h.art))).toEqual([]);
+    const goal = PLANS[id]!.goal;
+    if (goal) expect(homesSeen(zone, once.houses)).toBe(goal);
+  }
+  const harbour = zones.get('three-lamps-harbor')!;
+  for (let r = 0; r < harbour.rows.length; r++) for (let c = 0; c < harbour.rows[0]!.length; c++) if (harbour.rows[r]![c] === '~') expect(mayBuild(harbour, c, r)).toBe(false);
+}, 60_000);
+
+test('地面切塊蓋滿整張，相鄰兩塊只重疊幾個像素', () => {
+  for (const [cols, rows, cell] of [[26, 38, 96], [44, 54, 85], [10, 10, 96]] as const) {
+    const parts = cut(cols, rows, cell), area = parts.reduce((n, p) => n + p.w * p.h, 0);
+    expect(area / (cols * rows * cell * cell)).toBeLessThan(1.01);
+    for (let y = 0; y < rows * cell; y += 31) for (let x = 0; x < cols * cell; x += 31) if (!parts.some((p) => x >= p.x && x < p.x + p.w && y >= p.y && y < p.y + p.h)) throw new Error(`${x},${y} 沒有地面`);
+  }
+});

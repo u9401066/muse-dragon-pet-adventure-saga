@@ -398,17 +398,7 @@
 | `maps/wayside/estuary-sketch.webp` | 五境行旅，河口圖亭 | 768×640 WebP，透明背景 | 117664 | `8b76f612eaefe8078e49adf6f179b1882d8fdf3e5f6a84ac53525613ff2aff72` | ImageGen 原創，ImageMagick 切圖轉檔，洛恩地景與觀察小圖 |
 | `maps/wayside/white-claw.webp` | 五境行旅，白鉗潮坪 | 768×640 WebP，透明背景 | 93590 | `a5e130d6c7129ac16006a64de923f0f1c3c420092fc432f9ae33bcf2acfbca9c` | ImageGen 原創，ImageMagick 切圖轉檔，洛恩地景與觀察小圖 |
 | `maps/wayside/turtle-lookout.webp` | 五境行旅，龜背望台 | 768×640 WebP，透明背景 | 97750 | `575fb254981a4e0855ad1b2ad90bb851aab406b7407fd3f7011398cc148f7e4b` | ImageGen 原創，ImageMagick 切圖轉檔，洛恩地景與觀察小圖 |
-| `maps/wayside/which-way.webp` | 大道觀察點，指路木牌 | 480×400 WebP，透明背景 | 20398 | `7607a29e7986172374497e9b3f28fce597bec3030554357c363014cf640c6132` | 由本專案 `map/traces/two-way-sign.webp` 以 ImageMagick 放大置中，沒有新畫 |
-| `maps/wayside/side-by-side.webp` | 大道觀察點，並排的腳印 | 480×400 WebP，透明背景 | 28994 | `55336614e6336019dcacf283b545e520480dd66ba6efd36f94f98b795333d91f` | 由本專案 `map/traces/narrow-prints.webp` 以 ImageMagick 放大置中，沒有新畫 |
-| `maps/wayside/last-dandelion.webp` | 大道觀察點，石縫裡的蒲公英 | 480×400 WebP，透明背景 | 34268 | `e197f3ddc3a970a93577cbeefd301f2922b77bd3ba1352f01fe060daba6dd81d` | 由本專案 `map/traces/dandelion.webp` 以 ImageMagick 放大置中，沒有新畫 |
-| `maps/wayside/hat-tree.webp` | 大道觀察點，勾住帽子的刺樹 | 480×400 WebP，透明背景 | 46584 | `89aa58f4e4097cf5282092277950dd0a67e281b37b715b21acaeaa4e0acaa538` | 由本專案 `map/traces/hat-on-thorn.webp` 以 ImageMagick 放大置中，沒有新畫 |
-| `maps/wayside/sparrow-pool.webp` | 大道觀察點，大腳印水窪裡的麻雀 | 480×400 WebP，透明背景 | 23172 | `95769206ecc34050599c348c63cd9fabed36bf644c72a52d2cb08159211b5b08` | 由本專案 `map/traces/sparrow-bath.webp` 以 ImageMagick 放大置中，沒有新畫 |
-| `maps/wayside/cold-ashes.webp` | 大道觀察點，澆熄的火圈 | 480×400 WebP，透明背景 | 25902 | `60b2e477fbd1fc40301e5442640ab9a31194073822003b0461c5b79247915a03` | 由本專案 `map/traces/fire-ring.webp` 以 ImageMagick 放大置中，沒有新畫 |
-| `maps/wayside/sun-and-rain.webp` | 大道觀察點，畫著太陽和雲的石頭 | 480×400 WebP，透明背景 | 23582 | `b4c1898b7b9872b18b1b64cbed42ce0c7ac259fec47f617d269793be8e175ff4` | 由本專案 `map/traces/stone-sun.webp` 以 ImageMagick 放大置中，沒有新畫 |
-| `maps/wayside/cloth-stakes.webp` | 大道觀察點，綁布條的三根木樁 | 480×400 WebP，透明背景 | 29646 | `1944229ebe99acca880b88eed792cd00ff97b59a86b7394e9821e72fd156ba90` | 由本專案 `map/traces/stake-row.webp` 以 ImageMagick 放大置中，沒有新畫 |
-| `maps/wayside/three-leaf.webp` | 大道觀察點，石縫小黃花 | 480×400 WebP，透明背景 | 41380 | `b493b42890bfb4a2ffed241683558c6d6bf51ec0310bee2922d70e8c324a1c23` | 由本專案 `map/traces/rock-flower.webp` 以 ImageMagick 放大置中，沒有新畫 |
-| `maps/wayside/empty-nest.webp` | 大道觀察點，留著花瓣的空鳥窩 | 480×400 WebP，透明背景 | 36984 | `122779849d5ca823a4b08c203871ef2fc04fc089fa92ae18d6e5e2af7319fe2d` | 由本專案 `map/traces/bird-nest.webp` 以 ImageMagick 放大置中，沒有新畫 |
-| `maps/kingdom.webp` | 洛恩王國全圖 | 2400×3360 WebP | 497768 | `a79eb2ad96d5b8b57682a77c4d31372d54aa68b5cea4f0a624f92f6e73f82c7f` | 原創地貌與海圖，王國行走座標、既有聚落與小站圖稿。見 assets/map/atlas053/README.md |
+| `maps/kingdom.webp` | 洛恩王國全圖，校正過河處 | 2400×3360 WebP | 498718 | `fc1f8344633f00fc481afd45f637fa44e1a47aa193dc46405a0d13068a9db3c5` | [Codex 原創製圖](ref/bridge-audit070/README.md) |
 | `maps/depth/watch-hill.webp` | 長明城外山稜、屋群、守衛、柑橘攤、八芒旗與入口鋪面 | 1024×688 WebP，透明背景 | 200890 | `ef55660443b706ff66cb599f248de79635a4030c7814f32604a55be36fe846dd` | Codex 使用 OpenAI 影像生成工具繪製，ImageMagick 分切組圖 |
 | `map/watch050/exit.jpg` | 長明城出城前後、城側與夜間比較 | 864×464 JPEG | 104554 | `d4300bf76eed384c18e447cd68f4658ec8246d0cab8930057132ab6228d83f7f` | Codex 擷取本專案 Phaser 實景，僅供驗收 |
 | `map/road051/road.jpg` | 王國大道轉角和直路更新前後對照 | 864×464 JPEG | 73119 | `84beac37c5b145c6c63a678d0a05f1960e832535c0be7982f30d87e1bd426163` | Codex 擷取本專案 Phaser 實景，僅供驗收 |
@@ -439,6 +429,74 @@
 | `maps/stations/thousand-steps.webp` | 王國小站，銀脊山脈，千階田主景 | 576×612 WebP，透明背景 | 88946 | `3726d6d1425bb49da65d937e8a17382a1153772dbd5e1851097c73060120dbab` | ImageGen 原創、ImageMagick 裁切轉檔，每公尺 64 像素 |
 | `maps/stations/switchback.webp` | 王國小站，銀脊山脈，之字坡主景 | 512×512 WebP，透明背景 | 88580 | `f4d9df68e47e252ebd7cf62dfe30a77251d946c825d1af532e9570fe06d24e0f` | ImageGen 原創、ImageMagick 轉檔，每公尺 64 像素。中古寫實，正面微俯視、左上光，苔岩山坡上三處折返軌、紅柄轉轍器、木車擋和轉轍小屋 |
 | `maps/stations/smoking-vale.webp` | 王國小站，冒煙谷主景 | 512×486 WebP，透明背景 | 88508 | `8cb2d525c42e4d9c1ef25f4c5451416ad72af97c719b1c16269e3fc68acfcaa7` | ImageGen 依本專案原圖改繪，Sharp 拆圖轉檔，繩欄隔開噴氣區與通風石棚，另以小火煮蛋 |
+| `maps/ways070/01.webp` | 路旁見聞，看分水木 | 320×203 WebP | 21742 | `660e1ae8a3e5b81fe7e28f25cfac4476283080c45613789e2108f213a890af44` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/02.webp` | 路旁見聞，問背穀袋的腳夫 | 171×320 WebP | 13720 | `10a84d4f60968259b6197d5aacaeb8d92b859ab02e2e7f916c6142ea7a0fcda7` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/03.webp` | 路旁見聞，看換下來的木齒 | 320×206 WebP | 15076 | `a3061e54c9f27a30a8f955a7767b93b4598c8f2b011f607668e758a0a504086b` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/04.webp` | 路旁見聞，看圳邊的竹筒 | 300×206 WebP | 29424 | `46d2be3179b0594d02849381a626ed33581daf4b57d8772a1be216c1f55c32eb` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/05.webp` | 路旁見聞，問橋頭的木匠 | 148×284 WebP | 13810 | `037817a5030d478184f3dbb2696f88cd9dae11cb93ddfb266ba3be73d60a5e06` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/06.webp` | 路旁見聞，看石板上的車轍 | 300×257 WebP | 42874 | `a6200fb4fe25dc8134f69fb9e764c0915c2920a07635c984f093b7f2fe95f42f` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/07.webp` | 路旁見聞，問繫繩的嚮導 | 147×284 WebP | 13976 | `045ff34c8fcfde022eee44f5e2c336150388dc1ecc9b044ef4ae5bf10f52b545` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/08.webp` | 路旁見聞，看羊圈的門閂 | 300×243 WebP | 44560 | `001ac43c47e348c4c539cf6e2c84e2119d344a728c739376b425bb3428519713` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/09.webp` | 路旁見聞，問守山人 | 153×284 WebP | 16984 | `9e0d2e99fbeb6623106f45b51141bb60cfc3e305dc4edfc25e1306d36980289c` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/10.webp` | 路旁見聞，看屋簷下的冰柱 | 300×262 WebP | 32888 | `c4b70f88400911699500dfe308c70c8810470c9f87addc56bcef81f9b0bfb689` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/11.webp` | 路旁見聞，看露出來的竹編牆 | 300×283 WebP | 43794 | `5355108d451e351523daa5acfe566c1eca3fa0698efb6e800a53e80c7c490e8f` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/12.webp` | 路旁見聞，問揹紙的學徒 | 135×284 WebP | 12460 | `9a0b3f6551a419a7a889556ed9b63ebb9cc7cb00aca6ef8c3f58a26227f7510a` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/13.webp` | 路旁見聞，看樹蔭下的蜂箱 | 281×300 WebP | 51320 | `25435ff0bd95b9dd7c69088b79cc85be8c279ef311cc291d05dbfbfc81364268` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/14.webp` | 路旁見聞，看屋角的老樹根 | 300×274 WebP | 44642 | `57af744dab62de062ae7347dbb24c6abf173e74d3ffa355dcce98648f1888393` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/15.webp` | 路旁見聞，問刻偶師傅 | 124×284 WebP | 14390 | `513e25172658f162954dad18f4bf5c7408d1ac4a3895467fca2f252079cad1f8` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/16.webp` | 路旁見聞，看修橋的竹片 | 300×216 WebP | 36772 | `7ac6239344a8f92ea2837de75c5a89e2ef70df215d1e3993c62f8c5199885f26` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/17.webp` | 路旁見聞，問裝訂書本的師傅 | 159×284 WebP | 13648 | `3fad9ac98a50eafcd8e77cae0c43c637285f4c11b5055a96b9afc43d09837cbd` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/18.webp` | 路旁見聞，看山口的風旗 | 300×283 WebP | 44596 | `a490e6da48ec805424542f25e064e3e31de6a293d31331c2333c2e6a7681922b` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/19.webp` | 路旁見聞，問趕羊人 | 167×284 WebP | 15958 | `3b0139df2a98115d3b250af71ed0b1c9c34c229f9a696673173c920ce643dd83` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/20.webp` | 路旁見聞，看霧裡的集水網 | 300×278 WebP | 53892 | `007f0689df961f1eeb97f7e6e4ec83251fdb93ab0114eed84a81e06b56ab2dff` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/21.webp` | 路旁見聞，聽竹管裡的風 | 222×300 WebP | 28184 | `c73c76b8036c792836512079e7287d582f6c2984b583328e99059acd90da419a` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/22.webp` | 路旁見聞，問修鈴師傅 | 153×284 WebP | 14386 | `f45c1c6f4dadc9b4089555aa956f08cd27ea88423b226a0389e7d35cfdab2373` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/23.webp` | 路旁見聞，看追花的蜂車 | 300×278 WebP | 45860 | `9b31354f1b836780b8b12be503c7351ddff8fce1b7471f5a97be09f9b1e0f1e9` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/24.webp` | 路旁見聞，看斷崖邊的箭頭 | 300×263 WebP | 41228 | `ebb8cc289bbe686af3a775bd9a0695572db9e4750ebf97084e583edd94009291` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/25.webp` | 路旁見聞，問守夜的牧人 | 161×284 WebP | 13546 | `038e34bb58a5fdaf3b8484ef2d4c08a613e287fbe5ec6f4a473e7bad9c698e72` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/26.webp` | 路旁見聞，看石柱上的水痕 | 205×300 WebP | 29078 | `744cd64ece0f01c0ea3297b91b818d848c1dd947ac92d28de827e1fcfc1eb417` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/27.webp` | 路旁見聞，問補網人 | 157×284 WebP | 17466 | `00505eb208d0c78736b5fc361849c863abc92afb43305a1ff90a862d6f3f0edb` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/28.webp` | 路旁見聞，看舊渡船的木牌 | 295×300 WebP | 42308 | `f7db773e78ffe6aebbd235bd636b4808ee3f6bbd49738448f6711fa647e17fd2` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/29.webp` | 路旁見聞，問巡堤人 | 129×284 WebP | 13784 | `16d99c46ab3f26ccf06438367ca1599c258f9017f501c6f41f112e1302188667` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/30.webp` | 路旁見聞，看鐘架上的繩結 | 292×300 WebP | 43030 | `19ebc2ed5fcb85f4d1188da1a11e9eb5c1e76877d1d47a4a0a7bebbe59aaf43f` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/31.webp` | 路旁見聞，問榨糖的師傅 | 195×284 WebP | 17714 | `065679d0995e178af6234cc59ee37e91e36eaaf69edcdb53494532b1521a025e` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/32.webp` | 路旁見聞，看翻過來的門牌 | 300×281 WebP | 40564 | `9475c63791b5fa6e6e98db3068923e9b0dd378651bcea70333bbaf185a0efdb8` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/33.webp` | 路旁見聞，問修路的石匠 | 144×284 WebP | 13986 | `beb2e118219d998cb6daf6d73ca5c3a8b2b30570cee96b9734c805ed4e1afdb2` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/34.webp` | 路旁見聞，看成捆的燈架 | 300×296 WebP | 41334 | `b799a7845f80b9a880f89f915e5c0d6b5bbd7e5a40124f209be1c99cbfa99f06` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/35.webp` | 路旁見聞，問賣燈的婆婆 | 202×284 WebP | 16136 | `58bf8e5d504e66a9af53740921b5f3e242c8ca0497c15046f6c9614db3f92416` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/36.webp` | 路旁見聞，看送貨的牛車 | 300×271 WebP | 41450 | `e969f6b66348a453cecf0724a0f240786f1ae154324df8d7ef732ac2196b3b7e` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/37.webp` | 路旁見聞，問挑鹽人 | 192×284 WebP | 17200 | `581896386fa15ed8716f2fad05e207d80e25fff019a006e7dd768f8ed994fdb6` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/38.webp` | 路旁見聞，看鹽田的水門 | 294×300 WebP | 43390 | `a4de8ea9755307b1675656d678d08b583c5460aba5088c2e37e3eab41b08cc80` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/39.webp` | 路旁見聞，看測深繩 | 300×290 WebP | 31936 | `6c44c5f2e9ea74f64d6782a5510345706fa135ace6c036f15d0d52e0db700e86` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/40.webp` | 路旁見聞，問掌舵的船員 | 417×420 WebP | 46960 | `b54657551b5a130f7b1cb79d4500e42cc22410d10ffcaf85248cf4368fd1c419` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/41.webp` | 路旁見聞，看海上的浮標 | 217×300 WebP | 20562 | `ea0c8560b092b986c6d2d95d9428d2c5f8319e3567412a5cf76e2aadcbeb1139` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/42.webp` | 路旁見聞，問補帆的水手 | 420×399 WebP | 45848 | `5dd208461c642c7a34d563a4c05b7fc654b4d80a77f538b7479d532fd3c8d91c` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/43.webp` | 路旁見聞，看船上的信筒 | 300×245 WebP | 27386 | `2af925230e32143fd1eaa8764dda4cabbd387825185d2bd520d6c47c18de39b8` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/44.webp` | 路旁見聞，問領港員 | 420×378 WebP | 44302 | `b2e9634b30bef74bf5138286002f5cb347e3e473dd2b8a995cf5b88e1eec9915` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/45.webp` | 路旁見聞，看潮塔的舊梯子 | 292×300 WebP | 30780 | `3f1e1ec5c50338c144cb6bc9d2280d52b6a0c98b11c0b31fc941f82557201ac8` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/46.webp` | 路旁見聞，看燭芯晾架 | 300×240 WebP | 26816 | `e6a882708b4edc291993efee7891dc7a372258f76b849e8e8531662c2519dd3b` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/47.webp` | 路旁見聞，問送蠟的養蜂人 | 153×284 WebP | 15542 | `8aa03947e45874d63066726d2b43545921ce462fabb25eee5d6aeaca92cad358` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/48.webp` | 路旁見聞，看沾滿蠟的木杓 | 300×288 WebP | 22646 | `92ed7f3facd33b4285a0c7c43e86c8fda3233f5b9517e0f4ca9c981e4c02c178` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/49.webp` | 路旁見聞，問推砂車的工匠 | 171×284 WebP | 15794 | `03415b02c159c2e7186c56ae8abb05b12f426949237d6e4230b0e2ddf96e0857` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/50.webp` | 路旁見聞，看裝碎玻璃的木箱 | 300×290 WebP | 29862 | `1e74ad58af68e35e2047a4553eb230e1fd94ab0ea0b648bb0dab62e0de142794` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/51.webp` | 路旁見聞，問送窗子的師傅 | 138×284 WebP | 13386 | `06e3248103d6a5c8eeb6f4f8f1511ce2ecfdcc820b49790d00481097a0c3fa0d` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/52.webp` | 路旁見聞，看掛在樹上的玻璃珠 | 300×280 WebP | 42796 | `11a792b0c2d2d8a9e85d89cb8a9b28ae698a52bf7624672ec422055145759dd7` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/53.webp` | 路旁見聞，看路旁的習字板 | 283×300 WebP | 27520 | `03ed6cd9d309b40da659c76577b12e16602e7230e81bcccc433c3c099c0f1619` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/54.webp` | 路旁見聞，問送書的學徒 | 136×284 WebP | 13598 | `2206ecd5f02faa7ec3a132d27fe704e45f4ab15ec7a85563baf8bb56980019e8` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/55.webp` | 路旁見聞，看量距繩 | 300×221 WebP | 15152 | `f58383e48eafe4f78aba41b1b750cac664a550870e42be6ba57b9749915f629a` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/56.webp` | 路旁見聞，問回程的馬伕 | 178×284 WebP | 17002 | `d12ede6f86284af67186dd0a85d342f417e947c8d815dd824e6e514dca9ee979` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/57.webp` | 路旁見聞，看草靶上的補丁 | 284×300 WebP | 38292 | `9ed845bc3b1f848dd8cf95346ba90cdffd3950d6fdeade2932fa01593109553f` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/58.webp` | 路旁見聞，問擦盾牌的見習騎士 | 150×284 WebP | 14296 | `6b5f2795de00f1fd86af1ae030696a6f8dcbffd15e8733cc76aa23f442fe6e43` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/59.webp` | 路旁見聞，看船匠的木樣 | 300×248 WebP | 23128 | `bd868c6bba41ec482742c5f359e3c02b701d82f0da0782eddba5ebef696e63f8` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/60.webp` | 路旁見聞，看白夾子的螃蟹 | 300×280 WebP | 31642 | `0a16c3e33198a379c046791f3f135d802a878bd6a3febde9e8a0e0a4dfbf4bb0` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/61.webp` | 路旁見聞，看潮池邊的石頭 | 300×286 WebP | 30684 | `e9e4e64bae31ac2d7072102149fb696fc38ad1f4a604c265b12f8b79db25556c` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/62.webp` | 路旁見聞，問巡蚵棚的人 | 162×284 WebP | 18284 | `459168d2349d3088bdc297e5c61b7663143b2cde90691b09e8bcfcab438f3bbf` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/63.webp` | 路旁見聞，看漂來的浮球 | 300×291 WebP | 30966 | `816739c4728235cf094936c5c945e3b0dd814f2aa52cd1f9f8fadfebf5452793` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/64.webp` | 路旁見聞，問牽船的漁人 | 161×284 WebP | 14516 | `634c71da1827d1d926d53dca021b9a61c61b3aca415810d3b4b39e67f47e4b4f` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/65.webp` | 路旁見聞，看遮住的燈籠 | 263×300 WebP | 23512 | `2aa9018f709fd9eea245b3085f7513e71b3837e238af8f902fde13116d2533e2` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/66.webp` | 路旁見聞，問看鳥的孩子 | 124×284 WebP | 13546 | `04ffaada49f2ab95ab47e5db9c8d97f648c78fe41f93d67980bf3258a5f79b94` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/67.webp` | 路旁見聞，看蘆葦編的籃子 | 294×300 WebP | 35646 | `4ce0fcfc3dc9a45bb7717a9a68822e44fe973fd833cc8185270ab6f07e08ed88` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/68.webp` | 路旁見聞，看缺了一行字的里程碑 | 269×300 WebP | 28986 | `b1b421dc2bd6d812113a06beb1c913957676affc6d93774408b8f5664a545665` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
 | `maps/stations/swaying-bridge.webp` | 王國小站，銀脊山脈，搖橋村主景 | 576×476 WebP，透明背景 | 73412 | `890b381fc85bcf0453bdab91fa078a3952e986e13011142e37c58795781799b8` | ImageGen 原創、ImageMagick 裁切轉檔，每公尺 64 像素 |
 | `maps/stations/seashell-pass.webp` | 王國小站，貝殼山口主景 | 512×474 WebP，透明背景 | 89110 | `513efa1c26942a7f93dd97c3a560dfaf3749b4481c516b13603a40ad77f29fd2` | ImageGen 依本專案原圖改繪，Sharp 拆圖轉檔，岩層內大小各異的貨幣石切面 |
 | `maps/stations/cloud-sea-hut.webp` | 王國小站，銀脊山脈，雲海小屋主景 | 512×401 WebP，透明背景 | 69808 | `a39624f5049dde0af96f4049f518c90e41079bbd9bc92996247c8dfe9c9fb64c` | ImageGen 原創、ImageMagick 裁切轉檔，每公尺 64 像素 |
@@ -527,6 +585,8 @@
 | `maps/stations/marble-gorge-b.webp` | 王國小站，白紋峽，掛安全盔的木架 | 304×200 WebP，透明背景 | 22150 | `a8c003cf9ef7131910405c552ae5005f0b61382f3fea5ae1c21a1568a922a966` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |
 | `maps/stations/lights-out-hill-a.webp` | 王國小站，熄燈坡，罩著紅布的提燈 | 253×400 WebP，透明背景 | 33322 | `1676e63a481b8ca622eb1c66845c58a4fdbcfe36030e0fb6bc73677a747a3b31` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |
 | `maps/stations/lights-out-hill-b.webp` | 王國小站，熄燈坡，刻方位的石盤 | 304×290 WebP，透明背景 | 34076 | `382de2a74274c564f861dcfecd04e257a88854e6c231a97674553699f5b08ba8` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |
+| `map/crossings070/pier.webp` | 東橋遺址刻字橋墩 | 271×306 WebP | 28932 | `a2c4a4affc75cd8a3b7b7b0f0ef442e303995430e2c5ac6dfffc0bd8b229e42b` | [Codex 以 ImageGen 原創](ref/bridge-audit070/README.md) |
+| `map/crossings070/timber.webp` | 王國長路繩欄木橋 | 368×592 WebP | 72876 | `9d562dad16162c1dfdca7d9436971be4aa11d52c170f90ebbeca87e216e4f89c` | [Codex 以 ImageGen 原創](ref/bridge-audit070/README.md) |
 | `maps/depth/tide-tower.webp` | 王國行走圖，潮塔 | 356×386 WebP，透明背景 | 38612 | `f4669dd78a125f487b6e774cdd47bdeaea772e2950d6798a731147869d3d301f` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，潮塔 |
 | `maps/depth/lantern-street.webp` | 王國行走圖，燭匠街 | 1280×839 WebP，透明背景 | 429068 | `5a7e1894e0abaa6aadbe1859f2e6da94356a1512ad6d24efc891537bd726291b` | ImageGen 原創，WebP 透明街廓。燭匠街，門檻、入口與燈位見 maps/boroughs/streets.ts。 |
 | `maps/depth/evening-bell.webp` | 王國行走圖，晚鐘號 | 332×386 WebP，透明背景 | 54752 | `bae3429f5059fd42a1c4b33e6f1f95ca80f9b34e2c97a0d115c94ef3959eacbd` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，晚鐘號 |
@@ -2634,7 +2694,7 @@
 | `map/millstone/bank-c.webp` | 溪岸野花 | 512×93 WebP | 27264 | `3d1f3487d3f3b0ac2d203151ffc4a234601ab7abda74f291a404060a8a6ee8b6` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，白花繞著鵝卵石 |
 | `map/millstone/beacon.webp` | 長明塔 | 248×350 WebP | 31724 | `475a5b1d8adb798f506bf4052fc8a83817d65668569b653dc8eefffa2892668d` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，白石雉堞與鏤鐵火盆 |
 | `map/millstone/binder.webp` | 裝訂坊 | 283×338 WebP | 36004 | `5bad612e579a735eac07066e0d6bad32492c0f9ad79c1225d0feb1197d7d8633` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，紅藤與深色窗板 |
-| `map/millstone/bridge.webp` | 木橋 | 336×366 WebP | 47576 | `db1db7ec5ce07552dd900dd47c614a9095d1c613f3d87dd0c3368a9cec112488` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，溪石橋墩、麻繩木欄 |
+| `map/millstone/bridge.webp` | 石磨鎮石橋 | 390×372 WebP | 55944 | `aed7cf451df3c7dc740aa1629019103cee3478e4001466385af36c79142bc616` | [Codex 以 ImageGen 原創](ref/bridge-audit070/README.md) |
 | `map/millstone/camphor.webp` | 老樟樹 | 324×316 WebP | 52544 | `6da18a5beda4d93be636ef89ff89925bd71544818cc5f01c3b05abad8ac24e75` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，低海拔闊葉巨木 |
 | `map/millstone/candles.webp` | 燭火商鋪 | 294×328 WebP | 36808 | `e8fd0970cde4a8e533fcea4b13ff1884483e09b0e6371315534d885dbc0462db` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，猩紅雨篷下的暖黃蠟燭店 |
 | `map/millstone/cottage.webp` | 葛妲的石屋 | 312×343 WebP | 33880 | `634e6b141a7d2f77b90474a006ccfa61e729c3bf5c58f5ba718ab67729eeac1e` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，背風雪屋、木柴和煙囪 |
@@ -6426,6 +6486,58 @@
 | `map/folk066/shipwright.webp` | 鎮民巡路三向各六格 | 1176×672 WebP | 158636 | `a15e9c7d53a0ab118a03e6e676521068237d40c84bf16ae0db4f4cb782babf15` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
 | `map/wheel055/loose.webp` | 石磨鎮水車初訪，裂板拍水 | 640×320 WebP | 76612 | `8df27d4543cab86eeec2c6188f654df501f1eafb0e4d64afe59e773864323845` | Codex 以 ImageGen 原創，依遊戲劇情繪製並轉為 WebP |
 | `map/wheel055/mended.webp` | 石磨鎮水車回訪，換上淺色新木板 | 640×320 WebP | 75540 | `e9b458fb3e05c07d4d84ece53d7d6e59b92f3b89603e2b2ece19daa3109b16f8` | Codex 以 ImageGen 原創，依遊戲劇情繪製並轉為 WebP |
+| `map/streets/common/folk-01.webp` | 街坊閒聊 | 192×111 WebP | 8080 | `ba09138fca440340e5fdc16eb09551edd3c4eb282e46621ccd7338c12162f332` | OpenAI ImageGen 原創，提示詞見 [街景 folk](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/common/folk-02.webp` | 街坊等候 | 192×109 WebP | 9856 | `949bdb9931201ecf384540f3b6fa3b2c3d2153152935521ecedbb175e978bde1` | OpenAI ImageGen 原創，提示詞見 [街景 folk](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/common/folk-03.webp` | 街坊挑水 | 192×114 WebP | 10974 | `ec8d0d88ea87284ec03ac998525f91eba4be7646fab2825e87f5b3f7ff983213` | OpenAI ImageGen 原創，提示詞見 [街景 folk](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/common/folk-04.webp` | 街坊補籃子 | 192×103 WebP | 8626 | `324cc8354deda8f30b2322e97478d71e4886949d43b4d34956fc234de577ca60` | OpenAI ImageGen 原創，提示詞見 [街景 folk](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/common/folk-05.webp` | 街坊帶孩子 | 192×106 WebP | 6532 | `00d7ec465588a928d3c28bb47ce55ddd2ed30f8a0f184ad66a33eb657950ba9b` | OpenAI ImageGen 原創，提示詞見 [街景 folk](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/common/folk-06.webp` | 街坊賣竹籃 | 192×108 WebP | 10220 | `463fa1868caf1c8e5de15f3e0c67548e95cf9c0702bee95b3eb31e990def22da` | OpenAI ImageGen 原創，提示詞見 [街景 folk](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/common/folk-07.webp` | 街坊閒聊背面 | 192×101 WebP | 6978 | `b14b225e4852438da7b3f65403af0734eef15f4d62da4dbc51500cfaf1bc6b05` | OpenAI ImageGen 原創，提示詞見 [街景 folk](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/common/folk-08.webp` | 街坊排隊背面 | 192×108 WebP | 10036 | `7b38899b868b74f27eaaaa8a9f279efea63801b90ef31e9b76c3e20f392e9480` | OpenAI ImageGen 原創，提示詞見 [街景 folk](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/common/folk-09.webp` | 街坊提水背面 | 192×106 WebP | 7488 | `9959502238b4529d210b67d36a151584a9493a07810f657b91acc9462008a890` | OpenAI ImageGen 原創，提示詞見 [街景 folk](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/common/folk-10.webp` | 街坊修車背面 | 192×95 WebP | 8426 | `3c407b7c2a8ed3327837c8e29f1def3da683830410f9e0d3452afd79ce3b1d4e` | OpenAI ImageGen 原創，提示詞見 [街景 folk](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/common/folk-11.webp` | 街坊帶孩子背面 | 192×112 WebP | 6484 | `358f29b45469db8263c1f80ae9da3bd98f9bb9da983250600c029a0e72f89544` | OpenAI ImageGen 原創，提示詞見 [街景 folk](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/common/folk-12.webp` | 街坊買菜背面 | 192×108 WebP | 10088 | `ec37be08fb5d872f9b92114cfa36078fe1a8589d27eeabf2b924fc62301bf1f1` | OpenAI ImageGen 原創，提示詞見 [街景 folk](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/city/front-a.webp` | 長明城臨街屋 | 288×284 WebP | 37652 | `e584f88f1c205645910e8fd34034fa0bd73f487ac32ffb2df4572afd2959c006` | OpenAI ImageGen 原創，提示詞見 [街景 city-front](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/city/front-b.webp` | 長明城臨街屋 | 288×322 WebP | 46686 | `e9183e37dc575b728cf7352d304feada099cdeda0242ed226671bc4338092ae1` | OpenAI ImageGen 原創，提示詞見 [街景 city-front](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/city/front-c.webp` | 長明城臨街屋 | 288×385 WebP | 47542 | `caab8599ad04ed36017ee3d867b0404522562c1465bc72dbcd785a6a6adaad63` | OpenAI ImageGen 原創，提示詞見 [街景 city-front](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/city/front-d.webp` | 長明城臨街屋 | 288×235 WebP | 35892 | `119af311f1247a932a80bac5d9f58d517fe308dd0b9f6cbf31518fad17818b52` | OpenAI ImageGen 原創，提示詞見 [街景 city-front](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/city/side-a.webp` | 長明城轉角 | 192×312 WebP | 27916 | `cac95c12b90b488d8295fe088b771e006c511ac093e9590aa3e43e5592cdc1e3` | OpenAI ImageGen 原創，提示詞見 [街景 city-front](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/city/side-b.webp` | 長明城轉角 | 192×304 WebP | 29404 | `6c916256c3c15425683cbe1d5319fd6294e9344cca70d46938495d8c2a585e58` | OpenAI ImageGen 原創，提示詞見 [街景 city-front](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/city/empty-a.webp` | 長明城空屋 | 288×317 WebP | 45514 | `33c0999cbab948fffa39baa9410eade2b27b2b23f3a2a1da71c7b9dd1bd601d9` | OpenAI ImageGen 原創，提示詞見 [街景 city-aux](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/city/empty-b.webp` | 長明城空屋 | 288×253 WebP | 34830 | `23ec066eff86e41db72f173c30e93c3e07bbd73b2444320c95cf677d77e76641` | OpenAI ImageGen 原創，提示詞見 [街景 city-aux](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/city/shed.webp` | 長明城柴房 | 192×177 WebP | 19054 | `9ab041985e84d82f4f943cd4ee3d7cfee48938ba4dc952b7fc2459e9966d3142` | OpenAI ImageGen 原創，提示詞見 [街景 city-aux](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/city/alley.webp` | 長明城窄巷 | 192×244 WebP | 25074 | `ce4259b55359348ebd214e0d6839cd78414cad21b649c4b7b55595e0bc55d82d` | OpenAI ImageGen 原創，提示詞見 [街景 city-aux](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/city/row-a.webp` | 長明城連棟街屋 | 576×350 WebP | 84508 | `2bbd5005d34282d966fc733eaa9206315d3b7713c5e460fcfd3477cf1c01c2f0` | OpenAI ImageGen 原創，提示詞見 [街景 city-rows](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/city/row-b.webp` | 長明城連棟街屋 | 576×305 WebP | 85560 | `bca3618f91b23dd7ac67ef86574f246b14ebd58549606c12586a3bd6dcfcf282` | OpenAI ImageGen 原創，提示詞見 [街景 city-rows](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/city/back-a.webp` | 長明城後排屋頂 | 768×168 WebP | 61600 | `5c8c79433e04932c97b6e3b537ada8d37746aa3e716f45ebe0280f4fdd70d8b2` | OpenAI ImageGen 原創，提示詞見 [街景 city-rows](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/city/back-b.webp` | 長明城後排屋頂 | 768×148 WebP | 53616 | `c50448e05d88c06a0f1b898173eeb431a8fe1421db15e5fb44f42f02cc7556b8` | OpenAI ImageGen 原創，提示詞見 [街景 city-rows](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/city/wall-a.webp` | 長明城圍牆 | 288×126 WebP | 24002 | `5b91eedcde314bb66978840d82e7611923af1c1b81d63a737fb8aacc73ae0b4f` | OpenAI ImageGen 原創，提示詞見 [街景 city-land](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/city/wall-b.webp` | 長明城圍牆 | 288×126 WebP | 23254 | `4cc7a1b69ac269d2a99d7071c4520695a1b64793e6a3addb374b8b9dc4d15d9b` | OpenAI ImageGen 原創，提示詞見 [街景 city-land](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/city/field-a.webp` | 長明城郊外 | 384×288 WebP | 73738 | `cdfcac9667cfb5871330a25bd12a80e9398ecf564c8fcea0058cf082791fac3c` | OpenAI ImageGen 原創，提示詞見 [街景 city-land](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/city/field-b.webp` | 長明城郊外 | 384×288 WebP | 81032 | `14220b8b1ea3d7ee72d231e8e4081ba5f8b4782b401914760c515e75d57abefb` | OpenAI ImageGen 原創，提示詞見 [街景 city-land](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/city/field-c.webp` | 長明城郊外 | 384×288 WebP | 66790 | `58a93f68355efbdeddecd620f7000816b971798836e07c4ddc105247a08a676c` | OpenAI ImageGen 原創，提示詞見 [街景 city-land](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/city/far.webp` | 長明城村落遠景 | 1152×168 WebP | 112236 | `bec388ea3a8b14c503f8a49b7b0f0b3a1673a105067423831d1d1424674bcef0` | OpenAI ImageGen 原創，提示詞見 [街景 city-land](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/ridge/front-a.webp` | 銀脊山脈臨街屋 | 288×332 WebP | 42010 | `6c1d75cf544bce993980b152045ea084e977e45e7f3c09162ebbe722425dc7ed` | OpenAI ImageGen 原創，提示詞見 [街景 ridge-front](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/ridge/front-b.webp` | 銀脊山脈臨街屋 | 288×323 WebP | 45272 | `0dc812a316e2b8dcddffabd509b92749eeaccde590c8efa7a2edfc8b36031da7` | OpenAI ImageGen 原創，提示詞見 [街景 ridge-front](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/ridge/front-c.webp` | 銀脊山脈臨街屋 | 288×382 WebP | 47012 | `085abb1a353683cbb89cf8cacfbb08e485aa2ec15465e51af45e22b2d4a957ad` | OpenAI ImageGen 原創，提示詞見 [街景 ridge-front](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/ridge/front-d.webp` | 銀脊山脈臨街屋 | 288×246 WebP | 39012 | `bc9b29e83acd4d3f9a05ac12610aa098e0f86823055d7515540bdf389e743861` | OpenAI ImageGen 原創，提示詞見 [街景 ridge-front](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/ridge/side-a.webp` | 銀脊山脈轉角 | 192×300 WebP | 27706 | `156afc3e39cd6833553ad3e6365a257862d7c69c179732e7e605209b4544da34` | OpenAI ImageGen 原創，提示詞見 [街景 ridge-front](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/ridge/side-b.webp` | 銀脊山脈轉角 | 192×308 WebP | 28506 | `2225727c93215139217dd9df08dc5ff1a225b17b16f263c1255bb093abcec620` | OpenAI ImageGen 原創，提示詞見 [街景 ridge-front](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/ridge/row-a.webp` | 銀脊山脈連棟街屋 | 576×341 WebP | 74856 | `043d8b72f90b88bafb2edb455b595375beaa0582857e98db2929b52b7f3959e1` | OpenAI ImageGen 原創，提示詞見 [街景 ridge-rows](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/ridge/row-b.webp` | 銀脊山脈連棟街屋 | 576×324 WebP | 81548 | `f4b7b3525a8f174aa8ce6606b2c212c8223f2f80b6b8ea17cae318e7a57b9b68` | OpenAI ImageGen 原創，提示詞見 [街景 ridge-rows](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/ridge/back-a.webp` | 銀脊山脈後排屋頂 | 768×177 WebP | 57004 | `c55d58f5a35193e3ecd1810751f673ee9787837cd20fea1e9f16aace885fb29e` | OpenAI ImageGen 原創，提示詞見 [街景 ridge-rows](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/ridge/back-b.webp` | 銀脊山脈後排屋頂 | 768×133 WebP | 43760 | `cc4716d4149efa123de6f9cf7cc9a7ce2505fea529a406733149ba3d10bd986e` | OpenAI ImageGen 原創，提示詞見 [街景 ridge-rows](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/ridge/empty-a.webp` | 銀脊山脈空屋 | 288×287 WebP | 43704 | `cd847e37d488fe43315c449043076dd4b5b88d4b1d50bfd0aede65e70eb45bec` | OpenAI ImageGen 原創，提示詞見 [街景 ridge-aux](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/ridge/empty-b.webp` | 銀脊山脈空屋 | 288×244 WebP | 32576 | `93d5f23230e0409b852e1166206daca0e342d4c971576b1a49dd3d59ddb637cc` | OpenAI ImageGen 原創，提示詞見 [街景 ridge-aux](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/ridge/shed.webp` | 銀脊山脈柴房 | 192×166 WebP | 18572 | `b6f6efcb06d53c90ded0e7e8c79609871d85c84511644a81633803407df32fa7` | OpenAI ImageGen 原創，提示詞見 [街景 ridge-aux](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/ridge/alley.webp` | 銀脊山脈窄巷 | 192×233 WebP | 23944 | `7388b68571f280538f524ae1167d0e0652e360b7b3e1ce33400f17567bc0b646` | OpenAI ImageGen 原創，提示詞見 [街景 ridge-aux](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/ridge/wall-a.webp` | 銀脊山脈圍牆 | 288×96 WebP | 18222 | `be0c8290b58427cff84aa7423e59633335dc0acf4fe339bec329045be79366da` | OpenAI ImageGen 原創，提示詞見 [街景 ridge-land](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/ridge/wall-b.webp` | 銀脊山脈圍牆 | 288×128 WebP | 20034 | `5f0735cde87e2c29ecb1c6525444e11144b52d5d25e68d294439b341cad79d7f` | OpenAI ImageGen 原創，提示詞見 [街景 ridge-land](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/ridge/field-a.webp` | 銀脊山脈郊外 | 384×288 WebP | 63812 | `1aa0b4e8b06f28293da3ed39e55fcb16029e99e1826ec8f16c544fa39d43ca1b` | OpenAI ImageGen 原創，提示詞見 [街景 ridge-land](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/ridge/field-b.webp` | 銀脊山脈郊外 | 384×288 WebP | 63146 | `c203beeececbb250184103f53caf24f8e75e2d4438520ccc9e12187a8b3611e6` | OpenAI ImageGen 原創，提示詞見 [街景 ridge-land](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/ridge/field-c.webp` | 銀脊山脈郊外 | 384×288 WebP | 68012 | `e1c0b7b5ba207b5d17e2fe7b39d42c6c53bd4b8bdcee8737e54623f6b5520d36` | OpenAI ImageGen 原創，提示詞見 [街景 ridge-land](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/ridge/far.webp` | 銀脊山脈村落遠景 | 1152×206 WebP | 107126 | `8b7d1b1a8ff0545ad9974e93110b4dfd5a3fd61bcef66e61ecfff08c216c9371` | OpenAI ImageGen 原創，提示詞見 [街景 ridge-land](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
 | `map/wheel055/rain0.webp` | 街道一邊是乾的，另一邊的石板上還積著水。 | 640×320 WebP | 54352 | `a4e60c94902293ae89c0e60da04155f85de1daeb243d90f5fb5dd4a7c71c82a5` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
 | `map/wheel055/rain1.webp` | 屋簷下的靴子一雙挨著一雙，鞋尖都朝著街。 | 640×320 WebP | 45296 | `108801a96ca3964c6b984f63ac3c5e94a8812806b2c760566494c3ca25cabd19` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
 | `map/wheel055/blue0.webp` | 三隻長尾藍鵲排成一列，飛過溪谷。 | 640×320 WebP | 51570 | `e6fc80a3dae8a43c69f4bca38e48f48e11d45316ee6496d80c935cec71da838f` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |

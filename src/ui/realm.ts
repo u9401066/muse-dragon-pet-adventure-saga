@@ -1,3 +1,5 @@
+import { visits } from '../../assets/maps/ways070/visits.ts';
+import { WAYSIDE } from './art-list.ts';
 import { waterAt } from '../../assets/map/banks054/channel.ts';
 /** 走在王國裡需要的東西：地形、路邊故事，以及舊存檔的位置換算 */
 import shape from '../content/maps/kingdom-shape.json';
@@ -17,7 +19,24 @@ import type { SpotMark } from './world/link.ts';
 
 export const stations = stationFileSchema.parse(stationsJson).stations;
 /** 大道旁的觀察牌；看過的記在旗標裡，手札「沿路看見的」翻得到 */
-export const waysides = waysideFileSchema.parse(waysidesJson).waysides;
+export const { waysides, past } = waysideFileSchema.parse(waysidesJson);
+// 追花的蜂車與白夾子的螃蟹沿用舊的手札旗標與小註，地圖各只擺一張圖。
+export interface RoadPage {
+  id: string; name: string; action: string; look: string; topic?: string; note: string; url: string;
+  at: [number, number]; art: [number, number]; tall: number | null; reach?: number;
+}
+const originals = new Map(waysides.map(w => [w.id, w]));
+const visitsById = new Map(visits.map(v => [v.id, v]));
+export const roadPages: RoadPage[] = [
+  ...waysides.filter(w => !visitsById.has(w.id)).map(w => ({ ...w, action: '看看' + w.name, url: WAYSIDE[w.id]! })),
+  ...visits.map(v => {
+    const old = originals.get(v.id);
+    return { ...v, name: v.action.slice(1), look: old?.look ?? v.look, note: old?.note ?? v.note ?? '' };
+  }),
+];
+/** 從路上撤下的舊牌子：只給手札用 */
+export const pastPages = past.map((w) => ({ ...w, url: WAYSIDE[w.id]! }));
+export const pageAt = new Map(roadPages.map(w => [w.id, w]));
 export const lookedAt = (id: string) => `saw:way-${id}`;
 let built: Realm | null = null;
 /** 第一次用到時才算，之後共用 */

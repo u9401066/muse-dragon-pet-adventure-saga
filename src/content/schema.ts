@@ -748,6 +748,30 @@ export const roadTraceSchema = z.object({
 export const roadTraceFileSchema = z.object({ traces: z.array(roadTraceSchema).min(1) });
 export type RoadTrace = z.infer<typeof roadTraceSchema>;
 
+/**
+ * 街景：看得到、進不去的房子，和不說話的路人（src/content/maps/streets/<地區>.json）。
+ * 先由 bun scripts/streets.ts 排好，之後可以手動微調；規則在 src/engine/streets.ts。
+ */
+const spot = z.tuple([z.number().int(), z.number().int()]);
+export const streetSchema = z.object({
+  zone: z.string().min(1),
+  houses: z.array(z.object({
+    /** 要在文件或回報裡指名某一間時才寫 */
+    id: z.string().regex(/^[a-z0-9-]+$/).optional(),
+    /** 圖的代號：<區>/<docs/street-art-list.md 的代號> */
+    art: z.string().regex(/^[a-z]+\/[a-z]+-?[a-z0-9-]*$/),
+    /** 佔地左上角的格子。可以放在地圖外框，所以允許負數 */
+    at: spot,
+    /** 左右翻面 */
+    flip: z.literal(true).optional(),
+  })),
+  /** 會走動的路人：長相、站的地方、來回走的幾站。排在越前面的，人少的時候越會留在街上 */
+  folk: z.array(z.object({ look: z.string().regex(/^[a-z0-9-]+$/), at: spot, path: z.array(spot).min(1) })).max(24),
+  /** 站著不動的一組人（圖是兩到三個人畫在一起），佔橫的兩格，at 是左邊那一格。同一組在一張地圖只出現一次 */
+  groups: z.array(z.object({ art: z.string().regex(/^common\/folk-\d\d$/), at: spot, flip: z.literal(true).optional() })),
+});
+export type Street = z.infer<typeof streetSchema>;
+
 /** 大道旁的觀察牌（src/content/maps/kingdom-waysides.json）。at 是路上讀得到牌子的位置，art 是圖的落腳點，都是全圖座標 */
 export const waysideFileSchema = z.object({ waysides: z.array(z.object({
   id: z.string().regex(/^[a-z0-9-]+$/), name: z.string().min(1).max(10), region: z.string().min(1), grade: z.number().int().min(3).max(7),
@@ -756,7 +780,9 @@ export const waysideFileSchema = z.object({ waysides: z.array(z.object({
   tall: z.number().positive().nullable(),
   /** 走近時讀到的字，不出現臺灣的真實地名；note 是讀完後的手札小註，source 給審稿看 */
   look: z.string().min(1).max(120), note: z.string().min(1).max(120), source: z.string().url(),
-})).min(1) });
+})).min(1),
+/** 出版過、後來從路上撤下的。地圖不再擺，以前看過的人手札裡還翻得到 */
+past: z.array(z.object({ id: z.string().regex(/^[a-z0-9-]+$/), name: z.string().min(1).max(10), look: z.string().min(1).max(120), note: z.string().min(1).max(120), source: z.string().url() })) });
 export type Wayside = z.infer<typeof waysideFileSchema>['waysides'][number];
 
 // ── 長路上的路邊故事（docs/long-roads.md）──────────────────────

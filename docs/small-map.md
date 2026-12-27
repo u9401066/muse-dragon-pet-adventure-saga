@@ -121,6 +121,43 @@ export const SHEETS = { 'house-2': { url: houseA, chimney: [52, 184] } };
 - **紀錄**：兩句都說完才記進存檔 `progress.talks`（片段 → 當時的說法）。手札「見聞」的「路上聽見的話」可以重看，照當時的說法；沒聽過的不列，也不寫還差幾段。沒有獎勵。
 - **配音**：沒有。和地圖上鎮民的話、痕跡一樣，不屬於劇本節點，所以不寫 `en`，也不進 `voice-lines.tsv`。
 
+## 街景：不能進去的房子和路人
+
+目的與間數見 [`world-scale.md`](world-scale.md)。資料在 `src/content/maps/streets/<地點>.json`，沒有檔案的地點就沒有街景。
+
+```bash
+bun scripts/streets.ts millstone everlight   # 還沒有檔案的才寫
+bun scripts/streets.ts millstone --again     # 整張重排，手動改過的會蓋掉
+bun scripts/streets.ts all --dry             # 每一區都試排，只看間數
+bun run content                              # 多了新檔案時，更新清單
+bun test ./tests/streets.smoke.ts            # 改完一定要跑
+```
+
+同樣的地圖每次排出來都一樣。每個地點要幾間、空屋幾成、路人多密，在 `src/engine/streets.ts` 的 `PLANS`。
+
+**手動微調**：直接改 JSON，一筆一行。
+
+| 欄位 | 說明 |
+|---|---|
+| `houses` | `{ art, at, flip? }`。`art` 是圖的代號，例如 `ridge/front-a`；`at` 是佔地左上角那一格，在外框就寫負數或超出地圖；`flip` 左右翻面 |
+| `folk` | 會走動的路人：`{ look, at, path }`。排在越前面，人少的時候越會留在街上 |
+| `groups` | 站著的一組人：`{ art, at, flip? }`，佔橫的兩格。同一組在一張地圖只放一次 |
+
+規則（測試會擋）：
+
+- 房子只能蓋在原本就擋路的 `#`、`T`，或外框。不蓋在水上、路上和出城的路旁。
+- 不能遮住任何任務、任何狀態的物件，也不能遮住門口、痕跡、小田和路面。相鄰的不用同一張圖。
+- 門前那一排淨空：不長樹石，也不站人。
+- 路人不擋路、不能說話、沒有光環。擺攤、補籃、修車的晚上收起來，帶小孩的晚上回家。遊戲還沒有雨；`about()` 的第三個參數留給雨天用。
+- 門窗一律不亮，孩子才分得出哪間能進去。`sheet.ts` 附的窗光座標先不用。
+
+**換圖**：代號和圖的對應只在 `assets/map/streets/catalog.ts`。新的一區到了，把那一夾的 `sheet.ts` 加進 `sheets`，再刪掉 `borrowed` 裡同一區暫借的圖。各區的圖自成一包 `streets-<區>`。
+
+## 外框與地面
+
+- 可走範圍外多畫一圈：左右各 5 格、北 8 格、南 9 格。數字在 `src/engine/streets.ts`，座標和存檔都不變。北邊最外面 5 格是遠景。
+- 戶外地面切成二到四塊（`src/ui/world/board.ts`），單邊不超過 2,700 像素，相鄰兩塊重疊 4 像素。每格的像素和切塊以前一樣。
+
 ## 任務指引
 
 - **上方木牌**：顯示目前這件事的 `objective`。一個地方忙完，會寫下一站去哪裡。

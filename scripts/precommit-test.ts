@@ -20,6 +20,7 @@ interface Rule {
 }
 
 const RULES: Rule[] = [
+  { pattern: /^(src\/(engine\/streets|content\/(maps|quests|traces)|ui\/world\/(board|backdrop|passers|ZoneScene))|assets\/map\/(streets|horizon)\/|scripts\/streets|tests\/streets)/, label: '街景的房屋與路人', tests: ['./tests/streets.smoke.ts'] },
   { pattern: /^(assets\/map\/aisles\/|scripts\/check-quests|src\/ui\/world\/ZoneScene|src\/engine\/map\.ts)/, label: '互動通道', tests: ['./assets/map/aisles/aisles.smoke.ts'] },
   { pattern: /^(src\/ui\/[Oo]pening|assets\/opening\/|tests\/opening)/, label: '開場動畫', tests: ['./tests/opening.smoke.ts'] },
   { pattern: /^src\/engine\//, label: '引擎', tests: ['./tests/engine.smoke.ts', './tests/engine.edge.ts', './tests/stats.smoke.ts', './tests/zone.smoke.ts', './tests/duel.smoke.ts', './tests/save.smoke.ts', './tests/quest.smoke.ts', './tests/trace.smoke.ts'] },

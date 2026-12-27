@@ -69,8 +69,8 @@ export function useBattle({ world, stage, book, zone, at, road, act, tell, mark,
     // 開戰前先存檔，寫不進去也不擋住孩子，照常會再試
     flush(); clearTools();
     // 開場的幫助在這裡定下來；戰鬥中途關掉不會用掉餘燼
-    const start: Start = { ember, kept: past?.kept ?? 0, times: past?.times ?? 0, ally: !rite(f) && restored.includes(f.foe) ? null : helper.current };
-    ready(() => needPacks([foe.level, ...nearGrades(progress)].map(bankOf)), () => void world!.battle({ foe, scene: f.heart ? 'tower-deep' : zone.id, height: Math.round(stage.current!.clientHeight * 0.45), solo: absent('sylvie', book.current!.save.progress), stage: dragon.stage, crest: crestOf(book.current!.save), look: dragon.look, vigor: vigor(book.current!.save, breathOf(foe.kind)) })
+    const start: Start = { ember, kept: past?.kept ?? 0, times: past?.times ?? 0, ally: !f.bridge && !rite(f) && restored.includes(f.foe) ? null : helper.current };
+    ready(() => needPacks([foe.level, ...nearGrades(progress)].map(bankOf)), () => void world!.battle({ foe, scene: f.bridge ? 'east-bridge' : f.heart ? 'tower-deep' : zone.id, height: Math.round(stage.current!.clientHeight * 0.45), solo: absent('sylvie', book.current!.save.progress), stage: dragon.stage, crest: crestOf(book.current!.save), look: dragon.look, vigor: vigor(book.current!.save, breathOf(foe.kind)) })
       .then(started => { if (started) show({ kind: 'battle', fight: f, foe, start, run: ++runs.current }); }));
   };
   /** 走進心石試煉的下一層 */
@@ -92,7 +92,9 @@ export function useBattle({ world, stage, book, zone, at, road, act, tell, mark,
   const win = (f: Fight) => {
     for (const item of reservations.current) act({ type: 'use', item });
     clearTools();
-    return act(prizeOf(f)).gains;
+    const result = act(prizeOf(f));
+    if (f.bridge) void book.current!.saveNow();
+    return result.gains;
   };
   const finish = (f: Fight, start: Start, won: boolean, back: number, missed: Question[]) => {
     world!.endBattle(); helper.current = null;

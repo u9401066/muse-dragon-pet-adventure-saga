@@ -1,0 +1,260 @@
+diff --git a/scripts/art-packs.ts b/scripts/art-packs.ts
+index 3ad290e7..953d92dc 100644
+--- a/scripts/art-packs.ts
++++ b/scripts/art-packs.ts
+@@ -1,2 +1,3 @@
++import { visits } from '../assets/maps/ways070/visits.ts';
+ import { catalog } from '../assets/map/rooms069/catalog.ts';
+ import { groupChapters } from '../assets/runtime/capacity/chapters.ts';
+@@ -120,4 +121,5 @@ export function artPacks(): Record<string, string[]> {
+   }
+   // 觀察牌：十張不大，跟著同一區的大道走，不必下載整區小站
++  for (const v of visits) put('visits-' + v.region, resolve(v.url));
+   for (const w of waysides) put('wayside-' + w.region, resolve(WAYSIDE[w.id]!));
+   addArtGroups(put);
+diff --git a/src/ui/Journal.tsx b/src/ui/Journal.tsx
+index dc896d73..9b4eba37 100644
+--- a/src/ui/Journal.tsx
++++ b/src/ui/Journal.tsx
+@@ -13,5 +13,5 @@ import { WaysideBook } from './Wayside.tsx';
+ import { useState, type ReactNode } from 'react';
+ import { HeardBook } from './Overheard.tsx';
+-import { lookedAt, stampOf, stations, waysides } from './realm.ts';
++import { lookedAt, stampOf, stations, roadPages } from './realm.ts';
+ import { isSea, type Reading as Text } from '../content/schema.ts';
+ import { finished, seaOpen, shelf } from '../engine/library.ts';
+@@ -97,5 +97,5 @@ export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDicta
+       {people.length > 0 && <h3>想起來的人</h3>}
+       {people.map((p) => <article key={p.name}><p><b>{p.name}</b></p><p>{p.note}</p></article>)}
+-      {stamps.length + roads.length + people.length === 0 && !waysides.some((w) => progress.flags.includes(lookedAt(w.id))) && <p className="soft">走過的大道、收到的旅行木章和想起來的人，都會記在這裡。</p>}
++      {stamps.length + roads.length + people.length === 0 && !roadPages.some((w) => progress.flags.includes(lookedAt(w.id))) && <p className="soft">走過的大道、收到的旅行木章和想起來的人，都會記在這裡。</p>}
+     </div>
+   </section>;
+diff --git a/src/ui/Nearby.tsx b/src/ui/Nearby.tsx
+index 20e137e5..bfb8b312 100644
+--- a/src/ui/Nearby.tsx
++++ b/src/ui/Nearby.tsx
+@@ -19,5 +19,5 @@ import { folkAt, foundAt, kingdom, quests, talesAt, zoneById, zoneNamed, zones }
+ import { home } from './flow.ts';
+ import { needPacks, roadPacks } from './packs.ts';
+-import { markObject, roadTraces, stampOf, stations, taleAt, waysides } from './realm.ts';
++import { markObject, roadTraces, stampOf, stations, taleAt, pageAt } from './realm.ts';
+ import type { Play } from './usePlay.ts';
+ import { attire, type Near } from './world/link.ts';
+@@ -87,6 +87,6 @@ function InTown({ play, near, save }: { play: Play; near: Near; save: SaveData }
+ /** 路旁的觀察牌，或做過的事留下的痕跡 */
+ function Roadside({ id, show }: { id: string; show: Play['show'] }) {
+-  const sign = waysides.find((e) => e.id === id);
+-  if (sign) return <Act onClick={() => { sound.play('page'); show({ kind: 'wayside', id: sign.id }); }}>看看{sign.name}</Act>;
++  const sign = pageAt.get(id);
++  if (sign) return <Act onClick={() => { sound.play('page'); show({ kind: 'wayside', id: sign.id }); }}>{sign.action}</Act>;
+   const t = roadTraces.find((e) => e.id === id)!;
+   return <Act onClick={() => { sound.play('page'); show({ kind: 'talk', o: markObject(t), line: 0 }); }}>
+@@ -113,5 +113,7 @@ function OnRoad({ play, save }: { play: Play; save: SaveData }) {
+   const { notice: { ready }, walk, trip, story: { resume }, show } = play, { guiding, wayside, place, beside, shadow } = walk;
+   const camp = place && stations.find((s) => s.name === place.name), here = zoneNamed(place?.name);
+-  const tale = !wayside && !place && !guiding && beside ? taleAt(beside) : undefined, told = tale && save.progress.story[tale.id];
++  // 沿路走時也能主動停下來看。經過城門與小站時，入口優先。
++  const readable = wayside && !place && (!guiding || pageAt.has(wayside));
++  const tale = !readable && !place && !guiding && beside ? taleAt(beside) : undefined, told = tale && save.progress.story[tale.id];
+   // 旅伴不在身邊的時候，還沒讀完的路邊故事先不開口
+   const hush = !told?.ending && apart(save.progress);
+@@ -119,7 +121,7 @@ function OnRoad({ play, save }: { play: Play; save: SaveData }) {
+   return <>
+     {shadow && <Act up onClick={() => { walk.meet(); show({ kind: 'road', encounter: shadow }); }}>看看{gentleName(shadow.foe.id, shadow.foe.name)}的影子</Act>}
+-    {!guiding && wayside && <Roadside id={wayside} show={show} />}
+-    {!(wayside && !guiding) && camp && <AtCamp play={play} camp={camp} save={save} />}
+-    {!(wayside && !guiding) && place && !camp && (here
++    {readable && <Roadside id={wayside} show={show} />}
++    {camp && <AtCamp play={play} camp={camp} save={save} />}
++    {place && !camp && (here
+       ? closedTo(here, save.progress)
+         ? <Act onClick={() => show({ kind: 'closed', zone: here })}>看看路口的木牌</Act>
+diff --git a/src/ui/Wayside.tsx b/src/ui/Wayside.tsx
+index 6351695f..1b432e7b 100644
+--- a/src/ui/Wayside.tsx
++++ b/src/ui/Wayside.tsx
+@@ -1,22 +1,20 @@
+ /** 大道旁的觀察牌：走近讀一兩句，再翻手札小註；看過的收在手札「沿路看見的」 */
+ import { useState } from 'react';
+-import type { Wayside } from '../content/schema.ts';
+-import { WAYSIDE } from './art-list.ts';
+ import { Plate } from './Plate.tsx';
+-import { lookedAt, waysides } from './realm.ts';
++import { lookedAt, pageAt, roadPages, type RoadPage } from './realm.ts';
+ import { Remark } from './Notes.tsx';
+
+-const Leaf = ({ of: w, open, short }: { of: Wayside; open: boolean; /** 翻開小註時把圖縮小，字才放得下 */ short?: boolean }) => <>
+-  <div className={open && short ? 'looking short' : 'looking'}><Plate src={WAYSIDE[w.id]!} /></div>
++const Leaf = ({ of: w, open, short }: { of: RoadPage; open: boolean; /** 翻開小註時把圖縮小，字才放得下 */ short?: boolean }) => <>
++  <div className={open && short ? 'looking short' : 'looking'}><Plate src={w.url} /></div>
+   <p className="sample">{w.look}</p>
+-  {open && <Remark of={{ title: w.name, text: w.note }} />}
++  {open && w.note && <Remark of={{ title: w.name, text: w.note }} />}
+ </>;
+
+ export function Lookout({ id, onClose }: { id: string; onClose: () => void }) {
+-  const [open, setOpen] = useState(false), w = waysides.find((e) => e.id === id)!;
++  const [open, setOpen] = useState(false), w = pageAt.get(id)!;
+   return <section className="sheet low">
+     <h2>{w.name}</h2>
+     <div className="scroll"><Leaf of={w} open={open} short /></div>
+-    <div className="row">{!open && <button type="button" className="quiet" onClick={() => setOpen(true)}>翻開手札小註</button>}
++    <div className="row">{!open && w.note && <button type="button" className="quiet" onClick={() => setOpen(true)}>翻開手札小註</button>}
+       <button type="button" className="go" onClick={onClose}>繼續走</button></div>
+   </section>;
+@@ -24,5 +22,5 @@ export function Lookout({ id, onClose }: { id: string; onClose: () => void }) {
+
+ export function WaysideBook({ flags }: { flags: readonly string[] }) {
+-  const [open, setOpen] = useState(''), found = waysides.filter((w) => flags.includes(lookedAt(w.id)));
++  const [open, setOpen] = useState(''), found = roadPages.filter((w) => flags.includes(lookedAt(w.id)));
+   if (!found.length) return null;
+   return <><h3>沿路看見的</h3>
+@@ -30,4 +28,4 @@ export function WaysideBook({ flags }: { flags: readonly string[] }) {
+       <button type="button" className="found" aria-expanded={open === w.id} onClick={() => setOpen(open === w.id ? '' : w.id)}><span><b>{w.name}</b><small>{open === w.id ? '收起' : '翻開'}</small></span></button>
+       {open === w.id && <Leaf of={w} open />}</article>)}
+-    <p className="soft">看過 {found.length} 處。大道旁一共有 {waysides.length} 處。</p></>;
++    <p className="soft">看過 {found.length} 處。沿途一共有 {roadPages.length} 處。</p></>;
+ }
+diff --git a/src/ui/realm.ts b/src/ui/realm.ts
+index 05a01e2e..7a807dac 100644
+--- a/src/ui/realm.ts
++++ b/src/ui/realm.ts
+@@ -1,2 +1,4 @@
++import { visits } from '../../assets/maps/ways070/visits.ts';
++import { WAYSIDE } from './art-list.ts';
+ import { waterAt } from '../../assets/map/banks054/channel.ts';
+ /** 走在王國裡需要的東西：地形、路邊故事，以及舊存檔的位置換算 */
+@@ -19,4 +21,19 @@ export const stations = stationFileSchema.parse(stationsJson).stations;
+ /** 大道旁的觀察牌；看過的記在旗標裡，手札「沿路看見的」翻得到 */
+ export const waysides = waysideFileSchema.parse(waysidesJson).waysides;
++// 追花的蜂車與白夾子的螃蟹沿用舊的手札旗標與小註，地圖各只擺一張圖。
++export interface RoadPage {
++  id: string; name: string; action: string; look: string; note: string; url: string;
++  at: [number, number]; art: [number, number]; tall: number | null; reach?: number;
++}
++const originals = new Map(waysides.map(w => [w.id, w]));
++const visitsById = new Map(visits.map(v => [v.id, v]));
++export const roadPages: RoadPage[] = [
++  ...waysides.filter(w => !visitsById.has(w.id)).map(w => ({ ...w, action: '看看' + w.name, url: WAYSIDE[w.id]! })),
++  ...visits.map(v => {
++    const old = originals.get(v.id);
++    return { ...v, name: v.action.slice(1), look: old?.look ?? v.look, note: old?.note ?? v.note ?? '' };
++  }),
++];
++export const pageAt = new Map(roadPages.map(w => [w.id, w]));
+ export const lookedAt = (id: string) => `saw:way-${id}`;
+ let built: Realm | null = null;
+diff --git a/src/ui/useTravel.ts b/src/ui/useTravel.ts
+index db1c3ade..a2354feb 100644
+--- a/src/ui/useTravel.ts
++++ b/src/ui/useTravel.ts
+@@ -11,10 +11,9 @@ import { calmedIn } from '../engine/trigger.ts';
+ import { aheadOf } from './ahead.ts';
+ import { completedOf, freshIn, gateHint, grow, viewOf, type Aims } from './aims.ts';
+-import { WAYSIDE } from './art-list.ts';
+ import { crops, folkAt, plotAt, FAR, foes, kingdom, mistOf, quests, traceFiles } from './content.ts';
+ import { plotSprites } from '../engine/plots.ts';
+ import { gateOf, home, START, type Overlay } from './flow.ts';
+ import { needPacks, zonePacks } from './packs.ts';
+-import { markObject, marksIn, realm, roadsAt, talesIn, waysides } from './realm.ts';
++import { markObject, marksIn, realm, roadsAt, talesIn, roadPages } from './realm.ts';
+ import type { Notice } from './useNotice.ts';
+ import type { Shelf } from './useShelf.ts';
+@@ -28,5 +27,5 @@ import { bodyOf, settle } from './world/props.ts';
+
+ /** 大道旁的觀察牌：圖擺在路外，走在路上就讀得到 */
+-const views: Mark[] = waysides.map((w) => ({ id: w.id, at: w.at, view: { url: WAYSIDE[w.id]!, at: w.art, tall: w.tall } }));
++const views: Mark[] = roadPages.map((w) => ({ id: w.id, at: w.at, reach: w.reach, view: { url: w.url, at: w.art, tall: w.tall } }));
+ const plotKeys = (zone: string): string[] => { const p = plotAt(zone); return p ? plotSprites(p, crops).map(settle) : []; };
+ /** 走進一個地區以前要先備好的圖 */
+@@ -114,5 +113,5 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
+       realm: realm().retreat(step), art: land.current, first: first.current, at: at.current, walked: walked.current, places: stops.current,
+       tales: () => talesIn(book.current!.save.progress),
+-      marks: [...marksIn(progress).map((t) => ({ id: t.id, at: t.at, sprite: bodyOf(markObject(t)) })), ...views], big: big(),
++      marks: [...marksIn(progress).map((t) => ({ id: t.id, at: t.at, sprite: bodyOf(markObject(t)) })), ...views.filter(m => realm().fade(...m.at) < .55 && realm().fade(...m.view!.at) < .55)], big: big(),
+     });
+     first.current = undefined;
+diff --git a/src/ui/world/KingdomScene.ts b/src/ui/world/KingdomScene.ts
+index 86b894e0..0c9ef42d 100644
+--- a/src/ui/world/KingdomScene.ts
++++ b/src/ui/world/KingdomScene.ts
+@@ -1,2 +1,3 @@
++import { nearestMark } from '../../../assets/maps/ways070/near.ts';
+ import { Ripples } from '../../../assets/map/kingdom048/ripples.ts';
+ import { FOG } from '../../../assets/map/atlas/Mist.ts';
+@@ -44,4 +45,5 @@ export class KingdomScene extends Phaser.Scene {
+   private mark: string | null = null;
+   /** 能進去、能停下來看的地方 */
++  private roadside!: Halo;
+   private halos: { at: readonly [number, number]; halo: Halo; state: number }[] = [];
+   private tick = 0;
+@@ -79,5 +81,8 @@ export class KingdomScene extends Phaser.Scene {
+     this.air = this.add.graphics().setDepth(89980).setScrollFactor(1);
+     this.boat = this.add.image(0, 0, 'boat').setOrigin(0.5, 0.85).setScale(0.3).setVisible(false);
+-    this.halos = [...data.places.flatMap((q) => [q.at, ...(q.isle ? [q.isle] : [])].map((at) => ({ at, wide: 92, kind: 'door' as const }))), ...realm.spots.map((s) => ({ at: s.at, wide: 64, kind: 'folk' as const })), ...data.marks.map((m) => ({ at: m.at, wide: 56, kind: 'folk' as const }))].map(({ at, wide, kind }) => ({ at, state: -1, halo: new Halo(this, kind, wide, still) }));
++    // 新增的見聞共用一圈提示，走到附近才亮。每幀不再逐一更新 68 圈。
++    this.roadside = new Halo(this, 'folk', 48, still);
++    this.roadside.update(0, 0, 0, false, false, 0);
++    this.halos = [...data.places.flatMap((q) => [q.at, ...(q.isle ? [q.isle] : [])].map((at) => ({ at, wide: 92, kind: 'door' as const }))), ...realm.spots.map((s) => ({ at: s.at, wide: 64, kind: 'folk' as const })), ...data.marks.filter(m => !m.reach).map((m) => ({ at: m.at, wide: 56, kind: 'folk' as const }))].map(({ at, wide, kind }) => ({ at, state: -1, halo: new Halo(this, kind, wide, still) }));
+     this.rim = this.add.image(0, 0, 'boat').setVisible(false);
+     this.blank = new Blank(this, 'kingdom-blank', W * S, H * S, FOG, 0.62);
+@@ -202,6 +207,9 @@ export class KingdomScene extends Phaser.Scene {
+     const spot = realm.spots.findIndex((s) => Math.hypot(s.at[0] - p.x, s.at[1] - p.y) < 2);
+     if (spot !== this.spot) { this.spot = spot; const s = realm.spots[spot]; emit('spot', s ? ({ region: s.region, fork: s.fork } satisfies SpotMark) : null); }
+-    let mark: string | null = null, step = 1.5;
+-    for (const m of this.d.marks) { const d = Math.hypot(m.at[0] - p.x, m.at[1] - p.y); if (d < step) { step = d; mark = m.id; } }
++    // 靠近支線本身就讓出按鈕，避免鐘架的見聞擋住奧拉的故事。
++    const fork = realm.spots[spot];
++    const hit = nearestMark(this.d.marks, p.x, p.y, this.path.length ? undefined : fork?.at);
++    const mark = hit?.id ?? null, art = hit?.reach && hit.view ? hit.view.at : null;
++    this.roadside.update((art?.[0] ?? 0) * S, (art?.[1] ?? 0) * S, (art?.[1] ?? 0) * S - 40, true, !!art, time);
+     if (mark !== this.mark) emit('mark', (this.mark = mark));
+     emit('travel', { ...latLon(realm.k, [p.x, p.y]), terrain: NAMES[ground] ?? '岸邊', at: [p.x, p.y] });
+diff --git a/src/ui/world/country.ts b/src/ui/world/country.ts
+index 9f6a485a..f508059e 100644
+--- a/src/ui/world/country.ts
++++ b/src/ui/world/country.ts
+@@ -41,5 +41,5 @@ const S = SCALE, widths: Readonly<Record<string, number>> = scaleTable;
+ export interface Tale { region: number; fork: number; title: string; done: boolean }
+ /** 大道旁走近就能讀的東西。痕跡用 sprite（立牌）；觀察牌用 view，圖擺在路外，at 仍是路上讀得到的位置 */
+-export interface Mark { id: string; at: readonly [number, number]; sprite?: string; view?: { url: string; at: readonly [number, number]; tall: number | null } }
++export interface Mark { id: string; reach?: number | undefined; at: readonly [number, number]; sprite?: string; view?: { url: string; at: readonly [number, number]; tall: number | null } }
+ interface Fixture { /** 地圖物件的立牌（world/props.ts） */ sheet?: Sheet; key: string; url: string; x: number; y: number; /** 指定寬度；沒有時照門的高度換算 */ width?: number; label?: () => string; main?: boolean; resident?: boolean; gate?: Gate; /** 觀察牌：幾公尺高，null 是裱在木牌上。前面的樹要讓開 */ tall?: number | null }
+ interface Landmark { court?: ReturnType<typeof terrace>; parts: Phaser.GameObjects.GameObject[]; img: Image; shade?: Image; name?: Phaser.GameObjects.Text; rise: number }
+diff --git a/tests/wayside.smoke.ts b/tests/wayside.smoke.ts
+index 48de042c..187c8816 100644
+--- a/tests/wayside.smoke.ts
++++ b/tests/wayside.smoke.ts
+@@ -46,2 +46,31 @@ test('牌子上不寫臺灣的真實地名，留給手札小註', () => {
+   expect(waysides.filter((w) => /臺灣|玉山|宜蘭|南亞夜鷹/.test(w.note)).length).toBeGreaterThanOrEqual(14);
+ });
++
++import { visits } from '../assets/maps/ways070/visits.ts';
++import { nearestMark } from '../assets/maps/ways070/near.ts';
++import { pageAt, roadPages } from '../src/ui/realm.ts';
++
++test('68 處見聞共用地圖和手札的圖。蜂車與招潮蟹沿用原紀錄，沒有第二個按鈕', () => {
++  const packs = artPacks();
++  expect(visits).toHaveLength(68);
++  expect(roadPages.length).toBe(pageAt.size);
++  expect(pageAt.size).toBe(waysides.length + 66);
++  for (const v of visits) {
++    const w = pageAt.get(v.id)!;
++    expect(w.url).toBe(v.url);
++    expect(w.action).toBe(v.action);
++    expect(w.look.length).toBeGreaterThan(0);
++    expect(packs['visits-' + v.region]).toContain(v.url);
++  }
++  for (const w of waysides) expect(pageAt.get(w.id)!.note).toBe(w.note);
++});
++
++test('在大道上與物件旁都能讀，支線腳下讓出按鈕，不擴大舊痕跡的互動距離', () => {
++  const marks = visits.map(v => ({ ...v, view: { at: v.art } }));
++  for (const v of visits) {
++    expect(nearestMark(marks,...v.at)?.id).toBe(v.id);
++    expect(nearestMark(marks,...v.art)?.id).toBe(v.id);
++  }
++  for (const s of r.spots) expect(nearestMark(marks,...s.at,s.at)).toBeUndefined();
++  expect(nearestMark([{ at: [1,1] }], 1, 2.6)).toBeUndefined();
++});

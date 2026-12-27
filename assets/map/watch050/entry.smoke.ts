@@ -34,9 +34,11 @@ test('山稜和屋群折返時連續，減少動態時固定', () => {
 });
 
 test('圖集切片不越界，與原城堡共用圖包', async () => {
-  const packs = Object.values(artPacks()).filter(files => files.some(f => f.endsWith('/watch-hill.webp')));
+  // 大地圖的圖照檔名輪流放進 map-realm-1、2，走上大路時兩包一起取回，加一張圖就會換邊
+  const holding = (name: string) => Object.entries(artPacks()).filter(([, files]) => files.some(f => f.endsWith(name)));
+  const packs = holding('/watch-hill.webp').map(([, files]) => files);
   expect(packs).toHaveLength(1);
-  expect(packs[0]!.some(f => f.endsWith('/castle.webp'))).toBeTrue();
+  for (const name of ['/watch-hill.webp', '/castle.webp']) for (const [key] of holding(name)) expect(key).toMatch(/^map-realm-[12]$/);
   const file = Bun.file(packs[0]!.find(f => f.endsWith('/watch-hill.webp'))!);
   expect(file.size).toBeLessThan(200 * 1024);
   const data = Buffer.from(await file.slice(0, 30).arrayBuffer());

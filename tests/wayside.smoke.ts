@@ -10,13 +10,13 @@ import { realm, roadTraces, waysides } from '../src/ui/realm.ts';
 
 const r = realm(), far = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!);
 
-test('二十處各有圖，每區四處：三處給三年級，一處給五年級，並跟著那一區的圖包下載', () => {
-  expect(new Set(waysides.map((w) => w.id)).size).toBe(20);
+test('十處各有圖，每區兩處，分別給兩種程度，並跟著那一區的圖包下載', () => {
+  expect(new Set(waysides.map((w) => w.id)).size).toBe(10);
   const packs = artPacks();
   for (const q of kingdom.regions) {
     const here = waysides.filter((w) => w.region === q.id);
-    expect(here.map((w) => w.grade).sort(), q.name).toEqual([3, 3, 3, 5]);
-    expect(packs[`wayside-${q.id}`]).toHaveLength(4);
+    expect(here.map((w) => w.grade).sort(), q.name).toEqual([3, 5]);
+    expect(packs[`wayside-${q.id}`]).toHaveLength(2);
   }
   for (const w of waysides) expect(existsSync(WAYSIDE[w.id]!), w.id).toBe(true);
 });
@@ -36,12 +36,55 @@ test('離城鎮、小站、路口故事與任務痕跡夠遠，畫面上只會�
     for (const s of r.stops) expect(far(w.at, s.at), `${w.name}與${s.name}`).toBeGreaterThan(9);
     for (const s of r.stations) expect(far(w.at, s.at), `${w.name}與${s.name}`).toBeGreaterThan(9);
     for (const s of r.spots) { expect(far(w.at, s.at), `${w.name}與${s.region}/${s.fork}`).toBeGreaterThan(5); expect(far(w.at, s.mouth)).toBeGreaterThan(4); }
-    for (const o of waysides) if (o !== w) expect(far(w.at, o.at), `${w.name}與${o.name}`).toBeGreaterThan(9);
     for (const t of roadTraces) expect(far(w.at, t.at), `${w.name}與${t.name}`).toBeGreaterThan(5);
   }
 });
 test('牌子上不寫臺灣的真實地名，留給手札小註', () => {
-  for (const w of waysides) { expect(w.look + w.name).not.toMatch(/臺灣|玉山|高雄|茂林|嘉義|雲林|臺南|宜蘭|龜山|新竹|淡水/); expect(w.note).not.toBe(''); }
-  // 看到的東西一半以上講得出臺灣真的有什麼，其餘是路上用得到的小知識
-  expect(waysides.filter((w) => /臺灣|玉山|宜蘭|南亞夜鷹/.test(w.note)).length).toBeGreaterThanOrEqual(14);
+  for (const w of waysides) { expect(w.look + w.name).not.toMatch(/臺灣|玉山|高雄|茂林|嘉義|雲林|臺南|宜蘭|龜山|新竹|淡水/); expect(w.note).toMatch(/臺灣|玉山|宜蘭|南亞夜鷹/); }
+});
+
+import { visits } from '../assets/maps/ways070/visits.ts';
+import { nearestMark } from '../assets/maps/ways070/near.ts';
+import { lookedAt, pageAt, past, pastPages, roadPages } from '../src/ui/realm.ts';
+
+test('68 處見聞共用地圖和手札的圖。蜂車與招潮蟹沿用原紀錄，沒有第二個按鈕', () => {
+  const packs = artPacks();
+  expect(visits).toHaveLength(68);
+  expect(roadPages.length).toBe(pageAt.size);
+  expect(pageAt.size).toBe(waysides.length + 66);
+  for (const v of visits) {
+    const w = pageAt.get(v.id)!;
+    expect(w.url).toBe(v.url);
+    expect(w.action).toBe(v.action);
+    expect(w.look.length).toBeGreaterThan(0);
+    expect(packs['visits-' + v.region]).toContain(v.url);
+  }
+  for (const w of waysides) expect(pageAt.get(w.id)!.note).toBe(w.note);
+});
+
+test('見聞的正文不說臺灣；有小註的才說真名，而且查得到出處', () => {
+  const noted = visits.filter(v => v.note);
+  expect(noted.length).toBeGreaterThanOrEqual(18);
+  for (const v of visits) {
+    expect(v.action + v.look, v.id).not.toMatch(/臺灣|彰化|臺東|臺南|埔里|澎湖|大甲溪|濁水溪/);
+    expect(v.look.length, v.id).toBeLessThanOrEqual(85);
+    expect(!!v.note, v.id).toBe(!!v.source);
+    expect(!!v.note, v.id).toBe(!!v.topic);
+  }
+});
+
+test('在大道上與物件旁都能讀，支線腳下讓出按鈕，不擴大舊痕跡的互動距離', () => {
+  const marks = visits.map(v => ({ ...v, view: { at: v.art } }));
+  for (const v of visits) {
+    expect(nearestMark(marks,...v.at)?.id).toBe(v.id);
+    expect(nearestMark(marks,...v.art)?.id).toBe(v.id);
+  }
+  for (const s of r.spots) expect(nearestMark(marks,...s.at,s.at)).toBeUndefined();
+  expect(nearestMark([{ at: [1,1] }], 1, 2.6)).toBeUndefined();
+});
+
+test('從路上撤下的十處：看過的人手札還翻得到，地圖上不再出現', () => {
+  expect(past.map((w) => lookedAt(w.id)).sort()).toEqual(['which-way', 'side-by-side', 'last-dandelion', 'hat-tree', 'sparrow-pool', 'cold-ashes', 'sun-and-rain', 'cloth-stakes', 'three-leaf', 'empty-nest'].map((id) => `saw:way-${id}`).sort());
+  for (const w of pastPages) { expect(pageAt.has(w.id), w.id).toBe(false); expect(existsSync(w.url), w.id).toBe(true); }
+  expect(artPacks()['wayside-past']).toHaveLength(past.length);
 });

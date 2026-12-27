@@ -1,3 +1,4 @@
+import { bridgeFlags } from '../content/crossings.ts';
 /**
  * 遊戲進度的唯一入口：apply(存檔, 動作, 時間, 內容) → 新存檔與獲得的獎勵。
  * 動作只說「做了什麼」，獎勵一律在這裡計算；試玩版在頁面執行，
@@ -14,7 +15,7 @@ import { gateOf, skillsOf, type Who } from '../engine/skilltree.ts';
 import { breathOf, BREATHS, idlest, LOOKS, type Breath } from '../engine/breath.ts';
 import { applyInteraction, clampNeeds, DECAY_PER_HOUR, decayNeeds, NEED_FLOOR } from '../engine/dragon.ts';
 import { deepEnough, doorOf, formOf, formsOf, grownFor, heartsFor, holds, LAYERS, spend, trialOf } from '../engine/hearts.ts';
-import { cursed, FORGE, forgeable, perksOf } from '../engine/gear.ts';
+import { cursed, forgeable, forgeNext, perksOf } from '../engine/gear.ts';
 import { NAME_ROW } from '../engine/duel.ts';
 import { ownName, tidy, UNNAMED } from '../engine/names.ts';
 import { volumeFlag } from '../engine/quest.ts';
@@ -22,7 +23,7 @@ import { AIR_XP, airOf, levelOf, lightsOf, nextStage } from '../engine/growth.ts
 import { gradeOf, reachAfter } from '../engine/reach.ts';
 import { owedBy, reviewed, schedule, unitAfter } from '../engine/study.ts';
 import { applyAnswer, WORK_XP, workXpGain, type WorkEvent } from '../engine/mastery.ts';
-import { ROOMS, type DragonStage, type Pace, type RoomSlug, type SaveData, type SeaStep, type Subject, type Subtitle, type TalkMode, type TextSize, type TimeMode } from './types.ts';
+import { ROOMS, type DragonStage, type Pace, type RoomSlug, type SaveData, type SeaStep, type Subject, type Subtitle, type TalkMode, type EncounterRate, type TextSize, type TimeMode } from './types.ts';
 
 export type GameAction =
   /** choice 為題庫原始的選項索引 */
@@ -90,7 +91,7 @@ export type GameAction =
   | { type: 'callDragon'; name: string }
   | { type: 'sound'; on: boolean }
   | { type: 'voice'; on: boolean }
-  | { type: 'encounters'; on: boolean }
+  | { type: 'encounters'; on: boolean; rate?: EncounterRate }
   | { type: 'autoSkills'; on: boolean }
   | { type: 'text'; size: TextSize }
   | { type: 'pace'; pace: Pace }
@@ -256,7 +257,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
     }
     case 'lose': {
       const [, rite, id] = /^(?:(curse|heart):)?(.*)$/.exec(action.foe)!;
-      if (!(action.foe === `curse:${REGALIA}` ? regaliaState(progress) === 'ready' : rite === 'heart' ? BREATHS.includes(id as Breath) : rite ? content.item(id!) : content.foe(id!))) return refuse('unknown');
+      if (!bridgeFlags.has(action.foe) && !(action.foe === `curse:${REGALIA}` ? regaliaState(progress) === 'ready' : rite === 'heart' ? BREATHS.includes(id as Breath) : rite ? content.item(id!) : content.foe(id!))) return refuse('unknown');
       const old = progress.losses[action.foe];
       progress.losses[action.foe] = { times: (old?.times ?? 0) + 1, kept: Math.max(old?.kept ?? 0, Math.min(1, Math.max(0, action.back)) / 3) };
       break;
@@ -276,6 +277,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       break;
     }
     case 'flag': {
+      if (!action.chapter && bridgeFlags.has(action.flag)) delete progress.losses[action.flag];
       const run = action.chapter && progress.story[action.chapter]?.again;
       if (action.chapter && !run) return refuse('unknown');
       add(run ? run.flags : progress.flags, action.flag);
@@ -379,7 +381,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       gains.xp = REWARD.liftXp; gains.coins = REWARD.liftCoins;
       break;
     case 'temper': {
-      const item = content.item(action.item), times = progress.tempered[action.item] ?? 0, need = FORGE[times];
+      const item = content.item(action.item), times = progress.tempered[action.item] ?? 0, need = forgeable(item) ? forgeNext(item, times) : undefined;
       if (!need || !forgeable(item) || countOf(save, item.id) < 1 || action.with.length !== need.materials) return refuse('unknown');
       if (cursed(item, progress.lifted)) return refuse('cursed');
       if (action.with.some((id) => content.item(id)?.kind !== 'material' || countOf(save, id) < action.with.filter((x) => x === id).length)) return refuse('unknown');
@@ -505,7 +507,10 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
     case 'callDragon': { const name = tidy(action.name); if (name) save.dragon.name = name; break; }
     case 'voice': save.settings.voice = action.on; break;
     case 'autoSkills': save.settings.autoSkills = action.on; break;
-    case 'encounters': save.settings.encounters = action.on; break;
+    case 'encounters':
+      save.settings.encounters = action.on;
+      if (action.rate) save.settings.encounterRate = action.rate;
+      break;
     case 'text': save.settings.text = action.size; break;
     case 'pace': save.settings.pace = action.pace; break;
     case 'talk': save.settings.talk = action.mode; break;

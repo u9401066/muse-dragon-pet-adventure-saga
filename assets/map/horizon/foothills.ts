@@ -1,9 +1,11 @@
 import type Phaser from 'phaser';
 import type { Zone } from '../../../src/content/schema.ts';
 import { TILE } from '../../../src/engine/map.ts';
-import { outcrop } from './terrain.ts';
+import { partKey, swatch } from '../../../src/ui/world/board.ts';
+import { outcrop, outskirts } from './terrain.ts';
 import { towns } from '../millstone/scenery.ts';
-import { SIDE } from './bounds.ts';
+import { cleared } from '../streets/index.ts';
+import { BED, SIDE, SKYLINE } from './bounds.ts';
 
 /** 中景的視差以地圖中央為基準。北側出口左右留一段固定的空隙，
  * 即使在鏡頭最左或最右的位置，樹冠仍然不會跨過出城的路。 */
@@ -132,7 +134,8 @@ export function openings(row: string) {
 
 /** 午後斜光和屋脊投影同向。用四分之一解析度合併枝葉輪廓，
  * 林緣疏密跟著原本的樹形走，兩株樹的陰影相疊也不會變成黑塊。 */
-export function canopyShade(g: CanvasRenderingContext2D, zone: Zone, textures: Phaser.Textures.TextureManager) {
+export function canopyShade(g: CanvasRenderingContext2D, town: Zone, textures: Phaser.Textures.TextureManager) {
+  const zone = cleared(town);
   const art = towns[zone.id];
   if (!art || !zone.rows.some(row => /[T#]/.test(row))) return;
   const w = zone.rows[0]!.length * TILE, h = zone.rows.length * TILE;
@@ -172,7 +175,7 @@ export function passes(zone: Zone) {
 
 /** 從地面取路與路肩共三格，往上收窄轉入屋後或山坳。跟街道對齊，不隨遠山移動。 */
 export const SPUR = 240, PASS = 94;
-export function headland(textures: Phaser.Textures.TextureManager, zone: Zone, centre: number, north: number, width: number) {
+export function headland(textures: Phaser.Textures.TextureManager, zone: Zone, centre: number, width: number) {
   const el = document.createElement('canvas');
   el.width = SPUR * 2;
   el.height = PASS * 2;
@@ -203,14 +206,15 @@ export function headland(textures: Phaser.Textures.TextureManager, zone: Zone, c
     stamp(rock, -56, -23, 101);
     stamp(rock, 54, -19, 91, true);
   }
-  const ground = textures.get(zone.id+'-ground').getSourceImage() as HTMLCanvasElement;
-  const s = ground.width / (width + 2 * SIDE * TILE);
   const run = harbour ? 47 : 64;
+  // 遠景腳邊往上取一段路面。地面切成幾塊，先抄成一小張再斜著收窄。
+  const { scale: s, parts } = outskirts(zone), foot = (BED - SKYLINE) * TILE;
+  const ground = swatch(parts, i => textures.get(partKey(zone.id, i)).getSourceImage() as HTMLCanvasElement,
+    Math.round((centre + (SIDE - 1.5) * TILE) * s), Math.round((foot - run) * s), Math.round(TILE * 3 * s), Math.ceil((run + 1) * s));
   for (let i = 0; i < 2 * run; i++) {
     const t = i / (2 * run), w = TILE * 3 * (.13 + t * .87);
     const offset = bend * (harbour ? 27 : 44) * (1-t) ** 2;
-    g.drawImage(ground, (centre + SIDE * TILE - TILE * 1.5) * s, (north - run + i / 2) * s,
-      TILE * 3 * s, s, offset - w / 2, -run + i / 2, w, .5);
+    g.drawImage(ground, 0, i / 2 * s, ground.width, s, offset - w / 2, -run + i / 2, w, .5);
   }
   if (harbour) {
     stamp('camphor', 24, -41, 28);
@@ -235,6 +239,7 @@ export function headland(textures: Phaser.Textures.TextureManager, zone: Zone, c
     stamp(bank, bend*44, -30, 20);
     stamp(bank, -bend*34, -13, 27, true);
   }
+  ground.width = 0;
   const light = g.createLinearGradient(0, -PASS, 0, 0);
   const fog = hillsOf(zone)?.fog ?? '#d2ebe9';
   light.addColorStop(0, fog + 'a8');

@@ -2,6 +2,8 @@ import type { Zone } from '../../../src/content/schema.ts';
 import { TILE as T } from '../../../src/engine/map.ts';
 import { vergeOf } from '../../maps/turns/shoulder.ts';
 import { towns } from '../millstone/scenery.ts';
+import { SKYLINE } from '../horizon/bounds.ts';
+import { plotsOf, yardsOf } from '../streets/index.ts';
 
 type Wash = (x: number, y: number, a: number, b: number, color: string) => void;
 type Stamp = (key: string, x: number, y: number, width: number, foot: number, flip: boolean) => void;
@@ -62,6 +64,8 @@ export function fringe(g: CanvasRenderingContext2D, zone: Zone, north: number, s
     }
   }
 
+  // 蓋了背景房屋的格子不長樹；房子前面兩列只留矮草，免得樹梢被牆腳切斷。
+  const plots = plotsOf(zone.id), yards = yardsOf(zone.id);
   // 以原圖的出入口、河道和崖線往外續畫。錯開林層，讓樹梢跨過原本的硬邊。
   const cold = zone.water === 'mist';
   const dark = snowy ? '#233553' : harbour ? '#0b3441' : '#122615';
@@ -97,7 +101,12 @@ export function fringe(g: CanvasRenderingContext2D, zone: Zone, north: number, s
     const under = !stone && !shoulder && (Math.abs(c*31+r*13) % 7 < 2);
     const low = snowy ? art.ledges?.[0] : edges[0];
     const span = key === 'taiwania' && !flank ? size*.8 : size;
-    stamp(under && low ? low : key,px,r<0?Math.min(py,0):py,under && low ? (snowy ? 58 : 34) : span,.96,rnd()<.5);
+    const flip=rnd()<.5, foot=r<0?Math.min(py,0):py, yard=yards.has(c+','+r);
+    // 靠近遠山落腳處的樹矮一點，樹梢才不會被山腳的林帶蓋住。
+    const room=r<0 && r>=-SKYLINE ? foot+SKYLINE*T+30 : Infinity;
+    if (plots.has(c+','+r)) { if (edges.length && rnd()<.51) { pick(edges); rnd(); rnd(); } continue; }
+    if (yard && low) stamp(low,px,py,snowy ? 36 : 22+(c*7+r*3&7),.96,flip);
+    else stamp(under && low ? low : key,px,foot,Math.min(room/1.3,under && low ? (snowy ? 58 : 34) : span),.96,flip);
     if (edges.length && rnd()<.51) stamp(pick(edges),px+17,py+3,20+rnd()*18,.94,rnd()<.5);
   }
   // 以連續的陰影收邊，不在四角疊上直角圖框。

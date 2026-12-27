@@ -2,7 +2,7 @@
 import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { FINALE, GATE, GUARD, REGALIA } from '../assets/battle/worn/regalia.ts';
-import type { Item } from '../src/content/schema.ts';
+import type { Gear, Item } from '../src/content/schema.ts';
 import { storyChapterSchema } from '../src/content/schema.ts';
 import { NO_PERKS, forged, perksOf } from '../src/engine/gear.ts';
 import { levelOf, nextStage, xpAt } from '../src/engine/growth.ts';
@@ -225,6 +225,14 @@ describe('edge：物品、裝備、商店', () => {
     expect(temper({ ...two.save, inventory: rich.inventory }, 'flint', 'flint', 'flint', 'flint').refused).toBe('unknown');
     expect(go(two.save, { type: 'sell', item: 'blade' }).refused).toBe('marked');
     expect(parseSave(JSON.parse(JSON.stringify(two.save))).progress.tempered).toEqual({ blade: 2 });
+  });
+  test('路砧：四、六年級和國一的裝備可以多鑲一次邊，鑲完就到底', () => {
+    const plate = { ...content.item('blade') as Gear, id: 'plate', plan: 'g6-1-01' }, world: Content = { ...content, item: (id) => (id === 'plate' ? plate : content.item(id)) };
+    const old = { ...s, player: { ...s.player, coins: 200 }, inventory: [{ item: 'plate', count: 1 }, { item: 'flint', count: 12 }], progress: { ...s.progress, tempered: { plate: 2 } } };
+    const edge = (x: SaveData, n: number) => apply(x, { type: 'temper', item: 'plate', with: Array(n).fill('flint') }, T0, world), done = edge(old, 6);
+    expect([edge(old, 4).refused, done.refused, done.save.player.coins, done.save.progress.tempered.plate]).toEqual(['unknown', null, 0, 3]);
+    expect(edge({ ...done.save, player: old.player }, 6).refused).toBe('unknown');
+    expect(parseSave(JSON.parse(JSON.stringify(done.save))).progress.tempered).toEqual({ plate: 3 });
   });
   test('議價一天一次，答對當天九折，隔天恢復原價', () => {
     const won = run(s, T0, { type: 'haggle', choice: 2 });

@@ -1,3 +1,7 @@
+import { stoneObject } from '../../../src/engine/stones.ts';
+import { stoneAt } from '../../../src/ui/content.ts';
+import { streetKeys } from '../streets/index.ts';
+import { streetSheets } from '../streets/catalog.ts';
 import { workshops } from '../craft049/workshop.ts';
 import { afterKeys } from '../after049/plan.ts';
 import store from '../semester/relay-house.webp';
@@ -203,7 +207,8 @@ export const towns: Record<string, Town> = {
   },
 };
 
-export function sceneryKeys(id: string): string[] {
+/** 這個地區原有的房子、樹石與陳設 */
+function placeKeys(id: string): string[] {
   const t = towns[id];
   const keys = t ? [...new Set([...Object.values(t.houses), ...t.trees, ...t.edges, ...(t.ledges ?? []), ...(t.extras ?? []), ...(t.rock ? [t.rock] : [])])].map(k => 'town-' + k) : [];
   if (pieces[id]) keys.push(atlas);
@@ -212,8 +217,15 @@ export function sceneryKeys(id: string): string[] {
   if (workshop) keys.push(workshop.key);
   if (vistas[id]) keys.push('town-sky-' + id);
   keys.push(...afterKeys(id));
+  // 名字石在 viewOf 才加入。進城與分包先登記同一組主圖和備圖，交給 zoneSheets 選圖。
+  const stone = stoneAt(id);
+  if (stone) keys.push(stoneObject(stone).sprite);
   return id === 'sealed-library' ? [...keys, ...standKeys] : keys;
 }
+/** 進這個地區以前要先載好的圖，含背景房屋與路人 */
+export const sceneryKeys = (id: string): string[] => [...new Set([...placeKeys(id), ...streetKeys(id)])];
+/** 只有背景房屋借去用、烘好就可以拿掉的圖 */
+export const lentKeys = (id: string): string[] => { const own = new Set(placeKeys(id)); return streetKeys(id).filter((k) => /^(town|detail|street)-/.test(k) && !own.has(k)); };
 const points: Partial<Record<Art, Partial<Sheet>>> = {
   // 五塔沿用大地圖的外觀，按入口拱高取尺，不擴張街上的佔地。
   bookTower: { scale:.50, foot:496/500 }, roadTower: { scale:.68, foot:507/520 },
@@ -237,5 +249,5 @@ export const scenerySheets: Record<string, Sheet> = Object.fromEntries(
 scenerySheets[atlas] = { url: vergeAtlas };
 scenerySheets[sheet] = { url: trades };
 for (const { key, url } of Object.values(workshops)) scenerySheets[key] = { url };
-Object.assign(scenerySheets, cityClues);
+Object.assign(scenerySheets, cityClues, streetSheets);
 for (const [id, [url]] of Object.entries(vistas)) scenerySheets['town-sky-' + id] = { url };

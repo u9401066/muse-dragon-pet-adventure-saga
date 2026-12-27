@@ -1,3 +1,4 @@
+import { nearestMark } from '../../../assets/maps/ways070/near.ts';
 import { Ripples } from '../../../assets/map/kingdom048/ripples.ts';
 import { FOG } from '../../../assets/map/atlas/Mist.ts';
 import { bankGuard } from '../../../assets/map/banks054/channel.ts';
@@ -8,6 +9,7 @@ import { Ferry } from './ferry.ts';
 import { Halo } from './halo.ts';
 import Phaser from 'phaser';
 import { Trail as GroundTrail } from '../../../assets/map/atlas/Trail.ts';
+import { align, mayPass, onBridge, walking } from '../../../assets/map/crossings070/bridges.ts';
 import { Outdoors } from '../../../assets/map/daylight/outdoors.ts';
 import { lens } from '../../../assets/maps/expedition/scale.ts';
 import { Boarding } from '../../engine/ferry.ts';
@@ -43,6 +45,7 @@ export class KingdomScene extends Phaser.Scene {
   private spot = -1;
   private mark: string | null = null;
   /** 能進去、能停下來看的地方 */
+  private roadside!: Halo;
   private halos: { at: readonly [number, number]; halo: Halo; state: number }[] = [];
   private tick = 0;
   private stuck = 0;
@@ -70,8 +73,15 @@ export class KingdomScene extends Phaser.Scene {
     this.country = new Country(this, realm, data.art, data.tales, data.marks, still, data.dpr, this.party, this.shadows, data.first);
     const paths = this.country.paths;
     [x, y] = paths.restore([x, y]);
-    this.party.constrain = bankGuard(realm, this.party, paths.constrain);
-    const dx = x*S - this.party.x, dy = y*S - this.party.y;
+    const bank = bankGuard(realm, this.party, paths.constrain);
+    this.party.constrain = (p) => {
+      bank(p);
+      const deck = onBridge(realm,p.x,p.y);
+      if (deck) align(deck,p);
+    };
+    const restored = {x:x*S,y:y*S}, span = onBridge(realm,restored.x,restored.y);
+    if (span) align(span,restored);
+    const dx = restored.x - this.party.x, dy = restored.y - this.party.y;
     for (const p of [this.party, this.party.hero, this.party.guide, this.party.dragon]) { p.x += dx; p.y += dy; }
     this.groundTrail = still ? null : new GroundTrail(this, this.party.x, this.party.y, CYCLE.hero / 2, realm);
     this.party.lift = this.country.relief.lift;
@@ -80,7 +90,10 @@ export class KingdomScene extends Phaser.Scene {
     this.shimmer = this.add.graphics().setDepth(-8);
     this.air = this.add.graphics().setDepth(89980).setScrollFactor(1);
     this.ferry = new Ferry(this, this.party, still, realm);
-    this.halos = [...data.places.flatMap((q) => [q.at, ...(q.isle ? [q.isle] : [])].map((at) => ({ at, wide: 92, kind: 'door' as const }))), ...realm.spots.map((s) => ({ at: s.at, wide: 64, kind: 'folk' as const })), ...data.marks.map((m) => ({ at: m.at, wide: 56, kind: 'folk' as const }))].map(({ at, wide, kind }) => ({ at, state: -1, halo: new Halo(this, kind, wide, still) }));
+    // 新增的見聞共用一圈提示，走到附近才亮。每幀不再逐一更新 68 圈。
+    this.roadside = new Halo(this, 'folk', 48, still);
+    this.roadside.update(0, 0, 0, false, false, 0);
+    this.halos = [...data.places.flatMap((q) => [q.at, ...(q.isle ? [q.isle] : [])].map((at) => ({ at, wide: 92, kind: 'door' as const }))), ...realm.spots.map((s) => ({ at: s.at, wide: 64, kind: 'folk' as const })), ...data.marks.filter(m => !m.reach).map((m) => ({ at: m.at, wide: 56, kind: 'folk' as const }))].map(({ at, wide, kind }) => ({ at, state: -1, halo: new Halo(this, kind, wide, still) }));
     this.blank = new Blank(this, 'kingdom-blank', W * S, H * S, FOG, 0.62);
     this.blank.image.setDepth(89990);
     // 舊存檔的足跡隔得比較開，讀檔時擦大一點，走過的路才連得起來
@@ -156,6 +169,16 @@ export class KingdomScene extends Phaser.Scene {
     const want = hold.on ? { x: 0, y: 0 } : this.path.length ? this.steer() : stick;
     const go = assist ?? (still || this.path.length ? want : this.pace.toward(want.x, want.y, dt));
     const v = hold.on ? 0 : (STROLL * (1 + boots.pace) * dt) / 1000 / S, p = paths.step(x, y, go.x * v, go.y * v);
+    if (p.x !== x || p.y !== y) {
+      const next = { x:p.x*S, y:p.y*S };
+      if (!walking(realm,this.party,next,mayPass)) {
+        this.halt(); this.pace.stop(); paths.release(); p.x=x; p.y=y;
+      } else {
+        const bridge=onBridge(realm,next.x,next.y);
+        if (bridge && !onBridge(realm,this.party.x,this.party.y)) emit('hint',bridge.gate.name);
+        p.x=next.x/S; p.y=next.y/S;
+      }
+    }
     const offer = !hold.on && this.boarding.step(realm, x, y, p, pushed, this.path.at(-1));
     const went = Math.hypot(p.x - x, p.y - y);
     if (!assist && !this.path.length) this.feel(dt, went, v * Math.hypot(go.x, go.y), x, y);
@@ -179,7 +202,7 @@ export class KingdomScene extends Phaser.Scene {
     this.compose(false);
     this.daylight.update(delta, this.party, hold.on);
     this.groundTrail?.update(this.party.x, this.party.y, ground, dt);
-    if (!sea && (this.stepped += went * S) > CYCLE.hero / 2) { this.stepped %= CYCLE.hero / 2; emit('step', ground === '=' ? 'stone' : 'grass'); }
+    if (!sea && (this.stepped += went * S) > CYCLE.hero / 2) { this.stepped %= CYCLE.hero / 2; emit('step', onBridge(realm,p.x*S,p.y*S)?.gate.material ?? (ground === '=' ? 'stone' : 'grass')); }
     if (sea) this.stepped = 0;
     // 王國光圈只有門口與居民兩種，沒有任務光圈的脈動。只在跨過距離門檻時更新。
     for (const marker of this.halos) {
@@ -203,8 +226,11 @@ export class KingdomScene extends Phaser.Scene {
     if (found !== this.near) emit('place', (this.near = found));
     const spot = realm.spots.findIndex((s) => Math.hypot(s.at[0] - p.x, s.at[1] - p.y) < 2);
     if (spot !== this.spot) { this.spot = spot; const s = realm.spots[spot]; emit('spot', s ? ({ region: s.region, fork: s.fork } satisfies SpotMark) : null); }
-    let mark: string | null = null, step = 1.5;
-    for (const m of this.d.marks) { const d = Math.hypot(m.at[0] - p.x, m.at[1] - p.y); if (d < step) { step = d; mark = m.id; } }
+    // 靠近支線本身就讓出按鈕，避免鐘架的見聞擋住奧拉的故事。
+    const fork = realm.spots[spot];
+    const hit = nearestMark(this.d.marks, p.x, p.y, this.path.length ? undefined : fork?.at);
+    const mark = hit?.id ?? null, art = hit?.reach && hit.view ? hit.view.at : null;
+    this.roadside.update((art?.[0] ?? 0) * S, (art?.[1] ?? 0) * S, (art?.[1] ?? 0) * S - 40, true, !!art, time);
     if (mark !== this.mark) emit('mark', (this.mark = mark));
     emit('travel', { ...latLon(realm.k, [p.x, p.y]), terrain: NAMES[ground] ?? '岸邊', at: [p.x, p.y] });
     emit('fps', this.game.loop.actualFps);

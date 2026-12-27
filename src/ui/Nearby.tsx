@@ -18,7 +18,7 @@ import { sound } from './audio.ts';
 import { folkAt, foundAt, kingdom, quests, talesAt, zoneById, zoneNamed, zones } from './content.ts';
 import { home } from './flow.ts';
 import { needPacks, roadPacks } from './packs.ts';
-import { markObject, roadTraces, stampOf, stations, taleAt, waysides } from './realm.ts';
+import { markObject, roadTraces, stampOf, stations, taleAt, pageAt } from './realm.ts';
 import type { Play } from './usePlay.ts';
 import { attire, type Near } from './world/link.ts';
 import { partNow } from './SkyDial.tsx';
@@ -86,8 +86,8 @@ function InTown({ play, near, save }: { play: Play; near: Near; save: SaveData }
 
 /** 路旁的觀察牌，或做過的事留下的痕跡 */
 function Roadside({ id, show }: { id: string; show: Play['show'] }) {
-  const sign = waysides.find((e) => e.id === id);
-  if (sign) return <Act onClick={() => { sound.play('page'); show({ kind: 'wayside', id: sign.id }); }}>看看{sign.name}</Act>;
+  const sign = pageAt.get(id);
+  if (sign) return <Act onClick={() => { sound.play('page'); show({ kind: 'wayside', id: sign.id }); }}>{sign.action}</Act>;
   const t = roadTraces.find((e) => e.id === id)!;
   return <Act onClick={() => { sound.play('page'); show({ kind: 'talk', o: markObject(t), line: 0 }); }}>
     {t.kind === 'npc' ? `和${t.name}說話` : `看看${t.name}`}</Act>;
@@ -112,15 +112,17 @@ function AtCamp({ play, camp, save }: { play: Play; camp: (typeof stations)[numb
 function OnRoad({ play, save }: { play: Play; save: SaveData }) {
   const { notice: { ready }, walk, trip, story: { resume }, show } = play, { guiding, wayside, place, beside, shadow } = walk;
   const camp = place && stations.find((s) => s.name === place.name), here = zoneNamed(place?.name);
-  const tale = !wayside && !place && !guiding && beside ? taleAt(beside) : undefined, told = tale && save.progress.story[tale.id];
+  // 沿路走時也能主動停下來看。經過城門與小站時，入口優先。
+  const readable = wayside && !place && (!guiding || pageAt.has(wayside));
+  const tale = !readable && !place && !guiding && beside ? taleAt(beside) : undefined, told = tale && save.progress.story[tale.id];
   // 旅伴不在身邊的時候，還沒讀完的路邊故事先不開口
   const hush = !told?.ending && apart(save.progress);
   const reread = () => { trip.mark(); show(told?.ending ? { kind: 'again', script: tale!.id } : resume(tale!.id)); };
   return <>
     {shadow && <Act up onClick={() => { walk.meet(); show({ kind: 'road', encounter: shadow }); }}>看看{gentleName(shadow.foe.id, shadow.foe.name)}的影子</Act>}
-    {!guiding && wayside && <Roadside id={wayside} show={show} />}
-    {!(wayside && !guiding) && camp && <AtCamp play={play} camp={camp} save={save} />}
-    {!(wayside && !guiding) && place && !camp && (here
+    {readable && <Roadside id={wayside} show={show} />}
+    {camp && <AtCamp play={play} camp={camp} save={save} />}
+    {place && !camp && (here
       ? closedTo(here, save.progress)
         ? <Act onClick={() => show({ kind: 'closed', zone: here })}>看看路口的木牌</Act>
         : <Act onClick={() => trip.enter(here)}>走進{place.name}</Act>

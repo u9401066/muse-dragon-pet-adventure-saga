@@ -4,7 +4,7 @@ import { files } from '../../../src/content/maps/index.ts';
 import { zoneSchema } from '../../../src/content/schema.ts';
 import { TILE } from '../../../src/engine/map.ts';
 import { sceneryKeys, towns } from '../millstone/scenery.ts';
-import { NORTH, SIDE, outcrop, outskirts } from './terrain.ts';
+import { BED, NORTH, SIDE, SKYLINE, SOUTH, outcrop, outskirts } from './terrain.ts';
 import { vistas } from './vista.ts';
 
 test('城邊只擴畫面，原來的道路、河道與出入口仍對齊，含暑假地圖', () => {
@@ -15,15 +15,20 @@ test('城邊只擴畫面，原來的道路、河道與出入口仍對齊，含�
     expect(focus).toBeGreaterThan(0);
     expect(focus).toBeLessThan(1);
     const before = JSON.stringify(zone);
-    const { floor, scale } = outskirts(zone, 5);
-    const size = Math.max(floor.rows.length + 5, floor.rows[0]!.length);
-    expect(Math.ceil(size * TILE * scale)).toBeLessThanOrEqual(4096);
-    expect(floor.rows.slice(0, NORTH).every(row => row === floor.rows[NORTH])).toBe(true);
+    const { floor, scale, high, parts } = outskirts(zone);
+    const cell = TILE * scale;
+    // 每格的像素不低於外框加寬以前；每一塊都在手機畫得出來的大小以內，合起來剛好蓋滿
+    expect(cell).toBe(Math.min(96, Math.floor(4096 / Math.max(zone.rows[0]!.length + 4, zone.rows.length + 10))));
+    expect(Math.max(...parts.flatMap(p => [p.w, p.h]))).toBeLessThan(2700);
+    expect(high).toBe(BED + zone.rows.length + SOUTH);
+    expect(Math.max(...parts.map(p => p.x + p.w))).toBe(floor.rows[0]!.length * cell);
+    expect(Math.max(...parts.map(p => p.y + p.h))).toBe(high * cell);
+    expect(floor.rows.slice(0, BED).every(row => row === floor.rows[BED])).toBe(true);
     const loaded = new Set(sceneryKeys(zone.id));
     expect([...loaded].filter(k => k.startsWith('town-sky-'))).toEqual(['town-sky-' + id]);
     const used = new Set<string>();
     for (const [r, row] of zone.rows.entries()) {
-      expect(floor.rows[r+NORTH]).toBe(row[0]!.repeat(SIDE) + row + row.at(-1)!.repeat(SIDE));
+      expect(floor.rows[r+BED]).toBe(row[0]!.repeat(SIDE) + row + row.at(-1)!.repeat(SIDE));
       for (const [c, tile] of [...row].entries()) {
         if (tile === '#' && zone.water === 'sea' && zone.rows[r+1]?.[c] === '~') {
           expect(outcrop(zone, c, r)?.id).toBe('basalt');
@@ -32,7 +37,7 @@ test('城邊只擴畫面，原來的道路、河道與出入口仍對齊，含�
       }
     }
     expect([...used].filter(k => !loaded.has(k))).toEqual([]);
-    expect(floor.objects.map(o => [o.at[0]-SIDE, o.at[1]-NORTH])).toEqual(zone.objects.map(o => o.at));
+    expect(floor.objects.map(o => [o.at[0]-SIDE, o.at[1]-BED])).toEqual(zone.objects.map(o => o.at));
     expect(JSON.stringify(zone)).toEqual(before);
   }
 });
@@ -52,7 +57,7 @@ test('石磨鎮退霧後，糧倉後方有林帶、低岩與通向遠景的缺�
 test('三城的中景不伸進路面，鏡頭平移與減少動態都保留北口淨寬', () => {
   const route = files.map(file => zoneSchema.parse(file)).filter(z => onRoute(z.id));
   expect(route.map(z => z.id).sort()).toEqual(['everlight', 'millstone', 'three-lamps-harbor']);
-  expect(Math.max(PASS, RISE)).toBeLessThan(NORTH * TILE);
+  expect(Math.max(PASS, RISE)).toBeLessThan((NORTH - SKYLINE) * TILE);
   for (const z of route) {
     const width = z.rows[0]!.length * TILE;
     const gaps = openings(z.rows[0]!);

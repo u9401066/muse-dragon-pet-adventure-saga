@@ -1,0 +1,101 @@
+/** bun assets/ref/ways070/check.ts。以實際圖檔檢查路肩，並依 KingdomScene 的取樣頻率重播沿路走。 */
+import '../../../src/ui/packs-all.ts';
+import { strict as assert } from 'node:assert';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { SCALE, STROLL, type Pt } from '../../../src/engine/realm.ts';
+import { FAR, places } from '../../../src/ui/content.ts';
+import { START } from '../../../src/ui/flow.ts';
+import { realm, roadTraces, waysides } from '../../../src/ui/realm.ts';
+import { visits } from '../../maps/ways070/visits.ts';
+import { nearestMark } from '../../maps/ways070/near.ts';
+import { PER_METER, PERSON_FOOT } from '../../map/scale.ts';
+
+const r = realm().retreat(3), ids = new Set(visits.map(v => v.id));
+const marks = [
+  ...visits.map(v => ({ id: v.id, at: v.at, reach: v.reach, view: { at: v.art } })),
+  ...waysides.filter(w => !ids.has(w.id)).map(w => ({ id: w.id, at: w.at })),
+  ...roadTraces.map(t => ({ id: t.id, at: t.at })),
+];
+const dist = (p: Pt, q: Pt) => Math.hypot(p[0]-q[0],p[1]-q[1]);
+const files = readFileSync(import.meta.dir + '/files.tsv','utf8').trim().split('\n');
+assert.equal(files.length,68);
+assert.equal(ids.size,68);
+assert.equal(visits.filter(v=>v.action.startsWith('問')).length,28);
+assert.equal(new Set(files.map(line => line.split('\t')[3])).size,68);
+assert.equal(waysides.filter(w => ids.has(w.id)).length,2);
+const extras=waysides.filter(w=>!ids.has(w.id));
+for(const w of extras){
+  assert.equal(nearestMark(marks,...w.at)?.id,w.id);
+  for(const v of visits) assert(dist(w.art,v.art)>5,w.id+" 與 "+v.id+" 圖片太近");
+}
+let clearance = Infinity;
+for (const [i,v] of visits.entries()) {
+  const [file,dim,bytes,sha] = files[i]!.split('\t');
+  assert(v.url.endsWith('/'+file));
+  const data = readFileSync(v.url);
+  assert.equal(data.length,+bytes!);
+  assert.equal(createHash('sha256').update(data).digest('hex'),sha);
+  const [w,h] = dim!.split('x').map(Number), height = v.tall*PER_METER/SCALE;
+  const sea = i>=38 && i<=43;
+  assert.equal(r.ground(...v.at),sea?'b':'=',v.id);
+  assert(dist(v.art,v.at) <= 3.5);
+  assert.equal(nearestMark(marks,...v.at)?.id,v.id);
+  assert.equal(nearestMark(marks,...v.art)?.id,v.id);
+  assert(r.fade(...v.at)<.55 && r.fade(...v.art)<.55);
+  for(let a=0;a<=12;a++) for(let b=0;b<=12;b++) {
+    const x=v.art[0]+(a/12-.5)*height*w!/h!, y=v.art[1]+(b/12-PERSON_FOOT)*height;
+    assert(sea ? !r.isLand(x,y) : r.dryGround(x,y,.1),v.id+' 水陸不合');
+    clearance=Math.min(clearance,r.verge(x,y,3));
+    assert(clearance>.18,v.id+' 壓到路');
+  }
+}
+console.log('圖檔、手札與互動點核對完成，最窄路肩像素', (clearance*SCALE).toFixed(1));
+r.retreat(0);
+assert(r.fade(...visits[67]!.at)>=.55);
+assert(visits.slice(0,-1).every(v=>r.fade(...v.at)<.55 && r.fade(...v.art)<.55));
+r.retreat(3);
+for (const spot of r.spots) assert(!nearestMark(marks,...spot.at,spot.at)?.id.startsWith('roadside-'));
+const stops = [...places,...FAR,...r.stations];
+const pageIds=new Set([...ids,...extras.map(w=>w.id)]);
+for(const fps of [30,60]) for(const reverse of [false,true]) {
+  const seen = new Set<string>();
+  let longest = 0, shortest = Infinity;
+  for(const line of r.roads.lines) {
+    const src = reverse ? line.at(-1)! : line[0]!, to = reverse ? line[0]! : line.at(-1)!;
+    let p: Pt = dist(src,r.k.center.at)<.1 ? START : src;
+    const path = r.route(p,to).filter((_,i)=>i%2===0);
+    assert(path.length);
+    path.push(to);
+    let step = 0, last = 0;
+    const intervals: number[] = [];
+    const found = new Set<string>();
+    const tick = Math.ceil(fps*.14), speed=STROLL/SCALE/fps;
+    for(const q of path) while(dist(p,q)>=.55) {
+      if(step%tick===0) {
+        const stop=stops.find(s=>dist(s.at,p)<3.6);
+        const id=stop?.name ?? nearestMark(marks,...p)?.id;
+        if(id && (stop || pageIds.has(id)) && !found.has(id)) {
+          if(found.size) {
+            intervals.push((step-last)/fps);
+            longest=Math.max(longest,(step-last)/fps);
+            if((step-last)/fps<15) console.log('短段',Array.from(found).at(-1),id,(step-last)/fps);
+            shortest=Math.min(shortest,(step-last)/fps);
+          }
+          last=step;found.add(id);
+          if(!stop&&ids.has(id))seen.add(id);
+        }
+      }
+      const k=speed/dist(p,q), next=r.step(...p,(q[0]-p[0])*k,(q[1]-p[1])*k);
+      p=[next.x,next.y];
+      assert(++step<600*fps,'未抵達 '+to);
+    }
+    assert(dist(p,to)<.55);
+    // 長路容許疏密，避免日後又把每一站切成等距。
+    assert(Math.max(...intervals)-Math.min(...intervals)>1, "整條道路接近等距 "+to);
+    assert(stops.some(s=>dist(s.at,to)<3.6 && found.has(s.name)), '終點沒有按鈕 '+to);
+  }
+  console.log(fps,reverse?'回程':'去程',seen.size,'處，間隔秒數',shortest.toFixed(2),longest.toFixed(2));
+  assert.deepEqual(seen,ids);
+  assert(longest<=30);
+}

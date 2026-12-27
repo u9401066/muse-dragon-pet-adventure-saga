@@ -92,23 +92,25 @@ export function report(runs: readonly Run[], stops: readonly Stop[]): string {
   const gifts = (c: Chapter) => c.learned.length + c.hearts + c.evolved.length, grown = (r: Run) => r.chapters.flatMap((c) => c.evolved.map((e) => `${STAGE[e]}第 ${short(c)} 章`)).join('、') || '沒有', maxed = (r: Run) => { const c = r.chapters.find((x) => x.airs.every((a) => a >= 5)); return c ? `第 ${short(c)} 章` : '沒有'; };
   // 經濟
   const last = (r: Run) => r.chapters.at(-1)!, idle = (r: Run) => { const i = r.chapters.findIndex((_, n) => r.chapters.slice(n).every((x) => x.coins >= x.wish.cost)); return i < 0 ? '沒有' : `第 ${short(r.chapters[i]!)} 章`; };
+  const spans_ = (r: Run) => r.chapters.flatMap((c) => c.bouts.filter((b) => b.where === 'bridge')), inShade = (r: Run) => sum(r.chapters.map((c) => c.coinsIn['影子答題'] ?? 0));
   const total = (r: Run, key: 'coinsIn' | 'coinsOut') => { const o: Record<string, number> = {}; for (const c of r.chapters) for (const [k, n] of Object.entries(c[key])) o[k] = (o[k] ?? 0) + n; return Object.entries(o).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join('、') || '—'; };
   // 物品
-  const src = sources(stops), old = stale(all), full = (r: Run, k: 'slash' | 'breath' | 'guard') => { const c = r.chapters.find((x) => (x.perks[k] ?? 0) >= CAP[k] - 1e-9); return c ? `第 ${short(c)} 章` : '沒有到頂'; };
+  const src = sources(stops), old = stale(all), full = (r: Run, k: 'slash' | 'breath' | 'guard' | 'time') => { const c = r.chapters.find((x) => (x.perks[k] ?? 0) >= CAP[k] - 1e-9); return c ? `第 ${short(c)} 章` : '沒有到頂'; };
   // 走路、題目、時間
   const legs = main.chapters.flatMap((c) => c.legs.map((l) => ({ c, ...l }))), long = legs.filter((l) => Math.round(l.blank) > 40), hours = (r: Run) => sum(r.chapters.flatMap((c) => Object.values(c.seconds))) / 3600, share = (r: Run, use: 'read' | 'fight' | 'walk' | 'care') => sum(r.chapters.map((c) => c.seconds[use])) / 3600 / hours(r);
   const asks = (c: Chapter) => sum(Object.values(c.asks.battle)), told = (c: Chapter) => sum(Object.values(c.asks.story)), again = sum(three.flatMap((r) => r.chapters.map((c) => c.asks.repeat))), back = sum(three.flatMap((r) => r.chapters.map((c) => c.asks.back))), drawn = sum(three.flatMap((r) => r.chapters.map((c) => c.asks.drawn)));
 
+  const more = plan.total > plan.done;
   add('# 全書步調量測',
     '由 `bun run pace` 產生，請勿手改。照遊戲真正的規則把整本書從頭走到尾，對照 [release-0.7.md](release-0.7.md) 第 2 到第 10 項。只量測，不改遊戲。建議寫在 [pace-plan.md](pace-plan.md)。',
-    `**國一支線只併入一部分**：大綱在 [quests-g7.md](quests-g7.md)，${plan.total} 條裡已經併入 ${plan.done} 條。還沒寫的 ${plan.total - plan.done} 條有 ${plan.fights.length} 場戰鬥，下面的數字都沒有算到。`,
+    more ? `**國一支線只併入一部分**：大綱在 [quests-g7.md](quests-g7.md)，${plan.total} 條裡已經併入 ${plan.done} 條。還沒寫的 ${plan.total - plan.done} 條有 ${plan.fights.length} 場戰鬥，下面的數字都沒有算到。` : `**國一支線 ${plan.total} 條已經全部併入**，大綱在 [quests-g7.md](quests-g7.md)。`,
     '## 結論', list(
-      `**場數**：主線 ${count(main, 'main')} 場，已寫好的支線再加 ${count(all, 'side')} 場。國一最長連續 ${gapOf(...g7, withSide)} 幕沒有戰鬥；大綱剩下的 ${plan.fights.length} 場寫完，是 ${gapOf(...g7, planned)} 幕。`,
+      `**場數**：主線 ${count(main, 'main')} 場，支線再加 ${count(all, 'side')} 場。國一最長連續 ${gapOf(...g7, withSide)} 幕沒有戰鬥${more ? `；大綱剩下的 ${plan.fights.length} 場寫完，是 ${gapOf(...g7, planned)} 幕` : ''}。`,
       `**難度**：普通的孩子，主線戰鬥有 ${three.map((r) => pct(easy(r))).join('、')} 勝率超過目標上限 95%，最低的一場是 ${pct(Math.min(...three.flatMap(wins)))}。六年級以後，一口龍息最多打掉 ${three.map((r) => pct(most(r))).join('、')} 的血量，一口就打完的有 ${three.map((r) => pct(quick(r))).join('、')}。五、六年級最長的一場要答 ${three.map((r) => longest(r)).join('、')} 題。`,
       `**還在學的孩子**：主線最難的一場只有 ${pct(Math.min(...wins(of(0, 0))))}，四年級以後的中位數是 ${pct(mid([4, 5, 6, 7].flatMap((g) => win(of(0, 0), g))))}。每一場在前三次裡至少贏一次的機會，最低是 ${PLAYS.map((_, p) => pct(Math.min(...tough(p).map(within3)))).join('、')}（目標 80%）。`,
       `**養成**：只走主線最後是 ${last(main).dragon} 級的${STAGE[last(main).stage]}，全部都做是 ${last(all).dragon} 級的${STAGE[last(all).stage]}。${three.some((r) => last(r).stage === 'ancient') ? '' : '沒有人走得到古龍。'}`,
       `**經濟**：讀完全書，三種玩法各剩 ${three.map((r) => last(r).coins).join('、')} 枚。錢多到能買下所有想要的東西，從${three.map(idle).join('、')}開始。沒錢吃飯共 ${sum(three.flatMap((r) => r.chapters.map((c) => c.hungry)))} 次。`,
-      `**裝備**：減傷加成到頂的時間是${three.map((r) => full(r, 'guard')).join('、')}，後面的盾和護甲就沒有用。只走主線有 ${main.chapters.filter((c) => !c.got.length).length} 章沒有新裝備。`,
+      `**裝備**：減傷加成到頂的時間是${three.map((r) => full(r, 'guard')).join('、')}，第六章以後還換上 ${three.map((r) => [...r.wore.values()].filter(([n]) => n >= 6).length).join('、')} 件。`,
       `**走路**：${legs.length} 段主線路程裡，${long.length} 段有超過 40 秒的空白，最長 ${Math.round(Math.max(...legs.map((l) => l.blank)))} 秒。自動跳出來的事件是 0。`,
       `**題目**：故事裡的戰鬥真的抽了 ${drawn} 題，同一章內重複 ${again} 題。`,
       `**時間**：閱讀佔 ${three.map((r) => pct(share(r, 'read'))).join('、')}，戰鬥佔 ${three.map((r) => pct(share(r, 'fight'))).join('、')}。閱讀是主體。`,
@@ -122,16 +124,16 @@ export function report(runs: readonly Run[], stops: readonly Stop[]): string {
     `**秒數**：戰鬥一題 ${ASSUME.question}、一場的開頭與結尾 ${ASSUME.bout}、閱讀題 ${ASSUME.ask}、選擇 ${ASSUME.pick}、動手題 ${ASSUME.work}、餵食 ${ASSUME.feed}、幫忙 ${ASSUME.chore}、買東西 ${ASSUME.buy}、進化 ${ASSUME.evolve}。`,
     `**一天玩 ${ASSUME.day} 分鐘**。每天的練習、幫忙、心石與食物都照天數算，這個數字會直接影響養成與銅幣。`,
     `**走路**：城外每秒 66 像素、地圖一單位 48 像素，各種路面的快慢照 \`src/engine/realm.ts\`；鎮上每秒 ${ASSUME.town} 像素。去過的地方搭驛馬。`,
-    `**看得到的東西**：路線 ${ASSUME.sight} 單位內的城鎮、小站、觀察牌、路邊故事的路口、做完事留下的痕跡。路樹、房屋、水面這些風景不算。`,
+    `**看得到的東西**：路線 ${ASSUME.sight} 單位內的城鎮、小站、觀察牌、路旁見聞、路邊故事的路口、做完事留下的痕跡。路樹、房屋、水面這些風景不算。`,
     '**戰鬥**：普通與熟練的孩子會看預告出招。輸過的對手保留六分之一念回的真名，隨小龍等級長出來的血量與攻擊，第二次剩一半，第三次起剩四分之一（`src/engine/growth.ts` 的 `rivalAt`）。沒有算營火的餘燼、夥伴幫忙和木籤，所以實際會再容易一點。詛咒物品與議價沒有模擬。',
-    `**花費**：先買比身上好的裝備，手上留 30 枚吃飯；材料夠就到路砧打；每章最多買 ${ASSUME.decor} 件擺設。`,
+    `**花費**：先買比身上好的裝備，手上留 30 枚吃飯；材料夠就到路砧打；每章最多買 ${ASSUME.decor.join('／')} 件擺設（三種玩法）；手上有 ${ASSUME.taste} 枚就把新城鎮的吃的各買一份。換裝看全身加總，到頂的能力再加也不算。`,
   ));
 
   add('## 戰鬥的數量（第 2 項）', '「路上」是真的打了的影子，只走主線的孩子一場也不理。「練習」是手札裡的再次挑戰。', table(['章', '章名', '主線幕', '主線戰', '支線戰（一半／全部）', '鎮上（全部）', '路上（一半／全部）', '練習（一半／全部）', '最長無戰（主線）', '最長無戰（含支線）'], each((i) => {
     const c = main.chapters[i]!, r = range((s) => s.chapter === c.n), f = (x: Run, w: Bout['where']) => fights(x.chapters[i]!, w).length;
     return [c.title.replace(/^.*　/, ''), c.acts, f(main, 'main'), `${f(half, 'side')}／${f(all, 'side')}`, f(all, 'town'), `${f(half, 'road')}／${f(all, 'road')}`, `${f(half, 'practice')}／${f(all, 'practice')}`, gapOf(...r, inMain), gapOf(...r, withSide)];
   })), '跨章計算，每一卷最長連續幾幕沒有戰鬥：', table(['卷', '主線幕', '主線戰', '支線戰', '只算主線', '含支線'], GRADES.map((g) => { const r = range((s) => s.volume === g && s.chapter > 0); return row(GRADE(g), r[1] - r[0], sum(inGrade(main, g).map((c) => fights(c, 'main').length)), sum(inGrade(all, g).map((c) => fights(c, 'side').length)), gapOf(...r, inMain), gapOf(...r, withSide)); })),
-  `國一支線大綱還沒寫的 ${plan.fights.length} 場，照每一條的前置會落在：${lands.map((i, n) => (i < 0 ? `找不到 \`${plan.fights[n]!.after}\`` : `第 ${acts[i]!.chapter} 章第 ${i - range((s) => s.chapter === acts[i]!.chapter)[0] + 1} 幕之後`)).join('、')}。全部寫完，國一最長連續沒有戰鬥是 **${gapOf(...g7, planned)} 幕**。現在最長的 ${gapOf(...g7, withSide)} 幕是${place(hole[0])}到${place(hole[1] - 1)}，還沒寫的有 ${lands.filter((i) => i >= hole[0] - 1 && i < hole[1] - 1).length} 場接得到。`);
+  more ? `國一支線大綱還沒寫的 ${plan.fights.length} 場，照每一條的前置會落在：${lands.map((i, n) => (i < 0 ? `找不到 \`${plan.fights[n]!.after}\`` : `第 ${acts[i]!.chapter} 章第 ${i - range((s) => s.chapter === acts[i]!.chapter)[0] + 1} 幕之後`)).join('、')}。全部寫完，國一最長連續沒有戰鬥是 **${gapOf(...g7, planned)} 幕**。現在最長的 ${gapOf(...g7, withSide)} 幕是${place(hole[0])}到${place(hole[1] - 1)}，還沒寫的有 ${lands.filter((i) => i >= hole[0] - 1 && i < hole[1] - 1).length} 場接得到。` : `國一最長的 ${gapOf(...g7, withSide)} 幕是${place(hole[0])}到${place(hole[1] - 1)}。`);
 
   const size = (g: number, big: boolean) => inGrade(all, g).flatMap((c) => fights(c, 'main', 'side')).filter((b) => b.big === big);
   add('## 戰鬥的難度（第 3 項）', '目標：普通 75%–95%，熟練的也要動腦筋，大傢伙明顯比小的難。每一格是那一章主線戰鬥的「最低–中位」勝率，用孩子走到那裡時真正的等級、龍、氣息、技能與裝備算。', table(['章', ...PLAYS.flatMap((p) => KIDS.map((k) => `${p.name}<br>${k.name}`))], each((i) => PLAYS.flatMap((_, p) => KIDS.map((_, k) => span(fights(of(p, k).chapters[i]!, 'main').map((b) => b.win)))))),
@@ -152,8 +154,9 @@ export function report(runs: readonly Run[], stops: readonly Stop[]): string {
 
   const real = (id: string) => { const i = itemById(id); return i?.kind === 'gear' && !i.curse; }, gear = (r: Run) => [...new Set(r.chapters.flatMap((c) => c.got.map((g) => g.id)).filter(real))], life = (r: Run) => [...r.wore.values()].filter(([, b]) => b < Infinity).map(([a, b]) => b - a);
   const KIND: Record<Item['kind'], string> = { gear: '裝備', food: '食物', decor: '擺設', tool: '用品', material: '材料', keepsake: '見聞' };
-  add('## 裝備與物品（第 6 項）', '普通的孩子。件數依序是主線／支線／撿到／買；加成是身上裝備、套裝與技能合計，依序是只走主線／一半支線／全部都做。', table(['章', ...PLAYS.map((p) => p.name), '劍技', '龍息', '減傷'], each((i) => [...three.map((r) => (['main', 'side', 'chest', 'buy'] as const).map((f) => r.chapters[i]!.got.filter((g) => g.from === f).length).join('／')), ...(['slash', 'breath', 'guard'] as const).map((k) => three.map((r) => pct(r.chapters[i]!.perks[k] ?? 0)).join('／'))])),
-    list(`加成的上限是劍技 ${pct(CAP.slash)}、龍息 ${pct(CAP.breath)}、減傷 ${pct(CAP.guard)}。三種玩法到頂的時間：劍技${three.map((r) => full(r, 'slash')).join('、')}；減傷${three.map((r) => full(r, 'guard')).join('、')}；龍息${three.map((r) => full(r, 'breath')).join('、')}。`,
+  add('## 裝備與物品（第 6 項）', '普通的孩子。件數依序是主線／支線／撿到／買；加成是身上裝備、套裝與技能合計，依序是只走主線／一半支線／全部都做。', table(['章', ...PLAYS.map((p) => p.name), '劍技', '龍息', '減傷', '作答時間'], each((i) => [...three.map((r) => (['main', 'side', 'chest', 'buy'] as const).map((f) => r.chapters[i]!.got.filter((g) => g.from === f).length).join('／')), ...(['slash', 'breath', 'guard', 'time'] as const).map((k) => three.map((r) => pct(r.chapters[i]!.perks[k] ?? 0)).join('／'))])),
+    list(`加成的上限是劍技 ${pct(CAP.slash)}、龍息 ${pct(CAP.breath)}、減傷 ${pct(CAP.guard)}、作答時間 ${pct(CAP.time)}。三種玩法到頂的時間：劍技${three.map((r) => full(r, 'slash')).join('、')}；減傷${three.map((r) => full(r, 'guard')).join('、')}；龍息${three.map((r) => full(r, 'breath')).join('、')}；作答時間${three.map((r) => full(r, 'time')).join('、')}。`,
+      `第六章以後換上的新裝備：${three.map((r) => [...r.wore.values()].filter(([n]) => n >= 6).length).join('、')} 件。`,
       ...three.map((r) => `${r.play.name}：拿到 ${gear(r).length} 件，其中 ${gear(r).filter((id) => !r.wore.has(id)).length} 件從來沒有比身上的好。被換掉的平均穿 ${(sum(life(r)) / Math.max(1, life(r).length)).toFixed(1)} 章。沒有新裝備：${chapters(r.chapters.filter((c) => !c.got.length))}。`),
       `物品共 ${src.items.length} 種：${(Object.keys(KIND) as Item['kind'][]).map((k) => `${KIND[k]} ${src.items.filter((i) => i.kind === k).length}`).join('、')}。找不到任何來源的：${src.lost.map((i) => `${i.name}（\`${i.id}\`）`).join('、') || '沒有'}。`,
       `打贏也不掉材料的對手 ${src.quiet.length} 種：${src.quiet.join('、') || '沒有'}。`),
@@ -161,7 +164,9 @@ export function report(runs: readonly Run[], stops: readonly Stop[]): string {
 
   const seen = sum(all.chapters.map((c) => c.notices)), walk = sum(all.chapters.map((c) => c.seconds.walk));
   add('## 走路與事件（第 7 項）', '主線第一次走到每個城鎮的那一段。「直走」是不搭驛馬、從上一個城鎮走過去的秒數。「最長空白」是連續幾秒路邊沒有看得到的東西。', table(['章', '從', '到', '先搭驛馬到', '走幾秒', '直走', '看得到幾件', '最長空白', '判定'], legs.map((l) => row(short(l.c), l.from, l.to, l.ride ?? '—', Math.round(l.seconds), Math.round(l.direct), l.things, Math.round(l.blank), Math.round(l.blank) > 40 ? '**太空**' : '✓')), false),
-    list(`鎮上最長的一段走 ${Math.round(Math.max(...main.chapters.map((c) => c.townWalk)))} 秒。`, `路上的影子只冒按鈕，不按就會消失：全部都做一共 ${seen} 次，每走十分鐘 ${(seen / (walk / 600)).toFixed(1)} 次，算進全部遊戲時間是每十分鐘 ${(seen / (hours(all) * 6)).toFixed(2)} 次。`, '走路時自動蓋住畫面的事件是 0 次。會自己跳出來的只有前情提要、一卷的結尾、進化完成和出錯。'));
+    list(`鎮上最長的一段走 ${Math.round(Math.max(...main.chapters.map((c) => c.townWalk)))} 秒。`, `路上的影子只冒按鈕，不按就會消失：全部都做一共 ${seen} 次，每走十分鐘 ${(seen / (walk / 600)).toFixed(1)} 次，算進全部遊戲時間是每十分鐘 ${(seen / (hours(all) * 6)).toFixed(2)} 次。`, '走路時自動蓋住畫面的事件是 0 次。會自己跳出來的只有前情提要、一卷的結尾、進化完成和出錯。',
+      `影子的頻率照預設的「偶爾」。打贏影子沒有銅幣、星莓和材料；裡面第一次答對的題目照平常給一枚，全書合計 ${three.map(inShade).join('、')} 枚，經濟表裡另外列成「影子答題」。`,
+      `橋頭第一次喚名會停下來：三種玩法各遇到 ${three.map((r) => spans_(r).length).join('、')} 座，勝率${KIDS.map((k, i) => ` ${k.name} ${pct(Math.min(...spans_(of(2, i)).map((b) => b.win)))}`).join('、')}（最低的一座，全部都做），沒有獎勵。`));
 
   const ratio = (r: Run) => { const o = subjects.map((k) => sum(r.chapters.map((c) => c.asks.battle[k] ?? 0))); return `${sum(o)} 題，${subjects.map((k, i) => `${SUBJECT[k]} ${pct(o[i]! / sum(o))}`).join('、')}`; };
   add('## 題目（第 8 項）', '主線＋一半支線，普通的孩子。「動手」含戰鬥裡與故事裡的；「動手佔幾成」是佔這一章全部題目的比例。', table(['章', '戰鬥題', ...Object.values(SUBJECT), '閱讀題', ...Object.values(LEVEL), '動手', '動手佔幾成'], each((i) => { const c = half.chapters[i]!, a = asks(c), t = told(c), h = c.asks.hand + c.asks.work, part = (n: number | undefined, of: number) => (of ? pct((n ?? 0) / of) : '—'); return [a, ...subjects.map((k) => part(c.asks.battle[k], a)), t, ...levels.map((k) => part(c.asks.story[k], t)), h, part(h, a + t + c.asks.work)]; })),
