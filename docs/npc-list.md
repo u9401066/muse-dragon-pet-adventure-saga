@@ -5411,3 +5411,69 @@
 - 立繪：neutral、smile、surprised
 - 外觀：`a cheerful medieval carter's daughter of nine, round sun-flushed face, two short uneven braids, pale yellow cotton dress under her father's oversized old vest with bulging pockets`
 <!-- 四年級支線 結束 -->
+
+<!-- 六年級支線 書塔 開始 -->
+## 六年級支線的新人物：書塔（6 人，加 1 位只有名字）
+
+### 泰歐 `teo`
+
+〈水桶上要放一片葉子〉〈宿舍的標點會搬家〉〈抄本背面的悄悄話〉。抄寫廳的學徒，名字在主線的工作單上就有。十三歲，男，1.54 公尺。
+- 臉與髮：尖下巴，淺棕色亂髮，左邊眉毛中間斷了一小截
+- 衣著：灰色學徒袍，袖口常常沾著木屑，墨水櫃裡藏過襪子
+- 隨身物：一把刻木頭的小刀，收在木套子裡
+- 姿態與脾氣：愛出主意，主意有一半不能用；做壞了會自己重做
+- 立繪：需要，兩種表情（平常、嚇一跳）
+- 地圖：這一批不上地圖
+- 外觀：`a lively medieval scribe apprentice boy of thirteen, pointed chin, messy light brown hair, a small gap in his left eyebrow, grey apprentice robe with wood shavings on the cuffs, a small sheathed carving knife at his belt`
+
+### 康妮 `connie`
+
+〈宿舍的標點會搬家〉〈替書蓋被子的人〉。學徒宿舍的舍監，規矩牌是她寫的。五十五歲，女，1.63 公尺。
+- 臉與髮：方臉，紅臉頰，鐵灰色頭髮盤成一個緊緊的髻，圓眼鏡推在頭頂上，常常忘記戴
+- 衣著：深綠羊毛長裙，袖子捲到手肘，漿得很硬的白圍裙，腰上一大串鑰匙
+- 隨身物：枕頭一樣厚的舍監日誌
+- 姿態與脾氣：說話大聲，走路帶風；看不清楚也不肯說；知道自己錯了，笑得比誰都大聲
+- 立繪：需要，三種表情（平常、嚇一跳、笑）
+- 地圖：正面立牌一張（先借用 `mona`）
+- 外觀：`a brisk medieval dormitory matron of fifty-five, square face, rosy cheeks, iron-grey hair in a tight bun with round spectacles pushed up on top, dark green wool dress with rolled sleeves, stiff white apron, large ring of keys at her waist, a very thick logbook under one arm`
+
+### 伍德 `wood`
+
+〈十天才准喝一次湯〉。書塔管帳的，也管地窖和借書。六十一歲，男，1.70 公尺。
+- 臉與髮：長臉，鷹鉤鼻，灰頭髮梳得貼在頭上；洗過澡以後蓬得像一朵雲
+- 衣著：黑色長背心，扣子扣到最上面一顆，袖套
+- 隨身物：一本窄窄的帳本，用細繩掛在脖子上
+- 姿態與脾氣：背挺得很直，愛解釋；最喜歡有人來問他
+- 立繪：需要，三種表情（得意、嚇一跳、平常）
+- 地圖：正面立牌一張（先借用 `percy`）
+- 外觀：`an upright medieval bookkeeper of sixty-one, long face, hooked nose, grey hair combed flat, black waistcoat buttoned to the top, linen sleeve guards, a narrow account book hanging from his neck on a cord`
+
+### 卡斯帕 `caspar`
+
+〈替書蓋被子的人〉。書塔守夜的，守了九年，抓過兩隻貓。五十八歲，男，1.88 公尺。
+- 臉與髮：肩膀跟門一樣寬，圓鼻子，褐灰色鬍子編成一條粗辮子
+- 衣著：深褐厚外套，寬皮帶，皮靴很大
+- 隨身物：有罩子的提燈，一根短棍子，鑰匙，哨子
+- 姿態與脾氣：聲音大，膽子小，膝蓋會自己抖；做錯了會照實寫下來
+- 立繪：需要，三種表情（平常、嚇一跳、笑）
+- 地圖：正面立牌一張（先借用 `dugan`）
+- 外觀：`a huge gentle medieval night watchman of fifty-eight, round nose, brown-grey beard in one thick braid, heavy dark brown coat, wide leather belt with a short club, big boots, holding a shuttered lantern`
+
+### 琴恩 `jean`
+
+〈老先生的信十個字錯三個〉。掃落葉的老先生的太太，住在塔門右邊第二間。眼睛幾乎看不見了。七十二歲，女，1.55 公尺。
+- 臉與髮：小小的臉，笑紋很深，白頭髮梳得整整齊齊，編一條細辮子放在肩膀前面
+- 衣著：洗得很軟的淡藍睡衣，肩上披一條毛線披肩
+- 隨身物：床頭一根繩子，拉了外面的小鈴鐺會響
+- 姿態與脾氣：聽腳步就知道來了幾個人；嘴巴不饒人，自己先笑
+- 立繪：需要，兩種表情（平常、笑）；眼睛看著別的方向，不要畫成閉著
+- 地圖：不上地圖
+- 外觀：`a frail cheerful medieval woman of seventy-two sitting up in bed, small face with deep laugh lines, neat white hair in a thin braid over her shoulder, soft pale blue nightgown, knitted shawl, eyes open but not focused on anyone`
+
+### 栽進水桶的飛龍 `parchment-wyvern-blank`
+
+〈海語信寄了三次〉。替書塔送信的羊皮飛龍，跟四年級那一隻不是同一隻，尾巴缺了一角。名字想起來以後叫「送信的羊皮飛龍」（`parchment-wyvern-restored`）。圖沿用 `parchment-wyvern`。
+同一個寫法的還有：〈宿舍的標點會搬家〉走廊裡的空盔甲（`hollow-armor-blank`）、提燈的空盔甲（`hollow-armor-restored`）；〈十天才准喝一次湯〉算錯帳的酒杯小妖（`tankard-imp-blank`）、算對帳的酒杯小妖（`tankard-imp-restored`）；〈抄本背面的悄悄話〉羽筆鷹女（`quill-harpy-restored`，主線〈一百份告示〉的同一位）。
+
+坦西（Tansy）是〈海語信寄了三次〉寫信的女孩，十一歲，住在一片沙洲上，只在信裡出現，不說話，不需要立繪。她自己畫的樣子是兩隻手舉起來，頭髮給風吹成一條線。
+<!-- 六年級支線 書塔 結束 -->

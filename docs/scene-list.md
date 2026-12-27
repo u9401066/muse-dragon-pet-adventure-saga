@@ -2118,6 +2118,29 @@
 | `q6-snow-stall--t01` | 章回頁 | 大雪的早晨，小龍坐在倒扣的木桶上，頭頂積著一團又高又尖的雪，表情很不服氣；孩子坐在旁邊忍著笑，遠處一扇一扇的門打開 | `dragon`、`player`、`shawl-woman`、`fur-hat-man`、`brom` |
 <!-- 六年級支線〈星塔〉 結束 -->
 
+<!-- 六年級支線 書塔 開始 -->
+### 六年級支線：書塔（7 條）
+
+| 節點 | 種類 | 畫面 | 出場 |
+|---|---|---|---|
+| `q6-leaf-on-the-bucket--c04` | 轉折 | 井邊，孩子提著兩桶水走直線，一桶上面漂著洗乾淨的高麗菜葉，一桶沒有；小龍貼著地面看滴下來的水 | `player`、`girl`、`teo`、`dragon` |
+| `q6-moving-commas--t01` | 章回頁 | 夜裡的走廊，舍監靠著牆張嘴打呼，佩里抱著枕頭墊在她脖子後面；空盔甲在走廊盡頭提著小燈，孩子和小龍躲在疊高的棉被後面寫字 | `connie`、`copy-boy`、`hollow-armor`、`lia`、`player`、`dragon` |
+| `q6-moving-commas--t02` | 章回頁 | 早餐的長桌旁，舍監、抱母雞的莉亞、佩里站成一排，小龍排在最後；泰歐張開手，手心裡一片小木片 | `connie`、`lia`、`copy-boy`、`teo`、`veda`、`dragon` |
+| `q6-moving-commas--t03` | 章回頁 | 半夜的規矩牌前，佩里抱著莉亞，莉亞抱著母雞，三個疊在一起伸手掛木片；戴眼鏡的舍監提燈走過來，後面站著空盔甲 | `connie`、`lia`、`copy-boy`、`hollow-armor` |
+| `q6-soup-every-ten-days--a01` | 轉折 | 傍晚的廚房門口，一個學徒用跳的，一個用跑的撞翻凳子，一個在地上滾；桌子中間一鍋冒煙的湯沒有人碰 | `amy`、`veda`、`wood`、`player`、`dragon` |
+| `q6-soup-every-ten-days--d01` | 轉折 | 三個錫杯疊成的小妖坐在湯鍋蓋子前，舉著比自己高的筆；希爾薇用盾牌擋著鍋子 | `tankard-imp`、`sylvie`、`veda`、`player`、`dragon` |
+| `q6-one-line-more--t01` | 章回頁 | 月光下的抄寫廳，長桌底下擠著四個人和一盞有罩子的燈，小龍的尾巴露在外面；桌上的羽筆鷹女倒著頭，從桌邊看他們 | `quill-harpy`、`sylvie`、`apprentice`、`player`、`dragon` |
+| `q6-blankets-for-books--t01` | 章回頁 | 還書間裡，穿毛襪的婦人彎腰替架子上的書蓋毯子，最矮的架子旁放著一盞小燈；樓梯轉角三個頭偷看 | `sitter-liss`、`caspar`、`player`、`dragon` |
+| `q6-blankets-for-books--t05` | 章回頁 | 白天的書架中間，高大的守夜人縮著肩膀踮腳尖走路，地上一堆鑰匙、哨子和小鈴鐺；小龍坐在旁邊當老師 | `caspar`、`player`、`dragon` |
+| `q6-blankets-for-books--t02` | 章回頁 | 抄寫廳有太陽的窗邊，婦人坐在凳子上，手背碰著小龍的額頭，旁邊矮架上一本封面磨破的字書 | `sitter-liss`、`player`、`dragon`、`caspar` |
+| `q6-blankets-for-books--t03` | 章回頁 | 夜裡的矮平臺上躺著兩個小孩和一隻母雞，婦人把毯子的角摺進去；後面的書架都蓋好了一半 | `sitter-liss`、`lia`、`girl`、`caspar`、`player`、`dragon` |
+| `q6-blankets-for-books--t04` | 章回頁 | 門口掛著一盞很矮的燈，莉亞在裡面替母雞蓋毯子；婦人抱著毯子站在半開的門外聽，一隻腳在裡面 | `sitter-liss`、`lia`、`girl` |
+| `q6-draw-a-bean--a01` | 轉折 | 井邊的水桶裡倒插著一條紙摺的尾巴和兩片溼翅膀，水濺得很高，孩子和佩里跑過來 | `parchment-wyvern`、`copy-boy`、`player`、`dragon` |
+| `q6-draw-a-bean--t01` | 章回頁 | 抄寫廳裡，艾咪一邊讀信一邊用袖子擦笑出來的眼淚，信上畫著一排歪歪的豆苗和跳舞的小人；飛龍站在桶子邊上 | `amy`、`copy-boy`、`player`、`parchment-wyvern`、`dragon` |
+| `q6-draw-a-bean--t02` | 章回頁 | 艾咪把信舉在頭上繞著長桌跑，信上畫著開花的豆苗和一個頭髮給風吹直的女孩；桌上一顆胖胖的種子 | `amy`、`copy-boy`、`player`、`parchment-wyvern`、`dragon` |
+| `q6-ten-wrong-words--t01` | 章回頁 | 床邊，老先生把信拿得很遠在念，小龍咬著他的袖子；床上的琴恩臉朝著另外一邊，笑得用手拍被子 | `leaf-sweeper`、`jean`、`apprentice`、`player`、`dragon` |
+<!-- 六年級支線 書塔 結束 -->
+
 ## 3. 戰鬥背景
 
 `assets/battle/<代號>.webp`，1600×900，≤350 KB。下方三分之一是平坦地面，中央留空給人物站，左右放前景。不畫人物與怪物。

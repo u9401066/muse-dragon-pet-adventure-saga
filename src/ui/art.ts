@@ -63,6 +63,8 @@ export const PEOPLE: Readonly<Record<string, string>> = {
   莎妲: 'sada', 蕾妮: 'laney', 德魯: 'drew', 伊娜: 'ina', 瑟芙: 'seve', 奧本: 'auburn',
   寇爾: 'kober', 諾亞: 'noah', 桃樂: 'dolly', 提歐: 'theo',
   敏蒂: 'mindy', 彼得: 'peter', 晾衣繩後的男孩: 'peter', 約瑟: 'joseph', 蘇菲: 'sophie',
+  // 六年級支線：書塔
+  泰歐: 'teo', 康妮: 'connie', 伍德: 'wood', 卡斯帕: 'caspar', 琴恩: 'jean', 走廊裡的空盔甲: 'hollow-armor-blank', 提燈的空盔甲: 'hollow-armor-restored', 算錯帳的酒杯小妖: 'tankard-imp-blank', 算對帳的酒杯小妖: 'tankard-imp-restored', 栽進水桶的飛龍: 'parchment-wyvern-blank', 送信的羊皮飛龍: 'parchment-wyvern-restored', 羽筆鷹女: 'quill-harpy-restored', 掃落葉的老先生: 'leaf-sweeper',
   // 灰渡的人（docs/npc-list.md）；阿石就是洛伊、哈維就是船長，同一個人用同一張臉
   薩羅: 'rope-saro',
   汀娜: 'granny-ink', 赫姆: 'hemm', 尼可: 'nico', 珂拉: 'cora', 埃德: 'edd', 佩格: 'peg', 羅德: 'rhodes', 約恩: 'yorn', 炘妮: 'bread-girl', 莉絲: 'sitter-liss', 葛瑞: 'grinder-grey', 小蘆: 'ribbon-woman', 小八: 'little-eight', 哈維: 'captain',

@@ -272,6 +272,13 @@
     {"n":332,"at":"q6-sign-duty/b06a","en":"Her feet are cold.","zh":"她的腳很冰。","own":true,"w":["feet","腳"],"x":[["hands","手"],["ears","耳朵"],["knees","膝蓋"]]},
     {"n":333,"at":"q6-bronze-rim/e08","en":"I told people to go the wrong way.","zh":"我叫大家走錯的路。","own":true,"w":["wrong","錯的"],"x":[["right","對的"],["short","短的"],["new","新的"]]},
     {"n":334,"at":"q6-snow-stall/c11","en":"The dragon opens the chestnut, and it is burnt.","zh":"小龍打開栗子，是焦的。","own":true,"w":["burnt","焦的"],"x":[["sweet","甜的"],["cold","冷的"],["empty","空的"]]},
-    {"n":335,"at":"q6-two-suppers/a10","en":"Then please tell him that his dinner is still warm.","zh":"那請告訴他，他的晚餐還是熱的。","own":true,"w":["warm","熱的"],"x":[["cold","冷的"],["small","小的"],["salty","鹹的"]]}
+    {"n":335,"at":"q6-two-suppers/a10","en":"Then please tell him that his dinner is still warm.","zh":"那請告訴他，他的晚餐還是熱的。","own":true,"w":["warm","熱的"],"x":[["cold","冷的"],["small","小的"],["salty","鹹的"]]},
+    {"n":360,"at":"q6-blankets-for-books/e07","en":"When I read on my chair, my neck hurts.","zh":"我坐在椅子上看書，脖子會痛。","own":true,"w":["neck","脖子"],"x":[["arm","手臂"],["back","背"],["foot","腳"]]},
+    {"n":361,"at":"q6-draw-a-bean/d01","en":"There is mud on its cover.","zh":"它的封面上有泥巴。","own":true,"w":["mud","泥巴"],"x":[["snow","雪"],["ink","墨水"],["butter","奶油"]]},
+    {"n":362,"at":"q6-leaf-on-the-bucket/c09","en":"I want to carry water too!","zh":"我也要提水！","own":true,"w":["water","水"],"x":[["milk","牛奶"],["soup","湯"],["flour","麵粉"]]},
+    {"n":363,"at":"q6-moving-commas/a04","en":"There are feathers in every bowl.","zh":"每個碗裡都有羽毛。","own":true,"w":["feathers","羽毛"],"x":[["chestnuts","栗子"],["beans","豆子"],["apples","蘋果"]]},
+    {"n":364,"at":"q6-one-line-more/c01","en":"Its tail is still outside.","zh":"牠的尾巴還在外面。","own":true,"w":["tail","尾巴"],"x":[["nose","鼻子"],["foot","腳"],["head","頭"]]},
+    {"n":365,"at":"q6-soup-every-ten-days/d15","en":"They all have two bowls of soup.","zh":"他們每個人都喝了兩碗湯。","own":true,"w":["soup","湯"],"x":[["tea","茶"],["milk","牛奶"],["water","水"]]},
+    {"n":366,"at":"q6-ten-wrong-words/b03","en":"You turn the letter over.","zh":"你把信翻過來。","own":true,"w":["letter","信"],"x":[["plate","盤子"],["box","盒子"],["book","書"]]}
   ]
 }
