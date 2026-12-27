@@ -42,11 +42,11 @@ export function departure(z: Zone, p: Pick<Progress, 'story'>) {
 
 /** 一個地方同時進行（等人接或已接下）的支線上限。再多，孩子就不知道該先找誰 */
 export const AT_ONCE = 4;
-/** 只快取劇本不變的先決條件與深度。圖包換了陣列就重算，玩家進度每次重讀。 */
-const offerIndex = new WeakMap<readonly Quest[], Map<Quest, { needs: string[]; depth: number }>>();
+/** 只快取劇本不變的先決條件與深度，玩家進度每次重讀。走到新的地方，圖包會把任務加進同一個陣列，所以件數變了就重算。 */
+const offerIndex = new WeakMap<readonly Quest[], { count: number; ranks: Map<Quest, { needs: string[]; depth: number }> }>();
 function offersOf(quests: readonly Quest[]) {
   const ready = offerIndex.get(quests);
-  if (ready) return ready;
+  if (ready?.count === quests.length) return ready.ranks;
   const all = new Map(quests.map(q => [q.questId, q]));
   const byQuest = new Map<Quest, { needs: string[]; depth: number }>();
   function rank(q: Quest): number {
@@ -58,7 +58,7 @@ function offersOf(quests: readonly Quest[]) {
     return depth;
   }
   for (const q of quests) if (q.thread !== 'main') rank(q);
-  offerIndex.set(quests, byQuest);
+  offerIndex.set(quests, { count: quests.length, ranks: byQuest });
   return byQuest;
 }
 /**
