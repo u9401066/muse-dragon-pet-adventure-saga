@@ -1,5 +1,5 @@
 {
-  "placed": ["g3-1", "g3-2", "g5-1", "g3-3", "g5-2", "g5-3", "g3-4", "g5-4", "g4-1", "g4-2", "g4-3", "g4-4", "g6-1", "g6-2", "g6-3", "g6-4"],
+  "placed": ["g3-1", "g3-2", "g5-1", "g3-3", "g5-2", "g5-3", "g3-4", "g5-4", "g4-1", "g4-2", "g4-3", "g4-4", "g6-1", "g6-2", "g6-3", "g6-4", "g7-1", "g7-2", "g7-3", "g7-4"],
   "foes": {
     "stone-ox": "ox-hoof-flint",
     "parchment-wyvern": "wyvern-wing-trim",
@@ -32,7 +32,12 @@
     "quill-harpy": "harpy-quill-tip",
     "barnacle-knight": "knights-barnacle",
     "tide-choir": "late-beat-shell",
-    "last-footprint": "boot-heel-iron"
+    "last-footprint": "boot-heel-iron",
+    "pass-latch": "gate-bar-chip",
+    "absent-slip": "blank-slip-margin",
+    "door-keeper": "stiff-hinge-pin",
+    "nodding-gavel": "gavel-worn-pad",
+    "leaning-wall": "two-house-mortar"
   },
   "endings": {
     "q3-afraid-of-dark": ["green-dot"],
@@ -155,7 +160,45 @@
     "q6-ten-steps-a-day": ["one-notch-stick"],
     "q6-boots-for-spring": ["boot-loan-slip"],
     "q6-one-old-plank": ["good-enough-rubbing", "table-leg-plank"],
-    "q6-seven-harbour-cup": ["harvey-gray-stone"]
+    "q6-seven-harbour-cup": ["harvey-gray-stone"],
+    "q7-robbie-age": ["robby-star-tag"],
+    "q7-kids-watch": ["stake-ten-crest"],
+    "m7-half-name": ["three-holes-belt"],
+    "m7-count-yourselves": ["always-counting-helm"],
+    "q7-thirty-five-lines": ["joined-name-slips"],
+    "m7-little-boats": ["first-year-sweater"],
+    "q7-half-cloth": ["fifteenth-sweater-yarn"],
+    "q7-first-flour": ["hot-loaf-gloves"],
+    "m7-lamp-log": ["hundred-knot-belt"],
+    "q7-magpie-scale": ["magpie-letter-crest"],
+    "m7-read-doors": ["knocking-shield"],
+    "q7-three-hearths": ["lowest-hearth-ash"],
+    "q7-boathouse": ["three-carpenters-curls"],
+    "q7-missing-pot": ["ladder-door-board"],
+    "m7-late-ferry": ["coras-wick-jar"],
+    "q7-last-letter-first": ["eighteen-times-note"],
+    "q7-between-wells": ["no-soup-notice"],
+    "q7-call-me-raya": ["last-jar-button"],
+    "q7-ferry-calendar": ["duck-day-calendar"],
+    "q7-joyi-smith": ["left-bent-blade"],
+    "q7-goose-in-line": ["goose-collar-cape"],
+    "m7-dragon-recites": ["oath-day-sword"],
+    "q7-kober-meal": ["next-watch-ring"],
+    "m7-ask-everything": ["supper-question-token"],
+    "q7-lords-dishes": ["finally-broken-cup"],
+    "q7-forty-seven-whys": ["cyrus-spoiled-sheet"],
+    "q7-comma-test": ["shoe-folded-test"],
+    "q7-hammo-stairs": ["hammo-measuring-cord"],
+    "q7-second-lamplighter": ["dead-end-lamp-wick"],
+    "ch-g7-wind-from-east": ["name-calling-ring"],
+    "m7-road-signs-back": ["crossroad-hoof-mud"],
+    "m7-empty-seat": ["six-trips-vest", "dented-pot-flake"],
+    "q7-dog-roll": ["dog-captain-bell"],
+    "q7-white-sheet": ["collar-word-cape"],
+    "m7-open-granary": ["redrawn-name-chalk"],
+    "q7-twelve-thousand": ["red-hat-on-curtain"],
+    "q7-three-lulus": ["crooked-collar-label"],
+    "q7-pear-refugee": ["smell-of-home-jar"]
   },
   "spots": {
     "crossroads-inn": {"old-wheel": "mill-watch-ring", "cairn": "mill-watch-blade", "hall-hearth": "ember-poker-blade", "stable-sacks": "oat-sack-cape", "dead-tree": "look-back-helm"},
@@ -176,6 +219,11 @@
     "scale-tower": {"old-books": "recount-beads", "peg-sacks": "sack-tie-rag", "straw-heap": "comb-two-teeth"},
     "star-tower": {"market-stone": "cinch-belt", "wind-bells": "worn-bell-clapper"},
     "book-tower": {"copy-desk-b": "nodding-crest", "ink-well": "ink-well-chip"},
-    "road-tower": {"sentry-lamp": "only-forward-sword"}
+    "road-tower": {"sentry-lamp": "only-forward-sword"},
+    "pear-pass": {"gate-tower": "nothing-happened-page", "pass-cairn": "potsellers-stone", "camp-list": "roll-call-fish"},
+    "late-pear": {"weaver-house": "behind-door-hat", "sheep-pen": "one-word-bell", "second-inn": "no-pears-menu", "village-school": "school-late-book"},
+    "greyford": {"wash-line7": "eighteen-year-coat", "town-stone": "late-knight-badge", "quay-boat": "last-year-reed-plume", "ferry-post": "one-more-stroke-chip", "bread-window": "bread-crust-cloth"},
+    "everlight-tower": {"east-gate7": "every-spring-gloves", "ask-line": "queueing-boots", "court-school": "eraser-chalk-dust", "square-well7": "next-door-spoon", "bran-chair": "bran-chair-cloth"},
+    "tower-square": {"last-tower": "chair-arm-shield", "sleep-tents": "waiting-by-door-boots", "last-east-gate": "east-wind-seeds", "last-well": "xiaohe-name-board", "soup-line": "two-left-shoes", "last-slip": "do-not-know-slip", "stone-measure": "measure-ox-spoon"}
   }
 }

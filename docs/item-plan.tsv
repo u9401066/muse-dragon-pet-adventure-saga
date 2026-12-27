@@ -415,9 +415,9 @@ g6-4-23	6	潮塔・路塔	keepsake		尋得
 g6-4-24	6	潮塔・路塔	keepsake		尋得					
 g6-4-25	6	潮塔・路塔	keepsake		尋得					
 g6-4-26	6	潮塔・路塔	keepsake		尋得					
-g7-1-01	7	灰渡外緣	gear	weapon	商店	slash	0.2	300		
-g7-1-02	7	灰渡外緣	gear	gloves	商店	slash	0.08	140		
-g7-1-03	7	灰渡外緣	gear	ring	商店	time	0.08	180		
+g7-1-01	7	灰渡外緣	gear	weapon	商店	slash	0.2	450		
+g7-1-02	7	灰渡外緣	gear	gloves	商店	slash	0.08	210		
+g7-1-03	7	灰渡外緣	gear	ring	商店	time	0.08	270		
 g7-1-04	7	灰渡外緣	gear	charm	尋得	stars	1			
 g7-1-05	7	灰渡外緣	gear	crest	尋得	sight	0.1			
 g7-1-06	7	灰渡外緣	gear	helm	套裝	time	0.12		road-7	
@@ -426,13 +426,13 @@ g7-1-08	7	灰渡外緣	gear	bell	套裝	berry	1		wing-7
 g7-1-09	7	灰渡外緣	gear	helm	詛咒	time	0.17			
 g7-1-10	7	灰渡外緣	material		復名後掉落					
 g7-1-11	7	灰渡外緣	material		復名後掉落					
-g7-1-12	7	灰渡外緣	material		尋得					
+g7-1-12	7	灰渡外緣	material		復名後掉落					
 g7-1-13	7	灰渡外緣	food		商店			16		
 g7-1-14	7	灰渡外緣	food		商店			22		
 g7-1-15	7	灰渡外緣	food		商店			30		
-g7-1-16	7	灰渡外緣	decor		商店			140		
-g7-1-17	7	灰渡外緣	decor		商店			200		
-g7-1-18	7	灰渡外緣	decor		商店			300		
+g7-1-16	7	灰渡外緣	decor		商店			210		
+g7-1-17	7	灰渡外緣	decor		商店			300		
+g7-1-18	7	灰渡外緣	decor		商店			450		
 g7-1-19	7	灰渡外緣	keepsake		尋得					
 g7-1-20	7	灰渡外緣	keepsake		尋得					
 g7-1-21	7	灰渡外緣	keepsake		尋得					
@@ -441,24 +441,24 @@ g7-1-23	7	灰渡外緣	keepsake		尋得
 g7-1-24	7	灰渡外緣	keepsake		尋得					
 g7-1-25	7	灰渡外緣	keepsake		尋得					
 g7-1-26	7	灰渡外緣	keepsake		尋得					
-g7-2-01	7	灰渡鎮上	gear	shield	商店	guard	0.2	280		
-g7-2-02	7	灰渡鎮上	gear	boots	商店	pace	0.15	150		
-g7-2-03	7	灰渡鎮上	gear	cape	商店	breath	0.15	220		
+g7-2-01	7	灰渡鎮上	gear	shield	商店	guard	0.2	420		
+g7-2-02	7	灰渡鎮上	gear	boots	商店	pace	0.15	230		
+g7-2-03	7	灰渡鎮上	gear	cape	商店	breath	0.15	330		
 g7-2-04	7	灰渡鎮上	gear	gloves	尋得	berry	1			
 g7-2-05	7	灰渡鎮上	gear	belt	尋得	time	0.06			
 g7-2-06	7	灰渡鎮上	gear	armor	套裝	guard	0.1		road-7	
 g7-2-07	7	灰渡鎮上	gear	charm	套裝	sight	0.2		arms-7	
 g7-2-08	7	灰渡鎮上	gear	crest	套裝	breath	0.08		wing-7	
 g7-2-09	7	灰渡鎮上	gear	shield	詛咒	guard	0.2			
-g7-2-10	7	灰渡鎮上	material		復名後掉落					
-g7-2-11	7	灰渡鎮上	material		復名後掉落					
+g7-2-10	7	灰渡鎮上	material		尋得					
+g7-2-11	7	灰渡鎮上	material		尋得					
 g7-2-12	7	灰渡鎮上	material		尋得					
 g7-2-13	7	灰渡鎮上	food		商店			16		
 g7-2-14	7	灰渡鎮上	food		商店			22		
 g7-2-15	7	灰渡鎮上	food		商店			30		
-g7-2-16	7	灰渡鎮上	decor		商店			140		
-g7-2-17	7	灰渡鎮上	decor		商店			200		
-g7-2-18	7	灰渡鎮上	decor		商店			300		
+g7-2-16	7	灰渡鎮上	decor		商店			210		
+g7-2-17	7	灰渡鎮上	decor		商店			300		
+g7-2-18	7	灰渡鎮上	decor		商店			450		
 g7-2-19	7	灰渡鎮上	keepsake		尋得					
 g7-2-20	7	灰渡鎮上	keepsake		尋得					
 g7-2-21	7	灰渡鎮上	keepsake		尋得					
@@ -467,9 +467,9 @@ g7-2-23	7	灰渡鎮上	keepsake		尋得
 g7-2-24	7	灰渡鎮上	keepsake		尋得					
 g7-2-25	7	灰渡鎮上	keepsake		尋得					
 g7-2-26	7	灰渡鎮上	keepsake		尋得					
-g7-3-01	7	長明塔	gear	helm	商店	time	0.12	180		
-g7-3-02	7	長明塔	gear	belt	商店	guard	0.05	120		
-g7-3-03	7	長明塔	gear	bell	商店	berry	1	260		
+g7-3-01	7	長明塔	gear	helm	商店	time	0.12	270		
+g7-3-02	7	長明塔	gear	belt	商店	guard	0.05	180		
+g7-3-03	7	長明塔	gear	bell	商店	berry	1	390		
 g7-3-04	7	長明塔	gear	weapon	尋得	breath	0.08			
 g7-3-05	7	長明塔	gear	cape	尋得	guard	0.05			
 g7-3-06	7	長明塔	gear	weapon	套裝	slash	0.2		arms-7	
@@ -482,9 +482,9 @@ g7-3-12	7	長明塔	material		尋得
 g7-3-13	7	長明塔	food		商店			16		
 g7-3-14	7	長明塔	food		商店			22		
 g7-3-15	7	長明塔	food		商店			30		
-g7-3-16	7	長明塔	decor		商店			140		
-g7-3-17	7	長明塔	decor		商店			200		
-g7-3-18	7	長明塔	decor		商店			300		
+g7-3-16	7	長明塔	decor		商店			210		
+g7-3-17	7	長明塔	decor		商店			300		
+g7-3-18	7	長明塔	decor		商店			450		
 g7-3-19	7	長明塔	keepsake		尋得					
 g7-3-20	7	長明塔	keepsake		尋得					
 g7-3-21	7	長明塔	keepsake		尋得					
@@ -493,24 +493,24 @@ g7-3-23	7	長明塔	keepsake		尋得
 g7-3-24	7	長明塔	keepsake		尋得					
 g7-3-25	7	長明塔	keepsake		尋得					
 g7-3-26	7	長明塔	keepsake		尋得					
-g7-4-01	7	寫回那一頁	gear	armor	商店	guard	0.1	260		
-g7-4-02	7	寫回那一頁	gear	charm	商店	sight	0.2	200		
-g7-4-03	7	寫回那一頁	gear	crest	商店	breath	0.08	160		
+g7-4-01	7	寫回那一頁	gear	armor	商店	guard	0.1	390		
+g7-4-02	7	寫回那一頁	gear	charm	商店	sight	0.2	300		
+g7-4-03	7	寫回那一頁	gear	crest	商店	breath	0.08	240		
 g7-4-04	7	寫回那一頁	gear	armor	尋得	pace	0.06			
 g7-4-05	7	寫回那一頁	gear	bell	尋得	stars	1			
 g7-4-06	7	寫回那一頁	gear	shield	套裝	guard	0.2		arms-7	
 g7-4-07	7	寫回那一頁	gear	boots	套裝	pace	0.15		road-7	
 g7-4-08	7	寫回那一頁	gear	cape	套裝	breath	0.15		wing-7	
 g7-4-09	7	寫回那一頁	gear	ring	詛咒	time	0.11			
-g7-4-10	7	寫回那一頁	material		復名後掉落					
-g7-4-11	7	寫回那一頁	material		復名後掉落					
+g7-4-10	7	寫回那一頁	material		尋得					
+g7-4-11	7	寫回那一頁	material		尋得					
 g7-4-12	7	寫回那一頁	material		尋得					
 g7-4-13	7	寫回那一頁	food		商店			16		
 g7-4-14	7	寫回那一頁	food		商店			22		
 g7-4-15	7	寫回那一頁	food		商店			30		
-g7-4-16	7	寫回那一頁	decor		商店			140		
-g7-4-17	7	寫回那一頁	decor		商店			200		
-g7-4-18	7	寫回那一頁	decor		商店			300		
+g7-4-16	7	寫回那一頁	decor		商店			210		
+g7-4-17	7	寫回那一頁	decor		商店			300		
+g7-4-18	7	寫回那一頁	decor		商店			450		
 g7-4-19	7	寫回那一頁	keepsake		尋得					
 g7-4-20	7	寫回那一頁	keepsake		尋得					
 g7-4-21	7	寫回那一頁	keepsake		尋得					

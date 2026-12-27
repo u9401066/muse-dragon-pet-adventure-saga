@@ -63,6 +63,13 @@ function Overlays({ play, save }: { play: Play; save: SaveData }) {
   const { shelf: { act }, notice: { cheer, ready }, walk: { world, where, zone, travel }, trip, battle, pages: { turn }, aims, overlay: o, show } = play;
   const close = () => show(null);
   switch (o?.kind) {
+    case 'bridge': return <section className="sheet low">
+      <h2>橋頭的空石牌</h2>
+      <p>守橋人指著石牌。「從前過橋的人，都會念一遍橋名。你看，連最後一個字也淡了。」</p>
+      <p className="soft">替這座橋喚回名字，往後就能自由通行。</p>
+      <div className="row"><button type="button" className="quiet" onClick={close}>先回岸上</button>
+        <button type="button" className="go" onClick={() => battle.fight({ bridge:o.bridge, foe:'bridge-colossus', object:null, next:null, script:null })}>替橋喚名</button></div>
+    </section>;
     case 'wayside': return <Lookout key={o.id} id={o.id} onClose={() => { act({ type: 'flag', flag: lookedAt(o.id) }); close(); }} />;
     case 'plot': return <PlotSheet zone={trip.view(zone)} save={save} act={(a) => { const r = act(a); if (a.type !== 'plant') cheer(r.gains); trip.redress(); return !r.refused; }} onClose={close} />;
     case 'stone': return <StoneSheet stone={stoneAt(zone.id)!} save={save} act={act} onClose={close} />;

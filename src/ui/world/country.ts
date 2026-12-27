@@ -1,3 +1,4 @@
+import { decks } from '../../../assets/map/crossings070/deck.ts';
 import { lettered, mapFont } from '../../../assets/map/lettering.ts';
 import { TownPaths } from '../../../assets/map/footpaths/paths.ts';
 import { prepareTerrace, takeTerrace, terrace } from '../../../assets/map/watch050/terrace.ts';
@@ -40,7 +41,7 @@ const S = SCALE, widths: Readonly<Record<string, number>> = scaleTable;
 /** 路邊故事的牌子 */
 export interface Tale { region: number; fork: number; title: string; done: boolean }
 /** 大道旁走近就能讀的東西。痕跡用 sprite（立牌）；觀察牌用 view，圖擺在路外，at 仍是路上讀得到的位置 */
-export interface Mark { id: string; at: readonly [number, number]; sprite?: string; view?: { url: string; at: readonly [number, number]; tall: number | null } }
+export interface Mark { id: string; reach?: number | undefined; at: readonly [number, number]; sprite?: string; view?: { url: string; at: readonly [number, number]; tall: number | null } }
 interface Fixture { /** 地圖物件的立牌（world/props.ts） */ sheet?: Sheet; key: string; url: string; x: number; y: number; /** 指定寬度；沒有時照門的高度換算 */ width?: number; label?: () => string; main?: boolean; resident?: boolean; gate?: Gate; /** 觀察牌：幾公尺高，null 是裱在木牌上。前面的樹要讓開 */ tall?: number | null }
 interface Landmark { court?: ReturnType<typeof terrace>; parts: Phaser.GameObjects.GameObject[]; img: Image; shade?: Image; name?: Phaser.GameObjects.Text; rise: number }
 
@@ -147,14 +148,21 @@ export class Country {
       const tree = art[key];
       if (tree?.height) this.span = Math.max(this.span, 122 * tree.width / tree.height + 8);
     }
-    // 橋面與欄杆不再縮進地板。橋在水光上、行人下，過岸後也不會切換貼圖。
+    // 遠側與橋板壓在腳下，近側欄杆在隊伍前。長短沿河岸量，寬度保持固定。
     for (const {x,y,angle,span} of this.ground.crossings) {
-      const deck = this.ground.bridge(x,angle);
-      if (!scene.textures.exists(deck.key)) {
-        fixedCanvas(scene.textures, deck.key, deck.paint!());
-        this.own(deck.key);
+      const turn = Math.atan2(Math.sin(angle),Math.cos(angle));
+      const a = Math.abs(turn)>Math.PI/2 ? turn-Math.sign(turn)*Math.PI : turn;
+      const stone = Math.abs(a)<.25, key = stone?'arch-span':'wood-span';
+      const picture = art[stone?'stone-bridge':'footbridge'] ?? art[stone?'footbridge':'stone-bridge'] ?? art['ground-cobble'] ?? art['ground-dirt']!;
+      if (!scene.textures.exists(key)) {
+        const deck = decks(picture,stone);
+        fixedCanvas(scene.textures,key,deck.base);
+        fixedCanvas(scene.textures,key+'-rail',deck.rail);
+        this.own(key); this.own(key+'-rail');
       }
-      scene.add.image(x,y,deck.key).setOrigin(.5,deck.foot).setRotation(deck.angle).setScale(deck.scale * span / deck.length,deck.scale).setDepth(-7);
+      const scale = (span+12)/(stone?430:410);
+      scene.add.image(x,y,key).setRotation(a).setScale(scale,.5).setDepth(-7);
+      if (Math.abs(a)<1.12) scene.add.image(x,y,key+'-rail').setRotation(a).setScale(scale,.5).setDepth(y+span/2+50);
     }
     this.settle();
     for (const s of realm.spots) {

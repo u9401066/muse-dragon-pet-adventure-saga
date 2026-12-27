@@ -15,6 +15,10 @@ import g61 from './g6-1.json';
 import g62 from './g6-2.json';
 import g63 from './g6-3.json';
 import g64 from './g6-4.json';
+import g71 from './g7-1.json';
+import g72 from './g7-2.json';
+import g73 from './g7-3.json';
+import g74 from './g7-4.json';
 import s31 from './s3-1.json';
 import s51 from './s5-1.json';
 export const files: readonly unknown[] = [
@@ -34,6 +38,10 @@ export const files: readonly unknown[] = [
   g62,
   g63,
   g64,
+  g71,
+  g72,
+  g73,
+  g74,
   s31,
   s51,
 ];

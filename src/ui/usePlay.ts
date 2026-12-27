@@ -1,8 +1,10 @@
+import { flagOf, passage } from '../../assets/map/crossings070/bridges.ts';
 /** 一本打開的書怎麼接起來：存檔、提示、走路、進出地區、故事、戰鬥、面板。先接的不必知道後接的；畫面在 App.tsx */
 import { storyTerm } from '../../assets/map/daylight/calendar.ts';
 import { sun } from '../../assets/map/daylight/sun.ts';
 import { folkFiles, quests, scripts, traceFiles, zones } from './content.ts';
 import { useLayoutEffect, useMemo, useState } from 'react';
+import { absent } from '../engine/company.ts';
 import type { Backend } from '../save/book.ts';
 import { aimsOf } from './aims.ts';
 import { coverOf } from './cover.ts';
@@ -35,6 +37,20 @@ export function usePlay(given: Backend | undefined) {
   const trip = useTravel({ walk, shelf, notice, aims, overlay, show }), { mark, goZone, fetchZone } = trip;
   const story = useStory({ shelf, notice, aims, free: trip.free, place: walk.place?.name, show }), { stand, resume } = story;
   const battle = useBattle({ world, stage, book, zone, at, road, act, tell, mark, show, goZone, fetchZone, ready, stand, resume });
+  useLayoutEffect(() => {
+    let pending = false;
+    // 橋頭問一次橋名，喚回來以後永遠雙向通行。還沒贏過第一場的孩子先放行，不讓守橋人搶在教學戰前面；
+    // 小龍躺著的時候沒辦法喚名，也先放行，免得過不了橋。這兩種情形都不記，下次過橋再問。
+    passage.allow = (b) => {
+      const save = book.current?.save;
+      if (!save) return false;
+      const { flags, restored } = save.progress;
+      if (flags.includes(flagOf(b)) || !restored.length || absent('dragon', save.progress)) return true;
+      if (!pending && !overlay) { pending = true; show({ kind: 'bridge', bridge: b }); }
+      return false;
+    };
+    return () => { delete passage.allow; };
+  }, [book, overlay]);
   useAmbience({ walk, save, overlay, stand });
   const cover = coverOf({ shelf, notice, walk, trip, resume, show }), pages = pagesOf({ shelf, walk, trip, overlay, show });
   /** 翻開電子小說。閱讀器另外一包，按了才下載 */

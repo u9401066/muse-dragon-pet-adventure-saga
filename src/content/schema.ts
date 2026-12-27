@@ -756,7 +756,9 @@ export const waysideFileSchema = z.object({ waysides: z.array(z.object({
   tall: z.number().positive().nullable(),
   /** 走近時讀到的字，不出現臺灣的真實地名；note 是讀完後的手札小註，source 給審稿看 */
   look: z.string().min(1).max(120), note: z.string().min(1).max(120), source: z.string().url(),
-})).min(1) });
+})).min(1),
+/** 出版過、後來從路上撤下的。地圖不再擺，以前看過的人手札裡還翻得到 */
+past: z.array(z.object({ id: z.string().regex(/^[a-z0-9-]+$/), name: z.string().min(1).max(10), look: z.string().min(1).max(120), note: z.string().min(1).max(120), source: z.string().url() })) });
 export type Wayside = z.infer<typeof waysideFileSchema>['waysides'][number];
 
 // ── 長路上的路邊故事（docs/long-roads.md）──────────────────────

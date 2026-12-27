@@ -1,3 +1,4 @@
+import { visits } from '../assets/maps/ways070/visits.ts';
 import { catalog } from '../assets/map/rooms069/catalog.ts';
 import { groupChapters } from '../assets/runtime/capacity/chapters.ts';
 import { addArtGroups } from '../assets/runtime/capacity/groups.ts';
@@ -11,7 +12,7 @@ import '../src/ui/packs-all.ts';
 import { roadTales } from '../src/content/catalog.ts';
 import { crops, folkAt, plotAt, traceFiles, itemById, kingdom, quests, zones } from '../src/ui/content.ts';
 import { SKILL_ART, STATION, WAYSIDE } from '../src/ui/art-list.ts';
-import { markObject, roadTraces, stations, waysides } from '../src/ui/realm.ts';
+import { markObject, past, roadTraces, stations, waysides } from '../src/ui/realm.ts';
 import { roadFile, roadKeys } from '../src/ui/road/art.ts';
 import { LAND_ART } from '../src/ui/world/land-art.ts';
 import { COMPANIONS } from '../src/ui/avatars.ts';
@@ -119,7 +120,9 @@ export function artPacks(): Record<string, string[]> {
     if (file) put(suffix === '-stamp' ? 'wood-stamps' : 'stations-' + s.region, resolve(file));
   }
   // 觀察牌：十張不大，跟著同一區的大道走，不必下載整區小站
+  for (const v of visits) put('visits-' + v.region, resolve(v.url));
   for (const w of waysides) put('wayside-' + w.region, resolve(WAYSIDE[w.id]!));
+  for (const w of past) put('wayside-past', resolve(WAYSIDE[w.id]!));
   addArtGroups(put);
   groupChapters(out);
   // 長路：沒有被別的包收走的圖，只有一條路用的跟著那條路，其餘放一包

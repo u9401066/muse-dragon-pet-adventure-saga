@@ -383,34 +383,4 @@ export class Ground {
       g.fillStyle = t(3) < 0.4 ? '#183f4e4c' : '#f0fff758'; g.fillRect(x - 6, y, 1 + t(4) * 12, 0.4 + t(5) * 1.1); if (t(6) > 0.9) g.fillRect(x - 2, y + 3, 1 + 8 * t(7), 0.7);
     });
   }
-  /** 東西向保留原畫比例。南北向的木橋只生成三種 2 倍密度的紋理，計入貼圖快取。 */
-  bridge(x: number, angle: number) {
-    const long = 2 * (HALF.river * S + 50);
-    while (angle > PI/2) angle -= PI;
-    while (angle < -PI/2) angle += PI;
-    const key = abs(angle)<.25 ? 'stone-bridge' : 'rope-bridge';
-    const img = this.art[key];
-    if (abs(angle)<.62 && img?.naturalWidth)
-      return { key:'land-'+key, length:long, scale:long/img.width, foot:.52, angle };
-    const variant = Math.abs(floor(x)) % 3;
-    return { key:'plank-span-'+variant, length:long, scale:.5, foot:.5, angle, paint: () => {
-      const el = document.createElement('canvas'); el.width = 456; el.height = 224;
-      const g = el.getContext('2d')!;
-      g.translate(228,112); g.scale(2,2);
-      this.planks(g,variant,long);
-      return el;
-    }};
-  }
-
-  private planks(g: Paint, x:number, long:number) {
-    // 南北向的橋沒有側面可看，直接鋪木板
-    const half = HALF.road * S + 3; g.fillStyle = '#1f150c66'; g.fillRect(-long / 2 + 5, -half + 7, long, half * 2);
-    for (let k = -long / 2; k < long / 2; k += 11) { const n = sample(floor(k), floor(x), 3); g.fillStyle = ['#8d6a42', '#a07a4c', '#7d5c38', '#94703f'][floor(n * 4)]!; g.fillRect(k, -half, 10, half * 2); g.fillStyle = '#ffe7b52e'; g.fillRect(k, -half, 2, half * 2); g.fillStyle = '#3a26142e'; g.fillRect(k + 9, -half, 1.5, half * 2); }
-    const wood = this.art['rope-bridge'];
-    if (wood?.naturalWidth) {
-      g.save(); g.globalAlpha=.88;
-      g.drawImage(wood,32,32,242,60,-long/2,-half,long,half*2); g.restore();
-    }
-    for (const d of [-1, 1]) { g.fillStyle = '#5b4227'; g.fillRect(-long / 2 - 3, d * half - 4, long + 6, 8); g.fillStyle = '#c49a62'; g.fillRect(-long / 2 - 3, d * half - 4, long + 6, 2.4); for (let k = -1; k <= 1; k++) { g.fillStyle = '#4a3520'; g.fillRect((k * long) / 2 - 5, d * half - 8, 10, 16); g.fillStyle = '#b48a55'; g.fillRect((k * long) / 2 - 5, d * half - 8, 10, 3); } }
-  }
 }

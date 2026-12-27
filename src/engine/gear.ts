@@ -8,7 +8,7 @@ export type Perks = Record<Perk['kind'], number>;
 export const NO_PERKS: Perks = { slash: 0, breath: 0, guard: 0, time: 0, pace: 0, sight: 0, stars: 0, hint: 0, berry: 0 };
 
 /** 全身加總的上限（docs/item-plan.md） */
-export const CAP: Perks = { slash: 0.4, breath: 0.4, guard: 0.35, time: 0.4, pace: 0.35, sight: 0.5, stars: 2, hint: 2, berry: 2 };
+export const CAP: Perks = { slash: 0.4, breath: 0.4, guard: 0.35, time: 0.6, pace: 0.35, sight: 0.5, stars: 2, hint: 2, berry: 2 };
 
 /** 只算對應欄位。讀取舊檔時，同一件裝備即使誤留在另一格，也不能重複計入套裝。 */
 function wornGear(equipment: SaveData['equipment'], item: (id: string) => Item | undefined): Gear[] {
@@ -33,10 +33,14 @@ export function perksOf(equipment: SaveData['equipment'], item: (id: string) => 
   return sum;
 }
 
-/** 路砧（docs/forge.md）：第一次打磨、第二次刻銘。只加強百分比的能力，不會失敗，也不會弄壞 */
-export const FORGE = [{ name: '打磨', materials: 2, coins: 20 }, { name: '刻銘', materials: 4, coins: 60 }] as const;
+/** 路砧（docs/forge.md）：第一次打磨、第二次刻銘，四、六年級和國一的裝備料子厚，還能再鑲邊。只加強百分比的能力，不會失敗，也不會弄壞 */
+export const FORGE = [{ name: '打磨', materials: 2, coins: 20 }, { name: '刻銘', materials: 4, coins: 60 }, { name: '鑲邊', materials: 6, coins: 200 }] as const;
 const WHOLE: readonly Perk['kind'][] = ['stars', 'hint', 'berry'];
 export const forgeable = (i: Item | undefined): i is Gear => i?.kind === 'gear' && !WHOLE.includes(i.perk.kind);
+/** 這一件最多可以打幾次 */
+export const forgeMax = (i: Gear): number => /^g[467]-/.test(i.plan ?? '') ? 3 : 2;
+/** 下一次要什麼；已經是最好的樣子就沒有 */
+export const forgeNext = (i: Gear, times: number): typeof FORGE[number] | undefined => times < forgeMax(i) ? FORGE[times] : undefined;
 /** 每一次加原本的四分之一，至少 1% */
 const step = (amount: number): number => Math.max(0.01, Math.round(amount * 25) / 100);
 /** 打過之後的樣子；沒打過就是原本那件 */

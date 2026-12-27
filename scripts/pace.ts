@@ -6,14 +6,16 @@
  */
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { RoadWatch } from '../assets/battle/encounters/road.ts';
+import { flagOf, onBridge, townBridge, type Crossing } from '../assets/map/crossings070/bridges.ts';
+import { visits } from '../assets/maps/ways070/visits.ts';
 import { englishWords, type Foe, type Gear, type Item, type ReadingLevel, type Shop, type Zone, type ZoneObject } from '../src/content/schema.ts';
 import type { Difficulty } from '../src/engine/battle.ts';
 import { awakened, BREATH, BREATHS, type Breath } from '../src/engine/breath.ts';
-import { apart } from '../src/engine/company.ts';
+import { absent, apart } from '../src/engine/company.ts';
 import { cast, draw, MAX_STARS, newDuel } from '../src/engine/duel.ts';
 import { handTurn } from '../src/engine/duel-hand.ts';
 import { KIND_SUBJECT } from '../src/engine/foe.ts';
-import { FORGE, forgeable, forged } from '../src/engine/gear.ts';
+import { forgeable, forged, forgeMax, forgeNext, FORGE, perksOf } from '../src/engine/gear.ts';
 import { airOf, levelOf, nextStage, RULES, STAGES } from '../src/engine/growth.ts';
 import { deepEnough, doorOf, heartsFor, levelsOf, trialOf } from '../src/engine/hearts.ts';
 import { doorstep, objectsOf, present, roomZone, routeTo, standTiles, TILE } from '../src/engine/map.ts';
@@ -56,8 +58,10 @@ export const ASSUME = {
   town: 136,
   /** 不到這麼多秒的別的事，不算換了一件事做 */
   blink: 30,
-  /** 每章最多買幾件擺設 */
-  decor: 1,
+  /** 每章最多買幾件擺設，依「只走主線、一半支線、全部都做」。銅幣多的孩子買得多 */
+  decor: [1, 2, 3],
+  /** 手上至少有這麼多枚，才會把新城鎮的吃的各買一份嘗嘗看 */
+  taste: 300,
   /** 主線算勝率用幾場、支線與其他用幾場 */
   rounds: [400, 160],
   /** 輸的那一次念回幾成的真名；第一次勝率到多少就不必再算「輸了再打」 */
@@ -137,27 +141,27 @@ export function scenesOf({ leaf, kind }: Stop): Scene[] {
 // ── 走路 ─────────────────────────────────────────────
 
 interface Spot { zone: string; room: string | null; at: [number, number]; key: string }
-const walks = new Map<string, { px: number; to: Spot }>();
+const walks = new Map<string, { px: number; to: Spot; bridge: Crossing | undefined }>();
 const middle = ([c, r]: readonly [number, number]): [number, number] => [(c + 0.5) * TILE, (r + 0.5) * TILE];
 /** 在同一張圖裡走幾像素；圖上走不到（目標還沒擺出來）就用直角距離估 */
-function between(z: Zone, from: readonly [number, number], goals: [number, number][]): { px: number; at: [number, number] } {
+function between(z: Zone, from: readonly [number, number], goals: [number, number][]): { px: number; at: [number, number]; bridge?: Crossing | undefined } {
   const path = routeTo(z, ...middle(from), goals), end = path.at(-1);
-  if (end) return { px: (path.length - 1) * TILE, at: [Math.floor(end[0] / TILE), Math.floor(end[1] / TILE)] };
+  if (end) return { bridge: path.map((p) => townBridge(z, p[0], p[1])).find(Boolean), px: (path.length - 1) * TILE, at: [Math.floor(end[0] / TILE), Math.floor(end[1] / TILE)] };
   const g = goals[0]!;
   return { px: (Math.abs(g[0] - from[0]) + Math.abs(g[1] - from[1])) * TILE, at: g };
 }
 /** 在鎮上走到一個物件旁邊：進屋、出屋都算 */
-function townWalk(from: Spot, zone: Zone, object: string, adds: readonly (ZoneObject & { room?: string | undefined })[]): { px: number; to: Spot } {
+function townWalk(from: Spot, zone: Zone, object: string, adds: readonly (ZoneObject & { room?: string | undefined })[]): { px: number; to: Spot; bridge: Crossing | undefined } {
   const key = `${from.key}>${zone.id}/${object}`, old = walks.get(key);
   if (old) return old;
   const room = zone.rooms?.find((r) => r.objects.some((o) => o.id === object))?.id ?? adds.find((o) => o.id === object)?.room ?? null;
   const target = objectsOf(zone).find((o) => o.id === object) ?? adds.find((o) => o.id === object);
   if (!target) throw new Error(`${zone.id} 找不到 ${object}`);
   const inside = (id: string | null) => (id ? roomZone(zone, id) : zone), goals = standTiles(target);
-  let px = 0, at = from.at;
+  let px = 0, at = from.at, bridge: Crossing | undefined;
   if (from.room && from.room !== room) { px += between(inside(from.room), at, [zone.rooms!.find((r) => r.id === from.room)!.door as [number, number]]).px; at = doorstep(zone, from.room); }
-  if (room && from.room !== room) { px += between(zone, at, [doorstep(zone, room)]).px; at = roomZone(zone, room).spawn; }
-  const last = between(inside(room), at, goals), out = { px: px + last.px, to: { zone: zone.id, room, at: last.at, key: `${zone.id}/${object}` } };
+  if (room && from.room !== room) { const w = between(zone, at, [doorstep(zone, room)]); px += w.px; bridge = w.bridge; at = roomZone(zone, room).spawn; }
+  const last = between(inside(room), at, goals), out = { px: px + last.px, bridge: bridge ?? last.bridge, to: { zone: zone.id, room, at: last.at, key: `${zone.id}/${object}` } };
   walks.set(key, out);
   return out;
 }
@@ -184,9 +188,11 @@ export function pathOf(from: Pt, to: Pt, mist: number): Pace[] {
   return out;
 }
 const lasts = (p: readonly Pace[]) => p.reduce((n, x) => n + x.seconds, 0);
-/** 走在路上看得到的東西：城鎮、小站、觀察牌、路邊故事的路口，還有做完的事留下的痕跡 */
+/** 走在路上看得到的東西：城鎮、小站、觀察牌、路旁見聞、路邊故事的路口，還有做完的事留下的痕跡 */
 const sightsOf = (save: SaveData): Pt[] => [
   ...realm().stops.map((s) => s.at), ...stations.map((s) => s.at), ...waysides.map((w) => w.at as Pt),
+  // 還在霧裡的見聞看不到
+  ...visits.filter((v) => realm().retreat(mistOf(save.progress)).fade(...v.at) < 0.55).map((v) => v.at as Pt),
   ...realm().spots.filter((s) => !apart(save.progress) && talesOn(kingdom.regions[s.region]!.id)[s.fork]).map((s) => s.mouth), ...marksIn(save.progress).map((t) => t.at as Pt),
 ];
 /** 這段路上看得到幾件東西，以及最久有幾秒什麼都沒有 */
@@ -203,12 +209,12 @@ export function blankOf(path: readonly Pace[], sights: readonly Pt[]): { things:
 
 // ── 一個孩子走完整本書 ─────────────────────────────────
 
-export type Where = 'main' | 'side' | 'road' | 'town' | 'practice' | 'heart';
+export type Where = 'main' | 'side' | 'road' | 'town' | 'practice' | 'heart' | 'bridge';
 export type Use = 'read' | 'fight' | 'walk' | 'care';
 export interface Bout { where: Where; act: number; script: string | null; foe: string; name: string; level: number; big: boolean; part: boolean; /** 模擬出來的勝率與題數；練習與試煉不另外算 */ win: number; asked: number; /** 一口龍息打掉對手滿血的幾成，超過 1 就是一口打完 */ bite: number; /** 這一次真的打了幾場才過 */ tries: number; won: boolean; /** 主線：輸過一次、兩次以後再打的勝率；第一次就很穩的不另外算 */ again: number[] }
 /** 前三次裡至少贏一次的機會 */
 export const within3 = (b: Pick<Bout, 'win' | 'again'>): number => 1 - [b.win, b.again[0] ?? b.win, b.again[1] ?? b.win].reduce((n, p) => n * (1 - p), 1);
-export interface Got { id: string; from: 'main' | 'side' | 'chest' | 'buy' }
+export interface Got { id: string; from: 'main' | 'side' | 'chest' | 'buy'; /** 拿到的那一刻，換上去全身加總會不會變好（到頂的不算） */ up: boolean }
 export interface Chapter {
   n: number; title: string; grade: number; acts: number; sides: number; tales: number; days: number;
   bouts: Bout[]; seconds: Record<Use, number>; streak: Record<Use, number>; /** 只有讀，中間沒有題目、選擇、動手、戰鬥或走路，最久幾秒 */ plain: number;
@@ -221,9 +227,8 @@ export interface Chapter {
 export interface Run { play: Play; kid: Kid; chapters: Chapter[]; save: SaveData; wore: Map<string, [number, number]> }
 export interface Tweak { /** 試算用：上場前改一改對手 */ foe?: (f: Foe, at: { where: Where; grade: number; save: SaveData }) => Foe; /** 試算用：多賣這些東西 */ goods?: readonly Item[]; /** 試算用：換掉貨架 */ shop?: (s: Shop) => Shop }
 
-/** 換裝時怎麼比：戰鬥有用的先，趣味的後。只比同一格 */
+/** 換裝時怎麼比：戰鬥有用的先，趣味的後。比的是換上去以後全身加總差多少，到頂的能力再加也不算 */
 const WORTH: Record<Gear['perk']['kind'], number> = { slash: 1, breath: 0.9, guard: 0.9, stars: 0.12, hint: 0.06, time: 0.35, pace: 0.4, berry: 0.03, sight: 0.1 };
-export const worth = (g: Gear): number => g.perk.amount * WORTH[g.perk.kind];
 const isGear = (i: Item | undefined): i is Gear => i?.kind === 'gear';
 const FAKE = /^sim-gen-(\w+)-g([3-7])-([123])$/;
 const START = Date.parse('2027-01-01T08:00:00Z');
@@ -246,12 +251,12 @@ export function walkBook(play: Play, kid: Kid, stops: readonly Stop[], tweak: Tw
   const book = (coins: number, label: string) => { if (coins > 0) ch().coinsIn[label] = (ch().coinsIn[label] ?? 0) + coins; if (coins < 0) ch().coinsOut[label] = (ch().coinsOut[label] ?? 0) - coins; };
   const act_ = (a: GameAction, label = '其他'): Result => { const r = apply(save, a, new Date(now), lib); if (!r.refused) { save = r.save; book(r.gains.coins, label); } return r; };
   /** 作答只碰學習紀錄。先把很大的故事紀錄拿開，結算完再放回去，規則一樣，快很多 */
-  const answered = (id: string, right: boolean) => {
+  const answered = (id: string, right: boolean, label = '答題') => {
     const q = lib.question(id)!, p = save.progress, light: SaveData = { ...save, progress: { ...p, story: {}, endings: {}, flags: [], opened: [], seen: id in p.seen ? { [id]: p.seen[id]! } : {} } };
     const r = apply(light, { type: 'answer', id, choice: right ? q.answer : q.answer + 1 }, new Date(now), lib);
     save = { ...r.save, progress: { ...r.save.progress, story: p.story, endings: p.endings, flags: p.flags, opened: p.opened, seen: Object.assign(p.seen, r.save.progress.seen) } };
     if (FAKE.test(id)) save.progress.wrongBook = save.progress.wrongBook.filter((x) => x !== id);
-    book(r.gains.coins, '答題');
+    book(r.gains.coins, label);
   };
   let daily = false, still = 0;
   const pass = (sec: number, use: Use) => {
@@ -283,15 +288,15 @@ export function walkBook(play: Play, kid: Kid, stops: readonly Stop[], tweak: Tw
         for (const s of shares(reach)) { grade = s.grade; if ((t -= s.share) < 0) break; }
         id = `sim-gen-${subject}-g${grade}-${d}`;
       }
-      answered(id, right);
+      answered(id, right, plain ? '影子答題' : '答題');
     }
   };
   const asked = new Set<string>();
-  const battle = (where: Where, meet: Foe | ((s: SaveData) => Foe), { script = null, tune, levels, breath, road = false }: { script?: string | null; tune?: Tune; levels?: readonly Difficulty[]; breath?: Breath; road?: boolean } = {}): boolean => {
+  const battle = (where: Where, meet: Foe | ((s: SaveData) => Foe), { script = null, tune, levels, breath, road = false, bridge }: { script?: string | null; tune?: Tune; levels?: readonly Difficulty[]; breath?: Breath; road?: boolean; bridge?: Crossing } = {}): boolean => {
     const at = (s: SaveData) => typeof meet === 'function' ? meet(s) : meet, harder = (f: Foe) => tweak.foe?.(f, { where, grade: ch().grade, save }) ?? f, foe = at(save);
     const id = breath ? heartOf(breath).layers[trialOf(save, breath).layer]!.foe : foe.id, strong = harder(foe);
-    const counted = where === 'main' || where === 'side', stat = counted ? measure(strong, teamFor(save, id), kid, ASSUME.rounds[where === 'main' ? 0 : 1], levels)   : { win: 0, asked: 0 };
-    const bite = counted ? cast({ ...newDuel(1e6, teamFor(save, id)), stars: MAX_STARS }, 'breath', strong).dealt / strong.hp : 0;
+    const counted = where === 'main' || where === 'side' || where === 'bridge', stat = counted ? measure(strong, teamFor(save, id), kid, ASSUME.rounds[where === 'main' ? 0 : 1], levels)   : { win: 0, asked: 0 };
+    const bite = counted && !bridge ? cast({ ...newDuel(1e6, teamFor(save, id)), stars: MAX_STARS }, 'breath', strong).dealt / strong.hp : 0;
     const bout: Bout = { where, act, script, foe: id, name: foe.name, level: foe.level, big: foe.inscription.length === 16, part: !!tune?.part || (tune?.share ?? 1) < 1, ...stat, bite, tries: 0, won: false, again: [] };
     // 主線輸了再打：長出來的部分變少，上次念回的真名也還亮著
     if (where === 'main' && stat.win < ASSUME.sure) bout.again = [1, 2].map((times) => {
@@ -301,21 +306,27 @@ export function walkBook(play: Play, kid: Kid, stops: readonly Stop[], tweak: Tw
     ch().bouts.push(bout);
     for (;;) {
       // 輸過的對手，上次念回的真名亮著一部分
-      const kept = counted ? save.progress.losses[id]?.kept ?? 0 : 0, now_ = bout.tries ? harder(at(save)) : strong, log: [boolean, Difficulty][] = [], r = fight(kept ? { ...now_, hp: Math.max(1, Math.round(now_.hp * (1 - kept))) } : now_, teamFor(save, id), kid, rnd, levels, (right, d) => log.push([right, d]));
+      const tally = bridge ? flagOf(bridge) : id, kept = counted ? save.progress.losses[tally]?.kept ?? 0 : 0, now_ = bout.tries ? harder(at(save)) : strong, log: [boolean, Difficulty][] = [], r = fight(kept ? { ...now_, hp: Math.max(1, Math.round(now_.hp * (1 - kept))) } : now_, teamFor(save, id), kid, rnd, levels, (right, d) => log.push([right, d]));
       bout.tries++;
       askAll(foe, log, where === 'heart', road, counted);
       pass(ASSUME.bout + r.asked * ASSUME.question, where === 'heart' ? 'care' : 'fight');
       if (r.won) { bout.won = true; break; }
       ch().loss++;
       if (where === 'heart' || where === 'practice' || road) return false;
-      act_({ type: 'lose', foe: id, back: ASSUME.back });
+      act_({ type: 'lose', foe: tally, back: ASSUME.back });
       // 打不過時，買一罐熱湯帶著
       if (bout.tries > 1 && save.player.coins >= 12 && !act_({ type: 'buy', shop: 'finn', item: 'soup-jar' }, '補給').refused) act_({ type: 'use', item: 'soup-jar' });
       // 十次還打不過：記下來，讓故事走下去
       if (bout.tries >= 10) break;
     }
-    if (breath) act_({ type: 'layer', breath }); else act_({ type: 'win', foe: id, ...((road || tune?.part) && { road: true }) }, where === 'practice' ? '練習' : '打贏');
+    if (breath) act_({ type: 'layer', breath }); else if (bridge) act_({ type: 'flag', flag: flagOf(bridge) }); else act_({ type: 'win', foe: id, ...((road || tune?.part) && { road: true }) }, where === 'practice' ? '練習' : '打贏');
     return true;
+  };
+
+  /** 橋頭第一次喚名。規則照 usePlay.ts：贏過第一場以後才問，小龍躺著就先放行；沒有獎勵，也不跟著小龍長 */
+  const cross = (b: Crossing | undefined) => {
+    if (!b || save.progress.flags.includes(flagOf(b)) || !save.progress.restored.length || absent('dragon', save.progress)) return;
+    battle('bridge', (s) => rival({ bridge: b, foe: 'bridge-colossus', object: null, next: null, script: null }, s), { bridge: b });
   };
 
   // ── 養成 ──
@@ -378,8 +389,10 @@ export function walkBook(play: Play, kid: Kid, stops: readonly Stop[], tweak: Tw
   // ── 買東西 ──
   const shops = () => [...new Set(visitedZones)].flatMap((id) => objectsOf(zoneById(id)).flatMap((o) => (o.shop ? [{ shop: o.shop, zone: id }] : [])));
   const onSale = (): { shop: string; item: Item }[] => { const seen = new Set<string>(); return shops().flatMap(({ shop, zone }) => stockOf(lib.shop(shop)!, zone).flatMap((id) => (seen.has(id) || !item(id)?.price ? [] : (seen.add(id), [{ shop, item: item(id)! }])))); };
-  const worn = (slot: Slot) => { const id = save.equipment[slot]; return id ? forged(item(id), save.progress.tempered) as Gear : undefined; };
-  const better = (g: Gear) => worth(forged(g, save.progress.tempered)) - (worn(g.slot) ? worth(worn(g.slot)!) : 0);
+  const total = (equipment: SaveData['equipment'], tempered = save.progress.tempered) => { const p = perksOf(equipment, (id) => forged(item(id), tempered), save.progress.lifted, content.sets, save.sylvie); return (Object.keys(WORTH) as Gear['perk']['kind'][]).reduce((n, k) => n + p[k] * WORTH[k], 0); };
+  /** 材料和錢都夠打到底的時候，拿打好以後的樣子來比，不然新的永遠輸給打過的 */
+  const ahead = (g: Gear): number => { let bits = save.inventory.reduce((n, i) => n + (item(i.item)?.kind === 'material' ? i.count : 0), 0), coins = save.player.coins - 30, n = 0; for (const f of FORGE.slice(save.progress.tempered[g.id] ?? 0, forgeMax(g))) { if ((bits -= f.materials) < 0 || (coins -= f.coins) < 0) break; n++; } return (save.progress.tempered[g.id] ?? 0) + n; };
+  const better = (g: Gear) => total({ ...save.equipment, [g.slot]: g.id }, forgeable(g) ? { ...save.progress.tempered, [g.id]: ahead(g) } : undefined) - total(save.equipment);
   const dress = () => {
     for (const slot of SLOTS) {
       const best = save.inventory.map((i) => item(i.item)).filter((i): i is Gear => isGear(i) && i.slot === slot && !i.curse).sort((a, b) => better(b) - better(a))[0];
@@ -390,6 +403,7 @@ export function walkBook(play: Play, kid: Kid, stops: readonly Stop[], tweak: Tw
       wore.set(best.id, [wore.get(best.id)?.[0] ?? ch().n, Infinity]);
     }
   };
+  const tasted = new Set<string>([BERRY]);
   const wants = () => onSale().filter((x): x is { shop: string; item: Gear } => isGear(x.item) && !x.item.curse && countOf(save, x.item.id) === 0 && better(x.item) > 1e-9).sort((a, b) => better(b.item) - better(a.item) || a.item.price! - b.item.price!);
   const decor = () => onSale().filter((x) => x.item.kind === 'decor' && countOf(save, x.item.id) === 0).sort((a, b) => a.item.price! - b.item.price!);
   const shopping = (end: boolean) => {
@@ -397,19 +411,21 @@ export function walkBook(play: Play, kid: Kid, stops: readonly Stop[], tweak: Tw
     // 手上留三十枚買吃的
     for (let w = wants().filter((x) => x.item.price! + 30 <= save.player.coins)[0]; w; w = wants().filter((x) => x.item.price! + 30 <= save.player.coins)[0]) {
       if (act_({ type: 'buy', shop: w.shop, item: w.item.id }, '裝備').refused) break;
-      ch().got.push({ id: w.item.id, from: 'buy' }); pass(ASSUME.buy, 'care'); dress();
+      ch().got.push({ id: w.item.id, from: 'buy', up: true }); pass(ASSUME.buy, 'care'); dress();
     }
     // 身上的裝備拿去路砧：材料夠、錢也夠就打
     for (const slot of SLOTS) {
-      const g = save.equipment[slot] ? item(save.equipment[slot]!) : undefined, times = g ? save.progress.tempered[g.id] ?? 0 : 0, need = FORGE[times];
+      const g = save.equipment[slot] ? item(save.equipment[slot]!) : undefined, times = g ? save.progress.tempered[g.id] ?? 0 : 0, need = g && forgeable(g) ? forgeNext(g, times) : undefined;
       if (!g || !need || !forgeable(g) || save.player.coins < need.coins + 30) continue;
       const bits = save.inventory.filter((i) => item(i.item)?.kind === 'material').flatMap((i) => Array<string>(i.count).fill(i.item)).slice(0, need.materials);
       if (bits.length === need.materials && !act_({ type: 'temper', item: g.id, with: bits }, '路砧').refused) pass(ASSUME.buy, 'care');
     }
-    // 每章挑一件擺設，錢要夠多才買
-    for (let n = 0; end && n < ASSUME.decor; n++) { const pretty = decor()[0]; if (pretty && save.player.coins >= pretty.item.price! + 100 && !act_({ type: 'buy', shop: pretty.shop, item: pretty.item.id }, '擺設').refused) pass(ASSUME.buy, 'care'); }
+    // 沒吃過的東西各買一份嘗嘗看
+    for (const f of onSale()) if (f.item.kind === 'food' && !tasted.has(f.item.id) && save.player.coins >= ASSUME.taste && !act_({ type: 'buy', shop: f.shop, item: f.item.id }, '嘗鮮').refused) tasted.add(f.item.id);
+    // 每章挑幾件擺設，錢要夠多才買
+    for (let n = 0; end && n < ASSUME.decor[PLAYS.indexOf(play)]!; n++) { const pretty = decor()[0]; if (pretty && save.player.coins >= pretty.item.price! + 100 && !act_({ type: 'buy', shop: pretty.shop, item: pretty.item.id }, '擺設').refused) pass(ASSUME.buy, 'care'); }
   };
-  const gained = (items: readonly string[], from: Got['from']) => { for (const id of items) if (isGear(item(id))) ch().got.push({ id, from }); };
+  const gained = (items: readonly string[], from: Got['from']) => { for (const id of items) { const g = item(id); if (isGear(g)) ch().got.push({ id, from, up: !g.curse && better(g) > 1e-9 }); } };
 
   // ── 走路 ──
   let town: Spot = { zone: '', room: null, at: [0, 0], key: '' }, road: Pt | null = null;
@@ -418,6 +434,7 @@ export function walkBook(play: Play, kid: Kid, stops: readonly Stop[], tweak: Tw
     watch.arrive(from);
     for (const p of path) {
       pass(p.seconds / fast, 'walk');
+      cross(onBridge(realm(), p.at[0] * SCALE, p.at[1] * SCALE)?.gate);
       const e = watch.advance(p.at, p.ground, [...places, ...realm().stations, ...FAR.filter((f) => f.step <= mistOf(save.progress))], save, foes, now, rnd);
       if (!e) continue;
       ch().notices++;
@@ -492,7 +509,7 @@ export function walkBook(play: Play, kid: Kid, stops: readonly Stop[], tweak: Tw
       }
       case 'walk': {
         const z = present(zoneById(town.zone), !!save.progress.story[zoneById(town.zone).story]?.ending), w = townWalk(town, z, e.object, [...(q?.adds ?? []), ...quests.filter((x) => x.zone === town.zone).flatMap((x) => x.adds ?? []), ...objectsOf(zoneById(town.zone)).map((o) => ({ ...o, room: zoneById(town.zone).rooms?.find((r) => r.objects.includes(o as never))?.id }))] as (ZoneObject & { room?: string })[]);
-        town = w.to; ch().townWalk = Math.max(ch().townWalk, w.px / ASSUME.town); pass(w.px / ASSUME.town / (1 + perksIn(save).pace), 'walk');
+        cross(w.bridge); town = w.to; ch().townWalk = Math.max(ch().townWalk, w.px / ASSUME.town); pass(w.px / ASSUME.town / (1 + perksIn(save).pace), 'walk');
         break;
       }
       case 'fight': battle(s.kind === 'main' ? 'main' : 'side', known(e, id), { script: id, tune: e.tune }); break;
@@ -532,7 +549,7 @@ const FILE = new URL('../docs/pace.md', import.meta.url);
 const RULE_FILES = [
   ...['foes', 'gear', 'items', 'shops', 'finds', 'sets', 'hearts', 'plots', 'maps/kingdom', 'maps/kingdom-stations', 'maps/kingdom-waysides'].map((f) => `src/content/${f}.json`),
   ...['battle', 'breath', 'duel', 'foe', 'gear', 'growth', 'hearts', 'reach', 'realm', 'skilltree'].map((f) => `src/engine/${f}.ts`),
-  'src/save/actions.ts', 'src/ui/flow.ts', 'assets/battle/encounters/road.ts', 'docs/quests-g7.md', 'scripts/pace.ts', 'scripts/pace-report.ts', 'scripts/balance.ts',
+  'src/save/actions.ts', 'src/ui/flow.ts', 'assets/battle/encounters/road.ts', 'assets/map/crossings070/bridges.ts', 'src/content/crossings.ts', 'assets/maps/ways070/visits.ts', 'docs/quests-g7.md', 'scripts/pace.ts', 'scripts/pace-report.ts', 'scripts/balance.ts',
 ];
 /** 這份報告是用哪一版的規則與劇本算的 */
 export function stamp(stops: readonly Stop[]): string {

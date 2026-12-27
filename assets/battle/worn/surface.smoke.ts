@@ -12,6 +12,6 @@ test('行囊與戰鬥採用相同材質，木盾不產生金屬反光', () => {
   expect(equipment.filter(i => !materialOf(i.id)).map(i => i.id)).toEqual([]);
   expect(all.filter(i => i.kind !== 'gear' && materialOf(i.id))).toEqual([]);
   expect(wardrobe.filter(i => !materialOf(i.id))).toEqual([]);
-  expect(wardrobe.filter(i => i.slot === 'shield' && reflects(i.id)).map(i => i.id).sort()).toEqual(['pot-lid-shield', 'weir-shield']);
-  expect(wardrobe.filter(i => i.slot === 'weapon' && !reflects(i.id)).map(i => i.id).sort()).toEqual(['hollow-bamboo-sword']);
+  expect(wardrobe.filter(i => i.slot === 'shield' && reflects(i.id)).map(i => i.id).sort()).toEqual(['old-pan-shield', 'pot-lid-shield', 'weir-shield']);
+  expect(wardrobe.filter(i => i.slot === 'weapon' && !reflects(i.id)).map(i => i.id).sort()).toEqual(['crook-staff', 'hollow-bamboo-sword']);
 });

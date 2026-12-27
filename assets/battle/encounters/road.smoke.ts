@@ -9,6 +9,8 @@ import { RoadWatch, sheltered } from './road.ts';
 
 function journey(grade: Grade = 3) {
   const save = defaultSave('旅人', grade), watch = new RoadWatch();
+  // 這支檢查照「適中」的腳程寫；預設的「偶爾」在下面另外查
+  save.settings.encounterRate = 'normal';
   watch.arrive([0, 0]);
   const step = (n: number, ground = '=', roll = 0, now = 0, stops = places) =>
     watch.advance([n, 0], ground, stops, save, foes, now, () => roll);
@@ -42,8 +44,9 @@ test('保護城鎮，停下再久也不補抽，瞬移不算腳程', () => {
   expect(step(79, '=', 0, 122000, [])).toBeDefined();
 });
 
-test('選擇影子頻率會改變保護腳程，未設定等同適中', () => {
-  for (const [rate, first] of [['rare', 68], ['normal', 37], ['often', 25]] as const) {
+test('選擇影子頻率會改變保護腳程，沒選過的走「偶爾」', () => {
+  expect(defaultSave('旅人', 3).settings).toMatchObject({ encounters: true, encounterRate: 'rare' });
+  for (const [rate, first] of [[undefined, 68], ['rare', 68], ['normal', 37], ['often', 25]] as const) {
     const save = defaultSave('旅人', 3), w = new RoadWatch();
     Object.assign(save.settings, {encounterRate:rate});
     w.arrive([0,0]);

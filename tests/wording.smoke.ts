@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
+import { visits } from '../assets/maps/ways070/visits.ts';
 
 /** 給台灣小學生讀的文字：不可以有簡體字、非台灣用語，異體字照教育部標準字（docs/style.md） */
 const SIMPLIFIED = new Set('们这说为国书电车东见贝长门问间闻马鸟鱼龙龟风飞饭饮馆头买卖实宝对寻导将尔尽层属岁岛币师带帮应库庙废开异弃张弹强归录彻忆怀态总恋恶悬惊惧惯愤愿户扑执扩扫扬护报担拥择挂挥损换据数断无旧时显晓机杀权条来极构标树样桥检梦欢残毁毕气汉汤沟没泪泽洁测济浓涛润涨渐湿满灭灯灵灾炉点炼烂热爱爷状犹独狱猎猫环现画疗瘫皱盏监盖盘矿码砖础确离种积称稳穷窜竞笔笼类粮红约级纪纯纸线练组细织终绍经结绕绘给络绝统继绩绪续绳维绿缘编缝缩网罗罚职联聪肠肤肿胜脏脑脸腊舰艰艺节芦苏药获萝蓝虑虽蚁蚂补装观规视觉览触誉计订认讨让训议记讲许论设访证评识诉词译试诗诚话诞详语误诵请诸读课谁调谈谋谜谢谣谱负财责贤败货质贩贪贫购贯贴贵贷费贺贼赏赖赚赛赞赠赵赶趋跃踪转轮软轻载较辆辈输辞边达迁过运还进远违连迟适选逊递逻遗邮邻郑酱释钉针钟钢钥钱铁铃铜银链销锁锅错锦键锻镇镜闪闭闲闷闹阅阔队阳阴阵阶际陆陈险随隐难雾静顶项顺须顾顿预领颈频题颜额颤饥饱饰饼饿骂骄验骑骗髅鲜鸡鸣鸭鹅鹰麦齐齿黄脱术');
@@ -29,9 +30,11 @@ const files = [...['story', 'quests', 'roads', 'maps', 'readings', 'goods', 'tra
 
 test('遊戲文字與題庫都是臺灣的繁體中文', () => {
   const bad: string[] = [];
-  for (const f of files) {
+  // 路旁見聞的文字寫在程式檔裡，一樣要查
+  const pages = files.map((f): [string, unknown] => [f, JSON.parse(readFileSync(`${root}/${f}`, 'utf8'))]);
+  for (const [f, page] of [...pages, ['src/content/路旁見聞', visits] as const]) {
     // 出處欄會引古籍原字，孩子看不到，不檢查
-    const text = JSON.stringify(JSON.parse(readFileSync(`${root}/${f}`, 'utf8')), (k, v: unknown) => (k === 'source' ? undefined : v));
+    const text = JSON.stringify(page, (k, v: unknown) => (k === 'source' ? undefined : v));
     const near = (i: number) => text.slice(Math.max(0, i - 8), i + 10).replaceAll('\n', ' ');
     for (const [i, c] of [...text].entries()) if (SIMPLIFIED.has(c)) bad.push(`${f} 簡體「${c}」${[...text].slice(Math.max(0, i - 8), i + 8).join('')}`);
     for (const [w, use] of Object.entries(WORDS)) for (let i = text.indexOf(w); i >= 0; i = text.indexOf(w, i + 1)) bad.push(`${f} 「${w}」請改「${use}」：${near(i)}`);

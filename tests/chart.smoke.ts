@@ -96,3 +96,16 @@ test('上次說到：先說讀到一半的，再說最近寫完的；每份劇�
   expect(beenAway('2026-12-24T21:59:00Z', now)).toBe(true);
   expect(beenAway('2026-12-25T00:00:00Z', now)).toBe(false);
 });
+
+test('影子頻率跟著存檔，舊版關閉不會被打開，伺服器驗證可選值', async () => {
+  const { settleBatch } = await import('../src/save/server.ts');
+  const old = defaultSave('測',3), now = new Date('2026-12-27T01:23:00Z');
+  delete old.settings.encounterRate;
+  old.settings.encounters = false;
+  const from = parseSave(old);
+  expect(from.settings).toMatchObject({encounters:false, encounterRate:'rare'});
+  const batch = (rate:string) => ({id:'試走', actions:[{type:'encounters',on:true,rate}]});
+  const saved = settleBatch(from,batch('often'),now,content).save;
+  expect(parseSave(saved).settings).toMatchObject({encounters:true, encounterRate:'often'});
+  expect(() => settleBatch(from,batch('invalid'),now,content)).toThrow();
+});

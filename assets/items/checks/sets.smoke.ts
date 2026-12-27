@@ -171,5 +171,5 @@ test('打磨和學會技能後，全身的加成仍受上限保護', () => {
   }
   s.sylvie.level = 20;
   s.sylvie.skills = ['dawn-drill', 'first-step', 'slant-moon', 'stand-firm', 'look-first', 'no-retreat', 'look-twice'];
-  expect(perksIn(s)).toMatchObject({ slash: .4, guard: .35, time: .4, hint: 2 });
+  expect(perksIn(s)).toMatchObject({ slash: .4, guard: .35, time: .42, hint: 2 });
 });

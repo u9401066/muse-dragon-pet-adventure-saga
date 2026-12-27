@@ -10,12 +10,11 @@ import { artOf } from '../engine/trace.ts';
 import { calmedIn } from '../engine/trigger.ts';
 import { aheadOf } from './ahead.ts';
 import { completedOf, freshIn, gateHint, grow, viewOf, type Aims } from './aims.ts';
-import { WAYSIDE } from './art-list.ts';
 import { crops, folkAt, plotAt, FAR, foes, kingdom, mistOf, quests, traceFiles } from './content.ts';
 import { plotSprites } from '../engine/plots.ts';
 import { gateOf, home, START, type Overlay } from './flow.ts';
 import { needPacks, zonePacks } from './packs.ts';
-import { markObject, marksIn, realm, roadsAt, talesIn, waysides } from './realm.ts';
+import { markObject, marksIn, realm, roadsAt, talesIn, roadPages } from './realm.ts';
 import type { Notice } from './useNotice.ts';
 import type { Shelf } from './useShelf.ts';
 import { TOWNS, type Walk } from './useWalk.ts';
@@ -27,7 +26,7 @@ import { hold } from './world/link.ts';
 import { bodyOf, settle } from './world/props.ts';
 
 /** 大道旁的觀察牌：圖擺在路外，走在路上就讀得到 */
-const views: Mark[] = waysides.map((w) => ({ id: w.id, at: w.at, view: { url: WAYSIDE[w.id]!, at: w.art, tall: w.tall } }));
+const views: Mark[] = roadPages.map((w) => ({ id: w.id, at: w.at, reach: w.reach, view: { url: w.url, at: w.art, tall: w.tall } }));
 const plotKeys = (zone: string): string[] => { const p = plotAt(zone); return p ? plotSprites(p, crops).map(settle) : []; };
 /** 走進一個地區以前要先備好的圖 */
 const spritesOf = (z: Zone) => [
@@ -113,7 +112,7 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
     world!.kingdom({
       realm: realm().retreat(step), art: land.current, first: first.current, at: at.current, walked: walked.current, places: stops.current,
       tales: () => talesIn(book.current!.save.progress),
-      marks: [...marksIn(progress).map((t) => ({ id: t.id, at: t.at, sprite: bodyOf(markObject(t)) })), ...views], big: big(),
+      marks: [...marksIn(progress).map((t) => ({ id: t.id, at: t.at, sprite: bodyOf(markObject(t)) })), ...views.filter(m => realm().fade(...m.at) < .55 && realm().fade(...m.view!.at) < .55)], big: big(),
     });
     first.current = undefined;
     walk.clear(); show(null); walk.setWhere('kingdom');

@@ -272,7 +272,7 @@
     "b06": {
       "type": "narration",
       "text": "尼可說，看久了眼睛會騙人，所以最多看兩個小時。老水手說，霧裡看不遠，可是聽得遠，所以要有一個人專門聽。小水手說，一個人會睡著，兩個人才會互相捏。",
-      "en": "\"Our eyes get tired,\" said Niko. \"So two hours is enough.\" \"We can hear far in the fog,\" said the old sailor. \"One person sleeps,\" said the cabin boy. \"Two people do not.\"",
+      "en": "\"Our eyes get tired,\" said Nico. \"So two hours is enough.\" \"We can hear far in the fog,\" said the old sailor. \"One person sleeps,\" said the cabin boy. \"Two people do not.\"",
       "next": "o01"
     },
     "o01": {
@@ -589,7 +589,7 @@
     "c19": {
       "type": "narration",
       "text": "拉斯塞給你一袋硬餅，說趁還沒變成石頭快吃。老水手替小船看了看線，伸出一個手掌，點點頭。尼可站在燈架上，白天沒有點燈，他還是把擋板開了又關。",
-      "en": "Las gave you some hard cakes. The old sailor looked at the line, and he nodded. Niko stood by his lamp. It was day, but he opened it and closed it.",
+      "en": "Las gave you some hard cakes. The old sailor looked at the line, and he nodded. Nico stood by his lamp. It was day, but he opened it and closed it.",
       "next": "c20"
     },
     "c20": {

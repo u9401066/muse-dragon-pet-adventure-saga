@@ -55,7 +55,7 @@ function Battle({ play, save, o, world }: Page<'battle'> & { world: World }) {
   return <BattlePanel key={o.run} world={world} foe={foe} start={start} team={teamFor(save, fight.foe)} deck={deckOf(fight, save)}
     command={{ auto: settings.autoSkills, change: (on) => act({ type: 'autoSkills', on }) }} dress={{ save, act }}
     growth={{ name: save.dragon.name || '幼龍', xp: save.dragon.xp }} regalia={fight.curse === REGALIA} rite={rite(fight)} part={fight.tune?.part}
-    friend={!rite(fight) && !fight.tune && progress.restored.includes(fight.foe)}
+    friend={!fight.bridge && !rite(fight) && !fight.tune && progress.restored.includes(fight.foe)}
     grade={save.player.grade} reach={progress.subjects[KIND_SUBJECT[foe.kind]].reach} time={settings.time} voice={settings.voice}
     seen={progress.seen} wrong={progress.wrongBook} story={progress.story} study={{ units: progress.units, review: progress.review, today: taipeiDate(new Date()) }}
     onAnswer={(q, choice, text) => act(text === undefined ? { type: 'answer', id: q.id, choice } : { type: 'hand', id: q.id, text, duel: true }).gains}
@@ -72,7 +72,7 @@ function Camp({ play, save, o: { fight, missed } }: Page<'camp'>) {
     ally={foes.find((f) => f.id !== fight.foe && progress.restored.includes(f.id))?.friend}
     onAnswer={(q, choice) => cheer(act({ type: 'answer', id: q.id, choice }).gains)} onEmber={() => act({ type: 'ember' })}
     onAlly={battle.call} onSlower={() => act({ type: 'time', mode: time === 'standard' ? 'relaxed' : 'off' })}
-    town={rite(fight) ? null : zone.name} spent={battle.spent} onLeave={(again) => battle.depart(fight, again)} />;
+    town={rite(fight) ? null : fight.bridge ? '橋頭' : zone.name} spent={battle.spent} onLeave={(again) => battle.depart(fight, again)} />;
 }
 
 export function Fights({ play, save }: { play: Play; save: SaveData }) {

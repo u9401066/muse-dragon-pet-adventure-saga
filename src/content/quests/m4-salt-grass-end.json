@@ -96,19 +96,19 @@
       "type": "line",
       "speaker": "las",
       "text": "哪有人把信跟洋蔥放在一起？我一個字都還沒有看，眼淚就先掉下來了。",
-      "en": "Who puts a letter with onions? I'm crying, and I didn't read a word!",
+      "en": "Who puts a letter with onions? I'm crying, and I haven't read a word yet!",
       "next": "a03"
     },
     "a03": {
       "type": "narration",
-      "text": "寫信的人是船匠歐文。他坐在刻船牌的伊妲旁邊寫，三燈港每個人的底冊都歸伊妲管。伊妲一次最多說三個字，她想說的事，都要歐文幫她寫長一點。",
-      "en": "Owen, the boat maker, wrote the letter. He wrote it for Ida. Ida keeps the town book. She only says three words at a time.",
+      "text": "寫信的人是船匠歐文。他坐在刻船牌的伊妲旁邊寫，三燈港每個人的底冊都歸伊妲管。伊妲一次常常只說三個字，她想說的事，都要歐文幫她寫長一點。",
+      "en": "Owen, the boat maker, wrote the letter. He wrote it for Ida. Ida keeps the town book. She often says only three words at a time.",
       "next": "p01"
     },
     "p01": {
       "type": "passage",
       "title": "三燈港寄來的信",
-      "text": "晚鐘號的大家：\n\n十九個人都住下來了。老阿嬤和抱鍋子的小女孩住在瑪莎的旅店，會划船的來我這裡幫忙。有個叔叔腳還沒有好，就坐著掃地，掃得比我乾淨。\n\n伊妲幫他們開了一頁新的底冊。以後他們要坐船、要寄東西，都靠這一頁。她寫成這樣：\n\n【底冊，二月八日】\n三戶，十九個人。\n最大的六十九歲，最小的還不會走路。\n會划船的：七個。\n帶來的東西：鍋子一個。不給別人碰。\n從哪裡來：\n\n最後一行是空的。伊妲問了三次。叔叔說，退潮以後，路上都是小螃蟹。小女孩說，井旁邊有一塊石頭，剛好可以坐兩個人。老阿嬤說，有一條小溪，從她家後面流過去。每個人說的都是真的，可是沒有一句是名字。\n\n還有一件事很奇怪。老阿嬤每天吃過晚餐，就借一盞燈，走到棧橋最前面。她用手把燈遮住，放開，再遮住。長，短，短，長。打完，她就站在那裡等。我問她這是什麼意思，她說她也不知道，是她的手自己要打的。\n\n你們每天晚上都跟好多船說話，請幫忙問問看。\n\n歐文\n\n（伊妲說：「不要猜。」說完，她又補了三個字：「不要編。」我認識她四十年，沒有聽過她一次說這麼多話。）",
+      "text": "晚鐘號的大家：\n\n十九個人都住下來了。老阿嬤和抱鍋子的小女孩住在瑪莎的旅店，會划船的來我這裡幫忙。有個叔叔腳還沒有好，就坐著掃地，掃得比我乾淨。\n\n伊妲幫他們開了一頁新的底冊。以後他們要坐船、要寄東西，都靠這一頁。她寫成這樣：\n\n【底冊，二月八日】\n三戶，十九個人。\n最大的六十九歲，最小的還不會走路。\n會划船的：七個。\n帶來的東西：鍋子一個。不給別人碰。\n從哪裡來：\n\n最後一行是空的。伊妲問了三次。叔叔說，退潮以後，路上都是小螃蟹。小女孩說，井旁邊有一塊石頭，剛好可以坐兩個人。老阿嬤說，有一條小溪，從她家後面流過去。每個人說的都是真的，可是沒有一句是名字。\n\n還有一件事很奇怪。老阿嬤每天吃過晚餐，就借一盞燈，走到棧橋最前面。她用手把燈遮住，放開，再遮住。長，短，短，長。打完，她就站在那裡等。我問她這是什麼意思，她說她也不知道，是她的手自己要打的。我問她在等誰。她說：「水開了，總會有人來吧。」\n\n你們每天晚上都跟好多船說話，請幫忙問問看。\n\n歐文\n\n（伊妲說：「不要猜。」說完，她又補了三個字：「不要編。」她為了這件事，今天開口兩次。）",
       "glossary": [
         {
           "word": "底冊",
@@ -200,7 +200,7 @@
     },
     "ch1": {
       "type": "choice",
-      "prompt": "小水手把筆遞給你：「你的字最漂亮，你來寫。」你……",
+      "prompt": "小水手把刷子遞給你：「你的字最漂亮，你來寫。」你……",
       "options": [
         {
           "text": "把「河口」的事說給他聽",
@@ -213,7 +213,7 @@
           ]
         },
         {
-          "text": "把筆蓋起來，說等一下再寫",
+          "text": "把刷子放下來，說等一下再寫",
           "next": "a08b"
         }
       ]
@@ -237,6 +237,13 @@
       "text": "牌子上的字白了，別人的嘴巴裡說不定還有。有船去過那裡，就會有人叫過它的名字。",
       "en": "The sign is white now. But maybe someone still says the name. Ships went there once.",
       "listen": "name",
+      "next": "a09a"
+    },
+    "a09a": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "瑪莎那次，問遍碼頭也沒有人說得出來。這塊牌子上個月才白，趕快問，說不定還來得及。",
+      "en": "Nobody could tell us Martha's old home. But this sign turned white last month. Let's hurry and ask.",
       "next": "a10"
     },
     "a10": {
@@ -260,7 +267,7 @@
     },
     "b03": {
       "type": "narration",
-      "text": "「拉斯，」尼可說，「你的砧板借我們看一下。」你也想起來了。上次來躲風的漁夫，在砧板底下寫過幾行字，都是從前每一家自己的打法。拉斯正在切蔥，刀子停在半空中。",
+      "text": "「拉斯，」尼可說，「你的砧板借我們看一下。」你也想起來了。上次起霧，來喝湯的漁夫在砧板底下寫過幾行字，都是從前每一家自己的打法。拉斯正在切蔥，刀子停在半空中。",
       "en": "\"Las, can we see your board?\" asked Nico. A fisherman once wrote on the bottom of it. Every family had its own light words.",
       "next": "b04"
     },
@@ -274,7 +281,7 @@
     "b05": {
       "type": "narration",
       "text": "小龍張開兩隻前爪，把蔥捧住，捧得眼淚直流。你們把砧板抬高，蹲下去，從底下往上看。三長兩短，平安入港。短、短、長，進來坐，漢克家的。短、長、短，回來吃飯，圖莉外婆家的。",
-      "en": "The dragon held the onions and cried. You all looked at the bottom of the board. \"Come and sit\" was from Hank's house. \"Come home to eat\" was from another house.",
+      "en": "The dragon held the onions and cried. You all looked at the bottom of the board. \"Come and sit\" was from Hank's house. \"Come home to eat\" was from Tully's grandma's house.",
       "next": "b06"
     },
     "b06": {
@@ -455,8 +462,8 @@
     },
     "d01": {
       "type": "narration",
-      "text": "二月十四日早上，老漁夫坐著小船來了。他就是你在三燈港認識的那一位，草帽壓得低低的，腳上還是那雙很舊的皮靴。他說他昨晚只看到一團會發亮的霧。",
-      "en": "In the morning, the old fisherman came. You knew him from Three Lamps Harbor. \"I only saw fog last night,\" he said.",
+      "text": "二月十四日早上，老漁夫坐著小船來了。他說他昨晚只看到一團會發亮的霧。他就是你在三燈港認識的那一位，腳上還是那雙很舊的皮靴。在砧板底下寫字的是另一位，年紀更大，愛抽菸斗。",
+      "en": "In the morning, the old fisherman came. You knew him from Three Lamps Harbor. He was not the man who wrote on the board. \"I only saw fog last night,\" he said.",
       "next": "d02"
     },
     "d02": {
@@ -481,14 +488,14 @@
     "d05": {
       "type": "line",
       "speaker": "las",
-      "text": "一湯匙？這是人家的井！……好，一湯匙。多一滴都不行。",
-      "en": "One spoon? This is from her well! ... Fine. One spoon. Not a drop more!",
+      "text": "一湯匙？這是人家的井！我煮滾過才收起來的。……好，一湯匙。",
+      "en": "One spoon? This is from her well! I boiled it and kept it safe. ... Fine. One spoon.",
       "next": "d06"
     },
     "d06": {
       "type": "narration",
-      "text": "拉斯自己舀，自己端，湯匙平平的，走過整個廚房，一滴也沒有掉。你告訴老漁夫，這是水，請他喝喝看。別的你都沒有說。",
-      "en": "Las carried the spoon across the kitchen. He did not drop any. \"This is water,\" you told the old man. \"Please try it.\" You said nothing more.",
+      "text": "拉斯自己舀，自己端，湯匙平平的，走過整個廚房，一滴也沒有掉。你告訴老漁夫，這是煮過的水，請他喝喝看。別的你都沒有說。",
+      "en": "Las carried the spoon across the kitchen. He did not drop any. \"This water was boiled,\" you told the old man. \"Please try it.\" You said nothing more.",
       "listen": "water",
       "next": "d07"
     },
@@ -515,8 +522,14 @@
     "d10": {
       "type": "line",
       "speaker": "old-courier",
-      "text": "那邊走一整天，只有他們那一口井能喝。每一家都叫你進去，沒有人收錢。",
-      "en": "It was the only good well for miles. Every family asked us in. No one asked for money.",
+      "text": "那裡不是渡口，沒有棧橋。走一整天，只有他們那一口井能喝，沒有人收錢。",
+      "en": "It wasn't a ferry stop. But it was the only good well for miles, and nobody asked for money.",
+      "next": "d10a"
+    },
+    "d10a": {
+      "type": "narration",
+      "text": "他說第一次去的時候是半夜，船還沒有停好，一隻瘦瘦的黃狗就跑進水裡，咬住他的褲管，把他拖到一戶人家門口。門裡的人說：「狗帶來的，先喝水。」喝完第三碗，才有人想到要問他是誰。",
+      "en": "\"The first time, it was night,\" he said. \"A thin yellow dog took me to a door. They gave me water first. They asked my name after that.\"",
       "next": "d11"
     },
     "d11": {
@@ -528,7 +541,7 @@
     },
     "d12": {
       "type": "narration",
-      "text": "你問他，有沒有看過老阿嬤在棧橋上打燈。他說沒有，他這幾天晚上都出海捕魚。水的味道對了，燈也對了，都是他自己說的。小水手把手放下來，喘了好大一口氣。",
+      "text": "你問他，有沒有看過老阿嬤在棧橋上打燈。他說沒有，他這幾天晚上都出海捕魚。水的味道對了，燈也對了，都是他自己說的。小水手把手放下來，手心上有一排牙齒印。",
       "en": "\"Did you see the old woman's light on the pier?\" you asked. \"No. I fish every night,\" he said. So he knew it by himself! The cabin boy took his hands away.",
       "next": "ch2"
     },
@@ -628,8 +641,8 @@
     },
     "d16": {
       "type": "narration",
-      "text": "回到船上，你把兩個人說的話並排寫好。名字一樣，燈一樣，連「進去要水」都一樣。尼可從頭看了兩遍，簽了名。小水手也簽了，這次他的字寫得很慢。",
-      "en": "You wrote down what the two men said. The name was the same. The light was the same. Nico signed it. The cabin boy signed it too.",
+      "text": "回到船上，你把兩個人說的話並排寫好。名字一樣，燈一樣，連帶路的狗都一樣。尼可從頭看了兩遍，簽了名。小水手也簽了，這次他的字寫得很慢。",
+      "en": "You wrote down what the two men said. The name was the same. The light was the same. The dog was the same, too. Nico signed it. The cabin boy signed it too.",
       "next": "d17"
     },
     "d17": {
@@ -647,14 +660,14 @@
     },
     "e01": {
       "type": "narration",
-      "text": "二月十五日傍晚，大漁船從三燈港來了，搬下來好幾個箱子，要等明天早上才有空拆。掌舵的人坐到爐子旁邊，說昨天晚上他也在旅店，他要把事情從頭說給你們聽。",
+      "text": "二月十五日傍晚，大漁船從三燈港來了，東西一直搬到天黑，還有幾個小箱子，要等明天才拆。掌舵的人坐到爐子旁邊，說昨天晚上他也在旅店，他要把事情從頭說給你們聽。",
       "en": "The next evening, the big fishing boat came. The man who steers it sat by the fire. \"I was there last night,\" he said. \"Listen.\"",
       "next": "t02"
     },
     "t02": {
       "type": "tale",
       "title": "老阿嬤念出村子的名字",
-      "text": "昨天晚上，瑪莎的旅店擠滿了人。漁村的十九個人都來了，漢克把椅子全部搬出來，還是有人要坐在樓梯上。\n\n伊妲把底冊翻到那一頁，放在桌子中間。老漁夫站在她旁邊。他答應過自己，絕對不可以先說出來，所以他的嘴巴閉得好緊，臉都憋紅了。\n\n他脫下帽子，拿出那張紙，放在老阿嬤手裡。\n\n老阿嬤不認得字。她把紙交給抱鍋子的小女孩。\n\n「妳念。」她說。\n\n小女孩把鍋子放在地上。來到三燈港以後，她第一次把鍋子放下來。她今年七歲，認得的字不多，就用手指頭點著第一個字。\n\n「這個字好多筆，我不會。」\n\n「鹹。」伊妲說。\n\n「鹹。」小女孩跟著念，手指頭往下移，「這個我會，草。鹹草……」\n\n她點到第三個字，還沒有開口。\n\n「尾。」老阿嬤說。\n\n「尾。」扭到腳的叔叔也說。\n\n兩個人是一起說的。說完，他們轉過頭，看著對方。\n\n「鹹草尾。」老阿嬤又說了一次。\n\n大家一個接一個跟著念。有人念得很大聲，有人念得很小聲。那個很怕水的哥哥念了五六次，念到後來，用袖子把臉蓋住。五歲的男孩不太說話，他拉拉老阿嬤的裙子，把嘴巴湊到她的耳朵旁邊，念給她一個人聽。\n\n「長，短，短，長。」老阿嬤舉起自己的手，「進來喝水。那是我們家的燈，我媽媽教我的。」\n\n伊妲在底冊上寫下「鹹草尾」。寫完，她搬出十九塊新的小木牌，一塊一塊刻，每一塊都先刻第一行。歐文說要幫忙，她說不用，一直刻到半夜。\n\n「那我們的井呢？」小女孩問。\n\n沒有人回答。老漁夫把那張紙翻開來，底下還有一行字，是你寫的：岸上只有草，沒有房子，沒有井。\n\n叔叔看著那一行，看了很久。他說，等天氣暖一點，他要坐船過去看一看。\n\n「那裡什麼都沒有了喔。」老漁夫說。\n\n「有草啊。」叔叔說，「我割一點回來，編一張蓆子給阿嬤。」\n\n小女孩蹲下來，把鍋蓋打開一條縫。水還在裡面，沒有變多。她用湯匙舀了一點點，倒進老漁夫的杯子裡。\n\n「進來喝水。」她說。",
+      "text": "昨天晚上，瑪莎的旅店擠滿了人。漁村的十九個人都來了，漢克把椅子全部搬出來，還是有人要坐在樓梯上。\n\n伊妲把底冊翻到那一頁，放在桌子中間。老漁夫站在她旁邊。他答應過自己，絕對不可以先說出來，所以他把嘴巴閉得好緊。\n\n他脫下帽子，拿出那張紙，放在老阿嬤手裡。\n\n老阿嬤不認得字。她把紙交給抱鍋子的小女孩。\n\n「妳念。」她說。\n\n小女孩把鍋子放在地上。來到三燈港以後，她第一次把鍋子放下來。她今年七歲，認得的字不多，就用手指頭點著第一個字。\n\n「這個字好多筆，我不會。」\n\n「鹹。」伊妲說。\n\n「鹹。」小女孩跟著念，手指頭往下移，「這個我會，草。鹹草……」\n\n她點到第三個字，還沒有開口。\n\n「尾。」老阿嬤說。\n\n「尾。」扭到腳的叔叔也說。\n\n兩個人是一起說的。說完，他們轉過頭，看著對方。\n\n「鹹草尾。」老阿嬤又說了一次。\n\n大家一個接一個跟著念。有人念得很大聲，有人念得很小聲。那個很怕水的哥哥念了五六次，念到後來，用袖子把臉蓋住。五歲的男孩不太說話，他拉拉老阿嬤的裙子，把嘴巴湊到她的耳朵旁邊，念給她一個人聽。\n\n「長，短，短，長。」老阿嬤舉起自己的手，「進來喝水。那是我們家的燈，我媽媽教我的。」\n\n叔叔看著窗戶外面。「退潮以後，路上都是小螃蟹。」他說，「我們鹹草尾的小螃蟹。」\n\n「有一條小溪，從我家後面流過去。」老阿嬤說，「流到那裡，就走到最後了。」\n\n伊妲在底冊上寫下「鹹草尾」。寫完，她搬出十九塊新的小木牌，一塊一塊刻，每一塊都先刻第一行。歐文說要幫忙，她說不用，一直刻到半夜。\n\n「那我們的井呢？」小女孩問，「旁邊那塊可以坐兩個人的石頭，也不見了嗎？」\n\n沒有人回答。老漁夫把那張紙翻開來，底下還有一行字，是你寫的：岸上只有草，沒有房子，沒有井。\n\n叔叔看著那一行，看了很久。他說，等天氣暖一點，他要坐船過去看一看。\n\n「那裡什麼都沒有了喔。」老漁夫說。\n\n「有草啊。」叔叔說，「我割一點回來，編一張蓆子給阿嬤。」\n\n小女孩蹲下來，把鍋蓋打開一條縫。早上煮滾過的水還在裡面，剩下不多了。她用湯匙舀了一點點，倒進老漁夫的杯子裡。\n\n「進來喝水。」她說。",
       "next": "e02"
     },
     "e02": {
@@ -686,13 +699,13 @@
     },
     "e06": {
       "type": "narration",
-      "text": "尼可照原樣打了回去，再翻開簿子，記下時間。你去廚房，擠到拉斯的砧板底下，在那幾行字後面加了一行：長、短、短、長，進來喝水。鹹草尾的。",
-      "en": "Nico sent the same light back. You went to the kitchen. You wrote one more line on the bottom of the board.",
+      "text": "尼可照原樣打了回去。你蹲到拉斯的砧板底下，在漢克家和圖莉外婆家的下面，再加一行：長、短、短、長，進來喝水。鹹草尾的。炭筆灰掉在你的鼻子上，拉斯舉著砧板，沒有催你。",
+      "en": "Nico sent the same light back. You sat under Las's board. Under Hank's house and Tully's grandma's house, you wrote one more line.",
       "next": "e07"
     },
     "e07": {
       "type": "narration",
-      "text": "小水手把他的木板拿來了，三個名字都擦得乾乾淨淨。他想在上面寫「今天有湯」，掛在船邊給路過的船看。拉斯說不行，過了一會兒又說，字要寫大一點，晚上才看得到。",
+      "text": "小水手把他的木板拿來了，擦得乾乾淨淨。他想在上面寫「今天有湯」，掛在船邊給路過的船看。拉斯說不行，過了一會兒又說，字要寫大一點，晚上才看得到。",
       "en": "The cabin boy cleaned his board. \"Can I write 'Soup today' for the ships?\" he asked. \"No,\" said Las. Then he said, \"Write it big.\"",
       "next": "x01"
     },

@@ -24,6 +24,11 @@ assert.equal(ids.size,68);
 assert.equal(visits.filter(v=>v.action.startsWith('問')).length,28);
 assert.equal(new Set(files.map(line => line.split('\t')[3])).size,68);
 assert.equal(waysides.filter(w => ids.has(w.id)).length,2);
+const extras=waysides.filter(w=>!ids.has(w.id));
+for(const w of extras){
+  assert.equal(nearestMark(marks,...w.at)?.id,w.id);
+  for(const v of visits) assert(dist(w.art,v.art)>5,w.id+" 與 "+v.id+" 圖片太近");
+}
 let clearance = Infinity;
 for (const [i,v] of visits.entries()) {
   const [file,dim,bytes,sha] = files[i]!.split('\t');
@@ -52,6 +57,7 @@ assert(visits.slice(0,-1).every(v=>r.fade(...v.at)<.55 && r.fade(...v.art)<.55))
 r.retreat(3);
 for (const spot of r.spots) assert(!nearestMark(marks,...spot.at,spot.at)?.id.startsWith('roadside-'));
 const stops = [...places,...FAR,...r.stations];
+const pageIds=new Set([...ids,...extras.map(w=>w.id)]);
 for(const fps of [30,60]) for(const reverse of [false,true]) {
   const seen = new Set<string>();
   let longest = 0, shortest = Infinity;
@@ -69,7 +75,7 @@ for(const fps of [30,60]) for(const reverse of [false,true]) {
       if(step%tick===0) {
         const stop=stops.find(s=>dist(s.at,p)<3.6);
         const id=stop?.name ?? nearestMark(marks,...p)?.id;
-        if(id && (stop || ids.has(id)) && !found.has(id)) {
+        if(id && (stop || pageIds.has(id)) && !found.has(id)) {
           if(found.size) {
             intervals.push((step-last)/fps);
             longest=Math.max(longest,(step-last)/fps);
@@ -77,7 +83,7 @@ for(const fps of [30,60]) for(const reverse of [false,true]) {
             shortest=Math.min(shortest,(step-last)/fps);
           }
           last=step;found.add(id);
-          if(!stop)seen.add(id);
+          if(!stop&&ids.has(id))seen.add(id);
         }
       }
       const k=speed/dist(p,q), next=r.step(...p,(q[0]-p[0])*k,(q[1]-p[1])*k);

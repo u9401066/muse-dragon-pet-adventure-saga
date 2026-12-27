@@ -1,3 +1,5 @@
+import { spans } from '../crossings070/bridges.ts';
+import { SCALE } from '../../../src/engine/realm.ts';
 /** 離線製圖。以 Realm 走得到的地點與道路為準，不重新產生地形或改動存檔。 */
 import {readFileSync} from 'node:fs';
 import {realm} from '../../../src/ui/realm.ts';
@@ -54,7 +56,8 @@ for(const [i,l] of r.roads.lines.slice(0,r.shore+1).entries()){
   roads+=`<g clip-path="url(#land)">`+stroke(d,'#563313',w+4,.38)+stroke(d,'#744625',w+1.9)+stroke(d,'#eed69b',w)+stroke(d,'#fff4ca',w/2,.84)+'</g>';
   if(i===4)roads+=`<g clip-path="url(#water)">`+stroke(d,'#284451',4.7,.46)+stroke(d,'#fff2c6',2.6,1,'5 6')+'</g>';
 }
-for(const {at:[x,y],angle} of r.bridges){
+for(const {x:px,y:py,angle} of spans(r)){
+  const x=px/SCALE,y=py/SCALE;
   const a=(angle*180/Math.PI+270)%180-90;
   roads+=`<g transform="translate(${f(x)} ${f(y)}) rotate(${f(a)})"><rect x="-9" y="-4.7" width="18" height="9.4" rx="2" fill="#80542c" stroke="#4e331c"/><path d="M-8 -3h16M-8 3h16" stroke="#ffdb93" stroke-width="1.2"/><path d="M-7 0H8" stroke="#f3d7a3" stroke-width="4" stroke-dasharray="1.2 .8"/></g>`;
 }

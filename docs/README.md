@@ -143,7 +143,9 @@
 |---|---|
 | [world-map.md](world-map.md) | 大地圖設計 |
 | [world-scale.md](world-scale.md) | 世界多大、各地多少人、城鎮地圖要多大、街景怎麼擺才夠密 |
+| [town-renewal.md](town-renewal.md) | 全部城鎮翻新表：27 張地圖與 30 個小站各該多大，長明城與三燈港怎麼加城區 |
 | [street-art-list.md](street-art-list.md) | 給 Codex 的街景素材單：154 張不能進去的房子、圍牆、田地與人群 |
+| [wild-traces-list.md](wild-traces-list.md) | 野外痕跡圖單（16 張）：大路旁邊以前有人住過的樣子 |
 | [small-map.md](small-map.md) | 城鎮、野外、室內 |
 | [map-growth.md](map-growth.md) | 地圖擴大對任務的影響 |
 | [scene-objects.md](scene-objects.md) | 每個場景的人物、物件與觸發（自動產生） |
@@ -174,6 +176,7 @@
 | [gear-art-list.md](gear-art-list.md) | 裝備圖清單 |
 | [art-goods-g4.md](art-goods-g4.md) | 四年級物品圖清單，104 件，給 Codex |
 | [art-goods-g6.md](art-goods-g6.md) | 六年級物品圖單（五塔，104 件） |
+| [art-goods-g7.md](art-goods-g7.md) | 國一物品圖清單（104 件） |
 | [notes-art.md](notes-art.md) | 手札小註的手稿圖清單（自動產生） |
 | [voice-casting.md](voice-casting.md) | 配音定版 |
 

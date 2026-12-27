@@ -31,8 +31,14 @@
     {
       "object": "noen-map",
       "at": "b01",
-      "until": "c01",
+      "until": "r01",
       "objective": "諾恩的地圖攤在桌上，上面多了六個點。看清楚是誰點的，再找出對的那一個"
+    },
+    {
+      "object": "noen-cairn",
+      "at": "r01",
+      "until": "c01",
+      "objective": "諾恩想不通，走到門口怎麼會看不見村子。陪他回村口的路邊看看，帶著心石"
     },
     {
       "object": "noen",
@@ -67,6 +73,35 @@
       "when": "before",
       "talk": [
         "地圖很舊，摺線的地方都磨白了。梨坡關往東，畫著一條路，路上什麼也沒有，乾乾淨淨。"
+      ]
+    },
+    {
+      "id": "noen-cairn",
+      "kind": "clue",
+      "sprite": "cairn",
+      "name": "村口的一堆石頭",
+      "at": [
+        5,
+        15
+      ],
+      "when": "before",
+      "talk": [
+        "一堆石頭，疊得高高的，像坐著一隻狗。牠背對著村子，臉朝著河。你走近一步，最上面那顆就喀了一聲。"
+      ]
+    },
+    {
+      "id": "village-dog",
+      "kind": "clue",
+      "sprite": "cairn",
+      "name": "村口的石頭狗",
+      "at": [
+        5,
+        15
+      ],
+      "when": "after",
+      "talk": [
+        "石頭狗坐在路口，臉朝著村子。頭上多了三顆小石子，都是路過的人放的。",
+        "諾恩把牠也畫上去了，就在那個大點旁邊，小小的，有尾巴。"
       ]
     }
   ],
@@ -252,6 +287,71 @@
       "text": "他還說，那隻熊比房子高。我跟班上每一個人都講過。我講了好多年。",
       "en": "He said the bear was taller than a house. I told everyone in my class. I told that story for years.",
       "listen": "taller",
+      "next": "r01"
+    },
+    "r01": {
+      "type": "narration",
+      "text": "諾恩還有一件事想不通。就算地圖上沒有，他走到門口，總該看見屋子吧。你們陪他回村口去看。路邊有一堆石頭，疊得像坐著一隻狗，背對著村子，臉朝著河。諾恩往後退了一步。",
+      "en": "There's one more thing Noen doesn't understand. He walked right past your doors. Why didn't he see the houses? You all go back to the edge of the village with him. A pile of stones is sitting beside the road like a dog, with its back to the village.",
+      "listen": "past",
+      "next": "r02"
+    },
+    "r02": {
+      "type": "line",
+      "speaker": "noen",
+      "expr": "surprised",
+      "text": "就是牠！我一停下來，牠就叫，叫到我往前走為止。我以為牠在說，這裡沒有東西，不用看了。",
+      "en": "That's it! Every time I stopped, it barked until I walked on. I thought it was telling me that there was nothing here to see.",
+      "listen": "barked",
+      "next": "r03"
+    },
+    "r03": {
+      "type": "line",
+      "speaker": "opal",
+      "expr": "surprised",
+      "text": "這不是路口那堆石頭嗎？從前牧羊人疊的，臉朝著我們村子，走累的人看見牠，就知道可以進來坐。這裡白了十八年……牠是不是以為，我們都不在了？",
+      "en": "I know those stones! Shepherds put them here long ago. They used to face the village, so tired people knew where to stop. But this place was white for eighteen years. Does it think that we're all gone?",
+      "listen": "shepherds",
+      "next": "r04"
+    },
+    "r04": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "門開著，湯在冒煙，歐珀講話那麼大聲，牠都不回頭看一下！……諾恩，牠跟你好像喔。",
+      "en": "The door is open, the soup is hot, and Opal is so loud! And it never once looks back! Noen, it's just like you.",
+      "listen": "loud",
+      "next": "r05"
+    },
+    "r05": {
+      "type": "narration",
+      "text": "你們又停在路口不走，石頭狗急了，跳起來繞圈子，跑一步，掉一顆石頭。牠胸口刻著一行字，縫裡塞滿了白灰。你說，我念給牠聽。希爾薇把盾牌靠過來，擋在你和牠中間。諾恩抱緊地圖，站到歐珀後面去了。",
+      "en": "You're all standing still again, and that worries the stone dog. It jumps up and runs in circles, and it loses a stone with every step. There are words on its chest, full of white dust. \"I'll read them to it,\" you say. Sylvie puts her shield between you and the dog. Noen hides behind Opal.",
+      "listen": "circles",
+      "next": "r06"
+    },
+    "r06": {
+      "type": "battle",
+      "foe": "cairn-hound",
+      "tune": {
+        "level": 7
+      },
+      "next": "r07"
+    },
+    "r07": {
+      "type": "narration",
+      "text": "「疊石為記，引人下山。」你念完，石頭一顆一顆滾回去。巴特剛好在後面喊，湯好了。狗的耳朵動了一下，牠轉過身，第一次把臉朝著村子，看了好久。然後牠繞到諾恩背後，用頭頂他，這一次是往村子裡面頂。",
+      "en": "You read the words aloud, and the stones roll back one by one. Behind you, Bart shouts that the soup is ready. The dog turns round and looks at the village for a long time. Then it walks behind Noen and pushes him with its head. This time, it pushes him towards the houses.",
+      "listen": "towards",
+      "next": "r08"
+    },
+    "r08": {
+      "type": "line",
+      "speaker": "noen",
+      "expr": "smile",
+      "text": "好，好，我進去！（抱著地圖，被頂得一直往前跑）點要點在哪裡？你算給我看！",
+      "en": "All right, all right, I'm going in! (runs, with the map in his arms) Where does the dot go? Show me!",
+      "listen": "dot",
       "next": "c01"
     },
     "c01": {

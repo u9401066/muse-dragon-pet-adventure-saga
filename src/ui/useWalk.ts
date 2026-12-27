@@ -65,6 +65,11 @@ export function useWalk({ book, tell }: { book: RefObject<Book | null>; tell: (t
   const inside = useRef(zone);
   inside.current = zone;
 
+  const enabled = book.current?.save.settings.encounters;
+  useEffect(() => {
+    road.current?.arrive(at.current);
+    if (!enabled) { shadowAt.current = null; setShadow(null); }
+  }, [enabled]);
   const step = (t: Travel) => {
     at.current = t.at; meter.travel(t);
     if (spot.current === 'kingdom' && !hold.on && !document.hidden && book.current?.save.settings.encounters && !attire.resting) {

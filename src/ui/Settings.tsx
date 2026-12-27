@@ -33,9 +33,10 @@ export function Settings({ head, save, act, onNovel }: { /** 面板的分頁列 
         <SoundChoice on={settings.sound} onChange={(on) => act({ type: 'sound', on })} />
         <fieldset><legend>英文配音</legend>{([[true, '開啟'], [false, '關閉']] as const).map(([v, t]) => (
           <label key={t}><input type="radio" name="voice" checked={settings.voice === v} onChange={() => act({ type: 'voice', on: v })} />{t}</label>))}</fieldset>
-        <fieldset><legend>路上遇見影子</legend>{([[true, '會'], [false, '不會']] as const).map(([v, t]) => (
-          <label key={t}><input type="radio" name="encounters" checked={settings.encounters === v} onChange={() => act({ type: 'encounters', on: v })} />{t}</label>))}</fieldset>
-        <p className="soft">在大地圖上走遠路，偶爾會遇見失名者的影子。可以練習，也可以繞開，不管輸贏，東西都不會少。</p>
+        <fieldset className="wrap"><legend>路上遇見影子</legend>{([['rare', '偶爾'], ['normal', '適中'], ['often', '常常'], ['off', '關閉']] as const).map(([v, t]) => (
+          <label key={v}><input type="radio" name="encounters" checked={(settings.encounters ? settings.encounterRate ?? 'rare' : 'off') === v}
+            onChange={() => act(v === 'off' ? { type: 'encounters', on: false } : { type: 'encounters', on: true, rate: v })} />{t}</label>))}</fieldset>
+        <p className="soft">在大地圖上走一段路，可能會遇見失名者的影子。想練習就點一下；不想理牠就繼續走，走遠了牠會自己不見。</p>
         <fieldset className="wrap"><legend>路上的話</legend>{TALKS.map(([v, t]) => (
           <label key={v}><input type="radio" name="talk" checked={settings.talk === v} onChange={() => act({ type: 'talk', mode: v })} />{t}</label>))}</fieldset>
         <p className="soft">在城鎮裡走路的時候，偶爾會聽見旅伴說一兩句話，不用停下來。聽過的都收在手札的「見聞」裡。</p>

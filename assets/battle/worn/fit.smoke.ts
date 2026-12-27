@@ -11,9 +11,9 @@ import { thread } from './thread.ts';
 
 test('全圖鑑逐一穿上，戰鬥、地圖與走路圖都能辨認。貼身件須有對應材質', () => {
   const every = [gear, items, ...files].flatMap(f => itemFileSchema.parse(f).items).filter(i => i.kind === 'gear');
-  // 四、六年級與國一的圖還在畫。沒有圖的先不穿在身上，三、五年級與早期的裝備一件都不能少
+  // 國一還在畫，三到六年級與早期的裝備一件都不能少
   const drawn = new Set(wardrobe.map(i => i.id)), waiting = every.filter(i => !drawn.has(i.id));
-  const later = new Set(files.flatMap(f => f.items.filter(i => /^g[467]-/.test(i.plan)).map(i => i.id)));
+  const later = new Set(files.flatMap(f => f.items.filter(i => /^g7-/.test(i.plan)).map(i => i.id)));
   expect(waiting.filter(i => !later.has(i.id)).map(i => i.id)).toEqual([]);
   const all = every.filter(i => drawn.has(i.id));
   const start: Dress = {gear:bareSlots(),stage:'juvenile',look:'silver'};

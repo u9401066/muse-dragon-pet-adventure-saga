@@ -1,3 +1,4 @@
+import { flagOf, type Crossing } from '../../assets/map/crossings070/bridges.ts';
 /** 畫面之間怎麼接：目前蓋在地圖上的是哪一張面板，以及一場戰鬥的來歷 */
 import type { Encounter } from '../../assets/battle/encounters/road.ts';
 import type { Foe, Question, StoryNode, Zone, ZoneObject } from '../content/schema.ts';
@@ -14,11 +15,12 @@ import type { Tab } from './panels.ts';
 
 export type Tune = Extract<StoryNode, { type: 'battle' }>['tune'];
 /** object：鎮上的對手；next：劇情戰勝利後的節點；script：正在走的主線或支線 */
-export type Fight = { /** 開戰前走過、還沒存的岔路；贏了才記 */ turns?: readonly string[]; foe: string; /** 劇本只替這一場改的條件 */ tune?: Tune; object: string | null; next: string | null; script: string | null; /** 正在解咒的物品 */ curse?: string; /** 心石試煉的哪一層；開戰時就定下來 */ heart?: { breath: Breath; layer: number; won: number } };
+export type Fight = { bridge?: Crossing; /** 開戰前走過、還沒存的岔路；贏了才記 */ turns?: readonly string[]; foe: string; /** 劇本只替這一場改的條件 */ tune?: Tune; object: string | null; next: string | null; script: string | null; /** 正在解咒的物品 */ curse?: string; /** 心石試煉的哪一層；開戰時就定下來 */ heart?: { breath: Breath; layer: number; won: number } };
 export type Overlay =
   | { kind: 'story'; script: string; /** 這是第幾段；走完時只記這一段 */ beat?: number; at: string; until?: string | undefined; /** 走完以後再走一次：走完以前世界照舊 */ again?: true | undefined }
   | { kind: 'talk'; o: ZoneObject; line: number; /** 見面先說的一句 */ hello?: string | undefined }
   | { kind: 'ask'; o: ZoneObject }
+  | { kind: 'bridge'; bridge: Crossing }
   | { kind: 'battle'; fight: Fight; /** 開打那一刻定下來的對手；打到一半升級也不會變 */ foe: Foe; start: Start; /** 第幾次開打，重來時整個畫面換新的 */ run: number }
   | { kind: 'camp'; fight: Fight; missed: Question[] }
   | { kind: 'road'; encounter: Encounter }
@@ -33,12 +35,19 @@ export const rival = (f: Fight, save: SaveData): Foe => {
   if (f.heart) return heartFoe(f.heart.breath, f.heart.layer, f.heart.won);
   if (f.curse) return curseFoe(f.curse);
   const foe = foeById(f.foe), { level, share, verse } = f.tune ?? {}, grown = rivalAt(levelOf(save.dragon.xp), save.dragon.stage, save.progress.losses[against(f)]?.times);
+  if (f.bridge) {
+    const b = f.bridge;
+    // 第一次過橋只是一小段喚名：跟著小龍長、輸了會好打一點，最多多 45 點血量
+    return { ...foe, name: '忘了橋名的守橋人', level: save.player.grade, hp: 45 + Math.min(45, Math.round(grown.hp * .2)), power: Math.round(7 * Math.min(1.5, grown.power)),
+      inscription: b.name + b.verse, intro: '橋頭只剩一塊空白的石牌。你能幫我念出上面的字嗎？',
+      restored: '石牌上浮出「'+b.name+'」三個字。守橋人讓開一步，往後來回都能走了。' };
+  }
   return { ...foe, level: level ?? foe.level, inscription: verse ?? foe.inscription, hp: Math.max(1, Math.round((share ?? 1) * (foe.hp + grown.hp))), power: Math.round(foe.power * grown.power) };
 };
 /** 解咒與試煉：借用失名者的樣子，不算在圖鑑裡 */
 export const rite = (f: Fight) => (f.heart ? 'heart' as const : f.curse ? 'curse' as const : undefined);
 /** 落敗紀錄記在誰名下 */
-export const against = (f: Fight) => (f.heart ? `heart:${f.heart.breath}` : f.curse ? `curse:${f.curse}` : f.foe);
+export const against = (f: Fight) => (f.bridge ? flagOf(f.bridge) : f.heart ? `heart:${f.heart.breath}` : f.curse ? `curse:${f.curse}` : f.foe);
 
 /** 一場戰鬥怎麼收尾：贏了、輸了、打到一半離開、從頭再打、在營火邊選重來、在營火邊選休息 */
 export type Close = 'won' | 'lost' | 'left' | 'again' | 'retry' | 'rest';
@@ -51,6 +60,7 @@ export function nextOf(f: Fight, how: Close, saved: boolean): Next {
   if (how === 'again') return { to: 'fight' };
   if (how === 'lost') return { to: 'camp' };
   if (how === 'left' && !rite(f)) return { to: 'map' };
+  if (how === 'rest' && f.bridge) return { to: 'map' };
   if (how === 'rest' && !rite(f)) return { to: 'town' };
   if (how === 'retry' && !f.script) return { to: 'fight' };
   const won = how === 'won';
@@ -62,11 +72,11 @@ export function nextOf(f: Fight, how: Close, saved: boolean): Next {
 /** 打完（不論輸贏）要記的事：用掉帶上場的餘燼；輸了記一次，已經復名的夥伴陪練不算（故事裡再遇到的要算，下一次才會好打一點）。打到一半離開不會走到這裡 */
 export const billOf = (f: Fight, won: boolean, { ember, restored, back }: { ember: boolean; restored: readonly string[]; /** 念回的真名比例 */ back: number }): GameAction[] => [
   ...(ember ? [{ type: 'kindle' } as const] : []),
-  ...(!won && (rite(f) || f.script || !restored.includes(f.foe)) ? [{ type: 'lose', foe: against(f), back } as const] : []),
+  ...(!won && (f.bridge || rite(f) || f.script || !restored.includes(f.foe)) ? [{ type: 'lose', foe: against(f), back } as const] : []),
 ];
 /** 贏的那一刻記下的戰果 */
 export const prizeOf = (f: Fight): GameAction =>
-  f.heart ? { type: 'layer', breath: f.heart.breath } : f.curse ? { type: 'lift', item: f.curse } : { type: 'win', foe: f.foe, ...(f.tune?.part && { road: true }) };
+  f.bridge ? { type:'flag', flag:flagOf(f.bridge) } : f.heart ? { type: 'layer', breath: f.heart.breath } : f.curse ? { type: 'lift', item: f.curse } : { type: 'win', foe: f.foe, ...(f.tune?.part && { road: true }) };
 
 export const home = kingdom.center;
 /** 城門外的大道 */

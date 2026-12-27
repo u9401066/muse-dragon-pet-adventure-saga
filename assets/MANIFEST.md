@@ -6,6 +6,328 @@
 
 | 檔案 | 用途 | 尺寸 / 格式 | 位元組 | SHA-256 | 來源與授權 |
 |---|---|---|---|---|---|
+| `portraits/angie-determined.webp` | 國一支線 安琪 堅定 | 331×345 WebP，透明背景 | 31244 | `93ed9129befd4131ec3ecb38b368df166d4d2e7a34de896e667007cb4ffde1f0` | OpenAI ImageGen 原創，依原角色換表情，ImageMagick 分切轉檔 |
+| `portraits/angie-excited.webp` | 國一支線 安琪 興奮 | 332×344 WebP，透明背景 | 32044 | `2299b84b515ead45d19586cd833f87b46defac2322f1918245c3ee74b0808639` | OpenAI ImageGen 原創，依原角色換表情，ImageMagick 分切轉檔 |
+| `portraits/annie-excited.webp` | 國一支線 安妮 興奮 | 345×346 WebP，透明背景 | 33236 | `e542ed920959b0657d0bbea79191aabc706e7224dfaa462be850575c5b8358f2` | OpenAI ImageGen 原創，依原角色換表情，ImageMagick 分切轉檔 |
+| `portraits/bena-surprised.webp` | 國一支線 貝娜 驚訝 | 361×325 WebP，透明背景 | 39292 | `aefd74695bc8ce906c6817b6ff6e33a0b7d11da33a0336daa75355427eb4f894` | OpenAI ImageGen 原創，依原角色換表情，ImageMagick 分切轉檔 |
+| `portraits/didi-surprised.webp` | 國一支線 迪迪 驚訝 | 342×349 WebP，透明背景 | 32640 | `7d8c739e49702e84cd7a4294e9f14d15483b6c052f9a1891479ea5da64914237` | OpenAI ImageGen 原創，依原角色換表情，ImageMagick 分切轉檔 |
+| `portraits/gavin-smile.webp` | 國一支線 蓋文 微笑 | 363×342 WebP，透明背景 | 31270 | `d5f1c5d590cae5bddc95a887604ac3a66023b737c28fb4f44f91ae97ac6dd4f6` | OpenAI ImageGen 原創，依原角色換表情，ImageMagick 分切轉檔 |
+| `portraits/gib-surprised.webp` | 國一支線 吉博 驚訝 | 381×325 WebP，透明背景 | 36488 | `dde668cb405456488278dbb910220c11164d0eb7b5011d7683427c0b5ebfa7bb` | OpenAI ImageGen 原創，依原角色換表情，ImageMagick 分切轉檔 |
+| `portraits/jep-smile.webp` | 國一支線 傑普 微笑 | 375×330 WebP，透明背景 | 30468 | `aa210bd308c45f6137b6f2cd899508ac11cf341555b98b64a6ca01cd14d7be3a` | OpenAI ImageGen 原創，依原角色換表情，ImageMagick 分切轉檔 |
+| `portraits/lotta-sad.webp` | 國一支線 蘿塔 難過 | 356×342 WebP，透明背景 | 33370 | `b0f2e19700c3dc3afef1f429dc7faed5aa1f040f3daf0bcecc2bdd0d9c384dac` | OpenAI ImageGen 原創，依原角色換表情，ImageMagick 分切轉檔 |
+| `portraits/mia-determined.webp` | 國一支線 米雅 堅定 | 348×326 WebP，透明背景 | 27940 | `399d724fb9895f29d58484f7423c6b77e08487bcb24c53f8231550fd88047b8c` | OpenAI ImageGen 原創，依原角色換表情，ImageMagick 分切轉檔 |
+| `portraits/noen-determined.webp` | 國一支線 諾恩 堅定 | 362×317 WebP，透明背景 | 28764 | `a393b66865df791d36cafbdbf7f86abc6c6816a73eaeb029d9b588cffefff2b1` | OpenAI ImageGen 原創，依原角色換表情，ImageMagick 分切轉檔 |
+| `portraits/noen-sad.webp` | 國一支線 諾恩 難過 | 351×318 WebP，透明背景 | 27554 | `5619197b04d547ad621ee697f3a375e4d0381f417ddaaaaaf9d9c0d732538410` | OpenAI ImageGen 原創，依原角色換表情，ImageMagick 分切轉檔 |
+| `portraits/noen-surprised.webp` | 國一支線 諾恩 驚訝 | 356×336 WebP，透明背景 | 29586 | `35193f51052c8f4d02a798b7b8f5d814fa1eb3d1d543d87215762a9f9334d989` | OpenAI ImageGen 原創，依原角色換表情，ImageMagick 分切轉檔 |
+| `portraits/ollie-boy-determined.webp` | 國一支線 奧利 堅定 | 350×351 WebP，透明背景 | 27226 | `1477d9a5b3ac16fb58f44ebc246293486d30d3b0a14de7e2c748d98961e09dc3` | OpenAI ImageGen 原創，依原角色換表情，ImageMagick 分切轉檔 |
+| `portraits/ollie-boy-smile.webp` | 國一支線 奧利 微笑 | 346×356 WebP，透明背景 | 27960 | `9ad879d42eac43918274aed42d7421c34bf2692b67ceea210ab9ce59aea50c72` | OpenAI ImageGen 原創，依原角色換表情，ImageMagick 分切轉檔 |
+| `portraits/payne-sad.webp` | 國一支線 培恩 難過 | 374×318 WebP，透明背景 | 30906 | `2c00608233dd0b3799e1841450bd7b864fd4cf2dd3f6f4c6eaf1e4930ab94edb` | OpenAI ImageGen 原創，依原角色換表情，ImageMagick 分切轉檔 |
+| `portraits/wynn-sad.webp` | 國一支線 柯林 難過 | 349×346 WebP，透明背景 | 24508 | `c3c17417f49d36e190f6c9f39da1a9c106aefa59dc49de2575d56a16535887cc` | OpenAI ImageGen 原創，依原角色換表情，ImageMagick 分切轉檔 |
+| `portraits/flo-gentle.webp` | 國一支線 芙洛阿嬤 溫和 | 361×324 WebP，透明背景 | 29394 | `097affe5e1e6179064f62630f2e8ae8a4bbfea8f7814b840f284e7e4714042ad` | OpenAI ImageGen 原創，依原角色換表情，ImageMagick 分切轉檔 |
+| `portraits/chalk-aunt-neutral.webp` | 國一支線 排隊的阿姨 對話立繪 | 340×321 WebP，透明背景 | 32212 | `0df9c82afb5f052c8be20bc633762b228a2e1755ddec12a36423155c2526da1d` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-chalk-aunt.webp` | 國一支線 排隊的阿姨 正面立牌 | 512×768 WebP，透明背景 | 10788 | `23ecc2a0846c4ddf54dcde736242456bb7c09315b6303fc835938d10a0d2519f` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-chalk-aunt-side.webp` | 國一支線 排隊的阿姨 朝右側面立牌 | 512×768 WebP，透明背景 | 9704 | `9218cf840de509a6b42fb36d83ebc5cfd060f3306e27b4ceb4eb243fb02a2cb6` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-chalk-aunt-back.webp` | 國一支線 排隊的阿姨 背面立牌 | 512×768 WebP，透明背景 | 9902 | `2bea97e18ad9fb1eaabb1c594812fc44ff5acda572bb96468f6fd7aed8005481` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/kettle-boy-neutral.webp` | 國一支線 排隊裝水的男孩 對話立繪 | 352×305 WebP，透明背景 | 32606 | `085cb7cb877c8d66ee606edefce269abd22c6f18183c28d5526da5b973786d18` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-kettle-boy.webp` | 國一支線 排隊裝水的男孩 正面立牌 | 512×768 WebP，透明背景 | 7544 | `7692bf816c77cf2ba8be590755c43b327eae8facaf88d7b3412d848a0dfa3813` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-kettle-boy-side.webp` | 國一支線 排隊裝水的男孩 朝右側面立牌 | 512×768 WebP，透明背景 | 6252 | `3cb7d10b863c5931adb76ddbca905da67df042b63e6913d03f65ed9df7bc8a4c` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-kettle-boy-back.webp` | 國一支線 排隊裝水的男孩 背面立牌 | 512×768 WebP，透明背景 | 7246 | `51abf37cd6130d5623d035972077ff26e0e189404b63ae8ecbe3fd2426031fe2` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/wash-nelda-neutral.webp` | 國一支線 奈達 對話立繪 | 391×311 WebP，透明背景 | 34980 | `7656a02b1450626ffbfc236015852ee142129293ff3f64ec0f05661fe694139e` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-wash-nelda.webp` | 國一支線 奈達 正面立牌 | 512×768 WebP，透明背景 | 11342 | `0cfcc2d642e96613a48f4422129eff22ca0ea41b65e5b4c55961d41e63b9ab03` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-wash-nelda-side.webp` | 國一支線 奈達 朝右側面立牌 | 512×768 WebP，透明背景 | 11280 | `80a8a392fb88eb440394b9e266909325b04c1cf36caf578404498e2378707379` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-wash-nelda-back.webp` | 國一支線 奈達 背面立牌 | 512×768 WebP，透明背景 | 10340 | `befbe76acdaf39a7ee00cc01fb5eaa5c912ac9328b62f9ef50218aa3b3b05b14` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/benji-neutral.webp` | 國一支線 班吉 對話立繪 | 317×320 WebP，透明背景 | 33070 | `c2173fb77f76441ce6026d165efade98baf2ffa1efc1f57404f5cd9e204648e8` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-benji.webp` | 國一支線 班吉 正面立牌 | 512×768 WebP，透明背景 | 9054 | `3f716a9e2a2677a629d82ce467a24cbe1e39bffe27577e196503124869513e3c` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-benji-side.webp` | 國一支線 班吉 朝右側面立牌 | 512×768 WebP，透明背景 | 8468 | `a89da3e865118ff1933fc10c3007f12ab53f23bebc8cb9922cdb304a4cc4e707` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-benji-back.webp` | 國一支線 班吉 背面立牌 | 512×768 WebP，透明背景 | 8006 | `b70050faf61362fa704def6542edc68b6ef1a206628fc7832b2c7a191583066a` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/dutch-neutral.webp` | 國一支線 達奇 對話立繪 | 378×317 WebP，透明背景 | 32866 | `df7b09f0186fa74bcd17a3ca78592ce3744a4317f32d2426f84300598ead04c7` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-dutch.webp` | 國一支線 達奇 正面立牌 | 512×768 WebP，透明背景 | 11586 | `e7df5c51de140cd8d36fcf39272cc2dc3f7a59c09134a8e01614da179dc7d9ad` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-dutch-side.webp` | 國一支線 達奇 朝右側面立牌 | 512×768 WebP，透明背景 | 11136 | `403c1c5d72418c23c2439fbbdcfcf88d412869756b0a59220e9dc99380b4339c` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-dutch-back.webp` | 國一支線 達奇 背面立牌 | 512×768 WebP，透明背景 | 11962 | `083a8a2eef625641e037e02d7a1f88ad1356f5d5a816bc6da7800b2ddf693f1e` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/flo-neutral.webp` | 國一支線 芙洛阿嬤 對話立繪 | 378×319 WebP，透明背景 | 36300 | `12f727e3f9ab1bf3a5ed4fe74e587d8fca004f71bf88251fd891a8feb07dcb89` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-flo.webp` | 國一支線 芙洛阿嬤 正面立牌 | 512×768 WebP，透明背景 | 7914 | `9e3c1bfaef4ffb99705acac0256df7cf5aab15fad0c49e47164ca502bb528b04` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-flo-side.webp` | 國一支線 芙洛阿嬤 朝右側面立牌 | 512×768 WebP，透明背景 | 8740 | `b3a512194fce29fa47a4e24de3f1d0943f348fb72babb9f57d6d2f8b8011dcaf` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-flo-back.webp` | 國一支線 芙洛阿嬤 背面立牌 | 512×768 WebP，透明背景 | 7620 | `5b99db57514ddf5387e2ac13d48b66e0009c100718f46e6d9719254ae5b84ef0` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/ollie-boy-neutral.webp` | 國一支線 奧利 對話立繪 | 306×316 WebP，透明背景 | 26228 | `f9deb2bc9c28876066c668ae5e27539ed45c78bb014864703de8d798780f1e75` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-ollie-boy.webp` | 國一支線 奧利 正面立牌 | 512×768 WebP，透明背景 | 6068 | `dd34721dcf08dd4c1d28f2b0a7e1a3e0efc4fdda5751d5a982d4ee82054283d2` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-ollie-boy-side.webp` | 國一支線 奧利 朝右側面立牌 | 512×768 WebP，透明背景 | 6412 | `670a932942ab72473180a986549f5352225bf508a36562b9fecd262bdc6e55af` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-ollie-boy-back.webp` | 國一支線 奧利 背面立牌 | 512×768 WebP，透明背景 | 5432 | `fd1efdb7f06be89a3201379b1a1765984571f1199066592bb52e7fcc4a97503b` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/duty-boy-neutral.webp` | 國一支線 畢利 對話立繪 | 345×322 WebP，透明背景 | 36824 | `3a83fd96442045f8cb402d244be2af4eebfa4cb78ae74811db9e61ff40cab97f` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-duty-boy.webp` | 國一支線 畢利 正面立牌 | 512×768 WebP，透明背景 | 7382 | `d15bc0b0b65cb76503d880bd39d6c28bd3e3f399ab5481ba3fb73b0cca231423` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-duty-boy-side.webp` | 國一支線 畢利 朝右側面立牌 | 512×768 WebP，透明背景 | 8544 | `16ee65113ecd76446f0d326d9de024706925d085e620e68c58c448e8bb8b3592` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-duty-boy-back.webp` | 國一支線 畢利 背面立牌 | 512×768 WebP，透明背景 | 6916 | `6feb0ddbb8921ae05db38299e618b5042e7a0ff216f460bfda2f5389bf72e1fa` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/box-man-neutral.webp` | 國一支線 背著長箱子的先生 對話立繪 | 338×312 WebP，透明背景 | 32748 | `895ec1d3df5b696b5b2185bb37cc9ee0e2d0104b117f84e2ebff86732da1562e` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-box-man.webp` | 國一支線 背著長箱子的先生 正面立牌 | 512×768 WebP，透明背景 | 9794 | `fa16491782821ae0b593125a410aefb41bbe53c4abdd0419f704a8dac8fe64fb` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-box-man-side.webp` | 國一支線 背著長箱子的先生 朝右側面立牌 | 512×768 WebP，透明背景 | 10880 | `19641eb87e52f0a5338785b0eca9d01ae9fc6b2bd316c44c61c32f30b58219e9` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-box-man-back.webp` | 國一支線 背著長箱子的先生 背面立牌 | 512×768 WebP，透明背景 | 9660 | `9fbd6d93c1b2d63201425a7901f57716ac9f5685b7501b71a1dcfcc3a0ab4cdb` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/randy-neutral.webp` | 國一支線 藍迪 對話立繪 | 317×319 WebP，透明背景 | 27650 | `a9408202febbcdbebf9e9dbff03a2845dcee3f45441548cb928b79e2ff14bfc2` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-randy.webp` | 國一支線 藍迪 正面立牌 | 512×768 WebP，透明背景 | 11794 | `350134e29bdf0890292bc9da3c501b37dcb9e5772b77834521b77b84629637a1` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-randy-side.webp` | 國一支線 藍迪 朝右側面立牌 | 512×768 WebP，透明背景 | 9646 | `9084939af327da0d0493a3f4a8596ce3871975a24d4eb2cff573fd88cd2fa763` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-randy-back.webp` | 國一支線 藍迪 背面立牌 | 512×768 WebP，透明背景 | 9346 | `866d14fc8d81d5467f665b68a5848c29658cbab9a5efacdd8260a1bdc62381f7` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/ribbon-woman-neutral.webp` | 國一支線 蕾雅 對話立繪 | 343×313 WebP，透明背景 | 30860 | `a1bc705ca7d2de15fd7f2404722dc59547042036eef026e90ce8721d94edb09d` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-ribbon-woman.webp` | 國一支線 蕾雅 正面立牌 | 512×768 WebP，透明背景 | 9122 | `6dcd3c898753754338416f2127d11319417a5c593a0120f64fd52463d970d677` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-ribbon-woman-side.webp` | 國一支線 蕾雅 朝右側面立牌 | 512×768 WebP，透明背景 | 10552 | `d4df9e2f56ed9dad1023bfd0caa4e355abd6a2f36def49b89c3719eea17fe023` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-ribbon-woman-back.webp` | 國一支線 蕾雅 背面立牌 | 512×768 WebP，透明背景 | 8536 | `33074e2de3aa5223afc7221ed8cccd78ff25d3e86a4487bd3955bfa921eafa18` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/gray-neutral.webp` | 國一支線 箍桶的葛萊 對話立繪 | 391×317 WebP，透明背景 | 41390 | `53f1da5bda85f6e264f9b98dac44d4bf66d9358ad8844e3192cd3c82527e7415` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-gray.webp` | 國一支線 箍桶的葛萊 正面立牌 | 512×768 WebP，透明背景 | 12880 | `d0c0d18f296fb6f0180bcebf9f679bfe3053de8f7d898d48395ec7018d093086` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-gray-side.webp` | 國一支線 箍桶的葛萊 朝右側面立牌 | 512×768 WebP，透明背景 | 11734 | `c161f00b53e3e0c923dd3d46218a183137add50c49f72f81196b958d060d0ff6` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-gray-back.webp` | 國一支線 箍桶的葛萊 背面立牌 | 512×768 WebP，透明背景 | 12238 | `6dc038e00e3e799121619ced208ff4bd380d27d3b4a95cf9181df29c2244f187` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/lotta-neutral.webp` | 國一支線 蘿塔 對話立繪 | 337×317 WebP，透明背景 | 30446 | `c5da34215e8dc299e538c5f1ae642d982ac1716904a79ffb3ae44f71b1273a2e` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-lotta.webp` | 國一支線 蘿塔 正面立牌 | 512×768 WebP，透明背景 | 8910 | `313d7387afb3d4dedd931e0c6faa04c99a29438eedf1ae43c238ce3d214b8555` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-lotta-side.webp` | 國一支線 蘿塔 朝右側面立牌 | 512×768 WebP，透明背景 | 9654 | `551bcb2e6453cae424960dfc6eb7f37b82d672b4a8125f5099658353cfc86e4b` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-lotta-back.webp` | 國一支線 蘿塔 背面立牌 | 512×768 WebP，透明背景 | 8692 | `80771a7ca2bd1d72159e898ff5fbc164da428f63083f2dff79265a0690c5dd9b` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/shearer-neutral.webp` | 國一支線 剪羊毛的阿姨 對話立繪 | 373×315 WebP，透明背景 | 36642 | `4fee5e5516e61bf7edd0704f6a8ba77cf33ba7789feddd49641ce40d1cee39fe` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-shearer.webp` | 國一支線 剪羊毛的阿姨 正面立牌 | 512×768 WebP，透明背景 | 11344 | `042ebef710bfea3a2c06263121418a633fa70c7f24dc7f8b7f63dc393c566fc5` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-shearer-side.webp` | 國一支線 剪羊毛的阿姨 朝右側面立牌 | 512×768 WebP，透明背景 | 10612 | `f757d9beb216cb92abff5ce6309bf52d46e9fd9d43e14e1d0ef45e5d4427c509` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-shearer-back.webp` | 國一支線 剪羊毛的阿姨 背面立牌 | 512×768 WebP，透明背景 | 9740 | `7613802123f8e22b04ba3de602ede99f6f9d933a75f8b56acc8d6813c049263a` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/mia-neutral.webp` | 國一支線 米雅 對話立繪 | 342×318 WebP，透明背景 | 29142 | `9ee303ca3338aba91d699bfe4e9ad573be9ab0433d05eece6cfdefbaf86fa81b` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-mia.webp` | 國一支線 米雅 正面立牌 | 512×768 WebP，透明背景 | 6644 | `df4b50eca3b8edb1df1cd3cad67a25f4615be7dee00bee275e066b86fb8ff525` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-mia-side.webp` | 國一支線 米雅 朝右側面立牌 | 512×768 WebP，透明背景 | 6986 | `b33300f03c57a430ad0a226913809c0f6da49c9738465e292b48b02e3260a3e8` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-mia-back.webp` | 國一支線 米雅 背面立牌 | 512×768 WebP，透明背景 | 6216 | `315b852569c6dcc794fe72697f97be001fdbd0a92f5d679850b4151efd1bd3ce` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/herman-neutral.webp` | 國一支線 賀曼阿公 對話立繪 | 381×317 WebP，透明背景 | 31670 | `d56ebab3d870cab7004518cf0c64a64686f654676c96398757cc6d714f21f844` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-herman.webp` | 國一支線 賀曼阿公 正面立牌 | 512×768 WebP，透明背景 | 8888 | `b68a8eb7c16bf240f4d1ba0f2daed9a9d1d06442f9de50b1d3ec6de9b9798493` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-herman-side.webp` | 國一支線 賀曼阿公 朝右側面立牌 | 512×768 WebP，透明背景 | 8982 | `74a223f3b1c5d1c89be72ff070e7df8768d80ea48a7ff4da987752057aad7fe2` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-herman-back.webp` | 國一支線 賀曼阿公 背面立牌 | 512×768 WebP，透明背景 | 8328 | `6d4281b59af85f45256be9b23dd77603dffa3265f61272179b11f2237403f8c4` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/hand-granny-neutral.webp` | 國一支線 山上的阿嬤 對話立繪 | 289×315 WebP，透明背景 | 31686 | `cebc19e3907eb280a6bec244f55c21a058c0cb33163aa9461b089b21a39c83d4` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-hand-granny.webp` | 國一支線 山上的阿嬤 正面立牌 | 512×768 WebP，透明背景 | 7588 | `9c9f123018ceba25ca24acd2b6be8bad78713e7be683bc0e29fdce86a7a70a06` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-hand-granny-side.webp` | 國一支線 山上的阿嬤 朝右側面立牌 | 512×768 WebP，透明背景 | 8292 | `75a936d64e83bb33c7a4d3a92dbf719bf73c2ff819236b2f71ad4f089bbdcc9f` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-hand-granny-back.webp` | 國一支線 山上的阿嬤 背面立牌 | 512×768 WebP，透明背景 | 7266 | `d3adce15cf477b41b6ad7bd1ddb30d9dadf3a0ec063fff1ee5de28c9a49cada8` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/lost-boy-neutral.webp` | 國一支線 走散的小男孩 對話立繪 | 254×320 WebP，透明背景 | 26234 | `c58184df409396dd01a4d8cc266eda2527999a189a71bd671f0f451b33db51c7` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-lost-boy.webp` | 國一支線 走散的小男孩 正面立牌 | 512×768 WebP，透明背景 | 4932 | `cc783d7fdc46b34ccb061c3fea93a7a92cb67ee9ad6ed5f71cc21d6b483ab66f` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-lost-boy-side.webp` | 國一支線 走散的小男孩 朝右側面立牌 | 512×768 WebP，透明背景 | 5084 | `125cb787d3b4a7873eee921ec858ea8b9e3ecb416510a3f44ca5f3318a755408` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-lost-boy-back.webp` | 國一支線 走散的小男孩 背面立牌 | 512×768 WebP，透明背景 | 4654 | `6c65be0c76eda5750e235529e7b525d48f9db8a7c08db3e6add11f113e28c78f` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/grinder-grey-neutral.webp` | 國一支線 磨刀的葛瑞 對話立繪 | 359×321 WebP，透明背景 | 34128 | `71c022fee4e362c0578e67cae98149c1c383b63b424f0196127c6dd51d35782a` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-grinder-grey.webp` | 國一支線 磨刀的葛瑞 正面立牌 | 512×768 WebP，透明背景 | 9740 | `a655cbed1b3166ad3867628bb56095942a6d578c59f186056f9e34d31a0af35d` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-grinder-grey-side.webp` | 國一支線 磨刀的葛瑞 朝右側面立牌 | 512×768 WebP，透明背景 | 11258 | `2cc0b55112c5c176075dcac25e321f80b7f8d0a1bc934568183425624cd4715f` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-grinder-grey-back.webp` | 國一支線 磨刀的葛瑞 背面立牌 | 512×768 WebP，透明背景 | 9602 | `227fe3d76954b67c5e00a68645a7078691e2acb8aa552d4148310e63c5a78bfe` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/chalk-boy-neutral.webp` | 國一支線 畫地圖的男孩 對話立繪 | 365×377 WebP，透明背景 | 33468 | `152426bb8a4138263d9ce4749ab275a1fa228863b227af7d90a542aafdd97655` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-chalk-boy.webp` | 國一支線 畫地圖的男孩 正面立牌 | 512×768 WebP，透明背景 | 7452 | `320d16e2c4b58acdcb7107f22c707aa3a8d90d124f922474226f5b70c0764fce` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-chalk-boy-side.webp` | 國一支線 畫地圖的男孩 朝右側面立牌 | 512×768 WebP，透明背景 | 7772 | `3b318fb94133aeda8e82d14e99254fac1e82d29cde78e796d944bb466b50c60f` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-chalk-boy-back.webp` | 國一支線 畫地圖的男孩 背面立牌 | 512×768 WebP，透明背景 | 7660 | `9bcab6cd0c711457f21cbac6e9aa119b37dd6cc81df9ea288aa643b4edb88e4b` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/olaf-neutral.webp` | 國一支線 奧拉夫 對話立繪 | 391×308 WebP，透明背景 | 33712 | `9079fb1b84ab6282e2f3a3f49b696a60762c8ae89ee53750fb5b84f0bd8773bc` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-olaf.webp` | 國一支線 奧拉夫 正面立牌 | 512×768 WebP，透明背景 | 11526 | `6d3dbe7470c61664077d5abe3db31643b23dca136a2c7eefd84e73a926b1defb` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-olaf-side.webp` | 國一支線 奧拉夫 朝右側面立牌 | 512×768 WebP，透明背景 | 10994 | `febffa883a7732817ec27c474ddf975b9a735626317b1392ef2acd0a139c9622` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-olaf-back.webp` | 國一支線 奧拉夫 背面立牌 | 512×768 WebP，透明背景 | 11522 | `25194e771118976431f2263111f2187f1c3ece22d054e90cfae14c087b9ba02d` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/payne-neutral.webp` | 國一支線 培恩 對話立繪 | 378×311 WebP，透明背景 | 34852 | `3f8c8c85ae487c30db493c9bf8035f7bb1a2f5ceea41a4aac7321254e1cbb6cd` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-payne.webp` | 國一支線 培恩 正面立牌 | 512×768 WebP，透明背景 | 13682 | `a07067309add50ffe5e1171f822ee2d9e9ca04cdbfb884c9729eaaec9bf8aede` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-payne-side.webp` | 國一支線 培恩 朝右側面立牌 | 512×768 WebP，透明背景 | 11452 | `cfab130d6026948fca9977e1a1206410b4b6bfb342b08f1ddf76c8d4dbff1e03` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-payne-back.webp` | 國一支線 培恩 背面立牌 | 512×768 WebP，透明背景 | 10610 | `0ceb6b1a62d9533c9948d40a654a4e45afad29fe8882e52ab8b53416b9fa023d` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/flour-aunt-neutral.webp` | 國一支線 北倉鎮的太太 對話立繪 | 351×313 WebP，透明背景 | 30272 | `506eb4a3c76db3e69524e36eebb470d9cb1e22d28cf01b173bbafb4ac4798f82` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-flour-aunt.webp` | 國一支線 北倉鎮的太太 正面立牌 | 512×768 WebP，透明背景 | 8302 | `7f5452cc4e21721a8bbb1de95084776f6f9dac7fda5b07cb25cbc19e1c3714a4` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-flour-aunt-side.webp` | 國一支線 北倉鎮的太太 朝右側面立牌 | 512×768 WebP，透明背景 | 9832 | `dbfceeb805d1a5d1f09bb3c8db3d9a3f7a0f1960918a2d3af8c246b7975869bd` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-flour-aunt-back.webp` | 國一支線 北倉鎮的太太 背面立牌 | 512×768 WebP，透明背景 | 9108 | `16544f62fd3273f9ff069ea5bbbd31660680a8a49cae7866624164ed4ce80589` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/shadow-grandpa-neutral.webp` | 國一支線 演影子的阿公 對話立繪 | 404×321 WebP，透明背景 | 33982 | `bf2702cd39a53765f11e44a358c35b816e85d7b09ba487a060bb53e12f1d9a3c` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-shadow-grandpa.webp` | 國一支線 演影子的阿公 正面立牌 | 512×768 WebP，透明背景 | 8034 | `3db893026c417a73af1ede6c9dc20aa3bdb5b65a5e1b1830a8482f22774315aa` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-shadow-grandpa-side.webp` | 國一支線 演影子的阿公 朝右側面立牌 | 512×768 WebP，透明背景 | 8530 | `5131725e8c917cdb9e49a19735d2faaff759b455c8b3a2cad41953e05a12db78` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-shadow-grandpa-back.webp` | 國一支線 演影子的阿公 背面立牌 | 512×768 WebP，透明背景 | 7534 | `6fae9eeb6c4f78eb4d92004f156344362563139f6ad45f6765ede4191dd1e58f` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/gavin-neutral.webp` | 國一支線 蓋文 對話立繪 | 334×316 WebP，透明背景 | 29798 | `f3aa077077435f473cace229487e49663a169d0ad45a91b27b6078b181ad00b2` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-gavin.webp` | 國一支線 蓋文 正面立牌 | 512×768 WebP，透明背景 | 10420 | `7577e35efc71faa64a28c84cf642b06a4233fb238180bbb67a5007abaf5b6c07` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-gavin-side.webp` | 國一支線 蓋文 朝右側面立牌 | 512×768 WebP，透明背景 | 9880 | `f32d777509a3f4821d5f5b94cd43e39153707570e255cff034eea728878ea944` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-gavin-back.webp` | 國一支線 蓋文 背面立牌 | 512×768 WebP，透明背景 | 10156 | `7bf153408c6e5fdb3dc38fd4e0151332a06411cd6947cc502e91f9df2587acea` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/sally-neutral.webp` | 國一支線 莎莉 對話立繪 | 313×317 WebP，透明背景 | 29916 | `498473b84218f8fc03731e5e384912a3ab4fe85c88a53b7d847867c664647e68` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-sally.webp` | 國一支線 莎莉 正面立牌 | 512×768 WebP，透明背景 | 8200 | `98dfc9fea2da02d3c09e6cabcbbec1e2f6db4e704ee2ba06e347bbbf14718d76` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-sally-side.webp` | 國一支線 莎莉 朝右側面立牌 | 512×768 WebP，透明背景 | 8748 | `75c12fcd0687d67b636af7d76b7619a87c41e52d78675c97f2d1f01ff6fc087d` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-sally-back.webp` | 國一支線 莎莉 背面立牌 | 512×768 WebP，透明背景 | 7624 | `b1e2c8c639cbfd80b543c5c3cf92071c086521a80769aff93733862b9b1d43f9` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/annie-neutral.webp` | 國一支線 安妮 對話立繪 | 305×313 WebP，透明背景 | 27864 | `1600f0e0f3e8a7c10370c01c6ec559025ba9c6491b75ddfec9ea954a1d176d4e` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-annie.webp` | 國一支線 安妮 正面立牌 | 512×768 WebP，透明背景 | 6036 | `2123a3f6e8ca8c3a1756bf0e6353859f7479668bef0ea620228d279a082c7d4a` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-annie-side.webp` | 國一支線 安妮 朝右側面立牌 | 512×768 WebP，透明背景 | 6242 | `619d8e80a70636ad13a220d1341e6f8a6ec3adcb94f72c07626ff787f9c338ec` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-annie-back.webp` | 國一支線 安妮 背面立牌 | 512×768 WebP，透明背景 | 5550 | `8e6e1db2454752d816181cddf442491d677f68079d8d9c93710ba7a59aebd5b7` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/angie-neutral.webp` | 國一支線 安琪 對話立繪 | 300×314 WebP，透明背景 | 28054 | `c211d22ace519c19a01a037d80f6beba5948b4404b23da09a0d7a52d0b444c96` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-angie.webp` | 國一支線 安琪 正面立牌 | 512×768 WebP，透明背景 | 6036 | `6b462f039c87dc8f344e42010d3248b818d253496a609cc47c12783ba0b62fa5` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-angie-side.webp` | 國一支線 安琪 朝右側面立牌 | 512×768 WebP，透明背景 | 6320 | `537a89ceb0953e0f47e0d6864733411dcd45dbc94cd22a816f15fedcbc7cca93` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-angie-back.webp` | 國一支線 安琪 背面立牌 | 512×768 WebP，透明背景 | 5380 | `ac2188ea2e9e1e209ef31fd7f452f67d5e42e0259cddfccaaebb0368131f41ad` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/first-boy-neutral.webp` | 國一支線 要當第一名的弟弟 對話立繪 | 307×319 WebP，透明背景 | 26802 | `bbe49abcc17ba489a36bae8550fee734f8a76205e60c2d0db32ab502d9f7d4d8` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-first-boy.webp` | 國一支線 要當第一名的弟弟 正面立牌 | 512×768 WebP，透明背景 | 6334 | `e6362bfc5319c12548e70423b5af5a422ff88f8c72ecfbae8e501a98d3f27227` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-first-boy-side.webp` | 國一支線 要當第一名的弟弟 朝右側面立牌 | 512×768 WebP，透明背景 | 6622 | `6391e96123f1b93402a8491531cba0ae2cdf31b1933ead47de6a290dcdd4142a` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-first-boy-back.webp` | 國一支線 要當第一名的弟弟 背面立牌 | 512×768 WebP，透明背景 | 5854 | `ac3f95fcb9cba30b1af89f9395f239d8374e52fc64feb33ca6806506040ac3ae` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/didi-neutral.webp` | 國一支線 迪迪 對話立繪 | 299×314 WebP，透明背景 | 28946 | `fc9437766276bf8e1ba2053ccf1cbfd00cbc1257d22048c4c0834c17b8735b82` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-didi.webp` | 國一支線 迪迪 正面立牌 | 512×768 WebP，透明背景 | 5766 | `22af494ee2e49ab1d656ba4a0ea7aea8061db14eabdbf6503c795bda733a75ae` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-didi-side.webp` | 國一支線 迪迪 朝右側面立牌 | 512×768 WebP，透明背景 | 5652 | `b42b67f16ae2b26eeff5cd732b31730c3525fe364ab337b06fc3cc44721e0891` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-didi-back.webp` | 國一支線 迪迪 背面立牌 | 512×768 WebP，透明背景 | 5102 | `8e2a2b9114d67669a3395dc20079a103ab3f144d2f8fade037fc0806eca899e0` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/noen-neutral.webp` | 國一支線 諾恩 對話立繪 | 366×318 WebP，透明背景 | 31078 | `bcd45f0429fb94817bd1351a3e4e17a70095b4ef41ea5015098b1d289a10bd5b` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-noen.webp` | 國一支線 諾恩 正面立牌 | 512×768 WebP，透明背景 | 9442 | `5ae84e9a5f103723b96a11f4e23502db14fd3cb17c24b0fb36dc85cd4da8b290` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-noen-side.webp` | 國一支線 諾恩 朝右側面立牌 | 512×768 WebP，透明背景 | 13782 | `b90ddbb984c5175479446ff5c8280230d80862ec9010f2f1ef728aa65ecd68b5` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-noen-back.webp` | 國一支線 諾恩 背面立牌 | 512×768 WebP，透明背景 | 8236 | `497ecdb7f29591fbf549dffbff76eab48f2842c5ce5e6c06eb1d558ce122fb12` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/burn-neutral.webp` | 國一支線 伯恩 對話立繪 | 348×318 WebP，透明背景 | 30000 | `4d954553d8a2e6ef981ce446fddac1dac582bb627deac27c4fb35c3107592425` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-burn.webp` | 國一支線 伯恩 正面立牌 | 512×768 WebP，透明背景 | 14246 | `39c2677c48b722c78688d22c7baa82c3ab35f77c4c6f4022d8a9f030eacba82d` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-burn-side.webp` | 國一支線 伯恩 朝右側面立牌 | 512×768 WebP，透明背景 | 11496 | `d0073a4245502bed8c646ccf7d1575445558158ecb1ea3d1bcfbae326010a153` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-burn-back.webp` | 國一支線 伯恩 背面立牌 | 512×768 WebP，透明背景 | 9562 | `fdb92bd4109edc127ff4110f698841db9d08b8880d101a7fa528a7ae66ca0fad` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/mimi-neutral.webp` | 國一支線 米米 對話立繪 | 309×303 WebP，透明背景 | 27446 | `d4682134f042f0199c075f89dd296feb843030d45b6b27375f1e0c8d426c1d50` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-mimi.webp` | 國一支線 米米 正面立牌 | 512×768 WebP，透明背景 | 6044 | `e458afaf65629d17eb7ba7451c886a9604da307f99f267bbf3f18120c5bc8dac` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-mimi-side.webp` | 國一支線 米米 朝右側面立牌 | 512×768 WebP，透明背景 | 6428 | `ec8c9f8e3f623c6632e71471575f6efb18fb07f3c25cdfbc28d4285f008b0b93` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-mimi-back.webp` | 國一支線 米米 背面立牌 | 512×768 WebP，透明背景 | 5682 | `e06e8d4ca1ee5932b77b17e648966283096d95382cf833ff20e02c2106a3a880` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/noodle-uncle-neutral.webp` | 國一支線 灰渡的大叔 對話立繪 | 360×312 WebP，透明背景 | 29996 | `110e25940c32ff2d41aac675538ff4d0b27abddd2df48741f1613eb2fcac6366` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-noodle-uncle.webp` | 國一支線 灰渡的大叔 正面立牌 | 512×768 WebP，透明背景 | 10074 | `de749e967d8be7715850f5017db790cfb31d5fa77fcd7d1b913c6001e1936286` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-noodle-uncle-side.webp` | 國一支線 灰渡的大叔 朝右側面立牌 | 512×768 WebP，透明背景 | 9124 | `44ea747cacdf25a63bf337f18aebfb3938ebcd68b6ddae42713170bd07094268` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-noodle-uncle-back.webp` | 國一支線 灰渡的大叔 背面立牌 | 512×768 WebP，透明背景 | 9300 | `4dfcf7ec753d8e83e5c15e2baa50ca9e507a60b3c51f73f61d3b880cd043b118` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/late-aunt-neutral.webp` | 國一支線 送雞湯的阿姨 對話立繪 | 331×309 WebP，透明背景 | 29328 | `7c35ff65bbf51cc0ee37c2b24dd9765d6ea6608f78ca1a9787e9d6536f32082c` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-late-aunt.webp` | 國一支線 送雞湯的阿姨 正面立牌 | 512×768 WebP，透明背景 | 8818 | `8bb912be43d4ef612aa7815c188ebf619b2ed312b25791f12f7f1c829478c959` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-late-aunt-side.webp` | 國一支線 送雞湯的阿姨 朝右側面立牌 | 512×768 WebP，透明背景 | 9116 | `986c1f6c2f8e5c13c833c4284db51e3b54cfd506d9d2064feff2e2061affc45b` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-late-aunt-back.webp` | 國一支線 送雞湯的阿姨 背面立牌 | 512×768 WebP，透明背景 | 8232 | `d5fb82d9a7b6fada7ea0757ffca9443d498c23c4986bb05528e2c531c04761d6` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/box-girl-neutral.webp` | 國一支線 門框家的女孩 對話立繪 | 304×305 WebP，透明背景 | 29722 | `add588b019c88b2e913cb8ca020c34a27ce1bc664f7643b854ac0fca22c561e5` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-box-girl.webp` | 國一支線 門框家的女孩 正面立牌 | 512×768 WebP，透明背景 | 5360 | `c71e9db43c2234f135c83f7c3bd6244e8f858d6bd57e20fcbea0dab18201f173` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-box-girl-side.webp` | 國一支線 門框家的女孩 朝右側面立牌 | 512×768 WebP，透明背景 | 5172 | `0549e206757080848f5985ae9792ecc325e153f0eb074d7365b02d6f730a0903` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-box-girl-back.webp` | 國一支線 門框家的女孩 背面立牌 | 512×768 WebP，透明背景 | 5008 | `6e711e43ef71a782b4cd5e27dcccfba518bf94555a57e3cb6f647694ec5df7ff` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/fourth-hank-neutral.webp` | 國一支線 第四個漢克 對話立繪 | 336×309 WebP，透明背景 | 31806 | `535258b8a82a92ec98c0c39b8a2f46b40d8c45302aef99657ab8377712e15fa0` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-fourth-hank.webp` | 國一支線 第四個漢克 正面立牌 | 512×768 WebP，透明背景 | 10132 | `3c9b8c1c5411dc75b27fb6f7675928a298df6e5e07ee8a2fa61e088b8d7f9d6b` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-fourth-hank-side.webp` | 國一支線 第四個漢克 朝右側面立牌 | 512×768 WebP，透明背景 | 10438 | `101f01399e9545eb6dedbb29001ee31c7fa57e2578342890d3424b69d4f68dd7` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-fourth-hank-back.webp` | 國一支線 第四個漢克 背面立牌 | 512×768 WebP，透明背景 | 10650 | `f3a36e594d27a26e5d719c9ac294eb3b27d977f12970bd3626286be833e7e328` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/cheese-man-neutral.webp` | 國一支線 賣起司的先生 對話立繪 | 381×312 WebP，透明背景 | 38696 | `ec97d93fd1f733024e9415ba4c744efaf51bbfed1cca212ea64095813c7c8a47` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-cheese-man.webp` | 國一支線 賣起司的先生 正面立牌 | 512×768 WebP，透明背景 | 10702 | `102777d93e350f68c0ac6100eb8abcede48a2a60f982312fbf48f4761dd786c4` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-cheese-man-side.webp` | 國一支線 賣起司的先生 朝右側面立牌 | 512×768 WebP，透明背景 | 11166 | `3bae5507f1cdb0e49ba45aca90499afba3ccd378e90ad5600b928cf3118d4539` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-cheese-man-back.webp` | 國一支線 賣起司的先生 背面立牌 | 512×768 WebP，透明背景 | 10590 | `585b1570d8743c336c7db560324ce60c4392fd3dbff0e1ff083774001d440336` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/wynn-neutral.webp` | 國一支線 柯林 對話立繪 | 307×311 WebP，透明背景 | 24900 | `b0fb9c2f7b148372ba277fc145013f7ed5ce6b00dc4ce454b9f6405f92d9b383` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-wynn.webp` | 國一支線 柯林 正面立牌 | 512×768 WebP，透明背景 | 6336 | `80a155ebfd1f0203b1956911d8776e1b248e3113a583aa1ad2602dd9324b2d21` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-wynn-side.webp` | 國一支線 柯林 朝右側面立牌 | 512×768 WebP，透明背景 | 6456 | `e970d9ab77eb8812c409ec1f16d04bd62e1cb68d0de678eaacf3dde6c4c7979b` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-wynn-back.webp` | 國一支線 柯林 背面立牌 | 512×768 WebP，透明背景 | 6076 | `7186544aebf5a33a3460ca6509b3619fe1e3f31eaa53f69ebb1fbc24e3cb3693` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/tailor-neutral.webp` | 國一支線 裁縫 對話立繪 | 373×316 WebP，透明背景 | 33124 | `a3808a077842394eafdc554de0ac2696bfc39d3d956db0b95771a333f9fd3b45` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-tailor.webp` | 國一支線 裁縫 正面立牌 | 512×768 WebP，透明背景 | 9284 | `7582663c181fa90705f229e8db674baea89bd0c33aa0853f643882b40402b030` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-tailor-side.webp` | 國一支線 裁縫 朝右側面立牌 | 512×768 WebP，透明背景 | 9282 | `f2991960d2a6dde5298c6188e3c9fa7729d36a6ea10aef36abd10e27b8bd4ecd` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-tailor-back.webp` | 國一支線 裁縫 背面立牌 | 512×768 WebP，透明背景 | 8300 | `6820873edb379c666460265949bdaf64b2235b8e8aa10033411da755d12f9f69` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/rory-neutral.webp` | 國一支線 羅瑞 對話立繪 | 324×302 WebP，透明背景 | 32212 | `b5e5314f80efc860bf9094a13100c6c2c9a00099e30e92da6643cf9492bb3636` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-rory.webp` | 國一支線 羅瑞 正面立牌 | 512×768 WebP，透明背景 | 6986 | `dc6536cfc1bb230e2b45e44e775ad556883f0a1b103cdf942cbfe31ec5826618` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-rory-side.webp` | 國一支線 羅瑞 朝右側面立牌 | 512×768 WebP，透明背景 | 6470 | `1e32051ad415450d7eafaadd9ce80d81456ef1df620f0c97ea380c4f531acf4b` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-rory-back.webp` | 國一支線 羅瑞 背面立牌 | 512×768 WebP，透明背景 | 6566 | `c13d2eb33cadb796b3c6e7982062c3670cc60380b7e881a2599566a03f3013f7` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/bena-neutral.webp` | 國一支線 貝娜 對話立繪 | 361×303 WebP，透明背景 | 40792 | `d4590a91c76235e91fc9d4e9a48d7514a22e83c317549d3f930124b1934b2cb9` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-bena.webp` | 國一支線 貝娜 正面立牌 | 512×768 WebP，透明背景 | 10072 | `fd456e81426a21775bd658b287c58c508f20aa1efee04f00397ad5573fd5dc66` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-bena-side.webp` | 國一支線 貝娜 朝右側面立牌 | 512×768 WebP，透明背景 | 9936 | `2970246fc8d1d1c6f8edb18ec9a56b411f03b7e3e4e77336192e3e7c1f35c874` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-bena-back.webp` | 國一支線 貝娜 背面立牌 | 512×768 WebP，透明背景 | 8968 | `0ee749c42b87a863824ffec59f636fe5bc1bf58b11a348b2bf4e11e184ba446b` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/gib-neutral.webp` | 國一支線 吉博 對話立繪 | 430×323 WebP，透明背景 | 43586 | `b14284d23c4ac6fee9eebf936105f6e262ae84fee7db0e15d943f4b1231f61b6` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-gib.webp` | 國一支線 吉博 正面立牌 | 512×768 WebP，透明背景 | 13196 | `71c5d2f8709234b5a94e8e9105d82213f62a91e2773cf637806bee385b3e42a5` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-gib-side.webp` | 國一支線 吉博 朝右側面立牌 | 512×768 WebP，透明背景 | 13182 | `0e86e033b4844e0a92f253c8bc5f4a299a806d06e3f5e762e342f076ac9211e4` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-gib-back.webp` | 國一支線 吉博 背面立牌 | 512×768 WebP，透明背景 | 12606 | `b2dd1a21414b0dd7a3f43bb82373df17d21d05534cf37372cddfe885071b4097` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/pole-father-neutral.webp` | 國一支線 培登 對話立繪 | 367×316 WebP，透明背景 | 41492 | `54a4061c04864190d62583b7d648d37b699f2c9cd616ff59a404f513056a2d9c` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-pole-father.webp` | 國一支線 培登 正面立牌 | 512×768 WebP，透明背景 | 11236 | `1213c2ee63b7f44ae0ffaa13b3801fa4748d875c97edbccd67c9c110996977b7` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-pole-father-side.webp` | 國一支線 培登 朝右側面立牌 | 512×768 WebP，透明背景 | 11578 | `7782b69df6918bedf0a842f36c44e427049af2278402ddb8dcba09a9d02f4a2d` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-pole-father-back.webp` | 國一支線 培登 背面立牌 | 512×768 WebP，透明背景 | 11258 | `1238992f18dc00fd699953fa2cb10c8fd6e646e562d36cf0e958a1631449de1b` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/olsen-neutral.webp` | 國一支線 歐森 對話立繪 | 347×315 WebP，透明背景 | 29416 | `211fb3523bd197941ee7065df069dfe9686aec857d2a150fbd962ab2670cb605` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-olsen.webp` | 國一支線 歐森 正面立牌 | 512×768 WebP，透明背景 | 10398 | `dfc19d9ea688e686fc3f24336a5f4d1ce0da4725cdcc2a500b12408845099d6e` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-olsen-side.webp` | 國一支線 歐森 朝右側面立牌 | 512×768 WebP，透明背景 | 9708 | `adf55a4e57936f1abb545d1f6800301b20ff68799823faa1376aeda28a60e382` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-olsen-back.webp` | 國一支線 歐森 背面立牌 | 512×768 WebP，透明背景 | 10156 | `d547ee7fb6112c53eddf6d6d2b7744400b6cfcc10f2ebc8f560197fa2c6acfe4` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/orly-neutral.webp` | 國一支線 歐利 對話立繪 | 317×314 WebP，透明背景 | 24490 | `0af7f5d953b32d4e0d6129c60a7eab92c8eec4aa189ce30b75de3f9d53bc0d81` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-orly.webp` | 國一支線 歐利 正面立牌 | 512×768 WebP，透明背景 | 10090 | `fbce03aa38c6962e99de72459d16fbc09fed7520774800418789c3239b9bbacc` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-orly-side.webp` | 國一支線 歐利 朝右側面立牌 | 512×768 WebP，透明背景 | 10210 | `433191e5f6d7c3e9c9e7dfa509ba6b2d0e9629329c70be9cbc5d4ccb0462ca0c` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-orly-back.webp` | 國一支線 歐利 背面立牌 | 512×768 WebP，透明背景 | 7414 | `8af59021ef37a5c132d9eb2e3d9b0476c934c2e980a9109d8704e5ac031e17b3` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/sea-aunt-neutral.webp` | 國一支線 海民阿姨 對話立繪 | 346×315 WebP，透明背景 | 33222 | `59314cc8b32bb10b01061c458e68076c8515b654000dcb0830466b006212a66a` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-sea-aunt.webp` | 國一支線 海民阿姨 正面立牌 | 512×768 WebP，透明背景 | 9890 | `a914e282fba093051d10ae396b02d9ebfb67ae9f3f2744b366c71348026287b6` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-sea-aunt-side.webp` | 國一支線 海民阿姨 朝右側面立牌 | 512×768 WebP，透明背景 | 9232 | `c17acd5346265eb618516f2664ea47b9d1853c784c6da9ceaf1e19f0706732af` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-sea-aunt-back.webp` | 國一支線 海民阿姨 背面立牌 | 512×768 WebP，透明背景 | 8496 | `dd8f80104323f279acd180dd05cd2fd2570cddbdd09569413f75096fcd22f2b1` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/small-kid-neutral.webp` | 國一支線 不認識的小孩 對話立繪 | 291×315 WebP，透明背景 | 26378 | `9f2846b3205091bfdeb4ad724401737817554a4cc6812b4c5557c9ec0eabc8b5` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-small-kid.webp` | 國一支線 不認識的小孩 正面立牌 | 512×768 WebP，透明背景 | 5416 | `9f9238fbbd5900c7a5e0248df7075baf94b6535c60183d55617dd6d0c761fe14` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-small-kid-side.webp` | 國一支線 不認識的小孩 朝右側面立牌 | 512×768 WebP，透明背景 | 5528 | `492659e3db69036fbf31a2d5c5092c8a5014ab601ffd1be3f26f5e34bd0231dd` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-small-kid-back.webp` | 國一支線 不認識的小孩 背面立牌 | 512×768 WebP，透明背景 | 5242 | `b471ef76cf7a3d69472f690abab78e06bb59c59dc683a06ace9eb508752132ed` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/hoarse-man-neutral.webp` | 國一支線 沒有聲音的老先生 對話立繪 | 347×310 WebP，透明背景 | 34042 | `dd02b928daf5f526a5de10c821245ba6e2caae93a618f9a154fc834599aa3abe` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-hoarse-man.webp` | 國一支線 沒有聲音的老先生 正面立牌 | 512×768 WebP，透明背景 | 10518 | `5dadebf1cdc7d1f1963ef8d414f211f76861f385e6150204323650f1134ee50d` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-hoarse-man-side.webp` | 國一支線 沒有聲音的老先生 朝右側面立牌 | 512×768 WebP，透明背景 | 10902 | `630af7432e1e2571c8729a3fac10889856b78bd4d6021419a95077f143a32b8d` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-hoarse-man-back.webp` | 國一支線 沒有聲音的老先生 背面立牌 | 512×768 WebP，透明背景 | 10074 | `e7cad5a3731dd4fe2e8c048ff23a1c4c27b15211ef23268d0fbeb1db1cadbb56` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/scarf-lulu-neutral.webp` | 國一支線 織圍巾的露露 對話立繪 | 330×313 WebP，透明背景 | 33904 | `b0ba64b68b58c49fb1af2f788af8a086ba2be009bf8b4dfb38e6e6b6067a08b2` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-scarf-lulu.webp` | 國一支線 織圍巾的露露 正面立牌 | 512×768 WebP，透明背景 | 8380 | `a4fd9f84b04d3c7c2179cdb2da840435efa6f30945d16b071be5bf422e23012c` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-scarf-lulu-side.webp` | 國一支線 織圍巾的露露 朝右側面立牌 | 512×768 WebP，透明背景 | 9462 | `b5c3bf254e2428d508d416b77afa952b13caf9dadd94968dda266d7e0724d76c` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-scarf-lulu-back.webp` | 國一支線 織圍巾的露露 背面立牌 | 512×768 WebP，透明背景 | 7632 | `56d9fcff478e24eaaeb005510f9b0c123f5b1ed725199a07d289ec4baa87a1a2` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/loud-man-neutral.webp` | 國一支線 排第一個的先生 對話立繪 | 387×314 WebP，透明背景 | 37248 | `13abba39082bc4316f79e83b0657201de42c43581a1550113cb234173cf7913e` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-loud-man.webp` | 國一支線 排第一個的先生 正面立牌 | 512×768 WebP，透明背景 | 12260 | `c4e0424215866f211e00319f3968c75dbfbf8909040bab1754d5629dd7583f1e` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-loud-man-side.webp` | 國一支線 排第一個的先生 朝右側面立牌 | 512×768 WebP，透明背景 | 11802 | `52683ed72e94129b6eb7a8c20fea9e6a61e671fb32e848c496b0000a9341c76a` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-loud-man-back.webp` | 國一支線 排第一個的先生 背面立牌 | 512×768 WebP，透明背景 | 11182 | `0b08f4b4b215c8070642562506a59b287acc41b6bd5e82bc86e4d567bbc1ca7c` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/inn-girl-neutral.webp` | 國一支線 旅店的女孩 對話立繪 | 313×312 WebP，透明背景 | 34474 | `d166cb9595bb3d64eccd042c17936e032aab9f129548ccbb16de8ace912e15df` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-inn-girl.webp` | 國一支線 旅店的女孩 正面立牌 | 512×768 WebP，透明背景 | 8402 | `31c67125d46bb0a13ca4352dade556a62b7fcd292364c517c1ab3f2e1299bf2f` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-inn-girl-side.webp` | 國一支線 旅店的女孩 朝右側面立牌 | 512×768 WebP，透明背景 | 8168 | `6e89529f9ffe81208c26a00e6ac5ccff6ff228011c8d661c1fa9558a1c6c76f3` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-inn-girl-back.webp` | 國一支線 旅店的女孩 背面立牌 | 512×768 WebP，透明背景 | 7862 | `8a52c05f124984ad0d7e4d273844a16db501ded448752c8b314dc480901e679f` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/mina-neutral.webp` | 國一支線 蜜娜 對話立繪 | 269×314 WebP，透明背景 | 26880 | `4b5fddf4b186d47e984af83e075ce78c118fb8b9447ff60d8b5a2fc069e2de1d` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-mina.webp` | 國一支線 蜜娜 正面立牌 | 512×768 WebP，透明背景 | 5690 | `8f31816fef3ded354c19b5ee394d9eba80e4f1327f668286187837633d33a928` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-mina-side.webp` | 國一支線 蜜娜 朝右側面立牌 | 512×768 WebP，透明背景 | 5874 | `dc1ec2ca8ab1449491b01ad22954f7b99409d429bbc525c13449a237504d70a8` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-mina-back.webp` | 國一支線 蜜娜 背面立牌 | 512×768 WebP，透明背景 | 5214 | `c46b386b4ef7d3c2d0f12e5ebab3faf8ba280a46fa4a1d16b2ac09bca37c7a03` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/jep-neutral.webp` | 國一支線 傑普 對話立繪 | 378×319 WebP，透明背景 | 31848 | `edfc20dea036ecbf2640655bd609a913269eb7a2b2f53abcb021c40df6e0f32e` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-jep.webp` | 國一支線 傑普 正面立牌 | 512×768 WebP，透明背景 | 12296 | `f101c680f0b7298d6bb906a54407d8e40779504051b8bfa3de12c699839de9ca` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-jep-side.webp` | 國一支線 傑普 朝右側面立牌 | 512×768 WebP，透明背景 | 10466 | `e0e427d80c2ae687105ed73a3c86da6fee351c18273c3d8f90367b468ac34ee3` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-jep-back.webp` | 國一支線 傑普 背面立牌 | 512×768 WebP，透明背景 | 11156 | `df9f4299de4361d47bdc66cd9f2aa56f63c78fd222303db7600e19799ecc06ee` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/young-carpenter-neutral.webp` | 國一支線 提默 對話立繪 | 357×315 WebP，透明背景 | 28198 | `fc460e5de7c3b014d581c6b1d4b56d5ea36497c69e3c1e8ec684277d1d58cdcd` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-young-carpenter.webp` | 國一支線 提默 正面立牌 | 512×768 WebP，透明背景 | 9052 | `c61f8ddc3068ad242b4d87087c93fe51af3eb8aeec86f17b8e1083909c5fbe9b` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-young-carpenter-side.webp` | 國一支線 提默 朝右側面立牌 | 512×768 WebP，透明背景 | 9066 | `6dfd5cc3207037e6f58ab6a27d7839a342252a69ac18df5e9679247ce83d0b3e` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-young-carpenter-back.webp` | 國一支線 提默 背面立牌 | 512×768 WebP，透明背景 | 8928 | `8deac8e3bb71f2942a1043c2422bf59feac531017d3f41bda34422115087a008` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/miner-neutral.webp` | 國一支線 老礦工 對話立繪 | 359×324 WebP，透明背景 | 31922 | `49a9fb3fac72a3aff93087f63d6814ab61ebd10eecd3912d71a9139486b2747d` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-miner.webp` | 國一支線 老礦工 正面立牌 | 512×768 WebP，透明背景 | 8176 | `65ec23aa0588760a31c413ce89ac17c93fa99fe056a0e978de0ddf7884201391` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-miner-side.webp` | 國一支線 老礦工 朝右側面立牌 | 512×768 WebP，透明背景 | 8796 | `26ab525b537118193896dc97847edf5dfd4e0c43225829db0fa9682e7f15b493` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-miner-back.webp` | 國一支線 老礦工 背面立牌 | 512×768 WebP，透明背景 | 8150 | `debdde41197a6e468ce91acaf14a222a89d6b394e0f292826dab40d7efdbd42c` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/boy-father-neutral.webp` | 國一支線 畢利的爸爸 對話立繪 | 364×310 WebP，透明背景 | 33802 | `edb315e8ac37b96fc3f306aab535690bbe3ad139c6756598d38f798a7d5d7198` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-boy-father.webp` | 國一支線 畢利的爸爸 正面立牌 | 512×768 WebP，透明背景 | 10420 | `eac2f0c19d12f1a1f972b19e7b6e6e4ba3ccf00f0b61fab92318b0f0f10a87d6` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-boy-father-side.webp` | 國一支線 畢利的爸爸 朝右側面立牌 | 512×768 WebP，透明背景 | 9754 | `48cfa3cb2691c506a3ed05e75e41990eae2def68623efd54a5700b239e069e4f` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-boy-father-back.webp` | 國一支線 畢利的爸爸 背面立牌 | 512×768 WebP，透明背景 | 9844 | `f45f81ca8d0ab116d8a5c48d5d0357d61855bd28710ba6a2ee2c8dab42869e30` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/next-aunt-neutral.webp` | 國一支線 明天值日的太太 對話立繪 | 384×310 WebP，透明背景 | 35356 | `73e6c082b69cc83fdce13d1b3145c94f6d7d236d098da33471db8853569acff4` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-next-aunt.webp` | 國一支線 明天值日的太太 正面立牌 | 512×768 WebP，透明背景 | 9700 | `049698e70854f97fe30c887f9bb38501bce32bd295309f27875de3e5fb5f30fe` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-next-aunt-side.webp` | 國一支線 明天值日的太太 朝右側面立牌 | 512×768 WebP，透明背景 | 10296 | `b6a86f99aec4efa6ac28c68b4a86440f40bff1e17c9653b61dfacf86e755aa00` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-next-aunt-back.webp` | 國一支線 明天值日的太太 背面立牌 | 512×768 WebP，透明背景 | 9504 | `9c3f63f0d78b5e4ec88d68c0e08b17af6c77de9879b05db230d5cb28cea1e1ca` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/hoop-smith-neutral.webp` | 國一支線 打鐵的師傅 對話立繪 | 408×313 WebP，透明背景 | 38880 | `6df10ebed83419550a16bb9ab5e9a524edd19938df66f386e0f9b1729b9227a9` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-hoop-smith.webp` | 國一支線 打鐵的師傅 正面立牌 | 512×768 WebP，透明背景 | 11788 | `8cadd1ea936f81dcc936bff9f9b11c58b622784844c29e6c9543cf6cb4f67f4c` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-hoop-smith-side.webp` | 國一支線 打鐵的師傅 朝右側面立牌 | 512×768 WebP，透明背景 | 11516 | `19f2636aab34edd5148a13e4e94ed4cd1d5a25c660a8a36bc04bebcbb3ad704f` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-hoop-smith-back.webp` | 國一支線 打鐵的師傅 背面立牌 | 512×768 WebP，透明背景 | 11332 | `94162951002becf899a10a21f78329f694e6e7cc525192cf2b40fece06ae5aa6` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/tent-mother-neutral.webp` | 國一支線 抱嬰兒的媽媽 對話立繪 | 340×319 WebP，透明背景 | 37190 | `6bc52e9236a0b4d2ccb35852fd7040168909a864538b33b433be138b74fa04e0` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-tent-mother.webp` | 國一支線 抱嬰兒的媽媽 正面立牌 | 512×768 WebP，透明背景 | 9202 | `28e120c084b31aa2c1918186f7a605a56d9c10d512525965de1c362f9227db21` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-tent-mother-side.webp` | 國一支線 抱嬰兒的媽媽 朝右側面立牌 | 512×768 WebP，透明背景 | 10114 | `96746d846416150e5d299c64b4693255a0c6f979160be626360ede25a7ff8323` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-tent-mother-back.webp` | 國一支線 抱嬰兒的媽媽 背面立牌 | 512×768 WebP，透明背景 | 8558 | `d537f84888a040ed36b65ce543990ef8ec8e254df51dcec63f27d2445dedc0c5` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/button-lulu-neutral.webp` | 國一支線 賣釦子的露露 對話立繪 | 311×310 WebP，透明背景 | 32140 | `2108203b43890981aff97f61a71933208fcee570f2c666f04784978ba9bf99fe` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-button-lulu.webp` | 國一支線 賣釦子的露露 正面立牌 | 512×768 WebP，透明背景 | 9278 | `2c2402a4490d2453dc72448171c073d88e2189978c6b94224b2a5a9819aa0883` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-button-lulu-side.webp` | 國一支線 賣釦子的露露 朝右側面立牌 | 512×768 WebP，透明背景 | 10274 | `7a35dd41894f27fdd01031aa5295e8ce47f7d5364b8369987554224a15ff2acb` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-button-lulu-back.webp` | 國一支線 賣釦子的露露 背面立牌 | 512×768 WebP，透明背景 | 9270 | `c704254df7232bbe6f9a30b6fde9165a198b31b1e21cea942bfc3b6765793963` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/spoon-hank-neutral.webp` | 國一支線 修屋頂的漢克 對話立繪 | 334×314 WebP，透明背景 | 30972 | `ba3ed06d6a1caba4b02976d9d675f8886d884dcb30f1055d4efe9accb4666b5a` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-spoon-hank.webp` | 國一支線 修屋頂的漢克 正面立牌 | 512×768 WebP，透明背景 | 10960 | `7c7bb2179a8b0e6347d82e969cd9c5b423ef09734a4ef30a483cb0a44764c067` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-spoon-hank-side.webp` | 國一支線 修屋頂的漢克 朝右側面立牌 | 512×768 WebP，透明背景 | 10502 | `760f6cd8702b804a65665a7292c736316be9e4862adccf41ce1ddd47273d3d73` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-spoon-hank-back.webp` | 國一支線 修屋頂的漢克 背面立牌 | 512×768 WebP，透明背景 | 10648 | `38f4fe3affd1c8ff1b9dac2131e9159807e94b35bfceb6d62c541a7037deb99f` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/roof-man-neutral.webp` | 國一支線 貼花的師傅 對話立繪 | 329×316 WebP，透明背景 | 35074 | `1e7b6bd41adde6ac7d61572970f1627d3ae4333102e880fc7c8598a079131f45` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-roof-man.webp` | 國一支線 貼花的師傅 正面立牌 | 512×768 WebP，透明背景 | 10372 | `72c09efcd07ac96b958e43a65d65a2fe4edb5cdca643cbd296e252f7b4eb7369` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-roof-man-side.webp` | 國一支線 貼花的師傅 朝右側面立牌 | 512×768 WebP，透明背景 | 9954 | `504fadcd2dc5019570a72d931a039dac083c327670c4704c52e6c92d3b03e50e` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-roof-man-back.webp` | 國一支線 貼花的師傅 背面立牌 | 512×768 WebP，透明背景 | 9372 | `87f2602b40ab948170c34dcd52320f41fccde7f790a71ec03f298fb280a8509c` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/drill-boy-neutral.webp` | 國一支線 校場的男孩 對話立繪 | 338×312 WebP，透明背景 | 36482 | `72eb7dddec820384413188b4b60faf094cb677cb2b9b02443c7c7ae7fca34d37` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-drill-boy.webp` | 國一支線 校場的男孩 正面立牌 | 512×768 WebP，透明背景 | 8306 | `b2cf2f4cb38d8a8323fce390b0cfa1cdf648bfba35e6f3c8be37ddbc09086e51` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-drill-boy-side.webp` | 國一支線 校場的男孩 朝右側面立牌 | 512×768 WebP，透明背景 | 8112 | `8ff02d5e6eb4ed93fa071c8555f0fb3ddb58baa1a39c1a66da395616d2f8851d` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-drill-boy-back.webp` | 國一支線 校場的男孩 背面立牌 | 512×768 WebP，透明背景 | 7870 | `2a2b309a146607721c5ceaa393df178a5c2c52913d25fe7367477bfa67a24b65` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/saddler-neutral.webp` | 國一支線 賣馬鞍的 對話立繪 | 369×310 WebP，透明背景 | 28792 | `00f334d42cc9281886237ccad66c1754c9a8f7b4f579f6130fda833d7ee91a9e` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-saddler.webp` | 國一支線 賣馬鞍的 正面立牌 | 512×768 WebP，透明背景 | 10658 | `b725e67cd4d8b82f954d17a36baf1135d5ab4fd95df19caa1e8e27ec894cc7d3` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-saddler-side.webp` | 國一支線 賣馬鞍的 朝右側面立牌 | 512×768 WebP，透明背景 | 9702 | `314a463e772a2bdb785704210a676f860ee4b0a5a917923ebd52e364b26ae8ee` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-saddler-back.webp` | 國一支線 賣馬鞍的 背面立牌 | 512×768 WebP，透明背景 | 9878 | `faba8a1aef5999106fd7bf0154f50104e8d7be44ca088a868dce192c7ae20f92` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/goose-keeper-neutral.webp` | 國一支線 養鵝的阿公 對話立繪 | 378×314 WebP，透明背景 | 35906 | `f4c33e095ec68fc77fcb14d7ad64da81bfe005adf6d4e2ab93d64ef80d8046d0` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-goose-keeper.webp` | 國一支線 養鵝的阿公 正面立牌 | 512×768 WebP，透明背景 | 9802 | `bedb8278196b7242160f74869a8293de54b0b1d7c92fddd66578b6416b413f72` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-goose-keeper-side.webp` | 國一支線 養鵝的阿公 朝右側面立牌 | 512×768 WebP，透明背景 | 11300 | `adb6248a606508d5676ddd3bdc51adf110519323e727a3b9b4105fba54fea55c` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-goose-keeper-back.webp` | 國一支線 養鵝的阿公 背面立牌 | 512×768 WebP，透明背景 | 10168 | `0e9ad32cb87aa891014ab289c957d7d658f74a831a099e869f09aed1d2421a53` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/guy-neutral.webp` | 國一支線 小貴 對話立繪 | 335×307 WebP，透明背景 | 27520 | `5cf6742c327006d9e1bb73dec5f0103df6924cc69621275f4c4786cb014ca9ab` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-guy.webp` | 國一支線 小貴 正面立牌 | 512×768 WebP，透明背景 | 5458 | `3d0dde3e67cd1240d4ec5d405c937c8069e31dab0b319caf1ec255d432ef1783` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-guy-side.webp` | 國一支線 小貴 朝右側面立牌 | 512×768 WebP，透明背景 | 5538 | `266f6ed1a7e80228809809c9a550c1750bdef28dc870f2b3835aa35fa4c9f552` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-guy-back.webp` | 國一支線 小貴 背面立牌 | 512×768 WebP，透明背景 | 4760 | `50e9ebe230fb92b6dd29e16517f26ffae6df2fae6b4e875e846b4deef82c2885` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/pelle-neutral.webp` | 國一支線 培力 對話立繪 | 343×317 WebP，透明背景 | 32026 | `3c597b63340390adca1976cab0cc16849e338566d3cc4508e754ff2d50cb4ac2` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-pelle.webp` | 國一支線 培力 正面立牌 | 512×768 WebP，透明背景 | 9822 | `194ffc293970b3cc742ec859190605438257611bfeea12db6173fd58b023277d` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-pelle-side.webp` | 國一支線 培力 朝右側面立牌 | 512×768 WebP，透明背景 | 10698 | `bb1fa104d016a7a718a2953b863213eb4f16b6b62cff459bd76bc902eda0a60b` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-pelle-back.webp` | 國一支線 培力 背面立牌 | 512×768 WebP，透明背景 | 9186 | `4a0ae0516c7429706f59a8599545d79fe2c12ffe8b252ad67e1974d0f04098e4` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/pien-neutral.webp` | 國一支線 皮恩 對話立繪 | 374×312 WebP，透明背景 | 28430 | `a9a61af61f5b376c94791816245840c179b13d7e2b957cfcfdcaffbe366fac8c` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-pien.webp` | 國一支線 皮恩 正面立牌 | 512×768 WebP，透明背景 | 8740 | `4e6370eabca7ad6b937e661a9c1c1712a3885d3514325f976fed6a32efce7436` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-pien-side.webp` | 國一支線 皮恩 朝右側面立牌 | 512×768 WebP，透明背景 | 9036 | `e9c6f947af153d4882ddcf8f5a5d97a30c22f41f581f55b772e67c39841f6cab` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-pien-back.webp` | 國一支線 皮恩 背面立牌 | 512×768 WebP，透明背景 | 8156 | `ae89da55ae94d3d74d04f89f43af8f743dd097c696c20103ad72156f1437a289` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/pot-wife-neutral.webp` | 國一支線 抱鍋子的太太 對話立繪 | 367×318 WebP，透明背景 | 36330 | `4f4592a40dd2584b7ca9ed3709ae1b64a3fce844231544b33db287e764298c04` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-pot-wife.webp` | 國一支線 抱鍋子的太太 正面立牌 | 512×768 WebP，透明背景 | 8942 | `eb23c3835b4a324279ac9b9de89a2048eb2f8505be997a90600a7660fda61667` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-pot-wife-side.webp` | 國一支線 抱鍋子的太太 朝右側面立牌 | 512×768 WebP，透明背景 | 9662 | `5d1394c67c8196be4ba1921fd174f2f7323329509b038d6a41665dc6045774e3` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-pot-wife-back.webp` | 國一支線 抱鍋子的太太 背面立牌 | 512×768 WebP，透明背景 | 8676 | `9f60b6053b85f4f1db26a2b75497180d6cc14a4ab0c5c50d7c432bb5737f35ef` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/noodle-man-neutral.webp` | 國一支線 賣麵的先生 對話立繪 | 290×313 WebP，透明背景 | 27840 | `a7bd2a6dc5c9d68d4d4f3b86c5891992681e4892a245c12f5676978fec504acf` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-noodle-man.webp` | 國一支線 賣麵的先生 正面立牌 | 512×768 WebP，透明背景 | 9638 | `2abc01313cf2b02e0c98dc8dd3d6e2015f0cf1e2344677e91a59fb4b364d12ed` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-noodle-man-side.webp` | 國一支線 賣麵的先生 朝右側面立牌 | 512×768 WebP，透明背景 | 9988 | `12c3a43c8d0cebc86c1a3d9b0dc66a50c3d203c647a20e3996ad15df013ff142` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-noodle-man-back.webp` | 國一支線 賣麵的先生 背面立牌 | 512×768 WebP，透明背景 | 8680 | `f75fc4885eb09a5847af215b63ac02ca86194697794743d7d1f39d423a34b991` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/alley-girl-neutral.webp` | 國一支線 半夜綁辮子的女孩 對話立繪 | 321×316 WebP，透明背景 | 29392 | `6ca585728ce9b7bb6a1697e8a241a481b7e0029a8afc5380b7d0ee63da5242aa` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-alley-girl.webp` | 國一支線 半夜綁辮子的女孩 正面立牌 | 512×768 WebP，透明背景 | 6808 | `0ae5bcf24c375448c5719e02ddb94b03bed835ace9e96e8a026d42579d9d9094` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-alley-girl-side.webp` | 國一支線 半夜綁辮子的女孩 朝右側面立牌 | 512×768 WebP，透明背景 | 6870 | `7545d4fd71a872858c64e964952d5e8c86ae510ac2c38d82c9fd59fc77093fa3` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-alley-girl-back.webp` | 國一支線 半夜綁辮子的女孩 背面立牌 | 512×768 WebP，透明背景 | 6408 | `c7c5185e8f7302130bcf4a9cea476ffa9cc26438900be68ed768af86bb3a93ea` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/pajama-man-neutral.webp` | 國一支線 穿睡衣的大叔 對話立繪 | 359×310 WebP，透明背景 | 30540 | `1fe2eba12cf8b981ab2e620b42ef60b386d158369713db035552b388ab361509` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-pajama-man.webp` | 國一支線 穿睡衣的大叔 正面立牌 | 512×768 WebP，透明背景 | 10844 | `d9f481ac8bbb5bea7d661d46c13ac69964f7fee90b69f619c06e1755b400762c` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-pajama-man-side.webp` | 國一支線 穿睡衣的大叔 朝右側面立牌 | 512×768 WebP，透明背景 | 10854 | `f79155386047cc0ef926313fc5b7269cb22a546c57a731c1f04f7aea0e3e4200` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-pajama-man-back.webp` | 國一支線 穿睡衣的大叔 背面立牌 | 512×768 WebP，透明背景 | 9662 | `0f10929b954915984ac86bacffe2ef9d79281d5bed45c5779030d01d26acb144` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/tent-aunt-neutral.webp` | 國一支線 發棚位的阿姨 對話立繪 | 366×320 WebP，透明背景 | 28698 | `90b05f66105e39477c407eac90923278e7a57d839fb4040b3fd2e8c3ca2ef10a` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-tent-aunt.webp` | 國一支線 發棚位的阿姨 正面立牌 | 512×768 WebP，透明背景 | 7750 | `1a3082c1e2d8e610ce722b51c013fa3c7720ac7d1ada76835b3d7fd5de5989dd` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-tent-aunt-side.webp` | 國一支線 發棚位的阿姨 朝右側面立牌 | 512×768 WebP，透明背景 | 8946 | `be92f984555a2f3cf69a73ac215a2528f039d40d667be635b6226fd8aff37a30` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-tent-aunt-back.webp` | 國一支線 發棚位的阿姨 背面立牌 | 512×768 WebP，透明背景 | 7254 | `18fdcee6e1af4ac8104ede4a67bcd74a7a72da1429218fa312a4a3a2f84af283` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/jessie-neutral.webp` | 國一支線 潔西 對話立繪 | 337×442 WebP，透明背景 | 39814 | `cf47976c318a31742cf1dd64a48222a37f8bfe978e111be48c63ec231e1ee492` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-jessie.webp` | 國一支線 潔西 正面立牌 | 512×768 WebP，透明背景 | 6482 | `5e18e89824000312dfbfa8549605db2e601d6d3a65395d1c7515640d64ad6c79` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-jessie-side.webp` | 國一支線 潔西 朝右側面立牌 | 512×768 WebP，透明背景 | 7340 | `4b6e34f9d901db97c95f6485f2ec3b27c48299eb33ba5a19997e3e92ac644a04` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-jessie-back.webp` | 國一支線 潔西 背面立牌 | 512×768 WebP，透明背景 | 6102 | `65ef063197813ffaafe2a9741e1832080ea5a8c3a90dc616486b2a7b7e5cee61` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/queue-goose-neutral.webp` | 國一支線 來排隊的鵝 對話立繪 | 314×437 WebP，透明背景 | 26420 | `7eec9e3d892a5417717740be3575c451320b749ddbeb44c9758e2b21f16c7ce8` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-queue-goose.webp` | 國一支線 來排隊的鵝 正面立牌 | 512×768 WebP，透明背景 | 2740 | `6942a8cb0e1f97634a93fcaabd4d08c69e77762939835a815085d04024b2ce5e` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-queue-goose-side.webp` | 國一支線 來排隊的鵝 朝右側面立牌 | 512×768 WebP，透明背景 | 3198 | `4ddc3c51def0e65b09ebdeb813f56cfeed15de3fe4ac234734564b6e991d5ed8` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-queue-goose-back.webp` | 國一支線 來排隊的鵝 背面立牌 | 512×768 WebP，透明背景 | 2774 | `9c8f2fe5d6f3baac6ff83e93c70093591e98babac5419db627e07deaafe7cd13` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `map/daylight/river-life.webp` | 溪魚、鳳蝶與臺灣藍鵲 | 640×336 WebP | 47142 | `5783a93a8120cdde547bddb55b7e414f9ff9e69abed0f2bb3aeea4329dfedcf9` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
 | `map/traces/word-stone.webp` | 名字石立牌 | 244×118 WebP | 11932 | `f65b7dcfb93abff9330eb6f1961b2b7cdf67522ad605f0e68576570299caf987` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
 | `ui/stone-shards.webp` | 名字石碎片四面 | 1280×220 WebP | 103368 | `ea2b588d3a9c845c0dac860d18b9c166a74c14630072fbb91dcd1c789c00d513` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
@@ -76,17 +398,7 @@
 | `maps/wayside/estuary-sketch.webp` | 五境行旅，河口圖亭 | 768×640 WebP，透明背景 | 117664 | `8b76f612eaefe8078e49adf6f179b1882d8fdf3e5f6a84ac53525613ff2aff72` | ImageGen 原創，ImageMagick 切圖轉檔，洛恩地景與觀察小圖 |
 | `maps/wayside/white-claw.webp` | 五境行旅，白鉗潮坪 | 768×640 WebP，透明背景 | 93590 | `a5e130d6c7129ac16006a64de923f0f1c3c420092fc432f9ae33bcf2acfbca9c` | ImageGen 原創，ImageMagick 切圖轉檔，洛恩地景與觀察小圖 |
 | `maps/wayside/turtle-lookout.webp` | 五境行旅，龜背望台 | 768×640 WebP，透明背景 | 97750 | `575fb254981a4e0855ad1b2ad90bb851aab406b7407fd3f7011398cc148f7e4b` | ImageGen 原創，ImageMagick 切圖轉檔，洛恩地景與觀察小圖 |
-| `maps/wayside/which-way.webp` | 大道觀察點，指路木牌 | 480×400 WebP，透明背景 | 20398 | `7607a29e7986172374497e9b3f28fce597bec3030554357c363014cf640c6132` | 由本專案 `map/traces/two-way-sign.webp` 以 ImageMagick 放大置中，沒有新畫 |
-| `maps/wayside/side-by-side.webp` | 大道觀察點，並排的腳印 | 480×400 WebP，透明背景 | 28994 | `55336614e6336019dcacf283b545e520480dd66ba6efd36f94f98b795333d91f` | 由本專案 `map/traces/narrow-prints.webp` 以 ImageMagick 放大置中，沒有新畫 |
-| `maps/wayside/last-dandelion.webp` | 大道觀察點，石縫裡的蒲公英 | 480×400 WebP，透明背景 | 34268 | `e197f3ddc3a970a93577cbeefd301f2922b77bd3ba1352f01fe060daba6dd81d` | 由本專案 `map/traces/dandelion.webp` 以 ImageMagick 放大置中，沒有新畫 |
-| `maps/wayside/hat-tree.webp` | 大道觀察點，勾住帽子的刺樹 | 480×400 WebP，透明背景 | 46584 | `89aa58f4e4097cf5282092277950dd0a67e281b37b715b21acaeaa4e0acaa538` | 由本專案 `map/traces/hat-on-thorn.webp` 以 ImageMagick 放大置中，沒有新畫 |
-| `maps/wayside/sparrow-pool.webp` | 大道觀察點，大腳印水窪裡的麻雀 | 480×400 WebP，透明背景 | 23172 | `95769206ecc34050599c348c63cd9fabed36bf644c72a52d2cb08159211b5b08` | 由本專案 `map/traces/sparrow-bath.webp` 以 ImageMagick 放大置中，沒有新畫 |
-| `maps/wayside/cold-ashes.webp` | 大道觀察點，澆熄的火圈 | 480×400 WebP，透明背景 | 25902 | `60b2e477fbd1fc40301e5442640ab9a31194073822003b0461c5b79247915a03` | 由本專案 `map/traces/fire-ring.webp` 以 ImageMagick 放大置中，沒有新畫 |
-| `maps/wayside/sun-and-rain.webp` | 大道觀察點，畫著太陽和雲的石頭 | 480×400 WebP，透明背景 | 23582 | `b4c1898b7b9872b18b1b64cbed42ce0c7ac259fec47f617d269793be8e175ff4` | 由本專案 `map/traces/stone-sun.webp` 以 ImageMagick 放大置中，沒有新畫 |
-| `maps/wayside/cloth-stakes.webp` | 大道觀察點，綁布條的三根木樁 | 480×400 WebP，透明背景 | 29646 | `1944229ebe99acca880b88eed792cd00ff97b59a86b7394e9821e72fd156ba90` | 由本專案 `map/traces/stake-row.webp` 以 ImageMagick 放大置中，沒有新畫 |
-| `maps/wayside/three-leaf.webp` | 大道觀察點，石縫小黃花 | 480×400 WebP，透明背景 | 41380 | `b493b42890bfb4a2ffed241683558c6d6bf51ec0310bee2922d70e8c324a1c23` | 由本專案 `map/traces/rock-flower.webp` 以 ImageMagick 放大置中，沒有新畫 |
-| `maps/wayside/empty-nest.webp` | 大道觀察點，留著花瓣的空鳥窩 | 480×400 WebP，透明背景 | 36984 | `122779849d5ca823a4b08c203871ef2fc04fc089fa92ae18d6e5e2af7319fe2d` | 由本專案 `map/traces/bird-nest.webp` 以 ImageMagick 放大置中，沒有新畫 |
-| `maps/kingdom.webp` | 洛恩王國全圖 | 2400×3360 WebP | 497768 | `a79eb2ad96d5b8b57682a77c4d31372d54aa68b5cea4f0a624f92f6e73f82c7f` | 原創地貌與海圖，王國行走座標、既有聚落與小站圖稿。見 assets/map/atlas053/README.md |
+| `maps/kingdom.webp` | 洛恩王國全圖，校正過河處 | 2400×3360 WebP | 498718 | `fc1f8344633f00fc481afd45f637fa44e1a47aa193dc46405a0d13068a9db3c5` | [Codex 原創製圖](ref/bridge-audit070/README.md) |
 | `maps/depth/watch-hill.webp` | 長明城外山稜、屋群、守衛、柑橘攤、八芒旗與入口鋪面 | 1024×688 WebP，透明背景 | 200890 | `ef55660443b706ff66cb599f248de79635a4030c7814f32604a55be36fe846dd` | Codex 使用 OpenAI 影像生成工具繪製，ImageMagick 分切組圖 |
 | `map/watch050/exit.jpg` | 長明城出城前後、城側與夜間比較 | 864×464 JPEG | 104554 | `d4300bf76eed384c18e447cd68f4658ec8246d0cab8930057132ab6228d83f7f` | Codex 擷取本專案 Phaser 實景，僅供驗收 |
 | `map/road051/road.jpg` | 王國大道轉角和直路更新前後對照 | 864×464 JPEG | 73119 | `84beac37c5b145c6c63a678d0a05f1960e832535c0be7982f30d87e1bd426163` | Codex 擷取本專案 Phaser 實景，僅供驗收 |
@@ -117,6 +429,74 @@
 | `maps/stations/thousand-steps.webp` | 王國小站，銀脊山脈，千階田主景 | 576×612 WebP，透明背景 | 88946 | `3726d6d1425bb49da65d937e8a17382a1153772dbd5e1851097c73060120dbab` | ImageGen 原創、ImageMagick 裁切轉檔，每公尺 64 像素 |
 | `maps/stations/switchback.webp` | 王國小站，銀脊山脈，之字坡主景 | 512×512 WebP，透明背景 | 88580 | `f4d9df68e47e252ebd7cf62dfe30a77251d946c825d1af532e9570fe06d24e0f` | ImageGen 原創、ImageMagick 轉檔，每公尺 64 像素。中古寫實，正面微俯視、左上光，苔岩山坡上三處折返軌、紅柄轉轍器、木車擋和轉轍小屋 |
 | `maps/stations/smoking-vale.webp` | 王國小站，冒煙谷主景 | 512×486 WebP，透明背景 | 88508 | `8cb2d525c42e4d9c1ef25f4c5451416ad72af97c719b1c16269e3fc68acfcaa7` | ImageGen 依本專案原圖改繪，Sharp 拆圖轉檔，繩欄隔開噴氣區與通風石棚，另以小火煮蛋 |
+| `maps/ways070/01.webp` | 路旁見聞，看分水木 | 320×203 WebP | 21742 | `660e1ae8a3e5b81fe7e28f25cfac4476283080c45613789e2108f213a890af44` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/02.webp` | 路旁見聞，問背穀袋的腳夫 | 171×320 WebP | 13720 | `10a84d4f60968259b6197d5aacaeb8d92b859ab02e2e7f916c6142ea7a0fcda7` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/03.webp` | 路旁見聞，看換下來的木齒 | 320×206 WebP | 15076 | `a3061e54c9f27a30a8f955a7767b93b4598c8f2b011f607668e758a0a504086b` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/04.webp` | 路旁見聞，看圳邊的竹筒 | 300×206 WebP | 29424 | `46d2be3179b0594d02849381a626ed33581daf4b57d8772a1be216c1f55c32eb` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/05.webp` | 路旁見聞，問橋頭的木匠 | 148×284 WebP | 13810 | `037817a5030d478184f3dbb2696f88cd9dae11cb93ddfb266ba3be73d60a5e06` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/06.webp` | 路旁見聞，看石板上的車轍 | 300×257 WebP | 42874 | `a6200fb4fe25dc8134f69fb9e764c0915c2920a07635c984f093b7f2fe95f42f` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/07.webp` | 路旁見聞，問繫繩的嚮導 | 147×284 WebP | 13976 | `045ff34c8fcfde022eee44f5e2c336150388dc1ecc9b044ef4ae5bf10f52b545` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/08.webp` | 路旁見聞，看羊圈的門閂 | 300×243 WebP | 44560 | `001ac43c47e348c4c539cf6e2c84e2119d344a728c739376b425bb3428519713` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/09.webp` | 路旁見聞，問守山人 | 153×284 WebP | 16984 | `9e0d2e99fbeb6623106f45b51141bb60cfc3e305dc4edfc25e1306d36980289c` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/10.webp` | 路旁見聞，看屋簷下的冰柱 | 300×262 WebP | 32888 | `c4b70f88400911699500dfe308c70c8810470c9f87addc56bcef81f9b0bfb689` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/11.webp` | 路旁見聞，看露出來的竹編牆 | 300×283 WebP | 43794 | `5355108d451e351523daa5acfe566c1eca3fa0698efb6e800a53e80c7c490e8f` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/12.webp` | 路旁見聞，問揹紙的學徒 | 135×284 WebP | 12460 | `9a0b3f6551a419a7a889556ed9b63ebb9cc7cb00aca6ef8c3f58a26227f7510a` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/13.webp` | 路旁見聞，看樹蔭下的蜂箱 | 281×300 WebP | 51320 | `25435ff0bd95b9dd7c69088b79cc85be8c279ef311cc291d05dbfbfc81364268` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/14.webp` | 路旁見聞，看屋角的老樹根 | 300×274 WebP | 44642 | `57af744dab62de062ae7347dbb24c6abf173e74d3ffa355dcce98648f1888393` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/15.webp` | 路旁見聞，問刻偶師傅 | 124×284 WebP | 14390 | `513e25172658f162954dad18f4bf5c7408d1ac4a3895467fca2f252079cad1f8` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/16.webp` | 路旁見聞，看修橋的竹片 | 300×216 WebP | 36772 | `7ac6239344a8f92ea2837de75c5a89e2ef70df215d1e3993c62f8c5199885f26` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/17.webp` | 路旁見聞，問裝訂書本的師傅 | 159×284 WebP | 13648 | `3fad9ac98a50eafcd8e77cae0c43c637285f4c11b5055a96b9afc43d09837cbd` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/18.webp` | 路旁見聞，看山口的風旗 | 300×283 WebP | 44596 | `a490e6da48ec805424542f25e064e3e31de6a293d31331c2333c2e6a7681922b` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/19.webp` | 路旁見聞，問趕羊人 | 167×284 WebP | 15958 | `3b0139df2a98115d3b250af71ed0b1c9c34c229f9a696673173c920ce643dd83` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/20.webp` | 路旁見聞，看霧裡的集水網 | 300×278 WebP | 53892 | `007f0689df961f1eeb97f7e6e4ec83251fdb93ab0114eed84a81e06b56ab2dff` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/21.webp` | 路旁見聞，聽竹管裡的風 | 222×300 WebP | 28184 | `c73c76b8036c792836512079e7287d582f6c2984b583328e99059acd90da419a` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/22.webp` | 路旁見聞，問修鈴師傅 | 153×284 WebP | 14386 | `f45c1c6f4dadc9b4089555aa956f08cd27ea88423b226a0389e7d35cfdab2373` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/23.webp` | 路旁見聞，看追花的蜂車 | 300×278 WebP | 45860 | `9b31354f1b836780b8b12be503c7351ddff8fce1b7471f5a97be09f9b1e0f1e9` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/24.webp` | 路旁見聞，看斷崖邊的箭頭 | 300×263 WebP | 41228 | `ebb8cc289bbe686af3a775bd9a0695572db9e4750ebf97084e583edd94009291` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/25.webp` | 路旁見聞，問守夜的牧人 | 161×284 WebP | 13546 | `038e34bb58a5fdaf3b8484ef2d4c08a613e287fbe5ec6f4a473e7bad9c698e72` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/26.webp` | 路旁見聞，看石柱上的水痕 | 205×300 WebP | 29078 | `744cd64ece0f01c0ea3297b91b818d848c1dd947ac92d28de827e1fcfc1eb417` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/27.webp` | 路旁見聞，問補網人 | 157×284 WebP | 17466 | `00505eb208d0c78736b5fc361849c863abc92afb43305a1ff90a862d6f3f0edb` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/28.webp` | 路旁見聞，看舊渡船的木牌 | 295×300 WebP | 42308 | `f7db773e78ffe6aebbd235bd636b4808ee3f6bbd49738448f6711fa647e17fd2` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/29.webp` | 路旁見聞，問巡堤人 | 129×284 WebP | 13784 | `16d99c46ab3f26ccf06438367ca1599c258f9017f501c6f41f112e1302188667` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/30.webp` | 路旁見聞，看鐘架上的繩結 | 292×300 WebP | 43030 | `19ebc2ed5fcb85f4d1188da1a11e9eb5c1e76877d1d47a4a0a7bebbe59aaf43f` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/31.webp` | 路旁見聞，問榨糖的師傅 | 195×284 WebP | 17714 | `065679d0995e178af6234cc59ee37e91e36eaaf69edcdb53494532b1521a025e` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/32.webp` | 路旁見聞，看翻過來的門牌 | 300×281 WebP | 40564 | `9475c63791b5fa6e6e98db3068923e9b0dd378651bcea70333bbaf185a0efdb8` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/33.webp` | 路旁見聞，問修路的石匠 | 144×284 WebP | 13986 | `beb2e118219d998cb6daf6d73ca5c3a8b2b30570cee96b9734c805ed4e1afdb2` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/34.webp` | 路旁見聞，看成捆的燈架 | 300×296 WebP | 41334 | `b799a7845f80b9a880f89f915e5c0d6b5bbd7e5a40124f209be1c99cbfa99f06` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/35.webp` | 路旁見聞，問賣燈的婆婆 | 202×284 WebP | 16136 | `58bf8e5d504e66a9af53740921b5f3e242c8ca0497c15046f6c9614db3f92416` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/36.webp` | 路旁見聞，看送貨的牛車 | 300×271 WebP | 41450 | `e969f6b66348a453cecf0724a0f240786f1ae154324df8d7ef732ac2196b3b7e` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/37.webp` | 路旁見聞，問挑鹽人 | 192×284 WebP | 17200 | `581896386fa15ed8716f2fad05e207d80e25fff019a006e7dd768f8ed994fdb6` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/38.webp` | 路旁見聞，看鹽田的水門 | 294×300 WebP | 43390 | `a4de8ea9755307b1675656d678d08b583c5460aba5088c2e37e3eab41b08cc80` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/39.webp` | 路旁見聞，看測深繩 | 300×290 WebP | 31936 | `6c44c5f2e9ea74f64d6782a5510345706fa135ace6c036f15d0d52e0db700e86` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/40.webp` | 路旁見聞，問掌舵的船員 | 417×420 WebP | 46960 | `b54657551b5a130f7b1cb79d4500e42cc22410d10ffcaf85248cf4368fd1c419` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/41.webp` | 路旁見聞，看海上的浮標 | 217×300 WebP | 20562 | `ea0c8560b092b986c6d2d95d9428d2c5f8319e3567412a5cf76e2aadcbeb1139` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/42.webp` | 路旁見聞，問補帆的水手 | 420×399 WebP | 45848 | `5dd208461c642c7a34d563a4c05b7fc654b4d80a77f538b7479d532fd3c8d91c` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/43.webp` | 路旁見聞，看船上的信筒 | 300×245 WebP | 27386 | `2af925230e32143fd1eaa8764dda4cabbd387825185d2bd520d6c47c18de39b8` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/44.webp` | 路旁見聞，問領港員 | 420×378 WebP | 44302 | `b2e9634b30bef74bf5138286002f5cb347e3e473dd2b8a995cf5b88e1eec9915` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/45.webp` | 路旁見聞，看潮塔的舊梯子 | 292×300 WebP | 30780 | `3f1e1ec5c50338c144cb6bc9d2280d52b6a0c98b11c0b31fc941f82557201ac8` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/46.webp` | 路旁見聞，看燭芯晾架 | 300×240 WebP | 26816 | `e6a882708b4edc291993efee7891dc7a372258f76b849e8e8531662c2519dd3b` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/47.webp` | 路旁見聞，問送蠟的養蜂人 | 153×284 WebP | 15542 | `8aa03947e45874d63066726d2b43545921ce462fabb25eee5d6aeaca92cad358` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/48.webp` | 路旁見聞，看沾滿蠟的木杓 | 300×288 WebP | 22646 | `92ed7f3facd33b4285a0c7c43e86c8fda3233f5b9517e0f4ca9c981e4c02c178` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/49.webp` | 路旁見聞，問推砂車的工匠 | 171×284 WebP | 15794 | `03415b02c159c2e7186c56ae8abb05b12f426949237d6e4230b0e2ddf96e0857` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/50.webp` | 路旁見聞，看裝碎玻璃的木箱 | 300×290 WebP | 29862 | `1e74ad58af68e35e2047a4553eb230e1fd94ab0ea0b648bb0dab62e0de142794` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/51.webp` | 路旁見聞，問送窗子的師傅 | 138×284 WebP | 13386 | `06e3248103d6a5c8eeb6f4f8f1511ce2ecfdcc820b49790d00481097a0c3fa0d` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/52.webp` | 路旁見聞，看掛在樹上的玻璃珠 | 300×280 WebP | 42796 | `11a792b0c2d2d8a9e85d89cb8a9b28ae698a52bf7624672ec422055145759dd7` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/53.webp` | 路旁見聞，看路旁的習字板 | 283×300 WebP | 27520 | `03ed6cd9d309b40da659c76577b12e16602e7230e81bcccc433c3c099c0f1619` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/54.webp` | 路旁見聞，問送書的學徒 | 136×284 WebP | 13598 | `2206ecd5f02faa7ec3a132d27fe704e45f4ab15ec7a85563baf8bb56980019e8` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/55.webp` | 路旁見聞，看量距繩 | 300×221 WebP | 15152 | `f58383e48eafe4f78aba41b1b750cac664a550870e42be6ba57b9749915f629a` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/56.webp` | 路旁見聞，問回程的馬伕 | 178×284 WebP | 17002 | `d12ede6f86284af67186dd0a85d342f417e947c8d815dd824e6e514dca9ee979` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/57.webp` | 路旁見聞，看草靶上的補丁 | 284×300 WebP | 38292 | `9ed845bc3b1f848dd8cf95346ba90cdffd3950d6fdeade2932fa01593109553f` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/58.webp` | 路旁見聞，問擦盾牌的見習騎士 | 150×284 WebP | 14296 | `6b5f2795de00f1fd86af1ae030696a6f8dcbffd15e8733cc76aa23f442fe6e43` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/59.webp` | 路旁見聞，看船匠的木樣 | 300×248 WebP | 23128 | `bd868c6bba41ec482742c5f359e3c02b701d82f0da0782eddba5ebef696e63f8` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/60.webp` | 路旁見聞，看白夾子的螃蟹 | 300×280 WebP | 31642 | `0a16c3e33198a379c046791f3f135d802a878bd6a3febde9e8a0e0a4dfbf4bb0` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/61.webp` | 路旁見聞，看潮池邊的石頭 | 300×286 WebP | 30684 | `e9e4e64bae31ac2d7072102149fb696fc38ad1f4a604c265b12f8b79db25556c` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/62.webp` | 路旁見聞，問巡蚵棚的人 | 162×284 WebP | 18284 | `459168d2349d3088bdc297e5c61b7663143b2cde90691b09e8bcfcab438f3bbf` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/63.webp` | 路旁見聞，看漂來的浮球 | 300×291 WebP | 30966 | `816739c4728235cf094936c5c945e3b0dd814f2aa52cd1f9f8fadfebf5452793` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/64.webp` | 路旁見聞，問牽船的漁人 | 161×284 WebP | 14516 | `634c71da1827d1d926d53dca021b9a61c61b3aca415810d3b4b39e67f47e4b4f` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/65.webp` | 路旁見聞，看遮住的燈籠 | 263×300 WebP | 23512 | `2aa9018f709fd9eea245b3085f7513e71b3837e238af8f902fde13116d2533e2` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/66.webp` | 路旁見聞，問看鳥的孩子 | 124×284 WebP | 13546 | `04ffaada49f2ab95ab47e5db9c8d97f648c78fe41f93d67980bf3258a5f79b94` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/67.webp` | 路旁見聞，看蘆葦編的籃子 | 294×300 WebP | 35646 | `4ce0fcfc3dc9a45bb7717a9a68822e44fe973fd833cc8185270ab6f07e08ed88` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/68.webp` | 路旁見聞，看缺了一行字的里程碑 | 269×300 WebP | 28986 | `b1b421dc2bd6d812113a06beb1c913957676affc6d93774408b8f5664a545665` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
 | `maps/stations/swaying-bridge.webp` | 王國小站，銀脊山脈，搖橋村主景 | 576×476 WebP，透明背景 | 73412 | `890b381fc85bcf0453bdab91fa078a3952e986e13011142e37c58795781799b8` | ImageGen 原創、ImageMagick 裁切轉檔，每公尺 64 像素 |
 | `maps/stations/seashell-pass.webp` | 王國小站，貝殼山口主景 | 512×474 WebP，透明背景 | 89110 | `513efa1c26942a7f93dd97c3a560dfaf3749b4481c516b13603a40ad77f29fd2` | ImageGen 依本專案原圖改繪，Sharp 拆圖轉檔，岩層內大小各異的貨幣石切面 |
 | `maps/stations/cloud-sea-hut.webp` | 王國小站，銀脊山脈，雲海小屋主景 | 512×401 WebP，透明背景 | 69808 | `a39624f5049dde0af96f4049f518c90e41079bbd9bc92996247c8dfe9c9fb64c` | ImageGen 原創、ImageMagick 裁切轉檔，每公尺 64 像素 |
@@ -205,6 +585,8 @@
 | `maps/stations/marble-gorge-b.webp` | 王國小站，白紋峽，掛安全盔的木架 | 304×200 WebP，透明背景 | 22150 | `a8c003cf9ef7131910405c552ae5005f0b61382f3fea5ae1c21a1568a922a966` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |
 | `maps/stations/lights-out-hill-a.webp` | 王國小站，熄燈坡，罩著紅布的提燈 | 253×400 WebP，透明背景 | 33322 | `1676e63a481b8ca622eb1c66845c58a4fdbcfe36030e0fb6bc73677a747a3b31` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |
 | `maps/stations/lights-out-hill-b.webp` | 王國小站，熄燈坡，刻方位的石盤 | 304×290 WebP，透明背景 | 34076 | `382de2a74274c564f861dcfecd04e257a88854e6c231a97674553699f5b08ba8` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |
+| `map/crossings070/pier.webp` | 東橋遺址刻字橋墩 | 271×306 WebP | 28932 | `a2c4a4affc75cd8a3b7b7b0f0ef442e303995430e2c5ac6dfffc0bd8b229e42b` | [Codex 以 ImageGen 原創](ref/bridge-audit070/README.md) |
+| `map/crossings070/timber.webp` | 王國長路繩欄木橋 | 368×592 WebP | 72876 | `9d562dad16162c1dfdca7d9436971be4aa11d52c170f90ebbeca87e216e4f89c` | [Codex 以 ImageGen 原創](ref/bridge-audit070/README.md) |
 | `maps/depth/tide-tower.webp` | 王國行走圖，潮塔 | 356×386 WebP，透明背景 | 38612 | `f4669dd78a125f487b6e774cdd47bdeaea772e2950d6798a731147869d3d301f` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，潮塔 |
 | `maps/depth/lantern-street.webp` | 王國行走圖，燭匠街 | 1280×839 WebP，透明背景 | 429068 | `5a7e1894e0abaa6aadbe1859f2e6da94356a1512ad6d24efc891537bd726291b` | ImageGen 原創，WebP 透明街廓。燭匠街，門檻、入口與燈位見 maps/boroughs/streets.ts。 |
 | `maps/depth/evening-bell.webp` | 王國行走圖，晚鐘號 | 332×386 WebP，透明背景 | 54752 | `bae3429f5059fd42a1c4b33e6f1f95ca80f9b34e2c97a0d115c94ef3959eacbd` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，晚鐘號 |
@@ -1550,7 +1932,146 @@
 | `scenes/q5-returned-poem--g02.webp` | 支線插圖：窗邊，蓓卡低頭寫字；柏恩坐在旁邊，把兩隻手壓在膝蓋底下 | 1080×720 WebP | 83396 | `80f2a01de73909c3e76d9b7ba9522b06c66d5cc7f53835526d7224869d83c6e6` | Muse ImageGen，參考 npc/avatars 與 ch-g5-silent-granary--t01 風格，半寫實奇幻墨線，邊緣淡入羊皮紙色 |
 | `scenes/q5-returned-poem--h01.webp` | 支線插圖：閱覽架上的厚書用鐵鍊捆住自己，鎖扣像牙齒，一角紅紙露在外面；蓓卡伸手又縮回來 | 1080×720 WebP | 83074 | `17bf772bd294354a915486073eae4f246f50ec3d6fa3685a2738e237f02797d7` | Muse ImageGen，參考 npc/avatars 與 ch-g5-silent-granary--t01 風格，半寫實奇幻墨線，邊緣淡入羊皮紙色 |
 | `scenes/q5-returned-poem--w03.webp` | 支線插圖：一張紙翻到一半，正面一片片紅，背面淡淡的紫（字不可讀）；幼龍湊過去聞，旁邊一碟醋 | 1080×720 WebP | 84194 | `49be061ea0abd27ec5bc37c2be86c8aae3dd4d57b7957201ee0eed6e4ff27be3` | Muse ImageGen，參考 npc/avatars 與 ch-g5-silent-granary--t01 風格，半寫實奇幻墨線，邊緣淡入羊皮紙色 |
-| `scenes/q5-steady-shepherd--k09.webp` | 支線插圖：傍晚石屋門口，洛伊拿著洗過的鞋墊；葛妲把椅子往外拉，桌上一碗新倒的羊奶 | 1080×720 WebP | 81944 | `b9f100594ecb7961607aabcf772636e7d09710192ff5237c0d3660f869c03c17` | Muse ImageGen，參考 npc/avatars 與 ch-g5-silent-granary--t01 風格，半寫實奇幻墨線，邊緣淡入羊皮紙色 |
+| `scenes/q7-bean-soup-vote--t01.webp` | 晚上長桌上三個舊錫杯，前面放一顆豆子、一片醃菜、一塊縫在布上的餅；小男孩踮腳看杯子裡面，幼龍躲在桌下，鼻子上有餅屑 | 1080×720 WebP | 124066 | `a2ee155b8a508dc5c4a1fa9e33deb0f9700c5cb05d8ae5a11f68a9a083b95d33` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-hagen-notebook--t01.webp` | 石堆旁邊，羅德坐得很直讀一本厚本子，哈根低頭縫另一本，肩膀在抖，像在忍笑 | 1080×720 WebP | 166594 | `8ba7c39d71d5c7f59c33a1230a284d805b7e8eb842a15e3de5cd5ad349748a0c` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-half-bowl--a09.webp` | 傍晚，巴特用身體擋住大鍋子，手拿長柄勺；樹下的瘦男人捧著很小的一碗稀粥 | 1080×720 WebP | 190242 | `7b76007ccdcb0311ced32db3e0c69ba328b2075c29135eebb6a9851eb0c6992c` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-slip-on-trial--a09.webp` | 三個魚籃疊成桌子，一張小紙片壓在石頭底下受審，幼龍尾巴綁著石頭敲地 | 1080×720 WebP | 147784 | `6050df932d287ca5e56253eaa08eb46928fc1283c0d450ba9d6c1ec02a0d94d3` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-wet-rope--t01.webp` | 大霧裡全營地往前跑：背著鍋子像烏龜的巴特、只看得到兩隻腳的六床棉被、坐在推車上的老人家，迎面走來挑三籃魚的布魯諾 | 1080×720 WebP | 125492 | `d967ed0417765f4c1067543b09810749916db9dc59fe6fd36f545e8b99420ee4` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-kids-watch--b01.webp` | 石堆後面六個孩子圍成一圈，最小的抱著一根木樁，空出一個位子 | 1080×720 WebP | 209518 | `9cf60c703b01c4054a6e74cb81067b22a7c8cf933c0c905cf50644ccd7b65329` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-walking-curtain--t01.webp` | 半夜的帳篷裡，一條燈光照著藍布，布的下半截圓圓地鼓起來；地上的麵粉有一條滾過的痕跡；門簾縫裡三雙眼睛 | 1080×720 WebP | 154746 | `6c875d1d2011fb45723ad77ba15d482cc78150ce79fc790e174116a8a7d26dc0` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-flo-candy--t01.webp` | 攤子旁邊，芙洛阿嬤摺糖紙，留一小截尾巴，幼龍把頭放在她膝蓋上，旁邊一個大糖罐 | 1080×720 WebP | 158498 | `e024ca3556c27d5b6bde3a548ca0efccee6eadf50be38d129c15b3dfb4069e5b` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-thirty-five-lines--t01.webp` | 石屋牆前，羅德背著雙手站得很近，拇指放在一條刻痕上；蠟燭貼著牆從旁邊照，屋裡的人都把臉轉開 | 1080×720 WebP | 148742 | `6f6c8d1ae3ad1946e72e3049287ab3e36c6b42b3f281d93e93503203ed7a35d9` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-finn-needles--t01.webp` | 貨架的布招牌上用針釘著一頁帳本，一群人湊過去讀，貨架底下露出一條頭巾 | 1080×720 WebP | 197160 | `a7232aad04347b28bb16ae7f6b1c00108f0a73b305e3cbd1fa62ceada432fed0` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-bearded-friend--d01.webp` | 下霜的清晨，空地一片白，圈子旁邊只有一雙大靴印底下的草還是綠的；高大的大鬍子攤開手掌，小男孩把三顆彈珠放上去 | 1080×720 WebP | 199500 | `303ed8a4eecafb6485b6975f8bde2a21fcfb1bd4184c4caf7a887b42a3e84afd` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-better-bowl--t01.webp` | 清早的陶坊，十三歲的學徒兩手推著一團泥，架子上排著九個碗，師傅在後面添柴，小女孩在門邊伸出兩根手指 | 1080×720 WebP | 176314 | `9b467abcd5380696bca715f49d51250ff171747fc8605498969d75bff5e29b27` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-grafted-pear--t01.webp` | 半夜結霜的山坡，老梨樹白得像剪紙，披著外套的老阿嬤坐在樹根的凹洞裡，腳邊一盞小燈 | 1080×720 WebP | 180330 | `18751c7afb2aa7df3d325056394ac54df5fca6897d0fb37e3498813b2a416c28` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-half-cloth--t01.webp` | 夜裡的織布機前，年輕的爸爸拿著針停在半空，花布最邊邊有一朵紅花自己一朵；後面的房門透出光 | 1080×720 WebP | 173692 | `b4cb0edd1c1df88d039d366291e809be4c11d867e9954ff7458f6096bfe9f147` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-missing-village--a06.webp` | 一張舊地圖攤在桌上，五六隻手搶著一枝筆，圖上多了好幾個點，其中一個是油亮的湯漬；廚子拿著湯杓在旁邊 | 1080×720 WebP | 175772 | `5d728cba100b4e4138afbf162fd4d31e3c80efa2cba5d97dec90fdfd37f8702f` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-mud-pears--b03.webp` | 小女孩舉起一顆漂亮的泥梨用力一捏，泥巴從指縫滴到裙子上，笑得很開心；哥哥捧著裂成兩半的泥梨看著她 | 1080×720 WebP | 171140 | `57108ff683a044e3376dbc94f9d13226a0b23493fad3d6c364948d373966bb67` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-not-the-dragon--a06.webp` | 小龍站得筆直，兩隻前腳抓著自己的尾巴，正在口述證詞；孩子拿著炭筆寫滿一長條紙 | 1080×720 WebP | 139900 | `2ccfd5022bbee873faec99e7bf30991497f9556761e0eb9a0b2457cff25e08b3` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-old-pickles--t01.webp` | 沒有人的棚子裡，一個老木箱蓋得緊緊的，裡面兩罈醃菜；一隻老鼠想咬繩子，箱蓋微微抬起 | 1080×720 WebP | 157678 | `020ec6b5601dc23fc4659be4729fa42fa44083eb42d584625799fd50ac8b2b7a` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-one-well--t01.webp` | 大太陽底下，推著空桶車的男人站在別人的井邊，井繩掛在牆上很高的地方，井邊的石頭正在滴水 | 1080×720 WebP | 195332 | `cd27e59dfe75f25ba868a5487c4a581baa879b62dcde0761efdde2ee37aca5f7` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-pair-of-pears--b12.webp` | 盤子上兩顆烤梨戴著毛線小帽，小龍正用爪子把帽子轉正；門檻上的女人還拿著棒針，大叔歪著頭看 | 1080×720 WebP | 165996 | `a8bfc1c01f886ff338e6bcc554ba1e0382f0f0af00efd11c37a96a8a18d98916` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-pia-chair--t01.webp` | 織毛線的女人站在一級長著青苔的石階前，沒有踩上去，後面的屋門用一筐梨擋著，開得大大的 | 1080×720 WebP | 186912 | `fdd3186a552bf144eaecd9a9ea89cb266414308b6f45f26ef32b16ef2fc0b5c8` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-robbie-age--t01.webp` | 元旦過後的石板路，小男孩只穿了一隻鞋子追出來，揹著包袱的阿嬤回頭對他說話 | 1080×720 WebP | 184334 | `0c1efcc322e6f573e86c20781b4421caeff2eb7f89c35ec66a16e8ed63ff121f` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-stranger-sheep--t01.webp` | 風大的夜裡，一隻跛腳的狗把鼻子放在門縫底下，門外坡上六隻羊擠在一起 | 1080×720 WebP | 174078 | `4f71db959e9188f5e1532802c897aec41b60eda991c5ec24d61a966dfd00cdc2` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-three-eggs--t01.webp` | 下雨的山路上，戴斗笠的男人推著一車擠在同一邊的雞，車子歪歪地往左偏，後面留下一大圈車輪印 | 1080×720 WebP | 183204 | `7211b856f5b4c8a800c82cb97b62425e545a2fc0982f3f8bbdaa136a63ef1a89` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-cut-palm--t01.webp` | 碼頭石階上，埃德單腳跪著，兩隻手隔著摺厚的白布包住培登舉高的手，旁邊圍一圈人；主角退後一步，兩手背在後面；小龍站在白線後面。不畫血流 | 1080×720 WebP | 176576 | `374f70d545d55ad9c935154ff0c321c2db06d8402d754979d2f9c1cdb1b7c3d9` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-cold-water--b05.webp` | 埃德趴在結霜的石階上伸出槳，培登抓著他的皮帶，雷夫抓著培登；主角站在白線後面，正把綁著繩子、蓋緊的空水桶丟出去；水面上一條橘紅色頭巾和一隻手 | 1080×720 WebP | 185278 | `142882ff3f4af443daa223ddc291e0b446f3820b1f83ec67cf7490edbb65374a` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-shell-step--e01.webp` | 只剩半面牆的屋子，窗臺排著一排由小到大的貝殼，最右邊空一格；伯恩站直，敲牆壁，手上拿著摺好的信；小龍把耳朵貼在門階上 | 1080×720 WebP | 178582 | `f4525061878b1dca20688ca35fc7d20f1d5b1f86d108c5e4b0078463c5da4e3a` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-grey-sharpens--a10.webp` | 船屋門口，葛瑞坐著磨一把長刀；白線外三大步，主角坐在矮凳上閉著眼睛，一隻手剛從膝蓋抬起來；提默在旁邊張著嘴巴 | 1080×720 WebP | 189974 | `e91a4b9e0198bcc90efe5d286af8ef6af15ccf84480018da51f27ff361dc956a` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-first-flour--c03.webp` | 麵包店裡，約恩舉起一片很薄的麵包對著門口的光；桌上排著很多片，炘妮兩手都是麵粉，人排到門外 | 1080×720 WebP | 188404 | `40a90634781067699c19165ef4412612520c2a16cb209f256adb1d16ac7a621a` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-magpie-scale--c04.webp` | 傍晚，小龍坐在矮牆上仰頭看枯樹，樹頂的窩外牆有一點閃光，兩隻喜鵲叼著樹枝飛回來。鱗片顏色照小龍的設定 | 1080×720 WebP | 193222 | `d0d810b0b63cafd0fa13f04376c6542492fecf240eb977db198413f700583db2` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-call-me-raya--c02.webp` | 傍晚的旗桿底下，蕾雅膝上放著灰藍色、邊上有一排蘆花的舊布條，左手拿針；主角坐在旁邊的凳子上抱著罐子；巴特躲在旗桿後面，露出半個人 | 1080×720 WebP | 192806 | `990137de155f253e49e04f8166c231c3a45a9c3e184db60de21c6d662aeaac1b` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-last-letter-first--a02.webp` | 渡口石階前停著馬車，瑪莎背對大家，用抹布用力擦那根刻滿刻痕的柱子；珂拉提著燈站在後面張著嘴；芬恩拿著手帕，孩子抱著一包襪子，誰也不敢動 | 1080×720 WebP | 193038 | `cc20f704311a0fc5c831edd1abd5d761b69a7ea9a1aa649ccb32b65a8fda34d2` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-boathouse--a02.webp` | 雪路上，六個人一起推一輛載木頭的車，幼龍喊得最大聲；嘉黛從車輪邊撿起一塊木楔子，培力拿著尺看自己的麵包，歐森指著左邊 | 1080×720 WebP | 201262 | `4fc27f3bd2711755795a5257dd7137df83771b0593b97b7d171682e9ed4175f9` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-three-hearths--a03.webp` | 剛挖開的淺洞裡露出半圈紅磚的灶，埃德頭上蓋著一堆溼床單，手裡還拿著鏟子；莉絲伸手叫他停；赫姆站在旁邊 | 1080×720 WebP | 202156 | `922be349467c158924d52bc509ee65531e6a01872f7ab2ef8fad241aa4f98551` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-between-wells--a04.webp` | 太陽下山的井邊，貝琪和柯爾一人提一個水桶，面對面高高興興地吵架，桶子裡的水已經結了一層冰 | 1080×720 WebP | 188410 | `97463ad6fdc776995ccacd864687d9519e6667c0eb85e61f75fbef7de977b2ac` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-ferry-calendar--a03.webp` | 名冊人家的桌子上六枝筆排得整整齊齊，歐利拿著紅墨水的筆停在一本舊小帳本上方；牆上長長的年表有一欄全是空的；窗外埃德在追帽子 | 1080×720 WebP | 176252 | `65200e33c2322acbba7038ae40333cd9daf0fd106d1c751fcc2bab68bd5e8a48` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-missing-pot--a03.webp` | 下雨天擠滿人的麵包店，爐子上空空的；赫姆站在門邊，帽子滴著水，所有人的頭都轉向他；幼龍垂著耳朵 | 1080×720 WebP | 181926 | `f44b0c0c1123e5407643c1252eece6d327c8f23d50984a9400430fa6f15da79b` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-only-child--a04.webp` | 河邊石階，米米舉著一張畫滿打叉人頭的紙給孩子看；皮恩坐在下面一級補襪子，眼睛看著襪子，一隻手推回米米伸出去的鞋子 | 1080×720 WebP | 192618 | `01c6fa84494d355f0020539e68d5818ab1ce6108cfcae23a3dc130556a4240d5` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-copy-tree--e04.webp` | 傍晚的水井邊，新刻的石板上貼著一張溼紙，諾拉拿布包拍墨，白字的地方從黑底裡浮出來（字看不清楚）；柯林把兩隻手背在後面看；幼龍鼻子上沾了一點水；提水桶的人圍成半圈 | 1080×720 WebP | 170224 | `369820ac60f2917b3c37c6ee0446b063185b59f64e40b7a59b165f2a87d87b18` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-joyi-smith--c10.webp` | 很久以前的打鐵舖，爐火橘紅，女孩把長辮子塞在領子裡，站在地上的粉筆線後面拉低的那根把手；爸爸拉高的那根，兩個人都閉著眼睛聽火 | 1080×720 WebP | 174588 | `13e38619b46ce61c6d4163b2016969c515890fe54143299709b744da059df8c5` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-lords-dishes--a08.webp` | 夜裡的水槽邊點著燈，葛蘭在數碗，瑪芮用炭在水槽裡畫線，伊蓮把碗舉到燈前，羅德又拿起同一個溼碗，賽勒斯把碗排成一排；碗疊到窗臺上；孩子坐在臺階上抓著抹布，幼龍從門口探頭 | 1080×720 WebP | 177990 | `5f7732576a76eef85db083c853df403cb59624e137a90105ec8f169c938733d5` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-hammo-stairs--c15.webp` | 傍晚，樓梯底下的矮門，老礦工坐在門檻上，腿伸直，旁邊坐著孩子的背影，地上一碗乾沙；門裡的石柱用肩膀背著整段樓梯，低著頭聽 | 1080×720 WebP | 172324 | `1c2dc70a3b4dbba4b1361aedfe019f67b72fada6dc34bedd302f57b68547f824` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-forty-seven-whys--c08.webp` | 夜裡的圓桌，最小的學徒趴在桌上睡著了，手心朝上寫著看不清楚的字，身上蓋著太長的毯子；賽勒斯和羅德各坐一張椅子，一起低頭看那隻手；窗外是星星 | 1080×720 WebP | 172880 | `8d7bf1f780ce32ad21d7068bb3239b3013942699c73543891b620b2965c1b84e` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-warm-tea--c04.webp` | 很久以前的清晨，坡上一棵大樹，平石頭上一個包著稻草的木桶、三個倒扣的碗；瘦瘦的老阿嬤把一根手指放在嘴巴上，對著草叢裡一個只露出眼睛的小男孩；遠遠的路上還沒有人 | 1080×720 WebP | 198556 | `9bee4041766162dcd0b67451f7ff1e4139cceaa484471d311c437c8b90c0be13` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-dragon-cushion--c02.webp` | 傍晚空空的抄寫房，幼龍把四隻腳都擠在草編坐墊上，尾巴圈住收不進來的地方，兩隻耳朵轉向透出燈光的門；孩子坐在旁邊的石頭地上，背影 | 1080×720 WebP | 150182 | `5fdc125d3b98cc175fd3e6a7eb9807f969d0d42a4b3fa064c78a7b1b3b3d510f` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-goose-in-line--t1.webp` | 中午的街上，從貼近地面的高度往前看，全是靴子、木底鞋、裙襬和水桶的底，只有一塊灰裙子停著不動，一隻白鵝靠在裙邊；孩子和幼龍趴在石板上，下巴貼著地 | 1080×720 WebP | 135188 | `934a2a67b2b91a4fa3ee58035ead46ea7e5d35598c8e91575620e8cf5a195450` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-hundred-five-beans--t1.webp` | 早上的圓桌上全是白豆子，葛蘭和瑪芮的頭湊在一起看；孩子趴在桌邊把豆子推成整齊的小堆；蘿絲端著一鍋湯站在門口，沒有地方放 | 1080×720 WebP | 153684 | `026dfebe3d335a9aedf9c8fbc7f736f973419cd7827f3c28be4f9bc9bd0ab21d` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-swallow-notice--t1.webp` | 傍晚的塔門臺階，伊蓮把一本灰塵很厚的簿子打開，旁邊放著一張畫得很醜的小鳥；四個孩子和布蘭圍著看，哈莫伸長脖子；石梁下的泥巴窩裡露出四張小嘴巴 | 1080×720 WebP | 177788 | `662170fd4226415b260cf526dce6cfe29b7e39cdc662ccde4e70b0ae19b4b44a` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-mothers-soup--t0.webp` | 小屋的桌邊，汀娜和希爾薇把手掌疊在一起比大小，一隻小、一隻大；伊索德拿著一個碗站在後面；爐子上的鍋蓋被熱氣頂起來 | 1080×720 WebP | 160448 | `307121b2f9f273dedfe5a489d0b767a3e40167ec6dfdeb67fb2bbe98db580f52` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-comma-test--t1.webp` | 早上的教室，小布一個人站在黑板前面，手裡拿著一截斷掉的繩子，小鈴鐺滾到講桌底下；全班都抬起頭看他，第一排有人摀著嘴笑 | 1080×720 WebP | 137504 | `0a70a9964f097892f44549f007fa6bfac7546c181051ab9edb05ab4c4f92093e` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-five-sorries--a05b.webp` | 白天的塔裡，哈維船長拿著一張皺紙念，麵包店的蘿絲已經拉開椅子，把三片塗得很厚的麵包推到他面前；後面窗邊的哈莫嘴裡含著釘子轉過頭來 | 1080×720 WebP | 158694 | `3fd3de076cffd48bc4630f146e5a3e0b62bbee44eb98dc8d09344d6cee65def8` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-kober-meal--t1.webp` | 夜裡的塔門邊，石像鬼張開翅膀擋住門，伸出一隻爪子把布蘭手上的熱湯推回去；寇爾站在牠旁邊，兩個一樣直的影子疊在牆上；幼龍抬頭看 | 1080×720 WebP | 163280 | `5530d24b3c2375a5dd4f6c698869126556a00666f8e6d19383d8d1bc41c235dc` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-thirty-titles--t1.webp` | 抄寫房裡，諾拉推開椅子站著，臉漲得通紅，一隻手抓住桌角，另一隻手舉著一張摺痕很多的長紙；小布伸出手指在數；幼龍很得意地坐直 | 1080×720 WebP | 160356 | `0b6b68456dfdf8c2178ce28cbdf2c5082f468140c37dd8918f7c1471add7877e` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-second-lamplighter--t1.webp` | 傍晚的東門，班吉站在矮梯上剪燈芯，爸爸一手扶梯子，另一隻手懸在他背後一個手掌遠；石階上坐著露露和孩子的背影 | 1080×720 WebP | 155474 | `bbc81bb0ad4b92cdfb1b8e0afa8c06fd8cb5687405c2c8bc63625bd5d47fe718` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-eleven-bowls--c19.webp` | 傍晚井邊的石頭上，山上的阿嬤兩手捧成一個碗，水從指縫漏出來；裴兒、孩子和幼龍靠得很近圍成半圈，只有幼龍的腳是溼的；西邊是山 | 1080×720 WebP | 178540 | `14499ed2ee977fa0265be9c3db4902a54435179eeace8ed69e681aedc711acd2` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-dog-roll--c04.webp` | 夜裡東門裡的一盞燈下，沒有聲音的老先生坐在地上，手裡一條斷掉的繩子，一隻羊端端正正坐在他旁邊；人群推著車從後面走過去 | 1080×720 WebP | 166904 | `1b345547056d28dd65cc2584cd04aaa3fb4ad48442e9e9b6e6ab2ce58f5b827c` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-twelve-thousand--c07.webp` | 白天的廣場，一陣風把一排棚子掀起來，人捏著鼻子一個一個跑出來；遠遠的草地上，一塊大石頭放著一小塊起司 | 1080×720 WebP | 175772 | `4935beeeb8d85d6679713ce6e051c6768f0f76b4fec7a270beab43a5b76a640e` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-three-lulus--c13.webp` | 煮湯的棚子裡，一口倒扣的大鍋被掀開一邊，裡面一個很小的男孩抱著枕頭睡著了；巴特把手指放在嘴巴前面，幼龍探頭看 | 1080×720 WebP | 171470 | `0c0b2dfb0769e8e5e048d30a6650c442bc96eb7454bd6a9d0ac326d6759f3670` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-white-sheet--c10.webp` | 半夜的鋪子後面，月光下一床鼓起來的白床單，像一個很胖的人；燭匠臉白白地站著，一位老先生蹲在燈前面找夾子 | 1080×720 WebP | 150522 | `84250a41fed09af2caf81fe50594d2ede65227150c4d1d8bbdea97187c803dfb` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-pear-refugee--c10.webp` | 夜裡東門內排隊的人群中，歐珀抱著破水桶，桶裡一棵三片葉子的小樹；旁邊的先生打開窄長的木箱，裡面是一根刻著一道一道短線的門框；小女孩站在旁邊跟線比高 | 1080×720 WebP | 156904 | `ae94a5f210d7db34ad29e0c0737f7f88205bf6d8e90d34a98feebac5d0e19524` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-cracked-pot--a03.webp` | 下午，冒著大團白煙的大鍋旁，巴特抓住孩子的後領往後拖，孩子手上的水桶還在滴水；孩子只畫背影 | 1080×720 WebP | 175888 | `a9abee854b3d8913c343be8a423797c8f25127791d3e7cc9eed502739f4a3ee9` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-jump-map--b23.webp` | 下午的廣場石板上，一張比房間還大的粉筆地圖，每個圓圈裡站著一個孩子；露露單腳跳向遠遠的一個圓圈，那裡坐著戴毛帽的小孩；旗子全部朝著同一邊飄 | 1080×720 WebP | 176990 | `a7aa46559b60308966f54b18420eca9610a7549b67d417763b46c3419a761c28` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-afraid-of-dark--c03.webp` | 很暗的門廳，凳子上的男孩圍巾繞了三圈，抱著膝蓋；幼龍的頭從窗戶伸進來，鼻子裡一點火光；牆角的黑暗裡有兩點小小的光 | 1080×720 WebP | 95222 | `a183f9dba69eda4695e58d471c74b10dd52b6884f2a632d13fe6c23edce06c4b` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-kober-sleeps--c02.webp` | 早上的小巷裡，二十幾個人和二十隻鵝安安靜靜坐滿地，帽子拿在手上，一扇關著的木門；送雞湯的阿姨站在巷口，臉白了，手上的鍋子晃了一下 | 1080×720 WebP | 190142 | `5257ec551d3799b576806142cb999fe121a6d7262035956f8964a43d98fcb223` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-barrel-hoop--c11.webp` | 春天，開滿白花的老梨樹，樹幹上半埋著一圈生鏽、鋸開一個口的桶箍；長椅上一位六十三歲的人（只畫背影）和一個腳搆不到地的小孩；很大的龍把頭從牆上伸過來；老太太提著一籃梨在旁邊 | 1080×720 WebP | 180596 | `0932920e4822cc220010ab454f1e3d4542ae9be4b504e8fdce9ee582227a4da1` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-bran-armor--a08.webp` | 早晨的窗邊，布蘭背對畫面，站在一套擦亮的空盔甲前面；盔甲左手的手套裡插著一朵小白花，兩隻靴子擺得很整齊 | 1080×720 WebP | 156154 | `b9aabb58daa03c5735cef3929043f6068e9f27a478fc461b413a5581c6368475` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-bean-soup-vote--t03.webp` | 長桌最尾端，芙洛阿嬤用湯匙背壓碗裡的豆子，巴特拿著勺子站在她後面 | 1080×720 WebP | 163356 | `fe3e817f940d4e98531c20830868aad92c40be98096cac8eaf141d5e73268ceb` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-hagen-notebook--t03a.webp` | 羅德用拳頭把哈根捏扁的帽子頂圓，兩個人中間攤著舊本子 | 1080×720 WebP | 179644 | `be0fc21e28ddfc2687c67facba82ce6028061fb0fdb5b259894b0cecf12f77fe` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-half-bowl--c01.webp` | 樹底下，幼龍靠在男人腳邊，一臉驕傲；男人捧著一大塊肉，快要送到嘴邊 | 1080×720 WebP | 184762 | `d002c8667e3fd8f4affde3090709ac7c51170e44d92543114f7ec969e81fc667` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-slip-on-trial--t01.webp` | 草地上紙片排成左右兩排，中間一條窄草地，布魯諾伸著手指在數 | 1080×720 WebP | 185714 | `6068ed4dad84b26425082bc46908238887c646f57044d40b08ba773646b5233a` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-wet-rope--c06.webp` | 門檻內，羅德拉著繩子，繩子伸進濃霧裡，紅布垂在第二根木樁旁 | 1080×720 WebP | 95026 | `aabd08021c2af533434808b99e9701d5fbeceb7667ddaffda43f1f430796c14a` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-wet-rope--d01b.webp` | 起霧的彎道上，一隻石頭疊成的狗興高采烈地趕著抱棉被、推車子的人群往山下走，一邊跑一邊掉石頭 | 1080×720 WebP | 147282 | `cc35928aba0030e747541de4e842b2685ee11afad8f4f7c506ded9cda4617659` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-kids-watch--d03.webp` | 月亮底下，兩張小凳子上一高一矮的背影靠得很近，遠處一排木樁 | 1080×720 WebP | 193206 | `45ab4634bec92df20baea9d07d7c0b992480a847495754626b6aeac0a5752e15` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-bean-soup-vote--t02.webp` | 剪羊毛的阿姨把孩子拉到羊毛堆後面，壓低聲音說話；一旁的孩子們笑成一團，有一個跌進羊毛裡 | 1080×720 WebP | 196086 | `36c47702835270cbb30290a9285a7b75b8db3b6e47f65c6c739b47c80f5de765` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-hagen-notebook--t02.webp` | 燭光下，一位老兵把一張包糖的紙縫到另一張上，桌角已經疊了一小疊大小不一的紙 | 1080×720 WebP | 181092 | `c8838662bd93beb5d95f4be568e365b889b8d4fb776370082dffcd64c1aff1ea` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-hagen-notebook--t03b.webp` | 石堆旁，老元帥把一本厚本子放在膝蓋上壓平；老兵用拳頭擋著嘴咳嗽，小龍用兩隻前腳壓住自己的嘴巴 | 1080×720 WebP | 206992 | `5f949c5d9e5c06c9a110aefef3c00351aa0990d6981947ce35a04438f714871f` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-half-bowl--t01.webp` | 伙房鍋邊的火光，廚子坐著看火；樹下的瘦男人蓋著兩條毯子睡著了，一隻手放在布包上 | 1080×720 WebP | 199512 | `c7018e8fe30041c96c657911d59813c497f14c2f6881f7026b0914dc07e7c430` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-half-cloth--d01.webp` | 下午的太陽穿過掛著的舊花布，花印到背面來；兩個女孩站在布的背後，一個叉著腰，一個張大眼睛 | 1080×720 WebP | 183602 | `b4b3a0fa8d154c39e383fe41a1af9b348a8f946d6b306523a289fae09ae65d47` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-kids-watch--t01.webp` | 石堆後面孩子們圍成一圈開會，最小的男孩抱著一根木樁當發言棒，小龍挺著胸 | 1080×720 WebP | 196020 | `1997d3470150114432a8a789a5e5fbf88de92f62acbd1436e453b664e0140435` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-kids-watch--t02.webp` | 老兵站在一圈大人中間低頭說話，手摸著口袋；老元帥坐在凳子上，手裡拿一顆小石頭 | 1080×720 WebP | 206254 | `9c8819a33b3bc418dc9f9d05ae3d4bee3448ad836214ac43f96bd7ebab13f4ce` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-pair-of-pears--d04t.webp` | 梨子攤前，戴項鍊的船工比出八根手指頭，賣梨的阿嬤把筐子翻過來找，中間的人笑得直不起腰 | 1080×720 WebP | 201320 | `16bcac5d52f52851a978c8626aa6ba1179d1d9f0161e6654db050dcbdf76eae1` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-robbie-age--t02.webp` | 夜裡的火堆旁，戴著過大帽子、穿著大靴子的小男孩用手扶著帽簷，老元帥挪出一個位子給他 | 1080×720 WebP | 187268 | `482f8e6a99fb966d7aa14f49d4556b997549272f3639b7040c8ff6ee47ae3e72` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-slip-on-trial--t02.webp` | 三個魚籃疊成的審判桌前，證人把手放在一雙新襪子上發誓，旁邊告狀的布魯諾用力點頭，點到一半停住 | 1080×720 WebP | 179780 | `1d73c18281bc18e368ab085462f46e80648e408ccb28fcdf3dd4c59e4452b216` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-cut-palm--d02x.webp` | 渡口柱子旁，茉莉在攤開的舊單子最底下寫字，舊帆布包開著，大家安靜看她；單子上的字不必看得清楚 | 1080×720 WebP | 182558 | `0227e38391170d8877d44ca837a16dc8ec85522c8cef3b3937e85ea11e745e97` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-cold-water--t01.webp` | 燈臺底下的小屋，毯子裡露出巴特、芬恩、拉斯三個頭，巴特在喊；茉莉的肩膀放鬆了，尼可坐在樓梯第一級拿著石板 | 1080×720 WebP | 187340 | `be8588053e9cb3a1a92c2401554e2fc1762d8d8492f6a6309724708d882d2e27` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-shell-step--c01.webp` | 伯恩和主角趴在地上看門階撞缺的左角，灰色石頭一層一層，中間露出半個扇形貝殼；湯匙放在旁邊 | 1080×720 WebP | 182510 | `bac1774349353c65cffe28ba2f7e452abcfe9cba7e5dc5825feda386d64d5ce0` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-grey-sharpens--c02.webp` | 葛瑞大笑，凳子歪了，提默扶住他；刀平放在磨刀石上，離人遠遠的 | 1080×720 WebP | 156188 | `ed3e67dd25241fec7731ba75e9bc4cce50e1d439d990e13d62e348fe21fe1f42` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-first-flour--a07.webp` | 磨坊門口，約恩用袖子擦掉牌子上的字，主角站在旁邊把炭筆收進口袋；一個老阿嬤彎腰聞麵粉袋 | 1080×720 WebP | 175686 | `fa22a60268fda959cc31becd066462ba2c2e83c5f118b843c6909f055f79b9e4` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-magpie-scale--a04x.webp` | 旗桿上的通緝圖：鬍子、圍裙、磨刀石、槳、頭巾全畫在同一個人身上；海瑟把兩隻手放到背後，小龍很得意 | 1080×720 WebP | 188414 | `a774c4368fa7efde6d83329e8c8f0c73c49714df3def6b7d9840e133b3f4a787` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-call-me-raya--a10.webp` | 小龍坐在晒衣繩底下，很認真地在手札上劃槓；遠一點，有人看到旗桿邊的罐子停住，正要轉身 | 1080×720 WebP | 165184 | `afb555c0cd3c96d923d2e4189aa511c01363f3aef85100a82008222f382c8481` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-last-letter-first--b02b.webp` | 水邊街最尾端的小屋裡，瑪莎蹲在門後，看牆上一排疊在一起的身高線；幼龍背靠牆站得筆直，孩子拿鉛筆替牠畫一條很低的線；桌上兩個碗，屋梁下一個空鉤子 | 1080×720 WebP | 188732 | `53b729ee315ba68c68c7319b3b1768efa6d1e94db5beb83cb34d6e39a6392f6b` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-last-letter-first--b03.webp` | 一道薄木板牆隔開廚房和房間，瑪莎和珂拉各抓著同一張椅子的一邊，都轉頭看站在中間的孩子；幼龍坐在門口，頭上頂著一個碗 | 1080×720 WebP | 182102 | `fad463d6b1d315f202508fa9c962a309e61752364a79309677d3c279cc438605` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-last-letter-first--c04b.webp` | 名冊人家的地板和桌上鋪滿信，芬恩坐在地上，把最早的幾封疊好放在最左邊；倒空的背包旁邊有襪子和一顆洋蔥；幼龍歪頭看一張畫著帽子的信 | 1080×720 WebP | 197054 | `5cb24b02a50f0051d2a9802ebb929c1a6b3e0c64564f1ac588d398aa8ef95ed4` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-last-letter-first--d06.webp` | 床和牆中間的小空位，瑪莎和珂拉蹲在地上頭碰著頭，一邊笑一邊用一隻長到膝蓋上面的藍黃襪子擦眼淚；幼龍從孩子後面探出頭 | 1080×720 WebP | 184274 | `a386287465d9aa890d2e3eb8d036e2ed61c7ee657bf67f2d538103b253408d7c` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-last-letter-first--e05.webp` | 瑪莎低著頭，把一顆扣子縫在珂拉的外套上，縫了好多圈線；珂拉看著她；芬恩站在旁邊 | 1080×720 WebP | 193524 | `dd0542832df48b6ab62db0359389727a032663cb95cac2ef0176b74e072a65c1` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-last-letter-first--e05b.webp` | 天剛暗的水邊街，最尾端的門口，瑪莎站在平地上把一盞燈舉得高高的左右搖；珂拉從街的另一頭跑過來，外套只扣一顆扣子；約恩站在路邊，帽子拿在手上 | 1080×720 WebP | 199332 | `30831d2972ea21780769c4c30c417f7bd28ef8118cba4b30eb8e8401d6548c6a` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-boathouse--c02.webp` | 傍晚的河邊，三間用空木箱疊的小屋排成一排，一間扁、一間窄長、一間只有一層，影子落在雪上三個樣子；幼龍的屁股卡在窄長的那一間外面；三個木匠各站在自己的屋子旁 | 1080×720 WebP | 196446 | `8108dc4df91809d397c9217d5d4973f7ff06cb8aa85d880c91bc9c2aca5300fb` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-boathouse--e02.webp` | 對岸小屋裡，一扇淡黃色的舊門靠牆立著，門後刻滿小字，陽光從大窗斜照進來；埃德用小刷子刷縫，珂拉一手摸著門，一手摸自己的背；孩子跪在地上抄；地上留著四塊石頭 | 1080×720 WebP | 193684 | `795ace949ef7c5bbab0abc8b1438315e323a6835ab9be553f231184ec46a577f` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-boathouse--f01t.webp` | 蓋到一半的船屋，牆板有粉紅、綠黃和各種顏色；赫姆把一捆繩子掛在一塊小木牌底下；貝琪在下面指揮；大人扶著梯子，孩子站在地面寫木牌 | 1080×720 WebP | 206156 | `77d0efad8e631b29bdd9b90a033dfcef93823ebd92b97c46d66c8ae8694fc9b2` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-boathouse--f02.webp` | 側門前的地上放著一塊到膝蓋高的厚木頭，埃德站在旁邊；黃色的門靠在牆上；嘉黛用腳在地上畫出長長的斜坡，約恩拿著餅坐在一根木頭上看 | 1080×720 WebP | 202860 | `0b3c534eeb998cc31a152d5cd6672d60dd4f955fc5b1b9a6cd793cb90d7dc3cc` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-three-hearths--c03.webp` | 名冊人家的窗邊，莉絲把一張一角泡過水的舊紙斜斜對著光，手指停在字的旁邊；幼龍湊得太近，看成鬥雞眼；孩子站在一旁 | 1080×720 WebP | 174390 | `ed3f239643cd11f79b9b07ac49d90878e4d722573ff0940d8aa51ef4d106ddd8` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-three-hearths--d02.webp` | 大碗形的洞底，赫姆指著洞壁上一條直直的灰泥，它切斷了旁邊一層一層橫的泥；洞口莉絲放低提燈；埃德拿著一枚銅幣；孩子和幼龍趴在木板上往下看，站在繩子外側 | 1080×720 WebP | 180864 | `d54a30bec3c771d34704bcb915cf52af47830cbb8666f14ac83ca88e529a3f9a` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-three-hearths--d12.webp` | 半夜的雨夾雪，埃德張開手腳趴在蓋住洞口的帆布上，貝琪坐在另一角；大人排成一排傳水桶；孩子站在繩子外面提燈，幼龍壓著一個布角 | 1080×720 WebP | 208718 | `84a0f4c5d8a6814462ccae65c008149db8d75f83d9bd9c9cad1d469349671c58` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-three-hearths--e03.webp` | 很久以前的夏天，河邊一座歪歪的紅磚灶，樺娜拿長棍攪染鍋，小時候的小蘆坐在平石頭上用手背試鍋邊的熱；後面蘆葦上晒著一整排深淺不同的藍布 | 1080×720 WebP | 205192 | `ea11618e2ce53eed5618ee011f0aa5958378f7d73a4e1232e2e57a80d35c5e29` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-three-hearths--f02.webp` | 晴天的洞口，埃德背離大石頭，小步小步往洞口的繩子走，繩子上的小鈴響了；赫姆抱著厚木板，莉絲和小蘆看著，幼龍舉著一根爪子在數 | 1080×720 WebP | 198940 | `18043a0d287e84da0cdd0b1284e6afb9f93247b7729cf95768979c69d3105c78` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-between-wells--b05.webp` | 雪地上十條白蘿蔔排成一條直線，左右遠處各有一口井；孩子瞇著一隻眼睛看線直不直，埃德拉著長繩子；幼龍鼻子貼地，沿著線往前走 | 1080×720 WebP | 190834 | `25ffeac729fc9bcc3bc04411cde14e80f885e24e472f754640320a84794c6b37` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-between-wells--c05b.webp` | 旗桿底下，貝琪站在倒過來的水桶上拿著舊紙；珂拉用兩隻手比一條魚有多大；柯爾指著自己的喉嚨；小蘆站在旁邊抬頭數藍布條 | 1080×720 WebP | 201572 | `39ea28d26ec39cba9921cf300903943e761d1b9e9fef6c7261b6636ad0411726` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-between-wells--c13b.webp` | 月光下的雪地，大家圍著旗桿下一大鍋湯，有人捧著碗；幾個人往坡上、往水邊一步一步走，邊走邊數；地上留著十個小坑；公告板上釘著兩張紙 | 1080×720 WebP | 188968 | `ac7c83d59ba0a7b13acd73dfde05baaa70b516d0dc81aafff0c3a12c1162fc07` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-ferry-calendar--b03.webp` | 從前三月初一的清晨，天剛要亮，河邊一整排翻過來的小船，大人小孩都在刷藍漆，小孩子臉上都是藍的；潘恩一個人還在慢慢漆第四層；河裡有碎冰 | 1080×720 WebP | 215506 | `6500ebf0c5f3ef7806ec46f7cb27decdb93e6d3dfc2f7c35e6eb80d31a0fda4c` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-ferry-calendar--c02.webp` | 柯爾用窗玻璃照自己的臉，摸著下巴很得意；歐利坐在桌前，用袖子遮住自己寫的數字；孩子在紙上畫兩條錯開的線 | 1080×720 WebP | 199506 | `9965973d822973af94dabbea04531fbf2ad8733a55ad3ffd0b4fbd832cd56cf1` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-ferry-calendar--c08b.webp` | 年表前，歐利站著寫字，最後一個字擠到格子外面；年輕媽媽抱著哇哇大哭的嬰兒；一枝筆滾到櫃子底下，幼龍整隻貼在地上；門口排著等著說事情的人 | 1080×720 WebP | 194626 | `5bc30a8bd12b3504efc0ac541489c90441f7ee2f0c2a775c18e89f9254b8c723` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-missing-pot--c03.webp` | 滿是熱氣的鈴樓一樓，大鐵鍋裡煮著毯子，莉絲拿長木棍站在三步外，閉著眼睛背她寫過的字；珮娜在旁邊；炘妮張著嘴；孩子和幼龍站在地上的線後面 | 1080×720 WebP | 194260 | `8e5e78cefec4289cad937a974676a7ca68177fadeec0603dd815922979e33ef9` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-missing-pot--d05.webp` | 麵包店裡，赫姆抬高桌子一角，孩子從桌腳底下抽出一塊壓扁的小木板；幼龍趴在桌子底下；約恩從爐子裡縮回頭，整張臉是黑的 | 1080×720 WebP | 201284 | `5958394a610a1f6aea6b54b573503062b6d753f6c7d1721e3d49cf21591830cf` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-missing-pot--d13c.webp` | 木匠巷最裡面的小屋，費格背挺得直直的，手裡拿著空茶壺；赫姆頭髮上有木屑，正在門後的舊釘子上掛小木板；灶是冷的，鍋子倒扣著；幼龍坐在椅子上，孩子提著燈 | 1080×720 WebP | 203126 | `4159fff7fb6f7c9eb934e6a0cff62fc19987df14a920deed58f48e8fe39d4dcd` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-only-child--c01.webp` | 石階上九堆小石頭全都一樣高，米米站在前面，一根手指摸著最左邊那一堆；皮恩停下手上的針線看著她 | 1080×720 WebP | 204500 | `6c9a927ecf989ddca5214cf6589cd108b0afe87d8185b213c4a0db689c4add78` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-only-child--c05.webp` | 約恩側著身子把扁石頭丟出去，石頭在河面上一跳一跳，留下一圈一圈的水紋；米米和幼龍嘴巴張得開開的，站在石階最上面；皮恩的襪子掉在石階上 | 1080×720 WebP | 213490 | `5b637c1d8344586a14eab18cbeae9b05e85a398d4e57300344687fe4c0c1b0e9` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-only-child--c14.webp` | 橘色的夕陽，石階上七個人排隊等著丟石頭，一起回過頭來；皮恩站在下面，一手圈著嘴巴在喊；約恩站在最後面；幼龍用尾巴捲著一顆石頭 | 1080×720 WebP | 203656 | `fbe0a6b88e2bc3f9936eb38c4550e50fccfa21ab5ecf26e4f144291f18d68096` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-joyi-smith--d20.webp` | 下午的打鐵舖門口，戴護目罩的喬依把歪柄的湯勺浸進水桶，白煙升起；奧拉夫站在旁邊；幼龍往後退，鍋框做的罩子歪在鼻子上；孩子坐在白線外面，只看得到背影 | 1080×720 WebP | 182280 | `ce5ca6e0a6cb3b01fba97db601e28c47ccac437dbf5309c79a96a97d22e07f5c` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-lords-dishes--e02.webp` | 傍晚的長桌，爐臺上一口冒煙的大鐵鍋和五口空鍋；蘿絲捲著袖子站在鍋邊；羅德端著碗喝第一口，兩排人和坐在門口的一隻狗全都看著他 | 1080×720 WebP | 182334 | `c236bb41edc5f8593e1fcc3636a47cf0cc5fea3355b7429f7ecef2a00fb8bf2b` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-goose-in-line--c08.webp` | 上午的問事棚前，隊伍圍成一個圈，白鵝站在正中央，把脖子彎下去喝石板縫裡的水；坐在凳子上的奈達用手指數數；林妮正放下筆站起來 | 1080×720 WebP | 189078 | `158a666183c4fd523b7a36fb6a50f308b065f16e985f72b9d6fb6bc9891de352` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-hundred-five-beans--t2.webp` | 下午塔後的空地，五行小樹枝插得筆直，最後一根是一支反光的湯匙；葛蘭蹲在土堆旁拿著簿子，瑪芮站在行間的小路上，孩子蹲在旁邊，幼龍的爪子都是泥 | 1080×720 WebP | 202060 | `81109d6d4f1b356eda507fcd9bcc155cc10c24c6df87eb98e8173bef3377776b` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-swallow-notice--c03t.webp` | 下午的塔門口，大家都把帽子拿在手上，坐著、站著往上看；窩邊蹲著最後一隻小燕子，對面屋簷有一隻大燕子叼著蛾；哈莫坐在小板凳上，晾衣桿橫在膝蓋上 | 1080×720 WebP | 187506 | `64dd3cb57a325d09cc598abebab05332eb099aa02f6e949c85b9c9763e2a0dba` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-swallow-notice--b08.webp` | 騎樓的石梁下，哈莫站在梯子上輕輕釘一塊斜木板，布蘭兩手扶著梯子，四個孩子在底下仰著頭，大燕子在旁邊飛 | 1080×720 WebP | 179590 | `9877288aab105c18a1f016cafddb4b38a0fed463897186d211970bc08845072d` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-mothers-soup--t1.webp` | 天快黑的小屋，沒有點燈，床的正中央放著用棉被包得圓滾滾的鍋子；希爾薇坐在地板上，頭靠著床沿閉著眼睛；汀娜和孩子坐在兩張椅子上，幼龍圍著圍裙 | 1080×720 WebP | 171562 | `2de1c13578f2af0f62c13c6ce79f8b45710313e01c5c7b5e05c7fd6a411cc4d9` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-comma-test--b11.webp` | 傍晚沒有人的教室，潔西手壓著一張摺成一半的考卷；佩里把手舉到耳朵旁邊；小布趴在地上找鈕釦，只露出鞋底；孩子和幼龍站在桌邊，夕陽斜照 | 1080×720 WebP | 161164 | `0adda4d042670c95b500c74cf358723ff6802153f3f5158f6aee0fd576190049` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-comma-test--c06t.webp` | 早上的教室，好幾隻手舉起來，潔西站著沒有坐下；小布站在最前面，把一張考卷藏在背後；佩里在門口用兩隻手摀住嘴巴；老師的紅筆放在桌上 | 1080×720 WebP | 156212 | `19f87ea9bbe5c45c03847fe616c7ddac4f08cdf36b88862a853d7f4d8ac9ef07` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-five-sorries--t1.webp` | 窗邊的抄寫桌，白髮船長坐在太小的椅子上，把右手從大衣口袋拿出來，壓平在桌上；旁邊五張皺紙；諾拉拿著一張新的紙，停在半空；幼龍抬頭看他 | 1080×720 WebP | 162770 | `3ac419b38ef15e4f88961d33f271efa7236265190ca65934d0a1fd5d75ff8be1` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-five-sorries--d01t.webp` | 傍晚的灰渡鎮口，柱子上一張被風掀起的皺紙，船長站在旁邊兩手抓著帽子；一位太太伸手按住紙角，念給她先生聽；遠處燈臺剛亮起第一盞燈 | 1080×720 WebP | 167140 | `6ae040b673cbb79279efe0fb7302465f61d7fc6194ca7feddd00f6a013d28b5a` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-kober-meal--t2.webp` | 夜裡塔門邊的燈下，寇爾坐在椅子上睡著了，頭靠著自己的肩膀；石像鬼蹲著，用翅膀圍住一碗冒煙的湯；布蘭筆直地站在他的位子 | 1080×720 WebP | 164596 | `ef859b935b5039a5c11e7dfaf7a4ce513112d24cf852745843e4cf5802078e4d` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-thirty-titles--b01t.webp` | 白天的燭火商鋪，諾拉站在矮凳上，長紙垂到地上；客人都舉著手搶著說話；哈莫把帽子拿在手上；燭匠低頭數銅幣，沒有抬頭 | 1080×720 WebP | 162098 | `41120a73e556e19d83e202729b070b1527580546ae8cde26e0fb2f53c59a4973` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-second-lamplighter--a07t.webp` | 天剛黑的街上，一排剛點亮的街燈，爸爸扛著梯子走在前面；班吉站在水溝裡，把油桶高高舉在頭上，一滴也沒有灑；樓上窗戶一隻貓低頭看 | 1080×720 WebP | 175750 | `4a2e7a2c3444e0f62757eed1afdb9eda9f86e6ebb39d8dd4d80d7fce14a7627c` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-second-lamplighter--a08.webp` | 下雨的晚上，家裡的爐子旁，爸爸背對大家把溼靴子倒過來，水流了一地；門口站著肩膀淋溼的年輕人；媽媽拿著毛巾；桌上一盞燈 | 1080×720 WebP | 176646 | `d2c0d00029df54378e6db10c6cb645bb8304c4fa8c50603a5bfd29fd28769f8e` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-eleven-bowls--f18.webp` | 清早的白牆前，阿嬤舉著粉筆寫一個很大、歪向一邊的字（只看得到筆畫的一角），老礦工扶著她的手肘，葛萊替她擋風，羽筆鷹女歪著頭在旁邊看，太陽剛照到牆上 | 1080×720 WebP | 165280 | `68089a411cab384104580be04bd51c1fe781ee84c3a8863c1a3362237870ab89` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-three-lulus--d19.webp` | 同一張長椅上坐著三個露露，一個三十四歲、一個十五歲、一個九歲，中間夾著一個小男孩，他一手拿餅乾，一手捏著織圍巾那位的耳朵；竹竿上一條很長的紅圍巾飄著 | 1080×720 WebP | 194980 | `958b99d11c3209a3042d7d1750a122223ab16783726fc15266bda5435143ed59` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-white-sheet--d04.webp` | 半夜，白床單後面點著燈，布上一匹皮影馬的影子；前面的人披著棉被坐了一地，抱鍋子的太太坐在自己的鍋子上，穿睡衣的大叔抱著枕頭 | 1080×720 WebP | 166610 | `4c66ce356fc10b1aac347109921fbbfc9898a169fb15ea0280e96fcb7dfd44f0` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q7-cracked-pot--d05.webp` | 晚上的矮牆邊點著一盞燈，貼花的師傅用藍色和白色的碎碗片拼出一朵花；蘿絲端著一碗粥站在旁邊忘了給他；一口裂開的大鍋倒扣在牆邊 | 1080×720 WebP | 218786 | `b058a90e7bb4507de67632599939c86e4138d3fe5869076a174f7e9cafb9d6f5` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q4-oar-goes-west--x01.webp` | 渡口留了一枝槳，埃德扛著另一枝往石磨鎮走 | 1080×720 WebP | 169642 | `1c23c1caa71babe175c56aa42cc6e42e0281338583d55a721dcf99efc4e63215` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/m4-fifth-letter--x01.webp` | 湯瑪拿著第五封信，替空凳子換上今天的湯 | 1080×720 WebP | 166132 | `4934323bf6a1d22008e076a2aa5a0db12f51efde4b1285b51abb042ce1a5effc` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q5-steady-shepherd--e01.webp` | 洛伊的羊毛鞋墊和羊奶，鞋跟各縫了三個結 | 1080×720 WebP | 150098 | `9c18fb5a909189cb601a395b08dd6dacfcd3b935671508d90f253d699f2fd910` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
+| `scenes/q5-steady-shepherd--k09.webp` | 三月正午雪地，洛伊和葛妲在石屋裡，桌邊放了鞋墊和羊奶 | 1080×720 WebP | 172080 | `02bfbb0eed13dde58cbdc0b406e6009fe30ae959b83419858a7705e190d07313` | Codex 依劇本以 ImageGen 原創，羊皮紙邊緣 |
 | `scenes/q5-sorry-donkey--t01.webp` | 支線〈向驢子道歉〉，t01 | 1080×720 WebP | 161778 | `0acc30af57d7d6d2c85491b07c027c18bca32d2a7a8b598588f856d5be0c29cb` | ImageGen 原創，ImageMagick 分切製版。中古奇幻寫實手抄本，高原彎道，鹽車停穩，輪子後墊著石頭。鹽販站在驢子看得見的地方，帽子拿在手裡，嘴巴閉得緊緊的；灰驢子一隻耳朵轉向他。石像鬼蹲在路旁石堆邊，面朝外。書上不畫字 |
 | `scenes/q5-sorry-donkey--c03.webp` | 支線〈向驢子道歉〉，c03 | 1080×720 WebP | 148600 | `8d5e6dd33c268ae2fca3386f24658bd06b1571e5c82bfdfe52f178ab203bf7d8` | ImageGen 原創，ImageMagick 分切製版。中古奇幻寫實手抄本，鹽販和驢子並肩，朝同一個方向看；石堆後面那塊灰石頭露出一邊翅膀 |
 | `scenes/q5-no-birthday--t01.webp` | 支線〈幫亞倫找生日〉，t01 | 1080×720 WebP | 146588 | `cc9da6d5f79889f49cc91b01487962d041ab01ae81fa764ffb14c68b273ecd71` | ImageGen 原創，ImageMagick 分切製版。中古奇幻寫實手抄本，石屋長桌中央一盆水，一個兩頭尖的小木船載著短蠟燭漂著；十五艘小船排在盆外。大家站在桌子另一頭，離火遠遠的；亞倫隔著桌子看，手裡還拿著布 |
@@ -2173,7 +2694,7 @@
 | `map/millstone/bank-c.webp` | 溪岸野花 | 512×93 WebP | 27264 | `3d1f3487d3f3b0ac2d203151ffc4a234601ab7abda74f291a404060a8a6ee8b6` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，白花繞著鵝卵石 |
 | `map/millstone/beacon.webp` | 長明塔 | 248×350 WebP | 31724 | `475a5b1d8adb798f506bf4052fc8a83817d65668569b653dc8eefffa2892668d` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，白石雉堞與鏤鐵火盆 |
 | `map/millstone/binder.webp` | 裝訂坊 | 283×338 WebP | 36004 | `5bad612e579a735eac07066e0d6bad32492c0f9ad79c1225d0feb1197d7d8633` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，紅藤與深色窗板 |
-| `map/millstone/bridge.webp` | 木橋 | 336×366 WebP | 47576 | `db1db7ec5ce07552dd900dd47c614a9095d1c613f3d87dd0c3368a9cec112488` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，溪石橋墩、麻繩木欄 |
+| `map/millstone/bridge.webp` | 石磨鎮石橋 | 390×372 WebP | 55944 | `aed7cf451df3c7dc740aa1629019103cee3478e4001466385af36c79142bc616` | [Codex 以 ImageGen 原創](ref/bridge-audit070/README.md) |
 | `map/millstone/camphor.webp` | 老樟樹 | 324×316 WebP | 52544 | `6da18a5beda4d93be636ef89ff89925bd71544818cc5f01c3b05abad8ac24e75` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，低海拔闊葉巨木 |
 | `map/millstone/candles.webp` | 燭火商鋪 | 294×328 WebP | 36808 | `e8fd0970cde4a8e533fcea4b13ff1884483e09b0e6371315534d885dbc0462db` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，猩紅雨篷下的暖黃蠟燭店 |
 | `map/millstone/cottage.webp` | 葛妲的石屋 | 312×343 WebP | 33880 | `634e6b141a7d2f77b90474a006ccfa61e729c3bf5c58f5ba718ab67729eeac1e` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，背風雪屋、木柴和煙囪 |
@@ -5978,11 +6499,264 @@
 | `map/wheel055/dust1.webp` | 門縫還在，光暗了下來，看不見剛才的灰塵了。 | 640×320 WebP | 34832 | `6367515ade8f60a041c76edffa3ac0f5904deaee8b26556c7eb0d744355f2931` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
 | `map/wheel055/salt1.webp` | 岩石上的小水窪乾了，留下幾圈白邊。 | 640×320 WebP | 59780 | `1c108003b32c18471047a5fa8cfce8af456ddd9243ab8543a3c3d41b4e60e0a2` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
 | `map/wheel055/salt2.webp` | 海水又漫過岩石，白邊不見了。 | 640×320 WebP | 57682 | `de003a2dc74c62e6c16ba94d4684d5538f37ae15e45638e93a50f6179d0544f0` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
+| `map/wild/field-ridges.webp` | 長田壟間的小黃花 | 896×512 WebP | 217072 | `2efab86ff2a55b2c0d0c9725c96a7db0e5b7aeceedddf8a5cef7ce7e24077a50` | OpenAI ImageGen 原創，提示詞見 [野外](ref/wild070/prompts.txt)，ImageMagick 轉檔 |
+| `map/wild/wall-ring.webp` | 矮牆裡的果樹 | 512×384 WebP | 95836 | `6d623d9f06e8dffcd39e390bad542181259c20d00d40e1b82e176cbd31134fbb` | OpenAI ImageGen 原創，提示詞見 [野外](ref/wild070/prompts.txt)，ImageMagick 轉檔 |
+| `map/wild/street-of-doorsteps.webp` | 六塊石階與蜥蜴 | 896×384 WebP | 134986 | `db1d3eeb8c4bd9a398d905fa863ec6a0c2fdcec65d388e664b8a41f6eb3f3255` | OpenAI ImageGen 原創，提示詞見 [野外](ref/wild070/prompts.txt)，ImageMagick 轉檔 |
+| `map/wild/well-alone.webp` | 井邊兩隻鳥 | 160×141 WebP | 14274 | `d9643352962b62130da09de26f57f5ad652a19e535cfcdfeec84a2f3a28dd9da` | OpenAI ImageGen 原創，提示詞見 [野外](ref/wild070/prompts.txt)，ImageMagick 轉檔 |
+| `map/wild/wide-road.webp` | 石板縫裡的蒲公英 | 768×448 WebP | 157448 | `d8543d99ac7cfb22a0c5ddb4c9fdd0a3be8ec383be764c206328cefa9ba857f1` | OpenAI ImageGen 原創，提示詞見 [野外](ref/wild070/prompts.txt)，ImageMagick 轉檔 |
+| `map/wild/bridge-too-big.webp` | 九孔橋與溪鴨 | 1024×384 WebP | 144832 | `3fa76dcb132a850f208eec6fdf5668dc7213b35ea0ba8b04862eef8cc569c0a2` | OpenAI ImageGen 原創，提示詞見 [野外](ref/wild070/prompts.txt)，ImageMagick 轉檔 |
 | `map/wheel055/nets0.webp` | 一格格網眼中間有幾條斷線，露出一個大洞。 | 640×320 WebP | 61810 | `95fa9df471afb6f6471600414cb960e2368b578b5ddebe13d840a9c0e61592bc` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
 | `map/wheel055/nets2.webp` | 削好的木片放在漁網旁，寬度剛好是一格。 | 640×320 WebP | 54896 | `68a84fc28b904f63ef7d050daae4063c60b98f42ef9a2b1c46c8f65b3ff8fd07` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
 
-### 王國長路 0.7.0 路旁見聞
-`maps/ways070/NN.webp` 為原創透明寫實立牌，序號對應 #189 的 sites.csv。圖說、生成紀錄、尺寸及雜湊見 [路旁見聞](ref/ways070/README.md)。
+## 四、六年級的食物與龍巢擺設（48 件）
 
-### 王國橋梁 0.7.0
-石磨鎮石橋、繩欄木橋和東橋刻字橋墩為原創透明 WebP。見 [橋梁盤點與圖檔紀錄](ref/bridge-audit070/README.md)。
+原創美術使用 OpenAI ImageGen，分切、透明邊界與 WebP 編碼使用 Sharp，交由遊戲依物品代號登記。
+
+| 檔案 | 名稱 | 尺寸與格式 | 位元組 | SHA-256 | 畫面 |
+|---|---|---|---:|---|---|
+| `items/item-pit-rice-ball.webp` | 酸菜糯米飯糰 | 256×256 WebP | 18368 | `7fac8eb3e879d270bae2598ac35c161b14b5522ae3b53cce2177b0fef372ac3c` | 拳頭大的糯米飯糰，咬了一口，露出酸菜、蘿蔔乾和炸得金黃的脆條，用竹葉托著 |
+| `items/item-gold-squash-threads.webp` | 金瓜炒米絲 | 256×256 WebP | 20956 | `8f94973a10c9eaa38984da60bdefe036029cc8eaab0888dd80655a2863e47c0d` | 木盤裡一座金黃色的細米絲，拌著南瓜絲，邊上幾塊焦脆的鍋底，冒熱氣 |
+| `items/item-shivering-bean-curd.webp` | 抖抖豆凍 | 256×256 WebP | 16700 | `f148f0178a1ab8b72edf33e632d19c4d49c334c98c0fdf90d377f1fd4faccb27` | 陶碗裡雪白滑嫩的豆凍，淋琥珀色薑糖水，上面一匙煮軟的花生，表面微微晃動 |
+| `items/item-seven-small-buckets.webp` | 七個小水桶 | 256×256 WebP | 11668 | `6c4606564a86fdb7b682271d4dfc91003c1ec56bef7b7642e2371a69bf8d8d44` | 橫木上八個鉤子，掛七個小木桶，最右邊的鉤子空著，桶身有一到七道刻痕 |
+| `items/item-open-bamboo-birdhouse.webp` | 沒有門的竹鳥屋 | 256×256 WebP | 21202 | `22a614e65b015f602f95ef1ffd99531f0c4764b952e4d362c2e64572fbd097e8` | 圓頂竹編鳥屋，竹絲細密，正面是沒有門的圓洞，裡面鋪一點乾草，沒有鳥 |
+| `items/item-red-brick-stove.webp` | 紅磚小灶 | 256×256 WebP | 20234 | `e75b2abf5b3bff285e5a2ef3216a0490f7736f170acab3f34d8be371a0e8cd51` | 紅磚砌的小灶，拱形灶口裡有橘色火光，上面放一個小陶鍋，灰縫不太整齊 |
+| `items/item-brown-ginger-cake.webp` | 黑糖薑糕 | 256×256 WebP | 20106 | `7491643e2a171860f19e7a26918c2b61f6cf0101df89a629a6c56242156599d4` | 切成方塊的深褐色蒸糕，表面油亮有氣孔，旁邊兩片薑 |
+| `items/item-oyster-thread-soup.webp` | 蚵仔細麵湯 | 256×256 WebP | 20396 | `881d638040ed6d06f80842438881c03866d94aa3f3c29952bc89fa80bd78c885` | 粗陶碗裡濃稠的褐色細麵湯，五六顆飽滿的蚵仔，一點蒜泥和綠葉，冒熱氣 |
+| `items/item-longest-night-balls.webp` | 長夜圓子湯 | 256×256 WebP | 17952 | `23fabcdc637f6d1b7d3c5a02b8a36640a355eef2b52a70cb887812c28039b2f6` | 紅豆甜湯裡紅白兩色的小圓子，其中一顆捏了兩個小耳朵，木匙放在碗邊 |
+| `items/item-bottled-evening-bell.webp` | 瓶子裡的晚鐘號 | 256×256 WebP | 11414 | `571fa2d717519873daf28568ade274e03f308c744f864cfea2b23660f00fe29d` | 橫放的透明玻璃瓶，裡面一艘紅色小燈船，船中央有一盞燈和一口鐘，瓶塞是軟木 |
+| `items/item-wave-iron-window.webp` | 浪花鐵窗 | 256×256 WebP | 23278 | `be0c9358bee821803bd6688c09cb211a96d9ad6a9e17df948a2e8bc35fb2854a` | 白漆鐵條彎成浪花、兩條魚和一隻海鷗的窗格，地上有同樣形狀的影子 |
+| `items/item-rocking-lightship.webp` | 會搖的小燈船 | 256×256 WebP | 17706 | `775585e8db9987687ce9332c35069b600c17010290f33a8f3d53db63c82e7a22` | 搖椅底座的紅色木頭小船，中間一根矮燈柱，船裡鋪藍白條紋軟墊 |
+| `items/item-radish-omelette.webp` | 蘿蔔乾煎蛋 | 256×256 WebP | 18870 | `31ce268a40a1d9e4e33a347936375ac61bb640cac84f2c83818ff216b11ef601` | 平底鍋裡金黃色厚煎蛋，邊緣焦脆，看得見褐色蘿蔔乾粒，正在翻面 |
+| `items/item-dimple-rice-cake.webp` | 凹肚子米糕 | 256×256 WebP | 19478 | `9b1394afef12d6ecdd7a4568849214be586e4e2f6ae4f3cbb3d87a21fe86631f` | 小陶碗裡白色蒸米糕，中央凹窩裝著醬汁和炒香的碎肉，旁邊一支竹片 |
+| `items/item-see-through-wrap.webp` | 透光薄餅捲 | 256×256 WebP | 17030 | `cbc1464cc08e6ee69043d63f51f39fb30dc1c9eef5e2455099dbba757cb7d541` | 薄到透光的白餅皮捲成筒，斜切，露出豆芽、蛋絲、紅蘿蔔絲和花生糖粉 |
+| `items/item-offcut-pinwheel.webp` | 紙邊小風車 | 256×256 WebP | 14846 | `607d0536bb169aaa3f6b7fda6d1a98643fff0c9e8544527e6c1cef851f702c3e` | 羊皮紙邊摺的四葉風車，葉片上有零碎墨跡，插在細木棍上，做轉動的樣子 |
+| `items/item-tiny-receipt-box.webp` | 小收條箱 | 256×256 WebP | 16752 | `f18182a0c3e51d9a6acfb75b7854d5b7bc43ab807ca8b272a54fc34d65f99a89` | 小木箱，蓋子半開，側面的縫吐出一條空白紙條，箱子有四隻短腳 |
+| `items/item-bark-paper-screen.webp` | 樹皮紙小屏風 | 256×256 WebP | 21424 | `cdb360e87385b68ff3f9fd888eca96fcbd8ae2d5c97e0366d72c2a6ab2898f9d` | 三扇小屏風，紙面看得見一絲絲樹皮纖維，後面有暖光透過來，木框深棕 |
+| `items/item-basin-goat-milk.webp` | 盆裝熱羊奶 | 256×256 WebP | 15800 | `3adb5b7f9d379950fe92ae0571fbad494b4c7d4ada7197630cfc02dc9c2caa55` | 矮寬的木盆裝滿熱羊奶，表面一層皺皺的奶皮，盆邊有一圈小齒痕，冒熱氣 |
+| `items/item-dried-yam-porridge.webp` | 番薯絲熱粥 | 256×256 WebP | 16638 | `b2f967e9ae997718cbc8d26efa5045c1db3ecadc3e414ed942fdbbc2a9298a9a` | 大陶碗裡濃稠白粥，混著金黃色番薯絲，木湯匙直直站在裡面 |
+| `items/item-smiling-steamed-cake.webp` | 會笑的蒸糕 | 256×256 WebP | 15986 | `fb66c7fb33cee2dff71e353725302b1052cccbc6426879bf0ddb61d73f6ffccf` | 淺褐色圓蒸糕，頂上裂成三瓣，像咧開嘴，墊一片葉子，不要畫眼睛 |
+| `items/item-mussel-shell-mobile.webp` | 河蚌殼吊飾 | 256×256 WebP | 16820 | `0144a2a8c16bd463e95febdc7512797bd1c848c9239e1238a7107a4fe645a172` | 圓形木枝垂下長短不一的河蚌殼，內側有珍珠彩光，旁邊幾點彩虹光斑 |
+| `items/item-big-flower-quilt.webp` | 大花布棉被 | 256×256 WebP | 21766 | `ec7f8a8a868fde40dfb7cf32b130370c154a8469ac6bddfb8ebae3d84c51e989` | 大紅底、粉白大花與綠葉的厚棉被，摺起一角，下面鼓起一小團，露出一點白羊毛 |
+| `items/item-wool-cloud-bed.webp` | 羊毛雲朵床 | 256×256 WebP | 15704 | `a162180ad655889c8b49a621573e592027fa5813d0546af02b72a681b0512eb0` | 蓬鬆羊毛堆成雲朵形的床，矮木床頭掛一塊空白小木牌，中間有淺淺的凹洞 |
+| `items/item-toasted-flour-paste.webp` | 炒麥糊 | 256×256 WebP | 17020 | `22182876c2903b8134e681d7399303375d96a3182a3131feca2770157b14b504` | 厚陶碗裝著茶褐色的濃糊，表面光亮冒熱氣，碗邊有一圈喝過的痕跡，旁邊放木匙 |
+| `items/item-three-pot-ladle-soup.webp` | 湯棚三鍋湯 | 256×256 WebP | 19188 | `705b7589ec830b63c840a1d17e0175a0b17fc3013e71503e92176c90fa1f7c86` | 木碗裝著濃湯，看得見芋頭塊、香腸片和一大塊橘色南瓜，湯面有油光 |
+| `items/item-malt-flake-cake.webp` | 麥芽酥餅 | 256×256 WebP | 19512 | `149c132554cb2349dd67776b32826c710d257ff067bc32f3785d3ce411923e5f` | 圓形酥餅，從中間掰開，餅皮一層一層很薄，中間的麥芽糖拉出金色的絲，盤子裡有碎屑 |
+| `items/item-big-round-sieve.webp` | 大圓竹篩 | 256×256 WebP | 23172 | `f6e337cf38e132edff047c63e0ebabf35bcf7bac464c6b46583778009b94a29e` | 寬邊大圓竹篩，細竹條交錯編成方格，邊框用藤皮綁緊，微微有手工的不整齊。大小夠幼龍蜷著躺 |
+| `items/item-whelp-scale.webp` | 幼龍的小天平 | 256×256 WebP | 16064 | `2f4e8f407fd22a6a1e8b754c2a00ed84a47e6754f7b282356c4dd1832b1fcaa9` | 木柱小天平，兩個黃銅小盤，左盤空空只留一點紅色果汁，右盤放著一小堆麥粒，沉到底 |
+| `items/item-eleven-town-wall.webp` | 十一鎮燈牆 | 256×256 WebP | 11496 | `83a1436e29e9a19e01ee821da05787ace564ee77f93a283aeabf8ce5ae0f27e3` | 灰石砌成的迷你城牆，微微彎成弧形，十一個拱形小洞，其中三個點著蠟燭，石頭顏色各不相同 |
+| `items/item-jumping-chestnut-cake.webp` | 跳栗餅 | 256×256 WebP | 21214 | `bc23c697a6110850bf33b86bfc96f974ef342647b38af31b333aea6af8989012` | 圓鼓鼓的金黃煎餅，邊緣焦脆，咬開一口露出淡黃色栗子泥，冒著熱氣，墊著一片大葉子 |
+| `items/item-seared-radish-cake.webp` | 煎得赤赤的蘿蔔糕 | 256×256 WebP | 21078 | `2e674dcfdeb4bff26456bb729313fca8837436663defc0611f7982133c6ea6e9` | 三片厚厚的白色方糕，兩面煎成焦黃色，切面看得見蘿蔔絲，鐵盤上還有一點油泡 |
+| `items/item-black-herb-jelly.webp` | 黑草熱凍 | 256×256 WebP | 18494 | `ac75a8d2f807a9236945f5c9a7a8a991a88fa4edd2f218236eddc647a4c5384e` | 陶碗裝著黑得發亮的熱湯，上面浮著花生、紫色芋頭塊和幾顆小圓子，冒白煙，碗邊已經有一圈凍起來 |
+| `items/item-dragon-barrel.webp` | 裝龍的木桶 | 256×256 WebP | 22432 | `d5e6ce10a9531057790b6169cbfadf45728ac065f6d325f103e6bb14c0353d68` | 矮胖的木桶，鐵箍有一點歪，桶板間看得見細縫，裡面鋪著舊毯子 |
+| `items/item-attic-hoist.webp` | 閣樓吊籃 | 256×256 WebP | 19670 | `0ecf04750998171e4c222956a6e9568d163b51184c55dd2e5371583d2be8ea49` | 木梁上掛一個有溝的木滑輪，繩子垂下一個方形藤籃，籃裡放著一塊餅乾，旁邊有綁繩的木樁 |
+| `items/item-eight-wind-chime.webp` | 八方小風鈴 | 256×256 WebP | 14434 | `5000cb52ca0a7535213746333e9e3dc8aa1c5e51376bc277bf35ad4b2ca1628b` | 八角木架，每個角垂下一個小銅鈴，其中一個鈴綁著藍線當北方，中間掛一顆木星星 |
+| `items/item-midnight-bean-gruel.webp` | 半夜的豆子粥 | 256×256 WebP | 19356 | `a2e7df867687a2a35a81f90c90d13b11cf23586cf8c8b1a26cd3dac2c0ed5e2d` | 小陶鍋裝著稠稠的紅豆米粥，旁邊的木鍋蓋上放著五顆豆子，一支木勺，一盞快燒完的燈 |
+| `items/item-open-book-bun.webp` | 翻開的夾肉包 | 256×256 WebP | 18350 | `0661fabb73b0382a60b2dd1b4ac74baa2788ad2872cc615733326bb61ed3d0a2` | 白色扁圓蒸餅對摺，夾一塊油亮的醬色燉肉、切碎的酸菜和花生粉，香菜一小片，冒熱氣，放在小木板上 |
+| `items/item-rubbed-seed-jelly.webp` | 搓出來的涼凍 | 256×256 WebP | 18090 | `13e8cd26ec3dc18aa591bab197c3a56e0c02dfc8ff90de17c6c6283cfc9b1bab` | 玻璃碗裡是淡金色的透明軟凍，切成不規則的塊，淋蜂蜜，放一片檸檬，旁邊有一個裝籽的小布包 |
+| `items/item-hatching-nest.webp` | 孵蛋中草窩 | 256×256 WebP | 21700 | `e250741cbee22f0ddbe762b6c37becc86b13bec5a91588f39a3bce35b301ab15` | 稻草編的大圓窩，邊緣插著幾根雞毛，前面掛一塊歪歪的木牌（字由程式另加，牌面留白） |
+| `items/item-lying-read-lamp.webp` | 躺著用的讀書燈 | 256×256 WebP | 15944 | `0dfdbc3fdc4923f708153806ccae4d1398a476d07da7c02e86deeff178c14bdf` | 黃銅檯燈，三節可以彎的燈臂，燈罩是貝殼片，底座是一疊書的形狀，燈臂上夾著一根羽毛書籤 |
+| `items/item-flower-tile-desk.webp` | 花磚小書桌 | 256×256 WebP | 20014 | `183b48d9134fd3981281789b63519cfac84127cce364c7b8e6a8f63a426df940` | 矮木書桌，桌面鑲六塊彩釉花磚，桃紅、草綠、湖藍的花果圖案，每塊不一樣，右下角那塊上下顛倒，有一塊補過裂痕 |
+| `items/item-halfway-mung-soup.webp` | 半樓綠豆湯 | 256×256 WebP | 20360 | `9624aae9fef3e3e2efc7a5c96a7449a57fa29b1f5c3e5306e5e9526df49a0537` | 大陶碗裝著涼的綠豆湯，綠豆開花，湯色淡綠，碗外結著水珠，放在石階上，旁邊一支長柄勺 |
+| `items/item-fish-belly-congee.webp` | 魚肚鹹粥 | 256×256 WebP | 17138 | `546fd1661590ebd52c147f8fb4cc0eb9a300a958497de8c6cec6d1b81713137b` | 深碗裝著清粥，上面一大片銀皮白肉的魚肚，油光發亮，撒蔥花和胡椒，旁邊放一個小碟子裝挑出來的魚刺 |
+| `items/item-puffed-yam-balls.webp` | 炸番薯胖圓 | 256×256 WebP | 20024 | `5a3cdf8a7d212b89df35e968fb67438f0e7ea6b9c2b4dbe15b826f6147d6de0f` | 一紙袋金黃色的炸圓球，表面光滑有小泡，有一顆咬開，裡面是空的，橘黃色薄皮 |
+| `items/item-four-maker-chair.webp` | 四種腳的椅子 | 256×256 WebP | 17518 | `c7f2cd884f5bbe1b6392ad294c9b8c97239186d1378263a93534aeec3bf48794` | 木頭小扶手椅，四隻腳形狀都不同：一隻圓、一隻方、一隻有螺旋、一隻刻了魚，微微歪向一邊 |
+| `items/item-coral-low-wall.webp` | 洞洞石小矮牆 | 256×256 WebP | 24488 | `3125157fe4bed041ae5b4ff4d62707140474e2b74dcfb3f903013703845ba5e3` | 白灰色珊瑚石疊成的弧形矮牆，石頭滿是小孔，縫裡長一棵小青菜，圍起來的地方鋪著草蓆 |
+| `items/item-old-lantern-nightlight.webp` | 舊燈罩夜燈 | 256×256 WebP | 16838 | `10e253963030acb9eb25c502a07d8cff28535fc813174aa1ffb7fe0cdc3ab667` | 大型多面玻璃燈罩，銅框有海水鏽痕，一格玻璃有細裂紋，用鉛條補過。裡面一根小蠟燭，光斑灑開 |
+
+## 四、六年級的裝備、材料與見聞（160 件）
+
+原創美術使用 OpenAI ImageGen，分切、透明邊界與 WebP 編碼使用 Sharp，交由遊戲依物品代號登記。
+
+| 檔案 | 名稱 | 尺寸與格式 | 位元組 | SHA-256 | 畫面 |
+|---|---|---|---:|---|---|
+| `items/item-pit-bark-vest.webp` | 坑木皮背心 | 256×256 WebP | 23514 | `5b38789f27352c13ddcfd6a7a554e357f3a2e85e0cd8ff8f4806af3e471c4bf8` | 深褐色厚樹皮一片片縫在棕色皮背心上，樹皮紋路很粗，胸前三個木扣，左下角少一片，露出皮底 |
+| `items/item-short-red-smock.webp` | 剪短的紅罩衫 | 256×256 WebP | 15330 | `0359a823e64cbc731f91954a7d2f4cf2099dd4fb511b3f13f03dc093f97ba516` | 洗成磚紅色的粗布罩衫，下襬剪短、毛邊沒有收，領口內側還留一點白 |
+| `items/item-granny-soft-shoes.webp` | 阿嬤的軟底鞋 | 256×256 WebP | 14654 | `0d5b3adf842f90ee7e96cd9132c1047aeb4e90808eab7ff798f1ddbeab88089c` | 灰藍色軟布鞋，底很薄，鞋頭磨得發亮，旁邊一條細棉繩鞋帶 |
+| `items/item-flat-nail-boots.webp` | 平頭釘礦靴 | 256×256 WebP | 13228 | `60e32e8d49dbad2a691ebd2528e14e0f181dbac72f5658f6a57392723544837d` | 高筒深棕皮靴，一隻側躺露出鞋底，整齊的平頭鐵釘，鞋口有兩條扣帶 |
+| `items/item-clapping-gloves.webp` | 一直拍手的手套 | 256×256 WebP | 18340 | `48198f0775b6cdfbe81f00f97a9fe73221557736bbaccbaddb0d1562d8135e56` | 一雙淺褐皮手套，兩隻手心正要合起來，手心各有一團墨漬，指縫飄一絲黑墨 |
+| `items/item-beam-knock-chip.webp` | 老梁的敲痕石 | 256×256 WebP | 16254 | `359fba7a313dfa6ecbf3edde4ebd7a47453f7ced0d023b262c4772ef4b6fbefc` | 灰褐色石片，平的那面有三個並排的淺圓坑，邊緣有礦石亮點 |
+| `items/item-box-old-hinge.webp` | 送單箱的舊鉸鏈 | 256×256 WebP | 18224 | `63279090ba6a5283de1c180bd2bee085215227dcb768f8ff2c92d00fd8f87881` | 生鏽的鐵鉸鏈，兩片葉片半開，軸磨得很亮，一邊只剩兩顆釘子 |
+| `items/item-red-wash-sand.webp` | 洗礦池的紅砂 | 256×256 WebP | 17920 | `33e8cb5d63c639db85a783e517a6184cd087233d7d1a5fb7e593f76feeccfe1d` | 一小堆細紅砂，裝在淺木碟裡，表面有手指抹過的痕跡 |
+| `items/item-torben-first-mallet.webp` | 托本的第一把木槌 | 256×256 WebP | 11344 | `f7861415a14cda02332feac0fc7648472d7621a78cdaa66d8f92692d94a69a8f` | 短柄木槌，槌頭缺一角，握把磨得發亮，繫著一小段麻繩 |
+| `items/item-three-dent-lid.webp` | 有三個凹痕的鍋蓋 | 256×256 WebP | 15758 | `e15b2b31a04b6491f349b51a7f9e9e83a123dce67aa7f69810c0c83b70f6e31f` | 舊錫鍋蓋，邊緣有三個靠在一起的小凹痕，木頭提鈕換過一次 |
+| `items/item-dirk-forgotten-knot.webp` | 忘了記什麼的結 | 256×256 WebP | 6896 | `25251d2cb8fd86c6d4533c183ccce43670b55c939de6fe8df39d55844f210136` | 短麻繩，中間一個特別大的結，兩旁有五六個小結 |
+| `items/item-red-flower-hanky.webp` | 繡紅花的手帕 | 256×256 WebP | 14178 | `5e4ec7661873269ea5516cf6e4ec41a5a6a9961b3d8c6443d64fb5c3b0611d25` | 洗成淡紅色的方手帕，四個角各繡一朵深一點的小紅花，摺成三角 |
+| `items/item-smile-paintbrush.webp` | 畫笑臉的紅漆刷 | 256×256 WebP | 13442 | `d68ee00c669915b9e2f26682626b39b238102510ee6d51ee01b39691eb31a6eb` | 扁木刷，刷毛硬硬的黏著乾紅漆，握把上有一個紅色拇指印 |
+| `items/item-sleepwashed-bowl.webp` | 夢裡洗的湯碗 | 256×256 WebP | 10360 | `f5e8b64a7567f71828e0e313212a8b90f03d253bd18abbee9e8639bdaf0c84bf` | 很亮的白陶大湯碗，倒映一扇小窗，碗底有細裂紋 |
+| `items/item-bean-barrel-button.webp` | 豆子桶裡的鈕扣 | 256×256 WebP | 10930 | `8d0f0f66d9a396e80378c51a9e9e42df16c7235326981be618021a5d8bfcd96d` | 深藍色四孔鈕扣，邊緣一小塊燙焦，旁邊兩顆乾黃豆 |
+| `items/item-off-key-feather.webp` | 黃鳥換下的羽毛 | 256×256 WebP | 12104 | `3fa90cb440813e0cf53a649d049c27da09af162991e92dc53ccae44c3519cf6d` | 一根鮮黃色小羽毛，尾端白色，羽軸微彎 |
+| `items/item-lamp-shutter-gloves.webp` | 扳燈手套 | 256×256 WebP | 21034 | `3dc5bfd6890b08282fbb466a700fb9882e8ec11fc380c1dcd1e98916e3edaea4` | 左右對稱的灰色厚手套，手心縫方形皮塊，邊緣有油漬 |
+| `items/item-fifteen-dot-ring.webp` | 十五點的戒指 | 256×256 WebP | 16918 | `875db4f0b5b0a6c55839cd9b9cc56e05a8a1457304e1ec2cfb49d000239f7f57` | 銀色寬戒指，外圈可以轉，上面一圈小圓點，其中一點漆成白色 |
+| `items/item-tunnel-leather-helm.webp` | 坑道硬皮盔 | 256×256 WebP | 16616 | `686195fee2338fa0905d914f57542099b3fb540e60ad798cf95492af50d30b05` | 黑褐色硬皮圓盔，頂上有一道加厚的脊，帽帶換成船繩，邊緣黏一小片乾海帶 |
+| `items/item-two-buckle-belt.webp` | 雙扣礦工帶 | 256×256 WebP | 15302 | `f17461c6c6266fed30458b9ccc1e57eec7e65b2d09de98dfcc21086fd1d1def0` | 寬皮帶，前後各一個大鐵扣，帶身沾紅土，中間有一個工具環 |
+| `items/item-clanging-helm.webp` | 愛敲鐘的頭盔 | 256×256 WebP | 12976 | `854ed28a5213edb8b1e4ee8d7ba155e06e74796a15b07403d519e9326f7b677b` | 鐵盔倒影像一口鐘，盔裡垂下一條像鐘繩的黑墨，兩側有震動的細線 |
+| `items/item-lantern-moth-dust.webp` | 大蛾的銀翅粉 | 256×256 WebP | 18344 | `00a8faab266d31bb89b10137fce66fd67dd4790f9881f049c39c51a3e8aa57cb` | 小玻璃碟裡一撮銀白色鱗粉，碟邊有銀色指印，微微發亮 |
+| `items/item-fog-bell-belly-sand.webp` | 霧鐘肚子裡的沙 | 256×256 WebP | 16114 | `d901709610a27f30cd0963b3fc7d8dab858d8e2a111cd559d19d3a5ff666a6da` | 灰白細沙一小堆，裡面混著碎貝殼和綠銅屑，旁邊插一支長湯匙 |
+| `items/item-tide-worn-glass.webp` | 海水磨圓的玻璃 | 256×256 WebP | 12400 | `51b00505a1fe375cc59a70db61e82fb99c2d24b05128cef76502ae60dd2c603c` | 三片磨圓的霧面玻璃，海綠、淺藍、白色，邊緣透光 |
+| `items/item-big-letter-salt-jar.webp` | 字很大的鹽罐 | 256×256 WebP | 18176 | `3b498cb6fd77eab30dd4702f4d780539305944c333b711c65db2eea92c813a21` | 白陶罐配木蓋，罐身用很大的黑字寫 SALT，字母占滿一面，罐口有鹽粒 |
+| `items/item-railing-pudding-spoon.webp` | 船邊撿到的小木匙 | 256×256 WebP | 10202 | `7de3c02bed220798a61b7ff2f4f7c6e2bcdcab9709f859377c2701951dc3a3ee` | 小木匙，匙面黏著一點乾掉的淡黃色布丁，握把有一道被夾過的痕跡 |
+| `items/item-doorframe-pad.webp` | 門框上的軟布 | 256×256 WebP | 15866 | `56b8a28a5aaf8cc4232bddb29a7a1122648c0b6f84c659dd18eece59544b562e` | 捲起來一半的米色厚布，上面一排深淺不同的橢圓形額頭印 |
+| `items/item-eyebrow-brush.webp` | 畫眉毛的小刷子 | 256×256 WebP | 5696 | `b023772255f40df04874b3b5ba94688366d8d7233dfc59f74895d7767361673e` | 極細的漆刷，刷尖沾深褐色漆，木柄上畫了一道高高的彎眉 |
+| `items/item-next-year-pebble.webp` | 多放的小圓石 | 256×256 WebP | 17786 | `e906c06e3de8be9f481629fe67dbf19a95df4403479796b8c850c0d4036b300d` | 淺灰色小圓石，靠在一塊大一點的深色石頭旁邊，表面有鹽漬 |
+| `items/item-cotton-earplugs.webp` | 尼可的棉花耳塞 | 256×256 WebP | 19710 | `ff7762044e3a3c3d0ceb308813953efd7671cae8acc38ec68f067f6681a75a89` | 兩小團白棉花，用一條藍線綁在一起，放在摺好的小布上 |
+| `items/item-white-stripe-rag.webp` | 有白線的褲子碎布 | 256×256 WebP | 21778 | `6b91e53bc2e7fcdaa3c30921a747bbdd1ad66827fb22d44953f9c3f0b7f76625` | 深灰色粗布碎片，鋸齒狀剪邊，中間兩道平行的白漆 |
+| `items/item-free-soup-sign.webp` | 明天免費的湯牌 | 256×256 WebP | 21354 | `079e97fed340ff197e6a287739ee9be4d6cc047cd42a7adf3ea51484877abe53` | 木牌，上面寫 Free soup tomorrow!，tomorrow 寫得特別小，角落畫一個冒煙的碗 |
+| `items/item-stream-tall-boots.webp` | 溪水長筒靴 | 256×256 WebP | 12740 | `e2af8668e32cd4c23fbf1682c038c4aadfcb4b9a4854643ff1bba01290563275` | 及膝灰綠色皮長靴，一隻靴筒內側露出小口袋，口袋裡一塊圓餅，靴底滴水 |
+| `items/item-masters-old-belt.webp` | 師傅的舊皮帶 | 256×256 WebP | 14412 | `dbef5178f8e00ebb0b3aac5f9a79eb8db5559ba6aabf0066e9b1b032f96bfcc2` | 深褐舊皮帶，銅扣，第二和第四個洞拉得很大，第三個洞還是新的 |
+| `items/item-two-tone-offcut-ring.webp` | 兩色皮邊戒指 | 256×256 WebP | 11480 | `6702c716b674f4118826aef2c0eea1e979a0bb34a0c491545fd9fc21538347cb` | 皮編戒指，一半深棕、一半米白，接縫處用極小的線縫合 |
+| `items/item-timber-shoulder-vest.webp` | 扛坑木的皮甲 | 256×256 WebP | 20868 | `19019ae810c7340ca68bb701b572c4e75131209f6e55e9d81ef985d2cc5f871c` | 厚皮甲，左肩磨得發白起毛，右肩完整還縫了一塊軟布墊，沾紅土 |
+| `items/item-patch-sheep-thread.webp` | 碎皮羊的舊縫線 | 256×256 WebP | 15196 | `de1452f65d68eb4b51156290dbb859b9b5505aca27c860d80d50867ba8315604` | 一截捲起來的米白粗縫線，一端毛開，黏著一小塊三角形羊皮紙 |
+| `items/item-ox-paper-powder.webp` | 石牛磨的石粉 | 256×256 WebP | 19732 | `406c4701a821a9a6d3ce49b9d1f7b365de92ad8d68cb9ccd72e8743086d7c387` | 木桶裡細白的石粉，表面有一個手指按出的窩，桶邊一個牛蹄印 |
+| `items/item-drying-peg.webp` | 晾紙木夾 | 256×256 WebP | 11692 | `b2956223140f2ba8cac83fba9c4f0574319cdcd86af96bca5254c46ee4e3e539` | 一個木夾，夾口磨得光滑，夾著一角空白羊皮紙 |
+| `items/item-torn-note-lower-half.webp` | 紙條的下半截 | 256×256 WebP | 12582 | `e8e4ed1e6669508418e2bb9ea3eff598657e782286fd33d030baf07eef1b3a1d` | 撕成鋸齒邊的下半張紙條，只畫模糊字跡，邊角有兩個針孔 |
+| `items/item-mended-umbrella-rib.webp` | 修過的傘骨 | 256×256 WebP | 7352 | `ad5212e1bb6c2d145aa7b597918dcf9d5d738c2df02bfcad4d05ddb9ade7f54d` | 彎曲的細木條，斷過的地方綁藍布，布旁邊又裂了一道 |
+| `items/item-cat-slept-slipper.webp` | 貓睡過的拖鞋 | 256×256 WebP | 16860 | `63ef1a04ab47ac87087582e069a7ea5c6163a74280f9e54ac1b56b4aa3eaf80f` | 左腳的灰色羊毛拖鞋，中間被壓扁，裡面都是橘白色貓毛 |
+| `items/item-road-measuring-candle.webp` | 量路的蠟燭頭 | 256×256 WebP | 13050 | `11df2ca0f46130c77a857347edc16e91a1cdfb5ff29830ba9484adcc72ee80f5` | 短短的白蠟燭頭，側面有等距的刻線，一道蠟淚，底座是小鐵碟 |
+| `items/item-mouse-nest-scraps.webp` | 老鼠窩裡的碎紙 | 256×256 WebP | 20490 | `b82d60a96ffa808bc4120d1e29ca7fed724f9c6b9458d0f44ba00c68f6c68748` | 碎紙圍成的圓形小窩，紙絲柔軟，露出幾小片舊筆跡，中間空空的 |
+| `items/item-last-fish-scale.webp` | 溪裡撿的魚鱗 | 256×256 WebP | 22154 | `9e22a730a2ee61ef24fb342a0e69c1f53237cdc0789054c991a60e3c3b7903fa` | 一片半透明魚鱗，有粉紅、淺綠、藍色反光，放在摺起來的圍裙布上 |
+| `items/item-secret-receipt.webp` | 收到祕密的收條 | 256×256 WebP | 16672 | `0adffe054ef9041b0360d0a51ccaf0eecd2220cdb3340290a2cdd1a59e2ce169` | 細長收條，上面只有一個橢圓印記，摺了一次，下面壓著箱子的一角 |
+| `items/item-sesame-letter.webp` | 芬恩的芝麻字信 | 256×256 WebP | 18762 | `13ad2213bf4269cd0404eb4aa6973c9635b4b6ed31a6aa29f4174bff4b03a25e` | 寫滿極小字的信紙，用一排排小點表示，旁邊放一粒芝麻比大小 |
+| `items/item-lanolin-felt-helm.webp` | 羊油氈帽盔 | 256×256 WebP | 16568 | `c62b6d29b5ad0e99bbe2d5d0f56b66d9f8ad8931540f64cc426155343c75678f` | 厚羊毛氈帽盔，灰白色，表面有水珠滾落，帽沿捲起，一根青草黏在上面 |
+| `items/item-ferry-rope-belt.webp` | 渡繩腰帶 | 256×256 WebP | 16476 | `6c7db29b75677d33b4c0a4d669eeeac353c3474cbf696ae25cb44fdef7932143` | 三股粗麻繩編的腰帶，木頭扣，繩子有深淺不同的水痕 |
+| `items/item-red-palm-gloves.webp` | 紅掌心手套 | 256×256 WebP | 16860 | `52c912ccbded60b68725dc7e9641c40230aca2d5be9382597cb9aaeb325ac20f` | 棕色工作手套，掌心一大片洗不掉的紅，三處用不同顏色的皮補好 |
+| `items/item-bell-rope-ring.webp` | 鐘繩編的戒指 | 256×256 WebP | 15530 | `5f71cb7626ed972b77d19d438195e33bfeadde17e7fa91f16174f785dcae9ac1` | 細麻繩編的戒指，三圈，接頭壓平，內側有一點銅綠 |
+| `items/item-serpent-old-skin.webp` | 水蛇換下的舊皮 | 256×256 WebP | 16638 | `70a1fd88533070de35f1f84a86b3e8054b3d0ac7bf40036897293da87442c618` | 薄薄的淡青色蛇皮，整齊摺成方塊，格子花紋透光 |
+| `items/item-boots-old-lace.webp` | 靴子的舊鞋帶 | 256×256 WebP | 15358 | `a5f59bd6ac7f5e095226dcd1e63ff7b39beccc4e7a3bd6248a6448beeeb4450d` | 一條紅褐色舊鞋帶，中段打結的地方磨亮，兩端包銅頭 |
+| `items/item-griffin-down.webp` | 小獅鷲的絨毛 | 256×256 WebP | 20100 | `8217f5ad6368696917d3f16f6f37d7726f1045225eeddc0522f16f9bd895b338` | 一團金褐色絨毛，浮在一隻攤開的小木碟上方，周圍有細小風線 |
+| `items/item-seven-house-needle.webp` | 七戶輪流用的針 | 256×256 WebP | 19814 | `6c7bf1944647ea674452994725d7c047dee8f6a616d34436034171277f9923b2` | 一根亮鐵針插在小毛氈上，針尾一段紅線，毛氈邊有七道小刻記 |
+| `items/item-tight-knot-yarn.webp` | 線尾的小緊結 | 256×256 WebP | 6116 | `f7493895bbab45e2783608eaf3913f318468c40e398bf722cc91b1f0397b4757` | 一小段灰羊毛線，尾端一個很小很緊的結 |
+| `items/item-boy-dog-commands.webp` | 男孩寫的狗口令 | 256×256 WebP | 23136 | `9aeef591a703ea794082bd0887eb43d00c076c44bf934f2b97ffb2f05505f9b5` | 薄木片，四行炭筆線條，前三行旁邊打勾，最後一行畫圈 |
+| `items/item-sheep-shear-hair.webp` | 男孩的一撮頭髮 | 256×256 WebP | 16044 | `c042c0e5b84a7104546054046f8f5181585286cff8217a2f27ea7fff7a4a8a56` | 長短不齊的一撮棕色頭髮，用紅線綁好，旁邊沾一點白羊毛 |
+| `items/item-sheep-ferry-tag.webp` | 會踢人的羊船牌 | 256×256 WebP | 21054 | `b1d9b8f8375f34f5e1fa99237ad6a86832683ed35e5ee125a1893238021c30be` | 圓角小木牌，刻一隻羊和兩枚圓幣，穿著短繩，右下角一個小蹄印 |
+| `items/item-boot-eggshell.webp` | 靴子裡的蛋殼 | 256×256 WebP | 18644 | `f4041bc73e4d407a2a31ec8f8509e3f92ebf74498f8dee6ed33cfde5a54c1fa4` | 三片白蛋殼放在一塊皮革碎片上，旁邊一顆小鞋釘 |
+| `items/item-frog-page.webp` | 抄了青蛙的那一頁 | 256×256 WebP | 20776 | `dca36f21583c2d2cd6a920ca0c4e51884e2fc3b0c77fd73b11671fa9fb63f9a9` | 簿子撕下的一頁，三行淡墨線條，角落畫一隻小青蛙，邊緣有燈油漬 |
+| `items/item-rain-shelter-token.webp` | 躲雨的船牌 | 256×256 WebP | 21428 | `a55eea969ac4d36a9a4bded87dab59720048695b1b362dc37ebd0fb8b8144047` | 小木牌，刻 ONE TRIP 和一艘翻過來的小船，上面有幾滴雨水 |
+| `items/item-cart-walker-boots.webp` | 押車人短靴 | 256×256 WebP | 18556 | `a49e8e2f1f172072ef7b370352bdf70635767025724f3236b06dec367f7080a7` | 棕色短筒皮靴，鞋帶交叉。左腳外側的鞋底明顯比較薄，鞋頭沾著乾泥，靴口塞著一根麥稈 |
+| `items/item-carry-back-vest.webp` | 背人的皮甲 | 256×256 WebP | 19940 | `339a08762d8c7be698a08bdc98b5cadecc97df5d0a52916cc026e2c4c3c3a8bb` | 深棕皮背甲，兩肩各縫一塊灰藍格子舊毯子，線腳粗而整齊，側邊用皮帶扣緊 |
+| `items/item-knife-test-ring.webp` | 試刀鐵環 | 256×256 WebP | 12156 | `eceaf01d59352010c9b2cc69a7e687dee03b02c061d535268312d16f39714f9e` | 樸素的鐵指環，一面厚一面薄，薄的那面有許多平行的細刮痕 |
+| `items/item-let-down-gown.webp` | 放長的學士袍 | 256×256 WebP | 10538 | `c3b7a49acb7708b0729ec1794e16c685f7843b312806b2a9092427c4d438a2c6` | 深藍羊毛學士長袍，立領，銅扣。下襬有兩道拆線以後留下的淺色橫摺痕，針孔還看得見 |
+| `items/item-sparrow-weight.webp` | 麻雀坐過的砝碼 | 256×256 WebP | 17454 | `175ae383d3684d357bec08d29559173097e64b699eefaf30cd6c6a3e7b6a03c3` | 半個拳頭大的灰石圓柱砝碼，頂端有兩個淺淺的鳥爪印，印子裡卡著一粒麥子 |
+| `items/item-roll-call-thread.webp` | 點名旗的紅線 | 256×256 WebP | 13164 | `113d80e9c3bcb617190ba9638aadf3b29de272795afc2269e6a716c47aa107d6` | 一小束褪色的紅線，繞在斷掉的木針上，線尾沒有打結 |
+| `items/item-sack-tie-rag.webp` | 綁麻袋的布條 | 256×256 WebP | 15922 | `0fe8945da90b901dcd74670a3c625dd090d60629b80298498a76614175d8b17b` | 洗得發白的長布條，打過結的地方皺成一團，邊緣起毛 |
+| `items/item-pumpkin-stem.webp` | 南瓜的蒂 | 256×256 WebP | 12930 | `e4b8a66b098ded645765e9f4fe8bf75b6af6b07d56d3257ea7ba7372e071c7dc` | 乾掉的南瓜蒂，灰褐色，有深深的稜，彎成鉤子的形狀 |
+| `items/item-comb-two-teeth.webp` | 木梳的兩根齒 | 256×256 WebP | 7588 | `0da9838e81efc2d89887f27e7b38418dea77740b986acd50cfc1f760a393934b` | 兩根細長的木梳齒，用白棉線並排綁住，結很小，斷口是新的淺色 |
+| `items/item-one-more-day-stick.webp` | 多留一天的湯籤 | 256×256 WebP | 7510 | `abec94b842631c26e827bfbd7e62773f846fb39d10b9091a7360318e9e51982a` | 扁扁的竹籤，一頭有火烙的小湯勺印，另一頭被手摸得發亮 |
+| `items/item-blue-star-offcut.webp` | 剪剩的藍布角 | 256×256 WebP | 19370 | `64000558989a42ddcada3cd5ceb5eb58094b08989ed2939dd0c3b5de75842d82` | 深藍色碎布，中間剪掉一個五角星形的洞，邊緣有粉筆畫的線，一角別著針 |
+| `items/item-rained-on-duck.webp` | 淋過雨的鴨子 | 256×256 WebP | 21266 | `c09bdae1467aea978db5d1a5c96a693fecd9ffdbaf98c1611d51973955ec342c` | 巴掌大的粗紙，炭筆畫一隻張大嘴的鴨子，紙面有水滴乾掉的皺痕，角落有一小排直線當雨 |
+| `items/item-push-hard-label.webp` | 請用力的標籤 | 256×256 WebP | 13328 | `617bfb2480ad8884fd0732173c28907b96f518700d80d308fa3709dda2ffef11` | 折過的厚紙標籤，穿著麻繩，前面三個字清楚，後面全是暈開的藍墨水，邊上沾著一點綠色菜汁 |
+| `items/item-name-door-shaving.webp` | 寫名字的門板屑 | 256×256 WebP | 11256 | `6575943d4b51288db6decb52f099dd42acf7fba9177b531dbd3ffdbe039fa844` | 捲起來的薄木屑，淺棕色，外側有半個褪色的墨字，看得出是手寫的 |
+| `items/item-dated-slip.webp` | 只有日期的紙片 | 256×256 WebP | 6610 | `2b6384ce978f9b8d06b0e76efb82e98529dd9a0b350a8b2787675112d0ecdc27` | 裁得很整齊的小紙片，最上面有一行端正的日期，底下全空，角落有一個淡淡的油指印和麵包屑 |
+| `items/item-barrel-hoop-helm.webp` | 箍桶頭盔 | 256×256 WebP | 17392 | `c1bdc54fd203e8cce185d5d53a523c4689072157ccff6f440b581e03be384f70` | 十二片淺色杉木拼成半圓頭盔，外面箍兩道鐵圈，頂上一顆木釘，內裡襯羊毛 |
+| `items/item-hot-stone-belt.webp` | 烤石頭腰帶 | 256×256 WebP | 14652 | `062c93d7a6baa2d38502921deec5e3564511fdbaef68445faa4b9ec8efbaf850` | 厚羊毛布腰帶，前面三個有蓋的小口袋，一個開著，露出圓圓的灰石頭，銅扣 |
+| `items/item-rag-top-boots.webp` | 碎布邊雪靴 | 256×256 WebP | 20376 | `4219e2205ee52f317097ec00d0095da9524841c649fb6c7e158f9a3471296bfd` | 毛氈雪靴，厚底。左靴口一圈紅色碎布，右靴口一圈藍色碎布，靴底沾雪 |
+| `items/item-three-finger-mitts.webp` | 三指學士手套 | 256×256 WebP | 19150 | `50a8ee37b81e490bffe5c309509700fa6f07530e25e185bccec9b2ee9c6593dd` | 深藍毛線手套，右手拇指、食指、中指露出來，指口沾墨；左手是連指的，手背繡一條細金線 |
+| `items/item-five-notch-ring.webp` | 五格沙漏戒 | 256×256 WebP | 16960 | `441f0820dafb5eee83f03fbe42d9927c51dfc9b42aed5a9220f9d132cbff80b8` | 銀灰色戒指，戒面橫著一個米粒大的玻璃沙漏，玻璃上有五道細刻線，沙子是淡金色 |
+| `items/item-cinch-belt.webp` | 越勒越緊的皮帶 | 256×256 WebP | 21142 | `c29d1ef2f13f04ac755af33893ac670faf253d9367816c31975b7c5e7e07dff6` | 寬皮帶，鐵帶頭，帶孔特別多，最裡面那幾個被拉成長條。蜂蜜色皮面，縫線滲出黑墨，像兩隻小手抱著帶子 |
+| `items/item-star-hound-tuft.webp` | 星犬的亮毛 | 256×256 WebP | 16000 | `90c51796a1f1b77516b4f8e34f8dd0378d483d754dc0981a8af7521843efb596` | 一小撮銀白色的長毛，毛尖有細細的藍光，全部朝同一個方向 |
+| `items/item-worn-bell-clapper.webp` | 磨短的鈴舌 | 256×256 WebP | 9914 | `c2af96bfd7230f8bec55a7fee8ae48dadca720679e51c1e18201d1fe5dba890f` | 鐵製小鈴舌，上端有環，下端被敲得又短又扁，一側特別亮 |
+| `items/item-north-grit.webp` | 黏鐵釘的黑石屑 | 256×256 WebP | 20866 | `9bdeb69ae3b049069f553b169e8367437998c9bcc423d8d0d54b002cd01ed5c1` | 一小堆黑色石屑放在紙上，旁邊一根鐵釘，釘尖黏滿豎起來的黑屑，像鬍子 |
+| `items/item-unpicked-silver-thread.webp` | 拆下來的銀線 | 256×256 WebP | 22474 | `dfb84d7931344611b36cef2acfc27f801121293a53836d0c826393d958f82383` | 一小團皺皺的銀線，線頭起毛，裡面還插著一根針，旁邊黏著一點藍布纖維 |
+| `items/item-ink-bottle-ring-letter.webp` | 第十七封信的信角 | 256×256 WebP | 18054 | `cc63e1e99b854a718cf793c39c1780635033b27bdbf1506d59ca6660ce38ad8b` | 皺皺的信紙一角，印著一圈藍黑色的圓形瓶底印，旁邊畫了一隻很小的三隻腳的貓 |
+| `items/item-no-charge-saucer.webp` | 沒有收錢的碟子 | 256×256 WebP | 16376 | `0e85183d5d1c64a5e6b7b14c622fe71be4ef8106810312780781bca8cee9ba39` | 白釉小碟子，邊緣一處磨成圓滑的凹口，釉面有細裂紋，碟心有洗不掉的一點魚醬印 |
+| `items/item-yorn-sack-knot.webp` | 約恩打的繩結 | 256×256 WebP | 12300 | `9e9d3c2d92abad2f8b59644661dc941cef5bf98952a8cd8efd3ac9550d8cf8f6` | 一截粗麻繩，中間打著漂亮的活結，兩端纏了線防止散開 |
+| `items/item-yellow-pompom.webp` | 黃帽子的絨毛球 | 256×256 WebP | 19890 | `01a627d7137af1f52498d0b7e7f4bf68a5643461dce0ac90c11be9f29305ff93` | 鵝黃色毛線絨球，有點扁，沾著兩粒雪，底下留著一截斷掉的線 |
+| `items/item-shivering-star-note.webp` | 星星會不會冷 | 256×256 WebP | 16680 | `0f9370a3cc62e02dceb520665b9eee987d6b0557b2fc408cb038b045961c6ec3` | 小方紙片，一行端正的字，旁邊有小孩畫的五角星，星星旁邊畫了幾道抖動的線 |
+| `items/item-both-ways-chalk.webp` | 畫餅乾的粉筆 | 256×256 WebP | 20168 | `8d10e8ba7300e1ef61f8b895ed4c7b9083e7883c0136c37efca7f8ca37e59456` | 半截白粉筆，一頭有兩個小小的牙印，旁邊的石板碎片上畫著圓圈裡三個點 |
+| `items/item-mime-goose-feather.webp` | 啞戲裡的鵝毛 | 256×256 WebP | 18756 | `62de4ef9ddb8f5ab54b8c21046cd092454af3e360216f8c70661ca976df01efc` | 一根長長的白鵝毛，羽管乾淨，尾端有一點灰，躺在木椅腳邊的雪上 |
+| `items/item-six-sheet-armor.webp` | 六層紙甲 | 256×256 WebP | 22048 | `c3eabad32e4e6d752790b1ef742e44937f5b15e2a89278083dbd0866885b6ede` | 淡黃色厚紙板裁成的背甲，刷油以後半透明發亮，邊緣看得見六層。胸前隱約有一行重疊的墨字，肩帶是麻布 |
+| `items/item-scholar-soft-shoes.webp` | 學士軟底鞋 | 256×256 WebP | 15884 | `d9b3da83bfd97a1160fc0b796e1b971dbef54a3b8910c9f06f80902c13088507` | 深藍軟皮低筒鞋，薄鞋底，鞋面繡一條細金線，鞋底很乾淨，鞋尖有一滴墨 |
+| `items/item-harpy-quill-tip.webp` | 鷹女的舊筆尖 | 256×256 WebP | 10778 | `7ad94b375a8e70f865ee45d4f98fb10174ba05388e713921b9a88058f61f95dc` | 切下來的鵝毛筆尖，斜斜磨短一邊，裂縫裡有乾掉的黑墨，尾端留一點灰色羽枝 |
+| `items/item-fizzing-paper-edge.webp` | 會冒泡的紙邊 | 256×256 WebP | 15100 | `91627f42eda0603a059965b3aaec133e31ab7caffc0895dc6798ff0c90dded00` | 指甲大的米色紙邊放在白盤子裡，中間一滴醋，周圍一圈細小的泡泡 |
+| `items/item-ink-well-chip.webp` | 染了墨的井石 | 256×256 WebP | 14958 | `daf197068b7484ab60ec91bd7eefed3a4cfef41a1dd9d0bc8691f28743c51443` | 扁平的石片，斷面有深深淺淺的墨色條紋，像樹的年輪，表面被水磨滑 |
+| `items/item-pecked-bean-drawing.webp` | 被啄過的豆子畫 | 256×256 WebP | 23428 | `9b8eee4fe870b7261483db1bce8a1548b2f5af4e8d8779e8a75023a36ec0b570` | 米色紙片，墨水畫一顆仔細的豆子，有光影和一條細線，豆子上有三個被啄破的小洞 |
+| `items/item-half-bean-patch.webp` | 沒有補上去的紙 | 256×256 WebP | 16688 | `838c1d190525c036ff93b2b975e497b21ce8af71d6750ee748ef63abb63fb2b7` | 半圓形的小紙片，剪得很整齊，邊緣用鉛灰色畫了一圈線，旁邊放一把小剪刀 |
+| `items/item-forty-eighth-cord.webp` | 第四十八綁的繩子 | 256×256 WebP | 15344 | `37765a64d3d381fea82737e8053da239cc3241d75420f58b8d61a26ab3bebdbf` | 麻繩彎成方框的形狀，有四個折角，一端打過結的地方磨得起毛 |
+| `items/item-spare-comma.webp` | 多出來的逗號 | 256×256 WebP | 15150 | `2f0ce6955cd2f589fd63c14a9f85e54417d416d8a478ed065f62d787c84d152d` | 小木片刻成逗號形，背面有一個掛勾用的小孔，邊上沾著餅乾屑 |
+| `items/item-jean-charcoal-stub.webp` | 琴恩猜字的炭筆 | 256×256 WebP | 20682 | `cee2bb45035b4b1551958016c8af241710c0b899859fdd39ab039a2c8e8f40f3` | 兩公分長的炭筆頭，外面纏著褪色花布，布上有黑色指印，躺在一張寫滿小字的舊信背面 |
+| `items/item-three-night-sandpaper.webp` | 磨了三晚的砂紙 | 256×256 WebP | 21540 | `dbb4af22606f1aa577a7132e22d19e7084cef7ae7a46dce7f739e1e7e4e44aa9` | 折過的小張砂紙，砂粒幾乎磨光，折線處露出布底，旁邊有一小撮淺色細木屑 |
+| `items/item-small-word-chalk.webp` | 寫過「走」的粉筆 | 256×256 WebP | 19326 | `2629bfcf7f634e262286a57545d8ba9405517a149aaeb8f6d56f19ddb37d09ba` | 一小截白粉筆，放在小黑板的木框上，黑板角落畫著一隻撞到樹的兔子 |
+| `items/item-zero-column-slip.webp` | 一欄零的月報 | 256×256 WebP | 8204 | `d165751d40311bb694a21e62b301152c480b6becb20556913910fe3e6724ccd8` | 窄長的紙條，直排八個工整的墨水圓圈，最後一個旁邊有一滴墨，右邊是直尺裁的切口 |
+| `items/item-road-mender-gloves.webp` | 砌路牛皮手套 | 256×256 WebP | 20602 | `067ef2e48b528ac71d30480e5a26f58b1142d5f1b20d88e8a34e420ca3698caa` | 厚牛皮手套，手心加一層深色皮，拇指補了又補，指尖沾著石粉，手背有一道刮痕 |
+| `items/item-twelve-step-ring.webp` | 十二階潮戒 | 256×256 WebP | 14570 | `568378f050390f453955cbc4da297533d6d44c867707bb163b04854e0b7c6941` | 銀戒指，外圈刻十二格小階梯，凹槽裡有一顆會滑動的藍珠子，有幾格被海水鏽成淡綠 |
+| `items/item-las-pot-helm.webp` | 拉斯的鍋子盔 | 256×256 WebP | 15486 | `712c8ed0f3cbc6dc2023ab53ae449c05670364ea33fbc94f9a321b03bb998b7c` | 舊鐵湯鍋倒過來當頭盔，兩個把手像耳朵，鍋底有一個小洞透出光，內緣縫一圈毛巾布 |
+| `items/item-scallion-gloves.webp` | 種蔥手套 | 256×256 WebP | 19806 | `92fabd43cbcfe7c1f9b7dab5f2a78dcfa9681b6441fe31bef63703f10f361279` | 洗淡的綠棉布手套，指尖染土，指縫裡掉出兩粒黑種子，手腕用草繩束緊 |
+| `items/item-map-scholar-cap.webp` | 學士量圖帽 | 256×256 WebP | 13718 | `646eee0baa2f14aa7b2f815d4bc2a272569d53e90f3c38d86420841366050982` | 深藍方頂學士帽，硬帽沿鑲木條，上面有細刻度，帽側一條金線，帽沿有一點雨漬 |
+| `items/item-one-house-belt.webp` | 一戶一結的腰帶 | 256×256 WebP | 17450 | `cbd7161f32381808ec6141a93eb2f7c116f887430a6eb73acbeba69e98fbd611` | 深藍粗繩編成的寬腰帶，密密麻麻打滿小結，有幾個結夾著不同顏色的線，繩尾繫金色小墜 |
+| `items/item-knights-barnacle.webp` | 騎士身上的藤壺 | 256×256 WebP | 16630 | `20f0575bfccd224666d6ef208ac1412a598caaf280ec080cdf882db931a78908` | 三顆連在一起的空藤壺殼，灰白色火山形狀，底部黏著一小片生鏽的鐵 |
+| `items/item-late-beat-shell.webp` | 慢半拍的貝片 | 256×256 WebP | 13724 | `f92672fe9c1ea239bb82ed556748d63ccbe8c78f0ad8433e1fbdb9cfe98acf95` | 三片大小不同的半透明貝殼，用細繩串起，最小的一片掛得比較低，邊緣有珍珠光 |
+| `items/item-boot-heel-iron.webp` | 軍靴的鞋跟鐵 | 256×256 WebP | 12294 | `b92d24ec752c7aeee280e1a2366b600e4b7b334d830ff23d4a8d3b37d3bd3b85` | 兩片馬蹄形的小鐵片，磨得很薄，各有三個釘孔，一片還留著彎掉的小釘子 |
+| `items/item-fifty-first-guess-cup.webp` | 傳錯話的茶杯 | 256×256 WebP | 8540 | `52162b79474f5e0e107931e94db96d34a4e883c1ff437911b6d850b29ceed157` | 樸素的白陶小茶杯，杯底朝上斜放，看得見炭筆寫的字跡（字由程式另加），杯口有一個小缺角 |
+| `items/item-walk-along-tag.webp` | 陪走的木片 | 256×256 WebP | 12726 | `b05ea344f2ad5a3285f88e1f3269f8a477aab720692cc1119f7cff40a8eafb3c` | 長方形小木片，上端穿麻繩，兩面磨得光滑，只剩淡淡的墨痕，邊緣圓潤 |
+| `items/item-six-straight-nails.webp` | 沒有用到的直釘子 | 256×256 WebP | 16398 | `6c62224c430e1991163f89506c42644844b76248dcb60c707f7822ed1b3adbb5` | 六根方頭鐵釘並排，用褪色紅繩綁成一束，鐵面有薄鏽，全部筆直 |
+| `items/item-one-notch-stick.webp` | 只刻一道的棍子 | 256×256 WebP | 7518 | `7e25b31058a2f741ecee6b9969ffb3097433ff510efbe954bd64e408304211a6` | 手掌長的淺色木棍，樹皮削掉，靠一端有一道清楚的刀痕，其餘光滑，另一端留一點樹皮 |
+| `items/item-boot-loan-slip.webp` | 只有借喔的紙條 | 256×256 WebP | 7600 | `9b8d11bdcaf5fee0179172794ee58be422a5af3569502297427c279150c5f547` | 折成小塊又攤開的黃紙條，正面有褪色的舊墨字，背面透出新的字跡，畫了三條空白的橫線 |
+| `items/item-good-enough-rubbing.webp` | 板子上拓的兩個字 | 256×256 WebP | 21236 | `556e6b3730579516ab72fcf85809b3d2746c81d4fa406bb6e157157e3ec5a9de` | 薄紙上用炭筆塗出的拓印，灰黑底浮出兩個歪歪的白色英文字 Good enough，看得見木紋 |
+| `items/item-table-leg-plank.webp` | 墊過桌腳的船板 | 256×256 WebP | 20616 | `e7efe9e1e85fe711336f2f06cd42779510ac5f25ab837c7dd03fb5dda0f7fcf8` | 巴掌大的舊船板，深棕色，一角有方形壓痕，兩個木釘孔，縫裡殘留藍色舊油漆和一片魚鱗 |
+| `items/item-harvey-gray-stone.webp` | 哈維的灰石子 | 256×256 WebP | 15128 | `37cc4f41ae15e128027a03d53cf4bbd22ffa365b5eb09c0576f76712eec6245b` | 圓潤的灰色小石子，一道白紋，放在摺了很多次的油布小船裡，船底有一點水 |
+| `items/item-three-step-lamp.webp` | 三步燈 | 512×512 WebP | 26998 | `58bc3c3afde4b85ebed0ec551842ddef9214745a488ad9f0f925ddeaa729d967` | 黃銅小油燈，圓肚子，掛在皮帶環上，玻璃罩裡一點橘色小火，燈底有紅土 |
+| `items/item-horned-pit-cap.webp` | 留角洞的小礦帽 | 512×512 WebP | 38550 | `c667ffdaccba019a12ef063272676157135439310f1bdbe028a3f98a2ab63578` | 小尺寸棕色皮礦工帽，兩側各一個縫了邊的角洞，裡面一圈白棉花，右邊的洞有重挖過的痕跡 |
+| `items/item-ship-bell-shield.webp` | 畫著船鐘的盾 | 512×512 WebP | 66274 | `adac92469e38ca7435164ccf7aeef65536a46b2f98c9db6225240df3310e55d9` | 深藍圓木盾，中央畫一口金色船鐘，邊緣包繩子，沾著乾掉的紅土 |
+| `items/item-ring-collar-cape.webp` | 領口有環的披風 | 512×512 WebP | 41600 | `5ba6e26b23b3c73da8716847a802c1f4c21e5911ef5c8b05a5861dcec68029c0` | 奶油色羊毛小披風，領口一個銅環（空的，沒有鈴），邊緣有雲朵狀的毛球 |
+| `items/item-ice-tapping-blade.webp` | 敲冰短劍 | 512×512 WebP | 32256 | `8b3cfaecf8985a1f214179851a7f73248d1d42890409af9fcbb7a1f27b76a17b` | 短劍，劍尖磨得較鈍，劍身有霜花反光，握把纏深藍繩子，旁邊的劍鞘比劍長一截 |
+| `items/item-six-point-star.webp` | 六角木星星 | 512×512 WebP | 35608 | `2c463d55883707761b6dacc5aede31b44e4ef541233b00c0aae5a22a2c88023a` | 木頭刻的六角星，刀痕明顯，其中一角比較短，頂端穿一條帆布繩 |
+| `items/item-lamp-glass-crest.webp` | 燈玻璃額飾 | 512×512 WebP | 31496 | `f0d53a22bc8069993876a63551e61a03ca90f11bdf07cb6324a6b18c8aa84983` | 指甲狀的弧形厚玻璃，透著暖黃的光，鑲在細銅框和深藍額帶上 |
+| `items/item-goat-ten-bell.webp` | 十號羊的鈴 | 512×512 WebP | 47304 | `b9551e1422249bb7a390cf3917fa1554df2026b1b83024f78d330fab5e5364b7` | 特大號銅鈴，掛在灰色皮項圈上，鈴身有十道刻線，黏著一撮灰羊毛 |
+| `items/item-drying-frame-shield.webp` | 晾架皮盾 | 512×512 WebP | 64394 | `57ac216471ab258cf9b0d0831feee5101d83fb9e16f8f83c4b414a93f0cb6b3f` | 方形木框繃著米白色生皮的盾，四邊用細繩拉緊，中央有兩個淡淡的小手印 |
+| `items/item-folded-wing-cape.webp` | 摺紙翅披風 | 512×512 WebP | 45184 | `39c86ee7e321a4c4a2fc63085369391e04608bc37bedfe4c8ccc1d568deefddf` | 羊皮紙色小披風，像摺扇一樣十二道摺痕，半開，邊緣有淡淡舊字跡 |
+| `items/item-night-watch-lens.webp` | 守夜人的鏡片 | 512×512 WebP | 53790 | `15d1cbb07f19a80879b8e70b3fd3a4fc78d7c3b8876b5ffc6b6340d380b2dd19` | 圓形水晶鏡片，鑲黃銅框，掛深藍繩，框上刻一口小鐘，背後襯著一角舊紙 |
+| `items/item-wooden-lamb-horns.webp` | 小羊的木頭角 | 512×512 WebP | 44650 | `6583ab47c26ef10db77a810fbc2fbd5af6d5963963bd931fe5cd3de794ee32cc` | 兩支木刻的小彎羊角，固定在紅帶子上，角上有年輪紋 |
+| `items/item-blocks-all-shield.webp` | 什麼都要擋的盾 | 512×512 WebP | 48124 | `929573c57887950f5162edff0afeb9740bef7b115ec07948303fd0b76b98c788` | 小型方木盾斜斜擋在一枝羽毛筆前面，盾面有乾墨點，背後伸出兩隻黑墨小手 |
+| `items/item-cliff-rail-bell.webp` | 崖邊欄杆鈴 | 512×512 WebP | 54850 | `7c91c792112f17639a46f1079359fa3dbfdadcabbf4dd883e2491c28848e9174` | 小銅鈴綁在一截木欄杆上，灰藍色繩子，鈴身有露珠 |
+| `items/item-crook-staff.webp` | 彎頭牧羊杖 | 512×512 WebP | 16046 | `530af27c67b5fefe9ef946c248397933d1be99220fcc68bd7f37cf86e438e9f1` | 長木杖，頂端彎成大鉤，握的地方磨得很亮，底部包鐵；整支斜放 |
+| `items/item-fog-net-cape.webp` | 接霧的小披風 | 512×512 WebP | 53752 | `fb501511be7be89a10c139aa9c86379edcc29d8606e0f3d333855db7c14f0bfe` | 半透明灰白細網小披風，網眼掛滿小水珠，下襬滴兩滴水 |
+| `items/item-left-aboard-blade.webp` | 忘在船上的短劍 | 512×512 WebP | 35302 | `9591ce31f703a393ee4aee21b1e9c8e3f7d82b509da59f965a4efd7d981e6e83` | 短劍，劍柄末端刻一口小鐘，擦得很亮，劍鞘上有一片乾草 |
+| `items/item-wandering-bell.webp` | 找不到在哪裡的鈴 | 512×512 WebP | 54822 | `0a28b80ece6377c3e3a74757e764244ddcbb93da4897828a94e688cab3446eda` | 小銀鈴掛在綠繩上，鈴身半透明，旁邊草叢探出一小團黑墨 |
+| `items/item-old-pan-shield.webp` | 舊秤盤盾 | 512×512 WebP | 53218 | `d7c3c26c49f28069c9bf8703232b12295ba5b0a3eb0a5e118ed0a4ee2e113aaa` | 淺淺的圓銅盤，中間有吊鍊拆掉以後留下的三個孔。底下嵌著一塊灰色的鉛，邊緣磨得發亮，背面加了皮把手 |
+| `items/item-soup-tent-cape.webp` | 湯棚布披風 | 512×512 WebP | 55548 | `3201dfb4e4cf72367f1077ce9a00edc01c2908e5212e9b9480e8ba95d9d06206` | 米白粗棉布披風，下緣留著綁棚子的銅孔。一角有洗不掉的淡褐色湯漬，補了一塊方格布 |
+| `items/item-hush-patrol-lamp.webp` | 巡夜人的小燈 | 512×512 WebP | 37474 | `330b154d15cd83a520b4f4358cf6b8419b46524ce4e5f922dc096ff7336ba839` | 巴掌大的鐵提燈，外面罩著細鐵網，燈下有一格淺水槽，頂上有小提環，火光是暖黃色 |
+| `items/item-seven-star-crest.webp` | 七顆星額飾 | 512×512 WebP | 46352 | `88dd6e2c65d8ff6daa8c3ce4e12c3f31fba0cbddad5f7d57d585c14504c533a0` | 深藍布額帶，銀線繡七顆五角星，第六顆歪到布邊。旁邊繫著一張墨水暈開的小標籤，字看不清楚 |
+| `items/item-recount-beads.webp` | 重數的珠串 | 512×512 WebP | 35576 | `b3185ac83656f92529a2b69b50a0058b1d90fded769e503419a2ef4fb793d5f7` | 十顆木珠串在麻繩上，中間一顆比較大，刻著一道橫線。珠子之間纏著一縷黑墨，墨裡伸出一根小手指在撥珠子 |
+| `items/item-chestnut-hand-bell.webp` | 熱栗子手鈴 | 512×512 WebP | 27090 | `a5e977cf27ae59ed3db02363f5c1a3cd3589e232184ec148f35513451c14081c` | 栗子形狀的黃銅鈴，短木柄被炭火燻黑一邊，鈴口有一個小凹痕，像被栗子打到 |
+| `items/item-snowman-half-felt.webp` | 跟雪人分的氈子 | 512×512 WebP | 48082 | `76384dfc66d1d5e8080ca18a0d922148dcab43fa674eee250d334c7847b0a681` | 灰白色厚羊毛氈小披風，一邊是整齊的原邊，另一邊是剪開的毛邊，用一根小樹枝當別針 |
+| `items/item-quiet-watch-blade.webp` | 不吵人的巡夜劍 | 512×512 WebP | 16558 | `e94488f9d50baaeb80804c3503238bccf22a06f039ac5e1f462afd28aba87231` | 直身長劍插在鞘裡，劍鞘用深灰布一圈一圈包好，鞘尾布磨破露出皮。劍格是簡單的橫條 |
+| `items/item-reading-dome.webp` | 半圓讀字石 | 512×512 WebP | 42398 | `f63dfba5e755f708a459a61fcd4d9347021445780bd9f8489b743d9cb64a7e6e` | 半球形透明水晶，平面朝下壓在手稿上，底下的字放大變彎，邊上包一圈細銅環，可以繫繩 |
+| `items/item-worn-quill-crest.webp` | 三枝禿筆額飾 | 512×512 WebP | 46646 | `ef31037be7916f649fbc03eac1ac2185ed028c1ec2b215bd2f0bc2792c26a824` | 三枝很短的白色鵝毛筆並排綁在皮帶上，筆尖磨禿染黑，羽毛翹起，中間繫深紅線 |
+| `items/item-book-carry-board.webp` | 背書的木板盾 | 512×512 WebP | 46594 | `0596718f753dd5680bac0338cd818075d04d20e1450c6c1c0892da8c7b6250fb` | 長方形橡木板，四角磨圓，正面有一塊顏色比較淺的書形印子，背面有拆過背帶的釘孔和新的木把手 |
+| `items/item-chick-leader-bell.webp` | 領小雞的鈴 | 512×512 WebP | 43384 | `0f59985dafc3745ca2a2963d1856d15d2c9505d132167cbd7736220c01d41d71` | 拇指大的黃銅小鈴，繫在軟布帶上，鈴身刻著一隻簡單的雞，布帶沾著一根黃絨毛 |
+| `items/item-lamp-hook-shield.webp` | 掛燈的巡夜盾 | 512×512 WebP | 48724 | `96cf21a34ee23797da6c8eacaf9d97f611eb9ae9656c762d5b486822e278ed52` | 圓木盾包鐵邊，背面朝外側畫，鐵鉤上掛一盞小提燈，把手纏著深灰布，正面有五座小塔的淺刻 |
+| `items/item-big-dipper-cape.webp` | 大湯匙披風 | 512×512 WebP | 44046 | `f3c1412894f6ff4be9cdcc4fce9e543bb4ee0647bede6a54aa1a037c1f622adc` | 深藍小披風，銀線繡北斗七星，有兩顆明顯歪掉，星與星之間有細虛線，領口用銀扣 |
+| `items/item-nodding-crest.webp` | 愛點頭的額飾 | 512×512 WebP | 30420 | `5c9b177ea0e7704530d58df64ac70b74d9c494ddc09a19d929c983471fc9e337` | 黃銅額飾，中間垂著一顆水滴形的厚銅墜，背面刻字。銅墜下緣流出一點黑墨，像一隻小手掌 |
+| `items/item-ship-nail-sword.webp` | 舊船釘長劍 | 512×512 WebP | 20800 | `2deff3c758d3b8a132b4ef044b663398384e473c4b645e72e5298d676d8f295d` | 寬身長劍，深灰鐵色，劍身有交錯的波浪紋，劍尾還看得出一顆方形船釘頭，握把纏舊帆繩 |
+| `items/item-locke-star-bell.webp` | 洛克的星星鈴 | 512×512 WebP | 27160 | `bb324189fe206241d5040be1563c584df5c6e2347dc6b9fc1c04ef07dfa6a2a9` | 銀色小鈴，鈴身只刻一顆亮星，刻得很正。深藍布帶上用銀線繡著小小的虛線，指向那顆星 |
+| `items/item-only-forward-sword.webp` | 只會往前的劍 | 512×512 WebP | 22948 | `ef50df8413350ac6da89772b5e01541831f4c0ea960fa7a7d243baf0a56fdbb5` | 直身長劍，劍尖像箭頭，劍格刻著一扇打開的小門。劍身銀灰色，一縷黑墨從劍格往劍尖飄，像被風往前吹 |
+
+## 四、六年級穿戴細圖（24 張）
+
+OpenAI ImageGen 原創，Sharp 分切與編碼。六件鎧甲依序為正面、斜面、側面、背面，依著裝讀取，行囊另用正面單品圖。
+
+| 檔案 | 名稱 | 尺寸與格式 | 位元組 | SHA-256 |
+|---|---|---|---:|---|
+| `battle/worn/detail-tunnel-leather-helm.webp` | 坑道硬皮盔 | 512×512 WebP | 43246 | `fa02f8180b62da9ea0ca9df356ece3e257dd64fd3c61fcc3807dc424c7f3318d` |
+| `battle/worn/detail-clanging-helm.webp` | 愛敲鐘的頭盔 | 512×512 WebP | 39240 | `e68093fd841228b01316dbcab4ec94602656c33128bbd9377b3be197631a0bad` |
+| `battle/worn/detail-lanolin-felt-helm.webp` | 羊油氈帽盔 | 512×512 WebP | 38972 | `5bf30aa58d9a3a66a786dc602914c6161fa9fa529aac29a86a1ab586d28dba16` |
+| `battle/worn/detail-barrel-hoop-helm.webp` | 箍桶頭盔 | 512×512 WebP | 46634 | `a96ae6c030ca65f840c7fd7639b2412cc8cb38f4b9fe2d3cc5828fefd0cd0c0f` |
+| `battle/worn/detail-las-pot-helm.webp` | 拉斯的鍋子盔 | 512×512 WebP | 45210 | `00194176f7074c976bd645da3fb61386d666fb9740698b8e7f751877500622e7` |
+| `battle/worn/detail-map-scholar-cap.webp` | 學士量圖帽 | 512×512 WebP | 29636 | `578b847e91763d319e0220d021e10e0f1edba4650c0aef283373ae62aec6f155` |
+| `battle/worn/detail-ring-collar-cape.webp` | 領口有環的披風 | 512×512 WebP | 34896 | `0a0e77bbb0b82675d6a64dc12d47b253c4198aa8522a15b2b668321879ba14a2` |
+| `battle/worn/detail-folded-wing-cape.webp` | 摺紙翅披風 | 512×512 WebP | 44928 | `7cfa036a72a92076048ff68ec65c5be9b8a9c7ad997da2da3cb988319a7dd880` |
+| `battle/worn/detail-fog-net-cape.webp` | 接霧的小披風 | 512×512 WebP | 50934 | `84807c2b40b346efcd2fe09a3f93933f93b4d04a4b911e22489ebdd488ab16af` |
+| `battle/worn/detail-soup-tent-cape.webp` | 湯棚布披風 | 512×512 WebP | 50730 | `85df9d0de90b9e613bb17a1072ab1b1c7249a1bf6fa2bbc1c12f5de30f9cf088` |
+| `battle/worn/detail-snowman-half-felt.webp` | 跟雪人分的氈子 | 512×512 WebP | 46044 | `85105d95058c40ecf1e86d2d662b07108847c3f37f735030cd15ad80ae7843bf` |
+| `battle/worn/detail-big-dipper-cape.webp` | 大湯匙披風 | 512×512 WebP | 40558 | `05ce3c6fb25c66f7d3651438f0f2383c3bfda7e574ae2dec99c1f7f33aebde46` |
+| `battle/worn/detail-ice-tapping-blade.webp` | 敲冰短劍 | 512×512 WebP | 20998 | `01394457d14ad78e0702227b89e63a51c21123231618430433898f0f385a825c` |
+| `battle/worn/detail-crook-staff.webp` | 彎頭牧羊杖 | 512×512 WebP | 16370 | `0a47c9bcf480abc26b2865258f8e556f45237d50aa241d016af79def74207f27` |
+| `battle/worn/detail-left-aboard-blade.webp` | 忘在船上的短劍 | 512×512 WebP | 18714 | `bbce9a28212502a46e102365257ba316e0188ee6b62d90462275cef829a05f39` |
+| `battle/worn/detail-quiet-watch-blade.webp` | 不吵人的巡夜劍 | 512×512 WebP | 18518 | `19e62264548d426a841c1b681cdb0f4d0cde354a8b937c72dab193aebe73369b` |
+| `battle/worn/detail-ship-nail-sword.webp` | 舊船釘長劍 | 512×512 WebP | 20592 | `96045b6809555d40e59b8c85321088d16ef640df86767d30c66a58aebadea858` |
+| `battle/worn/detail-only-forward-sword.webp` | 只會往前的劍 | 512×512 WebP | 23296 | `d0e468e1a301479284f6ecc82ef7ba2105ab5a94043f5472f79dc440de8ac1e2` |
+| `battle/worn/armor/pit-bark-vest.webp` | 坑木皮背心 | 768×244 WebP | 70350 | `571e86dee2174176516847488b1ea2dec4573dc8db3d0d21b3423a9b71a3f430` |
+| `battle/worn/armor/short-red-smock.webp` | 剪短的紅罩衫 | 768×244 WebP | 65676 | `730010e635785308d2bb3b7e18d237580f87fff17536ab0081b29944fdc5fa5e` |
+| `battle/worn/armor/timber-shoulder-vest.webp` | 扛坑木的皮甲 | 768×244 WebP | 56530 | `c92ab52a08605caeb8d720a1e312b36f2616b88a90e9b9358f1975a16cb73d02` |
+| `battle/worn/armor/carry-back-vest.webp` | 背人的皮甲 | 768×244 WebP | 56928 | `36bfe43abaa8a006e6d3b6f85bb8be8f727649ed7702aaa675523f3ccaeead8d` |
+| `battle/worn/armor/let-down-gown.webp` | 放長的學士袍 | 768×244 WebP | 52312 | `26e94e32c2eef1c1acd21e922b62f3cc76da7eda16691fd7fb373a6dfc4fdbcd` |
+| `battle/worn/armor/six-sheet-armor.webp` | 六層紙甲 | 768×244 WebP | 68876 | `43e91bf790e2c45f18e5090f9bd7c00bc9f46c113ce087949b71656796d4ac59` |

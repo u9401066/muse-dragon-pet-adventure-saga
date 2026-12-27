@@ -31,7 +31,19 @@
     {
       "object": "fl-road",
       "at": "b01",
-      "objective": "往東走四天多，去石磨鎮，把沒有問到的事告訴湯瑪"
+      "objective": "往東走四天多，去石磨鎮，把沒有問到的事告訴湯瑪",
+      "until": "c05"
+    },
+    {
+      "object": "fl-road",
+      "at": "c05",
+      "until": "e01",
+      "objective": "湯瑪關上糧倉的門，沒有出來吃晚餐。端湯去看看他"
+    },
+    {
+      "object": "fl-road",
+      "at": "e01",
+      "objective": "天亮了，信使在橋頭等。陪湯瑪去寄信"
     }
   ],
   "adds": [
@@ -93,6 +105,14 @@
       "expr": "sad",
       "text": "我答應過湯瑪，葛蘭大人說什麼，我都一個字不改帶回去。……可是我什麼也沒有。",
       "en": "I told Thomas I would bring back every word. But I have no words to bring.",
+      "next": "a05a"
+    },
+    "a05a": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "sad",
+      "text": "我寫過信要告訴湯瑪，寫好了，又沒有寄。",
+      "en": "I wrote a letter to tell Thomas, but I never sent it.",
       "next": "a06"
     },
     "a06": {
@@ -117,7 +137,7 @@
     },
     "a07a": {
       "type": "narration",
-      "text": "你說，湯瑪不知道你們問過了，他一定還在等。希爾薇沒有馬上回答。她把信照原來的摺痕收好，放回胸前的口袋，按了一下。然後她離開那塊木牌，走到你前面去了。",
+      "text": "你說，湯瑪不知道你們問過了，他一定還在等。希爾薇沒有馬上回答。她把信放回胸前的口袋，按了一下。然後她離開那塊木牌，走到你前面去了。",
       "en": "\"He is still waiting,\" you said. \"He does not know we asked.\" Sylvie put the letter away. Then she walked in front of you.",
       "next": "b01"
     },
@@ -129,8 +149,8 @@
     },
     "b01": {
       "type": "narration",
-      "text": "這一路上，她一邊走一邊練習。「湯瑪師傅，對不起。」說得太快了。「湯瑪師傅，我有一件事。」說得太小聲了。小龍幫她數，走到第二天，已經十七次了。",
-      "en": "Sylvie practiced all the way. \"Thomas, I am sorry.\" Too fast. \"Thomas, I have something to say.\" Too quiet. By the second day, she did it seventeen times.",
+      "text": "這一路上，她一邊走一邊練習。「湯瑪師傅，對不起。」說得太快了。「湯瑪師傅，我有一件事。」說得太小聲了。小龍幫她數，走到第二天，已經十七次了。你沒有笑她。前幾天在溪邊，你也這樣。",
+      "en": "Sylvie practiced all the way. \"Thomas, I am sorry.\" Too fast. \"Thomas, I have something to say.\" Too quiet. On the second day, the dragon said, \"Seventeen times!\"",
       "next": "b01a"
     },
     "b01a": {
@@ -148,8 +168,14 @@
     },
     "b02": {
       "type": "narration",
-      "text": "六月四日傍晚，你們走到石磨鎮的橋邊。小布的媽媽艾妲正在橋上提水，唱一句歌，拉一把繩子。一桶水要拉四把，她的歌只有三句，所以水桶每次都停在差一點的地方，晃一晃，灑掉半桶。",
+      "text": "六月四日傍晚，你們走到石磨鎮的橋邊。小布的媽媽艾妲正在橋上提水，唱一句歌，拉一把繩子。一桶水要拉四把，她的歌只有三句，水桶停在差一點的地方，晃一晃，灑掉半桶。",
       "en": "On June fourth, you came to the bridge. Ada was getting water. She sang one line and pulled one time. Her song was too short. The water always fell out.",
+      "next": "b02a"
+    },
+    "b02a": {
+      "type": "narration",
+      "text": "旁邊的小孩子也在提水。他們沒有第四句，就大喊一聲「嘿」，硬拉上來，一滴也沒有灑。艾妲不肯喊。她說，那個地方本來有字，喊了「嘿」，字回來的時候會沒有位子。",
+      "en": "The children shouted \"Hey!\" and pulled one more time. Ada did not shout. \"There were words there,\" she said. \"I am keeping a place for them.\"",
       "next": "b03"
     },
     "b03": {
@@ -167,8 +193,8 @@
     },
     "b05": {
       "type": "narration",
-      "text": "湯瑪站在門口。他穿著乾淨的襯衫，釦子扣到最上面一個。他旁邊還是那張空凳子，上面放著一碗湯。蘿絲從冬天放到現在，每天一碗，再也沒有人來坐過。",
-      "en": "Thomas stood at the door in a clean shirt. The empty chair was next to him. There was a bowl of soup on it. Rose put one there every day.",
+      "text": "湯瑪站在門口，釦子扣到最上面一個。他旁邊還是那張空凳子，凳子上放著一碗湯。蘿絲從冬天放到現在，每天一碗，一直沒有人來坐。天黑了，湯瑪就自己把湯喝掉。",
+      "en": "Thomas stood at the door. The empty chair was next to him, with a bowl of soup on it. Rose put one there every day. Nobody came, so Thomas ate it at night.",
       "next": "b06"
     },
     "b06": {
@@ -181,7 +207,7 @@
     "b07": {
       "type": "narration",
       "text": "他嘴上說不急，眼睛一直看著希爾薇的口袋。希爾薇沒有喝水。她練了三十一次，一次也沒有用上。她站得很直，像在騎士團裡向隊長報告。",
-      "en": "But he looked and looked at her pocket. Sylvie did not drink. She stood up very straight, like a knight in line.",
+      "en": "But he looked and looked at her pocket. Sylvie did not drink. She stood very straight, like a knight.",
       "next": "b08"
     },
     "b08": {
@@ -203,8 +229,8 @@
     },
     "b10": {
       "type": "narration",
-      "text": "沒有人出聲，只聽得見橋下的水。湯瑪把信接過去，打開，從第一個字看到最後一個字。他又看了看那幾道摺痕，然後照原來的樣子，一折一折摺回去。",
-      "en": "Nobody spoke. Thomas opened the letter and read it. Then he closed it again, very slowly.",
+      "text": "湯瑪把信接過去，打開，從第一個字看到最後一個字。他又看了看那幾道摺痕，然後照原來的樣子，一折一折摺回去。",
+      "en": "Thomas opened the letter and read it. Then he closed it again, very slowly.",
       "next": "b11"
     },
     "b11": {
@@ -231,7 +257,7 @@
     "t01": {
       "type": "tale",
       "title": "你把兩隻手舉起來",
-      "text": "你就從一勺麥子開始說。\n\n你說，七井礦場有四十八戶人家，每個月領回來的麥子都少一勺。大家寫信去，葛蘭大人三天就把那一勺停掉了。\n\n小布用力拍手，拍到一半，發現你沒有笑，就把手放下來。\n\n你說，後來秤送去修，沒有人看著，天還沒有亮，大家就擠進去搶。有人搬走三袋，排在最後面的那一家，只分到半袋。\n\n「是哪一家？」蘿絲問。\n\n「米菈家。就是量出少一勺的那一家。」\n\n葛羅罵了一聲，貝嬸用手肘撞他，叫他聽下去。\n\n你說，你一家一家去敲門，問大家要怎麼量才會相信。後來，他們把秤掛在井邊，讓最後一家先量。鈴鐺還在響的時候，誰都不可以說話。等它停了，兩個人一起看秤桿，兩個人都說平了，才算平。\n\n「量完，每一家都要按手印。」你說，「先按在紙上，再按在井邊的石頭上。」\n\n「為什麼要按兩次？」小布問。\n\n「紙會被車子載走，石頭載不走。」\n\n你把兩隻手舉起來，十根手指頭張得開開的，比給大家看。你說，那天大家把煤灰塗在手上，黑黑的，一個手印疊著一個。最底下那個最小，是米菈的。\n\n小布也舉起兩隻手。小龍舉起兩隻前爪，站不穩，一屁股坐在葛羅的腳上。後面的孩子一個一個舉起來，糧倉門口全部都是手。鎮長波頓也舉了，舉到一半，發現大家在看他，就改成抓頭髮。\n\n湯瑪沒有舉手。可是他往前走了一步。\n\n「兩個人一起看？」他問。\n\n「兩個人一起看。」你說。\n\n「我們也是。」湯瑪說，「我數，蘿絲對，兩個人都簽名。上次查出來，錯的是我。」\n\n「差了三袋！」小布說。\n\n「兩袋。」湯瑪說，「另外一袋，你坐在上面。」\n\n大家都笑了。湯瑪也笑了一下，笑完，又低頭去看手上的信。\n\n你說，那天糧車來，還帶了二十三張單子。礦場的孩子先前在信上一人加了一句話，葛蘭大人就一人回一句，寫在單子背面。你怕記錯，能抄的都抄下來了。\n\n「念。」蘿絲說。她搬來一個空麵粉桶，讓你把手札放在上面。",
+      "text": "你就從一勺麥子開始說。\n\n你說，七井礦場有四十八戶人家，每個月領回來的麥子都少一勺。你站上木箱，把這件事念給全部的人聽。三天以後，那一勺就停了。\n\n小布用力拍手，拍到一半，發現你沒有笑，就把手放下來。\n\n「我沒有先去問量出來的那一家。」你說，「我就念了。」\n\n你說，後來秤送去修，沒有人看著，天還沒有亮，大家就擠進去搶。有人搬走三袋，排在最後面的那一家，只分到半袋。\n\n「是哪一家？」蘿絲問。\n\n你張開嘴，又閉起來。\n\n「就是量出少一勺的那一家。」你說，「叫什麼名字，我沒有問過他們可不可以說。」\n\n葛羅罵了一聲，貝嬸用手肘撞他，叫他聽下去。\n\n你說，你一家一家去敲門，問大家要怎麼量才會相信。後來，他們把秤掛在井邊，讓最後一家先量。鈴鐺還在響的時候，誰都不可以說話。等它停了，兩個人一起看秤桿，兩個人都說平了，才算平。\n\n「量完，每一家都要按手印。」你說，「先按在紙上，再按在井邊的石頭上。」\n\n「為什麼要按兩次？」小布問。\n\n「紙會被車子載走，石頭載不走。」\n\n你把兩隻手舉起來，十根手指頭張得開開的，比給大家看。你說，那天大家把煤灰塗在手上，黑黑的，一個手印疊著一個。最底下那個最小，是一個九歲女孩的。\n\n小布也舉起兩隻手。小龍舉起兩隻前爪，站不穩，一屁股坐在葛羅的腳上。後面的孩子一個一個舉起來，糧倉門口全部都是手。鎮長波頓也舉了，舉到一半，發現大家在看他，就改成抓頭髮。\n\n湯瑪沒有舉手。可是他往前走了一步。\n\n「兩個人一起看？」他問。\n\n「兩個人一起看。」你說。\n\n「我們也是。」湯瑪說，「我數，蘿絲對，兩個人都簽名。上次查出來，錯的是我。」\n\n「差了三袋！」小布說。\n\n「兩袋。」湯瑪說，「另外一袋，你坐在上面。」\n\n大家都笑了。湯瑪也笑了一下，笑完，又低頭去看手上的信。\n\n你說，那天糧車來，還帶了二十三張單子。礦場的孩子先前在信上一人加了一句話，葛蘭大人就一人回一句，寫在單子背面。你怕記錯，能抄的都抄下來了。\n\n「念。」蘿絲說。她搬來一個空麵粉桶，讓你把手札放在上面。",
       "next": "p01"
     },
     "p01": {
@@ -316,7 +342,7 @@
     "c01": {
       "type": "narration",
       "text": "小布沒有聽他們吵。他蹲在麵粉桶旁邊，用手指頭點著你的字。他點一下「為什麼」，再往上點「掉了兩顆牙」，來回點了好幾次。他想事情的時候，舌頭會伸出來一點點。",
-      "en": "The boy did not listen to them. He looked at your notes for a long time. He put his finger on \"why\". Then he put it on \"two teeth\".",
+      "en": "The boy did not listen to them. He looked at your notes for a long time. He put his finger on \"why\". Then he put it on \"I lost two teeth\".",
       "next": "c02"
     },
     "c02": {
@@ -330,7 +356,7 @@
     "c03": {
       "type": "line",
       "speaker": "boy",
-      "text": "我寫作文也是這樣。題目越大，第一行越難。上次寫到吃晚餐，紙上只有我的名字。",
+      "text": "我寫作文也是這樣。題目愈大，第一行愈難。上次寫到吃晚餐，紙上只有我的名字。",
       "en": "I am like that too. One time I wrote until dinner. I only had my name on the paper.",
       "next": "c04"
     },
@@ -356,27 +382,27 @@
     },
     "c05b": {
       "type": "narration",
-      "text": "沒有人知道。貝嬸說，管全國糧食的人，總不會餓到吧。說完，她自己也不太確定，又往鍋子裡加了一把豆子。湯要熱第三次了，你說你端過去，希爾薇也站了起來。",
-      "en": "Nobody knew. Beth put more beans in the pot. You said you would take the soup to Thomas. Sylvie got up too.",
+      "text": "沒有人知道。貝嬸說，管全國糧食的人，總不會餓到吧。說完，她自己也不太確定，又往鍋子裡加了一把豆子。湯要熱第三次了。你說你端過去，希爾薇拿了一盞有罩子的提燈，跟著你走。",
+      "en": "Nobody knew. Beth put more beans in the pot. You said you would take the soup to Thomas. Sylvie took a lamp and came with you.",
       "next": "c06"
     },
     "c06": {
       "type": "narration",
-      "text": "糧倉的門沒有鎖。湯瑪坐在一堆麥子袋旁邊，那封信放在膝蓋上。他對你們點點頭，沒有說話。希爾薇在門邊坐下來。你把湯放好，坐在一袋麥子上，跟著他一起坐。",
+      "text": "糧倉的門沒有鎖。希爾薇把提燈掛在柱子的鉤子上。湯瑪坐在一堆麥子袋旁邊，那封信放在膝蓋上。他對你們點點頭，沒有說話。她在門邊坐下來。你把湯放好，坐在一袋麥子上，跟著他一起坐。",
       "en": "Thomas sat by the bags of grain. He did not say anything. So you all sat down with him.",
       "next": "c06a"
     },
     "c06a": {
       "type": "narration",
-      "text": "門後面掛著數麥子的單子，一個月一張，每一張底下都有兩個名字，湯瑪，蘿絲。蠟燭照得到的，就只有那幾張紙。外面的門一扇一扇關上，後來連狗也不叫了。",
+      "text": "門後面掛著數麥子的單子，一個月一張，每一張底下都有兩個名字，湯瑪，蘿絲。提燈照得到的，就只有那幾張紙。外面的門一扇一扇關上，後來連狗也不叫了。",
       "en": "Papers with numbers were on the door. Each one had two names on it. One was Thomas. One was Rose. The town went to sleep.",
       "next": "c06b"
     },
     "c06b": {
       "type": "line",
       "speaker": "thomas",
-      "text": "妳走了三天的雪山，再走三天回來。就為了我那一句話。",
-      "en": "You walked in the snow for three days. Then three days back. Just for my question.",
+      "text": "妳往雪山走了三天，又走了四天回來。就為了我那一句話。",
+      "en": "You walked in the snow for three days. Then four days back. Just for my question.",
       "listen": "snow",
       "next": "c06c"
     },
@@ -399,11 +425,17 @@
       "type": "narration",
       "text": "希爾薇低下頭，拿袖子去擦劍柄。劍柄是乾的，她擦了好久。小龍本來要說話，你把手放在牠的頭上，牠就把嘴巴閉起來了。",
       "en": "Sylvie looked down. She cleaned her sword with her sleeve. It was already clean.",
+      "next": "c06f"
+    },
+    "c06f": {
+      "type": "narration",
+      "text": "你的背包靠在腳邊。最裡面有三封信，都是寫給諾拉的，封印書庫不收信，一封也寄不出去。湯瑪的信都寄出去了，也沒有人回。你把背包往自己這邊拉近一點。",
+      "en": "Your bag was by your foot. There were three letters in it, all for Nora. You could not send them. Thomas sent all of his, and no one wrote back. You pulled the bag closer.",
       "next": "c07"
     },
     "c07": {
       "type": "narration",
-      "text": "蠟燭燒短了一截，湯瑪站起來，從牆角的箱子裡拿出一疊紙。他寄給葛蘭大人的每一封信，都另外抄了一份。信上說過什麼，他怕自己有一天會忘記。",
+      "text": "燈油少了一截，湯瑪站起來，從牆角的箱子裡拿出一疊紙。他寄給葛蘭大人的每一封信，都另外抄了一份。信上說過什麼，他怕自己有一天會忘記。",
       "en": "After a long time, he got up. He took some papers from a box. They were his letters to Lord Glenn. He made two of each one.",
       "next": "c08"
     },
@@ -539,17 +571,29 @@
       "type": "narration",
       "text": "麥子袋後面有東西動了一下，是小布。他說他睡不著，頭髮上都是麥殼。他說，黛恩老師每次都叫他們先寫第一行就好，寫什麼都可以，寫好了，她先看那一行。",
       "en": "Something moved behind the bags. It was the boy. \"Our teacher says, just write the first line,\" he said. \"You can write anything. She reads that line first.\"",
+      "next": "d05a"
+    },
+    "d05a": {
+      "type": "narration",
+      "text": "先寫第一行就好。你把手伸進背包，摸到那三封信。第三封最薄，裡面只有一行，還有一個字寫錯了。你的手在上面放了一會兒，才拿出來。",
+      "en": "Just the first line. You put your hand in your bag. The third letter was very thin. It had only one line. You kept your hand on it for a while.",
       "next": "d06"
     },
     "d06": {
       "type": "narration",
-      "text": "湯瑪看著他，慢慢坐直了。他把那張紙裁成四條，想到一句，就寫一條，寫得好快。寫完第四條，小布跑過來看，袖子一帶，四條紙全部掉到地上，混在一起。",
-      "en": "Thomas sat up. He cut the paper into four. He wrote one line on each piece. Then the boy ran over, and the papers all fell down.",
+      "text": "湯瑪看著他，慢慢坐直了。前年，他在一張紙上寫過「寫一個字也好」，又覺得好像小孩子在討糖吃，就刮掉了。他把紙底下空的地方裁成四條。這一次，他沒有拿刀子來刮。",
+      "en": "Thomas sat up. Two years ago, he wrote, \"One word is enough.\" But it sounded like a child, so he took it off the paper. This time, he cut the empty part into four.",
+      "next": "d06a"
+    },
+    "d06a": {
+      "type": "narration",
+      "text": "他寫完一條，就抬頭看一次最上面那句「為什麼」，再低頭寫下一條。第二條寫得最慢，他先把手擦乾，才寫。四條都寫好了，小布跑過來看，袖子一帶，紙條全部掉到地上，混在一起。",
+      "en": "He wrote one line on each piece. After each one, he looked at the word \"why\" again. Then the boy ran over, and the papers all fell down.",
       "next": "m01"
     },
     "m01": {
       "type": "mend",
-      "prompt": "四條紙的順序亂了。讀讀看，照湯瑪的意思接回去。",
+      "prompt": "四條紙的順序亂了。先說不問什麼，再說要什麼，再說可以怎麼寫，最後說為什麼這樣就夠了。",
       "title": "湯瑪的第五封信",
       "cols": 1,
       "pieces": [
@@ -597,22 +641,34 @@
     },
     "d12": {
       "type": "narration",
-      "text": "小龍抬起頭看他，小布也抬起頭看他。湯瑪把筆放回盒子裡，蓋子蓋了兩次才蓋好。「……有一點急，」他說，「可是你們要吃飽了再去。」他端起那碗湯，已經涼了，他還是喝完了。",
-      "en": "The dragon looked at him. \"Well ... hurry a little,\" said Thomas. \"But eat first.\" He drank his soup. It was cold, but he finished it.",
+      "text": "小龍抬起頭看他，小布也抬起頭看他。湯瑪把筆放回盒子裡，蓋子蓋了兩次才蓋好。去年他追到橋上，才肯改口。這一次，你們都還沒有站起來。「……有一點急，」他說。",
+      "en": "The dragon looked at him. Last year, he ran after you to the bridge before he said it. This time, you were still sitting down. \"Well ... hurry a little,\" said Thomas.",
+      "next": "d12a"
+    },
+    "d12a": {
+      "type": "narration",
+      "text": "「可是你們要吃飽了再去。」他又說。他端起那碗湯，已經涼了。小龍說牠可以幫忙喝，他還是自己喝完了。",
+      "en": "\"But eat first,\" he said. He took his soup. It was cold, but he finished it.",
       "next": "d13"
     },
     "d13": {
       "type": "narration",
-      "text": "要回蘿絲家睡覺了，你們才發現小布已經躺在麥子袋上睡著，嘴巴開開的。湯瑪把外套脫下來，蓋在他身上，再把蠟燭移遠一點。你們走的時候，他還坐在箱子旁邊，看著信封上那幾個字。",
-      "en": "The boy was asleep on the bags. Thomas put his coat over him. When you left, Thomas was still there, looking at the letter.",
+      "text": "小布已經躺在麥子袋上睡著了，嘴巴開開的。湯瑪把外套脫下來，蓋在他身上。希爾薇去告訴艾妲，艾妲抱了一條毯子過來，坐在他旁邊。你們走的時候，湯瑪還看著信封上那幾個字。",
+      "en": "The boy was asleep on the bags. Thomas put his coat over him. Sylvie told Ada, and she came with a blanket. When you left, Thomas was still looking at the letter.",
       "next": "e01"
     },
     "e01": {
       "type": "narration",
-      "text": "六月五日早上，信使莉芙牽著馬在橋頭等。她先脫下帽子，再用兩隻手接過那封信，放進信袋最裡面。馬往北邊跑了，湯瑪站在橋上，看到連灰塵都沒有了，才轉過身。",
-      "en": "In the morning, the rider took the letter with two hands. Her horse ran north. Thomas watched until he could not see it.",
-      "listen": "north",
-      "next": "e02"
+      "text": "六月五日早上，信使莉芙牽著馬在橋頭等，先把帽子脫下來。湯瑪把信交出去，又拿回來，把沾到麵粉的那個角吹一吹。「真的很像小孩子在討糖吃。」他說完，才放到她手上。",
+      "en": "In the morning, the rider was at the bridge. Thomas gave her the letter. Then he took it back and cleaned it. \"I sound like a child,\" he said. Then he let it go.",
+      "next": "e01a"
+    },
+    "e01a": {
+      "type": "narration",
+      "text": "莉芙用兩隻手接過去，放進信袋最裡面。馬往北邊跑了，湯瑪站在橋上，看到連灰塵都沒有了，才轉過身。",
+      "en": "She took it with two hands. Her horse ran north. Thomas watched until he could not see it.",
+      "next": "e02",
+      "listen": "north"
     },
     "e02": {
       "type": "narration",
@@ -642,8 +698,8 @@
     "e06": {
       "type": "line",
       "speaker": "woman",
-      "text": "沒關係。以前它從來沒有自己舉起來過。明天我再試一次。",
-      "en": "It's OK. My hand never did that before. I will try again tomorrow.",
+      "text": "沒關係。以前都是別人告訴我，我的手在動。今天我自己看見了。明天再試一次。",
+      "en": "It's OK. People always told me about my hand. Today I saw it. I will try again tomorrow.",
       "next": "e07"
     },
     "e07": {
@@ -670,7 +726,7 @@
       "type": "ending",
       "endingId": "only-the-first-line",
       "title": "湯瑪只跟葛蘭要第一行",
-      "entry": "希爾薇把退回來的信交給湯瑪，說她沒有做到。湯瑪一個晚上沒有出來吃飯。小布猜，葛蘭大人是不會寫第一行。湯瑪就寫了第五封信，不問為什麼了，只跟他要第一行。五封信，希爾薇都背在心裡。早上，艾妲的手自己舉到第四把。",
+      "entry": "希爾薇把退回來的信交給湯瑪，說她沒有做到。湯瑪一個晚上沒有出來吃飯。小布猜，葛蘭大人是不會寫第一行。湯瑪就寫了第五封信，不問為什麼了，只跟他要第一行。五封信，希爾薇都背在心裡。早上，艾妲看見自己的手舉起來，要拉第四把。",
       "rewards": [
         {
           "kind": "coins",

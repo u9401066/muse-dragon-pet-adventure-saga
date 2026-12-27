@@ -107,6 +107,9 @@ export type TextSize = (typeof TEXT_SIZES)[number];
 /** 讀對話的方式：一句一句接上來，或一次展開整段 */
 export const PACES = ['line', 'whole'] as const;
 export type Pace = (typeof PACES)[number];
+/** 路上的影子多久冒出來一次（assets/battle/encounters/road.ts 的 rates）；要關掉用 encounters */
+export const ENCOUNTER_RATES = ['rare', 'normal', 'often'] as const;
+export type EncounterRate = (typeof ENCOUNTER_RATES)[number];
 /** 路上的話多久聽見一次（src/engine/overheard.ts 的 TALK） */
 export const TALK_MODES = ['quiet', 'normal', 'chatty', 'off'] as const;
 export type TalkMode = (typeof TALK_MODES)[number];
@@ -237,6 +240,8 @@ export interface SaveData {
     };
     /** 大地圖上會不會遇見失名者的影子（SPEC §2.11） */
     encounters: boolean;
+    /** 影子多久出現一次；主人怕打斷太多，沒選過的走「偶爾」 */
+    encounterRate?: EncounterRate;
     /** 換題時由希爾薇和龍選招，依存檔記住上次的選擇。 */
     autoSkills: boolean;
     /** 閱讀文字的大小 */
@@ -305,7 +310,7 @@ export function defaultSave(playerName: string = UNNAMED.player, grade: Grade = 
     visitorLog: [],
     workXpLog: [],
     daily: { date: '', careXp: 0, careBond: 0, workXp: 0, found: 0, practiced: [], haggled: null, rested: false },
-    settings: { sound: true, reducedMotion: false, zhuyin: grade <= 3, time: 'standard', voice: true, subtitle: 'zh', sea: 'few', encounters: true, autoSkills: true, text: 'medium', pace: 'line', talk: 'normal' },
+    settings: { sound: true, reducedMotion: false, zhuyin: grade <= 3, time: 'standard', voice: true, subtitle: 'zh', sea: 'few', encounters: true, encounterRate: 'rare', autoSkills: true, text: 'medium', pace: 'line', talk: 'normal' },
     sync: { rev: 0, updatedAt: now, deviceId: 'dev', batches: [], book: '' },
   };
 }

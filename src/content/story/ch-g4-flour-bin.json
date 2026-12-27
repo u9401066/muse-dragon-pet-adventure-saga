@@ -67,7 +67,7 @@
       "speaker": "cabin-boy",
       "expr": "excited",
       "text": "我帶你們認識船上的人！那是拉斯，那是老水手，上面那個在數數的是尼可。船長有兩個。",
-      "en": "Meet the people on the ship! That is Las. That is the old sailor. The man up there is Niko. And we have two captains.",
+      "en": "Meet the people on the ship! That is Las. That is the old sailor. The man up there is Nico. And we have two captains.",
       "next": "a07b"
     },
     "a07b": {
@@ -359,7 +359,7 @@
     "c01": {
       "type": "narration",
       "text": "船上的鐘走到十點五十分，甲板上傳來喀一聲，是燈架的擋板打開了。尼可的簿子攤在桌上，墨水還沒有乾。每天晚上他都寫一行。",
-      "en": "The clock said ten fifty. You heard a click on the deck. Niko opened the big lamp. His book was on the table. He wrote one line every night.",
+      "en": "The clock said ten fifty. You heard a click on the deck. Nico opened the big lamp. His book was on the table. He wrote one line every night.",
       "next": "p01"
     },
     "p01": {
@@ -445,13 +445,13 @@
     "c04": {
       "type": "narration",
       "text": "所以尼可每天都打了兩個半小時，只有日子寫錯了。他開始的時候是今天，結束的時候已經是明天。你拿著簿子跑上甲板，尼可剛打完第五次。",
-      "en": "So Niko worked for two and a half hours every night. Only the date was wrong. He started today. He stopped tomorrow. You ran up to the deck.",
+      "en": "So Nico worked for two and a half hours every night. Only the date was wrong. He started today. He stopped tomorrow. You ran up to the deck.",
       "next": "d01"
     },
     "d01": {
       "type": "narration",
       "text": "燈架在船的南邊。那是一盞很大的燈，前面有一塊擋板。尼可扳一下，光就跑出去；再扳一下，光就不見了。他一邊扳，一邊小聲地數。",
-      "en": "The big lamp was on the south side. It had a small door. Niko opened it, and the light went out to sea. He closed it, and the light was gone. He counted quietly.",
+      "en": "The big lamp was on the south side. It had a small door. Nico opened it, and the light went out to sea. He closed it, and the light was gone. He counted quietly.",
       "next": "d02"
     },
     "d02": {
@@ -497,7 +497,7 @@
     "d11": {
       "type": "narration",
       "text": "尼可又等了十分鐘，才把擋板關好。他翻開簿子，看著「南邊的回答」後面那一格，什麼也沒有寫。你要關船艙的門，看見島上那間小燈室。門縫底下黑黑的。",
-      "en": "Niko waited for ten more minutes. Then he closed the lamp. He looked at the empty space in his book. He wrote nothing. The small lamp house on the island was dark, too.",
+      "en": "Nico waited for ten more minutes. Then he closed the lamp. He looked at the empty space in his book. He wrote nothing. The small lamp house on the island was dark, too.",
       "next": "d11b"
     },
     "d11b": {

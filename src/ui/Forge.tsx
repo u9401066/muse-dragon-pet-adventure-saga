@@ -1,7 +1,7 @@
 /** 路砧：用材料加強裝備（docs/forge.md）。規則在 engine/gear.ts 與 save/actions.ts，這裡只負責選東西 */
 import { useState } from 'react';
 import type { Gear } from '../content/schema.ts';
-import { CAP, perksOf, cursed, FORGE, forgeable, forged, perkText } from '../engine/gear.ts';
+import { CAP, perksOf, cursed, FORGE, forgeable, forgeMax, forgeNext, forged, perkText } from '../engine/gear.ts';
 import type { GameAction, Result } from '../save/actions.ts';
 import type { SaveData } from '../save/types.ts';
 import { itemById, sets } from './content.ts';
@@ -12,7 +12,7 @@ import { SHEETS } from './world/props.ts';
 import { memory } from './knight.ts';
 
 /** 外框看得出做到哪一步：平常方框、打磨削角、刻銘盾尖 */
-const FINISH = ['plain', 'polished', 'engraved'] as const;
+const FINISH = ['plain', 'polished', 'engraved', 'engraved'] as const;
 
 export function Forge({ save, act, onClose }: { save: SaveData; act: (a: GameAction) => Result; onClose: () => void }) {
   const [id, setId] = useState<string | null>(null);
@@ -22,8 +22,10 @@ export function Forge({ save, act, onClose }: { save: SaveData; act: (a: GameAct
   const own = save.inventory.flatMap(({ item, count }) => { const i = itemById(item); return i && count > 0 ? [{ i, count }] : []; });
   const gear = own.flatMap(({ i }) => (forgeable(i) && !cursed(i, lifted) ? [i] : [])), stuff = own.filter(({ i }) => i.kind === 'material');
   const total = stuff.reduce((n, s) => n + s.count, 0), nameOf = (g: Gear) => (g.curse ? g.curse.trueName : g.name);
-  const one = gear.find((g) => g.id === id), times = one ? tempered[one.id] ?? 0 : 0, need = FORGE[times];
-  const cap = one && perksOf({ ...save.equipment, [one.slot]: one.id }, key => forged(itemById(key), tempered), lifted, sets, save.sylvie)[one.perk.kind] >= CAP[one.perk.kind];
+  const one = gear.find((g) => g.id === id), times = one ? tempered[one.id] ?? 0 : 0, need = one && forgeNext(one, times);
+  // 穿上這件以後，全身加起來是多少；n 是這件打過幾次
+  const whole = (n: number) => one ? perksOf({ ...save.equipment, [one.slot]: one.id }, (key) => forged(itemById(key), key === one.id ? { [key]: n } : tempered), lifted, sets, save.sylvie)[one.perk.kind] : 0;
+  const before = whole(times), after = need ? whole(times + 1) : before, cap = one && before >= CAP[one.perk.kind], share = (n: number) => `${Math.round(n * 100)}%`;
   // 圖還沒下載好就不演，文字和叮叮聲照樣有
   const anvil = done ? urlNow(SHEETS['detail-road-anvil']!.url) : undefined;
   const back = () => { setId(null); setTray([]); setDone(null); };
@@ -34,11 +36,12 @@ export function Forge({ save, act, onClose }: { save: SaveData; act: (a: GameAct
       <div className="scroll">
         {done && anvil && <p className="hammer"><AnvilWork action={times === 1 ? 'polish' : 'engrave'} anvil={anvil} /></p>}
         <article className="item"><ItemFrame state={FINISH[times]!} name={nameOf(one)}><ItemIcon item={one} /></ItemFrame><div><b>{perkText(forged(one, tempered))}</b>
-          <p className="soft">{done ?? (times === 0 ? '還沒有打磨過。' : times === 1 ? '打磨過一次，還可以刻銘。' : '刻過銘了。已經是最好的樣子了。')}</p></div></article>
+          <p className="soft">{done ?? (times === 0 ? '還沒有打磨過。' : times === 1 ? '打磨過一次，還可以刻銘。' : need ? '刻過銘了。這件的料子厚，還可以鑲一道邊。' : times === 3 ? '邊也鑲好了。已經是最好的樣子了。' : '刻過銘了。已經是最好的樣子了。')}</p></div></article>
         {need && !done && <>
-          {cap && <p className="warn">搭配現在這身裝備，這項能力已達上限。換掉其他裝備後，強化才會有差別。</p>}
+          {cap && <p className="warn">搭配現在這身裝備，這項能力已達上限。換掉其他裝備後，強化才會有差別，可以先把材料留著。</p>}
           {one.perk.kind === 'time' && save.settings.time === 'off' && <p>開啟計時後才會多出作答時間。</p>}
           <p>{need.name}之後：<b>{perkText(forged(one, { [one.id]: times + 1 }))}</b></p>
+          {!cap && <p className="soft">穿上這件，全身加起來會從 {share(before)} 變成 {share(after)}。</p>}
           <p className="soft">挑 {need.materials} 份材料放上鐵砧（{tray.length}／{need.materials}），另外要 {need.coins} 金幣。用掉的材料拿不回來。</p>
           {stuff.map(({ i, count }) => { const used = tray.filter((x) => x === i.id).length; return (
             <article className="item" key={i.id}><ItemIcon item={i} alt="" /><div><b>{i.name}<small>還有 {count - used} 份</small></b><p className="soft">{i.text}</p></div>
@@ -50,19 +53,19 @@ export function Forge({ save, act, onClose }: { save: SaveData; act: (a: GameAct
       </div>
       <div className="row"><button type="button" className="quiet" onClick={back}>看別件</button>
         {need && !done ? <button type="button" className="go" disabled={tray.length < need.materials || save.player.coins < need.coins}
-          onClick={() => { if (act({ type: 'temper', item: one.id, with: tray }).refused) return; setTray([]); setDone(times === 0 ? memory.away ? '叮、叮、叮。你把它舉起來對著光看，亮得照出了你的臉。' : '叮、叮、叮。希爾薇把它舉起來對著光看，亮得照出了你的臉。' : memory.away ? '你在不顯眼的地方刻下一個小小的記號。這樣就算弄丟了，它也認得回家的路。' : '希爾薇在不顯眼的地方刻下一個小小的記號。「這樣就算弄丟了，它也認得回家的路。」'); }}>開始{need.name}</button>
+          onClick={() => { if (act({ type: 'temper', item: one.id, with: tray }).refused) return; setTray([]); setDone(times === 0 ? memory.away ? '叮、叮、叮。你把它舉起來對著光看，亮得照出了你的臉。' : '叮、叮、叮。希爾薇把它舉起來對著光看，亮得照出了你的臉。' : times === 2 ? memory.away ? '你沿著邊緣，一小段一小段敲上銅邊。最後一段接回第一段，剛剛好。' : '希爾薇沿著邊緣，一小段一小段敲上銅邊。最後一段接回第一段，剛剛好。她自己也嚇了一跳。' : memory.away ? '你在不顯眼的地方刻下一個小小的記號。這樣就算弄丟了，它也認得回家的路。' : '希爾薇在不顯眼的地方刻下一個小小的記號。「這樣就算弄丟了，它也認得回家的路。」'); }}>開始{need.name}</button>
           : <button type="button" className="go" onClick={onClose}>收工</button>}</div>
     </section>
   );
   return (
     <section className="sheet bag forge">
       <div className="top"><h2>路砧</h2><span className="coins">{save.player.coins} 金幣</span></div>
-      <p>選一件裝備。每件可以打磨一次，再刻銘一次，不會失敗，也不會弄壞。手上有 {total} 份材料。</p>
+      <p>選一件裝備。每件可以打磨一次，再刻銘一次，料子厚的還能鑲邊。不會失敗，也不會弄壞。手上有 {total} 份材料。</p>
       <div className="scroll">
         {gear.length === 0 && <p className="soft">行囊裡還沒有可以打磨的裝備。</p>}
-        {gear.map((g) => { const n = tempered[g.id] ?? 0; return (
+        {gear.map((g) => { const n = tempered[g.id] ?? 0, next = forgeNext(g, n)?.name, label = next ?? `已${FORGE[forgeMax(g) - 1]!.name}`; return (
           <article className="item" key={g.id}><ItemFrame state={FINISH[n]!} name={nameOf(g)}><ItemIcon item={g} /></ItemFrame><div><b>{nameOf(g)}{Object.values(save.equipment).includes(g.id) && <small>穿戴中</small>}</b><p>{perkText(forged(g, tempered))}</p></div>
-            <div className="do"><button type="button" className="quiet" aria-label={`${nameOf(g)}，${n === 2 ? '已刻銘' : FORGE[n]!.name}`} disabled={n === 2} onClick={() => setId(g.id)}>{n === 2 ? '已刻銘' : FORGE[n]!.name}</button></div></article>); })}
+            <div className="do"><button type="button" className="quiet" aria-label={`${nameOf(g)}，${label}`} disabled={!next} onClick={() => setId(g.id)}>{label}</button></div></article>); })}
       </div>
       <button type="button" className="go" onClick={onClose}>離開</button>
     </section>

@@ -62,7 +62,6 @@ const rates = {
   normal: { rest: 21, spread: 9 },
   often: { rest: 14, spread: 6 },
 };
-type Frequency = keyof typeof rates;
 
 /** 只保留本次旅程的步程，不改存檔。每次讀檔新建，進出城池只重新定位。 */
 export class RoadWatch {
@@ -81,9 +80,8 @@ export class RoadWatch {
     const step = Math.hypot(at[0] - old[0], at[1] - old[1]);
     // travel 約每 140 毫秒一次。略過浮點抖動、重新定位或傳送。
     if (step < .001 || step > 3) return;
-    // 舊存檔仍尊重原本的開關。設定接線前沒有頻率欄位，沿用適中。
-    const { encounterRate } = save.settings as { encounterRate?: Frequency };
-    const rate = rates[encounterRate ?? 'normal'];
+    // 舊存檔仍尊重原本的開關。沒有選過頻率的走「偶爾」。
+    const rate = rates[save.settings.encounterRate ?? 'rare'];
     const terrain = ground as Ground;
     const travel = step * SCALE / (STROLL * paceOf(terrain));
     this.walked += travel;

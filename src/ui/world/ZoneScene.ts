@@ -1,3 +1,4 @@
+import { mayPass, townBridge } from '../../../assets/map/crossings070/bridges.ts';
 import { stance } from '../../../assets/map/aisles/stance.ts';
 import { lettered, mapFont } from '../../../assets/map/lettering.ts';
 import type { Move } from '../../engine/react.ts';
@@ -789,6 +790,13 @@ export class ZoneScene extends Phaser.Scene {
         else { p.x = party.x; p.y = party.y; }
       }
     } else if (this.nudge && !this.crowded(p.x, p.y)) this.nudge = 0;
+    if (!this.d.room && (p.x!==party.x || p.y!==party.y)) {
+      const b = townBridge(map,p.x,p.y);
+      if (b && !townBridge(map,party.x,party.y)) {
+        if (mayPass(b)) emit('hint',b.name);
+        else { p.x=party.x; p.y=party.y; this.stopWalk(); }
+      }
+    }
     this.stride += Math.hypot(p.x - party.x, p.y - party.y);
     if (this.stride > CYCLE.hero / 2) { this.stride %= CYCLE.hero / 2; emit('step', this.sole(p.x, p.y)); }
     party.moveTo(p.x, p.y, dt, held);
@@ -841,7 +849,8 @@ export class ZoneScene extends Phaser.Scene {
   /** 腳下的聲音：木地板與橋是木頭，石板與卵石是石頭，其餘是草與泥 */
   private sole(x: number, y: number): Ground {
     const c = Math.floor(x / TILE), r = Math.floor(y / TILE), tile = this.map.rows[r]?.[c];
-    if (tile === '_' || tile === 'B') return 'wood';
+    if (tile === 'B') return townBridge(this.map,x,y)?.material ?? 'wood';
+    if (tile === '_') return 'wood';
     if (this.d.room) return 'stone';
     const g = groundAt(this.map, c, r);
     return g === 'flag' || g === 'cobble' ? 'stone' : 'grass';
