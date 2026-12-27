@@ -2,8 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { relative } from 'node:path';
 import { z } from 'zod';
-import { roadPages, waysides } from '../../../src/ui/realm.ts';
-import { visits } from '../../maps/ways070/visits.ts';
+import { roadPages } from '../../../src/ui/realm.ts';
 import { waysideGround } from '../../maps/wayside/ground.ts';
 
 const digest = (data: string | Buffer) => new Bun.CryptoHasher('sha256').update(data).digest('hex');
@@ -11,7 +10,6 @@ const engine = digest([
   'src/ui/world/country.ts', 'src/ui/world/walker.ts', 'assets/map/route-depth/relief.ts',
   'assets/map/scale.ts', 'assets/maps/wayside/ground.ts', 'assets/maps/wayside/board.ts',
 ].map(f => digest(readFileSync(f))).join());
-const regions = new Map([...waysides, ...visits].map(w => [w.id, w.region]));
 
 // 沿用 scene-check071 的 Decision 與截圖格式，不把大地圖紀錄塞入城鎮清冊。
 const checks = z.enum(['比例與接地', '出入口與尋路', '前後遮擋', '光影與材質', '手機辨識']);
@@ -33,7 +31,9 @@ for (const name of new Bun.Glob('*.jsonl').scanSync(folder)) {
 }
 
 for (const w of roadPages) {
-  const id = 'kingdom/' + regions.get(w.id) + '/' + w.id;
+  // 大道提供 region，聯絡道的觀察牌直接帶路線代號。舊版 RoadPage 尚未宣告這個欄位。
+  const region = z.string().min(1).parse('region' in w ? w.region : undefined);
+  const id = 'kingdom/' + region + '/' + w.id;
   const row = { id, name: w.name, file: relative(process.cwd(), w.url), sha: digest(readFileSync(w.url)),
     at: w.at, art: w.art, tall: w.tall, reach: w.reach, ground: waysideGround(w.id, w.tall) };
   const signature = digest(engine + JSON.stringify(row));
