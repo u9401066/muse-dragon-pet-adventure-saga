@@ -290,3 +290,92 @@ A 套適合不想署名時整套換（但 boss 與室內缺口要接受落差）
 
 待主人裁決：選 A／B／C 哪一套骨幹（或 B 骨幹＋指定位置換套），
 選定後逐首授權存證、loop 接點與小節線 crossfade 點標記再接線。
+
+## 七、2026-12-27 以原曲 road 為主軸重選（情緒弧線）
+
+主人裁決補充：原曲 road〈王國大道〉很喜歡，保留為主軸；旅程不是整路
+歡樂，而是有所挑戰。本節推翻第六節「選一套骨幹」的問法：**骨幹就是
+road 本人**，其他位置挑與 road 調性／動機／情緒弧線相容的候選，
+每位置 3 首供挑（原創曲也列入候選，它們本來就是為這條軸寫的）。
+
+### road 的音樂身分證
+
+- **D Dorian、4/4、80 bpm**（`src/ui/audio-songs.ts`），和弦 Dm–C–G–F–Am
+  循環，動機頭 **A4→D5→F5**（屬音跳主音再上小三度），樂句多落在 D。
+- Dorian 的關鍵是 **B 自然音（升六級）**：小調底色裡透一格光——
+  「希望但有挑戰」正是這個調式本身，不必靠歡樂大調硬撐。
+- **現有原創六首全是同一音階集合**（C 大調的各調式）：road D Dorian、
+  town G Mixolydian 98、quiet F Lydian 54、battle A Dorian 124、
+  boss E Phrygian 132。換曲不換音階世界，這是原設計已埋好的整體性；
+  外來候選的相容度就用「離這個集合多遠」量：D／A／F／G／C 為中心者近，
+  帶 B♭／E♭／F♯ 者遠（遠不是不能用，是要有情緒理由）。
+
+### 情緒弧線（四級）
+
+| 級 | 情緒 | 位置 | 音樂手段 |
+|---|---|---|---|
+| 希望 | 出發、抵達、慶典 | 主曲、城鎮、節慶、演奏廳 | D 主音不動、小調轉大調的抬升、速度 72–99 |
+| 挑戰 | 遠行、戰鬥、嚴寒 | 戰鬥、雪山、港口 | 屬音 A 側或同主音加速／加鼓，音階集合不破 |
+| 壓迫 | 霧、將軍 | Boss | Phrygian 半音擠壓（F→E）、漸強 ostinato；允許外來調性但只此一級 |
+| 安息 | 營火、龍巢、閱讀 | 營火、龍巢、閱讀 | 回 D 小調放慢（54–72）、魯特琴／豎琴、動機變奏如回憶 |
+
+弧線原則：**離開 road 越遠，情緒越重；回來時動機頭 A–D–F 必須能接回**。
+整路歡樂的候選（純大調慶典感用在挑戰位置）在此標準下降級。
+
+### 每位置 3 候選（依 road 相容度排序）
+
+調性／速度為第六節量測值（約值，modal 近似）；原創曲為樂譜定值。
+
+| 位置（情緒級） | #1 | #2 | #3 |
+|---|---|---|---|
+| 主曲/大地圖（希望） | **road 原曲重編曲**（自有）：D Dorian 80 本人，動機即身分 | road VSCO 取樣全譜版（自有）：同譜真樂器，待死氣沉沉對策驗收 | Arbeau Pavane 公版自演：D 小調約72，同主音騎士帕凡，作變奏／備援 |
+| 城鎮（希望） | Village Consort CC BY 4.0：**D 大調**約96，同主音小轉大＝抵達的暖 | 原創 town〈石橋邊的窗〉：G Mixolydian 98，同集合，3/4 搖晃對比 | Market Day CC0：F 大調約76，F 是 road 的 III 級，關係大調側 |
+| 閱讀/書庫（安息） | 原創 quiet〈燭下抄本〉：F Lydian 54，同集合 III 側，最慢最靜 | Suonatore di Liuto CC BY 4.0：A 小調魯特琴，A 是 road 屬音側 | Dowland Lachrimae 公版自演：A 小調，淚滴動機與 road 動機可對位 |
+| 戰鬥（挑戰） | 原創 battle〈喚名〉：**A Dorian 124**，同集合、屬音側加速，挑戰不換世界 | Medieval: Battle CC0：約 C 大調/A 小調 104，同集合近似，成品即戰 | La bataille 公版自演：D 大調約118，同主音，號角可吹 road 動機 |
+| Boss（壓迫） | 原創 boss〈霧將軍〉：**E Phrygian 132**，同集合但 F→E 半音擠壓＝霧的壓迫 | Grieg 山魔王公版自演：移 **D 小調**，同主音漸強 ostinato，詼諧不恐怖 | Five Armies CC BY 4.0：F 大調帶 B♭，外來音＝外來大軍，只許壓迫級用 |
+| 港口（挑戰） | Port Horizon CC BY 4.0：**D 大調約72**，同主音、速度貼近 80，遠行出發 | Dowland Come Again 公版自演：G 大調，G 是 road 的 IV 級和弦 | Drunken Sailor CC0：A 小調屬音側；FM 音色風險，附 MIDI 可重演植動機 |
+| 雪山（挑戰） | Snowland Town CC-BY 3.0：**D 大調**約86，同主音的冷亮（F♯/C♯ 為雪光代價） | Vivaldi 冬 Largo 公版自演：移 D，撥奏如雪落，動機可慢速植入 | Frost Waltz CC BY 4.0：C 小調/E♭ 大調離集合最遠＋Celesta，road 軸下墊底 |
+| 夜晚營火（安息） | Folk Round CC BY 4.0：**D 小調**約99，同主音，road 的營火版親戚 | Bard's Tale CC0：A 大調約108，屬音轉大調的說書暖意，附 loop | Brahms 搖籃曲公版自演：G 大調 IV 側，幼龍睡前 |
+| 節慶（希望高點） | King's Feast CC0：G 小調約72，速度貼 road、宴席仍帶小調重量 | Enchanted Festival CC-BY 3.0：C 大調，C 是 road 的 VII 級，同集合 | Praetorius Bransle Gay 公版自演：G 大調 IV 側，圓舞可植動機 |
+| 龍巢（安息） | Angevin CC BY 4.0：**D 小調**約68，同主音放慢＝回家 | Machaut Kyrie 公版自演：D 小調等節奏，動機作 drone 莊嚴 | Dragon and Toast CC BY 4.0：B♭ 大調離軸，僅作幼龍日常可愛對比 |
+| 演奏廳（希望） | 雙豎琴 Canon CC BY 4.0：**D 大調**約86，同主音招牌曲 | Pachelbel Canon 公版自演：D 大調，**road 動機可作卡農聲部植入** | Teller of the Tales CC BY 4.0：A 小調屬音側吟遊詩人 |
+
+授權皆為 Apache 2.0 相容組（CC0／CC BY／公版自演／自有原創），
+排除項同第五節。CC BY 逐首署名義務不變。
+
+### road 動機植入（哪些位置適合）
+
+動機頭 A–D–F 只有三個音、節奏可拉可縮，植入成本低。**適合植入的是
+自演／原創位置**（成品曲改不了本體，只能在轉場疊 sting）：
+
+- **戰鬥 La bataille／原創 battle 重編**：號角或撥弦把 A–D–F 加速成衝鋒句，
+  玩家聽見「大道主題在打仗」。
+- **Boss 山魔王／原創 boss 重編**：動機低音 ostinato 扭曲版（A–D–F 壓成
+  半音鄰音），霧在模仿主題——壓迫感來自熟悉旋律被污染。
+- **雪山 Vivaldi Largo**：動機慢速高音泛音，如遠處大道回聲。
+- **龍巢 Machaut Kyrie**：動機作低音 drone 長音，家與出發同源。
+- **演奏廳 Pachelbel Canon**：動機作第四卡農聲部，演奏廳的招牌彩蛋。
+- **營火／閱讀自演版**：動機搖籃曲化／魯特琴變奏，安息級的回憶。
+- **成品曲位置**（Village Consort、Medieval: Battle、Folk Round 等）：
+  不改曲，轉場時疊 2 秒圓號／木笛 sting 吹 A–D–F 作聲音商標，
+  crossfade 對齊小節線（手法同第六節）。
+
+### 轉場試聽
+
+主人本機 `music-preview/cohesion-road.mp3`（73 秒，-14.8 LUFS）：
+**road 原曲 20 秒 →（3 秒 crossfade）Village Consort 20 秒 →
+（2 秒）Medieval: Battle 20 秒 →（2 秒）Grieg 山魔王自演 20 秒**。
+刻意用外來候選（非原創 town/battle/boss）驗證：road 本人當軸時，
+D 大調城鎮的抬升、CC0 戰鬥的加速、山魔王漸強的壓迫，
+情緒弧線是否成立而不突兀。試聽不進 repo。
+
+### 推薦組合（待主人裁決）
+
+**road 原曲為軸＋原創曲守挑戰/壓迫/安息核心**（battle/boss/quiet 本就
+同集合，辨識度與弧線最完整），**外來候選補原創沒有的位置**：
+城鎮 Village Consort（或原創 town 二選一）、港口 Port Horizon、
+雪山 Snowland Town、營火 Folk Round、節慶 King's Feast、
+龍巢 Angevin、演奏廳雙豎琴 Canon。公版自演留作動機植入的
+儀式位置（龍巢 Kyrie、演奏廳 Canon 彩蛋、boss 山魔王替代）。
+這樣整路聽得見同一條大道：希望是它、挑戰是它加速、壓迫是它被霧扭曲、
+安息是它放慢回家。
