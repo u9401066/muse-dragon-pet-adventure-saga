@@ -1,0 +1,145 @@
+diff --git a/src/ui/road/paint.ts b/src/ui/road/paint.ts
+index 14d1e6b9..620699ab 100644
+--- a/src/ui/road/paint.ts
++++ b/src/ui/road/paint.ts
+@@ -1,3 +1,4 @@
++import { apprenticeRoad } from '../../../assets/map/party/apprentice.ts';
+ import { drawRoadFrame } from '../../../assets/map/party/frames/play.ts';
+ /** 長路的一格畫面：地貌、驛站、路口、霧與隊伍。純繪圖，不改進度 */
+ import type { RoadLight } from '../../../assets/map/daylight/road.ts';
+@@ -108,6 +109,7 @@ export function paintRoad(g: Paint, t: Trek, art: Art, view: { width: number; he
+     const glide = pet && advance && shape ? shape.flight * (9 + step * 4) : 0;
+     shade(g, u, v, !pet ? 13 : look.pet === 'juvenile' ? 17 : 9);
+     g.save(); g.translate(u, v - glide); g.scale(look.flip && level ? -1 : 1, 1);
++    if (advance && hero && apprenticeRoad(g, img, look.face, look.gone, scale)) { g.restore(); return; }
+     if (advance && geared && (!pet || shape?.stride) &&
+         drawRoadFrame(g,img,look.gone*(pet ? shape!.stride : 1),pet ? 26 : 50,scale)) {
+       g.restore(); return;
+diff --git a/src/ui/thumb.ts b/src/ui/thumb.ts
+index dac5b42d..1e754c06 100644
+--- a/src/ui/thumb.ts
++++ b/src/ui/thumb.ts
+@@ -38,7 +38,11 @@ export function vector(x: number, y: number): { x: number; y: number } {
+ export function push(g: Grip, { w, h }: Box): { x: number; y: number } {
+   if (!g.live) return { x: 0, y: 0 };
+   const part = (d: number, from: number, full: number) => d / Math.min(REACH, Math.max(EDGE, d < 0 ? from : full - from));
+-  return vector(part(g.at[0] - g.core[0], g.core[0], w), part(g.at[1] - g.core[1], g.core[1], h));
++  const v = vector(part(g.at[0] - g.core[0], g.core[0], w), part(g.at[1] - g.core[1], g.core[1], h));
++  // 拇指直推時容許約六度誤差，再漸進接回斜走；不干涉鍵盤、點地或帶路。
++  if (!v.y || Math.abs(v.x) >= Math.abs(v.y) * .25) return v;
++  const k = Math.max(0, (Math.abs(v.x / v.y) - .1) / .15);
++  return { x: k ? v.x * k : 0, y: v.y };
+ }
+ const tuck = (v: number, full: number) => (full < RIM * 2 ? full / 2 : Math.min(Math.max(v, RIM), full - RIM));
+ /** 底盤畫在哪裡：靠近邊緣時往內推。只影響畫面，不會讓主角自己走起來 */
+diff --git a/src/ui/world/KingdomScene.ts b/src/ui/world/KingdomScene.ts
+index aa93fdd8..282d3787 100644
+--- a/src/ui/world/KingdomScene.ts
++++ b/src/ui/world/KingdomScene.ts
+@@ -164,7 +164,7 @@ export class KingdomScene extends Phaser.Scene {
+     this.daylight.update(delta, this.party, hold.on);
+     const ground = realm.ground(p.x, p.y), sea = ground === 'b';
+     this.groundTrail?.update(this.party.x, this.party.y, ground, dt);
+-    if (!sea && (this.stepped += went * S) > CYCLE.hero / 2) { this.stepped = 0; emit('step', ground === '=' ? 'stone' : 'grass'); }
++    if (!sea && (this.stepped += went * S) > CYCLE.hero / 2) { this.stepped %= CYCLE.hero / 2; emit('step', ground === '=' ? 'stone' : 'grass'); }
+     if (sea && (this.boat.texture.key === 'boat' || Math.hypot(go.x, go.y) > 0.1)) {
+       const side = Math.abs(go.x) >= Math.abs(go.y), art = `life-boat-${side ? 'side' : go.y > 0 ? 'front' : 'back'}`;
+       if (this.textures.exists(art)) { this.boat.setTexture(art).setFlipX(side && go.x < 0); this.boat.setScale(104 / this.boat.width); }
+diff --git a/src/ui/world/ZoneScene.ts b/src/ui/world/ZoneScene.ts
+index 4a2ef89f..36eb68db 100644
+--- a/src/ui/world/ZoneScene.ts
++++ b/src/ui/world/ZoneScene.ts
+@@ -198,7 +198,7 @@ export class ZoneScene extends Phaser.Scene {
+     }
+     this.clearAir = undefined;
+     this.streetAir(lights, W, H);
+-    this.daylight = room ? null : new Outdoors(this, data.still, this.party, lights);
++    this.daylight = room ? null : new Outdoors(this, data.still, this.party, lights, map.id);
+     this.frame(W, H, !!room);
+     if (room) mountRoom(this, map, room, dpr, HUD_TOP, below());
+     else if (this.daylight) this.daylight.setHorizon(mountVista(this, map, dpr, props));
+@@ -730,7 +730,7 @@ export class ZoneScene extends Phaser.Scene {
+       }
+     } else if (this.nudge && !this.crowded(p.x, p.y)) this.nudge = 0;
+     this.stride += Math.hypot(p.x - party.x, p.y - party.y);
+-    if (this.stride > CYCLE.hero / 2) { this.stride = 0; emit('step', this.sole(p.x, p.y)); }
++    if (this.stride > CYCLE.hero / 2) { this.stride %= CYCLE.hero / 2; emit('step', this.sole(p.x, p.y)); }
+     party.moveTo(p.x, p.y, dt, held);
+     this.groundTrail?.update(p.x, p.y, '', dt);
+     this.torch?.setPosition(p.x, p.y - 26);
+diff --git a/src/ui/world/gait.ts b/src/ui/world/gait.ts
+index fc4fce49..6616a87e 100644
+--- a/src/ui/world/gait.ts
++++ b/src/ui/world/gait.ts
+@@ -1,3 +1,4 @@
++import { apprenticeFrames } from '../../../assets/map/party/apprentice.ts';
+ import { drawnFrames } from '../../../assets/map/party/frames/play.ts';
+ import { dragonStep } from '../../../assets/map/party/march.ts';
+ /**
+@@ -65,6 +66,7 @@ export function strides(textures: Phaser.Textures.TextureManager, key: string):
+   }
+   const name = `${key}~walk`;
+   if (textures.exists(name)) return name;
++  if (/^player(?:-side|-back)?$/.test(key) && textures.exists(key)) return apprenticeFrames(textures, key, name) ?? null;
+   const actor = key.replace(/^party-.*-(dragon|juvenile|sylvie)(?=-side$|-back$|$)/, '$1').replace(/-(side|back)$/, '');
+   if (!canStride(actor) || !textures.exists(key)) return null;
+   const src = textures.get(key).getSourceImage() as HTMLImageElement, W = src.width, H = src.height, side = key.endsWith('-side');
+@@ -81,7 +83,9 @@ export function strides(textures: Phaser.Textures.TextureManager, key: string):
+     else (side ? drawSide : drawFront)(g, src, b, build, pose(i));
+     g.restore();
+   }
+-  const tex = textures.addCanvas(name, el)!;
++  const tex = textures.create(name, el);
++  if (!tex) return null;
++  tex.add('__BASE', 0, 0, 0, el.width, el.height);
+   // 格子裡只存身體附近的像素，但對齊方式和原圖完全一樣
+   for (let i = 0; i < FRAMES; i++) tex.add(i, 0, (i % columns) * fw, Math.floor(i / columns) * fh, fw, fh)!.setTrim(W, H, b.x - PAD, b.y - PAD / 2, fw, fh);
+   return name;
+diff --git a/src/ui/world/walker.ts b/src/ui/world/walker.ts
+index 5d17c480..4d104100 100644
+--- a/src/ui/world/walker.ts
++++ b/src/ui/world/walker.ts
+@@ -1,3 +1,4 @@
++import { childFrame, stride as childStride } from '../../../assets/map/party/apprentice.ts';
+ import { foot } from '../../../assets/map/party/appearance.ts';
+ import { groundOrigin } from '../../../assets/map/party/march.ts';
+ import { Mist } from '../../../assets/map/atlas/Mist.ts';
+@@ -34,7 +35,7 @@ export class Pace {
+ }
+
+ /** 走完左右各一步的長度（畫面單位），幼龍的步子比較碎 */
+-export const CYCLE = { hero: 62, guide: 50, dragon: 26, folk: 46 } as const;
++export const CYCLE = { hero: childStride, guide: 50, dragon: 26, folk: 46 } as const;
+
+ /** 正式立牌保留彼此的身高差；墨線小人一律同高 */
+ export const stature = (img: Phaser.GameObjects.Image, who: string, size: number): number => (SHEETS[who] ? figureScale(who) * (size / 64) : size / img.height);
+@@ -114,7 +115,7 @@ export class Party {
+     this.x = x; this.y = y;
+     if (moved > 0.05) {
+       this.went += moved; this.rest = 0; this.toward = [dx, dy];
+-      face(this.hero, 'player', dx, dy, this.still ? undefined : frameAt(this.went, CYCLE.hero));
++      face(this.hero, 'player', dx, dy, this.still ? undefined : childFrame(this.went));
+       const last = this.trail.at(-1);
+       if (!last || Math.hypot(last.x - x, last.y - y) > 4) this.trail.push({ x, y });
+       if (this.trail.length > 17 + extra * 2) this.trail.shift();
+diff --git a/tests/walk.smoke.ts b/tests/walk.smoke.ts
+index 43ffa7b1..95abd1f1 100644
+--- a/tests/walk.smoke.ts
++++ b/tests/walk.smoke.ts
+@@ -5,6 +5,16 @@ import { BRIEF, DEAD, hub, linger, press, push, REACH, RIM, SLOP, slide, tapped,
+
+ const box = { w: 360, h: 574 };
+ describe('浮動搖桿', () => {
++  test('直走手指偏三點仍然直走，明確推斜線照常轉向', () => {
++    const move = (dx: number, dy: number) => push(slide(press(1, [180, 300], 0), [180 + dx, 300 + dy]), box);
++    for (const y of [-35,35]) {
++      expect(move(3,y)).toEqual(move(0,y));
++      expect(move(-3,y).x).toBe(0);
++      expect(move(5,y).x).toBeGreaterThan(0);
++      expect(move(5,y).x).toBeLessThan(move(10,y).x);
++      expect(move(10,y)).toEqual(vector(10 / REACH, y / REACH));
++    }
++  });
+   test('點一下不算推；拖遠了或按久了才算', () => {
+     const g = press(1, [180, 300], 0), near = slide(g, [180 + SLOP, 300]), far = slide(g, [180 + SLOP + 1, 300]);
+     expect([near.live, tapped(near, 100), push(near, box)]).toEqual([false, true, { x: 0, y: 0 }]);
