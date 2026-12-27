@@ -1,10 +1,11 @@
 /** 畫面之間怎麼接：目前蓋在地圖上的是哪一張面板，以及一場戰鬥的來歷 */
 import type { Encounter } from '../../assets/battle/encounters/road.ts';
-import type { Question, StoryNode, Zone, ZoneObject } from '../content/schema.ts';
+import type { Foe, Question, StoryNode, Zone, ZoneObject } from '../content/schema.ts';
 import { BREATH, type Breath } from '../engine/breath.ts';
 import type { Start } from '../engine/duel.ts';
 import type { Part } from '../engine/quest.ts';
 import type { SurveyQuestion } from '../engine/survey.ts';
+import { levelOf, rivalAt } from '../engine/growth.ts';
 import { LAYERS } from '../engine/hearts.ts';
 import type { GameAction, Gains } from '../save/actions.ts';
 import type { DragonStage, SaveData } from '../save/types.ts';
@@ -18,7 +19,7 @@ export type Overlay =
   | { kind: 'story'; script: string; /** 這是第幾段；走完時只記這一段 */ beat?: number; at: string; until?: string | undefined; /** 走完以後再走一次：走完以前世界照舊 */ again?: true | undefined }
   | { kind: 'talk'; o: ZoneObject; line: number; /** 見面先說的一句 */ hello?: string | undefined }
   | { kind: 'ask'; o: ZoneObject }
-  | { kind: 'battle'; fight: Fight; start: Start; /** 第幾次開打，重來時整個畫面換新的 */ run: number }
+  | { kind: 'battle'; fight: Fight; /** 開打那一刻定下來的對手；打到一半升級也不會變 */ foe: Foe; start: Start; /** 第幾次開打，重來時整個畫面換新的 */ run: number }
   | { kind: 'camp'; fight: Fight; missed: Question[] }
   | { kind: 'road'; encounter: Encounter }
   | { kind: 'survey'; q: SurveyQuestion; picked: number[]; place: string }
@@ -27,14 +28,12 @@ export type Overlay =
   | { kind: 'part'; part: Part } | { kind: 'closed'; zone: Zone } | { kind: 'wayside'; id: string } | { kind: 'plot' } | { kind: 'stone' } | { kind: 'chore'; on: string }
   | { kind: 'shop'; id: string } | { kind: 'forge' } | { kind: 'dictation'; script: string; /** 從手札進來的，聽完回手札 */ back?: Tab } | { kind: 'bag' } | { /** 四組分頁的面板 */ kind: 'panel'; tab: Tab; /** 剛換好樣子，龍巢先說的一句話 */ say?: string } | { kind: 'recap' } | { kind: 'practice' } | { /** 電子小說；back 是從哪一頁翻開的 */ kind: 'novel'; back?: Tab } | { kind: 'posts' } | { kind: 'again'; script: string };
 
-/** 對手跟著龍一起變壯，[第一次遇到, 找回名字以後再來練習]。只加血量，不加攻擊；模擬過，龍越大還是越好打（docs/growth.md） */
-export const GROWN: Record<DragonStage, readonly [number, number]> = { egg: [1, 1], hatchling: [1, 1], juvenile: [1, 1.75], young: [1.5, 3], adult: [2, 4.5], ancient: [2.5, 5.5] };
-export const rival = (f: Fight, save: SaveData) => {
+/** 對手跟著龍一起變壯（倍數在 src/engine/growth.ts 的 RIVAL）。試煉與解咒不跟著長 */
+export const rival = (f: Fight, save: SaveData): Foe => {
   if (f.heart) return heartFoe(f.heart.breath, f.heart.layer, f.heart.won);
   if (f.curse) return curseFoe(f.curse);
-  const foe = foeById(f.foe);
-  const { level, share, verse } = f.tune ?? {};
-  return { ...foe, level: level ?? foe.level, inscription: verse ?? foe.inscription, hp: Math.max(1, Math.round((share ?? 1) * foe.hp * GROWN[save.dragon.stage][!f.tune && save.progress.restored.includes(f.foe) ? 1 : 0])) };
+  const foe = foeById(f.foe), { level, share, verse } = f.tune ?? {}, grown = rivalAt(levelOf(save.dragon.xp), save.dragon.stage, save.progress.losses[against(f)]?.times);
+  return { ...foe, level: level ?? foe.level, inscription: verse ?? foe.inscription, hp: Math.max(1, Math.round((share ?? 1) * (foe.hp + grown.hp))), power: Math.round(foe.power * grown.power) };
 };
 /** 解咒與試煉：借用失名者的樣子，不算在圖鑑裡 */
 export const rite = (f: Fight) => (f.heart ? 'heart' as const : f.curse ? 'curse' as const : undefined);
@@ -60,10 +59,10 @@ export function nextOf(f: Fight, how: Close, saved: boolean): Next {
   if (f.heart) return { to: 'hearts', at: f.heart.breath, won: won && f.heart.layer === LAYERS - 1 };
   return { to: f.curse ? 'bag' : 'map' };
 }
-/** 打完（不論輸贏）要記的事：用掉帶上場的餘燼；輸了記一次，已經復名的夥伴陪練不算。打到一半離開不會走到這裡 */
+/** 打完（不論輸贏）要記的事：用掉帶上場的餘燼；輸了記一次，已經復名的夥伴陪練不算（故事裡再遇到的要算，下一次才會好打一點）。打到一半離開不會走到這裡 */
 export const billOf = (f: Fight, won: boolean, { ember, restored, back }: { ember: boolean; restored: readonly string[]; /** 念回的真名比例 */ back: number }): GameAction[] => [
   ...(ember ? [{ type: 'kindle' } as const] : []),
-  ...(!won && (rite(f) || !restored.includes(f.foe)) ? [{ type: 'lose', foe: against(f), back } as const] : []),
+  ...(!won && (rite(f) || f.script || !restored.includes(f.foe)) ? [{ type: 'lose', foe: against(f), back } as const] : []),
 ];
 /** 贏的那一刻記下的戰果 */
 export const prizeOf = (f: Fight): GameAction =>

@@ -18,7 +18,7 @@ import { BREATH_BASE, breathBase, breathDamage, slashDamage } from '../src/engin
 import { bareSlots, defaultSave } from '../src/save/types.ts';
 import type { Foe } from '../src/content/schema.ts';
 import { BREATHS, breathOf, type Breath } from '../src/engine/breath.ts';
-import { GROWN } from '../src/ui/flow.ts';
+import { rivalAt } from '../src/engine/growth.ts';
 import { wardFrame } from '../assets/battle/ward.ts';
 import { HIT_MATERIALS } from '../assets/battle/impact.ts';
 import { FINALE, GATE, GUARD, REGALIA, regaliaGuard, regaliaState } from '../assets/battle/worn/regalia.ts';
@@ -625,18 +625,29 @@ describe('龍的法術', () => {
   });
 });
 
-test('對手跟著龍長：第一次遇到長得慢，再來練習長得快；普通孩子每個階段都好打，也不會一口結束', () => {
+// 裝備照 docs/pace.md 裡孩子走到那個階段時真的有的加成；法術只算學了第一格，比真的保守
+test('對手跟著龍長：血量和攻擊一起長；普通孩子每個階段都好打，也不會一口結束；什麼都沒穿，輸兩次以後也打得贏', () => {
   const foes = foeFileSchema.parse(JSON.parse(readFileSync(`${import.meta.dir}/../src/content/foes.json`, 'utf8'))).foes, kid = KIDS[1]!;
-  const at = { juvenile: [16, 6, 1], young: [32, 11, 2], adult: [62, 17, 3], ancient: [85, 22, 5] } as const;
-  for (const [stage, [level, sylvieLevel, kinds]] of Object.entries(at)) {
-    const s = stage as keyof typeof at, go = (perks: typeof NO_PERKS) => foes.map((f) => {
-      const own = [breathOf(f.kind), ...BREATHS.filter((b) => b !== breathOf(f.kind))].slice(0, kinds);
-      return measure({ ...f, hp: Math.round(f.hp * GROWN[s][1]) }, { ...NEW_TEAM, stage: s, level, sylvieLevel, mastery: 60, attuned: own, arts: BREATHS.map((b) => `${b}-1`), perks }, kid, 40);
-    }), runs = go({ ...NO_PERKS, slash: 0.15, breath: 0.08, stars: 1 }), bare = go(NO_PERKS);
+  const at = { juvenile: [16, 6, 1, 0.15, 0.08, 0.15], young: [32, 11, 2, 0.32, 0.14, 0.35], adult: [50, 15, 3, 0.36, 0.26, 0.35], ancient: [62, 19, 5, 0.4, 0.26, 0.35] } as const;
+  for (const [stage, [level, sylvieLevel, kinds, slash, breath, guard]] of Object.entries(at)) {
+    const s = stage as keyof typeof at, bites: number[] = [], go = (perks: typeof NO_PERKS, lost = 0) => foes.map((f) => {
+      const grown = rivalAt(level, s, lost);
+      const own = [breathOf(f.kind), ...BREATHS.filter((b) => b !== breathOf(f.kind))].slice(0, kinds), foe = { ...f, hp: Math.round(f.hp + grown.hp), power: Math.round(f.power * grown.power) };
+      const team: Team = { ...NEW_TEAM, stage: s, level, sylvieLevel, mastery: 60, attuned: own, arts: BREATHS.map((b) => `${b}-1`), perks };
+      bites.push(cast({ ...newDuel(1e6, team), stars: 5 }, 'breath', foe).dealt / foe.hp);
+      return measure(foe, team, kid, 40);
+    }), runs = go({ ...NO_PERKS, slash, breath, guard, stars: 1 }), most = Math.max(...bites), bare = go(NO_PERKS, 2);
     const mean = (k: 'win' | 'asked') => runs.reduce((n, r) => n + r[k], 0) / runs.length;
-    expect(mean('win')).toBeGreaterThan(0.9); expect(bare.reduce((n, r) => n + r.win, 0) / bare.length).toBeGreaterThan(0.75); expect(mean('asked')).toBeGreaterThan(4.5); expect(mean('asked')).toBeLessThan(10);
-    expect(GROWN[s][0]).toBeLessThan(GROWN[s][1]);
+    expect(mean('win')).toBeGreaterThan(0.85); expect(bare.reduce((n, r) => n + r.win, 0) / bare.length).toBeGreaterThan(0.9); expect(mean('asked')).toBeGreaterThan(4); expect(mean('asked')).toBeLessThan(10);
+    expect(most).toBeLessThan(0.8);
   }
+});
+test('輸過以後，長出來的部分先剩一半，再剩四分之一；小龍還小的時候沒有長', () => {
+  const full = rivalAt(50, 'adult'), once = rivalAt(50, 'adult', 1), more = rivalAt(50, 'adult', 2);
+  expect([once.hp, more.hp, rivalAt(50, 'adult', 9).hp]).toEqual([full.hp / 2, full.hp / 4, full.hp / 4]);
+  expect(once.power - 1).toBeCloseTo((full.power - 1) / 2); expect(more.power - 1).toBeCloseTo((full.power - 1) / 4);
+  for (const lost of [0, 1, 5]) expect(rivalAt(10, 'juvenile', lost)).toEqual({ hp: 0, power: 1 });
+  for (let l = 11; l <= 90; l++) expect(rivalAt(l, 'young').hp).toBeGreaterThan(rivalAt(l - 1, 'young').hp);
 });
 
 test('邊界：五種龍息和合擊跳幀時不補發舊粒子，收招不留刻紋和飛屑', () => {

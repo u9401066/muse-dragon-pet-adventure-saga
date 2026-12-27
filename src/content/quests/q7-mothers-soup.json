@@ -1,0 +1,456 @@
+{
+  "questId": "q7-mothers-soup",
+  "title": "希爾薇學煮媽媽的湯",
+  "curriculum": [
+    "數 N-7-9",
+    "綜 家 Ab-IV-1",
+    "國 Ad-IV-2"
+  ],
+  "grade": 7,
+  "thread": "companion",
+  "status": "published",
+  "zone": "everlight-tower",
+  "giver": "希爾薇",
+  "note": "希爾薇煮了六個星期三的湯，想煮出媽媽的味道。汀娜每次都說，還差一點。差哪一點，她也說不上來。",
+  "needs": [
+    "done:m7-house-to-house"
+  ],
+  "cast": {
+    "sylvie": "希爾薇",
+    "granny-ink": "汀娜",
+    "isolde": "伊索德",
+    "dragon": "小龍"
+  },
+  "beats": [
+    {
+      "object": "sylvie-tower",
+      "at": "a01",
+      "until": "b01",
+      "objective": "五月二十二日傍晚，希爾薇坐在塔門裡面，看幾張油油的紙。過去坐在她旁邊"
+    },
+    {
+      "object": "tina-errand",
+      "at": "b01",
+      "until": "c01",
+      "objective": "二十五日，汀娜和伊索德下坡來買線，在麵包店前面歇腳。去問問那鍋湯"
+    },
+    {
+      "object": "sylvie-tower",
+      "at": "c01",
+      "objective": "二十七日，星期三。跟希爾薇上北坡，煮第七鍋"
+    }
+  ],
+  "adds": [
+    {
+      "id": "tina-errand",
+      "kind": "npc",
+      "sprite": "granny-ink",
+      "name": "汀娜",
+      "at": [
+        4,
+        17
+      ],
+      "talk": [
+        "「線要買白的。」汀娜說，「上次她買了灰的，她說那是白的。」伊索德在旁邊說，那就是白的。"
+      ],
+      "when": "before"
+    }
+  ],
+  "changes": [
+    {
+      "object": "sylvie-tower",
+      "ending": "jar-written",
+      "talk": [
+        "「第七罐寫了五個字，字還是我自己想的。」希爾薇把一個空罐子擦乾，「汀娜說最後一筆飛出去了。我說，那是蒸氣。」",
+        "「下個星期三你來，你包被子，我看著。」她說，「角要塞緊。漏風，就要重來。」"
+      ]
+    },
+    {
+      "object": "sylvie-tower",
+      "ending": "jar-blank",
+      "talk": [
+        "「第七罐我沒有寫。」希爾薇把一個空罐子擦乾，「隔壁的小孩昨天來問，為什麼這一罐沒有字。我叫他進來坐，坐到蓋子可以開。」",
+        "「下個星期三你來，你包被子，我看著。」她說，「角要塞緊。漏風，就要重來。」"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "關了火，湯還在煮",
+    "kind": "life",
+    "text": "希爾薇那一鍋，後半段沒有用火，是包在被子裡熟的。一百多年前，歐洲有人把滾過的湯鍋放進塞滿乾草的木箱，蓋緊，就去做別的事，回來湯已經好了。這種箱子叫「乾草箱」。第二次世界大戰的時候，英國燃料不夠，還鼓勵大家這樣煮。鍋子的熱跑不掉，裡面就會自己繼續煮。現在臺灣很多人家裡有燜燒鍋，道理是一樣的。伊索德買的蘿蔔，臺語叫「菜頭」，聽起來像「彩頭」，過年煮一鍋，就說是討個好彩頭。你可以問問家裡會煮湯的人，你們那一鍋是一直用小火煮，還是關了火再燜。滾燙的鍋子很重，要包、要搬，都一定要大人來。",
+    "sketch": [
+      "乾草箱",
+      "燜燒鍋",
+      "菜頭",
+      "關火再燜"
+    ],
+    "sources": [
+      "https://www.nal.usda.gov/collections/stories/fireless-cooker",
+      "https://museum.wales/collections/online/object/428ef6f9-cab7-3401-a391-a76b7b2ae8a6",
+      "https://supertaste.tvbs.com.tw/food/340668"
+    ]
+  },
+  "startNode": "a01",
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "五月二十二日傍晚，希爾薇坐在塔門裡面的樓梯上，膝蓋上攤著六張油油的紙，有一張的角還黏著一小片蔥。她把第三張和第四張對調，看一看，又換回來。小龍聞了聞，說這幾張可以吃。",
+      "en": "On the evening of May twenty-second, Sylvie is sitting on the stairs inside the tower with six oily pieces of paper. There's a bit of onion on one corner.",
+      "listen": "oily",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "你來得正好。你幫我看，我在這六張裡面找一樣東西，找了兩天了。",
+      "en": "Good, you're here. I'm looking for something in these six papers. I've been looking for two days.",
+      "listen": "looking",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "她說四月的時候，汀娜喝著湯，忽然說了一句，這個有一點像薇妮的。只有一點像。希爾薇問還差什麼，汀娜想了整個晚上，說，一把這個，一點那個。四月中起，每個星期三她都煮一鍋，煮了六鍋。",
+      "en": "In April Tina said the soup was a little like Vinnie's. Only a little. So every Wednesday Sylvie cooked a new pot. She's cooked six.",
+      "listen": "Wednesday",
+      "next": "t0"
+    },
+    "t0": {
+      "type": "tale",
+      "title": "一把這個，一點那個",
+      "text": "「一把。」汀娜那天說，把手張開給希爾薇看，「就是這樣，一把。」\n\n汀娜的手很小，手指彎彎的，小指上綁著一條線，線的另一頭是她的筆。希爾薇也把手張開，放在旁邊比，她拿了十幾年的劍，手掌比汀娜的寬了快一半。\n\n「所以是妳的一把，還是我的一把？」希爾薇問。\n\n「薇妮的一把。」\n\n「她的手多大？」\n\n汀娜把希爾薇的手拉過來，跟自己的疊在一起，想了想，又放開。「比我大，比妳小。」她說。\n\n伊索德在旁邊出主意，她說拿碗量，不要拿手量。她煮了一輩子的飯，就是吃了一把的虧。她婆婆從前教她做饅頭，說麵粉三把，她照做，做出來的東西可以拿去釘釘子。後來她才知道，她婆婆抓一把，漏掉半把。\n\n「那一點呢？」希爾薇拿著紙，還在寫，「一點那個，那個是什麼？」\n\n「就是最後那個啊。」\n\n「鹽？」\n\n「鹽是賀伯放的。」汀娜說，她有一點急了，手在桌上摸來摸去，好像那樣東西剛剛還在這裡，「不是放進去的。是……薇妮都會……」\n\n她沒有說下去。爐子上的水滾了，蓋子噠噠噠地跳。希爾薇把火撥小，走回來，在她旁邊坐下，把筆放下，不寫了。\n\n「沒有關係。」希爾薇說，「我們一鍋一鍋來。妳喝，妳說像不像，就好。」\n\n「要是我一直說不像呢？」\n\n「那就很多個星期三都有湯喝。」\n\n伊索德說，這樣她的蘿蔔要多買一點。她真的去買了，扛回來一整袋。那是四月八日，從那天起，她們家的床底下都是蘿蔔。",
+      "next": "p1"
+    },
+    "p1": {
+      "type": "passage",
+      "title": "六鍋湯",
+      "text": "（希爾薇記。後面引號裡的，是汀娜喝完說的。）\n\n汀娜說，薇妮的鍋子不大，一鍋八碗水，蘿蔔三條。伊索德的鍋子大，一鍋十二碗水。\n\n【第一鍋，四月十五日】\n水十二碗，蘿蔔三條，骨頭兩根。火一樣是嘟，嘟，嘟。燒完一支短蠟燭就關火。\n「這是熱水。」\n（我問她要什麼，她說一把這個，一點那個。我記下來了，沒有用。）\n【第二鍋，四月二十二日】\n水十二碗，蘿蔔三條，骨頭四根。一支短蠟燭。\n「有湯了。不是那個。」她把碗轉了一圈，好像味道躲在碗的另一邊。\n【第三鍋，四月二十九日】\n水十二碗，蘿蔔四條半，骨頭四根，多放一把蔥。一支短蠟燭。\n「近一點了。蔥是誰放的？」\n（是小龍放的。牠說牠沒有。蔥還黏在牠鼻子上。）\n【第四鍋，五月六日】\n水十二碗，蘿蔔四條半，骨頭四根，沒有蔥。煮了兩支短蠟燭，想讓味道跑進去。\n蘿蔔夾不起來，湯變糊。\n「妳煮這個，要給沒有牙齒的人吃？」（伊索德說，她就是沒有牙齒，她喝了兩碗。）\n【第五鍋，五月十三日】\n水十二碗，蘿蔔四條半，骨頭四根，沒有蔥。一支短蠟燭。\n「湯對了。蘿蔔不對。湯是湯，蘿蔔是蘿蔔。」\n她把蘿蔔咬一半，給我看中間。中間是白的，沒有味道。我想了一個星期，還是不知道要怎麼叫它進去。\n【第六鍋，五月二十日】\n跟第五鍋一樣，多放一撮糖。\n「甜了。不是要甜。還差一點。」\n\n（有一次輪到汀娜煮，她說手痠，叫我去。那一鍋有馬鈴薯，照她平常的煮法，不算在這六鍋裡。）\n（鹽每次都一樣，最後才放，照我爸爸的手，抓了就放。這個她從來沒有嫌過，她只說太鹹，然後再盛一碗。）",
+      "questions": [
+        {
+          "id": "q7-mothers-soup-p1-1",
+          "level": "infer",
+          "prompt": "照薇妮的「八碗水，蘿蔔三條」，換成伊索德的大鍋子，蘿蔔應該放幾條？",
+          "choices": [
+            "三條",
+            "四條",
+            "四條半",
+            "六條"
+          ],
+          "answer": 2,
+          "explanation": "水從八碗變成十二碗，是原來的一倍半，蘿蔔也要一倍半，三條變成四條半。前兩鍋只放三條，味道就被水沖淡了。"
+        },
+        {
+          "id": "q7-mothers-soup-p1-2",
+          "level": "infer",
+          "prompt": "哪兩鍋放在一起比，最能看出「只換一樣東西」的結果？",
+          "choices": [
+            "第五鍋和第六鍋，只差了一撮糖",
+            "第二鍋和第三鍋，只差了一把蔥",
+            "第三鍋和第四鍋，只差了煮的時間",
+            "第四鍋和第六鍋，只差了一撮糖"
+          ],
+          "answer": 0,
+          "explanation": "第五鍋和第六鍋別的都一樣，只多一撮糖。第三鍋除了蔥，蘿蔔也變多了；第四鍋拿掉蔥，時間又加倍；第四鍋和第六鍋連時間也不一樣。"
+        },
+        {
+          "id": "q7-mothers-soup-p1-3",
+          "level": "interpret",
+          "prompt": "汀娜說「湯是湯，蘿蔔是蘿蔔」，配上她把蘿蔔咬一半給人看，她在說什麼？",
+          "choices": [
+            "湯太多，蘿蔔太少，分起來不夠吃",
+            "蘿蔔應該另外煮，不要跟湯放在一起",
+            "她喜歡喝湯，可是很不喜歡吃蘿蔔",
+            "湯的味道沒有進到蘿蔔的中間去"
+          ],
+          "answer": 3,
+          "explanation": "她給希爾薇看的是蘿蔔中間，白白的，沒有味道。湯已經對了，問題在兩樣東西還沒有變成一鍋。這也可以說明，為什麼再加糖沒有用。"
+        }
+      ],
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "希爾薇等你看完，把紙從你手上拿回去，自己先說。她說她想出了四件事，有的她很有把握。你請她一句一句說，你把紙攤在她面前，看她說的，跟她自己寫的，合不合得起來。",
+      "en": "Sylvie tells you the four things she has worked out. You spread the papers in front of her and check each one against what she wrote.",
+      "listen": "check",
+      "next": "x01"
+    },
+    "x01": {
+      "type": "testify",
+      "speaker": "sylvie",
+      "prompt": "希爾薇說了四句話。哪幾句跟她自己寫的對不起來？拿紙給她看。",
+      "claims": [
+        {
+          "text": "第一鍋和第二鍋，只差了骨頭。骨頭多，湯就有味道了。"
+        },
+        {
+          "text": "第三鍋近一點了，一定是因為有蔥。",
+          "evidence": "pot3",
+          "reply": "……那一鍋蘿蔔也變多了。兩樣一起換，我怎麼會知道是誰的關係？"
+        },
+        {
+          "text": "味道進不去，那就煮久一點，愈久愈好。",
+          "evidence": "pot4",
+          "reply": "對，那一鍋伊索德喝了兩碗，汀娜一口都沒有吃蘿蔔。久是久了，它散掉了。"
+        },
+        {
+          "text": "第五鍋的湯，料已經對了。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "pot1",
+          "title": "第一鍋",
+          "quote": "水十二碗，蘿蔔三條，骨頭兩根。"
+        },
+        {
+          "id": "pot3",
+          "title": "第三鍋",
+          "quote": "水十二碗，蘿蔔四條半，骨頭四根，多放一把蔥。"
+        },
+        {
+          "id": "pot4",
+          "title": "第四鍋",
+          "quote": "蘿蔔夾不起來，湯變糊。"
+        },
+        {
+          "id": "pot6",
+          "title": "第六鍋",
+          "quote": "「甜了。不是要甜。還差一點。」"
+        }
+      ],
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "料對了，火也對了，再煮就散掉。那還差什麼？鍋子裡已經沒有別的東西了啊。",
+      "en": "The food is right, and the fire is right. If I cook it longer, it falls apart. Then what's missing?",
+      "listen": "missing",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "你們兩個都不說話。小龍提議第七鍋放魚，第八鍋放兩條魚。希爾薇把紙摺好，放回口袋。她說汀娜不是不肯講，汀娜講過很多了，都是在做別的事的時候，講一半，伊索德應該有聽見。",
+      "en": "Tina has said a lot already, Sylvie tells you. She says it when she's busy with something else, and she never finishes. Isolde may have heard.",
+      "listen": "finishes",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "二十五日早上，兩位老人家坐在麵包店前面歇腳，中間放著一個籃子。你問汀娜，薇妮的湯最後要放什麼。汀娜張開手看了看，說，一點那個。說完她自己也搖頭。",
+      "en": "On the twenty-fifth, the two old women are resting on a bench with a basket between them. You ask what goes in last. A bit of that, says Tina. She shakes her head.",
+      "listen": "basket",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "伊索德等她轉過去挑線，才從圍裙口袋拿出一本翹了角的小本子。她說汀娜搬來以後，常常話說到一半就停住，停住的那半句，她覺得可惜，就先記起來，想等哪一天湊齊了，再還給她。",
+      "en": "Isolde takes a small notebook out of her apron. Tina often stops halfway through a sentence. Isolde writes the first half down, so she can give it back one day.",
+      "listen": "halfway",
+      "next": "p2"
+    },
+    "p2": {
+      "type": "passage",
+      "title": "汀娜說到一半的話",
+      "text": "（伊索德記。前面寫她正在做什麼，因為她都是手上有事的時候才會說。）\n\n三月四日，補襪子。\n「薇妮的湯煮好了，都不叫人吃的。她站在門口，看河。」\n三月十一日，貓跳上窗臺。\n「那隻貓很聰明，冬天不睡爐子旁邊。睡……」睡哪裡，她沒有說完。窗臺上這隻貓不是那隻貓，她看了牠很久，把自己的魚分給牠。\n三月二十五日，晒被子。\n我把被子收進來，她急著說：「輕一點，不要倒了。」被子裡什麼也沒有。她站在那裡想了很久。\n四月八日，刷鍋子。\n「她那個鍋子，外面沒有黑。我的都黑到底。她說，用不到那麼多火。」我問她是不是火開得小，她說不是小，是短。\n四月二十二日，等隔壁的小孩回來吃飯。\n「賀伯的船到了，才可以開蓋子。先開的人，洗一個月的碗。」\n我問她，那船要是晚了呢？\n「晚了更好吃。」她說，然後就笑了。她很少這樣笑，我把針放下來看她。\n五月六日，看見外面起霧。\n「船會晚。」她說。那天沒有船。她把晚餐的碗又放回架子上，我問她怎麼不吃，她說還沒有到啊。\n五月十三日，天冷，我替她鋪床，問她要不要加一條毯子。\n「小孩子有什麼好怕冷。艾薇那張床，每天天一黑就是熱的。」\n我說小孩子火氣大。她說：「不是啦。」不是什麼，她又忘了。\n五月二十日，喝第六鍋。\n她看著希爾薇把鍋子從爐子上端下來，直接放到桌上，嘴巴動了動。我想她要說話，我等著。\n她說：「這麼快。」\n\n（我不知道這些有沒有用。她說完自己都忘了，有時候還問我，妳在寫什麼？我說我在記帳。我只是覺得，不要丟掉比較好。）",
+      "questions": [
+        {
+          "id": "q7-mothers-soup-p2-1",
+          "level": "infer",
+          "prompt": "「輕一點，不要倒了」，被子裡卻什麼也沒有。跟五月十三日那一條放在一起，最可能是怎麼回事？",
+          "choices": [
+            "她把枕頭和被子弄錯了，手上拿的是枕頭",
+            "從前那家的被子裡，包過一鍋熱熱的湯",
+            "她怕被子掉到地上，要再洗一次很麻煩",
+            "有一隻貓躲在被子裡，她怕把貓摔下來"
+          ],
+          "answer": 1,
+          "explanation": "被子要輕輕拿，怕「倒了」，裡面的東西就像是有湯水的。艾薇的床天一黑就是熱的，又不是因為小孩火氣大。合在一起，那鍋湯很可能包在被子裡，放在床上。"
+        },
+        {
+          "id": "q7-mothers-soup-p2-2",
+          "level": "infer",
+          "prompt": "「晚了更好吃」這一句，可以解釋第五鍋的哪一個問題？",
+          "choices": [
+            "蘿蔔中間白白的，沒有味道",
+            "湯太鹹，汀娜每次都會嫌",
+            "十二碗水放三條蘿蔔，太淡了",
+            "骨頭只有兩根，喝起來像熱水"
+          ],
+          "answer": 0,
+          "explanation": "船晚了，湯就在被子裡多待一段時間，沒有火一直滾，蘿蔔不會散，味道卻慢慢進去。第五鍋的湯已經對了，缺的正好就是這一段。"
+        },
+        {
+          "id": "q7-mothers-soup-p2-3",
+          "level": "interpret",
+          "prompt": "五月二十日，汀娜為什麼說「這麼快」？",
+          "choices": [
+            "她覺得希爾薇煮湯的動作很熟練，很高興",
+            "她還不餓，想要晚一點再吃晚餐",
+            "她記得的那一鍋，煮好以後還要等人",
+            "她以為那天是星期二，希爾薇早來了"
+          ],
+          "answer": 2,
+          "explanation": "她看的是希爾薇把鍋子從爐子端下來，馬上放到桌上。在她記得的那個家裡，湯煮好了還不開，要等船到。她說不出少了什麼，只覺得快。"
+        },
+        {
+          "id": "q7-mothers-soup-p2-4",
+          "level": "evaluate",
+          "prompt": "伊索德把汀娜當時「正在做什麼」也寫下來，對找答案有什麼幫助？",
+          "choices": [
+            "可以證明汀娜每天都很忙，沒有時間想湯",
+            "可以看出伊索德的記性比汀娜好很多",
+            "可以讓希爾薇知道，哪一天來比較方便",
+            "可以知道是哪一樣東西，讓她想起那一段"
+          ],
+          "answer": 3,
+          "explanation": "晒被子想到「不要倒了」，刷鍋子想到鍋底不黑，等小孩想到等船。話只有半句，手上的東西補上了另外半句。要是只記話，「輕一點」就看不懂了。"
+        }
+      ],
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "你念到五月十三日，希爾薇來了，她是來幫她們提籃子的。她站在你後面聽，聽到那張床，手已經伸到籃子上，沒有提起來。小龍抬頭看她。她蹲下來，叫你從三月十一日那一條，再念一次。",
+      "en": "Sylvie has come to carry the basket. She hears you read about the warm bed, and her hand stops in the air. Read it again, she says, from March eleventh.",
+      "listen": "warm",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "貓平常睡門口，冬天才進來，睡在我的腳那邊。……我小時候上床，床都是熱的。我以為每個人的床都是這樣。",
+      "en": "In winter the cat came in and slept by my feet. When I went to bed, it was always warm. I thought it was the same for everybody.",
+      "listen": "everybody",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "二十七日，星期三。北坡的廚房很小，四個人一條龍站進去，就不能轉身了。水、蘿蔔、骨頭，每一樣都跟第五鍋一樣，沒有蔥。小龍的兩隻前腳用圍裙綁在一起，牠自己要求的。",
+      "en": "On Wednesday four people and a dragon squeeze into Isolde's kitchen. Everything is the same as the fifth pot. The dragon asked you to tie its paws.",
+      "listen": "kitchen",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "一支短蠟燭燒完，希爾薇放鹽，抓了就放。她蓋好蓋子，跟伊索德一人墊一塊厚布，把鍋子抬到床上，叫你和小龍站到牆邊去。被子的四個角往上包，一層，再一層，最後用汀娜的圍巾綁緊。",
+      "en": "When the candle is finished, Sylvie adds the salt. Then she and Isolde lift the hot pot with thick cloths, while you stand back. They wrap it in the quilt on the bed.",
+      "listen": "quilt",
+      "next": "t1"
+    },
+    "t1": {
+      "type": "tale",
+      "title": "等船",
+      "text": "鍋子坐在床的正中央，包得圓滾滾的，像有人生病了在發汗。\n\n「要等多久？」你問。\n\n「等船到。」汀娜說。\n\n沒有船。北坡在城裡，離河有三條街。你去看希爾薇，等她說。她說，那就等到塔門關的鐘聲，差不多一個鐘頭。\n\n剛開始大家都站著，後來伊索德叫你們坐。椅子只有兩張，希爾薇坐在床邊的地板上，背靠著床板。她坐了一下，把手伸到被子底下摸了摸，又拿出來。\n\n「熱的。」她說。\n\n「妳小時候也這樣。」汀娜說，「一直去摸。薇妮說，手拿出來，妳是在孵蛋嗎？」\n\n「我有沒有偷開？」\n\n「有。」汀娜說，「洗了一個月的碗。」\n\n希爾薇笑了，笑到要用手背擋住嘴巴。她說她完全不記得，那一個月她是怎麼過的？汀娜說，賀伯幫她洗的，洗到薇妮發現，兩個人一起洗。\n\n小龍聽得很羨慕，牠說牠也想洗一個月的碗。伊索德說好，馬上就把圍裙拿給牠。\n\n外面有人回家了，巷子裡響著鑰匙的聲音，喊小孩的聲音，水桶放下來的聲音。你們一個一個猜那是誰。汀娜猜得最準，她搬來才三個多月，隔壁的腳步聲她都會認。只有一個人走過去，沒有人猜得出來，他的鞋子一邊重一邊輕，走到坡頂就不見了。\n\n「他晚了。」汀娜說。\n\n沒有人說要點燈。屋子裡一點一點變暗，床上那一大包東西看起來愈來愈大。被子縫裡慢慢跑出一股味道，不是煮湯的時候那種衝上來的香味，是矮矮的，沿著地板走，先走到腳，再走到鼻子。小龍的尾巴自己動了起來。\n\n希爾薇的頭靠在床沿上。你以為她睡著了，伸手去拿毯子，她眼睛沒有睜開，嘴裡說：「還沒有到。」\n\n「什麼還沒有到？」\n\n她想了一下。\n\n「不知道。」她說，「我從前好像每天都說這一句。」\n\n鐘響了。",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "希爾薇把圍巾解開，被子一層一層翻下來，鍋子還燙手，要墊著布才能碰。她沒有馬上掀蓋子，看了看汀娜。汀娜走到窗邊往外看，外面只有巷子和對面的牆。她看了一會，回過頭來。",
+      "en": "The pot is still too hot to touch. Sylvie doesn't open it. She looks at Tina, who goes to the window and looks out at the lane.",
+      "listen": "window",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "granny-ink",
+      "text": "船到了。",
+      "en": "The boat is in.",
+      "listen": "boat",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "蓋子一開，熱氣把整張床都蓋住了。蘿蔔夾起來沒有散。汀娜咬了一半，翻過來看中間，中間跟外面一樣，是淡淡的褐色。她把那一半也吃了，伸手去拿湯勺，自己盛第二碗。",
+      "en": "White steam covers the whole bed. The radish doesn't fall apart. Tina bites one piece and looks at the middle. Then she takes the ladle and fills her second bowl.",
+      "listen": "middle",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "那天她沒有說太鹹。喝到第三碗，她才說，以前那個鍋子比較小，每次都有人喝不夠。希爾薇問是誰，汀娜拿湯匙指了指她。伊索德低頭聞聞自己的被子，說今天晚上要夢到蘿蔔了。",
+      "en": "She doesn't say it's too salty. Isolde smells her quilt. Tonight, she says, I'm going to dream about radishes.",
+      "listen": "salty",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "窗臺上，六顆石頭旁邊排著六個小罐子，一鍋一個，裡面放那一鍋的紙條和一片晒乾的蘿蔔，外面寫著汀娜那天說的話。希爾薇把第七個罐子擦乾，筆拿在手上，問你要不要寫。",
+      "en": "On the windowsill there are six small jars, one for each pot. Sylvie dries the seventh jar and picks up a pen. Should we write something on it, she asks.",
+      "listen": "jars",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "寫了，別人照著做就會。不寫，他就得進來問，坐下來等。……你覺得呢？",
+      "en": "If we write it, anyone can cook it. If we don't, they have to come in, sit down and wait. What do you think?",
+      "listen": "anyone",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "choice",
+      "prompt": "罐子等著。汀娜在刮鍋底，沒有催你們。",
+      "options": [
+        {
+          "text": "寫上去：「船到了再開。」",
+          "next": "d01a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-soup-written"
+            }
+          ]
+        },
+        {
+          "text": "先空著，讓想學的人自己來問。",
+          "next": "d01b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-soup-blank"
+            }
+          ]
+        }
+      ]
+    },
+    "d01a": {
+      "type": "narration",
+      "text": "希爾薇寫了五個字，船到了再開。汀娜說最後一筆飛出去了，拿自己的筆在尾巴那裡點了一下，收住。隔壁的媽媽來還梯子，問這裡怎麼會有船？伊索德說，妳先坐，我講給妳聽。",
+      "en": "Sylvie writes, open it when the boat comes in. The woman next door reads it. What boat, she asks. Sit down, says Isolde, and I'll tell you.",
+      "listen": "comes",
+      "next": "e01"
+    },
+    "d01b": {
+      "type": "narration",
+      "text": "希爾薇把第七張紙條捲好，放進去，罐子外面什麼也沒有寫。隔天隔壁的小男孩趴在窗臺外面，把六罐都念完了，念到第七罐，念不下去。他來敲門。伊索德叫他洗手，先坐在床邊，不可以摸被子。",
+      "en": "Sylvie leaves the seventh jar blank. The next day the boy next door reads the six jars out loud. When he gets to the last one, he knocks on the door.",
+      "listen": "blank",
+      "next": "e02"
+    },
+    "e01": {
+      "type": "ending",
+      "endingId": "jar-written",
+      "title": "船到了再開",
+      "entry": "希爾薇煮了六鍋，汀娜都說還差一點。第五鍋的料已經對了，再煮蘿蔔會散，加糖只有變甜。伊索德記下汀娜說到一半的話，被子、貓、熱的床，合起來是湯煮好以後，包在艾薇的床上等船。第七鍋等了一個鐘頭，汀娜自己說，船到了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        }
+      ]
+    },
+    "e02": {
+      "type": "ending",
+      "endingId": "jar-blank",
+      "title": "第七罐沒有寫字",
+      "entry": "第七個罐子外面沒有寫字，隔壁的小孩看不懂，已經去敲門了。前面六罐都有寫，都是汀娜說的，還差一點。差的那一點，在伊索德的小本子裡，被子、貓、熱的床，湯煮好以後，包在艾薇的床上等船。希爾薇說她小時候，以為每個人的床都是熱的。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,464 @@
+{
+  "questId": "q7-comma-test",
+  "title": "小布的考卷錯在題目",
+  "curriculum": [
+    "數 A-7-1",
+    "國 Ac-IV-1"
+  ],
+  "grade": 7,
+  "thread": "daily",
+  "status": "published",
+  "zone": "everlight-tower",
+  "giver": "小布",
+  "note": "只有一題的考卷，全班都對，小布一個人零分。他把考卷摺成船，放到水桶裡去了。",
+  "needs": [
+    "done:m7-wrong-word"
+  ],
+  "cast": {
+    "boy": "小布",
+    "teacher": "老師",
+    "jessie": "潔西",
+    "copy-boy": "佩里",
+    "dragon": "小龍",
+    "ink-wraith-restored": "墨漬鬼影"
+  },
+  "beats": [
+    {
+      "object": "small-bu7",
+      "at": "a01",
+      "until": "b01",
+      "objective": "四月九日中午，教室裡只剩下小布一個人。他趴在水桶旁邊，去看看他在做什麼"
+    },
+    {
+      "object": "black-board7",
+      "at": "b01",
+      "until": "c01",
+      "objective": "放學以後，把考卷、黑板和老師的原稿放在一起看"
+    },
+    {
+      "object": "teacher7",
+      "at": "c01",
+      "objective": "四月十日早上，老師還不知道。上課以前，先去找他"
+    }
+  ],
+  "changes": [
+    {
+      "object": "black-board7",
+      "talk": [
+        "黑板旁邊的小鈴鐺換了一條新繩子，紅的，很粗，打了三個結。潔西說現在就算小龍來拉，也拉不斷。",
+        "黑板最上面寫著一行字：「先念題目，再想答案。」底下用粉筆畫了一條小船。"
+      ]
+    },
+    {
+      "object": "small-bu7",
+      "ending": "comma-regrade",
+      "talk": [
+        "「我一百分喔，全班只有我一百。」小布說，「可是昨天沒有人要跟我玩，今天有了，我請他們吃餅乾。」",
+        "「我拉過鈴鐺了，你有沒有聽到？」他很得意，「老師把十六寫成十五。我一拉，牠真的會響欸。」"
+      ]
+    },
+    {
+      "object": "small-bu7",
+      "ending": "comma-again",
+      "talk": [
+        "「重考那一題我也對，大家也對，只有佩里錯。」小布說，「他太緊張了，把自己的名字寫錯。」",
+        "「我拉過鈴鐺了，你有沒有聽到？」他很得意，「老師把十六寫成十五。我一拉，牠真的會響欸。」"
+      ]
+    },
+    {
+      "object": "teacher7",
+      "talk": [
+        "「我現在考以前，會先請一個人念題目給我聽。」老師說，「念的人要是停錯地方，那是我寫錯了，不是他念錯。」"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "等號為什麼是兩條線",
+    "kind": "word",
+    "text": "小布的題目最後都要寫「等於十六」。從前的人真的用寫的，一題一題，一直寫「等於」那個字。四百多年前，一五五七年，威爾斯有一位醫生叫雷科德，出了一本教數學的書。他嫌一直寫同一個字很煩，就改成畫兩條一樣長的平行線。他還在書裡說了理由，因為世界上沒有哪兩樣東西，比這兩條線更相等了。他畫的等號很長，比我們現在的長好幾倍。奇怪的是，大家並沒有馬上學他，過了很多年，這個符號才慢慢傳開。加號和減號更早，一四八九年的德文書裡就有了。你下次寫等號，可以把兩條線畫得一樣長。",
+    "sketch": [
+      "1557年",
+      "兩條平行線",
+      "="
+    ],
+    "sources": [
+      "https://mathshistory.st-andrews.ac.uk/Strick/recorde.pdf",
+      "https://old.maa.org/press/periodicals/convergence/mathematical-treasures-robert-recordes-whetstone-of-witte"
+    ]
+  },
+  "startNode": "a01",
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "四月九日中午，學徒庭的人都去吃飯了。小布趴在教室後面的水桶旁邊，下巴靠在桶子邊上，用嘴巴吹氣。水面上有一條紙船，船頭有一個紅紅的圓圈，吹一下，轉半圈，又漂回他面前。",
+      "en": "At noon on April ninth, the classroom is empty except for Bu. He's blowing on a paper boat in a bucket of water.",
+      "listen": "boat",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "你不要看船。船沒什麼好看的。……好啦，那個圈圈是零分。",
+      "en": "Don't look at the boat. There's nothing to see. All right, that red circle is a zero.",
+      "listen": "zero",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "你把船撈起來，放在桌上慢慢拆開。考卷只有一題，紅筆畫了一個大圈，很圓，看得出來老師平常很會畫圓。小布說全班三十個人，二十九個一百分。考試考一題就有這個好處，不是一百，就是零。",
+      "en": "You take the boat out and unfold it. The test has only one question. Twenty-nine people got a hundred, and one person got a zero.",
+      "listen": "unfold",
+      "next": "t1"
+    },
+    "t1": {
+      "type": "tale",
+      "title": "小布說那天早上的事",
+      "text": "「我先說，我有念題目。」小布把椅子轉過來坐，手指頭在桌上戳，「我念了三次。你知道我平常都念一次。」\n\n他說考卷一發下來，大家的筆就開始動了，沙沙沙，好像下雨。綁兩條辮子的潔西第一個寫完，寫完就把紙翻過去，坐得很正。皮普第二個。他旁邊的女生還沒有把題目看完，就寫了一個五。\n\n「我說，欸，妳怎麼這麼快？她說，昨天不是才教過，五啊。」\n\n「昨天是教過啊。」小布說，「昨天我也會。可是我看那張紙，跟昨天的不一樣。」\n\n「哪裡不一樣？」你問。\n\n「我也說不出來。就是念起來怪怪的。」他想了一下，「像我媽的圍裙穿反了。圍裙還是那件圍裙，可是你就覺得怪。」\n\n所以他站起來，走到黑板旁邊，去拉那個小鈴鐺。看見寫錯就可以拉，那是老師自己說的。他拉了，用力拉，因為他想，考試的時候大家都很認真，不大聲一點聽不見。\n\n啪。\n\n「它響了？」\n\n「繩子斷了。」小布說。\n\n鈴鐺沒有響，它掉下來，滾到講桌底下去了。小布一個人站在黑板前面，手裡拿著一截繩子。全班都抬起頭來看他，大家先是愣住，後來有人噗的一聲，就全部都笑了。老師在走廊上跟送墨的人說話，聽見笑聲，走進來說，考試不要玩鈴鐺，坐好。\n\n「我說我沒有玩。」小布說，「老師說，坐好。」\n\n他就坐好了。他又念了一次題目，照著上面寫的算，算出來是十。他看看左邊，五。看看右邊，也是五。\n\n「我本來要擦掉。」他小聲說，「我都拿起乾麵包了。然後我想到上次啊，那張嘴巴。大家都看見了，大家都不說。你還為了那件事很難過。」\n\n他把手上那塊乾掉的麵包拿給你看，咬了一口，很硬，又吐出來。\n\n「所以我就寫十。」他說，「寫完，我還在後面寫了為什麼。沒有人翻到後面。」",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "你把考卷翻過來。後面真的有字，寫得滿滿的，泡過水，有的地方暈開了，還看得懂。小龍說牠也要看，把頭擠到你的手臂底下。小布說你們看就好，不要念出來，然後自己念了第一句給你們聽。",
+      "en": "You turn the paper over. The back is full of words. They've been in the water, but you can still read them.",
+      "listen": "back",
+      "next": "p1"
+    },
+    "p1": {
+      "type": "passage",
+      "title": "考卷背面",
+      "text": "（小布寫的，從紙的右上角一直寫到左下角，最後一句轉彎寫到旁邊去。）\n\n題目是：一籃梨，加上三個加一倍，一共十六個。一籃有幾個？\n\n老師，我知道你要我寫五。昨天就是五。\n可是昨天黑板上那一句，我是這樣念的：「一籃梨加上三個，再加一倍。」我念到「三個」才喘氣。喘氣以前是一包，全部的都要加倍，籃子裡的也要，外面那三個也要。\n今天這一張，逗號跑到「梨」的後面去了。念到「一籃梨」就要喘氣。那一籃就自己站在那裡，沒有人要給它加倍。後面那一包是「加上三個加一倍」，加倍的只有那三個。\n\n我怕我想錯，就去用真的東西擺。我沒有梨，我用鈕釦，考試的時候偷偷擺在腿上，有一顆掉了，在皮普的鞋子旁邊，現在還在那裡。\n那三個加一倍，是六個。\n十六個拿走六個，剩下十個。\n所以一籃有十個。我擺了兩次，兩次都是十。第二次我從後面擺回來，怕第一次是剛好。\n\n要是寫五，我也擺了。五個，加上六個，十一個，沒有十六個。\n所以照今天這一張，五是錯的。照昨天那一個，五才是對的。\n\n我本來要拉鈴鐺，拉斷了，對不起，我會賠。\n我不是故意要跟大家不一樣。如果你說我錯，請你跟我說哪裡錯，不要只畫一個圈圈。\n還有，潔西的一百分，我沒有跟她說。她昨天背到很晚，我聽到她在走廊上念。\n（圈圈畫得很圓。）",
+      "questions": [
+        {
+          "id": "q7-comma-test-p1-1",
+          "level": "infer",
+          "prompt": "照小布在考卷背面的念法，「加一倍」的是什麼？",
+          "choices": [
+            "一籃梨",
+            "三個梨",
+            "一籃梨和那三個梨",
+            "十六個梨"
+          ],
+          "answer": 1,
+          "explanation": "小布念到「一籃梨」就喘一口氣，他說那一籃自己站在那裡，後面那一段「加上三個加一倍」自成一包，加倍的只有那三個。所以是一籃再加六個，等於十六個。"
+        },
+        {
+          "id": "q7-comma-test-p1-2",
+          "level": "infer",
+          "prompt": "小布怎麼讓別人相信，照這張考卷，答案不會是五？",
+          "choices": [
+            "他說全班只有他一個人念了三次題目",
+            "他說昨天老師教的時候，他也會寫五",
+            "他把五放回去算，只得到十一個",
+            "他說潔西寫得太快，一定沒有看題目"
+          ],
+          "answer": 2,
+          "explanation": "他用鈕釦把五擺了一次，五個加上六個是十一個，跟題目說的十六個對不上。把答案放回題目裡試一試，比說別人不認真更有用。"
+        },
+        {
+          "id": "q7-comma-test-p1-3",
+          "level": "interpret",
+          "prompt": "最後那幾句，小布的語氣比較像哪一種？",
+          "choices": [
+            "有禮貌，也不肯隨便認錯，想要一個說明",
+            "很生氣，要全班的人都跟他一樣考零分",
+            "很害怕，覺得自己錯了，求老師原諒他",
+            "無所謂，反正考卷已經拿去摺成紙船了"
+          ],
+          "answer": 0,
+          "explanation": "他為拉斷繩子道歉，這是他真的做的事。答案的部分，他請老師說清楚哪裡錯，「不要只畫一個圈圈」。兩件事他分得很清楚。"
+        }
+      ],
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "我後來又想，說不定是我記錯了。黑板擦掉了啊。二十九個人耶。",
+      "en": "Then I thought maybe I remembered it wrong. The board was wiped clean. Twenty-nine people, you know.",
+      "listen": "remembered",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "那二十九個人，沒有一個問過題目為什麼不一樣。你叫小布把鞋帶綁好，放學以後不要走。小龍從講桌底下爬出來，頭上都是粉筆灰，嘴裡含著那個小鈴鐺，牠一開口，鈴鐺就在牠嘴巴裡響了一聲。",
+      "en": "None of the twenty-nine asked why the question had changed. You tell Bu to stay after school. The dragon crawls out from under the desk with the bell in its mouth.",
+      "listen": "crawls",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "放學以後，教室裡剩下你、小布、小龍，還有兩個被你請來的人。潔西帶著她昨天抄的筆記。佩里站在門邊，兩隻手抓著袖子，他說這三十張考卷，是昨天晚上老師叫他抄的，他一張一張抄到半夜。",
+      "en": "After school, two more people come. Jessie has her notes from yesterday. Perry copied all thirty tests by himself, late at night. He's holding his sleeves.",
+      "listen": "copied",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "copy-boy",
+      "text": "對不起。我先說對不起好了。……到底是什麼事？",
+      "en": "I'm sorry. I'll just say it first. What's this about?",
+      "listen": "first",
+      "next": "p2"
+    },
+    "p2": {
+      "type": "passage",
+      "title": "同一題，三張紙",
+      "text": "【第一張：潔西的筆記，四月八日，從黑板抄的】\n一籃梨加上三個，再加一倍，一共十六個。一籃有幾個？\n老師說，不要急著算，先把不知道的那一籃畫成一個格子。\n□加上三，再加一倍，等於十六。\n十六是加倍以後的，沒有加倍以前是八。八拿走三，剩下五。\n答：五個。\n（旁邊有潔西畫的重點線：「明天會考！」）\n\n【第二張：老師的原稿，四月八日晚上寫的】\n一籃梨加上三個　●　加一倍，一共十六個。一籃有幾個？\n（圓圈是一大滴墨水，有拇指那麼大，乾了，邊邊有一圈毛毛的。墨水底下應該還有東西，看得出一點點橫的筆畫。）\n（紙角寫著：請佩里抄三十張。用今天那一題就好，讓他們有信心。）\n\n【第三張：全班拿到的考卷，佩里抄的】\n一籃梨，加上三個加一倍，一共十六個。一籃有幾個？\n\n【佩里說的話，小布寫】\n老師的稿子上有一滴墨，我想，那是滴到的。我不敢問，因為老師睡了。\n我要是把墨漬也畫上去，三十張都有一個黑圈圈，大家會以為是題目的一部分。所以我就跳過去，沒有畫。\n跳過去以後，那一句很長，念起來喘不過氣，我想應該少了一個逗號，就幫忙加了一個。\n加在哪裡？我加在我喘氣的地方。我那時候剛打完一個呵欠。抄完我有念一次，念得很順，就放心去睡了。順不順跟對不對，原來是兩件事。\n\n【老師改考卷的時候說的話，佩里寫】\n「五，五，五，五。這一班真的都會了。」\n他改到第二十張，就沒有再看題目了。",
+      "questions": [
+        {
+          "id": "q7-comma-test-p2-1",
+          "level": "infer",
+          "prompt": "三張紙比起來，考卷上的字句是怎麼變成那樣的？",
+          "choices": [
+            "老師故意換了題目，想看看誰會認真念",
+            "潔西抄筆記的時候抄錯，大家都跟著她背",
+            "小布把考卷弄溼了，逗號的位置暈開跑掉",
+            "墨水蓋住了字，佩里跳過去，又自己補上逗號"
+          ],
+          "answer": 3,
+          "explanation": "原稿在「三個」後面有一滴墨，底下還有筆畫。佩里當成髒掉的地方跳過去，句子變得不好念，他就在自己喘氣的地方加逗號。兩件小事加起來，題目的意思就變了。"
+        },
+        {
+          "id": "q7-comma-test-p2-2",
+          "level": "infer",
+          "prompt": "二十九個人都寫五。這能不能證明他們都看懂了考卷？",
+          "choices": [
+            "能，因為每個人都算出一樣的答案",
+            "不能，他們寫的是昨天那一題的答案",
+            "能，因為老師改的時候說全班都會了",
+            "不能，因為佩里抄的三十張都不一樣"
+          ],
+          "answer": 1,
+          "explanation": "照考卷算是十，照黑板算才是五。二十九個人寫了五，表示他們看到差不多的題目，就把昨天的答案寫上去。大家一樣，不等於大家都看過題目。"
+        },
+        {
+          "id": "q7-comma-test-p2-3",
+          "level": "evaluate",
+          "prompt": "這件事情裡，每個人都少做了一個動作。哪一組說得最準？",
+          "choices": [
+            "佩里少抄了幾張，老師少畫了圈，潔西少上一天課",
+            "佩里該把字寫大，老師該考難一點，潔西該坐遠一點",
+            "佩里沒有問墨漬，老師沒有再看題目，潔西沒有先念",
+            "佩里不該抄考卷，老師不該考試，潔西不該寫筆記"
+          ],
+          "answer": 2,
+          "explanation": "佩里看見墨漬，不敢問。老師改到後面，只看答案，沒有再看題目。潔西畫了重點線，看到考卷就寫。三個地方只要有一個停下來看，都會發現不對。"
+        }
+      ],
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "佩里把兩隻手都摀到臉上。潔西比對了三次，把自己的一百分拿出來，看著那個一百，臉色不太好看。小布沒有笑他們，他湊過去看原稿上的那滴墨，說，那底下到底是什麼字啊？",
+      "en": "Jessie looks at her hundred and doesn't seem happy. Bu doesn't laugh at them. He looks at the black spot. What word is under there, he asks.",
+      "listen": "spot",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "墨水太厚了，用指甲刮，刮不掉。你把潔西的筆記放在旁邊，一個字一個字往下對。黑板上有的，原稿上也有，只有墨水蓋住的那一格，對不起來。蓋住的只有一個字，後面接著「加一倍」。",
+      "en": "The ink is too thick to scratch off. You put Jessie's notes beside it and match them word by word. Only one place is missing.",
+      "listen": "match",
+      "next": "x01"
+    },
+    "x01": {
+      "type": "recall",
+      "prompt": "把蓋住的那一個字，連後面三個字一起補回去。原稿上，老師寫的是哪四個字？",
+      "answer": "再加一倍",
+      "tiles": [
+        "再",
+        "加",
+        "一",
+        "倍",
+        "又",
+        "減",
+        "半",
+        "兩",
+        "三",
+        "個"
+      ],
+      "miss": "拿去跟潔西從黑板抄的那一句比，好像不太一樣。再看一次逗號後面。",
+      "explanation": "潔西的筆記寫著「再加一倍」。有了「再」這個字，讀的人就知道，前面的一籃和三個要先合在一起，然後才加倍。",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "你把那四個字念出來。念到「再」，墨漬鼓了起來，像鍋子裡的泡泡。它從紙上站起來，愈站愈高，黑黑的手到處亂抹，先抹掉一百分，再抹掉潔西的重點線。佩里大叫：「對不起！我以為你是髒東西！」",
+      "en": "When you read the word out loud, the ink stands up from the paper. It wipes everything with its black hands. I thought you were dirt, Perry shouts.",
+      "listen": "dirt",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "牠聽到「髒東西」，抹得更用力了，一隻手已經伸到小布的考卷上面。小布整個人趴在紙上擋住。潔西把佩里拉到椅子後面，小龍站到最前面，嘴裡的鈴鐺叮叮地響。你知道牠是什麼，你只是要叫對。",
+      "en": "It heard the word dirt, and now it's even angrier. Bu covers his test with his whole body. You know what it is. You only have to call it by its true name.",
+      "listen": "angrier",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "battle",
+      "foe": "ink-wraith",
+      "tune": {
+        "level": 7
+      },
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "墨水一筆一筆收回去，縮成一個端端正正的字，坐在原稿上，就坐在「三個」和「加一倍」的中間。牠伸出一根細細的手指，點點自己前面，又點點自己後面，意思是：我不在，這兩邊就分不開。",
+      "en": "The ink shrinks back into one neat word and sits down in its old place. It points to the left, then to the right. Without me, it seems to say, they run together.",
+      "listen": "neat",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "copy-boy",
+      "text": "我把你跳過去了。……下次我會叫老師起床。",
+      "en": "I skipped you. Next time I'll wake the teacher up.",
+      "listen": "skipped",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "潔西拿了一張新的紙，叫小布念，她寫。照昨天的是五，照考卷的是十，她都算了一次，兩邊都沒有錯。她把筆放下，把那張一百分對摺，再對摺，問小布，那條船，後面那個角是怎麼摺的？",
+      "en": "Jessie works it out both ways. Yesterday's question gives five, and the test gives ten. She folds her perfect test in half. How did you make that boat, she asks Bu.",
+      "listen": "ways",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "tale",
+      "title": "誰去跟老師說",
+      "text": "「明天跟老師說。」小布說，「我去說。」\n\n「不行。」潔西說。\n\n大家都看她。她的手還壓在那張摺了一半的考卷上。\n\n「你去說，老師會以為你考不好，找理由。」潔西說，「二十九個人都對，一個人說題目錯，誰會相信？」\n\n「可是真的是題目錯啊。」\n\n「我知道是真的。」潔西說，「我是說，聽起來。」\n\n佩里把手舉到耳朵旁邊，好像還在上課。他說應該他去，是他跳過去的，是他加的逗號，他明天一早就去站在老師門口。他說著說著，聲音愈來愈小，後來變成在問別人他會不會被趕出抄寫房。他說三月牆上那棵樹，那麼多張抄錯的藥方，他一張一張看過，那時候就說好了，以後不懂要問。\n\n「你去說，老師會說沒有關係，下次小心。」潔西說，「然後分數就忘記改了。你每次說對不起，大家都急著叫你不要說。」\n\n佩里想說對不起，忍住了。\n\n「那妳去嘛。」小布說。\n\n潔西沒有馬上回答。窗戶外面有人在收凳子，一張疊一張。她把那張一百分打開，壓平，看了看上面那個一，那兩個零，都畫得很漂亮。她爸爸還沒有看過。\n\n「我去說的話，」她說，「我就沒有一百了。」\n\n「我知道啊。」小布說，「所以妳可以不要去。」\n\n他是真的這樣想，說完就去找他的鈕釦了，趴在地上，一格地板一格地板摸過去。潔西看著他的鞋底。\n\n「一起去。」最後她說，「可是我們四個站成一排，老師會先問，你們又把什麼弄壞了。」她轉過頭來看你，「你先進去，你把三張紙給他看。他看完，我們再進來。一個字都不要替我們說。」\n\n「為什麼一個字都不要說？」小龍問。\n\n「因為他是老師啊。」潔西說，「他會自己看。」\n\n小布從椅子底下爬出來，手上舉著一顆鈕釦。皮普坐的那個位子底下，還有半塊他找了三天的餅乾，上面有一個腳印。大家決定，那個先不要跟皮普說。",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "四月十日早上，老師比學生早到。你把三張紙放在他面前，一句話也沒有多說。門外站著三個人，不敢進來。他先看考卷，再看原稿，看到那個乾乾淨淨的「再」字，他把眼鏡拿下來擦，擦完又看一次。他把紅筆放回筆筒裡。",
+      "en": "On the morning of April tenth, you put the three papers in front of the teacher. He reads them, cleans his glasses, and reads them again. Then he puts his red pen away.",
+      "listen": "glasses",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "teacher",
+      "text": "我改了三十張。三十張裡面，只有一張有看題目。……我說的是考卷，也是說我自己。",
+      "en": "I marked thirty tests. Only one person read the question. I wasn't that person either.",
+      "listen": "marked",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "他把那個圈看了好一陣子，說畫得真圓。他說這個分數不能這樣留著，可是要怎麼改，他有兩個辦法，兩個都有人會不高興。學生已經在外面脫外套了，走廊上都是他們的聲音，他把聲音壓低。",
+      "en": "The score can't stay like this, he says. He has two ways to fix it, and somebody will be unhappy with each one. The students are already in the hall.",
+      "listen": "score",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "teacher",
+      "text": "照考卷改，他一百，二十九個人零分。或者這張不算，我寫對了，再考一次。你坐過他們的位子，你說呢？",
+      "en": "I can mark it as it was written. Or I can throw it out, write it properly, and test them again. Which would you choose?",
+      "listen": "properly",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "choice",
+      "prompt": "門要開了，老師在等你。",
+      "options": [
+        {
+          "text": "照考卷上寫的改。寫什麼，就是什麼。",
+          "next": "c06a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-comma-regrade"
+            }
+          ]
+        },
+        {
+          "text": "這張不算。題目錯了，大家重來。",
+          "next": "c06b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-comma-again"
+            }
+          ]
+        }
+      ]
+    },
+    "c06a": {
+      "type": "narration",
+      "text": "老師把三十張都改了，發回去。教室裡先是很靜，然後有二十九個人一起說，欸？有人把考卷舉到窗戶旁邊，對著太陽看，看那個零的底下，是不是還有一個一。",
+      "en": "The teacher gives the tests back. For a second it's quiet. Then twenty-nine people all say, what? Someone holds the test up to the window and looks for the missing hundred.",
+      "listen": "quiet",
+      "next": "c06t"
+    },
+    "c06t": {
+      "type": "tale",
+      "title": "二十九個零",
+      "text": "「老師，你改錯了。」坐第一排的男生舉手，「昨天是一百。」\n\n「昨天改錯了，今天改對了。」老師說。\n\n「可是是五啊！」\n\n「對啊，五！」「我回家問我哥哥，他也說是五！」後面的人都站起來了。皮普把考卷倒過來看，倒過來還是零。有一個女生沒有說話，她把考卷摺成很小一塊，放進鞋子裡。\n\n老師請小布上去念題目。小布走到前面，吸了一大口氣，念得很慢。\n\n「一籃梨。」他停下來。\n\n大家都在等他。\n\n「加上三個加一倍。一共十六個。」\n\n教室裡沒有聲音。有人低頭找那個逗號，找到了，用指甲刮一刮，刮不掉。\n\n「五加六，」第一排的男生用手指頭算，「十一。……還有五個去哪裡了？」\n\n「沒有還有。」隔壁的人說，「是你寫錯了，我也是。」\n\n佩里還站在教室門口，沒有回抄寫房。他用兩隻手摀住嘴巴，怕自己又先說對不起。\n\n第一個舉手的是潔西。\n\n「我是零分。」她說，「這一題，我沒有看。」\n\n她說完沒有坐下。皮普也舉手了。那個女生彎下去，把鞋子脫了，拿出考卷，攤平。第一排的男生手舉起來，又放下去，又舉起來。\n\n「我有看。」他說，「我看到前面三個字，就知道是哪一題了。」\n\n「我也是。」老師說，「我改到第二十張，連前面三個字都沒有看。」\n\n小布還站在前面。他不知道自己可不可以回去坐，手上那張一百分，他先藏到背後去了。",
+      "next": "c07a"
+    },
+    "c07a": {
+      "type": "narration",
+      "text": "那天中午，沒有人跟小布說話。他坐在水桶旁邊，把一百分看了又看。到了下午，有一個人走過來，把一條紙船放進水桶，船頭有一個紅圈圈。後面又來一個。放學的時候，桶子裡擠了二十九條船。",
+      "en": "At noon nobody talks to Bu. In the afternoon somebody puts a paper boat in the bucket, with a red circle on it. By the end of the day there are twenty-nine of them.",
+      "listen": "circle",
+      "next": "c08"
+    },
+    "c06b": {
+      "type": "narration",
+      "text": "老師在黑板上寫：這張不算，是我的稿子髒了，也是我沒有再看一次。他把題目重新寫好，請小布念給大家聽。小布念到「三個」，停下來喘一大口氣，喘得很誇張，全班都笑了。這次，沒有人先動筆。",
+      "en": "This test doesn't count, the teacher writes, and it was my mistake. He asks Bu to read the new question out loud. This time nobody starts writing before he finishes.",
+      "listen": "count",
+      "next": "c07b"
+    },
+    "c07b": {
+      "type": "narration",
+      "text": "老師拿起那張泡過水的考卷，把背面翻到正面，釘在黑板旁邊，請每個人下課的時候來讀。紅圈圈還在，透過紙背看得見，他用紅筆在裡面加了兩點，還有一條彎彎的線。",
+      "en": "The teacher pins Bu's old test to the wall with the back facing out, so everyone can read it. The red circle is still there. He draws two eyes and a smile in it.",
+      "listen": "smile",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "放學以前，你們把小鈴鐺掛回黑板旁邊。繩子是老師自己去買的，紅的，很粗。他請小布拉拉看。小布用兩隻手拉，鈴鐺響得走廊上的人都探頭進來，他們問，哪裡寫錯了？小布說，沒有啊，試試看而已。",
+      "en": "Before you go home, you hang the bell up again. The teacher bought a thick red rope for it. Bu pulls it with both hands, and people come running. What's wrong, they ask.",
+      "listen": "rope",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "branch",
+      "if": {
+        "flag": "q7-comma-regrade"
+      },
+      "then": "e01",
+      "else": "e02"
+    },
+    "e01": {
+      "type": "ending",
+      "endingId": "comma-regrade",
+      "title": "二十九條船",
+      "entry": "小布考零分，是因為題目抄錯了。老師的稿子滴了墨，蓋住一個「再」字，佩里跳過去，在自己喘氣的地方補了逗號。黑板上的答案是五，考卷上的答案是十，全班只有他照考卷寫。老師照考卷改，他一百，水桶裡多了二十九條船。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        }
+      ]
+    },
+    "e02": {
+      "type": "ending",
+      "endingId": "comma-again",
+      "title": "紅圈圈笑了",
+      "entry": "重考以前，老師先請小布把題目念一遍，念到「三個」才可以喘氣。上一張不算，因為稿子滴了墨，蓋住一個「再」字，佩里跳過去，自己補了逗號，答案就從五變成十。那天全班只有小布寫十。他寫在背面的理由，現在釘在黑板旁邊，誰都可以讀。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        }
+      ]
+    }
+  }
+}

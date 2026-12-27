@@ -1,0 +1,683 @@
+{
+ "questId": "q7-twelve-thousand",
+ "title": "一萬兩千人怎麼上廁所",
+ "grade": 7,
+ "curriculum": [
+  "數 N-7-9",
+  "社 地Ac-IV-3"
+ ],
+ "thread": "daily",
+ "remark": {
+  "title": "二十個人一間",
+  "kind": "why",
+  "text": "很多人一起住帳棚或避難所，廁所要先想好。臺灣防疫的手冊建議，臨時的公共廁所大約二十個人一間，要放在下風的地方，離水源和廚房遠一點；國外救災的手冊也寫，剛開始來不及，可以先五十個人一間，再慢慢加到二十個人一間，而且離水井要三十公尺以上。旁邊一定要有水和肥皂，出來先洗手。水要煮滾，再放涼才喝。",
+  "sketch": [
+   "下風的地方",
+   "離水井要遠",
+   "肥皂和水",
+   "滾過再喝"
+  ],
+  "sources": [
+   "https://www.health.ntpc.gov.tw/archive/file/%E5%A4%A9%E7%84%B6%E7%81%BD%E5%AE%B3%E9%98%B2%E7%96%AB%E7%B7%8A%E6%80%A5%E6%87%89%E8%AE%8A%E5%B7%A5%E4%BD%9C%E6%89%8B%E5%86%8A(%E7%AC%AC%E4%B8%83%E7%89%88).pdf",
+   "https://wash.ifrc.org/wp-content/uploads/2025/06/emergency_sanitation_guidelines_beira_2019.pdf"
+  ]
+ },
+ "status": "published",
+ "zone": "tower-square",
+ "giver": "stone-measure",
+ "note": "麥子、棉被、水、蠟燭，葛蘭全部算好了。小龍問了一個很小聲的問題，他手上的石斗就掉在地上。",
+ "needs": [
+  "done:ch-g7-wind-from-east"
+ ],
+ "cast": {
+  "glenn": "葛蘭",
+  "grain-measure-restored": "石斗",
+  "molly": "茉莉",
+  "clerk": "燭匠",
+  "kettle-boy": "排隊裝水的男孩",
+  "cheese-man": "賣起司的先生",
+  "dragon": "小龍"
+ },
+ "solo": true,
+ "beats": [
+  {
+   "object": "stone-measure",
+   "at": "a01",
+   "until": "b01",
+   "objective": "八月二十五日早上，葛蘭在石斗旁邊念他的清單，念了很久。過去聽聽看還缺什麼"
+  },
+  {
+   "object": "last-well",
+   "at": "b01",
+   "until": "c01",
+   "objective": "茉莉說，這三天肚子痛的人越來越多。去井邊看她的簿子"
+  },
+  {
+   "object": "last-candle-shop",
+   "at": "c01",
+   "until": "d01",
+   "objective": "今天就要先挖八十個，可是挖在哪裡？你有一個主意，先到燭匠的鋪子前面集合"
+  },
+  {
+   "object": "curtain-row",
+   "at": "d01",
+   "objective": "西南邊的牆角站了幾個拿鏟子的大人，人不夠。去看看葛蘭要怎麼辦"
+  }
+ ],
+ "adds": [
+  {
+   "id": "curtain-row",
+   "kind": "clue",
+   "sprite": "detail-river-cloth",
+   "name": "一排布簾",
+   "at": [
+    2,
+    20
+   ],
+   "size": [
+    2,
+    1
+   ],
+   "talk": [
+    "粗布一格一格隔開，風吹過來，下面露出一雙一雙的鞋子。旁邊有一桶水、一塊肥皂，還有一塊牌子：「先洗手，再聊天。」"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "object": "curtain-row",
+   "ending": "hat-village",
+   "talk": [
+    "每一排的頭上都掛著一頂帽子。灰渡那排是船夫帽，山上那排是有耳朵的毛帽。毛帽那一排最乾淨，門口還插了一把花，別排的人都來參觀。"
+   ]
+  },
+  {
+   "object": "curtain-row",
+   "ending": "hat-inside",
+   "talk": [
+    "布簾外面掛著草帽、睡帽和一頂頭盔，有帽子就是裡面有人。頭盔那一格掛了很久，外面的人問他還好嗎，裡面說，很好，在看書。"
+   ]
+  },
+  {
+   "object": "last-well",
+   "talk": [
+    "井邊多了一個大灶，水燒滾了才分給大家。牌子上寫：「離這裡五十步以內，什麼洞都不可以挖。」字是茉莉寫的，寫得很用力。"
+   ]
+  },
+  {
+   "object": "stone-measure",
+   "talk": [
+    "石斗缺了一個小角。牠說沒關係，牠重新量過自己，還是一斗，只是以後有人問廁所的事，請先把牠放下來。"
+   ]
+  }
+ ],
+ "nodes": {
+  "a01": {
+   "type": "narration",
+   "text": "八月二十五日早上，葛蘭站在石斗旁邊念清單。全國的人這幾天都會進城，一共一萬兩千人。城裡住得下四千，剩下八千要睡在廣場和街上的棚子裡。他把八千個人從頭到腳想過一遍，寫了四張紙，念到第四張，太陽已經晒到他的靴子了。",
+   "en": "On the morning of August twenty-fifth, Glenn reads his list aloud. Twelve thousand people are coming. Eight thousand of them will have to sleep in tents.",
+   "listen": "tents",
+   "next": "a02"
+  },
+  "a02": {
+   "type": "line",
+   "speaker": "glenn",
+   "text": "麥子，夠。棉被，兩個人一床，夠。水，一人一天一桶，井夠深。蠟燭，鹽，針，線，備用的線。……還有沒有漏掉的？",
+   "en": "Wheat, enough. Blankets, one for two people. Candles, salt, needles, thread, and more thread. Have I forgotten anything?",
+   "listen": "thread",
+   "next": "a03"
+  },
+  "a03": {
+   "type": "narration",
+   "text": "沒有人說話。旁邊站著十幾個大人，有的抬頭看天空，有的低頭看自己的鞋子，還有一個忽然開始咳嗽。葛蘭等了一下，正要把紙捲起來，小龍從他手臂底下鑽出來，問得很小聲。",
+   "en": "Nobody speaks. Some grown-ups look at the sky, and one begins to cough. Then the dragon asks a question in a very small voice.",
+   "listen": "cough",
+   "next": "a04"
+  },
+  "a04": {
+   "type": "line",
+   "speaker": "dragon",
+   "text": "那，要去哪裡尿尿？",
+   "en": "So where do we go to pee?",
+   "listen": "pee",
+   "next": "a05"
+  },
+  "a05": {
+   "type": "narration",
+   "text": "葛蘭抱著石斗，兩隻手一鬆。石斗掉下去，咚的一聲，在石板上轉了三圈才停。葛蘭沒有去撿。他把四張紙翻到背面，又翻回正面，從第一行重新找，手指一行一行往下走，走到最後一行，停住了。",
+   "en": "Glenn drops the stone measure. It spins three times on the ground. He turns all four pages over and searches them from the top, line by line.",
+   "listen": "searches",
+   "next": "a06"
+  },
+  "a06": {
+   "type": "line",
+   "speaker": "grain-measure-restored",
+   "text": "我掉了一個角！……不過這個問題很好。八千個人，一天一個人去幾次？",
+   "en": "I've lost a corner! But that's a good question. How many times a day does one person go?",
+   "listen": "corner",
+   "next": "a07"
+  },
+  "a07": {
+   "type": "line",
+   "speaker": "glenn",
+   "text": "我寫了備用的線。我連備用的線都寫了。",
+   "en": "I wrote down extra thread. I even remembered extra thread!",
+   "listen": "remembered",
+   "next": "a08"
+  },
+  "a08": {
+   "type": "choice",
+   "prompt": "大人都在看別的地方。你要先問誰？",
+   "options": [
+    {
+     "text": "問那個一直咳嗽的燭匠",
+     "next": "a09"
+    },
+    {
+     "text": "問葛蘭，從前糧倉的人怎麼辦",
+     "next": "a11"
+    }
+   ]
+  },
+  "a09": {
+   "type": "line",
+   "speaker": "clerk",
+   "expr": "sad",
+   "text": "……這三天，大家都……去我的……鋪子後面。那裡……有一塊空地，有樹。我不好意思……說。我的蠟燭……都有一點味道了。",
+   "en": "For three days, everybody has gone behind my shop. I was too shy to tell anyone.",
+   "listen": "shop",
+   "next": "a10"
+  },
+  "a10": {
+   "type": "narration",
+   "text": "燭匠每說幾個字就停一下，說完，十幾個大人都不看天空了，改看地上。原來他們每一個都去過。賣起司的先生還說，他以為那裡就是，因為他去的時候前面有七個人在排隊。",
+   "en": "Now all the grown-ups look at the ground, because every one of them has been there. The cheese seller thought it was the right place. There was a line, after all.",
+   "listen": "line",
+   "next": "a13"
+  },
+  "a11": {
+   "type": "line",
+   "speaker": "glenn",
+   "text": "糧倉一個人，後面有一間。……你家四個人，也有一間。我一直想，一個人要吃多少，從來沒有想過，吃下去以後呢。",
+   "en": "At the barn we have a toilet, just for me. I always think about what people eat. I never thought about what comes after.",
+   "listen": "after",
+   "next": "a12"
+  },
+  "a12": {
+   "type": "narration",
+   "text": "那這三天，大家都去了哪裡？沒有人要說。小龍說不用問，用聞的就好。牠抬起鼻子，穿過廣場，走到燭匠的鋪子後面才停下來。你回頭一看，十幾個大人全部跟來了，沒有一個人需要問路。",
+   "en": "So where has everyone gone for three days? Nobody will say. The dragon follows its nose to the back of the candle shop. All the grown-ups come too, and not one of them has to ask the way.",
+   "listen": "nose",
+   "next": "a13"
+  },
+  "a13": {
+   "type": "narration",
+   "text": "燭匠的鋪子在廣場東邊，地勢比較高。你還沒有想到什麼，就看到茉莉從井那邊快步走過來。她是藥草師傅，手上夾著一本簿子，袖子捲得高高的，問葛蘭，這三天，是誰在管水井。",
+   "en": "The candle shop stands on higher ground. Then Molly the herbalist comes from the well with a notebook under her arm. She looks worried.",
+   "listen": "herbalist",
+   "next": "b01"
+  },
+  "b01": {
+   "type": "line",
+   "speaker": "molly",
+   "text": "我不是要罵人。我只是要弄清楚，肚子痛是從哪裡來的。二十三日兩個，昨天七個，今天早上，天還沒有大亮就來了十九個。",
+   "en": "I don't want to scold anyone. I only want to know why so many people have a stomachache. This morning there were nineteen.",
+   "listen": "scold",
+   "next": "b02"
+  },
+  "b02": {
+   "type": "line",
+   "speaker": "kettle-boy",
+   "text": "我弟弟也是。他昨天吐了兩次。我媽媽說是他偷吃李子。",
+   "en": "My little brother is sick too. Mom says he ate too many plums.",
+   "listen": "plums",
+   "next": "b03"
+  },
+  "b03": {
+   "type": "line",
+   "speaker": "molly",
+   "text": "他現在怎麼樣？喝得下水嗎？……好，讓他躺著，煮過的水，一次喝兩口，常常喝。等一下我過去看他。叫不太醒，或是整個早上都沒有尿尿，馬上來叫我，跑著來。",
+   "en": "Let him lie down. Give him boiled water, two sips at a time. If he gets very sleepy, run and get me.",
+   "listen": "sips",
+   "next": "b04"
+  },
+  "b04": {
+   "type": "narration",
+   "text": "男孩點點頭，把水壺抱在胸前跑了。茉莉把簿子翻開，放在井邊的石頭上。旁邊還夾著一張黃黃的紙，是她向羅德借來的，從前騎士在外面紮營，每一個隊長都要背這一張。",
+   "en": "The boy runs off with his kettle. Molly opens her notebook on a stone. Next to it is an old yellow page from the knights' camps.",
+   "listen": "camps",
+   "next": "b05"
+  },
+  "b05": {
+   "type": "passage",
+   "title": "茉莉的簿子，和一張舊紙",
+   "hand": "page",
+   "text": "【茉莉的簿子】\n二十三日，兩個人肚子痛。一個吃了沒有熟的李子。另外一個什麼都沒有亂吃，他從石磨鎮來，跟著車隊喝廣場這口井的水。\n二十四日，七個。我問他們前一天吃了什麼。七個人吃的都不一樣，有人喝粥，有人吃乾糧，有一個太緊張，一整天沒有吃東西。吃李子的只有一個。\n二十五日清早，十九個。我不問吃的了，改問喝的。十九個裡面，十八個喝廣場的井水，沒有煮過。剩下那一個，是昨天幫他弟弟洗褲子的哥哥。\n旅店那一桌客人，喝的也是這口井的水，一個都沒有生病。老闆娘說，她家的水一定先燒滾，因為客人要喝茶。\n我去看了井。井水很清，聞起來沒有味道。我本來想，那就不是井了。可是今天早上，我看到井邊的石縫，溼溼的，是從東邊滲過來的。\n\n【紮營的時候　抄給每一個隊長】\n到了一個地方，先找水，再找睡覺的地方，第三件就找挖洞的地方。不要等到有人問。\n洞要離水五十步以上。水往低處走，在土裡也一樣，所以洞要比井低，不可以比井高。\n洞要在風的尾巴。不然，全營的人會一整夜都知道洞在哪裡。\n剛到的那天來不及，五十個人用一個。以後每天再挖，挖到二十個人用一個，才不用排隊，也才不會有人隨便找一棵樹。\n洞的邊上放木板，晚上點燈。旁邊放水和肥皂。\n這幾條，我們是用一個夏天換來的。那年夏天，沒有打仗，隊伍少了三十一個人。",
+   "glossary": [
+    {
+     "word": "紮營",
+     "meaning": "在野外搭帳棚住下來。"
+    },
+    {
+     "word": "滲",
+     "meaning": "水從很小的縫裡慢慢透過來。"
+    }
+   ],
+   "questions": [
+    {
+     "id": "q7-twelve-thousand-b05-1",
+     "level": "infer",
+     "prompt": "茉莉把問題從「吃了什麼」改成「喝了什麼」，最主要的原因是什麼？",
+     "choices": [
+      "她已經問出來，每個人前一天都吃了李子",
+      "有一個人一整天沒有吃東西，她不相信他",
+      "旅店的老闆娘告訴她，客人喜歡先喝茶",
+      "生病的人吃的東西都不一樣，找不出共同的地方"
+     ],
+     "answer": 3,
+     "explanation": "七個人吃的都不一樣，還有人什麼都沒有吃，照樣肚子痛。既然吃的東西找不到共同點，她就換一樣來問。老闆娘的話是後來才問到的。"
+    },
+    {
+     "id": "q7-twelve-thousand-b05-2",
+     "level": "infer",
+     "prompt": "井水很清，也沒有味道。把兩份紙放在一起看，燭匠鋪子後面那塊空地為什麼有關係？",
+     "choices": [
+      "那裡有很多樹，樹葉掉進井裡，把水弄髒了",
+      "那裡比井高，髒東西會跟著水從土裡滲過來",
+      "那裡在風的尾巴，味道會飄到井這一邊",
+      "那裡離睡覺的棚子太近，大家晚上睡不好"
+     ],
+     "answer": 1,
+     "explanation": "舊紙說，水在土裡也往低處走。空地在東邊、地勢比井高，茉莉看到井邊的石縫正是從東邊滲溼的。風從東邊吹，空地也不在風的尾巴。"
+    },
+    {
+     "id": "q7-twelve-thousand-b05-3",
+     "level": "interpret",
+     "prompt": "舊紙最後說「沒有打仗，隊伍少了三十一個人」，他寫這一句，是要讓讀的人知道什麼？",
+     "choices": [
+      "這幾條看起來像小事，沒有做好會死很多人",
+      "那年夏天很太平，有三十一個人可以先回家",
+      "從前的騎士不太會算人數，常常少算幾個",
+      "紮營太辛苦了，有三十一個人受不了就跑掉"
+     ],
+     "answer": 0,
+     "explanation": "他說這幾條是「用一個夏天換來的」，又特地寫了沒有打仗，表示人是因為水和洞的事死去的。他沒有用力罵，只寫了一個數目，讓隊長自己想。"
+    }
+   ],
+   "next": "b06"
+  },
+  "b06": {
+   "type": "narration",
+   "text": "茉莉把簿子闔起來。她請人把井蓋先蓋上，水全部拿到大灶上燒滾，再放涼，今天起，沒有煮過的水一口都不喝。然後她看看東邊，又看看手上的舊紙。八千個人裡面，已經到了四千，另外一半還在路上，這幾天會到。",
+   "en": "Molly closes her book. From now on, all the water must be boiled first. Four thousand people are here, and four thousand more are on their way.",
+   "listen": "boiled",
+   "next": "b07"
+  },
+  "b07": {
+   "type": "line",
+   "speaker": "glenn",
+   "text": "那就算。八千個人，先用五十個人一個，要幾個？",
+   "en": "Then let's do the math. Eight thousand people, and fifty people for each one. How many do we need?",
+   "listen": "fifty",
+   "next": "b08"
+  },
+  "b08": {
+   "type": "choice",
+   "prompt": "你在石板上寫給他看。",
+   "options": [
+    {
+     "text": "一百六十個",
+     "next": "b11"
+    },
+    {
+     "text": "四百個",
+     "next": "b09"
+    }
+   ]
+  },
+  "b09": {
+   "type": "line",
+   "speaker": "glenn",
+   "text": "四百，那是二十個人一個。以後要慢慢挖到四百，現在來不及。先救急，五十個人一個。",
+   "en": "Four hundred is for twenty people each. We'll get there later. For now, we need fewer.",
+   "listen": "now",
+   "next": "b10"
+  },
+  "b10": {
+   "type": "narration",
+   "text": "你把石板擦掉重算。八千除以五十，一百六十個。葛蘭又問，四個大人一個下午可以挖好兩個，他現在找得到八十個人，那一個下午可以挖幾個？你在四和二後面接著寫，八十，四十。",
+   "en": "You try again, and it's one hundred and sixty. Four grown-ups can dig two in an afternoon. So eighty people can dig forty.",
+   "listen": "dig",
+   "next": "b12"
+  },
+  "b11": {
+   "type": "narration",
+   "text": "葛蘭點點頭，又問，四個大人一個下午可以挖好兩個，他現在找得到八十個人，那一個下午可以挖幾個？你在四和二後面接著寫，八十，四十。",
+   "en": "Glenn nods. Four grown-ups can dig two in an afternoon. He can find eighty people. That makes forty, you write.",
+   "listen": "dig",
+   "next": "b12"
+  },
+  "b12": {
+   "type": "line",
+   "speaker": "glenn",
+   "text": "四十個不夠。城裡現在就有四千人在找地方，今天日落以前，至少要先有一半。我得找幾個人？",
+   "en": "Forty isn't enough. We need half of them before sunset today. How many people do I have to find?",
+   "listen": "half",
+   "next": "b13"
+  },
+  "b13": {
+   "type": "narration",
+   "text": "一百六十個的一半是八十個。四個人挖兩個，八十個就要一百六十個人，明天下午再挖另外八十個。葛蘭把這個數目寫在四張紙的最上面，寫得比麥子還大。然後他抬起頭來，問了一個誰都還沒有想到的問題：可是要挖在哪裡？",
+   "en": "Half is eighty, so you need one hundred and sixty people. Glenn writes the number at the very top of his list. \"But where do we dig?\" he asks.",
+   "listen": "where",
+   "next": "c01"
+  },
+  "c01": {
+   "type": "narration",
+   "text": "燭匠的鋪子前面擠滿了人，每個人都有意見。山上來的說挖遠一點，港口來的說挖近一點，半夜才不用走那麼遠。茉莉說，要離井五十步，要比井低，她只管這兩件。",
+   "en": "Everybody has an idea. Some want it far away, and others want it close. Molly cares about only two things. It must be fifty steps from the well, and it must be lower.",
+   "listen": "steps",
+   "next": "c02"
+  },
+  "c02": {
+   "type": "narration",
+   "text": "你指著東門外面那塊草地。那裡夠遠，又寬，還有一條溝，比井低得多。茉莉算了算，說井那邊沒有問題。葛蘭已經蹲下來捲袖子，旁邊的人也去拿鏟子了。只有小龍沒有動。牠把鼻子抬起來，朝著東邊聞了一下。",
+   "en": "You point to the field outside the East Gate. It's far, and it's low. Molly says yes, and Glenn rolls up his sleeves. But the dragon lifts its nose and sniffs the wind.",
+   "listen": "lifts",
+   "next": "c03"
+  },
+  "c03": {
+   "type": "line",
+   "speaker": "dragon",
+   "text": "我可以做一個實驗嗎？我需要一塊起司。很臭的那種。",
+   "en": "May I do an experiment? I need a piece of cheese. A very smelly one.",
+   "listen": "cheese",
+   "next": "c04"
+  },
+  "c04": {
+   "type": "line",
+   "speaker": "cheese-man",
+   "text": "我有一塊牧場的老起司，放了三年。我太太說，我不把它帶走，她就不跟我一起逃難。",
+   "en": "I have one that's three years old. My wife says it can't sleep in our tent.",
+   "listen": "sleep",
+   "next": "c05"
+  },
+  "c05": {
+   "type": "narration",
+   "text": "那位先生把起司從油布裡打開，前面三排的人同時往後退。他一個人捧著它走出東門，走到你說的那塊草地上，把起司放在石頭上，自己跑回來，跑得很快。大家就站在廣場上等風。",
+   "en": "When he opens the cloth, three rows of people step back. He leaves the cheese in the field and runs away from it. Everyone waits for the wind.",
+   "listen": "opens",
+   "next": "c06"
+  },
+  "c06": {
+   "type": "line",
+   "speaker": "clerk",
+   "text": "沒有……味道啊。",
+   "en": "I don't... smell... anything.",
+   "listen": "anything",
+   "next": "c07"
+  },
+  "c07": {
+   "type": "narration",
+   "text": "燭匠才說完，風就到了。棚子一頂一頂掀起來，裡面的人一個一個跑出來，有人問是不是誰的羊死了。廣場最西邊的麵包店，炘妮把窗戶用力關上。那只是一塊起司，有你的手掌那麼大。",
+   "en": "Then the wind arrives. People run out of their tents and ask if a sheep has died. And that was only one small piece of cheese.",
+   "listen": "died",
+   "next": "c08"
+  },
+  "c08": {
+   "type": "choice",
+   "prompt": "你站在風裡，捏著鼻子。",
+   "options": [
+    {
+     "text": "「……是我選的地方。對不起，東邊不行。」",
+     "next": "c09"
+    },
+    {
+     "text": "「起司太臭了，換一塊再試一次？」",
+     "next": "c10"
+    }
+   ]
+  },
+  "c09": {
+   "type": "line",
+   "speaker": "molly",
+   "text": "沒關係，一塊起司就試出來了，比挖好再搬便宜。風從東邊來，那就要在——",
+   "en": "Don't worry. It's cheaper to move a piece of cheese than a hundred holes. The wind comes from the east, so...",
+   "listen": "hundred",
+   "next": "c12"
+  },
+  "c10": {
+   "type": "line",
+   "speaker": "cheese-man",
+   "text": "我只有這一塊。你知道它要放幾年才會變成這樣嗎？",
+   "en": "This is the only one I have. Do you know how long it took?",
+   "listen": "have",
+   "next": "c11"
+  },
+  "c11": {
+   "type": "line",
+   "speaker": "molly",
+   "text": "換一塊，風還是從東邊來。東邊吹過來，那就要在——",
+   "en": "Another cheese won't change the wind. It comes from the east, so...",
+   "listen": "east",
+   "next": "c12"
+  },
+  "c12": {
+   "type": "line",
+   "speaker": "dragon",
+   "text": "西邊！風的尾巴！",
+   "en": "The west! At the tail of the wind!",
+   "listen": "tail",
+   "next": "c13"
+  },
+  "c13": {
+   "type": "narration",
+   "text": "賣起司的先生捧著起司，沿著西邊的城牆往南走，大家跟在後面，離他二十步。走到牆角，那裡比井低一個人高，離井八十幾步，風一吹過去就翻到城牆外面了。大家圍成一圈，用力吸氣，什麼也沒有聞到。他把起司包好，問有沒有人要吃。",
+   "en": "The man carries the cheese along the west wall to the low corner. Everyone breathes in and smells nothing at all. Then he wraps it up and asks if anyone is hungry.",
+   "listen": "breathes",
+   "next": "d01"
+  },
+  "d01": {
+   "type": "narration",
+   "text": "地方找到了，人還不夠。葛蘭要一百六十個，來了三十七個。他站在石斗上問了兩次，大家都說自己的手很忙。你看得出來，不是真的忙，是不好意思，因為每個人都怕以後人家指著他說，他就是挖那個的。葛蘭只好寫一張布告。",
+   "en": "They have found the place, but only thirty-seven people come to dig. The others are too embarrassed. So Glenn writes a notice.",
+   "listen": "embarrassed",
+   "next": "d02"
+  },
+  "d02": {
+   "type": "passage",
+   "title": "葛蘭的布告，和貼在下面的回話",
+   "hand": "notice",
+   "text": "【布告】\n我是葛蘭，管糧倉的。我算了八千個人的麥子、棉被、水、蠟燭，還有備用的線。我忘了一件事，是一條小龍提醒我的。\n今天早上有十九個人肚子痛。他們沒有吃壞東西，是喝了井水。井水會髒，是因為我們沒有地方去，大家就去了同一塊空地。我也去過。\n所以今天日落以前要挖八十個洞，明天再挖八十個。四個人挖兩個，我需要一百六十個人，現在來了三十七個，加上我三十八個。\n有人說，挖這個不好看。我想了一下，我做過最不好看的事，比這個難看很多，大家都知道是哪一件。這個不難看。\n只要大人。洞的邊會塌，孩子不可以靠近，也不可以進到洞裡幫忙。孩子可以縫布簾。\n挖好以後，路上會點燈，洞的邊上鋪木板。水和肥皂，我每天早上親自檢查，少一塊我就去補一塊。\n\n【下面的人貼上去的】\n我是灰渡的船夫。我們一船二十幾個人用一個桶，我不知道你們在不好意思什麼。我帶六個人來。\n我會縫，不會挖。布要多高？蹲下來不要露出頭，站起來可以跟隔壁說話，這樣好嗎？\n不好。不要跟隔壁說話。尤其是早上。\n我是昨天肚子痛的第七個。我好了，能走能跳。我來挖兩個人的份。我想知道的是，那塊起司現在放在誰家？\n我七十四歲，挖不動了，我可以坐在旁邊喊休息。我喊得很準。\n請問可不可以有一格的洞小一點？我女兒五歲，她怕掉下去。\n葛蘭大人，原來您也會去。我一直以為您不用。",
+   "glossary": [
+    {
+     "word": "布告",
+     "meaning": "貼在牆上，要讓大家知道的公開消息。"
+    }
+   ],
+   "questions": [
+    {
+     "id": "q7-twelve-thousand-d02-1",
+     "level": "interpret",
+     "prompt": "葛蘭在布告裡寫「我也去過」，對那些不好意思的大人，這一句有什麼作用？",
+     "choices": [
+      "說明那塊空地是他先找到的，請大家以後不要再用",
+      "讓大家知道他身體很好，喝了井水也沒有生病",
+      "把自己也算進去，別人就不必覺得只有自己丟臉",
+      "表示他已經查出來，是哪幾個人把井水弄髒的"
+     ],
+     "answer": 2,
+     "explanation": "大人在早上都低頭不說，怕被人知道。寫布告的人先說自己也去過，又說自己忘了，讀的人就不會覺得自己被罵。"
+    },
+    {
+     "id": "q7-twelve-thousand-d02-2",
+     "level": "infer",
+     "prompt": "「請問可不可以有一格的洞小一點」，跟其他回話比起來，這一句不一樣在哪裡？",
+     "choices": [
+      "別人在說自己能做什麼，這一句說計畫漏了誰",
+      "別人都贊成要挖，只有這個人覺得不應該挖",
+      "別人都寫得很好笑，只有這個人在怪葛蘭粗心",
+      "別人寫的是現在的事，這一句寫的是小時候的事"
+     ],
+     "answer": 0,
+     "explanation": "船夫、縫布的人、好起來的人和七十四歲的老先生，都在說自己可以幫什麼。這一句說的是一個需要：五歲的孩子會怕，也真的有危險，布告裡沒有寫到。"
+    },
+    {
+     "id": "q7-twelve-thousand-d02-3",
+     "level": "evaluate",
+     "prompt": "把這張布告和茉莉借來的舊紙比一比，兩份都要人做同一件事，方法有什麼不同？",
+     "choices": [
+      "舊紙用笑話讓人放鬆，布告用規定叫人一定要來",
+      "舊紙說明了為什麼要挖，布告只寫了要挖幾個",
+      "舊紙寫給孩子看，布告寫給很會挖洞的人看",
+      "舊紙直接下規定，布告先說自己的錯，再請人來"
+     ],
+     "answer": 3,
+     "explanation": "舊紙一條一條寫「要」和「不可以」，是給隊長背的。布告從「我忘了」寫起，說原因、說數目，也說自己做過難看的事，讓看的人自己決定要不要來。"
+    }
+   ],
+   "next": "d03"
+  },
+  "d03": {
+   "type": "narration",
+   "text": "日落的時候，牆角一共有一百八十一個大人，燈一盞一盞點起來。八十個洞，每一個旁邊都鋪了木板，有八個特別小，前面放了一塊矮矮的踏腳石。縫布簾的人用掉了葛蘭寫的那一捲備用的線，全部用完，一點也沒有剩。",
+   "en": "By sunset, one hundred and eighty-one grown-ups have come. Eight of the holes are extra small, for small children. And all of Glenn's extra thread is gone.",
+   "listen": "children",
+   "next": "d04"
+  },
+  "d04": {
+   "type": "line",
+   "speaker": "glenn",
+   "text": "我就說，要帶備用的線。",
+   "en": "I told you we'd need extra thread.",
+   "listen": "thread",
+   "next": "d05"
+  },
+  "d05": {
+   "type": "narration",
+   "text": "只剩一件麻煩。布簾八十片，全部是同一種麵粉袋做的，長得一模一樣，也不能敲門。剛才船夫走錯了，裡面傳來一聲很高的尖叫，他跑出來的時候，手上還拿著人家的肥皂。",
+   "en": "There's one more problem. All the curtains look the same, and you can't knock on a curtain. A sailor has already walked in on somebody.",
+   "listen": "knock",
+   "next": "d06"
+  },
+  "d06": {
+   "type": "line",
+   "speaker": "dragon",
+   "text": "掛帽子！每個人都有帽子！",
+   "en": "Use hats! Everybody has a hat!",
+   "listen": "hats",
+   "next": "d07"
+  },
+  "d07": {
+   "type": "choice",
+   "prompt": "帽子要怎麼掛？",
+   "options": [
+    {
+     "text": "「一村一排，頭上掛自己村子的帽子，自己那排自己洗。」",
+     "next": "d08",
+     "effects": [
+      {
+       "kind": "flag",
+       "flag": "q7-hat-village"
+      }
+     ]
+    },
+    {
+     "text": "「不分村。誰進去，就把自己的帽子掛在外面。」",
+     "next": "d10",
+     "effects": [
+      {
+       "kind": "flag",
+       "flag": "q7-hat-inside"
+      }
+     ]
+    }
+   ]
+  },
+  "d08": {
+   "type": "narration",
+   "text": "灰渡的船夫把帽子往竹竿上一丟，剛好掛住。山上的人掛了有耳朵的毛帽，石磨鎮掛草帽，草帽上還插了一枝麥子。不到半個鐘頭，每一排都有人拿著刷子，偷看隔壁那一排刷得有多乾淨。",
+   "en": "The sailors throw their cap onto a pole. The mountain people hang up a hat with ears. Soon every row is trying to be cleaner than the next one.",
+   "listen": "ears",
+   "next": "d09"
+  },
+  "d09": {
+   "type": "line",
+   "speaker": "molly",
+   "text": "比這個好。這個可以一直比下去。",
+   "en": "What a good contest. Please never stop.",
+   "listen": "contest",
+   "next": "d12"
+  },
+  "d10": {
+   "type": "narration",
+   "text": "賣起司的先生第一個去試。他把草帽掛在外面，走進去。小龍蹲在前面看著帽子，看得很認真，有人走過來，牠就很大聲地說，裡面有人喔，是賣起司的先生喔，他剛進去喔。",
+   "en": "The cheese seller goes first, and he hangs his hat outside. The dragon guards it. \"Somebody's in there!\" it tells everyone. \"It's the cheese man!\"",
+   "listen": "outside",
+   "next": "d11"
+  },
+  "d11": {
+   "type": "line",
+   "speaker": "cheese-man",
+   "text": "不用說是誰！",
+   "en": "You don't have to say who!",
+   "listen": "who",
+   "next": "d12"
+  },
+  "d12": {
+   "type": "narration",
+   "text": "茉莉提著一桶水過來，把肥皂放在最前面，看著每一個出來的人洗手，手心、手背、指縫，一個都不放過。水都改喝煮過的以後，從中午到現在，新來的肚子痛只有一個。她在簿子上寫下來，把這個數目圈了起來。",
+   "en": "Molly watches everyone wash their hands with soap. Since noon, only one more person has had a stomachache. She writes the number down and draws a circle around it.",
+   "listen": "soap",
+   "next": "d13"
+  },
+  "d13": {
+   "type": "line",
+   "speaker": "kettle-boy",
+   "text": "我弟弟可以坐起來了！他說他要吃李子！",
+   "en": "My brother is sitting up! He says he wants plums!",
+   "listen": "plums",
+   "next": "d14"
+  },
+  "d14": {
+   "type": "branch",
+   "if": {
+    "flag": "q7-hat-village"
+   },
+   "then": "d15",
+   "else": "d16"
+  },
+  "d15": {
+   "type": "ending",
+   "endingId": "hat-village",
+   "title": "一村一頂帽子",
+   "entry": "葛蘭算好了八千個人的麥子和棉被，忘了廁所。大家都去燭匠鋪子後面，那裡比井高，井水就髒了。我說挖在東門外，結果一塊起司證明我錯了。後來挖在西邊的牆角，一村一排，掛自己的帽子，還偷偷比誰刷得乾淨。",
+   "rewards": [
+    {
+     "kind": "coins",
+     "amount": 25
+    },
+    {
+     "kind": "item",
+     "id": "soup-jar"
+    }
+   ]
+  },
+  "d16": {
+   "type": "ending",
+   "endingId": "hat-inside",
+   "title": "外面有帽子，裡面有人",
+   "entry": "小龍站在布簾外面，一直告訴大家裡面是誰，沒有人請牠說。那八十格是今天挖好的，在西邊的牆角，誰進去就把帽子掛外面。早上葛蘭念了四張紙，連備用的線都有，就是沒有廁所。我本來選了東門外，是一塊起司說不行。",
+   "rewards": [
+    {
+     "kind": "coins",
+     "amount": 25
+    },
+    {
+     "kind": "item",
+     "id": "soup-jar"
+    }
+   ]
+  }
+ }
+}

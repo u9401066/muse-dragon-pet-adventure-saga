@@ -19,17 +19,22 @@ const TERM_NAME = { first: '上學期', winter: '寒假', second: '下學期', s
 /** 書裡走哪一邊：沒寫的走第一個選項 */
 const PREFER: Record<string, number> = { 'm7-nine-oclock/z01': 2 };
 
-export function novel(): Volume[] {
+/** 走到的每一篇，照孩子真正走的先後（scripts/pace.ts 用同一條路量測）。chapter 0 是序章 */
+export interface Stop { kind: 'main' | 'side' | 'tale'; volume: number; chapter: number; title: string; leaf: Leaf }
+
+export function novel(tell: (s: Stop) => void = () => {}): Volume[] {
   const live = <T extends { status?: string }>(x: T) => x.status === 'published';
   const zones = all<Zone>('maps').filter((z) => !!z.story), stories = all<StoryChapter>('story').filter(live), quests = all<Quest>('quests').filter(live), tales = all<RoadTale>('roads').filter(live);
   const regions = read<{ regions: { id: string; name: string }[] }>('maps/kingdom.json').regions;
   const parts = read<{ volumes: { volume: number; terms: Record<string, string> }[] }>('novel-parts.json').volumes;
-  const p = { ...defaultSave().progress };
+  const p = { ...defaultSave().progress }, now = { volume: 0, chapter: -1, title: '' };
   const holds = (f: string) => has(p, f);
-  const run = (id: string, title: string, pack: string, nodes: Quest['nodes'], beats: Zone['beats']): Leaf => {
+  const run = (kind: Stop['kind'], id: string, title: string, pack: string, nodes: Quest['nodes'], beats: Zone['beats']): Leaf => {
     const r = route({ id, nodes, beats }, holds, (f) => { if (!p.flags.includes(f)) p.flags.push(f); }, PREFER);
     p.story[id] = { beat: beats.length, at: null, ...r };
-    return { id, title, pack, ...r };
+    const leaf = { id, title, pack, ...r };
+    tell({ kind, ...now, leaf });
+    return leaf;
   };
   const sides: { volume: number; key: string; title: string; order: number; leaf: Leaf }[] = [], zoneAt = (id: string) => zones.findIndex((z) => z.id === id);
   /** 現在接得到的支線都走一遍；走完可能又開放別的 */
@@ -38,11 +43,11 @@ export function novel(): Volume[] {
       grew = false;
       for (const q of quests) if (q.thread !== 'main' && stateOf(q, p) === 'open') {
         const at = zoneAt(q.zone), z = zones[at]!;
-        sides.push({ volume: z.home ? volume : z.grade, key: z.id, title: z.name, order: z.home ? -1 : TERMS.indexOf(z.term) * 10 + (z.seq ?? 0), leaf: run(q.questId, q.title, q.zone, q.nodes, q.beats) }); grew = true;
+        sides.push({ volume: z.home ? volume : z.grade, key: z.id, title: z.name, order: z.home ? -1 : TERMS.indexOf(z.term) * 10 + (z.seq ?? 0), leaf: run('side', q.questId, q.title, q.zone, q.nodes, q.beats) }); grew = true;
       }
       if (!apart(p)) for (const t of tales) if (!p.story[t.taleId] && t.grade <= volume && (t.needs ?? []).every(holds)) {
         const g = regions.findIndex((r) => r.id === t.region);
-        sides.push({ volume: t.grade, key: `road-${t.region}`, title: `路上　${regions[g]?.name ?? '長明城外'}`, order: 100 + (g < 0 ? 9 : g), leaf: run(t.taleId, t.title, `road-${t.region}`, t.nodes, [{ at: t.startNode } as Zone['beats'][number]]) }); grew = true;
+        sides.push({ volume: t.grade, key: `road-${t.region}`, title: `路上　${regions[g]?.name ?? '長明城外'}`, order: 100 + (g < 0 ? 9 : g), leaf: run('tale', t.taleId, t.title, `road-${t.region}`, t.nodes, [{ at: t.startNode } as Zone['beats'][number]]) }); grew = true;
       }
     }
   };
@@ -55,10 +60,11 @@ export function novel(): Volume[] {
     for (const [i, id] of acts.entries()) { const z = where(id); termOf.set(id, !z.home ? z.term : z.story === id ? 'home' : i > 0 && termOf.get(acts[i - 1]!) !== 'home' ? termOf.get(acts[i - 1]!)! : 'first'); }
     const main = Object.entries(terms).map(([term, title]): Section => {
       const mine = acts.filter((id) => termOf.get(id) === term);
+      Object.assign(now, { volume, chapter: now.chapter + 1, title });
       const places = [...new Set(mine.map((id) => where(id).name))];
       return { title, sub: term === 'home' ? places.join('、') : `${TERM_NAME[term as keyof typeof TERM_NAME]}　${places.join('、')}`, leaves: mine.map((id) => {
         const s = stories.find((c) => c.chapterId === id), q = quests.find((c) => c.questId === id), z = where(id);
-        const leaf = run(id, (s ?? q)!.title, z.id, (s ?? q)!.nodes, s ? z.beats : q!.beats);
+        const leaf = run('main', id, (s ?? q)!.title, z.id, (s ?? q)!.nodes, s ? z.beats : q!.beats);
         errands(volume);
         return leaf;
       }) };

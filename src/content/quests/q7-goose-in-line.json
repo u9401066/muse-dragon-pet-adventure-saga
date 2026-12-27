@@ -1,0 +1,456 @@
+{
+  "questId": "q7-goose-in-line",
+  "title": "排隊的鵝到底要問什麼",
+  "curriculum": [
+    "自 Dc-IV-5",
+    "自 Fc-IV-1"
+  ],
+  "grade": 7,
+  "thread": "daily",
+  "status": "published",
+  "zone": "everlight-tower",
+  "giver": "林妮",
+  "note": "有一隻鵝天天自己來問事棚排隊，輪到牠，叫兩聲就走。林妮的簿子上，牠已經問了九次，九格答案都是空的。",
+  "needs": [
+    "done:m7-ask-everything"
+  ],
+  "cast": {
+    "linnie": "林妮",
+    "dragon": "小龍",
+    "wash-nelda": "奈達",
+    "goose-keeper": "養鵝的阿公"
+  },
+  "beats": [
+    {
+      "object": "ask-line",
+      "at": "a01",
+      "until": "b01",
+      "objective": "三月十六日早上，問事棚前面排了一隻鵝。過去看看牠要問什麼"
+    },
+    {
+      "object": "square-well7",
+      "at": "b01",
+      "until": "c01",
+      "objective": "十七日天剛亮，鵝從水井旁邊走過來了。跟在牠後面走一天"
+    },
+    {
+      "object": "ask-line",
+      "at": "c01",
+      "objective": "二十日，奈達太太又來排隊，鵝也來了。回棚子去，坐上你的凳子"
+    }
+  ],
+  "adds": [
+    {
+      "id": "queue-goose",
+      "kind": "npc",
+      "sprite": "npc-goose",
+      "name": "來排隊的鵝",
+      "at": [
+        14,
+        15
+      ],
+      "talk": [
+        "牠站得很直，前面的人往前一步，牠也往前一步。你跟牠說早安，牠看的是你旁邊那個人的褲腳。"
+      ],
+      "when": "before"
+    },
+    {
+      "id": "nelda-wash",
+      "kind": "npc",
+      "sprite": "woman",
+      "name": "奈達",
+      "at": [
+        7,
+        18
+      ],
+      "talk": [
+        "「洗衣服的最怕兩件事，下雨，還有鵝。」她把籃子換到另一隻手，「下雨會停。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "ask-line",
+      "talk": [
+        "棚子的柱子旁邊多了一個矮矮的水盆，盆邊寫著：「不用排隊。」狗、鴿子和口渴的小孩都來過。",
+        "林妮的簿子翻到三月七日那一頁，九個空格都補上字了。第五格寫的是：「她的鍋子沒有燒焦，牠也去看過了。」"
+      ]
+    },
+    {
+      "object": "nelda-wash",
+      "ending": "goose-skirt",
+      "talk": [
+        "「裙子送牠了，我現在穿藍的。」奈達說，「昨天我從鵝舍旁邊過，牠抬頭看我一眼，又把頭塞回那堆灰布裡。哼，不認得我了。」",
+        "「衣服晒得乾了，沒有人坐在上面。」她把被單甩開，「安靜得有點過分。」"
+      ]
+    },
+    {
+      "object": "nelda-wash",
+      "ending": "goose-walk",
+      "talk": [
+        "「傍晚那一趟，我現在都順便送衣服。」奈達說，「西邊那幾家看見鵝先到，就知道我快到了，會先把錢拿出來。」",
+        "「牠走前面了。」她指給你看，「走三步，回頭看看我的裙子還在不在。」"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "跟著勞倫茲走的小鵝",
+    "kind": "wild",
+    "text": "奧地利有一位研究動物的人，叫勞倫茲。他小時候，鄰居送他一隻剛出生一天的小鴨，小鴨就一直跟著他走，把他當成了媽媽。長大以後，他仔細研究灰雁，發現剛孵出來的小雁和小鴨，在生命最早的那幾天，看見誰在面前走動，就會認定誰，跟著誰。這種本事叫「銘印」。本來是為了不跟丟媽媽，可是要是牠們先看見的是人，就會跟著人走，連下水游泳也跟。一九七三年，他和另外兩位科學家一起得到諾貝爾獎。你在公園看見小鴨排成一列，讓牠們先過，不要走進隊伍中間，也不要抱走跟著你的那一隻。",
+    "sketch": [
+      "剛孵出來",
+      "跟著走",
+      "灰雁"
+    ],
+    "sources": [
+      "https://www.nobelprize.org/prizes/medicine/1973/lorenz/biographical/",
+      "https://www.pbs.org/wnet/nature/flight-school-the-man-who-walked-with-geese/2656/"
+    ]
+  },
+  "startNode": "a01",
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "三月十六日早上，問事棚前面的隊伍排過了水井。第七個是一隻白鵝。牠站在一位灰裙子的太太後面，前面走一步，牠走一步，前面停，牠也停。後面抱著破凳子的叔叔很客氣，跟牠隔了一個人的距離。",
+      "en": "On the morning of March sixteenth, the line goes all the way past the well. The seventh one is a white goose, and it's standing very straight.",
+      "listen": "goose",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "linnie",
+      "text": "第十天了。前面九天，我每一天都有記。",
+      "en": "This is the tenth day. I wrote down the other nine.",
+      "listen": "tenth",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "灰裙子的太太坐上凳子。她先看看後面那排人，才小聲問你，今天幾號？你說十六號。她說了謝謝就站起來。鵝走到凳子前面，伸長脖子，嘎，嘎，叫了兩聲，一個轉身，走了。整排的人都笑出聲音。",
+      "en": "The lady in the gray skirt sits down and asks what day it is. Then the goose steps up, calls twice, turns around and leaves. Everybody laughs.",
+      "listen": "skirt",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "這個我會翻。第一聲，牠想當塔主。第二聲，牠要快一點。",
+      "en": "I can translate. The first call means it wants to be a tower lord. The second one means soon.",
+      "listen": "translate",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "林妮沒有把這句寫進去。她把簿子轉過來給你看，問的人那一欄，她寫了九個「鵝」，答案那一欄，空了九格。她說別人的都補好了，只有這九格，每天晚上闔起簿子以前都會看到。",
+      "en": "Linnie doesn't write that down. She turns the book around. Nine times it says goose, and nine times the answer is empty.",
+      "listen": "empty",
+      "next": "p1"
+    },
+    "p1": {
+      "type": "passage",
+      "title": "林妮的簿子，鵝的那幾格",
+      "text": "（我看見的，直接寫。別人猜的，放在括號裡。　林妮）\n\n【三月七日】牠第一次來。前一位是灰裙子的太太，問今天幾號。鵝叫兩聲，往水井走。\n（麵包店的人說，牠要問哪裡有麵包屑。）\n\n【八日】前一位還是灰裙子的太太，問明天會不會下雨。鵝叫兩聲，往水井走。\n（箍桶子的人說，牠來告隔壁的狗。賣線的說狗怕牠，應該是狗來告牠才對。）\n\n【九日】前一位，灰裙子的太太，問「藍」字怎麼寫。鵝叫兩聲，往水井走。\n（小龍說牠要當塔主。這一條是小龍自己要我寫的。）\n\n【十日】下大雨，大家都擠在棚子底下。灰裙子的太太問，雨什麼時候停。鵝淋得全身都是水珠，照樣叫兩聲，往水井走。她今天走得慢，籃子上蓋著布，一直回頭看牠，好像想叫牠回家，又沒有叫。\n\n【十一日】沒有輪到牠。灰裙子的太太排到一半，說鍋子忘在火上，跑回家去了。鵝也離開隊伍，跑得比她還快。\n（我猜，是牠等得不耐煩了。）\n\n【十二日】灰裙子的太太沒有來。鵝沒有排隊，牠站在棚子的柱子旁邊，誰走過去，牠就把脖子伸長看一下。看到太陽下山，叫兩聲，走了。\n\n【十三日】來了一位藍圍裙的太太，我看了兩次才認出來，就是她。她說灰裙子洗了，還沒有乾。鵝今天排在磨刀的叔叔後面，他穿灰外套，長到膝蓋。排到第三個，叔叔把外套脫下來掛在手上，鵝抬頭看看他，走掉了。\n\n【十四日】灰裙子回來了。鵝排在她後面，站得很直。她問一隻手有幾根手指頭。我還以為我聽錯了。鵝叫兩聲，往水井走。\n\n【十五日】她問今天幾號。這一題她七日問過，牆上也有寫。鵝叫兩聲，往水井走。\n\n（九格答案，都空著。）",
+      "questions": [
+        {
+          "id": "q7-goose-in-line-p1-1",
+          "level": "infer",
+          "prompt": "把十二日和十三日放在一起看，哪一個推論最站得住？",
+          "choices": [
+            "牠找的是一塊灰灰長長的東西，不一定認得人",
+            "牠不喜歡下雨天，所以天氣不好就不肯排隊",
+            "牠跟磨刀的叔叔很熟，每次看見他就會跟上去",
+            "牠認得那位太太的臉，就算她換了衣服也找得到"
+          ],
+          "answer": 0,
+          "explanation": "十三日她本人來了，只是穿藍圍裙，鵝沒有去排在她後面，反而跟著灰外套。外套一脫下來，牠就走了。所以牠認的可能是灰色那一塊。"
+        },
+        {
+          "id": "q7-goose-in-line-p1-2",
+          "level": "interpret",
+          "prompt": "十一日括號裡那一句，為什麼放在括號裡比較好？",
+          "choices": [
+            "因為那一天的雨太大，字都看不清楚了",
+            "因為那是灰裙子的太太說的，林妮只是照抄",
+            "因為她看見鵝跑了，沒看見牠為什麼跑",
+            "因為那一天鵝沒有叫，不能算是來問事"
+          ],
+          "answer": 2,
+          "explanation": "她看見的是「鵝離開隊伍，跑得比她還快」。「不耐煩」是林妮替牠想的理由。把其他幾天放進來看，牠更像是跟著那位太太走的。"
+        },
+        {
+          "id": "q7-goose-in-line-p1-3",
+          "level": "infer",
+          "prompt": "那位太太問的幾個問題，放在一起看，最奇怪的是什麼？",
+          "choices": [
+            "她問的都跟天氣有關係，好像很怕下雨",
+            "她的問題都很短，卻每天花半天來排隊",
+            "她問的事情太難，連補頁人也答不出來",
+            "她每次都替後面的鵝問，自己沒有事"
+          ],
+          "answer": 1,
+          "explanation": "今天幾號，牆上就寫著，一隻手有幾根手指頭，更不用問。為了這種問題天天來排隊，她心裡大概有另外一題，沒有說出來。"
+        }
+      ],
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "你把十一日那一格又看了一次。林妮用筆尾巴點點最後兩格，說她本來只想知道鵝要問什麼，現在她還想知道另一件事，一個大人，為什麼要來問一隻手有幾根手指頭。",
+      "en": "You read the eleventh again. Linnie says she has two questions now. Why does a grown woman ask how many fingers are on one hand?",
+      "listen": "fingers",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "linnie",
+      "text": "你明天跟著牠走一天，好不好？我替你坐這張凳子。答不出來的，我就說明天再來。",
+      "en": "Will you follow it tomorrow, all day long? I'll sit on this stool for you.",
+      "listen": "follow",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "十七日，天剛亮，你和小龍蹲在水井後面。鵝從西邊那條巷子出來，走得很急，肚子左搖右擺，經過麵包店沒有停，經過三個掉在地上的麵包屑，也沒有停。小龍替牠撿起來了，說是不要浪費。",
+      "en": "At dawn on the seventeenth, you hide behind the well. The goose hurries out of the west lane. It doesn't even stop for bread.",
+      "listen": "hurries",
+      "next": "t1"
+    },
+    "t1": {
+      "type": "tale",
+      "title": "鵝看見的街",
+      "text": "鵝走進水井後面那排院子，在第三家停下來。那一家的繩子上晾著十幾件衣服，最邊邊是一條灰裙子，洗得很舊了，下襬垂到離地一個手掌高。\n\n鵝走到裙子底下，轉兩圈，坐下去，把脖子往背上一放，閉起眼睛。\n\n「牠來睡覺的喔？」小龍很失望，「走這麼遠，來睡覺？」\n\n門開了，那位太太抱著一大籃衣服出來。看見鵝，她把籃子放在腳邊，站著看了牠一下。\n\n「你又來了。」她說。\n\n她叫奈達，替人洗衣服。她今天穿的是另一條灰裙子，兩條一模一樣，剪同一塊布做的。她一走，鵝就醒了。她去井邊提水，鵝去井邊。她送衣服到東門，鵝跟到東門。她走快，鵝就用跑的，翅膀張開來，啪啪啪，像踩著一雙太大的鞋子。有一次她躲進人家門後，鵝找不到她，站在街上轉圈子，叫得好大聲，賣線的出來罵，說誰家的鵝沒有人管。\n\n她只好自己走出來。\n\n「牠坐在我的乾淨衣服上，我得重洗。牠站在我腳後面，我一轉身就踢到。」她跟你說，「我去客人家收錢，人家先問，這隻賣不賣。」她越說越小聲，好像在說一件不好意思的事。\n\n你問，那牠為什麼要跟妳？\n\n「我怎麼會知道。」奈達說，「我又不會養鵝。我沒有餵過牠，一次也沒有。」\n\n中午，她坐在臺階上吃飯，鵝坐在她旁邊，靠著她的裙子。你忽然想到一件事。你趴下去，把下巴放在地上，跟鵝一樣高。\n\n街上的人都沒有頭了。你看見靴子，木底鞋，褲腳，一根拐杖，水桶的底，還有裙子，紅的，褐的，一塊一塊從眼前走過去，每一塊都差不多。只有一塊灰的，一直停在那裡沒有走。\n\n「你趴在那裡幹什麼？」奈達問。\n\n「我在當鵝。」你說。\n\n小龍也趴下來了。牠看了半天，說牠看見掉在門檻底下的半塊餅乾。\n\n下午，鵝沒有再去別的地方。太陽碰到西牆的時候，牠站起來，抖一抖尾巴，朝著巷子那頭叫了兩聲，自己走了。奈達說，每天都是這個時候。你跟在後面，走過三條巷子，走到西牆邊的一間鵝舍。竹籬笆底下有一個洞，牠把頭一低，鑽進去了。",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "鵝舍的門口坐著一位阿公，手上在補籬笆，補的就是那個洞。他說他補了八次，每次天沒亮，牠又鑽出去一個新的。他聽說你是來問那隻白鵝的，把木槌放下，叫你坐在飼料桶上。",
+      "en": "An old man is mending the fence. He's fixed that hole eight times. When you ask about the white goose, he puts down his hammer.",
+      "listen": "fence",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "goose-keeper",
+      "text": "牠是老灰孵的。五顆蛋，只出來一隻。老灰走到哪裡，牠就跟到哪裡，連打雷都不怕。",
+      "en": "Old Grey was its mother. She had five eggs, and only this one hatched.",
+      "listen": "hatched",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "老灰是灰的，尾巴底下白白的一圈，在這裡活了十九年。過年前有一天早上，牠沒有起來。阿公說白鵝在稻草旁邊坐了四天，第五天籬笆就有了第一個洞。說完，他回頭數籬笆裡的鵝，多數了一隻。",
+      "en": "Old Grey was nineteen. One winter morning she didn't get up. The white goose sat beside the straw for four days. Then the first hole appeared.",
+      "listen": "straw",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "你跟奈達借了一條灰裙子，又跟染布的借了一塊藍布。第二天和第三天，你們沒有再猜，用試的。林妮說一次只能換一樣，而且要站遠一點，不要讓鵝看見是誰拿著掃把。寫下來的紙，你先拿給她看。",
+      "en": "You borrow a gray skirt and a blue cloth. For two days you stop guessing and start testing. Change only one thing at a time, Linnie says.",
+      "listen": "testing",
+      "next": "p2"
+    },
+    "p2": {
+      "type": "passage",
+      "title": "跟著鵝記的一張紙",
+      "text": "【三月十八日，奈達家的院子，沒有風】\n\n第一次。灰裙子綁在掃把上，掃把靠著牆。人都躲進屋裡。\n看見的：鵝在三步外面停住，脖子伸長，看了數到二十那麼久。走過去，用嘴巴碰一下裙邊，坐下來，靠著。\n\n第二次。換成藍布，一樣的掃把，靠著一樣的牆。\n看見的：鵝從前面走過去，沒有停。牠繞了院子一圈，坐到水缸後面，水缸是灰的。\n\n第三次。灰裙子綁在掃把上，奈達穿藍圍裙站在另外一邊，叫牠。\n看見的：牠抬頭看她，往她那邊走了兩步，又回去坐在掃把旁邊。奈達說：「好啊，我輸給一根掃把。」\n這一次要多記一句：裙子沒有動，人有動，牠還是選裙子。\n\n【三月十九日，下小雨】\n\n第四次。跟第一次一樣，只是叫小龍拿著掃把走路。\n看見的：小龍走到哪裡，鵝跟到哪裡。小龍開始跑，鵝也跑。小龍喊救命。\n\n【養鵝的阿公說的話，林妮寫】\n\n老灰走路慢，尾巴會左右擺。小的時候，牠一睜開眼睛，看見的就是那個尾巴。\n老灰帶牠出去吃草，走一段，叫兩聲，小的回兩聲，叫牠跟緊。太陽下山要回家，也是叫兩聲。\n老灰剛走的那幾天，我抱了別的母鵝去陪牠，都是白的，牠看也不看。\n牠後來會不會把裙子當成老灰？我不知道，我也想知道。我只知道老灰不在了以後，牠每天出去，天黑以前一定回來，回來就叫兩聲，好像我應該回牠。\n我沒有回過。我以為牠是在討飼料。\n\n【還沒有弄清楚的】\n\n一、牠心裡怎麼想，我們看不見。\n二、只試了一隻鵝，別的鵝會不會這樣，不知道。阿公說他養了四十年，也沒有看過第二隻。",
+      "questions": [
+        {
+          "id": "q7-goose-in-line-p2-1",
+          "level": "infer",
+          "prompt": "要知道鵝跟的是「裙子」還是「奈達」，哪一次試驗最有用？",
+          "choices": [
+            "第一次，因為鵝用嘴巴碰了裙邊，還靠著坐下來",
+            "第二次，因為鵝繞了一圈，坐到水缸後面",
+            "第四次，因為小龍跑起來的時候，鵝也跑",
+            "第三次，因為裙子和奈達分成了兩邊"
+          ],
+          "answer": 3,
+          "explanation": "別的幾次，奈達都不在旁邊。只有第三次把灰裙子和奈達這個人放在兩邊，鵝往她走了兩步，又回去坐在裙子旁邊。"
+        },
+        {
+          "id": "q7-goose-in-line-p2-2",
+          "level": "interpret",
+          "prompt": "林妮的簿子上，鵝常常「叫兩聲」。讀了阿公的話，這兩聲可以怎麼重新看？",
+          "choices": [
+            "牠要的飼料，剛好每次都是兩份",
+            "從前牠們要走了，就用兩聲叫對方跟上",
+            "牠學人說話，兩聲就是「謝謝」的意思",
+            "牠在數前面還有幾個人，數到二就走"
+          ],
+          "answer": 1,
+          "explanation": "阿公說老灰走一段就叫兩聲，小的回兩聲，要回家也是兩聲。灰裙子一站起來要走，鵝就叫兩聲，時間正好對得上。大家以為牠在發問，是因為牠剛好站在凳子前面。"
+        },
+        {
+          "id": "q7-goose-in-line-p2-3",
+          "level": "evaluate",
+          "prompt": "照這張紙的寫法，哪一句應該放進「還沒有弄清楚的」？",
+          "choices": [
+            "下小雨的那一天，牠還是跟著灰裙子走",
+            "牠看見藍布的時候，沒有停下來",
+            "老灰不在了，牠覺得很傷心",
+            "水缸是灰的，牠坐到水缸後面"
+          ],
+          "answer": 2,
+          "explanation": "「傷心」是心裡的事，看不見，也沒有辦法用掃把試。另外三句都是有人在旁邊看見、照樣寫下來的。阿公自己也說，他不知道。"
+        },
+        {
+          "id": "q7-goose-in-line-p2-4",
+          "level": "infer",
+          "prompt": "阿公說：「我沒有回過。我以為牠是在討飼料。」這兩句話放在一起，聽得出他怎麼了？",
+          "choices": [
+            "他現在才想到，那兩聲可能是在等他回答",
+            "他很生氣，因為鵝每天都吃得太多了",
+            "他很得意，因為他猜對了鵝想要什麼",
+            "他覺得鵝叫太吵，希望牠不要回來"
+          ],
+          "answer": 0,
+          "explanation": "他剛剛才說，從前老灰叫兩聲，小的就回兩聲。說著說著，他想到鵝天天回來也叫兩聲，而他一次也沒有回。"
+        }
+      ],
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "阿公要林妮把他說的念一次給他聽。念完，他走到籬笆邊，那隻白鵝剛好鑽回來，羽毛上都是雨。牠叫了兩聲。阿公清清喉嚨，也嘎了兩聲，叫得不太像。鵝歪著頭看他，看了一下，才走進去。",
+      "en": "The white goose comes home in the rain and calls twice. The old man clears his throat and calls back. It doesn't sound right, but the goose looks at him.",
+      "listen": "throat",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "二十日早上，奈達又來了，鵝在她後面。前面的人問完藥，問完田溝，輪到她。她坐下來，照樣回頭看一眼那排人，問你，今天幾號？林妮的筆停在紙上。你沒有回答，你把凳子往前拉了一點。",
+      "en": "On the twentieth, Nelda sits down again and looks back at the line. What day is it, she asks. You don't answer. You pull your stool closer.",
+      "listen": "closer",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "你小聲問她，妳排了這麼多天，真的是要問這個嗎？她把裙子上的皺褶拉平，又弄皺。後面那隻鵝靠過來，把頭放在她的膝蓋旁邊。隊伍裡已經有人在忍笑，肩膀一抖一抖的。",
+      "en": "You ask her quietly if that's really her question. She smooths her skirt. The goose leans its head beside her knee, and someone in line tries not to laugh.",
+      "listen": "really",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "wash-nelda",
+      "text": "……我要問的就是牠。牠為什麼一直跟著我？我第一天就是來問這個的。",
+      "en": "It's my question. Why does it follow me? I came to ask that on the very first day.",
+      "listen": "question",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "她說第一天她才剛坐下來，鵝就在後面叫了兩聲，全部的人都笑了，她就說，沒事，今天幾號。她回家氣自己，第二天再來，又一樣。前面的人問的是藥，是船。她排到今天，一次也不敢說要問一隻鵝。",
+      "en": "On the first day the goose called twice, and everyone laughed. So she asked the date instead. Other people asked about medicine and boats. She only had a goose.",
+      "listen": "instead",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "林妮把簿子往前翻，翻到三月七日，兩根手指頭一左一右，順著兩欄往下滑。滑到最底下，她說，那我記錯了，不是兩個人各問各的。她在奈達和鵝的中間畫了一條線，把兩格連起來。",
+      "en": "Linnie turns back to March seventh. She draws a line between Nelda and the goose, and joins the two boxes together.",
+      "listen": "joins",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "你把那張紙念給奈達聽，念到掃把，她笑出來。念到老灰，她低頭看了看自己的裙子，沒有再說話。後面抱破凳子的叔叔本來在笑，也不笑了，他說，欸，那妳那條裙子，是幾年前的？",
+      "en": "You read her the paper. She laughs at the broom. When you reach Old Grey, she looks down at her skirt and says nothing.",
+      "listen": "broom",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "wash-nelda",
+      "text": "我有兩條，一條可以給牠。……可是牠要的說不定是會走路的。你說呢？",
+      "en": "I have two of them. One can be for the goose. But maybe it wants one that walks.",
+      "listen": "walks",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "tale",
+      "title": "整排的人都在想辦法",
+      "text": "「借過，借過，我聽不到。」後面的人往前擠，隊伍變成一個圈，把凳子圍在中間。鵝站在圈圈的正中央，看著好多褲腳。\n\n「簡單啊。」抱破凳子的叔叔說，「把那條舊的鋪在鵝舍裡。牠冷了有東西靠，妳也可以好好做事。我家小孩小的時候，也要抱我太太的圍裙才肯睡，太太不在也行，圍裙在就行。」\n\n「布又不會走。」賣線的說，「你沒有聽他念嗎？裙子不動，牠坐在旁邊。裙子一動，牠用跑的。牠要的是走在前面的那個。」\n\n「那她要走到什麼時候？」\n\n「傍晚繞過去一趟就好了嘛。帶牠回家，多走三條巷子。」\n\n「你去走。」奈達說。\n\n「我又沒有灰裙子。」賣線的說。\n\n大家都笑了，奈達自己也笑。這一次鵝沒有叫，她笑完，也沒有急著站起來。\n\n有個牽著弟弟的女孩舉手，問了一句大家都沒有問到的：「可是牠明天會不會改跟別人？穿灰衣服的人那麼多。」\n\n沒有人答得出來。林妮翻到那張紙的最下面，把這一題寫成第三條。\n\n「還有，」女孩的弟弟說，「牠口渴。」\n\n大家低頭看。鵝把脖子彎下去，在石板縫裡找昨天剩下的一點雨水。牠每天從西牆走過來，排半個上午，叫兩聲，再走過去。簿子上寫了那麼多天，沒有人寫過這一件。\n\n「那個不用想了。」林妮放下筆，「我去拿盆子。」\n\n她走以後，兩邊又開始吵。抱破凳子的說裙子，賣線的說走路，兩邊都有人點頭。吵到後來，他們發現奈達沒有在聽，她正在數自己一天要走幾條巷子，用手指頭數，一隻手不夠。\n\n「都只能先試試看。」你說，「不行，再換。」",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "choice",
+      "prompt": "奈達數完了，抬頭看你，手裡捏著裙角。先試哪一個？",
+      "options": [
+        {
+          "text": "把舊的那一條鋪在鵝舍裡，今天就去。",
+          "next": "d01a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-goose-skirt"
+            }
+          ]
+        },
+        {
+          "text": "每天傍晚繞去西牆，讓牠跟著走回家。",
+          "next": "d01b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-goose-walk"
+            }
+          ]
+        }
+      ]
+    },
+    "d01a": {
+      "type": "narration",
+      "text": "下午，你們把灰裙子鋪進鵝舍的稻草上。鵝在三步外面停住，伸長脖子看，走過去踩一踩，坐下，把裙邊一點一點拉到自己肚子底下。奈達穿著藍圍裙在門口叫牠，牠沒有抬頭。",
+      "en": "You lay the skirt on the straw. The goose sits down and pulls the hem under its belly. Nelda calls from the door in her blue apron. It doesn't look up.",
+      "listen": "apron",
+      "next": "d02a"
+    },
+    "d02a": {
+      "type": "narration",
+      "text": "隔天早上，籬笆沒有新的洞，隊伍裡也沒有鵝。大家等著，沒有人叫那兩聲，整排安安靜靜的。第三天，鵝又來了。牠一路走到棚子，看了看每個人的褲腳，看到水盆，喝了幾口，自己走回去。",
+      "en": "The next morning there's no new hole and no goose. On the third day it comes back, looks at everybody's feet, drinks some water and walks home.",
+      "listen": "drinks",
+      "next": "e01"
+    },
+    "d01b": {
+      "type": "narration",
+      "text": "傍晚，奈達送完最後一家的衣服，往西牆走。她走得比平常慢，鵝跟在後面，不用跑了。走到籬笆門口，她讓到旁邊，鵝朝她叫兩聲。她左右看了看，巷子裡沒有人，她很快地學了兩聲。",
+      "en": "In the evening Nelda walks to the west wall, slowly this time. At the gate the goose calls twice. She checks that nobody is there, and calls twice too.",
+      "listen": "slowly",
+      "next": "d02b"
+    },
+    "d02b": {
+      "type": "narration",
+      "text": "巷子裡是沒有人，可是牆頭上有。第二天，整條街的小孩看見她就嘎，嘎。奈達拿溼衣服追他們，追到一半自己笑得跑不動。鵝還是每天早上去排隊，輪到牠以前，牠會先去柱子旁邊的水盆喝兩口。",
+      "en": "Somebody was on the wall. The next day every child on the street calls at her. She chases them with wet laundry until she laughs too hard to run.",
+      "listen": "laundry",
+      "next": "e02"
+    },
+    "e01": {
+      "type": "ending",
+      "endingId": "goose-skirt",
+      "title": "灰裙子鋪進了鵝舍",
+      "entry": "奈達排了好幾天，要問的是鵝為什麼跟著她，鵝一叫，大家一笑，她就改問今天幾號。鵝的媽媽老灰是灰的，過年前走了。灰裙子鋪進鵝舍，隔天早上，籬笆沒有新的洞。林妮補好九格，第一格寫了半頁，後面大多寫「同上」。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        }
+      ]
+    },
+    "e02": {
+      "type": "ending",
+      "endingId": "goose-walk",
+      "title": "傍晚多走三條巷子",
+      "entry": "奈達現在每天傍晚走在前面，鵝跟在後面，一路走回西牆。鵝的媽媽老灰是灰的，過年前走了，奈達的裙子也是灰的。這一題她排了好幾天才問出口，因為鵝一叫，大家就笑。林妮補好九格，問我「嘎」字怎麼寫，兩個都要寫。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,457 @@
+{
+ "questId": "q7-barrel-hoop",
+ "title": "梨樹卡住了一圈桶箍",
+ "grade": 7,
+ "curriculum": [
+  "自 Bc-IV-3",
+  "國 Ba-IV-1"
+ ],
+ "thread": "daily",
+ "remark": {
+  "title": "鐵絲會長進樹裡面",
+  "kind": "wild",
+  "text": "樹幹會一年一年變粗，在樹皮底下一層一層長出新的木頭。要是綁樹的繩子、鐵絲忘了拿掉，樹長粗了就會被勒住，有的還會慢慢把鐵絲包進去。樹皮底下有運送水和養分的路，勒得太緊，樹會越來越沒有力氣。所以新種的樹旁邊綁了支架，等根抓穩了就要拆，通常一兩年內。在公園看到繩子勒進樹皮裡，不要自己用刀割，可以請大人打電話告訴管理的單位。",
+  "sketch": [
+   "一年一年變粗",
+   "繩子忘了拿掉",
+   "樹皮底下有路",
+   "告訴管理單位"
+  ],
+  "sources": [
+   "https://extension.umd.edu/resource/embedded-wires-nylon-cord-and-wire-baskets",
+   "https://ws.tycg.gov.tw/001/Upload/115/relfile/13461/985280/20230323152102.pdf"
+  ]
+ },
+ "status": "published",
+ "zone": "tower-square",
+ "giver": "tree-bench",
+ "note": "歐珀的水桶爛了，桶箍留在樹幹上。每個人經過都想把它拿下來，每個人都拿不下來。",
+ "needs": [
+  "done:q7-pear-refugee",
+  "done:m7-pick-up-the-pen"
+ ],
+ "cast": {
+  "opal": "歐珀",
+  "pia": "皮亞",
+  "lulu": "露露",
+  "box-girl": "門框家的女孩",
+  "hoop-smith": "打鐵的師傅",
+  "small-kid": "不認識的小孩",
+  "dragon": "小龍"
+ },
+ "solo": true,
+ "beats": [
+  {
+   "object": "tree-bench",
+   "at": "a01",
+   "until": "b01",
+   "objective": "塔的西邊，矮牆前面，有一張長椅。坐下來，聽這一棵樹的事"
+  },
+  {
+   "object": "tree-bench",
+   "at": "b01",
+   "until": "c01",
+   "objective": "長椅底下有一個醃菜的陶罐，裡面有四張紙，都沒有寫日期，順序也亂了"
+  },
+  {
+   "object": "tree-bench",
+   "at": "c01",
+   "objective": "第二天，打鐵的師傅真的帶著鋸子來了。樹下站著好多人"
+  }
+ ],
+ "adds": [
+  {
+   "id": "tree-bench",
+   "kind": "clue",
+   "sprite": "detail-door-bench",
+   "name": "樹下的長椅",
+   "at": [
+    5,
+    18
+   ],
+   "talk": [
+    "塔西邊的矮牆前面，有一張舊長椅。椅腳換過，椅面沒有換，中間磨得凹下去一塊。"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "object": "tree-bench",
+   "talk": [
+    "長椅上放著一籃梨，籃子邊綁著一張紙：「誰都可以拿。很硬，要等到晚上。」有人在底下加了一行：「真的要等，我試過了。」"
+   ]
+  },
+  {
+   "object": "tree-bench",
+   "ending": "village-branch",
+   "talk": [
+    "長椅旁邊的牆上釘著一封從晚梨村來的信，只有一行：「活了，三片葉子。」"
+   ]
+  },
+  {
+   "object": "tree-bench",
+   "ending": "wall-seeds",
+   "talk": [
+    "牆邊多了一排小竹片，一共八片，上面寫著「不知道」。第三個不知道已經長到膝蓋高了，葉子有一點尖。"
+   ]
+  }
+ ],
+ "nodes": {
+  "a01": {
+   "type": "narration",
+   "text": "這件事很長，長到書裡放不下，我只好跳著說。每跳一次，會過好幾年，過了幾年我不告訴你。你看樹有多粗，看旁邊是誰，看他們幾歲了，自己算。你就坐在那裡。那張長椅，後來就是放在那裡的。",
+   "en": "This story is so long that I'll have to jump. Every jump is a few years, and I won't tell you how many. Look at the tree, and look at the people. Then work it out yourself.",
+   "listen": "jump",
+   "next": "a02"
+  },
+  "a02": {
+   "type": "narration",
+   "text": "大風過去以後的第一個秋天。歐珀來搬她的水桶，要帶回晚梨村。她彎下腰抱住，用力，桶子沒有動。她把旁邊的土撥開來看，桶底爛了一個洞，有一條白白的根從洞裡鑽出來，鑽進石板縫，不知道已經走了多遠。",
+   "en": "It's the first autumn after the great wind. Opal has come to take her bucket home, but it won't move. A white root has gone out through the bottom and in between the stones.",
+   "listen": "root",
+   "next": "a03"
+  },
+  "a03": {
+   "type": "line",
+   "speaker": "opal",
+   "text": "……我抱著你，坐了兩天的車，你自己選這裡啊。",
+   "en": "I held you in my arms for two whole days, and you chose this place by yourself.",
+   "listen": "chose",
+   "next": "a04"
+  },
+  "a04": {
+   "type": "line",
+   "speaker": "dragon",
+   "text": "可以把根剪掉！剪掉就可以走了！",
+   "en": "We can cut the root! Then it can go!",
+   "listen": "cut",
+   "next": "a05"
+  },
+  "a05": {
+   "type": "line",
+   "speaker": "opal",
+   "text": "剪掉，是我想走，不是它想走。算了。樹又不會走路，它走這一次，很了不起了。",
+   "en": "If I cut it, that's me wanting to go, not the tree. Never mind. Trees can't walk. It walked once, and that's a lot for a tree.",
+   "listen": "tree",
+   "next": "a06"
+  },
+  "a06": {
+   "type": "narration",
+   "text": "冬天，我記得是下霜的那天早上，有人在巷子裡大叫，樹死了！大家跑過去，三片葉子掉在地上，咖啡色的，桶子裡剩一根光光的棍子。門框家的女孩蹲在那裡，把葉子一片一片撿起來，想要用飯粒黏回去。",
+   "en": "One frosty morning somebody shouts, \"The tree is dead!\" Its three brown leaves are on the ground. A little girl picks them up and tries to stick them back on with rice.",
+   "listen": "dead",
+   "next": "a07"
+  },
+  "a07": {
+   "type": "choice",
+   "prompt": "皮亞剛好進城來送梨乾。大家都看著她。你先問：",
+   "options": [
+    {
+     "text": "「它還有救嗎？」",
+     "next": "a08"
+    },
+    {
+     "text": "「它是不是在睡覺？」",
+     "next": "a09"
+    }
+   ]
+  },
+  "a08": {
+   "type": "line",
+   "speaker": "pia",
+   "text": "救什麼？它好得很。",
+   "en": "Save it from what? It's perfectly fine.",
+   "listen": "what",
+   "next": "a10"
+  },
+  "a09": {
+   "type": "line",
+   "speaker": "pia",
+   "text": "欸，被你說中了。樹也要睡，睡一整個冬天，比小龍還會睡。",
+   "en": "You're right, you know. Trees sleep, too. This one sleeps all winter, even more than the dragon does.",
+   "listen": "sleep",
+   "next": "a10"
+  },
+  "a10": {
+   "type": "narration",
+   "text": "她拉著女孩的手指，去摸棍子的旁邊。那裡有一個小小的、硬硬的東西，尖尖的，包得很緊，比米粒大不了多少。皮亞說，這個叫芽，明年的葉子，今年就先摺好放在裡面了。女孩把手縮回來，小聲地跟它說，對不起，吵到你了。",
+   "en": "Pia puts the girl's finger on something small and hard. It's a bud, and next year's leaves are already folded up inside. \"Sorry,\" the girl whispers to the tree. \"Did I wake you?\"",
+   "listen": "bud",
+   "next": "a11"
+  },
+  "a11": {
+   "type": "narration",
+   "text": "我跳過去了。樹長到窗臺那麼高，桶子散了。木片一片一片掉下來，拿去燒火，只有外面那一圈鐵的桶箍，掉在地上，圍著樹。它一點也不礙事。每一個走過去的人，都彎下腰，想順手把它撿起來。",
+   "en": "I'm jumping now. The tree is as high as the windowsill, and the bucket has fallen apart. Only the iron ring, the hoop, is left. It's lying on the ground around the tree, and everyone who walks past tries to pick it up.",
+   "listen": "hoop",
+   "next": "a12"
+  },
+  "a12": {
+   "type": "line",
+   "speaker": "lulu",
+   "text": "奇怪，這個拿不出來耶！往上拉，樹枝擋住。往下，是地。",
+   "en": "That's strange. I can't get it off! If I pull it up, the branches are in the way. And down there is the ground.",
+   "listen": "off",
+   "next": "a13"
+  },
+  "a13": {
+   "type": "line",
+   "speaker": "dragon",
+   "text": "我來！我力氣大！",
+   "en": "Let me! I'm strong!",
+   "listen": "strong",
+   "next": "a14"
+  },
+  "a14": {
+   "type": "line",
+   "speaker": "opal",
+   "text": "你的爪子放下來。",
+   "en": "Put your claws down.",
+   "listen": "claws",
+   "next": "a15"
+  },
+  "a15": {
+   "type": "narration",
+   "text": "歐珀那天坐在長椅上，看露露試了三次。她說，要拿也可以，把樹枝剪掉就拿得出來了。你想要一圈鐵，還是一棵樹？露露把桶箍放下，拍拍手上的鐵鏽，說，那明年再說好了。後來每個人都是這樣說的。",
+   "en": "\"You can get it off if you cut the branches,\" says Opal. \"Do you want an iron ring, or a tree?\" Lulu puts the hoop down. \"Let's see next year,\" she says. After that, everyone says the same.",
+   "listen": "branches",
+   "next": "b01"
+  },
+  "b01": {
+   "type": "narration",
+   "text": "長椅底下有一個醃菜的陶罐，洗乾淨了，不過聞起來還是有一點酸。想寫什麼的人，就寫一張塞進去。有一年貓把罐子撞倒，四張紙滾得滿地都是，我一張一張叼回來，順序全部弄亂了。沒有一張寫了日期。寫的人都以為，自己記得那是哪一年。",
+   "en": "There's an old pickle jar under the bench, and four people have put notes in it. Then one day a cat knocked it over, and now the notes are out of order. Nobody has written a date.",
+   "listen": "order",
+   "next": "b02"
+  },
+  "b02": {
+   "type": "passage",
+   "title": "陶罐裡的四張紙",
+   "hand": "page",
+   "text": "（我寫在罐子外面的：大風那一年，露露九歲，門框家的女孩六歲，皮亞三十四歲，歐珀六十三歲。樹大概跟手指一樣粗。）\n\n【一張，邊上有鐵鏽】\n我們要去旅行的前一天寫的。我兒子今天滿六歲，靠著門框量身高，跟我當年排隊進城的時候一模一樣高。我二十八歲才生他，他什麼都學我，連罵樹的樣子都像。他兩手叉腰，跟樹說：「你再長，褲子就穿不下了！」樹他一個人抱不住，我抱得住。桶箍跟樹中間，手掌側著還塞得進去。他把五顆石頭塞進去，說要給它墊著。\n\n【一張，字很大】\n我今天十三歲！生日禮物是我要把桶箍拿下來，結果失敗。我先往上拉，卡住。我鑽進去，想從裡面往外頂，結果我也卡住了，跟樹站在同一個圈圈裡，爸爸來抬的時候笑到沒有力氣，我就一直站在裡面。樹幹我一隻手就握住了，大拇指碰得到中指。歐珀阿嬤說今年會開花，不會結果，叫我不要一直看。　露露\n\n【一張，黑黑的手印】\n打鐵的，路過。桶箍貼到樹皮上了，整整一圈，一張紙也塞不進去。樹還在長，鐵不會長。再過幾年，會勒住。上面掛燈的那位阿姨說，她五十歲了，十三歲的時候就想拿它下來。我說我明天帶鋸子來。\n有個小孩問我，樹這麼重，是從哪裡來的？地上又沒有少掉一個洞。我不會，去問了賣梨的皮亞。她說，土只給一點點。水從根上來，還有一樣東西是空氣裡面的，看不見；葉子用太陽光，把這兩樣做成糖。糖變成梨子的甜，也變成木頭。\n\n【一張，有一點淚痕】\n我今年二十一歲，明天要離開這裡，去海邊學做船。我用兩隻手把樹圍起來，還差一根手指才碰得到。我爸爸說他連蔥都種不活，居然把它看到這麼大。門框上我的線停在十五歲，他沒有拿下來。今年的梨很甜，賣梨的皮亞綁著歐珀阿嬤的頭巾，我沒有問。",
+   "glossary": [
+    {
+     "word": "門框",
+     "meaning": "門四邊的木頭。這一根是門框家從老家帶來的，上面刻著身高。"
+    }
+   ],
+   "questions": [
+    {
+     "id": "q7-barrel-hoop-b02-1",
+     "level": "infer",
+     "prompt": "「邊上有鐵鏽」的那一張，大約是大風以後第幾年寫的？",
+     "choices": [
+      "第二十八年，因為寫的那一天她已經三十四歲",
+      "第二十二年，因為她是二十八歲那年寫的",
+      "第六年，因為她的兒子剛好滿六歲",
+      "第三十四年，因為她寫的時候三十四歲"
+     ],
+     "answer": 0,
+     "explanation": "她二十八歲生兒子，兒子滿六歲，所以她三十四歲。大風那一年她六歲，三十四減六，是二十八年。"
+    },
+    {
+     "id": "q7-barrel-hoop-b02-2",
+     "level": "interpret",
+     "prompt": "二十一歲那一張，最後寫「賣梨的皮亞綁著歐珀阿嬤的頭巾，我沒有問」。她沒有問，最可能是因為什麼？",
+     "choices": [
+      "她急著要去海邊，沒有時間跟皮亞說太多話",
+      "她覺得頭巾很漂亮，不好意思說自己也想要",
+      "她心裡已經猜到了，不想讓它被說出來",
+      "她不認識歐珀，不知道那條頭巾本來是誰的"
+     ],
+     "answer": 2,
+     "explanation": "歐珀的頭巾換皮亞綁，歐珀那時候應該快八十歲了。紙上有淚痕，她只寫看到了什麼，沒有說原因，表示她懂了。"
+    },
+    {
+     "id": "q7-barrel-hoop-b02-3",
+     "level": "evaluate",
+     "prompt": "照皮亞說的，那一年大家為什麼那麼在意樹苗只剩三片葉子？後來樹變得這麼重，地上為什麼沒有少掉一個洞？",
+     "choices": [
+      "葉子能把土吸上來，所以葉子少，土就用得慢",
+      "葉子把水和空氣裡的東西做成糖，再長成木頭",
+      "葉子是樹的嘴巴，樹會從葉子把雨水喝進去",
+      "葉子會擋住風，沒有葉子，樹的重量會被吹走"
+     ],
+     "answer": 1,
+     "explanation": "皮亞說土只給一點點，木頭是糖變的，糖是葉子用太陽光，把水和空氣裡那樣看不見的東西做成的。葉子少，能做的就少；重量大多不是土來的。"
+    }
+   ],
+   "next": "b03"
+  },
+  "b03": {
+   "type": "order",
+   "prompt": "四張紙，照寫的先後排好。看樹有多粗，也算一算他們的年紀。",
+   "items": [
+    "露露一隻手就握住樹幹",
+    "門框家的女孩，兩隻手圍起來還差一根手指",
+    "桶箍跟樹中間，還塞得進一個手掌",
+    "桶箍貼到樹皮，一張紙也塞不進去"
+   ],
+   "hint": "露露那年九歲，女孩六歲。桶箍離樹越近，樹就越粗。",
+   "explanation": "露露十三歲，是第四年。女孩二十一歲，是第十五年。她三十四歲，是第二十八年。露露五十歲，是第四十一年。樹幹越來越粗，桶箍從來沒有變大。",
+   "next": "b04"
+  },
+  "b04": {
+   "type": "narration",
+   "text": "四張排好了，你從頭再念一遍，念得比第一遍慢很多。第一張跟最後一張中間，隔了三十七年。同一個人在裡面從十三歲變成五十歲，罐子裡就只有這四張紙。我把它放回長椅底下，這一次，旁邊靠了兩顆石頭。",
+   "en": "You read them again in the right order, more slowly this time. There are thirty-seven years between the first note and the last. I put the jar back, with a stone on each side.",
+   "listen": "thirty-seven",
+   "next": "c01"
+  },
+  "c01": {
+   "type": "narration",
+   "text": "打鐵的師傅帶著鋸子來了。露露把點燈的梯子架在旁邊，自己站在底下扶。你也來了，粉筆灰還在袖子上，學校剛放學。小孩都被攔在長椅後面。師傅敲敲桶箍，它不響，悶悶的，像敲在人的背上。",
+   "en": "The smith has come with a saw. Lulu holds the ladder, and the children wait behind the bench. He knocks on the hoop. It doesn't ring anymore.",
+   "listen": "saw",
+   "next": "c02"
+  },
+  "c02": {
+   "type": "line",
+   "speaker": "hoop-smith",
+   "text": "我先說，拿是拿不下來的。它有一半已經坐進樹皮裡了，硬拔，會撕下一大塊皮。我只能鋸開一個口。口開了，它就不緊了。",
+   "en": "I can't take it off. Half of it is already inside the bark, and pulling would hurt the tree. But I can cut a gap in it, and then it won't be tight.",
+   "listen": "inside",
+   "next": "c03"
+  },
+  "c03": {
+   "type": "narration",
+   "text": "他鋸到太陽偏西，鋸一下，停一下，用水澆涼。鋸斷的那一瞬間，桶箍很小聲地彈開，叮，露出一條縫，兩根手指寬。樹沒有動。可是皮亞把手掌貼在樹幹上，貼了一會兒，說，它吐了一口氣。我也聽到了。",
+   "en": "He saws until the sun is low, and he cools the iron with water. Ting! The hoop springs open, just two fingers wide. Pia puts her hand on the trunk. \"It let out a breath,\" she says. I heard it, too.",
+   "listen": "ting",
+   "next": "c04"
+  },
+  "c04": {
+   "type": "choice",
+   "prompt": "那年的梨特別多。皮亞說，趁她還爬得動，她想替這棵樹做一件事。問你哪一件好？",
+   "options": [
+    {
+     "text": "「剪一枝，送回晚梨村，接在老樹的位置上。」",
+     "next": "c05",
+     "effects": [
+      {
+       "kind": "flag",
+       "flag": "q7-hoop-branch"
+      }
+     ]
+    },
+    {
+     "text": "「把籽種在牆邊，看看會長出什麼來。」",
+     "next": "c06",
+     "effects": [
+      {
+       "kind": "flag",
+       "flag": "q7-hoop-seeds"
+      }
+     ]
+    }
+   ]
+  },
+  "c05": {
+   "type": "line",
+   "speaker": "pia",
+   "text": "送它回家喔。……好。我用溼布包，我自己揹。歐珀抱它來，坐了兩天的車。我用走的，大概要五天。",
+   "en": "So we'll send it home. All right. I'll wrap a branch in a wet cloth and carry it myself. Opal brought it here in two days, on a cart. On foot, it'll take me five.",
+   "listen": "foot",
+   "next": "c07"
+  },
+  "c06": {
+   "type": "line",
+   "speaker": "pia",
+   "text": "種出來不會像它喔，歐珀種過十二顆，一棵都不像。……好啊，不像就不像，來看看是誰。",
+   "en": "They won't be like this one, you know. Opal planted twelve once, and they were all different. All right, then. Let's see who they are.",
+   "listen": "different",
+   "next": "c07"
+  },
+  "c07": {
+   "type": "narration",
+   "text": "最後一段了。樹比屋簷高，開花的時候，整條巷子白白的。桶箍還在，縫裡長出一道新的樹皮，把它抱得緊緊的。長椅換過四隻腳。我已經不能鑽進巷子裡了，我把頭從牆上面伸過來，剛好放在你旁邊。",
+   "en": "This is the last part. The tree is taller than the roofs now. I'm too big for the lane, so I put my head over the wall, right next to you.",
+   "listen": "wall",
+   "next": "c08"
+  },
+  "c08": {
+   "type": "narration",
+   "text": "有一個不認識的小孩跑過來，蹲下去，兩手抓住桶箍，拉。拉不動。他把腳踩在樹幹上，整個人往後倒，拉。露露在牆那邊擦燈，看見了，喊他把腳放下來。皮亞笑到拿手帕擦眼睛，她八十三歲了，牙齒剩六顆，還在賣梨。",
+   "en": "A child runs up and pulls at the hoop with both hands. Then he puts his foot on the trunk and pulls again. Pia laughs until she has to dry her eyes. She's eighty-three, and she still sells pears.",
+   "listen": "trunk",
+   "next": "c09"
+  },
+  "c09": {
+   "type": "line",
+   "speaker": "small-kid",
+   "text": "阿公，這個是誰套上去的？",
+   "en": "Grandpa, who put this ring on the tree?",
+   "listen": "ring",
+   "next": "c10"
+  },
+  "c10": {
+   "type": "line",
+   "speaker": "dragon",
+   "text": "他叫你阿公耶。",
+   "en": "He called you Grandpa.",
+   "listen": "grandpa",
+   "next": "c11"
+  },
+  "c11": {
+   "type": "narration",
+   "text": "你坐在長椅上，想了一下要從哪裡開始講。你沒有從樹枝講起，也沒有從一百多年前講起。你拍拍旁邊凹下去的那一塊，叫他坐，拿了一顆梨給他，跟他說很硬，先拿著，不要咬。",
+   "en": "You think about where to begin. You pat the bench and give him a pear. \"It's hard,\" you say. \"Just hold it for now.\"",
+   "listen": "begin",
+   "next": "c12"
+  },
+  "c12": {
+   "type": "narration",
+   "text": "你說，有一個人，抱著一個水桶，站在東門裡面排隊，後面的先生罵她占位子。小孩問，她幾歲？你說，六十三。你說完，自己停住了。皮亞抬起頭，看看你，又看看樹，把籃子往你這邊推過來一點。",
+   "en": "\"There was once a woman with a bucket,\" you say, \"and the man behind her was angry.\" \"How old was she?\" asks the child. \"Sixty-three,\" you say, and then you stop. Pia looks at you and moves the basket a little closer.",
+   "listen": "basket",
+   "next": "c13"
+  },
+  "c13": {
+   "type": "line",
+   "speaker": "small-kid",
+   "text": "跟你一樣大嗎？",
+   "en": "The same as you?",
+   "listen": "same",
+   "next": "c14"
+  },
+  "c14": {
+   "type": "narration",
+   "text": "你說，對。小孩點點頭，好像這很平常。他把梨換到另外一隻手，等你講下去。他的腳搆不到地，一前一後地晃，每晃一下，鞋跟就碰到椅腳，叩，叩，叩。",
+   "en": "\"Yes,\" you say. He nods and waits for you to go on. His feet don't reach the ground.",
+   "listen": "reach",
+   "next": "c15"
+  },
+  "c15": {
+   "type": "branch",
+   "if": {
+    "flag": "q7-hoop-branch"
+   },
+   "then": "c16",
+   "else": "c17"
+  },
+  "c16": {
+   "type": "ending",
+   "endingId": "village-branch",
+   "title": "三片葉子，又一次",
+   "entry": "歐珀的梨樹在塔的西邊住下來了。水桶爛掉，桶箍圍在樹上，誰都想拿，誰都拿不下來。樹越來越粗，桶箍從來沒有變大，後來打鐵的師傅替它鋸開一個口。皮亞剪了一枝，自己揹回晚梨村。樹下一直有一籃梨，誰都可以拿。",
+   "rewards": [
+    {
+     "kind": "coins",
+     "amount": 15
+    }
+   ]
+  },
+  "c17": {
+   "type": "ending",
+   "endingId": "wall-seeds",
+   "title": "不知道，一號到八號",
+   "entry": "牆邊有八根小竹片，上面都寫「不知道」，是皮亞種的籽，要長出來才知道像誰。它們的媽媽是歐珀抱來的那棵梨樹，樹幹上有一圈桶箍，露露十三歲就想拿，到現在還在。打鐵的師傅替它鋸開一個口，樹就鬆了一口氣。",
+   "rewards": [
+    {
+     "kind": "coins",
+     "amount": 15
+    }
+   ]
+  }
+ }
+}

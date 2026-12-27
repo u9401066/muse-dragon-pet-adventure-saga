@@ -653,6 +653,8 @@ export const questSchema = z
     remark: remarkSchema.optional(),
     /** 主線的第幾幕；第一幕寫在 story/ */
     act: z.number().int().min(2).max(16).optional(),
+    /** 出版以後才補寫、插在中間的一幕：存檔裡有後面那一幕，就算走過這裡了（src/engine/quest.ts 的 passed） */
+    late: z.literal(true).optional(),
     status: z.enum(['draft', 'published']),
     zone: z.string().min(1),
     /** 託付的人，給手札顯示 */

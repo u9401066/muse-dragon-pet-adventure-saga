@@ -33,6 +33,15 @@ import wraith from '../../assets/foes/ink-wraith-restored.webp';
 import harpy from '../../assets/foes/quill-harpy-restored.webp';
 import tomeBlank from '../../assets/foes/chained-tome-blank.webp';
 import tome from '../../assets/foes/chained-tome-restored.webp';
+import bookwormBlank from '../../assets/foes/bookworm-blank.webp';
+import bookworm from '../../assets/foes/bookworm-restored.webp';
+import sentinelBlank from '../../assets/foes/scale-sentinel-blank.webp';
+import sentinel from '../../assets/foes/scale-sentinel-restored.webp';
+import beamBlank from '../../assets/foes/beam-giant-blank.webp';
+import beam from '../../assets/foes/beam-giant-restored.webp';
+import harpyBlank from '../../assets/foes/quill-harpy-blank.webp';
+import measureBlank from '../../assets/foes/grain-measure-blank.webp';
+import fogBellBlank from '../../assets/foes/fog-bell-blank.webp';
 import { gentle } from '../../assets/gentle/mode.ts';
 import { gentleUrl } from './battle-art.ts';
 import { AVATARS } from './art-list.ts';
@@ -48,6 +57,7 @@ export const COMPANIONS: Readonly<Record<string, string>> = {
   'quill-harpy-restored': harpy, 'chained-tome-blank': tomeBlank, 'chained-tome-restored': tome,
   'lamp-moth-restored': lampMoth, 'torn-banner-restored': tornBanner,
   'lost-courier-horse-blank': horseBlank, 'ink-wraith-blank': wraithBlank, 'ink-wraith-restored': wraith, 'stone-ox-blank': oxBlank, 'cairn-hound-blank': houndBlank,
+  'bookworm-blank': bookwormBlank, 'bookworm-restored': bookworm, 'scale-sentinel-blank': sentinelBlank, 'scale-sentinel-restored': sentinel, 'beam-giant-blank': beamBlank, 'beam-giant-restored': beam, 'quill-harpy-blank': harpyBlank, 'grain-measure-blank': measureBlank, 'fog-bell-blank': fogBellBlank,
 };
 export function avatarOf(code: string): string | undefined {
   if (gentle()) {

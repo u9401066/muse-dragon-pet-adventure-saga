@@ -1,0 +1,456 @@
+{
+  "questId": "q7-swallow-notice",
+  "title": "燕子窩底下的布告",
+  "curriculum": [
+    "自 Bd-IV-1",
+    "數 D-7-2",
+    "自 Lb-IV-3"
+  ],
+  "grade": 7,
+  "thread": "daily",
+  "status": "published",
+  "zone": "everlight-tower",
+  "giver": "布蘭",
+  "note": "燕子在塔門上面蓋了窩，東西掉在排隊的人頭上。哈莫扛著長桿來捅，布蘭站在底下，說什麼也不讓開。",
+  "needs": [
+    "done:m7-house-to-house"
+  ],
+  "cast": {
+    "bran": "布蘭",
+    "miner-hammo": "哈莫",
+    "boy": "小布",
+    "jessie": "潔西",
+    "copy-boy": "佩里",
+    "pip": "皮普",
+    "elaine": "伊蓮",
+    "dragon": "小龍"
+  },
+  "beats": [
+    {
+      "object": "bran-tower",
+      "at": "a01",
+      "until": "b01",
+      "objective": "五月二十一日，塔門口有人在吵架，還有一根很長的桿子。過去看看"
+    },
+    {
+      "object": "tower-steps",
+      "at": "b01",
+      "until": "c01",
+      "objective": "二十四日傍晚，四個記燕子的人都到了。去塔前的臺階，把紙合在一起"
+    },
+    {
+      "object": "bran-tower",
+      "at": "c01",
+      "objective": "六月四日，哈莫說的兩個星期到了。一早就去塔門口"
+    }
+  ],
+  "changes": [
+    {
+      "object": "bran-tower",
+      "ending": "notice-short",
+      "talk": [
+        "「一天有二十幾個人問我，為什麼不要站在這裡。」布蘭說，「我指一指上面，他們就懂了。手有一點痠。」",
+        "「窩我不拆。」他把盾牌靠在牆邊，「牠們明年春天要是回來，先看到的是牠們自己的家，再來才是我。」"
+      ]
+    },
+    {
+      "object": "bran-tower",
+      "ending": "notice-numbers",
+      "talk": [
+        "「他們站在底下，一邊看那塊布告，一邊數。」布蘭說，「數到二十，肩膀就中了。我準備了一條毛巾。」",
+        "「窩我不拆。」他把盾牌靠在牆邊，「牠們明年春天要是回來，先看到的是牠們自己的家，再來才是我。」"
+      ]
+    },
+    {
+      "object": "tower-steps",
+      "talk": [
+        "石階最上面那一級洗得很白。抬頭看，梁下面釘著一塊木板，斜斜的，一頭高一頭低。木板底下用粉筆寫著：「哈莫釘的，很牢。」"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "騎樓的燕子和接糞板",
+    "kind": "place",
+    "text": "臺灣有很多房子，一樓往內縮，留一條走道給人躲雨，叫做「騎樓」。春天，家燕從南方的海上飛回來，就喜歡在騎樓的天花板下築巢，啣泥巴和草，一口一口黏成一個碗。蛋大約孵兩個星期，小燕子再長三個星期左右，羽毛齊了，就離巢。牠們吃飛蟲，可是大便會掉在走路的人頭上。很多店家捨不得拆，就在窩的下面釘一塊板子接住。二〇二四年，林業署和臺北市野鳥學會還設計了一種專用的板子，名字叫「燕你好好板」。你走過騎樓，看見天花板下斜斜一塊板子，先看一下地上白白的一圈，不要站在那裡，再抬頭。",
+    "sketch": [
+      "騎樓",
+      "泥巴窩",
+      "接糞板"
+    ],
+    "sources": [
+      "https://www.wbsj.org/event/img_swallow-guide/swallow-guide-traditional.pdf",
+      "https://newtalk.tw/news/view/2024-05-03/918451",
+      "https://www.chinatimes.com/newspapers/20250702000481-260107"
+    ]
+  },
+  "startNode": "a01",
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "五月二十一日中午，塔門口的隊伍歪了一塊，寇爾正請大家繞著最上面那一級石階走。石階上白白的一圈。哈莫扛著一根晾衣桿站在中間，桿子頭綁了一塊破布，布蘭張開兩隻手，擋在他前面。",
+      "en": "At noon on May twenty-first, old Hammo is standing at the tower door with a very long pole. Bran holds out both arms and won't let him pass.",
+      "listen": "pole",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "miner-hammo",
+      "text": "讓開。這座塔的樓梯是我一塊一塊修好的，昨天有個阿嬤踩到那個東西，滑了一跤！",
+      "en": "Move. I fixed every stair in this tower, and yesterday an old lady slipped on that mess!",
+      "listen": "slipped",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "bran",
+      "text": "沒有跌倒，我扶住了。上面有四隻小的。城裡門廊下有燕子窩，沒有人肯拆。",
+      "en": "She didn't fall. I caught her. There are four little ones up there. Nobody here takes down a swallow's nest.",
+      "listen": "nest",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "你抬頭看。石梁底下黏著一個泥巴做的窩，像半個碗，四張黃黃的嘴巴從碗邊伸出來。一隻燕子貼著哈莫的帽子飛過去，四張嘴一起張開。燕子走了，有一樣東西掉下來，掉在新來的那位太太帽子上。",
+      "en": "Under the stone beam is half a bowl made of mud. Four yellow mouths look over the edge. Something falls, and it lands on a lady's new hat.",
+      "listen": "beam",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "miner-hammo",
+      "text": "看到沒有！帽子！人家的新帽子！牠們要在上面住多久？一年？",
+      "en": "See that? Her hat! Her new hat! How long are they going to live up there? A year?",
+      "listen": "hat",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "沒有人說得出來。布蘭說很快，哈莫問很快是幾天，布蘭說就是很快。隊伍裡有人說一個月，有人說到冬天。哈莫把桿子往地上一敲，他說他不識字，數目倒是聽得懂，誰拿得出數目，他就等。",
+      "en": "Nobody knows. Soon, says Bran. How many days is soon, Hammo asks. He can't read, but he understands numbers. Show him numbers, and he'll wait.",
+      "listen": "numbers",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "你請他給你三天。小布、佩里、皮普，還有綁兩條辮子的潔西，下了課都來了，一個人守一個鐘頭，看見大燕子帶蟲子回窩，就在紙上畫一條。伊蓮在樓梯上聽見你們分時間，她停了一下，說她去找一本舊簿子。",
+      "en": "You ask him for three days. Four children take turns. Each one watches for an hour, and draws a line every time a swallow brings food.",
+      "listen": "hour",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "二十四日傍晚，四個人坐在臺階上，把八張紙排成一列。窩裡的四張嘴巴比三天前大了一圈。哈莫也來了，他把桿子橫放在膝蓋上，說石階是他修的，他愛坐哪裡就坐哪裡。皮普搶先念，他已經把答案算好了。",
+      "en": "On the evening of the twenty-fourth, eight sheets of paper lie on the steps. Hammo is there too. He fixed these steps, he says, so he can sit where he likes.",
+      "listen": "sheets",
+      "next": "p1"
+    },
+    "p1": {
+      "type": "passage",
+      "title": "燕子一個鐘頭回來幾次",
+      "text": "（看見大燕子帶東西回窩，畫一條。飛過去沒有停的不算。每次看一個鐘頭，聽塔裡的鐘。）\n\n【二十一日下午】小布，三次。\n我站在窩的正下面，看得最清楚。牠們一直在屋頂上叫，不下來。帽子中了一次，鞋子中了兩次，不是同一隻。\n【二十一日傍晚】潔西，二十一次。\n坐在對面的石頭上。中間有一隻貓走過去，有一下子都沒有回來。\n【二十二日上午】佩里，二十次。\n很怕漏掉，不敢眨眼睛，眼睛很痛。有一次看不清楚嘴裡有沒有蟲，我寫了半條，後來擦掉了。\n【二十二日傍晚】皮普，二十六次。\n太陽快下山，蚊子變多了，牠們忙得要命。最快的一次，我才畫完一條，又來了。\n【二十三日上午】潔西，二十次。\n第三隻小的最會搶，每次都是牠先張嘴。大的好像知道，有時候會塞給後面的。\n【二十三日下午】佩里，十一次。\n下雨。牠們回來的時候，嘴裡有時候是空的，我照規定沒有算。\n【二十四日上午】小布，二十次。\n這一次我坐對面了。原來坐對面也看得到。\n【二十四日下午】皮普，十九次。\n有風。牠們改抓低的，從排隊的人膝蓋旁邊飛過去。有一位先生以為有人摸他的腳，回頭跟後面的人吵了一架。\n\n【皮普算的】\n三、二十一、二十、二十六、二十、十一、二十、十九，加起來一百四十。\n分給八次，一次十七次半。\n所以，燕子一個鐘頭餵十七次半。\n\n【潔西寫在旁邊】\n可是沒有人看過十七次半。有一次是三次，那一次很奇怪。要先想想看那一次怎麼了，再算。\n\n【佩里寫在最下面】\n天亮到天黑，現在差不多十四個鐘頭。對不起，我不知道要乘哪一個。",
+      "questions": [
+        {
+          "id": "q7-swallow-notice-p1-1",
+          "level": "infer",
+          "prompt": "小布第一次只記到三次。看他自己寫的話，最可能的原因是什麼？",
+          "choices": [
+            "那天下午沒有蟲子，兩隻大燕子都在休息",
+            "他眼睛不好，牠們飛得太快，漏看了很多",
+            "四隻小的已經吃飽了，不用再餵東西",
+            "他站在窩的正下面，大燕子不敢靠近"
+          ],
+          "answer": 3,
+          "explanation": "他寫「牠們一直在屋頂上叫，不下來」，而且他就站在正下方。同一天傍晚潔西坐在對面，記到二十一次。小布後來改坐對面，也有二十次。"
+        },
+        {
+          "id": "q7-swallow-notice-p1-2",
+          "level": "interpret",
+          "prompt": "潔西說「沒有人看過十七次半」，她想說的是什麼？",
+          "choices": [
+            "皮普加錯了，應該再重新加一次才對",
+            "平均被那個奇怪的三次拉低了，不像平常的樣子",
+            "燕子一個鐘頭只能餵整數次，所以不可以算平均",
+            "每個人看的時間不一樣，所以八張紙都不能用"
+          ],
+          "answer": 1,
+          "explanation": "加法和除法都沒有錯。八次裡面有六次在十九以上，平均卻掉到十七次半，是因為三次和十一次把它拉了下來。潔西緊接著就說「那一次很奇怪」。"
+        },
+        {
+          "id": "q7-swallow-notice-p1-3",
+          "level": "infer",
+          "prompt": "把八個數字從小排到大，再看看哪一個出現最多次，可以怎麼跟哈莫說？",
+          "choices": [
+            "平常一個鐘頭大概二十次，傍晚還會再多一點",
+            "平常一個鐘頭大概十一次，下雨天會比較多",
+            "平常一個鐘頭大概二十六次，因為要算最多的",
+            "平常一個鐘頭大概三次，因為要算最少的"
+          ],
+          "answer": 0,
+          "explanation": "排起來是三、十一、十九、二十、二十、二十、二十一、二十六。最中間是二十，出現最多次的也是二十。二十六次只有傍晚出現過一次。"
+        }
+      ],
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "哈莫聽完，問那個三次是誰看的。小布舉手。哈莫叫他站到原來的位置去，自己退到對面。兩隻大燕子停在屋簷上叫，一隻也不肯下來。小布走開，數到五，牠們就回來了。哈莫哼了一聲，說，哦。",
+      "en": "Who counted three, Hammo asks. He tells Bu to stand there again. The swallows won't come down. When Bu walks away, they're back before you count to five.",
+      "listen": "stand",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "所以我那天站在那裡，害牠們一個鐘頭沒有飯吃喔？……對不起啦。",
+      "en": "So they got no lunch for an hour because of me? Oh. Sorry, birds.",
+      "listen": "lunch",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "佩里問要乘哪一個，你說乘二十。一個鐘頭二十次，十四個鐘頭，兩百八十次。四隻小的分，一隻七十口。哈莫把這個數字念了一次，低下頭去算自己的，手指頭扳來扳去，扳到一半就停住了。",
+      "en": "Twenty times an hour, for fourteen hours. That makes two hundred and eighty trips a day. Hammo starts counting something on his own fingers.",
+      "listen": "trips",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "miner-hammo",
+      "text": "我二十歲推礦車，一天四十趟，全礦場沒有人贏我。……兩百八？就兩隻？",
+      "en": "When I was twenty, I pushed forty carts a day. Nobody could beat me. Two hundred and eighty? Just the two of them?",
+      "listen": "carts",
+      "next": "t1"
+    },
+    "t1": {
+      "type": "tale",
+      "title": "伊蓮找到的舊簿子",
+      "text": "他把桿子從膝蓋上拿下來，放到腳邊。可是他還沒有說好。\n\n「牠們很會做事，我知道了。」他說，「可是會做事是一回事，還要多久，是另外一回事。那個阿嬤明天還要來。」\n\n這一句沒有人能說他不對。潔西咬著指甲，看看你。\n\n樓梯上有腳步聲，伊蓮抱著一本灰塵很厚的簿子走下來，她說找到了，壓在箱子最底下，從星塔帶來的。去年夏天她還住在星塔，把西邊窗外那一窩，從頭看到尾，每天寫一兩句。那時候她寫的東西沒有人看，所以她寫得很隨便。\n\n「這一窩今天幾天大？」小布問她。\n\n「我不知道。」伊蓮說，「牠們出生的那一天，我沒有在旁邊。你們有嗎？」\n\n大家都看布蘭，布蘭每天都站在門口。他把頭盔拿下來抓一抓頭。他說他只記得，有一天早上，窩裡多了一種很小的聲音，像鞋底在擠水，是哪一天，他想不起來了。他只想得起來，那天早餐他煎破了兩顆蛋。\n\n「那我們怎麼知道？」\n\n伊蓮把簿子放在臺階上，沒有馬上翻開。她說：「哈莫吵架的那天，二十一日，你們有誰看過小鳥長什麼樣子？要那天的，今天的不算。」\n\n佩里舉起手，舉得很低。他說他那天沒有輪到，可是怕自己明天會看錯，就先去練習了一次。他從本子裡抽出一張小紙，上面畫了一隻，畫得很醜，像一顆長了鼻子的馬鈴薯，背上插著一排短短的管子。旁邊寫著：「眼睛開一條縫。背上一排，像沒有削的筆。五月二十一日，天快黑的時候，借布蘭的梯子，布蘭扶著，沒有碰牠們。」\n\n「好極了。」伊蓮說。她是真的很高興，把他的醜畫拿起來，放在自己的簿子旁邊，「有了這張，就可以對了。」\n\n哈莫把脖子伸過來。「念出來。」他說，「從頭念。」",
+      "next": "p2"
+    },
+    "p2": {
+      "type": "passage",
+      "title": "星塔西窗的那一窩",
+      "text": "（伊蓮記，去年夏天，在星塔。給自己看的。）\n\n第一天　有破掉的蛋殼。四隻，沒有毛，眼睛閉著，頭比身體重，抬起來就倒下去。\n第三天　叫得很小聲，像鞋底踩到水。大的飛回來，窩邊一震，牠們就一起張嘴，風吹也張，我關窗戶也張。\n第五天　背上有灰灰的點，像鬍子沒有刮乾淨。\n第七天　灰點變成一根一根的短管子，像還沒有削的筆。眼睛開了一條縫。\n第十天　管子長了，翅膀上最明顯。眼睛全開，會看我了。我換了一件衣服，牠們又不認得我，全部縮下去。\n第十一天　下大雨，大的還是出去。我數到六十，牠回來了，全身都在滴水，嘴裡有一隻蛾。\n第十二天　管子尖端裂開，跑出一點羽毛，像沾了墨的刷子。掉下來的東西變大，窗臺要一天洗兩次。\n第十五天　管子幾乎看不見了，背是藍黑色的，肚子白白的。很擠，有一隻的屁股一直在外面。\n第十八天　輪流站到窩邊拍翅膀，兩隻腳抓得很緊，身體一直往上浮。洛克端茶來給我，茶被吹翻，他以為是風。\n第二十天　大的叼著蟲停在對面，不肯過來。小的叫得很兇。\n第二十一天　早上，三隻飛出去，停在對面的瓦上，看起來像是嚇到了。第四隻不肯，在窩裡叫了一整天。\n第二十二天　下午，第四隻走了。我沒有看見，那時候我在寫字。\n之後七、八天，晚上還會回來擠著睡。然後就沒有回來了。\n\n【寫在最後】\n只看了一窩。別的窩會不會也是二十一天，我不知道，冷的時候也許慢一點。\n窩沒有拆。\n（後來補的）洛克從星塔寫信來說，今年四月又有兩隻來看過，把破掉的地方補好了。是不是同樣的兩隻，他分不出來，換成我去看，我也分不出來。",
+      "questions": [
+        {
+          "id": "q7-swallow-notice-p2-1",
+          "level": "infer",
+          "prompt": "佩里五月二十一日畫的那一張，對得上簿子裡的哪一天？",
+          "choices": [
+            "第三天",
+            "第五天",
+            "第七天",
+            "第十二天"
+          ],
+          "answer": 2,
+          "explanation": "佩里寫「眼睛開一條縫」、「背上一排，像沒有削的筆」。第七天的紀錄兩樣都有。第五天只有灰點，第十二天管子尖端已經裂開了。"
+        },
+        {
+          "id": "q7-swallow-notice-p2-2",
+          "level": "infer",
+          "prompt": "照這樣算，小燕子大約哪一天會飛出去？",
+          "choices": [
+            "五月二十八日前後",
+            "六月十一日前後",
+            "五月三十一日前後",
+            "六月四日前後"
+          ],
+          "answer": 3,
+          "explanation": "五月二十一日如果是第七天，到第二十一天還有十四天，也就是六月四日。兩個星期這個數目，就是把兩個人寫的東西放在一起算出來的。"
+        },
+        {
+          "id": "q7-swallow-notice-p2-3",
+          "level": "evaluate",
+          "prompt": "伊蓮如果要老實回答「六月四日一定會飛嗎」，她最可能怎麼說？",
+          "choices": [
+            "大概是，可是我只看過一窩，也可能有一隻慢一點",
+            "一定會，因為去年那一窩就是第二十一天飛走的",
+            "不可能知道，鳥的事情沒有人算得出來",
+            "不一定，因為今年的燕子和去年的不是同一種"
+          ],
+          "answer": 0,
+          "explanation": "她在最後寫「只看了一窩」，「冷的時候也許慢一點」，去年第四隻也晚了一天。所以她會給一個大概的日子，也會說清楚自己沒有把握的地方。"
+        },
+        {
+          "id": "q7-swallow-notice-p2-4",
+          "level": "retrieve",
+          "prompt": "哪一件事，伊蓮是老實寫了「分不出來」的？",
+          "choices": [
+            "窗臺的髒東西，是哪一隻小鳥掉下來的",
+            "今年來補窩的兩隻，是不是去年的那兩隻",
+            "把洛克的茶吹翻的，到底是風還是小鳥",
+            "第四隻離開的時候，是上午還是下午"
+          ],
+          "answer": 1,
+          "explanation": "她寫洛克分不出來，「換成我去看，我也分不出來」。茶是小鳥拍翅膀吹翻的，第四隻是下午走的，這兩件她都知道。"
+        }
+      ],
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "miner-hammo",
+      "text": "兩個星期。好，我等到六月四日。可是明天，那個阿嬤的頭怎麼辦？",
+      "en": "Two weeks. Fine, I'll wait until June fourth. But what about that old lady's head tomorrow?",
+      "listen": "until",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "這句話也對。小布說給她一把大傘，潔西說那大家都要傘。哈莫聽了一會，站起來，把那根晾衣桿立在牆邊比一比，在離窩一條手臂長的地方，用指甲畫了一道。他說拿木板來，兩塊，不要有節的。",
+      "en": "Hammo stands up. He measures the wall with his pole and makes a mark, one arm below the nest. Bring me two boards, he says.",
+      "listen": "boards",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "布蘭扶梯子，哈莫爬上去釘。他釘得很輕，一下，停一停，一下，大燕子飛走了又飛回來。木板斜斜的，一頭高，雨水才流得走。釘好，他下來用力拍了拍牆，牆沒有動，窩也沒有動。他叫大家都去洗手。",
+      "en": "Bran holds the ladder. Hammo hammers softly, stops, and hammers again. The board doesn't move, and neither does the nest. Now everybody wash your hands, he says.",
+      "listen": "ladder",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "木板接不到的還是會掉在石階上，所以要寫一張布告。潔西那張只有七個字：「請不要站在這裡。」佩里那張密密麻麻，八張紙的數目都有，最後一行是「六月四日，請再等一下」。",
+      "en": "The board catches most of it, not all. So you need a notice. Jessie's has only one short line. Perry's has every number from all eight papers.",
+      "listen": "notice",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "哈莫請他們兩個都念一遍。他說短的一聽就會背，可是要是他，他會問為什麼。長的聽到一半，前面就忘了，可是那個兩百八，他會回家跟人家講。",
+      "en": "Hammo listens to both. The short one is easy to remember, but he would ask why. The long one makes him forget the beginning, but he would tell people about it.",
+      "listen": "remember",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "choice",
+      "prompt": "梁下面只釘得下一張。釘哪一張？",
+      "options": [
+        {
+          "text": "潔西的：「請不要站在這裡。」",
+          "next": "b12a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-notice-short"
+            }
+          ]
+        },
+        {
+          "text": "佩里的：每一天的數目，還有六月四日。",
+          "next": "b12b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-notice-numbers"
+            }
+          ]
+        }
+      ]
+    },
+    "b12a": {
+      "type": "narration",
+      "text": "短的那一張，字有拳頭大，隊伍一到門口就自己彎開。彎開以後，每個人都轉頭問布蘭為什麼。第三天起，布蘭不回答了，他伸出一根手指指著上面。有個小孩學他，兩個人就站在門口，一起指著天。",
+      "en": "The short one works. Everybody walks around the spot. Then everybody asks Bran why. After three days he only points up with one finger.",
+      "listen": "points",
+      "next": "c01"
+    },
+    "b12b": {
+      "type": "narration",
+      "text": "佩里的那一張，要站得很近才看得清楚。看的人念到一個鐘頭二十次，就抬頭數，一、二、三，數到後來，肩膀中了。沒有人生氣，他們擦一擦，再數。布蘭在旁邊擺了一條溼毛巾，還有一個水桶。",
+      "en": "To read Perry's notice, you have to stand close. People look up and start to count, and then something lands on their shoulders. They wipe it off and keep counting.",
+      "listen": "shoulders",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "六月四日，天還沒有全亮，塔門口已經坐了一排人。哈莫坐在最前面，帶了一張小板凳，桿子也帶來了。窩裡擠著四隻，背都是藍黑色的，有一隻的屁股露在外面。大燕子叼著蟲停在對面，不肯過來。",
+      "en": "On June fourth, people are sitting at the tower door before sunrise. Hammo has brought a stool. The big swallow waits on the roof across the way with food.",
+      "listen": "sunrise",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "太陽照到石梁的時候，第一隻掉下來了。大家倒吸一口氣，牠掉到布蘭的膝蓋那麼低，翅膀一張，又上去了，歪歪地停在對面。第二隻，第三隻。第四隻站在窩邊看了看底下那麼多人，退回去，坐好。",
+      "en": "The first one drops as low as Bran's knee. Then it opens its wings and goes up. The second. The third. The fourth looks down at all of you and sits back.",
+      "listen": "wings",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "不要催牠。我第一次飛，也是先看了兩天。……三天啦。",
+      "en": "Don't hurry it. The first time I flew, I looked for two days first. All right, three.",
+      "listen": "hurry",
+      "next": "c03t"
+    },
+    "c03t": {
+      "type": "tale",
+      "title": "第四隻坐了一整天",
+      "text": "早上，大家還很有把握。\n\n「馬上就來了。」皮普說。他張開兩隻手，要去窩底下接，潔西把他拉回來，叫他站好，不要擋到牠的路。\n\n排隊的人來了。今天他們特別不急，輪到了就說，沒關係，後面的先。有一位先生問完他的田溝，又走回隊伍最後面，重新排。\n\n大燕子停在對面的屋簷，嘴裡叼著一隻蛾，叫一聲，等一下，再叫一聲。窩裡那隻也叫。牠往前擠一點，看見底下全是帽子，又退回去。\n\n「帽子拿掉。」布蘭說。\n\n大家都把帽子拿掉。沒有用。小龍說，牠可能是怕頭髮。\n\n中午，蘿絲送麵包來。小布說他第一天去念書，也是抱著門不肯走，他媽媽在外面站到下課。\n\n「後來呢？」小龍問。\n\n「後來我就去了啊。」小布說，「第二天。」\n\n下午起了一點風。另外三隻在屋頂上亂飛，有一隻撞到晒衣服的繩子，就停在繩子上，好像牠本來就要停那裡。佩里拿出他的本子，寫一行，看一下窩，又寫一行。你湊過去看，每一行都一樣：還在。還在。還在。\n\n伊蓮坐在臺階上縫袖子。有人問她，去年那一隻，走的時候是什麼樣子？她說不知道，她那時候在寫字。\n\n「那妳今天要看好喔。」那個人說。\n\n伊蓮就把針收起來了。\n\n哈莫沒有說話。他的小板凳從早上坐到現在，影子從左邊的靴子爬到右邊的靴子。有個剛進城的人經過，問他手上那根桿子是做什麼用的。\n\n哈莫低頭看了一下桿子。\n\n「晾衣服的。」他說。",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "太陽下山，第四隻還在。大燕子還在對面叫，窩裡也叫，叫得沒有力氣了。有人小聲說，兩個星期到了。大家都去看哈莫，哈莫站起來，拿起那根桿子，走到木板底下，敲了敲木板。",
+      "en": "By evening the fourth one is still there. The two weeks are over, somebody whispers. Hammo stands up and takes his pole.",
+      "listen": "whispers",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "miner-hammo",
+      "text": "這塊板子有一根釘子鬆了，要重釘。今天太暗了，明天再說。",
+      "en": "There's a loose nail in this board. It's too dark to fix it now. I'll do it tomorrow.",
+      "listen": "loose",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "布蘭抬頭看，釘子一根也沒有鬆。他沒有說話，去裡面端了兩碗湯出來。五日早上，布蘭在煎蛋，哈莫在跟人家說他推礦車的事，說到兩百八，回頭一看，窩裡空空的。",
+      "en": "Bran looks up. No nail is loose. He says nothing and brings out two bowls of soup. The next morning, while Hammo is telling a story, the nest is suddenly empty.",
+      "listen": "suddenly",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "哈莫把桿子交給布蘭，叫他拿去晾衣服。窩呢？你問。他說木板都釘了，拆下來牆上要留四個洞，難看。他走下兩級樓梯，又回過頭，問伊蓮，牠們四月來，是四月幾號？",
+      "en": "Hammo gives the pole to Bran. What about the nest? The board is already up, he says. Then he turns back and asks Elaine when they came in April.",
+      "listen": "April",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "branch",
+      "if": {
+        "flag": "q7-notice-short"
+      },
+      "then": "e01",
+      "else": "e02"
+    },
+    "e01": {
+      "type": "ending",
+      "endingId": "notice-short",
+      "title": "布告太短，布蘭用手指",
+      "entry": "哈莫要捅燕子窩，因為石階會滑。四個人輪流看了八次，平常一個鐘頭餵二十次，只有小布站在窩底下的那一次是三次。佩里的醜畫對上伊蓮的第七天，算出六月四日。三隻準時，第四隻多坐了一夜。布告只有七個字，剩下的布蘭用手指。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        }
+      ]
+    },
+    "e02": {
+      "type": "ending",
+      "endingId": "notice-numbers",
+      "title": "數到二十，肩膀就中了",
+      "entry": "佩里那張布告，要站很近才看得清楚，看的人都要洗帽子。上面寫著四個人輪流看的八次，平常一個鐘頭餵二十次，還有我們算出來的六月四日。那一天飛走三隻，第四隻多坐了一夜。哈莫說板子的釘子鬆了，明天再修。桿子他送給布蘭晾衣服。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        }
+      ]
+    }
+  }
+}

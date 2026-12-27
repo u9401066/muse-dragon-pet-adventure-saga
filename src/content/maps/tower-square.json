@@ -64,7 +64,7 @@
     {"id": "father7", "kind": "npc", "sprite": "man", "name": "爸爸", "at": [18, 18], "talk": ["「以前一條街四十一盞，我一個人點。現在滿街的人都在幫我扛燈，我反而不知道手要放哪裡。」"]},
     {"id": "lulu7", "kind": "npc", "sprite": "npc-lulu-grown|girl", "name": "露露", "at": [16, 18], "talk": ["她拿著一張寫了「補夜人」的紙。大家都說少了幾筆，她說：「我沒有寫錯。」"]},
     {"id": "waiting-man7", "kind": "npc", "sprite": "man", "name": "等路的人", "at": [7, 17], "talk": ["「九天。跟上一次一樣。」他把茶杯收進袖子裡。「這次喝茶的人比較多。」"]},
-    {"id": "clerk-last", "kind": "npc", "sprite": "clerk", "name": "燭匠", "at": [20, 12], "talk": ["「今天不賣，用送的。你要是一定要付錢，就幫我把那箱搬到塔裡。」"], "shop": "lantern"}
+    {"id": "clerk-last", "kind": "npc", "sprite": "clerk", "name": "燭匠", "at": [20, 12], "talk": ["「蠟燭今天不賣，用送的。你要是一定要付錢，架子上還有別的，那是別人託我賣的。」"], "shop": "lantern"}
   ],
   "rooms": [
     {

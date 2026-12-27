@@ -2,7 +2,7 @@
 
 由 `scripts/notes/import.py` 產生，不要手改。畫法、尺寸、交件方式看 `docs/notes.md` 的〈手稿圖〉。
 
-共 404 張，已交 0 張。地方與從前 67、山海鳥獸 71、東西的道理 111、字與話 63、過日子 92。
+共 406 張，已交 0 張。地方與從前 68、山海鳥獸 71、東西的道理 111、字與話 63、過日子 93。
 
 ## 地方與從前
 
@@ -54,6 +54,13 @@
 - 標示：1. 土做的牆、2. 稻草屋頂、3. 小小的門、4. 一袋一袋的稻穀
 - 畫面：一座從前的土造倉庫，牆是厚厚的黃土磚，屋頂蓋稻草，牆面切開一角，看得到裡面疊著一袋袋的稻穀。門開得小而高，旁邊有幾步木梯。標示指到土牆、屋頂、門和穀袋。
 - prompt: Naturalist-notebook ink and light watercolor sketch, an old earthen storehouse with thick mud-brick walls and thatched roof, one corner cut away to reveal stacked sacks of rice grain inside, small raised door with short wooden steps, no people, no text in image
+
+### ⬜ `m4-salt-grass-end`　站牌上的尾和寮
+
+- 故事：〈十九個人的村子叫什麼〉
+- 標示：1. 站牌、2. 草寮、3. 鹹草、4. 草蓆
+- 畫面：海邊的小路旁立著一支舊站牌（牌面不寫字），後面有一間用竹子和茅草搭的矮寮。前面的溼地長著一叢細細直直的鹹草，旁邊攤著一張編到一半的草蓆。
+- prompt: An old seaside bus stop pole with a blank sign beside a sandy path, a low bamboo and thatch hut behind it, a clump of tall slender triangular-stemmed sedge growing in a tidal marsh, a half-woven sedge mat on the ground, one naturalist-notebook sketch, pencil and light watercolour, no text in image
 
 ### ⬜ `m4-two-maps`　可以疊起來看的老地圖
 
@@ -2246,6 +2253,13 @@
 - 標示：1. 躲開風、2. 脫掉溼的、3. 換上乾的、4. 戴帽子
 - 畫面：四個小圖連成一排：孩子走進擋風的小屋、把滴水的外套掛起來、套上乾的厚毛衣、戴上毛帽和圍巾。旁邊畫一隻正被乾布擦肚子的小羊當對照。人物穿著要整齊，換衣服只畫外套。
 - prompt: Four step sketch of a child staying warm: entering a sheltered hut, hanging a dripping coat, putting on a dry sweater, adding a woolly hat and scarf, with a lamb being towelled dry alongside, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `m4-fifth-letter`　幫對方付好的郵票
+
+- 故事：〈湯瑪的第五封信〉
+- 標示：1. 回郵信封、2. 郵票、3. 換郵票的券
+- 畫面：木桌上一個打開的大信封，裡面露出另一個摺好的小信封，小信封的右上角已經貼好一張郵票。旁邊放著一張印著淡淡花紋的長方形紙券和一枝鉛筆。紙上都不寫字。
+- prompt: An open envelope on a wooden desk with a smaller folded envelope peeking out of it, a stamp already stuck on the corner of the small one, beside it a rectangular paper coupon with a faint ornamental pattern and a pencil, all blank, one naturalist-notebook sketch, pencil and light watercolour, no text in image
 
 ### ⬜ `m4-month-of-water`　一個人一天用幾桶水
 

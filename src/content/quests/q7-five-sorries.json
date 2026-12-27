@@ -1,0 +1,435 @@
+{
+  "questId": "q7-five-sorries",
+  "title": "船長寫了五遍 sorry",
+  "curriculum": [
+    "英 Ae-IV-4",
+    "英 D-IV-4",
+    "英 Ae-IV-8"
+  ],
+  "grade": 7,
+  "thread": "greywater",
+  "remembers": {
+    "name": "炘妮",
+    "note": "灰渡麵包店的小女兒。那天晚上她八歲，跟媽媽站在碼頭上，看見外面一排船的燈，唱歌唱到燈不見了。十八年後，她寫信來問船長一件事。"
+  },
+  "status": "published",
+  "zone": "everlight-tower",
+  "giver": "船長",
+  "note": "哈維船長想寫一封信，貼在灰渡鎮口。他寫了五遍，一遍比一遍長，讀起來卻愈來愈不像道歉。",
+  "needs": [
+    "done:m7-pass-the-papers"
+  ],
+  "cast": {
+    "captain": "哈維船長",
+    "apprentice": "諾拉",
+    "dragon": "小龍",
+    "bread-girl": "炘妮"
+  },
+  "beats": [
+    {
+      "object": "harvey-desk",
+      "at": "a01",
+      "until": "b01",
+      "objective": "二月十六日，哈維船長在抄寫房借了一張桌子。他腳邊都是揉掉的紙，去看看"
+    },
+    {
+      "object": "copy-letters",
+      "at": "b01",
+      "until": "c01",
+      "objective": "諾拉記得，船長從前寫過別的。去信架那邊，把舊的找出來對一對"
+    },
+    {
+      "object": "harvey-desk",
+      "at": "c01",
+      "objective": "二月十八日早上，船長要把信寄出去了。回他的桌子旁邊"
+    }
+  ],
+  "adds": [
+    {
+      "id": "harvey-desk",
+      "kind": "npc",
+      "sprite": "captain",
+      "name": "哈維船長",
+      "at": [
+        2,
+        5
+      ],
+      "room": "copy-room",
+      "talk": [
+        "「墨水借我一點。」哈維船長說，「船上的字，都很短。上了岸，不知道為什麼，愈寫愈長。」"
+      ],
+      "when": "before"
+    }
+  ],
+  "changes": [
+    {
+      "object": "copy-letters",
+      "ending": "sorry-posted",
+      "talk": [
+        "信架最上面多了兩張紙，一張是哈維船長三行字的底稿，一張是炘妮回的，沾著麵粉。諾拉把兩張夾在一起，要看的人自己翻。",
+        "「他們叫他去修纜繩。」諾拉說，「他昨天來借了一本字典，查『纜繩』，又查『明天』。」"
+      ]
+    },
+    {
+      "object": "copy-letters",
+      "ending": "sorry-carried",
+      "talk": [
+        "信架最上面多了一張從灰渡寄回來的紙，上面沒有字，只畫了一條繩子，打著船長結。諾拉說，那個結是哈維船長教炘妮打的。",
+        "「他說貼好就回來，去了八天。」諾拉說，「纜繩修好了，他又看見一塊木板鬆了。」"
+      ]
+    },
+    {
+      "object": "edge-frame",
+      "talk": [
+        "五條紙邊圍成一圈，旁邊釘著灰渡的五張紙，再旁邊多了一張很短的：“I saw your light. I counted seven. I said nothing. I am sorry.” 是哈維船長自己釘上去的。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "道歉裡的六樣東西",
+    "kind": "why",
+    "text": "哈維船長寫了五遍，刪到剩三行。二〇一六年，美國俄亥俄州立大學的人真的研究過，什麼樣的道歉聽起來最有用。他們列出六樣東西：說自己很難過、解釋怎麼會這樣、承認是自己的錯、說以後會改、說要怎麼補救、請對方原諒。七百多人讀了不同的道歉，再打分數。六樣都有，分數最高。不能全部都有的時候，最重要的是「承認是自己的錯」，再來是「我要怎麼補救」。最可以省掉的，是「請原諒我」。研究的人也提醒，他們用的是寫在紙上的道歉，當面說的時候，眼睛和聲音也會說話。下次要跟人說對不起，先想想看，你有沒有說清楚，自己做錯的是哪一件事。",
+    "sketch": [
+      "是我的錯",
+      "我來補救",
+      "sorry"
+    ],
+    "sources": [
+      "https://news.osu.edu/the-6-elements-of-an-effective-apology-according-to-science/",
+      "https://www.psychologicalscience.org/news/minds-business/effective-apologies-include-six-elements.html"
+    ]
+  },
+  "startNode": "a01",
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "二月十六日，抄寫房靠牆的小桌子坐了一個不會抄書的人。哈維船長的背太寬，椅子太小，他坐得很斜，腳邊有一圈揉掉的紙。諾拉說他十二日就來了，每天來一個下午，每天用掉她半瓶墨水。",
+      "en": "On February sixteenth, Captain Harvey is sitting at a desk that's much too small for him. There are balls of paper all around his feet.",
+      "listen": "paper",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "captain",
+      "text": "I'm writing a letter. 一封信。……貼在灰渡鎮口，給他們看的。",
+      "en": "I'm writing a letter. They'll put it up at the gate in Greyferry, where everyone can read it.",
+      "listen": "letter",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "他說上個月他去灰渡幫忙，跟那裡的人一起吃了一頓飯，搬了兩天木頭。沒有人問他那天晚上在哪裡。他等著有人問，等到要上船了，還是沒有人問。他站在碼頭，想說，舌頭卻像綁了一個結。",
+      "en": "Last month he helped the people of Greyferry. He carried wood for two days. Nobody asked him where he was that night. He waited, and nobody asked.",
+      "listen": "carried",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "captain",
+      "text": "所以我用寫的。寫了五遍。奇怪，一遍比一遍長，一遍比一遍，not right。",
+      "en": "So I'm writing it down. I've written it five times. Each one is longer, and each one is less right.",
+      "listen": "longer",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "他把五張紙從腳邊撿起來，用手掌壓平，照日子排好，請你念。諾拉在每一句海語底下寫上洛恩話，她說她只管翻，不管別的。寫到第三張，她的筆停了一下，抬頭看看船長，又低下頭去。",
+      "en": "He picks up the five papers and puts them in order. Nora writes the meaning under each line. At the third one her pen stops, and she looks up at him.",
+      "listen": "order",
+      "next": "p1"
+    },
+    "p1": {
+      "type": "passage",
+      "title": "五遍 sorry",
+      "text": "【第一遍，二月十二日】\n“I am sorry if you were hurt.”\n如果你們受了傷，我很抱歉。\n\n【第二遍，二月十三日】\n“I am sorry, but it was very dark that night, and the sea was bad.”\n我很抱歉，可是那天晚上很黑，海上風浪很大。\n\n【第三遍，二月十四日】\n“Mistakes were made. The order said, do not land.”\n有錯誤發生了。命令上寫的是，不要靠岸。\n“There were many ships. Nobody turned back.”\n那裡有很多條船。沒有一條回頭。\n\n【第四遍，二月十五日】\n“I am sorry. I have not slept well for eighteen years. My hair turned white. I gave up my good coat.”\n我很抱歉。十八年來我沒有睡好過。我的頭髮白了。我那件好大衣也不穿了。\n“When I hear a bell, I feel sick.”\n我聽見鈴鐺的聲音就不舒服。\n\n【第五遍，二月十六日】\n“I am sorry if you were hurt, but it was very dark. Mistakes were made. I have not slept well. I am an old man now, and I hope you can forgive me, because I cannot carry this any more.”\n如果你們受了傷，我很抱歉，可是那天很黑。有錯誤發生了。我一直沒有睡好。我現在是老人了，希望你們能原諒我，因為我再也背不動了。\n“I read it wrong.”\n我看錯了。\n\n【諾拉記在旁邊的】\n寫第一遍，他坐了一個下午，只寫一句。寫完很高興，請我吃了一塊魚乾。\n寫第二遍，他先去窗戶旁邊看了看天，又問我，那年一月八日是不是沒有月亮。\n寫第三遍，他去借了一本公家的書，學人家怎麼寫。書上的人都這樣寫。\n寫第四遍，他寫到一半，停下來揉眼睛。我把窗簾拉起來，他說不是太陽。\n（最底下，她又補了一行：第五遍最後那一句，是他今天早上才加的。加完，他說這一句最好，比前面都短。）",
+      "questions": [
+        {
+          "id": "q7-five-sorries-p1-1",
+          "level": "interpret",
+          "prompt": "第一遍的 “if you were hurt”，讀的人是灰渡的人。這個 if 為什麼不好？",
+          "choices": [
+            "好像他還不確定，到底有沒有人受傷",
+            "好像他在問灰渡的人，現在傷口好了沒有",
+            "好像他覺得灰渡的人一定都不會原諒他",
+            "好像他不會海語，少寫了一個字"
+          ],
+          "answer": 0,
+          "explanation": "灰渡少了一百多個人，這件事大家都知道。寫「如果」，就像把它變成一件可能沒有發生的事，讓讀信的人還要自己來證明。"
+        },
+        {
+          "id": "q7-five-sorries-p1-2",
+          "level": "infer",
+          "prompt": "第三遍說 “Mistakes were made.”，讀完還是不知道什麼？",
+          "choices": [
+            "錯誤是哪一天晚上發生的",
+            "命令上面寫了哪幾個字",
+            "是誰做錯的，做錯了什麼",
+            "那裡的船有沒有回頭"
+          ],
+          "answer": 2,
+          "explanation": "「有錯誤發生了」，好像錯誤是自己跑出來的，裡面沒有人。後面的兩句也一樣，說的是命令和別的船，就是沒有說到他自己。"
+        },
+        {
+          "id": "q7-five-sorries-p1-3",
+          "level": "interpret",
+          "prompt": "第四遍每一句都是真的。灰渡的人讀了，可能會有什麼感覺？",
+          "choices": [
+            "會很高興，因為他記得每一個小地方",
+            "會覺得這封信在說他有多可憐，不是他們",
+            "會想知道，他那件好大衣後來給了誰",
+            "會以為他生病了，想請他去看醫生"
+          ],
+          "answer": 1,
+          "explanation": "沒睡好、頭髮白了、聽見鈴鐺不舒服，說的都是哈維自己。讀的人是失去家人的那一邊，讀完反而像是要去安慰他。"
+        }
+      ],
+      "next": "a05b"
+    },
+    "a05b": {
+      "type": "tale",
+      "title": "船長念給別人聽",
+      "text": "「我不是只有自己寫。」哈維船長說，「我有念給別人聽。寫一遍，念一遍。」\n\n第一遍，他念給哈莫聽，因為哈莫那天在二樓的窗戶邊敲敲打打，走不掉。哈莫聽完，把嘴裡的釘子拿出來。他說，要是有人拿車子撞倒他們家的牆，然後站在門口說，如果你家的牆倒了，我很抱歉，他就請那個人進來看看。\n\n第二遍，他念給布蘭聽。布蘭想了半天，很小心地問，那天有風的話，岸上的人是不是也有風？\n\n第三遍，他念給賽勒斯聽。大書記說句子很通順，沒有一個字拼錯，像公家的告示。船長很高興，走到樓梯口，才想起來他並沒有要寫公家的告示。\n\n第四遍，他是念給蘿絲聽的。蘿絲聽到一半就把手擦乾，拉了一張椅子叫他坐，切了三片麵包，塗得很厚，說十八年喔，你也辛苦了，多吃一點。\n\n「麵包很好吃。」船長說。他低頭看自己的膝蓋，「可是，我不是去要麵包的。」\n\n諾拉的筆又停了。\n\n「第五遍呢？」你問。\n\n「第五遍，還沒有念給人聽。」他說，「我把前面四遍，好的地方都放進來了，裡面什麼都有。早上我又加了一句。加了那一句，我心裡就，」他用手掌在胸口往下順，順到肚子，「很舒服。好像船靠岸了。」\n\n小龍說，那很好啊。\n\n「對啊。」哈維船長說，「所以我今天請你們念。你們聽聽看，是不是，可以寄了？」",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "你拿起一枝沒有墨水的筆，請船長跟你一起，把替他自己說話的句子都圈起來。天很黑，圈。別的船，圈。頭髮白了，他自己伸手過來圈，圈得很用力。圈到後來，五張紙只剩下兩句沒有圈。",
+      "en": "You ask him to circle every line that speaks for himself. The dark night. The other ships. His white hair. In the end only two lines have no circle.",
+      "listen": "circle",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "captain",
+      "text": "“I am sorry.” 還有，“I read it wrong.” 好。短，乾淨。明天就寄。",
+      "en": "I am sorry. And, I read it wrong. Good. It's short, and it's clean. I'll send it tomorrow.",
+      "listen": "clean",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "諾拉把筆放進水裡洗，洗得比平常久。她等船長去倒茶，才靠過來跟你說，最後那一句，她翻的時候覺得哪裡怪怪的。她記得信架上有他寫過的別的東西，是抄灰渡那五張紙的時候，一起收來的。",
+      "en": "Nora washes her pen for a long time. When he goes to get tea, she whispers to you. There's something odd about the last line. He's written about that night before.",
+      "listen": "whispers",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "信架上的東西，諾拉照灰渡、長明城、海上，分成三格。海上那一格最薄。她抽出一個布包，裡面是一張抄來的告示，一頁燈語簿。最上面還有一封炘妮的信，今天早上才到，還沒有拆，信封上有一個麵粉手印。",
+      "en": "The letters from the sea are in the thinnest box. Nora takes out a notice, a page from a lamp log, and a letter with a floury handprint on it.",
+      "listen": "lamp",
+      "next": "p2"
+    },
+    "p2": {
+      "type": "passage",
+      "title": "三張紙放在一起",
+      "text": "【一、旗桿下的告示。兩年前，哈維自己寫的，諾拉抄】\n“No.” （後面有七個黑點。）“Help, help, help.”\n請自己數。\n底下還有一行小字：“I saw the long dark. I counted seven. I am saying it now.” 最後是簽名，Harvey。\n我看見那一段很長的暗。我數了，是七。我現在說出來。\n\n【二、燈語簿，長明曆四百一十三年一月八日夜裡，抄本】\n（一句話說完，燈要暗七下。兩個字中間，只暗三下。）\n岸上打：No，暗七下。Help，暗三下，Help，暗三下，Help。\n船隊記成：No help. 不用幫忙。\n（旁邊有哈維後來補的一行：我站在船頭。暗的那一段，我在心裡數，一，二，三，四，五，六，七。數完，我看看旁邊的人。旁邊的人在看命令。我怕是我多數了，人家會笑，就把手放進口袋裡。）\n\n【三、炘妮的信，今年二月十三日】\n諾拉：\n鎮口的木板釘好了，還空著一大塊。葛瑞初五來，摸了摸，說不夠大再釘。\n有一個人來問，是不是有船長要寫信來。我說我不知道。葛瑞說，要寫就寫短一點，他要請人念，站在外面聽，腳會冷。\n我也想問船長一件事，妳幫我問。我那年八歲，那天晚上跟媽媽站在碼頭上，大家都看見外面有一排船的燈。我們一邊等，一邊唱歌，唱到那排燈不見了。媽媽說，他們看不懂我們的燈，不能怪他們。\n是真的看不懂嗎？\n如果是真的，那就算了。\n我只是想知道。\n（又：碼頭的纜繩鬆了，風一吹就打在石頭上，很吵。沒有人會打那種結。我們每個人都試過了，早上起來都是開的。）",
+      "questions": [
+        {
+          "id": "q7-five-sorries-p2-1",
+          "level": "infer",
+          "prompt": "把第五遍的 “I read it wrong.” 跟前兩張紙放在一起，會發現什麼？",
+          "choices": [
+            "他真的看錯了，所以後來才寫告示更正",
+            "他沒有看錯，他數對了，只是沒有說",
+            "他沒有站在船頭，這些都是聽別人說的",
+            "他忘記自己數過，要別人提醒才想起來"
+          ],
+          "answer": 1,
+          "explanation": "告示上他寫「我數了，是七」，燈語簿旁邊他也寫了自己怎麼數、怎麼把手放進口袋。所以「我看錯了」不是真的。看錯的是別人，他是看對了卻沒有出聲。"
+        },
+        {
+          "id": "q7-five-sorries-p2-2",
+          "level": "infer",
+          "prompt": "“I read it wrong.” 聽起來也在認錯。哈維為什麼會覺得這一句最好寫？",
+          "choices": [
+            "因為這一句的海語最簡單，不會拼錯字",
+            "因為這一句是諾拉替他想出來的",
+            "因為灰渡的人叫他一定要這樣寫",
+            "因為看錯了，比看對了卻不說，容易承認"
+          ],
+          "answer": 3,
+          "explanation": "看錯是不小心，換成誰都可能。看對了，怕人家笑，把手放進口袋，就很難說出口。他挑了一個小一點的錯來認，大的那個還躲在後面，他自己可能也沒有發現。"
+        },
+        {
+          "id": "q7-five-sorries-p2-3",
+          "level": "evaluate",
+          "prompt": "如果把第五遍寄出去，對炘妮來說，會發生什麼事？",
+          "choices": [
+            "她會很生氣，因為信上沒有寫她的名字",
+            "她會把信撕掉，因為腳太冷，讀不完",
+            "她會以為媽媽說對了，那個問題就停在錯的地方",
+            "她會請船長來打結，因為繩子還是很吵"
+          ],
+          "answer": 2,
+          "explanation": "她問的正好是「是真的看不懂嗎」。信上寫「我看錯了」，她就會當成是真的，「那就算了」。她想知道的那件事，反而再也不會知道。"
+        }
+      ],
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "你把三張紙念完，小龍沒有說話，牠把尾巴收到肚子底下。門邊有茶杯放到桌上的聲音，哈維船長站在那裡，不知道聽了多少。他走過來，沒有拿別的，只拿了炘妮的信，拿到窗戶旁邊去讀。",
+      "en": "When you finish reading, you hear a cup on the table. The captain is standing by the door. He takes only one thing, the letter from Shinny, and reads it by the window.",
+      "listen": "cup",
+      "next": "t1"
+    },
+    "t1": {
+      "type": "tale",
+      "title": "口袋",
+      "text": "他讀得很慢。洛恩話他會說，讀起來要用手指頭。他的手指停在「是真的看不懂嗎」那一行，停在那裡沒有往下走。\n\n「碼頭上。」他說，“On the dock.”\n\n你沒有接話。諾拉也沒有，她把墨水瓶的蓋子轉緊，又轉鬆。\n\n「我看見了。」哈維說，「小小的一排人，燈也小小的。有小孩在唱歌，我聽得見。風把它吹過來，一段有，一段沒有。」他把信摺起來，又打開，「我那時候想，會唱歌，那就是沒有事。我真的這樣想。……我讓自己這樣想。」\n\n窗戶外面有人在搬梯子，喊了一聲小心。\n\n「我那張告示，寫在三燈港。」他說，「那裡的人認識我。他們拍拍我的背，說，船長，說出來就好了。我也以為說出來就好了。」\n\n「那這次為什麼寫看錯了？」小龍問。牠問得很小聲，可是屋子裡沒有別的聲音。\n\n哈維低頭看自己的手。他那件舊大衣有兩個很深的口袋，他的右手，不知道什麼時候放進去了。他看著那隻手，好像那是別人的，然後把它拿出來，放在桌子上，手掌朝下，壓平。\n\n“I did it again.” 他說。\n\n「他說，他又做了一次。」諾拉小聲翻給你聽。\n\n「我知道。」你說。\n\n「寫給拍我背的人，很容易。」哈維說，「這一封，是寫給碼頭上唱歌的那個。我寫到她，筆就自己轉彎。轉得很好，我還以為我寫對了。」\n\n他坐回那張太小的椅子，椅子叫了一聲。諾拉拿了一張新的紙給他。他搖搖頭，把五張舊的裡面，揉得最皺的那一張抽出來，攤平，底下還有半張是空的。\n\n「用這張。」他說，「新的紙，我會想寫漂亮。」",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "他寫一句，就停下來念給你聽，問你裡面有沒有口袋。有一句寫了風，你說有，他劃掉。有一句寫了別的船，他自己先劃掉了。寫到天黑，紙上全是黑黑的線，沒有劃掉的，只有三行。",
+      "en": "He writes one line, reads it to you, and asks if he's hiding in it. The wind goes out. The other ships go out. When it gets dark, only three lines are left.",
+      "listen": "hiding",
+      "next": "x01"
+    },
+    "x01": {
+      "type": "mend",
+      "prompt": "三行字拆成四句。照那天晚上事情發生的先後排好，最後才是今天要說的。",
+      "title": "剩下的三行",
+      "cols": 2,
+      "pieces": [
+        "I saw your light.",
+        "I counted seven.",
+        "I said nothing.",
+        "I am sorry."
+      ],
+      "explanation": "先是看見燈、數到七，然後沒有說出來，最後才是道歉。先說清楚是哪一件事，sorry 才有地方可以放。每一句都是 I 開頭，沒有命令，也沒有天氣。",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "captain",
+      "text": "三行。五天，三行。……葛瑞的腳，不會冷了。",
+      "en": "Three lines. Five days for three lines. Well, nobody's feet will get cold.",
+      "listen": "feet",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "二月十八日早上，信差的馬在塔門外面等。哈維船長換了乾淨的襯衫，信摺得很小，拿在手上。諾拉替他在底下寫了洛恩話，字寫得比平常大。他問你們，要不要再加一句，請他們原諒我？",
+      "en": "On the morning of February eighteenth, the letter is ready. Should I ask them to forgive me, the captain asks. Nora doesn't answer. She's waiting for you.",
+      "listen": "forgive",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "小龍說加啊，比較有禮貌。諾拉說，加了，讀的人就得回答好，或是不好，站在外面腳很冷，還要替他想這個。船長把筆插回筆筒，說那就不要加。他看著那匹馬，還是沒有把信交出去。",
+      "en": "If you ask, says Nora, they have to answer yes or no. They didn't ask for that job. The captain puts the pen back. But he's still holding the letter.",
+      "listen": "answer",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "captain",
+      "text": "信差去，明天就貼好了。我自己去，要兩天，到了，我得站在旁邊。……兩個，我都怕。",
+      "en": "The rider can put it up tomorrow. If I go myself, I'll have to stand there while they read. I'm afraid of both.",
+      "listen": "afraid",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "choice",
+      "prompt": "信差在拉肚帶了。船長把信的一個角捏皺了，又撫平。",
+      "options": [
+        {
+          "text": "交給信差。他們可以慢慢讀，不用看著你的臉。",
+          "next": "d01a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-sorry-posted"
+            }
+          ]
+        },
+        {
+          "text": "自己帶去。他們要是想問，旁邊有人可以問。",
+          "next": "d01b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-sorry-carried"
+            }
+          ]
+        }
+      ]
+    },
+    "d01a": {
+      "type": "narration",
+      "text": "信差把信放進皮袋，走了。船長每天下午都來抄寫房，沒有事做，就替諾拉削筆。二十五日，信架上多了一張從灰渡來的紙，摺了兩摺，上面沾著麵粉，是炘妮寫的。船長不敢打開，請你念。",
+      "en": "The rider takes the letter. Every afternoon the captain comes in and sharpens Nora's pens. On the twenty-fifth there's a letter from Greyferry, with flour on it. He's afraid to open it.",
+      "listen": "sharpens",
+      "next": "d02a"
+    },
+    "d02a": {
+      "type": "line",
+      "speaker": "bread-girl",
+      "text": "「讀了。原來你看得懂。纜繩還是鬆的，很吵。你什麼時候來？」",
+      "en": "We read it. So you did understand. The rope is still loose, and it's very noisy. When are you coming?",
+      "listen": "loose",
+      "next": "d03a"
+    },
+    "d03a": {
+      "type": "narration",
+      "text": "船長問，這是原諒，還是不原諒？諾拉說上面沒有寫。他把紙拿過去自己看，手指停在最後一句。他站起來找帽子，帽子就戴在他頭上。他問諾拉，長明城哪裡買得到粗一點的繩子？",
+      "en": "Does that mean yes or no, the captain asks. It doesn't say, Nora tells him. He stands up and looks for his hat. It's on his head. Where can I buy some strong rope?",
+      "listen": "strong",
+      "next": "e01"
+    },
+    "d01b": {
+      "type": "narration",
+      "text": "船長二十日到灰渡，二十六日才回來，兩隻手都起了水泡。諾拉拉椅子給他，他不坐。他說他要站著講，因為那天他就是站著的，站在那封信旁邊，從中午站到天黑。",
+      "en": "He came back on the twenty-sixth with blisters on both hands. Nora pulls out a chair, but he wants to tell it standing up. That day he stood beside the letter from noon until dark.",
+      "listen": "blisters",
+      "next": "d01t"
+    },
+    "d01t": {
+      "type": "tale",
+      "title": "站在那封信旁邊",
+      "text": "釘子只有一根，紙的下面一直被風掀起來。他想用手去壓，想到自己的手就在那幾行字旁邊，又縮回來。他沒有把手放進口袋，他用兩隻手抓著帽子。\n\n第一個來的，是一個扛木板的男人。他站住，讀完，把木板換到另一邊肩膀，走了。\n\n「他生氣嗎？」小龍問。\n\n「我不知道。」哈維說，「我沒有問。我寫了三行，就是不要再叫人家回答我。」\n\n再來是一位太太，還有她先生。先生的耳朵不好，太太就念給他聽，念得整條街都聽得見。我看見你們的燈，我數到七。\n\n「幾？」先生說。\n\n「七！」\n\n「那他有看見嘛。」先生說。\n\n太太往下念。我什麼也沒有說。念完這一句，她停了一下。風又把紙吹起來，她伸手把紙角按住，按到她先生自己彎下腰，去看最後一行。\n\n也有人讀到一半就走，走到轉角又回來，從第一行再讀一次。有個小孩跑過來，問媽媽，最底下這兩個字是什麼？媽媽說，是他的名字。\n\n天快黑的時候，管燈的珂拉下來了。她讀得很快，讀完看了他一眼。「你先不要走。」她說，說完就爬上燈臺去了。\n\n燈亮了。她打的是 “Good night.” 打完，燈暗下去，暗了很長一段。\n\n「我數了。」哈維說，「One, two, three, four, five, six, seven. 我用嘴巴數，旁邊的人都聽得見。」\n\n“How many?” 上面有人喊。\n\n“Seven!” 他喊回去。\n\n他說到這裡，把帽子戴好，又拿下來。「後來，有人走到我旁邊。」他說，「袖子上都是麵粉。」",
+      "next": "d02b"
+    },
+    "d02b": {
+      "type": "line",
+      "speaker": "captain",
+      "text": "最後來的是炘妮。她讀完，問我：「你會打結嗎？」我說會。她說：「那走吧，太吵了。」",
+      "en": "The last one was Shinny. She read it and asked me, can you tie knots? I said yes. Come on, then, she said. It's too noisy.",
+      "listen": "knots",
+      "next": "d03b"
+    },
+    "d03b": {
+      "type": "narration",
+      "text": "小龍問，那她有沒有說沒關係？船長說沒有。隔天他們修了一個下午的纜繩，她只問了一件事，那天晚上，船上聽不聽得見他們唱歌。他說聽得見。她說喔，然後把繩子的另一頭遞給他。",
+      "en": "Did she say it was all right, asks the dragon. No, says the captain. She asked if he could hear them singing that night. I could, he said. She handed him the other end of the rope.",
+      "listen": "singing",
+      "next": "e02"
+    },
+    "e01": {
+      "type": "ending",
+      "endingId": "sorry-posted",
+      "title": "纜繩還是鬆的，很吵",
+      "entry": "哈維船長寫了五遍，前四遍替自己說話，第五遍說看錯了。可是他寫過，那天晚上他數到七，數對了，沒有說。最後剩三行：我看見你們的燈，我數到七，我什麼也沒有說。對不起。炘妮沒有寫原不原諒，她問他什麼時候來修纜繩。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        }
+      ]
+    },
+    "e02": {
+      "type": "ending",
+      "endingId": "sorry-carried",
+      "title": "她把繩子的另一頭遞給他",
+      "entry": "船長自己把信帶去灰渡，去了八天。那封信他寫了五遍，刪到剩三行，說他那天晚上數到七，數對了，沒有說。他站在旁邊讓人讀，天黑以後，珂拉打燈，他大聲數給大家聽。炘妮沒有說沒關係，她叫他去修纜繩，把繩子的另一頭遞給他。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        }
+      ]
+    }
+  }
+}

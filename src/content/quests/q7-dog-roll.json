@@ -1,0 +1,496 @@
+{
+ "questId": "q7-dog-roll",
+ "title": "小龍替全城的狗點名",
+ "grade": 7,
+ "curriculum": [
+  "自 Gc-IV-1",
+  "國 Ac-IV-1"
+ ],
+ "thread": "daily",
+ "remark": {
+  "title": "狗聽得出自己的名字",
+  "kind": "wild",
+  "text": "美國的研究人員請狗坐在兩個喇叭中間，一邊放牠的名字，一邊放別隻狗的名字，後面再加上很多人講話的聲音。只要背景的聲音沒有比喊名字的聲音大，狗大多會轉頭看喊牠名字的那一邊，就算那個聲音牠從來沒有聽過。所以叫狗的時候，名字要短，每次都用同一個。不認識的狗，不要自己伸手去摸，先問牠的主人，讓牠聞一聞你。",
+  "sketch": [
+   "兩個喇叭",
+   "轉頭看哪邊",
+   "先問主人",
+   "給牠聞一聞"
+  ],
+  "sources": [
+   "https://today.umd.edu/canines-and-cocktail-party-effect-a4b6ed56-8b70-4e66-aaed-df51daef5395",
+   "https://www.nationalgeographic.com/animals/article/dogs-cocktail-party-pets-training-hearing"
+  ]
+ },
+ "status": "published",
+ "zone": "tower-square",
+ "giver": "sleep-tents",
+ "note": "風一大，狗就叫；一隻叫，全部跟著叫，沒有人睡得著。小龍說牠可以當隊長，點名點出四十三隻，有兩隻怪怪的。",
+ "needs": [
+  "done:m7-empty-seat"
+ ],
+ "cast": {
+  "tent-mother": "抱嬰兒的媽媽",
+  "duen": "養鵝的杜恩",
+  "pasture-boy": "牧場的男孩",
+  "hoarse-man": "沒有聲音的老先生",
+  "dragon": "小龍"
+ },
+ "solo": true,
+ "beats": [
+  {
+   "object": "sleep-tents",
+   "at": "a01",
+   "until": "b01",
+   "objective": "八月二十九日深夜，整個廣場都是狗叫聲。棚子那邊有人在哄小孩，過去看看"
+  },
+  {
+   "object": "dog-corner",
+   "at": "b01",
+   "until": "c01",
+   "objective": "小龍點完名了，簿子上有四十三個名字。拿過去跟牧場的男孩對一對"
+  },
+  {
+   "object": "lamp-pole",
+   "at": "c01",
+   "objective": "黃狗一直在等一個人叫牠。提著燈，到燈柱那一帶問問看，有沒有人掉了狗"
+  }
+ ],
+ "adds": [
+  {
+   "id": "dog-corner",
+   "kind": "clue",
+   "sprite": "sheepdog",
+   "name": "狗睡的角落",
+   "at": [
+    23,
+    17
+   ],
+   "talk": [
+    "這塊石板早上最先晒到太陽。狗排成歪歪的四排，擠在一起睡，有一隻的腳在半空中跑。"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "object": "dog-corner",
+   "ending": "dragon-calls",
+   "talk": [
+    "太陽晒到這塊石板，四十一隻狗、兩隻羊排成四排，睡得東倒西歪。小龍趴在最前面，前爪壓著點名簿。簿子上每一個名字後面都畫了一個勾，勾上還有口水。"
+   ]
+  },
+  {
+   "object": "dog-corner",
+   "ending": "owners-call",
+   "talk": [
+    "太陽晒到這塊石板，四十一隻狗、兩隻羊擠成一堆在晒。天黑以前，主人會一個一個來喊，喊到的就站起來回家。最後剩下兩隻羊，牠們自己走。"
+   ]
+  },
+  {
+   "object": "sleep-tents",
+   "talk": [
+    "棚子裡靜悄悄的，只有打呼的聲音。嬰兒睡了，嬰兒的媽媽也睡了，鞋子只脫了一隻。"
+   ]
+  }
+ ],
+ "nodes": {
+  "a01": {
+   "type": "narration",
+   "text": "八月二十九日，大家喝過粥、洗過碗，燈也一盞一盞點好了，照理說應該睡了。可是風鑽進棚子的縫，嗚嗚地叫。有一隻狗聽見，就跟著叫一聲。旁邊那隻聽見了，也叫一聲。不到五分鐘，全城的狗都在回答風。",
+   "en": "It's late on August twenty-ninth, and everyone should be asleep. But the wind howls in the tents, and one dog answers. Then another one does, and then all of them do.",
+   "listen": "answers",
+   "next": "a02"
+  },
+  "a02": {
+   "type": "line",
+   "speaker": "tent-mother",
+   "text": "他剛睡著，又醒了。他剛睡著，又醒了。我已經唱了十一遍，現在是我自己快要睡著，他還沒有。",
+   "en": "He falls asleep, and then he wakes up again. I've sung the same song eleven times. Now I'm the sleepy one.",
+   "listen": "times",
+   "next": "a03"
+  },
+  "a03": {
+   "type": "line",
+   "speaker": "duen",
+   "text": "我出去叫牠們安靜，牠們就對著我叫。我的鵝也起來了，四百隻，牠們以為要出發了。",
+   "en": "I told them to be quiet, so they barked at me. Now my four hundred geese are awake, and they think we're leaving.",
+   "listen": "geese",
+   "next": "a04"
+  },
+  "a04": {
+   "type": "line",
+   "speaker": "dragon",
+   "text": "要有隊長！狗沒有隊長，就會亂叫。我去當。我很有經驗，我當過隊長，我那次的隊員是三顆馬鈴薯。",
+   "en": "They need a captain! I can do it. I was a captain once before. My team was three potatoes.",
+   "listen": "captain",
+   "next": "a05"
+  },
+  "a05": {
+   "type": "narration",
+   "text": "牠已經走掉了，尾巴抬得很高。你提著燈追上去。小龍走到廣場東邊，那裡空空的，牠清一清喉嚨，用牠最像大人的聲音說：全體注意，到前面來，坐下，報名字！你以為不會有誰理牠。",
+   "en": "The dragon marches off with its tail in the air. On the east side of the square, it clears its throat. \"Attention, everyone! Come here, sit down, and tell me your names!\"",
+   "listen": "attention",
+   "next": "a06"
+  },
+  "a06": {
+   "type": "narration",
+   "text": "黑漆漆的棚子中間，亮起一對眼睛，然後是十對，二十對。狗從車子底下、床底下、麵包店的後門走出來，大的小的，乾淨的和很不乾淨的，一隻一隻坐好。最前面那一隻舉起一隻腳。小龍退後一步，小聲問你，現在怎麼辦。",
+   "en": "Eyes begin to shine in the dark. Dogs come out from under carts and beds, and they all sit down. The dragon takes one step back. \"What do I do now?\" it whispers.",
+   "listen": "now",
+   "next": "a07"
+  },
+  "a07": {
+   "type": "choice",
+   "prompt": "你想了一下，告訴牠：",
+   "options": [
+    {
+     "text": "「你剛才自己說的，報名字。一個一個來。」",
+     "next": "a08"
+    },
+    {
+     "text": "「先數有幾隻。」",
+     "next": "a10"
+    }
+   ]
+  },
+  "a08": {
+   "type": "line",
+   "speaker": "dragon",
+   "text": "對！我說的！好，第一位，請說。……牠說牠叫走開。",
+   "en": "Right! That's what I said! Number one, please. He says his name is Go Away.",
+   "next": "a09"
+  },
+  "a09": {
+   "type": "line",
+   "speaker": "duen",
+   "text": "走開？……喔，那是賣肉那一家的。他們每天都跟牠說走開，牠大概以為那就是牠的名字。",
+   "en": "Go Away? Oh, he's the butcher's dog. They say it to him every day, so he thinks it's his name.",
+   "listen": "butcher's",
+   "next": "a12"
+  },
+  "a10": {
+   "type": "line",
+   "speaker": "dragon",
+   "text": "一、二、三……不要動！……你坐好！……十九、二十、十九。你為什麼又走到前面去？",
+   "en": "One, two, three... Don't move! Nineteen, twenty, nineteen. Why are you in front again?",
+   "listen": "front",
+   "next": "a11"
+  },
+  "a11": {
+   "type": "narration",
+   "text": "牠數了三次，數出四十、四十六和三十九，因為有幾隻很喜歡被數，數完就跑到後面再坐一次。牠只好改成一隻一隻問名字。第一隻的名字叫走開，賣肉那一家每天都這樣跟牠說。",
+   "en": "It counts three times and gets three different numbers. Some of the dogs enjoy it, so they run to the back and sit down again. Asking for names works better.",
+   "listen": "enjoy",
+   "next": "a12"
+  },
+  "a12": {
+   "type": "narration",
+   "text": "你拿出紙來幫牠寫。小龍說一句，你寫一句，寫到手都痠了。問過名字的狗就趴下來，下巴放在腳上，不叫了。寫到第四十三個的時候，廣場安靜了一大半，只剩下幾隻，還有兩個聲音聽起來不太一樣。",
+   "en": "The dragon asks, and you write. When a dog has told its name, it lies down and stops barking. After forty-three names, the square is almost quiet. But two of the voices sound strange.",
+   "listen": "down",
+   "next": "b01"
+  },
+  "b01": {
+   "type": "line",
+   "speaker": "pasture-boy",
+   "text": "四十三隻狗？不對喔。我剛才從頭走到尾，數到四十一。我們家養狗又養羊，我不會看錯。",
+   "en": "Forty-three dogs? That can't be right. I counted forty-one, and my family keeps both dogs and sheep.",
+   "listen": "forty-one",
+   "next": "b02"
+  },
+  "b02": {
+   "type": "line",
+   "speaker": "dragon",
+   "text": "四十三！我每一隻都問過，每一隻都有回答我。有兩隻講話有口音，可能是外地來的。",
+   "en": "Forty-three! I asked every one, and every one answered. Two of them have an accent, that's all.",
+   "listen": "accent",
+   "next": "b03"
+  },
+  "b03": {
+   "type": "passage",
+   "title": "小龍的點名簿，和牧場男孩的字條",
+   "hand": "page",
+   "text": "【點名簿　小龍說，我寫】\n第一隻，走開。肉店的。腳很大，尾巴一直打到旁邊的。\n第七隻，將軍。全部裡面最小的一隻，可以坐在你的帽子裡。牠叫得最大聲，牠說這是責任。\n第十二隻，米糠。前腳四根爪子，走在石板上會喀喀喀。牠把一根骨頭送給我，是溼的。\n第十八隻，阿嬤。牠沒有爪子，每隻腳前面兩塊硬硬的，像穿鞋子。牠一直在嚼，我問牠在吃什麼，牠嘴巴裡面沒有東西。牠說話很慢，尾音會抖。很有禮貌。\n第二十六隻，閃電。睡著了，是旁邊的幫牠報名。\n第三十隻，小白。黑的。\n第三十五隻，將軍的媽媽。牠說將軍是牠生的裡面最安靜的一個。\n第四十隻，毛毛。毛剛剪過，很冷，跟旁邊的狗擠在一起。燈照過去，牠的眼睛裡面是一條橫的，扁扁的，跟大家不一樣，我覺得很漂亮。牠打呵欠，上面那一排沒有門牙，可能是老了。可是牠說牠兩歲。\n第四十三隻，不肯說名字。黃色的，耳朵一邊立著，一邊倒下來。每叫一聲就停下來聽，好像在等誰。\n\n【字條　牧場的男孩寫】\n要分狗和羊，不要看毛。毛會剪掉，羊剪了毛，比我們家的狗還像狗。也不要看牠跟誰睡，誰暖和就跟誰睡。\n看腳：狗有腳趾和爪子，羊是蹄，一隻腳分成兩瓣。\n看眼睛：羊的眼睛中間那一條是橫的，狗是圓的。\n看牙齒：羊的上面沒有門牙，天生就沒有，不是掉了。牠把草吞下去，等一下再吐回嘴裡慢慢嚼。\n聽聲音最不準。我們家有一隻羊從小跟狗一起長大，牠看到生人，會站在門口用力叫。",
+   "glossary": [
+    {
+     "word": "生人",
+     "meaning": "不認識的人。"
+    },
+    {
+     "word": "蹄",
+     "meaning": "牛、羊、馬腳底硬硬的部分。"
+    }
+   ],
+   "questions": [
+    {
+     "id": "q7-dog-roll-b03-1",
+     "level": "infer",
+     "prompt": "照字條上的方法，點名簿裡哪兩隻是羊？",
+     "choices": [
+      "第十二隻米糠和第十八隻阿嬤",
+      "第十八隻阿嬤和第四十隻毛毛",
+      "第三十隻小白和第四十隻毛毛",
+      "第十八隻阿嬤和第四十三隻黃色的"
+     ],
+     "answer": 1,
+     "explanation": "阿嬤的腳前面有兩塊硬硬的，嘴裡沒有東西也一直嚼。毛毛的眼睛是一條橫的，上面沒有門牙。小白只是名字奇怪，黃色那隻只是在等人。"
+    },
+    {
+     "id": "q7-dog-roll-b03-2",
+     "level": "interpret",
+     "prompt": "小龍記下那麼多羊的特徵，卻沒有發現牠們是羊。從點名簿看，最可能是因為什麼？",
+     "choices": [
+      "牠太想睡覺了，寫到後面的時候沒有看清楚",
+      "牠不敢去問，因為阿嬤說話很慢，又很有禮貌",
+      "牠覺得羊比較漂亮，所以故意把牠們算成狗",
+      "牠先認定來的都是狗，不一樣的地方就自己找理由"
+     ],
+     "answer": 3,
+     "explanation": "牠看得很仔細，橫的眼睛、沒有門牙、像穿鞋子都寫了。可是每次看到不一樣，就說「可能是老了」「可能是外地來的」，沒有想到要重新分一次。"
+    },
+    {
+     "id": "q7-dog-roll-b03-3",
+     "level": "evaluate",
+     "prompt": "男孩說「聽聲音最不準」，他用什麼來支持這句話？",
+     "choices": [
+      "他說羊的聲音尾音會抖，狗聽了會跟著叫",
+      "他說狗和羊的叫聲，連牧場的大人都分不出來",
+      "他說家裡有一隻羊，會像狗一樣站在門口叫生人",
+      "他說羊剪了毛以後，叫聲會變得跟狗一樣"
+     ],
+     "answer": 2,
+     "explanation": "他舉了自己家的例子：跟狗一起長大的羊，也會看門。其他三個說法字條裡都沒有寫，尾音會抖是小龍在點名簿上寫的。"
+    }
+   ],
+   "next": "b04"
+  },
+  "b04": {
+   "type": "line",
+   "speaker": "dragon",
+   "text": "……阿嬤，妳是羊嗎？",
+   "en": "Granny, are you a sheep?",
+   "listen": "sheep",
+   "next": "b05"
+  },
+  "b05": {
+   "type": "narration",
+   "text": "阿嬤嚼了兩下，看著牠，說，咩。那個聲音又慢又清楚。小龍低頭把點名簿看了一遍，看到第四十隻，毛毛也小小聲地說，咩。牠們兩個講完，趴下來繼續嚼，好像在等牠自己決定。",
+   "en": "Granny looks at the dragon and chews twice. \"Baa,\" she says, slowly and clearly. A minute later, number forty says it too.",
+   "listen": "chews",
+   "next": "b06"
+  },
+  "b06": {
+   "type": "line",
+   "speaker": "dragon",
+   "text": "可是牠們有來。我叫集合，牠們就來了。……這樣可以算嗎？",
+   "en": "But they came. I called everyone, and they came. Can I still count them?",
+   "listen": "came",
+   "next": "b07"
+  },
+  "b07": {
+   "type": "choice",
+   "prompt": "小龍抬頭看你，等你說。",
+   "options": [
+    {
+     "text": "「可以。簿子上加兩個字，羊。」",
+     "next": "b08"
+    },
+    {
+     "text": "「你是隊長，你決定。」",
+     "next": "b09"
+    }
+   ]
+  },
+  "b08": {
+   "type": "narration",
+   "text": "小龍叼著筆，自己在阿嬤和毛毛的名字後面各畫了一朵捲捲的雲，說這個就是羊的意思。然後牠翻到最後一行。第四十三隻，後面還是空的。那隻黃狗坐在最邊邊，抬起頭，朝著風叫了一聲，停下來聽。",
+   "en": "The dragon draws a small cloud after each sheep's name. Then it looks at the last line, which is still empty. The yellow dog barks once at the wind and listens.",
+   "listen": "cloud",
+   "next": "b10"
+  },
+  "b09": {
+   "type": "narration",
+   "text": "小龍坐得很直，想了很久，宣布阿嬤和毛毛是羊隊員，伙食跟大家一樣，不過骨頭換成草。說完牠翻到最後一行。第四十三隻，後面還是空的。那隻黃狗坐在最邊邊，朝著風叫了一聲，停下來聽。",
+   "en": "\"They're sheep members,\" says the dragon. \"The same rules, but grass and no bones.\" Then it turns to the last line. The yellow dog barks once at the wind and listens.",
+   "listen": "grass",
+   "next": "b10"
+  },
+  "b10": {
+   "type": "line",
+   "speaker": "dragon",
+   "text": "牠跟我說，牠有名字。可是要那個人叫，才算。別人叫，牠怕那個人聽到了，以為牠已經跟別人走了。",
+   "en": "It has a name, it says. But only one person may call it. If others do, he may think it's gone away with them.",
+   "listen": "person",
+   "next": "b11"
+  },
+  "b11": {
+   "type": "narration",
+   "text": "風很大，一個廣場都是人。黃狗身上沒有牌子，脖子上的毛有一圈是平的，本來應該綁著一條繩子。牧場的男孩摸摸看，說繩子是自己斷的，斷了沒幾天。他說，這種狗不會自己跑，是跟丟了。",
+   "en": "It has no tag, but there's a flat ring in the fur around its neck. \"The rope broke a few days ago,\" says the boy. \"This dog didn't run away. It got lost.\"",
+   "listen": "fur",
+   "next": "c01"
+  },
+  "c01": {
+   "type": "narration",
+   "text": "你們沿著棚子慢慢走，黃狗走在中間，每過一頂就停一下，聞一聞，再往前。走到燈柱底下，有一位老先生坐在石頭上，手圈在嘴巴旁邊，朝著黑黑的街上，用力地張嘴。你走到他身邊，才聽到一點點沙沙的聲音。",
+   "en": "You walk along the tents with the yellow dog. An old man is sitting under the lamp with his hands around his mouth. He's calling, but almost no sound comes out.",
+   "listen": "calling",
+   "next": "c02"
+  },
+  "c02": {
+   "type": "line",
+   "speaker": "hoarse-man",
+   "text": "……回……來……。",
+   "en": "Come... back...",
+   "listen": "back",
+   "next": "c03"
+  },
+  "c03": {
+   "type": "narration",
+   "text": "他的聲音喊壞了。他從進城那天晚上就在這裡喊，喊了三個晚上，風一吹就散掉。旁邊的人以為他在咳嗽，還給他倒了熱水。他看到你手上的簿子，從外套裡拿出一張摺得很小的紙，請你念。",
+   "en": "He has lost his voice. He's called for three nights, and people thought it was only a cough. He takes a small piece of paper out of his coat.",
+   "listen": "lost",
+   "next": "c04"
+  },
+  "c04": {
+   "type": "tale",
+   "title": "老先生的紙條",
+   "text": "我沒有聲音了，請看紙條。\n\n第一個晚上。東門裡面人太多，推車從中間過去，繩子斷了，我一轉頭，牠已經不在了。我站在燈底下喊，喊到半夜。有四十幾個人聽到，停下來看我，有一個年輕人真的走過來，問我是不是他舅舅。\n第二個晚上。我還是喊。風太大，我喊出去，風就把它吹回我臉上。有一個小女孩從棚子裡跑出來，說，我沒有亂跑啊，我在這裡。我跟她說，對，妳很乖。\n第三個晚上。喊不出來了，我改用拍手。來了一隻羊，牠很有禮貌，坐著陪我到天亮。\n\n牠是黃色的，這麼高（到我的膝蓋），耳朵一邊立著，一邊倒下來。牠聽到打雷會躲到我的床底下，屁股露在外面。\n要是你看到牠，請跟牠說我沒有走。我每天都坐在同一盞燈下面，牠聞得到。",
+   "next": "c05"
+  },
+  "c05": {
+   "type": "line",
+   "speaker": "dragon",
+   "text": "那隻羊是阿嬤！……可是你在喊「回來」，牠怎麼知道你是在喊牠？每一隻狗都要回來啊。",
+   "en": "That sheep is Granny! But you were calling \"come back.\" Every dog should come back! How does yours know you're calling it?",
+   "listen": "it",
+   "next": "c06"
+  },
+  "c06": {
+   "type": "line",
+   "speaker": "hoarse-man",
+   "text": "……不是。……牠的名字。就叫……回來。……小時候，一開門……就跑。",
+   "en": "No. That's its name. Come Back. It was always running out of the door.",
+   "listen": "name",
+   "next": "c07"
+  },
+  "c07": {
+   "type": "narration",
+   "text": "你還沒有轉頭，黃狗已經從燈光外面衝過來了。牠沒有叫。牠把整個頭塞進老先生的外套裡，尾巴甩得太用力，把那杯熱水掃到地上。老先生兩隻手抱著牠的脖子，嘴巴在牠耳朵旁邊動，還是只有沙沙的聲音，可是牠聽得見。",
+   "en": "Before you can turn around, the yellow dog runs into the light. It pushes its head into the old man's coat. He whispers in its ear, and this time it can hear him.",
+   "listen": "coat",
+   "next": "c08"
+  },
+  "c08": {
+   "type": "narration",
+   "text": "小龍站在旁邊看，看了一陣子，把點名簿翻到最後一行，叫你寫。第四十三隻，回來。你寫完，才發現四周圍安靜了。沒有一隻在叫。只有風，還有四百隻鵝在走回去的路上抱怨。",
+   "en": "The dragon opens the book at the last line. \"Number forty-three,\" it says. \"Come Back.\" You write it down, and then you notice how quiet it is.",
+   "listen": "quiet",
+   "next": "c09"
+  },
+  "c09": {
+   "type": "line",
+   "speaker": "dragon",
+   "text": "明天晚上，風還是會來。牠們又會怕。怎麼辦？",
+   "en": "The wind will come again tomorrow, and they'll be afraid again. What should we do?",
+   "listen": "afraid",
+   "next": "c10"
+  },
+  "c10": {
+   "type": "choice",
+   "prompt": "你看看睡成一堆的狗，還有兩隻羊。",
+   "options": [
+    {
+     "text": "「你每天晚上點一次名。你叫得出每一隻。」",
+     "next": "c11",
+     "effects": [
+      {
+       "kind": "flag",
+       "flag": "q7-dog-dragon"
+      }
+     ]
+    },
+    {
+     "text": "「請主人自己來叫。牠們最想聽的是那個聲音。」",
+     "next": "c13",
+     "effects": [
+      {
+       "kind": "flag",
+       "flag": "q7-dog-owner"
+      }
+     ]
+    }
+   ]
+  },
+  "c11": {
+   "type": "line",
+   "speaker": "dragon",
+   "text": "四十三個，我全部背起來了。走開、將軍、米糠……你考我！第三十隻！",
+   "en": "I know all forty-three by heart. Go Away, General, Crumbs... Test me! Number thirty!",
+   "listen": "heart",
+   "next": "c12"
+  },
+  "c12": {
+   "type": "line",
+   "speaker": "pasture-boy",
+   "text": "小白。黑的那隻。",
+   "en": "Snowy. The black one.",
+   "listen": "black",
+   "next": "c15"
+  },
+  "c13": {
+   "type": "narration",
+   "text": "第二天天黑以前，廣場上到處都是喊名字的人。有人喊將軍，出來的是一隻可以裝進帽子的狗；有人很不好意思，小聲地喊，走開，走開，你過來。旁邊的人都聽不懂，那隻大狗聽得懂。",
+   "en": "The next evening, people are calling names all over the square. \"Go Away!\" a woman says softly. \"Go Away, come here.\" Nobody understands her but a very big dog.",
+   "listen": "here",
+   "next": "c14"
+  },
+  "c14": {
+   "type": "line",
+   "speaker": "duen",
+   "text": "那我四百隻鵝怎麼辦？我也要一隻一隻叫嗎？",
+   "en": "What about my four hundred geese? Do I have to call them one by one?",
+   "listen": "one",
+   "next": "c15"
+  },
+  "c15": {
+   "type": "narration",
+   "text": "那個嬰兒的媽媽從棚子裡探出頭，用很小的聲音問，現在可以睡了嗎？小龍比了一個安靜的動作，比得很用力，爪子戳到自己的鼻子。將軍打開一隻眼睛看了看，把下巴放回牠媽媽的背上。",
+   "en": "The baby's mother looks out of her tent. \"Can we sleep now?\" she whispers. The dragon puts a claw to its lips and pokes itself in the nose.",
+   "listen": "nose",
+   "next": "c16"
+  },
+  "c16": {
+   "type": "branch",
+   "if": {
+    "flag": "q7-dog-dragon"
+   },
+   "then": "c17",
+   "else": "c18"
+  },
+  "c17": {
+   "type": "ending",
+   "endingId": "dragon-calls",
+   "title": "第四十三隻叫做回來",
+   "entry": "風一大，全城的狗就一直叫。小龍去點名，叫到名字的就不叫了。牠點到四十三隻，其中兩隻是羊，牠寫得很仔細，就是沒有發現。最後一隻不肯說名字，原來牠叫回來，主人喊了三個晚上，喊到沒有聲音。",
+   "rewards": [
+    {
+     "kind": "coins",
+     "amount": 15
+    }
+   ]
+  },
+  "c18": {
+   "type": "ending",
+   "endingId": "owners-call",
+   "title": "走開，你過來",
+   "entry": "天黑以前，肉店的人要站出來喊，走開，你過來。他們家的狗就叫走開。現在每一家都自己來叫狗，不用小龍點名了，牠有一點不高興。那個老先生的嗓子還沒有好，他只要拍拍膝蓋，回來就回來了。",
+   "rewards": [
+    {
+     "kind": "coins",
+     "amount": 15
+    }
+   ]
+  }
+ }
+}

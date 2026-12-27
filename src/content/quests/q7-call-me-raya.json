@@ -8,7 +8,7 @@
   "zone": "greyford",
   "giver": "旗桿下的蕾雅",
   "note": "她找回名字了，大家還是叫她小蘆。她每次都說沒關係，說得一次比一次小聲。",
-  "needs": ["done:m7-before-daybreak"],
+  "needs": ["done:q7-three-hearths", "done:q7-missing-pot", "done:q7-only-child"],
   "cast": {"ribbon-woman": "蕾雅", "bart": "巴特", "tina": "汀娜"},
   "beats": [
     {"object": "reed-woman", "at": "a01", "until": "b01", "objective": "一月二十六日，去旗桿底下收一張紙。汀娜要每個人寫幾句話，說說自己是誰"},

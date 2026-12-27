@@ -19,11 +19,23 @@ export const CORE: readonly Subject[] = ['chinese', 'math', 'english', 'science'
 /** 替哪一種失名者找回名字，就練哪一種氣息；到第 1–5 級要的累計氣息經驗 */
 export const AIR_AT = [60, 150, 300, 500, 800] as const;
 /** 找回名字、當天第一次練習、之後再練、路上的影子、心石試煉每一層；真名兩排的大傢伙加倍 */
-export const AIR_XP = { first: 40, practice: 20, again: 5, road: 10, layer: 15 } as const;
+export const AIR_XP = { first: 40, practice: 10, again: 5, road: 10, layer: 15 } as const;
 export const airLevel = (n: number): number => AIR_AT.filter((at) => n >= at).length;
 export const airOf = (e: Essence, b: Breath): number => airLevel(e[b] ?? 0);
 /** 氣息練到這一級以上的有哪些 */
 export const airsAt = (e: Essence, level: number): Breath[] => (Object.keys(e) as Breath[]).filter((b) => airOf(e, b) >= level);
+
+/**
+ * 對手跟著龍一起長：滿 from 級以後，龍每升一級，對手多 hp 點血量，攻擊多原本的 power 倍。
+ * 成年龍與古龍的龍息重很多，血量再多加一點（stage），但少於龍自己變強的份，進化還是划算。
+ * 第一次遇到和找回名字以後再來練習，長得一樣多。怎麼量出來的見 docs/growth.md
+ */
+export const RIVAL = { from: 10, hp: 10, power: 0.015, stage: { adult: 1.25, ancient: 1.6 } as Partial<Record<DragonStage, number>> };
+/** 對手這一次長了多少：多幾點血量、攻擊乘幾倍。lost 是輸給牠幾次：輸過一次，長出來的部分只剩一半，再輸就只剩四分之一。這件事不告訴孩子 */
+export const rivalAt = (level: number, stage: DragonStage, lost = 0): { hp: number; power: number } => {
+  const over = Math.max(0, level - RIVAL.from) / [1, 2, 4][Math.min(lost, 2)]!;
+  return { hp: over * RIVAL.hp * (RIVAL.stage[stage] ?? 1), power: 1 + over * RIVAL.power };
+};
 
 export interface Need { label: string; have: number; want: number; ok: boolean }
 export const RULES: Partial<Record<DragonStage, { level: number; /** 要吃下幾顆不同的心石 */ hearts: number; /** 那幾種氣息都要練到第幾級 */ air: number; lights: number }>> = {

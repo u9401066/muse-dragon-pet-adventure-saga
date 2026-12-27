@@ -1,0 +1,622 @@
+{
+ "questId": "q7-pear-refugee",
+ "title": "歐珀抱著一棵樹逃難",
+ "grade": 7,
+ "curriculum": [
+  "國 Ba-IV-1",
+  "自 Ga-IV-1"
+ ],
+ "thread": "daily",
+ "remark": {
+  "title": "颱風來以前的果園",
+  "kind": "place",
+  "text": "臺灣夏天到秋天常有颱風，種水果的人一聽到消息就開始忙。能採的先採下來，還不能採的，就把樹綁在支架上，枝條也固定好，迎風的那一邊架起防風網，再把水溝清乾淨，讓雨水流得走。農業改良場每次都會提醒：這些工作要在颱風來以前做完，風雨大的時候，人不可以進果園去看樹，等風雨停了再去。",
+  "sketch": [
+   "先採能採的",
+   "綁好支架",
+   "清水溝",
+   "風停再去"
+  ],
+  "sources": [
+   "https://www.cna.com.tw/news/aloc/202608060031.aspx",
+   "https://udn.com/news/story/7327/9128650"
+  ]
+ },
+ "status": "published",
+ "zone": "tower-square",
+ "giver": "opal-last",
+ "note": "每個人只能帶一個水桶那麼大的東西。歐珀沒有帶衣服，也沒有帶棉被，她抱著一個破水桶，裡面種著三片葉子。",
+ "needs": [
+  "done:m7-road-signs-back",
+  "done:q7-grafted-pear"
+ ],
+ "cast": {
+  "opal": "歐珀",
+  "pia": "皮亞",
+  "box-man": "背著長箱子的先生",
+  "box-girl": "背箱子那家的女孩",
+  "tent-aunt": "發棚位的阿姨",
+  "dragon": "小龍"
+ },
+ "solo": true,
+ "beats": [
+  {
+   "object": "opal-last",
+   "at": "a01",
+   "until": "b01",
+   "objective": "八月二十六日，太陽剛下山。東門裡面排著長長的隊伍等棚位，中間有人在大聲說話。過去看看"
+  },
+  {
+   "object": "sleep-tents",
+   "at": "b01",
+   "until": "c01",
+   "objective": "歐珀請你把樹的事講給隊伍裡的人聽。先到棚子旁邊，想想看要從哪裡說起"
+  },
+  {
+   "object": "opal-last",
+   "at": "c01",
+   "objective": "女孩問，為什麼不帶種子就好？去問歐珀"
+  }
+ ],
+ "changes": [
+  {
+   "object": "opal-last",
+   "ending": "by-wall",
+   "talk": [
+    "「牆邊那張紙，正面寫滿了，現在寫背面。」歐珀說，「第一個人寫，三片葉子。第二個人寫，三片葉子。第十九個人寫，三片葉子，早安。」"
+   ]
+  },
+  {
+   "object": "opal-last",
+   "ending": "door-man",
+   "talk": [
+    "「他一天看它五次。」歐珀朝牆邊抬抬下巴，「我跟他說，樹不用一直看，它會不好意思長。他說好，然後又去看。」"
+   ]
+  },
+  {
+   "object": "sleep-tents",
+   "talk": [
+    "有一頂棚子的門口立著一截舊門框，上面刻了一條一條的線。小女孩站過去靠著，叫她爸爸拿炭筆，說她今天比較高。"
+   ]
+  }
+ ],
+ "nodes": {
+  "a01": {
+   "type": "narration",
+   "text": "八月二十六日，太陽剛剛下山，東門裡面排著三條長隊，等著分棚位。走路來的村子，今天都到了。一路上的規定，是每個人只能帶一樣東西，要裝得進一個水桶，因為車子要留給小孩、老人和糧食。隊伍中間，有人越說越大聲。",
+   "en": "The sun has just gone down on August twenty-sixth. The villages that came on foot are all here now, and people are waiting for a place to sleep. Everyone could bring only one thing, as big as a bucket.",
+   "listen": "one",
+   "next": "a02"
+  },
+  "a02": {
+   "type": "line",
+   "speaker": "box-man",
+   "text": "我媽媽的櫃子，放在路邊。我太太的織布機，放在路邊。她呢？她抱一棵草！那個位子可以放我們家三床棉被！",
+   "en": "My mother's cupboard is by the road. My wife's loom is by the road, too. And what did she bring? A weed! We could have carried three blankets instead!",
+   "listen": "loom",
+   "next": "a03"
+  },
+  "a03": {
+   "type": "line",
+   "speaker": "opal",
+   "text": "不是草，是樹。你看，三片葉子，已經很像樣了。",
+   "en": "It isn't a weed, it's a tree. Look, it has three leaves. It's doing very well.",
+   "listen": "tree",
+   "next": "a04"
+  },
+  "a04": {
+   "type": "narration",
+   "text": "歐珀阿嬤站在隊伍裡，懷裡抱著一個舊水桶，桶邊缺了一塊，外面箍著一圈鐵。裡面裝了半桶土，土裡站著一根手指粗的小樹，三片葉子讓風吹得一直抖。她一路抱著桶子坐在車上，不肯放下，還用自己的頭巾替葉子擋風。",
+   "en": "Old Opal is holding a broken bucket with an iron ring around it. In the soil stands a tree as thin as a finger. She's put her own scarf around the leaves.",
+   "listen": "bucket",
+   "next": "a05"
+  },
+  "a05": {
+   "type": "line",
+   "speaker": "box-girl",
+   "text": "爸爸，她沒有帶外套。",
+   "en": "Dad, she didn't bring a coat.",
+   "listen": "coat",
+   "next": "a06"
+  },
+  "a06": {
+   "type": "line",
+   "speaker": "box-man",
+   "text": "那是她自己選的！我們家也有很多東西想要帶，誰問過我們？",
+   "en": "That was her choice! We had things we wanted to bring, too. Did anybody ask us?",
+   "listen": "us",
+   "next": "a07"
+  },
+  "a07": {
+   "type": "line",
+   "speaker": "dragon",
+   "text": "他好生氣。他的臉跟那個桶箍一樣，緊緊的。",
+   "en": "He's so angry. His face looks as tight as that iron ring.",
+   "listen": "tight",
+   "next": "a08"
+  },
+  "a08": {
+   "type": "narration",
+   "text": "後面的人也開始說話。有人說老人家走不動，不要怪她；有人說規定就是規定，水桶是水桶，樹是樹。你認得歐珀，也認得那棵樹。你冬天去過晚梨村，看過她鋸老梨樹，全村的人都攔在前面，後來怎麼樣，你從頭看到尾。",
+   "en": "Everybody in the line has something to say. But you know Opal, and you know that tree. You were there last winter when she took a saw to the old pear tree.",
+   "listen": "winter",
+   "next": "a09"
+  },
+  "a09": {
+   "type": "choice",
+   "prompt": "你走到那位先生面前。",
+   "options": [
+    {
+     "text": "「這棵樹很重要！您不懂！」",
+     "next": "a10"
+    },
+    {
+     "text": "「規定說裝得進水桶就可以。它就在水桶裡。」",
+     "next": "a12"
+    }
+   ]
+  },
+  "a10": {
+   "type": "line",
+   "speaker": "box-man",
+   "text": "我是不懂。那你講給我聽啊。我的櫃子也很重要，我有講給你聽嗎？",
+   "en": "No, I don't. So tell me. My cupboard was important, too. Did I tell you about that?",
+   "listen": "tell",
+   "next": "a11"
+  },
+  "a11": {
+   "type": "narration",
+   "text": "他說完就把臉轉開，背上那個長長的箱子撞到後面的人，他也沒有回頭說對不起。你想接話，才發現你說的跟他說的一樣大聲，隊伍裡已經有兩個小孩在哭了。",
+   "en": "He turns away, and the long box on his back hits somebody. You were as loud as he was, you notice. Two small children have started to cry.",
+   "listen": "loud",
+   "next": "a14"
+  },
+  "a12": {
+   "type": "line",
+   "speaker": "box-man",
+   "text": "好，規定。那我問你，今天晚上這麼冷，我去把我的織布機鋸成一個水桶那麼大，是不是也可以？",
+   "en": "All right, the rules. So I could cut my loom into pieces, as long as they fit in a bucket?",
+   "listen": "rules",
+   "next": "a13"
+  },
+  "a13": {
+   "type": "narration",
+   "text": "旁邊有人笑了，那位先生沒有笑，他是真的在問。發棚位的阿姨抬頭看看他，又看看歐珀的桶子，拿起木尺量了一下，不多不少，一個水桶。她說，可以進來。隊伍裡嘀嘀咕咕的聲音反而更大了。",
+   "en": "Some people laugh, but he doesn't. The tent lady measures the bucket. It isn't too big, so Opal may come in. The whispers only get louder.",
+   "listen": "measures",
+   "next": "a14"
+  },
+  "a14": {
+   "type": "line",
+   "speaker": "opal",
+   "text": "你不要跟他吵。他三天沒有睡了，我也三天沒有睡了。……你冬天在我們那裡，你看過。你來講，我抱著它，沒有手。",
+   "en": "Don't fight with him. He hasn't slept for three days, and neither have I. You saw it all last winter. You tell them. My hands are full.",
+   "listen": "tell",
+   "next": "b01"
+  },
+  "b01": {
+   "type": "narration",
+   "text": "隊伍慢慢往棚子那邊移動，那位先生剛好排在你們後面，他的女兒坐在一個小布包上。你清了清喉嚨。事情你都知道，可是冬天到現在有八個多月，老梨樹站在那裡一百多年，要從哪一天開始講呢？",
+   "en": "The line moves slowly toward the tents. You know the whole story, but it's a long one. The old tree was more than a hundred years old. Where should you begin?",
+   "listen": "begin",
+   "next": "b02"
+  },
+  "b02": {
+   "type": "choice",
+   "prompt": "你決定從這裡說起：",
+   "options": [
+    {
+     "text": "從怎麼把枝條接上去說起",
+     "next": "b03"
+    },
+    {
+     "text": "從一百年前，第一個種梨樹的人說起",
+     "next": "b04"
+    }
+   ]
+  },
+  "b03": {
+   "type": "narration",
+   "text": "你說，要先把枝條下面削成斜的，再把樹皮切開，兩邊的皮要對齊，用布條綁緊。你講到要綁幾圈的時候，那位先生打了一個呵欠，他後面的人說，請問這個跟棚位有什麼關係？",
+   "en": "You explain how to cut the branch and tie it with cloth. The man yawns. \"What does this have to do with our tents?\" somebody asks.",
+   "listen": "branch",
+   "next": "b05"
+  },
+  "b04": {
+   "type": "narration",
+   "text": "你說，一百多年以前，晚梨村還沒有名字，有一個人揹著一棵小樹苗走上山。你講到他過第二條河的時候，隊伍已經往前走了六步，沒有人知道他是誰，也沒有人問。小女孩很有禮貌地問，後面還有很多條河嗎？",
+   "en": "A hundred years ago, you say, a man carried a little tree up a hill. He's still crossing his second river when the little girl asks politely, \"Are there many more rivers?\"",
+   "listen": "asks",
+   "next": "b05"
+  },
+  "b05": {
+   "type": "line",
+   "speaker": "dragon",
+   "text": "你講的都對，可是我也快睡著了。你為什麼不從那個人罵歐珀那裡開始？大家都在等那個。",
+   "en": "It's all true, but I'm falling asleep. Why don't you start with the angry man? That's the part we want to know about.",
+   "listen": "asleep",
+   "next": "b06"
+  },
+  "b06": {
+   "type": "line",
+   "speaker": "pia",
+   "text": "我這裡有東西！等一下，不是這張，這張是我的襪子要洗……這張！村子的工作簿，我出門的時候撕下來的，我怕以後有人說我們什麼都沒有做！",
+   "en": "I have something! No, not this one, it's my washing list. This one! It's from the village work book. I took these pages with me.",
+   "listen": "washing",
+   "next": "b07"
+  },
+  "b07": {
+   "type": "passage",
+   "title": "晚梨村的工作簿",
+   "hand": "page",
+   "text": "八月二十二日　夜裡\n起風了。羅德的人騎馬來說，白會跟著風過來，後天傍晚就會到我們村子，明天一天收東西，後天天亮就要走。\n歐珀敲鍋子，把大家叫到果園。她說，走是要走，梨子不能丟在樹上。\n\n八月二十三日\n全村的人都來了，連六歲的也來撿掉在地上的。九十六棵樹，分成三組。\n第一組採果。熟的先採，不熟的，手指按下去硬硬的，也採，路上會軟。採不到的不要爬上去，風大，樹枝會斷，歐珀說一顆梨換一條腿，誰都不划算。\n第二組綁樹。每一棵旁邊打三根木樁，粗的枝用布條吊在木樁上。布條不夠，大家就撕床單。\n第三組清水溝。風後面常常有雨，水流不走，樹根會泡爛。\n有人說，白來了什麼都會不見，綁它做什麼？沒有人回答他。他自己站了一下，就去撕床單了。\n下午風更大，歐珀叫大家都不要再進果園，剩下四棵沒有綁，就讓它們去。\n梨子一共兩車，不分誰家的，全部交到城裡的鍋子。路上只留一籃給趕路的人。\n東西要裝得進水桶。路克帶他做的碗，葛萊帶鎯頭，奧利帶貝殼，寫字的人帶這幾張紙。皮亞帶了一疊紙條，還有她的襪子，她說襪子不算。\n晚上，歐珀一個人提著燈站在果園外面，站了很久。她問樹，你們哪一棵要跟我走？\n（她說，沒有一棵舉手。）\n\n八月二十四日　清早\n出發。九十六棵樹，綁好的九十二棵。門都沒有鎖。",
+   "glossary": [
+    {
+     "word": "木樁",
+     "meaning": "打進土裡，用來綁東西的短木頭。"
+    },
+    {
+     "word": "划算",
+     "meaning": "付出去的和得到的比起來，很值得。"
+    }
+   ],
+   "questions": [
+    {
+     "id": "q7-pear-refugee-b07-1",
+     "level": "infer",
+     "prompt": "果園要丟給白了，大家還是把樹綁好。從簿子裡哪個地方，最看得出他們心裡怎麼想？",
+     "choices": [
+      "寫字的人記下九十六棵樹，一棵都沒有算錯",
+      "那個問「綁它做什麼」的人，自己也去撕床單",
+      "第三組的人去清水溝，因為風後面常常有雨",
+      "熟的和不熟的梨子都採下來，交到城裡的鍋子"
+     ],
+     "answer": 1,
+     "explanation": "他問的正是大家心裡的疑問，沒有人答得出來，他還是動手了。做了不一定有用，大家也想把樹照顧到最後，這個動作比數目更看得出來。"
+    },
+    {
+     "id": "q7-pear-refugee-b07-2",
+     "level": "interpret",
+     "prompt": "工作簿上寫「歐珀問樹，你們哪一棵要跟我走」「沒有一棵舉手」。這樣寫，讀起來有什麼效果？",
+     "choices": [
+      "讓人知道歐珀三天沒睡，已經有點糊塗了",
+      "說明梨樹很聽話，歐珀每天晚上都跟它們講話",
+      "提醒大家做決定以前，要先舉手，再少數服從多數",
+      "話說得好笑，卻讓人感覺到她捨不得又帶不走"
+     ],
+     "answer": 3,
+     "explanation": "樹當然不會舉手。用開玩笑的話寫，不直接說她難過，讀的人反而知道她在果園外面站那麼久，是因為一棵都帶不走。"
+    },
+    {
+     "id": "q7-pear-refugee-b07-3",
+     "level": "infer",
+     "prompt": "照簿子上的記載，那位先生說「那個位子可以放三床棉被」，可以拿哪一件事回答他？",
+     "choices": [
+      "晚梨村的人沒有帶棉被，因為棉被都撕去綁樹",
+      "晚梨村採了兩車的梨子，每一戶都分到了一籃",
+      "晚梨村的梨子不留給自己，兩車都交給大家的鍋子",
+      "晚梨村的人最晚出發，所以可以多帶一樣東西"
+     ],
+     "answer": 2,
+     "explanation": "簿子寫梨子「不分誰家的，全部交到城裡的鍋子」，車子載的是大家的糧食。每個人自己帶的東西一樣要裝得進水桶，撕掉的是床單，不是棉被。"
+    }
+   ],
+   "next": "b08"
+  },
+  "b08": {
+   "type": "narration",
+   "text": "你把那幾張紙放在膝蓋上，重新開始講。這次你從今天講起：有一個人抱著一棵樹，坐了兩天的車，連吃飯也沒有放下，別人罵她，她沒有還嘴，因為她有九十六棵樹，帶得出來的只有這一棵。隊伍裡忽然安靜了。那位先生沒有轉過頭，可是他的耳朵朝著你。",
+   "en": "This time you begin with today. A woman has traveled for two days with a tree in her arms. She had ninety-six of them, and this is the only one she could bring. The line becomes quiet.",
+   "listen": "today",
+   "next": "b09"
+  },
+  "b09": {
+   "type": "line",
+   "speaker": "box-girl",
+   "text": "那她為什麼不帶種子？種子很小，放在口袋裡就好了。",
+   "en": "But why didn't she bring seeds? Seeds are small. She could put them in her pocket.",
+   "listen": "seeds",
+   "next": "b10"
+  },
+  "b10": {
+   "type": "narration",
+   "text": "這個問題很好，好到你答不出來。冬天歐珀好像講過種子的事，她蹲在地上跟一個小孩說的，你那時候手凍得發麻，只記得一半。你轉頭找歐珀，她坐在一塊石頭上，把水桶放在兩隻腳中間，正在用手指摸土乾不乾。",
+   "en": "That's a good question, and you can't answer it. Opal said something about seeds last winter, but you only remember half of it. She's sitting on a stone with the bucket between her feet. She touches the soil with one finger.",
+   "listen": "touches",
+   "next": "c01"
+  },
+  "c01": {
+   "type": "line",
+   "speaker": "opal",
+   "text": "種子喔。我年輕的時候也這樣想過。皮亞，妳那疊紙裡面，有沒有我講給妳聽的那一張？",
+   "en": "Ah, seeds. I thought so, too, when I was young. Pia, do you have the page about that?",
+   "listen": "thought",
+   "next": "c02"
+  },
+  "c02": {
+   "type": "line",
+   "speaker": "pia",
+   "text": "有！在襪子那張的後面！",
+   "en": "Yes! It's on the back of my washing list!",
+   "listen": "back",
+   "next": "c03"
+  },
+  "c03": {
+   "type": "passage",
+   "title": "歐珀說，皮亞寫",
+   "hand": "page",
+   "text": "我五歲就在樹下睡午覺。那棵老梨樹結的梨子，全村最甜，我想要多幾棵，就把吃剩的梨核埋在土裡，澆水，一共埋了十二顆。\n等了八年，十二棵都開花了。你猜怎麼樣？沒有一棵像它。有一棵的果子像石頭，有兩棵酸得牛都不吃，有一棵不結果，只會長刺。最好的那一棵，甜是甜，可是一咬都是沙。\n我去問我阿公。他說，花會讓蜜蜂到處跑，一顆種子有一個媽媽，也有一個不知道是誰的爸爸，生出來當然不會一模一樣。人也是這樣，我生了三個，沒有一個像我這麼會削皮，也沒有一個像我這麼愛管別人有沒有吃飽。\n所以我們村子那九十六棵，都是籽種的，沒有兩棵一樣甜，你要吃哪一種，要認樹。\n要一模一樣，就不能用種的，要用接的。從那棵樹上剪一段枝條，接到別棵小樹身上，長起來，結的就是那棵樹的梨，甜味一點都不會差。這個我去年冬天才學會，我孫子從外面帶回來的。我這把年紀還在學，你們不要笑。\n學的時候，老樹讓我們鋸掉好幾枝，大家攔我，後來的事你們都知道了，這裡不講。\n\n（皮亞補寫）她又不講了！我來講：冬天鋸下來的老枝條，她偷偷多留了一小段，讓它在地窖裡睡覺。小貴埋的那顆梨核，春天真的發芽了，籽自己長出來的，我們都叫野梨。她把老枝條接在那棵小野梨上，種進葛萊給的破水桶，放在她床底下，誰都沒有說。她怕失敗，大家會難過，小貴會哭，所以等到長出第三片葉子，才拿出來給我看。那天是八月二十日，兩天以後就起風了。\n所以那個桶子裡，下面是野梨，上面是我們村子。",
+   "glossary": [
+    {
+     "word": "接",
+     "meaning": "把一棵樹的枝條，綁在另一棵樹上，讓它們長在一起。"
+    }
+   ],
+   "questions": [
+    {
+     "id": "q7-pear-refugee-c03-1",
+     "level": "infer",
+     "prompt": "如果白過去以後，果園全部不見了，歐珀要怎麼用這一棵小樹，讓村子再有一樣甜的梨？",
+     "choices": [
+      "等它長大，剪下枝條，接到其他小樹的根上",
+      "等它結果，把每一顆梨的種子都種回果園裡",
+      "等它長大，把它的根切成九十六段分開來種",
+      "等它開花，請蜜蜂把花粉帶到別的野梨樹上"
+     ],
+     "answer": 0,
+     "explanation": "種子生出來的樹不會一模一樣，歐珀種過十二顆都不像。要保留一樣的甜味，要從這棵小樹剪枝條來接，它上面那一段，就是老樹的枝條。"
+    },
+    {
+     "id": "q7-pear-refugee-c03-2",
+     "level": "interpret",
+     "prompt": "皮亞說歐珀「又不講了」，自己補了一段。她補上這一段，最主要是要讓讀的人知道什麼？",
+     "choices": [
+      "歐珀的記性不好，常常把重要的事情講錯",
+      "歐珀不相信大家，所以把小樹藏在自己床底下",
+      "這棵小樹是怎麼來的，歐珀自己不好意思說",
+      "皮亞比歐珀更早知道，小樹會長出第三片葉子"
+     ],
+     "answer": 2,
+     "explanation": "歐珀講到老樹就停住，沒有提自己偷偷接了一棵。皮亞補的正是她省掉的那一段，也說了原因：她怕失敗，大家會難過。"
+    },
+    {
+     "id": "q7-pear-refugee-c03-3",
+     "level": "evaluate",
+     "prompt": "工作簿從八月二十二日往後寫，歐珀這一篇是從五歲講起，中間跳過去年冬天。要說服後面那位先生，你會先拿哪一段，為什麼最合理？",
+     "choices": [
+      "先拿工作簿的二十三日，讓他知道大家有多會工作",
+      "先拿皮亞補寫的那一段，他氣的是那個桶子裡的東西",
+      "先拿埋梨核那一段，因為那是最早發生的一件事",
+      "先拿工作簿的二十二日，因為照日期說才不會亂"
+     ],
+     "answer": 1,
+     "explanation": "他罵的是「抱一棵草」，不知道桶子裡是什麼。先回答他眼前的疑問，他才會想聽前面的事。照日期說沒有錯，可是你剛才從很早以前說起，大家都聽不下去。"
+    }
+   ],
+   "next": "c04"
+  },
+  "c04": {
+   "type": "order",
+   "prompt": "晚梨村的梨樹，照真正發生的先後排好",
+   "items": [
+    "歐珀小時候埋下十二顆梨核",
+    "種出來的十二棵，沒有一棵像老樹",
+    "冬天鋸老樹的時候，歐珀偷偷多留了一小段枝條",
+    "水桶裡的小樹長出第三片葉子",
+    "起風了，全村的人把樹綁在木樁上",
+    "歐珀抱著水桶，走進東門"
+   ],
+   "hint": "兩份紙上的事都要用到",
+   "explanation": "埋梨核是她小時候，八年後才開花；鋸枝條在去年冬天；第三片葉子長出來那天是八月二十日，兩天後起風，二十三日綁樹，二十四日清早出發，二十六日才走進東門。",
+   "next": "c05"
+  },
+  "c05": {
+   "type": "narration",
+   "text": "你把順序在心裡排好了，回到隊伍中間，先從桶子說起，再說種子，再說床底下，最後才說去年冬天那把鋸子。你講得不快。講到「下面是野梨，上面是我們村子」，歐珀低頭去擦桶邊，那裡早就擦乾淨了。",
+   "en": "Now you know the right order. You begin with the bucket, and then come the seeds, and then the bed. \"The bottom is a wild pear,\" you say, \"and the top is their village.\" Opal wipes the bucket, but it's already clean.",
+   "listen": "village",
+   "next": "c06"
+  },
+  "c06": {
+   "type": "line",
+   "speaker": "box-man",
+   "text": "……我不知道是這樣。",
+   "en": "I didn't know.",
+   "listen": "know",
+   "next": "c07"
+  },
+  "c07": {
+   "type": "choice",
+   "prompt": "他還站著，手抓著背上那個長箱子的帶子，抓得很緊。",
+   "options": [
+    {
+     "text": "「您帶的是什麼？」",
+     "next": "c09"
+    },
+    {
+     "text": "不說話，往旁邊讓一個位子給他坐",
+     "next": "c08"
+    }
+   ]
+  },
+  "c08": {
+   "type": "narration",
+   "text": "他看看那個位子，慢慢坐下來，把長箱子放在膝蓋上。箱子又窄又長，比水桶長得多，剛才量的時候，發棚位的阿姨一定也看到了，可是她什麼都沒有說。他自己先開了口。",
+   "en": "He sits down and puts the long box on his knees. It's much longer than a bucket. The tent lady must have seen it, but she didn't say anything.",
+   "listen": "longer",
+   "next": "c09"
+  },
+  "c09": {
+   "type": "line",
+   "speaker": "box-man",
+   "text": "我這個……其實也不合規定。它比水桶長。阿姨量的時候，我把它立起來，她看了我一眼，就讓我過了。",
+   "en": "Mine isn't allowed either. It's longer than a bucket. I stood it up, and the lady looked at me and let me through.",
+   "listen": "allowed",
+   "next": "c10"
+  },
+  "c10": {
+   "type": "narration",
+   "text": "箱子打開，裡面是一根木頭，舊舊的，漆都掉了，兩頭是鋸斷的。側面刻著一條一條短短的線，旁邊有字：三歲。四歲。五歲，長了一根手指。最上面那一條，比小女孩現在的頭低一點點。",
+   "en": "In the box there's an old piece of wood with short lines cut into it. Three years old. Four years old. Five years old, one finger taller. The highest line is a little lower than the girl's head.",
+   "listen": "finger",
+   "next": "c11"
+  },
+  "c11": {
+   "type": "line",
+   "speaker": "box-girl",
+   "text": "這是我們家的門！爸爸，你把我們家的門鋸掉了！",
+   "en": "That's our door! Dad, you cut up our door!",
+   "listen": "door",
+   "next": "c12"
+  },
+  "c12": {
+   "type": "line",
+   "speaker": "box-man",
+   "text": "只有鋸旁邊這一條。……門又不會走路。",
+   "en": "Only this part of the frame. Well, a door can't walk.",
+   "listen": "walk",
+   "next": "c13"
+  },
+  "c13": {
+   "type": "narration",
+   "text": "他把木頭放回去，放得很輕，好像怕吵醒誰。歐珀都看見了，把圍裙口袋裡最後一顆梨拿出來，削了皮，切成四塊，皮一直連著沒有斷。那位先生接過去，咬了一口，低頭看著桶子裡那三片葉子，看了一陣子。",
+   "en": "He puts the wood back very gently. Opal has seen it all. She takes the last pear out of her apron, peels it, and cuts it into four. He takes a bite and looks at the three leaves.",
+   "listen": "apron",
+   "next": "c14"
+  },
+  "c14": {
+   "type": "line",
+   "speaker": "box-man",
+   "text": "這個，就是它的？",
+   "en": "Is this one of its pears?",
+   "listen": "its",
+   "next": "c15"
+  },
+  "c15": {
+   "type": "line",
+   "speaker": "opal",
+   "text": "是它姊姊的。它還小。",
+   "en": "From its big sister. This one is still a baby.",
+   "listen": "sister",
+   "next": "c16"
+  },
+  "c16": {
+   "type": "narration",
+   "text": "棚位分好了。歐珀的在最裡面，風吹不到，也晒不到太陽。她說那樣不行，人可以，樹不行，她自己睡外面沒有關係。你們抬頭找了一圈，塔的西邊有一面矮牆，早上有太陽，晚上擋風，離井也近。",
+   "en": "Opal gets a place deep inside the tents. That's good for her, but bad for a tree. Then you find a low wall near the well. It has sun in the morning, and the wind can't reach it.",
+   "listen": "wall",
+   "next": "c17"
+  },
+  "c17": {
+   "type": "choice",
+   "prompt": "桶子放在牆邊，誰來看著它？",
+   "options": [
+    {
+     "text": "「掛一張紙。誰經過，誰就看一眼，寫一下有幾片葉子。」",
+     "next": "c18",
+     "effects": [
+      {
+       "kind": "flag",
+       "flag": "q7-pear-wall"
+      }
+     ]
+    },
+    {
+     "text": "「請這位先生吧。他的棚子就在牆的旁邊。」",
+     "next": "c20",
+     "effects": [
+      {
+       "kind": "flag",
+       "flag": "q7-pear-man"
+      }
+     ]
+    }
+   ]
+  },
+  "c18": {
+   "type": "narration",
+   "text": "皮亞翻遍了口袋，貢獻出洗襪子的那一張，把背面朝外，用一塊石頭壓在桶子前面。第一行是小女孩寫的，她蹲下去，用手指一片一片點過，點了兩次，才寫：八月二十六日，晚上，三片。",
+   "en": "Pia gives them her washing list and puts a stone on it. The girl writes the first line. She counts the leaves twice. \"August twenty-sixth, evening. Three leaves.\"",
+   "listen": "counts",
+   "next": "c19"
+  },
+  "c19": {
+   "type": "line",
+   "speaker": "opal",
+   "text": "風那麼大，明天早上可能剩兩片，要老實寫。",
+   "en": "The wind is strong. If there are only two tomorrow, write two. Be honest.",
+   "listen": "honest",
+   "next": "c23"
+  },
+  "c20": {
+   "type": "line",
+   "speaker": "box-man",
+   "text": "我？我連蔥都種不活。",
+   "en": "Me? I can't even keep an onion alive.",
+   "listen": "onion",
+   "next": "c21"
+  },
+  "c21": {
+   "type": "line",
+   "speaker": "opal",
+   "text": "蔥是你天天去拔它。這個你不要拔，看著就好。土乾了澆半瓢，風大了幫它轉個方向。",
+   "en": "That's because you keep pulling them up! Don't pull this one. If the soil is dry, give it a little water.",
+   "listen": "pull",
+   "next": "c22"
+  },
+  "c22": {
+   "type": "narration",
+   "text": "他把水桶抱起來，抱得比長箱子還小心，走三步，低頭看一下，走三步，又低頭看一下。他的女兒跟在後面，抱著那根門框，兩個人一前一後，走到牆邊去了。",
+   "en": "He carries the bucket more carefully than his own box. He takes three steps and looks down, and then three more. His daughter follows him with the piece of door.",
+   "listen": "carefully",
+   "next": "c23"
+  },
+  "c23": {
+   "type": "narration",
+   "text": "夜裡起了一陣大風，棚子的布啪啪響。你睡不著，提著燈繞過去看。有人比你先到，用一床棉被把水桶圍了起來，圍得像一個很胖的小孩。棉被是舊的，摺得很整齊，邊上縫著一個名字，你不認得。三片葉子都還在。",
+   "en": "Later that night, the wind gets stronger, so you go and look. Somebody has already been there. The bucket is wrapped in an old quilt, and all three leaves are still on the tree.",
+   "listen": "quilt",
+   "next": "c24"
+  },
+  "c24": {
+   "type": "branch",
+   "if": {
+    "flag": "q7-pear-wall"
+   },
+   "then": "c25",
+   "else": "c26"
+  },
+  "c25": {
+   "type": "ending",
+   "endingId": "by-wall",
+   "title": "三片葉子，早安",
+   "entry": "歐珀逃難只帶一個破水桶，裡面種著三片葉子，後面的先生罵她占位子。我要講給他聽，前兩次都從太早的地方說起，沒有人要聽。後來我從桶子說起，他才打開他的長箱子，裡面是一截量身高的門框。現在誰經過，就幫小樹數一次葉子。",
+   "rewards": [
+    {
+     "kind": "coins",
+     "amount": 25
+    },
+    {
+     "kind": "item",
+     "id": "ridge-pear"
+    }
+   ]
+  },
+  "c26": {
+   "type": "ending",
+   "endingId": "door-man",
+   "title": "門又不會走路",
+   "entry": "罵歐珀的那位先生，現在一天去看她的小樹五次。他說他連蔥都種不活。那天排隊，他氣歐珀逃難不帶棉被，帶一棵草。我從桶子裡的三片葉子說起，說到床底下，他就打開他的長箱子，裡面是他們家的一截門框，刻著女兒的身高。",
+   "rewards": [
+    {
+     "kind": "coins",
+     "amount": 25
+    },
+    {
+     "kind": "item",
+     "id": "ridge-pear"
+    }
+   ]
+  }
+ }
+}

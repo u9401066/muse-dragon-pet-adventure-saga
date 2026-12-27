@@ -1,0 +1,653 @@
+{
+  "questId": "q7-forty-seven-whys",
+  "title": "抄書的學徒一直問為什麼",
+  "curriculum": [
+    "國 Ac-IV-3",
+    "英 D-IV-3"
+  ],
+  "grade": 7,
+  "thread": "daily",
+  "status": "published",
+  "zone": "everlight-tower",
+  "giver": "賽勒斯",
+  "note": "賽勒斯在門上寫，不懂的先來問。最小的學徒照做了。她今天早上問到第四十七個為什麼。",
+  "needs": [
+    "done:m7-two-sheets"
+  ],
+  "cast": {
+    "cyrus": "賽勒斯",
+    "lia": "莉亞",
+    "copy-boy": "佩里",
+    "apprentice": "諾拉",
+    "maree": "瑪芮"
+  },
+  "beats": [
+    {
+      "object": "copy-shelf",
+      "at": "a01",
+      "until": "b01",
+      "objective": "二月二十日早上，抄寫房的大書架後面躲著一個人。去看看"
+    },
+    {
+      "object": "why-board",
+      "at": "b01",
+      "until": "c01",
+      "objective": "賽勒斯請你檢查他說過的四十六個回答"
+    },
+    {
+      "object": "old-rules",
+      "at": "c01",
+      "until": "d01",
+      "objective": "佩里在箱子底下找到一本舊規矩。去翻一翻"
+    },
+    {
+      "object": "why-board",
+      "at": "d01",
+      "objective": "二月二十一日，賽勒斯要把一條規矩拿掉"
+    }
+  ],
+  "adds": [
+    {
+      "id": "why-board",
+      "kind": "clue",
+      "sprite": "noticeboard",
+      "name": "諾拉的記事板",
+      "at": [
+        6,
+        2
+      ],
+      "room": "copy-room",
+      "when": "before",
+      "talk": [
+        "木板上釘著一長條紙，紙拖到地上，又往前捲了兩圈。"
+      ]
+    },
+    {
+      "id": "old-rules",
+      "kind": "clue",
+      "sprite": "crate",
+      "name": "裝舊規矩的箱子",
+      "at": [
+        2,
+        5
+      ],
+      "room": "copy-room",
+      "when": "before",
+      "talk": [
+        "箱子裡是賽勒斯從書塔帶來的東西，最底下那本很薄，封面被咬掉一個角。"
+      ]
+    },
+    {
+      "id": "not-yet-board",
+      "kind": "clue",
+      "sprite": "noticeboard",
+      "name": "還不知道",
+      "at": [
+        6,
+        2
+      ],
+      "room": "copy-room",
+      "when": "after",
+      "talk": [
+        "板子最上面四個字：「還不知道」。第一行是賽勒斯自己寫的：「為什麼我說的，就是因為？」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "not-yet-board",
+      "ending": "only-questions",
+      "talk": [
+        "板子最上面四個字：「還不知道」。底下有十九個問題，沒有一個答案。",
+        "賽勒斯經過的時候走得特別慢。今天早上他站在第一行前面，把帽子戴上，又拿下來，然後去吃早餐了。"
+      ]
+    },
+    {
+      "object": "not-yet-board",
+      "ending": "pencil-guesses",
+      "talk": [
+        "板子最上面四個字：「還不知道」。每個問題旁邊都有鉛筆字，開頭都是「我猜」。",
+        "第一行旁邊有七個「我猜」，字都不一樣。最小的那一個寫：「我猜，因為您的椅子比較高。」賽勒斯在底下畫了一條線。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "沒有回答到，就會再問一次",
+    "kind": "why",
+    "text": "莉亞問個不停，真的小孩也是這樣。美國密西根大學的研究人員把兩歲到四歲的孩子在家裡說的話找出來，一句一句看，看大人回答「為什麼」以後，他們接著說什麼。大人講出了原因，孩子比較常說「喔」，或者往下再問一個新的。大人的回答裡沒有原因，像是「本來就這樣啊」，孩子就常常把同一個問題再問一遍，不然就自己想一個原因。後來他們又找了四十二個三到五歲的孩子來試，結果差不多。所以有人一直問你同一句話的時候，也許他不是沒聽見，可以回頭想想，剛才那個「因為」後面接了什麼。",
+    "sketch": [
+      "為什麼",
+      "說出原因",
+      "本來就這樣",
+      "再問一次"
+    ],
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC2784636/"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "二月二十日早上，你去抄寫房還書。六張椅子上坐著五個學徒，每個人的頭都低得很低，肩膀在抖。你把書放回大書架，手伸進去，摸到一塊布，布的裡面是一隻手臂。書架和牆壁中間，站著賽勒斯。",
+      "en": "On the morning of February twentieth, you go to the copy room to return a book. Five apprentices are at the desk with their heads down, and their shoulders are shaking. You put your book on the big shelf, reach in, and touch some cloth. There is an arm inside it. Cyrus is standing between the shelf and the wall.",
+      "listen": "shelf",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "噓。……請你繼續放書。放得自然一點。",
+      "en": "Shh. Please go on with your books. Try to look natural.",
+      "listen": "natural",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "七十六歲的塔主，衣服穿得整整齊齊，夾在書架後面，像一本放錯地方的書。你還沒有問，門外就傳來啪嗒啪嗒的聲音，有人穿著太長的袍子在跑。賽勒斯把肚子吸進去，連呼吸都停了。",
+      "en": "He is seventy-six years old, he is one of the five lords, and he is stuck behind a bookshelf like a book in the wrong place. Before you can ask, you hear feet outside. Somebody is running in a robe that is much too long. Cyrus pulls in his stomach and stops breathing.",
+      "listen": "stomach",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "lia",
+      "expr": "excited",
+      "text": "老師！我還有一個！……咦，老師呢？",
+      "en": "Master Cyrus! I have one more! Oh. Where did he go?",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "莉亞七歲，是書塔最小的學徒，缺了兩顆門牙。她把桌子底下看了一遍，把水桶的蓋子掀開來看了一遍，還把一本很厚的書打開，看看他有沒有在裡面。然後她跟大家說謝謝，又啪嗒啪嗒跑到樓上去找了。",
+      "en": "Lia is seven, the youngest apprentice from the book tower, and her two front teeth are missing. She looks under the desk. She looks in the water bucket. She even opens a very thick book, in case he is inside. Then she thanks everybody and runs off to search upstairs.",
+      "listen": "youngest",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "事情是從二月七日那塊木牌開始的，諾拉說。牌子上寫著：「抄的人要聽得懂。不懂，先來問。」別的學徒一天問兩、三個。莉亞把那句話讀了三遍，問諾拉，「有沒有寫可以問幾個？」諾拉說沒有寫。從那天起，她每抄一行就跑去問一次。",
+      "en": "It all began with the sign on February seventh, Nora tells you. \"Copy only what you understand. If you don't understand, ask first.\" The others ask two or three questions a day. Lia read the sign three times. \"Does it say how many I can ask?\" she said. It didn't. Since then, she has gone to ask a question after every single line.",
+      "listen": "single",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "apprentice",
+      "expr": "smile",
+      "text": "今天早上破了紀錄。我從第一個開始記，你看，紙都拖到地上了。",
+      "en": "She broke the record this morning. I started writing them down at number one, and look, the paper is touching the floor.",
+      "listen": "record",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "passage",
+      "title": "今天早上的為什麼（諾拉記）",
+      "text": "（二月二十日，太陽出來以後開始。問的是莉亞，答的是老師。太多了，只抄幾個給你看，號碼是真的。）\n\n一、紙的四邊，為什麼要留兩指寬不寫字？　因為留了比較好看。\n二、為什麼好看，就不可以寫？　因為抄寫房一向都這樣。\n三、為什麼一向都這樣？　因為規矩上有寫。\n八、墨瓶為什麼要放在右邊？　因為放左邊，手伸過去拿，袖子會先沾到墨。\n十一、寫字的時候，燈為什麼放在左前面？　因為放在右邊，手的影子會蓋住正在寫的那個字。\n十四、下雨天，紙為什麼會自己捲起來？　因為紙吸了水會變大，一面吸得多，一面吸得少，就捲起來了。\n十七、早上那麼冷，為什麼還要先把窗戶開一條縫？　因為開了窗，人比較有精神。\n十八、我已經很有精神了，可不可以關？　不可以。因為規矩不看你有沒有精神。\n二十一、為什麼抄寫房裡不可以吹口哨？　因為那樣不莊重。\n二十二、什麼是莊重？　就是不吹口哨。\n二十九、老師今天第一個字，為什麼沒有寫好？　因為起床的時候，先踩了左腳。我從小就這樣，每次都很準。\n三十、那踩右腳的那幾天，第一個字都寫得很好嗎？　……我沒有記。\n三十四、為什麼我們要叫您老師？　因為我比妳們老。\n三十五、蘿絲阿姨也比我們老，為什麼不叫老師？　因為她會生氣。\n三十八、為什麼我的袍子這麼長？　因為妳會長高。\n三十九、為什麼我還沒有長高？　因為妳昨天的蘿蔔沒有吃完。\n四十六、為什麼寫錯一個字，要整張重抄？　因為我說要重抄。\n四十七、為什麼老師說的，就是「因為」？\n\n（沒有回答。佩里說，老師站了一會，把筆洗乾淨，說他去拿一本書，就走到書架後面去了。）",
+      "questions": [
+        {
+          "id": "q7-forty-seven-whys-a08-1",
+          "level": "infer",
+          "prompt": "賽勒斯的好幾個「因為」，莉亞聽完還是繼續往下追。第一、二、三個問題，為什麼會一直停不下來？",
+          "choices": [
+            "她想把紙的四邊也寫滿字，不肯放棄",
+            "每個回答都只是把問題往後搬了一格",
+            "她聽不懂「規矩」這兩個字的意思",
+            "賽勒斯每次都把問題聽錯了"
+          ],
+          "answer": 1,
+          "explanation": "好看、一向這樣、規矩上有寫，都沒有說到留兩指寬到底有什麼用。每搬一次，她就只好再問一次。"
+        },
+        {
+          "id": "q7-forty-seven-whys-a08-2",
+          "level": "evaluate",
+          "prompt": "下面哪一個「因為」，後面接的真的是原因？",
+          "choices": [
+            "第二十一個，不可以吹口哨",
+            "第二十九個，第一個字沒有寫好",
+            "第四十六個，寫錯一個字要整張重抄",
+            "第十四個，下雨天紙會自己捲起來"
+          ],
+          "answer": 3,
+          "explanation": "第十四個說得出怎麼變：吸水、變大、兩面不一樣多，所以捲。別的三個，都說不出前面那件事怎麼變成後面那件事。"
+        },
+        {
+          "id": "q7-forty-seven-whys-a08-3",
+          "level": "interpret",
+          "prompt": "第三十個問題問完，賽勒斯說「我沒有記」。這句話讓他前面那句「每次都很準」怎麼樣了？",
+          "choices": [
+            "靠不住了，因為他只記得準的那幾次",
+            "更可信了，因為他很老實地回答",
+            "沒有影響，因為問的是另外一隻腳",
+            "更可信了，因為他從小就在注意"
+          ],
+          "answer": 0,
+          "explanation": "只記得「踩左腳、寫壞」的日子，沒有去看踩右腳的日子，也沒有去看踩左腳卻寫得好的日子，就不能說每次都準。"
+        },
+        {
+          "id": "q7-forty-seven-whys-a08-4",
+          "level": "interpret",
+          "prompt": "第二十一和二十二兩個回答放在一起讀，好笑在哪裡？",
+          "choices": [
+            "莉亞年紀太小，不應該問那麼難的詞",
+            "賽勒斯自己其實很會吹口哨卻不敢說",
+            "兩句話互相指來指去，什麼也沒有說明",
+            "諾拉故意把老師說過的話抄錯了"
+          ],
+          "answer": 2,
+          "explanation": "不可以吹口哨，因為不莊重；什麼是莊重，就是不吹口哨。繞一圈，又回到原來的地方。"
+        }
+      ],
+      "hand": "page",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "你回頭看，賽勒斯已經從書架後面出來了，衣服上黏著一條蜘蛛絲。他坐到諾拉的記事板前面，從第一個看到第四十六個，看得很慢。第四十七個他沒有念，用手指把那一行蓋起來，過了幾秒，又把手指移開。",
+      "en": "When you look back, Cyrus has come out from behind the shelf with a cobweb on his sleeve. He sits down in front of Nora's long paper and reads from one to forty-six, very slowly. He doesn't read number forty-seven aloud. He covers that line with his finger. A few seconds later, he takes the finger away again.",
+      "listen": "cobweb",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "我以為我在回答。……請你替我看一看，這四十六個回答，有幾個後面接的是原因？不要客氣。",
+      "en": "I thought I was answering her. Would you look at these for me? I gave her forty-six answers. How many of them had a real reason in them? Please don't be polite.",
+      "listen": "reason",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "你拿了一枝筆，準備打圈和打叉。第一個就卡住了。前面都有「為什麼」，後面差不多都有「因為」，念起來全都很順。你跟佩里爭了半天，他說只要老師說得出「因為」，就算有原因。旁邊有人笑了一聲，是上來借墨的瑪芮。",
+      "en": "You take a pen to mark each one with a circle or an X, and you get stuck on the very first line. There is a \"why\" every time, and nearly always a \"because,\" and they all sound fine. Perry thinks that if there is a \"because,\" then there is a reason. Someone laughs behind you. It is Maree, who has come to borrow some ink.",
+      "listen": "stuck",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "我昨天洗衣服，下午就下雨。It rained because I washed my clothes. 文法全對！",
+      "en": "Yesterday I washed my clothes, and in the afternoon it rained. It happens every time. It rained because I washed my clothes. Perfect grammar, and not one word is wrong!",
+      "listen": "grammar",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "莉亞不知道什麼時候已經站在桌子旁邊了。她把瑪芮那一句念了一遍，漏風漏得很厲害，然後說，那您以後不要洗，我們就都不用帶傘了。瑪芮笑得把墨灑在自己的手上。她拿過你的筆，在紙邊寫了四句海語。",
+      "en": "Lia has been standing by the desk for some time, and nobody noticed. She thinks about Maree's sentence. \"Then please stop washing,\" she says, \"and we won't need our umbrellas.\" Maree laughs so hard that she spills ink on her hand. She takes your pen and writes four sentences along the edge of the paper.",
+      "listen": "umbrellas",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "choice",
+      "prompt": "瑪芮說，四句都用了 because，只有一句真的接得上：把 because 後面那件事拿掉，前面那件事就不會發生。是哪一句？",
+      "options": [
+        {
+          "text": "The rooster crowed, so the sun came up. It came up because he crowed.",
+          "next": "b07"
+        },
+        {
+          "text": "The cup broke because it fell on the stone floor.",
+          "next": "b08"
+        },
+        {
+          "text": "I found my shoe because today is Tuesday.",
+          "next": "b07"
+        },
+        {
+          "text": "She is tall because her brother is short.",
+          "next": "b07"
+        }
+      ]
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "Try this. 把 because 後面那件事拿掉，想一想，前面的還會不會發生？公雞今天睡過頭，太陽就不出來了嗎？",
+      "en": "Try this. Take away the part after \"because\" and think. Would the other part still happen? If the rooster sleeps late, does the sun stay in bed?",
+      "listen": "rooster",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "你念第一句給大家聽，莉亞說不對，她家的公雞常常睡過頭，太陽都有出來。杯子沒有掉到石頭地上，就不會破。這一句接得上。你們照這個辦法回頭看，把「因為」後面的事先拿掉，再想想前面那件事會怎麼樣。佩里念，莉亞想，你打記號。沒有接上的有十九個，還有五個，連賽勒斯自己也說不上來，先畫一個小三角形。",
+      "en": "Lia is sure about the rooster. Hers often sleeps late, and the sun comes up anyway. But if the cup had not fallen on the stone, it would not have broken. That one works. So you go back over the list in the same way. You take away the reason and ask what would change. Perry reads, Lia thinks, and you make the marks. Nineteen of them don't connect at all. For five more, even Cyrus isn't sure, so those get a little triangle.",
+      "listen": "connect",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "第八個，墨瓶放右邊，因為放左邊袖子會沾到墨。你想也沒有想就畫了圈，這個當然接得上。莉亞把兩隻手舉起來給你看。她的右邊袖子乾乾淨淨，左邊那隻，從手腕黑到手肘。",
+      "en": "Then comes number eight. The ink goes on the right, because on the left your sleeve would get into it. That is clearly a real reason, so you draw a circle at once. Lia holds up both her arms for you to see. Her right sleeve is perfectly clean. The left one is black from the wrist to the elbow.",
+      "listen": "sleeve",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "lia",
+      "text": "可是我用左手寫啊。",
+      "en": "But I write with my left hand.",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "賽勒斯彎下腰，看那隻黑袖子，又看桌上那一排墨瓶，每一瓶都端端正正地放在右邊。原因是真的，規矩放在她身上卻反過來了。他伸手把莉亞那一瓶拿起來，放到她的左邊，退後一步看。莉亞坐下來寫了一個字，再寫一個。袖子沒有碰到。",
+      "en": "Cyrus bends down to look at the black sleeve. Then he looks at the row of ink bottles, every one of them neatly on the right. The reason is true, but for her it points the other way. He picks up Lia's bottle, puts it on her left side, and steps back. She writes one word and then another. Her sleeve doesn't touch a thing.",
+      "listen": "neatly",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "我只跟你們說要放右邊。要是我連「因為」一起說，妳第一天就自己換過來了。",
+      "en": "I only told you all to put it on the right. If I had told you why, you'd have moved it yourself on the very first day.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "剩下那五個小三角形，佩里記得書塔有一本舊規矩，這次好像也裝進箱子裡了。他跪在地上翻，翻到最底下，拿出一本很薄的冊子，封面少了一個角。大字是規矩，一條一條，你們都背過。旁邊有很小的字，顏色淡了，從來沒有人抄過。",
+      "en": "Perry remembers an old book of rules from the book tower, and he thinks it came with them. At the very bottom of the box, he finds it, a thin little book with one corner missing. The rules are in big letters, and the apprentices know them all by heart. But beside them is some tiny, pale writing that nobody has ever copied.",
+      "listen": "pale",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "passage",
+      "title": "抄寫房舊規，和旁邊的小字",
+      "text": "（大字的部分，每一代學徒都要抄一遍。小字寫在旁邊，是三百二十年到三百五十年之間，不同的人加上去的。）\n\n一、紙的四邊，留兩指寬，不可以寫字。\n　　小字：蟲從紙邊吃起。先給牠兩指寬。牠吃完這兩指，總要好幾年，我們就來得及重抄。\n\n二、冬天抄字，要戴半截手套。\n　　小字：屋頂破了一個洞，風吹進來，手都裂了。\n　　另一人的小字：洞在三百五十年補好了。\n\n三、抄寫房裡，不可以吹口哨。\n　　小字：阿點一聽見口哨，就從廚房衝進來。牠的腳是溼的。昨天踩過十一張，今天踩過九張。罵牠，牠就把肚子翻過來，罵的人只好不罵了。\n　　另一人的小字：阿點是狗。\n\n四、寫錯一個字，整張重抄。\n　　小字：這一條只用在藥方。別的書，錯字畫一個圈，旁邊改好就可以，不要浪費紙。\n\n五、吃過東西，洗了手才可以碰紙。\n　　小字：老鼠其實不愛吃紙。牠吃的是我們手指頭留在紙上的油。\n\n六、每天早上，先把窗戶開一條縫，再點燈、生爐子。天再冷也不可以關。\n　　小字：三百二十六年冬天，門窗都關緊了，煙出不去。兩個學徒頭痛、想吐，趴在桌上叫不醒，搬到外面吹了風才醒過來。\n\n七、新來的人，第一天不抄字，只磨墨。\n　　小字：讓他坐著看一天。看誰先跟他說話，以後他有不懂的，就會去找那個人。\n\n八、抄完一頁，要念出來給另一個人聽。\n　　小字：自己念，會念成自己以為的那個字。我寫了「太」，念三遍都念成「大」，隔壁的人一聽就笑了。\n\n九、不懂的字，照樣子畫下來，不要問。\n　　小字：（這一條旁邊沒有小字。紙上有一塊刮過的地方，摸起來薄薄的。）",
+      "questions": [
+        {
+          "id": "q7-forty-seven-whys-c02-1",
+          "level": "infer",
+          "prompt": "把這本冊子和諾拉記的那張紙放在一起。大家一百年來只抄大字，不抄小字，結果發生了什麼事？",
+          "choices": [
+            "抄規矩的人愈來愈少，規矩差一點不見了",
+            "每一代學徒都偷偷把規矩改成自己喜歡的樣子",
+            "規矩留下來了，後來的人只好自己編一個原因",
+            "小字寫得太難，連賽勒斯也看不懂"
+          ],
+          "answer": 2,
+          "explanation": "賽勒斯說留邊是「比較好看」，不吹口哨是「不莊重」。冊子上的原因是蟲和一隻狗。原因沒有抄下來，他就照自己想的說了。"
+        },
+        {
+          "id": "q7-forty-seven-whys-c02-2",
+          "level": "evaluate",
+          "prompt": "下面四條裡，哪一條的原因，今天已經沒有了？",
+          "choices": [
+            "第二條，冬天戴半截手套",
+            "第一條，紙邊留兩指寬",
+            "第四條，藥方寫錯要重抄",
+            "第六條，窗戶要開一條縫"
+          ],
+          "answer": 0,
+          "explanation": "屋頂的洞補好了，風不會再從那裡吹進來。蟲還在，藥方抄錯還是很危險，屋子裡只要生火，煙就要有地方出去。"
+        },
+        {
+          "id": "q7-forty-seven-whys-c02-3",
+          "level": "interpret",
+          "prompt": "第九條旁邊「有一塊刮過的地方」。只看這一點，最多可以說到哪裡？",
+          "choices": [
+            "那裡寫的是不准問的真正原因",
+            "刮掉小字的人就是賽勒斯自己",
+            "寫規矩的人忘了替它想一個原因",
+            "那裡可能寫過字，後來有人刮掉了"
+          ],
+          "answer": 3,
+          "explanation": "刮過、變薄，是摸得到的。寫過什麼、是誰刮的，冊子上都沒有說，再往下講就是猜了。"
+        }
+      ],
+      "hand": "page",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "testify",
+      "speaker": "cyrus",
+      "prompt": "賽勒斯說，這幾個他一直都相信，請你不要客氣。拿紙上的字給他看",
+      "claims": [
+        {
+          "text": "紙邊留兩指寬，是因為比較好看。",
+          "evidence": "worm",
+          "reply": "……原來是留給蟲的。我嫌人家留得不夠寬的時候，罵過三個學徒，三個都說好看，其實他們也不知道。"
+        },
+        {
+          "text": "下雨天紙會捲，是因為兩面吸的水不一樣多。"
+        },
+        {
+          "text": "不可以吹口哨，是因為不莊重。",
+          "evidence": "dog",
+          "reply": "阿點。……我背了五十幾年的規矩，第一次知道牠的名字。"
+        },
+        {
+          "text": "寫錯一個字，什麼書都要整張重抄。",
+          "evidence": "medicine",
+          "reply": "只有藥方。那我昨天叫佩里重抄的那一張，是一首講南瓜的歌。……佩里，對不起。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "worm",
+          "title": "舊規第一條的小字",
+          "quote": "蟲從紙邊吃起"
+        },
+        {
+          "id": "dog",
+          "title": "舊規第三條的小字",
+          "quote": "阿點一聽見口哨，就從廚房衝進來"
+        },
+        {
+          "id": "medicine",
+          "title": "舊規第四條的小字",
+          "quote": "這一條只用在藥方"
+        },
+        {
+          "id": "roof",
+          "title": "舊規第二條的小字",
+          "quote": "屋頂破了一個洞"
+        }
+      ],
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "copy-boy",
+      "text": "沒有關係。……那首歌我現在會唱了。",
+      "en": "That's all right. I can sing the pumpkin song by heart now.",
+      "listen": "pumpkin",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "第六條那一段，大家安靜地看了兩遍。諾拉說，她在書塔的時候，有一年冬天真的很冷，她趁老師不在，把窗縫塞起來過，塞了半天。她以為開窗是為了精神好，精神差一點沒有關係。她說完，走過去把窗戶又推開了一指寬。",
+      "en": "Everyone reads the part about the window twice without a word. One winter at the book tower, Nora says, it was freezing, and she stuffed the gap with cloth while Cyrus was out. She thought the open window was only for feeling fresh, and she didn't mind being a little sleepy. She walks over now and pushes the window open one finger wider.",
+      "listen": "freezing",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "我也不知道。我只跟你們說，規矩就是規矩。……這一條的小字，今天就抄。抄大一點。",
+      "en": "I didn't know, either. I only told you that rules are rules. We'll copy out this note today, and we'll write it large.",
+      "listen": "copy",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "那天下午，抄寫房沒有抄賽勒斯的書。他們把舊規矩一條一條重抄，大字在左邊，小字搬到右邊，寫得一樣大。抄到第七條，佩里停下來。他說他第一天來的時候，整天都在磨墨，是諾拉先跟他說話的，她說，欸，你的墨磨到桌上了。",
+      "en": "That afternoon, nobody copies the new history. They copy the old rules instead, with the rule on the left and the reason on the right, both the same size. At rule seven, Perry stops. On his first day, he did nothing but make ink, he says. Nora was the first one who spoke to him. \"Hey,\" she said, \"your ink is all over the desk.\"",
+      "listen": "instead",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "tale",
+      "title": "第四十七個問題去散步",
+      "text": "那天晚上，莉亞抱著第四十七個問題，一層樓一層樓地去問。她怕忘記，把它寫在手心上，寫得太大，「因為」兩個字跑到手腕上去了。\n\n葛蘭在數豆子。他把手指按在第五十二顆上，才抬起頭。\n\n「為什麼我說的，就是因為？」他把問題念了一遍，念得很慢，「我算算看。我說十句話，大概有九句後面有原因。」\n\n「那剩下的那一句呢？」\n\n「那一句，我會再數一遍。」葛蘭說。他低頭一看，手指已經不在第五十二顆上了。\n\n伊蓮站在窗子旁邊。莉亞把手舉高給她看。伊蓮看了手，又看窗外，想到茶都不冒煙了。\n\n「不知道。」她說。\n\n「好，謝謝！」莉亞說。\n\n伊蓮等著她再問下去。沒有了。她高興得多給莉亞一條毯子，莉亞就披著毯子走，毯子比袍子還要長。\n\n羅德坐在圓桌旁邊。他請莉亞坐，等她坐好了，才低頭去讀她的手。\n\n「這位塔主是哪一位？」他問，「怎麼可以這樣跟小孩子說話？」\n\n莉亞用沒有寫字的那隻手，指了指門口。賽勒斯剛好走進來，手上端著一杯水，停在那裡，進來也不是，出去也不是。\n\n羅德站起來，走過去，很客氣地彎了一下腰。\n\n「先生，人家在問你。」\n\n「是。」賽勒斯說。水灑了一點出來。「我知道。我還在想。」\n\n「想很久了嗎？」\n\n「從早上想到現在。」\n\n「那你坐。」羅德替他拉開椅子，「站著想，腳會痠。」\n\n三個人坐在那裡。後來莉亞睡著了，臉貼在桌上，手心朝上。賽勒斯把那一行又看了一遍，把毯子拉起來，蓋住她的肩膀，沒有蓋住字。",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "二月二十一日早上，賽勒斯把大家叫到抄寫房，手上拿著那本舊規矩。他說阿點要是還在，已經一百歲了，一隻狗活不了那麼久，所以第三條的原因沒有了，今天起拿掉。他說完，自己先試著吹了一聲，只有風。",
+      "en": "On the morning of February twenty-first, Cyrus calls everyone to the copy room. In his hand is the old book of rules. If Dot were still alive, he says, she would be a hundred years old, and no dog lives that long. So the reason for rule three is gone, and the rule can go, too. He tries to whistle, but only air comes out.",
+      "listen": "whistle",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "六個學徒都沒有動。他們從小就不准吹，沒有一個會。佩里吹了半天，吹出一個泡泡。莉亞缺了門牙，一吹就漏，漏著漏著，跑出又尖又亮的一聲，連她自己都嚇得坐到地上。",
+      "en": "None of the six apprentices moves. They have never been allowed to whistle, so not one of them knows how. Perry blows and blows, and all he makes is a bubble. Lia's missing teeth let all the air out. But then, by accident, she makes a sound so sharp and clear that she sits down on the floor in surprise.",
+      "listen": "accident",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "門砰的一聲開了。一隻黃狗從廣場上衝進來，舌頭甩在外面，肚子底下全是泥水。你們沒有一個人認得牠。牠跳上長凳，跳上桌子，高高興興地從這一頭跑到那一頭，再跑回來，找是誰在叫牠。",
+      "en": "Bang! The door flies open, and in runs a yellow dog from the square with its tongue hanging out and mud all over its belly. None of you has ever seen it before. It jumps onto the bench and then onto the desk. It runs happily from one end to the other and back again, looking for the person who called.",
+      "listen": "mud",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "lia",
+      "expr": "excited",
+      "text": "十二張！牠踩了十二張！……比阿點多一張！",
+      "en": "Twelve! It stepped on twelve pages! That's one more than Dot!",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "沒有人說得出話。黃狗在第十二張上坐下來，搖尾巴，尾巴把第十三張也畫好了。賽勒斯看看狗，看看手上那本冊子，慢慢翻回第三條，把他早上畫的那條刪掉的線，用刀片小心地刮乾淨。",
+      "en": "Nobody can say a word. The yellow dog sits down on page twelve and wags its tail, and the tail takes care of page thirteen. Cyrus looks at the dog, and then he looks at the book in his hand. Slowly he turns back to rule three, and with great care he scrapes off the line that he drew through it this morning.",
+      "listen": "scrapes",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "這一條留著。……小字改一改。「因為狗。」不用寫是哪一隻。",
+      "en": "We'll keep this one. But let's change the small writing. \"Because of dogs.\" You don't need to say which dog.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "大家把狗請出去，把紙一張一張攤開來晾。莉亞拿著抹布擦桌子，擦到賽勒斯旁邊，抬頭看他。你心裡喊糟糕，可是來不及了。",
+      "en": "The dog is shown out, and everyone spreads the wet pages out to dry. Lia is wiping the desk with a cloth. She wipes her way along to Cyrus and looks up at him. \"Oh, no,\" you think, but it is too late to stop her.",
+      "listen": "cloth",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "lia",
+      "text": "老師，第四十七個，您想好了嗎？",
+      "en": "Master Cyrus, have you thought about number forty-seven?",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "賽勒斯把手擦乾。他沒有去看書架後面那個空位。他說，他昨天晚上想到兩點，想出來三個回答，三個都沒有接上，所以他還不知道。他請你把一塊空木板抬過來，自己在最上面寫了四個大字：「還不知道」。底下第一行，他把那個問題抄了上去。",
+      "en": "Cyrus dries his hands. He doesn't even look at the space behind the shelf. Last night he thought until two o'clock, he says. He found three answers, and none of them connected, so he doesn't know yet. He asks you to bring an empty board. Across the top he writes, \"WE DON'T KNOW YET.\" On the first line below, he copies out her question.",
+      "listen": "empty",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "為什麼我說的，就是因為。……字我寫得大一點。這樣我每天走過去，都看得見。",
+      "en": "\"Why is it a reason just because I say so?\" I'll write it large. Then I'll see it each time I walk by.",
+      "listen": "reason",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "板子掛起來，不到一頓飯的工夫就多了五個問題。諾拉問你，要是有人想到一點點，可是不確定，可不可以寫上去？佩里怕大家一看到有字，就當成答案，不再想了。莉亞怕板子上只有問題，它們晚上會很無聊。",
+      "en": "The board has five more questions on it before lunch. Nora has something to ask you. What if someone has part of an idea but isn't sure? Can they write it down? Perry worries that people will see it, take it for the answer, and stop thinking. Lia worries that if there are only questions up there, they will get bored at night.",
+      "listen": "bored",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "choice",
+      "prompt": "這塊板子的規矩，由你來定第一條。小字也請你一起寫。",
+      "options": [
+        {
+          "text": "只寫問題。因為有字擺在旁邊，大家就不想了",
+          "next": "d13",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-why-only"
+            }
+          ]
+        },
+        {
+          "text": "可以寫猜的。要用鉛筆，開頭寫「我猜」",
+          "next": "d15"
+        }
+      ]
+    },
+    "d13": {
+      "type": "line",
+      "speaker": "copy-boy",
+      "text": "好。……那，要是我真的想到了呢？",
+      "en": "All right. But what if I really do find out?",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "就把那一題拿下來，跟答案一起訂成一本。放在最下面那一格，莉亞拿得到。",
+      "en": "Then we take that question down and put it in a book with the answer. The book goes on the lowest shelf, where Lia can reach it.",
+      "listen": "reach",
+      "next": "d17"
+    },
+    "d15": {
+      "type": "line",
+      "speaker": "lia",
+      "expr": "excited",
+      "text": "我猜，因為老師的椅子比較高！",
+      "en": "I guess it's because his chair is higher!",
+      "next": "d16"
+    },
+    "d16": {
+      "type": "narration",
+      "text": "賽勒斯轉過頭，看了看自己那張椅子，又看了看學徒坐的長凳，很認真地用手比了一下。真的高了一截。他說這個可以寫。莉亞用鉛筆寫，寫一個字，站起來看一看，再坐下去寫下一個。",
+      "en": "Cyrus turns around to look at his own chair, and then he looks at the apprentices' bench. He measures the difference with his hand. It really is higher. \"You may write that down,\" he says. Lia writes it in pencil. After each word, she stands up, takes a look, and sits down for the next one.",
+      "listen": "pencil",
+      "next": "d17"
+    },
+    "d17": {
+      "type": "narration",
+      "text": "中午蘿絲來送湯，念了一遍板子上的字，問這是菜單嗎。你們說不是。她把圍裙上的麵粉拍一拍，要了一枝筆，在最底下添了一行：「我烤的麵包，為什麼這幾天老是少兩個？」抄寫房裡有六個人同時開始咳嗽。",
+      "en": "Rose brings the soup at noon, reads the board from top to bottom, and asks if it is a menu. You tell her that it isn't. She brushes the flour from her apron, asks for a pen, and adds a line at the very bottom. \"Why do two of my loaves go missing every day?\" All six apprentices start to cough at once.",
+      "listen": "cough",
+      "next": "d18"
+    },
+    "d18": {
+      "type": "branch",
+      "if": {
+        "flag": "q7-why-only"
+      },
+      "then": "d19",
+      "else": "d20"
+    },
+    "d19": {
+      "type": "ending",
+      "endingId": "only-questions",
+      "title": "「還不知道」板子，只寫問題",
+      "entry": "板子上只准寫問題，今天晚上已經有十一個。蘿絲問麵包為什麼少兩個，全部的人都說還不知道。賽勒斯的四十六個回答，有十九個沒有接上。墨瓶那個我畫了圈，結果莉亞用左手寫字。不可以吹口哨是因為一隻狗，剛拿掉，又來了一隻狗。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 35
+        }
+      ]
+    },
+    "d20": {
+      "type": "ending",
+      "endingId": "pencil-guesses",
+      "title": "「還不知道」板子，可以寫我猜",
+      "entry": "蘿絲問麵包為什麼少兩個，旁邊已經有六個「我猜」，六個都猜是別人。這塊板子可以寫猜的，要用鉛筆。賽勒斯的四十六個回答，有十九個沒有接上，還有一個是狗。墨瓶那個我畫了圈，結果莉亞用左手寫字。她現在坐我旁邊，墨瓶放中間。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 35
+        }
+      ]
+    }
+  }
+}

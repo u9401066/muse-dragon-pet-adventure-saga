@@ -1,0 +1,725 @@
+{
+  "questId": "q7-hammo-stairs",
+  "title": "想砸塔的人來修樓梯",
+  "curriculum": [
+    "社 公Ca-IV-1",
+    "綜 輔 Dc-IV-2"
+  ],
+  "grade": 7,
+  "thread": "daily",
+  "status": "published",
+  "zone": "everlight-tower",
+  "giver": "哈莫",
+  "note": "哈莫每天上樓罵樓梯，下樓再罵一遍，連哪一階哪一根釘子都說得出來。蘿絲請你想個辦法，她的麵包都被他罵硬了。",
+  "needs": [
+    "done:m7-pass-the-papers"
+  ],
+  "cast": {
+    "miner-hammo": "哈莫",
+    "glenn": "葛蘭",
+    "hagen": "哈根",
+    "lia": "莉亞",
+    "maree": "瑪芮",
+    "beam-giant-blank": "樓梯底下的石柱",
+    "beam-giant-restored": "樓梯底下的石柱"
+  },
+  "beats": [
+    {
+      "object": "stair-hammo",
+      "at": "a01",
+      "until": "b01",
+      "objective": "二月八日早上，塔門口有人在罵人，對面卻一個人也沒有。過去看看"
+    },
+    {
+      "object": "stair-plan",
+      "at": "b01",
+      "until": "c01",
+      "objective": "單子變成了施工圖。二月九日，跟哈莫一階一階修上去"
+    },
+    {
+      "object": "stair-dark",
+      "at": "c01",
+      "until": "d01",
+      "objective": "第十一階底下是空的，有東西在動。帶心石過去"
+    },
+    {
+      "object": "stair-hammo",
+      "at": "d01",
+      "objective": "二月十日，樓梯快修好了，哈根卻跑來說，有一階不可以修"
+    }
+  ],
+  "adds": [
+    {
+      "id": "stair-hammo",
+      "kind": "npc",
+      "sprite": "elder",
+      "name": "哈莫",
+      "at": [
+        13,
+        7
+      ],
+      "when": "before",
+      "talk": [
+        "「第十七階！你還叫！你等一下，我喝完水再來罵你。」"
+      ]
+    },
+    {
+      "id": "stair-plan",
+      "kind": "clue",
+      "sprite": "noticeboard",
+      "name": "樓梯施工圖",
+      "at": [
+        10,
+        7
+      ],
+      "when": "before",
+      "talk": [
+        "一張長長的紙，畫著二十四條橫線，有幾條旁邊打了叉。"
+      ]
+    },
+    {
+      "id": "stair-dark",
+      "kind": "clue",
+      "sprite": "crate",
+      "name": "樓梯底下的小門",
+      "at": [
+        11,
+        8
+      ],
+      "when": "before",
+      "talk": [
+        "一扇很矮的門，通到樓梯底下。門縫裡有沙子慢慢流出來。"
+      ]
+    },
+    {
+      "id": "low-first-step",
+      "kind": "clue",
+      "sprite": "detail-sill-bench",
+      "name": "很矮的第一階",
+      "at": [
+        13,
+        7
+      ],
+      "when": "after",
+      "talk": [
+        "新的木頭，只有別階的一半高，也只有一半寬，靠著左邊的牆。邊緣磨得圓圓的。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "low-first-step",
+      "ending": "all-quiet",
+      "talk": [
+        "莉亞一手抱著墨瓶，一手扶著牆走上去，沒有停。整段樓梯一點聲音也沒有。",
+        "最上面傳來叮的一聲，很小，是元帥房門上的鈴。"
+      ]
+    },
+    {
+      "object": "low-first-step",
+      "ending": "one-creak",
+      "talk": [
+        "莉亞一手抱著墨瓶，一手扶著牆走上去，沒有停。走到中間，樓梯「嘎」了一聲。",
+        "旁邊的牆上寫著：「這一階是故意的，不要修。」畫了一頭豬，讓不識字的人也看得懂。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "一階可以有多高",
+    "kind": "life",
+    "text": "哈莫罵第三階比別人高，罵得有道理。每天走的樓梯，腳會記住一階有多高，突然多出一點點，人就容易絆倒。在臺灣，蓋房子的規定裡就寫了樓梯的尺寸：小學校舍給兒童走的樓梯，每一階最高十六公分，踩腳的地方至少要二十六公分深；中學的可以高到十八公分；一般的房子，可以高到二十公分。同樣走上三公尺，小學的階數會比較多，走起來也比較不費力。明天到學校，拿尺靠在樓梯邊量一階，再回家量一階，比比看哪邊高。量的時候蹲在最下面那一階旁邊就好，不要擋到別人。",
+    "sketch": [
+      "一階的高",
+      "踩腳的深",
+      "學校樓梯",
+      "家裡樓梯"
+    ],
+    "sources": [
+      "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0070115&flno=33"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "二月八日早上，塔門一開，就聽見有人在裡面罵人。罵得很大聲，罵得很仔細，中間還會停下來，像在等對方回嘴。你跑進去看，樓梯上只有哈莫一個人。他一隻手摸著牆，一隻手指著自己腳底下那塊木板。",
+      "en": "On the morning of February eighth, someone is shouting inside the tower. He shouts loudly and in great detail, and sometimes he stops, as if he were waiting for an answer. You run in to look. There is only Hammo, with one hand on the wall, pointing at the board under his feet.",
+      "listen": "shouting",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "miner-hammo",
+      "expr": "determined",
+      "text": "你！對，就是你！人家一百斤的不叫，兩百斤的不叫，我七十四歲，瘦成這樣，你叫什麼叫！",
+      "en": "You! Yes, you! Big men step on you, and you say nothing. I'm seventy-four and thin as a stick! What are you squeaking about?",
+      "listen": "stick",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "他踩下去，樓梯「嘎」了一聲。他等它叫完，點點頭，好像抓到了證據，再往上走一階，換一塊木板罵。從問塔那天到今天，他天天來，說這座塔的牆他還沒有摸完。牆摸得很安靜，樓梯就不是這樣了。",
+      "en": "He steps on it again, and the board squeaks. Hammo waits for it to finish and nods, as if he has caught a thief. Then he climbs one step and starts on the next board. He has come every day since the gates opened. He says he still hasn't touched every wall in the tower. The walls he touches quietly. The stairs are another matter.",
+      "listen": "squeaks",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "廣場上排隊的人倒是很喜歡。有人搬了凳子坐到門邊來聽，聽到「你叫什麼叫」就一起鼓掌。有個小孩學得最像，回家對著自己家的門檻罵，被他媽媽拿抹布趕出來。蘿絲把麵包籃往窗臺上一放，把你叫過去。",
+      "en": "The people waiting in the square like it very much. Some of them have carried their stools over to the door to listen, and whenever he shouts, \"What are you squeaking about?\" they clap. One little boy goes home and shouts at his own doorstep, and his mother chases him out with a wet cloth. Rose puts down her bread basket and calls you over.",
+      "listen": "clap",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "rose",
+      "text": "他從早上罵到中午，我發麵的時候，他在罵。麵都不敢長高了。你去想個辦法，我不管什麼辦法。",
+      "en": "He shouts from morning till noon. I'm trying to make my dough rise, and it's too scared to! You think of something. I don't care what it is.",
+      "listen": "dough",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "你去找哈根。哈根說，他也聽見了，元帥每天早上還會問，那位先生在跟誰吵架。你去找林妮。林妮正在謄昨天的紀錄，她把筆夾到耳朵上，聽了一段，說奇怪，這個人罵了七天，沒有一句是重複的。",
+      "en": "You go to Hagen. The marshal, he says, asks every morning who that gentleman is fighting with. Then you go to Linnie. She puts her pen behind her ear and listens for a while. \"That's strange,\" she says. \"He has been shouting for seven days, and he has never said the same thing twice.\"",
+      "listen": "strange",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "linnie",
+      "text": "你聽，他每一階罵的都不一樣。……有哪一個罵人的，會把釘子在左邊還是右邊都說清楚？",
+      "en": "Listen. He says something different to every step. Who shouts at a stair and tells it which side the nail is on?",
+      "listen": "nail",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "你坐到樓梯口，從口袋裡拿出紙。哈莫低頭看了你一眼，沒有停。他罵一句，你寫一句。他罵到一半，發現你寫得太慢，就罵慢一點，還幫你把漏掉的再罵一遍。罵完最上面那一階，他嗓子都啞了，坐下來跟你要水喝。",
+      "en": "You sit down at the foot of the stairs and take out some paper. Hammo looks at you, but he doesn't stop. He shouts one line, and you write one line. When you fall behind, he slows down and shouts the missing part again. By the time he reaches the top, he has almost no voice left, and he asks you for some water.",
+      "listen": "missing",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "passage",
+      "title": "哈莫罵樓梯的單子",
+      "text": "（二月八日早上記。罵的人不識字，寫好以後念給他聽過，他說對，一個字也不用改，再加一句「聽到沒有」。）\n\n第二階、第三階，你們兩個今天很乖，不罵。明天再看。\n第四階！你比別人高一根指頭，你是站在椅子上嗎？我第一天就在你這裡撲倒，膝蓋現在還是青的。\n第六階！左邊那根釘子，冒出來半個指甲那麼長，專門咬我的襪子。我襪子只有兩雙。\n第九階！踩左邊不叫，踩右邊就叫，叫得像我家從前那隻豬聽見要洗澡。所以我都踩左邊。踩了七天，今天連左邊也學會了。\n第十二階！你不叫。踩下去軟軟的，像踩在麵包上，你一聲也不吭。會叫的那幾個，至少我知道它哪裡不舒服。不叫的我最氣。我太太也是這樣，腳痛了一個冬天，問她，她都說沒有。\n第十五階！你上面那一塊黑黑的，我每天都抬腳跨過去，我以為是一隻很大的蟲。昨天有人拿燈來，是蠟油！你為什麼不早說？\n第十七階！上去叫一聲，下來叫一聲，跟我說你好、跟我說再見。誰要跟你你好！\n第二十階！你沒有事。你好得很。罵你是因為你太得意。\n第二十一階、第二十二階，你們兩個站在轉彎的地方，一邊寬一邊窄，走裡面的人腳要斜著放。這個不怪你們，怪畫圖的那個人。那個人住哪裡？\n第二十四階！最上面那一個！人家走到你這裡都喘了，你還那麼窄，連腳跟都放不下。你以為你是誰，你是架子嗎？\n以上。明天我還會來。你們不要以為我走了就沒事，晚上我躺在床上，也會再從第一階想一遍，想到哪一個，就罵哪一個。\n聽到沒有！",
+      "questions": [
+        {
+          "id": "q7-hammo-stairs-a09-1",
+          "level": "interpret",
+          "prompt": "哈莫說「不叫的我最氣」。把後面那兩句一起讀，他氣的是什麼？",
+          "choices": [
+            "那塊木板不好踩，會弄痛他的腳",
+            "明明壞了卻不說，等到知道就晚了",
+            "他罵了那麼多句，對方都不回答",
+            "大家都去修會叫的，沒有人理它"
+          ],
+          "answer": 1,
+          "explanation": "他說會叫的「至少我知道它哪裡不舒服」，接著就說到太太腳痛了一個冬天，問她都說沒有。"
+        },
+        {
+          "id": "q7-hammo-stairs-a09-2",
+          "level": "evaluate",
+          "prompt": "要是把這張單子交給修樓梯的人，哪一條他看了最難動手？",
+          "choices": [
+            "第六階",
+            "第九階",
+            "第四階",
+            "第二十階"
+          ],
+          "answer": 3,
+          "explanation": "第六階說了哪一邊、哪根釘子、冒出多長；第九階說了踩哪裡會叫；第四階說高了一根指頭。第二十階只說它太得意。"
+        },
+        {
+          "id": "q7-hammo-stairs-a09-3",
+          "level": "infer",
+          "prompt": "寫的人說「念給他聽過，他說對，一個字也不用改」。這張單子的哪一部分，還是沒有辦法靠這樣檢查出來？",
+          "choices": [
+            "哈莫自己有沒有數錯是第幾階",
+            "有沒有漏寫他罵過的哪一句",
+            "有沒有把釘子的左右寫反",
+            "哈莫有沒有說過這幾句話"
+          ],
+          "answer": 0,
+          "explanation": "念給他聽，只能知道寫的跟他說的一不一樣。他說的跟樓梯一不一樣，要有另一個人去看樓梯才知道。"
+        }
+      ],
+      "hand": "page",
+      "glossary": [
+        {
+          "word": "一聲也不吭",
+          "meaning": "一點聲音都不出，一句話也不說。"
+        }
+      ],
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "你把單子從頭看了一遍。把「你以為你是誰」那幾句拿掉，剩下的是：第幾階，哪一邊，高多少，怎麼叫。你另外拿了一張紙，畫了一排橫線，一條一階，壞的打叉，旁邊寫上怎麼壞的。",
+      "en": "You read your list again. Take away all the \"who do you think you are,\" and what is left? Which step, which side, how high, and what kind of noise. You take a fresh sheet and draw a row of lines, one for each step. Every bad step gets an X and a few words about what is wrong.",
+      "listen": "noise",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "miner-hammo",
+      "expr": "surprised",
+      "text": "我罵了七天，你把它畫成這樣？……這是施工圖啊！",
+      "en": "I shouted for seven days, and you made this out of it? This is a plan! A real building plan!",
+      "listen": "building",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "他拿著那張紙看，拿反了，你幫他轉過來。他說他的大鐵鎚寄在布蘭那裡，那個不行，那個一敲，樓梯就沒有了。他去跟布蘭借了一把小的。布蘭開了一張收據給他，寫著：「借出小鎚子一把。修樓梯用。」後面又補了一句：「不是砸塔用。」",
+      "en": "He studies the plan upside down until you turn it around for him. His big hammer won't do, he says. One hit, and there would be no stairs. So he borrows a small one from Bran, and Bran gives him a receipt. \"One small hammer,\" it says. \"For fixing the stairs.\" Below that, Bran has added, \"NOT for knocking down the tower.\"",
+      "listen": "borrows",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "二月九日，你們在樓梯上下兩頭都放了牌子，請大家改走後面的石梯。你拿著圖，從最下面往上數，數到六，用粉筆在牆上畫一個圈。哈莫跪下來，用拇指去摸左邊的釘子。",
+      "en": "On February ninth, you put up signs at both ends of the stairs and ask people to use the stone steps at the back. You hold the plan, count up from the bottom, and draw a chalk circle on the wall at number six. Hammo kneels down and feels for the nail on the left side with his thumb.",
+      "listen": "thumb",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "miner-hammo",
+      "text": "平的。……釘子自己縮回去了？",
+      "en": "It's flat. Did the nail go back in by itself?",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "你想，也許是昨天有人先替他敲過了。你心裡有一點怪怪的，可是圖是你畫的，畫得那麼整齊，你就沒有停下來。你們往上走，數到九，他踩右邊，不叫，踩左邊，也不叫。數到十二，他伸手去壓那塊木板，壓不動，硬得很。他說沒有關係，軟的藏在裡面，就把鑿子插進去，把整塊板子撬了起來。",
+      "en": "Maybe somebody has already fixed it, you think. Something doesn't feel right, but you drew that plan yourself, and it looks so neat that you don't stop. You go on up to number nine. He steps on the right side and then on the left, but there isn't a sound. At number twelve, he presses the board, and it is as hard as stone. \"The soft part must be inside,\" he says. He pushes in his chisel and pulls up the whole board.",
+      "listen": "chisel",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "木板翻過來，下面也是好的，一個蟲洞也沒有。哈莫捧著那塊板子，臉色跟板子差不多。一塊好好的木頭，被他撬出兩個缺角。",
+      "en": "He turns the board over. The underside is fine, too, without a single worm hole. Hammo stands there holding it, and his face turns the same color as the wood. It was a perfectly good board, and now two of its corners are broken.",
+      "listen": "corners",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "miner-hammo",
+      "expr": "sad",
+      "text": "你叫我拆，我就拆。我拆了一塊沒有壞的！它又沒有叫！",
+      "en": "You told me to take it out, so I did. And there was nothing wrong with it! It never even squeaked!",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "你手上的粉筆不知道要放哪裡。單子念給他聽過，他說一個字也不用改，你就照著畫了，一階也沒有自己踩過。哈莫先拿一塊厚木板把洞蓋住，踩了踩，你才在旁邊坐下來，把單子攤開又看一遍。樓上有人咳了一聲。葛蘭站在轉角，手裡抱著一本帳，不知道該不該下來。",
+      "en": "You don't know what to do with the chalk in your hand. You read the list to him, and he said that every word was right. So you drew the plan without trying a single step yourself. Hammo lays a thick board over the hole and tests it with his foot. Only then do you sit down beside it and open the list again. Someone coughs above you. Glenn is standing at the turn of the stairs, holding one of his account books.",
+      "listen": "account",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "我也有一份。……我睡不著的時候，會數樓梯。數完了又想，既然都數了，就量一量吧。",
+      "en": "I have one, too. When I can't sleep, I count the stairs. And since I was counting them anyway, I thought I might as well measure them.",
+      "listen": "measure",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "passage",
+      "title": "葛蘭的樓梯帳",
+      "text": "塔底最下面那一段。二月三日夜裡量，二月五日夜裡重量一次，兩次一樣。每一次上去下來各兩趟，一趟二十三塊，走了九十二塊，走完就比較想睡了。\n\n我從踩上去的第一塊木板開始數，數到平臺為止，一共二十三塊。\n\n寬，每一塊都夠三個人並排走，只有轉彎的第二十塊和第二十一塊，一邊寬一邊窄，走裡面會擠。\n每一階的高，用我的手指量。多數是十指。不一樣的寫在下面。\n第一塊　　十指。可是前面的石頭地板凹下去一點，個子小的人踩，會覺得特別高。\n第三塊　　十一指。我第一次以為是我的手指放歪了，換左手再量，還是十一指。瑪芮每次帶人上樓，都會說「第三階比較高」，原來是真的。\n第二十三塊　十指，可是板子只有別塊的一半深。\n\n聲音。我怕吵醒別人，脫了鞋踩的，輕的可能聽不出來。\n第八塊　　踩右邊，嘎。\n第十四塊　不叫，有一點滑。上面有蠟油，我用指甲刮掉了一半。\n第十六塊　踩上去，嘎。腳拿起來，又一聲。\n其餘的，沒有聽見。二樓有人翻身，我就先停下來，等他睡著，所以量得很慢。\n\n釘子。每塊板四根，兩邊各兩根，一共應該有九十二根。\n我摸了兩遍，都是九十一根。第五塊左邊有一根是鬆的，高起來一點，我數它一根。缺的那一根，在第十一塊的右邊，只剩一個洞，洞的邊邊是溼的。\n\n第十一塊　沒有聲音。帳上這一格，我先寫了「好」。\n（後來用另一種墨補上的）不對，溼的木頭怎麼會好。我明天要跟誰說一下。跟誰說呢？管糧食我知道要找誰，管樓梯的是哪一位，沒有人講過。每個人都在忙。",
+      "questions": [
+        {
+          "id": "q7-hammo-stairs-b08-1",
+          "level": "infer",
+          "prompt": "把兩份紙放在一起。哈莫說的「第九階」，就是葛蘭帳上的哪一塊？",
+          "choices": [
+            "第九塊",
+            "第十塊",
+            "第八塊",
+            "第十一塊"
+          ],
+          "answer": 2,
+          "explanation": "兩個人都說這一階「踩右邊會叫」。哈莫叫它第九階，葛蘭記的是第八塊。其他幾階也都剛好差一。"
+        },
+        {
+          "id": "q7-hammo-stairs-b08-2",
+          "level": "infer",
+          "prompt": "兩個人的數目為什麼會差一？哪一個證據最有用？",
+          "choices": [
+            "葛蘭夜裡脫了鞋踩，有些很輕的聲音沒有聽見",
+            "哈莫一連罵了七天，每一天都比前一天多數一次",
+            "最窄的那一階，一個叫二十四，一個叫二十三",
+            "葛蘭的釘子算起來少了一根"
+          ],
+          "answer": 2,
+          "explanation": "同一段樓梯，最上面那一階一個叫二十四，一個叫二十三，而且兩人都說它特別窄。從頭到尾都差一，問題就出在從哪裡開始數。"
+        },
+        {
+          "id": "q7-hammo-stairs-b08-3",
+          "level": "interpret",
+          "prompt": "葛蘭在帳的最後補了三句話。從這三句看得出什麼？",
+          "choices": [
+            "他看出不對，卻不知道該去告訴誰",
+            "他覺得木板還很好，不必去修",
+            "他想請大家放下手上的事來幫忙",
+            "他怕被人家發現他半夜睡不著"
+          ],
+          "answer": 0,
+          "explanation": "他改掉了「好」，又問要跟誰說。找不到管樓梯的人，大家又都在忙，這件事就停在他的帳本裡。"
+        },
+        {
+          "id": "q7-hammo-stairs-b08-4",
+          "level": "evaluate",
+          "prompt": "現在只來得及先修一階。照兩份紙上寫的，應該先修哪裡？",
+          "choices": [
+            "葛蘭的第十六塊，它叫的次數最多",
+            "葛蘭的第三塊，它比別塊高了一指",
+            "葛蘭的第五塊，它的釘子會咬襪子",
+            "葛蘭的第十一塊，它又軟又溼又少釘子"
+          ],
+          "answer": 3,
+          "explanation": "會叫的、太高的，走慢一點還能過去。又軟又溼、少了一根釘子的那一塊，可能整塊踩破，人會掉下去。它卻是最安靜的一塊。"
+        }
+      ],
+      "hand": "page",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "你請哈莫從頭數一次給你聽。他走到樓梯前面，還沒有往上踩，先用腳跟在石頭地板上重重跺了一下，說：「一。」然後才踩上第一塊木板：「二。」",
+      "en": "You ask Hammo to count for you from the beginning. He walks to the foot of the stairs. Before he climbs at all, he brings his heel down hard on the stone floor. \"One,\" he says. Only then does he step onto the first board. \"Two.\"",
+      "listen": "heel",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "miner-hammo",
+      "text": "當然要數地板。地底下沒有燈的時候，你站的那個地方不數，最後就會少一腳。少一腳，就踩空了。",
+      "en": "Of course you count the floor! When your lamp goes out under the ground and you don't count where you're standing, you end up one step short. And one step short means that you fall.",
+      "listen": "short",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "你跟哈莫說對不起。你說，你畫圖的時候其實有一點不確定，紙上只有第幾階，沒有說從哪裡開始數，可是你沒有講。哈莫把那塊缺了角的木板夾在手臂底下，看著你。",
+      "en": "\"I'm sorry,\" you tell Hammo. When you were drawing the plan, you weren't quite sure about it. The list gave the numbers, but it didn't say where to begin counting. You noticed that, and you didn't tell anyone. Hammo looks at you with the broken board under his arm.",
+      "listen": "noticed",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "miner-hammo",
+      "text": "又一個不叫的！……下次你心裡嘎一聲，就嘎出來給我聽。",
+      "en": "Another one that doesn't squeak! Next time something squeaks inside you, let me hear it.",
+      "listen": "inside",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "narration",
+      "text": "葛蘭低下頭，把「我從踩上去的第一塊木板開始數」那一行又看了一遍，用指甲在下面畫了一條線。你把圖上每一個叉都往下移了一格。這一次，你們一階一階自己踩過、摸過，才畫粉筆圈。",
+      "en": "Glenn looks down at his book and runs his fingernail under the line about the first board. On your plan, you move every X down by one. This time, you and Hammo step on each board and feel it for yourselves before you draw any circles.",
+      "listen": "fingernail",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "order",
+      "prompt": "要換掉第十一塊木板，照安全的順序排",
+      "items": [
+        "樓梯上下兩頭放牌子，不讓人走進來",
+        "你們站到牆邊牢固的那幾階，離開軟的那一塊",
+        "哈莫從旁邊把舊木板撬起來",
+        "拿燈照一照底下，看木頭為什麼會溼",
+        "把溼的原因修好，再釘上新木板",
+        "哈莫自己先踩，踩了不動，才收牌子"
+      ],
+      "hint": "沒有看過底下，不要急著把新的釘上去",
+      "explanation": "只換板子，不管底下為什麼溼，新的板子很快也會變軟。",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "第十一塊撬起來了。哈莫把燈放低，往洞裡照。底下的沙地溼了一大片，中間站著一根很粗的石柱，歪歪的，離它該頂著的那根橫梁，差了兩個巴掌。石柱抖了一下，沙子從上面簌簌地掉下來。",
+      "en": "The eleventh board comes up. Hammo lowers his lamp into the hole. The sand below is wet, and in the middle stands a thick stone pillar. It is leaning, and there is a wide gap between it and the beam that it should be holding up. The pillar shivers, and sand comes pouring down.",
+      "listen": "pillar",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "miner-hammo",
+      "expr": "surprised",
+      "text": "全部下去！現在！不要跑，扶著牆！……伊蓮、元帥，樓上的都從後面走！",
+      "en": "Everyone out! Now! Don't run. Hold on to the wall! Elaine, Marshal, everybody up there, take the back stairs!",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "他吼得整座塔都聽見了。七天來沒有人敢叫他不要吼，今天每個人都照著他的話做。希爾薇把人一個一個數出門去，數到最後一個，自己拿著盾牌站在樓梯底下的小門旁邊，看著你。",
+      "en": "His voice fills the whole tower. For seven days people have wished that he would stop shouting, but today they all do exactly what he says. Sylvie counts them as they go out through the back. When the last one is safe, she comes and stands by the little door under the stairs with her shield, and she looks at you.",
+      "listen": "shield",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "哈莫把手伸進門裡，摸石柱上面一道一道的鑿痕，摸得很慢。他說，這是七井的石頭，這種斜斜的鑿法，是他爺爺那一輩的人。他們坑裡每一根柱子，都刻同一句話，刻在頂上，頂著山的時候，誰也看不見。",
+      "en": "Hammo reaches in and slowly feels the marks on the stone. It came from Seven Wells, his own mine, he says, and men of his grandfather's time cut it. They carved the same words into every pillar, right at the top. Once a pillar was holding up the roof, nobody could see them.",
+      "listen": "carved",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "beam-giant-blank",
+      "text": "我……站在這裡……做什麼？上面……太吵了。……我想去……安靜的地方。",
+      "en": "Why am I standing here? It's too noisy up there. I want to go somewhere quiet.",
+      "listen": "noisy",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "miner-hammo",
+      "text": "吵的是我。你不要走。……小孩子，站在那裡，不要動。等我把上面撐好，你才可以過來。",
+      "en": "That noise was me. Please don't go. You there, stay where you are. Nobody comes near until I've got that beam held up.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "哈莫從外面搬來三根粗木頭，把橫梁頂住，敲緊，每一根都用肩膀推了三次。樓梯沒有再掉沙子。他又抬頭看了很久，才對你點一點頭。他說，現在上面塌不下來了，石柱要不要留下，是另外一件事。",
+      "en": "Hammo carries in three thick pieces of timber. He sets them under the beam, hammers them tight, and pushes each one three times with his shoulder. No more sand comes down. He looks up for a long while before he nods to you. The stairs can't fall now, he says. Whether the pillar will stay is another matter.",
+      "listen": "timber",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "choice",
+      "prompt": "橫梁頂住了。希爾薇說，你要進去的話，她站你前面。石柱忘記的那句話，要由誰告訴牠？",
+      "options": [
+        {
+          "text": "我進去，帶著心石，把那句話喊給牠聽",
+          "next": "c09",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-stairs-fight"
+            }
+          ]
+        },
+        {
+          "text": "請哈莫自己跟牠說，他們是同鄉",
+          "next": "c12"
+        }
+      ]
+    },
+    "c09": {
+      "type": "battle",
+      "foe": "beam-giant",
+      "tune": {
+        "level": 7
+      },
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "石柱不抖了。牠彎下來，讓你看牠的頭頂，灰底下有八個字，跟哈莫背給你聽的一樣：「撐住這裡燈就不滅。」牠抬頭看看那根橫梁，又看看從木板縫裡漏下來的一點光。那是從塔頂的燈一路照下來的。",
+      "en": "The pillar stops shaking. It bends down to show you the top of its head, where eight words are carved under the dust, just as Hammo told you: \"Hold here, and the lamp won't go out.\" Then it looks up at the beam and at the thin light that comes down through the boards, all the way from the lamp at the top.",
+      "listen": "dust",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "beam-giant-restored",
+      "text": "喔。……是這個燈。我以為……沒有人知道我在這裡。",
+      "en": "Oh. It's this lamp. I thought nobody knew that I was here.",
+      "next": "c14"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "哈莫請大家都退到門外，自己在門檻上坐下來。他今天一句也沒有罵。他先說自己叫什麼名字，再說爸爸叫什麼，爺爺叫什麼，說到爺爺的時候，石柱不抖了。他就把爺爺刻過的那八個字念給牠聽：「撐住這裡燈就不滅。」",
+      "en": "Hammo sends everyone outside and sits down in the little doorway. He doesn't shout at all. He tells the pillar his own name, then his father's, and then his grandfather's. When it hears that last name, the pillar stops shaking. So he says the eight words that his grandfather used to carve: \"Hold here, and the lamp won't go out.\"",
+      "listen": "doorway",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "line",
+      "speaker": "beam-giant-restored",
+      "text": "這一句……我頭上有。……癢癢的……原來是字。",
+      "en": "Those words are on my head. It was always itchy there. So it was writing.",
+      "listen": "itchy",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "narration",
+      "text": "石柱往前挪了半步，再半步，把肩膀頂到橫梁底下。整段樓梯「嗯」地響了一聲，像一個人終於坐進椅子裡。哈莫找到了漏水的地方，是牆角一條小裂縫。他用灰泥補好，在那裡放一碗乾沙，說明天來看溼不溼。",
+      "en": "The pillar moves half a step, then another half, and sets its shoulder under the beam. The whole staircase gives one deep \"mm,\" like someone sinking into a chair at last. Hammo finds the leak, a small crack in the corner, and fills it. He leaves a bowl of dry sand there, so that he can check it tomorrow.",
+      "listen": "leak",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "tale",
+      "title": "門檻上的話",
+      "text": "那天傍晚，哈莫沒有馬上回去。他說要看那碗沙，就在小門的門檻上坐下來，把腳伸直。你也坐下來。石柱站在裡面，背著整段樓梯，一動也不動。\n\n「我十二歲下坑。」哈莫說，「第一天，我爺爺牽著我，走過一根柱子，就拍它一下，說，借過。我問他，柱子又不會讓路，為什麼要說借過？」\n\n「他怎麼說？」\n\n「他說，叫你說你就說。」\n\n石柱裡面咕嚕響了一聲。\n\n「後來有一天，我的燈滅了。」哈莫說，「一點光也沒有。我把手伸出去，摸到一根柱子，拍一下，借過。往前走，又摸到一根，拍一下，借過。一共拍了三十一根，拍到最後一根，手上摸到的是風。」\n\n他把水壺的蓋子打開，喝了一口，又蓋起來。\n\n「出來以後，煮飯的那個女孩在坑口等我，罵我，罵到飯都涼了。」哈莫說，「後來她是我太太。」\n\n你問他，那他有沒有罵回去。\n\n「我說不出話。」哈莫說，「所以我現在很會罵。我都是跟她學的。」\n\n後面的石梯上有人下來了，一步，一步，一面走一面小聲數，大概是葛蘭。哈莫站起來，拍拍褲子上的灰，伸手進門裡，在石柱身上拍了一下。\n\n「借過。」他說。\n\n石柱往旁邊讓了一點點，其實哪裡也沒有讓。",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "line",
+      "speaker": "miner-hammo",
+      "text": "以後我罵樓梯，你不要聽。……我是在罵木頭。你很好。",
+      "en": "When I shout at the stairs, don't you listen. I'm shouting at the wood. You're fine.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "二月十日，碗裡的沙還是乾的。第三塊的高度改不了，改它就要拆掉整段，哈莫在邊緣漆了一條白線，讓人看得見。第五塊、第八塊都好了，第十一塊和第十二塊也換上了新木板。被他撬壞的那塊好木頭，鋸短一點，拿去把最上面那一階加深。輪到第十六塊，哈根從樓上跑下來。",
+      "en": "On February tenth, the sand in the bowl is still dry. Nothing can be done about the third step without pulling everything down, so Hammo paints a white line along its edge. The others are finished one by one, and there are new boards where the two holes were. He saws the broken corners off the good board and uses it to make the top step deeper. He is just about to start on number sixteen when Hagen comes running down.",
+      "listen": "edge",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "hagen",
+      "expr": "surprised",
+      "text": "等一下！那一階不要修！它叫一聲，我就會醒。元帥有時候半夜起來找靴子，走到樓梯這邊來。……我都是聽它的。",
+      "en": "Wait! Don't fix that one! It wakes me up when it squeaks. Sometimes the marshal gets up at night to look for his boots, and he comes down these stairs. That step is how I know.",
+      "listen": "wakes",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "Then hang a bell on his door. 會叫的木頭，就是快要壞的木頭。船上不留這種東西。",
+      "en": "Then hang a bell on his door. Wood that squeaks is wood that's going to break. We never keep it on a ship.",
+      "listen": "ship",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "哈莫把鎚子放在膝蓋上。他說他可以把它修到一點聲音也沒有，也可以換上新木頭，釘牢，再故意留一條縫，讓它只會叫，不會壞。兩樣他都會，兩樣都很牢。他看著你手上的圖，圖上只剩一個叉。",
+      "en": "Hammo lays his hammer on his knees. He could fix it so that it never makes a sound. Or he could put in new wood, nail it down tight, and leave one small gap on purpose, so that it squeaks but never breaks. Both would be strong. He looks at the plan in your hand. There is only one X left on it.",
+      "listen": "purpose",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "choice",
+      "prompt": "第十六塊，你在圖上寫什麼？",
+      "options": [
+        {
+          "text": "「修到不叫。元帥的門上掛一個鈴。」",
+          "next": "d06",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-stairs-quiet"
+            }
+          ]
+        },
+        {
+          "text": "「換新的，留它叫一聲。牆上寫清楚。」",
+          "next": "d07"
+        }
+      ]
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "鈴要小一點的。太大聲，他會不好意思。……掛高一點，掛在他不會撞到頭的地方。",
+      "en": "A small bell, please. A loud one would make him feel bad. And hang it high, so he won't bump his head on it.",
+      "listen": "bump",
+      "next": "d08"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "hagen",
+      "expr": "smile",
+      "text": "好！那我來寫牆上的字。……怎麼寫，才不會有人好心把它修好？",
+      "en": "Good! I'll write the sign on the wall. But how do I stop some kind person from fixing it?",
+      "listen": "kind",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "哈莫說要請大家來試。五位塔主排成一排往上走。瑪芮走到第三塊，看見白線，腳抬得剛剛好。葛蘭一塊一塊小聲數，數到二十三，鬆了一口氣。賽勒斯彎下腰，把每一根新釘子都看過。伊蓮走完說，沒有風。羅德不知道這裡修過，他走到平臺，回頭說，這座樓梯真好走，從前也是這樣嗎？",
+      "en": "Hammo invites everyone to test the stairs, and the five lords climb up in a line. Maree sees the white edge and lifts her foot just high enough. Glenn counts under his breath, gets to twenty-three, and lets out a long breath. Cyrus bends down to look at every new nail. There is no wind today, says Elaine at the top. Rhodes doesn't know that anything has been fixed. \"These are very good stairs,\" he says at the top. \"Were they always like this?\"",
+      "listen": "breath",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "miner-hammo",
+      "text": "從前不是！從前它……算了。你說好走，就是好走。",
+      "en": "No, they were not! They used to be... Oh, never mind. If you say they're good, then they're good.",
+      "listen": "mind",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "等人都走光了，你把那張單子還給他。他不識字，可是他把紙攤在膝蓋上，用手指從上面往下點，點一行，背一句，一句也沒有背錯。背到第十二階，他沒有背出聲音，手指在那一行上停了停，就往下點到第十五階去了。",
+      "en": "When everyone has gone, you give him back the list. He can't read, but he spreads it on his knees and moves his finger down the page, saying each line by heart. He doesn't get a single one wrong. At the twelfth step, he says nothing. His finger rests there for a moment, and then it goes on to the fifteenth.",
+      "listen": "heart",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "他把單子摺好，放進胸前的口袋，坐在最下面喝水。莉亞從門外進來，抱著一瓶蓋緊的墨，要送到樓上去。第一階對她來說太高了。她把墨瓶放到第二階，兩隻手撐著爬上第一階，站好，才把墨瓶端起來，扶著牆往上走。哈莫看著她爬，水忘了喝。",
+      "en": "He folds the list, puts it in his chest pocket, and sits down at the bottom with some water. Lia comes in with a bottle of ink for the people upstairs. The first step is too high for her. She sets the bottle on the second step and climbs onto the first one with both hands. Only then does she pick up the bottle again and go on, holding the wall. Hammo watches her and forgets to drink.",
+      "listen": "climbs",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "line",
+      "speaker": "miner-hammo",
+      "text": "喂！妳那樣爬，腳一滑就滾下來了！……妳過來，站好。我量一下妳的腿。",
+      "en": "Hey! You'll slip and fall, climbing like that! Come here and stand still. Let me measure your legs.",
+      "listen": "slip",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "narration",
+      "text": "剩下的木頭剛好夠做一塊矮的，只有別階的一半高，一半寬，靠著左邊的牆，大人從右邊走不會踢到。莉亞一手抱著墨瓶，一手扶著牆，一步一階，一路走到平臺，沒有停。哈莫站在下面，指著那塊矮木頭，用全塔都聽得見的聲音說話。",
+      "en": "There is just enough wood left for one low step. It is half as high and half as wide as the others, and it sits against the left wall, where nobody will trip on it. With the ink in one arm and her other hand on the wall, Lia walks up one step at a time and never stops until she gets to the top. Hammo points at the little step, and the whole tower can hear him.",
+      "listen": "trip",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "line",
+      "speaker": "miner-hammo",
+      "expr": "excited",
+      "text": "看到沒有！從這一塊開始數，上面那個就是第二十四階！你們從今天起，全部都要跟我數的一樣！",
+      "en": "See that? Start counting from this one, and the top step is number twenty-four! From now on, every one of you has to count the way I do!",
+      "listen": "counting",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "branch",
+      "if": {
+        "flag": "q7-stairs-quiet"
+      },
+      "then": "d16",
+      "else": "d17"
+    },
+    "d16": {
+      "type": "ending",
+      "endingId": "all-quiet",
+      "title": "樓梯不叫了",
+      "entry": "樓梯一聲也不叫了，元帥的門上掛了一個小鈴。哈莫罵的話是我抄的，圖是我畫的，害他拆掉一塊好的木板。他從地板數起，葛蘭從第一塊木板數起，兩個都沒有數錯。哈莫上樓的時候安靜了三天，第四天開始罵二樓的窗戶，左邊那一扇。林妮說，紙她已經準備好了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 35
+        }
+      ]
+    },
+    "d17": {
+      "type": "ending",
+      "endingId": "one-creak",
+      "title": "只剩一階會叫，是故意的",
+      "entry": "瑪芮昨天半夜下樓找水喝，踩到那一階，哈根抱著靴子衝出來，兩個人都嚇了一跳。只有那一階會叫，牆上寫著不要修。圖是我照哈莫罵的話畫的，害他拆掉一塊好的木板。他從地板數起，葛蘭從第一塊木板數起，兩個都沒有數錯。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 35
+        }
+      ]
+    }
+  }
+}

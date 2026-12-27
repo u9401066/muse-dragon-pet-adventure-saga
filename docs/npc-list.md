@@ -4306,7 +4306,7 @@
 - 地圖：正面立牌一張（先借用 `boy`）
 - 外觀：`a lively medieval cabin boy of twelve, short curly hair, peeling sunburnt nose, oversized sailor shirt tied with rope, a grey cat on his shoulder`
 ### 漁村的阿嬤 `village-gran`
-〈晚鐘號〉第 5、6 幕。東邊小漁村三戶人家裡年紀最大的，背著孫子上船。不取名字。六十九歲，女，1.52 公尺。
+〈晚鐘號〉第 5、6 幕，第 7 幕在三燈港念出村子的名字「鹹草尾」。東邊小漁村三戶人家裡年紀最大的，背著孫子上船。不取名字，不認得字。六十九歲，女，1.52 公尺。
 - 臉與髮：圓臉，灰白頭髮盤成一個小髻，被海風吹散了幾綹
 - 衣著：深褐粗布衣裙，背嬰兒的長布巾
 - 隨身物：睡著的嬰兒，只有她抱才不哭
@@ -4426,6 +4426,7 @@
 〈雲上牧場〉。想學看羊的孩子。八歲，男，1.25 公尺。
 - 臉與髮：紅臉頰，門牙掉了一顆
 - 衣著：羊毛背心，褲子膝蓋都是草漬
+- 國一（`q7-dog-roll`）：十一歲，1.42 公尺，鼻子晒紅，頭髮上有草屑，還是羊毛背心，脖子上掛一支短哨；認得每一隻狗。要一張長大的立繪，外觀改成 `an 11-year-old ranch boy, sunburnt nose, straw in his hair, wool vest, short whistle`
 - 地圖：正面立牌一張（先借用 `boy`）
 - 外觀：`an eager medieval highland boy of eight, red cheeks, missing front tooth, wool vest, grass-stained knees, a small shepherd stick`
 ### 撿羊毛的女孩 `pasture-girl`
@@ -6758,3 +6759,478 @@
 - 關係：正要坐東橋的車去看外婆
 - 立繪：不需要
 - 外觀：`a three-month-old baby boy with a round face and very little hair, mouth turning down about to cry, wrapped in thick cream cloth, held by his twenty-seven-year-old mother with a round face and one thick dark-brown braid, apricot wool shawl, dark brown long skirt, a cloth travel bag on her arm`
+
+## 國一支線的新人物：塔前廣場與頁邊
+
+### 山上的阿嬤 `hand-granny`
+七十六歲，女，1.45 公尺。村子裡最後一個還說「手窩」的人。出場：`q7-eleven-bowls`。
+- 臉與髮：瘦臉，臉頰凹，皮膚晒成深褐，白髮編成細辮子繞在頭上。
+- 衣著：深藍粗布長衣，寬腰帶，裙子前面常常溼一塊。
+- 隨身物：什麼都不帶，兩隻手就是碗。
+- 姿態與脾氣：動作慢，聽人說話會把頭歪過來；先看別人臉色才開口。
+- 關係：跟妹妹兩個人住在山上，自己走三天下來。
+- 立繪：需要，三種表情（平常、難過、溫柔）。
+- 地圖：本批只在對話裡。
+- 外觀：`a tiny 76-year-old mountain grandmother, thin sun-browned face, thin white braids around her head, coarse indigo robe with a wide sash, cupped hands holding water, gentle shy look, storybook style`
+
+### 海民阿姨 `sea-aunt`
+四十歲上下，女，1.68 公尺。海民，會說一點長明城的話。出場：`q7-eleven-bowls`。
+- 臉與髮：深膚色，短捲髮，兩邊耳朵都有小銅環。
+- 衣著：灰藍羊毛外衣，捲起褲腳。
+- 隨身物：一隻自己刻的湯匙。
+- 姿態與脾氣：愛逗人，比手畫腳很誇張。
+- 關係：薩羅船上的人。
+- 立繪：需要，兩種表情（平常、高興）。
+- 地圖：本批只在對話裡。
+- 外觀：`a playful 40-year-old seafaring woman, dark skin, short curly hair, small brass earrings, grey-blue wool coat, carved spoon in hand, storybook style`
+
+### 灰渡的大叔 `noodle-uncle`
+四十四歲，男，1.72 公尺。爸爸在渡口賣麵賣了三十年。413 年白來的時候他二十六歲，人在山上。出場：`q7-eleven-bowls`。
+- 臉與髮：長臉，濃眉，下巴有短鬍渣。
+- 衣著：洗得發白的灰上衣，脖子掛一條擦汗布。
+- 隨身物：太太的梳子。
+- 姿態與脾氣：嗓門大，說到爸爸會把臉轉開。
+- 關係：灰渡人，認識珂拉。
+- 立繪：需要，三種表情（平常、生氣、難過）。
+- 地圖：本批只在對話裡。
+- 外觀：`a loud medieval noodle seller's son, long face, thick eyebrows, stubble, faded grey shirt, towel around his neck, storybook style`
+
+### 北倉鎮的太太 `flour-aunt`
+五十歲上下，女，1.60 公尺。小時候一天半升麥子，一家五個孩子。出場：`q7-eleven-bowls`。
+- 臉與髮：方臉，嘴唇抿得緊，頭髮一絲不亂包在白頭巾裡。
+- 衣著：灰綠長裙，乾淨的白圍裙。
+- 隨身物：一小袋種子。
+- 姿態與脾氣：做事講究剛好，用手掌量東西。
+- 關係：十歲那年喝過灰渡大叔爸爸的一碗湯。
+- 立繪：需要，三種表情（平常、生氣、溫柔）。
+- 地圖：本批只在對話裡。
+- 外觀：`a strict 50-year-old medieval farm wife, square face, tight lips, neat white kerchief, grey-green dress, spotless apron, small seed bag, storybook style`
+
+### 老礦工 `miner`
+七十歲上下，男，1.65 公尺。七井礦場的人，碗叫「燈盞」，不識字。出場：`q7-eleven-bowls`。
+- 臉與髮：皺紋裡有洗不掉的煤灰，白眉毛很長。
+- 衣著：舊礦工帽，補過的黑外套。
+- 隨身物：一盞熄掉的礦燈。
+- 姿態與脾氣：很有禮貌，手穩。
+- 關係：（七井礦場的老朋友可以沿用現有立繪）。
+- 立繪：可沿用現有老礦工。
+- 地圖：本批只在對話裡。
+- 外觀：`a polite 70-year-old miner, coal dust in his wrinkles, long white eyebrows, old mining cap, patched black coat, unlit lamp, storybook style`
+
+### 畢利 `duty-boy`
+十歲，男，1.36 公尺。全城最怕黑的人。出場：`q7-afraid-of-dark`。
+- 臉與髮：圓眼睛，瀏海蓋到眉毛，一顆門牙剛換。
+- 衣著：深藍厚外套，圍巾繞三圈，兩隻手套不同色。
+- 隨身物：兩盞燈、一疊寫滿理由的紙。
+- 姿態與脾氣：停不下腳，會把話說一半換一個說法。
+- 關係：爸爸會睡在小門旁邊的房間。
+- 立繪：需要，四種表情（平常、害怕、驚訝、高興）。
+- 地圖：`duty-boy`，現用 `boy`，應改成抱兩盞燈、圍巾繞很多圈的男孩。
+- 外觀：`a nervous 10-year-old medieval boy, round eyes, fringe over his eyebrows, oversized dark blue coat, long scarf wrapped three times, mismatched mittens, holding two lanterns, storybook style`
+
+### 畢利的爸爸 `boy-father`
+三十六歲左右，男，1.75 公尺。出場：`q7-afraid-of-dark`。
+- 臉與髮：跟畢利一樣的圓眼睛，鬍子刮得乾淨。
+- 衣著：棕色工作外套。
+- 隨身物：肩膀上一床摺好的棉被。
+- 姿態與脾氣：話少，站得遠遠的等。
+- 關係：畢利的爸爸。
+- 立繪：需要，一種表情（溫柔）。
+- 地圖：本批只在對話裡。
+- 外觀：`a quiet kind medieval father in his thirties, round eyes, clean-shaven, brown work coat, folded quilt on his shoulder, storybook style`
+
+### 明天值日的太太 `next-aunt`
+四十五歲左右，女。出場：`q7-afraid-of-dark`。
+- 臉與髮：紅臉頰，頭髮隨便夾起來。
+- 衣著：圍裙沒有脫就來了。
+- 隨身物：一串鑰匙。
+- 姿態與脾氣：說話快，一直想到家裡的鍋子。
+- 關係：二月十二日值日。
+- 立繪：可沿用一般婦人立繪。
+- 地圖：本批只在對話裡。
+- 外觀：`a brisk rosy-cheeked medieval housewife in her forties, apron still on, ring of keys, storybook style`
+
+### 送雞湯的阿姨 `late-aunt`
+三十歲左右，女。家裡有剛出生的孩子。出場：`q7-kober-sleeps`。
+- 臉與髮：黑眼圈，頭髮鬆了一邊。
+- 衣著：淡黃上衣，圍裙。
+- 隨身物：一鍋用圍裙包著的雞湯。
+- 姿態與脾氣：容易哭，也容易笑。
+- 關係：麵包店隔壁。
+- 立繪：可沿用一般婦人立繪。
+- 地圖：本批只在對話裡。
+- 外觀：`a tired warm young medieval mother with dark circles under her eyes, loose hair, pale yellow blouse, pot of soup wrapped in her apron, storybook style`
+
+### 背著長箱子的先生 `box-man`
+三十五歲左右，男，1.74 公尺。出場：`q7-pear-refugee`；`q7-barrel-hoop` 只提到。
+- 臉與髮：瘦，眼睛有血絲，三天沒刮鬍子。
+- 衣著：灰色旅行外衣。
+- 隨身物：又窄又長的木箱，裡面是刻著身高的門框。
+- 姿態與脾氣：氣沖沖，累了才坐得下來。
+- 關係：`box-girl` 的爸爸。
+- 立繪：需要，三種表情（生氣、難過、溫柔）。
+- 地圖：本批只在對話裡。
+- 外觀：`a worn-out angry medieval father in his mid-thirties, bloodshot eyes, three-day stubble, grey travel coat, long narrow wooden case on his back, storybook style`
+
+### 門框家的女孩 `box-girl`
+### 背箱子那家的女孩（門框家的女孩） `box-girl`
+六歲，女（在 `q7-barrel-hoop` 裡只有卡片上的名字）。出場：`q7-pear-refugee`、`q7-barrel-hoop`。
+- 臉與髮：圓臉，兩條短辮子。
+- 衣著：過大的褐色外套。
+- 隨身物：小布包。
+- 姿態與脾氣：問題很多，跟樹說話。
+- 關係：`box-man` 的女兒。
+- 立繪：需要，兩種表情（平常、難過）。
+- 地圖：本批只在對話裡。
+- 外觀：`a curious 6-year-old medieval girl, round face, two short braids, oversized brown coat, sitting on a cloth bundle, storybook style`
+
+### 打鐵的師傅 `hoop-smith`
+五十歲上下，男。大風以後第四十一年路過長明城。出場：`q7-barrel-hoop`。
+- 臉與髮：光頭，鬍子編成一條。
+- 衣著：燒出小洞的皮圍裙。
+- 隨身物：一把鋸子、一壺水。
+- 姿態與脾氣：說話實在，先說做不到的。
+- 關係：沒有。
+- 立繪：可沿用鐵匠立繪。
+- 地圖：本批只在對話裡。
+- 外觀：`a bald 50-year-old blacksmith, braided beard, leather apron with tiny burn holes, metal saw, storybook style`
+
+### 不認識的小孩 `small-kid`
+六、七歲，男。大風以後第四十九年。出場：`q7-barrel-hoop`。
+- 臉與髮：缺門牙，頭髮翹。
+- 衣著：短袖麻布衣。
+- 隨身物：沒有。
+- 姿態與脾氣：什麼都想拉拉看。
+- 關係：沒有人知道他是哪一家的。
+- 立繪：可沿用一般男孩。
+- 地圖：本批只在對話裡。
+- 外觀：`a small curious boy of six, missing front teeth, messy hair, short linen shirt, storybook style`
+
+### 抱嬰兒的媽媽 `tent-mother`
+二十八歲左右，女。出場：`q7-dog-roll`。
+- 臉與髮：疲倦，頭髮用布條綁起來。
+- 衣著：淺褐長裙。
+- 隨身物：一個睡著的嬰兒。
+- 姿態與脾氣：說話壓低聲音。
+- 關係：棚子在狗睡的角落旁邊。
+- 立繪：需要，兩種表情（平常、生氣）。
+- 地圖：本批只在對話裡。
+- 外觀：`a tired young medieval mother, hair tied with a cloth strip, light brown dress, sleeping baby in her arms, storybook style`
+
+### 沒有聲音的老先生 `hoarse-man`
+七十歲上下，男。嗓子啞了，叫不出狗的名字。出場：`q7-dog-roll`。
+- 臉與髮：長鬍子，眼睛很亮。
+- 衣著：厚披肩。
+- 隨身物：一條斷掉的繩子、一張摺得很小的紙條。
+- 姿態與脾氣：用拍手和紙條說話。
+- 關係：狗名叫「回來」。
+- 立繪：需要，兩種表情（平常、溫柔）。
+- 地圖：本批只在對話裡。
+- 外觀：`an elderly man who has lost his voice, long beard, bright eyes, thick shawl, empty dog leash, storybook style`
+
+### 走散的小男孩 `lost-boy`
+五歲，男，小名湯匙。出場：`q7-three-lulus`。
+- 臉與髮：圓臉，哭過。
+- 衣著：藍外套，左膝蓋破一個洞。
+- 隨身物：半片捏碎的餅乾。
+- 姿態與脾氣：不肯說自己的名字。
+- 關係：本名多多，修屋頂的漢克的兒子。
+- 立繪：需要，三種表情（難過、驚訝、高興）。
+- 地圖：本批只在對話裡。
+- 外觀：`a lost 5-year-old boy, tear-stained round face, blue jacket, hole in left knee, clutching a small pillow, storybook style`
+
+### 賣釦子的露露 `button-lulu`
+三十四歲，女。出場：`q7-three-lulus`。
+- 臉與髮：尖臉，笑起來有酒窩。
+- 衣著：外套上縫滿不同的釦子。
+- 隨身物：一盒釦子。
+- 姿態與脾氣：說話快。
+- 關係：跟露露同名。
+- 立繪：需要，兩種表情（平常、高興）。
+- 地圖：本批只在對話裡。
+- 外觀：`a 34-year-old button seller, dimples, coat covered in mismatched buttons, wooden button box, storybook style`
+
+### 織圍巾的露露 `scarf-lulu`
+十五歲，女。左手有月亮形的疤。出場：`q7-three-lulus`。
+- 臉與髮：雀斑，長辮子。
+- 衣著：紅圍巾。
+- 隨身物：兩枝棒針。
+- 姿態與脾氣：害羞，唱歌的時候不害羞。
+- 關係：湯匙要找的露露姊姊。
+- 立繪：需要，三種表情（平常、驚訝、溫柔）。
+- 地圖：本批只在對話裡。
+- 外觀：`a shy 15-year-old girl, freckles, long braid, bright red scarf, knitting needles, small crescent scar on her left hand, storybook style`
+
+### 第四個漢克 `fourth-hank`
+三十八歲左右，男。皮皮的爸爸，認錯了孩子。出場：`q7-three-lulus`。
+- 臉與髮：粗眉，滿頭汗。
+- 衣著：藍灰工作服。
+- 隨身物：兒子的小鞋子。
+- 姿態與脾氣：急，話說不完整。
+- 關係：不是湯匙的爸爸；他自己的兒子叫皮皮，最後找到了。
+- 立繪：需要，兩種表情（難過、高興）。
+- 地圖：本批只在對話裡。
+- 外觀：`a frantic medieval father in his late thirties, thick eyebrows, sweating, blue-grey work clothes, holding one tiny shoe, storybook style`
+
+### 演影子的阿公 `shadow-grandpa`
+七十多歲，男。會用手和皮影在白布上演戲。出場：`q7-white-sheet`。
+- 臉與髮：瘦長臉，手指很長。
+- 衣著：黑布衣。
+- 隨身物：一個扁木箱，裡面是皮影。
+- 姿態與脾氣：白天話少，布後面話很多。
+- 關係：沒有。
+- 立繪：需要，兩種表情（平常、高興）。
+- 地圖：本批只在對話裡。
+- 外觀：`an elderly shadow puppeteer, long thin face, long fingers, black cotton jacket, flat wooden case with leather puppets, storybook style`
+
+### 修屋頂的漢克 `spoon-hank`
+三十六歲上下，男，1.74 公尺。走散的小男孩（湯匙，本名多多）的爸爸。去過井邊四次，每次都剛好走掉。出場：`q7-three-lulus`。
+- 臉與髮：圓臉，跟兒子一樣的圓眼睛，下巴有灰。
+- 衣著：褐色工作服，膝蓋有皮墊，腰上插一把木槌。
+- 隨身物：一支小孩用的木湯匙。
+- 姿態與脾氣：話不多，先蹲下來才說話。
+- 關係：多多的爸爸。跟掌鐘人漢克、第四個漢克都不是同一個人。
+- 立繪：需要，兩種表情（難過、溫柔）。
+- 地圖：本批只在對話裡。
+- 外觀：`a gentle medieval roof mender in his mid-thirties, round face and round eyes, dust on his chin, brown work clothes with leather knee pads, wooden mallet at his belt, holding a small wooden child's spoon, storybook style`
+
+### 抱鍋子的太太 `pot-wife`
+四十歲上下，女，1.60 公尺。半夜被白床單嚇醒的人。出場：`q7-white-sheet`，只在證詞紙條和插圖裡。
+- 臉與髮：圓臉，睡帽歪一邊。
+- 衣著：米白睡袍，外面披一件灰毛線披肩。
+- 隨身物：一個鍋子，裡面三顆洋蔥。
+- 姿態與脾氣：說得很肯定，說完自己回頭看一下。
+- 關係：跟另外三個人住同一條巷子的棚子。
+- 立繪：可共用一般居民立繪。
+- 地圖：本批只在紙條裡。
+- 外觀：`a startled round-faced medieval woman of forty, crooked nightcap, cream nightgown, grey knitted shawl, hugging a cooking pot with three onions inside, storybook style`
+
+### 賣麵的先生 `noodle-man`
+四十五歲上下，男，1.70 公尺。「我沒有說三層樓，我說很高。」出場：`q7-white-sheet`，只在證詞紙條和插圖裡。跟灰渡的大叔（`noodle-uncle`）不是同一個人。
+- 臉與髮：瘦臉，頭髮睡得翹起來。
+- 衣著：條紋睡衣，圍裙綁在外面。
+- 隨身物：一根桿麵棍。
+- 姿態與脾氣：喜歡更正別人。
+- 關係：同一條巷子的棚子。
+- 立繪：可共用一般居民立繪。
+- 地圖：本批只在紙條裡。
+- 外觀：`a thin medieval noodle seller of forty-five in striped nightclothes with an apron tied over them, hair sticking up, holding a rolling pin, storybook style`
+
+### 半夜綁辮子的女孩 `alley-girl`
+十歲上下，女，1.34 公尺。「我沒有說它在跑，是我自己在跑。」出場：`q7-white-sheet`，只在證詞紙條和插圖裡。跟學徒庭綁辮子的女孩（`braid-girl`）不是同一個人。
+- 臉與髮：眼睛睜得很大，辮子散了一半。
+- 衣著：白睡衣，外套只穿一隻袖子。
+- 隨身物：手上拿著一條紅髮帶。
+- 姿態與脾氣：跑得快，老實。
+- 關係：同一條巷子的棚子。
+- 立繪：可共用一般孩子立繪。
+- 地圖：本批只在紙條裡。
+- 外觀：`a wide-eyed medieval girl of ten in a white nightgown, one braid half undone, coat hanging from one arm, red hair ribbon in her hand, storybook style`
+
+### 穿睡衣的大叔 `pajama-man`
+五十歲上下，男，1.82 公尺。「來了，不就是進城了嗎？」出場：`q7-white-sheet`，只在證詞紙條和插圖裡。
+- 臉與髮：大圓臉，鬍子壓扁一邊。
+- 衣著：太短的藍睡衣，光腳。
+- 隨身物：一個枕頭。
+- 姿態與脾氣：個子最大，躲在最後面。
+- 關係：同一條巷子的棚子。
+- 立繪：可共用一般居民立繪。
+- 地圖：本批只在紙條裡。
+- 外觀：`a big round-faced medieval man of fifty in blue nightclothes that are too short, barefoot, moustache flattened on one side, hugging a pillow, storybook style`
+
+### 磨刀的葛瑞（就是葛瑞） `grinder-grey`
+`q7-white-sheet` 裡大家這樣叫他。已經有圖，不必另畫。
+
+### 箍桶的葛萊（就是木桶匠葛萊） `gray`
+`q7-eleven-bowls` 裡大家這樣叫他。長相見前面的 `gray`。
+
+### 養鵝的杜恩（就是杜恩） `duen`
+`q7-dog-roll`、`q7-kober-sleeps` 裡大家這樣叫他，帶著四百隻鵝。長相見前面的 `duen`。
+
+### 貼花的師傅 `roof-man`
+五十八歲左右，男。用碎碗片在屋脊上貼花的人。出場：`q7-cracked-pot`。
+- 臉與髮：瘦，瞇著一隻眼看東西。
+- 衣著：灰布衣，膝蓋兩塊厚補丁。
+- 隨身物：小鐵鉗、一布袋碎碗片。
+- 姿態與脾氣：慢，先看再動手。
+- 關係：沒有。
+- 立繪：需要，兩種表情（平常、溫柔）。
+- 地圖：本批只在對話裡。
+- 外觀：`a lean 58-year-old roof ornament craftsman, one eye squinting, grey cotton clothes with padded knee patches, small iron nippers, bag of broken porcelain pieces, storybook style`
+
+### 排第一個的先生 `loud-man`
+四十歲左右，男。出場：`q7-cracked-pot`。
+- 臉與髮：方臉，嗓門大。
+- 衣著：厚外套。
+- 隨身物：一個空碗。
+- 姿態與脾氣：餓了脾氣就不好，忙起來就忘記了。
+- 關係：沒有。
+- 立繪：可沿用一般居民立繪。
+- 地圖：本批只在對話裡。
+- 外觀：`a hungry impatient medieval man of forty, square face, thick coat, empty bowl, storybook style`
+
+### 畫地圖的男孩 `chalk-boy`
+### 跳地圖的孩子（畫地圖的男孩和朋友） `chalk-boy`
+十二歲，男，1.48 公尺。在廣場的石板地上畫全國地圖，規則都是他訂的。出場：`q7-jump-map`。
+- 臉與髮：窄臉，黑色短髮，鼻子上一道白粉筆。
+- 衣著：灰藍短外套，膝蓋和手肘都是粉筆灰。
+- 隨身物：一截粉筆，斷掉的都收在口袋裡。
+- 姿態與脾氣：吵規則吵得很認真，被說動的時候會先停一下再改。
+- 關係：旅店的女孩、校場的男孩是他在廣場上認識的朋友。
+- 立繪：需要，三種表情（平常、生氣、難過）。
+- 地圖：`chalk-kids`，現用 `boy`，應改成蹲在粉筆格子旁邊的三個孩子。
+- 外觀：`a serious 12-year-old medieval boy, narrow face, short black hair, chalk mark on his nose, grey-blue short jacket with chalk dust on knees and elbows, holding a piece of chalk, storybook style`
+
+### 旅店的女孩 `inn-girl`
+十歲，女，1.38 公尺。家裡開旅店，最知道外地人會在哪裡迷路。出場：`q7-jump-map`。
+- 臉與髮：心形臉，栗色頭髮在兩邊各紮一個小髻。
+- 衣著：淺綠裙子，圍裙口袋裝著鑰匙。
+- 隨身物：一塊擦粉筆的溼布。
+- 姿態與脾氣：眼睛尖，專挑別人沒說清楚的地方。
+- 關係：畫地圖的男孩的朋友。
+- 立繪：需要，兩種表情（平常、高興）。
+- 地圖：本批只在對話裡。
+- 外觀：`a sharp-eyed 10-year-old innkeeper's daughter, heart-shaped face, chestnut hair in two small buns, light green dress, apron with keys in the pocket, damp cloth in hand, storybook style`
+
+### 校場的男孩 `drill-boy`
+九歲，男，1.30 公尺。在騎士校場旁邊長大，相信旗子和風向。出場：`q7-jump-map`。
+- 臉與髮：國字臉，剪得很短的金褐色頭髮，一隻耳朵比較招風。
+- 衣著：改小的士兵背心，腰帶多繞一圈。
+- 隨身物：一根綁著布條的木棍，用來看風向。
+- 姿態與脾氣：站得很直，愛舉手。
+- 關係：畫地圖的男孩的朋友。
+- 立繪：需要，兩種表情（平常、驚訝）。
+- 地圖：本批只在對話裡。
+- 外觀：`a 9-year-old boy from a medieval drill yard, square face, cropped golden-brown hair, cut-down soldier's vest with a belt wrapped twice, stick with a cloth strip tied on top, storybook style`
+
+### 排隊的阿姨 `chalk-aunt`
+四十歲上下，女，1.62 公尺。替兒子排隊，排到最後自己跳了起來。出場：`q7-jump-map`。
+- 臉與髮：寬臉，褐色頭髮用木夾子夾著。
+- 衣著：暗紅長裙，下襬為了跳格子用一隻手提著。
+- 隨身物：一個空籃子。
+- 姿態與脾氣：嘴巴說不好意思，腳已經站上去了。
+- 關係：進城兩天，常迷路，靠麵包的味道認路。
+- 立繪：需要，兩種表情（平常、高興）。
+- 地圖：本批只在對話裡。
+- 外觀：`a cheerful medieval woman of forty, broad face, brown hair held with a wooden clip, dark red dress with the hem lifted in one hand, empty basket, storybook style`
+
+### 發棚位的阿姨 `tent-aunt`
+五十歲上下，女，1.58 公尺。只在旁白裡出現，不用畫立繪。出場：`q7-pear-refugee`。
+- 臉與髮：短脖子，灰褐色頭髮塞進頭巾。
+- 衣著：灰外套，袖子綁著布條。
+- 隨身物：一把木尺、一疊棚位的牌子。
+- 姿態與脾氣：話少，量得很準，看到了不一定說。
+- 關係：在東門裡面替進城的人分棚位。
+- 立繪：不用。
+- 地圖：不上地圖。
+- 外觀：`a quiet practical medieval woman of fifty, grey headscarf, grey coat with a cloth band on the sleeve, wooden ruler and a stack of small wooden tags, storybook style`
+
+### 賣起司的先生 `cheese-man`
+四十五歲左右，男。從牧場那邊來的，帶一塊放了三年的起司逃難。出場：`q7-twelve-thousand`。
+- 臉與髮：紅臉，兩撇翹鬍子。
+- 衣著：草帽，寬大的麻布上衣。
+- 隨身物：油布包著的一塊大起司。
+- 姿態與脾氣：很以起司為榮，別人往後退他也不介意。
+- 關係：太太不肯讓起司睡進棚子。
+- 立繪：可沿用一般居民立繪。
+- 地圖：本批只在對話裡。
+- 外觀：`a red-faced 45-year-old cheese seller with a curled moustache, straw hat, loose linen shirt, holding a large round old cheese in oilcloth, storybook style`
+
+### 排隊裝水的男孩 `kettle-boy`
+八歲左右，男。出場：`q7-twelve-thousand`。
+- 臉與髮：憋得很急的臉。
+- 衣著：短外套。
+- 隨身物：一個大水壺。
+- 姿態與脾氣：站不住。
+- 關係：沒有。
+- 立繪：可沿用一般男孩。
+- 地圖：本批只在對話裡。
+- 外觀：`an 8-year-old boy hopping from foot to foot, short jacket, big kettle, storybook style`
+
+## 國一支線的新人物：長明塔前七條
+
+### 奧拉夫 `olaf`
+〈喬依學打鐵，媽媽不說話〉。長明城的鐵匠，喬依晚上在他的打鐵舖幫忙。二十二歲開店，三十年前跟喬依的外公買了風箱。五十二歲，男，1.82 公尺。
+- 臉與髮：灰褐色短髮，短鬍子，左邊眉毛少了半條
+- 衣著：皮圍裙，捲起來的粗布袖子，額頭上推著一副銅框厚玻璃的護目罩
+- 隨身物：鐵夾子，常常忘在圍裙口袋裡
+- 姿態與脾氣：手大得像鍋蓋；心軟，不肯承認，說不過人的時候看自己的鞋子
+- 關係：從前收過兩個徒弟，大的在銅鍋鎮開店，每年寄一個鍋子來
+- 立繪：需要，三種表情（平常、難過、高興）
+- 地圖：現用 `smith`，應改成推著護目罩、手特別大的鐵匠
+- 外觀：`a broad blacksmith of fifty-two with very large hands, short grey-brown hair and beard, half of his left eyebrow missing, brass-framed goggles pushed up on his forehead, leather apron, iron tongs in the apron pocket, embarrassed look`
+
+### 蘿塔 `lotta`
+〈一百二十八張紙都抄錯〉。大街上的藥鋪老闆，去年才從姑婆手上接下來。三十四歲，女，1.62 公尺。只有說話，沒有站在地圖上。
+- 臉與髮：圓臉，淺褐色頭髮綁成一個低低的髻
+- 衣著：綠圍裙，口袋裝著紙包和小秤
+- 姿態與脾氣：熱心，做事很快，出了錯自己一家一家去問
+- 關係：姑婆搬到鹽田鎮跟兒子住，只在信裡出現
+- 外觀：`a warm round-faced herb shop owner of thirty-four, light brown hair in a low bun, green apron with paper packets and a small hand scale in the pocket, worried but kind`
+
+### 柯林 `wynn`
+〈一百二十八張紙都抄錯〉。二月才來抄寫房的學徒，字很漂亮。英文名 Wynn。十三歲，男，1.55 公尺。只有說話，沒有站在地圖上。
+- 臉與髮：黑色直髮剪得很整齊，臉白，一緊張就更白
+- 衣著：學徒袍，扣子全部扣好
+- 姿態與脾氣：站得很直，手貼著袍子；怕出錯，做事很認真
+- 外觀：`a neat pale thirteen-year-old apprentice boy, straight black hair cut evenly, tidy apprentice robe buttoned to the top, standing very straight, hands flat at his sides`
+
+### 賣馬鞍的 `saddler`
+〈喬依學打鐵，媽媽不說話〉。來買二十個鉤子的客人。四十八歲，男，1.72 公尺。只有一句話，沒有站在地圖上，不用畫立繪。
+- 臉與髮：紅鼻子，鬍子兩邊翹
+- 衣著：棕色皮背心
+- 外觀：`a proud saddle maker of forty-eight, red nose, turned-up moustache, brown leather vest`
+
+## 國一支線的新人物：長明塔後九條
+
+### 奈達 `wash-nelda`
+四十八歲，女，1.60 公尺。替人洗衣服的太太，有一隻鵝一直跟著她。出場：`q7-goose-in-line`。
+- 臉與髮：方圓臉，臉頰晒得有點紅，褐色頭髮用灰布包起來，幾根掉在額頭上。
+- 衣著：灰布長裙（兩條一模一樣），白圍裙，木底鞋。
+- 隨身物：一個裝滿白被單的大籃子。
+- 姿態與脾氣：走路快，手一直在動，愛抱怨，抱怨完還是把事情做完。
+- 關係：不養鵝，也沒有餵過牠。
+- 立繪：需要，三種表情（平常、生氣、溫柔）。
+- 地圖：現用 `woman`，應改成包灰頭巾、抱洗衣籃的太太。
+- 外觀：`a brisk 48-year-old medieval washerwoman, square round face with sun-reddened cheeks, brown hair under a grey headcloth, plain grey wool skirt, white apron, wooden clogs, a big basket of white sheets on her hip, storybook style`
+
+### 潔西 `jessie`
+十三歲，女，1.52 公尺。小布的同班同學，就是主線〈黑板上那個錯字〉裡綁兩條辮子、騎過小龍脖子的那個女孩，這裡第一次有名字、有對白。原本借用書塔最小的學徒莉亞，莉亞才七歲，不合，已經換掉。名字和代號查過 npc-list、各批 npc 檔、劇本，都沒有重複。出場：`q7-swallow-notice`、`q7-comma-test`。
+- 臉與髮：鵝蛋臉，額頭很高，黑褐色頭髮分成兩條長辮子，辮尾綁深綠色布條。
+- 衣著：學徒庭的灰袍子，袖口乾淨，腰上掛一個放筆的小布袋。
+- 隨身物：一本筆記，重點都畫了線。
+- 姿態與脾氣：坐得很正，動作快，說話直；想事情的時候咬指甲；做錯了會自己先舉手。
+- 關係：小布、皮普、佩里的朋友；爸爸在意她的分數。
+- 立繪：需要，四種表情（平常、不服氣、難過、笑）。
+- 地圖：本批不單獨站在地圖上。
+- 外觀：`a bright serious 13-year-old medieval schoolgirl, oval face with a high forehead, two long dark brown braids tied with deep green cloth, neat grey apprentice robe, a small pen pouch at her belt, a notebook hugged to her chest, storybook style`
+
+### 養鵝的阿公 `goose-keeper`
+七十歲，男，1.62 公尺。城西鵝舍的主人。出場：`q7-goose-in-line`。
+- 臉與髮：長臉，白眉毛很長，頭頂沒有頭髮。
+- 衣著：黃褐色舊外套，高筒靴，衣服上黏著羽毛。
+- 隨身物：一根彎頭長棍。
+- 姿態與脾氣：說話慢，叫得出每一隻鵝。
+- 關係：來排隊的鵝是他養的。
+- 立繪：需要，兩種表情（平常、溫柔）。
+- 地圖：本批不單獨站在地圖上。
+- 外觀：`a slow gentle 70-year-old medieval goose keeper, long face, bald head, very long white eyebrows, old tan coat with small feathers stuck to it, tall boots, a crooked wooden staff, storybook style`
+
+### 班吉 `benji`
+十歲，男，1.36 公尺。對面賣掃帚人家的小兒子，跟爸爸學點街燈。出場：`q7-second-lamplighter`。
+- 臉與髮：尖下巴，淺褐色頭髮剪得很短，有一撮翹起來。
+- 衣著：米色襯衫，兩隻袖子都整整齊齊捲三摺；後半段多一件太長的舊圍裙，前面有一大塊油漬。
+- 隨身物：短一點的點燈長桿、一把小剪刀。
+- 姿態與脾氣：坐不住，會頂嘴，記性好。
+- 關係：哥哥在主角六歲那年替發燒的爸爸點過燈。
+- 立繪：需要，三種表情（平常、委屈、專心）。
+- 地圖：現用 `boy`，應改成捲袖子、抱短桿的小男孩。
+- 外觀：`a restless 10-year-old medieval boy, pointed chin, short light brown hair with one tuft sticking up, cream shirt with sleeves neatly rolled three times, an oversized oil-stained apron tied twice around him, holding a short lamplighter pole, storybook style`
+
+### 哈維船長（就是船長） `captain`
+`q7-five-sorries`。已經有圖。這一篇坐在抄寫房太小的椅子上，穿舊大衣，兩個很深的口袋，腳邊都是揉掉的紙。
+
+### 來排隊的鵝 `queue-goose`
+一隻白鵝，0.7 公尺，站得很直，脖子伸得長長的。不會說人話，只會叫兩聲。出場：`q7-goose-in-line`。跟石磨鎮的伯爵夫人不是同一隻。
+- 地圖：現用 `npc-goose`，可以沿用，不急著畫；故事後的水盆旁邊有牠的白羽毛。
+- 外觀：`a very upright white goose standing in a queue, long neck stretched up, orange bill, one loose white feather, storybook style`

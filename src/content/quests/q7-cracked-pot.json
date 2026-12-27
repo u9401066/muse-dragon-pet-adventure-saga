@@ -1,0 +1,744 @@
+{
+ "questId": "q7-cracked-pot",
+ "title": "十口鍋壞了一口",
+ "grade": 7,
+ "curriculum": [
+  "數 A-7-4",
+  "數 A-7-3"
+ ],
+ "thread": "daily",
+ "remark": {
+  "title": "屋頂上的破碗",
+  "kind": "word",
+  "text": "臺灣老廟的屋頂上，有鳥、有花、有騎馬的人，走近看，全是一小片一小片的碗，這門手藝叫「剪黏」。師傅先用鐵絲和灰泥做出樣子，再拿鉗子把碗片剪成需要的形狀，趁灰泥還沒有乾，一片一片插上去，鳥的羽毛就是這樣排出來的。從前材料少，大家會把家裡打破的碗盤留下來，交給師傅用。看到碎碗不要用手撿，請大人戴手套來收。",
+  "sketch": [
+   "破碗片",
+   "鉗子剪小",
+   "趁灰泥還溼",
+   "一片一片貼"
+  ],
+  "sources": [
+   "https://epub.nmns.edu.tw/k202511-1/",
+   "https://web.arte.gov.tw/architecture/04-6.html"
+  ]
+ },
+ "status": "published",
+ "zone": "tower-square",
+ "giver": "soup-line",
+ "note": "八月三十日下午，一口大鍋裂了，是你弄裂的。剩下九口，一樣是一萬兩千碗粥，天黑以前要全部煮完。",
+ "needs": [
+  "done:m7-empty-seat"
+ ],
+ "cast": {
+  "bart": "巴特",
+  "rose": "蘿絲",
+  "grain-measure-blank": "石斗",
+  "grain-measure-restored": "石斗",
+  "mira": "米菈",
+  "roof-man": "貼花的師傅",
+  "loud-man": "排第一個的先生",
+  "dragon": "小龍"
+ },
+ "solo": true,
+ "beats": [
+  {
+   "object": "soup-line",
+   "at": "a01",
+   "until": "b01",
+   "objective": "八月三十日下午，巴特在鍋子旁邊忙不過來。去幫他洗鍋子"
+  },
+  {
+   "object": "stone-measure",
+   "at": "b01",
+   "until": "c01",
+   "objective": "後面的隊伍吵起來了，有人說粥不夠，石斗在發抖。快過去看看"
+  },
+  {
+   "object": "soup-line",
+   "at": "c01",
+   "until": "d01",
+   "objective": "第一輪的火點不旺，風一直從東邊灌進來。回爐子那裡想辦法"
+  },
+  {
+   "object": "cracked-pot",
+   "at": "d01",
+   "objective": "飯吃完了。矮牆那邊有人在敲敲打打，去看看那個撿碎碗的人在做什麼"
+  }
+ ],
+ "adds": [
+  {
+   "id": "cracked-pot",
+   "kind": "clue",
+   "sprite": "detail-pot-beans",
+   "name": "倒扣的裂鍋",
+   "at": [
+    6,
+    16
+   ],
+   "talk": [
+    "一口大黑鍋倒扣在矮牆邊，鍋底一道長長的裂縫。牆頭用破掉的碗片貼出一朵花，花瓣有藍的，有白的，還有一片印著半隻魚。"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "object": "cracked-pot",
+   "ending": "meal-drum",
+   "talk": [
+    "裂鍋倒扣在牆邊，旁邊綁著一支木湯勺。要開飯的時候，孩子們敲三下，全廣場都聽得見。沒有要開飯的時候也有人敲，巴特說，他已經被騙了四次。"
+   ]
+  },
+  {
+   "object": "cracked-pot",
+   "ending": "wind-pot",
+   "talk": [
+    "裂鍋倒扣在爐子的東邊，替火擋風，鍋底暖暖的，上面睡著一隻貓。吃過飯，爐火熄了，就輪到孩子敲，貓會先站起來讓位子。"
+   ]
+  },
+  {
+   "object": "soup-line",
+   "talk": [
+    "鍋子旁邊多了一塊牌子，字有一點歪：「鍋子還燙，不要加冷水。等它涼。」底下是你寫的名字，巴特在旁邊畫了一顆蒜頭。"
+   ]
+  },
+  {
+   "object": "stone-measure",
+   "talk": [
+    "「我沒有歪。」石斗說，「滿斗，刮平，分毫不差。今天早上有一粒麥子站在我的邊邊上，我叫它下來。」"
+   ]
+  }
+ ],
+ "nodes": {
+  "a01": {
+   "type": "narration",
+   "text": "八月三十日下午一點，第八天。早上的粥分完了，十口大鍋一口一口刮乾淨，等著煮晚上那一頓。巴特一個人又搬柴又搬水，圍裙溼了半件。你說要幫忙，他很高興，指著最邊邊那口說，那口最大，麻煩你沖一沖。",
+   "en": "It's one o'clock on the eighth day. The morning meal is over, and ten huge pots are waiting for the evening. You offer to help, so Bart asks you to rinse the biggest one.",
+   "listen": "rinse",
+   "next": "a02"
+  },
+  "a02": {
+   "type": "line",
+   "speaker": "bart",
+   "text": "火我剛剛才熄。你等——",
+   "en": "I've only just put out the fire. Wait a—",
+   "listen": "wait",
+   "next": "a03"
+  },
+  "a03": {
+   "type": "narration",
+   "text": "你沒有聽見後面那個字。一大桶冰涼的井水，嘩的一聲倒進去。先是一大團白白的蒸氣衝上來，然後你聽到一個聲音，很脆，很長，像冬天的湖面裂開。巴特抓住你的後領，把你整個人往後拖了三步。",
+   "en": "You don't hear the last word. You pour in a bucket of cold water. White steam shoots up, and then there's a long, sharp crack. Bart pulls you back by your collar.",
+   "listen": "steam",
+   "next": "a04"
+  },
+  "a04": {
+   "type": "line",
+   "speaker": "bart",
+   "text": "手！手給我看！燙到沒有？……紅了一塊。去那邊，沖水，一直沖，數到九百才可以回來。鍋子不會跑，手先。",
+   "en": "Your hands! Are you burned? It's a little red. Go and hold it under cool water, and count to nine hundred. The pot can wait.",
+   "listen": "burned",
+   "next": "a05"
+  },
+  "a05": {
+   "type": "narration",
+   "text": "你站在水桶旁邊，讓涼水一直從手背流過去，數到九百，紅的地方不痛了，也沒有起泡。你走回來，鍋子的水已經流光了。巴特把鍋子側過來，鍋底一道裂縫，從這一邊到那一邊，太陽從縫裡透進來，細細的一條，很亮。",
+   "en": "You let the cool water run until it stops hurting. When you come back, all the water has run out of the pot. Bart tips it on its side. There's a long crack across the bottom, and the sun shines through it.",
+   "listen": "shines",
+   "next": "a06"
+  },
+  "a06": {
+   "type": "line",
+   "speaker": "dragon",
+   "text": "可以拿來煮湯給地上喝。",
+   "en": "We can still make soup for the ground.",
+   "listen": "ground",
+   "next": "a07"
+  },
+  "a07": {
+   "type": "choice",
+   "prompt": "巴特蹲在鍋子前面，沒有說話。",
+   "options": [
+    {
+     "text": "「是我弄的。對不起。」",
+     "next": "a08"
+    },
+    {
+     "text": "「……它是不是早就有裂縫了？」",
+     "next": "a09"
+    }
+   ]
+  },
+  "a08": {
+   "type": "line",
+   "speaker": "bart",
+   "text": "我知道，我就站在旁邊看。……我十六歲那年也裂過一口，我師傅的，他罵了我一個月。我那時候就想，以後我不要罵，我要叫他洗別的鍋子洗一輩子。",
+   "en": "I know, I was standing right here. I broke one myself when I was sixteen, and my master shouted at me for a month.",
+   "listen": "broke",
+   "next": "a11"
+  },
+  "a09": {
+   "type": "line",
+   "speaker": "bart",
+   "text": "沒有。它昨天好好的，今天早上也好好的。熱的鐵，碰到冷水，一下子縮起來，就裂了。我忘了先跟你說，算我一半。",
+   "en": "No, it was fine this morning. Hot iron shrinks when cold water hits it, and then it cracks. I should have told you first, so half of this is mine.",
+   "listen": "shrinks",
+   "next": "a10"
+  },
+  "a10": {
+   "type": "narration",
+   "text": "他說算他一半，你反而站不住了。你低頭看自己的鞋子，鞋尖溼溼的，都是那一桶水。你說，不是，是我沒有聽你講完就倒了。他嗯了一聲，把抹布丟給你一條。",
+   "en": "When he says that, you feel even worse. \"No,\" you say, \"I didn't listen to the end.\" He nods and throws you a cloth.",
+   "listen": "listen",
+   "next": "a11"
+  },
+  "a11": {
+   "type": "line",
+   "speaker": "rose",
+   "text": "等一下再難過。一萬兩千個人，天黑以前要吃到。天黑了風更大，爐火點不住，排隊的人也看不到路。十口鍋剛剛好，九口怎麼辦？",
+   "en": "You can be sad later. Twelve thousand people must eat before dark. Ten pots were just enough. So what do we do with nine?",
+   "listen": "later",
+   "next": "a12"
+  },
+  "a12": {
+   "type": "line",
+   "speaker": "bart",
+   "text": "我有簿子。每一次煮多少，燒多少，我都有寫。……我寫得有一點亂。",
+   "en": "I have a notebook. I write everything down. It's a little messy.",
+   "listen": "everything",
+   "next": "a13"
+  },
+  "a13": {
+   "type": "passage",
+   "title": "巴特的鍋子簿",
+   "hand": "page",
+   "text": "二十六日　晚上\n人還沒有到齊。只開大鍋三口、小鍋四口，煮一輪，盛出一千五百碗。蘿絲說我鹽放太多，我說是她的眼淚掉進去。她說她沒有哭，是洋蔥。那天來喝粥的，有一個走了四天的老先生，他喝完把碗翻過來給我看，一粒都沒有剩，我就又給他一碗。\n\n二十九日　晚上\n十口全開，大鍋六口、小鍋四口。煮一輪，盛出兩千四百碗。連煮五輪，一萬兩千碗，一碗沒有多，一碗沒有少。我站在那裡看著空鍋子，差一點哭出來。這次真的是我。小龍問我為什麼不留一碗給自己，我說我聞飽了，牠說聞不會飽，牠試過。\n\n記住\n一輪大約一個鐘頭。風大的時候火往旁邊跑，水一直不滾，要更久。沒有風的那天，五十分鐘就好了。\n大鍋煮一鍋要四捆柴。小鍋煮一鍋要三捆。小鍋不省柴，它只是搬起來省力氣。\n柴每天早上送一次，一頓飯一百八十捆。東邊的樹林不能去了，不會再多。\n鍋子要刷，不可以用沙子，會刮壞。洗好要倒過來放，不然半夜會有小孩爬進去睡。\n\n給以後的我：不要在肚子餓的時候記帳。二十七日那一頁有油，看不清楚了。",
+   "glossary": [
+    {
+     "word": "一輪",
+     "meaning": "每一口鍋都煮好一次，盛完，算一輪。"
+    }
+   ],
+   "questions": [
+    {
+     "id": "q7-cracked-pot-a13-1",
+     "level": "infer",
+     "prompt": "從二十六日和二十九日的紀錄，可以算出大鍋、小鍋一次各煮幾碗？",
+     "choices": [
+      "大鍋四百碗，小鍋七十五碗",
+      "大鍋兩百五十碗，小鍋兩百二十五碗",
+      "大鍋三百碗，小鍋一百五十碗",
+      "大鍋三百五十碗，小鍋一百一十碗"
+     ],
+     "answer": 2,
+     "explanation": "兩天的小鍋一樣是四口，大鍋多了三口，就多了九百碗，所以大鍋一口三百碗。三口大鍋九百碗，剩下六百碗是四口小鍋煮的，一口一百五十碗。"
+    },
+    {
+     "id": "q7-cracked-pot-a13-2",
+     "level": "infer",
+     "prompt": "剩下五口大鍋、四口小鍋，如果全部一起煮，要煮幾輪才會有一萬兩千碗？",
+     "choices": [
+      "五輪不夠，要煮到第六輪才會夠",
+      "五輪剛剛好，因為小鍋可以補上來",
+      "五輪不夠，要煮到第八輪才會夠",
+      "六輪不夠，要煮到第七輪才會夠"
+     ],
+     "answer": 0,
+     "explanation": "五口大鍋一千五百碗，四口小鍋六百碗，一輪兩千一百碗。五輪一萬零五百碗，還差一千五百碗；六輪一萬兩千六百碗，夠了，還多六百碗。"
+    },
+    {
+     "id": "q7-cracked-pot-a13-3",
+     "level": "evaluate",
+     "prompt": "蘿絲說「那就九口全部煮六輪，多的當明天早餐」。照簿子上的紀錄，這個辦法哪裡行不通？",
+     "choices": [
+      "六輪煮出來的碗數，還是不到一萬兩千碗",
+      "小鍋一次只能煮一百五十碗，搬起來太重了",
+      "二十九日的晚上，他們一天最多只煮過五輪",
+      "柴一頓只有一百八十捆，九口煮六輪燒不夠"
+     ],
+     "answer": 3,
+     "explanation": "五口大鍋煮六輪是三十鍋，要一百二十捆；四口小鍋煮六輪是二十四鍋，要七十二捆，一共一百九十二捆，比一百八十捆多了十二捆。"
+    }
+   ],
+   "next": "a14"
+  },
+  "a14": {
+   "type": "narration",
+   "text": "所以有兩件事要同時對：碗數要剛好一萬兩千，柴要剛好一百八十。米菈不知道什麼時候擠進來了，她是托本的女兒，昨天就是她算出一個人六勺的。她拿樹枝在地上寫，大鍋煮幾鍋，小鍋煮幾鍋，兩個都不知道。",
+   "en": "So two things must be right at the same time, the bowls and the firewood. Mira squeezes in between you. She draws on the ground with a stick.",
+   "listen": "firewood",
+   "next": "a15"
+  },
+  "a15": {
+   "type": "line",
+   "speaker": "mira",
+   "text": "一個是三百，加一百五十，要一萬兩千。一個是四捆，加三捆，要一百八十。……你算上面，我算下面，看誰先撞在一起！",
+   "en": "Three hundred and one hundred and fifty make twelve thousand. Four and three make one hundred and eighty. You do the first line, and I'll do the second!",
+   "listen": "hundred",
+   "next": "a16"
+  },
+  "a16": {
+   "type": "choice",
+   "prompt": "你和她算到最後，地上只剩一種。大鍋煮幾鍋，小鍋煮幾鍋？",
+   "options": [
+    {
+     "text": "大鍋二十四鍋，小鍋三十二鍋",
+     "next": "a17"
+    },
+    {
+     "text": "大鍋三十鍋，小鍋二十鍋",
+     "next": "a20"
+    },
+    {
+     "text": "大鍋三十六鍋，小鍋十二鍋",
+     "next": "a18"
+    }
+   ]
+  },
+  "a17": {
+   "type": "line",
+   "speaker": "mira",
+   "text": "碗數是對的，一萬兩千。可是柴……九十六，加九十六，一百九十二。燒過頭了！",
+   "en": "The bowls are right. But the wood is... one hundred and ninety-two. That's too much!",
+   "listen": "much",
+   "next": "a19"
+  },
+  "a18": {
+   "type": "line",
+   "speaker": "mira",
+   "text": "柴剛好一百八十！可是碗……一萬零八百，加一千八百，多了六百碗。而且五口大鍋，三十六鍋要煮到第八輪，天都黑了！",
+   "en": "The wood is right! But that makes six hundred bowls too many. And we'd still be cooking long after dark!",
+   "listen": "dark",
+   "next": "a19"
+  },
+  "a19": {
+   "type": "narration",
+   "text": "你把那一行用鞋底抹掉，重新寫。小鍋每多煮兩鍋，大鍋就少煮一鍋，碗數才不會變。你一組一組往下試，試到大鍋三十，小鍋二十，上面是一萬兩千，下面是一百二十加六十，一百八十。",
+   "en": "You rub the line out with your shoe and try again. At last you find it. Thirty big ones and twenty small ones make twelve thousand bowls, and they need one hundred and eighty bundles.",
+   "listen": "again",
+   "next": "a20"
+  },
+  "a20": {
+   "type": "line",
+   "speaker": "mira",
+   "text": "三十和二十！……等一下，大鍋三十鍋，小鍋二十鍋，這不是跟昨天一樣嗎？",
+   "en": "Thirty and twenty! Wait. Isn't that the same as yesterday?",
+   "listen": "same",
+   "next": "a21"
+  },
+  "a21": {
+   "type": "narration",
+   "text": "真的一樣。昨天六口大鍋，一口煮五鍋，也是三十鍋。今天少一口，它的那五鍋沒有不見，只是要分給別人。剩下的大鍋剛好五口，一口多煮一鍋就好了。你看著地上那幾個字，又看看裂掉的那口鍋。",
+   "en": "It really is. Yesterday six big pots cooked five times each. Now five pots must do the work of six. So every big pot cooks one more time, and that's all.",
+   "listen": "work",
+   "next": "a22"
+  },
+  "a22": {
+   "type": "line",
+   "speaker": "bart",
+   "text": "大鍋煮六輪，一輪一個鐘頭，現在兩點差十分……煮到快八點。六點半就天黑了。",
+   "en": "Six rounds, one hour each. It's ten to two now, so we'll finish near eight. It gets dark at half past six.",
+   "listen": "dark",
+   "next": "b01"
+  },
+  "b01": {
+   "type": "narration",
+   "text": "你們還在算，消息已經先跑出去了。一開始是「鍋子裂了一口」，傳到隊伍中間，變成「今天只有九成的人有得吃」。人往前面擠，碗撞著碗，有好幾個掉在地上破了。石斗站在麥袋旁邊，大家圍著牠，都伸出自己的碗。",
+   "en": "The news has already run ahead of you. People push forward, and bowls fall and break. Everyone crowds around the stone measure.",
+   "listen": "break",
+   "next": "b02"
+  },
+  "b02": {
+   "type": "line",
+   "speaker": "loud-man",
+   "text": "今天會少，對不對？那你先給我量！我家五個人，我這個碗比較大，你照我的碗量！",
+   "en": "There'll be less today, won't there? Then measure mine first! My bowl is bigger, so use my bowl!",
+   "listen": "first",
+   "next": "b03"
+  },
+  "b03": {
+   "type": "line",
+   "speaker": "grain-measure-blank",
+   "text": "不要拿碗跟我比！大的，小的，歪的，每一個都說自己才對！好啊，來啊，誰念得出我身上那幾個字，我就聽誰的！",
+   "en": "Don't tell me your bowl is right! They're all different! Who can read the words on my side? If you can, I'll listen to you!",
+   "listen": "read",
+   "next": "b04"
+  },
+  "b04": {
+   "type": "narration",
+   "text": "沒有人念得出來。那位先生湊過去看，說字太小了。石斗一氣，身上的鐵箍就鬆開，嘎嘎嘎地轉起來，把那幾個字轉成一條灰灰的線，麥粒像下雨一樣彈出來。大人把孩子抱起來往後退，巴特拉住一個還想伸手去抓牠的人。",
+   "en": "Nobody can. \"The words are too small,\" says the loud man. The measure gets so angry that it begins to spin. Grain flies out like rain, and the grown-ups step back with the children.",
+   "listen": "spin",
+   "next": "b05"
+  },
+  "b05": {
+   "type": "line",
+   "speaker": "dragon",
+   "text": "這是比賽嗎？我可以報名嗎？……啊，牠轉太快了，我只看到一個「斗」！",
+   "en": "Is this a contest? Can I play? Oh, it's too fast! I can only see one word!",
+   "listen": "contest",
+   "next": "b06"
+  },
+  "b06": {
+   "type": "line",
+   "speaker": "grain-measure-blank",
+   "text": "那個孩子！你認識我！你來！我不會轉慢一點等你，你要念就念對，一個字都不准少！",
+   "en": "You there, child! You know me! You try! I won't slow down for you, so read it right!",
+   "listen": "right",
+   "next": "b07"
+  },
+  "b07": {
+   "type": "battle",
+   "foe": "grain-measure",
+   "tune": {
+    "level": 7,
+    "share": 0.35
+   },
+   "next": "b08"
+  },
+  "b08": {
+   "type": "line",
+   "speaker": "grain-measure-restored",
+   "text": "滿斗，刮平，分毫不差。……我是一斗。昨天是一斗，今天是一斗。鍋子裂了，我也沒有變小。",
+   "en": "Full, flat, and never wrong. I'm one measure, yesterday and today. The pot is broken, but I haven't become smaller.",
+   "listen": "yesterday",
+   "next": "b09"
+  },
+  "b09": {
+   "type": "choice",
+   "prompt": "大家都在等。站到石斗旁邊，你要怎麼說？",
+   "options": [
+    {
+     "text": "「鍋子是我弄裂的。粥不會少，會晚一點。」",
+     "next": "b10"
+    },
+    {
+     "text": "「一樣一萬兩千碗，一人一碗。算給你們看。」",
+     "next": "b11"
+    }
+   ]
+  },
+  "b10": {
+   "type": "narration",
+   "text": "你說得不大聲，可是前面幾排都聽到了。那位先生看看你發紅的手背，本來要說的話沒有說出來。後面有人問，晚多久？這個你還不知道。米菈就幫你回答，她說，看風。",
+   "en": "You don't say it loudly, but the front rows hear you. The man looks at your red hand and closes his mouth. \"How late?\" somebody asks. \"That depends on the wind,\" says Mira.",
+   "listen": "hand",
+   "next": "b12"
+  },
+  "b11": {
+   "type": "narration",
+   "text": "米菈把地上的字再寫一次，寫得很大。三十鍋，二十鍋，一萬兩千碗。有人蹲下來跟著算，算完，轉頭告訴後面的人，後面的人又告訴更後面的。這一次，傳到隊伍最尾巴的，還是一萬兩千。",
+   "en": "Mira writes it on the ground again in very large numbers. People check it and tell the ones behind them. This time, the number at the end of the line is still twelve thousand.",
+   "listen": "numbers",
+   "next": "b12"
+  },
+  "b12": {
+   "type": "line",
+   "speaker": "loud-man",
+   "text": "……我的碗摔破了。",
+   "en": "I've dropped my bowl.",
+   "listen": "dropped",
+   "next": "b13"
+  },
+  "b13": {
+   "type": "narration",
+   "text": "地上全是碎碗，蘿絲叫孩子們都站住，不要用手撿。她正要去拿掃把，有一個人已經蹲在那裡了。他戴著很厚的皮手套，把碎片一片一片撿進籃子，藍的放一邊，白的放一邊，撿得比挑豆子還仔細。",
+   "en": "The ground is covered with broken bowls. \"Children, don't touch them!\" Rose shouts. But a man in thick gloves is already there. He puts the blue pieces on one side and the white ones on the other.",
+   "listen": "touch",
+   "next": "c01"
+  },
+  "c01": {
+   "type": "narration",
+   "text": "兩點鐘，第一輪下鍋。風從東邊灌進來，火苗全部往西倒，鍋子只熱半邊，巴特拿自己的背去擋，擋得到一口，擋不到九口。照這樣燒，一輪不要說一個鐘頭，一個鐘頭又一刻都不會滾。",
+   "en": "The first round begins at two o'clock. The wind blows the flames flat, so only half of each pot gets hot. Bart uses his own back to stop the wind, but he has only one back.",
+   "listen": "flames",
+   "next": "c02"
+  },
+  "c02": {
+   "type": "line",
+   "speaker": "bart",
+   "text": "木板會燒起來。溼棉被？沒有了，全部有人在蓋。要一個不怕火，又很大的東西……",
+   "en": "Wood would burn. We need something big that isn't afraid of fire...",
+   "listen": "afraid",
+   "next": "c03"
+  },
+  "c03": {
+   "type": "choice",
+   "prompt": "你們兩個一起轉頭，看著牆邊那個東西。",
+   "options": [
+    {
+     "text": "裂掉的鍋",
+     "next": "c06"
+    },
+    {
+     "text": "小龍",
+     "next": "c04"
+    }
+   ]
+  },
+  "c04": {
+   "type": "line",
+   "speaker": "dragon",
+   "text": "我可以！我不怕火！……可是我要站六輪嗎？中間可以去喝粥嗎？可以坐下嗎？",
+   "en": "I can do it! Fire doesn't scare me! But do I have to stand here for six rounds? Can I sit down?",
+   "listen": "scare",
+   "next": "c05"
+  },
+  "c05": {
+   "type": "narration",
+   "text": "牠真的站過去了，把翅膀張開，火一下子就直了起來。站了不到一刻鐘，牠的翅膀開始抖，眼睛一直往湯勺那邊看。你忽然看見牠後面，靠著牆，還有一個跟牠一樣寬，不用吃東西，也不會累的。",
+   "en": "It spreads its wings, and the flames stand up. But soon the wings begin to shake. Then you notice something behind it. It's just as wide, and it never gets tired.",
+   "listen": "wings",
+   "next": "c06"
+  },
+  "c06": {
+   "type": "narration",
+   "text": "裂鍋已經涼透了。七個大人把它抬起來，側著立在爐子的東邊，用石頭頂住。風撞在鐵上，嗡的一聲，從兩邊繞過去。鍋子底下的火直直地站起來，由橘色變成黃色。沒有多久，第一口鍋的邊邊開始冒小泡了。",
+   "en": "Seven grown-ups stand the cracked pot on its side against the wind. The wind hits the iron and goes around it. The flames stand up straight, and small bubbles begin to rise.",
+   "listen": "around",
+   "next": "c07"
+  },
+  "c07": {
+   "type": "line",
+   "speaker": "mira",
+   "text": "五十分鐘！簿子上說，沒有風的那天，五十分鐘！六輪，三百分鐘……五個鐘頭。兩點加五個鐘頭，七點。還是太晚。",
+   "en": "Fifty minutes! Six rounds make three hundred minutes. That's five hours, so we'll finish at seven. It's still too late.",
+   "listen": "late",
+   "next": "c08"
+  },
+  "c08": {
+   "type": "line",
+   "speaker": "rose",
+   "text": "誰說每一輪都要從冷水開始？盛粥的時候，爐子裡的炭還紅紅的，白白燒掉多可惜。拿桶子裝下一輪的水，先放上去溫。",
+   "en": "Why should we start with cold water every time? The coals are still red when we serve. Let them warm the water for the next round.",
+   "listen": "cold",
+   "next": "c09"
+  },
+  "c09": {
+   "type": "narration",
+   "text": "她說得很快，手已經在動了。用溫水下鍋，不用多燒一根柴，後面幾輪，一輪四十分鐘就好。第一輪五十分鐘，後面五輪，兩百分鐘，加起來四個鐘頭又十分鐘。你在地上寫，兩點，加四點十分，六點十分。天黑是六點半。",
+   "en": "With warm water, the other rounds take only forty minutes. The first takes fifty, and then come five more. Two o'clock plus four hours and ten minutes is ten past six.",
+   "listen": "minutes",
+   "next": "c10"
+  },
+  "c10": {
+   "type": "line",
+   "speaker": "bart",
+   "text": "那就不要站著看！加水！劈柴！……你，不要碰熱鍋子！",
+   "en": "Then don't just stand there! Water! Wood! And you, stay away from the hot pots!",
+   "listen": "stand",
+   "next": "c11"
+  },
+  "c11": {
+   "type": "narration",
+   "text": "整個下午，沒有人坐下來過。你負責在繩子外面跑，哪一口滾了，哪一口空了，跑去喊給下一個人聽。第三輪的時候你的腳已經沒有感覺。第五輪，小鍋全部煮完。第六輪，大家不說話了，全部看著太陽，看它一點一點靠近屋頂。",
+   "en": "Nobody sits down all afternoon. You run between the pots and shout which ones are ready. In the sixth round, everybody is quiet. They're watching the sun.",
+   "listen": "ready",
+   "next": "c12"
+  },
+  "c12": {
+   "type": "line",
+   "speaker": "rose",
+   "text": "最後一鍋，起來了！",
+   "en": "The last pot is done!",
+   "listen": "last",
+   "next": "c13"
+  },
+  "c13": {
+   "type": "narration",
+   "text": "太陽還剩一根手指那麼高。盛到最後面，一萬兩千碗，石斗在旁邊一直數，數完，牠把自己的邊刮平，說，分毫不差。那位先生排在後面，手上捧的是一個借來的頭盔，他把粥喝得很乾淨，還給人家以前，自己拿去洗了。",
+   "en": "The sun is one finger above the roofs. Twelve thousand bowls, and the stone measure has counted every one. The loud man eats from a borrowed helmet, and he washes it before he gives it back.",
+   "listen": "finger",
+   "next": "d01"
+  },
+  "d01": {
+   "type": "narration",
+   "text": "矮牆邊點著一盞燈。撿碎碗的人把一籃碎片倒在布上，用一把鉗子，喀，喀，剪成一小片一小片。牆頭抹了一條溼溼的灰泥，他趁著還沒有乾，把碎片一片一片按進去。蘿絲手上端著一碗粥站在旁邊，忘了給他。",
+   "en": "A lamp stands by the low wall. The man cuts the broken pieces with pliers and presses them into wet plaster. Rose has brought him a bowl of porridge, but she forgets to give it to him.",
+   "listen": "plaster",
+   "next": "d02"
+  },
+  "d02": {
+   "type": "passage",
+   "title": "貼花的師傅說，你寫",
+   "hand": "page",
+   "text": "我是修屋頂的。我們那邊的房子，屋脊上都要有一點東西，有鳥，有花，有一條魚。遠遠看，你以為是畫的，爬上去看，全部是碗。\n沒有人會為了貼一隻鳥，去打破一個好碗。都是家裡摔破的，捨不得丟，放在門口一個籃子裡，等我來。我一到，太太們就拿出來，跟我說這個是哪一年摔的，誰摔的，那天在吵什麼。吵架的事都過去很久了，她們還是講得很生氣，講完自己又笑。我一邊聽一邊剪，剪好了，大概也聽完了。\n所以我認得每一家的屋頂。那隻鳥的翅膀，是他們結婚那年的盤子。魚的眼睛，是小兒子第一次自己拿碗，拿到門口。有一家什麼都沒有摔過，太太很不好意思，我就把隔壁多出來的藍色分他們一點。\n碗片是彎的，彎的剛好。羽毛也是彎的，花瓣也是彎的。平的反而不好用。\n剪的時候要戴手套，邊邊要磨過，小孩要貼，貼我磨好的。\n\n我這次逃難，只帶了這把鉗子。\n白過去以後，那些屋頂還在不在，我不知道。我在這裡坐了四天，不知道要做什麼。今天下午你們那邊乒乒乓乓，我跑過去，一看，地上這麼多。\n\n有人問我，那口鍋可不可以補。鐵的，我不會補。可是我看它倒在那裡，擋了一個下午的風，我想，它現在也沒有在等人家補它。",
+   "glossary": [
+    {
+     "word": "屋脊",
+     "meaning": "屋頂最高的那一條線。"
+    },
+    {
+     "word": "乒乒乓乓",
+     "meaning": "東西一直撞來撞去的聲音。"
+    }
+   ],
+   "questions": [
+    {
+     "id": "q7-cracked-pot-d02-1",
+     "level": "infer",
+     "prompt": "師傅說他「認得每一家的屋頂」。照文章看，他是怎麼認得的？",
+     "choices": [
+      "每一家的屋頂，都由他一個人從頭蓋到好",
+      "屋頂上的碎片是哪裡來的，他聽人家講過",
+      "每一家的門口，都放著一個不一樣的籃子",
+      "每一家的鳥和魚，他都故意做得不一樣大"
+     ],
+     "answer": 1,
+     "explanation": "太太們拿出破碗，會告訴他是哪一年、誰摔的、那天的事。翅膀是結婚的盤子，眼睛是小兒子摔的碗，他記住的是碎片後面的事情。"
+    },
+    {
+     "id": "q7-cracked-pot-d02-2",
+     "level": "interpret",
+     "prompt": "「它現在也沒有在等人家補它」，師傅說這一句，他是怎麼看那口裂鍋的？",
+     "choices": [
+      "它裂得太厲害了，再補也沒有辦法煮東西",
+      "它是鐵做的，所以不能貼在屋頂上面當花",
+      "它倒在牆邊沒有人理，他覺得有一點可憐",
+      "它不能煮東西了，可是已經在做別的事情"
+     ],
+     "answer": 3,
+     "explanation": "他前面說鍋子擋了一個下午的風。補好是讓它回去煮粥，可是它現在已經有用處了，就像摔破的碗到了屋頂上，也不是在等人補回一個碗。"
+    },
+    {
+     "id": "q7-cracked-pot-d02-3",
+     "level": "evaluate",
+     "prompt": "想一想今天下午的事，也想一想簿子裡寫的。哪一件，最像師傅處理破碗的方法？",
+     "choices": [
+      "簿子上寫著，洗鍋子不可以用沙子，會把鍋刮壞",
+      "簿子二十七日那一頁沾到油，已經看不清楚了",
+      "蘿絲盛粥的時候，用爐子剩下的紅炭溫下一鍋的水",
+      "二十六日人還沒有到齊，先不把十口鍋全部開"
+     ],
+     "answer": 2,
+     "explanation": "師傅把摔破的碗拿去做另外一種用處，不讓它閒著。下午蘿絲看到爐子裡燒剩的炭，也替它找到另外一件事做。其他三件都沒有換用處。"
+    }
+   ],
+   "next": "d03"
+  },
+  "d03": {
+   "type": "line",
+   "speaker": "roof-man",
+   "text": "你們這裡，有什麼想貼的？碎片只夠一朵，不要太大。",
+   "en": "What would you like here? I have enough for one flower, and not a very big one.",
+   "listen": "like",
+   "next": "d04"
+  },
+  "d04": {
+   "type": "line",
+   "speaker": "dragon",
+   "text": "貼我！",
+   "en": "Make it me!",
+   "listen": "me",
+   "next": "d05"
+  },
+  "d05": {
+   "type": "narration",
+   "text": "他真的考慮了一下，用手量了量碎片，說龍的尾巴不夠長，下次。最後貼的是一朵花，五片花瓣，三片藍的，兩片白的。有一片上面印著半隻魚，那位先生說，那是他的碗，他小時候都要把粥喝完，才看得到那隻魚。",
+   "en": "He measures the pieces and says there isn't enough for a tail. So he makes a flower. One petal has half a fish on it. \"That's my bowl,\" says the loud man. \"I had to finish my porridge to see that fish.\"",
+   "listen": "tail",
+   "next": "d06"
+  },
+  "d06": {
+   "type": "narration",
+   "text": "花貼好了，大家才想起那口鍋。它已經涼了，倒扣在牆邊。有一個小孩拿湯勺敲了一下，咚——聲音又低又長，連塔上的燕子都飛出來看。他又敲一下。後面馬上排了七個小孩。",
+   "en": "The pot lies upside down by the wall, and it's cool now. A child hits it with a ladle. Bong! The sound is long and deep. Seven more children get in line at once.",
+   "listen": "ladle",
+   "next": "d07"
+  },
+  "d07": {
+   "type": "choice",
+   "prompt": "巴特轉頭問你，鍋子是你弄裂的，你說要怎麼用？",
+   "options": [
+    {
+     "text": "「當鼓。開飯以前敲三下，大家就知道了。」",
+     "next": "d08",
+     "effects": [
+      {
+       "kind": "flag",
+       "flag": "q7-pot-drum"
+      }
+     ]
+    },
+    {
+     "text": "「煮飯的時候給它擋風，吃完飯再給小孩敲。」",
+     "next": "d09",
+     "effects": [
+      {
+       "kind": "flag",
+       "flag": "q7-pot-wind"
+      }
+     ]
+    }
+   ]
+  },
+  "d08": {
+   "type": "narration",
+   "text": "第一次試敲，三下敲完，廣場上的人一半站了起來，手上都拿著碗。巴特趕快跑出去揮手，喊說沒有沒有，今天沒有了，只是練習。大家坐回去的時候，有人小聲地說，再練習一次也可以啦。",
+   "en": "They try it. After three beats, half of the square stands up with bowls in their hands. \"No, no!\" shouts Bart. \"It was only practice!\"",
+   "listen": "bowls",
+   "next": "d10"
+  },
+  "d09": {
+   "type": "line",
+   "speaker": "bart",
+   "text": "好，它早上上班，晚上去玩。比我還好命。",
+   "en": "Good. It works in the day and plays in the evening. It has a better life than I do.",
+   "listen": "evening",
+   "next": "d10"
+  },
+  "d10": {
+   "type": "narration",
+   "text": "天黑以後，塔門那邊有人換班。盔甲太大、肩膀墊了布的那個人走過來，把你的手翻過來，對著燈看了看，又翻回去，替你把袖子捲高一格，不讓它磨到。她喝了半碗粥，又走回門裡去了。",
+   "en": "After dark, someone in armor that's too big comes over from the tower. She holds your hand up to the lamp and folds your sleeve back, away from the red spot. Then she goes back to the door.",
+   "listen": "folds",
+   "next": "d11"
+  },
+  "d11": {
+   "type": "narration",
+   "text": "收工以前，你跟巴特要了一塊木板，蹲在爐子旁邊寫字。寫到「冷水」兩個字，你停下來，看了看手背，那塊紅的已經快要看不見了。巴特經過，低頭看了一眼，說「等」那個字要寫大一點。",
+   "en": "Before you go to bed, you paint a sign for the kitchen. Bart looks at it over your shoulder. \"Make the word 'wait' bigger,\" he says.",
+   "listen": "paint",
+   "next": "d12"
+  },
+  "d12": {
+   "type": "branch",
+   "if": {
+    "flag": "q7-pot-drum"
+   },
+   "then": "d13",
+   "else": "d14"
+  },
+  "d13": {
+   "type": "ending",
+   "endingId": "meal-drum",
+   "title": "敲三下就開飯",
+   "entry": "我沒有聽巴特說完，把冷水倒進熱鍋子，鍋子就裂了。剩下九口鍋，柴也只有一百八十捆，我和米菈算出來，大鍋一口多煮一鍋就好。裂鍋立起來擋風，六點十分全部煮完。現在它是鼓，敲三下就開飯，沒有要開飯也有人敲。",
+   "rewards": [
+    {
+     "kind": "coins",
+     "amount": 25
+    },
+    {
+     "kind": "item",
+     "id": "soup-jar"
+    }
+   ]
+  },
+  "d14": {
+   "type": "ending",
+   "endingId": "wind-pot",
+   "title": "早上上班，晚上去玩",
+   "entry": "巴特說那口裂鍋比他好命，早上替爐子擋風，晚上給小孩敲。它會裂，是因為我把冷水倒進去，沒有聽完他說的那個「等」字。少了一口鍋，柴也不會多，米菈和我在地上算了好幾次，太陽下山以前，一萬兩千碗還是全部盛完了。",
+   "rewards": [
+    {
+     "kind": "coins",
+     "amount": 25
+    },
+    {
+     "kind": "item",
+     "id": "soup-jar"
+    }
+   ]
+  }
+ }
+}

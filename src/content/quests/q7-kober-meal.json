@@ -1,0 +1,460 @@
+{
+  "questId": "q7-kober-meal",
+  "title": "寇爾忘了排自己吃飯",
+  "curriculum": [
+    "綜 輔 Dc-IV-2",
+    "數 A-7-4",
+    "數 A-7-5"
+  ],
+  "grade": 7,
+  "thread": "daily",
+  "status": "published",
+  "zone": "everlight-tower",
+  "giver": "蘿絲",
+  "note": "寇爾排的班表，人人都有人來換。蘿絲算麵包帳的時候發現，有一個人十天沒有坐下來吃過飯，名字不在表上。",
+  "needs": [
+    "done:m7-house-to-house"
+  ],
+  "cast": {
+    "kober": "寇爾",
+    "rose": "蘿絲",
+    "bran": "布蘭",
+    "dragon": "小龍",
+    "gate-gargoyle-restored": "石像鬼"
+  },
+  "beats": [
+    {
+      "object": "bread-shop7",
+      "at": "a01",
+      "until": "b01",
+      "objective": "五月二十二日早上，蘿絲在麵包店門口罵一塊麵包。過去看看怎麼了"
+    },
+    {
+      "object": "kober-tower",
+      "at": "b01",
+      "until": "c01",
+      "objective": "下午，寇爾在貼新的班表。去跟他對一對人數，不要一開始就說蘿絲的事"
+    },
+    {
+      "object": "kober-tower",
+      "at": "c01",
+      "objective": "二十三日夜裡，換班的鐘響了，塔門那邊卻沒有人下來。去看看"
+    }
+  ],
+  "changes": [
+    {
+      "object": "kober-tower",
+      "ending": "kober-asked",
+      "talk": [
+        "「第一行，寇爾，吃飯，布蘭來換。」他念給你聽，「我昨天坐了一刻鐘。椅子是硬的。湯是熱的。」",
+        "「布蘭來換我，我從前會說，等一下。」寇爾說，「今天我沒有說。我說，好。說完，不知道要往哪裡走，就走去麵包店了。」"
+      ]
+    },
+    {
+      "object": "kober-tower",
+      "ending": "kober-found",
+      "talk": [
+        "「有人在我的表上多寫了一行。」寇爾說，「字是你的，尾巴往上翹。我沒有擦。我用尺把它畫直了。」",
+        "「布蘭來換我，我從前會說，等一下。」寇爾說，「今天我沒有說。我說，好。說完，不知道要往哪裡走，就走去麵包店了。」"
+      ]
+    },
+    {
+      "object": "bread-shop7",
+      "talk": [
+        "窗臺上有一個盤子，倒扣著一個碗，碗上寫著「寇爾，坐下才可以打開」。字是蘿絲寫的，寫得很大。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "做四個小時，要休息半小時",
+    "kind": "life",
+    "text": "寇爾的班表，兩個鐘頭換一次，卻忘了給自己吃飯的時間。臺灣的《勞動基準法》第三十五條，寫的就是這件事：連續工作四個小時，至少要有三十分鐘的休息。有些工作是輪班的，或是不能停下來的，像醫院、火車站，老闆可以把休息排在別的時間，可是不能說太忙，就當作沒有。會寫成法律，是因為做事認真的人，最容易跟寇爾一樣，把別人都排好了，只漏掉自己。你家要是有人上夜班，或是假日也要工作，可以問問他，今天那三十分鐘，是坐著吃的，還是站著吃的。要是站著，先幫他拉一張椅子。",
+    "sketch": [
+      "四個小時",
+      "休息三十分鐘",
+      "坐下來吃"
+    ],
+    "sources": [
+      "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030001&flno=35",
+      "https://www.legis-pedia.com/QA/question/1022"
+    ]
+  },
+  "startNode": "a01",
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "五月二十二日早上，麵包店的門口傳來篤、篤、篤的聲音。蘿絲拿著一塊麵包在敲窗臺，敲得灰都掉下來了，麵包一點事也沒有。她旁邊還有一排，大小都一樣，從左邊到右邊，一塊比一塊硬。",
+      "en": "On the morning of May twenty-second, Rose is knocking on the windowsill with a piece of bread. The bread wins. There are nine more beside it.",
+      "listen": "knocking",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "rose",
+      "text": "十塊！我在塔門邊的窗臺上找到的，排得整整齊齊。你猜是誰放的？",
+      "en": "Ten of them! I found them by the tower door, in a neat row. Guess who put them there.",
+      "listen": "row",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "她說一天給寇爾送一塊，熱的，切開夾了起司。寇爾每次都說謝謝，放在窗臺上，說等一下。她把帳簿從圍裙裡抽出來，啪地打開，說她本來只是要算麵粉，算著算著，就不想算麵粉了。",
+      "en": "Every day she gives Cole a warm one with cheese in it. Every day he says thank you, and puts it on the windowsill, and says, in a minute.",
+      "listen": "minute",
+      "next": "p1"
+    },
+    "p1": {
+      "type": "passage",
+      "title": "蘿絲的麵包帳",
+      "text": "（只抄寇爾的這一格。日期是五月。）\n\n十二日　給寇爾一塊，夾起司。他說等一下。我說涼了不好吃，他說好。\n十三日　一塊。他站著咬了兩口，有人來問路，他放下來，指完路，就忘了。\n十四日　一塊。下雨，他把傘給換班的人，自己站在外面。我說你進來吃，他說裡面看不到門。我說門又不會跑，他說門不會跑，人會來。\n十五日　一塊。托本來找他，兩個人說話說到中午。托本吃了兩碗，他一碗也沒有。\n十六日　一塊。他說謝謝，還問我手上的燙傷好了沒有。他都記得別人的事。\n十七日　一塊。今天也沒有看到他坐下。我從開門看到關門。\n十八日　一塊，加蛋。他把蛋給了守夜班的小伙子，說年輕人會餓。\n十九日　一塊。我問他，你今天吃了什麼？他想了一下，說，有吃。我問，吃什麼？他說，昨天那個。\n二十日　一塊。小龍說牠看見寇爾喝了一碗湯，站著喝的，喝的時候眼睛還在看門。\n二十一日　一塊。他瘦了。皮帶多打了一個洞，是用釘子打的，打歪了。我問他是不是瘦了，他說是皮帶變長了。\n\n【帳】\n十天，十塊，不收錢。\n其他守門的人，每天來店裡坐一刻鐘，吃完才走，桌子我都留著。他們說是寇爾排的，誰幾點吃，表上都有寫。\n所以他不是不會排。\n\n（我在石磨鎮的時候，也這樣。店裡的人都吃了，我站著撿麵包邊吃。我阿嬤罵過我。）",
+      "questions": [
+        {
+          "id": "q7-kober-meal-p1-1",
+          "level": "infer",
+          "prompt": "蘿絲寫「所以他不是不會排」，她真正要說的是什麼？",
+          "choices": [
+            "寇爾排的時間不對，害大家都在同一個時候擠進店裡",
+            "寇爾會替每個人排吃飯的時間，卻沒有排自己的",
+            "寇爾其實是故意不吃，想要讓蘿絲多送他幾塊",
+            "寇爾排得太辛苦了，應該換布蘭來做才對"
+          ],
+          "answer": 1,
+          "explanation": "別人幾點吃，表上都寫得很清楚，桌子也有人留。能把那麼多人排好，就不是不會。前面十天的紀錄，全部都在說，只有他一個人沒有。"
+        },
+        {
+          "id": "q7-kober-meal-p1-2",
+          "level": "interpret",
+          "prompt": "十九日那段對話，寇爾說「有吃」，又說「昨天那個」。這兩句放在一起，聽得出什麼？",
+          "choices": [
+            "他記性很好，連昨天吃什麼都說得出來",
+            "他覺得昨天的比較好吃，想再吃一次",
+            "他不想騙人，可是也不想讓人擔心他",
+            "他生氣蘿絲管太多，所以不肯好好回答"
+          ],
+          "answer": 2,
+          "explanation": "他先說「有吃」，是想讓蘿絲放心。再問下去，他又沒有辦法編，只好說是昨天的。說得愈老實，聽的人反而愈擔心。"
+        },
+        {
+          "id": "q7-kober-meal-p1-3",
+          "level": "infer",
+          "prompt": "最後括號裡的那幾句，跟前面的帳沒有關係。蘿絲為什麼要寫？",
+          "choices": [
+            "她想起阿嬤，順便把從前的店也記一筆",
+            "她要證明石磨鎮的麵包，也有人不吃",
+            "她怕別人以為，她的麵包只送給寇爾",
+            "她自己也會這樣，所以看得出寇爾怎麼了"
+          ],
+          "answer": 3,
+          "explanation": "她從前也是讓別人都吃了，自己站著吃麵包邊。因為做過一樣的事，她一看就知道，這不是忘記一次兩次。"
+        }
+      ],
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "rose",
+      "text": "我去罵他，他會說好，好，好，然後明天又一塊。你去。你不要用罵的。",
+      "en": "If I shout at him, he'll say yes, yes, yes, and tomorrow there will be another one. You go. And don't shout.",
+      "listen": "shout",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "小龍聽到有十塊麵包沒有人要，馬上說牠可以幫忙。牠咬了一口最左邊那一塊，牙齒卡住了。蘿絲抓著麵包，你抓著小龍，兩個人往兩邊拉，拉到第三次，啵的一聲，牙齒還在，麵包也還在。",
+      "en": "The dragon bites the oldest one, and its teeth get stuck. Rose pulls the bread and you pull the dragon. Pop. The teeth are fine. So is the bread.",
+      "listen": "stuck",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "下午，寇爾踩在矮凳上，把新的班表貼到塔門邊的木板上。四個角都壓得很平，他退後三步看了看，又上去把右下角重壓一次。他看見你，先跟你點頭，再看一眼門，才從凳子上下來。",
+      "en": "In the afternoon Cole is putting up a new duty list. He presses down all four corners, steps back, and then presses one of them again.",
+      "listen": "corners",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "我先寫誰來換，再寫誰去守。沒有人會站到天亮。你要不要替我檢查？",
+      "en": "I write who comes to take over first, and then who stands guard. Nobody has to stand until morning. Would you check it for me?",
+      "listen": "guard",
+      "next": "p2"
+    },
+    "p2": {
+      "type": "passage",
+      "title": "塔門的班表",
+      "text": "（寇爾寫的。左邊寫來換的人，右邊寫去守的人。）\n\n【人】\n守塔門和三個城門口的，一共三十九個人。\n\n【怎麼分】\n白天人多，排大班。夜裡人少，排小班。不管大班小班，都要站在看得見燈的地方。換班的鐘，兩個鐘頭響一次。\n大班兩個，小班三個。\n一個大班，比一個小班多四個人。\n一個人只排一班，不可以連站兩班。連站兩班的人會說他不累，不要相信他。\n\n【規矩】\n一、換班的鐘響，來換的人要先到，站著的人才可以走。沒有人來，不要自己硬撐，搖鈴，我會去找。\n二、站著的人要是不肯走，來換的人就搬一張椅子給他坐，陪他坐到肯走。\n三、每一班中間，輪流去吃飯，一次兩個人，一刻鐘，要坐著吃。站著吃的不算。\n四、有人生病，在名字上面畫一個圈，下一班的人早到一點，廚房多留一碗熱的。不要問他是不是真的生病。真的生病的人，問了會難過，沒有生病的人，也是有什麼事說不出口。\n五、我每天都在。有事找我。\n\n【留給寫下一張表的人】\n從前我守過一個地方，說好三天，有人會來換我。我沒有問是誰，也沒有問他要是不來，怎麼辦。後來就很久。久到我忘了自己在等誰，也忘了我是可以走的。每天早上我都想，今天大概會來。\n所以這張表，每一格都寫了名字。你要是看見有一格是空的，不要貼出去。先去把那個人找出來。",
+      "questions": [
+        {
+          "id": "q7-kober-meal-p2-1",
+          "level": "infer",
+          "prompt": "把每一組數字代進「怎麼分」去算，哪一組全部加起來，最接近三十九個人？",
+          "choices": [
+            "大班九個，小班五個",
+            "大班十一個，小班七個",
+            "大班十二個，小班八個",
+            "大班十個，小班六個"
+          ],
+          "answer": 3,
+          "explanation": "四組都是大班多四個人，只看這一句分不出來，要把兩個大班和三個小班全部加起來。大班九、小班五是三十三個人，十一和七是四十三，十二和八是四十八，十和六是三十八。三十八最接近，可是還是差一個。"
+        },
+        {
+          "id": "q7-kober-meal-p2-2",
+          "level": "infer",
+          "prompt": "兩大班、三小班加起來，跟最上面寫的「三十九個人」差一個。多出來的那個人，最可能是誰？",
+          "choices": [
+            "寇爾自己，他算人數有算，分班卻沒有放進去",
+            "托本，他只是來找寇爾說話，不能算守門的人",
+            "布蘭，他坐在塔門口，所以不用排進任何一班",
+            "生病的人，名字上面畫了圈，就要從班上扣掉"
+          ],
+          "answer": 0,
+          "explanation": "第五條寫著「我每天都在」。寇爾沒有把自己當成別人，算總人數的時候有他，排誰來換的時候卻沒有他。這一個人不在任何一班，也就沒有人會來換他。"
+        },
+        {
+          "id": "q7-kober-meal-p2-3",
+          "level": "evaluate",
+          "prompt": "拿寇爾自己定的規矩來檢查，他最先違反的是哪一句？",
+          "choices": [
+            "第一條，因為換班的人都太早到，讓他很為難",
+            "第四條，因為他都會去問生病的人是不是真的",
+            "第三條和「連站兩班的人說不累，不要相信他」",
+            "第二條，因為他把椅子都搬給了別人去坐"
+          ],
+          "answer": 2,
+          "explanation": "他要別人坐著吃，自己站著咬兩口。他說連站兩班的人說不累，不要相信，自己卻從開門站到關門，還跟蘿絲說「有吃」。這些規矩都很好，他只是沒有想到自己也算在裡面。"
+        }
+      ],
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "你拿粉筆在石板地上算給他看。小班六個，大班十個，兩個大班二十，三個小班十八，三十八。寇爾點頭，說對。你指指紙上那個三十九。他又點頭，說也對。然後他站在那裡，看著地上，沒有再點頭。",
+      "en": "You work it out in chalk on the ground. Two big teams make twenty. Three small teams make eighteen. That's thirty-eight. But his list says thirty-nine.",
+      "listen": "chalk",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "我數錯了。……沒有。我每天數。……三十九。是誰沒有排到？",
+      "en": "I counted wrong. No. I count them every day. Thirty-nine. Who did I leave out?",
+      "listen": "leave",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "他真的急了。他把班表從頭念到尾，念一個名字，折一根手指頭，念完又抬頭去看門口、看樓梯、看井邊，好像那個人就站在哪裡，站了好幾天，沒有人去換。他說他最怕的就是這個。小龍在你後面，一直扯你的袖子。",
+      "en": "He reads all the names and counts on his fingers. He looks at the gate, the stairs and the well. Somebody has been standing out there for days, he says, and nobody has come.",
+      "listen": "fingers",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "choice",
+      "prompt": "寇爾問你：「你知道是誰嗎？」",
+      "options": [
+        {
+          "text": "直接問他：「那誰來換你？」",
+          "next": "b07a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-kober-asked"
+            }
+          ]
+        },
+        {
+          "text": "跟他說再找找看，等他走開，自己在表上補一行。",
+          "next": "b07b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-kober-found"
+            }
+          ]
+        }
+      ]
+    },
+    "b07a": {
+      "type": "narration",
+      "text": "他說，換我？他說得很慢，好像這兩個字是海語。他低頭找自己的靴子，好像要看看是誰站在上面。他說他每天都在啊。你說，對，那誰來換你？他把帽子拿下來，又戴回去，戴歪了。",
+      "en": "Take over from me, he says slowly, as if the words were in another language. He looks down at his boots. He takes off his hat and puts it on again, and now it's crooked.",
+      "listen": "language",
+      "next": "b08a"
+    },
+    "b08a": {
+      "type": "narration",
+      "text": "他沒有回答，也沒有生氣。他說他要想一下，讓他想到明天晚上。你走的時候，聽見他在後面小聲念，一個大班十個，一個小班六個，念完停一停，再念，誰來換我。",
+      "en": "He asks you for one day to think. When you walk away, you hear him behind you, saying it quietly. Who takes over from me?",
+      "listen": "quietly",
+      "next": "c01"
+    },
+    "b07b": {
+      "type": "narration",
+      "text": "他走去井邊找人了。你踩上矮凳，在最上面第一格的上頭，那條細細的空白裡，擠進一行字：寇爾，吃飯。字太擠了，尾巴翹起來。小龍幫你看著路，牠說他回來了，你跳下來，把鉛筆藏在背後。",
+      "en": "He goes to look by the well. You climb onto the stool and squeeze one more line in at the very top. Cole, eat. The dragon keeps watch.",
+      "listen": "squeeze",
+      "next": "b08b"
+    },
+    "b08b": {
+      "type": "narration",
+      "text": "寇爾回來，說井邊沒有人。他沒有抬頭看那張表，因為他早上已經檢查過了，四個角都很平。你們說明天再來。走到轉角你回頭看，他還站在那塊木板前面，背對著它，看著門。",
+      "en": "He comes back and says nobody is there. He doesn't look up at the list. He's standing with his back to it, watching the door.",
+      "listen": "watching",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "二十三日夜裡，換班的鐘響過了，你跟布蘭走到塔門邊。寇爾還站著。他旁邊多了一個影子，跟他一樣高，一樣直，兩隻石頭翅膀收在背後。布蘭要過去，牠就往旁邊一步，擋住。布蘭換一邊，牠也換一邊。",
+      "en": "On the night of the twenty-third, the bell has rung, but Cole is still standing. Beside him stands something as tall and as straight as he is, with two stone wings.",
+      "listen": "wings",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "bran",
+      "text": "我來換班的！是我！……牠不讓我過去。寇爾，你叫牠讓一讓啊。",
+      "en": "I'm here to take over! It's me! It won't let me through. Cole, tell it to move.",
+      "listen": "through",
+      "next": "t1"
+    },
+    "t1": {
+      "type": "tale",
+      "title": "跟他學的石像鬼",
+      "text": "「牠十天前來的，天黑才來，天亮就回城牆上去。」寇爾說，「牆上有一段在修，晚上牠找不到門，在街上走來走去，問人家城門在哪裡。我說，不然你先站這裡。」\n\n「牠本來會讓路嗎？」你問。\n\n「會。剛來的時候會。」寇爾說，「牠看我怎麼做，就怎麼做。我站，牠站。有人問路，我指左邊，牠也指左邊。我說等一下，牠也說等一下。」\n\n「等一下。」石像鬼說。牠的聲音像石磨在轉。\n\n布蘭把手上的晚餐舉高給牠看，一碗湯，一塊麵包，還冒著煙。他說這是給寇爾的，你讓我過去，他就可以吃了。石像鬼低頭看那碗湯。牠伸出一隻爪子，很有禮貌地把碗推了回去，推得很慢，湯一滴也沒有灑。\n\n「等一下。」牠又說。\n\n那個動作你看過。寇爾把蛋讓給年輕人，把傘讓給換班的人，手也是這樣推出去的，掌心朝外，手指併攏。寇爾也看見了。他站在石像鬼旁邊，兩個影子疊在一起，都是直的。\n\n「牠幾天沒有休息了？」你問。\n\n「牠是石頭。」寇爾說。\n\n「你呢？」小龍問。\n\n沒有人說話。風把班表的一個角吹起來，啪，啪，打在木板上。寇爾伸手要去壓，手伸到一半，晃了一下。布蘭急著往前走，石像鬼張開翅膀，把門整個擋住了。牠的胸口有一行字，前面幾個還在，後面的磨平了，填了灰。牠低著頭，自己也在找，手指在胸口摸來摸去，找不到就更用力地站好。\n\n「牠忘了自己是誰。」寇爾說，「牠只記得要站著。」\n\n他說完，自己聽了一遍，轉過頭來看你。\n\n「你去叫牠。」他說，「拜託你。我叫過了，牠都說等一下。」",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "你把布蘭的提燈接過來，照著石像鬼胸口那一行字。你從前叫過牠的名字，牠一定聽得見，只是夜裡站得太直，耳朵也站硬了。牠低下頭，爪子往地上一插，石板裂了一條縫。不准過，牠說。等一下。",
+      "en": "You hold the lamp up to the words on its chest. You've called this name before. It lowers its head and pushes its claws into the stone. Wait, it says.",
+      "listen": "claws",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "choice",
+      "prompt": "寇爾扶著牆，布蘭端著湯。誰來喚名？",
+      "options": [
+        {
+          "text": "你站到牠面前，現在就喚牠的名字。",
+          "next": "c05"
+        },
+        {
+          "text": "先請寇爾坐下，跟他一起念，念給牠聽。",
+          "next": "c06b"
+        }
+      ]
+    },
+    "c05": {
+      "type": "battle",
+      "foe": "gate-gargoyle",
+      "tune": {
+        "level": 7
+      },
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "石像鬼的翅膀慢慢收了起來，灰從字縫裡掉下去，一行字都看得見了：守此門者不眠不休。牠自己念了一次。念完，牠看看門，看看湯，再看看寇爾，從頭看到腳，看得很仔細，好像第一次看見他是什麼做的。",
+      "en": "The stone wings fold up, and now you can read every word. The one who guards this gate never sleeps and never rests. Then it looks at Cole, from his head to his boots.",
+      "listen": "rests",
+      "next": "c07"
+    },
+    "c06b": {
+      "type": "narration",
+      "text": "寇爾坐到矮凳上，這是十天來的第一次。你念一個字，他跟著念一個字，守，此，門，者。念到「不眠不休」，他的聲音小了下去，人又站了起來。石像鬼收起翅膀，灰從字縫裡掉下來。牠低下頭，聞了聞那碗湯冒出來的煙。",
+      "en": "Cole sits down for the first time in ten days. You read the words on its chest together. Never sleeps, never rests. His voice gets smaller, and he stands up again. The stone wings fold up.",
+      "listen": "voice",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "gate-gargoyle-restored",
+      "text": "這一句，是刻給石頭的。我是石頭。……你不是啊。",
+      "en": "Those words were carved for a stone. I'm a stone. But you aren't.",
+      "listen": "carved",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "石像鬼往旁邊讓開一步，讓得很寬。布蘭端著湯走過來，從背後拿出一張椅子，照第二條規矩，放在寇爾後面。寇爾說他站著喝就好。說完，他自己愣了一下，回頭去看那張班表，第三條是他自己寫的。他坐下來了。",
+      "en": "The gargoyle steps aside. Bran puts a chair behind Cole, just as rule two says. I can stand, says Cole. Then he remembers rule three. He wrote it himself.",
+      "listen": "aside",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "……燙的。我好像很久沒有喝到，燙的。",
+      "en": "It's hot. I don't think I've had hot soup for a long time.",
+      "listen": "soup",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "他喝得很慢，沒有看門。布蘭站在他的位置上，站得有一點歪，石像鬼看不慣，伸出爪子把他的肩膀扶正。喝到碗底，寇爾忽然抬起頭，說，三十九。他找到那個人了。說完，他又低頭去刮碗，刮了很久。",
+      "en": "He drinks slowly and doesn't watch the gate. Then he looks up from the bottom of the bowl. Thirty-nine, he says. I found him.",
+      "listen": "bottom",
+      "next": "t2"
+    },
+    "t2": {
+      "type": "tale",
+      "title": "椅子是硬的",
+      "text": "「硬的。」寇爾坐在椅子上，動了一下，「這個椅子，坐起來是硬的。」\n\n「你自己選的椅子。」布蘭站在門邊說，「規矩也是你寫的，椅子也是你搬來的。我們每個人都坐過，坐了兩個月，沒有人敢講。」\n\n「為什麼不講？」\n\n「你站著啊。」布蘭說，「你站著，我們怎麼好意思嫌椅子硬。」\n\n寇爾看看手上的空碗。小龍拿過去，問他還要不要，他說不用，肚子叫了一聲，很長，像有人在拖桌子。大家都聽見了。他說，那，再半碗。\n\n你跑去麵包店，蘿絲還沒有睡，她坐在黑黑的店裡，爐子上留著一鍋，火很小。你還沒有開口，她就把鍋蓋掀開了。她盛了滿滿一碗，在上面放一塊新的麵包，熱的，想了一下，又放一塊。\n\n「他坐著？」她問。\n\n「坐著。」\n\n「真的坐著？屁股有碰到椅子？」\n\n「有。」\n\n蘿絲點點頭。她用力擦桌子，那張桌子本來就很乾淨。「跟他說，明天那一塊，我不放窗臺了。」她說，「他要自己走過來拿。」\n\n你端著碗走回去，走得很慢，怕灑出來。塔門邊的燈下面，寇爾還坐著，布蘭還站著，石像鬼蹲在兩個人中間，誰的影子也沒有疊到誰。你走近了，才看見寇爾的頭低低的，靠在自己的肩膀上。\n\n「噓。」石像鬼說。牠伸出爪子，把那碗湯接過去，用翅膀圍起來，不讓風吹涼。\n\n「等一下。」牠說。\n\n這一次，沒有人催牠。",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "二十四日，天還沒有全亮，寇爾醒過來，脖子歪了一邊，轉不回來。湯還是溫的。他一口氣喝完，問昨天晚上門怎麼樣？布蘭說，門好好的，沒有跑掉。他站起來，走到班表前面。",
+      "en": "Cole wakes up before sunrise with a stiff neck. The soup is still warm. How is the gate, he asks. The gate is fine, says Bran. It didn't run away.",
+      "listen": "stiff",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "branch",
+      "if": {
+        "flag": "q7-kober-asked"
+      },
+      "then": "d01a",
+      "else": "d01b"
+    },
+    "d01a": {
+      "type": "narration",
+      "text": "他拿筆，在最上面空白的地方，一筆一筆寫：寇爾，吃飯。寫完，他把筆放下，又拿起來，在旁邊補上布蘭來換。他退後三步看，說寫歪了。你們都說沒有。石像鬼說，歪了，沒有關係。",
+      "en": "He writes at the very top of the list. Cole, eat. Bran takes over. He steps back three steps. It's crooked, he says. Yes, says the gargoyle, and it's all right.",
+      "listen": "crooked",
+      "next": "e01"
+    },
+    "d01b": {
+      "type": "narration",
+      "text": "他抬起頭，最上面已經有一行字了，寇爾，吃飯，擠得歪歪的。他看見你手指上的鉛筆灰，沒有問。他去拿尺，在那一行字底下畫了一條直直的線，畫完，吹一吹，自己小聲念了一次。",
+      "en": "He looks up, and there's already a line at the top. Cole, eat. He looks at the pencil marks on your fingers and says nothing. He takes a ruler and draws a straight line under it.",
+      "listen": "ruler",
+      "next": "e02"
+    },
+    "e01": {
+      "type": "ending",
+      "endingId": "kober-asked",
+      "title": "三十九個人都排到了",
+      "entry": "寇爾排的班表，人人都有人換。大班十個，小班六個，加起來三十八，他寫的是三十九。多出來的那個是他自己，十天沒有坐下來吃過飯。學他站崗的石像鬼不肯讓布蘭過去，後來牠說，那一句是刻給石頭的。班表最上面，是他自己寫的。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        }
+      ]
+    },
+    "e02": {
+      "type": "ending",
+      "endingId": "kober-found",
+      "title": "他用尺畫了一條線",
+      "entry": "寇爾不在的時候，我在他的班表上偷寫了一行：寇爾，吃飯。他算了三十九個人，只排了三十八個，漏掉的是他自己，十天沒有坐下來吃飯。學他站崗的石像鬼說，那一句是刻給石頭的。他坐著睡著了，醒來看見那一行，拿尺在底下畫了一條線。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        }
+      ]
+    }
+  }
+}

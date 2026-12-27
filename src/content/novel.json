@@ -233,6 +233,7 @@
 {"id":"m4-moth-lamp","title":"大蛾吃掉一半的燈光","pack":"evening-bell","ending":"moth-by-the-lamp","turns":["a08a/0","b05a/0"]},
 {"id":"m4-half-sentence","title":"學徒半夜打完那句話","pack":"evening-bell","ending":"someone-was-crying","turns":["a08a/0","b07a/0"]},
 {"id":"m4-one-seat","title":"拉斯的船還剩一個位子","pack":"evening-bell","ending":"asked-her","turns":["b16a/0","d06a","e01a/0"]},
+{"id":"m4-salt-grass-end","title":"十九個人的村子叫什麼","pack":"evening-bell","ending":"two-said-the-same","turns":["a08a/0","c08a","d13a/0"]},
 {"id":"q4-knocking-cook","title":"敲船板的廚子","pack":"evening-bell","ending":"cup-on-the-board","turns":["a09a/0","c04a/0","d07a/0","e08a/0","f05a/0","g06a/0"]},
 {"id":"m4-wax-seal","title":"門縫推出一本燈語表","pack":"evening-bell","ending":"keep-it-sealed","turns":["c08a/0"]}
 ]},
@@ -246,7 +247,8 @@
 {"id":"q4-laundry-list","title":"一張洗衣單","pack":"parchment-mill","ending":"read-it-to-her","turns":["a14/0","b05/0","d06/0","e14/0"]},
 {"id":"m4-read-to-him","title":"老先生問空白寫什麼","pack":"parchment-mill","ending":"thank-you","turns":["a09/0","b05/0","c22/0"]},
 {"id":"m4-empty-racks","title":"諾拉坐上運紙的車","pack":"parchment-mill","ending":"three-letters","turns":["c19/0","d08","d19/0"]},
-{"id":"m4-unscraped-sheet","title":"師傅送一張沒刮過的紙","pack":"parchment-mill","ending":"one-clean-sheet","turns":["a03/0","a08","a31","b11/0","b12/1","b13/2","d05/0"]}
+{"id":"m4-unscraped-sheet","title":"師傅送一張沒刮過的紙","pack":"parchment-mill","ending":"one-clean-sheet","turns":["a03/0","a08","a31","b11/0","b12/1","b13/2","d05/0"]},
+{"id":"m4-fifth-letter","title":"湯瑪的第五封信","pack":"parchment-mill","ending":"only-the-first-line","turns":["a07a/0","d04a/0"]}
 ]},
 {"title":"第八章　兩張地圖","sub":"暑假　雲上牧場、舊渡口","leaves":[
 {"id":"ch-g4-unseen-river","title":"羊走到看不見的河邊","pack":"cloud-pasture","ending":"nothing-to-drink","turns":["b06/0","c08/0","d10/0"]},
@@ -303,7 +305,7 @@
 {"id":"q4-captain-storm","title":"史東船長遇到 storm","pack":"evening-bell","ending":"snoring-face","turns":["b04a/0","z01/0"]},
 {"id":"q4-dragon-in-the-fog","title":"霧裡站著一隻大龍","pack":"evening-bell","ending":"letter-in-the-fog","turns":["a09a/0","b08a/0","c02a/0","z01/0"]},
 {"id":"q4-medicine-lock","title":"拉斯切到手，藥櫃打不開","pack":"evening-bell","ending":"red-n","turns":["b05a/0","b06a/0","z01/0"]},
-{"id":"q4-captains-cushion","title":"船長的墊子沒有寄回來","pack":"evening-bell","ending":"gift-for-baby","turns":["b02a/0","z01/0"]},
+{"id":"q4-captains-cushion","title":"船長的墊子沒有寄回來","pack":"evening-bell","ending":"gift-for-baby","turns":["a06","b02a/0","z01/0"]},
 {"id":"q4-moth-day-off","title":"大蛾請假的那一晚","pack":"evening-bell","ending":"dragon-will-sub","turns":["b03a/0","z01/0"]},
 {"id":"q4-nico-night-off","title":"尼可放假的晚上","pack":"evening-bell","ending":"four-oclock","turns":["b04a/0","z01/0"]},
 {"id":"q4-ten-goats","title":"燈船來了十隻山羊","pack":"evening-bell","ending":"coats-and-goats","turns":["a11a/0","b09a/0","d03a/0","g07a/0","e05a/0","f01a/0","z01/0"]}
@@ -790,7 +792,6 @@
 {"title":"灰渡","sub":"greyford","leaves":[
 {"id":"q7-between-wells","title":"兩口井的人約在中間","pack":"greyford","ending":"clean-board","turns":["c10a/0","x01"]},
 {"id":"q7-boathouse","title":"三張畫蓋回一間船屋","pack":"greyford","ending":"flat-door","turns":["b06a/0","e07a/0","f04a/0","x01"]},
-{"id":"q7-call-me-raya","title":"蕾雅不想再叫小蘆","pack":"greyford","ending":"stitched-name","turns":["d01/0"]},
 {"id":"q7-cut-palm","title":"纜繩割破船夫的手掌","pack":"greyford","ending":"one-counter","turns":["e01/0"]},
 {"id":"q7-ferry-calendar","title":"渡口有自己的年分","pack":"greyford","ending":"ferry-first","turns":["c07a/0","x01"]},
 {"id":"q7-first-flour","title":"約恩賣出第一袋麵粉","pack":"greyford","ending":"loaf-or-chore","turns":["d01/0"]},
@@ -800,8 +801,41 @@
 {"id":"q7-only-child","title":"全鎮只有一個小孩","pack":"greyford","ending":"want-children","turns":["c13a/0","x01"]},
 {"id":"q7-shell-step","title":"門階裡長著一個貝殼","pack":"greyford","ending":"gap-left","turns":["f01/0"]},
 {"id":"q7-three-hearths","title":"河泥底下還有三座灶","pack":"greyford","ending":"words-on-lid","turns":["f07a/0","x01"]},
+{"id":"q7-call-me-raya","title":"蕾雅不想再叫小蘆","pack":"greyford","ending":"stitched-name","turns":["d01/0"]},
 {"id":"q7-cold-water","title":"掉進冰水的人不發抖了","pack":"greyford","ending":"new-page","turns":["e01/0"]},
 {"id":"q7-last-letter-first","title":"瑪莎從最後一封開始讀","pack":"greyford","ending":"read-aloud","turns":["e08a/0","x01"]}
+]},
+{"title":"長明塔","sub":"everlight-tower","leaves":[
+{"id":"q7-five-sorries","title":"船長寫了五遍 sorry","pack":"everlight-tower","ending":"sorry-posted","turns":["d01a/0"]},
+{"id":"q7-hammo-stairs","title":"想砸塔的人來修樓梯","pack":"everlight-tower","ending":"all-quiet","turns":["c09/0","d06/0","d16"]},
+{"id":"q7-dragon-cushion","title":"小龍有了自己的坐墊","pack":"everlight-tower","ending":"say-borrow","turns":["c11/0","c20"]},
+{"id":"q7-warm-tea","title":"羅德的茶每天都是熱的","pack":"everlight-tower","ending":"empty-cup","turns":["c08/0","c17"]},
+{"id":"q7-lords-dishes","title":"五位塔主輪流洗碗","pack":"everlight-tower","ending":"own-station","turns":["b05/0","d11/0","e11"]},
+{"id":"q7-copy-tree","title":"一百二十八張紙都抄錯","pack":"everlight-tower","ending":"stone-well","turns":["a06/0","d06/0","e12/0","e17"]},
+{"id":"q7-forty-seven-whys","title":"抄書的學徒一直問為什麼","pack":"everlight-tower","ending":"only-questions","turns":["b07/0","d13/0","d19"]},
+{"id":"q7-goose-in-line","title":"排隊的鵝到底要問什麼","pack":"everlight-tower","ending":"goose-skirt","turns":["d01a/0"]},
+{"id":"q7-comma-test","title":"小布的考卷錯在題目","pack":"everlight-tower","ending":"comma-regrade","turns":["c06a/0","e01"]},
+{"id":"q7-hundred-five-beans","title":"一百零五顆豆子怎麼分","pack":"everlight-tower","ending":"gaps-kept","turns":["b04a/0","b04b/2","b05/1","d01a/0"]},
+{"id":"q7-joyi-smith","title":"喬依學打鐵，媽媽不說話","pack":"everlight-tower","ending":"ladle-home","turns":["a07/0","c07/0","d05/0","d23/0","d32"]},
+{"id":"q7-kober-meal","title":"寇爾忘了排自己吃飯","pack":"everlight-tower","ending":"kober-asked","turns":["b07a/0","c05/0","d01a"]},
+{"id":"q7-mothers-soup","title":"希爾薇學煮媽媽的湯","pack":"everlight-tower","ending":"jar-written","turns":["d01a/0"]},
+{"id":"q7-swallow-notice","title":"燕子窩底下的布告","pack":"everlight-tower","ending":"notice-short","turns":["b12a/0","e01"]},
+{"id":"q7-thirty-titles","title":"諾拉替書想了三十個名字","pack":"everlight-tower","ending":"thirty-under-counter","turns":[]},
+{"id":"q7-second-lamplighter","title":"爸爸教別人點街燈","pack":"everlight-tower","ending":"two-poles","turns":[]}
+]},
+{"title":"塔前廣場","sub":"tower-square","leaves":[
+{"id":"q7-jump-map","title":"露露在地圖上跳錯鎮","pack":"tower-square","ending":"one-arrow","turns":["a07/0","b11/0","b19/0","b27"]},
+{"id":"q7-twelve-thousand","title":"一萬兩千人怎麼上廁所","pack":"tower-square","ending":"hat-village","turns":["a09/0","b11/0","c09/0","d08/0","d15"]},
+{"id":"q7-pear-refugee","title":"歐珀抱著一棵樹逃難","pack":"tower-square","ending":"by-wall","turns":["a10/0","b03/0","c09/0","c18/0","c25"]},
+{"id":"q7-cracked-pot","title":"十口鍋壞了一口","pack":"tower-square","ending":"meal-drum","turns":["a08/0","a17/0","b10/0","c06/0","d08/0","d13"]},
+{"id":"q7-dog-roll","title":"小龍替全城的狗點名","pack":"tower-square","ending":"dragon-calls","turns":["a08/0","b08/0","c11/0","c17"]},
+{"id":"q7-eleven-bowls","title":"借一個碗有十一種說法","pack":"tower-square","ending":"open-chalk","turns":["a07/0","c06/0","c15/0","d10/0","d22/0","e07/0","f10/0","g04/0","g13"]},
+{"id":"q7-three-lulus","title":"廣場上有三個露露","pack":"tower-square","ending":"collar-two","turns":["a12/0","c12/0","d08/0","d16/0","d21"]},
+{"id":"q7-white-sheet","title":"半夜有人說白進城了","pack":"tower-square","ending":"sheet-face","turns":["a10/0","b12/0","c08/0","d10/0","d18"]},
+{"id":"q7-afraid-of-dark","title":"輪到最怕黑的人守門","pack":"tower-square","ending":"own-paper","turns":["a16/0","c03/0","d08/0","d12"]},
+{"id":"q7-barrel-hoop","title":"梨樹卡住了一圈桶箍","pack":"tower-square","ending":"village-branch","turns":["a08/0","c05/0","c16"]},
+{"id":"q7-bran-armor","title":"布蘭每年擦的那套盔甲","pack":"tower-square","ending":"cloth-in-hand","turns":[]},
+{"id":"q7-kober-sleeps","title":"寇爾第一次睡到中午","pack":"tower-square","ending":"kober-sign","turns":["a07/0","b06/0","c07/0","c18/0","c22"]}
 ]}
 ]}
 ]

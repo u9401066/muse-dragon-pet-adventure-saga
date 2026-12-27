@@ -1,0 +1,729 @@
+{
+ "questId": "q7-white-sheet",
+ "title": "半夜有人說白進城了",
+ "grade": 7,
+ "curriculum": [
+  "英 D-IV-4",
+  "國 Bd-IV-1"
+ ],
+ "thread": "daily",
+ "remark": {
+  "title": "白布後面的牛皮",
+  "kind": "word",
+  "text": "高雄有一種戲，演的人躲在白布後面，手上拿著薄薄的偶，後面點燈，影子就在白布上走路、打架、翻跟斗，叫做皮影戲。偶是牛皮做的，先刮到半透明，再雕刻、染色，用熱燙平，燈光才照得過去，影子也有顏色。那塊白布叫「影窗」。想看的話，岡山有一間皮影戲館，可以進去看偶，也可以自己拿著試試看。",
+  "sketch": [
+   "白布影窗",
+   "牛皮刮薄",
+   "燈在後面",
+   "桿子帶著走"
+  ],
+  "sources": [
+   "https://kmsp.khcc.gov.tw/home02.aspx?ID=$4012&IDK=2&EXEC=D&DATA=115&AP=$4012_SK-114",
+   "https://pedia.cloud.edu.tw/Entry/WikiContent?title=%E7%9A%AE%E5%BD%B1%E6%88%B2&search=%E7%9A%AE%E5%BD%B1%E6%88%B2"
+  ]
+ },
+ "status": "published",
+ "zone": "tower-square",
+ "giver": "last-slip",
+ "note": "八月二十八日半夜，有人喊白進城了，三條街的人抱著棉被跑起來。你逆著人走，一個一個問：是你看見的，還是聽人說的？",
+ "needs": [
+  "done:m7-empty-seat"
+ ],
+ "cast": {
+  "elaine": "伊蓮",
+  "sailor": "漢克",
+  "fog-bell-blank": "霧鐘",
+  "fog-bell-restored": "霧鐘",
+  "clerk": "燭匠",
+  "pot-wife": "抱鍋子的太太",
+  "noodle-man": "賣麵的先生",
+  "alley-girl": "半夜綁辮子的女孩",
+  "pajama-man": "穿睡衣的大叔",
+  "grinder-grey": "磨刀的葛瑞",
+  "shadow-grandpa": "演影子的阿公",
+  "dragon": "小龍"
+ },
+ "solo": true,
+ "beats": [
+  {
+   "object": "last-slip",
+   "at": "a01",
+   "until": "b01",
+   "objective": "八月二十八日半夜，外面有人在跑，還有人喊白進城了。先到塔門口找伊蓮"
+  },
+  {
+   "object": "sailor-bell",
+   "at": "b01",
+   "until": "c01",
+   "objective": "霧鐘一直響，停不下來，大家越聽越怕。先去東門旁邊找漢克"
+  },
+  {
+   "object": "last-candle-shop",
+   "at": "c01",
+   "until": "d01",
+   "objective": "第一個喊「白」的人站在燭匠的鋪子前面。去問第九個人"
+  },
+  {
+   "object": "white-sheet",
+   "at": "d01",
+   "objective": "白床單的主人在鋪子後面，手上拿著一盞燈。過去跟他說發生了什麼事"
+  }
+ ],
+ "adds": [
+  {
+   "id": "white-sheet",
+   "kind": "clue",
+   "sprite": "detail-river-cloth",
+   "name": "晾著的白床單",
+   "at": [
+    23,
+    11
+   ],
+   "talk": [
+    "一床很大的白床單，用六個木夾子夾在繩子上。風一吹，它就鼓起來，好像有一個很胖的人站在後面。"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "object": "white-sheet",
+   "ending": "sheet-face",
+   "talk": [
+    "白床單還掛在原來的地方，上面有人用炭筆畫了一張臉，兩個圓眼睛，嘴巴笑得歪歪的。臉旁邊有一行小字：「我是床單，晚安。」沒有人承認是誰畫的，小龍的爪子是黑的。"
+   ]
+  },
+  {
+   "object": "white-sheet",
+   "ending": "sheet-stage",
+   "talk": [
+    "太陽下山以前，這裡已經坐滿了人。床單角落有人用炭筆畫了一張臉，兩個圓眼睛，嘴巴歪歪的。阿公說不用洗，點了燈，那張臉就變成月亮。"
+   ]
+  },
+  {
+   "object": "last-slip",
+   "talk": [
+    "籤換了新的樣子，多了三格：「誰看見的。在哪裡。幾點。」今天這張寫著：「伊蓮。塔頂。上午十點。白還在東邊，沒有進城。」"
+   ]
+  },
+  {
+   "object": "last-candle-shop",
+   "talk": [
+    "燭匠在門口掛了一塊小黑板，粉筆用繩子綁著。她說，下次很急的時候，她就用寫的，她寫字比說話快。"
+   ]
+  }
+ ],
+ "nodes": {
+  "a01": {
+   "type": "narration",
+   "text": "八月二十八日，你從海邊回來，喝完魚湯就睡著了，睡得很沉。半夜，你先聽到霧鐘的聲音，然後是很多隻腳，從教室的窗戶底下跑過去。有一個人在喊，白進城了！白進城了！喊到後來，聲音都破了。",
+   "en": "It's the night of August twenty-eighth. You wake up to a bell and the sound of many running feet. Somebody is shouting, \"The White is in the city!\"",
+   "listen": "shouting",
+   "next": "a02"
+  },
+  "a02": {
+   "type": "narration",
+   "text": "你跳起來，鞋子沒有綁好就衝到門口，跟著喊了一聲。睡在隔壁兩格的人抱起棉被，一家跟著一家，從你旁邊擠出去，跑進街上。你喊完才想到一件事：你剛剛在睡覺。你什麼都沒有看見。",
+   "en": "You run to the door and shout it too. Two families grab their blankets and run. Then you remember something. You were asleep, and you saw nothing.",
+   "listen": "blankets",
+   "next": "a03"
+  },
+  "a03": {
+   "type": "line",
+   "speaker": "dragon",
+   "text": "我也沒有看見。可是我也喊了，我喊得比你大聲。",
+   "en": "I didn't see anything either. But I shouted, and I was louder than you.",
+   "listen": "shouted",
+   "next": "a04"
+  },
+  "a04": {
+   "type": "narration",
+   "text": "街上全是人，都朝著西邊走，有人抱著鍋子，有人抱著枕頭，有一位先生抱著別人的羊。你貼著牆壁，逆著人慢慢走。塔門口的燈底下站著伊蓮，她一隻手護著燈，另一隻手按住天氣籤，不讓風掀走。",
+   "en": "Everybody is moving west with pots and pillows. You keep close to the wall and walk the other way. Elaine is standing at the tower door with a lamp.",
+   "listen": "other",
+   "next": "a05"
+  },
+  "a05": {
+   "type": "line",
+   "speaker": "elaine",
+   "text": "我剛才在塔頂。白在東邊，離這裡還有兩天多的路。我每個鐘頭看一次，沒有漏過。……所以，是誰看見它在城裡？",
+   "en": "I was at the top of the tower just now. The White is still more than two days away. So who saw it inside the city?",
+   "listen": "inside",
+   "next": "a06"
+  },
+  "a06": {
+   "type": "line",
+   "speaker": "dragon",
+   "text": "大家都看見了啊，大家都在跑！",
+   "en": "Everybody saw it! Everybody is running!",
+   "listen": "everybody",
+   "next": "a07"
+  },
+  "a07": {
+   "type": "narration",
+   "text": "伊蓮看著人從她前面跑過去，手指一直敲著燈。十六年前，她在橋頭市集報了一次風，大家搶著過橋，擠傷三十幾個人。你記得這件事，因為她自己跟你說過，說的時候也是這樣敲手指。",
+   "en": "Elaine's fingers tap on the lamp. Sixteen years ago, she gave people a warning at a bridge. Everyone pushed, and more than thirty were hurt.",
+   "listen": "pushed",
+   "next": "a08"
+  },
+  "a08": {
+   "type": "line",
+   "speaker": "elaine",
+   "text": "我去街口，叫大家用走的，不要推，跌倒的先扶起來。你幫我做另外一件事。……走進人裡面，問他們一句話：是你看見的，還是聽人說的？",
+   "en": "I'll go and tell them to walk, not run. You do something else for me. Ask them one question. Did you see it, or did you hear about it?",
+   "listen": "question",
+   "next": "a09"
+  },
+  "a09": {
+   "type": "choice",
+   "prompt": "你要先告訴她你剛才做的事嗎？",
+   "options": [
+    {
+     "text": "「剛剛我也喊了。我叫醒了兩家。」",
+     "next": "a10"
+    },
+    {
+     "text": "先不說，拿了紙筆就走",
+     "next": "a12"
+    }
+   ]
+  },
+  "a10": {
+   "type": "line",
+   "speaker": "elaine",
+   "text": "那你就是第一個可以寫的人。寫上去：誰告訴你的，你有沒有看見，你告訴了誰。寫完，去跟那兩家說清楚。",
+   "en": "Then you're the first person to write down. Who told you? Did you see it? And who did you tell? After that, go and tell those two families.",
+   "listen": "tell",
+   "next": "a11"
+  },
+  "a11": {
+   "type": "narration",
+   "text": "你把自己寫在第一行，寫得很小。伊蓮看了一眼，從口袋裡拿出一枝比較粗的筆遞給你，說晚上光線不好，字要寫大一點，她要看得見。",
+   "en": "You write your own name on the first line, very small. Elaine hands you a thicker pencil. \"Write bigger, please,\" she says. \"It's dark.\"",
+   "listen": "thicker",
+   "next": "a13"
+  },
+  "a12": {
+   "type": "narration",
+   "text": "你走了幾步，那張紙第一行還是空的。小龍跟在旁邊，看看紙，又看看你，說牠想先寫牠自己，牠叫醒了一整間教室。你就把紙墊在牠背上，寫了牠，也寫了你，還有隔壁那兩家。",
+   "en": "You walk away with an empty page. \"May I go first?\" asks the dragon. \"I woke up a whole classroom.\" So you write its name, and then you write yours.",
+   "listen": "yours",
+   "next": "a13"
+  },
+  "a13": {
+   "type": "narration",
+   "text": "你逆著人往回走，走三步，讓一步。你攔不住跑的人，就找停下來綁鞋帶的，找走不動坐在路邊的，找回頭喊孩子的。你一個一個問同一句話，問到嗓子都啞了，紙上寫了八段。",
+   "en": "You can't stop people who are running. So you talk to those who have stopped to tie their shoes. When you have eight answers, your voice is almost gone.",
+   "listen": "stopped",
+   "next": "a14"
+  },
+  "a14": {
+   "type": "passage",
+   "title": "你問來的八段話",
+   "hand": "page",
+   "text": "一、（我自己）我在睡覺。聽到外面有人喊「白進城了」，我就跟著喊。我沒有看見。\n二、抱鍋子的太太：「我聽賣麵的說的，白有三層樓那麼高，從東門一路滾過來，旅店已經沒有了！」我們兩個一起回頭看，旅店還在，二樓的燈也還亮著。她看了很久，說，那可能是另外一間。她手上的鍋子裡裝了三顆洋蔥，她不記得為什麼要帶洋蔥。\n三、賣麵的先生：「我沒有說三層樓，我說很高。綁辮子的那個女孩告訴我，白從東門跑進來。她的眼睛睜得好大，我一看就知道是真的。我想，會跑的東西，一定很高吧。」\n四、綁辮子的女孩：「穿睡衣的大叔跟我說，白進城了。我沒有說它在跑，是我自己在跑。」\n五、穿睡衣的大叔：「磨刀的葛瑞跟我說，白來了。來了，不就是進城了嗎？而且那時候鐘一直響，一直響，沒有事，鐘為什麼要響？我還把這個道理講給旁邊的人聽，他們都點頭。」\n六、從船上來的尼可，他太緊張，講的是海語：“I heard three bells at half past eleven. Then I heard people run. Then the bell rang and rang. I think the White is in the city. I am sure! ……No. I did not see it.”\n七、不肯說名字的先生：「我本來沒有要跑。後來整條街都在跑，我一個人站在那裡很奇怪。羊是我順手抱的，請問是誰的？牠一路上都在吃我的領子。」\n八、磨刀的葛瑞：「我也沒有說白來了。有人在街口喊『白！白！』只有一個字，喊了兩次。我沒有看見白，我看見那個人的臉，臉很白。我就去敲隔壁的門，我只有說，白。……我可能有說來了。」\n\n他們每一個都說，自己只有改一點點。",
+   "glossary": [
+    {
+     "word": "順手",
+     "meaning": "做別的事情的時候，剛好一起做了。"
+    }
+   ],
+   "questions": [
+    {
+     "id": "q7-white-sheet-a14-1",
+     "level": "evaluate",
+     "prompt": "尼可說的這幾句，哪一句是他的猜想，不是他真的聽到、看到的事？",
+     "choices": [
+      "I think the White is in the city.",
+      "I heard three bells at half past eleven.",
+      "Then I heard people run.",
+      "Then the bell rang and rang."
+     ],
+     "answer": 0,
+     "explanation": "他用 “I heard” 說的都是耳朵聽到的。“I think” 後面接的是他自己推想出來的，而且他最後也承認沒有看見。說 “I am sure” 也不會讓猜想變成事實。"
+    },
+    {
+     "id": "q7-white-sheet-a14-2",
+     "level": "infer",
+     "prompt": "把第五段和第六段放在一起看，鐘聲在這件事裡面起了什麼作用？",
+     "choices": [
+      "鐘先看見白，才開始響，大家聽到鐘就知道要跑",
+      "鐘一直響，把大家都吵醒，才有人看到白從東門進來",
+      "大家跑了，鐘才一直響，鐘響又讓更多人相信是真的",
+      "鐘只響了三聲，是穿睡衣的大叔聽錯，才以為一直響"
+     ],
+     "answer": 2,
+     "explanation": "尼可用海語說了順序：三響，有人跑，然後鐘一直響，所以是人先跑的。到了第五段的大叔，鐘已經響個不停，又變成他相信的理由，他還講給旁邊的人聽。"
+    },
+    {
+     "id": "q7-white-sheet-a14-3",
+     "level": "interpret",
+     "prompt": "「他們每一個都說，自己只有改一點點」，寫的人把這句放在最後，讀的人會注意到什麼？",
+     "choices": [
+      "他們都在說謊，其實每個人都改了很多",
+      "每個人只加一點，傳過五個人，就變成另外一件事",
+      "他們改的地方都一樣，所以可以互相證明",
+      "改一點點沒有關係，反正最後還是同一個意思"
+     ],
+     "answer": 1,
+     "explanation": "從「白！」到「白來了」、「進城了」、「跑進來」、「三層樓高」，每一次只多一點點，連起來就完全不一樣了。說的人都不覺得自己有騙人。"
+    }
+   ],
+   "next": "a15"
+  },
+  "a15": {
+   "type": "order",
+   "prompt": "把這句話一路變成什麼樣子排出來，從最早的開始",
+   "items": [
+    "「白！白！」",
+    "「白來了。」",
+    "「白進城了。」",
+    "「白從東門跑進來。」",
+    "「白有三層樓那麼高，旅店已經沒有了！」"
+   ],
+   "hint": "看清楚每一個人是聽誰說的",
+   "explanation": "街口的人喊給葛瑞，葛瑞傳給大叔，大叔傳給女孩，女孩傳給賣麵的，賣麵的再傳給抱鍋子的太太。一個人傳一個人，排得出來。",
+   "next": "a16"
+  },
+  "a16": {
+   "type": "line",
+   "speaker": "dragon",
+   "text": "那第一個喊「白」的人是誰？你還沒有問到他。",
+   "en": "Then who shouted the first word? You haven't asked that person yet.",
+   "listen": "first",
+   "next": "a17"
+  },
+  "a17": {
+   "type": "narration",
+   "text": "你正要往街口走，鐘又響了。噹噹噹噹噹，中間一點都沒有停，才剛慢下來的人，又開始跑了。那個聲音是從東門旁邊來的。只要它不停，伊蓮站在街口說什麼，都沒有人聽得見。",
+   "en": "The bell starts again, and it doesn't stop. People who were walking begin to run. Nobody can hear Elaine now.",
+   "listen": "nobody",
+   "next": "b01"
+  },
+  "b01": {
+   "type": "line",
+   "speaker": "sailor",
+   "text": "我抱不住牠！我睡到一半，牠說牠想練習，我說好，只准三下。牠響了三下，很乖。後來有人跑過去，牠就嚇到了！",
+   "en": "I can't hold it! It wanted to practice, so I said three times only. It was very good. Then somebody ran past, and it got scared!",
+   "listen": "ran",
+   "next": "b02"
+  },
+  "b02": {
+   "type": "line",
+   "speaker": "fog-bell-blank",
+   "text": "大家在跑，所以有事。有事，要響。我一響，大家跑得更快。那就是更大的事。要響更多！我停不下來！",
+   "en": "They run, so there is danger. I must ring! I ring, and they run faster. So the danger is bigger. I can't stop!",
+   "listen": "danger",
+   "next": "b03"
+  },
+  "b03": {
+   "type": "narration",
+   "text": "牠每說一個字就響一聲，銅邊撞在石柱上，火花一點一點跳出來。漢克兩隻手抱著牠，被牠帶著轉圈，靴子在地上磨出兩道黑線。你蹲低一點，大聲問牠，三響是什麼意思，牠還記得嗎？",
+   "en": "Sparks fly from its rim. Hank hangs on with both arms, and the bell drags him around in circles. You ask it if it still remembers what three rings mean.",
+   "listen": "rim",
+   "next": "b04"
+  },
+  "b04": {
+   "type": "line",
+   "speaker": "fog-bell-blank",
+   "text": "三響是……三響是……我忘記了！我響太多了，數不出來了！你喊我好不好？你喊我，我就停得下來！",
+   "en": "Three rings mean... I've forgotten! I've rung too many. Please, call my name! Then I can stop!",
+   "listen": "stop",
+   "next": "b05"
+  },
+  "b05": {
+   "type": "line",
+   "speaker": "dragon",
+   "text": "牠自己拜託的喔！漢克，你讓開一點，抓好你的鬍子！",
+   "en": "It's asking us to help! Step back, Hank, and hold on to your beard!",
+   "listen": "beard",
+   "next": "b06"
+  },
+  "b06": {
+   "type": "battle",
+   "foe": "fog-bell",
+   "tune": {
+    "level": 7,
+    "share": 0.35
+   },
+   "next": "b07"
+  },
+  "b07": {
+   "type": "line",
+   "speaker": "fog-bell-restored",
+   "text": "霧起，三響。船在外面，響三下，叫他們回家。……不是有人跑，就要響。是有霧，才要響。",
+   "en": "Fog comes, and I ring three times. It calls the boats home. I don't ring because people run. I ring because there's fog.",
+   "listen": "times",
+   "next": "b08"
+  },
+  "b08": {
+   "type": "narration",
+   "text": "廣場忽然變得很安靜，安靜到聽得見遠遠的地方有嬰兒在哭，還有一隻鴨子在罵人。跑的人慢下來，走的人停下來，大家抱著棉被你看我、我看你。伊蓮的聲音從街口傳過來，不大，可是每一個字都聽得清楚。",
+   "en": "Suddenly the square is so quiet that you can hear a baby far away. People stop and look at each other. Now Elaine's voice reaches everyone.",
+   "listen": "quiet",
+   "next": "b09"
+  },
+  "b09": {
+   "type": "line",
+   "speaker": "elaine",
+   "text": "白在東邊，還有兩天多的路。這是我看見的，十二點整，在塔頂。請大家慢慢走回去，不要推。羊的主人，請到我這裡來。",
+   "en": "The White is more than two days away. I saw that myself, at midnight, from the tower. Please walk back slowly. And would the owner of the sheep come to me?",
+   "listen": "myself",
+   "next": "b10"
+  },
+  "b10": {
+   "type": "line",
+   "speaker": "fog-bell-restored",
+   "text": "……是我害的嗎？我第一個響。",
+   "en": "Was it my fault? I was the first to ring.",
+   "listen": "fault",
+   "next": "b11"
+  },
+  "b11": {
+   "type": "choice",
+   "prompt": "牠縮在漢克後面，聲音悶悶的。你怎麼回牠？",
+   "options": [
+    {
+     "text": "「你響三下，沒有響錯。後面那些，是被我們嚇的。」",
+     "next": "b12"
+    },
+    {
+     "text": "「一半一半。你停不下來，我們也沒有停下來問。」",
+     "next": "b13"
+    }
+   ]
+  },
+  "b12": {
+   "type": "line",
+   "speaker": "fog-bell-restored",
+   "text": "那我可以去跟大家說對不起嗎？……小聲地說。",
+   "en": "May I go and say sorry to everyone? I'll say it very softly.",
+   "listen": "softly",
+   "next": "b14"
+  },
+  "b13": {
+   "type": "line",
+   "speaker": "fog-bell-restored",
+   "text": "一半。那我說一半的對不起。……不行，一半很難響。我說整個的。",
+   "en": "Half. Then I'll say half a sorry. No, that's hard to ring. I'll say a whole one.",
+   "listen": "hard",
+   "next": "b14"
+  },
+  "b14": {
+   "type": "line",
+   "speaker": "sailor",
+   "text": "明天早上，我帶你一家一家去。今天晚上，你給我睡覺。",
+   "en": "I'll take you to every house tomorrow morning. Tonight, you're going to sleep.",
+   "listen": "morning",
+   "next": "b15"
+  },
+  "b15": {
+   "type": "narration",
+   "text": "漢克拿他的外套把鐘包起來，連鐘舌也包了一條手帕。你把那張紙攤在地上，八段話，第八段說的是街口。葛瑞記得那個人站在燭匠鋪子前面，手上沒有棉被，也沒有在跑。",
+   "en": "Hank wraps the bell in his coat and ties a handkerchief around its tongue. You read the last answer again. The person was standing in front of the candle shop, and that person wasn't running.",
+   "listen": "handkerchief",
+   "next": "c01"
+  },
+  "c01": {
+   "type": "narration",
+   "text": "燭匠坐在門檻上，臉還是白的，兩隻手放在膝蓋上，好像做錯事在等人來罵。你在她旁邊坐下來，問了今天晚上的第九次：是您看見的，還是聽人說的？她很認真地想，想到你的腿都有點麻了。",
+   "en": "The candle maker is sitting at her door, and her face is still pale. You ask your question for the ninth time. Did you see it, or did you hear about it?",
+   "listen": "ninth",
+   "next": "c02"
+  },
+  "c02": {
+   "type": "line",
+   "speaker": "clerk",
+   "text": "我……看見的。",
+   "en": "I... saw it.",
+   "listen": "saw",
+   "next": "c03"
+  },
+  "c03": {
+   "type": "line",
+   "speaker": "dragon",
+   "text": "你真的看見白？",
+   "en": "You really saw the White?",
+   "listen": "white",
+   "next": "c04"
+  },
+  "c04": {
+   "type": "line",
+   "speaker": "clerk",
+   "text": "白……床單。風把它……吹起來了，一個夾子……飛掉。我想叫……後面那家人……出來收。我就喊，白……白……",
+   "en": "A white... bed sheet. The wind... was taking it away. I wanted to tell... the family behind me. So I called out, \"White... White...\"",
+   "listen": "sheet",
+   "next": "c05"
+  },
+  "c05": {
+   "type": "narration",
+   "text": "她的手舉在半空中，還指著繩子的方向。後面兩個字，她那天晚上一直沒有機會說完。她一說「白」，前面就有一個人轉頭看她；她說第二個「白」，那個人已經跑掉了。然後整條街都在跑，她一個人站在那裡，把「床單」說給一隻貓聽。",
+   "en": "That was as far as she got. When she said \"white\" again, the first man was already running. She said \"sheet\" to an empty street, and only a cat heard her.",
+   "listen": "cat",
+   "next": "c06"
+  },
+  "c06": {
+   "type": "line",
+   "speaker": "clerk",
+   "text": "我追了……三步。我說，不是，不是。可是……他們以為我在說，不是……叫他們跑，是叫他們……跑快一點。",
+   "en": "I ran after them... for three steps. I called, \"No, no!\" But they thought... I meant, \"No, not that slowly.\"",
+   "listen": "slowly",
+   "next": "c07"
+  },
+  "c07": {
+   "type": "choice",
+   "prompt": "小龍把臉埋在翅膀底下，背一抖一抖的。你呢？",
+   "options": [
+    {
+     "text": "忍住，請她帶你們去看那床床單",
+     "next": "c08"
+    },
+    {
+     "text": "忍不住，也笑出來",
+     "next": "c09"
+    }
+   ]
+  },
+  "c08": {
+   "type": "narration",
+   "text": "你咬住嘴唇，咬得很用力。燭匠看看你，又看看小龍，說沒有關係，想笑可以笑，她剛才一個人坐在這裡，也笑了一次，笑完才開始害怕的。",
+   "en": "You bite your lip hard. \"You may laugh,\" says the candle maker. \"I laughed once myself, before I got scared.\"",
+   "listen": "myself",
+   "next": "c10"
+  },
+  "c09": {
+   "type": "narration",
+   "text": "你一笑，小龍就滾到地上去了。燭匠愣了一下，嘴角也慢慢翹起來，翹到一半，說了一個字，好。你們等她說第二個字，等了半天，她說，好……笑。",
+   "en": "You laugh, and the dragon rolls on the ground. The candle maker's mouth turns up, very slowly. \"It is...\" she says. You wait. \"...funny.\"",
+   "listen": "funny",
+   "next": "c10"
+  },
+  "c10": {
+   "type": "narration",
+   "text": "她站起來，帶你們繞到鋪子後面。繩子上掛著一床很大的白床單，三個夾子鬆了，一邊拖在地上，風一來就整個鼓起來，真的很像有一個很胖的人站在那裡。牆邊有光，一位老先生正蹲在燈前面找夾子。",
+   "en": "Behind the shop, a huge white sheet is hanging on a line. When the wind fills it, it looks like a very fat person. An old man is looking for his clothespins.",
+   "listen": "person",
+   "next": "d01"
+  },
+  "d01": {
+   "type": "line",
+   "speaker": "shadow-grandpa",
+   "text": "我的床單怎麼了？……整條街？因為我的床單？……它平常沒有這麼厲害。",
+   "en": "What about my sheet? The whole street? Because of my sheet? It's never been so good.",
+   "listen": "street",
+   "next": "d02"
+  },
+  "d02": {
+   "type": "narration",
+   "text": "他從南邊海岸的村子來，逃難的時候每個人只能帶一樣東西，他帶了一個扁扁的木箱，床單是從旅店借的。他把箱子打開給你看，裡面夾著一片一片薄薄的牛皮，刮得很薄很薄，拿到燈前面，紅的綠的都透過來。",
+   "en": "He comes from a village on the south coast. In his flat box there are thin pieces of cowhide. He holds one up to the lamp, and red and green light shines through.",
+   "listen": "coast",
+   "next": "d03"
+  },
+  "d03": {
+   "type": "line",
+   "speaker": "shadow-grandpa",
+   "text": "我們那邊，天黑了以後，白布拉起來，後面點燈，這些就會走路。我爸爸教我的，刮皮，雕花，上色，再燙平。……你們要不要看？反正也睡不著了。",
+   "en": "In our village, we put up a white cloth after dark, with a lamp behind it. Then these can walk. Would you like to see? Nobody can sleep now anyway.",
+   "listen": "lamp",
+   "next": "d04"
+  },
+  "d04": {
+   "type": "narration",
+   "text": "他把床單拉平，用六個夾子夾緊，燈放在後面。白布上先是空空的，然後一匹馬從左邊走出來，腿一節一節會動，走到中間，停下來，打了一個噴嚏。你聽見後面有人笑。回頭一看，抱鍋子的太太坐在她的鍋子上。",
+   "en": "He pulls the sheet flat and puts the lamp behind it. A horse walks out, stops in the middle, and sneezes. Somebody laughs behind you. It's the woman with the pot.",
+   "listen": "flat",
+   "next": "d05"
+  },
+  "d05": {
+   "type": "narration",
+   "text": "人一個一個坐下來，棉被剛好帶在身上。伊蓮也來了，她站在最後面，把燈放在腳邊，就著那一點光寫東西。寫好，她叫你過去，把兩張紙給你看，一張是舊的天氣籤，一張是她剛剛改的。",
+   "en": "More people sit down. They already have their blankets, after all. Elaine stands at the back and writes something new. She shows you two slips of paper.",
+   "listen": "slips",
+   "next": "d06"
+  },
+  "d06": {
+   "type": "passage",
+   "title": "伊蓮的兩張籤",
+   "hand": "page",
+   "text": "【舊的籤　我用了二十二年】\n東風。大。明天還會不會更大，不知道。\n\n【新的籤】\n什麼事：東風。大。\n誰看見的：伊蓮\n在哪裡：塔頂\n幾點：八月二十九日，凌晨一點\n明天：不知道。\n\n【寫在籤背面】\n今天晚上，我站在街口說了十幾次「白沒有進城」，沒有人停下來。我說的是真的。可是跑過去的人聽到的，也是一個人在大聲說話，跟其他人一樣。他們沒有辦法分。\n後來我說：「這是我看見的，十二點整，在塔頂。」有一位先生就停下來問我，塔頂看得到多遠。我告訴他，天氣好的時候，看得到最東邊的那座山。他點點頭，回去睡了。走的時候，他把這幾句話告訴了三個人，一個字都沒有改，因為沒有什麼好改的。\n我以前覺得，籤上只要寫對的事就好，不用寫是我說的，寫了好像在搶功勞。我錯了。寫上名字，是讓人家可以來找我，問我，也可以罵我。\n燭匠那張，我也請他補寫：「什麼事：白床單掉了。誰看見的：燭匠。在哪裡：鋪子後面。幾點：十一點半過一點。」她寫得很快，也很清楚。如果今天晚上她手上有這張紙，大概只會有一個人跑起來，就是床單的主人。\n從明天起，每一張籤都要有這三格。填不出來的，可以貼，不過要寫一個「聽說」。聽說也有用，十六年前要是有人先說一句「我是聽說的」，橋上的人可能就會走慢一點。只是貼上去以前，要先派一個人去看。",
+   "glossary": [
+    {
+     "word": "凌晨",
+     "meaning": "半夜十二點以後，天亮以前。"
+    },
+    {
+     "word": "功勞",
+     "meaning": "做成一件事，別人記得你出過力。"
+    }
+   ],
+   "questions": [
+    {
+     "id": "q7-white-sheet-d06-1",
+     "level": "infer",
+     "prompt": "伊蓮前後說的都是真的，為什麼後來那一句才有人停下來？",
+     "choices": [
+      "後來鐘不響了，她的聲音比較大，大家才聽見",
+      "後來那句說得比較有禮貌，先請大家慢慢走回去",
+      "後來大家已經跑累了，剛好走到她旁邊休息",
+      "後來那句說了誰看見、在哪裡，聽的人可以自己判斷"
+     ],
+     "answer": 3,
+     "explanation": "她在背面寫「他們沒有辦法分」。加上時間、地方，那位先生就能追問塔頂看得多遠，知道這話可不可靠。鐘停是別人那時候聽得見的原因，她在籤上說的理由是有沒有根據。"
+    },
+    {
+     "id": "q7-white-sheet-d06-2",
+     "level": "evaluate",
+     "prompt": "照新的規矩，前面那八段話裡面，賣麵的先生那一段可以怎麼處理？",
+     "choices": [
+      "可以直接貼，因為他真的有告訴抱鍋子的太太",
+      "可以貼，寫上「聽說」，再派人去東門看一下",
+      "一定要丟掉，因為他沒有親眼看見，沒有用處",
+      "可以貼，把「很高」改成「三層樓」就更清楚"
+     ],
+     "answer": 1,
+     "explanation": "賣麵的先生是聽女孩說的，三格填不出來。伊蓮說這種可以貼，要寫「聽說」，還要先去看。「三層樓」是別人加上去的，更不能寫。"
+    },
+    {
+     "id": "q7-white-sheet-d06-3",
+     "level": "interpret",
+     "prompt": "她說寫上名字是讓人家「也可以罵我」，這表示她怎麼看自己說出去的話？",
+     "choices": [
+      "說錯了她願意負責，讓別人找得到她",
+      "她怕被罵，所以以後想少說一點話",
+      "她覺得罵人的人都不對，要記下名字",
+      "她希望大家知道這些消息都是她的功勞"
+     ],
+     "answer": 0,
+     "explanation": "她先說以前不寫名字是怕像在搶功勞，後來明白，名字的用處是讓人可以來問、來罵。願意讓人找到，就是願意對自己的話負責。"
+    }
+   ],
+   "next": "d07"
+  },
+  "d07": {
+   "type": "line",
+   "speaker": "elaine",
+   "text": "十六年前那座橋上，我的籤也少了這三格。……你明天早上拿一疊去貼，好嗎？我看你的字，寫大一點，還可以。",
+   "en": "My slip on that bridge didn't have these three lines either. Will you put up the new ones tomorrow? Your writing is fine when you make it bigger.",
+   "listen": "either",
+   "next": "d08"
+  },
+  "d08": {
+   "type": "narration",
+   "text": "天快亮的時候，戲演完了，燈油也燒完了。阿公要把床單拆下來還給旅店，拉到一半，風又把它鼓起來，後面走過的一位先生倒吸一口氣，抱緊他的枕頭。大家一起看著那床床單。",
+   "en": "The show ends just before dawn. As the old man takes down the sheet, the wind fills it again. A man jumps and holds his pillow tight. Everyone looks at the sheet.",
+   "listen": "pillow",
+   "next": "d09"
+  },
+  "d09": {
+   "type": "choice",
+   "prompt": "這床床單要怎麼辦？",
+   "options": [
+    {
+     "text": "「就掛在這裡，畫一張臉，誰來都知道它是床單。」",
+     "next": "d10",
+     "effects": [
+      {
+       "kind": "flag",
+       "flag": "q7-sheet-face"
+      }
+     ]
+    },
+    {
+     "text": "「每天晚上都來演。看過的人，就不會怕了。」",
+     "next": "d12",
+     "effects": [
+      {
+       "kind": "flag",
+       "flag": "q7-sheet-stage"
+      }
+     ]
+    }
+   ]
+  },
+  "d10": {
+   "type": "narration",
+   "text": "燭匠拿出一截炭筆，畫了兩個圓圈當眼睛，畫得很慢。嘴巴的部分，她還在想，轉頭去喝了一口水，再轉回來，嘴巴已經畫好了，笑得歪歪的。大家都看小龍，小龍看天空，兩隻爪子藏在背後。",
+   "en": "The candle maker draws two round eyes, very slowly. When she turns around for some water, somebody adds a crooked smile. The dragon looks up at the sky with its paws behind its back.",
+   "listen": "crooked",
+   "next": "d11"
+  },
+  "d11": {
+   "type": "line",
+   "speaker": "clerk",
+   "text": "這樣……很好。它看起來……比我還……會說話。",
+   "en": "That is... very good. It looks like... a better talker... than me.",
+   "listen": "talker",
+   "next": "d15"
+  },
+  "d12": {
+   "type": "line",
+   "speaker": "shadow-grandpa",
+   "text": "每天晚上？那我要想新的戲。……今天晚上這個就很好。一床床單，嚇跑三條街。燭匠師傅，妳來演妳自己。",
+   "en": "Every night? Then I need a new story. This one is perfect. One sheet scares three streets away. Candle maker, will you play yourself?",
+   "listen": "story",
+   "next": "d13"
+  },
+  "d13": {
+   "type": "line",
+   "speaker": "clerk",
+   "text": "我……說話很慢。",
+   "en": "I... speak... slowly.",
+   "listen": "slowly",
+   "next": "d14"
+  },
+  "d14": {
+   "type": "line",
+   "speaker": "shadow-grandpa",
+   "text": "那就更好了，大家會等你。",
+   "en": "Even better. They'll wait for you.",
+   "listen": "better",
+   "next": "d15"
+  },
+  "d15": {
+   "type": "narration",
+   "text": "你把那一疊新的籤抱在懷裡往回走，東邊已經有一點亮。塔門口有一個人剛換下來，盔甲太大，肩膀的地方墊了布。她看看你的臉，再看看你跑了一夜的鞋子，蹲下去，一個圈，繞過去，拉緊。你抱著籤，剛好沒有手。",
+   "en": "You carry the new slips back in the first light. At the tower door, someone in armor that's too big looks at your face, and then at your shoes. She bends down and ties your laces for you.",
+   "listen": "armor",
+   "next": "d16"
+  },
+  "d16": {
+   "type": "narration",
+   "text": "教室裡，隔壁兩格的人已經睡了，棉被拉到鼻子上。你把今天凌晨的事寫成兩張，有三格，字很大，壓在他們的鞋子底下，他們一起來就會踩到。最底下你寫了對不起，也寫了你的名字。",
+   "en": "The two families are asleep again. You write down what really happened, in big letters, and put it under their shoes. At the bottom you write that you're sorry, and you add your name.",
+   "listen": "sorry",
+   "next": "d17"
+  },
+  "d17": {
+   "type": "branch",
+   "if": {
+    "flag": "q7-sheet-face"
+   },
+   "then": "d18",
+   "else": "d19"
+  },
+  "d18": {
+   "type": "ending",
+   "endingId": "sheet-face",
+   "title": "只說了一個字的燭匠",
+   "entry": "半夜大家說白進城了，我也跟著喊，其實我在睡覺。我問到第九個人，才問到燭匠，她看見的是白床單，只來得及說一個白字。霧鐘被大家嚇到，響個不停，我喊了牠的名字。現在床單上有一張臉，伊蓮的籤多了三格。",
+   "rewards": [
+    {
+     "kind": "coins",
+     "amount": 25
+    }
+   ]
+  },
+  "d19": {
+   "type": "ending",
+   "endingId": "sheet-stage",
+   "title": "一床床單嚇跑三條街",
+   "entry": "旅店的白床單，現在每天晚上都演影子戲，燭匠演她自己，說得很慢，大家都等她。那天半夜就是她先喊的，她想說白床單，只來得及說一個字，三條街的人就跑起來了，我也喊了，我那時候還在睡覺。問到第九個人，才問到她。",
+   "rewards": [
+    {
+     "kind": "coins",
+     "amount": 25
+    }
+   ]
+  }
+ }
+}

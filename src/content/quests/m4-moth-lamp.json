@@ -33,7 +33,7 @@
     "a01": {
       "type": "narration",
       "text": "一月二十二日，海上起了薄霧。你正在船艙裡教小龍打自己的名字，牠剛打到 G，上面忽然傳來一聲大叫。尼可平常說話都像在數拍子，你從來沒有聽過他叫這麼大聲。",
-      "en": "It was January twenty-second. There was a thin fog on the sea. You were with the dragon in the ship. Then Niko shouted. He never shouted before.",
+      "en": "It was January twenty-second. There was a thin fog on the sea. You were with the dragon in the ship. Then Nico shouted. He never shouted before.",
       "next": "a02"
     },
     "a02": {
@@ -47,7 +47,7 @@
     "a03": {
       "type": "narration",
       "text": "你跑上甲板。今晚有霧，尼可提早點了大燈，四面的蓋子全部打開，替漁船照路。現在西邊還是亮的，東邊卻黑漆漆的。燈芯沒有壞，火燒得好好的，可是朝東的玻璃外面，趴著一個比門板還大的黑影。",
-      "en": "You ran up. Niko opened all four sides of the lamp tonight, because there was fog. The west side was bright. But the east side was dark. The fire was fine. Something big and black was on the glass.",
+      "en": "You ran up. Nico opened all four sides of the lamp tonight, because there was fog. The west side was bright. But the east side was dark. The fire was fine. Something big and black was on the glass.",
       "next": "a04"
     },
     "a04": {
@@ -67,7 +67,7 @@
     "a05": {
       "type": "narration",
       "text": "尼可拿掃把去趕那個黑影，黑影抖了抖，貼得更緊了。你看著光從玻璃裡跑出來，一條一條，直直地往前走。它不會轉彎，前面有東西擋著，後面就黑了。",
-      "en": "Niko tried to move it with a broom. It did not go. You looked at the light. Light goes straight. It does not turn. Something was in its way, so the east was dark.",
+      "en": "Nico tried to move it with a broom. It did not go. You looked at the light. Light goes straight. It does not turn. Something was in its way, so the east was dark.",
       "next": "a06"
     },
     "a06": {
@@ -104,7 +104,7 @@
     "a08a": {
       "type": "narration",
       "text": "光撞到鏡子，照原路跑回來，正好照進你的眼睛。你眼前全是綠色的圓圈，什麼也看不到。尼可扶著你的手，把鏡子轉斜一點，光就往旁邊跑了。",
-      "en": "The light came right back into your eyes! You saw only green circles. Niko helped you turn the mirror a little. Then the light went to the side.",
+      "en": "The light came right back into your eyes! You saw only green circles. Nico helped you turn the mirror a little. Then the light went to the side.",
       "next": "a09"
     },
     "a08b": {
@@ -180,7 +180,7 @@
     "b05b": {
       "type": "narration",
       "text": "「O 跟 I？」尼可在下面想了半天，拼不出東西來。老水手走過來，叫你不要拆開，把整串再說一次。三長，兩短。拉斯剛好端茶上來，臉都嚇白了。",
-      "en": "\"O and I?\" said Niko. It was not a word. \"Say it all together,\" said the old sailor. Three long, two short. On land, those are bad words. Las was afraid. \"Who is hurt?\" he asked.",
+      "en": "\"O and I?\" said Nico. It was not a word. \"Say it all together,\" said the old sailor. Three long, two short. On land, those are bad words. Las was afraid. \"Who is hurt?\" he asked.",
       "next": "b06"
     },
     "b06": {
@@ -530,7 +530,7 @@
     "d10a": {
       "type": "narration",
       "text": "尼可看見那邊的光熄了，也看了好一會兒。他說他來這裡八年，每年冬天，那條光都亮到天亮，他從來沒有看過它這麼早熄。",
-      "en": "Niko looked at the dark door, too. \"I was here for eight winters,\" he said. \"That light was always on all night. Not today.\"",
+      "en": "Nico looked at the dark door, too. \"I was here for eight winters,\" he said. \"That light was always on all night. Not today.\"",
       "next": "d11"
     },
     "d11": {

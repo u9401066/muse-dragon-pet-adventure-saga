@@ -1,0 +1,565 @@
+{
+  "questId": "q7-dragon-cushion",
+  "title": "小龍有了自己的坐墊",
+  "curriculum": [
+    "健 Fa-IV-2"
+  ],
+  "grade": 7,
+  "thread": "companion",
+  "status": "published",
+  "zone": "everlight-tower",
+  "giver": "小龍",
+  "note": "抄寫房的牆角多了一個草編的坐墊，小龍說那是牠的，誰都不准坐。牠要你替牠寫一塊牌子。",
+  "needs": [
+    "done:m7-dragon-recites"
+  ],
+  "cast": {
+    "apprentice": "諾拉",
+    "copy-boy": "佩里",
+    "lia": "莉亞",
+    "cyrus": "賽勒斯"
+  },
+  "beats": [
+    {
+      "object": "straw-cushion",
+      "at": "a01",
+      "until": "b01",
+      "objective": "三月二日早上，小龍在抄寫房的牆角大聲宣布事情。去看看"
+    },
+    {
+      "object": "copy-desk",
+      "at": "b01",
+      "until": "c01",
+      "objective": "第二天，坐墊空著，長桌子那邊卻有人一直掉到地上"
+    },
+    {
+      "object": "straw-cushion",
+      "at": "c01",
+      "objective": "傍晚，學徒都去吃飯了。牆角還有一條尾巴"
+    }
+  ],
+  "adds": [
+    {
+      "id": "straw-cushion",
+      "kind": "clue",
+      "sprite": "straw",
+      "name": "牆角的草編坐墊",
+      "at": [
+        8,
+        3
+      ],
+      "room": "copy-room",
+      "when": "before",
+      "talk": [
+        "新的坐墊，聞起來像剛割過的草地。旁邊立著一塊牌子，字有點歪。"
+      ]
+    },
+    {
+      "id": "lent-cushion",
+      "kind": "clue",
+      "sprite": "straw",
+      "name": "出借中的坐墊",
+      "at": [
+        4,
+        5
+      ],
+      "room": "copy-room",
+      "when": "after",
+      "talk": [
+        "坐墊中間凹下去一塊，坐得很熟了。紙條上寫著：「可以借，要說。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "lent-cushion",
+      "ending": "say-borrow",
+      "talk": [
+        "紙條上寫著：「可以借，要說。」底下有人畫了一排小圓圈，借一次畫一個，已經畫到紙的背面去了。",
+        "小龍說牠每一次都有回答「好」。今天說了四十一次，喉嚨有點啞。"
+      ]
+    },
+    {
+      "object": "lent-cushion",
+      "ending": "tell-one-thing",
+      "talk": [
+        "紙條上寫著：「可以借，要說。」底下多了一行小字：「昨天說過的不算。」",
+        "賽勒斯今天來借了一次。他說他六歲的時候，偷過隔壁一顆李子，是酸的。小龍答應不告訴別人。"
+      ]
+    },
+    {
+      "object": "nora7",
+      "talk": [
+        "「長凳子我量過了，坐六個人剛好。第七個請去坐坐墊。……對，龍也算一個。」"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "切口有三個角的草",
+    "kind": "life",
+    "text": "苗栗的苑裡和臺中的大甲，老一輩的人用一種叫藺草的植物編蓆子、帽子和坐墊。把它的莖切斷來看，切口是三角形的，所以也叫三角藺。草要先晒乾、壓扁，才編得動。苑裡用藺草編蓆子，將近三百年前就有紀錄。後來流行編草帽，一九三六年賣到國外的草帽超過一千萬頂，在當時臺灣賣出去的東西裡面，只排在糖和米的後面。那時候會編的多半是媽媽和阿嬤，有的家裡全靠她們的手賺錢。編好的藺草有一股淡淡的草香，現在到苑裡的藺草文化館，還可以自己坐下來編編看。",
+    "sketch": [
+      "三角形切口",
+      "晒乾壓扁",
+      "草帽",
+      "草蓆"
+    ],
+    "sources": [
+      "https://www.moa.gov.tw/ws.php?id=7695",
+      "https://kmweb.moa.gov.tw/redirect_files.php?id=156653"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "抄寫房的牆角多了一樣東西，圓圓的，扁扁的，用草編成，聞起來像剛割過的草地。小龍坐在上面。說得準一點，是牠的屁股坐在上面，肚子跟尾巴都在地板上，可是牠的臉，像坐在全國最高的一張椅子上。",
+      "en": "There is something new in the corner of the copy room. It is round and flat, and it smells like a field that has just been cut. The dragon is sitting on it. Most of the dragon is on the floor, to be honest, but its face says that this is the highest seat in the kingdom.",
+      "listen": "corner",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "我有位子了！我這輩子，坐過石頭，坐過船，坐過別人的帽子，從來沒有坐過「我的」！",
+      "en": "I have a seat! I've sat on rocks, on boats, and on other people's hats. But I've never, ever sat on \"mine\"!",
+      "listen": "hats",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "諾拉說，昨天有一位叫瑪塔的大嬸從河口來，請她代筆，寫信給嫁到山裡的女兒。諾拉不收錢。今天早上一開門，門口就放著這個，外面包著一塊布，裡面夾著一張紙。",
+      "en": "Nora explains. Yesterday, a woman named Mata came from the river mouth and asked her to write a letter to a daughter in the mountains. Nora would not take any money. This morning, when she opened the door, this was waiting outside, wrapped in a cloth.",
+      "listen": "wrapped",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "apprentice",
+      "expr": "smile",
+      "text": "她說給用得到的人。我才念到「用得到」，牠就已經坐上去了。",
+      "en": "She says it's for anyone who can use it. I was still reading the word \"use\" when the dragon sat down.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你字寫得快，幫我寫一塊牌子。我講，你寫。不可以改喔。",
+      "en": "You write fast, so make me a sign. I talk, and you write. No changes!",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "牠講得很慢，眼睛閉著，一隻爪子在空中點來點去，跟賽勒斯念稿子的時候一模一樣。你一個字也沒有改。寫完，你把瑪塔的紙和這塊牌子一起立在牆邊，學徒們放下筆，圍過來看。",
+      "en": "It speaks slowly with its eyes closed and one claw in the air, just like Cyrus when he reads his work aloud. You don't change a single word. Then you lean Mata's paper and the sign against the wall, and the apprentices put down their pens and come to look.",
+      "listen": "claw",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "passage",
+      "title": "坐墊的信，和坐墊的牌子",
+      "text": "一、瑪塔的信\n\n給拿到坐墊的人：\n這是我們河口的三角草編的。你把草莖切斷來看，切口有三個角，所以叫這個名字。夏天割，割回來要馬上晒，最怕下雨。半夜聽見雨聲，全家都爬起來收草，連我婆婆也爬起來，她八十歲，跑得比我快。收完大家坐在門檻上喘氣，雨又不下了，只好再搬出去。\n晒乾了壓扁，噴一點水讓它軟，才編得動。我們是七、八個人圍著坐，一面編，一面講村子裡的事。你這個坐墊左邊那一角特別密，因為那時候正講到要緊的地方，大家的手都緊了。右下角鬆了一格，那是在笑。我本來想拆掉重編，我姊姊說不要，她說拆了就聽不出來那天晚上有誰。\n有幾件事請你記得。\n不要泡水。溼了，放在有風的地方吹乾，不要拿到火邊去烤，草會脆，一坐就斷。\n不要收起來。我姊姊有一張很好的蓆子，捨不得給人坐，在櫃子裡放了三年，拿出來是綠色的，一股霉味，只好丟掉。\n草的香味，坐熱了才出得來。有人說，愈多人坐愈香。這個我不敢說一定是真的。我家門口那一張，坐了十一年，小孩、客人、隔壁的貓都坐，到現在還是香的。貓坐的那一塊，我分不出來是草香還是貓香。\n瑪塔　（諾拉代筆）\n\n二、牆角的牌子\n\n第一條　這個牆角是龍的位子。\n第二條　這個坐墊也是。晒得到太陽的那塊地板，下午也是。\n第三條　不准坐。不准摸。不准問可不可以坐。\n第四條　可以看，不可以看太久。\n第五條　從前面走過去的人，要說「哇」。\n第六條　龍不在的時候，還是龍的，照第三條。\n（口述：龍。代筆的人不負責。）",
+      "questions": [
+        {
+          "id": "q7-dragon-cushion-a07-1",
+          "level": "evaluate",
+          "prompt": "瑪塔在信裡說的事，哪一件她自己也沒有把握？",
+          "choices": [
+            "三角草的切口有三個角",
+            "坐的人愈多，坐墊愈香",
+            "蓆子收在櫃子裡會發霉",
+            "她家門口的那一張還是香的"
+          ],
+          "answer": 1,
+          "explanation": "她說「有人說」，又說「不敢說一定是真的」。她只肯說自己聞得到的：門口那一張坐了十一年，還是香的。"
+        },
+        {
+          "id": "q7-dragon-cushion-a07-2",
+          "level": "interpret",
+          "prompt": "「右下角鬆了一格，那是在笑。」瑪塔寫這一句，用的是什麼口氣？",
+          "choices": [
+            "不好意思，怕人家嫌她手藝差",
+            "有一點生氣，怪別人不專心",
+            "很著急，希望對方趕快送回來修",
+            "像在介紹那天晚上有多熱鬧"
+          ],
+          "answer": 3,
+          "explanation": "編密的地方是聽到要緊處，編鬆的地方是在笑。她把兩個不整齊的地方，都當成那天晚上留下來的記號。"
+        },
+        {
+          "id": "q7-dragon-cushion-a07-3",
+          "level": "infer",
+          "prompt": "如果大家都照牌子做，小龍又常常不在，這個坐墊最後比較像誰的東西？",
+          "choices": [
+            "瑪塔的姊姊櫃子裡的那一張",
+            "瑪塔家門口的那一張",
+            "瑪塔的婆婆半夜收的草",
+            "瑪塔寄給女兒的那封信"
+          ],
+          "answer": 0,
+          "explanation": "牌子第六條說，龍不在的時候也不准坐。沒有人坐，跟收進櫃子差不多，姊姊那一張就是這樣壞掉的。"
+        },
+        {
+          "id": "q7-dragon-cushion-a07-4",
+          "level": "infer",
+          "prompt": "牌子不准人家坐，卻要人家說「哇」。從這兩條放在一起，可以猜到什麼？",
+          "choices": [
+            "牠覺得大家平常不夠有禮貌",
+            "牠擔心坐墊會被別人偷走",
+            "牠很希望有人走過來看牠",
+            "牠想知道誰的聲音最大"
+          ],
+          "answer": 2,
+          "explanation": "不准問、不准摸，都是在趕人；要說「哇」，又得有人從牠前面走過去才行。兩條合起來，牠想要有位子，也想要有人來。"
+        }
+      ],
+      "hand": "letter",
+      "glossary": [
+        {
+          "word": "三角草",
+          "meaning": "莖有三個角的一種草，晒乾了可以編東西。"
+        },
+        {
+          "word": "口述",
+          "meaning": "自己用嘴巴說，請別人寫下來。"
+        }
+      ],
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "copy-boy",
+      "text": "這裡寫「不准看太久」。……請問，多久算太久？",
+      "en": "It says, \"Don't look too long.\" Excuse me, but how long is too long?",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "看到我不好意思了，就算太久。",
+      "en": "When I start to feel shy, that's too long.",
+      "listen": "shy",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "那天早上，抄寫房裡的人都很守規矩。墨瓶放在牆角旁邊的架子上，誰要加墨，都得從小龍前面走過去，走過去就說「哇」。六個學徒，一個早上，一共說了二十三次。賽勒斯推開門，站在門口聽。",
+      "en": "Everyone in the copy room follows the rules that morning. The ink is kept near the corner, so whenever people need more, they have to walk past the dragon and say, \"Wow.\" Six apprentices say it twenty-three times. Cyrus opens the door and stands there, listening.",
+      "listen": "rules",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "請問，這裡是誰牙齒痛？",
+      "en": "Excuse me. Who has a toothache in here?",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "三月三日，你還沒有走進抄寫房，先聽見「咚」的一聲。有人說「沒事」。隔一下子，又是「咚」，另一個人說「我也沒事」。你把門推開，牆角的坐墊空空的，牌子站得筆直。",
+      "en": "On March third, before you even get to the copy room, you hear a thump. \"I'm fine,\" somebody says. Then there is another thump. \"I'm fine, too,\" says someone else. You open the door. The cushion in the corner is empty, and the sign is standing up straight beside it.",
+      "listen": "thump",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "長桌子前面那條長凳，剛好坐六個學徒。今天坐了六個學徒跟一條龍。小龍擠在佩里和莉亞中間，下巴放在桌上，尾巴沒有地方放，就放在大家的腳上。牠每吸一口氣，肚子就大一圈，坐最旁邊的那個就掉下去。",
+      "en": "The bench is just long enough for six apprentices. Today it is holding six apprentices and a dragon. The dragon is squeezed in between Perry and Lia, with its chin on the desk and its tail across everyone's feet. Each time it breathes in, its tummy grows, and the person at the end falls off.",
+      "listen": "squeezed",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "copy-boy",
+      "text": "請問，你可以少吸一點嗎？",
+      "en": "Excuse me. Could you breathe a little less, please?",
+      "listen": "breathe",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "determined",
+      "text": "我在巡邏。我在看有沒有人要坐我的位子。",
+      "en": "I'm on guard. I'm watching for anyone who wants to sit in my seat.",
+      "listen": "guard",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "你坐到牠旁邊，照牠的方向看過去。中間隔著一個大書架，牆角連一根草也看不見。你沒有把這件事說出來。諾拉拿來一疊剛抄好的紙，每一張的字，到了最右邊都往下掉，好像跟著人一起掉到地上。",
+      "en": "You sit down and look the same way the dragon is looking. A big bookshelf is blocking the view, and you can't see one bit of the corner. You don't mention it. Nora brings over the morning's pages. On every one, the lines drop at the right end, as if the words had fallen off the bench, too.",
+      "listen": "blocking",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "今天抄了十二張，十二張都是斜的。牠坐在這裡，我們的字也想下班了。",
+      "en": "We've copied twelve pages today, and all twelve of them slope down. With the dragon sitting here, even our words want to go home.",
+      "listen": "slope",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "你想，一定是那個坐墊不好坐。草編的，底下是石頭地，又硬又冷，牠愛面子，不好意思說。這個容易。你先去借了一條毯子墊在底下，又把坐墊拖到窗戶邊有太陽的地方，再把縫鬆的那一角轉到後面去，免得扎到牠的尾巴。",
+      "en": "You decide that the cushion must be uncomfortable. The stone floor under it is hard and cold, and the dragon is too proud to say so. That is easy to fix. You put a blanket under the cushion, drag it into the sun, and turn the loose corner to the back, where it can't poke the dragon's tail.",
+      "listen": "uncomfortable",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "smile",
+      "text": "喔。好軟。好暖。謝謝喔。",
+      "en": "Oh. So soft. So warm. Thank you.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "牠坐得很端正。你在心裡數，一，二，三。佩里在那邊小聲問莉亞，「鬱」這個字最下面是不是有一把匕首。小龍的耳朵轉過去。莉亞說，她覺得這個字像一個人在很擠的房間裡找東西。你數到十九。",
+      "en": "It sits up very straight. You count in your head: one, two, three. At the desk, Perry whispers a question about the word for \"gloomy.\" The dragon's ear turns toward them. Lia thinks the word looks like somebody hunting for something in a crowded room. You have counted to nineteen.",
+      "listen": "crowded",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "「咚。」小龍已經不在坐墊上了。你回頭一看，長凳子上又是六個學徒跟一條龍，牠把鼻子湊在佩里的紙上面，問他，人在哪裡，東西又在哪裡，牠怎麼都沒有看到。",
+      "en": "Thump! The dragon isn't on the cushion anymore. When you look back, there are six apprentices and a dragon on the bench again. Its nose is right on Perry's paper. \"Where is the person?\" it is asking. \"And where is the thing? I can't see them.\"",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "莉亞每寫完一個字，都要站起來看一看，再坐下去。站起來的時候還好，要坐下去的時候，位子常常已經沒有了。她揉著膝蓋看牆角，看那個空的、軟的、晒得到太陽的坐墊，看了一會，照規矩說：「哇。」",
+      "en": "Lia always stands up to look at each word after she writes it. Standing up is fine, but when she wants to sit down again, her place is often gone. She rubs her knees and looks at the corner, where the soft cushion lies empty in the sun. Then she follows the rule and says, \"Wow.\"",
+      "listen": "knees",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "recall",
+      "prompt": "你把毯子抱回來。小龍說坐墊「很好」、「很軟」、「很暖」，可是數到十九就跑掉了。牠跑回來，是為了什麼？從牠今天做的事裡，把那兩個字找出來",
+      "answer": "熱鬧",
+      "tiles": [
+        "熱",
+        "鬧",
+        "安",
+        "靜",
+        "太",
+        "陽",
+        "毯",
+        "子",
+        "舒",
+        "服"
+      ],
+      "notes": [
+        {
+          "title": "牆角",
+          "quote": "聽得見大家說話，看不見大家"
+        },
+        {
+          "title": "長凳",
+          "quote": "很擠，很硬，一直有人掉下去"
+        },
+        {
+          "title": "牠跑回來以後",
+          "quote": "把鼻子湊在佩里的紙上，問東問西"
+        }
+      ],
+      "almost": [
+        {
+          "text": "舒服",
+          "reply": "長凳又擠又硬，坐墊軟多了。要舒服的話，牠應該留在牆角才對。"
+        },
+        {
+          "text": "太陽",
+          "reply": "坐墊就在太陽底下，長凳那邊反而晒不到。"
+        }
+      ],
+      "miss": "你把這兩個字放進去，又看了看那條長凳，覺得對不上。",
+      "explanation": "牠自己沒有說，是你從牠的耳朵和鼻子看出來的，所以先不要說得太肯定，等一下再問牠。",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "傍晚，鈴一響，學徒們把筆洗好，一個跟一個跑去吃飯，長凳子一下子空了。你走到門口，看見牆角還有一條尾巴。小龍坐在坐墊上，整間屋子都是牠的，沒有人來搶。你走過去，在牠旁邊的地板上坐下來。",
+      "en": "In the evening, the bell rings. The apprentices wash their pens and run off to supper, and the long bench is empty all at once. At the door, you notice a tail in the corner. The dragon is sitting on its cushion with the whole room to itself. You go over and sit down on the floor beside it.",
+      "listen": "supper",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "tale",
+      "title": "七步",
+      "text": "石頭地真的很冷。小龍沒有轉頭。牠看著牌子，自己小聲地說了一句：「哇。」\n\n說完，牠好像在等，等有沒有別人也要說。\n\n桌上還有一枝筆沒有洗乾淨，在滴水，滴一下，停很長，再滴一下。你沒有說你數到十九的事，也沒有說那個書架會擋到。你問牠，坐在這裡怎麼樣？\n\n「很好。」小龍說，「很軟。」\n\n筆又滴了一下。\n\n「很暖。」牠說。\n\n再滴一下。\n\n「……這裡好遠。」\n\n你看看長桌子。你站起來走過去，再走回來。七步。你告訴牠，才七步。牠的腳比較大，四步就到了，如果尾巴也算，根本不用走。\n\n「你走的時候算七步。」小龍說，「你坐在這裡聽他們笑，就不是七步了。」\n\n「他們早上在笑什麼？」\n\n「我問了啊。他們說，沒有啦，你要坐在旁邊才好笑。」牠把下巴放到地板上，「我就走過去坐旁邊。可是他們已經笑完了。」\n\n你想了想，問牠，那這個坐墊還要不要？\n\n牠馬上把四隻腳都收到坐墊上，收不進來的，就用尾巴圈住。\n\n「要！當然要！這是我的！」\n\n「好，好，是你的。」\n\n「我只是，」小龍說，「想要它是我的，也想要坐在那裡。你有沒有那種，兩個都要的時候？」\n\n你說有。你說昨天晚餐就有。\n\n外面傳來碗的聲音，還有很多人一起講話的聲音，聽不清楚在講什麼。小龍的兩隻耳朵都轉過去了。",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "門又開了。莉亞跑回來拿她忘記的手套，袖子拖在地上。她經過牆角，先說了一聲「哇」，再站在牌子前面，一個字一個字念到第三條。念完，她把手舉起來，像上課的時候一樣。",
+      "en": "The door opens again. Lia has come back for the gloves she forgot, with her sleeves trailing on the floor. She says \"wow\" as she passes the corner. Then she stops in front of the sign and reads it, word by word, down to rule three. Then she puts her hand up, as if she were in class.",
+      "listen": "trailing",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "lia",
+      "text": "它說不准問可不可以坐。……那我可不可以問，可不可以問？",
+      "en": "It says I can't ask if I can sit here. But can I ask if I can ask?",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "小龍張著嘴，看看你，看看牌子，又看看莉亞的膝蓋。那上面有兩塊青青的，一塊是早上的，一塊是下午的，都是從長凳上掉下去的時候撞的。牠慢慢地把一隻腳從坐墊上拿下來，再拿下來一隻。",
+      "en": "The dragon looks at you, at the sign, and then at Lia's knees. There are two bruises on them, one from the morning and one from the afternoon. She got them both when she fell off the bench. Slowly, the dragon takes one foot off the cushion, and then another.",
+      "listen": "bruises",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "……改一條。你幫我寫。「可以借。」後面再寫，「要說。」",
+      "en": "Change one rule. Write this for me: \"You may borrow it.\" And after that, \"You have to say.\"",
+      "listen": "borrow",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "你撕了一張紙條，寫上這五個字，貼在第三條上面。莉亞湊過來看，她的手已經伸到草的邊邊上了，又縮回來，背到後面去。",
+      "en": "You write it on a strip of paper and stick it over rule three. Lia leans in to look. Her hand is already reaching for the cushion, but she pulls it back.",
+      "listen": "reaching",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "lia",
+      "text": "要說什麼？",
+      "en": "Say what?",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "小龍愣住了。牠只想到要說，沒有想過要說什麼。牠用尾巴碰碰你，叫你快一點想。兩種都通，兩種牠都會喜歡。",
+      "en": "The dragon hasn't thought about that at all. It pokes you with its tail, so you had better think of something, and fast. It could mean two things, and the dragon would like either one.",
+      "listen": "either",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "choice",
+      "prompt": "「要說」後面沒有寫完。你替小龍怎麼解釋？",
+      "options": [
+        {
+          "text": "「說一聲『借我』就好，牠會說好。」",
+          "next": "c11",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-cushion-say"
+            }
+          ]
+        },
+        {
+          "text": "「說一件你今天的事給牠聽。」",
+          "next": "c14",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-cushion-tell"
+            }
+          ]
+        }
+      ]
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "lia",
+      "expr": "smile",
+      "text": "借我！",
+      "en": "May I borrow it?",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "smile",
+      "text": "好！……再問一次。",
+      "en": "Yes! Ask me again.",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "narration",
+      "text": "莉亞又說了一次，小龍又說了一次好。她在坐墊上坐下來，兩隻腳伸得直直的，剛好坐滿一半。小龍看看剩下的那一半，把下巴放了上去。外面有人在喊莉亞吃飯，喊了三聲，她都沒有聽見。",
+      "en": "Lia asks again, and the dragon says yes again. She sits down with her legs straight out, and she takes up exactly half of the cushion. The dragon looks at the other half and puts its chin there. Outside, somebody calls Lia to supper three times, and she doesn't hear any of them.",
+      "listen": "exactly",
+      "next": "c17"
+    },
+    "c14": {
+      "type": "line",
+      "speaker": "lia",
+      "text": "我今天寫了四十個字。有一個字，我寫完站起來看，覺得它在瞪我。我就幫它把眼睛塗掉了。",
+      "en": "I wrote forty words today. When I stood up to look at one of them, I thought it was staring at me. So I painted over its eyes.",
+      "listen": "staring",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "哪一個字？明天指給我看！……好，可以坐。坐很久也可以。",
+      "en": "Which word? Show me tomorrow! All right, you may sit. You may sit as long as you like.",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "narration",
+      "text": "莉亞坐下來，兩隻腳伸得直直的，剛好坐滿一半。小龍把下巴放在另外一半上，問她，那後來呢？塗掉以後它看不看得見？外面有人在喊莉亞吃飯，喊了三聲，她都沒有聽見。",
+      "en": "Lia sits down with her legs straight out, and she takes up exactly half of the cushion. The dragon puts its chin on the other half. \"And then what?\" it asks. \"Can it still see?\" Outside, somebody calls Lia to supper three times, and she doesn't hear any of them.",
+      "next": "c17"
+    },
+    "c17": {
+      "type": "narration",
+      "text": "三月四日早上，坐墊不在牆角了。它在長凳子的旁邊，離佩里的腳大約一步。上面坐的是一個眼睛痠的學徒，小龍趴在他後面，讓他當椅背靠。長凳子坐了五個人，到中午都還沒有聽見「咚」。佩里說太安靜了，他有一點不習慣。",
+      "en": "On the morning of March fourth, the cushion is no longer in the corner. It is next to the bench, about one step from Perry's feet. An apprentice with tired eyes is resting on it, and the dragon is lying behind him so that he has something to lean on. Five people are on the bench. It is almost noon, and there hasn't been one thump. Perry says it is so quiet that it feels strange.",
+      "listen": "noon",
+      "next": "c18"
+    },
+    "c18": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "今天的字，一張也沒有斜。……喂，後面那個，不可以在坐墊上寫，墨會滴下去！",
+      "en": "Not one page is sloping today. Hey, you in the back! No writing on the cushion! The ink will drip!",
+      "listen": "drip",
+      "next": "c19"
+    },
+    "c19": {
+      "type": "branch",
+      "if": {
+        "flag": "q7-cushion-say"
+      },
+      "then": "c20",
+      "else": "c21"
+    },
+    "c20": {
+      "type": "ending",
+      "endingId": "say-borrow",
+      "title": "可以借，要說一聲",
+      "entry": "誰要坐，先說「借我」，小龍就說「好」。有人坐下去才想到忘了說，站起來說完，再坐一次。小龍自己有一次也說了「借我」，然後自己說好。我替牠墊過毯子，又轉過方向，全都沒有用，坐墊搬到長凳旁邊，牠就坐得住了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        }
+      ]
+    },
+    "c21": {
+      "type": "ending",
+      "endingId": "tell-one-thing",
+      "title": "可以借，要說一件事",
+      "entry": "佩里說他早上穿錯了別人的襪子。坐在長凳上的那個人低頭看了一看，說，喔，原來在你那裡。要坐小龍的坐墊，就要先說一件今天的事，昨天說過的不算。毯子跟方向都是我多想的，坐墊搬到長凳旁邊，牠就坐得住了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        }
+      ]
+    }
+  }
+}

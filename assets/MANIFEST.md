@@ -76,6 +76,16 @@
 | `maps/wayside/estuary-sketch.webp` | 五境行旅，河口圖亭 | 768×640 WebP，透明背景 | 117664 | `8b76f612eaefe8078e49adf6f179b1882d8fdf3e5f6a84ac53525613ff2aff72` | ImageGen 原創，ImageMagick 切圖轉檔，洛恩地景與觀察小圖 |
 | `maps/wayside/white-claw.webp` | 五境行旅，白鉗潮坪 | 768×640 WebP，透明背景 | 93590 | `a5e130d6c7129ac16006a64de923f0f1c3c420092fc432f9ae33bcf2acfbca9c` | ImageGen 原創，ImageMagick 切圖轉檔，洛恩地景與觀察小圖 |
 | `maps/wayside/turtle-lookout.webp` | 五境行旅，龜背望台 | 768×640 WebP，透明背景 | 97750 | `575fb254981a4e0855ad1b2ad90bb851aab406b7407fd3f7011398cc148f7e4b` | ImageGen 原創，ImageMagick 切圖轉檔，洛恩地景與觀察小圖 |
+| `maps/wayside/which-way.webp` | 大道觀察點，指路木牌 | 480×400 WebP，透明背景 | 20398 | `7607a29e7986172374497e9b3f28fce597bec3030554357c363014cf640c6132` | 由本專案 `map/traces/two-way-sign.webp` 以 ImageMagick 放大置中，沒有新畫 |
+| `maps/wayside/side-by-side.webp` | 大道觀察點，並排的腳印 | 480×400 WebP，透明背景 | 28994 | `55336614e6336019dcacf283b545e520480dd66ba6efd36f94f98b795333d91f` | 由本專案 `map/traces/narrow-prints.webp` 以 ImageMagick 放大置中，沒有新畫 |
+| `maps/wayside/last-dandelion.webp` | 大道觀察點，石縫裡的蒲公英 | 480×400 WebP，透明背景 | 34268 | `e197f3ddc3a970a93577cbeefd301f2922b77bd3ba1352f01fe060daba6dd81d` | 由本專案 `map/traces/dandelion.webp` 以 ImageMagick 放大置中，沒有新畫 |
+| `maps/wayside/hat-tree.webp` | 大道觀察點，勾住帽子的刺樹 | 480×400 WebP，透明背景 | 46584 | `89aa58f4e4097cf5282092277950dd0a67e281b37b715b21acaeaa4e0acaa538` | 由本專案 `map/traces/hat-on-thorn.webp` 以 ImageMagick 放大置中，沒有新畫 |
+| `maps/wayside/sparrow-pool.webp` | 大道觀察點，大腳印水窪裡的麻雀 | 480×400 WebP，透明背景 | 23172 | `95769206ecc34050599c348c63cd9fabed36bf644c72a52d2cb08159211b5b08` | 由本專案 `map/traces/sparrow-bath.webp` 以 ImageMagick 放大置中，沒有新畫 |
+| `maps/wayside/cold-ashes.webp` | 大道觀察點，澆熄的火圈 | 480×400 WebP，透明背景 | 25902 | `60b2e477fbd1fc40301e5442640ab9a31194073822003b0461c5b79247915a03` | 由本專案 `map/traces/fire-ring.webp` 以 ImageMagick 放大置中，沒有新畫 |
+| `maps/wayside/sun-and-rain.webp` | 大道觀察點，畫著太陽和雲的石頭 | 480×400 WebP，透明背景 | 23582 | `b4c1898b7b9872b18b1b64cbed42ce0c7ac259fec47f617d269793be8e175ff4` | 由本專案 `map/traces/stone-sun.webp` 以 ImageMagick 放大置中，沒有新畫 |
+| `maps/wayside/cloth-stakes.webp` | 大道觀察點，綁布條的三根木樁 | 480×400 WebP，透明背景 | 29646 | `1944229ebe99acca880b88eed792cd00ff97b59a86b7394e9821e72fd156ba90` | 由本專案 `map/traces/stake-row.webp` 以 ImageMagick 放大置中，沒有新畫 |
+| `maps/wayside/three-leaf.webp` | 大道觀察點，石縫小黃花 | 480×400 WebP，透明背景 | 41380 | `b493b42890bfb4a2ffed241683558c6d6bf51ec0310bee2922d70e8c324a1c23` | 由本專案 `map/traces/rock-flower.webp` 以 ImageMagick 放大置中，沒有新畫 |
+| `maps/wayside/empty-nest.webp` | 大道觀察點，留著花瓣的空鳥窩 | 480×400 WebP，透明背景 | 36984 | `122779849d5ca823a4b08c203871ef2fc04fc089fa92ae18d6e5e2af7319fe2d` | 由本專案 `map/traces/bird-nest.webp` 以 ImageMagick 放大置中，沒有新畫 |
 | `maps/kingdom.webp` | 洛恩王國全圖，校正過河處 | 2400×3360 WebP | 498718 | `fc1f8344633f00fc481afd45f637fa44e1a47aa193dc46405a0d13068a9db3c5` | [Codex 原創製圖](ref/bridge-audit070/README.md) |
 | `maps/depth/watch-hill.webp` | 長明城外山稜、屋群、守衛、柑橘攤、八芒旗與入口鋪面 | 1024×688 WebP，透明背景 | 200890 | `ef55660443b706ff66cb599f248de79635a4030c7814f32604a55be36fe846dd` | Codex 使用 OpenAI 影像生成工具繪製，ImageMagick 分切組圖 |
 | `map/watch050/exit.jpg` | 長明城出城前後、城側與夜間比較 | 864×464 JPEG | 104554 | `d4300bf76eed384c18e447cd68f4658ec8246d0cab8930057132ab6228d83f7f` | Codex 擷取本專案 Phaser 實景，僅供驗收 |

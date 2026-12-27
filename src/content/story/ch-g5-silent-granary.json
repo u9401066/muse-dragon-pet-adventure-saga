@@ -564,8 +564,8 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "gentle",
-      "text": "不用拆也沒關係。湯瑪怕信又走丟，每一封都多抄一份寄給我，請我背起來。我背給您聽。",
-      "en": "You do not have to open it. Thomas was afraid they might get lost, so he sent me copies. I can say them to you.",
+      "text": "不用拆也沒關係。湯瑪怕信又走丟，每一封都多抄一份給我，請我背起來。我背給您聽。",
+      "en": "You do not have to open it. Thomas was afraid they might get lost, so he gave me copies. I can say them to you.",
       "next": "p04"
     },
     "p04": {

@@ -1,0 +1,479 @@
+{
+ "questId": "q7-jump-map",
+ "title": "露露在地圖上跳錯鎮",
+ "grade": 7,
+ "curriculum": [
+  "數 G-7-1",
+  "社 地Af-IV-1"
+ ],
+ "thread": "daily",
+ "remark": {
+  "title": "跳房子也叫跳年",
+  "kind": "life",
+  "text": "在地上畫格子，單腳跳過去，現在叫跳房子或跳格子，臺語叫「跳年」。畫法不只一種，有人把格子排成十字，有人排成一個大方形。跳的人一隻腳著地，一邊跳一邊把瓦片或小石頭踢進下一格，不可以壓到線。照老規矩，跳完一整圈就能占一格當自己的房子，別人不能踩，最後看誰的房子最多。找一塊沒有車子的空地就能玩，跳完記得把石頭收走。",
+  "sketch": [
+   "一隻腳跳",
+   "踢瓦片",
+   "不壓線",
+   "占一間房子"
+  ],
+  "sources": [
+   "https://sutian.moe.edu.tw/zh-hant/su/10177/",
+   "https://pedia.cloud.edu.tw/Entry/Detail?title=%E8%B7%B3%E6%88%BF%E5%AD%90"
+  ]
+ },
+ "status": "published",
+ "zone": "tower-square",
+ "giver": "lulu-grown",
+ "note": "孩子們在廣場畫了一張大地圖，喊到哪裡就跳到哪裡。露露照著喊的跳，每一次都跳進別人家，已經喝了四杯茶。",
+ "needs": [
+  "done:ch-g7-wind-from-east"
+ ],
+ "cast": {
+  "lulu-grown": "露露",
+  "chalk-boy": "畫地圖的男孩",
+  "inn-girl": "旅店的女孩",
+  "drill-boy": "校場的男孩",
+  "chalk-aunt": "排隊的阿姨",
+  "dragon": "小龍"
+ },
+ "solo": true,
+ "beats": [
+  {
+   "object": "lulu7",
+   "at": "a01",
+   "until": "b01",
+   "objective": "八月二十四日下午，露露一個人坐在路邊生氣。去問問她怎麼了"
+  },
+  {
+   "object": "chalk-kids",
+   "at": "b01",
+   "objective": "地上那張圖比廚房還大。去找畫地圖的男孩，把規矩看清楚"
+  }
+ ],
+ "adds": [
+  {
+   "id": "chalk-kids",
+   "kind": "npc",
+   "sprite": "boy",
+   "name": "跳地圖的孩子",
+   "at": [
+    15,
+    16
+   ],
+   "talk": [
+    "地上畫著一格一格的線，線跟線碰在一起的地方，有的畫了圓圈。男孩說，圓圈就是一個鎮，跳進去以前要先問有沒有人在家。"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "object": "chalk-kids",
+   "ending": "one-arrow",
+   "talk": [
+    "男孩手上的粉筆剩下指甲那麼長。地圖頭上有一支很大的箭，箭旁邊寫著「北」。他說，箭每天早上都要重畫，因為第一個來跳的人一定會踩到它。"
+   ]
+  },
+  {
+   "object": "chalk-kids",
+   "ending": "say-first",
+   "talk": [
+    "男孩站在中間那一格，大聲問今天北在哪裡。一位賣布的先生看看旗子，指著長明塔，所以今天整張圖的頭都朝著塔。後面排了二十幾個人，有一半是大人。"
+   ]
+  },
+  {
+   "object": "lulu7",
+   "talk": [
+    "「我今天跳到北倉鎮了喔！」露露說，「是我自己要去的，不是跳錯。北倉鎮的人請我吃一顆豆子，真的豆子！」"
+   ]
+  }
+ ],
+ "nodes": {
+  "a01": {
+   "type": "narration",
+   "text": "八月二十四日下午。風從前天夜裡起，一直從東邊吹過來，廣場上的旗子全部朝著西邊，拉得直直的。大人都在搬棚子的木頭，孩子沒有地方去，就在石板上畫了一張很大的圖。露露沒有在那裡玩，她坐在路邊，鞋底都是粉筆灰。",
+   "en": "It's the afternoon of August twenty-fourth. The wind still blows from the east. The children have drawn a huge map on the ground, but Lulu isn't playing.",
+   "listen": "wind",
+   "next": "a02"
+  },
+  "a02": {
+   "type": "line",
+   "speaker": "lulu-grown",
+   "text": "我不玩了。他們喊七井礦場，我就跳去七井礦場。結果跳過去，有一個男生站起來跟我說：「這裡是騎士校場，請坐。」",
+   "en": "I quit. They shouted \"Seven Wells Mine,\" so I jumped there. Then a boy stood up and said, \"This is the Knights' Field. Please sit down.\"",
+   "listen": "jumped",
+   "next": "a03"
+  },
+  "a03": {
+   "type": "line",
+   "speaker": "dragon",
+   "text": "有請妳坐，那很好啊！",
+   "en": "He asked you to sit down? How nice!",
+   "listen": "nice",
+   "next": "a04"
+  },
+  "a04": {
+   "type": "line",
+   "speaker": "lulu-grown",
+   "text": "第一次很好。可是後來他們喊東境哨站，我跳過去，又不是。那個女生說她家是旅店，問我要住幾個晚上，還倒茶給我。我已經喝了四杯了，每一杯都是空的。",
+   "en": "It was nice the first time. Then I jumped to the East Post, and it was an inn. She has given me four cups of tea, and they were all empty.",
+   "listen": "inn",
+   "next": "a05"
+  },
+  "a05": {
+   "type": "narration",
+   "text": "她說得很快，鼻子紅紅的。她還說，她每一次都有數格子，數得很小聲，可是有數。東幾格，北幾格，跟牆上那張大地圖一模一樣，不可能錯。別人喊的時候，她連眼睛都沒有眨。",
+   "en": "She counted every square, she says. She knows the big map on the wall by heart, so she can't be wrong.",
+   "listen": "square",
+   "next": "a06"
+  },
+  "a06": {
+   "type": "choice",
+   "prompt": "你要怎麼回她？",
+   "options": [
+    {
+     "text": "「會不會是妳數錯了？」",
+     "next": "a07"
+    },
+    {
+     "text": "「妳再跳一次，我在旁邊數。」",
+     "next": "a09"
+    }
+   ]
+  },
+  "a07": {
+   "type": "line",
+   "speaker": "lulu-grown",
+   "text": "你跟他們講的一樣！我沒有數錯，我數了兩遍！……你自己去跳，你跳得到，我就跟你姓。",
+   "en": "You sound just like them! I counted twice! You go and try it yourself.",
+   "listen": "twice",
+   "next": "a08"
+  },
+  "a08": {
+   "type": "narration",
+   "text": "你想說你們兩個人的姓一樣，話到嘴邊又吞下去，因為她已經走掉了。她走得很快，走到一半回頭看你有沒有跟上來。小龍用鼻子推推你的背，你就跟著去了。",
+   "en": "You both have the same family name, but you don't say so. She walks away, and then she looks back to see if you are following.",
+   "listen": "following",
+   "next": "a11"
+  },
+  "a09": {
+   "type": "line",
+   "speaker": "lulu-grown",
+   "text": "真的嗎？那你要站在圈圈外面，不可以踩到海。踩到海要停一次。",
+   "en": "Really? Then stand outside the circle. If you step in the sea, you miss a turn.",
+   "listen": "sea",
+   "next": "a10"
+  },
+  "a10": {
+   "type": "narration",
+   "text": "她馬上站起來，拍一拍裙子，拍得都是粉筆灰。小龍問海在哪裡，牠怕自己不小心踩到。露露說她也不知道，那張圖上的海跟她想的不一樣，剛才她也是這樣停了一次。",
+   "en": "She jumps up at once. The dragon asks where the sea is. Lulu doesn't know, because the sea on that map isn't where she thought it was.",
+   "listen": "thought",
+   "next": "a11"
+  },
+  "a11": {
+   "type": "narration",
+   "text": "圖畫在燈柱那一邊的石板上，比你家的廚房還大。粉筆線直的橫的都有，一格差不多是一步。最中間那個圓圈最大，寫著「長明城」。每個圓圈裡都站著一個孩子，有的坐在自己的鞋子上，等人來作客。",
+   "en": "The map is bigger than your kitchen. In the middle there's a large circle for Everlight. A child is waiting in every circle, ready for guests.",
+   "listen": "kitchen",
+   "next": "b01"
+  },
+  "b01": {
+   "type": "line",
+   "speaker": "chalk-boy",
+   "text": "要玩嗎？先看規矩，再排隊。前面還有六個人，有兩個是大人，那個阿姨已經跳第三次了。",
+   "en": "Do you want to play? Read the rules first, then get in line. Two of the people in front of you are grown-ups.",
+   "listen": "rules",
+   "next": "b02"
+  },
+  "b02": {
+   "type": "line",
+   "speaker": "chalk-aunt",
+   "text": "我是幫我兒子排的。",
+   "en": "I'm only keeping this place for my son.",
+   "listen": "son",
+   "next": "b03"
+  },
+  "b03": {
+   "type": "line",
+   "speaker": "chalk-boy",
+   "text": "她兒子在搬木頭，根本沒有要來。……規矩在這裡，我寫的，旁邊那張是她寫的，她每次都要加自己的意見。",
+   "en": "Her son is carrying wood, and he isn't coming at all. Here are the rules. I wrote them, and she added hers.",
+   "listen": "wrote",
+   "next": "b04"
+  },
+  "b04": {
+   "type": "passage",
+   "title": "跳鎮的規矩",
+   "hand": "page",
+   "text": "【第一張　畫地圖的男孩寫的】\n一、最中間是長明城，大家都從這裡出發。\n二、喊的人先喊鎮名，再喊怎麼走。先喊東西，再喊南北。例如石磨鎮，「東零，北二」，就是東西不動，往北兩步。三燈港是「東零，南三」。\n三、一步一格，走在線上，轉彎只轉一次。\n四、跳進有人的圓圈，要問：「請問有人在家嗎？」裡面的人要說請坐。不可以把客人推出去，就算他走錯了。\n五、海在上面。我們三燈港畫圖都是這樣畫，船要出去，當然是往上面出去。這個大家都知道，所以不用特別講。\n六、走錯三次的人，負責去提水，把舊的線沖掉。\n\n【第二張　旅店的女孩寫的】\n我站在岔路旅店，西二、南零。從早上到現在，一共來了九個客人。真的要來我家的有兩個，都是三燈港來學徒庭念書的，走得很順，一步都沒有停。\n其他七個都說，他們要去東境哨站。哨站是東二、南零，跟我家一樣遠，在另外一邊。我請他們坐，也倒了茶，可是我覺得奇怪，怎麼大家走錯，都走錯到同一個地方？\n校場的男生說他那裡也一樣。他那一格是東二、南三，來的人都說要去七井礦場，那裡是西二、北三。\n走錯的七個人，沒有一個是從港口來的。有的是石磨鎮的，有的是長明城的。他們走的時候都很有把握，步數也對。\n還有一個人要去石磨鎮，走了兩步，站在一個什麼都沒有的地方。他在那裡站了好一陣子，問我們，石磨鎮是不是已經沒有了。大家笑他，他就哭了。\n他說他們鎮上的學堂也有一張圖，風車在最上面，他每天上學都會看到，閉著眼睛也走得到。\n我想，應該要有人去問他為什麼會走到那裡。我本來要去，可是又有客人來了。",
+   "glossary": [
+    {
+     "word": "岔路",
+     "meaning": "路分成好幾條的地方。"
+    },
+    {
+     "word": "有把握",
+     "meaning": "心裡覺得自己一定不會錯。"
+    }
+   ],
+   "questions": [
+    {
+     "id": "q7-jump-map-b04-1",
+     "level": "infer",
+     "prompt": "照第一張的規矩，露露跳到騎士校場那一次，她腳下真正走的是哪一邊？",
+     "choices": [
+      "往東兩步，再往南三步",
+      "往西兩步，再往北三步",
+      "往東兩步，再往北三步",
+      "往西兩步，再往南三步"
+     ],
+     "answer": 0,
+     "explanation": "校場的男孩站在東二、南三，她站在那裡，腳下走的就是東二、南三。她要去的七井礦場是西二、北三，兩個方向正好都反過來了。"
+    },
+    {
+     "id": "q7-jump-map-b04-2",
+     "level": "interpret",
+     "prompt": "女孩寫「走錯的七個人，沒有一個是從港口來的」，這一句最能幫忙看出什麼？",
+     "choices": [
+      "港口來的孩子走路比較小心，步子比較準",
+      "港口的孩子跟男孩很熟，他會先告訴他們答案",
+      "有一件事港口的人都知道，其他人沒有聽說",
+      "其他地方的孩子沒有認真聽別人喊的話"
+     ],
+     "answer": 2,
+     "explanation": "走錯的人步數都對，也很有把握，不是粗心，走對的兩個又剛好都是港口來的。港口的人習慣把海畫在上面，男孩又寫「不用特別講」，其他人就不會知道圖的頭朝哪裡。"
+    },
+    {
+     "id": "q7-jump-map-b04-3",
+     "level": "evaluate",
+     "prompt": "這六條規矩裡，哪一條最需要重寫？要看兩張紙才能決定。",
+     "choices": [
+      "第二條，先喊東西再喊南北，太難記了",
+      "第五條，寫的人以為大家都知道，就不講",
+      "第四條，走錯的人也要請坐，會拖太久",
+      "第六條，走錯的人要提水，大家會不敢來"
+     ],
+     "answer": 1,
+     "explanation": "第二張紙記下來的走錯，全都是同一種錯，原因在第五條：海畫在上面，北就在下面，可是男孩覺得不用講。其他幾條沒有讓人走到反的那一邊。"
+    }
+   ],
+   "next": "b05"
+  },
+  "b05": {
+   "type": "narration",
+   "text": "露露把兩張紙看完，抬頭看看圖，又把頭歪到旁邊，歪到差一點跌倒。她說牆上那張大地圖，北邊在上面，她就一直以為上面是北邊。可是這張圖上面是海，三燈港在南邊。男孩是照真的方向畫的，海那一邊，真的朝著南。",
+   "en": "Lulu tilts her head until she nearly falls over. On the wall map, north is at the top. But on this one, the sea is at the top, and the sea is in the south.",
+   "listen": "north",
+   "next": "b06"
+  },
+  "b06": {
+   "type": "line",
+   "speaker": "lulu-grown",
+   "text": "我每一步都對！我只是整個人倒過來了！",
+   "en": "Every step I took was right! I was just upside down!",
+   "listen": "upside",
+   "next": "b07"
+  },
+  "b07": {
+   "type": "line",
+   "speaker": "chalk-boy",
+   "text": "……我寫了啊。第五條。",
+   "en": "But I wrote it. It's rule number five.",
+   "listen": "wrote",
+   "next": "b08"
+  },
+  "b08": {
+   "type": "line",
+   "speaker": "inn-girl",
+   "text": "你寫的是「不用特別講」。",
+   "en": "You wrote that you didn't need to tell us.",
+   "listen": "tell",
+   "next": "b09"
+  },
+  "b09": {
+   "type": "narration",
+   "text": "男孩把紙拿回去看了一遍，耳朵慢慢紅了。他說他從小看的圖都是這樣，他爺爺那張也是，他不知道別人家的圖頭會朝另外一邊。校場的男孩坐在圓圈裡舉手，他說，他們校場的圖，頭朝著大門。",
+   "en": "The boy reads his own rule again, and his ears turn red. All the maps in his house have the sea at the top. \"At our field,\" says another boy, \"the gate is at the top.\"",
+   "listen": "gate",
+   "next": "b10"
+  },
+  "b10": {
+   "type": "choice",
+   "prompt": "要怎麼讓一個剛走過來、什麼都不知道的人，也找得到北邊？",
+   "options": [
+    {
+     "text": "看旗子。這幾天風從東邊來，旗子都朝西",
+     "next": "b11"
+    },
+    {
+     "text": "看麵包店。麵包店每天都在那裡，大家都認得",
+     "next": "b14"
+    }
+   ]
+  },
+  "b11": {
+   "type": "line",
+   "speaker": "dragon",
+   "text": "旗子的屁股朝西邊！那對面是東邊，然後……左手，右手……北邊是那裡！我找到了，我是第一個找到的！",
+   "en": "The flag is pointing west! So that's east, and north must be over there! I found it first!",
+   "listen": "flag",
+   "next": "b12"
+  },
+  "b12": {
+   "type": "narration",
+   "text": "牠用尾巴指，差一點把那位阿姨掃進海裡。露露順著看過去，站好，讓風吹在她的右臉上。她說這樣臉朝著的就是北邊，她用臉就知道了，連圖都不用看。",
+   "en": "The dragon points with its tail and almost sweeps the lady into the sea. Lulu stands so that the wind hits her right cheek. \"Now I'm looking north,\" she says.",
+   "listen": "cheek",
+   "next": "b13"
+  },
+  "b13": {
+   "type": "line",
+   "speaker": "drill-boy",
+   "text": "可是風會停啊。風停了，旗子掛下來，要問誰？",
+   "en": "But the wind will stop one day. Who do we ask then?",
+   "listen": "stop",
+   "next": "b17"
+  },
+  "b14": {
+   "type": "line",
+   "speaker": "chalk-aunt",
+   "text": "我就是看麵包店的！我在這裡住兩天了，迷路就找那個味道。",
+   "en": "That's what I do! When I'm lost, I follow the smell of bread.",
+   "listen": "smell",
+   "next": "b15"
+  },
+  "b15": {
+   "type": "line",
+   "speaker": "inn-girl",
+   "text": "可是麵包店在圖的西邊，我們知道，剛進城的人不知道。你要先跟他講，那又回到要講了。",
+   "en": "We know the shop is west of the map. But new people don't, so you still have to tell them.",
+   "listen": "tell",
+   "next": "b16"
+  },
+  "b16": {
+   "type": "narration",
+   "text": "她說得沒有錯。大家轉頭看麵包店，又轉頭看圖，討論到最後，有七、八個人歪著頭站在那裡，後面排隊的人問他們是不是脖子痛。",
+   "en": "She's right. Soon eight people are standing there with their heads on one side. Someone in line asks if their necks hurt.",
+   "listen": "necks",
+   "next": "b17"
+  },
+  "b17": {
+   "type": "narration",
+   "text": "男孩把粉筆拿出來，一枝要用三天，現在只剩半枝。他看看你，看看那張比廚房還大的圖。他說海他不想重畫，海最難畫，光是波浪就畫了一百多條。可是讓人知道哪邊是北，還有別的辦法。",
+   "en": "The boy takes out his chalk. There's only half a stick left. He doesn't want to draw the sea again, because he's drawn more than a hundred waves.",
+   "listen": "chalk",
+   "next": "b18"
+  },
+  "b18": {
+   "type": "choice",
+   "prompt": "粉筆只夠做一件事。",
+   "options": [
+    {
+     "text": "「在圖上畫一支大箭，寫上北，誰來都看得到。」",
+     "next": "b19",
+     "effects": [
+      {
+       "kind": "flag",
+       "flag": "q7-jump-arrow"
+      }
+     ]
+    },
+    {
+     "text": "「每一場開始以前，第一個人先大聲說，北在哪裡。」",
+     "next": "b21",
+     "effects": [
+      {
+       "kind": "flag",
+       "flag": "q7-jump-say"
+      }
+     ]
+    }
+   ]
+  },
+  "b19": {
+   "type": "narration",
+   "text": "男孩用剩下的粉筆畫了一支箭，從頭到尾有小龍的尾巴那麼長，箭頭朝著海的對面。寫「北」字的時候粉筆斷了，露露就用鞋底的粉筆灰幫他抹完最後一筆，抹得比前面幾筆都粗。",
+   "en": "The boy draws an arrow as long as the dragon's tail. The chalk breaks at the end, so Lulu finishes the word with the dust on her shoe.",
+   "listen": "arrow",
+   "next": "b20"
+  },
+  "b20": {
+   "type": "line",
+   "speaker": "chalk-boy",
+   "text": "好了。看得懂字的看字，看不懂字的看箭。……露露，妳來喊，換我跳。",
+   "en": "There. Read the word, or just look at the arrow. Lulu, you shout this time, and I'll jump.",
+   "listen": "shout",
+   "next": "b23"
+  },
+  "b21": {
+   "type": "narration",
+   "text": "於是大家回到中間站好。男孩問，誰要先說？露露說她來。她看一看旗子，把手舉得高高的，指著長明塔的塔尖，喊說今天的北在那裡，請大家轉過去，海要請大家自己記住。",
+   "en": "Everyone stands in the middle. Lulu looks at the flags and points to the tall tower. \"Today, north is over there!\" she shouts. \"Please turn around.\"",
+   "listen": "points",
+   "next": "b22"
+  },
+  "b22": {
+   "type": "line",
+   "speaker": "chalk-boy",
+   "text": "那海現在在我後面。……好奇怪，我從來沒有這樣看過我家。",
+   "en": "So the sea is behind me now. How strange! I've never looked at my home from this side.",
+   "listen": "behind",
+   "next": "b23"
+  },
+  "b23": {
+   "type": "narration",
+   "text": "露露又跳了一次。這次喊的是東境哨站，東二，南零。她站在長明城，先不動，轉頭找北邊，找到了，才往右手邊跳了兩步。哨站的圓圈裡坐著一個戴毛帽的小孩，他等了一個下午，還沒有人來過。",
+   "en": "Lulu tries again. She finds north first, and only then does she jump. In the circle for the East Post sits a small boy in a woolly hat. Nobody has come to see him all afternoon.",
+   "listen": "woolly",
+   "next": "b24"
+  },
+  "b24": {
+   "type": "line",
+   "speaker": "lulu-grown",
+   "text": "請問有人在家嗎？",
+   "en": "Excuse me, is anybody home?",
+   "listen": "home",
+   "next": "b25"
+  },
+  "b25": {
+   "type": "narration",
+   "text": "那個小孩跳起來，跳得帽子都歪了。他說有，有，請坐，這裡很冷，我們有很多棉被。他把自己的鞋子讓出來給露露坐，然後才想到要倒茶，兩隻手在空中找了半天，找不到茶壺。",
+   "en": "\"Yes! Yes, please sit down!\" says the boy, and his hat slips over one eye. He gives her his shoes to sit on, and then he can't find his teapot.",
+   "listen": "teapot",
+   "next": "b26"
+  },
+  "b26": {
+   "type": "branch",
+   "if": {
+    "flag": "q7-jump-arrow"
+   },
+   "then": "b27",
+   "else": "b28"
+  },
+  "b27": {
+   "type": "ending",
+   "endingId": "one-arrow",
+   "title": "喝了四杯空茶",
+   "entry": "露露在地圖上一直跳錯鎮，她要去礦場，跳到校場，要去哨站，跳到旅店。我問她是不是數錯，她很生氣。原來畫圖的男孩把海畫在上面，他覺得這個不用講。後來圖上多了一支大箭，寫著北，最後一筆是露露用鞋底抹的。",
+   "rewards": [
+    {
+     "kind": "coins",
+     "amount": 15
+    }
+   ]
+  },
+  "b28": {
+   "type": "ending",
+   "endingId": "say-first",
+   "title": "今天的北在那裡",
+   "entry": "男孩轉過去看著他畫的海，說他從來沒有這樣看過他家。從今天起，每一場開始以前，第一個人要大聲說北在哪裡。露露跳錯了好多次，步數都對，是整張圖的頭朝著南邊，男孩覺得這個不用講。",
+   "rewards": [
+    {
+     "kind": "coins",
+     "amount": 15
+    }
+   ]
+  }
+ }
+}

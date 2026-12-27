@@ -29,6 +29,7 @@
     "content": "bun run scripts/list-content.ts",
     "novel": "bun run scripts/novel.ts",
     "balance": "bun run scripts/balance.ts",
+    "pace": "bun run scripts/pace.ts",
     "volume": "bun run scripts/volume.ts",
     "stretches": "bun run scripts/stretches.ts",
     "stats": "bun run scripts/stats.ts",
@@ -45,5 +46,5 @@
     "pre-commit": "bun run scripts/precommit-test.ts"
   },
   "type": "module",
-  "version": "0.6.12"
+  "version": "0.6.14"
 }
