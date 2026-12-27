@@ -1,5 +1,5 @@
 diff --git a/src/ui/Plate.tsx b/src/ui/Plate.tsx
-index ee1e99fa..0f4160b0 100644
+index ee1e99fa..2b7aafa9 100644
 --- a/src/ui/Plate.tsx
 +++ b/src/ui/Plate.tsx
 @@ -19,12 +19,11 @@ function PageImage({ src }: { src: string }) {
@@ -21,7 +21,7 @@ index ee1e99fa..0f4160b0 100644
 +        {plate.ink}
        </svg>
      </span>;
-@@ -32,2 +31,35 @@ function PageImage({ src }: { src: string }) {
+@@ -32,2 +31,45 @@ function PageImage({ src }: { src: string }) {
    return url ? <img className="plate" src={url} alt="" /> : <div className="plate wait" aria-hidden="true" />;
  }
 +
@@ -56,4 +56,14 @@ index ee1e99fa..0f4160b0 100644
 +        {lines.map((line, i) => <text key={line} x="539" y={378 + 88 * i} textLength={line.length * 20} lengthAdjust="spacingAndGlyphs">{line}</text>)}
 +      </g> };
 +  }
++  if (src.includes('q6-spare-board--t02.')) return {
++    alt: '母雞伸頭啄了一下「大姊」的木牌。姊字的一撇刻得太長，末端翹起來，像雞尾巴。',
++    // 刻痕是這篇故事的線索，與字型分開，讓長撇一直滑到木牌邊。
++    ink: <g fill="none" stroke="#512c19" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" opacity=".94">
++      <path d="M407 263L507 260 M457 225C458 281 446 309 402 332 M459 264Q473 311 510 330" />
++      <path d="M553 225L536 290Q558 299 570 315 M531 251L570 249Q566 309 527 330" />
++      <path d="M632 238L588 251L583 282L636 280Q634 317 627 317L617 313 M608 224L607 332" />
++      <path fill="#512c19" stroke="none" d="M598 280Q591 307 557 329Q525 349 484 335C504 362 553 354 577 325Q603 305 607 281Z" />
++    </g>,
++  };
 +}

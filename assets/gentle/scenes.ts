@@ -20,7 +20,7 @@ const horizon = new Map([
   ['evening-bell',chime], ['chime-watch',chime], ['three-lamps-harbor',port], ['millstone',mill], ['thunder-cliff',cliff],
   ['turnback-reef',reef], ['sealed-library',library], ['silent-granary',snow], ['everlight-tower',crown],
   ['crossroads-inn',inn], ['east-post',post], ['seven-wells',snow], ['east-bridge',bridge], ['old-ferry',bridge],
-  ['road-tower',bridge], ['tide-tower',port], ['star-tower',snow], ['scale-tower',crown], ['three-lamps',port], ['windcut',chime], ['whisperwood',inn], ['silver-ridge',cliff],
+  ['book-tower',library], ['road-tower',bridge], ['tide-tower',port], ['star-tower',snow], ['scale-tower',crown], ['three-lamps',port], ['windcut',chime], ['whisperwood',inn], ['silver-ridge',cliff],
 ]);
 
 export function originalAllowed(key: string) {
