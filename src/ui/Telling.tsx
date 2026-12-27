@@ -55,7 +55,7 @@ function Tale({ play, save, o }: Page<'story'>) {
     const object = script.beats[stand(o.script).beat]?.object, near = tale ? undefined : objectsOf(trip.view(zone)).find((e) => e.id === object);
     return near ? `回來${near.kind === 'npc' ? '找' : '看'}「${near.name}」` : '再走回這裡';
   };
-  return <Speech.Provider value={{ on: save.settings.voice, subtitle: save.settings.subtitle }}>
+  return <Speech.Provider value={{ on: save.settings.voice, subtitle: save.settings.subtitle, sea: save.settings.sea }}>
     <StoryPanel key={`${o.script}/${o.at}`} story={script} at={o.at} until={o.until} again={o.again} finder={finder()} onLeave={() => { show(null); redress(); }}
       holds={(flag) => (o.again ? hasAgain(progress(), o.script, marksOf(script.nodes), flag) : has(progress(), flag))}
       told={() => { const s = progress().story[o.script]; return retell(script, o.again ? s?.again && { ...s.again, ending: null } : s); }}

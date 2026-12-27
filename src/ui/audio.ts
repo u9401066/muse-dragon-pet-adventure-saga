@@ -6,8 +6,10 @@ import type { GameAction, Result } from '../save/actions.ts';
 import { compile, SCORES, songBeats, type Note, type SongName, type Voice } from './audio-songs.ts';
 import { BUFFERED, INSTRUMENTS, type InstrumentName } from './audio-instruments.ts';
 
+import type { Call } from '../engine/react.ts';
+
 export type Sfx = 'right' | 'wrong' | 'slash' | 'guard' | 'breath' | 'combo' | 'hurt' | 'naming' | 'chest' | 'coin' | 'page' | 'tap'
-  | 'feed' | 'pet' | 'level' | 'evolve' | 'step-grass' | 'step-stone' | 'step-wood' | 'dig' | 'tear' | 'bell' | 'clang';
+  | 'feed' | 'pet' | 'level' | 'evolve' | 'step-grass' | 'step-stone' | 'step-wood' | 'dig' | 'tear' | 'bell' | 'clang' | Call;
 
 const MUSIC = 0.42, SFX = 0.5;
 /** 作答時音樂降到幾成 */
@@ -248,6 +250,23 @@ const EFFECTS: Record<Sfx, (k: Kit) => void> = {
   tear: (k) => { k.noise('bandpass', 2600, 4600, 0, 0.09, 0.22, 0.02); k.noise('bandpass', 1500, 2400, 0.07, 0.06, 0.16); },
   // 遠處的銅鐘：基音加上不成倍數的泛音
   bell: (k) => { k.tone(523, 521, 0, 1.5, 0.2); k.tone(1250, 1246, 0, 0.8, 0.08); k.tone(1885, 1880, 0, 0.45, 0.04); k.noise('bandpass', 2400, 1800, 0, 0.02, 0.12); },
+  // 碰到東西的回應（src/engine/react.ts）：都放得很輕，連按也不吵
+  baa: (k) => [0, 0.09, 0.18, 0.27].forEach((t, i) => k.tone(410 - i * 14, 380 - i * 14, t, 0.09, 0.09, 'sawtooth')),
+  meow: (k) => { k.tone(560, 900, 0, 0.16, 0.12, 'triangle'); k.tone(900, 520, 0.16, 0.26, 0.12, 'triangle'); },
+  woof: (k) => [0, 0.2].forEach((t) => { k.tone(330, 170, t, 0.1, 0.24, 'triangle'); k.noise('bandpass', 900, 500, t, 0.07, 0.24); }),
+  cluck: (k) => [0, 0.13, 0.24, 0.42].forEach((t, i) => k.tone(i === 3 ? 760 : 620, i === 3 ? 980 : 480, t, i === 3 ? 0.14 : 0.05, 0.11, 'triangle')),
+  quack: (k) => [0, 0.2].forEach((t) => { k.tone(300, 230, t, 0.12, 0.09, 'sawtooth'); k.noise('bandpass', 1200, 800, t, 0.1, 0.14); }),
+  neigh: (k) => { k.noise('bandpass', 700, 380, 0, 0.2, 0.32, 0.03); k.noise('bandpass', 620, 300, 0.22, 0.26, 0.26, 0.03); },
+  chirp: (k) => [0, 0.11, 0.26].forEach((t, i) => k.tone(2300 + i * 180, 2900 + i * 120, t, 0.06, 0.07)),
+  chime: (k) => { k.tone(1046, 1043, 0, 1.1, 0.12); k.tone(2510, 2504, 0, 0.6, 0.05); k.tone(1318, 1315, 0.24, 0.9, 0.08); },
+  splash: (k) => { k.noise('bandpass', 1100, 500, 0, 0.16, 0.3, 0.01); [0.14, 0.27, 0.36].forEach((t, i) => k.tone(620 + i * 210, 980 + i * 240, t, 0.05, 0.07)); },
+  rustle: (k) => [0, 0.08, 0.17].forEach((t) => k.noise('bandpass', 3400, 2300, t, 0.09, 0.16, 0.02)),
+  crackle: (k) => { k.noise('lowpass', 500, 900, 0, 0.3, 0.26, 0.08); [0.05, 0.13, 0.18, 0.3].forEach((t) => k.noise('highpass', 2600, 2200, t, 0.015, 0.26)); },
+  knock: (k) => [0, 0.14].forEach((t) => { k.tone(240, 150, t, 0.06, 0.2, 'triangle'); k.noise('bandpass', 900, 600, t, 0.03, 0.18); }),
+  thud: (k) => { k.tone(150, 90, 0, 0.09, 0.22, 'triangle'); k.noise('lowpass', 900, 300, 0, 0.06, 0.24); },
+  squeak: (k) => { k.tone(480, 700, 0, 0.16, 0.05, 'sawtooth'); k.tone(640, 430, 0.2, 0.18, 0.05, 'sawtooth'); },
+  drum: (k) => [0, 0.16, 0.3].forEach((t, i) => { k.tone(i === 2 ? 170 : 130, 74, t, 0.14, 0.36, 'triangle'); k.noise('lowpass', 700, 260, t, 0.05, 0.22); }),
+  pluck: (k) => [0, 7, 12].forEach((s, i) => k.note('harp', s, i * 0.14, 0.7, 0.45)),
   'step-grass': (k) => k.noise('lowpass', 1600, 600, 0, 0.09, 0.09, 0.02),
   'step-stone': (k) => { k.noise('bandpass', 2100, 1500, 0, 0.035, 0.12); k.tone(170, 120, 0, 0.05, 0.05); },
   'step-wood': (k) => { k.tone(210, 130, 0, 0.08, 0.09, 'triangle'); k.noise('bandpass', 800, 500, 0, 0.04, 0.08); },

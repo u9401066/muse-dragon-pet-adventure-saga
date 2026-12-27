@@ -9,7 +9,7 @@ import { reflex } from '../engine/dragon.ts';
 import { NAME_MAX, UNNAMED } from '../engine/names.ts';
 import { apply, SERVER_ONLY, type Content, type GameAction, type Refusal } from './actions.ts';
 import { parseSave } from './schema.ts';
-import { defaultSave, PACES, ROOMS, TALK_MODES, TEXT_SIZES, type RoomSlug, type SaveData } from './types.ts';
+import { defaultSave, PACES, ROOMS, SEA_STEPS, TALK_MODES, TEXT_SIZES, type RoomSlug, type SaveData } from './types.ts';
 
 const text = z.string().min(1).max(80), point = z.tuple([z.number().finite(), z.number().finite()]);
 const bare = <T extends string>(type: T) => z.object({ type: z.literal(type) });
@@ -21,7 +21,7 @@ const actionSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('hand'), id: text, text: z.string().max(400), duel: z.boolean().optional() }),
   z.object({ type: z.literal('autoSkills'), on: z.boolean() }),
   z.object({ type: z.literal('voice'), on: z.boolean() }), z.object({ type: z.literal('encounters'), on: z.boolean() }), z.object({ type: z.literal('text'), size: z.enum(TEXT_SIZES) }), z.object({ type: z.literal('pace'), pace: z.enum(PACES) }),
-  z.object({ type: z.literal('talk'), mode: z.enum(TALK_MODES) }), z.object({ type: z.literal('overheard'), id: text, version: z.string().max(20) }),
+  z.object({ type: z.literal('talk'), mode: z.enum(TALK_MODES) }), z.object({ type: z.literal('sea'), step: z.enum(SEA_STEPS) }), z.object({ type: z.literal('overheard'), id: text, version: z.string().max(20) }),
   z.object({ type: z.literal('bookmark'), key: text, mark: z.object({ q: z.number().int().min(0).max(30), y: z.number().int().min(0).max(999) }).nullable() }), z.object({ type: z.literal('subtitle'), mode: z.enum(['zh', 'both', 'en', 'listen']) }),
   z.object({ type: z.literal('win'), foe: text, road: z.literal(true).optional() }), z.object({ type: z.literal('look'), look: text }),
   z.object({ type: z.literal('survey'), place: text }),
@@ -31,6 +31,7 @@ const actionSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('ending'), chapter: text, ending: text }),
   z.object({ type: z.literal('move'), zone: text, at: point, walked: z.array(point).max(4000).optional(), explored: z.array(point).max(900).optional(), road: z.object({ region: text, x: z.number().finite(), max: z.number().finite().min(0), depths: z.array(z.number().finite().min(0)).length(10) }).optional() }),
   z.object({ type: z.literal('found'), room: z.enum(ROOMS as [RoomSlug, ...RoomSlug[]]) }),
+  z.object({ type: z.literal('plant'), zone: text, crop: text }), z.object({ type: z.literal('harvest'), zone: text }), z.object({ type: z.literal('give'), zone: text, item: text }),
   z.object({ type: z.literal('grade'), grade: z.union([z.literal(3), z.literal(4), z.literal(5), z.literal(6), z.literal(7)]) }),
   z.object({ type: z.literal('time'), mode: z.enum(['standard', 'relaxed', 'off']) }),
   z.object({ type: z.literal('sign'), name: z.string().min(1).max(NAME_MAX), first: z.literal(true).optional() }),

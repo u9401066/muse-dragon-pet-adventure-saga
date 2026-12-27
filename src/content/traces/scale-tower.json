@@ -1,0 +1,30 @@
+{
+ "zone": "scale-tower",
+ "stages": [
+  {"share": 0, "text": "兩千多個人繞著塔排隊，孩子在大人的腿中間鑽來鑽去。風一吹，整個廣場都是豆子湯的味道。", "see": ["繩子繞了六圈，每一圈都站滿人", "三口大鍋在冒煙", "有個小女孩在數前面的帽子", "排隊的人輪流靠著牆休息"]},
+  {"share": 0.34, "text": "要去舀湯的人，會先跟前後的人說一聲。後面的人就幫他顧袋子，隊伍往前走，袋子也跟著往前走。", "see": ["隊伍旁邊有人用豆子下棋", "車輪印裡有一排冒根的麥粒", "值夜的人把帽子掛在牆上", "孩子拿拐杖當馬騎"]},
+  {"share": 0.67, "text": "天黑以後，廣場上都是一圈一圈的火。坐同一圈的人，已經記得誰會打呼，誰怕黑，誰不吃蔥。", "see": ["一隻黃狗也在排隊", "空麻袋上多了一隻胖鴨子的補丁", "麥苗長到手指高，有人圍了樹枝", "地上留著黑黑的火圈"]},
+  {"share": 1, "text": "廣場空出好大一塊，孩子拿來滾鐵圈。塔裡有人在數袋子，數到一半打了噴嚏，只好從頭再數。", "see": ["湯棚的梁上掛著洋蔥", "門邊三張凳子等著三個人", "車輪印裡的麥苗結了霜", "孩子在火圈裡跳來跳去", "有人排完隊了，還不想回家"]}
+ ],
+ "traces": [
+  {"id": "tr-prop-bench", "from": "done:ch-g6-open-tower", "ending": "open-both", "kind": "prop", "sprite": "detail-door-bench", "name": "頂門的木頭", "at": [11, 4], "size": [1, 1], "on": "tower-door", "talk": ["從前頂住塔門的那根木頭，現在橫放在牆邊當長凳。坐得下五個人，第六個人一坐，第一個人就會掉下去。"], "art": null},
+  {"id": "tr-chalk-crab", "from": "done:ch-g6-open-tower", "ending": "open-one", "kind": "prop", "sprite": "detail-floor-marks", "name": "粉筆線的尾巴", "at": [12, 4], "size": [1, 1], "on": "tower-door", "talk": ["喬安畫的粉筆線走出門口就停了。有個孩子拿碎磚接著畫，線繞過水桶，再繞過一隻靴子，最後變成一隻螃蟹。"], "art": "crawl-crab：石板地上一條粉筆線，繞兩個彎，最後變成一隻螃蟹（貼地）（1×1 格）"},
+  {"id": "tr-hold-my-place", "from": "done:m6-forty-sacks", "kind": "prop", "sprite": "detail-notice-new", "name": "木牌旁邊的紙", "at": [10, 14], "size": [1, 1], "on": "queue-board", "talk": ["新貼的紙上寫著：「要離開隊伍，請先跟前後的人說你的名字。」有人在底下補了一句：「我後面那位叫葛瑞塔，她睡著了。」"], "art": "paper-pinned：一張邊角捲起的羊皮紙，用木釘釘住；紙上只畫墨線，不寫字（1×1 格）"},
+  {"id": "tr-crutch-horse", "from": "done:m6-broken-leg", "kind": "prop", "sprite": "detail-ladle-board", "name": "當馬騎的拐杖", "at": [25, 9], "size": [1, 1], "on": "soup-shed", "talk": ["棚子邊靠著一支新削的拐杖，握把纏著軟布，是給羅倫的。他還不能站，小栗先借去當馬騎，已經騎到第三圈了。"], "art": "crutch：一支新削的木拐杖靠在木柱旁，握把纏著布（1×1 格）"},
+  {"id": "tr-four-gourds", "from": "done:m6-nine-days-grain", "kind": "prop", "sprite": "detail-ladle-board", "name": "四個小木瓢", "at": [7, 4], "size": [1, 1], "room": "account-room", "on": "account-desk", "talk": ["桌角排著四個小木瓢，喬安說那是葛蘭大人想事情用的，誰都不要收走。昨天少了一個，後來發現小龍坐在上面。"], "art": null},
+  {"id": "tr-two-hat-nails", "from": "done:m6-one-list", "kind": "prop", "sprite": "detail-bandit-hats", "name": "換班的兩根釘子", "at": [19, 9], "size": [1, 1], "on": "shift-board", "talk": ["值夜的人把帽子掛在左邊，要換班的人把帽子掛在右邊。兩頂帽子都在，就表示有一個人可以去睡覺了。"], "art": null},
+  {"id": "tr-wall-stool", "from": "done:m6-own-walls", "kind": "prop", "sprite": "detail-door-bench", "name": "牆邊的凳子", "at": [9, 5], "size": [1, 1], "on": "outer-wall", "talk": ["外牆底下多了一張踏腳的凳子，寫不到的人可以站上去。凳面上有一雙小小的鞋印，還有一坨掉下來的灰泥。"], "art": "stool：圓面三腳的木凳，坐面磨亮，旁邊不畫人（1×1 格）"},
+  {"id": "tr-fire-ring", "from": "done:m6-eighty-rings", "kind": "prop", "sprite": "detail-floor-marks", "name": "燒黑的圓圈", "at": [9, 13], "size": [1, 1], "talk": ["火熄了，廣場上留著一圈一圈黑黑的印子。孩子從這一圈跳到那一圈，踩到外面就算掉進河裡，要回去從第一圈開始。"], "art": "fire-ring：石板上一圈燒黑的印子，旁邊兩塊當椅子的石頭（貼地）（1×1 格）"},
+  {"id": "tr-empty-barrow", "from": "done:m6-nine-short", "kind": "prop", "sprite": "crate", "name": "洗好的獨輪車", "at": [25, 9], "size": [1, 1], "on": "soup-shed", "talk": ["湯棚旁邊停著一輛空的獨輪車，輪子洗得很乾淨。把手上晾著一雙小手套，看起來明天還要用。"], "art": "barrow：空的木頭獨輪車，兩邊把手各晾一隻小手套（1×1 格）"},
+  {"id": "tr-burnt-plate", "from": "done:m6-bread-first", "kind": "prop", "sprite": "detail-basket", "name": "長桌上的麵包", "at": [4, 9], "size": [1, 1], "on": "long-table", "talk": ["籃子裡的麵包都切得一樣大。烤焦的邊另外放一盤，最早吃完的都是那一盤，蘿絲說她也想不通。"], "art": "bread-basket：編枝籃裡疊著麥餅，布掀開一角，看得見最上面一塊（1×1 格）"},
+  {"id": "tr-three-stools", "from": "done:m6-three-keys", "kind": "prop", "sprite": "detail-door-bench", "name": "等人的三張凳子", "at": [15, 4], "size": [1, 1], "on": "tower-door", "talk": ["門邊放著三張凳子，先到的人坐著等還沒到的人。第三張的椅腳綁著一條圍巾，是佩格上次忘了帶走的。"], "art": "stool：圓面三腳的木凳，坐面磨亮，旁邊不畫人（1×1 格）"},
+  {"id": "tr-wheat-ruts", "from": "stage:1", "kind": "prop", "sprite": "detail-ruts", "name": "車輪印裡的麥粒", "at": [8, 20], "size": [1, 1], "talk": ["車輪印裡卡著一排麥粒，是糧車一路漏下來的。有人蹲下來要撿，看見它們冒出白白的根，又把手收回去了。"], "art": "wheat-seed：泥地的車輪印裡卡著一排麥粒，冒出白白的短根（貼地）（1×1 格）"},
+  {"id": "tr-wheat-ruts-2", "from": "stage:2", "kind": "swap", "sprite": "detail-floor-sprout", "name": "車輪印裡的麥苗", "replaces": "tr-wheat-ruts", "talk": ["一排麥苗，跟你的手指一樣高。有人用三根樹枝圍起來，趕車的人都要繞過去，一邊繞，一邊碎碎念。"], "art": "wheat-short：車輪印裡一排手指高的麥苗，三根樹枝斜斜圍著（1×1 格）"},
+  {"id": "tr-wheat-ruts-3", "from": "stage:3", "kind": "swap", "sprite": "detail-floor-sprout", "name": "結霜的麥苗", "replaces": "tr-wheat-ruts", "talk": ["麥苗長到腳踝那麼高，葉子上結了一層霜。數一數，一共四十一棵，連一個麵包都做不出來。", "喬安還是把它記進簿子裡了，寫在最後一頁：「門口，四十一棵。」"], "art": "wheat-ankle：一排腳踝高的深綠麥苗，葉尖結著白霜，樹枝圍欄多綁一條布（1×1 格）"},
+  {"id": "tr-bean-chess", "from": "stage:1", "kind": "prop", "sprite": "detail-floor-marks", "name": "豆子棋", "at": [17, 15], "size": [1, 1], "talk": ["排隊的人在地上畫了棋盤，用豆子當棋子。隊伍往前走一步，棋盤就要重畫一次。這一盤已經下了三天。"], "art": "board-beans：石板地上用炭筆畫的方格棋盤，散著深淺兩色的豆子（貼地）（1×1 格）"},
+  {"id": "tr-queue-dog", "from": "stage:2", "kind": "prop", "sprite": "npc-king-dog-rest", "name": "排隊的黃狗", "at": [22, 13], "size": [1, 1], "talk": ["一隻黃狗排在湯棚前面，坐得比誰都直，沒有人知道牠是哪一鎮來的。輪到牠的時候，太太照樣給牠舀一碗。"], "art": "yellow-dog：一隻黃狗坐得很直，前面放一個木碗（1×1 格）"},
+  {"id": "tr-patched-sacks", "from": "stage:2", "kind": "prop", "sprite": "detail-sewing-basket", "name": "有補丁的麻袋", "at": [15, 20], "size": [1, 1], "on": "peg-sacks", "talk": ["空麻袋上多了補丁，有星星，有魚，還有一隻很胖的鴨子。縫鴨子的人說，那是天鵝。"], "art": null},
+  {"id": "tr-onion-strings", "from": "stage:3", "kind": "prop", "sprite": "detail-rope-ends", "name": "梁上的洋蔥", "at": [24, 9], "size": [1, 1], "on": "soup-shed", "talk": ["湯棚的梁上掛著一串一串的洋蔥，是要回家的人留下來的。誰家留的，就在繩子上打自己家的結。"], "art": "onion-strings：橫梁上垂下三串洋蔥，繩頭各打不同的結（1×1 格）"},
+  {"id": "tr-three-beans", "from": "stage:3", "kind": "npc", "sprite": "woman", "name": "貝亞特", "at": [10, 16], "size": [1, 1], "talk": ["「我排隊的時候，認識了隔壁鎮那一位。」她伸出三根手指頭，「他欠我三顆豆子，下棋輸的。我明年要去他家討。」"], "art": null}
+ ]
+}

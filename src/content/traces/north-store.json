@@ -1,0 +1,22 @@
+{
+ "zone": "north-store",
+ "stages": [
+  {"share": 0, "text": "雪蓋住了廣場，一整天只有幾輛車進來。烤餅鋪一早就在冒煙，聞得到有人把餅烤焦了一點點。", "see": ["烤餅鋪門口排著七、八個人", "歇腳屋的門上掛著一整排舊韁繩", "水桶裡的水結了冰", "一隻麻雀躲在木架底下啄餅屑"]},
+  {"share": 0.5, "text": "歇腳屋的煙囪冒煙了。趕車的人進去烤手，順便把舊韁繩上的灰撣一撣，又蹲下來看孩子堆雪磚。", "see": ["雪地上排著六塊方方的雪磚", "衡塔的窗臺上有一杯麥苗", "一隻灰貓在韁繩底下睡覺", "有人在門口踩掉靴子上的雪"]},
+  {"share": 0.75, "text": "趕車的人在廣場上練習撒沙。誰撒得歪歪的，誰就要請大家吃爆米花，所以每個人都彎著腰，撒得很慢。", "see": ["雪牆圍成了一圈", "烤餅鋪門口有一籃烤焦的餅邊", "歇腳屋前面有人在編繩子", "孩子跟在車子後面撿爆米花"]},
+  {"share": 1, "text": "還沒走到北倉，就聽得見有人在唱行車歌。唱到轉彎的地方，總有人搶拍，大家就停下來，再唱一次。", "see": ["雪屋裡擠著四個孩子", "車尾都綁著沙袋", "新編的繩子掛在歇腳屋門上", "有人把靴子脫下來倒雪", "驢子慢慢把別人的餅吃掉了"]}
+ ],
+ "traces": [
+  {"id": "tr-chair-slip", "from": "done:ch-g5-empty-chair", "ending": "no-answer", "kind": "prop", "sprite": "detail-note-stack", "name": "單子上的三種字", "at": [12, 3], "size": [1, 1], "room": "tower-hall", "on": "tower-shelf", "talk": ["帳架旁邊釘著那張寫了「椅子？」的單子。上面，多了三種不一樣的字。一個人寫「大家換著坐」，一個人寫「先擦乾淨」，還有一個人寫「讓貓坐」。"], "art": "paper-pinned：一張邊角捲起的羊皮紙，用木釘釘住；紙上只畫墨線，不寫字（1×1 格）"},
+  {"id": "tr-five-grains", "from": "done:ch-g5-empty-chair", "ending": "gave-half", "kind": "prop", "sprite": "detail-basket", "name": "一小袋炒麥子", "at": [15, 12], "size": [1, 1], "on": "pancake-house", "talk": ["窗臺上有一個綁得很緊的小布袋，是弄丟牌子的那個孩子留給你的。裡面是一把炒麥子，紙條上寫著：「我只偷吃了五粒。」"], "art": null},
+  {"id": "tr-leaky-sand", "from": "done:m5-red-rope", "kind": "prop", "sprite": "sacks", "name": "會漏的沙袋", "at": [9, 13], "size": [1, 1], "on": "mori-cart-town", "talk": ["車尾多綁了一個沙袋，底下剪了一個小洞，用木塞塞住。到了彎道，莫里就把木塞拔掉，讓沙自己漏下來。", "上次他忘了塞回去，沙一路漏到家門口，慢慢走得好穩。"], "art": null},
+  {"id": "tr-snow-fort", "from": "stage:1", "kind": "prop", "sprite": "stone", "name": "排好的雪磚", "at": [3, 14], "size": [1, 1], "talk": ["六塊雪磚排成半圈，每一塊都一樣大，是用量糧的木斗壓出來的。旁邊有一隻忘了帶走的手套。"], "art": "snow-bricks：雪地上六塊方方的雪磚排成半圈，旁邊一隻毛線手套（1×1 格）"},
+  {"id": "tr-snow-fort-2", "from": "stage:2", "kind": "swap", "sprite": "stone", "name": "圍起來的雪牆", "replaces": "tr-snow-fort", "talk": ["雪牆圍成一圈，留了一個門。門太矮了，要用爬的才進得去。裡面鋪著稻草，聞得到爆米花的味道。"], "art": "snow-ring：齊腰高的雪磚牆圍成一圈，留一個矮矮的小門，門口鋪稻草（1×1 格）"},
+  {"id": "tr-snow-fort-3", "from": "stage:3", "kind": "swap", "sprite": "haystack", "name": "蓋好的雪屋", "replaces": "tr-snow-fort", "talk": ["雪屋蓋好了，屋頂插著一把小掃帚。四個孩子擠在裡面，雪牆上寫著：「一天只收六個大人。」", "今天第一個進去的大人是莫里。他卡在門口，大家正在推他。"], "art": "snow-house：圓頂小雪屋，屋頂插一把小掃帚，門口透出暖光（1×1 格）"},
+  {"id": "tr-rein-cat", "from": "stage:1", "kind": "prop", "sprite": "town-leopard-cat", "name": "韁繩底下的貓", "at": [1, 14], "size": [1, 1], "talk": ["灰貓拿一條舊韁繩當枕頭，睡得好熟。繩子的主人來拿，站了一會兒，又把手插回口袋，走了。"], "art": null},
+  {"id": "tr-joanna-sprout", "from": "stage:1", "kind": "prop", "sprite": "detail-floor-sprout", "name": "窗臺的麥苗", "at": [12, 7], "size": [1, 1], "room": "tower-hall", "on": "tower-window", "talk": ["木杯裡種著麥子。喬安本來只想看看麥粒有沒有壞掉，結果冒出七根芽。她現在每天拿尺來量，還替最矮的那根多記了半格。"], "art": "sprout-cup：木杯裝著土，冒出一片細細的淺綠葉子（1×1 格）"},
+  {"id": "tr-burnt-edges", "from": "stage:2", "kind": "prop", "sprite": "detail-basket", "name": "一籃餅邊", "at": [13, 12], "size": [1, 1], "on": "pancake-house", "talk": ["籃子裡都是烤焦的餅邊，誰都可以拿。麵包師傅說一天只能烤六十個，這些是邊邊，不算第六十一個。"], "art": "bread-basket：編枝籃裡疊著麥餅，布掀開一角，看得見最上面一塊（1×1 格）"},
+  {"id": "tr-rope-stool", "from": "stage:2", "kind": "prop", "sprite": "detail-rope-ends", "name": "編到一半的繩子", "at": [1, 13], "size": [1, 1], "talk": ["凳子上放著一條編到一半的繩子，三股麻繩夾一股紅毛線。前半段編得很緊，後半段鬆鬆的，一看就知道中間換人了。"], "art": null},
+  {"id": "tr-half-song-man", "from": "stage:3", "kind": "npc", "sprite": "man", "name": "米羅", "at": [9, 16], "size": [1, 1], "talk": ["「行車歌我只會唱前面一半。」他把手塞進袖子裡取暖，「所以我每次都排第二輛，前面的人唱到哪裡，我就跟著轉到哪裡。」"], "art": null}
+ ]
+}

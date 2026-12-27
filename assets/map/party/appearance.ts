@@ -1,6 +1,8 @@
 /** 隊伍行走圖。玩家仍穿黃斗篷，盾與劍掛在希爾薇身上。和戰鬥、行囊讀同一份實際穿戴。 */
 import { dragonProfile } from '../../dragon/growth.ts';
 import egg from '../../dragon/egg.webp';
+import { armorFor } from '../../battle/worn/armor/atlas.ts';
+import { walkingArmor } from '../../battle/worn/armor/cut.ts';
 import { fitWalk } from '../../battle/worn/thread.ts';
 import { bareSlots, SLOTS, type DragonStage, type SaveData } from '../../../src/save/types.ts';
 import { suitOf, wornItems } from '../../../src/ui/battle-art.ts';
@@ -54,9 +56,10 @@ export async function compose({stage, look, gear: equipped}: Dress, read = loadI
   const hat = worn.find(i => i.slot === 'helm' && i.id !== 'rain-brim-helm');
   const icons: Partial<Record<typeof layers[number], HTMLImageElement>> = {};
   let body = suit;
-  const [knight, pet] = await Promise.all([
+  const [knight, pet, armor] = await Promise.all([
     outfit ? bodies(outfit,read).catch(() => { body = 'sylvie'; return bodies(sheet(body),read); }) : bodies(sheet('sylvie'),read),
     isEgg ? bodies([egg],read) : bodies(sheet(shape.sprite),read),
+    armorFor(gear.armor, read),
     Promise.all(layers.map(async slot => {
       const id = gear[slot], url = slot === 'helm' ? hat?.url : id && ITEM[id];
       if (url && (!isEgg || slot === 'helm' || slot === 'weapon' || slot === 'shield' || slot === 'charm')) {
@@ -71,7 +74,8 @@ export async function compose({stage, look, gear: equipped}: Dress, read = loadI
     // 金屬配件與身體分層，手臂後擺時讓盾跟著手走。站姿與步態共用穿戴判定。
     const knightGear = (g: Painter, frame = -1) => {
       const t = frame * Math.PI / 4, sway = frame < 0 ? 0 : Math.cos(t), drop = frame < 0 ? 0 : Math.sin(t*2)*2;
-      fitWalk(g,gear,face,frame);
+      if (armor && body !== 'sylvie') walkingArmor(g, armor, face, frame);
+      fitWalk(g,gear,face,frame,!!armor);
       stamp(g, icons.helm, side ? 133 : 128, (frame < 0 ? 43 : 41) + drop, 54, side ? .13 : 0);
       stamp(g, icons.weapon, side ? 111 : back ? 146 : 90, (back ? 108 : 155) + drop, 99, back ? -.2 : side ? -1.25 : 2.65);
       stamp(g, icons.shield, side ? 128 + sway*10 : back ? 123 : 161, (back ? 99 : 124) + drop, 68, side ? -.18 + sway*.12 : .04);

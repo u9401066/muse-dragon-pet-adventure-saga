@@ -3,13 +3,13 @@
  * 裝置沒有英文語音時 ready 為 false，字幕會自動補上文字，聽寫也不會出現。
  */
 import { createContext } from 'react';
-import type { Subtitle } from '../save/types.ts';
+import type { SeaStep, Subtitle } from '../save/types.ts';
 import { sound } from './audio.ts';
 import { urlNow, urlOf } from './bundle.ts';
 import { clips } from '../../assets/voice/clips.ts';
 
 /** 配音與字幕設定，由 App 提供 */
-export const Speech = createContext<{ on: boolean; subtitle: Subtitle }>({ on: false, subtitle: 'zh' });
+export const Speech = createContext<{ on: boolean; subtitle: Subtitle; sea: SeaStep }>({ on: false, subtitle: 'zh', sea: 'off' });
 export interface Spoken { key: string; en: string; speaker: string }
 
 /** 沒有錄音時，用高低和快慢分出每個人的聲音 */

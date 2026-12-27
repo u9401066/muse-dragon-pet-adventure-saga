@@ -33,6 +33,7 @@ import { Telling } from './Telling.tsx';
 import { Title } from './Title.tsx';
 import { type Play, usePlay } from './usePlay.ts';
 import { BUILD, VERSION } from './version.ts';
+import { PlotSheet } from './Plot.tsx';
 import { Lookout } from './Wayside.tsx';
 
 const TIP = 'tip-walk';
@@ -57,6 +58,7 @@ function Overlays({ play, save }: { play: Play; save: SaveData }) {
   const close = () => show(null);
   switch (o?.kind) {
     case 'wayside': return <Lookout key={o.id} id={o.id} onClose={() => { act({ type: 'flag', flag: lookedAt(o.id) }); close(); }} />;
+    case 'plot': return <PlotSheet zone={trip.view(zone)} save={save} act={(a) => { const r = act(a); if (a.type !== 'plant') cheer(r.gains); trip.redress(); return !r.refused; }} onClose={close} />;
     case 'shop': return <Shop shop={content.shop(o.id)!} zone={zone.id} save={save} onClose={close}
       act={(a) => { const r = act(a); if (a.type === 'haggle') cheer(r.gains); return r; }} />;
     case 'forge': return <Forge save={save} act={act} onClose={close} />;

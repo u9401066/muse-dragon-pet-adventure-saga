@@ -1,0 +1,30 @@
+{
+ "zone": "everlight-tower",
+ "stages": [
+  {"share": 0, "text": "塔門今天開了。廣場上的人說話小小聲，有人把凳子搬出來，放好了，又站在旁邊，不好意思先坐。", "see": ["一隻鵝跟在主人後面", "塔頂的燈亮著", "麵包店早上先念名字，再揉麵", "有人在石像旁邊吃餅"]},
+  {"share": 0.34, "text": "排隊的人愈來愈早到。有人帶針線，有人帶早餐。太陽晒過來，整排的人就一起把凳子往旁邊挪。", "see": ["屋簷下有一小團溼泥巴", "學徒庭的窗臺上排著豆苗", "有人掉了一顆豆子，三個人幫忙找", "塔頂的窗臺上有兩杯茶"]},
+  {"share": 0.67, "text": "學徒庭一下課，問題就從窗戶裡傳出來，一個接一個。答不出來的人說：「等一下，我明天想給你聽。」", "see": ["燕子的窩蓋好了", "一隻鵝自己來排隊", "燭火商鋪門口掛著新的蠟燭", "黑板旁邊多了一個小鈴鐺"]},
+  {"share": 1, "text": "城裡每個人手上都有事。有人教小孩剪燈芯，有人在編繩子，麵包店門口的麵粉袋疊到窗戶那麼高。", "see": ["窩裡有四張黃黃的嘴巴", "孩子坐在石頭上玩開會", "牆上放著一盤米糕", "梯子最下面多了一階", "籃子裡的麵包捏成龍的樣子"]}
+ ],
+ "traces": [
+  {"id": "tr-quiet-stool", "from": "done:ch-g7-sixth-chair", "kind": "prop", "sprite": "detail-sill-bench", "name": "凳腳的毛氈", "at": [7, 7], "size": [1, 1], "room": "round-room", "on": "small-stool", "talk": ["小凳子的腳底下黏了一塊毛氈，坐下去不會嘎嘎叫了。是哈莫黏的，他說他剛好經過。這裡是塔頂。"], "art": null},
+  {"id": "tr-step-ladder", "from": "done:m7-pass-the-papers", "kind": "prop", "sprite": "ladder", "name": "讀紙用的小梯子", "at": [3, 2], "size": [1, 1], "room": "round-room", "on": "edge-frame", "talk": ["釘紙的木板旁邊放了一張小梯子，矮的人可以站上去讀。最上面那一階最亮，因為大家都想看最高的那一張。"], "art": "ladder-step：梯子每一階都纏著繩子，最下面多一階很矮的（1×1 格）"},
+  {"id": "tr-two-teas", "from": "done:m7-dragon-recites", "kind": "prop", "sprite": "detail-vote-jar", "name": "窗臺的兩杯茶", "at": [7, 2], "size": [1, 1], "room": "round-room", "on": "tower-window", "talk": ["窗臺上並排放著兩杯茶，有一杯是羅德的。伊蓮每天把冷的倒掉，換成熱的。他每次都說，咦，這裡有茶。"], "art": "two-cups：兩個陶杯靠在一起，都冒著一點熱氣（1×1 格）"},
+  {"id": "tr-counted-beans", "from": "done:m7-three-days", "kind": "prop", "sprite": "detail-pot-beans", "name": "數過的豆子", "at": [6, 5], "size": [1, 1], "room": "round-room", "on": "round-table", "talk": ["桌上有一碗豆子，一百零五顆。葛蘭說數過的不能煮，瑪芮說再放就要長蟲了，兩個人為了這碗豆子吵了一個早上。"], "art": null},
+  {"id": "tr-black-chopstick", "from": "done:m7-two-sheets", "kind": "prop", "sprite": "brushes", "name": "筆筒裡的筷子", "at": [3, 3], "size": [1, 1], "room": "copy-room", "on": "copy-desk", "talk": ["筆筒裡插著一根筷子。抄到看不懂的地方，就拿它指著問。筷子頭已經全黑了，昨天還有人拿去吃麵。"], "art": "chopstick-pot：筆筒裡插著幾枝筆和一根前端全黑的筷子（1×1 格）"},
+  {"id": "tr-ask-prints", "from": "done:m7-ask-everything", "kind": "prop", "sprite": "detail-floor-marks", "name": "排隊的腳印", "at": [16, 13], "size": [2, 1], "on": "ask-line", "talk": ["地上用粉筆畫了一排腳印，踩上去就知道要站哪裡。小孩一個人可以站兩格，因為他們的問題比較長。"], "art": "foot-prints-line：石板上用粉筆畫的一排腳印，有大有小（貼地）（1×1 格）"},
+  {"id": "tr-wrong-bell", "from": "done:m7-wrong-word", "kind": "prop", "sprite": "bell", "name": "黑板旁的小鈴鐺", "at": [6, 2], "size": [1, 1], "room": "class-room7", "on": "black-board7", "talk": ["看見黑板寫錯，就可以搖這個鈴鐺。老師今天故意寫錯三個字，鈴鐺響了五次，他自己也嚇了一跳。"], "art": "small-bell-board：小木架上掛一個手指大的鈴鐺，垂著一條拉繩（1×1 格）"},
+  {"id": "tr-dragon-corner", "from": "done:m7-high-chair", "kind": "prop", "sprite": "bed", "name": "牆角的舊坐墊", "at": [11, 2], "size": [1, 1], "room": "round-room", "on": "high-chair", "talk": ["牆角空出來，鋪了一個舊坐墊，小龍說那裡以後是牠的位子。牠的尾巴會掉到外面，可是牠說剛剛好。"], "art": "dragon-cushion：木地板上一個舊坐墊，中間壓出一個圓圓的凹洞（1×1 格）"},
+  {"id": "tr-wall-cakes", "from": "done:m7-house-to-house", "kind": "prop", "sprite": "detail-dish-prize", "name": "牆上的米糕", "at": [21, 14], "size": [1, 1], "on": "candle-shop7", "talk": ["矮牆上放著一盤米糕，經過的人可以拿一塊。盤子旁邊寫著規定：吃的時候，背要靠著牆。"], "art": "rice-cake-wall：矮牆上放著一盤切成菱形的白米糕（1×1 格）"},
+  {"id": "tr-low-step", "from": "done:m7-old-pen", "kind": "prop", "sprite": "ladder", "name": "多出來的一階", "at": [22, 18], "size": [1, 1], "on": "east-lookout", "talk": ["梯子的每一階都纏了新繩子，踩上去不會滑。最下面多加了一階，很矮很矮，是給小布的。小布說他用不到，又踩了兩次。"], "art": "ladder-step：梯子每一階都纏著繩子，最下面多一階很矮的（1×1 格）"},
+  {"id": "tr-dragged-chairs", "from": "done:m7-nine-oclock", "ending": "margin", "kind": "prop", "sprite": "detail-ruts", "name": "拖椅子的印子", "at": [7, 5], "size": [1, 1], "room": "round-room", "on": "round-table", "talk": ["圓桌旁邊少了兩張椅子。地板上有兩道拖過的印子，從這裡一路拖到樓梯口。"], "art": "drag-marks：木地板上兩道椅腳拖過的長印子（貼地）（1×1 格）"},
+  {"id": "tr-swallow", "from": "stage:1", "kind": "prop", "sprite": "straw", "name": "屋簷下的泥巴", "at": [14, 6], "size": [1, 1], "talk": ["屋簷下黏著一小團溼泥巴，是燕子叼來的。牠們每次都從排隊的人頭上擦過去，整排的人就一起縮脖子。"], "art": "swallow-mud：石牆屋簷下一小團溼泥，一隻燕子貼在旁邊（1×1 格）"},
+  {"id": "tr-swallow-2", "from": "stage:2", "kind": "swap", "sprite": "straw", "name": "燕子的窩", "replaces": "tr-swallow", "talk": ["泥巴窩蓋好了，像半個碗。有人在底下釘了一塊小木板，接掉下來的東西，板子上寫：「請不要站在這裡。」"], "art": "swallow-nest：屋簷下像半個碗的泥巴窩，底下釘一塊小木板（1×1 格）"},
+  {"id": "tr-swallow-3", "from": "stage:3", "kind": "swap", "sprite": "straw", "name": "四張黃嘴巴", "replaces": "tr-swallow", "talk": ["窩裡擠著四張黃黃的嘴巴，全部張開。來問事情的人先抬頭看牠們，看著看著，忘了自己要問什麼。"], "art": "swallow-chicks：泥巴窩裡四張黃黃的嘴巴張開，燕子停在窩邊（1×1 格）"},
+  {"id": "tr-bean-cups", "from": "stage:1", "kind": "prop", "sprite": "detail-floor-sprout", "name": "窗臺的豆苗", "at": [2, 10], "size": [1, 1], "on": "court-school", "talk": ["學徒庭的窗臺上排著豆苗，一杯寫一個名字。長得最高的那一杯是小布的，老師每天早上偷偷幫他澆水。"], "art": "bean-cups：窗臺上一排小木杯，每杯一棵高矮不同的豆苗（1×1 格）"},
+  {"id": "tr-goose-queue", "from": "stage:2", "kind": "prop", "sprite": "npc-goose", "name": "排隊的鵝", "at": [18, 15], "size": [1, 1], "talk": ["有一隻鵝天天自己來排隊。輪到牠的時候，牠叫兩聲，轉身就走，隔天又來排。沒有人知道牠問到了沒有。"], "art": "queue-goose：一隻白鵝站得很直，脖子伸得長長的（1×1 格）"},
+  {"id": "tr-candle-legs", "from": "stage:2", "kind": "prop", "sprite": "candles", "name": "剛浸好的蠟燭", "at": [23, 14], "size": [1, 1], "on": "candle-shop7", "talk": ["蠟燭兩根兩根掛著晾，像一排穿白襪子的腿。風一吹，整排一起踢。"], "art": "dipped-candles：橫桿上兩根兩根掛著剛浸好的白蠟燭（1×1 格）"},
+  {"id": "tr-tower-game", "from": "stage:3", "kind": "prop", "sprite": "stone", "name": "開會的遊戲", "at": [8, 19], "size": [1, 1], "talk": ["小孩在玩「塔主開會」。五個人坐大石頭，一個人坐最矮的那一顆。他們規定，坐最矮的人先說話。"], "art": "six-stones：草地上五塊大石頭圍一圈，中間一塊特別矮（1×1 格）"},
+  {"id": "tr-dragon-rolls", "from": "stage:3", "kind": "prop", "sprite": "detail-basket", "name": "龍形麵包", "at": [2, 14], "size": [1, 1], "on": "bread-shop7", "talk": ["籃子裡的麵包捏成小龍的樣子，翅膀都烤得黏在一起了。小龍一口吃一個，還說牠不認識牠們。"], "art": "dragon-rolls：籃子裡裝著捏成小龍的麵包，翅膀黏在一起（1×1 格）"}
+ ]
+}
