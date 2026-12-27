@@ -1,3 +1,5 @@
+import gold from '../../assets/opening/cover-gold.webp';
+import { Lettering } from '../../assets/opening/Lettering.tsx';
 import { gentle } from '../../assets/gentle/mode.ts';
 /** 五幕各用一對同原點的遠、近景。字與旁白由程式呈現（docs/opening.md）。 */
 import { useEffect, useState, type CSSProperties } from 'react';
@@ -37,6 +39,10 @@ export const SHOTS: readonly Shot[] = [
   { id: 'egg', image: egg, front: pillar, from: [.5, .5, 1.01], to: [.5, .51, 1.1], secs: 5, say: '三百年沒有動過的東西，醒了。' },
   { id: 'road', image: road, front: group, from: [.5, .55, 1.14], to: [.5, .49, 1.04], secs: 5, say: '去吧，把名字念給它們聽。' },
 ];
+
+export function BookName() {
+  return <Lettering name={GAME.name} src={useArt(gold)} />;
+}
 
 /** 圖包到了才有網址；沒送到就只剩底色，字照樣看得到 */
 export function useArt(src: string): string | undefined {
@@ -95,7 +101,7 @@ export function Opening({ onDone }: { onDone: () => void }) {
     </div>)}
     {title && <Cover />}
     <button type="button" className="turn" onClick={() => title ? onDone() : setAt(at + 1)} aria-label={title ? '翻開第一頁' : '下一格'} />
-    {title ? <div className="name"><h1>{[...GAME.name].map((c, i) => <span key={i} style={{ '--at': `${0.4 + i * 0.45}s` } as CSSProperties}>{c}</span>)}</h1><p>{GAME.tagline}</p>
+    {title ? <div className="name"><h1><BookName /></h1><p>{GAME.tagline}</p>
       <button type="button" className="go" onClick={onDone}>翻開第一頁</button></div>
       : shot && <p key={shot.id} className="say" role="status">{shot.say}</p>}
     {!title && <button type="button" className="quiet skip" onClick={onDone}>略過</button>}

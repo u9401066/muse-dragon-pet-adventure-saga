@@ -1,3 +1,4 @@
+import { lettered, mapFont } from '../../../assets/map/lettering.ts';
 import type { Move } from '../../engine/react.ts';
 import { nudge } from './react.ts';
 import { StreetLight } from '../../../assets/map/living049/light.ts';
@@ -336,7 +337,7 @@ export class ZoneScene extends Phaser.Scene {
     if (next?.o === this.scent?.o) return;
     this.scent = next; this.party.lure = next && { x: next.x - 14, y: next.y + 6 };
     this.sniff?.destroy(); this.sniff = null;
-    if (next) this.sniff = this.add.text(0, 0, '嗅、嗅……', { fontFamily: "'Kai Game', serif", fontSize: '16px', color: INK, backgroundColor: '#f7eed6', padding: { x: 7, y: 2 }, resolution: this.d.dpr }).setOrigin(0.5, 1).setDepth(95000);
+    if (next) this.sniff = lettered(this.add.text(0, 0, '嗅、嗅……', { fontFamily: mapFont('kai'), fontSize: '16px', color: INK, backgroundColor: '#f7eed6', padding: { x: 7, y: 2 }, resolution: this.d.dpr }).setOrigin(0.5, 1).setDepth(95000));
   }
   /** 人物與對手 */
   private cast(o: ZoneObject, x: number, y: number): void {
@@ -364,7 +365,7 @@ export class ZoneScene extends Phaser.Scene {
     const img = this.add.image(x, y, mapBody(this.textures, foe.id, pose)).setOrigin(0.5, 0.95).setScale(0.13).setDepth(y), actor: Actor = { o, img, home: foot, goal: foot, stops, leg: 0, rest: 0 };
     this.tinted.push(img);
     if (!calm) {
-      actor.tag = this.add.text(x, y - 62, hard ? '困難' : gentleName(foe.id, foe.name), { fontFamily: 'sans-serif', fontSize: '13px', fontStyle: 'bold', color: hard ? '#fff6e0' : INK, backgroundColor: hard ? '#8f2d1b' : '#f7eed6', padding: { x: 6, y: 2 }, resolution: this.d.dpr }).setOrigin(0.5, 1).setDepth(95000);
+      actor.tag = lettered(this.add.text(x, y - 62, hard ? '困難' : gentleName(foe.id, foe.name), { fontFamily: mapFont('sans'), fontSize: '13px', fontStyle: 'bold', color: hard ? '#fff6e0' : INK, backgroundColor: hard ? '#8f2d1b' : '#f7eed6', padding: { x: 6, y: 2 }, resolution: this.d.dpr }).setOrigin(0.5, 1).setDepth(95000));
     }
     actor.setPose = mapFigure(img, foe.id, this.d.zone.id, o.height ?? foe.height, pose, false, rise => {
       actor.rise = rise;
@@ -433,7 +434,7 @@ export class ZoneScene extends Phaser.Scene {
       seen.add(key);
       const [sign, color, art] = PIN[pin.kind], drawn = this.textures.exists(art), parts: Phaser.GameObjects.GameObject[] = [];
       if (drawn) parts.push(this.add.image(0, 0, art).setOrigin(0.5, 1).setDisplaySize(38, 38));
-      if (!drawn || pin.kind !== 'main') parts.push(this.add.text(0, drawn ? -6 : 0, sign, { fontFamily: 'serif', fontSize: drawn ? '20px' : '26px', fontStyle: 'bold', color, stroke: '#fbf4dc', strokeThickness: drawn ? 3 : 5, resolution: this.d.dpr }).setOrigin(0.5, 1));
+      if (!drawn || pin.kind !== 'main') parts.push(lettered(this.add.text(0, drawn ? -6 : 0, sign, { fontFamily: mapFont('kai'), fontSize: drawn ? '20px' : '26px', fontStyle: 'bold', color, stroke: '#fbf4dc', strokeThickness: drawn ? 3 : 5, resolution: this.d.dpr }).setOrigin(0.5, 1)));
       return [{ pin, text: this.add.container(0, 0, parts).setDepth(95000) }];
     });
   }

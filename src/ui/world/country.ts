@@ -1,3 +1,4 @@
+import { lettered, mapFont } from '../../../assets/map/lettering.ts';
 import { TownPaths } from '../../../assets/map/footpaths/paths.ts';
 import { prepareTerrace, takeTerrace, terrace } from '../../../assets/map/watch050/terrace.ts';
 import { sheet as watchSheet } from '../../../assets/map/watch050/layout.ts';
@@ -310,7 +311,7 @@ export class Country {
     if (item.name) {
       item.name.setText(text).setVisible(!!text);
     } else if (text) {
-      item.name = this.scene.add.text(f.x, nameTop(f, item.img), text, { fontFamily: 'Iansui, serif', fontSize: f.main ? '21px' : '15px', color: f.main ? '#3a2817' : '#5b3a1c', stroke: '#f6ebcd', strokeThickness: f.main ? 6 : 4, resolution: Math.max(this.density, this.scene.cameras.main.zoom) }).setOrigin(0.5, 0).setDepth(90000).setAlpha(0);
+      item.name = lettered(this.scene.add.text(f.x, nameTop(f, item.img), text, { fontFamily: mapFont('kai'), fontSize: f.main ? '21px' : '15px', color: f.main ? '#3a2817' : '#5b3a1c', stroke: '#f6ebcd', strokeThickness: f.main ? 6 : 4, resolution: Math.max(this.density, this.scene.cameras.main.zoom) }).setOrigin(0.5, 0).setDepth(90000).setAlpha(0));
       item.parts.push(item.name);
     }
   }

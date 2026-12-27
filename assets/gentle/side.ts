@@ -1,5 +1,26 @@
 /** 已核對的支線插圖中，這些畫面在安心模式改用當地遠景。 */
 export const side = new Set([
+  'q6-bronze-rim--t03', // 雪夜裡的石堆犬
+  'q6-planks-at-night--p01', // 藤壺騎士的腳甲特寫
+  'q6-moving-commas--t03', // 走廊後方的空盔甲
+  'q5-armor-fitting--p01', // 坐在椅子上等量身的空盔甲
+  'q5-window-desk--p01', // 空椅旁的盔甲
+  'q5-armor-goes-home--a01', // 小船裡獨坐的空盔甲
+  'q5-empty-shoulders--a03', // 石巨人坐在山壁旁，雙手環抱膝蓋
+  'q5-armor-goes-home--t02', // 空盔甲托起小鳥
+  'q5-third-layer-spoon--b14', // 黑斗篷化成墨線
+  'q5-river-moved-my-field--f05', // 石像鬼蹲在門柱上
+  'q5-armor-goes-home--d03', // 門前空盔甲
+  'q5-armor-goes-home--d16', // 湯碗前低頭的空盔甲
+  'q4-wages-in-the-net--t02', // 補網蟹近景與安心模式的補網籃不同
+  'q4-net-nest--d06', // 鳥窩旁伸出大螯
+  'q4-rope-shed-crab--d10', // 南瓜下揮動的大螯
+  'q5-nobody-crosses--t02', // 巨人的臉懸在橋上
+  'q4-moth-day-off--t01', // 月光下張開雙翅的大蛾
+  'q5-nobody-crosses--t01', // 客棧內的空盔甲
+  'q6-house-with-no-door--a01', // 屋頂上被風吹起的空衣服像無頭人影
+  'q5-empty-shoulders--t01', // 石巨人俯身靠近孩子
+  'q3-griffin-landing--t01', // 大樹長出人臉，靠近孩子們
   'q5-armor-goes-home--a06', // 乾河床上獨坐的空盔甲
   'q5-nobody-crosses--c05', // 月下持劍的空盔甲
   'q4-name-pictures--c06', // 月光下的人形墨影

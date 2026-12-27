@@ -9,7 +9,7 @@ import { Carry } from './Carry.tsx';
 import { zones } from './content.ts';
 import { GAME } from './game.ts';
 import { STAMP } from './version.ts';
-import { COVER, Cover, Opening, SHOTS, useArt } from './Opening.tsx';
+import { BookName, COVER, Cover, Opening, SHOTS, useArt } from './Opening.tsx';
 
 /** broken：讀不懂的存檔，原檔保留 */
 export type Slot = { save: SaveData } | { broken: true } | null;
@@ -48,7 +48,7 @@ export function Title({ slots, where, ready, failed, error, onOpen, onNew, onPra
     <section className="title">
       <Cover />
       {jacket && <Ahead src={SHOTS[0]!.image} />}
-      <h1 className="book-name"><span>{GAME.name}<small>{GAME.tagline}</small></span></h1>
+      <h1 className="book-name"><span><BookName /><small>{GAME.tagline}</small></span></h1>
       <div className="binding">
         {failed ? <p className="note">這臺裝置無法啟動遊戲畫面，請換一個瀏覽器再試。</p>
           : error ? <><p className="note">暫時讀不到存檔。你的進度沒有消失，請稍後再試。</p><button type="button" className="go" onClick={onRetry}>再試一次</button></>
