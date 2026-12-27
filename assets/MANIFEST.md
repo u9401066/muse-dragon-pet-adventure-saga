@@ -2664,6 +2664,14 @@
 | `portraits/tavi-neutral.webp` | 塔維對話立繪，平常 | 983×1024 WebP | 121174 | `ec6a05104df258b58bc9453b6b33cda19e419987ab4d51fd266c88b688c146a3` | ImageGen 原創、ImageMagick 製版。依 npc-list.md 的 tavi 衣著、年紀與隨身物，塔維對話立繪，平常，中古奇幻寫實油彩，左上光、透明背景 |
 | `scenes/ch-g3-millstone-wall--n02.webp` | 三上〈牆上的數字〉轉折 | 1080×720 WebP，不透明 | 219780 | `458ccc59657418b01c551005125b483bd5ebfb19e0efd8d845032929d68b1815` | ImageGen 原創、Sharp 製版。破曉前，湯瑪攀木梯在石牆上描一筆，墨沿石縫下淌 |
 | `scenes/ch-g3-millstone-wall--n05.webp` | 三上〈牆上的數字〉牆縫 | 1080×720 WebP，不透明 | 198028 | `00c9652622707d747fb05df67746b4355f8b52b39eaa52a4ee40775659b5e239` | ImageGen 原創、ImageMagick 製版。取下石塊，火漆還完整 |
+| `scenes/m3-rider-north--d09c.webp` | 〈湯瑪的第三封信〉d09c | 1080×720 WebP，不透明 | 205178 | `e33ed0b63c3771a5905535ecca0d314bec698b28ee8804196b9bf8b66d72027e` | ImageGen 原創、ImageMagick 製版。湯瑪摸回條背面四塊刮平的毛邊，字跡未復原。 |
+| `scenes/m7-old-pen--d04.webp` | 〈國王交出舊筆〉d04 | 1080×720 WebP，不透明 | 159850 | `44b34478f8a9f015308abc7ea46fe5e41775bf6bc9d9141c3a4c10d97dd6866c` | ImageGen 原創、ImageMagick 製版。掌心裡黑亮的木筆，握處三個凹痕，筆尾還在畫外。 |
+| `scenes/ch-g3-eleventh-chime--b01.webp` | 〈第十一個風鈴〉b01 | 1080×720 WebP，不透明 | 166670 | `13adfd0cc63b95d4220e38be68138d259f0d12771684f9a8ec9d8430140fecc3` | ImageGen 原創、ImageMagick 製版。山巔的細桿和白羽毛，風吹得線繃直了，背後是層層山稜和芒花。 |
+| `scenes/ch-g4-eighth-well--d01.webp` | 〈第八口井的水最甜〉d01 | 1080×720 WebP，不透明 | 192874 | `d788b765620dd1a6843a6e25f2e5b4f701daaa931e6789b7d0b61c7ae1171763` | ImageGen 原創、ImageMagick 製版。老礦工赫姆摸到繩子溼掉的地方，指尖和石牆上的白線一樣高。 |
+| `scenes/s3-ten-empty-shells--a04.webp` | 〈十串空殼〉a04 | 1080×720 WebP，不透明 | 203710 | `aada05022a78bcb886e5e3ba7de1dbf3fc31fff0dc7e0ad91a31a7a7722c235c` | ImageGen 原創、ImageMagick 製版。葛倫掀開籃上溼布，露出灰白蚵殼，麻繩從每片殼中央穿過。 |
+| `scenes/m3-stone-measure--o11a.webp` | 〈市場角落的凹洞〉o11a | 1080×720 WebP，不透明 | 208306 | `368f385f46ee9973b2aa86523428de0b50ebbfbbb733d09801f4d0ebb314d0e9` | ImageGen 原創、ImageMagick 製版。木斗與石斗並排，兩指橫放對照木斗的高低差。 |
+| `scenes/m3-fourth-post--a01.webp` | 〈第四個停船的地方〉a01 | 1080×720 WebP，不透明 | 207270 | `02728ac177b898e5565d290ef5c91b67b8ca81427bf54b2bd1013c5a9569f8b5` | ImageGen 原創、ImageMagick 製版。安諾沿著繫船石點數四道繩痕，海上的位置仍看不見。 |
+| `scenes/m3-black-white--c01.webp` | 〈投麥粒那一晚〉c01 | 1080×720 WebP，不透明 | 187918 | `6ceb7662201f0cf24a4810be34fff40221c468c85fa71cf6895345514bdc7d04` | ImageGen 原創、ImageMagick 製版。罐口封泥正中央壓著一枚拇指印，旁邊放著小木槌。 |
 | `scenes/ch-g3-millstone-wall--p01.webp` | 三上〈牆縫裡的信〉閱讀頁 | 1080×720 WebP，不透明 | 210122 | `7f5b42d8bc3a6842094ccdcd83c7efb99a477671f3a6bc29114396cd3d0367a0` | ImageGen 原創、ImageMagick 製版。孩子拿到的信，右上角覆灰泥，信文由遊戲排版 |
 | `scenes/ch-g3-millstone-wall--n08.webp` | 三上〈牆上的數字〉轉折 | 1080×720 WebP，不透明 | 216292 | `ab45c23350dca05ed44fd357b2e797f91e3d90cb915f3e144146bcd1045794c0` | ImageGen 原創、Sharp 製版。半邊褪白的石牛踏出磨坊，蘿絲護著小布躲到屋簷下 |
 | `scenes/ch-g3-millstone-wall--n12d.webp` | 三上〈牆上的數字〉結局 | 1080×720 WebP，不透明 | 217458 | `78bd32c9e9844ff714d1ad71a5635d1a3307645440db4368cb6a9f695b7ede87` | ImageGen 原創、Sharp 製版。石階午餐，湯瑪捧碗，蘿絲看著小布分半塊麵包給幼龍 |
