@@ -7,3 +7,4 @@
 
 序號、像素、位元組與 SHA-256 見 [files.tsv](files.tsv)。
 陸路其餘 24 位人物的生成紀錄見 people.txt。
+航線、沿岸與支路等 21 張圖見 coast.txt，包含量距繩九個結的重繪。
