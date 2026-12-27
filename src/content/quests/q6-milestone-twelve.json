@@ -128,7 +128,7 @@
     "a01": {
       "type": "narration",
       "text": "八月十四日早上十點，西邊的路口有人在跟石頭吵架。吵的人有三個，石頭沒有回嘴。它有你的胸口那麼高，灰灰的，上面刻著「到橋十二公里」，有人剛剛踢過它，因為有一個人抱著腳在跳。",
-      "en": "At ten o'clock on August 14th, three people were shouting at a stone. The stone said, \"Twelve kilometres to the bridge.\" One of the three was jumping around on one foot. He had just kicked it.",
+      "en": "At ten o'clock on August 14th, three people were shouting at a stone. The stone said, \"Twelve kilometers to the bridge.\" One of the three was jumping around on one foot. He had just kicked it.",
       "listen": "kicked",
       "next": "a02"
     },
@@ -136,7 +136,7 @@
       "type": "line",
       "speaker": "renny",
       "text": "騙人！我跟我阿姨從橋那邊來的，五點就出發，走到現在！五個鐘頭！十二公里哪有這麼遠！",
-      "en": "That's a lie! My aunt and I came from the bridge. We left at five o'clock, and we've only just arrived. Five hours! Twelve kilometres can't be that long!",
+      "en": "That's a lie! My aunt and I came from the bridge. We left at five o'clock, and we've only just arrived. Five hours! Twelve kilometers can't be that long!",
       "listen": "arrived",
       "next": "a03"
     },
@@ -188,7 +188,7 @@
     "a07a": {
       "type": "narration",
       "text": "卡洛說，他走了一輩子的路，一個鐘頭四公里，跟時鐘一樣準。騎士說他的馬一個鐘頭十二公里，不吃蘋果的時候。雷尼不知道自己走多快，他阿姨知道，帶著他，一個鐘頭三公里。你蹲下來，在地上寫。",
-      "en": "\"I walk four kilometres an hour, like a clock,\" said Carlo. \"My horse does twelve,\" said the rider. \"With this boy, three,\" said the aunt. You sat down and wrote the numbers in the dust.",
+      "en": "\"I walk four kilometers an hour, like a clock,\" said Carlo. \"My horse does twelve,\" said the rider. \"With this boy, three,\" said the aunt. You sat down and wrote the numbers in the dust.",
       "listen": "dust",
       "next": "b01"
     },
@@ -202,7 +202,7 @@
     "b01": {
       "type": "narration",
       "text": "四乘三又四分之三。十二乘一又四分之一。三乘五。你算完第一個，看了一下，算完第二個，又看了一下。算完第三個，小龍也看懂了。三個答案都是十五。三個人都是真的走了十五公里。他們不好意思地互相點點頭。",
-      "en": "You worked it out for all three of them. Then you checked it again. Fifteen, fifteen, and fifteen! Nobody was making it up. They had all come fifteen kilometres. They nodded at each other, a little red in the face.",
+      "en": "You worked it out for all three of them. Then you checked it again. Fifteen, fifteen, and fifteen! Nobody was making it up. They had all come fifteen kilometers. They nodded at each other, a little red in the face.",
       "listen": "checked",
       "next": "b02"
     },
@@ -210,7 +210,7 @@
       "type": "line",
       "speaker": "order-rider",
       "text": "那就是石頭說錯了。……十二，十五，差三公里。一定是有人半夜把它搬走了。",
-      "en": "Then the stone is wrong. Twelve and fifteen. That's three kilometres. Somebody must have moved it in the night.",
+      "en": "Then the stone is wrong. Twelve and fifteen. That's three kilometers. Somebody must have moved it in the night.",
       "listen": "moved",
       "next": "b03"
     },
@@ -365,7 +365,7 @@
     "c05": {
       "type": "narration",
       "text": "卡洛戴上手套，把刺一枝一枝撥開。裡面灰灰的，有一個角，又有一個角。是一塊里程石，跟路口的一模一樣，上面爬滿了藤。雷尼等不及，把手伸長，用小樹枝刮掉字裡的土，一個字一個字念出來。",
-      "en": "Carlo put on his gloves and pulled the branches back. There was something grey inside, with corners. It was another milestone! Renny cleaned the letters with a stick and read them out, one by one.",
+      "en": "Carlo put on his gloves and pulled the branches back. There was something gray inside, with corners. It was another milestone! Renny cleaned the letters with a stick and read them out, one by one.",
       "listen": "corners",
       "next": "c06"
     },
@@ -374,7 +374,7 @@
       "speaker": "renny",
       "expr": "excited",
       "text": "到、橋、十、一、公里。……十一！剛才那一塊是十二！",
-      "en": "Eleven kilometres to the bridge. Eleven! The other one said twelve!",
+      "en": "Eleven kilometers to the bridge. Eleven! The other one said twelve!",
       "listen": "eleven",
       "next": "c07"
     },
@@ -382,7 +382,7 @@
       "type": "line",
       "speaker": "renny-aunt",
       "text": "兩千步，一步五十公分。一千公尺，一公里。……它們兩個都沒有說謊。",
-      "en": "Two thousand steps, and each step is fifty centimetres. That's exactly one kilometre. They were both telling the truth.",
+      "en": "Two thousand steps, and each step is fifty centimeters. That's exactly one kilometer. They were both telling the truth.",
       "listen": "truth",
       "next": "c08"
     },
@@ -444,7 +444,7 @@
       "type": "line",
       "speaker": "order-rider",
       "text": "第三村就有餅……難怪我每次都覺得，那三公里騎得特別開心。",
-      "en": "The third village sells flat bread. So that's why I always enjoyed those three extra kilometres!",
+      "en": "The third village sells flat bread. So that's why I always enjoyed those three extra kilometers!",
       "listen": "enjoyed",
       "next": "c10"
     },
@@ -517,14 +517,14 @@
     "e02": {
       "type": "narration",
       "text": "你和雷尼站在他背後，看到什麼不對就喊停，手和腳都不准靠近。三個大人把它滾過圓木，滾上一片厚木板，讓馬拖著走。用過的圓木要搬到前面再用一次，你跑前面，雷尼跑後面，三公里走了一個下午。",
-      "en": "You and Renny stood back and watched. \"Stop!\" you shouted, whenever it went wrong. The adults rolled the stone onto a thick board, and the horse pulled it. Three kilometres took the whole afternoon.",
+      "en": "You and Renny stood back and watched. \"Stop!\" you shouted, whenever it went wrong. The adults rolled the stone onto a thick board, and the horse pulled it. Three kilometers took the whole afternoon.",
       "listen": "thick",
       "next": "e03"
     },
     "e03": {
       "type": "narration",
       "text": "新的洞挖得跟原來一樣深。石頭站好以後，大家退後看它，「到橋十二公里」，這一次誰也不能說它騙人了。狗在旁邊坐下，站起來，又坐下。雷尼撿了一顆小石子，踮起腳尖，放在牠的頭上。",
-      "en": "They dug the new hole as deep as the old one. \"Twelve kilometres to the bridge.\" Now it was true again! The dog sat down beside it. Renny picked up a tiny stone and put it on the dog's head.",
+      "en": "They dug the new hole as deep as the old one. \"Twelve kilometers to the bridge.\" Now it was true again! The dog sat down beside it. Renny picked up a tiny stone and put it on the dog's head.",
       "listen": "tiny",
       "next": "e04"
     },
@@ -547,7 +547,7 @@
       "type": "line",
       "speaker": "order-rider",
       "text": "那我以後就可以走舊路了！少三公里！……不行，舊路沒有餅。",
-      "en": "From now on, I can take the old road and save three kilometres! No, wait. There's no flat bread on the old road.",
+      "en": "From now on, I can take the old road and save three kilometers! No, wait. There's no flat bread on the old road.",
       "listen": "save",
       "next": "f03"
     },

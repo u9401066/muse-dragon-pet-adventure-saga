@@ -113,7 +113,7 @@
     "a04": {
       "type": "narration",
       "text": "哈根的手背在後面，站得很直。卡洛說，哈根每天早上在窗邊練戲法，從人家耳朵後面變出豆子，今年春天來到現在，天天都練。哈根說，那都是變的，變的不會長出葉子。他還說，他今年只失手過三次，三次，不能再多了。",
-      "en": "Hagen stood very straight, with his hands behind his back. \"I practise my bean trick every morning,\" he said, \"but those beans don't grow. This year I've only dropped three. Three, and no more!\"",
+      "en": "Hagen stood very straight, with his hands behind his back. \"I practice my bean trick every morning,\" he said, \"but those beans don't grow. This year I've only dropped three. Three, and no more!\"",
       "listen": "dropped",
       "next": "a05"
     },
@@ -129,7 +129,7 @@
       "type": "line",
       "speaker": "hagen",
       "text": "……有一種鳥會。很少見。灰色的，飛得很低，你們沒有看過。",
-      "en": "There is one kind that does. You don't see it often. It is grey, and it flies very low.",
+      "en": "There is one kind that does. You don't see it often. It is gray, and it flies very low.",
       "listen": "often",
       "next": "a05b"
     },
@@ -280,7 +280,7 @@
       "type": "line",
       "speaker": "carlo",
       "text": "種下去的東西，要記是哪一天。五月十九日下過雨，那陣子你練得最勤快。……好，西邊窗口最高的那一棵，就算五月生的。",
-      "en": "When you plant something, you should write down the day. It rained on May 19th, and you practised a lot that week. All right, the tallest one in the west window was born in May.",
+      "en": "When you plant something, you should write down the day. It rained on May 19th, and you practiced a lot that week. All right, the tallest one in the west window was born in May.",
       "listen": "born",
       "next": "b01d"
     },

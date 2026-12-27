@@ -182,7 +182,7 @@
     "a04": {
       "type": "narration",
       "text": "人群後面傳來一陣吱吱嘎嘎的聲音，大家往兩邊讓開。一個男人推著一輛單輪車走過來，五十幾歲，肩膀很寬，靴子和褲管上都是灰。車上是石頭，大的小的，分得整整齊齊，最上面放著一塊白的，用布包著。",
-      "en": "Something squeaked behind the crowd, and people moved out of the way. A man came through with a small cart. His boots were grey with dust. The cart was full of stones, and one of them was white.",
+      "en": "Something squeaked behind the crowd, and people moved out of the way. A man came through with a small cart. His boots were gray with dust. The cart was full of stones, and one of them was white.",
       "listen": "crowd",
       "next": "a05"
     },
@@ -593,7 +593,7 @@
     "c10": {
       "type": "narration",
       "text": "守路的人和雷夫都沒有回答。後來守路的人把那塊布摺好，放進口袋，走過去，伸出手。雷夫看看自己滿手的灰，在褲子上擦了兩下，才握住。那天早上的牌子沒有人擦，上面停著一隻很小的甲蟲。",
-      "en": "The two men said nothing. Then the road keeper put his cloth away and held out his hand. Ralph wiped his own hand on his trousers first. No one cleaned the sign that morning.",
+      "en": "The two men said nothing. Then the road keeper put his cloth away and held out his hand. Ralph wiped his own hand on his pants first. No one cleaned the sign that morning.",
       "listen": "wiped",
       "next": "c11"
     },
@@ -622,7 +622,7 @@
     "c14": {
       "type": "narration",
       "text": "雷夫說，十步都在，那就可以走過去了。他指的是你。洗衣服的太太把紅繩拿出來，一段接一段綁好，一共一百二十六公尺。一頭綁在門柱上，她親手拉緊；一頭綁在你和雷夫的腰上。她說，繩子拉直了，就轉身。",
-      "en": "\"All ten are here, so we can walk on them,\" said Ralph. The woman tied the red ropes together, one hundred and twenty-six metres in all. \"When the rope is straight,\" she said, \"you turn around.\"",
+      "en": "\"All ten are here, so we can walk on them,\" said Ralph. The woman tied the red ropes together, one hundred and twenty-six meters in all. \"When the rope is straight,\" she said, \"you turn around.\"",
       "listen": "straight",
       "next": "t03"
     },
@@ -670,8 +670,8 @@
     "d03": {
       "type": "narration",
       "text": "從前的十六年，留下五千八百四十步。這三十九天，三百九十步。再加上昨天那十步，一共六千二百四十步。雷夫走一步，你拿繩子量，六十公分。乘起來是三千七百四十四公尺，三公里又七百多公尺，走過去差不多要一個鐘頭。你早上走的那一段，只是前面的兩百一十步。",
-      "en": "Sixteen years made 5,840 steps. These thirty-nine days made 390, and yesterday made ten more. One of his steps was sixty centimetres long. So the road was more than three and a half kilometres long!",
-      "listen": "kilometres",
+      "en": "Sixteen years made 5,840 steps. These thirty-nine days made 390, and yesterday made ten more. One of his steps was sixty centimeters long. So the road was more than three and a half kilometers long!",
+      "listen": "kilometers",
       "next": "d04"
     },
     "d04": {
@@ -685,7 +685,7 @@
     "d05": {
       "type": "narration",
       "text": "你算了，三十五公里。你把數字寫在石頭上，又覺得不應該寫，拿袖子想去擦。雷夫伸手擋住你。他看著那個數字，很認真地看，然後看看另外一個。他用手指把「三千七百四十四」圈了起來，圈得很圓。",
-      "en": "You did the sum. It would be thirty-five kilometres. You wrote it down, and then you wanted to rub it out. Ralph stopped your hand. He looked at both numbers and drew a circle around the shorter one.",
+      "en": "You did the sum. It would be thirty-five kilometers. You wrote it down, and then you wanted to rub it out. Ralph stopped your hand. He looked at both numbers and drew a circle around the shorter one.",
       "listen": "circle",
       "next": "d06"
     },
@@ -723,7 +723,7 @@
     "d07": {
       "type": "narration",
       "text": "女孩把塔裡借來的大紙鋪在地上，一公里畫一根手指寬。她從路口開始，照著白石頭排的方向往東畫，畫了快四根手指，停下來。前面還有好大一片空白。她把筆遞給雷夫，問他，再來呢？這條路要通到哪裡？",
-      "en": "The girl put a big sheet of paper on the ground. One finger was one kilometre. She drew the road to the east, almost four fingers long. Then she gave Ralph the pencil. \"And then? Where does it go?\"",
+      "en": "The girl put a big sheet of paper on the ground. One finger was one kilometer. She drew the road to the east, almost four fingers long. Then she gave Ralph the pencil. \"And then? Where does it go?\"",
       "listen": "pencil",
       "next": "d08"
     },

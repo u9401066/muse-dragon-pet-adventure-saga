@@ -152,7 +152,7 @@
     "a01": {
       "type": "narration",
       "text": "六月十三日早上，船塢裡笑成一團。小龍站在第三條船旁邊，背挺得很直，臉朝著牆，誰叫牠都不過來。扛木頭的船工把帽子掛在牠的角上，牠也沒有躲。這就奇怪了，牠最討厭人家碰牠的角。",
-      "en": "On the morning of June 13th, everyone in the ship house was laughing. The dragon stood by the third ship and would not come over. Someone had even hung a hat on its horn.",
+      "en": "On the morning of June 13th, everyone in the boat shed was laughing. The dragon stood by the third ship and would not come over. Someone had even hung a hat on its horn.",
       "listen": "horn",
       "next": "a02"
     },
@@ -167,7 +167,7 @@
     "a03": {
       "type": "narration",
       "text": "你繞到牠後面。船底的板子上抹著一大片灰灰的東西，牠的尾巴有一半埋在裡面，尖端露在外面，很努力地裝作沒事。你輕輕拉了一下，整條船都沒有動，小龍倒是往後滑了一步。",
-      "en": "You walked around to the back. There was a big patch of grey putty on the ship, and half of the dragon's tail was inside it. You pulled. The ship didn't move, but the dragon did.",
+      "en": "You walked around to the back. There was a big patch of gray putty on the ship, and half of the dragon's tail was inside it. You pulled. The ship didn't move, but the dragon did.",
       "listen": "tail",
       "next": "a04"
     },

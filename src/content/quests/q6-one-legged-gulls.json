@@ -205,7 +205,7 @@
     "b01": {
       "type": "narration",
       "text": "六月九日，天還灰灰的，你被露水冰醒。船工坐得直直的，他說他沒有睡，臉上卻印著一格一格的網子。拉斯提著一壺熱茶走過來，四個人一條龍縮在一起，看著木板上那一排白白的影子。",
-      "en": "On June 9th, you woke up cold and wet before sunrise. \"I didn't sleep at all,\" said the ship worker, but there were net marks on his face. Las brought hot tea, and you all watched the gulls.",
+      "en": "On June 9th, you woke up cold and wet before sunrise. \"I didn't sleep at all,\" said the dockworker, but there were net marks on his face. Las brought hot tea, and you all watched the gulls.",
       "listen": "marks",
       "next": "b02"
     },
@@ -227,7 +227,7 @@
     "b04": {
       "type": "narration",
       "text": "大家喝茶的時候，你把簿子翻回前面。腳的事知道了，還有一件事沒有說完，塔頂的海鷗為什麼全部搬到碼頭來？你指著爸爸說的那一句給他看。船工臉紅了，說牠們每天十一點五十分排隊，從來沒有遲到過。",
-      "en": "One question was still left. Why did all the gulls move from the tower to the pier? \"They stand in line at ten to twelve every day,\" said the ship worker. \"They have never been late.\"",
+      "en": "One question was still left. Why did all the gulls move from the tower to the pier? \"They stand in line at ten to twelve every day,\" said the dockworker. \"They have never been late.\"",
       "listen": "question",
       "next": "b05"
     },
@@ -339,14 +339,14 @@
     "b10a": {
       "type": "narration",
       "text": "船塢後面有一塊沒有用的空地。船工挖坑，拉斯倒魚頭，女孩和小龍把土踩平。小龍踩得特別久，拉斯說牠是在聞。中午十一點五十分，三十二隻海鷗準時排好隊。十二點，什麼也沒有。牠們一起轉過頭，看著拉斯。",
-      "en": "They dug a hole behind the ship house and put the fish heads into the soil. At ten to twelve, thirty-two gulls stood in line. Twelve o'clock came, but no fish did. They all turned and looked at Las.",
+      "en": "They dug a hole behind the boat shed and put the fish heads into the soil. At ten to twelve, thirty-two gulls stood in line. Twelve o'clock came, but no fish did. They all turned and looked at Las.",
       "listen": "soil",
       "next": "b11"
     },
     "b10b": {
       "type": "narration",
       "text": "拉斯和船工都穿上軟木背心，趁水剛開始退，流得還很慢，划到最外面那根木樁，桶子一倒，馬上划回來。退潮的水帶著魚頭一直漂。中午十一點五十分，三十二隻海鷗準時排好隊，等了一下，聞了聞風，全部拍拍翅膀，往外海飛去了。",
-      "en": "Las and the ship worker put on cork vests and rowed to the last wooden post. The tide had just turned. They emptied the bucket, came straight back, and the water carried the heads away. At ten to twelve, thirty-two gulls stood in line, smelled the wind, and flew out to sea.",
+      "en": "Las and the dockworker put on cork vests and rowed to the last wooden post. The tide had just turned. They emptied the bucket, came straight back, and the water carried the heads away. At ten to twelve, thirty-two gulls stood in line, smelled the wind, and flew out to sea.",
       "listen": "tide",
       "next": "b11"
     },

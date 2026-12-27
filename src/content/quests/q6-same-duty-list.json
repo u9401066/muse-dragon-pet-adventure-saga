@@ -1,0 +1,432 @@
+{
+  "questId": "q6-same-duty-list",
+  "title": "十年都輪到搬走的人掃地",
+  "curriculum": [
+    "數 N-6-2",
+    "社 Cc-III-1"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "road-tower",
+  "giver": "哈根",
+  "note": "守路人的輪班表上，有兩個人十年前就搬走了。可是輪到他們的那一夜，地會自己變乾淨，燈芯會自己剪好。",
+  "needs": [
+    "done:ch-g6-whose-order"
+  ],
+  "cast": {
+    "hagen": "哈根",
+    "road-keeper": "守路的人",
+    "hollow-armor": "空盔甲",
+    "step-girl": "踩石頭的女孩"
+  },
+  "solo": true,
+  "beats": [
+    {
+      "object": "duty-wall",
+      "at": "a01",
+      "until": "b01",
+      "objective": "守路人的宿舍在吵架，吵誰打呼。去看看牆上的輪班表"
+    },
+    {
+      "object": "stair-corner",
+      "at": "b01",
+      "until": "c01",
+      "objective": "兩個不在的人，今天夜裡都要值班。跟哈根躲到樓梯底下"
+    },
+    {
+      "object": "duty-wall",
+      "at": "c01",
+      "objective": "天亮了，知道是誰了。回到輪班表前面"
+    }
+  ],
+  "adds": [
+    {
+      "id": "duty-wall",
+      "kind": "clue",
+      "sprite": "noticeboard",
+      "name": "牆上的輪班表",
+      "at": [
+        21,
+        10
+      ],
+      "when": "before",
+      "talk": [
+        "一張很大的紙，照著去年的抄，去年的照著前年的抄。連去年滴到的一滴湯，都有人很認真地畫上去了。"
+      ]
+    },
+    {
+      "id": "stair-corner",
+      "kind": "clue",
+      "sprite": "detail-boots-broom",
+      "name": "樓梯底下的角落",
+      "at": [
+        24,
+        11
+      ],
+      "when": "before",
+      "talk": [
+        "掃把、水桶、一盞備用的燈，還有剛好可以躲三個人的空位。哈根說他試過，是兩個半。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "guard-house",
+      "ending": "new-names",
+      "talk": [
+        "宿舍門口的靴子鞋尖全部朝外。窗戶上貼著新的輪班表，十年來第一次重寫，字有十二種，掃地那一欄寫著一個很高的人的名字。"
+      ]
+    },
+    {
+      "object": "guard-house",
+      "ending": "stand-in",
+      "talk": [
+        "宿舍門口的靴子鞋尖全部朝外。輪班表多了一欄：「今天替他的人」。這個月已經排滿了，有人在旁邊寫：「我先說的。」"
+      ]
+    },
+    {
+      "object": "armor",
+      "talk": [
+        "「我在。燈芯，剪好了。」牠把大剪刀抱在胸前，很小心，像抱著一把劍。",
+        "牠問你，今天有沒有人沒來。你說都來了。牠還是把燈再看了一次。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "打呼的聲音從哪裡來",
+    "kind": "life",
+    "text": "睡著的時候，喉嚨的肉會放鬆，空氣走過去，路變窄了，軟軟的地方就跟著抖，像風吹過一片布。這就是打呼。躺平的時候，舌頭會往後掉，把路擠得更小，所以有的人換成側睡，聲音就小了。鼻塞、很累的時候，也比較容易打呼。偶爾打呼沒有關係。要是一個人每天都打得很大聲，中間還會停住，像忘記呼吸，白天又一直想睡，不要笑他，請他去看醫生。",
+    "sketch": [
+      "躺平",
+      "舌頭往後掉",
+      "側睡",
+      "空氣的路"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Snoring"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "七月中的一個晚上，守路人的宿舍裡，十二個人坐在床上，全部在指別人。有人半夜打呼，打得屋頂的灰都掉下來，可是沒有人承認。吵到最後，守路的人說，不然就算老胡的好了，反正老胡從來不會回嘴。",
+      "en": "One night in the middle of July, twelve road keepers sat on their beds and pointed at each other. Somebody snored so loudly that dust fell from the roof. \"Let's say it was Old Hu,\" said one. \"He never argues.\"",
+      "listen": "argues",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "老胡是哪一個？我要看看他的鼻子。",
+      "en": "Which one is Old Hu? I want to have a look at his nose.",
+      "listen": "nose",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "十二個人你看我，我看你。然後十二個人一起轉過頭，看牆上的輪班表。老胡，掃地，每四天一次，寫得清清楚楚。再上面還有一個阿部，剪燈芯，每六天一次。兩張床都是空的，被子摺得好好的，上面一點灰塵都沒有。",
+      "en": "The twelve men looked at each other. Then they all looked at the list on the wall. \"Old Hu, floor, every four days.\" \"Abu, lamps, every six days.\" There were two empty beds in the corner, neat and clean.",
+      "listen": "corner",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "road-keeper",
+      "text": "我來的時候，他們就在表上了。我沒有見過他們。我以為他們上晚班，我上早班。",
+      "en": "Their names were already there when I came. I've never met them. I thought they worked at night, and I worked in the daytime.",
+      "listen": "already",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "老胡？阿部？他們兩個十年前就搬走了啊！我去送的！老胡還欠我一頂帽子！那，每四天，是誰在掃地？我半夜聽見的喀喀聲，又是誰？",
+      "en": "Old Hu? Abu? They both moved away ten years ago! I waved goodbye to them! Old Hu still has my hat! So who sweeps the floor every four days? And what makes that clicking noise at night?",
+      "listen": "sweeps",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "屋子裡一下子安靜下來，連屋頂的灰都不掉了。你低頭看地板。乾乾淨淨。小龍把四隻腳都抬起來，抬到一半發現不行，掉下去了。有一個很高很壯的守路人，慢慢地把被子拉到鼻子上。",
+      "en": "The room went very quiet. You looked down. The floor was perfectly clean. The dragon tried to lift all four feet at once, and fell down. A very large road keeper slowly pulled his blanket up to his nose.",
+      "listen": "blanket",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "守路人宿舍輪班表",
+      "text": "（很大的一張紙，貼在牆上。每年春天照抄一次，抄了十年。）\n\n【掃地】\n老胡。每四天一次。夜裡掃，掃完門要關。\n【剪燈芯】\n阿部。每六天一次。夜裡剪，路口那一盞也要。\n【擦牌子】\n大家輪流。\n【搓繩子】\n大家輪流。小指頭不要捲進去。\n【煮湯】\n高個子的煮。他煮的時候，矮的去開窗子。上次沒有開，湯沒有事，人有事。\n【收衣服】\n下雨的時候，看見的人收。看見了裝作沒有看見的，要收兩次。\n\n【七月一日那一格，畫了一個星星】\n兩件事同一夜。那一夜不要踩溼地板。\n\n【旁邊的字，每年照抄，已經不知道是誰寫的】\n地都有掃。角落也有掃，連床底下的都有，我自己掃都掃不到那裡。\n燈芯都有剪，剪得很平，像拿劍切的。\n有一次我半夜起來喝水，聽見盔甲的聲音，喀，喀。我想是我在作夢，就回去睡了。\n老胡和阿部真是好人，做了這麼多年，從來沒有來領過薪水。\n\n【掃把的柄上，貼著一小張紙】\n這枝掃把的柄怎麼變長了？是誰接了一截？\n矮的人拿，會打到自己的下巴。我的下巴現在有一塊青的，請接的人出來說一聲，我不罵人。\n\n【今年新加的】\n昨天的湯，請不要再畫上去。",
+      "questions": [
+        {
+          "id": "q6-same-duty-list-p01-1",
+          "level": "infer",
+          "prompt": "老胡每四天掃一次地，阿部每六天剪一次燈芯。七月一日夜裡兩件事碰在一起，下一次是哪一夜？",
+          "choices": [
+            "七月七日夜裡",
+            "七月十一日夜裡",
+            "七月十三日夜裡",
+            "七月二十五日夜裡"
+          ],
+          "answer": 2,
+          "explanation": "四、八、十二，六、十二。兩邊第一次都數到的是十二，所以是十二天以後，七月十三日，就是今天。"
+        },
+        {
+          "id": "q6-same-duty-list-p01-2",
+          "level": "infer",
+          "prompt": "掃地的人，是怎樣的一個人？從哪裡看得出來？",
+          "choices": [
+            "手指很細，因為繩子搓得很緊",
+            "走路很重，因為會發出喀喀聲",
+            "個子很高，因為掃把的柄接長了",
+            "眼睛不好，因為床底下沒有掃到"
+          ],
+          "answer": 2,
+          "explanation": "接長的柄，矮的人用會打到下巴，是高的人才需要的。喀喀的盔甲聲，是另外一件事，不一定是同一個人。"
+        }
+      ],
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "你在地上畫格子，一天一格，掃地的踩一下，剪燈芯的踩一下。十二格，兩個腳印疊在一起。你抬起頭說，七月十三日，就是今天夜裡。十二個人聽完，一句話也沒說，全部把被子拉到頭上，只剩哈根一個人坐在外面，還有你。",
+      "en": "You drew twelve squares on the floor and jumped along them. Both jobs landed on the same one. \"July 13th,\" you said. \"That's tonight.\" Nobody spoke. The road keepers all pulled their blankets over their heads.",
+      "listen": "squares",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "樓梯底下躲得下兩個半人，小龍就是那半個。哈根說，跟著我，不准自己跑出去。他把燈罩轉到只剩一條縫。十點，什麼也沒有。十一點，打呼的聲音開始了，呼──嚕，是蓋著被子最先不敢說話的那一個。哈根用力憋笑，憋得鬍子一直抖。",
+      "en": "There was just enough room under the stairs. \"Stay with me,\" said Hagen, and he turned the lamp down until there was only a thin line of light. At eleven, the snoring began, and it came from the very large road keeper. Hagen tried so hard not to laugh that his beard shook.",
+      "listen": "beard",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "有聲音。喀。你有沒有聽見？喀，喀。它在外面。它進來了。它沒有腳步聲，它只有喀！",
+      "en": "I heard something. Click. Did you hear it? Click, click. It's outside. Now it's coming in. It has no footsteps. It only has clicks!",
+      "listen": "footsteps",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "門開了。月光底下，一副盔甲走進來，頭盔裡面黑黑的，沒有人。牠走到燈旁邊，把大剪刀舉起來，喀，剪下一點點燈芯，剪得很平。就在這時候，床上有人說夢話，說得好清楚：「今天是誰在值班？」",
+      "en": "The door opened, and an empty suit of armor walked in. It lifted a pair of large scissors and cut the lamp, very neatly. Just then, somebody talked in his sleep. \"Who's on duty tonight?\" he said.",
+      "listen": "duty",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "hollow-armor",
+      "text": "是我。我在。不要趕我走。我有值班。我每一次都有！",
+      "en": "It's me. I'm here. Don't send me away. I'm on duty. I've come every single time!",
+      "listen": "single",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "牠的手抖了一下，剪刀掉在地上，好大的一聲。十二個人同時坐起來，同時大叫。盔甲以為他們要把牠趕出去，往後退，退到牆邊，再也沒有地方退，就把劍拔出來了，劍尖指著門口。哈根把你往後拉，叫大家趴下。",
+      "en": "Its hand shook, and the scissors hit the floor. Twelve men sat up and screamed. The armor thought they wanted to throw it out. It backed into the wall and pulled out its sword. \"Everybody down!\" shouted Hagen.",
+      "listen": "scissors",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "battle",
+      "foe": "hollow-armor",
+      "tune": {
+        "level": 6
+      },
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "「主人未歸，此誓不解。」你念完，劍尖慢慢放低了。牠把劍收回去，收了兩次才對準。床底下伸出十二個頭。守路的人第一個爬出來，把剪刀撿起來，看了看，轉過來，把手把的那一頭遞給牠。",
+      "en": "You read its whole name, and the sword came down slowly. Twelve heads came out from under the beds. The road keeper picked up the scissors, turned them around, and gave the handle side to the armor.",
+      "listen": "handle",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "hollow-armor",
+      "text": "有名字。沒有人來。我每天夜裡站在門口，我也在等人。我就想，那我替他剪。",
+      "en": "There was a name on the list, and nobody came. I stand by the door every night, and I'm waiting for somebody, too. So I thought, I'll cut the lamp for him.",
+      "listen": "waiting",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "所以十年來都是你！剪燈芯，還有掃地！我還以為鬧鬼！我為了這個，三年沒有自己去上廁所！",
+      "en": "So for ten years, it was you! The lamps and the floor! I thought it was a ghost! I haven't been to the toilet alone for three years!",
+      "listen": "ghost",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "hollow-armor",
+      "text": "掃地，不是我。我彎不下去。",
+      "en": "The floor? That wasn't me. I can't bend down.",
+      "listen": "bend",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "牠試給你們看，彎到一半，咔，卡住了，兩個人才把牠扶直。所有的人又看了看地板。如果不是牠，那就還有一個。哈根又把燈罩轉小，這一次，樓梯底下擠了十四個人，加一副盔甲，加半隻龍，腳都露在外面。",
+      "en": "It tried to show you, got stuck halfway, and two men had to push it straight again. So there was somebody else! This time, fourteen people, one suit of armor, and half a dragon hid under the stairs.",
+      "listen": "stuck",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "掃到角落的人",
+      "text": "天還沒有亮，窗子變成深藍色的時候，有人從塔裡走出來。\n\n他走得不快，鞋底磨在石頭上，沙，沙。他很高，進門的時候低了一下頭，低得很熟，沒有撞到。\n\n是羅德。\n\n他披著那件補過的紅披風，頭髮還沒有梳。他先看了看睡覺的地方，十二張床，都是空的，他沒有覺得奇怪。他走到牆邊，拿起燈，照著輪班表，從第一行看起，看得很仔細，嘴唇動著，像看一封第一次收到的信。\n\n「老胡。」他念，「掃地。」\n\n他看看左邊，看看右邊。\n\n「老胡？」他小聲叫。\n\n沒有人回答。樓梯底下，十四個人都憋著氣。\n\n他把燈掛好，走到牆角，拿了那枝長柄的掃把。他沒有找，手一伸就拿到了。\n\n他開始掃。從最裡面的角落掃起，掃把放平，伸進床底下，再慢慢拉出來。掃到門邊，他停下來，把十二雙靴子一雙一雙拿起來，掃完底下，再放回去，鞋尖朝外，對齊。有一雙的鞋帶鬆了，他蹲下去，綁好，打了兩個結。\n\n掃了很久。你的腳麻了，沒有人敢動。小龍把牠的尾巴咬在嘴巴裡。\n\n掃完，他把灰倒到外面，回來，又用溼布把地板抹了一遍，才把掃把掛好。他站在輪班表前面，又看了一次那個名字。\n\n哈根忍不住了，他從樓梯底下爬出來，站得筆直。\n\n「大人，」他說，「老胡搬走了。搬走很久了。」\n\n羅德轉過頭，看看他，看看他後面跟著爬出來的一大排人，沒有問他們在那裡做什麼。他點點頭。\n\n「有名字，」他說，「沒有人來。先替他做。」\n\n他說完，看了看窗子外面，天要亮了。他叫大家再去睡一下，說地板還沒有乾，走路要小心。",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "七月十四日早上，沒有人回去睡。那個每次打呼的大個子去煮湯，煮得特別多。大家端著碗站在輪班表前面，看著那兩行。守路的人拿著一張新的白紙，他本來要照抄的，今天他拿著筆，站了半天，不知道第一個字要寫誰。",
+      "en": "On the morning of July 14th, nobody went back to bed. They stood in front of the list with their bowls of soup. The road keeper held a new sheet of paper. He had always copied the old one. Now he didn't know how to start.",
+      "listen": "copied",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "掃了十年，每一次都是第一次看見那張表。我每天跟在他後面收鑰匙、收帽子，地是誰掃的，我怎麼會沒有想到！",
+      "en": "Ten years of sweeping, and every time, he saw that list for the first time. I walk behind him all day and pick up his keys. Why didn't I ever think of him?",
+      "listen": "keys",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "step-girl",
+      "text": "你們的大人好好玩喔，躲在樓梯底下。我也要值班！我每天下午都在路口啊，我可以看路！",
+      "en": "You grown-ups are so funny, hiding under the stairs. I want a job, too! I'm at the crossing every afternoon. I can watch the road!",
+      "listen": "crossing",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "她不等人家答應，就把凳子搬到輪班表前面，站上去，在最底下寫：看路口，每天下午。寫完還看著你。守路的人說，那一張是舊的，要重新寫過，她說沒關係，她可以寫兩次。這下子，新的表不寫不行了。",
+      "en": "She didn't wait for an answer. She stood on a stool and wrote at the bottom, \"Watching the crossing, every afternoon.\" \"But that's the old list,\" said the road keeper. \"Fine,\" she said. \"I can write it twice.\"",
+      "listen": "bottom",
+      "next": "ch1"
+    },
+    "ch1": {
+      "type": "choice",
+      "prompt": "老胡和阿部那兩行，新的表上要怎麼寫？",
+      "options": [
+        {
+          "text": "換成現在真正在做的人，讓大家看見是誰",
+          "next": "d01a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-new-names"
+            }
+          ]
+        },
+        {
+          "text": "名字留著，旁邊多開一欄，寫「今天替他的人」",
+          "next": "d01b"
+        }
+      ]
+    },
+    "d01a": {
+      "type": "narration",
+      "text": "守路的人寫得很慢。掃地，羅德。剪燈芯，空盔甲。墨水還沒有乾，羅德正好走進來，一樣從第一行看起。他看到自己的名字，停下來，看了看掃把，說，喔，輪到我了。他笑了，把袖子捲起來，問空盔甲是哪一位，說他剪得很好。",
+      "en": "The road keeper wrote slowly. \"Floor, Rhodes. Lamps, the Armor.\" Then Rhodes came in and read the list. \"Oh, it's my turn,\" he said, and he smiled and rolled up his sleeves. \"And who is the Armor? He does good work.\"",
+      "listen": "turn",
+      "next": "d02"
+    },
+    "d01b": {
+      "type": "narration",
+      "text": "第一天，「今天替他的人」那一欄是空的。第二天，有人簽了。第三天，兩個人搶同一格。輪到掃地的那一夜，羅德拿著燈來看，看到老胡旁邊已經有一個名字，他點點頭，把掃把放回去，說，有人來了。他坐下來，把靴子排好，看著人家掃。",
+      "en": "On the first day, the new column was empty. By the third day, two people were fighting over one square. When the night for sweeping came, Rhodes came with his lamp and saw a name beside Old Hu's. \"Somebody came,\" he said, and he sat down to watch.",
+      "listen": "column",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "女孩的工作，七月十四日下午就開始了。她在路口坐了兩個鐘頭，坐得很直，回來的時候交出一張紙。哈根說，報告要念出來，她就站到凳子上念。十二個守路的人端著碗聽，聽到後來，湯都忘記喝了。",
+      "en": "The girl had started work on the afternoon of July 14th. She sat at the crossing for two hours and came back with a report. She stood on a stool and read it out loud. Twelve road keepers listened, and they forgot their soup.",
+      "listen": "report",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "看路口的第一張報告",
+      "text": "（踩石頭的女孩寫的。每個字都很大，因為她說重要的事要寫大一點。）\n\n七月十四日，中午吃飽以後。晴。\n今天過了兩隻雞。\n\n第一隻，從左邊過到右邊。走得很快，好像有事。\n第二隻，從左邊走到中間，站住，看看我，走回去了。過了一下，又走到中間，又走回去。一共四次。我算牠過了一次，因為後來牠睡在中間，太陽下山被人抱走了，抱到右邊。\n\n人，過了六個。\n賣桃子的女孩，跑過去的。\n補鞋子的爺爺，走出來找桃子的女孩，手上拿著鞋帶。\n很高的爺爺，走過去，走到木欄那裡，看一看，走回來。他跟我說午安。\n哈根爺爺，在找很高的爺爺。\n很高的爺爺，走過去，走到木欄那裡，看一看，走回來。他跟我說午安，問我有沒有喝水。我說喝了，他說很好。\n哈根爺爺，走過來，說他沒有在找誰，他在散步。\n\n風，過了很多，沒有算。\n\n【想問的事】\n路口封起來，為什麼還要看？\n守路的叔叔說，因為有人會來問路。今天沒有人來問。\n下雨怎麼辦？雞怎麼辦？中間睡著的那一隻，要不要叫牠？\n守路的叔叔說他要回去想一想。他想到吃晚餐還沒有想好。\n明天我帶一張椅子去。有人來的話，他可以坐。",
+      "questions": [
+        {
+          "id": "q6-same-duty-list-p02-1",
+          "level": "infer",
+          "prompt": "她寫「人，過了六個」。報告裡寫的，一共是幾個不同的人？",
+          "choices": [
+            "六個，因為每一行都是一個人",
+            "五個，因為哈根沒有真的走過去",
+            "四個，因為有兩個人各走了兩次",
+            "三個，因為雞和風都不能算進去"
+          ],
+          "answer": 2,
+          "explanation": "賣桃子的女孩、補鞋子的爺爺、很高的爺爺、哈根。後面兩個人都寫了兩次。"
+        },
+        {
+          "id": "q6-same-duty-list-p02-2",
+          "level": "interpret",
+          "prompt": "哈根爺爺說「他沒有在找誰，他在散步」。她把這句話寫進報告裡，讀的人看得出什麼？",
+          "choices": [
+            "哈根最近身體不好，要多走路運動",
+            "哈根在照顧那個人，又不好意思說",
+            "哈根忘了自己本來是出來找誰的",
+            "哈根怕女孩笑他，連路都走不好"
+          ],
+          "answer": 1,
+          "explanation": "前面才寫他在找很高的爺爺，後面他又說沒有。他一直跟在後面，可是嘴上不說。"
+        }
+      ],
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "road-keeper",
+      "text": "我守了十年，一張報告都沒有寫過。我也不知道有幾隻雞。",
+      "en": "I've kept this road for ten years, and I've never written a report. I don't even know how many chickens there were.",
+      "listen": "chickens",
+      "next": "br"
+    },
+    "br": {
+      "type": "branch",
+      "if": {
+        "flag": "q6-new-names"
+      },
+      "then": "z1",
+      "else": "z2"
+    },
+    "z1": {
+      "type": "ending",
+      "endingId": "new-names",
+      "title": "羅德，掃地，每四天一次",
+      "entry": "輪班表十年來第一次不是抄的。羅德每一次都像第一次看見自己的名字，每一次都說，喔，輪到我了，然後把袖子捲起來。空盔甲剪燈芯，剪完會站到表前面，看自己那一行，看完才回門口。大個子承認打呼的是他了，因為表上多了一行：煮湯的人，睡最裡面。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 8
+        }
+      ]
+    },
+    "z2": {
+      "type": "ending",
+      "endingId": "stand-in",
+      "title": "今天替老胡的人，已經排到下個月",
+      "entry": "老胡和阿部的名字還在上面，旁邊那一欄，天天有不同的字。賣桃子的女孩簽過，送命令的騎士路過也簽了一次，掃完把馬留下來吃草。羅德有時候來晚了，看見有人在掃，就坐下來排靴子。哈根寫信去告訴老胡，老胡回信說，帽子他還在戴。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 8
+        }
+      ]
+    }
+  }
+}

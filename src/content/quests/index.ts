@@ -443,6 +443,7 @@ import q5YouAreLate from './q5-you-are-late.json';
 import q6AtticTable from './q6-attic-table.json';
 import q6BeansInTheWall from './q6-beans-in-the-wall.json';
 import q6BlanketsForBooks from './q6-blankets-for-books.json';
+import q6BoatOfScallions from './q6-boat-of-scallions.json';
 import q6BootsForSpring from './q6-boots-for-spring.json';
 import q6BoxAndBarrel from './q6-box-and-barrel.json';
 import q6BronzeRim from './q6-bronze-rim.json';
@@ -454,6 +455,7 @@ import q6EveryVoice from './q6-every-voice.json';
 import q6FatCandles from './q6-fat-candles.json';
 import q6FifthUpFifthDown from './q6-fifth-up-fifth-down.json';
 import q6FiftyCups from './q6-fifty-cups.json';
+import q6FirstTimePastTheBar from './q6-first-time-past-the-bar.json';
 import q6GarlicSprout from './q6-garlic-sprout.json';
 import q6GlennAsleep from './q6-glenn-asleep.json';
 import q6GoatShed from './q6-goat-shed.json';
@@ -462,12 +464,16 @@ import q6HeaveHo from './q6-heave-ho.json';
 import q6HenInTheHall from './q6-hen-in-the-hall.json';
 import q6HeyAfu from './q6-hey-afu.json';
 import q6HideSeek from './q6-hide-seek.json';
+import q6HouseWithNoDoor from './q6-house-with-no-door.json';
 import q6JumpingChestnuts from './q6-jumping-chestnuts.json';
+import q6LampTooBright from './q6-lamp-too-bright.json';
+import q6LasFloats from './q6-las-floats.json';
 import q6LasRehearses from './q6-las-rehearses.json';
 import q6LeafOnTheBucket from './q6-leaf-on-the-bucket.json';
 import q6LeavesInSpring from './q6-leaves-in-spring.json';
 import q6LedgerDucks from './q6-ledger-ducks.json';
 import q6LentToEveryone from './q6-lent-to-everyone.json';
+import q6MarshalDragon from './q6-marshal-dragon.json';
 import q6MilestoneTwelve from './q6-milestone-twelve.json';
 import q6MovingCommas from './q6-moving-commas.json';
 import q6NobodyLikesIt from './q6-nobody-likes-it.json';
@@ -476,12 +482,15 @@ import q6OneCartOfPaper from './q6-one-cart-of-paper.json';
 import q6OneLeggedGulls from './q6-one-legged-gulls.json';
 import q6OneLineMore from './q6-one-line-more.json';
 import q6OneOldPlank from './q6-one-old-plank.json';
+import q6PlanksAtNight from './q6-planks-at-night.json';
 import q6PoleAcross from './q6-pole-across.json';
 import q6PotInTheAir from './q6-pot-in-the-air.json';
 import q6PumpkinQueue from './q6-pumpkin-queue.json';
 import q6RingSnore from './q6-ring-snore.json';
+import q6SameDutyList from './q6-same-duty-list.json';
 import q6SameKnife from './q6-same-knife.json';
 import q6SandRoadBell from './q6-sand-road-bell.json';
+import q6SevenHarbourCup from './q6-seven-harbour-cup.json';
 import q6ShipTurnsBack from './q6-ship-turns-back.json';
 import q6SignDuty from './q6-sign-duty.json';
 import q6SixHeadaches from './q6-six-headaches.json';
@@ -495,6 +504,7 @@ import q6TailStuck from './q6-tail-stuck.json';
 import q6TenEqualPens from './q6-ten-equal-pens.json';
 import q6TenStepsADay from './q6-ten-steps-a-day.json';
 import q6TenWrongWords from './q6-ten-wrong-words.json';
+import q6ThirtyShouts from './q6-thirty-shouts.json';
 import q6ThreeLeft from './q6-three-left.json';
 import q6TwelveCups from './q6-twelve-cups.json';
 import q6TwentyOne from './q6-twenty-one.json';
@@ -504,6 +514,7 @@ import q6TwoOldShops from './q6-two-old-shops.json';
 import q6TwoSuppers from './q6-two-suppers.json';
 import q6VerseByTheWell from './q6-verse-by-the-well.json';
 import q6WalkStraight from './q6-walk-straight.json';
+import q6WhoIsInTheMiddle from './q6-who-is-in-the-middle.json';
 import q6WhoseSnow from './q6-whose-snow.json';
 export const files: readonly unknown[] = [
   m3BankedFire,
@@ -950,6 +961,7 @@ export const files: readonly unknown[] = [
   q6AtticTable,
   q6BeansInTheWall,
   q6BlanketsForBooks,
+  q6BoatOfScallions,
   q6BootsForSpring,
   q6BoxAndBarrel,
   q6BronzeRim,
@@ -961,6 +973,7 @@ export const files: readonly unknown[] = [
   q6FatCandles,
   q6FifthUpFifthDown,
   q6FiftyCups,
+  q6FirstTimePastTheBar,
   q6GarlicSprout,
   q6GlennAsleep,
   q6GoatShed,
@@ -969,12 +982,16 @@ export const files: readonly unknown[] = [
   q6HenInTheHall,
   q6HeyAfu,
   q6HideSeek,
+  q6HouseWithNoDoor,
   q6JumpingChestnuts,
+  q6LampTooBright,
+  q6LasFloats,
   q6LasRehearses,
   q6LeafOnTheBucket,
   q6LeavesInSpring,
   q6LedgerDucks,
   q6LentToEveryone,
+  q6MarshalDragon,
   q6MilestoneTwelve,
   q6MovingCommas,
   q6NobodyLikesIt,
@@ -983,12 +1000,15 @@ export const files: readonly unknown[] = [
   q6OneLeggedGulls,
   q6OneLineMore,
   q6OneOldPlank,
+  q6PlanksAtNight,
   q6PoleAcross,
   q6PotInTheAir,
   q6PumpkinQueue,
   q6RingSnore,
+  q6SameDutyList,
   q6SameKnife,
   q6SandRoadBell,
+  q6SevenHarbourCup,
   q6ShipTurnsBack,
   q6SignDuty,
   q6SixHeadaches,
@@ -1002,6 +1022,7 @@ export const files: readonly unknown[] = [
   q6TenEqualPens,
   q6TenStepsADay,
   q6TenWrongWords,
+  q6ThirtyShouts,
   q6ThreeLeft,
   q6TwelveCups,
   q6TwentyOne,
@@ -1011,5 +1032,6 @@ export const files: readonly unknown[] = [
   q6TwoSuppers,
   q6VerseByTheWell,
   q6WalkStraight,
+  q6WhoIsInTheMiddle,
   q6WhoseSnow,
 ];
