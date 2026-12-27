@@ -96,7 +96,8 @@ test('四一二年雪槽兩翼內彎，舊村址到下游沒有反坡',()=>{
   // 從起滑面上緣量至候選址的直線落角，僅用來比較地形，積雪量仍未知。
   const run=250*Math.hypot(villageSite[0]-576,villageSite[1]-535);
   const angle=Math.atan((z(0)-h(...villageSite))/run)*180/Math.PI;
-  expect(angle).toBeCloseTo(27,0);
+  expect(angle).toBeCloseTo(24.05,1);
+  expect(h(...villageSite)).toBeCloseTo(1889.34,1);
   expect(h(...villageSite)).toBeLessThan(z(3));
   expect(h(...villageSite)).toBeGreaterThan(z(4));
   // 每 62.5 公尺量橫斷面的最低處，核對兩道彎和谷口的排水方向。

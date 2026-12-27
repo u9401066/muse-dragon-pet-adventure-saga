@@ -35,8 +35,8 @@ function spur(x:number,y:number,z:number){
   return z+18.2*Math.max(0,1-(u/1.48)**2-(v/.131)**2)**2;
 }
 
-// 四一二年石磨鎮北側的舊村址候選，距起滑面上緣約 840 公尺。
-export const villageSite=[578,537.7] as const;
+// 四一二年石磨鎮北側的舊村址候選，距起滑面上緣約 965 公尺。
+export const villageSite=[578.3,538.1] as const;
 function village(x:number,y:number,z:number){
   if(x<567 || x>598 || y<526 || y>562)return z;
   // d 沿坡向東南，每格 250 公尺。岩棚下方的谷線繞過支稜，往西南側接回原溪谷。

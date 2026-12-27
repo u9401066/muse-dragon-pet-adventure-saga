@@ -1,3 +1,4 @@
+import { bankRise } from '../../../src/engine/landform/townwater.ts';
 import { expect, test } from 'bun:test';
 import shape from '../../../src/content/maps/kingdom-shape.json';
 import { Lines, type Pt } from '../../../src/engine/realm.ts';
@@ -12,14 +13,14 @@ import { toCoast } from './runoff.ts';
 const world = realm(), { elevation } = heights();
 
 // 每 25 公尺以內取樣一次，不讓兩個控制點間的回升被漏掉。
-function descend(path: readonly Pt[]) {
-  let last = elevation(...path[0]!);
+function descend(path: readonly Pt[],ground=elevation) {
+  let last = ground(...path[0]!);
   for (let i=1;i<path.length;i++) {
     const [x,y]=path[i-1]!, [u,v]=path[i]!;
     const n=Math.ceil(Math.hypot(u-x,v-y)*10);
     for (let k=1;k<=n;k++) {
       const a=x+(u-x)*k/n, b=y+(v-y)*k/n;
-      const z=elevation(a,b);
+      const z=ground(a,b);
       if (z>last+.00001) throw Error(`(${a}, ${b}) 從 ${last} 回升至 ${z} 公尺`);
       last=z;
     }
@@ -27,9 +28,27 @@ function descend(path: readonly Pt[]) {
   return last;
 }
 
-test('兩版灰河故道都一路降至海面，南嶺低地通往鏡湖，環形谷南口通海',()=>{
-  expect(descend(world.dry.lines[0]!)).toBeCloseTo(0,5);
-  expect(descend(shape.oldRiver as [number,number][])).toBeCloseTo(0,5);
+test('兩版灰河故道在堆積前一路降至海面，今日僅西岸天然堤截斷故道，現河床不抬高',()=>{
+  const old=(x:number,y:number)=>elevation(x,y)-bankRise(x,y);
+  for(const path of [world.dry.lines[0]!,shape.oldRiver as [number,number][]]){
+    expect(descend(path,old)).toBeCloseTo(0,5);
+    // 現地需有一道可辨識的堤頂，不能讓舊河床直接連通。兩側仍逐段驗坡。
+    const profile:number[]=[];
+    for(let i=1;i<path.length;i++){
+      const [x,y]=path[i-1]!,[a,b]=path[i]!;
+      const n=Math.ceil(Math.hypot(a-x,b-y)*10);
+      for(let j=0;j<n;j++)profile.push(elevation(x+(a-x)*j/n,y+(b-y)*j/n));
+    }
+    const rises=profile.map((v,i)=>i>0&&v>profile[i-1]!+.00001);
+    const first=rises.indexOf(true), last=rises.lastIndexOf(true);
+    expect(first).toBeGreaterThan(0);
+    expect(rises.slice(first,last+1).every(Boolean)).toBeTrue();
+    expect(profile[last]!-profile[first-1]!).toBeGreaterThan(2.5);
+  }
+  expect(descend(toCoast(world.rivers.lines[1]!))).toBeCloseTo(0,5);
+});
+
+test('南嶺低地通往鏡湖，環形谷南口通海',()=>{
   expect(descend(lakeValley)).toBeCloseTo(lakeLevel,5);
   expect(world.isLake(...lakeValley.at(-1)!)).toBe(true);
   expect(descend([[818,1144],[818,1200]])).toBeCloseTo(0,5);

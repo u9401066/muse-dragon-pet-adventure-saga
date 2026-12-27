@@ -14,7 +14,18 @@ import { southRidge,saddle } from '../../../src/engine/landform/south.ts';
 import { SCALE, length, paceOf } from '../../../src/engine/realm.ts';
 
 test('重新分水，分流只算一次，三條主河與出湖河連同海岸逕流及湖面蒸發的水量吻合',async()=>{
-  const d=drainage();
+  const d=drainage(1,grid=>{
+    // 250 公尺格心的年平均累積流量。這裡核對是否改流進鎮，不代表洪峰水位。
+    for(const [x,y,radius,limit] of [[590,1105,2,1],[880,1078,6,3]] as const){
+      let max=0;
+      for(let j=y-radius;j<y+radius;j++)for(let i=x-radius;i<x+radius;i++){
+        if(Math.hypot(i+.5-x,j+.5-y)<=radius)
+          max=Math.max(max,grid.runoff[j*grid.w+i]!/31557.6);
+      }
+      expect(max).toBeGreaterThan(0);
+      expect(max).toBeLessThan(limit);
+    }
+  });
   const root='src/engine/landform/';
   expect(table(d.stations)+tributaryTable(d)).toBe(await Bun.file(root+'reaches.ts').text());
   const total=(j:number)=>d.stations.reduce((n,t,i)=>i===3 ? n : n+t.at(-1)![j]!,0);

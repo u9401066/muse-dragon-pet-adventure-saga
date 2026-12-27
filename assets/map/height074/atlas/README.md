@@ -2,11 +2,11 @@
 
 [糧車沿河與逐站比較](grain.jpg)　·　[試線數字與限制](corridor.md#糧車可以沿河走嗎)
 
-[山海對讀與運糧剖面十頁圖](corridor.pdf)　·　[路坡、集水與台灣圖源](corridor.md)
+[山海對讀與運糧剖面十頁圖](corridor.pdf)　·　[路坡、集水與臺灣圖源](corridor.md)
 
 [地質誌第二卷，八張小註圖](field.pdf)　·　[地質誌說明與試算邊界](geology.md)
 
-[台灣十峻與銀脊圖版](ranges.pdf)　·　[圖源、比例與讀法](ranges.md)
+[臺灣十峻與銀脊圖版](ranges.pdf)　·　[圖源、比例與讀法](ranges.md)
 
 [地質誌第一卷與北境對照圖](geology.pdf)　·　[文字稿與地質設定交班](geology.md)
 

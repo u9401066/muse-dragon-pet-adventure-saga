@@ -121,12 +121,17 @@ function chart(){
   return cache;
 }
 
-export function readWater(at:Pt) {
+// 匯流口兩條線都能命中。優先讀出水系關係，避免點支流時只念出幹流的名字。
+const mouths=[...brooks,...surveyStreams.filter(s=>outlets[s.name]===2).map(s=>({...s,r:2}))]
+  .map(s=>({at:s.path.at(-1)!,note:s.name+'在這裡流進'+courseNames[s.r]+'。'}));
+export function readWater(at:Pt):{at:Pt;note?:string}|undefined {
   const r=realm();
   if(r.fade(...at))return;
   if(Math.hypot(at[0]-islandPeak[0],at[1]-islandPeak[1])<=3) return {at:islandPeak};
   if(alpineLake(...at))return {at:tarnCenter};
   if(r.isLake(...at) || onIsland(...at))return {at};
+  const mouth=mouths.find(p=>Math.hypot(p.at[0]-at[0],p.at[1]-at[1])<.5);
+  if(mouth && !r.fade(...mouth.at)) return mouth;
   const main=channelAt(r,at), near=local.near(...at,3);
   const {lines,records,north}=chart(), test=lines.near(...at,3);
   // 測線畫在格網上方，落在筆畫內（半寬 1.3 格）時先讀測線，筆畫外仍能點鄰谷。

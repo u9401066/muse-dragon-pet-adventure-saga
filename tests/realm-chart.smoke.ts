@@ -116,3 +116,11 @@ test('推估溪與測線重合時只畫一條，匯流點沿地表順降，隔�
   expect(realm().rivers.near(...at(993.5,1053.5).at(-1)!,.00001)?.line).toBe(1);
   expect(rows).toEqual(inferredStreams());
 });
+
+test('讀圖小註的兩處匯流口會同時標出支流和幹流',()=>{
+  const brook=brooks.find(b=>b.name==='風切山溪')!.path.at(-1)!;
+  const river=easternPath.at(-1)!;
+  expect(readWater(brook)?.note).toBe('風切山溪在這裡流進王城河。');
+  expect(readWater(river)?.note).toBe('風切河在這裡流進王城河。');
+  expect(Math.hypot(brook[0]-river[0],brook[1]-river[1])*.25).toBeCloseTo(1,1);
+});

@@ -54,6 +54,11 @@ const bend=valley([[829,1055,52.5],[840,1072,45],[852,1090,33],[866,1106,18],[87
 // 港邊溪往東繞過街面，在碼頭下游出海。
 const quay:Level[]=[[584,1078,34],[588,1088,24],[594,1096,12],[597,1104,6],[599,1111,2.5],[599.5,1119,0]];
 
+// 三燈港上游的緩坡在原河槽內下切。避開街面和碼頭，末段逐漸接回潮間帶。
+const inlet=valley([[568,1056,42.4],[568.5,1060,37.1],[569,1065,34.2],[573,1072,32.1],
+  [579,1076,31.4],[583.5,1080,30.3],[587,1085,24.9],[591,1089,18.7],[594.5,1093,13.0],
+  [595,1097,9.4],[596,1101,6.3],[597,1105,4.0],[598,1109,2.15],[599,1113,1.0],[599.5,1119,0]],3.6,.32);
+
 // 轉角對座標和高程一起切角，保留溪源、河口；窄平底讓格心略偏離時也排得出去。
 function valley(pins:Level[],width:number,shelf=1) {
   const field=bands(width,shelf,false,0,.005);
@@ -101,13 +106,24 @@ export const townStreams=[
   {name:'石磨溪',path:wheel.path},{name:'南溪',path:inn.path},{name:'灰渡河口灣',path:bay.path},
 ];
 
+// 灰河西岸天然堤。高程相對原河岸，肩部在河床前收平，兩端逐漸降低。
+const levee:Level[]=[[877,1041,0],[880.5,1041.5,4],[885,1042,4],[888,1045,4],
+  [889.8,1049,4],[890.5,1055,3],[890.5,1060,1.5],[890.5,1064,0]];
+export function bankRise(x:number,y:number){
+  if(x<=875 || x>=893 || y<=1039 || y>=1066)return 0;
+  let rise=0;
+  for(let i=1;i<levee.length;i++){
+    const [a,b,h]=levee[i-1]!, [u,v,k]=levee[i]!, dx=u-a,dy=v-b;
+    const t=Math.max(0,Math.min(1,((x-a)*dx+(y-b)*dy)/(dx*dx+dy*dy)));
+    const r2=((x-a-dx*t)**2+(y-b-dy*t)**2)/1.85**2;
+    if(r2<1)rise=Math.max(rise,(h+t*(k-h))*(1-r2)**2);
+  }
+  return rise;
+}
+
 export function townwater(x:number,y:number,z:number) {
   if(y<430)return watershed(x,y,z);
-  // 東橋故道上口的天然堤沿舊岸斜伸，普通漲水先留在現河槽。
-  if(x>874 && x<886 && y>1057 && y<1064){
-    const u=x-879.75,v=y-1060.5;
-    z+=3.6*Math.max(0,1-((u+.35*v)/1.9)**2-((v-.35*u)/3.5)**2)**2;
-  }
+  z+=bankRise(x,y);
   z=east.cut(x,y,west.cut(x,y,bend.cut(x,y,z)));
-  return wheel.cut(x,y,inn.cut(x,y,greyPlain(x,y,port.cut(x,y,z))));
+  return wheel.cut(x,y,inn.cut(x,y,greyPlain(x,y,inlet.cut(x,y,port.cut(x,y,z)))));
 }
