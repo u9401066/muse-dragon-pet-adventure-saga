@@ -10,7 +10,7 @@
 .objective .aim .tag { margin: 0 6px 0 0; font-size: 13px; line-height: 1.4; vertical-align: 1px; }
 .objective .aim small { white-space: nowrap; font: 14px var(--sans); color: var(--soft); }
 .phone .guide-walk { display: grid; flex: none; justify-items: center; align-content: center; gap: 1px; min-width: 50px; min-height: 46px; padding: 2px 6px; font: 700 13px/1.2 var(--sans); border: 2px solid #5a1a0e; border-radius: 6px; }
-.whisper { position: absolute; left: 4px; top: calc(100% + 4px); display: grid; font: 12px/1.45 var(--sans); color: #fff6dc; text-shadow: 0 0 2px #2a1505, 0 0 3px #2a1505, 0 1px 3px #2a1505; font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; }
+.whisper { position: absolute; left: 4px; top: calc(100% + 4px); display: grid; font: 12px/1.45 var(--sans); color: #fff6dc; text-shadow: 0 0 2px #2a1505, 0 0 3px #2a1505, 0 1px 3px #2a1505; font-variant-numeric: tabular-nums; max-width: calc(100% - 48px); pointer-events: none; }
 .whisper small { font: inherit; color: inherit; }
 .whisper .c17-save { font-size: 12px; } .whisper .c17-save svg { width: 18px; }
 .phone .cog { position: absolute; z-index: 2; top: var(--top); right: 8px; display: grid; place-items: center; width: 46px; height: 46px; padding: 0; --size: 32px; }
@@ -23,7 +23,19 @@
 .sky .way { fill: none; stroke: #fff8; stroke-width: 1; stroke-dasharray: 2 3; } .sky .star { fill: #fff; opacity: .8; }
 .sky .sun circle { fill: #ffd34d; } .sky .sun circle:first-child { opacity: .4; } .sky .moon circle { fill: #2a3158; } .sky .moon path { fill: #fff6cf; } .sky .moon.pale { opacity: .6; } .sky .moon.pale circle { opacity: 0; }
 .sky time { font: 700 14px/1.55 var(--sans); font-variant-numeric: tabular-nums; }
-.phone :is(.toast.under, .sealed) { top: calc(var(--top) + 68px); }
+/* 右側保留時鐘和小地圖。通知來時暫借座標那行，仍看得到存檔失敗。 */
+.phone .hud.long { right: 8px; }
+.phone:has(> .hud:not(.long)) > :is(.toast:where(.under), .sealed, .overheard) {
+  top: calc(var(--top) + 94px); left: 8px; right: 108px; width: auto; max-width: 360px; margin: 0; transform: none; overflow-wrap: anywhere;
+}
+.phone:has(> .hud:not(.long)) > .overheard { max-width: 250px; }
+@media (max-height: 640px) { .phone .overheard p { line-height: 1.35; } }
+.phone > .toast.under { padding: 6px 10px; line-height: 1.4; }
+.phone:has(> .toast.under, > .sealed) > .hud .whisper small { display: none; }
+.phone:has(> .toast.under, > .sealed) > .overheard { visibility: hidden; }
+.phone:has(> .toast.under, > .sealed, > .overheard) > .arrive { visibility: hidden; }
+.phone:has(> .hud) > .arrive { top: max(16%, calc(var(--top) + 94px)); right: 108px; }
+.phone:has(> .hud) > .arrive.room { padding: 10px 4px; }
 
 /* 底部列：左邊旅伴，右邊三到四顆按鈕。面板打開時仍在原位 */
 .phone .dock { position: absolute; z-index: 5; inset: auto 0 0; display: flex; align-items: stretch; gap: 2px; min-height: var(--dock); padding: 4px 6px calc(4px + env(safe-area-inset-bottom)); border-width: 2px 0 0; border-radius: 0; }
@@ -41,7 +53,15 @@
 
 /* 行動按鈕：在底部列正上方，寬而不高 */
 .phone .act { position: absolute; z-index: 2; left: 12px; right: 12px; bottom: calc(var(--dock) + 8px); max-width: 340px; min-height: 48px; margin: 0 auto; padding: 5px 16px; border: 2px solid #5a1a0e; border-radius: 6px; font-weight: 700; line-height: 1.35; text-wrap: balance; }
-/* 兩顆一起出現時，上面那一顆 */
+/* 走路時只有教學和附近的行動鈕參與排版，其餘皆絕對定位。
+   讓第二顆按鈕跟著標題換行、故事副標長高，不再猜另一顆的高度。 */
+.phone:has(> .hud:not(.long)) {
+  display: grid; grid-template-columns: minmax(0, 1fr); align-content: end; justify-items: center;
+  gap: 6px; padding-bottom: calc(var(--dock) + 8px);
+}
+.phone:has(> .hud:not(.long)) > :is(.act, .walk-tip) {
+  position: relative; inset: auto; width: calc(100% - 24px); min-width: 0; margin: 0;
+}
 .phone .act.up { bottom: calc(var(--dock) + 70px); border-color: #2d3d25; background: #4c6340; box-shadow: inset 0 0 0 1px #c9b26a; }
 .phone .act[data-story]::after { content: attr(data-story); display: block; overflow: hidden; font-size: 13px; font-weight: 400; line-height: 1.35; opacity: .92; text-overflow: ellipsis; white-space: nowrap; }
 
@@ -75,7 +95,14 @@
   .phone .hud:has(.mini) { right: 130px; }
   .hud .mini { top: -2px; right: -68px; width: 62px; height: 62px; } .mini span { display: none; }
   .hud .sky, .hud .mini + .sky { top: calc(100% + 6px); }
+  .hud:has(.mini) .sky { right: -122px; }
+  .phone:has(> .hud:not(.long)) > .overheard { max-width: 360px; }
+  .phone .arrive.room h2 { font-size: 26px; }
+  .phone .overheard { padding: 4px 8px; }
   .phone .act { max-width: 300px; min-height: 44px; }
+  .phone:has(> .hud:not(.long)):has(> .act + .act) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .phone:has(> .hud:not(.long)) > .walk-tip { grid-column: 1 / -1; }
+  .phone:has(> .hud:not(.long)):has(> .act + .act) > .act { width: calc(100% - 12px); padding-inline: 8px; }
   .phone .walk-tip { bottom: calc(var(--dock) + 56px); }
 }
 

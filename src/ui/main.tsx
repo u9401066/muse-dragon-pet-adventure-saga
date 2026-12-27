@@ -14,10 +14,14 @@ import './overheard.css';
 import './relive.css';
 import './crest.css';
 import './report.css';
+import './stones.css';
+import '../../assets/ui/fit063.css';
+import { trackViewport } from '../../assets/ui/usable.ts';
 
 /** 放在 iframe 裡時，外層網頁可先設定 iframe.gameBackend（Muse space，見 docs/playtest.md） */
 function hostBackend(): Backend | undefined {
   try { return (window.frameElement as { gameBackend?: Backend } | null)?.gameBackend; } catch { return undefined; }
 }
 
+trackViewport(window);
 createRoot(document.getElementById('root')!).render(<Safe><App backend={hostBackend()} /></Safe>);

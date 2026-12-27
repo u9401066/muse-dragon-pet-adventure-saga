@@ -75,6 +75,7 @@
 | [reflect.md](reflect.md) 🔒 | 手札「想一想」 |
 | [traces.md](traces.md) | 做完一件事，世界留下什麼 |
 | [plots.md](plots.md) | 種一塊地：作物、規則與給 Codex 的圖 |
+| [word-stones.md](word-stones.md) | 名字石：同一個字刻過四次，規則、寫故事的規矩與給 Codex 的圖 |
 | [react.md](react.md) | 碰一下，東西會動、會出聲 |
 | [folk.md](folk.md) | 認得你的人、順手幫忙、雙語牌子 |
 | [volume-plan.md](volume-plan.md) | 要多少任務，才有預期的遊戲時間 |

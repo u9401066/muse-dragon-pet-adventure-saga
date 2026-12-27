@@ -1,0 +1,94 @@
+/* 可用高度由 visualViewport 在鍵盤打開時補上，其他時間交給動態視窗。 */
+.phone { height: var(--usable-h, 100dvh); top: var(--usable-top, 0px); }
+.phone:has(> :is(.panel,.sheet,.cover,.novel,.talk)) > .stamp { display: none; }
+.cover .sheet {
+  inset-block: calc(12px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-bottom));
+  margin-block: auto; height: fit-content;
+  max-height: calc(100% - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+}
+.phone .talk {
+  max-height: calc(100% - 68px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overflow-y: auto; overscroll-behavior: contain;
+}
+.phone .talk .words { overscroll-behavior-y: auto; }
+.phone .sheet:not(.bag) > .scroll { min-height: 88px; }
+.phone .sheet.skilltree > .scroll.tree { min-height: 108px; }
+.phone .sheet > .scroll, .phone .novel .foot { overscroll-behavior-y: auto; }
+.phone .sheet :is(input,textarea,select) { max-width: 100%; scroll-margin-block: 12px; }
+.phone .ribbon [role=tab] { white-space: normal; line-height: 1.25; }
+.phone .ribbon [role=tab]:nth-child(4):last-child { flex-grow: 1.35; }
+.phone .novel .foot { min-height: min(84px, 36%); }
+.phone .novel .tools { flex-wrap: wrap; }
+@media (max-height: 500px) {
+  .phone > .panel:has(> .sheet > .ribbon) { bottom: 0; z-index: 6; }
+  .phone > .panel > .sheet { bottom: calc(6px + env(safe-area-inset-bottom)); }
+  .phone:has(> .panel > .sheet > .ribbon) > .dock { visibility: hidden; }
+  .phone .novel .band { height: 18dvh; }
+  .phone .novel > .sheet { gap: 5px; padding-block: 6px; }
+  .phone .sheet.bag > :not(.scroll) { flex-shrink: 0; }
+}
+.phone .panel { container-type: size; }
+/* 劇情遮字與行囊彈窗都叫 veil，保留行囊從底部展開的版面。 */
+.phone .pack > .veil { flex-direction: row; }
+.phone .pack .close { line-height: 1; }
+/* 行囊有獨立的收好鍵。直向保留捷徑時，安全區已算在捷徑列。 */
+@media (max-height: 565px) {
+  .phone > .panel:has(> .pack) { bottom: 0; z-index: 6; }
+  .phone:has(> .panel > .pack) > .dock { visibility: hidden; }
+}
+@media (min-height: 566px) {
+  .phone .panel > .pack { padding-bottom: 0; }
+}
+@container (max-height: 545px) {
+  .panel > .pack { grid-template-rows: 44px 250px 46px minmax(64px, 1fr) 62px; overflow-y: auto; }
+  .panel > .pack .grid { overscroll-behavior-y: auto; }
+}
+/* 彈窗固定在行囊的可見區，不跨到捷徑列，也不跟著背後的物品捲動。 */
+.phone .panel > .pack:has(> .veil) { overflow: clip; }
+@container (max-height: 495px) and (min-width: 416px) {
+  .panel > .pack {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 44px 90px minmax(96px,1fr) 66px;
+  }
+  .pack header { grid-column: 1/-1; }
+  .pack .stand { grid-row: 2 / 5; }
+  .pack .stand::before, .pack .stand::after { width: 5cqw; height: 5cqw; }
+  .pack .stand .dressed { --figure-width: min(calc((50cqw - 106px) * 1.42), 255px); top: calc(50% + 72px); }
+  .pack .who .tag { width: 24cqw; }
+  .pack .kinds { display: grid; grid-template-columns: repeat(3,1fr); }
+  .pack .kinds button:nth-child(4)::before { display: none; }
+  .panel > .pack .grid { grid-template-columns: repeat(4,minmax(0,1fr)); padding: 5px; gap: 4px; }
+}
+/* 橫放時技能樹可獨立捲動，選到的技能、說明和操作鍵留在右側。 */
+@container (max-height: 480px) and (min-width: 416px) {
+  .phone .panel > .skilltree {
+    display: grid; grid-template-columns: minmax(0, 57fr) minmax(0, 43fr);
+    grid-template-rows: auto auto minmax(128px, 1fr) auto; gap: 5px 8px;
+  }
+  .skilltree > .ribbon { grid-column: 1/-1; }
+  .skilltree .tabs button { gap: 3px; padding-inline: 2px; }
+  .skilltree .tabs .face { width: 26px; height: 28px; }
+  .skilltree .points { align-self: center; line-height: 1.3; }
+  .skilltree .points small { display: block; }
+  .skilltree > .tree { grid-row: 3/5; }
+  .skilltree > .leaf {
+    min-height: 0; padding: 5px; grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) auto; gap: 4px; line-height: 1.4;
+  }
+  .skilltree .leaf > div { overflow-y: auto; align-self: stretch; }
+  .skilltree .leaf .go { padding: 4px; }
+  .skilltree .leaf .go small { display: inline; margin-left: 5px; }
+  .skilltree .leaf .note { max-height: 70px; overflow-y: auto; }
+}
+/* 置中超高的龍息樹會讓第一列落在可捲動範圍上方。 */
+.phone .tree.by-dragon { align-content: start; align-content: safe center; }
+/* 走路的獎勵訊息尚未消失就開選單時，通知與面板分列。 */
+.phone:has(> .panel):has(> .toast, > .sealed) {
+  display: grid; grid-template-rows: auto minmax(0, 1fr); grid-template-columns: minmax(0, 1fr);
+}
+.phone:has(> .panel) > :is(.toast,.sealed) {
+  position: relative; inset: auto; grid-row: 1; justify-self: center; transform: none;
+  margin: env(safe-area-inset-top) 0 0; max-width: 94%; overflow-wrap: anywhere;
+}
+.phone:has(> .panel) > .toast { padding-block: 2px; }
+.phone:has(> .toast, > .sealed) > .panel { grid-row: 2; }

@@ -8,6 +8,7 @@ import { EchoBook } from '../../assets/map/memory/Book.tsx';
 import { Changes } from './Changes.tsx';
 import { FoeBook, metFoes } from './FoeBook.tsx';
 import { CropShelf } from './Plot.tsx';
+import { StoneShelf } from './Stones.tsx';
 import { WaysideBook } from './Wayside.tsx';
 import { useState, type ReactNode } from 'react';
 import { HeardBook } from './Overheard.tsx';
@@ -73,6 +74,7 @@ export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDicta
       {sea?.fresh.length === 0 && <p className="soft">海語的紙頁都讀完了。</p>}
       {done.length > 0 && <details className="done"><summary><b>讀過的</b>　{done.length} 篇</summary>{done.map(row)}</details>}
       <RubbingBook />
+      <StoneShelf flags={progress.flags} />
       <NoteShelf list={notes} onOpen={setSlip} />
       <SeaShelf save={save} />
       <h3 id="to-proof">證物</h3>

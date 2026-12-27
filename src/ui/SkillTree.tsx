@@ -39,8 +39,8 @@ export function SkillTree({ head, save, alone, act }: { /** 面板的分頁列 *
     <div className="tabs" role="tablist">{(['sylvie', 'dragon'] as const).filter((w) => w === 'sylvie' || !alone).map((w) => <button key={w} type="button" role="tab" aria-selected={who === w} onClick={() => go(w)}><Face code={w} name={name[w]} />{name[w]}{pointsLeft(save, w) > 0 && canLearn(save, w) && <b className="dot">{pointsLeft(save, w)}</b>}</button>)}</div>
     <p className="soft points">{who === 'sylvie' ? save.sylvie.level : levelOf(save.dragon.xp)} 級　還有 <b>{left}</b> 個技能點　<small>{NEXT[who]}</small></p>
     <div ref={trunk} className={`scroll tree by-${who}`}>{branches.map((b) => <Column key={b.id} b={b} />)}</div>
-    <div className="leaf" aria-live="polite"><div><p><strong>{now.s.name}</strong></p><p><em>{now.s.does}</em></p><p className="soft">{now.s.text}</p></div>
-      {gate === 'ready' ? <button type="button" className="go" onClick={learn}>學會<small>用 {now.s.cost} 點</small></button> : <p className="note">{why[gate ?? 'points']}{gate === 'points' && ` 要 ${now.s.cost} 點。`}</p>}</div>
+    <div className="leaf" aria-live="polite"><div key={now.s.id}><p><strong>{now.s.name}</strong></p><p><em>{now.s.does}</em></p><p className="soft">{now.s.text}</p></div>
+      {gate === 'ready' ? <button type="button" className="go" onClick={learn}>學會<small>用 {now.s.cost} 點</small></button> : <p key={now.s.id + gate} className="note">{why[gate ?? 'points']}{gate === 'points' && ` 要 ${now.s.cost} 點。`}</p>}</div>
     {have.length > 0 && <div className="row">{sure
       ? <button type="button" className="quiet" onClick={() => { act({ type: 'unlearn', who }); setSure(false); setPick(null); }}>確定，全部重點</button>
       : <button type="button" className="quiet" onClick={() => setSure(true)}>重新點過</button>}</div>}

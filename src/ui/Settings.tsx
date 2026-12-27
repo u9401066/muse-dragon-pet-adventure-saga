@@ -59,7 +59,7 @@ export function Settings({ head, save, act }: { /** 面板的分頁列 */ head: 
 
         <p className="soft">{STAMP}</p>
         <div className="grow credits"><h3>製作群</h3><ul>{CREDITS.map(([who, what]) => <li key={who}><b>{who}</b><span>{what}</span></li>)}</ul><p className="tribute">{TRIBUTE}<small>高子平</small></p></div>
-        <div className="grow"><h3>來源與致謝</h3><p className="soft">英文配音由 Muse 的文字轉語音工具產生，是 AI 生成語音，不是真人聲音。圖片由 Codex 與 Muse 以 AI 繪圖工具製作。音樂與音效為本作原創。字型為芫荽（SIL Open Font License 1.1）。</p></div>
+        <div className="grow"><h3>來源與致謝</h3><p className="soft">英文配音由 Muse 的文字轉語音工具產生，是 AI 生成語音，不是真人聲音。圖片由 Codex 與 Muse 以 AI 繪圖工具製作。音樂與音效為本作原創。字型為芫荽等開源字型（SIL Open Font License 1.1）；名字石上的隸書是中華民國教育部的「教育部隸書」（創用 CC 姓名標示－禁止改作 3.0 臺灣版）。</p></div>
       </div>
     </section>
   );

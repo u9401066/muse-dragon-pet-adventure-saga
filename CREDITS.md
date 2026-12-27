@@ -24,6 +24,7 @@ Claude、Codex、Muse 是 AI 協作者。名字與致敬的話由作者在 2026-
 | 字型：書頁、署名、海語 | 思源宋體 Noto Serif TC、辰宇落雁體（王立宇、劉韋辰）、Great Vibes、Quintessential（Astigmatic）、昭源環方 Chiron GoRound TC | SIL Open Font License 1.1，授權全文在 [`src/ui/fonts/licenses`](src/ui/fonts/licenses) |
 | 字型：介面、章名、喚名 | 粉圓 Huninn（justfont）、思源宋體 Noto Serif TC、正風毛筆 Masa Font（改作自青柳衡山的毛筆字） | SIL Open Font License 1.1，授權全文在 [`src/ui/fonts/licenses`](src/ui/fonts/licenses) |
 | 字型：古字 | 霞鶩篆書 LXGW Seal、Noto Sans Runic、Uncial Antiqua、UnifrakturMaguntia | 同上 |
+| 字型：隸書（名字石） | 中華民國教育部「教育部隸書」3.0 版 | 創用 CC 姓名標示－禁止改作 3.0 臺灣版。遊戲使用教育部提供的完整原檔，沒有縮小或改作；[下載處](https://language.moe.gov.tw/material/info?m=9fe3fb11-c3d5-41f2-b029-6d18a2c2fd0d)，授權說明在 [`src/ui/fonts/licenses/moe-li.txt`](src/ui/fonts/licenses/moe-li.txt) |
 | 美術 | Codex 與 Muse 以 AI 繪圖工具製作 | 逐檔來源見 [`assets/MANIFEST.md`](assets/MANIFEST.md) |
 | 劇本與閱讀題 | 本專案原創 | 引用的古典詩文為公版，出處寫在各檔的 `source` |
 | 題庫 | 自編與授權允許的題庫 | 逐份來源見 [`data/SOURCES.md`](data/SOURCES.md)，授權全文見 [`data/licenses`](data/licenses) |

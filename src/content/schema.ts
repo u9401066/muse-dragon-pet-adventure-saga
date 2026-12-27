@@ -977,6 +977,25 @@ export const plotFileSchema = z.object({
 }).strict();
 export type Crop = z.infer<typeof cropSchema>;
 
+/** 名字石（docs/word-stones.md）：同一個字刻過四次，把四片石頭從最早排到最晚 */
+export const stoneFileSchema = z.object({
+  stones: z.array(z.object({
+    id: z.string().regex(/^[a-z]+$/), zone: z.string(), at: z.tuple([z.number().int(), z.number().int()]),
+    /** 東方的字：小篆、隸書、楷書、宋體；海語：盧恩、羽毛筆、黑體、今天的字母 */
+    line: z.enum(['east', 'sea']), word: z.string().min(1).max(4), en: z.string().max(10).optional(),
+    /** 從最早到最晚各寫成什麼 */
+    forms: z.array(z.string().min(1).max(8)).length(4),
+    title: z.string().min(2).max(12), text: z.string().min(150).max(900), hint: z.string().min(8).max(60),
+    /** 五年級起，排好以後再想一件事 */
+    ask: z.object({
+      prompt: z.string().min(10).max(80), table: z.array(z.tuple([z.string().length(1), z.string().min(1).max(2)])).max(8).optional(),
+      options: z.array(z.string().min(2).max(30)).length(3), answer: z.number().int().min(0).max(2), why: z.string().min(10).max(120),
+    }).strict().optional(),
+    note: z.object({ title: z.string().min(2).max(16), text: z.string().min(40).max(160), sources: z.array(z.string().url()).min(1) }).strict(),
+  }).strict().refine((s) => (s.line === 'sea') === !!s.en, '海語的石頭要寫今天的拼法')).min(1),
+}).strict();
+export type Stone = z.infer<typeof stoneFileSchema>['stones'][number];
+
 /** 認得你的人、順手幫忙、雙語牌子（docs/folk.md）：src/content/folk/<地方>.json */
 const said = z.string().min(4).max(60);
 /** 幫忙要做的一件小事。排先後與配對都照正確的寫，出題時才打散 */

@@ -1,0 +1,87 @@
+diff --git a/src/ui/SkillTree.tsx b/src/ui/SkillTree.tsx
+index 6dd86abc..2e1e509d 100644
+--- a/src/ui/SkillTree.tsx
++++ b/src/ui/SkillTree.tsx
+@@ -40,6 +40,6 @@ export function SkillTree({ head, save, alone, act }: { /** 面板的分頁列 *
+     <p className="soft points">{who === 'sylvie' ? save.sylvie.level : levelOf(save.dragon.xp)} 級　還有 <b>{left}</b> 個技能點　<small>{NEXT[who]}</small></p>
+     <div ref={trunk} className={`scroll tree by-${who}`}>{branches.map((b) => <Column key={b.id} b={b} />)}</div>
+-    <div className="leaf" aria-live="polite"><div><p><strong>{now.s.name}</strong></p><p><em>{now.s.does}</em></p><p className="soft">{now.s.text}</p></div>
+-      {gate === 'ready' ? <button type="button" className="go" onClick={learn}>學會<small>用 {now.s.cost} 點</small></button> : <p className="note">{why[gate ?? 'points']}{gate === 'points' && ` 要 ${now.s.cost} 點。`}</p>}</div>
++    <div className="leaf" aria-live="polite"><div key={now.s.id}><p><strong>{now.s.name}</strong></p><p><em>{now.s.does}</em></p><p className="soft">{now.s.text}</p></div>
++      {gate === 'ready' ? <button type="button" className="go" onClick={learn}>學會<small>用 {now.s.cost} 點</small></button> : <p key={now.s.id + gate} className="note">{why[gate ?? 'points']}{gate === 'points' && ` 要 ${now.s.cost} 點。`}</p>}</div>
+     {have.length > 0 && <div className="row">{sure
+       ? <button type="button" className="quiet" onClick={() => { act({ type: 'unlearn', who }); setSure(false); setPick(null); }}>確定，全部重點</button>
+diff --git a/src/ui/main.tsx b/src/ui/main.tsx
+index 2ba7b22d..a93cdd6f 100644
+--- a/src/ui/main.tsx
++++ b/src/ui/main.tsx
+@@ -15,4 +15,6 @@ import './relive.css';
+ import './crest.css';
+ import './report.css';
++import '../../assets/ui/fit063.css';
++import { trackViewport } from '../../assets/ui/usable.ts';
+
+ /** 放在 iframe 裡時，外層網頁可先設定 iframe.gameBackend（Muse space，見 docs/playtest.md） */
+@@ -21,3 +23,4 @@ function hostBackend(): Backend | undefined {
+ }
+
++trackViewport(window);
+ createRoot(document.getElementById('root')!).render(<Safe><App backend={hostBackend()} /></Safe>);
+diff --git a/src/ui/walk.css b/src/ui/walk.css
+index 2753cacb..6059dc29 100644
+--- a/src/ui/walk.css
++++ b/src/ui/walk.css
+@@ -11,5 +11,5 @@
+ .objective .aim small { white-space: nowrap; font: 14px var(--sans); color: var(--soft); }
+ .phone .guide-walk { display: grid; flex: none; justify-items: center; align-content: center; gap: 1px; min-width: 50px; min-height: 46px; padding: 2px 6px; font: 700 13px/1.2 var(--sans); border: 2px solid #5a1a0e; border-radius: 6px; }
+-.whisper { position: absolute; left: 4px; top: calc(100% + 4px); display: grid; font: 12px/1.45 var(--sans); color: #fff6dc; text-shadow: 0 0 2px #2a1505, 0 0 3px #2a1505, 0 1px 3px #2a1505; font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; }
++.whisper { position: absolute; left: 4px; top: calc(100% + 4px); display: grid; font: 12px/1.45 var(--sans); color: #fff6dc; text-shadow: 0 0 2px #2a1505, 0 0 3px #2a1505, 0 1px 3px #2a1505; font-variant-numeric: tabular-nums; max-width: calc(100% - 48px); pointer-events: none; }
+ .whisper small { font: inherit; color: inherit; }
+ .whisper .c17-save { font-size: 12px; } .whisper .c17-save svg { width: 18px; }
+@@ -24,5 +24,17 @@
+ .sky .sun circle { fill: #ffd34d; } .sky .sun circle:first-child { opacity: .4; } .sky .moon circle { fill: #2a3158; } .sky .moon path { fill: #fff6cf; } .sky .moon.pale { opacity: .6; } .sky .moon.pale circle { opacity: 0; }
+ .sky time { font: 700 14px/1.55 var(--sans); font-variant-numeric: tabular-nums; }
+-.phone :is(.toast.under, .sealed) { top: calc(var(--top) + 68px); }
++/* 右側保留時鐘和小地圖。通知來時暫借座標那行，仍看得到存檔失敗。 */
++.phone .hud.long { right: 8px; }
++.phone:has(> .hud:not(.long)) > :is(.toast:where(.under), .sealed, .overheard) {
++  top: calc(var(--top) + 94px); left: 8px; right: 108px; width: auto; max-width: 360px; margin: 0; transform: none; overflow-wrap: anywhere;
++}
++.phone:has(> .hud:not(.long)) > .overheard { max-width: 250px; }
++@media (max-height: 640px) { .phone .overheard p { line-height: 1.35; } }
++.phone > .toast.under { padding: 6px 10px; line-height: 1.4; }
++.phone:has(> .toast.under, > .sealed) > .hud .whisper small { display: none; }
++.phone:has(> .toast.under, > .sealed) > .overheard { visibility: hidden; }
++.phone:has(> .toast.under, > .sealed, > .overheard) > .arrive { visibility: hidden; }
++.phone:has(> .hud) > .arrive { top: max(16%, calc(var(--top) + 94px)); right: 108px; }
++.phone:has(> .hud) > .arrive.room { padding: 10px 4px; }
+
+ /* 底部列：左邊旅伴，右邊三到四顆按鈕。面板打開時仍在原位 */
+@@ -42,5 +54,13 @@
+ /* 行動按鈕：在底部列正上方，寬而不高 */
+ .phone .act { position: absolute; z-index: 2; left: 12px; right: 12px; bottom: calc(var(--dock) + 8px); max-width: 340px; min-height: 48px; margin: 0 auto; padding: 5px 16px; border: 2px solid #5a1a0e; border-radius: 6px; font-weight: 700; line-height: 1.35; text-wrap: balance; }
+-/* 兩顆一起出現時，上面那一顆 */
++/* 走路時只有教學和附近的行動鈕參與排版，其餘皆絕對定位。
++   讓第二顆按鈕跟著標題換行、故事副標長高，不再猜另一顆的高度。 */
++.phone:has(> .hud:not(.long)) {
++  display: grid; grid-template-columns: minmax(0, 1fr); align-content: end; justify-items: center;
++  gap: 6px; padding-bottom: calc(var(--dock) + 8px);
++}
++.phone:has(> .hud:not(.long)) > :is(.act, .walk-tip) {
++  position: relative; inset: auto; width: calc(100% - 24px); min-width: 0; margin: 0;
++}
+ .phone .act.up { bottom: calc(var(--dock) + 70px); border-color: #2d3d25; background: #4c6340; box-shadow: inset 0 0 0 1px #c9b26a; }
+ .phone .act[data-story]::after { content: attr(data-story); display: block; overflow: hidden; font-size: 13px; font-weight: 400; line-height: 1.35; opacity: .92; text-overflow: ellipsis; white-space: nowrap; }
+@@ -76,5 +96,12 @@
+   .hud .mini { top: -2px; right: -68px; width: 62px; height: 62px; } .mini span { display: none; }
+   .hud .sky, .hud .mini + .sky { top: calc(100% + 6px); }
++  .hud:has(.mini) .sky { right: -122px; }
++  .phone:has(> .hud:not(.long)) > .overheard { max-width: 360px; }
++  .phone .arrive.room h2 { font-size: 26px; }
++  .phone .overheard { padding: 4px 8px; }
+   .phone .act { max-width: 300px; min-height: 44px; }
++  .phone:has(> .hud:not(.long)):has(> .act + .act) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  .phone:has(> .hud:not(.long)) > .walk-tip { grid-column: 1 / -1; }
++  .phone:has(> .hud:not(.long)):has(> .act + .act) > .act { width: calc(100% - 12px); padding-inline: 8px; }
+   .phone .walk-tip { bottom: calc(var(--dock) + 56px); }
+ }

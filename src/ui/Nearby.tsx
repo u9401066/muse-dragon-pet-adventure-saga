@@ -5,6 +5,7 @@ import { apart } from '../engine/company.ts';
 import { choreAt, greeting } from '../engine/folk.ts';
 import { TILE } from '../engine/map.ts';
 import { PLOT } from '../engine/plots.ts';
+import { STONE } from '../engine/stones.ts';
 import { dragonSpeaks } from '../engine/ponder.ts';
 import { closedTo, nextTale } from '../engine/quest.ts';
 import { reactionOf } from '../engine/react.ts';
@@ -69,6 +70,7 @@ function InTown({ play, near, save }: { play: Play; near: Near; save: SaveData }
     }
     if (script) return show(resume(script));
     if (near.id === PLOT) return show({ kind: 'plot' });
+    if (near.id === STONE) return show({ kind: 'stone' });
     if (near.kind === 'foe') return attire.resting ? tell('小龍還躺著，不能陪你喚名。先回晚梨村看看牠。') : show({ kind: 'ask', o: near });
     // 第一次仔細看，可能會發現小東西
     if (foundAt(zone.id, near.id) && !save.progress.opened.includes(`${zone.id}/${near.id}`))

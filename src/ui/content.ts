@@ -16,8 +16,9 @@ import kingdomJson from '../content/maps/kingdom.json';
 import terrainJson from '../content/maps/kingdom-terrain.json';
 import { files as zoneFiles } from '../content/maps/index.ts';
 import type { Pack } from '../content/pack.ts';
-import { type FolkFile, folkFileSchema, findFileSchema, habitFileSchema, foeFileSchema, haggleFileSchema, heardFileSchema, heartFileSchema, isSea, itemFileSchema, kingdomSchema, plotFileSchema, questionFileSchema, questSchema, readingSchema, ROAD_STOPS, roadTaleSchema, setFileSchema, shopFileSchema, storyChapterSchema, traceFileSchema, terrainSchema, zoneSchema, type Crop, type Plot, type Foe, type HeardLine, type Heart, type Item, type Quest, type Question, type QuestionFile, type Reading, type ReadingLevel, type Remark, type RoadTale, type StoryChapter, type StoryNode, type TraceFile, type Zone } from '../content/schema.ts';
+import { type FolkFile, folkFileSchema, findFileSchema, habitFileSchema, foeFileSchema, haggleFileSchema, heardFileSchema, heartFileSchema, isSea, itemFileSchema, kingdomSchema, plotFileSchema, stoneFileSchema, questionFileSchema, questSchema, readingSchema, ROAD_STOPS, roadTaleSchema, setFileSchema, shopFileSchema, storyChapterSchema, traceFileSchema, terrainSchema, zoneSchema, type Crop, type Plot, type Stone, type Foe, type HeardLine, type Heart, type Item, type Quest, type Question, type QuestionFile, type Reading, type ReadingLevel, type Remark, type RoadTale, type StoryChapter, type StoryNode, type TraceFile, type Zone } from '../content/schema.ts';
 import plotJson from '../content/plots.json';
+import stoneJson from '../content/stones.json';
 import { foodOf } from '../engine/plots.ts';
 import setJson from '../content/sets.json';
 import shopJson from '../content/shops.json';
@@ -87,6 +88,9 @@ export const foeById = (id: string): Foe => need(foes.find((f) => f.id === id), 
 /** 種一塊地：能種的東西與每個地方的那一塊 */
 export const { crops, places: plots } = plotFileSchema.parse(plotJson);
 export const cropById = (id: string): Crop => need(crops.find((c) => c.id === id), `作物 ${id}`);
+/** 名字石：每個地方最多一塊 */
+export const { stones } = stoneFileSchema.parse(stoneJson);
+export const stoneAt = (zone: string): Stone | undefined => stones.find((s) => s.zone === zone);
 export const plotAt = (zone: string): Plot | undefined => plots.find((p) => p.zone === zone);
 const items = new Map<string, Item>([...crops.map(foodOf), ...itemFileSchema.parse(itemJson).items, ...itemFileSchema.parse(gearJson).items, ...goods.flatMap((f) => itemFileSchema.parse(f).items)].map((i) => [i.id, i]));
 export const itemById = (id: string): Item | undefined => items.get(id);

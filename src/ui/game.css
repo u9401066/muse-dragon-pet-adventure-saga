@@ -9,7 +9,7 @@
 @font-face { font-family: 'Quint Game'; src: url('./fonts/quint-game.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Song Game'; src: url('./fonts/song-game.woff2') format('woff2'); font-weight: 900; font-display: swap; }
 @font-face { font-family: 'Brush Game'; src: url('./fonts/brush-game.woff2') format('woff2'); font-weight: 700; font-display: swap; }
-@font-face { font-family: 'Rune Game'; src: url('./fonts/rune-game.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Rune Game'; src: url('./fonts/rune-game.woff2') format('woff2'); font-display: swap; unicode-range: U+16A0-16F8; }
 @font-face { font-family: 'Seal Game'; src: url('./fonts/seal-game.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Uncial Game'; src: url('./fonts/uncial-game.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Black Game'; src: url('./fonts/black-game.woff2') format('woff2'); font-display: swap; }
