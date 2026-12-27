@@ -102,7 +102,7 @@
 |---|---|---|---|
 | 哪張圖給哪個人 | `ui/art.ts`、`ui/avatars.ts`、`town048/people.ts`、`world/props.ts` 的例外、`world/figures.ts`、`gentle/world.ts` | `people.ts` 併成唯一的人物表，其他由它推算 | **真的有害。** 120 筆登記裡約 29 筆已經不生效，看不出來 |
 | 人的身高 | `station-heights`、`scale` 舊表、`people` 的 `metres` 與 `pixels`、`verge/sizing` 的 `heights`、對手的 `height` | 併進同一張人物表 | **真的有害。** `ZoneScene.ts:399` 要試四層；`verge/sizing` 的 23 筆現在一筆都沒生效 |
-| 圖的原始尺寸 | `station-fit/sizes.ts` 手抄、`streets/*/sheet.ts` 手寫 | 改由 `bun run content` 量好寫進登記檔 | **真的有害。** 手抄 65 張裡有 2 張已過期：之字坡 507 應為 512、青竹渡 491 應為 529。屋子位置不受影響，只差取景高度 |
+| 圖的原始尺寸 | `station-fit/sizes.ts` 自動產生（0.7.0 起） | 已合成一份 | 原本手抄，量測時 65 張裡有 2 張過期。換圖後跑 `bun run content` |
 | 哪張圖給哪個建築或物件 | `details.ts`（190 筆手寫）、errands、old-city、props055、after049、roomart069、rooms069、millstone、ratio048、streets | 照 `streets/catalog` 的做法：每夾一份 `sheet.ts`，由登記程式收齊 | 有害，新增一張要找對表 |
 | 王國裡哪裡不能走 | `footpaths/paths`、`crossings070/bridges`、`banks054/channel` | 併進 `src/engine/`，比照 ferry 的做法 | 有害，這是規則，卻放在美術夾 |
 | 長度與比例尺 | `map/scale`、`expedition/scale`、`station-fit/measure`、`stations/prop-widths` | 比例只留 `map/scale`，其餘是資料 | 看起來亂，還沒有算錯 |
@@ -169,7 +169,7 @@ assets/ref/     參考圖與一次性紀錄，遊戲不能引用
 |---|---|---|---|---|---|
 | 1 擋住新的一層 | 這次已做 | 5 | 低 | 架構檢查 | 很值得 |
 | 2 解開循環 | **已做（0.7.0）**：抽出 `vistas` 資料表，清空檢查裡的例外 | 3 | 低 | 架構檢查、遠景測試；32 張地圖的圖單、樹石落點前後逐字相同 | 值得 |
-| 3 尺寸自動量 | 登記時一併寫入寬高，刪掉手抄表 | 約 4 | 低 | 小站取景測試 | 值得 |
+| 3 尺寸自動量 | **已做（0.7.0）**：`bun run content` 從檔頭量主景寬高，寫進 `station-fit/sizes.ts`；刪掉手抄表、聚落資料和街景 `sheet.ts` 裡的尺寸。圖換過沒重跑，`tests/reading.smoke.ts` 會擋 | 14 | 低 | 30 站與 28 座城鎮主景的落點、取景前後逐字相同 | 值得 |
 | 4 人物一張表 | 圖、別名、身高合併，刪失效的筆數 | 約 8 | 中 | 639 個地圖人物，前後各印一份「圖＋高度」逐筆比對，必須完全相同 | 很值得，加人從四處變一處 |
 | 5 裝飾清單 | 見上 | 約 13 | 中 | 截圖比對、反覆進出 | 值得，也是往後加特效的前提 |
 | 6 移動規則回到規則層 | 三層限制併成一個純函式 | 約 6 | 中 | 王國走路與尋路測試 | 值得 |
@@ -185,7 +185,7 @@ assets/ref/     參考圖與一次性紀錄，遊戲不能引用
 | 交件 | 放法 | 判斷 |
 |---|---|---|
 | **搭船** | 規則在 `src/engine/ferry.ts`，不碰畫面；船的畫法在 `src/ui/world/ferry.ts`；碼頭地面放進原有的 `banks054`，並刪掉被取代的 `wharf()`；測試在 `tests/`；沒有附補丁 | **正例。** `KingdomScene` 原本的畫船段落也一起移走了。小缺點：三燈灣寫成第 4 號地區，建議改用地區代號找 |
-| **地標** `streets/landmark` | 只有圖和一份 `sheet.ts`，沿用既有的 `streets` 夾 | **正例。** 小缺點：圖的尺寸是手寫的，等步驟 3 改成自動 |
+| **地標** `streets/landmark` | 只有圖和一份 `sheet.ts`，沿用既有的 `streets` 夾 | **正例。** 當時圖的尺寸是手寫的，現在不必寫，程式會量 |
 | **字型** `map/lettering.ts` | 全部地圖文字共用一份，等字型到齊再重畫 | **方向對，位置錯。** 它是程式，不是美術。用它的 8 個檔有 6 個在 `src/ui/`。應放 `src/ui/world/lettering.ts`。備用字型名稱又和 `game.css` 各寫一份，兩邊要一起改，應加一項比對 |
 | **驗收工具** `ref/scene-check071` | 找路和比例沿用遊戲的程式，沒有另寫一套；玩家不會下載 | **內容對，位置錯。** 這是會長期重跑的工具，卻依賴另一個編號夾 `art-review070`，正是「下一層疊在上一層」。應合成 `scripts/scenes/`，測試放 `tests/`。另外 `contract.ts` 自己抄了一份擺放位置的算式（房子 +2、物件 -3），`ZoneScene` 一改它就會驗錯，應共用同一個函式 |
 

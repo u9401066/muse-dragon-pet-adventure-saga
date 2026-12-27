@@ -1,4 +1,4 @@
-import { dimensions } from './dimensions.ts';
+import { dimensions } from '../../../scripts/webp.ts';
 /** 從專案根目錄執行。只寫報表，不會把機器檢查自動升為人眼通過。 */
 import { coverage } from './coverage.ts';
 import { board } from './board.ts';

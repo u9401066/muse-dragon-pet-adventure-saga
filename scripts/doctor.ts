@@ -7,7 +7,7 @@
 import { existsSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { faceless, faultOf, idle, MB, registered, root, scanned, sharedFaces, speeches, unnamed, wiring, type Scan } from './assets.ts';
-import { artIndex, bankIndex, indexOf, LISTS } from './list-content.ts';
+import { artIndex, bankIndex, indexOf, LISTS, sizeIndex } from './list-content.ts';
 
 /** what：發生什麼事；at：在哪裡；fix：怎麼修 */
 export interface Finding { must: boolean; what: string; at: string[]; fix: string }
@@ -72,8 +72,8 @@ export function stale(): Finding[] {
   const fresh = [...now].filter((f) => !was.has(f)), gone = [...was].filter((f) => !now.has(f));
   if (fresh.length) out.push({ must: true, what: '圖已經放進資料夾，遊戲還不知道，畫面不會出現', at: fresh, fix: '執行 bun run content' });
   if (gone.length) out.push({ must: true, what: '清單上有這張圖，檔案卻不見了，打包會失敗', at: gone, fix: '檔案是誤刪就救回來；真的不要就執行 bun run content' });
-  const lists = [...LISTS.map((d) => [`src/content/${d}/index.ts`, indexOf(d)] as const), ['src/content/banks.ts', bankIndex()] as const].filter(([f, text]) => read(f) !== text).map(([f]) => f);
-  if (lists.length) out.push({ must: true, what: '新增或刪掉了內容檔，載入清單還是舊的', at: lists, fix: '執行 bun run content' });
+  const lists = [...LISTS.map((d) => [`src/content/${d}/index.ts`, indexOf(d)] as const), ['src/content/banks.ts', bankIndex()] as const, ['assets/maps/station-fit/sizes.ts', sizeIndex()] as const].filter(([f, text]) => read(f) !== text).map(([f]) => f);
+  if (lists.length) out.push({ must: true, what: '內容檔有增減，或主景的圖換過，自動產生的清單還是舊的', at: lists, fix: '執行 bun run content' });
   return out;
 }
 const pages = (dir: string): string[] => [...new Bun.Glob('**/*.{js,css,json}').scanSync(dir)];

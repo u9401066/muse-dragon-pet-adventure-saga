@@ -2,11 +2,13 @@ import { expect, test } from 'bun:test';
 import { drawn, faceOf, hasArt, sourcesOf } from '../assets/map/streets/catalog.ts';
 import { cleared, streetKeys } from '../assets/map/streets/index.ts';
 import { sceneryKeys } from '../assets/map/millstone/scenery.ts';
+import { readFileSync } from 'node:fs';
 import { arrange, keepOf, written } from '../scripts/streets.ts';
+import { dimensions } from '../scripts/webp.ts';
 import { files as streetFiles } from '../src/content/maps/streets/index.ts';
 import { files as mapFiles } from '../src/content/maps/index.ts';
 import { streetSchema, zoneSchema } from '../src/content/schema.ts';
-import { isBlocked } from '../src/engine/map.ts';
+import { isBlocked, TILE } from '../src/engine/map.ts';
 import { about, cellsOf, COMPANIES, CROWD, faults, homesSeen, inside, kindOf, mayBuild, peopleIn, PLANS, porchOf, touching } from '../src/engine/streets.ts';
 import { cut } from '../src/ui/world/board.ts';
 
@@ -42,6 +44,7 @@ test('每個代號都有圖，進那張地圖以前就會載入', () => {
   for (const [code, d] of Object.entries(drawn)) {
     if (code.startsWith('common/')) { expect(Object.keys(COMPANIES)).toContain(code); expect([...d.tiles]).toEqual([2, 1]); }
     else expect([...d.tiles]).toEqual([...kindOf(code).size]);
+    expect(dimensions(readFileSync(d.url))![0] * d.scale, code).toBe(d.tiles[0] * TILE);
   }
   // 沒開的地圖不多載
   expect(streetKeys('evening-bell')).toEqual([]);
