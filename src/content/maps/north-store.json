@@ -306,6 +306,20 @@
       ]
     },
     {
+      "id": "red-soil-boots",
+      "kind": "clue",
+      "sprite": "detail-spare-boots",
+      "name": "架子上的舊靴子",
+      "at": [
+        4,
+        13
+      ],
+      "talk": [
+        "靴子有大有小，鞋底的縫裡都塞著紅土。這裡的石頭是灰的，路也是灰的。",
+        "最小的那一雙，早就沒有人穿得下了。"
+      ]
+    },
+    {
       "id": "chest-store",
       "kind": "chest",
       "sprite": "chest",

@@ -35,6 +35,7 @@ import granary from './granary.webp';
 import school from './school.webp';
 import rose from './rose.webp';
 import vacant from './vacant.webp';
+import lodge from '../streets/ridge/empty-b.webp';
 import bridge from './bridge.webp';
 import bankA from './bank-a.webp';
 import bankB from './bank-b.webp';
@@ -87,6 +88,7 @@ const files = {
   school,
   rose,
   vacant,
+  lodge,
   bridge,
   'bank-a': bankA,
   'bank-b': bankB,
@@ -152,7 +154,7 @@ export const towns: Record<string, Town> = {
   'pear-pass': { ...heights, trees: ['taiwania', 'rain-tree'], ledges: ['marble', 'pine'] },
   'road-tower': { ...heights, houses: { 'tower-door': 'roadTower', 'store-house': 'store' }, trees: ['camphor', 'rain-tree', 'cypress'] },
   'scale-tower': { ...heights, houses: { 'tower-door': 'scaleTower' }, trees: ['cypress', 'camphor'], edges: ['tea', 'reed'] },
-  'seven-wells': { ...heights, houses: { 'mine-gate': 'mine' }, trees: ['taiwania'], ledges: ['marble', 'pine'], edges: ['fern', 'reed'] },
+  'seven-wells': { ...heights, houses: { 'mine-gate': 'mine', 'empty-lodge': 'lodge' }, trees: ['taiwania'], ledges: ['marble', 'pine'], edges: ['fern', 'reed'] },
   'star-tower': { ...snow, houses: { 'tower-door': 'starTower' }, trees: ['fir-snow', 'taiwania'], extras: banks },
   'tide-tower': { ...headland, houses: { 'lamp-stairs': 'tideTower' } },
   'east-bridge': {
@@ -263,7 +265,7 @@ const points: Partial<Record<Art, Partial<Sheet>>> = {
   granary: { foot: .954, words: {text:'一百二十日', x:292, y:364, size:84}, windows:[[108,45]] },
   mill: { foot:.943, chimney:[16,156], windows:[[-56,40],[8,40],[-15,109]] },
   rose: { foot:.942, chimney:[-37,136], windows:[[-37,43],[38,43],[3,89]] },
-  vacant: { foot:.94 }, school: { foot:.938, windows:[[-39,37],[39,37]] },
+  vacant: { foot:.94 }, lodge: { scale:.5 }, school: { foot:.938, windows:[[-39,37],[39,37]] },
   ...cityPoints,
   'great-gate': { scale:gateArt.scale, foot:gateArt.foot, windows:gateArt.windows }, 'market-hall': { scale:hallArt.scale, foot:hallArt.foot }, 'banyan-square': { scale:.9, foot:.97 }, 'wall-houses': { scale:.68, foot:.985 },
   fisher: { scale:.45 },
