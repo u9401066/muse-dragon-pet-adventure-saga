@@ -86,3 +86,9 @@ bun assets/map/height074/runoff.ts
 bun assets/map/height074/lake.ts
 bun test --timeout 30000 ./assets/map/height074/*.smoke.ts ./assets/map/roads074/*.smoke.ts ./assets/map/banks054/*.smoke.ts ./assets/ref/bridge-audit070/*.smoke.ts
 ```
+
+### 對照琵琶湖
+
+- [滋賀縣〈琵琶湖の概要〉](https://www.pref.shiga.lg.jp/de51/2878.html)載明湖面積 669.26 平方公里、集水陸域 3,174 平方公里。鏡湖面積約占琵琶湖的 60.4%。兩湖的水深與蓄水量不能依面積比例推算。
+- [滋賀縣《琵琶湖ハンドブック》四訂版第 140、141 頁](https://www.pref.shiga.lg.jp/documents/2873/5526753_1.pdf)的 2020 年度推計，河川等流入 40.2 億噸、地下水 7.5 億噸、降水 13 億噸，合計 60.7 億噸。瀨田川流出 48.2 億噸、琵琶湖疏水 5 億噸，蒸發 3.5 億噸，其他包括取用水。按每噸淡水約一立方公尺換算，全年入湖水量除以湖面積，琵琶湖約 9.07 公尺，鏡湖的假設情境約 10.33 公尺。這是等效水深，不代表實際水位上升，也不能拿一年的估值當多年平均。
+- [日本國土交通省〈瀨田川〉](https://www.kkr.mlit.go.jp/biwako/seta/index.html)列出 117 條一級河川流入，天然流出河為瀨田川。[瀨田川洗堰](https://www.kkr.mlit.go.jp/biwako/seta_sluice/index.html)可調節水量。鏡湖可借用單一自然出口的思路，先檢查連續落差，閘門本身無法解決水面低於地表出口的問題。
