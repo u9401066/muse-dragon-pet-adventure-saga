@@ -59,7 +59,7 @@
     {
       "id": "ox-pete",
       "kind": "npc",
-      "sprite": "old-courier",
+      "sprite": "man",
       "name": "皮特",
       "at": [
         3,

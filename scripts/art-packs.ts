@@ -110,5 +110,11 @@ export function artPacks(): Record<string, string[]> {
   for (const [file, used] of [...treks].sort(([a], [b]) => (a < b ? -1 : 1))) put(used.size === 1 ? `trek-${[...used][0]}` : 'trek-common', file);
   // 配音：每章一包
   for (const d of readdirSync(`${root}/voice`, { withFileTypes: true }).filter((x) => x.isDirectory())) for (const f of readdirSync(`${root}/voice/${d.name}`).filter((x) => x.endsWith('.mp3'))) put(`voice-${d.name}`, `${root}/voice/${d.name}/${f}`);
+  // 切到最後剩下的零頭併回前一包，試玩頁的檔案數才夠用；太小的地區包併進共用包
+  const size = (n: string) => out[n]!.reduce((sum, f) => sum + statSync(f).size, 0);
+  for (const name of Object.keys(out)) {
+    const cut = /^((?:scene|face)-.+)-(\d+)$/.exec(name), into = cut ? `${cut[1]}-${Number(cut[2]) - 1}` : /^map-(?!common$)/.test(name) ? 'map-common' : '';
+    if (into && out[into] && size(name) < (cut ? 1024 : 64) * 1024) { out[into].push(...out[name]!); delete out[name]; }
+  }
   return out;
 }
