@@ -97,7 +97,7 @@ export function paintRoad(g: Paint, t: Trek, art: Art, view: { labelFont: string
   const team = travellers.current, shape = team && dragonProfile(team.stage);
   const extra = max(0,(shape?.mapScale ?? 1) - 1);
   const near = look.pet === 'juvenile' ? 40 + 19 * extra : 28, level = look.face === '-side', suit = art[look.suit + look.face] ? look.suit : 'sylvie';
-  /** 依序是孩子、幼龍、希爾薇：橫著走時一個接一個，走小路時幼龍和希爾薇在兩旁 */
+  /** 依序是孩子、小龍、希爾薇：橫著走時一個接一個，走小路時小龍和希爾薇在兩旁 */
   const walker = (who: string, back: number, aside: number) => {
     const hero = !back, pet = who === look.pet, gap = look.flip ? back : -back;
     const u = x + (hero ? 0 : level ? gap : aside), v = y + (hero ? 0 : level ? roadY(r, x + gap) - roadY(r, x) : look.face === '-back' ? 24 : -20);

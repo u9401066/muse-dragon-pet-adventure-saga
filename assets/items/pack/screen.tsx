@@ -69,7 +69,7 @@ function PackScreen() {
     window.clearTimeout(timer.current); say(msg);
     timer.current = window.setTimeout(()=>say(''),2600);
   }
-  const owner = dragon?'幼龍':'希爾薇';
+  const owner = dragon?'小龍':'希爾薇';
   const units = load(pack);
   const active = pack[where];
   const ids = Object.keys(active).filter(id=>filter==='all'||item(id).kind===filter);
@@ -92,7 +92,7 @@ function PackScreen() {
   function body(p:Panel) {
     if(p==='guide')return <>
       <h2 id="panelTitle">旅人手札</h2>
-      <p>點兩側裝備可卸下或替換。點名字旁的箭頭，替幼龍整備。右下角的金色圖示能查看全隊加成。</p>
+      <p>點兩側裝備可卸下或替換。點名字旁的箭頭，替小龍整備。右下角的金色圖示能查看全隊加成。</p>
       <p>行囊最多 30 公斤。穿在身上的裝備不占行囊負重。換下的物品會回到新裝備原本的位置。倉庫不限重。</p>
       <p>這是獨立試穿。銀甲底衣常駐，劍、盾、飾品與龍具會疊上立繪。其餘看裝備格與加成。確認後只儲存在這臺裝置。</p>
       <button className="action" onClick={()=>open('reset')}>重設試玩</button></>;
@@ -140,7 +140,7 @@ function PackScreen() {
     }
     return <>
       <div className="focus"><img src={art[id]} alt=""/><div>
-        <small>{locationName[from]}　{ i.kind==='gear'?slots[i.slot]+' · '+(DRAGON_SLOTS.includes(i.slot)?'幼龍':'希爾薇'): '共 '+count+' 件' }</small>
+        <small>{locationName[from]}　{ i.kind==='gear'?slots[i.slot]+' · '+(DRAGON_SLOTS.includes(i.slot)?'小龍':'希爾薇'): '共 '+count+' 件' }</small>
         <h2 id="panelTitle">{i.name}</h2><strong>{detail(i)}</strong>
       </div></div>
       <p>{i.text}</p>
@@ -176,7 +176,7 @@ function PackScreen() {
         <button className="socket stats" aria-label="隊伍加成" onClick={()=>open('stats')}><i/><i/><i/></button>
       </div>
       <div className="who"><button aria-label="上一位" onClick={()=>setDragon(!dragon)}>◀</button>
-        <button aria-label={'切換到'+(dragon?'希爾薇':'幼龍')} onClick={()=>setDragon(!dragon)}>{owner}</button>
+        <button aria-label={'切換到'+(dragon?'希爾薇':'小龍')} onClick={()=>setDragon(!dragon)}>{owner}</button>
         <button aria-label="下一位" onClick={()=>setDragon(!dragon)}>▶</button></div>
     </section>
     <nav aria-label="收納位置">{(['bag','vault'] as const).map(k=>

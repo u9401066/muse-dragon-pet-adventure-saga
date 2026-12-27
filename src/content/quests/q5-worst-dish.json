@@ -108,7 +108,7 @@
     "p01": {
       "type": "passage",
       "title": "芬恩的評語單",
-      "text": "（大字是芬恩用海語寫的，括號裡是米菈寫的。）\n\n【第一道　巴特爺爺的蕪菁湯】\nIt is hot. I like it. But it needs salt.\n（巴特爺爺說，這是在稱讚他。）\n\n【第二道　薇拉的乳酪烤餅】\nThe cheese is very good! Can I have some more, please?\n（他連盤子都舔了。）\n\n【第三道　米菈的蘋果泥】\nIt is too sweet for me. It is great for a dragon!\n（幼龍也這樣覺得。）\n\n【第四道　灰灰的餅，沒有人說是誰做的】\nToo much salt! It is as hard as a stone. Water, please!\n（他喝了三杯，坐下來，又站起來喝了一杯。）\n\n【第五道　芬恩的燻魚】\nThis is the best fish in the world. I made it!\n（這一道，大家決定不算。）\n\nThe winner is the cheese bread.\n（薇拉得到一支湯匙。她說湯匙有一點歪，自己扳正了。）",
+      "text": "（大字是芬恩用海語寫的，括號裡是米菈寫的。）\n\n【第一道　巴特爺爺的蕪菁湯】\nIt is hot. I like it. But it needs salt.\n（巴特爺爺說，這是在稱讚他。）\n\n【第二道　薇拉的乳酪烤餅】\nThe cheese is very good! Can I have some more, please?\n（他連盤子都舔了。）\n\n【第三道　米菈的蘋果泥】\nIt is too sweet for me. It is great for a dragon!\n（小龍也這樣覺得。）\n\n【第四道　灰灰的餅，沒有人說是誰做的】\nToo much salt! It is as hard as a stone. Water, please!\n（他喝了三杯，坐下來，又站起來喝了一杯。）\n\n【第五道　芬恩的燻魚】\nThis is the best fish in the world. I made it!\n（這一道，大家決定不算。）\n\nThe winner is the cheese bread.\n（薇拉得到一支湯匙。她說湯匙有一點歪，自己扳正了。）",
       "glossary": [
         {
           "word": "needs",
@@ -154,7 +154,7 @@
             "第五道，因為他在評自己做的菜",
             "第一道，因為他只寫了三句話",
             "第二道，因為他說還想要更多",
-            "第三道，因為他提到了幼龍"
+            "第三道，因為他提到了小龍"
           ],
           "answer": 0,
           "explanation": "第五道寫著：「I made it!」他說自己的燻魚是世界第一，可是做菜的人和評審是同一個人。米菈說大家決定不算，也是這個道理。"

@@ -16,6 +16,7 @@ import { foeById, foes, hardQuestions, heartQuestions } from './content.ts';
 import { against, rite, type Fight, type Overlay } from './flow.ts';
 import { teamFor } from './useBattle.ts';
 import type { Play } from './usePlay.ts';
+import { callOf } from '../engine/names.ts';
 import type { World } from './world/index.ts';
 
 type Page<K extends Overlay['kind']> = { play: Play; save: SaveData; o: Extract<Overlay, { kind: K }> };
@@ -54,7 +55,7 @@ function Battle({ play, save, o, world }: Page<'battle'> & { world: World }) {
   const { shelf: { act }, trip, story: { keep }, battle } = play, { fight, foe, start } = o, { progress, settings } = save;
   return <BattlePanel key={o.run} world={world} foe={foe} start={start} team={teamFor(save, fight.foe)} deck={deckOf(fight, save)}
     command={{ auto: settings.autoSkills, change: (on) => act({ type: 'autoSkills', on }) }} dress={{ save, act }}
-    growth={{ name: save.dragon.name || '幼龍', xp: save.dragon.xp }} regalia={fight.curse === REGALIA} rite={rite(fight)} part={fight.tune?.part}
+    growth={{ name: callOf(save.dragon.name), xp: save.dragon.xp }} regalia={fight.curse === REGALIA} rite={rite(fight)} part={fight.tune?.part}
     friend={!fight.bridge && !rite(fight) && !fight.tune && progress.restored.includes(fight.foe)}
     grade={save.player.grade} reach={progress.subjects[KIND_SUBJECT[foe.kind]].reach} time={settings.time} voice={settings.voice}
     seen={progress.seen} wrong={progress.wrongBook} story={progress.story} study={{ units: progress.units, review: progress.review, today: taipeiDate(new Date()) }}

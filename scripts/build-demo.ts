@@ -20,7 +20,7 @@ const now = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Taipei', month: '
 const define = { 'process.env.NODE_ENV': '"production"', __BUILD__: JSON.stringify(`${now}・${sha}${dirty ? '＋' : ''}`) };
 const HEAD = `<!doctype html>
 <html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>${GAME.name}：${GAME.tagline}（試玩版）</title><meta name="claude:search" content="直拿手機試玩：在古地圖上旅行，走進石磨鎮、三燈港、無聲穀窖與雷痕崖，閱讀羊皮信、解開託付、限時喚名戰、照顧幼龍">`;
+<title>${GAME.name}：${GAME.tagline}（試玩版）</title><meta name="claude:search" content="直拿手機試玩：在古地圖上旅行，走進石磨鎮、三燈港、無聲穀窖與雷痕崖，閱讀羊皮信、解開託付、限時喚名戰、照顧小龍">`;
 const ok = <T extends { success: boolean; logs: unknown[] }>(r: T): T => { if (!r.success) { console.error(r.logs.join('\n')); process.exit(1); } return r; };
 const mb = (n: number) => `${(n / 1048576).toFixed(1)} MB`;
 mkdirSync('dist', { recursive: true });

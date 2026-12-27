@@ -69,6 +69,8 @@ const RULES: Rule[] = [
   { pattern: /^(src\/content|assets)\//, label: '內容', tests: ['./tests/content.smoke.ts', './tests/objects.smoke.ts', './tests/zone.smoke.ts', './tests/quest.smoke.ts', './tests/trace.smoke.ts', './tests/reading.smoke.ts'], validateJson: true },
   { pattern: /^(src\/(engine\/mends|content\/(mends|maps\/|traces\/)|ui\/(Mend|aims))|tests\/mends)/, label: '一起蓋', tests: ['./tests/mends.smoke.ts'] },
   { pattern: /^(src\/content\/(story|quests|roads|clues|narration|novel)|scripts\/novel|src\/engine\/novel|src\/ui\/clues)/, label: '小說、線索與人名', tests: ['./tests/novel.smoke.ts', './tests/clues.smoke.ts', './tests/names.smoke.ts'] },
+  { pattern: /./, label: '小龍的叫法', tests: ['./tests/dragon-word.smoke.ts'] },
+  { pattern: /^(src\/(engine\/names|ui\/(content|knight|Novel|Retelling|Recap|Dictation|shots|book\/Reader))|scripts\/dragon-word|tests\/names)/, label: '名字與名牌', tests: ['./tests/names.smoke.ts'] },
   { pattern: /^(scripts\/proof|data\/(canon|proof)\/)/, label: '文字合約', tests: ['./tests/proof.smoke.ts'] },
   { pattern: /^src\/content\/(readings\/|schema)/, label: '書庫', tests: ['./tests/reading.smoke.ts'] },
   { pattern: /^(src|assets|scripts\/modules)[/.].*tsx?$/, label: '模組界線', tests: ['./tests/architecture.smoke.ts'] },

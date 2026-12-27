@@ -1001,7 +1001,7 @@
     },
     "d17": {
       "type": "narration",
-      "text": "你把書放上去，再把筆放在書上面。你說，小龍，這枝筆給你。你慢慢念，不用急。念給下一個聽得懂的人聽。",
+      "text": "你把書放上去，再把筆放在書上面。你說，{dragon}，這枝筆給你。你慢慢念，不用急。念給下一個聽得懂的人聽。",
       "en": "You put the book on it, and then the pen on top. “This is for you,” you say. “Read it slowly. There is no hurry. Read it to the next one who understands.”",
       "next": "d18"
     },

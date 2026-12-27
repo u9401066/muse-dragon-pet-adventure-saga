@@ -29,7 +29,7 @@ export function useUrls(list: readonly string[]): (string | undefined)[] {
 /** 這一級走了多少 */
 export const inLevel = (xp: number) => { const level = levelOf(xp), from = xpAt(level); return { level, value: xp - from, max: xpAt(level + 1) - from }; };
 
-/** 幼龍的經驗條：xp 是現在的累計，before 是剛才的 */
+/** 小龍的經驗條：xp 是現在的累計，before 是剛才的 */
 export function DragonXP({ xp, before, size }: { xp: number; before: number; size: 'party' | 'result' | 'companion' }) {
   const now = inLevel(xp), then = inLevel(before);
   return <XPBar size={size} value={now.value} max={now.max} before={then.value} beforeMax={then.max} leveled={now.level > then.level} />;

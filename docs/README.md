@@ -36,8 +36,9 @@
 | [novel/g3-1.md](novel/g3-1.md) 🔒 | 小說試寫：三年級第一本 |
 | [novel/g3-2.md](novel/g3-2.md) 🔒 | 小說試寫：三年級第二本 |
 | [ending-program.md](ending-program.md) 🔒 | 結局與尾聲要做的程式 |
+| [dragon-name.md](dragon-name.md) 🔒 | 什麼時候叫孩子取的名字，什麼時候叫「小龍」；換了哪些句子 |
 | [dragon-lineage.md](dragon-lineage.md) 🔒 | 冒險的龍與龍巢的龍怎麼分 |
-| [dragon-moments.md](dragon-moments.md) 🔒 | 幼龍夥伴的時刻 |
+| [dragon-moments.md](dragon-moments.md) 🔒 | 小龍夥伴的時刻 |
 | [cast-reuse.md](cast-reuse.md) 🔒 | 現有人物在新故事裡做什麼 |
 | [east-letters.md](east-letters.md) 🔒 | 雁歸驛：東方書信與遺跡 |
 | [everlight-old-city.md](everlight-old-city.md) 🔒 | 長明城：蓋在城堡上的舊城 |
@@ -130,7 +131,7 @@
 | [pace-plan.md](pace-plan.md) | 照步調量測排出來的調整建議 |
 | [balance-report-muse.md](balance-report-muse.md) | 一次平衡調整的紀錄 |
 | [elements.md](elements.md) | 五種氣息 |
-| [growth.md](growth.md) | 希爾薇與幼龍的升級、技能與數值 |
+| [growth.md](growth.md) | 希爾薇與小龍的升級、技能與數值 |
 | [heart-stones.md](heart-stones.md) | 心石試煉與進化 |
 | [items.md](items.md) | 物品、裝備與商店規則 |
 | [shop.md](shop.md) | 商店與商品 |

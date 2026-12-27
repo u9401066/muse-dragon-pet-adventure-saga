@@ -5,7 +5,7 @@ import type { Flow, Told } from '../engine/retell.ts';
 import { gentle } from '../../assets/gentle/mode.ts';
 import { gentleName, gentleText } from '../../assets/gentle/display.ts';
 import { faceOf, taleArt } from './art.ts';
-import { foeById, nameOf, type Script } from './content.ts';
+import { foeById, plateOf, type Script } from './content.ts';
 import { Plate } from './Plate.tsx';
 import { named } from '../engine/names.ts';
 import { DeskContext } from './desk.ts';
@@ -24,7 +24,7 @@ export const Mark = ({ of, prev }: { of: StoryNode; prev?: StoryNode | undefined
 
 /** 一格旁白或對話，排成小說的一段。同一個人接著說，不重複寫名字 */
 export function Para({ story, id, node, prev, faces = false, children }: { story: Script; id: string; node: Flow; /** 前一格 */ prev?: StoryNode | undefined; /** 名字旁邊放小頭像 */ faces?: boolean; children?: ReactNode }) {
-  const names = useContext(DeskContext), art = taleArt(story.id, id), who = node.type === 'line' && !(prev?.type === 'line' && prev.speaker === node.speaker) ? node.speaker : null, name = who && display(nameOf(who, story.cast));
+  const names = useContext(DeskContext), art = taleArt(story.id, id), who = node.type === 'line' && !(prev?.type === 'line' && prev.speaker === node.speaker) ? node.speaker : null, name = who && plateOf(who, story, id, names.dragon);
   const mark = markOf(node);
   return <><Mark of={node} prev={prev} />{art && <Plate src={art} />}{node.type === 'narration' && node.show && <DragonNow />}
     {who && <p className="speaker">{faces && <Face code={faceOf(who, story.cast)} name={name!} expr={node.type === 'line' ? node.expr : undefined} />}<b>{name}</b></p>}
@@ -37,7 +37,7 @@ function One({ t: { id, node, chosen }, prev, story }: { t: Told; prev?: StoryNo
     case 'narration': case 'line': return <Para story={story} id={id} node={node} prev={prev} />;
     case 'tale': case 'passage': return <article><h3>{display(node.title)}</h3>{art && <Plate src={art} />}{paras(display(node.text))}</article>;
     case 'choice': return <><Mark of={node} prev={prev} /><p className="soft">{display(node.prompt)}{chosen && <><br />你選了：{display(chosen)}</>}</p></>;
-    case 'testify': return <article><Mark of={node} prev={prev} /><p className="soft">{display(node.prompt)}</p>{node.claims.map((c) => <p key={c.text}><b>{display(nameOf(node.speaker, story.cast))}</b>　{display(c.text)}</p>)}</article>;
+    case 'testify': return <article><Mark of={node} prev={prev} /><p className="soft">{display(node.prompt)}</p>{node.claims.map((c) => <p key={c.text}><b>{plateOf(node.speaker, story, id)}</b>　{display(c.text)}</p>)}</article>;
     case 'recall': return <article><p className="soft">{display(node.prompt)}</p><p>{display(node.answer)}</p></article>;
     case 'write': return <p className="soft">{display(node.prompt)}</p>;
     case 'order': return <p className="soft">{display(node.prompt)}</p>;

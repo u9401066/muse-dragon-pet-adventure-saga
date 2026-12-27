@@ -1,4 +1,4 @@
-/** 想一想：哪幾則可以翻開、該看哪一頁、幼龍現在會不會說話（docs/reflect.md）。孩子寫的字不經過這裡 */
+/** 想一想：哪幾則可以翻開、該看哪一頁、小龍現在會不會說話（docs/reflect.md）。孩子寫的字不經過這裡 */
 import type { Ponder, PonderPage } from '../content/schema.ts';
 import type { SaveData } from '../save/types.ts';
 import { absent } from './company.ts';
@@ -19,5 +19,5 @@ export const readEvents = (list: readonly Ponder[], p: Progress): ReadEvent[] =>
 
 /** 尾聲：從第一句到讀完，主角是另一個孩子 */
 const TAIL = 'm7-pick-up-the-pen';
-/** 幼龍在身邊才開口：離隊的時候、尾聲換了主角的時候都不說話 */
+/** 小龍在身邊才開口：離隊的時候、尾聲換了主角的時候都不說話 */
 export const dragonSpeaks = (p: Pick<Progress, 'story'>): boolean => !absent('dragon', p) && !(p.story[TAIL] && !p.story[TAIL].ending);

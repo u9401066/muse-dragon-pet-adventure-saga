@@ -63,4 +63,4 @@ import { AnvilWork, BuffIcon, ChapterCard, Combo, CompareMark, ItemFrame, Loadin
 | `ChapterCard` | 放在有高度的獨立頁內，由宿主負責前進。地標用 `maps/depth/<地點>.webp` 的透明建築圖。 |
 | `Loading` | 使用 `map/dragon-side.webp` 原尺寸與腳底留白。預設畫墨線地圖，有已載入的地圖分塊可傳 `mapTile`。諺語由劇本傳入。 |
 
-兩種整頁內容都在換場時使用，不與作答或搖桿併排。開啟減少動態或加上 `c17-still` 時，章節文字、路砧與幼龍都會直接顯示靜態畫面。元件不播放聲音，存檔、前進與按鈕狀態不依賴動畫結束事件。
+兩種整頁內容都在換場時使用，不與作答或搖桿併排。開啟減少動態或加上 `c17-still` 時，章節文字、路砧與小龍都會直接顯示靜態畫面。元件不播放聲音，存檔、前進與按鈕狀態不依賴動畫結束事件。

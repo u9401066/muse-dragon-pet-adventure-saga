@@ -10,11 +10,11 @@ export type Tab = (typeof PANELS)[PanelId]['tabs'][number][0];
 
 export const panelOf = (tab: Tab): PanelId => (Object.keys(PANELS) as PanelId[]).find((p) => PANELS[p].tabs.some(([id]) => id === tab))!;
 
-export interface Scene { /** 還沒遇見幼龍 */ alone: boolean; /** 序章：還不能出城，也還沒有龍巢 */ early: boolean; /** 人在城鎮裡 */ town: boolean }
+export interface Scene { /** 還沒遇見小龍 */ alone: boolean; /** 序章：還不能出城，也還沒有龍巢 */ early: boolean; /** 人在城鎮裡 */ town: boolean }
 /** 現在看得到哪些分頁；還沒遇見、還去不了的先不洩漏 */
 export function tabsOf(panel: PanelId, { alone, early, town }: Scene): (readonly [Tab, string])[] {
   const shut: Partial<Record<Tab, boolean>> = { nest: alone || early, lineage: alone, town: !town, map: town && early };
   return (PANELS[panel].tabs as readonly (readonly [Tab, string])[]).filter(([id]) => !shut[id]);
 }
-/** 點旅伴時先看哪一頁：有事找你，就直接翻到那一頁。技能點可以一直存著不花，所以排在照顧幼龍後面 */
+/** 點旅伴時先看哪一頁：有事找你，就直接翻到那一頁。技能點可以一直存著不花，所以排在照顧小龍後面 */
 export const calling = ({ learn, care }: { /** 有技能可以學 */ learn: boolean; /** 肚子餓，或可以長大了 */ care: boolean }): Tab => (care ? 'nest' : learn ? 'skills' : 'party');

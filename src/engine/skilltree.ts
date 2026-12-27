@@ -1,4 +1,4 @@
-/** 技能樹（docs/growth.md）：希爾薇三條、幼龍五條。升級得到技能點，隨時可以全部收回重點 */
+/** 技能樹（docs/growth.md）：希爾薇三條、小龍五條。升級得到技能點，隨時可以全部收回重點 */
 import type { Perk } from '../content/schema.ts';
 import type { SaveData } from '../save/types.ts';
 import { BREATH, BREATHS, type Breath } from './breath.ts';
@@ -48,7 +48,7 @@ export const DRAGON: readonly Branch[] = [
 ];
 export const TREE: Record<Who, readonly Branch[]> = { sylvie: SYLVIE, dragon: DRAGON };
 
-/** 希爾薇從第 2 級起，每升一級得 1 點；幼龍每 4 級得 1 點 */
+/** 希爾薇從第 2 級起，每升一級得 1 點；小龍每 4 級得 1 點 */
 export const earned = (who: Who, level: number): number => (who === 'sylvie' ? Math.max(0, level - 1) : Math.min(20, Math.floor(level / 4)));
 
 /** 真正算數的技能：前一格要先學會，點數也要夠。舊存檔對不上的不算，點數自動還回來 */

@@ -40,6 +40,7 @@
     "quests": "bun run scripts/check-quests.ts",
     "progress": "bun run scripts/quest-progress.ts",
     "proof": "bun run scripts/proof.ts",
+    "dragon-word": "bun run scripts/dragon-word.ts",
     "voice": "bun run scripts/list-voice.ts",
     "demo": "bun run scripts/build-demo.ts",
     "web": "bun run scripts/build-demo.ts web",

@@ -250,7 +250,7 @@
     },
     "a12": {
       "type": "narration",
-      "text": "你把紙角放到門框的角落，剛好貼滿，一點縫也沒有。放到窗子的角落，也貼滿了。幼龍要你量牠的耳朵，可是耳朵太尖，紙角太大了，怎麼放都不合。",
+      "text": "你把紙角放到門框的角落，剛好貼滿，一點縫也沒有。放到窗子的角落，也貼滿了。小龍要你量牠的耳朵，可是耳朵太尖，紙角太大了，怎麼放都不合。",
       "en": "You put the corner on the door. It fits! You put it on the window. It fits, too! But it does not fit the dragon's ear.",
       "next": "a13"
     },
@@ -297,7 +297,7 @@
     },
     "b04": {
       "type": "narration",
-      "text": "你把紙角舉到眼前，閉上一隻眼睛，對準柱子和橫樑中間的那個角。從左邊開始，一根一根量過去。幼龍也學你閉上一隻眼睛，然後兩隻都閉上了。",
+      "text": "你把紙角舉到眼前，閉上一隻眼睛，對準柱子和橫樑中間的那個角。從左邊開始，一根一根量過去。小龍也學你閉上一隻眼睛，然後兩隻都閉上了。",
       "en": "You hold up the paper. You close one eye. You look at the posts, one by one. The dragon closes one eye, too. Then it closes both eyes.",
       "next": "b05"
     },
@@ -425,7 +425,7 @@
     },
     "c12": {
       "type": "narration",
-      "text": "你往左走一步，木箱就往左挪一步。幼龍往右跳一步，木箱也往右挪一步。誰靠近，牠就對誰張開蓋子。可是牠一直很小心，背後的信一封也沒有壓皺。",
+      "text": "你往左走一步，木箱就往左挪一步。小龍往右跳一步，木箱也往右挪一步。誰靠近，牠就對誰張開蓋子。可是牠一直很小心，背後的信一封也沒有壓皺。",
       "en": "You go left. The box goes left. The dragon jumps right. The box goes right. But it does not hurt one letter.",
       "next": "c13"
     },
@@ -482,7 +482,7 @@
     },
     "d02d": {
       "type": "narration",
-      "text": "水桶是乾的，裡面沒有鑰匙，只睡著一隻壁虎。你們沒有吵牠，輕輕走開。幼龍的尾巴掃到旁邊的木牌，牌子後面掉下一張捲起來的紙。",
+      "text": "水桶是乾的，裡面沒有鑰匙，只睡著一隻壁虎。你們沒有吵牠，輕輕走開。小龍的尾巴掃到旁邊的木牌，牌子後面掉下一張捲起來的紙。",
       "en": "The bucket is dry. A little animal is asleep in it. You walk away softly. The dragon's tail hits a sign. A piece of paper falls out!",
       "next": "d02e"
     },
@@ -608,7 +608,7 @@
     },
     "d07": {
       "type": "narration",
-      "text": "幼龍笑得在地上滾了一圈。木箱沒有笑。過了一會兒，蓋子縫裡傳出小小的聲音：「鑰匙掛在我脖子上，我自己看不見嘛。」",
+      "text": "小龍笑得在地上滾了一圈。木箱沒有笑。過了一會兒，蓋子縫裡傳出小小的聲音：「鑰匙掛在我脖子上，我自己看不見嘛。」",
       "en": "The dragon laughs and laughs. The box does not laugh. Then it talks, very low. \"I cannot see my own neck.\"",
       "next": "d08"
     },
@@ -1134,7 +1134,7 @@
     },
     "f05c": {
       "type": "narration",
-      "text": "哈洛把木板外面的那一頭慢慢抬高，抬到紙角貼滿了牆，也貼滿了木板。幼龍把十八封信從他的鞋子旁邊撿回來，一封一封吹乾淨。",
+      "text": "哈洛把木板外面的那一頭慢慢抬高，抬到紙角貼滿了牆，也貼滿了木板。小龍把十八封信從他的鞋子旁邊撿回來，一封一封吹乾淨。",
       "en": "Harold lifts the board slowly. Now the paper fits the wall. It fits the board, too. The dragon picks up the letters. It blows on every one.",
       "next": "f06"
     },

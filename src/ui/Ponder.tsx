@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { files } from '../content/ponder/index.ts';
 import { ponderFileSchema, type Ponder } from '../content/schema.ts';
 import type { Pondering } from '../engine/ponder.ts';
-import { nameOf } from './content.ts';
+import { plateOf } from './content.ts';
 import { Face } from './Face.tsx';
 import { LONGEST, thoughts } from './thoughts.ts';
 
@@ -40,12 +40,12 @@ function Mine({ book, id }: { book: string; id: string }) {
   </>;
 }
 
-export function PonderPage({ of: { id, page }, book, speaks, onClose }: { of: Pondering; /** 這本書的代號 */ book: string; /** 幼龍在身邊 */ speaks: boolean; onClose: () => void }) {
+export function PonderPage({ of: { id, page }, book, speaks, onClose }: { of: Pondering; /** 這本書的代號 */ book: string; /** 小龍在身邊 */ speaks: boolean; onClose: () => void }) {
   return <section className="sheet ponder">
     <h2>{page.title}</h2>
     <div className="scroll">
       <p className="sample">{page.detail}</p>
-      {speaks ? <div className="puzzled"><Face code="dragon" name={nameOf('dragon')} /><p>{page.dragon}</p></div> : <p className="ask">{page.ask}</p>}
+      {speaks ? <div className="puzzled"><Face code="dragon" name={plateOf('dragon')} /><p>{page.dragon}</p></div> : <p className="ask">{page.ask}</p>}
       {page.fact && <p className="why"><b>一定要記住</b>{page.fact}</p>}
       <details className="done"><summary><b>聽聽{page.views[0]!.who}和{page.views[1]!.who}怎麼想</b></summary>
         {page.views.map((v) => <blockquote key={v.who}><b className="name">{v.who}</b>{v.text}</blockquote>)}</details>

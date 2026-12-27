@@ -3,9 +3,10 @@ import { gentleText } from '../../assets/gentle/display.ts';
 import { lastRead, lastWords } from '../engine/chart.ts';
 import { boardOf } from './aims.ts';
 import { actNote } from './saga.ts';
+import { called } from '../engine/names.ts';
 import { retell } from '../engine/retell.ts';
 import type { SaveData } from '../save/types.ts';
-import { nameOf, quests, scriptOf } from './content.ts';
+import { plateOf, quests, scriptOf } from './content.ts';
 
 export function Recap({ save, place, next, onClose }: { save: SaveData; /** 你們現在在哪裡 */ place: string; /** 接下來要做的事 */ next: string; onClose: () => void }) {
   const id = lastRead(quests, save.progress), script = id ? scriptOf(id) : null, state = id ? save.progress.story[id] : undefined;
@@ -17,7 +18,7 @@ export function Recap({ save, place, next, onClose }: { save: SaveData; /** 你�
       <div className="scroll">
         <p>你們停在{place}。</p>
         {script && <p>{state!.ending ? `上次完成了〈${gentleText(script.title)}〉${end?.type === 'ending' ? `：${gentleText(end.title)}` : ''}。` : `〈${gentleText(script.title)}〉做到一半。`}</p>}
-        {words && <blockquote>{words.who && <b>{gentleText(nameOf(words.who, script!.cast))}　</b>}{gentleText(words.text)}</blockquote>}
+        {words && !words.text.includes('{name}') && <blockquote>{words.who && <b>{plateOf(words.who, script!, words.id, save.dragon.name)}　</b>}{called(gentleText(words.text), save.dragon.name)}</blockquote>}
         {why && <p className="why">{gentleText(why)}</p>}
         <p><b>接下來：</b>{gentleText(next)}</p>
       </div>

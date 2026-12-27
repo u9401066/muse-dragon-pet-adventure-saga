@@ -232,7 +232,7 @@
     "b02": {
       "type": "line",
       "speaker": "gull-girl",
-      "text": "我們有三種吊法。小龍，你每一種都要拉，拉完要說累不累，不可以每次都說肚子餓！",
+      "text": "我們有三種吊法。{dragon}，你每一種都要拉，拉完要說累不累，不可以每次都說肚子餓！",
       "en": "We'll try three ways. Dragon, you have to pull every time and tell us how tired you are. And you can't just say \"hungry\"!",
       "listen": "tired",
       "next": "p01"

@@ -32,7 +32,7 @@ export function Hearts({ save, today, at, won, onAt, onEnter, onClose }: {
   onAt: (b: Breath | null) => void; onEnter: (b: Breath) => void; onClose: () => void;
 }) {
   if (at && won) return <section className="sheet hearts">
-    <div className="scroll gem"><Stone breath={at} /><h2>{heartOf(at).stone}</h2><p>它躺在你的掌心，一明一滅，和幼龍的呼吸一樣快。幼龍伸長脖子聞了聞，嚥了一口口水。</p><p className="soft">手上有 {save.dragon.hearts[at]} 顆。長大或換樣子的時候，牠會把心石吃掉。每道門睡一晚，就會再結出一顆。</p></div>
+    <div className="scroll gem"><Stone breath={at} /><h2>{heartOf(at).stone}</h2><p>它躺在你的掌心，一明一滅，和小龍的呼吸一樣快。小龍伸長脖子聞了聞，嚥了一口口水。</p><p className="soft">手上有 {save.dragon.hearts[at]} 顆。長大或換樣子的時候，牠會把心石吃掉。每道門睡一晚，就會再結出一顆。</p></div>
     <div className="row"><button type="button" className="quiet" onClick={() => onAt(null)}>看看別的門</button><button type="button" className="go" onClick={onClose}>回龍巢</button></div></section>;
   if (at) {
     const h = heartOf(at), t = trialOf(save, at), door = doorOf(save, at, today);
@@ -51,7 +51,7 @@ export function Hearts({ save, today, at, won, onAt, onEnter, onClose }: {
       <Purse hearts={save.dragon.hearts} />
       <ul className="doors">{BREATHS.map((b) => { const h = heartOf(b), { name, color, wakes } = BREATH[b], door = doorOf(save, b, today), t = trialOf(save, b);
         return <li key={b}><img className="gate" src={DOORS[b]} alt="" /><div><b style={{ color }}>{h.door}</b>
-          <span>{door === 'shut' ? `幼龍還沒記住${name}。去替${wakes}失名者找回名字，${name}練到 1 級，門就會開` : door === 'open' ? (t.layer ? `停在${DEPTH[t.layer]}` : t.won ? '又結出一顆新的心石' : '門開了一條縫') : WAIT[door]}</span></div>
+          <span>{door === 'shut' ? `小龍還沒記住${name}。去替${wakes}失名者找回名字，${name}練到 1 級，門就會開` : door === 'open' ? (t.layer ? `停在${DEPTH[t.layer]}` : t.won ? '又結出一顆新的心石' : '門開了一條縫') : WAIT[door]}</span></div>
           <button type="button" className="quiet" disabled={door === 'shut'} onClick={() => onAt(b)}>走近</button></li>; })}</ul>
       <p className="soft">每道門一天最多拿一顆。拿過的門，下次會再難一點。</p></div>
     <button type="button" className="go" onClick={onClose}>回龍巢</button></section>;

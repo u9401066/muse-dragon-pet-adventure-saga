@@ -267,7 +267,7 @@
     },
     "a07": {
       "type": "narration",
-      "text": "幼龍想幫他算，低頭數自己的爪子，可是數不出來。這時候，北邊的雲壓得很低，碼頭上的旗子一面接一面動了起來。北風快到了。外海沒有東西擋風，北風一來，大船就要開走。",
+      "text": "小龍想幫他算，低頭數自己的爪子，可是數不出來。這時候，北邊的雲壓得很低，碼頭上的旗子一面接一面動了起來。北風快到了。外海沒有東西擋風，北風一來，大船就要開走。",
       "en": "The little dragon counts, but it does not talk. Look at the flags. They are moving.",
       "next": "a08"
     },
@@ -428,7 +428,7 @@
     },
     "c04": {
       "type": "narration",
-      "text": "芬恩自己划船，划得又直又穩。划到一半，水面上露出一小截黑黑的石樁，他忽然不划了。小船在水上輕輕地轉。大家都看著他，連幼龍也不敢說話。",
+      "text": "芬恩自己划船，划得又直又穩。划到一半，水面上露出一小截黑黑的石樁，他忽然不划了。小船在水上輕輕地轉。大家都看著他，連小龍也不敢說話。",
       "en": "Finn rows. He sees the top of the post. He stops. The boat turns slowly.",
       "next": "c05"
     },
@@ -546,7 +546,7 @@
     },
     "d03": {
       "type": "narration",
-      "text": "可是十四的上面，還有線。十五，十六，十七……一道比一道高。幼龍從下面數上去，十四的上面，一共又多了十四道。",
+      "text": "可是十四的上面，還有線。十五，十六，十七……一道比一道高。小龍從下面數上去，十四的上面，一共又多了十四道。",
       "en": "But there are more lines. Fifteen, sixteen, seventeen. The dragon counts them. Fourteen more lines!",
       "next": "d04"
     },
@@ -1348,7 +1348,7 @@
     },
     "j01": {
       "type": "narration",
-      "text": "旅店裡，幼龍指著大船的船頭要你看。那盞提燈的提把上，綁著一條橘紅色的東西，在風裡飄。芬恩瞇起眼睛，看了半天才看出來。",
+      "text": "旅店裡，小龍指著大船的船頭要你看。那盞提燈的提把上，綁著一條橘紅色的東西，在風裡飄。芬恩瞇起眼睛，看了半天才看出來。",
       "en": "Look at the big ship. There is something orange on the lamp!",
       "next": "j02"
     },

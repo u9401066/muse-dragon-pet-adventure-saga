@@ -111,7 +111,7 @@
     "a21": {
       "type": "line",
       "speaker": "mona",
-      "text": "威廉。……露露。……老大。……小龍。……還有誰？",
+      "text": "威廉。……露露。……老大。……{dragon}。……還有誰？",
       "en": "William. Lulu. My big one. Little dragon. Who else?",
       "next": "a22"
     },

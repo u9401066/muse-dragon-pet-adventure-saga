@@ -17,7 +17,7 @@ Claude、Codex、Muse 是 AI 協作者。名字與致敬的話由作者在 2026-
 
 | 內容 | 來源 | 說明 |
 |---|---|---|
-| 英文配音（`assets/voice/`） | Muse 內建的文字轉語音工具 | **AI 生成語音，不是真人聲音。** 聲線：希爾薇 Lily、旁白 TruthTeller、湯瑪 hubert、蘿絲 paloma、小布 chip、幼龍 rumi（皆為 `avocado_v2`）。2026-12-25 由主人試聽選定並同意收入本專案。工具的使用條款網址待 Muse 補上 |
+| 英文配音（`assets/voice/`） | Muse 內建的文字轉語音工具 | **AI 生成語音，不是真人聲音。** 聲線：希爾薇 Lily、旁白 TruthTeller、湯瑪 hubert、蘿絲 paloma、小布 chip、小龍 rumi（皆為 `avocado_v2`）。2026-12-25 由主人試聽選定並同意收入本專案。工具的使用條款網址待 Muse 補上 |
 | 沒有錄音的英文台詞 | 玩家裝置內建的英文語音 | 只在播放時產生，不收進專案 |
 | 音樂與音效 | 本專案原創 | 由程式即時合成，沒有第三方素材，見 [`docs/audio.md`](docs/audio.md) |
 | 字型：正文 | 芫荽 Iansui（ButTaiwan） | SIL Open Font License 1.1；遊戲只收錄用到的字，以下各套相同 |

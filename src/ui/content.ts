@@ -1,4 +1,7 @@
 /** 內容載入：JSON 經 Zod 驗證後才進遊戲。地圖與物品一開始就在，劇本與題庫由 packs.ts 分包加入 */
+import { gentleText } from '../../assets/gentle/display.ts';
+import { beforeNaming, called, callOf, DRAGON } from '../engine/names.ts';
+import { memory } from './knight.ts';
 import { REGALIA, regaliaTrial } from '../engine/regalia.ts';
 import { chapters as listed, roadTales } from '../content/catalog.ts';
 import findJson from '../content/finds.json';
@@ -114,7 +117,7 @@ const heardLists = new Map<number, readonly HeardLine[]>();
 /** 句子的出處。劇本還沒下載，或那一格的英文改掉了，這一句就先不用 */
 const spokenAt = (l: HeardLine): { key: string; speaker: string; told: Told } | undefined => {
   const [id, node] = l.at.split('/') as [string, string], s = byId.get(id) ?? toScript(id), n = s?.nodes[node];
-  return s && (n?.type === 'line' || n?.type === 'narration') && alive(l, n.en) ? { key: l.at, speaker: n.type === 'line' ? n.speaker : 'narrator', told: { who: n.type === 'line' ? nameOf(n.speaker, s.cast) : null, title: s.title } } : undefined;
+  return s && (n?.type === 'line' || n?.type === 'narration') && alive(l, n.en) ? { key: l.at, speaker: n.type === 'line' ? n.speaker : 'narrator', told: { who: n.type === 'line' ? plateOf(n.speaker, s, node) : null, title: s.title } } : undefined;
 };
 /** 讀過的劇本裡的句子變成的英語題，每個難度各 each 題；還沒讀過任何劇本就是空的 */
 export const heardQuestions = (grade: number, story: Read, each: number): Question[] =>
@@ -253,9 +256,12 @@ export const hardQuestions = (grade: number | ((s: Subject) => number), seen: Re
     .sort((a, b) => a.order - b.order).slice(0, 8).map(entry => entry.q));
 };
 
-const NAMES: Record<string, string> = { thomas: '湯瑪', sylvie: '希爾薇', dragon: '幼龍', glenn: '葛蘭', bart: '巴特', finn: '芬恩', clerk: '燭匠', rose: '蘿絲', boy: '小布', mira: '米菈' };
+const NAMES: Record<string, string> = { thomas: '湯瑪', sylvie: '希爾薇', dragon: '小龍', glenn: '葛蘭', bart: '巴特', finn: '芬恩', clerk: '燭匠', rose: '蘿絲', boy: '小布', mira: '米菈' };
 /** 通用小人在每份劇本裡是不同的人，要帶那份劇本的 cast 才叫得對名字 */
 export const nameOf = (speaker: string, cast?: Readonly<Record<string, string | undefined>>): string => cast?.[speaker] ?? NAMES[speaker] ?? speaker;
+/** 說話的人的名牌。小龍用孩子取的名字，照原樣印；cast 另外寫了名字的照 cast（尾聲的「龍」） */
+export const plateOf = (speaker: string, story?: Script | undefined, node?: string, dragon: string = memory.dragon): string =>
+  speaker === 'dragon' && (story?.cast?.dragon ?? DRAGON) === DRAGON ? (story && node && beforeNaming(story.nodes).has(node) ? DRAGON : callOf(dragon)) : gentleText(nameOf(speaker, story?.cast));
 
 interface Entry { subject: Subject; difficulty: Difficulty; answer: number; /** 所屬單元 */ unit?: string; /** 補對以後，隔幾天會再遇到 */ again?: boolean; prompt: string; right: string; explanation: string; /** 閱讀題的層次 */ level?: ReadingLevel; /** 聽寫題的答案 */ word?: string; /** 動手題判定對錯 */ judge?: (text: string) => boolean }
 const index = new Map<string, Entry>();
@@ -275,11 +281,11 @@ const indexReading = (r: Reading) => { for (const q of r.questions)
 /** 聽寫字：一份劇本裡標了 listen 的句子 */
 export interface Heard { id: string; key: string; speaker: string; /** 說話的人；旁白為 null */ who: string | null; en: string; word: string; zh: string }
 export const heardIn = (script: Script): Heard[] => Object.entries(script.nodes).flatMap(([node, n]) =>
-  ((n.type === 'line' || n.type === 'narration') && n.en && n.listen ? [{ id: `listen:${script.id}/${node}`, key: `${script.id}/${node}`, speaker: n.type === 'line' ? n.speaker : 'narrator', who: n.type === 'line' ? nameOf(n.speaker, script.cast) : null, en: n.en, word: n.listen, zh: n.text }] : []));
+  ((n.type === 'line' || n.type === 'narration') && n.en && n.listen ? [{ id: `listen:${script.id}/${node}`, key: `${script.id}/${node}`, speaker: n.type === 'line' ? n.speaker : 'narrator', who: n.type === 'line' ? plateOf(n.speaker, script, node) : null, en: n.en, word: n.listen, zh: n.text }] : []));
 /** 把聽寫字換成底線 */
 export const gap = (en: string, word: string): string => en.replace(new RegExp(`\\b${word}\\b`, 'i'), '＿＿＿');
 const indexHeard = (s: StoryChapter | Quest | RoadTale) => { for (const h of heardIn(scriptOf(scriptId(s))))
-  index.set(h.id, { subject: 'english', difficulty: 1, answer: -1, word: h.word, prompt: `聽寫：${gap(h.en, h.word)}`, right: h.word, explanation: h.zh }); };
+  index.set(h.id, { subject: 'english', difficulty: 1, answer: -1, word: h.word, prompt: `聽寫：${gap(h.en, h.word)}`, right: h.word, get explanation() { return called(h.zh, memory.dragon); } }); };
 /** 加入一包內容。先整包驗證，通過才放進去，壞掉的包不會留下半套 */
 export function addPack(raw: Pack): void {
   const s = raw.stories.map((e) => storyChapterSchema.parse(e)).filter((e) => e.status === 'published' && !stories.some((o) => o.chapterId === e.chapterId));

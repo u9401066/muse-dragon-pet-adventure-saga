@@ -551,7 +551,7 @@ const zoneObjectSchema = z.object({
   forge: z.boolean().optional(),
   /** 箱子裡的東西，只能拿一次 */
   loot: z.object({ coins: z.number().int().positive().optional(), items: z.array(z.string()).optional() }).optional(),
-  /** 只給 chest：埋在地下，看不見也不擋路；幼龍靠近時會聞到，挖開才出現 */
+  /** 只給 chest：埋在地下，看不見也不擋路；小龍靠近時會聞到，挖開才出現 */
   buried: z.boolean().optional(),
   /** 建築的門：at 是建築最下排的一格，to 是 rooms 裡的 id，label 是按鈕文字；needs（done:…）沒達成前門打不開，只能讀 talk */
   door: z.object({ at: pointSchema, to: z.string().min(1), label: z.string().min(1).optional(), needs: z.string().regex(/^done:/).optional() }).optional(),
@@ -586,7 +586,7 @@ export const zoneSchema = z
     id: z.string().min(1),
     name: z.string().min(1),
     grade: gradeSchema,
-    /** 故事開始的地方：不受白蝕影響，排在旅程最前面；劇情走完以前還沒有幼龍 */
+    /** 故事開始的地方：不受白蝕影響，排在旅程最前面；劇情走完以前還沒有小龍 */
     home: z.boolean().optional(),
     term: z.enum(['first', 'winter', 'second', 'summer']),
     /** 同一季有兩個以上的地方時，先去哪一個；小的在前，不寫就照檔名 */
@@ -870,7 +870,7 @@ export const itemSchema = z.discriminatedUnion('kind', [
   z.object({ ...itemBase, kind: z.literal('material'), from: z.enum(['stone', 'paper', 'sea', 'wild', 'relic', 'found']) }),
   /** 見聞：沒有能力，值得一讀的小東西。story 為 60–200 字 */
   z.object({ ...itemBase, kind: z.literal('keepsake'), story: z.string().min(40).max(240) }),
-  /** 裝備：cape、bell、crest 給幼龍，其餘給希爾薇 */
+  /** 裝備：cape、bell、crest 給小龍，其餘給希爾薇 */
   z.object({ ...itemBase, kind: z.literal('gear'), slot: slotSchema, /** 屬於哪一套（sets.json） */ set: z.string().optional(), perk: perkSchema, curse: curseSchema.optional() }),
 ]);
 export const itemFileSchema = z.object({ items: z.array(itemSchema).min(1) })
@@ -949,11 +949,11 @@ const ponderPageSchema = z.object({
   /** 有這個旗標才用這一頁。最後一頁不寫，留給沒有旗標的人與舊存檔 */
   if: z.string().min(1).optional(),
   title: z.string().min(4).max(16),
-  /** 一句問題，問號結尾。幼龍不在身邊時，頁面上就只寫這一句 */
+  /** 一句問題，問號結尾。小龍不在身邊時，頁面上就只寫這一句 */
   ask: z.string().min(8).max(30),
   /** 故事裡的一個具體細節，只寫這一邊真的發生過的事 */
   detail: z.string().min(60).max(200),
-  /** 幼龍自己想不通的地方 */
+  /** 小龍自己想不通的地方 */
   dragon: z.string().min(30).max(140),
   views: z.array(z.object({ who: z.string().min(1).max(6), text: z.string().min(30).max(140) }).strict()).length(2).refine(([a, b]) => a!.who !== b!.who, '要兩個不同的人'),
   /** 不能留給孩子自己猜的安全知識，寫清楚 */

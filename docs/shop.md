@@ -30,7 +30,7 @@
 
 ```json
 { "id": "star-berry", "name": "星莓", "kind": "food", "price": 8,
-  "text": "銀脊山腳的野莓，夜裡會微微發亮。幼龍最喜歡的點心。",
+  "text": "銀脊山腳的野莓，夜裡會微微發亮。小龍最喜歡的點心。",
   "art": "items/item-star-berry.webp", "effect": { "hunger": 35, "mood": 5 } }
 ```
 

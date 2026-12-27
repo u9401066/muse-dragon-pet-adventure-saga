@@ -43,7 +43,7 @@
     },
     "a04": {
       "type": "narration",
-      "text": "大家聽見木梆，都跑過來幫忙。船長莫伊拉指著人，一個一個數。你是 “One.” 希爾薇是 “Two.” 幼龍是 “Three.” 數到第十個人，她停下來。“Ten hands. Good!”",
+      "text": "大家聽見木梆，都跑過來幫忙。船長莫伊拉指著人，一個一個數。你是 “One.” 希爾薇是 “Two.” 小龍是 “Three.” 數到第十個人，她停下來。“Ten hands. Good!”",
       "en": "Many people run to the boat. The captain counts. One, two, three. She counts to ten. Good!",
       "listen": "counts",
       "next": "a05"
@@ -73,7 +73,7 @@
     },
     "a08": {
       "type": "narration",
-      "text": "“Pull!” 大家一起拉，休息一下，“Pull!” 再一起拉。腳都陷進沙子裡了。幼龍咬住繩子的尾巴，用力得臉都皺起來。拉了好久，網子上來了，裡面有好多好多魚！",
+      "text": "“Pull!” 大家一起拉，休息一下，“Pull!” 再一起拉。腳都陷進沙子裡了。小龍咬住繩子的尾巴，用力得臉都皺起來。拉了好久，網子上來了，裡面有好多好多魚！",
       "en": "\"Pull!\" Stop. \"Pull!\" Then the net comes up. So many fish!",
       "listen": "pull",
       "next": "a08b"
@@ -224,7 +224,7 @@
     },
     "b03": {
       "type": "narration",
-      "text": "幼龍聽了，馬上往後一坐，把四隻腳全部舉得高高的。「那我有四隻，我要拿十二條！」",
+      "text": "小龍聽了，馬上往後一坐，把四隻腳全部舉得高高的。「那我有四隻，我要拿十二條！」",
       "en": "The dragon sits down. It puts up four feet. \"Then I have twelve fish!\" it says.",
       "listen": "feet",
       "next": "b04"
@@ -331,7 +331,7 @@
     },
     "b08b": {
       "type": "narration",
-      "text": "你們在沙灘上等。幼龍數自己的魚：“One for me, one for me, and one for me.” 牠想起賣鍋人家裡有六個人，就把第三條推出去，推到他留下的鍋子旁邊。",
+      "text": "你們在沙灘上等。小龍數自己的魚：“One for me, one for me, and one for me.” 牠想起賣鍋人家裡有六個人，就把第三條推出去，推到他留下的鍋子旁邊。",
       "en": "The dragon has three fish. \"One for me, one for me, and one for me,\" it says. Then it puts one fish next to the pots.",
       "listen": "next",
       "next": "b09"

@@ -1,4 +1,4 @@
-/** 幼龍成長：等級、進化條件（SPEC §2.2）。公式的單一來源，純函式 */
+/** 小龍成長：等級、進化條件（SPEC §2.2）。公式的單一來源，純函式 */
 import { lamps } from '../content/catalog.ts';
 import { STAGE_LEVEL } from './battle.ts';
 import type { Essence, DragonStage, SaveData, Subject } from '../save/types.ts';

@@ -464,7 +464,7 @@
     },
     "v02": {
       "type": "narration",
-      "text": "你們不是鎮上的人，不能投，只能坐在旁邊等。幼龍跟著叮、叮的聲音數，數到二十三，葛羅打了一個大噴嚏，牠只好從頭再數一次。",
+      "text": "你們不是鎮上的人，不能投，只能坐在旁邊等。小龍跟著叮、叮的聲音數，數到二十三，葛羅打了一個大噴嚏，牠只好從頭再數一次。",
       "en": "You are not from this town, so you cannot vote. The little dragon counts the dings. At twenty-three, Garo sneezes. It has to start again.",
       "next": "v03"
     },
@@ -484,7 +484,7 @@
     },
     "v05": {
       "type": "narration",
-      "text": "你把手拿開，在幼龍耳邊說了一句話。牠聽完，也趕快轉過頭去看雨。",
+      "text": "你把手拿開，在小龍耳邊說了一句話。牠聽完，也趕快轉過頭去看雨。",
       "en": "You take your hand off its mouth. You tell it something, very softly. Now the dragon looks at the rain, too.",
       "next": "e01"
     },
@@ -510,7 +510,7 @@
     "e03a": {
       "type": "line",
       "speaker": "dragon",
-      "text": "那我分到什麼？……「幼龍，負責不要咬掃帚。」這個工作好難喔。",
+      "text": "那我分到什麼？……「小龍，負責不要咬掃帚。」這個工作好難喔。",
       "en": "What is my job? \"Dragon: do not bite the broom.\" That is so hard!",
       "next": "e03b"
     },
@@ -623,7 +623,7 @@
     },
     "g07": {
       "type": "narration",
-      "text": "你寫了學舍，寫了波頓的手，也寫了狗龍。幼龍靠過來看，叫你把「狗」字擦掉。你說，用墨水寫的，擦不掉。",
+      "text": "你寫了學舍，寫了波頓的手，也寫了狗龍。小龍靠過來看，叫你把「狗」字擦掉。你說，用墨水寫的，擦不掉。",
       "en": "You write about the school. You write about Boton's hand. You write \"dog dragon,\" too. The dragon wants you to clean it. \"It is ink,\" you say.",
       "next": "end"
     },
@@ -637,7 +637,7 @@
       "type": "ending",
       "endingId": "both-hands-out",
       "title": "學舍不關了，波頓也說了實話",
-      "entry": "鎮長波頓練習講話，一直捏口袋裡的東西。幼龍問是不是糖果，他說天氣真不錯，外面明明下著大雨。晚上開會，他把手張開，是一粒黑麥。十四年前雪崩，他投了不要開門，也沒問孩子怎麼想。這一次，他聽完了孩子的信。散會以後，他把黑麥放進陶罐，叮。媽媽的信也到了。",
+      "entry": "鎮長波頓練習講話，一直捏口袋裡的東西。小龍問是不是糖果，他說天氣真不錯，外面明明下著大雨。晚上開會，他把手張開，是一粒黑麥。十四年前雪崩，他投了不要開門，也沒問孩子怎麼想。這一次，他聽完了孩子的信。散會以後，他把黑麥放進陶罐，叮。媽媽的信也到了。",
       "rewards": [
         {
           "kind": "coins",

@@ -16,6 +16,7 @@ import { questionsFor } from '../../../src/ui/content.ts';
 import { bankOf, nearGrades, needPacks } from '../../../src/ui/packs.ts';
 import type { World } from '../../../src/ui/world/index.ts';
 import { Challenge } from './Challenge.tsx';
+import { callOf } from '../../../src/engine/names.ts';
 import type { Encounter } from './road.ts';
 
 /** 路上遇到的是殘影：勝負沒有獎勵，也不耗道具；答題照平常算經驗、記進手札。 */
@@ -60,7 +61,7 @@ export function RoadEncounter({ encounter, world, height, team, save, onAnswer, 
     }
   };
 
-  if (deck) return <BattlePanel key={run} road growth={{ name: save.dragon.name || '幼龍', xp: save.dragon.xp }} foe={foe} world={world} team={team} grade={save.player.grade} time={save.settings.time}
+  if (deck) return <BattlePanel key={run} road growth={{ name: callOf(save.dragon.name), xp: save.dragon.xp }} foe={foe} world={world} team={team} grade={save.player.grade} time={save.settings.time}
     start={FRESH} friend={false} deck={() => deck} seen={save.progress.seen} wrong={[]} tools={{ hint: 0, heal: 0 }}
     onUse={() => false} onAnswer={onAnswer} onWin={onWin} onEnd={(won) => { world.endBattle(); onLeave(!won); }}
     onQuit={(again) => { if (again) return void begin(); world.endBattle(); onLeave(); }} />;

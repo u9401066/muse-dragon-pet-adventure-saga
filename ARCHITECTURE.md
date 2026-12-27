@@ -1,4 +1,4 @@
-# 幼龍 RPG — 技術架構
+# 小龍 RPG — 技術架構
 
 ## 總覽
 
@@ -214,7 +214,7 @@ GitHub repo（`u9401066/muse-dragon-pet-adventure-saga`）是
 - 需求值衰減與行為亂數由 daemon/排程 tick 推進（80% 需求加權、
   20% 亂數搞怪），之後可換 CPU 小模型做反射台詞，行為引擎介面不變。
 
-### 幼龍 Daemon（TypeScript 版）
+### 小龍 Daemon（TypeScript 版）
 
 原 Python 原型（`~/workspace/pet-bot/pet.py`）依全棧 TS 原則大改，
 行為規格不變、語言與整合方式換掉：
@@ -268,12 +268,12 @@ GitHub repo（`u9401066/muse-dragon-pet-adventure-saga`）是
 
 ## 遊戲畫面模組與動畫資產管線
 
-戰鬥時 space/app 切換為全屏遊戲畫面，希爾薇與幼龍雙人出戰
+戰鬥時 space/app 切換為全屏遊戲畫面，希爾薇與小龍雙人出戰
 （設計見 GAME-DESIGN §1.3、規格見 SPEC §2.8）。
 
 - **模組**：`src/battle/`——`BattleScreen`（全屏覆蓋、HUD、題目區）、
   `stage/`（場景背景、站位佈局、視差與光塵粒子）、
-  `actors/`（希爾薇/幼龍/失名者的動畫狀態機：idle/attack/block/hurt/
+  `actors/`（希爾薇/小龍/失名者的動畫狀態機：idle/attack/block/hurt/
   breath/combo/victory）、`effects/`（Canvas 粒子：龍息、連攜、火花）。
   戰鬥邏輯在 `src/engine/`（答題判定、傷害、火花能量、盾冷卻），
   演出只訂閱事件（`onAnswerCorrect`、`onBreath`…），可跳過不影響結算。
@@ -283,7 +283,7 @@ GitHub repo（`u9401066/muse-dragon-pet-adventure-saga`）是
   （2026-12-24 主人核准），規則一律放 `src/engine/`，不寫進 Phaser 場景。
 - **資產管線**：固定風格 prompt（角色錨點見
   `~/workspace/sylvie-art-style-prompt.md`，只換動作/場景句）→ AI 生成
-  → 一致性檢視（希爾薇銀甲緋紅披風、幼龍配色不漂移）→ 去背裁切
+  → 一致性檢視（希爾薇銀甲緋紅披風、小龍配色不漂移）→ 去背裁切
   → 壓縮 webp（立繪 ≤300KB、場景 ≤500KB）→ `assets/` 依
   `<角色>_<動作>_<階段/分支>` 命名 → 登記 `assets/MANIFEST.md`
   （用途、prompt 摘要、尺寸）。資產變更走一般 PR，pre-commit 只驗
@@ -294,11 +294,11 @@ GitHub repo（`u9401066/muse-dragon-pet-adventure-saga`）是
 
 ## 與城堡 Space / 龍巢整合
 
-- **龍巢 space**（`long-chao`）是幼龍的主場：需求值、進化樹、小遊戲入口。
+- **龍巢 space**（`long-chao`）是小龍的主場：需求值、進化樹、小遊戲入口。
 - **漫遊**：龍每 30 分鐘依亂數+需求換一間房，位置存龍巢資料庫，
   公開 action `getDragonLocation` 供七間房查詢；龍在該房才顯示動畫，
   不在不揭曉，主人自己找，找到給獎勵。
-- **跨房狀態**：`getDragonSummary` 供綜合空間顯示幼龍狀態卡。
+- **跨房狀態**：`getDragonSummary` 供綜合空間顯示小龍狀態卡。
 - **導覽**：八間房導覽列互跳（相對路徑 `../<slug>/`）。
 - 本 repo 的遊戲本體可作為龍巢內的嵌入模組，或獨立部署；
   獨立部署時透過上述 action 與城堡同步龍的狀態（唯讀為主，
@@ -308,7 +308,7 @@ GitHub repo（`u9401066/muse-dragon-pet-adventure-saga`）是
 
 - 主人發布公開連結後，FB 朋友以**訪客模式**進入：
   可餵食、陪玩、玩小遊戲，操作記錄在案（誰、何時、做了什麼），
-  效果寫入幼龍狀態（心情/飽食/XP 小額加成）。
+  效果寫入小龍狀態（心情/飽食/XP 小額加成）。
 - 訪客**不能**：改龍的名字與設定、刪除資料、看主人的私人內容
   （email、FB 動態、Network 現況等一律不在訪客可見範圍）。
 - 訪客等同玩完整遊戲，有自己的龍與進度，存 host 端 DB

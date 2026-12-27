@@ -56,7 +56,7 @@
 | 糜 | muâi | 粥、稀飯 | 腔調差異：bê；又唸：muê | 生病、天冷、老人家的早餐 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/12244/) |
 | 早頓 | tsá-tǹg | 早餐 | 俗唸：tsái-tǹg | 出發前 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/2549/) |
 | 暗頓 | àm-tǹg | 晚餐 | — | 傍晚回到家 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/9619/) |
-| 枵 | iau | 肚子餓 | — | 幼龍討東西吃、趕路趕太久 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/5062/) |
+| 枵 | iau | 肚子餓 | — | 小龍討東西吃、趕路趕太久 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/5062/) |
 
 ### 天氣與時間
 
@@ -127,7 +127,7 @@
 
 | 漢字 | 臺羅 | 華語意思 | 另一種說法 | 適合的場面 | 辭典 |
 |---|---|---|---|---|---|
-| 免驚 | bián-kiann | 不要怕 | — | 黑暗裡、安慰幼龍 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/2944/) |
+| 免驚 | bián-kiann | 不要怕 | — | 黑暗裡、安慰小龍 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/2944/) |
 | 毋通 | m̄-thang | 不要、不可以（好好勸人的口氣） | — | 勸阻、提醒危險 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/1060/) |
 | 無要緊 | bô iàu-kín | 沒關係 | 合音：bua̋-kín | 別人道歉以後 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/8623/) |
 | 寬寬仔 | khuann-khuann-á | 慢慢地、不用急 | — | 走夜路、學新東西 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/11045/) |
@@ -175,7 +175,7 @@
 | 燈火 | ting-hué | 燈光；油燈的火 | 腔調差異：ting-hé | 夜裡認路、遠方有人在 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/11782/) |
 | 鼓仔燈 | kóo-á-ting | 燈籠 | — | 節日、夜裡接人 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/10359/) |
 | 點 | tiám | 點火、點亮；也用來數一點、兩點 | — | 傍晚點燈 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/12451/) |
-| 歕 | pûn | 用嘴吹 | — | 吹蠟燭、吹笛子、幼龍吐氣 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/11737/) |
+| 歕 | pûn | 用嘴吹 | — | 吹蠟燭、吹笛子、小龍吐氣 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/11737/) |
 | 化 | hua | 火或燈熄滅 | — | 燈滅了、守燈的人著急 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/771/) |
 | 光 | kng | 亮、光 | — | 燈點起來、天亮 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/2054/) |
 
@@ -191,7 +191,7 @@
 | 白翎鷥 | pe̍h-līng-si | 白鷺鷥 | — | 河邊、田裡 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/1949/) |
 | 暗光鳥 | àm-kong-tsiáu | 夜鷺，晚上才出來活動的水鳥 | — | 夜裡的渡口、熬夜的人 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/9585/) |
 | 火金蛄 | hué-kim-koo | 螢火蟲 | 腔調差異：hé-kim-koo | 夏天夜裡、小小的光 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/1247/) |
-| 龍 | lîng | 龍 | — | 幼龍、故事與歌 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/12091/) |
+| 龍 | lîng | 龍 | — | 小龍、故事與歌 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/12091/) |
 
 ## 二、短句
 
@@ -235,7 +235,7 @@
 | 共名寫落來。 | Kā miâ siá--lo̍h-lâi. | 把名字寫下來。 | [共](https://sutian.moe.edu.tw/zh-hant/su/2099/)、[名](https://sutian.moe.edu.tw/zh-hant/su/2117/)、[寫](https://sutian.moe.edu.tw/zh-hant/su/11005/)、[落來](https://sutian.moe.edu.tw/zh-hant/su/9912/) | 補頁、登記 | — |
 | 我唸，你寫。 | Guá liām, lí siá. | 我念，你寫。 | [我](https://sutian.moe.edu.tw/zh-hant/su/3139/)、[唸](https://sutian.moe.edu.tw/zh-hant/su/7016/)、[你](https://sutian.moe.edu.tw/zh-hant/su/2868/)、[寫](https://sutian.moe.edu.tw/zh-hant/su/11005/) | 老人說、孩子記 | — |
 | 恬恬聽。 | Tiām-tiām thiann. | 安靜聽。 | [恬恬](https://sutian.moe.edu.tw/zh-hant/su/4942/)、[聽](https://sutian.moe.edu.tw/zh-hant/su/13225/) | 聽風、聽遠方的聲音 | — |
-| 莫哭，我陪你。 | Mài khàu, guá puê--lí. | 不要哭，我陪你。 | [莫](https://sutian.moe.edu.tw/zh-hant/su/7813/)、[哭](https://sutian.moe.edu.tw/zh-hant/su/5796/)、[我](https://sutian.moe.edu.tw/zh-hant/su/3139/)、[陪](https://sutian.moe.edu.tw/zh-hant/su/8007/)、[你](https://sutian.moe.edu.tw/zh-hant/su/2868/) | 安慰幼龍或孩子 | 待母語者確認：句尾的「你」是否讀輕聲 |
+| 莫哭，我陪你。 | Mài khàu, guá puê--lí. | 不要哭，我陪你。 | [莫](https://sutian.moe.edu.tw/zh-hant/su/7813/)、[哭](https://sutian.moe.edu.tw/zh-hant/su/5796/)、[我](https://sutian.moe.edu.tw/zh-hant/su/3139/)、[陪](https://sutian.moe.edu.tw/zh-hant/su/8007/)、[你](https://sutian.moe.edu.tw/zh-hant/su/2868/) | 安慰小龍或孩子 | 待母語者確認：句尾的「你」是否讀輕聲 |
 | 無要緊，閣試一擺。 | Bô iàu-kín, koh tshì tsi̍t pái. | 沒關係，再試一次。 | [無要緊](https://sutian.moe.edu.tw/zh-hant/su/8623/)、[閣](https://sutian.moe.edu.tw/zh-hant/su/10907/)、[試](https://sutian.moe.edu.tw/zh-hant/su/10000/)、[一](https://sutian.moe.edu.tw/zh-hant/su/1/)、[擺](https://sutian.moe.edu.tw/zh-hant/su/12482/) | 失敗以後 | 待母語者確認：「閣試一擺」在辭典裡沒有例句可以對照 |
 | 多謝你陪我。 | To-siā lí puê--guá. | 謝謝你陪我。 | [多謝](https://sutian.moe.edu.tw/zh-hant/su/2415/)、[你](https://sutian.moe.edu.tw/zh-hant/su/2868/)、[陪](https://sutian.moe.edu.tw/zh-hant/su/8007/)、[我](https://sutian.moe.edu.tw/zh-hant/su/3139/) | 旅程中途、結局 | 待母語者確認：句尾的「我」是否讀輕聲 |
 | 歹勢，我來晏矣。 | Pháinn-sè, guá lâi uànn--ah. | 對不起，我來晚了。 | [歹勢](https://sutian.moe.edu.tw/zh-hant/su/1093/)、[我](https://sutian.moe.edu.tw/zh-hant/su/3139/)、[來](https://sutian.moe.edu.tw/zh-hant/su/3529/)、[晏](https://sutian.moe.edu.tw/zh-hant/su/6075/)、[矣](https://sutian.moe.edu.tw/zh-hant/su/3336/) | 遲到、來晚一步 | 待母語者確認：「來晏」是否自然，或是要改用別的說法 |
@@ -255,7 +255,7 @@
 | 誠意食水甜。 | Sîng-ì tsia̍h tsuí tinn. | 真心請人喝水，水也是甜的 | 窮人家招待旅人 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/27174/) |
 | 講一个影，生一个囝。 | Kóng tsi̍t ê iánn, senn tsi̍t ê kiánn. | 看見一個影子，傳到後來變成生了一個孩子：話愈傳愈離譜 | 查謠言、分辨消息可不可靠 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/27213/) |
 | 離鄉，無離腔。 | Lī hiunn, bô lī khiunn. | 人離開了家鄉，說話的腔調還跟著 | 「渡口話」的線索、認出同鄉 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/27224/) |
-| 會跋才會大。 | Ē pua̍h tsiah ē tuā. | 跌倒過，才會長大 | 幼龍學飛、挑戰失敗以後 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/27166/) |
+| 會跋才會大。 | Ē pua̍h tsiah ē tuā. | 跌倒過，才會長大 | 小龍學飛、挑戰失敗以後 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/27166/) |
 | 西北雨，落袂過車路。 | Sai-pak-hōo, lo̍h bē kuè tshia-lōo. | 夏天的陣雨範圍很小，常常路的這邊下、那邊不下 | 自然小知識、躲雨 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/27019/) |
 | 千金買厝，萬金買厝邊。 | Tshian-kim bé tshù, bān kim bé tshù-pinn. | 房子買得到，好鄰居更難得 | 鄰居互相幫忙、村子修橋 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/26923/) |
 | 有樣看樣，無樣家己想。 | Ū iūnn khuànn-iūnn, bô iūnn ka-kī siūnn. | 有榜樣就照著學，沒有榜樣就自己動腦筋 | 解謎、做新的工具 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/27009/) |

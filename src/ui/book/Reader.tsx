@@ -9,7 +9,7 @@ import { gentle } from '../../../assets/gentle/mode.ts';
 import { gentleName, gentleText } from '../../../assets/gentle/display.ts';
 import type { SaveData } from '../../save/types.ts';
 import { taleArt } from '../art.ts';
-import { foeById, nameOf, scriptOf, type Script } from '../content.ts';
+import { foeById, plateOf, scriptOf, type Script } from '../content.ts';
 import { SIZES } from '../desk.ts';
 import { GAME } from '../game.ts';
 import { needPacks } from '../packs.ts';
@@ -30,7 +30,7 @@ function Bit({ p, story, names }: { p: Para; story: Script; names: { name: strin
   const text = 'text' in p ? named(show(p.text), names) : '';
   switch (p.kind) {
     case 'tells': return <p className={text.includes('\n') ? 'verse' : undefined}>{text}</p>;
-    case 'says': return <p className="says">{!p.on && <b>{show(nameOf(p.who, story.cast))}</b>}{quoted(text)}</p>;
+    case 'says': return <p className="says">{!p.on && <b>{plateOf(p.who, story, p.id, names.dragon)}</b>}{quoted(text)}</p>;
     case 'you': return <p className="says you"><b>你</b>{text}</p>;
     case 'did': return <p className="did">——{text}</p>;
     case 'tale': return <article className="told"><h3>{show(p.title)}</h3>{paras(text)}</article>;
@@ -49,10 +49,10 @@ function Bit({ p, story, names }: { p: Para; story: Script; names: { name: strin
 
 /** 校對用：岔路口其他的選項，與這一篇裡沒走到的段落 */
 const options = (n: StoryNode | undefined, taken: string): string[] => (n?.type === 'choice' ? n.options.filter((o) => o.text !== taken).map((o) => `${o.text} → ${o.next}`) : []);
-function Unseen({ story, seen }: { story: Script; seen: ReadonlySet<string> }) {
+function Unseen({ story, seen, names }: { story: Script; seen: ReadonlySet<string>; names: { name: string; dragon: string } }) {
   const rest = Object.entries(story.nodes).filter(([id, n]) => !seen.has(id) && n.type !== 'branch');
   return rest.length > 0 && <details className="unseen"><summary>這條路沒有走到的 {rest.length} 段</summary>
-    {rest.map(([id, n]) => <p key={id}><code>{id}</code>{n.type === 'line' ? `${nameOf(n.speaker, story.cast)}：` : ''}{'text' in n ? n.text : 'prompt' in n ? n.prompt : 'title' in n ? n.title : n.type}</p>)}</details>;
+    {rest.map(([id, n]) => <p key={id}><code>{id}</code>{n.type === 'line' ? `${plateOf(n.speaker, story, id, names.dragon)}：` : ''}{'text' in n ? named(n.text, names) : 'prompt' in n ? n.prompt : 'title' in n ? n.title : n.type}</p>)}</details>;
 }
 
 function Page({ leaf, mine, names, proof }: { leaf: Leaf; mine: SaveData['progress']['story'][string] | undefined; names: { name: string; dragon: string }; proof: boolean }) {
@@ -72,7 +72,7 @@ function Page({ leaf, mine, names, proof }: { leaf: Leaf; mine: SaveData['progre
         <Bit p={p} story={story} names={names} />
         {proof && (p.kind === 'you' || p.kind === 'did') && options(story.nodes[p.id], p.text).map((o) => <p key={o} className="other">也可以：{o}</p>)}</Fragment>;
     })}
-    {proof && <Unseen story={story} seen={seen} />}</>;
+    {proof && <Unseen story={story} seen={seen} names={names} />}</>;
 }
 
 function Contents({ at, side, onSide, onOpen }: { at: string | null; side: boolean; onSide: (side: boolean) => void; onOpen: (id: string) => void }) {
@@ -99,7 +99,7 @@ export default function Reader({ save, onClose }: { save: SaveData | null; onClo
   const box = useRef<HTMLDivElement>(null), spotNow = useRef(spot);
   const go = (next: Partial<Place>) => { spotNow.current = { ...spotNow.current, ...next }; keepPlace(spotNow.current); move(spotNow.current); };
   const now = open && spot.at ? spotOf(spot.at) : undefined, line = now ? LINES[now.side ? 1 : 0]! : [], i = now ? line.indexOf(now) : -1;
-  const names = { name: save?.player.name || UNNAMED.player, dragon: save?.dragon.name || UNNAMED.dragon };
+  const names = { name: save?.player.name || UNNAMED.player, dragon: save?.dragon.name ?? '' };
   const turn = (id: string) => { setState('wait'); setOpen(true); setSide(!!spotOf(id)?.side); go(id === spotNow.current.at ? {} : { at: id, down: 0 }); };
 
   useEffect(() => {

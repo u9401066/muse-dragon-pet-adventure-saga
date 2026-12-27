@@ -161,13 +161,13 @@
     },
     "a09": {
       "type": "narration",
-      "text": "幼龍站在隊伍後面，等得肚子餓了，打開牠的餅乾袋，拿出一塊，掰成兩半。啪。",
+      "text": "小龍站在隊伍後面，等得肚子餓了，打開牠的餅乾袋，拿出一塊，掰成兩半。啪。",
       "en": "The dragon is hungry. It has a biscuit in its bag. Snap!",
       "next": "a10"
     },
     "a10": {
       "type": "narration",
-      "text": "驢子的兩隻耳朵一起轉過來，直直地對著幼龍。",
+      "text": "驢子的兩隻耳朵一起轉過來，直直地對著小龍。",
       "en": "Two long ears turn to the dragon.",
       "listen": "ears",
       "next": "a11"
@@ -181,7 +181,7 @@
           "next": "a12a"
         },
         {
-          "text": "牠喜歡幼龍，討厭丹尼",
+          "text": "牠喜歡小龍，討厭丹尼",
           "next": "a12b"
         },
         {
@@ -206,7 +206,7 @@
     },
     "a12c": {
       "type": "narration",
-      "text": "幼龍又掰了一次。啪。兩隻耳朵又轉過來。再掰一次，再轉一次。連續三次，就不是剛好了。丹尼摸摸鼻子說：「好吧，牠聽得見。」",
+      "text": "小龍又掰了一次。啪。兩隻耳朵又轉過來。再掰一次，再轉一次。連續三次，就不是剛好了。丹尼摸摸鼻子說：「好吧，牠聽得見。」",
       "en": "Snap! The ears turn. Snap! They turn again. One, two, three times! It can hear.",
       "next": "a13"
     },
@@ -242,13 +242,13 @@
     },
     "a17": {
       "type": "narration",
-      "text": "幼龍很大方，把半塊餅乾放進男孩手裡。男孩搖搖頭，指著驢子，又說：“Biscuit!” 幼龍恍然大悟：「喔，是驢子要吃！」牠把另外半塊餵給驢子。驢子吃完了，還是不走。",
+      "text": "小龍很大方，把半塊餅乾放進男孩手裡。男孩搖搖頭，指著驢子，又說：“Biscuit!” 小龍恍然大悟：「喔，是驢子要吃！」牠把另外半塊餵給驢子。驢子吃完了，還是不走。",
       "en": "The dragon gives him a biscuit. He says no. He points at the donkey. So the dragon gives the donkey a biscuit. It eats. It does not walk.",
       "next": "a18"
     },
     "a18": {
       "type": "narration",
-      "text": "“Biscuit!” 幼龍再拿一塊。“Biscuit!” 又一塊。男孩急得一直跳，幼龍也急得一直掏。最後餅乾袋翻過來，連一粒餅乾屑都沒有了。",
+      "text": "“Biscuit!” 小龍再拿一塊。“Biscuit!” 又一塊。男孩急得一直跳，小龍也急得一直掏。最後餅乾袋翻過來，連一粒餅乾屑都沒有了。",
       "en": "Biscuit! One more. Biscuit! One more. Now the bag is empty.",
       "listen": "more",
       "next": "a19"
@@ -317,7 +317,7 @@
             "他的船叫做餅乾號"
           ],
           "answer": 2,
-          "explanation": "木牌第一句就說 “My name is Biscuit.”，我的名字叫比司吉。biscuit 本來是餅乾，在這裡是驢子的名字。幼龍的五塊餅乾，都是猜錯了才送出去的。"
+          "explanation": "木牌第一句就說 “My name is Biscuit.”，我的名字叫比司吉。biscuit 本來是餅乾，在這裡是驢子的名字。小龍的五塊餅乾，都是猜錯了才送出去的。"
         },
         {
           "id": "q3-old-biscuit-p01-2",
@@ -523,7 +523,7 @@
     },
     "b12d": {
       "type": "narration",
-      "text": "托比笑了，拍拍幼龍的頭，又拍拍比司吉。驢子聽了一個早上的話，一句也不懂。托比說了一個早上的話，也沒有人懂。難怪他們兩個站在一起，看起來感情那麼好。",
+      "text": "托比笑了，拍拍小龍的頭，又拍拍比司吉。驢子聽了一個早上的話，一句也不懂。托比說了一個早上的話，也沒有人懂。難怪他們兩個站在一起，看起來感情那麼好。",
       "en": "No one knew Toby's words. And Biscuit did not know your words. It was a hard morning for them.",
       "next": "b13"
     },
@@ -697,7 +697,7 @@
     },
     "d01": {
       "type": "narration",
-      "text": "大鐵錨比幼龍還大。它的旁邊綁著一艘小船，只有一根桅杆，船頭漆成黃色。船艙的小門開著，裡面有人輕輕地哼歌。驢子一步一步走過來，眼看就要走過頭了。",
+      "text": "大鐵錨比小龍還大。它的旁邊綁著一艘小船，只有一根桅杆，船頭漆成黃色。船艙的小門開著，裡面有人輕輕地哼歌。驢子一步一步走過來，眼看就要走過頭了。",
       "en": "Here is the big anchor. Here is a little boat. Biscuit walks and walks. Say it now!",
       "next": "d02"
     },
@@ -835,7 +835,7 @@
       "type": "ending",
       "endingId": "soup-word",
       "title": "比司吉聽得懂「喝湯」了",
-      "entry": "老驢子擋在水井前面，丹尼喊了半天，說牠耳朵聾了。幼龍肚子餓，掰了一塊餅乾，啪，驢子的兩隻耳朵都轉過來。牠聽得見，只是聽不懂港口的話，用海語請牠，牠就走了。我們教牠聽「喝湯」，現在瑪莎一喊，牠排第一個。",
+      "entry": "老驢子擋在水井前面，丹尼喊了半天，說牠耳朵聾了。小龍肚子餓，掰了一塊餅乾，啪，驢子的兩隻耳朵都轉過來。牠聽得見，只是聽不懂港口的話，用海語請牠，牠就走了。我們教牠聽「喝湯」，現在瑪莎一喊，牠排第一個。",
       "rewards": [
         {
           "kind": "coins",

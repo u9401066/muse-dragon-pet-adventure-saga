@@ -10,7 +10,7 @@ export interface BattleProps {
   world: World; foe: Foe; team: Team; grade: number; time: TimeMode;
   /** 餘燼、保留的真名、來幫忙的夥伴 */
   start: Start;
-  /** 幼龍的名字與目前累計經驗 */
+  /** 小龍的名字與目前累計經驗 */
   growth: { name: string; xp: number };
 
   /** 旅途上的殘影，只在本場練習 */

@@ -10,7 +10,7 @@ import { Entry, Phrases } from './Entry.tsx';
 import { Fragment, type ReactNode, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import type { StoryNode } from '../content/schema.ts';
 import { faceOf, taleArt } from './art.ts';
-import { content, itemById, nameOf, type Script } from './content.ts';
+import { content, itemById, plateOf, type Script } from './content.ts';
 import { ItemIcon } from '../../assets/items/icons/ItemIcon.tsx';
 import { Mark, Retelling } from './Retelling.tsx';
 import { Novel } from './Novel.tsx';
@@ -153,11 +153,11 @@ export function Reading({ node, grade, ink, art, found, keep, translation, known
 
 type Testify = Extract<StoryNode, { type: 'testify' }>;
 /** 對證：上面是他說的話，下面是紀錄。先點一句說錯的話，再點和它對不上的紀錄，都在同一頁 */
-function Testimony({ node, cast, back, onDone }: { back: React.ReactNode; node: Testify; cast: Script['cast']; onDone: () => void }) {
+function Testimony({ node, story, back, onDone }: { back: React.ReactNode; node: Testify; story: Script; onDone: () => void }) {
   const [claim, setClaim] = useState<number | null>(null), [solved, setSolved] = useState<number[]>([]), [fine, setFine] = useState<number[]>([]);
   const [says, setSays] = useState<{ text: string; hit: boolean } | null>(null), misses = useRef(0), records = useRef<HTMLHeadingElement>(null), top = useRef<HTMLDivElement>(null);
-  const all = node.claims.filter((c) => c.evidence).length, left = all - solved.length, name = nameOf(node.speaker, cast), stance = STANCE[node.speaker];
-  const code = faceOf(node.speaker, cast);
+  const all = node.claims.filter((c) => c.evidence).length, left = all - solved.length, name = plateOf(node.speaker, story), stance = STANCE[node.speaker];
+  const code = faceOf(node.speaker, story.cast);
   const thinking = (code === 'maree' || code === 'rhodes') && !node.unmoved && solved.length > 0;
   const expression = thinking ? (left === 0 ? 'exposed' : 'weary') : 'neutral';
   const pick = (i: number) => { setSays(null); setClaim(i === claim ? null : i); if (i !== claim) requestAnimationFrame(() => records.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })); };
@@ -335,7 +335,7 @@ export function StoryPanel({ story, again, hear, onLeave, finder, at, until, hol
     case 'narration': case 'line': return novel();
     case 'tale': return <Page key={id} tale node={node} grade={grade} art={taleArt(story.id, id)} done="翻到下一頁" keep={`${story.id}/${id}`} onDone={() => { desk.mark(`${story.id}/${id}`, null); go(node.next); }} />;
     case 'passage': return <Reading key={id} grade={grade} back={back} keep={`${story.id}/${id}`} node={node} art={taleArt(story.id, id)} onAnswer={onAnswer} onDone={() => go(node.next)} />;
-    case 'testify': return <Testimony key={id} back={back} node={node} cast={story.cast} onDone={() => go(node.next)} />;
+    case 'testify': return <Testimony key={id} back={back} node={node} story={story} onDone={() => go(node.next)} />;
     case 'recall': return <Recall key={id} back={back} node={node} onDone={() => go(node.next)} />;
     case 'write': return <Write key={id} back={back} node={node} onDone={() => go(node.next)} />;
     case 'mend': return <Mend key={id} back={back} node={node} onDone={() => go(node.next)} />;

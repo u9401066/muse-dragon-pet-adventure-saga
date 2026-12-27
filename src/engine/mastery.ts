@@ -1,9 +1,9 @@
 /**
  * 學科熟練度與雙成長線換算（草稿版，依 SPEC §2.6）
  *
- * 課業線（主線）：答題 → 熟練度 → 幼龍進化/龍息，無每日封頂。
+ * 課業線（主線）：答題 → 熟練度 → 小龍進化/龍息，無每日封頂。
  * 工作線（加成）：主人工作事件 → 希爾薇 knightXp，每日封頂 60，
- * 不可替代答題、不可推幼龍進化/解鎖地圖。
+ * 不可替代答題、不可推小龍進化/解鎖地圖。
  */
 import type { Subject, SubjectProgress } from '../save/types.ts';
 import type { Difficulty } from './battle.ts';

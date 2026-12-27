@@ -60,7 +60,7 @@ const KINDS = {
     },
     enter: async k => {
       if (!await k.p.locator('.hearts').count()) {
-        await k.p.getByRole('button', {name: /旅伴|希爾薇|幼龍/}).first().click(); await k.wait(400);
+        await k.p.getByRole('button', {name: /旅伴|希爾薇|小龍/}).first().click(); await k.wait(400);
         await k.p.getByText('龍巢', {exact: true}).first().click(); await k.b('到塔底找心石').click();
       }
       if (await k.p.locator('.doors').count()) await k.p.locator('.doors button:enabled').first().click();

@@ -1,4 +1,4 @@
-/** 跟著場面換的東西：配樂、希爾薇與幼龍在地圖上的樣子、裝備對走路的加成 */
+/** 跟著場面換的東西：配樂、希爾薇與小龍在地圖上的樣子、裝備對走路的加成 */
 import { useEffect } from 'react';
 import { signature, travellers } from '../../assets/map/party/appearance.ts';
 import { absent } from '../engine/company.ts';
@@ -31,6 +31,6 @@ export function useAmbience({ walk: { world, where }, save, overlay: o, stand }:
   useEffect(() => { void world?.dress(suit); }, [world, suit]);
 
   const perks = save && perksIn(save), away = !!save && absent('sylvie', save.progress);
-  attire.away = away; memory.away = away; memory.gone = !!save && forgottenIn(save.progress); attire.resting = !!save && absent('dragon', save.progress);
+  attire.away = away; memory.away = away; memory.gone = !!save && forgottenIn(save.progress); memory.dragon = save?.dragon.name ?? ''; attire.resting = !!save && absent('dragon', save.progress);
   boots.pace = perks?.pace ?? 0; boots.sight = perks?.sight ?? 0;
 }

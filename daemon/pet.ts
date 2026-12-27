@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 /**
- * 幼龍 daemon CLI（草稿版，TS 移植自 pet-bot/pet.py，SPEC §8）
+ * 小龍 daemon CLI（草稿版，TS 移植自 pet-bot/pet.py，SPEC §8）
  *
  * 用法：bun run daemon/pet.ts [status|tick [hours]|feed|play|name <名字>|daemon [秒]]
  * 狀態存 daemon/state.json（本地原型；正式版走 host DB + 排程 tickDragon）。
@@ -77,7 +77,7 @@ let state = load();
 switch (cmd) {
   case 'daemon': {
     const interval = Number(process.argv[3] ?? 1800);
-    console.log(`幼龍 daemon 啟動，每 ${interval} 秒一次反射（本地原型）`);
+    console.log(`小龍 daemon 啟動，每 ${interval} 秒一次反射（本地原型）`);
     state = tick(state, interval / 3600);
     setInterval(() => {
       state = tick(state, interval / 3600);
