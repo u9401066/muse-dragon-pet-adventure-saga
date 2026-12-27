@@ -2,6 +2,7 @@
 import { describe, expect, test } from 'bun:test';
 import { contours, drain, lakes } from '../src/engine/sand/drain.ts';
 import { advance, begin, fromLand, inTray, shower, taskOf, TASKS, type Id, type Run } from '../src/engine/sand/tasks.ts';
+import { mine, pack, packWater } from '../src/ui/sand/keep.ts';
 import { at, DT, H, N, press, step, stroke, TOP, total, tray, W, wash, type Tray } from '../src/engine/sand/tray.ts';
 
 const go = (r: Run, secs: number): Run => { for (let i = 0; i < secs / DT; i++) advance(r); return r; };
@@ -30,6 +31,24 @@ describe('水', () => {
     expect(Math.max(...tops) - Math.min(...tops)).toBeLessThan(.02);
     pour(lake!.room); expect(total(t.out)).toBeGreaterThan(20);
     expect(lakes(t.z, t.h, drain(t.z))[0]!.holds).toBeGreaterThan(lake!.room * .95);
+  });
+  test.each(['free', 'lake'] as const)('%s：築高壩再挖深，水超過 10 公分深，水面還是平的', (id) => {
+    const r = go(begin(taskOf(id)), 5), tops = r.t; let deep = 0, worst = 0;
+    for (let i = 0; i < 3; i++) { draw(r, [[2, 46], [45, 46]], 3); draw(r, [[26, 24], [26, 40]], -3); }
+    for (let k = 0; k < 90; k++) {
+      go(r, 1);
+      for (let y = 0; y < H - 1; y++) for (let x = 0; x < W - 1; x++) for (const q of [at(x + 1, y), at(x, y + 1)]) {
+        const p = at(x, y); deep = Math.max(deep, tops.h[p]!);
+        if (tops.h[p]! > 3 && tops.h[q]! > 3) worst = Math.max(worst, Math.abs(tops.z[p]! + tops.h[p]! - tops.z[q]! - tops.h[q]!));
+      }
+    }
+    expect(deep).toBeGreaterThan(10); expect(worst).toBeLessThan(1); expect(lost(r.t)).toBeLessThan(1);
+  }, 20_000);
+  test('關掉再打開，沙和水都還在；以前只存了沙的也讀得到', () => {
+    const r = begin(taskOf('free')); draw(r, [[4, 46], [44, 46]], 4); go(r, 25);
+    const kept = { done: [], z: pack(r.t.z), w: packWater(r.t.h) }, again = begin(taskOf('free'), ...mine(kept));
+    expect(Math.abs(inTray(again) - inTray(r))).toBeLessThan(5); go(again, 5); expect(lost(again.t)).toBeLessThan(1);
+    expect(inTray(begin(taskOf('free'), ...mine({ done: [], z: kept.z })))).toBe(0);
   });
   test('同樣的操作，結果一模一樣', () => {
     const play = () => { const r = begin(taskOf('huts')), d = dice(7); for (let i = 0; i < 20; i++) { stroke(r.t, [d() * W, d() * H], [d() * W, d() * H], 4, d() * 4 - 2); if (i === 5) shower(r); go(r, .3); } return r; };
@@ -78,6 +97,14 @@ describe('挑戰', () => {
   test.each(TASKS.filter((t) => t.id !== 'free').map((t) => t.id))('%s：不動手過不了，示範的辦法過得了，差一點的過不了', (id) => {
     expect(play(id).done).toBe(false); expect(play(id, WAYS[id]!.good).done).toBe(true); expect(play(id, WAYS[id]!.weak).done).toBe(false);
   });
+  test.each(['huts', 'ridge', 'slow'] as const)('%s：雨還沒下完就按停，不算過關；漲完一整場才算', (id) => {
+    for (const secs of [.5, 7]) {
+      const r = go(begin(taskOf(id)), 6); WAYS[id]!.good(r); go(r, 6); shower(r); go(r, secs); shower(r); go(r, 20);
+      expect(r.cut).toBe(true); expect(r.done).toBe(false);
+      // 把大水變小：凹地已經先裝了水，再下一場不一定過得了，所以只看另外兩個
+      if (secs === 7 && id !== 'slow') { shower(r); go(r, 30); expect(r.done).toBe(true); }
+    }
+  }, 20_000);
   test('自己玩的那一盤沒有過關這回事；凹地會自己積滿再溢出去', () => {
     const r = go(begin(taskOf('free')), 8); expect(r.flow).toBeLessThan(1); expect(inTray(r)).toBeGreaterThan(300);
     go(r, 12); expect(r.flow).toBeGreaterThan(40); expect(r.done).toBe(false);
