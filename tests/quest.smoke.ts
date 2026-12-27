@@ -6,7 +6,7 @@ import { itemFileSchema, foeFileSchema, questSchema, storyChapterSchema, zoneSch
 import { isBlocked, objectsOf, present, reachable, roomZone, routeTo, safePosition, standTiles, step, TILE } from '../src/engine/map.ts';
 import { atEnd, clarity, loudness, printsAlong } from '../src/engine/trail.ts';
 import { passed, sealed, turnTo, unfinished, volumeOf, actOf, changedTalk, dress, evidenceOf, has, closedTo, nextStop, onOffer, partsDone, AT_ONCE, stateOf, trackedOf } from '../src/engine/quest.ts';
-import { apart } from '../src/engine/company.ts';
+import { apart, absent } from '../src/engine/company.ts';
 import { scriptAt } from '../src/engine/trigger.ts';
 import { defaultSave } from '../src/save/types.ts';
 
@@ -189,8 +189,8 @@ test('同一個地方最多四條支線、一人一件事；出現過的不會�
   const open = () => onOffer(quests, p).filter((q) => q.thread !== 'main' && ['open', 'taken'].includes(stateOf(q, p)));
   const seen = new Set<string>(); let before: string[] = [];
   const look = (ended?: string) => {
-    // 旅伴不在身邊的時候全部收著；before 留到人回來再比，一件也不能少
-    if (apart(p)) return expect(open()).toEqual([]);
+    // 旅伴不在身邊的時候，有她的都收著；before 留到人回來再比，一件也不能少
+    if (apart(p)) return expect(open().filter((q) => !q.solo || absent('dragon', p))).toEqual([]);
     const now = open(), ids = now.map((q) => q.questId);
     for (const z of new Set(now.map((q) => q.zone))) {
       const here = now.filter((q) => q.zone === z);

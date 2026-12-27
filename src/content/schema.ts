@@ -660,6 +660,8 @@ export const questSchema = z
     cast: castSchema,
     /** 這一幕的旁白只出現字，不念出聲（人物說的話照常） */
     hush: z.literal(true).optional(),
+    /** 希爾薇從頭到尾都不在的支線；她離隊的那段時間也接得到（src/engine/company.ts） */
+    solo: z.literal(true).optional(),
     beats: z.array(beatSchema).min(1),
     /** 這條支線才有的物件；room 省略時擺在戶外，when 以這條支線是否完成為準；flag 是孩子做過那件事才擺上去 */
     adds: z.array(zoneObjectSchema.extend({ room: z.string().optional(), flag: z.string().min(1).optional() })).optional(),
@@ -676,6 +678,7 @@ export const questSchema = z
     checkNodes(q, ctx);
     const bad = (message: string, ...path: (string | number)[]) => ctx.addIssue({ code: 'custom', path, message });
     if (q.questId[1] !== String(q.grade)) bad('編號的年級與 grade 不符', 'questId');
+    if (q.solo && Object.values(q.nodes).some((n) => 'speaker' in n && n.speaker === 'sylvie')) bad('標了 solo 的支線，希爾薇不可以開口', 'solo');
     if (q.questId.startsWith('m') && q.thread !== 'main') bad('m 開頭的編號只給主線用', 'thread');
     if ((q.thread === 'main') !== (q.act !== undefined)) bad('主線要寫 act，支線不寫', 'act');
     if (q.thread === 'main' && !q.needs?.some((n) => n.startsWith('done:'))) bad('主線要寫明接在哪一幕之後', 'needs');
