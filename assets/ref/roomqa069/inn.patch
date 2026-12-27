@@ -1,0 +1,33 @@
+--- a/src/content/quests/q3-imp-keeper.json
++++ b/src/content/quests/q3-imp-keeper.json
+@@ -46,7 +46,7 @@
+       "sprite": "man",
+       "name": "甘特",
+       "at": [
+-        8,
++        7,
+         7
+       ],
+       "room": "inn-hall",
+--- a/src/content/quests/q3-left-boot-guest.json
++++ b/src/content/quests/q3-left-boot-guest.json
+@@ -50,7 +50,7 @@
+       "name": "裴利",
+       "at": [
+         8,
+-        6
++        5
+       ],
+       "room": "inn-hall",
+       "when": "before",
+--- a/src/content/quests/q5-sixteen-years-wages.json
++++ b/src/content/quests/q5-sixteen-years-wages.json
+@@ -45,7 +45,7 @@
+       "sprite": "bart",
+       "name": "巴特",
+       "at": [
+-        8,
++        9,
+         3
+       ],
+       "room": "inn-hall",
