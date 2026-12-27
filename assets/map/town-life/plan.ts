@@ -1,8 +1,9 @@
 /** 離線排景。讀完整故事一次，遊戲只需載入選定的位置。 */
 import '../../../src/ui/packs-all.ts';
-import { quests, traceFiles, zones } from '../../../src/ui/content.ts';
+import { plotAt, quests, traceFiles, zones } from '../../../src/ui/content.ts';
 import type { Zone } from '../../../src/content/schema.ts';
 import { gatesOf, TILE } from '../../../src/engine/map.ts';
+import { plotObject } from '../../../src/engine/plots.ts';
 import { sites } from './clearance.ts';
 import { plan, positions } from '../after049/plan.ts';
 import { pieces } from '../route-depth/banks.ts';
@@ -51,7 +52,8 @@ const fixed: Record<string,number[][]> = {
 };
 export function reserve(zone: Zone): Zone {
   const adds = quests.filter(q => q.zone===zone.id).flatMap(q=>q.adds??[]).filter(o=>!o.room);
-  return {...zone, objects:[...zone.objects,...adds]};
+  const plot = plotAt(zone.id);
+  return {...zone, objects:[...zone.objects,...adds,...(plot ? [plotObject(plot,undefined,0)] : [])]};
 }
 export function choose(zone:Zone) {
   const full = reserve(zone), gates = gatesOf(zone,null);

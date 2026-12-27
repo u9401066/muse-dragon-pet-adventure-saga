@@ -307,3 +307,9 @@ details.done { margin-top: 14px; } details.done summary { cursor: pointer; min-h
 .leave:has(~ .practice) { z-index: 41; }
 .leave-ask { position: absolute; inset: 0; z-index: 42; background: rgb(40 28 16 / .55); } .leave-ask .row button { flex: 1; }
 .phone:has(> .leave) .toast { left: calc(50% + 46px); max-width: calc(100% - 116px); }
+.seaword { display: block; width: fit-content; max-width: 100%; min-height: 44px; margin: 8px 0 4px; padding: 7px 14px; border: 1.5px solid #7f9aa0; border-radius: 6px 16px 6px 16px; background: #eef4f1; color: #2f4d55; font: calc(17px * var(--t))/1.5 var(--kai); text-align: left; text-indent: 0; }
+.seaword b { font: 700 calc(18px * var(--t))/1.4 var(--sans); } .seaword q { display: block; quotes: none; margin-top: 2px; font: calc(16px * var(--t))/1.5 var(--sans); } .seaword q b { font-size: inherit; color: var(--red); }
+.seawords { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; } .seawords .seaword { margin: 0; }
+
+/* 種一塊地 */
+.plot .bed { height: 150px; } .plot .bed .plate { max-height: 134px; image-rendering: auto; } .plot .seeds { display: grid; gap: 10px; } .plot .seeds small { display: block; font: 15px/1.5 var(--sans); }

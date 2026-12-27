@@ -1,3 +1,5 @@
+import type { Move } from '../../engine/react.ts';
+import { nudge } from './react.ts';
 import { StreetLight } from '../../../assets/map/living049/light.ts';
 import { dressWorkshop } from '../../../assets/map/craft049/workshop.ts';
 import { dressAfter } from '../../../assets/map/after049/scene.ts';
@@ -99,6 +101,8 @@ export class ZoneScene extends Phaser.Scene {
   private gates: Gate[] = [];
   private tinted: (Phaser.GameObjects.Image)[] = [];
   private chests = new Map<string, Phaser.GameObjects.Image>();
+  /** 每個物件的立牌，碰到時才找得到是哪一張 */
+  private bodies = new Map<string, Phaser.GameObjects.Image>();
   private near: Near | null = null;
   private halos: { o: ZoneObject; a: Actor | undefined; halo: Halo }[] = [];
   /** 門口與出入口 */
@@ -131,7 +135,7 @@ export class ZoneScene extends Phaser.Scene {
     const room = data.room ?? null;
     this.inspection.clear();
     this.d = data; this.map = room ? roomZone(data.zone, room) : data.zone;
-    this.actors = []; this.covers = []; this.tinted = []; this.chests.clear(); this.near = null; this.marks = []; this.halos = []; this.sills = []; this.blank = null; this.lamp = null; this.torch = null; this.busy = false; this.passing = false; this.tick = 0; this.scent = null; this.sniff = null;
+    this.actors = []; this.covers = []; this.tinted = []; this.chests.clear(); this.bodies.clear(); this.near = null; this.marks = []; this.halos = []; this.sills = []; this.blank = null; this.lamp = null; this.torch = null; this.busy = false; this.passing = false; this.tick = 0; this.scent = null; this.sniff = null;
     this.sight.length = 0;
     this.props ??= new Props(this.textures);
     this.props.make('air', drawAir); frameAir(this.textures);
@@ -316,6 +320,7 @@ export class ZoneScene extends Phaser.Scene {
     if (!o.buried && !foe) contact(img,big,!!this.d.room);
     if (key === 'town-mill') this.motion?.mill(this, this.props, img);
     if (o.kind === 'chest') this.chests.set(o.id, img.setVisible(!this.underground(o)));
+    this.bodies.set(o.id, img);
     for (const [dx, up] of windows ?? []) lights.windows.push([x + dx, y - up, y - 7]);
     if (chimney) lights.chimneys.push([x + chimney[0], y - chimney[1], y - 7]);
     if (fire) lights.fires.push([x + fire[0], y - fire[1], fire[2]]);
@@ -559,6 +564,12 @@ export class ZoneScene extends Phaser.Scene {
     this.d.opened.push(id);
     this.chests.get(id)?.setTexture(this.props.look(this.textures.exists(openedKey(id)) ? openedKey(id) : 'chest-open').key).setVisible(true);
     this.smell(this.party.x, this.party.y);
+  }
+
+  /** 碰一下：牠跳起來、鐘晃了晃。關掉動畫時不動，聲音與說明文字照常 */
+  touch(id: string, move: Move): void {
+    const img = this.bodies.get(id) ?? this.actors.find((a) => a.o.id === id)?.img;
+    if (img && !this.d.still) nudge(this, img, move);
   }
 
   calm(id: string): void {

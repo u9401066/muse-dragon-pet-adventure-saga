@@ -38,7 +38,7 @@ function Home({ play, save, o, head }: Sheet) {
 
 function Notes({ play, save, tab, head }: Sheet & { tab: 'tasks' | 'finds' }) {
   const { shelf: { act }, notice: { tell, cheer }, walk: { where, zone }, trip: { errand, bound }, story, show } = play;
-  return <Speech.Provider value={{ on: save.settings.voice, subtitle: save.settings.subtitle }}>
+  return <Speech.Provider value={{ on: save.settings.voice, subtitle: save.settings.subtitle, sea: save.settings.sea }}>
     <Journal head={head} tab={tab} save={save} here={where === 'zone' ? zone.id : ''} onAgain={story.rerun}
       onTable={() => show({ kind: 'story', script: TABLE.quest, at: tableAt(save.progress) })} onGo={(id) => { errand.current = id; show(null); }}
       onLead={(t, quest) => {
