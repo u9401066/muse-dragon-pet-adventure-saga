@@ -10,7 +10,7 @@
   "status": "published",
   "zone": "road-tower",
   "giver": "守路的人",
-  "note": "守路的人守了這條路十幾年，可是有人問他前面長什麼樣子，他答不出來。今天他要自己走過去看。",
+  "note": "守路的人守了這條路十年，可是有人問他前面長什麼樣子，他答不出來。今天他要自己走過去看。",
   "needs": [
     "done:q6-ten-steps-a-day"
   ],
@@ -67,20 +67,20 @@
     {
       "object": "rope-guard",
       "talk": [
-        "前面？先過一棵野李樹，不要吃，很酸，我吃過了。再過一片有青蛙的水溝，然後就聽得到河的聲音。……你坐一下，我慢慢跟你說。"
+        "前面？先過一棵野李樹。不認得的果子不要吃。那一棵我們認得，還是很酸。再過一片有青蛙的水溝，然後就聽得到河的聲音。你坐一下，我慢慢跟你說。"
       ]
     },
     {
       "object": "mail-man",
       "talk": [
-        "我騎馬從那裡過了那麼多次，沒有看過什麼野李樹。他說，是我騎太快了。……昨天我下來用走的。真的有。真的很酸。"
+        "我騎馬從那裡過了那麼多次，沒有看過什麼野李樹。他說，是我騎太快了。昨天我下來用走的。真的有。長在路邊，不是路中間。"
       ]
     }
   ],
   "remark": {
     "title": "石頭椅子上的棋盤",
     "kind": "place",
-    "text": "英國有好幾座很老的大教堂，像坎特伯里和倫敦的西敏寺，石頭椅子上刻著棋盤。三個方格一個套一個，中間用線連起來，兩個人各拿九顆棋子，誰先排成三顆一條線，就可以吃掉對方一顆。這種棋叫九子棋，古羅馬的時候就有人玩了。是誰刻在教堂椅子上的，沒有人知道，猜得到的是，他坐了很久。你可以在紙上畫一個來玩，不要刻在別人的椅子上，老房子和樹也不行，刻下去就回不來了。",
+    "text": "英國有好幾座很老的教堂，像坎特伯里和倫敦的西敏寺，石頭椅子上刻著棋盤。三個方格一個套一個，中間用線連起來，兩個人各拿九顆棋子，誰先排成三顆一條線，就可以吃掉對方一顆。這種棋叫九子棋，古羅馬的時候就有人玩了。是誰刻在教堂椅子上的，沒有人知道，猜得到的是，他坐了很久。你可以在紙上畫一個來玩，不要刻在別人的椅子上，老房子和樹也不行，刻下去就回不來了。",
     "sketch": [
       "三個方格",
       "一人九顆",
@@ -110,7 +110,7 @@
     "a03": {
       "type": "line",
       "speaker": "road-keeper",
-      "text": "……我三十五歲。我爸爸也站在這裡。我們兩個人加起來，站了四十年，一步都沒有過去過。",
+      "text": "我三十五歲。我爸爸也站在這裡。我們兩個人加起來，站了四十年，一步都沒有過去過。",
       "en": "I'm thirty-five. My father stood here, too. If you add us together, we've stood here for forty years, and we've never taken one step past that post.",
       "listen": "step",
       "next": "a04"
@@ -118,7 +118,7 @@
     "a04": {
       "type": "line",
       "speaker": "step-girl",
-      "text": "那你去啊！繩子又不綁了！你去看那座小石橋還在不在。我阿嬤說，她小時候走過，到橋，兩千四百步。",
+      "text": "那你去啊！繩子又不綁了！你去看那座小石橋還在不在。我阿嬤說，她像我這麼大的時候走過，到橋，兩千四百步。",
       "en": "Then go! It's open now! Go and see if the little stone bridge is still there. Granny walked there when she was my age. She says it's two thousand four hundred steps.",
       "listen": "bridge",
       "next": "a05"
@@ -147,8 +147,8 @@
     },
     "a06c": {
       "type": "narration",
-      "text": "守路的人點點頭，點得太用力，帽子掉了。他撿起來，拍一拍，走到門柱旁邊，抬起右腳，停在半空中。他說他腳麻了。雷夫也不催他，在旁邊看雲。等到那隻腳落在門柱外面，他低頭看了看，又踩了兩下，說，跟這邊的一樣硬耶。",
-      "en": "The road keeper nodded so hard that his hat fell off. At the post, he lifted one foot and stopped in the air. Ralph looked at the clouds and waited. At last the foot came down on the other side. \"It's just as hard as our side,\" he said.",
+      "text": "守路的人點點頭，點得太用力，帽子掉了。他撿起來，拍一拍，走到門柱旁邊，抬起右腳，抬了好久。他說他腳麻了。雷夫也不催他，在旁邊看雲。等到那隻腳落在門柱外面，他低頭看了看，又踩了兩下，說，跟這邊的一樣硬耶。",
+      "en": "The road keeper nodded so hard that his hat fell off. At the post, he lifted one foot and held it in the air. Ralph looked at the clouds and waited. At last the foot came down on the other side. \"It's just as hard as our side,\" he said.",
       "listen": "clouds",
       "next": "a07"
     },
@@ -178,14 +178,14 @@
     "a10": {
       "type": "narration",
       "text": "太陽往下走了兩個手掌那麼高，兩個大人回來了。守路的人用跑的，頭髮上有葉子，褲管溼到膝蓋，手裡舉著一根樹枝。他嘴巴一直動，遠遠的還聽不見，等到聽見的時候，已經講到一半了，雷夫在後面一直補。",
-      "en": "When the sun was low, they came back. The road keeper was running. There were leaves in his hair, and his trousers were wet up to the knees. He was already talking, and Ralph kept adding things from behind.",
+      "en": "When the sun was low, they came back. The road keeper was running. There were leaves in his hair, and his pants were wet up to the knees. He was already talking, and Ralph kept adding things from behind.",
       "listen": "adding",
       "next": "p01"
     },
     "p01": {
       "type": "passage",
       "title": "兩個人搶著說的話",
-      "text": "（守路的人說一句，雷夫補一句。女孩說，你們一個一個來啦。沒有人聽她的。）\n\n守路的人：先是一棵樹！野李樹！長在路中間，我差一點撞上去！\n雷　夫：路邊。你沒有看路。\n守路的人：李子這麼小，紅紅的，我吃了一顆！\n雷　夫：三顆。吃第一顆，臉就皺起來了，還吃。\n守路的人：我想說第二顆會不會比較甜！再過去是水溝，青蛙有這麼大！\n雷　夫：他跟青蛙打招呼，掉下去了。\n守路的人：然後就有聲音，嘩啦嘩啦，我說那是什麼，他說是河。我三十五歲，我不知道這裡聽得到河！\n雷　夫：後來就到橋了。\n守路的人：橋還在！是石頭的，好小，三步就過去了。底下有魚！橋頭的大石頭上，有人刻了一盤棋，格子裡都是青苔！\n雷　夫：他把青苔摳乾淨了。\n守路的人：我想看看是誰贏了。\n雷　夫：沒有棋子。\n守路的人：對啊，沒有棋子。所以說不定，還沒有下完。\n（講到這裡，兩個人都停了一下。）\n雷　夫：他在那裡坐了很久。繩子一直沒有扯，我怕你們擔心，叫他走。\n守路的人：雷夫說那條魚是在睡覺，我說牠是在等我們。\n雷　夫：魚睡覺不閉眼睛。\n守路的人：牠看了我一眼。\n女　孩：好了啦！到底走了多遠？\n守路的人：十六下！我扯了十六下！\n女　孩：騙人！我阿嬤說兩千四百步！你少走了八百步！\n守路的人：我一步一步數的！是妳阿嬤數錯了！\n女　孩：我阿嬤才不會數錯！",
+      "text": "（守路的人說一句，雷夫補一句。女孩說，你們一個一個來啦。沒有人聽她的。）\n\n守路的人：先是一棵樹！野李樹！長在路中間，我差一點撞上去！\n雷　夫：路邊。你沒有看路。\n守路的人：李子這麼小，紅紅的，我吃了一顆！\n雷　夫：三顆。吃第一顆，臉就皺起來了，還吃。那棵樹我認得，才讓他吃。不認得的，我會把他的手拍掉。\n守路的人：我想說第二顆會不會比較甜！再過去是水溝，青蛙有這麼大！\n雷　夫：他跟青蛙打招呼，掉下去了。\n守路的人：然後就有聲音，嘩啦嘩啦，我說那是什麼，他說是河。我三十五歲，我不知道這裡聽得到河！\n雷　夫：後來就到橋了。\n守路的人：橋還在！是石頭的，好小，三步就過去了。底下有魚！橋頭的大石頭上，有人刻了一盤棋，格子裡都是青苔！\n雷　夫：他把青苔摳乾淨了。\n守路的人：我想看看是誰贏了。\n雷　夫：沒有棋子。\n守路的人：對啊，沒有棋子。所以說不定，還沒有下完。\n（講到這裡，兩個人都停了一下。）\n雷　夫：他在那裡坐了很久。繩子一直沒有扯，我怕你們擔心，叫他走。\n守路的人：雷夫說那條魚是在睡覺，我說牠是在等我們。\n雷　夫：魚睡覺不閉眼睛。\n守路的人：牠看了我一眼。\n女　孩：好了啦！到底走了多遠？\n守路的人：十六下！我扯了十六下！\n女　孩：騙人！我阿嬤說兩千四百步！你少走了八百步！\n守路的人：我一步一步數的！是妳阿嬤數錯了！\n女　孩：我阿嬤才不會數錯！",
       "questions": [
         {
           "id": "q6-first-time-past-the-bar-p01-1",
@@ -239,7 +239,7 @@
     "b02": {
       "type": "narration",
       "text": "女孩的十步，五公尺。守路的人十步，七公尺半。你叫女孩再走，走到跟他一樣遠的地方停下來，她數，十三，十四，十五。她走十五步，他只要走十步。你蹲在地上，把兩千四百和一千六百寫在一起，用樹枝圈起來。",
-      "en": "Her ten steps were five metres long. His were seven and a half. \"Now walk until you're next to him,\" you said. Thirteen, fourteen, fifteen. You sat down and wrote two numbers in the dust.",
+      "en": "Her ten steps were five meters long. His were seven and a half. \"Now walk until you're next to him,\" you said. Thirteen, fourteen, fifteen. You sat down and wrote two numbers in the dust.",
       "listen": "dust",
       "next": "b03"
     },
@@ -247,14 +247,14 @@
       "type": "line",
       "speaker": "step-girl",
       "text": "五十公分乘兩千四……七十五公分乘一千六……一千兩百公尺！一樣的！都是一千兩百公尺！",
-      "en": "Fifty centimetres times two thousand four hundred. Seventy-five times one thousand six hundred. They're the same! They're both one thousand two hundred metres!",
+      "en": "Fifty centimeters times two thousand four hundred. Seventy-five times one thousand six hundred. They're the same! They're both one thousand two hundred meters!",
       "listen": "both",
       "next": "b04"
     },
     "b04": {
       "type": "line",
       "speaker": "road-keeper",
-      "text": "妳阿嬤沒有數錯。……我也沒有數錯。那剛才我們在吵什麼？",
+      "text": "妳阿嬤沒有數錯。我也沒有數錯。那剛才我們在吵什麼？",
       "en": "Your granny didn't make a mistake. And I didn't make a mistake. So what were we shouting about?",
       "listen": "mistake",
       "next": "b05"
@@ -271,28 +271,28 @@
       "type": "line",
       "speaker": "ralph",
       "text": "我的鞋，一步六十公分。我數的是兩千。我想說，不要講好了，已經夠亂了。",
-      "en": "One of my steps is sixty centimetres. I counted two thousand. I thought I'd better not say so. There was enough noise already.",
+      "en": "One of my steps is sixty centimeters. I counted two thousand. I thought I'd better not say so. There was enough noise already.",
       "listen": "noise",
-      "next": "b07"
-    },
-    "b07": {
-      "type": "narration",
-      "text": "女孩跑回家去，把阿嬤也牽來了。阿嬤聽完，第一句話問的不是步數，她問橋上那個棋盤還在不在。她說那是她哥哥刻的，那一盤她快要贏了，家裡叫吃飯，就沒有下完。她說等天氣涼一點，她要自己去看，叫守路的人陪。",
-      "en": "The girl brought her granny over. Granny didn't ask about the steps at all. \"Is the game still there, on the stone?\" she asked. \"My brother made it. I was winning, and then they called us home for dinner. Will you walk there with me?\"",
-      "listen": "winning",
       "next": "b07b"
     },
     "b07b": {
       "type": "narration",
-      "text": "挑擔子的人站起來，拍拍屁股，又問了一次，所以，往前走會看到什麼？守路的人把樹枝插在帽子上，請他坐回去，倒了一杯水給他，從那棵野李樹開始講。這一次講得有順序多了，講到青蛙，還會學牠叫。小龍在旁邊學青蛙掉下去。",
+      "text": "挑擔子的人從擔子上站起來，又問了一次，所以，往前走會看到什麼？守路的人把樹枝插在帽子上，請他坐回去，倒了一杯水給他，從那棵野李樹開始講。這一次講得有順序多了，講到青蛙，還會學牠叫。小龍在旁邊，學他掉下去。",
       "en": "The man with the baskets stood up. \"So, what will I see if I go that way?\" he asked again. The road keeper gave him a cup of water and began with the wild plum tree. When he came to the frogs, he even made the noise.",
       "listen": "frogs",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "講到橋的時候，女孩把阿嬤也牽來了。阿嬤聽完，第一句話問的不是步數，她問橋上那個棋盤還在不在。她說那是她哥哥刻的，那一盤她快要贏了，家裡叫吃飯，就沒有下完。她說等天氣涼一點，她要自己去看，叫守路的人陪。",
+      "en": "The girl brought her granny over. Granny didn't ask about the steps at all. \"Is the game still there, on the stone?\" she asked. \"My brother made it. I was winning, and then they called us home for dinner. Will you walk there with me?\"",
+      "listen": "winning",
       "next": "b08"
     },
     "b08": {
       "type": "line",
       "speaker": "road-keeper",
-      "text": "我陪！我認得路！……我認得路耶。妳有沒有聽到？我說我認得路。",
+      "text": "我陪！我認得路！我認得路耶。妳有沒有聽到？我說我認得路。",
       "en": "I will! I know the way! Did you hear that? I said I know the way.",
       "listen": "way",
       "next": "z1"
@@ -301,7 +301,7 @@
       "type": "ending",
       "endingId": "told-the-way",
       "title": "前面有青蛙，有河，有一盤棋",
-      "entry": "路口換了一塊牌子，是他自己寫的，寫了七樣走過去看得到的東西，野李樹那一行畫了一張皺皺的臉。他每去一次就多寫一樣，牌子快要寫滿了。底下有女孩補的字：「到橋，大人一千六百步，小孩兩千四百步，兩個都對。」",
+      "entry": "路口換了一塊牌子，是他自己寫的，寫了七樣走過去看得到的東西，野李樹那一行畫了一張皺皺的臉。他每去一次就多寫一樣，牌子快要寫滿了。底下有女孩補的字：「到橋，守路的人一千六百步，雷夫兩千步，我阿嬤小時候兩千四百步，三個都對。」",
       "rewards": [
         {
           "kind": "coins",

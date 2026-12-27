@@ -317,7 +317,7 @@
     {"n":404,"at":"q6-boots-for-spring/a06a","en":"But I remember feet.","zh":"可是我記得腳。","own":true,"w":["feet", "腳"],"x":[["names", "名字"], ["songs", "歌"], ["faces", "臉"]]},
     {"n":405,"at":"q6-planks-at-night/d05","en":"I told you rough was good.","zh":"我跟你說過，粗粗的很好。","own":true,"w":["rough","粗粗的"],"x":[["cold","冷冷的"],["sweet","甜甜的"],["quiet","安靜的"]]},
     {"n":406,"at":"q6-thirty-shouts/b05","en":"Everybody's looking the wrong way!","zh":"大家都看錯方向了！","own":true,"w":["wrong","錯"],"x":[["same","一樣"],["right","對"],["other","另一個"]]},
-    {"n":407,"at":"q6-seven-harbour-cup/c04","en":"What you counted isn't called full.","zh":"你們數的，那個不叫滿。","own":true,"w":["full","滿"],"x":[["small","小"],["heavy","重"],["clean","乾淨"]]},
+    {"n":407,"at":"q6-seven-harbour-cup/c04","en":"That wasn't full.","zh":"那個不叫滿。","own":true,"w":["full","滿"],"x":[["small","小"],["heavy","重"],["clean","乾淨"]]},
     {"n":408,"at":"q6-lamp-too-bright/b04","en":"There's only one of me.","zh":"我只有一個。","own":true,"w":["one","一個"],"x":[["two","兩個"],["three","三個"],["ten","十個"]]},
     {"n":409,"at":"q6-las-floats/b13","en":"The sky is so big.","zh":"天空好大。","own":true,"w":["sky","天空"],"x":[["pot","鍋子"],["moon","月亮"],["ship","船"]]},
     {"n":410,"at":"q6-boat-of-scallions/b12","en":"She said it's too salty.","zh":"她說，太鹹了。","own":true,"w":["salty","鹹"],"x":[["sweet","甜"],["hot","燙"],["small","小"]]},

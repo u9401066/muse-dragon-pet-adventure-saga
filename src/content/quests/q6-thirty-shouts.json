@@ -11,7 +11,7 @@
   "status": "published",
   "zone": "tide-tower",
   "giver": "船工的大兒子",
-  "note": "藤壺騎士自己跑來當看水的人，兩天喊了三十次上岸，害大家白跑二十九次。現在沙洲上有人躺著裝死，說牠再喊也不起來了。",
+  "note": "藤壺騎士自己跑來當看水的人，兩天喊了二十九次上岸，每一次都害大家白跑。現在沙洲上有人躺著裝死，說牠再喊也不起來了。",
   "needs": [
     "done:ch-g6-eight-ships"
   ],
@@ -20,7 +20,7 @@
     "barnacle-knight": "藤壺騎士",
     "dock-worker": "扛木頭的船工",
     "las": "拉斯",
-    "gull-girl": "數海鷗的女孩"
+    "far-bank-woman": "從河對岸來的太太"
   },
   "solo": true,
   "beats": [
@@ -86,23 +86,25 @@
   "remark": {
     "title": "看起來最平靜的那一條",
     "kind": "place",
-    "text": "臺灣的海邊，有時候兩邊都是白白的浪花，中間有一條平平的、沒有浪。那裡看起來最好玩，其實可能是離岸流。浪把水推上岸，水要回到海裡，就擠成一條往外流，會把人帶到遠遠的地方。去海邊玩，先看旗子和告示牌，只在有救生員、有開放的地方下水，大人要在身邊，手伸出去就碰得到。萬一被帶走，不要跟水比力氣往回游，臉朝上漂著，揮手，大聲叫。在岸上看見的人，不要跳下去，去叫救生員，打一一九。",
+    "text": "臺灣的海邊，有時候兩邊都是白白的浪花，中間有一條平平的、沒有浪。那裡看起來最好玩，其實可能是離岸流。浪把水推上岸，水要回到海裡，就擠成一條往外流，會把人帶到遠遠的地方。去海邊玩，先看旗子和告示牌，只在有救生員、有開放的地方下水，大人要在身邊，手伸出去就碰得到。萬一被帶走，不要跟水比力氣往回游，臉朝上漂著，揮手，大聲叫。沙洲也一樣危險，去以前先查潮汐時間，快漲潮了就回來。被水圍住，打一一八找海巡，或打一一九。在岸上看見的人，不要跳下去，去叫救生員。",
     "sketch": [
-      "兩邊有浪花",
       "中間平平的",
       "往外流",
-      "叫救生員"
+      "先查潮汐",
+      "打一一八"
     ],
     "sources": [
       "https://www.storm.mg/lifestyle/4518647",
-      "https://edu.cwa.gov.tw/PopularScience/"
+      "https://edu.cwa.gov.tw/PopularScience/",
+      "https://udn.com/news/story/7320/9003178",
+      "https://news.pts.org.tw/article/804415"
     ]
   },
   "nodes": {
     "a01": {
       "type": "narration",
       "text": "六月十日，還沒有到中午，沙子已經燙得要踮著腳走。潮水退得遠遠的，露出一大片沙洲，全碼頭的孩子都在上面挖洞。突然有一個聲音，大得像鐘掉下來：「上岸！現在！」二十個孩子丟下鏟子，全部往回跑。",
-      "en": "On June 10th, the tide was far out, and all the children were digging on the sandbank. Then a huge voice shouted, \"Out of the water! Now!\" Twenty children dropped everything and ran.",
+      "en": "On June 10th, the tide was far out, and all the children were digging on the sandbank. Then a huge voice shouted, \"Back to the shore! Now!\" Twenty children dropped everything and ran.",
       "listen": "digging",
       "next": "a02"
     },
@@ -132,7 +134,7 @@
     "a05": {
       "type": "narration",
       "text": "船工的大兒子十三歲，是孩子裡面最大的，晒得像一塊烤餅。他不是在鬧脾氣，他手上有證據，一片板子，是他兩天來記的。騎士也有，刻在自己的腿上。兩邊一起推到你面前。拉斯一面切西瓜一面說，這樣好了，我來當判官，你們一個一個講。",
-      "en": "The ship worker's oldest son was thirteen. He had kept a list for two days. The knight had one, too, cut into the iron of its leg. \"All right,\" said Las, and he cut up a watermelon. \"I'll be the judge. Speak one at a time.\"",
+      "en": "The dockworker's oldest son was thirteen. He had kept a list for two days. The knight had one, too, cut into the iron of its leg. \"All right,\" said Las, and he cut up a watermelon. \"I'll be the judge. Speak one at a time.\"",
       "listen": "judge",
       "next": "a05a"
     },
@@ -147,7 +149,7 @@
     "p01": {
       "type": "passage",
       "title": "西瓜桌旁邊的審判",
-      "text": "（判官：拉斯。你負責把兩邊說的話記下來。）\n\n判官：誰先？\n大兒子：我！昨天玩兩個鐘頭，牠喊十六次！最短的一次，隔四分鐘！每一次跑回石階，水都還在天邊！\n判官：有沒有人受傷？\n大兒子：有！妹妹跌倒，膝蓋破皮。跌倒的時候她在跑，不是在玩水！\n判官：騎士，換你。昨天為什麼喊？\n騎士：（看左腿）有一個小的，背對海。喊。有一個小的，挖洞，挖到只剩下頭。喊。有雲。喊。海鷗全部飛起來。喊。\n判官：有雲也喊？\n騎士：雲很大。\n大兒子：你們看！\n判官：安靜。那個挖洞的，挖到只剩下頭的，是誰？\n小龍：是我。我在找比較涼的沙子。\n判官：今天呢？\n騎士：（看右腿）水的線，比昨天這個時候近。喊。溝裡的石頭，早上是乾的，現在溼一半。喊。\n大兒子：石頭溼了也要喊？石頭本來就會溼！\n騎士：後來，有三個沒有回來。我喊大聲一點。後來，七個沒有回來。喊更大聲。\n判官：那第二十九次，怎麼大家都回來了？\n騎士：他們聽我的話。我很高興。\n大兒子：……那次是因為你在切西瓜。\n（騎士看了看西瓜，沒有說話。）\n判官：這個案子，本官覺得很難。先吃西瓜。",
+      "text": "（判官：拉斯。你負責把兩邊說的話記下來。）\n\n判官：誰先？\n大兒子：我！昨天玩兩個鐘頭，牠喊十六次！最短的一次，隔四分鐘！每一次跑回石階，水都還在天邊！\n判官：有沒有人受傷？\n大兒子：有！妹妹跌倒，膝蓋破皮。跌倒的時候她在跑，不是在玩水！\n判官：騎士，換你。昨天為什麼喊？\n騎士：（看左腿）有一個小的，背對海。喊。有一個小的，挖洞，挖到只剩下頭。喊。有雲。喊。海鷗全部飛起來。喊。\n判官：有雲也喊？\n騎士：雲很大。\n大兒子：你們看！\n判官：安靜。那個挖洞的，挖到只剩下頭的，是誰？\n小龍：是我。我在找比較涼的沙子。\n判官：出來。洞不可以挖得比膝蓋深，沙子會塌下來，把人埋住，大人都拉不動。龍也一樣。\n判官：今天呢？\n騎士：（看右腿）水的線，比早上近。喊。溝裡的石頭，早上是乾的，現在溼一半。喊。\n大兒子：石頭溼了也要喊？石頭本來就會溼！\n騎士：後來，有三個沒有回來。我喊大聲一點。後來，七個沒有回來。喊更大聲。\n判官：那第二十九次，怎麼大家都回來了？\n騎士：他們聽我的話。我很高興。\n大兒子：那次是因為拉斯在切西瓜。\n（騎士看了看西瓜，把左腿和右腿都遮起來。）\n判官：這個案子，本官覺得很難。先吃西瓜。",
       "questions": [
         {
           "id": "q6-thirty-shouts-p01-1",
@@ -193,7 +195,7 @@
     },
     "a06": {
       "type": "narration",
-      "text": "你抬起頭，正要問溝在哪裡，孩子們已經又跑出去了。大兒子走在最後面，他一屁股坐到沙子上，躺平，把帽子蓋在臉上，宣布說，從現在起，他是一塊木頭，木頭聽不見。旁邊馬上又躺下六塊木頭。",
+      "text": "你抬起頭，正要問溝在哪裡，孩子們已經又跑出去了。大兒子走在最後面，他往沙子上一躺，把帽子蓋在臉上，宣布說，從現在起，他是一塊木頭，木頭聽不見。旁邊馬上又躺下六塊木頭。",
       "en": "Before you could ask about the gully, the children had run out again. The oldest boy lay down on the sand with his hat on his face. \"I'm a log now,\" he said. \"Logs can't hear.\" Six more logs lay down beside him.",
       "listen": "logs",
       "next": "a07"
@@ -222,16 +224,16 @@
     },
     "b03": {
       "type": "line",
-      "speaker": "gull-girl",
-      "text": "它褪色了！我每天經過，還以為是誰的手帕忘記收。……那紅布以前綁在哪裡？",
-      "en": "The sun washed the color out! I walk past it every day. I thought somebody forgot a handkerchief. So where was the red cloth tied before?",
+      "speaker": "far-bank-woman",
+      "text": "褪色了！我來了兩天，天天經過，還以為是誰的手帕忘記收。那紅布以前綁在哪裡？",
+      "en": "The sun washed the color out! I've only been here for two days. I thought somebody forgot a handkerchief. So where was the red cloth tied before?",
       "listen": "tied",
       "next": "b04"
     },
     "b04": {
       "type": "narration",
-      "text": "拉著布的那根繩子，另外一頭往下，垂到沙洲後面靠岸的那條溝裡。你們跑過去。早上女孩一跳就過得去的溝，現在水淹到她的腳踝，而且一直在流，往裡面流，安安靜靜的，一點浪花也沒有。前面的海，還是遠遠的一條線。",
-      "en": "The rope went down into the gully between the sandbank and the shore. This morning, the girl could jump across it. Now water was running in, quietly, without a single wave. In front, the sea still looked far away.",
+      "text": "拉著布的那根繩子，另外一頭往下，垂到沙洲後面靠岸的那條溝裡。你們走到溝邊，太太伸手攔住你，不准下去。早上一跳就過得去的溝，現在有水。她把一根棍子伸進去，一個手掌深，而且一直往裡面流，安安靜靜的，一點浪花也沒有。前面的海，還是遠遠的一條線。",
+      "en": "The rope went down into the gully between the sandbank and the shore. The woman put out her arm, so you stopped at the edge. She pushed a stick into the water. It was as deep as a hand, and more was running in, quietly, without a single wave. In front, the sea still looked far away.",
       "listen": "quietly",
       "next": "b05"
     },
@@ -245,8 +247,8 @@
     },
     "b06": {
       "type": "narration",
-      "text": "就在這時候，石階上傳來第三十聲：「上岸！現在！」聲音跟前面二十九次一模一樣大。沙洲上，跑的人沒有幾個。七塊木頭躺得平平的，有一塊還舉起手，搖了搖。你數溝裡的石頭，水每過一下，就吃掉一塊。",
-      "en": "Just then, the thirtieth shout came from the steps. \"Out of the water! Now!\" It was exactly as loud as the first twenty-nine. Seven logs didn't move. One of them lifted a hand and waved.",
+      "text": "就在這時候，石階上傳來第三十聲：「上岸！現在！」聲音跟前面二十九次一模一樣大。沙洲上，跑的人沒有幾個。七塊木頭躺得平平的，有一塊還舉起手，搖了搖。你數棍子上的刻痕，水一分鐘爬上來一格。太太算了算，照這樣，再十二分鐘就到你的膝蓋。",
+      "en": "Just then, the thirtieth shout came from the steps. \"Back to the shore! Now!\" It was exactly as loud as the first twenty-nine. Seven logs didn't move. One of them lifted a hand and waved. The water was climbing up the stick. \"Twelve more minutes,\" said the woman, \"and it'll reach your knees.\"",
       "listen": "thirtieth",
       "next": "o01"
     },
@@ -255,7 +257,7 @@
       "prompt": "水從後面進來了。走回去要八分鐘，溝再十二分鐘就淹過膝蓋。先做什麼，後做什麼？",
       "items": [
         "不要自己跑出去，站在石階這邊，大聲叫沙洲上的船工和拉斯",
-        "指著後面的溝喊：「水在後面！」讓大人知道往哪裡看",
+        "大人回頭了，就指著後面的溝喊：「水在後面！」讓他們知道往哪裡看",
         "大人把孩子叫起來數人數，大的牽小的，桶子不撿",
         "大家一起走最高的那一條沙，走回石階",
         "上了石階，再數一次，一個也不能少"
@@ -275,12 +277,12 @@
     "t01": {
       "type": "tale",
       "title": "三百二十公尺",
-      "text": "後來大兒子說，那三百二十公尺，是他走過最長的路。\n\n拉斯走在最前面，手上還抓著切西瓜的刀鞘，刀子他先插回桶子裡了。他走沙洲中間最高的那一條，走幾步就用腳跺一跺，踩到硬的才往前。船工走在最後面，倒著走，眼睛一直看著後面。\n\n中間是二十個孩子，大的牽小的，兩個兩個。沒有人跑。拉斯說不可以跑，跑了會跌倒，跌倒了要停下來，停下來更慢。\n\n「我的桶子！」有人喊。\n\n「桶子會自己游泳。」拉斯說，「走。」\n\n大兒子左手牽妹妹，右手牽弟弟。走到一半，他回過頭看了一眼。剛才他當木頭的地方，沙子已經變成深色的，亮亮的，然後那塊沙子上有了天空。他看見自己的帽子漂起來，轉了半圈。\n\n他的手抓得很緊，妹妹說：「哥，痛。」\n\n「對不起。」他說。可是他沒有放鬆。\n\n石階上，藤壺騎士站在最前面那一級，水已經碰到牠的鐵靴子。牠沒有再喊了。牠伸出一隻手套，手心朝上，放在那裡。第一個走到的孩子抓住它，借一下力，跳上石階。第二個，第三個。小龍蹲在旁邊，大聲地數。\n\n「十八、十九……二十！」\n\n船工最後一個上來。他的褲管溼到小腿。他叫大家站好，又從頭數了一遍。二十。他再數一遍。二十。數完，他就坐下去了，用手抹臉，手在抖。\n\n八分鐘。\n\n你回頭看那條溝。早上的石頭一塊也看不見了，水是綠色的，很平，平得像一條路。再過四分鐘，它就會淹過膝蓋。二十個人看著它，連小龍都閉上了嘴巴。\n\n大兒子走到騎士前面。他沒有帽子可以拿下來，就摸了摸頭髮。\n\n「你喊的，」他說，「這一次是對的。」\n\n騎士想了很久。\n\n「你們，」牠說，「回來了。很好。」",
+      "text": "後來大兒子說，那三百二十公尺，是他走過最長的路。\n\n拉斯走在最前面，手上還抓著一塊西瓜皮，刀子留在石階的桌上。他走沙洲中間最高的那一條，走幾步就用腳跺一跺，踩到硬的才往前。船工走在最後面，走幾步就回頭看一次水。\n\n中間是二十個孩子，大的牽小的，兩個兩個。沒有人跑。拉斯說不可以跑，跑了會跌倒，跌倒了要停下來，停下來更慢。\n\n「我的桶子！」有人喊。\n\n「桶子會自己游泳。」拉斯說，「走。」\n\n大兒子左手牽妹妹，右手牽弟弟。走到一半，他回過頭看了一眼。剛才他當木頭的地方，沙子已經變成深色的，亮亮的，然後那塊沙子上有了天空。他看見自己的帽子漂起來，轉了半圈。\n\n他的手抓得很緊，妹妹說：「哥，痛。」\n\n「對不起。」他說。可是他沒有放鬆。\n\n石階上，藤壺騎士站在最前面那一級，水已經碰到牠的鐵靴子。牠沒有再喊了。牠伸出一隻手套，手心朝上，放在那裡。第一個走到的孩子抓住它，借一下力，跳上石階。第二個，第三個。小龍蹲在旁邊，大聲地數。\n\n「十八、十九……二十！」\n\n船工最後一個上來。他的褲管溼到小腿。他叫大家站好，又從頭數了一遍。二十。他再數一遍。二十。數完，他坐下去，用手抹臉，抹了好幾次。\n\n八分鐘。\n\n你回頭看那條溝。早上的石頭一塊也看不見了，水是綠色的，很平，平得像一條路。再過四分鐘，它就會到你的膝蓋。水會流，還沒有到膝蓋，小的孩子就站不住了。二十個人看著它，連小龍都閉上了嘴巴。\n\n大兒子走到騎士前面。他沒有帽子可以拿下來，就摸了摸頭髮。\n\n「你喊的，」他說，「這一次是對的。」\n\n騎士想了很久。\n\n「你們，」牠說，「回來了。很好。」",
       "next": "b08"
     },
     "b08": {
       "type": "narration",
-      "text": "西瓜還在桌上，切好了，沒有人拿。過了一下，數海鷗的女孩問騎士，既然看得到溝，為什麼不喊「水在後面」？騎士看看自己的手套。牠說，牠只會兩句話，以前的船長只教牠兩句。大兒子張開嘴，又閉起來。",
+      "text": "西瓜還在桌上，切好了，沒有人拿。過了一下，數海鷗的女孩問騎士，既然看得到溝，為什麼不喊「水在後面」？騎士看看自己的手套。牠說，牠會喊的只有兩句，以前的船長只教牠兩句。大兒子低下頭，用腳趾頭在石頭上畫圈圈。",
       "en": "Nobody touched the watermelon. \"You could see the gully,\" said the girl. \"Why didn't you shout, 'The water's behind you'?\" The knight looked at its gloves. \"I know two shouts,\" it said. \"They only taught me two.\"",
       "listen": "gloves",
       "next": "b09"
@@ -288,7 +290,7 @@
     "b09": {
       "type": "line",
       "speaker": "dock-son",
-      "text": "……那我教你第三句。可是還是不行，要是每隔四分鐘喊一次，教幾句都沒有用。我們到底要聽什麼？",
+      "text": "那我教你第三句。可是還是不行，要是每隔四分鐘喊一次，教幾句都沒有用。我們到底要聽什麼？",
       "en": "Then I'll teach you a third one. But that won't be enough. If you shout every four minutes, we'll stop listening again. What should we listen for?",
       "listen": "listening",
       "next": "b10"
@@ -328,21 +330,21 @@
     },
     "b11a": {
       "type": "narration",
-      "text": "拉斯捐出一個破鍋子。騎士敲一下，噹，孩子們抬頭看溝，水還遠，低頭繼續挖。整個下午牠只敲了四次一下，沒有敲過三下。牠說牠的手很想敲。大兒子就教牠，很想敲的時候，先數到十。",
-      "en": "Las gave the knight a broken pot. One bang: everyone looked up at the gully, and then went on digging. The knight banged four times that afternoon, but never three in a row. \"My hand wants to,\" it said.",
+      "text": "第二天退潮以後，拉斯捐出一個破鍋子。騎士敲一下，噹，孩子們抬頭看溝，溝還是乾的，低頭繼續挖。牠只敲過四次，每次都只有一下。牠說牠的手很想敲。大兒子就教牠，很想敲的時候，先數到十。",
+      "en": "The next day, at low tide, Las gave the knight a broken pot. One bang: everyone looked up at the gully, and then went on digging. The knight banged only four times, just once each time. \"My hand wants to,\" it said.",
       "listen": "bang",
       "next": "b12"
     },
     "b11b": {
       "type": "narration",
-      "text": "新的紅布綁在溝邊的標竿上，紅得刺眼。孩子兩個兩個輪班，一班數五百下。第一班是女孩和她哥哥，他們兩個瞪著紅布，連眨眼睛都輪流。騎士站在後面，也瞪著，牠沒有眼皮，所以牠從來不用輪流。",
-      "en": "They tied new red cloth to a pole by the gully. The children took turns, two at a time. The girl and her brother were first, and they even took turns blinking. The knight never had to blink at all.",
+      "text": "第二天退潮以後，新的紅布綁在溝邊的標竿上，紅得刺眼。孩子兩個兩個輪班，一班數五百下。第一班是女孩和她哥哥，他們兩個瞪著紅布，連眨眼睛都輪流。騎士站在後面，也瞪著，牠沒有眼皮，所以牠從來不用輪流。",
+      "en": "The next day, at low tide, they tied new red cloth to a pole by the gully. The children took turns, two at a time. The girl and her brother were first, and they even took turns blinking. The knight never had to blink at all.",
       "listen": "blinking",
       "next": "b12"
     },
     "b12": {
       "type": "narration",
-      "text": "傍晚，大家坐在石階上寫規矩，是玩水的人自己寫的，大人只准改錯字。一共五條，寫在西瓜皮上，後來怕爛掉，又抄到木板上。騎士聽他們念，念到一條，點一次頭，頭盔咔咔響。念到第五條，牠沒有聽懂，請他們再念一次。",
+      "text": "那天傍晚，大家坐在石階上寫規矩，是玩水的人自己寫的，大人只准改錯字。一共五條，寫在西瓜皮上，後來怕爛掉，又抄到木板上。騎士聽他們念，念到一條，點一次頭，頭盔咔咔響。念到第五條，牠沒有聽懂，請他們再念一次。",
       "en": "That evening, the children wrote their own rules on a piece of watermelon skin. There were five. The knight nodded at each one. It didn't understand the last one, so they read it again.",
       "listen": "rules",
       "next": "p02"
@@ -350,7 +352,7 @@
     "p02": {
       "type": "passage",
       "title": "沙洲的五條規矩",
-      "text": "（玩的人寫的。原稿寫在西瓜皮上，已經被小龍吃掉了，這是抄的。）\n\n一、下去以前，先請大人量後面的溝。\n大人用腳踩。水到大人的腳踝，今天就不下去，在石階上玩。石階上也可以蓋城堡，只是要自己提沙子。\n（不要看前面的海。前面的海會騙人，它看起來永遠很遠。）\n\n二、兩個大人，一個在前面，一個在後面。\n大人說要去拿東西，要等另外一個大人來。\n帽子蓋在臉上的大人，不算大人。\n拉斯說他切西瓜也算在，不算。切西瓜的時候眼睛在看西瓜。\n\n三、最遠走到插棍子的地方。\n那裡走回來要八分鐘。溝裡的水從看見到淹過膝蓋，十二分鐘。\n八分鐘走回來，還剩四分鐘。\n四分鐘不是拿來撿桶子的。是拿來等走最慢的那個人。\n\n四、聽到要回來，就回來。\n不用先問是不是真的。先回來，再問。\n白跑了，可以請喊的人吃西瓜，也可以叫他唱歌。\n可是下一次，還是要回來。\n\n五、笑別人先上岸的人，要去洗桶子。全部的桶子。\n\n【簽名】\n二十個名字，一個龍腳印，一個手套印。\n\n【後來加的，字很大，每一筆都用力】\n規矩很好。我每天來。\n有椅子。我不坐。",
+      "text": "（玩的人寫的。原稿寫在西瓜皮上，已經被小龍吃掉了，這是抄的。）\n\n一、下去以前，先請大人量後面的溝。\n大人用腳踩。水到大人的腳踝，今天就不下去，在石階上玩。石階上也可以蓋城堡，只是要自己提沙子。\n（不要看前面的海。前面的海會騙人，它看起來永遠很遠。）\n\n二、兩個大人，一個在前面，一個在後面。\n大人說要去拿東西，要等另外一個大人來。\n帽子蓋在臉上的大人，不算大人。\n拉斯說他切西瓜也算在，不算。切西瓜的時候眼睛在看西瓜。\n\n三、最遠走到插棍子的地方。\n那裡走回來要八分鐘。溝裡的水從看見到膝蓋，十二分鐘。\n所以一看見水進溝就走，不等。\n多出來的四分鐘，不是拿來撿桶子的，是給走最慢的那個人的。\n洞不可以挖得比膝蓋深。小龍也是。\n\n四、聽到要回來，就回來。\n不用先問是不是真的。先回來，再問。\n白跑了，可以請喊的人吃西瓜，也可以叫他唱歌。\n可是下一次，還是要回來。\n\n五、笑別人先上岸的人，要去洗桶子。全部的桶子。\n\n【簽名】\n二十個名字，一個龍腳印，一個手套印。\n\n【後來加的，字很大，每一筆都用力】\n規矩很好。我每天來。\n有椅子。我不坐。",
       "questions": [
         {
           "id": "q6-thirty-shouts-p02-1",
@@ -359,7 +361,7 @@
           "choices": [
             "不用改，十一分鐘還是比十二分鐘少一點",
             "不用改，叫他聽到聲音以後用跑的就可以",
-            "把第三條的四分鐘改成拿來撿大家的桶子",
+            "把第三條的四分鐘改成拿來撿桶子",
             "棍子往石階這邊移，讓他也能八分鐘走到"
           ],
           "answer": 3,
@@ -384,7 +386,7 @@
     "b13": {
       "type": "line",
       "speaker": "dock-son",
-      "text": "第五條是寫給我的啦。……二十個桶子，我已經洗完了。",
+      "text": "第五條是寫給我的啦。二十個桶子，我已經洗完了。",
       "en": "Rule number five is really for me. I've already washed them. All twenty buckets.",
       "listen": "washed",
       "next": "b14"

@@ -78,14 +78,14 @@
       "object": "road-widow",
       "ending": "third-village",
       "talk": [
-        "第一村的人天還沒有亮就出門，乾脆把棉被也帶著，賣到一半，躺下來睡。……有人以為棉被也在賣，買走了兩條。"
+        "第一村的人天一亮就跟大人出門，乾脆把棉被也帶著，賣到一半，躺下來睡。有人以為棉被也在賣，買走了兩條。"
       ]
     },
     {
       "object": "road-widow",
       "ending": "take-turns",
       "talk": [
-        "這個月輪到我們當主人，我家要睡六個人。我把床讓出來，睡在桌子上。……下個月換我去睡別人的桌子。"
+        "這個月輪到我們當主人，我家要睡六個人。我把床讓出來，睡在桌子上。下個月換我去睡別人的桌子。"
       ]
     },
     {
@@ -135,7 +135,7 @@
     "a04": {
       "type": "line",
       "speaker": "village-girl",
-      "text": "我們村子本來就這麼大。……是心裡覺得這麼大。我畫的時候，畫到自己家的門，就捨不得畫小。",
+      "text": "我們村子本來就這麼大。好啦，是心裡覺得這麼大。我畫的時候，畫到自己家的門，就捨不得畫小。",
       "en": "Our village really is this big. Well, it feels this big. When I came to our own front door, I couldn't make it small.",
       "listen": "front",
       "next": "a05"
@@ -151,7 +151,7 @@
     "p01": {
       "type": "passage",
       "title": "四張地圖旁邊的說明",
-      "text": "（四個人各自念，愛爾莎叫他們把「一根手指代表多長」也寫出來。大家本來都忘了寫。）\n\n【第一村，踩石頭的女孩】\n一根手指，一公里。\n第一村到第二村，五根手指。\n第三村呢？第三村在紙外面。紙不夠大，我在旁邊寫了「很遠」。第四村我寫「更遠」。\n我們家到井邊，我也畫了，也是一根手指。其實只有五十步，可是我每天要提水，走起來就有那麼遠。\n\n【第二村，戴草帽的男孩】\n一根手指，半公里。\n第二村往西到第一村，十根手指。往東到第三村，十四根手指。\n我畫得最仔細，連路上那隻愛追人的鵝都有。所以紙接了三張。\n鵝站的地方有打叉，過那裡要跑。\n\n【第三村，雷尼】\n一根手指，兩公里。\n第三村往西到第二村，三根半。往東到第四村，六根。\n那半根是我阿姨用鞋子量的，她說很準。\n\n【第四村，抱南瓜的女孩】\n一根手指，三公里。\n第四村往西到第三村，四根手指。\n再過去就是天邊了。（這句是我弟弟寫的。）\n我們村子的房子，每一間我都畫了，三十一間。別的村子我只畫一間，不是看不起你們，是我沒有去過，不知道長什麼樣子。\n\n【愛爾莎寫在最底下】\n四張都沒有畫錯。\n可是不能就這樣接起來。為什麼？",
+      "text": "（四個人各自念，愛爾莎叫他們把「一根手指代表多長」也寫出來。大家本來都忘了寫。）\n\n【第一村，踩石頭的女孩】\n一根手指，一公里。\n第一村到第二村，五根手指。\n第三村呢？第三村在紙外面。紙不夠大，我在旁邊寫了「很遠」。第四村我寫「更遠」。\n我們家到井邊，我也畫了，也是一根手指。其實只有五十步，可是我每天要提水，走起來就有那麼遠。\n\n【第二村，戴草帽的男孩】\n一根手指，半公里。\n第二村往西到第一村，十根手指。往東到第三村，十四根手指。\n我畫得最仔細，連路上那隻愛追人的鵝都有。所以紙接了三張。\n鵝站的地方有打叉，過那裡要跑。\n\n【第三村，雷尼】\n一根手指，兩公里。\n第三村往西到第二村，三根半。往東到第四村，六根。\n那半根是我阿姨用鞋子量的，她說很準。\n\n【第四村，抱南瓜的女孩】\n一根手指，三公里。\n第四村往西到第三村，四根手指。\n再過去就是天邊了。（這句是我弟弟寫的。）\n我們村子的房子，每一間我都畫了，三十一間。別的村子我只畫一間，不是看不起你們，是我沒有去過，不知道長什麼樣子。\n\n【愛爾莎寫在最底下】\n村子跟村子中間的路，四張都沒有畫錯。\n可是不能就這樣接起來。為什麼？",
       "questions": [
         {
           "id": "q6-who-is-in-the-middle-p01-1",
@@ -184,8 +184,8 @@
     },
     "b01": {
       "type": "narration",
-      "text": "愛爾莎搬來一張長紙，叫大家說好，從現在起，一根手指就是兩公里。她把自己的手指伸出來，南瓜女孩也伸出來，兩根手指差了一大截。最後用小龍的爪子當尺，因為牠只有一隻，不會有人說自己的比較準。",
-      "en": "Elsa put down a long sheet of paper. \"From now on, one finger is two kilometres,\" she said. But everyone's fingers were different. In the end, you used one of the dragon's claws, and nobody could argue.",
+      "text": "愛爾莎搬來一張長紙，叫大家說好，從現在起，一根手指就是兩公里。她把自己的手指伸出來，南瓜女孩也伸出來，兩根手指差了一大截。最後用小龍的爪子當尺，因為龍只有一隻，不會有人說自己的比較準。",
+      "en": "Elsa put down a long sheet of paper. \"From now on, one finger is two kilometers,\" she said. But everyone's fingers were different. In the end, you used one of the dragon's claws, and nobody could argue.",
       "listen": "claws",
       "next": "b02"
     },
@@ -200,7 +200,7 @@
       "type": "line",
       "speaker": "elsa",
       "text": "第一村在這裡。五公里，第二村。十二公里，第三村。二十四公里，第四村。……好了。現在你們指給我看，中間在哪裡？",
-      "en": "The First Village is here. Five kilometres, the Second. Twelve, the Third. Twenty-four, the Fourth. Now, show me. Where is the middle?",
+      "en": "The First Village is here. Five kilometers, the Second. Twelve, the Third. Twenty-four, the Fourth. Now, show me. Where is the middle?",
       "listen": "show",
       "next": "b04"
     },
@@ -230,7 +230,7 @@
     "t01": {
       "type": "tale",
       "title": "推豆子",
-      "text": "他們決定真的走一遍。用豆子走。\n\n規矩是愛爾莎定的，一戶一顆，把每一顆豆子推到市集去，推一公里，就在旁邊畫一筆。誰的筆畫少，誰贏。\n\n先試第二村。第二村的四十顆不用動，男孩翹起腳來，吹口哨。第一村的六十二顆，推五公里。第三村的五十五顆，推七公里。第四村的三十一顆，要推十九公里。\n\n南瓜女孩自己推。\n\n她把三十一顆圍在手掌裡，往西邊推。推過第三村，沒有停。推到後來，有一顆滾出去了，掉到桌子底下，她鑽進去找，找到了，用衣服擦一擦，放回來。\n\n「這一顆是我阿公。」她說。\n\n大家笑了，她也笑了。她繼續推，推完，甩甩手。\n\n「好遠喔。」她說。\n\n畫了一千兩百八十四筆。正確的說，沒有真的畫那麼多，愛爾莎教他們用乘的。\n\n再試第三村。豆子全部推回去，重新來。這次第一村的六十二顆要走十二公里，踩石頭的女孩推得滿頭大汗。第二村走七公里。第四村的三十一顆，也是十二公里。南瓜女孩推到第三村就停了，她看看路，看看手。\n\n「到了？」\n\n「到了。」雷尼說。\n\n一千三百九十六筆。\n\n「看吧！」戴草帽的男孩跳起來，「多了一百多！我們第二村贏！」\n\n南瓜女孩沒有說話，她從三十一顆裡面，挑出剛才掉下去的那一顆，放在手心。\n\n「阿公一天走十二公里，」她說，「再多，他的腳會腫。去第二村，他要走兩天。」\n\n男孩的手還舉著，舉在那裡，過了一下，才放下來。他蹲下去，幫她把其他的豆子也撿起來了。",
+      "text": "他們決定真的走一遍。用豆子走。\n\n規矩是愛爾莎定的，一戶一顆，把每一顆豆子推到市集去，推一公里，就在旁邊畫一筆。誰的筆畫少，誰贏。\n\n先試第二村。第二村的四十顆不用動，男孩翹起腳來，吹口哨。第一村的六十二顆，推五公里。第三村的五十五顆，推七公里。第四村的三十一顆，要推十九公里。\n\n南瓜女孩自己推。\n\n她把三十一顆圍在手掌裡，往西邊推。推過第三村，沒有停。推到後來，有一顆滾出去了，掉到桌子底下，她鑽進去找，找到了，用衣服擦一擦，放回來。\n\n「這一顆是我阿公。」她說。\n\n大家笑了，她也笑了。她繼續推，推完，甩甩手。\n\n「好遠喔。」她說。\n\n畫了一千兩百八十四筆。正確的說，沒有真的畫那麼多，愛爾莎教他們用乘的。\n\n再試第三村。豆子全部推回去，重新來。這次第一村的六十二顆要走十二公里，踩石頭的女孩推得滿頭大汗。第二村走七公里。第四村的三十一顆，也是十二公里。南瓜女孩推到第三村就停了，她看看路，看看手。\n\n「到了？」\n\n「到了。」雷尼說。\n\n一千三百九十六筆。\n\n「看吧！」戴草帽的男孩跳起來，「多了一百多！我們第二村贏！」\n\n南瓜女孩從三十一顆裡面，挑出剛才掉下去的那一顆，放在手心。\n\n「阿公一天走十二公里，」她說，「再多，他的腳會腫。去第二村，他要走兩天。」\n\n男孩看看那顆豆子，不跳了。他蹲下去，幫她把其他的豆子也撿起來了。",
       "next": "c01"
     },
     "c01": {
@@ -278,8 +278,8 @@
           "choices": [
             "一個用公里算，一個用一天走多少步來算",
             "一個先想大多數人，一個先想最遠的人",
-            "一個是照地圖算的，一個是用猜的",
-            "一個想要辦市集，一個不想要辦市集"
+            "一個是照地圖算的，一個是走過才算的",
+            "一個怕大家走太遠，一個怕東西賣不完"
           ],
           "answer": 1,
           "explanation": "數字都一樣，問的事不一樣。一個問怎樣讓全部加起來最少，一個問怎樣讓每個人都到得了。"
@@ -290,15 +290,15 @@
     "c02": {
       "type": "line",
       "speaker": "hagen",
-      "text": "打仗的時候，元帥都把鍋子放在隊伍中間。有一次隊伍拉得很長，鍋子還是在中間，最後面的人走到，湯都沒有了。……後來他就把鍋子放在最後面。",
-      "en": "In the old days, the marshal kept the soup pot in the middle of the line. But the last men always got there too late, and it was empty. So he put the pot at the back.",
+      "text": "打仗的時候，元帥都把鍋子放在隊伍中間。有一次隊伍拉得很長，鍋子還是在中間，最後面的人走到，湯都沒有了。後來他就把鍋子放在最後面。",
+      "en": "In the old days, the marshal kept the soup pot in the middle of the line. Once, the line was very long, and when the last men arrived, the pot was empty. So he put the pot at the back.",
       "listen": "empty",
       "next": "c03"
     },
     "c03": {
       "type": "line",
       "speaker": "dragon",
-      "text": "那走在最前面的人怎麼辦？……喔。他們走回來喝。他們比較有力氣。",
+      "text": "那走在最前面的人怎麼辦？喔。他們走回來喝。他們比較有力氣。",
       "en": "Then what did the men at the front do? Oh, I see. They walked back for their soup. They weren't so tired.",
       "listen": "front",
       "next": "c04"
@@ -332,15 +332,15 @@
     },
     "d01a": {
       "type": "narration",
-      "text": "雷尼高興得在地上打滾。踩石頭的女孩算了算，十二公里，天沒有亮就要出門，她說沒關係，她可以在路上踩石頭。第二村的媽媽想了一下，說他們有兩輛車，走得快，順路可以先去接第一村的老人，這樣車也不會空著。",
-      "en": "Renny rolled on the ground with joy. \"We'll have to leave before sunrise,\" said the girl from the First Village, \"but I can step on stones all the way.\" The mother from the Second Village offered two carts. \"We'll pick up your old people first,\" she said.",
+      "text": "雷尼高興得在地上打滾。踩石頭的女孩算了算，十二公里，天一亮就要跟大人出門，她說沒關係，她可以在路上踩石頭。第二村的媽媽想了一下，說他們有兩輛車，可以多繞五公里，先去接第一村的老人，再一起往東走。",
+      "en": "Renny rolled on the ground with joy. \"We'll have to leave at sunrise with the grown-ups,\" said the girl from the First Village, \"but I can step on stones all the way.\" The mother from the Second Village offered two carts. \"We'll pick up your old people first,\" she said.",
       "listen": "sunrise",
       "next": "d02"
     },
     "d01b": {
       "type": "narration",
-      "text": "誰先當主人，用抽豆子的，第四村抽到了，南瓜女孩尖叫得連井底都有回音。她馬上開始算床，家裡三張，隔壁兩張，草堆可以睡五個。輪到最遠的那個月，大家前一天就到，她說，那天晚上不准早睡，要講故事。",
-      "en": "You used beans to choose the first host, and the Fourth Village won. The girl screamed so loudly that the well screamed back. Then she counted beds. \"Three at my house, two next door, and five in the hay,\" she said. \"And nobody goes to sleep early!\"",
+      "text": "誰先當主人，用抽豆子的，第四村抽到了，南瓜女孩尖叫得連井底都有回音。她馬上開始算床，家裡三張，隔壁兩張，草堆可以睡五個。第一村的老人走不了那麼遠，雷尼說，先在第三村睡一晚。南瓜女孩說，到了她家，不准早睡，要講故事。",
+      "en": "You used beans to choose the first host, and the Fourth Village won. The girl screamed so loudly that the well screamed back. Then she counted beds. \"Three at my house, two next door, and five in the hay,\" she said. \"The old people can rest at our village on the way,\" said Renny. \"And nobody goes to sleep early!\" said the girl.",
       "listen": "host",
       "next": "d02"
     },
@@ -354,7 +354,7 @@
     "d03": {
       "type": "line",
       "speaker": "elsa",
-      "text": "畫吧，畫吧。路畫對了就好。……我以前畫圖，不准人家多畫一筆。現在想想，那種圖，掛起來好冷清。",
+      "text": "畫吧，畫吧。路畫對了就好。我以前畫圖，不准人家多畫一筆。現在想想，那種圖，掛起來好冷清。",
       "en": "Go on, draw whatever you like. The roads are right, and that's enough. I never used to let anyone add a single line. Those maps looked so lonely on the wall.",
       "listen": "lonely",
       "next": "br"

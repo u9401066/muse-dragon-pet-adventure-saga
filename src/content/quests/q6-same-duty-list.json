@@ -110,8 +110,8 @@
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "七月十三日晚上，守路人的宿舍裡，十二個人坐在床上，全部在指別人。有人半夜打呼，打得屋頂的灰都掉下來，可是沒有人承認。吵到最後，守路的人說，不然就算老胡的好了，反正老胡從來不會回嘴。",
-      "en": "On the night of July 13th, twelve road keepers sat on their beds and pointed at each other. Somebody snored so loudly that dust fell from the roof. \"Let's say it was Old Hu,\" said one. \"He never argues.\"",
+      "text": "七月中的一個晚上，守路人的宿舍裡，十二個人坐在床上，全部在指別人。有人半夜打呼，打得屋頂的灰都掉下來，可是沒有人承認。吵到最後，守路的人說，不然就算老胡的好了，反正老胡從來不會回嘴。",
+      "en": "One night in the middle of July, twelve road keepers sat on their beds and pointed at each other. Somebody snored so loudly that dust fell from the roof. \"Let's say it was Old Hu,\" said one. \"He never argues.\"",
       "listen": "argues",
       "next": "a02"
     },
@@ -133,7 +133,7 @@
     "a04": {
       "type": "line",
       "speaker": "road-keeper",
-      "text": "我來的時候，他們就在表上了。……我沒有見過他們。我以為他們上晚班，我上早班。",
+      "text": "我來的時候，他們就在表上了。我沒有見過他們。我以為他們上晚班，我上早班。",
       "en": "Their names were already there when I came. I've never met them. I thought they worked at night, and I worked in the daytime.",
       "listen": "already",
       "next": "a05"
@@ -141,8 +141,8 @@
     "a05": {
       "type": "line",
       "speaker": "hagen",
-      "text": "老胡？阿部？他們兩個十年前就搬走了啊！我去送的！老胡還欠我一頂帽子！……那，每四天，是誰在掃地？",
-      "en": "Old Hu? Abu? They both moved away ten years ago! I waved goodbye to them! Old Hu still has my hat! So who sweeps the floor every four days?",
+      "text": "老胡？阿部？他們兩個十年前就搬走了啊！我去送的！老胡還欠我一頂帽子！那，每四天，是誰在掃地？我半夜聽見的喀喀聲，又是誰？",
+      "en": "Old Hu? Abu? They both moved away ten years ago! I waved goodbye to them! Old Hu still has my hat! So who sweeps the floor every four days? And what makes that clicking noise at night?",
       "listen": "sweeps",
       "next": "a06"
     },
@@ -189,22 +189,22 @@
     },
     "a07": {
       "type": "narration",
-      "text": "你在地上畫格子，一天一格，掃地的踩一下，剪燈芯的踩一下。十二格，兩個腳印疊在一起。你抬起頭說，就是今天夜裡。十二個人聽完，一句話也沒說，全部把被子拉到頭上，只剩哈根一個人坐在外面，還有你。",
-      "en": "You drew twelve squares on the floor and jumped along them. Both jobs landed on the same one. \"It's tonight,\" you said. Nobody spoke. The road keepers all pulled their blankets over their heads.",
+      "text": "你在地上畫格子，一天一格，掃地的踩一下，剪燈芯的踩一下。十二格，兩個腳印疊在一起。你抬起頭說，七月十三日，就是今天夜裡。十二個人聽完，一句話也沒說，全部把被子拉到頭上，只剩哈根一個人坐在外面，還有你。",
+      "en": "You drew twelve squares on the floor and jumped along them. Both jobs landed on the same one. \"July 13th,\" you said. \"That's tonight.\" Nobody spoke. The road keepers all pulled their blankets over their heads.",
       "listen": "squares",
       "next": "b01"
     },
     "b01": {
       "type": "narration",
-      "text": "樓梯底下躲得下兩個半人，小龍就是那半個。哈根把燈蓋住，留一條縫。十點，什麼也沒有。十一點，打呼的聲音開始了，呼──嚕，是蓋著被子最先不敢說話的那一個。哈根用力憋笑，憋得鬍子一直抖。",
-      "en": "There was just enough room under the stairs. Hagen covered the lamp. At eleven, the snoring began, and it came from the very large road keeper. Hagen tried so hard not to laugh that his beard shook.",
+      "text": "樓梯底下躲得下兩個半人，小龍就是那半個。哈根說，跟著我，不准自己跑出去。他把燈罩轉到只剩一條縫。十點，什麼也沒有。十一點，打呼的聲音開始了，呼──嚕，是蓋著被子最先不敢說話的那一個。哈根用力憋笑，憋得鬍子一直抖。",
+      "en": "There was just enough room under the stairs. \"Stay with me,\" said Hagen, and he turned the lamp down until there was only a thin line of light. At eleven, the snoring began, and it came from the very large road keeper. Hagen tried so hard not to laugh that his beard shook.",
       "listen": "beard",
       "next": "b02"
     },
     "b02": {
       "type": "line",
       "speaker": "dragon",
-      "text": "……有聲音。喀。你有沒有聽見？喀，喀。它在外面。它進來了。它沒有腳步聲，它只有喀！",
+      "text": "有聲音。喀。你有沒有聽見？喀，喀。它在外面。它進來了。它沒有腳步聲，它只有喀！",
       "en": "I heard something. Click. Did you hear it? Click, click. It's outside. Now it's coming in. It has no footsteps. It only has clicks!",
       "listen": "footsteps",
       "next": "b03"
@@ -212,14 +212,14 @@
     "b03": {
       "type": "narration",
       "text": "門開了。月光底下，一副盔甲走進來，頭盔裡面黑黑的，沒有人。牠走到燈旁邊，把大剪刀舉起來，喀，剪下一點點燈芯，剪得很平。就在這時候，床上有人說夢話，說得好清楚：「今天是誰在值班？」",
-      "en": "The door opened, and an empty suit of armour walked in. It lifted a pair of large scissors and cut the lamp, very neatly. Just then, somebody talked in his sleep. \"Who's on duty tonight?\" he said.",
+      "en": "The door opened, and an empty suit of armor walked in. It lifted a pair of large scissors and cut the lamp, very neatly. Just then, somebody talked in his sleep. \"Who's on duty tonight?\" he said.",
       "listen": "duty",
       "next": "b04"
     },
     "b04": {
       "type": "line",
       "speaker": "hollow-armor",
-      "text": "……是我。我在。不要趕我走。我有值班。我每一次都有！",
+      "text": "是我。我在。不要趕我走。我有值班。我每一次都有！",
       "en": "It's me. I'm here. Don't send me away. I'm on duty. I've come every single time!",
       "listen": "single",
       "next": "b05"
@@ -227,7 +227,7 @@
     "b05": {
       "type": "narration",
       "text": "牠的手抖了一下，剪刀掉在地上，好大的一聲。十二個人同時坐起來，同時大叫。盔甲以為他們要把牠趕出去，往後退，退到牆邊，再也沒有地方退，就把劍拔出來了，劍尖指著門口。哈根把你往後拉，叫大家趴下。",
-      "en": "Its hand shook, and the scissors hit the floor. Twelve men sat up and screamed. The armour thought they wanted to throw it out. It backed into the wall and pulled out its sword. \"Everybody down!\" shouted Hagen.",
+      "en": "Its hand shook, and the scissors hit the floor. Twelve men sat up and screamed. The armor thought they wanted to throw it out. It backed into the wall and pulled out its sword. \"Everybody down!\" shouted Hagen.",
       "listen": "scissors",
       "next": "b06"
     },
@@ -242,14 +242,14 @@
     "b07": {
       "type": "narration",
       "text": "「主人未歸，此誓不解。」你念完，劍尖慢慢放低了。牠把劍收回去，收了兩次才對準。床底下伸出十二個頭。守路的人第一個爬出來，把剪刀撿起來，看了看，轉過來，把手把的那一頭遞給牠。",
-      "en": "You read its whole name, and the sword came down slowly. Twelve heads came out from under the beds. The road keeper picked up the scissors, turned them around, and gave the handle side to the armour.",
+      "en": "You read its whole name, and the sword came down slowly. Twelve heads came out from under the beds. The road keeper picked up the scissors, turned them around, and gave the handle side to the armor.",
       "listen": "handle",
       "next": "b08"
     },
     "b08": {
       "type": "line",
       "speaker": "hollow-armor",
-      "text": "有名字。沒有人來。……我每天站在門口，我也在等人。我就想，那我替他剪。",
+      "text": "有名字。沒有人來。我每天夜裡站在門口，我也在等人。我就想，那我替他剪。",
       "en": "There was a name on the list, and nobody came. I stand by the door every night, and I'm waiting for somebody, too. So I thought, I'll cut the lamp for him.",
       "listen": "waiting",
       "next": "b09"
@@ -266,21 +266,21 @@
       "type": "line",
       "speaker": "hollow-armor",
       "text": "掃地，不是我。我彎不下去。",
-      "en": "The floor isn't me. I can't bend down.",
+      "en": "The floor? That wasn't me. I can't bend down.",
       "listen": "bend",
       "next": "b11"
     },
     "b11": {
       "type": "narration",
-      "text": "牠試給你們看，彎到一半，咔，卡住了，兩個人才把牠扶直。所有的人又看了看地板。如果不是牠，那就還有一個。哈根把燈蓋回去，這一次，樓梯底下擠了十四個人，加一副盔甲，加半隻龍，腳都露在外面。",
-      "en": "It tried to show you, got stuck halfway, and two men had to push it straight again. So there was somebody else! This time, fourteen people, one suit of armour, and half a dragon hid under the stairs.",
+      "text": "牠試給你們看，彎到一半，咔，卡住了，兩個人才把牠扶直。所有的人又看了看地板。如果不是牠，那就還有一個。哈根又把燈罩轉小，這一次，樓梯底下擠了十四個人，加一副盔甲，加半隻龍，腳都露在外面。",
+      "en": "It tried to show you, got stuck halfway, and two men had to push it straight again. So there was somebody else! This time, fourteen people, one suit of armor, and half a dragon hid under the stairs.",
       "listen": "stuck",
       "next": "t01"
     },
     "t01": {
       "type": "tale",
       "title": "掃到角落的人",
-      "text": "天還沒有亮，窗子變成深藍色的時候，有人從塔裡走出來。\n\n他走得不快，鞋底磨在石頭上，沙，沙。他很高，進門的時候低了一下頭，低得很熟，沒有撞到。\n\n是羅德。\n\n他披著那件補過的紅披風，頭髮還沒有梳。他先看了看睡覺的地方，十二張床，都是空的，他沒有覺得奇怪。他走到牆邊，拿起燈，照著輪班表，從第一行看起，看得很仔細，嘴唇動著，像看一封第一次收到的信。\n\n「老胡。」他念，「掃地。」\n\n他看看左邊，看看右邊。\n\n「老胡？」他小聲叫。\n\n沒有人回答。樓梯底下，十四個人都憋著氣。\n\n他把燈掛好，走到牆角，拿了那枝長柄的掃把。他沒有找，手一伸就拿到了。\n\n他開始掃。從最裡面的角落掃起，掃把放平，伸進床底下，再慢慢拉出來。掃到門邊，他停下來，把十二雙靴子一雙一雙拿起來，掃完底下，再放回去，鞋尖朝外，對齊。有一雙的鞋帶鬆了，他蹲下去，綁好，打了兩個結。\n\n掃了很久。你的腳麻了，沒有人敢動。小龍把牠的尾巴咬在嘴巴裡。\n\n掃完，他把灰倒到外面，回來，掛好掃把。他站在輪班表前面，又看了一次那個名字。\n\n哈根忍不住了，他從樓梯底下爬出來，站得筆直。\n\n「大人，」他說，「老胡搬走了。搬走很久了。」\n\n羅德轉過頭，看看他，看看他後面跟著爬出來的一大排人，沒有問他們在那裡做什麼。他點點頭。\n\n「有名字，」他說，「沒有人來。先替他做。」\n\n他說完，看了看窗子外面，天要亮了。他叫大家再去睡一下，說地板還沒有乾，走路要小心。",
+      "text": "天還沒有亮，窗子變成深藍色的時候，有人從塔裡走出來。\n\n他走得不快，鞋底磨在石頭上，沙，沙。他很高，進門的時候低了一下頭，低得很熟，沒有撞到。\n\n是羅德。\n\n他披著那件補過的紅披風，頭髮還沒有梳。他先看了看睡覺的地方，十二張床，都是空的，他沒有覺得奇怪。他走到牆邊，拿起燈，照著輪班表，從第一行看起，看得很仔細，嘴唇動著，像看一封第一次收到的信。\n\n「老胡。」他念，「掃地。」\n\n他看看左邊，看看右邊。\n\n「老胡？」他小聲叫。\n\n沒有人回答。樓梯底下，十四個人都憋著氣。\n\n他把燈掛好，走到牆角，拿了那枝長柄的掃把。他沒有找，手一伸就拿到了。\n\n他開始掃。從最裡面的角落掃起，掃把放平，伸進床底下，再慢慢拉出來。掃到門邊，他停下來，把十二雙靴子一雙一雙拿起來，掃完底下，再放回去，鞋尖朝外，對齊。有一雙的鞋帶鬆了，他蹲下去，綁好，打了兩個結。\n\n掃了很久。你的腳麻了，沒有人敢動。小龍把牠的尾巴咬在嘴巴裡。\n\n掃完，他把灰倒到外面，回來，又用溼布把地板抹了一遍，才把掃把掛好。他站在輪班表前面，又看了一次那個名字。\n\n哈根忍不住了，他從樓梯底下爬出來，站得筆直。\n\n「大人，」他說，「老胡搬走了。搬走很久了。」\n\n羅德轉過頭，看看他，看看他後面跟著爬出來的一大排人，沒有問他們在那裡做什麼。他點點頭。\n\n「有名字，」他說，「沒有人來。先替他做。」\n\n他說完，看了看窗子外面，天要亮了。他叫大家再去睡一下，說地板還沒有乾，走路要小心。",
       "next": "c01"
     },
     "c01": {
@@ -293,7 +293,7 @@
     "c02": {
       "type": "line",
       "speaker": "hagen",
-      "text": "掃了十年，每一次都是第一次看見那張表。……我每天跟在他後面收鑰匙、收帽子，地是誰掃的，我怎麼會沒有想到！",
+      "text": "掃了十年，每一次都是第一次看見那張表。我每天跟在他後面收鑰匙、收帽子，地是誰掃的，我怎麼會沒有想到！",
       "en": "Ten years of sweeping, and every time, he saw that list for the first time. I walk behind him all day and pick up his keys. Why didn't I ever think of him?",
       "listen": "keys",
       "next": "c03"
@@ -301,15 +301,15 @@
     "c03": {
       "type": "line",
       "speaker": "step-girl",
-      "text": "你們的大人好好玩喔，躲在樓梯底下。……我也要值班！我每天放學都在路口啊，我可以看路！",
-      "en": "You grown-ups are so funny, hiding under the stairs. I want a job, too! I'm at the crossing every day after school. I can watch the road!",
+      "text": "你們的大人好好玩喔，躲在樓梯底下。我也要值班！我每天下午都在路口啊，我可以看路！",
+      "en": "You grown-ups are so funny, hiding under the stairs. I want a job, too! I'm at the crossing every afternoon. I can watch the road!",
       "listen": "crossing",
       "next": "c04"
     },
     "c04": {
       "type": "narration",
-      "text": "她不等人家答應，就把凳子搬到輪班表前面，站上去，在最底下寫：看路口，放學後。寫完還看著你。守路的人說，那一張是舊的，要重新寫過，她說沒關係，她可以寫兩次。這下子，新的表不寫不行了。",
-      "en": "She didn't wait for an answer. She stood on a stool and wrote at the bottom, \"Watching the crossing, after school.\" \"But that's the old list,\" said the road keeper. \"Fine,\" she said. \"I can write it twice.\"",
+      "text": "她不等人家答應，就把凳子搬到輪班表前面，站上去，在最底下寫：看路口，每天下午。寫完還看著你。守路的人說，那一張是舊的，要重新寫過，她說沒關係，她可以寫兩次。這下子，新的表不寫不行了。",
+      "en": "She didn't wait for an answer. She stood on a stool and wrote at the bottom, \"Watching the crossing, every afternoon.\" \"But that's the old list,\" said the road keeper. \"Fine,\" she said. \"I can write it twice.\"",
       "listen": "bottom",
       "next": "ch1"
     },
@@ -336,33 +336,33 @@
     "d01a": {
       "type": "narration",
       "text": "守路的人寫得很慢。掃地，羅德。剪燈芯，空盔甲。墨水還沒有乾，羅德正好走進來，一樣從第一行看起。他看到自己的名字，停下來，看了看掃把，說，喔，輪到我了。他笑了，把袖子捲起來，問空盔甲是哪一位，說他剪得很好。",
-      "en": "The road keeper wrote slowly. \"Floor, Rhodes. Lamps, the Armour.\" Then Rhodes came in and read the list. \"Oh, it's my turn,\" he said, and he smiled and rolled up his sleeves. \"And who is the Armour? He does good work.\"",
+      "en": "The road keeper wrote slowly. \"Floor, Rhodes. Lamps, the Armor.\" Then Rhodes came in and read the list. \"Oh, it's my turn,\" he said, and he smiled and rolled up his sleeves. \"And who is the Armor? He does good work.\"",
       "listen": "turn",
       "next": "d02"
     },
     "d01b": {
       "type": "narration",
-      "text": "第一天，「今天替他的人」那一欄是空的。第二天，有人簽了。第三天，兩個人搶同一格。那一夜，羅德拿著燈來看，看到老胡旁邊已經有一個名字，他點點頭，把掃把放回去，說，有人來了。他坐下來，把靴子排好，看著人家掃。",
-      "en": "On the first day, the new column was empty. By the third day, two people were fighting over one square. That night, Rhodes came with his lamp and saw a name beside Old Hu's. \"Somebody came,\" he said, and he sat down to watch.",
+      "text": "第一天，「今天替他的人」那一欄是空的。第二天，有人簽了。第三天，兩個人搶同一格。輪到掃地的那一夜，羅德拿著燈來看，看到老胡旁邊已經有一個名字，他點點頭，把掃把放回去，說，有人來了。他坐下來，把靴子排好，看著人家掃。",
+      "en": "On the first day, the new column was empty. By the third day, two people were fighting over one square. When the night for sweeping came, Rhodes came with his lamp and saw a name beside Old Hu's. \"Somebody came,\" he said, and he sat down to watch.",
       "listen": "column",
       "next": "d02"
     },
     "d02": {
       "type": "narration",
-      "text": "女孩的工作從那天下午就開始了。她在路口坐了兩個鐘頭，坐得很直，回來的時候交出一張紙。哈根說，報告要念出來，她就站到凳子上念。十二個守路的人端著碗聽，聽到後來，湯都忘記喝了。",
-      "en": "The girl started work that same afternoon. She sat at the crossing for two hours and came back with a report. She stood on a stool and read it out loud. Twelve road keepers listened, and they forgot their soup.",
+      "text": "女孩的工作，七月十四日下午就開始了。她在路口坐了兩個鐘頭，坐得很直，回來的時候交出一張紙。哈根說，報告要念出來，她就站到凳子上念。十二個守路的人端著碗聽，聽到後來，湯都忘記喝了。",
+      "en": "The girl had started work on the afternoon of July 14th. She sat at the crossing for two hours and came back with a report. She stood on a stool and read it out loud. Twelve road keepers listened, and they forgot their soup.",
       "listen": "report",
       "next": "p02"
     },
     "p02": {
       "type": "passage",
       "title": "看路口的第一張報告",
-      "text": "（踩石頭的女孩寫的。每個字都很大，因為她說重要的事要寫大一點。）\n\n七月十四日，放學以後。晴。\n今天過了兩隻雞。\n\n第一隻，從左邊過到右邊。走得很快，好像有事。\n第二隻，從左邊走到中間，站住，看看我，走回去了。過了一下，又走到中間，又走回去。一共四次。我算牠過了一次，因為後來牠睡在中間，太陽下山被人抱走了，抱到右邊。\n\n人，過了六個。\n賣桃子的女孩，跑過去的。\n補鞋子的爺爺，走出來找桃子的女孩，手上拿著鞋帶。\n很高的爺爺，走過去，走到木欄那裡，看一看，走回來。他跟我說午安。\n哈根爺爺，在找很高的爺爺。\n很高的爺爺，走過去，走到木欄那裡，看一看，走回來。他跟我說午安，問我有沒有喝水。我說喝了，他說很好。\n哈根爺爺，走過來，說他沒有在找誰，他在散步。\n\n風，過了很多，沒有算。\n\n【想問的事】\n路口封起來，為什麼還要看？\n守路的叔叔說，因為有人會來問路。今天沒有人來問。\n下雨怎麼辦？雞怎麼辦？中間睡著的那一隻，要不要叫牠？\n守路的叔叔說他要回去想一想。他想到吃晚餐還沒有想好。\n明天我帶一張椅子去。有人來的話，他可以坐。",
+      "text": "（踩石頭的女孩寫的。每個字都很大，因為她說重要的事要寫大一點。）\n\n七月十四日，中午吃飽以後。晴。\n今天過了兩隻雞。\n\n第一隻，從左邊過到右邊。走得很快，好像有事。\n第二隻，從左邊走到中間，站住，看看我，走回去了。過了一下，又走到中間，又走回去。一共四次。我算牠過了一次，因為後來牠睡在中間，太陽下山被人抱走了，抱到右邊。\n\n人，過了六個。\n賣桃子的女孩，跑過去的。\n補鞋子的爺爺，走出來找桃子的女孩，手上拿著鞋帶。\n很高的爺爺，走過去，走到木欄那裡，看一看，走回來。他跟我說午安。\n哈根爺爺，在找很高的爺爺。\n很高的爺爺，走過去，走到木欄那裡，看一看，走回來。他跟我說午安，問我有沒有喝水。我說喝了，他說很好。\n哈根爺爺，走過來，說他沒有在找誰，他在散步。\n\n風，過了很多，沒有算。\n\n【想問的事】\n路口封起來，為什麼還要看？\n守路的叔叔說，因為有人會來問路。今天沒有人來問。\n下雨怎麼辦？雞怎麼辦？中間睡著的那一隻，要不要叫牠？\n守路的叔叔說他要回去想一想。他想到吃晚餐還沒有想好。\n明天我帶一張椅子去。有人來的話，他可以坐。",
       "questions": [
         {
           "id": "q6-same-duty-list-p02-1",
           "level": "infer",
-          "prompt": "她寫「人，過了六個」。真正走過路口的，一共有幾個不同的人？",
+          "prompt": "她寫「人，過了六個」。報告裡寫的，一共是幾個不同的人？",
           "choices": [
             "六個，因為每一行都是一個人",
             "五個，因為哈根沒有真的走過去",
@@ -378,7 +378,7 @@
           "prompt": "哈根爺爺說「他沒有在找誰，他在散步」。她把這句話寫進報告裡，讀的人看得出什麼？",
           "choices": [
             "哈根最近身體不好，要多走路運動",
-            "哈根在照顧那個人，又不想讓他知道",
+            "哈根在照顧那個人，又不好意思說",
             "哈根忘了自己本來是出來找誰的",
             "哈根怕女孩笑他，連路都走不好"
           ],
@@ -391,7 +391,7 @@
     "d03": {
       "type": "line",
       "speaker": "road-keeper",
-      "text": "……我守了十年，一張報告都沒有寫過。我也不知道有幾隻雞。",
+      "text": "我守了十年，一張報告都沒有寫過。我也不知道有幾隻雞。",
       "en": "I've kept this road for ten years, and I've never written a report. I don't even know how many chickens there were.",
       "listen": "chickens",
       "next": "br"

@@ -97,7 +97,7 @@
   "remark": {
     "title": "合歡山為什麼把燈罩起來",
     "kind": "place",
-    "text": "南投的合歡山，晚上抬頭看得見銀河。二〇一九年，它通過國際暗空協會的認證，是臺灣第一座暗空公園。為了讓天空黑下來，清境有二十八家民宿說好，晚上九點以後把不需要的燈關掉，有的還替燈裝上遮光罩，光照地上，不照天上。路要亮，人才不會跌倒，天空要暗，才看得見星星，把光放在需要的地方，兩邊都可以有。你家附近有沒有哪一盞燈，一半都照到天上去了？晚上去看星星，要跟著大人，手電筒照自己的腳邊。",
+    "text": "南投的合歡山，晚上抬頭看得見銀河。二〇一九年，它通過國際暗天協會的認證，是臺灣第一座暗空公園。為了讓天空黑下來，清境有二十八家民宿說好，晚上九點以後把不需要的燈關掉，有的還替燈裝上遮光罩，光照地上，不照天上。路要亮，人才不會跌倒，天空要暗，才看得見星星，把光放在需要的地方，兩邊都可以有。你家附近有沒有哪一盞燈，一半都照到天上去了？晚上去看星星，要跟著大人，手電筒照自己的腳邊。",
     "sketch": [
       "照天上的燈",
       "加一個罩子",
@@ -133,8 +133,8 @@
     },
     "a04": {
       "type": "narration",
-      "text": "外面的人比白天還要多。有人把床單蒙在頭上走路，撞到另外一條床單。海鷗以為天亮了，全部站在屋頂上叫，叫三聲，天黑了，牠們閉嘴，又天亮了，再叫。數海鷗的女孩抱著枕頭，眼睛底下黑黑的。",
-      "en": "Outside, there were more people than in the daytime. Two bed sheets bumped into each other. The gulls thought it was morning, and then night, and then morning again, so they never stopped shouting.",
+      "text": "外面的人比白天還要多。有人把床單蒙在頭上走路，撞到另外一條床單，歐文把他們兩個都拉離水邊。海鷗以為天亮了，全部站在屋頂上叫，叫三聲，天黑了，牠們閉嘴，又天亮了，再叫。數海鷗的女孩抱著枕頭，眼睛底下黑黑的。",
+      "en": "Outside, there were more people than in the daytime. Two people with bed sheets on their heads bumped into each other, and Owen pulled them both away from the water. The gulls thought it was morning, and then night, and then morning again, so they never stopped shouting.",
       "listen": "daytime",
       "next": "a05"
     },
@@ -149,7 +149,7 @@
     "a06": {
       "type": "line",
       "speaker": "dock-worker",
-      "text": "燈亮了，我很高興，我真的很高興。……可是有沒有人可以去跟它說，高興一下就好？還有，它一直自己暗掉，一定是那個尼可在上面打瞌睡。",
+      "text": "燈亮了，我很高興，我真的很高興。可是有沒有人可以去跟它說，高興一下就好？還有，它一直自己暗掉，一定是那個尼可在上面打瞌睡。",
       "en": "I'm happy about the lamp. I really am. But could somebody ask it to be a little less happy? And it keeps going dark all by itself. I bet that Nico is asleep up there.",
       "listen": "less",
       "next": "a07"
@@ -164,7 +164,7 @@
     "p01": {
       "type": "passage",
       "title": "半夜一點，大家說的話",
-      "text": "（一家一家問來的。說的時候，每個人都把頭伸出窗外，頭髮都亂七八糟。）\n\n晒網的小屋：「亮死了！只有十二點半的時候，暗了好一陣子。我正要睡著，它又亮了，氣得我把枕頭丟出去。後來想想，我只有一個枕頭。」\n\n修帆的人，住在小屋旁邊：「我也是，十二點半暗的。暗到我以為我瞎了。我還跟我太太說再見。」\n\n拉斯，廚房：「十二點四十分。暗的時候，我把鍋子拿下來，想躺平。一躺平，亮了。它是不是在看我？」\n\n船工，船塢旁邊：「十二點五十分，暗了。我兒子說太好了，大家快點睡。大家躺好，數一二三，睡。數到三，又亮了。」\n\n河對岸來的太太，住在船塢後面：「也是十二點五十分。我把窗子關了。關了還是亮，窗子有縫。」\n\n起來上廁所的老水手，站在石階上，看得見塔頂：「我從十二點半站到現在。那盞燈，一直都有亮啊。亮這邊，暗那邊。我以為是我的眼睛太老了。」\n\n海上，南邊，有一條船打燈來，一點整打的：\n“We cannot see your light from the south. Are you all right?”\n（我們從南邊看不見你們的燈。你們還好嗎？）",
+      "text": "（一家一家問來的。說的時候，每個人都把頭伸出窗外，頭髮都亂七八糟。）\n\n晒網的小屋，碼頭最東邊：「亮死了！只有十二點半的時候，暗了好一陣子。我正要睡著，它又亮了，氣得我把枕頭丟出去。後來想想，我只有一個枕頭。」\n\n修帆的人，住在小屋旁邊：「我也是，十二點半暗的。暗到我以為我瞎了。我還跟我太太說再見。」\n\n拉斯，廚房，碼頭正中間：「十二點四十分。暗的時候，我把鍋子拿下來，想躺平。一躺平，亮了。它是不是在看我？」\n\n船工，住在船塢旁邊，最西邊：「十二點五十分，暗了。我兒子說太好了，大家快點睡。大家躺好，數一二三，睡。數到三，又亮了。」\n\n河對岸來的太太，住在船塢後面：「也是十二點五十分。我把窗子關了。關了還是亮，窗子有縫。」\n\n起來上廁所的老水手，站在石階上，看得見塔頂：「我從十二點半站到現在。那盞燈，一直都有亮啊。亮這邊，暗那邊。我以為是我的眼睛太老了。」\n\n海上，南邊，有一條船打燈來，一點整打的：\n“We cannot see your light from the south. Are you all right?”\n（我們從南邊看不見你們的燈。你們還好嗎？）",
       "questions": [
         {
           "id": "q6-lamp-too-bright-p01-1",
@@ -241,8 +241,8 @@
     "b04": {
       "type": "line",
       "speaker": "lamp-moth",
-      "text": "太亮。他們說，太亮。我遮。……那邊也說太亮。我去遮那邊。這邊又亮了。我只有一個。",
-      "en": "Too bright, they said. So I covered it. Then the other side said, too bright, so I went over there. Then this side was bright again. There's only one of me.",
+      "text": "太亮。他們說，太亮。我遮。……那邊也說太亮。我去遮那邊。這邊又亮了。我只有一個。三邊都遮過了，累了。這邊沒有人喊，我停在這裡喘氣。",
+      "en": "Too bright, they said. So I covered it. Then the other side said, too bright, so I went over there. Then this side was bright again. There's only one of me. I was tired. Nobody was shouting on this side, so I stopped here to rest.",
       "listen": "side",
       "next": "b05"
     },
@@ -263,7 +263,7 @@
     },
     "b07": {
       "type": "narration",
-      "text": "「三長兩短，平安入港。」你念完，大蛾在南邊的窗臺上停下來，翅膀慢慢收好。南邊的窗亮了。過了幾口氣那麼久，黑黑的海上，很遠很遠的地方，有一點小小的光，亮了三下長的，兩下短的。尼可的肩膀一下子鬆下來。",
+      "text": "「三長兩短，平安入港。」你把牠的全名念完，大蛾在南邊的窗臺上停下來，翅膀慢慢收好。南邊的窗亮了。過了幾口氣那麼久，黑黑的海上，很遠很遠的地方，有一點小小的光，亮了三下長的，兩下短的。尼可的肩膀一下子鬆下來。",
       "en": "You said its whole name. The moth sat down by the south window and folded its wings. The light went out over the sea again. Far away, a tiny light answered: three long, two short. \"They're safe,\" said Nico.",
       "listen": "folded",
       "next": "b08"
@@ -271,7 +271,7 @@
     "b08": {
       "type": "line",
       "speaker": "lamp-moth",
-      "text": "……有人在外面。我沒有看見。我只聽見裡面的。",
+      "text": "有人在外面。我沒有看見。我只聽見裡面的。",
       "en": "There was somebody out there. I didn't see them. I only heard the people inside.",
       "listen": "inside",
       "next": "t01"
@@ -279,7 +279,7 @@
     "t01": {
       "type": "tale",
       "title": "南邊那條船",
-      "text": "尼可跑到大燈旁邊，拉開銅門，一下，一下，打得很快。打完他把手按在銅門上，等。\n\n「停滿七下，再打第二次。」他說。他在數。小龍也在數，爪子按在地板上。\n\n第五下的時候，南邊的光亮了。\n\n尼可一個字一個字念出來。他念海語，念完再用華語說一次，聲音有一點不穩。\n\n「我們……以為你們……把燈熄了。」\n\n黑黑的海上，那一點光繼續閃。\n\n「船上十七個人，有三個小孩。燈不見以後，我們在原地轉，不敢往前，前面有石頭。船長說，再等一下，要是還沒有，就掉頭回外海，等天亮。」\n\n外海今天晚上的浪有多高，尼可沒有念，他只是看了一下窗子外面。\n\n拉斯把鍋子從頭上拿下來了，抱在肚子前面。\n\n「問他們，」他說，「現在看得到嗎？」\n\n尼可打過去。停。一，二，三，四。\n\n“Yes, we can.”\n\n過了一下，又一句。這一句打得比較慢，像換了一個人打，打錯兩次。\n\n“We can see it. Mum says I can sleep now.”\n\n大蛾趴在窗臺上，觸角低低的，碰到玻璃。牠看著那一點光，看它閃完，看它變成一點點，慢慢往港口這邊過來。牠把右邊翅膀往旁邊挪了挪，雖然那裡本來就沒有擋到。\n\n「那個小孩，」小龍說，「是今天晚上第一個睡著的。」\n\n「第二個。」拉斯說，指指樓梯下面。",
+      "text": "尼可跑到大燈旁邊，拉開銅門，一下，一下，打得很快。打完他把手按在銅門上，等。\n\n「停滿七下，再打第二次。」他說。他在數。小龍也在數，爪子按在地板上。\n\n第五下的時候，南邊的光亮了。\n\n尼可一個字一個字念出來。他念海語，念完再用華語說一次，聲音有一點不穩。\n\n「我們……以為你們……把燈熄了。」\n\n黑黑的海上，那一點光繼續閃。\n\n「船上十七個人，有三個小孩。燈不見以後，我們在原地轉，不敢往前，前面有石頭。船長說，再等一下，要是還沒有，就掉頭回外海，等天亮。」\n\n外海今天晚上的浪有多高，尼可沒有念，他只是看了一下窗子外面。\n\n拉斯把鍋子從頭上拿下來了，抱在肚子前面。\n\n「問他們，」他說，「現在看得到嗎？」\n\n尼可打過去。停。一，二，三，四。\n\n“Yes, we can.”\n\n過了一下，又一句。這一句打得比較慢，像換了一個人打，打錯兩次。\n\n“We can see it. Mom says I can sleep now.”\n\n大蛾趴在窗臺上，觸角低低的，碰到玻璃。牠看著那一點光，看它閃完，看它變成一點點，慢慢往港口這邊過來。牠把右邊翅膀往旁邊挪了挪，雖然那裡本來就沒有擋到。\n\n「那個小孩，」小龍說，「是今天晚上第一個睡著的。」\n\n「第二個。」拉斯說，指指樓梯下面。",
       "next": "b09"
     },
     "b09": {
@@ -292,15 +292,15 @@
     },
     "b10": {
       "type": "narration",
-      "text": "大家坐在地板上休息。大蛾把一片翅膀墊在大燈旁邊，尼可發現銅座底下有一圈刻痕，被灰塵塞滿了。他用袖子擦，擦出字來。銅座的一邊，還有三排小小的洞，一排四個，洞裡面都是鏽。",
-      "en": "You all sat down on the floor. Nico rubbed the dust off the foot of the lamp, and there were words under it. On one side of the metal, there were also three rows of small holes, four in each row.",
+      "text": "大家坐在地板上休息。大蛾把一片翅膀墊在大燈旁邊，尼可發現銅座底下有一圈刻痕，被灰塵塞滿了。他用袖子擦，擦出字來。銅座的一邊，還有三組小小的洞，一組四個，排成方形，洞裡面都是鏽。",
+      "en": "You all sat down on the floor. Nico rubbed the dust off the foot of the lamp, and there were words under it. On one side of the metal, there were also three groups of small holes. Each group had four holes, in a square.",
       "listen": "holes",
       "next": "p02"
     },
     "p02": {
       "type": "passage",
       "title": "刻在燈座底下的字",
-      "text": "（要趴著看。刻的人不只一個，刻的日子隔了很多年。）\n\n【最上面一圈，海語，刻得最深】\n“The light is for the people who are still out there.”\n（這盞燈，是給還在外面的人的。）\n\n【底下，另一個人刻的】\n屋子裡的人也要睡覺。\n我量過了。站在燈旁邊，把看得見的房子全部圈起來，從最東邊的一間，到最西邊的一間，一百二十度。\n剩下的全部是海。\n我在這一百二十度裝了三塊木板，鎖在這三排洞上。船看得見，我媽媽也睡得著。\n\n【再底下，字比較新，歪歪的】\n修倉庫那年沒有木頭，木板先借走了。用完會還。\n\n【旁邊，很小，不知道誰刻的】\n借的人搬走了。木板呢？\n有人看到，請拿回來。三塊，厚的，一塊四個洞，洞在角落。不可以拿去燒。\n\n【最下面，刻得最淺，像用指甲刮的】\n我找過床底下、船底下、羊底下。\n羊是別人的，牠很生氣。\n沒有木板的日子，我用毯子遮。毯子會熱，會冒煙，差一點出事。不可以學我。\n後來我就叫大家把窗子關好。大家罵了我一個冬天。",
+      "text": "（要趴著看。刻的人不只一個，刻的日子隔了很多年。）\n\n【最上面一圈，海語，刻得最深】\n“The light is for the people who are still out there.”\n（這盞燈，是給還在外面的人的。）\n\n【底下，另一個人刻的】\n屋子裡的人也要睡覺。\n我量過了。站在燈旁邊，把看得見的房子全部圈起來，從最東邊的一間，到最西邊的一間，一百二十度。\n剩下的全部是海。\n我在這一百二十度裝了三塊木板，鎖在這三組洞上，離燈火一隻手臂遠，不可以再近。船看得見，我媽媽也睡得著。\n\n【再底下，字比較新，歪歪的】\n修倉庫那年沒有木頭，木板先借走了。用完會還。\n\n【旁邊，很小，不知道誰刻的】\n借的人搬走了。木板呢？\n有人看到，請拿回來。三塊，厚的，一塊四個洞，洞在角落。不可以拿去燒。\n\n【最下面，刻得最淺，像用指甲刮的】\n我找過床底下、船底下、羊底下。\n羊是別人的，牠很生氣。\n沒有木板的日子，我用毯子遮。毯子會熱，會冒煙，差一點出事。不可以學我。\n後來我就叫大家把窗子關好。大家罵了我一個冬天。",
       "questions": [
         {
           "id": "q6-lamp-too-bright-p02-1",
@@ -309,7 +309,7 @@
           "choices": [
             "三分之一，因為木板占了三塊",
             "二分之一，因為岸上和海上各一半",
-            "三分之二，因為還有兩百四十度沒遮",
+            "三分之二，兩百四十度沒遮",
             "全部，因為燈的光會繞過木板"
           ],
           "answer": 2,
@@ -340,7 +340,7 @@
     },
     "c01": {
       "type": "narration",
-      "text": "拉斯的廚房牆上，掛著三塊砧板，又厚又重，一塊切魚，一塊切菜，一塊切洋蔥，掛在釘子上，角落各有四個洞。他說他剛來的時候在倉庫找到的，心裡還想，誰這麼體貼，連掛的洞都打好了，還打了四個。",
+      "text": "拉斯的廚房牆上，掛著三塊砧板，又厚又重，一塊切魚，一塊切菜，一塊切洋蔥，掛在釘子上，四個角落各有一個洞。他說他剛來的時候在倉庫找到的，心裡還想，誰這麼體貼，連掛的洞都打好了，還打了四個。",
       "en": "Three thick boards hung on the kitchen wall. One was for fish, one for vegetables, and one for onions. Each had four holes in the corners. \"I found them in the storeroom,\" said Las. \"I thought somebody had made the holes for me.\"",
       "listen": "corners",
       "next": "c02"
@@ -364,7 +364,7 @@
     "c04": {
       "type": "narration",
       "text": "外面，修帆的人和晒網小屋的人也來了，肩膀上扛著一大捲破帆布。他們說睡不著，兩個人就縫起來了，縫了一塊窗簾，掛上去，黑得連自己的手都找不到，可以睡，不過早上醒來不知道是早上。他們問大家要不要。",
-      "en": "Outside, two neighbours came along with a big roll of old sail. \"We couldn't sleep, so we made a curtain,\" they said. \"It's wonderful. The room is so dark that you can't find your own hand. Does anyone want one?\"",
+      "en": "Outside, two neighbors came along with a big roll of old sail. \"We couldn't sleep, so we made a curtain,\" they said. \"It's wonderful. The room is so dark that you can't find your own hand. Does anyone want one?\"",
       "listen": "curtain",
       "next": "c05"
     },
@@ -406,8 +406,8 @@
     "d01a": {
       "type": "narration",
       "text": "天亮以後，大燈熄了，涼了，尼可和船工才把木板裝上去，孩子站在門口遞釘子。四個洞，一個也不差，連切魚的那一塊都對得準準的。大蛾繞著看了一圈，停在切洋蔥的那塊木板後面，那裡最暗，牠把翅膀收起來，馬上就睡著了。",
-      "en": "In the morning, when the lamp was cold, Nico and the worker put the boards back. You passed them the nails from the door. Every hole fitted. The moth sat down behind the onion board and fell asleep at once.",
-      "listen": "fitted",
+      "en": "In the morning, when the lamp was cold, Nico and the dockworker put the boards back. You passed them the nails from the door. Every hole matched. The moth sat down behind the onion board and fell asleep at once.",
+      "listen": "matched",
       "next": "d02"
     },
     "d01b": {
@@ -435,7 +435,7 @@
     },
     "d04": {
       "type": "narration",
-      "text": "石階上坐了一長排的人，端著碗，頭髮亂七八糟，全部轉過頭看著她。誰也不知道要從哪裡說起。數海鷗的女孩想說，張開嘴，打了一個好大的呵欠。拉斯舀了一碗粥，遞給瑪芮，粥裡有一股淡淡的，鍋子戴了一整夜的味道。",
+      "text": "石階上坐了一長排的人，端著碗，頭髮亂七八糟，全部轉過頭看著她。誰也不知道要從哪裡說起。數海鷗的女孩想說，才說了一個「有」字，就打了一個好大的呵欠。拉斯舀了一碗粥，遞給瑪芮，粥裡有一股淡淡的，鍋子戴了一整夜的味道。",
       "en": "A long row of tired people turned and looked at her. No one knew where to begin. The gull girl opened her mouth to explain, but only a huge yawn came out. Las gave Maree a bowl.",
       "listen": "explain",
       "next": "br"
@@ -452,7 +452,7 @@
       "type": "ending",
       "endingId": "boards-back",
       "title": "切洋蔥的砧板回塔頂上班了",
-      "entry": "遮燈的是一隻大蛾，牠聽見我們喊太亮，就飛來飛去替我們遮，把南邊的船遮不見了。三塊砧板本來就是燈的木板，裝回去以後，岸上黑黑的，海上亮亮的。晚回來的人要自己提燈，所以每一家門口都掛著一盞。瑪芮說塔頂有洋蔥的味道，尼可說，那是大家睡得很好的味道。",
+      "entry": "遮燈的是一隻大蛾，牠聽見我們喊太亮，就飛來飛去替我們遮，把南邊的光也遮掉，船就看不見燈了。三塊砧板本來就是燈的木板，裝回去以後，岸上黑黑的，海上亮亮的。晚回來的人要自己提燈，所以每一家門口都掛著一盞。瑪芮說塔頂有洋蔥的味道，尼可說，那是大家睡得很好的味道。",
       "rewards": [
         {
           "kind": "coins",
@@ -464,7 +464,7 @@
       "type": "ending",
       "endingId": "curtains",
       "title": "窗簾攤第一天就排到木樁",
-      "entry": "燈還是那麼亮，一亮，一暗，跟海上聊天聊到天亮。每家的窗簾都是破帆縫的，有的上面還有船的號碼，從外面看，碼頭像停了四十條船。上夜班的人現在走路都抬著頭。海鷗沒有窗簾，牠們自己想了辦法，全部搬到塔的背面去睡，數海鷗的女孩每天要多走一百步。",
+      "entry": "燈還是那麼亮，一亮，一暗，跟海上聊天聊到天亮。每家的窗簾都是破帆縫的，有的上面還有船的號碼，從外面看，碼頭像停了四十條船。沒有人喊太亮，蛾也不用飛了。上夜班的人現在走路都抬著頭。海鷗沒有窗簾，牠們自己想了辦法，全部搬到塔的背面去睡，數海鷗的女孩每天要多走一百步。",
       "rewards": [
         {
           "kind": "coins",

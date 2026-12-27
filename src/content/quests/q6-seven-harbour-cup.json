@@ -76,14 +76,14 @@
       "object": "tilly",
       "ending": "stop-at-line",
       "talk": [
-        "每一條小船都畫了白線！畫得最直的是哈維船長，他還說他只是看看。……我要回去教尼克。他一定會問，可不可以畫高一點。"
+        "每一條小船都畫了白線！畫得最直的是哈維船長，他還說他只是看看。……我要回去再摺一條。一定會有人來問，可不可以畫高一點。"
       ]
     },
     {
       "object": "tilly",
       "ending": "until-it-sinks",
       "talk": [
-        "沉了十四條！水花噴得好高！……我的那條，我找了好久，後來是寄居蟹住進去了。算了，送給牠。"
+        "沉了十四條！水花噴得好高！……我的那條，我找了好久，後來是寄居蟹住進去了。等牠搬走，我再去收回來。"
       ]
     }
   ],
@@ -106,7 +106,7 @@
     "a01": {
       "type": "narration",
       "text": "七月二日傍晚，潮水退到最低，石階旁邊的水池裡漂著二十幾條小船，有木片的，有樹皮的，有一條是拖鞋。七個港的大人都在船塢裡說話，七個港的孩子都在這裡吵架，吵得比大人還要大聲。",
-      "en": "On the evening of July 2nd, more than twenty toy boats were floating in the rock pool. One of them was a slipper. Children from seven harbours stood around it, and they were all shouting.",
+      "en": "On the evening of July 2nd, more than twenty toy boats were floating in the rock pool. One of them was a slipper. Children from seven harbors stood around it, and they were all shouting.",
       "listen": "floating",
       "next": "a02"
     },
@@ -128,7 +128,7 @@
     "p01": {
       "type": "passage",
       "title": "七個港的規矩",
-      "text": "（每個港派一個人，站到大石頭上說。蒂莉說，說的時候，別人不可以丟水草。）\n\n三燈港的說：比快。從這頭到那頭，先碰到石頭的贏。用手推不行，用嘴巴吹可以，吹到頭昏要換人。\n\n停石村的說：比遠。放手以後，誰的船漂得最遠，誰就贏。漂到找不到的，算第一名。可是船沒有了。\n\n河對岸的說：比久。最後一個沉的贏。我們那裡的比賽，有一次比了三天，中間還放假。\n\n東橋下游的說：撞！撞到只剩一條！撞完大家一起修，修得最好看的，也有獎。\n\n晒鹽的說：比誰的船最漂亮。這個不能吵架，因為每個媽媽都說自己家的最漂亮，所以每年都有十九個第一名。\n\n南邊小島的說：比誰先說「借過」。兩條船碰在一起，先說的贏。\n（大家安靜了一下，想了想，說這個很難。）\n\n船上長大的說：我們天天在船上，不用比。\n（大家說不行，一定要說一個。）\n他想了很久，說：那就比，誰裝得多，還回得來。\n\n「裝得多」，大家都聽懂了，也都說好，因為池子邊正好有一盆石子。\n後面還有三個字，那時候海鷗叫得很大聲，只有寄居蟹聽見。",
+      "text": "（每個港派一個人，站到大石頭上說。蒂莉說，說的時候，別人不可以丟水草。）\n\n三燈港的說：比快。從這頭到那頭，先碰到石頭的贏。用手推不行，用嘴巴吹可以，頭昏以前就要換人。\n\n停石村的說：比遠。放手以後，誰的船漂得最遠，誰就贏。漂到找不到的，算第一名。可是船沒有了。\n\n河對岸的說：比久。最後一個沉的贏。我們那裡的比賽，有一次比了三天，中間還放假。\n\n東橋下游的說：撞！撞到只剩一條！撞完大家一起修，修得最好看的，也有獎。\n\n晒鹽的說：比誰的船最漂亮。這個不能吵架，因為每個媽媽都說自己家的最漂亮，所以每年都有十九個第一名。\n\n南邊小島的說：比誰先說「借過」。兩條船碰在一起，先說的贏。\n（大家安靜了一下，想了想，說這個很難。）\n\n船上長大的說：我們天天在船上，不用比。\n（大家說不行，一定要說一個。）\n他想了很久，說：那就比，誰裝得多，還回得來。\n\n「裝得多」，大家都聽懂了，也都說好，因為池子邊正好有一盆石子。\n後面還有四個字，那時候海鷗叫得很大聲，只有寄居蟹聽見。",
       "questions": [
         {
           "id": "q6-seven-harbour-cup-p01-1",
@@ -146,15 +146,15 @@
         {
           "id": "q6-seven-harbour-cup-p01-2",
           "level": "infer",
-          "prompt": "「後面還有三個字」，說的是哪三個字？這三個字會改變什麼？",
+          "prompt": "「後面還有四個字」，說的是哪四個字？這四個字會改變什麼？",
           "choices": [
-            "「比漂亮」，要請媽媽們來評分",
-            "「說借過」，先說的那一個人贏",
-            "「回得來」，裝到沉的就不能算",
-            "「比三天」，中間還可以放假"
+            "「誰最漂亮」，要請媽媽們來評分",
+            "「先說借過」，先說的那個人贏",
+            "「還回得來」，裝到沉的就不能算",
+            "「比上三天」，中間還可以放假"
           ],
           "answer": 2,
-          "explanation": "船上的孩子說「誰裝得多，還回得來」。大家聽到「裝得多」就去拿石子了，漏掉最後三個字。"
+          "explanation": "船上的孩子說「誰裝得多，還回得來」。大家聽到「裝得多」就去拿石子了，漏掉最後四個字。"
         }
       ],
       "next": "a04"
@@ -170,7 +170,7 @@
     "b01": {
       "type": "narration",
       "text": "要比裝石子，船就要一樣大才公平。船工抱來一疊油布，一塊長二十四公分，寬十八公分，四個角摺起來，綁緊，就是一條方方的船。邊要摺多高，自己決定。數海鷗的女孩馬上摺了一條，邊高得像水桶，底只剩一點點。",
-      "en": "To be fair, everyone got the same piece of oilcloth: twenty-four centimetres by eighteen. You fold up the four sides, and you have a boat. But how high should the sides be? Everyone had to decide.",
+      "en": "To be fair, everyone got the same piece of oilcloth: twenty-four centimeters by eighteen. You fold up the four sides, and you have a boat. But how high should the sides be? Everyone had to decide.",
       "listen": "fair",
       "next": "b02"
     },
@@ -207,28 +207,28 @@
     "b04a": {
       "type": "narration",
       "text": "十八乘十二，再乘三，六百四十八。你把角摺好，綁上細繩，船坐在水上，又寬又穩，寄居蟹游過去它都不晃。戴貝殼的男孩看看你的，看看自己的，他摺的是四公分，六百四十，比你少八。他一點也不著急。",
-      "en": "Eighteen times twelve times three is six hundred and forty-eight. Your boat was wide and steady. The boy with the shells had made his sides four centimetres high. His was six hundred and forty, but he didn't look worried.",
+      "en": "Eighteen times twelve times three is six hundred and forty-eight. Your boat was wide and steady. The boy with the shells had made his sides four centimeters high. His was six hundred and forty, but he didn't look worried.",
       "listen": "steady",
       "next": "b05"
     },
     "b04b": {
       "type": "narration",
       "text": "十六乘十，再乘四，六百四十。你把角摺好，綁上細繩，船坐在水上，比較深，也比較窄。戴貝殼的男孩看看你的，點點頭，他摺的也是四公分。隔壁的蒂莉摺三公分，六百四十八，比你們多八，她得意得很。",
-      "en": "Sixteen times ten times four is six hundred and forty. The boy with the shells had made the same boat, and he nodded at you. Tilly's sides were three centimetres high. Hers was eight more than yours, and she was very pleased.",
+      "en": "Sixteen times ten times four is six hundred and forty. The boy with the shells had made the same boat, and he nodded at you. Tilly's sides were three centimeters high. Hers was eight more than yours, and she was very pleased.",
       "listen": "pleased",
       "next": "b05"
     },
     "b05": {
       "type": "narration",
-      "text": "船工說，石子一顆二十公克，小船自己重四十八公克。船壓下去多少水，水就托住它多少，六百四十八立方公分，就是托住六百四十八公克。要扣掉船自己的重量，剩下的才是石子。女孩聽完，默默地把水桶拆了，重摺一條。",
-      "en": "\"Each stone weighs twenty grams,\" said the worker, \"and the boat itself weighs forty-eight. The water can hold only so much, so take away the boat first.\" The girl quietly undid her bucket and started again.",
+      "text": "船工說，石子一顆二十公克，小船自己重四十八公克。海水會多托一點點，今天先不算。船壓下去多少水，水就托住它多少，六百四十八立方公分，就是托住六百四十八公克。要扣掉船自己的重量，剩下的才是石子。女孩聽完，默默地把水桶拆了，重摺一條。",
+      "en": "\"Each stone weighs twenty grams,\" said the dockworker, \"and the boat itself weighs forty-eight. Forget the salt in the sea water today. The water can hold only so much, so take away the boat first.\" The girl quietly undid her bucket and started again.",
       "listen": "weighs",
       "next": "c01"
     },
     "c01": {
       "type": "narration",
       "text": "第一回合，所有的船排在池邊，石子一顆一顆放，大家一起數。第二十六顆，邊摺兩公分的和五公分的都咕嚕一聲下去了。第三十顆，四公分的也沉了，三公分的還在，水跟船邊一樣高，晃都不敢晃。",
-      "en": "In the first round, you all counted together. At twenty-six stones, the lowest and the tallest boats went down. At thirty, the four-centimetre boat was gone. The three-centimetre boat still floated, but only just.",
+      "en": "In the first round, you all counted together. At twenty-six stones, the lowest and the tallest boats went down. At thirty, the four-centimeter boat was gone. The three-centimeter boat still floated, but only just.",
       "listen": "round",
       "next": "c02"
     },
@@ -236,7 +236,7 @@
       "type": "line",
       "speaker": "tilly",
       "text": "三十顆！三公分的贏！冠軍是三燈港！……誰都不要呼吸！",
-      "en": "Thirty stones! Three centimetres wins! The champion is Three Lamps Harbour! Nobody breathe!",
+      "en": "Thirty stones! Three centimeters wins! The champion is Three Lamps Harbor! Nobody breathe!",
       "listen": "champion",
       "next": "c03"
     },
@@ -250,8 +250,8 @@
     "c04": {
       "type": "line",
       "speaker": "sea-kid",
-      "text": "“A boat is full when the water touches the line, not when it goes down.” 你們剛才數的，那個不叫滿。",
-      "en": "A boat is full when the water touches the line, not when it goes down. What you counted isn't called full.",
+      "text": "“A boat is full when the water touches the line, not when it goes down.” 水碰到線，就是滿了，不是等到沉下去。你們剛才數的，那個不叫滿，那個叫做沉。",
+      "en": "A boat is full when the water touches the line, not when it goes down. That wasn't full. That was sinking.",
       "listen": "touches",
       "next": "c05"
     },
@@ -274,20 +274,20 @@
     "c07": {
       "type": "narration",
       "text": "沒有人笑了。男孩拿起炭筆，在自己的船外面畫了一條線，離船邊一公分。他說，他們家的船，線離船邊更遠，因為海會動，不像池子。他把線畫完，又把炭筆遞給旁邊的人，一條船傳過一條船，大家都畫了。",
-      "en": "The boy drew a line around his boat, one centimetre below the top. \"On our ship, it's even lower,\" he said, \"because the sea moves.\" Then he passed the charcoal on, and everyone drew a line.",
+      "en": "The boy drew a line around his boat, one centimeter below the top. \"On our ship, it's even lower,\" he said, \"because the sea moves.\" Then he passed the charcoal on, and everyone drew a line.",
       "listen": "below",
       "next": "t01"
     },
     "t01": {
       "type": "tale",
       "title": "第二回合",
-      "text": "第二回合安靜多了。\n\n線畫好了，石子重新數過。這一次不能放到沉，水一碰到線，就要自己喊停。蒂莉說，沒有人會喊的啦，大家都想贏。\n\n結果第一個喊停的是數海鷗的女孩。\n\n她的船放到第十一顆，水爬上來，碰到炭筆線的下緣，舔了一下。她手上還抓著第十二顆，抓得很緊。\n\n「停。」她說，說得很心痛。\n\n「才十一顆耶！」旁邊的人叫，「妳再放一顆，它又不會沉！」\n\n「它不會沉，」女孩說，「可是它滿了啊。」\n\n她把第十二顆放回盆子裡，放完還看了它一眼。\n\n後來就一個接一個。十九，停。二十，停。東橋下游的兄弟放到一半吵起來，哥哥說水還沒有碰到，弟弟說碰到了，兩個人趴下去，臉貼著水面，鼻子都溼了。「碰到了。」哥哥自己說。\n\n戴貝殼的男孩最後一個放。十八，十九。他放石子的時候手很輕，像在把睡著的小貓放進籃子。二十。水離線還有一根頭髮。\n\n大家都湊過來。小龍憋著氣，憋得臉都鼓起來，因為剛才那個噴嚏就是牠打的。\n\n二十一。\n\n水碰到線了。\n\n「停。」男孩說。\n\n船坐在水上，穩穩的，水面上還露出一公分乾乾的船邊。一個浪過來，是哈維船長的腳，他動了一下。船跟著搖了兩搖，水潑上來，潑到那一公分上，又流下去了。\n\n一滴都沒有進到船裡。\n\n男孩指了指那一公分，沒有說話。他也不用說了。",
+      "text": "第二回合安靜多了。\n\n線畫好了，石子重新數過。這一次不能放到沉，水一碰到線，就要自己喊停。蒂莉說，沒有人會喊的啦，大家都想贏。\n\n結果第一個喊停的是數海鷗的女孩。\n\n她的船放到第十一顆，水爬上來，碰到炭筆線的下緣，舔了一下。她手上還抓著第十二顆，抓得很緊。\n\n「停。」她說，說得很心痛。\n\n「才十一顆耶！」旁邊的人叫，「妳再放一顆，它又不會沉！」\n\n「它不會沉，」女孩說，「可是它滿了啊。」\n\n她把第十二顆放回盆子裡，放完還看了它一眼。\n\n後來就一個接一個。十九，停。二十，停。東橋下游的兄弟放到一半吵起來，哥哥說水還沒有碰到，弟弟說碰到了，兩個人趴下去，臉貼著水面，鼻子都溼了。「碰到了。」哥哥自己說。\n\n戴貝殼的男孩最後一個放。十八，十九。他放石子的時候手很輕，像在把睡著的小貓放進籃子。二十。水離線還有一根頭髮。\n\n大家都湊過來。小龍憋著氣，憋得臉都鼓起來，因為剛才那個噴嚏就是牠打的。\n\n二十一。\n\n水碰到線了。\n\n「停。」男孩說。\n\n船坐在水上，穩穩的，水面上還露出一公分乾乾的船邊。一個浪過來，是哈維船長的腳，他動了一下。船跟著搖了兩搖，水潑上來，潑到那一公分上，又流下去了。\n\n一滴都沒有進到船裡。\n\n男孩指了指那一公分，再把石子一顆一顆拿出來，還給船工。他的船還是乾的。",
       "next": "p02"
     },
     "p02": {
       "type": "passage",
       "title": "大石頭上的成績",
-      "text": "（船工用炭筆寫在石頭上。潮水一漲，就會被擦掉，所以大家看得很認真。）\n\n【第一回合：裝到沉以前】\n邊高兩公分的船，裝得下五百六十。扣掉船，二十五顆。\n邊高三公分的船，裝得下六百四十八。扣掉船，三十顆。\n邊高四公分的船，裝得下六百四十。扣掉船，二十九顆。\n邊高五公分的船，裝得下五百六十。扣掉船，二十五顆。\n\n【第二回合：水碰到線就停。線在船邊下面一公分】\n邊高兩公分的船，線的下面只剩一公分深。二十乘十四乘一，兩百八十。扣掉船，十一顆。\n邊高三公分的船，十八乘十二乘二，四百三十二。扣掉船，十九顆。\n邊高四公分的船，十六乘十乘三，四百八十。扣掉船，二十一顆。\n邊高五公分的船，十四乘八乘四，四百四十八。扣掉船，二十顆。\n\n【旁邊，七個港的人寫的】\n三燈港：第一回合我們贏了喔。\n船上長大的：第二回合，我贏。\n東橋下游：兩個回合都沒有撞。好可惜。\n河對岸：我發現一件事。第一回合的船，現在全部在池底。第二回合的船，全部在水面上，還可以再比一次。\n南邊小島：借過。\n停石村：那到底誰是冠軍？\n（底下很大的一塊空著，沒有人敢寫。）",
+      "text": "（船工用炭筆寫在石頭上。潮水一漲，就會被擦掉，所以大家看得很認真。）\n\n【第一回合：裝到沉以前】\n邊高兩公分的船，裝得下五百六十。扣掉船，二十五顆。\n邊高三公分的船，裝得下六百四十八。扣掉船，三十顆。\n邊高四公分的船，裝得下六百四十。扣掉船，二十九顆。\n邊高五公分的船，裝得下五百六十。扣掉船，二十五顆。\n\n【第二回合：水碰到線就停。線在船邊下面一公分】\n邊高兩公分的船，線的下面只剩一公分深。二十乘十四乘一，兩百八十。扣掉船，十一顆。\n邊高三公分的船，十八乘十二乘二，四百三十二。扣掉船，十九顆。\n邊高四公分的船，十六乘十乘三，四百八十。扣掉船，二十一顆。\n邊高五公分的船，十四乘八乘四，四百四十八。扣掉船，二十顆。\n\n【旁邊，七個港的人寫的】\n三燈港：第一回合我們贏了喔。\n船上長大的：第二回合，我贏。\n東橋下游：兩個回合都沒有撞。好可惜。\n河對岸：我發現一件事。第一回合的船，每一條都去過池底。第二回合的船，全部在水面上，還可以再比一次。\n南邊小島：借過。\n停石村：那到底誰是冠軍？\n（底下很大的一塊空著，沒有人敢寫。）",
       "questions": [
         {
           "id": "q6-seven-harbour-cup-p02-1",
@@ -341,8 +341,8 @@
     },
     "c09": {
       "type": "narration",
-      "text": "太陽快要碰到海了，潮水也快要漲回來，水池再過一會兒就不能玩。冠軍要在天黑以前選出來。贊成第一種的，站在池子左邊，贊成第二種的，站在右邊，兩邊一樣多。蒂莉把頭髮塞到耳朵後面，把你推到中間。",
-      "en": "The sun was almost touching the sea, and soon the tide would come back. Half of the children stood on the left, and half stood on the right. Tilly pushed you into the middle. \"You decide,\" she said.",
+      "text": "太陽快要碰到海了，潮水也快要漲回來，船工走到靠海那一邊，站在那裡看水。冠軍要在天黑以前選出來。贊成第一種的，站在池子左邊，贊成第二種的，站在右邊，兩邊一樣多。蒂莉把頭髮塞到耳朵後面，把你推到中間。",
+      "en": "The sun was almost touching the sea, and the tide was coming back. The dockworker stood on the side by the sea and watched the water. Half of the children stood on the left, and half stood on the right. Tilly pushed you into the middle. \"You decide,\" she said.",
       "listen": "decide",
       "next": "ch2"
     },
@@ -369,28 +369,28 @@
     "d01a": {
       "type": "narration",
       "text": "船工拿出白漆，替每一條船漆上真的線。最後一回合，二十幾條小船裝著石子，排成一排，慢慢漂過整個池子，一條也沒有沉。沒有水花，也沒有人尖叫，大家跟在旁邊走，走得很小心，好像船上真的有人。",
-      "en": "The worker painted a real white line on every boat. In the last round, more than twenty boats crossed the pool with their stones, and not one of them went down. You all walked along beside them.",
+      "en": "The dockworker painted a real white line on every boat. In the last round, more than twenty boats crossed the pool with their stones, and not one of them went down. You all walked along beside them.",
       "listen": "crossed",
       "next": "d02"
     },
     "d01b": {
       "type": "narration",
-      "text": "最後一回合，沉得轟轟烈烈。每沉一條，大家就喊一聲，喊到船塢裡的大人都跑出來看。石子要自己下去撿，水只到膝蓋，撿的時候手拉手，排成一排摸。撿到後來，石子一顆也沒有少，船少了一條。",
-      "en": "In the last round, the boats went down one by one, and everybody cheered each time. Then you all held hands and felt for the stones in the pool. No stones were missing. But one boat was.",
+      "text": "最後一回合，十四條船上場，沉得轟轟烈烈。每沉一條，大家就喊一聲，喊到船塢裡的大人都跑出來看。石子要自己下去撿，水只到膝蓋，撿的時候手拉手，排成一排摸。撿到後來，石子只少了寄居蟹搬走的那兩顆，船少了一條。",
+      "en": "In the last round, fourteen boats went down one by one, and everybody cheered each time. Then you all held hands and felt for the stones in the pool. Only two stones were missing. The crab had them. But one boat was gone, too.",
       "listen": "cheered",
       "next": "d02"
     },
     "d02": {
       "type": "narration",
-      "text": "這時候大家才想起哈維船長。他還坐在那塊石頭上，膝蓋上有一塊油布，已經摺了又拆，拆了又摺，折痕多得像一張老人的臉。他看見二十幾個孩子都在看他，把油布藏到背後去。藏得太慢了，船頭露在外面。",
-      "en": "Then somebody remembered Captain Harvey. He was still on his stone, with a piece of oilcloth on his knees. He had folded it and unfolded it many times. When he saw you all looking, he hid it behind his back.",
-      "listen": "hid",
+      "text": "這時候大家才想起哈維船長。他還坐在那塊石頭上，膝蓋上有一塊油布，已經摺了又拆，拆了又摺，折痕多得像一張老人的臉。他看見二十幾個孩子都在看他，趕快坐到油布上面去。坐得太慢了，船頭露在外面。",
+      "en": "Then somebody remembered Captain Harvey. He was still on his stone, with a piece of oilcloth on his knees. He had folded it and unfolded it many times. When he saw you all looking, he sat on it.",
+      "listen": "folded",
       "next": "d03"
     },
     "d03": {
       "type": "line",
       "speaker": "captain",
-      "text": "我沒有在玩。我只是想看看，這個角要怎麼摺，才不會進水。……我摺了三次。這一次的，好像可以。",
+      "text": "我沒有在玩。我只是想看看，這個角要怎麼摺，才不會進水。摺到第三次，這一次的，說不定可以。",
       "en": "I'm not playing. I only wanted to see how to fold this corner so that no water gets in. This is my third try. I think this one might work.",
       "listen": "corner",
       "next": "d04"
@@ -422,7 +422,7 @@
       "type": "ending",
       "endingId": "stop-at-line",
       "title": "二十一顆石子，全部回得了家",
-      "entry": "第一屆冠軍是戴貝殼的男孩，二十一顆。三燈港的人說，三十顆那一回合也要記著，所以木板上寫了兩行。明年夏天輪到停石村辦，他們已經開始想規矩了，聽說要比遠，可是船要拿得回來。哈維船長的那一條釘在木板最上面，他說那不是他摺的。大家都說，喔。",
+      "entry": "第一屆冠軍是戴貝殼的男孩，二十一顆。別條四公分的船也有二十一顆，可是線是他先畫的，冠軍算他的。三燈港的人說，三十顆那一回合也要記著，所以木板上寫了兩行。明年夏天輪到停石村辦，他們已經開始想規矩了，聽說要比遠，可是船要拿得回來。哈維船長的那一條釘在木板最上面，他說那不是他摺的。大家都說，喔。",
       "rewards": [
         {
           "kind": "coins",
@@ -434,7 +434,7 @@
       "type": "ending",
       "endingId": "until-it-sinks",
       "title": "池底有十四條沉船和一隻蟹",
-      "entry": "沉了十四條，每一條都有人替它歡呼。冠軍三十顆，撐到最後一刻，被一個噴嚏打沉，所以冠軍的獎品是手帕。少掉的那一條，隔天退潮找到了，寄居蟹住在裡面，看起來很滿意。明年夏天輪到停石村辦，他們說沉的船要先在線上繞一圈再沉，這樣兩邊都高興。",
+      "entry": "十四條上場，十四條都沉了，每一條都有人替它歡呼。冠軍三十顆，撐到最後一刻，被一個噴嚏打沉，所以冠軍的獎品是手帕。少掉的那一條，隔天退潮找到了，寄居蟹住在裡面，大家說好，等牠搬走再收回來。明年夏天輪到停石村辦，他們說沉的船要先在線上繞一圈再沉，這樣兩邊都高興。",
       "rewards": [
         {
           "kind": "coins",

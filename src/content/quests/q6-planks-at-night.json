@@ -85,7 +85,7 @@
       "object": "dock-man",
       "ending": "low-table",
       "talk": [
-        "中午有四個小的來學一個鐘頭。最大的那個，昨天已經會磨刀了。最小的那個，昨天把我的午餐也磨了。"
+        "中午有四個小的來學一個鐘頭。最大的那個，昨天已經會認木紋了。最小的那個，昨天把我的午餐也磨了。"
       ]
     },
     {
@@ -105,12 +105,12 @@
   "remark": {
     "title": "砂紙背面的號碼",
     "kind": "life",
-    "text": "把砂紙翻過來，背面印著一個號碼，40、80、120、240。號碼越小，沙粒越粗；號碼越大，沙粒越細。磨木頭的人會先用小號碼的，把凹凸磨掉，再一張一張換成大號碼，把前一張留下來的刮痕磨平。每一張都要順著木紋磨，橫著磨，刮痕會切過木紋，看起來就毛毛的。美術課磨木頭，手指要平平地放在砂紙上，粉不要用嘴吹，用溼布擦掉，才不會跑進眼睛裡。刨刀和鋸子，請大人在旁邊再用。",
+    "text": "把砂紙翻過來，背面印著一個號碼，40、80、120、240。號碼越小，沙粒越粗；號碼越大，沙粒越細。磨木頭的人會先用小號碼的，把凹凸磨掉，再一張一張換成大號碼，把前一張留下來的刮痕磨平。每一張都要順著木紋磨，橫著磨，刮痕會切過木紋，看起來就毛毛的。美術課磨木頭，手指要平平地放在砂紙上，窗子打開，戴上口罩。粉不要用嘴吹，用擰乾的布擦掉。刨刀和鋸子，請大人用。",
     "sketch": [
       "粗的 80",
       "細的 240",
       "順著木紋",
-      "溼布擦粉"
+      "戴口罩"
     ],
     "sources": [
       "https://en.wikipedia.org/wiki/Sandpaper",
@@ -122,7 +122,7 @@
     "a01": {
       "type": "narration",
       "text": "六月三十日早上，船塢裡擠了一圈人，圈子中間是六塊木板。船工蹲在前面，一塊一塊摸過去，摸一塊，嘆一口氣。昨天傍晚它們光得可以照出他的鼻子，現在全部毛毛的，跟沒有洗臉的狗一樣。",
-      "en": "On the morning of June 30th, everyone in the ship house stood around six wooden boards. Last night, they were smooth enough to shine. This morning, they were as rough as an old dog.",
+      "en": "On the morning of June 30th, everyone in the boat shed stood around six wooden boards. Last night, they were smooth enough to shine. This morning, they were as rough as an old dog.",
       "listen": "smooth",
       "next": "a02"
     },
@@ -152,7 +152,7 @@
     "a05": {
       "type": "narration",
       "text": "地上真的有兩種。一種是長長的捲，薄得透光，那是刨刀吐出來的。另外一種堆在架子底下，細得像麵粉，手指一按就黏在指紋上。你問船工，這幾天你用過會磨出粉的東西嗎？他搖頭，他只用刨刀。",
-      "en": "There were two kinds. The long, thin curls came from his plane. But under the rack was a small heap of powder, as fine as flour. \"I never made that,\" said the ship worker. \"I only use a plane.\"",
+      "en": "There were two kinds. The long, thin curls came from his plane. But under the rack was a small heap of powder, as fine as flour. \"I never made that,\" said the dockworker. \"I only use a plane.\"",
       "listen": "powder",
       "next": "a06"
     },
@@ -174,15 +174,15 @@
     },
     "a08": {
       "type": "narration",
-      "text": "你拿尺去量，六塊都是兩公分六。船工張開嘴，又閉起來，把刨刀放回桌上，放得很輕，像在放一顆蛋。今天再刨一次，就剛好兩公分半。明天早上要是又毛了，這六塊板子就不能用了。",
-      "en": "You measured them. All six were two point six centimeters thick. If he smoothed them again today, they would be just thick enough. If they turned rough one more time, they would be useless.",
+      "text": "你拿尺去量，六塊都是兩公分六。歐文扳著手指算，重刨三次，應該剩兩公分七，怎麼是兩公分六？船工說他沒有多刨，一下也沒有。今天再刨一次，就剛好兩公分半。明天早上要是又毛了，這六塊板子就不能用了。",
+      "en": "You measured them. All six were two point six centimeters thick. \"Three times,\" said Owen. \"It should be two point seven.\" If he smoothed them again today, they would be just thick enough. If they turned rough one more time, they would be useless.",
       "listen": "measured",
       "next": "a09"
     },
     "a09": {
       "type": "line",
       "speaker": "dock-worker",
-      "text": "……我知道是誰。每天晚上，碼頭上就牠一個醒著。你們去聽，半夜一直刮，一直刮，嘎吱嘎吱的。是那個藤壺騎士！",
+      "text": "我知道是誰。每天晚上，碼頭上就牠一個醒著。你們去聽，半夜一直刮，一直刮，嘎吱嘎吱的。是那個藤壺騎士！",
       "en": "I know who did it. There's only one person awake on the pier at night. Go and listen. Scratch, scratch, scratch, until morning. It's that knight with the shells!",
       "listen": "awake",
       "next": "b01"
@@ -197,7 +197,7 @@
     "p01": {
       "type": "passage",
       "title": "騎士腳下的五塊木板",
-      "text": "（刻的。字很大，每一筆都用力，有一筆刻穿了，看得見底下的海。）\n\n【六月二十五日夜】\n九點。我在。沒有人遲到。\n十點。我在。沒有人遲到。\n十一點。我在。刮左腿的藤壺。七顆。沒有人遲到。\n十二點。我在。沒有船。沒有人遲到。\n\n【六月二十六日夜】\n九點。我在。沒有人遲到。\n十點。五個人經過，四小一大。我喊：「上船！現在！」他們用跑的。很好。可是沒有船。\n十一點。五個人回來。沒有上船，不算遲到。\n十二點。刮右腿的藤壺。九顆。\n\n【六月二十七日夜】\n十點。同樣的五個。我正要喊，大的把手指放在嘴巴上。我也把手指放在嘴巴上。我不知道這是什麼意思。我想是敬禮。\n十一點。五個回來，互相敬禮。\n十二點。刮後面。刮不到。\n\n【六月二十八日夜】\n十點。五個。敬禮。\n十一點。五個回來。最小的一個走路閉著眼睛，大的背她。敬禮。\n十二點。刮後面。還是刮不到。\n\n【六月二十九日夜】\n十點。五個。敬禮。最小的送我一片餅乾。我沒有嘴巴。放進頭盔裡了，現在還在。\n十一點。五個回來。\n十二點。有一隻海鷗停在我肩膀上睡覺。我不能刮。我站著，沒有動，到早上。\n\n【每一塊板子最底下都有】\n今夜沒有人遲到。",
+      "text": "（刻的。字很大，每一筆都用力，有一筆刻穿了，看得見底下的海。）\n\n【六月二十五日夜】\n九點。我在。沒有人遲到。\n十點。我在。沒有人遲到。\n十一點。我在。刮左腿的藤壺。七顆。沒有人遲到。\n十二點。我在。沒有船。沒有人遲到。\n\n【六月二十六日夜】\n九點。我在。沒有人遲到。\n十點。五個人經過，四小一大。我喊：「上船！現在！」他們用跑的。很好。可是沒有船。\n十一點。五個人回來。沒有上船，不算遲到。\n十二點。刮右腿的藤壺。九顆。\n\n【六月二十七日夜】\n十點。同樣的五個。我正要喊，大的把手指放在嘴巴上。我也把手指放在頭盔前面。我不知道這是什麼意思。我想是敬禮。\n十一點。五個回來，互相敬禮。\n十二點。刮後面。刮不到。\n\n【六月二十八日夜】\n十點。五個。敬禮。\n十一點。五個回來。最小的一個走路閉著眼睛，大的背她。敬禮。\n十二點。刮後面。還是刮不到。\n\n【六月二十九日夜】\n十點。五個。敬禮。最小的送我一片餅乾。我沒有嘴巴。放進頭盔裡了，現在還在。\n十一點。五個回來。\n十二點。有一隻海鷗停在我肩膀上睡覺。我不能刮。我站著，沒有動，到早上。\n\n【每一塊板子最底下都有】\n今夜沒有人遲到。",
       "questions": [
         {
           "id": "q6-planks-at-night-p01-1",
@@ -210,14 +210,14 @@
             "牠十點到十一點在刮藤壺，沒有看清楚"
           ],
           "answer": 1,
-          "explanation": "牠寫得很清楚：「沒有上船，不算遲到。」手指放在嘴巴上，牠還當作敬禮。牠看見了，只是不知道這件事重要。"
+          "explanation": "牠寫得很清楚：「沒有上船，不算遲到。」叫牠不要出聲，牠還當作敬禮。牠看見了，只是不知道這件事重要。"
         },
         {
           "id": "q6-planks-at-night-p01-2",
           "level": "infer",
-          "prompt": "把每一夜排在一起看，船工說的「牠整夜都在刮」對不對？",
+          "prompt": "把每一夜排在一起看，船工說牠「半夜一直刮，一直刮」，對不對？",
           "choices": [
-            "對，牠每一夜都從九點刮到早上才停下來",
+            "對，牠每一夜都從十點刮到早上才停下來",
             "對，可是牠刮的一直是左腿，不是木板",
             "不對，牠最多刮一段時間，有一夜沒有刮",
             "不對，牠從來沒有真的刮過自己的藤壺"
@@ -251,30 +251,30 @@
     },
     "b03": {
       "type": "narration",
-      "text": "牠轉過身，鐵背上結著二十幾顆白白的藤壺。你撿起一顆牠刮下來的，放在手心，又硬又尖，是白色的殼，跟架子底下那種黃黃的粉完全不一樣。船工站在旁邊，看看手心，看看騎士，耳朵紅了。",
-      "en": "It turned around. Its iron back was covered in white shells. You picked up a piece from the ground. It was hard, sharp and white. It was nothing like the soft yellow powder in the ship house.",
+      "text": "牠轉過身，鐵背上結著二十幾顆白白的藤壺。你撿起一顆牠刮下來的，放在手心，又硬又尖，是白色的殼，跟架子底下那種黃黃的粉完全不一樣。船工站在旁邊，看看手心，看看騎士，把帽子摘下來了。",
+      "en": "It turned around. Its iron back was covered in white shells. You picked up a piece from the ground. It was hard, sharp and white. It was nothing like the soft yellow powder in the boat shed.",
       "listen": "sharp",
       "next": "b04"
     },
     "b04": {
       "type": "line",
       "speaker": "dock-worker",
-      "text": "……對不起啦，罵錯人了。你站好，後面我幫你刮。我有刮刀。",
+      "text": "對不起啦，罵錯人了。你站好，後面我幫你刮。我有刮刀。",
       "en": "I'm sorry. I blamed the wrong one. Stand still. I'll do your back for you. I have a good tool for that.",
       "listen": "blamed",
       "next": "b05"
     },
     "b05": {
       "type": "narration",
-      "text": "船工刮，騎士站，站得比平常還要直。刮下來一顆，牠就小聲說一次「現在」，大概是很舒服。你和小龍先回船塢，趁著太陽還沒有下山，把架子旁邊從頭看一遍，你還差那五個人的一樣東西。",
-      "en": "The ship worker scratched, and the knight stood even straighter than before. Each time a shell fell, it whispered, \"Now.\" You went back to the rack before sunset. You still needed one more clue.",
+      "text": "船工刮，騎士站，連海鷗來了都不理。刮下來一顆，牠就小聲說一次「現在」，大概是很舒服。你和小龍先回船塢，趁著太陽還沒有下山，把架子旁邊從頭看一遍，你還差那五個人的一樣東西。",
+      "en": "The dockworker scratched, and the knight didn't move at all. Each time a shell fell, it whispered, \"Now.\" You went back to the rack before sunset. You still needed one more clue.",
       "listen": "sunset",
       "next": "t01"
     },
     "t01": {
       "type": "tale",
       "title": "四種大小的手",
-      "text": "你趴在地上，臉貼著木板地，從側面看過去。太陽從船塢的大門照進來，照得很低，每一粒灰塵都有影子。\n\n這個辦法是小龍想出來的。牠說牠找掉在地上的豆子，都是這樣找。\n\n架子最底下那一根木條上，有手印。\n\n木粉落下來，手扶上去，拿開，就留下一個。船工的手印你認得，大得像一把扇子，都在最上面那一根。底下這些小小的，一個疊著一個，有的糊掉了，有的清清楚楚，連手指上的紋路都有。\n\n「騎士戴鐵手套，」你說，「印不出這個。」\n\n你把自己的手放在旁邊比。第一種比你的小一點點。第二種再小一點。第三種又再小一點，小指頭那裡缺一塊，好像貼著布。第四種小得讓你笑出來，五根手指張得開開的，像一隻踩過麵粉的小鳥。\n\n四種大小。\n\n「四小一大。」小龍說，「大的呢？」\n\n大的沒有扶架子。你沿著牆找，在離架子五步遠的地方，找到一只倒過來的木桶。桶子上面的灰擦掉了一塊，圓圓的，是有人坐過。桶子旁邊的地上有幾根線頭，灰色的，像從舊布裙上掉下來的。\n\n「所以大的沒有磨。」你一面想一面說，「大的坐在這裡……看他們磨？」\n\n「監工！」小龍壓低聲音，「抓小孩來做苦工的監工！」\n\n你覺得不太像。抓人來做苦工，哪有還讓他們帶餅乾的。\n\n小龍又把鼻子湊到第四種手印旁邊，聞了很久。「奶油，」牠說，「還有一點點……海鷗的味道。」\n\n你們兩個互相看了一眼。\n\n全碼頭身上有海鷗味道的小孩，你只認識一個。\n\n船塢的門口有人咳了一聲。歐文提著一盞燈站在那裡，不知道聽了多久。他看看地上的手印，看看木桶，又看看外面。船工還在替騎士刮背，刮得哼起歌來。\n\n「先不要告訴他。」歐文說，「沒有親眼看見，不要說是誰。今天晚上我不回去了，你們兩個也留下來。」\n\n他把燈吹熄，補了一句：\n\n「帶一點吃的。等人很久。」",
+      "text": "你趴在地上，臉貼著木板地，從側面看過去。太陽從船塢的大門照進來，照得很低，每一粒灰塵都有影子。\n\n這個辦法是小龍想出來的。牠說牠找掉在地上的豆子，都是這樣找。\n\n架子最底下那一根木條上，有手印。\n\n木粉落下來，手扶上去，拿開，就留下一個。船工的手印你認得，大得像一把扇子，都在最上面那一根。底下這些小小的，一個疊著一個，有的糊掉了，有的清清楚楚，連手指上的紋路都有。\n\n「騎士戴鐵手套，」你說，「印不出這個。」\n\n你把自己的手放在旁邊比。第一種跟你的差不多。第二種小一點。第三種再小一點。第四種小得讓你笑出來，五根手指張得開開的，像一隻踩過麵粉的小鳥。\n\n四種大小。\n\n「四小一大。」小龍說，「大的呢？」\n\n大的沒有扶架子。你沿著牆找，在離架子五步遠的地方，找到一只倒過來的木桶。桶子上面的灰擦掉了一塊，圓圓的，是有人坐過。桶子旁邊的地上有幾根線頭，灰色的，像從舊布裙上掉下來的。\n\n「所以大的沒有磨。」你一面想一面說，「大的坐在這裡……看他們磨？」\n\n「監工！」小龍壓低聲音，「抓小孩來做苦工的監工！」\n\n你覺得不太像。抓人來做苦工，哪有還讓他們帶餅乾的。\n\n小龍又把鼻子湊到第四種手印旁邊，聞了很久。「奶油，」牠說，「還有一點點……海鷗的味道。」\n\n你們兩個互相看了一眼。\n\n全碼頭身上有海鷗味道的小孩，你只認識一個。\n\n船塢的門口有人咳了一聲。歐文提著一盞燈站在那裡，不知道聽了多久。他看看地上的手印，看看木桶，又看看外面。船工還在替騎士刮背，刮得哼起歌來。\n\n「先不要告訴他。」歐文說，「沒有親眼看見，不要說是誰。今天晚上我不回去了，你們兩個也留下來。」\n\n他把燈吹熄，補了一句：\n\n「帶一點吃的。等人很久。」",
       "next": "c01"
     },
     "c01": {
@@ -317,7 +317,7 @@
     "c04": {
       "type": "narration",
       "text": "是船工的四個孩子。大兒子十三歲，姊姊十一歲，哥哥九歲，最小的就是數海鷗的女孩。他們從口袋裡拿出扁扁的磨石，彎下腰，開始磨。沙，沙，沙。磨得很認真，汗都滴下來了。他們每個人都是橫著磨的。",
-      "en": "They were the ship worker's four children. They took flat stones out of their pockets and began to work. They rubbed as hard as they could. But they all rubbed across the wood, from side to side.",
+      "en": "They were the dockworker's four children. They took flat stones out of their pockets and began to work. They rubbed as hard as they could. But they all rubbed across the wood, from side to side.",
       "listen": "across",
       "next": "c05"
     },
@@ -331,7 +331,7 @@
     },
     "c06": {
       "type": "narration",
-      "text": "歐文的腳麻了，站了三次才站起來，六塊板子都已經磨花了。他的膝蓋撞到木桶，咚！四塊磨石一起掉在地上。女孩尖叫，小龍也跟著尖叫。那位太太站到四個孩子前面，張開手臂。她咬著嘴唇，手在抖，可是沒有讓開。",
+      "text": "歐文的腳麻了，站了三次才站起來，六塊板子都已經磨花了。他的膝蓋撞到木桶，咚！四塊磨石一起掉在地上。女孩尖叫，小龍也跟著尖叫。那位太太站到四個孩子前面，張開手臂。她咬著嘴唇，沒有讓開。",
       "en": "Owen's legs had gone to sleep. When he got up at last, all six boards were rough, and his knee hit a bucket. Four stones fell on the floor. The girl screamed, so the dragon screamed, too. The woman stepped in front of the children and opened her arms.",
       "listen": "screamed",
       "next": "c07"
@@ -362,12 +362,12 @@
     "p02": {
       "type": "passage",
       "title": "四個孩子的約定",
-      "text": "（字有四種。最後面一種寫得像在打架。）\n\n一、爸爸從前六點回家。從六月二十四日起，變成八點。因為新來的六塊板子要刨很光。\n二、我們去磨。磨光了，爸爸就不用刨，六點回家。\n三、不可以吵醒媽媽。媽媽知道會更累。\n四、不可以告訴爸爸。他會說小孩去睡覺。\n五、刀子和斧頭不可以碰。只可以用磨石。（這一條是那位太太說的。她說不加這一條，她就要去說。）\n六、每天晚上十點去，十一點回來。那位太太陪我們走。她說她反正睡不著。\n\n【進度】\n第一天。磨了一個鐘頭。很光。手痛。\n第二天。奇怪，爸爸今天還是八點回來。大哥說一定是我們磨得不夠用力。\n第三天。很用力磨。磨完摸起來毛毛的，姊姊說那是因為我們的手也毛毛的。\n第四天。更用力。爸爸回來的時候，我還沒有睡著，我聽見他跟媽媽說，明天說不定要做到九點。\n　　　　大哥叫我們不要哭，明天每個人多磨一百下。\n\n【妹妹寫的】\n我有想到一件事。會不會是海鷗半夜來踩。\n我數過了，板子上沒有鳥腳印。\n那我就不知道了。\n\n【大哥寫的】\n做完這六塊就停。要是還不行，我就去跟歐文說，請他讓我十三歲就上工，這樣爸爸的可以分我一半。",
+      "text": "（字有四種。最後面一種寫得像在打架。）\n\n一、爸爸從前六點回家。從六月二十四日起，變成八點。因為新來的六塊板子要刨很光。\n二、我們去磨。磨光了，爸爸就不用刨，六點回家。\n三、不可以吵醒媽媽。媽媽知道會更累。\n四、不可以告訴爸爸。他會說小孩去睡覺。\n五、刀子和斧頭不可以碰。只可以用磨石。（這一條是那位太太說的。她說不加這一條，她就要去說。）\n六、每天晚上十點去，十一點回來。那位太太陪我們走。我們叫她不要來，她說，我們反正會自己偷偷來，那她就一起來。\n\n【進度】\n第一天。磨了一個鐘頭。很光。手痛。\n第二天。奇怪，爸爸今天還是八點回來。大哥說一定是我們磨得不夠用力。\n第三天。很用力磨。磨完摸起來毛毛的，姊姊說那是因為我們的手也毛毛的。\n第四天。更用力。爸爸回來的時候，我還沒有睡著，我聽見他跟媽媽說，明天說不定要做到九點。\n　　　　大哥叫我們不要哭，明天每個人多磨一百下。\n\n【妹妹寫的】\n我有想到一件事。會不會是海鷗半夜來踩。\n我數過了，板子上沒有鳥腳印。\n那我就不知道了。\n\n【大哥寫的】\n做完這六塊就停。要是還不行，我就去跟歐文說，請他讓我十三歲就上工，這樣爸爸的可以分我一半。",
       "questions": [
         {
           "id": "q6-planks-at-night-p02-1",
           "level": "infer",
-          "prompt": "把這張紙跟早上的事放在一起看，爸爸為什麼越來越晚回家？",
+          "prompt": "把這張紙跟早上的事放在一起看，爸爸為什麼一直不能早回家，還說可能要做到九點？",
           "choices": [
             "歐文又多給了他幾塊新的板子",
             "他想把板子刨得比別人的都還要光",
@@ -375,7 +375,7 @@
             "他晚上到碼頭幫騎士刮藤壺"
           ],
           "answer": 2,
-          "explanation": "孩子以為磨得不夠，就更用力。越用力，木板越毛，爸爸隔天就得多花時間重刨，又更晚回家。"
+          "explanation": "孩子以為磨得不夠，就更用力。越用力，木板越毛，爸爸隔天就得多花時間重刨，還是不能早一點回家。"
         },
         {
           "id": "q6-planks-at-night-p02-2",
@@ -383,7 +383,7 @@
           "prompt": "第三天，姊姊說「那是因為我們的手也毛毛的」。這一句最能看出什麼？",
           "choices": [
             "她的手受傷了，怕大哥知道了會罵她",
-            "他們摸到不對勁，卻替它找了別的理由",
+            "他們摸到不對，卻替它找別的理由",
             "她早就知道橫著磨是錯的，不敢說",
             "她想說笑話，讓大家不要那麼累"
           ],
@@ -408,9 +408,9 @@
     },
     "c10": {
       "type": "narration",
-      "text": "歐文看完，把紙照原來的摺痕摺好。他沒有罵人，只是從地上撿起一塊沒有用的碎木頭，畫了幾條線，叫你跟大兒子一人磨一半。你順著線磨，他橫著磨。磨二十下，換手摸一摸。",
-      "en": "Owen didn't shout. He picked up a piece of old wood. \"You rub along the lines,\" he told you, \"and you rub across them.\" After twenty times, you both stopped and felt the wood.",
-      "listen": "along",
+      "text": "歐文看完，把紙照原來的摺痕摺好。他沒有罵人，只是從地上撿起一塊沒有用的碎木頭，放在大兒子手上。他說，原因就在這塊木頭裡面，我不講，你們用手去找。磨石在這裡，一塊給你，一塊給他。",
+      "en": "Owen didn't shout. He picked up a piece of old wood and gave it to the oldest boy. \"The answer is in here,\" he said. \"I won't tell you. Find it with your own hands.\" Then he gave you each a rubbing stone.",
+      "listen": "answer",
       "next": "o01"
     },
     "o01": {
@@ -430,15 +430,15 @@
     "c11": {
       "type": "line",
       "speaker": "dock-son",
-      "text": "……右邊是毛的。是我這邊。……所以四天，都是我們弄的？",
+      "text": "右邊是毛的。是我這邊。……所以四天，都是我們弄的？",
       "en": "The right side is rough. That's my side. So all four days, it was us?",
       "listen": "side",
       "next": "c12"
     },
     "c12": {
       "type": "narration",
-      "text": "木頭像一把很細很細的草，全部往同一個方向躺。順著摸，是滑的，橫著刮，草就一根一根斷掉，翹起來。沒有人說話。女孩看看自己的手心，兩隻手互相拍了拍，把粉拍掉，拍完又藏到背後去。",
-      "en": "\"Wood is like grass that lies down one way,\" said Owen. \"Go across it, and you break it.\" The girl looked at her hands. She clapped the powder off, and then she hid them behind her back.",
+      "text": "木頭像一把很細很細的草，全部往同一個方向躺。順著摸，是滑的，橫著刮，草就一根一根斷掉，翹起來。女孩看看自己的手心，兩隻手互相拍了拍，把粉拍掉，拍完還在裙子上擦。",
+      "en": "\"Wood is like grass that lies down one way,\" said Owen. \"Go across it, and you break it.\" The girl looked at her hands. She clapped the powder off and rubbed them on her skirt.",
       "listen": "grass",
       "next": "c13"
     },
@@ -453,22 +453,22 @@
     "c14": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "妳不說，他們有人看，沒有受傷。這個妳做對了。……可是木頭的事，要讓做木頭的人知道。明天一早，我們去跟他說。現在，全部，回家睡覺。",
-      "en": "Because of you, somebody was watching them, and nobody got hurt. You got that right. But a woodworker must know what happens to his wood. We'll tell him in the morning. Now, bed, all of you.",
-      "listen": "hurt",
+      "text": "有人看著他們，這個妳做對了。可是小孩半夜出門，一定要讓爸爸媽媽知道。木頭的事也一樣。明天一早，我們去跟他們說。現在，全部，回家睡覺。",
+      "en": "You watched them, and that was right. But when children go out at night, their mom and dad must know. The same goes for the wood. We'll tell them in the morning. Now, bed, all of you.",
+      "listen": "watched",
       "next": "d01"
     },
     "d01": {
       "type": "narration",
-      "text": "七月一日，天才剛亮，船工扛著工具進來，看見自己的四個孩子排成一排，從高到矮，手都放在背後。旁邊是六塊毛毛的木板。他站住了。大兒子往前走一步，把約定的那張紙拿出來，又把手伸出來，給他看手心。",
-      "en": "On July 1st, the ship worker came in and found his four children in a row. Beside them were six rough boards. The oldest took one step forward and held out the paper, and then his hands.",
+      "text": "七月一日，天才剛亮，船工扛著工具進來，看見自己的四個孩子排成一排，從高到矮，媽媽站在最旁邊，歐文剛剛去她家說過了。旁邊是六塊毛毛的木板。他站住了。大兒子往前走一步，把約定的那張紙拿出來，又把手伸出來，給他看手心。",
+      "en": "On July 1st, the dockworker came in and found his four children in a row. Their mother was there, too, because Owen had told her everything. Beside them were six rough boards. The oldest took one step forward and held out the paper, and then his hands.",
       "listen": "forward",
       "next": "t02"
     },
     "t02": {
       "type": "tale",
       "title": "六塊兩公分四",
-      "text": "船工先看紙，看得很慢，看到一半，嘴唇開始動，像在跟著念。\n\n看完，他把紙放下，去摸木板。摸第一塊，第二塊。他的臉越來越紅，脖子也紅了。\n\n「四天。」他說，「我四天沒有跟你們吃晚餐！我每天刨到手抬不起來！我還去罵那個騎士！我還、我還罵木頭！」\n\n他的聲音在船塢裡撞來撞去。四個孩子都低著頭。女孩的肩膀一抽一抽的，可是沒有哭出聲音。\n\n「第八條船就等這六塊！現在每一塊剩兩公分半，再刨一次，兩公分四！不能用了！六塊！全部！」\n\n沒有人說話。他喘氣，喘了好幾下，拿起刨刀，又放下，不知道要拿它做什麼。然後他看見了，女孩的右手，從背後露出來一點點，手指頭上綁著一條布。\n\n船工蹲下來。\n\n「手拿來。」\n\n女孩搖頭。\n\n「拿來我看。」\n\n她把手伸出來，伸得很慢。船工把那隻手翻過來，打開。那隻手小小的，手心紅紅的，磨石握的地方，起了兩顆水泡，一顆已經破了。他用自己的大拇指在旁邊碰一碰，沒有碰到水泡。他的大拇指上，同一個地方，也有一塊厚厚的皮。\n\n「痛不痛？」\n\n「第二天很痛。」女孩說，「後來就不痛了。」\n\n「我剛學的時候也是這樣。」船工說。說完，他就坐到地上去了，一屁股坐在木粉裡。過了一下，他又把大兒子的手抓過來看，再來是姊姊的，再來是哥哥的。他看了八隻手。\n\n「你們每天晚上十點，還在這裡？」\n\n「嗯。」\n\n「我八點就到家了。」他說，「我還想說，你們怎麼睡得那麼熟，叫都叫不醒。原來是在等我睡著。」\n\n哥哥忍不住了，說：「你打呼很大聲，我們一聽就知道可以走了。」\n\n歐文在旁邊咳嗽，咳得很假。拉斯拿著茶壺，肩膀也在抖。\n\n船工想繼續生氣，可是嘴角已經壞掉了。他把臉埋在手裡，抹了一把，抹得整張臉都是木粉，白白的，只剩兩個眼睛。\n\n「不准再晚上來。」他說，「聽到沒有？會受傷，會掉到水裡。要幫我，白天來。」\n\n四個人一起點頭，點得像四隻海鷗。",
+      "text": "船工先看紙，看得很慢，看到一半，嘴唇開始動，像在跟著念。\n\n看完，他把紙放下，去摸木板。摸第一塊，第二塊。他的臉越來越紅，脖子也紅了。\n\n「七天。」他說，「我七天沒有跟你們吃晚餐！我每天刨到手抬不起來！我還去罵那個騎士！我還、我還罵木頭！」\n\n他的聲音在船塢裡撞來撞去。四個孩子都低著頭。女孩的肩膀一抽一抽的，可是沒有哭出聲音。\n\n「第八條船就等這六塊！現在每一塊剩兩公分半，再刨一次，兩公分四！不能用了！六塊！全部！」\n\n他喘氣，喘了好幾下，拿起刨刀，又放下，不知道要拿它做什麼。然後他看見了，女孩的右手縮在袖子裡，只露出來一點點，綁著一條布。\n\n船工蹲下來。\n\n「手拿來。」\n\n女孩搖頭。\n\n「拿來我看。」\n\n她把手伸出來，伸得很慢。船工把那隻手翻過來，打開。那隻手小小的，手心紅紅的，磨石握的地方，起了兩顆水泡，一顆已經破了。他用自己的大拇指在旁邊碰一碰，沒有碰到水泡。他的大拇指上，同一個地方，也有一塊厚厚的皮。\n\n「痛不痛？」\n\n「第二天很痛。」女孩說，「後來就不痛了。」\n\n「我剛學的時候也是這樣。」船工說。說完，他就坐到地上去了，坐在木粉裡。過了一下，他又把大兒子的手抓過來看，再來是姊姊的，再來是哥哥的。他看了八隻手。\n\n「你們每天晚上十點，還在這裡？」\n\n「嗯。」\n\n「我八點就到家了。」他說，「我還想說，你們怎麼睡得那麼熟，叫都叫不醒。原來是在等我睡著。」\n\n哥哥忍不住了，說：「你打呼很大聲，我們一聽就知道可以走了。」\n\n歐文在旁邊咳嗽，咳得很假。拉斯拿著茶壺，肩膀也在抖。\n\n船工想繼續生氣，可是嘴角已經壞掉了。他把臉埋在手裡，抹了一把，抹得整張臉都是木粉，白白的，只剩兩個眼睛。\n\n「不准再晚上來。」他說，「聽到沒有？會受傷，會掉到水裡。要幫我，白天來。」\n\n四個人一起點頭，點得像四隻海鷗。",
       "next": "d02"
     },
     "d02": {
@@ -537,7 +537,7 @@
     "t03": {
       "type": "tale",
       "title": "什麼東西溜得下來",
-      "text": "靴子試過了，大家還是不放心。\n\n「靴子很輕，」拉斯說，「我又不輕。」\n\n於是有人去搬東西來試。先放一條溼溼的毛巾，不動。再放一條真的魚，魚在光的那一塊上面溜得比靴子還快，海鷗在空中就把牠接走了。在毛的那一塊，魚躺得好好的，像在睡午覺。拉斯說那條魚本來是今天的晚餐。\n\n然後放一鍋水。歐文在旁邊擋著，大家都退開三步。墊到三十公分，鍋子站住了，水面斜斜的，一滴也沒有滿出來。\n\n「再放我！」小龍說。\n\n牠爬上光的那一塊，坐好，手收起來，尾巴翹高。牠還沒有說「開始」，人就不見了，一堆刨花上面冒出兩隻角。\n\n「再一次！」\n\n第二次，牠坐在毛的那一塊上。牠等著。大家也等著。牠扭了扭屁股，還是在那裡。\n\n「壞掉了。」牠說，「它不會溜。」\n\n「對。」歐文說，「它不會溜。」\n\n他說這句話的時候，眼睛亮亮的，看著四個孩子裡最小的那一個。女孩從爸爸背後走出來。船工先用手掌把整塊板子摸過一遍，確定沒有刺，才讓她踩上去。她光著腳，一步，兩步，走到最高的地方，再走下來。她低頭看腳底。\n\n「癢癢的。」她說。\n\n船工蹲在旁邊，兩隻手張開，離她很近，準備隨時接住她。她走完了，他的手還沒有收回去。",
+      "text": "靴子試過了，大家還是不放心。\n\n「靴子很輕，」拉斯說，「我又不輕。」\n\n於是有人去搬東西來試。先放一條溼溼的毛巾，不動。再放一條真的魚，魚在光的那一塊上面溜得比靴子還快，海鷗在空中就把牠接走了。在毛的那一塊，魚躺得好好的，像在睡午覺。拉斯說那條魚本來是今天的晚餐。\n\n然後放一鍋水。歐文在旁邊擋著，大家都退開三步。墊到三十公分，鍋子站住了，歪歪的，水面還是平平的，一滴也沒有滿出來。\n\n「再放我！」小龍說。\n\n牠爬上光的那一塊，坐好，手收起來，尾巴翹高。牠還沒有說「開始」，人就不見了，一堆刨花上面冒出兩隻角。\n\n「再一次！」\n\n第二次，牠坐在毛的那一塊上。牠等著。大家也等著。牠扭了扭屁股，還是在那裡。\n\n「壞掉了。」牠說，「它不會溜。」\n\n「對。」歐文說，「它不會溜。」\n\n他說這句話的時候，眼睛亮亮的，看著四個孩子裡最小的那一個。女孩走出來。船工先用手掌把整塊板子摸過一遍，確定沒有刺，才讓她踩上去。她光著腳，一步，兩步，走到最高的地方，再走下來。她低頭看腳底。\n\n「癢癢的。」她說。\n\n船工蹲在旁邊，兩隻手張開，離她很近，準備隨時接住她。她走完了，他的手還沒有收回去。",
       "next": "d06"
     },
     "d06": {
@@ -599,15 +599,15 @@
     },
     "d10a": {
       "type": "narration",
-      "text": "歐文把一張桌子的腳鋸短，擺在木匠的大桌子旁邊。第一堂課，船工教他們閉上眼睛找木紋。他說話很小聲，跟罵木頭的時候完全不一樣。傍晚他還是八點才收工，不過有四個人走在他前面，搶著提工具。",
-      "en": "Owen cut the legs of a table shorter and put it beside the big one. Every noon, their father taught them to find the lines with closed eyes. He still finished at eight, but now four children carried his tools home.",
+      "text": "歐文把一張桌子的腳鋸短，擺在木匠的大桌子旁邊。第一堂課，船工教他們閉上眼睛找木紋。他說話很小聲，跟罵木頭的時候完全不一樣。除了答應幫拉斯的那個傍晚，他還是八點才收工，不過有四個人走在他前面，搶著提便當和燈。",
+      "en": "Owen cut the legs of a table shorter and put it beside the big one. Every noon, their father taught them to find the lines with closed eyes. Most days he still finished at eight, but now four children carried his lunch box and his lamp home.",
       "listen": "taught",
       "next": "d11"
     },
     "d10b": {
       "type": "narration",
       "text": "六點，歐文敲船塢裡的小銅鐘，敲得很大聲。船工手上的板子才刨到一半，他看看鐘，看看板子，把刨刀放下了。黑板上「今天做幾塊」的數字，從十改成八。傍晚的石階上，多了一個爸爸和四個孩子，一起看別人工作。",
-      "en": "At six, Owen rang the bell himself. The ship worker's board was only half done, but he put his plane down. The number on the wall changed from ten to eight. That evening, a father and four children sat on the steps.",
+      "en": "At six, Owen rang the bell himself. The dockworker's board was only half done, but he put his plane down. The number on the wall changed from ten to eight. That evening, a father and four children sat on the steps.",
       "listen": "rang",
       "next": "d11"
     },
@@ -621,7 +621,7 @@
     "d12": {
       "type": "line",
       "speaker": "las",
-      "text": "……那個不是板子的問題。",
+      "text": "那個不是板子的問題。",
       "en": "That was not the board's fault.",
       "listen": "fault",
       "next": "d13"
@@ -657,7 +657,7 @@
       "type": "ending",
       "endingId": "six-oclock",
       "title": "六點的鐘是歐文敲的",
-      "entry": "四個孩子晚上十點去磨木板，想讓爸爸早一點回家，結果爸爸越來越晚。現在一到六點，誰都要放下工具，少做兩塊板子，歐文說大船等得起。船工第一天太早到家，家裡沒有人在等，因為四個孩子都跑去船塢接他，走的是另外一條路。跳板下過三場雨了，拉斯只滑倒一次，那次是他在倒著走。",
+      "entry": "四個孩子晚上十點去磨木板，想讓爸爸早一點回家，結果爸爸一直早不了。現在一到六點，誰都要放下工具，少做兩塊板子，歐文說大船等得起。船工第一天太早到家，家裡沒有人在等，因為四個孩子都跑去船塢接他，走的是另外一條路。跳板下過三場雨了，拉斯只滑倒一次，那次是他在倒著走。",
       "rewards": [
         {
           "kind": "coins",

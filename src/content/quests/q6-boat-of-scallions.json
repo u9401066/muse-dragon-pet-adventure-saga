@@ -44,7 +44,7 @@
         9
       ],
       "talk": [
-        "外面加了一排矮牆，用船塢的碎木頭圍的，高高低低。浪花打在牆上，過不來。"
+        "船艙裡填滿了土，三排蔥，一排高的，一排黃的，一排咖啡色的。旁邊的木頭上刻著：「不要爬。不要鑽到底下。」"
       ]
     },
     {
@@ -65,20 +65,20 @@
     {
       "object": "las",
       "talk": [
-        "我這一碗蔥花特別多，你看到了嗎？……她說是切太多了，倒掉可惜。我不相信。她切東西，一根都不會多。"
+        "我這一碗蔥花特別多，你看到了嗎？今天是女孩替我切的，她說是她切太多了，倒掉可惜。我不相信。她一面切，一面在笑。"
       ]
     },
     {
       "object": "gull-girl",
       "talk": [
-        "今天輪到我澆水！一排一瓢，第二排半瓢。我都先用手指戳一戳，乾乾的才澆。……海鷗不吃蔥，我試過了。"
+        "今天輪到我澆水！一排一瓢，我都先用手指戳一戳，乾乾的才澆。海鷗不吃蔥，我試過了。"
       ]
     }
   ],
   "remark": {
     "title": "站在海邊擋風的樹",
     "kind": "why",
-    "text": "海邊的風帶著浪花，浪花乾了，鹽就留在葉子上，很多菜受不了，葉子會先從尖尖的地方枯掉。臺灣的海邊常常種一排一排的木麻黃，葉子細細長長的，像綠色的針。它不怕鹽，站在最前面，風和鹽先碰到它，後面的田才種得出菜和花生。你家陽臺上的盆栽，要是有一盆長得不好，先不要急著一直澆水，看看它站的地方，跟長得好的那一盆有什麼不一樣。",
+    "text": "海邊的風大的時候，會把很細的浪花吹得好遠，浪花乾了，鹽就留在葉子上，很多菜受不了，葉子會先從尖尖的地方枯掉。臺灣的海邊常常種一排一排的木麻黃，它綠綠細細、像針一樣的，其實是小枝，真正的葉子小得幾乎看不見。它比較耐鹽，站在最前面，風和鹽先碰到它，後面的田才種得出菜和花生。你家陽臺上的盆栽，要是有一盆長得不好，先不要急著一直澆水，看看它站的地方，跟長得好的那一盆有什麼不一樣。",
     "sketch": [
       "浪花和鹽",
       "木麻黃",
@@ -86,6 +86,7 @@
       "手指戳一戳"
     ],
     "sources": [
+      "https://www.forest.gov.tw/MagazineFile/5294",
       "https://kmweb.moa.gov.tw/redirect_files.php?id=161877"
     ]
   },
@@ -123,8 +124,8 @@
     },
     "a05": {
       "type": "narration",
-      "text": "蔥是六月八日種下去的，今天是第二十七天。太太來的那天，布包裡就有這一把蔥頭。她說她也不知道為什麼要帶，屋子裡那麼多東西，她轉了一圈，手就抓了這個。今天中午她要坐船回去，蔥可以帶一半走。",
-      "en": "She had planted them on June 8th, twenty-seven days ago. \"When I left home, I looked around the whole house,\" she said, \"and I picked up a handful of onions. I don't know why.\" At noon, her boat would leave. She could take half of them with her.",
+      "text": "蔥是六月八日種下去的，到今天二十七天了。太太來的那天，布包裡就有這一把蔥頭。她說她也不知道為什麼要帶，屋子裡那麼多東西，她轉了一圈，手就抓了這個。今天中午她要坐船回去，蔥可以帶一半走。",
+      "en": "She had planted them on June 8th, twenty-seven days earlier. \"When I left home, I looked around the whole house,\" she said, \"and I picked up a handful of onions. I don't know why.\" At noon, her boat would leave. She could take half of them with her.",
       "listen": "handful",
       "next": "a06"
     },
@@ -139,7 +140,7 @@
     "p01": {
       "type": "passage",
       "title": "船板上的吵架",
-      "text": "（他們白天要工作，見不到面，就用炭筆寫在船板上，一個人寫一句。）\n\n太太：第一排全死了。葉子從尖尖那一頭開始枯。是海風，鹹。\n拉斯：風吹船，三排都吹得到。第三排怎麼沒有死？\n太太：第三排在船艙最裡面，低一點，前面有一塊高的船板。\n拉斯：第二排也有船板啊，黃了一半。是水太多。\n太太：三排都是一排一瓢，我量過的。第三排也是一瓢。\n拉斯：妳看第二排，根那裡軟軟的，一捏，水就出來。\n太太：第一排根那裡是硬的，乾乾的。你怎麼不說？\n拉斯：……我煮湯去了。\n\n（隔兩天）\n太太：昨天晚上大浪。早上起來，第一排葉子上有白白的粉。\n拉斯：那是妳撒的麵粉。\n太太：我為什麼要在蔥上面撒麵粉？\n拉斯：我也想知道。\n\n（隔兩天）\n拉斯：我把手伸到船底下摸。第三排底下的木板有縫，水會滴下來。第二排底下，摸不到縫。\n太太：每天早上我來，土都還是溼的，我以為是露水。\n太太：你趴在那裡，就是在做這個？我以為你在偷蔥。\n拉斯：我沒有偷。……我只拿了一根。\n\n【船尾的角落，字很小】\n太太：那一根好吃嗎？\n拉斯：好吃。\n太太：下次拿第三排的。第一排那個，是死的。\n拉斯：我知道。我吃了才知道。",
+      "text": "（他們白天要工作，見不到面，就用炭筆寫在船板上，一個人寫一句。）\n\n太太：第一排全死了。葉子從尖尖那一頭開始枯。是海風，鹹。\n拉斯：風吹船，三排都吹得到。第三排怎麼沒有死？\n太太：第三排在船艙最裡面，低一點，前面有一塊高的船板。\n拉斯：第二排也有船板啊，黃了一半。是水太多。\n太太：三排都是一排一瓢，我量過的。第三排也是一瓢。\n拉斯：妳看第二排，根那裡軟軟的，一捏，水就出來。\n太太：第一排根那裡是硬的，乾乾的。你怎麼不說？\n拉斯：我煮湯去了。\n\n（隔兩天）\n太太：昨天晚上大浪。早上起來，第一排葉子上有白白的粉。\n拉斯：那是妳撒的麵粉。\n太太：我為什麼要在蔥上面撒麵粉？\n拉斯：我也想知道。\n\n（隔兩天）\n拉斯：我把手伸到船底下摸。第三排底下的木板有縫，水會滴下來。第二排底下，摸不到縫。\n太太：我每天早上看到土是溼的，還以為是露水。你蹲在那裡，就是在做這個？我以為你在偷蔥。\n拉斯：我沒有偷。……我只拿了一根。\n\n【船尾的角落，字很小】\n太太：那一根好吃嗎？\n拉斯：好吃。\n太太：下次拿第三排的。第一排那個，是死的。\n拉斯：我知道。我吃了才知道。",
       "questions": [
         {
           "id": "q6-boat-of-scallions-p01-1",
@@ -165,7 +166,7 @@
             "拉斯認輸了，說第一排真的是被風吹壞的"
           ],
           "answer": 1,
-          "explanation": "剛開始只說「是風」「是水」。後來太太看到白粉，拉斯趴到船底下去摸，兩個人都拿找到的東西出來吵。"
+          "explanation": "剛開始只說「是風」「是水」。後來太太看到白粉，拉斯把手伸到船底下去摸，兩個人都拿找到的東西出來吵。"
         },
         {
           "id": "q6-boat-of-scallions-p01-3",
@@ -200,16 +201,16 @@
     },
     "b01": {
       "type": "narration",
-      "text": "你一排一排看。第一排，葉子尖尖的地方又乾又白。小龍伸出舌頭舔了一下，臉皺成一團。鹹的。你再捏捏第二排的土，水從手指中間流出來。你趴到船底下，頭上滴了一滴，兩滴，抬頭一看，那裡是第三排。",
-      "en": "You looked at one row after another. The dragon put out its tongue and touched the first row. \"Salty!\" You pressed the earth in the second row, and water ran between your fingers. Then you lay down under the boat, and a drop fell on your nose. That was the third row.",
+      "text": "你一排一排看。第一排，葉子尖尖的地方又乾又白。小龍伸出舌頭舔了一下，臉皺成一團。鹹的。你再捏捏第二排的土，水從手指中間流出來。你想看看船底，拉斯不准你鑽進去，說船很重，只有木頭撐著。你蹲在船邊，把手伸過去，手心滴了一滴，兩滴。上面就是第三排。",
+      "en": "You looked at one row after another. The dragon put out its tongue and touched the first row. \"Salty!\" You pressed the earth in the second row, and water ran between your fingers. \"Don't go under the boat,\" said Las. So you crouched beside it and held out your hand. A drop fell on it, and then another. That was the third row.",
       "listen": "tongue",
       "next": "b02"
     },
     "b02": {
       "type": "line",
       "speaker": "gull-girl",
-      "text": "所以是誰贏了？快點說！全碼頭都在賭！我押了一個貝殼！",
-      "en": "So who won? Tell us, quick! The whole pier wants to know! I've bet a shell on it!",
+      "text": "所以是誰贏了？快點說！全碼頭都在猜！猜對的人，我送他一個貝殼！",
+      "en": "So who won? Tell us, quick! The whole pier wants to know! I'll give a shell to the winner!",
       "listen": "shell",
       "next": "b03"
     },
@@ -223,7 +224,7 @@
     "b04": {
       "type": "line",
       "speaker": "las",
-      "text": "……鹽。我煮了三十年的湯，沒有嘗出來是鹽。",
+      "text": "鹽。我煮了三十年的湯，沒有嘗出來是鹽。",
       "en": "Salt. I've made soup for thirty years, and I didn't taste the salt.",
       "listen": "taste",
       "next": "b05"
@@ -231,37 +232,37 @@
     "b05": {
       "type": "line",
       "speaker": "far-bank-woman",
-      "text": "……水。我種了一輩子的菜，沒有摸到底下沒有縫。你沒有來偷蔥，我還不知道。",
+      "text": "水。我種了一輩子的菜，從來沒想過要摸摸底下有沒有縫。你沒有來偷蔥，我還不知道。",
       "en": "Water. I've grown vegetables all my life, and I never checked for holes. If you hadn't come to steal my onions, I wouldn't know.",
       "listen": "steal",
       "next": "b06"
     },
     "b06": {
       "type": "narration",
-      "text": "離中午還有兩個鐘頭。拉斯趴到船底下，拿鑽子在第二排底下鑽洞，水嘩的一聲，全部流到他脖子上。太太去船塢撿碎木頭，在船外面圍一排矮牆，長的短的都用上了，高高低低，像一排沒有刷好的牙。你和女孩負責遞木頭。",
-      "en": "There were two hours left. Las lay under the boat and made holes below the second row. All the water ran down his neck. The woman built a low wall outside with bits of old wood. You and the girl passed them to her, one by one.",
-      "listen": "neck",
+      "text": "離中午還有兩個鐘頭。拉斯蹲在船邊，只把手伸進去，拿鑽子在第二排底下鑽洞，水嘩的一聲，全部流到他袖子裡。太太去船塢撿碎木頭，在船外面圍一排矮牆，長的短的都用上了，高高低低，像一排沒有刷好的牙。你和女孩負責遞木頭。",
+      "en": "There were two hours left. Las crouched beside the boat, reached in, and made holes below the second row. All the water ran into his sleeve. The woman built a low wall outside with bits of old wood. You and the girl passed them to her, one by one.",
+      "listen": "sleeve",
       "next": "b07"
     },
     "b07": {
       "type": "line",
       "speaker": "far-bank-woman",
-      "text": "牆不用高，擋得住浪花就好。……太高，太陽也進不來。",
+      "text": "牆不用高，擋得住浪花就好。太高，太陽也進不來。",
       "en": "It doesn't have to be high. It only has to stop the waves. If it's too high, it'll keep the sun out, too.",
       "listen": "stop",
       "next": "b07b"
     },
     "b07b": {
       "type": "narration",
-      "text": "牆圍好了，三個人站在旁邊等浪。等浪的時候，浪就不來。拉斯叉著腰，太太叉著腰，小龍也叉著腰。等到大家都去喝水了，嘩的一聲，浪花跳上來，撞到那排歪歪的木頭，滑下去了。土是乾的。只有小龍回頭看見，牠氣得要浪再來一次。",
-      "en": "When the wall was ready, they all stood and waited for a wave. No wave came. They went to get a drink, and then, splash! A big one jumped up, hit the crooked wall, and slid down again. The earth was still dry. Only the dragon saw it. \"Do it again!\" it shouted at the sea.",
+      "text": "牆圍好了，大家退到船塢的屋簷下等浪。等的時候，浪就不來。拉斯叉著腰，太太叉著腰，小龍也叉著腰。等到大家都去喝水了，嘩的一聲，浪花跳上來，撞到那排歪歪的木頭，滑下去了，一滴也沒有濺進去。只有小龍回頭看見，牠氣得要浪再來一次。",
+      "en": "When the wall was ready, you all stood back under the roof of the boat shed and waited for a wave. No wave came. They all turned around to get a drink, and then, splash! A big one jumped up, hit the crooked wall, and slid down again. Not a drop got in. Only the dragon saw it. \"Do it again!\" it shouted at the sea.",
       "listen": "splash",
       "next": "b07c"
     },
     "b07c": {
       "type": "line",
       "speaker": "gull-girl",
-      "text": "那我的貝殼要給誰？兩個人都贏，就是兩個人都沒有贏。……那給蔥好了。",
+      "text": "那我的貝殼要給誰？兩個人都贏，就是兩個人都沒有贏。那給蔥好了。",
       "en": "Then who gets my shell? If they both won, nobody won. All right. I'll give it to the onions.",
       "listen": "won",
       "next": "b08"
@@ -276,7 +277,7 @@
     "b09": {
       "type": "line",
       "speaker": "las",
-      "text": "……這一碗妳帶在路上吃。不要掀蓋子，會涼。",
+      "text": "這一碗妳帶在路上吃。不要掀蓋子，會涼。",
       "en": "Take this soup with you. And don't lift the lid, or it'll get cold.",
       "listen": "lid",
       "next": "b10"

@@ -66,7 +66,7 @@
     {
       "object": "road-widow",
       "talk": [
-        "門一天要開關好幾次。……冬天風進不來了，可是有人敲門，我聽得見。以前掛布，人家都不知道要敲哪裡。"
+        "門一天要開關好幾次。今年冬天，風就進不來了。有人敲門，我聽得見。以前掛布，人家都不知道要敲哪裡。"
       ]
     },
     {
@@ -79,7 +79,7 @@
   "remark": {
     "title": "為了釘子燒掉房子",
     "kind": "why",
-    "text": "從前的釘子，是鐵匠一根一根敲出來的，很貴。三百多年前，美國的維吉尼亞那邊，有些人搬家的時候，會把舊房子燒掉，再從灰裡面把釘子撿回來，帶到新的地方去蓋房子。後來法律規定不准燒，不過會給屋主一些釘子，讓他不用燒也有得用。現在一根釘子很便宜，掉在地上也沒有人撿。你家修東西的時候，問問大人，有沒有哪一樣是從舊家帶來的？敲釘子要大人來，看見地上有釘子，不要光腳走過去。",
+    "text": "從前的釘子，是鐵匠一根一根敲出來的，很貴。三百多年前，美國的維吉尼亞那邊，有些人搬家的時候，會把舊房子燒掉，再從灰裡面把釘子撿回來，帶到新的地方去蓋房子。後來法律規定不准燒，不過會給屋主一些釘子，讓他不用燒也有得用。現在一根釘子很便宜，掉在地上也沒有人撿。你家修東西的時候，問問大人，有沒有哪一樣是從舊家帶來的？敲釘子要大人來，看見地上有釘子，不要光腳走過去，請大人來撿。",
     "sketch": [
       "鐵匠敲的釘子",
       "灰裡面撿回來",
@@ -94,8 +94,8 @@
     "a01": {
       "type": "narration",
       "text": "八月十七日傍晚，下過一陣雨，風很大。你在路口就看見了，一件襯衫從屋頂上走過去，兩隻袖子還在揮手。後面跟著一條褲子，褲子後面是洗衣服的太太，拿著空籃子在追。她說幫幫忙，那條褲子是人家的。",
-      "en": "On the evening of August 17th, the wind was strong. A shirt walked across the roof and waved both its arms. A pair of trousers ran after it, and behind them came the washing woman with an empty basket. \"Help!\" she called. \"Those trousers aren't mine!\"",
-      "listen": "trousers",
+      "en": "On the evening of August 17th, the wind was strong. A shirt walked across the roof and waved both its arms. A pair of pants ran after it, and behind them came the washing woman with an empty basket. \"Help!\" she called. \"Those pants aren't mine!\"",
+      "listen": "pants",
       "next": "a02"
     },
     "a02": {
@@ -109,22 +109,22 @@
     "a03": {
       "type": "narration",
       "text": "滿院子都是跑來跑去的衣服和人。踩石頭的女孩撲到一隻襪子上，守路的人從井裡撈出一頂帽子，你追著一塊格子布跑了兩圈。最後那條床單自己撞到牆，倒下來，太太把布掀開，小龍坐在裡面，頭上還有一件圍裙。",
-      "en": "Clothes and people were running all over the yard. The girl fell on a sock. The road keeper pulled a hat out of the well. At last, the bed sheet ran into a wall. The woman lifted it up, and there was the dragon.",
+      "en": "Clothes and people were running all over the yard. The girl jumped on a sock. The road keeper pulled a hat out of the well. At last, the bed sheet ran into a wall. The woman lifted it up, and there was the dragon.",
       "listen": "lifted",
       "next": "a04"
     },
     "a04": {
       "type": "line",
       "speaker": "moved-woman",
-      "text": "一、二、三……都回來了。一件也沒有少。……進來坐，我倒水給你們。",
+      "text": "一、二、三都回來了。一件也沒有少。進來坐，我倒水給你們。",
       "en": "One, two, three. They've all come back. Nothing's missing. Come in and sit down. I'll get you some water.",
       "listen": "missing",
       "next": "a05"
     },
     "a05": {
       "type": "narration",
-      "text": "你抱著一疊衣服走到她家門口，伸出手要推門，手推了一個空。沒有門。只有一塊藍布，從上面掛下來，洗得很乾淨，縫過好幾次。你站在那裡，不知道要敲哪裡。她從裡面把布掀起來，說，就這樣進來，大家都是這樣進來的。",
-      "en": "You carried a pile of clothes to her house and put out your hand to push the door. There was no door. There was only a clean blue cloth. You didn't know where to knock. \"Just come in,\" she said. \"Everyone does.\"",
+      "text": "你抱著一疊衣服走到她家門口，伸出手要推門，手推了一個空。沒有門。只有一塊藍布，從上面掛下來，洗得很乾淨，縫過好幾次。你站在那裡，不知道要敲哪裡。她從裡面把布掀起來，說，就這樣進來，大家都是這樣進來的。女孩和守路的人也跟進來了。",
+      "en": "You carried a pile of clothes to her house and put out your hand to push the door. There was no door. There was only a clean blue cloth. You didn't know where to knock. \"Just come in,\" she said. \"Everyone does.\" So the girl and the road keeper came in, too.",
       "listen": "knock",
       "next": "a06"
     },
@@ -138,7 +138,7 @@
     "p01": {
       "type": "passage",
       "title": "大家都知道的事",
-      "text": "（我問了六個人。每一個人都說：「這個大家都知道啊。」）\n\n踩石頭的女孩：她怕熱。洗衣服要燒很多水，屋子裡熱得要命。\n\n賣桃子的：她省錢。做一扇門要不少錢，她連肥皂都切成小塊用。可是她每次來買桃子，都多買一個，給我家的小狗。\n\n守路的人：木頭不夠。……不對，七年前我們剩過一扇舊門，要送她。她說謝謝，拿去給隔壁養雞的當雞籠了。那是一扇好門。雞很喜歡。\n\n隔壁養雞的老伯：怕熱？冬天呢？冬天她把布換成兩層，中間塞棉花。晚上風大，她就搬一張椅子擋住。我說妳怎麼不裝一扇門，她說，嗯，過一陣子吧。她說了十個冬天。\n第十一個冬天快要到了，我已經把棉花替她留好了。\n\n補襪子的婆婆：有一年大風，布掉了。我幫她釘。我說釘子呢？她手伸進圍裙的口袋，拿出一根，舊舊的，彎的。她看了看，又放回去了。她說，這個不行，用繩子綁吧。\n後來我聽到口袋裡叮叮噹噹的，不只一根。\n\n送水的小弟：我不知道。可是她常常一面晒衣服，一面用手在空中比，這樣，從上面到下面，比一個長長的方塊。我以為她在量床單。\n比完，她的右手還會在旁邊停一下，手指頭彎彎的，好像抓著什麼。那個地方什麼也沒有。",
+      "text": "（我問了六個人。前面五個人都說：「這個大家都知道啊。」）\n\n踩石頭的女孩：她怕熱。洗衣服要燒很多水，屋子裡熱得要命。\n\n賣桃子的：她省錢。做一扇門要不少錢，她連肥皂都切成小塊用。可是她每次來買桃子，都多買一個，給我家的小狗。\n\n守路的人：木頭不夠。……不對，七年前我們剩過一扇舊門，要送她。她說謝謝，拿去給隔壁養雞的當雞籠了。那是一扇好門。雞很喜歡。\n\n隔壁養雞的老伯：怕熱？冬天呢？冬天她把布換成兩層，中間塞棉花。晚上風大，她就搬一張椅子擋住。我說妳怎麼不裝一扇門，她說，嗯，過一陣子吧。她說了十個冬天。\n第十一個冬天快要到了，我已經把棉花替她留好了。\n\n補襪子的婆婆：有一年大風，布掉了。我幫她釘。我說釘子呢？她手伸進圍裙的口袋，拿出一根，舊舊的，彎的。她看了看，又放回去了。她說，這個不行，用繩子綁吧。\n後來我聽到口袋裡叮叮噹噹的，不只一根。\n\n送水的小弟：我不知道。可是她常常一面晒衣服，一面用手在空中比，這樣，從上面到下面，比一個長長的方塊。我以為她在量床單。\n比完，她的左手還會在旁邊停一下，手指頭彎彎的，好像抓著什麼，還往上抬一下。那個地方什麼也沒有。",
       "questions": [
         {
           "id": "q6-house-with-no-door-p01-1",
@@ -185,15 +185,15 @@
     "a06b": {
       "type": "line",
       "speaker": "step-girl",
-      "text": "……我說錯了喔？可是我阿嬤說她怕熱，我阿嬤是聽賣桃子的說的，賣桃子的是聽我說的。",
-      "en": "Was I wrong? But I heard it from Granny. Granny heard it from the peach girl, and the peach girl heard it from me.",
+      "text": "我說錯了喔？可是我阿嬤說她怕熱，我阿嬤是聽磨刀的說的，磨刀的是聽我說的。",
+      "en": "Was I wrong? But I heard it from Granny. Granny heard it from the man who sharpens knives, and he heard it from me.",
       "listen": "heard",
       "next": "a07"
     },
     "a07": {
       "type": "line",
       "speaker": "dragon",
-      "text": "沒有一個人去問她。……我也不敢。你問。不行，你也不要問。",
+      "text": "沒有一個人去問她。我也不敢。你問。不行，你也不要問。",
       "en": "Nobody's asked her. I don't dare to, either. You ask her. No, wait. Don't you ask her, either.",
       "listen": "either",
       "next": "b01"
@@ -207,7 +207,7 @@
     },
     "b02": {
       "type": "narration",
-      "text": "第一天，木板上晒了十二隻襪子。太太坐在對面折衣服，折一件，看木板一眼。第二天早上，襪子收起來了，木板還在那裡，可是跟昨天不一樣。五塊並排，高的一邊，矮的一邊，中間沒有縫。有人夜裡把它們排過了。",
+      "text": "第一天，木板上晒了十二隻襪子。太太坐在對面折衣服，折一件，看木板一眼。第二天早上，襪子收起來了，木板還在那裡，可是跟昨天不一樣。五塊並排，從高排到矮，中間沒有縫。有人夜裡把它們排過了。",
       "en": "On the first day, twelve socks were drying on the boards. The woman folded clothes and kept looking over at them. On the second morning, the socks were gone. The five boards stood side by side, neat and close.",
       "listen": "close",
       "next": "b03"
@@ -230,22 +230,22 @@
     "b05": {
       "type": "line",
       "speaker": "moved-woman",
-      "text": "我想，這邊要是裝了門，那邊那一扇，就不算數了。……我知道這樣想很奇怪。",
+      "text": "我想，這邊要是裝了門，那邊那一扇，就不算數了。我知道這樣想很奇怪。",
       "en": "I thought that if I put up a door here, the old one wouldn't count any more. I know it's a strange way to think.",
       "listen": "count",
       "next": "b05b"
     },
     "b05b": {
       "type": "narration",
-      "text": "沒有人回答她。風把藍布吹起來，又放下去，屋子裡的夾子叮叮噹噹地響。你想說，不會的，可是你沒有住過那間房子，你不知道那扇門推起來是什麼聲音。守路的人蹲下來，把靠歪的那塊木板扶正，又走回去鋸他的椅子了。",
+      "text": "沒有人回答她。風把藍布吹起來，又放下去，屋子裡的夾子叮叮噹噹地響。你想說，不會的，可是你沒有住過那間房子，你不知道那扇門推起來是什麼聲音。守路的人把靠歪的那塊木板扶正，又走回去鋸他的椅子了。",
       "en": "Nobody answered. The wind lifted the blue cloth and put it down again. You had never lived in that house, so you didn't know how that door sounded. The road keeper put one board straight and went back to his chairs.",
       "listen": "sounded",
       "next": "b06"
     },
     "b06": {
       "type": "narration",
-      "text": "小龍張開嘴，看看你，又閉上了。你坐在門口的石階上，也不說話，陪她把剩下的衣服折完。折到最後一件，她把五塊木板看了一遍，從左邊看到右邊，站起來，走到路口，問守路的人，做一扇門要幾根釘子。他說，省一點，六根。",
-      "en": "The dragon opened its mouth, looked at you, and closed it again. You sat on the step and helped her fold the rest of the clothes. After the last one, she walked over to the road keeper. \"How many nails does a door need?\" she asked.",
+      "text": "小龍張開嘴，看看你，又閉上了。你坐在門口的石階上，也不說話，陪她把剩下的衣服折完。折到最後一件，她把五塊木板看了一遍，從左邊看到右邊，站起來，走到路口，問守路的人，做一扇門要幾根釘子。他說，板子先用木釘和橫木接好，鐵釘只拿來釘合葉，上下兩片，一片三根，六根。",
+      "en": "The dragon opened its mouth, looked at you, and closed it again. You sat on the step and helped her fold the rest of the clothes. After the last one, she walked over to the road keeper. \"How many nails does a door need?\" she asked. \"I'll join the boards with wooden pins,\" he said. \"So only six, for the hinges.\"",
       "listen": "fold",
       "next": "b07"
     },
@@ -259,7 +259,7 @@
     "b08": {
       "type": "line",
       "speaker": "road-keeper",
-      "text": "來，你們扶遠的那一頭，手離釘子遠一點。……太太，妳來敲。我在旁邊看就好。",
+      "text": "來，你們扶遠的那一頭，手離釘子遠一點。太太，妳來敲。我在旁邊看就好。",
       "en": "You two, hold the far end, and keep your hands away from the nails. Madam, you do the hammering. I'll just watch.",
       "listen": "far",
       "next": "b09"
@@ -281,7 +281,7 @@
     "b11": {
       "type": "line",
       "speaker": "dragon",
-      "text": "叩、叩、叩。……請問，有人在家嗎？",
+      "text": "叩、叩、叩。請問，有人在家嗎？",
       "en": "Knock, knock, knock. Excuse me, is anybody home?",
       "listen": "anybody",
       "next": "b12"
@@ -297,7 +297,7 @@
     "z1": {
       "type": "ending",
       "endingId": "six-nails",
-      "title": "今天有四個人來敲門，沒有事",
+      "title": "今天有四個人敲門，都沒有什麼要緊的事",
       "entry": "門後面釘了一排鉤子，給鄰居的孩子掛溼衣服，下雨天就會多出好幾件。晚上門開著，有人來借火，有人來還夾子，有人只是來敲敲看聲音好不好聽。另外六根釘子還在她的圍裙口袋裡，她走路的時候，會叮叮響。",
       "rewards": [
         {

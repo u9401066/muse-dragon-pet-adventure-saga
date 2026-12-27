@@ -319,7 +319,7 @@
 | `straw-knights` | 稻草小盔甲 | 窗臺上站著一排稻草編的小盔甲人，其中一個沒有頭 | `q6-snowman-coat` | `detail-straw` |
 | `snowball-board` | 雪球的木板 | 木板上用墨線畫著大小不同的雪球，前面擺著一顆真的雪球 | `q6-snowman-coat` | `detail-vote-jar` |
 
-### 六年級支線〈書塔〉〈衡塔〉〈潮塔〉〈路塔〉加的（72 張；不在上面 265 張的編號裡）
+### 六年級支線〈書塔〉〈衡塔〉〈潮塔〉〈路塔〉加的（91 張；不在上面 265 張的編號裡）
 
 | 代號 | 名稱 | 格數 | 畫什麼 | 用在哪裡 | 現在借用 |
 |---|---|---|---|---|---|
@@ -395,6 +395,25 @@
 | `tiny-footprints` | 來回三趟的鞋印 | 1×1 | 泥地上一排小孩的鞋印，來回交錯（貼地） | 路塔 | `detail-ruts` |
 | `two-bells-post` | 掛著兩個鈴的木竿 | 1×1 | 一根木竿掛著一大一小兩個銅鈴 | 路塔 | `bell` |
 | `flat-bread-stall` | 壓扁的麵包夾菜 | 1×1 | 小攤子的木板上疊著壓得很扁的麵包，邊邊露出青菜 | 路塔 | `detail-soup-stall` |
+| `wobbly-chair` | 四隻腳的椅子 | 1×1 | 四隻腳長短不一的小木椅，底下墊著木屑 | 潮塔 | `detail-hall-bench` |
+| `low-workbench` | 矮矮的刨木桌 | 1×1 | 孩子高度的矮木工桌，桌上有捲捲的刨花 | 潮塔 | `table` |
+| `small-copper-bell` | 六點敲的小銅鐘 | 1×1 | 木架上的小銅鐘，地上有孩子的鞋印 | 潮塔 | `bell` |
+| `hanging-pot` | 掛起來的破鍋子 | 1×1 | 木架上倒掛的破鍋子，旁邊繫著木槌 | 潮塔 | `detail-pot-beans` |
+| `red-cloth-roster` | 看紅布的班表 | 1×1 | 綁著紅布條的木牌，上面兩排炭筆勾，每排旁邊一個手套印，不寫字 | 潮塔 | `detail-relay-roster` |
+| `painted-toy-boats` | 畫了白線的小船 | 1×1 | 一排油布摺的小船，船身畫著白線 | 潮塔 | `detail-bday-boats` |
+| `hermit-crab-boat` | 寄居蟹住的小船 | 1×1 | 油布小船裡探出一隻寄居蟹，門口排著圓石子 | 潮塔 | `boat-hull` |
+| `row-of-hand-lamps` | 晚回來的人拿的燈 | 1×1 | 木架上一排有罩子的手提燈 | 潮塔 | `lamp` |
+| `sail-curtain-stall` | 窗簾攤 | 1×1 | 掛著舊帆布窗簾的小攤子 | 潮塔 | `stall` |
+| `floating-seconds-board` | 拉斯今天幾秒 | 1×1 | 木板上一排長短不一的粉筆線，下面釘著一小塊軟木，不寫字 | 潮塔 | `detail-shift-board` |
+| `watering-tags` | 澆蔥的木牌 | 1×1 | 掛在船邊的四塊小木牌 | 潮塔 | `detail-boat-tag` |
+| `new-duty-list` | 重新寫過的輪班表 | 1×1 | 木板上一張大紙，畫著一欄一欄的格子，格子裡只有粗細深淺不同的短墨線，不寫字 | 路塔 | `detail-relay-roster` |
+| `stand-in-list` | 多了一欄的輪班表 | 1×1 | 一張畫著格子的大紙，右邊多貼了一長條顏色較白的紙，上面只有短墨線，不寫字 | 路塔 | `detail-relay-roster` |
+| `twelve-walk-tags` | 十二塊小木片 | 1×1 | 木樁上掛著十二塊小木片，有四塊翻過來 | 路塔 | `detail-post` |
+| `burnt-crust-plate` | 刮下來的鍋巴 | 1×1 | 盤子裡黑黑脆脆的鍋底 | 路塔 | `detail-dish-prize` |
+| `four-village-map-goose` | 四個村子的大地圖 | 1×1 | 畫著四個村子、大南瓜和大鵝的地圖 | 路塔 | `detail-map-corner` |
+| `four-village-map-stone` | 四個村子的大地圖 | 1×1 | 桌上的大地圖，一顆石頭壓在其中一個村子上 | 路塔 | `detail-map-corner` |
+| `seven-things-sign` | 守路的人寫的牌子 | 1×1 | 木頭路牌上七行短墨線，每行前面一個小圖（樹、青蛙、水波、橋、魚、棋盤），第一行旁邊畫一張皺起來的臉，不寫字 | 路塔 | `detail-post-hung` |
+| `hooks-by-new-door` | 掛溼衣服的鉤子 | 1×1 | 新門邊的一排木鉤，掛著孩子的溼衣服 | 路塔 | `detail-m3gone-cloaks` |
 
 ## 注意
 

@@ -190,7 +190,7 @@
     "b01": {
       "type": "narration",
       "text": "一個鐘頭以後，爸爸和女孩在對岸揮手。男孩把量繩的一頭撐過去，還是上岸在那堆泥巴裡，現在是四個坑了。繩子拉直一讀，河寬六十公尺。最深的地方在哪裡，沒有人知道，竿子一插就歪了。小龍正要說牠可以進去量，河中間忽然冒出一個扁扁的頭，灰藍色的，兩隻眼睛溼溼亮亮的，看起來過得很好。",
-      "en": "An hour later, the father and the girl waved from the other side. The boy took the measuring rope across and landed in the mud again. The river was sixty metres wide. But how deep was it? Just then, a flat, blue-grey head came up in the middle. Its eyes were bright and wet.",
+      "en": "An hour later, the father and the girl waved from the other side. The boy took the measuring rope across and landed in the mud again. The river was sixty meters wide. But how deep was it? Just then, a flat, blue-gray head came up in the middle. Its eyes were bright and wet.",
       "listen": "deep",
       "next": "b02"
     },
@@ -291,7 +291,7 @@
     "b07": {
       "type": "narration",
       "text": "撐到對岸要一百二十秒，水一秒帶走三十公分，合起來是三十六公尺。你在沙地上畫了河，畫了石頭，又畫了一條斜斜的線。男孩看懂了。他站到原來出發、正對著石頭的地方，往上游量了三十六公尺，停在一棵柳樹前面。",
-      "en": "Two minutes to cross, and the water moves thirty centimetres every second. That makes thirty-six metres! You drew it in the sand. The boy stood across from the stone, walked thirty-six metres up the river, and stopped beside a willow tree.",
+      "en": "Two minutes to cross, and the water moves thirty centimeters every second. That makes thirty-six meters! You drew it in the sand. The boy stood across from the stone, walked thirty-six meters up the river, and stopped beside a willow tree.",
       "listen": "sand",
       "next": "b07a"
     },
@@ -299,7 +299,7 @@
       "type": "line",
       "speaker": "dragon",
       "text": "三十六公尺，就是那四個泥巴坑！學徒，算出來的跟踩出來的一樣！",
-      "en": "Thirty-six metres! That's exactly where the four muddy holes are. Apprentice, your numbers and his feet found the same answer!",
+      "en": "Thirty-six meters! That's exactly where the four muddy holes are. Apprentice, your numbers and his feet found the same answer!",
       "listen": "holes",
       "next": "b08"
     },
@@ -350,14 +350,14 @@
     "b12a": {
       "type": "narration",
       "text": "葉子又漂了三次，這一次一分鐘只有十二公尺，一秒二十公分。男孩一下子就算出來，一百二十秒，只會漂二十四公尺，比早上少十二公尺。所以他從柳樹出發，就多了十二公尺。他把數字塗掉，又寫了一個新的。",
-      "en": "This time, the leaf went only twelve metres in one minute. \"Then the raft moves only twenty-four metres,\" said the boy. \"That is twelve metres less than this morning.\" He wrote the new number down.",
+      "en": "This time, the leaf went only twelve meters in one minute. \"Then the raft moves only twenty-four meters,\" said the boy. \"That is twelve meters less than this morning.\" He wrote the new number down.",
       "listen": "less",
       "next": "b13"
     },
     "b12b": {
       "type": "narration",
       "text": "你請他在小水塘裡再撐一次，三十公尺，還是一分鐘，沒有變快。那就不是他。愛爾莎沒說話，把葉子遞給你。葉子一分鐘只漂十二公尺，比早上慢多了。男孩算了算，一百二十秒，只會漂二十四公尺，少了十二公尺。",
-      "en": "He crossed the pond again in one minute, so his strength hadn't changed. Elsa gave you a leaf. It went only twelve metres in a minute. \"Then the raft moves twenty-four metres now,\" said the boy, \"not thirty-six.\"",
+      "en": "He crossed the pond again in one minute, so his strength hadn't changed. Elsa gave you a leaf. It went only twelve meters in a minute. \"Then the raft moves twenty-four meters now,\" said the boy, \"not thirty-six.\"",
       "listen": "strength",
       "next": "b13"
     },
