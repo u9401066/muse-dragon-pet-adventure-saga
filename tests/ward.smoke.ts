@@ -7,6 +7,7 @@ import { closedTo } from '../src/engine/quest.ts';
 import { defaultSave } from '../src/save/types.ts';
 import '../src/ui/packs-all.ts';
 import { aimsOf, boardOf, viewOf } from '../src/ui/aims.ts';
+import { sagaOf } from '../src/ui/events.ts';
 import { hostOf, journey, quests, towns, zoneById, zones } from '../src/ui/content.ts';
 import { stopOf } from '../src/ui/flow.ts';
 
@@ -53,6 +54,12 @@ test('長明城的城區等序章走完才開；三燈港的跟著老碼頭', ()
   expect(of(city).map((w) => closedTo(w, p))).toEqual([false, false, false]);
   p.story[port.story] = { beat: 1, at: null, ending: null, turns: [] };
   expect(of(port).map((w) => closedTo(w, p))).toEqual([false, false]);
+});
+
+test('序章走到一半，手札裡的長明城還在走，不會因為城區接在序章後面就算走完', () => {
+  const save = fresh(), here = () => sagaOf(save).stops.find((s) => s.id === city.id)!.state;
+  save.progress.story[city.story] = { beat: 1, at: null, ending: null, turns: [] };
+  expect(here()).toBe('now');
 });
 
 test('去過城裡不算去過城區；委託在城區時，路標指得到那個出口', () => {

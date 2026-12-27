@@ -89,19 +89,21 @@ export function finishFloor<S extends Sheetlike>(el: S, zone: Zone, room: string
   }
 
   // 廣場的石板比街上的大一號。紋理沿用城內座標，跨格保持接縫連續。
+  // 路通到地圖邊緣時，外框照最邊上那一格接著鋪，出口才不會有一條直縫。
   if (art.extras?.includes('paving') && textures.exists('town-paving')) {
     const paving = textures.get('town-paving').getSourceImage() as HTMLImageElement;
-    const boundary = zone.id === 'everlight' ? 16 : h;
-    for (const [from, to, span] of [[0,boundary,5*T],[boundary,h,3*T]] as const) {
+    const low = Math.round(el.height / (scale*T)) - north, boundary = zone.id === 'everlight' ? 16 : low;
+    const rim = (c: number, r: number) => at(Math.max(0, Math.min(w-1, c)), Math.min(h-1, r));
+    for (const [from, to, span] of [[0,boundary,5*T],[boundary,low,3*T]] as const) {
       if (from >= to) continue;
       g.save();
       g.beginPath();
-      for (let r=from;r<to;r++) for (let c=0;c<w;c++) {
-        if (at(c,r) === ':') g.rect(c*T, r*T, T, T);
+      for (let r=from;r<to;r++) for (let c=-side;c<w+side;c++) {
+        if (rim(c,r) === ':') g.rect(c*T, r*T, T, T);
       }
       g.clip();
       g.globalAlpha = .68;
-      for (let y=from*T; y<to*T; y+=span) for (let x=0; x<w*T; x+=span) {
+      for (let y=from*T; y<to*T; y+=span) for (let x=-Math.ceil(side*T/span)*span; x<(w+side)*T; x+=span) {
         g.drawImage(paving, x, y, span, span);
       }
       g.restore();
