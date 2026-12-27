@@ -402,6 +402,95 @@
 | `empty-stool` | 約瑟的空凳子 | 1×1 | 一張舊木凳，凳腳擦得很乾淨，凳面有一塊磨亮的地方，旁邊一小袋鹽 | 衡塔 | `detail-door-bench` |
 | `sorted-basket` | 挑菜的籃子 | 1×1 | 竹籃裡整齊的菜葉和切小的蘿蔔塊，旁邊單獨放一大塊蘿蔔，插著空白小木片 | 衡塔 | `detail-basket` |
 
+## 第五批：國一（60 張，0.6.13）
+
+規格和前面相同。圖上不寫字。
+
+### 梨坡關（10 張）
+
+| 代號 | 名稱 | 佔地 | 畫什麼 | 現在借用 |
+|---|---|---|---|---|
+| `tomorrow-board` | 明天吃什麼 | 1×1 | 立在長桌邊的木板，三排小洞上各畫一顆豆子、一片菜葉、一塊餅，插著長短不同的麥稈 | `detail-ladle-board` |
+| `two-side-book` | 哈根的新本子 | 1×1 | 攤在石頭上的厚本子，用縫銅扣的彩色線縫起來，中間畫一條直線 | `detail-night-book` |
+| `half-ladle` | 第一碗的勺子 | 1×1 | 掛在門邊的長柄木勺，勺子內側一半的地方有一道刻線，旁邊貼一張寫滿小字的紙 | `detail-ladle-board` |
+| `weather-ledger` | 對帳的天氣本 | 1×1 | 木箱上攤開的厚簿子，左右兩欄小字，上面壓著一根羽毛 | `detail-forecast-board` |
+| `rope-and-ruler` | 屋簷下的量繩 | 1×1 | 石屋屋簷下掛著一捆打了結的麻繩，尾端綁紅布，旁邊牆上釘一根木尺 | `detail-rope-ends` |
+| `two-stools` | 兩張小凳子 | 1×1 | 兩張並排的小木凳，一高一矮，椅面上各放一條摺好的毯子 | `trace-stool-bowl` |
+| `level-board` | 墊平的木板 | 1×1 | 帳篷邊緣底下墊著一塊厚木板，上面停著一顆梨子 | `detail-stable-planks` |
+| `thumb-candy-jar` | 麥芽糖罐 | 1×1 | 裝著紙包麥芽糖的大玻璃罐，木蓋上有一個清楚的指印 | `detail-jar-notes` |
+| `side-candle` | 牆邊的蠟燭架 | 1×1 | 貼著石牆放的小鐵燭架，燭光從旁邊照出牆上一條條刻痕的影子 | `detail-charcoal-marks` |
+| `cost-board` | 寫著進價的牌子 | 1×1 | 掛在貨架上的木牌，密密寫著進價和路費，旁邊釘著一頁帳本 | `detail-notice-new` |
+
+### 晚梨村（13 張）
+
+| 代號 | 名稱 | 佔地 | 畫什麼 | 現在借用 |
+|---|---|---|---|---|
+| `chair-by-road` | 最外面的椅子 | 1×1 | 長桌靠路口的一端擺著一張圓面木凳，凳腳旁邊一小塊踩禿的草地，不畫人 | `detail-door-bench` |
+| `marble-ring-boots` | 圈子旁邊的靴印 | 1×1 | 泥地上一個圓圈，圈子旁邊一雙很大很深的靴印和一雙小腳印，圖上不要畫彈珠 | `detail-floor-marks` |
+| `hatted-pears` | 戴帽子的梨 | 1×1 | 兩顆木刻的梨並排掛在繩子上，各戴一頂大小不同的綠色毛線小帽 | `detail-rope-ends` |
+| `two-odd-flowers` | 沒有伴的兩朵花 | 1×1 | 一塊紅花布搭在長竿上，花樣左右對稱，只有左上角和右下角各多出一朵 | `detail-river-cloth` |
+| `biggest-dot` | 地圖上的大點 | 1×1 | 貼在界石旁的一小塊方格地圖，一條直路上有一個大得過分的黑點，點上用紅蠟筆畫了一根梨梗，圖上不要有字 | `detail-map-corner` |
+| `low-basket` | 可以吃的籃子 | 1×1 | 放在地上的矮藤籃，裡面三顆碰傷或咬過一口的梨，籃邊有一排小爪印 | `detail-basket` |
+| `mud-pears` | 泥巴梨子 | 1×1 | 井邊石臺上一排捏得歪歪的泥梨，最外面那顆又扁又裂 | `detail-loft-pebbles` |
+| `crooked-bowl` | 屋簷下的歪碗 | 1×1 | 屋簷下掛著一個碗口歪斜的陶碗，碗口有兩個淺坑，一隻麻雀停在上面喝水 | `detail-dish-prize` |
+| `day-ruler` | 過了幾天的尺 | 1×1 | 木門框上一長排細細的刻痕，每十條有一條比較長，旁邊釘著一根磨鈍的鐵釘 | `detail-charcoal-marks` |
+| `leaky-bucket` | 會漏的舊水桶 | 1×1 | 舊木桶，桶身只剩一圈鐵箍，裝著半桶土，還沒有長東西 | `barrel` |
+| `dated-jars` | 貼了日期的罈子 | 1×1 | 一排三個小陶罈，罈身各貼一張紙條（不寫字），蓋子都是平的 | `town-pots` |
+| `frog-tub` | 青蛙的新家 | 1×1 | 一個矮矮的破木盆裝著淺水，水中間一塊石頭，石頭上坐著一隻青蛙 | `detail-wash-tub` |
+| `salt-bag` | 一小袋粗鹽 | 1×1 | 羊圈門柱旁掛著一小袋粗鹽，袋口打開，一角有被舔溼的痕跡 | `sacks` |
+
+### 灰渡（14 張）
+
+| 代號 | 名稱 | 佔地 | 畫什麼 | 現在借用 |
+|---|---|---|---|---|
+| `wood-curls` | 地上的刨花 | 1×1 | 地上幾捲淺色的刨花，旁邊一枝短炭筆（貼地） | `detail-floor-marks` |
+| `upturned-bowl` | 木板邊的碗 | 1×1 | 地上倒扣的一個粗陶碗，旁邊有幾個小貓腳印 | `detail-wash-basin` |
+| `long-sock` | 燈臺邊的長襪子 | 1×1 | 繩子上晾著一隻長長的藍黃條紋襪子 | `detail-river-cloth` |
+| `radish-dents` | 一排小坑 | 1×1 | 地上排成直線的淺坑，其中一個長出兩片小綠葉（貼地） | `detail-floor-marks` |
+| `blue-pails` | 兩桶藍漆 | 1×1 | 兩個蓋緊的小木桶，桶邊滴著藍漆，蓋子上壓著石頭 | `detail-wash-basin` |
+| `lid-hook` | 掛蓋子的釘子 | 1×1 | 牆上一根粗釘子，掛著黑色圓鍋蓋 | `detail-stable-planks` |
+| `flat-stones` | 疊好的扁石頭 | 1×1 | 石階邊疊好的三疊扁石頭，一疊矮矮歪歪的 | `detail-floor-marks` |
+| `ferry-kit` | 渡口的布包 | 1×1 | 木柱上掛著一個乾淨的布包，露出一角摺好的白布 | `detail-pass-cloth` |
+| `dry-blankets` | 燈臺下的毛毯箱 | 1×1 | 沒有鎖的木箱，蓋子半開，裡面疊著毛毯 | `crate` |
+| `step-crab` | 炭筆畫的螃蟹 | 1×1 | 灰石門階，上面一個扇形貝殼化石，旁邊炭筆畫的七腳螃蟹 | `detail-charcoal-marks` |
+| `listen-stool` | 白線外的矮凳 | 1×1 | 一張矮木凳，前面地上一條白線 | `detail-sill-bench` |
+| `loaf-price` | 磨坊的新價錢牌 | 1×1 | 木頭價錢牌，最上面畫著一條麵包，底下幾枚銅錢 | `detail-notice` |
+| `nest-flash` | 窩上閃亮的鱗片 | 1×1 | 矮枯樹上的樹枝窩，外牆的泥巴裡嵌著一片發亮的鱗片，旁邊兩隻喜鵲 | `dead-tree` |
+| `raya-ribbon` | 只有兩個字的布條 | 1×1 | 木桿上一條新的白布條，隨風飄，上面繡著兩個小小的字 | `detail-river-cloth` |
+
+### 長明塔（11 張）
+
+| 代號 | 名稱 | 佔地 | 畫什麼 | 現在借用 |
+|---|---|---|---|---|
+| `goose-bowl` | 不用排隊的水盆 | 1×1 | 矮矮的木水盆，水面漂著一根白羽毛 | `detail-wash-basin` |
+| `bean-rows` | 塔後的豆子田 | 1×1 | 五行豆苗，每棵旁邊一根小樹枝，角落插著一支湯匙 | `detail-cabbage-patch` |
+| `swallow-board` | 梁下的木板 | 1×1 | 石梁下斜斜一塊木板，上面有幾點白 | `detail-notice-new` |
+| `soup-jar` | 借來的小罐子 | 1×1 | 小陶罐，繩子綁著紙條，裡面一片蘿蔔乾 | `detail-jar-notes` |
+| `red-bell-rope` | 鈴鐺的新繩子 | 1×1 | 粗紅繩打三個結，旁邊釘著一小截斷掉的細繩 | `detail-rope-ends` |
+| `circled-drafts` | 圈滿圈圈的紙 | 1×1 | 五張皺紙釘在一起，字句上畫滿圓圈 | `trace-paper-pinned` |
+| `duty-list-top` | 多了一行的班表 | 1×1 | 木板上一張整齊的班表，最上面一行字擠得歪歪的，旁邊一張椅子 | `detail-shift-board` |
+| `crossed-titles` | 櫃臺底下的紙 | 1×1 | 摺過很多次的長紙條，一行一行都劃掉，露出櫃臺底下 | `detail-note-stack` |
+| `two-lamp-poles` | 兩支長桿 | 1×1 | 牆邊靠著兩支點燈長桿，一長一短，短的綁著舊圍裙 | `detail-lamp-stand` |
+| `paw-pages` | 有腳印的紙 | 1×1 | 一疊紙，最上面一張踩著黑色的狗腳印 | `detail-note-stack` |
+| `hook-row` | 一整排鉤子 | 1×1 | 木架上掛著一排彎彎的鐵鉤 | `detail-relay-ropes` |
+
+### 塔前廣場（12 張）
+
+| 代號 | 名稱 | 佔地 | 畫什麼 | 現在借用 |
+|---|---|---|---|---|
+| `word-wall` | 「怎麼說」的牆 | 1×1 | 白色矮牆，中間一個粉筆畫的冒煙的碗，周圍一圈大小不一的粉筆字 | `detail-notice-new` |
+| `cloth-hats` | 借用的帽子 | 1×1 | 牆上一排釘子，掛著四頂舊帽子 | `detail-bandit-hats` |
+| `red-scarf` | 紅圍巾棚子 | 1×1 | 木柱上綁著一條長長的紅圍巾，隨風飄 | `detail-river-cloth` |
+| `charcoal-sheet` | 畫了臉的床單 | 1×1 | 繩子上晾著白床單，上面一張淡淡的炭筆笑臉 | `detail-river-cloth` |
+| `leaf-paper` | 數葉子的紙 | 1×1 | 牆邊用石頭壓著的一張紙，寫了很多行短字 | `detail-notice-new` |
+| `shard-flower` | 碗片拼的花 | 1×1 | 檯子側面用藍白碎碗片拼貼的一朵花 | `detail-dish-prize` |
+| `arrow-home` | 地上的箭頭 | 1×1 | 石板地上一個粉筆箭頭和一個小圓圈 | `detail-charcoal-marks` |
+| `dog-straw` | 狗的草墊 | 1×1 | 一塊草墊，上面壓出三四個圓窩 | `detail-straw` |
+| `day-papers` | 一天一張的紙 | 1×1 | 打開的小木盒，裡面疊著摺過的紙條 | `detail-note-stack` |
+| `hush-board` | 「請小聲」 | 1×1 | 小木板上畫著一隻閉嘴的鵝，一角被咬掉 | `detail-notice` |
+| `hard-pears` | 一籃硬梨 | 1×1 | 竹籃裡裝著青黃色的梨，提把上綁著一張紙條 | `detail-basket` |
+| `glove-flower` | 手套裡的花 | 1×1 | 窗內一套銀色舊盔甲，左手鐵手套裡插著一朵小白花 | `armor` |
+
 ## 注意
 
 - `flower-sill`、`bunting`、`market-stall` 會重複看到，各多畫一到兩個顏色版本更好（代號後面加 `-2`、`-3`），但不是必要。

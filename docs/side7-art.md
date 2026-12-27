@@ -4,7 +4,7 @@
 
 - **人物**看 [`npc-list.md`](npc-list.md) 的「國一支線的新人物」各節。
 - **插圖**看 [`scene-list.md`](scene-list.md) 的國一各節。
-- **長明塔與塔前廣場的痕跡 23 件**看 [`trace-art-list.md`](trace-art-list.md)，資料在 `src/content/traces/everlight-tower.json`、`tower-square.json`。
+- **做完以後留下的東西 60 張**看 [`trace-art-list.md`](trace-art-list.md) 的「第五批：國一」。下面幾節另外寫了細節的，以這裡為準。
 - 規格照 [`art-tasks.md`](art-tasks.md) 的「交件規格」。圖上不寫字；故事裡需要字的，由程式放。
 
 ## 梨坡關

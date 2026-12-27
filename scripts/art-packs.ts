@@ -35,7 +35,7 @@ export function artPacks(): Record<string, string[]> {
   for (const file of readdirSync(root + '/battle/spells').sort()) {
     if (file.endsWith('.webp')) put('spells', root + '/battle/spells/' + file);
   }
-  // 地圖立牌：隊伍一包、好幾個地區都用的一包、其餘跟著地區走
+  // 地圖立牌：隊伍一包、三個以上地區都用的一包、兩個地區用的一包（進鎮才不必載太多）、其餘跟著地區走
   const party = new Set([...partySheets(), ...suitSheets()]), where = new Map<string, Set<string>>();
   for (const z of zones) {
     const objects = [...z.objects, ...(z.rooms ?? []).flatMap((r) => r.objects), ...quests.filter((q) => q.zone === z.id).flatMap((q) => q.adds ?? [])];
@@ -46,7 +46,7 @@ export function artPacks(): Record<string, string[]> {
   const camps = new Map(stations.map(s => ['st-' + s.id, 'stations-' + s.region]));
   const pack = new Map<string, string>();
   for (const [key, s] of Object.entries(SHEETS)) {
-    const file = resolve(s!.url), used = where.get(key), name = camps.get(key.replace(/^npc-/, '')) ?? (party.has(key) ? 'map-party' : marks.has(key) && (used?.size ?? 0) < 2 ? 'map-marks' : used?.size === 1 ? `map-${[...used][0]}` : used ? 'map-common' : 'map-rest');
+    const file = resolve(s!.url), used = where.get(key), name = camps.get(key.replace(/^npc-/, '')) ?? (party.has(key) ? 'map-party' : marks.has(key) && (used?.size ?? 0) < 2 ? 'map-marks' : used?.size === 1 ? `map-${[...used][0]}` : used?.size === 2 ? 'map-shared' : used ? 'map-common' : 'map-rest');
     if (file.startsWith(`${root}/map/`) && !(pack.has(file) && pack.get(file) !== 'map-rest')) pack.set(file, name);
   }
   // 散在不同城鎮的舊陳設改放共用包，避免進屋要讀其他鎮的圖。新圖另在進屋才取用。
@@ -131,7 +131,7 @@ export function artPacks(): Record<string, string[]> {
   // 切到最後剩下的零頭併回前一包，試玩頁的檔案數才夠用；太小的地區包併進共用包
   const size = (n: string) => out[n]!.reduce((sum, f) => sum + statSync(f).size, 0);
   for (const name of Object.keys(out)) {
-    const cut = /^((?:scene|face)-.+)-(\d+)$/.exec(name), into = cut ? `${cut[1]}-${Number(cut[2]) - 1}` : /^map-(?!common$)/.test(name) ? 'map-common' : '';
+    const cut = /^((?:scene|face)-.+)-(\d+)$/.exec(name), into = cut ? `${cut[1]}-${Number(cut[2]) - 1}` : /^map-(?!common$|shared$)/.test(name) ? 'map-common' : '';
     if (into && out[into] && size(name) < (cut ? 1024 : 64) * 1024) { out[into].push(...out[name]!); delete out[name]; }
   }
   return out;
