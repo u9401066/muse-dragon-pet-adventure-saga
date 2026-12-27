@@ -415,6 +415,31 @@
       "text": "沒有人答得出來。伊蓮張開嘴，你知道她又要說不知道了。小桶自己先想到了，他把籃子抱緊，說，那我每天叫牠一百次，叫到我就算忘記了，嘴巴也還記得。",
       "en": "Nobody has an answer. Then Little Tub finds one by himself. \"I will call it a hundred times every day,\" he says. \"Then my mouth will remember, even if I forget.\"",
       "listen": "mouth",
+      "next": "c08i"
+    },
+    "c08i": {
+      "type": "narration",
+      "text": "織毛線的太太一直沒有說話，這時候她舉起手，跟小孩子上課一樣。她問伊蓮，她肚子裡這一個，春天才會出來，那他的名字，到了那一夜也會不見嗎？",
+      "en": "The woman with the yarn puts up her hand. \"My baby will be born in spring. Will his name be gone on that night, too?\"",
+      "next": "c08j"
+    },
+    "c08j": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "會。我想是會。……所以要先有一個名字，寫在很多地方，讓很多人叫過。",
+      "en": "I think so. So he needs a name first. Write it in many places, and let many people say it.",
+      "next": "c08k"
+    },
+    "c08k": {
+      "type": "narration",
+      "text": "她先生嚇了一跳，他們還沒有取。全屋子的人馬上都有意見。約恩說要取一個響亮的，隔著河也叫得到。披肩太太說不可以太長，趕人上山的時候來不及叫。戴皮帽的人說他家還有兩個沒用到的。",
+      "en": "They don't have a name yet! Everyone in the room wants to help. \"It should be loud,\" says Yorn. \"It should be short,\" says another woman.",
+      "next": "c08l"
+    },
+    "c08l": {
+      "type": "narration",
+      "text": "賣蠟燭的老先生說，叫什麼都好，可是要告訴他為什麼叫這個。名字忘了，說不定還記得那個為什麼。那對夫妻你看我，我看你，說他們回去想，想好了，一家一家來說。",
+      "en": "\"Any name is good,\" says the old candle man. \"But tell him why you chose it. If we forget the name, we may still remember the reason.\"",
       "next": "c08a"
     },
     "c08a": {
@@ -623,6 +648,12 @@
       "text": "他把借來的那把刮紙小刀還給伊蓮，刀刃磨得好亮。他說刀鈍了，刮東西會傷到木頭。伊蓮把刀翻過來看，看見自己的半張臉，然後把刀放進抽屜，關上，沒有鎖。",
       "en": "Brom gives the little scraping knife back to Elaine. He has made it bright and sharp. She sees half of her own face in it. Then she puts it in a drawer and does not lock it.",
       "listen": "drawer",
+      "next": "t03"
+    },
+    "t03": {
+      "type": "tale",
+      "title": "坐在樓梯上的五個人",
+      "text": "門外面的事，是布洛後來自己說的，一面說一面把磨刀石包起來。\n\n樓梯又冷又暗，他坐在最上面那一階，後面跟出來的四個人，一個一階，往下坐成一排。門關著，可是門板很舊，裡面講話，聽得見一半。\n\n「聽得見耶。」第二階的老阿嬤說。\n\n「那就摀起來。」布洛說。\n\n大家把耳朵摀起來。摀了一下子，手就痠了。第三階坐的是一個年輕的爸爸，孩子才三個月，他說他不是不想知道，他太太在裡面聽，兩個人說好了，一個知道，一個不知道。\n\n「為什麼？」\n\n「要是兩個人都知道，晚上起來餵奶，就會一起看著孩子哭。」他說，「有一個不知道的，還可以說笑話。」\n\n第四階是南村的一個男孩，十四、五歲，他說他是陪阿嬤出來的。他阿嬤就是第二階那一位。老阿嬤說，誰要你陪，你想聽就進去聽。男孩不說話。後來他說，他昨天才跟人家約好，後年要一起去三燈港學造船。他怕聽完，發現沒有後年。\n\n「後年的事，後年再說。」老阿嬤說，「我七十六，我每天早上起來，都覺得是賺到的。你要是跟我說一個日子，我就會數，數一天，少一天。不說，我就每天賺一天。」\n\n第五階坐著一個女孩，她從頭到尾沒有說她為什麼出來，布洛也沒有問她。\n\n這時候裡面忽然安靜了。大家都知道，那是要說日子了。五個人坐在樓梯上，誰也不敢動，連呼吸的聲音都聽得好清楚。布洛摸到旁邊窗臺上有一把小刀，刀柄纏著藍線，刀口鈍得不像話。他把磨刀石放在膝蓋上，倒了一點口水，開始磨。\n\n沙，沙，沙。\n\n他磨得好大聲。平常磨這麼小的一把刀，用不到那麼多力氣。磨了二十幾下，他停下來，裡面已經說完了。老阿嬤問他，磨好了嗎？他說，這種刀，要磨兩遍。\n\n然後他們就等著聽椅子倒下來。等了好久，一張也沒有倒，倒是聽見有人笑了一聲，還有人在問麥子。\n\n「好像還好。」年輕的爸爸說。\n\n「還好。」老阿嬤說。\n\n一直不說話的那個女孩，這時候才開口。她問：「那五件事，第三件，名字要寫在門上。我們家沒有人會寫字，要找誰？」\n\n男孩說他會。他說他明天就去她家寫。說完，他自己愣了一下，好像忽然發現，明天有一件事要做了。\n\n她家住在橋頭過去第二間，門口有一個空的狗屋。男孩說好，又問，那門上要寫誰的名字？她先說了爸爸，說了媽媽，說了兩個弟弟，連那隻去年跑掉的狗也說了。男孩扳著手指頭記，記到五個，抬頭問她：「那妳呢？妳還沒有說妳自己。」她愣了一下，才說出來，聲音小得像怕被門裡面聽見。老阿嬤說聽不清楚，叫她再說一次。她又說了一次，大家都聽到了，她叫安妮卡。\n\n布洛把刀拿到門縫的光底下照，刀口上有一條細細的白線。他很滿意，在褲子上擦了兩下。",
       "next": "d10c"
     },
     "d10c": {

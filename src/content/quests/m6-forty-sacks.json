@@ -297,6 +297,18 @@
       "type": "narration",
       "text": "你蹲下來看地上。從塔門口出來的麥粒，本來是一條線，到了廣場，早就給兩千雙鞋子踩得到處都是。有幾粒黏在你自己的鞋底。",
       "en": "You look for grain on the ground. But two thousand pairs of shoes have walked here. There is some grain under your own shoes too.",
+      "next": "b04c"
+    },
+    "b04c": {
+      "type": "narration",
+      "text": "你把門簿上的字又想了一遍，想到第二根蠟燭，心跳快了一下。量糧棚的兩位老先生進去，出來的是三位。多出來的那一位，喬安沒有記到他是什麼時候進去的。",
+      "en": "You think about the door book again. Two old men went in, but three old men came out. Who was the third man?",
+      "next": "t03"
+    },
+    "t03": {
+      "type": "tale",
+      "title": "進去兩位，出來三位",
+      "text": "你沒有先跟希爾薇說。你想，要是只問一個人就問出來了，那多好。你跑去量糧棚，兩位老先生坐在倒扣的木斗上剝豆子，一高一矮，剝好的豆子都丟進同一個帽子裡。\n\n「昨天晚上，您兩位去看過麥子，對不對？」你問。\n\n「看過啊。」高的那位用豆莢指了指柱子，「都寫在那裡。」\n\n棚子的柱子上畫滿了炭筆的記號。原來他們晚上睡不著，就替廣場看時辰，喬安那邊換一根蠟燭，他們就在柱子上畫一筆，順便寫幾個字。第二筆旁邊寫著：「去看麥子。兩個去，兩個回。」\n\n「喬安寫的是三位回來。」你說。\n\n「喬安不會寫錯。」高的那位說。\n\n「我們也不會寫錯。」矮的那位說，「我們一共才兩個人，數得完。」\n\n兩個人停下來想了想。高的說，會不會是燈在後面，喬安把他的影子也算進去了。矮的說，你的影子那麼胖，一算就是兩個。他們吵起來了，豆子掉了一地，小龍很高興地幫他們撿，撿到嘴裡去了。\n\n你沒有笑。你的耳朵熱熱的。柱子上寫兩個，門簿上寫三個，那就是有人跟在他們後面，低著頭混了出來。你問他們那個人長什麼樣子。\n\n「他走在我們後面嘛。」矮的那位說，「後面的人，我們怎麼看得見？」\n\n你就自己去找。老先生，一個人來的，晚上沒有跟人家坐在一起。你從繩子的第一圈找到第四圈，找到一位左邊臉上印著一格一格布紋的老人。那是麻袋的布紋，要靠在上面很久，才會印得那麼深。你站在他面前，已經準備好一句話，連聲音要多大都想好了。\n\n「昨天晚上，您在塔裡。」你說。\n\n「對啊。」老人馬上站起來，把帽子拿在手上，「我下午就進去了。那位太太說可以看，我就去看。我想坐下來聞一聞，坐一下就好。家裡的缸空了以後，我都睡不好。」他有點不好意思，摸了摸自己的臉，「一靠上去就睡著了。醒來天都黑了，剛好有兩位先生走過去，我就跟在他們後面出來。」\n\n「您有沒有看見誰？」\n\n「我看見麻袋。」老人說，「一個一個，都是滿的。看了很舒服。」\n\n小龍聞了聞他的袖子。「他身上的麥子味最重。」牠說，「因為他抱著睡。」\n\n你準備好的那句話，沒有地方可以放了。你問他，在裡面睡了那麼久，外面沒有人找您嗎？\n\n「我一個人來的。」他把帽子戴回去，「醒來的時候我也想過，睡這麼久，人家大概在找我了。出來一看，大家都在喝湯。」\n\n你把他帶去見喬安。喬安聽完，把門簿翻開，在第二根蠟燭那一行的旁邊，用小一點的字補上：「第三位是漢斯，楊樹來的。下午進去，在裡面睡著了。」\n\n「妳把我寫進去，是要罰我嗎？」漢斯問。他不識字，看到自己讓人家寫下來，有點緊張。\n\n「記您在這裡。」喬安說，「今天晚上要是又少一位，我就知道要去裡面叫。」\n\n漢斯站在那裡，請她把那一行再念一次。\n\n你走回廣場，心裡算了一下。柱子沒有寫錯，兩位老先生只數自己。門簿也沒有寫錯，喬安數的是走過門口的人。兩邊都對，中間還是掉了一個人，在麥子後面睡了半個晚上。你差一點就對著他，把那句話大聲說出來了。",
       "next": "b05"
     },
     "b05": {
@@ -603,6 +615,46 @@
       "speaker": "glenn",
       "text": "……二十八個人站在門口，後面是一百多個人。我的板子上，只寫了兩千。",
       "en": "Twenty-eight people came to the door. More than one hundred are waiting at home. My board only says two thousand.",
+      "next": "c17b"
+    },
+    "c17b": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "門開著，他們每天睡覺以前，都要看一眼隔壁的袋子有沒有變重。這樣再過十天，會比餓十天還累。妳說，這樣算對他們好嗎？",
+      "en": "If the door is open, they will watch their neighbors' sacks every night. Is that good for them?",
+      "next": "c17c"
+    },
+    "c17c": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我不知道算不算好。……可是剛才把人扶起來的，就是把他撞倒的那一個。門要是關著，他們只會擠在門外面，互相怪來怪去。",
+      "en": "I do not know. But the man who knocked someone down also helped him up. If the door is closed, they will only blame each other.",
+      "next": "c17d"
+    },
+    "c17d": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "我關著門發了這麼多年的糧，一個人也沒有跌倒。",
+      "en": "I kept the door closed for many years, and nobody fell down.",
+      "next": "c17e"
+    },
+    "c17e": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "那麼多年，有誰來敲過門，跟您說他們家不夠吃嗎？",
+      "en": "In all those years, did anyone knock on your door and say, \"We do not have enough\"?",
+      "next": "c17f"
+    },
+    "c17f": {
+      "type": "narration",
+      "text": "葛蘭想了很久，想得很認真，像在翻一本很厚的簿子。喬安提著空掉的藥箱回來，站在門邊，她也在想。「有一個。」喬安說，「她走了兩天來的。我請她在外面等，等大人忙完。」",
+      "en": "Glenn thinks for a long time. Joanna says, \"One woman came. She walked for two days. I asked her to wait outside.\"",
+      "next": "c17g"
+    },
+    "c17g": {
+      "type": "narration",
+      "text": "「我怎麼沒有聽說？」葛蘭問。喬安說，您那天在算帳，門關著。她說完就低下頭，把藥箱裡的瓶子一個一個轉正。誰也沒有再說下去。這件事要到第二天晚上，你們才知道是哪一家。",
+      "en": "\"Why did nobody tell me?\" Glenn asks. \"Your door was closed,\" says Joanna. Tomorrow night, you will learn who the woman was.",
       "next": "c18"
     },
     "c18": {
@@ -655,6 +707,18 @@
       "type": "narration",
       "text": "那天晚上，喬安又點起蠟燭，坐在剩下的那半扇門旁邊。你搬了一張板凳去陪她。拉斯端來一鍋海帶湯，說反正他也睡不著。三個人排成一排，看著外面一堆一堆的火。",
       "en": "That night, Joanna sits by the open door again. You sit with her, and Las brings a pot of soup. The three of you watch the fires outside.",
+      "next": "c23a"
+    },
+    "c23a": {
+      "type": "narration",
+      "text": "廣場上比昨天安靜。每一家都把空袋子墊在枕頭底下睡，睡得不太舒服，脖子歪歪的。早上分梳子的那兩位太太，一個坐在這堆火，一個坐在那堆火，隔著五、六步，誰也沒有看誰。",
+      "en": "The square is quiet tonight. People sleep with their empty sacks under their heads. The two women with the comb sit by different fires.",
+      "next": "c23b"
+    },
+    "c23b": {
+      "type": "narration",
+      "text": "過了大半根蠟燭那麼久，拿著梳子的那一位站起來，走過去，把梳子放在另外一位的膝蓋上，轉身就走。走到一半，後面的人叫住她：「妳後面打結了，坐下來，我幫妳梳。」",
+      "en": "One woman gives the comb back and walks away. The other one says, \"Your hair is a mess. Sit down. I will comb it for you.\"",
       "next": "c24"
     },
     "c24": {

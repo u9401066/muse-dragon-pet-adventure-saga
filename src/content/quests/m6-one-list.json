@@ -26,7 +26,8 @@
     "dana": "丹娜",
     "man": "排第一個的叔叔",
     "boy": "有三個弟弟的男孩",
-    "woman": "煮湯的太太"
+    "woman": "煮湯的太太",
+    "apprentice": "林妮"
   },
   "beats": [
     {
@@ -179,6 +180,12 @@
       "speaker": "sylvie",
       "text": "希爾薇。家裡……連你一起算的話，三個。你把水喝掉，我站在這裡看你喝。",
       "en": "Sylvie. At home there are three, if I count you. Now drink your water. I will stand here and watch you.",
+      "next": "t03"
+    },
+    "t03": {
+      "type": "tale",
+      "title": "林妮的紙條",
+      "text": "林妮其實沒有走遠。這要倒回去，從第一天早上說起。\n\n那天一早，她就搬了一個倒扣的水桶，坐在你後面十幾步的地方，膝蓋上放一張紙。你以為她在寫信。從那裡看過去，看得見整條隊伍。這條隊伍排了半個月，已經長得像一條街。第二圈有人擺了一張凳子替人剪頭髮，剪一個頭換一顆蛋。第五圈的石板上寫滿了粉筆字，有位太太以前教過書，帶著十幾個孩子念。有人在繩子上晒襪子，有人用鞋子占位子，鞋子不見了，全圈的人幫他找。快要輪到的人都會先去洗臉。\n\n第二天傍晚，你收筆的時候，林妮走過來，把紙放在桌子上。\n\n「今天坐下來的，三百三十個人。」她說，「跟你一樣。可是裡面有十二個，昨天也坐過。」\n\n「不可能。」你說，「我都有寫號碼。」\n\n「號碼是你寫的，他們不知道自己是幾號。」林妮說，「我沒有看名字，我看帽子。」\n\n你拿起來看。紙上沒有名字，寫的是「灰帽子，帽邊補過」「沒有帽子，頭髮綁兩根」「抱嬰兒，嬰兒的帽子是黃的」，一個一個，後面有的畫一筆，有的畫兩筆。你的簿子說三百三十，她的紙條說三百一十八。\n\n「在書塔，兩份對不起來，就要停下來。」林妮說，「一個人念，一個人看，從頭對一遍，對好了才可以往下抄。」\n\n「停下來對，要多久？」\n\n「一個晚上。……也許再加明天一個早上。」\n\n「明天早上有一百個人要坐在這裡。」你說，「他們天還沒有亮就來了。妳要我跟他們說，等一下？」\n\n林妮沒有馬上回答。她知道「等一下」這三個字，在這個廣場上是什麼意思。羅倫的太太說話的那天晚上，她也站在棚子外面。\n\n「可是錯的不會自己不見。」她說，聲音小小的，沒有退讓，「你往下寫，它就跟著你往下走。寫到兩千，它也在裡面，那個時候要找，就要從兩千裡面找。」\n\n「說不定錯的是妳那一張。」你的手很痛，說話就快了起來，「帽子會借人啊。」\n\n她愣了一下，低下頭去看，手指順著帽子一個一個往下走。「賣掃把的，和賣畚箕的。」她說，「他們真的共用一頂。」她馬上把那一筆畫掉，把十二改成十一，改得很大方，一點也沒有生氣，「這個是我錯。那另外十一個呢？」\n\n另外十一個你也不知道。你只知道後面還有一千多個人，你的肚子很餓，手張不開。你說，明天再說吧。\n\n林妮把袖口重新綁好。她沒有把紙條收回去。她等了一下，看你沒有要拿，就把它壓在你的墨水瓶底下，跟你說晚安。\n\n你有聽見。你忘了回答。",
       "next": "a05"
     },
     "a05": {
@@ -286,6 +293,38 @@
       "speaker": "peg",
       "text": "總會有人的袋子破掉嘛。破了，我就給他一個。每年秋天，我都會縫一些，縫完了數一數，總覺得還不夠。……不夠給誰，我也不知道。",
       "en": "Someone's sack always breaks, and then I give them one of mine. I make more every autumn. I always feel there are not enough. For whom, I do not know.",
+      "next": "b13a"
+    },
+    "b13a": {
+      "type": "narration",
+      "text": "她怕你不相信，把那疊袋子打開來給你看。每一個都不太一樣。有一個左邊的提耳縫得比右邊長一截，有一個在底下多縫了一塊厚布，還有一個特別小，小到只裝得下半瓢麥子。",
+      "en": "She opens her sacks to show you. Each one is different. One has a long handle on the left. One is very small.",
+      "next": "b13b"
+    },
+    "b13b": {
+      "type": "line",
+      "speaker": "peg",
+      "text": "這樣他扛起來才不會滑下去呀，他肩膀一邊高一邊低。這個是給那個孩子的，她什麼都要自己拿，拿大人的，又拿不動。……",
+      "en": "This one is for him, because one of his shoulders is higher. This small one is for the girl. She wants to carry everything by herself.",
+      "next": "b13c"
+    },
+    "b13c": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "他是誰？那個孩子是誰？",
+      "en": "Who is he? And who is the girl?",
+      "next": "b13d"
+    },
+    "b13d": {
+      "type": "narration",
+      "text": "佩格的手停在那個小袋子上，把它翻過來，又翻過去，像在找哪裡有寫。「……我也不認識。」她說，「手自己就縫成這樣了。每年都是這幾個樣子，我拆過一次，隔天又縫回去了。」",
+      "en": "Peg looks at the little sack for a long time. \"I do not know them,\" she says. \"My hands make the sacks like this every year.\"",
+      "next": "b13e"
+    },
+    "b13e": {
+      "type": "narration",
+      "text": "你問她，這兩個可不可以也寫下來。她很驚訝，說袋子也可以寫喔？你在她那一行的旁邊，畫了兩個小小的袋子，一個提耳一邊長一邊短，一個好小好小。她看了，把那兩個袋子放回最上面。",
+      "en": "You draw the two sacks in the book, next to her name. She puts them back on top of the others.",
       "next": "b14"
     },
     "b14": {
@@ -358,6 +397,38 @@
           "explanation": "記的人不認識他家，再仔細問也不知道真假。隔壁的人聽見三個弟弟，馬上就會笑出來。"
         }
       ],
+      "next": "p01a"
+    },
+    "p01a": {
+      "type": "narration",
+      "text": "墨水沒有了。你把墨水瓶拿起來，底下壓著一張紙條，是林妮前一天留的，邊邊已經沾到墨。「扛三個空袋子，兩筆。」你翻到第五百二十行。那是約拿。",
+      "en": "You pick up your ink bottle. Linnie's note is under it. You check her note against your book, line by line.",
+      "next": "p01b"
+    },
+    "p01b": {
+      "type": "narration",
+      "text": "你一個一個對。頭髮綁兩根的是海娜，抱嬰兒的那位太太也寫了兩次。十一個，全部在你剛剛找到的三十七個裡面。昨天要是停下來一個晚上，她一個早上就能幫你找完。",
+      "en": "All eleven people on her note are in your book twice. She was right, and she told you yesterday.",
+      "next": "p01c"
+    },
+    "p01c": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "……對了嗎？我不是要跟你比。我自己抄書的時候，錯字都是別人看到的。自己看，看一百遍也看不到，因為你心裡已經知道那裡要寫什麼了。",
+      "en": "Is it right now? I am not trying to beat you. When I copy a book, I can never see my own mistakes.",
+      "next": "p01d"
+    },
+    "p01d": {
+      "type": "narration",
+      "text": "她站在桌子旁邊，也不知道站了多久。你說，十一個都對。她點點頭，沒有很得意的樣子，把紙條翻到背面，跟你說背面還可以用。你想起來了，昨天你沒有跟她說晚安，就補說了一次。",
+      "en": "You tell her that all eleven are right. Last night you did not say good night to her, so you say it now.",
+      "next": "p01e"
+    },
+    "p01e": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "晚安。……那明天，我可以坐近一點嗎？那個水桶會漏水，我的裙子坐溼三天了。",
+      "en": "Good night. May I sit closer tomorrow? The bucket is not dry, and my skirt is wet.",
       "next": "c02"
     },
     "c02": {
