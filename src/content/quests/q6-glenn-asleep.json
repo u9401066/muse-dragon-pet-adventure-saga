@@ -1,0 +1,446 @@
+{
+  "questId": "q6-glenn-asleep",
+  "title": "葛蘭要數什麼才睡得著",
+  "curriculum": [
+    "國 Ad-III-2",
+    "健 Db-III-5",
+    "綜 Cb-III-3"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "scale-tower",
+  "giver": "葛蘭",
+  "note": "葛蘭把鑰匙解下來以後，又睡不著了。全廣場的人都有祕方，而且都覺得自己的最有效。",
+  "needs": [
+    "done:m6-bread-first"
+  ],
+  "cast": {
+    "glenn": "葛蘭",
+    "joanna": "喬安",
+    "finn": "芬恩",
+    "radish-granny": "帶蘿蔔的阿嬤",
+    "ona": "奧娜",
+    "girl": "排隊的小女孩",
+    "stone-boy": "放石子的小男孩"
+  },
+  "beats": [
+    {
+      "object": "side-stair",
+      "at": "a01",
+      "until": "b01",
+      "objective": "十月三日，塔邊的帳房門口排了一條新的隊伍，手上都端著鍋子。去看看"
+    },
+    {
+      "object": "account-desk",
+      "at": "b01",
+      "until": "c01",
+      "objective": "天黑了，祕方一樣一樣試。到帳房去，記下有沒有用"
+    },
+    {
+      "object": "old-ledger",
+      "at": "c01",
+      "until": "d01",
+      "objective": "喬安把這幾天夜裡的事都記下來了。去帳房翻翻看"
+    },
+    {
+      "object": "big-scale",
+      "at": "d01",
+      "objective": "塔底有人在小聲念數目。去大秤旁邊看看是誰"
+    }
+  ],
+  "adds": [],
+  "changes": [
+    {
+      "object": "glenn",
+      "talk": [
+        "昨天晚上他們數到一百一十二。……應該是一百一十三。我早上才發現。我睡著了，沒有聽到那一袋。",
+        "喬安說，我現在臉上有肉了。我問她幾兩，她把抹布丟在我肩膀上。"
+      ]
+    },
+    {
+      "object": "account-desk",
+      "talk": [
+        "桌上疊著九個洗乾淨的湯碗，還有一根蘿蔔，中間壓得扁扁的。旁邊的紙寫著：「請主人來領。」"
+      ]
+    },
+    {
+      "object": "shift-board",
+      "talk": [
+        "木板右邊多寫了一欄：「夜裡數出聲音的人」。底下的名字大大小小，有兩個寫得比別人都高，是大人抱起來寫的。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "你一天睡幾個小時",
+    "kind": "life",
+    "text": "六歲到十三歲的孩子，一天要睡九到十一個小時，這是衛生福利部介紹過的建議。照這樣算，早上六點半要起床的人，最晚九點半就該睡著了，要是還要刷牙、收書包、找明天要帶的東西，得再早一點開始準備。葛蘭的年紀大得多，不用睡那麼久，可是他躺在床上算數目，算得愈認真就愈醒。很多大人也是這樣。睡不著的時候，有人聽雨聲，有人聽家人在客廳說話的聲音，聽著聽著就睡著了。你家晚上最後一個睡的是誰？你躺在床上，聽得見他在做什麼嗎？",
+    "sketch": [
+      "九到十一個小時",
+      "九碗湯",
+      "一根蘿蔔"
+    ],
+    "sources": [
+      "https://www.mohw.gov.tw/cp-16-44097-1.html"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "十月三日傍晚，帳房門口排了十幾個人，隊伍從樓梯一直排到外牆轉角。這一次沒有人帶空袋子，每個人手上都端著東西，鍋子、水盆、枕頭，還有一位阿嬤抱著一根比手臂還粗的白蘿蔔。最前面兩個人為了誰先進去，正在用氣音吵架。",
+      "en": "It is the evening of October third, and there is a new line in front of the account room. Nobody is carrying an empty sack this time. They have pots and pillows, and one granny is holding a radish as thick as her arm.",
+      "listen": "radish",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "喬安從門裡擠出來，懷裡抱著一疊紙，頭髮上沾著一片洋蔥。她把你拉到牆邊，說話用氣音。葛蘭大人前幾天終於睡得著了，全廣場都高興得不得了。可是昨天早上他把腰上的大鑰匙解下來，昨天晚上，他又睡不著了。",
+      "en": "Joanna pushes her way out with a piece of onion in her hair. A few days ago, Lord Glenn could finally sleep, she whispers. Then, yesterday morning, he took the big key off his belt. And last night he could not sleep at all.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "joanna",
+      "text": "他說腰太輕，躺著會飄起來。我說您不會飄，他說他知道，可是他還是抓著床邊。",
+      "en": "He says his belt is too light, and that he might float away. I told him he won't. \"I know,\" he said, but he still held on to the bed.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "這件事她只跟煮湯的太太一個人說，還說了不要告訴別人。不到吃一碗湯的時間，八十圈全都知道了。每一鎮都有治睡不著的祕方，每一鎮都說別鎮的沒有用。喬安說，再這樣下去，不必等誰來搶糧，整座塔會先被煮成一鍋洋蔥。",
+      "en": "She told only the soup lady, and she asked her not to tell anyone. In no time, all eighty rings knew about it. Every town has its own secret way to fall asleep, and every town says the others are wrong.",
+      "listen": "secret",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "radish-granny",
+      "text": "放在枕頭底下就好，不必吃。我先生從前三天睡不著，一放就睡了。……後來才知道，他是搬那根蘿蔔搬累了。",
+      "en": "Just put it under his pillow, and he doesn't have to eat it. My husband could not sleep for three days, and it worked at once! Well, maybe he was just tired from carrying it.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "芬恩也來了，他沒有帶鍋子，只帶了一張紙條，上面寫著兩句海語：“Count sheep. Sleep tight!” 他說這是船上的老辦法，然後就急著回去顧攤子了。喬安拿著紙條想了很久。第一句是數羊，她懂。第二句，tight，是綁緊的那個緊。",
+      "en": "Finn has no pot. He only has a note, and it says, \"Count sheep. Sleep tight!\" Joanna looks at it for a long time. She understands the first part. But \"tight\" is the word sailors use when they tie a rope.",
+      "listen": "tight",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "有三包乾草沒有寫名字，也沒有人說得出是什麼草。喬安把那三包另外收進抽屜，鎖起來，說要先拿給大夫看，沒有看過的，誰也不可以吃，煮成茶也不可以。剩下的，她請你幫忙排成一張單子，今天晚上一樣一樣試。",
+      "en": "There are three bags of dry leaves with no name on them. Joanna locks them up at once. \"Nobody eats or drinks these until a doctor has seen them,\" she says. Then she asks you to help her make a list of all the rest.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "十月三日晚上要試的祕方",
+      "text": "（你寫的，喬安念。後面是送來的人交代的話。）\n\n一、洋蔥湯。煮湯的太太送的。睡前一碗，趁熱。\n　　巴特也送了一鍋，說她那鍋洋蔥切太大。\n　　所以是兩碗。奧娜那一鎮也送了，三碗。\n\n二、熱水泡腳。瓦阿嬤說，水要熱，不可以燙，先用手肘試，泡到腳背有一點紅就好。\n\n三、蘿蔔一根，放枕頭底下。\n\n四、數羊。（芬恩，海語。）數到睡著為止。\n\n五、棉被綁緊。（芬恩，海語。喬安查的。）\n　　要綁多緊，紙條上沒有寫。\n\n六、聽最無聊的故事。小龍自己來報名的，牠說牠有一個，保證無聊。\n\n七、安靜。\n　　這一條每個人都有講。銅鍋鎮的人說，家裡有人睡不著，連雞都要抱到外面去。所以從昨天晚上開始，喬安已經請全廣場的人不要說話，走路踮腳尖。塔底換班的人也不要出聲，把數目寫在紙上，交給下一個人就好。\n\n【一定不要試的】\n八、沒有名字的草，三包。\n九、有人說，睡不著就起來做事，做到累。\n　　（喬安在旁邊寫：他已經這樣做了二十年了。）",
+      "questions": [
+        {
+          "id": "q6-glenn-asleep-p01-1",
+          "level": "infer",
+          "prompt": "單子上有兩條祕方，是不可能同時做的。是哪兩條？",
+          "choices": [
+            "洋蔥湯和熱水泡腳",
+            "蘿蔔和數羊",
+            "棉被綁緊和洋蔥湯",
+            "無聊的故事和安靜"
+          ],
+          "answer": 3,
+          "explanation": "第六條要有人在旁邊說故事，第七條要大家都不出聲，兩條只能選一條。別的可以一邊喝湯一邊泡腳，也可以枕著蘿蔔數羊。"
+        },
+        {
+          "id": "q6-glenn-asleep-p01-2",
+          "level": "infer",
+          "prompt": "昨天晚上和前幾天比起來，廣場上多了哪一件不一樣的事？",
+          "choices": [
+            "全廣場都不出聲，換班的人也用寫的",
+            "葛蘭睡前開始泡腳，還喝了三碗洋蔥湯",
+            "芬恩教大家用海語數羊，數到睡著為止",
+            "巴特和煮湯的太太合煮了一大鍋湯"
+          ],
+          "answer": 0,
+          "explanation": "第七條寫著「從昨天晚上開始」，全廣場不說話，塔底換班也不念數目。泡腳、喝湯和數羊，都是今天晚上才要試的。"
+        },
+        {
+          "id": "q6-glenn-asleep-p01-3",
+          "level": "interpret",
+          "prompt": "喬安在第九條旁邊加的那一句，意思是什麼？",
+          "choices": [
+            "她覺得葛蘭的工作做得還不夠多，不會累",
+            "她想請葛蘭明天早一點起來，把事情做完",
+            "她怕別人不知道葛蘭當司庫當了多久",
+            "做到累這個辦法他早就用了，睡得還是不好"
+          ],
+          "answer": 3,
+          "explanation": "「他已經這樣做了二十年了」，是說這一條早就試過，而且沒有用，所以不必再試。"
+        }
+      ],
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "天黑以後，帳房的窗戶關好了。平常葛蘭睡在塔頂，今天喬安在帳房給他鋪了一張床，試起來比較方便。他坐在床邊，兩隻腳泡在水盆裡，手上捧著第三碗洋蔥湯，表情很像在等人家替他量尺寸。",
+      "en": "Tonight Joanna makes a bed for him in the account room. Glenn sits on it with both feet in warm water and his third bowl of onion soup in his hands. He looks like a man who is waiting to be measured.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "湯很好。……我想先問一下，這樣喝，一共要喝幾碗？",
+      "en": "The soup is very good. May I ask how many bowls of it there will be?",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "擦乾腳，躺下來，枕頭底下有蘿蔔，他的頭比腳高出一大截，看得到自己的腳趾。喬安照著紙條，拿棉繩把棉被繞了兩圈，才剛打好結，他就說，謝謝，很緊。說完他又很客氣地問，他的鼻子有一點癢，可不可以請誰幫忙抓一下。",
+      "en": "He lies down. The radish makes his head so high that he can see his own toes. Joanna ties the blanket around him with a string. \"Thank you. It is very tight,\" he says politely. \"Now my nose is itchy. Could somebody help me?\"",
+      "listen": "itchy",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "希爾薇已經把棉繩解開了。睡著的人身上不可以綁東西，她說，翻不了身，也爬不起來，那句海語一定不是這個意思。接下來輪到數羊。葛蘭閉著眼睛，念得很慢，很平，十隻，二十隻。念到一百，聲音已經小下去了。喬安抓住你的手臂，抓得很用力。",
+      "en": "Sylvie has already taken the string off. \"Never tie anything around someone who is sleeping,\" she says. \"He can't turn over, and he can't get up.\" Next, it is time to count sheep. Glenn counts very slowly, and by one hundred, his voice is getting low. Joanna holds your arm so hard that it hurts.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "「兩百一十二。兩百一十三。」他停住了。你數到十，數到二十，他都沒有再出聲。喬安的眼睛裡亮亮的。就在這個時候，葛蘭坐了起來，坐得很直，被子掉到地上。",
+      "en": "\"Two hundred twelve. Two hundred thirteen.\" Then he stops. You count to ten, and to twenty, and he still says nothing. Joanna has tears in her eyes. Suddenly Glenn sits up straight, and the blanket falls to the floor.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "這些羊，冬天吃什麼？",
+      "en": "What will all these sheep eat in winter?",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "他下了床，點亮燈，拿紙，拿筆。兩百一十三隻羊，一隻一天要多少乾草，草從哪裡來，母羊要不要多給一點。喬安想把筆拿走，他說等一下，快好了。算到半夜，草還差四車。他很擔心地看著你，問你認不認識哪裡有草。",
+      "en": "He gets out of bed and lights the lamp. How much dry grass does one sheep need in a day? Where will it come from? By midnight, he is four carts short. He looks at you, very worried. \"Do you know anyone who has some grass?\"",
+      "listen": "midnight",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "讓我來！我的故事最無聊，每一個人都說過！從前從前，我吃了一塊餅。",
+      "en": "Let me try! My story is the most boring one, and everyone has told me so! Once upon a time, I ate a pancake.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "那塊餅，小龍先說左邊，再說右邊，再說中間。說到餅的邊邊有幾個芝麻的時候，牠的下巴放到地上了。說到第六個芝麻，牠睡著了。葛蘭坐在旁邊聽，等了一下，發現沒有後面了。他把自己的被子拿起來，蓋在牠身上，兩隻腳露在外面，他再去找一條。",
+      "en": "The dragon tells him about the left side of the pancake, and then the right side. When he gets to the sixth sesame seed, he falls asleep. Glenn waits for the rest of the story. Then he takes his own blanket and puts it over the dragon.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "天快亮的時候，你趴在桌上醒過來。葛蘭站在窗戶旁邊，看著外面。廣場上靜得一點聲音也沒有，有人要咳嗽，還特地跑到大路上去咳。葛蘭把窗戶推開一點點，把耳朵靠過去，又再推開一點點。",
+      "en": "Just before morning, you wake up at the desk. Glenn is standing by the window. The square is completely quiet, because people even walk to the road when they need to cough. He opens the window a little, and he listens.",
+      "listen": "cough",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "十月四日，喬安熬了一夜，眼睛也黑了。你跟她說葛蘭開窗戶的事。她說是不是太熱，你說外面冷得要命。她想了想，從架子上抽出一本薄薄的簿子。她做了三十幾年的書吏，什麼都會記，連大人哪一天晚上咳嗽幾次都有。",
+      "en": "It is October fourth, and now Joanna has dark eyes, too. You tell her that Glenn kept opening the window. She takes a thin book from the shelf. She has been a clerk for more than thirty years, so she writes everything down.",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "喬安的夜裡小記",
+      "text": "【九月二十八日】\n大人在塔底，站到後半夜。換班的時候，達克把數目念給奧娜聽，念得很大聲，奧娜又念了一遍。大人靠著牆，頭點了一下。念完，他就醒了。\n\n【九月三十日】\n大人上樓，躺下。樓梯的門沒有關。底下換班，三個人一起對數目，對了很久，有一個人一直少念一層，又從頭念。我上去看，大人睡著了，鞋子沒有脫。\n（這一天，大人睡到天亮，還睡過了頭。我高興得把同一塊抹布洗了兩次，晾好才發現，洗的是大人的襪子。）\n\n【十月一日】\n換班的人念數目。約瑟念得很慢，一個字一個字，念到「三十一」，樓上還有腳步聲。念到第二遍，沒有了。\n我去關窗戶，大人在夢裡說：「對。」不知道是在跟誰說。\n\n【十月二日】\n鑰匙解下來了。\n為了讓大人好好睡，我請大家都不要出聲。換班用寫的。\n大人躺下，坐起來。躺下，坐起來。他問我：「今天有人在底下嗎？」我說有，好好的。他說喔。躺下，又坐起來。\n一夜沒有睡。他說是腰太輕。\n\n【十月三日】\n祕方試了六種。\n大人喝了八碗湯，起來五次，有三次是因為湯。\n第一次起來：喝太多湯。\n第二次起來：算羊要吃幾車草。\n第三次起來：喝太多湯。\n第四次起來：給小龍找第二條被子。\n第五次起來：喝太多湯。鞋子穿反了。\n外面更安靜了，連狗都抱走了。每次起來，大人都順便去開窗戶，頭伸出去聽。我問他要找什麼，他說：「沒有什麼。太安靜了，不知道他們數到哪裡。」\n一夜沒有睡。",
+      "questions": [
+        {
+          "id": "q6-glenn-asleep-p02-1",
+          "level": "infer",
+          "prompt": "葛蘭說，他睡不著是因為腰太輕。哪一天的記錄，最能讓人懷疑這句話？",
+          "choices": [
+            "九月二十八日，鑰匙還在腰上，念數目的聲音一停，他就醒了",
+            "九月三十日，他上樓躺下，連鞋子都沒有脫，就睡到天亮",
+            "十月二日，他躺下又坐起來，一整夜都沒有睡著",
+            "十月三日，他喝了八碗湯，一個晚上起來五次"
+          ],
+          "answer": 0,
+          "explanation": "鑰匙是十月二日才解下來的。九月二十八日它還掛在腰上，腰一點也不輕，他照樣醒了，而且是在數目念完的時候。"
+        },
+        {
+          "id": "q6-glenn-asleep-p02-2",
+          "level": "infer",
+          "prompt": "他睡得著的那幾晚，有好幾個共同點。哪一個還能說明，他後來為什麼一直去開窗戶？",
+          "choices": [
+            "那幾晚他都沒有喝湯，所以肚子不脹",
+            "那幾晚腰上都掛著那把大鑰匙",
+            "那幾晚都聽得見有人在底下念數目",
+            "那幾晚天氣都比較涼，要開窗戶"
+          ],
+          "answer": 2,
+          "explanation": "那幾晚鑰匙也都還在腰上，可是鑰匙說不通他為什麼要把頭伸出窗外去聽。他說「不知道他們數到哪裡」，他要找的是念數目的聲音。"
+        },
+        {
+          "id": "q6-glenn-asleep-p02-3",
+          "level": "interpret",
+          "prompt": "喬安請大家不要出聲，結果怎麼樣？",
+          "choices": [
+            "幫了忙，可惜湯太多碗，把他吵醒了",
+            "沒有影響，因為他本來就聽不見外面",
+            "幫了忙，因為廣場比較安靜，他起來比較少次",
+            "反而幫了倒忙，把他要聽的聲音也收走了"
+          ],
+          "answer": 3,
+          "explanation": "從十月二日起，換班不再念數目，他就一夜都沒有睡。他自己也說「太安靜了，不知道他們數到哪裡」。喬安是好意，可是弄錯了原因。"
+        }
+      ],
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "喬安看著自己寫的字，看了好久。她把手放在嘴巴上。從前夜裡只有葛蘭一個人在數，他一停下來，塔裡就沒有聲音了，所以他不敢停。後來有別人在數，他聽著，才放心把眼睛閉起來。然後她叫全廣場的人安靜。",
+      "en": "Joanna reads her own words again and puts her hand over her mouth. For years, he was the only one who counted at night, so he could never stop. Then he heard other people counting, and he could close his eyes. And she told everyone to be quiet!",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "joanna",
+      "text": "我還去把那隻狗抱走。……我還跟牠說，都是為了大人好。",
+      "en": "I even carried the dog away. I told him it was all for Lord Glenn's own good.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "她站起來，馬上要去叫大家說話。希爾薇拉住她的袖子，說，要是兩千個人今天晚上一起念數目給他聽，他一定會坐起來，算算有幾個人念錯。喬安想像了一下那個樣子，又坐下了。最好像平常那樣，不要讓他知道有人是故意的。可是要怎麼安排，才能很平常？",
+      "en": "She jumps up to tell everyone to start talking again. But Sylvie holds her sleeve. If two thousand people count for him tonight, he will sit up and check their numbers. It has to be just like any other night. But how do you plan that?",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "你們還沒有想出來，天就黑了。舊鎖已經拆掉，新鎖還在廣場的爐子裡燒，這幾天塔門邊一直有大人守著，今天晚上輪到奧娜。你走進塔底，聽見大秤後面有很小的聲音。奧娜坐在燈旁邊縫東西，對你搖搖頭，指了指裡面。",
+      "en": "You still have no plan when it gets dark. The old lock is gone, and the new ones are not ready, so Ona is sitting by the door tonight. You hear small voices behind the big scale. Ona smiles and points with her needle.",
+      "listen": "needle",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "是數帽子的小女孩，還有一個七歲左右的小男孩。帽子她已經數完了，現在她要數袋子。她伸手摸一個袋子，念一個數目，小男孩就在碗裡放一顆石子。石子掉進去，叮。沒有人記得跟他們兩個說，這幾天要安靜。",
+      "en": "It is the girl who counts hats, with a boy who is about seven. She has finished all the hats, so now she is learning to count sacks. She touches a sack and says a number, and he drops a stone into a bowl. Nobody told them to be quiet.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "三十一。……三十二。你放了沒有？",
+      "en": "Thirty-one... thirty-two. Did you put it in?",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "stone-boy",
+      "text": "放了。……妳等我一下，石子黏在手上。",
+      "en": "Yes. Wait for me. The stone is stuck to my hand.",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "她念得很慢，念一個，等一個。數目從麻袋中間走出去，碰到石牆，順著樓梯一直往上。今天晚上葛蘭回塔頂睡了，樓梯的門沒有關。你抬起頭，聽見上面的床板響了一聲，有人坐起來。然後很久，都沒有聽見他走路。",
+      "en": "She says each number slowly and waits for each stone. The sound goes along the stone wall and up the stairs. Glenn is back in his own room at the top tonight, and his door is open. You hear his bed move. Somebody up there is sitting up.",
+      "listen": "stairs",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "「四十四。四十五。」叮。小女孩換了一隻手，打了一個呵欠。「四十七。」這一次沒有叮。你站在大秤旁邊，頭皮一陣麻。她跳過去一個。樓上的床板又響了，這一次響得比較大聲，一隻腳踩到地板上。葛蘭聽見了。他要下來更正。",
+      "en": "\"Forty-four. Forty-five.\" Clink. The girl changes hands and yawns. \"Forty-seven.\" This time, there is no clink. Oh no! She missed one. The bed upstairs moves again, and one foot touches the floor. Glenn heard it, too, and he is coming down to correct her!",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "choice",
+      "prompt": "小女孩的手已經要伸向下一袋了。你站在大秤旁邊，離她只有三步。",
+      "options": [
+        {
+          "text": "走過去，小聲跟她說，剛才跳過一個",
+          "next": "d08a"
+        },
+        {
+          "text": "先不要出聲，看小男孩碗裡的石子會不會發現",
+          "next": "d08b"
+        }
+      ]
+    },
+    "d08a": {
+      "type": "narration",
+      "text": "你蹲到她旁邊，用一根手指比著剛才那一袋。她看看你，看看袋子，自己先笑了出來，把手放回去，重新念：「四十六。」叮。「四十七。」叮。樓上那隻踩在地板上的腳，停了一下。你等著第二隻腳下來。",
+      "en": "You sit down next to her and point at the sack. She looks at it and laughs at herself. \"Forty-six,\" she says again. Clink. \"Forty-seven.\" Clink. Upstairs, the foot on the floor stops. You wait for the other one.",
+      "next": "d09"
+    },
+    "d08b": {
+      "type": "narration",
+      "text": "小男孩的手停在碗上面，沒有放。他說等一下，他這裡怎麼不對，妳說四十七，我這一顆放下去才四十六。兩個人把石子倒出來重新排，排好了，小女孩很大方地說，是她的錯。「四十六。」叮。「四十七。」叮。樓上那隻腳，停住了。",
+      "en": "The boy's hand stops over the bowl. \"Wait,\" he says. \"You said forty-seven, but this stone only makes forty-six.\" They pour them out and count again. \"It was my mistake,\" says the girl. \"Forty-six.\" Clink. \"Forty-seven.\" Clink. The foot upstairs stops.",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "沒有第二隻腳。後來，第一隻腳也收回去了，床板輕輕響了一下。兩個孩子繼續往下數，五十二，五十三，中間有一次為了石子是誰弄丟的，小聲吵了幾句。奧娜縫完一隻袖子，抬起頭聽了聽，用針指指樓上，對你笑。",
+      "en": "There is no second foot. After a while, the first one goes back up, too, and the bed makes one small sound. The children go on counting. Ona finishes a sleeve and listens. Then she points up with her needle and smiles at you.",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "你脫了鞋，走上樓梯。喬安站在樓梯口，一動也不敢動，手上端著第九碗洋蔥湯，湯已經不冒煙了。房間裡很黑，你聽見很長、很慢的呼吸，中間夾著一點點鼻音。她指指碗，又指指自己，意思是，那這一碗怎麼辦。你們兩個坐在樓梯上，把它分著喝掉。",
+      "en": "You take off your shoes and go up. Joanna is standing at the top of the stairs with the ninth bowl of onion soup, and she does not dare to move. From the dark room comes a long, slow breath. So the two of you sit on the stairs and share the soup.",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "第二天早上，葛蘭下樓的時候，頭髮兩邊都翹起來了。他第一件事是走到左邊那一堆，彎著腰，從第一袋摸到第四十七袋。喬安問他在做什麼，他說沒有什麼，對一下。他的嘴巴抿得很緊，過了一會兒還是說了。",
+      "en": "The next morning, Glenn's hair is standing up on both sides. He goes straight to the sacks and touches them, from the first one to number forty-seven. \"What are you doing?\" asks Joanna. \"Nothing,\" he says. \"I am only checking.\"",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "四十六，他們有補回去。……後面我就不知道了。後面有沒有對？",
+      "en": "They put number forty-six back in. After that, I don't know. Was the rest of it right?",
+      "listen": "rest",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "line",
+      "speaker": "joanna",
+      "text": "後面有別人在聽。大人，您可以不知道。",
+      "en": "Somebody else was listening to the rest, my lord. You don't have to know.",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "narration",
+      "text": "後來每天熄火以後，都有兩個人去塔底數一層，一個摸，一個放石子，數出聲音來。誰想去，就在換班板上寫名字，要有大人在旁邊。新鎖裝好那天起，門關上了，他們就搬到塔門口去，照著外牆，一個鎮一個鎮念上面的數目。芬恩經過，問喬安那張紙條有沒有用。",
+      "en": "After that, two people count out loud every night, with a grown-up next to them. When the new locks are ready and the door is closed, they sit outside and read the numbers on the wall. One day Finn walks by and asks Joanna about his note.",
+      "listen": "grown-up",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "“Sleep tight” 就是好好睡啊！……你們真的把他綁起來了？",
+      "en": "\"Sleep tight\" just means \"sleep well\"! Did you really tie him up?",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "ending",
+      "endingId": "glenn-forty-seven",
+      "title": "葛蘭數到四十七就睡著了",
+      "entry": "葛蘭喝了八碗湯，頭底下放蘿蔔，還讓人綁在被子裡，全部都沒有用。他數羊數到第兩百一十三隻，擔心羊沒有草吃。原來他要聽見有人在底下數，才敢閉眼睛。兩個小孩數到四十七，中間還跳過一個，他就睡著了。第九碗湯是我跟喬安喝掉的，很鹹。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        }
+      ]
+    }
+  }
+}
