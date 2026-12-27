@@ -528,3 +528,27 @@ describe('edge：題號還原與不存在的題目', () => {
     expect(hard.every((q) => q.difficulty === 3)).toBe(true);
   });
 });
+
+describe('規則消失以後會算成多少', () => {
+  const asked = [3, 4, 5, 6, 7].flatMap((g) => ([1, 2, 3] as const).flatMap((d) => Array.from({ length: 60 }, (_, i) => mathQuestion(g, 'lost', d, spread(i)))));
+  const away = asked.filter((q) => q.real !== undefined);
+  test('題目先說還沒回來；解析一開頭就把兩個數字分開，只有回來以後那個叫正確答案', () => {
+    expect(away.length).toBeGreaterThan(200);
+    for (const q of away) {
+      const now = q.choices![q.answer as number]!;
+      expect(now, q.id).not.toBe(q.real);
+      expect(q.prompt, q.id).toContain('還沒回來以前，');
+      expect(q.explanation.startsWith(`還沒回來以前，會算成 ${now}；回來以後，正確答案是 ${q.real}。`), `${q.id} ${q.explanation}`).toBe(true);
+    }
+    // 選項裡多半也有回來以後的那個數字，答完會一起標出來；差太多的當不了選項
+    expect(away.filter((q) => q.choices!.includes(q.real!)).length / away.length).toBeGreaterThan(0.9);
+  });
+  test('問「會算成」「會變成多少」的，全都說得出回來以後是多少', () => {
+    for (const q of asked) if (/會算成|會變成多少|會放幾/.test(q.prompt)) expect(q.real, `${q.id} ${q.prompt}`).toBeDefined();
+  });
+  test('先乘除後加減：真的照規則算，才是正確答案', () => {
+    const q = away.find((x) => /先乘除.* \+ /.test(x.prompt))!, [a, b, c] = numbers(q.prompt.split('以前，')[1]!);
+    expect(Number(q.choices![q.answer as number])).toBe((a! + b!) * c!);
+    expect(Number(q.real)).toBe(a! + b! * c!);
+  });
+});

@@ -252,7 +252,7 @@ const NAMES: Record<string, string> = { thomas: '湯瑪', sylvie: '希爾薇', d
 /** 通用小人在每份劇本裡是不同的人，要帶那份劇本的 cast 才叫得對名字 */
 export const nameOf = (speaker: string, cast?: Readonly<Record<string, string | undefined>>): string => cast?.[speaker] ?? NAMES[speaker] ?? speaker;
 
-interface Entry { subject: Subject; difficulty: Difficulty; answer: number; /** 所屬單元 */ unit?: string; /** 補對以後，隔幾天會再遇到 */ again?: boolean; prompt: string; right: string; explanation: string; /** 閱讀題的層次 */ level?: ReadingLevel; /** 聽寫題的答案 */ word?: string; /** 動手題判定對錯 */ judge?: (text: string) => boolean }
+interface Entry { subject: Subject; difficulty: Difficulty; answer: number; /** 所屬單元 */ unit?: string; /** 補對以後，隔幾天會再遇到 */ again?: boolean; prompt: string; right: string; explanation: string; /** 閱讀題的層次 */ level?: ReadingLevel; /** 閱讀題出自哪一篇：書庫的短篇，或劇本裡的一頁 */ page?: Reading | { script: Script; node: string }; /** 聽寫題的答案 */ word?: string; /** 規則消失的題：回來以後的正確答案 */ real?: string | undefined; /** 動手題判定對錯 */ judge?: (text: string) => boolean }
 const index = new Map<string, Entry>();
 const indexBank = (b: QuestionFile) => { for (const q of b.questions)
   if (q.choices && typeof q.answer === 'number') index.set(q.id, { subject: b.subject, unit: q.unitId, again: true, difficulty: q.difficulty, answer: q.answer, prompt: q.prompt, right: q.choices[q.answer]!, explanation: q.explanation }); };
@@ -261,12 +261,12 @@ const scriptId = (s: StoryChapter | Quest | RoadTale): string => ('questId' in s
 const readingUnit = (id: string): string | undefined => { const g = Number(/(?:^|-)(?:ch-g|g|[a-z])([3-7])-/.exec(id)?.[1]); return g ? `chinese-${g >= 7 ? 'IV' : g >= 5 ? 'III' : 'II'}-reading` : undefined; };
 const withUnit = (unit: string | undefined): { unit?: string } => (unit ? { unit } : {});
 /** 殘卷閱讀題算國語；提取與推論為中等，詮釋與評鑑為困難 */
-const indexScript = (s: StoryChapter | Quest | RoadTale) => { for (const n of Object.values(s.nodes)) if (n.type === 'passage') for (const q of n.questions)
-  index.set(q.id, { subject: 'chinese', ...withUnit(readingUnit(scriptId(s))), level: q.level, difficulty: q.level === 'retrieve' || q.level === 'infer' ? 2 : 3, answer: q.answer, prompt: `〈${n.title}〉${q.prompt}`, right: q.choices[q.answer]!, explanation: q.explanation }); };
+const indexScript = (s: StoryChapter | Quest | RoadTale) => { for (const [node, n] of Object.entries(s.nodes)) if (n.type === 'passage') for (const q of n.questions)
+  index.set(q.id, { page: { script: scriptOf(scriptId(s)), node }, subject: 'chinese', ...withUnit(readingUnit(scriptId(s))), level: q.level, difficulty: q.level === 'retrieve' || q.level === 'infer' ? 2 : 3, answer: q.answer, prompt: `〈${n.title}〉${q.prompt}`, right: q.choices[q.answer]!, explanation: q.explanation }); };
 /** 書庫短篇：通過盲測的才進遊戲。海語讀物算英語，不混進國語閱讀的四個層次 */
 export const readings: Reading[] = [];
 const indexReading = (r: Reading) => { for (const q of r.questions)
-  index.set(q.id, { ...(isSea(r) ? { subject: 'english' } : { subject: 'chinese', ...withUnit(readingUnit(r.readingId)), level: q.level }), difficulty: q.level === 'retrieve' || q.level === 'infer' ? 2 : 3, answer: q.answer, prompt: `〈${r.title}〉${q.prompt}`, right: q.choices[q.answer]!, explanation: q.explanation }); };
+  index.set(q.id, { page: r, ...(isSea(r) ? { subject: 'english' } : { subject: 'chinese', ...withUnit(readingUnit(r.readingId)), level: q.level }), difficulty: q.level === 'retrieve' || q.level === 'infer' ? 2 : 3, answer: q.answer, prompt: `〈${r.title}〉${q.prompt}`, right: q.choices[q.answer]!, explanation: q.explanation }); };
 /** 聽寫字：一份劇本裡標了 listen 的句子 */
 export interface Heard { id: string; key: string; speaker: string; /** 說話的人；旁白為 null */ who: string | null; en: string; word: string; zh: string }
 export const heardIn = (script: Script): Heard[] => Object.entries(script.nodes).flatMap(([node, n]) =>
@@ -292,7 +292,17 @@ export function addPack(raw: Pack): void {
 /** 已下載的閱讀題，供學習紀錄統計四個層次 */
 export const readingLevels = (): readonly [string, ReadingLevel][] => [...index].flatMap(([id, e]) => (e.level ? [[id, e.level] as [string, ReadingLevel]] : []));
 /** 現出的題目與聽過的海語不在索引裡，由題號還原 */
-const madeEntry = (id: string): Entry | undefined => { const m = remade(id), q = m?.question; return q?.choices && typeof q.answer === 'number' ? { subject: m!.subject as Subject, unit: q.unitId, again: id.includes('-gen-'), difficulty: q.difficulty, answer: q.answer, prompt: q.prompt, right: q.choices[q.answer]!, explanation: q.explanation } : undefined; };
+const madeEntry = (id: string): Entry | undefined => { const m = remade(id), q = m?.question; return q?.choices && typeof q.answer === 'number' ? { subject: m!.subject as Subject, unit: q.unitId, again: id.includes('-gen-'), difficulty: q.difficulty, answer: q.answer, prompt: q.prompt, right: q.choices[q.answer]!, real: q.real, explanation: q.explanation } : undefined; };
+/** 「寫錯的題」翻回去的那一頁：原文，和要再答的那一題 */
+export function pageOf(id: string) {
+  const page = index.get(id)?.page;
+  if (!page) return undefined;
+  if ('readingId' in page) return { keep: page.readingId, grade: page.grade as number, art: undefined, translation: page.translation, node: { ...page, hand: handIn(page), questions: page.questions.filter((q) => q.id === id) } };
+  const n = page.script.nodes[page.node]!;
+  return n.type !== 'passage' ? undefined : { keep: `${page.script.id}/${page.node}`, grade: Number(/\d/.exec(page.script.id)?.[0] ?? 3), art: page, translation: undefined, node: { ...n, questions: n.questions.filter((q) => q.id === id) } };
+}
+/** 書信和告示照原來的樣子，其他的短篇當書頁 */
+export const handIn = (r: Reading) => (r.genre === 'letter' || r.genre === 'notice' ? r.genre : 'page' as const);
 /** 動手題：錯題本要看得到題目和答案 */
 const handEntry = (id: string): Entry | undefined => { const m = handById(id), h = m?.hand; return h && { subject: m!.subject, unit: h.unitId, difficulty: h.difficulty, answer: -1, prompt: written(h), right: h.shown, explanation: h.explanation, judge: (text) => judge(h, text) }; };
 export const lookup = (id: string): Entry | undefined => index.get(id) ?? madeEntry(id) ?? handEntry(id);

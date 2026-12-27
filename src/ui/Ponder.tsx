@@ -54,6 +54,6 @@ export function PonderPage({ of: { id, page }, book, speaks, onClose }: { of: Po
       <details className="done"><summary><b>和家人一起讀</b></summary><p className="sample">{page.family}</p>
         <p className="soft">你寫過的字不會出現在這裡。要不要說給家人聽，由你決定。</p></details>
     </div>
-    <button type="button" className="go" onClick={onClose}>夾回去</button>
+    <button type="button" className="go" data-esc onClick={onClose}>夾回去</button>
   </section>;
 }

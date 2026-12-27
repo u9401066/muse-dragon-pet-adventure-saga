@@ -27,7 +27,7 @@ export function Stick({ hidden, tip, onPush }: { hidden: boolean; /** 還沒走�
   useEffect(() => {
     const down = new Set<string>();
     const apply = () => { let x = 0, y = 0; for (const k of down) { x += KEYS[k]![0]; y += KEYS[k]![1]; } set(x, y); };
-    const strike = (e: KeyboardEvent) => { if (KEYS[e.key]) { down.add(e.key); apply(); if (e.key.startsWith('Arrow')) e.preventDefault(); } };
+    const strike = (e: KeyboardEvent) => { if (KEYS[e.key]) { down.add(e.key); apply(); if (e.key.startsWith('Arrow') && !(e.target as Element).closest?.('.panel, .practice')) e.preventDefault(); } };
     const lift = (e: KeyboardEvent) => { if (down.delete(e.key)) apply(); };
     const stop = () => { down.clear(); release(); };
     window.addEventListener('keydown', strike); window.addEventListener('keyup', lift); window.addEventListener('blur', stop);

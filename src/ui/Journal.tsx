@@ -3,6 +3,7 @@ import { gentleText } from '../../assets/gentle/display.ts';
 import { available, practiceSet } from '../../assets/gentle/quiz.ts';
 /** 旅人手札：任務與見聞。見聞收著撿到的文字（書庫短篇，docs/reading.md）、證物、世界的變化、木章與走過的大道 */
 import { StationAlbum } from '../../assets/maps/station-fit/Album.tsx';
+import { taleArt } from './art.ts';
 import { STATION, PORTRAIT } from './art-list.ts';
 import { EchoBook } from '../../assets/map/memory/Book.tsx';
 import { Changes } from './Changes.tsx';
@@ -10,16 +11,17 @@ import { FoeBook, metFoes } from './FoeBook.tsx';
 import { CropShelf } from './Plot.tsx';
 import { StoneShelf } from './Stones.tsx';
 import { WaysideBook } from './Wayside.tsx';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { HeardBook } from './Overheard.tsx';
 import { lookedAt, pastPages, stampOf, stations, roadPages } from './realm.ts';
 import { isSea, type Reading as Text } from '../content/schema.ts';
 import { finished, seaOpen, shelf } from '../engine/library.ts';
 import { evidenceOf, stateOf } from '../engine/quest.ts';
 import type { SaveData } from '../save/types.ts';
-import { heardIn, missedIn, quests, readings, scriptOf, scripts, tales, zones } from './content.ts';
+import { handIn, heardIn, missedIn, pageOf, quests, readings, scriptOf, scripts, tales, zones } from './content.ts';
 import { retell } from '../engine/retell.ts';
 import { dragonSpeaks, ponderings, type Pondering } from '../engine/ponder.ts';
+import { Practice } from './Practice.tsx';
 import { PonderPage, PonderShelf, ponders } from './Ponder.tsx';
 import { Retelling } from './Retelling.tsx';
 import { walked } from './road/walk.ts';
@@ -28,6 +30,7 @@ import { Jumps } from './Ribbon.tsx';
 import { type Lead, Tasks } from './Tasks.tsx';
 import { voice } from './voice.ts';
 import { memory } from './knight.ts';
+import { useReturn } from './focus.ts';
 import { SeaShelf } from './SeaCard.tsx';
 import { type Note, NotePage, NoteShelf, notesOf } from './Notes.tsx';
 
@@ -41,12 +44,13 @@ export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDicta
   const [again, setAgain] = useState<string | null>(null);
   const [think, setThink] = useState<Pondering | null>(null);
   const { progress } = save;
-  if (open) return <Reading key={open.readingId} keep={open.readingId} node={{ ...open, hand: open.genre === 'letter' || open.genre === 'notice' ? open.genre : 'page' }} grade={open.grade} ink={open.readingId.startsWith('e') ? 'east' : undefined} found={open.found} translation={open.translation} known={finished(open, progress)} onAnswer={onAnswer} onLeave={() => setOpen(null)} onDone={() => { if (open.remark && !finished(open, progress)) setSlip({ id: open.readingId, from: open.title, of: open.remark }); setOpen(null); }} />;
+  useReturn(!!(open ?? slip ?? again ?? think ?? proof));
+  if (open) return <Reading key={open.readingId} keep={open.readingId} node={{ ...open, hand: handIn(open) }} grade={open.grade} ink={open.readingId.startsWith('e') ? 'east' : undefined} found={open.found} translation={open.translation} known={finished(open, progress)} onAnswer={onAnswer} onLeave={() => setOpen(null)} onDone={() => { if (open.remark && !finished(open, progress)) setSlip({ id: open.readingId, from: open.title, of: open.remark }); setOpen(null); }} />;
   if (slip) return <NotePage note={slip} onClose={() => setSlip(null)} />;
 
   if (again) return <Retelling story={scriptOf(again)} told={retell(scriptOf(again), progress.story[again])} done="闔上這一篇" onClose={() => setAgain(null)} />;
   if (think) return <PonderPage of={think} book={save.sync.book} speaks={dragonSpeaks(progress)} onClose={() => setThink(null)} />;
-  if (proof) return <Page node={proof} done="夾回去" onDone={() => setProof(null)} />;
+  if (proof) return <Page node={proof} done="夾回去" esc onDone={() => setProof(null)} />;
 
   const { fresh, read } = shelf(readings.filter((r) => !isSea(r)), save.player.grade, progress), sea = seaOpen(progress) ? shelf(readings.filter(isSea), save.player.grade, progress) : undefined;
   const done = [...read, ...(sea?.read ?? [])];
@@ -101,11 +105,24 @@ export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDicta
   </section>;
 }
 
-/** 接在「練習」下面：寫錯的題 */
-export function Missed({ save }: { save: SaveData }) {
+/** 接在「練習」下面：寫錯的題。只有戰鬥和練習的選擇題會排回來（docs/difficulty.md 第 5 節），別的要說清楚去哪裡再試 */
+export function Missed({ save, onOpen }: { save: SaveData; /** 翻回那一頁 */ onOpen: (id: string) => void }) {
   const missed = practiceSet(missedIn(save.progress.wrongBook));
   return <><h3 id="to-missed">寫錯的題{missed.length > 0 && <small>　{missed.length} 題</small>}</h3>
     {missed.length === 0 ? <p>第一頁寫著：「錯了，就寫下來。」後面的羊皮紙還是空白的。</p> : <>
-      <p className="soft">再遇到同一題並答對，這一條就會劃掉。過幾天，它會換個樣子再來找你。</p>
-      {missed.map((q) => <article key={q.id}><p>{gentleText(q.prompt)}</p><p><b>{gentleText(q.right)}</b></p><p className="soft">{gentleText(q.explanation)}</p></article>)}</>}</>;
+      <p className="soft">再答一次，答對了，這一條就會劃掉。戰鬥和練習的選擇題，劃掉以後過幾天還會再來找你。文章題、聽寫和動手題不會自己回來，想試的時候再試。</p>
+      {missed.map((q) => <article key={q.id}><p>{gentleText(q.prompt)}</p><p><b>{q.real && '還沒回來以前：'}{gentleText(q.right)}</b></p><p className="soft">{gentleText(q.explanation)}</p>
+        {q.page ? <button type="button" className="quiet small" id={`page-${q.id}`} aria-label={`翻回那一頁：${gentleText(q.prompt)}`} onClick={() => onOpen(q.id)}>翻回那一頁</button>
+          : q.word !== undefined ? <p className="soft">想再聽，就翻到「任務」，找「練聽寫」。</p> : q.judge && <p className="soft">想再寫，就在上面挑同一科、同一個年級的「動手題」。</p>}</article>)}</>}</>;
+}
+
+/** 手札的「練習」，和從寫錯的題翻回去的那一頁 */
+export function Drill({ head, save, onAnswer }: { head: ReactNode; save: SaveData; onAnswer: (id: string, given: number | string) => void }) {
+  const [id, setId] = useState<string | null>(null), page = id ? pageOf(id) : undefined, close = () => setId(null);
+  useReturn(!!page);
+  // 回到剛才那一條；答對劃掉了，就停在「寫錯的題」開頭
+  const last = useRef<string | null>(null);
+  useEffect(() => { if (!id && last.current) (document.getElementById(`page-${last.current}`) ?? document.getElementById('to-missed'))?.scrollIntoView({ block: 'start' }); last.current = id; }, [id]);
+  if (page) return <Reading key={id} alone known keep={page.keep} node={page.node} grade={page.grade} art={page.art && taleArt(page.art.script.id, page.art.node)} translation={page.translation} onAnswer={onAnswer} onLeave={close} onDone={close} />;
+  return <Practice head={head} below={<Missed save={save} onOpen={setId} />} save={save} onAnswer={onAnswer} />;
 }

@@ -13,6 +13,7 @@ import { content, homeZone, journey, quests, stoneAt, zones } from './content.ts
 import { DeskContext, type Desk } from './desk.ts';
 import { Dock } from './Dock.tsx';
 import { Fights } from './Fights.tsx';
+import { useSheetKeys } from './focus.ts';
 import { Forge } from './Forge.tsx';
 import { Hearts } from './Hearts.tsx';
 import { Hud, routeOf } from './Hud.tsx';
@@ -118,6 +119,7 @@ export function App({ backend, onPlay }: { backend?: Backend | undefined; /** �
   const { book, save, act } = shelf, { toast, wait } = notice, { free } = trip, { heed, scene, panel, missed } = pages;
   const { world, where, zone, near, guiding } = walk;
   useEffect(() => onPlay?.(play));
+  useSheetKeys(o);
   const desk = deskOf(play), tipped = !!save?.progress.flags.includes(TIP);
   // 有提示、帶路、對手或任務就在手邊時，路上的話都讓開
   const hush = !free || wait || guiding || toast || scene.alone || scene.early || near?.kind === 'foe' || (near && near.id === aims?.guide) || !tipped;

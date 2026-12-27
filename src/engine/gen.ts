@@ -12,6 +12,10 @@ const LEVELS: readonly Level[] = [1, 2, 3];
 export const SEEDS = 1_000_000;
 /** 「少了什麼」的題目（docs/vanished.md）：技能名稱都叫 lost，或以 lore 開頭 */
 export const isLost = (id: string): boolean => /-gen-(lost|lorelost|loreif)-/.test(id);
+/** 答案是照少了規則的算法算出來的：先提醒現在還沒回來，解析一開頭就把消失時和回來以後分開說 */
+const AWAY = '還沒回來以前，';
+const away = (q: string): string => q.replace(/([^。]+)$/, `${AWAY}$1`);
+const apart = (now: string, real: string, s: string): string => `${AWAY}會算成 ${now}；回來以後，正確答案是 ${real}。${s}`;
 export type Skills = Readonly<Record<number, readonly Skill[]>>;
 export interface MadeSkill { id: string; unitId: string; codes: string[]; difficulties: Level[]; name: string }
 
@@ -32,8 +36,8 @@ export function maker(subject: Subject, all: Skills, author: string) {
       const draft = make(r), set = draft && arrange(draft, grade, r);
       if (!set) continue;
       return {
-        id: `${subject}-g${grade}-gen-${skill}-${difficulty}-${`${seed}`.padStart(3, '0')}`, unitId: s.unitId, type: 'choice', prompt: neat(draft.q), choices: set.choices, answer: set.answer,
-        explanation: neat(draft.s), difficulty, status: 'published', author, sourceNote: '程式依種子產生的原創題目', zhuyin: false, curriculumCodes: s.codes, ...(draft.figure ? { figure: draft.figure } : {}),
+        id: `${subject}-g${grade}-gen-${skill}-${difficulty}-${`${seed}`.padStart(3, '0')}`, unitId: s.unitId, type: 'choice', prompt: neat(set.real ? away(draft.q) : draft.q), choices: set.choices, answer: set.answer,
+        explanation: neat(set.real ? apart(set.choices[set.answer]!, set.real, draft.s) : draft.s), ...(set.real && { real: set.real }), difficulty, status: 'published', author, sourceNote: '程式依種子產生的原創題目', zhuyin: false, curriculumCodes: s.codes, ...(draft.figure ? { figure: draft.figure } : {}),
       };
     }
     throw new Error(`湊不出題目：${key}`);
