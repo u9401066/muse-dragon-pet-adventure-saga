@@ -68,8 +68,6 @@ test('遊戲不引用草稿與稽核（assets/ref）', () => {
   expect(game.filter((f) => f.startsWith('assets/ref/'))).toEqual([]);
 });
 
-test('遊戲用到的 assets 程式也沒有新的循環引用', () => {
-  // 山景的底圖表和城鎮布景互相借資料，拆出資料表之後把這裡清空
-  const known = ['assets/map/horizon/foothills.ts', 'assets/map/horizon/terrain.ts', 'assets/map/horizon/vista.ts', 'assets/map/millstone/scenery.ts'];
-  expect(loops(all, game).filter((ring) => !ring.split(' → ').every((f) => known.includes(f)))).toEqual([]);
+test('遊戲用到的 assets 程式也沒有循環引用', () => {
+  expect(loops(all, game)).toEqual([]);
 });
