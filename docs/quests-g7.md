@@ -58,7 +58,7 @@
 
 #### S7-1-2〈布魯諾要告天氣籤說謊〉
 
-課綱：數 D-7-1、英 D-IV-4｜失名者：`rumor-crow`｜情緒：好笑｜`q7-slip-on-trial`
+課綱：數 D-7-1、英 D-IV-4｜失名者：`quill-harpy`｜情緒：好笑｜`q7-slip-on-trial`
 
 日期：10/5–10/7｜前置：`done:m7-count-yourselves`｜人物：布魯諾
 
@@ -153,7 +153,7 @@
 
 #### L7-2-2〈羅比今年幾歲大家吵翻天〉
 
-課綱：社 歷A-IV-1、數 A-7-3、數 N-7-5｜失名者：`page-moth`｜情緒：好笑，要動腦｜`q7-robbie-age`
+課綱：社 歷A-IV-1、數 A-7-3、數 N-7-5｜失名者：`loose-page`｜情緒：好笑，要動腦｜`q7-robbie-age`
 
 日期：11/4–11/9｜前置：`done:m7-little-boats`｜人物：蘇晴老師、羅比、奧利
 
@@ -183,7 +183,7 @@
 
 #### S7-2-2〈十五年前的醃菜能不能吃〉
 
-課綱：綜 家 Ab-IV-1、自 Db-IV-1｜失名者：`salt-gourd`｜情緒：好笑｜`q7-old-pickles`
+課綱：綜 家 Ab-IV-1、自 Db-IV-1｜失名者：`chest-mimic`｜情緒：好笑｜`q7-old-pickles`
 
 日期：11/5｜前置：`done:m7-little-boats`｜人物：客棧老闆洛倫
 
@@ -478,7 +478,7 @@
 
 #### L7-4-3〈五位塔主輪流洗碗〉
 
-課綱：綜 輔 Dc-IV-2、數 N-7-1、國 Bd-IV-2｜失名者：`tankard-imp`｜情緒：全章最好笑｜`q7-lords-dishes`
+課綱：綜 輔 Dc-IV-2、數 N-7-1、國 Bd-IV-2｜失名者：`scale-sentinel`｜情緒：全章最好笑｜`q7-lords-dishes`
 
 日期：2/6–2/28｜前置：`done:m7-three-days`｜人物：蘿絲
 
@@ -548,7 +548,7 @@
 
 #### S7-4-7〈小布的考卷錯在題目〉
 
-課綱：數 A-7-1、國 Ac-IV-1｜失名者：`ink-ghost`｜情緒：好笑，痛快｜`q7-comma-test`
+課綱：數 A-7-1、國 Ac-IV-1｜失名者：`ink-wraith`｜情緒：好笑，痛快｜`q7-comma-test`
 
 日期：3/25｜前置：`done:m7-wrong-word`｜人物：小布、學徒庭的老師
 
@@ -666,7 +666,7 @@
 
 #### S7-5-3〈半夜有人說白進城了〉
 
-課綱：英 D-IV-4、國 Bd-IV-1｜失名者：`rumor-crow`｜情緒：緊張轉好笑｜`q7-white-sheet`
+課綱：英 D-IV-4、國 Bd-IV-1｜失名者：`fog-bell`｜情緒：緊張轉好笑｜`q7-white-sheet`
 
 日期：8/28｜前置：`done:m7-empty-seat`｜人物：伊蓮
 
@@ -686,7 +686,7 @@
 
 #### S7-5-5〈十口鍋壞了一口〉
 
-課綱：數 A-7-4、數 A-7-3｜失名者：`iron-pot`｜情緒：趕，痛快｜`q7-cracked-pot`
+課綱：數 A-7-4、數 A-7-3｜失名者：`grain-measure`｜情緒：趕，痛快｜`q7-cracked-pot`
 
 日期：8/30｜前置：`done:m7-empty-seat`｜人物：巴特
 
