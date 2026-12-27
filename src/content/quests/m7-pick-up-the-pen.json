@@ -851,7 +851,7 @@
     "d10": {
       "type": "narration",
       "text": "她走到窗邊，跟我說了幾句話。她要出門一趟，去把名冊還了，順便看看灰渡的燈。我說我可以載她，我飛得很慢，中午到得了。她說，好，你先去吃早餐。",
-      "en": "She comes to the window. She wants to take the book of names back to Greyford and see the lamp there. I tell her that I can carry her. I fly slowly, but we will be there by noon. “Good,” she says. “Have your breakfast first.”",
+      "en": "She comes to the window. She wants to take the book of names back to Greyferry and see the lamp there. I tell her that I can carry her. I fly slowly, but we will be there by noon. “Good,” she says. “Have your breakfast first.”",
       "next": "d11"
     },
     "d11": {
