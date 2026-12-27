@@ -1,3 +1,4 @@
+import { helmClip } from '../../battle/worn/headwear.ts';
 import { fitting } from '../../battle/worn/templates.ts';
 /** 美術端與遊戲共用掛點。只在離線試衣間載入原畫與控制面板。 */
 import { adjust, equipped, stepMount, walkingKey, zero, type Layer, type PinFile, type Shift } from '../../battle/worn/placement.ts';
@@ -29,7 +30,7 @@ const save=(blob:Blob,name:string)=>{
   setTimeout(()=>URL.revokeObjectURL(a.href),30000);
 };
 
-function paint(v:View,offset:Shift,only=false){
+function paint(v:View,offset:Shift,only=false,bare=false){
   const {actor,at,mode,id}=v,item=parts[id]!,face=['','front','side','back'][mode]!;
   const c=mode?canvas(size,size):canvas(1200,1024), g=c.getContext('2d')!;
   if(!only){
@@ -42,13 +43,15 @@ function paint(v:View,offset:Shift,only=false){
       g.drawImage(original(actor+face),frame%columns*size+left,Math.floor(frame/columns)*size+top,w,h,left,top,w,h);
     }
   }
+  if(bare)return c;
   const mount=adjust(base(v)!,offset), img=art(v);
   const {width:w,originX,originY,angle}=mount;
   const h=mode?w:w*img.height/img.width;
   g.translate(mount.x,mount.y);g.rotate(angle);g.translate(-w*originX,-h*originY);
-  if(!mode&&item.clip){
+  const clip = mode ? undefined : item.slot==='helm' ? helmClip('actor-'+key(v),mount) : item.clip;
+  if(clip){
     g.beginPath();
-    for(const [x,y] of item.clip)g.lineTo(x*w,y*h);
+    for(const [x,y] of clip)g.lineTo(x*w,y*h);
     g.closePath();g.clip();
   }
   g.drawImage(img,0,0,w,h);
@@ -134,8 +137,10 @@ export function setupTools(stopArmor:()=>void){
     get('chosen').textContent=parts[v.id]!.name+(prior?' · 原版':'');
     get('stance').textContent=names[v.actor]+'　／　'+title(v);
     get('undoPin').disabled=!stack.length;
-    get('mountLabel').textContent=!v.mode&&parts[v.id]!.slot==='weapon'?'握點與劍身':'掛點與外緣';
-    get('rules').textContent=v.mode?'同一面共用校正值，站姿和八格步態保留原來的起伏。大龍行走沿用少年龍。':'只調整目前的裝備、角色與姿勢。行囊會沿用待機的掛點。';
+    const hat=parts[v.id]!.slot==='helm';
+    get('hatProof').hidden=!hat;
+    get('mountLabel').textContent=hat?'額頭與帽沿':!v.mode&&parts[v.id]!.slot==='weapon'?'握點與劍身':'掛點與外緣';
+    get('rules').textContent=hat&&v.mode?'綠點對準額頭，紅點調整帽沿。這個方向的站姿與八格步伐各有頭部位置，微調會套用到這九格。':v.mode?'同一面共用校正值，站姿和八格步態保留原來的起伏。大龍行走沿用少年龍。':'只調整目前的裝備、角色與姿勢。行囊會沿用待機的掛點。';
     press(get('before'),prior);
     for(const update of controls)update();
     if(rebuild)strip();
@@ -254,6 +259,28 @@ export function setupTools(stopArmor:()=>void){
         at:walk?0:Math.max(0,actions(slot).findIndex(action=>actor+'-'+action===k))});
       note('已載入 '+Object.keys(data).length+' 件裝備的掛點。');
     }catch(e){note(e instanceof SyntaxError?'請選擇試衣間匯出的 JSON 檔。':e instanceof Error?e.message:String(e));}
+  };
+  // 以原畫的頭部為中心，保留同一方向的尺度。若以帽子為中心取景，會看不出滑動。
+  get('hatProof').onclick=()=>{
+    stop();
+    const size=166, row=2*size+34;
+    const c=canvas(9*size,row*4), g=c.getContext('2d')!;
+    g.fillStyle='#efe3cb'; g.fillRect(0,0,c.width,c.height);
+    g.font='16px system-ui'; g.fillStyle='#2e4238'; g.textAlign='center';
+    for(let mode=0;mode<=3;mode++){
+      for(let at=0;at<length({...v,mode});at++){
+        const q={...v,mode,at}, x=at*size,y=row*mode, m=base(q)!;
+        const span=mode?88:342;
+        for(const bare of [true,false]){
+          const pic=paint(q,delta(q),false,bare);
+          g.drawImage(pic,m.x-span/2,m.y-span*.46,span,span,x,y+(bare?0:size),size,size);
+          pic.width=0;
+        }
+        g.fillText(labels[mode]+' · '+title(q),x+size/2,y+row-10);
+      }
+    }
+    const filename=v.id+'-'+v.actor+'-hat.png';
+    c.toBlob(b=>{if(b)save(b,filename);});
   };
   get('proof').onclick=()=>{
     stop();

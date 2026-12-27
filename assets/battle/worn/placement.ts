@@ -1,3 +1,5 @@
+import { walkingHead } from '../../map/party/head.ts';
+import { fitHelm } from './headwear.ts';
 import { inherits } from './templates.ts';
 import saved from './pins.ts';
 
@@ -19,7 +21,10 @@ export function stepMount(actor:string, face:string, frame:number, slot:Layer, i
   const side=face==='-side', back=face==='-back', moving=frame>=0;
   const t=frame*Math.PI/4, sway=moving?Math.cos(t):0, drop=moving?Math.sin(t*2)*2:0;
   const at=(x:number,y:number,width:number,angle=0)=>({x,y,width,angle,originX:.5,originY:.5});
-  if(slot==='helm')return at(side?133:128,(moving?41:43)+drop,54,side ? .13 : 0);
+  if(slot==='helm') {
+    const head = walkingHead(actor, face, frame);
+    return head && fitHelm(id, head);
+  }
   if(slot==='weapon')return at(side?111:back?146:90,(back?108:155)+drop,99,back?-.2:side?-1.25:2.65);
   if(slot==='shield')return at(side?128+sway*10:back?123:161,(back?99:124)+drop,68,side?-.18+sway*.12:.04);
   if(slot==='charm')return back?undefined:at(side?148:128,82+drop,19);

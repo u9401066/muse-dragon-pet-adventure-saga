@@ -1,5 +1,6 @@
+import { fitHelm } from '../../assets/battle/worn/headwear.ts';
 import { fitting, inherits, templates } from '../../assets/battle/worn/templates.ts';
-import { adjust, equipped } from '../../assets/battle/worn/placement.ts';
+import { adjust, equipped, type Mount } from '../../assets/battle/worn/placement.ts';
 import { thread } from '../../assets/battle/worn/thread.ts';
 import { gentle } from '../../assets/gentle/mode.ts';
 import { familiar } from '../../assets/gentle/display.ts';
@@ -364,10 +365,9 @@ export function outfitFromPerks(perks: Perks): BattleEquipment {
 }
 
 // 每張姿勢共用 1200 × 1024 畫布。座標量到劍鍔、劍尖、胸針、盾心或頸扣。
-type Mount = { x: number; y: number; width: number; angle: number; originX: number; originY: number };
 // 額心和帽沿在每個姿勢分別量測，不能跟著胸針或龍頸平移。
-function brim(x: number, y: number, angle: number): Mount {
-  return { x, y, angle, width: 216, originX: .5, originY: .64 };
+function brim(x: number, y: number, width: number, angle: number): Mount {
+  return { x, y, angle, width, originX: .5, originY: .5 };
 }
 function knight(x: number, y: number, tx: number, ty: number, cx: number, cy: number, sx: number, sy: number, raised = false) {
   return {
@@ -385,11 +385,11 @@ function neck(x: number, y: number, angle: number, browX: number, browY: number,
   };
 }
 const mounts: Record<string, Partial<Record<Slot | 'scarf', Mount>>> = {
-  'road-3-coat-idle': { ...knight(585,535,933,674,510,357,421,459), helm: brim(474,205,0.14) },
-  'road-3-coat-windup': { ...knight(464,151,87,322,568,401,448,254), helm: brim(575,287,0.36) },
-  'road-3-coat-attack': { ...knight(765,630,1022,866,615,445,691,508), helm: brim(649,319,0.36) },
-  'road-3-coat-guard': { ...knight(438,408,749,289,518,412,743,405,true), helm: brim(513,279,0.24) },
-  'road-3-coat-hurt': { ...knight(610,644,886,838,563,456,504,559), helm: brim(550,319,0.21) },
+  'road-3-coat-idle': { ...knight(585,535,933,674,510,357,421,459), helm: brim(482,208,136,.16) },
+  'road-3-coat-windup': { ...knight(464,151,87,322,568,401,448,254), helm: brim(577,284,124,.29) },
+  'road-3-coat-attack': { ...knight(765,630,1022,866,615,445,691,508), helm: brim(652,320,141,.28) },
+  'road-3-coat-guard': { ...knight(438,408,749,289,518,412,743,405,true), helm: brim(518,279,132,.20) },
+  'road-3-coat-hurt': { ...knight(610,644,886,838,563,456,504,559), helm: brim(548,318,137,.04) },
   'road-3-idle': knight(583,553,916,699,502,371,419,465),
   'road-3-windup': knight(444,157,79,325,560,405,436,258),
   'road-3-attack': knight(746,645,994,871,588,469,675,532),
@@ -400,11 +400,11 @@ const mounts: Record<string, Partial<Record<Slot | 'scarf', Mount>>> = {
   'road-3-helm-attack': knight(765,661,992,892,591,452,662,549),
   'road-3-helm-guard': knight(408,452,743,315,526,438,732,428,true),
   'road-3-helm-hurt': knight(631,664,874,856,535,473,486,565),
-  'sylvie-idle': { ...knight(599,525,1004,666,498,348,410,473), helm: brim(471,205,0.14) },
-  'sylvie-windup': { ...knight(416,171,79,362,580,445,440,248), helm: brim(550,308,0.33) },
-  'sylvie-attack': { ...knight(759,658,994,862,562,464,533,506), helm: brim(606,325,0.33) },
-  'sylvie-guard': { ...knight(395,404,766,262,490,414,742,378,true), helm: brim(489,265,0.21) },
-  'sylvie-hurt': { ...knight(650,653,918,822,535,450,443,565), helm: brim(513,304,0.03) },
+  'sylvie-idle': { ...knight(599,525,1004,666,498,348,410,473), helm: brim(474,214,141,.16) },
+  'sylvie-windup': { ...knight(416,171,79,362,580,445,440,248), helm: brim(555,310,129,.29) },
+  'sylvie-attack': { ...knight(759,658,994,862,562,464,533,506), helm: brim(608,328,141,.28) },
+  'sylvie-guard': { ...knight(395,404,766,262,490,414,742,378,true), helm: brim(490,268,138,.24) },
+  'sylvie-hurt': { ...knight(650,653,918,822,535,450,443,565), helm: brim(505,308,148,-.035) },
   'dragon-idle': neck(548,640,.04,649,350,0.25),
   'dragon-breath': neck(596,714,.20,814,442,-0.13),
   'dragon-hurt': neck(554,740,-.06,807,542,0.92),
@@ -453,6 +453,7 @@ export function baseMount(key: string, item: Worn): Mount | undefined {
   if (bodyPiece(item)) return undefined;
   const slot = (inherits(item.id) ?? item.id) === 'guard-scarf' ? 'scarf' : item.slot;
   const mount = mounts[key]?.[slot];
+  if (mount && slot === 'helm') return fitHelm(item.id, mount);
   if (!mount || slot !== 'weapon') return mount;
   // 商品圖上劍身朝右上方，旋轉後讓劍鍔到劍尖對準底圖。
   const [gx, gy, tx, ty] = bladeOf(item.id) ?? [145, 361, 476, 32];

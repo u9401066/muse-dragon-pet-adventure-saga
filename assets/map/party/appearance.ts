@@ -71,7 +71,7 @@ export async function compose({stage, look, gear: equipped}: Dress, read = loadI
     if (!original) return;
     const m = adjust(original, fitting(pins, id, walkingKey(actor, face)));
     g.save(); g.translate(m.x,m.y); g.rotate(m.angle);
-    g.drawImage(img,-m.width/2,-m.width/2,m.width,m.width); g.restore();
+    g.drawImage(img,-m.width*m.originX,-m.width*m.originY,m.width,m.width); g.restore();
   };
   const result: Company = {stage, knight: {} as SetOfViews, pet: {} as SetOfViews};
   for (const [index,face] of views.entries()) {

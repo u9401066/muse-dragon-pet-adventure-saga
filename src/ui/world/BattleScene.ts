@@ -23,6 +23,7 @@ import { spell, warmSpells } from '../../../assets/battle/spells/paint.ts';
 import { chainLight } from '../../../assets/battle/trials/light.ts';
 import { stream } from '../../../assets/battle/stream.ts';
 import { armorFor, type Armor } from '../../../assets/battle/worn/armor/atlas.ts';
+import { helmClip } from '../../../assets/battle/worn/headwear.ts';
 import { fitBattle, thread } from '../../../assets/battle/worn/thread.ts';
 import { finish, reflects } from '../../../assets/battle/worn/surface.ts';
 
@@ -49,6 +50,7 @@ export class BattleScene extends Phaser.Scene {
   private ward: Ward | null = null;
   private crest: Phaser.GameObjects.Image | undefined;
   private aura: Phaser.Tweens.Tween | null = null;
+  private helmPose = '';
   private layers = new Map<string, Phaser.GameObjects.Image>();
   private wearing = new Map<string, Worn>();
   private poseTimers = new Map<Actor, Phaser.Time.TimerEvent>();
@@ -140,6 +142,7 @@ export class BattleScene extends Phaser.Scene {
   /** 選到裝備才讀圖。離場時丟棄未完成的載入，跨場沿用 Phaser 的材質快取。 */
   equip(items: readonly Worn[]): void {
     const gen = this.generation;
+    this.helmPose = '';
     this.wearing = new Map(items.map((item) => [item.id, item]));
     void this.changeSuit(suitOf(items), this.wearing);
     this.fabric = Object.fromEntries(items.filter(i => thread[i.id]).map(i => [i.slot,i.id]));
@@ -252,6 +255,25 @@ export class BattleScene extends Phaser.Scene {
       const actor = DRAGON_SLOTS.includes(slot) ? this.dragon : this.sylvie;
       const img = actor.img, mount = mountOf(img.texture.key, item);
       if (!mount) { layer.setVisible(false); continue; }
+      if (slot === 'helm' && this.helmPose !== img.texture.key) {
+        this.helmPose = img.texture.key;
+        // 只在首次舉劍時裁一張 128 像素的小圖，換姿勢後直接切換快取。
+        const key = 'gear-' + id, pose = img.texture.key;
+        const target = pose.endsWith('-windup') ? key + '-' + pose : key;
+        if (!this.textures.exists(target)) {
+          const clip = helmClip(pose, mount);
+          const source = this.textures.get(key).getSourceImage() as CanvasImageSource;
+          this.textures.addCanvas(target, canvas(128, 128, 1, ({ g }) => {
+            if (clip) {
+              g.beginPath();
+              for (const [x, y] of clip) g.lineTo(x * 128, y * 128);
+              g.closePath(); g.clip();
+            }
+            g.drawImage(source, 0, 0);
+          }));
+        }
+        if (target !== layer.texture.key) layer.setTexture(target);
+      }
       if (!this.quiet && (slot === 'weapon' || slot === 'shield') && reflects(id)) {
         const lit = img.texture.key.endsWith(slot === 'weapon' ? '-attack' : '-guard');
         const target = 'gear-' + id + (lit ? '-lit' : '');
