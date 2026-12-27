@@ -1,0 +1,1162 @@
+{
+ "questId": "q7-eleven-bowls",
+ "title": "借一個碗有十一種說法",
+ "grade": 7,
+ "curriculum": [
+  "社 地Ad-IV-3",
+  "國 Cb-IV-1",
+  "英 Ac-IV-3"
+ ],
+ "thread": "daily",
+ "remark": {
+  "title": "車輪餅也叫紅豆餅",
+  "kind": "word",
+  "text": "有一種圓圓厚厚的餅，兩片餅皮中間夾著紅豆泥或奶油，剛烤好很燙。在臺灣，有人叫它車輪餅，因為長得像車輪；有人叫它紅豆餅，就算裡面包的是奶油，也還是這樣叫。臺語叫「管仔粿」，也有人說「車輪粿」。同一個攤子前面，兩個人可能說不一樣的名字，老闆都聽得懂。到別的縣市去玩，可以問問看當地人怎麼說，說不定又多學到一個。",
+  "sketch": [
+   "圓圓像車輪",
+   "紅豆或奶油",
+   "管仔粿",
+   "問老闆怎麼說"
+  ],
+  "sources": [
+   "https://sutian.moe.edu.tw/zh-hant/su/13806/",
+   "https://city.gvm.com.tw/article/129254"
+  ]
+ },
+ "status": "published",
+ "zone": "tower-square",
+ "giver": "perle7",
+ "note": "有人要借箍仔，有人要 bowl，裴兒跑了一個下午，拿來的沒有一樣是對的。全國的人第一次住在一起，連碗都借不到。",
+ "needs": [
+  "done:m7-empty-seat"
+ ],
+ "cast": {
+  "perle": "裴兒",
+  "rose": "蘿絲",
+  "gray": "箍桶的葛萊",
+  "sea-aunt": "海民阿姨",
+  "hand-granny": "山上的阿嬤",
+  "noodle-uncle": "灰渡的大叔",
+  "flour-aunt": "北倉鎮的太太",
+  "miner": "老礦工",
+  "quill-harpy-blank": "羽筆鷹女",
+  "quill-harpy-restored": "羽筆鷹女",
+  "dragon": "小龍"
+ },
+ "solo": true,
+ "beats": [
+  {
+   "object": "perle7",
+   "at": "a01",
+   "until": "b01",
+   "objective": "八月二十九日下午，裴兒抱著一大堆東西坐在教室門口，快要哭出來了。去問問她"
+  },
+  {
+   "object": "soup-line",
+   "at": "b01",
+   "until": "c01",
+   "objective": "帶著裴兒，到煮湯的地方把來借東西的人一個一個重新問過"
+  },
+  {
+   "object": "say-wall",
+   "at": "c01",
+   "until": "d01",
+   "objective": "塔門邊有一面矮牆，每個人都會經過。把碗的說法寫上去"
+  },
+  {
+   "object": "say-wall",
+   "at": "d01",
+   "until": "e01",
+   "objective": "第二天一早，去把牆上你寫的那七個字擦掉"
+  },
+  {
+   "object": "soup-line",
+   "at": "e01",
+   "until": "f01",
+   "objective": "快中午了，牆寫好以後第一次分東西。到蘿絲旁邊看看，牆有沒有用"
+  },
+  {
+   "object": "say-wall",
+   "at": "f01",
+   "until": "g01",
+   "objective": "八月三十一日，天剛亮，裴兒跑來叫你，她說牆上的字全部不見了"
+  },
+  {
+   "object": "say-wall",
+   "at": "g01",
+   "objective": "牆前面排了好長的隊，都是想來寫字的人。蘿絲問你，以後怎麼辦"
+  }
+ ],
+ "adds": [
+  {
+   "id": "say-wall",
+   "kind": "clue",
+   "sprite": "noticeboard",
+   "name": "「怎麼說」的牆",
+   "at": [
+    8,
+    9
+   ],
+   "talk": [
+    "塔門邊的矮牆上，最中間畫著一個碗。旁邊一圈都是字，有大有小，有的寫反了。"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "object": "say-wall",
+   "ending": "open-chalk",
+   "talk": [
+    "牆已經寫到轉角去了。碗的旁邊是「拖鞋」，有十四種說法，再過去是「快一點」，有九種，其中一種只是用力拍兩下手。粉筆放在地上的盒子裡，誰都可以拿。"
+   ]
+  },
+  {
+   "object": "say-wall",
+   "ending": "teach-one",
+   "talk": [
+    "每一個字旁邊都有兩個名字，一個是來寫的人，一個是跟他學的人。「手窩」旁邊的名字最多，寫到最底下，蹲著才看得到。"
+   ]
+  },
+  {
+   "object": "soup-line",
+   "talk": [
+    "「請問有沒有箍仔？」排隊的小孩問。後面的人說，不是，要說船肚。蘿絲拿勺子敲敲鍋邊：「說什麼都可以，先拿好，會燙。」"
+   ]
+  },
+  {
+   "object": "perle7",
+   "talk": [
+    "「我會說十一種碗。我會說十一種碗。」裴兒說，「我哥哥只會說四種，他說他每天練一種。」"
+   ]
+  }
+ ],
+ "nodes": {
+  "a01": {
+   "type": "narration",
+   "text": "八月二十九日，洗完中午的碗，大人都去搭最後幾頂棚子了。學堂的門口坐著裴兒，旁邊堆著一座小山：一圈鐵的桶箍、半袋麵粉、一顆皮球、一盞礦燈，還有一個空的墨水瓶。她兩隻手托著臉，看著那座小山，嘴巴扁扁的。",
+   "en": "On the afternoon of August twenty-ninth, Perle sits at the school door next to a strange pile. There's an iron ring, half a bag of flour, a ball, a lamp, and an empty ink bottle.",
+   "listen": "pile",
+   "next": "a02"
+  },
+  "a02": {
+   "type": "line",
+   "speaker": "perle",
+   "text": "都不對。都不對。我跑了一個下午，每一樣都不對。",
+   "en": "They're all wrong. They're all wrong. I ran all afternoon, and everything is wrong.",
+   "listen": "wrong",
+   "next": "a03"
+  },
+  "a03": {
+   "type": "line",
+   "speaker": "dragon",
+   "text": "這個是球！球沒有不對！",
+   "en": "That's a ball! A ball is never wrong!",
+   "listen": "ball",
+   "next": "a04"
+  },
+  "a04": {
+   "type": "line",
+   "speaker": "perle",
+   "text": "蘿絲說，沒有帶碗的人，可以來借。她說，裴兒，妳去問他們要什麼，拿給他們。有一個叔叔要借箍仔。箍仔就是桶子外面那一圈啊。我借來了，好重喔，他說不是。",
+   "en": "Rose told me to lend things to people who have no bowl. A man asked me for a \"hoopy.\" So I brought him the ring from a barrel. It was so heavy, and he said no.",
+   "listen": "lend",
+   "next": "a05"
+  },
+  "a05": {
+   "type": "line",
+   "speaker": "perle",
+   "text": "還有一個阿姨說 bowl。我去找球，她說不是。我問她兩次，她說 bowl，bowl。我就拿一顆大一點的。",
+   "en": "And a lady said \"bowl.\" I thought she meant a ball. She said no. I asked again, and she said \"bowl\" again. So I got her a bigger ball.",
+   "listen": "bigger",
+   "next": "a06"
+  },
+  "a06": {
+   "type": "choice",
+   "prompt": "裴兒把皮球放在膝蓋上，滾過來，滾過去。",
+   "options": [
+    {
+     "text": "「我幫妳去問，我一定問得清楚。」",
+     "next": "a07"
+    },
+    {
+     "text": "「妳有沒有請他們比給妳看？」",
+     "next": "a08"
+    }
+   ]
+  },
+  "a07": {
+   "type": "narration",
+   "text": "你說得很有把握，接過那盞礦燈，去找說要借「燈盞」的老礦工。他搖頭。你換了一盞比較亮的，他還是搖頭。你又去借了一盞新的，連油都裝滿了。他看著那三盞燈，很有禮貌地問，請問我是要去哪裡嗎？",
+   "en": "You take the lamp to the old miner who asked for a \"lampdish.\" He shakes his head, so you bring a brighter one, and then a new one. He looks at the three lamps. \"Am I going somewhere?\" he asks.",
+   "listen": "going",
+   "next": "a10"
+  },
+  "a08": {
+   "type": "line",
+   "speaker": "perle",
+   "text": "比給我看？……我沒有。我沒有。我只有問兩次。",
+   "en": "Show me? I didn't. I didn't. I only asked twice.",
+   "listen": "show",
+   "next": "a09"
+  },
+  "a09": {
+   "type": "narration",
+   "text": "你們就先去找說要借「燈盞」的那位老礦工，請他用比的。他想了想，兩隻手的手心朝上，合在一起，湊到嘴邊，吹了一口氣，然後做了一個喝湯的樣子，還發出聲音。裴兒看看他，又看看懷裡那盞礦燈。",
+   "en": "So you find the old miner and ask him to show you with his hands. He makes a cup with his palms, blows on it, and pretends to drink. Perle looks at the lamp in her arms.",
+   "listen": "blows",
+   "next": "a10"
+  },
+  "a10": {
+   "type": "line",
+   "speaker": "miner",
+   "text": "吃飯的燈盞啊。以前礦坑裡什麼都沒有，燈油燒完了，那個盤子洗一洗，就拿來喝粥。後來有真的了，我們還是這樣叫。我阿公叫，我爸爸叫，我也叫。",
+   "en": "A lampdish, for eating! In the old days we had nothing down in the mine, so we washed the oil dish and ate from it. My grandpa called it that, and so do I.",
+   "listen": "i",
+   "next": "a11"
+  },
+  "a11": {
+   "type": "line",
+   "speaker": "dragon",
+   "text": "是碗！他要的是碗！",
+   "en": "It's a bowl! He wants a bowl!",
+   "listen": "bowl",
+   "next": "a12"
+  },
+  "a12": {
+   "type": "narration",
+   "text": "裴兒慢慢轉頭，看著那座小山。桶箍、麵粉、皮球、礦燈、墨水瓶。你也看著它。你們兩個同時想到同一件事，她站起來得太快，皮球從膝蓋上滾下去，一路滾到臺階底下。",
+   "en": "Perle turns to the pile. The ring, the flour, the ball, the ink bottle... You both think of the same thing at the same time.",
+   "listen": "time",
+   "next": "a13"
+  },
+  "a13": {
+   "type": "line",
+   "speaker": "perle",
+   "text": "他們要的，全部都是碗嗎？全部都是碗嗎？",
+   "en": "Did they all want a bowl? Did they all want a bowl?",
+   "listen": "all",
+   "next": "b01"
+  },
+  "b01": {
+   "type": "line",
+   "speaker": "rose",
+   "text": "終於！我站在這裡一個下午，後面排了四十幾個人，我問他們要不要碗，他們說不要，要這個，要那個。我以為大家都不餓！",
+   "en": "At last! I asked forty people if they needed a bowl. They all said no, they needed this or that. I thought nobody was hungry!",
+   "listen": "hungry",
+   "next": "b02"
+  },
+  "b02": {
+   "type": "narration",
+   "text": "蘿絲從旅店借來的碗，一共兩百個，整整齊齊疊在桌上，一個也沒有借出去。你拿紙，裴兒拿她的紅蠟筆。你們說好了，她負責看手，你負責聽嘴巴，還要多問一句：借去裝什麼？",
+   "en": "Rose has two hundred bowls on the table, and not one is gone. You get some paper, and Perle takes out her red crayon. She'll watch their hands, and you'll listen.",
+   "listen": "crayon",
+   "next": "b03"
+  },
+  "b03": {
+   "type": "line",
+   "speaker": "gray",
+   "text": "妹妹，又是妳啊。那個桶箍我幫妳放回去了。",
+   "en": "You again, little one! I put that iron ring back for you.",
+   "listen": "ring",
+   "next": "b04"
+  },
+  "b04": {
+   "type": "line",
+   "speaker": "perle",
+   "text": "請你再說一次，慢一點，手也要說。",
+   "en": "Please say it again, slowly, and say it with your hands, too.",
+   "listen": "slowly",
+   "next": "b05"
+  },
+  "b05": {
+   "type": "narration",
+   "text": "葛萊以前是晚梨村箍桶子的，手很大，少一顆牙。他慢慢地說，箍，仔。兩隻手在胸前圍成一個圈，再往上一端。他們村子的碗是用木片拼起來的，外面箍一圈藤，才不會漏。",
+   "en": "Gray made barrels in his village. He draws a circle in the air and lifts it to his mouth. Their bowls are made of thin pieces of wood, with a ring around them.",
+   "listen": "ring",
+   "next": "b06"
+  },
+  "b06": {
+   "type": "passage",
+   "title": "裴兒和你的借碗簿",
+   "hand": "page",
+   "text": "（裴兒畫手，你寫字。一共問了十二個地方。）\n\n晚梨村：說「箍仔」。兩手圍一個圈。裝粥。\n海民：說 “bowl”。手心凹起來。裝粥。她說，不是 ball，嘴巴要圓，後面要拖長一點。\n山上：說「手窩」。兩手捧在一起。裝水，也裝粥。\n七井礦場：說「燈盞」。裝粥。\n書塔的學徒：說「墨池」。裝湯。他說他們抄書抄到忘記吃飯，常常把筆伸進湯裡。喝完嘴巴黑黑的，不用問就知道是哪一間的人。\n三燈港：說「船肚」。用手摸自己的肚子，再往上一端。裝魚湯。他要大的，他說小的叫舢板。\n牧場：說「牛鼻子」。裝牛奶。他說小牛喝奶的時候，整個鼻子都會塞進去，剛剛好。\n騎士校場：說「半盔」。裝什麼都可以。他本來要借頭盔，我告訴他頭盔也有人拿去喝粥，他就說，對，就是那個。\n玻璃匠村：說「泡泡」。捏著手指輕輕拿。裝粥。他說拿泡泡不可以跑。\n長明城：說「碗」。裝粥。他覺得我問這個很奇怪，問我是不是生病了。\n灰渡：說「斗碗」。兩手端著，先吹三下。裝麵湯。他一直說要有腳的那一種，我問他碗為什麼會有腳，他說不然它怎麼站。\n北倉鎮：說「半升」。右手放平，在空中刮過去。裝麵粉，說晚上要還給隔壁，不可以多，也不可以少。蘿絲拿一個碗給她看，她說這個也可以裝，可是裝了也不知道有多少。\n\n（裴兒寫的）除了北倉鎮那個阿姨，大家的手都有往嘴巴去。\n（裴兒寫的）我拿麵粉給她的時候，她有說謝謝。她只是問我，怎麼沒有裝在半升裡面。",
+   "glossary": [
+    {
+     "word": "箍",
+     "meaning": "用一圈東西把別的東西緊緊圍住。"
+    }
+   ],
+   "questions": [
+    {
+     "id": "q7-eleven-bowls-b06-1",
+     "level": "infer",
+     "prompt": "十二個說法裡面，哪一個最可能不是在說「吃飯喝湯用的碗」？簿子裡最有力的根據是什麼？",
+     "choices": [
+      "「半升」，因為她的手是刮平，不是端起來喝",
+      "「半盔」，因為他一開始要借的是頭盔",
+      "「墨池」，因為學徒會把筆伸進去沾墨水",
+      "「手窩」，因為阿嬤還拿它來裝要喝的水"
+     ],
+     "answer": 0,
+     "explanation": "其他人的手都往嘴邊去，裝的是粥、湯、水、牛奶。北倉鎮的太太做的是刮平的動作，裝麵粉，還說不能多也不能少，像在量東西。"
+    },
+    {
+     "id": "q7-eleven-bowls-b06-2",
+     "level": "infer",
+     "prompt": "海民阿姨特別說「不是 ball，嘴巴要圓，後面要拖長一點」。她為什麼要這樣教？",
+     "choices": [
+      "她覺得裴兒的紅蠟筆畫得不夠圓，要她再畫",
+      "她要裝很多粥，所以要借一個比較長的碗",
+      "裴兒把兩個聽起來很像的字，聽成了一個字",
+      "她在教大家玩球的時候，嘴巴不要張太大"
+     ],
+     "answer": 2,
+     "explanation": "裴兒聽到 bowl，去拿了一顆皮球 ball，又換一顆更大的。阿姨發現她把兩個字弄混了，才仔細說嘴巴的形狀和長短。"
+    },
+    {
+     "id": "q7-eleven-bowls-b06-3",
+     "level": "interpret",
+     "prompt": "裴兒最後寫「大家的手都有往嘴巴去」。跟前面你記下來的字比起來，她這一句特別有用，為什麼？",
+     "choices": [
+      "她畫手畫得很像，比你寫的字好看又好懂",
+      "字聽起來都不一樣，她找到動作裡相同的地方",
+      "她寫得比較短，借碗的人不用等那麼久",
+      "她記下每一個人裝了什麼，你沒有寫下來"
+     ],
+     "answer": 1,
+     "explanation": "只看字，十二個都不一樣，看不出是同一件東西。她注意到動作一樣，才知道大家要的都是碗，也看出誰不一樣。裝什麼是你寫的，不是她寫的。"
+    }
+   ],
+   "next": "b07"
+  },
+  "b07": {
+   "type": "narration",
+   "text": "十二個說法，扣掉北倉鎮那個奇怪的，十一個都是碗。蘿絲把碗一個一個遞出去，兩百個，不到半個鐘頭就借光了。老礦工端著他的燈盞走過來，喝了一口，對裴兒舉起來，像在點燈。",
+   "en": "Eleven of the twelve words mean the same thing. In half an hour, all two hundred bowls are gone. The old miner lifts his lampdish to Perle as if he were lighting it.",
+   "listen": "thing",
+   "next": "b08"
+  },
+  "b08": {
+   "type": "line",
+   "speaker": "rose",
+   "text": "明天還有新來的，後天也是。總不能每次都叫裴兒跑。你們寫一張大的，貼在那邊牆上，讓大家自己看。",
+   "en": "More people will come tomorrow. Perle can't run every time. Make one big list and put it on the wall.",
+   "listen": "list",
+   "next": "c01"
+  },
+  "c01": {
+   "type": "narration",
+   "text": "牆刷得白白的，粉筆是賽勒斯的學徒給的。裴兒在正中間畫了一個碗，畫得很大，還冒著煙。你在上面寫標題。你想，這個很重要，要寫得清清楚楚，讓人一看就懂。你寫了七個大字：碗的正確說法：碗。",
+   "en": "Perle draws a large bowl in the middle of the white wall, with steam coming out of it. You write the title. \"The right word for bowl,\" you write, \"is bowl.\"",
+   "listen": "steam",
+   "next": "c02"
+  },
+  "c02": {
+   "type": "narration",
+   "text": "其他的十個，你寫在下面，用比較小的字，每一個後面都加了一個箭頭，指著「碗」。這樣一眼就看得懂。你退後兩步，看看有沒有寫歪。小龍也退後兩步，踩到人家的腳。你們去吃飯的時候，天還沒有黑。",
+   "en": "You write the other ten words below in small letters, and an arrow goes from each one to \"bowl.\" It looks very neat.",
+   "listen": "neat",
+   "next": "c03"
+  },
+  "c03": {
+   "type": "narration",
+   "text": "五點多分粥的時候，隊伍好安靜。輪到葛萊，他看看牆，再看看蘿絲，小聲地說，碗。輪到老礦工，他說，碗。說完他把帽子拉低一點。一個接一個，都說，碗，碗，碗。沒有一個說錯，順得不得了。",
+   "en": "That evening the line is very quiet. \"Bowl,\" says Gray, and he looks at the wall. \"Bowl,\" says the old miner, and he pulls his hat down. Nobody says it wrong.",
+   "listen": "wrong",
+   "next": "c04"
+  },
+  "c04": {
+   "type": "line",
+   "speaker": "dragon",
+   "text": "今天好快喔。",
+   "en": "It's so fast today.",
+   "listen": "fast",
+   "next": "c05"
+  },
+  "c05": {
+   "type": "choice",
+   "prompt": "蘿絲沒有接話，她一邊盛，一邊往隊伍後面看。你呢？",
+   "options": [
+    {
+     "text": "覺得很高興，大家都學會了",
+     "next": "c06"
+    },
+    {
+     "text": "覺得哪裡怪怪的",
+     "next": "c07"
+    }
+   ]
+  },
+  "c06": {
+   "type": "narration",
+   "text": "你高高興興地數，一百六十個，一百七十個，桌上還剩一個碗。蘿絲把它拿起來，擦了擦，又放下去。裴兒拉拉你的袖子，拉了兩次，說了一句話，也說了兩次。",
+   "en": "You count the bowls happily. There's one left on the table. Then Perle pulls at your sleeve twice.",
+   "listen": "left",
+   "next": "c08"
+  },
+  "c07": {
+   "type": "narration",
+   "text": "你說不出來怪在哪裡。快，也沒有人吵架，桌上只剩一個碗。你看著那一個碗，忽然想起來，今天沒有聽到葛萊的笑聲，他平常說話都會先笑。裴兒拉拉你的袖子，拉了兩次。",
+   "en": "You can't say what's wrong. There's one bowl left on the table. And today, for the first time, you haven't heard Gray laugh.",
+   "listen": "laugh",
+   "next": "c08"
+  },
+  "c08": {
+   "type": "line",
+   "speaker": "perle",
+   "text": "手窩阿嬤沒有來。手窩阿嬤沒有來。",
+   "en": "The handcup granny didn't come. The handcup granny didn't come.",
+   "listen": "handcup",
+   "next": "c09"
+  },
+  "c09": {
+   "type": "narration",
+   "text": "你們拿著那個碗，在井邊找到她。阿嬤坐在井旁的石頭上，兩隻手捧著水，慢慢喝。水從指縫漏下去，裙子溼了一塊。她看到碗，先看看牆那邊，才開口，說得很慢，像在背書。",
+   "en": "You find her sitting by the well, drinking water from her hands. It runs through her fingers. When she sees the bowl, she looks toward the wall first.",
+   "listen": "fingers",
+   "next": "c10"
+  },
+  "c10": {
+   "type": "line",
+   "speaker": "hand-granny",
+   "text": "這個……叫做碗。對不對？我會說了。我練習好了，明天就去排。",
+   "en": "This is... a bowl. Is that right? I can say it now. I've practiced, so I'll come tomorrow.",
+   "listen": "right",
+   "next": "c11"
+  },
+  "c11": {
+   "type": "line",
+   "speaker": "perle",
+   "text": "妳不是說手窩嗎？妳不是說手窩嗎？",
+   "en": "But you say handcup! You say handcup!",
+   "listen": "handcup",
+   "next": "c12"
+  },
+  "c12": {
+   "type": "line",
+   "speaker": "hand-granny",
+   "text": "牆上寫了，那個不對。……我活到七十六歲，今天才知道我媽媽教錯了。沒有關係，她也沒有念過書。",
+   "en": "The wall says that's wrong. I'm seventy-six, and only today I learned that my mother taught me wrong. It's all right. She never went to school.",
+   "listen": "wrong",
+   "next": "c13"
+  },
+  "c13": {
+   "type": "narration",
+   "text": "你站在那裡，手上那個碗變得好重。那七個大字是你寫的，箭頭也是你畫的，畫得很直。阿嬤把手在裙子上擦乾，接過碗，跟你說謝謝。她還誇你，字很漂亮。",
+   "en": "The bowl in your hands feels very heavy. You wrote those words, and you drew those arrows. She dries her hands and thanks you. \"Your writing is beautiful,\" she says.",
+   "listen": "arrows",
+   "next": "c14"
+  },
+  "c14": {
+   "type": "choice",
+   "prompt": "你要怎麼跟她說？",
+   "options": [
+    {
+     "text": "「您媽媽沒有教錯。是我寫錯了。」",
+     "next": "c15"
+    },
+    {
+     "text": "「阿嬤，您再教我說一次，好不好？」",
+     "next": "c17"
+    }
+   ]
+  },
+  "c15": {
+   "type": "line",
+   "speaker": "hand-granny",
+   "text": "你們念書的人，也會寫錯？",
+   "en": "Can people who go to school be wrong, too?",
+   "listen": "wrong",
+   "next": "c16"
+  },
+  "c16": {
+   "type": "line",
+   "speaker": "dragon",
+   "text": "會！他常常！我可以說很多個給妳聽！",
+   "en": "Yes! All the time! I can tell you lots of them!",
+   "listen": "time",
+   "next": "c18"
+  },
+  "c17": {
+   "type": "line",
+   "speaker": "hand-granny",
+   "text": "這個不用教啊，伸出來就是了。手，窩。……我們村子在很高的地方，以前有十幾戶。現在會這樣說的，剩我一個。沒有人聽得懂，我就很久沒有說了。",
+   "en": "There's nothing to teach. Just hold out your hands. Hand... cup. There were many of us in my village once. Now I'm the last one who says it.",
+   "listen": "last",
+   "next": "c18"
+  },
+  "c18": {
+   "type": "narration",
+   "text": "她把你的手拉過去，兩隻手擺好，手指併攏，邊邊靠在一起，中間凹下去。她舀了一點井邊燒過放涼的水，倒在你手心裡。一滴也沒有漏。她說，你看，不管走到哪裡，都不用借。",
+   "en": "She puts your two hands together and closes the fingers. Then she pours in some water. Not a drop gets out. \"You see?\" she says. \"Wherever you go, you never have to borrow one.\"",
+   "listen": "drop",
+   "next": "c19"
+  },
+  "c19": {
+   "type": "tale",
+   "title": "山上的阿嬤說給你們聽",
+   "text": "阿嬤把腳伸直，看著西邊的山。她說，她的村子在那座山後面，再後面一座，要走三天。\n村子裡沒有泥，泥都在山下。沒有泥就沒有陶，樹又長得慢，砍一棵要等三十年，誰也不敢拿來做碗。所以他們喝水用手，喝湯也用手。湯煮好了，先放在石頭的凹洞裡，等它不燙，大家圍過來，一人捧一捧。\n「那不會漏嗎？」裴兒問。「那不會漏嗎？」\n「會啊。所以要坐近一點。」阿嬤說，「我漏的，掉在你手上，你漏的，掉在他手上。一圈坐滿了，就不會掉到地上。」\n小龍看看自己的爪子，把五根指頭併起來，併得很緊，中間還是看得到地板。\n阿嬤說，小孩長到三歲，就要學手窩。學會那一天，全家的人都把水倒一點在他手裡，倒滿了，他要自己走一圈，走到最老的那個人前面，請他喝。她那一年走到一半，看到一隻蝴蝶，水全部倒在她阿公的腳上。她阿公說，好涼，再來一次。\n後來山下的路通了，有人揹碗上來賣，白的，邊上有藍線，大家都說好用。真的很好用。年輕的人跟著路走下去，一戶一戶，走到最後，剩下五個老人圍著石頭。再後來，剩三個。\n「去年冬天，剩我和我妹妹。兩個人坐不成一圈，我們就面對面坐。」\n她講到這裡，停下來，把裙子上的水擰一擰。\n「我今年是自己走下來的。走了三天，進了城，煮湯的那個太太問我要什麼，我一急，就說了手窩。說出來，自己嚇一跳。」\n裴兒往她那邊挪了一點。你也挪了一點。小龍早就坐在那裡了，牠伸出爪子，要大家把水倒進來。結果從頭到尾，只有牠的腳是溼的。",
+   "glossary": [
+    {
+     "word": "擰",
+     "meaning": "兩隻手往相反的方向用力轉，把水擠出來。"
+    }
+   ],
+   "next": "d01"
+  },
+  "d01": {
+   "type": "narration",
+   "text": "八月三十日，天還沒有全亮，你就提著水桶去了。你先擦標題，再擦箭頭，擦得牆上一大片灰灰的。裴兒畫的那個碗你沒有擦。你在碗的上面重新寫，想了很久，只寫了三個字：怎麼說。",
+   "en": "At dawn on August thirtieth, you wash away the title and the arrows. You leave Perle's bowl in the middle. Above it you write only three words. \"How we say it.\"",
+   "listen": "say",
+   "next": "d02"
+  },
+  "d02": {
+   "type": "narration",
+   "text": "然後你去請人。葛萊自己寫了箍仔，寫得像兩個桶子。老礦工不識字，他說你替我寫，我站在旁邊看。海民阿姨寫了四個彎彎的字母，還在旁邊畫一張嘴巴。每一個都一樣大，圍著中間的碗，繞成一圈。",
+   "en": "Then you invite people to come. Gray writes his word himself. The miner can't write, so he stands next to you and watches. All the words are the same size, in a ring around the bowl.",
+   "listen": "people",
+   "next": "d03"
+  },
+  "d03": {
+   "type": "line",
+   "speaker": "sea-aunt",
+   "text": "這裡要畫一個圓圈，這個是嘴巴。好了，以後不會再有人拿球給我了。",
+   "en": "And you put a circle here, for the mouth. Good. Now nobody brings me a ball.",
+   "listen": "circle",
+   "next": "d04"
+  },
+  "d04": {
+   "type": "narration",
+   "text": "寫到第十個，隊伍停住了。最後面吵了起來，一個是灰渡的大叔，一個是北倉鎮的太太，兩個人都捲著袖子。他們從昨天下午就在吵了，吵到晚上，各自回去睡覺，今天早上一看到對方，又接著昨天那一句吵下去。",
+   "en": "At the tenth word, there's a noise at the back. A man from Greyford and a woman from the North Store have been arguing since yesterday.",
+   "listen": "arguing",
+   "next": "d05"
+  },
+  "d05": {
+   "type": "line",
+   "speaker": "noodle-uncle",
+   "text": "就是斗碗！大大的，深深的，端起來沉沉的！我爸爸賣麵賣了三十年，我會不知道？",
+   "en": "It's a noodle bowl! It's big and deep and heavy! My father sold noodles for thirty years, and I should know!",
+   "listen": "heavy",
+   "next": "d06"
+  },
+  "d06": {
+   "type": "line",
+   "speaker": "flour-aunt",
+   "text": "那個就是半升！邊邊是直的，木頭的，深深的！你們灰渡的人亂叫，叫了三十年也是亂叫！",
+   "en": "That's a half-measure! It's wooden and deep, with straight sides! You've used the wrong word for thirty years!",
+   "listen": "straight",
+   "next": "d07"
+  },
+  "d07": {
+   "type": "line",
+   "speaker": "dragon",
+   "text": "他們說的是同一個東西嗎？",
+   "en": "Are they talking about the same thing?",
+   "listen": "same",
+   "next": "d08"
+  },
+  "d08": {
+   "type": "line",
+   "speaker": "rose",
+   "text": "他們說是。昨天有人只拿得出一個木頭的，他們兩個都說，對，差不多就是這個，叫錯的是他。",
+   "en": "They say so. Yesterday somebody showed them a wooden one. \"Yes, more or less like that,\" they both said, \"but the other one has the wrong name.\"",
+   "listen": "name",
+   "next": "d09"
+  },
+  "d09": {
+   "type": "choice",
+   "prompt": "兩個人都要你把他的字寫上牆，把對方的擦掉。",
+   "options": [
+    {
+     "text": "「逃難只能帶一樣東西。你們兩個，都沒有帶來嗎？」",
+     "next": "d10"
+    },
+    {
+     "text": "「請你們兩個分開，一個人在牆的一邊，畫給我看。」",
+     "next": "d13"
+    }
+   ]
+  },
+  "d10": {
+   "type": "line",
+   "speaker": "noodle-uncle",
+   "text": "我帶了我太太的梳子。誰會帶斗碗？",
+   "en": "I brought my wife's comb. Who would bring a noodle bowl?",
+   "listen": "noodle",
+   "next": "d11"
+  },
+  "d11": {
+   "type": "line",
+   "speaker": "flour-aunt",
+   "text": "我也沒有帶。我帶了種子。",
+   "en": "I didn't bring mine either. I brought seeds.",
+   "listen": "seeds",
+   "next": "d12"
+  },
+  "d12": {
+   "type": "narration",
+   "text": "所以從昨天吵到今天，兩個人說的東西，誰也沒有看見。你請他們分開站，一個在牆的左邊，一個在牆的右邊，不准講話，把自己說的那一個畫下來，旁邊再寫幾句話，寫什麼時候用，怎麼用。",
+   "en": "So they've been fighting for a whole day about two things that nobody can see. You ask them to stand at two ends of the wall and draw what they mean, without talking.",
+   "listen": "see",
+   "next": "d14"
+  },
+  "d13": {
+   "type": "narration",
+   "text": "他們兩個站在牆的兩頭，背對背，不准講話，各拿一枝粉筆。大叔畫得很快，太太畫得很慢，畫完還用手掌去量了一下直不直。你請他們在旁邊寫幾句話，寫什麼時候用，怎麼用。寫著寫著，兩個人的聲音都不見了。",
+   "en": "They stand at two ends of the wall, back to back, with a piece of chalk each. The man draws fast, and the woman draws slowly. As they write, their voices disappear.",
+   "listen": "disappear",
+   "next": "d14"
+  },
+  "d14": {
+   "type": "passage",
+   "title": "牆的左邊和右邊",
+   "hand": "page",
+   "text": "【左邊　灰渡的大叔】\n斗碗，底下有一圈腳，比較高，端的時候手指扣在腳上，才不會燙。邊邊是斜斜往外開的，像一朵花，麵撈起來可以靠在邊上涼。\n我爸爸的麵攤在渡口。冬天早上，船還沒有來，等船的人手都凍僵了，他先不給麵，給一個斗碗，裡面只有熱湯，不用錢。他說，手先吃，嘴巴等一下。\n一碗有多少？沒有一定。看到瘦的，他就舀滿一點。看到剛哭過的，他多放一把蔥。我小時候站在旁邊洗碗，問他這樣會不會虧錢，他說，會啊，叫我趕快洗。\n白來那年，我二十六歲，正好上山買柴，沒有在家。那種斗碗，我後來找了很多地方，都沒有人會做。\n\n【右邊　北倉鎮的太太】\n半升，木頭的，四四方方，邊邊直直的，裡面烙了一條線。\n兩個半升是一升，十升是一斗。它放在糧倉的門口，用一條繩子綁著，誰都可以用，誰都不可以帶走。\n裝滿，拿一根棍子從上面刮過去，刮平，就是半升。不可以搖，不可以壓，也不可以用手堆高。\n那年冬天糧食很少，一個人一天就是半升。我媽媽每天去領，回來倒在桌上，用手指一粒一粒撥，分成五堆。她從來不說不夠。她只說，今天刮得很平。我們五個小孩就搶著看，是不是真的很平，看完再吃。\n所以你跟我說那個可以拿來喝湯，我就生氣了。那個怎麼可以拿來喝湯。",
+   "glossary": [
+    {
+     "word": "烙",
+     "meaning": "用燒熱的鐵在木頭上印出記號。"
+    },
+    {
+     "word": "凍僵",
+     "meaning": "冷到手指不能彎。"
+    }
+   ],
+   "questions": [
+    {
+     "id": "q7-eleven-bowls-d14-1",
+     "level": "infer",
+     "prompt": "把左右兩邊放在一起看，這兩樣東西最大的不同是什麼？",
+     "choices": [
+      "斗碗是有錢的人用的，半升是沒有錢的人用的",
+      "斗碗是灰渡人發明的，半升是北倉鎮人發明的",
+      "斗碗只可以裝熱湯，半升只可以裝冷的麵粉",
+      "斗碗裝多少看人，半升裝多少每次都要一樣"
+     ],
+     "answer": 3,
+     "explanation": "大叔的爸爸看到瘦的就舀滿一點，「沒有一定」。太太說要刮平，不可以搖也不可以堆高，是用來量的。一個照顧眼前這個人，一個要對每個人都公平。"
+    },
+    {
+     "id": "q7-eleven-bowls-d14-2",
+     "level": "interpret",
+     "prompt": "太太寫「她從來不說不夠。她只說，今天刮得很平」。從這兩句可以知道她媽媽的什麼心情？",
+     "choices": [
+      "她媽媽很高興，因為半升的糧食已經吃得很飽",
+      "她媽媽知道不夠，不想讓孩子擔心，才說別的",
+      "她媽媽不相信糧倉的人，每天都在檢查有沒有平",
+      "她媽媽每天很忙，沒有時間跟孩子講太多的話"
+     ],
+     "answer": 1,
+     "explanation": "她把半升一粒一粒撥成五堆，不夠是看得見的。她不說不夠，換成一句聽起來像好消息的話，孩子長大以後才明白。"
+    },
+    {
+     "id": "q7-eleven-bowls-d14-3",
+     "level": "evaluate",
+     "prompt": "他們昨天為什麼會吵一整天，還都覺得自己有理？看完兩邊，最合理的解釋是哪一個？",
+     "choices": [
+      "兩個人講的都是真的，可是沒有發現講的不是同一樣",
+      "兩個人都記錯了，那個東西的樣子其實只有一種",
+      "兩個人都知道不一樣，只是想要自己的字先上牆",
+      "兩個人講的是同一樣東西，只是大小差了一點點"
+     ],
+     "answer": 0,
+     "explanation": "斗碗有腳、邊斜；半升方方直直、有線。用法也不同。別人拿一個木頭的給他們看，兩個人都說「差不多」，就以為對方說的跟自己一樣。"
+    }
+   ],
+   "next": "d15"
+  },
+  "d15": {
+   "type": "narration",
+   "text": "兩個人寫完，你請他們換邊，去看對方的。大叔站在右邊看，看到「分成五堆」，把已經捲起來的袖子放下去了。太太站在左邊，手指停在「手先吃，嘴巴等一下」那一行，停了很久。",
+   "en": "When they finish, you ask them to change sides and read. He reads about the five small piles, and he rolls his sleeves down. Her finger stops at the line about cold hands.",
+   "listen": "sides",
+   "next": "d16"
+  },
+  "d16": {
+   "type": "line",
+   "speaker": "flour-aunt",
+   "text": "……那個麵攤，是不是在渡口左邊，有一塊藍布？",
+   "en": "That noodle shop... Was it on the left side of the ferry? Did it have a blue cloth?",
+   "listen": "left",
+   "next": "d17"
+  },
+  "d17": {
+   "type": "line",
+   "speaker": "noodle-uncle",
+   "text": "妳怎麼知道？",
+   "en": "How do you know?",
+   "listen": "know",
+   "next": "d18"
+  },
+  "d18": {
+   "type": "line",
+   "speaker": "flour-aunt",
+   "text": "我十歲那年，跟我爸爸去賣麥子。船沒有來。有一個人給我一碗湯，沒有收錢。……我一直以為，那個叫熱湯。原來它叫斗碗。",
+   "en": "I was ten, and our boat was late. A man gave me hot soup and didn't take any money. So that's what you call it. A noodle bowl.",
+   "listen": "money",
+   "next": "d19"
+  },
+  "d19": {
+   "type": "narration",
+   "text": "大叔把臉轉過去，對著牆，拿粉筆假裝要補一筆，補了很久，什麼也沒有畫上去。小龍想過去看，裴兒把牠的尾巴拉住，拉了兩次。",
+   "en": "The man turns to the wall and pretends to add something to his drawing. He adds nothing at all. The dragon wants to look, but Perle holds its tail.",
+   "listen": "drawing",
+   "next": "d20"
+  },
+  "d20": {
+   "type": "choice",
+   "prompt": "半升不是碗。牆上要怎麼辦？",
+   "options": [
+    {
+     "text": "「半升也寫。另外畫一個，放在碗的旁邊。」",
+     "next": "d22"
+    },
+    {
+     "text": "「問裴兒。這面牆，碗是她畫的。」",
+     "next": "d21"
+    }
+   ]
+  },
+  "d21": {
+   "type": "line",
+   "speaker": "perle",
+   "text": "它也沒有地方去啊。它也沒有地方去啊。畫在旁邊，它們兩個就可以聊天。",
+   "en": "It has nowhere else to go. It has nowhere else to go. Draw it next to the bowl, and then they can talk.",
+   "listen": "nowhere",
+   "next": "d22"
+  },
+  "d22": {
+   "type": "narration",
+   "text": "於是牆上多了第二張圖，一個四四方方的木盒子，中間一條線。太太自己寫的字，半升，寫得直直的。十一種說法圍著一個碗，一種說法陪著一個木盒子。蘿絲看了看，說，這面牆不夠大。",
+   "en": "So a second picture goes up, a square wooden box with a line in it. Eleven words stand around one bowl, and one word stands by the box. \"This wall isn't big enough,\" says Rose.",
+   "listen": "line",
+   "next": "e01"
+  },
+  "e01": {
+   "type": "narration",
+   "text": "牆離煮湯的地方只有幾步路，蘿絲站在桌子後面，一抬頭就看得到。中午發麵包，蘿絲自己煮了一小鍋菜湯，來借碗的人又排成一條。第一位是牧場來的男孩，他說，請借我一個牛鼻子。他說得很快，說完先往後退了半步。",
+   "en": "It's almost noon, and Rose can see the wall from her table. The first one in line is a boy from the ranch. \"May I borrow a cow's nose, please?\" he says quickly, and he steps back.",
+   "listen": "nose",
+   "next": "e02"
+  },
+  "e02": {
+   "type": "line",
+   "speaker": "rose",
+   "text": "牛鼻子……第七個，左下角！來，拿好，會燙。下一位！",
+   "en": "A cow's nose... Number seven, on the lower left! Here you are. It's hot. Next, please!",
+   "listen": "next",
+   "next": "e03"
+  },
+  "e03": {
+   "type": "narration",
+   "text": "男孩愣住了，捧著碗，沒有走。他說，以前在別的地方，他都要說三次，說到第三次就說算了。後面的人笑著叫他快一點。你看見他走了幾步，又回頭看牆，找到自己的那三個字，用手指在空中跟著寫了一遍。",
+   "en": "The boy doesn't move. In other places, he always had to say it three times, and then he gave up. He finds his word on the wall and traces it in the air.",
+   "listen": "traces",
+   "next": "e04"
+  },
+  "e04": {
+   "type": "line",
+   "speaker": "sea-aunt",
+   "text": "我來考你。我要一個 bowl，不是 ball。還要一枝 spoon。",
+   "en": "Let me test you. I'd like a bowl, not a ball. And a spoon, please.",
+   "listen": "spoon",
+   "next": "e05"
+  },
+  "e05": {
+   "type": "line",
+   "speaker": "dragon",
+   "text": "spoon？牆上沒有 spoon！……是不是吃的？",
+   "en": "A spoon? It isn't on the wall! Is it something to eat?",
+   "listen": "eat",
+   "next": "e06"
+  },
+  "e06": {
+   "type": "choice",
+   "prompt": "蘿絲看著你，裴兒看著海民阿姨的手。",
+   "options": [
+    {
+     "text": "看她的手怎麼動",
+     "next": "e07"
+    },
+    {
+     "text": "把桌上的東西一樣一樣拿給她看",
+     "next": "e08"
+    }
+   ]
+  },
+  "e07": {
+   "type": "line",
+   "speaker": "perle",
+   "text": "她有攪一攪。她有攪一攪。然後放到嘴巴。是湯匙！是湯匙！",
+   "en": "She stirred something. She stirred something. And then it went into her mouth. It's a spoon! It's a spoon!",
+   "listen": "stirred",
+   "next": "e09"
+  },
+  "e08": {
+   "type": "narration",
+   "text": "你拿起鹽罐，她搖頭。你拿起抹布，她搖得更用力。你拿起湯匙的時候，後面排隊的人一起說，對！原來大家都看懂了，只是忍著沒有講，因為看你猜很好玩。海民阿姨笑得碗都拿不穩。",
+   "en": "You hold up the salt, and she shakes her head. You hold up a cloth. When you hold up the right thing, the whole line cheers. Everybody knew, but it was fun to watch you.",
+   "listen": "cheers",
+   "next": "e09"
+  },
+  "e09": {
+   "type": "narration",
+   "text": "這一頓飯發得很慢，比昨天慢了一倍，因為每一個人說完，後面的人都要問，你說那個是什麼？為什麼叫那個？蘿絲沒有催。葛萊又先笑再說話了。桌上兩百個碗，一個也沒有剩，連她自己的那一個都借出去了。",
+   "en": "The line moves twice as slowly as yesterday, because everyone asks the person in front about their word. Rose doesn't mind. Not one bowl is left on her table, not even her own.",
+   "listen": "slowly",
+   "next": "e10"
+  },
+  "e10": {
+   "type": "line",
+   "speaker": "rose",
+   "text": "那我用什麼喝？……好吧，手窩。阿嬤，您過來教我，手指要怎麼併？",
+   "en": "Then how will I have my soup? All right, a handcup. Granny, will you show me how to hold my fingers?",
+   "listen": "hold",
+   "next": "e11"
+  },
+  "e11": {
+   "type": "narration",
+   "text": "天黑以前你又經過一次。牆的前面站著一個高高的影子，披著一件長到地上的斗篷，一個字一個字看，看得很慢，看完最後一個，又從頭看起。你急著要去幫忙別的事，以為又是一個想學說話的人，就沒有停下來。",
+   "en": "Before dark you pass by again. A tall figure in a long cloak is reading the wall, very slowly, one word at a time. You're in a hurry, so you don't stop.",
+   "listen": "cloak",
+   "next": "f01"
+  },
+  "f01": {
+   "type": "narration",
+   "text": "八月三十一日，第九天，天剛剛亮。風比昨天更大，東邊的天空已經有一大塊看不見了。裴兒光著腳從教室外面跑進來，拉你的棉被，拉兩下，停一下，再拉兩下。你跟著她跑到塔門邊，牆上還是滿滿的字。可是全部是同一個字。",
+   "en": "At dawn on August thirty-first, the ninth day, Perle runs into the classroom and pulls at your blanket. The wall is still full of words. But now they're all the same word.",
+   "listen": "pulls",
+   "next": "f02"
+  },
+  "f02": {
+   "type": "line",
+   "speaker": "perle",
+   "text": "碗。碗。碗。碗。手窩不見了，箍仔不見了，都不見了，都不見了。",
+   "en": "Bowl. Bowl. Bowl. Handcup is gone. Hoopy is gone. They're all gone. They're all gone.",
+   "listen": "gone",
+   "next": "f03"
+  },
+  "f03": {
+   "type": "narration",
+   "text": "牆頭上蹲著一個很大的影子，翅膀是一枝一枝的羽筆，筆尖滴著墨。她寫完一個，挪一步，再寫一個，每一個都一模一樣，連那一點墨漬都一樣大。你認得她。上一次見面，她拿著一張乾淨的紙，寫自己早上看到的事。",
+   "en": "A large shape sits on top of the wall, and its wings are made of pens. She writes the same word again and again. You know her. The last time you saw her, she was writing about her own mornings.",
+   "listen": "pens",
+   "next": "f04"
+  },
+  "f04": {
+   "type": "line",
+   "speaker": "quill-harpy-blank",
+   "text": "前天看，牆上寫，正確說法，碗。我抄起來了。昨天再看，不對，有十一個。所以十個是錯的。我改。我改。",
+   "en": "First the wall said, \"The right word is bowl,\" and I copied it. Now there are eleven, so ten must be mistakes. I'm fixing them. I'm fixing them.",
+   "listen": "mistakes",
+   "next": "f05"
+  },
+  "f05": {
+   "type": "narration",
+   "text": "那是你的七個字。你擦掉了，可是有人在你擦掉以前就抄走了。白那麼近，她一定又忘了自己是誰，手上只剩下抄來的那一句。她抬起頭，看著你的眼神空空的，筆尖卻沒有停。",
+   "en": "Those were your words. You washed them away, but she had already copied them. The White is so close now that she has forgotten who she is again.",
+   "listen": "your",
+   "next": "f06"
+  },
+  "f06": {
+   "type": "line",
+   "speaker": "dragon",
+   "text": "羽筆姊姊！妳上次不是會自己寫了嗎？妳今天早上看到什麼？",
+   "en": "Quill Lady! You learned to write your own words! What did you see this morning?",
+   "listen": "own",
+   "next": "f07"
+  },
+  "f07": {
+   "type": "line",
+   "speaker": "quill-harpy-blank",
+   "text": "妳今天早上看到什麼？妳今天早上看到什麼？……我不知道。我抄的那一句裡面沒有。小孩，你念我的字給我聽。我不要再抄了，我的手停不下來。",
+   "en": "What did you see this morning? What did you see... I don't know. It isn't in the line I copied. Child, read me my own words. My hand won't stop.",
+   "listen": "copied",
+   "next": "f08"
+  },
+  "f08": {
+   "type": "choice",
+   "prompt": "她自己伸出翅膀，翅膀底下有字，墨糊掉了一半。",
+   "options": [
+    {
+     "text": "「好。您站穩，我念。」",
+     "next": "f10"
+    },
+    {
+     "text": "「那句話是我寫的，我先跟您道歉，再念。」",
+     "next": "f09"
+    }
+   ]
+  },
+  "f09": {
+   "type": "line",
+   "speaker": "quill-harpy-blank",
+   "text": "那句話是我寫的，我先跟您道歉。……你看，這一句我也抄了。快一點。",
+   "en": "\"I wrote those words, and I'm sorry.\" You see? I've copied that, too. Please hurry.",
+   "listen": "too",
+   "next": "f10"
+  },
+  "f10": {
+   "type": "narration",
+   "text": "裴兒抓著小龍的尾巴，站得離你們遠遠的，蘿絲把早起來排隊的人擋在繩子外面。羽筆一枝一枝豎起來，風把墨吹成一條一條的線。你往前站了一步，把翅膀底下那幾個字，看清楚了。",
+   "en": "Perle stands far back with the dragon. Rose keeps everyone behind the rope. The pens rise one by one, and you take a step forward.",
+   "listen": "rope",
+   "next": "f11"
+  },
+  "f11": {
+   "type": "battle",
+   "foe": "quill-harpy",
+   "tune": {
+    "level": 7,
+    "share": 0.35
+   },
+   "next": "f12"
+  },
+  "f12": {
+   "type": "line",
+   "speaker": "quill-harpy-restored",
+   "text": "我寫我見，不只照抄。……今天早上，我看見一個小孩，沒有穿鞋子，跑過一整個廣場，去叫人來救一個字。",
+   "en": "I write what I see. This morning I saw a child with no shoes. She ran across the whole square to save a word.",
+   "listen": "shoes",
+   "next": "f13"
+  },
+  "f13": {
+   "type": "line",
+   "speaker": "perle",
+   "text": "是十個字。是十個字。",
+   "en": "It was ten words. It was ten words.",
+   "listen": "ten",
+   "next": "f14"
+  },
+  "f14": {
+   "type": "narration",
+   "text": "她低頭看著牆，看著自己寫的那一排，把翅膀收得很小。她說她記得每一個字原來的樣子，粗的細的，哪一筆斷掉，她抄書的眼睛不會忘。可是她不想自己補。她問，寫的那些人，現在在哪裡？",
+   "en": "She looks at the wall and folds her wings. She remembers how every word looked. But she doesn't want to write them back herself. \"Where are the people who wrote them?\" she asks.",
+   "listen": "where",
+   "next": "f15"
+  },
+  "f15": {
+   "type": "narration",
+   "text": "你們就分頭去請。葛萊來了，邊走邊繫鞋帶。老礦工來了。兩個吵過架的人一起來的，大叔手上端著兩碗湯，一碗是她的。最後一個來的是山上的阿嬤，走得很慢，她說她昨天來看過，看到手窩寫得跟碗一樣大。",
+   "en": "So you go and fetch them. Gray comes, and the miner comes. The man from Greyford brings two bowls of soup, and one of them is for the flour woman. The old granny comes last.",
+   "listen": "fetch",
+   "next": "f16"
+  },
+  "f16": {
+   "type": "line",
+   "speaker": "hand-granny",
+   "text": "沒有關係，不見了，再寫就好。昨天是你寫的，今天我自己寫。你教我。",
+   "en": "It doesn't matter. We'll write it again. Yesterday you wrote it. Today I'll write it, if you teach me.",
+   "listen": "today",
+   "next": "f17"
+  },
+  "f17": {
+   "type": "narration",
+   "text": "她七十六歲，第一次拿粉筆。她把粉筆翻過來看看，問你哪一頭是寫字的。裴兒想了想，說，兩頭都可以，兩頭都可以。後面排隊的人往前靠了半步，又一起退回去，怕擋到光。",
+   "en": "She's seventy-six, and she's never held a piece of chalk. \"Which end writes?\" she asks. \"Both,\" says Perle. \"Both.\" The line moves closer and then steps back out of her light.",
+   "listen": "chalk",
+   "next": "f18"
+  },
+  "f18": {
+   "type": "tale",
+   "title": "手，還有窩",
+   "text": "「手」字她寫了四次。第一次少一橫，第二次多一橫，第三次粉筆斷了。第四次寫好，她把自己的手伸出來，放在旁邊比一比，說，有像。\n「窩」字就難了。你先在地上寫給她看，寫到一半，自己也停下來，不確定裡面那一塊是怎麼彎的。你抬頭看羽筆。\n「我抄過四千六百次。」羽筆說。她伸出一根爪子，又縮回去，想了一下，說，「可是我不幫她寫。我說，她寫。」\n「上面，一間屋子的屋頂。」羽筆說。\n阿嬤就畫一個屋頂。\n「底下有一個洞，洞裡面有東西。」\n「有水。」阿嬤說。\n「字裡面，沒有水。」\n「手窩裡面，有水啊。」阿嬤說得很肯定。\n羽筆歪著頭，翅膀上的筆尖一枝一枝動了動。她抄了一輩子的書，好像沒有遇過這種事。最後她說，那妳在旁邊點一點，算是漏出來的。\n阿嬤寫一筆，喘一口氣。寫到一半，手抬不起來了，坐下來喝水。沒有人催她。老礦工過來扶住她的手肘，說他舉鎬舉了四十年，舉手這種事，他很會。葛萊在另外一邊，替她擋風。灰渡的大叔把一碗湯放在她腳邊，北倉鎮的太太看了一眼，把碗轉了半圈，說，這樣端才不燙，你爸爸沒有教你？\n太陽從塔的旁邊爬出來，先照到「手」，再照到「窩」。窩字比別人的都大，歪向一邊，底下真的點了一點，像剛剛滴下去的。\n阿嬤退後三步，看了一會兒。\n「我媽媽沒有看過這個。」她說，「她說了一輩子，不知道它長這樣。」\n她又走回去，用袖子把窩字旁邊沾到的粉筆灰，輕輕擦乾淨。",
+   "glossary": [
+    {
+     "word": "鎬",
+     "meaning": "挖石頭用的尖頭工具。"
+    }
+   ],
+   "next": "f19"
+  },
+  "f19": {
+   "type": "passage",
+   "title": "那天早上的牆",
+   "hand": "page",
+   "text": "【中間】怎麼說　（畫一個碗，冒著煙）\n\n箍仔。木片拼的，箍一圈藤。我做過四百多個，沒有一個漏的，有一個有漏，我自己留著。——晚梨村，葛萊\nBOWL. Not a ball! You can eat from it. You can't kick it.——海上\n手窩。伸出來就有。坐近一點，就不會漏到地上。——山上，自己寫的\n燈盞。以前真的是燈。現在喝完粥，還是會想把它掛起來。——七井礦場，請人寫的\n墨池。有兩次真的是墨。——書塔\n船肚。船裝人，這個裝魚。兩個都不可以裝太滿。——三燈港\n牛鼻子。你們去看小牛喝奶就知道了。看的時候站遠一點，牠會噴。——牧場\n半盔。頭盔翻過來，剛好一半。請先洗。——騎士校場\n泡泡。一口氣吹出來的，會破，所以大家走路都很小心。——玻璃匠村\n斗碗。手先吃，嘴巴等一下。我爸爸說的。——灰渡\n碗。我們就叫碗，沒有為什麼。以前沒有想過要問。——長明城\n\n【旁邊】（畫一個方木盒，中間一條線）\n半升。這個不是碗。這個是公平。——北倉鎮\n\n【最底下，字很小，筆畫很細】\n八月三十一日清早，我看見一個字，要兩個人才寫得出來。一個會寫，一個會說。——羽筆\n\n【再底下，紅蠟筆】\n我都會說了。我都會說了。——裴兒",
+   "glossary": [
+    {
+     "word": "公平",
+     "meaning": "對每一個人都一樣，沒有偏心。"
+    }
+   ],
+   "questions": [
+    {
+     "id": "q7-eleven-bowls-f19-1",
+     "level": "infer",
+     "prompt": "牆上的說法，有的看「怎麼做的」，有的看「像什麼」，有的看「從前是什麼」。哪一組三個，都是從「從前是什麼」來的？",
+     "choices": [
+      "箍仔、泡泡、斗碗",
+      "手窩、船肚、牛鼻子",
+      "碗、手窩、半盔",
+      "燈盞、墨池、半盔"
+     ],
+     "answer": 3,
+     "explanation": "燈盞以前真的是燈，墨池真的裝過墨，半盔是頭盔翻過來。箍仔和泡泡說的是怎麼做出來的；手窩、船肚、牛鼻子說的是樣子像什麼。"
+    },
+    {
+     "id": "q7-eleven-bowls-f19-2",
+     "level": "interpret",
+     "prompt": "長明城的人寫「沒有為什麼。以前沒有想過要問」。看過整面牆以後，這一句有什麼意思？",
+     "choices": [
+      "長明城的人覺得自己是對的，所以不用解釋",
+      "長明城的人很忙，沒有時間想碗的事情",
+      "看到別人的說法，才發現自己的說法也值得問",
+      "長明城的碗最普通，沒有什麼故事好講的"
+     ],
+     "answer": 2,
+     "explanation": "前面十個說法幾乎都有來歷，寫的人看了，才想到自己天天說「碗」，卻從來沒有問過為什麼。他用「以前」兩個字，表示現在想問了。"
+    },
+    {
+     "id": "q7-eleven-bowls-f19-3",
+     "level": "evaluate",
+     "prompt": "羽筆說「要兩個人才寫得出來，一個會寫，一個會說」。你前天寫的「碗的正確說法：碗」，少了哪一邊？",
+     "choices": [
+      "少了會寫的人，因為那七個字寫得不夠整齊",
+      "兩邊都有，只是箭頭畫錯了方向，應該反過來",
+      "少了會畫的人，因為牆上沒有畫出碗的樣子",
+      "少了會說的人，因為你沒有問過他們就替他們寫"
+     ],
+     "answer": 3,
+     "explanation": "那天字很整齊，裴兒也畫了碗。少的是說「手窩」「箍仔」的人：你一個人決定誰對誰錯，沒有請他們來。後來葛萊、阿嬤都自己站在牆前面。"
+    }
+   ],
+   "next": "g01"
+  },
+  "g01": {
+   "type": "narration",
+   "text": "消息傳得很快。粥還沒有煮好，牆前面已經排了一百多個人。有人說，碗寫完了，那湯匙呢？有人說，我們家叫阿嬤也有三種。有一個小孩要寫他弟弟的叫法，他弟弟管貓叫喵喵，管狗也叫喵喵。粉筆只剩一小盒。",
+   "en": "More than a hundred people are waiting at the wall now. \"What about spoon?\" asks one. A boy wants to write down his brother's word for cat. His brother uses it for dogs as well.",
+   "listen": "spoon",
+   "next": "g02"
+  },
+  "g02": {
+   "type": "line",
+   "speaker": "rose",
+   "text": "今天是第九天，今天晚上，每個人都有事要做。這面牆，我沒有空管，裴兒也沒有空。你們先說好，它要怎麼自己長下去。",
+   "en": "It's the ninth day, and tonight everyone will be busy. I can't look after this wall. So how can it grow by itself?",
+   "listen": "grow",
+   "next": "g03"
+  },
+  "g03": {
+   "type": "choice",
+   "prompt": "裴兒把紅蠟筆放在你手裡，等你說。",
+   "options": [
+    {
+     "text": "「粉筆放在這裡，誰都可以寫，寫了就算。」",
+     "next": "g04",
+     "effects": [
+      {
+       "kind": "flag",
+       "flag": "q7-bowl-open"
+      }
+     ]
+    },
+    {
+     "text": "「寫的人，要先教旁邊的人說一次，兩個名字一起寫。」",
+     "next": "g06",
+     "effects": [
+      {
+       "kind": "flag",
+       "flag": "q7-bowl-teach"
+      }
+     ]
+    }
+   ]
+  },
+  "g04": {
+   "type": "narration",
+   "text": "裴兒去找了一個木盒子，把粉筆排進去，盒子上畫了一張嘴巴。第一個來寫的是一個很小的小孩，他寫不出字，畫了一條線，歪歪扭扭的，問他是什麼，他說是麵。大家看了看，都說，對，是麵。",
+   "en": "Perle puts the chalk in a box and draws a mouth on it. The first one to come is very small. He can't write, so he draws a long, wavy line. \"Noodle,\" he says. Everyone agrees.",
+   "listen": "mouth",
+   "next": "g05"
+  },
+  "g05": {
+   "type": "line",
+   "speaker": "quill-harpy-restored",
+   "text": "會有寫錯的。……好，寫錯的，我也看著。我不改，我只在旁邊寫，今天有人寫了這個。",
+   "en": "There will be mistakes. All right. I'll watch over the mistakes, too. I won't fix them.",
+   "listen": "fix",
+   "next": "g09"
+  },
+  "g06": {
+   "type": "narration",
+   "text": "規矩一說，排隊的人就轉過去，對著後面那個不認識的人。你說，我說，再說一次，嘴巴圓一點。一百多個人一起在教別人說話，廣場上嗡嗡嗡的。葛萊教老礦工說箍仔，老礦工教葛萊說燈盞，兩個人都笑得直不起腰。",
+   "en": "At once, everybody turns to the stranger behind them. \"Say it after me. No, make your mouth rounder.\" Gray and the miner teach each other, and they can't stop laughing.",
+   "listen": "stranger",
+   "next": "g07"
+  },
+  "g07": {
+   "type": "line",
+   "speaker": "hand-granny",
+   "text": "那我要教誰？",
+   "en": "Then who will I teach?",
+   "listen": "teach",
+   "next": "g08"
+  },
+  "g08": {
+   "type": "line",
+   "speaker": "perle",
+   "text": "我。我。我已經會了，可是妳再教我一次。",
+   "en": "Me. Me. I know it already, but teach me again.",
+   "listen": "again",
+   "next": "g09"
+  },
+  "g09": {
+   "type": "narration",
+   "text": "早上的粥煮好了。桌上兩百個碗，排得整整齊齊。隊伍很吵，箍仔，bowl，船肚，泡泡，什麼都有。輪到一個七、八歲的男孩，他是長明城的，站在蘿絲前面，想了一下，把兩隻手併起來，舉得高高的。",
+   "en": "The porridge is ready, and the line is very noisy. A boy from Everlight steps up to Rose. He thinks for a moment, puts his two hands together, and holds them up.",
+   "listen": "noisy",
+   "next": "g10"
+  },
+  "g10": {
+   "type": "line",
+   "speaker": "rose",
+   "text": "要借什麼？",
+   "en": "What would you like to borrow?",
+   "listen": "borrow",
+   "next": "g11"
+  },
+  "g11": {
+   "type": "narration",
+   "text": "他說，手窩。說得很大聲。隔了十幾個人，阿嬤在隊伍後面抬起頭來。她把自己的兩隻手從袖子裡伸出來，也併在一起，舉得高高的給他看：手指要再靠近一點，不然會漏。",
+   "en": "\"A handcup,\" he says in a loud voice. Far back in the line, the old granny looks up. She puts her own two hands together and holds them up, too. Closer, she shows him, or it will leak.",
+   "listen": "closer",
+   "next": "g12"
+  },
+  "g12": {
+   "type": "branch",
+   "if": {
+    "flag": "q7-bowl-open"
+   },
+   "then": "g13",
+   "else": "g14"
+  },
+  "g13": {
+   "type": "ending",
+   "endingId": "open-chalk",
+   "title": "手窩，箍仔，bowl",
+   "entry": "大家來借碗，說的都不一樣，有十一種。我在牆上寫，碗的正確說法是碗，結果山上的阿嬤以為她媽媽教錯了，不敢來排隊。後來我擦掉重寫，羽筆又把我寫錯的那一句抄滿整面牆，我喊了她的名字。現在粉筆放在盒子裡，誰都可以往上寫。",
+   "rewards": [
+    {
+     "kind": "coins",
+     "amount": 40
+    }
+   ]
+  },
+  "g14": {
+   "type": "ending",
+   "endingId": "teach-one",
+   "title": "你說一次，我說一次",
+   "entry": "葛萊教老礦工說箍仔，老礦工教葛萊說燈盞，兩個人笑到直不起腰。現在來牆上寫字的人，都要先教會旁邊的一個人。這面牆我寫錯過，我寫了「正確說法」，手窩阿嬤就不敢來借碗。她的那兩個字，今天早上是她自己寫的，很大，還漏了一滴水。",
+   "rewards": [
+    {
+     "kind": "coins",
+     "amount": 40
+    }
+   ]
+  }
+ }
+}

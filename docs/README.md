@@ -165,6 +165,7 @@
 | [map-art-list.md](map-art-list.md) | 地圖美術清單 |
 | [map-figures.md](map-figures.md) | 地圖上的人物立牌 |
 | [side4-art.md](side4-art.md) | 四年級支線的物件圖 |
+| [side7-art.md](side7-art.md) | 國一支線要畫的物件與痕跡 |
 | [trace-art-list.md](trace-art-list.md) | 世界的痕跡要畫的圖 |
 | [gear-art-list.md](gear-art-list.md) | 裝備圖清單 |
 | [notes-art.md](notes-art.md) | 手札小註的手稿圖清單（自動產生） |

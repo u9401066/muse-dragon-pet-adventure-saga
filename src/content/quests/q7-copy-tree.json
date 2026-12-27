@@ -1,0 +1,966 @@
+{
+  "questId": "q7-copy-tree",
+  "title": "一百二十八張紙都抄錯",
+  "curriculum": [
+    "數 N-7-6",
+    "國 Ab-IV-3",
+    "國 Ac-IV-3"
+  ],
+  "grade": 7,
+  "thread": "daily",
+  "status": "published",
+  "zone": "everlight-tower",
+  "giver": "諾拉",
+  "note": "藥鋪發出去的凍腳方子，一個抄兩張，兩個抄四張，抄了七回。現在收回來一百二十八張，沒有兩張一樣，原來那一張也不見了。",
+  "needs": [
+    "done:m7-two-sheets"
+  ],
+  "cast": {
+    "apprentice": "諾拉",
+    "lotta": "蘿塔",
+    "wynn": "柯林",
+    "gelo": "葛洛",
+    "sura": "蘇拉",
+    "cyrus": "賽勒斯",
+    "lia": "莉亞",
+    "copy-boy": "佩里",
+    "bookworm-blank": "吃字的書蠹",
+    "bookworm-restored": "吃字的書蠹"
+  },
+  "beats": [
+    {
+      "object": "copy-papers",
+      "at": "a01",
+      "until": "b01",
+      "objective": "三月五日傍晚，抄寫房的地板上鋪滿了紙。進去看看，不要踩到"
+    },
+    {
+      "object": "nora7",
+      "at": "b01",
+      "until": "c01",
+      "objective": "諾拉把抄過這張方子的人一個一個請來問話。去聽他們怎麼說"
+    },
+    {
+      "object": "copy-tree-wall",
+      "at": "c01",
+      "until": "d01",
+      "objective": "牆上畫出一棵樹來了。去看看它能不能告訴你原來那一張寫什麼"
+    },
+    {
+      "object": "herb-drawer",
+      "at": "d01",
+      "until": "e01",
+      "objective": "藥鋪的舊抽屜裡有沙沙的聲音。帶心石過去"
+    },
+    {
+      "object": "rubbing-stone",
+      "at": "e01",
+      "objective": "三月十六日下午，井邊立了一塊新的石板。諾拉提著一桶水等你"
+    }
+  ],
+  "adds": [
+    {
+      "id": "copy-papers",
+      "kind": "clue",
+      "sprite": "detail-note-stack",
+      "name": "滿地的方子",
+      "at": [
+        3,
+        5
+      ],
+      "room": "copy-room",
+      "when": "before",
+      "talk": [
+        "一百二十八張紙，從門口鋪到窗邊。每一張都寫著「凍腳泡水方」。"
+      ]
+    },
+    {
+      "id": "copy-tree-wall",
+      "kind": "clue",
+      "sprite": "noticeboard",
+      "name": "牆上的樹",
+      "at": [
+        7,
+        4
+      ],
+      "room": "copy-room",
+      "when": "before",
+      "talk": [
+        "牆上用炭筆畫了一棵倒過來的樹，枝子上寫的都是錯字。"
+      ]
+    },
+    {
+      "id": "herb-drawer",
+      "kind": "clue",
+      "sprite": "crate",
+      "name": "藥鋪的舊抽屜",
+      "at": [
+        5,
+        5
+      ],
+      "room": "copy-room",
+      "when": "before",
+      "talk": [
+        "抽屜角落有一個圓圓的洞，洞口的木頭很新，有紙屑掉出來。"
+      ]
+    },
+    {
+      "id": "rubbing-stone",
+      "kind": "clue",
+      "sprite": "stone",
+      "name": "新的石板",
+      "at": [
+        10,
+        16
+      ],
+      "when": "before",
+      "talk": [
+        "石板還很白，字刻得很深。前面鋪著一塊布，等著放紙。"
+      ]
+    },
+    {
+      "id": "copy-tree-grown",
+      "kind": "clue",
+      "sprite": "noticeboard",
+      "name": "錯字長成的樹",
+      "at": [
+        7,
+        4
+      ],
+      "room": "copy-room",
+      "when": "after",
+      "talk": [
+        "樹又長高了一節。最上面那根新枝子旁邊寫著：「姑婆，她的老師，再上去不知道。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "copy-tree-grown",
+      "ending": "stone-well",
+      "talk": [
+        "樹的旁邊釘著一張拓下來的方子，黑底白字，跟井邊那塊石板一模一樣。",
+        "樹又長高了一節。最上面的新枝子旁邊寫著：「姑婆，她的老師，再上去不知道。」"
+      ]
+    },
+    {
+      "object": "copy-tree-grown",
+      "ending": "read-back",
+      "talk": [
+        "每一根枝子上都寫著名字，抄的人在上面，聽他念的人在下面。",
+        "樹又長高了一節。最上面的新枝子旁邊寫著：「姑婆，她的老師，再上去不知道。」"
+      ]
+    },
+    {
+      "object": "nora7",
+      "talk": [
+        "「新來的學徒第一天，我都先帶他看那棵樹。他找自己認識的錯字，找到了就笑。」"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "貼在石頭上的紙",
+    "kind": "life",
+    "text": "諾拉貼在石板上拍出來的，叫做拓片。臺灣也留下很多古碑的拓片。大肚溪北邊從前立過一塊石碑，刻的是一八八六年官府的告示：有人仗著勢力，趁人家辦喜事、辦喪事的時候上門要錢，以後不准。當時貼出來的紙早就不見了，刻在石頭上的還在。石頭站在外面，風吹雨打，字也會慢慢模糊，所以又有人用紙把它拓下來，現在臺灣大學圖書館就收著這樣的拓片，還放到網路上讓大家看。真的古碑不可以自己拿墨去拓，會把石頭弄髒弄壞。想試試看，可以拿一張薄紙蓋住硬幣，用鉛筆斜斜地塗。",
+    "sketch": [
+      "石碑",
+      "溼紙",
+      "拍上墨",
+      "黑底白字"
+    ],
+    "sources": [
+      "https://www.lib.ntu.edu.tw/CG/resources/project/drapexbi01/relic2.html",
+      "https://www.lib.ntu.edu.tw/cg/resources/project/drapexbi01/index.html"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "三月五日傍晚，抄寫房的門只能開一半，因為門後面是紙。地板上全是紙，一張一張排得整整齊齊，從門口鋪到窗邊，又鋪上長凳。諾拉站在僅有的一塊空地上，用腳尖站著，手裡還拿著四張，找不到地方放。",
+      "en": "On the evening of March fifth, the copy room door opens only halfway, because there is paper behind it. The whole floor is covered with sheets, laid out in neat rows from the door to the window and even along the bench. Nora is standing on tiptoe in the one empty spot. She has four more in her hand and nowhere to put them.",
+      "listen": "tiptoe",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "apprentice",
+      "expr": "weary",
+      "text": "一百二十八張。你隨便拿兩張來比。……沒有兩張是一樣的。",
+      "en": "One hundred and twenty-eight. Pick any two and compare them. No two of them are the same.",
+      "listen": "compare",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "窗邊坐著一個圍綠圍裙的女人，叫蘿塔，去年才接下大街上那家藥鋪。她說，今年雪不大，可是排隊問塔，一站就是一整天，大家的腳都凍壞了。她鋪子裡有一張姑婆留下來的泡腳方子，很好用。她想讓大家都有，就想出一個最快的辦法。",
+      "en": "A woman in a green apron is sitting by the window. Her name is Lotta, and last year she took over the herb shop on the main street. There wasn't much snow this winter, she tells you, but people stood in line all day long, and their feet got terribly sore from the cold. Her great-aunt had left a good recipe for a foot bath. Lotta wanted everyone to have it, and she thought of the fastest way.",
+      "listen": "recipe",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "lotta",
+      "text": "一個人抄兩張，交給兩個人。那兩個人再一人抄兩張。一天抄一回，才七天，就這麼多了！我那時候覺得自己好聰明。",
+      "en": "One person makes two copies and gives them to two people. Each of those people makes two more. We did one round a day, and look what we had after only seven days! I thought I was so clever.",
+      "listen": "clever",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "choice",
+      "prompt": "第一回兩張，第二回四張。照這樣抄到第七回，光是第七回寫出來的，有幾張？",
+      "options": [
+        {
+          "text": "二乘以七，十四張",
+          "next": "a06"
+        },
+        {
+          "text": "二連乘七次，一百二十八張",
+          "next": "a08"
+        },
+        {
+          "text": "二連乘六次，六十四張",
+          "next": "a07"
+        }
+      ]
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "lotta",
+      "text": "我一開始也這樣想，所以只準備了十四張紙。第四天紙就用光了。",
+      "en": "That's what I thought, too, so I bought only fourteen sheets. We ran out on the fourth day.",
+      "next": "a08"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "lotta",
+      "text": "六十四是第七天早上，來拿筆的人。一個人寫兩張，所以還要再乘一次。",
+      "en": "Sixty-four is how many people came to write on the seventh day. Each of them made two copies, so you have to double it once more.",
+      "listen": "double",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "諾拉在紙邊寫下二的七次方，等於一百二十八。她說這種數目很會騙人，前幾天看起來乖乖的，二、四、八，一轉身就鋪滿一屋子。蘿塔點頭，臉色不太好。她說，錯字也是這樣長的，沒有人告訴過她。",
+      "en": "Nora writes two to the seventh power on the edge of a sheet. Numbers like this will fool you, she says. Two, four, eight. For days they look so harmless, and when you turn around, they fill the whole room. Lotta nods, but she doesn't look well. Mistakes grow in the same way, and nobody told her that.",
+      "listen": "harmless",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "lotta",
+      "expr": "sad",
+      "text": "今天早上，有個老先生照著紙上寫的，燒了一大盆滾水。他女兒進來，一把將盆子拉走。……就差這麼一點。",
+      "en": "This morning, an old man read his copy and got a tub of boiling water ready. His daughter came in and pulled it away from him just in time. It was that close.",
+      "listen": "boiling",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "屋子裡靜了一下。蘿塔說，她中午就把第七回的一百二十八張全部收回來了。前面六回的，有人拿去墊鍋子，有人拿去包蔥，沒有找到幾張。她翻開抽屜去找姑婆寫的那一張，想拿出來對，抽屜是空的。姑婆去年搬到鹽田鎮跟兒子住，信送去，再等她回信，最快也要十四天。",
+      "en": "Nobody speaks. By noon, says Lotta, she had collected all hundred and twenty-eight from the last round. The earlier ones were harder to find. People had put them under pots and wrapped onions in them. Then she went to get the paper her great-aunt wrote, so that she could check them against it, and the drawer was empty. Her great-aunt moved to Salt Flats last year to live with her son. It will take at least fourteen days to send a letter and get an answer.",
+      "listen": "drawer",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "可是門口還有人等著要。諾拉蹲下來，把紙一張一張搬來搬去。她發現那些不一樣的地方，有很多只出現一次，寫歪了，漏一點，那些先不管。有幾個錯，一出現就是一大片。她照著那幾個錯分，剛好分成四堆，一堆三十二張。",
+      "en": "But people at the door are still asking for it. Nora kneels down and moves the sheets around. Many of the differences appear only once, a crooked line here, a missing dot there, and she leaves those alone. A few of the mistakes, though, turn up again and again. When she sorts the sheets by those, she gets exactly four piles, with thirty-two in each.",
+      "listen": "sorts",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "passage",
+      "title": "四堆紙，每一堆拿一張",
+      "text": "（三月五日，諾拉分。每一堆裡的三十二張，下面這幾處都寫得一樣。）\n\n【第一堆】\n凍腳泡水方。薑三片，粗鹽七匙。滾水一盆。水要蓋過腳踝。水涼了就起來，擦乾，穿厚襪子。腳上有破皮的，不可以泡。\n\n【第二堆】\n凍腳泡水方。薑三片，粗鹽七匙。溫水一盆。水要蓋過腳跟。水涼了就起來，擦乾，穿厚襪子。腳上有破皮的，不可以泡。\n\n【第三堆】\n凍腳泡水方。薑二片，粗鹽一匙。溫水一盆。水要蓋過腳裸。水涼了就起來，擦乾，穿厚襪子。腳上有破皮的，不可以泡。\n\n【第四堆】\n凍腳泡水方。薑三片，粗鹽一匙。溫水一盆。水要蓋過腳裸。水涼了就起來，擦乾，穿厚襪子。腳上有破皮的，可以泡。\n\n（諾拉寫在最下面的）\n只出現一次的錯，我先放在旁邊，沒有拿來分堆。有人把「厚襪子」寫成「厚鞋子」。有人不會寫「薑」，畫了一塊，畫得很像。有一張抄到一半，換了一種墨，後半張寫的是明天要買的菜。有一張最後多了一句「祝你健康」，字很小，寫的人大概以為我不會發現。這些錯都只有一個人犯，沒有傳給別人，因為第七回抄完就停了。再抄一回，它們也會變成兩張。\n字最漂亮的是第一堆。最難看的是第三堆，有一張上面還有米糕的渣。\n有六張的主人說，他們拿到的時候覺得怪怪的，可是人家紙上就是這樣寫，自己只負責抄。有一位還說，抄錯是不對的，改人家的字更不對，所以他就照著錯的，很仔細地抄了。\n有三十幾個人，家裡沒有人泡過，只是替鄰居抄。他們把紙交來的時候問我，上面到底寫了什麼。\n佩里說，我們從前也都是這樣。",
+      "questions": [
+        {
+          "id": "q7-copy-tree-a12-1",
+          "level": "infer",
+          "prompt": "只看這四張，哪一個錯最可能害人受傷？為什麼光看「哪一堆的字漂亮」沒有用？",
+          "choices": [
+            "二片薑；因為第三堆的字寫得最難看",
+            "滾水；因為寫「滾水」的那一堆，字反而最漂亮",
+            "腳裸；因為有兩堆紙都這樣寫，很難改",
+            "七匙；因為寫「七匙」的那一堆沾到了米糕"
+          ],
+          "answer": 1,
+          "explanation": "滾水會燙傷人，寫在第一堆。諾拉說，字最漂亮的剛好就是第一堆。"
+        },
+        {
+          "id": "q7-copy-tree-a12-2",
+          "level": "infer",
+          "prompt": "第一堆和第二堆都寫「七匙」，第三堆和第四堆都寫「一匙」。照抄紙的方式，最可能的情形是哪一種？",
+          "choices": [
+            "六十四個人剛好都把「一」看成了「七」",
+            "第二堆的人偷看了第一堆，自己改成七",
+            "第一、二堆的人都覺得一匙鹽放得太少了",
+            "第一、二堆都從同一個寫錯的地方傳下來"
+          ],
+          "answer": 3,
+          "explanation": "一個字錯在同一個地方，六十四張都一樣。要說六十四個人各錯各的，太巧了；同一個人先寫錯，後面的人跟著抄，一次就說得通。"
+        },
+        {
+          "id": "q7-copy-tree-a12-3",
+          "level": "interpret",
+          "prompt": "那一位說「抄錯是不對的，改人家的字更不對」的人，問題出在哪裡？",
+          "choices": [
+            "他覺得怪，卻沒有回頭去問，照樣傳了下去",
+            "他不認識字，所以沒有發現紙上有錯",
+            "他改了別人的字，卻沒有寫上自己的名字",
+            "他抄得太快，把本來對的地方也抄錯了"
+          ],
+          "answer": 0,
+          "explanation": "他看出來了，也抄得很仔細。中間少的那一步，是去問給他紙的那個人。"
+        }
+      ],
+      "hand": "page",
+      "glossary": [
+        {
+          "word": "粗鹽",
+          "meaning": "顆粒比較大的鹽。"
+        }
+      ],
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "你把四張看完，覺得不難。你跟諾拉說，投票好了，哪一種寫法張數最多，就是對的，一百二十八張總不會大家一起錯。諾拉說好，你念她數，你們從鹽開始。一匙，六十四張。七匙，六十四張。",
+      "en": "You read all four sheets, and it doesn't seem hard. \"Let's take a vote,\" you say. The version with the most sheets must be right. A hundred and twenty-eight people can't all be wrong. So you read, and Nora counts, beginning with the salt. One spoon: sixty-four sheets. Seven spoons: sixty-four sheets.",
+      "listen": "vote",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "narration",
+      "text": "平手。你說沒有關係，下一個。水要蓋過哪裡？腳踝，三十二張。腳跟，三十二張。腳裸，六十四張。腳裸贏了，贏了一倍。莉亞從桌子底下鑽出來，把那兩個字看了又看，然後看看自己的腳。",
+      "en": "It's a tie. \"Never mind,\" you say, \"next one.\" How deep should the water be? Ankle, thirty-two. Heel, thirty-two. The third word has sixty-four, twice as many as the others, so it wins. But that word isn't \"ankle\" at all. It is a word with one wrong part, and it means \"naked foot.\" Lia crawls out from under the desk, reads it again and again, and then looks down at her own feet.",
+      "listen": "ankle",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "line",
+      "speaker": "lia",
+      "text": "請問，腳裸在哪裡？……是不穿襪子的那個地方嗎？",
+      "en": "Excuse me, where's my naked foot? Is it the part with no sock on?",
+      "listen": "sock",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "投票的事，你後來沒有再提。諾拉說，張數多，可能只是它的爺爺生得比較早。她要知道每一張紙是跟誰抄的，就把前面三回的人請了來，一個一個問，佩里記，你在旁邊聽。第二天下午，抄寫房的門口排了七個人。",
+      "en": "You don't mention voting again. If there are a lot of copies, says Nora, it may only mean that their grandfather came early. She wants to know who copied from whom. So she invites everyone from the first three rounds and questions them one at a time, while Perry writes it down and you listen. The next afternoon, seven people are waiting at the door.",
+      "listen": "grandfather",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "wynn",
+      "text": "第一回是我。我叫柯林，十三歲，二月才來抄寫房的。蘿塔阿姨說要字寫得好的人，諾拉姊姊就叫我去。……出了什麼事嗎？",
+      "en": "I did the first round. I'm Wynn. I'm thirteen, and I came to the copy room in February. Lotta asked for someone with good handwriting, so Nora sent me. Is something wrong?",
+      "listen": "handwriting",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "他問的時候，眼睛一直看著地上那些紙。諾拉說還不知道，先說你怎麼抄的就好。柯林站得很直，手貼著袍子，像在背一段很重要的課文。燭匠排在他後面，講話很慢，後面的人等得換了好幾次腳。",
+      "en": "His eyes keep going to the papers on the floor. \"We don't know yet,\" says Nora. \"Just tell us how you did it.\" Wynn stands very straight, as if he were reciting a lesson. Behind him comes the candle maker, who speaks so slowly that everyone in line shifts from foot to foot.",
+      "listen": "reciting",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "passage",
+      "title": "誰抄給誰（佩里記）",
+      "text": "第一回，柯林。\n「我抄了兩張。寫完以後，把兩張放在一起，從第一個字對到最後一個字，一個字也沒有差。然後一張交給燭匠，一張交給賣布的。」\n\n第二回，燭匠，拿柯林的一張。\n「我……抄了兩張。拿到的那張，匙的前面是「一」。可是我那裡……到處都是蠟油。有一滴，剛好滴在「一」的下面，彎彎的。我寫的時候……看成什麼了，我不敢說。兩張都是溫水。這個我記得……因為我那時候正好想泡腳。」\n\n第二回，賣布的，拿柯林的另一張。\n「我照著抄的，一匙，溫水，三片，這幾個我都記得，我記數目最準了。踝？那個字左邊是什麼？喔，是『足』。我以為是『衣』，我天天都在寫衣字邊的字嘛。」\n\n第三回，葛洛，拿燭匠的一張。\n「我拿到的就寫滾水。我一面釘鞋底一面抄的，可是我抄得很準。」\n\n第三回，蘇拉，拿燭匠的另一張。\n「上面寫溫水。有一個字我不認得，左邊是足，右邊是果子的果。反正是腳那邊的東西，我就寫『腳跟』，大家比較看得懂。我是好意。」\n\n第三回，皮普，拿賣布的一張。\n「三片寫成二片？那一橫是我省下來的。……開玩笑的，我是真的沒有看到。」\n\n第三回，米菈，拿賣布的另一張。\n「不可以泡？你給我看看。……我漏了一個字。漏的時候沒有感覺，念起來也很順，可以泡，好，下一張。我最喜歡泡腳了，大概我的手不想寫。」\n\n問第四回以後的人，問到天黑，都說拿到的就是這樣。\n\n（最後面，佩里自己加的）\n每一個人說的時候，都先說自己抄得很小心。我想他們說的是真的。\n燭匠抄給葛洛的那一張找到了。葛洛拿它墊鞋子，左邊的鞋，從鞋底掀起來還看得清楚：「溫水一盆。」",
+      "questions": [
+        {
+          "id": "q7-copy-tree-b04-1",
+          "level": "infer",
+          "prompt": "「七匙」這個錯，最可能是在誰的手上生出來的？",
+          "choices": [
+            "柯林，因為他是第一個抄的人",
+            "葛洛，因為他一面釘鞋底一面抄",
+            "燭匠，因為蠟油滴在「一」的底下",
+            "蘇拉，因為她有一個字不認得"
+          ],
+          "answer": 2,
+          "explanation": "寫七匙的是第一、二堆，也就是葛洛和蘇拉那兩邊。這兩邊的紙都來自燭匠，而燭匠說他拿到的紙寫著「一」。"
+        },
+        {
+          "id": "q7-copy-tree-b04-2",
+          "level": "infer",
+          "prompt": "四堆紙裡，蘇拉那一張傳下去的，是哪一堆？",
+          "choices": [
+            "第一堆，寫著七匙和滾水",
+            "第三堆，寫著二片和腳裸",
+            "第二堆，寫著七匙和腳跟",
+            "第四堆，寫著可以泡和腳裸"
+          ],
+          "answer": 2,
+          "explanation": "蘇拉不認得「踝」，自己改成「腳跟」。四堆裡面只有第二堆寫腳跟。那一堆的七匙，是從燭匠的紙上跟著來的。"
+        },
+        {
+          "id": "q7-copy-tree-b04-3",
+          "level": "interpret",
+          "prompt": "賣布的說「我天天都在寫衣字邊的字嘛」，蘇拉說「我是好意」。這兩個人的錯，有什麼不一樣？",
+          "choices": [
+            "賣布的是看錯了，蘇拉是自己決定換一個字",
+            "賣布的是故意寫錯，蘇拉完全沒有發現",
+            "賣布的改對了，蘇拉把本來對的改錯了",
+            "兩個人都不認得那個字，只是說法不同"
+          ],
+          "answer": 0,
+          "explanation": "「裸」跟「踝」右邊一樣，左邊看成了衣字邊。蘇拉知道自己不認得，挑了一個意思相近、好懂的字換上去。"
+        }
+      ],
+      "hand": "page",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "testify",
+      "speaker": "gelo",
+      "prompt": "葛洛說他抄得很準，要大家不要看他。哪一句站不住？拿紙給他看",
+      "claims": [
+        {
+          "text": "我那天一面釘鞋底，一面抄，兩張都是這樣抄出來的。"
+        },
+        {
+          "text": "我拿到的那一張，寫的就是滾水，我只是照著抄。",
+          "evidence": "shoe",
+          "reply": "……這是我的鞋。這一張我拿來墊了。……溫水。上面真的寫溫水。那滾水是我自己想的？我那時候爐子上正在燒水。"
+        },
+        {
+          "text": "蘇拉那一邊，跟我一樣是燭匠傳下來的，她那一堆也寫滾水。",
+          "evidence": "cake",
+          "reply": "她那邊是溫水？……那就只有我這一邊。三十二張，都是從我這兩張抄下去的。我錯一次，等於錯三十二次！這種帳我不喜歡。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "shoe",
+          "title": "從鞋底掀起來的那一張",
+          "quote": "從鞋底掀起來還看得清楚：「溫水一盆。」"
+        },
+        {
+          "id": "cake",
+          "title": "第二堆，蘇拉傳下去的",
+          "quote": "溫水一盆。水要蓋過腳跟。"
+        },
+        {
+          "id": "pip",
+          "title": "第三回，皮普",
+          "quote": "那一橫是我省下來的"
+        },
+        {
+          "id": "cloth",
+          "title": "第二回，賣布的",
+          "quote": "我天天都在寫衣字邊的字嘛"
+        }
+      ],
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "葛洛把那張紙拿回去，沒有再墊進鞋子裡，摺起來放進胸前。他走到門口，跟蘇拉差一點撞上，兩個人都往旁邊讓，讓到同一邊去了。你在記錄旁邊畫了一條線，從燭匠連到葛洛，又從燭匠連到蘇拉。",
+      "en": "Gelo takes the paper back. This time he doesn't put it in his shoe. He folds it and tucks it inside his jacket. At the door, he almost bumps into Sura. They both step aside to let the other one pass, and they both step to the same side. Next to Perry's notes, you draw one line from the candle maker to Gelo and another from the candle maker to Sura.",
+      "listen": "aside",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "三月七日早上，門口來了二十幾個人，都是要把自己那一張討回去的。每個人都說，自己的那張才是對的。有人說他泡了七匙鹽，脫了一層皮，腳現在像新的一樣。有人說，七匙？你要醃蘿蔔嗎？他們站在門口就吵起來了，把鞋子脫下來給對方看。",
+      "en": "On the morning of March seventh, more than twenty people come to get their copies back, and every one of them is sure that theirs is the right one. One man used seven spoons of salt, and his feet are like new, he says. \"Seven?\" says someone else. \"Were you making pickles?\" Soon they are arguing at the door and taking off their shoes to show each other.",
+      "listen": "pickles",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "請把鞋子穿起來！……你們站的次序，剛好可以幫我一個忙。拿七匙的站左邊，拿一匙的站右邊。",
+      "en": "Please put your shoes back on! You can help me with something. If your copy says seven spoons, stand on the left. If it says one, stand on the right.",
+      "listen": "stand",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "大家站好了，兩邊的人都覺得對面的很可憐。諾拉再請拿滾水的往前一步，拿二片的往前一步。走著走著，二十幾個人自己站成了四排。那個說腳像新的一樣的人，發現他後面還站著五個，每一個人的腳都脫了皮。",
+      "en": "They line up. Each side feels sorry for the other. Nora asks people to step forward if their copy says \"boiling,\" and then if it says \"two slices.\" Before long, they have sorted themselves into four rows. The man with the brand-new feet finds five more people behind him, and the skin is coming off their feet, too.",
+      "listen": "rows",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "線愈畫愈多，紙不夠大，諾拉就說，畫到牆上去。柯林在最上面，底下分兩枝，兩枝分成四枝，四枝再往下分。每一根枝子上不寫名字，寫那個人生出來的錯：七，裸，滾，跟，二，還有一個漏掉的「不」。",
+      "en": "There are so many lines that the paper isn't big enough. \"Use the wall,\" says Nora. Wynn goes at the top. Below him are two branches, then four, and then more and more. On each branch, you don't write a name. You write the mistake that was born there: seven, naked, boiling, heel, two, and a missing \"not.\"",
+      "listen": "branches",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "掛起來一看，很像人家家裡的族譜。佩里說，這個錯是那個錯的爸爸。莉亞指著最底下那一排，說這些是孫子的孫子，她問它們過年要不要一起吃飯。你站在前面，順著枝子從下往上看，看到一件剛才在地上看不出來的事。",
+      "en": "When you step back, it looks like somebody's family tree. This mistake is the father of that one, says Perry. Lia points at the bottom row. Those are the grandchildren of the grandchildren, she says, and do they all have dinner together at New Year? You follow the branches from the bottom to the top, and you see something that you couldn't see on the floor.",
+      "listen": "grandchildren",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "柯林自己沒有來畫。他每次經過牆邊，都往最上面看一眼，看自己的名字。你問他，抄的時候是不是很緊張？他說不會啊，他抄得很順，順得有一點得意。他說完就走開了，走了兩步，又回頭看了一次那面牆。",
+      "en": "Wynn doesn't come to draw. But every time he passes, he looks up at his own name. \"Were you nervous when you copied it?\" you ask him. No, he says. It went so smoothly that he was a little proud of himself. Then he walks away. After two steps, he turns around and looks at the wall again.",
+      "listen": "smoothly",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "recall",
+      "prompt": "「腳裸」有六十四張，「腳跟」和「腳踝」各三十二張。順著樹往上找，燭匠和賣布的都從柯林那裡抄，柯林寫的那兩個字，應該是哪兩個？",
+      "answer": "腳踝",
+      "tiles": [
+        "腳",
+        "踝",
+        "裸",
+        "跟",
+        "踵",
+        "背",
+        "足",
+        "果"
+      ],
+      "notes": [
+        {
+          "title": "賣布的那一枝",
+          "quote": "全部寫「腳裸」。他把左邊看成了衣字邊"
+        },
+        {
+          "title": "蘇拉那一枝",
+          "quote": "寫「腳跟」。她說原來的字左邊是足，右邊是果"
+        },
+        {
+          "title": "葛洛那一枝",
+          "quote": "寫「腳踝」，跟葛洛拿到的紙一樣"
+        }
+      ],
+      "almost": [
+        {
+          "text": "腳裸",
+          "reply": "六十四張是最多。可是那六十四張都從賣布的一個人手上來，只能算他一票。"
+        },
+        {
+          "text": "腳跟",
+          "reply": "蘇拉說那是她自己換的，原來的字她不認得。"
+        }
+      ],
+      "miss": "這兩個字放進去，另外一邊的枝子就說不通了，再順著往上看一次。",
+      "explanation": "「裸」跟「踝」差在左邊，「跟」是蘇拉自己換的。兩邊的錯都從同一個字長出來，那個字就是「踝」。",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "你們一處一處往上推。滾水是葛洛生的，上面是溫水。二片是皮普生的，上面是三片。漏掉的「不」是米菈的。每擦掉一個錯，樹就往上收一節。到了一匙和七匙，燭匠自己說拿到的是「一」，蘿塔回藥鋪翻出去年的鹽帳，一份配一匙，也對得上。",
+      "en": "You work your way up, one mistake at a time. Gelo wrote \"boiling,\" so above him it was \"warm.\" Pip wrote \"two,\" so above him it was \"three.\" Mira lost the \"not.\" Each time you rub out a mistake, the tree gets one level shorter. Then you reach the salt. The candle maker says that he was given a \"one,\" and Lotta checks last year's salt book at the shop. One spoon for each packet. It fits.",
+      "listen": "packet",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "三月七日晚上，牆的最上面出現了一張乾乾淨淨的方子，是你們從一百二十八張錯的裡面找回來的。大家都站起來看。佩里說，就算原來那張永遠找不到也沒有關係了。你心裡也是這樣想，手上的炭筆已經舉起來，要在旁邊寫「原文」兩個字。",
+      "en": "By the evening of March seventh, there is one clean recipe at the top of the wall. You have brought it back from a hundred and twenty-eight wrong ones. Everybody stands up to look at it. It won't matter now if the first paper is never found, says Perry. You think so, too. Your charcoal is already in the air, ready to write \"the original\" beside it.",
+      "listen": "original",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "lotta",
+      "text": "等一下。……這是我今天去問的。我去問那些泡過腳的人，一家一家問，看看有沒有誰受傷。你們先看這個。",
+      "en": "Wait. I went around today and asked everyone who tried it, house by house, to be sure that nobody was hurt. Please look at this first.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "passage",
+      "title": "藥鋪問話單（三月七日，蘿塔）",
+      "text": "（我每一家只問三件事：你拿的是哪一種？泡了怎麼樣？腳現在好不好？）\n\n本來想問一百二十八家，腳先走不動了，問了三十六家。寫在這裡的是說得比較清楚的幾家，別家也差不多是這樣。\n\n麵攤的阿伯，第一堆。水太燙，沒有放腳，等它涼到可以摸了才泡。鹹得皮都皺起來。泡完舒服了一下，後來坐著坐著，腳又冰了，比沒有泡還冰。\n\n賣掃帚的一家，第二堆。只泡腳跟，水淺淺的，四個人輪流站著。腳跟很暖，腳趾頭很冷。最後一個泡的說，起來的時候水早就沒有溫度了，走路都在發抖。\n\n北坡補襪子的太太，第三堆。她說沒有什麼薑的味道。她先生問「腳裸」是哪裡，兩個人吵了一架，最後決定水愈深愈好，泡到膝蓋。泡完很好睡，半夜被自己的腳冰醒，把腳伸過去貼她先生，她先生也醒了。\n\n學徒庭的米菈，第四堆。她自己就是抄的人。她腳跟有一個小破皮，沒有當一回事，一放進去就跳起來，水灑了一地。今天不痛了。她說剛開始很暖，可是泡到水涼，愈泡愈冷。\n\n隔壁巷子的三兄弟，第二堆。三個人比賽誰泡得久，老三贏了，水都冷透了他還坐在那裡，嘴唇都白了，不肯認輸。他們的媽媽說，老三現在連睡覺都穿著鞋。\n\n守城門的兩個兵，一個第一堆，一個第三堆，兩張放在一起看才發現不一樣，不知道該信誰，就各泡各的。一個太鹹，一個剛好。起來以後兩個人都說，奇怪，腳比原來冰。\n\n都沒有人受傷。皮的事情我都請他們擦了藥。姑婆從前自己煮給我泡的時候，我每次都是熱著腳上床的。",
+      "questions": [
+        {
+          "id": "q7-copy-tree-c11-1",
+          "level": "retrieve",
+          "prompt": "哪一種抱怨，四堆都有人說？",
+          "choices": [
+            "鹽放得太多，皮膚都皺了起來",
+            "看不懂水到底要蓋到什麼地方",
+            "有破皮的地方，一放下去很痛",
+            "泡完暖了一下，腳反而變得更冰"
+          ],
+          "answer": 3,
+          "explanation": "太鹹只有第一、二堆，看不懂的是第三堆，破皮痛的是第四堆。腳變冰，麵攤、賣掃帚的、補襪子的太太、米菈都說了。"
+        },
+        {
+          "id": "q7-copy-tree-c11-2",
+          "level": "infer",
+          "prompt": "把這張問話單和前面那棵樹放在一起想。四堆都有的毛病，最可能是從哪裡來的？",
+          "choices": [
+            "從第七回來的，因為離現在最近",
+            "從樹的最上面來的，四堆都是它的後代",
+            "從葛洛來的，因為他寫錯的字最危險",
+            "從蘿塔來的，因為她問的方式不一樣"
+          ],
+          "answer": 1,
+          "explanation": "只在一枝上的錯，只會害到那一枝的人。每一枝都有的毛病，要往四枝碰在一起的地方找，那就是第一回，甚至更早。"
+        },
+        {
+          "id": "q7-copy-tree-c11-3",
+          "level": "evaluate",
+          "prompt": "牆上那張乾淨的方子，現在旁邊寫上哪一句，最老實？",
+          "choices": [
+            "「姑婆寫的那一張，就是這樣。」",
+            "「柯林寫的那一張，大概是這樣。」",
+            "「這張方子沒有用，請大家不要再泡。」",
+            "「一百二十八張裡面，有一張寫對了。」"
+          ],
+          "answer": 1,
+          "explanation": "樹往上推，只能推到大家共同的那一張，也就是柯林抄出來的。柯林跟姑婆的原文一不一樣，樹說不出來。"
+        }
+      ],
+      "hand": "page",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "你把炭筆放下來。「水涼了就起來」，四堆都是這樣寫，一個字也沒有差，所以從頭到尾沒有人看過它第二眼。你慢慢轉過頭，去看柯林。柯林已經站在門邊了，手放在門把上。",
+      "en": "You lower your charcoal. \"When the water is cold, take your feet out.\" All four piles say that, word for word, so nobody has ever looked at it twice. Slowly, you turn to look at Wynn. He is already standing by the door with his hand on the handle.",
+      "listen": "handle",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "柯林，你說你對過。……你是拿哪兩張在對？",
+      "en": "Wynn, you said that you checked them. Which two papers did you check?",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "line",
+      "speaker": "wynn",
+      "expr": "sad",
+      "text": "我抄的第一張，跟……我抄的第二張。",
+      "en": "My first copy and my second one.",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "narration",
+      "text": "沒有人罵他。可是他的臉還是一點一點白下去。他說，第二張他是看著自己的第一張抄的，因為姑婆的字很潦草，自己的比較好認。抄完他很高興，兩張一模一樣。他把姑婆那張放回抽屜，沒有再打開。",
+      "en": "Nobody scolds him, but he turns paler and paler all the same. He made his second copy from his first, he says, because the great-aunt's writing was messy and his own was easier to read. When he finished, he was so happy. The two were exactly alike! He put the old paper back in the drawer and never looked at it again.",
+      "listen": "messy",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "narration",
+      "text": "賽勒斯不知道什麼時候站在門外的。他沒有進來，先敲了敲門框。他把柯林那兩張紙拿過去，並排看了很長的時間，看的樣子不像在找錯字。他說，自己寫，自己對，旁邊沒有別人，那是最危險的時候。他沒有說他怎麼知道的。他把柯林的手從門把上拿開，放了一枝炭筆在裡面。",
+      "en": "Cyrus has been standing outside, and nobody knows for how long. He knocks on the frame before he comes in. He holds Wynn's two papers side by side and looks at them for a long time, but he doesn't seem to be looking for mistakes. Writing alone and checking alone, he says, with nobody beside you, is the most dangerous time of all. He doesn't say how he knows. Then he takes Wynn's hand off the door handle and puts a piece of charcoal in it.",
+      "listen": "beside",
+      "next": "c17"
+    },
+    "c17": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "你自己的那個錯，由你來畫。……畫在最上面。它也是樹的一部分。",
+      "en": "You should draw that mistake yourself. Put it at the very top. It's part of the tree, too.",
+      "listen": "top",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "三月九日，蘿塔把藥鋪那個舊抽屜整個抬了來。姑婆的方子從前就貼在抽屜底下。柯林說，他確實放回去了。你把耳朵貼在木頭上，聽見裡面有聲音，沙，沙，沙，停一下，打了一個小小的嗝。",
+      "en": "On March ninth, Lotta brings the whole drawer from the shop. Her great-aunt's recipe always lay at the bottom of it. Wynn is sure that he put it back. You press your ear against the wood, and you hear something inside. Scratch, scratch, scratch. Then it stops, and there is a tiny hiccup.",
+      "listen": "hiccup",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "抽屜角落有一個圓圓的洞。佩里往裡面看了一眼，馬上退後三步。他說他認得，那是書庫裡的書蠹，專門吃灰塵的，去年還是大家的朋友。一定是跟老師的書箱一起坐車來的。小龍問，那牠現在怎麼吃起字來了？",
+      "en": "There is a round hole in one corner of the drawer. Perry looks inside and takes three quick steps back. He knows it, he says. It is the bookworm from the great library. It eats dust, and last year it was everyone's friend. It must have come here in one of the book boxes. \"Then why is it eating words now?\" asks the dragon.",
+      "listen": "dust",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "bookworm-blank",
+      "text": "薑三……好辣。粗鹽……好渴。……我本來……吃什麼的？全部都……好吃，全部都……不對。",
+      "en": "Ginger, three. So spicy. Salt. So thirsty. What did I use to eat? Everything tastes good, and everything tastes wrong.",
+      "listen": "spicy",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "牠從洞裡擠出來，愈擠愈大，擠出一整個抽屜的紙屑。牠把地上的方子也吸了過去，第一堆、第二堆，字從紙上飛起來，像一群黑色的小蟲。諾拉趴下去護住第四堆。你把心石握在手裡，牠背上有兩行字，被牠自己咬得只剩半邊。",
+      "en": "It squeezes out through the hole, bigger and bigger, with a whole drawer's worth of paper crumbs. Then it begins to suck in the copies on the floor. The words fly up from the pages like a cloud of black flies. Nora throws herself on top of the fourth pile. You take out the heart-stone. On the creature's back are two lines of words, and it has chewed away half of them.",
+      "listen": "chewed",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "choice",
+      "prompt": "牠嘴邊還掛著姑婆那張紙的一個角。你要怎麼靠近牠？",
+      "options": [
+        {
+          "text": "先把牆上推出來的方子大聲念給牠聽，讓牠停下來",
+          "next": "d06"
+        },
+        {
+          "text": "先請大家把剩下的紙收走，牠沒有東西吸，就會抬頭",
+          "next": "d07"
+        }
+      ]
+    },
+    "d06": {
+      "type": "narration",
+      "text": "你念，「薑三片，粗鹽一匙，溫水一盆。」書蠹的嘴巴停住了，頭跟著你一點一點。念到「水涼了就起來」，牠搖頭，搖得很用力，紙屑飛了滿屋子。你知道牠肚子裡有一張不一樣的。",
+      "en": "\"Ginger, three slices,\" you read. \"Salt, one spoon. Warm water, one tub.\" The bookworm stops chewing, and its head begins to nod along. But when you read, \"When the water is cold, take your feet out,\" it shakes its head so hard that bits of paper fly everywhere. Then you know. There is a different page inside its tummy.",
+      "listen": "different",
+      "next": "d08"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "佩里、莉亞跟柯林抱著紙往外跑，一趟又一趟。地板空了，書蠹吸了兩口，只吸到灰塵。牠咂咂嘴，好像想起了什麼味道，抬起頭來。牠背上的字終於停在燈底下，不再晃了。",
+      "en": "Perry, Lia, and Wynn run out with their arms full of paper, again and again, until the floor is bare. The bookworm takes two more breaths and gets nothing but dust. It smacks its lips, as if it remembered that taste from somewhere, and lifts its head. At last the words on its back hold still in the lamplight.",
+      "listen": "bare",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "battle",
+      "foe": "bookworm",
+      "tune": {
+        "level": 7
+      },
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "「字字嚼過不傷紙頁，拂塵護卷，默記千行。」你喊完最後一個字，書蠹打了一個很長的嗝。字一個一個從牠嘴裡飛回紙上，飛錯的還會自己下來，再找一次。牠縮小了，縮成一隻枕頭那麼大，趴在空抽屜裡，有一點不好意思。",
+      "en": "\"Chew every word, but never hurt the page. Dust the shelves, guard the books, and keep a thousand lines in your heart.\" When you shout the last word, the bookworm gives a very long hiccup. The words fly home to their papers, and any that land in the wrong place get up and try again. Then it shrinks to the size of a pillow and lies in the empty drawer, looking a little ashamed.",
+      "listen": "pillow",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "line",
+      "speaker": "bookworm-restored",
+      "text": "我吃過的字……都記得。那一張……我念給你們聽。姑婆寫得很草，可是……很好吃。",
+      "en": "I remember every word I eat. I can tell you what was on that page. Her writing was messy, but it was delicious.",
+      "listen": "delicious",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "mend",
+      "prompt": "書蠹一句一句打嗝念出來，柯林一條一條寫下。照牆上那張的順序拼，牆上沒有的那一句，放在「放腳」以前",
+      "title": "姑婆的方子",
+      "cols": 1,
+      "pieces": [
+        "薑三片，粗鹽一匙，溫水一盆。",
+        "手腕先試，不燙，才放腳。",
+        "水要蓋過腳踝。",
+        "水涼以前就起來，擦乾，穿厚襪子。",
+        "腳上有破皮的，不可以泡。"
+      ],
+      "explanation": "「水涼以前就起來」，柯林漏了兩個字，變成水涼了才起來。前面還有一整句「手腕先試」，他也漏了。這兩個地方，一百二十八張都沒有。",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "narration",
+      "text": "你拿牆上那張來比。你們推出來的，每一個字都對，三片、一匙、溫水、腳踝、不可以。跟姑婆不一樣的地方有兩個，兩個都在柯林的手上不見了，樹上一點影子也找不到。柯林自己走過去，在最上面畫了一根短短的枝子，寫上「以前」。",
+      "en": "You compare it with the one on the wall. Everything that you worked out is right: three slices, one spoon, warm, ankle, not. There are two differences, and both of them were lost in Wynn's hands. The tree doesn't show a trace of either. Wynn walks up to the wall, draws one short branch at the very top, and writes \"before.\"",
+      "listen": "trace",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "「手腕先試」。……要是這一句沒有掉，那位老先生端著滾水，也會先停一下。",
+      "en": "\"Test it on your wrist first.\" If we hadn't lost that line, even the old man with the boiling water would have stopped for a second.",
+      "listen": "wrist",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "narration",
+      "text": "蘿塔還是要試過才放心。第二天她端來兩盆一樣的溫水，一樣的薑，一樣的鹽，自己先用手腕試過。小龍很大方，說牠可以借兩隻腳。左前腳放進左邊的盆子，水還溫溫的就拿起來，擦乾。右前腳照著柯林那一張，泡到水涼透了才准起來。",
+      "en": "Lotta still wants to test it. The next day, she brings two tubs of warm water with the same ginger and the same salt, and she tries both with her wrist. The dragon kindly offers to lend two of its feet. The left one goes in and comes out again while the water is still warm. The right one follows Wynn's version and has to stay until the water is cold.",
+      "listen": "version",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "左邊這隻，很好。右邊這隻……右邊這隻叫我不要跟你們好了。",
+      "en": "This left one feels great. The right one... The right one says it isn't your friend anymore.",
+      "listen": "anymore",
+      "next": "d16"
+    },
+    "d16": {
+      "type": "narration",
+      "text": "蘿塔把兩隻都擦乾，右腳另外包了一條熱毛巾。她蹲著，手上拿著姑婆那張缺了角的紙，看了好幾遍。她說她去年接下鋪子的時候，每一張方子都翻過，這一張也翻過，「以前」兩個字，她那時候也沒有看見。",
+      "en": "Lotta dries both feet and wraps the right one in a warm towel. She is still kneeling there with her great-aunt's torn paper in her hand. When she took over the shop last year, she says, she went through every recipe, and she went through this one, too. She didn't notice the word \"before,\" either.",
+      "listen": "wraps",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "蘿塔怕了。她說她不要再叫人抄了，再也不要。諾拉想了兩天，去找磨石頭的師傅，把姑婆的方子刻在一塊石板上。刻以前，柯林念，賽勒斯用手指跟著，莉亞聽，聽不懂的地方就喊停。",
+      "en": "Lotta has had enough. No more copying, she says, never again. Nora thinks about it for two days, and then she asks a mason to carve the recipe on a slab of stone. First, though, Wynn reads it aloud while Cyrus follows with his finger and Lia listens. She calls \"stop\" at anything she can't understand.",
+      "listen": "mason",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "line",
+      "speaker": "lia",
+      "text": "停！「擦乾」，是擦乾水，還是擦乾腳？",
+      "en": "Stop! \"Dry them.\" Dry what? The water or the feet?",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "narration",
+      "text": "磨石頭的師傅把鑿子放下來，說水要怎麼擦乾。莉亞說，所以她才要問。柯林在紙上加了一個「腳」字。她再聽一遍，又喊停，問厚襪子有多厚。這一次大家想了想，決定不加，因為襪子只有那麼幾種。她喊了四次停，師傅喝完兩碗茶，才下第一刀。三月十六日下午，石板立在井邊了。",
+      "en": "The mason puts down his chisel. How could anybody dry water? \"That's why I'm asking,\" says Lia. So Wynn adds the word \"feet.\" She listens again and calls \"stop\" again. How thick are thick socks? This time they talk it over and leave it out. She stops them four times, and the mason finishes two bowls of tea before he makes his first cut. On the afternoon of March sixteenth, the stone is standing by the well.",
+      "listen": "chisel",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "tale",
+      "title": "貼在石頭上的紙",
+      "text": "諾拉先拿刷子把石板刷乾淨。她把一張很薄的紙放在盆子裡沾溼，兩隻手提著兩個角，慢慢地貼上去。紙溼了，變得半透明，底下的字就浮出來一點點。\n\n「不要抹。」她跟你說，「一抹就皺。從中間開始，往外面趕，把泡泡趕出去。」\n\n你用軟刷子趕。有一個泡泡很不聽話，你趕到左邊，它就跑到右邊去。小龍看不下去，用鼻子一頂，泡泡沒有了，紙上多了一個鼻子的形狀。諾拉說，沒有關係，反正也要拍。\n\n她在紙上再墊一層布，拿一把短毛的刷子，一下一下地敲。敲得不重，可是很密，篤篤篤篤，像在下小雨。敲著敲著，紙就陷進字裡面去了。薑、片、腳、踝，每一筆都凹下去，用手指摸得到。\n\n柯林在旁邊看，兩隻手背在後面。他從早上就沒有說過什麼話。\n\n「好了，現在要等。」諾拉說，「等到半乾。太溼，墨會跑進去。太乾，紙會掉下來。」\n\n「怎麼知道半乾了？」\n\n「摸起來涼涼的，可是手上沒有水。」她說，「這個寫下來也沒有用，你要自己摸。」\n\n柯林把手背貼上去，貼了一下，又貼一下，很小心地說：「現在？」\n\n諾拉也摸了摸。「再數五十下。」\n\n她用布包著一團棉花，紮緊，沾了墨，先在別的紙上拍，拍到不溼了，才往石板上拍。啪，啪，啪。凸出來的地方變黑，凹下去的地方還是白的。黑一片一片地長出來，白的字就站在裡面。先是「凍」，再來是「腳」。排隊打水的人把桶子放下，圍過來看，沒有人催前面的人快一點。\n\n諾拉捏住上面兩個角，慢慢往下揭。紙離開石頭的時候，嘶的一聲。\n\n第二張換柯林拍。拍完兩張放在一起，字的大小一樣，缺一個小角的地方也一樣，石頭上有一條刮痕，兩張上面都有。\n\n柯林拿著那兩張，看了看，沒有拿它們互相對。他拿起其中一張，走到石板前面，一個字一個字，跟石頭對。",
+      "glossary": [
+        {
+          "word": "半透明",
+          "meaning": "看得到後面，可是看不太清楚。"
+        }
+      ],
+      "next": "e05"
+    },
+    "e05": {
+      "type": "narration",
+      "text": "那個下午拓了四十張，四十張都一樣。葛洛來拿了一張，看了又看，說他也想學這個，這樣他就不用認字了。蘇拉說，你還是要認字，不然拿倒了都不知道。他把紙轉了過來。",
+      "en": "You make forty rubbings that afternoon, and all forty of them are the same. Gelo takes one and looks at it for a long while. He would like to learn this, he says. Then he wouldn't have to read at all. \"You still have to read,\" says Sura, \"or you won't know when you are holding it upside down.\" He turns the paper around.",
+      "listen": "rubbings",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "order",
+      "prompt": "莉亞要把拓紙的做法教給下一個學徒，請你替她排好",
+      "items": [
+        "石板刷乾淨，把溼的薄紙貼上去",
+        "從中間往外刷，把泡泡趕走",
+        "墊一層布，用刷子密密地敲，讓紙陷進字裡",
+        "等到半乾，用手背摸摸看",
+        "布包沾墨，先在別的紙上拍到不溼，再拍到石板的紙上",
+        "捏住上面兩個角，慢慢揭下來"
+      ],
+      "hint": "墨要等到紙陷進字裡、又半乾了，才可以上",
+      "explanation": "紙還沒有陷進去就拍墨，字和石頭會一樣黑，什麼也看不見。",
+      "next": "e07"
+    },
+    "e07": {
+      "type": "narration",
+      "text": "三月十九日，鹽田鎮的信到了。姑婆的字真的很草，一行往上爬，一行往下掉。她把整張方子重新寫了一遍，大家拿去跟石板對，除了莉亞加的那個「腳」，一個字也沒有差。最後還有一段，字比前面大：「我從前忘了寫一句。腳要是麻麻的，冷熱都摸不出來，不要泡，先去給醫生看。這一句也加上去。」",
+      "en": "On March nineteenth, the letter from Salt Flats arrives. The great-aunt's writing really is messy, with one line climbing uphill and the next one sliding down. She has written out the whole recipe again, and everyone checks it against the stone. Except for Lia's word \"feet,\" the two are exactly the same. But there is one more part, in bigger letters. \"I once forgot to write something down. If your feet have gone numb and you can't tell hot from cold, don't do this. See a doctor first. Please add that, too.\"",
+      "listen": "numb",
+      "next": "e08"
+    },
+    "e08": {
+      "type": "narration",
+      "text": "大家都轉頭去看井邊的石板。字刻得很深，四邊刻得剛剛好，一個空的地方也沒有留。蘿塔用手摸著最下面那一行，摸了半天。賽勒斯看著石板，想說什麼，後來只嘆了一口氣。",
+      "en": "Everyone turns to look at the stone by the well. The words are carved deep and fill it from edge to edge, with no empty space left anywhere. Lotta runs her fingers along the bottom line. Cyrus looks at the stone as if he were going to say something, but in the end he only sighs.",
+      "listen": "edge",
+      "next": "e09"
+    },
+    "e09": {
+      "type": "line",
+      "speaker": "wynn",
+      "text": "換一塊石板重刻，要五天。……或者，我來抄。我抄一張，念給拿的人聽，再請他念給我聽，然後一起跟石板對。",
+      "en": "A new stone would take five days. Or I could copy it. I'd make one copy and read it aloud to the person who takes it. Then they'd read it back to me, and we'd check it against the stone together.",
+      "listen": "aloud",
+      "next": "e10"
+    },
+    "e10": {
+      "type": "line",
+      "speaker": "lotta",
+      "text": "石板不會累，也不會漏字。……可是下次姑婆又想起一句呢？",
+      "en": "A stone doesn't get tired, and it never leaves out a word. But what if she remembers another line next month?",
+      "listen": "leaves",
+      "next": "e11"
+    },
+    "e11": {
+      "type": "choice",
+      "prompt": "蘿塔問你，以後藥鋪的方子要怎麼傳出去？兩種都做得到，兩種都有麻煩的地方。",
+      "options": [
+        {
+          "text": "「重刻一塊，底下留一片空白。大家自己來拓。」",
+          "next": "e12",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-tree-stone"
+            }
+          ]
+        },
+        {
+          "text": "「用抄的。抄的人念，拿的人也念，一起跟原來的對。」",
+          "next": "e13"
+        }
+      ]
+    },
+    "e12": {
+      "type": "line",
+      "speaker": "apprentice",
+      "expr": "smile",
+      "text": "留多大的空白？……四邊各留三根手指。這個我會量。",
+      "en": "How much space should we leave? Three fingers on every side. I know how to measure that.",
+      "listen": "measure",
+      "next": "e14"
+    },
+    "e13": {
+      "type": "line",
+      "speaker": "lotta",
+      "text": "那一天只能給出去幾張？……好。慢就慢。排隊的人，我倒薑茶給他們喝。",
+      "en": "Then how many can we give out in a day? All right. If it's slow, it's slow. I'll make ginger tea for the people in line.",
+      "listen": "ginger",
+      "next": "e14"
+    },
+    "e14": {
+      "type": "narration",
+      "text": "三月二十一日早上，學徒們先不抄書，圍在牆前面。柯林在自己的名字上面接了一根枝子，寫「姑婆」。佩里問，那姑婆是跟誰學的？蘿塔說，信上有，是她的老師，一個在鹽田替人看腳的女人，名字她忘了。佩里再往上接一根，寫：「她的老師。」",
+      "en": "On the morning of March twenty-first, the apprentices are standing in front of the wall instead of copying. Above his own name, Wynn has added a branch for the great-aunt. \"And who taught her?\" asks Perry. It's in the letter, says Lotta. She learned it from her teacher, a woman in Salt Flats who looked after people's feet, but she can't remember the name. So Perry adds one more branch: \"Her teacher.\"",
+      "listen": "taught",
+      "next": "e15"
+    },
+    "e15": {
+      "type": "narration",
+      "text": "莉亞搬來凳子，站上去，在那根枝子的上面，畫了一條很細的線，畫到她的手伸不到的地方。線的旁邊空著。她說，等一下要去跟哈莫爺爺借梯子。",
+      "en": "Lia brings a stool and climbs onto it. Above that branch, she draws one very thin line, going up as far as her arm can reach, and leaves the space beside it empty. Later, she says, she is going to ask old Hammo for his ladder.",
+      "listen": "ladder",
+      "next": "e16"
+    },
+    "e16": {
+      "type": "branch",
+      "if": {
+        "flag": "q7-tree-stone"
+      },
+      "then": "e17",
+      "else": "e18"
+    },
+    "e17": {
+      "type": "ending",
+      "endingId": "stone-well",
+      "title": "井邊的石板，留了一片空白",
+      "entry": "第二塊石板刻好了，底下留了空白，大家自己來拓。那一百二十八張，我投過票，「腳裸」贏了，腳裸不知道在哪裡。順著錯字往上找，找得到柯林寫的那一張，再上去就要靠書蠹。今天有人拓反了，把字拓成鏡子裡的樣子，他說是石板的錯。莉亞的線又往上畫了一節。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 45
+        }
+      ]
+    },
+    "e18": {
+      "type": "ending",
+      "endingId": "read-back",
+      "title": "抄的人念，拿的人也念",
+      "entry": "柯林一天只抄十二張，每一張念兩遍。燭匠來拿的那一天，他念得很慢，後面的人喝了三杯薑茶。我提過的投票，沒有人再提。柯林自己的那根枝子，他每天早上都去看一次。莉亞的線又往上畫了一節。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 45
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,726 @@
+{
+ "questId": "q7-afraid-of-dark",
+ "title": "輪到最怕黑的人守門",
+ "grade": 7,
+ "curriculum": [
+  "社 公Bb-IV-1",
+  "綜 輔 Dc-IV-2",
+  "國 Be-IV-1"
+ ],
+ "thread": "daily",
+ "remark": {
+  "title": "眼睛要半個鐘頭才習慣",
+  "kind": "why",
+  "text": "剛走進很黑的地方，什麼都看不到，等一下就慢慢看得見了，因為眼睛要時間調整。大約十分鐘，會好很多；二十到三十分鐘以後，才看得到比較暗的東西。這時候要是看一眼手機或白白亮亮的燈，又要重新等。所以看星星的人會用暗暗的紅光照路。晚上出門要跟大人一起，走路的時候燈還是要開，坐好了再關。",
+  "sketch": [
+   "先等十分鐘",
+   "不要看手機",
+   "暗暗的紅光",
+   "跟大人一起"
+  ],
+  "sources": [
+   "https://www.nps.gov/articles/dark-adaptation-of-the-human-eye-and-the-value-of-red-flashlights.htm",
+   "https://www.astronomy.com/observing/michaels-miscellany-dark-adaption"
+  ]
+ },
+ "status": "published",
+ "zone": "tower-square",
+ "giver": "duty-boy",
+ "note": "三百六十五格，一天一個人。二月十一日，輪到全城最怕黑的畢利，他想了一百種理由請假。",
+ "needs": [
+  "done:m7-pick-up-the-pen"
+ ],
+ "cast": {
+  "duty-boy": "畢利",
+  "kober": "寇爾",
+  "maree": "瑪芮",
+  "boy-father": "畢利的爸爸",
+  "next-aunt": "明天值日的太太",
+  "dragon": "小龍"
+ },
+ "solo": true,
+ "beats": [
+  {
+   "object": "duty-boy",
+   "at": "a01",
+   "until": "b01",
+   "objective": "大風過後的第一個冬天。塔門外面，有一個男孩抱著兩盞燈走過來，又走回去"
+  },
+  {
+   "object": "night-stool",
+   "at": "b01",
+   "until": "c01",
+   "objective": "天快黑了。陪畢利去看門邊的凳子。凳子上好像留著東西"
+  },
+  {
+   "object": "night-stool",
+   "at": "c01",
+   "until": "d01",
+   "objective": "天黑了，畢利坐在凳子上。他說你可以走了，可是他抓著你的袖子"
+  },
+  {
+   "object": "night-stool",
+   "at": "d01",
+   "objective": "天亮了。畢利要在離開以前，留一張紙給明天的人"
+  }
+ ],
+ "adds": [
+  {
+   "id": "duty-boy",
+   "kind": "npc",
+   "sprite": "boy",
+   "name": "畢利",
+   "at": [
+    17,
+    8
+   ],
+   "talk": [
+    "「你有沒有帶燈？」畢利問，「我有兩盞。我是說，以防萬一。」"
+   ]
+  },
+  {
+   "id": "night-stool",
+   "kind": "clue",
+   "sprite": "detail-door-bench",
+   "name": "門邊的小凳子",
+   "at": [
+    15,
+    9
+   ],
+   "talk": [
+    "門邊的小凳子，矮矮的，坐下去膝蓋會頂到下巴。旁邊的小木盒裡放著粉筆、圍巾和兩顆糖。"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "object": "night-stool",
+   "ending": "own-paper",
+   "talk": [
+    "小木盒裡的紙條已經有二十幾張，一天一張。最上面那張寫著：「我怕打雷。有人陪我打了一個晚上的雷，謝謝。」不知道是謝誰。"
+   ]
+  },
+  {
+   "object": "night-stool",
+   "ending": "read-aloud",
+   "talk": [
+    "小木盒裡的紙條已經有二十幾張，一天一張。值日的人坐下來，都會先抽一張，念給門聽。念到「我怕我先生打呼」，門邊的人都笑了。"
+   ]
+  },
+  {
+   "object": "duty-boy",
+   "talk": [
+    "「我明年還是二月十一日。」畢利說，「還有三百多天。我已經想好了，我要坐左邊，左邊比較看得到燈柱。……我還是怕喔。」"
+   ]
+  }
+ ],
+ "nodes": {
+  "a01": {
+   "type": "narration",
+   "text": "這一張沒有釘在書裡。書印的時候，已經沒有地方了，我一直收在翅膀底下。書上寫「小龍」的地方，今天我念成「我」。你還是你，那年冬天，你每天早上遲到，晚上陪人家守門。坐過來一點，風從那邊來。",
+   "en": "This page was never in the book, because there was no room for it. I've kept it under my wing. When the book says \"the little dragon,\" today I'll say \"I.\"",
+   "listen": "i",
+   "next": "a02"
+  },
+  "a02": {
+   "type": "narration",
+   "text": "長明曆四百三十二年，二月十一日，下午四點。塔門裡面那張表，三百六十五格，一天一個人，坐在門邊過一夜。那天的格子裡寫著「畢利」，字很大，是他媽媽去年秋天替他寫的。那時候是中午，太陽很大，他說好。",
+   "en": "It's four in the afternoon, on February eleventh. Every night, one person sits by the great door. The name for tonight is Billy. His mother wrote it there last autumn, on a sunny day.",
+   "listen": "tonight",
+   "next": "a03"
+  },
+  "a03": {
+   "type": "line",
+   "speaker": "duty-boy",
+   "text": "我要請假。",
+   "en": "I need the day off.",
+   "listen": "off",
+   "next": "a04"
+  },
+  "a04": {
+   "type": "line",
+   "speaker": "kober",
+   "text": "理由。",
+   "en": "Your reason?",
+   "listen": "reason",
+   "next": "a05"
+  },
+  "a05": {
+   "type": "line",
+   "speaker": "duty-boy",
+   "text": "我肚子痛。……不是，是腳。我的腳等一下會痛。而且我阿嬤的貓可能要生小貓了，要有人看著牠。",
+   "en": "My stomach hurts. No, my foot. It's going to hurt later. And my grandma's cat may have kittens tonight.",
+   "listen": "later",
+   "next": "a06"
+  },
+  "a06": {
+   "type": "line",
+   "speaker": "dragon",
+   "text": "你阿嬤的貓是公的。我認識牠。",
+   "en": "Your grandma's cat is a boy. I know him.",
+   "listen": "boy",
+   "next": "a07"
+  },
+  "a07": {
+   "type": "narration",
+   "text": "畢利十歲，全城最怕黑的人就是他，他自己也這樣說。他家晚上點四盞燈，床底下還有一盞。他手上捏著一疊紙，寫得密密的，邊邊都捲了。寇爾沒有笑，也沒有說不可以。他伸出手，說，拿來，我看看。",
+   "en": "Billy is ten, and nobody in the city is more afraid of the dark. He has a thick bunch of papers in his hand. Cole doesn't laugh. \"Let me see those,\" he says.",
+   "listen": "see",
+   "next": "a08"
+  },
+  "a08": {
+   "type": "passage",
+   "title": "一百個理由，和門邊的規矩",
+   "hand": "page",
+   "text": "【畢利的一百個理由　他真的寫了一百個，我背得出這幾個】\n一、我肚子痛。\n七、我那天要洗頭。\n十五、門那麼大，我那麼小，不公平。\n二十三、粉筆會讓我打噴嚏，打噴嚏會吵到門。\n三十四、我的名字只有兩個字，太短了，可能擋不住。\n四十一、上次有人值日，下雨。\n五十八、我弟弟比較勇敢，他五歲。\n六十六、六十六這個號碼不好。\n七十二、我不怕黑，我只是喜歡亮。\n八十九、要是有東西來，我會叫，我叫起來很難聽，大家會睡不著，所以為了大家好，我不要去。\n九十九、我會怕。\n一百、沒有了。\n\n【門邊的規矩　後來加的幾條】\n九、未滿十三歲的，家裡要有一個大人睡在小門旁邊的房間，叫一聲就聽得到。\n十、整夜都有燈。燈油是葛蘭出的，不用省。\n十一、想回家的，隨時可以回家。跟旁邊的大人說一聲，他會接著坐。這不算逃跑，也不用解釋。\n十二、請假的理由，寇爾會看。不是要看你有沒有說謊，是要看有沒有哪一件，我們可以先幫你弄好。",
+   "glossary": [
+    {
+     "word": "未滿",
+     "meaning": "還沒有到。"
+    }
+   ],
+   "questions": [
+    {
+     "id": "q7-afraid-of-dark-a08-1",
+     "level": "infer",
+     "prompt": "畢利寫了一百個理由。從前面這幾個看，他真正的理由最可能是哪一個？他是怎麼把它寫出來的？",
+     "choices": [
+      "第一個，因為最重要的事情一定會寫在最前面",
+      "第九十九個，寫了好多別的，最後才說出來",
+      "第八十九個，因為它寫得最長，也想得最周到",
+      "第十五個，因為他覺得只有自己排到，不公平"
+     ],
+     "answer": 1,
+     "explanation": "他先寫肚子痛、洗頭，又說「我不怕黑，我只是喜歡亮」，繞了很久，到第九十九個才寫「我會怕」，寫完就「沒有了」，表示後面不用再找理由。"
+    },
+    {
+     "id": "q7-afraid-of-dark-a08-2",
+     "level": "interpret",
+     "prompt": "第七十二個寫「我不怕黑，我只是喜歡亮」。跟第九十九個放在一起讀，這一句給人什麼感覺？",
+     "choices": [
+      "他弄錯了，其實怕黑跟喜歡亮是同一個意思",
+      "他想要說服寇爾，把門邊的燈換成亮一點的",
+      "他很有禮貌，不想讓寇爾覺得門邊太黑了",
+      "他還不好意思承認，就換一個好聽的說法"
+     ],
+     "answer": 3,
+     "explanation": "後來他自己寫了「我會怕」。前面那一句是想把怕說成一種喜好，聽起來比較不丟臉，讀的人卻一看就明白了。"
+    },
+    {
+     "id": "q7-afraid-of-dark-a08-3",
+     "level": "evaluate",
+     "prompt": "照後來加的規矩，寇爾看完這一百個理由以後，最可能怎麼做？",
+     "choices": [
+      "告訴他第一條是說謊，要他把每一條都重新寫過",
+      "把他的名字從表上擦掉，換成他五歲的弟弟來坐",
+      "問他怕的是什麼，看看哪一件可以先幫他弄好",
+      "告訴他一定要坐到天亮，這樣才會變成勇敢的人"
+     ],
+     "answer": 2,
+     "explanation": "第十二條說看理由是為了「有沒有哪一件，我們可以先幫你弄好」；第十一條說隨時可以回家，也不算逃跑，所以不會強迫，也不是在抓說謊。"
+    }
+   ],
+   "next": "a09"
+  },
+  "a09": {
+   "type": "line",
+   "speaker": "kober",
+   "text": "第九十九個。……你怕什麼？",
+   "en": "Number ninety-nine. What are you afraid of?",
+   "listen": "afraid",
+   "next": "a10"
+  },
+  "a10": {
+   "type": "line",
+   "speaker": "duty-boy",
+   "text": "黑啊。",
+   "en": "The dark.",
+   "listen": "dark",
+   "next": "a11"
+  },
+  "a11": {
+   "type": "line",
+   "speaker": "kober",
+   "text": "黑的哪一個地方？",
+   "en": "Which part of the dark?",
+   "listen": "which",
+   "next": "a12"
+  },
+  "a12": {
+   "type": "narration",
+   "text": "畢利的腳本來一直在踢地上的石頭，聽到這句，停了下來。從來沒有人這樣問過他。以前他一說怕黑，大家就說，有什麼好怕的，或者說，你都十歲了。他想了很久，寇爾就站在那裡等，連換一隻腳都沒有換。",
+   "en": "Billy stops kicking stones. Nobody has ever asked him that. People always say, \"There's nothing to be afraid of,\" or \"You're ten already.\"",
+   "listen": "nothing",
+   "next": "a13"
+  },
+  "a13": {
+   "type": "line",
+   "speaker": "duty-boy",
+   "text": "……是我看不到它，可是它說不定看得到我。",
+   "en": "I can't see it. But maybe it can see me.",
+   "listen": "maybe",
+   "next": "a14"
+  },
+  "a14": {
+   "type": "line",
+   "speaker": "kober",
+   "text": "嗯。",
+   "en": "Mm.",
+   "listen": "mm",
+   "next": "a15"
+  },
+  "a15": {
+   "type": "choice",
+   "prompt": "寇爾轉頭看你。你在旁邊，會說什麼？",
+   "options": [
+    {
+     "text": "「我九歲的時候也怕。第一次出門，我抓著被子。」",
+     "next": "a16"
+    },
+    {
+     "text": "「天黑以前，先去把門邊的每一個角落看一遍，好不好？」",
+     "next": "a18"
+    }
+   ]
+  },
+  "a16": {
+   "type": "line",
+   "speaker": "duty-boy",
+   "text": "騙人。你有龍，有龍的人才不會怕。",
+   "en": "I don't believe you. You have a dragon. People with dragons don't get scared.",
+   "listen": "dragon",
+   "next": "a17"
+  },
+  "a17": {
+   "type": "line",
+   "speaker": "dragon",
+   "text": "有龍的時候，他也怕。我也怕。兩個一起怕，比較擠，不過比較暖。",
+   "en": "He was afraid with a dragon. And so was I. Two of us under one blanket was a squeeze, but it was warmer.",
+   "listen": "squeeze",
+   "next": "a19"
+  },
+  "a18": {
+   "type": "narration",
+   "text": "畢利想了一下，說好，可是你要走前面。你們三個就沿著門廳走，柱子後面，櫃子底下，掃把的旁邊，每一個地方他都用燈照一次。櫃子底下找到一隻襪子。他說，好，現在這裡少一個了，剩下外面。",
+   "en": "The three of you look behind every pillar and under every cupboard. You find one sock. \"Good,\" says Billy. \"That's one less thing.\"",
+   "listen": "cupboard",
+   "next": "a19"
+  },
+  "a19": {
+   "type": "narration",
+   "text": "畢利沒有說他要不要坐。他說，他可以先看看凳子。爸爸揹著棉被從巷子口走過來，站在很遠的地方，沒有叫他，把棉被往肩膀上推了推。太陽已經碰到西邊的屋頂了。那年二月，天黑得很早。",
+   "en": "Billy doesn't say yes. He says he'll take a look at the stool first. His father waits far away with a blanket on his shoulder. The sun is already touching the roofs.",
+   "listen": "stool",
+   "next": "b01"
+  },
+  "b01": {
+   "type": "narration",
+   "text": "凳子上放著一盞燈，已經點好了，玻璃擦得很乾淨。燈底下壓著一張紙，摺了兩摺，外面寫著：「給明天坐在這裡的人。」昨天坐在這裡的是瑪芮。她管海上的事，臉晒得很黑，說話像在發命令，港口的人看到她，連站都會站直一點。",
+   "en": "A lamp is already burning on the stool, and there's a letter under it. \"For the person who sits here tomorrow.\" Last night it was Maree, who commands ships. Everyone at the harbor stands up straight when she walks by.",
+   "listen": "letter",
+   "next": "b02"
+  },
+  "b02": {
+   "type": "line",
+   "speaker": "duty-boy",
+   "text": "瑪芮？她什麼都不怕！她划小船回去接人，手都起水泡了！",
+   "en": "Maree? She isn't afraid of anything! She rowed back for those people until her hands were full of blisters!",
+   "listen": "afraid",
+   "next": "b03"
+  },
+  "b03": {
+   "type": "passage",
+   "title": "瑪芮留下的紙",
+   "hand": "letter",
+   "text": "明天坐在這裡的人：\n我不知道你是誰，表在牆的那一邊，我懶得走過去看。\n燈我擦好了，油還有七成。凳子的左腳短一點，不要往後靠，我靠過，跌了一次。沒有人看見，現在你知道了。\n昨天晚上我怕了。我寫給你，是因為天亮以後我就會忘記，會跟人家說，沒有啊，很好睡。\n我怕的是安靜。\n我在船上睡了四十年，從來沒有一個晚上是沒有水聲的。這裡半夜兩點以後，風停了，什麼聲音都沒有，我把耳朵伸得好長，聽到自己的心在跳，咚，咚，咚。我心裡想，瑪芮，妳在大浪裡面都沒有這樣，妳坐在陸地上，屁股底下是一張木頭凳子，妳在怕什麼？\n罵自己沒有用。越罵，心跳越快。\n後來我就小聲地數，像在船上量水深那樣，數一下，記一下。數到四百多，換班的公雞叫了。\n你要怕的，可能跟我不一樣。沒有關係，凳子是同一張。\n你怕的時候，可以想一想，昨天有一個五十九歲的船長坐在這裡，抓著一條圍巾，抓到圍巾都皺了。圍巾我摺好放回盒子裡了，皺的那一邊在下面。\n兩顆糖，我吃了一顆。另外一顆是你的。\n　　　　　　　　　　　　　　　　　　　瑪芮\n天亮以後補一句：我還記得。",
+   "glossary": [
+    {
+     "word": "七成",
+     "meaning": "十分裡面的七分。"
+    }
+   ],
+   "questions": [
+    {
+     "id": "q7-afraid-of-dark-b03-1",
+     "level": "interpret",
+     "prompt": "瑪芮說「罵自己沒有用。越罵，心跳越快」，後來她改用什麼方法？這個方法跟她有什麼關係？",
+     "choices": [
+      "她小聲地數數，那是她在船上量水深的習慣",
+      "她去把牆上的表看一遍，因為她做事很仔細",
+      "她把燈擦乾淨，因為在船上燈一定要很亮",
+      "她睡了一覺，因為她在船上每天都很好睡"
+     ],
+     "answer": 0,
+     "explanation": "她說「像在船上量水深那樣，數一下，記一下」。她沒有逼自己不要怕，是找一件自己熟悉、做得到的事來做，等到天亮。"
+    },
+    {
+     "id": "q7-afraid-of-dark-b03-2",
+     "level": "infer",
+     "prompt": "最後一行「天亮以後補一句：我還記得」，要跟前面哪一句放在一起，才看得懂她的意思？",
+     "choices": [
+      "我不知道你是誰，表在牆的那一邊",
+      "沒有人看見，現在你知道了",
+      "天亮以後我就會忘記，會跟人家說很好睡",
+      "你要怕的，可能跟我不一樣"
+     ],
+     "answer": 2,
+     "explanation": "她原本以為天亮就會忘記自己怕過，會裝成沒事。補這一句，表示她沒有忘，也沒有把這封信收回去，她願意讓別人知道。"
+    },
+    {
+     "id": "q7-afraid-of-dark-b03-3",
+     "level": "evaluate",
+     "prompt": "畢利一直以為瑪芮什麼都不怕。跟大家平常對他說的「有什麼好怕的」比起來，這封信對他最不一樣的地方是什麼？",
+     "choices": [
+      "信裡說明了黑暗裡面沒有東西，叫他不用擔心",
+      "信裡沒有叫他不要怕，她先說了自己怕什麼",
+      "信裡答應他，今天晚上瑪芮會過來陪他坐著",
+      "信裡教他一個方法，只要用了就再也不會怕"
+     ],
+     "answer": 1,
+     "explanation": "瑪芮沒有說黑暗裡沒有東西，也沒有保證方法一定有效。她說「凳子是同一張」，讓明天的人知道，連她坐在這裡也會怕。"
+    }
+   ],
+   "next": "b04"
+  },
+  "b04": {
+   "type": "narration",
+   "text": "畢利把信看了兩遍，摺回原來的樣子，壓回燈底下，壓好了又去摸一下。他用腳碰碰凳子的左腳，真的短一點。然後他坐下去，坐得很前面，只坐了一半。他從盒子裡拿出粉筆，問寇爾，寫在哪裡？",
+   "en": "Billy reads the letter twice and puts it back under the lamp. He touches the short leg with his foot. Then he sits down on the front half of the stool. \"Where do I write my name?\" he asks.",
+   "listen": "short",
+   "next": "b05"
+  },
+  "b05": {
+   "type": "narration",
+   "text": "他把名字寫在門上，畢，利，寫得很用力，粉筆灰一直掉。風在外面推了一下，不大，像有人用手肘碰碰門。門沒有動。他往後跳了一步，看看門，再看看自己的手，又走回去，把「利」最後一筆描粗了一點。",
+   "en": "He writes \"Billy\" on the great door. The wind gives it a small push, and the door doesn't move. He jumps back. Then he makes the last letter a little thicker.",
+   "listen": "push",
+   "next": "b06"
+  },
+  "b06": {
+   "type": "line",
+   "speaker": "boy-father",
+   "text": "我就睡在那一間。門不關。你叫一聲，我就來。叫小聲也可以。",
+   "en": "I'll be in that room, and I won't close the door. Just call me. You can even call me quietly.",
+   "listen": "close",
+   "next": "c01"
+  },
+  "c01": {
+   "type": "narration",
+   "text": "天整個黑了。門廳裡有一盞燈，照得到五步，五步以外就什麼都沒有。畢利把兩隻腳都收到凳子上，圍巾繞了三圈，只露出眼睛。他說你們可以回去了，他一個人可以。他說這句話的時候，手抓著你的袖子，沒有放。",
+   "en": "Now it's really dark. The lamp lights up five steps, and beyond that there's nothing. \"You can go home,\" says Billy. \"I'm fine.\" But he's holding on to your sleeve.",
+   "listen": "beyond",
+   "next": "c02"
+  },
+  "c02": {
+   "type": "choice",
+   "prompt": "你低頭看看他的手。",
+   "options": [
+    {
+     "text": "坐在地上，靠著門，陪他",
+     "next": "c03"
+    },
+    {
+     "text": "走到五步外面，黑黑的那裡去，跟他說話",
+     "next": "c04"
+    }
+   ]
+  },
+  "c03": {
+   "type": "narration",
+   "text": "地板很冰，你把外套鋪在底下。我把頭從窗戶伸進來，那時候我剛好塞得進去，下巴放在你們中間。我的鼻子裡有一點火光，一亮一亮的，跟著我吸氣吐氣。畢利看了一陣子，把一隻腳放下來了。",
+   "en": "You sit on your coat on the cold floor. I put my head through the window. There's a little fire in my nose, and it glows when I breathe. After a while, Billy puts one foot down.",
+   "listen": "glows",
+   "next": "c07"
+  },
+  "c04": {
+   "type": "narration",
+   "text": "你站起來，走一步，兩步，走到第六步，燈照不到你了。你在黑黑的地方叫他，畢利，我看得到你喔。他尖叫了一聲。你又說，我在這裡吃餅乾。他安靜了一下，問，什麼口味的？",
+   "en": "You walk into the dark, five steps, six. \"Billy, I can see you!\" you call. He screams. \"I'm eating a cookie,\" you say. It's quiet for a moment. \"What kind?\" asks Billy.",
+   "listen": "cookie",
+   "next": "c05"
+  },
+  "c05": {
+   "type": "line",
+   "speaker": "dragon",
+   "text": "沒有餅乾。他騙你的。……有嗎？",
+   "en": "There isn't any cookie. He's joking. Or is there?",
+   "listen": "joking",
+   "next": "c06"
+  },
+  "c06": {
+   "type": "narration",
+   "text": "有一塊，在你口袋裡，碎掉了。你走回燈光底下，分成三份。畢利一面嚼，一面看著你剛才站的那個地方，看了很久。他後來說，原來從那邊看過來，這裡這麼亮。",
+   "en": "There was one, in your pocket, in pieces. Billy chews and looks at the place where you stood. \"So from over there,\" he says, \"it's really bright here.\"",
+   "listen": "bright",
+   "next": "c07"
+  },
+  "c07": {
+   "type": "line",
+   "speaker": "duty-boy",
+   "text": "奇怪。剛剛那邊什麼都沒有，現在有一根柱子。……還有一把掃把。",
+   "en": "That's strange. There was nothing over there before. Now I can see a pillar. And a broom.",
+   "listen": "pillar",
+   "next": "c08"
+  },
+  "c08": {
+   "type": "line",
+   "speaker": "kober",
+   "text": "眼睛要等一下。坐久了，黑的裡面就有東西了。都是本來那些東西。",
+   "en": "Your eyes need time. If you sit long enough, things come out of the dark. They're the same old things.",
+   "listen": "time",
+   "next": "c09"
+  },
+  "c09": {
+   "type": "narration",
+   "text": "他就開始數。他不會量水深，他數看得見的東西。柱子，掃把，水桶，寇爾的帽子，牆上的那張表。每多看見一個，他就小聲念出來。數到第十四個，他停住了，抓緊你的手，說，第十四個在動。",
+   "en": "So he begins to count the things he can see. A pillar, a broom, a bucket, Cole's hat. At number fourteen he stops and grabs your hand. \"Number fourteen is moving,\" he says.",
+   "listen": "fourteen",
+   "next": "c10"
+  },
+  "c10": {
+   "type": "narration",
+   "text": "你們一起看過去。牆角有兩顆小小的光，一高一低，朝這裡過來，很慢，沒有聲音。我把鼻子的火吹亮一點。那是一隻貓，灰色的，肚子好大，嘴裡叼著一隻襪子。牠走到凳子底下，繞了兩圈，躺下來了。",
+   "en": "Two small lights are coming closer. I make my fire a little brighter. It's a grey cat with a very big belly, and it's carrying a sock.",
+   "listen": "cat",
+   "next": "c11"
+  },
+  "c11": {
+   "type": "line",
+   "speaker": "duty-boy",
+   "text": "你不是說牠是公的嗎？",
+   "en": "You said he was a boy!",
+   "listen": "boy",
+   "next": "c12"
+  },
+  "c12": {
+   "type": "line",
+   "speaker": "dragon",
+   "text": "……牠自己跟我說的！",
+   "en": "He told me he was!",
+   "listen": "told",
+   "next": "c13"
+  },
+  "c13": {
+   "type": "narration",
+   "text": "後來的事，書上沒有，表上也沒有，只有我們幾個知道。那天晚上，畢利一共叫了他爸爸一次，在半夜一點，叫得很大聲，不是因為怕，是要一條毛巾。貓生了三隻，兩隻灰的，一隻白的。他忙到天亮，燈油加了兩次。",
+   "en": "Billy called his father only once that night, at one o'clock. He wasn't scared. He needed a towel. There were three kittens, two grey ones and a white one.",
+   "listen": "towel",
+   "next": "d01"
+  },
+  "d01": {
+   "type": "narration",
+   "text": "公雞叫的時候，畢利用抹布把門上的名字擦掉。他摸摸自己的口袋，說，我還在，我叫畢利，我還沒有吃早餐。接下來換他寫了。他趴在凳子上，咬著筆，寫一個字，看一下凳子底下，寫一個字，又看一下。",
+   "en": "At dawn Billy wipes his name off the door. \"I'm still here,\" he says, \"and I'm still Billy.\" Now it's his turn to write. He looks under the stool after every word.",
+   "listen": "turn",
+   "next": "d02"
+  },
+  "d02": {
+   "type": "line",
+   "speaker": "duty-boy",
+   "text": "我可不可以寫我沒有怕？……不行喔。瑪芮都寫了。",
+   "en": "Can I write that I wasn't afraid? No, I can't. Maree wrote the truth.",
+   "listen": "wasn't",
+   "next": "d03"
+  },
+  "d03": {
+   "type": "recall",
+   "prompt": "他寫到一半，問你，瑪芮說兩個人怕的不一樣，也沒有關係。她下一句是怎麼寫的？",
+   "answer": "凳子是同一張",
+   "tiles": [
+    "凳",
+    "子",
+    "是",
+    "同",
+    "一",
+    "張",
+    "燈",
+    "盞",
+    "門",
+    "黑",
+    "我",
+    "怕"
+   ],
+   "notes": [
+    {
+     "title": "瑪芮的信",
+     "quote": "你要怕的，可能跟我不一樣。沒有關係，……"
+    },
+    {
+     "title": "瑪芮的信",
+     "quote": "昨天有一個五十九歲的船長坐在這裡，抓著一條圍巾"
+    }
+   ],
+   "almost": [
+    {
+     "text": "燈是同一盞",
+     "reply": "燈也是同一盞，沒有錯。可是她寫的是坐下去的那個東西，左腳還短一點。"
+    },
+    {
+     "text": "門是同一張",
+     "reply": "門也一直是這一扇。她寫的，是會坐到屁股底下的。"
+    }
+   ],
+   "miss": "想一想，瑪芮和畢利一前一後，都坐在什麼東西上面。",
+   "explanation": "怕的東西每個人不一樣，坐的地方是一樣的。她想說的是，連她坐在這裡也會怕，你不是第一個。",
+   "next": "d04"
+  },
+  "d04": {
+   "type": "narration",
+   "text": "他照著寫，寫了整整一張紙，寫完吹一吹，摺成兩摺，外面寫：給明天坐在這裡的人。寫好了，他又打開，把裡面念給你們聽，念得很快，念到有一句，他停了一下，還是念完了。",
+   "en": "He fills the whole page, folds it twice, and writes on the outside. Then he opens it again and reads it to you. He stops at one line, but he finishes it.",
+   "listen": "fills",
+   "next": "d05"
+  },
+  "d05": {
+   "type": "passage",
+   "title": "畢利留下的紙",
+   "hand": "letter",
+   "text": "明天坐在這裡的人：\n我叫畢利，我十歲。我昨天晚上怕黑。我本來寫了一百個理由，寇爾只問我第九十九個。\n我怕的是我看不到它，它看得到我。\n瑪芮怕安靜。這件事我只告訴你，你不要跟港口的人說。她教我數，可是我不會數水，我數看得到的東西。一開始只有五個，凳子算一個，我的腳算兩個。數到後來有二十六個。它們本來就在那裡，沒有一個在看我，掃把沒有眼睛。\n只有一個有在看我，是一隻貓。\n凳子底下現在有三隻小貓，請你把腳放輕一點。白的那隻踩到我的手，牠的腳底是粉紅色的，涼涼的。我那時候忘記怕了，忘了大概兩個鐘頭。後來想起來，又怕了一下。\n燈油我加過了，有八成。左腳還是短的，我塞了一張紙進去，是第一到第五十個理由。\n糖我吃了，我放了一顆新的，是我自己的，檸檬的。\n如果你也怕，你可以寫下來，留給後天的人。如果你不怕，你也可以寫，寫你在這裡聽到什麼。\n我明年還會再來，表上有寫。我可能還是會怕。\n　　　　　　　　　　　　　　　　　　　畢利",
+   "glossary": [
+    {
+     "word": "八成",
+     "meaning": "十分裡面的八分。"
+    }
+   ],
+   "questions": [
+    {
+     "id": "q7-afraid-of-dark-d05-1",
+     "level": "infer",
+     "prompt": "把兩封信放在一起看，畢利從瑪芮那裡學到方法，又把方法改成自己的。他改了哪裡？",
+     "choices": [
+      "瑪芮數的是水深，他改成數眼睛看得到的東西",
+      "瑪芮數到四百多，他覺得太多，只數到二十六",
+      "瑪芮小聲地數，他數得很大聲，要讓爸爸聽到",
+      "瑪芮數到公雞叫，他數到小貓生出來就停止了"
+     ],
+     "answer": 0,
+     "explanation": "他寫「她教我數，可是我不會數水，我數看得到的東西」。數水深是瑪芮熟悉的事，畢利怕的是看不見，所以他數看得見的，剛好用得上。"
+    },
+    {
+     "id": "q7-afraid-of-dark-d05-2",
+     "level": "interpret",
+     "prompt": "畢利寫「我那時候忘記怕了……後來想起來，又怕了一下」「我可能還是會怕」。他這樣寫，跟寫「我以後都不怕了」有什麼不同？",
+     "choices": [
+      "比較好笑，明天的人看了，就會忘記自己正在害怕",
+      "比較可憐，明天的人看了，就會願意跟他換一天",
+      "比較沒有禮貌，好像在說瑪芮教的方法沒有用",
+      "比較老實，明天也會怕的人看了，不會覺得自己很差"
+     ],
+     "answer": 3,
+     "explanation": "他沒有假裝一個晚上就變勇敢。會怕、忘記一下、又想起來，是真的那一晚。明天的人要是也這樣，就知道不只自己一個。"
+    },
+    {
+     "id": "q7-afraid-of-dark-d05-3",
+     "level": "evaluate",
+     "prompt": "兩封信都提到了凳子、燈油和糖。放在這樣的信裡，這些小事有什麼作用？",
+     "choices": [
+      "讓明天的人知道，有人替他先坐過、先想過",
+      "沒有什麼作用，只是紙太大了，想把它寫滿",
+      "是在提醒寇爾，凳子和燈油都應該要換新的",
+      "是為了證明自己很認真，整個晚上都沒有睡"
+     ],
+     "answer": 0,
+     "explanation": "凳子短一腳、油還有幾成、糖留了一顆，都是坐過的人才知道的事。寫信的人不能來陪，就把這些先弄好，明天的人一坐下就用得到。"
+    }
+   ],
+   "next": "d06"
+  },
+  "d06": {
+   "type": "line",
+   "speaker": "next-aunt",
+   "text": "早安。……我是二月十二日。我先說喔，我什麼都不怕，我只怕我坐在這裡，我先生一個人在家，把鍋子燒掉。",
+   "en": "Good morning. I'm February twelfth. I'm not afraid of anything. Well, my husband is home alone, and he may burn the pot.",
+   "listen": "afraid",
+   "next": "d07"
+  },
+  "d07": {
+   "type": "choice",
+   "prompt": "畢利把信交給她。盒子裡已經有兩張紙了。他問你，以後的人，也要寫嗎？",
+   "options": [
+    {
+     "text": "「想寫的就寫。寫好放進盒子，想看的人自己拿。」",
+     "next": "d08",
+     "effects": [
+      {
+       "kind": "flag",
+       "flag": "q7-dark-own"
+      }
+     ]
+    },
+    {
+     "text": "「坐下來先抽一張，念給門聽。它一個晚上也很無聊。」",
+     "next": "d09",
+     "effects": [
+      {
+       "kind": "flag",
+       "flag": "q7-dark-read"
+      }
+     ]
+    }
+   ]
+  },
+  "d08": {
+   "type": "line",
+   "speaker": "kober",
+   "text": "沒有規定。……盒子我換一個大一點的。",
+   "en": "It isn't a rule. But I'll get a bigger box.",
+   "listen": "bigger",
+   "next": "d10"
+  },
+  "d09": {
+   "type": "line",
+   "speaker": "duty-boy",
+   "text": "那我先念！我念我自己的！……門，你聽好喔。",
+   "en": "Then I'll go first! I'll read mine! Listen carefully, door.",
+   "listen": "first",
+   "next": "d10"
+  },
+  "d10": {
+   "type": "narration",
+   "text": "寇爾蹲下去看小貓，他蹲了很久，站起來的時候膝蓋響了一聲。他把凳子底下的位子用粉筆圈起來，在旁邊寫，有人。畢利的爸爸來接他，棉被還揹在肩膀上，摺得好好的，看起來整個晚上都沒有打開過。",
+   "en": "Cole draws a circle around the kittens and writes, \"Taken.\" Billy's father comes to take him home. The blanket on his shoulder is still folded. It doesn't look as if he had opened it at all.",
+   "listen": "taken",
+   "next": "d11"
+  },
+  "d11": {
+   "type": "branch",
+   "if": {
+    "flag": "q7-dark-own"
+   },
+   "then": "d12",
+   "else": "d13"
+  },
+  "d12": {
+   "type": "ending",
+   "endingId": "own-paper",
+   "title": "第九十九個理由",
+   "entry": "輪到全城最怕黑的畢利守門，他寫了一百個理由要請假，第九十九個是，我會怕。前一天守門的瑪芮留了一盞燈和一封信，說她怕安靜。畢利就數看得見的東西，數到一隻貓，貓生了三隻小貓。他也留了一封信給明天的人，盒子裡的紙越來越多。",
+   "rewards": [
+    {
+     "kind": "coins",
+     "amount": 25
+    },
+    {
+     "kind": "item",
+     "id": "star-tart"
+    }
+   ]
+  },
+  "d13": {
+   "type": "ending",
+   "endingId": "read-aloud",
+   "title": "念給門聽",
+   "entry": "「門，你聽好喔。」畢利把他寫的信念了一遍，寫他昨天晚上怕黑，忘記了兩個鐘頭，又想起來。前一張是瑪芮寫的，她怕安靜。現在每個來守門的人，坐下來都先抽一張，念給門聽。凳子底下還有三隻小貓，也跟著聽。",
+   "rewards": [
+    {
+     "kind": "coins",
+     "amount": 25
+    },
+    {
+     "kind": "item",
+     "id": "star-tart"
+    }
+   ]
+  }
+ }
+}

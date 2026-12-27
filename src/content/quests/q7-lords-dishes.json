@@ -1,0 +1,920 @@
+{
+  "questId": "q7-lords-dishes",
+  "title": "五位塔主輪流洗碗",
+  "curriculum": [
+    "綜 輔 Dc-IV-2",
+    "數 N-7-1",
+    "國 Bd-IV-2"
+  ],
+  "grade": 7,
+  "thread": "daily",
+  "status": "published",
+  "zone": "everlight-tower",
+  "giver": "蘿絲",
+  "note": "塔裡九十三個碗全部髒了。蘿絲說，五位塔主從今天起自己洗，不洗沒有晚餐。她請你去水槽邊看著，不要讓他們打起來。",
+  "needs": [
+    "done:m7-three-days"
+  ],
+  "cast": {
+    "glenn": "葛蘭",
+    "elaine": "伊蓮",
+    "maree": "瑪芮",
+    "rhodes": "羅德",
+    "cyrus": "賽勒斯",
+    "lia": "莉亞",
+    "apprentice": "諾拉",
+    "scale-sentinel-blank": "衡塔的天平衛士",
+    "scale-sentinel-restored": "衡塔的天平衛士"
+  },
+  "beats": [
+    {
+      "object": "dish-sink",
+      "at": "a01",
+      "until": "b01",
+      "objective": "二月十一日傍晚，樓下沒有一個乾淨的碗。去水槽邊看看"
+    },
+    {
+      "object": "dish-stacks",
+      "at": "b01",
+      "until": "c01",
+      "objective": "二月十四日，賽勒斯被三十一個碗難倒了，已經排了一個早上"
+    },
+    {
+      "object": "dish-scale",
+      "at": "c01",
+      "until": "d01",
+      "objective": "二月二十四日，葛蘭請了一位老朋友來，要把碗分得一樣重"
+    },
+    {
+      "object": "dish-sink",
+      "at": "d01",
+      "until": "e01",
+      "objective": "林妮拿著兩張紀錄，站在水槽邊看了很久。去問她在看什麼"
+    },
+    {
+      "object": "dish-pots",
+      "at": "e01",
+      "objective": "二月二十八日，蘿絲放假一天。五口鍋子，五位塔主"
+    }
+  ],
+  "adds": [
+    {
+      "id": "dish-sink",
+      "kind": "clue",
+      "sprite": "detail-wash-tub",
+      "name": "樓下的水槽",
+      "at": [
+        14,
+        10
+      ],
+      "when": "before",
+      "talk": [
+        "一個很大的石頭水槽。旁邊的碗一直疊到窗臺上，最上面那個在晃。"
+      ]
+    },
+    {
+      "id": "dish-stacks",
+      "kind": "clue",
+      "sprite": "table",
+      "name": "疊碗的桌子",
+      "at": [
+        12,
+        10
+      ],
+      "when": "before",
+      "talk": [
+        "桌上的碗分成好幾疊，每一疊旁邊都放著一張小紙條，寫著數目，又全部劃掉了。"
+      ]
+    },
+    {
+      "id": "dish-scale",
+      "kind": "clue",
+      "sprite": "detail-big-scale",
+      "name": "來幫忙的大秤",
+      "at": [
+        11,
+        13
+      ],
+      "when": "before",
+      "talk": [
+        "兩個大秤盤，一邊放著碗，另一邊也放著碗。中間那根桿子抖得很厲害。"
+      ]
+    },
+    {
+      "id": "dish-pots",
+      "kind": "clue",
+      "sprite": "hearth",
+      "name": "五口鍋子的爐臺",
+      "at": [
+        14,
+        13
+      ],
+      "when": "before",
+      "talk": [
+        "爐臺上一排五口鍋子，每一口都冒著煙，有兩口冒得不太對。"
+      ]
+    },
+    {
+      "id": "dish-roster",
+      "kind": "clue",
+      "sprite": "detail-relay-roster",
+      "name": "洗碗輪班表",
+      "at": [
+        14,
+        10
+      ],
+      "when": "after",
+      "talk": [
+        "一張輪班表，五種筆跡，每一個名字都塗改過。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "dish-roster",
+      "ending": "own-station",
+      "talk": [
+        "輪班表上寫著五件事，後面各有一個名字。五種筆跡，全部塗改過，最後改回一開始的樣子。",
+        "「數碗：葛蘭。」旁邊有人加了一句：「他說三十一，就是三十一。不要再問了。」"
+      ]
+    },
+    {
+      "object": "dish-roster",
+      "ending": "swap-daily",
+      "talk": [
+        "輪班表是一個圓圈，每天轉一格。五種筆跡，全部塗改過，今天輪到伊蓮數碗。",
+        "她在數目旁邊寫：「大概三十一。」葛蘭在底下寫：「我沒有說話。」"
+      ]
+    },
+    {
+      "object": "rose-tower",
+      "talk": [
+        "「洗碗的事不要問我，牆上有表。……我只管一件，飯前要洗手，塔主也要。」"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "辦桌以後的那一鍋",
+    "kind": "life",
+    "text": "五口鍋子倒在一起的湯，臺灣也有，叫「菜尾湯」。「菜尾」是臺語，說的是喜宴上大家吃不完、剩下來的菜。從前家裡有喜事，會請總舖師到門口來辦桌，客人散了，主人把剩下的菜倒進大桶，分給來幫忙的親戚和鄰居帶回去，再煮一次。裡面可能有白菜滷，有豬肚，也有排骨，每一桌剩的不一樣，所以每一鍋的味道都不同。現在餐廳賣的菜尾湯，多半是特地用新鮮的菜煮的。家裡有剩菜的話，要早點放進冰箱，吃以前請大人整鍋煮滾，聞起來怪怪的就不要吃。",
+    "sketch": [
+      "喜宴",
+      "剩下的菜",
+      "大桶",
+      "分給鄰居"
+    ],
+    "sources": [
+      "https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&tsha=%E8%8F%9C%E5%B0%BE",
+      "https://www.businesstoday.com.tw/article/category/80730/post/200910220014/"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "蘿絲有一條規矩：嘴裡有東西的時候不准說話，誰破了規矩，誰洗碗。二月初那幾天，這條規矩好用得不得了，瑪芮一個人就洗了七次。後來大家學乖了，每個人都閉著嘴嚼，嚼完才吵。從昨天晚上到今天，一整天沒有人犯規，也就一整天沒有人洗碗。",
+      "en": "Rose has a rule. Nobody may speak with food in their mouth, and anyone who breaks the rule washes the dishes. In the first days of February, it worked beautifully. Maree alone washed them seven times. Then everyone learned to chew first and shout later. Since last night, nobody has broken the rule, and so nobody has washed a single dish all day.",
+      "listen": "rule",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "二月十一日傍晚，塔裡的九十三個碗，九十三個都是髒的。水槽在塔門口旁邊的棚子底下，碗從水槽疊到凳子上，又從凳子疊到窗臺上。蘿絲站在前面，兩隻手插在圍裙上。五位塔主站成一排，最老的七十幾歲，最年輕的也快五十了，誰也不敢先開口。",
+      "en": "By the evening of February eleventh, there are ninety-three bowls in the tower, and all ninety-three are dirty. The sink is under a little roof beside the tower door, and the bowls are piled from the sink to the bench and from the bench to the windowsill. Rose stands in front of them with her hands on her hips. The five lords stand in a line. The youngest is almost fifty, and the oldest is over seventy, but none of them dares to speak first.",
+      "listen": "dirty",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "rose",
+      "expr": "determined",
+      "text": "從今天起，你們五個輪流洗。怎麼輪，我不管。不洗，沒晚餐。",
+      "en": "From today on, the five of you take turns. I don't care how you do it. No dishes, no dinner.",
+      "listen": "turns",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "我洗了七次！Seven times! 他們先洗滿七次，再來跟我說輪流。",
+      "en": "I've already done it seven times! Let them all do it seven times first. Then we can talk about turns.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "塔主管書，管糧，管船。洗碗這件事，誓詞裡面沒有寫。",
+      "en": "A lord looks after books, or grain, or ships. There's nothing about dishes in our oath.",
+      "listen": "oath",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "rose",
+      "text": "吃飯有沒有寫？",
+      "en": "Is there anything about eating?",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "誓詞裡面也沒有寫吃飯。賽勒斯把袖子捲了起來。蘿絲把抹布塞在你手裡，說你在這裡看著，不要幫他們洗，看他們不要打起來就好。她自己上樓去了，走以前把麵包籃一起提走。",
+      "en": "There is nothing about eating in the oath, either. Cyrus rolls up his sleeves. Rose pushes a dishcloth into your hands. \"You stay and watch,\" she says. \"Don't wash anything for them. Just don't let them fight.\" Then she goes upstairs, and she takes the bread basket with her.",
+      "listen": "basket",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "tale",
+      "title": "第一個晚上",
+      "text": "葛蘭先走到水槽前面，沒有碰水。他開始數。一個，兩個，三個。他的手會抖，碗在他手裡叮叮響。數到六十二，瑪芮打了一個噴嚏，他停下來，說，等一下，從頭來。第二次數到八十，換他自己打噴嚏。\n\n「洗完再數！」瑪芮說。\n\n「洗完才發現少了，要去哪裡找？」葛蘭說。\n\n他數了三遍，水都涼了。蘿絲不在，希爾薇去提熱水，用兩桶冷水兌到手放得進去的溫度，才倒進水槽。\n\n瑪芮拿一塊炭，在水槽裡面畫了一條線。水到線為止，碗放進去，水會升高，超過線的碗就不可以下水。她站在旁邊守著，進去九個，第十個被她攔下來，那個碗的旁邊貼著飯粒，孤零零地站在水槽邊上。\n\n「還有很大的空位。」賽勒斯說。\n\n「船翻以前，每個人都說還有空位。」瑪芮說。\n\n伊蓮排第三。她把碗拿起來，對著燈看，小聲地說：「可能會破。」洗好了，放下，再拿一個，又說：「可能會破。」說到第八個，羅德很有禮貌地往後站了一步，問哈根，這些碗是不是有危險。\n\n羅德洗得最好，也洗得最快。他洗完一個，放在左邊，轉過頭，看見左邊有一個溼溼的碗，就拿起來再洗一次。那個碗他洗了五次，乾淨得可以照出他的鼻子。右邊那一疊，一個也沒有少。\n\n賽勒斯不洗，他排。每一個碗的底下都有一個字，是燒碗的人寫的，有「福」，有「金」，有「吉」。還有十幾個什麼字也沒有，他把那幾個拿在手上，看了又看，不知道該叫它們站到哪裡去。他說不照順序放，明天誰找得到哪一個。葛蘭問，照什麼順序？賽勒斯說當然是照筆畫。瑪芮說，我要喝湯，我為什麼要先知道筆畫？\n\n莉亞從塔裡跑出來，說她也要洗。羅德蹲下去，跟她一樣高，問她幾歲。她說七歲半。羅德說不行，水燙，地滑，孩子不可以站在這裡。他說完站起來，把那個溼溼的碗又拿起來洗了一遍。\n\n說到筆畫的時候，水又涼了，希爾薇再去提了一次。\n\n你坐在臺階上，手裡抓著那條抹布，數一數，乾淨的碗有四個，其中一個是羅德洗了五次的那一個。樓上傳來麵包的香味，聞得很清楚。小龍把頭從門口伸進來看了一眼，說牠要去跟蘿絲說，牠從頭到尾都沒有用過碗。",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "那天晚上，五位塔主到了半夜才吃到冷麵包，用手拿的。第二天也一樣。第三天，葛蘭替大家想了一個辦法，一人洗一天。後來輪到他那天，他數到天黑，一個也沒有洗。",
+      "en": "That night, the five lords don't eat until midnight. They have cold bread, and they hold it in their hands. The next day is no better. On the third day, Glenn has an idea: one person for each day. But when his own day comes, he counts until it is dark and doesn't wash a thing.",
+      "listen": "midnight",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "二月十四日，你下樓的時候，賽勒斯站在疊碗的桌子旁邊，桌上只有乾淨的碗，他的臉色卻很不好看。塔裡一餐有三十一個人吃飯，有些是走遠路來排隊的客人。一餐三十一個碗，三餐剛好九十三個。他要把這一餐的碗疊好。",
+      "en": "On February fourteenth, you find Cyrus at the table with a pile of clean bowls and an unhappy face. Thirty-one people eat each meal in the tower, and some of them are visitors who have come a long way to ask a question. Thirty-one bowls a meal, three meals a day, and that makes ninety-three. He is trying to stack one meal's worth.",
+      "listen": "stack",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "我只有一個要求，每一疊要一樣高。這個要求很過分嗎？……兩個一疊，剩一個。三個一疊，剩一個。五個一疊，也剩一個。",
+      "en": "I ask for only one thing. Every stack should be the same height. Is that too much? With twos, there's one left over. With threes, there's one left over. With fives, there's one left over, too.",
+      "listen": "height",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "每一次都剩一個，而且他一直覺得是同一個，碗底寫著「吉」。他懷疑葛蘭數錯了。葛蘭說，你可以說我的麵包烤焦，不可以說我數錯。他們兩個隔著桌子互相瞪。你把碗拿過來，自己試。",
+      "en": "There is always one left over, and Cyrus thinks that it is the same bowl every time. He suspects that Glenn has counted wrong. \"You can say that I burn my bread,\" says Glenn, \"but you can't say that I count wrong.\" They stare at each other over the table. You pull the bowls toward you and try it for yourself.",
+      "listen": "suspects",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "choice",
+      "prompt": "兩個、三個、五個一疊，都試過了，都會剩。接下來要不要試六個一疊？",
+      "options": [
+        {
+          "text": "要試。六個一疊跟三個一疊不一樣，說不定剛好",
+          "next": "b05"
+        },
+        {
+          "text": "不用試。六個一疊可以拆成兩疊三個，三個一疊都會剩，六個也一定會剩",
+          "next": "b06"
+        }
+      ]
+    },
+    "b05": {
+      "type": "narration",
+      "text": "你疊了六個，再疊六個，疊到第五疊，還剩一個。你把每一疊從中間分開，就變成十疊三個，跟剛才賽勒斯試過的一模一樣，剩的也是那一個。葛蘭在旁邊看著，沒有說話，把那個碗又放回你手上。",
+      "en": "You make stacks of six. After five of them, there is still one left. When you split each stack in the middle, you get ten stacks of three, exactly like the ones Cyrus made before, with the same bowl left over. Glenn is watching. He doesn't say anything. He just puts that bowl back in your hand.",
+      "listen": "split",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "所以四也不用試，因為兩個一疊都不行。七個一疊，四疊，剩三個。再往上，十一個一疊，只夠疊兩疊，剩九個。你想了想，要是每疊超過五個，疊數就會變成五疊以下，兩疊、三疊、四疊、五疊，你從另外一邊看，早就試過了。三十一個碗，怎麼疊都不會剛好。",
+      "en": "Fours won't work, either, because twos don't. With sevens, you get four stacks and three left over. With elevens, there are only two stacks, and nine are left. If each stack has more than five bowls, then there can be only five stacks or fewer, and you have already tried all those numbers, just from the other side. Thirty-one will never come out even.",
+      "listen": "either",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "glenn",
+      "expr": "smile",
+      "text": "這種數目，我爸爸叫它「不肯分家的」。二、三、五、七、十一，再上去還有。……我數的時候，最喜歡碰到它們，不會數到一半分心。",
+      "en": "My father called them \"the ones that won't be split.\" Two, three, five, seven, eleven, and there are more. I like meeting them when I count.",
+      "listen": "split",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "cyrus",
+      "expr": "weary",
+      "text": "全國這麼多數目，蘿絲偏偏煮三十一個人的飯。",
+      "en": "There are so many numbers in the kingdom, and Rose has to cook for thirty-one.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "就在這時候，水槽那邊傳來「可能會破」，接著是「啪」的一聲。大家都轉過頭。伊蓮手上拿著半個碗，另外半個在水裡。她的臉白得跟碗一樣，小聲說：「破了。」",
+      "en": "At that moment, a voice by the sink says, \"It might break.\" Then comes a crack. Everybody turns around. Elaine is holding half a bowl, and the other half is in the water. Her face is as white as the bowl. \"It broke,\" she says.",
+      "listen": "crack",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "葛蘭跑過去看她的手有沒有割到，叫她不要伸手去水裡撈，他拿布包著，一片一片夾出來。賽勒斯沒有動。他看著桌上，嘴巴慢慢地數，眼睛愈來愈亮。",
+      "en": "Glenn runs over to see if she has cut herself. \"Don't put your hand in the water,\" he says, and he picks out the pieces with a thick cloth. Cyrus hasn't moved. He is looking at the table. His lips are counting, and his eyes grow brighter and brighter.",
+      "listen": "pieces",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "cyrus",
+      "expr": "excited",
+      "text": "三十個！兩個一疊、三個一疊、五個、六個、十個，全部都可以！……伊蓮，謝謝妳！",
+      "en": "Thirty! Stacks of two, three, five, six, ten! They all work! Elaine, thank you!",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "elaine",
+      "expr": "surprised",
+      "text": "……不客氣？",
+      "en": "You're welcome?",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "narration",
+      "text": "那天賽勒斯疊了六疊，一疊五個，高高興興地吃完飯。第二天早上，三十一個人坐下來，有一個人沒有碗。賽勒斯把自己的碗讓給客人，站在旁邊等別人喝完，借了碗洗一洗，再喝自己的。他喝完，去樓下找出一個缺角的，重新疊了三十一個。剩下的那一個，他放在最上面，用一張小紙條墊著，免得它滑下來。",
+      "en": "That day, Cyrus makes six stacks of five and eats his supper in high spirits. The next morning, thirty-one people sit down, and one of them has no bowl. Cyrus gives his own to the visitor and waits until somebody is finished. Then he borrows that bowl, washes it, and has his own soup. Afterward, he goes downstairs to find another bowl, one with a chip in it. Now there are thirty-one again. He puts the odd one on top, with a piece of paper under it so that it won't slip.",
+      "listen": "odd",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "narration",
+      "text": "葛蘭把破掉的那個記進他的帳裡。他那本帳攤在窗臺上晾，被水濺溼了一角。你本來只想看他怎麼寫「破一個」，結果從第一行看了下去。",
+      "en": "Glenn writes the broken bowl down in his account book, which is lying open on the windowsill to dry. One corner of it is wet. You only want to see how he writes \"one bowl broken,\" but you begin at the first line and keep on reading.",
+      "listen": "account",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "passage",
+      "title": "葛蘭的碗帳",
+      "text": "一共九十三個。二月二日找齊的，有的在樓梯底下，有的墊在花盆底下，有兩個在鴿子籠裡裝水。鴿子的那兩個，我另外補了木盆給牠們。\n碗底有字的七十八個，「吉」二十二，「福」三十，「金」二十六。沒有字的十五個。賽勒斯請我查那十五個是誰燒的，我查了兩天，查不到。燒碗的人大概那天忘了，也可能不識字。\n\n最大的一個，是瑪芮從船上帶來的，本來拿來舀船底的水，盛湯可以盛三個人的份。她說她只喝一碗。\n缺角的有十一個。不丟。缺角的給塔主用，好的給客人用。\n破掉的一個，二月十四日，伊蓮。同一天從倉庫找出一個補上，也是缺角的。現在還是九十三。\n最小的一個，藍的，不是塔裡的。是佩里自己帶來的，用布包著，放在他枕頭旁邊。他平常不用，問他，他說捨不得，那是他阿嬤給他的，在家裡只有發燒的時候才用那個碗吃粥。我把它也數進來了，因為有一天莉亞拿錯，跟別的碗一起端下樓。\n\n二月十三日，羅德洗碗。我站在旁邊替他數，他一共洗了四十次。乾淨的碗，八個。我沒有跟他說。他洗得很高興，而且那八個真的非常乾淨。\n\n賽勒斯今天問我，為什麼一定要數。我說習慣了。\n其實是這樣。從前我們家有三個碗。歉收那年冬天，有一天晚上，我媽媽在桌上只擺了兩個。我問她，她說她吃過了。我那時候十四歲，已經會數數了，我看著桌上那兩個碗，沒有說話。\n所以我現在每一餐都數。碗要跟人一樣多，而且每一個都盛過東西，我才坐下來吃。\n這一頁溼了，字有一點糊。晾乾了再說。",
+      "questions": [
+        {
+          "id": "q7-lords-dishes-b15-1",
+          "level": "interpret",
+          "prompt": "葛蘭跟賽勒斯說「習慣了」，帳本上卻寫了另外一段。從那一段看，他數碗是為了什麼？",
+          "choices": [
+            "怕塔裡的碗又被人家拿去餵鴿子",
+            "看看是不是每一個人都有東西可以吃",
+            "證明他十四歲的時候就很會數數了",
+            "讓賽勒斯知道他從來沒有數錯過"
+          ],
+          "answer": 1,
+          "explanation": "那年桌上少一個碗，就是他媽媽沒有吃。所以他現在要等碗跟人一樣多，每一個都盛過，才肯坐下來吃。"
+        },
+        {
+          "id": "q7-lords-dishes-b15-2",
+          "level": "infer",
+          "prompt": "要是有一天，佩里自己開口說要用那個藍碗，最可能是因為什麼？",
+          "choices": [
+            "他想跟客人換一個好一點的碗用",
+            "他聽說葛蘭把藍碗也數進塔裡了",
+            "他覺得缺角的碗會割到自己的嘴",
+            "他不舒服，想起在家裡生病的時候"
+          ],
+          "answer": 3,
+          "explanation": "帳上說他平常捨不得用，在家裡只有發燒的時候才用它吃粥。所以他會要那個碗，多半是身體不舒服了。"
+        },
+        {
+          "id": "q7-lords-dishes-b15-3",
+          "level": "infer",
+          "prompt": "二月十三日，羅德「一共洗了四十次，乾淨的碗八個」。把這一句跟第一個晚上的事放在一起，那天出了什麼事？",
+          "choices": [
+            "同樣的幾個碗，他平均每一個洗了五次",
+            "他洗到第八個就累了，後面都沒有洗乾淨",
+            "有三十二個碗洗好以後，又被客人拿去用了",
+            "葛蘭站在旁邊數，數到一半又從頭來過"
+          ],
+          "answer": 0,
+          "explanation": "第一個晚上，羅德看見左邊有溼的碗，就拿起來再洗一次。四十次分給八個碗，一個剛好五次。"
+        }
+      ],
+      "hand": "page",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "narration",
+      "text": "你把帳本闔起來，放回窗臺上，溼的那一角朝著太陽。葛蘭剛好走過來，問你在看什麼。你說，看你怎麼寫「破一個」。他點頭，把桌上那三十一個碗又數了一遍。你沒有說話，跟著他數，數到三十一，兩個人同時停下來。",
+      "en": "You close the book and put it back on the windowsill, with its wet corner toward the sun. Just then Glenn comes by and asks what you were reading. \"How you wrote about the broken one,\" you say. He nods and begins to count the bowls on the table once more. You count along with him. At thirty-one, both of you stop at the same moment.",
+      "listen": "nods",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "一人洗一天，不行。照筆畫排，不行。葛蘭又想出一個辦法：把麵包挖空，當成碗，裝湯進去，喝完連碗一起吃掉，什麼也不必洗。這個辦法好極了，大家鼓掌。吃完晚餐，葛蘭去數麵包，數完坐在地上。一餐吃掉三十一條。",
+      "en": "One person a day doesn't work, and neither does Cyrus's order. Then Glenn has another idea. They will cut the middle out of the bread and pour the soup inside. When you finish the soup, you eat the bowl, and there is nothing to wash! Everyone claps. After supper, Glenn goes to count the bread that is left, and then he sits down on the floor. They have eaten thirty-one loaves in one meal.",
+      "listen": "loaves",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "smile",
+      "text": "我也有一個辦法。我來舔。舌頭很大，三十一個，一下子就好了。我舔過的地方都亮亮的喔。",
+      "en": "I have an idea, too. I'll lick them! I have a very big tongue, so thirty-one won't take long. Everything I lick comes out nice and shiny.",
+      "listen": "tongue",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "五位塔主沒有馬上回答。你看著他們的臉，發現他們真的在想。蘿絲從樓上探出頭來，手裡拿著擀麵棍，只說了一個字：「不。」",
+      "en": "The five lords don't answer right away. You look at their faces, and you realize that they are really thinking about it. Rose puts her head out of the window upstairs. She is holding her rolling pin. \"No,\" she says.",
+      "listen": "realize",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "第十天，賽勒斯寫了一篇〈洗碗辦法〉，寫在很好的紙上，站到水槽前面念給大家聽。他念得很慢，每一條後面都停下來，等人點頭。葛蘭聽到第一條就坐不住了，一直看你，又看窗臺上那本帳。他自己不好意思開口，用手肘碰了你一下。",
+      "en": "On the tenth day, Cyrus writes \"How to Wash Dishes\" on his best paper and reads it aloud in front of the sink. He reads slowly and stops after each point, waiting for people to nod. Glenn can't sit still. He looks at you, and then at his account book on the windowsill. He is too shy to speak up himself, so he gives you a push with his elbow.",
+      "listen": "elbow",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "testify",
+      "speaker": "cyrus",
+      "prompt": "這篇辦法哪裡跟葛蘭的帳對不起來？把那一行念給他聽",
+      "claims": [
+        {
+          "text": "這九十三個碗，每一個都是塔裡的，怎麼排，由我來定。",
+          "evidence": "blue",
+          "reply": "……那個藍的，我昨天還把它排在福字後面。我去跟佩里說一聲。"
+        },
+        {
+          "text": "每一個碗的底下都有字。照筆畫排，一個也不會亂。",
+          "evidence": "blank",
+          "reply": "十五個？……我知道有。我以為只有我看到。那十五個，我一直排在最後面，心裡很不舒服。"
+        },
+        {
+          "text": "缺角的十一個，不要丟，留給我們塔主自己用。"
+        },
+        {
+          "text": "羅德二月十三日一天洗乾淨四十個，請大家學他。",
+          "evidence": "eight",
+          "reply": "八個。……羅德，那天你辛苦了。真的，非常辛苦。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "blue",
+          "title": "葛蘭的帳，最小的一個",
+          "quote": "不是塔裡的。是佩里自己帶來的"
+        },
+        {
+          "id": "blank",
+          "title": "葛蘭的帳，碗底的字",
+          "quote": "沒有字的十五個"
+        },
+        {
+          "id": "eight",
+          "title": "葛蘭的帳，二月十三日",
+          "quote": "乾淨的碗，八個"
+        },
+        {
+          "id": "dove",
+          "title": "葛蘭的帳，開頭",
+          "quote": "有兩個在鴿子籠裡裝水"
+        }
+      ],
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "rhodes",
+      "expr": "smile",
+      "text": "不客氣。……我洗碗了嗎？",
+      "en": "You're welcome. Did I wash some dishes?",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "吵到第十三天，瑪芮說她算過了，她洗的碗比別人髒。羅德說他洗得比較多，其實是同一個。葛蘭說，誰洗幾個是小事，問題是碗有大有小。這時候你想出一個好辦法。你說，不要算個數，秤重量好了，每個人洗一樣重，最公平。",
+      "en": "By the thirteenth day of the fight, Maree claims that her bowls are dirtier than everyone else's. Rhodes says that he washes the most, though it is really the same bowl. Glenn says the trouble is that some bowls are big and some are small. Then you come up with a great idea. Don't count them. Weigh them! If everyone washes the same weight, it will be perfectly fair.",
+      "listen": "weight",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "五個人都說好，這是二月一日以來的第一次。你站在中間，覺得自己長高了一點。葛蘭說他有一位老朋友，月初就從衡塔來了，在城門邊替排隊的人量麥子。二月二十四日傍晚，牠量完最後一袋，走過來，兩隻手各端著一個大秤盤。這位衛士量過全國的麥子，從來沒有算錯過。",
+      "en": "All five of them agree, for the first time since February began, and you feel a little taller than before. Glenn has an old friend in town, he says. It came from the scale tower at the start of the month to weigh out wheat for the visitors. On the evening of February twenty-fourth, it finishes its last sack and walks over with a great pan in each hand. This guard has weighed all the wheat in the kingdom and has never made a mistake.",
+      "listen": "mistake",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "scale-sentinel-blank",
+      "text": "葛蘭。……要量什麼？……碗？……好。我量。",
+      "en": "Glenn. What shall I weigh? Bowls? Very well. I'll weigh them.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "一開始很順利。左邊放一疊，右邊放一疊，牠說平，就是平。接著賽勒斯說，他站著排了一個下午，腰很痠，痠也要算。瑪芮說她洗過七次，那七次要放在哪一邊？伊蓮說，她每一個都怕會破，怕也很累。你一言我一語，全部對著秤盤講。",
+      "en": "It starts well. One stack goes on the left and one on the right. If the guard says that they are even, they are even. Then Cyrus says that his back hurts from standing all afternoon, and that should count, too. Maree has washed seven times already, so which side do those go on? Elaine is afraid with every single bowl, and being afraid is tiring. They all talk to the scale at once.",
+      "listen": "afraid",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "scale-sentinel-blank",
+      "text": "腰痠……放左邊。害怕……放右邊。七次……七次放哪裡？……我看不見。要多重？……",
+      "en": "A sore back. That goes on the left. Fear goes on the right. Seven times. Where do I put seven times? I can't see it. How heavy is it?",
+      "listen": "fear",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "桿子抖了起來。左邊往下沉，右邊往下沉，兩邊都想往下沉。牠把所有的碗都抓上去，大的壓著小的，誰伸手去拿，牠就轉過身，不肯放。最底下有一個很小的藍碗，被壓在邊邊上，牠看了一眼，說，這個最輕，最後。",
+      "en": "The beam begins to shake. The left side sinks, the right side sinks, and both of them want to go down at once. The guard grabs all the bowls and turns away when anyone reaches for one. A very small blue bowl is stuck at the bottom. The guard gives it one look. \"This is the lightest,\" it says. \"It goes last.\"",
+      "listen": "lightest",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "narration",
+      "text": "有人在拉你的袖子。莉亞站在你後面，光著一隻腳，鞋子大概掉在樓梯上了。她一路跑下來的，說得又急又喘，你蹲下來才聽懂。",
+      "en": "Someone is pulling at your sleeve. Lia is standing behind you with only one shoe on. The other must be on the stairs. Her words come out in a rush, and you have to bend down to understand her.",
+      "listen": "rush",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "line",
+      "speaker": "lia",
+      "text": "藍的那個！佩里發燒了，諾拉姊姊煮好粥，他說他要那個碗。他一直問，洗好了沒有。",
+      "en": "The blue one! Perry has a fever. Nora has made him some rice soup, and he wants that bowl. He keeps asking if it's clean yet.",
+      "listen": "fever",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "narration",
+      "text": "你回頭看水槽。五位塔主還在對著秤說自己有多累。他們從傍晚開始量，現在天已經黑了。是你說要用秤的。你剛才還站在旁邊，覺得這個辦法好得很。葛蘭的帳你也讀過了，那個藍碗是什麼時候才用的，你知道，可是它從樓上端下來的時候，你沒有多看一眼。",
+      "en": "You look back at the sink. The five lords are still telling the scale how tired they are. They started before sunset, and now it is dark. The scale was your idea. You were standing right here, feeling pleased with yourself. You have read Glenn's book, too, so you know when that blue bowl is used. But when it came downstairs, you never noticed it.",
+      "listen": "noticed",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "narration",
+      "text": "天平衛士的背後有一行字，刻在桿子上，蓋滿了洗碗的泡沫，看不清楚。你用袖子去擦，牠猛地轉過來，秤盤從你頭上掃過去。希爾薇的盾牌「噹」的一聲擋在前面。她問你，牠忘了哪一句？",
+      "en": "There is a line of words carved on the guard's beam, but it is covered with soap. When you reach up to wipe it, the guard swings around, and a great pan sweeps over your head. Clang! Sylvie's shield is already there. \"Which line did it forget?\" she asks.",
+      "listen": "carved",
+      "next": "c17"
+    },
+    "c17": {
+      "type": "battle",
+      "foe": "scale-sentinel",
+      "tune": {
+        "level": 7
+      },
+      "next": "c18"
+    },
+    "c18": {
+      "type": "narration",
+      "text": "泡沫流下來，桿子上的字露出來了：「輕重分明，先問人命。」衛士看著那一行字，又看看手上堆得滿滿的碗。牠蹲下去，把兩個秤盤都放在地上，大碗一個一個拿開，用兩根手指，捏起底下那個最小的藍碗。",
+      "en": "The soap runs down, and the words appear: \"Weigh them well, but first ask about the living.\" The guard reads them and looks at the bowls in its hands. Then it kneels and puts both pans on the ground. It moves the big bowls away, one after another. At last, with two fingers, it picks up the smallest one, the blue one, from the bottom.",
+      "listen": "smallest",
+      "next": "c19"
+    },
+    "c19": {
+      "type": "line",
+      "speaker": "scale-sentinel-restored",
+      "text": "這個，最輕。……這個，先洗。有人在等。",
+      "en": "This one is the lightest. This one goes first. Someone is waiting for it.",
+      "listen": "waiting",
+      "next": "c20"
+    },
+    "c20": {
+      "type": "narration",
+      "text": "這一次沒有人數，也沒有人畫線。羅德已經把手伸進水裡了，碗洗得又快又乾淨。諾拉說病人的碗要另外用滾水燙過，希爾薇去提水壺，叫大家都站開。葛蘭用布墊著，把碗擦乾，手一點也沒有抖。莉亞抱著它上樓，走得很慢，兩隻眼睛盯著碗看。",
+      "en": "This time nobody counts, and nobody draws a line. Rhodes already has his hands in the water, and the bowl is clean in no time. Because it is for a sick person, Nora wants it rinsed in boiling water, too, so Sylvie fetches the kettle and makes everyone stand back. Glenn dries the bowl, and his hands don't shake at all. Lia carries it upstairs, watching it all the way.",
+      "listen": "boiling",
+      "next": "c21"
+    },
+    "c21": {
+      "type": "narration",
+      "text": "五位塔主站在水槽邊，水還在滴。瑪芮把那條炭線擦掉了一半，又停下來。賽勒斯說，他剛才說他的腰很痠。說完他自己把那句話揮掉了，去拿第二個碗。",
+      "en": "The five lords stand around the sink, dripping. Maree has rubbed out half of her line before she stops. \"I said that my back was sore,\" Cyrus says. Then he waves the words away with his hand and reaches for the next bowl.",
+      "listen": "sore",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "二月二十五日，佩里退燒了，下樓的時候臉還白白的，諾拉叫他多坐一天。林妮站在水槽邊，左手一張紙，右手一張紙，嘴裡咬著筆。她看見你，像看見救星，把兩張都塞給你。",
+      "en": "On February twenty-fifth, Perry's fever is gone. He is still pale when he comes downstairs, and Nora tells him to rest one more day. Linnie is standing by the sink with a paper in each hand and a pen between her teeth. When she sees you, she pushes both of them at you.",
+      "listen": "pale",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "linnie",
+      "text": "一張是樓上圓桌的紀錄，一張是我這幾天在水槽邊記的。我早上拿錯了，念給老師聽，念了半頁，他都沒有發現！",
+      "en": "One is from the round table upstairs. The other one I wrote here at the sink. This morning I took the wrong one and read it to Cyrus. I read half a page, and he didn't notice!",
+      "listen": "wrong",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "passage",
+      "title": "林妮的兩張紀錄",
+      "text": "【左手那一張：圓桌，二月二日到四日】\n\n葛蘭：先不要管寫什麼。那幾天誰煮飯？沒有想好鍋子以前，我不贊成。\n伊蓮：要想兩百多件事給大家做。沒有想完以前，我不贊成。\n瑪芮：寫滿的那一天，第一百零五個人來了，誰去跟他說沒有位子？我不贊成。\n羅德：我不贊成孩子站在門口。\n賽勒斯：每一個字核對三遍。不會有不對的字。\n（第三天太陽下山，麵包剛好吃完，沒有決定。）\n\n【右手那一張：水槽，二月十一日到二十三日】\n\n葛蘭：先不要管誰洗。一共幾個碗？沒有數清楚以前，我不下水。（數到六十二，重來。數到八十，重來。）\n伊蓮：每一個都可能會破。要先想好破了怎麼辦。\n瑪芮：水滿到線，第十個碗進來，誰去把別的拿出來？\n羅德：這個小妹妹幾歲？水很燙，地很滑，不可以讓孩子站在這裡洗。（莉亞說她七歲半。）\n賽勒斯：每一個都要洗三遍。不會有不乾淨的碗。\n小龍：我記得你們上次也是這樣。每一個人都說「以前」、「以前」，然後就天黑了。\n（天黑了，麵包涼了，沒有決定。）\n\n【右手那一張的背面，二月二十四日，天黑以後】\n\n藍碗，羅德洗，洗一遍。諾拉說要燙，希爾薇燙。葛蘭擦。莉亞端上去。從伸手到上樓，不到兩百下。\n洗的時候沒有人說話，我沒有東西可以記，就數了數。\n後來他們沒有停，一直洗到九十三個都乾淨。伊蓮先拿起來對著燈看，有裂痕的挑出來，挑了兩個。瑪芮看水，水髒了她就喊換。羅德洗好的，羅德自己又洗一遍，第二遍剛好把泡沫沖掉。賽勒斯疊。葛蘭最後數。\n數出來九十三。只數了一遍，他自己也不太相信。",
+      "questions": [
+        {
+          "id": "q7-lords-dishes-d03-1",
+          "level": "interpret",
+          "prompt": "左右兩張放在一起看，五個人在水槽邊吵的，跟在圓桌吵的，相同的地方是什麼？",
+          "choices": [
+            "每個人都想把事情推給別的塔主去做",
+            "每個人都覺得孩子應該要多出一點力",
+            "每個人在兩個地方擔心的，是同一種事",
+            "每個人說的話都是林妮後來改寫過的"
+          ],
+          "answer": 2,
+          "explanation": "葛蘭都怕數目不清楚，伊蓮都怕沒有先想好，瑪芮都怕滿了要請人離開，羅德都不讓孩子冒險，賽勒斯都怕出錯。事情換了，擔心的沒有換。"
+        },
+        {
+          "id": "q7-lords-dishes-d03-2",
+          "level": "infer",
+          "prompt": "二月十一日到二十三日洗不完，二十四日晚上卻洗完了。照背面寫的，差別在哪裡？",
+          "choices": [
+            "那天晚上的碗比平常少了很多",
+            "天平衛士替他們把每一份都分得一樣重",
+            "每個人把他一直在擔心的事，拿來做了",
+            "莉亞和諾拉把大部分的碗洗掉了"
+          ],
+          "answer": 2,
+          "explanation": "伊蓮怕破，就先看裂痕；瑪芮管水；羅德會再洗一遍，剛好沖泡沫；賽勒斯疊；葛蘭數。碗還是九十三個，一個也沒有少。"
+        },
+        {
+          "id": "q7-lords-dishes-d03-3",
+          "level": "evaluate",
+          "prompt": "林妮在背面寫「沒有人說話，我沒有東西可以記，就數了數」。她記下的「不到兩百下」，有什麼用處？",
+          "choices": [
+            "看得出洗一個碗不久，前面都在吵",
+            "看得出羅德洗碗的速度比別人都要慢很多",
+            "看得出她對這個工作已經沒有耐心了",
+            "看得出滾水燙碗會多花掉一倍的時間"
+          ],
+          "answer": 0,
+          "explanation": "前面十三天，每次都洗到天黑。洗好一個急著要用的碗，兩百下都不到。兩個數目一比，就知道時間用在哪裡。"
+        },
+        {
+          "id": "q7-lords-dishes-d03-4",
+          "level": "evaluate",
+          "prompt": "有人說：「這兩張紀錄證明，圓桌的事也可以照洗碗的辦法解決。」這樣說，哪裡說得太快了？",
+          "choices": [
+            "圓桌那一張的日子比較早，不能拿來比",
+            "洗碗那一張是林妮寫的，圓桌那一張不是",
+            "五位塔主在兩個地方說的話沒有一句相同",
+            "只看得出擔心很像，圓桌上還沒有真的試過"
+          ],
+          "answer": 3,
+          "explanation": "林妮兩張都記了，日子早晚也不影響比較。可是水槽這邊是試過、洗完了；圓桌那邊，紀錄上還寫著沒有決定。"
+        }
+      ],
+      "hand": "page",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "你把兩張紙都看完，抬起頭。林妮把筆拿下來，在衣服上擦了擦。你說，那就先不要管樓上，先把樓下的寫成一張表。昨天晚上是碰巧，明天早上又會有三十一個髒碗。",
+      "en": "You finish both papers and look up. Linnie takes the pen out of her mouth and wipes it on her sleeve. \"Let's forget about upstairs for now,\" you say, \"and make a plan for down here.\" Last night was luck. Tomorrow morning, there will be thirty-one dirty bowls again.",
+      "listen": "luck",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "order",
+      "prompt": "照昨天晚上做成的樣子，把洗碗的五件事排成一條線",
+      "items": [
+        "伊蓮對著燈看，有裂痕的先挑出來",
+        "瑪芮把水放到線，水髒了就換",
+        "羅德洗一遍，再洗一遍，沖掉泡沫",
+        "賽勒斯把洗好的疊起來",
+        "葛蘭把疊好的數一遍，記在牆上"
+      ],
+      "hint": "想想看，破的碗什麼時候挑出來最安全，數碗什麼時候數一遍就夠",
+      "explanation": "裂的碗先挑出來，才不會在水裡割到手。最後再數，才不會數到一半又有人拿走。",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "表貼上去不到一個早上，就有人來改。葛蘭說他的字太小。瑪芮把「換水」改成 change the water，說這樣她才看得懂。賽勒斯把瑪芮的字描直了一點。伊蓮在自己的名字後面加了「可能」。羅德看見表上有自己的名字，很高興，又寫了一次。",
+      "en": "The plan has been on the wall for less than one morning when they start to change it. Glenn says that the letters are too small. Maree rewrites one line in her own words. Cyrus makes her letters straighter. Elaine adds \"maybe\" after her name. Rhodes is delighted to find his name there, so he writes it again.",
+      "listen": "delighted",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "改到中午，紙上已經看不出原來寫了什麼。他們又吵起來了，這次吵的是同一張表。賽勒斯說，每個人固定做一件，做最會的那件，又快又好。葛蘭說，那昨天佩里病了，要是病的是羅德呢？應該每天往下換一格，五件事大家都要會。",
+      "en": "By noon, you can't see what the paper said in the first place. They are arguing again, and this time it is about the plan. Everyone should keep one job, says Cyrus, the one they do best. Glenn doesn't agree. Perry was sick yesterday. What if it had been Rhodes? They should all move down one place each day, so that everyone can do everything.",
+      "listen": "arguing",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "讓我數碗？我會數到一半開始唱歌。",
+      "en": "You want me to count bowls? I'll be singing before I get halfway.",
+      "listen": "halfway",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "讓我洗……可能會破。……可是，我想洗看看。",
+      "en": "If I wash them, they might break. But I'd like to try.",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "choice",
+      "prompt": "五個人一起看你，等你開口。",
+      "options": [
+        {
+          "text": "「每個人固定做自己最會的。」",
+          "next": "d11",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-dish-own"
+            }
+          ]
+        },
+        {
+          "text": "「每天往下換一格，輪到什麼做什麼。」",
+          "next": "d12"
+        }
+      ]
+    },
+    "d11": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "好。……要是有人病了，隔壁那一格的人先補上。這一句也寫進去，葛蘭說的有道理。",
+      "en": "Good. If someone is sick, the person in the next place fills in. Write that down, too. Glenn has a point.",
+      "listen": "point",
+      "next": "d13"
+    },
+    "d12": {
+      "type": "line",
+      "speaker": "glenn",
+      "expr": "smile",
+      "text": "好。……第一個輪到數碗的是伊蓮。沒有關係，數目不對，我站在旁邊，不會說話。",
+      "en": "Good. Elaine will be the first to count. Don't worry. Even if the number is wrong, I'll stand beside you and say nothing.",
+      "listen": "beside",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "narration",
+      "text": "第二天早上照著表洗。伊蓮拿起一個碗，對著燈看，說「這個不會」，再拿一個，「這個不會」，說到第九個，「這個可能會」，後面的人全部往後退一步。瑪芮喊換水，喊得廣場對面的人也把自己家的水換了。洗到一半，佩里自己走下樓，手裡拿著那個藍碗，已經洗好了，乾乾淨淨的。",
+      "en": "The next morning, they wash the bowls by the plan. Elaine holds one up to the lamp. \"This one won't break,\" she says. \"This one won't, either.\" At the ninth, she says, \"This one might,\" and everybody steps back. When Maree shouts for fresh water, people on the other side of the square go and change theirs, too. Halfway through, Perry comes down with the blue bowl in his hands. He has already washed it himself.",
+      "listen": "plan",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "narration",
+      "text": "他排到最後面，等前面三十個都疊好了，才走到葛蘭面前，請他把這一個也數進去。葛蘭彎下腰，用手指在碗邊敲了一下，叮的一聲。他說：「三十一。」佩里又把碗用布包起來，抱回樓上去了。",
+      "en": "He waits at the end of the line until the other thirty have been stacked. Then he goes up to Glenn and asks him to count this one, too. Glenn bends down and taps the rim with his finger, and it rings. \"Thirty-one,\" he says. Perry wraps the bowl in its cloth again and carries it back upstairs.",
+      "listen": "rim",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "narration",
+      "text": "天平衛士也要回去了。牠走以前，把水槽邊每一個人都看了一遍，好像在量什麼，後來沒有說出多重。林妮把那張改得亂七八糟的表抄了一份，摺好，帶上樓去了。你問她要做什麼，她說還沒有想到，先留著。",
+      "en": "It is time for the guard to go home, too. Before it leaves, it looks at each person around the sink, as if it were weighing something, but it never says how much. Linnie makes a copy of the messy plan, folds it up, and takes it upstairs. \"What is that for?\" you ask. \"I don't know yet,\" she says. \"I'm just keeping it.\"",
+      "listen": "copy",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "二月二十八日，蘿絲放假一天。她說她從石磨鎮來了四個星期，還沒有好好逛過這座城。五位塔主說沒有問題，晚餐他們來煮，一個人煮一鍋，都煮自己家鄉的菜。蘿絲看著他們，看了五個人的手，把罐子裡的鹽倒走一半，才出門。",
+      "en": "On February twenty-eighth, Rose takes the day off. She has been here for four weeks, she says, and she still hasn't seen the city. \"No problem,\" say the five lords. They will cook dinner, one pot each, and each pot will be a dish from home. Rose looks at them, and then she looks at their hands. She takes away half of the salt before she goes out.",
+      "listen": "dish",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "tale",
+      "title": "五口鍋子",
+      "text": "葛蘭煮的是麥粥。水和麥子量得一點也沒有錯，什麼都沒有加。他說，歉收那年就是這樣吃的，吃得飽。你吃了一口，它嘗起來就是「吃得飽」。\n\n瑪芮煮魚湯，用的是她從鯨骨灣帶來的鹹魚。蘿絲明明把鹽倒走了一半，可是鹽在魚身上。羅德喝了一匙，坐得很直，問今天是不是到了海邊。\n\n伊蓮煮山上的苦菜，跟市場的阿姨買的，她只認得這一種。她說小時候每年春天都吃，有一點苦。大家吃了，眼睛都瞇起來，沒有人問「一點」是多少。\n\n賽勒斯燉栗子。他把每一顆的皮都剝得乾乾淨淨，剝了一個下午，剝完才想起火已經點了一個下午。栗子上面是白的，底下是黑的，分得很整齊。\n\n羅德煮蘿蔔。他切好一根，放進鍋子，轉過身，看見桌上有蘿蔔，就再切一根。鍋子裡滿滿的，甜得像糖水，連小龍都說太甜了。\n\n六點鐘，三十一個人坐下來，每一口鍋子都轉過一圈，轉回來，還是滿的。沒有人破壞規矩，因為沒有人嘴裡有東西。客人們都很有禮貌，說，很特別，很特別。\n\n小龍把五口鍋子都聞了一遍，聞到第四口，打了一個噴嚏，栗子的黑灰全部飛到賽勒斯的袖子上。葛蘭站起來，數桌上的碗。三十一個，每一個都乾乾淨淨，沒有人盛第二匙。他坐下去，又站起來，再數一次。\n\n門開了，蘿絲提著一把蔥回來。她站在門口，看了看大家的臉，再看看五口鍋子。她一句話也沒有問，捲起袖子，從牆上拿下最大的那口鐵鍋。\n\n「都倒進來。」她說。\n\n「我的是魚。」瑪芮說。\n\n「倒。」\n\n麥粥先下去，再來是魚湯、苦菜、上半顆的栗子，焦的她用刀切掉了，最後是一大堆蘿蔔。她把火加大，拿長勺子慢慢地攪，攪到整鍋咕嘟咕嘟地滾，滾了又滾。蔥切碎撒下去。她舀一點在碟子裡嘗，沒有說好，也沒有說不好，把第一碗放在羅德前面。\n\n三十一個人看著他。連排隊排到門口的那隻狗，也坐下來看著他。\n\n羅德喝了一口。他把碗放下，看了看那碗湯，再把碗端起來，一直喝到看見碗底的那個字。\n\n「這個叫什麼？」他問。",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "narration",
+      "text": "沒有人說得出來。鹹的不那麼鹹了，苦的在後面，甜的把它包著，麥粥讓每一樣東西都黏在一起。第二碗、第三碗，三十一個人排起隊來，連規矩也忘了，嘴裡含著湯就在說話。瑪芮說，她們海邊辦喜事，客人散了以後，也是把每一桌剩的倒成一鍋，叫「收桌湯」，端去給來幫忙的鄰居，煮不出第二次。",
+      "en": "Nobody can say. It isn't too salty anymore. The bitter taste comes late, wrapped in something sweet, and the wheat holds it all together. Thirty-one people line up for seconds and then for thirds. They even forget the rule and talk with their mouths full. After a wedding in her harbor, says Maree, they pour everything that is left into one pot and carry it to the neighbors who helped. You can never make the same soup twice.",
+      "listen": "bitter",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "可以寫下來。寫清楚各放多少，下次就煮得出來。",
+      "en": "We can write it down. If we put down how much of everything there is, we can make it again.",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "passage",
+      "title": "那一鍋的做法（五個人寫在同一張紙上）",
+      "text": "（二月二十八日晚上寫。蘿絲只有一枝筆，大家輪流用，所以墨色都一樣，請看字認人。）\n（名字：這裡先空著，還在吵。）\n\n一、麥粥，一鍋。水十二碗，麥子兩碗，煮到勺子站得住。什麼都不用加，歉收那年就是這樣吃的。　——葛蘭\n　　旁邊：「站得住」，是哪一支勺子？大的還是小的？　——瑪芮\n　　旁邊另一種字：不加這一鍋，其他四鍋又鹹又苦，沒有人敢吃。他自己不知道有這麼要緊，要寫下來。　——蘿絲\n\n二、鹹魚，三條。Do NOT add salt. 我已經說了三遍不要再放鹽。　——瑪芮\n　　旁邊：我放了一點。　——羅德\n　　旁邊：我看見了。我又加了兩碗水。　——蘿絲\n　　旁邊：我嘗了，太淡，所以我也放了一點。沒有人看見。　——瑪芮（劃掉，又寫回來）\n\n三、苦菜，大概一把。大概。也可能是兩把。今天有霧，市場的燈不亮。　——伊蓮\n　　旁邊：吃第一口的時候，我以為有人在生我的氣。倒在一起以後，就覺得少了它不行。　——瑪芮\n\n四、栗子四十顆，剝皮，核對三遍。火要小，人不可以離開爐子。　——賽勒斯\n　　後來加的，字比較小：我離開了。所以只有上半顆可以用。下次如果人都沒有離開，味道就會不一樣。該寫成「要離開」嗎？請大家決定。\n\n五、蘿蔔。　——羅德\n　　旁邊：幾根？　——葛蘭\n　　旁邊：我切了一根。　——羅德\n　　旁邊：我數了蘿蔔頭，是十四根。　——葛蘭\n　　旁邊：那一定是有人幫了我的忙。請替我謝謝他。　——羅德\n\n六、全部倒在一起，煮滾，再滾一次，今天煮的今天吃完，不可以放在桌上留到明天。燒焦的切掉，不要捨不得。蔥最後放。　——蘿絲\n\n七、照這張紙再煮一次，不會一樣。　——伊蓮\n　　旁邊：為什麼？　——（字很大，寫出格子外面，應該是莉亞）\n　　旁邊：不知道。可是我猜得到。你去看一、二、三、四、五。　——伊蓮",
+      "questions": [
+        {
+          "id": "q7-lords-dishes-e05-1",
+          "level": "interpret",
+          "prompt": "賽勒斯在第四條後面又加了一段小字。他在為難什麼？",
+          "choices": [
+            "栗子的數目他忘了核對，怕被葛蘭發現",
+            "湯好喝，有一部分靠他犯的錯，該不該寫",
+            "他不想讓別人知道燒焦的那一鍋是他煮的",
+            "他覺得四十顆栗子放得太多，下次應該少放一點"
+          ],
+          "answer": 1,
+          "explanation": "他自己寫了「我離開了」，也寫了沒有離開味道就會不一樣。照規矩寫，湯會變；照錯的寫，又等於教人離開爐子。"
+        },
+        {
+          "id": "q7-lords-dishes-e05-2",
+          "level": "infer",
+          "prompt": "第七條，伊蓮叫莉亞「去看一、二、三、四、五」。她想讓莉亞看出什麼？",
+          "choices": [
+            "每一條的後面，都是由蘿絲來做最後的決定",
+            "每一條裡面，都有一個說不準或寫錯了的地方",
+            "每一條用到的東西，在市場上都很難買得到",
+            "每一條寫的人不同，所以字的大小也不一樣"
+          ],
+          "answer": 1,
+          "explanation": "鹽有沒有放、苦菜幾把、栗子焦了多少、蘿蔔是一根還是十四根，連麥粥的勺子是大是小，也沒有寫。五條加起來，下一鍋不會一樣。"
+        },
+        {
+          "id": "q7-lords-dishes-e05-3",
+          "level": "infer",
+          "prompt": "把這張做法和前面林妮的兩張紀錄放在一起。這一次，五個人的寫法跟以前有什麼不同？",
+          "choices": [
+            "這次每一個人都同意了別人寫的每一句話",
+            "這次每一個人都只寫自己，不看別人的那一條",
+            "這次改由蘿絲一個人寫，別人只負責把名字簽上",
+            "這次有人把自己弄錯的地方，也寫了上去"
+          ],
+          "answer": 3,
+          "explanation": "前面的紀錄裡，每個人說的都是「我不贊成」和「不會有錯」。這張紙上，賽勒斯寫了「我離開了」，羅德寫了「我放了一點」。"
+        }
+      ],
+      "hand": "page",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "narration",
+      "text": "蘿絲把多的湯裝進小鍋子，叫哈根和希爾薇趁熱送去給燭匠和賣線的，還有排隊排到天黑的那幾戶人家。大家圍著桌子替這一鍋取名字。葛蘭說叫五鍋湯，瑪芮說叫收桌湯，賽勒斯寫了四個字，沒有人看得懂。羅德說名字他不急，先再來一碗。",
+      "en": "Rose puts the rest into small pots. Hagen and Sylvie carry them, still hot, to the candle maker, to the thread seller, and to the families who waited in line until dark. Around the table, everyone is trying to name the soup. Glenn wants to call it Five-Pot Soup. Cyrus writes down something that nobody can read. Rhodes is in no hurry for a name. He would like another bowl first, please.",
+      "listen": "thread",
+      "next": "e07"
+    },
+    "e07": {
+      "type": "line",
+      "speaker": "rose",
+      "expr": "smile",
+      "text": "就叫「倒在一起」。……好了，三十一個碗，五口鍋子，一口大鍋。我今天放假。",
+      "en": "Call it \"All In Together.\" There. Now, that's thirty-one bowls, five pots, and one big pot. And I'm still on my day off.",
+      "next": "e08"
+    },
+    "e08": {
+      "type": "narration",
+      "text": "屋子裡靜下來了。五位塔主一起轉過頭，看牆上那張表。那張表改了又改，誰的名字在哪一格，五個人看出五種答案。伊蓮第一個站起來，把袖子捲好，拿起最上面那個碗，對著燈看。",
+      "en": "The room goes quiet. All five lords turn to look at the plan on the wall. It has been changed so many times that five people find five different answers in it. Elaine is the first to stand up. She rolls up her sleeves, picks up the top bowl, and holds it to the light.",
+      "listen": "sleeves",
+      "next": "e09"
+    },
+    "e09": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "這個……不會破。",
+      "en": "This one won't break.",
+      "listen": "break",
+      "next": "e10"
+    },
+    "e10": {
+      "type": "branch",
+      "if": {
+        "flag": "q7-dish-own"
+      },
+      "then": "e11",
+      "else": "e12"
+    },
+    "e11": {
+      "type": "ending",
+      "endingId": "own-station",
+      "title": "五個人，一人一件",
+      "entry": "羅德洗完最後一個，轉過身，又看見一個溼的碗。葛蘭替他數，第三十二個。現在伊蓮挑裂的，瑪芮管水，羅德洗兩遍，賽勒斯疊，葛蘭數。拿秤來量是我出的主意，那天佩里發著燒，在樓上等他的碗。三十一還是不肯分家，賽勒斯把多的那一個放在最上面，墊一張小紙條。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 45
+        }
+      ]
+    },
+    "e12": {
+      "type": "ending",
+      "endingId": "swap-daily",
+      "title": "每天往下換一格",
+      "entry": "今天輪到瑪芮數碗，她一面唱一面數，唱完一首，說有三十八個。葛蘭站在旁邊，兩隻手抓著自己的袖子，沒有說話。洗碗分成五件事，每天換一格，表上塗得一塌糊塗。拿秤來量是我出的主意，那天佩里發著燒，在樓上等他的碗。明天輪到我最怕的，賽勒斯放水。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 45
+        }
+      ]
+    }
+  }
+}

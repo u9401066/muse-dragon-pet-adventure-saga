@@ -1,0 +1,687 @@
+{
+ "questId": "q7-three-lulus",
+ "title": "廣場上有三個露露",
+ "grade": 7,
+ "curriculum": [
+  "國 Ad-IV-1",
+  "社 公Bb-IV-1"
+ ],
+ "thread": "daily",
+ "remark": {
+  "title": "走散了先停下來",
+  "kind": "life",
+  "text": "警察叔叔阿姨常常提醒，在外面跟家人走散，先不要跑，站在原地，家人會回頭來找。要是一直等不到，就找穿制服的人、店裡的店員，或是到服務臺請人廣播，不要跟著不認識的人離開。平常要背好爸爸媽媽的名字和電話。大人撿到走散的孩子，可以打一一〇，也可以帶他去最近的派出所。",
+  "sketch": [
+   "站在原地",
+   "找服務臺",
+   "背電話",
+   "打一一〇"
+  ],
+  "sources": [
+   "https://www.police.taichung.gov.tw/womenchild/home.jsp?id=3&parentpath=0&mcustomize=multimessages_view.jsp&dataserno=202005220005&t=Publicize&mserno=201801260156",
+   "https://www.xizhi.police.ntpc.gov.tw/cp-601-1172-22.html",
+   "https://news.immigration.gov.tw/NewsSection/Detail/1d4a79b0-74db-4866-a1aa-dad417a1aa0a"
+  ]
+ },
+ "status": "published",
+ "zone": "tower-square",
+ "giver": "lulu7",
+ "note": "走散的小男孩說，他要找露露姊姊。露露很高興地跑過去，結果他看了一眼就搖頭。廣場上有三個露露，還有七個漢克。",
+ "needs": [
+  "done:m7-empty-seat"
+ ],
+ "cast": {
+  "lulu-grown": "露露",
+  "lost-boy": "走散的小男孩",
+  "teacher": "老師",
+  "button-lulu": "賣釦子的露露",
+  "scarf-lulu": "織圍巾的露露",
+  "fourth-hank": "第四個漢克",
+  "spoon-hank": "修屋頂的漢克",
+  "dragon": "小龍"
+ },
+ "solo": true,
+ "beats": [
+  {
+   "object": "lulu7",
+   "at": "a01",
+   "until": "b01",
+   "objective": "八月三十日早上，露露跑得好快，她說有人指名要找她。跟她一起去"
+  },
+  {
+   "object": "road-map-wall",
+   "at": "b01",
+   "until": "c01",
+   "objective": "你寫的尋人布告貼在大地圖旁邊，才貼了一下子，就來了好多人。去看看"
+  },
+  {
+   "object": "lost-kids-tent",
+   "at": "c01",
+   "until": "d01",
+   "objective": "到學堂門口的棚子，陪小男孩坐著，問他兩件只有露露姊姊才知道的事"
+  },
+  {
+   "object": "lamp-pole",
+   "at": "d01",
+   "objective": "還有一個露露沒有來。有人說，燈柱那邊有個大姊姊一直走來走去在找人"
+  }
+ ],
+ "adds": [
+  {
+   "id": "lost-kids-tent",
+   "kind": "clue",
+   "sprite": "detail-door-bench",
+   "name": "走散的孩子的棚子",
+   "at": [
+    6,
+    9
+   ],
+   "talk": [
+    "老師在學堂門口搭了一頂小棚子，裡面有兩張長椅、一床棉被，還有一盤切好的梨子。"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "object": "lost-kids-tent",
+   "ending": "collar-two",
+   "talk": [
+    "棚子門口掛著一條很長的紅圍巾，走到哪裡都看得到。裡面有一位媽媽在幫孩子縫領子，領子裡縫兩件事，縫完就翻回去，不給別人看。"
+   ]
+  },
+  {
+   "object": "lost-kids-tent",
+   "ending": "ask-quietly",
+   "talk": [
+    "棚子門口掛著一條很長的紅圍巾，走到哪裡都看得到。來找孩子的人要先坐下，喝一口水，小聲回答兩個問題。答錯的人，大家就幫他一起找。"
+   ]
+  },
+  {
+   "object": "lulu7",
+   "talk": [
+    "「我是三個露露裡面最小的。」露露說，「可是我是第一個被找到的！織圍巾的露露說，我可以排第一號。」"
+   ]
+  }
+ ],
+ "nodes": {
+  "a01": {
+   "type": "line",
+   "speaker": "lulu-grown",
+   "text": "有人要找我！有一個小朋友走散了，他說他要找「露露姊姊」！全廣場的人他都不要，他只要我！",
+   "en": "Somebody is looking for me! There's a lost little boy, and he wants \"Big Sister Lulu.\" Nobody else will do!",
+   "listen": "looking",
+   "next": "a02"
+  },
+  "a02": {
+   "type": "narration",
+   "text": "八月三十日早上，粥剛剛分完，隊伍還沒有散。露露拉著你的袖子往學堂跑，一邊跑一邊把兩邊翹起來的頭髮壓下去。她說，她昨天在門口幫三個小朋友綁過鞋帶，一定是其中一個，他一定是記得她綁得很好。",
+   "en": "It's the morning of August thirtieth. Lulu pulls you to the school and tries to make her hair lie flat. She tied three children's shoes yesterday, so it must be one of them.",
+   "listen": "flat",
+   "next": "a03"
+  },
+  "a03": {
+   "type": "line",
+   "speaker": "dragon",
+   "text": "我也有幫忙。我幫忙把鞋帶咬短。",
+   "en": "I helped too. I bit the laces shorter.",
+   "listen": "bit",
+   "next": "a04"
+  },
+  "a04": {
+   "type": "narration",
+   "text": "小男孩坐在學堂的臺階上，大約五歲，穿一件藍色的舊外套，手上抓著半片餅乾，抓得都碎了。他沒有在哭，可是臉上兩條白白的，是哭完風乾的印子。老師蹲在他旁邊，跟他一樣高。",
+   "en": "The boy is about five, and he's wearing an old blue coat. He isn't crying now, but there are two dry lines on his cheeks. The teacher is sitting beside him.",
+   "listen": "coat",
+   "next": "a05"
+  },
+  "a05": {
+   "type": "line",
+   "speaker": "teacher",
+   "text": "小朋友，你看，露露來了。",
+   "en": "Look, my dear. Lulu is here.",
+   "listen": "lulu",
+   "next": "a06"
+  },
+  "a06": {
+   "type": "narration",
+   "text": "露露站得直直的，臉上的笑已經準備好了。小男孩抬起頭，從她的頭髮看到鞋子，再從鞋子看回頭髮，很認真地看完，搖搖頭。",
+   "en": "Lulu stands up straight and gives him her best smile. The boy looks at her hair, then her shoes, and then her hair again. He shakes his head.",
+   "listen": "smile",
+   "next": "a07"
+  },
+  "a07": {
+   "type": "line",
+   "speaker": "lost-boy",
+   "text": "不是這個。",
+   "en": "Not this one.",
+   "listen": "one",
+   "next": "a08"
+  },
+  "a08": {
+   "type": "line",
+   "speaker": "lulu-grown",
+   "text": "……可是我是露露啊。",
+   "en": "But I am Lulu.",
+   "listen": "am",
+   "next": "a09"
+  },
+  "a09": {
+   "type": "line",
+   "speaker": "lost-boy",
+   "text": "妳是別的露露。",
+   "en": "You're a different Lulu.",
+   "listen": "different",
+   "next": "a10"
+  },
+  "a10": {
+   "type": "narration",
+   "text": "露露的笑沒有地方放，慢慢收了回去。老師把聲音放得很低，跟你們說，他昨天傍晚一個人站在井邊，有人把他帶過來。問他叫什麼名字，他說他叫湯匙。問他爸爸叫什麼，他想了半天，說，叫漢克。",
+   "en": "Lulu's smile slowly goes away. \"Somebody found him by the well last night,\" the teacher says quietly. \"He says his name is Spoon, and his father is Hank.\"",
+   "listen": "spoon",
+   "next": "a11"
+  },
+  "a11": {
+   "type": "choice",
+   "prompt": "你要先做什麼？",
+   "options": [
+    {
+     "text": "陪露露坐一下",
+     "next": "a12"
+    },
+    {
+     "text": "直接去翻入城的名單",
+     "next": "a13"
+    }
+   ]
+  },
+  "a12": {
+   "type": "narration",
+   "text": "你在露露旁邊坐下來。她用腳尖在地上畫圈圈，畫了四個，說，沒關係，她本來就很忙。畫到第五個，她忽然抬頭，說他手上那片餅乾都碎了，她去拿一片新的。她真的去拿了，還拿了兩片。",
+   "en": "You sit down next to Lulu. She draws circles with her foot. Then she looks up. \"His cookie is broken,\" she says, and she goes to get him another one. She brings two.",
+   "listen": "circles",
+   "next": "a14"
+  },
+  "a13": {
+   "type": "narration",
+   "text": "名單有一百多頁，你翻得手指都黑了。露露本來站得遠遠的，後來走過來，幫你壓住被風吹起來的那一角。壓到第三十頁，她說，等一下，這裡有一個，也叫露露。",
+   "en": "The list has more than a hundred pages. Lulu comes over and holds down the corner for you. On page thirty she stops. \"Here's another one,\" she says. \"She's called Lulu, too.\"",
+   "listen": "another",
+   "next": "a14"
+  },
+  "a14": {
+   "type": "narration",
+   "text": "名單查完，全城一共有三個露露，漢克有七個。還好叫湯匙的，一個也沒有。三個露露，扣掉你家這一個，只剩兩個。老師請你寫一張布告貼出去，讓她自己來。你怕她看不懂，問一樣，寫一樣，外套、膝蓋、餅乾，一樣也沒有漏。",
+   "en": "There are three Lulus in the city and seven Hanks. The teacher asks you to write a notice, so the right Lulu can come by herself. You put in everything the boy has told you.",
+   "listen": "notice",
+   "next": "b01"
+  },
+  "b01": {
+   "type": "passage",
+   "title": "你寫的布告，和來的人留下的話",
+   "hand": "notice",
+   "text": "【找露露姊姊】\n走散的男孩，大約五歲，藍色舊外套，說自己叫湯匙。爸爸叫漢克。\n他要找露露姊姊。露露姊姊的左手有一道疤，像月亮。她會唱〈小船不要跑〉給他聽。他左邊的膝蓋破了一個洞，早上吃了兩片餅乾，喜歡吃邊邊焦掉的地方。他有一點靦腆，請不要一次來太多人，也不要大聲問他。\n請露露姊姊到學堂來。也請爸爸漢克來。\n\n【來過的人】\n賣釦子的露露，三十四歲：「我左手有疤，切麵包切到的，你看，彎彎的。那首歌我也會唱。我不認識他，不過我想，會不會是我姊姊的孩子？我姊姊住很遠，我六年沒有看到他們了，連他長得像誰都不知道。」\n第一個漢克：「我兒子四十歲了，就站在我後面，他說很丟臉，叫我不要來。我來看一下而已。」\n第二個漢克：「我就是漢克，港口的那個。我知道不是我，我來幫忙喊。我的聲音很大，前天晚上你們應該都聽過我的鐘。」\n第三個漢克：「我是一匹馬的漢克。牠叫漢克，不是我。請問馬算嗎？」\n第四個漢克：「是我兒子！五歲，藍外套，他叫湯匙，左邊膝蓋有洞，他很愛聽露露姊姊唱〈小船不要跑〉！你們說的都對，每一樣都對！他在哪裡？快點，他一定嚇壞了！」\n一位不肯說名字的太太：「我也叫露露，我也有疤，我也會唱歌。我可以帶他走，我那裡有床。」（老師問她疤在哪裡，她說在手上。問她哪一隻手，她說她很忙，就走了。）\n第五個漢克：「你們寫得這麼清楚，好像怕人家不知道要怎麼說。」",
+   "glossary": [
+    {
+     "word": "靦腆",
+     "meaning": "不好意思，有一點害羞的樣子。"
+    }
+   ],
+   "questions": [
+    {
+     "id": "q7-three-lulus-b01-1",
+     "level": "infer",
+     "prompt": "第四個漢克說的每一件事都對。為什麼還不能證明他就是爸爸？",
+     "choices": [
+      "他太著急了，真正的爸爸應該會很冷靜",
+      "他是第四個來的，真正的爸爸會第一個來",
+      "他沒有說露露姊姊的左手上面有一道疤",
+      "他說的每一件事，布告上面都已經寫了"
+     ],
+     "answer": 3,
+     "explanation": "五歲、藍外套、湯匙、膝蓋的洞、那首歌，全部是布告上的字。看過布告的人都說得出來，所以分不出誰是真的認識他。"
+    },
+    {
+     "id": "q7-three-lulus-b01-2",
+     "level": "interpret",
+     "prompt": "第五個漢克的那句話，是在提醒你什麼事？",
+     "choices": [
+      "你的字寫得太小，看布告的人都看不清楚",
+      "你把可以用來認人的事，全部先告訴大家了",
+      "你應該再多寫一點，露露姊姊才會認得出來",
+      "你不應該寫漢克，因為全城有七個漢克"
+     ],
+     "answer": 1,
+     "explanation": "「好像怕人家不知道要怎麼說」是反話。布告把答案都寫出來了，想騙人的人照著說就好，像那位說不出哪一隻手的太太。"
+    },
+    {
+     "id": "q7-three-lulus-b01-3",
+     "level": "evaluate",
+     "prompt": "來的人裡面，只有一位讓老師起了疑心。從她說的話和做的事來看，最有力的理由是什麼？",
+     "choices": [
+      "布告寫了左手，她卻連哪一隻手都答不出來",
+      "她不肯說自己的名字，只說她也叫露露",
+      "她說她那裡有床，想要把男孩帶回去睡",
+      "她有很多事要忙，沒有時間留下來等男孩"
+     ],
+     "answer": 0,
+     "explanation": "自己手上的疤，不用想就說得出來。她說有疤，卻答不出在哪隻手，表示那是照布告說的。說有床或很忙都不能當證據。"
+    }
+   ],
+   "next": "b02"
+  },
+  "b02": {
+   "type": "narration",
+   "text": "你把布告撕下來，撕的時候手心都是汗。那位太太走得很快，已經看不到了。老師沒有罵你，她說，她也讀過那張布告，也沒有想到。然後她把學堂的門關上，請第四個漢克先坐在外面，給他一杯水。",
+   "en": "You tear the notice down, and your hands are sweating. The teacher isn't angry. She read it too, and she didn't think of it either. She asks the fourth Hank to wait outside.",
+   "listen": "sweating",
+   "next": "b03"
+  },
+  "b03": {
+   "type": "line",
+   "speaker": "teacher",
+   "text": "光有名字不夠。長什麼樣子，也不夠。要兩件只有那個人才知道的事，而且不可以貼出來。我們再去問湯匙一次，小聲問。",
+   "en": "A name isn't enough. We need two things that only the right person knows, and we must keep them secret. Let's ask Spoon again, quietly.",
+   "listen": "secret",
+   "next": "c01"
+  },
+  "c01": {
+   "type": "narration",
+   "text": "小男孩不想再講話了。這麼多大人來看他，每一個都彎下腰，問一樣的話。老師試了兩次，他把臉轉過去對著牆壁。這時候，露露端著一盤梨子進來，在他旁邊坐下，她不問，先說自己的。",
+   "en": "The boy won't talk anymore. Too many grown-ups have bent over him today. Then Lulu comes in with some pears. She doesn't ask him anything. She tells him about herself.",
+   "listen": "bent",
+   "next": "c02"
+  },
+  "c02": {
+   "type": "line",
+   "speaker": "lulu-grown",
+   "text": "我睡覺會踢被子。我媽媽都要起來幫我蓋。這個不要跟別人說。",
+   "en": "I kick off my blanket at night, and my mom has to get up. Don't tell anyone.",
+   "listen": "blanket",
+   "next": "c03"
+  },
+  "c03": {
+   "type": "line",
+   "speaker": "lost-boy",
+   "text": "……我睡覺要捏耳朵。露露姊姊的。",
+   "en": "I hold an ear when I sleep. Big Sister Lulu's ear.",
+   "listen": "ear",
+   "next": "c04"
+  },
+  "c04": {
+   "type": "line",
+   "speaker": "lulu-grown",
+   "text": "捏耳朵！會痛嗎？",
+   "en": "Her ear! Does it hurt?",
+   "listen": "hurt",
+   "next": "c05"
+  },
+  "c05": {
+   "type": "line",
+   "speaker": "lost-boy",
+   "text": "不會。我捏這裡，軟軟的。她就會唱，小船小船不要跑，跑了就沒有湯喝了。",
+   "en": "No. I hold this soft part. Then she sings, \"Little boat, don't run away, or you won't get any soup.\"",
+   "listen": "soup",
+   "next": "c06"
+  },
+  "c06": {
+   "type": "narration",
+   "text": "你把這一句寫下來，寫到一半停住了。〈小船不要跑〉每一個人都會唱，最後一句是「跑了就靠不了岸」。沒有湯。你抬頭看露露，露露也在看你，她把一根手指放在嘴巴前面。",
+   "en": "You stop writing. Everybody knows that song, and it doesn't end with soup. It ends with \"or you'll never reach the shore.\" Lulu puts a finger to her lips.",
+   "listen": "shore",
+   "next": "c07"
+  },
+  "c07": {
+   "type": "passage",
+   "title": "老師收在口袋裡的那一張",
+   "hand": "page",
+   "text": "【這一張不可以貼，也不可以念出來】\n一、他睡覺的時候要捏露露姊姊的耳朵。\n二、〈小船不要跑〉的最後一句，露露姊姊唱的跟別人不一樣，她唱「跑了就沒有湯喝了」。\n三、他不叫湯匙。領子裡面有兩個字，縫得很密，「漢克」。衣服是大人的外套改小的，所以這是爸爸的名字，不是他的。他自己不知道領子裡有字，我們問的時候，他還轉頭去找。\n\n【問賣釦子的露露】\n問：他睡覺的時候有什麼習慣？\n答：我不知道。……我姊姊的孩子，現在應該有九歲了。我剛才走過來的時候，一直在算，算來算去都不是五歲。我只是想看一看，看到的時候，心裡就知道了。\n問：最後一句怎麼唱？\n答：「跑了就靠不了岸」。大家不是都這樣唱嗎？\n（她看了他一眼，說不是。走之前留下一顆藍釦子，剛好配那件外套，說他第三顆快要掉了。）\n\n【問第四個漢克】\n問：您的兒子叫什麼名字？\n答：湯匙。……他叫湯匙啊。\n問：領子裡面縫了什麼？\n答：縫了他的名字，湯匙。我太太縫的，用綠色的線，她手邊只剩這一種。\n問：他睡覺的時候有什麼習慣？\n答：他要抱一個枕頭。那個枕頭破了，裡面的棉花都是我塞回去的。\n（他說枕頭和綠色的線，都沒有停下來想；說到名字，他停了一下，看著地上。他不像在說謊。可是他說的，跟我們知道的不一樣。）",
+   "glossary": [
+    {
+     "word": "習慣",
+     "meaning": "常常這樣做，不用想就會做的事。"
+    }
+   ],
+   "questions": [
+    {
+     "id": "q7-three-lulus-c07-1",
+     "level": "infer",
+     "prompt": "老師在最後寫「他不像在說謊。可是他說的，跟我們知道的不一樣」。把這兩句合起來，最可能的情形是什麼？",
+     "choices": [
+      "他的記性不好，把自己兒子的事情記錯了",
+      "他在路上聽過別人說，有個孩子要抱枕頭",
+      "他真的有一個走散的兒子，只是不是這一個",
+      "他很會說謊，連老師都看不出來哪裡不對"
+     ],
+     "answer": 2,
+     "explanation": "枕頭的事他沒有想就說出來，還記得自己塞過棉花，像在說真的孩子。可是那些事都不是這個男孩的。他也在找人，太著急，就認錯了。"
+    },
+    {
+     "id": "q7-three-lulus-c07-2",
+     "level": "infer",
+     "prompt": "賣釦子的露露左手有疤，也會唱那首歌。最後讓她和老師都確定「不是」的，是哪一件？",
+     "choices": [
+      "她要找的孩子九歲了，睡覺的習慣她也說不出來",
+      "她說她六年沒有看到姊姊，連姊姊的樣子都忘了",
+      "她手上的疤是切麵包切到的，跟布告寫的不一樣",
+      "她只留下一顆釦子，沒有說要帶男孩一起回去"
+     ],
+     "answer": 0,
+     "explanation": "她自己算過年紀對不上，又答不出只有親近的人才知道的事。布告只寫疤像月亮，沒有寫是怎麼來的，所以疤沒有不一樣；歌她唱的是大家都會的版本，也沒有唱錯。"
+    },
+    {
+     "id": "q7-three-lulus-c07-3",
+     "level": "evaluate",
+     "prompt": "如果現在再寫一張布告，哪一種寫法最好？",
+     "choices": [
+      "「找到一個走散的小男孩，他睡覺會捏耳朵。家人請到學堂。」",
+      "「找到一個走散的小男孩，外套領子裡縫著漢克。請漢克來。」",
+      "「找到一個走散的小男孩。說得出名字的人，就可以帶他走。」",
+      "「找到一個走散的小男孩。家人請到學堂，我們會問兩個問題。」"
+     ],
+     "answer": 3,
+     "explanation": "要讓家人知道去哪裡找，又不能把答案說出去。捏耳朵和領子裡的名字都是留著問人的；只問名字的話，看過前一張布告的人都答得出來。"
+    }
+   ],
+   "next": "c08"
+  },
+  "c08": {
+   "type": "narration",
+   "text": "你走出去的時候，第四個漢克站起來得太快，水灑了一身。他問，可以帶他回家了嗎？那張紙在老師的口袋裡，寫的事都不可以說出來。你在他旁邊坐下，請他把自己的兒子再講一次，講慢一點。",
+   "en": "When you come out, the fourth Hank jumps up and spills his water. \"Can I take him home now?\" he asks. You sit down beside him. \"Please tell me about your son again,\" you say.",
+   "listen": "spills",
+   "next": "c09"
+  },
+  "c09": {
+   "type": "testify",
+   "speaker": "fourth-hank",
+   "prompt": "哪幾句跟紙上的不一樣？不要說出紙上寫什麼，只告訴他，這一句不對。",
+   "claims": [
+    {
+     "text": "他五歲，跟我兒子一樣大。"
+    },
+    {
+     "text": "他叫湯匙，領子裡縫的就是湯匙。",
+     "evidence": "collar",
+     "reply": "……不是？……您不用告訴我是什麼。我兒子的領子裡，縫的是皮皮。皮皮。我剛才為什麼不敢說呢。"
+    },
+    {
+     "text": "我找了他一整個晚上，沒有睡。"
+    },
+    {
+     "text": "他睡覺要抱枕頭，沒有枕頭不肯睡。",
+     "evidence": "ear",
+     "reply": "他沒有要枕頭？一整個晚上都沒有要？……我們家那個，沒有枕頭會哭到天亮。"
+    }
+   ],
+   "evidence": [
+    {
+     "id": "collar",
+     "title": "領子裡的字",
+     "quote": "領子裡面有兩個字，縫得很密，「漢克」。"
+    },
+    {
+     "id": "ear",
+     "title": "他睡覺的時候",
+     "quote": "他睡覺的時候要捏露露姊姊的耳朵。"
+    },
+    {
+     "id": "age",
+     "title": "賣釦子的露露",
+     "quote": "我姊姊的孩子，現在應該有九歲了。"
+    }
+   ],
+   "next": "c10"
+  },
+  "c10": {
+   "type": "line",
+   "speaker": "fourth-hank",
+   "text": "對不起。我看到布告寫五歲，寫爸爸叫漢克，我就覺得，一定是。名字不對，我想，可能是他嚇到了，亂說的。……我只是很希望是。",
+   "en": "I'm sorry. I saw \"five years old\" and \"Hank,\" and I thought it had to be him. I just wanted it to be him so much.",
+   "listen": "wanted",
+   "next": "c11"
+  },
+  "c11": {
+   "type": "choice",
+   "prompt": "他把帽子戴反了，自己沒有發現。",
+   "options": [
+    {
+     "text": "「您的兒子叫皮皮。他還喜歡什麼？我們一起找。」",
+     "next": "c12"
+    },
+    {
+     "text": "「您先坐著不要走。他也在找您，兩個人都走，會一直錯過。」",
+     "next": "c14"
+    }
+   ]
+  },
+  "c12": {
+   "type": "line",
+   "speaker": "fourth-hank",
+   "text": "他喜歡……鍋子。他看到大鍋子，就要坐進去。",
+   "en": "He likes... pots. If he sees a big pot, he climbs into it.",
+   "listen": "pots",
+   "next": "c13"
+  },
+  "c13": {
+   "type": "narration",
+   "text": "小龍轉頭就跑，跑到煮湯的棚子，在十口大鍋中間一口一口聞。有一口洗好倒扣在旁邊，鍋子底下露出一截枕頭。掀開來，裡面有一個很小的男孩，睡得嘴巴開開的。巴特說，難怪，他早上一直聽到鍋子在打呼。",
+   "en": "The dragon runs to the kitchen and sniffs the big pots, one by one. A pillow is sticking out from under a clean one. A small boy is fast asleep inside. \"So that's why this pot was snoring!\" says Bart.",
+   "listen": "pillow",
+   "next": "c15"
+  },
+  "c14": {
+   "type": "narration",
+   "text": "他真的坐下來了，兩隻手壓著膝蓋，不讓自己站起來。小龍去廣場上喊皮皮，喊到煮湯的棚子，巴特招手叫牠小聲一點。有一口洗好的大鍋倒扣在旁邊，底下露出一截枕頭。掀開來，裡面有一個很小的男孩，睡得嘴巴開開的。",
+   "en": "He sits down and holds his own knees. The dragon calls for Pip all over the square. At the kitchen, Bart points to a big pot. A pillow is sticking out from under it, and a small boy is fast asleep inside.",
+   "listen": "pillow",
+   "next": "c15"
+  },
+  "c15": {
+   "type": "narration",
+   "text": "第四個漢克抱著他，連枕頭一起抱，走過你旁邊的時候沒有說話，只用力點了一個頭。巴特拿來一條繩子，把洗好的鍋子圍起來，說這裡一排都是火，從今天起，誰都不准再爬。湯匙坐在棚子裡，從頭看到尾。他把那顆藍釦子握在手心，問，那我的呢？",
+   "en": "The fourth Hank carries his son past you and nods. Bart puts a rope around the pots, so nobody can climb in again. Spoon has seen it all. \"And what about mine?\" he asks.",
+   "listen": "rope",
+   "next": "d01"
+  },
+  "d01": {
+   "type": "narration",
+   "text": "廣場這麼大，要怎麼找一個也在找人的人？你家的露露說她有辦法。她爬到燈柱旁邊的石頭上，沒有喊名字，她吸一大口氣，開始唱歌。唱得有一點走音，前面幾句，旁邊的人也跟著唱。",
+   "en": "How do you find somebody who is looking for you? Your Lulu has an idea. She climbs onto a stone, and she doesn't shout. She sings.",
+   "listen": "idea",
+   "next": "d02"
+  },
+  "d02": {
+   "type": "line",
+   "speaker": "lulu-grown",
+   "text": "小船小船不要跑，跑了就沒有湯喝了！",
+   "en": "Little boat, don't run away, or you won't get any soup!",
+   "listen": "soup",
+   "next": "d03"
+  },
+  "d03": {
+   "type": "narration",
+   "text": "旁邊的人都停下來看她，有人笑說，小妹妹，妳唱錯了。可是在燈柱另外一邊，有一個大姊姊忽然轉過身來。她大約十五歲，左手抓著一團紅色的毛線，毛線後面拖著一條織了一半的圍巾，拖在地上，好長好長。",
+   "en": "Someone laughs and tells her that the words are wrong. But a girl of about fifteen turns around. She's holding a ball of red wool, and a very long scarf is dragging behind her.",
+   "listen": "around",
+   "next": "d04"
+  },
+  "d04": {
+   "type": "line",
+   "speaker": "scarf-lulu",
+   "text": "那一句是我亂唱的！只有我會那樣唱！……妳怎麼會？",
+   "en": "I made that line up! I'm the only one who sings it! How do you know it?",
+   "listen": "made",
+   "next": "d05"
+  },
+  "d05": {
+   "type": "choice",
+   "prompt": "你要先問她，還是先帶她去？",
+   "options": [
+    {
+     "text": "先問：「他睡覺的時候，有什麼習慣？」",
+     "next": "d08"
+    },
+    {
+     "text": "露露已經拉著她要跑了，你攔住她們",
+     "next": "d06"
+    }
+   ]
+  },
+  "d06": {
+   "type": "line",
+   "speaker": "lulu-grown",
+   "text": "她就是啊！你還要問什麼！",
+   "en": "It's her! Why do you still need to ask?",
+   "listen": "her",
+   "next": "d07"
+  },
+  "d07": {
+   "type": "narration",
+   "text": "你也覺得是。早上那張布告貼出去的時候，你也覺得一定會找到。你站在那裡沒有讓開，把聲音放低，還是問了那一句。露露生氣地看你，看到一半，想起第四個漢克，就不拉了。",
+   "en": "You think so too. But this morning you were sure about your notice, too. So you don't move, and you ask her the question in a low voice.",
+   "listen": "sure",
+   "next": "d08"
+  },
+  "d08": {
+   "type": "line",
+   "speaker": "scarf-lulu",
+   "text": "他要捏我的耳朵。左邊這一隻，你看，都比右邊那隻長了。……他還好嗎？我一直走，一直走，走了一個晚上，每一條街都走過了！",
+   "en": "He holds my ear. Look, this one is longer now! Is he all right? I've been walking all night, up and down every street!",
+   "listen": "longer",
+   "next": "d09"
+  },
+  "d09": {
+   "type": "narration",
+   "text": "兩件都對。你們帶她回去的路上，她說得很快。她是湯匙的鄰居，湯匙的爸爸在背阿嬤，她負責牽他。昨天傍晚在井邊，她放開手，只是要把毛線撿起來，抬起頭，前面全部是人的腰。",
+   "en": "Both answers are right. She's Spoon's neighbor, she tells you on the way. His father was carrying his grandmother, so she was holding his hand. She let go only to pick up her wool.",
+   "listen": "wool",
+   "next": "d10"
+  },
+  "d10": {
+   "type": "line",
+   "speaker": "lost-boy",
+   "text": "露露姊姊！",
+   "en": "Big Sister Lulu!",
+   "listen": "sister",
+   "next": "d11"
+  },
+  "d11": {
+   "type": "narration",
+   "text": "湯匙從長椅上跳下來，圍巾絆住他的腳，兩個人一起跌在地上。織圍巾的露露沒有先站起來，她把他的帽子、手、膝蓋都看過一遍，看到膝蓋上的洞，她說，這個是新的。然後她就哭了。",
+   "en": "Spoon jumps off the bench, trips over the scarf, and they both fall down. She looks at his hands and his knees. \"This hole is new,\" she says, and then she starts to cry.",
+   "listen": "new",
+   "next": "d12"
+  },
+  "d12": {
+   "type": "line",
+   "speaker": "spoon-hank",
+   "text": "他不叫湯匙，他叫多多。他一歲的時候，拿湯匙打我的頭，打了一年。……我去過井邊四次，每次都剛好走掉。",
+   "en": "His name is Dodo. He hit me on the head with a spoon for a whole year. I went back to the well four times, but I never stayed.",
+   "listen": "spoon",
+   "next": "d13"
+  },
+  "d13": {
+   "type": "line",
+   "speaker": "teacher",
+   "text": "你們三個人都在走，所以誰也碰不到誰。以後走散了，小的站著不動，大的回頭找。大的要是有兩個，也要留一個在原地。",
+   "en": "You were all walking, so you never met. Next time, the little one stays, and the big one goes back. And if there are two big ones, one should stay too.",
+   "listen": "walking",
+   "next": "d14"
+  },
+  "d14": {
+   "type": "narration",
+   "text": "今天早上，光是老師知道的，就走散了十一個孩子。學堂的門藏在巷子裡，大人找不到。織圍巾的露露把那條紅圍巾從頭拉到尾，量一量，有五個大人那麼長，她把它掛到棚子最高的竹竿上，風一吹，整個廣場都看得見。",
+   "en": "Eleven children got lost this morning, and it's hard to find the school. So the girl hangs her red scarf on the highest pole. When the wind blows, the whole square can see it.",
+   "listen": "blows",
+   "next": "d15"
+  },
+  "d15": {
+   "type": "choice",
+   "prompt": "以後來找孩子的人，要怎麼認？",
+   "options": [
+    {
+     "text": "「請媽媽們把兩件事縫在孩子的領子裡，縫在裡面。」",
+     "next": "d16",
+     "effects": [
+      {
+       "kind": "flag",
+       "flag": "q7-lulu-collar"
+      }
+     ]
+    },
+    {
+     "text": "「不要寫下來。當面問，小聲問，問兩件。」",
+     "next": "d18",
+     "effects": [
+      {
+       "kind": "flag",
+       "flag": "q7-lulu-ask"
+      }
+     ]
+    }
+   ]
+  },
+  "d16": {
+   "type": "line",
+   "speaker": "lulu-grown",
+   "text": "我要縫會踢被子，還有……不行，那個不能縫。讓我想一下。",
+   "en": "I'll put \"kicks off her blanket,\" and... No, not that one. Let me think.",
+   "listen": "that",
+   "next": "d17"
+  },
+  "d17": {
+   "type": "narration",
+   "text": "她想了很久，把第二件事寫在紙上，摺了四摺，交給媽媽，叫媽媽不要念出來。媽媽看完，看了看你，嘴角動了一下，低頭去找針線。你問她寫了什麼，她說，跟你有關係，可是不告訴你。",
+   "en": "She writes down the second thing and folds the paper four times. Mom reads it and looks at you. \"It's about you,\" says Lulu, \"but I won't tell you.\"",
+   "listen": "tell",
+   "next": "d20"
+  },
+  "d18": {
+   "type": "line",
+   "speaker": "button-lulu",
+   "text": "那我來幫忙問。反正我坐在這裡賣釦子，也是坐。……我想，我姊姊的孩子說不定也會走散。",
+   "en": "Then let me help. I can sell my buttons right here. And maybe my sister's child will come by one day.",
+   "listen": "day",
+   "next": "d19"
+  },
+  "d19": {
+   "type": "narration",
+   "text": "三個露露坐在同一張長椅上，一個三十四歲，一個十五歲，一個九歲。有人來喊露露，三個一起抬頭。湯匙坐在中間，一手拿餅乾，一手捏著耳朵，這次一隻也沒有捏錯。",
+   "en": "The three Lulus sit on the same bench. When somebody calls \"Lulu,\" all three of them look up. Spoon sits in the middle and holds the right ear.",
+   "listen": "right",
+   "next": "d20"
+  },
+  "d20": {
+   "type": "branch",
+   "if": {
+    "flag": "q7-lulu-collar"
+   },
+   "then": "d21",
+   "else": "d22"
+  },
+  "d21": {
+   "type": "ending",
+   "endingId": "collar-two",
+   "title": "縫在領子裡的兩件事",
+   "entry": "走散的男孩要找露露姊姊，不是我們家的露露。我寫布告，把他的事全部寫上去，結果誰來都說得對，差一點讓他給別人帶走。後來露露用那首歌最後一句，找到真正的露露姊姊。現在每個孩子的領子裡都縫兩件事，露露縫的跟我有關，她不肯說。",
+   "rewards": [
+    {
+     "kind": "coins",
+     "amount": 25
+    }
+   ]
+  },
+  "d22": {
+   "type": "ending",
+   "endingId": "ask-quietly",
+   "title": "三個露露坐同一張椅子",
+   "entry": "有人喊露露，三個一起抬頭，她們坐在紅圍巾底下幫忙問問題。要來帶孩子的人，得小聲答對兩題。會這樣問，是因為我早上那張布告寫得太清楚，誰來都說得對。真正的露露姊姊，是我們家的露露唱歌找到的。",
+   "rewards": [
+    {
+     "kind": "coins",
+     "amount": 25
+    }
+   ]
+  }
+ }
+}

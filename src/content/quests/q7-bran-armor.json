@@ -1,0 +1,123 @@
+{
+ "questId": "q7-bran-armor",
+ "title": "布蘭每年擦的那套盔甲",
+ "grade": 7,
+ "curriculum": [
+  "國 Ad-IV-2",
+  "社 公Aa-IV-2"
+ ],
+ "thread": "daily",
+ "status": "published",
+ "zone": "tower-square",
+ "giver": "armor-window",
+ "note": "最靠門的櫃子沒有名牌，裡面有一套盔甲。布蘭每年擦一次。",
+ "needs": [
+  "done:m7-pick-up-the-pen"
+ ],
+ "cast": {
+  "bran": "布蘭"
+ },
+ "solo": true,
+ "beats": [
+  {
+   "object": "armor-window",
+   "at": "a01",
+   "objective": "九月的早上，騎士的房間開著窗。布蘭把一套盔甲搬到光底下"
+  }
+ ],
+ "adds": [
+  {
+   "id": "armor-window",
+   "kind": "clue",
+   "sprite": "detail-boot-armor",
+   "name": "騎士房間的窗口",
+   "at": [
+    15,
+    5
+   ],
+   "talk": [
+    "窗子裡看得見一排櫃子，二十幾個，都有名牌。最靠門的那一個沒有。"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "object": "armor-window",
+   "talk": [
+    "窗邊的盔甲擦得很亮，肩膀的地方墊著布。左手的手套裡插著一朵花，今天早上剛摘的，還有露水。"
+   ]
+  }
+ ],
+ "nodes": {
+  "a01": {
+   "type": "narration",
+   "text": "布蘭每年九月擦一次。他說是公家的，公家的東西，放著會生鏽。他先擦胸口，再擦手臂，擦到肩膀，看到裡面縫著兩塊布，手就慢下來。那兩塊布，縫的人針腳很小，收得很好。",
+   "en": "Every September, Bran polishes the armor. He says it belongs to the city. When he gets to the shoulders, he sees two small pieces of cloth, and his hand slows down.",
+   "listen": "armor",
+   "next": "a02"
+  },
+  "a02": {
+   "type": "narration",
+   "text": "擦完，他沒有馬上收。他把盔甲立好，靴子擺在下面，往後退兩步，站直。他的左膝不好，就把重量放在右腳。他站在那裡，像在等人過來說一句「換班」。",
+   "en": "Then he puts it on its stand, takes two steps back, and stands up straight. He looks as if he were waiting for someone to come and say, \"My turn.\"",
+   "listen": "straight",
+   "next": "a03"
+  },
+  "a03": {
+   "type": "line",
+   "speaker": "bran",
+   "text": "怪了。……我在這裡幹什麼？",
+   "en": "That's strange. What am I doing here?",
+   "listen": "doing",
+   "next": "a04"
+  },
+  "a04": {
+   "type": "narration",
+   "text": "他問的是你。你站在門口，書包還揹著，今天又遲到了。",
+   "en": "He's asking you. You're standing at the door with your bag, late for school again.",
+   "listen": "you",
+   "next": "a05"
+  },
+  "a05": {
+   "type": "narration",
+   "text": "你知道。你走進去，把抹布放進水裡洗乾淨，擰乾，遞給他，指一指腰帶後面。那裡平常沒有人看得到，還有一點灰。",
+   "en": "You know. You wash the cloth, and you hand it to him. You point to the back of the belt, where there's still a little dust.",
+   "listen": "know",
+   "next": "a06"
+  },
+  "a06": {
+   "type": "line",
+   "speaker": "bran",
+   "text": "喔。……對。",
+   "en": "Oh. Right.",
+   "listen": "right",
+   "next": "a07"
+  },
+  "a07": {
+   "type": "narration",
+   "text": "右邊那隻靴子的鞋帶鬆了，你蹲下去，一個圈，繞過去，拉緊。左邊那隻還是綁好的，你沒有碰。",
+   "en": "The laces on the right boot are loose, so you kneel down and tie them. The left boot is still tied. You don't touch it.",
+   "listen": "laces",
+   "next": "a08"
+  },
+  "a08": {
+   "type": "narration",
+   "text": "窗臺上放著一朵花，花梗上有一排細細的牙印。布蘭找了半天，沒有地方插，就插在左手的手套裡。隔年，手套裡是一朵新的。",
+   "en": "There's a flower on the windowsill, with a row of tiny tooth marks on its stem. Bran has nowhere to put it, so he puts it into the left glove. The next year, there's a fresh one.",
+   "listen": "windowsill",
+   "next": "a09"
+  },
+  "a09": {
+   "type": "ending",
+   "endingId": "cloth-in-hand",
+   "title": "還有一點灰",
+   "entry": "布蘭每年九月擦一套沒有名牌的盔甲，擦完就站在前面，站很久。他問我，他在這裡做什麼。我把抹布洗乾淨，遞給他。",
+   "rewards": [
+    {
+     "kind": "coins",
+     "amount": 15
+    }
+   ]
+  }
+ }
+}

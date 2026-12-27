@@ -1,0 +1,904 @@
+{
+  "questId": "q7-joyi-smith",
+  "title": "喬依學打鐵，媽媽不說話",
+  "curriculum": [
+    "國 Bd-IV-1",
+    "社 公Bc-IV-3",
+    "健 Fa-IV-2"
+  ],
+  "grade": 7,
+  "thread": "daily",
+  "status": "published",
+  "zone": "everlight-tower",
+  "giver": "喬依",
+  "note": "喬依帶媽媽去看過打鐵舖以後，媽媽四十天沒有跟她說話，每天的湯都鹹得要命。鐵匠也不肯收她，說她拿不動大鎚。",
+  "needs": [
+    "done:m7-house-to-house"
+  ],
+  "cast": {
+    "joyi": "喬依",
+    "joyi-mother": "灰頭巾的太太",
+    "olaf": "奧拉夫",
+    "saddler": "賣馬鞍的"
+  },
+  "beats": [
+    {
+      "object": "forge-joyi",
+      "at": "a01",
+      "until": "b01",
+      "objective": "五月二十二日傍晚，喬依提著一鍋湯，站在廣場旁邊等你"
+    },
+    {
+      "object": "forge-olaf",
+      "at": "b01",
+      "until": "c01",
+      "objective": "五月二十三日，帶著沙漏去打鐵舖，把奧拉夫的一整天記下來"
+    },
+    {
+      "object": "iron-table",
+      "at": "c01",
+      "until": "d01",
+      "objective": "五月二十四日下午，灰頭巾的太太在巷口燙衣服。去問她從前想學什麼"
+    },
+    {
+      "object": "forge-olaf",
+      "at": "d01",
+      "objective": "奧拉夫的理由還剩下好幾條。跟喬依想一想，再回打鐵舖去"
+    }
+  ],
+  "adds": [
+    {
+      "id": "forge-joyi",
+      "kind": "npc",
+      "sprite": "woman",
+      "name": "喬依",
+      "at": [
+        8,
+        18
+      ],
+      "when": "before",
+      "talk": [
+        "「你要不要喝湯？……你先看看就好，不要喝。」"
+      ]
+    },
+    {
+      "id": "forge-olaf",
+      "kind": "npc",
+      "sprite": "smith",
+      "name": "奧拉夫",
+      "at": [
+        18,
+        18
+      ],
+      "when": "before",
+      "talk": [
+        "「站在白線外面。那條線不是畫好看的。」"
+      ]
+    },
+    {
+      "id": "iron-table",
+      "kind": "clue",
+      "sprite": "table",
+      "name": "燙衣服的桌子",
+      "at": [
+        3,
+        17
+      ],
+      "when": "before",
+      "talk": [
+        "桌上的衣服疊得像一塊一塊的磚。熨斗很重，把手上刻著記號。"
+      ]
+    },
+    {
+      "id": "light-hammer",
+      "kind": "clue",
+      "sprite": "anvil",
+      "name": "長柄的鎚子",
+      "at": [
+        18,
+        18
+      ],
+      "when": "after",
+      "talk": [
+        "兩支鎚子靠在一起，一支頭大，一支柄長。柄長的那一支，木頭已經有一點黑了。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "light-hammer",
+      "ending": "ladle-home",
+      "talk": [
+        "奧拉夫說：「今天有人拿一籃衣服來，說我的圍裙太髒，她看不下去。圍裙燙好了，錢她不收。」",
+        "長柄的鎚子旁邊掛著一雙小一號的皮手套，手腕那裡縫了三道線。"
+      ]
+    },
+    {
+      "object": "light-hammer",
+      "ending": "mother-at-the-door",
+      "talk": [
+        "白線外面多了一張凳子。奧拉夫說：「那是她的位子。她只坐著，只說火。她每一次都說對。」",
+        "風箱低的那根把手，擦得很亮。"
+      ]
+    },
+    {
+      "object": "road-anvil-tower",
+      "talk": [
+        "叮，叮，叮。敲得比奧拉夫慢一點，中間停一下，又敲了三下。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "在家後面打鐵的媽媽",
+    "kind": "life",
+    "text": "一百多年前，英國有個地方叫克拉德利希斯，很多媽媽在家旁邊的小屋裡打鐵，把燒紅的鐵條打成鏈子，一邊顧爐火，一邊顧小孩。工錢少得可憐。一九一〇年，她們一起停工，停了大約十個星期，最後老闆們簽了名，答應照新的最低工錢付，不少人的工錢差不多多了一倍。臺灣也有打鐵的老街：新北市的新莊從前是產米的地方，附近的人都要用鋤頭、鐮刀，打鐵店就聚在一起。有一家從清朝末年開到現在，傳到第三代，老闆讀小學五、六年級就開始幫忙了。",
+    "sketch": [
+      "燒紅的鐵條",
+      "打成鏈子",
+      "新莊的鐮刀"
+    ],
+    "sources": [
+      "https://warwick.ac.uk/services/library/mrc/images/cradleyheath/",
+      "https://news.pts.org.tw/article/409342"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "五月二十二日傍晚，喬依提著一個鍋子站在廣場旁邊。她先把你拉到樹後面，才打開蓋子，裡面是白菜湯，看起來很普通。她請你喝一口。你喝了，然後就說不出話來。小龍也喝了，牠走到方井旁邊，一連喝了三桶水。",
+      "en": "On the evening of May twenty-second, Joyi is standing by the square with a pot in her hands. She pulls you behind a tree before she lifts the lid. It's cabbage soup, and it looks perfectly normal. \"Try some,\" she says. You do, and then you can't speak. The dragon tries some, too. It walks straight to the well and drinks three buckets of water.",
+      "listen": "cabbage",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "joyi",
+      "text": "每天都是這樣。四十天了。",
+      "en": "It's like this every day. It's been forty days.",
+      "listen": "forty",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "那天她帶媽媽去看打鐵舖。媽媽站在門口，看了爐子，看了鐵砧，看了風箱，然後一句話也沒有說，轉頭就回家了。從那天起，媽媽照樣煮飯，照樣替她燙裙子，燙得筆直，可是不跟她說話。問她是不是生氣，她搖頭。問她是不是答應了，她也搖頭。",
+      "en": "On the day it began, she took her mother to see the forge. Her mother stood at the door. She looked at the fire, the anvil, and the bellows, and then she turned around and went home without a word. Since then, she has cooked for Joyi and ironed her skirts perfectly, but she won't speak to her. Is she angry? She shakes her head. Does that mean yes? She shakes her head again.",
+      "listen": "bellows",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "joyi",
+      "expr": "weary",
+      "text": "她跟隔壁的說話，跟貓也說話。……貓打破碗，她還跟貓說沒有關係。",
+      "en": "She talks to the neighbors. She even talks to the cat. When it broke a bowl, she told it not to worry.",
+      "listen": "neighbors",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "還有一件事。今天她去問奧拉夫，能不能白天也來，正式當他的徒弟。奧拉夫把鐵夾子放下，說不收。他說女孩子拿不動大鎚。喬依講到這裡，把鍋蓋蓋回去，蓋得很用力。她沒有要你告訴她該怎麼辦，你也沒有說。",
+      "en": "There is something else. Today she asked Olaf if she could come in the daytime, too, as a real apprentice. He put down his tongs and said no. A girl can't handle the big hammer, he said. Joyi puts the lid back on the pot, a little too hard. She doesn't ask you what she should do. You don't tell her, either.",
+      "listen": "tongs",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "choice",
+      "prompt": "上次在棚子裡，你一下子就把答案給了她媽媽。這一次，你先問喬依哪一件事？",
+      "options": [
+        {
+          "text": "「那支大鎚，妳自己拿過嗎？」",
+          "next": "a07"
+        },
+        {
+          "text": "「妳現在會做的，有哪些？」",
+          "next": "a08"
+        }
+      ]
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "joyi",
+      "text": "拿過。……我舉得起來。可是打十下，有三下打歪了，還差一點打到自己的腳。奧拉夫沒有亂說。",
+      "en": "I have. I can lift it. But when I swing it ten times, three of them miss, and once I almost hit my own foot. Olaf wasn't making it up.",
+      "listen": "swing",
+      "next": "a09"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "joyi",
+      "text": "拉風箱，看火，打鉤子，打釘子。大鎚我舉得起來，可是打十下會歪三下。……這個也要算進去。",
+      "en": "I can work the bellows, watch the fire, and make hooks and nails. I can lift the big hammer, too, but out of ten swings, three of them miss. You should count that as well.",
+      "listen": "count",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "她帶你去打鐵舖。奧拉夫五十二歲，兩隻手像兩個鍋蓋，左邊的眉毛少了半條。他正在關門，看見喬依，先看自己的鞋子。你問他，大鎚一天要拿多久。他說，整天啊。小龍問，吃飯的時候也拿嗎？他說，差不多。",
+      "en": "She takes you to the forge. Olaf is fifty-two. His hands are as big as pot lids, and half of his left eyebrow is missing. He is just closing up. When he sees Joyi, he looks down at his shoes. How long does he hold the big hammer every day? \"All day,\" he says. \"Even at lunch?\" asks the dragon. \"Just about,\" says Olaf.",
+      "listen": "eyebrow",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "olaf",
+      "text": "我做了三十年，我會不知道？……不然你們來看啊。來看一天。",
+      "en": "I've done this for thirty years. Don't you think I'd know? Come and see for yourselves. Come and stay a whole day.",
+      "listen": "thirty",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "你說好。奧拉夫沒有想到你會說好，愣了一下，然後走到牆邊，拿下兩個銅框的罩子。框子裡是厚厚的玻璃，後面有皮帶。他說，明天要進來的，每個人都要戴，頭髮塞好，袖子扣好，腳不准過那條白線。小龍問牠有沒有。他量了一下小龍的頭，把一個鍋子的框拆了。",
+      "en": "\"All right,\" you say. Olaf didn't expect that. He blinks, and then he takes two pairs of goggles down from the wall. They have brass frames, thick glass, and a leather strap. Anyone who comes in tomorrow must wear them, he says. Hair tied back, sleeves buttoned, and no feet over the white line. \"What about me?\" asks the dragon. Olaf measures its head. Then he takes the rim off a cooking pot.",
+      "listen": "goggles",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "五月二十三日，天剛亮，你們坐在白線外面的長凳上。旁邊放著一個沙漏，翻一次是一刻鐘，翻四次是一個鐘頭。你負責寫，喬依負責翻，小龍負責數大鎚打了幾下。牠戴著鍋子做的罩子，坐得很端正，每個客人都要多看牠一眼。",
+      "en": "At dawn on May twenty-third, you are sitting on the bench outside the white line. Beside you is an hourglass. One turn is a quarter of an hour, and four turns make an hour. You write, Joyi turns the glass, and the dragon counts every blow of the big hammer. It sits up very straight in its cooking-pot goggles, and every customer looks at it twice.",
+      "listen": "quarter",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "olaf",
+      "text": "看好了，今天有得你們數。……咦，我的夾子呢？",
+      "en": "Watch closely. You'll have plenty to count today. Now, where are my tongs?",
+      "listen": "plenty",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "鐵放進火裡，一開始什麼也看不出來。後來變成暗暗的紅，再來是亮的紅，再來是橘子的顏色。奧拉夫說，現在，馬上夾出來。他打了七下，顏色就暗了，又送回火裡。小龍說牠也會噴火，要不要幫忙？奧拉夫看看牠，再看看牆上那條寫著「閒人不可生火」的布，說謝謝，不用。",
+      "en": "At first, the iron in the fire looks no different. Then it turns dark red, then bright red, and then as orange as an orange. \"Now,\" says Olaf, and he takes it out at once. After seven taps, it grows dark again, so back it goes. \"I can breathe fire,\" says the dragon. \"Do you need any help?\" Olaf looks at the dragon, and then at the sign that says, \"No fires, please.\" No, thank you, he says.",
+      "listen": "bright",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "olaf",
+      "text": "黑的鐵最會騙人。你看它不紅了，以為涼了。我教徒弟，第一個教這個：沒有浸過水的，都當它是燙的。",
+      "en": "Black iron is the one that fools you. It isn't red anymore, so you think it's cool. That's the first thing I teach. If it hasn't been in the water, it's hot.",
+      "listen": "fools",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "passage",
+      "title": "奧拉夫的一天（沙漏翻四十次）",
+      "text": "第一到第四次。掃爐灰，搬木炭，生火。找夾子，夾子在圍裙口袋裡。喬依說他每天都要找一次，她從來不說在哪裡，因為他找的時候會順便把地上的東西撿起來。\n\n第五到第九次。拉風箱，鐵燒紅了，拿小鎚打釘子，打了二十根。風箱有兩根把手，一根高，一根低，他拉高的那根。\n\n第十次。客人要犁頭。他用夾子夾著鐵，兩隻手都沒有空，就朝隔壁喊了一聲。磨坊搬麵粉的大嬸走過來，戴上罩子，拿起大鎚。小龍數，六下。她把大鎚放回去，說中午要還她一個桶箍。\n\n第十一到第二十一次。燒紅，小鎚修邊。再燒，再修。有一塊鐵燒過頭，冒出小火花，他說這一塊不能用了，丟到桶子裡。跟客人講價錢，講了整整兩次沙漏。講完，便宜了一個銅板，兩個人都覺得自己贏了。\n\n第二十二次。大鎚，五下，還是那位大嬸。\n\n第二十三到第三十二次。吃午餐，睡著了，醒過來說沒有睡。磨鐮刀。拉風箱。修一個鍋子，那個鍋子的框不見了，客人問怎麼會這樣。\n\n第三十三次。大鎚，七下。大嬸說她手上的麵粉都掉光了，下次要收錢。\n\n第三十四到第四十次。把鉤子銼平，浸水，擦油，排好。掃地。用水把爐子邊邊的火星都澆熄，走過去再看一次，又走過去看一次。白線有一段被踩淡了，他蹲下來用粉筆補好。關門。\n\n小龍加的：大鎚一共十八下。小鎚太多了，數到一百多的時候客人跟我說話，就忘記了。我本來帶了十根爪子來數，還要再借八根。\n\n喬依加的：他關門以前摸了一下風箱，每天都摸。我問過他為什麼，他說看看有沒有漏風。",
+      "questions": [
+        {
+          "id": "q7-joyi-smith-b05-1",
+          "level": "infer",
+          "prompt": "就算那三次沙漏從頭到尾都在打大鎚，大鎚的時間最多占一整天的多少？",
+          "choices": [
+            "四十分之十八，快要一半",
+            "四十分之三，不到十分之一",
+            "十八分之三，也就是六分之一",
+            "十分之三，將近三分之一"
+          ],
+          "answer": 1,
+          "explanation": "一天翻了四十次，出現大鎚的只有第十、二十二、三十三次。十八是打了幾下，不可以拿來跟沙漏的次數比。"
+        },
+        {
+          "id": "q7-joyi-smith-b05-2",
+          "level": "infer",
+          "prompt": "奧拉夫昨天說大鎚「整天」都要拿。從這張紀錄看，他最可能是怎麼回事？",
+          "choices": [
+            "他故意說謊，想把喬依騙走",
+            "他平常真的整天拿，今天剛好客人少",
+            "他怕大嬸聽到了會跟他收錢",
+            "他一直這樣說，自己從來沒有數過"
+          ],
+          "answer": 3,
+          "explanation": "他自己請你們來看，早上還說「今天有得你們數」，看起來是真的這樣相信。連自己睡著了，他也不承認呢。"
+        },
+        {
+          "id": "q7-joyi-smith-b05-3",
+          "level": "interpret",
+          "prompt": "「他說看看有沒有漏風」。喬依把這一句特地記下來，最可能是因為什麼？",
+          "choices": [
+            "她覺得真正的理由可能不是這一個",
+            "她覺得風箱舊了，應該要換新的",
+            "她想學會怎麼樣檢查風箱漏風",
+            "她認為奧拉夫每天都很小心火燭"
+          ],
+          "answer": 0,
+          "explanation": "每天都摸，問了才說漏風。她沒有寫「他在騙我」，只把看到的動作和聽到的話放在一起。"
+        }
+      ],
+      "hand": "page",
+      "glossary": [
+        {
+          "word": "犁頭",
+          "meaning": "耕田的犁最前面，用來翻土的鐵。"
+        },
+        {
+          "word": "桶箍",
+          "meaning": "把木桶緊緊圈住的鐵環。"
+        }
+      ],
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "奧拉夫把紀錄拿過去，看了很長的時間，看完摺起來，又打開再看一次。他說，還有別的理由啊，很多，一下子講不完。你說沒有關係，請他慢慢寫。第二天早上你們再去，他眼睛紅紅的，交給你一張沾了炭灰的紙。",
+      "en": "Olaf reads the record, and it takes him a long time. When he is done, he folds it up, and then he opens it and reads it again. He has other reasons, too, he says. Lots of them. Too many to say all at once. \"That's all right,\" you tell him. \"Please write them down.\" When you return the next morning, his eyes are red, and he hands you a sheet covered with black fingerprints.",
+      "listen": "fingerprints",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "passage",
+      "title": "我不收她的理由（奧拉夫）",
+      "text": "一、大鎚十二斤。她打十下，歪三下。歪一下就會出事。鎚子不會先問你準備好了沒有。\n二、打鐵要整天拿大鎚。（這一條劃掉。旁邊寫：好啦。）\n三、這種大鎚，女人拿不動。我師傅這樣說，我師傅的師傅也這樣說，他們都是很好的師傅。\n四、火星子會跳。我的眉毛就是這樣少的，那天我沒有戴罩子，只有那一天。\n五、我收過兩個徒弟。大的那個第一年燙到手，他媽媽來我門口罵了三天，罵得有道理。他現在在銅鍋鎮開店，每年寄一個鍋子給我，都做得比我的好。\n六、客人會說話。說奧拉夫老了，請不到男孩子了。上個月賣馬鞍的就說過，說的時候手上拿的那個鉤子，就是她打的。他說那個鉤子很好。\n七、她媽媽沒有說好。那天她站在門口，臉白得像麵粉，我一看就知道，她家出過事。我請她喝水，她說不用，謝謝。她走的時候，一直用手遮著眼睛，外面太陽又不大。\n\n八、這個不算理由，我睡不著才寫的。\n我二十二歲開這間店，沒有錢，聽說河邊有一位老師傅要賣風箱。我去了。他的眼睛看不見了，是打鐵的時候傷的。他叫我把手伸出來，摸了摸，說可以。然後他把風箱從頭到尾摸了一遍，摸到最下面那個記號，停在那裡。我等了很久，不敢催他。\n他太太站在門邊，旁邊還有一個女孩，一直看著地上，沒有跟我說話。\n風箱我用了三十年，一次也沒有壞過。每天關門，我都會想到他的手。\n要是有一天，喬依的眼睛也那樣，我要怎麼去跟她媽媽說？\n\n九、她打的鉤子，比我十八歲的時候打的直。這一條也不算。",
+      "questions": [
+        {
+          "id": "q7-joyi-smith-b07-1",
+          "level": "interpret",
+          "prompt": "奧拉夫寫了九條。哪一條最能看出他真正放不下的事？",
+          "choices": [
+            "第一條，他覺得十二斤的鎚子太重",
+            "第六條，他怕客人說他年紀大了",
+            "第八條，他一直想著那位老師傅的眼睛",
+            "第二條，他不想承認自己說錯了"
+          ],
+          "answer": 2,
+          "explanation": "他說第八條「不算理由」，卻寫得最長，最後還問了一個自己答不出來的問題。前面幾條都只有一兩行。"
+        },
+        {
+          "id": "q7-joyi-smith-b07-2",
+          "level": "evaluate",
+          "prompt": "第一條「打十下，歪三下」，喬依自己也說過。這一條應該怎麼處理才公平？",
+          "choices": [
+            "不用理它，因為大鎚一天只用三次",
+            "把它劃掉，因為打鐵舖裡有大嬸在",
+            "承認是真的，再去想有沒有別的辦法",
+            "就照這一條，請喬依以後不要再來"
+          ],
+          "answer": 2,
+          "explanation": "這一條查得到，兩邊都說一樣。真的有困難，不等於就要停在這裡，也不等於可以當作沒有。"
+        },
+        {
+          "id": "q7-joyi-smith-b07-3",
+          "level": "infer",
+          "prompt": "把這一張跟昨天的紀錄放在一起看。喬依寫「他說看看有沒有漏風」，現在可以怎麼解釋？",
+          "choices": [
+            "他摸風箱的時候，想到的是一個人",
+            "風箱用了三十年，已經開始漏風了",
+            "奧拉夫想把風箱賣掉，還沒有決定",
+            "奧拉夫怕喬依會把他的風箱弄壞"
+          ],
+          "answer": 0,
+          "explanation": "紀錄寫的是動作，這一張寫的是他心裡的事。「一次也沒有壞過」，也就用不著每天檢查漏風了。"
+        }
+      ],
+      "hand": "letter",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "testify",
+      "speaker": "olaf",
+      "prompt": "奧拉夫說，前面幾條他還是要再講一遍。哪一句跟你手上的紙對不起來？",
+      "claims": [
+        {
+          "text": "她打十下歪三下，這是真的，她自己也這樣說。"
+        },
+        {
+          "text": "這種十二斤的大鎚，女人是拿不動的。我沒有看過。",
+          "evidence": "aunt",
+          "reply": "……那個大嬸啊？她不算，她是來幫忙的。……好啦，她算。她一隻手可以扛兩袋麵粉，我都忘記她是女的了。"
+        },
+        {
+          "text": "我從前那個徒弟燙到手，一輩子就毀了。我不要再害一個。",
+          "evidence": "pot",
+          "reply": "……他開店了。對，他的鍋子就掛在你後面。……他去年還寫信來，說他自己也收徒弟了。"
+        },
+        {
+          "text": "她媽媽沒有說好，我不能當作沒有看到。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "aunt",
+          "title": "奧拉夫的一天，第十次",
+          "quote": "搬麵粉的大嬸走過來，戴上罩子，拿起大鎚"
+        },
+        {
+          "id": "pot",
+          "title": "理由第五條",
+          "quote": "每年寄一個鍋子給我，都做得比我的好"
+        },
+        {
+          "id": "brow",
+          "title": "理由第四條",
+          "quote": "那天我沒有戴罩子，只有那一天"
+        },
+        {
+          "id": "nail",
+          "title": "奧拉夫的一天，第五到第九次",
+          "quote": "拿小鎚打釘子，打了二十根"
+        }
+      ],
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "奧拉夫把第二條劃得更黑，第三條也劃掉了，第五條劃了一半，停住，又把「燙到手」三個字圈起來。剩下的他沒有劃。喬依也沒有請他劃。她把那張紙念了一遍，念到第八條的時候，走過去看風箱最下面。那裡刻著四條短線，前面三條很直，最後一條歪到旁邊去了。",
+      "en": "Olaf makes the line through number two even darker, and he crosses out number three as well. He crosses out half of number five and stops, and then he draws a circle around the word \"burned.\" He leaves the rest, and Joyi doesn't ask him to change it. She reads the list from the beginning. When she gets to number eight, she goes over and looks at the bottom of the bellows. Someone has cut four short lines there. The first three are straight, and the last one leans off to one side.",
+      "listen": "burned",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "五月二十四日下午，你抱著五位塔主的袍子去巷口。灰頭巾的太太正在燙衣服，桌子旁邊的小爐子上放著兩個熨斗，一個在用，一個在熱。她叫你站到桌子這一邊來，熱的東西都在那一邊。她跟你說話，說得很多，跟從前一樣。",
+      "en": "On the afternoon of May twenty-fourth, you carry five robes from the tower to the corner of the lane. The lady with the gray headscarf is ironing. On the little stove beside her table, one iron heats up while she uses the other. \"Stand on this side, please,\" she tells you. All the hot things are over there. She talks to you, and she talks a lot, just as she always has.",
+      "listen": "ironing",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "joyi-mother",
+      "text": "賽勒斯大人的袖子都是墨。葛蘭大人的口袋裡有七張單子。……喬依叫你來的？",
+      "en": "Cyrus has ink on both sleeves. Glenn has seven receipts in his pocket. Did Joyi send you?",
+      "listen": "sleeves",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "你說沒有，是你自己要來的。你把帶來的小凳子放下，坐著等。她燙完一隻袖子，又燙一隻。燙到第三件，她自己說，她沒有在生喬依的氣，她是不敢開口，一開口就會說不行。那個孩子從小聽話，她說不行，喬依真的就不會去了。",
+      "en": "No, you say, it was your own idea. You put down your little stool and wait. She irons one sleeve and then the other. In the middle of the third robe, she says that she isn't angry. She is afraid to open her mouth, because if she does, \"no\" will come out. Joyi has always listened to her. If she says no, Joyi will really stop.",
+      "listen": "afraid",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "joyi-mother",
+      "expr": "sad",
+      "text": "那我不就害了她。……可是要我說好，我也說不出來。所以我就都不說。",
+      "en": "And then I'd have ruined it for her. But I can't make myself say yes, either. So I don't say anything at all.",
+      "listen": "ruined",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "你想起那鍋湯，問她飯菜是不是比從前鹹。她停下來，想了想，走進屋裡自己喝了一口，出來的時候表情很奇怪。她說，從前她煮湯，都是喬依先嘗，喬依會喊，媽，可以了。現在沒有人喊，她就一直加，一直加。",
+      "en": "You remember the soup, and you ask whether her cooking has become saltier. She stops to think. Then she goes inside and tries a spoonful, and she comes out with a strange look on her face. Joyi used to taste the soup for her, she says. \"That's enough, Mom!\" she would shout. Now nobody shouts, so she just keeps adding salt.",
+      "listen": "spoonful",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "choice",
+      "prompt": "她把熨斗換過來。你看見冷的那個熨斗，把手旁邊有四條短線。",
+      "options": [
+        {
+          "text": "「這個記號，我在別的地方看過。」",
+          "next": "c07"
+        },
+        {
+          "text": "「您從前想學什麼？」",
+          "next": "c08"
+        }
+      ]
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "joyi-mother",
+      "text": "……你也看到了。那天我一進門就看到。他的風箱，低的那根把手，是我的。",
+      "en": "So you saw it, too. I noticed it the second I walked in. The lower handle on his bellows was mine.",
+      "listen": "lower",
+      "next": "c09"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "joyi-mother",
+      "text": "從來沒有人問過我這個。……想學什麼？你看過奧拉夫的風箱了吧。低的那根把手，是我的。",
+      "en": "Nobody has ever asked me that. What did I want to learn? You've seen Olaf's bellows, haven't you? The lower handle was mine.",
+      "listen": "learn",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "recall",
+      "prompt": "風箱和熨斗，都有三直一歪的四條短線，是同一家做的。奧拉夫三十年前買下風箱的那位老師傅，是喬依的什麼人？",
+      "answer": "外公",
+      "tiles": [
+        "外",
+        "公",
+        "爸",
+        "爸",
+        "叔",
+        "鄰",
+        "居",
+        "師"
+      ],
+      "notes": [
+        {
+          "title": "熨斗的把手",
+          "quote": "四條短線，前面三條直，最後一條歪"
+        },
+        {
+          "title": "奧拉夫的紙",
+          "quote": "風箱是跟一位眼睛看不見的老師傅買的"
+        },
+        {
+          "title": "灰頭巾的太太在棚子裡說過",
+          "quote": "「我爸爸就是打鐵的」，火星子跳進他眼睛裡"
+        }
+      ],
+      "almost": [
+        {
+          "text": "爸爸",
+          "reply": "老師傅是灰頭巾太太的爸爸。問的是喬依要叫他什麼，再往下算一輩。"
+        },
+        {
+          "text": "鄰居",
+          "reply": "風箱低的那根把手是灰頭巾太太的。鄰居家的孩子，不會天天去拉人家的風箱。"
+        }
+      ],
+      "miss": "棚子裡那天，灰頭巾的太太哭著講過她家誰是打鐵的。再想一下。",
+      "explanation": "眼睛受傷的鐵匠、同樣的記號、她認得的把手，三件事湊在一起，就是喬依的外公。",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "tale",
+      "title": "低的那根把手",
+      "text": "她說，那時候大家都叫她辮子。她的辮子很長，爸爸怕燒到，每天早上都替她塞進領子裡，塞好了，拍一下，說，好，上工。\n\n風箱原本只有一根把手，在很高的地方。她六歲就想拉，跳起來也抓不到。爸爸就在下面又裝了一根，用皮條綁得緊緊的。從那天起，高的是爸爸的，低的是她的。\n\n「風不是一直吹就好。」爸爸說，「妳聽，火會講話。它喘氣的時候，妳就慢一點。」\n\n爐子邊邊有一條線，是爸爸用粉筆畫的，她的腳只能站到那裡。她長高一點，爸爸就把線往前移一點點，移了好幾次，從來沒有移到鐵砧旁邊。\n\n她聽了好幾年，真的聽得出來。客人來了，爸爸在前面講價錢，她在後面看火，看到火變成橘子的顏色，就喊：「可以了！」爸爸連頭也不用回，伸手就把鐵夾出來。\n\n她十四歲那年，有一天快中午了，媽媽叫她去喊爸爸吃飯。她站在門口，喊了一聲：「爸！」\n\n爸爸轉過頭來。\n\n就在那個時候，鎚子底下的一塊火星子跳起來了。\n\n灰頭巾的太太說到這裡，熨斗停在布上。你聞到一點焦味，喊了她一聲，她趕快把熨斗拿開。葛蘭的袍子上多了一個淡淡的、尖尖的印子。她用手指去摸，摸了好幾下，摸不掉。\n\n「我要是沒有喊他呢？」她說，「我要是等他打完那一下再喊呢？就差一下。」\n\n後來爸爸走路要摸牆。他從來沒有怪她，她也從來沒有跟他說過，她心裡是怎麼想的。喬依兩歲的時候，他走了。喬依問過外公從前做什麼，她就說，做生意的。\n\n「我想學什麼，你剛剛問我。」她把袍子翻過來，找一塊乾淨的地方接著燙，「我想學打鐵啊。我怎麼會不想。」",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "她把五件袍子疊好，從燙衣板底下的抽屜裡拿出一本薄薄的簿子，封面燒黑了一角。她說這是爸爸的帳。爸爸不會寫字，都是她替他寫的。三十年來她沒有打開過，搬家的時候也沒有丟。她把簿子推到你面前，自己背過去弄爐火。",
+      "en": "She folds the five robes. Then, from the drawer under the table, she takes out a thin book with one burned corner. It is her father's account book. He couldn't write, so she wrote it for him. In thirty years, she has never opened it, but she never threw it away, either. She pushes it over to you and turns her back to look after the stove.",
+      "listen": "corner",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "passage",
+      "title": "打鐵的帳（四〇一年，辮子寫）",
+      "text": "三月二日。鋤頭兩把，鐮刀四把。風箱是我拉的。爸說今天的火很乖。\n\n三月五日。下雨，沒有客人。爸教我聽火。他把眼睛閉起來，叫我也閉起來，問我現在是什麼顏色。我說紅的，他說橘的。張開來看，是橘的。\n\n三月九日。鍋鏟一支。爸遮眼睛的皮罩，帶子斷了。他說明天縫。\n\n三月十日。客人很多。帶子沒有縫。\n\n三月十四日。犁頭一件。爸打的時候瞇著眼睛，火星子飛到他的鬍子上，他用手拍掉。我說爸你的罩子。他說知道了，知道了。\n\n三月十五日。我問爸，我可不可以打一根釘子。他說等我長高。我去量門框上那條線，還差兩根手指。晚上他去洗臉，火還沒有熄，我自己打了一根。彎的，像一隻蝦子。手上起了一個泡，痛了三天，不敢給媽看。釘子我藏在風箱最下面的縫裡，沒有跟他說。\n\n三月十八日。媽念他了，說再不縫她就要自己來。他說做了二十年都沒有事，瞇一下就好。帶子掛在牆上，沒有縫。\n\n三月二十日。熨斗一個，給媽的。做記號的時候，他打三條，叫我打最後一條，跟風箱那一次一樣。我又打歪了。我說磨掉重打。他說歪的好，一看就知道是我們家的。媽拿到熨斗，馬上燙了一條手巾，手巾上有煤灰，她說沒有關係。\n\n三月二十一日。\n\n（這一天只有日期，下面空著。後面撕掉了幾頁。）\n\n四月二十日。有人來買鐵砧。四個人才抬得動。爸坐在裡面，沒有出來，問我抬走了沒有。媽幫人家算錢，算錯兩次。\n\n四月三十日。風箱賣給一個年輕人，手很大。爸摸了他的手，說可以。他把風箱抬走的時候，低的那根把手一直敲到門，叩，叩，叩。\n\n以後不用記了。",
+      "questions": [
+        {
+          "id": "q7-joyi-smith-c12-1",
+          "level": "infer",
+          "prompt": "她說出事是因為自己喊了爸爸。帳上的哪一件事，她沒有說？",
+          "choices": [
+            "爸爸那天早上在跟客人講價錢",
+            "她那天偷偷打釘子，沒有看火",
+            "媽媽叫她去喊人的時候喊得太早",
+            "遮眼睛的罩子壞了，一直沒有修好"
+          ],
+          "answer": 3,
+          "explanation": "帶子三月九日就斷了，到十八日還掛在牆上。出事是二十一日。她講給你聽的時候，沒有提到罩子。"
+        },
+        {
+          "id": "q7-joyi-smith-c12-2",
+          "level": "interpret",
+          "prompt": "「他說知道了，知道了。」後面隔了幾天，媽媽又念他一次。這裡看得出爸爸是什麼樣的人？",
+          "choices": [
+            "不喜歡女兒來打擾他工作的人",
+            "太習慣火星子，不覺得會真的出事",
+            "忘性很大，連罩子放哪裡都不記得",
+            "捨不得花錢，想等罩子便宜再買"
+          ],
+          "answer": 1,
+          "explanation": "他說「做了二十年都沒有事，瞇一下就好」。罩子就掛在牆上，他知道在哪裡，也不用花錢買。"
+        },
+        {
+          "id": "q7-joyi-smith-c12-3",
+          "level": "evaluate",
+          "prompt": "有人看完這本帳，說：「所以都是她爸爸自己不好。」下面哪一個回答，跟帳上寫的最合？",
+          "choices": [
+            "「對，十四歲的她連一點責任也沒有想過。」",
+            "「罩子沒有縫是真的，他疼她也是真的。」",
+            "「不對，罩子跟這件事一點關係也沒有。」",
+            "「對，他就是因為她打歪記號才不高興的。」"
+          ],
+          "answer": 1,
+          "explanation": "帳上兩件都有：帶子掛了好多天沒有縫，熨斗的記號特地留一條給她打。少念一件，這個人就不像他了。"
+        }
+      ],
+      "hand": "page",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "narration",
+      "text": "你把簿子轉過去，手指放在三月九日那一行，再放到十八日。你沒有說什麼，那是她自己寫的字。她彎下腰看，看了一遍，又從前面看起。爐子上的水滾了，她沒有聽見，你站起來，用厚布墊著，替她把水壺提開。",
+      "en": "You turn the book toward her. You put your finger on March ninth, and then on the eighteenth. You don't explain. It's her own handwriting. She bends down and reads it, and then she goes back and starts again from the first page. The kettle begins to boil, but she doesn't hear it. You take a thick cloth, wrap it around the handle, and move the kettle for her.",
+      "listen": "kettle",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "line",
+      "speaker": "joyi-mother",
+      "text": "我寫的。……我自己寫的，我怎麼就不記得了。",
+      "en": "I wrote that. I wrote it myself. How could I forget?",
+      "listen": "forget",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "narration",
+      "text": "她把簿子闔起來，抱在胸前。你問她，這些可不可以跟喬依說。她搖頭，過了一下又點頭，說風箱的事可以，釘子的事也可以，喊爸爸那一段，她要自己說，等她說得出來的時候。你把葛蘭的袍子帶回去了，尖尖的印子剛好在心口那裡。葛蘭問了價錢，知道不用賠，很滿意。",
+      "en": "She closes the book and holds it against her chest. May you tell Joyi? She shakes her head, and then she nods. You may tell her about the bellows, and about the nail, too. But the part where she called her father, she wants to tell that herself, when she can. You take the robes back to the tower. The mark on Glenn's is right over his heart. He asks what it will cost him, hears that it's free, and is quite pleased.",
+      "listen": "cost",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "五月二十五日，你把灰頭巾的太太答應可以說的事，都跟喬依說了。風箱是外公的，低的那根把手是媽媽的，媽媽十四歲的時候偷偷打過一根釘子。喬依聽著，手上的麵包拿了半天沒有咬。她問，還有嗎？你說還有，可是那一段媽媽要自己說。",
+      "en": "On May twenty-fifth, you tell Joyi everything that her mother said you could tell. The bellows belonged to her grandfather. The lower handle was her mother's. When her mother was fourteen, she secretly made a nail. Joyi listens with a piece of bread in her hand and forgets to bite it. \"Is there more?\" she asks. Yes, you say, but her mother wants to tell that part herself.",
+      "listen": "secretly",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "joyi",
+      "text": "……好。我等她。……她十四歲就會打釘子，我十七歲才會。",
+      "en": "All right. I'll wait. She could make a nail at fourteen. I was seventeen.",
+      "listen": "wait",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "然後你們把奧拉夫那張紙抄了一遍，剪成一條一條，鋪在長凳上。查得到的放左邊，害怕的放右邊。大鎚十二斤，左邊。客人會說話，喬依放左邊，想想又拿到右邊，最後放在中間，因為真的有人說過，可是還沒有人因為這樣就不來買鉤子。",
+      "en": "Then the two of you copy Olaf's list, cut it into strips, and lay them out on a bench. Things that you can check go on the left, and things that somebody is afraid of go on the right. The hammer's weight? Left. \"The customers will talk\"? Joyi puts it on the left, then on the right, and finally in the middle. Someone really did say it. But nobody has stopped buying hooks because of it.",
+      "listen": "strips",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "choice",
+      "prompt": "剩下最後一條：「她媽媽沒有說好。」喬依問你，這一條要放哪裡？",
+      "options": [
+        {
+          "text": "「放左邊。這是真的，她真的還沒有說。」",
+          "next": "d05"
+        },
+        {
+          "text": "「先不要放。她為什麼沒有說，要問她才知道。」",
+          "next": "d06"
+        }
+      ]
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "joyi",
+      "text": "也對。……那我在旁邊寫「還沒有」。還沒有，跟不行，不一樣。",
+      "en": "That's right. Then I'll write \"not yet\" beside it. \"Not yet\" and \"no\" are two different things.",
+      "listen": "yet",
+      "next": "d07"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "joyi",
+      "text": "她在這裡的話，一定也不讓我放。……好，這一條我幫她收著。",
+      "en": "If she were here, she wouldn't let me put it anywhere. All right. I'll keep this one for her.",
+      "listen": "keep",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "右邊那一排，喬依自己又加了一條，寫的是「我也怕」。她說第一次火星子跳到手上，她嚇得把鐵夾丟出去，那天晚上躺在床上，想過不要再去了。第二天她還是去了，因為前一天的鉤子還沒有銼完。她把那一條壓在麵包底下，不讓風吹走。",
+      "en": "On the right side, Joyi adds one of her own. \"I'm scared, too,\" it says. The first time a spark landed on her hand, she threw the tongs across the room. She lay in bed that night and thought about never going back. The next day, she went anyway, because she still had a hook to finish. She puts her bread on top of that strip so that the wind can't take it.",
+      "listen": "spark",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "五月二十六日，打鐵舖的大鎚沒有頭了。頭在桌上，柄靠在牆邊。奧拉夫說，他昨天晚上又睡不著，想到一件事，那張紀錄裡，大鎚打的十八下，沒有一下是他自己打的。他從前就沒有問過，那支鎚子為什麼一定要十二斤。",
+      "en": "On May twenty-sixth, the big hammer has no head. The head is on the table, and the handle is leaning against the wall. Olaf couldn't sleep again last night, he says. He kept thinking about your record. There were eighteen blows, and not one of them was his. He had never asked himself why that hammer has to weigh so much.",
+      "listen": "weigh",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "olaf",
+      "text": "我師傅用十二斤，我就用十二斤。……大嬸說，她也嫌重。她扛麵粉，不用扛在頭上面打人。",
+      "en": "My master used this one, so I use this one. The lady from the mill thinks it's too heavy, too. She carries flour, she says, but she doesn't have to swing it over her head.",
+      "listen": "master",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "他挑了一個七斤的鎚頭，配一支比較長的柄。你們在白線外面坐好，罩子戴上。他先不燒鐵，在地上放一塊舊木頭，請喬依試打。十二斤的，歪三下。七斤的，十下只歪一下。喬依把手擦乾，說再一次。又打十下，沒有歪。",
+      "en": "He picks a head that weighs a little more than half as much and gives it a longer handle. You all sit down outside the white line and put on your goggles. He doesn't heat any iron yet. He sets an old block of wood on the floor and lets Joyi practice. With the old hammer, she misses three times out of ten. With the new one, she misses once. She dries her hands. \"Again,\" she says. Ten more swings, and she doesn't miss at all.",
+      "listen": "practice",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "再來才是真的。兩條一樣粗的鐵，燒到一樣的顏色。大嬸用十二斤的，六下，扁了。喬依用七斤的，打到第六下，還差一點，打到第九下，也扁了。奧拉夫把兩條放在一起，用手指量，量了半天。他說，多三下，就多三下嘛，鐵又不會跑。小龍坐在旁邊認真地點頭，說牠有看著，沒有跑。",
+      "en": "Now for the real thing. He heats two iron bars, just as thick as each other, until they are the same color. The lady from the mill uses the old hammer. Six blows, and hers is flat. Joyi uses the new one. After six, hers isn't quite there. After nine, it is. Olaf lays the two bars side by side and measures them with his fingers. \"Three more blows,\" he says at last. \"So what? The iron isn't going to run away.\" The dragon nods. It has been watching, it says, and the iron hasn't moved.",
+      "listen": "measures",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "order",
+      "prompt": "奧拉夫要喬依自己說一遍打鉤子的先後，說對了才准她碰火。請你替她把卡片排好",
+      "items": [
+        "罩子戴好，頭髮塞好，水桶放在手邊",
+        "把鐵條放進火裡，燒到橘子的顏色",
+        "趁著紅，用小鎚把一頭打尖",
+        "顏色暗了，放回火裡再燒一次",
+        "趁著第二次紅，把尖的那一頭彎過來",
+        "用夾子夾著，浸到水裡，等它不冒煙"
+      ],
+      "hint": "第一次紅的時候打尖，第二次紅的時候才彎",
+      "explanation": "先保護人，再動火。鐵一暗就變硬，硬打會裂，所以要再燒。黑色的鐵看起來不燙，也不可以用手去摸。",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "narration",
+      "text": "卡片剛排完，賣馬鞍的走進來，說他要二十個鉤子，要跟上個月那一個一樣的。他把那個鉤子放在桌上，很得意，說奧拉夫的手藝就是不一樣，你看這個彎，多漂亮。奧拉夫張口要說話，看了看喬依，把話吞回去了。",
+      "en": "They have just put the cards away when a man who sells saddles walks in. He needs twenty hooks, he says, just like the one he bought last month. He lays it proudly on the table. Nobody makes a hook like Olaf. Look at that lovely curve! Olaf is about to say something. Then he looks at Joyi and leaves it to her.",
+      "listen": "saddles",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "line",
+      "speaker": "joyi",
+      "text": "那個是我打的。二十個的話，要五天。……彎的地方我現在打得比較好了，你要舊的那種，還是新的？",
+      "en": "I made that one. Twenty will take five days. My curves are better now. Do you want the old kind or the new kind?",
+      "listen": "curves",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "line",
+      "speaker": "saddler",
+      "text": "……妳？……那，那新的好了。五天是吧。錢要先付給誰？",
+      "en": "You? Well, the new kind, then. Five days, did you say? And who should I pay?",
+      "listen": "pay",
+      "next": "d16"
+    },
+    "d16": {
+      "type": "narration",
+      "text": "賣馬鞍的走了以後，奧拉夫把長凳上那幾條紙拿來，找到「客人會說話」，看了一下，翻到背面，用炭筆寫：說了。要二十個。喬依把二十這個數目寫在牆上，寫得比別的字都大，然後去生火。",
+      "en": "When he is gone, Olaf picks up the strips from the bench and finds \"The customers will talk.\" He turns it over and writes on the back, \"One did. He wants twenty.\" Joyi writes the number on the wall, bigger than anything else there, and goes to light the fire.",
+      "listen": "customers",
+      "next": "d17"
+    },
+    "d17": {
+      "type": "narration",
+      "text": "喬依拉風箱的時候，忽然停下來。她把手伸到風箱最下面，摸那條縫。你跟她說過釘子的事，可是誰也沒有想過它還在。她摸了左邊，又摸右邊，拿一支細細的鐵絲進去勾，勾出一團三十年的灰，灰裡面有一根黑黑的東西，彎的，像蝦子。",
+      "en": "Joyi is working the bellows when she suddenly stops. She reaches down and feels along the crack at the very bottom. You told her about the nail, but nobody thought that it could still be there. She tries the left side and then the right. Then she pushes in a thin wire and pulls out a ball of dust, thirty years old. Inside is something small and black. It is bent like a shrimp.",
+      "listen": "bent",
+      "next": "d18"
+    },
+    "d18": {
+      "type": "line",
+      "speaker": "joyi",
+      "text": "我第一根也是這樣。……也是像蝦子。",
+      "en": "My first one looked just like this. It was a shrimp, too.",
+      "listen": "shrimp",
+      "next": "d19"
+    },
+    "d19": {
+      "type": "narration",
+      "text": "奧拉夫把釘子放在手心，很小的一根，在他的手上快要看不見了。他看了看，沒有笑它彎，還給喬依。他說，收不收徒弟，他要到秋天才說。這三個月，她白天來，先用長柄的那支，罩子一次沒有戴，就回家。她媽媽哪一天站到門口說不行，他也得聽。",
+      "en": "Olaf lays the nail on his palm, where it almost disappears. He doesn't laugh at how bent it is. He gives it back to her. He won't decide about an apprentice until autumn, he says. For three months, she may come in the daytime and use the long-handled hammer. If she forgets her goggles even once, she goes home. And if her mother comes to the door and says no, he will have to listen to that, too.",
+      "listen": "palm",
+      "next": "d20"
+    },
+    "d20": {
+      "type": "tale",
+      "title": "第一支湯勺",
+      "text": "那天喬依打的第一樣東西，她沒有打鉤子，她要打一支湯勺。奧拉夫說湯勺難，她說她知道。\n\n她先打勺子頭。燒紅，放在有凹洞的木頭上，用圓頭的小鎚，叮，叮，叮，從旁邊往中間打。打一打就要放回火裡。你坐在白線外面，只看得到她的背，辮子塞在領子裡，塞得很緊。\n\n「火要慢一點。」她自己跟自己說。她去拉風箱，拉的是低的那根把手，要彎著腰。她彎著腰拉了一下午。\n\n勺子頭打好了，圓圓的，舀水也不漏。奧拉夫拿起來對著門口的光看，什麼話也沒有說，放回去了。喬依的嘴角動了一下，馬上又收起來。\n\n輪到柄。柄要打得又長又直。她打得很順，叮，叮，叮，順到後來，大概是想到了別的事情，多打了三下。\n\n柄歪了。歪得不多，可是一看就知道，像有人走路走到一半，回頭看了一眼。\n\n「可以再燒，再打直。」奧拉夫說。\n\n喬依夾著湯勺，看了一下，浸到水裡。嘶——，白煙一下子升起來，小龍往後退了兩步，罩子歪到鼻子上去了。\n\n「不用了。」喬依說，「今天這樣就好。」\n\n「它在說什麼？」小龍小聲問你。你說它說好燙。\n\n她等湯勺涼透了，把邊緣銼平，用手指慢慢摸過一圈，又請奧拉夫也摸一圈，摸到沒有地方會刮手，再放進大鍋裡煮了一個鐘頭。大嬸還桶箍的錢來的時候，看到鍋子裡煮著一支湯勺，問他們晚上是不是沒有東西可以吃。\n\n她在柄的最後面打記號。奧拉夫把他自己的鐵章遞過去，她搖搖頭，拿了一支小鑿子。\n\n三條短線，很直。第四條，她打歪了，你看得出來，她是故意的。",
+      "next": "d21"
+    },
+    "d21": {
+      "type": "narration",
+      "text": "五月二十七日中午，湯勺擦得亮亮的，釘子放在旁邊。喬依說她昨天回家，媽媽還是沒有說話，可是湯沒有那麼鹹了。她把兩樣東西看來看去，問你，要是你，會怎麼拿給媽媽看？她又說，你說兩個辦法就好，她自己挑。",
+      "en": "At noon on May twenty-seventh, the ladle is clean and polished, and the nail is lying next to it. Her mother still didn't speak last night, says Joyi, but the soup wasn't quite so salty. She looks from one to the other. How would you show them to your mother, she asks, if you were me? Just give her two ideas, she adds. She will do the choosing.",
+      "listen": "polished",
+      "next": "d22"
+    },
+    "d22": {
+      "type": "choice",
+      "prompt": "你說了兩個。喬依把釘子放在手裡轉來轉去，最後挑了哪一個？",
+      "options": [
+        {
+          "text": "「帶回家。把湯勺放在湯鍋旁邊，釘子放在桌上，什麼也不用說。」",
+          "next": "d23",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-ladle-home"
+            }
+          ]
+        },
+        {
+          "text": "「釘子放回風箱的縫裡。跟媽媽說它還在，請她自己來拿。」",
+          "next": "d26"
+        }
+      ]
+    },
+    "d23": {
+      "type": "narration",
+      "text": "那天晚上，喬依把湯勺掛在灶邊，去擺碗。你是第二天聽她說的。媽媽伸手去拿平常那支，拿到這支，舀了一下，手停住了。她把湯勺翻過來，看柄上的四條短線，再看桌上那根釘子。湯在鍋子裡一直滾。",
+      "en": "That evening, Joyi hangs the ladle by the stove and goes to set the table. You hear about it the next day. Her mother reached for her usual ladle and picked up this one. She dipped it into the pot, and then her hand stopped. She turned it over and saw the four short lines on the handle. Then she saw the nail on the table. The soup went on boiling.",
+      "listen": "dipped",
+      "next": "d24"
+    },
+    "d24": {
+      "type": "line",
+      "speaker": "joyi",
+      "text": "她舀了一碗給我，看著我喝。……我說，媽，可以了，不用再加了。她說，柄是歪的。",
+      "en": "She filled a bowl for me and watched me drink it. I said, \"That's enough, Mom. No more salt.\" And she said, \"The handle is crooked.\"",
+      "listen": "crooked",
+      "next": "d25"
+    },
+    "d25": {
+      "type": "narration",
+      "text": "喬依說，這是四十五天來的第一句。她說，我知道。媽媽說，歪的好。然後她們就吃飯了，吃到一半，媽媽說起一個叫辮子的女孩，說到很晚，湯都涼了。打鐵的事，媽媽還是沒有說好。今天早上出門的時候，她拉住喬依，替她把辮子塞進領子裡。",
+      "en": "Those were her first words in forty-five days, says Joyi. \"I know it is,\" she answered. \"Crooked is good,\" said her mother. Then they had dinner, and halfway through it, her mother began to talk about a girl called Braid. She talked until the soup was cold. She still hasn't said yes to the forge. But this morning, when Joyi was going out, her mother stopped her and tucked the braid into her collar.",
+      "listen": "collar",
+      "next": "d30"
+    },
+    "d26": {
+      "type": "narration",
+      "text": "五月二十八日，太陽快下山了，打鐵舖還在敲。奧拉夫先停下來，朝門口抬了抬下巴。灰頭巾的太太站在白線外面，手裡抓著一條沒有燙的圍裙。喬依沒有停，她在拉風箱，彎著腰，拉低的那根把手，拉得有一點急。",
+      "en": "On May twenty-eighth, the sun is going down, and they are still hammering. Olaf stops first and lifts his chin toward the door. The lady with the gray headscarf is standing outside the white line with an apron in her hands. Joyi keeps on working. She is bending over the bellows, pulling the lower handle, a little too fast.",
+      "listen": "hammering",
+      "next": "d27"
+    },
+    "d27": {
+      "type": "line",
+      "speaker": "joyi-mother",
+      "text": "太快了。……妳聽，它在喘。慢一點。",
+      "en": "Too fast. Listen, it's out of breath. Slow down.",
+      "listen": "breath",
+      "next": "d28"
+    },
+    "d28": {
+      "type": "narration",
+      "text": "喬依慢下來。火的聲音變了，從呼呼呼變成呼，呼。灰頭巾的太太看著火，看到它變成橘子的顏色，忽然喊，可以了！喊完，她自己嚇了一跳，兩隻手一起蓋住嘴巴。喬依戴著罩子，沒有轉頭，伸手把鐵夾了出來，好好地放在砧子上，才回過頭去看她。",
+      "en": "Joyi slows down, and the sound of the fire changes. Her mother watches it turn the color of an orange. \"Now!\" she shouts, and then she is so startled that she covers her mouth with both hands. Joyi has her goggles on. She doesn't turn around. She takes the iron out and sets it safely on the anvil, and only then does she look back at her mother.",
+      "listen": "safely",
+      "next": "d29"
+    },
+    "d29": {
+      "type": "narration",
+      "text": "那塊鐵冷掉了，沒有人去管它。奧拉夫說他要去隔壁還桶箍，拿了一個什麼也沒有的籃子就走了。灰頭巾的太太跨過白線以前，先向喬依要了一個罩子。她跪在風箱旁邊，手伸進縫裡，一下子就摸到了，她本來就知道在哪裡。打鐵的事，她還是沒有說好。她問，明天幾點生火？",
+      "en": "The iron goes cold, and nobody minds. Olaf says that he has to take something next door, and he leaves with an empty basket. Before Joyi's mother steps over the white line, she asks for a pair of goggles. She kneels beside the bellows and reaches into the crack, and she finds the nail at once. She has always known where it was. She still doesn't say yes to the forge. \"What time do you light the fire tomorrow?\" she asks.",
+      "listen": "kneels",
+      "next": "d30"
+    },
+    "d30": {
+      "type": "narration",
+      "text": "五月二十八日晚上，林妮又把簿子拿出來，翻到寫著喬依的那一格，問你可以改成什麼。你說還沒有，還是一樣，沒有說好。林妮把筆放下，問，那有什麼不一樣嗎？你想了想，請她寫下打鐵舖生火的時間。她寫了，字很小，剛好擠得進去。",
+      "en": "On the night of May twenty-eighth, Linnie takes out her notebook again and turns to the line with Joyi's name. What should she change it to? Nothing yet, you say. It's still the same. Her mother hasn't said yes. Linnie puts down her pen. \"Then what is different?\" she asks. You think about it, and you ask her to write down what time they light the fire at the forge. She writes it so small that it just fits.",
+      "listen": "notebook",
+      "next": "d31"
+    },
+    "d31": {
+      "type": "branch",
+      "if": {
+        "flag": "q7-ladle-home"
+      },
+      "then": "d32",
+      "else": "d33"
+    },
+    "d32": {
+      "type": "ending",
+      "endingId": "ladle-home",
+      "title": "柄是歪的，歪的好",
+      "entry": "湯勺掛在喬依家的灶邊，柄是歪的。奧拉夫說大鎚整天都要拿，我記了一天，一共十八下，都是大嬸打的。風箱低的那根把手，是外公替她媽媽裝的，那年她媽媽六歲。蘿絲看過湯勺以後說她也要一支，要歪的，喬依說那要多收三下的錢。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 45
+        }
+      ]
+    },
+    "d33": {
+      "type": "ending",
+      "endingId": "mother-at-the-door",
+      "title": "白線外面多了一張凳子",
+      "entry": "灰頭巾的太太帶了自己的凳子來，坐在白線外面。風箱低的那根把手，是外公替她裝的，那年她六歲。大鎚一天打幾下，我數過了，十八下，都是大嬸打的。奧拉夫生火慢了一點，灰頭巾的太太就咳嗽。奧拉夫說他開店三十年，現在才有人管他。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 45
+        }
+      ]
+    }
+  }
+}

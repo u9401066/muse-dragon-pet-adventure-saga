@@ -1,0 +1,525 @@
+{
+ "questId": "q7-kober-sleeps",
+ "title": "寇爾第一次睡到中午",
+ "grade": 7,
+ "curriculum": [
+  "健 Fa-IV-2"
+ ],
+ "thread": "daily",
+ "remark": {
+  "title": "你要睡幾個小時",
+  "kind": "life",
+  "text": "睡眠專家建議，六到十三歲的人一天睡九到十一個小時，十四到十七歲睡八到十個小時，大人睡七到九個小時。每個人需要的不太一樣，早上起得來、白天不會一直打瞌睡，就是睡夠了。睡覺前一個小時，最好把手機放下來；臺灣有研究發現，手機用得越多，睡得越晚，也越少。如果躺很久還是常常睡不著，要跟家人或老師說，也可以去看醫生。",
+  "sketch": [
+   "十三歲九小時起",
+   "睡前放下手機",
+   "起得來就對了",
+   "睡不著要說"
+  ],
+  "sources": [
+   "https://www.mohw.gov.tw/fp-16-44097-1.html",
+   "https://www.thensf.org/how-many-hours-of-sleep-do-you-really-need/",
+   "https://news.pts.org.tw/article/427468"
+  ]
+ },
+ "status": "published",
+ "zone": "tower-square",
+ "giver": "duty-chart",
+ "note": "九月二日早上八點，寇爾沒有來。他從來沒有遲到過。全塔的人慌了，派了四個人去找。",
+ "needs": [
+  "done:m7-pick-up-the-pen"
+ ],
+ "cast": {
+  "kober": "寇爾",
+  "bran": "布蘭",
+  "finn": "芬恩",
+  "nora": "諾拉",
+  "grain-measure-restored": "石斗",
+  "duen": "養鵝的杜恩",
+  "late-aunt": "送雞湯的阿姨",
+  "dragon": "小龍"
+ },
+ "solo": true,
+ "beats": [
+  {
+   "object": "duty-chart",
+   "at": "a01",
+   "until": "b01",
+   "objective": "九月二日早上八點，大門旁邊圍了好多人，每個人都在問同一件事"
+  },
+  {
+   "object": "kober-door",
+   "at": "b01",
+   "until": "c01",
+   "objective": "寇爾家的門沒有鎖，開著一條縫。聲音是從裡面傳出來的"
+  },
+  {
+   "object": "kober-door",
+   "at": "c01",
+   "objective": "門口的人越來越多。快要中午了，還有一件大聲的事沒有解決"
+  }
+ ],
+ "adds": [
+  {
+   "id": "kober-door",
+   "kind": "clue",
+   "sprite": "detail-door-bench",
+   "name": "寇爾家的門口",
+   "at": [
+    23,
+    19
+   ],
+   "talk": [
+    "一間很小的屋子，門是舊木板拼的。門口有一張長椅，坐四個人剛剛好。"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "object": "kober-door",
+   "ending": "kober-sign",
+   "talk": [
+    "門上掛著一塊木板，寫著「請小聲」，底下畫了一隻閉著嘴巴的鵝。鵝是畫給鵝看的。"
+   ]
+  },
+  {
+   "object": "kober-door",
+   "ending": "lend-sign",
+   "talk": [
+    "門上有一根釘子，釘子上沒有東西。旁邊寫著：「請小聲的牌子，今天在送雞湯的阿姨家。明天輪到葛蘭大人。要借的，寫在下面。」下面寫了二十幾個名字。"
+   ]
+  },
+  {
+   "object": "duty-chart",
+   "talk": [
+    "「今天八點五分到的。」寇爾說，「我在家裡坐了五分鐘，什麼事也沒有做。……還不錯。」"
+   ]
+  }
+ ],
+ "nodes": {
+  "a01": {
+   "type": "narration",
+   "text": "這也是一件書裡寫不下的事。那時候我自己也在場，我站在最前面，慌得最厲害。書上寫「小龍」的地方，今天我一樣念成「我」。你要是聽到我哭，不要笑，我那時候只有五歲，不對，三百零幾歲。",
+   "en": "This is another thing the book had no room for. I was there, and I panicked more than anyone. If you hear me cry in this story, please don't laugh.",
+   "listen": "panicked",
+   "next": "a02"
+  },
+  "a02": {
+   "type": "narration",
+   "text": "長明曆四百三十一年，九月二日。早上六點，寇爾來換抹布，說他回去洗把臉，馬上來。八點，每天都要有人站在表前面，把今天值日的名字念一次。八點到了。八點零一分。八點零二分。表前面沒有人。",
+   "en": "September second. At six in the morning, Cole went home to wash his face. At eight, he must read out the name for today. Now it's two minutes past eight, and nobody is standing there.",
+   "listen": "nobody",
+   "next": "a03"
+  },
+  "a03": {
+   "type": "line",
+   "speaker": "bran",
+   "text": "他沒有遲到過。一次也沒有。",
+   "en": "He's never been late. Not once.",
+   "listen": "late",
+   "next": "a04"
+  },
+  "a04": {
+   "type": "line",
+   "speaker": "finn",
+   "text": "說不定他忘記了……不對，你們不要這樣看我，我說的是忘記時間！",
+   "en": "Maybe he forgot. No, don't look at me like that! I mean he forgot the time!",
+   "listen": "time",
+   "next": "a05"
+  },
+  "a05": {
+   "type": "narration",
+   "text": "沒有人笑。前天晚上，就在這個地方，忘記是一件很可怕的事。有人小聲地問旁邊的人，寇爾叫什麼？旁邊的人說，寇爾啊。大家都吐了一口氣。過了三秒，又有人問了一次。我開始哭了。",
+   "en": "Nobody laughs. Two nights ago, forgetting was a terrible thing here. \"What's Cole's name?\" somebody whispers. \"Cole,\" says somebody else, and everyone breathes again. I start to cry.",
+   "listen": "terrible",
+   "next": "a06"
+  },
+  "a06": {
+   "type": "choice",
+   "prompt": "布蘭點了三個人：芬恩、諾拉，還有你。我不算人，可是我也要去。你帶什麼？",
+   "options": [
+    {
+     "text": "帶一碗粥，說不定他只是餓了",
+     "next": "a07"
+    },
+    {
+     "text": "帶粉筆，說不定要把他的名字寫在門上",
+     "next": "a08"
+    }
+   ]
+  },
+  "a07": {
+   "type": "line",
+   "speaker": "nora",
+   "text": "熱的東西不要用跑的，會燙到。……你走中間，我們擋著。",
+   "en": "Don't run with something hot. You'll burn yourself. Walk in the middle, and we'll stay around you.",
+   "listen": "burn",
+   "next": "a09"
+  },
+  "a08": {
+   "type": "line",
+   "speaker": "nora",
+   "text": "我也帶了。……我帶了四枝。",
+   "en": "I brought some, too. I brought four.",
+   "listen": "four",
+   "next": "a09"
+  },
+  "a09": {
+   "type": "narration",
+   "text": "寇爾住在東門邊的一間小屋子，走路要一刻鐘，你們走了六分鐘。走到巷子口，布蘭舉起拳頭，叫大家停。前面有聲音，很粗，一來一回，像有人拿著大鋸子，在鋸一棵很老的樹。",
+   "en": "Cole lives in a tiny house near the east gate. Bran holds up his hand, and everyone stops. There's a noise. It sounds like someone cutting down a very old tree with a saw.",
+   "listen": "saw",
+   "next": "a10"
+  },
+  "a10": {
+   "type": "line",
+   "speaker": "bran",
+   "text": "盾牌。……後退。我先。",
+   "en": "Shield up. Step back. I'll go first.",
+   "listen": "shield",
+   "next": "b01"
+  },
+  "b01": {
+   "type": "narration",
+   "text": "布蘭用盾牌把門推開一點，五個頭從上到下排成一排，往裡面看，我的在最下面。寇爾躺在床上，一隻靴子脫了，另一隻還穿著，毛巾蓋在胸口，水盆在床腳。他的嘴巴開得好大。吸氣，鋸過去。吐氣，鋸回來。",
+   "en": "Bran pushes the door open a little, and we all look in. Cole is on his bed with one boot on and one boot off. His mouth is wide open. He's snoring.",
+   "listen": "snoring",
+   "next": "b02"
+  },
+  "b02": {
+   "type": "line",
+   "speaker": "finn",
+   "text": "……他睡著了。他只是睡著了！",
+   "en": "He's asleep. He's only asleep!",
+   "listen": "only",
+   "next": "b03"
+  },
+  "b03": {
+   "type": "line",
+   "speaker": "bran",
+   "text": "小聲。",
+   "en": "Quiet.",
+   "listen": "quiet",
+   "next": "b04"
+  },
+  "b04": {
+   "type": "line",
+   "speaker": "finn",
+   "text": "是你比較大聲！",
+   "en": "You're the loud one!",
+   "listen": "loud",
+   "next": "b05"
+  },
+  "b05": {
+   "type": "choice",
+   "prompt": "八點二十分了，大家還在塔門口等。你走到床邊。",
+   "options": [
+    {
+     "text": "輕輕搖他的肩膀，跟他說一聲再讓他睡",
+     "next": "b06"
+    },
+    {
+     "text": "先不要碰他，把他的靴子脫下來",
+     "next": "b07"
+    }
+   ]
+  },
+  "b06": {
+   "type": "narration",
+   "text": "你的手才碰到他的肩膀，他的兩隻手就舉起來了，舉得直直的，用力推，推到牆壁，牆上的灰掉下來一塊。他沒有張開眼睛。他說，快了，快了，再一下就天亮。你把手拿開，慢慢往後退。",
+   "en": "You touch his shoulder. At once his hands go up and push hard against the wall. His eyes are still closed. \"Almost,\" he says. \"Almost. It'll soon be morning.\" You step back.",
+   "listen": "push",
+   "next": "b08"
+  },
+  "b07": {
+   "type": "narration",
+   "text": "你蹲下來解鞋帶。靴子一鬆，他的腳就動了，踩在床板上，踩得很用力，像在頂住什麼東西。他沒有張開眼睛。他說，不要換我，我還可以。你把靴子放好，跟另外一隻排在一起，慢慢往後退。",
+   "en": "You take off his other boot. His feet press hard against the end of the bed, as if they were holding something. \"I don't need a break yet,\" he says in his sleep. \"I can go on.\" You step back.",
+   "listen": "boot",
+   "next": "b08"
+  },
+  "b08": {
+   "type": "line",
+   "speaker": "nora",
+   "text": "他多久沒有睡了？",
+   "en": "How long has he been without sleep?",
+   "listen": "without",
+   "next": "b09"
+  },
+  "b09": {
+   "type": "narration",
+   "text": "布蘭從懷裡拿出他的值班簿，翻開，看了一下，沒有說話，把那一頁給你們看。然後他把門帶上，拖過長椅，在門口坐下來，兩隻手放在盾牌上面。長椅還有三個位子。我趴在底下。",
+   "en": "Bran takes out his book, looks at one page, and shows it to you without a word. Then he closes the door, sits down on the long bench, and puts his hands on his shield.",
+   "listen": "bench",
+   "next": "b10"
+  },
+  "b10": {
+   "type": "narration",
+   "text": "從那個時候開始，諾拉寫了一張紀錄。她說，要是寇爾醒來，問我們今天早上在做什麼，總要有一張紙。那張紙後來也釘在布蘭的簿子裡，兩張釘在一起，我每次念，都要壓低聲音，好像他還在裡面睡。",
+   "en": "Nora starts to write everything down. \"When he wakes up, he'll ask what we did this morning,\" she says. \"We should have a record.\"",
+   "listen": "record",
+   "next": "b11"
+  },
+  "b11": {
+   "type": "passage",
+   "title": "兩張釘在一起的紙",
+   "hand": "page",
+   "text": "【布蘭的值班簿　寇爾】\n八月二十八日夜。兩點躺下，四點起來。說聽到門響。門沒有響。\n八月二十九日夜。沒有躺。\n八月三十日夜。十一點躺下，一點起來。說他只是閉一下。\n八月三十一日。傍晚六點下班，說要去睡。七點看見他又站在門邊。整夜沒有躺，大家都沒有躺。\n九月一日。大家睡了一個上午。叫他去睡，他說好。中午看見他在釘輪值表。\n九月一日夜。倒茶的值日。他躲在柱子後面看到天亮，以為沒有人知道。\n九月二日。六點回去洗臉。\n\n【諾拉的紀錄　九月二日早上，寇爾家門口】\n八點四十　釘籬笆的人來了，就在隔壁，敲了十一下鐵鎚。鋸木頭的聲音沒有停。芬恩去跟他說，他把鐵鎚放下，改成用推的。\n九點十分　石斗來了，喊「一粒都不准少」。聲音沒有停。布蘭說「小聲」，巷子兩邊的窗戶都打開了。聲音還是沒有停。\n九點三十　杜恩趕著二十隻鵝經過。不用寫了，全城都聽到。鋸木頭的聲音比鵝還大。\n十點零五　兩個守塔門的騎士從巷口走過去，在說自己的事。其中一個小小聲地說：「換班了。」\n十點零五　聲音停了。\n我們全部都不敢動。裡面的床板響了一下。\n布蘭站起來，把嘴巴靠在門縫上，說：「還沒有輪到你。」這一次真的很小聲。\n十點零六　又開始鋸了。\n十一點　葛蘭大人走進巷子，手上拿著一張數目，要問寇爾今天守門領幾碗粥。他看見我們，看見門，把那張紙摺起來，找了一塊石頭坐下。石頭太矮，他的膝蓋頂到下巴。坐了一下，他把自己的外套脫下來，捲一捲，塞在門底下的縫，說那裡會漏聲音。數到現在，巷子裡二十六個人。",
+   "glossary": [
+    {
+     "word": "值班簿",
+     "meaning": "寫誰在什麼時候看守的本子。"
+    }
+   ],
+   "questions": [
+    {
+     "id": "q7-kober-sleeps-b11-1",
+     "level": "infer",
+     "prompt": "從八月二十八日夜裡到九月一日夜裡，照布蘭的簿子，寇爾一共躺下來多久？",
+     "choices": [
+      "大約兩個鐘頭",
+      "大約四個鐘頭",
+      "大約八個鐘頭",
+      "大約十個鐘頭"
+     ],
+     "answer": 1,
+     "explanation": "二十八日夜兩點到四點，兩個鐘頭；三十日夜十一點到一點，兩個鐘頭。其他幾夜沒有躺，九月一日上午叫他去睡，中午他已經在釘表了，簿子沒有寫他躺下。"
+    },
+    {
+     "id": "q7-kober-sleeps-b11-2",
+     "level": "infer",
+     "prompt": "鐵鎚、石斗、二十隻鵝都吵不醒他，一句小小聲的「換班了」卻讓聲音停下來。把兩張紙放在一起看，最合理的原因是什麼？",
+     "choices": [
+      "那兩個騎士走得很近，聲音比鵝還要大聲",
+      "他已經睡夠了，十點零五分剛好自己要醒",
+      "他聽得出是熟人，想要起來跟他們打招呼",
+      "他心裡一直記著看門，睡著了也在等這句話"
+     ],
+     "answer": 3,
+     "explanation": "前一張紙寫他閉一下就起來、聽到沒有響的門響、別人值日還躲在柱子後面看。他放不下的是門，所以吵的聲音進不去，跟看門有關的話才進得去。"
+    },
+    {
+     "id": "q7-kober-sleeps-b11-3",
+     "level": "interpret",
+     "prompt": "布蘭平常說話像口令，這一次說「還沒有輪到你」，還特別小聲。他為什麼不說「沒事，繼續睡」？",
+     "choices": [
+      "他生氣了，因為寇爾沒有照班表上的時間起床",
+      "他想要省一點力氣，所以挑了比較短的一句話",
+      "他聽得懂寇爾在等什麼，用看門的話讓他放心",
+      "他怕寇爾醒來，發現門口有很多人在吵架"
+     ],
+     "answer": 2,
+     "explanation": "寇爾是為了「換班了」才停的。布蘭也是守門的人，知道他不會因為「沒事」就放心，要聽到還沒有輪到自己，才肯再睡下去。"
+    }
+   ],
+   "next": "c01"
+  },
+  "c01": {
+   "type": "narration",
+   "text": "被攔下來的人，沒有一個回去。釘籬笆的坐下來了，石斗坐下來了，杜恩抱著帶頭的那一隻鵝，用袖子輕輕包住牠的嘴邊，其他的鵝看牠不叫，也都不叫了。到十一點，巷子裡坐了二十六個人，帽子都拿在手上，連葛蘭大人也在，沒有一個人說話。",
+   "en": "Nobody who comes to the door goes home again. They all sit down. Duen holds his first goose, and the others stay quiet, too. By eleven o'clock, twenty-six people are sitting in the lane without a word.",
+   "listen": "goose",
+   "next": "c02"
+  },
+  "c02": {
+   "type": "narration",
+   "text": "這時候，送雞湯的阿姨從巷口走進來。她看見寇爾家的門關著，看見二十六個人低著頭，帽子拿在手上，看見我的眼睛紅紅的。她手上的湯晃了一下，臉都白了，眼淚馬上掉下來。",
+   "en": "Then a woman comes with chicken soup. She sees the closed door. She sees twenty-six people with their heads down and their hats in their hands. Her face turns white, and she starts to cry.",
+   "listen": "hats",
+   "next": "c03"
+  },
+  "c03": {
+   "type": "line",
+   "speaker": "late-aunt",
+   "text": "什麼時候的事？昨天他還好好的……",
+   "en": "When did it happen? He was fine yesterday...",
+   "listen": "happen",
+   "next": "c04"
+  },
+  "c04": {
+   "type": "line",
+   "speaker": "finn",
+   "text": "早上六點。……不是！不是那個！他在睡覺！妳聽！",
+   "en": "At six this morning. No! Not that! He's sleeping! Listen!",
+   "listen": "that",
+   "next": "c05"
+  },
+  "c05": {
+   "type": "narration",
+   "text": "她把耳朵貼在門上。聽到第三下，她先笑，笑完又哭，哭完坐下來，把湯放在膝蓋上，用圍裙包好。二十七個人了。諾拉寫到這裡，筆停下來。她抬頭看看太陽，說，糟糕，再半個鐘頭，鐘樓要敲十二下。",
+   "en": "She puts her ear to the door, and she laughs and cries. That makes twenty-seven. Then Nora looks up at the sun. \"Oh no,\" she says. \"In half an hour, the bell will ring twelve times.\"",
+   "listen": "bell",
+   "next": "c06"
+  },
+  "c06": {
+   "type": "choice",
+   "prompt": "鐘樓離寇爾家只有兩條巷子。芬恩已經站起來了。怎麼辦？",
+   "options": [
+    {
+     "text": "「借棉被，把鐘槌包起來，敲還是要敲。」",
+     "next": "c07"
+    },
+    {
+     "text": "「請敲鐘的人照敲。中午了，他也該吃東西了。」",
+     "next": "c08"
+    }
+   ]
+  },
+  "c07": {
+   "type": "narration",
+   "text": "芬恩抱著三條棉被跑上鐘樓，敲鐘的爺爺幫他綁好。中午十二點，全城聽見十二聲很奇怪的聲音，噗，噗，噗，有人在井邊抬頭，問是誰在拍枕頭。巷子裡二十七個人一起憋著笑，憋到第十聲，屋子裡安靜了。",
+   "en": "Finn runs to the bell tower with three quilts. At noon the whole city hears twelve strange, soft sounds. \"Who's beating a pillow?\" asks someone at the well. After the tenth one, the snoring stops.",
+   "listen": "quilts",
+   "next": "c09"
+  },
+  "c08": {
+   "type": "narration",
+   "text": "鐘敲得很響，一下，兩下，巷子裡的人全部把眼睛閉起來，好像這樣比較小聲。敲到第十下，鋸木頭的聲音還在。第十一下，還在。第十二下敲完，整條巷子安安靜靜，屋子裡也安靜了。",
+   "en": "The bell rings loudly. Everybody in the lane shuts their eyes, as if that would make it quieter. At eleven, he's still snoring. After twelve, the lane is silent, and so is the house.",
+   "listen": "quieter",
+   "next": "c09"
+  },
+  "c09": {
+   "type": "narration",
+   "text": "門開了。寇爾站在門口，光著腳，頭髮壓扁了一邊，臉上有一條一條的床單印子。他看見二十七個人，二十隻鵝，一碗湯，跟我。他看了看太陽在哪裡，我從來沒有看過他的眼睛張得那麼大。",
+   "en": "The door opens. There's Cole in his bare feet, with his hair flat on one side. He looks at twenty-seven people, twenty geese and me. Then he looks up at the sun, and his eyes grow round.",
+   "listen": "eyes",
+   "next": "c10"
+  },
+  "c10": {
+   "type": "line",
+   "speaker": "kober",
+   "text": "……誰在守？",
+   "en": "Who's on duty?",
+   "listen": "duty",
+   "next": "c11"
+  },
+  "c11": {
+   "type": "line",
+   "speaker": "bran",
+   "text": "塔門，兩個。你家的門，二十七個。沒有人進去。",
+   "en": "Two at the tower. Twenty-seven at yours. Nobody got in.",
+   "listen": "yours",
+   "next": "c12"
+  },
+  "c12": {
+   "type": "narration",
+   "text": "寇爾轉身就要去找靴子。布蘭把盾牌一橫，擋在門口。他們兩個站得一樣直，看著對方，看了好幾秒。然後寇爾慢慢地，在門檻上坐了下來。那是我第一次看到他坐下的時候，背是彎的。",
+   "en": "Cole turns to get his boots, but Bran's shield is in the way. They look at each other. Slowly, Cole sits down. For the first time I've ever seen, his back isn't straight.",
+   "listen": "straight",
+   "next": "c13"
+  },
+  "c13": {
+   "type": "line",
+   "speaker": "kober",
+   "text": "我本來只要洗臉。",
+   "en": "I was only going to wash my face.",
+   "listen": "face",
+   "next": "c14"
+  },
+  "c14": {
+   "type": "line",
+   "speaker": "late-aunt",
+   "text": "先喝湯。涼了一點，剛好。",
+   "en": "Have some soup first. It isn't very hot now. It's just right.",
+   "listen": "right",
+   "next": "c15"
+  },
+  "c15": {
+   "type": "line",
+   "speaker": "grain-measure-restored",
+   "text": "可以講話了嗎？可以了嗎？一粒都不准少！啊，好舒服。",
+   "en": "Can we talk now? Can we? Not one grain less! Ah, that feels good.",
+   "listen": "grain",
+   "next": "c16"
+  },
+  "c16": {
+   "type": "narration",
+   "text": "諾拉早上撕了一塊紙，寫「請小聲」，夾在門上，已經給鵝咬掉一角了。釘籬笆的人說，他有木板，可以做一塊好的。寇爾端著湯，看著那三個字，沒有說要，也沒有說不要。他打了一個呵欠，自己嚇了一跳。",
+   "en": "That morning Nora had put a paper on the door that said, \"Quiet, please.\" A goose has eaten one corner of it. The fence man says he can make a good one out of wood.",
+   "listen": "quiet",
+   "next": "c17"
+  },
+  "c17": {
+   "type": "choice",
+   "prompt": "牌子做好了，要掛在哪裡？",
+   "options": [
+    {
+     "text": "「就掛在寇爾家。他欠的覺，還要還好幾天。」",
+     "next": "c18",
+     "effects": [
+      {
+       "kind": "flag",
+       "flag": "q7-quiet-keep"
+      }
+     ]
+    },
+    {
+     "text": "「誰家有人沒睡夠，就借給誰家。寇爾先用。」",
+     "next": "c19",
+     "effects": [
+      {
+       "kind": "flag",
+       "flag": "q7-quiet-lend"
+      }
+     ]
+    }
+   ]
+  },
+  "c18": {
+   "type": "line",
+   "speaker": "kober",
+   "text": "不用掛太久。……掛到星期天好了。……下下星期天。",
+   "en": "You don't have to leave it there long. Until Sunday. Well... the Sunday after next.",
+   "listen": "next",
+   "next": "c20"
+  },
+  "c19": {
+   "type": "line",
+   "speaker": "late-aunt",
+   "text": "那我排第二個！我家那個孩子出生以後，我就沒有睡超過三個鐘頭！",
+   "en": "Then I'm second! Since the baby came, I've never slept more than three hours!",
+   "listen": "second",
+   "next": "c20"
+  },
+  "c20": {
+   "type": "narration",
+   "text": "那天下午一點，寇爾走到塔門，站在表前面，把當天值日的名字念了一次。那一天是布蘭。布蘭在他旁邊喊「在」，喊得很大聲，屋頂上的鴿子都飛起來了。巷子那邊，遠遠地傳來二十隻鵝的聲音。",
+   "en": "At one o'clock, Cole stands in front of the chart and reads out the name for the day. It's Bran. \"Here!\" shouts Bran, and all the pigeons fly off the roof.",
+   "listen": "here",
+   "next": "c21"
+  },
+  "c21": {
+   "type": "branch",
+   "if": {
+    "flag": "q7-quiet-keep"
+   },
+   "then": "c22",
+   "else": "c23"
+  },
+  "c22": {
+   "type": "ending",
+   "endingId": "kober-sign",
+   "title": "二十七個人守一扇門",
+   "entry": "九月二日早上，寇爾沒有來，我們四個去找他，他在打呼。布蘭說他五天只躺了四個鐘頭。我們坐在門口，把來吵的人一個一個攔下來，鐵鎚和鵝都吵不醒他，一句換班了差點把他叫起來。他睡到中午。門上現在掛著請小聲的牌子。",
+   "rewards": [
+    {
+     "kind": "coins",
+     "amount": 15
+    }
+   ]
+  },
+  "c23": {
+   "type": "ending",
+   "endingId": "lend-sign",
+   "title": "請小聲，借你",
+   "entry": "「請小聲」的牌子，今天掛在送雞湯的阿姨家，明天輪到葛蘭大人。它本來是替寇爾做的，他五天只躺了四個鐘頭，一睡就睡到中午。那天早上巷子裡坐了二十七個人，連鵝都沒有叫，只有布蘭站起來，跟門縫說了一句，還沒有輪到你。",
+   "rewards": [
+    {
+     "kind": "coins",
+     "amount": 15
+    }
+   ]
+  }
+ }
+}

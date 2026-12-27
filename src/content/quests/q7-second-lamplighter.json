@@ -1,0 +1,312 @@
+{
+  "questId": "q7-second-lamplighter",
+  "title": "爸爸教別人點街燈",
+  "curriculum": [
+    "社 公Aa-IV-2",
+    "綜 輔 Dc-IV-2"
+  ],
+  "grade": 7,
+  "thread": "daily",
+  "status": "published",
+  "zone": "everlight-tower",
+  "giver": "爸爸",
+  "note": "爸爸點了大半輩子街燈，從來不請假。這個月他開始教對面賣掃帚家的孩子點，教得很兇，連袖子要捲幾摺都管。",
+  "needs": [
+    "done:m7-old-pen"
+  ],
+  "cast": {
+    "william": "爸爸",
+    "benji": "班吉",
+    "lulu-grown": "露露",
+    "mona": "媽媽",
+    "dragon": "小龍"
+  },
+  "beats": [
+    {
+      "object": "william-lamp",
+      "at": "a01",
+      "until": "b01",
+      "objective": "六月六日傍晚，東門邊有人在罵小孩。聽起來是爸爸的聲音，過去看看"
+    },
+    {
+      "object": "william-lamp",
+      "at": "b01",
+      "objective": "六月八日傍晚，天快黑了，爸爸在東門邊等。把那張紙帶去"
+    }
+  ],
+  "adds": [
+    {
+      "id": "william-lamp",
+      "kind": "npc",
+      "sprite": "man",
+      "name": "爸爸",
+      "at": [
+        20,
+        22
+      ],
+      "talk": [
+        "「南邊第三盞，剪一粒米。」爸爸說，「轉角那一盞，罩子看清楚再裝。」他說完，看看旁邊那個矮矮的人有沒有在聽。"
+      ]
+    },
+    {
+      "id": "benji-lamp",
+      "kind": "npc",
+      "sprite": "boy",
+      "name": "班吉",
+      "at": [
+        19,
+        22
+      ],
+      "talk": [
+        "「三摺。」班吉把袖子伸出來給你看，「你爸爸說的。我睡覺也捲三摺，我哥說我瘋了。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "william-lamp",
+      "talk": [
+        "「昨天南邊那五盞，是他點的。」爸爸說，「第三盞沒有冒煙。……我只是剛好經過，看了一下。」",
+        "「你那張紙，我放在燈油櫃裡。」他把燈罩擦了又擦，「最後那一條，我還在想要怎麼寫。」"
+      ]
+    },
+    {
+      "object": "benji-lamp",
+      "talk": [
+        "「我現在一個人點五盞！」班吉說，「你爸爸說，等我點到十二盞，他就要回家吃熱的晚餐。他說了兩次。」"
+      ]
+    },
+    {
+      "object": "east-gate7",
+      "talk": [
+        "門開著，門邊靠著兩支長桿，一支長，一支短一點。短的那支是新的，手拿的地方磨得很滑，是用舊桿子鋸下來的。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "過年也有人守著燈",
+    "kind": "place",
+    "text": "爸爸的街燈從來不請假，海邊也有這樣的燈。臺灣由航港局管的燈塔，一共有三十六座，從本島到澎湖、金門、馬祖都有。晚上船要靠它認路，所以看燈的人有晚班，也有大夜班，過年、颱風天，都要有人在。夏天天黑得晚，冬天黑得早，點燈和關燈的時間，也要跟著季節改。現在的燈大多不用爬上去點火了，還是要有人擦玻璃、修機器，壞了馬上就換。有一些燈塔白天可以進去參觀，像基隆、高雄旗津和墾丁的鵝鑾鼻。你去的時候可以繞著塔走一圈，找找看窗戶在哪裡。高的地方不要自己爬。",
+    "sketch": [
+      "三十六座",
+      "大夜班",
+      "鵝鑾鼻"
+    ],
+    "sources": [
+      "https://news.ltn.com.tw/news/life/breakingnews/5640327",
+      "https://news.pts.org.tw/article/421773"
+    ]
+  },
+  "startNode": "a01",
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "六月六日傍晚，東門邊的梯子上站著一個小男孩，梯子底下站著爸爸。爸爸平常一天說不到二十句話，那天你從水井那邊就聽見他的聲音了。他說：「下來。袖子。」男孩下來，他說：「再捲一摺。」",
+      "en": "On the evening of June sixth, a small boy is standing on a ladder. Dad is under it. He hardly ever raises his voice. Today you can hear him from the well.",
+      "listen": "ladder",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "benji",
+      "text": "我捲兩摺了！兩摺跟三摺，差那麼一點點，燈又不知道！",
+      "en": "I rolled them up twice! Two or three, the lamp doesn't know the difference!",
+      "listen": "rolled",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "william",
+      "text": "火知道。",
+      "en": "The fire knows.",
+      "listen": "fire",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "男孩叫班吉，十歲，是對面賣掃帚那一家的小兒子。你六歲那年爸爸發高燒，那天晚上上去點燈的，就是他哥哥。哥哥現在要顧店，每天捆三十枝掃帚。班吉說，是你爸爸自己來敲門的，問家裡還有沒有人想學。",
+      "en": "The boy is Benji, and he's ten. His brother lit the lamps the year Dad was ill. Your dad knocked on our door, says Benji. He asked if anyone else wanted to learn.",
+      "listen": "learn",
+      "next": "t1"
+    },
+    "t1": {
+      "type": "tale",
+      "title": "袖子要捲三摺",
+      "text": "你坐在東門的石階上看他們。露露也來了，她抱著膝蓋坐在你旁邊，說她每天都來，因為比看人家吵架還好看。\n\n「油，幾勺？」爸爸問。\n\n「兩勺。」\n\n「平的還是滿的？」\n\n「……滿的？」\n\n「平的。滿的會溢出來，流到桿子上，手會滑。再說一次。」\n\n「兩勺，平的。」\n\n「上去以前看哪裡？」\n\n「看燈。」\n\n「看腳。」爸爸說，「先看梯子的腳，再看自己的腳。燈在上面，又不會跑。」\n\n班吉看看梯子的腳，看看自己的腳，左腳的鞋帶是鬆的。爸爸沒有說話，他就自己蹲下去綁了。他爬上去，爸爸的手扶著梯子，另一隻手放在班吉的背後，離他一個手掌遠，沒有碰到他。班吉回頭，那隻手就放下來，裝作在拍衣服上的灰。\n\n班吉剪芯。\n\n「太長。」\n\n再剪。\n\n「太短了。你要讓它亮到幾點？」\n\n班吉從梯子上往下看，眼睛裡都是水。他說他不要學了，他哥哥說你人很好，你騙人。\n\n街上走過去的人都放慢了腳步。爸爸站在那裡，兩隻手不知道要放哪裡。你認識他十四年，沒有看過他罵小孩，他連你把油桶踢翻的那一次，都只說了一聲，喔。\n\n「先下來。」他最後說，「喝水。」\n\n班吉坐到石階另一頭去，背對著大家。爸爸拿起那把剪刀，用拇指擦了擦，擦得很仔細。他左手的袖子滑了下來，剛好滑到手腕那裡。他看了一眼，把它捲上去，一摺，兩摺，三摺。\n\n你看見了。他的手腕內側，有一塊皮膚比別的地方亮，皺皺的，大概兩根手指寬。袖子要是只捲兩摺，袖口滑下來，就是滑到那個地方。\n\n「爸爸，」露露問，「那是什麼時候弄到的？」\n\n「很久了。」爸爸說。他想了想，又說，「第一年。那時候沒有人跟我說要幾摺。」",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "班吉的背動了一下，沒有轉過來。他把自己的袖子拉出來看，又捲回去，捲到第三摺，用手壓平。你從包包裡找出一張紙和一截鉛筆，問爸爸，你剛才說的那些，可不可以再說一次，慢一點，我寫下來。",
+      "en": "Benji doesn't turn around. But he pulls his sleeve down and rolls it up again, three times. You take out a piece of paper. Could you say it all again, you ask Dad, slowly?",
+      "listen": "sleeve",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "william",
+      "text": "寫這個做什麼？又不是什麼大事。……第一條，袖子。",
+      "en": "Why write it down? It's nothing special. Well. Number one. Sleeves.",
+      "listen": "special",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "那天晚上爸爸走在前面點燈，你跟在旁邊寫，班吉提著油桶走在最後面。他嘴巴上說沒什麼好寫，可是每說完一句，就轉頭看你的鉛筆有沒有在動。到了第四十一盞，紙的背面也滿了。",
+      "en": "Dad walks ahead and lights the lamps. You walk beside him and write, and Benji carries the oil. By the forty-first lamp, both sides of the paper are full.",
+      "listen": "oil",
+      "next": "a07t"
+    },
+    "a07t": {
+      "type": "tale",
+      "title": "四十一盞",
+      "text": "爸爸從塔門口開始點。梯子架好，上去，油，芯，火，罩子，下來，一盞。你才把「油兩勺，平的」寫完，他已經扛著梯子走到下一盞了。班吉抱著油桶在後面追，桶子比他的肚子還大，走一步，撞一下膝蓋。\n\n「數三下。」爸爸說。\n\n班吉站住，開始數，一，二。\n\n「走著數。」爸爸說，「你站在這裡，後面那條街還是黑的。」\n\n於是班吉一邊走一邊數，數到三，剛好踩進水溝。油沒有灑。他把油桶舉在頭上，自己站在水溝裡。爸爸看了看油桶，說，嗯。\n\n第七盞的樓上，有一位老先生開了窗戶，沒有說話，點點頭。爸爸也點點頭。第十二盞的樓上是一隻貓，爸爸一樣點了頭。班吉笑到打嗝。\n\n「過年也要點嗎？」他問。從那裡開始，他就一直問，問下雨，問肚子痛，爸爸在梯子上回答，一題兩個字，比剪芯還快。到了轉角那一盞，他把罩子轉過來，有把手的那一面朝街，轉到一半，自己笑了一下。\n\n再過去，街上就沒有什麼人了。走到第三十盞，天全黑了，你看不見自己寫的字，只好寫大一點。班吉的聲音也小了，他把油桶換到另一隻手上。\n\n「那你發燒呢？」\n\n爸爸的桿子已經伸到燈芯旁邊，停在那裡。桿子頭上的小火給風吹得歪到一邊，又站直。水溝裡有水在流。你把鉛筆拿好，等他說。\n\n「油桶提好。」他說，「要灑出來了。」\n\n班吉低頭看。油桶好好的。\n\n你把那一句照樣寫下去。\n\n第四十一盞在你們家門口。爸爸點完，叫班吉先回去。對面的門口，他哥哥拿著掃帚在那裡掃，那一塊地早就很乾淨了。",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "tale",
+      "title": "下雨的那一天",
+      "text": "六月七日下了一整天的雨。你坐在燭火商鋪的角落，把那張紙抄乾淨。\n\n「現在幾點？」爸爸問。\n\n燭匠看看架子上那根刻了線的蠟燭，說四點。爸爸點點頭，繼續擦燈罩。他擦的那一個，早上已經擦過了。\n\n「現在幾點？」他又問。\n\n「四點過一點點。」燭匠說，「你在等誰？」\n\n「沒有。」爸爸說。\n\n雨愈下愈大。五點的時候他又問了一次，問完不等人家回答，就把斗篷披上，扛起長桿，出去了。班吉沒有來。你想跟著去，爸爸說不用，雨這麼大，紙會溼掉。\n\n他一個人點完四十一盞才回來，靴子裡都是水，走一步，響一聲。媽媽拿毛巾給他，問他怎麼這麼晚。\n\n「第三盞。」爸爸說，「剪太短了。又重剪一次。」\n\n「你剪的？」\n\n「我剪的。」他把毛巾蓋在頭上擦，擦得很用力，「我一邊剪，一邊在想要怎麼跟他講，手就歪了。」\n\n有人在敲門。門外站著賣掃帚家的哥哥，肩膀都淋溼了，二十歲了，比爸爸還高一點。他說他媽媽看雨太大，不准班吉出門，班吉氣得在家裡走來走去，叫他一定要過來講一聲，不是不來。\n\n「他在家裡捲袖子。」哥哥說，「從下午捲到現在。他還叫我站在椅子上，他在下面扶。」\n\n「扶哪裡？」爸爸問。\n\n「扶椅子的腳。」\n\n「眼睛呢？看哪裡？」\n\n「看我的腳。」\n\n爸爸喔了一聲。他走到爐子旁邊，把溼靴子脫下來，倒過來，水流了一地。媽媽在後面罵他。你坐在桌子旁邊看得很清楚，他背對著大家，在笑。",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "六月八日傍晚，你把抄乾淨的那一頁帶到東門。班吉已經到了，兩隻袖子都捲好了，手上抱著一個布包，說是他哥哥要還的。爸爸先看他的袖子，再看他的鞋帶。",
+      "en": "On June eighth you bring the clean copy to the gate. Benji is already there. His sleeves are already rolled up, and he has a bundle in his arms.",
+      "listen": "bundle",
+      "next": "p1"
+    },
+    "p1": {
+      "type": "passage",
+      "title": "東半邊的燈，爸爸說的",
+      "text": "（六月六日晚上，一邊走一邊寫，七日抄乾淨。他說的，我沒有改。）\n\n一、袖子捲三摺。兩摺會掉下來，四摺手舉不直。\n二、上梯子以前，先看梯子的腳，再看自己的腳。底下要有大人扶。沒有人扶，那一盞就先不要點，去敲門叫人。\n三、油兩勺，平的。罩子要先等它涼，用布擦，不要用嘴巴吹，會有口水。\n四、芯剪一粒米長。南邊第三盞剪短一點，不然會冒煙，把樓上的窗簾燻黑。那家的太太洗窗簾洗了四年，沒有來說，是我自己看到的。\n五、水井旁邊那一盞，南風天會熄。點完，走到麵包店，再回頭看一次。\n六、轉角那一盞，罩子有把手的那一面要朝街。裝反了也會亮。（他說到這裡笑了一下。我知道他在笑哪一盞。班吉問他笑什麼，他說沒有。）\n七、每一盞點完，心裡數三下。數的時候，腳已經在走了。\n我問，數三下是要看它會不會熄嗎？他說：「也是。」\n八、樓上有人探頭出來，要跟人家點頭。不用說話。\n九、第四十一盞在我們家門口，點完就到家了。路上有人問你現在幾點，不知道就說不知道。不要一邊走一邊看後面，看不完的。\n\n【班吉問的】\n下大雨呢？「一樣。」\n過年呢？「一樣。」\n肚子痛呢？「先去廁所。」\n有人在樓上罵人呢？「點快一點。」\n要是芯剪壞了呢？「再剪。我口袋裡都放三根。你也放三根。」\n那你發燒呢？\n（這一題他沒有回答。他說，把油桶提好，要灑出來了。）\n\n【第十條】\n他說還有第十條。走到家門口了，他說他忘記了，明天再說。",
+      "questions": [
+        {
+          "id": "q7-second-lamplighter-p1-1",
+          "level": "infer",
+          "prompt": "第一條的三摺，和第四條的一粒米，是怎麼來的？把石階上看見的事也想進去。",
+          "choices": [
+            "都是別人教他的，他照著背下來，沒有問過為什麼",
+            "都是他自己出過錯，或是看見別人吃了虧，才定的",
+            "都是公家規定的，每個點燈的人都要照著做",
+            "都是他隨便說的，因為班吉一直問，他只好回答"
+          ],
+          "answer": 1,
+          "explanation": "他手腕上的疤，是第一年留下的，「那時候沒有人跟我說要幾摺」。一粒米，是看見樓上的窗簾被燻黑。兩條規矩後面，都有一件發生過的事。"
+        },
+        {
+          "id": "q7-second-lamplighter-p1-2",
+          "level": "interpret",
+          "prompt": "第七條，我問是不是要看燈會不會熄，他說：「也是。」這兩個字表示什麼？",
+          "choices": [
+            "他沒有聽清楚問題，所以隨便回答一聲",
+            "他覺得這個問題很笨，不想再多做解釋",
+            "他記錯了，數三下本來是別條的規矩",
+            "還有別的理由，只是他沒有說出來"
+          ],
+          "answer": 3,
+          "explanation": "要是只有這個理由，他會說「對」。說「也是」，就是除了這個還有別的。是什麼，他沒有講，寫的人也老實記下來，沒有替他猜。"
+        },
+        {
+          "id": "q7-second-lamplighter-p1-3",
+          "level": "infer",
+          "prompt": "班吉問的六題，前五題爸爸都馬上回答。最後一題，他為什麼叫班吉把油桶提好？",
+          "choices": [
+            "他一時答不出來，也不想在小孩面前說",
+            "班吉走得太慢，油已經灑了一地",
+            "他從來沒有發過燒，所以不知道",
+            "他覺得發燒跟肚子痛是同一題"
+          ],
+          "answer": 0,
+          "explanation": "別的題目他答得又快又短，好像早就想好了。問到發燒，他忽然講起油桶。這一題問到他自己，他沒有準備好要說什麼，只好講別的。油桶有沒有真的要灑出來，紙上沒有寫。"
+        }
+      ],
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "班吉把紙從頭念到尾，有兩個字不會，問了露露。念完，他把布包打開。裡面是一件舊圍裙，前面有一大塊油漬，口袋裡插著一把小剪刀。他說他哥哥講，那天晚上的燈，每一盞他都還記得，連哪裡有狗都記得。",
+      "en": "Benji reads the page out loud. Then he opens the bundle. Inside is an old apron with a big oil stain and a small pair of scissors. My brother still remembers every lamp, he says.",
+      "listen": "scissors",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "benji",
+      "text": "我哥說，你追了他兩條街，教他剪第三盞那天，他回家吃了三碗飯。……我問他為什麼，他說，你自己去學就知道。",
+      "en": "My brother says you ran after him for two streets, just to show him the third lamp. He ate three bowls of rice that night. I asked him why. Go and learn, he said, and you'll find out.",
+      "listen": "streets",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "爸爸把圍裙接過來，翻了翻，又還給班吉，叫他穿上。帶子太長，繞了兩圈才綁得住。他走到門後面，拿出一支長桿，比他自己的那支短了一截，新鋸的地方還看得見白白的木頭，手拿的那一段，已經磨得很滑了。",
+      "en": "Dad tells him to put the apron on. Then he takes a pole from behind the gate. It's shorter than his own. The end is newly cut, and the handle is already smooth.",
+      "listen": "shorter",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "william",
+      "text": "這支太短，我拿不順。……你先拿著。",
+      "en": "This one is too short for me. You'd better hold on to it.",
+      "listen": "hold",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "你想起來了，這幾個晚上家裡的院子一直有沙沙沙的聲音，媽媽叫他去睡，他說快好了。露露在旁邊動了一下，你按住她的手。她本來要說的，跟你想的大概一樣。班吉把桿子抱在胸前，一句話也沒有說。",
+      "en": "Now you remember. Every night this week you heard somebody sanding wood in the yard. Lulu opens her mouth, and you put your hand on hers.",
+      "listen": "yard",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "南邊那五盞，那天晚上是班吉點的。爸爸扶梯子，手一直沒有離開，嘴巴也沒有停。看腳。平的。班吉問，那你昨天下雨，誰幫你扶？爸爸說，看腳。第三盞剪完，班吉回頭看他，他看著那一截芯，把臉轉到旁邊去，說，下一盞。",
+      "en": "That night Benji lights the five lamps on the south side. Dad holds the ladder. Who held it for you in the rain, Benji asks. Watch your feet, says Dad. At the third lamp he looks at the wick and turns his face away. Next one, he says.",
+      "listen": "wick",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "點完第五盞，班吉站到底下，數一，二，三。樓上的窗戶開了，一個老阿嬤探頭出來，看見底下是個小孩，愣了一下，還是點了點頭。班吉也點頭，點得太用力，圍裙的口袋滑下來，剪刀掉在地上，叮的一聲。",
+      "en": "After the fifth lamp he stands below and counts to three. A window opens. An old lady looks out, sees a small boy, and nods to him. He nods back so hard that his scissors fall out.",
+      "listen": "nods",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "william",
+      "text": "……嗯。會了。明天還要來。明天教你擦罩子。",
+      "en": "Yes. You can do it. Come again tomorrow. I'll show you how to clean the glass.",
+      "listen": "glass",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "回到家門口，媽媽已經把湯盛好了。你把那張紙攤在桌上，問爸爸，第十條到底是什麼？他拿起鉛筆，在紙的最下面寫了一個十，寫得很慢，後面停了一下，沒有寫字。他把紙推到班吉那邊，說，這一條，留給他寫。",
+      "en": "At home the soup is ready. What's number ten, you ask. Dad writes the number at the bottom of the page and stops. Then he pushes the paper over to Benji. He can write this one, he says.",
+      "listen": "bottom",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "班吉想了整碗湯那麼久，說他還不知道。爸爸說不急。吃到一半，外面起風了，爸爸放下湯匙，耳朵往窗戶那邊轉，聽了一下，又把湯匙拿起來。露露坐在對面，正在捲自己的袖子，一摺，兩摺，三摺。",
+      "en": "Benji thinks about it for a whole bowl of soup. I don't know yet, he says. There's no hurry, says Dad. Across the table, Lulu is rolling up her own sleeves. One, two, three.",
+      "listen": "hurry",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "ending",
+      "endingId": "two-poles",
+      "title": "東門邊有兩支長桿",
+      "entry": "爸爸教班吉點燈，連袖子要捲三摺都管。他手腕上有一塊疤，是第一年燙的。我把他說的寫成一頁，一共九條，第十條他只寫了號碼，叫班吉寫。班吉問他發燒怎麼辦，他叫人家把油桶提好。短的那支長桿，他在院子裡磨了好幾個晚上。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        }
+      ]
+    }
+  }
+}

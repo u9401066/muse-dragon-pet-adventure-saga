@@ -1,0 +1,535 @@
+{
+  "questId": "q7-warm-tea",
+  "title": "羅德的茶每天都是熱的",
+  "curriculum": [
+    "國 Ad-IV-2",
+    "藝 表 E-IV-1"
+  ],
+  "grade": 7,
+  "thread": "daily",
+  "status": "published",
+  "zone": "everlight-tower",
+  "giver": "小龍",
+  "note": "塔上的窗臺每天有一杯熱茶，羅德每天都很驚訝。小龍說那個杯子有問題，要你陪牠去抓。",
+  "needs": [
+    "done:m7-dragon-recites"
+  ],
+  "cast": {
+    "rhodes": "羅德",
+    "elaine": "伊蓮",
+    "glenn": "葛蘭"
+  },
+  "beats": [
+    {
+      "object": "rhodes7",
+      "at": "a01",
+      "until": "b01",
+      "objective": "二月十五日早上，小龍說塔上有一個會自己變熱的杯子。去圓桌那一間看看"
+    },
+    {
+      "object": "tea-sill",
+      "at": "b01",
+      "until": "c01",
+      "objective": "哈根說不是他。下午再去窗臺邊，看看是誰"
+    },
+    {
+      "object": "rhodes7",
+      "at": "c01",
+      "objective": "太陽快下山了，羅德在窗邊找人說話"
+    }
+  ],
+  "adds": [
+    {
+      "id": "tea-sill",
+      "kind": "clue",
+      "sprite": "table",
+      "name": "窗邊的小桌子",
+      "at": [
+        8,
+        2
+      ],
+      "room": "round-room",
+      "when": "before",
+      "talk": [
+        "一張放茶的小桌子，緊靠著窗臺。桌面上有一圈一圈的水印子，疊在一起。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "rhodes7",
+      "ending": "empty-cup",
+      "talk": [
+        "「咦，這裡有茶。……還有一個杯子是倒扣的。那是給誰的？喔，那就不要動它。」"
+      ]
+    },
+    {
+      "object": "rhodes7",
+      "ending": "second-cup",
+      "talk": [
+        "「咦，有兩杯茶。這一杯是熱的，那一杯也是熱的。……今天是什麼好日子？」"
+      ]
+    },
+    {
+      "object": "elaine7",
+      "ending": "empty-cup",
+      "talk": [
+        "「北風，很小。……那個杯子，我洗過了。扣著，比較不會有灰塵。」"
+      ]
+    },
+    {
+      "object": "elaine7",
+      "ending": "second-cup",
+      "talk": [
+        "「咦。……這裡有茶。」她說得很小聲，說完看了你一眼，又去看窗外了。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "裝水的地圖",
+    "kind": "life",
+    "text": "路邊放一桶茶，誰渴了誰喝，臺灣從前真的有，叫做「奉茶」。新竹的老人家記得，山路旁的茶亭裡，每天都有人把煮好的「拔子葉茶」倒進茶缸，拔子就是芭樂。現在很少看到茶缸了，「奉茶」這個名字卻搬進了手機。二〇一九年有人做了一張地圖，告訴你哪裡可以免費裝水，有學校、圖書館，也有願意借你飲水機的店家。做地圖的人本來是想讓大家少買瓶裝水。你下次出門可以帶一個水壺，請家人幫你找找看，離你家最近的一個點在哪裡。路邊沒有人看管的飲料，還是不要喝。",
+    "sketch": [
+      "茶缸",
+      "水壺",
+      "飲水機",
+      "手機地圖"
+    ],
+    "sources": [
+      "https://kmweb.moa.gov.tw/redirect_files.php?id=158209",
+      "https://news.pts.org.tw/article/490381"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "二月十五日，你才爬到塔的一半，就聽見小龍在上面說話，說得又急又小聲。牠小聲說話的時候，整座樓梯都聽得見。你上了樓，牠把你堵在門邊，用鼻子把門關上，又用尾巴把門縫塞起來。",
+      "en": "It is February fifteenth. You are only halfway up the tower when you hear the dragon whispering. When the dragon whispers, everyone on the stairs can hear it. At the top, it shuts the door with its nose and blocks the gap with its tail.",
+      "listen": "whispering",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "窗臺上那個杯子有鬼。我看它七天了。裡面的茶，不會涼。",
+      "en": "There's a ghost in that cup by the window. I've watched it for seven days, and the tea never gets cold.",
+      "listen": "ghost",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "你往窗邊看。那是一個很普通的白杯子，杯口缺了米粒大的一角。羅德正好走過去。他把手伸向窗臺，手指碰到杯子，停住了，然後他把杯子捧起來，低頭看裡面，臉上慢慢亮了起來。",
+      "en": "You look over at the window. It is just a plain white cup with a tiny chip in the rim. Rhodes is walking past it right now. His fingers touch the cup, and he stops. He lifts it in both hands, looks inside, and slowly his face lights up.",
+      "listen": "chip",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "rhodes",
+      "expr": "surprised",
+      "text": "咦，這裡有茶。",
+      "en": "Oh! There's tea here.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "他喝了一口，很燙，他吹了吹，再喝一口。這句話你聽過。你昨天聽過，前天也聽過，連那個「咦」的長短都一樣。屋子裡的人各忙各的，葛蘭在數豆子，伊蓮在窗子另一邊寫天氣單子，沒有人抬頭。",
+      "en": "He takes a sip, blows on it, and takes another. You know those words. You heard them yesterday and the day before, and even the \"oh\" was just as long. Everyone in the room is busy. Glenn is counting beans. Elaine is writing her weather sheet on the other side of the window. Nobody looks up.",
+      "listen": "weather",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你看！他自己也嚇一跳！主人都不知道杯子裡有茶，那茶是誰生的？杯子生的！",
+      "en": "See? Even he's surprised! If the owner doesn't know there's tea in the cup, then who made it? The cup did!",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "你說杯子不會生茶。元帥每天早上的事都是哈根在管，靴子放哪裡，今天幾號，連帽子也是他拿。茶當然也是哈根倒的。你覺得這件事三句話就可以說完，就下樓去找他。",
+      "en": "You tell the dragon that cups cannot make tea. Hagen looks after everything for the marshal: his boots, his hat, even today's date. So of course Hagen makes the tea, too. It seems so simple that you go straight down to ask him.",
+      "listen": "marshal",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "哈根坐在樓梯口縫釦子，嘴裡咬著線。他把線吐出來，聽你講完，紅紅的鼻子皺了起來，針停在半空中。",
+      "en": "Hagen is sitting at the top of the stairs, sewing on a button. He takes the thread out of his mouth and listens. His red nose wrinkles.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "hagen",
+      "expr": "surprised",
+      "text": "我？我以為是蘿絲。蘿絲昨天還來罵我，說廚房的茶葉一天少七撮，叫我不要偷泡。",
+      "en": "Me? I thought it was Rose. She scolded me yesterday. She says seven pinches of tea go missing every day, and she thinks I'm the thief.",
+      "listen": "thief",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "你又跑去問蘿絲。蘿絲說不是她，她以為是希爾薇。希爾薇在樓下磨刀，說她以為是哈根。繞了一圈，茶又回到樓梯口。每個人都以為是別人泡的，所以從來沒有一個人開口問過。",
+      "en": "You run to ask Rose. It isn't Rose, but she thought it was Sylvie. Sylvie is downstairs, and she thought it was Hagen. The question has gone in a circle and come back to the stairs. Everybody was sure that somebody else was doing it, so nobody ever asked.",
+      "listen": "circle",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "我每天要記元帥早上的事，明天好念給他聽。茶我也記了。你要不要自己看？",
+      "en": "I write down what the marshal does each morning, so I can read it to him the next day. The tea is in there, too. Do you want to see for yourself?",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "他把那本小簿子交給你。簿子底下還黏著一張紙，是從塔上飄下來的天氣單子，昨天的，哈根拿它來墊桌腳。你把兩樣並排放在膝蓋上，一行一行往下看。",
+      "en": "He hands you his little book. A sheet of paper is stuck to the back of it. It is yesterday's weather sheet, which blew down the stairs, and Hagen has been using it under a table leg. You put the two side by side on your knees.",
+      "listen": "sheet",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "passage",
+      "title": "早晨簿和天氣單子（二月十四日）",
+      "text": "一、哈根的早晨簿\n\n早上六點半。我告訴元帥，您叫羅德，今天是二月十四日，您在長明塔上，靴子在門後面。他說謝謝，請問你是哪一位。我說我是哈根。他說好名字。\n八點十分。窗臺有茶。元帥說：「咦，這裡有茶。」喝完了。\n十點四十分。窗臺又有茶。元帥說：「咦，這裡有茶。」他只喝了一半，因為跟瑪芮說到從前過河的事，說得忘了杯子在哪裡。\n十二點。我去看過，剩下的半杯已經涼了，上面有一點灰塵。我想等一下再收。\n下午一點。我回來收，杯子是熱的，滿的。奇怪。我問葛蘭，他說他整個中午都在樓下搬麵粉，瑪芮跟他一起。\n下午一點零五分。元帥說：「咦，這裡有茶。」\n四點。瑪芮請他去看她畫的船。他把杯子放回窗臺，跟杯子說「等我一下」，還鞠了一個躬。\n整天一共七次。昨天六次，前天瑪芮為了船的事跟人家吵了一個早上，也有五次，沒有一天漏掉。每一次他都是真的很高興，不是客氣，我跟了他二十幾年，分得出來。我明天早上要不要告訴他，有人每天給他倒茶？我寫到這裡，先空著。\n還有，今天我一直在樓梯口，除了我們幾個，沒有外人上來。\n\n二、天氣單子（一面寫字，字很小）\n\n八點　　　　北風。窗簾動三下。窗臺：燙。\n九點半　　　北風，小一點。窗臺：溫。\n十點半　　　沒風。窗臺：燙。\n十一點半　　西風來了，有灰塵。窗臺：涼。\n十二點半　　西風，窗子關小一掌寬。窗臺：燙。\n三點　　　　不知道。雲很高，看不出來要不要下雨。窗臺：燙。\n五點半　　　南風，暖一點了。樓下有人在煮蘿蔔。窗臺：燙。\n（最底下，另外寫的）左邊的杯口缺了一角。要把缺的那一邊轉到牆那裡去，不然會割到嘴唇。",
+      "questions": [
+        {
+          "id": "q7-warm-tea-a13-1",
+          "level": "infer",
+          "prompt": "天氣單子上寫的「窗臺：燙」「窗臺：涼」，最可能在記什麼？",
+          "choices": [
+            "太陽照在石頭上的溫度",
+            "窗臺上那個杯子裡的茶",
+            "窗子關起來以後的屋子",
+            "西風帶進來的灰塵多不多"
+          ],
+          "answer": 1,
+          "explanation": "早晨簿說十二點時半杯茶涼了，單子上十一點半剛好寫「涼」；十二點半寫「燙」，一點哈根就摸到熱的杯子。而且最底下還寫了杯口的事。"
+        },
+        {
+          "id": "q7-warm-tea-a13-2",
+          "level": "infer",
+          "prompt": "把兩份的時間對在一起，熱茶是在什麼時候換上去的？",
+          "choices": [
+            "元帥說「咦」之後不久",
+            "哈根去收杯子的同時",
+            "每次西風吹起來以後",
+            "元帥說「咦」之前不久"
+          ],
+          "answer": 3,
+          "explanation": "八點寫燙，八點十分他說「咦」；十點半寫燙，十點四十分他又說。每一次都是先換好，再等他自己走過去。"
+        },
+        {
+          "id": "q7-warm-tea-a13-3",
+          "level": "interpret",
+          "prompt": "單子最底下那一句提到「轉到牆那裡去」。從這句話，可以看出寫的人怎麼樣？",
+          "choices": [
+            "連他嘴唇會碰到哪一邊都想過了",
+            "嫌杯子太舊，想要換一個新的",
+            "怕別人發現是哪一個杯子有鬼",
+            "要提醒哈根把杯子收好洗乾淨"
+          ],
+          "answer": 0,
+          "explanation": "這句沒有寫給誰看，也沒有叫別人去做。寫的人只是記住缺角在哪裡，放的時候替喝的人避開。"
+        },
+        {
+          "id": "q7-warm-tea-a13-4",
+          "level": "evaluate",
+          "prompt": "哈根寫「我寫到這裡，先空著」。他最可能在猶豫什麼？",
+          "choices": [
+            "他不確定今天一共是六次還是七次",
+            "他懷疑元帥其實早就偷偷記住了",
+            "說出來以後，元帥會不會少了那一點高興",
+            "他怕蘿絲又來怪他用掉太多茶葉"
+          ],
+          "answer": 2,
+          "explanation": "他前面才寫「每一次他都是真的很高興」。每天的驚喜跟知道是誰倒的，兩邊他都覺得要緊，所以沒有馬上決定。"
+        }
+      ],
+      "hand": "page",
+      "glossary": [
+        {
+          "word": "天氣單子",
+          "meaning": "伊蓮每天記風和雲的紙，一天寫好幾次。"
+        }
+      ],
+      "next": "a14"
+    },
+    "a14": {
+      "type": "narration",
+      "text": "你把兩張紙又對了一遍。整座塔裡，會每隔一陣子去看窗戶外面，把看到的記下來，字又寫得這麼小的，只有一個人。你抬頭看哈根。哈根把釦子對著光看，看得很認真，好像那個釦子很難縫。",
+      "en": "You check the two papers against each other once more. Only one person in this tower checks the window all day long, writes down what she sees, and writes it this small. You look up at Hagen. He is holding his button up to the light as if it were the hardest button in the world.",
+      "listen": "button",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "line",
+      "speaker": "hagen",
+      "expr": "gentle",
+      "text": "我沒有看到什麼喔。那張紙是墊桌腳的。",
+      "en": "I didn't see anything. That paper is just for the table leg.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "看到紙上寫的，跟親眼看到，還是兩回事。下午你抱著一疊要還給賽勒斯的書，坐在牆邊假裝在找一頁。小龍說牠也要埋伏，牠把頭鑽進窗簾裡，露出整個身體，叫你不要跟牠說話，因為牠現在是窗簾。",
+      "en": "Reading about it is one thing, and seeing it is another. In the afternoon, you sit by the wall with some books and pretend to look for a page. The dragon wants to hide, too. It puts its head inside the curtain, with all the rest of it sticking out. \"Don't talk to me,\" it says. \"I am a curtain.\"",
+      "listen": "curtain",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "羅德喝了半杯，被瑪芮叫去看她畫的一條船。杯子留在窗臺上，不再冒煙了。伊蓮放下筆，站起來，先看窗外。她看風的時候，手是從來不動的，可是今天她的左手慢慢往旁邊移，把杯子撥進了天氣板子的後面。",
+      "en": "Rhodes drinks half his tea, and then Maree calls him over to see a ship she has drawn. The cup sits on the sill, and no steam rises from it now. Elaine puts down her pen, stands up, and looks out at the sky. When she watches the wind, her hands never move. Today, though, her left hand slides the cup behind her weather board.",
+      "listen": "steam",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "她抱著板子走到小爐子旁邊，背對著大家。冷茶倒進花盆，熱水從壺裡倒出來，沒有一點水聲，因為她讓水沿著杯子的邊流下去。放茶葉，三根手指，一小撮。然後她抱著板子走回窗邊，跟剛才一樣，好像只是去烤了烤手。",
+      "en": "She carries the board to the little stove and turns her back to the room. The cold tea goes into a flowerpot. She lets the hot water run down the inside of the cup, so it doesn't make a sound. One small pinch of tea. Then she walks back to the window with her board, as if she had only gone to warm her hands.",
+      "listen": "stove",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "杯子回到原來的地方。她看了看，伸出一根手指，把缺角的那一邊轉向牆。接著她坐下來拿起筆，筆尖停在紙上，沒有寫。你也停在你那一頁，那一頁你根本沒有看進去一個字。",
+      "en": "The cup is back in its old place. She looks at it, puts out one finger, and turns the chipped side to the wall. Then she sits down and picks up her pen, but she doesn't write. You are still on the same page of your book, and you haven't read a word of it.",
+      "listen": "finger",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "羅德走回來了。他經過書架，經過葛蘭的豆子，手沿著窗臺滑過去。窗子另一邊，伊蓮的肩膀一動也不動，連眼睛也沒有往這邊轉。他的手碰到了杯子。",
+      "en": "Rhodes comes back. He passes the bookshelf and Glenn's beans, and his hand slides along the sill. Elaine's shoulders do not move at all. Then his fingers find the cup.",
+      "listen": "shoulders",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "rhodes",
+      "expr": "smile",
+      "text": "咦，這裡有茶。",
+      "en": "Oh! There's tea here.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "伊蓮的筆這時候才往下走。你坐的地方看得見那一行，她寫的是「三點半，窗臺：燙」。她寫完，把嘴角壓平，可是沒有壓好，有一邊還是翹起來的。",
+      "en": "Only now does Elaine's pen begin to move. From your place by the wall, you can read the line. \"Half past three. Sill: hot.\" She tries to press the corners of her mouth flat, but one side stays up.",
+      "listen": "corners",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "order",
+      "prompt": "你剛才看到的，沒有人說過一句話。照先後排出來",
+      "items": [
+        "伊蓮站起來看窗外，左手把杯子撥到板子後面",
+        "她背對大家，倒掉冷茶，讓熱水沿著杯邊流",
+        "她把杯子放回窗臺，缺角轉向牆",
+        "她拿起筆，筆尖停著不寫",
+        "羅德的手碰到杯子，說了那句話",
+        "她寫下「窗臺：燙」"
+      ],
+      "hint": "注意她的筆什麼時候停，什麼時候動",
+      "explanation": "她要等他說完才寫。單子上那些「燙」，都是這樣來的。",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "窗簾抖了起來。小龍也看見了，牠整張臉憋得皺成一團，嘴巴閉得緊緊的，從鼻孔裡漏出一點「是她是她是她」的聲音。你趕快抱起那疊書，連窗簾一起，把牠推出門去。",
+      "en": "The curtain begins to shake. The dragon has seen it, too. It has shut its mouth so tight that its whole face is wrinkled, but a tiny \"it's her, it's her, it's her\" is leaking out of its nose. You grab your books and push the dragon out of the door, curtain and all.",
+      "listen": "leaking",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "我知道了！我知道了！我要去跟他說！他一定會很高興！",
+      "en": "I know! I know! I'm going to tell him! He'll be so happy!",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "你抓住牠的尾巴。你說，她沒有說。她要是想讓人家知道，走過去說一聲就好了，用不著把板子擋在前面。小龍坐下來，把這句話想了半層樓梯那麼久，鼻子還是漏著氣。",
+      "en": "You catch it by the tail. \"She didn't tell anyone,\" you say. If she wanted people to know, she could just say so, and she wouldn't need to hide behind that board. The dragon sits down and thinks hard about this, still leaking air.",
+      "listen": "hide",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那我知道了要怎麼辦？它在我肚子裡一直跳。",
+      "en": "But I know it now. What do I do with it? It keeps jumping around in my tummy.",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "narration",
+      "text": "你說你也不知道，你的也在跳。你們兩個坐在樓梯上，等它跳慢一點。下面有人上來，小龍就把尾巴塞進嘴巴裡咬著，跟人家點頭。蘿絲說，尾巴還沒有煮，不可以吃。",
+      "en": "\"I don't know,\" you tell it. \"Mine is jumping, too.\" So the two of you sit on the stairs and wait for it to slow down. Whenever somebody comes up, the dragon puts its tail in its mouth and nods. \"That tail isn't cooked yet,\" says Rose.",
+      "listen": "cooked",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "傍晚，屋子裡的人都下去吃飯了，伊蓮也下去了。羅德一個人站在窗邊，兩隻手圍著那個白杯子。他看見你，往旁邊讓出一點位子，那是請你過去的意思。",
+      "en": "In the evening, everyone goes down to supper, and Elaine goes, too. Rhodes stands alone at the window with both hands around the white cup. When he sees you, he moves over a little. That is his way of asking you to come.",
+      "listen": "supper",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "這杯茶不是我倒的。我的手很乾，袖子也沒有水。……是有人放在這裡的。",
+      "en": "I didn't make this tea. My hands are dry, and there's no water on my sleeves. Someone must have put it here.",
+      "listen": "sleeves",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "你點頭。他沒有馬上問你是誰。他看著外面那條往城門去的大街，慢慢講起另外一條路。今天早上的事他大概已經忘了一半，可是這條路上的每一棵樹，他都說得出來。",
+      "en": "You nod. He doesn't ask you who it was, not yet. Instead, he looks out at the street that runs to the gate and begins to tell you about a different road. He has probably forgotten half of this morning, but he remembers every tree on that road.",
+      "listen": "different",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "tale",
+      "title": "樹底下的木桶",
+      "text": "我們村子到河邊的渡口，要走一個上午。中間有一段坡，沒有房子，也沒有井。坡上有一棵大樹，樹底下有一塊平的石頭，石頭上放著一個木桶。\n\n桶子蓋著蓋子，蓋子上有一支杓子，旁邊倒扣著三個碗。裡面是茶。很淡，有一點草的味道。誰走過去，渴了，自己舀來喝，喝完在旁邊的小水盆裡把碗洗一洗，再扣回去。桶子上沒有寫名字。渡口的人叫它「請茶」，說：「行到遮，喙焦，啉一喙。」走到這裡，嘴巴乾了，喝一口。\n\n我那時候大概八歲，要替我爸爸送鐵釘去渡口。冬天的時候，那個桶子是熱的，有人用稻草把它包起來，包得很厚。我就想，坡上沒有人住，那麼是誰？\n\n我問過我爸爸，他說不知道，他小時候就有了。我問過渡口的人，他們說，是上面村子的人吧。上面村子的人說，是下面的人吧。\n\n有一天，我特別早出門，天還黑著，我躲在草叢裡，要把那個人抓出來。我們小孩子說「抓出來」，其實就是想看一眼。我趴了好長一段時間，露水把肚子都弄溼了。\n\n後來有人上來了。一個老阿嬤，瘦瘦的，挑著兩個水桶，走十步，歇一歇，再走十步。她把舊茶倒掉，把桶子刷乾淨，把新的茶倒進去，稻草塞好，三個碗都用布擦過。做完，她自己舀了一碗，坐在石頭上喝。\n\n她喝茶的時候，看著坡下那條路。路上一個人也還沒有。我想，她等一下就要走了，等到真的有人來喝，她已經在半路上了，她看不到人家喝茶的樣子。\n\n我的腳麻了，動了一下。她轉過頭，看見草叢裡有兩隻眼睛。\n\n她沒有嚇到。她把手指放在嘴巴上，跟我「噓」了一聲。\n\n「那，後來呢？」我問羅德。\n\n「後來我就站起來，出去跟她說早。」他說，「她分我一碗。那是第一碗，最燙的。」\n\n「您有沒有告訴別人？」\n\n「她叫我噓。」羅德說。他想了一下，又說：「我今天是不是告訴你了？……不要緊。她要是還在，也一百二十歲了。」",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "他說完，把杯子裡的茶喝光，杯口缺角的那一邊朝著牆，他好像也沒有注意到。他用手帕把杯子裡面擦乾，擦了兩遍。然後他看著你，眼睛很清楚。",
+      "en": "When he finishes, he drinks the last of his tea. The chipped side of the cup is still turned to the wall, and he doesn't seem to notice. He dries the inside with his handkerchief, twice. Then he looks at you, and his eyes are very clear.",
+      "listen": "handkerchief",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "rhodes",
+      "expr": "gentle",
+      "text": "倒茶的那個人，你見過了，對不對？你一進來，先看的是杯子。",
+      "en": "You've seen the person who makes the tea, haven't you? When you came in, you looked at the cup first.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "choice",
+      "prompt": "小龍在你背後，一口咬住自己的尾巴。你怎麼回答？",
+      "options": [
+        {
+          "text": "「見過。可是那個人沒有說，我也不能說。」",
+          "next": "c08",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-tea-shh"
+            }
+          ]
+        },
+        {
+          "text": "「您要不要也倒一杯放著？那個人會看到。」",
+          "next": "c10",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-tea-pour"
+            }
+          ]
+        }
+      ]
+    },
+    "c08": {
+      "type": "narration",
+      "text": "羅德聽了，把手指放在自己的嘴巴上，跟你「噓」了一聲。他在窗臺邊站著想事情，然後走去架子上又拿了一個杯子，藍色的，用手帕擦過，倒扣在白杯子旁邊。",
+      "en": "Rhodes puts a finger to his own lips. \"Shh,\" he says. He stands by the window for a while, thinking. Then he takes another cup from the shelf, a blue one, dries it with his handkerchief, and sets it upside down beside the white one.",
+      "listen": "upside",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "從前那塊石頭上，碗都是扣著的。扣著，就是還有人要來。……這個人自己，喝過了沒有。",
+      "en": "On that stone, the bowls were always upside down. It meant that more people were coming. And I wonder if this person has had any tea at all.",
+      "next": "c12"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "羅德說好，說這個主意很好。他自己走到小爐子旁邊。水壺很重，你想去幫忙，他搖搖頭，兩隻手提著，讓熱水沿著杯子的邊流下去，沒有水聲。你看著他的手，想到那個分他第一碗茶的老阿嬤。",
+      "en": "\"Yes,\" says Rhodes. \"That is a good idea.\" He goes to the little stove by himself. The kettle is heavy, but he shakes his head when you try to help. He holds it with both hands and lets the water run down the inside of a blue cup, without a sound.",
+      "listen": "kettle",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "放這裡好了。……要是我明天忘了，請你提醒我一聲。不要說是為什麼，說「杯子」就好。",
+      "en": "Let's put it here. If I forget tomorrow, please remind me. You don't have to say why. Just say \"cup.\"",
+      "listen": "remind",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "伊蓮吃完飯上來拿她的板子。她走到窗邊，照平常先看風，看到一半，眼睛落在窗臺上，那裡有兩個杯子，一白一藍，把手朝著同一邊。她站在那裡，忘了看今天晚上會不會起風。",
+      "en": "Elaine comes up after supper to get her board. As usual, she looks at the wind first. Then her eyes drop to the sill, where two cups are standing, one white and one blue, with their handles pointing the same way. She forgets to check whether it will be windy tonight.",
+      "listen": "handles",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "妳來得正好。這裡有兩個杯子。我想了半天，一定是有一個人，再加上另外一個人。",
+      "en": "You've come at the right time. There are two cups here. I've thought about it for a long time, and it must be one person and one more person.",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "line",
+      "speaker": "elaine",
+      "expr": "gentle",
+      "text": "……嗯。",
+      "en": "Mm.",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "narration",
+      "text": "小龍的鼻子又開始漏氣了。你一把捏住牠的鼻孔，跟大家說晚安，拉著牠往樓下走。走到轉角，你聽見上面有人把水壺放回爐子上，放得很小心。",
+      "en": "The dragon's nose begins to leak again. You pinch it shut, say good night, and pull the dragon down the stairs. At the turn, you hear someone put the kettle back on the stove, very carefully.",
+      "listen": "pinch",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "branch",
+      "if": {
+        "flag": "q7-tea-shh"
+      },
+      "then": "c17",
+      "else": "c18"
+    },
+    "c17": {
+      "type": "ending",
+      "endingId": "empty-cup",
+      "title": "窗臺上多了一個倒扣的杯子",
+      "entry": "窗臺上多了一個藍杯子，倒扣著，是羅德放的。他問我茶是誰倒的，我說那個人沒有說。哈根猜蘿絲，蘿絲猜希爾薇，希爾薇猜哈根，我一開始也猜哈根。第二天早上，藍杯子翻過來了，裡面有一片茶葉。小龍的尾巴上全是自己的牙印。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        }
+      ]
+    },
+    "c18": {
+      "type": "ending",
+      "endingId": "second-cup",
+      "title": "窗臺上每天有兩杯茶",
+      "entry": "我去跟羅德說「杯子」，他說，什麼杯子？然後他走到窗邊，手碰到兩個熱的杯子，說：「咦，這裡有兩杯茶。」藍的那一杯，是他昨天自己倒的。白的那一杯是誰倒的，我知道，不過這裡不寫。小龍的尾巴上全是自己的牙印。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,417 @@
+{
+  "questId": "q7-hundred-five-beans",
+  "title": "一百零五顆豆子怎麼分",
+  "curriculum": [
+    "數 N-7-2",
+    "數 N-7-1"
+  ],
+  "grade": 7,
+  "thread": "daily",
+  "status": "published",
+  "zone": "everlight-tower",
+  "giver": "葛蘭",
+  "note": "圓桌上有一碗葛蘭數過的豆子，不能煮，也不能再放。瑪芮說種掉。兩個人為了排成幾行，吵了一個早上。",
+  "needs": [
+    "done:m7-high-chair"
+  ],
+  "cast": {
+    "glenn": "葛蘭",
+    "maree": "瑪芮",
+    "bran": "布蘭",
+    "rose": "蘿絲",
+    "dragon": "小龍"
+  },
+  "beats": [
+    {
+      "object": "round-table",
+      "at": "a01",
+      "until": "b01",
+      "objective": "四月三日，圓桌上的豆子從這頭排到那頭。上去看看他們在吵什麼"
+    },
+    {
+      "object": "bean-bed",
+      "at": "b01",
+      "until": "c01",
+      "objective": "下午到塔後面那塊空地去，把布蘭量的尺寸跟豆子對一對"
+    },
+    {
+      "object": "bean-bed",
+      "at": "c01",
+      "objective": "四月二十日，葛蘭一大早就蹲在豆子田旁邊。去看看他數到多少"
+    }
+  ],
+  "adds": [
+    {
+      "id": "bean-bed",
+      "kind": "clue",
+      "sprite": "stone",
+      "name": "塔後的空地",
+      "at": [
+        17,
+        3
+      ],
+      "talk": [
+        "一塊長長的地，靠塔的那一邊草比較矮。布蘭在四個角各插了一根樹枝，樹枝上綁著他的舊鞋帶。"
+      ],
+      "when": "before"
+    }
+  ],
+  "changes": [
+    {
+      "object": "glenn7",
+      "ending": "gaps-kept",
+      "talk": [
+        "「今天一百零三。」葛蘭說，「昨天也是一百零三。我每天早上去看一下，它們沒有動，我就可以去吃早餐了。」",
+        "「空的那兩格不要踩。」他說，「有人問，我就說，那裡是我不知道的。」"
+      ]
+    },
+    {
+      "object": "glenn7",
+      "ending": "gaps-filled",
+      "talk": [
+        "「一百零三，加二。」葛蘭把後面那兩個字說得很小聲，「後來種的那兩顆，我讓它們自己長，沒有催。」",
+        "「第二行第九格，今天出來了。」他站起來又坐下去，「我沒有挖。你可以問瑪芮。」"
+      ]
+    },
+    {
+      "object": "maree7",
+      "talk": [
+        "「繩子我收起來了，苗已經知道自己要站哪裡。」瑪芮說，「第四行歪了兩指。那是我的手歪，不要去扶。」"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "豆子的根會做肥料",
+    "kind": "wild",
+    "text": "把一棵黃豆或紅豆小心地挖起來，洗掉泥土，你會看見根上黏著一粒一粒小圓球，像豆子的豆子。那不是生病，叫做「根瘤」，裡面住著一種細菌，叫根瘤菌。植物長大需要氮，空氣裡有很多，葉子卻用不到。根瘤菌會把空氣裡的氮，變成豆子能吃的樣子，豆子就分一點糖給它們當飯錢。所以種豆子的田，可以少放一些肥料。高雄和屏東種很多紅豆和毛豆，農業改良場的人就教農夫，播種以前先把這種細菌拌在種子上。每種豆子還會挑房客，跟黃豆合得來的那一種，搬去花生的根，就住不下去。",
+    "sketch": [
+      "根瘤",
+      "根瘤菌",
+      "空氣裡的氮"
+    ],
+    "sources": [
+      "https://kmweb.moa.gov.tw/redirect_files.php?id=158180",
+      "https://kmweb.moa.gov.tw/redirect_files.php?id=161080"
+    ]
+  },
+  "startNode": "a01",
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "四月三日早上，你還沒走到塔頂，就先踩到一顆豆子。再上一階，又一顆。豆子沿著樓梯邊邊往上排，排進圓桌那間房間，爬上椅子，爬上桌子，最後一顆在葛蘭的手指底下。",
+      "en": "On the morning of April third, there's a bean on the stairs. Then another. A long straight line of beans leads up to the round table.",
+      "listen": "stairs",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "一百零五。……你剛剛踩到的是第九十八顆，有沒有扁掉？",
+      "en": "One hundred and five. You stepped on number ninety-eight. Is it flat?",
+      "listen": "flat",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "沒有扁。這碗豆子是廚房的，瑪芮自己那一罐她早就收好了。葛蘭在圓桌上數了兩個月，數過的東西他不肯拿去煮。蘿絲昨天掀開碗蓋，看見一隻小蟲在裡面散步，她說，今天不處理，她就處理。瑪芮於是說了一句話，兩個人就吵到現在。",
+      "en": "He's counted these beans for two months, and he won't let anybody cook them. Yesterday Rose found a small bug in the bowl.",
+      "listen": "bowl",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "種掉。船上的豆子發芽了，也是種掉。種，要拉線。一條線，直的。",
+      "en": "Plant them. When beans sprout on a ship, we plant them too. One line, and straight.",
+      "listen": "line",
+      "next": "t1"
+    },
+    "t1": {
+      "type": "tale",
+      "title": "排成幾行",
+      "text": "「一條線就好。」瑪芮說，「看得見頭，看得見尾，哪一顆沒有到，一眼就知道。」\n\n「妳看妳那條線。」葛蘭指著門口，「一條線，一百零五顆，排到樓梯底下去了。再排下去，要排到廣場，讓馬車壓過去。」\n\n「那是桌子太短。」\n\n「是線太長！」\n\n葛蘭把豆子一把一把收回來，照他的辦法排。他排十顆一行，數起來最快，一行一行往下排，排得很漂亮，排到第十一行，只剩下五顆。他看著那五顆，把它們往左邊推，又往右邊推。\n\n「十行，多五顆。」瑪芮說。\n\n「我知道多五顆。」\n\n「多的那五顆，要站哪裡？」\n\n葛蘭沒有回答，他把整張桌子的豆子撥亂，重來。八顆一行，多一顆。六顆一行，多三顆。四顆一行，又多一顆。每多一次，他的背就更彎一點，好像豆子是故意的。小龍在旁邊看得很開心，牠說，多出來的牠可以幫忙。\n\n「數過的，不可以吃。」葛蘭和瑪芮一起說。這是他們今天早上第一次說一樣的話。\n\n蘿絲端著一鍋湯站在門口，沒有地方放。「你們兩位，」她說，「吵了半天，有沒有人先去看看那塊地長什麼樣子？」\n\n屋子裡靜了一下。\n\n「地不就是地。」葛蘭說。\n\n「我的麵包要進爐子，我也要先看爐子多寬。」蘿絲把鍋子放在椅子上，「上次有人給我一個模子，漂亮得很，烤完了，拿不出來。」\n\n你趴在桌子邊，試著把豆子排成三顆一堆。三十五堆，剛剛好，一顆也沒有多。你又把五堆三顆的推在一起，變成十五顆，一共七大堆，也剛剛好。你把這些推過來，推過去，不管怎麼合，都是這三個數字在換位子。三，五，七。\n\n葛蘭的頭慢慢靠過來了，瑪芮的也是。\n\n「這三個，不能再拆了。」你說。\n\n「拆一下試試看。」葛蘭說。他拿走那七堆，拆了三種辦法，每一種都剩。拆到後來，他笑了，笑得很小聲，好像遇到一個很老實的人。\n\n「又是不肯分家的。」他說，「這次一來就是三個。」\n\n「那不用吵一條還是十條了。」他拿起筆，「三行，五行，七行，一顆都不多。倒過來也行，十五行、二十一行、三十五行，那就變成很多條，很短很短的。」\n\n「行跟行中間還要走人呢。」蘿絲說，「三十五行，你是要種豆子，還是要種路？」\n\n葛蘭把短的那幾種劃掉了。\n\n「三行，五行，七行。」瑪芮已經在找繩子了。",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "葛蘭在紙上寫下：三行，一行三十五顆。五行，一行二十一顆。七行，一行十五顆。他說都很好，隨便挑一種。瑪芮用指甲敲敲那張紙，說還有一件事沒有寫，地有多長，有多寬。",
+      "en": "Glenn writes three choices: three rows of thirty-five, five rows of twenty-one, or seven rows of fifteen. Maree asks how long the ground is. Nobody knows.",
+      "listen": "rows",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "塔後面那塊地，布蘭每天早上都從門口看得到。他中午就量好了，四個角插了樹枝，還把他看見的寫在一張包過煎蛋的紙上，有一個角是透明的。他說他沒有種過東西，影子倒是看了好幾個月。",
+      "en": "Bran has already measured the ground behind the tower. He wrote it down on paper that once held a fried egg. One corner is see-through.",
+      "listen": "measured",
+      "next": "p1"
+    },
+    "p1": {
+      "type": "passage",
+      "title": "塔後那塊地",
+      "text": "（布蘭寫的。有的是用尺量的，有的是我坐在門口看的，我有分開寫。）\n\n【用尺量的】\n東西長三十尺，南北寬十一尺。四邊都是石頭，不能再往外挖。我挖過了，鏟子彎了。\n土很軟，草根不多，中間沒有大石頭。最南邊有一個老鼠洞，我倒了一桶水，沒有誰出來，應該是搬家了。\n\n【坐著看的，三月二十日到四月二日，出太陽的有九天】\n早上：太陽從東邊來，前面沒有房子，整塊地都是亮的。\n中午一過：塔的影子從西邊那一頭爬進來。大家吃完午餐，影子剛好蓋住最西邊的八尺，停在那根灰樹枝旁邊。\n下午：影子再往東邊走，走得慢。東邊那一頭，一直到關塔門的鐘聲以前都是亮的。\n我在影子停的地方插了那根灰樹枝，第二天來對，差不到一個腳掌。第三天那根樹枝被鴿子站歪了，我又插直。\n所以最西邊那八尺，每天只晒到半天。\n九天都差不多。陰天的五天，看不出來。\n\n【問來的】\n豆溝村來的老先生說：「豆子跟豆子，隔一尺。一行跟一行，隔兩尺，不然人走不進去，拔草會踩到。頭一顆可以靠邊種，不用留。」\n他又說：「半天的太陽，也會長，葉子長很多，豆子結不了幾顆。」\n他還說：「一行要排成東西向，人站在南邊的路上澆水，才不會被自己拉的繩子絆倒。這是我被絆倒三次以後說的。」\n我問他一行幾顆最好。他說，看你的地啊，怎麼會來問我。\n\n【我自己想的】\n不要種在門口。排隊的人會踩，鴿子也會來。而且上次有人在門口種蔥，我每天都要跟人家解釋，那不是我種的。\n\n【給葛蘭大人】\n您問我大概幾尺，我寫的是剛好幾尺，因為您會再問一次。",
+      "questions": [
+        {
+          "id": "q7-hundred-five-beans-p1-1",
+          "level": "infer",
+          "prompt": "照老先生的說法，一行種二十一顆，這一行要多長？",
+          "choices": [
+            "十尺",
+            "二十尺",
+            "二十一尺",
+            "四十尺"
+          ],
+          "answer": 1,
+          "explanation": "二十一顆豆子排成一行，中間的空隙只有二十個。每個空隙一尺，頭一顆又可以靠邊種，所以從第一顆到最後一顆，是二十尺。"
+        },
+        {
+          "id": "q7-hundred-five-beans-p1-2",
+          "level": "infer",
+          "prompt": "地有三十尺長，可是真正適合種的，東西只有多長？",
+          "choices": [
+            "三十尺，因為早上整塊地都是亮的",
+            "八尺，因為影子每天停在灰樹枝旁邊",
+            "二十二尺，因為西邊八尺只晒得到半天太陽",
+            "十一尺，因為四邊都是石頭，挖不動"
+          ],
+          "answer": 2,
+          "explanation": "兩份資料要放在一起看：布蘭說最西邊八尺只有半天太陽，老先生說半天太陽結不了幾顆豆子。三十尺減掉八尺，剩下二十二尺。"
+        },
+        {
+          "id": "q7-hundred-five-beans-p1-3",
+          "level": "evaluate",
+          "prompt": "布蘭把「用尺量的」和「坐著看的」分開寫，還記下「陰天的五天，看不出來」。這樣寫有什麼用？",
+          "choices": [
+            "表示他只相信尺，不相信自己的眼睛",
+            "讓讀的人覺得他工作很辛苦，應該休息",
+            "把紙寫滿，葛蘭大人才不會再多問一次",
+            "讀的人知道哪些很準，哪些只看了幾天"
+          ],
+          "answer": 3,
+          "explanation": "尺寸量一次就準了，影子卻是看了九天得到的，換一個月分可能就不一樣。分開寫，用的人才知道哪一句可以放心，哪一句要再看看。"
+        }
+      ],
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "瑪芮拿出繩子，兩頭各綁一根木釘。葛蘭抱著那碗豆子，抱得很緊。三種排法都寫在紙上，每一種都一顆不多，一顆不少。他們兩個都不說話了，一起看著你，等你說第一根木釘要釘在哪裡。",
+      "en": "Maree has the rope. Glenn holds the bowl tight. All three ways use every bean. They both look at you and wait.",
+      "listen": "rope",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "choice",
+      "prompt": "一行跟一行隔兩尺，豆子跟豆子隔一尺，西邊八尺不要用。要排幾行？",
+      "options": [
+        {
+          "text": "三行，一行三十五顆。",
+          "next": "b04a"
+        },
+        {
+          "text": "五行，一行二十一顆。",
+          "next": "b05"
+        },
+        {
+          "text": "七行，一行十五顆。",
+          "next": "b04b"
+        }
+      ]
+    },
+    "b04a": {
+      "type": "narration",
+      "text": "三行的線，瑪芮拉到二十二尺，才放了二十三顆，灰樹枝就到了。後面還有十二顆，葛蘭捧在手上。她再往西邊拉，拉過三十尺，釘子碰到石頭，叮的一聲，還是有四顆沒有地方去。她把繩子捲回來。",
+      "en": "Three rows are too long. The rope passes the gray stick and hits the stone, and four beans in each row still have no place.",
+      "listen": "stone",
+      "next": "b03"
+    },
+    "b04b": {
+      "type": "narration",
+      "text": "七行很短，十四尺就夠了，葛蘭很滿意。瑪芮從南邊開始釘，每一行往北兩尺，釘到第六行，用掉十尺。第七行要踩出去一尺，外面是石頭。葛蘭說，那一行可以種瘦一點的嗎？",
+      "en": "Seven rows are short, and Glenn likes them. But the ground is only eleven feet wide. The seventh row would have to grow on stone.",
+      "listen": "seventh",
+      "next": "b03"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "五行。瑪芮把繩子拉直，二十尺，離灰樹枝還有兩尺。她往北邊一行一行釘，釘完第五行，才用了八尺，旁邊剛好留一條路給葛蘭走。葛蘭在路上走過去，又走回來，說這條路，也剛剛好。",
+      "en": "Five rows. Each one is twenty feet long, and there's even a path left for Glenn. He walks up and down. He says the path is just right too.",
+      "listen": "path",
+      "next": "t2"
+    },
+    "t2": {
+      "type": "tale",
+      "title": "蓋上去就數不到了",
+      "text": "洞是小龍挖的，用一根爪子，一戳一個，深淺都一樣。牠說牠早就該來種田了。\n\n葛蘭蹲在第一個洞前面，把第一顆豆子放進去。豆子在洞底，白白的，看得很清楚。瑪芮在另一頭等他把土撥上去。\n\n他沒有撥。\n\n「怎麼了？」瑪芮問。\n\n「我在想。」葛蘭說。\n\n他想了很久，想到蘿絲從廚房窗戶探頭出來看了兩次。你蹲到他旁邊去。他的手指停在土堆邊緣，指甲縫裡還有上午的豆皮。\n\n「蓋上去，」他說，「就數不到了。」\n\n小龍本來要笑，看見你的臉，把嘴巴合起來了。\n\n「我管穀倉，每一粒都在我的簿子上。」葛蘭說，「簿子上有，倉裡就有。可是我寫一百零五，明天，它是不是還是一百零五？泥土裡面我看不見。說不定今天晚上來一隻老鼠，說不定有一顆是壞的，自己不知道。我就要在簿子上寫一個，我不知道的數字。」\n\n瑪芮沿著繩子走過來。她走在路上，沒有踩到土。\n\n「我的船出海，」她說，「出了港，也看不見了。我寫，出去八條。回來以前，每天那一格都是空的。」\n\n「那妳怎麼睡得著？」\n\n「剛開始睡不著。」瑪芮說，「後來，我在碼頭插竹竿。一條船，一根。船看不見，竹竿看得見。」\n\n葛蘭抬起頭。\n\n他站起來，走得很快，走進塔裡。出來的時候，懷裡抱著一大把東西：柴房的細樹枝，抄寫房用禿了的筆，蘿絲的三根竹籤，還有一支湯匙。他一顆一顆種，種一顆，蓋土，旁邊插一根。二十一根一行，插得比閱兵還直。種到第五行最後一顆，樹枝用完了，他把那支湯匙插了上去，匙面朝著塔門，太陽一照，會閃一下。\n\n「一百零五根。」他拍拍手上的土，數了第二次，「一百零五根。」\n\n「那是樹枝。」瑪芮說。\n\n「我知道那是樹枝。」葛蘭說。他打開簿子，寫了四月三日，寫了「種」，數字那一格，他把筆拿起來又放下，最後寫的是：「樹枝一百零五。豆子，等。」",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "天黑以前，布蘭替他們提了兩桶水。瑪芮走了，又走回來，把第四行的繩子重新拉緊，看了看，說算了。葛蘭問她哪裡不對，她說沒有。蘿絲把那個空碗收走，洗乾淨，拿去裝晚餐的豆子湯。",
+      "en": "Before dark, Bran brings two buckets of water. Rose washes the empty bowl. That night she uses it for bean soup.",
+      "listen": "buckets",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "四月二十日早上，葛蘭蹲在田邊，膝蓋上攤著一本小簿子。細細的苗站了五排，有的還頂著半片豆殼，像忘了脫帽子。瑪芮也在，她蹲在另一頭，看的是線直不直。他們兩個好像都比你早到很多。",
+      "en": "On April twentieth, Glenn is squatting beside five rows of small green plants. Maree is at the other end, checking the line.",
+      "listen": "squatting",
+      "next": "p2"
+    },
+    "p2": {
+      "type": "passage",
+      "title": "葛蘭的數芽簿",
+      "text": "（括號裡的是瑪芮寫的。）\n\n四月四日　〇。昨天種的。樹枝一百零五根，沒有少。\n四月五日　〇。老先生說，要六天到十天。我請他再說一次，他說，六天到十天。\n四月六日　〇。下雨。樹枝一百零五。湯匙裡面有水，我倒掉了。\n四月七日　〇。\n（天天寫〇，墨水不用錢？空著就好了。）\n四月八日　〇。要錢。空著，人家會以為我沒有去看。\n四月九日　〇。今天早上去看了四次。\n四月十日　〇。第二行第九格，我挖開一點點看。白白的，好像裂了。蓋回去了。\n（不准挖。）\n四月十一日　〇。沒有挖。\n四月十二日　三。第一行兩顆，第三行一顆。三！\n（我在樓上聽到了。全城都聽到了。）\n四月十三日　四十一。數到一半，小龍跟我說早安，我重數。\n四月十四日　八十八。它們是晚上出來的。我晚上來看，它們又不動。\n四月十五日　九十七。今天有人來問麥價，我請他等我數完。他等了，後來也一起數。\n四月十六日　一百零一。有一棵頂著豆殼，出不來，我想幫它拿掉。沒有拿。\n（很好。）\n四月十七日　一百零三。第四行好像有一點歪。\n（是我的線歪。不用改。）\n四月十八日　一百零三。拔了十一根草。草沒有種，也沒有人數，長得最快。\n四月十九日　一百零三。兩天沒有多，我想不會再多了。湯匙那一格是空的，第二行第九格是空的。別的都有。\n（你昨天跟布蘭說，那兩顆是壞的。你怎麼知道？）\n四月二十日　一百零三。\n我不知道。湯匙那一格沒有人動過。第二行第九格，我動過。\n（空一行，字很小。）\n我從前寫「短少二」，下面就要寫是誰的錯。今天這一格，我想了一個早上，還沒有寫。\n（那就先寫二。）",
+      "questions": [
+        {
+          "id": "q7-hundred-five-beans-p2-1",
+          "level": "infer",
+          "prompt": "葛蘭寫「第二行第九格，我動過」。他心裡大概在想什麼？",
+          "choices": [
+            "那一顆沒有發芽，可能跟他挖開看有關係",
+            "那一顆是他自己偷吃的，所以不敢承認",
+            "那一顆的樹枝被他拔掉，才會數錯一根",
+            "那一顆是瑪芮種的，跟他沒有關係"
+          ],
+          "answer": 0,
+          "explanation": "四月十日他把那一格挖開過，瑪芮馬上寫「不准挖」。後來正好是那一格沒有出來。他沒有直接說，只寫「我動過」，還加上從前要寫「是誰的錯」。"
+        },
+        {
+          "id": "q7-hundred-five-beans-p2-2",
+          "level": "infer",
+          "prompt": "兩個空格的原因，照這本簿子，現在可以怎麼說？",
+          "choices": [
+            "兩顆都是壞豆子，放了兩個月，早就被蟲咬了",
+            "兩顆都怪葛蘭，他一天去看了四次",
+            "一顆可能被挖壞，另一顆不知道為什麼",
+            "一顆沒有晒到太陽，另一顆被老鼠搬走"
+          ],
+          "answer": 2,
+          "explanation": "第二行第九格被挖開過，有可能受傷，也不能說一定是。湯匙那一格沒有人動過，沒有線索，所以葛蘭才會寫「我不知道」。"
+        },
+        {
+          "id": "q7-hundred-five-beans-p2-3",
+          "level": "interpret",
+          "prompt": "把瑪芮寫的幾句從頭看到尾，她的語氣有什麼變化？",
+          "choices": [
+            "從開玩笑，變成對種豆子完全沒有興趣",
+            "從罵他浪費墨水，變成要他把錯的人寫出來",
+            "從很客氣，變成愈來愈生氣，最後不想理他",
+            "從嫌他、管他，變成承認自己的錯，陪他等"
+          ],
+          "answer": 3,
+          "explanation": "開始是嫌他浪費墨水，再來是「不准挖」。到了十七日，她說歪的是自己的線。最後她沒有催葛蘭交代是誰的錯，只說「那就先寫二」。"
+        },
+        {
+          "id": "q7-hundred-five-beans-p2-4",
+          "level": "evaluate",
+          "prompt": "如果只看「四月十九日，一百零三」這幾個字，會漏掉什麼最重要的事？",
+          "choices": [
+            "那一天的天氣，還有誰來問過麥價",
+            "少了的是哪兩格，那兩格發生過什麼",
+            "葛蘭一天要去豆子田看幾次才放心",
+            "一百零五根樹枝，後來有沒有收起來"
+          ],
+          "answer": 1,
+          "explanation": "一百零三只說了有幾棵。要知道空的是哪兩格，再往前翻到四月十日，才看得出其中一格被挖開過。只有數字，這件事就不見了。"
+        }
+      ],
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "你把手伸進口袋，裡面有一顆豆子，是二月的時候瑪芮從她自己的罐子裡拿給你的。你拿出來，說這顆可以補一格。葛蘭馬上算，一百零四，八行，一行十三，也排得起來。瑪芮把他的手推回去。",
+      "en": "You have one bean in your pocket. Maree gave it to you in February. You could fill one empty place with it, you say.",
+      "listen": "pocket",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "那一顆不是拿來補的。你收好。",
+      "en": "That one isn't for filling holes. Keep it.",
+      "listen": "keep",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "你把豆子收回口袋。葛蘭站起來，膝蓋響了一聲，他沿著小路走到湯匙那裡，又走到第二行第九格，站在那裡看。他說廚房還有沒數過的豆子，要補兩顆很容易。可是一補，以後就看不出這裡空過了。",
+      "en": "Glenn says there are more beans in the kitchen. Two new ones would be easy. But then nobody could see that these places were ever empty.",
+      "listen": "empty",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "補了，好看。不補，是真的。……你說呢？兩個我都睡得著，我試過了。",
+      "en": "If we fill them, it looks better. If we don't, it's true. What do you think?",
+      "listen": "true",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "choice",
+      "prompt": "瑪芮把繩子捲在手上，也在等你說。",
+      "options": [
+        {
+          "text": "空著吧，湯匙和樹枝都留在那裡。",
+          "next": "d01a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-beans-kept"
+            }
+          ]
+        },
+        {
+          "text": "補兩顆，簿子上另外記一筆。",
+          "next": "d01b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-beans-filled"
+            }
+          ]
+        }
+      ]
+    },
+    "d01a": {
+      "type": "narration",
+      "text": "葛蘭把湯匙扶正。他在簿子上寫了一百零三，隔了一點點，又寫了空二。吃晚餐的時候，他跟每個人說豆子的事。羅德問，空的那兩格後來呢？他說，不知道。說完，他給自己多盛了一碗。",
+      "en": "Glenn writes one hundred and three, and next to it, two empty. At supper he tells everyone. What about the empty ones, Rhodes asks. I don't know, says Glenn.",
+      "listen": "supper",
+      "next": "e01"
+    },
+    "d01b": {
+      "type": "narration",
+      "text": "葛蘭去廚房拿了兩顆，沒有數碗裡剩幾顆，自己說出來的時候，還很得意。他把豆子放進洞裡，蓋土，拍一拍，簿子上寫一百零三，後面加了二。瑪芮要他發誓不挖。他把右手舉起來，左手還拿著小鏟子。",
+      "en": "Glenn takes two beans from the kitchen. He covers them, and writes one hundred and three, plus two. Maree makes him promise not to dig.",
+      "listen": "promise",
+      "next": "e02"
+    },
+    "e01": {
+      "type": "ending",
+      "endingId": "gaps-kept",
+      "title": "兩個空格留在田裡",
+      "entry": "一百零五拆到底是三、五、七。三種排法都不多不少，量了地、看了影子，只有五行、一行二十一顆站得下。葛蘭種完，用樹枝和湯匙替豆子占位子。十七天後出來一百零三棵。空著的兩格，一格他挖過，一格沒有人知道。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        }
+      ]
+    },
+    "e02": {
+      "type": "ending",
+      "endingId": "gaps-filled",
+      "title": "葛蘭補種了兩顆",
+      "entry": "葛蘭補了兩顆，簿子上另外記，寫成一百零三，加二。一百零五拆到底是三、五、七，塔後那塊地，只有五行、一行二十一顆站得下。蓋了土就數不到豆子，他先數樹枝，數到第十七天。沒有出來的兩格，有一格他挖開看過。瑪芮要他發誓不再挖。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,250 @@
+{
+  "questId": "q7-thirty-titles",
+  "title": "諾拉替書想了三十個名字",
+  "curriculum": [
+    "國 Bd-IV-2",
+    "英 Ae-IV-8"
+  ],
+  "grade": 7,
+  "thread": "daily",
+  "status": "published",
+  "zone": "everlight-tower",
+  "giver": "諾拉",
+  "note": "諾拉嫌《王國編年史補遺》難聽。她一個晚上想了三十個新書名，每一個都非常有自信。",
+  "needs": [
+    "done:m7-house-to-house"
+  ],
+  "cast": {
+    "apprentice": "諾拉",
+    "boy": "小布",
+    "clerk": "燭匠",
+    "bran": "布蘭",
+    "miner-hammo": "哈莫",
+    "dragon": "小龍"
+  },
+  "beats": [
+    {
+      "object": "nora7",
+      "at": "a01",
+      "until": "b01",
+      "objective": "五月二十九日下午，諾拉眼睛下面黑黑的，手上拿著一張很長的紙。去聽聽看"
+    },
+    {
+      "object": "candle-shop7",
+      "at": "b01",
+      "objective": "傍晚買蠟燭的人最多。到燭火商鋪的櫃臺前，把書名一個一個念給他們聽"
+    }
+  ],
+  "changes": [
+    {
+      "object": "nora7",
+      "talk": [
+        "「第三十一個我也有想。」諾拉說，「你不要這樣看我，我沒有要念。」",
+        "「鉛筆寫的還在。」她翻開登記簿給你看，《王國編年史補遺》，字淡淡的，旁邊有一塊乾麵包，「不急。它又不會跑。」"
+      ]
+    },
+    {
+      "object": "candle-shop7",
+      "talk": [
+        "招牌每天早上淡一點。爸爸經過的時候，會停下來念一遍，念完再去吹燈。櫃臺底下有人在笑，是燭匠，她又把那張紙拿出來看了。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "六十幾個字的書名",
+    "kind": "word",
+    "text": "諾拉那個要換氣的書名，真的有書比得過。三百多年前，一七一九年，倫敦出了一本小說，講一個人漂流到荒島上，一個人住了二十八年。現在大家叫它《魯賓遜漂流記》，可是第一版的書名，從他叫什麼、住哪裡、當水手，寫到船怎麼沉、別人都死了、他怎麼上岸、最後海盜怎麼救他走，全部寫在封面上，最後還加一句「他自己寫的」。英文一共六十幾個字，書還沒翻開，結局就知道了。那時候的書，很多都這樣寫，封面就是廣告。你下次去圖書館，可以找一本你看過的書，照這個辦法，替它取一個念完要換氣的書名。",
+    "sketch": [
+      "1719年",
+      "荒島二十八年",
+      "他自己寫的"
+    ],
+    "sources": [
+      "https://catalog.hathitrust.org/Record/001368944",
+      "https://collections.library.yale.edu/catalog/2034440"
+    ]
+  },
+  "startNode": "a01",
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "五月二十九日下午，抄寫房的門開著，諾拉坐在桌子後面，頭髮上插了兩枝筆，眼睛下面黑黑的。登記簿攤在她面前，她用兩根手指頭捏著那一頁，好像上面有一隻蟲。",
+      "en": "On the afternoon of May twenty-ninth, Nora looks as if she hasn't slept. She's holding one page with two fingers, as if there's a bug on it.",
+      "listen": "fingers",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "《王國編年史補遺》。我昨天念給我的枕頭聽，枕頭都睡著了。",
+      "en": "I read the title to my pillow last night. Even the pillow fell asleep.",
+      "listen": "pillow",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "你說那只是先用的，鉛筆寫的。諾拉說她知道，可是她一個晚上翻來翻去，愈想愈覺得可惜，後來她就爬起來，點了蠟燭。她從桌子底下拉出一張紙，拉了一段，又一段，紙一直拉到門口。",
+      "en": "It's only for now, you tell her. She knows. But she got up in the middle of the night and lit a candle. She pulls out a paper, and it goes all the way to the door.",
+      "listen": "middle",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "三十個！每一個都比原來的好。你坐好，要扶著桌子。",
+      "en": "Thirty of them! Every one is better than the old one. Sit down and hold on to the table.",
+      "listen": "better",
+      "next": "t1"
+    },
+    "t1": {
+      "type": "tale",
+      "title": "要扶著桌子",
+      "text": "「第一個，」諾拉清清喉嚨，「《王國很厲害》。」\n\n她等著。小龍拍手，牠什麼都拍手。\n\n「裡面寫的，不是很多地方都不太厲害嗎？」你說。\n\n「所以有第二個。」諾拉很快地說，「《王國其實沒有那麼厲害》。」\n\n第三個跟第四個都有椅子。第五個只有一個字，《白》，她說這樣很有氣氛。小布剛好來還書，探頭進來說，封面寫一個白，人家會以為裡面沒有字，買回去寫作業。第六個就變成《白白白白白》，她說這樣就不會弄錯了。\n\n第七個是《補頁人大冒險》，你馬上說不要。小龍說好聽，可是少了一點什麼，牠請諾拉停一下，把筆借給牠。於是第八個是《補頁人和一條很帥的龍》，第九個是《龍》，第十個是《一條很帥的龍，還有別人》。\n\n「我那時候大概是半夜，」諾拉說，「牠睡在旁邊，我以為我在作夢，手自己就寫了。」\n\n念到十四，她開始用海語，她說海語的書名比較有派頭。\n\n“The Very Big Book.”\n\n「很大的書。」你翻出來，「有多大？」\n\n她把手張開比了一下，比完自己也覺得不對，就念下一個。\n\n“The Very, Very Big and Very True Book of Everything, Volume One.”\n\n「什麼都有的書，而且都是真的，還只是第一冊。」你說，「那第二冊要寫什麼？」\n\n諾拉用筆尾巴搔搔頭。她往下找，找到第二十二個，眼睛亮了，站起來，把椅子推開，叫你們退後一點，她需要空氣。她吸了一口氣，開始念。念到塔主，還很穩。念到第二盞燈，臉紅了。念到麵包，聲音變得又細又尖，像從鎖孔裡擠出來的。小布在旁邊替她數數，數到二十三，她的手在空中亂抓，抓到桌角，最後三個字是用嘴型說的，沒有聲音。\n\n「……呼。」諾拉趴在桌上，「怎麼樣？」\n\n「我忘記前面在說什麼了。」小布說。",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "她把紙推給你，叫你選。你從第一個看到第三十個，再看回來，每一個都有人喜歡，每一個都少了什麼，你又說不出來少了什麼。小布說很簡單啊，去念給沒有看過書的人聽，問他，裡面在講什麼。",
+      "en": "She asks you to choose. You read all thirty twice. Try them on somebody who has never seen the book, says Bu. Ask him what he thinks is inside.",
+      "listen": "inside",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "傍晚的燭火商鋪擠滿了人。燭匠聽完你們要做什麼，慢慢把櫃臺清出一塊，說只要大家先付錢再笑，她沒有意見。諾拉站在矮凳上念，小布問，你記。哈莫不識字，他說剛好，他不會被字騙。",
+      "en": "That evening the candle shop is full. Nora stands on a stool and reads. Bu asks the questions, and you write the answers down.",
+      "listen": "stool",
+      "next": "p1"
+    },
+    "p1": {
+      "type": "passage",
+      "title": "三十個書名，和櫃臺前面的人",
+      "text": "（諾拉想的，你記的。一個一個問：「你覺得裡面在講什麼？」三十個都念了，這裡抄其中幾個。）\n\n【一】《王國很厲害》\n買蠟燭的太太：「國王自己寫的吧。」\n\n【五】《白》\n賣線的：「教人洗衣服的。」\n\n【九】《龍》\n排隊的小孩：「有很多龍，會打架。」他後來一直問，書在哪裡買。\n（小龍：「你看！」）\n\n【十二】《你絕對想不到的事》\n修屋頂的：「我想得到。」他想了很久，「是不是羊？」\n\n【十四】“The Very Big Book”\n海民船工：“A book about boxes?”（一本講箱子的書？）\n\n【十九】《葛蘭數過了》\n哈莫：「帳本。」\n\n【二十二】《五位塔主在同一個晚上做了一個決定所以有一個鎮不見了後來有一盞燈兩盞燈很多盞燈一塊麵包一個補頁人和一條龍走了很遠的路去問人家還記不記得而且大家都有寫錯字》\n布蘭：「都在講了啊。那我就不用看了。」\n燭匠：「再念一次？」（諾拉說不要。）\n\n【二十三】《短的》\n哈莫：「這個好，念完了。」他等了一下，「就這樣？」\n\n【二十四】《錯字很多，請見諒》\n佩里，路過：「是我寫的嗎？對不起！」\n\n【二十五】《哭哭笑笑》\n賣線的：「誰在哭？為什麼笑？」諾拉說裡面有寫。賣線的說：「那你要告訴我啊。」\n\n【二十六】《燈、麵包、一碗湯》\n買蠟燭的太太：「食譜。」她想要一本。\n\n【三十】\n《我們有去問》\n這一個諾拉念得很小聲，念得很快。\n買蠟燭的太太：「問誰？」\n諾拉說：「沒有啦，這個不算，下一位。」可是後面已經沒有了。\n\n【最後，哈莫叫我們把原來那個也念一次】\n《王國編年史補遺》\n哈莫：「補什麼？」\n小布：「補遺，就是補上漏掉的。」\n哈莫：「喔。那就是從前那一本寫漏了，有人回去補。……好難聽。」\n他想了想，又說：「可是只有這一個，我猜對了，是不是？」",
+      "questions": [
+        {
+          "id": "q7-thirty-titles-p1-1",
+          "level": "infer",
+          "prompt": "《燈、麵包、一碗湯》裡，每一樣書裡都真的有。為什麼聽的人還是猜錯？",
+          "choices": [
+            "因為買蠟燭的太太肚子餓了，只聽見吃的東西",
+            "因為書裡的燈和麵包都很少，不應該寫在封面上",
+            "因為書名太短，字數不夠的書名都會讓人猜錯",
+            "因為只列出幾樣東西，沒有說這些東西發生了什麼"
+          ],
+          "answer": 3,
+          "explanation": "太太聽到燈、麵包、湯，就想到食譜，她沒有聽錯。書名裡的東西是真的，卻看不出它們跟漏掉的那些事有什麼關係，讀的人只好自己猜。"
+        },
+        {
+          "id": "q7-thirty-titles-p1-2",
+          "level": "interpret",
+          "prompt": "布蘭聽完第二十二個，說「那我就不用看了」。這對書名來說是好事嗎？",
+          "choices": [
+            "是好事，因為他聽懂了，書就已經有用了",
+            "不太好，全部都說完，就沒有人想翻開了",
+            "不太好，因為布蘭本來就不喜歡看書",
+            "是好事，因為書名愈長，讀的人就愈多"
+          ],
+          "answer": 1,
+          "explanation": "第二十二個把整本書都塞進書名裡，布蘭覺得自己已經知道了。燭匠則是一次聽不完。講得太多跟講得太少，兩邊都不容易讓人把書翻開。"
+        },
+        {
+          "id": "q7-thirty-titles-p1-3",
+          "level": "evaluate",
+          "prompt": "照這天晚上的結果，下面哪一句對《王國編年史補遺》最公平？",
+          "choices": [
+            "說得出裡面在做什麼，可是不好聽，也要人家解釋",
+            "它最好聽，所以三十個新的都比不上它",
+            "只有哈莫喜歡它，因為他剛好不識字",
+            "它跟《葛蘭數過了》一樣，都會讓人以為是食譜"
+          ],
+          "answer": 0,
+          "explanation": "哈莫問了「補什麼」，聽過解釋就猜對了，這是別的書名做不到的。可是他也馬上說「好難聽」。好處和壞處都要算進去，不能只挑一邊。"
+        },
+        {
+          "id": "q7-thirty-titles-p1-4",
+          "level": "interpret",
+          "prompt": "念第三十個的時候，諾拉「很小聲」、「很快」，還說這個不算。寫的人記下這些，讓讀的人看出什麼？",
+          "choices": [
+            "看得出她念到最後，嗓子已經沒有力氣了",
+            "看得出她覺得這一個是裡面最好笑的",
+            "看得出這一個她是認真想的，怕人家笑",
+            "看得出這一個是別人寫的，她只是照念"
+          ],
+          "answer": 2,
+          "explanation": "別的書名她都念得很大聲，念到沒有氣也要念完，人家笑，她也不怕。只有這一個小小聲，有人問，她馬上說不算。真的在意的那一個，反而不敢讓人家聽清楚。"
+        }
+      ],
+      "next": "b01t"
+    },
+    "b01t": {
+      "type": "tale",
+      "title": "每個人都會想書名",
+      "text": "念到後來，櫃臺前面沒有人在買蠟燭了。\n\n「我也會。」賣線的說，「這種我也會。《賣線的從來沒有少給一寸》。」\n\n「那是你的招牌，不是書名。」\n\n「書裡有沒有寫到我？」\n\n有。你去問四十一家的時候，有一張就是他說的，寫他們那天有東西吃。他聽了很高興，說那這本書應該叫《有一張是我說的》。\n\n「那應該叫《麵包》。」後面有人喊。「叫《排隊》。」「叫《腳痠》。」買蠟燭的太太說，她家隔壁的牆拆了三塊磚，有沒有寫？有寫？那要叫《牆》。每個人都把自己家的那一件事喊出來，喊得比諾拉的還大聲。小布拿著筆，不知道要先記誰的。\n\n哈莫等大家喊完了，才把帽子轉了半圈。\n\n「你們講的，都是你們自己的那一頁。」他說。\n\n「不然呢？」賣線的說，「別人的那一頁，我又不知道。」\n\n「我也不知道。」哈莫說，「我就是說，你們每個人都取一個，取出來都不一樣。那個女孩她一個人要取一個，叫大家都覺得，裡面有我。」他想了想，把帽子戴回去，「還要好聽。這個比挖井難。」\n\n諾拉站在矮凳上，手裡的紙垂到地上。她本來已經要念下一個了。\n\n「那怎麼辦？」小布問她。\n\n「不知道。」諾拉說。她說完，自己好像也有一點意外。她昨天晚上寫到第三十個，每一個都覺得，就是這個了。\n\n「先用難聽的嘛。」燭匠在後面數銅幣，頭也沒有抬，「我這間店，開門第一天叫『店』。用了四年。」",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "諾拉從矮凳上下來，把那張紙攤在櫃臺上，拿起筆，從第一個開始劃，《王國很厲害》，一條線。劃到《龍》，小龍用兩隻爪子蓋住，她只好從爪子縫裡劃過去，劃得彎彎的。",
+      "en": "Nora gets down from the stool and starts crossing them out, one by one. When she reaches Dragon, two claws cover the word. She draws the line between them.",
+      "listen": "crossing",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "miner-hammo",
+      "text": "諾拉，為什麼要換？名字難聽的多得很。我叫哈莫，我也用了七十四年。",
+      "en": "Why do you want to change it, Nora? Plenty of names sound bad. I'm called Hammo, and I've used it for seventy-four years.",
+      "listen": "change",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "因為我抄過裡面的字啊。……抄過的人，會希望有人翻開。",
+      "en": "Because I copied the words inside. When you have copied something, you want somebody to open it.",
+      "listen": "copied",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "店裡的人都不笑了，也沒有人知道要說什麼。哈莫把帽子拿下來搔搔頭，問她，裡面真的有講到湯嗎？諾拉說有。他說，那妳寫好了，念給我聽。後面有一個人說也要聽，又有一個人說，那要自己帶椅子嗎？",
+      "en": "The shop goes quiet. Is there really soup in it, asks Hammo. There is, says Nora. Then read it to me when it's done. Me too, somebody says. Do we bring our own chairs?",
+      "listen": "quiet",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "小布拿粉筆在櫃臺的側面畫線，一個人一條，問他們要坐前面還是後面。畫到第十九條，燭匠出來看，問誰准你們畫我的櫃臺？問完，她說，我要坐前面。書還沒有寫完，也還沒有一個大家都說好的名字。",
+      "en": "Bu draws a line on the counter for everyone who wants to come. He's at nineteen when the candle maker comes to look. Who said you could draw on my counter? Put me in the front.",
+      "listen": "counter",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "打烊以前，諾拉把劃掉三十行的紙摺了又摺，摺成巴掌大，塞進櫃臺底下的縫裡。她說放在這裡最好，哪天有人不高興，可以借他看。燭匠說一次一個銅幣。小龍問，那條很帥的龍可不可以留？",
+      "en": "Nora folds the paper until it's as small as her hand, and pushes it under the counter. When somebody is sad, they can borrow it. One copper each, says the candle maker.",
+      "listen": "borrow",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "不可以。……好啦，那個「很帥」，我借放在裡面，先不要劃。",
+      "en": "No. Oh, all right. I'll leave the handsome part. I won't cross that one out yet.",
+      "listen": "handsome",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "ending",
+      "endingId": "thirty-under-counter",
+      "title": "櫃臺底下的三十行",
+      "entry": "諾拉一個晚上想了三十個書名，最長的那個她念到沒有聲音。我們念給買蠟燭的人聽，有人猜是食譜，有人猜是講箱子的。只有原來那個難聽的，哈莫猜對了。三十個都劃掉了，鉛筆寫的還在。有十九個人說，寫好要來聽。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        }
+      ]
+    }
+  }
+}
