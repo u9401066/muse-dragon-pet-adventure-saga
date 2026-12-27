@@ -1,0 +1,28 @@
+{
+ "zone": "greyford",
+ "stages": [
+  {"share": 0, "text": "水桶停在半空中，門上的字還沒有乾。走過麵包店，聞得到熱熱的麵包，看不到人。", "see": ["麵包還在冒煙", "旗桿上綁滿了布條", "門上的字從底下寫到最上面", "小龍把腳步放得很輕"]},
+  {"share": 0.34, "text": "巷子裡只有你們的腳步聲。小龍每經過一扇門，就停下來，把上面的字看完了，才肯往前走。", "see": ["一隻喜鵲停在枯樹頂上", "麵包店門口放著巴特的鍋子", "船底的洞補好了", "門前多了一塊可以蹲著看字的木板"]},
+  {"share": 0.67, "text": "跟你們來的人，各自走到自己認得的門前面。有人蹲著擦門檻。巴特沒有喊開飯，他把火轉小，等著。", "see": ["枯樹上多了幾根細樹枝", "石頭縫裡有一朵蒲公英", "藍色門前面的草剪短了", "有人把舊簿子一本一本扶正"]},
+  {"share": 1, "text": "天亮了，有風。晒衣繩動了一下。有人在屋子裡打破一個碗，喊了一聲，隔壁馬上有人問：「怎麼了？」", "see": ["好幾根煙囪在冒煙", "兩隻喜鵲在搭窩", "蒲公英的絨毛飛過河", "磨坊門口放著半袋新麵粉", "水窪旁邊有一圈爪印"]}
+ ],
+ "traces": [
+  {"id": "tr-drawn-mouse", "from": "done:ch-g7-bread-still-hot", "kind": "prop", "sprite": "detail-look-book", "name": "給老鼠的麵包屑", "at": [12, 17], "size": [1, 1], "on": "bakery-door-book", "talk": ["小龍找到木板背面那隻畫出來的老鼠，在底下放了一塊麵包屑。隔一會兒，牠就跑回來看老鼠吃了沒有。"], "art": "crumb-mouse：木板底下放一小塊麵包屑，木板上畫著一隻小老鼠（1×1 格）"},
+  {"id": "tr-kneel-board", "from": "done:m7-read-doors", "kind": "prop", "sprite": "detail-stable-planks", "name": "門前的矮木板", "at": [4, 15], "size": [1, 1], "on": "smith-house", "talk": ["門前的地上放了一塊矮木板，蹲著讀最底下那幾行字，膝蓋才不會溼。木板旁邊有一圈放過提燈的印子。"], "art": "kneel-board：門前地上一塊矮木板，旁邊一圈提燈放過的圓印（1×1 格）"},
+  {"id": "tr-dry-ladle", "from": "done:m7-beds-and-boats", "kind": "prop", "sprite": "detail-ladle-board", "name": "船尾的木瓢", "at": [9, 29], "size": [1, 1], "on": "quay-boat", "talk": ["埃德在船尾放了一個木瓢，萬一又漏水，可以把水舀出去。他每隔一會兒就伸手去摸，木瓢一直是乾的。"], "art": null},
+  {"id": "tr-black-rag", "from": "done:m7-lamp-log", "kind": "prop", "sprite": "detail-river-cloth", "name": "擦燈的抹布", "at": [6, 2], "size": [1, 1], "room": "lamp-room7", "on": "lamp-code", "talk": ["尼可把大燈的玻璃擦了三遍，抹布黑得看不出原來的顏色。掛抹布的釘子早就在牆上了，高度剛好是他的手。"], "art": null},
+  {"id": "tr-letter-to-anse", "from": "done:m7-five-doors", "kind": "prop", "sprite": "detail-note-stack", "name": "還沒寫的信", "at": [5, 2], "size": [1, 1], "room": "roll-room", "on": "roll-desk", "talk": ["桌上留了一張信紙，好讓你寫信給安塞。小龍先在角落畫了三隻羊，第三隻只有一半，因為紙不夠了。"], "art": "paper-pinned：一張邊角捲起的羊皮紙，用木釘釘住；紙上只畫墨線，不寫字（1×1 格）"},
+  {"id": "tr-dusted-shelf", "from": "done:m7-river-register", "kind": "prop", "sprite": "detail-wash-basin", "name": "架子邊的水盆", "at": [2, 2], "size": [1, 1], "room": "roll-room", "on": "roll-shelf", "talk": ["有人把整排簿子一本一本擦過，又照原來的順序放回去。盆裡的水灰灰的，抹布擰乾了，掛在盆邊。"], "art": null},
+  {"id": "tr-trim-grass", "from": "done:m7-blue-door", "kind": "prop", "sprite": "detail-glow-grass", "name": "石階邊的草", "at": [19, 6], "size": [1, 1], "on": "blue-house", "talk": ["石階邊的草剪短了，剪到小鞋前面就停下來。鞋子旁邊留了一圈，沒有人去碰。"], "art": "trim-grass：石階邊剪短的草，中間留一圈高的（貼地）（1×1 格）"},
+  {"id": "tr-tight-knot", "from": "done:m7-late-ferry", "kind": "prop", "sprite": "town-rope", "name": "柱子上的新繩結", "at": [14, 24], "size": [1, 1], "on": "ferry-post", "talk": ["柱子上多了一圈新繩子，是珂拉綁的。芬恩說船又沒有跑掉。珂拉把結再拉緊一點，說，等跑掉就來不及了。"], "art": "rope-knot：木柱上繞著三圈新繩子，打著很緊的結（1×1 格）"},
+  {"id": "tr-lamp-rings", "from": "done:m7-before-daybreak", "kind": "prop", "sprite": "detail-floor-marks", "name": "木板上的圓印", "at": [19, 27], "size": [1, 1], "talk": ["碼頭的木板上結了霜，霜中間有一個一個小圓圈，是放過燈的地方。走路的人都繞過去，沒有人踩。"], "art": "lamp-rings：碼頭木板上一圈一圈的小圓印，周圍結著白霜（貼地）（1×1 格）"},
+  {"id": "tr-magpie", "from": "stage:1", "kind": "prop", "sprite": "dead-tree", "name": "枯樹上的喜鵲", "at": [8, 23], "size": [1, 1], "talk": ["枯樹頂上停著一隻喜鵲。牠跟在你們後面飛了一路，到這裡就不走了，歪著頭，看旗桿上的布條。"], "art": "magpie-one：一棵矮枯樹，頂上停著一隻黑白喜鵲（1×1 格）"},
+  {"id": "tr-magpie-2", "from": "stage:2", "kind": "swap", "sprite": "dead-tree", "name": "樹上的細樹枝", "replaces": "tr-magpie", "talk": ["樹枝中間多了七、八根細枝條，疊得亂七八糟。有一根掉下來，喜鵲又飛下去，把它叼回原來的地方。"], "art": "magpie-twigs：同一棵枯樹，樹枝上架著幾根亂亂的細枝，喜鵲叼著一根（1×1 格）"},
+  {"id": "tr-magpie-3", "from": "stage:3", "kind": "swap", "sprite": "dead-tree", "name": "搭到一半的窩", "replaces": "tr-magpie", "talk": ["窩搭到一半，喜鵲變成兩隻。一隻把樹枝放好，另一隻馬上抽出來換地方，兩隻吵了一個早上。"], "art": "magpie-two：同一棵枯樹，樹枝上半個樹枝窩，兩隻喜鵲面對面（1×1 格）"},
+  {"id": "tr-cold-pot", "from": "stage:1", "kind": "prop", "sprite": "detail-pot-beans", "name": "巴特的鍋子", "at": [10, 15], "size": [1, 1], "on": "bakery7", "talk": ["巴特把自己帶來的鍋子放在麵包店門口。店裡的麵包他一個也沒有動，他說，那是寫好要給別人的。"], "art": "two-pots：兩個小鐵鍋並排放著，一個冒煙（1×1 格）"},
+  {"id": "tr-dandelion", "from": "stage:2", "kind": "prop", "sprite": "detail-glow-grass", "name": "石頭縫裡的蒲公英", "at": [22, 24], "size": [1, 1], "talk": ["石頭縫裡有一朵蒲公英，長得很矮，白白圓圓的。小龍本來想吹，把嘴巴閉起來，憋得臉都鼓了。"], "art": "dandelion：石頭縫裡一朵很矮的蒲公英，絨毛是完整的圓球（1×1 格）"},
+  {"id": "tr-dandelion-2", "from": "stage:3", "kind": "swap", "sprite": "detail-glow-grass", "name": "蒲公英的桿子", "replaces": "tr-dandelion", "talk": ["早上起風，蒲公英只剩下桿子了。絨毛往河的那邊飛，有兩根黏在小龍的鼻子上，牠打了一個好大的噴嚏。"], "art": "dandelion-bare：石頭縫裡一根蒲公英的空桿子，旁邊飄著兩根絨毛（1×1 格）"},
+  {"id": "tr-first-flour", "from": "stage:3", "kind": "prop", "sprite": "sacks", "name": "半袋新麵粉", "at": [13, 11], "size": [1, 1], "on": "first-mill", "talk": ["磨坊門口放著半袋新磨的麵粉，摸起來還溫溫的。約恩在袋口寫了自己的名字，字寫得比袋子還大。"], "art": null},
+  {"id": "tr-puddle-prints", "from": "stage:3", "kind": "prop", "sprite": "detail-floor-marks", "name": "水窪旁的腳印", "at": [12, 23], "size": [1, 1], "talk": ["兩排腳印繞著水窪走了三圈。大的那一排都從旁邊繞過去，小的那一排有爪子，每一圈都踩進水裡。"], "art": "puddle-prints：水窪旁一圈大鞋印，水窪裡一圈小爪印（貼地）（1×1 格）"}
+ ]
+}

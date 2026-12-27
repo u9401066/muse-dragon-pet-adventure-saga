@@ -1,0 +1,22 @@
+{
+ "zone": "road-tower",
+ "stages": [
+  {"share": 0, "text": "路口拉著紅繩，大家說話也跟著小聲。只有補靴子的店還在敲釘子，一下，一下，敲得很準。", "see": ["十二個杯子掛在井邊", "窗臺外面坐著一隻貓，不肯進去", "有個女孩在踩石頭", "守路的人看著路，路上沒有人"]},
+  {"share": 0.33, "text": "路過的人問，前面可不可以走。守路的人搔搔頭，把凳子推過來說：「你先坐，我去問問看。」", "see": ["舊車的車板上冒出一棵瓜苗", "井邊放著一籃小蘋果", "石頭堆前面的草剪短了", "有兩雙靴子的鞋尖轉到裡面去了"]},
+  {"share": 0.66, "text": "路邊插著一排樹枝，每根都綁了一點布。有人牽著孩子往東走一小段，看一看，再牽回來吃晚餐。", "see": ["瓜藤開了三朵黃花", "那隻貓睡在爐子前面", "石頭一顆一顆排成小路", "木牌底下掛著空白的木片"]},
+  {"share": 1, "text": "路上聽得到車輪的聲音了。守路的人對每一輛車揮手，揮到後來，看到一群羊也揮。", "see": ["舊車上結了一顆瓜", "紅繩編成了腳墊", "塔門邊放著一架子手杖", "有人坐在木欄鋸成的椅子上吃桃子", "靴子店一整天都有人進出"]}
+ ],
+ "traces": [
+  {"id": "tr-cairn-broom", "from": "done:ch-g6-whose-order", "kind": "prop", "sprite": "detail-boots-broom", "name": "石頭堆前的小掃帚", "at": [6, 4], "size": [1, 1], "on": "fourteen-cairns", "talk": ["十四堆石頭前面的草剪短了，旁邊有一把小掃帚。每一堆前面放著一朵野花，十四朵，沒有一朵是一樣的。"], "art": "small-broom-flowers：地上一把小掃帚，旁邊排著十四朵不一樣的小野花（1×1 格）"},
+  {"id": "tr-blank-slats", "from": "done:m6-four-villages", "kind": "prop", "sprite": "detail-air-rack", "name": "空白的木片", "at": [18, 15], "size": [1, 1], "on": "village-post", "talk": ["木牌底下掛著十八片空白的木片，給還沒有想好的人。想好了再來寫。有一片今天早上寫了字：「吃完午餐再想。」"], "art": "tag-line：兩根木樁間拉一條繩，掛著十來塊巴掌大的木牌，被風吹得斜斜的（1×1 格）"},
+  {"id": "tr-staff-rack", "from": "done:m6-i-do-not-agree", "kind": "prop", "sprite": "detail-ladle-board", "name": "門邊的手杖", "at": [12, 7], "size": [1, 1], "on": "tower-door", "talk": ["架子上有十來支手杖，要走遠路的人可以拿。握把上刻著：「用完請拿回來。」有一支已經還回來了，沾著溼溼的泥。"], "art": "staff-rack：木架上插著十來支削好的木手杖，其中一支底下沾著泥（1×1 格）"},
+  {"id": "tr-melon", "from": "stage:1", "kind": "swap", "sprite": "cart", "name": "長了瓜苗的車", "replaces": "wagon", "talk": ["車板上的小草裡，冒出一棵瓜苗，兩片葉子圓圓厚厚的。不知道是誰坐在這裡吃瓜，吐了一顆籽。"], "art": "melon-seedling：拆了輪子的舊車，車板小草裡冒出一棵兩片圓葉的瓜苗（2×1 格）"},
+  {"id": "tr-melon-2", "from": "stage:2", "kind": "swap", "sprite": "cart", "name": "開黃花的車", "replaces": "wagon", "talk": ["瓜藤爬過車輪，開了三朵黃花，蜜蜂鑽進去，只剩屁股在外面。守路的人本來要把車拉走，看了看，又把繩子放下。"], "art": "melon-flower：同一臺舊車，瓜藤爬過車輪，開三朵黃花，一隻蜜蜂（2×1 格）"},
+  {"id": "tr-melon-3", "from": "stage:3", "kind": "swap", "sprite": "cart", "name": "結了瓜的車", "replaces": "wagon", "talk": ["結了一顆瓜，跟你的頭一樣大。四個村子的人都說，那顆籽是自己吐的，所以要切成四份。", "愛爾莎說還沒有熟，誰都不准敲。說完她自己敲了一下。"], "art": "melon-fruit：同一臺舊車，藤蔓中間躺著一顆圓瓜，底下墊著稻草（2×1 格）"},
+  {"id": "tr-sour-apples", "from": "stage:1", "kind": "prop", "sprite": "detail-basket", "name": "井邊的小蘋果", "at": [17, 20], "size": [1, 1], "on": "rest-well", "talk": ["籃子裡是早熟的小蘋果，酸得眼睛都張不開。牌子上寫：「一個人兩顆。」底下有人補了一句：「一顆就夠了。」"], "art": "sour-apples：小籃子裝著小顆的青蘋果，旁邊一塊空白木牌（1×1 格）"},
+  {"id": "tr-cat-came-in", "from": "stage:2", "kind": "prop", "sprite": "town-leopard-cat", "name": "進來的貓", "at": [9, 2], "size": [1, 1], "room": "boot-room", "on": "boot-hearth", "talk": ["那隻貓終於進來了，睡在爐子前面。卡洛裝作沒有看見，只是敲釘子的時候，比平常輕了好多。"], "art": "stove-cat：一隻灰貓蜷在爐子前面睡覺（1×1 格）"},
+  {"id": "tr-pebble-road", "from": "stage:2", "kind": "prop", "sprite": "detail-loft-pebbles", "name": "石頭排的小路", "at": [7, 17], "size": [1, 1], "talk": ["小石頭一顆一顆排成一條路，從這裡往東邊去。踩石頭的女孩每天排十步，她說，排到橋那裡就去叫阿嬤來走。"], "art": "stone-path：草地上小石頭一顆一顆排成一條路，往右邊延伸（貼地）（1×1 格）"},
+  {"id": "tr-rope-mat", "from": "stage:3", "kind": "prop", "sprite": "detail-rope-ends", "name": "紅繩腳墊", "at": [23, 9], "size": [1, 1], "on": "guard-house", "talk": ["守路的人把舊紅繩拆開，編成腳墊，放在宿舍門口。第一天大家都從旁邊跨過去，十年的習慣，一下子改不掉。"], "art": "rope-mat：門口一塊用舊紅繩編的長方腳墊（1×1 格）"},
+  {"id": "tr-turned-left", "from": "stage:3", "kind": "npc", "sprite": "man", "name": "提摩", "at": [10, 19], "size": [1, 1], "talk": ["「我出門都往右邊走，走了十年。今天第一次往左。」他手裡抓著兩顆李子，「左邊有一棵李子樹！十年了，沒有人跟我說！」"], "art": null}
+ ]
+}

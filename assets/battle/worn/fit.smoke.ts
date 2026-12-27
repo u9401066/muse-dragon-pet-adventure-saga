@@ -1,3 +1,4 @@
+import { armorFor, armors } from './armor/atlas.ts';
 import { expect, test } from 'bun:test';
 import { files } from '../../../src/content/goods/index.ts';
 import gear from '../../../src/content/gear.json';
@@ -26,4 +27,29 @@ test('全圖鑑逐一穿上，戰鬥、地圖與走路圖都能辨認。貼身�
     keys.add(signature({...start,gear:dressed}));
   }
   expect(keys.size).toBe(all.length+1);
+});
+
+test('每件新甲各一張四面透明圖，空甲與厚布甲不讀圖，尺寸錯誤或缺圖時沿用底衣', async () => {
+  const ids = wardrobe.filter(i => i.slot === 'armor' && i.id !== 'wayfarer-quilted-coat').map(i => i.id);
+  expect(Object.keys(armors).sort()).toEqual([...ids].sort());
+  const hashes = new Set<string>();
+  const read = async (width:number) => ({width,height:244}) as HTMLImageElement;
+  for (const id of ids) {
+    const bytes = await Bun.file(new URL('./armor/'+id+'.webp',import.meta.url)).arrayBuffer();
+    const data = new DataView(bytes);
+    expect(data.getUint32(12)).toBe(0x56503858); // VP8X
+    expect(data.getUint8(20) & 16).toBe(16);
+    expect(data.getUint32(24,true) & 0xffffff).toBe(768-1);
+    expect(data.getUint32(27,true) & 0xffffff).toBe(244-1);
+    hashes.add(new Bun.CryptoHasher('sha256').update(bytes).digest('hex'));
+    expect((await armorFor(id,async url => read(url.endsWith(id+'.webp') ? 768 : 0)))?.id).toBe(id);
+  }
+  expect(hashes.size).toBe(ids.length);
+  let count = 0;
+  for (const id of [null,'wayfarer-quilted-coat']) {
+    await armorFor(id,async () => { count++; return read(768); });
+  }
+  expect(count).toBe(0);
+  expect(await armorFor(ids[0],() => read(192))).toBeUndefined();
+  expect(await armorFor(ids[0],async () => { throw Error('404'); })).toBeUndefined();
 });

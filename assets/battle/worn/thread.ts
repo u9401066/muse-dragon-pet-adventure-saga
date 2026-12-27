@@ -1,4 +1,6 @@
 /** 依照行囊實物取色。貼身部件沿用姿勢本身的皺褶、盔甲反光與陰影。 */
+import { battleArmor } from './armor/cut.ts';
+import type { Armor } from './armor/atlas.ts';
 import type { BattleEquipment } from '../../../src/ui/battle-art.ts';
 
 type Brush = CanvasRenderingContext2D;
@@ -37,7 +39,7 @@ const coat: Record<string, Fit> = {
   hurt:{waist:[95,114],lean:.48,hands:[[114,123],[108,117]],feet:[[79,181],[122,178]]},
 };
 
-function tailor(g: Brush, gear: BattleEquipment, fit: Fit, walking = false, back = false) {
+function tailor(g: Brush, gear: BattleEquipment, fit: Fit, walking = false, back = false, dressed = false) {
   const { waist:[x,y], lean, hands, feet } = fit;
   const patch = (slot: keyof BattleEquipment, w:number, h:number) => {
     const id = gear[slot], ink = id && thread[id];
@@ -48,7 +50,7 @@ function tailor(g: Brush, gear: BattleEquipment, fit: Fit, walking = false, back
   };
   if (!back) {
     g.save(); g.translate(x,y); g.rotate(lean);
-    if (gear.armor && thread[gear.armor]) {
+    if (!dressed && gear.armor && thread[gear.armor]) {
       g.save(); g.translate(0,-7); patch('armor',walking ? 25 : 18,walking ? 36 : 30);
       if (gear.armor === 'snowpass-coat' || gear.armor === 'crooked-bark-armor') {
         g.fillStyle = gear.armor === 'snowpass-coat' ? '#37567599' : '#46241699';
@@ -56,7 +58,7 @@ function tailor(g: Brush, gear: BattleEquipment, fit: Fit, walking = false, back
       }
       g.restore();
     }
-    if (gear.belt && thread[gear.belt]) {
+    if ((!dressed || walking) && gear.belt && thread[gear.belt]) {
       patch('belt',walking ? 20 : 15,7);
       g.strokeStyle = '#e5b265'; g.lineWidth=1.4; g.strokeRect(-3,-2,6,4);
     }
@@ -76,15 +78,16 @@ function tailor(g: Brush, gear: BattleEquipment, fit: Fit, walking = false, back
 }
 
 /** 僅在換姿勢或換裝時重畫同一張小材質，在角色輪廓內保留底圖明暗。 */
-export function fitBattle(g:Brush, source:CanvasImageSource, key:string, gear:BattleEquipment) {
+export function fitBattle(g:Brush, source:CanvasImageSource, key:string, gear:BattleEquipment, armor?:Armor) {
   const {width,height} = g.canvas;
   g.clearRect(0,0,width,height);
   const pose = key.slice(key.lastIndexOf('-')+1);
   const fit = (key.startsWith('actor-road-3-helm-') || key.startsWith('actor-sylvie-') ? steel : coat)[pose];
   if (!fit) return;
   g.save(); g.scale(width/240,height/204.8);
-  tailor(g,gear,fit);
+  tailor(g,gear,fit,false,false,!!armor);
   g.globalCompositeOperation='destination-in'; g.drawImage(source,0,0,240,204.8); g.restore();
+  if (armor) battleArmor(g,armor,key,gear.belt ? thread[gear.belt] : undefined);
 }
 
 // 側走到第 4、5 格時，握劍手已經擺到身前。旅衣與禮甲的步態不同。
@@ -92,7 +95,7 @@ const steelSide: Point[] = [[95,132],[111,135],[128,133],[160,113],[165,110],[15
 const coatSide: Point[] = [[161,115],[157,125],[151,128],[156,124],[167,115],[166,119],[158,124],[147,127]];
 const frontHand: Point[] = [[98,116],[100,125],[111,112],[113,111],[111,111],[100,124],[96,118],[97,114]];
 
-export function fitWalk(g:Brush,gear:BattleEquipment,face:string,frame:number) {
+export function fitWalk(g:Brush,gear:BattleEquipment,face:string,frame:number,dressed = false) {
   const back = face === '-back', side = face === '-side';
   const hands: Point[] = side
     ? [(gear.armor ? coatSide : steelSide)[frame] ?? [129,122]]
@@ -102,6 +105,6 @@ export function fitWalk(g:Brush,gear:BattleEquipment,face:string,frame:number) {
     waist:[side ? 132 : 128,100],lean:0,
     hands,
     feet:[[128,211]],
-  },true,back);
+  },true,back,dressed);
   g.restore();
 }

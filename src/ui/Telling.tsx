@@ -10,7 +10,8 @@ import { retell } from '../engine/retell.ts';
 import type { SaveData } from '../save/types.ts';
 import { sawFlags, townOf } from './aims.ts';
 import { PEOPLE } from './art.ts';
-import { foeById, heardIn, quests, scriptOf } from './content.ts';
+import { folkAt, foeById, heardIn, quests, scriptOf } from './content.ts';
+import { Sign } from './Folk.tsx';
 import { Dictation } from './Dictation.tsx';
 import { gainText, type Overlay } from './flow.ts';
 import { stampOf, stations } from './realm.ts';
@@ -55,7 +56,7 @@ function Tale({ play, save, o }: Page<'story'>) {
     const object = script.beats[stand(o.script).beat]?.object, near = tale ? undefined : objectsOf(trip.view(zone)).find((e) => e.id === object);
     return near ? `回來${near.kind === 'npc' ? '找' : '看'}「${near.name}」` : '再走回這裡';
   };
-  return <Speech.Provider value={{ on: save.settings.voice, subtitle: save.settings.subtitle }}>
+  return <Speech.Provider value={{ on: save.settings.voice, subtitle: save.settings.subtitle, sea: save.settings.sea }}>
     <StoryPanel key={`${o.script}/${o.at}`} story={script} at={o.at} until={o.until} again={o.again} finder={finder()} onLeave={() => { show(null); redress(); }}
       holds={(flag) => (o.again ? hasAgain(progress(), o.script, marksOf(script.nodes), flag) : has(progress(), flag))}
       told={() => { const s = progress().story[o.script]; return retell(script, o.again ? s?.again && { ...s.again, ending: null } : s); }}
@@ -77,8 +78,9 @@ function Talk({ play, save, o }: Page<'talk'>) {
   const words = (e: ZoneObject) => (e.changed && e.talk) || changedTalk(quests, zone.id, e.id, progress) || (aims?.restored && e.later) || e.talk || [];
   // 先走完原有任務與對話，讀完新增的最後一句才留下足跡。
   const echo = echoes(zone, progress).find((e) => !e.read && e.object === o.o.id);
-  const lines = [...words(o.o), ...(o.o.left ?? []).flatMap((t) => t.talk ?? []), ...(echo ? [echo.text] : [])];
-  return <Bubble key={o.line} who={gentleText(o.o.name)} face={o.o.kind === 'npc' ? PEOPLE[o.o.name] ?? '' : undefined} text={gentleText(lines[o.line]!)}
+  const lines = [...(o.hello ? [o.hello] : []), ...(o.o.tended ?? words(o.o)), ...(o.o.left ?? []).flatMap((t) => t.talk ?? []), ...(echo ? [echo.text] : [])];
+  const sign = folkAt(zone.id)?.signs.find((s) => s.on === o.o.id);
+  return <Bubble key={o.line} below={sign && o.line === 0 && save.settings.sea !== 'off' ? <Sign sign={sign} /> : undefined} who={gentleText(o.o.name)} face={o.o.kind === 'npc' ? PEOPLE[o.o.name] ?? '' : undefined} text={gentleText(lines[o.line]!)}
     onNext={() => {
       if (o.line + 1 < lines.length) return show({ ...o, line: o.line + 1 });
       if (echo) act({ type: 'flag', flag: echo.flag });

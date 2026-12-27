@@ -10,7 +10,8 @@ import { calmedIn } from '../engine/trigger.ts';
 import { aheadOf } from './ahead.ts';
 import { completedOf, freshIn, grow, viewOf, type Aims } from './aims.ts';
 import { WAYSIDE } from './art-list.ts';
-import { FAR, foes, mistOf, quests, traceFiles } from './content.ts';
+import { crops, folkAt, plotAt, FAR, foes, mistOf, quests, traceFiles } from './content.ts';
+import { plotSprites } from '../engine/plots.ts';
 import { gateOf, home, START, type Overlay } from './flow.ts';
 import { needPacks, zonePacks } from './packs.ts';
 import { markObject, marksIn, realm, roadsAt, talesIn, waysides } from './realm.ts';
@@ -24,11 +25,14 @@ import { bodyOf, settle } from './world/props.ts';
 
 /** 大道旁的觀察牌：圖擺在路外，走在路上就讀得到 */
 const views: Mark[] = waysides.map((w) => ({ id: w.id, at: w.at, view: { url: WAYSIDE[w.id]!, at: w.art, tall: w.tall } }));
+const plotKeys = (zone: string): string[] => { const p = plotAt(zone); return p ? plotSprites(p, crops).map(settle) : []; };
 /** 走進一個地區以前要先備好的圖 */
 const spritesOf = (z: Zone) => [
   ...sceneryKeys(z.id), ...(z.ground ? [`ground-${z.ground}`] : []),
   ...[...objectsOf(z).flatMap((o) => [o, grow(o)]), ...quests.filter((q) => q.zone === z.id).flatMap((q) => q.adds ?? [])].map((o) => bodyOf(o)),
+  ...(folkAt(z.id)?.chores ?? []).flatMap((c) => c.after.sprite ?? []),
   ...(traceFiles.find((t) => t.zone === z.id)?.traces ?? []).flatMap((t) => (t.sprite ? [settle(artOf(t))] : [])),
+  ...plotKeys(z.id),
 ];
 
 type Trip = { walk: Walk; shelf: Shelf; notice: Notice; aims: Aims | null; overlay: Overlay | null; show: (o: Overlay | null) => void };
