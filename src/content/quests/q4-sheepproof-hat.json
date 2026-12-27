@@ -4,6 +4,7 @@
   "curriculum": ["數 D-4-1"],
   "grade": 4,
   "thread": "daily",
+  "remark": {"title": "用葉子做的帽子", "kind": "life", "text": "芬恩用草編帽子，羊一分鐘就吃掉一頂。臺灣種田的人戴的斗笠，是用竹子和竹葉做的。師傅先把竹子劈成很薄的細條，編出一格一格六角形的架子，再鋪上竹葉，用線縫牢。太陽晒不到，雨也漏不進來。最難的是劈竹子，每一條都要一樣薄。從前新竹芎林的街上，家家戶戶都堆滿斗笠，現在會做的人剩下很少。那些格子，跟蜂窩一樣是六個角。", "sketch": ["六角形的格子", "竹葉", "尖尖的頂", "縫線"], "sources": ["https://kmweb.moa.gov.tw/redirect_files.php?id=160394", "https://www.businessweekly.com.tw/careers/blog/4159"]},
   "status": "published",
   "zone": "cloud-pasture",
   "giver": "芬恩",

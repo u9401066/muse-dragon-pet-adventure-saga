@@ -4,6 +4,7 @@
   "grade": 4,
   "curriculum": ["綜 Bb-II-2"],
   "thread": "daily",
+  "remark": {"title": "每一站都有一張圖", "kind": "word", "text": "名牌旁邊畫一顆蘿蔔，不認得字的達克就找得到自己的名字。墨西哥市的地鐵，就是這樣做的。一九六九年剛開的時候，設計師替每一站都畫了一個圖案，不認得字的人、不懂西班牙文的旅客，都不會坐錯。有一站的名字，在當地古老的納瓦特爾語裡，意思是「蝴蝶很多的地方」，它的圖案就是一隻蝴蝶。要是你家那一站也要一張圖，你會畫什麼？", "sketch": ["蝴蝶那一站", "圓角的方塊", "鐵路線", "月臺"], "sources": ["https://peoplesgdarchive.org/item/18240/mexico-city-metro-wayfinding-system", "https://www.creativereview.co.uk/lance-wyman-and-the-mexico-city-metro/"]},
   "status": "published",
   "zone": "seven-wells",
   "giver": "達克",

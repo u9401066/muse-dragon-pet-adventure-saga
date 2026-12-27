@@ -2,7 +2,7 @@
 
 由 `scripts/notes/import.py` 產生，不要手改。畫法、尺寸、交件方式看 `docs/notes.md` 的〈手稿圖〉。
 
-共 336 張，已交 0 張。地方與從前 54、山海鳥獸 59、東西的道理 100、字與話 57、過日子 66。
+共 404 張，已交 0 張。地方與從前 67、山海鳥獸 71、東西的道理 111、字與話 63、過日子 92。
 
 ## 地方與從前
 
@@ -29,7 +29,7 @@
 
 ### ⬜ `e3-001`　守著風口的獅子
 
-- 故事：〈沒有人會唸的名字〉
+- 故事：〈沒有人會念的名字〉
 - 標示：1. 站著的、2. 坐著的、3. 趴著的、4. 風吹來的方向
 - 畫面：三尊石頭風獅爺排成一排，一尊站著，一尊坐著，一尊趴著，都張開嘴巴，朝同一邊看。左邊畫幾條彎彎的風線，帶著小沙粒吹過來。後面遠遠的地方是一個小村子，紅磚房子，屋頂兩頭翹起來。三尊的臉都不一樣，造型簡單可愛。
 - prompt: Three weathered stone lion guardians in a row, one standing, one sitting, one crouching, each with a different open-mouthed face, all facing curling lines of sandy wind from the left. A small village of red-brick houses with swallowtail roofs far behind. One naturalist-notebook sketch, ink and pale watercolour on cream paper, no text.
@@ -139,6 +139,13 @@
 - 畫面：步驟圖四格：一條肚子有直條紋的正鰹；四塊去骨的長魚塊；魚塊排在竹架上，下面木柴冒著煙；一塊硬硬的柴魚和木頭刨刀，旁邊一堆捲捲的薄片。每格一個標示。
 - prompt: Naturalist-notebook ink and light watercolor sketch, four-step drawing: a whole skipjack tuna with belly stripes, four boned fillets, fillets on a bamboo rack smoking over smoldering firewood, a hard dried block beside a wooden plane with a heap of curled thin shavings, no people, no text in image
 
+### ⬜ `q4-box-delivers`　你家也有一位鄰長
+
+- 故事：〈舊箱子挨家送單子〉
+- 標示：1. 一疊通知單、2. 信箱、3. 樓梯間、4. 走過的路線
+- 畫面：公寓樓梯間的一排舊信箱，一隻手正把一張空白通知單放進其中一格。旁邊用虛線畫出從一戶走到下一戶的路線。信箱沒有號碼，紙上沒有字。
+- prompt: A row of old apartment letterboxes with a hand slipping a blank sheet into one, a dotted route line leading from door to door, no numbers, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
 ### ⬜ `q4-chalk-line`　河邊的一級警戒
 
 - 故事：〈床腳的粉筆線〉
@@ -146,12 +153,96 @@
 - 畫面：畫一座橋墩的側面，上面有一條直直的水尺，刻度不寫數字。由低到高畫三條不同顏色的橫線。最低那條旁邊畫正要開走的車，中間那條旁邊畫搬沙包的人，最高那條旁邊畫一家人往高處走。河水停在最低那條下面。
 - prompt: Side view of a bridge pier with a gauge and three coloured warning lines, a car leaving the riverbank at the lowest, workers with sandbags at the middle, a family walking uphill at the highest, one naturalist-notebook sketch, pencil and light watercolour, no text in image
 
+### ⬜ `q4-cheese-race`　英國的追起司大賽
+
+- 故事：〈起司滾了一圈又回來〉
+- 標示：1. 圓圓的起司、2. 很陡的草坡、3. 追的人、4. 山腳
+- 畫面：從側面看一面很陡的綠草坡，一輪圓起司彈在半空中，後面幾個遠遠的小人影跌跌撞撞。山腳有人在等。人都畫得很小，看不清臉。
+- prompt: Side view of a very steep grassy hill, a round wheel of cheese bouncing down, tiny distant figures tumbling after it, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-dragon-receipt`　會中獎的收條
+
+- 故事：〈小龍想要一張收條〉
+- 標示：1. 一疊發票、2. 一排號碼、3. 放發票的盒子、4. 小零食
+- 畫面：桌上一個餅乾鐵盒，裡面塞滿長長的紙條，有幾張捲起來掉在外面。號碼的位置只畫成一排小方格。旁邊放著一顆糖和幾枚硬幣。
+- prompt: A biscuit tin stuffed with long curling paper receipts, numbers shown only as a row of empty little boxes, a sweet and a few coins beside it, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-early-bell`　全臺灣的鐘快了一小時
+
+- 故事：〈小水手把晚鐘敲早了〉
+- 標示：1. 舊掛鐘、2. 往前撥一格、3. 窗外的太陽、4. 手
+- 畫面：一個老式掛鐘，鐘面沒有數字，只有刻度。一隻手正把短針往前撥一格，原來的位置用虛線表示。窗外的太陽剛從山後露出來。
+- prompt: An old wall clock with tick marks but no numerals, a hand moving the hour hand forward one step, its old position dotted, the sun just rising outside the window, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-figurehead-song`　沒有龍頭的龍船
+
+- 故事：〈船首像練新歌〉
+- 標示：1. 沒有龍頭、2. 銅鑼、3. 槳、4. 兩艘船
+- 畫面：河面上兩艘又深又寬的木船並排划，船頭平平的，沒有龍頭。船上一個人舉著銅鑼。划船的人穿救生衣，只畫背影。岸上沒有終點旗。
+- prompt: Two deep wide wooden boats racing side by side on a river, plain prows without dragon heads, one person holding a gong, rowers in life vests seen from behind, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-gargoyle-riddles`　猜對了，打鼓三聲
+
+- 故事：〈石像鬼出字謎〉
+- 標示：1. 紅紙、2. 小鼓、3. 小鑼、4. 花燈
+- 畫面：一條繩子上掛著幾張空白的紅紙和一盞花燈，下面的桌上擺一面小鼓、一面小鑼。一隻孩子的手正撕下其中一張紅紙。紙上沒有字。
+- prompt: Blank red paper slips and a festive lantern hanging on a line, a small drum and a small gong on the table below, a child hand tearing one slip off, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-grinding-stones`　磨出來的地板
+
+- 故事：〈米菈的媽媽磨石頭〉
+- 標示：1. 小石子、2. 細細的銅線、3. 磨平的表面、4. 剖開來看
+- 畫面：左邊是一塊磨石子地板的剖面，上層看得見被磨平的小石子，下面是水泥。右邊是一片磨好的地板，黃色的細銅線圍出一隻蝴蝶。
+- prompt: A cutaway of terrazzo floor showing small stones ground flat at the surface over cement, beside it a finished panel with thin brass lines outlining a butterfly, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
 ### ⬜ `q4-missing-post`　路邊的里程牌
 
 - 故事：〈河岸石柱少了一根〉
 - 標示：1. 上白下黑、2. 每一公里、3. 路的右邊、4. 石柱
 - 畫面：前景左邊是故事裡跟孩子胸口一樣高的石柱，右邊是一塊上白下黑的直立里程牌，數字的地方留空白。後面一條公路彎向遠方，遠處每隔一樣的距離再畫兩塊越來越小的牌子。
 - prompt: A chest-high old stone post beside a modern roadside kilometre marker, upper half white and lower half black with blank faces, and a road curving away with smaller markers at equal distances, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-nico-night-off`　半夜才開門的魚市場
+
+- 故事：〈尼可放假的晚上〉
+- 標示：1. 一籃一籃的魚、2. 喊價的人、3. 燈泡、4. 溼溼的地
+- 畫面：夜晚的街上，燈泡照著一排排裝滿魚的籃子，地上溼溼的有倒影。中間一個人從背後看，舉起一隻手喊價，四周圍著穿雨鞋的人。招牌全部空白。
+- prompt: A wet night street lit by bulbs, rows of baskets full of fish, an auctioneer seen from behind with one arm raised, buyers in rubber boots around, blank shop signs, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-oar-goes-west`　坐纜繩過河的菜
+
+- 故事：〈埃德抱著槳出門了〉
+- 標示：1. 鋼纜、2. 吊著的籃子、3. 大溪、4. 龍鬚菜
+- 畫面：很寬的溪谷，兩岸是高山，中間拉著一條長長的鋼纜，吊著一個裝滿綠色蔬菜的大籃子。溪邊看得見斷掉的橋墩。籃子裡沒有人。
+- prompt: A wide river gorge crossed by a long steel cable carrying a hanging cage full of leafy greens, broken bridge piers below, no people in the cage, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-one-bucket`　洗衣服的池子有先後
+
+- 故事：〈一桶水用幾次〉
+- 標示：1. 湧泉、2. 洗菜洗衣、3. 牛洗澡、4. 流到田裡
+- 畫面：從上到下畫一條慢慢往下流的水：最上面的泉水邊有人提桶子，中間有人在石板上洗衣服，再下面一頭水牛泡在水裡，最後流進田裡。用卵石疊成池邊。
+- prompt: Water stepping down through cobblestone pools, buckets filled at the spring, washing on flat stones below, a water buffalo bathing further down, then rice fields, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-paper-for-the-wall`　門上寫著祖先從哪裡來
+
+- 故事：〈客人要買沒刮過的紙〉
+- 標示：1. 門上的牌子、2. 屋頂、3. 大門、4. 正廳
+- 畫面：一座老式三合院的正廳，從正面看，門上方有一塊長長的橫牌，牌子是空白的。兩邊是紅磚牆，屋簷下掛著一盞燈。不是任何一間真的房子。
+- prompt: Front view of an old courtyard house main hall with a long blank board above the door, red brick walls and a lamp under the eaves, a generic house, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-ring-twice`　上課鐘從哪裡來
+
+- 故事：〈午餐的鈴要搖兩次〉
+- 標示：1. 教堂的鐘、2. 四個音、3. 學校走廊、4. 跑回教室
+- 畫面：左邊一座有尖頂和大鐘的塔，右邊一條學校走廊，幾個孩子的背影正跑進教室。中間用四個高低不同的小鐘連起來。鐘面沒有數字。
+- prompt: A clock tower on the left, a school corridor with children seen from behind running to class on the right, four small bells at different heights linking them, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-wages-in-the-net`　幾千年前的漁網石頭
+
+- 故事：〈縫進網裡的工錢〉
+- 標示：1. 兩邊的凹口、2. 扁石頭、3. 陶做的、4. 丟出去的網
+- 畫面：前面三顆網墜：兩顆扁橢圓的石頭，兩側各有一個小凹口，其中一顆綁著繩子；一顆是陶做的。後面淡淡畫一張張開的圓形漁網，下緣掛著一排網墜。
+- prompt: Three ancient net sinkers in front, two flat oval stones notched on both sides, one tied with cord, one of fired clay, a round cast net opening faintly behind with sinkers along its rim, one naturalist-notebook sketch, pencil and light watercolour, no text in image
 
 ### ⬜ `q5-across-the-street`　臺南西港的永樂里
 
@@ -470,6 +561,20 @@
 - 畫面：退潮的泥灘上，一條彈塗魚用兩片胸鰭撐起身體，眼睛凸在頭頂。旁邊的紅樹林樹根上，另一條貼著往上爬，小圈放大牠肚子上的吸盤。標示指到眼睛、胸鰭、吸盤、樹根。灰褐色身體有深色斑紋。
 - prompt: Naturalist-notebook ink and light watercolor sketch, mudskippers on a tidal mudflat, one propped on muscular pectoral fins with bulging eyes atop its head, another clinging to a mangrove root, inset enlarging the suction-cup pelvic fins on its belly, no people, no text in image
 
+### ⬜ `q4-ask-the-captain`　貓的慢慢眨眼
+
+- 故事：〈不要摸船長的頭〉
+- 標示：1. 瞇一半的眼睛、2. 慢慢閉上、3. 慢慢張開、4. 放鬆的耳朵
+- 畫面：同一隻貓的臉畫三次，從左到右：眼睛張開、瞇成一條線、又張開。耳朵放鬆朝前。旁邊只露出一隻人的手，放在自己的膝蓋上，沒有伸過去。
+- prompt: The same cat face drawn three times in a row, eyes open, narrowed to a slit, open again, ears relaxed, a human hand resting on its own knee at a distance, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-captain-fish`　貓吃不出甜味
+
+- 故事：〈船長一天吃幾條魚〉
+- 標示：1. 貓的舌頭、2. 甜的東西、3. 魚、4. 老虎也一樣
+- 畫面：一隻貓坐在中間，左邊是一碟方糖，牠把頭轉開；右邊是一條魚，牠的鼻子朝著魚。後面淡淡畫一隻老虎的側臉。
+- prompt: A cat sitting between a dish of sugar cubes it ignores and a fish it sniffs toward, a faint tiger profile in the background, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
 ### ⬜ `q4-cat-on-trial`　老鼠聞得到貓
 
 - 故事：〈貓三年沒抓到老鼠〉
@@ -477,12 +582,47 @@
 - 畫面：一隻貓蜷在麥袋上睡得很熟，身上飄出幾條淡淡的彎線表示氣味。彎線飄到牆角的小洞口，一隻老鼠鼻子抬高、身體往後縮，後腳已經準備要跑。貓和老鼠的大小比例要正確，貓不要畫成可愛的卡通臉。
 - prompt: A cat curled asleep on grain sacks with faint curling scent lines drifting to a hole in the wall, where a mouse lifts its nose and leans back ready to run, one naturalist-notebook sketch, pencil and light watercolour, no text in image
 
+### ⬜ `q4-crab-sign`　會放倒的眼睛
+
+- 故事：〈歐黛的螃蟹牌子掛反了〉
+- 標示：1. 豎起來的眼睛、2. 收進溝裡、3. 大螯、4. 洞口
+- 畫面：左右兩隻招潮蟹的正面：左邊那隻眼柄直直豎起；右邊那隻眼柄往兩旁放倒，貼在殼前的溝裡。後面是泥灘和小小的洞口。大螯只有一邊特別大。
+- prompt: Two fiddler crabs from the front, one with eyestalks raised upright, one with eyestalks folded sideways into grooves of the shell, one oversized claw each, mudflat burrows behind, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-foam-by-the-trough`　把蛋藏在泡泡裡
+
+- 故事：〈水槽邊的白泡泡〉
+- 標示：1. 黃黃的泡泡、2. 掛在葉子上、3. 白白的蛋、4. 水面
+- 畫面：水池上方的樹枝上掛著一團淡黃色泡泡，旁邊放大一小塊，看得見裡面一顆顆白色的小蛋。旁邊的葉子上停著一隻褐色樹蛙，腳趾末端有圓圓的吸盤。
+- prompt: A pale yellow foam nest hanging from a branch above a pond, an enlarged detail showing small white eggs inside, a brown tree frog with round toe pads on a leaf nearby, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
 ### ⬜ `q4-follow-the-donkey`　驢子站住不動
 
 - 故事：〈跟著驢子去送紙〉
 - 標示：1. 耳朵朝前、2. 四腳站穩、3. 前面怪怪的
 - 畫面：一隻驢子從側面看，四隻腳站得很穩，兩隻長耳朵都朝向前方。前面的泥土路邊緣有裂縫，少了一小塊。後面一個孩子停下來，順著驢子看的方向看過去。驢子的耳朵、鬃毛和尾巴末端的毛要畫準。
 - prompt: Side view of a donkey standing firm with all four feet planted and long ears pointed forward at a cracked path edge, a child behind following its gaze, accurate ears, mane and tufted tail, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-fourth-bell`　會「汪」的小鹿
+
+- 故事：〈敲第四下鐘，對岸有狗叫〉
+- 標示：1. 短短的角、2. 圓圓的耳朵、3. 受驚的叫聲、4. 樹林
+- 畫面：一隻山羌從側面看，站在樹林的落葉上，身體小小的、紅褐色，額頭有黑色的線條，角很短。頭抬起來，嘴巴微張，聲音畫成兩圈弧線。離看的人遠遠的，中間隔著樹。
+- prompt: Side view of a small reddish-brown Taiwanese muntjac standing on forest leaf litter, short antlers, dark lines on the forehead, mouth slightly open with two sound arcs, trees between it and the viewer, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-horse-socks`　馬要躺下來才會作夢
+
+- 故事：〈信使馬穿四隻襪子〉
+- 標示：1. 站著打瞌睡、2. 鎖住的腿、3. 躺下來睡、4. 乾稻草
+- 畫面：左邊一匹馬站著，頭低低的，一隻後腳輕輕靠著。右邊同一匹馬側躺在乾稻草上，腿伸直，睡得很沉。腿的關節和蹄要畫準。
+- prompt: Left, a horse dozing on its feet with head low and one hind hoof resting, right, the same horse lying flat asleep on dry straw, accurate leg joints and hooves, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-laundry-list`　樹上長的肥皂
+
+- 故事：〈一張洗衣單〉
+- 標示：1. 金黃色的果子、2. 黑黑的種子、3. 搓出泡泡、4. 一排小葉子
+- 畫面：一枝無患子，葉子像羽毛一樣排在兩邊，掛著一串半透明的金黃色圓果。一顆切開，露出黑亮的圓種子。旁邊一盆水，水面有白白的泡泡和一塊布。
+- prompt: A branch of soapberry with feather-like leaves and translucent golden round fruits, one cut open showing a shiny black seed, a basin with suds and a cloth, one naturalist-notebook sketch, pencil and light watercolour, no text in image
 
 ### ⬜ `q4-overslept`　公雞身體裡的鬧鐘
 
@@ -498,12 +638,47 @@
 - 畫面：畫一個小小的金屬籠子，前面有可以關緊的圓門，上面橫放一支小氧氣瓶當提把，用細管子接進籠子。裡面一隻精神很好的黃色金絲雀站在橫木上。背景是淡淡的坑道木架。鳥要畫得健康，不要畫昏倒。
 - prompt: Construction sketch of an old canary rescue cage with a round sealing door, a small oxygen cylinder as the handle joined by a thin tube, a lively yellow canary inside, faint mine timbers behind, one naturalist-notebook sketch, pencil and light watercolour, no text in image
 
+### ⬜ `q4-quiet-shepherd`　羊認得你的臉
+
+- 故事：〈劈柴的叔叔第一天看羊〉
+- 標示：1. 兩張照片、2. 走過去的羊、3. 點心盒、4. 認得的人
+- 畫面：一隻羊站在兩個並排的螢幕前面，正走向右邊。螢幕上各是一張只有輪廓、沒有五官的人像。右邊螢幕下面有一個小小的點心盒。羊的瞳孔要畫成橫的。
+- prompt: A sheep walking toward one of two side-by-side panels showing featureless human silhouettes, a small treat tray below the right one, horizontal pupils drawn accurately, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
 ### ⬜ `q4-rain-barrel`　住在水桶裡的孑孓
 
 - 故事：〈雨水桶的水被舀走九次〉
 - 標示：1. 卵、2. 孑孓、3. 蛹、4. 蚊子、5. 加蓋子
 - 畫面：畫一個剖開的木桶，看得見裡面的水。桶壁靠近水面黏著小小的卵，水裡有兩隻倒掛的孑孓和一隻逗點形的蛹，水面上站著一隻剛長好的蚊子，用箭頭連成一圈。旁邊另一個桶子蓋好細網。
 - prompt: Cutaway wooden rain barrel showing the mosquito life cycle, eggs on the wall near the waterline, larvae hanging, comma-shaped pupa, adult on the surface, beside a second barrel covered with fine mesh, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-rope-shed-crab`　住在山上的螃蟹
+
+- 故事：〈繩子房裡有螃蟹〉
+- 標示：1. 山溝、2. 石頭底下、3. 溪蟹、4. 離海很遠
+- 畫面：溪邊的剖面：一塊大石頭底下的空洞裡躲著一隻紅褐色的溪蟹，旁邊是清清的小水流和蕨類。遠方一條線往下，很遠的地方才是海。
+- prompt: A cutaway mountain brook with a reddish-brown freshwater crab hiding under a stone, ferns and clear water, the sea a tiny line far below, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-sheepdog-words`　記得一千個名字的狗
+
+- 故事：〈牧羊犬為什麼一直坐著〉
+- 標示：1. 邊境牧羊犬、2. 一堆玩具、3. 叫到的那一個、4. 有名字
+- 畫面：一隻黑白色的邊境牧羊犬，嘴裡叼著一個布偶，從一大堆球、飛盤和布偶中間走出來。每個玩具上繫著一張空白小牌子。
+- prompt: A black and white border collie walking out of a big heap of balls, discs and plush toys with one toy in its mouth, a blank tag on each toy, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-sleepy-ewe`　睜一隻眼睡覺的鴨子
+
+- 故事：〈牧舍那隻羊白天都在睡〉
+- 標示：1. 最旁邊的鴨子、2. 睜著的眼睛、3. 中間睡得熟、4. 朝外面看
+- 畫面：四隻綠頭鴨排成一排蹲著睡，中間兩隻雙眼緊閉、嘴塞在背上。最右邊那隻朝外的眼睛是張開的。用淡淡的箭頭表示牠看的方向。
+- prompt: Four mallards sleeping in a row, the middle ones with both eyes shut and bills tucked, the end one with its outward eye open, a faint arrow showing its gaze, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-torben-morning`　用敲的說話的鳥
+
+- 故事：〈托本跟人說早安〉
+- 標示：1. 敲樹幹的嘴、2. 響亮的枯枝、3. 聲音、4. 在聽的另一隻
+- 畫面：一隻啄木鳥直直攀在枯樹幹上，尾巴撐著樹，嘴正在敲，聲音畫成一圈圈弧線。遠處另一棵樹上，另一隻啄木鳥停下來，歪頭聽。
+- prompt: A woodpecker braced upright on a dead trunk with its stiff tail, hammering with sound arcs spreading, another woodpecker on a far tree tilting its head to listen, one naturalist-notebook sketch, pencil and light watercolour, no text in image
 
 ### ⬜ `q4-wool-tree`　剛剪完毛的羊怕冷
 
@@ -1109,6 +1284,34 @@
 - 畫面：由左到右四格小圖，同一間小屋和同一棵樹。第一格煙囪的煙直直往上；第二格樹葉微微動；第三格屋頂的旗子展開；第四格樹枝彎向一邊，一把沒有人拿的傘翻過去。四個標示各指一格。
 - prompt: Naturalist-notebook ink and light watercolor sketch, four small panels of the same cottage and tree in rising wind: straight chimney smoke, fluttering leaves, a waving pennant, then bent branches with an umbrella blown inside out, no people, no text in image
 
+### ⬜ `q4-cart-race`　長長的無障礙坡道
+
+- 故事：〈推車大賽〉
+- 標示：1. 往上一公尺、2. 十二公尺長、3. 扶手、4. 輪椅
+- 畫面：從側面看的一條長坡道，旁邊有扶手，一個坐輪椅的人從背後看，正往上推。坡道底下用淡淡的線畫出一個又長又扁的三角形。
+- prompt: Side view of a long gentle ramp with handrails, a wheelchair user seen from behind rolling up, a long flat triangle faintly drawn beneath, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-cloud-home`　用網子接霧來喝
+
+- 故事：〈小弟弟要帶一朵雲回家〉
+- 標示：1. 吹來的霧、2. 直直的網、3. 小水珠、4. 接水的溝
+- 畫面：乾燥的山頂上立著一排高高的網子，白霧從左邊吹過來。右邊放大一小塊網線，線上掛著一顆顆水珠。網子下面有一條細細的接水溝，接到往山下走的水管。
+- prompt: Tall mesh nets standing on a dry ridge with fog blowing through, an enlarged detail of droplets on the threads, a gutter and pipe leading downhill, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-dragon-in-the-fog`　霧裡有一個大大的你
+
+- 故事：〈霧裡站著一隻大龍〉
+- 標示：1. 背後的太陽、2. 霧、3. 拉長的影子、4. 彩色光圈
+- 畫面：一個登山的人從背後看，站在山稜上，太陽在他身後低低的。前面的霧上有一個拉長的大影子，影子的頭旁邊圍著一圈淡淡的彩色光環。
+- prompt: A hiker seen from behind on a ridge with a low sun behind, a huge stretched shadow on the fog below with a faint rainbow ring around its head, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-dragon-map`　用鼻子畫的地圖
+
+- 故事：〈小龍的地圖上湯鍋最大〉
+- 標示：1. 味道的中心、2. 一圈一圈、3. 被風吹歪、4. 街道
+- 畫面：一張只有街道線條的地圖，沒有地名。上面有幾個圓點，往外擴成一圈一圈的顏色，被風吹得往同一邊歪。角落畫一個鬆餅、一條魚和一朵花。
+- prompt: A street map with no names, coloured rings spreading from several points and drifting in one wind direction, small drawings of a waffle, a fish and a flower in the corner, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
 ### ⬜ `q4-half-a-sock`　羊毛怎麼變成線
 
 - 故事：〈女孩三年只織出半隻襪子〉
@@ -1137,12 +1340,40 @@
 - 畫面：左右兩個小圖比較同一塊舊木頭。左邊燈在正前方，木頭看起來平平的。右邊燈放得很低，從旁邊照，刻痕出現一條條長影子。刻痕用幾條簡單的波浪和圓點代替，不要畫成字。燈用有玻璃罩的小油燈。
 - prompt: Side by side comparison of the same worn carved plank, lit from the front looking flat, then lit from a low side lamp showing long shadows in carved waves and dots, glass lantern, one naturalist-notebook sketch, pencil and light watercolour, no text in image
 
+### ⬜ `q4-night-chess`　鹽是一顆一顆的方塊
+
+- 故事：〈棋子半夜自己走〉
+- 標示：1. 小方塊、2. 放大鏡、3. 排得整整齊齊、4. 深色的紙
+- 畫面：深色的紙上撒著白鹽，一支放大鏡照著，裡面看見幾顆透明的小方塊。右上角用兩種大小的圓球排成一個整齊的立方體。
+- prompt: Salt on dark paper under a magnifying glass showing clear little cubes, upper corner a tidy cube built of two sizes of balls, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-rain-words`　下雨才看得見的詩
+
+- 故事：〈下雨會寫字的羊〉
+- 標示：1. 乾的地磚、2. 溼的地磚、3. 浮出來的字、4. 雨鞋
+- 畫面：左右兩塊同樣的人行道：左邊是乾的，灰灰一片；右邊淋溼變深，中間露出一排淺色的波浪線，代表字。旁邊站著一雙雨鞋和一把傘的邊緣。
+- prompt: Two halves of one pavement, dry and plain on the left, dark with rain on the right with pale wavy lines standing for writing, rubber boots and an umbrella edge, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-rocking-bed`　大人也喜歡搖搖床
+
+- 故事：〈杭特要一張會搖的床〉
+- 標示：1. 慢慢左右搖、2. 睡著的人、3. 彎彎的床腳、4. 月亮
+- 畫面：一張底下有弧形木腳的床，從床尾看，上面蓋著棉被的人只露出頭髮。兩邊用虛線畫出左右搖動的位置。窗外有月亮。
+- prompt: A bed on curved rockers seen from the foot, a sleeper under a quilt with only hair showing, dotted outlines of the sway to each side, moon in the window, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
 ### ⬜ `q4-same-rope`　一圈繩子圍最大
 
 - 故事：〈繩子一樣長的菜圃〉
 - 標示：1. 細長的、2. 正方形、3. 圓形最大、4. 同一條繩
 - 畫面：桌面上由左到右擺三圈一樣長的毛線：細長方形、正方形、圓形。每一圈裡面整齊放滿一樣大的花生，看得出越往右放得越多。旁邊放一條打了結還沒圍的毛線，表示長度都相同。
 - prompt: Three loops of the same length of yarn on a table shaped as a thin rectangle, a square and a circle, each filled with equal-sized peanuts, clearly more in the circle, a knotted spare loop beside them, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-sock-fire`　一扇門可以擋住火
+
+- 故事：〈小羅回去拿襪子〉
+- 標示：1. 關好的門、2. 塞住門縫、3. 窗戶、4. 門外的煙
+- 畫面：房子的剖面：右邊走廊滿滿的黑煙，中間一扇關著的門，門縫塞著衣服。左邊房間很乾淨，一個大人和孩子站在打開的窗邊，只畫背影。不畫火焰燒到人。
+- prompt: A cutaway of a home, dark smoke filling the corridor, a closed door with cloth pushed along its gap, a clear room where an adult and child stand at an open window seen from behind, one naturalist-notebook sketch, pencil and light watercolour, no text in image
 
 ### ⬜ `q4-spoon-tail`　磁鐵吸什麼
 
@@ -1151,12 +1382,33 @@
 - 畫面：中間一塊馬蹄形磁鐵，左邊黏著一串鐵湯匙，一支接一支像尾巴。右邊排著銅勺、木湯匙和沒有圖案的鋁罐，中間隔著一段空白，完全沒有動。材質用不同的筆觸和顏色分清楚。
 - prompt: A horseshoe magnet with a chain of iron spoons hanging like a tail on the left, and a copper ladle, wooden spoon and plain aluminium can lying unmoved on the right, one naturalist-notebook sketch, pencil and light watercolour, no text in image
 
+### ⬜ `q4-two-line-letters`　另一隻手會變厲害
+
+- 故事：〈大學徒的信只有兩句〉
+- 標示：1. 包起來的手、2. 沒受傷的手、3. 歪歪的字、4. 腦
+- 畫面：一隻手臂用三角巾掛在胸前，另一隻手拿著筆，在紙上畫出歪歪扭扭的線。旁邊一個腦的側面圖，一小塊塗上較深的顏色。不畫傷口。
+- prompt: One arm resting in a sling, the other hand holding a pen making wobbly lines on paper, beside it a side view of a brain with one small patch shaded darker, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
 ### ⬜ `q4-walking-star`　用拳頭量星星
 
 - 故事：〈北邊有一顆星星在走〉
 - 標示：1. 伸直手臂、2. 一個拳頭、3. 北極星、4. 一小時後
 - 畫面：畫一個孩子的背影，手臂伸直，拳頭舉向夜空。拳頭旁邊疊著一個半拳頭的虛線輪廓，一顆星從下面移到上面，用彎彎的箭頭表示。左上角一顆不動的星，外面畫三圈淡淡的圓弧。
 - prompt: How-to sketch of a child seen from behind measuring the night sky with an outstretched fist, dotted outlines showing one and a half fists of star movement, arcs around one still star, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-wet-paint`　馬路白線裡的玻璃珠
+
+- 故事：〈三個漁夫坐到白漆〉
+- 標示：1. 白線、2. 小玻璃珠、3. 車燈、4. 折回去的光
+- 畫面：馬路的剖面放大：白色塗料裡嵌著一顆顆透明小圓珠，一條光線從左邊車燈射進來，在珠子裡轉彎又折回去。上面是夜晚的馬路和一輛車的車燈。
+- prompt: An enlarged cutaway of white road paint with tiny clear glass beads embedded, a headlight ray entering a bead and bouncing back, a night road with a car above, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-who-wastes-more`　怎麼對折都像自己的紙
+
+- 故事：〈誰浪費得多〉
+- 標示：1. 最大的一張、2. 對切一次、3. 再切一次、4. 十六張
+- 畫面：一張大長方形，先從中間分成兩半，其中一半再分成兩半，一直分下去，像蝸牛殼一樣愈來愈小，每一塊的形狀都一樣。旁邊一張對折的紙。沒有字母和數字。
+- prompt: A large rectangle halved again and again in a shrinking spiral, every piece the same shape, a folded sheet of paper beside it, no letters or numbers, one naturalist-notebook sketch, pencil and light watercolour, no text in image
 
 ### ⬜ `q5-bins-that-hum`　對著瓶口吹氣
 
@@ -1706,6 +1958,13 @@
 - 畫面：切面圖：石牆頂端伸出一隻蹲著的石頭怪獸，身體從側面剖開，看得到一條水溝從屋頂沿著背、經過脖子到嘴巴。雨水用藍色箭頭表示，從嘴裡噴出一道彎彎的弧線，落在離牆很遠的地方。標示指到四處。
 - prompt: Naturalist-notebook ink and light watercolor sketch, cutaway side view of a crouching stone gargoyle projecting from a wall top, blue arrows showing rainwater running from roof through a channel in its back and out its mouth in an arc away from the wall, no people, no text in image
 
+### ⬜ `q4-captain-storm`　颱風的名字誰取的
+
+- 故事：〈史東船長遇到 storm〉
+- 標示：1. 颱風眼、2. 轉圈的雲、3. 排隊的名字、4. 海
+- 畫面：從上往下看的颱風，中間是圓圓的颱風眼，雲繞著它轉。旁邊用一串空白的小牌子排成長長一列，彎成一個圈，最後一張接回第一張。牌子上沒有字。
+- prompt: A typhoon seen from above with a clear eye, beside it a long loop of blank name tags whose end joins its start, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
 ### ⬜ `q4-dragon-sheep`　算數的小石頭
 
 - 故事：〈小龍說牠是一隻羊〉
@@ -1720,6 +1979,20 @@
 - 畫面：中間一張空白的小字條，用夾子夾在繩子上。左邊畫一把彎彎的刮皮刀和幾片刮下來的皮屑，右邊畫被大風吹得飛起來的紙和樹葉。字條往兩邊各拉一條細線，表示同一個聲音可以想到兩件事。
 - prompt: A blank note clipped to a drying line, with a curved scraping knife and shavings on the left and papers and leaves blown by strong wind on the right, thin lines linking both to the note, one naturalist-notebook sketch, pencil and light watercolour, no text in image
 
+### ⬜ `q4-name-pictures`　每一站都有一張圖
+
+- 故事：〈名牌板上多了一顆蘿蔔〉
+- 標示：1. 蝴蝶那一站、2. 圓角的方塊、3. 鐵路線、4. 月臺
+- 畫面：一條彎彎的地鐵路線，每一站是一個圓角方塊，裡面各有一個簡單的圖：蝴蝶、鴨子、樹、鐘。沒有站名。第一個蝴蝶畫得最大。
+- prompt: A winding metro line whose stops are rounded squares with simple pictures, a butterfly largest, a duck, a tree and a bell, no station names, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-notice-donkey`　公文什麼時候躺下來
+
+- 故事：〈布告說要捉驢子〉
+- 標示：1. 直的寫、2. 橫的寫、3. 歪著頭看、4. 印章的位置
+- 畫面：兩張公文並排：左邊的線條一直一直往下，右邊的線條一橫一橫。字都畫成灰線。中間一個人的背影，頭歪向一邊在看左邊那張。
+- prompt: Two letters side by side, one with vertical grey lines of writing, one with horizontal, a reader seen from behind tilting their head at the first, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
 ### ⬜ `q4-sheep-says-no`　臺語的「不」有好幾個
 
 - 故事：〈羊說什麼都是「不」〉
@@ -1733,6 +2006,27 @@
 - 標示：1. 外套、2. 山羊、3. 喉嚨會抖、4. 不會抖
 - 畫面：左邊畫一件暖外套，右邊畫一隻山羊，羊的背上很不高興地披著那件外套的另一隻袖子。下面畫一個孩子把兩根手指放在喉嚨上，喉嚨旁邊有幾條小波浪線表示抖動。不要出現任何字母。
 - prompt: A warm coat on the left and a grumpy goat on the right tangled in its sleeve, below them a child touching their throat with two fingers with small vibration lines, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-thirty-seven-names`　臺灣有幾個姓
+
+- 故事：〈車伕的名字寫了三十七次〉
+- 標示：1. 毛筆、2. 名字練習紙、3. 一百格、4. 手印
+- 畫面：一張有一百個小方格的練習紙，前面三十七格用淡墨圈代表寫過，後面都是空的。旁邊一枝筆、一塊橡皮擦掉出來的小洞，還有一個小小的手印。
+- prompt: A practice sheet of a hundred small boxes, the first thirty-seven marked with plain ink circles, the rest empty, a pen, a rubbed hole and a small child handprint, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-this-side-up`　瓶子上的四個箭頭
+
+- 故事：〈芬恩的箱子放反了〉
+- 標示：1. 四個箭頭、2. 寶特瓶、3. 回收桶、4. 接成一圈
+- 畫面：一個透明的寶特瓶斜躺著，瓶身放大一個圓圈，裡面是四個往中間彎的箭頭圍成的圖案。四周各畫一樣東西：分類的手、收垃圾的車、一綑壓扁的瓶子、幾枚硬幣。
+- prompt: A clear plastic bottle with an enlarged circle showing four arrows curving inward together, around it a sorting hand, a collection truck, a bale of crushed bottles and coins, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-twelve-combs`　飛行員把三說成 tree
+
+- 故事：〈十二把羊毛梳子〉
+- 標示：1. 飛機、2. 耳機麥克風、3. 沙沙的雜音、4. 控制塔
+- 畫面：左邊飛機駕駛艙裡戴耳機的飛行員背影，右邊機場的控制塔。中間一條聲波，中段變得毛毛糙糙。旁邊用三棵小樹代表數字三。
+- prompt: A pilot in a headset seen from behind in a cockpit, a control tower on the right, a sound wave between them turning fuzzy in the middle, three little trees beside it, one naturalist-notebook sketch, pencil and light watercolour, no text in image
 
 ### ⬜ `q5-dragon-writes`　「心」字會變身
 
@@ -2107,12 +2401,61 @@
 - 畫面：從正上方看一個路口，一條寬路和一條窄路交叉。窄路口有一條停止線，立著一塊空白的倒三角形牌子，一輛小車停著；寬路上的車正通過，用箭頭表示。另一邊畫斑馬線。牌子不寫字。
 - prompt: Naturalist-notebook ink and light watercolor sketch, top-down view of an intersection of a wide road and a narrow road, a small car waiting at the stop line beside a blank inverted-triangle sign, another car passing on the wide road with an arrow, zebra crossing at one side, no people, no text in image
 
+### ⬜ `q4-bell-company`　敲出來的銅鑼
+
+- 故事：〈大家輪流陪霧鐘聊天〉
+- 標示：1. 銅片、2. 鐵鎚、3. 敲過的凹痕、4. 挖了洞的木檯
+- 畫面：一面圓銅鑼平放在中間有凹洞的木檯上，鑼面布滿一圈一圈小小的鎚痕。旁邊一把鐵鎚、一把靠在牆邊的吉他。只畫師傅的手，不畫臉。
+- prompt: A round brass gong lying on a hollowed wooden bench, rings of small hammer marks on its face, a hammer beside it and a guitar leaning on the wall, only the maker hands visible, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-bottled-fog`　真的有人賣罐裝空氣
+
+- 故事：〈芬恩賣瓶裝的霧〉
+- 標示：1. 山邊的空氣、2. 夾鏈袋、3. 小罐子、4. 下雪的山
+- 畫面：前面一個鼓鼓的透明夾鏈袋，裡面什麼也沒有。旁邊一個沒有標籤的小金屬罐。後面是有雪的高山和湖。袋子和罐子上都不寫字。
+- prompt: A puffed-up empty clear zip bag and a plain unlabelled metal can on a table, snowy mountains and a lake behind, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-captains-cushion`　穿在身上的麵粉袋
+
+- 故事：〈船長的墊子沒有寄回來〉
+- 標示：1. 棉布麵粉袋、2. 剪開的布、3. 針線、4. 做好的短褲
+- 畫面：桌上攤著一個剪開的棉布袋，旁邊是縫了一半的寬鬆短褲、針線和剪刀。布上只有模糊褪色的色塊，不畫字也不畫旗子。
+- prompt: A cut-open cotton flour sack on a table, half-sewn baggy shorts made from it, needle, thread and scissors, only faded colour patches on the cloth, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-counting-bowls`　用釘子補好的碗
+
+- 故事：〈小學徒接著數碗〉
+- 標示：1. 裂縫、2. 像訂書針的釘子、3. 小小的洞、4. 老瓷碗
+- 畫面：一個白瓷碗側放著，一條裂縫從碗口彎到碗底，縫上橫著扣了五根小小的金屬釘。旁邊放著細鑽子和幾根還沒用的ㄇ字形釘子。
+- prompt: An old porcelain bowl with a curving crack held together by a row of small metal staples, a fine drill and spare staples beside it, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-dented-pots`　敲凹的油桶會唱歌
+
+- 故事：〈芬恩的湯鍋敲凹了〉
+- 標示：1. 舊油桶、2. 敲成碗形、3. 一塊一個音、4. 兩根小棒子
+- 畫面：一個鋼鼓從斜上方看，鼓面往下凹，上面分成大大小小的橢圓形區塊。旁邊一個還沒敲過的舊油桶，桶上沒有字。鼓上放著兩根短短的鼓棒。
+- prompt: A steelpan seen from above at an angle, concave face divided into ovals of different sizes, two short mallets resting on it, an unhammered old oil drum beside it, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-dirk-boots`　會喀喀響的木屐
+
+- 故事：〈達克最小的那雙靴子〉
+- 標示：1. 木頭鞋底、2. 釘上去的帶子、3. 刻刀、4. 木屑
+- 畫面：一雙木屐斜放在工作檯上，看得見鞋底前後兩塊高高的齒。旁邊一塊還沒刻好的木坯、一堆捲捲的木屑，工具靠在後面。
+- prompt: A pair of wooden clogs on a workbench showing the two raised blocks under the sole, a half-carved blank and curled wood shavings, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
 ### ⬜ `q4-dry-ditch`　晴天也會暴漲的溪水
 
 - 故事：〈晴天的乾溝來了水〉
 - 標示：1. 山上在下雨、2. 水變濁、3. 水變快、4. 往高處走
 - 畫面：畫一條從山上流到平地的溪。遠處山頂蓋著黑雲和雨絲，近處是晴天。溪水上游是混濁的一道浪頭，下游還很淺很清。岸邊一個大人牽著孩子往高的坡上走，毛巾留在石頭上。畫面平靜，不畫有人在水裡。
 - prompt: A mountain stream seen from the side, dark rain clouds over the distant peak while the foreground is sunny, a muddy surge upstream, an adult leading a child up the bank, towel left behind, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-evan-practices`　等他把話說完
+
+- 故事：〈艾文練習說不要〉
+- 標示：1. 說話的人、2. 看著他、3. 不插嘴、4. 等到最後
+- 畫面：兩個孩子坐在矮牆上，從側後方看。一個在說話，空白的話框裡有一條斷斷續續的線，一直連到最後。另一個把手放在膝蓋上，身體朝著他聽。
+- prompt: Two children on a low wall seen from behind at an angle, one speaking with a blank speech bubble holding a broken but continuing line, the other listening with hands on knees, one naturalist-notebook sketch, pencil and light watercolour, no text in image
 
 ### ⬜ `q4-four-white-jars`　乾燥劑裡的生石灰
 
@@ -2121,12 +2464,75 @@
 - 畫面：三個小紙包排成一排，每包上面用虛線打開一個圓窗，讓人看見裡面：透明圓珠、深色細粉、白色塊狀。包裝全部空白，沒有字。旁邊一杯水離得遠遠的，中間畫一條禁止靠近的斜線。
 - prompt: Three plain desiccant sachets in a row with round cutaway windows showing clear beads, dark fine powder and white lumps, and a glass of water kept far away behind a diagonal barrier line, one naturalist-notebook sketch, pencil and light watercolour, no text in image
 
+### ⬜ `q4-fourteen-seats`　雞蛋身上的祕密代號
+
+- 故事：〈老兵的十四塊石頭坐滿了〉
+- 標示：1. 蛋殼上的小字、2. 籠子裡、3. 屋子裡、4. 院子裡
+- 畫面：一顆雞蛋放大在中間，殼上用三個小方格代表印字的位置。旁邊三個小圖：籠子裡的母雞、寬敞雞舍裡走動的母雞、草地上洗沙浴的母雞。
+- prompt: One large egg with three tiny blank boxes where the print goes, beside three small scenes, a hen in a cage, hens walking in a barn, a hen dust-bathing on grass, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-front-tooth`　可以串起來的餅
+
+- 故事：〈老水手少一顆門牙〉
+- 標示：1. 中間的洞、2. 芝麻、3. 一條繩子、4. 夾蛋
+- 畫面：五個圓圓的芝麻餅用一條粗繩子從中間的洞串起來。前面一個切開夾著煎蛋和肉片，放在小盤子上。背景淡淡畫石頭屋和海。
+- prompt: Five round sesame breads strung on a cord through their centre holes, one split open with egg and meat inside on a small plate, stone houses and sea faint behind, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
 ### ⬜ `q4-granny-by-ear`　地上的圓點和長條
 
 - 故事：〈阿嬤用耳朵認路〉
 - 標示：1. 長條：往前、2. 圓點：在這等、3. 白手杖
 - 畫面：從上往下看一段地磚路。直的一段是長條凸紋，走到路口邊換成一整排圓點凸紋，再過去就是行人穿越道。一雙鞋和一根白手杖的尖端正好碰到圓點。旁邊用小圖畫出兩種磚從側面看凸起來的樣子。
 - prompt: Top-down view of tactile paving with long raised bars leading to a strip of raised dots at a street crossing, shoes and a white cane tip touching the dots, small side profiles of both tiles, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-half-a-trough`　用耳朵找漏水的人
+
+- 故事：〈牧場的水槽只剩半槽水〉
+- 標示：1. 聽音棒、2. 耳機、3. 馬路下的水管、4. 漏水的地方
+- 畫面：馬路的剖面：上面一個戴耳機的師傅從背後看，手拿細長的聽音棒碰著地上的水表。地下一條水管，中間裂了一個小縫，水往外噴，聲音畫成一圈圈弧線往上傳。
+- prompt: A cutaway street, a worker with headphones seen from behind holding a slim listening rod to a meter, below ground a pipe with a small leak sending sound arcs upward, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-half-eaten-order`　有好多抽屜的藥櫃
+
+- 故事：〈訂單被咬掉一半〉
+- 標示：1. 小抽屜、2. 小秤、3. 包藥的紙、4. 乾乾的藥材
+- 畫面：一整面深色木頭小抽屜，有兩格拉開，露出乾乾的藥材。前面的檯子上有一把小吊秤和一張攤開的紙。抽屜上的標籤是空白的。
+- prompt: A wall of small dark wooden drawers with blank labels, two pulled open showing dried herbs, a little hand scale and an open paper wrapper on the counter, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-knocking-cook`　會自己叫賣的茶壺
+
+- 故事：〈敲船板的廚子〉
+- 標示：1. 大茶壺、2. 冒出來的熱氣、3. 推車、4. 一碗麵茶
+- 畫面：夜晚的巷子裡停著一輛小推車，車上一個很大的銅茶壺，壺嘴噴出長長的白煙。車邊放著一碗濃濃的麵茶。二樓的窗戶有一扇亮著。
+- prompt: A small street cart in a night lane with a huge copper kettle, a long plume of steam from its spout, a bowl of thick roasted-flour tea, one lit upstairs window, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-leaky-kettles`　鹿港的錫師傅
+
+- 故事：〈芬恩的水壺每一個都漏水〉
+- 標示：1. 錫做的龍、2. 柱子、3. 小鎚子、4. 錫片
+- 畫面：一座銀白色的錫燈，一條龍繞著柱子往上，鱗片一片一片。旁邊放著小鎚子、鐵尺和一片還沒成形的錫片。只畫師傅的手。
+- prompt: A silvery tin lamp with a scaled dragon winding up its pillar, a small hammer, a metal ruler and an unshaped sheet of tin beside it, only hands visible, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-letter-on-canvas`　臺南的帆布書包
+
+- 故事：〈爸爸寫在帆布背面的信〉
+- 標示：1. 厚厚的帆布、2. 縫紉機、3. 背帶、4. 書包
+- 畫面：老縫紉機上壓著一塊厚帆布，車到一半。旁邊掛著一個素色的斜背書包，沒有校名。前面放大一小塊布，看得見橫線和直線交叉。
+- prompt: A thick canvas half-sewn on an old sewing machine, a plain satchel hanging beside it, an enlarged detail of the tight over-under weave, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-line-boy`　中午的影子和一碗雞湯
+
+- 故事：〈小弟弟每天畫一條線〉
+- 標示：1. 低低的太陽、2. 長長的影子、3. 熱湯、4. 冒煙
+- 畫面：上半是一根竿子，太陽低低地照著，影子拉得很長。下半是桌上一鍋冒著熱氣的雞湯，旁邊幾個空碗和湯匙。
+- prompt: Top, a pole under a low noon sun casting a long shadow, bottom, a steaming pot of chicken soup on a table with empty bowls and spoons, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-masters-drawer`　掉下來的牙齒去哪裡
+
+- 故事：〈師傅留著一抽屜小東西〉
+- 標示：1. 丟到屋頂、2. 放枕頭下、3. 老鼠、4. 小小的牙
+- 畫面：中間一顆小小的乳牙。左上是屋頂，一條虛線從孩子的手往上飛。右下是枕頭，一隻小老鼠探出頭來。
+- prompt: A single baby tooth in the centre, a dotted line flying from a child hand up to a tiled roof, and a small mouse peeking from under a pillow, one naturalist-notebook sketch, pencil and light watercolour, no text in image
 
 ### ⬜ `q4-medicine-lock`　切到手先壓住
 
@@ -2135,12 +2541,82 @@
 - 畫面：四個小圖排成一列：一塊乾淨紗布蓋在手指上、另一隻手掌壓住、手舉得比胸口高、孩子轉頭喊大人。每格之間用小箭頭連起來。不要畫血，也不要畫傷口，手的比例要正確。
 - prompt: Four step first aid sketch: clean gauze over a finger, other palm pressing on it, hand raised above chest level, child calling an adult, small arrows between steps, no blood, one naturalist-notebook sketch, pencil and light watercolour, no text in image
 
+### ⬜ `q4-miners-cook`　三小時煮三千人的午餐
+
+- 故事：〈礦工輪流煮飯〉
+- 標示：1. 大鍋子、2. 長柄鏟、3. 蒸氣、4. 一排餐桶
+- 畫面：學校廚房裡一口很大的鍋子，兩個戴帽子、口罩的廚工從背後看，用長長的鏟子一起攪。後面排著一整列蓋好的餐桶，上面沒有字。
+- prompt: A school kitchen with a giant wok, two cooks in caps and masks seen from behind stirring with long paddles, a row of lidded meal pails behind, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-missing-dictionary`　用格子放大的電影海報
+
+- 故事：〈字書少了一本〉
+- 標示：1. 小張海報、2. 一格一格、3. 大看板、4. 粉筆和刷子
+- 畫面：左邊一隻手拿著小小的畫，上面畫滿格子。右邊是一塊很大的看板，同樣的格子放大了，畫好一半。畫的內容用一隻貓，不用真的電影人物。
+- prompt: A hand holding a small gridded picture of a cat, beside it a huge billboard with the same grid enlarged and half painted, chalk and brushes on the ground, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-net-nest`　正濱漁港的補網店
+
+- 故事：〈補網蟹要補有鳥窩的洞〉
+- 標示：1. 大漁網、2. 木梭、3. 破掉的洞、4. 圍成一圈
+- 畫面：碼頭邊的地上攤著一張很大的漁網，四五個人圍坐著，只畫背影和手。前面放大一隻手，拿著繞滿線的木梭，正穿過一個破洞。
+- prompt: A huge fishing net spread on a harbour floor with several menders sitting round it seen from behind, foreground detail of a hand passing a loaded netting needle through a hole, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-one-and-half-bowls`　凹下去的碗粿
+
+- 故事：〈鍋子裡少了一碗半〉
+- 標示：1. 凹下去的中間、2. 陶碗、3. 米漿、4. 蝦仁和肉
+- 畫面：一個小陶碗裝著褐色的碗粿，中間明顯凹下去，淋著一點醬。旁邊是同一碗的剖面，看得見裡面的肉、蝦仁和香菇。
+- prompt: A small clay bowl of brown steamed rice cake with a clear dip in the middle, beside it a cross-section showing meat, shrimp and mushroom inside, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
 ### ⬜ `q4-ox-sixty-years-late`　挖到古物先停下來
 
 - 故事：〈石牛遲到了六十年〉
 - 標示：1. 先停下來、2. 不要拔、3. 拍照記地方、4. 通知政府
 - 畫面：一個挖到一半的土坑，看得見三層不同顏色的土。中間那層露出一個舊陶罐的上半部，旁邊插著一支比例尺小棍。坑外放著停下來的鏟子，一個孩子站在繩子後面拍照。陶罐用素面，不畫族群圖紋。
 - prompt: A half-dug pit showing three soil layers with the upper half of a plain old clay jar exposed beside a scale stick, a shovel laid down, and a child behind a rope taking a photo, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-sheepproof-hat`　用葉子做的帽子
+
+- 故事：〈芬恩做了一頂羊不吃的帽子〉
+- 標示：1. 六角形的格子、2. 竹葉、3. 尖尖的頂、4. 縫線
+- 畫面：一頂斗笠從下面往上看，看得見竹條編成的六角形格子和上面鋪的竹葉。旁邊是還沒鋪葉子的竹架，一疊乾竹葉和一卷線。
+- prompt: A conical bamboo hat seen from below showing hexagonal bamboo lattice and layered leaves, beside it a bare frame, a stack of dried bamboo leaves and thread, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-shells-for-hens`　堆成小山的蚵仔殼
+
+- 故事：〈女孩不肯敲碎河蚌殼〉
+- 標示：1. 蚵仔殼、2. 磨碎、3. 母雞、4. 蛋殼
+- 畫面：左邊一座蚵仔殼堆成的小山，中間是磨碎的白色粉粒，右邊一隻母雞和一顆蛋。三樣用一條彎彎的虛線連起來。
+- prompt: A small mountain of oyster shells on the left, crushed white grit in the middle, a hen and an egg on the right, joined by a curving dotted line, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-six-one-shoe`　還不會說話，先會指
+
+- 故事：〈六個人找一隻鞋〉
+- 標示：1. 小小的手指頭、2. 順著看過去、3. 鞋子、4. 大人也看
+- 畫面：一個爬行的寶寶從背後看，一隻手撐著地，另一隻手的食指指向門口。虛線從指尖連到門邊的一隻大鞋子。旁邊大人的腳也轉向那邊。
+- prompt: A crawling baby seen from behind pointing one index finger toward a doorway, a dotted line from fingertip to a big shoe, an adult pair of feet turning that way, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-song-fare`　自己編詞的恆春民謠
+
+- 故事：〈小龍用唱歌付船錢〉
+- 標示：1. 月琴、2. 圓圓的琴身、3. 兩個人對唱、4. 瓊麻
+- 畫面：一把月琴靠在木凳上，琴身圓圓的，脖子長長的，只有兩條弦。後面是海邊的草坡和一叢葉子尖尖的瓊麻，兩個人的背影坐著對唱。
+- prompt: A long-necked moon lute with a round body and two strings leaning on a stool, two people seen from behind singing to each other, spiky sisal plants and a coastal slope, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-stitched-donkeys`　臺南的刺繡爺爺
+
+- 故事：〈誰縫了油布上的小驢子〉
+- 標示：1. 針和亮亮的線、2. 棉花墊著、3. 鼓起來的龍、4. 繡架
+- 畫面：一個木頭繡架上繃著紅布，繡著一條半立體的龍，身體鼓鼓的，有一段鱗片還沒繡，露出底下的棉花。旁邊一雙粗粗的手正拿著針。
+- prompt: A red cloth stretched on a wooden frame with a raised embroidered dragon, one unfinished stretch showing the cotton padding, a pair of thick hands holding a needle, one naturalist-notebook sketch, pencil and light watercolour, no text in image
+
+### ⬜ `q4-tooth-in-beans`　用風挑米的風鼓
+
+- 故事：〈牙齒掉進豆子桶〉
+- 標示：1. 倒稻穀的口、2. 搖的把手、3. 重的掉下來、4. 輕的吹走
+- 畫面：一臺木頭風鼓從側面看，切開一塊讓人看見裡面的風葉。上面的斗倒進稻穀，飽滿的從下面的口掉進籮筐，輕的穀殼從尾端飛出去。
+- prompt: Side view of a wooden hand-cranked winnowing machine with a cutaway showing the fan blades, heavy grain falling into a basket, light husks blowing out of the end, one naturalist-notebook sketch, pencil and light watercolour, no text in image
 
 ### ⬜ `q5-already-paid`　待用餐
 

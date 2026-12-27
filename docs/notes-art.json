@@ -531,6 +531,38 @@
   "draw": "由左到右四格小圖，同一間小屋和同一棵樹。第一格煙囪的煙直直往上；第二格樹葉微微動；第三格屋頂的旗子展開；第四格樹枝彎向一邊，一把沒有人拿的傘翻過去。四個標示各指一格。",
   "prompt": "Naturalist-notebook ink and light watercolor sketch, four small panels of the same cottage and tree in rising wind: straight chimney smoke, fluttering leaves, a waving pennant, then bent branches with an umbrella blown inside out, no people, no text in image"
  },
+ "q4-ask-the-captain": {
+  "draw": "同一隻貓的臉畫三次，從左到右：眼睛張開、瞇成一條線、又張開。耳朵放鬆朝前。旁邊只露出一隻人的手，放在自己的膝蓋上，沒有伸過去。",
+  "prompt": "The same cat face drawn three times in a row, eyes open, narrowed to a slit, open again, ears relaxed, a human hand resting on its own knee at a distance, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-bell-company": {
+  "draw": "一面圓銅鑼平放在中間有凹洞的木檯上，鑼面布滿一圈一圈小小的鎚痕。旁邊一把鐵鎚、一把靠在牆邊的吉他。只畫師傅的手，不畫臉。",
+  "prompt": "A round brass gong lying on a hollowed wooden bench, rings of small hammer marks on its face, a hammer beside it and a guitar leaning on the wall, only the maker hands visible, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-bottled-fog": {
+  "draw": "前面一個鼓鼓的透明夾鏈袋，裡面什麼也沒有。旁邊一個沒有標籤的小金屬罐。後面是有雪的高山和湖。袋子和罐子上都不寫字。",
+  "prompt": "A puffed-up empty clear zip bag and a plain unlabelled metal can on a table, snowy mountains and a lake behind, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-box-delivers": {
+  "draw": "公寓樓梯間的一排舊信箱，一隻手正把一張空白通知單放進其中一格。旁邊用虛線畫出從一戶走到下一戶的路線。信箱沒有號碼，紙上沒有字。",
+  "prompt": "A row of old apartment letterboxes with a hand slipping a blank sheet into one, a dotted route line leading from door to door, no numbers, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-captain-fish": {
+  "draw": "一隻貓坐在中間，左邊是一碟方糖，牠把頭轉開；右邊是一條魚，牠的鼻子朝著魚。後面淡淡畫一隻老虎的側臉。",
+  "prompt": "A cat sitting between a dish of sugar cubes it ignores and a fish it sniffs toward, a faint tiger profile in the background, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-captain-storm": {
+  "draw": "從上往下看的颱風，中間是圓圓的颱風眼，雲繞著它轉。旁邊用一串空白的小牌子排成長長一列，彎成一個圈，最後一張接回第一張。牌子上沒有字。",
+  "prompt": "A typhoon seen from above with a clear eye, beside it a long loop of blank name tags whose end joins its start, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-captains-cushion": {
+  "draw": "桌上攤著一個剪開的棉布袋，旁邊是縫了一半的寬鬆短褲、針線和剪刀。布上只有模糊褪色的色塊，不畫字也不畫旗子。",
+  "prompt": "A cut-open cotton flour sack on a table, half-sewn baggy shorts made from it, needle, thread and scissors, only faded colour patches on the cloth, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-cart-race": {
+  "draw": "從側面看的一條長坡道，旁邊有扶手，一個坐輪椅的人從背後看，正往上推。坡道底下用淡淡的線畫出一個又長又扁的三角形。",
+  "prompt": "Side view of a long gentle ramp with handrails, a wheelchair user seen from behind rolling up, a long flat triangle faintly drawn beneath, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
  "q4-cat-on-trial": {
   "draw": "一隻貓蜷在麥袋上睡得很熟，身上飄出幾條淡淡的彎線表示氣味。彎線飄到牆角的小洞口，一隻老鼠鼻子抬高、身體往後縮，後腳已經準備要跑。貓和老鼠的大小比例要正確，貓不要畫成可愛的卡通臉。",
   "prompt": "A cat curled asleep on grain sacks with faint curling scent lines drifting to a hole in the wall, where a mouse lifts its nose and leans back ready to run, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
@@ -538,6 +570,42 @@
  "q4-chalk-line": {
   "draw": "畫一座橋墩的側面，上面有一條直直的水尺，刻度不寫數字。由低到高畫三條不同顏色的橫線。最低那條旁邊畫正要開走的車，中間那條旁邊畫搬沙包的人，最高那條旁邊畫一家人往高處走。河水停在最低那條下面。",
   "prompt": "Side view of a bridge pier with a gauge and three coloured warning lines, a car leaving the riverbank at the lowest, workers with sandbags at the middle, a family walking uphill at the highest, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-cheese-race": {
+  "draw": "從側面看一面很陡的綠草坡，一輪圓起司彈在半空中，後面幾個遠遠的小人影跌跌撞撞。山腳有人在等。人都畫得很小，看不清臉。",
+  "prompt": "Side view of a very steep grassy hill, a round wheel of cheese bouncing down, tiny distant figures tumbling after it, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-cloud-home": {
+  "draw": "乾燥的山頂上立著一排高高的網子，白霧從左邊吹過來。右邊放大一小塊網線，線上掛著一顆顆水珠。網子下面有一條細細的接水溝，接到往山下走的水管。",
+  "prompt": "Tall mesh nets standing on a dry ridge with fog blowing through, an enlarged detail of droplets on the threads, a gutter and pipe leading downhill, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-counting-bowls": {
+  "draw": "一個白瓷碗側放著，一條裂縫從碗口彎到碗底，縫上橫著扣了五根小小的金屬釘。旁邊放著細鑽子和幾根還沒用的ㄇ字形釘子。",
+  "prompt": "An old porcelain bowl with a curving crack held together by a row of small metal staples, a fine drill and spare staples beside it, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-crab-sign": {
+  "draw": "左右兩隻招潮蟹的正面：左邊那隻眼柄直直豎起；右邊那隻眼柄往兩旁放倒，貼在殼前的溝裡。後面是泥灘和小小的洞口。大螯只有一邊特別大。",
+  "prompt": "Two fiddler crabs from the front, one with eyestalks raised upright, one with eyestalks folded sideways into grooves of the shell, one oversized claw each, mudflat burrows behind, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-dented-pots": {
+  "draw": "一個鋼鼓從斜上方看，鼓面往下凹，上面分成大大小小的橢圓形區塊。旁邊一個還沒敲過的舊油桶，桶上沒有字。鼓上放著兩根短短的鼓棒。",
+  "prompt": "A steelpan seen from above at an angle, concave face divided into ovals of different sizes, two short mallets resting on it, an unhammered old oil drum beside it, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-dirk-boots": {
+  "draw": "一雙木屐斜放在工作檯上，看得見鞋底前後兩塊高高的齒。旁邊一塊還沒刻好的木坯、一堆捲捲的木屑，工具靠在後面。",
+  "prompt": "A pair of wooden clogs on a workbench showing the two raised blocks under the sole, a half-carved blank and curled wood shavings, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-dragon-in-the-fog": {
+  "draw": "一個登山的人從背後看，站在山稜上，太陽在他身後低低的。前面的霧上有一個拉長的大影子，影子的頭旁邊圍著一圈淡淡的彩色光環。",
+  "prompt": "A hiker seen from behind on a ridge with a low sun behind, a huge stretched shadow on the fog below with a faint rainbow ring around its head, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-dragon-map": {
+  "draw": "一張只有街道線條的地圖，沒有地名。上面有幾個圓點，往外擴成一圈一圈的顏色，被風吹得往同一邊歪。角落畫一個鬆餅、一條魚和一朵花。",
+  "prompt": "A street map with no names, coloured rings spreading from several points and drifting in one wind direction, small drawings of a waffle, a fish and a flower in the corner, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-dragon-receipt": {
+  "draw": "桌上一個餅乾鐵盒，裡面塞滿長長的紙條，有幾張捲起來掉在外面。號碼的位置只畫成一排小方格。旁邊放著一顆糖和幾枚硬幣。",
+  "prompt": "A biscuit tin stuffed with long curling paper receipts, numbers shown only as a row of empty little boxes, a sweet and a few coins beside it, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
  },
  "q4-dragon-sheep": {
   "draw": "上半畫兩隻羊並排走過木柵門，門邊一隻手把一顆小石頭放進布袋。下半畫一塊木頭算板，上面刻幾條直線，線上擺著小石頭。中間用一條淡淡的箭頭連起來。木柵門和羊是故事裡的樣子，算板不要寫數字。",
@@ -547,6 +615,22 @@
   "draw": "畫一條從山上流到平地的溪。遠處山頂蓋著黑雲和雨絲，近處是晴天。溪水上游是混濁的一道浪頭，下游還很淺很清。岸邊一個大人牽著孩子往高的坡上走，毛巾留在石頭上。畫面平靜，不畫有人在水裡。",
   "prompt": "A mountain stream seen from the side, dark rain clouds over the distant peak while the foreground is sunny, a muddy surge upstream, an adult leading a child up the bank, towel left behind, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
  },
+ "q4-early-bell": {
+  "draw": "一個老式掛鐘，鐘面沒有數字，只有刻度。一隻手正把短針往前撥一格，原來的位置用虛線表示。窗外的太陽剛從山後露出來。",
+  "prompt": "An old wall clock with tick marks but no numerals, a hand moving the hour hand forward one step, its old position dotted, the sun just rising outside the window, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-evan-practices": {
+  "draw": "兩個孩子坐在矮牆上，從側後方看。一個在說話，空白的話框裡有一條斷斷續續的線，一直連到最後。另一個把手放在膝蓋上，身體朝著他聽。",
+  "prompt": "Two children on a low wall seen from behind at an angle, one speaking with a blank speech bubble holding a broken but continuing line, the other listening with hands on knees, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-figurehead-song": {
+  "draw": "河面上兩艘又深又寬的木船並排划，船頭平平的，沒有龍頭。船上一個人舉著銅鑼。划船的人穿救生衣，只畫背影。岸上沒有終點旗。",
+  "prompt": "Two deep wide wooden boats racing side by side on a river, plain prows without dragon heads, one person holding a gong, rowers in life vests seen from behind, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-foam-by-the-trough": {
+  "draw": "水池上方的樹枝上掛著一團淡黃色泡泡，旁邊放大一小塊，看得見裡面一顆顆白色的小蛋。旁邊的葉子上停著一隻褐色樹蛙，腳趾末端有圓圓的吸盤。",
+  "prompt": "A pale yellow foam nest hanging from a branch above a pond, an enlarged detail showing small white eggs inside, a brown tree frog with round toe pads on a leaf nearby, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
  "q4-follow-the-donkey": {
   "draw": "一隻驢子從側面看，四隻腳站得很穩，兩隻長耳朵都朝向前方。前面的泥土路邊緣有裂縫，少了一小塊。後面一個孩子停下來，順著驢子看的方向看過去。驢子的耳朵、鬃毛和尾巴末端的毛要畫準。",
   "prompt": "Side view of a donkey standing firm with all four feet planted and long ears pointed forward at a cracked path edge, a child behind following its gaze, accurate ears, mane and tufted tail, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
@@ -555,25 +639,89 @@
   "draw": "三個小紙包排成一排，每包上面用虛線打開一個圓窗，讓人看見裡面：透明圓珠、深色細粉、白色塊狀。包裝全部空白，沒有字。旁邊一杯水離得遠遠的，中間畫一條禁止靠近的斜線。",
   "prompt": "Three plain desiccant sachets in a row with round cutaway windows showing clear beads, dark fine powder and white lumps, and a glass of water kept far away behind a diagonal barrier line, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
  },
+ "q4-fourteen-seats": {
+  "draw": "一顆雞蛋放大在中間，殼上用三個小方格代表印字的位置。旁邊三個小圖：籠子裡的母雞、寬敞雞舍裡走動的母雞、草地上洗沙浴的母雞。",
+  "prompt": "One large egg with three tiny blank boxes where the print goes, beside three small scenes, a hen in a cage, hens walking in a barn, a hen dust-bathing on grass, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-fourth-bell": {
+  "draw": "一隻山羌從側面看，站在樹林的落葉上，身體小小的、紅褐色，額頭有黑色的線條，角很短。頭抬起來，嘴巴微張，聲音畫成兩圈弧線。離看的人遠遠的，中間隔著樹。",
+  "prompt": "Side view of a small reddish-brown Taiwanese muntjac standing on forest leaf litter, short antlers, dark lines on the forehead, mouth slightly open with two sound arcs, trees between it and the viewer, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-front-tooth": {
+  "draw": "五個圓圓的芝麻餅用一條粗繩子從中間的洞串起來。前面一個切開夾著煎蛋和肉片，放在小盤子上。背景淡淡畫石頭屋和海。",
+  "prompt": "Five round sesame breads strung on a cord through their centre holes, one split open with egg and meat inside on a small plate, stone houses and sea faint behind, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-gargoyle-riddles": {
+  "draw": "一條繩子上掛著幾張空白的紅紙和一盞花燈，下面的桌上擺一面小鼓、一面小鑼。一隻孩子的手正撕下其中一張紅紙。紙上沒有字。",
+  "prompt": "Blank red paper slips and a festive lantern hanging on a line, a small drum and a small gong on the table below, a child hand tearing one slip off, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
  "q4-granny-by-ear": {
   "draw": "從上往下看一段地磚路。直的一段是長條凸紋，走到路口邊換成一整排圓點凸紋，再過去就是行人穿越道。一雙鞋和一根白手杖的尖端正好碰到圓點。旁邊用小圖畫出兩種磚從側面看凸起來的樣子。",
   "prompt": "Top-down view of tactile paving with long raised bars leading to a strip of raised dots at a street crossing, shoes and a white cane tip touching the dots, small side profiles of both tiles, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-grinding-stones": {
+  "draw": "左邊是一塊磨石子地板的剖面，上層看得見被磨平的小石子，下面是水泥。右邊是一片磨好的地板，黃色的細銅線圍出一隻蝴蝶。",
+  "prompt": "A cutaway of terrazzo floor showing small stones ground flat at the surface over cement, beside it a finished panel with thin brass lines outlining a butterfly, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
  },
  "q4-half-a-sock": {
   "draw": "由左到右四個步驟：一小撮彎曲的羊毛、兩隻手把它拉長、手指扭轉（畫一個轉彎的箭頭）、繞成一球的毛線。最左邊加一個放大圓圈，畫一根有鱗片的羊毛。最右邊放半隻還沒織完的襪子。",
   "prompt": "Four step diagram of turning wool into yarn: curly tuft, hands drawing it out, fingers twisting with a curved arrow, finished ball beside a half-knitted sock, plus a magnified scaly wool fibre, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
  },
+ "q4-half-a-trough": {
+  "draw": "馬路的剖面：上面一個戴耳機的師傅從背後看，手拿細長的聽音棒碰著地上的水表。地下一條水管，中間裂了一個小縫，水往外噴，聲音畫成一圈圈弧線往上傳。",
+  "prompt": "A cutaway street, a worker with headphones seen from behind holding a slim listening rod to a meter, below ground a pipe with a small leak sending sound arcs upward, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-half-eaten-order": {
+  "draw": "一整面深色木頭小抽屜，有兩格拉開，露出乾乾的藥材。前面的檯子上有一把小吊秤和一張攤開的紙。抽屜上的標籤是空白的。",
+  "prompt": "A wall of small dark wooden drawers with blank labels, two pulled open showing dried herbs, a little hand scale and an open paper wrapper on the counter, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
  "q4-hens-ferry": {
   "draw": "從上往下看一條河，兩岸之間一艘小木船，船上坐著划船的人和一隻羊。左岸留著狼和一顆高麗菜，狼看著菜一臉沒興趣。河面畫七條來回的虛線箭頭，讓人數得出趟數。",
   "prompt": "Bird's-eye view of a river with a small rowing boat carrying a farmer and a goat, a bored wolf and a cabbage waiting on one bank, seven dotted arrows going back and forth, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-horse-socks": {
+  "draw": "左邊一匹馬站著，頭低低的，一隻後腳輕輕靠著。右邊同一匹馬側躺在乾稻草上，腿伸直，睡得很沉。腿的關節和蹄要畫準。",
+  "prompt": "Left, a horse dozing on its feet with head low and one hind hoof resting, right, the same horse lying flat asleep on dry straw, accurate leg joints and hooves, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-knocking-cook": {
+  "draw": "夜晚的巷子裡停著一輛小推車，車上一個很大的銅茶壺，壺嘴噴出長長的白煙。車邊放著一碗濃濃的麵茶。二樓的窗戶有一扇亮著。",
+  "prompt": "A small street cart in a night lane with a huge copper kettle, a long plume of steam from its spout, a bowl of thick roasted-flour tea, one lit upstairs window, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-laundry-list": {
+  "draw": "一枝無患子，葉子像羽毛一樣排在兩邊，掛著一串半透明的金黃色圓果。一顆切開，露出黑亮的圓種子。旁邊一盆水，水面有白白的泡泡和一塊布。",
+  "prompt": "A branch of soapberry with feather-like leaves and translucent golden round fruits, one cut open showing a shiny black seed, a basin with suds and a cloth, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-leaky-kettles": {
+  "draw": "一座銀白色的錫燈，一條龍繞著柱子往上，鱗片一片一片。旁邊放著小鎚子、鐵尺和一片還沒成形的錫片。只畫師傅的手。",
+  "prompt": "A silvery tin lamp with a scaled dragon winding up its pillar, a small hammer, a metal ruler and an unshaped sheet of tin beside it, only hands visible, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-letter-on-canvas": {
+  "draw": "老縫紉機上壓著一塊厚帆布，車到一半。旁邊掛著一個素色的斜背書包，沒有校名。前面放大一小塊布，看得見橫線和直線交叉。",
+  "prompt": "A thick canvas half-sewn on an old sewing machine, a plain satchel hanging beside it, an enlarged detail of the tight over-under weave, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-line-boy": {
+  "draw": "上半是一根竿子，太陽低低地照著，影子拉得很長。下半是桌上一鍋冒著熱氣的雞湯，旁邊幾個空碗和湯匙。",
+  "prompt": "Top, a pole under a low noon sun casting a long shadow, bottom, a steaming pot of chicken soup on a table with empty bowls and spoons, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
  },
  "q4-master-lost-voice": {
   "draw": "中間一張空白的小字條，用夾子夾在繩子上。左邊畫一把彎彎的刮皮刀和幾片刮下來的皮屑，右邊畫被大風吹得飛起來的紙和樹葉。字條往兩邊各拉一條細線，表示同一個聲音可以想到兩件事。",
   "prompt": "A blank note clipped to a drying line, with a curved scraping knife and shavings on the left and papers and leaves blown by strong wind on the right, thin lines linking both to the note, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
  },
+ "q4-masters-drawer": {
+  "draw": "中間一顆小小的乳牙。左上是屋頂，一條虛線從孩子的手往上飛。右下是枕頭，一隻小老鼠探出頭來。",
+  "prompt": "A single baby tooth in the centre, a dotted line flying from a child hand up to a tiled roof, and a small mouse peeking from under a pillow, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
  "q4-medicine-lock": {
   "draw": "四個小圖排成一列：一塊乾淨紗布蓋在手指上、另一隻手掌壓住、手舉得比胸口高、孩子轉頭喊大人。每格之間用小箭頭連起來。不要畫血，也不要畫傷口，手的比例要正確。",
   "prompt": "Four step first aid sketch: clean gauze over a finger, other palm pressing on it, hand raised above chest level, child calling an adult, small arrows between steps, no blood, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-miners-cook": {
+  "draw": "學校廚房裡一口很大的鍋子，兩個戴帽子、口罩的廚工從背後看，用長長的鏟子一起攪。後面排著一整列蓋好的餐桶，上面沒有字。",
+  "prompt": "A school kitchen with a giant wok, two cooks in caps and masks seen from behind stirring with long paddles, a row of lidded meal pails behind, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-missing-dictionary": {
+  "draw": "左邊一隻手拿著小小的畫，上面畫滿格子。右邊是一塊很大的看板，同樣的格子放大了，畫好一半。畫的內容用一隻貓，不用真的電影人物。",
+  "prompt": "A hand holding a small gridded picture of a cat, beside it a huge billboard with the same grid enlarged and half painted, chalk and brushes on the ground, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
  },
  "q4-missing-post": {
   "draw": "前景左邊是故事裡跟孩子胸口一樣高的石柱，右邊是一塊上白下黑的直立里程牌，數字的地方留空白。後面一條公路彎向遠方，遠處每隔一樣的距離再畫兩塊越來越小的牌子。",
@@ -583,9 +731,41 @@
   "draw": "畫一本攤開的小簿子，紙上一圈八個月亮，從圓的、半個、細細的、全黑，再回到圓的，用細箭頭繞一圈。簿子旁邊放一枝鉛筆，遠處海平面上一邊是落下的太陽，一邊是升起的圓月。",
   "prompt": "An open notebook with eight moon phases arranged in a circle with thin arrows, a pencil beside it, and a sea horizon where the sun sets on one side as a full moon rises on the other, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
  },
+ "q4-name-pictures": {
+  "draw": "一條彎彎的地鐵路線，每一站是一個圓角方塊，裡面各有一個簡單的圖：蝴蝶、鴨子、樹、鐘。沒有站名。第一個蝴蝶畫得最大。",
+  "prompt": "A winding metro line whose stops are rounded squares with simple pictures, a butterfly largest, a duck, a tree and a bell, no station names, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-net-nest": {
+  "draw": "碼頭邊的地上攤著一張很大的漁網，四五個人圍坐著，只畫背影和手。前面放大一隻手，拿著繞滿線的木梭，正穿過一個破洞。",
+  "prompt": "A huge fishing net spread on a harbour floor with several menders sitting round it seen from behind, foreground detail of a hand passing a loaded netting needle through a hole, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
  "q4-new-sailor-test": {
   "draw": "左右兩個小圖比較同一塊舊木頭。左邊燈在正前方，木頭看起來平平的。右邊燈放得很低，從旁邊照，刻痕出現一條條長影子。刻痕用幾條簡單的波浪和圓點代替，不要畫成字。燈用有玻璃罩的小油燈。",
   "prompt": "Side by side comparison of the same worn carved plank, lit from the front looking flat, then lit from a low side lamp showing long shadows in carved waves and dots, glass lantern, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-nico-night-off": {
+  "draw": "夜晚的街上，燈泡照著一排排裝滿魚的籃子，地上溼溼的有倒影。中間一個人從背後看，舉起一隻手喊價，四周圍著穿雨鞋的人。招牌全部空白。",
+  "prompt": "A wet night street lit by bulbs, rows of baskets full of fish, an auctioneer seen from behind with one arm raised, buyers in rubber boots around, blank shop signs, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-night-chess": {
+  "draw": "深色的紙上撒著白鹽，一支放大鏡照著，裡面看見幾顆透明的小方塊。右上角用兩種大小的圓球排成一個整齊的立方體。",
+  "prompt": "Salt on dark paper under a magnifying glass showing clear little cubes, upper corner a tidy cube built of two sizes of balls, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-notice-donkey": {
+  "draw": "兩張公文並排：左邊的線條一直一直往下，右邊的線條一橫一橫。字都畫成灰線。中間一個人的背影，頭歪向一邊在看左邊那張。",
+  "prompt": "Two letters side by side, one with vertical grey lines of writing, one with horizontal, a reader seen from behind tilting their head at the first, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-oar-goes-west": {
+  "draw": "很寬的溪谷，兩岸是高山，中間拉著一條長長的鋼纜，吊著一個裝滿綠色蔬菜的大籃子。溪邊看得見斷掉的橋墩。籃子裡沒有人。",
+  "prompt": "A wide river gorge crossed by a long steel cable carrying a hanging cage full of leafy greens, broken bridge piers below, no people in the cage, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-one-and-half-bowls": {
+  "draw": "一個小陶碗裝著褐色的碗粿，中間明顯凹下去，淋著一點醬。旁邊是同一碗的剖面，看得見裡面的肉、蝦仁和香菇。",
+  "prompt": "A small clay bowl of brown steamed rice cake with a clear dip in the middle, beside it a cross-section showing meat, shrimp and mushroom inside, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-one-bucket": {
+  "draw": "從上到下畫一條慢慢往下流的水：最上面的泉水邊有人提桶子，中間有人在石板上洗衣服，再下面一頭水牛泡在水裡，最後流進田裡。用卵石疊成池邊。",
+  "prompt": "Water stepping down through cobblestone pools, buckets filled at the spring, washing on flat stones below, a water buffalo bathing further down, then rice fields, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
  },
  "q4-overslept": {
   "draw": "天還暗著，三隻公雞站在高低不同的木樁上。最高那隻脖子伸長正在叫，中間那隻張開嘴準備接，最低那隻閉緊嘴巴忍著。遠方地平線只有一條淡淡的光。雞冠、尾羽和腳的爪子要畫準。",
@@ -595,13 +775,37 @@
   "draw": "一個挖到一半的土坑，看得見三層不同顏色的土。中間那層露出一個舊陶罐的上半部，旁邊插著一支比例尺小棍。坑外放著停下來的鏟子，一個孩子站在繩子後面拍照。陶罐用素面，不畫族群圖紋。",
   "prompt": "A half-dug pit showing three soil layers with the upper half of a plain old clay jar exposed beside a scale stick, a shovel laid down, and a child behind a rope taking a photo, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
  },
+ "q4-paper-for-the-wall": {
+  "draw": "一座老式三合院的正廳，從正面看，門上方有一塊長長的橫牌，牌子是空白的。兩邊是紅磚牆，屋簷下掛著一盞燈。不是任何一間真的房子。",
+  "prompt": "Front view of an old courtyard house main hall with a long blank board above the door, red brick walls and a lamp under the eaves, a generic house, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
  "q4-quiet-bird": {
   "draw": "畫一個小小的金屬籠子，前面有可以關緊的圓門，上面橫放一支小氧氣瓶當提把，用細管子接進籠子。裡面一隻精神很好的黃色金絲雀站在橫木上。背景是淡淡的坑道木架。鳥要畫得健康，不要畫昏倒。",
   "prompt": "Construction sketch of an old canary rescue cage with a round sealing door, a small oxygen cylinder as the handle joined by a thin tube, a lively yellow canary inside, faint mine timbers behind, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
  },
+ "q4-quiet-shepherd": {
+  "draw": "一隻羊站在兩個並排的螢幕前面，正走向右邊。螢幕上各是一張只有輪廓、沒有五官的人像。右邊螢幕下面有一個小小的點心盒。羊的瞳孔要畫成橫的。",
+  "prompt": "A sheep walking toward one of two side-by-side panels showing featureless human silhouettes, a small treat tray below the right one, horizontal pupils drawn accurately, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
  "q4-rain-barrel": {
   "draw": "畫一個剖開的木桶，看得見裡面的水。桶壁靠近水面黏著小小的卵，水裡有兩隻倒掛的孑孓和一隻逗點形的蛹，水面上站著一隻剛長好的蚊子，用箭頭連成一圈。旁邊另一個桶子蓋好細網。",
   "prompt": "Cutaway wooden rain barrel showing the mosquito life cycle, eggs on the wall near the waterline, larvae hanging, comma-shaped pupa, adult on the surface, beside a second barrel covered with fine mesh, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-rain-words": {
+  "draw": "左右兩塊同樣的人行道：左邊是乾的，灰灰一片；右邊淋溼變深，中間露出一排淺色的波浪線，代表字。旁邊站著一雙雨鞋和一把傘的邊緣。",
+  "prompt": "Two halves of one pavement, dry and plain on the left, dark with rain on the right with pale wavy lines standing for writing, rubber boots and an umbrella edge, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-ring-twice": {
+  "draw": "左邊一座有尖頂和大鐘的塔，右邊一條學校走廊，幾個孩子的背影正跑進教室。中間用四個高低不同的小鐘連起來。鐘面沒有數字。",
+  "prompt": "A clock tower on the left, a school corridor with children seen from behind running to class on the right, four small bells at different heights linking them, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-rocking-bed": {
+  "draw": "一張底下有弧形木腳的床，從床尾看，上面蓋著棉被的人只露出頭髮。兩邊用虛線畫出左右搖動的位置。窗外有月亮。",
+  "prompt": "A bed on curved rockers seen from the foot, a sleeper under a quilt with only hair showing, dotted outlines of the sway to each side, moon in the window, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-rope-shed-crab": {
+  "draw": "溪邊的剖面：一塊大石頭底下的空洞裡躲著一隻紅褐色的溪蟹，旁邊是清清的小水流和蕨類。遠方一條線往下，很遠的地方才是海。",
+  "prompt": "A cutaway mountain brook with a reddish-brown freshwater crab hiding under a stone, ferns and clear water, the sea a tiny line far below, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
  },
  "q4-same-rope": {
   "draw": "桌面上由左到右擺三圈一樣長的毛線：細長方形、正方形、圓形。每一圈裡面整齊放滿一樣大的花生，看得出越往右放得越多。旁邊放一條打了結還沒圍的毛線，表示長度都相同。",
@@ -611,17 +815,85 @@
   "draw": "中間一隻站得很神氣的小羊，嘴巴張開。四周畫四個小場景：一個人搖頭、一個空空的碗、一隻手擺著說不用、一根手指比出不要動。四個場景用細線連到羊，不要寫字，也不要畫對話框裡的文字。",
   "prompt": "A proud little sheep with its mouth open in the centre, surrounded by four small gestures: a shaking head, an empty bowl, a waving hand declining, a finger signalling stop, joined by thin lines, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
  },
+ "q4-sheepdog-words": {
+  "draw": "一隻黑白色的邊境牧羊犬，嘴裡叼著一個布偶，從一大堆球、飛盤和布偶中間走出來。每個玩具上繫著一張空白小牌子。",
+  "prompt": "A black and white border collie walking out of a big heap of balls, discs and plush toys with one toy in its mouth, a blank tag on each toy, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-sheepproof-hat": {
+  "draw": "一頂斗笠從下面往上看，看得見竹條編成的六角形格子和上面鋪的竹葉。旁邊是還沒鋪葉子的竹架，一疊乾竹葉和一卷線。",
+  "prompt": "A conical bamboo hat seen from below showing hexagonal bamboo lattice and layered leaves, beside it a bare frame, a stack of dried bamboo leaves and thread, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-shells-for-hens": {
+  "draw": "左邊一座蚵仔殼堆成的小山，中間是磨碎的白色粉粒，右邊一隻母雞和一顆蛋。三樣用一條彎彎的虛線連起來。",
+  "prompt": "A small mountain of oyster shells on the left, crushed white grit in the middle, a hen and an egg on the right, joined by a curving dotted line, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-six-one-shoe": {
+  "draw": "一個爬行的寶寶從背後看，一隻手撐著地，另一隻手的食指指向門口。虛線從指尖連到門邊的一隻大鞋子。旁邊大人的腳也轉向那邊。",
+  "prompt": "A crawling baby seen from behind pointing one index finger toward a doorway, a dotted line from fingertip to a big shoe, an adult pair of feet turning that way, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-sleepy-ewe": {
+  "draw": "四隻綠頭鴨排成一排蹲著睡，中間兩隻雙眼緊閉、嘴塞在背上。最右邊那隻朝外的眼睛是張開的。用淡淡的箭頭表示牠看的方向。",
+  "prompt": "Four mallards sleeping in a row, the middle ones with both eyes shut and bills tucked, the end one with its outward eye open, a faint arrow showing its gaze, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-sock-fire": {
+  "draw": "房子的剖面：右邊走廊滿滿的黑煙，中間一扇關著的門，門縫塞著衣服。左邊房間很乾淨，一個大人和孩子站在打開的窗邊，只畫背影。不畫火焰燒到人。",
+  "prompt": "A cutaway of a home, dark smoke filling the corridor, a closed door with cloth pushed along its gap, a clear room where an adult and child stand at an open window seen from behind, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-song-fare": {
+  "draw": "一把月琴靠在木凳上，琴身圓圓的，脖子長長的，只有兩條弦。後面是海邊的草坡和一叢葉子尖尖的瓊麻，兩個人的背影坐著對唱。",
+  "prompt": "A long-necked moon lute with a round body and two strings leaning on a stool, two people seen from behind singing to each other, spiky sisal plants and a coastal slope, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
  "q4-spoon-tail": {
   "draw": "中間一塊馬蹄形磁鐵，左邊黏著一串鐵湯匙，一支接一支像尾巴。右邊排著銅勺、木湯匙和沒有圖案的鋁罐，中間隔著一段空白，完全沒有動。材質用不同的筆觸和顏色分清楚。",
   "prompt": "A horseshoe magnet with a chain of iron spoons hanging like a tail on the left, and a copper ladle, wooden spoon and plain aluminium can lying unmoved on the right, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-stitched-donkeys": {
+  "draw": "一個木頭繡架上繃著紅布，繡著一條半立體的龍，身體鼓鼓的，有一段鱗片還沒繡，露出底下的棉花。旁邊一雙粗粗的手正拿著針。",
+  "prompt": "A red cloth stretched on a wooden frame with a raised embroidered dragon, one unfinished stretch showing the cotton padding, a pair of thick hands holding a needle, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
  },
  "q4-ten-goats": {
   "draw": "左邊畫一件暖外套，右邊畫一隻山羊，羊的背上很不高興地披著那件外套的另一隻袖子。下面畫一個孩子把兩根手指放在喉嚨上，喉嚨旁邊有幾條小波浪線表示抖動。不要出現任何字母。",
   "prompt": "A warm coat on the left and a grumpy goat on the right tangled in its sleeve, below them a child touching their throat with two fingers with small vibration lines, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
  },
+ "q4-thirty-seven-names": {
+  "draw": "一張有一百個小方格的練習紙，前面三十七格用淡墨圈代表寫過，後面都是空的。旁邊一枝筆、一塊橡皮擦掉出來的小洞，還有一個小小的手印。",
+  "prompt": "A practice sheet of a hundred small boxes, the first thirty-seven marked with plain ink circles, the rest empty, a pen, a rubbed hole and a small child handprint, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-this-side-up": {
+  "draw": "一個透明的寶特瓶斜躺著，瓶身放大一個圓圈，裡面是四個往中間彎的箭頭圍成的圖案。四周各畫一樣東西：分類的手、收垃圾的車、一綑壓扁的瓶子、幾枚硬幣。",
+  "prompt": "A clear plastic bottle with an enlarged circle showing four arrows curving inward together, around it a sorting hand, a collection truck, a bale of crushed bottles and coins, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-tooth-in-beans": {
+  "draw": "一臺木頭風鼓從側面看，切開一塊讓人看見裡面的風葉。上面的斗倒進稻穀，飽滿的從下面的口掉進籮筐，輕的穀殼從尾端飛出去。",
+  "prompt": "Side view of a wooden hand-cranked winnowing machine with a cutaway showing the fan blades, heavy grain falling into a basket, light husks blowing out of the end, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-torben-morning": {
+  "draw": "一隻啄木鳥直直攀在枯樹幹上，尾巴撐著樹，嘴正在敲，聲音畫成一圈圈弧線。遠處另一棵樹上，另一隻啄木鳥停下來，歪頭聽。",
+  "prompt": "A woodpecker braced upright on a dead trunk with its stiff tail, hammering with sound arcs spreading, another woodpecker on a far tree tilting its head to listen, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-twelve-combs": {
+  "draw": "左邊飛機駕駛艙裡戴耳機的飛行員背影，右邊機場的控制塔。中間一條聲波，中段變得毛毛糙糙。旁邊用三棵小樹代表數字三。",
+  "prompt": "A pilot in a headset seen from behind in a cockpit, a control tower on the right, a sound wave between them turning fuzzy in the middle, three little trees beside it, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-two-line-letters": {
+  "draw": "一隻手臂用三角巾掛在胸前，另一隻手拿著筆，在紙上畫出歪歪扭扭的線。旁邊一個腦的側面圖，一小塊塗上較深的顏色。不畫傷口。",
+  "prompt": "One arm resting in a sling, the other hand holding a pen making wobbly lines on paper, beside it a side view of a brain with one small patch shaded darker, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-wages-in-the-net": {
+  "draw": "前面三顆網墜：兩顆扁橢圓的石頭，兩側各有一個小凹口，其中一顆綁著繩子；一顆是陶做的。後面淡淡畫一張張開的圓形漁網，下緣掛著一排網墜。",
+  "prompt": "Three ancient net sinkers in front, two flat oval stones notched on both sides, one tied with cord, one of fired clay, a round cast net opening faintly behind with sinkers along its rim, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
  "q4-walking-star": {
   "draw": "畫一個孩子的背影，手臂伸直，拳頭舉向夜空。拳頭旁邊疊著一個半拳頭的虛線輪廓，一顆星從下面移到上面，用彎彎的箭頭表示。左上角一顆不動的星，外面畫三圈淡淡的圓弧。",
   "prompt": "How-to sketch of a child seen from behind measuring the night sky with an outstretched fist, dotted outlines showing one and a half fists of star movement, arcs around one still star, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-wet-paint": {
+  "draw": "馬路的剖面放大：白色塗料裡嵌著一顆顆透明小圓珠，一條光線從左邊車燈射進來，在珠子裡轉彎又折回去。上面是夜晚的馬路和一輛車的車燈。",
+  "prompt": "An enlarged cutaway of white road paint with tiny clear glass beads embedded, a headlight ray entering a bead and bouncing back, a night road with a car above, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
+ },
+ "q4-who-wastes-more": {
+  "draw": "一張大長方形，先從中間分成兩半，其中一半再分成兩半，一直分下去，像蝸牛殼一樣愈來愈小，每一塊的形狀都一樣。旁邊一張對折的紙。沒有字母和數字。",
+  "prompt": "A large rectangle halved again and again in a shrinking spiral, every piece the same shape, a folded sheet of paper beside it, no letters or numbers, one naturalist-notebook sketch, pencil and light watercolour, no text in image"
  },
  "q4-wool-tree": {
   "draw": "同一隻羊的前後兩張圖。左邊毛厚厚的，圓得像一朵雲。右邊剛剪完，身體小了一圈，腿看起來變長，身上套著一件簡單的布外衣，站在擋風的木牆後面。兩張圖的頭和腳要一樣大，看得出瘦掉的都是毛。",

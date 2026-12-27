@@ -4,6 +4,7 @@
   "curriculum": ["英 Ac-II-1", "綜 Cb-II-1"],
   "grade": 4,
   "thread": "daily",
+  "remark": {"title": "記得一千個名字的狗", "kind": "wild", "text": "貝絲只要聽見對的話，就知道該怎麼做。美國有一隻跟牠一樣的邊境牧羊犬，叫做切瑟，主人是一位退休的教授。他拿玩具給牠，告訴牠這個玩具叫什麼，一個一個教。三年下來，切瑟記住了一千零二十二個玩具，每一個名字都不一樣，叫牠去拿哪一個，牠就去拿哪一個。後來停下來，不是狗記不住，是人沒有時間教了。", "sketch": ["邊境牧羊犬", "一堆玩具", "叫到的那一個", "有名字"], "sources": ["https://www.eurekalert.org/news-releases/530867", "https://www.pbs.org/wgbh/nova/article/chaser-dog-obituary"]},
   "status": "published",
   "zone": "cloud-pasture",
   "giver": "巴肯",

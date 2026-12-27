@@ -4,6 +4,7 @@
   "grade": 4,
   "curriculum": ["數 N-4-10", "數 S-4-1"],
   "thread": "companion",
+  "remark": {"title": "長長的無障礙坡道", "kind": "why", "text": "比賽的時候，坡愈緩，車子愈好推。學校和車站旁邊的無障礙坡道，用的就是這個道理。臺灣的規定是，坡道往上一公尺，至少要鋪十二公尺長，算起來大約斜五度，比故事裡最緩的那一條還要平。坐輪椅的人自己轉輪子，才上得去。下次看到坡道繞了一大圈，就知道它為什麼不走近路。", "sketch": ["往上一公尺", "十二公尺長", "扶手", "輪椅"], "sources": ["https://www-ws.gov.taipei/001/Upload/845/relfile/-1/845/d0c47cb1-3dea-4d6e-bdf2-e15df6b02c22.pdf", "https://www.nlma.gov.tw/filesys/file/chinese/dept/br2/br1011225-2.pdf"]},
   "status": "published",
   "zone": "seven-wells",
   "giver": "修推車的叔叔",

@@ -304,6 +304,139 @@ describe('smoke：任務指引', () => {
     delete p.story[last.questId];
     expect(actOf(quests, 'millstone', p, zones)!.questId).toBe(last.questId);
   });
+  describe('四年級五條支線升成主線：從前的存檔不卡住、不重演', () => {
+    const over = (p: Progress, ...ids: string[]) => { for (const id of ids) p.story[id] = { beat: 9, at: null, ending: 'x', turns: [] }; };
+    const RAISED = ['q4-chalk-line', 'q4-knocking-cook', 'q4-laundry-list', 'q4-missing-post', 'q4-oar-goes-west'] as const;
+    type Progress = ReturnType<typeof defaultSave>['progress'];
+    const town = (id: string) => zones.find((z) => z.id === quests.find((q) => q.questId === id)!.zone)!;
+    const line = (zone: string) => quests.filter((q) => q.thread === 'main' && q.zone === zone).sort((a, b) => a.act! - b.act!).map((q) => q.questId);
+    /** 四年級照讀的順序，每一幕。地點先後照遊戲的路線 */
+    const book = route(4).filter((z) => !z.home && z.grade === 4).flatMap((z) => [z.story, ...line(z.id)]);
+    /** 從前的存檔：走到 id 前一幕為止，升格的幕一律還沒接 */
+    const old = (upTo: string) => { const p = structuredClone(defaultSave('測', 4).progress); p.flags.push('volume-4', 'part-one-read-4', 'part-two-read-4'); over(p, zones.find((z) => z.home)!.story, ...book.slice(0, book.indexOf(upTo)).filter((id) => !(RAISED as readonly string[]).includes(id))); return p; };
+    /** 照手札一幕一幕走完這一卷，記下走過哪些 */
+    const rest = (p: Progress) => {
+      const told: string[] = [];
+      for (let i = 0; i < 60; i++) {
+        const z = nextStop(route(4), quests, p, 4); if (!z || z.grade !== 4) break;
+        const id = p.story[z.story]?.ending ? actOf(quests, z.id, p, zones)!.questId : z.story;
+        expect(p.story[id]?.ending).toBeFalsy(); // 做完的不會再叫人做一次
+        told.push(id); over(p, id);
+      }
+      return told;
+    };
+    test('新的存檔：三十八幕照順序走完，才看得到第三部結尾', () => {
+      const p = old(book[0]!);
+      expect(rest(p)).toEqual(book); expect(book).toHaveLength(38);
+      for (const id of RAISED) expect(quests.find((q) => q.questId === id)!.thread).toBe('main');
+      expect(partsDone(route(4), quests, p, 4).map((x) => x.id)).toEqual(['one', 'two', 'three']);
+    });
+    for (const id of RAISED) {
+      const q = quests.find((x) => x.questId === id)!, at = book.indexOf(id), next = book[at + 1];
+      test(`${id}：從前做完的，不再演，直接走下一幕`, () => {
+        const p = old(id); over(p, id);
+        expect(stateOf(q, p)).toBe('done');
+        expect(scriptAt(quests, town(id), q.beats[0]!.object, p, zones)).not.toBe(id);
+        const told = rest(p); expect(told[0]).toBe(next); expect(told).not.toContain(id);
+        expect(partsDone(route(4), quests, p, 4)).toHaveLength(3);
+      });
+      test(`${id}：從前做到一半的，照原來那一段接著演`, () => {
+        for (const beat of q.beats.keys()) {
+          const p = old(id); p.story[id] = { beat, at: beat ? null : 'a02', ending: null, turns: [] };
+          expect(stateOf(q, p)).toBe('taken'); expect(actOf(quests, q.zone, p, zones)!.questId).toBe(id);
+          expect(scriptAt(quests, town(id), q.beats[beat]!.object, p, zones)).toBe(id);
+          expect(rest(p)).toEqual(book.slice(at));
+        }
+        // 做到一半，後面的主線卻已經走過了：留著可以接著演，不擋後面的路
+        const later = [...book.slice(at + 1)], p = old(id); p.story[id] = { beat: 1, at: null, ending: null, turns: [] }; p.tracked = id;
+        if (!next) p.flags.push('part-three-read-4'); else over(p, later[0]!);
+        expect(trackedOf(quests, p)).toBe(q); expect(scriptAt(quests, town(id), q.beats[1]!.object, p, zones)).toBe(id);
+        expect(rest(p)).toEqual(later.slice(1));
+      });
+      test(`${id}：沒接過、後面的主線已經走過的，變成補看，不擋路也不叫人回頭`, () => {
+        const p = old(id), later = book.slice(at + 1);
+        if (!next) p.flags.push('part-three-read-4'); else over(p, later[0]!);
+        expect(passed(id, quests, zones, p)).toBe(true);
+        expect(actOf(quests, q.zone, p, zones)?.questId).not.toBe(id);
+        expect(scriptAt(quests, town(id), q.beats[0]!.object, p, zones)).toBe(id); // 找到那個人，還是演得到
+        expect(rest(p)).toEqual(later.slice(1)); expect(partsDone(route(4), quests, p, 4)).toHaveLength(3);
+        // 後一幕只走到一半也一樣
+        if (next) { const half = old(id); half.story[next] = { beat: 1, at: null, ending: null, turns: [] }; expect(actOf(quests, q.zone, half, zones)?.questId ?? next).toBe(next); expect(rest(half)).toEqual(later); }
+      });
+    }
+    test('洗衣單從前可以比〈半塊拓片〉早做：早做完的，那一幕照樣要走，後面也打得開', () => {
+      for (const ending of ['x', null]) {
+        const p = old('m4-half-rubbing'); p.story['q4-laundry-list'] = { beat: 1, at: null, ending, turns: [] };
+        expect(passed('m4-half-rubbing', quests, zones, p)).toBe(false);
+        const told = rest(p); expect(told[0]).toBe('m4-half-rubbing'); expect(told).toContain('m4-read-to-him'); expect(p.story['m4-unscraped-sheet']?.ending).toBe('x');
+      }
+    });
+    test('剛走完五張紙條、還沒看結尾頁的，接著演埃德；看過結尾頁的不用回頭', () => {
+      const p = old('q4-oar-goes-west');
+      expect(partsDone(route(4), quests, p, 4)).toHaveLength(2); expect(nextStop(route(4), quests, p, 4)!.id).toBe('old-ferry');
+      p.flags.push('part-three-read-4');
+      expect(partsDone(route(4), quests, p, 4)).toHaveLength(3); expect(unfinished(town('q4-oar-goes-west'), quests, p, zones)).toBe(false);
+    });
+  });
+  describe('支線升上來的三幕：編號不變，舊存檔不卡關、不重演', () => {
+    const over = (p: ReturnType<typeof defaultSave>['progress'], ...ids: string[]) => { for (const id of ids) p.story[id] = { beat: 9, at: null, ending: 'x', turns: [] }; };
+    const actsOf = (zone: string) => [zones.find((z) => z.id === zone)!.story, ...quests.filter((q) => q.zone === zone && q.thread === 'main').sort((a, b) => a.act! - b.act!).map((q) => q.questId)];
+    /** 從這個存檔一路往下走，記下每一幕 */
+    const walk = (zone: string, p: ReturnType<typeof defaultSave>['progress']) => { const seen: string[] = []; for (let q = actOf(quests, zone, p, zones); q && seen.length < 20; q = actOf(quests, zone, p, zones)) { seen.push(q.questId); over(p, q.questId); } return seen; };
+    for (const [id, zone] of [['q5-steady-shepherd', 'thunder-cliff'], ['q6-attic-table', 'star-tower'], ['q6-ten-steps-a-day', 'road-tower']] as const) {
+      const acts = actsOf(zone), i = acts.indexOf(id), town = zones.find((z) => z.id === zone)!, q = quests.find((x) => x.questId === id)!, grade = town.grade as 5 | 6;
+      const save = (n: number) => { const p = structuredClone(defaultSave('測', grade).progress); over(p, ...acts.slice(0, n)); return p; };
+      test(`${id}：新存檔照順序走到`, () => {
+        expect(i).toBeGreaterThan(0);
+        expect(walk(zone, save(1))).toEqual(acts.slice(1));
+      });
+      test(`${id}：從前做完了，不重演，直接接下一幕`, () => {
+        const p = save(i); over(p, id);
+        expect(actOf(quests, zone, p, zones)?.questId).toBe(acts[i + 1]);
+        expect(walk(zone, p)).toEqual(acts.slice(i + 1));
+      });
+      test(`${id}：從前做到一半，從那一段接下去`, () => {
+        for (const start of [i, acts.length]) { // 主線剛走到這裡；主線早就走完了
+          const p = save(start);
+          p.story[id] = { beat: 1, at: q.beats[1]!.at, ending: null, turns: [] };
+          expect(scriptAt(quests, town, q.beats[1]!.object, p, zones)).toBe(id);
+          if (start === i) expect(actOf(quests, zone, p, zones)!.questId).toBe(id);
+          over(p, id);
+          expect(walk(zone, p)).toEqual(acts.slice(start === i ? i + 1 : acts.length));
+        }
+      });
+      test(`${id}：沒有接過，主線已經走到後面，只算補看`, () => {
+        const p = save(acts.length); delete p.story[id];
+        if (id === 'q5-steady-shepherd') p.story['ch-g5-missing-word'] = { beat: 0, at: 'a02', ending: null, turns: [] }; // 雷痕崖最後一幕，後面是封印書庫
+        expect(passed(id, quests, zones, p)).toBe(true);
+        expect(actOf(quests, zone, p, zones)).toBeUndefined(); expect(unfinished(town, quests, p, zones)).toBe(false);
+        expect(scriptAt(quests, town, q.beats[0]!.object, p, zones)).toBe(id); // 要看還是看得到
+        if (i < acts.length - 1) { // 下一幕才做到一半：留在那一幕，不叫人回頭
+          const half = save(i); half.story[acts[i + 1]!] = { beat: 0, at: quests.find((x) => x.questId === acts[i + 1])!.beats[0]!.at, ending: null, turns: [] };
+          expect(actOf(quests, zone, half, zones)!.questId).toBe(acts[i + 1]!);
+          over(half, acts[i + 1]!); expect(walk(zone, half)).toEqual(acts.slice(i + 2));
+        }
+      });
+    }
+    test('〈來借宿的信使〉從前第一幕之後就能做：先做過它，前面的七幕一幕也不會被跳過', () => {
+      const acts = actsOf('thunder-cliff');
+      for (const n of [1, 3, 8]) for (const ending of ['x', null]) {
+        const p = structuredClone(defaultSave('測', 5).progress); over(p, ...acts.slice(0, n));
+        p.story['q5-steady-shepherd'] = { beat: 1, at: 'g01', ending, turns: [] };
+        expect(walk('thunder-cliff', p)).toEqual(acts.slice(n).filter((id) => ending === null || id !== 'q5-steady-shepherd'));
+      }
+    });
+    test('雷痕崖走完了、還沒進封印書庫的舊存檔：先補這一幕，再往西走', () => {
+      const p = structuredClone(defaultSave('測', 5).progress), acts = actsOf('thunder-cliff'), library = zones.find((z) => z.id === 'sealed-library')!;
+      for (const z of route(5).filter((x) => x.term !== 'summer' && x.id !== 'sealed-library')) over(p, ...actsOf(z.id));
+      p.flags.push('volume-5', 'part-one-read-5');
+      delete p.story['q5-steady-shepherd'];
+      expect(nextStop(route(5), quests, p, 5)!.id).toBe('thunder-cliff'); expect(closedTo(library, p)).toBe(true);
+      expect(actOf(quests, 'thunder-cliff', p, zones)!.questId).toBe('q5-steady-shepherd');
+      over(p, acts.at(-1)!);
+      expect(nextStop(route(5), quests, p, 5)!.id).toBe('sealed-library'); expect(closedTo(library, p)).toBe(false);
+    });
+  });
   test('五卷接著讀：上一卷讀完才翻得到下一卷，設定改回來也不會漏看', () => {
     const base = zones.find((z) => z.id === 'millstone')!, four = { ...base, id: 'four', grade: 4, story: 'ch-g4-x' } as Zone, seven = { ...base, id: 'seven', grade: 7, story: 'ch-g7-x' } as Zone;
     const two = route(3).filter((z) => z.home || z.grade === 3 || z.grade === 5), all = [...two, four, seven], p = structuredClone(defaultSave('測', 3).progress);

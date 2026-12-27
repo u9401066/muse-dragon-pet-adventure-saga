@@ -7,6 +7,7 @@
     "綜 Bb-II-2"
   ],
   "thread": "companion",
+  "remark": {"title": "會中獎的收條", "kind": "place", "text": "小龍好想要一張自己的收條。在臺灣，買東西的收條還可能中獎。七十多年前，很多店家不肯開發票，政府就少收到很多稅。當時的財政廳長任顯群想到一個辦法：在發票上印號碼，讓大家對獎。這下子買東西的人都記得要發票，店家不開也不行。民國四十年開始實施，那一年收到的稅，比前一年多了七成多。你家的發票都收在哪裡？", "sketch": ["一疊發票", "一排號碼", "放發票的盒子", "小零食"], "sources": ["https://www4.nccu.edu.tw/~joe/Comm/luckstrike_20220206.pdf", "https://www.storm.mg/lifestyle/1318391"]},
   "status": "published",
   "zone": "parchment-mill",
   "giver": "幼龍",

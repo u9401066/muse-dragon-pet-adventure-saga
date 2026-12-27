@@ -4,6 +4,7 @@
   "curriculum": ["綜 Bb-II-2"],
   "grade": 4,
   "thread": "daily",
+  "remark": {"title": "羊認得你的臉", "kind": "wild", "text": "羊聽得出叔叔劈柴的聲音，還認得出他的臉。英國劍橋大學的研究員，給八隻羊看照片。先教牠們認四個陌生的名人，挑對了就有點心吃。後來把名人和別人的照片放在一起，十次裡面，羊大約有八次會走向對的那一張。更厲害的是，天天照顧牠們的人，沒有教過，羊從照片上也常常認得出來。叔叔沒說話，羊一樣知道是他。", "sketch": ["兩張照片", "走過去的羊", "點心盒", "認得的人"], "sources": ["https://www.cam.ac.uk/research/news/sheep-are-able-to-recognise-human-faces-from-photographs", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5717684"]},
   "status": "published",
   "zone": "cloud-pasture",
   "giver": "劈柴的叔叔",

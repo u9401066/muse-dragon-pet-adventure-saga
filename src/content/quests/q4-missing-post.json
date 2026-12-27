@@ -3,7 +3,8 @@
   "title": "河岸石柱少了一根",
   "curriculum": ["數 N-4-8", "社 Ca-II-2", "自 INc-II-4"],
   "grade": 4,
-  "thread": "daily",
+  "thread": "main",
+  "act": 4,
   "remark": {"title": "路邊的里程牌", "kind": "place", "text": "豆溝村的路，每四分之一公里有一根石柱。臺灣的公路也有，每一公里立一塊，在路的右邊，從起點零公里開始數。牌子上半是白的，黑字寫這條路幾號。下半是黑的，白字寫幾公里。兩面的數字都一樣，走反方向也看得懂。車子壞在半路，說得出旁邊牌子的數字，來幫忙的人就找得到你。坐車的時候，可以跟旁邊的人比賽誰先看到。", "sketch": ["上白下黑", "每一公里", "路的右邊", "石柱"], "sources": ["https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0040014&flno=116"]},
   "status": "published",
   "zone": "old-ferry",
@@ -12,11 +13,11 @@
   "needs": ["done:m4-two-maps"],
   "cast": {"cart-dad": "趕車的爸爸", "pasture-visitor": "趕車家的女孩", "edd": "埃德", "boot-soldier": "補靴子的老兵", "bean-granny": "豆溝村的婆婆", "lost-courier-horse": "信使馬"},
   "beats": [
-    {"object": "post-zero", "at": "a01", "until": "b01", "objective": "趕車的爸爸要去豆溝村收豆子，馬車停在價錢牌南邊的石柱旁邊。去問他還有沒有位子"},
+    {"object": "post-zero", "at": "a00", "until": "b01", "objective": "趕車的爸爸要去豆溝村收豆子，馬車停在價錢牌南邊的石柱旁邊。去問他還有沒有位子"},
     {"object": "post-quarter", "at": "b01", "until": "c01", "objective": "馬車要先繞去餵水。你們先走，沿著路往南，找到第二根石柱，看看它兩面刻了什麼"},
     {"object": "ferry-lanes", "at": "c01", "until": "d01", "objective": "怎麼走都走回同一根石柱。埃德的小屋牆上有以前的走法，進去找找看"},
     {"object": "post-quarter", "at": "d01", "until": "e01", "objective": "第二天早上，馬車在南邊那根石柱等你們。帶著抄好的走法，再出發一次"},
-    {"object": "boot-soldier", "at": "e01", "objective": "回到渡口，信使馬忽然自己跑了。馬蹄印是一個圓弧，前面沒有爪子。跟著它", "trail": {"mark": "hoof", "way": [[13, 27], [13, 25], [13, 23], [12, 23]], "others": [{"mark": "boot", "way": [[12, 27], [9, 26], [5, 26]], "note": "鞋底有一個圓圈，是老兵的靴印。他早上去南邊撿柴，跟馬沒有關係。"}, {"mark": "pad", "way": [[14, 27], [16, 25], [16, 23]], "note": "圓圓的一小團，是小龍的腳。牠跑錯邊了，跑到一半又跑回來。"}]}}
+    {"object": "boot-soldier", "at": "e01", "objective": "回到渡口，信使馬忽然自己跑了。馬蹄印是一個圓弧，前面沒有爪子。跟著它", "trail": {"mark": "hoof", "way": [[13, 27], [13, 25], [13, 23], [12, 23]], "others": [{"mark": "boot", "way": [[12, 27], [12, 26], [5, 26]], "note": "鞋底有一個圓圈，是老兵的靴印。他早上去南邊撿柴，跟馬沒有關係。"}, {"mark": "pad", "way": [[14, 27], [16, 25], [16, 23]], "note": "圓圓的一小團，是小龍的腳。牠跑錯邊了，跑到一半又跑回來。"}]}}
   ],
   "adds": [
     {"id": "post-zero", "kind": "clue", "sprite": "detail-milestone", "name": "渡口的石柱", "at": [15, 15], "talk": ["石柱朝北的那一面刻著「豆溝村 2」，朝南的那一面刻著「渡口 0」。每個字都刻得很深。"]},
@@ -29,6 +30,7 @@
     {"object": "post-zero", "talk": ["「豆溝村 2」的下面，多了一行新刻的小字：「村子搬了，走大路。」字的旁邊刻了一隻很小的鵝。"]}
   ],
   "nodes": {
+    "a00": {"type": "narration", "text": "雨只下了一個晚上。你剛把五張小紙條拿出來，趕車家的女孩就在外面喊，說她爸爸要去豆溝村，車上還有位子。你把紙條又夾回手札裡，等哪天出不了門再排。", "en": "It rained for only one night. You take out your five notes. Then the girl calls you from outside. Her father is going to Bean Village, and there is room for you! You put the notes back in your book. They can wait for a rainy day.", "next": "a01"},
     "a01": {"type": "narration", "text": "八月九日下午三點，一輛馬車停在價錢牌南邊的石柱旁邊。趕車的爸爸正在把空麻袋疊到車上。他要去南邊的豆溝村收豆子，說好天黑以前回來，剩下的位子，剛好坐得下兩個人跟一條龍。", "en": "It is three in the afternoon. A cart stops by the stone post. The girl's father is going to Bean Village. There is room for you.", "listen": "cart", "next": "a02"},
     "a02": {"type": "line", "speaker": "cart-dad", "text": "很近，才兩公里！我每年去兩次，從來沒有走錯，閉著眼睛都會到！", "en": "It is only two kilometers away! I go there twice a year. I never get lost. I can go there with my eyes closed!", "next": "a03"},
     "a03": {"type": "line", "speaker": "pasture-visitor", "text": "爸爸，你上次閉著眼睛，我們就掉到水溝裡了。", "en": "Dad, last time you closed your eyes, we fell into a ditch.", "next": "a04"},

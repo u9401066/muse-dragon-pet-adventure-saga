@@ -8,13 +8,13 @@
   ],
   "grade": 6,
   "thread": "main",
-  "act": 3,
+  "act": 4,
   "status": "published",
   "zone": "road-tower",
   "giver": "愛爾莎",
   "note": "愛爾莎把一個布包放在地圖室的地板上，打開來是九片舊地圖。她說，這一次她不拼，她想請畫圖的人自己拼。",
   "needs": [
-    "done:m6-four-villages"
+    "done:q6-ten-steps-a-day"
   ],
   "cast": {
     "rhodes": "羅德",
@@ -91,8 +91,8 @@
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "八月十三日，下著小雨。地圖室的地上鋪了一塊乾淨的布，愛爾莎跪在旁邊，把九片舊圖一片一片放上去。去年她在客棧裡把它貼好了，貼得很漂亮，前幾天又沿著原來的裂痕，一片一片拆開。",
-      "en": "On August 13th, it was raining. Elsa put nine pieces of an old map on a clean cloth. Last year she had put them together. Now she had taken them apart again.",
+      "text": "八月十五日下午，下起了小雨。你搬了兩天石頭，指甲縫裡的土還洗不乾淨。地圖室的地上鋪了一塊乾淨的布，愛爾莎跪在旁邊，把九片舊圖一片一片放上去。去年她在客棧裡把它貼好了，貼得很漂亮，前幾天又沿著原來的裂痕，一片一片拆開。",
+      "en": "On the afternoon of August 15th, it was raining. Elsa put nine pieces of an old map on a clean cloth. Last year she had put them together. Now she had taken them apart again.",
       "listen": "pieces",
       "next": "a02"
     },
@@ -676,8 +676,8 @@
     },
     "d08a": {
       "type": "narration",
-      "text": "你再拿出另一張，是昨天他自己寫的新命令。最後一句是：「天黑以前少了一個，不要等天亮，去找。」你把兩張並排放在桌上。一張是十年前想的，一張是昨天想的，怕的都是同一件事。",
-      "en": "You took out another paper, yesterday's new order. \"If one is missing at dark, do not wait for morning. Go and find him.\" You put them next to each other. The words were different, but they were afraid of the same thing.",
+      "text": "你再拿出另一張，是三天前他自己寫的新命令。最後一句是：「天黑以前少了一個，不要等天亮，去找。」你把兩張並排放在桌上。一張是十年前想的，一張是三天前想的，怕的都是同一件事。",
+      "en": "You took out another paper, his new order from three days ago. \"If one is missing at dark, do not wait for morning. Go and find him.\" You put them next to each other. The words were different, but they were afraid of the same thing.",
       "listen": "missing",
       "next": "t02"
     },
@@ -842,7 +842,7 @@
           "level": "retrieve",
           "prompt": "賽勒斯要在哪一天、哪裡宣布事情？",
           "choices": [
-            "八月十三日，在書塔的大廳",
+            "八月十五日，在書塔的大廳",
             "八月三十一日，在學徒庭",
             "八月三十一日，長明塔前面",
             "沒有寫哪一天，只說很快"

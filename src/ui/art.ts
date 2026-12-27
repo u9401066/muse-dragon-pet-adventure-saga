@@ -79,6 +79,7 @@ export const PEOPLE: Readonly<Record<string, string>> = {
   船工的大兒子: 'dock-son', 戴草帽的男孩: 'village-boy', 抱南瓜的女孩: 'village-girl', 船燈蛾: 'lamp-moth-restored', 沒有軍隊的戰旗: 'torn-banner-restored',
   布蘭: 'bran', 茉莉: 'molly', 老師: 'teacher', 皮普: 'pip', 希爾薇: 'sylvie',
   歐珀: 'opal', 雅各: 'jacob', 芙洛阿嬤: 'flo', 羅比: 'robby', 蘇晴老師: 'sunny', 達奇: 'dutch', 奧利: 'ollie', 葛洛: 'gelo', 蘇拉: 'sura', 喝茶的人: 'waiting-man', 灰頭巾的太太: 'joyi-mother', 哈莫: 'miner-hammo', 艾佛: 'ivor', 諾爾: 'noel', 葛萊: 'gray', 小貴: 'guy', 席格: 'sig', 要當第一名的弟弟: 'first-boy', 剪羊毛的阿姨: 'shearer', 裁縫: 'tailor', 等路的人: 'waiting-man', 奧托: 'otto', 迪爾克: 'dirk', 喬依: 'joyi', 伊索德: 'isolde', 皮亞: 'pia', 米雅: 'mia', 羅瑞: 'rory', 迪迪: 'didi', 蓋文: 'gavin', 安妮: 'annie', 安琪: 'angie', 莎莉: 'sally', 迷路的人: 'payne', 諾恩: 'noen', 瑪琪: 'maggie', 裴兒: 'perle', 朵絲: 'doss', 葛斯: 'gus', 碧琪: 'bitsy', 大鬍子: 'gib', 露西: 'bell-rider', 洛倫: 'lorin', 沃特: 'walt', 貝娜: 'bena', 賀曼阿公: 'herman', 蜜娜: 'mina', 佩里: 'copy-boy', 莉亞: 'lia', 路克: 'luke', 波莉: 'polly', 藍迪: 'randy', 奧斯卡: 'oscar', 傑普: 'jep', 培恩: 'payne', 吉博: 'gib', 鋪路的大鬍子: 'gib', 餵雞的小貴: 'guy', 康拉的媽媽: 'conrad-mother',
+  伯恩: 'burn', 海瑟: 'hather', 培登: 'pole-father', 埃德的新幫手: 'pole-father', 拉斯: 'las', 提默: 'young-carpenter', 蕾雅: 'ribbon-woman',
 };
 /** 沒有這個表情時，依序改用相近的 */
 const NEAR: Readonly<Record<string, readonly string[]>> = {

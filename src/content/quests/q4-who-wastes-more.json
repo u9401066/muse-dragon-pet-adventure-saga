@@ -9,6 +9,7 @@
     "自 INg-II-3"
   ],
   "thread": "daily",
+  "remark": {"title": "怎麼對折都像自己的紙", "kind": "why", "text": "一張皮紙分成六塊或九塊，剩下的可以一樣多。影印用的 A4 紙，也藏著一個分紙的祕密。把它對折，會變成 A5，形狀跟原來一樣，只是小一號，再折還是一樣。不是每一張紙都可以，長和寬要配得剛剛好。所以從最大的 A0 開始，一直對切，切四次就是十六張 A4，一點邊邊也不會剩。凱雅和班森聽了，大概就不用吵了。拿一張來折折看。", "sketch": ["最大的一張", "對切一次", "再切一次", "十六張"], "sources": ["https://www.cl.cam.ac.uk/~mgk25/iso-paper.html", "https://www.historytoday.com/archive/months-past/lichtenberg-ratio"]},
   "status": "published",
   "zone": "parchment-mill",
   "giver": "凱雅和班森",

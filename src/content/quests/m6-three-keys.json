@@ -737,12 +737,18 @@
       "speaker": "boy",
       "text": "好，那就先喊一、二、三。你想好了，再寫信告訴我喔。我每天都在這裡提水。",
       "en": "OK. We will just count one, two, three. Write to me when you know. I am here every day.",
-      "next": "d01"
+      "next": "v03"
     },
     "v02": {
       "type": "narration",
       "text": "第四句還空著。唱完三句，橋上的小孩就一起拉第四把，大喊一聲「嘿」。那個弟弟喊得最大聲，喊完才發現自己忘了拉，水桶又掉回河裡去了。",
       "en": "Line four is still empty. After three lines, the children pull again and shout, \"Hey!\" The little brother shouts the loudest, but he forgets to pull. The bucket falls back into the river.",
+      "next": "v03"
+    },
+    "v03": {
+      "type": "narration",
+      "text": "橋頭坐著一個瘦瘦的老伯伯，在替水桶換新繩子，腳邊放著一枝槳。那是從前在舊渡口划船的埃德，他搬來石磨鎮跟女兒艾妲住，已經一年多了。他叫那個弟弟站到他後面，前面三把先看，第四把再一起拉。",
+      "en": "A thin old man sits by the bridge. He is putting a new rope on the bucket. There is an oar at his feet. It is Edd, the man with the boat from Old Ferry. He has lived here with his daughter Ada for more than a year. \"Stand behind me,\" he tells the little brother. \"Watch three times. Then we pull together.\"",
       "next": "d01"
     },
     "d01": {

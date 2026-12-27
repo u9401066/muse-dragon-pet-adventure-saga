@@ -23,7 +23,7 @@
     {"object": "ferry-bell", "talk": ["鐘繩上綁了三段紅線。數完三段就放手，小龍也不會數錯。"]},
     {"object": "lookout-grass", "talk": ["泥地上有新的腳印，小小的，每一個都分成兩半。你站在草的這一邊看，沒有再往前走。"]}
   ],
-  "remark": {"title": "會「汪」的小鹿", "text": "臺灣的山上真的有這種小鹿，叫做山羌，是臺灣最小的鹿。牠受到驚嚇的時候，會發出很像狗叫的聲音，所以又叫「吠鹿」。山羌多半自己過日子，膽子很小，看見人就會躲開。在山上遇見牠，站在原地安靜地看就好，不要追，不要摸，也不要餵牠。你聽過哪一種動物的叫聲，跟你想的不一樣呢？", "sources": ["https://zoo.kcg.gov.tw/zh-tw/animal/37/", "https://newtalk.tw/news/view/2025-09-02/991216", "https://tmrc.tiec.tp.edu.tw/resfle/upload/RSR20190112153438K0M/%E5%B1%B1%E7%BE%8C.pdf"]},
+  "remark": {"title": "會「汪」的小鹿", "kind": "wild", "text": "臺灣的山上真的有這種小鹿，叫做山羌，是臺灣最小的鹿。牠受到驚嚇的時候，會發出很像狗叫的聲音，所以又叫「吠鹿」。山羌多半自己過日子，膽子很小，看見人就會躲開。在山上遇見牠，站在原地安靜地看就好，不要追，不要摸，也不要餵牠。你聽過哪一種動物的叫聲，跟你想的不一樣呢？", "sketch": ["短短的角", "圓圓的耳朵", "受驚的叫聲", "樹林"], "sources": ["https://zoo.kcg.gov.tw/zh-tw/animal/37/", "https://newtalk.tw/news/view/2025-09-02/991216", "https://tmrc.tiec.tp.edu.tw/resfle/upload/RSR20190112153438K0M/%E5%B1%B1%E7%BE%8C.pdf"]},
   "nodes": {
     "a01": {"type": "narration", "text": "八月十五日傍晚，埃德去提水，請小龍替他敲收船鐘。小龍答應得很大聲。噹，噹，噹，敲完了，牠覺得很好聽，又想不起來剛才是二還是三。", "en": "It is evening. Edd asks the dragon to ring the bell three times. Ding, ding, ding. Was that two or three? The dragon is not sure.", "listen": "bell", "next": "a02"},
     "a02": {"type": "narration", "text": "噹。", "en": "Ding.", "next": "a03"},

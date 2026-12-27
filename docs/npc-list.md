@@ -4342,7 +4342,7 @@
 - 地圖：正面立牌一張（先借用 `woman`）
 - 外觀：`a sturdy medieval hide washer of forty-three, red cheeks, brown hair tied back, tall waterproof boots, oilcloth sleeve covers, long wooden tongs`
 ### 埃德 `edd`
-〈舊渡口〉。艾妲的爸爸，四年級不說破。五十七歲，男，1.73 公尺。
+〈舊渡口〉。艾妲的爸爸，四年級最後一幕的最後一頁才說出來。五十七歲，男，1.73 公尺。
 - 臉與髮：晒黑的瘦臉，灰白短髮，額頭有帽子壓出來的印子
 - 衣著：捲起來的褲管，洗到發白的麻布衫
 - 隨身物：兩支磨細的木槳，一枚銅幣
@@ -6645,3 +6645,33 @@
 - 莎莉：三十八歲，紅鞋帶，頭髮包布巾，手指上總是纏著一段紅線。地圖借 `woman`
 - 安妮、安琪：九歲，雙胞胎，長得一模一樣，同色的淺黃裙子。安妮的辮子綁在右邊，安琪綁在左邊。畫面上不要分出誰比較大。地圖借 `girl`
 - 外觀（雙胞胎）：`identical nine-year-old medieval twin girls, round faces, light brown hair in a single side braid (one on the right, one on the left, mirrored), pale yellow dresses, each holding one corner of a red flowered cloth`
+
+## 國一支線的新人物：灰渡
+
+### 提默 `young-carpenter`
+
+年輕木匠，跟著一車木頭來幫埃德造渡船，不相信看不見的人能磨刀。二十一歲，男，1.77 公尺。
+
+- 臉與髮：瘦長臉，下巴尖，淺褐色頭髮剪得很短，沾著木屑；耳朵大，一不好意思就整隻變紅
+- 衣著：灰綠色短外套，袖子捲到手肘，米白襯衫，深棕色長褲，膝蓋補過
+- 隨身物：外套口袋裡一把銼刀和一把釘子，走路會碰出聲音；耳朵上夾一截炭筆
+- 姿態與脾氣：手腳長，常常蹲著躲人；嘴上不服氣，認錯很快
+- 關係：第一次考葛瑞就給聽出來，後來每五天來坐一次，坐下就閉眼睛
+- 立繪：neutral、surprised
+- 地圖：灰渡船屋旁 `[8,25]`，站著。輪廓高瘦、口袋鼓鼓的，主色灰綠；現在借用 `man`
+- 外觀：`a lanky young medieval carpenter of twenty-one, narrow face, pointed chin, very short light-brown hair with sawdust in it, large ears turning red, grey-green short jacket with sleeves rolled to the elbows, cream shirt, dark brown trousers patched at the knees, a file and nails bulging in his jacket pocket, a stub of charcoal behind one ear`
+
+### 培登 `pole-father`
+### 埃德的新幫手（培登，還沒說出名字以前） `pole-father`
+第二村撐木筏男孩的爸爸，從前只叫「拉繩子的爸爸」，〈纜繩割破船夫的手掌〉裡第一次說出名字。長相照原本的設定；那件事以後，右手掌纏一圈乾淨的白布條。
+
+### 伯恩 `burn`
+從前替長明城跑急信的騎手，馬老了以後改用走的。〈三百一十二人的床位〉那天站在界石外面，〈門階裡長著一個貝殼〉起站上地圖。四十八歲，男，1.76 公尺。
+- 臉與髮：長臉，晒得很深，灰黑短髮，眉毛上有一道舊疤
+- 衣著：磨白的皮外套，斜背的信差大包，靴跟磨得一邊高一邊低
+- 隨身物：一根送給人的木湯杓，包在布裡
+- 姿態與脾氣：記不得人的長相，記得每一家的門階；走路很快，講話很慢
+- 地圖：正面立牌一張（先借用 `barlow`）
+- 外觀：`a weathered medieval courier of forty-eight, long tanned face, short grizzled hair, an old scar through one eyebrow, worn pale leather coat, large satchel across his chest, boots with uneven worn heels, holding a wooden ladle wrapped in cloth`
+### 蕾雅 `ribbon-woman`
+就是綁布條的女人，三年級叫「小蘆」。〈蕾雅不想再叫小蘆〉以後，大家改叫她本來的名字。長相同「小蘆」那一節。

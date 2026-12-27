@@ -4,12 +4,12 @@
   "curriculum": ["數 N-4-5", "數 N-4-7", "國 Ac-II-3", "英 Ab-II-2"],
   "grade": 4,
   "thread": "main",
-  "act": 7,
+  "act": 8,
   "status": "published",
   "zone": "evening-bell",
   "giver": "門後的女人",
   "note": "再過幾天船就要開了。那半句話是你打的，這件事你還沒有告訴門後的人。",
-  "needs": ["done:m4-one-seat"],
+  "needs": ["done:q4-knocking-cook"],
   "cast": {"cabin-boy": "小水手", "las": "拉斯", "nico": "尼可", "old-sailor": "老水手", "door-voice": "門後的女人", "hailey": "海莉"},
   "beats": [
     {"object": "lamp-door", "at": "a01", "until": "b01", "objective": "再過幾天就要走了。去燈室門口，跟門後的人說實話"},
@@ -259,8 +259,8 @@
     },
     "b04b": {
       "type": "narration",
-      "text": "貓在他的頭上。沒有人告訴他，因為大家都忙著笑。這是二月四日以後，你第一次聽見整條船一起笑。",
-      "en": "The cat was on his head! Everyone laughed. You did not hear that for a long time.",
+      "text": "貓在他的頭上。沒有人告訴他，因為大家都忙著笑。拉斯笑得最大聲，笑到一半想起鍋子，喊了一聲「湯！」，就往船艙裡跑。",
+      "en": "The cat was on his head! No one told him. Everyone was laughing. Las was the loudest. Then he shouted, \"My soup!\" and ran inside.",
       "next": "b05"
     },
     "b05": {

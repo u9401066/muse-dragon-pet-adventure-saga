@@ -4,6 +4,7 @@
   "grade": 4,
   "curriculum": ["數 N-4-3", "數 R-4-1"],
   "thread": "daily",
+  "remark": {"title": "三小時煮三千人的午餐", "kind": "life", "text": "替四十八戶煮湯，鹽錯一點點就不得了。你在學校吃的午餐，煮的人更多。臺中有一所國中，廚房除了煮給自己的學生，還煮給附近七所學校，加起來三千多人。早上八點，十三位廚房人員已經忙得停不下來，三個小時就要全部煮好。算一算，一個人要顧兩百多個小朋友的飯。明天打菜的時候，看看你們學校的飯菜是誰煮的。", "sketch": ["大鍋子", "長柄鏟", "蒸氣", "一排餐桶"], "sources": ["https://blog.104.com.tw/school-lunch-hero", "https://tc.edu.tw/page/e78c96c9-54fc-453a-8119-72e5d4d0dcde/activity-school-content?id=104160"]},
   "status": "published",
   "zone": "seven-wells",
   "giver": "達克",

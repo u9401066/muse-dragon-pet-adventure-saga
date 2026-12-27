@@ -7,7 +7,8 @@
     "國 Ca-III-2"
   ],
   "grade": 6,
-  "thread": "greywater",
+  "thread": "main",
+  "act": 3,
   "status": "published",
   "zone": "road-tower",
   "giver": "守路的人",
@@ -143,7 +144,7 @@
   "remark": {
     "title": "用手鋪的山路",
     "kind": "why",
-    "text": "每天鋪十步、隔天會不見的路是編的。不過用手一塊一塊鋪路的人，現在還有。臺灣的山上有一種「手作步道」，志工拿簡單的工具，用附近的石頭、木頭和土來修。帶頭的步道師會先走一遍，看石頭、土和水是什麼關係，再決定怎麼做。水最麻煩，下雨時水一直順著路流，會把路沖成一條溝，所以要讓水分成一段一段，往旁邊流出去。臺東的嘉明湖步道，從二〇一六年開始就用這種做法，一段一段地修。下次走山路，低頭看看腳底下，說不定有人蹲在那裡很久。",
+    "text": "每天鋪十步、隔天會不見的路是編的。不過用手一塊一塊鋪路的人，現在還有。臺灣的山上有一種「手作步道」，志工拿簡單的工具，用附近的石頭、木頭和土來修，不必從山下運水泥上去。帶頭的步道師會先走一遍，看石頭、土和水是什麼關係，再決定怎麼做。水最麻煩，下雨時水一直順著路流，會把路沖成一條溝，所以要讓水分成一段一段，往旁邊流出去。臺東的嘉明湖步道，從二〇一六年開始就用這種做法，一段一段地修。下次走山路，低頭看看腳底下，說不定有人蹲在那裡很久。",
     "sketch": [
       "平的一面朝上",
       "小石頭塞縫",
@@ -287,7 +288,7 @@
     "p01": {
       "type": "passage",
       "title": "雷夫教人鋪路的五句話",
-      "text": "（雷夫說，我寫。括號裡是我自己加的。他說五句就夠了，再多，鏟子就生鏽了。）\n\n一、先挖。挖到土捏起來不黏手才可以停。\n人家走的是上面，路壞掉，都是從下面先壞。\n（今天挖到我的膝蓋那麼深。小龍掉進去一次，牠說牠是在量深度。）\n\n二、大的放底下，小的放上面，最小的拿來塞縫。\n塞到你用腳去踢，它動也不動，才算好。\n（我踢了，它沒有動，我的腳趾動了。）\n\n三、路的中間要高一點點，高一根手指就夠了。\n下雨的時候，水才知道要往兩邊走。\n（他說完，指著塔前面那條大路，問我是誰鋪的，中間凹，兩邊高，一下雨就變成水溝。我說我不知道，他氣得把鏟子放下來走了一圈。）\n\n四、每塊石頭都有一面最平，那是它的臉。臉要朝上。\n（我有三塊放反了。他沒有說話，把那三塊挖起來，還給我。）\n\n五、每十步，放一塊白的。\n不可以先放。要等前面那十步都留住了，才可以放。\n（我問他為什麼，他說，先放了，路又不見，半夜走路的人會數錯。）\n\n【他沒有算進去的第六句】\n中午要吃飯。吃飽了，石頭會變輕。\n（小龍說這一句最重要，應該排第一。）\n\n【我問他的】\n問：你不知道哪一步會留下來，那鋪的時候，在想什麼？\n答：在想這一塊要放哪裡。",
+      "text": "（雷夫說，我寫。括號裡是我自己加的。他說五句就夠了，再多，鏟子就生鏽了。）\n\n一、先挖。挖到土捏起來不黏手才可以停。\n人家走的是上面，路壞掉，都是從下面先壞。\n（今天挖到我的膝蓋那麼深。小龍掉進去一次，牠說牠是在量深度。）\n\n二、大的放底下，小的放上面，最小的拿來塞縫。\n塞到你用腳去踢，它動也不動，才算好。\n（我踢了，它沒有動，我的腳趾動了。）\n\n三、路的中間要高一點點，高一根手指就夠了。\n下雨的時候，水才知道要往兩邊走。\n（他說完，指著塔前面那條大路，問我是誰鋪的，中間凹，兩邊高，一下雨就變成水溝。我說我不知道，他氣得把鏟子放下來走了一圈。）\n\n四、每塊石頭都有一面最平，那是它的臉。臉要朝上。\n（我有三塊放反了。他沒有說話，把那三塊挖起來，還給我。）\n\n五、每十步，放一塊白的。\n不可以先放。要等前面那十步都留住了，才可以放。\n（我問他為什麼，他說，先放了，路又不見，半夜走路的人會數錯。）\n\n【石頭從哪裡來】\n挖土的時候，土裡就有。先用那些，不夠再去河邊撿。\n每隔一段，還要橫著埋一排大的。水流到那裡，會自己轉彎，流到旁邊的草地去。\n（小龍問為什麼不用灰泥黏起來，比較快。他說，黏死了，水沒有地方走，冬天一結冰，整片都會裂開。）\n\n【他沒有算進去的第六句】\n中午要吃飯。吃飽了，石頭會變輕。\n（小龍說這一句最重要，應該排第一。）\n\n【我問他的】\n問：你不知道哪一步會留下來，那鋪的時候，在想什麼？\n答：在想這一塊要放哪裡。",
       "questions": [
         {
           "id": "q6-ten-steps-a-day-p01-1",
@@ -779,8 +780,8 @@
     },
     "d11": {
       "type": "narration",
-      "text": "女孩把那四根手指長的路看了又看，問雷夫明天還去不去。雷夫說，去啊。守路的人說，那就要有兩個人。他說完，後面一下子圍過來好多人，有昨天不敢寫名字的，有借鏟子來的，還有一個連晚餐都帶好了。",
-      "en": "\"Are you going out again tomorrow?\" asked the girl. \"Of course,\" said Ralph. \"Then you need a partner,\" said the road keeper. Suddenly, many people stood around them. Some had brought their own shovels.",
+      "text": "女孩把那四根手指長的路看了又看，問雷夫今天還去不去。雷夫說，去啊，今天的十步還沒有鋪。守路的人說，那就要有兩個人。他說完，後面一下子圍過來好多人，有昨天不敢寫名字的，有借鏟子來的，還有一個連晚餐都帶好了。",
+      "en": "\"Are you going out again today?\" asked the girl. \"Of course,\" said Ralph. \"Then you need a partner,\" said the road keeper. Suddenly, many people stood around them. Some had brought their own shovels.",
       "listen": "partner",
       "next": "d12"
     },
@@ -823,21 +824,21 @@
     },
     "e01": {
       "type": "narration",
-      "text": "第一天鋪了三十一步。有的太高，有的歪，有一段像蛇，鋪的人堅持那樣比較好看。雷夫一早就回頭修別人的，修到中午，一塊都還沒有鋪。他把鏟子一插，把大家叫過來，從第一句開始教：先挖。",
-      "en": "On the first day, they made thirty-one steps. Some were too high, and one part looked like a snake. Ralph spent the whole morning fixing them. Then he called everyone over and began to teach. \"First, you dig.\"",
+      "text": "當天中午就動手，鋪到太陽下山，一共三十一步。有的太高，有的歪，有一段像蛇，鋪的人堅持那樣比較好看。雷夫一直回頭修別人的，修了半天，自己一塊都還沒有鋪。他把鏟子一插，把大家叫過來，從第一句開始教：先挖。",
+      "en": "On the first day, they made thirty-one steps. Some were too high, and one part looked like a snake. Ralph spent the whole afternoon fixing them. Then he called everyone over and began to teach. \"First, you dig.\"",
       "listen": "spent",
       "next": "e02"
     },
     "e02": {
       "type": "narration",
-      "text": "三天以後，每一段都看得出是誰鋪的。烤麵包的人鋪的石頭特別圓，補鞋的人塞縫塞得最密。女孩那一段很直，中間忽然彎了一點，她說那是打噴嚏。白石頭不夠，雷夫就准大家把家裡缺了角的白盤子拿來，整個倒扣著嵌進土裡。",
-      "en": "After three days, you could tell who had made each part. The baker used round stones. The girl's part was very straight, with one small turn in the middle. \"I sneezed,\" she said.",
+      "text": "教過就不一樣了。到了第二天傍晚，每一段都看得出是誰鋪的。烤麵包的人鋪的石頭特別圓，補鞋的人塞縫塞得最密。女孩那一段很直，中間忽然彎了一點，她說那是打噴嚏。白石頭不夠，雷夫就准大家把家裡缺了角的白盤子拿來，整個倒扣著嵌進土裡。",
+      "en": "By the next evening, you could tell who had made each part. The baker used round stones. The girl's part was very straight, with one small turn in the middle. \"I sneezed,\" she said.",
       "listen": "sneezed",
       "next": "e02a"
     },
     "e02a": {
       "type": "narration",
-      "text": "守路的人把值班簿翻到新的一頁，畫了三欄：誰鋪的，幾步，到哪裡。前面兩欄他每天都寫得很滿。最後一欄他先寫「霧」，擦掉，改成「第六百三十三塊白石頭」。他說這樣比較清楚，明天來的人，知道要從哪裡接。",
+      "text": "守路的人把值班簿翻到新的一頁，畫了三欄：誰鋪的，幾步，到哪裡。前面兩欄一下子就寫滿了。最後一欄他先寫「霧」，擦掉，改成「第六百三十塊白石頭」。他說這樣比較清楚，明天來的人，知道要從哪裡接。",
       "en": "The road keeper opened a new page in his book. Who made it? How many steps? How far? For the last one, he wrote the number of the newest white stone, so tomorrow's people would know where to begin.",
       "listen": "newest",
       "next": "e03"
@@ -852,22 +853,22 @@
     },
     "f01": {
       "type": "narration",
-      "text": "雷夫一天還是十步，早上兩個人綁著一條繩子出去，傍晚回來。他鋪過的那一段，慢慢有了別的東西。先是第一百步的地方多了一個水桶，後來多了一棵用木架撐著的小樹，葉子只有八片，影子只夠蓋住一隻貓。",
-      "en": "Ralph still made ten steps a day. But things began to grow on the road behind him. First there was a water bucket, and then a very small tree. Its shadow was just big enough for one cat.",
+      "text": "雷夫這一天還是十步，第二天也是十步，兩個人綁著一條繩子出去，傍晚回來。他鋪過的那一段，開始有了別的東西。當天下午，第一百步的地方多了一個水桶，隔天早上，水桶旁邊又多了一棵用木架撐著的小樹，葉子只有八片，影子只夠蓋住一隻貓。",
+      "en": "Ralph still made ten steps a day. But there were new things on the road behind him. First there was a water bucket, and the next morning, a very small tree. Its shadow was just big enough for one cat.",
       "listen": "shadow",
       "next": "f01a"
     },
     "f01a": {
       "type": "narration",
-      "text": "踩石頭的女孩每天都來學，後來又多了一個第一村的男孩，他搬石頭很慢，可是每一塊都會先找臉。雷夫給他們一人一根新的木棍，叫他們自己刻。女孩第一天就刻了十道，男孩只刻一道。雷夫看了看那一道，說，這一步可以。",
-      "en": "The girl came to learn every day, and then a boy from the first village came, too. Ralph gave each of them a new stick. The girl cut ten lines on her first day. The boy cut only one. \"That is a good one,\" said Ralph.",
+      "text": "踩石頭的女孩第一個來學，第二天又多了一個第一村的男孩，他搬石頭很慢，可是每一塊都會先找臉。雷夫給他們一人一根新的木棍，叫他們自己刻。女孩第一天就刻了十道，男孩只刻一道。雷夫看了看那一道，說，這一步可以。",
+      "en": "The girl came to learn first, and the next day a boy from the first village came, too. Ralph gave each of them a new stick. The girl cut ten lines on her first day. The boy cut only one. \"That is a good one,\" said Ralph.",
       "listen": "learn",
       "next": "f02"
     },
     "f02": {
       "type": "narration",
-      "text": "守路的人把木欄鋸了，做成一張長椅，放在第十塊白石頭旁邊。他每天傍晚坐在那裡，等車輪的聲音回來。有人問他，等人怎麼不看看風景。他說他有在看，那邊就是風景，那個小小的、會動的灰點。",
-      "en": "The road keeper cut up the old gate and made a long seat. Every evening he sat beside the tenth white stone and waited for the sound of a wheel. \"I'm looking at the view,\" he said.",
+      "text": "守路的人把木欄鋸了，敲敲打打弄了一個晚上，做成一張長椅，放在第十塊白石頭旁邊。第二天傍晚，他就坐在那裡，等車輪的聲音回來。有人問他，等人怎麼不看看風景。他說他有在看，那邊就是風景，那個小小的、會動的灰點。",
+      "en": "The road keeper cut up the old gate and made a long seat. The next evening, he sat beside the tenth white stone and waited for the sound of a wheel. \"I'm looking at the view,\" he said.",
       "listen": "view",
       "next": "f03"
     },
@@ -883,7 +884,7 @@
       "type": "ending",
       "endingId": "thirty-steps",
       "title": "大家一起往東邊鋪了三十一步路",
-      "entry": "八月十七日，天剛亮。路上有一段像蛇，有一段特別圓，有一段走到一半打了一個噴嚏。路邊扣著兩個白盤子，一個畫著藍色的花。雷夫推著車過來，又往旁邊那條草地繞過去，繞到一半，停住，自己笑出來，把車頭轉回路上。守路的人站在旁邊，手上沒有布。他對雷夫說，早。",
+      "entry": "八月十五日，天剛亮。路上有一段像蛇，有一段特別圓，有一段走到一半打了一個噴嚏。路邊扣著兩個白盤子，一個畫著藍色的花。雷夫推著車過來，又往旁邊那條草地繞過去，繞到一半，停住，自己笑出來，把車頭轉回路上。守路的人站在旁邊，手上沒有布。他對雷夫說，早。",
       "rewards": [
         {
           "kind": "coins",
@@ -895,7 +896,7 @@
       "type": "ending",
       "endingId": "ten-steps",
       "title": "雷夫一天十步，後面種了第一棵樹",
-      "entry": "六千二百四十步，一步六十公分，雷夫把這個數字圈了起來。問他路要通到哪裡，他說快到了，筆停在紙上空白的地方。他收了兩個徒弟，兩個人天天為白石頭該放前面還是後面吵架。他還是照自己的步子走，守路的人傍晚坐在椅子上等他，那塊布他拿來擦椅子了。",
+      "entry": "六千二百四十步，一步六十公分，雷夫把這個數字圈了起來。問他路要通到哪裡，他說快到了，筆停在紙上空白的地方。他收了兩個徒弟，兩個人從第一天就為白石頭該放前面還是後面吵架。他還是照自己的步子走，守路的人傍晚坐在椅子上等他，那塊布他拿來擦椅子了。",
       "rewards": [
         {
           "kind": "coins",

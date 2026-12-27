@@ -7,13 +7,13 @@
   ],
   "grade": 4,
   "thread": "main",
-  "act": 7,
+  "act": 8,
   "status": "published",
   "zone": "seven-wells",
   "giver": "希爾薇",
   "note": "葛蘭大人沒有回答湯瑪的話。希爾薇決定自己走一趟衡塔，可是山上已經開始下雪了。",
   "needs": [
-    "done:m4-read-aloud"
+    "done:q4-chalk-line"
   ],
   "cast": {
     "mori": "莫里",
@@ -123,7 +123,7 @@
     }
   ],
   "nodes": {
-    "a01": {"type": "narration", "text": "十月十五日，希爾薇把背袋放在井邊，一樣一樣往裡面放東西。她把湯瑪那張小紙條看了一次，又放回胸前的口袋裡。", "en": "It is October 15. Sylvie packs her bag by the well. She reads Thomas's little note again. She puts it back in her pocket.", "next": "a02"},
+    "a01": {"type": "narration", "text": "十月三十日，雨停了，太陽出來了。希爾薇把背袋放在井邊，靠著那把新釘好的水尺，一樣一樣往裡面放東西。她把湯瑪那張小紙條看了一次，又放回胸前的口袋裡。", "en": "It is October 30. The rain is over, and the sun is out. Sylvie packs her bag by the well, next to the new water ruler. She reads Thomas's little note again. She puts it back in her pocket.", "next": "a02"},
     "a02": {"type": "line", "speaker": "sylvie", "text": "信寫了，沒有回。那就用走的去問。從這裡到衡塔，翻過一座山，五天。", "en": "I wrote a letter. He did not answer. So I will walk there and ask him. It is five days over the mountain.", "next": "a03"},
     "a03": {"type": "line", "speaker": "dirk", "text": "這個時候上山？山頂昨天就白了。糧車走慣的人，十月以後都要看天色才敢走。", "en": "Now? The top of the mountain is white! Even the drivers look at the sky first.", "next": "a04"},
     "a04": {"type": "narration", "text": "希爾薇從背袋最底下，拿出一張摺了又摺的紙，邊邊都磨毛了。那是去年你們第一次出門那天，報信的人交給你們的，教人家糧車怎麼上山。那時候，你還不知道有什麼用。", "en": "Sylvie takes out an old paper. You got it last year, on your first day on the road. It tells drivers how to go up a mountain.", "next": "p01"},
@@ -138,8 +138,8 @@
     "a11": {"type": "narration", "text": "希爾薇把須知攤開來晾乾。角落那行鉛筆字被雪水泡過，糊成一片灰灰的，再也看不出來了。她說沒關係，她已經背起來了。", "en": "Sylvie dries the old paper. The pencil words are gone. The snow washed them away. \"It is all right,\" she says. \"I know them now.\"", "next": "a12"},
     "a12": {"type": "line", "speaker": "dragon", "expr": "sad", "text": "那個鈴聲，後來有人去接牠嗎？", "en": "That bell in the snow... did someone help it?", "next": "a13"},
     "a13": {"type": "line", "speaker": "sylvie", "text": "我請達克託人往山裡找了。等雪小一點，我們再去問葛蘭大人。", "en": "Dirk sent some men to look. We will go again when the snow stops.", "next": "a14"},
-    "a14": {"type": "narration", "text": "雪一直沒有小。十月過完了，你忙著替大家算過冬的木柴。有一天，艾文站在你旁邊，等你算完一整頁，才敢開口。", "en": "The snow does not stop. October is over. You count wood for the winter. One day Evan stands next to you. He waits until you finish.", "next": "a15"},
-    "a15": {"type": "line", "speaker": "evan", "text": "我、我阿嬤又叫我來問。下個月初十，到底是誰來秤？她說要早一點講好，大家心裡才不會慌。", "en": "My grandma asks again. Who will weigh the grain? She wants us to talk about it now. Then people will not worry.", "next": "a16"},
+    "a14": {"type": "narration", "text": "雪一直沒有小。回來的第二天，你就開始替大家算過冬的木柴。艾文站在你旁邊，等你算完一整頁，才敢開口。", "en": "The snow does not stop. The next day, you start to count wood for the winter. Evan stands next to you. He waits until you finish.", "next": "a15"},
+    "a15": {"type": "line", "speaker": "evan", "text": "我、我阿嬤又叫我來問。再過四天就是初十了，到底是誰來秤？她說要早一點講好，大家心裡才不會慌。", "en": "My grandma asks again. It is the tenth in four days. Who will weigh the grain? She wants us to talk about it now. Then people will not worry.", "next": "a16"},
     "a16": {"type": "narration", "text": "「衡塔會安排的。」你說。為了讓大家放心，你畫了一張很漂亮的發糧表，四十八格，一格一戶，一戶一袋，貼在布告板上。最底下寫著：「照這張表，就不會錯。」", "en": "\"The Grain Tower will tell us,\" you say. You make a nice chart for the board. It has forty-eight boxes. One house, one sack. \"Follow this chart,\" it says.", "next": "a17"},
     "a17": {"type": "narration", "text": "達克看了說好，昆恩看了也說好。表上什麼都有，只有一格你空著，因為你也不知道要填誰：看秤的人。", "en": "Dirk likes it. Quinn likes it, too. There is only one empty box. You do not know the name. \"The person at the scale,\" it says.", "next": "b01"},
     "b01": {"type": "narration", "text": "十一月初十，天還沒亮，你被腳步聲吵醒。一雙、兩雙、好多雙，踩在凍硬的地上，都走得很快。沒有人說話，也沒有人敲鍋子。", "en": "It is November 10. It is still dark. You hear feet outside. Two feet, ten feet, so many feet. They walk fast. Nobody talks.", "next": "b02"},
@@ -147,7 +147,7 @@
     "b03": {"type": "line", "speaker": "mori", "text": "好、好消息是，四十八袋都到了。壞消息是，秤拿去修了，書吏也沒有來。給我的單子就畫到這裡，後面怎麼發，沒有畫。", "en": "G-good news. All 48 sacks are here. Bad news. The scale is broken. The scribe did not come. Nobody told me what to do.", "next": "b04"},
     "b04": {"type": "narration", "text": "「有沒有給我們的信？」你問。莫里把口袋一個一個翻出來，裡面有一截蠟燭、兩條繩子、一顆驢子不肯吃的梨子，就是沒有信。", "en": "\"Is there a letter for us?\" you ask. Mori looks in all his pockets. He has a candle, some rope, and a pear. There is no letter.", "next": "b05"},
     "b05": {"type": "line", "speaker": "mori", "text": "布袋裡只有我的單子。大人的信有一匹老馬在送，牠認得路，不用人騎，自己就會走來。照理說，早就應該到了啊。", "en": "There was only my paper in the bag. An old horse takes his letters. It knows the road. It walks here all alone. It must be here by now.", "next": "b06"},
-    "b06": {"type": "narration", "text": "沒有人看見什麼老馬。山上的雪下了三個星期，連烏鴉都不飛過來了。", "en": "Nobody saw a horse. It snowed on the mountain for three weeks.", "next": "b07"},
+    "b06": {"type": "narration", "text": "沒有人看見什麼老馬。山上的雪下了十天，連烏鴉都不飛過來了。", "en": "Nobody saw a horse. It snowed on the mountain for ten days.", "next": "b07"},
     "b07": {"type": "narration", "text": "莫里照時間把袋子卸在地上，一排一排，跟以前一樣。可是沒有人念名字，沒有人站在前面。兩百多個人圍成一圈，看著那些袋子。", "en": "He puts the sacks on the ground in lines. But nobody reads the names. People stand around the sacks and look at them.", "next": "b08"},
     "b08": {"type": "line", "speaker": "quinn", "text": "停收的信上，有沒有說這個月的糧是多少？", "en": "Did the letter say how much we get this month?", "next": "b09"},
     "b09": {"type": "line", "speaker": "hunt", "text": "沒有。會不會……這是最後一次了？我們說他偷，他生氣了，以後就不送了。", "en": "No. Maybe this is the last time. We called him a thief. Maybe he is angry.", "next": "b10"},
@@ -185,7 +185,7 @@
     "d08": {"type": "battle", "foe": "lost-courier-horse", "next": "d09"},
     "d09": {"type": "narration", "text": "馬停下來了。牠用鼻子碰碰布告板，碰碰大秤的空架子，又碰碰你的手。然後牠跪下前腳，讓你把信袋拿下來，長長地吐了一口氣。", "en": "The horse stops. It touches the board with its nose. It touches your hand. Then it goes down on its knees. You can take the bag now.", "next": "d10"},
     "d10": {"type": "narration", "text": "小龍走過去，跟馬鼻子碰鼻子，嘰嘰咕咕說了一會兒。「牠說牠在雪裡聽見鈴聲，搖了三次。牠想走過來，可是忘了要先抬哪一隻腳。」", "en": "The dragon talks to the horse, nose to nose. \"It heard our bell in the snow,\" says the dragon. \"Three times. It wanted to come. But it did not know the way.\"", "next": "d11"},
-    "d11": {"type": "narration", "text": "你想起十月的那個山谷，那個鈴聲繞了一圈，又回到原來的地方。全礦場等了三個星期的信，那時候就在離你們不遠的雪裡，背在牠的背上。", "en": "You think of that day. The bell went around and around. Everyone was waiting for this letter. It was so near to you. It was on the horse's back.", "next": "d12"},
+    "d11": {"type": "narration", "text": "你想起大雪裡的那個山谷，那個鈴聲繞了一圈，又回到原來的地方。全礦場都在等的信，那時候就在離你們不遠的雪裡，背在牠的背上。", "en": "You think of that day. The bell went around and around. Everyone was waiting for this letter. It was so near to you. It was on the horse's back.", "next": "d12"},
     "d12": {"type": "line", "speaker": "dirk", "text": "先給牠水，溫的！杭特，拿毯子來！……信上寫什麼？快念！", "en": "Warm water for the horse! Hunt, get a blanket! What does the letter say? Read it!", "next": "p02"},
     "p02": {"type": "passage", "title": "晚了十二天的通知", "text": "十月十四日\n七井礦場的各位：\n大秤送修，十一月來不及送回去。\n十一月初十，請你們自己推一個人看秤，先用礦場裡的小秤。\n麥子照舊，每戶一袋，以後每個月都會送。\n要是有不清楚的地方，請寫信來問。\n葛\n（信封外面寫著：急件，最晚十月二十九日送到。）", "glossary": [{"word": "急件", "meaning": "要趕快送到的信"}], "questions": [{"id": "m4-three-sacks-p02-1", "level": "retrieve", "prompt": "這封通知，本來應該在什麼時候送到？", "choices": ["十月二十九日", "十一月初十中午", "十二月初十", "十月初十"], "answer": 0, "explanation": "信封外面寫著：「最晚十月二十九日送到。」馬在雪裡迷路，到了十一月初十中午才走到，晚了十二天。"}, {"id": "m4-three-sacks-p02-2", "level": "infer", "prompt": "哪一句話要是早一點知道，大家今天早上就不會那麼害怕？", "choices": ["「大秤送修，來不及送回去。」", "「先用礦場裡的小秤。」", "「以後每個月都會送。」", "「請寫信來問。」"], "answer": 2, "explanation": "大家搶，是因為怕這是最後一次。這一句說以後都會有，就不用怕了。"}, {"id": "m4-three-sacks-p02-3", "level": "evaluate", "prompt": "十月就有人問「下個月誰來秤」。那時候最好怎麼做？", "choices": ["等衡塔寫信來安排", "大家先坐下來商量好", "把領糧表抄得更大張", "請力氣大的人先搬"], "answer": 1, "explanation": "等別人安排，信可能會晚到。先一起商量好，就算信沒有來，大家也知道要怎麼做。"}], "next": "d13"},
     "d13": {"type": "narration", "text": "你念完了。廣場上的人越來越多，沒有人歡呼，也沒有人說話。每個人都低著頭，好像在數自己的鞋帶有幾個洞。", "en": "You finish. There are many people now. Nobody shouts. Nobody talks. They all look at their shoes.", "next": "d14"},

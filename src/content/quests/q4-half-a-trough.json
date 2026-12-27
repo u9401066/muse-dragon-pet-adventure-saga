@@ -4,6 +4,7 @@
   "curriculum": ["自 INc-II-4", "數 N-4-9", "自 INg-II-2", "自 INc-II-8"],
   "grade": 4,
   "thread": "daily",
+  "remark": {"title": "用耳朵找漏水的人", "kind": "life", "text": "你們沿著木溝一路敲，用聽的找出哪裡壞了。臺灣的自來水公司，也有專門用耳朵找漏水的師傅。水管埋在馬路底下，看不見，他們就戴著耳機，把聽聲音的機器放在地上，走一步，聽一次。還有一根銅做的聽音棒，一頭碰著水表，一頭靠著耳朵。沒有人用水，卻聽見水在跑，那就是漏了。有一篇報導說，那時候全臺灣只有六十七位這樣的師傅。", "sketch": ["聽音棒", "耳機", "馬路下的水管", "漏水的地方"], "sources": ["https://www.businesstoday.com.tw/article/category/80392/post/201503260008/", "https://www.thenewslens.com/article/148550"]},
   "status": "published",
   "zone": "cloud-pasture",
   "giver": "劈柴的叔叔",

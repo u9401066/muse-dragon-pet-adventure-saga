@@ -4,6 +4,7 @@
   "curriculum": ["自 INc-II-3", "自 INd-II-9", "數 N-4-9"],
   "grade": 4,
   "thread": "daily",
+  "remark": {"title": "英國的追起司大賽", "kind": "place", "text": "七戶人家比賽滾起司，在英國，真的有人追著起司跑。每年春天，格洛斯特附近的庫珀山上，有人把一大輪起司放手，大家就跟著往下衝，坡長差不多一百八十公尺，陡得站都站不穩。第一個到山腳的人，可以把起司帶回家。每次都有人滾下去受傷，所以這種比賽看看就好。有一年為了安全，滾下去的起司還換成了假的，是泡棉做的。", "sketch": ["圓圓的起司", "很陡的草坡", "追的人", "山腳"], "sources": ["https://www.nationalgeographic.com/travel/article/why-people-risk-their-lives-chasing-cheese", "https://atlasobscura.com/places/coopers-hill-cheeserolling"]},
   "status": "published",
   "zone": "cloud-pasture",
   "giver": "做起司的一家",

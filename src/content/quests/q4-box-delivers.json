@@ -4,6 +4,7 @@
   "grade": 4,
   "curriculum": ["國 Bb-II-4"],
   "thread": "companion",
+  "remark": {"title": "你家也有一位鄰長", "kind": "place", "text": "箱子拿著單子，一戶一戶送，臺灣也有人做這樣的事。你家住址要是寫著「幾里幾鄰」，就表示那裡大概有一位鄰長。以臺北市來說，政府要告訴大家的消息，會請鄰長分送到各家；要開里民大會，由他去通知；颱風過後哪裡淹水、哪裡樹倒了，他也要幫忙回報。回家問問看，你們家是第幾鄰，鄰長是誰？", "sketch": ["一疊通知單", "信箱", "樓梯間", "走過的路線"], "sources": ["https://laws.gov.taipei/law/LawSearch/LawExport/FL002137?type=2", "https://www.civil.taichung.gov.tw/media/1053685/%E8%87%BA%E4%B8%AD%E5%B8%82%E9%87%8C%E9%84%B0%E7%B5%84%E7%B9%94%E5%8F%8A%E9%87%8C%E9%84%B0%E9%95%B7%E6%9C%8D%E5%8B%99%E8%A6%81%E9%BB%9E1081219.pdf"]},
   "status": "published",
   "zone": "seven-wells",
   "giver": "艾文",

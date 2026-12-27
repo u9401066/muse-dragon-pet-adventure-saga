@@ -7,7 +7,9 @@
     "英 Ab-II-2",
     "英 Ac-II-1"
   ],
-  "thread": "greywater",
+  "thread": "main",
+  "act": 7,
+  "remark": {"title": "會自己叫賣的茶壺", "kind": "life", "text": "不說話，用敲的，大家也聽得懂。從前臺灣的街上，賣東西的人常常不用開口，聽聲音就知道誰來了。搖鈴鐺的，多半是賣豆花的。賣麵茶的車上，有一個大茶壺，水一滾，壺嘴就「嗚——」地叫，像小火車。麵茶是把麵粉炒香，加上熱水沖成的，喝起來熱熱香香。從前牛奶很貴，有些人家就喝麵茶。水一定要很燙才會香，所以那個茶壺整天都在滾。", "sketch": ["大茶壺", "冒出來的熱氣", "推車", "一碗麵茶"], "sources": ["https://www.thenewslens.com/article/241814", "https://smiletaiwan.cw.com.tw/article/1755"]},
   "status": "published",
   "zone": "evening-bell",
   "giver": "小水手",
@@ -28,7 +30,7 @@
   "beats": [
     {
       "object": "cabin-boy",
-      "at": "a01",
+      "at": "a00",
       "until": "b01",
       "objective": "小水手拿著一塊起司，在甲板上找老鼠洞。去問他要做什麼"
     },
@@ -140,9 +142,16 @@
     }
   ],
   "nodes": {
+    "a00": {
+      "type": "narration",
+      "text": "漁村的十九個人送走十天了。那幾天船上有人咳嗽，有嬰兒哭，晚上什麼也聽不清楚。現在船艙空下來，有一種聲音，每天晚上都聽得見，小水手已經忍不住了。",
+      "en": "The people from the village went home ten days ago. When they were here, the ship was loud at night. Now it is quiet, and you can hear one sound every night. The cabin boy wants to know what it is.",
+      "next": "a01"
+    },
     "a01": {
       "type": "narration",
       "text": "二月十六日下午，小水手趴在甲板上，眼睛對著一條木板縫，手上舉著一塊起司。你叫他，他對你搖搖手，叫你不要說話。小龍也趴下去看。牠看的是起司。",
+      "en": "It is the afternoon of February 16. The cabin boy lies on the deck. He looks into a small hole in the wood. He has some cheese. \"Shh!\" says his hand. The dragon lies down, too. He looks at the cheese.",
       "next": "a02"
     },
     "a02": {
@@ -156,6 +165,7 @@
     "a03": {
       "type": "narration",
       "text": "小水手敲給你聽。叩叩。他停了一下，再敲一下，叩。兩下，停，一下，每天都一樣，從來沒有變過。他在這條船上睡了兩年，聽了兩年，連老鼠的一根尾巴也沒有看見。",
+      "en": "The cabin boy shows you. Knock, knock. He stops. Knock. Two, stop, one. It is the same every night. He has slept on this ship for two years. He has never seen a mouse.",
       "next": "a04"
     },
     "a04": {
@@ -168,11 +178,13 @@
     "a05": {
       "type": "narration",
       "text": "你們一起看著船長。牠躺在一捲繩子中間，肚子朝天。小水手拿起司在牠的鼻子前面晃了一下，牠睜開一隻眼睛，又閉起來。這隻貓連自己的尾巴都懶得追，不太可能偷偷上夜班。",
+      "en": "You all look at Captain. The cat lies on a rope with his feet up. The cabin boy shows him the cheese. He opens one eye and closes it again. This cat does not work at night.",
       "next": "a06"
     },
     "a06": {
       "type": "narration",
       "text": "你去船艙問拉斯。他正在切洋蔥，刀子剁得咚咚響。你才說到「敲木板」三個字，他就切得更大聲了，大聲到你要用喊的，他才聽得見下半句。",
+      "en": "You go down and ask Las. He is cutting onions. Chop, chop, chop! You say \"knock on the wood\". Now he cuts even louder. You have to shout.",
       "next": "a07"
     },
     "a07": {
@@ -185,6 +197,7 @@
     "a08": {
       "type": "narration",
       "text": "你剝了三顆洋蔥，流了好多眼淚，什麼也沒有問到。可是你看到一件事。煮飯的時候，拉斯有什麼話都用喊的。剛才說到老鼠，他的眼睛沒有看你，一直看著洋蔥。",
+      "en": "You help with three onions. You cry a lot. You find out nothing. But you see one thing. Las always shouts in the kitchen. When he talked about the mice, he did not look at you. He looked at the onions.",
       "next": "ch1"
     },
     "ch1": {
@@ -204,16 +217,19 @@
     "a09a": {
       "type": "narration",
       "text": "那天晚上，你躺在床上，把耳朵貼著牆壁。海水嘩啦嘩啦，船板嘎吱嘎吱，然後它來了。叩叩，叩。先是在走道那一頭，再來近一點，再來就在你的床頭旁邊，隔著一塊木板。",
+      "en": "That night you lie in bed. You put your ear on the wall. You hear the sea. You hear the ship. Then it comes. Knock, knock. Knock. First it is far away. Then it is right by your head, behind the wood.",
       "next": "a10"
     },
     "a09b": {
       "type": "narration",
       "text": "你在走道上撒了一排麵包屑，心想老鼠一定會來。晚上十點，你躺在床上等。麵包屑一粒也沒有動，也沒有吱吱叫的聲音，只有木板在響。叩叩，叩。從走道那一頭，一直敲到你的床頭旁邊。",
+      "en": "You put some bread on the floor. The mice will come! At ten o'clock, you wait in bed. Nobody eats the bread. You hear only the wood. Knock, knock. Knock. It comes nearer and nearer, right up to your head.",
       "next": "a10"
     },
     "a10": {
       "type": "narration",
       "text": "敲得很輕，跟他白天敲鍋子一點也不像。敲完，外面安安靜靜，沒有腳步聲。他還站在那裡。你不敢動，連呼吸都慢下來。等了好久，腳步聲才往樓梯那邊走，愈走愈低。最後一次敲得好遠，好像在船的最底下。叩叩，叩。",
+      "en": "The knocks are very soft. Then it is quiet. He is still there. You do not move. After a long time, he walks to the stairs. He goes down and down. The last knock is far away, at the bottom of the ship. Knock, knock. Knock.",
       "next": "a11"
     },
     "a11": {
@@ -228,11 +244,13 @@
     "a12": {
       "type": "narration",
       "text": "早上你去看走道。小水手把起司放在牆邊，現在少了一半，旁邊有四個小小的腳印，每個腳印前面都有尖尖的爪子。小水手高興得跳起來，說抓到了。你把小龍的腳抬起來，放上去比。剛剛好。",
+      "en": "In the morning, half of the cheese is gone. There are four little footprints. \"I got it!\" says the cabin boy. You pick up the dragon's foot and put it on a footprint. It fits.",
       "next": "b01"
     },
     "b01": {
       "type": "narration",
       "text": "吃過早餐，你們去找尼可。他坐在燈架底下擦擋板，嘴巴一直在動，在數自己擦了幾下。你問他有沒有聽過拉斯敲木板。他數完才抬頭，說聽過，他還寫下來了。",
+      "en": "After breakfast, you go to Niko. He is cleaning the lamp. He counts in a small voice. You ask, \"Do you hear Las at night?\" He counts to the end first. Then he looks up. \"Yes. I wrote it down.\"",
       "next": "b02"
     },
     "b02": {
@@ -246,6 +264,7 @@
     "b03": {
       "type": "narration",
       "text": "他從外套裡拿出一本小簿子，比打燈的那一本薄很多。最前面寫著他每天刷牙刷幾下，中間是海鷗，一天叫幾次。你翻過了海鷗，再翻過小水手打噴嚏的次數，才找到拉斯那一頁。",
+      "en": "He takes out a little book. How many times does he brush his teeth? How many times do the birds cry? It is all there. You turn many pages. At last you find the page about Las.",
       "next": "p01"
     },
     "p01": {
@@ -317,6 +336,7 @@
     "b04": {
       "type": "narration",
       "text": "所以跟老鼠沒有關係。拉斯在敲人。可是人就在床上，他每天都看得到，為什麼還要敲？最底下那個地方，為什麼沒有人也要敲？小水手把起司收進口袋，說他今天不等老鼠了。",
+      "en": "So it is not about mice. Las knocks for people. But he sees them every day. Why does he knock? And why does he knock at the bottom, where nobody is? The cabin boy puts the cheese away. No more mice today.",
       "next": "b05"
     },
     "b05": {
@@ -329,11 +349,13 @@
     "c01": {
       "type": "narration",
       "text": "「聲音很空」是什麼意思？尼可在燈架底下，拉斯在船艙裡，中間隔了好幾層木頭，他怎麼聽得出來？你決定自己試試看。船艙裡能敲的東西很多，你先找那個麵粉桶。",
+      "en": "\"It sounds empty.\" What does that mean? Niko was up at the lamp. Las was down here. How did he know? You want to try it. There are many things here you can knock on. You start with the flour barrel.",
       "next": "c02"
     },
     "c02": {
       "type": "narration",
       "text": "麵粉又快吃完了，桶子裡差不多是空的。你用指節敲一下，咚。聲音在桶子裡面轉了一圈，才慢慢出來。小水手去甲板敲了接雨水的桶子，那個裝得滿滿的，敲起來只有短短的一聲，篤。",
+      "en": "There is only a little flour in the barrel. You knock on it. Dong. The sound goes around inside and comes out slowly. The cabin boy knocks on the rain barrel. That one is full. Tok. It is very short.",
       "next": "c03"
     },
     "c03": {
@@ -366,21 +388,25 @@
     "c04a": {
       "type": "narration",
       "text": "你敲了敲自己房間的門。篤，短短的，棉被和外套把聲音吃掉了。再敲放掃把的小櫃子，咚。所以拉斯站在門外，不用打開門，耳朵就會告訴他，裡面有沒有東西。",
+      "en": "You knock on your own door. Tok. It is short. The blankets and coats eat the sound. You knock on the broom closet. Dong! So Las does not have to open the door. His ears tell him.",
       "next": "c05"
     },
     "c04b": {
       "type": "narration",
       "text": "你去敲自己房間的門，想聽它轉一圈，可是只有短短的一聲，篤。棉被和外套把聲音吃掉了。敲放掃把的小櫃子，才有長長的咚。所以有人住的房間，像裝滿的桶子。",
+      "en": "You knock on your own door. Tok. It is short. The blankets and coats eat the sound. The broom closet goes dong. So a room with people is like a full barrel.",
       "next": "c05"
     },
     "c05": {
       "type": "narration",
       "text": "那麼最底下那個很空的聲音，就真的是一間空房間。小水手說那裡是從前放網子的地方，梯子很陡，沒有大人帶，誰也不可以下去。你們一起想到了老水手。",
+      "en": "So there is an empty room at the bottom of the ship. \"They kept nets there,\" says the cabin boy. \"You cannot go down without a grown-up.\" You all think of the old sailor.",
       "next": "d01"
     },
     "d01": {
       "type": "narration",
       "text": "晚上十點，老水手在走道口等你們，手上的燈罩了一塊布，只漏出一點點光。他說他也想知道，他每天晚上聽這個聲音，聽久了，不敲還睡不著。希爾薇走在最後面。",
+      "en": "It is ten o'clock at night. The old sailor waits for you. There is a cloth on his lamp. He wants to know, too. He hears the knocks every night. Now he cannot sleep without them. Sylvie walks at the back.",
       "next": "d02"
     },
     "d02": {
@@ -393,21 +419,25 @@
     "d03": {
       "type": "narration",
       "text": "小龍馬上打了一個。你們等了一下，走道那一頭沒有動靜。然後，叩叩，叩。拉斯站在第一扇門前面。他沒有提燈，手裡什麼也沒有拿，敲完，就把右邊的耳朵貼到門上。",
+      "en": "The dragon sneezes right away. You wait. It is still quiet. Then, knock, knock. Knock. Las is at the first door. He has no lamp. He knocks and puts his right ear on the door.",
       "next": "d04"
     },
     "d04": {
       "type": "narration",
       "text": "聲音往下走，你們也往下走。每一層的牆上都釘著海語的牌子，免得有人半夜走錯。第一塊牌子畫著一張床：“BUNKS. Be quiet.” 睡覺的地方，請安靜。你們踮起腳尖。",
+      "en": "The sound goes down, and you go down, too. There is a sign on every wall. The first one has a bed on it. \"BUNKS. Be quiet.\" People sleep here. You walk on your toes.",
       "next": "d05"
     },
     "d05": {
       "type": "narration",
       "text": "第二塊畫著一個袋子：“STORE. No cats.” 小水手念完，低頭看看腳邊。貓不知道什麼時候跟來了，正坐在那塊牌子底下。牠看不懂字，也可能看得懂。",
+      "en": "The second sign has a bag on it. \"STORE. No cats.\" The cabin boy looks down. The cat is here! He sits under the sign. He cannot read. Or maybe he can.",
       "next": "d06"
     },
     "d06": {
       "type": "narration",
       "text": "第三塊掛得好低，上面畫著一個頭，頭頂上有三顆星星：“Mind your head.” 前面的樓梯又窄又暗。走在前面的人，忽然全部停下來了。",
+      "en": "The third sign is very low. There is a head on it, with three stars. \"Mind your head.\" The stairs are small and dark. The people in front stop.",
       "next": "ch3"
     },
     "ch3": {
@@ -427,16 +457,19 @@
     "d07a": {
       "type": "narration",
       "text": "你彎下腰，剛好看見一根又粗又黑的橫木，從你的頭髮上面過去。你在後面比給小龍看，叫牠也低頭。小龍說牠不用低，牠跳起來給你看，咚。牠用兩隻爪子抱住頭，一聲也沒有叫。",
+      "en": "You put your head down. A big black piece of wood goes over your hair. You show the dragon. \"I am small,\" he says, and he jumps. Bang! He holds his head with two paws. He does not make a sound.",
       "next": "d08"
     },
     "d07b": {
       "type": "narration",
       "text": "你站在那裡想。想什麼呢？你還沒有想到，額頭就碰到一根又粗又黑的橫木，還好走得慢，只碰了一下。mind 在這裡是「小心」。小龍很佩服地說，這塊牌子果然要用頭來讀。",
+      "en": "Mind? You stand there and think. Then your head hits a big black piece of wood. It is just a little bang. Here, mind means \"be careful\". \"You really have to read this sign with your head,\" says the dragon.",
       "next": "d08"
     },
     "d08": {
       "type": "narration",
       "text": "橫木的背後貼著一張很舊的紙，四個角都捲了。老水手把布拉開一點，讓光照上去。「我每天從這裡走過去，都忙著低頭，」他說，「從來沒有抬頭看過。」你小聲把紙上的字念出來。",
+      "en": "There is an old paper behind the wood. The old sailor moves the cloth and gives you some light. \"I walk here every day,\" he says. \"I always put my head down. I never looked up.\" You read the paper in a small voice.",
       "next": "p02"
     },
     "p02": {
@@ -508,6 +541,7 @@
     "d09": {
       "type": "narration",
       "text": "沒有人說話。小水手把那句話念了一遍，嘴巴在動，沒有出聲。都在家嗎？晚安。兩年了，每天晚上十點，有人站在他的門外面，問他這一句。他每一次都把棉被拉到頭上，說老鼠又來了。",
+      "en": "Nobody talks. The cabin boy says the words, but he makes no sound. All home? Good night. For two years, someone stood at his door every night and asked him this. And he always said, \"The mice are back.\"",
       "next": "d10"
     },
     "d10": {
@@ -522,16 +556,19 @@
     "d11": {
       "type": "narration",
       "text": "樓梯底下，傳來最後一次的敲聲。叩叩，叩。那個聲音很長，在裡面轉了一圈，又轉了一圈，才慢慢不見。老水手把布蓋好。你們一個接一個，走到船艙的地板門旁邊。",
+      "en": "You hear the last knock at the bottom of the stairs. Knock, knock. Knock. It is a long sound. It goes around and around. The old sailor puts the cloth back. One by one, you walk to the door in the floor.",
       "next": "e01"
     },
     "e01": {
       "type": "narration",
       "text": "地板門開著。老水手先下去，再回頭一個一個扶你們。底下只有一條短短的走道，走道盡頭有一扇門。拉斯站在那裡，手掌貼著門板，背對著你們。他敲了第二次。",
+      "en": "The door in the floor is open. The old sailor goes down first. He helps you all down. There is one door at the end. Las stands there with his hand on it. He does not see you. He knocks again.",
       "next": "e02"
     },
     "e02": {
       "type": "narration",
       "text": "還是沒有人回答。拉斯把門推開，走進去，站在房間中間看了看，又走出來。你從老水手的手臂旁邊看見了，裡面有一張床，鋪得好平，毯子摺成四方形，床邊有一個空的鉤子。",
+      "en": "Nobody answers. Las opens the door. He goes in, looks around, and comes out. You see a bed in there. The blanket is flat and clean. There is an empty hook by the bed.",
       "next": "e03"
     },
     "e03": {
@@ -544,6 +581,7 @@
     "e04": {
       "type": "narration",
       "text": "你想把牠的嘴巴蓋住，已經來不及了。拉斯轉過身來。你以為他會大喊，會叫你們全部去洗鍋子。他只看了看你們，看了看老水手手上那盞燈，在梯子上坐下來，坐得很慢。",
+      "en": "You want to close the dragon's mouth. It is too late. Las turns around. Will he shout? No. He looks at you. He looks at the lamp. Then he sits down on the ladder, very slowly.",
       "next": "e05"
     },
     "e05": {
@@ -562,6 +600,7 @@
     "e06": {
       "type": "narration",
       "text": "你問他，為什麼從來不說？大家要是知道，就會回答了。拉斯說，教他的老船員會敲回來。老船員下船以後，他等了一個冬天，再也沒有人回答。後來他就聽裡面有沒有人打呼。有打呼，也算是回答。",
+      "en": "\"Why did you never tell us?\" you ask. \"We could answer.\" An old sailor taught him, says Las. That man always knocked back. Then he left the ship. Nobody knocked back after that. So now Las listens. If you snore, that is an answer, too.",
       "next": "e07"
     },
     "e07": {
@@ -589,16 +628,19 @@
     "e08a": {
       "type": "narration",
       "text": "拉斯摸了摸腰上的錫杯。他說，有一個人，他沒有問過名字。那個人要是哪一天自己上了船，半夜，大家都睡了，他會找不到床。所以要有一張是鋪好的，也要有人每天來看看。",
+      "en": "Las puts his hand on his cup. There is someone, he says. He never asked the name. One night, that person may come on this ship. Everyone will be asleep. So there must be a bed. And someone must look at it every day.",
       "next": "e09"
     },
     "e08b": {
       "type": "narration",
       "text": "毯子有一個角翹起來了，你把它壓好。拉斯在旁邊看著，自己說了。有一個人，他沒有問過名字。那個人哪一天要是上了船，總要有一張床是鋪好的，也要有人每天來看看。",
+      "en": "You make the blanket flat again. Las looks at you. Then he tells you. There is someone. He never asked the name. One day, that person may come on this ship. So there must be a bed. And someone must look at it every day.",
       "next": "e09"
     },
     "e09": {
       "type": "narration",
       "text": "你想起他說過的那塊門板，還有那個空位子。小龍也想起來了。牠走進房間，把床從頭到尾聞了一遍，出來的時候，很認真地跟拉斯報告，說床很乾，也很軟，牠替那個人試過了。",
+      "en": "You think of the door on the water, and the empty seat. The dragon thinks of it, too. He goes in and smells the bed from end to end. \"It is dry and soft,\" he tells Las. \"I tried it for him.\"",
       "next": "e10"
     },
     "e10": {
@@ -612,6 +654,7 @@
     "e11": {
       "type": "narration",
       "text": "回到床上，你睡不著。隔壁的小水手也睡不著，你聽得見他一直翻身。你用指節敲了敲牆壁，兩下。牆壁那一邊馬上也敲了兩下。你們兩個都不知道這樣是什麼意思，又敲了一次。",
+      "en": "You are back in bed, but you cannot sleep. The cabin boy cannot sleep, too. You knock on the wall two times. He knocks back two times. What does it mean? You do not know. You both do it again.",
       "next": "e12"
     },
     "e12": {
@@ -625,16 +668,19 @@
     "e13": {
       "type": "narration",
       "text": "你把那張舊紙上的字想了一遍。都在家。晚安。這麼短的一句話，每天說一次，一年就是三百六十五次。拉斯問了十五年。你想把它乘出來，乘到一半，把數目忘了，只記得好多好多。",
+      "en": "You think of the words on the old paper. All home. Good night. It is so short. He says it once a day. That is 365 times a year. Las has said it for fifteen years. You try to do the math. Then you lose the number. It is a lot.",
       "next": "f01"
     },
     "f01": {
       "type": "narration",
       "text": "第二天下午，你們在船尾開會，參加的有你、小龍、小水手、希爾薇、尼可和老水手。貓也來了，牠坐在開會的紙上。今天晚上十點，拉斯會再問一次，這一次，每一扇門後面都要有人回答。",
+      "en": "The next afternoon, you have a meeting. You, the dragon, the cabin boy, Sylvie, Niko and the old sailor. The cat comes, too. He sits on the paper. Las will ask again at ten. This time, every door has to answer.",
       "next": "f02"
     },
     "f02": {
       "type": "narration",
       "text": "尼可一直沒有說話。輪到他，他先數了一下，才開口。他說他每天晚上都在上面問一句話，問了八年，沒有人回答。他竟然不知道，下面也有一個人每天在問，問的就是他。",
+      "en": "Niko does not talk for a long time. Then he says, \"I ask a question up there every night. I asked it for eight years. Nobody answered.\" And he did not know this. Down here, someone asked every night, too. He asked about Niko.",
       "next": "f03"
     },
     "f03": {
@@ -654,6 +700,7 @@
     "f04": {
       "type": "narration",
       "text": "還有一件事沒有決定。每一扇門後面都有人回答，那最底下那一間呢？小水手舉手，說他可以躲在裡面。拉斯敲完，他就敲回去，拉斯一定會嚇一跳，然後很高興。",
+      "en": "There is one more thing. Every door will answer. But what about the last room? The cabin boy puts his hand up. \"I can hide in there! I will knock back. Las will jump! Then he will be so happy.\"",
       "next": "ch5"
     },
     "ch5": {
@@ -673,16 +720,19 @@
     "f05a": {
       "type": "narration",
       "text": "你話才說完，就想到拉斯推開門的樣子。他會先看床，再看見小水手從門後面跳出來。小水手自己也想到了，把手放下來。他說那一間不要好了。拉斯等的是別人，不可以拿來玩。",
+      "en": "Then you think of Las at that door. He will look at the bed first. Then the cabin boy will jump out. The cabin boy thinks of it, too. He puts his hand down. \"Not that room,\" he says. \"Las is waiting for someone.\"",
       "next": "f06"
     },
     "f05b": {
       "type": "narration",
       "text": "小水手的嘴巴張開，又閉起來。他想像拉斯衝進去的樣子，再想像他看見房間裡只有一個小水手。他把手放下來，說那一間不要敲好了。老水手把手舉到帽子旁邊，對他敬了一個禮。",
+      "en": "The cabin boy opens his mouth and closes it again. He thinks of Las. Las runs in, and there is only a cabin boy. He puts his hand down. \"Not that room,\" he says. The old sailor salutes him.",
       "next": "f06"
     },
     "f06": {
       "type": "narration",
       "text": "希爾薇說，不能替那個人回答，可是可以陪拉斯去問。你們把今天晚上的事，從頭排了一遍。誰站在哪裡，什麼時候敲，什麼時候走下去，都要先說好，免得大家擠在樓梯上。",
+      "en": "\"We cannot answer for that person,\" says Sylvie. \"But we can go with Las and ask.\" You plan it all. Who stands where? When do we knock? When do we go down? Nobody wants to fall on the stairs.",
       "next": "o01"
     },
     "o01": {
@@ -702,6 +752,7 @@
     "g01": {
       "type": "narration",
       "text": "十點鐘，走道上傳來腳步聲。你坐在床上，背貼著牆壁，指節已經準備好了。小龍的鼻子離木板只有一根手指那麼遠。第一扇門是尼可的，他今天提早把燈擦好了。叩叩，叩。你聽見拉斯停下來，像平常一樣等著。",
+      "en": "Ten o'clock. You hear feet. You sit on your bed, and your hand is ready. The dragon's nose is near the wood. The first door is Niko's. He finished his lamp early today. Knock, knock. Knock. Las stops and waits, like every night.",
       "next": "t04"
     },
     "t04": {
@@ -721,16 +772,19 @@
     "g03": {
       "type": "narration",
       "text": "你們穿好襪子，跟著他走到最底下。這一次，好幾隻手一起放在門板上。叩叩，叩。聲音在裡面轉了一圈。大家都沒有說話，一起聽。沒有人回答，拉斯點點頭，好像這樣也很好。",
+      "en": "You put on your socks and go down with him. This time, many hands are on the door. Knock, knock. Knock. The sound goes around inside. You all listen. Nobody answers. Las nods. Maybe this is good, too.",
       "next": "g04"
     },
     "g04": {
       "type": "narration",
       "text": "他推開門看了一眼，床還是鋪得好好的。他把腰上的錫杯拿下來，在那個空鉤子上掛了一下，試試看高度，再拿回來掛在腰上。他說這個鉤子釘得還不錯，尺寸剛好。",
+      "en": "He opens the door and looks. The bed is still flat and clean. He takes his cup and hangs it on the empty hook. Then he takes it back. \"This hook is good,\" he says. \"It is the right size.\"",
       "next": "g05"
     },
     "g05": {
       "type": "narration",
       "text": "第二天早上，小水手搬來一塊木板，說每次都要敲才知道誰在家，那白天怎麼辦？大家拿小木片，各自畫上自己的記號，一面畫燈，一面不畫。出門就翻過去，回來就翻成有燈的那一面。",
+      "en": "The next morning, the cabin boy brings a board. \"We knock at night,\" he says. \"But who is home in the day?\" Everyone gets a little piece of wood. One side has a lamp. The other side does not. Go out, turn it. Come back, turn it again.",
       "next": "ch6"
     },
     "ch6": {
@@ -750,11 +804,13 @@
     "g06a": {
       "type": "narration",
       "text": "你把炭筆交給拉斯。他畫得很慢，畫了一個杯子，底下凹了一塊。他把那一片掛在最下面，沒有燈的那一面朝外。他說沒有關係，先掛著，木片又不會餓。",
+      "en": "You give Las the charcoal. He draws slowly. It is a cup, and it is not round at the bottom. He hangs it last, with the lamp side in. \"It can wait,\" he says. \"Wood does not get hungry.\"",
       "next": "z01"
     },
     "g06b": {
       "type": "narration",
       "text": "小水手馬上排好了表，第一天就是他自己。那天晚上，他一扇一扇敲過去，敲得好輕。敲到拉斯的門，裡面馬上有人回答。叩叩，叩叩。隔了一下，門裡的人又喊：「襪子穿了沒有？」",
+      "en": "The cabin boy makes a list. He is the first one! That night, he knocks on every door. He knocks so softly. Las's door knocks back right away. Knock, knock. Knock, knock. Then Las shouts, \"Do you have your socks on?\"",
       "next": "z02"
     },
     "z01": {

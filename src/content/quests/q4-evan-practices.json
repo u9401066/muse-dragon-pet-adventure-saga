@@ -4,6 +4,7 @@
   "grade": 4,
   "curriculum": ["社 Ba-II-1", "國 Bb-II-4"],
   "thread": "daily",
+  "remark": {"title": "等他把話說完", "kind": "life", "text": "艾文說話會卡住，叫做口吃。口吃不是因為笨，也不是因為膽小。聽的人很容易好心幫倒忙，像是替他把話接完，或叫他「慢慢說」、「先吸一口氣」。專門研究說話的老師說，這些都幫不上忙，有時候還會讓他更不想開口。最好的方法是：看著他，聽他在說什麼，等他自己說到最後一個字。", "sketch": ["說話的人", "看著他", "不插嘴", "等到最後"], "sources": ["https://www.stutteringhelp.org/sites/default/files/Migrate/Chinese_Notes_to_teacher.pdf", "https://ahn.mnsu.edu/globalassets/college-of-allied-health-and-nursing/speech-hearing-and-rehabilitation-services/stuttering/serious-information/stuttering-in-other-cou.-/china6.pdf"]},
   "status": "published",
   "zone": "seven-wells",
   "giver": "艾文",

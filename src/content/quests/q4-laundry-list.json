@@ -7,13 +7,15 @@
     "國 Cb-II-2",
     "國 Ab-II-7"
   ],
-  "thread": "greywater",
+  "thread": "main",
+  "act": 7,
+  "remark": {"title": "樹上長的肥皂", "kind": "wild", "text": "二十七件衣服，要用掉多少肥皂？從前還沒有肥皂粉的時候，臺灣人會到樹下撿肥皂。無患子是臺灣本來就有的樹，秋天結出一串一串金黃色的果子，樣子有點像龍眼。把果皮加水搓一搓，就會冒出泡泡，可以洗衣服，也可以洗碗。它長得像水果，可是不能吃，搓完也不要碰眼睛。校園裡常有人種，看看地上有沒有？", "sketch": ["金黃色的果子", "黑黑的種子", "搓出泡泡", "一排小葉子"], "sources": ["https://www.forest.gov.tw/File.aspx?fno=18673", "https://student.hlc.edu.tw/hualien/action/report1/608/20181004133915558.pdf"]},
   "status": "published",
   "zone": "parchment-mill",
   "giver": "紙坊師傅",
   "note": "海瑟的圍裙裡藏著一張舊羊皮。她不識字，每天晚上照著上面念：四、三、十二、二、六，念了二十年。",
   "needs": [
-    "done:m4-waiting-cabinet"
+    "done:m4-half-rubbing"
   ],
   "remembers": {
     "name": "海瑟",
@@ -29,7 +31,7 @@
   "beats": [
     {
       "object": "mill-master",
-      "at": "a01",
+      "at": "a00",
       "until": "b01",
       "objective": "大家中午念舊紙給羊聽，海瑟卻抓著圍裙不肯坐下。去問問師傅"
     },
@@ -124,6 +126,12 @@
     }
   ],
   "nodes": {
+    "a00": {
+      "type": "narration",
+      "text": "四月二十八日，諾拉還在趕月底的字帖，手指都黑了。那張只印了半塊的紙收在你的背包裡，等她有空再說。中午的鐘一敲，她把筆插回頭髮上，跟你一起到外面去。",
+      "en": "It was April 28. Nora had so much to write before May. You kept the half picture in your bag. Then the bell rang for lunch, and you went out together.",
+      "next": "a01"
+    },
     "a01": {
       "type": "narration",
       "text": "羊來了以後，紙坊的中午變熱鬧了。大家端著碗坐在草地上，一個人念一張舊紙給羊聽，念完再送去刮。今天輪到大學徒，她念一張買蘿蔔的收據，念得跟打了勝仗一樣大聲。",
@@ -953,8 +961,8 @@
     },
     "e24": {
       "type": "narration",
-      "text": "晚上，你躺在床上，聽見溪邊有人在念。還是那幾個數字，還是那個聲音，跟師傅說的一樣：「四，三，十二，二，六。」念完了，停了一下，你以為她要去睡了。",
-      "en": "That night, you heard her voice again. \"Four, three, twelve, two, six.\"",
+      "text": "五月二日晚上，地窖的小窗還亮著，老先生還在找他說的那張舊紙。你躺在床上，聽見溪邊有人在念，跟師傅說的一樣：「四，三，十二，二，六。」念完了，停了一下，你以為她要去睡了。",
+      "en": "It was May 2. The old man's small window was still bright. He was looking for his paper. Then you heard her voice by the river again. \"Four, three, twelve, two, six.\"",
       "listen": "voice",
       "next": "e25"
     },

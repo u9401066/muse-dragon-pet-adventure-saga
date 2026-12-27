@@ -8,7 +8,7 @@
   ],
   "grade": 4,
   "thread": "main",
-  "act": 9,
+  "act": 10,
   "remark": {"title": "指紋", "kind": "why", "text": "四十八戶按手印，因為每個人的指紋都不一樣。那些彎彎的線，你還在媽媽肚子裡第三個月就開始長，第六個月就長好了，以後一輩子都是這個樣子。連長得一模一樣的雙胞胎，指紋也不一樣。腳趾頭上也有，只是很少人請你按腳印。用鉛筆在紙上塗黑一塊，手指按一按，再用透明膠帶黏起來貼到白紙上，就看得很清楚。", "sketch": ["塗黑", "按一下", "用膠帶黏", "貼到白紙"], "sources": ["https://medlineplus.gov/genetics/understanding/traits/fingerprints/"]},
   "status": "published",
   "zone": "seven-wells",

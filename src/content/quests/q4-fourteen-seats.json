@@ -4,6 +4,7 @@
   "curriculum": ["綜 Bb-II-2"],
   "grade": 4,
   "thread": "daily",
+  "remark": {"title": "雞蛋身上的祕密代號", "kind": "life", "text": "老兵請客，坐第十四個位子的是一顆雞蛋。在臺灣，洗乾淨裝盒賣的雞蛋，身上印著一排小小的字。前面是雞場的代碼和日期，最後一個英文字母，說的是母雞怎麼過日子：C 住在籠子裡，B 可以在屋子裡走來走去，F 可以到外面晒太陽、洗沙浴。打蛋以前先看一眼，就知道這顆蛋是從哪一種家來的。", "sketch": ["蛋殼上的小字", "籠子裡", "屋子裡", "院子裡"], "sources": ["https://news.pts.org.tw/article/784899", "https://www.businesstoday.com.tw/article/category/183029/post/202607020012/"]},
   "status": "published",
   "zone": "old-ferry",
   "giver": "補靴子的老兵",

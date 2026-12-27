@@ -4,6 +4,7 @@
   "curriculum": ["自 INf-II-3", "綜 Bb-II-2"],
   "grade": 4,
   "thread": "daily",
+  "remark": {"title": "睜一隻眼睡覺的鴨子", "kind": "wild", "text": "牧舍那隻羊白天睡覺，晚上才起來值夜班。鴨子更省事，牠可以一邊睡，一邊看。研究的人讓綠頭鴨排成一排睡覺，中間的鴨子兩隻眼睛都閉起來，睡得很安心。排在最旁邊的鴨子，常常只閉一隻，睜開的那一隻朝著外面，好像在看有沒有壞蛋。這時候牠的腦袋有半邊在睡，半邊醒著。所以牠是真的在睡覺，也是真的在站崗。", "sketch": ["最旁邊的鴨子", "睜著的眼睛", "中間睡得熟", "朝外面看"], "sources": ["https://www.gi.alaska.edu/alaska-science-forum/bird-brains-stay-alert-while-ducks-sleep", "https://scientificamerican.com/article/meet-the-animals-that-literally-sleep-with-one-eye-open"]},
   "status": "published",
   "zone": "cloud-pasture",
   "giver": "牧場的大嬸",

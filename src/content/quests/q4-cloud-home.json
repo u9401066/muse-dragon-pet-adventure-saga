@@ -4,6 +4,7 @@
   "curriculum": ["自 INf-II-3", "國 Be-II-1"],
   "grade": 4,
   "thread": "companion",
+  "remark": {"title": "用網子接霧來喝", "kind": "why", "text": "細細的線網，真的可以跟雲要水。摩洛哥南邊的山上很少下雨，常常起大霧，那裡的人就在山頂架起一張一張高高的網子。霧吹過去，小水珠掛在線上，愈掛愈大，滴進下面的水溝，再順著水管流到山下的村子。以前光是找水，就要花掉好幾個小時，現在打開水龍頭，流出來的有一部分就是霧。", "sketch": ["吹來的霧", "直直的網", "小水珠", "接水的溝"], "sources": ["https://unfccc.int/node/10018", "https://www.smithsonianmag.com/innovation/device-collects-water-clouds-180962705/"]},
   "status": "published",
   "zone": "cloud-pasture",
   "giver": "四歲的弟弟",

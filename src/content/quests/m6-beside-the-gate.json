@@ -463,8 +463,8 @@
     },
     "b10": {
       "type": "narration",
-      "text": "那一頁上只有兩個字，寫得太用力，紙都凸起來了。你說，這是路塔的羅德用手指走出來的，寫下來以後沒有不見。你十五天前就想拿給她了，可是不知道她在哪裡。",
-      "en": "There were only two words on the page. You told her how Rhodes had found them with his finger. \"I wanted to give them to you fifteen days ago,\" you said. \"But I did not know where you were.\"",
+      "text": "那一頁上只有兩個字，寫得太用力，紙都凸起來了。你說，這是路塔的羅德用手指走出來的，寫下來以後沒有不見。你十三天前就想拿給她了，可是不知道她在哪裡。",
+      "en": "There were only two words on the page. You told her how Rhodes had found them with his finger. \"I wanted to give them to you thirteen days ago,\" you said. \"But I did not know where you were.\"",
       "listen": "finger",
       "next": "b11"
     },

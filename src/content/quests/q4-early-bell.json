@@ -6,6 +6,7 @@
     "數 N-4-13"
   ],
   "thread": "daily",
+  "remark": {"title": "全臺灣的鐘快了一小時", "kind": "place", "text": "晚鐘早響了十二分鐘，大家就亂成一團。臺灣有一次，是全部的鐘一起往前撥一個小時。一九三七年十月一日，半夜十二點一到，時鐘就要改成一點。那時候臺灣被日本統治，政府要臺灣跟東京用同一個時間。太陽可不管這件事，第二天還是照老樣子出來，只是鐘上的數字晚了一小時。一直到一九四五年，大家才把鐘撥回來。", "sketch": ["舊掛鐘", "往前撥一格", "窗外的太陽", "手"], "sources": ["https://www.timeanddate.com/time/change/taiwan?year=1937", "https://lists.iana.org/hyperkitty/list/tz@iana.org/thread/BBBJIJRHWQ32TRXIZRQ7S5XWXTIODWZI/"]},
   "status": "published",
   "zone": "evening-bell",
   "giver": "拉斯",

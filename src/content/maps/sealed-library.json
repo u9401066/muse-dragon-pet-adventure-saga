@@ -5,6 +5,7 @@
   "term": "second",
   "story": "ch-g5-missing-word",
   "closed": "山路上都是雪，往書庫的車子過不去。等春天雪化了，再走這條路。",
+  "after": "q5-steady-shepherd",
   "rows": [
     "TTTTTTTTTTTTTTTTTTTT",
     "TT....TTTTTTTTT...TT",

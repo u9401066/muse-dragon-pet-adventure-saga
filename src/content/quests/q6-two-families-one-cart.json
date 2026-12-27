@@ -146,8 +146,8 @@
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "八月十五日早上，塔前面的一輛搬家車在叫，咿，咿，咿。叫的不是車，是車板。一個手臂上都是麵粉的爸爸拉著左邊，一個褲腳都是泥巴的媽媽拉著右邊，兩個人都往後倒，像在拔河。車上的草被拔下來，飛得到處都是。",
-      "en": "On the morning of August 15th, the old moving cart was crying out loud. A father with flour on his arms was pulling it to the left. A mother with mud on her boots was pulling it to the right.",
+      "text": "八月十六日早上，塔前面的一輛搬家車在叫，咿，咿，咿。叫的不是車，是車板。一個手臂上都是麵粉的爸爸拉著左邊，一個褲腳都是泥巴的媽媽拉著右邊，兩個人都往後倒，像在拔河。車上的草被拔下來，飛得到處都是。",
+      "en": "On the morning of August 16th, the old moving cart was crying out loud. A father with flour on his arms was pulling it to the left. A mother with mud on her boots was pulling it to the right.",
       "listen": "flour",
       "next": "a02"
     },
@@ -395,8 +395,8 @@
     },
     "c01": {
       "type": "narration",
-      "text": "八月十六日，太陽已經偏西了，空地上還圍著一圈人。每個人都有自己的辦法。有人說把馬綁在左邊一點，有人說載東西的時候左邊放輕一點，有人說乾脆只去右邊的村子。種菜的媽媽說，光用說的不會好，一個一個試。",
-      "en": "Late in the afternoon of August 16th, people stood around the cart, and everyone had an idea. \"Tie the horse more to the left.\" \"Only visit villages on the right.\" \"Talking won't help,\" said the mother. \"Let's try them, one by one.\"",
+      "text": "八月十七日，太陽已經偏西了，空地上還圍著一圈人。每個人都有自己的辦法。有人說把馬綁在左邊一點，有人說載東西的時候左邊放輕一點，有人說乾脆只去右邊的村子。種菜的媽媽說，光用說的不會好，一個一個試。",
+      "en": "Late in the afternoon of August 17th, people stood around the cart, and everyone had an idea. \"Tie the horse more to the left.\" \"Only visit villages on the right.\" \"Talking won't help,\" said the mother. \"Let's try them, one by one.\"",
       "listen": "idea",
       "next": "c01a"
     },
@@ -483,7 +483,7 @@
     "p02": {
       "type": "passage",
       "title": "輪子滾十圈的紀錄",
-      "text": "（輪子拆下來，邊上綁一條紅線，紅線碰到地一次，算一圈。滾十圈，量走了多遠。）\n\n【八月十六日下午，第一次。烤麵包的爸爸滾，種菜的媽媽數】\n左前：三十一公尺四十公分。\n左後：三十一公尺四十公分。\n右後：三十一公尺四十公分。\n右前：三十一公尺零九公分。\n爸爸說，只差一點點，四個都一樣，不用再量了。\n\n【下面這一行是種菜的媽媽寫的】\n滾右前的時候，小孩子在旁邊喊「餅乾」，我有回頭一下。不知道有沒有數錯。\n要是多數了，那就是少滾了。要是少數了，那就是多滾了。\n\n【第二次。哈根滾，大家一起數，數得很大聲】\n左前：三十一公尺四十公分。\n左後：天快黑了，沒有再量一次。\n右前：二十八公尺二十六公分。\n\n【直徑，用繩子量的】\n左前，從這一邊到那一邊：一百公分。\n右前：九十公分。\n\n【大家的意見】\n哈根：我早就覺得它矮。\n守路的人：是我說它矮的。\n小龍：我的杯子最先知道。\n爸爸：第一次明明只差三十一公分！我沒有滾錯！\n媽媽：你沒有滾錯，是我數錯。\n爸爸：……喔。那沒有關係。\n\n【還有一件事】\n輪子滾一圈，會走直徑的三倍多一點點。大的是這樣，小的也是這樣，掛襪子的那一個也是這樣。",
+      "text": "（輪子拆下來，邊上綁一條紅線，紅線碰到地一次，算一圈。滾十圈，量走了多遠。）\n\n【八月十七日下午，第一次。烤麵包的爸爸滾，種菜的媽媽數】\n左前：三十一公尺四十公分。\n左後：三十一公尺四十公分。\n右後：三十一公尺四十公分。\n右前：三十一公尺零九公分。\n爸爸說，只差一點點，四個都一樣，不用再量了。\n\n【下面這一行是種菜的媽媽寫的】\n滾右前的時候，小孩子在旁邊喊「餅乾」，我有回頭一下。不知道有沒有數錯。\n要是多數了，那就是少滾了。要是少數了，那就是多滾了。\n\n【第二次。哈根滾，大家一起數，數得很大聲】\n左前：三十一公尺四十公分。\n左後：天快黑了，沒有再量一次。\n右前：二十八公尺二十六公分。\n\n【直徑，用繩子量的】\n左前，從這一邊到那一邊：一百公分。\n右前：九十公分。\n\n【大家的意見】\n哈根：我早就覺得它矮。\n守路的人：是我說它矮的。\n小龍：我的杯子最先知道。\n爸爸：第一次明明只差三十一公分！我沒有滾錯！\n媽媽：你沒有滾錯，是我數錯。\n爸爸：……喔。那沒有關係。\n\n【還有一件事】\n輪子滾一圈，會走直徑的三倍多一點點。大的是這樣，小的也是這樣，掛襪子的那一個也是這樣。",
       "glossary": [
         {
           "word": "直徑",
@@ -756,8 +756,8 @@
     },
     "e01": {
       "type": "narration",
-      "text": "八月十七日清晨五點，天還是深藍色的。擲銅板，麵包先。種菜的媽媽站在路口，手叉著腰，看著麵包一籃一籃搬上車，不服氣。她的眼睛轉來轉去，轉到牆邊，那個九十公分的小輪子孤零零地靠在那裡。",
-      "en": "At five in the morning on August 17th, the sky was dark blue. The bread won the first day. The mother stood by the road and wasn't happy about it. Then she saw the small wheel. Nobody was using it.",
+      "text": "八月十八日清晨五點，天還是深藍色的。擲銅板，麵包先。種菜的媽媽站在路口，手叉著腰，看著麵包一籃一籃搬上車，不服氣。她的眼睛轉來轉去，轉到牆邊，那個九十公分的小輪子孤零零地靠在那裡。",
+      "en": "At five in the morning on August 18th, the sky was dark blue. The bread won the first day. The mother stood by the road and wasn't happy about it. Then she saw the small wheel. Nobody was using it.",
       "listen": "sky",
       "next": "e02"
     },
@@ -778,8 +778,8 @@
     },
     "f01": {
       "type": "narration",
-      "text": "八月十七日清晨五點，天還是深藍色的。麵包一邊，菜一邊，中間沒有板子，烤麵包的爸爸說沒有關係，才三個鐘頭。最後面空了一個位子。走到半路，一位揹著籃子的老阿嬤上來坐了，籃子裡是一隻雞。",
-      "en": "At five in the morning on August 17th, the sky was dark blue. The bread went on one side, and the vegetables went on the other. There was no board between them. \"It's only three hours,\" said the father.",
+      "text": "八月十八日清晨五點，天還是深藍色的。麵包一邊，菜一邊，中間沒有板子，烤麵包的爸爸說沒有關係，才三個鐘頭。最後面空了一個位子。走到半路，一位揹著籃子的老阿嬤上來坐了，籃子裡是一隻雞。",
+      "en": "At five in the morning on August 18th, the sky was dark blue. The bread went on one side, and the vegetables went on the other. There was no board between them. \"It's only three hours,\" said the father.",
       "listen": "between",
       "next": "f02"
     },

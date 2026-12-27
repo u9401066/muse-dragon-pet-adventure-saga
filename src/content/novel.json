@@ -221,6 +221,7 @@
 {"id":"m4-easy-sums","title":"伙房把帳交給學徒算","pack":"seven-wells","ending":"everyone-asks-you","turns":["a-ok/0","b-chart/0","b-nail-no/0","c-eat/0"]},
 {"id":"m4-one-spoon","title":"米菈家的秤少了一勺","pack":"seven-wells","ending":"tell-them-tomorrow","turns":["a-count/0","b-r/0","d-w/0","d-glad/0"]},
 {"id":"m4-read-aloud","title":"學徒當眾念出領糧單","pack":"seven-wells","ending":"carried-around","turns":["a-name/0","b-said","b-tired/0"]},
+{"id":"q4-chalk-line","title":"床腳的粉筆線","pack":"seven-wells","ending":"gauge-by-the-well","turns":["a09a/0","b08a/0","b12x/0","c04/0","c11x/0","c14x/0","d07a/0","d10x/0","e09/0"]},
 {"id":"m4-three-sacks","title":"天沒亮有人搬走三袋","pack":"seven-wells","ending":"half-a-sack","turns":["c-chase/0"]},
 {"id":"m4-month-of-water","title":"學徒替米菈家挑水","pack":"seven-wells","ending":"asked-every-door","turns":["b-know/0","b-said","c-h-how/0","c-g-sound/0","c-f-fear/0","c-r-thin/0"]},
 {"id":"m4-thumbprints","title":"四十八戶在井邊按手印","pack":"seven-wells","ending":"and-then","turns":["b-wait/0","c-mark","c-w-together/0"]}
@@ -232,6 +233,7 @@
 {"id":"m4-moth-lamp","title":"大蛾吃掉一半的燈光","pack":"evening-bell","ending":"moth-by-the-lamp","turns":["a08a/0","b05a/0"]},
 {"id":"m4-half-sentence","title":"學徒半夜打完那句話","pack":"evening-bell","ending":"someone-was-crying","turns":["a08a/0","b07a/0"]},
 {"id":"m4-one-seat","title":"拉斯的船還剩一個位子","pack":"evening-bell","ending":"asked-her","turns":["b16a/0","d06a","e01a/0"]},
+{"id":"q4-knocking-cook","title":"敲船板的廚子","pack":"evening-bell","ending":"cup-on-the-board","turns":["a09a/0","c04a/0","d07a/0","e08a/0","f05a/0","g06a/0"]},
 {"id":"m4-wax-seal","title":"門縫推出一本燈語表","pack":"evening-bell","ending":"keep-it-sealed","turns":["c08a/0"]}
 ]},
 {"title":"第七章　太乾淨的紙","sub":"下學期　羊皮紙坊","leaves":[
@@ -241,6 +243,7 @@
 {"id":"m4-scraped-sheep","title":"碎皮縫的羊叫人刮牠","pack":"parchment-mill","ending":"sheep-kept-its-words","turns":["b20/0","c19/0"]},
 {"id":"m4-waiting-cabinet","title":"諾拉把一櫃紙排到最後","pack":"parchment-mill","ending":"pushed-to-the-wall","turns":["b11/0","c08/0"]},
 {"id":"m4-half-rubbing","title":"諾拉只給學徒看半句話","pack":"parchment-mill","ending":"pinky-promise","turns":["c12/0","c28/0"]},
+{"id":"q4-laundry-list","title":"一張洗衣單","pack":"parchment-mill","ending":"read-it-to-her","turns":["a14/0","b05/0","d06/0","e14/0"]},
 {"id":"m4-read-to-him","title":"老先生問空白寫什麼","pack":"parchment-mill","ending":"thank-you","turns":["a09/0","b05/0","c22/0"]},
 {"id":"m4-empty-racks","title":"諾拉坐上運紙的車","pack":"parchment-mill","ending":"three-letters","turns":["c19/0","d08","d19/0"]},
 {"id":"m4-unscraped-sheet","title":"師傅送一張沒刮過的紙","pack":"parchment-mill","ending":"one-clean-sheet","turns":["a03/0","a08","a31","b11/0","b12/1","b13/2","d05/0"]}
@@ -253,7 +256,9 @@
 {"id":"ch-g4-grass-boat","title":"舊渡口的船停在草地上","pack":"old-ferry","ending":"twenty-strokes","turns":["a11/0","b09/0","b14/0","c09/0","d17/0"]},
 {"id":"m4-boot-mender","title":"補靴子的老兵罵一條船","pack":"old-ferry","ending":"hard-pear","turns":["a13/0","a17","b09/0","c12/0","d10/0"]},
 {"id":"m4-two-maps","title":"兩張地圖上的河搬了家","pack":"old-ferry","ending":"asked-everyone","turns":["a13/0","b05/0","c11/0"]},
-{"id":"m4-five-slips","title":"學徒拿五張紙條對人","pack":"old-ferry","ending":"one-slip-left","turns":["b10/0","b15/0","c03/0","d05f/0","d10/0"]}
+{"id":"q4-missing-post","title":"河岸石柱少了一根","pack":"old-ferry","ending":"post-stands-again","turns":["b03/0","b08/0","d10/0","e08/0"]},
+{"id":"m4-five-slips","title":"學徒拿五張紙條對人","pack":"old-ferry","ending":"one-slip-left","turns":["b10/0","b15/0","c03/0","d05f/0","d10/0"]},
+{"id":"q4-oar-goes-west","title":"埃德抱著槳出門了","pack":"old-ferry","ending":"left-one-oar","turns":["a10/0","a18/0","b13","b23/0","c04/0","c12/0","d09/0","e10","e16/0","e23/0"]}
 ]}
 ],
 "side":[
@@ -272,7 +277,6 @@
 {"id":"q4-same-rope","title":"繩子一樣長的菜圃","pack":"seven-wells","ending":"square-garden","turns":["b06x/0","b10x/0","c11a/0","c15x/0"]},
 {"id":"q4-six-one-shoe","title":"六個人找一隻鞋","pack":"seven-wells","ending":"six-pairs-of-feet","turns":["b07a/0"]},
 {"id":"q4-box-delivers","title":"舊箱子挨家送單子","pack":"seven-wells","ending":"forty-eight-doors","turns":["a10x/0","b19a/0","c06a/0"]},
-{"id":"q4-chalk-line","title":"床腳的粉筆線","pack":"seven-wells","ending":"gauge-by-the-well","turns":["a09a/0","b08a/0","b12x/0","c04/0","c11x/0","c14x/0","d07a/0","d10x/0","e09/0"]},
 {"id":"q4-dented-pots","title":"芬恩的湯鍋敲凹了","pack":"seven-wells","ending":"not-for-sale","turns":["b03/0","b09a/0"]},
 {"id":"q4-evan-practices","title":"艾文練習說不要","pack":"seven-wells","ending":"no-to-the-hat","turns":["b08a/0","b08d/0"]},
 {"id":"q4-line-boy","title":"小弟弟每天畫一條線","pack":"seven-wells","ending":"one-line-a-day","turns":["a06x/0","b08a/0"]},
@@ -300,7 +304,6 @@
 {"id":"q4-dragon-in-the-fog","title":"霧裡站著一隻大龍","pack":"evening-bell","ending":"letter-in-the-fog","turns":["a09a/0","b08a/0","c02a/0","z01/0"]},
 {"id":"q4-medicine-lock","title":"拉斯切到手，藥櫃打不開","pack":"evening-bell","ending":"red-n","turns":["b05a/0","b06a/0","z01/0"]},
 {"id":"q4-captains-cushion","title":"船長的墊子沒有寄回來","pack":"evening-bell","ending":"gift-for-baby","turns":["b02a/0","z01/0"]},
-{"id":"q4-knocking-cook","title":"敲船板的廚子","pack":"evening-bell","ending":"cup-on-the-board","turns":["a09a/0","c04a/0","d07a/0","e08a/0","f05a/0","g06a/0"]},
 {"id":"q4-moth-day-off","title":"大蛾請假的那一晚","pack":"evening-bell","ending":"dragon-will-sub","turns":["b03a/0","z01/0"]},
 {"id":"q4-nico-night-off","title":"尼可放假的晚上","pack":"evening-bell","ending":"four-oclock","turns":["b04a/0","z01/0"]},
 {"id":"q4-ten-goats","title":"燈船來了十隻山羊","pack":"evening-bell","ending":"coats-and-goats","turns":["a11a/0","b09a/0","d03a/0","g07a/0","e05a/0","f01a/0","z01/0"]}
@@ -323,7 +326,6 @@
 {"id":"q4-masters-drawer","title":"師傅留著一抽屜小東西","pack":"parchment-mill","ending":"tooth-on-the-roof","turns":["a07/0"]},
 {"id":"q4-ring-twice","title":"午餐的鈴要搖兩次","pack":"parchment-mill","ending":"third-ring","turns":["a07/0","c05/0"]},
 {"id":"q4-sheep-says-no","title":"羊說什麼都是「不」","pack":"parchment-mill","ending":"watch-the-ears","turns":["a06/0","c04/0"]},
-{"id":"q4-laundry-list","title":"一張洗衣單","pack":"parchment-mill","ending":"read-it-to-her","turns":["a14/0","b05/0","d06/0","e14/0"]},
 {"id":"q4-paper-for-the-wall","title":"客人要買沒刮過的紙","pack":"parchment-mill","ending":"too-neat-for-my-wall","turns":["a08/0","b05/0","c03/0"]},
 {"id":"q4-thirty-seven-names","title":"車伕的名字寫了三十七次","pack":"parchment-mill","ending":"last-sixty-three","turns":["a08/0","c05/0","c12/0"]},
 {"id":"q4-follow-the-donkey","title":"跟著驢子去送紙","pack":"parchment-mill","ending":"two-coins-in-the-stream","turns":["b10/0","c23/0","d12/0","d21/0"]},
@@ -355,9 +357,7 @@
 {"id":"q4-dragon-map","title":"小龍的地圖上湯鍋最大","pack":"old-ferry","ending":"nose-first","turns":["a10/0","b09/0","d05/0"]},
 {"id":"q4-fourteen-seats","title":"老兵的十四塊石頭坐滿了","pack":"old-ferry","ending":"the-egg-is-fourteen","turns":["b03/0"]},
 {"id":"q4-fourth-bell","title":"敲第四下鐘，對岸有狗叫","pack":"old-ferry","ending":"deer-goes-woof","turns":["a12/0","b04/0","c15/0"]},
-{"id":"q4-leaky-kettles","title":"芬恩的水壺每一個都漏水","pack":"old-ferry","ending":"rain-kettle","turns":["b05/0"]},
-{"id":"q4-missing-post","title":"河岸石柱少了一根","pack":"old-ferry","ending":"post-stands-again","turns":["b03/0","b08/0","d10/0","e08/0"]},
-{"id":"q4-oar-goes-west","title":"埃德抱著槳出門了","pack":"old-ferry","ending":"left-one-oar","turns":["a10/0","a18/0","b13","b23/0","c04/0","c12/0","d09/0","e10","e16/0","e23/0"]}
+{"id":"q4-leaky-kettles","title":"芬恩的水壺每一個都漏水","pack":"old-ferry","ending":"rain-kettle","turns":["b05/0"]}
 ]}
 ]},
 {"volume":5,"title":"",
@@ -382,7 +382,8 @@
 {"id":"m5-back-of-the-slip","title":"天氣籤的背面","pack":"thunder-cliff","ending":"side-by-side","turns":["b17a/0","f01/0","z01"]},
 {"id":"m5-bridge-hat","title":"橋上那頂帽子","pack":"thunder-cliff","ending":"scraped-by-you","turns":["a16a/0","c06a/0","z01"]},
 {"id":"m5-our-own-lamp","title":"三座山頭的燈約","pack":"thunder-cliff","ending":"empty-pens","turns":["a08a","c01a/0","k08a/0","r01a","z01"]},
-{"id":"m5-is-there-wind","title":"外面有風嗎","pack":"thunder-cliff","ending":"paper-under-door","turns":["a05a","c02a/0","e14a","f01a/0","z01"]}
+{"id":"m5-is-there-wind","title":"外面有風嗎","pack":"thunder-cliff","ending":"paper-under-door","turns":["a05a","c02a/0","e14a","f01a/0","z01"]},
+{"id":"q5-steady-shepherd","title":"來借宿的信使","pack":"thunder-cliff","ending":"owed-milk","turns":["g03a","c01a/0"]}
 ]},
 {"title":"第十一章　書庫裡的急信","sub":"下學期　封印書庫","leaves":[
 {"id":"ch-g5-missing-word","title":"書庫裡的急信","pack":"sealed-library","ending":"held-lamp","turns":["a07a","s05a","f01/0","end-a"]},
@@ -447,7 +448,6 @@
 {"id":"q5-one-step-late","title":"替葛妲送襪子","pack":"thunder-cliff","ending":"socks-gone","turns":["d13a","d15","e01/0","f04","f06b","z01"]},
 {"id":"q5-sir-roundbelly","title":"圓肚爵士","pack":"thunder-cliff","ending":"last-word","turns":["c11/0","d04"]},
 {"id":"q5-sorry-donkey","title":"向驢子道歉","pack":"thunder-cliff","ending":"you-were-right","turns":["c0a/0","c11/0"]},
-{"id":"q5-steady-shepherd","title":"來借宿的信使","pack":"thunder-cliff","ending":"owed-milk","turns":["g03a"]},
 {"id":"q5-stranded-eel","title":"你這條擱淺的鰻魚","pack":"thunder-cliff","ending":"too-heavy-to-tip","turns":["f01/0"]},
 {"id":"q5-sylvie-day-off","title":"希爾薇放假","pack":"thunder-cliff","ending":"we-listen","turns":["c02a/0","c09a/0","f01"]},
 {"id":"q5-three-rings","title":"芬恩找恩人","pack":"thunder-cliff","ending":"ring-any-time","turns":["c07/0","f01/0"]},
@@ -585,6 +585,7 @@
 {"id":"m6-great-wind-chart","title":"伊蓮讀到大風九日","pack":"star-tower","ending":"not-yet","turns":["d05m/0","d14a/0"]},
 {"id":"m6-first-fire","title":"伊蓮自己點了警火","pack":"star-tower","ending":"three-in-ten","turns":["c04a/0"]},
 {"id":"m6-two-fewer","title":"山上只少了兩盞燈","pack":"star-tower","ending":"thirty-five","turns":["b09a/0"]},
+{"id":"q6-attic-table","title":"把家搬上閣樓的人","pack":"star-tower","ending":"room-sign","turns":["b05/0","b11/0","c07/0","d03/0","f01/0"]},
 {"id":"m6-question-day","title":"問塔日的門打開了","pack":"star-tower","ending":"nineteen-months","turns":["d12a/0"]},
 {"id":"m6-who-cried","title":"蛋裡聽見有人哭","pack":"star-tower","ending":"zero","turns":["b03a/0"]}
 ]},
@@ -609,6 +610,7 @@
 {"id":"m6-first-hello","title":"潮塔的燈又亮了","pack":"tide-tower","ending":"first-hello","turns":["a20a/0","b13a/0","c17a/0","d03g/0","d13b/0"]},
 {"id":"ch-g6-whose-order","title":"羅德問是誰下的令","pack":"road-tower","ending":"say-it-again","turns":["b08a/0","c12a/0","d08/0","e19a/0"]},
 {"id":"m6-four-villages","title":"四個村子一戶一戶問","pack":"road-tower","ending":"sixty-doors","turns":["b05a/0","b15a/0","c03a","c09a/0","d07a/0","e06/0"]},
+{"id":"q6-ten-steps-a-day","title":"每天鋪十步路","pack":"road-tower","ending":"thirty-steps","turns":["c04a/0","d02a/0","d10a/0","e01/0"]},
 {"id":"m6-i-do-not-agree","title":"羅德交出關門的鑰匙","pack":"road-tower","ending":"grey-ferry","turns":["a08d/0","a12a/0","c13b/0","d06a/0","d12g/0","d17a/0"]},
 {"id":"m6-beside-the-gate","title":"希爾薇走回長明塔","pack":"everlight","ending":"beside-the-gate","turns":["a10a/0","b06/0","d07a/0","e12d/0","f07a/0","end-a/0"]}
 ]}
@@ -649,7 +651,6 @@
 {"id":"q6-every-voice","title":"學別人說話的年輕人","pack":"star-tower","ending":"first-row","turns":["a09/0","d01/0","z01"]},
 {"id":"q6-snow-stall","title":"小龍猜明天下不下雪","pack":"star-tower","ending":"say-more","turns":["a19/0","b04/0","c08/0","e09/0","f01/0"]},
 {"id":"q6-star-shift","title":"值夜的人說星星偷跑","pack":"star-tower","ending":"by-sand","turns":["a09/0","a20/0","d01/0"]},
-{"id":"q6-attic-table","title":"把家搬上閣樓的人","pack":"star-tower","ending":"room-sign","turns":["b05/0","b11/0","c07/0","d03/0","f01/0"]},
 {"id":"q6-soup-round","title":"熱湯送到八家還是熱的","pack":"star-tower","ending":"near-first","turns":["a10/0","b03/0","c04/0","d01","d05"]},
 {"id":"q6-two-suppers","title":"三腳貓每天吃兩頓晚餐","pack":"star-tower","ending":"tub-knocks","turns":["b10/0","c01/0"]},
 {"id":"q6-whose-snow","title":"布告上的雪該堆哪一邊","pack":"star-tower","ending":"low-field","turns":["a08/0","c03/0","d01/0","d05"]},
@@ -700,7 +701,6 @@
 {"id":"q6-twelve-cups","title":"少一個杯子誰都不准喝水","pack":"road-tower","ending":"back-to-first","turns":["b02b/0","d01/0"]},
 {"id":"q6-marshal-dragon","title":"小龍當了半天元帥","pack":"road-tower","ending":"one-by-one","turns":["d01a/0","z1"]},
 {"id":"q6-milestone-twelve","title":"里程石說還有十二公里","pack":"road-tower","ending":"stone-moved","turns":["a07a/0","b12a/0","e01/0","z1"]},
-{"id":"q6-ten-steps-a-day","title":"每天鋪十步路","pack":"road-tower","ending":"thirty-steps","turns":["c04a/0","d02a/0","d10a/0","e01/0"]},
 {"id":"q6-first-time-past-the-bar","title":"守路的人沒走過前面的路","pack":"road-tower","ending":"told-the-way","turns":[]},
 {"id":"q6-house-with-no-door","title":"洗衣服的太太家沒有門","pack":"road-tower","ending":"six-nails","turns":[]},
 {"id":"q6-pole-across","title":"撐竿過河都漂到下游去","pack":"road-tower","ending":"one-egg","turns":["b12a/0","d01/0"]},
@@ -786,6 +786,15 @@
 {"id":"q7-one-well","title":"一口井不夠一百多個人喝","pack":"late-pear","ending":"well-take-turns","turns":["d06t/0","end-t"]},
 {"id":"q7-pair-of-pears","title":"船工從二樓吊下籃子","pack":"late-pear","ending":"sign-a-pair-of-pears","turns":["b05/0","c04","d07/0"]},
 {"id":"q7-missing-village","title":"諾恩的地圖漏了一個村","pack":"late-pear","ending":"crossed-it-out","turns":["c06/0"]}
+]},
+{"title":"灰渡","sub":"greyford","leaves":[
+{"id":"q7-call-me-raya","title":"蕾雅不想再叫小蘆","pack":"greyford","ending":"stitched-name","turns":["d01/0"]},
+{"id":"q7-cut-palm","title":"纜繩割破船夫的手掌","pack":"greyford","ending":"one-counter","turns":["e01/0"]},
+{"id":"q7-first-flour","title":"約恩賣出第一袋麵粉","pack":"greyford","ending":"loaf-or-chore","turns":["d01/0"]},
+{"id":"q7-grey-sharpens","title":"葛瑞用聽的磨刀","pack":"greyford","ending":"leave-one-nick","turns":["d01/0"]},
+{"id":"q7-magpie-scale","title":"喜鵲搬走小龍的鱗片","pack":"greyford","ending":"found-poster","turns":["d01/0"]},
+{"id":"q7-shell-step","title":"門階裡長著一個貝殼","pack":"greyford","ending":"gap-left","turns":["f01/0"]},
+{"id":"q7-cold-water","title":"掉進冰水的人不發抖了","pack":"greyford","ending":"new-page","turns":["e01/0"]}
 ]}
 ]}
 ]

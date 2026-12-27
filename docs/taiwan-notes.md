@@ -1212,3 +1212,79 @@
 | Geography/臺灣生態多樣性熱點.md、Nature/臺灣石虎保育.md | 雲豹 2013 年「正式宣告滅絕」 | 2013 年是研究團隊調查後推論已不存在；現行寫法用紅皮書的「區域滅絕」 |
 
 沒有把握、寫稿前要再查的題材見各卡的「注意」。最需要小心的是：I02、I03、I04（最好請該族的人審稿）、H02 引文的第二來源、G07 的年代、A08 與 A07 的數量。
+
+---
+
+## 六、四年級支線小註（2026-12-27 查證）
+
+四年級原本沒有小註的 67 條支線，臺灣 45 則、世界各地 22 則。查證日期都是 2026-12-27。有些網站擋程式讀取（天下、微笑臺灣、關鍵評論網、生命大百科等），那幾頁看的是搜尋摘要，審稿時請再點開看一次。`q4-fourth-bell`（會「汪」的小鹿）原本就有文字，這次只補分類與手稿圖說明。
+
+| 題目 | 用在哪條 | 哪裡的事 | 來源 | 沒把握的點 |
+|---|---|---|---|---|
+| 貓的慢慢眨眼 | 〈不要摸船長的頭〉`q4-ask-the-captain` | 世界 | [1](https://www.sussex.ac.uk/broadcast/read/53423)、[2](https://www.sciencedaily.com/releases/2020/10/201007123031.htm) | 研究只有二十幾隻貓，寫「比較常」。 |
+| 敲出來的銅鑼 | 〈大家輪流陪霧鐘聊天〉`q4-bell-company` | 臺灣 | [1](https://smiletaiwan.cw.com.tw/article/1713)、[2](https://www.storm.mg/article/54939) | 兩個來源都是報導。 |
+| 真的有人賣罐裝空氣 | 〈芬恩賣瓶裝的霧〉`q4-bottled-fog` | 世界 | [1](https://amp.cbc.ca/news/science/alberta-firm-selling-fresh-canadian-air-in-canisters-1.3359236)、[2](https://amp.cbc.ca/news/canada/calgary/alberta-vitality-air-sales-update-bottled-air-1.5073762) | 第二袋的價錢各家寫 122、160、168 美元，不寫數字。 |
+| 你家也有一位鄰長 | 〈舊箱子挨家送單子〉`q4-box-delivers` | 臺灣 | [1](https://laws.gov.taipei/law/LawSearch/LawExport/FL002137?type=2)、[2](https://www.civil.taichung.gov.tw/media/1053685/%E8%87%BA%E4%B8%AD%E5%B8%82%E9%87%8C%E9%84%B0%E7%B5%84%E7%B9%94%E5%8F%8A%E9%87%8C%E9%84%B0%E9%95%B7%E6%9C%8D%E5%8B%99%E8%A6%81%E9%BB%9E1081219.pdf) | 鄰長的工作各縣市自己訂，正文指明臺北市。 |
+| 貓吃不出甜味 | 〈船長一天吃幾條魚〉`q4-captain-fish` | 世界 | [1](https://journals.plos.org/plosgenetics/article/info%3Adoi%2F10.1371%2Fjournal.pgen.0010003)、[2](https://www.scientificamerican.com/article/strange-but-true-cats-cannot-taste-sweets/) | — |
+| 颱風的名字誰取的 | 〈史東船長遇到 storm〉`q4-captain-storm` | 臺灣 | [1](https://www.cwa.gov.tw/V8/C/K/Encyclopedia/typhoon/typhoon-07.txt)、[2](https://wmo.int/es/node/22900) | 臺灣不在名單裡，是照名單看的；名字每年會換，不舉例。 |
+| 穿在身上的麵粉袋 | 〈船長的墊子沒有寄回來〉`q4-captains-cushion` | 臺灣 | [1](https://www.moa.gov.tw/ws.php?id=2501254)、[2](https://news.tvbs.com.tw/local/48032) | — |
+| 長長的無障礙坡道 | 〈推車大賽〉`q4-cart-race` | 臺灣 | [1](https://www-ws.gov.taipei/001/Upload/845/relfile/-1/845/d0c47cb1-3dea-4d6e-bdf2-e15df6b02c22.pdf)、[2](https://www.nlma.gov.tw/filesys/file/chinese/dept/br2/br1011225-2.pdf) | — |
+| 英國的追起司大賽 | 〈起司滾了一圈又回來〉`q4-cheese-race` | 世界 | [1](https://www.nationalgeographic.com/travel/article/why-people-risk-their-lives-chasing-cheese)、[2](https://atlasobscura.com/places/coopers-hill-cheeserolling) | 「贏的人拿走起司」只查到維基百科，兩個所列來源沒有明說。危險活動，寫明看看就好。 |
+| 用網子接霧來喝 | 〈小弟弟要帶一朵雲回家〉`q4-cloud-home` | 世界 | [1](https://unfccc.int/node/10018)、[2](https://www.smithsonianmag.com/innovation/device-collects-water-clouds-180962705/) | — |
+| 用釘子補好的碗 | 〈小學徒接著數碗〉`q4-counting-bowls` | 臺灣 | [1](https://takao.kcg.gov.tw/article/3573)、[2](https://www.cna.com.tw/project/20240918-artifact-restoration/porcelain.html) | 「挑擔子一家一家補」出自報導的回憶，查不到臺灣這一行的專書。 |
+| 會放倒的眼睛 | 〈歐黛的螃蟹牌子掛反了〉`q4-crab-sign` | 臺灣 | [1](https://marinewaters.fish.wa.gov.au/?p=616)、[2](https://taieol.tw/pages/126260) | 「眼柄收進溝裡」是招潮蟹一般的構造，來源是澳洲的；沒有查到專講臺灣旱招潮的。 |
+| 敲凹的油桶會唱歌 | 〈芬恩的湯鍋敲凹了〉`q4-dented-pots` | 世界 | [1](https://www.npr.org/transcripts/408797176)、[2](https://www.un.org/ungifts/content/steel-pans) | — |
+| 會喀喀響的木屐 | 〈達克最小的那雙靴子〉`q4-dirk-boots` | 臺灣 | [1](https://sites.google.com/view/baimivillage/home-%E4%B8%BB%E9%A0%81/history-%E6%AD%B7%E5%8F%B2)、[2](https://www.moc.gov.tw/EN/information_250_77398.html) | — |
+| 霧裡有一個大大的你 | 〈霧裡站著一隻大龍〉`q4-dragon-in-the-fog` | 臺灣 | [1](https://www.atoptics.co.uk/blog/opod-hehuanshan-brocken/)、[2](https://www.gi.alaska.edu/alaska-science-forum/old-superstition-explained) | 合歡山的紀錄只有一個光學網站，頁面打不開，只看到搜尋摘要。 |
+| 用鼻子畫的地圖 | 〈小龍的地圖上湯鍋最大〉`q4-dragon-map` | 世界 | [1](https://www.smithsonianmag.com/legacy_blog/mapping-the-smells-of-new-york-amsterdam-and-paris-block-by-block/)、[2](https://theworld.org/stories/2014/05/13/graphic-designer-makes-smell-maps-cities-around-world) | 「像水滴進池子」是比喻，來源說的是等高線或散點。 |
+| 會中獎的收條 | 〈小龍想要一張收條〉`q4-dragon-receipt` | 臺灣 | [1](https://www4.nccu.edu.tw/~joe/Comm/luckstrike_20220206.pdf)、[2](https://www.storm.mg/lifestyle/1318391) | — |
+| 全臺灣的鐘快了一小時 | 〈小水手把晚鐘敲早了〉`q4-early-bell` | 臺灣 | [1](https://www.timeanddate.com/time/change/taiwan?year=1937)、[2](https://lists.iana.org/hyperkitty/list/tz@iana.org/thread/BBBJIJRHWQ32TRXIZRQ7S5XWXTIODWZI/) | 1945 年撥回來的確切日期說法不一，只寫年份。 |
+| 等他把話說完 | 〈艾文練習說不要〉`q4-evan-practices` | 世界 | [1](https://www.stutteringhelp.org/sites/default/files/Migrate/Chinese_Notes_to_teacher.pdf)、[2](https://ahn.mnsu.edu/globalassets/college-of-allied-health-and-nursing/speech-hearing-and-rehabilitation-services/stuttering/serious-information/stuttering-in-other-cou.-/china6.pdf) | — |
+| 沒有龍頭的龍船 | 〈船首像練新歌〉`q4-figurehead-song` | 臺灣 | [1](https://news.pts.org.tw/article/752019)、[2](https://www.airitilibrary.com/Publication/Index/10247297-199606-x-21-83-94-a) | 「沒有裁判、不計時、不打鼓」出自期刊的摘要；近年在端午辦，早年不是。 |
+| 把蛋藏在泡泡裡 | 〈水槽邊的白泡泡〉`q4-foam-by-the-trough` | 臺灣 | [1](https://biblio.taieol.tw/pages/72128)、[2](https://conservation.forest.gov.tw/File.aspx?fno=61834) | 外來的斑腿樹蛙很像，正文寫「可能就是」。泡泡表面會不會乾、蝌蚪怎麼下水，沒有查到，不寫。 |
+| 雞蛋身上的祕密代號 | 〈老兵的十四塊石頭坐滿了〉`q4-fourteen-seats` | 臺灣 | [1](https://news.pts.org.tw/article/784899)、[2](https://www.businesstoday.com.tw/article/category/183029/post/202607020012/) | 另有 E（豐富化籠飼）、O（有機），正文只挑三種。 |
+| 可以串起來的餅 | 〈老水手少一顆門牙〉`q4-front-tooth` | 臺灣 | [1](https://www.thenewslens.com/article/249170)、[2](https://supertaste.tvbs.com.tw/hot/334052) | 戚繼光的故事是傳說，正文寫明。來源是媒體，沒有找到連江縣政府的說明。 |
+| 猜對了，打鼓三聲 | 〈石像鬼出字謎〉`q4-gargoyle-riddles` | 臺灣 | [1](https://www.cna.com.tw/news/aloc/201702100191.aspx)、[2](https://blog.udn.com/epig/2611448) | 鼓三聲、鑼一聲有中央社報導；第二來源是部落格。 |
+| 磨出來的地板 | 〈米菈的媽媽磨石頭〉`q4-grinding-stones` | 臺灣 | [1](https://www.cna.com.tw/culture/article/20180316w006)、[2](https://news.pts.org.tw/article/385812) | — |
+| 用耳朵找漏水的人 | 〈牧場的水槽只剩半槽水〉`q4-half-a-trough` | 臺灣 | [1](https://www.businesstoday.com.tw/article/category/80392/post/201503260008/)、[2](https://www.thenewslens.com/article/148550) | 六十七人是 2015 年的報導，正文寫「那時候」。 |
+| 有好多抽屜的藥櫃 | 〈訂單被咬掉一半〉`q4-half-eaten-order` | 臺灣 | [1](https://vocus.cc/article/5bc72dbcfd89780001c54e01)、[2](https://smiletaiwan.cw.com.tw/article/8596) | 抽屜與簡筆字出自一篇個人文章，沒有找到博物館資料。 |
+| 馬要躺下來才會作夢 | 〈信使馬穿四隻襪子〉`q4-horse-socks` | 世界 | [1](https://www.scientificamerican.com/article/horses-stand-up-to-sleep-but-lie-down-perchance-to-dream/)、[2](https://www.petmd.com/horse/do-horses-sleep-standing) | — |
+| 會自己叫賣的茶壺 | 〈敲船板的廚子〉`q4-knocking-cook` | 臺灣 | [1](https://www.thenewslens.com/article/241814)、[2](https://smiletaiwan.cw.com.tw/article/1755) | — |
+| 樹上長的肥皂 | 〈一張洗衣單〉`q4-laundry-list` | 臺灣 | [1](https://www.forest.gov.tw/File.aspx?fno=18673)、[2](https://student.hlc.edu.tw/hualien/action/report1/608/20181004133915558.pdf) | — |
+| 鹿港的錫師傅 | 〈芬恩的水壺每一個都漏水〉`q4-leaky-kettles` | 臺灣 | [1](https://news.pts.org.tw/article/455020)、[2](https://files.chcg.gov.tw/files/%E9%99%84%E4%BB%B6%E4%B8%80%E3%80%8C%E4%BA%BA%E9%96%93%E5%9C%8B%E5%AF%B6%E8%97%9D%E5%A4%A9%E6%88%90%E3%80%8D-%E5%B7%A5%E8%97%9D%E5%A4%A7%E5%B8%AB%E7%B0%A1%E6%AD%B7%E8%B3%87%E6%96%99_11_1080220.pdf)、[3](https://periodic-table.rsc.org/element/50/tin) | 錫 232°C、鐵 1538°C，查自英國皇家化學會。 |
+| 臺南的帆布書包 | 〈爸爸寫在帆布背面的信〉`q4-letter-on-canvas` | 臺灣 | [1](https://www.mirrormedia.mg/story/20180208bus001)、[2](https://www.gvm.com.tw/article/18109) | 「六十年前」是 1960 年代。創店與分店的年份各報導不同，不寫。 |
+| 中午的影子和一碗雞湯 | 〈小弟弟每天畫一條線〉`q4-line-boy` | 臺灣 | [1](https://www.foodnext.net/life/solarterms/paper/5357534592)、[2](https://edh.tw/articles/lE0GfZt) | — |
+| 掉下來的牙齒去哪裡 | 〈師傅留著一抽屜小東西〉`q4-masters-drawer` | 世界 | [1](https://www.mentalfloss.com/culture/7-tooth-fairy-traditions-around-world)、[2](https://www.phillyvoice.com/tooth-fairy-customs-across-globe/)、[3](https://www.nature.com/articles/sj.bdj.2014.67) | 臺灣有沒有同樣的習慣，沒有找到可靠來源，改成問長輩。 |
+| 三小時煮三千人的午餐 | 〈礦工輪流煮飯〉`q4-miners-cook` | 臺灣 | [1](https://blog.104.com.tw/school-lunch-hero)、[2](https://tc.edu.tw/page/e78c96c9-54fc-453a-8119-72e5d4d0dcde/activity-school-content?id=104160) | 一人兩百多份是用三千除以十三算的；數字出自一篇人物報導，第二來源只談一般的學校廚房。 |
+| 用格子放大的電影海報 | 〈字書少了一本〉`q4-missing-dictionary` | 臺灣 | [1](https://www.cw.com.tw/article/5118842)、[2](https://city.gvm.com.tw/article/84130) | — |
+| 每一站都有一張圖 | 〈名牌板上多了一顆蘿蔔〉`q4-name-pictures` | 世界 | [1](https://peoplesgdarchive.org/item/18240/mexico-city-metro-wayfinding-system)、[2](https://www.creativereview.co.uk/lance-wyman-and-the-mexico-city-metro/) | 「因為很多人不識字才畫圖」有爭議，只寫不認得字的人也看得懂。 |
+| 正濱漁港的補網店 | 〈補網蟹要補有鳥窩的洞〉`q4-net-nest` | 臺灣 | [1](https://smiletaiwan.cw.com.tw/article/3804)、[2](https://www.moa.gov.tw/ws.php?id=2511916) | 「只剩兩家」是報導當時的數字。 |
+| 半夜才開門的魚市場 | 〈尼可放假的晚上〉`q4-nico-night-off` | 臺灣 | [1](https://news.pts.org.tw/article/450005)、[2](https://smiletaiwan.cw.com.tw/article/1318) | — |
+| 鹽是一顆一顆的方塊 | 〈棋子半夜自己走〉`q4-night-chess` | 世界 | [1](https://chem1.com/acad/webtext/states/crystals-ext.html)、[2](https://pmc.ncbi.nlm.nih.gov/articles/PMC5994728/) | — |
+| 公文什麼時候躺下來 | 〈布告說要捉驢子〉`q4-notice-donkey` | 臺灣 | [1](https://ga.npust.edu.tw/docfile/laws/%E5%85%AC%E6%96%87%E6%9B%B8%E6%A9%AB%E5%BC%8F%E6%9B%B8%E5%AF%AB%E6%95%B8%E5%AD%97%E4%BD%BF%E7%94%A8%E5%8E%9F%E5%89%87.pdf)、[2](https://docu.nccu.edu.tw/upload/65/doc/3785/%E5%85%AC%E6%96%87%E6%9B%B8%E6%A9%AB%E5%BC%8F%E6%9B%B8%E5%AF%AB%E6%95%B8%E5%AD%97%E4%BD%BF%E7%94%A8.pdf) | 只寫公文，不推到所有文件。 |
+| 坐纜繩過河的菜 | 〈埃德抱著槳出門了〉`q4-oar-goes-west` | 臺灣 | [1](https://news.pts.org.tw/article/607138)、[2](https://www.taiwannews.com.tw/zh/news/4964117) | 流籠啟用後的情況到 2023 年的報導為止。 |
+| 凹下去的碗粿 | 〈鍋子裡少了一碗半〉`q4-one-and-half-bowls` | 臺灣 | [1](https://supertaste.tvbs.com.tw/food/308196)、[2](https://www.moa.gov.tw/ws.php?id=2509090) | 凹下去的原因只有一家媒體解釋，沒有實驗資料。 |
+| 洗衣服的池子有先後 | 〈一桶水用幾次〉`q4-one-bucket` | 臺灣 | [1](https://www.mirrormedia.mg/story/20220502cnt008)、[2](https://supertaste.tvbs.com.tw/esg/349838) | 分段的用法主要出自一篇報導；第二來源只談八德霄裡的湧泉浣衣池，並提到上游是水源區，不能洗衣。 |
+| 門上寫著祖先從哪裡來 | 〈客人要買沒刮過的紙〉`q4-paper-for-the-wall` | 臺灣 | [1](https://khcc.kcg.gov.tw/PhotoData/PIC980925.pdf)、[2](https://liugdui300.npust.edu.tw/wp-content/uploads/2021/05/1%E5%84%AA%E7%AD%89-%E7%AB%B9%E7%94%B0%E5%9C%8B%E4%B8%AD-%E4%B8%AD%E5%A0%86%E7%AB%B9%E7%94%B0%E5%AE%A2%E5%AE%B6%E7%9A%84%E6%BA%90%E6%B5%81%E8%88%87%E7%94%9F%E6%B4%BB.pdf) | — |
+| 羊認得你的臉 | 〈劈柴的叔叔第一天看羊〉`q4-quiet-shepherd` | 世界 | [1](https://www.cam.ac.uk/research/news/sheep-are-able-to-recognise-human-faces-from-photographs)、[2](https://pmc.ncbi.nlm.nih.gov/articles/PMC5717684) | — |
+| 下雨才看得見的詩 | 〈下雨會寫字的羊〉`q4-rain-words` | 世界 | [1](https://www.boston.gov/arts-and-culture/raining-poetry)、[2](https://www.smithsonianmag.com/smart-news/when-it-rains-boston-sidewalks-reveal-poetry-180959205/) | — |
+| 上課鐘從哪裡來 | 〈午餐的鈴要搖兩次〉`q4-ring-twice` | 臺灣 | [1](https://www.cw.com.tw/article/5094379)、[2](https://en.wikipedia.org/wiki/Westminster_Quarters) | 經日本傳入這一段只有《天下雜誌》的報導；作曲的人說法不一，不寫。 |
+| 大人也喜歡搖搖床 | 〈杭特要一張會搖的床〉`q4-rocking-bed` | 世界 | [1](https://www.unige.ch/medias/en/2019/pour-bien-dormir-faites-vous-bercer)、[2](https://www.smithsonianmag.com/smart-news/rocking-isnt-just-babiesit-helps-adults-and-mice-fall-asleep-too-180971344/) | 樣本十八人，不寫成「大家都會」。 |
+| 住在山上的螃蟹 | 〈繩子房裡有螃蟹〉`q4-rope-shed-crab` | 臺灣 | [1](https://kmweb.moa.gov.tw/subject/subject.php?id=63255)、[2](https://core.ac.uk/download/483758197.pdf) | 種數各資料寫 37 或 39，寫「三十幾種」；第二個網址打不開，只看到搜尋摘要。 |
+| 記得一千個名字的狗 | 〈牧羊犬為什麼一直坐著〉`q4-sheepdog-words` | 世界 | [1](https://www.eurekalert.org/news-releases/530867)、[2](https://www.pbs.org/wgbh/nova/article/chaser-dog-obituary) | — |
+| 用葉子做的帽子 | 〈芬恩做了一頂羊不吃的帽子〉`q4-sheepproof-hat` | 臺灣 | [1](https://kmweb.moa.gov.tw/redirect_files.php?id=160394)、[2](https://www.businessweekly.com.tw/careers/blog/4159) | 「剩下很少」出自較舊的文章。 |
+| 堆成小山的蚵仔殼 | 〈女孩不肯敲碎河蚌殼〉`q4-shells-for-hens` | 臺灣 | [1](https://www.moa.gov.tw/ws.php?id=23987)、[2](https://www.moa.gov.tw/ws.php?id=12433)、[3](https://pmc.ncbi.nlm.nih.gov/articles/PMC9942826) | 產量各年寫十萬到十六萬公噸，寫「十幾萬」；飼料用途寫「以前」。 |
+| 還不會說話，先會指 | 〈六個人找一隻鞋〉`q4-six-one-shoe` | 世界 | [1](https://www.mpi.nl/blog/pointing-gestures-precursors-speech)、[2](https://zerotothree.org/resource/what-are-you-pointing-at-baby) | — |
+| 睜一隻眼睡覺的鴨子 | 〈牧舍那隻羊白天都在睡〉`q4-sleepy-ewe` | 世界 | [1](https://www.gi.alaska.edu/alaska-science-forum/bird-brains-stay-alert-while-ducks-sleep)、[2](https://scientificamerican.com/article/meet-the-animals-that-literally-sleep-with-one-eye-open) | — |
+| 一扇門可以擋住火 | 〈小羅回去拿襪子〉`q4-sock-fire` | 臺灣 | [1](https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/261/relfile/15858/150368/94dbd762-4f88-4ee3-bda2-1049be46efc8.pdf)、[2](https://udn.com/news/story/7320/4648415) | 消防局提醒鐵皮屋不適用「濃煙關門」，正文沒有寫；改稿時不要寫成任何房子都行。 |
+| 自己編詞的恆春民謠 | 〈小龍用唱歌付船錢〉`q4-song-fare` | 臺灣 | [1](https://www.cna.com.tw/news/acul/201911150170.aspx)、[2](https://smiletaiwan.cw.com.tw/article/1036) | 陳英的年紀照 2019 年的報導，寫「八十幾歲」。 |
+| 臺南的刺繡爺爺 | 〈誰縫了油布上的小驢子〉`q4-stitched-donkeys` | 臺灣 | [1](https://www.mirrormedia.mg/story/20180510bus001)、[2](https://www.thenewslens.com/article/74067) | — |
+| 臺灣有幾個姓 | 〈車伕的名字寫了三十七次〉`q4-thirty-seven-names` | 臺灣 | [1](https://www.ris.gov.tw/info-liferay/app/channel/pressReleaseDetail/23303697)、[2](https://newtalk.tw/news/view/2023-10-30/894420) | 用 2023 年統計；淑芬、怡君等同名題材已有別則，這則只談姓。 |
+| 瓶子上的四個箭頭 | 〈芬恩的箱子放反了〉`q4-this-side-up` | 臺灣 | [1](https://www.ey.gov.tw/state/4AC21DC94B8E19A8/7bcb93b5-4d17-4888-a359-d77233b0346f)、[2](https://recycle.ntpc.gov.tw/Article/Index/category14) | — |
+| 用風挑米的風鼓 | 〈牙齒掉進豆子桶〉`q4-tooth-in-beans` | 臺灣 | [1](https://catalog.digitalarchives.tw/item/00/32/a3/fb.html)、[2](https://news.pts.org.tw/article/262496) | 第二來源只有標題和短文，細節以數位典藏的說明為主。 |
+| 用敲的說話的鳥 | 〈托本跟人說早安〉`q4-torben-morning` | 世界 | [1](https://news.wfu.edu/2016/03/04/woodpecker-drumming-signals-wimp-or-warrior/)、[2](https://www.brown.edu/news/2022-09-20/woodpeckers-0) | 原想寫「食飽未」，來源太弱，換成啄木鳥。 |
+| 飛行員把三說成 tree | 〈十二把羊毛梳子〉`q4-twelve-combs` | 世界 | [1](https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap2_section_4.html)、[2](https://www.slashgear.com/1834449/pilots-tree-niner-saying-meaning/) | 航管人員平常未必照念 tree、fife，寫的是規定的念法。 |
+| 另一隻手會變厲害 | 〈大學徒的信只有兩句〉`q4-two-line-letters` | 世界 | [1](https://www.eurekalert.org/news-releases/506598)、[2](https://pubmed.ncbi.nlm.nih.gov/22249495) | — |
+| 幾千年前的漁網石頭 | 〈縫進網裡的工錢〉`q4-wages-in-the-net` | 臺灣 | [1](https://scholars.lib.ntu.edu.tw/entities/publication/8401af5a-0cfa-40fc-b68a-d6d80e0eb69f/details)、[2](https://museum.sinica.edu.tw/en/collection/19/item/623/) | 正文寫幾千年前，不指名是哪一族的祖先。 |
+| 馬路白線裡的玻璃珠 | 〈三個漁夫坐到白漆〉`q4-wet-paint` | 臺灣 | [1](https://news.ltn.com.tw/news/life/paper/1675517)、[2](https://tdr.lib.ntu.edu.tw/jspui/handle/123456789/68608) | 反光與止滑的取捨是縣府的說明。 |
+| 怎麼對折都像自己的紙 | 〈誰浪費得多〉`q4-who-wastes-more` | 世界 | [1](https://www.cl.cam.ac.uk/~mgk25/iso-paper.html)、[2](https://www.historytoday.com/archive/months-past/lichtenberg-ratio) | — |

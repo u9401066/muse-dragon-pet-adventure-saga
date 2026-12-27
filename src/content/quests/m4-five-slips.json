@@ -4,12 +4,12 @@
   "curriculum": ["國 Ac-II-3", "國 Be-II-3", "國 Bb-II-6", "社 Cb-II-1"],
   "grade": 4,
   "thread": "main",
-  "act": 4,
+  "act": 5,
   "status": "published",
   "zone": "old-ferry",
   "giver": "歐黛",
   "note": "雨下個不停，你們躲在擺渡的小屋裡。這一年你抄了五張小紙條，每一張都是一個大人說到一半的話。桌子夠大，可以全部排開來看。",
-  "needs": ["done:m4-two-maps"],
+  "needs": ["done:q4-missing-post"],
   "cast": {"boot-soldier": "補靴子的老兵", "odette": "歐黛", "edd": "埃德"},
   "beats": [
     {"object": "ferry-table", "at": "a01", "until": "b01", "objective": "下雨了，今天不能出門。把這一年記下的話拿出來排一排"},
@@ -110,7 +110,7 @@
     "d10": {"type": "line", "speaker": "dragon", "text": "我要睡在爐子旁邊！每一天都睡！三天就是……三次！", "en": "I will sleep by the fire! Every day! That is three times!", "next": "d12"},
     "d11": {"type": "line", "speaker": "sylvie", "expr": "smile", "text": "先洗澡吧。你現在聞起來，跟第四張紙條一樣。", "en": "Take a bath first. You smell like old boots!", "next": "d12"},
     "d12": {"type": "narration", "text": "我念到這裡，要停一下。那年八月，那本手札最後面夾著五張紙條，只有四張對得上人。剩下的那一張，底下畫著一個小小的問號。", "en": "I will stop here for a moment. There were five notes in the book. Four of them had an answer. One had a question mark.", "next": "d13"},
-    "d13": {"type": "narration", "text": "那個問號一直留在那裡，過了很久才擦掉。我知道是哪一天擦的，可是現在還不能說。下一頁，他們就到家了。", "en": "The question mark was there for a long time. I know the day it went away. But I will not tell you now. On the next page, they are home.", "next": "x01"},
+    "d13": {"type": "narration", "text": "那個問號一直留在那裡，過了很久才擦掉。我知道是哪一天擦的，可是現在還不能說。他們到家以前，我還漏念了一件事，要往回翻兩頁，翻到動身的前一天。", "en": "The question mark was there for a long time. I know the day it went away. But I will not tell you now. I missed something, too. We must turn back two pages, to the day before they went home.", "next": "x01"},
     "x01": {"type": "ending", "endingId": "one-slip-left", "title": "還有一張，不知道是誰", "entry": "雨下了四天，我把這一年抄的五張紙條排在桌上。五個人都說到那年冬天，都沒有說是哪裡。四張對得上證物，剛好是四位塔主，我先沒有把名字寫上去。紙坊老先生的那一張，不知道是誰。我們把六顆梨籽種在舊河邊，請埃德和歐黛一起記得澆水。我要回家睡三天。", "rewards": [{"kind": "coins", "amount": 40}, {"kind": "item", "id": "ridge-pear"}]}
   }
 }

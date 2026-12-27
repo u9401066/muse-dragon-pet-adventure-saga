@@ -4,6 +4,7 @@
   "curriculum": ["國 Ab-II-8", "自 INc-II-8"],
   "grade": 4,
   "thread": "daily",
+  "remark": {"title": "下雨才看得見的詩", "kind": "why", "text": "這隻羊淋溼了才有字，美國的波士頓，也有人把字藏在人行道上。他們先用鏤空的板子蓋著，噴上一種防水的東西，乾了就透明，什麼也看不見。等下雨的時候，旁邊的地磚吸了水，顏色變深，噴過的地方不沾水，還是淺淺的，一首詩就跑出來了。雨停了，字又不見。過幾個星期，走的人多了，它就慢慢磨掉。", "sketch": ["乾的地磚", "溼的地磚", "浮出來的字", "雨鞋"], "sources": ["https://www.boston.gov/arts-and-culture/raining-poetry", "https://www.smithsonianmag.com/smart-news/when-it-rains-boston-sidewalks-reveal-poetry-180959205/"]},
   "status": "published",
   "zone": "cloud-pasture",
   "giver": "撿羊毛的女孩",

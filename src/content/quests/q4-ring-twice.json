@@ -6,6 +6,7 @@
     "國 Bb-II-4"
   ],
   "thread": "daily",
+  "remark": {"title": "上課鐘從哪裡來", "kind": "place", "text": "紙坊的午餐鈴，要響兩聲才算。臺灣很多學校的上課鐘是「噹噹噹噹，噹噹噹噹」，這段曲子已經兩百多歲了。它本來是為英國劍橋一座教堂的鐘寫的，後來倫敦的大笨鐘也用它報時。日本有人在廣播裡聽到，覺得很好聽，就做成學校的鐘聲，臺灣也跟著這樣放。所以你趕著進教室的時候，聽的是一座英國教堂的鐘。", "sketch": ["教堂的鐘", "四個音", "學校走廊", "跑回教室"], "sources": ["https://www.cw.com.tw/article/5094379", "https://en.wikipedia.org/wiki/Westminster_Quarters"]},
   "status": "published",
   "zone": "parchment-mill",
   "giver": "小學徒",

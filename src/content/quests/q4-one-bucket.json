@@ -4,6 +4,7 @@
   "grade": 4,
   "curriculum": ["自 INg-II-1", "社 Ab-II-2"],
   "thread": "daily",
+  "remark": {"title": "洗衣服的池子有先後", "kind": "place", "text": "米菈的媽媽讓乾淨的先洗，髒的排後面。桃園八德的霄裡，有十幾個湧泉池也是這樣用的。泉水從地下冒出來，最上面的水最乾淨，讓大家提回去喝；往下一點，洗菜、洗衣服；再往下，小孩玩水，牛也來洗澡；流到最後，還可以養鴨、種田。池子用挖出來的卵石疊成，中的當洗衣板，大的當臺階。現在還有人提著衣服去那裡洗。", "sketch": ["湧泉", "洗菜洗衣", "牛洗澡", "流到田裡"], "sources": ["https://www.mirrormedia.mg/story/20220502cnt008", "https://supertaste.tvbs.com.tw/esg/349838"]},
   "status": "published",
   "zone": "seven-wells",
   "giver": "米菈",

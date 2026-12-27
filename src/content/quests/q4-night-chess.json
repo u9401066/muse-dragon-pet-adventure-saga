@@ -4,6 +4,7 @@
   "grade": 4,
   "curriculum": ["自 INc-II-7"],
   "thread": "daily",
+  "remark": {"title": "鹽是一顆一顆的方塊", "kind": "why", "text": "用水滴當放大鏡，你看見鹽是方的。拿家裡的鹽，放在深色的紙上，用放大鏡看，真的好多都是小方塊。鹽是由兩種非常小、看不見的小粒子排成的，它們像疊積木一樣，一個接一個，上下左右都排得很整齊。疊得再多，長出來的還是方的。不過有的鹽磨得很碎，就看不出來了。要是找不到，換一種粗一點的鹽再看一次。", "sketch": ["小方塊", "放大鏡", "排得整整齊齊", "深色的紙"], "sources": ["https://chem1.com/acad/webtext/states/crystals-ext.html", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5994728/"]},
   "status": "published",
   "zone": "seven-wells",
   "giver": "下棋的兩個礦工",

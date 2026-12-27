@@ -4,6 +4,7 @@
   "curriculum": ["自 INc-II-4", "自 INe-II-5"],
   "grade": 4,
   "thread": "companion",
+  "remark": {"title": "用鼻子畫的地圖", "kind": "why", "text": "小龍的味道地圖，真的有人在畫。英國的設計師凱特．麥克林，到一個城市就找一群人一起散步，走路的時候專門聞味道，聞到什麼就記下來。回去以後，她把味道從哪裡來、飄到多遠，畫在地圖上，一圈一圈，像水滴進池子裡。畫阿姆斯特丹的時候，連賣鬆餅的店都在地圖上。紐約和新加坡也有人跟著她這樣走過。你上學的路，可以聞到幾種味道？", "sketch": ["味道的中心", "一圈一圈", "被風吹歪", "街道"], "sources": ["https://www.smithsonianmag.com/legacy_blog/mapping-the-smells-of-new-york-amsterdam-and-paris-block-by-block/", "https://theworld.org/stories/2014/05/13/graphic-designer-makes-smell-maps-cities-around-world"]},
   "status": "published",
   "zone": "old-ferry",
   "giver": "小龍",

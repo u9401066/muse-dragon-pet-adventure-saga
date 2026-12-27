@@ -7,13 +7,14 @@
   ],
   "grade": 4,
   "thread": "main",
-  "act": 7,
+  "act": 8,
   "status": "published",
   "zone": "parchment-mill",
   "giver": "練字的老先生",
   "note": "老先生說他眼睛不好，請你幫他看一張很舊的紙。有幾個字快要不見了，可是你看得見。",
   "needs": [
-    "done:m4-half-rubbing"
+    "done:m4-half-rubbing",
+    "done:q4-laundry-list"
   ],
   "cast": {
     "apprentice": "諾拉",

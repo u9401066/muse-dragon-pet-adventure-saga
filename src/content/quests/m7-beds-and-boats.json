@@ -886,8 +886,8 @@
     },
     "d01": {
       "type": "narration",
-      "text": "船舷上只有十四道，木板上卻寫了第十五趟。埃德沒有過來看。他坐在碼頭邊，兩隻腳掛在水面上，槳橫放在膝蓋上，那是他一直沒有離手的一枝，另外那一枝在十八年前就沉下去了。",
-      "en": "There were fourteen marks on the boat, but the board said \"fifteenth trip.\" Edd had not come to look. He sat on the edge of the quay with his one oar across his knees.",
+      "text": "船舷上只有十四道，木板上卻寫了第十五趟。埃德沒有過來看。他坐在碼頭邊，兩隻腳掛在水面上，槳橫放在膝蓋上，那是他一直沒有離手的一枝，另外那一枝，他留在舊渡口那條種滿花的船上了。",
+      "en": "There were fourteen marks on the boat, but the board said \"fifteenth trip.\" Edd had not come to look. He sat on the edge of the quay with one oar across his knees. He had left the other one in the boat with the flowers, at Old Ferry.",
       "next": "d02"
     },
     "d02": {
