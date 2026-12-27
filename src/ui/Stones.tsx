@@ -8,6 +8,7 @@ import { sound } from './audio.ts';
 import { stones } from './content.ts';
 import liFont from './fonts/moe-li.ttf';
 import { Leave } from './Leave.tsx';
+import { AskReal } from './truth/doors.tsx';
 import { voice } from './voice.ts';
 import shards from '../../assets/ui/stone-shards.webp';
 const rock = { '--rock': 'url(' + shards + ')' } as React.CSSProperties;
@@ -31,7 +32,7 @@ function Row({ stone, li: ready }: { stone: Stone; li: Ready }) {
   return <ol className="stonerow" style={rock} aria-label="從最早到最晚">{STYLES[stone.line].map(([name, look], i) => <li key={name}><Carved stone={stone} at={i} li={ready} /><b>{name}</b><small>{look}</small></li>)}</ol>;
 }
 const Note = ({ stone }: { stone: Stone }) => <aside className="remark"><small>手札小註</small><b>{stone.note.title}</b><p>{stone.note.text}</p>
-  {stone.en && <p><button type="button" className="seaword" onClick={() => voice.say({ key: '', en: stone.en!, speaker: '' })}><span><b lang="en">{stone.en}</b>　{stone.word}</span></button></p>}</aside>;
+  {stone.en && <p><button type="button" className="seaword" onClick={() => voice.say({ key: '', en: stone.en!, speaker: '' })}><span><b lang="en">{stone.en}</b>　{stone.word}</span></button></p>}<AskReal urls={stone.note.sources} /></aside>;
 const Told = ({ stone }: { stone: Stone }) => <>{stone.text.split('\n\n').map((p) => <p key={p} className="sample">{p}</p>)}</>;
 
 export function StoneSheet({ stone, save, act, onClose }: { stone: Stone; save: SaveData; act: (a: GameAction) => unknown; onClose: () => void }) {

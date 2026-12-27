@@ -14,7 +14,7 @@ export const CREDITS: readonly (readonly [string, string])[] = [
 
 const TRIBUTE = '不務正業的醫師工程師，透過 AI，終於有機會致敬劍灣的三位醫師前輩。';
 
-export function Credits({ finished, onNovel }: { /** 讀完全書了 */ finished: boolean; onNovel: () => void }) {
+export function Credits({ finished, onNovel, onTruth }: { /** 讀完全書了 */ finished: boolean; onNovel: () => void; /** 打開「真的有這種事」 */ onTruth: () => void }) {
   const [ask, setAsk] = useState(false);
   return <>
     <div className="grow credits"><h3>製作群</h3><ul>{CREDITS.map(([who, what]) => <li key={who}><b>{who}</b><span>{what}</span></li>)}</ul><p className="tribute">{TRIBUTE}<small>高子平</small></p></div>
@@ -23,6 +23,9 @@ export function Credits({ finished, onNovel }: { /** 讀完全書了 */ finished
       {ask ? <><p className="note">書裡會從頭寫到結局。還沒走到的地方，也會先知道。要現在翻開嗎？</p>
         <div className="row"><button type="button" className="quiet" onClick={() => setAsk(false)}>先不看</button><button type="button" className="go" onClick={onNovel}>翻開小說</button></div></>
         : <button type="button" className="quiet" onClick={() => (finished ? onNovel() : setAsk(true))}>讀整本小說</button>}</div>
+    <div className="grow"><h3>真的有這種事</h3>
+      <p className="soft">故事裡有些事，在真的世界也找得到。你讀過的，這裡都有寫：哪裡是真的，哪裡是編的，還有是從哪裡查來的。</p>
+      <button type="button" className="quiet" onClick={onTruth}>看看哪些是真的</button></div>
     <div className="grow"><h3>來源與致謝</h3><p className="soft">英文配音由 Muse 的文字轉語音工具產生，是 AI 生成語音，不是真人聲音。圖片由 Codex 與 Muse 以 AI 繪圖工具製作。音樂與音效為本作原創。字型為芫荽等開源字型（SIL Open Font License 1.1）；名字石上的隸書是中華民國教育部的「教育部隸書」（創用 CC 姓名標示－禁止改作 3.0 臺灣版）。</p></div>
   </>;
 }

@@ -10,6 +10,7 @@ import { aimsOf } from './aims.ts';
 import { coverOf } from './cover.ts';
 import type { Overlay } from './flow.ts';
 import { openNovel } from './book/Novel.tsx';
+import { openTruth, type Reader } from './truth/doors.tsx';
 import type { Tab } from './panels.ts';
 import { pagesOf } from './pages.ts';
 import { useAmbience } from './useAmbience.ts';
@@ -56,6 +57,7 @@ export function usePlay(given: Backend | undefined) {
   const cover = coverOf({ shelf, notice, walk, trip, resume, show }), pages = pagesOf({ shelf, walk, trip, overlay, show });
   /** 翻開電子小說。閱讀器另外一包，按了才下載 */
   const novel = (back?: Tab) => ready(openNovel, () => show({ kind: 'novel', ...(back && { back }) }));
-  return { shelf, notice, walk, trip, story, battle, cover, pages, aims, novel, overlay, show };
+  const truth = (who: Reader, back?: Tab) => ready(openTruth, () => show({ kind: 'truth', who, ...(back && { back }) }));
+  return { shelf, notice, walk, trip, story, battle, cover, pages, aims, novel, truth, overlay, show };
 }
 export type Play = ReturnType<typeof usePlay>;

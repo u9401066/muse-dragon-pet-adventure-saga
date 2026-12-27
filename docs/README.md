@@ -94,6 +94,8 @@
 | [tw-usage.md](tw-usage.md) | 臺灣用語與語氣 |
 | [novel-style.md](novel-style.md) | 小說寫作與審稿規格 |
 | [notes.md](notes.md) | 手札小註怎麼寫、手稿圖怎麼畫 |
+| [truth.md](truth.md) | 🔒 「真的有這種事」：哪些是真的、哪些是編的，來源怎麼加、怎麼檢查 |
+| [links.md](links.md) | 來源網址還打不打得開（自動產生，`bun run links`） |
 | [story-format.md](story-format.md) | 劇本格式：主線、支線、地圖 |
 | [taigi.md](taigi.md) | 臺語怎麼出現在故事裡 |
 | [taigi-words.md](taigi-words.md) | 臺語詞表與查證 |

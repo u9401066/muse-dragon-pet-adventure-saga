@@ -1,0 +1,1069 @@
+{
+ "truths": [
+  {
+   "id": "names-fade",
+   "grade": 3,
+   "mark": "made",
+   "what": "字會不見，東西也會跟著不見",
+   "after": "ch-g0-last-line",
+   "made": "龍、失名者、變白的字，還有「念出名字，就會想起自己」，都是寫故事的人想出來的。名字刻對了才會在，這也是故事裡的規矩。真的字不會這樣。你把課本上的字擦掉，桌子還是桌子。",
+   "sources": []
+  },
+  {
+   "id": "sun-dry-wheat",
+   "grade": 3,
+   "mark": "adapted",
+   "what": "麥子要晒乾，才能進倉",
+   "after": "m3-sky-slip",
+   "real": "麥子看起來乾乾的，裡面還是有水。剛成熟的小麥，大約三分之一是水，要先晒乾或烘乾。替金門保存小麥種子的人規定，水分降到百分之十二以下才能進倉。小麥很會吸溼氣，進了倉庫還要防潮。放得越溼，壞得越快。",
+   "adapted": "晒麥子、翻麥子、怕發霉，都是真的會做的事。",
+   "made": "「咬起來喀的一聲」就算夠乾，是湯瑪的老辦法，我們沒有找到根據。現在的農家用儀器量。",
+   "sources": [
+    {
+     "from": "農業知識入口網：金門小麥種子的調製與儲藏",
+     "url": "https://kmweb.moa.gov.tw/redirect_files.php?theme=knowledgebase&id=491646"
+    },
+    {
+     "from": "加拿大曼尼托巴省農業廳：農場存糧怎麼防蟲",
+     "url": "https://gov.mb.ca/agriculture/crops/insects/prevention-and-management-of-insects-and-mites-in-farm-stored-grain.html",
+     "lang": "英文"
+    }
+   ]
+  },
+  {
+   "id": "water-mill",
+   "grade": 3,
+   "mark": "adapted",
+   "what": "河水推的磨，和牲口推的磨",
+   "after": "q3-not-flour",
+   "real": "以前的歐洲，河邊常常有水車磨坊，讓河水推著石磨轉。一〇八六年，英格蘭的國王派人到各地去登記財產，記下大約六千座水車磨坊。有幾年天氣太乾，河水不夠，磨坊只好停工。麥子收成了，卻沒有麵粉。有的地方就改請馬來拉磨，也有地方蓋了風車。",
+   "adapted": "平常用水車，水靠不住的時候換牲口。",
+   "made": "會推磨的石牛，還有「算不算麵粉」的比賽。石磨鎮是因為河水結冰才換牛；我們讀到的磨坊紀錄，多半是因為缺水。",
+   "sources": [
+    {
+     "from": "《氣候之過往》期刊：英格蘭的乾旱（1200 到 1700 年）",
+     "url": "https://cp.copernicus.org/articles/16/1027/2020/",
+     "lang": "英文"
+    },
+    {
+     "from": "約翰・孟若：歐洲經濟中的水車動力（論文）",
+     "url": "https://mpra.ub.uni-muenchen.de/11027/1/MPRA_paper_11027.pdf",
+     "lang": "英文"
+    },
+    {
+     "from": "百村協會：水車磨坊簡介",
+     "url": "https://hundredparishes.org.uk/wp-content/uploads/2023/10/Article-WATER-MILLS.pdf",
+     "lang": "英文"
+    }
+   ]
+  },
+  {
+   "id": "cover-fire-bell",
+   "grade": 3,
+   "mark": "adapted",
+   "what": "提醒大家蓋好爐火的鐘",
+   "after": "m3-banked-fire",
+   "real": "從前的歐洲，晚上會敲一種鐘，提醒大家把爐火蓋好，免得失火。這種鐘英文叫 curfew，意思就是「蓋火」。後來意思變了，現在是說「到了這個時間，不可以在外面走」。",
+   "adapted": "晚上敲鐘、把爐火蓋起來，是真的。",
+   "made": "漢克和東境哨站的規矩。",
+   "sources": [
+    {
+     "from": "韋氏字典：curfew 這個字的小歷史",
+     "url": "https://www.merriam-webster.com/wordplay/a-short-history-of-curfew",
+     "lang": "英文"
+    }
+   ]
+  },
+  {
+   "id": "fog-bell",
+   "grade": 3,
+   "mark": "adapted",
+   "what": "起霧的時候，敲鐘給船聽",
+   "after": "m3-lamps-by-turns",
+   "real": "以前真的有霧鐘。霧太濃，燈光照不遠，就敲鐘給船聽。最早是人用手敲，後來用很重的錘子帶動機器，自己一下一下地敲。機器也會壞。一九〇六年，美國舊金山灣有一座燈塔的敲鐘機停了。守燈的茱麗葉・尼可斯拿起鐵鎚，自己敲了二十多個小時，一直敲到霧散。",
+   "adapted": "起霧就敲鐘，替船指路。",
+   "made": "「敲三響」是三燈港的規矩，真的燈塔各有各的敲法。會自己飛起來的霧鐘也是編的。",
+   "sources": [
+    {
+     "from": "美國燈塔協會：霧鐘",
+     "url": "https://old-site.uslhs.org/fog-bells",
+     "lang": "英文"
+    },
+    {
+     "from": "Transportation History：拿鐵鎚敲鐘的守燈人",
+     "url": "https://transportationhistory.org/2021/07/02/1906-armed-with-only-a-hammer-a-lighthouse-keeper-goes-over-and-beyond-the-call-of-duty-to-safeguard-ships-and-mariners",
+     "lang": "英文"
+    }
+   ]
+  },
+  {
+   "id": "lamp-watch",
+   "grade": 3,
+   "mark": "adapted",
+   "what": "守燈的人要輪流值夜",
+   "after": "m3-lamps-by-turns",
+   "real": "臺灣現在還有守燈塔的人，正式的名字叫燈塔技工。以前的燈用燃氣，常常出問題，大家就住在燈塔旁邊的宿舍，每兩個小時換一個人值班。現在的燈多半用電，一個人在值班室就好。可是一個月裡，還是有一半的班會輪到晚上。",
+   "adapted": "大家輪流守夜，不讓燈熄掉。",
+   "made": "三燈港和孩子守燈的那幾天。真的燈塔不會讓小孩自己守。",
+   "sources": [
+    {
+     "from": "報導者：燈塔守燈人專訪（2020 年）",
+     "url": "https://www.twreporter.org/a/my-2020-lighthouse-keeper"
+    }
+   ]
+  },
+  {
+   "id": "storm-warning",
+   "grade": 3,
+   "mark": "adapted",
+   "what": "船難以後，才有人替船報天氣",
+   "after": "m3-thirty-one-boats",
+   "real": "一八五九年十月，英國的海上刮起可怕的暴風，一艘叫「皇家憲章號」的船出事了。當過海軍的費茲羅伊相信，風暴可以先知道。他請各地海邊的人把天氣傳到倫敦。快要刮大風的時候，那一帶的港口就掛起圓錐和圓筒，船上的人遠遠一看就懂。第一次警報，在一八六一年二月發出。",
+   "adapted": "有人看天氣，再告訴要出海的船。",
+   "made": "星塔、天氣籤、三十一條船。真的預報不會每天都寫一樣的話。",
+   "sources": [
+    {
+     "from": "英國氣象局：海上天氣預報是怎麼來的",
+     "url": "https://metoffice.gov.uk/about-us/who-we-are/our-history/tragedy-and-warnings-the-origins-of-the-shipping-forecast",
+     "lang": "英文"
+    }
+   ]
+  },
+  {
+   "id": "pull-song",
+   "grade": 3,
+   "mark": "adapted",
+   "what": "唱一句，拉一把",
+   "after": "q3-three-lines",
+   "real": "從前的大帆船，要很多人一起拉繩子，帆才升得起來。力氣用的時間不一樣，就拉不動，所以船上的人會唱工作歌。一個人先唱，其他人一起接，聽著拍子同時用力。這種歌英文叫 shanty。同一首歌有很多種歌詞，曲子卻不太變。",
+   "adapted": "拉繩子的時候一起唱歌。",
+   "made": "艾妲的渡船歌和歌詞。我們沒有找到臺灣拉渡船的人唱這種歌的紀錄。",
+   "sources": [
+    {
+     "from": "英國皇家格林威治博物館：水手的工作歌",
+     "url": "https://www.rmg.co.uk/stories/maritime-history/sea-shanty-facts-history-meaning",
+     "lang": "英文"
+    }
+   ]
+  },
+  {
+   "id": "griffin",
+   "grade": 3,
+   "mark": "adapted",
+   "what": "獅鷲是很老的傳說",
+   "after": "m3-walking-griffin",
+   "real": "獅鷲不是真的動物，是傳說裡的。牠有猛禽的頭和翅膀，獅子的身體。五千多年前，埃及和西亞的人就在畫牠了，後來古希臘人也很喜歡。有人猜，是古人挖到恐龍「原角龍」的骨頭，才想出獅鷲。二〇二四年，英國的學者把化石、古書和古畫拿來比，發現對不起來。他們認為，獅鷲就是把大貓和大鳥拼在一起想出來的。",
+   "adapted": "獅鷲的樣子，照歐洲的老傳說畫。",
+   "made": "等第十一個風鈴響才敢飛、跟羊一起排隊，都是編的。",
+   "sources": [
+    {
+     "from": "英國樸次茅斯大學：恐龍化石和獅鷲傳說",
+     "url": "https://www.port.ac.uk/news-events-and-blogs/news/new-study-finds-dinosaur-fossils-did-not-inspire-the-mythological-griffin",
+     "lang": "英文"
+    }
+   ]
+  },
+  {
+   "id": "into-the-wind",
+   "grade": 3,
+   "mark": "adapted",
+   "what": "迎著風起飛，迎著風降落",
+   "after": "q3-griffin-landing",
+   "real": "真的飛機也要對著風。空氣從翅膀上流過去，飛機才托得住自己。迎著風的時候，飛機跑得還不算快，翅膀上的風已經夠快了，所以跑道不用那麼長，也比較安全。順著風就要跑得更快、更遠。所以飛機降落以前，會先看風從哪邊來，再選跑道。",
+   "adapted": "對著風停下來的道理。",
+   "made": "獅鷲的降落課，和守塔阿嬤的清單。",
+   "sources": [
+    {
+     "from": "科技大觀園：飛機的起飛與降落",
+     "url": "https://scitechvista.nat.gov.tw/Article/C000003/detail?ID=e903845a-7040-4de2-a1c9-05deb276a284"
+    }
+   ]
+  },
+  {
+   "id": "roof-bird",
+   "grade": 3,
+   "mark": "adapted",
+   "what": "屋頂上「追、追、追」的鳥",
+   "after": "q3-roof-whistle",
+   "real": "追夜鳥真的有，叫南亞夜鷹，也有人叫牠臺灣夜鷹。牠不是老鷹。牠本來住在草地和溪邊的石頭地，羽毛的顏色跟地面很像，趴著不動就很難找。大約二十年前起，牠發現平平的屋頂很安全，愈來愈多搬進城裡。一月到七月是牠們生寶寶的季節，公鳥天一黑就開始叫。",
+   "adapted": "灰褐色的花紋、在平屋頂下蛋、整夜叫。",
+   "made": "岔路旅店和梅寶的羊毛耳罩。",
+   "sources": [
+    {
+     "from": "科技大觀園：臺灣夜鷹搬進城市",
+     "url": "https://scitechvista.nat.gov.tw/Article/c000003/detail?ID=49b77ccf-898d-4c9b-a22d-c46ec5d03bdc"
+    },
+    {
+     "from": "美國國家醫學圖書館：南亞夜鷹叫聲的研究（論文）",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7584573",
+     "lang": "英文"
+    }
+   ]
+  },
+  {
+   "id": "fog-pheasant",
+   "grade": 3,
+   "mark": "adapted",
+   "what": "霧裡的大鳥",
+   "after": "w3-red-rope-in-fog",
+   "real": "霧王雉的原型叫黑長尾雉，也叫帝雉，只有臺灣才有。牠住在一千八百到三千八百公尺的高山，常常要等到起霧，或下過小雨，才比較看得到。公鳥的羽毛又黑又藍，長長的尾巴上有白色的橫紋。拿一張一千元的鈔票翻到背面，上面那兩隻鳥就是牠們。",
+   "adapted": "樣子、住的地方、起霧才出來。",
+   "made": "紅繩、木尺，還有牠跟著人走。真的在山上迷路，不要繼續走，要留在原地等人來找。",
+   "sources": [
+    {
+     "from": "農業部：迷霧中的王者─帝雉",
+     "url": "https://www.moa.gov.tw/ws.php?id=2501252"
+    }
+   ]
+  },
+  {
+   "id": "coming-going-lake",
+   "grade": 3,
+   "mark": "adapted",
+   "what": "有時候有、有時候沒有的湖",
+   "after": "w3-the-lake-that-goes-away",
+   "real": "陽明山有一座小湖叫夢幻湖，在海拔八百六十公尺左右，平常水深只有二十到四十公分。湖水主要是雨水。下大雨，水一下子漲起來；湖底有裂縫會漏水，雨停了又很快退下去。大約十天沒有下雨，湖就可能乾掉。湖裡的臺灣水韭，野外只有這裡有，一九七一年才被人發現。",
+   "adapted": "水來了又走，草的小球等水來了再發芽。",
+   "made": "荷莉、圖行，和種豆子的大叔。",
+   "sources": [
+    {
+     "from": "國家公園署：夢幻湖重要溼地保育利用計畫",
+     "url": "https://www.nps.gov.tw/uploads/files/31ff95cbb92d8abece1f115f237136be.pdf"
+    }
+   ]
+  },
+  {
+   "id": "bubble-well",
+   "grade": 3,
+   "mark": "adapted",
+   "what": "會冒泡的井水",
+   "after": "w3-well-that-bites",
+   "real": "宜蘭蘇澳的冷泉真的會冒泡。雨水滲進很深的地下，那裡的岩石放出很多二氧化碳，溶在水裡。水沿著裂縫往上走，愈靠近地面，壓力愈小，氣就跑出來，跟打開汽水一樣。地底一公里的水有四十五到五十度，走到地面只剩下大約二十二度。",
+   "adapted": "冒泡的井水，還有積在低處、看不見的氣。",
+   "made": "吉諾的旅店，和地窖裡的「龍」。這種氣會讓人頭痛、昏倒，不可以自己進去，也不可以用火去試。",
+   "sources": [
+    {
+     "from": "宜蘭縣蘇澳鎮公所：冷泉是怎麼來的",
+     "url": "https://www.suao.gov.tw/cp.aspx?n=6924"
+    }
+   ]
+  },
+  {
+   "id": "scraped-parchment",
+   "grade": 4,
+   "mark": "adapted",
+   "what": "刮掉重寫的羊皮紙",
+   "after": "ch-g4-clean-paper",
+   "real": "羊皮紙很貴，所以從前的歐洲人會把不用的舊書拿來，把字刮掉或洗掉，再寫新的內容。有一本書，底下藏著古希臘學者阿基米德的文章。那是一千多年前抄的，後來被刮掉，在一二二九年寫成一本祈禱用的書。一九〇六年，一位丹麥教授認出了底下的字。後來科學家用特別的光拍照，連圖都看得到。",
+   "adapted": "羊皮紙刮掉重寫，舊字有時候還找得回來。",
+   "made": "紙坊、諾拉，還有被刮掉的燈語表。牆上「泡十天」的步驟，我們沒有找到同樣的做法。",
+   "sources": [
+    {
+     "from": "阿基米德重寫本計畫：這本書是什麼",
+     "url": "https://www.archimedespalimpsest.org/about/",
+     "lang": "英文"
+    },
+    {
+     "from": "阿基米德重寫本計畫：這本書的歷史",
+     "url": "https://www.archimedespalimpsest.org/about/history/",
+     "lang": "英文"
+    },
+    {
+     "from": "大英圖書館：中世紀的書怎麼回收",
+     "url": "https://www.bl.uk/stories/blogs/posts/palimpsests-the-art-of-medieval-recycling",
+     "lang": "英文"
+    },
+    {
+     "from": "美國羅徹斯特理工學院：找出古書裡藏起來的字",
+     "url": "https://www.rit.edu/news/finding-hidden-text-historical-documents",
+     "lang": "英文"
+    }
+   ]
+  },
+  {
+   "id": "raking-light",
+   "grade": 4,
+   "mark": "adapted",
+   "what": "用斜斜的光，找出看不清楚的字",
+   "after": "ch-g4-clean-paper",
+   "real": "把燈放在旁邊，讓光斜斜地貼著表面照過去，高的地方會變亮，低的地方會有影子。英國劍橋大學一座博物館裡修畫的人，就用這種光檢查老畫，看顏料有沒有翹起來。字要是磨得很平，光靠斜光不夠，就要請紫外線和紅外線幫忙。你可以關掉房間的燈，用手電筒貼著牆照照看。",
+   "adapted": "從旁邊照光，看出凹下去的地方。",
+   "made": "故事裡的紙和刮掉的字。",
+   "sources": [
+    {
+     "from": "劍橋大學菲茲威廉博物館修復所：拍畫用的光",
+     "url": "https://www.hki.fitzmuseum.cam.ac.uk/about/services/photographicservices/lightingtechniques",
+     "lang": "英文"
+    },
+    {
+     "from": "美國羅徹斯特理工學院：找出古書裡藏起來的字",
+     "url": "https://www.rit.edu/news/finding-hidden-text-historical-documents",
+     "lang": "英文"
+    }
+   ]
+  },
+  {
+   "id": "parchment-holes",
+   "grade": 4,
+   "mark": "adapted",
+   "what": "羊皮紙上本來就有的洞",
+   "after": "ch-g4-clean-paper",
+   "real": "做羊皮紙，要把皮綁在木框上，拉得像鼓一樣緊，再用彎彎的刀刮。刮得太深，皮就會破一個洞。做一張皮很花工夫，捨不得丟，所以抄書的人常常繞過洞繼續寫。瑞士有些老書，還用彩色的線把洞縫起來。",
+   "adapted": "皮要繃緊了刮，洞要繞過去寫。",
+   "made": "諾拉和紙坊的師傅，還有那些中間有洞的信。",
+   "sources": [
+    {
+     "from": "美國聖母大學：中世紀手稿上的洞",
+     "url": "https://sites.nd.edu/manuscript-studies/?p=290",
+     "lang": "英文"
+    },
+    {
+     "from": "中世紀書籍史學者的部落格：壞掉的皮",
+     "url": "https://medievalbooks.nl/2014/10/24/feeling-good-about-bad-skin/",
+     "lang": "英文"
+    }
+   ]
+  },
+  {
+   "id": "rubbing",
+   "grade": 4,
+   "mark": "adapted",
+   "what": "把石頭上的字搬到紙上",
+   "after": "m4-half-rubbing",
+   "real": "想把石碑上的字帶回家，可以做拓片。先蓋上有點溼的薄紙，輕輕敲，讓紙貼緊石頭，再拍上墨。凹下去的字沾不到墨，就留下白色。敦煌的石洞裡找到過一張唐朝的拓片，有一千三百多年了。臺灣有一塊一八八六年的石碑，禁止壞人趁人家辦喜事、喪事的時候來要錢，臺大圖書館收著它的拓片。",
+   "adapted": "用紙和墨，把凹下去的字印出來。",
+   "made": "諾拉用炭在刮過的羊皮上掃出半句話。我們沒有查到真的有人這樣讀羊皮紙。真的古碑，不要自己拿墨去拓。",
+   "sources": [
+    {
+     "from": "國立臺灣藝術教育館：校園石碑拓印教案",
+     "url": "https://ed.arte.gov.tw/uploadfile/Design/172_2023116115734180.pdf"
+    },
+    {
+     "from": "臺大圖書館數位典藏：古碑拓本",
+     "url": "https://www.lib.ntu.edu.tw/CG/resources/project/drapexbi01/relic2.html"
+    }
+   ]
+  },
+  {
+   "id": "old-letters",
+   "grade": 4,
+   "mark": "adapted",
+   "what": "名字石上的東方字",
+   "after": "ch-g4-grass-boat",
+   "real": "秦始皇統一六國以後，丞相李斯把各地不同的字整理成小篆。小篆不好寫，官府就用起比較快的隸書。方方正正的楷書，在漢朝末年大致成形，到唐朝已經很成熟。印書常用的宋體，名字裡有「宋」，其實是明朝才有的，日本人就叫它「明朝體」。這幾種字也曾經同時有人用，不是一種結束才換下一種。",
+   "adapted": "四種字，和它們出現的先後。",
+   "made": "名字石、商隊，還有刻字的人說的話。",
+   "sources": [
+    {
+     "from": "香港藝術館：中國書法教材",
+     "url": "https://hk.art.museum/Archive/resources/calligraphy_chi.pdf"
+    },
+    {
+     "from": "香港教育局：隸書",
+     "url": "https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/chi-edu/chinese-culture/chi-culture-05.pdf"
+    },
+    {
+     "from": "justfont 字型公司：宋體還是明體",
+     "url": "https://blog.justfont.com/?p=4968"
+    }
+   ]
+  },
+  {
+   "id": "runes",
+   "grade": 4,
+   "mark": "adapted",
+   "what": "盧恩，刻在木頭上的字",
+   "after": "ch-g4-flour-bin",
+   "real": "盧恩是北歐一帶很早以前的字母，大約兩千年前就有了。那時候的人把它刻在木頭、石頭、獸角上，連梳子和武器也刻。瑞典歷史博物館說，盧恩會有稜有角，是因為一開始就打算刻在木頭上。木頭有紋路，彎彎的線很難刻。",
+   "adapted": "盧恩字母，和刻在木頭上的道理。",
+   "made": "名字石和刻字的人。石頭上的拼法是照古英文做的，不是挖出來的古物。盧恩是用來寫字的，沒有魔法。",
+   "sources": [
+    {
+     "from": "瑞典歷史博物館：最早的盧恩",
+     "url": "https://historiska.se/en/explore-history/history-hub/the-first-runes/",
+     "lang": "英文"
+    },
+    {
+     "from": "瑞典歷史博物館：盧恩",
+     "url": "https://historiska.se/en/explore-history/history-hub/runes/",
+     "lang": "英文"
+    },
+    {
+     "from": "美國康乃爾大學圖書館：木頭上的盧恩曆",
+     "url": "https://exhibits.library.cornell.edu/Paper-exhibit/feature/wood-runic-calendar",
+     "lang": "英文"
+    }
+   ]
+  },
+  {
+   "id": "mine-wood",
+   "grade": 4,
+   "mark": "adapted",
+   "what": "坑道裡彎彎的木頭",
+   "after": "m4-walking-beam",
+   "real": "礦坑挖好以後，頭頂的石頭要有東西撐住。新北金瓜石一帶的坑道，常用相思樹來做木架。這種木頭又密又硬，也可以拿來做枕木和農具。當年樹幹彎的就用彎的，也不修邊，所以每一架歪的樣子都不一樣。礦坑很危險，只能去開放參觀的地方看。",
+   "adapted": "用木頭撐住坑道。",
+   "made": "站起來走掉的老梁。托本敲三下聽木頭，我們也沒有找到根據。",
+   "sources": [
+    {
+     "from": "新北市立黃金博物館教案：礦坑中生物強韌的生命力",
+     "url": "https://www.culture.ntpc.gov.tw/files/file_pool/1/0H269479797437760588/%E7%A4%A6%E5%9D%91%E4%B8%AD%E7%94%9F%E7%89%A9%E5%BC%B7%E9%9F%8C%E7%9A%84%E7%94%9F%E5%91%BD%E5%8A%9B.pdf"
+    }
+   ]
+  },
+  {
+   "id": "canary",
+   "grade": 4,
+   "mark": "adapted",
+   "what": "鳥不唱，人不進",
+   "after": "q4-quiet-bird",
+   "real": "以前的煤礦工人會帶一隻黃色的金絲雀下坑。礦坑裡可能有一氧化碳，看不見，也聞不到，等人發現就太晚了。小鳥比人先撐不住，牠一倒下，大家就趕快往外跑。英國一直用到一九八六年，才改用機器。很多礦工很捨不得，因為他們會對小鳥吹口哨，把牠當成寵物。",
+   "adapted": "看小鳥，就知道坑裡的空氣好不好。",
+   "made": "七井礦場的黃鳥。真的金絲雀是一百多年前才開始用的，放進中古世界是遊戲編的。",
+   "sources": [
+    {
+     "from": "《史密森尼》雜誌：礦坑裡的金絲雀後來怎麼了",
+     "url": "https://www.smithsonianmag.com/smart-news/what-happened-canary-coal-mine-story-how-real-life-animal-helper-became-just-metaphor-180961570/",
+     "lang": "英文"
+    }
+   ]
+  },
+  {
+   "id": "hidden-river",
+   "grade": 4,
+   "mark": "adapted",
+   "what": "藏在河床底下的水",
+   "after": "ch-g4-unseen-river",
+   "real": "有些河看起來乾了，河床底下的石頭縫裡還有水在慢慢流，叫做伏流水。屏東的林邊溪就是這樣。一百多年前，工程師鳥居信平帶人在河床底下蓋了一道看不見的牆，把藏著的水接出來。一九二三年完工，叫二峰圳。到今天還有人喝它、用它種田，所以主水道不可以下去玩。",
+   "adapted": "地上看不到，地底下有水在流。",
+   "made": "雲上牧場、羊群和那條河。",
+   "sources": [
+    {
+     "from": "報導者評論：屏東的伏流水",
+     "url": "https://www.twreporter.org/a/opinion-to-solve-taiwan-drought-crisis-underflow-water"
+    },
+    {
+     "from": "公視新聞：二峰圳主圳道不可以玩水",
+     "url": "https://news.pts.org.tw/article/759187"
+    }
+   ]
+  },
+  {
+   "id": "four-eye-well",
+   "grade": 4,
+   "mark": "adapted",
+   "what": "一口井，四個洞",
+   "after": "ch-g4-eighth-well",
+   "real": "澎湖馬公的老街上，有一口很老的井，井口開著四個圓圓的洞，大家叫它四眼井。從前沒有自來水，附近的人都來這裡打水。後來怕打水的人掉下去，才在上面鋪石板，鑿出四個洞。水桶放得下去，人就不容易掉下去。它有多老，大家說的不一樣。",
+   "adapted": "很老的井，用石頭把井口圍起來。",
+   "made": "七井礦場和第八口井。井欄的樣子不是照四眼井畫的。",
+   "sources": [
+    {
+     "from": "PengHub（民間的澎湖旅遊網站）：四眼井",
+     "url": "https://penghub.pages.dev/en/spots/siyan-well/",
+     "lang": "英文"
+    },
+    {
+     "from": "微笑臺灣：馬公中央街",
+     "url": "https://smiletaiwan.cw.com.tw/article/1609"
+    }
+   ]
+  },
+  {
+   "id": "mine-food",
+   "grade": 5,
+   "mark": "adapted",
+   "what": "礦區的糧食，要從外地運來",
+   "after": "m5-three-letters",
+   "real": "德國的哈茲山以前有很多礦坑。山上太冷，麥子種不好，可是礦工和家人每天都要吃飯。大約三百年前，管礦的官府在山腳下的奧斯特羅德蓋了一座大糧倉，讓礦工用固定的低價買糧食。糧食有車夫載，有驢子馱，也有婦女用背籃背上山。趕驢子的人，一隊最多帶二十頭。糧倉的房子到現在還在，變成了市政府。",
+   "adapted": "礦場自己的糧食不夠，要靠外面按時運來。",
+   "made": "七井礦場、衡塔，和一戶一個月一袋。哈茲山的礦工是用低價買，不是一戶一戶發。",
+   "sources": [
+    {
+     "from": "奧斯特羅德觀光局：哈茲糧倉",
+     "url": "https://www.osterode-tourismus.de/erleben/poi/harzkornmagazin",
+     "lang": "德文"
+    },
+    {
+     "from": "奧斯特羅德觀光局：趕驢人",
+     "url": "https://www.osterode-tourismus.de/erleben/poi/eseltreiber",
+     "lang": "德文"
+    },
+    {
+     "from": "奧斯特羅德市政府：糧倉三百年",
+     "url": "https://www.osterode.de/portal/meldungen/300-jahre-harzkornmagazin-vortrag-ueber-die-geschichte-des-baudenkmals-im-internet-912005860-21351.html",
+     "lang": "德文"
+    }
+   ]
+  },
+  {
+   "id": "hill-granary",
+   "grade": 5,
+   "mark": "adapted",
+   "what": "山坡上的大糧倉",
+   "after": "ch-g5-silent-granary",
+   "real": "五百多年前，南美洲的印加人也在山上存糧食。祕魯的瓦努科潘帕是一座高山上的古城，和臺灣的玉山差不多高。城旁邊的山坡上，一排一排蓋了將近五百間石頭倉庫，有圓的，也有方的。很多糧食是在比較低的地方種的，再搬上山。管倉庫的人，很可能用打了結的彩色繩子記數目。",
+   "adapted": "把糧倉蓋在山上，分開放，有人專門記數。",
+   "made": "無聲穀窖挖在山肚子裡，和窖裡所有的袋數。印加的倉庫是一間一間蓋在山坡上的。",
+   "sources": [
+    {
+     "from": "祕魯文化部：瓦努科潘帕",
+     "url": "https://qhapaqnan.cultura.pe/sites/default/files/mi/archivo/HP.pdf",
+     "lang": "西班牙文"
+    },
+    {
+     "from": "祕魯文化部：瓦努科潘帕新發現的倉庫",
+     "url": "https://qhapaqnan.cultura.pe/sites/default/files/articulos/179094598-Nuevos-Centros-de-Almacenamiento-Inca-en-Huanuco-Pampa.pdf",
+     "lang": "西班牙文"
+    },
+    {
+     "from": "美國國家科學院：考古學家莫里斯的一生",
+     "url": "https://www.nasonline.org/wp-content/uploads/2024/06/morris-craig.pdf",
+     "lang": "英文"
+    }
+   ]
+  },
+  {
+   "id": "shared-granary",
+   "grade": 5,
+   "mark": "adapted",
+   "what": "每一家交一點，存起來等荒年",
+   "after": "m5-one-more-scoop",
+   "real": "一千四百多年前，有一位大臣叫長孫平，他請各地的人收成以後拿出一些粟和麥，存在自己社裡的倉庫，叫做「義倉」。有人專門記帳，大家挨餓的時候就拿出來救人。更早的漢朝還有「常平倉」：豐收的時候，官府用高一點的價錢買進來；歉收的時候，再便宜賣出去。臺灣也有過義倉。一八六七年，官員嚴金清請地方上有錢的人捐米，在新竹和艋舺設立，叫「明善堂」。",
+   "adapted": "平常大家各出一點，歉收的時候拿出來救人。",
+   "made": "一勺的數目，和葛蘭做的事。最不一樣的地方是：真的義倉，大家都知道，也有人記帳。葛蘭後來瞞著大家收。",
+   "sources": [
+    {
+     "from": "古書〈食貨志〉：長孫平設義倉（維基文庫，原文）",
+     "url": "https://zh.wikisource.org/zh-hant/%E9%9A%8B%E6%9B%B8/%E5%8D%B724"
+    },
+    {
+     "from": "《漢書》〈食貨志〉：常平倉（維基文庫，原文）",
+     "url": "https://zh.wikisource.org/zh-hant/%E6%BC%A2%E6%9B%B8/%E5%8D%B7024%E4%B8%8A"
+    },
+    {
+     "from": "臺大數位人文研究中心：義倉與地方社會",
+     "url": "http://education.digital.ntu.edu.tw/taiwanhistory/qinggovernance/admin_01a.html"
+    },
+    {
+     "from": "國家文化記憶庫：明善堂的收據",
+     "url": "https://tcmb.culture.tw/zh-tw/detail?indexCode=MOCCOLLECTIONS&id=11000101304"
+    }
+   ]
+  },
+  {
+   "id": "avalanche",
+   "grade": 5,
+   "mark": "adapted",
+   "what": "雪崩會挑山坡",
+   "after": "m5-snowbound",
+   "real": "坡太平，雪滑不動；坡太陡，雪一點一點先掉光了，堆不厚。最容易出事的，是三十到五十度的坡。瑞士有人量過一千多次雪崩，大約百分之九十六都在這種坡上開始滑。雪崩多半發生在下大雪的時候，或雪剛停不久，所以天放晴了也不能放心。",
+   "adapted": "雪停了、天放晴了，還是會雪崩；平緩、沒有雪坡的小路比較安全。",
+   "made": "石磨鎮、無聲穀窖和那一場大雪。",
+   "sources": [
+    {
+     "from": "美國雪崩中心：山坡的角度",
+     "url": "https://avalanche.org/avalanche-encyclopedia/terrain/slope-characteristics/slope-angle/",
+     "lang": "英文"
+    },
+    {
+     "from": "美國國家氣象局：雪崩安全",
+     "url": "https://www.weather.gov/bou/avalanchesafety",
+     "lang": "英文"
+    }
+   ]
+  },
+  {
+   "id": "missing-not",
+   "grade": 5,
+   "mark": "adapted",
+   "what": "少一個「不」，意思就相反",
+   "after": "ch-g5-missing-word",
+   "real": "真的有一本書，漏掉的也是「不」。一六三一年，倫敦的印刷廠印《聖經》，有一條「不可以做」的規定，英文的 not 不見了，變成叫大家去做壞事。印的人被罰錢，書大多被收回或銷毀。古代中國也有抄錯的故事：有人把「己亥」這個日子讀成「三豕」，變成軍隊跟三隻豬一起過河。",
+   "adapted": "少一個字，事情就完全不一樣。",
+   "made": "急信、賽勒斯和斷橋。真的那次是印刷出錯，不是抄錯。",
+   "sources": [
+    {
+     "from": "美國聖經博物館：漏字的《聖經》",
+     "url": "https://collections.museumofthebible.org/artifacts/31798-the-wicked-bible",
+     "lang": "英文"
+    },
+    {
+     "from": "英國萊斯特大學圖書館：漏字的《聖經》",
+     "url": "https://staffblogs.le.ac.uk/specialcollections/?p=531",
+     "lang": "英文"
+    },
+    {
+     "from": "教育部《成語典》：魯魚亥豕",
+     "url": "https://dict.idioms.moe.edu.tw/idiomView.jsp?ID=1554&q=1"
+    }
+   ]
+  },
+  {
+   "id": "proofread",
+   "grade": 5,
+   "mark": "adapted",
+   "what": "抄好以後，再請別人看三遍",
+   "after": "m5-nine-wrong-copies",
+   "real": "一千三百多年前，唐朝的宮廷請人抄佛經，抄完要對三遍，叫做初校、再校、三校，後面還有「詳閱」的人再看一次。抄的人、校對的人、裝裱的人，名字都寫在經書最後面。有些經卷在敦煌的石洞裡留到今天，名字還看得見。",
+   "adapted": "抄的人簽名，看的人也簽名。",
+   "made": "書庫公約、諾拉和退咳湯。",
+   "sources": [
+    {
+     "from": "臺灣大學研究所論文：唐朝宮廷抄經的字",
+     "url": "https://tdr.lib.ntu.edu.tw/bitstream/123456789/8051/1/ntu-108-1.pdf"
+    },
+    {
+     "from": "《中華佛學學報》：敦煌的《妙法蓮華經》",
+     "url": "https://buddhism.lib.ntu.edu.tw/FULLTEXT/JR-AN/an333148.pdf"
+    }
+   ]
+  },
+  {
+   "id": "oak-ink",
+   "grade": 5,
+   "mark": "adapted",
+   "what": "用樹上的小圓球做墨水",
+   "after": "ch-g5-missing-word",
+   "real": "從前歐洲人的黑墨水，常常是用橡樹上的小圓球做的。那是一種小蜂的寶寶住的地方，叫櫟癭。小蜂長大了，會咬一個洞飛出去。人把櫟癭泡在水、酒或醋裡，泡出來的汁就能拿來做墨水。亞洲人做墨，比較常用燒東西留下的黑煙。",
+   "adapted": "老書上黑黑的字，是用樹上的東西寫的。",
+   "made": "爵士、瑪格，和那本描黑的帳簿。",
+   "sources": [
+    {
+     "from": "美國伊利諾大學圖書館：櫟癭墨水",
+     "url": "https://www.library.illinois.edu/rbx/2021/04/07/iron-gall-ink/",
+     "lang": "英文"
+    }
+   ]
+  },
+  {
+   "id": "lamp-talk",
+   "grade": 5,
+   "mark": "adapted",
+   "what": "用燈光說話，停下來也算話",
+   "after": "m5-how-long-dark",
+   "real": "英國海軍的柯隆想出用閃燈在夜裡傳話的辦法，一八六七年開始用在船上。後來大家常用摩斯電碼：短的叫滴，長的叫答，一個答和三個滴一樣長。沒有亮的時候也有規定。同一個字母裡停一個滴，字母和字母之間停三個，字和字之間停七個。停錯了，意思就會跑掉。",
+   "adapted": "燈亮多久、停多久，都有意思。",
+   "made": "燈語簿和牆上的規則。遊戲裡停的長短，和真的電碼不一樣。真的閃燈信號是一百多年前的事，放進中古世界是遊戲編的。",
+   "sources": [
+    {
+     "from": "國際電信聯盟：摩斯電碼的規定",
+     "url": "https://www.itu.int/dms_pubrec/itu-r/rec/m/R-REC-M.1677-1-200910-I!!PDF-E.pdf",
+     "lang": "英文"
+    },
+    {
+     "from": "英國國會議事錄：閃燈信號（1890 年）",
+     "url": "https://api.parliament.uk/historic-hansard/commons/1890/jul/24/flashing-signals",
+     "lang": "英文"
+    },
+    {
+     "from": "英國皇家格林威治博物館：海軍閃燈信號檔案",
+     "url": "https://rmg.co.uk/collections/archive/rmgc-object-483681",
+     "lang": "英文"
+    }
+   ]
+  },
+  {
+   "id": "river-moves",
+   "grade": 5,
+   "mark": "adapted",
+   "what": "河會搬家",
+   "after": "ch-g5-river-moved",
+   "real": "水流到彎彎的地方，外側流得最快，把岸邊的土一點一點沖走；內側流得慢，沙子就在那裡停下來。外邊一直少，裡邊一直多，整條河就往旁邊移。有時兩個彎愈靠愈近，最後碰在一起，水抄近路直直流過去，原來的彎就變成一個彎彎的湖，叫牛軛湖。",
+   "adapted": "橋還在，河已經搬走了。",
+   "made": "東橋，和停下來的河。",
+   "sources": [
+    {
+     "from": "美國國家公園署：彎彎曲曲的河",
+     "url": "https://www.nps.gov/articles/meandering-stream.htm",
+     "lang": "英文"
+    }
+   ]
+  },
+  {
+   "id": "late-tide",
+   "grade": 5,
+   "mark": "real",
+   "what": "每天晚五十分鐘的潮水",
+   "after": "ch-g5-low-tide",
+   "real": "地球轉一圈要二十四小時。這段時間裡，月亮也往前走了一點，地球要多轉五十分鐘，同一個海邊才會再對到月亮。所以很多海邊一天漲潮兩次、退潮兩次，每天都比前一天晚大約五十分鐘。從最低漲到最高，差不多要六個多小時。每個海邊的時間都不一樣，要去玩，出門前先查當天的潮汐表。",
+   "made": "停石村和海菈是編的，她的潮汐牌寫得很對。",
+   "sources": [
+    {
+     "from": "美國國家海洋與大氣總署：潮汐和月亮",
+     "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides05_lunarday.html",
+     "lang": "英文"
+    }
+   ]
+  },
+  {
+   "id": "fog-horn",
+   "grade": 5,
+   "mark": "adapted",
+   "what": "看不見燈的時候，用聲音認地方",
+   "after": "w5-counting-in-the-fog",
+   "real": "黑白塔的樣子，像新北市石門的富貴角燈塔。它在臺灣本島最北邊，身上一道黑、一道白。那裡秋天和冬天常起濃霧，塔裡裝過當時全臺灣第一座霧笛，用聲音告訴船在哪個方向。每個地方響幾下、停多久都不一樣，水手靠這個認地方。可是聲音大不代表近，聲音小也不代表遠。",
+   "adapted": "數響幾下、停多久，不要靠大聲小聲猜遠近。",
+   "made": "露比、沉牙礁，和「兩響數三十」。富貴角用的是霧笛，不是鐘。",
+   "sources": [
+    {
+     "from": "交通部航港局：富貴角燈塔",
+     "url": "https://www.motcmpb.gov.tw/Lighthouse/Detail/5a18876c-1af2-4829-b171-a7143063eec2?SiteId=1&NodeId=50091"
+    },
+    {
+     "from": "美國聯邦法規：航標的聲音",
+     "url": "https://www.law.cornell.edu/cfr/text/33/62.47",
+     "lang": "英文"
+    }
+   ]
+  },
+  {
+   "id": "stone-lamp-tower",
+   "grade": 5,
+   "mark": "adapted",
+   "what": "大家出錢點的石塔燈",
+   "after": "s5-thirty-jars-too-many",
+   "real": "澎湖的西嶼真的有過一座七層的石塔。它在一七七八年開始蓋，每天晚上點燈替船指路，是臺灣海邊最早的航海標誌。一八七五年，這裡另外蓋了新式的燈塔，圓圓的塔身是鐵做的，起霧時放霧砲給船聽，這就是現在的漁翁島燈塔。當年的石碑也還留著。",
+   "adapted": "七層石塔，每天晚上點燈。",
+   "made": "維吉爾、多出來的三十罐油，和頁邊的英文。",
+   "sources": [
+    {
+     "from": "交通部航港局：漁翁島燈塔",
+     "url": "https://www.motcmpb.gov.tw/Lighthouse/Detail/d793b0f1-7230-48a8-9a7a-c0ca4b2fccb8?SiteId=1&NodeId=50091"
+    }
+   ]
+  },
+  {
+   "id": "wreck-lamp",
+   "grade": 5,
+   "mark": "adapted",
+   "what": "船難以後才有的燈塔",
+   "after": "w5-lamp-owed",
+   "real": "綠島附近的海裡藏著很多礁石。一九三七年，一艘叫「胡佛總統號」的大客輪在這裡撞上礁石。船上有八百多人，島上的居民出來幫忙，把大家都救了起來。兩年後，也就是一九三九年，綠島西北邊的高地上立起了一座圓圓的燈塔。",
+   "adapted": "村子裡的人去救船上的人，後來才有燈。",
+   "made": "伊迪絲，和那筆拖了五十年的帳。真的燈塔只隔了大約兩年。",
+   "sources": [
+    {
+     "from": "交通部航港局：綠島燈塔",
+     "url": "https://www.motcmpb.gov.tw/Lighthouse/Detail/0f7fc388-46d2-41d0-a1c5-44a561e7fdf7?SiteId=1&NodeId=50091"
+    }
+   ]
+  },
+  {
+   "id": "passing-hawk",
+   "grade": 5,
+   "mark": "adapted",
+   "what": "借路過夜的老鷹",
+   "after": "w5-borrowed-road",
+   "real": "借路鷹真的叫灰面鵟鷹。牠們每年十月從日本、西伯利亞和中國東北飛來，在恆春半島的滿州休息，再飛到東南亞過冬。第二年三月又往北飛，很多會經過彰化的八卦山。牠有好多小名：清明鳥、國慶鳥、過山鳥。現在牠是受法律保護的動物，只可以看，不可以抓。",
+   "adapted": "秋天從北方來，在林子裡借住一晚。",
+   "made": "村子、甜瓜，和爺爺的石子。",
+   "sources": [
+    {
+     "from": "參山國家風景區：灰面鵟鷹",
+     "url": "https://www.trimt-nsa.gov.tw/zh-tw/ecology/71/"
+    }
+   ]
+  },
+  {
+   "id": "down-wind",
+   "grade": 5,
+   "mark": "adapted",
+   "what": "從山上衝下來的風",
+   "after": "w5-people-who-lean",
+   "real": "恆春半島每年大約十月到隔年四月，會吹很強的「落山風」。冬天的東北季風碰到中央山脈，山太高，翻不過去，只好沿著山往南走。山到了南邊愈來愈矮，風就翻得過去了，順著山坡往海邊衝下來。鐵路旁邊要蓋擋風的牆；很多人種洋蔥，因為洋蔥比較不怕風。",
+   "adapted": "愈往南，山愈矮，風就翻過來了。",
+   "made": "連狗都斜著走是誇張。風切高原是編的地名。",
+   "sources": [
+    {
+     "from": "中央氣象署南區氣象中心：落山風",
+     "url": "https://south.cwa.gov.tw/inner/imow1572429930vFJC"
+    },
+    {
+     "from": "臺大科學教育發展中心：落山風",
+     "url": "https://case.ntu.edu.tw/highscope/%E8%90%BD%E5%B1%B1%E9%A2%A8-luo-shan-wind/index.html"
+    }
+   ]
+  },
+  {
+   "id": "tiger-stone",
+   "grade": 5,
+   "mark": "adapted",
+   "what": "山口的大石頭刻著一個字",
+   "after": "w5-a-word-to-stop-the-wind",
+   "real": "兩座山中間比較低、可以走過去的地方叫埡口，風常常特別大。山兩邊的空氣壓力不一樣，空氣就從這個缺口擠過去。新北到宜蘭的草嶺古道上，真的有一塊「虎字碑」。傳說清朝的劉明燈將軍走到這裡遇上狂風，想起古書說「風從虎」，就寫下一個大大的虎字，想把風壓住。",
+   "adapted": "山口風大，石頭上刻著一個大字。",
+   "made": "瑟拉、修路工和小字石板。寫字壓住風是傳說。字擋不了風，石頭才擋得了。",
+   "sources": [
+    {
+     "from": "東北角國家風景區：草嶺古道",
+     "url": "https://danlantrail.necoast-nsa.gov.tw/Trails-Content.aspx?a=2900&l=1&listid=2862&fromCnt=0"
+    },
+    {
+     "from": "美國華盛頓大學：山口的風",
+     "url": "https://atmos.uw.edu/~cliff/Navygap5.html",
+     "lang": "英文"
+    }
+   ]
+  },
+  {
+   "id": "many-named-peak",
+   "grade": 5,
+   "mark": "adapted",
+   "what": "一座山，好幾個名字",
+   "after": "w5-three-names-one-peak",
+   "real": "玉山也有好幾個名字。鄒族的叫法，有一種說法是「發亮的山」，因為冬天山頂積著白雪。布農族的大洪水故事裡，它是大家逃去避難的山。三百多年前的漢文書說，天氣好的時候遠看像白石頭，所以叫玉山。日本人統治時叫它新高山。高度也量過很多次，現在說是三九五二公尺。山頂還真的立過三公尺高的銅像，想湊滿四千公尺。",
+   "adapted": "一座山有很多名字，每次量的高度也不一樣。",
+   "made": "葛溫和故事裡的三個山名。它們不是哪一族名字的翻譯。",
+   "sources": [
+    {
+     "from": "玉山國家公園：玉山的名字怎麼來",
+     "url": "https://www.ysnp.gov.tw/FAQ/C007000?ID=79799d9d-6164-487f-990c-bde6fcc26c86&PageIndex=6&PageType=1"
+    },
+    {
+     "from": "國家教育研究院《臺灣故事》：八通關與玉山",
+     "url": "https://taiwanstory.naer.edu.tw/pdf/1_2/1_2.pdf"
+    },
+    {
+     "from": "華藝線上圖書館：玉山高度的測量（論文摘要）",
+     "url": "https://www.airitilibrary.com/Article/Detail/20725507-200406-201003260030-201003260030-62-81"
+    }
+   ]
+  },
+  {
+   "id": "cut-gorge",
+   "grade": 5,
+   "mark": "adapted",
+   "what": "被河切開的岩石",
+   "after": "s5-who-was-cut-first",
+   "real": "白紋峽的原型是花蓮的太魯閣。大約兩億五千萬年前，海裡生物的遺骸堆成了石灰岩；後來埋進地底，受熱又受壓，變成大理岩。幾百萬年前，大地開始把它往上抬，立霧溪同時往下切。大理岩很結實，不容易垮，所以能切得又直又深。最窄的地方，河谷只有十幾公尺寬。那裡會落石，要去得先查公告。",
+   "adapted": "從岩壁看出誰先誰後。",
+   "made": "魯道、三個徒弟和考題。",
+   "sources": [
+    {
+     "from": "林業及自然保育署：太魯閣峽谷",
+     "url": "https://landscape.forest.gov.tw/Front/land_search/Landscape.aspx?id=kVsq7hIIvoI%3D&Sn=298"
+    }
+   ]
+  },
+  {
+   "id": "paper-pagoda",
+   "grade": 5,
+   "mark": "adapted",
+   "what": "送走字紙的小塔",
+   "after": "w5-the-little-tower-of-words",
+   "real": "從前的人很珍惜寫過字的紙，不隨便丟，也不踩。他們蓋了一種小塔，叫敬字亭，也叫惜字亭、聖蹟亭，專門燒寫過字的紙。這個習慣大約從宋朝開始，後來也傳到臺灣。臺灣很多地方都看得到，南部客家人住的六堆地區最密集。",
+   "adapted": "撿字紙，再送到小塔裡燒掉。",
+   "made": "石板上的女人，還有瓦倫和他的女兒。燒紙是大人的事。你可以把用過的紙拿去回收。",
+   "sources": [
+    {
+     "from": "國史館臺灣文獻館：敬字亭",
+     "url": "https://www.th.gov.tw/Epaper_Content/241/9089/"
+    }
+   ]
+  },
+  {
+   "id": "snow-eave",
+   "grade": 6,
+   "mark": "adapted",
+   "what": "底下是空的雪",
+   "after": "q6-bronze-rim",
+   "real": "故事裡那片伸出懸崖的雪，真的有，叫雪簷。風把雪吹過山脊，在背風的那一邊一層一層黏上去，愈伸愈遠。小的像薄薄的邊，大的比一輛校車還大。站在上面看不出來，還以為腳下是地面。它會突然斷掉，斷的地方常常比大家想的更靠近裡面。走在有雪簷的山脊，一定要離邊邊遠遠的。",
+   "adapted": "看起來是地面，底下是空的。",
+   "made": "青銅圈、石堆犬和星塔下的路。照著原來的腳印退回來，我們沒有找到根據。",
+   "sources": [
+    {
+     "from": "美國雪崩中心：雪簷",
+     "url": "https://avalanche.org/avalanche-encyclopedia/wind/cornice/",
+     "lang": "英文"
+    }
+   ]
+  },
+  {
+   "id": "two-lights",
+   "grade": 6,
+   "mark": "adapted",
+   "what": "兩盞燈疊成一盞",
+   "after": "q6-walk-straight",
+   "real": "船要進港時，深的水道常常只有窄窄一條。人們就在岸上放兩盞燈，前面那盞低，後面那盞高。船長看見兩盞燈一上一下疊成一直線，就知道船正走在最深的水上；分開了，就是開歪了。河口的泥沙會搬家，所以有些地方把前面那盞燈裝在軌道上，水道改了，就把燈推過去。",
+   "adapted": "對齊兩樣東西，就走得直。",
+   "made": "一直繞圈的叔叔，和稻草騎士。",
+   "sources": [
+    {
+     "from": "Pharology 燈塔研究網站：導燈",
+     "url": "https://pharology.eu/navigation/N05_leadinglights.html",
+     "lang": "英文"
+    }
+   ]
+  },
+  {
+   "id": "all-signed",
+   "grade": 6,
+   "mark": "adapted",
+   "what": "大家都這樣說，我也這樣說",
+   "after": "m6-not-one-less",
+   "real": "心理學家真的做過很像的實驗。一九五〇年代，艾許請大家看線，說出哪兩條一樣長，答案很清楚。可是同一間屋子裡，其他人都事先講好，故意一起答錯。真正受試的人，大約四個裡有三個，至少跟著答錯過一次。不過也有人從頭到尾都沒有跟。",
+   "adapted": "前面的人都簽了，後面的人就很難說不。",
+   "made": "五位塔主、圓桌，和那張紙。故事裡的人，還怕說出自己做錯的事，跟實驗不完全一樣。",
+   "sources": [
+    {
+     "from": "Noba 心理學教科書：從眾與服從",
+     "url": "https://noba.to/hkray8fs",
+     "lang": "英文"
+    },
+    {
+     "from": "Simply Psychology：艾許的實驗",
+     "url": "https://www.simplypsychology.org/asch-conformity.html",
+     "lang": "英文"
+    }
+   ]
+  },
+  {
+   "id": "letter-circle",
+   "grade": 6,
+   "mark": "adapted",
+   "what": "英文字母繞了一圈",
+   "after": "ch-g6-window-room",
+   "real": "一千多年前，歐洲抄書的人寫一種圓圓的小寫字母。後來字慢慢變得又粗又密，叫「哥德體」。一四五五年左右，古騰堡印出有名的大本《聖經》，用的就是這種黑黑的字。有些義大利人又回頭學更早的圓字，還以為那是古羅馬人寫的，其實弄錯了。今天書上的英文小寫字母，就是從那種圓字來的。",
+   "adapted": "字從圓變尖，又從尖變圓。",
+   "made": "名字石、師父和徒弟的吵架。真的字是幾百年間一點一點改的。",
+   "sources": [
+    {
+     "from": "美國康乃爾大學圖書館：中世紀的字",
+     "url": "https://exhibits.library.cornell.edu/medievalbook/feature/letterforms",
+     "lang": "英文"
+    },
+    {
+     "from": "美國國會圖書館：古騰堡《聖經》",
+     "url": "https://www.loc.gov/exhibits/bibles/the-gutenberg-bible.html",
+     "lang": "英文"
+    }
+   ]
+  },
+  {
+   "id": "two-calendars",
+   "grade": 7,
+   "mark": "adapted",
+   "what": "同一年，好幾種數法",
+   "after": "q7-ferry-calendar",
+   "real": "臺灣人每天都在用兩種年分。民國元年是西元一九一二年，所以民國的年分加上一千九百一十一，就是西元。日治時期又用日本的年號，一九一二年也是大正元年。看到阿公阿嬤的老照片寫著「昭和」，就要從一九二六年開始數。數字不一樣，不一定是有人寫錯，可能只是起點不同。",
+   "adapted": "每個地方從不同的一年開始數。",
+   "made": "長明曆，和渡口自己的年分。",
+   "sources": [
+    {
+     "from": "內政部戶政司：年歲對照表",
+     "url": "https://www.ris.gov.tw/documents/html/8/1/219.html"
+    }
+   ]
+  },
+  {
+   "id": "dry-well",
+   "grade": 7,
+   "mark": "adapted",
+   "what": "水井為什麼會見底",
+   "after": "q7-one-well",
+   "real": "雨水滲進地下，把沙子和石頭中間的縫填滿，就是地下水。往下挖到縫裡都是水的地方，水會自己流進洞裡，就成了井。一直打水，附近的水位都會往下降，像中間凹下去的漏斗。打得比流回來的快，井就會乾。手挖的井比較淺，很久不下雨，更容易沒有水。",
+   "adapted": "井會慢慢回水，大家一起搶就見底。",
+   "made": "晚梨村的井，和幾桶水的數字。",
+   "sources": [
+    {
+     "from": "美國地質調查所：水井",
+     "url": "https://www.usgs.gov/special-topics/water-science-school/science/groundwater-wells",
+     "lang": "英文"
+    }
+   ]
+  },
+  {
+   "id": "well-and-toilet",
+   "grade": 7,
+   "mark": "adapted",
+   "what": "水井和廁所要離多遠",
+   "after": "q7-twelve-thousand",
+   "real": "淺淺的井很怕髒東西。地面上的髒水會跟著雨水滲下去，流進井裡。國外救災的手冊寫，廁所離水源至少三十公尺。臺灣衛生福利部提醒，水源要離廁所和化糞池二十公尺以上。學校想用地下水當備用的水，沒有消毒和檢驗合格，就只能沖馬桶、澆花，不能喝，也不能拿來洗手。",
+   "adapted": "廁所不能放在井的上坡。",
+   "made": "營地，和用起司做的證明。",
+   "sources": [
+    {
+     "from": "衛生福利部：災後衛生提醒",
+     "url": "https://mohw.gov.tw/cp-16-43616-1.html"
+    },
+    {
+     "from": "衛生福利部：缺水期間學校用水提醒",
+     "url": "https://mohw.gov.tw/cp-16-20899-1.html"
+    },
+    {
+     "from": "國際紅十字會：緊急衛生設施手冊",
+     "url": "https://wash.ifrc.org/wp-content/uploads/2025/06/emergency_sanitation_guidelines_beira_2019.pdf",
+     "lang": "英文"
+    },
+    {
+     "from": "美國地質調查所：水井",
+     "url": "https://www.usgs.gov/special-topics/water-science-school/science/groundwater-wells",
+     "lang": "英文"
+    }
+   ]
+  },
+  {
+   "id": "told-by-mouth",
+   "grade": 7,
+   "mark": "adapted",
+   "what": "沒有寫下來，用嘴巴記住",
+   "after": "m7-before-daybreak",
+   "real": "沒有寫成字，也可以記得很久。澳洲原住民在二十一個地方，都有海水漲上來、把陸地淹掉的故事。研究的人拿故事跟古時候的海面比對，認為有些說的是大約七千年前的事。臺灣的阿美族音樂家林信來，也收集了上千首歌謠。歌要有人繼續唱，才會留下來。",
+   "adapted": "很多人一起記，事情比較不會忘記。",
+   "made": "少了一句的渡船歌。它不是照哪一族的歌改寫的。七千年是研究的人推算的，不是每個人都同意。",
+   "sources": [
+    {
+     "from": "澳洲新英格蘭大學：海水淹上來的故事（論文摘要）",
+     "url": "https://rune.une.edu.au/web/handle/1959.11/22097",
+     "lang": "英文"
+    },
+    {
+     "from": "《科學美國人》：說了一萬年的海水故事",
+     "url": "https://www.scientificamerican.com/article/ancient-sea-rise-tale-told-accurately-for-10-000-years/",
+     "lang": "英文"
+    },
+    {
+     "from": "中央社：用歌說故事的人",
+     "url": "https://www.cna.com.tw/culture/article/20220326w002"
+    }
+   ]
+  },
+  {
+   "id": "small-kingdom",
+   "grade": 7,
+   "mark": "adapted",
+   "what": "一萬多個人，就是一個國家",
+   "after": "m7-pick-up-the-pen",
+   "real": "真的國家有這麼少人嗎？拿真的地方來比：七百多年前，英格蘭大約住了五、六百萬人。冰島就少得多，一千年前大約五萬人，而且大多住在靠海的一小圈。英格蘭也有住過人、後來空掉的村子，大約兩千個。有的變成草地，還看得出凹下去的老路。村子為什麼空掉，有些到現在也沒有人知道。",
+   "adapted": "人少、住得集中，野外看得出以前有人。",
+   "made": "洛恩王國的人數。照真的歷史來說太少了，這是故事需要，不是抄哪一個國家。",
+   "sources": [
+    {
+     "from": "歐洲人口學會會議論文：英格蘭的人口",
+     "url": "https://epc2022.eaps.nl/uploads/210550",
+     "lang": "英文"
+    },
+    {
+     "from": "《極地紀錄》期刊：冰島的人口",
+     "url": "https://www.cambridge.org/core/journals/polar-record/article/icelands-demographic-transition-from-turf-houses-to-too-many-tourists/A462425B0071EB7BB8686ACB181EB6A5",
+     "lang": "英文"
+    },
+    {
+     "from": "英格蘭遺產信託：空掉的蓋恩索普村",
+     "url": "https://www.english-heritage.org.uk/visit/places/gainsthorpe-medieval-village/history/",
+     "lang": "英文"
+    }
+   ]
+  },
+  {
+   "id": "world-book",
+   "grade": 7,
+   "mark": "made",
+   "what": "世界是一本會被刮白的書",
+   "after": "m7-pick-up-the-pen",
+   "made": "龍把名字記在身體裡、大風把整本書刮白、塔底石頭上的字，全部是編的。故事是從幾件真的事想出來的：羊皮紙可以刮掉重寫，舊字有時候還找得回來；很多人各記一點，事情比較不會忘記。這兩件事，前面都有來源。",
+   "sources": []
+  }
+ ]
+}

@@ -9,7 +9,7 @@ const sum = (f: (v: Plan['volumes'][number]) => number) => volumes.reduce((n, v)
 /** 一段故事平均讀多久：每分鐘 250 字 */
 const minutes = Math.round(sum((v) => v.main.chars) / sum((v) => v.acts) / 250 / 5) * 5;
 
-export function Parents() {
+export function Parents({ onTruth }: { /** 打開「真的有這種事」 */ onTruth: () => void }) {
   return <>
     <div className="grow"><h3>這是什麼樣的遊戲</h3>
       <p>這是一本可以走進去的長篇小說。孩子跟著故事走，讀信、讀告示、聽人說話，再想辦法幫忙。大部分的時間都在讀。</p>
@@ -38,6 +38,10 @@ export function Parents() {
     <div className="grow"><h3>陪孩子的時候</h3>
       <p>可以問他：「你為什麼這樣選？」「是哪一句話讓你這樣想的？」這比問他對了幾題，更能知道他讀懂了沒有。</p>
       <p>輸了不會扣東西，太難也能先離開。他想停在同一個地方很久，也沒有關係。</p></div>
+    <div className="grow"><h3>哪些是真的</h3>
+      <p>故事裡有很多事是照真的事改的。每一件都寫了哪裡是真的、哪裡是編的，還有資料從哪裡來。</p>
+      <p>這一頁會提到劇情，打開前會先問一次。</p>
+      <button type="button" className="quiet" onClick={onTruth}>真的有這種事</button></div>
     <div className="grow"><h3>先讓你知道</h3>
       <p>故事會談到忘記、想念、離別、大風雪和洪水。沒有血腥的畫面，壞掉的事也會有人一起修。</p>
       <p>孩子如果怕某些畫面，可以在設定裡打開「安心顯示」。</p>

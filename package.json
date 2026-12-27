@@ -39,6 +39,7 @@
     "lines": "bun run scripts/check-lines.ts",
     "quests": "bun run scripts/check-quests.ts",
     "progress": "bun run scripts/quest-progress.ts",
+    "links": "bun run scripts/links.ts",
     "voice": "bun run scripts/list-voice.ts",
     "demo": "bun run scripts/build-demo.ts",
     "web": "bun run scripts/build-demo.ts web",

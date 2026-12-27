@@ -1,0 +1,21 @@
+/* 真的有這種事（docs/truth.md）：整頁攤開，像電子小說；清單和小註底下共用 */
+.phone > .sheet.truth { inset: 0; z-index: 9; padding: calc(8px + env(safe-area-inset-top)) 0 calc(6px + env(safe-area-inset-bottom)); gap: 0; border: 0; border-radius: 0; box-shadow: none; background: #fbf4e2; overflow: hidden; text-align: left; }
+.truth header { flex: none; display: flex; align-items: center; gap: 12px; padding: 0 14px 8px; border-bottom: 1px solid #c9b183; } .truth header .quiet { flex: none; width: auto; min-height: 44px; margin: 0; padding: 4px 16px; }
+.truth header h2 { flex: 1; margin: 0; padding: 0; border: 0; background: none; font: 700 21px/1.4 var(--kai); color: #5a2413; } .truth header h2:focus { outline: none; }
+.truth .kinds { flex: none; display: flex; gap: 8px; padding: 10px 14px; border: 0; } .truth .kinds button { flex: 1; min-height: 46px; font: 700 17px/1.3 var(--kai); border: 1px solid #b89a63; border-radius: 4px; background: none; color: #6b4a22; } .truth .kinds [aria-pressed='true'] { color: #fff6dc; background: #6b3a1c !important; }
+.truth .scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 4px 16px 32px; } .truth .scroll > :is(.go, .quiet) { width: 100%; margin-top: 12px; }
+.truth .scroll p { margin: 0 0 .7em; font: 18px/1.8 var(--kai); } .truth .scroll p.soft { font-size: 16px; line-height: 1.65; }
+.truth h3 { margin: 18px 0 4px; font: 700 20px/1.5 var(--kai); color: #5a2413; } .truth h4 { margin: 12px 0 6px; font: 700 16px/1.5 var(--kai); color: #6b4a22; }
+.truth details { border-bottom: 1px solid #ddc99c; } .truth summary { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 0; cursor: pointer; list-style: none; } .truth summary::-webkit-details-marker { display: none; }
+.truth summary::before { content: ''; flex: none; width: 8px; height: 8px; margin: 0 2px 0 4px; border: solid #8a6a3c; border-width: 0 2px 2px 0; transform: rotate(-45deg); } .truth [open] > summary::before { transform: rotate(45deg); }
+.truth summary b { flex: 1; font: 700 18px/1.45 var(--kai); } .truth summary small { flex: none; max-width: 45%; font: 14px/1.4 var(--kai); color: #6b5433; text-align: right; }
+.truth .place > .fact { margin-left: 14px; } .truth .fact[open] { padding-bottom: 14px; }
+.truth summary i { flex: none; padding: 1px 8px; font: 700 14px/1.6 var(--kai); border: 1px solid; border-radius: 3px; }
+.truth .fact p > b { display: inline-block; margin-right: 8px; padding: 0 7px; font: 700 15px/1.6 var(--kai); border: 1px solid; border-radius: 3px; }
+.truth :is(.real, .adapted, .made) { background: #fffdf6; } .truth .real { color: #35591f; } .truth .adapted { color: #255070; } .truth .made { color: #8a3216; }
+.askreal { margin-top: 12px; } .askreal .quiet.small { margin: 0; }
+.sources .lead { display: block; margin: 10px 0 6px; font: 16px/1.6 var(--kai); } .sources ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.sources li > button { display: block; width: 100%; min-height: 48px; padding: 7px 12px; text-align: left; color: inherit; background: #f4ead0; border: 1px solid #c9b183; border-radius: 4px; }
+.sources li > button b { display: block; font: 700 17px/1.45 var(--kai); color: inherit; } .sources li > button small { display: block; font: 14px/1.4 var(--kai); color: #6b5433; overflow-wrap: anywhere; }
+.leaving { padding: 10px 12px; font: 17px/1.6 var(--kai); background: #fff6dc; border: 1px solid #c9722c; border-top: 0; } .leaving .row { display: flex; gap: 10px; margin-top: 8px; }
+.leaving .row > * { flex: 1; display: grid; place-items: center; min-height: 46px; margin: 0; padding: 4px 10px; font-size: 16px; text-align: center; text-decoration: none; }

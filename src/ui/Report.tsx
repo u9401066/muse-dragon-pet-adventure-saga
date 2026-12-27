@@ -32,7 +32,7 @@ function OddList() {
     {said && <p className="soft" role="status">{said}</p>}</>;
 }
 
-export function Report({ head, save }: { /** 面板的分頁列 */ head: ReactNode; save: SaveData }) {
+export function Report({ head, save, onTruth }: { /** 面板的分頁列 */ head: ReactNode; save: SaveData; /** 打開「真的有這種事」 */ onTruth: () => void }) {
   const [more, setMore] = useState(false), { progress } = save, days = progress.dailyStudy, most = Math.max(1, ...days.map((d) => d.answered)), owed = Object.keys(progress.review).length;
   const levels = LEVELS.map(([id, name, what]) => {
     const all = readingLevels().filter(([, l]) => l === id).map(([q]) => q), right = all.filter((q) => progress.seen[q]).length, wrong = all.filter((q) => !progress.seen[q] && progress.wrongBook.includes(q)).length;
@@ -42,7 +42,7 @@ export function Report({ head, save }: { /** 面板的分頁列 */ head: ReactNo
     <section className="sheet nest report">{head}
       <div className="scroll">
         <p className="soft">這一頁給大人看。「很熟」是最近十題大多答對；「還在練」的單元，之後會多遇到一點。</p>
-        <details className="grow" onToggle={(e) => setMore(e.currentTarget.open)}><summary><b>這本書怎麼安排</b><span>份量、題目、一次玩多久</span></summary>{more && <ForParents />}</details>
+        <details className="grow" onToggle={(e) => setMore(e.currentTarget.open)}><summary><b>這本書怎麼安排</b><span>份量、題目、一次玩多久</span></summary>{more && <ForParents onTruth={onTruth} />}</details>
         {SUBJECTS.map(([id, name]) => {
           const mine = progress.subjects[id], units = unitsToShow(id, progress);
           return <details key={id} className="grow" open={mine.answered > 0}><summary><b>{name}</b><span>{mine.answered ? `答過 ${mine.answered} 題，對 ${mine.correct} 題・題目大約在${GRADE[levelAt(mine.reach)]}` : '還沒遇到'}</span></summary>
