@@ -1,0 +1,15 @@
+--- a/src/ui/aims.ts
++++ b/src/ui/aims.ts
+@@ -48,7 +48,11 @@
+ export const townOf = (z: Zone, p: Progress) => {
+   const file = traceFiles.find((t) => t.zone === z.id);
+   if (!file) return undefined;
+-  const stage = stageOf(file, file.by === 'kingdom' ? kingdomShare(MAIN(), p) : shareOf(z, TOWN_QUESTS, p));
++  const share = file.by === 'kingdom' ? kingdomShare(MAIN(), p) : shareOf(z, TOWN_QUESTS, p);
++  // 北倉只有兩幕。第二幕走過第一個目標後，先讓孩子看見圍好的雪牆。
++  const rope = z.id === 'north-store' ? p.story['m5-red-rope'] : undefined;
++  const building = share === 0.5 && rope && !rope.ending && rope.beat > 0;
++  const stage = stageOf(file, building ? 0.75 : share);
+   return { stage, text: file.stages[stage]!.text, traces: activeTraces(file, p, stage) };
+ };
+ /** 這裡最要緊的事解決了，大家才有心情打招呼、找人幫忙 */

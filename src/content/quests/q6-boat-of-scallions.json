@@ -1,0 +1,321 @@
+{
+  "questId": "q6-boat-of-scallions",
+  "title": "舊船艙裡長出三排蔥",
+  "curriculum": [
+    "自 INe-III-12",
+    "社 Aa-III-1"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "tide-tower",
+  "giver": "從河對岸來的太太",
+  "note": "一條不能修的舊船，船艙裡種了三排蔥，只有一排長得好。太太說是風太鹹，拉斯說是水太多，兩個人吵了三個星期。",
+  "needs": [
+    "done:m6-first-hello"
+  ],
+  "cast": {
+    "far-bank-woman": "從河對岸來的太太",
+    "las": "拉斯",
+    "gull-girl": "數海鷗的女孩"
+  },
+  "solo": true,
+  "beats": [
+    {
+      "object": "onion-boat",
+      "at": "a01",
+      "until": "b01",
+      "objective": "一大早就有人在舊船旁邊吵架，吵的是蔥。去看看"
+    },
+    {
+      "object": "boat-side",
+      "at": "b01",
+      "objective": "光聽他們吵，看不出來是誰對。繞著船，把三排蔥一排一排看清楚"
+    }
+  ],
+  "adds": [
+    {
+      "id": "onion-boat",
+      "kind": "clue",
+      "sprite": "boat-hull",
+      "name": "長了蔥的舊船",
+      "at": [
+        13,
+        9
+      ],
+      "talk": [
+        "船艙裡填滿了土，三排蔥，一排高的，一排黃的，一排咖啡色的。旁邊的木頭上刻著：「不要爬。不要鑽到底下。」"
+      ]
+    },
+    {
+      "id": "boat-side",
+      "kind": "clue",
+      "sprite": "detail-notice-door",
+      "name": "寫滿字的船板",
+      "at": [
+        11,
+        8
+      ],
+      "talk": [
+        "兩個人用炭筆吵架，從船頭寫到船尾，寫到沒有地方寫，就開始寫小字。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "las",
+      "talk": [
+        "我這一碗蔥花特別多，你看到了嗎？今天是女孩替我切的，她說是她切太多了，倒掉可惜。我不相信。她一面切，一面在笑。"
+      ]
+    },
+    {
+      "object": "gull-girl",
+      "talk": [
+        "今天輪到我澆水！一排一瓢，我都先用手指戳一戳，乾乾的才澆。海鷗不吃蔥，我試過了。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "站在海邊擋風的樹",
+    "kind": "why",
+    "text": "海邊的風大的時候，會把很細的浪花吹得好遠，浪花乾了，鹽就留在葉子上，很多菜受不了，葉子會先從尖尖的地方枯掉。臺灣的海邊常常種一排一排的木麻黃，它綠綠細細、像針一樣的，其實是小枝，真正的葉子小得幾乎看不見。它比較耐鹽，站在最前面，風和鹽先碰到它，後面的田才種得出菜和花生。你家陽臺上的盆栽，要是有一盆長得不好，先不要急著一直澆水，看看它站的地方，跟長得好的那一盆有什麼不一樣。",
+    "sketch": [
+      "浪花和鹽",
+      "木麻黃",
+      "後面的菜田",
+      "手指戳一戳"
+    ],
+    "sources": [
+      "https://www.forest.gov.tw/MagazineFile/5294",
+      "https://kmweb.moa.gov.tw/redirect_files.php?id=161877"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "七月五日早上，碼頭很忙，有人搬行李，有人找襪子，有人在跟船上的狗說再見。一條修不好的舊船架在木頭上，船艙裡填滿了土，土上長著蔥。船的左邊站著從河對岸來的太太，船的右邊站著拉斯，兩個人中間隔著三排蔥，正在吵架。",
+      "en": "On the morning of July 5th, people were packing bags and looking for their socks. An old boat stood on wooden blocks, too broken to mend. It was full of earth, and three rows of onions grew in it. A woman and Las were arguing across them.",
+      "listen": "across",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "far-bank-woman",
+      "text": "是風！海風鹹的，蔥會怕！你沒有種過菜，你只會切！",
+      "en": "It's the wind! The sea wind is salty, and onions hate it! You've never grown anything. You only cut things up!",
+      "listen": "salty",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "las",
+      "text": "是水！妳每天澆，每天澆！那不是蔥，那是湯！我煮湯煮了三十年，水太多，我一看就知道！",
+      "en": "It's the water! You water them every single day! That isn't a garden, that's soup! I've made soup for thirty years, and I know too much water when I see it!",
+      "listen": "garden",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "gull-girl",
+      "text": "他們吵三個星期了。剛開始吵一次，現在早上一次，傍晚一次，跟海鷗一樣準。",
+      "en": "They've been at it for three weeks. Once in the morning and once in the evening, just like the gulls.",
+      "listen": "weeks",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "蔥是六月八日種下去的，到今天二十七天了。太太來的那天，布包裡就有這一把蔥頭。她說她也不知道為什麼要帶，屋子裡那麼多東西，她轉了一圈，手就抓了這個。今天中午她要坐船回去，蔥可以帶一半走。",
+      "en": "She had planted them on June 8th, twenty-seven days earlier. \"When I left home, I looked around the whole house,\" she said, \"and I picked up a handful of onions. I don't know why.\" At noon, her boat would leave. She could take half of them with her.",
+      "listen": "handful",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "第三排好高！第二排黃黃的！第一排……第一排在哪裡？喔，那個咖啡色的。",
+      "en": "The third row is so tall! The second row is yellow! Where's the first row? Oh. It's that brown stuff.",
+      "listen": "stuff",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "船板上的吵架",
+      "text": "（他們白天要工作，見不到面，就用炭筆寫在船板上，一個人寫一句。）\n\n太太：第一排全死了。葉子從尖尖那一頭開始枯。是海風，鹹。\n拉斯：風吹船，三排都吹得到。第三排怎麼沒有死？\n太太：第三排在船艙最裡面，低一點，前面有一塊高的船板。\n拉斯：第二排也有船板啊，黃了一半。是水太多。\n太太：三排都是一排一瓢，我量過的。第三排也是一瓢。\n拉斯：妳看第二排，根那裡軟軟的，一捏，水就出來。\n太太：第一排根那裡是硬的，乾乾的。你怎麼不說？\n拉斯：我煮湯去了。\n\n（隔兩天）\n太太：昨天晚上大浪。早上起來，第一排葉子上有白白的粉。\n拉斯：那是妳撒的麵粉。\n太太：我為什麼要在蔥上面撒麵粉？\n拉斯：我也想知道。\n\n（隔兩天）\n拉斯：我把手伸到船底下摸。第三排底下的木板有縫，水會滴下來。第二排底下，摸不到縫。\n太太：我每天早上看到土是溼的，還以為是露水。你蹲在那裡，就是在做這個？我以為你在偷蔥。\n拉斯：我沒有偷。……我只拿了一根。\n\n【船尾的角落，字很小】\n太太：那一根好吃嗎？\n拉斯：好吃。\n太太：下次拿第三排的。第一排那個，是死的。\n拉斯：我知道。我吃了才知道。",
+      "questions": [
+        {
+          "id": "q6-boat-of-scallions-p01-1",
+          "level": "infer",
+          "prompt": "三排都吹得到海風，只有第一排的葉子有白粉，還從尖的地方枯掉。最可能是為什麼？",
+          "choices": [
+            "第一排澆的水比別排多，根都泡軟了",
+            "有人半夜撒麵粉，只撒在第一排上面",
+            "第一排的蔥頭本來就壞了，不會長大",
+            "浪花打得到第一排，鹽留在葉子上面"
+          ],
+          "answer": 3,
+          "explanation": "風三排都有，所以不能光說是風。大浪的隔天早上才有白粉，後面兩排有船板擋著，只有第一排淋得到浪花。"
+        },
+        {
+          "id": "q6-boat-of-scallions-p01-2",
+          "level": "interpret",
+          "prompt": "兩個人吵架，寫到後來，寫的東西有什麼變化？",
+          "choices": [
+            "越寫越生氣，最後兩個人都不想種蔥了",
+            "還在吵，可是都開始自己去看，去摸",
+            "太太不想理拉斯了，後來只剩他一個人寫",
+            "拉斯認輸了，說第一排真的是被風吹壞的"
+          ],
+          "answer": 1,
+          "explanation": "剛開始只說「是風」「是水」。後來太太看到白粉，拉斯把手伸到船底下去摸，兩個人都拿找到的東西出來吵。"
+        },
+        {
+          "id": "q6-boat-of-scallions-p01-3",
+          "level": "infer",
+          "prompt": "三排都澆一瓢水，為什麼只有第二排的根是軟的？",
+          "choices": [
+            "第二排的一瓢，比別排的一瓢大很多",
+            "第二排底下沒有縫，水流不出去",
+            "第二排離拉斯的廚房比較近，太熱",
+            "第二排也被浪花打到了，鹽太多了"
+          ],
+          "answer": 1,
+          "explanation": "澆進去的一樣多，流出去的不一樣多。第三排底下的水會滴下來，第二排的水全部留在土裡。"
+        }
+      ],
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "板子上的字，有些地方被水潑糊了，有些地方被手擦掉，又寫了一次。女孩說，她每天早上來數海鷗，都先來看今天寫了什麼，比說書還好看。她最喜歡麵粉那一段。她說那天拉斯真的去廚房看了麵粉的袋子。",
+      "en": "Some of the words had been washed away and written again. \"I come here every morning before I count the gulls,\" said the girl. \"It's better than a story. I like the part about the flour best. That day, Las really went and checked his flour bag.\"",
+      "listen": "flour",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我想不通。鹹的也會死，水太多也會死，那它到底想要怎樣？……我也是啦。太鹹不行，沒有湯也不行。",
+      "en": "I don't get it. Too much salt, and they die. Too much water, and they die. What do they want? Well, I'm like that, too.",
+      "listen": "die",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "你一排一排看。第一排，葉子尖尖的地方又乾又白。小龍伸出舌頭舔了一下，臉皺成一團。鹹的。你再捏捏第二排的土，水從手指中間流出來。你想看看船底，拉斯不准你鑽進去，說船很重，只有木頭撐著。你蹲在船邊，把手伸過去，手心滴了一滴，兩滴。上面就是第三排。",
+      "en": "You looked at one row after another. The dragon put out its tongue and touched the first row. \"Salty!\" You pressed the earth in the second row, and water ran between your fingers. \"Don't go under the boat,\" said Las. So you crouched beside it and held out your hand. A drop fell on it, and then another. That was the third row.",
+      "listen": "tongue",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "gull-girl",
+      "text": "所以是誰贏了？快點說！全碼頭都在猜！猜對的人，我送他一個貝殼！",
+      "en": "So who won? Tell us, quick! The whole pier wants to know! I'll give a shell to the winner!",
+      "listen": "shell",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "你說，都對了一排。第一排是鹽，不過不是風吹來的，是浪花潑上來的，潑不到的就沒有事。第二排是水，不過不是澆太多，是流不出去。兩個人聽完，一起開口說「你看吧」，說完，又一起閉上了嘴。",
+      "en": "\"You're each right about one row,\" you said. \"The first row had too much salt, but the waves threw it there, not the wind. In the second row, the water can't get out.\" They both said, \"You see?\" at the same time. Then they both shut their mouths.",
+      "listen": "waves",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "las",
+      "text": "鹽。我煮了三十年的湯，沒有嘗出來是鹽。",
+      "en": "Salt. I've made soup for thirty years, and I didn't taste the salt.",
+      "listen": "taste",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "far-bank-woman",
+      "text": "水。我種了一輩子的菜，從來沒想過要摸摸底下有沒有縫。你沒有來偷蔥，我還不知道。",
+      "en": "Water. I've grown vegetables all my life, and I never checked for holes. If you hadn't come to steal my onions, I wouldn't know.",
+      "listen": "steal",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "離中午還有兩個鐘頭。拉斯蹲在船邊，只把手伸進去，拿鑽子在第二排底下鑽洞，水嘩的一聲，全部流到他袖子裡。太太去船塢撿碎木頭，在船外面圍一排矮牆，長的短的都用上了，高高低低，像一排沒有刷好的牙。你和女孩負責遞木頭。",
+      "en": "There were two hours left. Las crouched beside the boat, reached in, and made holes below the second row. All the water ran into his sleeve. The woman built a low wall outside with bits of old wood. You and the girl passed them to her, one by one.",
+      "listen": "sleeve",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "far-bank-woman",
+      "text": "牆不用高，擋得住浪花就好。太高，太陽也進不來。",
+      "en": "It doesn't have to be high. It only has to stop the waves. If it's too high, it'll keep the sun out, too.",
+      "listen": "stop",
+      "next": "b07b"
+    },
+    "b07b": {
+      "type": "narration",
+      "text": "牆圍好了，大家退到船塢的屋簷下等浪。等的時候，浪就不來。拉斯叉著腰，太太叉著腰，小龍也叉著腰。等到大家都去喝水了，嘩的一聲，浪花跳上來，撞到那排歪歪的木頭，滑下去了，一滴也沒有濺進去。只有小龍回頭看見，牠氣得要浪再來一次。",
+      "en": "When the wall was ready, you all stood back under the roof of the boat shed and waited for a wave. No wave came. They all turned around to get a drink, and then, splash! A big one jumped up, hit the crooked wall, and slid down again. Not a drop got in. Only the dragon saw it. \"Do it again!\" it shouted at the sea.",
+      "listen": "splash",
+      "next": "b07c"
+    },
+    "b07c": {
+      "type": "line",
+      "speaker": "gull-girl",
+      "text": "那我的貝殼要給誰？兩個人都贏，就是兩個人都沒有贏。那給蔥好了。",
+      "en": "Then who gets my shell? If they both won, nobody won. All right. I'll give it to the onions.",
+      "listen": "won",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "第三排的蔥，她拔了一半，抖掉土，用溼布包起來，包得跟她來的那天一樣。另外一半留在船上。她教女孩怎麼澆，一排一瓢，先用手指戳，乾的才澆，溼的就走開。她說了三次，說到第三次，拉斯也在旁邊一起念。",
+      "en": "She pulled up half of the third row and wrapped it in a wet cloth. The other half stayed in the boat. \"Push your finger into the earth first,\" she told the girl. \"If it's dry, water it. If it's wet, walk away.\" She said it three times.",
+      "listen": "wrapped",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "las",
+      "text": "這一碗妳帶在路上吃。不要掀蓋子，會涼。",
+      "en": "Take this soup with you. And don't lift the lid, or it'll get cold.",
+      "listen": "lid",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "她一坐上船就把蓋子掀開了。湯上面全部是蔥花，切得又細又整齊，一點也沒有掉到碗外面。船離開碼頭的時候，她拿著湯匙，對岸上喊了一句什麼，被海鷗的聲音蓋過去。拉斯在岸上，手圈在耳朵旁邊。",
+      "en": "As soon as she sat down in the boat, she lifted the lid. The soup was covered with green onions, cut very thin. As the boat left, she shouted something with the spoon in her hand, but the gulls were too loud. Las put a hand behind his ear.",
+      "listen": "spoon",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "las",
+      "text": "她說什麼？",
+      "en": "What did she say?",
+      "listen": "say",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "gull-girl",
+      "text": "她說，太鹹了。",
+      "en": "She said it's too salty.",
+      "listen": "salty",
+      "next": "z1"
+    },
+    "z1": {
+      "type": "ending",
+      "endingId": "half-the-onions",
+      "title": "第二排的蔥，今天早上站起來了",
+      "entry": "船塢有了第一塊蔥田，輪到四個孩子澆水，拉斯不准澆，他只准看。早上每個人的粥裡都有蔥花，拉斯那一碗特別多。船板上的吵架沒有人擦，最底下多了一行太太的字：「明年要是來，我要種蘿蔔。」拉斯在旁邊寫：「蘿蔔怕鹹嗎？」",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 6
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,554 @@
+{
+  "questId": "q6-hug-sacks",
+  "title": "抱著別人的袋子睡",
+  "curriculum": [
+    "國 Ac-III-3",
+    "綜 Cb-III-3"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "scale-tower",
+  "giver": "戴草帽的老先生",
+  "note": "十個人抱著空袋子坐成一圈，互相說「您先睡」。說到半夜，一個人也沒有睡著。",
+  "needs": [
+    "done:m6-forty-sacks"
+  ],
+  "cast": {
+    "straw-elder": "戴草帽的老先生",
+    "round-wife": "圓臉的太太",
+    "thin-man": "瘦瘦的先生"
+  },
+  "beats": [
+    {
+      "object": "straw-elder",
+      "at": "a01",
+      "until": "c01",
+      "objective": "九月十三日半夜，有一堆火旁邊的人全部站起來，又全部坐下。去看看"
+    },
+    {
+      "object": "sack-pile",
+      "at": "c01",
+      "objective": "天亮了，十個空袋子混在一起，十個人都說不出哪一個是自己的。去幫忙配"
+    }
+  ],
+  "adds": [
+    {
+      "id": "straw-elder",
+      "kind": "npc",
+      "sprite": "elder",
+      "name": "戴草帽的老先生",
+      "at": [
+        6,
+        14
+      ],
+      "talk": [
+        "您先坐。……不不不，您先坐。"
+      ]
+    },
+    {
+      "id": "sack-pile",
+      "kind": "clue",
+      "sprite": "sacks",
+      "name": "十個空袋子",
+      "at": [
+        6,
+        15
+      ],
+      "when": "before",
+      "talk": [
+        "十個空袋子靠在一起。每一個都有人抱著，抱得很緊，好像裡面裝了什麼。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "straw-elder",
+      "ending": "hug-all",
+      "talk": [
+        "昨天晚上，我抱到的那個袋子有肥皂的味道，我夢見我在洗澡。今天不知道會抱到誰的。"
+      ]
+    },
+    {
+      "object": "straw-elder",
+      "ending": "hug-pairs",
+      "talk": [
+        "昨天跟我一起守夜的那一位，講他家的牛講到天亮。我現在連那頭牛怕癢都知道了。……好想睡。"
+      ]
+    },
+    {
+      "object": "yona-queue",
+      "talk": [
+        "有人跟我說「幫我抱一下」，我就把他的袋子接過來。他說不是啦，那是晚安的意思。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "半邊腦袋在守夜",
+    "kind": "why",
+    "text": "第一天睡在別人家，是不是比較容易醒？美國布朗大學的研究人員請人到實驗室睡覺，看他們腦袋裡的動靜。第一個晚上睡得很熟的時候，左半邊的腦有一部分還比較清醒，聽見奇怪的聲音，人就醒得比較快。到了第二個晚上，左邊和右邊就差不多了。研究的人猜，這是身體在陌生的地方，留半邊腦袋替自己守夜。所以去露營或畢業旅行，第一晚睡不好很平常。帶一條自己的小毛巾，早一點躺下來就好。",
+    "sketch": [
+      "第一晚",
+      "左邊還醒著",
+      "第二晚"
+    ],
+    "sources": [
+      "https://www.brown.edu/news/2016-04-21/sleep",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC4864126"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "九月十三日，塔裡少了四十袋麥子的那天晚上，廣場上很少人講話。你從第三堆火走到第四堆火，看見十個人圍成一圈，每個人都抱著自己的空袋子，背挺得好直，眼睛瞪得圓圓的。他們正在互相讓，讓得非常客氣。",
+      "en": "It is the night of September thirteenth. This morning, forty sacks were gone from the tower, and now nobody is talking much. At one of the fires, ten people sit in a ring. Each one is hugging an empty sack. Their eyes are wide open, and they are all being very polite.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "straw-elder",
+      "text": "您先睡。我不睏，我替大家看著。",
+      "en": "You go to sleep first. I'm not tired at all. I'll watch over everyone.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "round-wife",
+      "text": "不不不，您先睡，您年紀比較大。我也不睏，我從來都不睏的。",
+      "en": "No, no, no. You first, please. You're older than I am. And I'm never tired. Never!",
+      "listen": "never",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "她說完，打了一個好大的哈欠，旁邊的人一個接一個，跟著打了一圈。袋子裡什麼也沒有，可是領糧要拿自己的袋子去裝，丟了袋子，排到了也拿不走。昨天大家都還把袋子墊在頭底下睡，今天早上以後，就沒有人敢這樣了。",
+      "en": "Then she yawns, and the yawn goes all the way around the ring. There is nothing in those sacks. But without a sack, you can't carry any grain home. Last night, people used them as pillows. Tonight, nobody dares.",
+      "listen": "pillows",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "坐在邊邊的一位瘦瘦的先生，頭慢慢點下去，點到一半，手一抱，又坐直了。隔壁圓臉的太太跟著跳起來，說有人拉她的袋子。她一站，大家全都站了起來，左看右看，看不到什麼，又全部坐下。小龍也站了一次，牠說牠怕錯過。",
+      "en": "A thin man at the end begins to nod. Then he squeezes his sack and sits up. \"Somebody pulled my sack!\" cries the woman beside him. All ten of them jump up. They look left and right, see nothing, and sit down again. The dragon jumps up, too. He doesn't want to miss anything.",
+      "listen": "squeezes",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "straw-elder",
+      "text": "從吃飽到現在，這樣站了七次了。……小朋友，你會寫字吧？幫我們寫下來好不好？寫下來，才知道是誰害的。",
+      "en": "We've done that seven times since supper. You can write, can't you? Could you write it all down for us? Then we'll know whose fault it is.",
+      "listen": "fault",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "誰把誰嚇醒",
+      "text": "（九月十三日夜裡。十個人一起講的，搶著講。）\n\n吃飽以後，十個人都說要替大家看著，請別人先睡。所以十個人都沒有睡。\n\n第一次。瘦瘦的先生頭點下去，抱緊袋子，坐直。圓臉的太太說有人拉她的袋子。烤番薯的大哥看見兩個人都坐直了，以為出事，站起來。兩兄弟看見他站，也站。站起來以後大家問，什麼事？沒有人知道。\n\n第二次。瘦瘦的先生頭點下去，抱緊。圓臉的太太說有人拉她的袋子。後面一樣。\n\n第三次。賣蔥的阿姨打了一個噴嚏，大家站起來。她說這次不算，是蔥。兩兄弟說，站都站了，要算。\n\n第四次。瘦瘦的先生。後面一樣。兩兄弟說，他們這次先站起來等。\n\n第五次。養雞的阿嬤說夢話，她喊：「不要跑！」全部的人都追出去，追了十幾步，才想到不知道在追誰。阿嬤自己沒有醒。\n\n第六次。小龍先跑過來，牠說龍不用睡覺，牠來守。牠馬上就睡著了，呼嚕好大聲，大家又站起來。這次不用查是誰。\n\n第七次。瘦瘦的先生。後面一樣。\n\n大家自己說，到底是誰害的。烤番薯的大哥說是蔥。賣蔥的阿姨說，是每次都先站起來的那個人。兩兄弟說，先站起來的不是他們，他們是第二個。洗衣服的太太說，是那四十袋害的。她說完，大家都不講話了。過了一下，第八次就來了。\n\n（怕袋子不見，大家坐得很擠，一個袋子貼著一個袋子。圓臉的太太坐在瘦瘦的先生左邊。帶小孩的爸爸說，他的小孩八次都沒有醒，他好羨慕。）",
+      "questions": [
+        {
+          "id": "q6-hug-sacks-p01-1",
+          "level": "infer",
+          "prompt": "圓臉的太太每次都說「有人拉我的袋子」。照這張紙看，最可能是什麼？",
+          "choices": [
+            "真的有小偷躲在他們後面，拉了又跑",
+            "瘦先生抱緊自己的，碰到她的",
+            "小龍睡著以後，尾巴勾到她的袋子",
+            "她做了一個袋子不見了的夢"
+          ],
+          "answer": 1,
+          "explanation": "每次都是瘦瘦的先生先抱緊，她才喊。兩個人的袋子貼在一起，一個動，另一個就會跟著動。"
+        },
+        {
+          "id": "q6-hug-sacks-p01-2",
+          "level": "interpret",
+          "prompt": "第五次，十個人追出去十幾步，才想到不知道在追誰。這件事說明了什麼？",
+          "choices": [
+            "他們跑得很快，小偷都追不上",
+            "養雞的阿嬤偷偷叫大家起來運動",
+            "他們都很想把那四十袋麥子找回來",
+            "大家心裡本來就在怕同一件事"
+          ],
+          "answer": 3,
+          "explanation": "早上塔裡才少了四十袋。大家嘴上說不睏，心裡都在等有人來拿東西，一聽見「不要跑」，問都沒有問就追了。"
+        },
+        {
+          "id": "q6-hug-sacks-p01-3",
+          "level": "infer",
+          "prompt": "如果叫大家把袋子分開放，每個人離遠一點坐，會怎麼樣？",
+          "choices": [
+            "不會再互相碰到，可是會更擔心看不見的地方",
+            "會好睡一點，因為這樣養雞的阿嬤就不說夢話了",
+            "完全沒有差別，因為瘦先生還是會點頭",
+            "小龍會睡得更熟"
+          ],
+          "answer": 0,
+          "explanation": "坐得擠，是因為怕袋子不見。分開坐，吵醒大家的那個原因沒有了，讓大家睡不著的那個原因還在。"
+        }
+      ],
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "你把紙上寫的念給大家聽，請大家坐開一點，袋子不要貼著袋子。他們照做了。這次真的安靜了好久，可是十雙眼睛還是張得圓圓的，圓臉的太太伸長了脖子，她說這麼遠，她連自己有沒有在擔心都看不清楚了。",
+      "en": "You read it out and ask everyone to sit farther apart, so that the sacks don't touch. Now it is quiet for a long time. But ten pairs of eyes are still wide open. \"It's so dark over here,\" says the woman with the round face. \"I can't see what to worry about!\"",
+      "listen": "farther",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "兩兄弟想了一個辦法，十個人把鞋帶綁在一起，誰站起來，大家都會知道。他們動作很快，綁好了六隻腳。希爾薇剛好提燈走過來，看了一眼，蹲下去，一條一條全部解開。她說夜裡要是真的有事，十個人會一起跌進火裡。",
+      "en": "The two brothers have an idea. They tie everyone's shoelaces together, so that nobody can get up alone. They have already done six feet when Sylvie comes along with her lamp. She kneels down and unties every one. \"If something happens,\" she says, \"you'll all fall into the fire.\"",
+      "listen": "shoelaces",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "圓臉的太太說，那唱歌好了，唱歌最好睡。她唱了一首搖籃曲，唱得很好聽，唱到第二段，睡著的有烤番薯大哥旁邊的那個小孩、一隻路過的貓，還有小龍。十個大人一個也沒有睡，他們說，要把歌聽完才有禮貌。",
+      "en": "\"Then I'll sing to you,\" says the woman, and she sings very beautifully. By the second verse, she has put a child, a cat, and the dragon to sleep. But the ten of them are still awake. \"We couldn't sleep while you were singing,\" they say. \"It wouldn't be polite!\"",
+      "listen": "verse",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "老先生把草帽拿下來，抓抓頭，又戴回去。他低頭看自己抱著的袋子，再看隔壁賣蔥的阿姨抱著的那一個，忽然把自己的袋子遞過去。",
+      "en": "The old man takes off his straw hat, scratches his head, and puts it on again. He looks at his own sack. He looks at the one next to him. Then he holds his out to the woman who sells onions.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "straw-elder",
+      "text": "不然這樣。我的給妳抱，妳的給我抱。",
+      "en": "Why don't we try this? You hug mine, and I'll hug yours.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "round-wife",
+      "text": "……那她要是抱著您的，半夜跑掉怎麼辦？",
+      "en": "But what if she runs away with yours in the middle of the night?",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "straw-elder",
+      "text": "她的在我這裡啊。她要跑，也會先回來跟我拿。",
+      "en": "But I've got hers! She'd have to come back to me for it first.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "大家想了一下，覺得很有道理，又想了一下，覺得哪裡怪怪的，不過說不出來。瘦瘦的先生第一個把袋子交給隔壁。隔壁的再交給隔壁，一個傳一個，傳到後來，有人說這個有雞的味道，他要換，有人說這個太香了，他睡不著，也要換。",
+      "en": "Everyone thinks about it. It makes sense. Then they think about it again, and something seems a little strange, but nobody can say what. The thin man gives his sack to his neighbor first. Soon all ten sacks are going around. \"This one smells of chickens!\" someone says. \"Can I change it?\"",
+      "listen": "sense",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "換了三輪，火也小了，已經沒有人看得清楚自己手上抱的是哪一個。你在小龍旁邊躺下來，手上什麼也沒有。老先生看見了，把草帽拿下來，放在你的手上。他說，他睡覺的時候不戴帽子，又怕壓壞，「你幫我抱一下。」",
+      "en": "They change three times. By then the fire is low, and nobody can see whose sack they are holding. You are the only one with nothing to hug. The old man notices. He puts his straw hat in your hands. \"I can't wear it when I sleep,\" he says. \"Hug it for me, will you?\"",
+      "listen": "notices",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "十個人抱著十個別人的",
+      "text": "剛開始還是沒有人睡。\n\n抱著別人的東西，跟抱著自己的不一樣。自己的可以抓著，可以坐著，可以拿來擦鼻子。別人的就要小心一點，烤番薯的大哥把手擦了兩次才敢抱。養雞的阿嬤問，這個袋子有沒有怕冷？沒有人知道她抱的是誰的，所以沒有人可以回答，她就把外套蓋了一半在上面。\n\n「請問，抱我那個袋子的是哪一位？」瘦瘦的先生小聲問，「它左邊下面那個角，有一點刺刺的，不要拿來枕頭。」\n\n黑黑的地方有人說：「好，謝謝你。」\n\n「不客氣。」\n\n過了一會兒，又有人說：「我的那個，底下有洞，冷風會跑進去。用手壓著就好了。」\n\n「有，我壓著了。」\n\n「不好意思喔。」\n\n「不會。」\n\n你抱著草帽，躺在小龍旁邊。帽子聞起來有太陽和汗的味道。你本來在想那四十袋。你想了一整天，想到最裡面那一層空空的地方，想到你跟葛蘭說過的話。白天在廣場上走，你看每一個人的臉，心裡都在問，是不是你。現在你聽見他們在黑黑的地方，跟不知道是誰的人，說不客氣。\n\n那四十袋不會因為這樣就回來。你也知道。\n\n第一個打呼的是老先生。接著是瘦瘦的先生，他的頭點下去，手抱緊了一下，這一次沒有碰到誰，就沒有再起來。圓臉的太太說，你們看，我就說我不睏，我從來都不睏的。她說到「從來」的時候，聲音變得很小。\n\n後來，連那個「的」都沒有說完。\n\n喬安抱著毯子坐在塔門口，往這邊看了好幾次。這一堆火好奇怪，剛才還每隔一下就全部站起來，現在倒成一片，像一排給風吹歪的麥子。她提燈過來，數了一次，十個人，十個袋子，一頂草帽。她幫火加了一根柴，把旁邊的草撥遠一點，走的時候，腳步放得很輕。那天夜裡，她隔一會兒就來一趟，廣場上的每一堆火，她都看到天亮。",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "天亮了，霧還沒有散。十個人伸伸懶腰，都說好久沒有睡得這麼好。然後他們低頭看自己手上的袋子，又抬頭看別人手上的，十個人同時說了一句話：「這個不是我的。」昨天晚上換了三輪，沒有一個人記得換給誰。",
+      "en": "It is morning, and the fog has not gone yet. Ten people stretch their arms and say that they haven't slept so well for days. Then they look down at the sacks in their arms, and all ten say the same thing. \"This one isn't mine.\" Nobody can remember who has whose.",
+      "listen": "stretch",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "剛睡飽的人，吵起架來特別有力氣。才一下子，就有兩個人抓著同一個袋子的兩邊。你趕快叫大家把袋子全部放到地上，誰都不要拿，先說自己的長什麼樣子。小龍在旁邊來回地走，說牠是裁判，牠的鼻子可以當證人。",
+      "en": "People who have just slept well are very good at fighting. In no time, two of them are pulling on the same sack. \"Put them all on the ground!\" you say. \"Nobody touches anything. First, tell me what yours looks like.\" The dragon walks up and down. He says that his nose is a witness.",
+      "listen": "witness",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "十個人說的，十個袋子",
+      "text": "【人說的】\n戴草帽的老先生：我的袋口用草繩綁，我自己搓的。\n賣蔥的阿姨：不用看，聞就知道了。\n烤番薯的大哥：有一個洞，邊邊燒得黑黑的。\n哥哥：上面有五個手印，是我弟弟按的。\n弟弟：上面有五個手印，是我哥哥按的。\n洗衣服的太太：我的最乾淨。昨天聽說少了東西，我怕人家懷疑我，趕快拿去洗。洗完才想到，這樣更可疑。\n養雞的阿嬤：裡面應該有三根雞毛。如果有四根，一根不是我的。\n帶小孩的爸爸：底下剪了兩個洞。夏天太熱，我兒子拿去當褲子穿。\n瘦瘦的先生：左邊下面有一塊補丁，藍布剪的，星星的樣子。那是我的。\n圓臉的太太：左邊下面有一塊補丁，藍布剪的，星星的樣子。那是我補的。\n\n【袋子】（小龍聞，你寫。）\n一、綁草繩。外面黏著一片蔥葉。\n二、連縫線都是蔥的味道。小龍流眼淚了。\n三、有一個燒黑的洞。\n四、五個手印，很小。\n五、五個手印，很大。\n六、有肥皂的味道，還沒有全乾。\n七、雞毛三根。\n八、兩個洞，一左一右。\n九、左邊下面有藍布星星。\n十、什麼都沒有。底下破了一個洞，用一根木籤別著。",
+      "questions": [
+        {
+          "id": "q6-hug-sacks-p02-1",
+          "level": "infer",
+          "prompt": "第一個袋子綁著草繩，又黏著蔥葉。它應該是誰的？",
+          "choices": [
+            "賣蔥的阿姨的，因為有蔥葉",
+            "老先生的，蔥葉是昨晚沾上的",
+            "兩個人一起買的，一人一半",
+            "沒有辦法知道，要問喬安才行"
+          ],
+          "answer": 1,
+          "explanation": "草繩是老先生自己搓的。賣蔥的阿姨昨天晚上抱著別人的袋子睡，衣服上的蔥葉就會沾上去。她自己的那一個，連縫線都有蔥味。"
+        },
+        {
+          "id": "q6-hug-sacks-p02-2",
+          "level": "infer",
+          "prompt": "上面有五個小手印的，是哪一個人的袋子？",
+          "choices": [
+            "哥哥的，因為是弟弟按的",
+            "弟弟的，因為他的手比較小",
+            "帶小孩的爸爸的，他有兒子",
+            "養雞的阿嬤的，她手很小"
+          ],
+          "answer": 0,
+          "explanation": "哥哥說他的袋子是弟弟按的，弟弟的手比較小，所以小手印在哥哥的袋子上。看到小手就給弟弟，剛好會弄反。"
+        },
+        {
+          "id": "q6-hug-sacks-p02-3",
+          "level": "evaluate",
+          "prompt": "瘦先生和圓臉的太太說得幾乎一樣。要弄清楚第九個袋子，應該先注意哪裡？",
+          "choices": [
+            "誰說得比較快，聲音比較大",
+            "誰的年紀比較大，就先給誰",
+            "那顆星星到底是縫在左邊還是右邊",
+            "一個說「我的」，一個說「我補的」"
+          ],
+          "answer": 3,
+          "explanation": "其他的字都一樣，只有這裡不同。補的人不一定是主人，主人也不一定會補。先問清楚這一句，才知道兩個人是不是真的在說相反的事。"
+        }
+      ],
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "八個袋子一下子就找到主人了，十個手印還差一點給錯。第九個袋子放在中間，瘦瘦的先生站在左邊，圓臉的太太站在右邊。兩個人都說得出星星有五個角，也都說得出哪一個角最尖。兩個人的臉都紅了，看起來也都不像在騙人。",
+      "en": "Eight of the sacks soon find their owners. Number nine lies in the middle, with the thin man on one side and the woman on the other. They both know about the blue star. They even know which point is the sharpest. Their faces are red, and neither of them seems to be lying.",
+      "listen": "sharpest",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "choice",
+      "prompt": "星星的袋子，要先問哪一句？",
+      "options": [
+        {
+          "text": "「先生，您這個袋子用多久了？」",
+          "next": "c05a"
+        },
+        {
+          "text": "「太太，您補好以後，把它放在哪裡？」",
+          "next": "c05b"
+        },
+        {
+          "text": "「可不可以剪成兩半，一人一半？」",
+          "next": "c05x"
+        }
+      ]
+    },
+    "c05x": {
+      "type": "narration",
+      "text": "兩個人一起說「不行！」說得一樣快。小龍本來已經把爪子伸出來了，只好又收回去。老先生說，剪成兩半，兩邊都會漏，那是誰也不要的意思。你說你只是問問看，然後再想一句比較好的。",
+      "en": "\"No!\" they shout together. The dragon has already put out one claw, and now he has to put it away. \"If you cut it in half,\" says the old man, \"both halves will leak.\" You were only asking, you say. You try to think of a better question.",
+      "listen": "leak",
+      "next": "c04"
+    },
+    "c05a": {
+      "type": "line",
+      "speaker": "thin-man",
+      "text": "兩年了。前年在松尾的市場買的，花了我兩個銅板。……我每天都揹著它，它就是我的！",
+      "en": "Two years. I bought it at the market in Pinetail for two coins. I've carried it every day since then. It's mine!",
+      "listen": "carried",
+      "next": "c06"
+    },
+    "c05b": {
+      "type": "line",
+      "speaker": "round-wife",
+      "text": "放在哪裡？補好了就……拿去市場。我那年補了好多個，拿去松尾的市場賣，一個賣兩個銅板。",
+      "en": "Where did I put it? Well, when it was done, I took it to the market. I mended a lot of sacks that year. I sold them in Pinetail for two coins each.",
+      "listen": "mended",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "旁邊的人都聽懂了，只有他們兩個還沒有。他們繼續看著對方，看了一下，圓臉的太太把頭歪到左邊，瘦瘦的先生也把頭歪過去。她問他，你那時候是不是有鬍子？他問她，妳那時候是不是在吃花生？",
+      "en": "Everyone else understands now. Only the two of them don't. They go on staring at each other. Then she puts her head on one side, and so does he. \"Did you have a beard then?\" she asks. \"Were you eating peanuts?\" he asks.",
+      "listen": "peanuts",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "round-wife",
+      "text": "是你！你嫌貴，嫌了半天，最後說看在星星的分上！",
+      "en": "It's you! You said it was too expensive. You went on and on about it, and then you said you'd buy it for the star!",
+      "listen": "expensive",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "thin-man",
+      "text": "是妳！妳說這個用十年都不會破！……真的沒有破。",
+      "en": "It's you! You told me that it would last ten years! And it hasn't got one hole in it.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "兩個人都笑了。他說那顆星星刺刺的，他每天晚上摸一下，才知道自己抱的是自己的。她說刺刺的那一角是她縫到睡著了。昨天她抱了一整晚的，正好就是這一個，她半夜摸到那顆星星，覺得好熟，還以為自己在作夢。",
+      "en": "They both laugh. \"One point of that star is rough,\" he says. \"I touch it every night, and then I know that the sack is mine.\" \"That's where I fell asleep over it,\" she says. \"And last night I had it in my arms! I felt the star in the dark, and I thought I was dreaming.\"",
+      "listen": "rough",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "那麼，剩下的第十個就是她的了。沒有記號，底下破了一個洞，用一根木籤別著。你問她，剛才怎麼不說這個才是她的。她把袋子拿起來，手指從那個洞裡伸出來，動了兩下，有一點不好意思。",
+      "en": "So number ten, the last one, must be hers. It has no mark at all, only a hole in the bottom with a wooden pin through it. \"Why didn't you say so?\" you ask. She puts one finger through the hole and moves it up and down. She looks a little shy.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "round-wife",
+      "text": "我補了幾十個，就這個一直沒有空補。……你問我的長什麼樣子，我想來想去，只想得到別人的。",
+      "en": "I've mended dozens of sacks, but I've never had the time for this one. You asked what mine looked like. And I could only think of all the others.",
+      "listen": "dozens",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "瘦瘦的先生沒有說話，他蹲下來，從自己的衣角剪下一小塊灰布，問她有沒有帶針。他縫得很慢，縫錯了兩次。縫好以後，大家圍過來看，那也是一顆星星，四個角，還有一個角不知道跑到哪裡去了。小龍說好像烏龜。",
+      "en": "The thin man says nothing. He cuts a small gray piece from the corner of his own coat and asks her for a needle. He sews very slowly. When he is done, everyone comes to look. It is a star, too, but one of its points is missing. \"It looks like a turtle!\" says the dragon.",
+      "listen": "turtle",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "line",
+      "speaker": "round-wife",
+      "text": "誰說的，這是星星。……這樣我就知道是我的了。",
+      "en": "It is not a turtle. It's a star. And now I'll know that it's mine.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "袋子配完，已經快要吃午餐了。隔壁那堆火的人站在旁邊看了好久，每個人的眼睛底下都有兩圈黑黑的。他們問你們昨天晚上到底做了什麼，怎麼後來一次也沒有站起來。十個人搶著說，說得好亂，最後大家都轉過來看你。",
+      "en": "By now, it is nearly time for lunch. The people from the next fire have been watching. They have dark rings under their eyes. \"What did you do last night?\" they ask. \"Why did you stop jumping up?\" All ten start to answer at once. Then they turn and look at you.",
+      "listen": "lunch",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "圓臉的太太說，換袋子睡得最好，不過早上配到現在，她的腳都麻了。瘦瘦的先生說，也可以兩個人一組，輪流醒著，醒的人抱兩個袋子，才兩個，不會亂。老先生拿回他的草帽，戴好，說兩種他都可以，就看你怎麼教人家。",
+      "en": "\"Changing sacks is best for sleeping,\" says the woman, \"but it takes all morning to change them back.\" \"Or you could work in pairs,\" says the thin man. \"One sleeps, and the other one stays awake and holds both sacks. You can't mix up two!\" The old man puts his hat back on. \"Either one is fine with me,\" he says.",
+      "listen": "awake",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "choice",
+      "prompt": "隔壁那堆火等著你說。今天晚上要怎麼睡？",
+      "options": [
+        {
+          "text": "「換著抱，大家一起睡。先記好自己的有什麼記號。」",
+          "next": "e01a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-hug-all"
+            }
+          ]
+        },
+        {
+          "text": "「兩個人一組，輪流醒著，醒的人抱兩個袋子。」",
+          "next": "e01b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-hug-pairs"
+            }
+          ]
+        }
+      ]
+    },
+    "e01a": {
+      "type": "narration",
+      "text": "那天下午，圓臉的太太面前排了好長的隊。大家聽說要有記號，都來請她縫一個。有人要月亮，有人要魚，還有一個小孩要她縫一個他自己，她縫了一個圓圓的頭，兩隻腳，小孩很滿意，說很像。",
+      "en": "That afternoon, there is a long line in front of the woman with the round face. Everyone wants a mark on their sack. Some ask for a moon, and some ask for a fish. One little boy wants himself. She sews a round head and two feet. \"That's me!\" he says.",
+      "listen": "mark",
+      "next": "e02a"
+    },
+    "e02a": {
+      "type": "narration",
+      "text": "晚上，有六堆火一起換，喬安帶兩個人整夜來回看火。老先生把袋子交出去，說：「幫我抱一下。」接過去的人說：「你也幫我抱。」說完，兩個人都躺下來。第二天早上，配袋子配到吃午餐，罵來罵去的，可是每一個都睡得很飽。",
+      "en": "That night, they do it at six fires, and Joanna and two others stay up to watch the flames. \"Hug it for me,\" says the old man, and he hands over his sack. \"And you hug mine,\" says the other one. Then they both lie down. It takes them until noon to sort them out again, and there is a lot of shouting. But everyone who shouts has slept very well.",
+      "listen": "sort",
+      "next": "e03"
+    },
+    "e01b": {
+      "type": "narration",
+      "text": "隔壁那堆火照你說的分好組。要睡的人躺一邊，醒著的人坐在一起顧火，要一直講話，不然會睡著，講到半夜，連小時候偷吃過什麼都講出來了。你走過去，看見有個很高大的先生，正在學他家母雞走路，學給一位他昨天才認識的阿伯看。",
+      "en": "The people at the next fire work in pairs. The ones who are awake sit together and watch the fire. They must keep talking, or they will fall asleep, too. By midnight, they are telling each other everything. You walk past and see a very big man. He is walking like his own hen, for an old man he only met yesterday.",
+      "listen": "midnight",
+      "next": "e02b"
+    },
+    "e02b": {
+      "type": "narration",
+      "text": "要睡的人把袋子交出去，說：「幫我抱一下。」醒著的人說：「等一下你也幫我抱。」第二天早上，袋子一個也沒有亂。就是排隊的時候，有好幾個人站著睡著了，後面的人很有耐心，一手扶一個。",
+      "en": "Before they lie down, they give their sacks to the ones who are awake. \"Hug it for me.\" \"And later, you hug mine.\" The next morning, nobody has the wrong sack. But in the line, a lot of people have fallen asleep standing up. The ones behind them hold them up, one with each hand.",
+      "listen": "wrong",
+      "next": "e03b"
+    },
+    "e03": {
+      "type": "narration",
+      "text": "後來那句話傳開了，連沒有袋子的人也在說。九月還沒有過完，整個廣場的人睡覺以前都這樣說，有人抱小孩，有人抱自己的膝蓋。你問老先生，那四十袋都還沒有找到，大家怎麼就敢睡了。",
+      "en": "The words travel from fire to fire. Soon people say them even when they have no sack at all. Some of them hug their children, and some of them hug their own knees. \"They still haven't found the forty sacks,\" you say to the old man. \"So why can everyone sleep now?\"",
+      "listen": "knees",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "line",
+      "speaker": "straw-elder",
+      "text": "還是會怕啊。……可是我抱著人家的，總不能連人家的也弄丟吧。想著想著，就睡著了。",
+      "en": "Oh, I'm still afraid. But I've got somebody else's sack, haven't I? I can't go and lose that, too. I was thinking about it, and I fell asleep.",
+      "next": "e05"
+    },
+    "e03b": {
+      "type": "narration",
+      "text": "後來那句話傳開了，連沒有袋子的人也在說。九月還沒有過完，整個廣場的人睡覺以前都這樣說，有人抱小孩，有人抱自己的膝蓋。你問老先生，那四十袋都還沒有找到，大家怎麼就敢睡了。",
+      "en": "The words travel from fire to fire. Soon people say them even when they have no sack at all. Some of them hug their children, and some of them hug their own knees. \"They still haven't found the forty sacks,\" you say to the old man. \"So why can everyone sleep now?\"",
+      "listen": "knees",
+      "next": "e04b"
+    },
+    "e04b": {
+      "type": "line",
+      "speaker": "straw-elder",
+      "text": "還是會怕啊。……可是有一個人為了我醒著，我總不能讓他白白醒著吧。想著想著，就睡著了。",
+      "en": "Oh, I'm still afraid. But somebody is sitting up just for me. I can't let him do that for nothing, can I? I was thinking about it, and I fell asleep.",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "branch",
+      "if": {
+        "flag": "q6-hug-all"
+      },
+      "then": "x01",
+      "else": "x02"
+    },
+    "x01": {
+      "type": "ending",
+      "endingId": "hug-all",
+      "title": "四個角的灰布星星",
+      "entry": "少了四十袋的那天晚上，十個人抱著空袋子不敢睡。老先生叫大家換著抱，早上配袋子配到中午。藍星星是圓臉的太太補的，早就賣給了瘦瘦的先生。後來大家都來縫記號，睡覺以前會說「幫我抱一下」。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        }
+      ]
+    },
+    "x02": {
+      "type": "ending",
+      "endingId": "hug-pairs",
+      "title": "學母雞走路給人家看",
+      "entry": "為了幾個空袋子，十個人到半夜還不敢睡。換著抱睡得很好，袋子卻全亂了，配到中午才配完。後來改成兩個人一組，醒著的人要一直講話，講到什麼都講出來。睡覺以前，大家會說「幫我抱一下」。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        }
+      ]
+    }
+  }
+}

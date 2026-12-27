@@ -298,7 +298,7 @@
 | 264 | `patch-blanket` | 拼起來的毯子 | 1×1 | 用條紋、格子和麵粉袋拼成的毯子 | 塔前廣場 | `detail-sewing-basket` |
 | 265 | `swallow-row` | 一整排燕子窩 | 2×1 | 石牆屋簷下一排新舊不同的燕子泥窩 | 塔前廣場 | `straw` |
 
-### 六年級支線〈星塔〉加的（16 張，都是 1×1 格；不在上面 265 張的編號裡）
+### 六年級支線〈星塔〉加的（25 張，都是 1×1 格；不在上面 265 張的編號裡）
 
 | 代號 | 名稱 | 畫什麼 | 用在哪裡 | 現在借用 |
 |---|---|---|---|---|
@@ -318,37 +318,20 @@
 | `shoulder-pads` | 一排肩墊 | 牆上一排木釘，掛著幾塊縫了不同圖案的布墊 | `q6-soup-round` | `detail-sewing-basket` |
 | `straw-knights` | 稻草小盔甲 | 窗臺上站著一排稻草編的小盔甲人，其中一個沒有頭 | `q6-snowman-coat` | `detail-straw` |
 | `snowball-board` | 雪球的木板 | 木板上用墨線畫著大小不同的雪球，前面擺著一顆真的雪球 | `q6-snowman-coat` | `detail-vote-jar` |
+| `candle-chess` | 蠟燭頭棋子 | 石頭上的棋盤，棋子是短短的蠟燭頭，一胖一瘦兩個國王 | `q6-fat-candles` | `detail-jar-notes` |
+| `red-thread` | 一長條紅線 | 木欄杆上繞了好幾圈的紅線，線頭垂下來 | `q6-fat-candles` | `detail-rope-ends` |
+| `lid-queue` | 排隊的桶蓋 | 三個靠牆立著的圓木桶蓋，大小不一 | `q6-whose-snow` | `detail-stable-planks` |
+| `bitten-lid` | 咬過的桶蓋 | 圓木桶蓋，邊緣缺了一口，留著一排齒印 | `q6-whose-snow` | `detail-stable-planks` |
+| `goose-notice` | 找鵝的紙條 | 釘在木板上的小紙條，畫著一隻用虛線描出來的鵝 | `q6-every-voice` | `detail-name-slips` |
+| `apron-peg` | 出借的圍裙 | 木釘上掛著一條舊圍裙，別著一張小紙條 | `q6-every-voice` | `trace-mittens-nail` |
+| `walk-riddle` | 猜腳印 | 雪地上一排腳印，兩個近，一個遠 | `q6-every-voice` | `detail-floor-marks` |
+| `green-ring` | 留著綠葉的碗 | 空的陶碗，碗底黏著一小片扁扁的綠葉子 | `q6-garlic-sprout` | `trace-warm-bowl` |
+| `garlic-rope` | 編到一半的草繩 | 掛在釘子上的草編繩，歪歪扭扭，中間留著三個圈 | `q6-garlic-sprout` | `detail-rope-ends` |
 
-### 六年級支線〈書塔〉〈衡塔〉〈潮塔〉〈路塔〉加的（72 張；不在上面 265 張的編號裡）
+### 六年級支線〈書塔〉〈衡塔〉〈潮塔〉〈路塔〉加的（69 張待畫，已收下的 45 張不列；不在上面 265 張的編號裡）
 
 | 代號 | 名稱 | 格數 | 畫什麼 | 用在哪裡 | 現在借用 |
 |---|---|---|---|---|---|
-| `crumbs-sill` | 窗臺的麵包屑 | 1×1 | 窗臺外撒著麵包屑，一隻小褐鳥低頭在啄 | 書塔 | `detail-basket` |
-| `note-line` | 練習寫「人」的紙 | 1×1 | 兩根短木棍拉一條細繩，用木夾夾著一排小字條 | 書塔 | `detail-note-stack` |
-| `gloves-nail` | 柴堆旁的大手套 | 1×1 | 牆上一根釘子掛著一雙手縫的厚毛線手套，大拇指勾在一起（另出只剩一隻的版本） | 書塔 | `detail-spare-boots` |
-| `open-notebook` | 石椅上的簿子 | 1×1 | 攤開的手縫小簿子，頁上只有墨線和小圖，夾著一截炭筆 | 書塔 | `detail-look-book` |
-| `warm-bowl` | 多出來的碗 | 1×1 | 一個冒煙的木碗，碗底壓著一張摺起的字條 | 書塔 | `detail-soup-table` |
-| `narrow-prints` | 路口的靴印 | 1×1 | 草地上一排窄窄的靴印走得很直，旁邊一排小爪印走到一半就停（貼地） | 書塔 | `detail-floor-marks` |
-| `two-sticks` | 兩根小樹枝 | 1×1 | 草地上直直插著兩根小樹枝，中間隔一條龍的寬度，其中一根有牙印 | 書塔 | `detail-pass-cloth` |
-| `question-jar` | 問問題的罐子 | 1×1 | 寬口陶罐裝滿摺起來的小紙條，罐口還插著一枝筆 | 書塔 | `detail-jar-notes` |
-| `hen-nest` | 不肯起來的母雞 | 1×1 | 一隻褐色母雞坐在新稻草窩裡，眼睛瞪著前面 | 書塔 | `straw` |
-| `chicks-three` | 剛出殼的小雞 | 1×1 | 稻草窩裡三隻溼溼的小雞和裂開的蛋殼，母雞站在旁邊 | 書塔 | `straw` |
-| `chicks-line` | 母雞和小雞 | 1×1 | 母雞後面跟著三隻半大的小雞，最後一隻腳上沾著墨，踩出一排腳印 | 書塔 | `straw` |
-| `ink-flowers` | 洗筆井邊的花 | 1×1 | 黑石頭縫裡一叢小野花，花瓣邊是灰黑色 | 書塔 | `detail-window-pot` |
-| `paper-pinned` | 一封一顆糖 | 1×1 | 一張邊角捲起的羊皮紙，用木釘釘住；紙上只畫墨線，不寫字 | 書塔 | `detail-notice-new` |
-| `strawberry-basket` | 紙車上的草莓 | 1×1 | 編籃裡裝著紅草莓，幾顆壓扁了，底下墊著白紙 | 書塔 | `detail-basket` |
-| `crawl-crab` | 粉筆線的尾巴 | 1×1 | 石板地上一條粉筆線，繞兩個彎，最後變成一隻螃蟹（貼地） | 衡塔 | `detail-floor-marks` |
-| `crutch` | 當馬騎的拐杖 | 1×1 | 一支新削的木拐杖靠在木柱旁，握把纏著布 | 衡塔 | `detail-ladle-board` |
-| `stool` | 牆邊的凳子 | 1×1 | 圓面三腳的木凳，坐面磨亮，旁邊不畫人 | 衡塔 | `detail-door-bench` |
-| `fire-ring` | 燒黑的圓圈 | 1×1 | 石板上一圈燒黑的印子，旁邊兩塊當椅子的石頭（貼地） | 衡塔 | `detail-floor-marks` |
-| `barrow` | 洗好的獨輪車 | 1×1 | 空的木頭獨輪車，兩邊把手各晾一隻小手套 | 衡塔 | `crate` |
-| `bread-basket` | 長桌上的麵包 | 1×1 | 編枝籃裡疊著麥餅，布掀開一角，看得見最上面一塊 | 衡塔 | `detail-basket` |
-| `wheat-seed` | 車輪印裡的麥粒 | 1×1 | 泥地的車輪印裡卡著一排麥粒，冒出白白的短根（貼地） | 衡塔 | `detail-ruts` |
-| `wheat-short` | 車輪印裡的麥苗 | 1×1 | 車輪印裡一排手指高的麥苗，三根樹枝斜斜圍著 | 衡塔 | `detail-floor-sprout` |
-| `wheat-ankle` | 結霜的麥苗 | 1×1 | 一排腳踝高的深綠麥苗，葉尖結著白霜，樹枝圍欄多綁一條布 | 衡塔 | `detail-floor-sprout` |
-| `board-beans` | 豆子棋 | 1×1 | 石板地上用炭筆畫的方格棋盤，散著深淺兩色的豆子（貼地） | 衡塔 | `detail-floor-marks` |
-| `yellow-dog` | 排隊的黃狗 | 1×1 | 一隻黃狗坐得很直，前面放一個木碗 | 衡塔 | `npc-king-dog-rest` |
-| `onion-strings` | 梁上的洋蔥 | 1×1 | 橫梁上垂下三串洋蔥，繩頭各打不同的結 | 衡塔 | `detail-rope-ends` |
 | `broom-pan-stall` | 老木和老木的攤子 | 1×1 | 小木攤，左邊插著三把掃帚，右邊疊著三個竹畚箕，上面一塊空白木招牌 | 衡塔 | `stall` |
 | `wheat-corner` | 牆角的小麥田 | 1×1 | 牆角一小塊翻鬆的土，三條淺溝冒出短短的麥苗，最旁邊放一顆白石子 | 衡塔 | `detail-floor-sprout` |
 | `wait-chair` | 等很久的人坐的椅子 | 1×1 | 舊木椅，椅腳鋸得有點不平，其中一腳墊著瓦片，椅背有一塊空白木板 | 衡塔 | `detail-door-bench` |
@@ -361,15 +344,6 @@
 | `spare-laces` | 寇爾的備用鞋帶 | 1×1 | 小木盒釘在桌腳上，垂著三條棕色鞋帶，最低的一條咬斷了一截 | 衡塔 | `detail-rope-ends` |
 | `apple-barrel` | 漏水的蘋果桶 | 1×1 | 裝滿黑土的舊木桶，桶縫滲出一點水，桶身用紅漆畫一個圓圓的東西，沒有字 | 衡塔 | `barrel` |
 | `charcoal-fingers` | 借來的手指頭 | 1×1 | 石板地上用木炭畫的一排手指和腳趾，最後面接著一根龍爪和一條貓尾巴（貼地） | 衡塔 | `detail-floor-marks` |
-| `two-cups` | 蓋著盤子的茶 | 1×1 | 兩個陶杯靠在一起，都冒著一點熱氣 | 潮塔 | `detail-vote-jar` |
-| `stool-blanket` | 椅子上的毯子 | 1×1 | 三腳凳上放著一條摺得整整齊齊的羊毛毯 | 潮塔 | `detail-door-bench` |
-| `boat-tags` | 一串船的木牌 | 1×1 | 一條繩子串著十來塊小木牌，每塊畫著不一樣的小船記號 | 潮塔 | `detail-air-rack` |
-| `gull-eggs` | 草堆裡的三顆蛋 | 1×1 | 草堆裡三顆灰綠色帶黑點的蛋，旁邊插一塊空白小木片 | 潮塔 | `straw` |
-| `gull-chicks` | 三隻小海鷗 | 1×1 | 三隻灰色絨毛亂翹的小海鷗，張著嘴 | 潮塔 | `straw` |
-| `gull-hop` | 學飛的小海鷗 | 1×1 | 三隻半大的小海鷗排在木箱上，第一隻張開翅膀 | 潮塔 | `crate` |
-| `two-pots` | 貓的小鍋 | 1×1 | 兩個小鐵鍋並排放著，一個冒煙 | 潮塔 | `detail-pot-beans` |
-| `tiny-boats` | 手指長的船 | 1×1 | 木板上排著五艘手指長的木刻小船 | 潮塔 | `detail-bday-boats` |
-| `flower-pots` | 浮桶裡的花 | 1×1 | 兩個陶盆，一高一矮，開著小黃花 | 潮塔 | `detail-window-pot` |
 | `cushion-row` | 晒太陽的坐墊 | 2×1 | 牆邊靠著五個厚薄不一的舊坐墊，最厚的那個上面睡著一隻貓 | 潮塔 | `sacks` |
 | `sock-and-slate` | 等人領的襪子 | 1×1 | 短繩上夾著一隻條紋襪子，旁邊掛一塊小黑板，黑板留白 | 潮塔 | `detail-q37-line` |
 | `lidded-buckets` | 「龍請走這邊」 | 1×1 | 三個木桶都蓋著蓋子，蓋子上各壓一塊石頭 | 潮塔 | `detail-boat-tag` |
@@ -377,16 +351,6 @@
 | `shoe-crab` | 排隊的鞋子 | 1×1 | 沙地邊一排六隻舊鞋，有一隻鞋裡露出小螃蟹的鉗子 | 潮塔 | `detail-spare-boots` |
 | `melon-vine-patch` | 船塢後面的菜圃 | 1×1 | 一小塊黑土菜圃，藤上結著三顆黃底白條紋的小瓜 | 潮塔 | `detail-cabbage-patch` |
 | `palm-board` | 畫著手掌的木牌 | 1×1 | 木架上掛著一塊小木牌，畫著一隻手掌朝外、五指張開的手 | 潮塔 | `detail-boat-tag` |
-| `small-broom-flowers` | 石頭堆前的小掃帚 | 1×1 | 地上一把小掃帚，旁邊排著十四朵不一樣的小野花 | 路塔 | `detail-boots-broom` |
-| `tag-line` | 空白的木片 | 1×1 | 兩根木樁間拉一條繩，掛著十來塊巴掌大的木牌，被風吹得斜斜的 | 路塔 | `detail-air-rack` |
-| `staff-rack` | 門邊的手杖 | 1×1 | 木架上插著十來支削好的木手杖，其中一支底下沾著泥 | 路塔 | `detail-ladle-board` |
-| `melon-seedling` | 長了瓜苗的車 | 2×1 | 拆了輪子的舊車，車板小草裡冒出一棵兩片圓葉的瓜苗 | 路塔 | `cart` |
-| `melon-flower` | 開黃花的車 | 2×1 | 同一臺舊車，瓜藤爬過車輪，開三朵黃花，一隻蜜蜂 | 路塔 | `cart` |
-| `melon-fruit` | 結了瓜的車 | 2×1 | 同一臺舊車，藤蔓中間躺著一顆圓瓜，底下墊著稻草 | 路塔 | `cart` |
-| `sour-apples` | 井邊的小蘋果 | 1×1 | 小籃子裝著小顆的青蘋果，旁邊一塊空白木牌 | 路塔 | `detail-basket` |
-| `stove-cat` | 進來的貓 | 1×1 | 一隻灰貓蜷在爐子前面睡覺 | 路塔 | `town-leopard-cat` |
-| `stone-path` | 石頭排的小路 | 1×1 | 草地上小石頭一顆一顆排成一條路，往右邊延伸（貼地） | 路塔 | `detail-loft-pebbles` |
-| `rope-mat` | 紅繩腳墊 | 1×1 | 門口一塊用舊紅繩編的長方腳墊 | 路塔 | `detail-rope-ends` |
 | `plate-in-path` | 倒扣的盤子 | 1×1 | 石板路邊嵌著一個倒扣的白盤子，藍花紋，缺一角（貼地） | 路塔 | `detail-dish-prize` |
 | `sapling-frame` | 八片葉子的小樹 | 1×1 | 木架撐著一棵細細的小樹，八片葉子，影子裡縮著一隻貓 | 路塔 | `detail-floor-sprout` |
 | `ring-of-grass` | 洗杯水澆的草 | 1×1 | 石板縫裡長出一圈特別綠的短草，圍成圓圈（貼地） | 路塔 | `detail-floor-sprout` |
@@ -395,6 +359,48 @@
 | `tiny-footprints` | 來回三趟的鞋印 | 1×1 | 泥地上一排小孩的鞋印，來回交錯（貼地） | 路塔 | `detail-ruts` |
 | `two-bells-post` | 掛著兩個鈴的木竿 | 1×1 | 一根木竿掛著一大一小兩個銅鈴 | 路塔 | `bell` |
 | `flat-bread-stall` | 壓扁的麵包夾菜 | 1×1 | 小攤子的木板上疊著壓得很扁的麵包，邊邊露出青菜 | 路塔 | `detail-soup-stall` |
+| `wobbly-chair` | 四隻腳的椅子 | 1×1 | 四隻腳長短不一的小木椅，底下墊著木屑 | 潮塔 | `detail-hall-bench` |
+| `low-workbench` | 矮矮的刨木桌 | 1×1 | 孩子高度的矮木工桌，桌上有捲捲的刨花 | 潮塔 | `table` |
+| `small-copper-bell` | 六點敲的小銅鐘 | 1×1 | 木架上的小銅鐘，地上有孩子的鞋印 | 潮塔 | `bell` |
+| `hanging-pot` | 掛起來的破鍋子 | 1×1 | 木架上倒掛的破鍋子，旁邊繫著木槌 | 潮塔 | `detail-pot-beans` |
+| `red-cloth-roster` | 看紅布的班表 | 1×1 | 綁著紅布條的木牌，上面兩排炭筆勾，每排旁邊一個手套印，不寫字 | 潮塔 | `detail-relay-roster` |
+| `painted-toy-boats` | 畫了白線的小船 | 1×1 | 一排油布摺的小船，船身畫著白線 | 潮塔 | `detail-bday-boats` |
+| `hermit-crab-boat` | 寄居蟹住的小船 | 1×1 | 油布小船裡探出一隻寄居蟹，門口排著圓石子 | 潮塔 | `boat-hull` |
+| `row-of-hand-lamps` | 晚回來的人拿的燈 | 1×1 | 木架上一排有罩子的手提燈 | 潮塔 | `lamp` |
+| `sail-curtain-stall` | 窗簾攤 | 1×1 | 掛著舊帆布窗簾的小攤子 | 潮塔 | `stall` |
+| `floating-seconds-board` | 拉斯今天幾秒 | 1×1 | 木板上一排長短不一的粉筆線，下面釘著一小塊軟木，不寫字 | 潮塔 | `detail-shift-board` |
+| `watering-tags` | 澆蔥的木牌 | 1×1 | 掛在船邊的四塊小木牌 | 潮塔 | `detail-boat-tag` |
+| `new-duty-list` | 重新寫過的輪班表 | 1×1 | 木板上一張大紙，畫著一欄一欄的格子，格子裡只有粗細深淺不同的短墨線，不寫字 | 路塔 | `detail-relay-roster` |
+| `stand-in-list` | 多了一欄的輪班表 | 1×1 | 一張畫著格子的大紙，右邊多貼了一長條顏色較白的紙，上面只有短墨線，不寫字 | 路塔 | `detail-relay-roster` |
+| `twelve-walk-tags` | 十二塊小木片 | 1×1 | 木樁上掛著十二塊小木片，有四塊翻過來 | 路塔 | `detail-post` |
+| `burnt-crust-plate` | 刮下來的鍋巴 | 1×1 | 盤子裡黑黑脆脆的鍋底 | 路塔 | `detail-dish-prize` |
+| `four-village-map-goose` | 四個村子的大地圖 | 1×1 | 畫著四個村子、大南瓜和大鵝的地圖 | 路塔 | `detail-map-corner` |
+| `four-village-map-stone` | 四個村子的大地圖 | 1×1 | 桌上的大地圖，一顆石頭壓在其中一個村子上 | 路塔 | `detail-map-corner` |
+| `seven-things-sign` | 守路的人寫的牌子 | 1×1 | 木頭路牌上七行短墨線，每行前面一個小圖（樹、青蛙、水波、橋、魚、棋盤），第一行旁邊畫一張皺起來的臉，不寫字 | 路塔 | `detail-post-hung` |
+| `hooks-by-new-door` | 掛溼衣服的鉤子 | 1×1 | 新門邊的一排木鉤，掛著孩子的溼衣服 | 路塔 | `detail-m3gone-cloaks` |
+| `carpenter-bench` | 描線用的紅漆筆 | 1×1 | 木工長桌，左邊放一個小方箱，右邊放一個箍了三圈的圓桶，桌上有刨花 | 衡塔 | `detail-sill-toolbox` |
+| `box-barrel-cloth` | 蓋著布的箱子和桶子 | 1×1 | 一塊舊布蓋著並排的方箱和圓桶，布底下露出一點方的角和圓的邊 | 衡塔 | `detail-pass-cloth` |
+| `cart-flag` | 車尾巴的舊戰旗 | 1×1 | 半面破破的舊旗子靠在車邊，旗桿綁著一小條紅布 | 衡塔 | `detail-post` |
+| `number-ring` | 報數的圓圈 | 1×1 | 石板地上一個粉筆大圓圈，圈裡一格一格，其中一格畫著小紅帽，不寫字（貼地） | 衡塔 | `detail-floor-marks` |
+| `two-slates` | 兩塊對人數的小黑板 | 1×1 | 兩個木樁凳中間靠著兩塊空白小黑板，旁邊一小截粉筆 | 衡塔 | `detail-rose-slate` |
+| `mister-stone` | 石頭先生 | 1×1 | 一顆半人高的圓石頭，用炭筆畫了眼睛、粗眉毛和一撮小鬍子 | 衡塔 | `stone` |
+| `note-clip` | 佔位子的紙條 | 1×1 | 木夾子夾著一疊皺皺的小紙條，紙上只畫墨線，不寫字 | 衡塔 | `detail-note-stack` |
+| `knock-bucket` | 敲門用的水桶 | 1×1 | 倒放的矮木桶，桶底中間有一塊敲白的痕跡，旁邊靠著一塊小木板（空白） | 衡塔 | `barrel` |
+| `two-aprons` | 擋水的圍裙 | 1×1 | 短繩上晾著一大一小兩件圍裙，大的溼了一大片還在滴水，小的是乾的 | 衡塔 | `detail-q37-line` |
+| `wall-ducks` | 牆上的鴨子 | 1×1 | 石牆上用炭筆畫的一排小鴨子，第二隻是長了兩隻腳的蘿蔔 | 衡塔 | `detail-charcoal-marks` |
+| `chipped-pot` | 叫「還可以」的鍋子 | 1×1 | 邊緣缺了一角的黑鐵湯鍋，把手上綁著一塊空白小木牌 | 衡塔 | `detail-pot-beans` |
+| `small-pot-bowls` | 專門煮焦的小鍋 | 1×1 | 矮爐子上一個小鐵鍋，旁邊七個空木碗排成一排 | 衡塔 | `detail-pot-beans` |
+| `onion-lid-pot` | 蓋著蓋子的小鍋 | 1×1 | 一個蓋著蓋子的小鐵鍋，蓋子正中間放一顆洋蔥，旁邊一個倒扣的乾淨木碗 | 衡塔 | `detail-pot-beans` |
+| `bamboo-jar` | 空的竹筒 | 1×1 | 掛在木釘上的大竹筒，筒口露出一把湯勺、一隻條紋襪子和半截蠟燭 | 衡塔 | `detail-vote-jar` |
+| `patch-sacks-line` | 晾空袋子的繩子 | 1×1 | 短繩上晾著幾個空麻袋，補丁朝外，其中一塊灰色補丁像星星也像烏龜 | 衡塔 | `detail-q37-line` |
+| `back-to-back-stools` | 守夜的兩張凳子 | 1×1 | 兩張矮木凳背靠背擺著，中間放一盞小油燈和一塊空白小木板 | 衡塔 | `detail-sill-bench` |
+| `crutch-rack` | 借拐杖的架子 | 1×1 | 木架上插著五支長短不一的木拐杖，握把包著不同顏色的布，其中一支包藍布 | 衡塔 | `detail-air-rack` |
+| `door-blackboard` | 門板黑板 | 1×1 | 刷黑的舊木門板靠牆立著，還留著鐵門把，上面有粉筆擦過的白痕，底下一小截粉筆 | 衡塔 | `detail-rose-slate` |
+| `written-lid` | 寫滿字的鍋蓋 | 1×1 | 靠在木箱上的大木鍋蓋，背面有一圈一圈的炭筆細痕（不寫字），旁邊一把大湯勺 | 衡塔 | `detail-soup-stall` |
+| `eleven-shelf` | 十一格的架子 | 1×1 | 釘在木架上的十一個小格子，放著蛋、蒜、豆子、小湯匙，最邊邊一格用蓋子和石頭壓著 | 衡塔 | `detail-home-shelf` |
+| `loan-logs` | 「先借」的木頭 | 1×1 | 兩塊鋸平的短木頭，一塊正放、一塊翻過來蓋著，側面有兩道炭筆字痕（不寫字） | 衡塔 | `town-logs` |
+| `empty-stool` | 約瑟的空凳子 | 1×1 | 一張舊木凳，凳腳擦得很乾淨，凳面有一塊磨亮的地方，旁邊一小袋鹽 | 衡塔 | `detail-door-bench` |
+| `sorted-basket` | 挑菜的籃子 | 1×1 | 竹籃裡整齊的菜葉和切小的蘿蔔塊，旁邊單獨放一大塊蘿蔔，插著空白小木片 | 衡塔 | `detail-basket` |
 
 ## 注意
 

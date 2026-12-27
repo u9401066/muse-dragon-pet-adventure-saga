@@ -1,0 +1,832 @@
+{
+  "questId": "q6-box-and-barrel",
+  "title": "方箱和圓桶",
+  "curriculum": [
+    "數 S-6-4",
+    "數 N-6-5",
+    "國 Ac-III-3"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "scale-tower",
+  "giver": "米羅",
+  "note": "梨樹村用方箱，石碗村用圓桶，為了哪一個比較大，兩個村子吵了四代。米羅請你今天就把它弄清楚，因為傍晚有事。",
+  "needs": [
+    "done:m6-eighty-rings"
+  ],
+  "cast": {
+    "miro": "米羅",
+    "lola": "蘿拉",
+    "pear-chief": "梨樹村的村長",
+    "bowl-chief": "石碗村的村長",
+    "carpenter": "木匠師傅",
+    "cooper": "箍桶師傅",
+    "dirk": "達克",
+    "bart": "巴特",
+    "grain-measure": "兩村的小石斗"
+  },
+  "beats": [
+    {
+      "object": "miro",
+      "at": "a01",
+      "until": "b01",
+      "objective": "九月二十五日早上，有一個年輕人一直從你面前走過去，又走回來。問他有什麼事"
+    },
+    {
+      "object": "box-barrel",
+      "at": "b01",
+      "until": "c01",
+      "objective": "兩個村子把方箱和圓桶都搬出來了。過去量一量"
+    },
+    {
+      "object": "winter-pile",
+      "at": "c01",
+      "until": "d01",
+      "objective": "兩村的小石斗跑進塔底，躲起來撞人。帶心石去找牠"
+    },
+    {
+      "object": "weigh-shed",
+      "at": "d01",
+      "until": "e01",
+      "objective": "兩個師傅在量糧棚把箱子和桶子翻過來看。去幫忙扶尺"
+    },
+    {
+      "object": "straw-heap",
+      "at": "e01",
+      "objective": "傍晚到了。到乾草堆那邊去，大家都在等"
+    }
+  ],
+  "adds": [
+    {
+      "id": "miro",
+      "kind": "npc",
+      "sprite": "man",
+      "name": "米羅",
+      "at": [
+        16,
+        22
+      ],
+      "when": "before",
+      "talk": [
+        "我沒有在看那邊。我是在看那邊的雲。"
+      ]
+    },
+    {
+      "id": "box-barrel",
+      "kind": "clue",
+      "sprite": "barrel",
+      "name": "方箱和圓桶",
+      "at": [
+        10,
+        23
+      ],
+      "when": "before",
+      "talk": [
+        "一個方的木箱，一個圓的木桶，並排放在地上。兩邊的人各站一邊，中間空著一條路，沒有人肯踩過去。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "weigh-shed",
+      "ending": "box-line",
+      "talk": [
+        "棚子的一角多了一個木工攤，招牌一半是方的，一半是圓的。方箱裡面有一條新刻的線，旁邊寫著明年輪到誰來描。",
+        "箍桶師傅在教梨樹村的小孩箍圈，木匠師傅在教石碗村的小孩刨板。兩個師父還是在吵，吵的是中午吃什麼。"
+      ]
+    },
+    {
+      "object": "weigh-shed",
+      "ending": "box-new",
+      "talk": [
+        "棚子的一角多了一個木工攤，招牌一半是方的，一半是圓的。架子上放著一個新的量桶，底是方木板拼的，外面箍了三圈。",
+        "箍桶師傅在教梨樹村的小孩箍圈，木匠師傅在教石碗村的小孩刨板。兩個師父還是在吵，吵的是中午吃什麼。"
+      ]
+    },
+    {
+      "object": "straw-heap",
+      "talk": [
+        "乾草堆矮了一大截。鋪過路的麥稈都收回來了，裡面夾著好多乾掉的小花。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "兩個都叫一斤",
+    "kind": "place",
+    "text": "同樣說「一斤」，在臺灣的菜市場，是六百公克，叫做臺斤；到了超級市場，很多東西改寫一公斤，那是一千公克。所以十臺斤的米，是六公斤。從前每個地方用的斗和尺也常常不一樣大，做買賣很容易吵架。後來很多國家約好一起用公尺和公斤，還請人好好保管當標準的那一個，方便大家拿來對。現在市場做買賣的磅秤，也要先檢查合格，上面會有「同」字的合格標示。下次陪家人買菜，你可以找找看那個「同」字，再看看價錢牌上寫的，是哪一種斤。",
+    "sketch": [
+      "一臺斤",
+      "一公斤",
+      "同字標示"
+    ],
+    "sources": [
+      "https://dict.revised.moe.edu.tw/search.jsp?md=1&word=%E8%87%BA%E6%96%A4",
+      "https://udn.com/news/story/7266/9548123"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "九月二十五日，吃過早餐，有一個年輕人從你面前走過去。他走了十步，轉身，又走回來。走到第五次，他撿起一塊你沒有掉的手帕，問這是不是你的。他二十二歲，叫米羅，是梨樹村木匠的兒子，坐在第六十四圈。",
+      "en": "It is the morning of September twenty-fifth. A young man walks past you, turns around, and walks past you again. The fifth time, he picks up a handkerchief. \"Is this yours?\" he asks. It is not. His name is Miro, and his father is a carpenter from Pear Tree Village.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "miro",
+      "text": "我想請你幫一個小忙。真的很小。……你有沒有辦法，今天就讓兩個村子不要再吵了？吵了四代的那種。",
+      "en": "I need a little help. It's really very little. Could you please make two villages stop fighting today? They have only been fighting for four generations.",
+      "listen": "fighting",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "他說話的時候，眼睛一直往第六十五圈那邊飄。第六十五圈坐的是石碗村的人，跟梨樹村只隔一條田埂。有一個女孩正背對著這邊晒手套，她把同一隻手套翻了七次面。米羅趕快說，他不認識那個女孩。",
+      "en": "While he talks, his eyes keep moving to ring sixty-five. The people there are from Stone Bowl Village, right across the field from his. A girl is standing with her back to you, drying one glove. She has turned it over seven times. \"I don't know that girl,\" Miro says quickly.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "miro",
+      "text": "我也不知道她叫蘿拉。她今天辮子綁得比較高，這件事我也沒有注意到。",
+      "en": "I don't know that her name is Lola, either. And I did not see that her braid is higher than usual today.",
+      "listen": "braid",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你臉好紅。你是不是生病了？她也好紅。你們兩個吃了一樣的東西！",
+      "en": "Your face is so red. Are you sick? Hers is red, too. You two ate the same thing!",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "坐在旁邊剝豆子的阿嬤笑到把豆子掉在地上。原來整個廣場都知道。他們兩個這幾天隔著火堆假裝不認識，演得很爛，一個打噴嚏，另一個就說保重，說完再假裝是跟別人說的。只有他們自己的爸爸不知道。",
+      "en": "The granny next to you laughs so hard that she drops her beans. The whole square knows about them! For days now, they have been sitting at two fires and pretending to be strangers. If one of them sneezes, the other one says, \"Bless you!\" Only their fathers do not know.",
+      "listen": "strangers",
+      "next": "a06x"
+    },
+    "a06x": {
+      "type": "narration",
+      "text": "阿嬤還告訴你，有一天晚上，蘿拉的手套飛過去掉在他們的火堆邊。米羅撿起來，走了二十步，恭恭敬敬交給希爾薇，說這是一位不認識的小姐掉的。蘿拉的爸爸箍桶師傅在旁邊聽見了，還稱讚他，說梨樹村也有這麼老實的年輕人。",
+      "en": "One night, says the granny, Lola's glove landed by his fire. Miro picked it up and gave it to Sylvie. \"A lady I don't know lost this,\" he said. Lola's father was standing right there. \"What an honest young man!\" he said.",
+      "listen": "honest",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "米羅坐下來，把事情從頭說給你聽。梨樹村量麥子，用方的木箱；石碗村量麥子，用圓的木桶。兩邊都說自己吃虧。四代以前，兩個村長各立了一塊牌子，上面的字一模一樣：「箱子和桶子沒有弄清楚以前，兩村不准結婚。」",
+      "en": "Miro sits down and tells you everything. His village measures grain in a square box, and hers uses a round barrel. Each village says that the other one gets more. Long ago, both villages put up the same sign. \"Until the box and the barrel are settled, nobody may marry across the field.\"",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "「所以，」希爾薇說，「弄清楚了，就可以結婚。」米羅點點頭，點得很小力。希爾薇問他，為什麼這麼急，兩個村子都吵四代了，多吵一個星期也不要緊。米羅把那塊不是你的手帕摺了又摺，摺成很小的一塊。",
+      "en": "\"So if somebody settles it, people can get married,\" says Sylvie. Miro nods. \"But why today?\" she asks. \"They have waited for four generations. Why not one more week?\" Miro folds the handkerchief again and again until it is very small.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "miro",
+      "text": "因為我已經跟她說好了。今天傍晚。……巴特先生的麵團，早上就揉下去了。",
+      "en": "Because I already told her it would be today. This evening. And Mister Bart started making the bread this morning.",
+      "listen": "evening",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "你和希爾薇一起轉頭，去看煮湯的棚子。巴特舉著兩隻沾滿麵粉的手，跟你們用力揮了揮，還眨了一下眼睛。小龍的鼻子已經朝那邊去了。牠說，牠覺得這件事很重要，非常重要，今天一定要弄清楚。",
+      "en": "You and Sylvie turn to look at the soup shed. Bart waves at you with flour all over his hands. The dragon can smell the bread already. \"This is very important,\" he says. \"We must settle it today!\"",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "你站起來，拍拍褲子。你在塔底看過達克把圓桶的麥子倒進方箱，倒完還空了一大截，這件事你三天前就知道了。你跟米羅說，很簡單，中午以前就可以弄好。希爾薇在你後面咳了一聲，你沒有回頭。",
+      "en": "You stand up. Three days ago, you watched Dirk pour a barrel of grain into a box of the same height and width, and the box wasn't full. You already know the answer! \"Easy,\" you tell Miro. \"I'll be done before noon.\" Behind you, Sylvie coughs.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "方箱和圓桶都搬到廣場南邊來了，因為有人聽見你說中午以前。梨樹村的人站左邊，石碗村的人站右邊，中間空著一條路。兩個村長都帶了筆、帶了帳本，還帶了水，看起來準備吵一整天。你請他們先說說看，到底是怎麼吵起來的。",
+      "en": "People heard what you said, so the box and the barrel are already waiting for you. One village stands on the left, and the other stands on the right. Both chiefs have brought pens, account books, and plenty of water. \"How did all this start?\" you ask.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "四代人是怎麼吵的",
+      "text": "「我先說。」梨樹村的村長說。\n\n「憑什麼你先說？」石碗村的村長說，「上一次也是你先說。」\n\n「上一次是我爸爸先說。」\n\n「那也是你們先說！」\n\n後來是希爾薇拿一粒豆子藏在手裡，請他們猜左手右手，石碗村的村長猜中了，才由他先說。\n\n他說，他曾祖父那一代，兩個村子好得不得了，田埂上的草都給踩禿了，因為每天有人走過去借鹽。有一年鬧荒年，鎮上發救命糧，說好一戶十桶。梨樹村的人拿了自己的箱子去裝，石碗村的人拿了自己的桶子去裝。回家一煮，人家的鍋子煮到春天，他們的鍋子過完年就見底了。\n\n「你們的箱子比較大！」他曾祖父跑過田埂去說。\n\n「哪有。」梨樹村的村長接下去說，因為他忍不住了，「我曾祖父當場就拿手去比。箱子四掌寬，桶子四掌寬。箱子五掌深，桶子五掌深。一樣大！我曾祖父還說，要是比較大，那每年秋天交糧，一戶交十箱，我們不是年年都多交？我們多交了幾十年，有沒有跑去你家喊？」\n\n「所以你承認比較大！」\n\n「我說的是『要是』！」\n\n第二代，他們比過重量，可是那一天下雨，兩邊的麥子都溼了，誰也不認帳。第三代，有人說乾脆交換用一年，換了三天就換回來了，因為方箱揹起來會撞到腰，圓桶放在車上會滾走。滾走的那一個一路滾進池塘，撈起來的時候裡面有兩隻鴨子，兩個村子又為了鴨子是誰的，吵了十一年。\n\n「鴨子後來怎麼樣了？」你問。\n\n兩個村長想了想。\n\n「老死了。」他們一起說。\n\n第四代就是他們自己。他們兩個同年，小時候隔著田埂丟過泥巴。石碗村的村長說，他七歲那年丟中過一次，丟得很準。梨樹村的村長摸摸額頭，說，那一次是他沒有躲。\n\n「為什麼不躲？」小龍問。\n\n他沒有回答，把水壺的蓋子打開，喝了一口，又蓋回去。",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "說完，兩個村長蹲下來，當著大家的面再量一次。箱口，每一邊四掌寬。桶口，從這一邊到那一邊，也是四掌寬。兩個都是五掌深。他們站起來，拍拍手，第一次用一樣的口氣說話：一樣大，四代人都白吵了，大家可以回去了。",
+      "en": "Both chiefs get down and measure again. The box is four hands wide on each side. The barrel is four hands across. Both of them are five hands deep. They stand up and say, together for once, \"They are the same! Our families fought about nothing for all these years.\"",
+      "listen": "measure",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "大家鬆了一口氣，米羅的臉都亮了。你本來也可以不說話。可是你知道那是錯的，話已經跑到舌頭上了。你大聲說，不一樣，圓的裝得比較少，你親眼看過。然後你又加了一句：所以石碗村的人年年交糧都少交，占了大家的便宜。",
+      "en": "Everyone is happy, and Miro's face lights up. But it is wrong, and you know it. \"They are not the same!\" you say loudly. \"The round one holds less. I saw it myself.\" Then you add one more thing. \"So Stone Bowl Village has been giving less than everyone else, every single year!\"",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "廣場安靜下來。梨樹村那邊有人喊：「我就說嘛！」石碗村的村長沒有喊，他的臉慢慢變紅，把帳本打開，翻到其中一頁，走過那條沒有人肯踩的路，把它放在你的手上。箍桶師傅站在他後面，手裡的帽子捏成一團。",
+      "en": "It goes very quiet. \"I knew it!\" someone shouts on the left. The chief of Stone Bowl Village does not shout. His face turns red. He opens his book, walks across the empty path, and puts it in your hands.",
+      "listen": "path",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "bowl-chief",
+      "text": "你看這一年。七歲以下的，走了三個。……你說我們占了誰的便宜？",
+      "en": "Look at this year. We lost three children under seven. Now tell me. Who did we take anything from?",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "你的耳朵裡嗡嗡響。你說不出話來。希爾薇走到你旁邊，沒有說你，也沒有替你說話，她請梨樹村的村長把他們的帳本也打開，放在旁邊。她說，這兩本好像從來沒有放在一起看過。兩個村長都說，那當然。",
+      "en": "Your ears are ringing, and you cannot say a word. Sylvie comes and stands next to you. She asks the other chief to open his book, too, and to put it down beside the first one. \"Have these two books ever been read together?\" she asks. \"Of course not!\" say both chiefs.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "兩個村子的兩本帳",
+      "text": "【梨樹村的帳本】封面寫著：吃虧簿\n\n四〇四年到四〇七年，每年秋天交糧，一戶十箱。都是滿的，刮平才交。\n四〇八年秋，交糧，一戶十箱。隔壁村也交十桶，他們的車過橋的時候，橋板沒有叫。我們的車過去，橋板叫了。\n四一〇年秋，交糧，一戶十箱。車軸斷了一根。\n四一二年秋，交糧，一戶十箱。我爸爸說，交的時候少說話，鎮上的人會嫌煩。\n（中間幾年也都是十箱，一共九次。）\n四一三年冬。\n（下面撕掉了，只留下紙邊。）\n\n【石碗村的帳本】封面也寫著：吃虧簿\n\n四一三年冬，荒年，領救命糧，一戶十桶。隔壁村十箱。\n　　我站在門口看他們搬，搬了好久。\n四一四年春，又領一次，一戶十桶。到三月就沒有了。\n　　七歲以下的，走了三個。名字寫在最後一頁，不要忘記。\n四一四年冬，再領一次，一戶十桶。這次我請發糧的人多刮一點給我們，他說，大家都是十，很公平。\n四一五年以後，鎮上的人帶自己的桶子來量，就沒有再記了。\n（秋天交糧的事，這一本沒有寫。封底有一行小字：交糧那幾年，別人問起，就說不記得了。）\n\n【兩本的最後一頁】\n\n梨樹村：四一三年冬天的事，我撕掉了。那一年我們領到的，煮起來多出好幾鍋。我知道他們那邊沒有了，我去敲門，他們不開。我把兩箱放在田埂上，第二天早上還在，結了霜。\n\n石碗村：田埂上放了兩箱麥子，還冒著白白的霜。我以為是他們拿來笑我們的，沒有去動。家裡的小孩問我，那是不是要給我們的。我說不是。\n（這一頁再下面，三個名字，寫得特別大。）",
+      "questions": [
+        {
+          "id": "q6-box-and-barrel-p01-1",
+          "level": "infer",
+          "prompt": "兩本都叫「吃虧簿」。把兩本放在一起，哪些事是寫的人不好意思寫，卻留下痕跡的？",
+          "choices": [
+            "梨樹村領糧時多拿到的，石碗村交糧時少交的",
+            "梨樹村的車軸為什麼斷掉，石碗村的小孩叫什麼名字",
+            "梨樹村交了幾箱，石碗村領了幾桶",
+            "鎮上的人哪一年開始帶自己的桶子來量"
+          ],
+          "answer": 0,
+          "explanation": "梨樹村把領糧那一頁撕掉，留下紙邊；石碗村在封底寫「別人問起，就說不記得了」。兩邊都知道自己占過便宜，也都只肯把吃虧的事寫清楚。"
+        },
+        {
+          "id": "q6-box-and-barrel-p01-2",
+          "level": "interpret",
+          "prompt": "發糧的人說「大家都是十，很公平」。這句話哪裡有問題？",
+          "choices": [
+            "他故意說謊，想要多留一點麥子給自己",
+            "他只數了幾個，沒有看裝的東西一樣不一樣大",
+            "他應該照每一戶有幾個小孩來發，不應該照戶",
+            "他沒有請兩個村子的村長一起來簽名"
+          ],
+          "answer": 1,
+          "explanation": "「十」是一樣的，可是十箱和十桶裝的麥子不一樣多。單位不同，數目一樣，也不能說是一樣多。"
+        },
+        {
+          "id": "q6-box-and-barrel-p01-3",
+          "level": "infer",
+          "prompt": "田埂上的兩箱麥子，為什麼到了早上還在？",
+          "choices": [
+            "天氣太冷，麥子結了霜，搬不動",
+            "石碗村那年冬天的麥子還夠吃，用不到",
+            "梨樹村的人放錯地方，沒有人看見",
+            "一邊想幫忙，另一邊以為是在笑他們"
+          ],
+          "answer": 3,
+          "explanation": "梨樹村寫他去敲過門，放了兩箱；石碗村寫「我以為是他們拿來笑我們的」。兩本不放在一起，就永遠只看得見其中一半。"
+        }
+      ],
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "你把兩本帳都念出來，念到最後一頁，聲音變得很小。兩個村長各看著自己的鞋子。你走到石碗村那邊，說對不起，說你只想到交糧，沒有想到領糧，就說了那種話。你的臉熱得發燙，可是你沒有用手遮。石碗村的村長看了你一眼，點了一下頭。",
+      "en": "You read both books out loud, and on the last page your voice gets very small. Then you walk over to the people from Stone Bowl Village. \"I'm sorry,\" you say. \"I only thought about giving grain. I never thought about getting it.\" Your face is hot, but you do not hide it. Their chief looks at you, and he nods.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "pear-chief",
+      "text": "……那兩箱，是我爸爸放的。他到老了還在講，說不知道你們吃了沒有。",
+      "en": "My father was the one who left those two boxes. Even when he was old, he still wondered if you had eaten that grain.",
+      "listen": "wondered",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "bowl-chief",
+      "text": "沒有。我爸爸說，結了霜的麥子，早上會發亮。他站在窗戶後面看了一個早上。",
+      "en": "We never did. My father said that grain with frost on it shines in the morning. He stood behind the window and looked at it until noon.",
+      "next": "b09x"
+    },
+    "b09x": {
+      "type": "narration",
+      "text": "他把帳本翻到最後一頁，那三個名字寫得特別大。他一個一個念出來，念得很慢。其中一個是他的小孫子，四歲，會學公雞叫，每次都在天還沒有亮的時候叫，害全家起錯床。梨樹村的村長把帽子拿下來了，後面的人也一頂一頂拿下來。",
+      "en": "He turns to the last page. The three names are written in big letters, and he reads them slowly. One of them was his grandson. He was four, and he could sound just like a rooster. He always woke everybody up too early. All the people from Pear Tree Village take off their hats.",
+      "listen": "rooster",
+      "next": "b09y"
+    },
+    "b09y": {
+      "type": "line",
+      "speaker": "pear-chief",
+      "text": "……那隻公雞，原來是你孫子。我們家每天跟著他起床。有一天沒有叫，我爸爸還問，隔壁的雞怎麼了。",
+      "en": "So that rooster was your grandson? We got up with him every morning. Then one day it stopped, and my father asked what had happened to it.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "沒有人喊話了。帽子過了好一會兒，才一頂一頂戴回去。米羅跟蘿拉隔著十步站著，忘了要假裝。後來是梨樹村的村長先咳了一聲，說，那到底差多少，總要有一個數目吧，不然明天又要吵。大家都覺得很有道理，說到數目，他們就不必看對方的臉了。",
+      "en": "Nobody is shouting now. It is a long time before the hats go back on. Miro and Lola have forgotten to pretend. Then one chief coughs. \"Well, how big is the difference?\" he says. \"We need a number, or we'll be fighting again tomorrow.\" Everyone agrees. It is much easier to talk about numbers.",
+      "next": "b10x"
+    },
+    "b10x": {
+      "type": "narration",
+      "text": "量之前，兩邊先為了誰來倒麥子吵了一架，又為了誰來刮平吵了一架。最後說好，每一件事都做兩次，左邊做一次，右邊做一次。小龍問，那麵包可不可以也吃兩次？石碗村的村長想了想，說這個小朋友講話很有道理，他們是不是一國的？",
+      "en": "First they fight about who will pour the grain, and then about who will make it flat. In the end, each side will do everything once. \"Can we eat the bread twice, too?\" asks the dragon. \"He makes sense,\" says one chief. \"Is he from our side?\"",
+      "listen": "sense",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "order",
+      "prompt": "量出方箱比圓桶多多少，要讓兩邊的人都沒有話說。照順序排好",
+      "items": [
+        "圓桶裝滿麥子，兩個村子的人各刮平一次",
+        "把整桶麥子倒進空的方箱，一粒也不要漏",
+        "把方箱裡的麥子撥平，拿尺量有多高",
+        "再倒回圓桶，看看是不是還是平平的一桶"
+      ],
+      "hint": "先讓兩邊都相信一開始的那一桶是滿的",
+      "explanation": "倒過去，才看得出方箱空了多少；倒回來還是滿滿一桶，就知道路上沒有漏掉。兩邊各刮一次，以後誰也不能說是對方動了手腳。",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "麥子嘩啦嘩啦流進方箱，流完了，沒有滿。你把麥子撥平，直直地插一根尺進去。方箱的底，四掌乘四掌，十六。圓桶裝得下的，你在地上先算過了，二乘二，乘三點一四，再乘五，六十二點八。尺上應該會是多少呢？",
+      "en": "The grain runs into the box, and the box is not full. You make the top flat and put a ruler into it. You have already done the numbers on the ground. The barrel holds sixty-two point eight. The bottom of the box is sixteen. So what should the ruler say?",
+      "listen": "ruler",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "choice",
+      "prompt": "六十二點八，平平地鋪在十六那麼大的底上，會有多高？",
+      "options": [
+        {
+          "text": "大約三掌，箱子空了兩掌",
+          "next": "b14x"
+        },
+        {
+          "text": "四掌少一點點，箱子空了一掌多",
+          "next": "b14"
+        },
+        {
+          "text": "四掌半，箱子只空了半掌",
+          "next": "b14x"
+        }
+      ]
+    },
+    "b14x": {
+      "type": "narration",
+      "text": "達克不知道什麼時候來了，站在後面，他沒有說你錯，只把手掌放在尺旁邊，一掌一掌往上比給你看。十六，三十二，四十八，六十四。到第四掌，六十四，比六十二點八多了一點點。所以是四掌少一點點。",
+      "en": "Dirk has been standing behind you for a while. He does not say you are wrong. He only holds his hand next to the ruler and moves it up, one hand at a time. Sixteen, thirty-two, forty-eight, sixty-four. That is just a little too much, so it must be a bit less than four hands.",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "narration",
+      "text": "你把尺拔出來，舉高給兩邊看。四掌少一點點，離箱口還有一掌多。方箱裝得下八十，圓桶六十二點八，一個差十七點二。一戶交十個，就差一百七十二，快要三個圓桶那麼多。人群裡有人倒吸一口氣，分不出來是左邊還是右邊。",
+      "en": "You hold up the ruler. The grain is a little less than four hands deep, so more than one hand is empty. A box holds eighty, and a barrel holds sixty-two point eight. For ten boxes and ten barrels, the difference is one hundred and seventy-two. That is almost three whole barrels!",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "narration",
+      "text": "「可是，」後面有人說，「小石斗每次量出來，都說有零頭。我們就罵牠，說牠不準。」原來兩個村子還有一個一起用的東西，是一個小小的石斗，傳了四代，每次吵架都抬牠出來作證，量完兩邊都罵牠。大家回頭去找，擺石斗的地方空了。",
+      "en": "\"But what about the little stone measure?\" someone asks. The two villages share one, and every time they fight, they make it measure both. It never comes out even, so both sides shout at it. Everyone looks around. The place where it was sitting is empty.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "塔底砰的一聲，又砰的一聲。看門的喬安說，剛才有一個灰灰的、水桶那麼大的東西，從她腳邊滾進去，躲在冬糧後面，誰走過去就撞誰的小腿。她已經讓牠撞了兩次。牠一邊撞一邊哭，哭的聲音像石頭在磨石頭。",
+      "en": "There is a loud bang from the bottom of the tower, and then another one. \"Something gray rolled in between my feet,\" says Joanna. \"Now it's hiding behind the winter grain, and it hits everyone in the leg.\" It is crying, too. It sounds like one stone rubbing on another.",
+      "next": "c01x"
+    },
+    "c01x": {
+      "type": "narration",
+      "text": "你先請喬安把燈掛高，又請看熱鬧的小孩退到門外面。希爾薇擋在你前面，說等牠停下來喘氣再過去，不要跟石頭比誰的腿硬。小龍本來想幫忙，走了兩步，看看自己的四條腿，決定在門口替大家加油。牠加油的聲音很大，石斗又撞了一次牆。",
+      "en": "Joanna hangs the lamp high, and you send the other children outside. \"Wait until it stops to rest,\" says Sylvie, and she stands in front of you. The dragon wants to help. He looks down at his four legs, and then he decides to cheer from the door.",
+      "listen": "cheer",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "grain-measure",
+      "text": "我量了！我每次都有好好量！你們說一樣，我就想辦法讓它一樣，可是……可是它就是有零頭！",
+      "en": "I measured! I always measured as well as I could! You said they were the same, so I tried to make them the same. But they never came out even!",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "你蹲下來，跟牠一樣高。牠的斗口裂了一條縫，縫裡塞著四代人的麥稈和一根鴨毛。你想起來，早上兩個村長量完說一樣大的時候，大家都很高興，只有你說了不一樣。這隻小石斗說了四代，每一次都挨罵。你把心石拿出來。",
+      "en": "You get down on the floor. There is a crack in its side, with old straw and one duck feather in it. This morning, you told everyone that the two were not the same. This little measure has been saying that for four generations, and it was shouted at every time. You take out your heart stone.",
+      "next": "b1"
+    },
+    "b1": {
+      "type": "battle",
+      "foe": "grain-measure",
+      "tune": {
+        "level": 5
+      },
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "「滿斗刮平，分毫不差。」念完，石斗穩穩地坐在地上，裂縫合起來了，那根鴨毛飄到你的鞋子上。牠安靜了一下，問外面的人是不是還在生氣。你說沒有，他們今天在找牠，想請牠再說一次。牠想了想，請你先說，是要牠說真的，還是說好聽的。",
+      "en": "Its true name comes back, and the crack closes. The duck feather lands on your shoe. \"Are they still angry with me?\" it asks. \"No,\" you say. \"They want you to tell them one more time.\" It thinks for a moment. \"Do they want the truth, or do they want something nice?\"",
+      "listen": "truth",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "dirk",
+      "text": "真的。你說真的，誰再踢你，叫他來找我。",
+      "en": "The truth. You tell them the truth, and if anyone kicks you again, send him to me.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "牠自己走出塔門，走到兩邊人的中間。左邊看牠，右邊也看牠。牠把身體擺正，說得一個字一個字很清楚：一個方箱，比一個圓桶多四分之一，再多一點點。多的那個零頭是真的，從頭到尾都是真的。說完，牠縮了一下，等著挨罵。",
+      "en": "It walks out of the tower and stops between the two groups of people. \"One box holds a barrel and a quarter, and a little bit more,\" it says slowly and clearly. \"The bit that was left over was real. It was always real.\" Then it closes its eyes and waits for them to shout.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "沒有人罵牠。石碗村的村長走過來，蹲下，用袖子把牠身上的灰擦掉。梨樹村的村長也走過來，要擦，發現自己沒有袖子，就用帽子擦。兩個人的手在石斗上面碰到一起，都縮回去，過了一下，又繼續擦，一個擦左邊，一個擦右邊。",
+      "en": "Nobody shouts. One chief comes over and cleans the dust off it with his sleeve. The other one uses his hat. Their hands touch on top of the little measure, and both men pull back. Then they go on cleaning, one on the left and one on the right.",
+      "listen": "dust",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "grain-measure",
+      "text": "……可以再用力一點。那裡很久沒有人擦了。",
+      "en": "You can rub a little harder. Nobody has cleaned that spot for a very long time.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "中午過了。你沒有趕上中午，不過米羅說沒有關係，麵包也還沒有發好。量糧棚裡，木匠師傅把方箱放倒，要看看能不能動什麼手腳，讓兩個以後不會再弄錯。他把手伸進去摸內側，摸到一半停住了。他請箍桶師傅過來，也摸一下。",
+      "en": "It is past noon. You are late, but Miro says it's all right, because the bread is late, too. In the shed, the carpenter puts the box on its side and feels the wood inside. Suddenly he stops. \"Come here,\" he says to the barrel maker. \"Put your hand in here.\"",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "cooper",
+      "text": "這裡有一條線？……好淺。不只一條，好多條疊在一起。",
+      "en": "Is that a line? It's so light. No, there is more than one. There are many lines, one on top of another.",
+      "next": "d02x"
+    },
+    "d02x": {
+      "type": "narration",
+      "text": "木匠師傅臉色變了。他說，有線的箱子，他從來沒有看過，也沒有聽過。他抬頭看箍桶師傅，箍桶師傅也看他，兩個人大概都以為對方會說「你看，是你們動了手腳」。結果誰也沒有說。棚子外面，麵包的味道一陣一陣飄進來。",
+      "en": "The carpenter's face changes. He has never seen a box with a line in it. He looks at the barrel maker, and the barrel maker looks at him. Each man waits for the other one to say, \"So you did something to it!\" Nobody says it. The smell of bread comes in from outside.",
+      "listen": "smell",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "你也伸手進去摸。箱子裡黑黑的，看不見，手指頭卻摸得出來，在差不多四掌高的地方，有一道凹下去的痕跡，四面都有，斷斷續續。箍桶師傅站起來，走去把自己村的圓桶也翻過來。他箍了一輩子的桶，從來沒有把這一個翻過來看底。",
+      "en": "You put your hand in, too. It is dark in there, but your fingers can feel it. There is an old line on all four sides, almost four hands from the bottom. The barrel maker goes and turns over the barrel from his village. He has never looked at the bottom of that one before.",
+      "listen": "bottom",
+      "next": "d03x"
+    },
+    "d03x": {
+      "type": "narration",
+      "text": "桶底黑黑的，沾著四代人的灰。箍桶師傅朝它吹了一口氣，咳了半天。灰底下有字，是用燒紅的鐵燙上去的，斷成一截一截。你請米羅拿一張紙來，蓋在上面，用炭筆輕輕塗，字就一段一段浮出來了，只是順序亂掉，要自己把它拼好。",
+      "en": "The bottom of the barrel is black with old dust. There are words under it, burned into the wood long ago. You put a piece of paper on top and rub it with charcoal. Slowly the words come up, but only in small pieces. You must put them in order.",
+      "listen": "pieces",
+      "next": "d03y"
+    },
+    "d03y": {
+      "type": "mend",
+      "prompt": "把桶底浮出來的字拼回去",
+      "title": "圓桶底下的字",
+      "cols": 1,
+      "pieces": [
+        "梨樹村的箱子，和這個桶，",
+        "是同一年做的。",
+        "一桶倒進去，到線。",
+        "線會磨掉，每年春天，",
+        "兩家一起描。描完，吃飯。"
+      ],
+      "explanation": "先說兩樣東西是一起做的，再說怎麼用，最後說怎麼照顧它。最下面還有兩個名字，一個是箍桶的，一個是做箱子的。",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "桶底的字，和箱子裡的線",
+      "text": "【圓桶的底，烙上去的字】（燒黑的，缺了幾個，補在括號裡）\n\n梨樹村的箱子，和這個（桶），是同一年做的。\n一桶倒進去，到線。\n（線以上，留著放手。搬的時候才不會夾到手指頭。）\n交糧、領糧，兩村（都）用線。\n線會磨掉，每年春天，兩家一起描。描完，吃飯。\n箍桶的　阿賓\n做箱子的　米羅\n\n【方箱裡面，你用手指摸的，木匠師傅拿燈照著再看一次】\n\n最下面那一條最深，是刀子刻的。\n上面疊著十條，愈描愈淺。\n最後一條只描了一面，另外三面沒有。\n兩個師傅都把手伸進去數，一個數十，一個數十一。數到後來，兩隻手在裡面碰到了。\n\n【去問梨樹村年紀最大的阿嬤】（她九十一歲，她說她聽得見，叫你們不要喊。）\n\n米羅是我阿公的名字，木匠家一直用這個名字，用到現在。\n我三、四歲的時候，每年春天都去田埂那邊吃飯，有蛋。\n後來有一年，阿賓病了，沒有來描。我阿公自己描了一面，說，等他好了再一起描。阿賓家的人在等我阿公去看他。我阿公在等阿賓來。\n都沒有等到。\n第二年就沒有去吃飯了。再過幾年，線看不見了，新的村長拿手一比，說那兩個本來就一樣大。後來荒年，兩家各說各的，就立了牌子。\n我有說過有線啊。我說了三次。他們說我那時候太小，記錯了。後來我就不說了，改問他們什麼時候有蛋吃。\n\n【木匠師傅自己加的一行】\n我刨過這個箱子。我爸爸也刨過。裡面摸到粗粗的，以為是手藝不好，我們就把它刨平。",
+      "glossary": [
+        {
+          "word": "烙",
+          "meaning": "用燒紅的鐵，在木頭上燙出字"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q6-box-and-barrel-p02-1",
+          "level": "infer",
+          "prompt": "從那條線，和桶底的字，可以知道四代以前的人已經做到了什麼？",
+          "choices": [
+            "他們知道不一樣大，也有辦法一起用",
+            "他們以為兩個一樣大，所以畫線來證明",
+            "他們把箱子改小，改到跟桶子完全一樣大",
+            "他們約好以後只用桶子，不再用箱子"
+          ],
+          "answer": 0,
+          "explanation": "桶底寫著「一桶倒進去，到線」，線畫在四掌左右，離箱口還有一掌多。兩個師傅早就量過，也約好交糧和領糧都用那條線。"
+        },
+        {
+          "id": "q6-box-and-barrel-p02-2",
+          "level": "infer",
+          "prompt": "「最後一條只描了一面」，是哪一年描的？",
+          "choices": [
+            "兩家一起做箱子和桶子的那一年",
+            "鬧荒年，鎮上發救命糧的那一年",
+            "阿賓生病沒有來的那一年",
+            "兩個村子各立一塊牌子的那一年"
+          ],
+          "answer": 2,
+          "explanation": "阿嬤說，阿賓病了沒有來，她阿公「自己描了一面，說，等他好了再一起描」。箱子裡最後那一條，正好只有一面有。"
+        },
+        {
+          "id": "q6-box-and-barrel-p02-3",
+          "level": "interpret",
+          "prompt": "木匠師傅為什麼要加那一行？",
+          "choices": [
+            "他想告訴大家，他們家的手藝很好",
+            "他發現線會不見，自己家也有份",
+            "他想請箍桶師傅幫忙把箱子刨平",
+            "他覺得阿嬤年紀大了，可能記錯"
+          ],
+          "answer": 1,
+          "explanation": "他們家兩代都把摸起來粗粗的地方刨平了，粗的地方就是那條線。他沒有等別人說，自己把這件事寫上去。"
+        }
+      ],
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "棚子裡好安靜，只聽得見阿嬤在咬豆子。吵了四代的事，四代以前就弄清楚過了，後來不見的，只是一條線，和一頓飯。木匠師傅用手背抹了一下鼻子。箍桶師傅說，他曾祖父叫阿賓，他從小就聽說，梨樹村的人在他病的時候，連看都沒有來看一眼。",
+      "en": "It is very quiet in the shed. The thing they fought about for four generations was settled long ago. All they lost was one line, and one meal together. \"Ben was my great-grandfather,\" says the barrel maker. \"We were always told that your people never even came to see him.\"",
+      "listen": "meal",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "carpenter",
+      "text": "我們家也有一句，說你們家的人，連描都不來描了。我一直不知道，描的是什麼。",
+      "en": "We've got a story like that in our family, too. It says that your people stopped coming to draw. I never knew what it was they were supposed to draw.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "「好了，」希爾薇說，「那現在呢？」兩個師傅看著桌上的箱子和桶子。他們想出了兩個辦法，一人站一邊，又快要吵起來。不過這一次的吵法不一樣，他們一邊吵，一邊已經把袖子捲起來了，還互相問對方的刀子利不利。",
+      "en": "\"All right,\" says Sylvie. \"What now?\" The two men look at the box and the barrel. They have two different ideas, and they are getting loud again. But this time they are rolling up their sleeves, too, and asking about each other's knives.",
+      "next": "d06x"
+    },
+    "d06x": {
+      "type": "narration",
+      "text": "「先說好，」箍桶師傅說，「不管做哪一個，鋸子我來拿。你爸爸那年鋸歪了一塊板子，我爸爸念到現在。」木匠師傅說，他爸爸說歪的是桶子。兩個人把箱子和桶子並排放，瞇起一隻眼睛看。都歪，歪的方向還一樣。",
+      "en": "\"I'll hold the saw,\" says the barrel maker. \"Your father once cut a board badly, and my father never forgot it.\" The carpenter says it was the barrel that was bad. They put the two side by side and look with one eye closed. Both of them lean the same way.",
+      "listen": "lean",
+      "next": "d06y"
+    },
+    "d06y": {
+      "type": "narration",
+      "text": "你問他們，要是四代以前那兩個人現在走進來，會選哪一個？兩個師傅都不吵了，認真想了一會兒。木匠師傅說，我阿公的阿公，一定會先問中午吃什麼。箍桶師傅說，我們家那個也是。你等了半天，他們還是沒有回答你的問題，只叫米羅去看麵包好了沒有。",
+      "en": "\"What if those two men from long ago came in right now?\" you ask. \"Which one would they choose?\" Both men think hard. \"Mine would ask what's for lunch,\" says the carpenter. \"So would mine,\" says the barrel maker. That does not help you at all.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "木匠師傅說，照從前那樣，在方箱裡再刻一條線，舊的箱子、舊的桶子都能繼續用。可是線會磨掉，每年一定要有人記得去描。箍桶師傅說，不如做一個新的，方的底，圓的箍，兩家的手藝都有，誰的都不是，也不會磨掉。可是用慣的老箱老桶，就要收起來了。",
+      "en": "The carpenter wants to cut a new line inside the old box. Then they can go on using the old things, but somebody must draw the line again every spring. The barrel maker wants to make a new measure that belongs to both villages. Nobody can lose the line, but the old box and the old barrel will be put away.",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "choice",
+      "prompt": "他們把量過的尺交到你手上。兩個都做得到，今天下午只來得及做一個。",
+      "options": [
+        {
+          "text": "「刻線吧。每年一起描，描完吃飯。」",
+          "next": "d09a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-box-line"
+            }
+          ]
+        },
+        {
+          "text": "「做新的。從今天起，兩村用同一個。」",
+          "next": "d09b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-box-new"
+            }
+          ]
+        }
+      ]
+    },
+    "d09a": {
+      "type": "narration",
+      "text": "木匠師傅拿刻刀，箍桶師傅扶燈，你把尺立在箱子裡，手離刀子遠遠的，用炭筆畫好四面。刀子走過的地方，木屑捲起來，下面的舊線也跟著露出來了，新的壓在舊的上面。刻完，倒一桶麥子進去，平平的，到線。",
+      "en": "The carpenter holds the knife, and the barrel maker holds the lamp. You keep the ruler still, with your fingers far away from the blade, and draw the line for them. As he cuts, the old line shows up under the new one. Then they pour in one barrel of grain. It comes up to the line and stops.",
+      "next": "d10a"
+    },
+    "d10a": {
+      "type": "narration",
+      "text": "箍桶師傅在桶底加烙了一行字：「描線的人，今年輪梨樹村，明年輪石碗村。病了，就到他家去描。」他烙完，摸摸鼻子，又補了兩個字：「帶蛋。」九十一歲的阿嬤請人念給她聽，聽到最後兩個字，說，對，就是那個味道。",
+      "en": "The barrel maker burns some new words into the bottom of the barrel. \"This year Pear Tree, next year Stone Bowl. If someone is sick, go to his house and do it there.\" He thinks for a while and adds two more words. \"Bring eggs.\"",
+      "listen": "eggs",
+      "next": "d11"
+    },
+    "d09b": {
+      "type": "narration",
+      "text": "木匠師傅拼底，箍桶師傅劈木片，你負責扶尺、遞釘子，鋸子由他們兩個大人拿。方的底要接圓的身體，兩個人都說從來沒有做過，做到一半，箍套不進去，他們同時說是對方量錯，再量一次，兩個人都錯了。小石斗在旁邊說，差半個指頭。",
+      "en": "The carpenter makes the bottom, and the barrel maker makes the sides. The two men handle the saws, and you hold the ruler. A square bottom and a round body! Halfway through, nothing fits. \"You measured it wrong!\" they both say. They measure it again, and they were both wrong.",
+      "next": "d10b"
+    },
+    "d10b": {
+      "type": "narration",
+      "text": "做好了，歪歪的，可是一粒麥子也不漏。箍桶師傅把舊圓桶搬到棚子裡面，拿布蓋起來。蓋到一半，他又把布掀開，手放在桶邊上，順著箍摸了一圈，摸了好久。木匠師傅沒有催他，把自己的方箱也推過去，跟它靠在一起。",
+      "en": "At last it is done. It does not stand quite straight, but not one grain falls out. The barrel maker covers his old barrel with a cloth. Then he takes the cloth off again and moves his hand slowly around the rim. The carpenter pushes his old box over, so that the two can stand together.",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "這時候，米羅跟蘿拉手牽著手，站在棚子門口。兩個爸爸看看他們的手，再看看他們的臉。箍桶師傅說，妳不是說妳不認識他嗎？蘿拉說，今天早上才認識的。木匠師傅問，那手怎麼牽得這麼熟練？整個量糧棚的人都低下頭，假裝在找東西。",
+      "en": "Just then, Miro and Lola come to the door, hand in hand. The two fathers stare at them. \"You said you didn't know him!\" says the barrel maker. \"I met him this morning,\" says Lola. Everyone in the shed looks down and pretends to look for something on the floor.",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "line",
+      "speaker": "lola",
+      "text": "牌子上寫，箱子和桶子弄清楚以前不准。現在弄清楚了。……爸，巴特先生說，麵包再不吃就要硬了。",
+      "en": "The sign says we can't marry until the box and the barrel are settled. Well, now they are. And Dad, Mister Bart says the bread is getting hard.",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "narration",
+      "text": "兩個爸爸互相看著，看了好一陣子。木匠師傅先開口，他問的是，那以後他們住哪一邊？箍桶師傅說當然住石碗村。木匠師傅說為什麼是當然。吵到一半，兩個人都聽見自己在吵什麼了，聲音就慢慢小下去，箍桶師傅忽然轉過身，用力擤鼻涕。",
+      "en": "The fathers look at each other for a while. \"So where will they live?\" asks the carpenter. \"In our village, of course!\" says the barrel maker. \"Why 'of course'?\" says the carpenter. Then they both hear what they are fighting about, and their voices get smaller and smaller.",
+      "next": "d13x"
+    },
+    "d13x": {
+      "type": "narration",
+      "text": "米羅趕快跑過去，從口袋裡掏出早上那塊手帕遞給他。箍桶師傅擤完了，把手帕打開來看一看，問這是誰的。米羅說不知道，是他早上撿的。箍桶師傅抬起頭，看了他很久，說，這個人連我女兒的手套都要交給騎士，好，我認得你。",
+      "en": "Miro runs over with the handkerchief from this morning. The barrel maker blows his nose. \"Whose is this?\" he asks. \"I don't know,\" says Miro. \"I found it.\" The man looks at him for a while. \"You're the one who gave back my daughter's glove,\" he says. \"All right. I know you.\"",
+      "next": "d13y"
+    },
+    "d13y": {
+      "type": "narration",
+      "text": "蘿拉的臉紅到耳朵。她把另外一隻手從背後拿出來，手上是早上翻了七次的那隻手套，縫線全都拆開了，她說她太緊張，翻到把它翻壞了。兩個師傅一起湊過去看，一個說這個要用皮線，一個說用麻線就可以，又吵了起來，這一次是搶著要幫她縫。",
+      "en": "Lola's face turns red. She shows them the glove that she turned over seven times. \"I was so nervous that I broke it,\" she says. The two fathers lean over to look. \"It needs leather thread!\" says one. \"No, cotton!\" says the other. Now they are fighting about who gets to fix it.",
+      "listen": "fix",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "沒有人捨得拿麥子鋪路。大家就拿麥稈來鋪，從塔門口一直鋪到乾草堆，金黃金黃的一條。麥稈怕火，寇爾先請沿路的八堆火都熄掉，用水澆過，拿燈的人站在五步以外，才准大家開始鋪。每一圈都有人來，鋪的時候還要踩一踩，聽它沙沙響。",
+      "en": "Nobody wants to waste grain on a path, so they use straw. It goes from the tower door all the way to the straw heap, and it looks like gold. Straw burns easily, so Cole puts out eight fires with water first, and he keeps all the lamps five steps away.",
+      "listen": "straw",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "我沒有鑼！誰家有鑼？……算了，鍋蓋也是圓的！",
+      "en": "I don't have a gong! Does anybody have a gong? Oh, never mind. A pot lid is round, too!",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "麥稈鋪的路",
+      "text": "小龍負責撒花。\n\n這是牠自己要求的，牠說牠從小就很會撒東西。花是下午寇爾帶著孩子們，去大路旁邊採的，紫的黃的白的，裝了滿滿一籃。希爾薇跟牠講了三次，要等新娘子走出來，巴特敲第三下，才可以撒。\n\n巴特敲了第一下。\n\n花全部飛到天上去了。\n\n塔門口一個人也沒有，只有喬安站在那裡，手上還拿著抹布，頭上肩膀上都是花。她站了一下，把抹布收到背後，很端正地對大家點了點頭。廣場上的人笑得東倒西歪。小龍趴在地上，用兩隻前腳把花一朵一朵掃回籃子裡，掃得太急，麥稈也掃進去了。\n\n「再來一次。」牠說，「剛才那次是練習。」\n\n第二次，牠把籃子的把手咬在嘴裡，免得自己太早撒。\n\n蘿拉從塔裡走出來，穿的是平常的衣服，洗過，頭上戴著一圈乾掉的小白花，是石碗村的阿姨們趕出來的。米羅站在路的另一頭，早上那塊不是他的手帕，還抓在手上。兩邊的村子站在路的兩邊，左邊看得見右邊，右邊也看得見左邊，中間只隔著這條麥稈路。\n\n路很窄。蘿拉走到一半，石碗村的村長伸長脖子要看，踩到了路邊的草，往前跌了一步，一腳踏到對面去了。\n\n兩邊的人都不笑了。\n\n他站在梨樹村的人中間，不知道要不要退回去。梨樹村的村長看看他的腳，往旁邊挪了一點，說：「那邊看不清楚吧？這邊比較清楚。」\n\n後來大家就站亂了。\n\n巴特敲第三下的時候，花跟麥稈一起落下來。小龍撒得很好，一朵也沒有剩，牠自己鼻子上也有一朵。小石斗坐在最前面，身上綁了一條紅布，有人問牠，這兩個人合不合？\n\n「我只會量麥子。」牠說。\n\n牠看了一下，又說：「不過，沒有零頭。」\n\n阿嬤坐在推車上，手裡拿著一顆水煮蛋。她把蛋剝開，分成兩半，一半給左邊那個小孩，一半給右邊那個小孩，兩個都不認識。",
+      "next": "e02x"
+    },
+    "e02x": {
+      "type": "narration",
+      "text": "小龍很滿意，問大家牠撒得好不好。大家說好，問牠第一次那個算不算。牠說當然不算，第一次是撒給喬安的，因為她每天在門口站那麼久，都沒有人撒花給她。你看得出來牠是現在才想到的。喬安低頭拿掉肩膀上的一朵，沒有丟，夾進了簿子裡。",
+      "en": "\"Did I do it well?\" asks the dragon. Everyone says yes. \"And the first time?\" \"Oh, that was for Joanna,\" he says quickly. \"She stands at that door all day, and nobody ever gives her flowers.\" You know he has just thought of it. But Joanna takes a flower from her shoulder and puts it in her book.",
+      "listen": "shoulder",
+      "next": "e02y"
+    },
+    "e02y": {
+      "type": "narration",
+      "text": "只有箍桶師傅還有一件事放不下。他走到米羅面前，清清喉嚨，說他要考一題。一桶麥子倒進方箱，離箱口還有多高？整條路都安靜下來。米羅張開手掌，又加上半根小指頭，說，一掌，再多一點點。原來他緊張了一個早上，躲在箱子旁邊，自己偷偷比過三次。",
+      "en": "But the barrel maker still has one question for Miro. \"I pour one barrel into the box. How much space is left at the top?\" Everybody waits. Miro holds up his hand. \"One hand, and a tiny bit more,\" he says. He was so nervous this morning that he checked it himself three times.",
+      "listen": "space",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "narration",
+      "text": "麵包切開來，每個人只有一小塊，還很燙。兩個村長坐在同一條板凳上，中間放著那兩本吃虧簿。他們兩個已經算了一個鐘頭，把沾到麥稈的紙拍乾淨，請你站到木箱上，念給大家聽。他們說，念完，就可以把牌子拆了。",
+      "en": "There is only a small piece of hot bread for each person. The two chiefs are sitting on the same bench, with both books between them. They have been working for an hour. \"Please stand on this box and read it to everyone,\" they say. \"Then we can take down the signs.\"",
+      "listen": "bench",
+      "next": "p03"
+    },
+    "p03": {
+      "type": "passage",
+      "title": "兩本帳，合成一張",
+      "text": "（兩個村長一起算，字一行粗，一行細。粗的是梨樹村，細的是石碗村。）\n\n從四〇四年算起，只算兩個人都點頭的。算錯三次，第四次兩個人算出來一樣。\n\n交糧，用自己的箱子和桶子，一共九次。\n每次一戶十個，梨樹村每次比石碗村多交一百七十二立方掌。\n\n領糧，用自己的箱子和桶子，一共三次。\n每次一戶十個，石碗村每次比梨樹村少領一百七十二立方掌。\n\n九次減三次，剩六次。\n六乘一百七十二，一千零三十二立方掌。\n除以八十，大約十三箱。\n所以照數目看，是梨樹村的每一戶，吃虧比較多。\n（這一行寫完，石碗村的村長去倒了兩碗水，一碗推過來。）\n\n【梨樹村的村長寫】\n照數目看是這樣。\n可是交糧的時候，我們家裡還有。領糧的時候，他們家裡沒有了。\n我這一輩子沒有挨過餓。我翻了一輩子的吃虧簿，今天才想到這件事。\n一樣是一百七十二，不一樣重。\n那十三箱，不用算了。\n\n【石碗村的村長寫】\n不算不行，算了才睡得著。\n那年你們放在田埂上的兩箱，我們算收到了。隔了這麼多年，現在才說謝謝。\n十三箱我們還不出來。一年請吃一頓飯，請十三年。\n\n【梨樹村】\n十三年太久了，我可能吃不到。\n【石碗村】\n那你就活久一點。\n\n【下面是一個小孩的字】\n第一頓飯可不可以就算今天？還有，為什麼大人寫字都不寫蛋？\n【兩個人一起寫的】\n不算。今天的麵包是巴特的。\n蛋：每年十二顆，梨樹村出六顆，石碗村出六顆。水煮。",
+      "questions": [
+        {
+          "id": "q6-box-and-barrel-p03-1",
+          "level": "infer",
+          "prompt": "兩個村長說的「九次減三次」，為什麼可以用減的？",
+          "choices": [
+            "因為領糧的那三次，發的麥子都是壞的",
+            "因為交糧九次裡面，有三次沒有寫清楚",
+            "因為三次以後，兩個村子就改用同一個箱子了",
+            "因為兩種時候占便宜的是不同邊"
+          ],
+          "answer": 3,
+          "explanation": "一次都是差一百七十二立方掌。交糧是梨樹村吃虧，領糧是石碗村吃虧，方向相反，所以三次可以抵掉三次，剩下六次。"
+        },
+        {
+          "id": "q6-box-and-barrel-p03-2",
+          "level": "interpret",
+          "prompt": "「一樣是一百七十二，不一樣重。」這句話是什麼意思？",
+          "choices": [
+            "圓桶裡的麥子比較溼，所以拿起來比較重",
+            "家裡沒有糧的人，少一點更難過",
+            "兩個村子的秤不同，秤出來不一樣",
+            "方箱比較大，裝滿以後搬不動"
+          ],
+          "answer": 1,
+          "explanation": "他前面寫，交糧的時候家裡還有，領糧的時候家裡已經沒有了。數目一樣，少的那一份在荒年就是孩子的命，前一張帳上也寫了三個名字。"
+        },
+        {
+          "id": "q6-box-and-barrel-p03-3",
+          "level": "evaluate",
+          "prompt": "梨樹村說不用算，石碗村說不算不行。石碗村的村長堅持要還，最可能是為了什麼？",
+          "choices": [
+            "他想證明梨樹村的村長算錯了",
+            "他怕鎮上的人知道以後會來罰錢",
+            "他收了人家的好意，也想回一份",
+            "他想請梨樹村的人多來幾次，好把方箱借走"
+          ],
+          "answer": 2,
+          "explanation": "他把田埂上那兩箱算成「收到了」，還不出麥子，就用十三頓飯來還。他爸爸那年沒有收下人家的好意；這一次他收了，也回了一份。"
+        }
+      ],
+      "next": "e04"
+    },
+    "e04": {
+      "type": "narration",
+      "text": "念完，兩個村子的人一起去把牌子拆了，牌子收在兩輛車上，沒有帶回家的道理，木匠師傅說木頭很好，拿來做招牌。天黑以後，新做的攤子就搭在量糧棚的角落，方的那一半歸梨樹村，圓的那一半歸石碗村。明天開始，補箱子、修桶子，都到這裡來。",
+      "en": "After that, both villages pull down their signs. \"This is good wood,\" says the carpenter, so he makes a new sign out of the two old ones. One half of it is square, and the other half is round. From tomorrow, anyone with a broken box or barrel can come to the corner of the shed.",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "line",
+      "speaker": "miro",
+      "text": "謝謝你。……你早上說很簡單，中午以前。我那時候就想，太好了，這個人比我還會說大話。",
+      "en": "Thank you. This morning you said it would be easy, and that you'd be done before noon. I thought, \"Good! This one talks even bigger than I do.\"",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "branch",
+      "if": {
+        "flag": "q6-box-line"
+      },
+      "then": "x01",
+      "else": "x02"
+    },
+    "x01": {
+      "type": "ending",
+      "endingId": "box-line",
+      "title": "方箱裡多刻了一條線",
+      "entry": "我說了很難聽的話，說石碗村占人家便宜，後來才知道兩本帳都只記了一半。一個方箱比一個圓桶多裝十七點二。最奇怪的是，四代以前的人早就畫過一條線，後來沒有人去描，就不見了。今天又刻了一條。小龍撒花撒太早，全部撒在喬安頭上。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 45
+        }
+      ]
+    },
+    "x02": {
+      "type": "ending",
+      "endingId": "box-new",
+      "title": "兩個師傅做了一個新量桶",
+      "entry": "梨樹村的方箱和石碗村的圓桶，一個差十七點二。我只想到交糧，沒有想到領糧，亂罵了人，後來跟他們說對不起。兩個師傅一起做了新的量桶，歪歪的，不會漏。舊的箱子和桶子並排收在布底下。小龍撒花撒太早，全部撒在喬安頭上。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 45
+        }
+      ]
+    }
+  }
+}

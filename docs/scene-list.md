@@ -2132,10 +2132,22 @@
 | `q6-walk-straight--t02` | 章回頁 | 白茫茫的濃霧，六個人牽著同一條繩子，圍著一根綁布的竹竿坐著；很遠的高處有一點黃黃的燈光 | `player`、`sylvie`、`cian`、`dragon`、`wood-man`、`fur-hat-man` |
 | `q6-star-shift--t01` | 章回頁 | 晚上的塔後，小龍坐在雪地上牠坐出來的洞裡，張著嘴仰頭；東邊的山頭像一排牙齒，剛露出一點藍白色的星光（獵戶座先升起的那一邊肩膀）；洛克手上的沙漏還沒有翻 | `dragon`、`locke`、`cian`、`player` |
 | `q6-soup-round--t01` | 章回頁 | 門口掛著兩頂綠帽子的小屋，白煙從雙層木桶裡衝出來；老先生鼓著臉吹湯匙，奧斯卡太太扶著奧斯卡的肩膀笑彎了腰，中桶在旁邊寫字 | `candle-man`、`oscar-wife`、`oscar`、`middle-tub`、`sylvie`、`player`、`dragon` |
+
+### 六年級支線〈星塔〉第三批：7 張
+
+| 節點 | 種類 | 畫面 | 出場 |
+|---|---|---|---|
+| `q6-fat-candles--t01` | 章回頁 | 傍晚的小屋，桌上一根歪歪的蠟燭；老先生戴著厚手套，把小鍋子從裝熱水的大鍋子裡提出來，大桶和孩子站在桌子的另一邊，小龍的鼻子從門外伸進來，鼻子上綁著圍巾 | `candle-man`、`big-tub`、`player`、`dragon` |
+| `q6-whose-snow--t01` | 章回頁 | 大晴天的雪坡，兩個大人擠在同一個圓桶蓋裡滑下來，太太的毛線披肩飛起來蓋住男人的臉；坡頂的孩子排成一排，小龍的鼻子還伸在前面；坡底平平的，希爾薇站在旁邊看著 | `gordon`、`shawl-woman`、`sylvie`、`oscar`、`dragon`、`player` |
+| `q6-attic-table--t01` | 章回頁 | 傍晚的二樓，地上兩排空空的毯子，中間一條路；老人坐在窗邊光光的地板上，窗臺上一盞四面玻璃的燈，孩子和小龍坐在他旁邊，窗外的橋上有一個提燈的小人影 | `yorn`、`player`、`dragon` |
+| `q6-attic-table--t02` | 章回頁 | 深夜，同一個二樓睡滿了人；窗邊的燈轉得很小，老人靠著牆，年輕太太坐在旁邊織一隻很小的黃襪子，小龍睡在別人中間 | `yorn`、`young-wife`、`player`、`dragon` |
+| `q6-attic-table--t03` | 章回頁 | 二樓點著三盞燈，大家靠牆坐成兩排做手工，小桶站在中間的路上，手裡抓著剪刀、鈕釦和半塊餅乾；戴皮帽的人脫了鞋在補褲子 | `little-tub`、`shawl-woman`、`fur-hat-man`、`mimic`、`yorn`、`dragon` |
+| `q6-every-voice--t01` | 章回頁 | 日落的村子，年輕人兩腳打得很開，彎腰鑽過一個看不見的門；門口的老婆婆指著他大笑，羊皮滑到地上，一圈人提著水桶安靜地看 | `mimic`、`shawl-mother`、`oscar-wife`、`player`、`dragon` |
+| `q6-garlic-sprout--t01` | 章回頁 | 雪地的牆角立著半個一邊高一邊低的木桶，圍著三棵小小的蒜苗；年輕太太拿著鍋鏟站在廚房門口，一群人和小龍一起往後退 | `young-wife`、`young-husband`、`oscar`、`little-tub`、`dragon`、`player` |
 <!-- 六年級支線〈星塔〉 結束 -->
 
 <!-- 六年級支線 書塔 開始 -->
-### 六年級支線：書塔（14 條）
+### 六年級支線：書塔（19 條）
 
 | 節點 | 種類 | 畫面 | 出場 |
 |---|---|---|---|
@@ -2175,6 +2187,16 @@
 | `q6-ten-equal-pens--t01` | 章回頁 | 廚房的大鍋裡只露出兩隻龍角，希爾薇、主角和佩里蹲在外面刷，芬恩舉著一條小手帕 | `sylvie`、`copy-boy`、`finn`、`teo`、`player`、`dragon` |
 | `q6-spare-board--t01` | 章回頁 | 塔門口的臺階上，小徒弟低頭看帳本上自己的那一行工錢；旁邊一塊木牌，一個角特別圓 | `tower-carpenter`、`plane-boy`、`lia`、`player`、`dragon` |
 | `q6-spare-board--t02` | 章回頁 | 草窩旁掛著「大姊」的木牌，最後一撇翹得像尾巴；母雞伸頭啄了它一下，莉亞拍手 | `tower-carpenter`、`plane-boy`、`lia`、`player`、`dragon` |
+| `q6-one-cart-of-paper--t01` | 章回頁 | 林子裡鋪了木板的泥路上，一排人隔著一樣遠抱著紙走；佩里在中間張大嘴巴，小龍在路邊用尾巴拍木板 | `copy-boy`、`teo`、`player`、`dragon` |
+| `q6-one-cart-of-paper--t02` | 章回頁 | 塔裡的走廊拉了一條繩子，掛滿溼襪子；大家披著毛巾捧著湯碗，牆邊一堆乾的白紙，泰歐披著有流蘇的窗簾 | `paper-carrier`、`amy`、`teo`、`connie`、`copy-boy`、`player`、`dragon` |
+| `q6-one-cart-of-paper--t03` | 章回頁 | 樓梯口一疊皺皺的紙壓著石頭，莉亞把一張紙轉來轉去看；伍德把畫著額頭的紙拿得很遠 | `lia`、`copy-boy`、`teo`、`wood`、`player`、`dragon` |
+| `q6-cheese-like-the-moon--t01` | 章回頁 | 路口擠了三十幾個人，阿嬤的車子前面坐著一隻黃狗，旁邊坐著小龍，兩個都直直地看著起司 | `milk-granny`、`moon-waiter`、`amy`、`teo`、`player`、`dragon` |
+| `q6-cheese-like-the-moon--t02` | 章回頁 | 草地旁的車子，小木板上畫著三顆豆子，底下五個小杯子；坐在草地上的客人把一顆豆子投進第五杯 | `milk-granny`、`moon-waiter`、`amy`、`player`、`dragon` |
+| `q6-verse-by-the-well--t01` | 章回頁 | 井邊的黑石頭上搭著小小的遮雨板，一排人提著水桶念上面新的一句；小龍閉緊嘴巴看天空 | `girl`、`teo`、`apprentice`、`player`、`dragon` |
+| `q6-verse-by-the-well--t02` | 章回頁 | 黑石頭寫得滿滿的，字有高有低；醫生的大衣少了一顆釦子，用草綁著，艾咪拿著粉筆回頭看他 | `donkey-doctor`、`amy`、`veda`、`teo`、`player`、`dragon` |
+| `q6-two-old-shops--t01` | 章回頁 | 塔門口大樹下的矮桌子，桌腳墊著兩塊長招牌，兩個徒弟在收錢；桃麗和魯迪站在後面，手都背著 | `taffy`、`rudy`、`player`、`dragon` |
+| `q6-two-old-shops--t02` | 章回頁 | 大樹下，客人站在三步外舉著手，桃麗和魯迪漲紅了臉停下來；伍德低頭記滿一張紙的名字 | `taffy`、`rudy`、`wood`、`veda`、`player`、`dragon` |
+| `q6-nobody-likes-it--t01` | 章回頁 | 晚上的廚房，一長桌的人臉頰都鼓鼓的，佩里舉起一隻手；維達背對大家煎下一鍋，牆上貼著一張皺紙 | `veda`、`copy-boy`、`amy`、`teo`、`lia`、`player`、`dragon` |
 <!-- 六年級支線 書塔 結束 -->
 ### 六年級支線
 
@@ -2192,6 +2214,35 @@
 | `q6-goat-shed--b10` | 轉折 | 燈光下的量糧棚，黑山羊舔著剛生的小羊，另一隻小羊四隻腳張開，搖搖晃晃站著；阿伯跪在旁邊，繩子外面一排人屏住呼吸 | `goat-uncle`、`player`、`kober`、`groom`、`bride` |
 | `q6-three-left--a04` | 轉折 | 小攤車上一塊紅漆牌子寫著 THREE LEFT，底下三個蘋果；地上畫著往左的箭頭，隊伍的尾巴歪到遠遠的外牆邊；戴帽子的攤販笑到蹲在地上 | `finn`、`arrow-man`、`queue-girl`、`player` |
 | `q6-twenty-one--a15` | 轉折 | 傍晚的糧車旁，三歲的小男孩光著腳，把手放在小龍伸出來的一根爪子上；女騎士的手墊在爪尖下面，姊姊停下針看著 | `little-chestnut`、`dragon`、`dana`、`sylvie` |
+| `q6-box-and-barrel--t01` | 章回頁 | 廣場南邊，一個方木箱和一個圓木桶並排放在地上，兩個村子的人各站一邊；兩個老村長同時張著嘴搶話，幼龍歪著頭看，中間空著一條沒有人踩的路 | `pear-chief`、`bowl-chief`、`player`、`sylvie`、`dragon` |
+| `q6-box-and-barrel--t02` | 章回頁 | 傍晚，一條金黃色的麥稈路從塔門鋪到乾草堆，戴白花的新娘子走在上面，花瓣跟麥稈一起落下來；兩邊的人站亂了，胖胖的師傅舉著鍋蓋當鑼 | `lola`、`miro`、`bart`、`dragon`、`joanna`、兩村的人 |
+| `q6-box-and-barrel--d03` | 轉折 | 棚子裡，木匠和箍桶師傅把手一起伸進橫倒的方箱，臉靠得很近，孩子在旁邊提著燈 | `carpenter`、`cooper`、`player` |
+| `q6-hide-seek--t01` | 章回頁 | 煮湯棚邊，馬那麼大的龍把鼻子貼在一根細柱子上，閉緊眼睛，尾巴上掛著一籃蘿蔔；後面一群小孩摀著嘴笑 | `dragon`、`player`、`queue-cook`、小孩們 |
+| `q6-hide-seek--t02` | 章回頁 | 夜裡的樹林小路，一輛堆滿木柴的車停在中間，五個人筆直站成一排；破了一半的舊戰旗自己立在路上，車上的毯子鼓起小小一塊，遠處有兩盞燈 | `firewood-driver`、`torn-banner`、`player`、`sylvie`、`dirk`、`dragon` |
+| `q6-hide-seek--e03` | 轉折 | 塔底，高大的石衛士彎下腰，眼睛跟一個六歲小男孩一樣高，兩個秤盤放在地上；姊姊提燈站在門口 | `scale-sentinel`、`bean-boy`、`bean-sister`、`joanna` |
+| `q6-pumpkin-queue--a03` | 轉折 | 排隊的繩子旁，一顆大南瓜、一頂帽子、一塊畫了臉的石頭、一隻坐得筆直的黃狗排成一列，後面的人不敢往前；小女孩彎腰看著南瓜 | `queue-girl`、`player`、`dragon` |
+| `q6-pumpkin-queue--b12` | 轉折 | 抱嬰兒的太太和包頭巾的大嬸隔著一顆南瓜看著對方，兩個人都嚇了一跳 | `baby-mother`、`pumpkin-aunt`、`player`、`queue-girl` |
+| `q6-same-knife--a06` | 轉折 | 夕陽下，袖子捲高的女人踩著磨刀石，火花和水往旁邊飛；高瘦的老先生站在地上的線後面，低頭數她的腳 | `beta`、`glenn`、`dragon` |
+| `q6-same-knife--d04b` | 轉折 | 高瘦的老先生坐在磨刀石前面用力踩，水噴得滿臉都是，旁邊的女人笑著指他的腳踝 | `glenn`、`beta`、`player` |
+| `q6-ledger-ducks--a03` | 轉折 | 帳桌上一本舊帳，頁邊用墨水畫著三隻疊在一起的小鴨子，最上面那隻張嘴笑；鼻尖有墨漬的女孩、孩子和龍把頭湊在一起看，牆角的女書吏抬起眼睛 | `linnie`、`player`、`dragon`、`joanna` |
+| `q6-ledger-ducks--d04` | 轉折 | 下過雨的外牆，炭筆畫的鴨子和一顆長了兩隻腳的蘿蔔並排；司庫退後一步看，女書吏手叉著腰 | `glenn`、`joanna`、`linnie`、`player` |
+| `q6-hey-afu--a01` | 轉折 | 夜裡的火堆旁，太太圍著嘴巴大喊，站在她正旁邊的高個子先生踮著腳，很認真地往遠方看 | `afu-wife`、`afu`、`player`、`dragon` |
+| `q6-las-rehearses--a12` | 轉折 | 煮湯棚後面，廚子舉著大木匙指著一隻頭披抹布、坐在木箱上的龍，罵得很有精神；後面的鍋子冒著煙，沒有人看 | `las`、`dragon`、`player`、`bart`、`sylvie` |
+| `q6-soup-stick--t01` | 章回頁 | 下午的廣場，孩子坐在木箱上，龍坐得筆直；面前圍著一圈人，有人舉襪子，有人抱藍色棉被，阿婆坐在舊布中間織襪子 | `player`、`dragon`、`sock-granny`、排隊的人 |
+| `q6-soup-stick--t02` | 章回頁 | 傍晚的煮湯棚，圓胖的廚師舌頭伸出來，很慢地倒湯，長木勺裡畫著一條線；三個舊錫杯疊成的小人站在鍋邊，好多人端著碗等 | `bart`、`afu`、`afu-wife`、`tankard-imp`、`player` |
+| `q6-soup-stick--e05` | 轉折 | 圓胖的廚師低著頭，站在高個子的木訥男人面前道歉，旁邊的太太用手遮住臉，後面的隊伍都笑了 | `bart`、`afu`、`afu-wife`、`front-uncle` |
+| `q6-hug-sacks--t01` | 章回頁 | 半夜的火堆旁，十個大人圍成一圈睡著了，每個人都抱著一個空麻袋；孩子頭上蓋著一頂大草帽睡在草堆邊，龍的下巴擱在草上 | `straw-elder`、`round-wife`、`thin-man`、`player`、`dragon` |
+| `q6-hug-sacks--c12` | 轉折 | 早晨，瘦高的先生蹲在地上縫一塊灰布，縫得歪歪的；圓臉的太太從袋子的破洞伸出一根手指 | `thin-man`、`round-wife`、`player` |
+| `q6-short-crutch--a05` | 轉折 | 龍用翅膀夾著一支很高的拐杖神氣地走，六條抹布像旗子掛在拐杖頭上；煮湯的太太叉著腰看 | `dragon`、`dana`、`lorren`、`queue-cook` |
+| `q6-short-crutch--t01` | 章回頁 | 早上的棚子裡，瘦瘦的男人用一隻腳站直，兩邊有大人扶著；孩子拿著繩子從地面量到腋下，外面木箱上有個人背對著大家偷看 | `lorren`、`lorren-wife`、`sylvie`、`player`、`dana` |
+| `q6-two-schools--a01` | 轉折 | 廣場上，矮胖認真的男孩站在木箱上念一張長到拖地的紙，底下只坐著一條龍和一隻睡著的黃狗；遠處另一個女孩身邊坐滿了人 | `niall`、`dragon`、`dana` |
+| `q6-two-schools--b07` | 轉折 | 兩群小孩拉著一條繩子拔河，男孩衝進中間，手上長長的紙在後面飛 | `niall`、`dana`、`player`、小孩們 |
+| `q6-two-schools--c02` | 轉折 | 早晨霧剛散，一棵歪向一邊的老橡樹下擠滿了六十個小孩和推車的大人，每個人手上都拿著一樣的紙；羽毛是筆的鷹女站在木箱上低頭抄寫 | `quill-harpy`、`niall`、`dana`、`player` |
+| `q6-eleven-gifts--c05` | 轉折 | 雪地上，一條龍四腳朝天躺著，旁邊圓胖的廚師掀開一罐醃菜的布蓋；大家退到五步以外摀著鼻子 | `dragon`、`bart`、`dirk`、`joanna`、`player` |
+| `q6-eleven-gifts--t01` | 章回頁 | 夜裡的雪地，火堆旁一百多個人站著捧碗喝湯；龍把一張圓餅掰成兩半，塔門邊的牆腳靠著一片紅色的瓦，蓋著薄雪 | `bart`、`dragon`、`player`、`stool-granny`、`dirk` |
+| `q6-two-more-seats--a14` | 轉折 | 火堆邊，頭髮亂亂的哥哥和弟弟坐在地上，頭靠著頭看一本線縫的小冊子，旁邊兩塊木頭空著 | `queue-boy`、`queue-brother`、`sore-uncle` |
+| `q6-opposite-stool--a16` | 轉折 | 門房地上用木炭畫了兩排小房子，老婆婆站在一排前面，老先生站在另一排前面，正好面對面；孩子舉著一盞燈當太陽 | `stool-granny`、`joseph`、`player`、`dragon`、`joanna` |
+| `q6-opposite-stool--b08` | 轉折 | 夜裡的門房，桌子兩邊坐著兩個老人，凳腳邊有一點融化的雪；瘦高的太太端著兩碗湯，站在旁邊不敢走過去 | `stool-granny`、`joseph`、`peg` |
 <!-- 六年級支線 結束 -->
 <!-- 六年級支線（潮塔、路塔） 開始 -->
 ### 六年級支線（潮塔、路塔，15 條）
@@ -2217,6 +2268,15 @@
 | `q6-two-families-one-cart--t01` | 章回頁 | 院子裡，一個木車輪平躺在木樁上掛滿襪子；小龍在旁邊張開兩隻手，手臂和翅膀上也掛著襪子，兩家大人滾著另一個車輪走過 | `bread-dad`、`garden-mom`、`hagen`、`dragon` |
 | `q6-two-families-one-cart--t02` | 章回頁 | 傍晚門外的圓桌，風掀起藍格子桌布，露出十二根車輪木條和一圈鐵邊；爸爸抓著桌布愣住，種菜的媽媽噴出水來 | `bread-dad`、`garden-mom`、`hagen`、`carlo`、`dragon` |
 | `q6-two-families-one-cart--t03` | 章回頁 | 天剛亮的路上，信使馬拉著車筆直往前走，後面兩道直直的車輪印；你和十四歲的女孩坐在車尾晃腳，遠遠有第三村的炊煙 | `lost-courier-horse-restored`、`bread-dad`、`dragon` |
+| `q6-planks-at-night--t01` | 章回頁 | 船塢裡，早晨的低光從大門照進來，你和小龍趴在地上看木架，最底下的木條上有四種大小的白色手印，旁邊一只倒放的木桶；歐文提著燈站在門口 | `shipwright`、`dragon` |
+| `q6-planks-at-night--t02` | 章回頁 | 半夜的船塢，船工蹲在木粉裡，輕輕打開最小女兒長水泡的手；其他三個孩子低著頭，歐文假裝咳嗽，拉斯抱著茶壺忍笑 | `dock-worker`、`gull-girl`、`dock-son`、`shipwright`、`las` |
+| `q6-planks-at-night--t03` | 章回頁 | 船塢裡，兩塊木板一頭墊高，光的那塊底下一堆刨花冒出小龍的兩隻角；最小的女孩光著腳走在毛毛的那塊板子上，船工蹲在旁邊張開兩隻手準備接她 | `gull-girl`、`dock-worker`、`shipwright`、`las`、`dragon` |
+| `q6-thirty-shouts--t01` | 章回頁 | 沙洲上，二十個孩子兩個兩個牽著手走向石階，拉斯走最前面，船工走在最後，回頭看著水；藤壺騎士站在最低的石階上，手套掌心朝上伸出去，水已經碰到牠的靴子 | `las`、`dock-son`、`dock-worker`、`barnacle-knight`、`dragon` |
+| `q6-seven-harbour-cup--t01` | 章回頁 | 水池邊，一圈孩子趴著看油布小船，水面剛好碰到船身的炭筆線；戴貝殼的男孩指著線上面那一公分，小龍鼓著臉憋氣，船長的腳泡在水裡 | `sea-kid`、`tilly`、`gull-girl`、`captain`、`dragon` |
+| `q6-lamp-too-bright--t01` | 章回頁 | 塔頂燈室的夜裡，尼可手按著大燈的銅門往南看，黑黑的海上有一點光；大蛾趴在窗台上，拉斯把鍋子抱在肚子前面 | `nico`、`las`、`lamp-moth-restored`、`dragon` |
+| `q6-same-duty-list--t01` | 章回頁 | 天快亮的守路人宿舍，羅德披著補過的紅披風掃地，十二雙靴子排得整整齊齊；樓梯底下擠滿憋著氣的人和一副空盔甲，腳都露在外面 | `rhodes`、`hagen`、`road-keeper`、`hollow-armor-restored`、`dragon` |
+| `q6-marshal-dragon--t01` | 章回頁 | 夕陽下的路口，別人都圍著大鍋子，只有守路的人還坐在地上，小龍坐在他旁邊，嘴裡塞著餅；抱著豆子的老伯在路口左看右看 | `road-keeper`、`dragon` |
+| `q6-who-is-in-the-middle--t01` | 章回頁 | 長桌上一張大地圖，四堆豆子放在四個村子上，抱南瓜的女孩把一顆豆子放在手心，戴草帽的男孩蹲著幫她撿豆子 | `village-girl`、`village-boy`、`renny`、`step-girl`、`elsa` |
 <!-- 六年級支線（潮塔、路塔） 結束 -->
 
 ## 3. 戰鬥背景

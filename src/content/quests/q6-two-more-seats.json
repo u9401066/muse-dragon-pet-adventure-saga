@@ -1,0 +1,327 @@
+{
+  "questId": "q6-two-more-seats",
+  "title": "替弟弟先排的兩個位子",
+  "curriculum": [
+    "國 Bd-III-3",
+    "綜 Cb-III-3"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "scale-tower",
+  "giver": "有三個弟弟的男孩",
+  "note": "第二十三圈擺著兩塊木頭，不准人家坐。男孩說那是他弟弟的位子，他們春天才會來。",
+  "needs": [
+    "done:m6-nine-short"
+  ],
+  "cast": {
+    "queue-boy": "有三個弟弟的男孩",
+    "queue-brother": "男孩的弟弟",
+    "queue-mother": "男孩的媽媽",
+    "sore-uncle": "腳痠的阿伯",
+    "broom-mu": "賣掃把的老木"
+  },
+  "beats": [
+    {
+      "object": "two-logs",
+      "at": "a01",
+      "objective": "十月一日黃昏，第二十三圈有人為了兩塊空木頭吵起來。去看看"
+    }
+  ],
+  "adds": [
+    {
+      "id": "two-logs",
+      "kind": "clue",
+      "sprite": "detail-stable-planks",
+      "name": "兩塊空木頭",
+      "at": [
+        12,
+        17
+      ],
+      "when": "before",
+      "talk": [
+        "兩塊鋸平的木頭，排得很整齊。上面沒有人，前面也沒有人敢踩過去。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "queue-kid",
+      "talk": [
+        "我本來要把那兩塊木頭算成兩個人。他說不行，春天才能算。我就先記在旁邊：一個，還沒有到。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "還沒出生就聽過了",
+    "kind": "why",
+    "text": "媽媽肚子裡的小孩，大約到了第三十個星期，耳朵和腦袋裡聽聲音的地方就長好了。研究的人請剛出生一兩天的嬰兒聽聲音，用吸奶嘴的快慢，看他們有什麼反應。結果媽媽平常說的話裡的聲音，跟沒有聽過的外國話的聲音，他們分得出來。所以家裡要是有還沒出生的弟弟妹妹，現在就可以跟他說說話，念故事給他聽。他聽不懂你在講什麼，不過等他出來，你的聲音就不算陌生了。",
+    "sketch": [
+      "三十個星期",
+      "講故事",
+      "聽過的聲音"
+    ],
+    "sources": [
+      "https://www.washington.edu/news/2013/01/02/while-in-womb-babies-begin-learning-language-from-their-mothers/",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC3858412"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "十月一日黃昏，大家搬了一整天的麥子，圍著火坐下來捶腿。第二十三圈的人不夠位子坐，有的坐石頭，有的坐自己的鞋子，圈子中間卻空著兩塊鋸得很平的木頭。一個頭髮亂亂的小男孩張開兩隻手，擋在木頭前面。",
+      "en": "It is the evening of October first. Everyone has carried grain all day, and now they sit down by the fires and rub their legs. In ring twenty-three, there aren't enough seats. But two good logs are empty, and a little boy with messy hair stands in front of them with his arms out.",
+      "listen": "logs",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "queue-boy",
+      "text": "有人坐！這個有人坐！那個也有人坐！",
+      "en": "These are taken! That one's taken! And that one's taken, too!",
+      "listen": "taken",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "sore-uncle",
+      "text": "你昨天也這樣說，前天也這樣說。人呢？我的腳都快要斷了！",
+      "en": "You said that yesterday, and the day before. So where are they? My feet are killing me!",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "queue-boy",
+      "text": "還沒有到。……春天才會到。",
+      "en": "They're not here yet. They're coming in the spring.",
+      "listen": "spring",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "你認得他，在長桌登記的時候，他說自己有三個弟弟，後來你只找到一個，另外兩個還沒有生出來。前天他把木頭搬來，全圈的人都笑，還有人對著空木頭說您好。今天沒有人笑了，腳痠的時候，什麼都不好笑。",
+      "en": "You remember him. When you wrote down the names, he told you that he had three little brothers. You could only find one. The other two hadn't been born yet. When he first put out the logs, everyone laughed. Some people even said good evening to them. Tonight, nobody is laughing.",
+      "listen": "born",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "broom-mu",
+      "text": "好了好了。說好兩個，大家只看見一個，這種事我最清楚。……不然你說說看，為什麼一定要現在占？",
+      "en": "Now, now. When you say there are two, and people only see one, I know just how it feels. But tell me, why do you have to save their seats now?",
+      "listen": "save",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "男孩看著自己的鞋子，說因為早來比較好。他去年領糧來晚了，排在很後面，等到半夜。弟弟們不會走路，一定更慢，所以他要先來幫他們排好。他從衣服裡拿出一本冊子，用線縫的，說他還有很多事要先告訴他們。",
+      "en": "\"Because it's better to come early,\" says the boy. Last year, his family came late, and they had to wait until midnight. His new brothers won't even be able to walk, so they will be slower still. He takes out a little book, sewn together with thread. There is a lot that he has to tell them.",
+      "listen": "thread",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "他這幾天剛學會寫字，會寫的用寫的，不會寫的用畫的。阿伯本來還在生氣，把頭湊過來，看了第一頁，肚子就抖了一下。大家都叫他念，他不肯，臉紅紅的，把冊子塞到你的手上，叫你念，不要念得太好笑。",
+      "en": "He learned to write only a few days ago. When he doesn't know a word, he draws a picture. The old man is still angry, but he leans over to look at the first page, and his belly begins to shake. \"Read it to us!\" they all say. The boy turns red and gives the book to you. \"Don't make it funny,\" he says.",
+      "listen": "belly",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "給弟弟的書",
+      "text": "第一頁。青蛙不可以放進媽媽的鞋子。爸爸的可以，他穿以前會先看。\n\n第二頁。哥哥的東西，弟弟要先問再拿。哥哥說不行，就過一下再問一次。\n\n第三頁。領糧要早點來。我天還沒有亮就來了，還是排到六百三十三。\n\n第四頁。尿床不要說是狗。狗會難過。\n\n第五頁。人家問你幾歲，就用手比。比錯了也沒有關係，他們會笑，然後給你東西吃。認識的人給的才可以拿，不認識的，先問媽媽。\n\n第六頁。打雷的時候，媽媽的左邊是我的，弟弟睡右邊。要是你們兩個一起來，一個去睡爸爸那邊。爸爸會打呼，比打雷還大聲，所以就聽不到打雷了。\n\n第六頁的後面。要是媽媽那天很累，就都去爸爸那邊，用被子把耳朵包起來。我試過，很熱，可是有用。\n\n第七頁。不要跟別人說你有三個弟弟。他們會去數。\n\n第八頁。掉下來的牙齒，下面的丟到屋頂上，上面的丟到床底下。丟反了會怎麼樣，我不知道，我沒有試過。\n\n第九頁。有人欺負你，來跟我說。要是我不在，去找賣掃把的老木。要找對，有兩個。\n\n第十頁。\n（這一頁沒有字，畫了三個人手牽手。中間最大的那一個，頭髮亂亂的。左邊和右邊各一個小的，沒有畫眼睛，旁邊寫：「等看到再畫。」）",
+      "questions": [
+        {
+          "id": "q6-two-more-seats-p01-1",
+          "level": "infer",
+          "prompt": "第七頁「他們會去數」，是從哪一件事學來的？",
+          "choices": [
+            "他報了三個弟弟，後來給人查到",
+            "他幫忙數麥子的時候，把三袋數成了一袋",
+            "他跟弟弟玩數數，每次都輸",
+            "賣掃把的老木教他的"
+          ],
+          "answer": 0,
+          "explanation": "他在長桌報名字的時候說有三個弟弟，後來有人發現只找得到一個。這本冊子寫的，都是他自己碰過的事。"
+        },
+        {
+          "id": "q6-two-more-seats-p01-2",
+          "level": "infer",
+          "prompt": "第十頁那張圖，少畫了一個應該在裡面的人。是誰？",
+          "choices": [
+            "會打呼的爸爸",
+            "賣掃把的老木",
+            "家裡養的那隻很會難過的狗",
+            "已經生出來的那個弟弟"
+          ],
+          "answer": 3,
+          "explanation": "沒有畫眼睛的兩個，是還沒有出生的。中間是他自己。他現在就有一個弟弟，每天跟在他後面，他忘了畫。"
+        },
+        {
+          "id": "q6-two-more-seats-p01-3",
+          "level": "interpret",
+          "prompt": "他為什麼把這些事寫下來，不等弟弟出生再說？",
+          "choices": [
+            "他怕自己以後會搬到很遠的地方去住",
+            "他想先練習寫字，好讓媽媽誇獎他",
+            "他吃過虧，不想讓弟弟再吃一次",
+            "他答應過圈長，十月以前要寫完"
+          ],
+          "answer": 2,
+          "explanation": "每一頁都是他做錯過、怕過、等過的事。他想讓後面來的人，不用再碰一次。"
+        }
+      ],
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "你念完第九頁，阿伯笑到坐在地上，也不管有沒有位子了。大家搶著說自己小時候尿床，都賴給誰。有人說是貓，有人說是下雨。阿伯等大家都講完了，才擦擦眼睛，把手舉起來。",
+      "en": "By page nine, the old man is sitting on the ground and laughing, and he has forgotten all about the logs. Everyone wants to say who wet the bed at their house. \"It was the cat.\" \"It was the rain.\" The old man waits until they have all finished. Then he wipes his eyes and puts up his hand.",
+      "next": "a09b"
+    },
+    "a09b": {
+      "type": "line",
+      "speaker": "sore-uncle",
+      "text": "我家那隻狗，替我尿了三年的床。後來狗走丟了，床還是溼的，我媽媽就知道了。",
+      "en": "Our dog wet my bed for three years. Then the dog ran away, and my bed was still wet. That's how my mother found out.",
+      "next": "a09c"
+    },
+    "a09c": {
+      "type": "narration",
+      "text": "大家笑得東倒西歪，老木笑到把掃把都弄倒了。你也在笑，把第十頁翻過來，讓坐在對面的人看那張圖，三個人，手牽著手。就在這個時候，火邊有一個很小的聲音，說得很慢，好像已經想了三天。",
+      "en": "Everyone laughs until they fall against each other. You are laughing, too, as you turn the book around to show them the last page, with three people holding hands. Then a very small voice speaks from beside the fire. It sounds as if it has been thinking for three days.",
+      "listen": "against",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "queue-brother",
+      "text": "那我呢？",
+      "en": "What about me?",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "說話的小男孩大約四歲，跟哥哥一樣，頭髮亂得像鳥窩。他坐在地上，就坐在兩塊空木頭旁邊。你這才想到，這三天經過這一圈，每次都看到他坐在那裡，屁股底下什麼也沒有。哥哥說那是弟弟的位子，他就沒有坐。",
+      "en": "He is about four years old, and his hair is just as messy as his brother's. He is sitting on the ground, right next to the two empty logs. You have walked past this ring every day, and he was always sitting there. His brother said that the seats were for his little brothers. So he never sat down.",
+      "listen": "empty",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "queue-brother",
+      "text": "青蛙的事，你沒有跟我說。我放了，媽媽罵我。……你都沒有教我。",
+      "en": "You never told me about the frog. I put one in her shoe, and she shouted at me. You didn't teach me anything.",
+      "listen": "frog",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "男孩張著嘴，看看弟弟，看看那兩塊木頭，又看看第十頁上的圖。他的耳朵從上面紅到下面。小龍本來要說話，希爾薇把手放在牠的鼻子上。過了好久，男孩走過去，把冊子拿回來，在弟弟旁邊的地上坐下來。",
+      "en": "The boy's mouth falls open. He looks at his brother, and at the logs, and at the picture on the last page. His ears turn red from the top to the bottom. The dragon wants to say something, but Sylvie puts a hand on his nose. At last the boy takes his book back. He sits down on the ground, too.",
+      "listen": "bottom",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "line",
+      "speaker": "queue-boy",
+      "text": "第一頁。青蛙不可以放進媽媽的鞋子。……你要看這裡，我畫的這個就是青蛙。",
+      "en": "Page one. Never put a frog in Mother's shoe. Look here. This one is the frog. I drew it.",
+      "listen": "drew",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "line",
+      "speaker": "queue-brother",
+      "text": "這是馬鈴薯。",
+      "en": "That's a potato.",
+      "listen": "potato",
+      "next": "a16"
+    },
+    "a16": {
+      "type": "narration",
+      "text": "他沒有生氣，把筆拿出來，請弟弟自己畫一隻。弟弟畫了，畫得比較像。就這樣，他們一頁一頁教下去，教到第六頁，哥哥停下來想了一下，說打雷的時候，左邊可以一人睡一半。天已經黑了，沒有人催他們。",
+      "en": "He isn't angry. He takes out his pencil and asks his brother to draw a better one, and his brother does. They go on like that, page by page. At page six, the boy stops to think. \"When there's thunder,\" he says, \"you can have half of the left side.\" It is dark now, and nobody tells them to hurry.",
+      "listen": "thunder",
+      "next": "a17"
+    },
+    "a17": {
+      "type": "narration",
+      "text": "剛才教到第三頁的時候，他就站起來過，把一塊木頭推到弟弟屁股底下。另外一塊，他抱著走了一圈，走到阿伯面前放下來。他說只是借喔。他跟人家要了炭筆，在兩塊木頭上都寫了兩個字，「先借」，寫完，自己再描一次。",
+      "en": "Before that, at page three, he got up and pushed one of the logs under his little brother. He picked up the other one, walked once around the fire, and put it down in front of the old man. \"It's only for now,\" he told him. He wrote the same thing on both logs. \"On loan.\"",
+      "listen": "loan",
+      "next": "a18"
+    },
+    "a18": {
+      "type": "line",
+      "speaker": "sore-uncle",
+      "text": "借到春天嗎？……好，那我坐輕一點。",
+      "en": "Until spring? All right. I'll try to sit on it lightly.",
+      "listen": "lightly",
+      "next": "a19"
+    },
+    "a19": {
+      "type": "narration",
+      "text": "那天晚上，第二十三圈每一個人都有位子坐。阿伯坐得真的很輕，坐一下就站起來看看木頭有沒有壞。弟弟學到第八頁，張開嘴巴，搖一搖下面的牙齒，一顆也沒有鬆。他有一點失望，問哥哥那一頁可不可以明年再教。",
+      "en": "That night, everyone in ring twenty-three has a place to sit. The old man gets up again and again to make sure that his log is all right. On page eight, about teeth, the little brother opens his mouth and tries every one of his own. None of them is loose. \"Can you teach me that page next year?\" he asks.",
+      "listen": "loose",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "第二天早上，你又經過第二十三圈。男孩的媽媽在折毯子，她聽說了昨天的事，把男孩叫過去，拉他的手放在自己的肚子上。她的肚子還平平的，什麼也看不出來。男孩的手一動也不敢動，連呼吸都很小心。",
+      "en": "The next morning, you pass ring twenty-three again. The boy's mother is folding blankets, and she has heard all about last night. She calls her son over and puts his hand on her stomach. You can't see anything there yet. He keeps his hand very still. He hardly dares to breathe.",
+      "listen": "stomach",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "queue-mother",
+      "text": "春天會有一個。……一個，不是兩個。也說不定是妹妹。",
+      "en": "There'll be one in the spring. One, not two. And it might be a little sister, you know.",
+      "listen": "sister",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "男孩想了很久，問那可不可以換。媽媽說不可以。他又問，妹妹會不會放青蛙，媽媽說她自己小時候放過，放了三隻。男孩的眼睛亮了起來。他跑去把冊子拿來，從第一頁開始，看到「弟弟」兩個字就停下來，畫掉，畫得很認真。",
+      "en": "He thinks about this. \"Can we change it?\" he asks. \"No,\" says his mother. \"Do sisters put frogs in shoes?\" \"I did,\" she says. \"Three of them.\" His eyes light up. He runs to get his book. Then he starts at page one, and when he finds the word \"brother,\" he stops and crosses it out.",
+      "listen": "crosses",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "他在旁邊改成「你」。哥哥的東西，你要先問再拿。打雷的時候，你睡右邊。第七頁那一個，他想了一下，留著。改完，他翻到第十頁，把沒有眼睛的小人擦掉一個，在自己旁邊畫了一個新的，頭髮很亂，有眼睛。弟弟趴在他背上看，說這個人好像馬鈴薯。",
+      "en": "He writes \"you\" in its place. When he is done, he turns to the picture on the last page. He rubs out one of the two without eyes. Then he draws a new one, right next to himself. This one has messy hair, and it has eyes. His little brother leans on his back and looks at it for a while. \"He looks like a potato,\" he says.",
+      "listen": "rubs",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "queue-brother",
+      "expr": "smile",
+      "text": "……是我嗎？",
+      "en": "Is it me?",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "男孩說不然是誰。媽媽把毯子折好，叫他們兩個去打水，早點去，早去比較好。弟弟走了幾步，跑回來，把那塊寫著「先借」的木頭翻過來，蓋在地上。他說這樣露水就不會弄溼了，春天那個來的時候，坐起來才會乾。",
+      "en": "\"Who else would it be?\" says the boy. Their mother sends them to get water. \"Go early,\" she says. \"It's better.\" The little one takes a few steps and then runs back. He turns his log upside down, so that it will stay dry. Somebody is going to need it in the spring.",
+      "listen": "upside",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "ending",
+      "endingId": "seats-on-loan",
+      "title": "春天會來一個",
+      "entry": "第二十三圈的男孩替還沒出生的弟弟占了兩個位子，還寫了一本冊子要教他們。已經生出來的那個弟弟，在旁邊的地上坐了三天。後來兩塊木頭都先借人了。春天會來一個，說不定是妹妹，哥哥把冊子上的「弟弟」改成了「你」。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        }
+      ]
+    }
+  }
+}

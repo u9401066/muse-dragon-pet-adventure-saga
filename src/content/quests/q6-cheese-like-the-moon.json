@@ -1,0 +1,573 @@
+{
+  "questId": "q6-cheese-like-the-moon",
+  "title": "起司招牌寫得太好了",
+  "curriculum": [
+    "國 Ac-III-4",
+    "社 Ad-III-1",
+    "國 Bd-III-1"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "book-tower",
+  "giver": "送牛奶的阿嬤",
+  "note": "艾咪替阿嬤的新起司寫招牌，每一句都很美。三天來了十七個客人，十六個來退錢，一個坐在路邊，等它發光。",
+  "needs": [
+    "done:m6-name-by-name"
+  ],
+  "cast": {
+    "milk-granny": "送牛奶的阿嬤",
+    "moon-waiter": "等發光的客人",
+    "amy": "艾咪",
+    "copy-boy": "佩里",
+    "teo": "泰歐",
+    "wood": "伍德",
+    "apprentice": "諾拉"
+  },
+  "solo": true,
+  "beats": [
+    {
+      "object": "cm-granny",
+      "at": "a01",
+      "until": "b01",
+      "objective": "五月十七日早上，北邊的路口有人坐在地上，盯著一塊東西看。去問他在等什麼"
+    },
+    {
+      "object": "cm-granny",
+      "at": "b01",
+      "until": "c01",
+      "objective": "讀三張客訴，找出每個人是被哪一句招牌騙來的"
+    },
+    {
+      "object": "cm-granny",
+      "at": "c01",
+      "until": "d01",
+      "objective": "找幾個人蒙著眼睛試吃，把他們說的話一句一句記下來"
+    },
+    {
+      "object": "cm-granny",
+      "at": "d01",
+      "objective": "五月十八日早上。寫一塊新招牌，念給阿嬤聽"
+    }
+  ],
+  "adds": [
+    {
+      "id": "cm-granny",
+      "kind": "npc",
+      "sprite": "elder",
+      "name": "送牛奶的阿嬤",
+      "at": [
+        12,
+        3
+      ],
+      "when": "before",
+      "talk": [
+        "你也是來退錢的嗎？排後面。……沒有後面？那太好了。"
+      ]
+    },
+    {
+      "id": "cm-sign",
+      "kind": "clue",
+      "sprite": "sign",
+      "name": "起司的新招牌",
+      "at": [
+        12,
+        3
+      ],
+      "when": "after",
+      "talk": [
+        "招牌立在風吹過來的那一邊，讀的人要站在三步以外。阿嬤說，這是替大家的鼻子著想。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "cm-sign",
+      "ending": "dog-moved-out",
+      "talk": [
+        "招牌寫著：「很臭的起司。隔壁的狗昨天搬家了。」旁邊有一行小字：「後來又搬回來了。」",
+        "有一隻黃狗坐在招牌底下，對著起司流口水。牠就是隔壁的狗。"
+      ]
+    },
+    {
+      "object": "cm-sign",
+      "ending": "third-bite",
+      "talk": [
+        "招牌寫著：「起司。很臭。放了三個月。第一口會後悔，第三口不會。」",
+        "底下掛著一個小竹籃，寫著：「後悔的人，可以把剩下的放這裡。」籃子是空的。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "起司和腳丫一樣臭",
+    "kind": "why",
+    "text": "歐洲有一種很有名的臭起司，叫做林堡起司。它聞起來像很久沒有洗的襪子，這可不是隨便比喻，讓它發臭的那一種細菌，人的皮膚上本來就有，腳會臭，牠也有一份功勞。有研究的人發現，有一種瘧蚊喜歡腳臭味，也一樣喜歡林堡起司的味道，後來就有人把起司放進捕蚊子的陷阱裡。這個研究在二〇〇六年得到搞笑諾貝爾獎，這個獎專門送給先讓人笑出來，再讓人想一想的研究。不過，起司的臭是做的人照著方法養出來的，跟放到壞掉不一樣。家裡的東西變了味道，還是要先問大人。",
+    "sketch": [
+      "起司的外皮",
+      "腳趾縫",
+      "飛來的瘧蚊"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Limburger_(cheese)"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "en": "On the morning of May seventeenth, a man is sitting by the north road. He is staring at something round. He has a blanket and a wet umbrella. Was he here all night?",
+      "listen": "blanket",
+      "text": "五月十七日早上，北邊的路口有一個人坐在草地上，面前放著一塊圓圓的東西，用布墊著。他盯著它看，連你走過來都沒有抬頭。他旁邊有一條捲好的毯子，還有一把溼溼的傘，看得出來昨天晚上就在這裡了。",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "moon-waiter",
+      "expr": "gentle",
+      "en": "Shh. It rained last night, so it didn't light up. I'm not angry with it. The stairs at my house are very dark, so I can wait.",
+      "text": "噓。昨天晚上下雨，雲太厚，所以它沒有亮。我不怪它。我家的樓梯很暗，我可以等。",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "en": "What lights up? Can I touch it? Ow! It bit my nose! It didn't move, but it bit my nose!",
+      "text": "什麼東西會亮？我可以摸嗎？……嗚！它咬我的鼻子！它沒有動，可是它咬我的鼻子！",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "en": "The dragon hides under a cart. The cart belongs to the milk lady. It's full of round orange things. In front, there's a beautiful sign in Amy's handwriting.",
+      "listen": "handwriting",
+      "text": "小龍一頭鑽進車子底下，只剩尾巴露在外面。車子是送牛奶的阿嬤的，車上疊著十幾塊一樣的東西，外皮是橘黃色，黏黏的。車子前面立著一塊漂亮的招牌，是艾咪的字，一筆也沒有歪。",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "milk-granny",
+      "en": "I made a new cheese, and seventeen customers came in three days! It was wonderful! Then sixteen of them came back for their money. The last one is right here, and he won't go home.",
+      "text": "我的新起司，三天來了十七個客人，生意好得不得了！……後來有十六個跑回來，叫我把錢還給他們。剩下那一個在這裡，趕也趕不走。",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "問坐在地上的人，他買的是什麼",
+          "next": "a07a"
+        },
+        {
+          "text": "問阿嬤，這塊招牌是怎麼來的",
+          "next": "a07b"
+        }
+      ],
+      "prompt": "招牌上寫著三句話：「皎潔如月，香飄十里，入口如雲。」你從頭念到尾，又從頭念了一遍。你想先問誰？"
+    },
+    "a07a": {
+      "type": "line",
+      "speaker": "moon-waiter",
+      "en": "A moon, of course. The sign says it's as bright as the moon. When it lights up, I'll hang it over my stairs.",
+      "text": "月亮啊。上面寫的，皎潔如月。等它亮了，我就把它掛在樓梯上面。",
+      "next": "a08"
+    },
+    "a07b": {
+      "type": "line",
+      "speaker": "milk-granny",
+      "en": "Amy wrote it for me! I said I had something to sell, and I wanted her best lines. Isn't it pretty? I can't read it, but it makes me happy.",
+      "text": "我請艾咪寫的！我說，要賣東西，給我最好的句子。漂不漂亮？我一個字也看不懂，可是我看了很高興。",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "en": "You read the sign again. It has a moon, a sweet smell and a cloud, but it doesn't say \"cheese.\" Then Amy runs out with a book called Three Hundred Fine Lines.",
+      "text": "你再看一次招牌。月、香、雲，什麼都有，就是找不到「起司」兩個字。這時候艾咪從塔裡跑出來，袖子上全是墨。她聽說有人退錢，臉都白了，手上抱著一本《好句三百》，說她抄了三遍，一個字也沒有錯。",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "amy",
+      "expr": "sad",
+      "en": "Granny only told me she wanted the best lines, so I picked the best three. Nobody told me what she was selling.",
+      "text": "阿嬤只跟我說，要最好的句子。我就挑了最好的三句。……沒有人告訴我，要賣的是什麼。",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "en": "Granny can't read. She thought the sign was pretty, and she put it up. Now she takes three letters out of her pocket. She can't read those, either.",
+      "text": "阿嬤不識字，拿到招牌那天，她只說這塊板子真好看，就掛了出去。上面寫什麼，她到現在才聽見。她從圍裙的口袋裡掏出三張紙，說這是退錢的人留下來的，她看不懂，拿來包起司又覺得不太禮貌。",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "en": "Nora comes over, with glue on her hands. She lays the three letters on the cart, and puts cheese on the corners. The dragon holds the last corner down.",
+      "listen": "corner",
+      "text": "諾拉也過來了，袖子捲得高高的，手上還有膠水。她聽完前面的事，沒有笑，先把三張紙攤在車板上，拿起司一塊一塊壓住紙角。最後少一塊，她看看小龍，小龍把自己的爪子放上去，鼻子轉到另外一邊。",
+      "next": "b01b"
+    },
+    "b01b": {
+      "type": "line",
+      "speaker": "apprentice",
+      "en": "Angry letters are the most useful. Happy people only say they're happy. Angry people tell you what they thought they were buying.",
+      "text": "罵人的信最好用了。喜歡的人只會說喜歡，生氣的人會告訴你，他本來以為買到的是什麼。",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "三張退錢的紙",
+      "text": "【第一張】\n\n我在草原上養羊，羊圈很暗，母羊夜裡會踩到小羊，我一直想找一個不必點火的燈。看到你們的招牌，我很高興，買了一個最大的，掛在羊圈中間。\n\n它不會亮。這個就算了。\n\n可是我有四十隻羊，牠們現在全部睡在外面，沒有一隻肯回去。\n\n請把錢退給我。\n\n【第二張】\n\n我女兒前天結婚。我買了三塊，擺在大廳的三個角落，想讓客人一進門就聞到。\n\n客人一進門就聞到了。\n\n新郎的舅公說，是不是有人的靴子忘了拿走。後來窗戶全部打開，大家坐到院子裡吃，吃到一半下雨了。\n\n請把錢退給我。有兩塊找不到了，算我的。另外，新郎問，剩下的那一塊可不可以留給他。他從剛才就一直站在那個角落，嘴巴一直在動。\n\n【第三張】\n\n我七十九歲，牙齒剩下三顆。招牌上說的東西，我找了好多年，麵包不是，蛋糕也不是，我想，這次總算有一樣東西不必咬了。\n\n我從中午咬到太陽下山。\n\n我跟我的孫子說，雲應該不是這樣的。他說阿公，您旁邊那一碗湯可以泡。我就拿去泡湯。\n\n請把錢退給我。東西跟這封信一起還給你們，不過只剩外面那一層皮。裡面的，我咬著咬著，不小心都吃完了。湯也喝完了。晚上我孫子問我，今天怎麼吃了三碗飯。",
+      "glossary": [
+        {
+          "word": "羊圈",
+          "meaning": "關羊、給羊睡覺的地方"
+        },
+        {
+          "word": "舅公",
+          "meaning": "爸爸或媽媽的舅舅"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q6-cheese-like-the-moon-p01-1",
+          "level": "infer",
+          "prompt": "第二張的客人，是看了招牌上哪一句才買的？",
+          "choices": [
+            "「皎潔如月」，嫁女兒要把大廳照得又白又亮",
+            "「香飄十里」，嫁女兒要大廳很香",
+            "「入口如雲」，想請客人吃軟軟的點心",
+            "三句都有，想讓客人慢慢欣賞書法"
+          ],
+          "answer": 1,
+          "explanation": "信上說「擺在大廳的三個角落，想讓客人一進門就聞到」。要的是香味，結果客人聞到的是「靴子」。"
+        },
+        {
+          "id": "q6-cheese-like-the-moon-p01-2",
+          "level": "infer",
+          "prompt": "三個人都來退錢。信裡有兩個地方，說的卻是起司好吃，是哪兩個？",
+          "choices": [
+            "羊都睡到外面，客人坐到院子裡吃飯",
+            "養羊的人買最大的，嫁女兒的人一次買三塊",
+            "舅公說靴子忘了拿，孫子說可以泡湯",
+            "新郎想留一塊，阿公把裡面都吃完了"
+          ],
+          "answer": 3,
+          "explanation": "「剩下的那一塊可不可以留給他」「裡面的，我咬著咬著，不小心都吃完了」。罵人的信裡，藏著兩個還想吃的人。"
+        },
+        {
+          "id": "q6-cheese-like-the-moon-p01-3",
+          "level": "interpret",
+          "prompt": "要是三個人買以前就知道這是起司，哪一件事最可能不會發生？",
+          "choices": [
+            "有人聞到味道，就想起沒洗的靴子",
+            "有人牙齒很少，咬起來要花很多時間",
+            "有人把它掛在羊圈的正中間，當作燈",
+            "有人把它泡在湯裡，連湯一起，吃得一點不剩"
+          ],
+          "answer": 2,
+          "explanation": "養羊的人要的是「不必點火的燈」，知道是起司就不會掛了。味道和軟硬，知道了也還是一樣。"
+        }
+      ],
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "amy",
+      "expr": "surprised",
+      "en": "None of them bought cheese. One bought a lamp, one bought a nice smell, and one bought a cloud!",
+      "text": "他們買的都不是起司。一個買燈，一個買香味，一個買雲！",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "exposed",
+      "en": "I know what \"ten miles of sweet smell\" means! I went ten miles away, and I can still smell it!",
+      "text": "（車子底下傳出來）我知道香飄十里是什麼意思！我退了十里，它還在飄！",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "en": "So you make it simple. You turn the board over and write, \"Cheese. Tasty.\" Amy wants to add a flower, but she stops herself. Then everybody waits behind a tree.",
+      "text": "那就寫清楚一點，不要有月亮，也不要有雲。你把木板翻到背面，用最大的字寫了四個字：「起司，好吃。」艾咪站在旁邊，手指頭動了好幾次，最後還是忍住了，沒有替你加上一朵花。招牌立起來，大家退到樹後面等。",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "en": "By noon, twenty-one people have walked past. One man stops! Behind the tree, you hold your breath. He shakes a stone out of his shoe, and then he leaves.",
+      "listen": "breath",
+      "text": "一直等到中午，走過去二十一個人。有人看了一眼招牌，有人聞了一下，走得更快。有一個挑扁擔的叔叔停下來，你們在樹後面差一點跳起來。他把鞋子裡的小石頭倒掉，穿好，走了。",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "milk-granny",
+      "en": "The first sign told lies. This one says nothing at all. \"Tasty\"? Everybody who sells food says that.",
+      "text": "剛才那一塊太會騙人，這一塊什麼也沒說。好吃，誰賣東西不說好吃？賣鞋油的也說好吃。",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "en": "Granny cuts a small piece for herself, and she closes her eyes. Nora asks a new question. \"What does it really taste like?\" Granny can't find the words, so she points to her nose, and then to her tummy.",
+      "listen": "tummy",
+      "text": "阿嬤坐在車子後面，自己切了一小塊來吃，吃得瞇起眼睛。諾拉看著她，問了一個今天早上沒有人問過的問題：阿嬤，那它到底吃起來怎麼樣？阿嬤想了半天，找不到一個字，用手比了比鼻子，又比了比肚子。",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "en": "After lunch, you put some stools by the road. People will taste the cheese with their eyes covered. That way, they can't look at the sign, or at each other's faces.",
+      "text": "吃過中餐，你在路口擺了一排板凳。要知道吃起來怎麼樣，就請沒有吃過的人來吃。你讓他們先用布把眼睛蒙起來，才不會看見招牌，也不會看別人的臉說話。阿嬤在切起司以前，把手洗乾淨，先問了一句。",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "milk-granny",
+      "en": "First, tell me. Does milk make anyone sick? A sore tummy counts, and so does itchy skin. This is made from milk, so don't force yourself.",
+      "text": "先說好，誰喝了牛奶會不舒服？肚子痛的，身上會癢的，都算。這個是牛奶做的，不要硬吃。",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "copy-boy",
+      "en": "It gives me a sore tummy. Thank you for asking. Can I do something else? I write very fast.",
+      "text": "我會肚子痛。謝謝您先問。……我可以做別的事嗎？我寫字很快。",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "en": "So Perry writes everything down. \"Don't make it sound nicer,\" you tell him. That's hard for Perry. Theo, Wood, Nora and the dragon sit in a row with their eyes covered.",
+      "text": "佩里就搬了一張小桌子，負責記錄。你跟他說好，大家說什麼就寫什麼，不要改得比較好聽。這對佩里很難，他連蓋子掉在地上都會說對不起。坐在板凳上蒙著眼睛的，有泰歐、伍德、諾拉，還有好不容易從車底出來的小龍。",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "teo",
+      "expr": "surprised",
+      "en": "It stinks! Whose feet are those? Not feet? Then what is it? Give me another piece.",
+      "listen": "stinks",
+      "text": "好臭！誰的腳？……不是腳？那是什麼？……再給我一塊。",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "佩里一個字也沒有改的紀錄",
+      "text": "（五月十七日下午。照他們說的寫。寫的時候有幾句我覺得不太禮貌，對不起。佩里。）\n\n【第一塊】\n\n泰歐：好臭！誰的腳？\n\n伍德：我認為，這個東西已經過世了。\n\n諾拉：我想起書庫那個漏水的角落。……等一下，後面有一點甜。\n\n小龍：我的舌頭跑掉了！誰去幫我追！\n\n（中間休息，大家喝水。泰歐問可不可以拿掉布，看看自己吃的是什麼。諾拉說不可以，看了就會想到腳。）\n\n【第二塊】\n\n泰歐：還是臭。中間軟軟的，像奶油，有一點鹹。\n\n伍德：我不想再吃了。這一塊我只是要確定一下，我是不是真的不想。\n\n諾拉：不要想著它的味道，先咬，再呼吸。這樣就換成堅果的味道了。\n\n小龍：舌頭回來了。它說它要留下來。\n\n【第三塊】\n\n泰歐：有沒有麵包？\n\n伍德：第三塊確定的結果，跟第二塊一樣。請再給我一塊。\n\n諾拉：（舉起一根手指。我問是「等一下」還是「再一塊」，她搖頭，又點頭。）\n\n小龍：還有嗎？\n\n【第四塊】\n\n泰歐：我找到麵包了！\n\n伍德：這是第四塊，我是幫別人確定的。\n\n諾拉：阿嬤，您放了多久？（阿嬤說三個月，每三天用鹽水擦一次，擦的時候要跟它說話。）\n\n小龍：我不要蒙眼睛了，我要看著它吃。\n\n（記完以後，伍德先生經過我的桌子，請我把他那幾行改成「味道尚可」。我說我答應過，不可以改。對不起。）",
+      "glossary": [
+        {
+          "word": "過世",
+          "meaning": "人死掉了，比較客氣的說法"
+        },
+        {
+          "word": "尚可",
+          "meaning": "還可以，不算壞也不算好"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q6-cheese-like-the-moon-p02-1",
+          "level": "retrieve",
+          "prompt": "諾拉找到了什麼吃法，可以讓臭味變少？",
+          "choices": [
+            "先咬下去，再呼吸，會變成堅果的味道",
+            "先呼吸，再咬下去，舌頭就會跑回來",
+            "先用鹽水擦一擦，等三天以後才吃",
+            "先把眼睛睜開看著它，再夾進麵包裡"
+          ],
+          "answer": 0,
+          "explanation": "諾拉說：「先咬，再呼吸。這樣就換成堅果的味道了。」用鹽水擦，是阿嬤做起司的時候才做的。"
+        },
+        {
+          "id": "q6-cheese-like-the-moon-p02-2",
+          "level": "interpret",
+          "prompt": "把四個人的話從第一塊讀到第四塊，有什麼地方是一樣的？",
+          "choices": [
+            "第一塊都很喜歡，愈吃愈覺得難吃",
+            "第一塊都嚇一跳，後來都還想再吃",
+            "每一塊都說很臭，最後都不肯再吃",
+            "每一塊都說很甜，都要配麵包才吃"
+          ],
+          "answer": 1,
+          "explanation": "第一塊有人問「誰的腳」，有人說「已經過世了」。到了第三塊，一個要麵包，一個「請再給我一塊」，一個舉手指要再一塊，一個問「還有嗎」。"
+        },
+        {
+          "id": "q6-cheese-like-the-moon-p02-3",
+          "level": "evaluate",
+          "prompt": "伍德請佩里改成「味道尚可」。要是改了，會少掉什麼？",
+          "choices": [
+            "看不出他是塔裡管帳的，年紀很大",
+            "看不出起司放了三個月，每三天要擦一次鹽水",
+            "看不出他先受不了，後來連吃四塊",
+            "看不出他是蒙著眼睛，還是有偷看"
+          ],
+          "answer": 2,
+          "explanation": "「尚可」很客氣，可是「已經過世了」和「請再給我一塊」放在一起，才讓人想知道，這到底是什麼味道。"
+        }
+      ],
+      "next": "c06"
+    },
+    "c06": {
+      "type": "testify",
+      "speaker": "wood",
+      "prompt": "伍德把布拿下來，整理好扣子，說了四句話。哪幾句跟紀錄對不起來？",
+      "claims": [
+        {
+          "text": "我從頭到尾坐得很直，沒有從板凳上掉下來。"
+        },
+        {
+          "text": "我只吃了三塊，就把布拿下來了。",
+          "evidence": "kid",
+          "reply": "……對，還有第四塊。管帳的人自己數錯，這一句千萬不要寫下來。"
+        },
+        {
+          "text": "後面那幾塊，我都是為了工作，心裡一點也不想吃。",
+          "evidence": "third",
+          "reply": "「請再給我一塊」……我有說「請」，所以很有禮貌。好啦，是我自己想吃。阿嬤，一塊賣多少？"
+        },
+        {
+          "text": "佩里寫字很快，而且他不肯改我那幾行。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "third",
+          "title": "第三塊的紀錄",
+          "quote": "第三塊確定的結果，跟第二塊一樣。請再給我一塊。"
+        },
+        {
+          "id": "kid",
+          "title": "第四塊的紀錄",
+          "quote": "這是第四塊，我是幫別人確定的。"
+        }
+      ],
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "en": "Everybody laughs, even Wood. He buys a small piece, and asks Perry not to write that down. Granny laughs so hard that her apron shakes. \"It stinks. I've always known that,\" she says.",
+      "text": "板凳上的人都笑了，伍德自己也笑，笑完掏出錢袋，買了一小塊，叫佩里不可以寫。佩里很為難地看著你，筆還舉在空中。阿嬤也在笑，笑得圍裙一抖一抖的，她說這個起司很臭，她早就知道了。",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "amy",
+      "expr": "surprised",
+      "en": "You always knew? Then why didn't you tell me?",
+      "text": "您早就知道？那您怎麼沒有跟我說呢？",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "milk-granny",
+      "en": "Nobody asked me. You said it would be beautiful. I thought you couldn't write a word like \"stinky,\" so I didn't say anything.",
+      "text": "沒有人問我啊。妳說要寫得很美，我想，臭這個字一定不能寫，就沒有講。",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "en": "Amy looks through all three hundred fine lines. Not one of them has the word \"stinky.\" Then she picks up Perry's notes. \"These are much more useful,\" she says.",
+      "listen": "notes",
+      "text": "艾咪把《好句三百》打開，從第一頁翻到最後一頁，三百句裡面，沒有一句有「臭」。她把書闔起來，放到車上，拿起佩里的那張紀錄。「這裡面有二十幾句，」她說，「都比我那三句好用。」",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "en": "The next morning, the man is still there. \"There were no clouds last night, but it didn't light up,\" he says. Granny gives him a small piece from her cart. He takes a bite, and looks at his moon.",
+      "listen": "bite",
+      "text": "五月十八日早上，木板刨乾淨了，漆也乾了。坐在草地上的那個人還在，毯子摺得比昨天整齊。他說昨天晚上沒有雲，它還是沒有亮，阿嬤看他餓了一個晚上，從車上切了一小塊新的給他。他咬了一口，看看手上的，又看看布上的那個月亮。",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "moon-waiter",
+      "expr": "excited",
+      "en": "So it's cheese! Why didn't you say so? I love cheese! But now, what about my dark stairs?",
+      "text": "原來是起司！怎麼不早說呢？我最喜歡吃起司了！……可是，那我家的樓梯怎麼辦？",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "en": "Granny offers him his money, but he buys a fresh one to eat. \"The old one got wet, so I'll hang it at the top of my stairs,\" he says. \"I'll hold the rail, and my nose will tell me when I'm there.\"",
+      "listen": "rail",
+      "text": "阿嬤把錢退給他，他不要，又買了一塊。新的拿來吃，淋過雨的那一塊不能吃了，他說他想通了，要掛在樓梯頂的鉤子上。他走樓梯的時候，手扶著欄杆，鼻子聞到了，就知道到了。",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "en": "You read the best lines to Granny, and she picks with her ears. In the end, there are two signs. One is funny. One is honest. \"Which one shall we use?\" she asks.",
+      "listen": "honest",
+      "text": "你把紀錄上的句子圈了又圈，念給阿嬤聽。她用耳朵挑，聽到「像奶油」點一次頭，聽到「已經過世了」拍一下大腿。最後剩下兩塊招牌的寫法，一塊會讓人笑，一塊把話講得老老實實，她問你，要掛哪一塊？",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "「很臭的起司。隔壁的狗昨天搬家了。」",
+          "next": "e01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-cheese-dog"
+            }
+          ]
+        },
+        {
+          "text": "「起司。很臭。放了三個月。第一口會後悔，第三口不會。」",
+          "next": "f01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-cheese-honest"
+            }
+          ]
+        }
+      ],
+      "prompt": "兩塊招牌都有寫「起司」，也都有寫「很臭」。艾咪已經把筆洗好了。你說："
+    },
+    "e01": {
+      "type": "narration",
+      "en": "Amy starts laughing when she writes \"dog,\" so the word looks a little shaky. The first person reads it, and looks for the dog under the cart. He bumps noses with the dragon.",
+      "text": "艾咪寫到「狗」字，自己先笑出來，筆畫抖了一下，尾巴翹得老高，她說這樣剛好，不用改。招牌一立起來，第一個經過的人念到一半，彎下腰，往車子底下找狗，跟小龍的鼻子撞在一起。",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "隔壁的狗沒有搬家",
+      "text": "到了中午，路口擠了三十幾個人，沒有一個是來買起司的。\n\n他們來看狗。\n\n「狗呢？」一個抱孩子的媽媽問。\n\n「搬家了。」阿嬤說，「上面寫的。」\n\n「搬到哪裡？」\n\n阿嬤沒有想過這個，轉頭看你。你也沒有想過。泰歐說搬到河的對面，艾咪說搬到親戚家，兩個人說得一樣快。大家笑成一團，笑的時候要吸氣，一吸氣，全部的人往後退了三步。\n\n「真的很臭！」有人喊，喊得好高興。\n\n「聽說第三口就不臭了。」坐在草地上的那個人說。他現在是老客人了，腿上放著兩塊，看起來很有學問。\n\n於是有人想知道第三口是怎麼一回事。阿嬤切得很小，一枚銅幣三小塊，剛好三口。先問過誰不能喝牛奶，才遞過去。那天下午，路口都是同一種聲音，先是「唉唷」，再來是「咦」，最後是「還有嗎」。\n\n快收攤的時候，住在路口隔壁的叔叔來了，臉很紅。\n\n「誰說我的狗搬家了？」他說，「剛才有六個人來安慰我！」\n\n他的後面跟著一隻黃狗，毛很亮，精神很好。阿嬤趕快說對不起，說那是招牌上開玩笑的話。叔叔還要再說什麼，那隻狗已經坐到車子前面，坐得直直的，看著起司，口水滴在自己的腳上。\n\n叔叔看看狗，看看招牌。\n\n「牠從昨天就一直想往這邊跑。」他說，「我還以為牠在怕什麼。」\n\n艾咪問，那招牌要不要改？叔叔想了一下，說不用改，叫她在旁邊再加一行小字。她蹲下去寫：「後來又搬回來了。」\n\n小龍從車子底下爬出來，跟狗坐在一起，也坐得直直的，也看著起司。\n\n「我是隔壁的龍。」牠跟客人說，「我還沒有搬。」",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "ending",
+      "endingId": "dog-moved-out",
+      "title": "隔壁的狗又搬回來了",
+      "entry": "艾咪抄了最美的三句，客人以為買的是月亮。我們請人蒙眼睛試吃，才知道臭要寫出來。招牌寫隔壁的狗搬家了，看熱鬧的人一直來。狗也來了，坐在招牌底下，一步也不肯走。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 15
+        }
+      ]
+    },
+    "f01": {
+      "type": "narration",
+      "en": "Amy writes every word, with no flowers. \"You'll be sorry after the first bite,\" it says. \"But not after the third.\" Theo hangs up a small board beside it. \"How stinky is it today?\"",
+      "text": "艾咪一個字一個字寫，沒有加花。寫到「後悔」，她問阿嬤，真的要嗎？阿嬤說真的要，不想後悔的人就不要買，這樣他高興，她也不用退錢。泰歐做了一塊小木板，掛在旁邊，上面寫著：「今天有多臭」。",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "今天三顆豆子",
+      "text": "第一個早上，來了四個客人。\n\n第一個站在三步以外，把招牌讀完，說：「放了三個月？難怪。」他走了。走到轉彎的地方，又走回來。\n\n「第一口真的會後悔嗎？」\n\n「會。」阿嬤說。\n\n「那為什麼要吃？」\n\n「為了第三口。」\n\n他買了一小塊，站在路邊吃。第一口，他看了阿嬤一眼。第二口，他看著地上。第三口吃完，他把手上的屑屑拍乾淨，買了四塊，說要帶回去給他哥哥，不過第一口的事，他先不說。\n\n泰歐的小木板底下，釘著五個小杯子，旁邊一罐豆子。吃過的人投一顆，投在第一杯是有一點臭，投在第五杯是臭到要換衣服。那天收攤的時候，第三杯最多，阿嬤就在木板上畫了三顆豆子。\n\n「所以今天是三顆。」艾咪說，「明天呢？」\n\n「明天會再臭一點。天氣熱，它長得快。」\n\n「那要一直改啊。」\n\n「牛奶每天也不一樣，」阿嬤說，「我每天早上都要先嚐一口。你們寫字的，一寫下去就不改了，我一直覺得很奇怪。」\n\n艾咪看著那塊小木板，粉筆寫的，用袖子一擦就沒有了。她把粉筆拿起來，又放下去，放在阿嬤拿得到的地方。\n\n豆子不用認字，也不用請人寫。隔天早上你經過路口，木板上已經畫好了，四顆，有一顆畫得特別大，是阿嬤自己畫的。\n\n坐在草地上的那個人投了第五杯，是杯子裡唯一的一顆。\n\n「我不是說它不好。」他解釋，「我家的樓梯很高，要夠臭才聞得到。」",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "ending",
+      "endingId": "third-bite",
+      "title": "第一口後悔，第三口不會",
+      "entry": "招牌本來寫得太美，有人把起司掛在羊圈裡當燈。阿嬤早就知道它臭，只是沒有人問她。我們改寫成很臭，第一口會後悔，第三口不會，客人來得不多，每一個都買好幾塊。旁邊多了一塊木板，用豆子說今天有多臭。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 15
+        }
+      ]
+    }
+  }
+}

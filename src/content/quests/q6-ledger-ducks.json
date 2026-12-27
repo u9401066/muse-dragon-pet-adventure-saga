@@ -1,0 +1,497 @@
+{
+  "questId": "q6-ledger-ducks",
+  "title": "帳本邊邊的鴨子",
+  "curriculum": [
+    "數 D-6-1",
+    "自 INd-III-7",
+    "國 Bc-III-4"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "scale-tower",
+  "giver": "林妮",
+  "note": "林妮抄帳抄到半夜。帳本的邊邊有鴨子，有的日子一隻，有的日子三隻。抄書要一筆不漏，那鴨子要不要抄？",
+  "needs": [
+    "done:m6-own-walls"
+  ],
+  "cast": {
+    "apprentice": "林妮",
+    "joanna": "喬安",
+    "las": "拉斯",
+    "loose-page": "飛走的說明頁"
+  },
+  "beats": [
+    {
+      "object": "old-books",
+      "room": "account-room",
+      "at": "a01",
+      "until": "b01",
+      "objective": "九月二十二日夜裡，林妮在帳房抄十年的帳。她的臉色很嚴肅，去看看"
+    },
+    {
+      "object": "floor-lamp",
+      "room": "tower-floor",
+      "at": "b01",
+      "until": "c01",
+      "objective": "有一頁紙在塔底飛來飛去。下去看看是哪一本掉的"
+    },
+    {
+      "object": "old-books",
+      "room": "account-room",
+      "at": "c01",
+      "until": "d01",
+      "objective": "把說明頁帶回帳房，重新數一次十年的十月"
+    },
+    {
+      "object": "outer-wall",
+      "at": "d01",
+      "objective": "過了幾天，早上下起小雨。外牆那邊有人拿著炭筆，去看看"
+    }
+  ],
+  "adds": [],
+  "changes": [
+    {
+      "object": "old-books",
+      "talk": [
+        "每一本十月的帳，邊邊都有鴨子。最左邊那一格多夾了一張新的紙，寫著怎麼看鴨子，最後一行是：「我本來以為是晚餐。」"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "鴨子為什麼不會溼",
+    "kind": "wild",
+    "text": "下雨天，鴨子在水裡游，上了岸抖一抖，身上又乾乾的。牠的羽毛有很細的分枝，分枝上又有小鉤子，一根勾住一根，排得很密，水不容易鑽進去。鴨子的尾巴附近還有一個地方會出油，牠常常用嘴巴沾一點，再一根一根抹到羽毛上，順便把鬆開的小鉤子重新勾好。所以你看見鴨子低頭一直啄自己，大多是在整理雨衣。下次去有池塘的公園，可以遠遠地看牠整理多久。不要餵牠麵包，也不要伸手去摸。",
+    "sketch": [
+      "羽毛的小鉤子",
+      "尾巴附近的油",
+      "抖一抖"
+    ],
+    "sources": [
+      "https://www.kqed.org/science/1968261/what-actually-makes-water-roll-off-a-ducks-back",
+      "https://pubmed.ncbi.nlm.nih.gov/20437221/"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "九月二十二日夜裡，外牆上的炭字還是新的，廣場的火堆一個一個暗下去。帳房的燈亮著，林妮趴在桌上抄衡塔十年的帳。她聽見你上樓，沒有打招呼，直接拉住你的袖子，把你拉到帳本前面，臉色非常嚴肅。",
+      "en": "It is late at night on September twenty-second. Linnie is in the office, copying ten years of account books. When she hears you on the stairs, she does not even say hello. She takes your sleeve and pulls you over to the desk. Her face is very serious.",
+      "listen": "serious",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "我要問你一件很重要的事。……鴨子要不要抄？",
+      "en": "I must ask you something very important. Should I copy the ducks?",
+      "listen": "ducks",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "帳本的邊邊真的有鴨子。小小的，用墨水畫的，圓圓的頭，扁扁的嘴。有的日子一隻，有的日子兩隻，有的日子三隻，有一天的三隻還疊在一起，最上面那一隻張著嘴巴，看起來很開心。大部分的日子沒有鴨子。",
+      "en": "There really are ducks along the edge of the page. They are small and round, with flat beaks, and someone drew them in ink. Some days have one duck, some have two, and some have three. On one day, all three are standing on top of each other. Most days have none.",
+      "listen": "beaks",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "老師說，抄書要一筆不漏。我不知道這算不算一筆，就先抄了，抄到六十三隻。你看，後面這幾隻是不是比較像？",
+      "en": "My teacher says we must never leave out a single line. I didn't know if a duck counts as a line, so I copied them. I've done sixty-three. The last few look better, don't they?",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "她把自己的抄本翻給你看。前面幾隻像鞋子，後來像會走路的鞋子，最後那幾隻真的是鴨子，還有睫毛。小龍說第四十隻最有精神。喬安坐在牆角補襪子，抬頭看了你們一眼，問，你們在找什麼？林妮說，沒有關係，我們快要查出來了。",
+      "en": "She shows you her copy. The first ducks look like shoes. Later, they look like shoes that can walk. The last ones are real ducks, and they even have eyelashes. Joanna is mending socks in the corner. \"What are you looking for?\" she asks. \"It's all right,\" says Linnie. \"We've almost solved it.\"",
+      "listen": "solved",
+      "next": "a05x"
+    },
+    "a05x": {
+      "type": "narration",
+      "text": "林妮壓低聲音跟你說，喬安婆婆年紀大了，又忙了一天，不要拿這種小事去吵她。她在書塔學過，查書要自己查，查得到的才算本事。小龍也壓低聲音，說牠覺得喬安婆婆的眉毛剛剛動了一下。林妮說，那是燈在晃。",
+      "en": "\"She's had a long day,\" whispers Linnie. \"We shouldn't trouble her with this. In the book tower, we learn to find our own answers.\" \"I think her eyebrow just moved,\" whispers the dragon. \"That was only the light,\" says Linnie.",
+      "listen": "eyebrow",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "其實什麼也沒有查出來。林妮先猜是別人送來的鴨子，收一隻，畫一隻。小龍說，三隻一定是大餐。你把燈往旁邊移一點，離紙遠遠的，請林妮翻到鴨子最多的那個月，把那一頁從頭念一次，連沒有鴨子的日子也念。",
+      "en": "You have solved nothing. Linnie thinks that somebody gave the tower a duck each time. The dragon is sure that three ducks mean a big dinner. You move the lamp away from the paper. Then you ask her to read one page out loud, even the days without any ducks.",
+      "listen": "without",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "四百二十三年十月的一頁",
+      "text": "（前面是帳，喬安的字。括號裡是林妮寫的，說邊邊畫了什麼。）\n\n初一。糧車八輛，都到。晒麥子。（沒有鴨子。）\n初三。糧車七輛。門口鋪稻草，怕滑倒。（一隻。）\n初五。糧車八輛。晒麥子，晒棉被，晒大人的簿子。大人站在旁邊看著簿子，怕風翻頁。（沒有鴨子。）\n初八。糧車六輛。借油布三件。第四輛的車輪陷住，八個人推，一個人掉了鞋子，沒有找到。（兩隻，都看左邊。）\n初九。糧車沒有來。最下面一層的袋子，全部搬高一層。門檻疊沙包。水缸不用挑就滿了。晚餐蘿蔔湯，沒有別的，因為沒有人要出去買。（三隻，疊在一起，最上面那一隻在笑。）\n初十。糧車沒有來。喬安的鞋子放在火邊烤，烤焦了。車夫三個人留下來過夜，打呼。（三隻，都在笑。）\n十二。糧車九輛。晒麥子，晒全部的鞋子。初八掉的那一隻找到了，裡面住著一隻青蛙。（沒有鴨子。）\n十五。糧車八輛。早上收一次衣服，中午晒回去，下午又收一次。（兩隻，一隻看左邊，一隻看右邊。）\n十八。糧車八輛。白樺送來肥鴨一隻，燉湯，全部的人都喝到了。大人喝兩碗。晒麥子。（沒有鴨子。）\n二十。糧車七輛。大人的簿子又拿出去，趕快收進來，邊邊皺了。（一隻。）\n二十三。糧車九輛。有人把鴨子畫到桌子上，喬安罵人，罵完去晒襪子。（沒有鴨子，有擦過的痕跡。）\n二十八。糧車八輛。大人問，這個月車子為什麼少來那麼多趟，喬安把這一頁拿給他看。他說，上面那隻在笑。（沒有鴨子。）",
+      "questions": [
+        {
+          "id": "q6-ledger-ducks-p01-1",
+          "level": "infer",
+          "prompt": "哪一天最能證明「畫鴨子」跟「吃鴨子」沒有關係？",
+          "choices": [
+            "初九，那天晚餐只喝蘿蔔湯",
+            "初一，那天糧車八輛都到了",
+            "十八，真的吃了鴨子，卻沒有畫",
+            "二十三，那天有人把鴨子畫到桌子上"
+          ],
+          "answer": 2,
+          "explanation": "初九畫了三隻，晚餐只有蘿蔔湯；十八日真的燉了鴨子，旁邊卻一隻也沒有畫。兩天合起來，正好跟「大餐」相反，十八那天尤其清楚。"
+        },
+        {
+          "id": "q6-ledger-ducks-p01-2",
+          "level": "infer",
+          "prompt": "有「晒麥子」的日子，邊邊都畫了什麼？",
+          "choices": [
+            "都畫一隻",
+            "都沒有畫鴨子",
+            "都畫兩隻，看左邊",
+            "有的畫三隻，有的沒有畫"
+          ],
+          "answer": 1,
+          "explanation": "初一、初五、十二、十八都寫了晒麥子，旁邊都是「沒有鴨子」。晒得到太陽的日子，鴨子就不出來。"
+        },
+        {
+          "id": "q6-ledger-ducks-p01-3",
+          "level": "infer",
+          "prompt": "鴨子變多，帳上其他的字會跟著怎麼變？",
+          "choices": [
+            "糧車變少，搬袋子、借油布的事變多",
+            "糧車越來越多，吃飯的人越來越多",
+            "晒的東西越來越多，收的衣服越來越少",
+            "喬安寫的字越來越少，畫越來越大"
+          ],
+          "answer": 0,
+          "explanation": "一隻，糧車七輛；兩隻，六輛，還陷住了；三隻，糧車沒有來，袋子搬高，門口疊沙包。把這些排在一起，就猜得出鴨子在說什麼。"
+        }
+      ],
+      "next": "a07"
+    },
+    "a07": {
+      "type": "testify",
+      "speaker": "apprentice",
+      "prompt": "林妮把她本來的想法再說一次。哪幾句站不住？拿出那一頁的話。",
+      "claims": [
+        {
+          "text": "鴨子是喬安記帳以後，有人另外畫上去的。"
+        },
+        {
+          "text": "三隻疊在一起，就是那天晚上吃大餐。",
+          "evidence": "soup",
+          "reply": "……蘿蔔湯，沒有別的。這算大餐嗎？"
+        },
+        {
+          "text": "要是有人送鴨子來，旁邊就會畫一隻。",
+          "evidence": "gift",
+          "reply": "送了。真的送了一隻，還燉了。可是旁邊什麼也沒有。"
+        },
+        {
+          "text": "那鴨子跟糧車，一點關係也沒有。",
+          "evidence": "cart",
+          "reply": "三隻的那天，車子一輛也來不了。為什麼來不了？"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "soup",
+          "title": "初九寫的",
+          "quote": "晚餐蘿蔔湯，沒有別的"
+        },
+        {
+          "id": "gift",
+          "title": "十八寫的",
+          "quote": "白樺送來肥鴨一隻，燉湯"
+        },
+        {
+          "id": "frog",
+          "title": "十二寫的",
+          "quote": "裡面住著一隻青蛙"
+        },
+        {
+          "id": "cart",
+          "title": "初九第一句",
+          "quote": "糧車沒有來。最下面一層的袋子，全部搬高一層。"
+        }
+      ],
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "路上有水，車子過不來。東西會溼，要搬高。人不想出門，只有一種東西會很高興……",
+      "en": "The road is full of water, so the carts can't come. Everything gets wet, and nobody wants to go out. Only one kind of animal would be happy about that.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "你們三個一起轉頭，看著那隻張嘴笑的鴨子。是雨。一隻是小雨，兩隻是大雨，三隻是大到連鴨子都開心。林妮把筆一丟，抱住小龍的脖子，抱完才想起來自己手上都是墨。喬安又抬起頭，問，你們到底在找什麼？林妮說，不用不用，我們自己可以。",
+      "en": "You all look at the laughing duck. It's rain! One duck is light rain, two ducks are heavy rain, and three ducks mean so much rain that even the ducks are happy. \"What are you looking for?\" asks Joanna again. \"No, no,\" says Linnie. \"We can do it by ourselves.\"",
+      "listen": "heavy",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "林妮拉來一張新的紙，要把十年的十月全部數完。拉斯端著湯上來，聽見了，也拿一張凳子坐下。他說他跟林妮都要走遠路回家，大路封著，糧車繞的是小路，一下大雨就陷住。要是知道哪幾天比較不會下雨，就好了。",
+      "en": "Linnie takes a clean sheet of paper. She wants to count every October for the last ten years. Las comes up with some soup and sits down to help. \"She and I both have a long way to go home,\" he says. \"The small roads turn to mud. I'd love to know which days are the dry ones.\"",
+      "listen": "mud",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "十年的十月，一共三百一十天。你念，拉斯放豆子，林妮記，小龍負責說「鴨」。數完了，沒有鴨子的一百八十六天，一隻的五十六天，兩隻的三十七天，三隻的三十一天。加起來三百一十，一天也沒有漏。林妮正要寫下來，拉斯把其中一顆豆子又拿起來看。",
+      "en": "Ten Octobers make three hundred and ten days. You read, Las puts down beans, and Linnie writes. The dragon says \"duck.\" No ducks, one hundred eighty-six. One duck, fifty-six. Two ducks, thirty-seven. Three ducks, thirty-one. It all adds up! But Las picks up one of the beans again.",
+      "listen": "beans",
+      "next": "a11x"
+    },
+    "a11x": {
+      "type": "narration",
+      "text": "中間也數錯過一次。小龍說「鴨」說得太順，沒有鴨子的那天也說了。拉斯多放了兩顆豆子，發現的時候已經數到第四年，林妮一句話也沒有說，把豆子全部倒回袋子裡，從第一年重來。第二次，每數完一年就先停下來，加一次三十一。",
+      "en": "You make one mistake on the way. The dragon likes saying \"duck\" so much that he says it on dry days, too. You find out in the fourth year. Linnie pours all the beans back into the bag and starts again. This time, you stop after every October to check that there are thirty-one.",
+      "listen": "mistake",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "las",
+      "text": "這兩隻，臉怎麼不一樣？一隻看這邊，一隻看那邊。你們吵架的時候才這樣坐。",
+      "en": "Why are these two looking different ways? One faces left, and the other faces right. People only sit like that when they've had a fight.",
+      "listen": "faces",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "大家又把頭湊過去。真的，兩隻鴨子的日子，有的一起看左邊，有的背對背。這個帳上沒有寫。林妮翻到第一本的最前面，那裡有兩個線孔，斷了一截棉線，斷口還是新的。本來有一頁釘在這裡，現在沒有了。樓下的塔底，剛好傳來嘩啦啦的聲音。",
+      "en": "You all bend over the page. It is true. On some days both ducks look left, but on others they sit back to back. The book does not explain it. Linnie turns to the very front. There are two small holes and a bit of broken thread. A page used to be here. Then something flutters loudly downstairs.",
+      "listen": "thread",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "塔底很暗。喬安提著燈走在前面，叫你們不要跑，樓梯窄，紙又怕火，她把燈掛在牆上的鉤子，離麥袋遠遠的。一張舊紙在麻袋中間飛來飛去，撞到大秤，又撞到牆，每撞一下就喊一個數目，喊得很慌張。",
+      "en": "It is dark in the tower. Joanna goes first with the lamp and hangs it on a hook, far away from the sacks and the paper. An old page is flying around in there. It hits the big scale, and then the wall. Each time, it shouts out a number, and it sounds quite lost.",
+      "listen": "hook",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "loose-page",
+      "text": "我是第三頁！不對，第三十頁！……我前面有誰？我後面有誰？沒有人記得我是講什麼的！",
+      "en": "I'm page three! No, I'm page thirty! Who comes before me? Who comes after me? Nobody remembers what I'm about!",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "紙的一角畫著一隻鴨子，讓墨線勒得只剩一個嘴巴。林妮往前走了一步，又退回來。她小聲跟你說，她在書塔看過很多掉下來的紙，都是先放進箱子，等有空再查是哪一本的。那個箱子已經滿了，她從來沒有想過它們會這麼急。",
+      "en": "There is a duck in one corner, but the ink lines have covered all of it except the beak. \"In the book tower, we put loose pages into a box,\" whispers Linnie. \"We say that we'll look at them later. The box is full. I never thought they might be so worried.\"",
+      "listen": "loose",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "你想起外牆上那些畫掉又重寫的數目。寫字的人都不在旁邊的時候，一張紙要怎麼跟人家說，我不是晚餐？你把心石拿出來，請林妮站在你旁邊，跟你一起看著它。小龍把翅膀張開，擋在燈前面，免得它撞上去。",
+      "en": "If nobody is there to explain, how can one page tell people that it is not about dinner? You take out your heart stone and ask Linnie to stand next to you. The dragon opens his wings in front of the lamp, so that the page can't fly into it.",
+      "listen": "wings",
+      "next": "b1"
+    },
+    "b1": {
+      "type": "battle",
+      "foe": "loose-page",
+      "tune": {
+        "level": 5
+      },
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "「此頁歸書，永不離鏈。」念完，紙輕輕落下來，落在林妮的手上，抖了兩下，攤平。它問，現在是幾月。林妮說九月。它鬆了一口氣說，還好，還來得及，十月以前，請把我放在最前面，不要放箱子。林妮點頭，點得很用力。",
+      "en": "Its true name comes back, and the page floats down into Linnie's hands. \"What month is it?\" it asks. \"September,\" she says. \"Oh, good. Then I'm not too late. Please put me at the very front before October. And not in a box.\" Linnie nods as hard as she can.",
+      "listen": "floats",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "你們把它帶回帳房，鋪在桌子中間。紙上畫的比寫的多，鴨子畫得歪歪扭扭，旁邊的字卻端端正正，一看就知道是兩個人做的。你看看那個字，覺得好眼熟。你慢慢轉過頭，看著牆角。喬安已經坐回去，在補那一隻襪子。",
+      "en": "You put the page on the desk. There are more pictures than words. The ducks are shaky, but the writing next to them is very neat, so two people must have made this. You know that writing. Slowly, you turn around and look at the corner, where Joanna has sat down again to mend the same sock.",
+      "listen": "neat",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "怎麼看鴨子",
+      "text": "【說明，放在最前面】\n\n（一隻鴨子）地上溼了。衣服要收。\n（兩隻，一起看左邊）下大了。出門要油布。\n（三隻，疊起來）路上都是水，車子不要來。鴨子很高興。\n（兩隻，背對背）早上下一點點，停了，下午又下一點點。左邊那隻是早上，右邊那隻是下午。這種算小雨，不要跟下大的弄錯。\n（沒有鴨子）沒有雨。沒有畫，是真的沒有下，不是忘記。忘記的那天，我會畫一顆蛋。（四二一年三月有兩顆蛋，那兩天他發燒。）\n\n【下面是喬安的字】\n\n畫的人叫阿德，十一歲，來幫忙燒水。我請他每天記天氣，他說好。過了三天我去看，邊邊都是鴨子，我還以為是老鼠踩過去的。我問他怎麼不寫字，他說他不會寫。我說你怎麼不早講，他說，您又沒有問。\n我本來要叫他擦掉。後來有一天晚上，大人問我上個月有幾天車子上不來。我把帳本拿起來，隔著桌子，一眼就數出來了，連燈都不用拿近。大人說，請他繼續畫。\n我就教他畫小一點，不要畫到數目上面。\n字我也教了。他學得慢，手拿水桶拿慣了，一枝筆捏斷過三次。先學會寫「阿德」，再學會寫「鴨」。鴨很難寫，他寫了一個冬天。\n他在這裡燒了十幾年的水。後來去長坡賣熱水跟茶，招牌上沒有字，畫一隻鴨子。大家都找得到。下雨的時候，他就多掛一隻。\n\n【最下面，字很大，歪歪的】\n\n阿德　鴨",
+      "questions": [
+        {
+          "id": "q6-ledger-ducks-p02-1",
+          "level": "infer",
+          "prompt": "剛才數的「兩隻」三十七天，有六天是背對背。要怎麼改才對？",
+          "choices": [
+            "把六天全部丟掉，因為看不懂",
+            "把六天加到「沒有鴨子」那一格，因為後來停了",
+            "把六天加到「三隻」，因為早上下午都下了",
+            "把六天從大雨移到小雨，五十六加六是六十二"
+          ],
+          "answer": 3,
+          "explanation": "說明頁寫「背對背……這種算小雨，不要跟下大的弄錯」。所以大雨是 37 − 6＝31 天，小雨是 56＋6＝62 天，加起來還是 310。"
+        },
+        {
+          "id": "q6-ledger-ducks-p02-2",
+          "level": "infer",
+          "prompt": "為什麼要特別說明「忘記的那天，我會畫一顆蛋」？",
+          "choices": [
+            "這樣才分得出沒有下雨，還是沒有記",
+            "因為喬安早餐喜歡吃蛋，要記得買",
+            "因為蛋比鴨子好畫，畫起來快",
+            "因為鴨子生了蛋，那天就不會下雨"
+          ],
+          "answer": 0,
+          "explanation": "空白有兩種意思，沒有下雨，或是忘了記。不分清楚，後面數的人就會弄錯。他不會寫字，可是他想到了這一點。"
+        },
+        {
+          "id": "q6-ledger-ducks-p02-3",
+          "level": "interpret",
+          "prompt": "喬安本來要叫他擦掉，後來為什麼改變主意？",
+          "choices": [
+            "她覺得鴨子很可愛，想請他多畫一點",
+            "她怕阿德不高興，跑去別的地方燒水",
+            "她發現用畫的，一眼就看得清楚",
+            "葛蘭先說好看，她不敢反對"
+          ],
+          "answer": 2,
+          "explanation": "她寫「隔著桌子，一眼就數出來了，連燈都不用拿近」。畫得好的記號，有時候比一行一行的字還快。"
+        }
+      ],
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "joanna",
+      "text": "我問過兩次了。你們都說不用。",
+      "en": "I asked you twice. You both said you didn't need any help.",
+      "listen": "twice",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "林妮的臉埋進抄本裡，埋在第四十幾隻鴨子上。拉斯笑得湯都灑了，趕快拿袖子去擋，沒有灑到帳本。你們重新改好數目，要畫成一個圓，讓人家一眼就看得懂。林妮拿碗蓋著描了一圈，把三百一十天當成一整個圓。",
+      "en": "Linnie hides her face in her book, right on top of the ducks. Las laughs so hard that he spills his soup, but none of it gets on the paper. Then you fix the numbers. \"Let's draw a circle,\" says Linnie, \"so that people can see it all at once.\" She draws around a bowl.",
+      "listen": "circle",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "choice",
+      "prompt": "整個圓是三百一十天。大雨和大得淹路的日子，三十一天加三十一天，要塗多大一塊？",
+      "options": [
+        {
+          "text": "五分之一，跟小雨那一塊一樣大",
+          "next": "c05"
+        },
+        {
+          "text": "十分之一，跟大雨那一塊一樣大",
+          "next": "c05x"
+        },
+        {
+          "text": "三分之一，因為鴨子最多有三隻",
+          "next": "c05x"
+        }
+      ]
+    },
+    "c05x": {
+      "type": "narration",
+      "text": "林妮把圓紙對摺，再摺成十等分，攤開給你看。三百一十天分成十份，一份三十一天。大雨佔一份，淹路的日子也佔一份，兩份塗在一起，十份裡面有兩份，就是五分之一。小雨六十二天，也是兩份。",
+      "en": "Linnie divides the circle into ten parts. Three hundred ten days make ten parts of thirty-one. Heavy rain is one part, and flood days are one part. Together they are two parts out of ten, or one fifth. Light rain is sixty-two days, so that is one fifth, too.",
+      "listen": "fifth",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "沒有雨的佔六份，小雨兩份，大雨加淹路的，兩份。拉斯抓抓頭，說，看起來好天氣很多嘛，那哪一天走都一樣。林妮搖頭，把豆子分成兩堆。十月頭十天一堆，十年就是一百天，大雨和淹路的合起來八天。十一日以後一堆，兩百一十天，合起來五十四天。",
+      "en": "Dry days are six parts, light rain is two, and the really wet days are two. \"So most days are fine,\" says Las. \"We can go any time.\" Linnie shakes her head and makes two groups. In the first ten days of October, there were eight very wet days out of one hundred. After that, there were fifty-four out of two hundred and ten.",
+      "next": "c05y"
+    },
+    "c05y": {
+      "type": "narration",
+      "text": "拉斯看看這一堆，又看看圓，問那怎麼剛才沒有看出來。林妮說，因為圓把十年的十月全部放在一起看，前面和後面混成一碗了。她用筆在圓的旁邊又畫了兩個小的，一個塗了細細的一條，另一個差不多塗掉四分之一。",
+      "en": "\"Why couldn't I see that in the circle?\" asks Las. \"Because it puts the whole month into one bowl,\" says Linnie. So she draws two smaller circles. In the first one she colors a very thin piece. In the second one she colors about a quarter.",
+      "listen": "quarter",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "order",
+      "prompt": "林妮要跟拉斯說明哪幾天出發比較好。照順序排好",
+      "items": [
+        "先看前十天，一百天裡車子難走的有八天，百分之八",
+        "再看後面那一堆，兩百一十天裡有五十四天，大約四分之一",
+        "所以十月十日以前上路，碰到大雨的機會比較小",
+        "還是要帶油布，機會小，不等於不會下"
+      ],
+      "hint": "「難走」是大雨加上淹路。兩堆的天數不一樣多，不能直接比",
+      "explanation": "五十四天比八天多，可是那一堆的日子本來就比較長，要先各自除以自己的天數，才能放在一起比。算完只知道機會，天空不會照著表下雨。",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "las",
+      "text": "那就十日以前走。……我回去也叫我們船上的人畫。我們有一個小弟，字寫得比浪還歪，鴨子他一定會。",
+      "en": "Then we'll leave before the tenth. I'll ask the boys on my ship to draw them, too. One of them writes worse than the waves, but I bet he can draw a duck.",
+      "listen": "waves",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "說明頁用新的棉線釘回第一本的最前面，喬安打了兩個結，又多打一個。林妮翻開自己的抄本，把前面那幾隻像鞋子的鴨子看了一遍，沒有擦掉。她在最後面加了一頁，寫怎麼看鴨子，寫誰畫的，寫完想了想，又添上一行。",
+      "en": "Joanna sews the page back into the front of the first book with new thread. Linnie looks at her own copy, with all the ducks that look like shoes. She does not take them out. She adds one more page to explain what they mean and who drew them. Then she thinks for a moment and writes one last line.",
+      "listen": "sews",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "「我本來以為是晚餐。」……這一行也要抄。老師說，一筆不漏。",
+      "en": "\"At first I thought they were dinner.\" I have to put that in, too. My teacher says we must never leave anything out.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "過了幾天，有一天早上天空灰灰的，飄了一點點雨，一頓早餐的時間就停了。外牆那邊圍著幾個人。湯瑪寫的數目旁邊，本來空著一塊沒有用的石頭，現在多了一隻鴨子。林妮拿著炭筆站在前面，鼻子上又黑了一塊。",
+      "en": "A few days later, the morning is gray. There is a little rain, and it stops before breakfast is over. Some people are standing by the outer wall. Next to the numbers there is an empty stone, and on it there is one small duck. Linnie is there with a piece of charcoal and a black spot on her nose.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "有人問那是什麼，數帽子的小女孩馬上說，是下雨啦，一隻是下一點點。她也只比那個人早知道一會兒。下午又飄了一陣，大家推來推去，叫喬安去畫第二隻，要背對背的。喬安說她只會寫字，後來還是去了，畫得很用力。",
+      "en": "\"What's that?\" asks a man. \"It means rain, of course!\" says the little girl. \"One duck is just a little.\" She only learned that herself a moment ago. In the afternoon it rains a bit more. Everyone wants Joanna to draw the second duck, back to back with the first. \"I only know how to write,\" she says, but she tries.",
+      "listen": "second",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "蘿蔔。……一顆很高興的蘿蔔！",
+      "en": "That's a radish. A very happy radish!",
+      "listen": "happy",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "喬安退後兩步看，說，明明有嘴巴。大家都說有有有，那是嘴巴。葛蘭從塔裡走出來，看見牆上多了兩個東西，把手背在後面，站了很久。你以為他要說牆是寫數目的。他拿起炭筆，在蘿蔔底下添了兩隻腳，端端正正，一樣長。",
+      "en": "Joanna steps back. \"It has a beak!\" she says. Everyone agrees that it does. Then Glenn comes out and looks at the wall for a long time. You think he will say that the wall is only for numbers. But he takes the charcoal and gives the radish two feet. They are exactly the same length.",
+      "listen": "length",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "ending",
+      "endingId": "ducks-copied",
+      "title": "鴨子也要抄",
+      "entry": "帳本邊邊的鴨子是在記下雨，畫的人叫阿德，那時候不會寫字。我們猜了一個晚上，喬安問了兩次要不要幫忙，我們都說不用，說明就是她寫的。十月頭十天比較少下大雨，拉斯和林妮想趁那時候回家。喬安畫的鴨子像一顆很高興的蘿蔔。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        }
+      ]
+    }
+  }
+}

@@ -155,7 +155,7 @@
       "type": "line",
       "speaker": "bread-dad",
       "text": "這是我們家的車！紅繩剪掉了，大家又敢出門了，我要去第三村賣麵包！我們當年就是坐這輛車來的，我坐在這裡，我太太坐在那裡！",
-      "en": "This is our cart! People are travelling again, and I'm going to sell bread in the third village! We came here on this cart. I sat here, and my wife sat there!",
+      "en": "This is our cart! People are traveling again, and I'm going to sell bread in the third village! We came here on this cart. I sat here, and my wife sat there!",
       "listen": "sell",
       "next": "a03"
     },
@@ -366,7 +366,7 @@
     "b10": {
       "type": "narration",
       "text": "「認得每條回家的路，踏雪越嶺，信必親達。」最後一個字念完，馬站住了。灰色從牠的鬃毛上一點一點掉下來。牠把兩條路都聞了聞，往左走三步，停下來，回頭看你們，又往右走三步，再回頭看你們。",
-      "en": "You read the horse's whole name, and it stood still. The grey fell from its hair. It smelled both roads. Then it took three steps to the left, came back, and took three steps to the right. It knew them both.",
+      "en": "You read the horse's whole name, and it stood still. The gray fell from its hair. It smelled both roads. Then it took three steps to the left, came back, and took three steps to the right. It knew them both.",
       "listen": "both",
       "next": "b11"
     },
@@ -646,7 +646,7 @@
     "d04a": {
       "type": "narration",
       "text": "卡洛把輪子裝上去以前，叫你再綁一次紅線。十圈，大家一起數，連女兒都不喊餅乾了。種菜的媽媽這次沒有回頭，眼睛睜得好大。三十一公尺四十公分。她站起來，又蹲下去，從頭量了一遍，還是三十一公尺四十公分。",
-      "en": "\"Tie the red string on again,\" said Carlo. Everyone counted ten turns out loud, and this time the mother didn't look away. Thirty-one metres and forty centimetres! She measured it twice, just to be sure.",
+      "en": "\"Tie the red string on again,\" said Carlo. Everyone counted ten turns out loud, and this time the mother didn't look away. Thirty-one meters and forty centimeters! She measured it twice, just to be sure.",
       "listen": "string",
       "next": "d04b"
     },

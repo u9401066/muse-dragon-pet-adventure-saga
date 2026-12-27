@@ -27,6 +27,14 @@ describe('世界的痕跡', () => {
     const own = ['a', 'b'].map((questId) => ({ questId, zone: 'town' })), f = file([prop]);
     expect([progress(), progress('a'), progress('a', 'b'), progress('a', 'b', 'ch-town')].map((p) => stageOf(f, shareOf(town, own, p)))).toEqual([0, 0, 1, 3]);
   });
+  test('只有兩件事的小地方，做到一半也看得出變化', () => {
+    const own = [{ questId: 'a', zone: 'town' }], p = progress('ch-town');
+    expect(shareOf(town, own, p)).toBe(0.5);
+    p.story.a = { beat: 1, at: null, turns: [], ending: null };
+    expect(shareOf(town, own, p)).toBe(0.75);
+    p.story.a = { beat: 0, at: null, turns: [], ending: null };
+    expect(shareOf(town, own, p)).toBe(0.5);
+  });
   test('疊在桌上的不佔格子；任務優先，被佔的格子不擺', () => {
     const f = file([{ ...prop, on: 'desk' }, { ...prop, id: 'tr-late', at: [0, 3] }, { id: 'tr-go', from: 'done:q3-pot', kind: 'move', replaces: 'ann', at: [2, 0] }]);
     const p = progress('q3-pot'), after = leaveTraces(town, activeTraces(f, p, 0));

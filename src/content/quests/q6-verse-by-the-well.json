@@ -1,0 +1,598 @@
+{
+  "questId": "q6-verse-by-the-well",
+  "title": "井邊的詩每天多一句",
+  "curriculum": [
+    "國 Ad-III-4",
+    "國 Bb-III-3",
+    "國 Bb-III-5"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "book-tower",
+  "giver": "提水的小學徒",
+  "note": "有人在井邊的黑石頭上寫詩，一天多一句。大家打賭是誰寫的，輸的人洗一天的筆。昨天，有人把別人的字改掉了。",
+  "needs": [
+    "done:m6-name-by-name"
+  ],
+  "cast": {
+    "girl": "提水的小學徒",
+    "teo": "泰歐",
+    "donkey-doctor": "騎驢子的醫生",
+    "amy": "艾咪",
+    "milk-granny": "送牛奶的阿嬤",
+    "apprentice": "諾拉"
+  },
+  "solo": true,
+  "beats": [
+    {
+      "object": "vb-stone",
+      "at": "a01",
+      "until": "b01",
+      "objective": "五月十六日早上，洗筆的井邊擠了一堆人，水桶都滿出來了。去看看他們在看什麼"
+    },
+    {
+      "object": "vb-stone",
+      "at": "b01",
+      "until": "c01",
+      "objective": "大家都猜錯了。量一量字的高低，再看看地上的印子"
+    },
+    {
+      "object": "vb-stone",
+      "at": "c01",
+      "until": "d01",
+      "objective": "五月十七日，天剛亮，雨停了。石頭上又多了一句"
+    },
+    {
+      "object": "vb-stone",
+      "at": "d01",
+      "objective": "五月十八日傍晚。石頭旁邊放著一張摺起來的紙條"
+    }
+  ],
+  "adds": [
+    {
+      "id": "vb-stone",
+      "kind": "clue",
+      "sprite": "stone",
+      "name": "寫了詩的黑石頭",
+      "at": [
+        11,
+        16
+      ],
+      "talk": [
+        "一塊黑黑的大石頭，立在欄杆外面，比你還高。上面有粉筆字，有高有低，看得出來不是同一個人寫的。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "vb-stone",
+      "ending": "copied-with-four-names",
+      "talk": [
+        "石頭洗乾淨了，上面只有一句新的：「昨天的詩洗掉了」。字的高度，到你的肩膀。",
+        "旁邊釘了一塊小小的板子遮雨，粉筆插在舊墨水瓶裡。瓶子上寫著：「誰都可以用，請蓋回去。」"
+      ]
+    },
+    {
+      "object": "vb-stone",
+      "ending": "verse-keeps-going",
+      "talk": [
+        "詩已經接到第八句：「剛好補在我衣領」。最底下的角落空著，只有一行很小的字，沒有人去碰。",
+        "旁邊釘了一塊小小的板子遮雨，粉筆插在舊墨水瓶裡。瓶子上寫著：「接在後面，不要擦前面。」"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "一人一句的詩",
+    "kind": "word",
+    "text": "井邊這種寫法，從前真的有，叫做「聯句」，一個人寫一句，後面的人接下去，最後一個字的聲音要像一家人。有一首很老的詩叫〈柏梁詩〉，傳說是漢朝的皇帝和大臣在柏梁臺上接出來的，一句七個字，二十幾個人輪流。好玩的是，大家寫的多半是自己每天在做的事。管敲鐘打鼓的寫敲鐘打鼓，管米糧的寫米有一萬石，管廚房的人最直接，整句都是吃的，「枇杷橘栗桃李梅」。最後輪到愛開玩笑的東方朔，他寫的意思大概是：「好為難啊，我快要沒有話可以說了！」你也可以在黑板上起一個頭，請同學一人接一句。",
+    "sketch": [
+      "一句七個字",
+      "枇杷橘栗桃李梅",
+      "沒話說了！"
+    ],
+    "sources": [
+      "https://zh.wikisource.org/wiki/%E6%9F%8F%E6%A2%81%E8%A9%A9"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "en": "On the morning of May sixteenth, there's a long line at the well. Nobody is washing any brushes. The little water girl's bucket is full, and the water is running into her shoes.",
+      "listen": "bucket",
+      "text": "五月十六日早上，洗筆的井邊排了一條很長的隊伍，可是沒有人在洗筆。前面的人仰著頭，後面的人踮著腳，提水的小學徒站在最旁邊，水桶早就滿了，水從桶子邊邊流下來，流進她的鞋子裡，她也沒有發現。",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "girl",
+      "expr": "excited",
+      "en": "There's another line! Yesterday there were only two! Come and look. It grows every day!",
+      "text": "又多一句了！昨天只有兩句！你快來看，它每天都會自己長！",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "en": "Outside the rail there's a big black stone. Somebody has written on it with chalk. The first line is very low, the second is very high, and the third is next to them.",
+      "listen": "chalk",
+      "text": "欄杆外面立著一塊黑色的大石頭，是從前的人洗筆洗黑的。上面有三行粉筆字，第一行寫得很低，第二行寫得很高，第三行在旁邊，不高也不低。小學徒說，前天一句，昨天一句，今天早上一句，誰寫的，沒有人知道。",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "en": "\"The donkey will not walk today. I count the stars with him tonight. One hundred and three,\" it says, and then it stops. \"What happened to the donkey?\" asks the dragon.",
+      "text": "「驢子今天不肯走，只好陪牠數星星，數到一百零三顆，」念到這裡就沒有了。小龍把頭歪到左邊，又歪到右邊，等了一下，問後面呢？驢子後來有沒有走？數星星的人有沒有吃晚餐？",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "teo",
+      "expr": "excited",
+      "en": "If you want to guess, come here! Who wrote each line? If you're wrong, you'll wash brushes all day, for forty people!",
+      "text": "要猜的過來登記！一句猜一個人！猜錯的，洗一天的筆，四十個人的！",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "en": "The water girl pulls you to one side. \"I'm always the first one here,\" she says. \"Yesterday, the second line had a different ending. It sounded better.\"",
+      "listen": "ending",
+      "text": "小學徒拉拉你的袖子，把你帶到一邊。她說，她每天第一個來打水，所以每一句她都是第一個看見的。昨天的第二句，最後三個字不是這樣。她記得很清楚，因為她昨天早上跟著念，念得很順，今天早上念，舌頭卻絆了一下。",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "先登記一個，猜錯就洗筆",
+          "next": "a08a"
+        },
+        {
+          "text": "先不猜，看別人怎麼猜",
+          "next": "a08b"
+        }
+      ],
+      "prompt": "你走近一點，看「數星星」那三個字。底下白白的一片，真的有擦過。泰歐在後面喊，看的人也要猜喔。你決定："
+    },
+    "a08a": {
+      "type": "line",
+      "speaker": "teo",
+      "en": "How brave! Who's your guess? The doctor? Eleven other people said that too. You can all wash brushes together.",
+      "text": "好，勇敢！你猜哪一個？……醫生？跟你一樣的，前面有十一個。你們可以一起洗，比較熱鬧。",
+      "next": "p01"
+    },
+    "a08b": {
+      "type": "line",
+      "speaker": "teo",
+      "en": "That's fine. Then you can watch everybody. Someone might come back at night and change their guess.",
+      "text": "也可以。那你幫大家看著，我怕有人猜完了，晚上偷偷跑去改自己的答案。",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "泰歐的打賭單",
+      "text": "輸的人，洗一天的筆。贏的人，坐在旁邊看。\n\n【第一句，「驢子今天不肯走」】\n十一個人猜騎驢子的醫生。理由：他有驢子。\n康妮猜芬恩。理由：我們書塔的人，不會在石頭上亂畫。\n（芬恩說，他寫的話，驢子會寫成 donkey，而且驢子一定肯走。）\n\n【第二句，「只好陪牠數星星」】\n九個人猜守夜的卡斯帕。理由：寫得比康妮舉起來的手還高，全塔只有他搆得到。而且他晚上不睡，有空數星星。\n卡斯帕猜是鬼。理由：不是他寫的，那就只剩下鬼了。\n維達猜醫生。理由：他的驢子不肯走，他當然只好陪。至於為什麼那麼高，她說她只管猜，不管高。\n\n【第三句，「數到一百零三顆」】\n十四個人猜伍德。理由：只有他會數到一百零三，還寫下來。\n伍德說，要是他數的，他會寫清楚，是從哪一邊開始數。\n莉亞猜母雞。理由：石頭下面有一根雞毛。\n（雞毛是莉亞自己頭上掉下來的。我跟她說了，她說她不改。）\n\n【每一句】\n小龍全部猜自己。理由：寫得很好。\n我問牠，到底有沒有寫。牠說沒有，不過牠有這個程度。\n\n【還沒有登記的】\n諾拉。她說她要先看看再說。\n艾咪。我問她，她說她很忙，說完就走掉了。她走得很快，筆還掉了一枝。",
+      "glossary": [
+        {
+          "word": "搆得到",
+          "meaning": "手伸得到"
+        },
+        {
+          "word": "程度",
+          "meaning": "本領到哪裡"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q6-verse-by-the-well-p01-1",
+          "level": "interpret",
+          "prompt": "「十一個人猜醫生，理由是他有驢子。」這個理由，最大的漏洞是什麼？",
+          "choices": [
+            "醫生很忙，不可能有空走到井邊來洗筆",
+            "驢子不會寫字，所以這一句不可能是牠自己寫上去的",
+            "看過驢子的人很多，不是有驢子才寫得出來",
+            "有十一個人都這樣猜，猜的人實在太多了"
+          ],
+          "answer": 2,
+          "explanation": "寫到驢子的人，不一定自己有驢子，看見別人的驢子不肯走，也寫得出來。而且，也要先想一想，附近有驢子的是不是只有他。"
+        },
+        {
+          "id": "q6-verse-by-the-well-p01-2",
+          "level": "infer",
+          "prompt": "看完這張單子，誰最值得再去問一問？",
+          "choices": [
+            "艾咪，問她有沒有猜，她馬上就走掉了",
+            "芬恩，他說自己會把驢子寫成海語",
+            "莉亞，她的頭髮上真的插著一根雞毛",
+            "康妮，她說書塔的人都不會亂畫石頭"
+          ],
+          "answer": 0,
+          "explanation": "別人都說得出理由，只有艾咪一句也不肯說，走得很快，「筆還掉了一枝」。這不能證明是她寫的，可是值得問。"
+        }
+      ],
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "en": "Just then, the doctor rides up. \"The first line isn't mine,\" he says. \"My donkey walked very well that day.\" Then he sees the second line, and jumps down.",
+      "text": "剛好醫生來送藥，驢子就停在井邊。大家讓出一條路，請他自己看。他看了第一句，搖搖頭，說他家這一頭前天走得很好，還小跑了一段。看到第二句，他忽然從驢子上跳下來，指著最高的地方，臉都紅了。",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "donkey-doctor",
+      "expr": "surprised",
+      "en": "Who changed my line? I didn't write \"stars\"! It took me a long time, and it sounded just right!",
+      "text": "誰改我的字！我寫的不是星星！我好不容易才接上去的，念起來剛剛好！",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "teo",
+      "en": "You wrote the second line? But you aren't that tall! I'm sorry, Caspar! I'm sorry, ghost!",
+      "text": "第二句是您寫的？您又沒有那麼高！卡斯帕，對不起！鬼，也對不起！",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "en": "\"I was riding past, and I just had to answer,\" says the doctor. You look at the stone again. Maybe it can tell you more than the guesses can.",
+      "text": "醫生說，他昨天騎著驢子經過，看見有人寫驢子不肯走，心裡想，真的，我太懂了，手就伸出去接了一句。第一句是誰寫的，他也很想知道。你回頭看石頭，忽然覺得，這三行字說得出來的事，比剛才那張單子多。",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "en": "You measure the lines with your hands. The water girl looks at the ground. She always watches her feet, so she finds every mark.",
+      "listen": "measure",
+      "text": "你從最低的一行開始量，用手掌，一掌一掌往上。小學徒負責看地上，叫大家先不要踩。她走路本來就都看著地上，怕水灑出來，所以哪裡有什麼印子，她看得比誰都快。你量一樣，她報一樣，你統統寫下來。",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "量出來的，看出來的",
+      "text": "【第一句】十四日早上出現的。\n高度只到你的腰。字很大，每一個都是左邊胖，右邊擠。「驢」字左邊的馬，比右邊大三倍。\n那天早上，來過井邊的車有兩輛，一輛送紙，一輛送牛奶。\n\n【第二句】十五日早上出現的。\n比康妮舉起來的手，還高一個手掌。\n石頭前面的泥巴裡，有四個一組的圓蹄印。沒有大靴子的印子。\n前面四個字，「只好陪牠」，第三筆都往上一跳，像走路顛了一下。\n後面三個字不一樣，細細的，很整齊，一跳也沒有。\n後面三個字的底下，還看得到一點擦掉的舊字。第一個，兩個小小的人坐在土堆上。最後一個，小小的，方方的，中間是空的。\n\n【第三句】十六日早上出現的。\n跟第二句後面那三個字一樣細，一樣整齊。七個字排得像用尺畫過，中間隔的寬度，差不到一根頭髮。\n第二句的正下面，有一個圓圓的溼印子，跟水桶倒過來一樣大。昨天還沒有。\n溼印子上面，踩著兩個小小的鞋印。\n\n寫到「顆」字，最後一點特別重，粉筆好像斷了，地上有一小截白的。\n\n【順便寫下來的】\n小學徒的水桶，今天早上不在原來的地方。底朝上，倒扣著。她說她睡覺以前，一定會把它放好，口朝上，放在欄杆旁邊，跟旁邊那一個排整齊。",
+      "glossary": [
+        {
+          "word": "蹄印",
+          "meaning": "驢子、馬踩出來的腳印"
+        },
+        {
+          "word": "倒扣",
+          "meaning": "上下顛倒，蓋在地上"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q6-verse-by-the-well-p02-1",
+          "level": "infer",
+          "prompt": "第二句寫得那麼高，寫的人卻不高。照紀錄看，他是怎麼寫的？",
+          "choices": [
+            "站在水桶上寫，所以地上有圓圓的印子",
+            "爬到石頭的上面，再倒過來往下面寫",
+            "把手舉得高高的，跳起來寫，跳一次就寫一個字",
+            "坐在驢子上寫，字才會高，還一跳一跳"
+          ],
+          "answer": 3,
+          "explanation": "地上是「四個一組的圓蹄印」，字「第三筆都往上一跳，像走路顛了一下」。水桶的印子「昨天還沒有」，是後來改字的人留下的。"
+        },
+        {
+          "id": "q6-verse-by-the-well-p02-2",
+          "level": "infer",
+          "prompt": "改掉第二句的人，和寫第三句的人，是什麼關係？",
+          "choices": [
+            "是兩個人，因為一句在上面，一句在旁邊",
+            "是同一個人，兩個地方的字一樣細又整齊",
+            "是兩個人，出現的日子一天早、一天晚",
+            "是同一個人，因為兩句都說到了驢子"
+          ],
+          "answer": 1,
+          "explanation": "第三句「跟第二句後面那三個字一樣細，一樣整齊」。改字的人站在倒過來的水桶上，改完了，順手又接一句。"
+        },
+        {
+          "id": "q6-verse-by-the-well-p02-3",
+          "level": "interpret",
+          "prompt": "只有「高度只到你的腰」這一件，能不能說第一句是小孩寫的？",
+          "choices": [
+            "可以，因為大人寫字都寫得特別高",
+            "可以，因為只有小孩子才會停下來看驢子",
+            "還不能，因為那天早上沒有人來過",
+            "還不能，大人蹲下來寫，也會這麼低"
+          ],
+          "answer": 3,
+          "explanation": "高低只是一個線索，要跟別的放在一起看。字寫得左邊胖、右邊擠，看起來像剛學會寫字的人，那天早上來過的兩輛車也要去問。"
+        }
+      ],
+      "next": "b06"
+    },
+    "b06": {
+      "type": "recall",
+      "prompt": "舊字還剩一點點：第一個字，兩個小小的人坐在土堆上；最後一個字，小小的，方方的，中間是空的。小學徒說，念起來跟第一句的「走」很像。醫生本來寫的是：只好陪牠＿＿＿。",
+      "answer": "坐路口",
+      "almost": [
+        {
+          "text": "坐門口",
+          "reply": "念起來也順。可是醫生說，他是在回家的路上，還沒有到家。"
+        }
+      ],
+      "tiles": [
+        "坐",
+        "路",
+        "口",
+        "門",
+        "數",
+        "星",
+        "石",
+        "頭"
+      ],
+      "miss": "兩個人坐在土堆上，是「坐」。最後那個字，方方的，中間是空的，念起來要跟「走」像一家人。",
+      "explanation": "走、口，念到最後，嘴巴都是圓圓的，聲音像一家人，這就叫押韻。改成「星星」以後，跟「走」不像一家了，所以小學徒今天早上念，舌頭才會絆一下。",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "donkey-doctor",
+      "expr": "smile",
+      "en": "Yes! \"The donkey will not walk today. I'll sit beside him all the way!\" \"Today\" and \"way\"! I thought about it for two miles!",
+      "text": "對，坐路口！驢子不肯走，只好陪牠坐路口！走，口！我在驢子上想了兩里路，才想到這個口！",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "en": "So who changed it? Only one person here writes such neat, thin letters. She is standing at the end of the line. She can't leave, because Theo is holding her pen.",
+      "text": "那麼，是誰把口字改掉了？字細細的，排得整整齊齊，還會用水桶墊腳，塔裡這樣寫字的人，你只認識一個。她現在就站在隊伍的最後面，本來要走，看到自己掉在地上的那枝筆拿在泰歐手上，又走不了。",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "testify",
+      "speaker": "amy",
+      "prompt": "艾咪說了四句話，說得很快。把紀錄拿給她看，哪幾句站不住？",
+      "claims": [
+        {
+          "text": "我今天早上很忙，沒有猜，也沒有登記。"
+        },
+        {
+          "text": "我長得不高，第二句那麼高，我碰不到，不可能是我改的。",
+          "evidence": "bucket",
+          "reply": "……我有把桶子放回去。只是，好像放顛倒了。"
+        },
+        {
+          "text": "改字的人和寫第三句的人，我一個也不認識。",
+          "evidence": "same",
+          "reply": "一樣細，一樣整齊。……沒有辦法，我想寫醜一點，手不肯。好啦，兩個都是我。"
+        },
+        {
+          "text": "第一句是誰寫的，我真的不知道。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "bucket",
+          "title": "地上的溼印子",
+          "quote": "有一個圓圓的溼印子，跟水桶倒過來一樣大。"
+        },
+        {
+          "id": "same",
+          "title": "第三句的字",
+          "quote": "跟第二句後面那三個字一樣細，一樣整齊。"
+        }
+      ],
+      "next": "b10"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "donkey-doctor",
+      "en": "First, never stand on a bucket. It can roll. Now, why did you change it? What was wrong with my line?",
+      "text": "先說一件，水桶會滾，以後不可以踩上去。……妳為什麼要改呢？坐路口，哪裡不好？",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "amy",
+      "en": "One word was too short! The lines didn't match, and there was an empty space at the end. I looked at it all morning, and I just had to fix it.",
+      "text": "口字太小了。走字那麼大，口字那麼小，兩行排在一起，最後面空了一塊。我看了一個早上，手好癢。",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "en": "The doctor was listening to the sound, but Amy was looking at the shape. She reads both lines aloud. \"I've never listened to the words that I copy,\" she says.",
+      "listen": "sound",
+      "text": "醫生的嘴巴張得跟口字一樣。他想了兩里路的聲音，她看的卻是大小。艾咪把紀錄拿過去，自己小聲念，走，星，走，星，念到第三次，耳朵紅了。她說她抄了這麼多字，每天看，好像都沒有念出來聽過。",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "en": "On May seventeenth, it's just getting light. It rained all night, but now it has stopped. Theo covered the poem with a cloth, and the cloth is still tied. But the water girl stands still.",
+      "text": "五月十七日，天剛亮，下了一夜的雨停了，院子的地上一攤一攤的水。你跟小學徒去打水，兩個人抬一個桶子。昨天傍晚雲很厚，泰歐怕打賭單對不起來，拿一塊油布把三句詩都蓋住，還打了三個結。結還在，小學徒卻停住了。",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "girl",
+      "expr": "surprised",
+      "en": "It grew again! This line is very, very small.",
+      "text": "又長了！今天的這一句，寫得好小好小。",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "en": "In the lowest corner there's a new line. \"The rain has stopped. The steps are bright.\" You read the poem from the beginning. At the last word, the dragon's tail hits the ground.",
+      "listen": "poem",
+      "text": "油布蓋不到的地方，石頭最底下的角落，多了一行粉筆字：「門前三階雨剛停」。字很淡，像寫的人怕吵到別人。前面的地上都是水，一個腳印也沒有留下來。你從第一句開始，念出聲音，念到最後一個字，小龍的尾巴拍了一下地。",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "en": "\"Tonight\" and \"bright\"! They sound alike! The fourth line saved the second one!",
+      "text": "星，停！它們是一家人！第四句把第二句接回來了！",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "apprentice",
+      "en": "The other lines were covered, but this one still fits. This person already knew the poem by heart.",
+      "text": "上面三句都蓋著，他還接得這麼準。……這個人，前面的句子早就背起來了。",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "en": "The milk lady stops to see what's going on. She can't read, so you read the poem to her. She starts laughing at the very first line.",
+      "text": "送牛奶的車也來了，阿嬤下來看大家在擠什麼。她不識字，你把四句念給她聽。她聽第一句的時候就開始笑，聽到第四句，拍了一下手，說好，雨停了，那牠總該肯走了。說完她又叫你把第一句再念一次，她覺得少了一個字。",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "milk-granny",
+      "en": "What I said was, \"The donkey will never, ever walk today!\" Rosa couldn't write \"never, ever,\" so she left it out.",
+      "text": "我那天說的是，驢子今天死都不肯走！羅莎說「死」字她不會寫，就跳過去了。",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "en": "That morning, the milk lady had some new cheese on her cart. Her donkey smelled it and stopped right here. She said the line, and little Rosa wrote it down.",
+      "listen": "cheese",
+      "text": "原來十四日早上，紙車和牛奶車一起停在這裡。阿嬤那天第一次載新做的起司，拉車的驢子聞到了，站在井邊，拉也不走，推也不走。她念了一句，羅莎正想找東西寫，就蹲在石頭前面，寫在最平的那一塊。",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "「比字可以找出來。可是他寫得那麼小，可能不想給人家找。」",
+          "next": "c10a"
+        },
+        {
+          "text": "「先想一想，找出來以後，要做什麼？」",
+          "next": "c10b"
+        }
+      ],
+      "prompt": "泰歐翻開打賭單，第一句沒有人猜對，第二句維達猜對了，第三句沒有。現在只剩第四句。他說他有辦法，叫全塔的人都來寫一次「雨」字，一個一個比。大家都看你。你說："
+    },
+    "c10a": {
+      "type": "line",
+      "speaker": "teo",
+      "en": "That's true. When we caught Amy yesterday, she was looking for a place to hide.",
+      "text": "……也對。艾咪昨天給我們找出來，站在那裡，一直找地方躲。",
+      "next": "c11"
+    },
+    "c10b": {
+      "type": "line",
+      "speaker": "teo",
+      "en": "Then we'd all stand around and look at him. Hmm. That isn't very nice. Amy almost climbed into the bucket yesterday.",
+      "text": "找出來，就……大家圍過去看他。……好像不太好。艾咪昨天都快要躲進桶子裡了。",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "en": "But everyone keeps looking anyway. At dinner, people watch each other's hands. When somebody says \"rain,\" they all turn around.",
+      "text": "可是嘴巴說不找，眼睛還是會看。那一天吃飯的時候，有人看別人拿筷子的手，有人聽到「雨」字就回頭。母雞在石頭前面站了一下，也有人說，會不會是牠。到了晚上，連小龍都說，牠好像有一點想睡不著。",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "en": "On the evening of May eighteenth, the water girl brings you a piece of paper. It was under a small stone by the well. She hasn't opened it.",
+      "text": "五月十八日傍晚，小學徒跑來找你，手上捧著一張摺起來的紙條，紙是乾的，一直用一塊小石頭壓著。她沒有先打開，她說上面沒有寫給誰，那就要大家一起看。泰歐把手擦乾淨才接過去，念的時候聲音很小。",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "teo",
+      "en": "\"Your poem made me laugh. Please don't guess who I am anymore.\" That's all. There's no name.",
+      "listen": "laugh",
+      "text": "「寫得很好笑，不要再猜我了。」……就這樣，沒有名字。",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "en": "Theo takes out his list. Under the fourth line, he writes, \"Not telling.\" Then he folds it up. \"So who will wash the brushes?\" asks Amy.",
+      "text": "井邊靜了一下，只聽見水從桶子邊邊滴下來。泰歐把打賭單拿出來，在第四句底下寫了兩個字，「不說」，再把整張單子摺起來，收進口袋，不收人家的筆了。艾咪問，那四十個人的筆，誰洗？",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "teo",
+      "en": "I will. It was my idea. Does anybody want to help? I'm only asking.",
+      "text": "我洗。主意是我出的。……有沒有人要自願？只是問一下。",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "en": "The doctor rolls up his sleeves, and so do you and Amy. Nora stands by the stone with a pen and paper. \"What shall we do with the poem?\" she asks.",
+      "text": "醫生先捲起袖子，他說驢子的四隻腳都是他洗的，筆比較小，更快。艾咪也來了，你也來了，四十枝筆，一下子就洗掉一半，井邊的石頭又黑了一點。諾拉沒有洗，她站在石頭前面，拿出紙和筆，問你們一件事。這首詩，接下來要怎麼辦？",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "「抄下來，掛到布告架上，寫字的四個人都要寫進去。」",
+          "next": "e01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-verse-copied"
+            }
+          ]
+        },
+        {
+          "text": "「不要收。留在石頭上，讓後面的人一直接下去。」",
+          "next": "f01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-verse-open"
+            }
+          ]
+        }
+      ],
+      "prompt": "四句剛好，天上的雲又厚起來了，粉筆字淋不得。你說："
+    },
+    "e01": {
+      "type": "narration",
+      "en": "Nora copies the poem. After each line she writes who made it. The second line belongs to two people. \"Write us both down,\" says the doctor.",
+      "text": "諾拉抄得很慢，一句一行，空得很寬。抄完了，她在每一句的後面畫一個格子，寫是誰的。寫到第二句，她停下來問，前面四個字和後面三個字，是不同的人，要怎麼寫？醫生說都寫，他跟艾咪現在是一家的。",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "作者那一格",
+      "text": "那張紙夾在布告架最旁邊的繩子上，離那些長得一模一樣的紙，遠了一點。\n\n「驢子今天不肯走」，送牛奶的阿嬤念的，羅莎寫的。\n\n「只好陪牠數星星」，醫生。後面那三個字，艾咪。\n\n「數到一百零三顆」，艾咪。\n\n「門前三階雨剛停」，不說。\n\n有人經過，停下來念，念完笑了一下，問站在旁邊的艾咪，為什麼是一百零三顆。\n\n「因為我真的數了。」艾咪說。\n\n「妳什麼時候數的？」\n\n「改完字，睡不著。」她說，「數到一百零三，就睡著了。」\n\n泰歐從木匠那裡要來一塊剩下的板子，釘在石頭的上面，歪了一點，剛好可以遮雨。粉筆插在一個舊墨水瓶裡，他還做了一個蓋子。蓋子上刻了一隻驢子，他刻完才發現，驢子在笑。\n\n黑石頭洗乾淨了，空空的，太陽一晒就乾。\n\n那天晚上，你提著水桶經過，小龍走在前面。你把桶子放下來，看看左邊，沒有人，看看右邊，也沒有人。你拿起粉筆。\n\n隔天早上，井邊又排了一條隊伍。\n\n「有新的！」小學徒喊，「昨天的詩洗掉了！這句是誰寫的？」\n\n泰歐說，這一次不打賭，大家自己在心裡猜。\n\n沒有人往你這邊看。只有小龍，牠坐得直直的，眼睛看著天空，嘴巴閉得很緊，尾巴一直在地上拍，拍得灰塵都飛起來了。\n\n「你怎麼了？」諾拉問牠。\n\n「沒有！」小龍說，「我什麼都沒有看到！一個字都沒有！」",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "ending",
+      "endingId": "copied-with-four-names",
+      "title": "第四個作者寫不說",
+      "entry": "井邊的詩有四句，寫的人有五個。大家都猜第一句是醫生，結果是阿嬤念的，羅莎寫的。艾咪嫌口字太小，把韻改掉了，第四句又把韻接了回來。寫的人請我們不要再猜，作者那一格就寫不說。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 15
+        }
+      ]
+    },
+    "f01": {
+      "type": "narration",
+      "en": "\"Then I won't copy it,\" says Nora. \"That would make it look finished.\" Theo puts a small roof over the stone. You write a rule on the chalk bottle: \"Add a line. Don't rub anything out.\"",
+      "text": "諾拉把紙收起來，說好，那就不抄，抄了就像寫完了。泰歐去要了一塊剩下的木板，釘在石頭上面遮雨，粉筆插進舊墨水瓶。你把規矩寫在瓶子上：「接在後面，不要擦前面。」艾咪看到後半句，咳了一聲。",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "後面還有人在接",
+      "text": "第五句是小學徒寫的。她不肯說是她，可是字寫到一半，粉筆掉進水桶裡，她的手是白的，水也是白的。\n\n「三階上面一隻雞」。\n\n第六句隔天早上就有了，寫得圓圓的，像剛出爐的餐包。\n\n「啄來啄去找不停」。\n\n「停用過了。」泰歐說。\n\n「那是牠找不停，」維達端著麵粉盆從後面走過去，「跟雨停，又不一樣。」\n\n大家看看她的手，也是白的。不過她的手每天都是白的，所以不算。\n\n第七句寫在很高的地方，一跳一跳。\n\n「找到一顆舊鈕釦」。\n\n騎驢子的醫生那天穿著大衣，從上面數下來第三顆釦子不見了，用一根草綁著。他問大家，有沒有人看到他的釦子。大家說，你自己不是寫了嗎？他說，詩裡面找到了，外面還沒有。\n\n第八句等了兩天。\n\n沒有人催。有人去打水，念一遍前面的，想了想，沒有想出來，就把水提走了。艾咪站在石頭前面，嘴巴一直動，她現在會念出聲音來了。她念到鈕釦，回頭看看醫生的大衣，拿起粉筆，寫完，數了數，七個字。寫的時候，她沒有去管哪一個字比較小。\n\n「剛好補在我衣領」。\n\n「是您的衣領。」她跟醫生說，「我替您寫的。」\n\n石頭最底下那一句，雨水滲進去，已經快要看不見了。沒有人說要把它描深一點，大家只是在接的時候，都不去寫那個角落。\n\n有一天早上，那一句的旁邊，不知道什麼時候多了一點點白粉。那一行字又清楚了，還是那麼小。",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "ending",
+      "endingId": "verse-keeps-going",
+      "title": "石頭上的詩還沒寫完",
+      "entry": "驢子不肯走，是阿嬤念的，羅莎寫的。醫生騎在驢子上接第二句，艾咪嫌口字太小，改成星星，第四句又把韻接回來。寫第四句的人請我們不要再猜，我們就不猜了，詩留在石頭上，誰都可以接下去。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 15
+        }
+      ]
+    }
+  }
+}

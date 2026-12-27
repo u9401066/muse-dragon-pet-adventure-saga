@@ -1,0 +1,395 @@
+{
+  "questId": "q6-who-is-in-the-middle",
+  "title": "四個村子搶著當中間",
+  "curriculum": [
+    "數 S-6-2",
+    "數 N-6-5",
+    "國 Bd-III-3"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "road-tower",
+  "giver": "四個村子的孩子",
+  "note": "四個村子要一起辦市集。四個孩子各帶了一張地圖來，每一張的正中間，都是自己家。",
+  "needs": [
+    "done:m6-i-do-not-agree"
+  ],
+  "cast": {
+    "renny": "雷尼",
+    "step-girl": "踩石頭的女孩",
+    "elsa": "愛爾莎",
+    "hagen": "哈根",
+    "village-boy": "戴草帽的男孩",
+    "village-girl": "抱南瓜的女孩"
+  },
+  "solo": true,
+  "beats": [
+    {
+      "object": "four-maps",
+      "at": "a01",
+      "until": "b01",
+      "objective": "四個村子的孩子在井邊吵架，每個人手上都有一張地圖。去看看誰的才對"
+    },
+    {
+      "object": "big-sheet",
+      "at": "b01",
+      "until": "c01",
+      "objective": "四張圖要改成一樣的比例尺。到長桌旁邊，把它們拼成一張"
+    },
+    {
+      "object": "four-maps",
+      "at": "c01",
+      "objective": "大地圖拼好了，現在找得到中間了嗎？拿回井邊給大家看"
+    }
+  ],
+  "adds": [
+    {
+      "id": "four-maps",
+      "kind": "clue",
+      "sprite": "table",
+      "name": "攤著地圖的桌子",
+      "at": [
+        20,
+        22
+      ],
+      "when": "before",
+      "talk": [
+        "四張地圖疊在一起，每一張都比下面那張大，因為畫的人看過別人的，才回去重畫。"
+      ]
+    },
+    {
+      "id": "big-sheet",
+      "kind": "clue",
+      "sprite": "desk",
+      "name": "拼地圖的長桌",
+      "at": [
+        23,
+        20
+      ],
+      "when": "before",
+      "talk": [
+        "一張很長的白紙，愛爾莎用四顆石頭壓著，一個村子一顆。第四村的那顆最重，是他們自己帶來的。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "road-widow",
+      "ending": "third-village",
+      "talk": [
+        "第一村的人天一亮就跟大人出門，乾脆把棉被也帶著，賣到一半，躺下來睡。有人以為棉被也在賣，買走了兩條。"
+      ]
+    },
+    {
+      "object": "road-widow",
+      "ending": "take-turns",
+      "talk": [
+        "這個月輪到我們當主人，我家要睡六個人。我把床讓出來，睡在桌子上。下個月換我去睡別人的桌子。"
+      ]
+    },
+    {
+      "object": "road-girl",
+      "talk": [
+        "有一個女生把她穿不下的鞋子換給一個弟弟，弟弟給她一顆蛋。蛋在路上孵出來了！現在她要換一個籠子。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "一個國家的中間在哪裡",
+    "kind": "place",
+    "text": "想像把一個國家變成一塊平平的硬板子，每個人都站在自己家的位置，每個人一樣重。用一根手指從底下頂住，哪一點不會歪？那一點叫做人口中心。美國每十年數一次人，也算一次這個點。一七九〇年，它在東邊靠海的地方，後來大家往西邊搬，它也跟著往西走，到二〇二〇年，已經走到中間的密蘇里州了。沒有人推它，是很多人搬家，把它帶過去的。你可以拿一把尺，放幾顆橡皮擦，用手指找找看，多放一顆，中間會跑去哪裡？",
+    "sketch": [
+      "一把尺",
+      "三顆橡皮擦",
+      "手指頂這裡",
+      "人多的那一邊"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Mean_center_of_the_United_States_population"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "八月十八日早上，一輛大車從東邊的村子來，載著兩個媽媽、三個孩子和一隻南瓜。他們說好要跟第一村一起辦市集，還沒有說好在哪裡，已經有人先在井邊的地上用腳畫了一格，寫著「這裡是我的，賣醃蘿蔔」。",
+      "en": "On the morning of August 18th, a cart came in from the villages with two mothers, three children, and a pumpkin. The four villages wanted to hold a market. Nobody knew where, but one person had already marked his place on the ground.",
+      "listen": "marked",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "step-girl",
+      "text": "當然是在我們第一村啊！我們人最多，還有井！你看我畫的，我們家就在正中間！",
+      "en": "It has to be here in the First Village! We have the most people, and we have the well! Look at my map. We're right in the middle!",
+      "listen": "middle",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "另外三個孩子一起笑了，然後一起把自己的地圖攤開來。戴草帽的男孩從第二村來，他的圖，正中間是第二村。雷尼從第三村來，他的圖，正中間是第三村。抱南瓜的女孩從第四村來，她的圖上，第四村大得像一座城。",
+      "en": "The other three children laughed and opened their maps, too. The boy in the straw hat had put the Second Village in the middle. Renny had put the Third Village there. On the last girl's map, the Fourth Village was as big as a city.",
+      "listen": "straw",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "village-girl",
+      "text": "我們村子本來就這麼大。好啦，是心裡覺得這麼大。我畫的時候，畫到自己家的門，就捨不得畫小。",
+      "en": "Our village really is this big. Well, it feels this big. When I came to our own front door, I couldn't make it small.",
+      "listen": "front",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我也有畫！正中間是我！旁邊都是吃的！……這個不算地圖嗎？",
+      "en": "I made one, too! I'm in the middle, and there's food all around me! Doesn't that count as a map?",
+      "listen": "food",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "四張地圖旁邊的說明",
+      "text": "（四個人各自念，愛爾莎叫他們把「一根手指代表多長」也寫出來。大家本來都忘了寫。）\n\n【第一村，踩石頭的女孩】\n一根手指，一公里。\n第一村到第二村，五根手指。\n第三村呢？第三村在紙外面。紙不夠大，我在旁邊寫了「很遠」。第四村我寫「更遠」。\n我們家到井邊，我也畫了，也是一根手指。其實只有五十步，可是我每天要提水，走起來就有那麼遠。\n\n【第二村，戴草帽的男孩】\n一根手指，半公里。\n第二村往西到第一村，十根手指。往東到第三村，十四根手指。\n我畫得最仔細，連路上那隻愛追人的鵝都有。所以紙接了三張。\n鵝站的地方有打叉，過那裡要跑。\n\n【第三村，雷尼】\n一根手指，兩公里。\n第三村往西到第二村，三根半。往東到第四村，六根。\n那半根是我阿姨用鞋子量的，她說很準。\n\n【第四村，抱南瓜的女孩】\n一根手指，三公里。\n第四村往西到第三村，四根手指。\n再過去就是天邊了。（這句是我弟弟寫的。）\n我們村子的房子，每一間我都畫了，三十一間。別的村子我只畫一間，不是看不起你們，是我沒有去過，不知道長什麼樣子。\n\n【愛爾莎寫在最底下】\n村子跟村子中間的路，四張都沒有畫錯。\n可是不能就這樣接起來。為什麼？",
+      "questions": [
+        {
+          "id": "q6-who-is-in-the-middle-p01-1",
+          "level": "infer",
+          "prompt": "同樣是第二村到第三村，男孩的圖上是十四根手指，雷尼的圖上是三根半。誰畫錯了？",
+          "choices": [
+            "男孩畫錯了，十四根手指太長了，路哪有這麼遠",
+            "雷尼畫錯了，因為他是照阿姨的鞋子量出來的",
+            "沒有人畫錯，兩張圖算出來都是七公里",
+            "兩個人都錯了，中間還有一隻鵝沒有算進去"
+          ],
+          "answer": 2,
+          "explanation": "十四根乘半公里，是七公里。三根半乘兩公里，也是七公里。圖上的長短不一樣，是因為一根手指代表的不一樣。"
+        },
+        {
+          "id": "q6-who-is-in-the-middle-p01-2",
+          "level": "infer",
+          "prompt": "要是不改比例尺，直接把四張圖剪下來，照原來的大小接在一起，會看起來怎麼樣？",
+          "choices": [
+            "跟真的一樣，因為每一張都沒有畫錯",
+            "第二村旁邊的路，會看起來特別長",
+            "第四村旁邊的路，會看起來特別長",
+            "四個村子之間的路，會變得一樣長"
+          ],
+          "answer": 1,
+          "explanation": "男孩的一根手指只有半公里，畫出來的路就特別長。女孩的一根手指有三公里，十二公里只畫了四根，看起來反而很近。"
+        }
+      ],
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "愛爾莎搬來一張長紙，叫大家說好，從現在起，一根手指就是兩公里。她把自己的手指伸出來，南瓜女孩也伸出來，兩根手指差了一大截。最後用小龍的爪子當尺，因為龍只有一隻，不會有人說自己的比較準。",
+      "en": "Elsa put down a long sheet of paper. \"From now on, one finger is two kilometers,\" she said. But everyone's fingers were different. In the end, you used one of the dragon's claws, and nobody could argue.",
+      "listen": "claws",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "你一段一段換。五公里，兩根半。七公里，三根半。十二公里，六根。一共十二根爪子長。四個孩子趴在紙的四邊，一個人畫一段，畫到交接的地方，頭撞在一起。那隻鵝也畫上去了，男孩說，沒有鵝，牠會追過來問。",
+      "en": "Then you changed all the roads, one by one. Two and a half claws. Three and a half. Six. Each child drew one part, and where the parts met, their heads bumped together. The goose went on the map, too.",
+      "listen": "bumped",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "elsa",
+      "text": "第一村在這裡。五公里，第二村。十二公里，第三村。二十四公里，第四村。……好了。現在你們指給我看，中間在哪裡？",
+      "en": "The First Village is here. Five kilometers, the Second. Twelve, the Third. Twenty-four, the Fourth. Now, show me. Where is the middle?",
+      "listen": "show",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "renny",
+      "text": "二十四的一半，十二！是我們第三村！我就說嘛！我們村子還有新的里程石！",
+      "en": "Half of twenty-four is twelve! It's the Third Village! I told you so! And we've got a new milestone!",
+      "listen": "half",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "village-boy",
+      "text": "不對，不對！你們只有五十五戶，第一村跟我們加起來，一百零二戶！那麼多人都要走去你們那裡，加起來要走多少路啊？",
+      "en": "No, no! The First Village and ours have a hundred and two houses together. All of those people would have to walk to you. Add it up! How far is that?",
+      "listen": "add",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "兩個人瞪著對方，瞪到眼睛都酸了。哈根路過，手裡提著一桶豆子，往桌上一倒，說，一戶一顆，去數。六十二顆，四十顆，五十五顆，三十一顆，四堆豆子放在四個村子上。這下子，那張紙一眼看過去，跟剛才不一樣了。",
+      "en": "They stared at each other until their eyes hurt. Then Hagen came by with a bucket of beans. \"One bean for one house,\" he said. \"Count them out.\" Now there were four piles on the map, and it didn't look the same any more.",
+      "listen": "piles",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "推豆子",
+      "text": "他們決定真的走一遍。用豆子走。\n\n規矩是愛爾莎定的，一戶一顆，把每一顆豆子推到市集去，推一公里，就在旁邊畫一筆。誰的筆畫少，誰贏。\n\n先試第二村。第二村的四十顆不用動，男孩翹起腳來，吹口哨。第一村的六十二顆，推五公里。第三村的五十五顆，推七公里。第四村的三十一顆，要推十九公里。\n\n南瓜女孩自己推。\n\n她把三十一顆圍在手掌裡，往西邊推。推過第三村，沒有停。推到後來，有一顆滾出去了，掉到桌子底下，她鑽進去找，找到了，用衣服擦一擦，放回來。\n\n「這一顆是我阿公。」她說。\n\n大家笑了，她也笑了。她繼續推，推完，甩甩手。\n\n「好遠喔。」她說。\n\n畫了一千兩百八十四筆。正確的說，沒有真的畫那麼多，愛爾莎教他們用乘的。\n\n再試第三村。豆子全部推回去，重新來。這次第一村的六十二顆要走十二公里，踩石頭的女孩推得滿頭大汗。第二村走七公里。第四村的三十一顆，也是十二公里。南瓜女孩推到第三村就停了，她看看路，看看手。\n\n「到了？」\n\n「到了。」雷尼說。\n\n一千三百九十六筆。\n\n「看吧！」戴草帽的男孩跳起來，「多了一百多！我們第二村贏！」\n\n南瓜女孩從三十一顆裡面，挑出剛才掉下去的那一顆，放在手心。\n\n「阿公一天走十二公里，」她說，「再多，他的腳會腫。去第二村，他要走兩天。」\n\n男孩看看那顆豆子，不跳了。他蹲下去，幫她把其他的豆子也撿起來了。",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "大地圖拿到井邊，大人也圍過來了。兩個媽媽抱著手臂看，哈根把算好的數字念了一遍，念完，換大人吵架，吵得比孩子還大聲。愛爾莎說，等一下，你們吵的是兩個不同的問題，把它寫清楚，貼起來，看完再吵。",
+      "en": "You carried the big map to the well, and the grown-ups came to look. Hagen read out the numbers. Then the grown-ups started to argue, even louder than the children. \"Wait,\" said Elsa. \"You're asking two different questions.\"",
+      "listen": "different",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "中間在哪裡？",
+      "text": "（愛爾莎寫的。寫完，釘在井邊的木板上。）\n\n一戶派一個人，走一趟，走到市集。\n\n【市集放在】【大家的路加起來】【最遠的人要走】\n第一村　　一千六百零四公里　　二十四公里\n第二村　　一千兩百八十四公里　　十九公里\n第三村　　一千三百九十六公里　　十二公里\n第四村　　兩千九百零八公里　　二十四公里\n\n照章程，老人和小孩，一天最多走十二公里。\n\n【底下，兩個人寫的，筆跡不一樣】\n第二村的媽媽：\n選第二村。大家少走一百一十二公里。一百一十二公里，夠一個老人走九天了。大多數的人都比較輕鬆，不是很好嗎？\n選第三村，第一村的人要走十二公里，還要背著東西。他們有六十二戶，他們的腳也會痠啊。我們村子的車只有兩輛，載不了那麼多人。\n\n第四村的媽媽：\n選第三村。在第二村，我們村子的老人走不到，就不會去了。一個月過去，兩個月過去，後來就沒有人記得要叫他們。這樣，加起來的公里數會更少喔。\n\n【哈根寫在兩個人中間】\n都算對了。\n我當了三十幾年的副官，最怕這種的。有一個人算錯，事情就好辦了。\n\n【最旁邊，一個爪印】\n贊成有吃的那一個。\n（哈根：每一個都有吃的。）",
+      "questions": [
+        {
+          "id": "q6-who-is-in-the-middle-p02-1",
+          "level": "infer",
+          "prompt": "第三村就在路的正中間，為什麼「大家的路加起來」反而是第二村最少？",
+          "choices": [
+            "因為從第二村出去的路比較平，好走得多",
+            "因為第二村的男孩把自己村子畫得最仔細",
+            "因為西邊兩個村子的人多，把中間拉過去了",
+            "因為第三村的雷尼把公里數算錯了一半"
+          ],
+          "answer": 2,
+          "explanation": "第一村和第二村一共一百零二戶，超過一半。市集往他們那邊放，大多數的人就可以少走路。"
+        },
+        {
+          "id": "q6-who-is-in-the-middle-p02-2",
+          "level": "interpret",
+          "prompt": "第四村的媽媽說「這樣，加起來的公里數會更少喔」。她真正想說的是什麼？",
+          "choices": [
+            "第二村真的比較好，可以省下更多的路",
+            "她把數字算錯了，請大家再幫忙算一次",
+            "老人不去市集，在家裡休息，腳就不會腫",
+            "有人走不到就不來了，那不是真的省"
+          ],
+          "answer": 3,
+          "explanation": "不去的人，走的路是零，加起來當然更少。她用這句話提醒大家，數字變小，也可能是因為有人不見了。"
+        },
+        {
+          "id": "q6-who-is-in-the-middle-p02-3",
+          "level": "evaluate",
+          "prompt": "哈根說「都算對了」。那兩個媽媽到底在哪裡不一樣？",
+          "choices": [
+            "一個用公里算，一個用一天走多少步來算",
+            "一個先想大多數人，一個先想最遠的人",
+            "一個是照地圖算的，一個是走過才算的",
+            "一個怕大家走太遠，一個怕東西賣不完"
+          ],
+          "answer": 1,
+          "explanation": "數字都一樣，問的事不一樣。一個問怎樣讓全部加起來最少，一個問怎樣讓每個人都到得了。"
+        }
+      ],
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "打仗的時候，元帥都把鍋子放在隊伍中間。有一次隊伍拉得很長，鍋子還是在中間，最後面的人走到，湯都沒有了。後來他就把鍋子放在最後面。",
+      "en": "In the old days, the marshal kept the soup pot in the middle of the line. Once, the line was very long, and when the last men arrived, the pot was empty. So he put the pot at the back.",
+      "listen": "empty",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那走在最前面的人怎麼辦？喔。他們走回來喝。他們比較有力氣。",
+      "en": "Then what did the men at the front do? Oh, I see. They walked back for their soup. They weren't so tired.",
+      "listen": "front",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "太陽爬到井的正上面，井水亮得刺眼。四個孩子坐在地圖的四個角，中間放著那隻南瓜，誰都把它往自己這邊推，推來推去，又推回中間。戴草帽的男孩說，還有一個辦法，不要選。大家一起看你，等你說話。",
+      "en": "The sun stood right above the well. The four children sat at the four corners of the map and pushed the pumpkin around. \"There's one more way,\" said the boy in the straw hat. \"Don't choose a village.\" They all looked at you.",
+      "listen": "corners",
+      "next": "ch1"
+    },
+    "ch1": {
+      "type": "choice",
+      "prompt": "每個月一次的市集，要放在哪裡？",
+      "options": [
+        {
+          "text": "固定在第三村，兩頭的老人都一天走得到",
+          "next": "d01a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-third-village"
+            }
+          ]
+        },
+        {
+          "text": "四個村子輪流當主人，遠的人提早一天來，住下來",
+          "next": "d01b"
+        }
+      ]
+    },
+    "d01a": {
+      "type": "narration",
+      "text": "雷尼高興得在地上打滾。踩石頭的女孩算了算，十二公里，天一亮就要跟大人出門，她說沒關係，她可以在路上踩石頭。第二村的媽媽想了一下，說他們有兩輛車，可以多繞五公里，先去接第一村的老人，再一起往東走。",
+      "en": "Renny rolled on the ground with joy. \"We'll have to leave at sunrise with the grown-ups,\" said the girl from the First Village, \"but I can step on stones all the way.\" The mother from the Second Village offered two carts. \"We'll pick up your old people first,\" she said.",
+      "listen": "sunrise",
+      "next": "d02"
+    },
+    "d01b": {
+      "type": "narration",
+      "text": "誰先當主人，用抽豆子的，第四村抽到了，南瓜女孩尖叫得連井底都有回音。她馬上開始算床，家裡三張，隔壁兩張，草堆可以睡五個。第一村的老人走不了那麼遠，雷尼說，先在第三村睡一晚。南瓜女孩說，到了她家，不准早睡，要講故事。",
+      "en": "You used beans to choose the first host, and the Fourth Village won. The girl screamed so loudly that the well screamed back. Then she counted beds. \"Three at my house, two next door, and five in the hay,\" she said. \"The old people can rest at our village on the way,\" said Renny. \"And nobody goes to sleep early!\" said the girl.",
+      "listen": "host",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "大地圖要掛起來了，四個村子畫得一樣大，一樣圓。愛爾莎問還有沒有要改的。南瓜女孩舉手，說有，她拿起筆，在自己家旁邊畫了一顆南瓜，畫得比四個村子加起來還要大。其他三個人看了，馬上伸手去搶那枝筆。",
+      "en": "It was time to hang up the map. All four villages were the same size now. \"Is there anything to change?\" asked Elsa. The girl took the pen and drew a pumpkin beside her house. It was bigger than all the villages together. The others jumped for the pen.",
+      "listen": "size",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "elsa",
+      "text": "畫吧，畫吧。路畫對了就好。我以前畫圖，不准人家多畫一筆。現在想想，那種圖，掛起來好冷清。",
+      "en": "Go on, draw whatever you like. The roads are right, and that's enough. I never used to let anyone add a single line. Those maps looked so lonely on the wall.",
+      "listen": "lonely",
+      "next": "br"
+    },
+    "br": {
+      "type": "branch",
+      "if": {
+        "flag": "q6-third-village"
+      },
+      "then": "z1",
+      "else": "z2"
+    },
+    "z1": {
+      "type": "ending",
+      "endingId": "third-village",
+      "title": "第三村最近每一家都在修桌子",
+      "entry": "市集固定在第三村，每個月一次。第一次就有人拿豆子換鴨蛋，兩家人說好明年要一起種，種在兩村中間。第一村的人帶著棉被來，第二村的車去接他們，車上坐了十一個老人，唱了一路的歌。大地圖掛在井邊，南瓜旁邊又多了一隻鵝，跟南瓜一樣大。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 8
+        }
+      ]
+    },
+    "z2": {
+      "type": "ending",
+      "endingId": "take-turns",
+      "title": "下個月的主人已經在晒棉被了",
+      "entry": "市集四個村子輪流辦，第一次在第四村。前一天晚上，草堆裡睡了九個人，故事講到第三個，大人先睡著了。隔天有人換種子，有人換鞋子，有人換到一個新的外號。大地圖掛在井邊，誰當主人，那個村子上就放一顆石頭，石頭很重，要兩個人抬。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 8
+        }
+      ]
+    }
+  }
+}

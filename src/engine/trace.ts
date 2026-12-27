@@ -11,7 +11,9 @@ type Progress = Pick<SaveData['progress'], 'flags' | 'story'>;
 /** 這個地方自己的事，做完了幾成（主線每一幕與支線各算一件） */
 export function shareOf(zone: Pick<Zone, 'id' | 'story'>, quests: readonly Pick<Quest, 'questId' | 'zone'>[], p: Progress): number {
   const own = [zone.story, ...quests.filter((q) => q.zone === zone.id).map((q) => q.questId)];
-  return own.filter((id) => p.story[id]?.ending).length / own.length;
+  // 只有兩件事的小地方，正在做的那一件算半件，中間那一階才看得到
+  const part = own.length < 3 ? own.filter((id) => p.story[id] && !p.story[id]!.ending && p.story[id]!.beat > 0).length / 2 : 0;
+  return (own.filter((id) => p.story[id]?.ending).length + part) / own.length;
 }
 /** 全王國的主線走了幾成 */
 export const kingdomShare = (main: readonly string[], p: Progress): number => main.filter((id) => p.story[id]?.ending).length / Math.max(1, main.length);
