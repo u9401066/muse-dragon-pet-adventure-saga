@@ -1,0 +1,830 @@
+{
+  "questId": "q3-forty-baskets",
+  "title": "幼龍買了四十簍魚",
+  "curriculum": [
+    "數 N-3-7",
+    "社 Ad-II-1",
+    "綜 Ba-II-3"
+  ],
+  "grade": 3,
+  "thread": "daily",
+  "remark": {
+    "title": "使個眼色就是出價",
+    "kind": "place",
+    "text": "幼龍的尾巴一舉，就買了四十簍魚。基隆的崁仔頂魚市場，買魚也要小心自己的手。那裡喊價的人叫「糶手」，他先看今天來了多少魚、魚好不好，再決定從多少錢開始喊。有的人想買，又不想讓旁邊的人知道，就把手舉得低低的，或是使一個眼色。糶手看見了，就把價錢往上加，所以他的眼睛要很尖。從前想當糶手，要跟著師傅，從打掃開始學，學好多年。這個地方從前有一條河，漁船停在河邊，岸比河高出一大截，像階梯一樣，臺語叫「崁仔」。店開在上面，就叫「崁仔頂」，魚要搬上去才賣得出去。規矩牌上寫的那七條，還有四十簍魚，是編出來的。",
+    "sketch": [
+      "喊價的人",
+      "手舉得低低的",
+      "一簍一簍的魚",
+      "河邊的階梯"
+    ],
+    "sources": [
+      "https://ah.lib.nccu.edu.tw/bitstream/140.119/135990/1/201401.pdf",
+      "https://tpomec.tp.edu.tw/archive/file/5bSB5LuU6aCCMTQ2MjQxMjYx5x512u0ls.pdf",
+      "https://news.pts.org.tw/article/450005"
+    ]
+  },
+  "status": "published",
+  "zone": "lamp-harbor-quay",
+  "giver": "葛楚",
+  "note": "傍晚的魚市，舉手就是要買。幼龍的鼻子停了一隻蒼蠅，牠一動，就買了四十簍小魚，明天中午以前要付錢。",
+  "needs": [
+    "done:ch-g3-harbor-bowl"
+  ],
+  "cast": {
+    "woman": "葛楚",
+    "girl": "黛娜",
+    "cook": "船上的廚師",
+    "carter": "賣餅的老闆"
+  },
+  "remembers": {
+    "name": "黛娜",
+    "note": "小豆號的船主，說話很小聲。葛楚沒有聽見她的名字，喊了三天「最後那一堆」。"
+  },
+  "beats": [
+    {
+      "object": "gertrude",
+      "at": "a01",
+      "until": "b01",
+      "objective": "太陽快下山了，魚市裡擠滿了人，可是沒有人說話。去看看葛楚在做什麼"
+    },
+    {
+      "object": "price-board",
+      "at": "b01",
+      "until": "c01",
+      "objective": "葛楚要你看看牆上的規矩，尾巴舉起來到底算不算"
+    },
+    {
+      "object": "dana",
+      "at": "c01",
+      "until": "d01",
+      "objective": "捕小魚的女孩坐在空魚簍旁邊，去問她這些魚怎麼吃"
+    },
+    {
+      "object": "ship-big",
+      "at": "d01",
+      "until": "e01",
+      "objective": "推著魚去找那條叫 LONG WAY 的大船，船上的廚師要做五十個人的飯"
+    },
+    {
+      "object": "snack-stall",
+      "at": "e01",
+      "until": "f01",
+      "objective": "還剩下十簍小魚。跟黛娜去問賣海菜餅的老闆"
+    },
+    {
+      "object": "gertrude",
+      "at": "f01",
+      "objective": "錢數好了，把一百六十枚交給葛楚"
+    }
+  ],
+  "adds": [
+    {
+      "id": "dana",
+      "kind": "npc",
+      "sprite": "girl",
+      "name": "黛娜",
+      "at": [
+        25,
+        18
+      ],
+      "talk": [
+        "（她一直低著頭補漁網。你好像聽見她說了什麼，可是聲音太小了。）"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "dana",
+      "ending": "dana-shouted",
+      "talk": [
+        "我今天跟十一條船打招呼！上岸以後，也跟十一個人打招呼。有一個人不認識我，他也說早安。",
+        "我說話還是小小聲的。可是要說名字的時候，我會先吸一口氣。"
+      ]
+    },
+    {
+      "object": "dana",
+      "ending": "dana-banner",
+      "talk": [
+        "這塊布我每天都洗，洗完再把名字寫一次。幼龍踩的四個腳印洗不掉，買魚的人說，看到腳印就知道是我的魚。",
+        "昨天有一個小弟弟不敢說話，我就借他炭筆。他寫了三個字：「有餅嗎？」"
+      ]
+    },
+    {
+      "object": "gertrude",
+      "talk": [
+        "小豆號的黛娜，今天三十五簍！你聽，我喊得多清楚。以前我沒聽見，就喊「那一堆」，真不應該。",
+        "現在我會先走下來，把耳朵靠過去，問到聽見為止。",
+        "你家小龍的尾巴，今天有沒有放好？我可是看得一清二楚喔！"
+      ]
+    },
+    {
+      "object": "snack-stall",
+      "talk": [
+        "牌子換新的了：“Dana’s fish cakes!” 黛娜的小魚餅！攤子前面排了七個人，最後面坐著一隻貓。",
+        "貓的前面放著一枚銅幣。沒有人知道牠從哪裡拿來的。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "太陽快要下山，船一條一條回來了。魚市裡擠滿了人，地上擺著一簍一簍的魚。奇怪的是，沒有一個人講話，每個人都把手放在口袋裡。",
+      "en": "The boats are back. The fish market is full of people. But nobody talks!",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "他們的手都很冷嗎？",
+      "en": "Are their hands cold?",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "gentle",
+      "text": "不是。這裡在喊價，舉手就是說「我要買」。你看，那位賣魚的太太站在木箱上，她喊一個價錢，誰舉手，魚就是誰的。",
+      "en": "Raise your hand, and you buy the fish.",
+      "listen": "hand",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "喊價的人叫葛楚，聲音比霧鐘還大。「大魚一簍！五十枚！」一隻手舉起來。「賣了！海鷗號的，謝謝！下一堆！」她喊得好快，一眨眼就賣掉六簍。",
+      "en": "Gertrude has a very big voice. “Sold! Next!”",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "最後只剩下牆邊的一大堆小魚。旁邊站著一個女孩，大概十六歲，褲管捲得高高的，一直低著頭。葛楚看看那堆魚，又看看名單。別的船都寫了名字，只有最後一行是空的。",
+      "en": "The last fish are small. A girl stands next to them.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "最後那一堆！小魚四十簍，一簍四枚！有沒有人要？……有沒有人要？",
+      "en": "Forty baskets! Four coins a basket!",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "大家都看著自己的腳。這時候，一隻蒼蠅停在幼龍的鼻子上。幼龍想打噴嚏，又不敢出聲，憋得整張臉都紅了。然後，牠的尾巴咻的一聲，舉得比誰都高。",
+      "en": "A fly sits on the dragon’s nose. Up goes the tail!",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "賣了！四十簍，全部！",
+      "en": "Sold!",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "……什麼？",
+      "en": "What?",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "所有的人一起轉過頭來。有人笑出聲音，有人拍拍幼龍的背，說牠好大方。那個女孩也抬起頭，眼睛張得好大，好像看見魚自己站起來走路。",
+      "en": "Everybody looks at the dragon.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我沒有舉手！我舉的是尾巴！尾巴又不是手！",
+      "en": "That was my tail! It is not a hand!",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "站近一點，我耳朵不好。……你說什麼？尾巴？我喊價三十年，還沒有人用尾巴買過。你先去看牆上的規矩，看完再來跟我說，尾巴算不算！",
+      "en": "Read the rules on the wall.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "魚市的規矩寫在牌子上，一條一條，字寫得又大又黑。牌子旁邊有好多手印，都是溼的，看來每天都有人站在這裡看。",
+      "en": "The rules are on the wall.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "魚市的規矩",
+      "text": "一、喊價的時候，舉手就是要買。舉得最高的那一個，魚就是他的。\n\n二、抓癢、打招呼、趕蒼蠅，都請先把手放下來。舉起來了，就不可以說「我不是那個意思」。\n\n三、今天買的魚，明天中午以前要付錢。付不出來，以後就不可以再進來買。\n\n四、一簍魚放到第二天下午，就不新鮮了。買了幾簍，自己要想辦法用完，不可以倒進海裡。\n\n五、賣魚的人，要先跟喊價的人說自己的名字，還有船的名字。喊價的人會大聲喊出來，買魚的人才知道，這條魚是誰天沒亮就出去捕的。\n\n六、名字要說得讓喊價的人聽見。她的耳朵不好，請多說幾次。\n\n七、“No running. No crying. Cats pay, too.” 不可以跑，不可以哭，貓也要付錢。",
+      "glossary": [
+        {
+          "word": "喊價",
+          "meaning": "大聲說出價錢，問有沒有人要買"
+        },
+        {
+          "word": "簍",
+          "meaning": "用竹子編的籃子，可以裝魚"
+        },
+        {
+          "word": "新鮮",
+          "meaning": "剛抓到、剛做好，還沒有壞"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q3-forty-baskets-p01-1",
+          "level": "retrieve",
+          "prompt": "今天傍晚買的魚，什麼時候以前要付錢？",
+          "choices": [
+            "今天半夜以前",
+            "明天中午以前",
+            "後天早上以前",
+            "什麼時候都可以"
+          ],
+          "answer": 1,
+          "explanation": "第三條寫著：「今天買的魚，明天中午以前要付錢。」"
+        },
+        {
+          "id": "q3-forty-baskets-p01-2",
+          "level": "infer",
+          "prompt": "幼龍說「我舉的是尾巴，不是手」。照第二條看，葛楚最可能怎麼回答？",
+          "choices": [
+            "尾巴不是手，那就不算",
+            "龍不可以進來魚市買魚",
+            "舉起來了，就要算數",
+            "下一次再舉手就好了"
+          ],
+          "answer": 2,
+          "explanation": "第二條說，就算是抓癢、趕蒼蠅，舉起來就不可以說「我不是那個意思」。幼龍的尾巴舉得比誰都高，也要算數。"
+        },
+        {
+          "id": "q3-forty-baskets-p01-3",
+          "level": "infer",
+          "prompt": "喊價的人為什麼要喊出捕魚的人叫什麼名字？",
+          "choices": [
+            "讓買的人知道，魚是誰辛苦捕的",
+            "讓捕魚的人趕快過來付錢",
+            "讓貓知道今天有什麼魚",
+            "讓大家比一比誰的名字好聽"
+          ],
+          "answer": 0,
+          "explanation": "第五條說，喊出來，「買魚的人才知道，這條魚是誰天沒亮就出去捕的」。"
+        },
+        {
+          "id": "q3-forty-baskets-p01-4",
+          "level": "interpret",
+          "prompt": "葛楚剛才只喊「最後那一堆」，沒有喊名字。看了第五條和第六條，你猜是為什麼？",
+          "choices": [
+            "小魚太便宜，不用喊名字",
+            "葛楚不喜歡那個女孩",
+            "規矩牌上忘了寫這一條",
+            "女孩說了名字，葛楚沒聽見"
+          ],
+          "answer": 3,
+          "explanation": "第六條說，葛楚的耳朵不好，名字要多說幾次。名單最後一行是空的，很可能是女孩說得太小聲，她沒有聽見。"
+        }
+      ],
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "第二條……「趕蒼蠅」……怎麼連蒼蠅都寫進去了！",
+      "en": "It even says “flies”!",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "舉起來就算數。這是大家都守的規矩，我們也要守。四十簍，一簍四枚，一共是一百六十枚，明天中午以前要付。",
+      "en": "Forty times four. One hundred and sixty coins.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "choice",
+      "prompt": "你摸摸口袋，錢不夠。你想怎麼跟葛楚說？",
+      "options": [
+        {
+          "text": "「我們買了，一定會付錢。」",
+          "next": "b05a"
+        },
+        {
+          "text": "「可不可以只買一簍？」",
+          "next": "b05b"
+        }
+      ]
+    },
+    "b05a": {
+      "type": "narration",
+      "text": "葛楚彎下腰，把手放在耳朵旁邊，聽你又說了一次。她點點頭，在簿子上寫：「小龍，四十簍，明天中午。」她說，肯認帳的客人，她最喜歡。",
+      "en": "“Good. Pay by noon,” says Gertrude.",
+      "next": "b06"
+    },
+    "b05b": {
+      "type": "narration",
+      "text": "葛楚搖搖頭。「你買一簍，剩下三十九簍，今天就沒有人要了。那個孩子從天沒亮忙到現在呢。」你看了看那個女孩，她的手指頭都是紅的。你說，那就四十簍。",
+      "en": "“Forty,” says Gertrude. You say, “Yes. Forty.”",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "可是我吃不完四十簍。我算過了，我最多吃三簍。……四簍。",
+      "en": "I can eat three. Maybe four.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "determined",
+      "text": "那就賣給別人。我們買多少錢，就賣多少錢。魚到明天下午就不新鮮了，所以要快。先去問那個女孩，這些是什麼魚，怎麼吃才好吃。",
+      "en": "We can sell them. First, ask the girl.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "女孩坐在空魚簍上，正在補一張小小的漁網。她看見你們走過來，馬上站起來，手不知道要放在哪裡，最後把漁網抱在胸前。",
+      "en": "The girl holds her small net.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "girl",
+      "expr": "sad",
+      "text": "……對不起……你們不想要的話……我可以……",
+      "en": "I am sorry...",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "她的聲音越說越小，最後幾個字，你們一個都沒聽見。幼龍把耳朵貼過去，貼得好近，差一點貼到她的臉。她嚇了一跳，忍不住笑了出來。",
+      "en": "Her voice is very small. The dragon comes close. She laughs.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你再說一次！我的耳朵很大，你可以說小聲一點沒關係！",
+      "en": "My ears are big. Say it again!",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "我說，你們不想要的話，我可以拿回去。前天跟昨天也沒有人買，我都拿回去了。你們……是第一個買我的魚的人。",
+      "en": "You are the first people to buy my fish.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "她一說完，臉就紅了，因為大家都知道，幼龍只是想打噴嚏。她叫黛娜，自己一個人划一條小船出海，船的名字叫小豆號。這是她出來捕魚的第三天。",
+      "en": "Her name is Dana. Her boat is the Little Bean.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "gentle",
+      "text": "黛娜，妳有跟葛楚說妳的名字嗎？",
+      "en": "Did you tell Gertrude your name?",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "說了三次。第一次她說：「什麼？」第二次她說：「蛤？」第三次後面的人在排隊，我就說，沒關係，不用寫了。",
+      "en": "I told her three times. She did not hear me.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "難怪她只喊「最後那一堆」！大家都不知道這是妳抓的魚！",
+      "en": "So nobody knows it is your fish!",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "黛娜把一簍魚拿到你們面前。魚只有手掌那麼長，可是每一條都亮晶晶的，排得整整齊齊，頭全部朝著同一邊，上面還蓋著溼溼的海草。",
+      "en": "The fish are small, but they shine.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "小魚的刺軟軟的，烤一烤，整條都可以吃。用鹽醃起來，可以放很久。我阿嬤還會把牠們切碎，放進餅裡面。",
+      "en": "You can grill them, salt them, or put them in a cake.",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "hungry",
+      "text": "餅！",
+      "en": "Cake!",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "choice",
+      "prompt": "四十簍小魚，明天中午以前要賣完。先去找誰？",
+      "options": [
+        {
+          "text": "船上的廚師，一條大船有好多人要吃飯",
+          "next": "c14a"
+        },
+        {
+          "text": "路邊的貓，牠看起來最想要",
+          "next": "c14b"
+        }
+      ]
+    },
+    "c14a": {
+      "type": "narration",
+      "text": "大家都點頭。港口停著一條好大的船，叫 LONG WAY，船上有五十個水手，天天都要吃飯。",
+      "en": "The big ship has fifty sailors. They eat every day!",
+      "next": "c15"
+    },
+    "c14b": {
+      "type": "narration",
+      "text": "貓馬上走過來坐好，可是牠沒有口袋，也沒有錢。規矩第七條寫得很清楚，貓也要付錢。貓看了看牌子，慢慢走掉了。你們決定去找船上的廚師。",
+      "en": "The cat has no money. You go to the big ship.",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "可是船上的人都說海語。我只會說 hello，而且說得很小聲。",
+      "en": "They speak the sea language. I can only say “hello”.",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "smile",
+      "text": "那我們先想好要說哪幾句，寫在板子上。聽不清楚，還看得到。",
+      "en": "Let’s write it on a board.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "天一亮，你們就推著車來了。大船的廚師靠在船邊，圍裙上都是麵粉。幼龍把板子舉起來，上面寫著：“FRESH FISH! 4 A BASKET!” 還畫了一條會笑的魚。",
+      "en": "“FRESH FISH! 4 A BASKET!” says the board.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "cook",
+      "expr": "neutral",
+      "text": "“Fresh? How fresh?”",
+      "en": "How fresh?",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "廚師皺著鼻子，指指魚，又指指太陽。他一定是在問，這些魚新不新鮮，什麼時候抓的。黛娜的嘴巴動了動，沒有聲音出來。",
+      "en": "He points at the fish. He points at the sun.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "choice",
+      "prompt": "廚師問 “How fresh?” 你幫黛娜在板子上寫哪一句？",
+      "options": [
+        {
+          "text": "“Yesterday morning!”",
+          "next": "d05a"
+        },
+        {
+          "text": "“Very big fish!”",
+          "next": "d05b"
+        },
+        {
+          "text": "“Hello! Hello!”",
+          "next": "d05c"
+        }
+      ]
+    },
+    "d05a": {
+      "type": "narration",
+      "text": "昨天早上！廚師拿起一條魚聞了聞，又看看牠的眼睛，亮亮的。他豎起大拇指，然後對著黛娜伸出十根手指頭，再伸出兩根。",
+      "en": "He smells a fish. He holds up ten fingers, then two.",
+      "next": "d06"
+    },
+    "d05b": {
+      "type": "narration",
+      "text": "很大的魚？廚師看看手掌那麼長的小魚，又看看板子，哈哈大笑。你趕快擦掉，改成 “Yesterday morning!” 昨天早上。他聞了聞魚，伸出十根手指頭，再伸出兩根。",
+      "en": "The fish are not big! He laughs. Then he holds up ten fingers, and two.",
+      "next": "d06"
+    },
+    "d05c": {
+      "type": "narration",
+      "text": "廚師也揮揮手說 “Hello! Hello!” 揮了好久，魚還是沒有賣出去。你趕快改成 “Yesterday morning!” 昨天早上。他聞了聞魚，伸出十根手指頭，再伸出兩根。",
+      "en": "“Hello! Hello!” You wave for a long time. Then he holds up ten fingers, and two.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "cook",
+      "expr": "smile",
+      "text": "“Twelve baskets, please! What is your name?”",
+      "en": "Twelve baskets, please! What is your name?",
+      "listen": "name",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "十二簍！黛娜高興得跳起來。廚師又問了一句，手指著她。他在問，妳叫什麼名字？黛娜吸了一口氣，把手圈在嘴巴旁邊。",
+      "en": "Twelve baskets! And he wants to know her name.",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "girl",
+      "expr": "determined",
+      "text": "“Dana!”",
+      "en": "Dana!",
+      "listen": "Dana",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "這一聲又長又亮，連桅杆上的海鷗都飛起來了。廚師點點頭，在自己的單子上寫：“Dana, 12.” 黛娜盯著那幾個字看了好久，好像不敢相信那是自己。",
+      "en": "He writes, “Dana, 12.”",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "妳的聲音很大嘛！昨天藏在哪裡？",
+      "en": "You have a big voice! Where was it yesterday?",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "在海上，我都是這樣跟別的船打招呼的。海上只有風，我不會怕。可是在魚市，好多人一起看我，我的聲音就跑掉了。",
+      "en": "At sea, I am not afraid. In the market, I am.",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "narration",
+      "text": "接下來，你們去找鹽販。他正好要回山裡，山裡的人很少吃到魚。他說：「醃好的小魚，放一個月也不會壞。我要十八簍！」黛娜和他一起撒鹽，一層魚，一層鹽，撒得兩隻手白白的。",
+      "en": "The salt man takes eighteen baskets. A layer of fish, a layer of salt.",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "十二簍加十八簍，是三十簍。四十簍減掉三十簍，還剩下十簍。",
+      "en": "Thirty baskets are gone. Ten are left.",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "narration",
+      "text": "太陽越爬越高了。你們推著最後十簍魚，走過整條大街。旅店說今天的魚夠了，賣繩子的說他不吃魚，貓跟在後面走了很遠很遠。",
+      "en": "The sun is high. Nobody wants the last ten baskets.",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "剩下十簍，就是四十枚。我們快要沒有時間了！要不要我再吃三簍？……四簍？",
+      "en": "Ten baskets. Forty coins. Hurry!",
+      "next": "d16"
+    },
+    "d16": {
+      "type": "narration",
+      "text": "這時候，黛娜停下來，用力聞了聞。前面有一個攤子，正在烤海菜餅，香味飄得整條街都是。她想起阿嬤的話，把小魚切碎，放進餅裡面。她看看你們，自己走過去了。",
+      "en": "Dana smells the cakes. She has an idea.",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "賣海菜餅的老闆一邊翻餅，一邊喊：“Hot! Hot! Hot!” 他的餅圓圓的，綠綠的，看起來很好吃，可是攤子前面一個客人也沒有。",
+      "en": "“Hot! Hot! Hot!” But there are no customers.",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "老闆，請問……請問你的餅，可不可以放小魚？",
+      "en": "Can you put fish in your cakes?",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "line",
+      "speaker": "carter",
+      "text": "妳說什麼？大聲一點，火劈哩啪啦的，我聽不見！",
+      "en": "What? I can’t hear you!",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "choice",
+      "prompt": "黛娜回頭看你。你要怎麼幫她？",
+      "options": [
+        {
+          "text": "站到她旁邊，陪她再說一次",
+          "next": "e05a"
+        },
+        {
+          "text": "幫她把話大聲說出來",
+          "next": "e05b"
+        }
+      ]
+    },
+    "e05a": {
+      "type": "narration",
+      "text": "你走過去，站在黛娜旁邊，什麼話也沒有說。她看看你，又看看幼龍，把手圈在嘴巴旁邊，就像在海上跟別的船打招呼那樣。",
+      "en": "You stand next to her. She takes a big breath.",
+      "next": "e06"
+    },
+    "e05b": {
+      "type": "narration",
+      "text": "你正要開口，黛娜拉拉你的袖子，搖搖頭。「我自己來。」她說。她把手圈在嘴巴旁邊，就像在海上跟別的船打招呼那樣。",
+      "en": "“I can do it,” says Dana.",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "line",
+      "speaker": "girl",
+      "expr": "determined",
+      "text": "我是黛娜！小豆號的黛娜！我有很新鮮的小魚！放進餅裡面，會很好吃！",
+      "en": "I am Dana! I have fresh fish! Put them in your cakes!",
+      "next": "e07"
+    },
+    "e07": {
+      "type": "narration",
+      "text": "老闆嚇了一跳，餅差一點飛出去。他說，那就先試一塊看看。黛娜把小魚切碎，拌進麵糊裡，倒在鐵板上。滋——白白的煙冒起來，好香好香。",
+      "en": "They try one. It smells so good!",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "最後十簍",
+      "text": "第一塊餅，老闆自己吃。\n\n他咬了一口，沒有說話。再咬一口，還是沒有說話。幼龍急得在旁邊踩來踩去。\n\n「怎麼樣？好不好吃？你快說！」\n\n老闆把整塊餅都吃完，舔舔手指頭，才說：「我賣了八年的餅，今天才知道，我的餅少了什麼。」\n\n第二塊餅，切成四份。你一份，希爾薇一份，黛娜一份，幼龍一份。幼龍的那一份，才放上手就不見了。\n\n「我還沒有看清楚。」幼龍說，「可不可以再看一塊？」\n\n有一個搬貨的人走過去，又走回來。「那是什麼？」\n\n「小魚餅。」黛娜說。她看看你，把聲音放大：「小魚餅！小豆號的小魚！早上……不對，昨天早上抓的！」\n\n搬貨的人買了兩塊。他一邊走一邊吃，走到哪裡，哪裡的人就問他在吃什麼。\n\n不一會兒，攤子前面排了一條好長的隊。有人還帶了自己的盤子。老闆一個人翻餅，翻得滿頭都是汗。\n\n「小妹妹，」他回過頭來喊，「妳那邊還有幾簍？」\n\n「十簍！」\n\n「全部給我！明天還有沒有？」\n\n黛娜張開嘴巴，又閉起來，用力點了好多下頭。\n\n幼龍看著空空的推車，算了又算。「全部賣完了。」牠說，「那……我是不是也可以買一塊？用手舉的那一種。」",
+      "next": "e08"
+    },
+    "e08": {
+      "type": "narration",
+      "text": "你們把錢全部倒在木箱上，一枚一枚數，十枚疊成一堆，一共疊了十六堆。剛好是一百六十枚，一枚不多，一枚不少。",
+      "en": "Sixteen piles of ten coins!",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "中午快到了，要去付錢了。幼龍怕自己忘記，想先在心裡想一遍。幫牠把四十簍魚去了哪裡，照順序排好。",
+      "items": [
+        "幼龍的尾巴舉起來，買下四十簍魚",
+        "船上的廚師買走十二簍",
+        "鹽販醃了十八簍，要帶進山裡",
+        "賣餅的老闆買走最後十簍",
+        "木箱上疊了十六堆銅幣"
+      ],
+      "hint": "先想魚是怎麼來的，錢是最後才數的。",
+      "explanation": "先買了四十簍，再賣出十二簍、十八簍和十簍。全部賣完以後，才有錢可以疊成十六堆。",
+      "next": "f01"
+    },
+    "f01": {
+      "type": "narration",
+      "text": "離中午只剩一點點時間，你們把十六堆銅幣交給葛楚。她一堆一堆數完，把簿子上的「小龍，四十簍」畫掉。\n\n傍晚，魚市又擠滿了人，大家的手又都放在口袋裡。葛楚看著站在後面的黛娜。",
+      "en": "You pay Gertrude before noon. In the evening, she looks at Dana.",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "今天賣餅的來跟我說，他要買「黛娜的魚」。鹽販也說黛娜，連船上的廚師都說黛娜。我查了簿子，裡面沒有黛娜。黛娜是誰啊？",
+      "en": "Everyone wants Dana’s fish. Who is Dana?",
+      "next": "f03"
+    },
+    "f03": {
+      "type": "choice",
+      "prompt": "黛娜下午又出海，捕了三十簍小魚。她要怎麼讓葛楚聽見她的名字？",
+      "options": [
+        {
+          "text": "站到木箱旁邊，自己大聲說",
+          "next": "g01"
+        },
+        {
+          "text": "把名字寫在布上，掛在魚簍前面",
+          "next": "h01"
+        }
+      ]
+    },
+    "g01": {
+      "type": "narration",
+      "text": "黛娜從後面走出來。大家都在看她，她的耳朵紅紅的。她看了看幼龍，幼龍把尾巴舉得好高，又趕快用兩隻手壓下去。她笑了，把手圈在嘴巴旁邊。",
+      "en": "Dana walks to the front. Everyone looks at her.",
+      "next": "g02"
+    },
+    "g02": {
+      "type": "line",
+      "speaker": "girl",
+      "expr": "determined",
+      "text": "我就是黛娜！我的船叫小豆號！",
+      "en": "I am Dana! My boat is the Little Bean!",
+      "next": "g03"
+    },
+    "g03": {
+      "type": "line",
+      "speaker": "woman",
+      "expr": "gentle",
+      "text": "聽見了！……哎呀，妳早就跟我說過了，對不對？說了三次。我說「什麼」，妳就不說了。是我不好，我應該走下來聽。",
+      "en": "I hear you! I am sorry, Dana.",
+      "next": "g04"
+    },
+    "g04": {
+      "type": "narration",
+      "text": "葛楚拿起筆，在名單上寫了好大的兩個字。然後她站回木箱上，吸了好大一口氣。這一次，她沒有喊「最後那一堆」。",
+      "en": "She writes the name in the book. Then she stands on the box.",
+      "next": "g05"
+    },
+    "g05": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "小豆號！黛娜！小魚三十簍！",
+      "en": "The Little Bean! Dana! Thirty baskets!",
+      "next": "g06"
+    },
+    "g06": {
+      "type": "narration",
+      "text": "口袋裡的手一隻一隻舉起來，賣餅的老闆還舉了兩隻。黛娜站在人群中間，聽見自己的名字從屋頂那麼高的地方落下來。她說，好奇怪，聽起來好像很厲害的人。",
+      "en": "So many hands go up!",
+      "next": "end1"
+    },
+    "end1": {
+      "type": "ending",
+      "endingId": "dana-shouted",
+      "title": "黛娜在魚市大聲說出名字",
+      "entry": "幼龍的鼻子停了一隻蒼蠅，尾巴一舉，就買下四十簍小魚。我們賣給廚師十二簍、鹽販十八簍、賣餅的老闆十簍，剛好一百六十枚。捕魚的女孩說話很小聲，喊價的葛楚沒聽見她的名字，只好喊「最後那一堆」。今天她自己走到前面，大聲說：我是黛娜！",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 24
+        },
+        {
+          "kind": "item",
+          "id": "star-berry"
+        }
+      ]
+    },
+    "h01": {
+      "type": "narration",
+      "text": "黛娜跟賣餅的老闆借了一塊白布，用炭筆寫上：「小豆號，黛娜。」布的邊邊，她又寫了一次海語：“DANA”。幼龍幫忙踩住布的角，不讓風吹走，踩出了四個腳印。",
+      "en": "She writes her name on a white cloth: “DANA”.",
+      "next": "h02"
+    },
+    "h02": {
+      "type": "narration",
+      "text": "白布掛在魚簍前面，連站在最後面的人都看得見。葛楚走下木箱，走到布的前面，把上面的字一個一個念出來。",
+      "en": "Gertrude reads the cloth.",
+      "next": "h03"
+    },
+    "h03": {
+      "type": "line",
+      "speaker": "woman",
+      "expr": "gentle",
+      "text": "小豆號，黛娜。……哎呀，妳早就跟我說過了，對不對？說了三次。我說「什麼」，妳就不說了。是我不好。以後說話小聲的人，都可以用寫的！",
+      "en": "Dana! I am sorry. You can write it down.",
+      "next": "h04"
+    },
+    "h04": {
+      "type": "narration",
+      "text": "葛楚回到木箱上，吸了好大一口氣。這一次，她沒有喊「最後那一堆」。",
+      "en": "She stands on the box. She takes a big breath.",
+      "next": "h05"
+    },
+    "h05": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "小豆號！黛娜！小魚三十簍！",
+      "en": "The Little Bean! Dana! Thirty baskets!",
+      "next": "h06"
+    },
+    "h06": {
+      "type": "narration",
+      "text": "口袋裡的手一隻一隻舉起來，賣餅的老闆還舉了兩隻。第二天傍晚，又有兩個說話小聲的漁夫，也帶了自己的布來。黛娜幫他們寫字，寫得又大又黑。",
+      "en": "So many hands go up! The next evening, two more fishermen bring a cloth.",
+      "next": "end2"
+    },
+    "end2": {
+      "type": "ending",
+      "endingId": "dana-banner",
+      "title": "黛娜的名字掛在魚簍前面",
+      "entry": "黛娜說話很小聲，在魚市裡，她的魚只叫「最後那一堆」。幼龍趕蒼蠅，尾巴一舉，把四十簍全買了下來！我們賣給廚師、鹽販和賣餅的老闆，剛好湊到一百六十枚，一枚也沒有少。現在她把名字寫在白布上，掛在魚簍前面，不用大聲說，誰都看得見。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 24
+        },
+        {
+          "kind": "item",
+          "id": "star-berry"
+        }
+      ]
+    }
+  }
+}

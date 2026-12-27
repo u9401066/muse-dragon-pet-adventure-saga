@@ -5,7 +5,7 @@ import { finished } from '../engine/library.ts';
 import type { Backend, BookState } from '../save/book.ts';
 import { countOf } from '../save/actions.ts';
 import type { SaveData } from '../save/types.ts';
-import { chapterTitle, quests, readings, zones } from './content.ts';
+import { chapterTitle, quests, readings, towns, zones } from './content.ts';
 import { her } from './knight.ts';
 
 export interface Keeping { where: Backend['where']; slot: number; state: BookState; savedAt: string; onSave: () => Promise<boolean>; onLeave: () => void }
@@ -15,7 +15,7 @@ const STATE = { saved: '已存好', saving: '正在寫…', failed: '還沒存�
 export function Record({ save, keep }: { save: SaveData; keep: Keeping }) {
   const [done, setDone] = useState('');
   const { progress: p, dragon, sylvie } = save, at = zones.find((z) => z.id === save.player.mapPos?.zone)?.name ?? '王國全圖';
-  const ended = zones.filter((z) => p.story[z.story]?.ending), acts = quests.filter((q) => p.story[q.questId]?.ending);
+  const ended = towns.filter((z) => p.story[z.story]?.ending), acts = quests.filter((q) => p.story[q.questId]?.ending);
   const right = Object.values(p.subjects).reduce((n, s) => n + s.correct, 0), all = Object.values(p.subjects).reduce((n, s) => n + s.answered, 0);
   const rows: [string, string][] = [
     ['目前在', at], ['旅伴', `${her()} ${sylvie.level} 級、${dragon.name || '幼龍'}（${STAGE_NAME[dragon.stage]}）${levelOf(dragon.xp)} 級`],

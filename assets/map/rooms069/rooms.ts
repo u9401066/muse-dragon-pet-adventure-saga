@@ -27,6 +27,8 @@ export const rooms: Readonly<Record<string, ReturnType<typeof scene>>> = {
 
   'three-lamps-harbor/inn-hall': scene('ocean', 'net', 'basin', 'fern', 'dishes', 'lantern'),
   'three-lamps-harbor/shed-hall': scene('dust', 'tools', 'rope', 'anchor', 'crate', 'winch'),
+  'lamp-harbor-quay/trade-hall': scene('ocean', 'crate', 'jars', 'cloak', 'fern', 'lantern'),
+  'lamp-harbor-hill/pickle-hall': scene('reed', 'basket', 'pots', 'net', 'herb-bundle'),
   'crossroads-inn/inn-hall': scene('wine', 'cloak', 'boots', 'quilt', 'dishes', 'lantern'),
   'crossroads-inn/stable-hall': scene('straw', 'hay', 'basket', 'rope', 'herb-bundle'),
   'crossroads-inn/relay-post': scene('dust', 'mail', 'bench', 'boots', 'rope', 'lantern'),

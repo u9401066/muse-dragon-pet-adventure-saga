@@ -14,6 +14,8 @@ const briefs: Record<string, string> = {
   'everlight': 'bread:bakery herb:herb-house lamp:shop-house paper:school',
   'millstone': 'grain:mill clay:house-b herb:school',
   'three-lamps-harbor': 'fish:net-house barrel:boat-shed salt:lost-found bread:inn',
+  'lamp-harbor-quay': 'salt:fish-hall barrel:warehouse timber:crane fish:paint-shed tea:trade-shop',
+  'lamp-harbor-hill': 'tea:lookout clay:pickle-house herb:gaia-house bread:danny-house',
   'crossroads-inn': 'smith:smithy bread:inn barrel:stable timber:relay-house lamp:inn',
   'chime-watch': 'wool:sheep-hut lamp:watch-tower timber:tower-stair herb:sheep-hut tea:watch-tower',
   'east-post': 'dye:laundry smith:post-smithy bread:mess-hall lamp:guard-house timber:old-beacon',

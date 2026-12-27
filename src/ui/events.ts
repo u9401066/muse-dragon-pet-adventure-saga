@@ -5,12 +5,12 @@ import { shutOn } from '../engine/closing.ts';
 import { closedTo, nextStop, sealed, tooEarly, unfinished, volumeOf } from '../engine/quest.ts';
 import { retell } from '../engine/retell.ts';
 import type { SaveData } from '../save/types.ts';
-import { foeById, inMist, journey, quests, scriptOf, zones } from './content.ts';
+import { foeById, inMist, journey, quests, scriptOf, towns, zones } from './content.ts';
 import { acts, VOLUME } from './saga.ts';
 
 type Progress = SaveData['progress'];
 export interface Count { done: number; all: number }
-const placeOf = new Map([...questZones.map((q) => [q.id, q.zone] as const), ...zones.map((z) => [z.story, z.id] as const)]);
+const placeOf = new Map([...questZones.map((q) => [q.id, q.zone] as const), ...towns.map((z) => [z.story, z.id] as const)]);
 const SIDE = questZones.filter((q) => !q.title);
 const count = (ids: readonly string[], p: Progress): Count => ({ done: ids.filter((id) => p.story[id]?.ending).length, all: ids.length });
 /** 這個地方的主線，只算到現在這一卷：後面幾卷還會回來的，先不說 */

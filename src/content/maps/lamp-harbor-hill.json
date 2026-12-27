@@ -1,0 +1,584 @@
+{
+  "id": "lamp-harbor-hill",
+  "name": "坡上街",
+  "grade": 3,
+  "term": "winter",
+  "seq": 3,
+  "story": "ch-g3-harbor-bowl",
+  "ward": "three-lamps-harbor",
+  "water": "sea",
+  "epigraph": "三燈港的樓梯街，船員的家都在這裡",
+  "spawn": [
+    16,
+    34
+  ],
+  "lamp": [
+    19,
+    34
+  ],
+  "exits": [
+    {
+      "at": [
+        16,
+        37
+      ],
+      "dir": "south",
+      "label": "往南，下坡回老碼頭",
+      "to": "three-lamps-harbor"
+    },
+    {
+      "at": [
+        15,
+        0
+      ],
+      "dir": "north",
+      "label": "往北，回長明城的大路"
+    }
+  ],
+  "rows": [
+    "TTTTTTTTTTTTTTT==TTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTT==TTTTTTTTTTTTTTTTT",
+    "TT==============================TT",
+    "TT==============================TT",
+    "TTTTTTTTTTT::TTTTTTTT:TTTTTTHHH:TT",
+    "TTTTTTTTTTT::TTTTTTTT.HHHHH.HHH.TT",
+    "TTTTTTTTTTT::TTTTTTTT.HHHHH.HHH.TT",
+    "TTTTTTTTTTT::TTTTTTTT.HHHHH.HHH.TT",
+    "TTTTTTTTTTT::TTTTTTTT.......HHH.TT",
+    "TTTTTTTTTTT::TTTTTTTT...........TT",
+    "TT==============================TT",
+    "TT==============================TT",
+    "TTTTT::TTTTTTTTTTTHH:HHTTTTTTTTTTT",
+    "TTTTT::TTTTTTTTTTTHH:HHTTTTTTTTTTT",
+    "TTTTT::TTTTTTTTTTTHH:HHTTTTTTTTTTT",
+    "TTTTT::TTTTTTTTTTTHH:HHTTTTTTTTTTT",
+    "TTTTT::TTTTTTTTTTTHH:HHTTTTTTTTTTT",
+    "TTTTT::TTTTTTTTTTTHH:HHTTTTTTTTTTT",
+    "TT==============================TT",
+    "TT==============================TT",
+    "TTTTTTT::TT............TTTT::TTTTT",
+    "TTTTTTT::.T............TTTT::TTTTT",
+    "TTTTTT.::TT............TTTT::TTTTT",
+    "TTTTTTT::TT............TTTT::TTTTT",
+    "TTTTHHH::TT............HHHT::TTTTT",
+    "TTTTHHH::TT............HHHT::TTTTT",
+    "TT==============================TT",
+    "TT==============================TT",
+    "TTTTTTTTTTTTTTHH:HHTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTHH:HHTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTHH:HHTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTHH:HHTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTHHHTHH:HHTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTHHH.HH:HHTTTTTTTTTTTTTTT",
+    "TT==============================TT",
+    "TT==============================TT",
+    "TTTTTTTTTTTTTTTT==TTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTT==TTTTTTTTTTTTTTTT"
+  ],
+  "objects": [
+    {
+      "id": "lookout",
+      "kind": "building",
+      "sprite": "lookout",
+      "name": "歇腳的亭子",
+      "at": [
+        22,
+        5
+      ],
+      "size": [
+        5,
+        3
+      ],
+      "talk": [
+        "亭子裡有一圈石頭椅子，是給爬樓梯爬累的人坐的。柱子上寫著：「先喘氣，再說話。」",
+        "平常從這裡看得到整個海港。現在只看得到一片白白的霧。"
+      ],
+      "later": [
+        "亭子裡有一圈石頭椅子，是給爬樓梯爬累的人坐的。柱子上寫著：「先喘氣，再說話。」",
+        "從這裡看下去，屋頂一層一層往下排，最底下是海。三盞燈小小的，排成一排，都在老碼頭那邊。"
+      ]
+    },
+    {
+      "id": "watch-stand",
+      "kind": "building",
+      "sprite": "watch-stand",
+      "name": "看船的高臺",
+      "at": [
+        28,
+        4
+      ],
+      "size": [
+        3,
+        5
+      ],
+      "talk": [
+        "木頭高臺比屋頂還高，上面只有一張椅子，沒有燈。梯子旁邊寫著：「一次一個人。大人先問，小孩要大人陪。」"
+      ],
+      "later": [
+        "高臺上只有一張椅子。椅子的扶手磨得亮亮的，有好多人在這裡等過船。",
+        "梯子旁邊掛著一塊板子，海妮每天寫上回來幾條船。今天的還沒有寫完。"
+      ]
+    },
+    {
+      "id": "pickle-house",
+      "kind": "building",
+      "sprite": "house",
+      "name": "老漁夫家",
+      "at": [
+        4,
+        24
+      ],
+      "size": [
+        3,
+        2
+      ],
+      "talk": [
+        "門口掛著一串大蒜、一串辣椒，還有一雙很舊的靴子。",
+        "門邊的木牌寫著：「醬菜一碗兩枚。自己帶碗。敢說太鹹的，加一枚。」"
+      ],
+      "door": {
+        "at": [
+          5,
+          25
+        ],
+        "to": "pickle-hall",
+        "label": "走進老漁夫家"
+      }
+    },
+    {
+      "id": "gaia-house",
+      "kind": "building",
+      "sprite": "house",
+      "name": "葛雅阿嬤家",
+      "at": [
+        23,
+        24
+      ],
+      "size": [
+        3,
+        2
+      ],
+      "talk": [
+        "房子靠著菜園，牆上長滿青苔。窗戶下面有一排大大小小的陶甕，倒過來晾著。"
+      ]
+    },
+    {
+      "id": "danny-house",
+      "kind": "building",
+      "sprite": "house",
+      "name": "丹尼家",
+      "at": [
+        10,
+        32
+      ],
+      "size": [
+        3,
+        2
+      ],
+      "talk": [
+        "門口晾著褲子，大的、中的、小的，一共六條。風一吹，六條褲子一起踢腿。"
+      ]
+    },
+    {
+      "id": "gaia",
+      "kind": "npc",
+      "sprite": "elder",
+      "name": "葛雅阿嬤",
+      "at": [
+        13,
+        24
+      ],
+      "talk": [
+        "風是鹹的，菜最怕鹹。所以我把菜種在石頭牆裡面，一格一格，像蜂窩一樣。你走路看腳下，不要踩到我的蔥。",
+        "霧大的日子，菜反而高興，葉子上都是水。只有人不高興，船不能出去啊。"
+      ],
+      "later": [
+        "來，看我的高麗菜！外面的風吹得帽子都飛走，牆裡面的菜，連葉子都不太動。",
+        "這面牆，是好多人一顆一顆石頭搬上來的。哪一顆是誰搬的，我都記得。"
+      ]
+    },
+    {
+      "id": "danny-wife",
+      "kind": "npc",
+      "sprite": "woman",
+      "name": "丹尼的太太",
+      "at": [
+        12,
+        34
+      ],
+      "talk": [
+        "丹尼每天站在門口看霧，看完就回來吃飯，吃完再去看。我叫他乾脆把椅子搬出去。",
+        "樓梯有一百二十階，我每天提兩桶水上來。你問我累不累？我的手臂比丹尼還粗！"
+      ],
+      "later": [
+        "你從樓梯上來的？喘不喘？喝口水再走。這裡的人都先問喘不喘，再問要找誰。",
+        "丹尼出海的時候，我就在門口晒褲子。他說在海上遠遠看見那排褲子，就知道是我們家。"
+      ]
+    },
+    {
+      "id": "henny",
+      "kind": "npc",
+      "sprite": "woman",
+      "name": "海妮",
+      "at": [
+        25,
+        9
+      ],
+      "talk": [
+        "我在高臺上看船。船回來一條，我就在板子上畫一條線。板子已經空了十天，我還是天天擦。",
+        "你不要一個人爬梯子喔。要上去，先叫一聲，我陪你。"
+      ],
+      "later": [
+        "早上出去幾條，傍晚就要回來幾條。少一條，我就去敲漢克的門。",
+        "今天出去七條，回來六條。……不要緊張，泰德的船在那裡，他每次都最後一個。"
+      ]
+    },
+    {
+      "id": "jody",
+      "kind": "npc",
+      "sprite": "boy",
+      "name": "喬迪",
+      "at": [
+        10,
+        27
+      ],
+      "talk": [
+        "我替人挑水，一桶一枚銅幣。八十歲以上的不收錢。葛雅阿嬤說她七十九，我不相信。",
+        "樓梯溼溼的，走旁邊，手要扶牆。我摔過一次，水全部倒在丹尼叔叔頭上。"
+      ],
+      "later": [
+        "我知道哪一家有幾個人，看他們要幾桶水就知道了。",
+        "往上走的時候不要看上面，會覺得好遠。看腳下，一階一階，一下子就到了。"
+      ],
+      "path": [
+        [
+          15,
+          27
+        ]
+      ]
+    },
+    {
+      "id": "wall-field",
+      "kind": "clue",
+      "sprite": "stone-wall",
+      "name": "有洞的石頭牆",
+      "at": [
+        16,
+        23
+      ],
+      "size": [
+        2,
+        1
+      ],
+      "talk": [
+        "矮矮的牆是用一塊塊有洞的白石頭疊的，沒有抹泥巴。把手放在縫上，摸得到一點點風。",
+        "從海邊吹來的風好大，可是蹲到牆後面，頭髮就不動了。"
+      ]
+    },
+    {
+      "id": "cabbage",
+      "kind": "clue",
+      "sprite": "detail-cabbage-patch",
+      "name": "高麗菜",
+      "at": [
+        19,
+        22
+      ],
+      "talk": [
+        "高麗菜一顆一顆坐得好好的，葉子包得很緊，好像怕冷。",
+        "有一片葉子被咬了一個洞，旁邊插著小木牌：「蟲吃的，不是我。」是幼龍才看得到的高度。"
+      ]
+    },
+    {
+      "id": "onion-row",
+      "kind": "clue",
+      "sprite": "detail-cabbage-patch",
+      "name": "一排青蔥",
+      "at": [
+        12,
+        21
+      ],
+      "talk": [
+        "蔥種得很直，因為是照著一條繩子種的。繩子還留在地上。"
+      ]
+    },
+    {
+      "id": "hill-well",
+      "kind": "clue",
+      "sprite": "well",
+      "name": "半山腰的水井",
+      "at": [
+        18,
+        27
+      ],
+      "talk": [
+        "井水是甜的，沒有鹽味。繩子把井口的石頭磨出一條一條的溝，手指放進去剛剛好。",
+        "井邊寫著：「一人一桶，排隊。貓不用排。」"
+      ]
+    },
+    {
+      "id": "stair-sign",
+      "kind": "clue",
+      "sprite": "sign",
+      "name": "樓梯口的牌子",
+      "at": [
+        15,
+        34
+      ],
+      "talk": [
+        "「往上一百二十階。帶糖果的人，走到一半可以休息。」是小孩子的字。",
+        "“Up: homes. Down: ships.” 往上是家，往下是船。"
+      ]
+    },
+    {
+      "id": "fish-roof",
+      "kind": "clue",
+      "sprite": "fishrack",
+      "name": "屋頂旁的晒魚架",
+      "at": [
+        22,
+        18
+      ],
+      "size": [
+        2,
+        1
+      ],
+      "talk": [
+        "小魚一排一排躺著晒太陽，每一條都朝著同一邊，好像在聽人說話。",
+        "幼龍在這裡走得特別慢。"
+      ]
+    },
+    {
+      "id": "step-names",
+      "kind": "clue",
+      "sprite": "stone",
+      "name": "刻著字的石階",
+      "at": [
+        4,
+        18
+      ],
+      "talk": [
+        "這一階的邊邊刻著小小的字：「丹尼的爺爺搬的，好重。」",
+        "再上面一階也有：「丹尼的爺爺沒有幫忙，這一階是阿嬤搬的。」"
+      ]
+    },
+    {
+      "id": "high-stairs",
+      "kind": "clue",
+      "sprite": "cairn",
+      "name": "樓梯轉角的石頭堆",
+      "at": [
+        13,
+        10
+      ],
+      "talk": [
+        "爬到這裡的人，會撿一顆小石頭放上去。石頭堆得跟幼龍一樣高，表示好多人都爬上來過。"
+      ]
+    },
+    {
+      "id": "ship-count",
+      "kind": "clue",
+      "sprite": "tally",
+      "name": "數船的板子",
+      "at": [
+        24,
+        9
+      ],
+      "talk": [
+        "板子擦得乾乾淨淨，一條線也沒有。"
+      ],
+      "later": [
+        "板子上畫了好多線，五條一捆。最右邊寫著：「出去七條，回來七條，今晚好睡。」"
+      ]
+    },
+    {
+      "id": "north-stone",
+      "kind": "clue",
+      "sprite": "stone",
+      "name": "出城的石頭",
+      "at": [
+        17,
+        2
+      ],
+      "talk": [
+        "石頭上寫著：「往北，長明城。要走好幾天，水要帶夠。」",
+        "旁邊有人用海語寫了一句：“Come back soon.” 早一點回來。"
+      ]
+    },
+    {
+      "id": "hill-chest",
+      "kind": "chest",
+      "sprite": "chest",
+      "name": "菜園角落的木箱",
+      "at": [
+        21,
+        21
+      ],
+      "talk": [
+        "箱子空了，剩下幾粒種子。種子已經發芽，頂著一點點箱蓋上的灰。"
+      ],
+      "loot": {
+        "coins": 16,
+        "items": [
+          "grove-honey",
+          "star-berry"
+        ]
+      }
+    },
+    {
+      "id": "stair-chest",
+      "kind": "chest",
+      "sprite": "chest",
+      "name": "最高的樓梯旁的箱子",
+      "at": [
+        31,
+        3
+      ],
+      "talk": [
+        "箱子空了。裡面有一行字：「走到這裡的人，可以吃一個。」"
+      ],
+      "loot": {
+        "coins": 20,
+        "items": [
+          "tide-shell-rosette"
+        ]
+      }
+    },
+    {
+      "id": "hill-scarecrow",
+      "kind": "foe",
+      "sprite": "straw-guard-blank",
+      "name": "菜園外的稻草人",
+      "at": [
+        31,
+        8
+      ],
+      "foe": "straw-guard"
+    },
+    {
+      "id": "hill-anvil",
+      "kind": "clue",
+      "sprite": "anvil",
+      "name": "路砧",
+      "at": [
+        29,
+        18
+      ],
+      "talk": [
+        "路砧放在樓梯口，旁邊的石頭燻得黑黑的。以前搬上來的人說，搬鐵砧爬樓梯，比打鐵還累。"
+      ],
+      "forge": true
+    }
+  ],
+  "rooms": [
+    {
+      "id": "pickle-hall",
+      "name": "老漁夫家",
+      "rows": [
+        "WWWWWWWWW",
+        "WWWWWWWWW",
+        "W_______W",
+        "W_______W",
+        "W_______W",
+        "W_______W",
+        "W_______W",
+        "WWWWDWWWW"
+      ],
+      "spawn": [
+        4,
+        6
+      ],
+      "door": [
+        4,
+        7
+      ],
+      "objects": [
+        {
+          "id": "fisher-wife",
+          "kind": "npc",
+          "sprite": "woman",
+          "name": "老漁夫的太太",
+          "at": [
+            4,
+            3
+          ],
+          "talk": [
+            "我家那個老的，三十歲就被人叫「老漁夫」，叫到現在真的老了。大家也不叫我的名字，都叫我「老漁夫的太太」。",
+            "霧大不能出海，他就在家裡唱歌。拜託，霧快點散！"
+          ],
+          "later": [
+            "醬瓜、蘿蔔乾、醃小魚，都是我自己做的。外面有的我都有，外面沒有的我也有。",
+            "他昨天又在鞋子裡放紙條，我走了半天才發現。……你不要問上面寫什麼。"
+          ],
+          "shop": "pickle"
+        },
+        {
+          "id": "pickle-jars",
+          "kind": "clue",
+          "sprite": "shelf",
+          "name": "一整牆的菜甕",
+          "at": [
+            1,
+            2
+          ],
+          "size": [
+            2,
+            1
+          ],
+          "talk": [
+            "一甕一甕排得好整齊，每一甕都貼著日期。最舊的那一甕寫著：「結婚那年。不開。」"
+          ]
+        },
+        {
+          "id": "pickle-table",
+          "kind": "clue",
+          "sprite": "table",
+          "name": "切菜的桌子",
+          "at": [
+            5,
+            5
+          ],
+          "size": [
+            2,
+            1
+          ],
+          "talk": [
+            "桌上放著切到一半的蘿蔔，切得比紙還薄，看得到後面的光。"
+          ]
+        },
+        {
+          "id": "pickle-hearth",
+          "kind": "clue",
+          "sprite": "hearth",
+          "name": "小爐子",
+          "at": [
+            6,
+            2
+          ],
+          "size": [
+            2,
+            1
+          ],
+          "talk": [
+            "爐子上烤著小魚。火小小的，魚一條一條慢慢變成金黃色。",
+            "“Not for dragons.” 不是給龍的。牌子掛得很低，剛好在幼龍的眼睛前面。"
+          ]
+        },
+        {
+          "id": "fisher-boots",
+          "kind": "clue",
+          "sprite": "detail-spare-boots",
+          "name": "放在門邊的靴子",
+          "at": [
+            1,
+            6
+          ],
+          "talk": [
+            "靴子裡塞著一張折起來的紙。那是老漁夫寫給太太的，我們不要看。"
+          ]
+        }
+      ]
+    }
+  ],
+  "beats": []
+}

@@ -1,5 +1,6 @@
 import carvedPier from './crossings070/pier.webp';
 import { props055 } from './props055/sheets.ts';
+import { landmarks } from './harbor070/sheets.ts';
 import fleeceTurn from './town048/fleece-turn.webp';
 import fleeceRest from './town048/fleece-rest.webp';
 import galleyHouse from './ratio048/galley-house.webp';
@@ -202,6 +203,7 @@ const innLights = {
 
 export const details: Readonly<Record<string, Sheet>> = {
   'detail-pier-words': { url: carvedPier, scale: .24 },
+  ...landmarks,
   'detail-scraped-sheep-run': { url: fleeceTurn },
   'detail-scraped-sheep-stay': { url: fleeceRest },
   'detail-galley-house': { url: galleyHouse, foot: .95, windows: [[-32, 42], [32,42]], chimney: [-45,102] },

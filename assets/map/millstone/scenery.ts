@@ -19,6 +19,7 @@ import trades from '../town-life/trades.webp';
 import { sheet } from '../town-life/atlas.ts';
 import { layout } from '../town-life/layout.ts';
 import { vistas } from '../horizon/vista.ts';
+import { harborKeys } from '../harbor070/index.ts';
 import { standKeys } from '../errands/stands.ts';
 import { cityFiles, cityPoints, cityClues } from '../old-city/sheets.ts';
 import fisher from './fisher.webp';
@@ -189,6 +190,15 @@ export const towns: Record<string, Town> = {
     trees: ['fern-tree', 'camphor', 'cypress'], rock: 'crag', ledges: ['basalt','marble'], edges: ['reed', 'fern'],
     extras: ['jetty', 'jetty-planks', 'tideline', 'otter', 'rope'],
   },
+  // 三燈港的兩個城區，樹石跟老碼頭一樣；棧道用在魚市大街
+  'lamp-harbor-quay': {
+    houses: { 'trade-shop': 'quayinn', 'paint-shed': 'shipyard' }, trees: ['fern-tree', 'camphor', 'cypress'], rock: 'crag',
+    ledges: ['basalt', 'marble'], edges: ['reed', 'fern'], extras: ['tideline'],
+  },
+  'lamp-harbor-hill': {
+    houses: { 'pickle-house': 'fisher' }, trees: ['fern-tree', 'camphor', 'cypress'], rock: 'crag',
+    ledges: ['basalt', 'marble'], edges: ['reed', 'fern'], extras: ['tideline'],
+  },
   'silent-granary': {
     houses: Object.fromEntries([1,2,3,4,5,6].map(n => ['bin-' + n, 'stores' as const])),
     trees: ['fir-snow'], rock: 'snow-rock', ledges: ['shale','pine'], edges: ['reed'], extras: ['roots', 'logs'],
@@ -216,6 +226,7 @@ function placeKeys(id: string): string[] {
   const workshop = workshops[id];
   if (workshop) keys.push(workshop.key);
   if (vistas[id]) keys.push('town-sky-' + id);
+  keys.push(...harborKeys(id));
   keys.push(...afterKeys(id));
   // 名字石在 viewOf 才加入。進城與分包先登記同一組主圖和備圖，交給 zoneSheets 選圖。
   const stone = stoneAt(id);

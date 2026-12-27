@@ -14,7 +14,7 @@ const zones = new Map(mapFiles.map((f) => zoneSchema.parse(f)).map((z) => [z.id,
 const streets = streetFiles.map((f) => streetSchema.parse(f));
 
 test('背景房屋不佔可走的格子、不擋門口與任何任務物件，相鄰的不重複', () => {
-  expect(streets.map((s) => s.zone).sort()).toEqual(['everlight', 'millstone']);
+  expect(streets.map((s) => s.zone).sort()).toEqual(['everlight', 'lamp-harbor-hill', 'lamp-harbor-quay', 'millstone']);
   for (const s of streets) {
     const zone = zones.get(s.zone)!;
     expect(faults(zone, s.houses, keepOf(zone))).toEqual([]);
@@ -23,9 +23,9 @@ test('背景房屋不佔可走的格子、不擋門口與任何任務物件，�
   }
 });
 
-test('間數照 docs/world-scale.md：石磨鎮 37 間、長明城 60 間', () => {
+test('間數照 docs/world-scale.md 與 docs/town-renewal.md：石磨鎮 37、長明城 60、魚市大街 36、坡上街 29', () => {
   const count = Object.fromEntries(streets.map((s) => [s.zone, homesSeen(zones.get(s.zone)!, s.houses)]));
-  expect(count).toEqual({ millstone: 37, everlight: 60 });
+  expect(count).toEqual({ millstone: 37, everlight: 60, 'lamp-harbor-quay': 36, 'lamp-harbor-hill': 29 });
 });
 
 test('每個代號都有圖，進那張地圖以前就會載入', () => {

@@ -18,7 +18,7 @@ export const bankIndex = (): string => {
 };
 /** 一章的主線幕數 */
 const ACTS = 5;
-interface Loose { home?: boolean; term?: string; thread?: string; act?: number; nodes?: Record<string, { type: string; endingId?: string; rewards?: { kind: string; id?: string }[] }>; status?: string; chapterId?: string; questId?: string; taleId?: string; region?: string; stop?: number; station?: string; title?: string; note?: string; zone?: string; id?: string; story?: string; grade?: number; needs?: string[] }
+interface Loose { home?: boolean; term?: string; thread?: string; act?: number; nodes?: Record<string, { type: string; endingId?: string; rewards?: { kind: string; id?: string }[] }>; status?: string; chapterId?: string; questId?: string; taleId?: string; region?: string; stop?: number; station?: string; title?: string; note?: string; zone?: string; id?: string; story?: string; ward?: string; grade?: number; needs?: string[] }
 const jsons = (dir: string): Loose[] => readdirSync(`${root}/${dir}`).filter((f) => f.endsWith('.json') && !f.startsWith('kingdom')).sort().map((f) => JSON.parse(readFileSync(`${root}/${dir}/${f}`, 'utf-8')) as Loose);
 /** 每個結局都會給的東西，不重複 */
 const giftsIn = (t: Loose): string[] => [...new Set(Object.values(t.nodes ?? {}).flatMap((n) => (n.rewards ?? []).flatMap((r) => (r.kind === 'item' && r.id ? [r.id] : []))))];
@@ -30,7 +30,7 @@ export const catalogIndex = (): string => {
   // 每個地點一盞燈（WORLD §8）。一季五幕都上架了，那一季的地點才列進來；暑假章分在兩個地點，各自算一盞。
   const towns = jsons('src/content/maps').flatMap((z) => {
     const first = stories.find((s) => s.chapterId === z.story);
-    if (!first || z.home) return [];
+    if (!first || z.home || z.ward) return [];
     return [{ z, acts: [first, ...live.filter((q) => q.zone === z.id && q.thread === 'main').sort((a, b) => a.act! - b.act!)] }];
   });
   const lamps = towns.filter(({ z }) => towns.filter((o) => o.z.grade === z.grade && o.z.term === z.term).reduce((n, o) => n + o.acts.length, 0) >= ACTS)
@@ -44,7 +44,9 @@ export const catalogIndex = (): string => {
 export const packsOf = (): Record<string, Pack> => {
   const packs: Record<string, Pack> = {}, at = (id: string) => (packs[id] ??= { stories: [], quests: [], banks: [], readings: [], tales: [], traces: [], folk: [], heard: [] });
   const zones = jsons('src/content/maps'), live = (x: Loose) => x.status === 'published';
-  for (const s of jsons('src/content/story').filter(live)) { const z = zones.find((e) => e.story === s.chapterId); if (z) at(z.id!).stories.push(s); }
+  for (const s of jsons('src/content/story').filter(live)) { const z = zones.find((e) => e.story === s.chapterId && !e.ward); if (z) at(z.id!).stories.push(s); }
+  // 城區沒有自己的主線，也是自己一包
+  for (const z of zones) if (z.ward && packs[z.ward]) at(z.id!);
   for (const q of jsons('src/content/quests').filter(live)) if (packs[q.zone!]) at(q.zone!).quests.push(q);
   for (const t of jsons('src/content/traces')) if (packs[t.zone!]) at(t.zone!).traces.push(t);
   for (const f of jsons('src/content/folk')) if (packs[f.zone!]) at(f.zone!).folk.push(f);

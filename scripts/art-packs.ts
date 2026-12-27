@@ -85,7 +85,7 @@ export function artPacks(): Record<string, string[]> {
   // 封面一包先到，開場動畫另一包
   for (const f of readdirSync(`${root}/opening`).filter((x) => x.endsWith('.webp')).sort()) put(f.startsWith('cover') ? 'opening-cover' : 'opening', `${root}/opening/${f}`);
   // 劇情插圖：同一個地區（或同一條長路）的合成幾包，每包約 3 MB。一份劇本的圖盡量排在一起
-  const home = new Map([...zones.map((z) => [z.story, z.id] as const), ...quests.map((q) => [q.questId, q.zone] as const), ...roadTales.map((r) => [r.id, `road-${r.region}`] as const)]), plates = new Map<string, { part: number; bytes: number }>();
+  const home = new Map([...zones.filter((z) => !z.ward).map((z) => [z.story, z.id] as const), ...quests.map((q) => [q.questId, q.zone] as const), ...roadTales.map((r) => [r.id, `road-${r.region}`] as const)]), plates = new Map<string, { part: number; bytes: number }>();
   for (const f of readdirSync(`${root}/scenes`).filter((x) => x.endsWith('.webp')).sort()) {
     const zone = home.get(f.split('--')[0]!) ?? 'rest', file = `${root}/scenes/${f}`, bytes = statSync(file).size, batch = plates.get(zone) ?? { part: 1, bytes: 0 };
     if (batch.bytes && batch.bytes + bytes > PACK) { batch.part++; batch.bytes = 0; }

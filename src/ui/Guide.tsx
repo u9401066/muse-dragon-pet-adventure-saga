@@ -6,6 +6,7 @@ import { giftText, skillsOf } from '../engine/skilltree.ts';
 import { forged, perksOf } from '../engine/gear.ts';
 import { STAGE_NAME } from '../engine/growth.ts';
 import { type Progress, type Stat, statsOf } from '../engine/stats.ts';
+import { visited } from '../engine/chart.ts';
 import { objectsOf } from '../engine/map.ts';
 import { crestOf } from '../engine/crest.ts';
 import { habitOf } from '../engine/paths.ts';
@@ -36,7 +37,7 @@ function Rename({ dragon }: { dragon: string }) {
 export function Companions({ save, alone }: { save: SaveData; alone: boolean }) {
   const { progress, dragon, sylvie } = save, p = perksOf(save.equipment, (id) => forged(itemById(id), progress.tempered), progress.lifted, sets, sylvie), s = statsOf(save, p);
   const powers = ([['劍技', p.slash, percent], ['龍息', p.breath, percent], ['受到的傷害', p.guard, (n: number) => percent(-n)], ['作答時間', p.time, percent], ['走路速度', p.pace, percent], ['探路範圍', p.sight, percent], ['額外星莓', p.berry, String], ['開場星星', p.stars, String], ['每場可劃掉選項', p.hint, (n: number) => `${n} 次`]] as const).filter(([, n]) => n !== 0);
-  const met = zones.filter((z) => progress.story[z.story]).map((z) => ({ z, who: [...new Set(objectsOf(z).filter((o) => o.kind === 'npc' && o.name !== '希爾薇').map((o) => o.name))] })).filter((m) => m.who.length > 0);
+  const met = zones.filter((z) => (z.ward ? visited(z, progress) : progress.story[z.story])).map((z) => ({ z, who: [...new Set(objectsOf(z).filter((o) => o.kind === 'npc' && o.name !== '希爾薇').map((o) => o.name))] })).filter((m) => m.who.length > 0);
   const crest = crestOf(save), habit = habitOf(habits, progress), arts = skillsOf(save, 'dragon').map((x) => x.id);
   const card = (code: string, name: string, lines: ReactNode, face?: ReactNode) => { const art = portraitOf(code); return <article className="mate">{face || (art && <img src={art} alt="" />)}<div><p><b>{name}</b></p>{lines}</div></article>; };
   return <>

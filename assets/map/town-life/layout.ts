@@ -5,6 +5,8 @@ export const layout: Record<string, readonly Setting[]> = {
   "everlight": [["bread",480,1380,30],["herb",984,1343,27],["lamp",1128,1262,27],["paper",456,1262,43]],
   "millstone": [["grain",24,863,37],["clay",648,830,32],["herb",120,335,27]],
   "three-lamps-harbor": [["fish",576,276,53],["barrel",792,276,44],["salt",96,302,46],["bread",24,671,30]],
+  "lamp-harbor-quay": [["salt",936,719,46],["barrel",1476,767,44],["timber",1608,767,43],["fish",1896,767,42],["tea",504,767,36]],
+  "lamp-harbor-hill": [["tea",1128,420,36],["clay",168,1247,32],["herb",1224,1247,27],["bread",504,1631,30]],
   "crossroads-inn": [["smith",144,782,37],["bread",144,324,30],["barrel",792,276,44],["timber",648,974,43],["lamp",168,479,27]],
   "chime-watch": [["wool",192,1476,46],["lamp",768,84,27],["timber",1080,302,43],["herb",312,1439,27],["tea",792,542,36]],
   "east-post": [["dye",120,686,39],["smith",1128,431,30],["bread",120,446,30],["lamp",984,1022,27],["timber",1224,756,43]],

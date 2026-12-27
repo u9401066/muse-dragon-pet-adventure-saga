@@ -28,7 +28,7 @@ export const vistas: Record<string, [string, number]> = {
   'everlight-tower': [crown,.25], 'tower-square': [crown,.56],
   'cloud-pasture': [chime,.68], 'late-pear': [inn,.72], 'pear-pass': [post,.64],
   'old-ferry': [bridge,.68], 'road-tower': [inn,.46], 'scale-tower': [mill,.63],
-  'seven-wells': [post,.85], 'evening-bell': [port,.69], 'tide-tower': [reef,.82],
+  'seven-wells': [post,.85], 'evening-bell': [port,.69], 'lamp-harbor-quay': [port,.58], 'lamp-harbor-hill': [port,.24], 'tide-tower': [reef,.82],
   greyford: [snow,.72], 'north-store': [snow,.45], 'star-tower': [cliff,.63],
 };
 

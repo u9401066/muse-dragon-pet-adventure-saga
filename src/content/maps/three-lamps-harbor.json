@@ -564,7 +564,8 @@
         0
       ],
       "dir": "north",
-      "label": "往北，回長明城的大路"
+      "label": "往北，上坡上街",
+      "to": "lamp-harbor-hill"
     },
     {
       "at": [
@@ -580,7 +581,8 @@
         8
       ],
       "dir": "east",
-      "label": "往東，走靠海的小路"
+      "label": "往東，去魚市大街",
+      "to": "lamp-harbor-quay"
     }
   ],
   "rooms": [

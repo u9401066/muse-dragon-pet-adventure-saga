@@ -186,6 +186,7 @@ import q3FirstLoaf from './q3-first-loaf.json';
 import q3FirstNap from './q3-first-nap.json';
 import q3FiveFifths from './q3-five-fifths.json';
 import q3ForgeStays from './q3-forge-stays.json';
+import q3FortyBaskets from './q3-forty-baskets.json';
 import q3FortySecondBoat from './q3-forty-second-boat.json';
 import q3FourthBell from './q3-fourth-bell.json';
 import q3FourthLeg from './q3-fourth-leg.json';
@@ -237,6 +238,7 @@ import q3SillGuest from './q3-sill-guest.json';
 import q3SixteenSoles from './q3-sixteen-soles.json';
 import q3SlipSoup from './q3-slip-soup.json';
 import q3SoupSoap from './q3-soup-soap.json';
+import q3StoneSaysThanks from './q3-stone-says-thanks.json';
 import q3StrawToll from './q3-straw-toll.json';
 import q3SylvieRests from './q3-sylvie-rests.json';
 import q3TallTales from './q3-tall-tales.json';
@@ -270,6 +272,7 @@ import q4CheeseRace from './q4-cheese-race.json';
 import q4CloudHome from './q4-cloud-home.json';
 import q4CountingBowls from './q4-counting-bowls.json';
 import q4CrabSign from './q4-crab-sign.json';
+import q4CrookedBoatEyes from './q4-crooked-boat-eyes.json';
 import q4DentedPots from './q4-dented-pots.json';
 import q4DirkBoots from './q4-dirk-boots.json';
 import q4DragonInTheFog from './q4-dragon-in-the-fog.json';
@@ -315,6 +318,7 @@ import q4NoticeDonkey from './q4-notice-donkey.json';
 import q4OarGoesWest from './q4-oar-goes-west.json';
 import q4OneAndHalfBowls from './q4-one-and-half-bowls.json';
 import q4OneBucket from './q4-one-bucket.json';
+import q4OneStepMore from './q4-one-step-more.json';
 import q4Overslept from './q4-overslept.json';
 import q4OxSixtyYearsLate from './q4-ox-sixty-years-late.json';
 import q4PaperForTheWall from './q4-paper-for-the-wall.json';
@@ -779,6 +783,7 @@ export const files: readonly unknown[] = [
   q3FirstNap,
   q3FiveFifths,
   q3ForgeStays,
+  q3FortyBaskets,
   q3FortySecondBoat,
   q3FourthBell,
   q3FourthLeg,
@@ -830,6 +835,7 @@ export const files: readonly unknown[] = [
   q3SixteenSoles,
   q3SlipSoup,
   q3SoupSoap,
+  q3StoneSaysThanks,
   q3StrawToll,
   q3SylvieRests,
   q3TallTales,
@@ -863,6 +869,7 @@ export const files: readonly unknown[] = [
   q4CloudHome,
   q4CountingBowls,
   q4CrabSign,
+  q4CrookedBoatEyes,
   q4DentedPots,
   q4DirkBoots,
   q4DragonInTheFog,
@@ -908,6 +915,7 @@ export const files: readonly unknown[] = [
   q4OarGoesWest,
   q4OneAndHalfBowls,
   q4OneBucket,
+  q4OneStepMore,
   q4Overslept,
   q4OxSixtyYearsLate,
   q4PaperForTheWall,

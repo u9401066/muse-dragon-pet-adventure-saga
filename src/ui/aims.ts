@@ -1,5 +1,6 @@
 /** 現在該做什麼：目標、標記、線索與下一站。只從存檔推算，不碰畫面 */
 import type { Quest, Zone, ZoneObject } from '../content/schema.ts';
+import { visited } from '../engine/chart.ts';
 import { objectsOf, present } from '../engine/map.ts';
 import { absent, apart, shelved } from '../engine/company.ts';
 import { TABLE, shutOn } from '../engine/closing.ts';
@@ -10,7 +11,7 @@ import type { SaveData } from '../save/types.ts';
 import { answeredOf, growthOf, plotObject } from '../engine/plots.ts';
 import { stoneObject } from '../engine/stones.ts';
 import { tend } from '../engine/folk.ts';
-import { chapterTitle, cropById, folkAt, plotAt, stoneAt, inCastle, inMist, journey, quests, traceFiles, zoneById, zones } from './content.ts';
+import { chapterTitle, cropById, folkAt, hostOf, plotAt, stoneAt, towns, inCastle, inMist, journey, quests, traceFiles, zoneById, zones } from './content.ts';
 import type { Pin } from './world/ZoneScene.ts';
 
 type Progress = SaveData['progress'];
@@ -61,7 +62,7 @@ export const viewOf = (raw: Zone, p: Progress): Zone => {
 };
 const TOWN_QUESTS = questZones.map((q) => ({ questId: q.id, zone: q.zone, main: !!q.title }));
 /** 全王國的主線：每個地方的第一幕，加上後面的每一幕 */
-const MAIN = () => [...zones.map((z) => z.story), ...questZones.filter((q) => q.title).map((q) => q.id)];
+const MAIN = () => [...towns.map((z) => z.story), ...questZones.filter((q) => q.title).map((q) => q.id)];
 const SAW = (id: string) => `saw:${id}`;
 /** 還沒走近看過的痕跡，依擺著它的物件分 */
 export const freshIn = (shown: Zone, p: Progress): string[] => objectsOf(shown).filter((o) => tracesAt(o).some((id) => !p.flags.includes(SAW(id)))).map((o) => o.id);
@@ -80,6 +81,8 @@ export const settledIn = (z: Zone, p: Progress): boolean => !!z.home || !!p.stor
 /** 後來補寫、不擋路的主線：當成可以補看的一件事 */
 const late = (q: Quest, p: Progress): boolean => q.thread === 'main' && passed(q.questId, quests, zones, p);
 export const completedOf = (p: Progress) => Object.keys(p.story).filter((id) => p.story[id]?.ending);
+
+const DIR = { north: '北', south: '南', east: '東', west: '西' } as const;
 
 export function aimsOf(save: SaveData, zone: Zone) {
   const { progress: p, player: { grade } } = save;
@@ -101,13 +104,13 @@ export function aimsOf(save: SaveData, zone: Zone) {
   const mainStop = shut ? undefined : nextStop(journey(grade), quests, p, grade);
   const heading = following ? zoneById(following.zone) : mainStop;
   // 下一站就在這座城裡：帶到通往那裡的門，不必出城
-  const door = heading ? (viewOf(zone, p).exits ?? []).findIndex((e) => e.to === heading.id || (inCastle(heading) && !!e.to && zoneById(e.to).home)) : -1;
+  const door = heading ? (viewOf(zone, p).exits ?? []).findIndex((e) => !!e.to && (e.to === heading.id || e.to === hostOf(heading)?.id)) : -1;
   const waiting = local.filter((l) => l.state === 'open').length, parts = partsDone(journey(grade), quests, p, grade);
   return {
     goal, pins, trail, following, aim, heading, mainStop, about: aim ? (aim === goal || aim === scene ? { side: false, title: '' } : { side: true, title: following?.zone === zone.id ? following.title : local.find((l) => l.beat === aim)?.q.title ?? '' }) : null, restored: told.ending !== null,
     guide: aim ? (!aim.trail && !hidden(aim.object) ? aim.object : undefined) : door >= 0 ? `exit-${door}` : undefined,
     /** 這裡沒有要做的事時，說清楚下一站 */
-    onward: following ? `〈${following.title}〉還在${zoneById(following.zone).name}等你` : heading && heading.id !== zone.id ? door >= 0 ? `接下來去${heading.name}，${inCastle(zone) ? '先走回大街' : '往塔的方向走'}` : `接下來去${heading.name}，按「離開」上路` : waiting ? `還有 ${waiting} 個人想找你幫忙` : '可以四處走走，或回到大地圖',
+    onward: following ? `〈${following.title}〉還在${zoneById(following.zone).name}等你` : heading && heading.id !== zone.id ? door >= 0 ? `接下來去${heading.name}，${zone.ward || heading.ward ? `往${DIR[viewOf(zone, p).exits![door]!.dir]}邊走就到` : inCastle(zone) ? '先走回大街' : '往塔的方向走'}` : `接下來去${heading.name}，按「離開」上路` : waiting ? `還有 ${waiting} 個人想找你幫忙` : '可以四處走走，或回到大地圖',
     /** 走完的最後一部，以及還沒看過的結尾頁 */
     /** 該翻到第幾卷；不用動就沒有 */
     turn: turnTo(journey(grade), p, grade),
@@ -116,7 +119,7 @@ export function aimsOf(save: SaveData, zone: Zone) {
 }
 export type Aims = ReturnType<typeof aimsOf>;
 /** 大地圖上往哪走 */
-export const wayTo = (a: Aims, dir: string | undefined) => a.heading && `往${dir ?? '北'}方走，${a.following ? `回${a.heading.name}找${a.following.giver}` : inCastle(a.heading) ? `回長明城，再去${a.heading.name}` : `找到${a.heading.name}`}`;
+export const wayTo = (a: Aims, dir: string | undefined) => a.heading && `往${dir ?? '北'}方走，${a.following ? `回${a.heading.name}找${a.following.giver}` : hostOf(a.heading) ? `回${hostOf(a.heading)!.name}，再去${a.heading.name}` : `找到${a.heading.name}`}`;
 
 /** 任務頁的一件事 */
 export interface Task { id: string; title: string; zone: string; place: string; /** 委託人；主線沒有 */ giver?: string; note?: string; /** 接下來要做什麼 */ next?: string; step: number; steps: number; /** 可以直接帶過去的物件；要自己找的不給 */ object?: string }
@@ -135,7 +138,7 @@ const zoneOfTable = () => quests.find((q) => q.questId === TABLE.quest)?.zone;
 export function boardOf(save: SaveData, here: string) {
   const { progress: p, player: { grade } } = save, route = journey(grade), side = quests.filter((q) => q.thread !== 'main' || late(q, p));
   const near = <T extends { zone: string }>(list: T[]) => [...list.filter((t) => t.zone === here), ...list.filter((t) => t.zone !== here)];
-  const shut = shutOn(p), heading = shut ? undefined : nextStop(route, quests, p, grade), main = heading && actTask(heading, p), begun = (z: Zone) => !!p.story[z.story];
+  const shut = shutOn(p), heading = shut ? undefined : nextStop(route, quests, p, grade), main = heading && actTask(heading, p), begun = (z: Zone) => (z.ward ? visited(z, p) : !!p.story[z.story]);
   const taken = near(side.filter((q) => stateOf(q, p) === 'taken').map((q) => taskOf(q, p))), following = trackedOf(quests, p)?.questId;
   // 只列去過的地方；還沒接的事不說內容，留給那個人自己開口
   const open = near(onOffer(quests, p).filter((q) => (q.thread !== 'main' || late(q, p)) && stateOf(q, p) === 'open' && (q.zone === here || begun(zoneById(q.zone)))).map((q) => taskOf(q, p)));

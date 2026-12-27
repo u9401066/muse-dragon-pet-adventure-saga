@@ -4,7 +4,7 @@ import { finished } from '../engine/library.ts';
 import { type Part, evidenceOf, stateOf } from '../engine/quest.ts';
 import { STAGE_NAME } from '../engine/growth.ts';
 import type { SaveData } from '../save/types.ts';
-import { quests, readings, scripts, zones } from './content.ts';
+import { quests, readings, scripts, towns } from './content.ts';
 import { VOLUME } from './saga.ts';
 
 const PAGE: Record<Part['id'], { title: string; text: string[]; meanwhile: string; onward: string }> = {
@@ -31,7 +31,7 @@ const slip = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3
 export function PartEnd({ part, next, sequel, save, onClose }: { part: Part; /** 下一卷寫好了 */ sequel: boolean; next: string | undefined; save: SaveData; /** first：從第一頁再讀一次 */ onClose: (first?: boolean) => void }) {
   const page = PAGE[part.id], { progress: p, dragon } = save, done = (main: boolean) => quests.filter((q) => (q.thread === 'main') === main && stateOf(q, p) === 'done').length;
   const rows: [string, string][] = [
-    ['走過的故事', `${zones.filter((z) => p.story[z.story]?.ending).length + done(true)} 幕`],
+    ['走過的故事', `${towns.filter((z) => p.story[z.story]?.ending).length + done(true)} 幕`],
     ['答應過、也做到的事', `${done(false)} 件`],
     ['仔細讀過的文字', `${evidenceOf(scripts, p).length + readings.filter((r) => finished(r, p)).length} 篇`],
     ['想起自己名字的失名者', `${p.restored.length} 位`],

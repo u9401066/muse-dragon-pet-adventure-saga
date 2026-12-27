@@ -2666,6 +2666,8 @@
 | `map/prop-big-soup-bowl.webp` | 大湯碗，小木船架在木架上 | 196×92 WebP | 9186 | `eb71865e44eb6c4ca097d4961580f3dd27c61e759519da48e890d2d156524ea5` | ImageGen 原創、ImageMagick 製版。微俯視中古寫實，左上光，透明底，大湯碗，小木船架在木架上 |
 | `map/prop-q310-tilly.webp` | 蒂莉的六座圓頂沙城，各插海草 | 158×56 WebP | 6062 | `27339a0e8c8dc9ab31680956f18cbc24b86848ed255097440ee7955ab3d23489` | ImageGen 原創、ImageMagick 製版。微俯視中古寫實，左上光，透明底，蒂莉的六座圓頂沙城，各插海草 |
 | `map/prop-q310-sylvie.webp` | 希爾薇的兩座城門與方磚沙城 | 170×84 WebP | 8246 | `519aca827fcb35a2c6cbcd34723f5c6e335cbd1fbba348ab2651822400a1d9d1` | ImageGen 原創、ImageMagick 製版。微俯視中古寫實，左上光，透明底，希爾薇的兩座城門與方磚沙城 |
+| `map/harbor070/watch-stand.webp` | 坡上街看船高臺，暫時頂著 | 288×300 WebP | 20172 | `f152763c07d64f3cc615bee33aefe3dc974a67c8d837a81dd73e909216934c80` | 用遊戲裡原有的棧橋木板與舊梯子拼成（`assets/map` 既有原創圖），透明底 |
+| `map/harbor070/odd-step.webp` | 坡上街多出來的那一級矮石階 | 88×32 WebP | 1268 | `56f1aaab5af7f96a144b934291f17293fcf6261684e87e2397dd587be21304eb` | 由 `map/streets/landmark/quay-wall.webp` 的石階裁出一級（Codex 以 ImageGen 原創），透明底 |
 | `map/streets/landmark/great-gate.webp` | 南門市集高低雙塔與門洞 | 768×631 WebP | 175546 | `b318fe9e1311cdf8a9495f331340c7e8e9c51619eef19546ee0cd617a59ae864` | Codex 以 ImageGen 原創，透明底 |
 | `map/streets/landmark/market-hall.webp` | 南門木柱長市場 | 864×296 WebP | 125252 | `f88696589e8c37dc07c479254a5e9905eddc90196dbc0070e4970e522da20483` | Codex 以 ImageGen 原創，透明底 |
 | `map/streets/landmark/quay-wall.webp` | 魚市岸壁與繫船鐵環 | 768×143 WebP | 63016 | `bf3e3016dae29c15627df2e54995863ed7a5a5d0cb920fe758d53c0f0acb9859` | Codex 以 ImageGen 原創，透明底 |

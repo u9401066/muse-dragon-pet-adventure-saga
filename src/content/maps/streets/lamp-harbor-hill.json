@@ -1,0 +1,51 @@
+{
+  "zone": "lamp-harbor-hill",
+  "houses": [
+    {"art":"bay/row-a","at":[2,0]},
+    {"art":"bay/front-b","at":[8,0]},
+    {"art":"bay/side-b","at":[11,-1],"flip":true},
+    {"art":"bay/empty-a","at":[19,0]},
+    {"art":"bay/side-a","at":[22,-1],"flip":true},
+    {"art":"bay/side-b","at":[24,-1],"flip":true},
+    {"art":"bay/side-a","at":[26,-1],"flip":true},
+    {"art":"bay/side-b","at":[28,-1]},
+    {"art":"bay/row-b","at":[2,8]},
+    {"art":"bay/empty-b","at":[8,8]},
+    {"art":"bay/shed","at":[14,8]},
+    {"art":"bay/empty-a","at":[16,8]},
+    {"art":"bay/shed","at":[19,8]},
+    {"art":"bay/wall-a","at":[13,17],"flip":true},
+    {"art":"bay/shed","at":[16,16]},
+    {"art":"bay/row-b","at":[2,32]},
+    {"art":"bay/side-b","at":[8,31]},
+    {"art":"bay/front-c","at":[19,32]},
+    {"art":"bay/side-a","at":[22,31],"flip":true},
+    {"art":"bay/side-b","at":[24,31],"flip":true},
+    {"art":"bay/side-a","at":[26,31],"flip":true},
+    {"art":"bay/side-b","at":[28,31]}
+  ],
+  "folk": [
+    {"look":"flax","at":[7,35],"path":[[13,35],[2,35]]},
+    {"look":"apron","at":[30,34],"path":[[23,34]]},
+    {"look":"indigo","at":[21,35],"path":[[28,35],[19,35]]},
+    {"look":"apron","at":[27,3],"path":[[20,3],[30,3]]},
+    {"look":"ochre","at":[14,3],"path":[[21,3],[7,3]]},
+    {"look":"flax","at":[5,3],"path":[[12,3],[2,3]]},
+    {"look":"indigo","at":[22,11],"path":[[29,11],[15,11]]},
+    {"look":"flax","at":[5,13],"path":[[5,19],[5,10]]},
+    {"look":"apron","at":[16,18],"path":[[9,18],[21,18]]},
+    {"look":"indigo","at":[27,19],"path":[[20,19],[27,26]]},
+    {"look":"apron","at":[31,11],"path":[[24,11]]},
+    {"look":"ochre","at":[7,23],"path":[[7,18],[7,27]]},
+    {"look":"flax","at":[16,27],"path":[[16,33]]},
+    {"look":"indigo","at":[25,27],"path":[[31,27],[19,27]]},
+    {"look":"flax","at":[13,11],"path":[[20,11],[6,11]]},
+    {"look":"apron","at":[13,35],"path":[[8,35]]},
+    {"look":"indigo","at":[2,27],"path":[[9,27]]}
+  ],
+  "groups": [
+    {"art":"common/folk-09","at":[17,25],"flip":true},
+    {"art":"common/folk-12","at":[26,9],"flip":true},
+    {"art":"common/folk-10","at":[11,20],"flip":true}
+  ]
+}

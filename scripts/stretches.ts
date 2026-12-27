@@ -8,7 +8,7 @@ import { resolve } from 'node:path';
 import type { StoryNode } from '../src/content/schema.ts';
 import { flows } from '../src/engine/retell.ts';
 import '../src/ui/packs-all.ts';
-import { quests, scriptOf, tales, zones, type Script } from '../src/ui/content.ts';
+import { quests, scriptOf, tales, towns, type Script } from '../src/ui/content.ts';
 import { zh } from './volume.ts';
 
 /** 一段的字數：低於 low 就被打斷太早，高於 high 就太久沒有事做。中間的 goal 是寫新稿的目標 */
@@ -42,7 +42,7 @@ export function stretches({ nodes, beats }: Pick<Script, 'nodes' | 'beats'>): St
 const row = (...c: (string | number)[]) => `| ${c.join(' | ')} |\n`, head = (...c: string[]) => row(...c) + row(...c.map(() => '---'));
 export function report(): string {
   const list = [
-    ...zones.map((z) => ({ kind: '主線', grade: z.home ? 0 : z.grade, id: z.story })),
+    ...towns.map((z) => ({ kind: '主線', grade: z.home ? 0 : z.grade, id: z.story })),
     ...quests.map((q) => ({ kind: q.thread === 'main' ? '主線' : '支線', grade: q.grade, id: q.questId })),
     ...tales.map((t) => ({ kind: '路邊故事', grade: t.grade, id: t.taleId })),
   ].map((s) => ({ ...s, title: scriptOf(s.id).title, all: stretches(scriptOf(s.id)) })).sort((a, b) => a.kind.localeCompare(b.kind) || a.grade - b.grade || a.id.localeCompare(b.id));

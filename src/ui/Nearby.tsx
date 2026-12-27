@@ -4,7 +4,7 @@ import { gentleName, gentleText } from '../../assets/gentle/display.ts';
 import type { Zone } from '../content/schema.ts';
 import { apart } from '../engine/company.ts';
 import { choreAt, greeting } from '../engine/folk.ts';
-import { TILE } from '../engine/map.ts';
+import { arrival, TILE } from '../engine/map.ts';
 import { PLOT } from '../engine/plots.ts';
 import { STONE } from '../engine/stones.ts';
 import { dragonSpeaks } from '../engine/ponder.ts';
@@ -50,6 +50,7 @@ function InTown({ play, near, save }: { play: Play; near: Near; save: SaveData }
   const touch = () => {
     if (near.kind === 'gate') {
       const next = near.to === 'zone' ? zoneById(near.zone!) : null;
+      if (next && (next.ward || zone.ward)) return trip.enter(next, arrival(next, zone.id));
       if (next) {
         const back = trip.view(next).exits?.find((e) => e.to === zone.id && e.dir === 'north');
         return trip.enter(next, back ? [(back.at[0] + 0.5) * TILE, (back.at[1] + 1.5) * TILE] : null);

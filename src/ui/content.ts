@@ -50,6 +50,8 @@ const need = <T,>(v: T | undefined, what: string): T => { if (v === undefined) t
 const stories: StoryChapter[] = [];
 /** 可以走進去的地區，每個地區對應一章；劇本還是草稿的地區不開放 */
 export const zones: Zone[] = zoneFiles.map((z) => zoneSchema.parse(z)).filter((z) => listed.some((s) => s.id === z.story)).sort((a, b) => a.grade - b.grade || TERMS.indexOf(a.term) - TERMS.indexOf(b.term) || (a.seq ?? 0) - (b.seq ?? 0));
+/** 有自己主線的地方；城區跟著它的城，不另外算一站 */
+export const towns: Zone[] = zones.filter((z) => !z.ward);
 export const quests: Quest[] = [];
 /** 主線與支線的劇本，供證物與題目查詢 */
 export const scripts: (StoryChapter | Quest | RoadTale)[] = [];
@@ -69,7 +71,7 @@ export const chapterTitle = (id: string): string => need(listed.find((c) => c.id
 /** 正在走的一份劇本：主線的段落寫在地圖，支線的寫在自己檔案裡 */
 export interface Script { id: string; title: string; nodes: Record<string, StoryNode>; beats: Zone['beats']; quest: Quest | null; /** 路邊故事 */ tale: RoadTale | null; /** 讀完夾進手札的小註 */ remark?: Remark | undefined; /** 這份劇本裡通用小人的名字 */ cast: Readonly<Record<string, string | undefined>> }
 const toScript = (id: string): Script | undefined => {
-  const quest = quests.find((q) => q.questId === id), zone = zones.find((z) => z.story === id), ch = stories.find((s) => s.chapterId === id), tale = tales.find((t) => t.taleId === id);
+  const quest = quests.find((q) => q.questId === id), zone = towns.find((z) => z.story === id), ch = stories.find((s) => s.chapterId === id), tale = tales.find((t) => t.taleId === id);
   return quest ? { id, title: quest.title, nodes: quest.nodes, beats: quest.beats, quest, tale: null, remark: quest.remark, cast: quest.cast ?? {} } : ch && zone ? { id, title: ch.title, nodes: ch.nodes, beats: zone.beats, quest: null, tale: null, remark: ch.remark, cast: ch.cast ?? {} } : tale ? { id, title: tale.title, nodes: tale.nodes, beats: [{ objective: tale.note, object: tale.taleId, at: tale.startNode }], quest: null, tale, remark: tale.remark, cast: tale.cast ?? {} } : undefined;
 };
 const byId = new Map<string, Script>();
@@ -80,7 +82,7 @@ export const zoneById = (id: string): Zone => need(zones.find((z) => z.id === id
 export const zoneNamed = (name: string | undefined): Zone | undefined => zones.find((z) => z.name === name);
 export const storyOf = (zone: Zone) => need(stories.find((s) => s.chapterId === zone.story), `劇本 ${zone.story}`);
 /** 建議的旅程順序：先走最接近自己程度的地方 */
-export const journey = (grade: number): Zone[] => [...zones].sort((a, b) => Number(!!b.home) - Number(!!a.home) || Math.abs(a.grade - grade) - Math.abs(b.grade - grade) || a.grade - b.grade || TERMS.indexOf(a.term) - TERMS.indexOf(b.term));
+export const journey = (grade: number): Zone[] => [...towns].sort((a, b) => Number(!!b.home) - Number(!!a.home) || Math.abs(a.grade - grade) - Math.abs(b.grade - grade) || a.grade - b.grade || TERMS.indexOf(a.term) - TERMS.indexOf(b.term));
 
 export const { foes } = foeFileSchema.parse(foeJson);
 export const foeById = (id: string): Foe => need(foes.find((f) => f.id === id), `對手 ${id}`);
@@ -342,7 +344,9 @@ export const content: Content = {
 export const FAR = [...(kingdom.later ?? []).filter((p) => !p.within), kingdom.finale].map((p, i) => ({ name: p.name, at: p.at, grade: p.grade, step: i + 1, after: p.after }));
 /** 大地圖上的一座城鎮在哪裡。長明塔和塔前廣場在長明城裡，從城門進去 */
 export const stopNamed = (name: string) => (kingdom.later?.find((p) => p.name === name)?.within ? kingdom.center : [kingdom.center, ...kingdom.regions.flatMap((r) => r.stops), ...kingdom.villages, ...FAR].find((s) => s.name === name))!;
-/** 走進另一座城裡才到得了 */
+/** 要先走進哪一座城才到得了：城區寫在自己的地圖上，長明塔和塔前廣場在長明城裡 */
+export const hostOf = (z: Zone): Zone | undefined => (z.ward ? zoneById(z.ward) : inCastle(z) ? homeZone : undefined);
+/** 在長明城裡面，不是大地圖上自己的一站 */
 export const inCastle = (z: Zone): boolean => !!kingdom.later?.find((p) => p.name === z.name)?.within;
 /** 白霧退到第幾步：國一開始露出梨坡關，之後一章退一步；大風那九天又推回來，天亮以後只剩天邊一小塊 */
 export const mistOf = (p: SaveData['progress']): number => {

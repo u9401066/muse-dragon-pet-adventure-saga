@@ -11,7 +11,7 @@ import { levelOf, rivalAt } from '../engine/growth.ts';
 import { LAYERS } from '../engine/hearts.ts';
 import type { GameAction, Gains } from '../save/actions.ts';
 import type { DragonStage, SaveData } from '../save/types.ts';
-import { curseFoe, foeById, heartFoe, itemById, kingdom, stopNamed } from './content.ts';
+import { curseFoe, foeById, heartFoe, itemById, kingdom, stopNamed, zoneById } from './content.ts';
 import type { Tab } from './panels.ts';
 
 export type Tune = Extract<StoryNode, { type: 'battle' }>['tune'];
@@ -83,7 +83,7 @@ export const prizeOf = (f: Fight): GameAction =>
 export const home = kingdom.center;
 /** 城門外的大道 */
 export const START: [number, number] = [home.at[0], home.at[1] + 2.4];
-export const stopOf = (zone: Zone) => zone.home ? home : stopNamed(zone.name);
+export const stopOf = (zone: Zone) => zone.home ? home : stopNamed((zone.ward ? zoneById(zone.ward) : zone).name);
 /** 走進一個地區之後，回到大地圖時站的地方 */
 export const gateOf = (z: Zone): [number, number] => (stopOf(z) === home ? START : [stopOf(z).at[0], stopOf(z).at[1] + 1.6]);
 

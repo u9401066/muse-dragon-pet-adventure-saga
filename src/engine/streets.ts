@@ -103,6 +103,8 @@ export const PLANS: Readonly<Record<string, Plan>> = {
   'late-pear': { region: 'river', goal: 14, empty: 0.3, folk: 0 }, 'road-tower': { region: 'river', more: 4, empty: 0.12, folk: 1 },
   'east-post': { region: 'river', more: 3, empty: 0.12, folk: 1 }, 'old-ferry': { region: 'river', more: 3, empty: 0.3, folk: 0 },
   'three-lamps-harbor': { region: 'bay', goal: 30, empty: 0.12, folk: 2.5 }, 'tide-tower': { region: 'bay', more: 4, empty: 0.12, folk: 1 },
+  // 三燈港的兩個城區
+  'lamp-harbor-quay': { region: 'bay', goal: 36, empty: 0.12, folk: 4 }, 'lamp-harbor-hill': { region: 'bay', goal: 29, empty: 0.12, folk: 2 },
   'turnback-reef': { region: 'bay', more: 2, empty: 0.12, folk: 0 },
   // 長明塔前的兩張要莊重，不放路人。東橋遺址、雷痕崖、梨坡關、風鈴哨塔、晚鐘號只補外框，要保持空
 };

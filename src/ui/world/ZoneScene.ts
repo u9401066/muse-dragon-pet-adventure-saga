@@ -7,6 +7,7 @@ import { StreetLight } from '../../../assets/map/living049/light.ts';
 import { finishRoom } from '../../../assets/map/rooms069/floor.ts';
 import { dressRoom } from '../../../assets/map/rooms069/mount.ts';
 import { dressWorkshop } from '../../../assets/map/craft049/workshop.ts';
+import { mountHarbor, raiseRoof } from '../../../assets/map/harbor070/index.ts';
 import { dressAfter } from '../../../assets/map/after049/scene.ts';
 import { neighbourScale } from '../../../assets/map/town048/people.ts';
 import { contact } from '../../../assets/map/town048/contact.ts';
@@ -194,9 +195,11 @@ export class ZoneScene extends Phaser.Scene {
       this.sunShadows.track(item, 'verge');
     }
     if (!room) {
+      this.tinted.push(...mountHarbor(this, map, data.still, data.restored, lights.windows));
       this.wilds();
       raise(this, map, props, (key, x, y, scale, foot, flat) => { if (!flat) return this.stand(key, x, y, scale, foot, 8); const img = this.add.image(x, y, key).setOrigin(0.5, foot).setScale(scale); this.tinted.push(img); return img; });
-       this.light(data.zone.lamp, lights);
+      // 城區不立燈柱：三盞燈都在老碼頭
+      if (!map.ward) this.light(data.zone.lamp, lights);
     }
     this.glints.clear();
     this.street = new StreetSet();
@@ -364,6 +367,12 @@ export class ZoneScene extends Phaser.Scene {
     const key = facade && this.textures.exists('town-'+facade) ? 'town-'+facade : o.kind === 'chest' && this.d.opened.includes(o.id) ? openedKey(o.id) : detailOf(o, this.d.completed) ?? spriteOf(o);
     const look = this.props.look(key.startsWith('detail-') && !this.textures.exists(key) ? o.sprite : key, o.wall), big = o.kind === 'building';
     const img = this.stand(look.key, x, y + (big ? 2 : -3), look.scale, look.foot, big ? 8 : 0), { windows, chimney, fire } = look.spots;
+    const shed = big && !this.d.room ? raiseRoof(this, img) : undefined;
+    if (shed) {
+      this.tinted.push(shed.roof);
+      const cover = this.covers.find((c) => c.img === img);
+      if (cover) { cover.img = shed.roof; cover.b = shed.edge + TILE * 0.8; }
+    }
     if (foe) mapFigure(img, foe.id, this.d.zone.id, o.height ?? foe.height, o.sprite.endsWith('blank') ? 'blank' : 'restored', true);
     if (!big && !this.d.room) this.sight.push(img);
     if (!o.buried && !foe) contact(img,big,!!this.d.room);
