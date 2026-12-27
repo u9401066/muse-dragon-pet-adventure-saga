@@ -1,3 +1,4 @@
+import { LookoutSlip } from './LookoutSlip.tsx';
 import { useState } from 'react';
 import { Plate } from './Plate.tsx';
 import v0 from '../../assets/map/height074/atlas/sketch/valley0.webp';
@@ -82,6 +83,7 @@ const references:Record<string,number>={
   's5-012':8, 'q5-river-moved-my-field':11,
 };
 export function TerrainReference({id}:{id:string}){
+  if(id==='m3-ship-that-waits')return <LookoutSlip/>;
   const start=references[id];
   return start===undefined?null:<MountainSlip key={id} valleys start={start}/>;
 }
