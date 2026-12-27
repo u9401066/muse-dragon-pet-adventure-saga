@@ -89,7 +89,7 @@ const RULES: Rule[] = [
   { pattern: /^(src\/(engine\/(quest|map)|content\/maps\/(everlight|lamp-harbor|three-lamps-harbor)|ui\/(aims|content|events|packs|RealmMap)|save\/actions)|assets\/map\/harbor070\/|tests\/ward)/, label: '城區', tests: ['./tests/ward.smoke.ts'] },
   { pattern: /^(src\/(engine\/mends|content\/(mends|maps\/|traces\/)|ui\/(Mend|aims))|tests\/mends)/, label: '一起蓋', tests: ['./tests/mends.smoke.ts'] },
   { pattern: /^(src\/content\/(story|quests|roads|clues|narration|novel)|scripts\/novel|src\/engine\/novel|src\/ui\/clues)/, label: '小說、線索與人名', tests: ['./tests/novel.smoke.ts', './tests/clues.smoke.ts', './tests/names.smoke.ts'] },
-  { pattern: /^(scripts\/proof|data\/(canon|proof)\/)/, label: '文字合約', tests: ['./tests/proof.smoke.ts'] },
+  { pattern: /^(scripts\/proof|data\/(canon|proof)\/|src\/content\/(schema|truth))/, label: '文字合約', tests: ['./tests/proof.smoke.ts'] },
   { pattern: /^src\/content\/(readings\/|schema)/, label: '書庫', tests: ['./tests/reading.smoke.ts'] },
   { pattern: /^(src|assets|scripts\/modules)[/.].*tsx?$/, label: '模組界線', tests: ['./tests/architecture.smoke.ts'] },
   { pattern: /^daemon\//, label: 'daemon', tests: ['./tests/engine.smoke.ts'] },
