@@ -1,5 +1,5 @@
 /** 「真的有這種事」：哪幾條看得到、網站叫什麼名字（docs/truth.md）。純函式，資料由畫面傳進來，才不會跟著首頁一起下載 */
-import type { Truth } from '../content/schema.ts';
+import type { Truth } from '../content/truth.ts';
 
 type Told = { story: Readonly<Record<string, { ending: string | null }>> };
 /** 讀到了沒有。沒讀到的只說還有幾條，連標題都不給 */

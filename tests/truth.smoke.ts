@@ -6,7 +6,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { ENTRIES, graph, reach } from '../scripts/modules.ts';
 import sitesJson from '../src/content/sites.json';
 import truthJson from '../src/content/truth.json';
-import { siteFileSchema, truthFileSchema } from '../src/content/schema.ts';
+import { siteFileSchema, truthFileSchema } from '../src/content/truth.ts';
 import { shelf, siteOf } from '../src/engine/truth.ts';
 import '../src/ui/packs-all.ts';
 import { readings, scripts, zones } from '../src/ui/content.ts';

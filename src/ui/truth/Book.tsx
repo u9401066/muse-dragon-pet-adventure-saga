@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { gentleText } from '../../../assets/gentle/display.ts';
 import truthJson from '../../content/truth.json';
-import type { Truth } from '../../content/schema.ts';
+import type { Truth } from '../../content/truth.ts';
 import { shelf } from '../../engine/truth.ts';
 import type { SaveData } from '../../save/types.ts';
 import { needPacks, savePacks } from '../packs.ts';

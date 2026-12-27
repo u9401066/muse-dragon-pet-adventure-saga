@@ -17,6 +17,7 @@
 ## 資料放在哪裡
 
 - `src/content/truth.json`：故事裡的事，一條一條寫。
+- `src/content/truth.ts`：兩份資料的格式，提交時會檢查。
 - `src/content/sites.json`：網站的中文名字。子網域沒有寫，就用上一層的。
 - 小註的來源照舊寫在劇本和短篇的 `remark.sources`，不必再抄一份。
 

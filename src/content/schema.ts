@@ -320,24 +320,6 @@ const remarkSchema = z.object({
 });
 export type Remark = z.infer<typeof remarkSchema>;
 
-/** 「真的有這種事」的一條（docs/truth.md）。mark：real 真的有、adapted 改編的、made 遊戲編的 */
-const truthSchema = z.object({
-  id: z.string().regex(/^[a-z-]+$/), grade: gradeSchema.min(3), mark: z.enum(['real', 'adapted', 'made']), /** 標題 */ what: z.string().min(4).max(20),
-  /** 走完這一段故事才會出現；沒走完以前，連標題都不說 */
-  after: z.string().min(1),
-  /** 真的：世界上真的有的事；改編的：遊戲照著它做了什麼；編的：哪些是寫故事的人想出來的 */
-  real: z.string().min(40).max(320).optional(), adapted: z.string().min(6).max(80).optional(), made: z.string().min(6).max(160),
-  sources: z.array(z.object({ /** 來源叫什麼 */ from: z.string().min(2).max(40), url: z.string().url().startsWith('http'), /** 不是中文的才寫 */ lang: z.enum(['英文', '德文', '西班牙文']).optional() }).strict()).max(5),
-}).strict().superRefine((t, ctx) => {
-  const bad = (message: string) => ctx.addIssue({ code: z.ZodIssueCode.custom, message: `${t.id}：${message}` });
-  if (t.mark === 'made' ? t.real || t.sources.length : !t.real || !t.sources.length) bad(t.mark === 'made' ? '遊戲編的不寫「真的」，也不附來源' : '要寫真的是什麼，並附上來源');
-  if (t.mark === 'adapted' && !t.adapted) bad('改編的要寫遊戲照著做了什麼');
-});
-export const truthFileSchema = z.object({ truths: z.array(truthSchema).min(1) }).refine((f) => new Set(f.truths.map((t) => t.id)).size === f.truths.length, '代號不可重複');
-export type Truth = z.infer<typeof truthSchema>;
-/** 網站的中文名字，照語言分開放；子網域沒有寫就用上一層的 */
-export const siteFileSchema = z.object({ sites: z.record(z.enum(['中文', '英文', '日文']), z.record(z.string().regex(/^[a-z0-9.-]+$/), z.string().min(2).max(30))) });
-
 export const storyChapterSchema = z
   .object({
     chapterId: z.string().min(1),

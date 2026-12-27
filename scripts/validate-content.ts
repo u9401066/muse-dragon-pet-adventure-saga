@@ -2,7 +2,8 @@
 /** 題庫/劇本 JSON schema 驗證（pre-commit 只驗變更檔，ARCHITECTURE「內容管線」） */
 import { readFileSync } from 'node:fs';
 import { z } from 'zod';
-import { mendFileSchema, siteFileSchema, truthFileSchema, folkFileSchema, streetSchema, clueFileSchema, plotFileSchema, stoneFileSchema, habitFileSchema, ponderFileSchema, narrationFileSchema, findFileSchema, roadTraceFileSchema, waysideFileSchema, foeFileSchema, haggleFileSchema, heardFileSchema, heartFileSchema, itemFileSchema, kingdomSchema, questionFileSchema, questSchema, traceFileSchema, roadTaleSchema, readingSchema, setFileSchema, shapeSchema, shopFileSchema, stationFileSchema, storyChapterSchema, terrainSchema, zoneSchema } from '../src/content/schema.ts';
+import { mendFileSchema, folkFileSchema, streetSchema, clueFileSchema, plotFileSchema, stoneFileSchema, habitFileSchema, ponderFileSchema, narrationFileSchema, findFileSchema, roadTraceFileSchema, waysideFileSchema, foeFileSchema, haggleFileSchema, heardFileSchema, heartFileSchema, itemFileSchema, kingdomSchema, questionFileSchema, questSchema, traceFileSchema, roadTaleSchema, readingSchema, setFileSchema, shapeSchema, shopFileSchema, stationFileSchema, storyChapterSchema, terrainSchema, zoneSchema } from '../src/content/schema.ts';
+import { siteFileSchema, truthFileSchema } from '../src/content/truth.ts';
 import { overheardFileSchema } from '../src/content/overheard.ts';
 import { planFileSchema } from '../src/content/plan.ts';
 
