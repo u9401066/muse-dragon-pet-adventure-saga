@@ -64,8 +64,7 @@
       "object": "stair-chairs",
       "ending": "say-it-back",
       "talk": [
-        "樓梯上有人在唱：「兩籃麵包──」下面接：「兩籃麵包！」再下面又接一次。唱到第六張椅子，麵包都快涼了，可是真的是兩籃。",
-        "坐墊旁邊貼著一張紙條：「聽完先念一遍。覺得奇怪，更要念一遍。」"
+        "樓梯上有人在唱：「兩籃麵包──」下面接：「兩籃麵包！」再下面又接一次。唱到第六張椅子，麵包都快涼了，可是真的是兩籃。"
       ]
     },
     {
@@ -230,8 +229,8 @@
     },
     "b09": {
       "type": "narration",
-      "text": "你寫得很快，字又大，坐在上面和下面的人都伸長脖子看見了。有人說，也難怪，年紀到了嘛。歐文把你那張紙看完，站起來，彎下腰，把自己的厚坐墊夾到手臂底下。",
-      "en": "Your writing was big, and the others could read it. \"Well, he is old,\" someone said. Owen read the paper. Then he stood up and picked up his cushion.",
+      "text": "你一面寫，一面念給小龍聽，念得很大聲，上面和下面的椅子都聽見了。有人說，也難怪，年紀到了嘛。歐文把你手上那張紙看完，站起來，彎下腰，把自己的厚坐墊夾到手臂底下。",
+      "en": "You read it out loud while you wrote, and everybody on the stairs heard you. \"Well, he is old,\" someone said. Owen read the paper. Then he stood up and picked up his cushion.",
       "listen": "cushion",
       "next": "b10"
     },
@@ -444,8 +443,8 @@
     },
     "c07": {
       "type": "narration",
-      "text": "塔頂坐不下，大家就坐在樓梯上喝，從第一級排到最後一級。補網的人來了，看鐘的人也來了，連門口躲霧的都拿到一杯。藤壺騎士也分到了，牠掀開面罩，把整杯茶倒進自己的頭盔裡，站得直直的，等著。",
-      "en": "There was no room at the top, so everybody drank tea on the stairs. The knight opened his helmet, poured the tea inside, and stood there, waiting.",
+      "text": "塔頂坐不下，大家就在樓梯上喝。拉斯把水壺一個一個提上去放好，才准大家坐，從第一級排到最後一級。補網的人來了，看鐘的人也來了。藤壺騎士也分到一杯，牠掀開面罩，把整杯茶倒進自己的頭盔裡，站得直直的，等著。",
+      "en": "There was no room at the top, so everybody drank tea on the stairs. Las carried the hot kettles up first, before anyone could sit down. The knight opened his helmet, poured the tea inside, and stood there, waiting.",
       "listen": "poured",
       "next": "c07a"
     },
@@ -512,7 +511,7 @@
       "type": "ending",
       "endingId": "say-it-back",
       "title": "每張椅子都先念一遍再傳",
-      "entry": "五十個杯子裡面，有三十五個是猜出來的。我只問了大家聽到幾個，就寫了歐文的名字，寫得太快。原來第二張椅子聽錯，第四張和第五張又各自改了一次，覺得奇怪的人有五個，回頭問的一個也沒有。現在每張椅子都要先念一遍，慢是慢，傳到後來變成了一首歌，歌名叫兩籃麵包。",
+      "entry": "「兩籃麵包──」從塔頂唱下來，一張椅子接一張椅子，唱到第三張，女孩把尾巴拉得好長，工頭們都停在樓梯上等她換氣。歐文說他這把年紀不唱歌，可是他坐得最直，肚子吸得最飽。三十五個杯子搬了一個早上才搬回廚房。拉斯的湯碗沒有回來，瑪芮拿去放炭筆了。",
       "rewards": [
         {
           "kind": "coins",
@@ -546,7 +545,7 @@
       "type": "ending",
       "endingId": "six-slates",
       "title": "樓梯上掛了六塊小黑板",
-      "entry": "樓梯會吃字，把十五的尾巴吃掉，就變成五十。後來有人猜太多了，有人猜太少了，兩個人都是好意，也都沒有往上問。我也只問了一半，差一點讓歐文把坐墊帶回家。現在每張椅子掛一塊黑板，數字寫得很大，再也沒有傳錯過。空的地方慢慢長出海鷗、笑話，還有一隻等人來領的襪子。",
+      "entry": "最上面那一塊寫著大大的「15」。第二塊沒有字，歐文只畫了一隻手，五根手指張得開開的。第三塊有一隻戴頭盔的海鷗。第五塊是芬恩的笑話，寫到一半沒有地方了。藤壺騎士抓不住粉筆，牠每天早上抱著整塊黑板走下樓，走一步，黑板敲一下牆。欄杆上掛著一隻襪子，晃啊晃，等了三天，還沒有人來領。",
       "rewards": [
         {
           "kind": "coins",

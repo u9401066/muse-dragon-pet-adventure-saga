@@ -197,7 +197,7 @@
     "t01": {
       "type": "tale",
       "title": "一條龍可以掛多少東西",
-      "text": "船塢裡的人都很忙，忙的人最討厭找不到地方放東西。\n\n第一個發現的是扛木頭的船工。他早上把帽子掛在小龍的角上，轉一圈回來，帽子還在，沒有掉，也沒有沾到木屑。他覺得很好，又把水壺掛了上去。\n\n「我不是架子。」小龍對著牆說。\n\n「一下子就好。」船工說。\n\n第二個是補帆的人。她手上有六團線，每次放在地上都會滾走。小龍的前爪剛好空著，手指張開是八個。她把線一團一團套上去，紅的一邊，白的一邊，還剩兩根手指。拉斯經過，在那兩根上面各掛了一把湯匙。\n\n「那是我擦乾的，不要弄溼。」拉斯說。\n\n「我正在顧船。」小龍說，「很重要的船。第三條。」\n\n「對，對。你顧你的。」\n\n到了八點，小龍的角上有帽子、水壺、一捲麻繩，爪子上有線和湯匙，背上晒著一條溼毛巾，頭頂平平的那一塊，放著歐文的眼鏡。歐文正在到處找眼鏡。他從小龍面前走過去三次。\n\n小龍看著他走過去，又看著他走回來。牠很想說。可是牠一說話，頭就會動，頭一動，眼鏡就會掉。\n\n「學徒，」牠的嘴巴只張開一條縫，「你跟他說。在我上面。」\n\n歐文戴上眼鏡，第一件看清楚的事，就是那條尾巴。",
+      "text": "船塢裡的人都很忙，忙的人最討厭找不到地方放東西。\n\n第一個發現的是扛木頭的船工。他早上把帽子掛在小龍的角上，轉一圈回來，帽子還在，沒有掉，也沒有沾到木屑。他覺得很好，又把水壺掛了上去。\n\n「我不是架子。」小龍對著牆說。\n\n「一下子就好。」船工說。\n\n第二個是補帆的人。她手上有六團線，每次放在地上都會滾走。小龍的前爪空著，手指張開是八個。她把線一團一團套上去，紅的一邊，白的一邊，還剩兩根手指。拉斯經過，在那兩根上面各掛了一把湯匙。\n\n「那是我擦乾的，不要弄溼。」拉斯說。\n\n「我正在顧船。」小龍說，「很重要的船。第三條。」\n\n「對，對。你顧你的。」\n\n到了八點，小龍的角上有帽子、水壺、一捲麻繩，爪子上有線和湯匙，背上晒著一條溼毛巾，頭頂平平的那一塊，放著歐文的眼鏡。歐文正在到處找眼鏡。他從小龍面前走過去三次。\n\n小龍看著他走過去，又看著他走回來。牠很想說。可是牠一說話，頭就會動，頭一動，眼鏡就會掉。\n\n「學徒，」牠的嘴巴只張開一條縫，「你跟他說。在我上面。」\n\n歐文戴上眼鏡，第一件看清楚的事，就是那條尾巴。",
       "next": "a07"
     },
     "a07": {
@@ -329,7 +329,7 @@
     },
     "c01": {
       "type": "narration",
-      "text": "你把矮胖的那個裝滿水，往瘦高的裡面倒。瘦高的滿了，矮胖的裡面還有水在晃。你改拿一個空碗，兩個杯子各倒各的，在碗上畫線。瘦高的倒三次，剛好跟矮胖的倒兩次一樣高。",
+      "text": "你把矮胖的那個裝滿水，往瘦高的裡面倒。瘦高的滿了，矮胖的裡面還有水在晃。你改拿一個空碗，兩個杯子各倒各的，在碗上畫線。瘦高的倒三次，跟矮胖的倒兩次一樣高。",
       "en": "You filled the fat cup and poured it into the thin one. There was water left! You tried again with a bowl. Three thin cups were the same as two fat cups.",
       "listen": "thin",
       "next": "ch2"
@@ -350,14 +350,14 @@
     },
     "c02a": {
       "type": "narration",
-      "text": "三個大杯是九份，兩個小杯是四份，九比四，比三比二乾得多，難怪刮刀拔不出來。太太剛好拿反了，粉用小杯，三杯六份，油用大杯，兩杯也是六份。一樣多的油和粉，再放三天也不會乾。",
+      "text": "三個大杯是九份，兩個小杯是四份，九比四，比三比二乾得多，難怪刮刀拔不出來。太太拿反了，粉用小杯，三杯六份，油用大杯，兩杯也是六份。一樣多的油和粉，再放三天也不會乾。",
       "en": "His bucket had nine parts of powder and only four parts of oil. That was too dry. The woman used the cups the other way, so hers was six and six. That was too wet.",
       "listen": "parts",
       "next": "c03"
     },
     "c02b": {
       "type": "narration",
-      "text": "六比六，那是太太那一桶：粉用小的舀三次，油用大的舀兩次，剛好一樣多，所以黏到現在。船工拿反了，粉用大的，三次是九份，油用小的，兩次是四份。九比四，刮刀就是這樣被咬住的。",
+      "text": "六比六，那是太太那一桶：粉用小的舀三次，油用大的舀兩次，兩樣一樣多，所以黏到現在。船工拿反了，粉用大的，三次是九份，油用小的，兩次是四份。九比四，刮刀就是這樣被咬住的。",
       "en": "Six and six was the woman's bucket. That was why it was still sticky. The man used the cups the other way. His was nine and four, so it was like stone.",
       "listen": "stone",
       "next": "c03"
@@ -372,8 +372,8 @@
     },
     "c04": {
       "type": "narration",
-      "text": "桌上的錫杯響了一聲。矮胖的那個先跳起來，瘦高的跟著跳到它身上，鉤子上剩下的最小一個也自己掉下來，三個疊成一個小人，搖搖晃晃。它們被罵了好幾天，太乾也怪杯子，太黏也怪杯子，卻沒有人說清楚怪的是哪一個。",
-      "en": "The cups on the table began to shake. The fat one jumped up, the thin one jumped on top, and the smallest one came last. They had heard angry words for days, and they were very upset.",
+      "text": "桌上的錫杯響了一聲。矮胖的那個先跳起來，瘦高的跟著跳到它身上，鉤子上剩下的最小一個也自己掉下來，三個疊成一個小人，搖搖晃晃。它們掛在鉤子上半年，誰來都只說「反正都是杯子」，拿了就走，從來沒有人問過哪一個是哪一個。",
+      "en": "The cups on the table began to shake. The fat one jumped up, the thin one jumped on top, and the smallest one came last. For half a year, everyone had said, \"A cup is just a cup.\" Now they were very upset.",
       "listen": "upset",
       "next": "c05"
     },
@@ -418,7 +418,7 @@
     },
     "c10": {
       "type": "narration",
-      "text": "太太把三個杯子擦乾，一個一個放好，還跟牠們說對不起，怪了你們好幾天。小妖很客氣，說牠也有錯，牠不該打龍。小龍在另一頭很大聲地說，牠沒有打到，牠那是在搔癢。",
+      "text": "太太把三個杯子擦乾，一個一個放好，還跟牠們說對不起，從來沒有問過你們是哪一個。小妖很客氣，說牠也有錯，牠不該打龍。小龍在另一頭很大聲地說，牠沒有打到，牠那是在搔癢。",
       "en": "The woman dried the cups and said sorry to them. The cup imp was polite. \"I shouldn't hit dragons,\" it said. \"You didn't hit me,\" the dragon shouted. \"That only tickled!\"",
       "listen": "polite",
       "next": "d01"
@@ -450,11 +450,11 @@
       "type": "order",
       "prompt": "粉會黏在沾了油的杯子上。只准用一個杯子，要照什麼次序做，才不會出錯？",
       "items": [
-        "挑一個乾的杯子",
+        "歐文戴上手套，挑一個乾的杯子",
         "先舀十二杯粉，每一杯都刮平",
         "再用同一個杯子，舀八杯油",
-        "歐文戴上手套，把粉和油拌在一起",
-        "把杯子洗乾淨，擦乾，掛回鉤子"
+        "把粉和油拌在一起，拌到木棒站得住",
+        "灰拌好了，才把杯子洗乾淨，擦乾，掛回鉤子"
       ],
       "hint": "從還沒有開始舀的時候排起",
       "explanation": "先乾的，後溼的。杯子沾到油的時候，粉早就舀完了，一個杯子從頭用到尾也不會黏。",
@@ -462,8 +462,8 @@
     },
     "d04": {
       "type": "narration",
-      "text": "拌到一半，木棒自己站住了，不倒，也不裂。歐文說，就是這個。那一頭，拉斯心疼地把廚房的油倒進小鍋，溫到剛剛好，先滴在自己的手背上試，再一點一點抹在小龍的尾巴上，用手指慢慢揉。",
-      "en": "The stick stood up by itself in the new putty. \"That's it,\" said Owen. Las warmed some cooking oil and tried it on his own hand first. Then he rubbed it into the dragon's tail.",
+      "text": "拌到一半，木棒自己站住了，不倒，也不裂。歐文說，就是這個。那一頭，拉斯心疼地把廚房的油罐泡進一盆溫水裡，泡到跟洗澡水差不多溫，再一點一點抹在小龍的尾巴上，用手指慢慢揉。",
+      "en": "The stick stood up by itself in the new putty. \"That's it,\" said Owen. Las put his jar of cooking oil in a bowl of warm water, until it felt like a bath. Then he rubbed it into the dragon's tail.",
       "listen": "rubbed",
       "next": "d05"
     },
@@ -477,15 +477,15 @@
     },
     "d06": {
       "type": "narration",
-      "text": "啵的一聲，尾巴出來了。小龍抱著尾巴數鱗片，一片也沒有少。船底留下一個深深的印子，連鱗片的花紋都清清楚楚，裡面還黏著一團麻絲。歐文懶得挑，直接把新的灰壓上去，抹平了邊，中間那個印子捨不得，就留著。",
-      "en": "Pop! The tail came out. The dragon counted its scales, and they were all there. A perfect tail shape stayed on the ship, full of rope hair. Owen just pressed the new putty on top.",
+      "text": "啵的一聲，尾巴出來了。小龍抱著尾巴數鱗片，一片也沒有少。船底那片黏灰裡纏著一團麻絲。歐文懶得挑，把少掉的粉補進去，連麻絲一起揉勻，再壓回船底。小龍看了看，把洗乾淨的尾巴又往上面蓋一下，馬上拿開，蓋出一個清清楚楚的印子。",
+      "en": "Pop! The tail came out. The dragon counted its scales, and they were all there. Owen mixed more powder into the sticky putty, rope hair and all, and pressed it back. Then the dragon touched it quickly and left a perfect tail shape.",
       "listen": "shape",
       "next": "d07"
     },
     "d07": {
       "type": "narration",
-      "text": "下午，歐文拿小槌子一塊一塊敲過去，聽聲音。別的地方是「叩、叩」，敲到尾巴印，變成「咚」，又沉又緊。他再敲一次，又用新的刮刀去刮，刮刀都彎了，那一塊連粉也沒有掉。",
-      "en": "That afternoon, Owen hit every patch with a small hammer and listened. The tail patch made the best sound. He tried to scratch it with a new scraper, and the scraper bent!",
+      "text": "第二天，天還沒亮，歐文就提著燈來敲門，叫你們去聽。他拿小槌子一塊一塊敲過去。別的地方是「叩、叩」，敲到尾巴印，變成「咚」，又沉又緊。他再敲一次，又用新的刮刀去刮，刮刀都彎了，那一塊連粉也沒有掉。",
+      "en": "The next day, Owen knocked on your door before sunrise. He hit every patch with a small hammer and listened. The tail patch made the best sound. He tried to scratch it with a new scraper, and the scraper bent!",
       "listen": "hammer",
       "next": "d08"
     },
@@ -500,8 +500,8 @@
     },
     "d09": {
       "type": "narration",
-      "text": "傍晚，第一桶加了麻絲的灰調好了。桶子上要寫名字，歐文說叫海陸灰，拉斯說叫魚餅灰，小龍把尾巴舉得高高的，一直舉，舉到大家都投降。剩下最後一件事：以後調灰的人很多，要用什麼量？",
-      "en": "By evening, the new putty was ready. Everyone had a name for it, but the dragon held up its tail until they gave in. There was one more question. How should people measure from now on?",
+      "text": "歐文把舊繩子剪短，馬上又調了一桶，這次是故意把麻絲拌進去的。桶子上要寫名字，歐文說叫海陸灰，拉斯說叫魚餅灰，小龍把尾巴舉得高高的，一直舉，舉到大家都投降。剩下最後一件事：以後調灰的人很多，要用什麼量？",
+      "en": "Soon Owen had a new bucket, with rope hair in it. Everyone had a name for it, but the dragon held up its tail until they gave in. There was one more question. How should people measure from now on?",
       "listen": "measure",
       "next": "d10"
     },
@@ -556,9 +556,9 @@
     },
     "f01": {
       "type": "narration",
-      "text": "歐文從倉庫搬出一臺舊秤。粉秤三斤，油就秤二斤，一斤一斤加上去，慢是慢，心裡很踏實。後來遇到下雨天，同樣一杯粉放上去，秤桿翹得比昨天高。歐文看了看，把那袋粉搬去火爐旁邊烤乾。",
-      "en": "Owen brought out an old scale. Three pounds of powder, two pounds of oil. It was slow, but it was safe. On a rainy day, the powder was heavier, so Owen dried it by the fire.",
-      "listen": "pounds",
+      "text": "歐文從倉庫搬出一臺舊秤。他先用同一個杯子量好三杯粉、兩杯油，各秤一次，把斤兩記在牆上，以後就照那個重量。後來遇到下雨天，同樣一杯粉放上去，秤桿翹得比平常高。歐文看了看，把那袋粉搬到火爐旁邊去烘。",
+      "en": "Owen used one cup to measure three of powder and two of oil. Then he weighed them both and wrote the numbers on the wall. On a rainy day, a cup of powder was heavier, so he dried it by the fire.",
+      "listen": "weighed",
       "next": "f02"
     },
     "f02": {
@@ -573,7 +573,7 @@
       "type": "ending",
       "endingId": "weigh-on-scale",
       "title": "量粉的杯子改成了一臺秤",
-      "entry": "下雨沒有錯，數豆子的人也沒有錯，錯在兩個杯子不一樣大，卻沒有人發現。一桶九比四，硬得咬住刮刀，一桶一比一，黏住了一條龍。歐文搬出舊秤，連粉吸了多少溼氣都看得出來。船底那個尾巴印混進了麻絲，刮刀都刮不動，後來大家照著調，就叫它尾巴灰。",
+      "entry": "下雨沒有錯，數豆子的人也沒有錯，錯在兩個杯子不一樣大，卻沒有人發現。一桶九比四，硬得咬住刮刀，一桶一樣多，黏住了一條龍。歐文搬出舊秤，連粉吸了多少溼氣都看得出來。船底那個尾巴印混進了麻絲，刮刀都刮不動，後來大家照著調，就叫它尾巴灰。",
       "rewards": [
         {
           "kind": "coins",

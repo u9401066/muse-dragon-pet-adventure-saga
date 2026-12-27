@@ -38,7 +38,7 @@
       ],
       "when": "before",
       "talk": [
-        "石階裂了一條縫，縫裡有一片綠綠的葉子，剛剛好兩瓣，像在張嘴。"
+        "石階裂了一條縫，縫裡有一片綠綠的葉子，兩瓣，像在張嘴。"
       ]
     },
     {
@@ -53,7 +53,7 @@
       "when": "after",
       "talk": [
         "豆架是用粉紅色的舊繩子搭的，繩子已經褪了色，藤倒是綠得很。最高的一棵快要爬到第二層的窗戶。",
-        "豆架底下放著三支小鏟子。有人在鏟子上寫：「給後面那個人。」"
+        "豆架底下插著三支小鏟子，誰經過都可以拿。"
       ]
     }
   ],
@@ -82,7 +82,7 @@
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "七月十三日早上，路塔的人還在喝第一碗湯，小龍已經把鼻子塞進樓梯縫裡了。牠說那裡有東西在看牠。你趴下去，看見一片綠色的葉子，兩瓣，剛剛好打開。小龍又跑到旗桿的洞裡看，出來的時候，頭上頂著兩片。",
+      "text": "七月十三日早上，路塔的人還在喝第一碗湯，小龍已經把鼻子塞進樓梯縫裡了。牠說那裡有東西在看牠。你趴下去，看見一片綠色的葉子，兩瓣，正要打開。小龍又跑到旗桿的洞裡看，出來的時候，頭上頂著兩片。",
       "en": "On the morning of July 13th, the dragon put its nose into a crack in the steps. \"Something is looking at me,\" it said. You looked, too. It was a small green leaf, opening like a mouth.",
       "listen": "crack",
       "next": "a02"
@@ -120,9 +120,9 @@
     "a05": {
       "type": "line",
       "speaker": "carlo",
-      "text": "我修了三十年的鞋子，沒有聽過鳥會挑鞋帶洞。",
-      "en": "I've been fixing shoes for thirty years, and I've never heard of a bird that liked shoe holes.",
-      "listen": "shoes",
+      "text": "我修了三十年的鞋子，沒有聽過鳥會挑旗桿洞。",
+      "en": "I've been fixing shoes for thirty years, and I've never heard of a bird that liked the holes in flag poles.",
+      "listen": "poles",
       "next": "a05a"
     },
     "a05a": {
@@ -150,7 +150,7 @@
     },
     "a06b": {
       "type": "narration",
-      "text": "數到倉格的時候，小龍壓低聲音問你，要不要先不要數了，哈根的耳朵都紅了。哈根聽見了，咳了一聲，說數，為什麼不數，當兵的人不怕點名。說完，他自己走到西邊的窗口前面，站著，剛好把一大片葉子擋住了，左邊還露出三棵。",
+      "text": "數到倉格的時候，小龍壓低聲音問你，要不要先不要數了，哈根的耳朵都紅了。哈根聽見了，咳了一聲，說數，為什麼不數，當兵的人不怕點名。說完，他自己走到西邊的窗口前面，站著，把一大片葉子擋住了，左邊還露出三棵。",
       "en": "\"Maybe we should stop,\" the dragon said quietly. \"His ears are red.\" Hagen heard it. \"Soldiers aren't afraid of counting,\" he said. Then he stood in front of the west window and tried to hide a whole wall of leaves.",
       "listen": "afraid",
       "next": "a06c"
@@ -166,7 +166,7 @@
     "p01": {
       "type": "passage",
       "title": "哈根的豆子長在哪裡",
-      "text": "（從最下面一層往上數。畫的人是我，念的人是卡洛。）\n\n第一層，樓梯縫　一棵。小龍發現的，牠要自己簽名。\n\n第一層，鞋房的門後面　四棵。兩棵長在靴子裡，兩棵長在掃把後面。卡洛說，那是他等人來拿的靴子，豆子先搬進去住了，連房租都沒有付。\n\n第二層，倉格最裡面　兩棵。沒有土，只有灰塵。長得又白又細，伸著脖子，全部歪向有光的那一邊。\n\n第三層，羅德的舊鍋子　一棵，已經開花。羅德說，他每天早上都給它喝一點水，因為它看起來很渴，他以為是自己種的。\n\n頂樓，旗桿洞　兩棵。哈根每個月上去升一次旗，升旗的時候要立正，立正的時候袖子朝下。\n\n西邊的窗口　十三棵！\n這就是哈根每天早上練習的窗口。窗臺、窗縫、窗戶底下的牆，一直長到旁邊的石頭上。最高的一棵，已經爬到卡洛的肩膀了。\n\n【算一算】\n一加四加二加一加二加十三，等於二十三棵。\n\n【哈根自己在底下寫的】\n這些都是鳥。鳥最喜歡西邊，因為西邊風景好。\n\n【卡洛寫的】\n那這隻鳥每天早上都站在西邊的窗口。\n\n【小龍寫的】\n那隻鳥，鬍子很翹，每天早上吃兩碗湯。\n\n【羅德寫的】\n這位老兄的字我認得，寫得很用力。是哪一隻鳥都沒有關係，豆子要記得澆水。",
+      "text": "（從最下面一層往上數。畫的人是我，念的人是卡洛。）\n\n第一層，樓梯縫　一棵。小龍發現的，牠要自己簽名。\n\n第一層，鞋房的門後面　四棵。兩棵長在靴子裡，兩棵長在掃把後面。卡洛說，那是他等人來拿的靴子，豆子先搬進去住了，連房租都沒有付。\n\n第二層，倉格最裡面　兩棵。沒有土，只有灰塵。長得又白又細，伸著脖子，全部歪向有光的那一邊。\n\n第三層，羅德的舊鍋子　一棵，已經開花。羅德說，他每天早上都給它喝一點水，因為它看起來很渴，他以為是自己種的。\n\n頂樓，旗桿洞　兩棵。哈根每個月上去升一次旗，升旗的時候要立正，立正的時候袖子朝下。\n\n西邊的窗口　十三棵！\n這就是哈根每天早上練習的窗口。窗臺、窗縫、窗戶底下的牆，一直長到旁邊的石頭上。最高的一棵，已經爬到卡洛的肩膀了。\n\n【算一算】\n一加四加二加一加二加十三，等於二十三棵。\n\n【哈根自己在底下寫的】\n這些都是鳥。鳥最喜歡西邊，因為西邊風景好。\n\n【卡洛寫的】\n那這隻鳥每天早上都站在西邊的窗口。\n\n【小龍寫的】\n那隻鳥，鬍子很翹，每天早上喝兩碗湯。\n\n【羅德寫的】\n這位老兄的字我認得，寫得很用力。是哪一隻鳥都沒有關係，豆子要記得澆水。",
       "questions": [
         {
           "id": "q6-beans-in-the-wall-p01-1",
@@ -184,12 +184,12 @@
         {
           "id": "q6-beans-in-the-wall-p01-2",
           "level": "infer",
-          "prompt": "哈根說只失手三次，卡洛為什麼不相信？",
+          "prompt": "哈根說只失手三次。這張圖上，哪一件事最能說明他數錯了？",
           "choices": [
-            "因為哈根早上喝了兩碗熱湯",
-            "因為棵數是三次的七倍多",
-            "因為豆子都是從靴子裡長的",
-            "因為羅德說那些都是他種的"
+            "每一層樓的豆苗，都長了三棵以上",
+            "二十三棵，是三次的七倍還要多",
+            "靴子裡的豆苗，比掃把後面的多",
+            "只有一棵開花，其他的都還沒開"
           ],
           "answer": 1,
           "explanation": "二十三除以三，是七倍多。掉三次，怎麼會長二十三棵？"
@@ -200,7 +200,7 @@
           "prompt": "小龍寫「那隻鳥，鬍子很翹」，牠在說什麼？",
           "choices": [
             "牠真的看到一隻長鬍子的鳥",
-            "灰鳥把哈根的鬍子叼走了",
+            "牠想幫哈根把話圓過去",
             "牠想請卡洛也留一把鬍子",
             "牠早就知道那隻鳥是誰"
           ],
@@ -279,8 +279,8 @@
     "b01c": {
       "type": "line",
       "speaker": "carlo",
-      "text": "種下去的東西，要記是哪一天。五月十九日下過雨，那陣子你練得最勤快。……好，樓梯縫的這一棵，就算五月生的。",
-      "en": "When you plant something, you should write down the day. It rained on May 19th, and you practised a lot that week. All right, the one in the steps was born in May.",
+      "text": "種下去的東西，要記是哪一天。五月十九日下過雨，那陣子你練得最勤快。……好，西邊窗口最高的那一棵，就算五月生的。",
+      "en": "When you plant something, you should write down the day. It rained on May 19th, and you practised a lot that week. All right, the tallest one in the west window was born in May.",
       "listen": "born",
       "next": "b01d"
     },
@@ -293,8 +293,8 @@
     },
     "b02": {
       "type": "narration",
-      "text": "豆子要爬，就要有東西讓它爬。卡洛到倉格最裡面，拿了一捆舊繩子出來，本來是紅的，褪成粉紅色了。封路那一條，誰都沒有動。他和哈根把木架搭起來，你們綁繩子。哈根的手指綁不好結，他就負責拉緊，拉得比誰都緊。",
-      "en": "Beans need something to climb. Carlo found some old rope at the back of the store room. It had been red once, but now it was pink. Nobody touched the rope on the road. Hagen couldn't tie the knots, so he pulled them tight.",
+      "text": "豆子要爬，就要有東西讓它爬。卡洛到倉格最裡面，拿了一捆舊繩子出來，本來是紅的，褪成粉紅色了。路口封路的那條紅繩，誰都沒有動。他和哈根把木架搭起來，你們綁繩子。哈根的手指綁不好結，他就負責拉緊，拉得比誰都緊。",
+      "en": "Beans need something to climb. Carlo found some old rope at the back of the store room. It had been red once, but now it was pink. Nobody touched the red rope that closed the road. Hagen couldn't tie the knots, so he pulled them tight.",
       "listen": "climb",
       "next": "b02a"
     },

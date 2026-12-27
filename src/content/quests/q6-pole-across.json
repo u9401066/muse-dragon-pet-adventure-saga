@@ -71,16 +71,14 @@
       "object": "second-village-sign",
       "ending": "one-egg",
       "talk": [
-        "牌子底下多釘了一塊小木板：「過河，一人一顆蛋。老人和上學的孩子不用。羊，半顆。」",
-        "有人在「半顆」旁邊畫了一個問號。"
+        "牌子底下多釘了一塊小木板：「過河，一人一顆蛋。老人和上學的孩子不用。羊，半顆。」"
       ]
     },
     {
       "object": "second-village-sign",
       "ending": "one-thing-each",
       "talk": [
-        "牌子底下多釘了一塊小木板：「過河不用錢，做一件事就好。」底下列了一串：撈樹枝、換繩子、餵羊、唱歌。",
-        "「唱歌」被劃掉了，旁邊寫著：「羊不喜歡。」"
+        "牌子底下多釘了一塊小木板：「過河不用錢，做一件事就好。」底下列了一串：撈樹枝、換繩子、餵羊、唱歌。唱歌那一項劃掉了，因為羊不喜歡。"
       ]
     },
     {
@@ -93,7 +91,7 @@
   "remark": {
     "title": "用一顆橘子量河水",
     "kind": "wild",
-    "text": "要知道河水流得多快，真的可以丟一樣東西下去量。美國的環境教育手冊教大家用橘子，因為橘子會浮，顏色又很清楚。先在岸邊量好一段距離，請一個人在上游放手，一個人在下游用網子撈，看它漂過去要幾秒。至少量三次，再算平均。想玩水，要到有救生員的地方，跟大人一起去。看見上游烏雲很黑，或是溪水突然變濁，就馬上上岸，離開河邊。有人落水，不要自己跳下去救，大聲喊人，打一一九。",
+    "text": "要知道河水流得多快，真的可以丟一樣東西下去量。美國的環境教育手冊教大家用橘子，因為橘子會浮，顏色又很清楚。先在岸邊量好一段距離，請一個人在上游放手，一個人在下游用網子撈，看它漂過去要幾秒。至少量三次，再算平均。一定要有大人帶著，人站在岸上，橘子撈不到就算了。想玩水，要到有救生員的地方，跟大人一起去。看見上游烏雲很黑，或是溪水突然變濁，就馬上上岸，離開河邊。有人落水，不要自己跳下去救，大聲喊人，打一一九。",
     "sketch": [
       "放手",
       "漂過去",
@@ -116,9 +114,16 @@
     },
     "a02": {
       "type": "narration",
-      "text": "一張木筏從你們面前橫著漂過去。筏子上有一個男孩，兩手抓著一根長竿子，臉朝著對岸，身體卻往旁邊走。他後面站著一隻羊，四隻腳張得開開的，表情像在等這件事趕快結束。過了一下，下游傳來「噗」的一聲。",
-      "en": "A wooden raft went past you sideways. A boy stood on it with a long pole. Behind him was a goat, and it looked very tired of the river. A moment later, you heard a soft, muddy sound.",
+      "text": "一張木筏從你們面前橫著漂過去。筏子上有一個男孩，兩手抓著一根長竿子，臉朝著對岸，身體卻往旁邊走。他後面站著一隻羊，四隻腳張得開開的，表情像在等這件事趕快結束。過了一下，對岸的下游傳來「噗」的一聲。",
+      "en": "A wooden raft went past you sideways. A boy stood on it with a long pole. Behind him was a goat, and it looked very tired of the river. A moment later, you heard a soft, muddy sound on the far side.",
       "listen": "sideways",
+      "next": "a02a"
+    },
+    "a02a": {
+      "type": "narration",
+      "text": "一個大人在這一岸收繩子，一把一把，把木筏連人帶羊拉回來。男孩踩上岸，兩條褲管都是泥巴，腳上只有一隻鞋。另外一隻還留在對岸，直直地插在泥巴裡，像一根很短的旗桿。",
+      "en": "A man on this side pulled the raft back by its rope, with the boy and the goat still on it. The boy had only one shoe. The other one was standing in the mud across the river.",
+      "listen": "rope",
       "next": "a03"
     },
     "a03": {
@@ -131,15 +136,15 @@
     },
     "a03a": {
       "type": "narration",
-      "text": "他從泥巴裡拔出一隻腳，鞋子留在裡面，又伸手去拔鞋子。同一個地方已經有三個坑，一個比一個深，像有人特地挖來給他踩的。岸上的孩子替他算分，三次都給零分，給羊九分，因為羊從頭到尾沒有叫。",
-      "en": "He pulled one foot out of the mud, but his shoe stayed behind. There were already three holes in the same place. The children gave him no points at all. They gave the goat nine, because it had never made a sound.",
+      "text": "白色的大石頭在對岸，看得很清楚。石頭的下游有一堆泥巴，上面三個坑擠在一起，一個比一個深，像有人特地挖來給他踩的。岸上的孩子替他算分，三次都給零分，給羊九分，因為羊從頭到尾沒有叫。",
+      "en": "You could see the big white stone across the river. Down the river from it, there were three holes in the mud, all in the same place. The children gave him no points at all. They gave the goat nine, because it had never made a sound.",
       "listen": "points",
       "next": "a04"
     },
     "a04": {
       "type": "narration",
-      "text": "男孩十三歲，兩條褲管都是泥巴。他想在新的河上開一個渡口。從前村子沒有河，現在有了，對岸的田要從上游的橋繞過去，走一個鐘頭。他爸爸坐在岸邊的樹下，腳邊放著一捆粗繩子，繩子另外一頭綁在木筏上，從頭到尾沒有放手過。",
-      "en": "The boy was thirteen, and he wanted to start a ferry. The fields on the other side were an hour away on foot. His father sat under a tree with a thick rope. The other end was tied to the raft.",
+      "text": "男孩十三歲，他想在新的河上開一個渡口。從前村子沒有河，現在有了，對岸的田要從上游的橋繞過去，走一個鐘頭。收繩子的是他爸爸。繩子另外一頭綁在木筏上，他坐在樹下，從頭到尾沒有放手過。",
+      "en": "The boy was thirteen, and he wanted to start a ferry. The fields on the other side were an hour away on foot. The man with the rope was his father. He never let go of it, not even for a moment.",
       "listen": "ferry",
       "next": "a05"
     },
@@ -161,8 +166,8 @@
     },
     "a07": {
       "type": "narration",
-      "text": "羊從泥巴裡走上來，抖了抖毛，把你們每個人都濺到了。男孩拉牠，拿草給牠看，跟牠說好話。羊低頭把草吃掉，然後轉過身，走到離河最遠的那棵樹底下，坐下，不管誰叫都不起來了。",
-      "en": "The goat came out of the mud and shook itself. Now everyone was dirty. The boy showed it some grass. The goat ate the grass, walked to the farthest tree, and sat down. It was not coming back.",
+      "text": "羊從木筏上走下來，抖了抖毛，把你們每個人都濺到了。男孩拉牠，拿草給牠看，跟牠說好話。羊低頭把草吃掉，然後轉過身，走到離河最遠的那棵樹底下，坐下，不管誰叫都不起來了。",
+      "en": "The goat came off the raft and shook itself. Now everyone was dirty. The boy showed it some grass. The goat ate the grass, walked to the farthest tree, and sat down. It was not coming back.",
       "listen": "farthest",
       "next": "a08"
     },
@@ -184,8 +189,8 @@
     },
     "b01": {
       "type": "narration",
-      "text": "爸爸把量繩的一頭帶到對岸，兩個大人拉直一讀，河寬六十公尺。最深的地方在哪裡，沒有人知道，竿子一插就歪了。小龍正要說牠可以進去量，河中間忽然冒出一個扁扁的頭，灰藍色的，兩隻眼睛溼溼亮亮的，看起來過得很好。",
-      "en": "The two adults pulled the rope straight. The river was sixty metres wide. But how deep was it? Just then, a flat, blue-grey head came up in the middle. Its eyes were bright and wet.",
+      "text": "一個鐘頭以後，爸爸和女孩在對岸揮手。男孩把量繩的一頭撐過去，還是上岸在那堆泥巴裡，現在是四個坑了。繩子拉直一讀，河寬六十公尺。最深的地方在哪裡，沒有人知道，竿子一插就歪了。小龍正要說牠可以進去量，河中間忽然冒出一個扁扁的頭，灰藍色的，兩隻眼睛溼溼亮亮的，看起來過得很好。",
+      "en": "An hour later, the father and the girl waved from the other side. The boy took the measuring rope across and landed in the mud again. The river was sixty metres wide. But how deep was it? Just then, a flat, blue-grey head came up in the middle. Its eyes were bright and wet.",
       "listen": "deep",
       "next": "b02"
     },
@@ -239,7 +244,7 @@
     "p01": {
       "type": "passage",
       "title": "愛爾莎的量河簿",
-      "text": "（八月十六日早上，第二村。愛爾莎念，我寫。）\n\n河寬　六十公尺。\n最深　到大人的胸口。水蛇量的，牠很客氣。\n\n【水流得多快】\n葉子漂一分鐘，跑多遠？\n第一次　十七公尺\n第二次　十九公尺\n第三次　十八公尺\n三次差一點點，加起來平均，十八公尺。\n一分鐘六十秒，所以水每一秒往下游走三十公分。\n\n【木筏走得多快】\n在沒有流動的小水塘裡，男孩撐了六十公尺的一半，三十公尺，用了一分鐘。\n所以他每一秒往前走五十公分。\n\n【男孩寫的】\n我每次都很用力。臉有一直朝著石頭。\n\n【我寫的】\n他沒有錯，石頭也沒有跑。是河在跑。\n他往對岸走的時候，水也推著他往下游走，兩個同時在走。\n\n【小龍寫的】\n那羊呢？羊也同時在走，羊走得最累。\n\n【女孩寫的】\n我數過了，他上岸的那堆泥巴，離石頭四十三步。我的步子小，愛爾莎拿繩子去量，三十六公尺。三次的泥巴都在同一個地方，三個坑疊在一起，最大的那一個是羊的。羊看見我在量，自己走過去，又踩了一次。\n石頭我也看了，底下長滿青苔，還有一窩小螃蟹住在裡面。石頭要是會跑，螃蟹早就搬家了。\n\n【爸爸寫的】\n我只負責拉繩子。繩子很好。\n\n【愛爾莎寫的】\n量三次才算數。只量一次，量到的是運氣。",
+      "text": "（八月十六日早上，第二村。愛爾莎念，我寫。）\n\n河寬　六十公尺。\n最深　到大人的胸口。水蛇量的，牠很客氣。\n\n【水流得多快】\n葉子漂一分鐘，跑多遠？\n第一次　十七公尺\n第二次　十九公尺\n第三次　十八公尺\n三次差一點點，加起來平均，十八公尺。\n一分鐘六十秒，所以水每一秒往下游走三十公分。\n\n【木筏走得多快】\n在沒有流動的小水塘裡，男孩撐了六十公尺的一半，三十公尺，用了一分鐘。\n所以他每一秒往前走五十公分。\n\n【男孩寫的】\n我每次都很用力。臉有一直朝著石頭。\n\n【我寫的】\n他沒有錯，石頭也沒有跑。是河在跑。\n他往對岸走的時候，水也推著他往下游走，兩個同時在走。\n\n【小龍寫的】\n那羊呢？羊也同時在走，羊走得最累。\n\n【女孩寫的】\n我跟男孩的爸爸從橋繞過去，在對岸數的。他上岸的那堆泥巴，離石頭八十四步。我的步子小，爸爸拿繩子再量一次，三十六公尺。四次的泥巴都在同一個地方，四個坑疊在一起，最大的那一個是羊的，因為牠下來的時候四隻腳一起跳。我把鞋子也撿回來了。\n石頭我也看了，底下長滿青苔，還有一窩小螃蟹住在裡面。石頭要是會跑，螃蟹早就搬家了。\n\n【爸爸寫的】\n我只負責拉繩子。繩子很好。\n\n【愛爾莎寫的】\n量三次才算數。只量一次，量到的是運氣。",
       "questions": [
         {
           "id": "q6-pole-across-p01-1",
@@ -252,7 +257,7 @@
             "每次都會差一點，要合起來看"
           ],
           "answer": 3,
-          "explanation": "十七、十九、十八，差得很少。只看一次可能剛好碰到快的或慢的，三次平均起來才比較可靠。"
+          "explanation": "十七、十九、十八，差得很少。只看一次可能碰到快的或慢的，三次平均起來才比較可靠。"
         },
         {
           "id": "q6-pole-across-p01-2",
@@ -265,17 +270,17 @@
             "一百八十秒"
           ],
           "answer": 2,
-          "explanation": "河寬六十公尺，每秒走半公尺，六十除以零點五，是一百二十秒，剛好兩分鐘。"
+          "explanation": "河寬六十公尺，每秒走半公尺，六十除以零點五，是一百二十秒，也就是兩分鐘。"
         },
         {
           "id": "q6-pole-across-p01-3",
           "level": "interpret",
           "prompt": "「是河在跑」這句話，在說什麼？",
           "choices": [
-            "河邊的孩子都跑得比水還快",
+            "水流得太急，把木筏往後推，所以走得很慢",
             "木筏一邊往前，水一邊把它往旁邊帶",
-            "這條河到了明年，又會搬到別的地方去",
-            "水蛇把木筏推到泥巴裡去了"
+            "男孩撐得不夠用力，木筏就停在河中間不動",
+            "對岸的石頭在下游，木筏一開始就對錯了邊"
           ],
           "answer": 1,
           "explanation": "男孩只看著前面，沒有想到水從頭到尾都在推他，所以每次都在下游上岸。"
@@ -285,16 +290,16 @@
     },
     "b07": {
       "type": "narration",
-      "text": "撐到對岸要一百二十秒，水一秒帶走三十公分，合起來是三十六公尺。你在沙地上畫了河，畫了石頭，又畫了一條斜斜的線。男孩蹲著看，伸出手指，從泥巴那裡往回走了三十六公尺，停在上游的一棵柳樹前面。",
-      "en": "Two minutes to cross, and the water moves thirty centimetres every second. That makes thirty-six metres! You drew it in the sand. The boy's finger moved up the river and stopped beside a willow tree.",
+      "text": "撐到對岸要一百二十秒，水一秒帶走三十公分，合起來是三十六公尺。你在沙地上畫了河，畫了石頭，又畫了一條斜斜的線。男孩看懂了。他站到原來出發、正對著石頭的地方，往上游量了三十六公尺，停在一棵柳樹前面。",
+      "en": "Two minutes to cross, and the water moves thirty centimetres every second. That makes thirty-six metres! You drew it in the sand. The boy stood across from the stone, walked thirty-six metres up the river, and stopped beside a willow tree.",
       "listen": "sand",
       "next": "b07a"
     },
     "b07a": {
       "type": "line",
       "speaker": "dragon",
-      "text": "三十六公尺，剛剛好是那三個泥巴坑！學徒，算出來的跟踩出來的一樣！",
-      "en": "Thirty-six metres! That's exactly where the three muddy holes are. Apprentice, your numbers and his feet found the same answer!",
+      "text": "三十六公尺，就是那四個泥巴坑！學徒，算出來的跟踩出來的一樣！",
+      "en": "Thirty-six metres! That's exactly where the four muddy holes are. Apprentice, your numbers and his feet found the same answer!",
       "listen": "holes",
       "next": "b08"
     },
@@ -308,14 +313,14 @@
     },
     "b09": {
       "type": "narration",
-      "text": "他一試就成了。木筏從柳樹出發，斜斜地漂過去，剛好靠在大石頭旁邊。岸上的人都叫起來，連水蛇也說了一聲不好意思，恭喜。男孩高興得又撐了四趟。然後大家去吃午餐，下午回來，他說要請羊再坐一次。",
-      "en": "It worked. The raft left the willow tree and landed right beside the big stone. \"Excuse me, well done,\" said the snake. The boy crossed four more times before lunch. In the afternoon, he asked the goat to try again.",
+      "text": "他一試就成了。木筏從柳樹出發，斜斜地漂過去，靠在大石頭旁邊。岸上的人都叫起來，連水蛇也說了一聲不好意思，恭喜。男孩高興得又撐了三趟。然後大家去吃午餐，下午回來，他說要請羊再坐一次。",
+      "en": "It worked. The raft left the willow tree and landed right beside the big stone. \"Excuse me, well done,\" said the snake. The boy crossed three more times before lunch. In the afternoon, he asked the goat to try again.",
       "listen": "landed",
       "next": "b10"
     },
     "b10": {
       "type": "narration",
-      "text": "羊看了一眼對面，居然答應了。男孩從柳樹出發，斜斜地漂，漂得很漂亮，可是石頭已經快到了，木筏還在石頭的上游，一直沒有下來。最後「噗」的一聲，又上岸了，這一次在石頭上游的泥巴裡。",
+      "text": "羊看了一眼對面，居然答應了。男孩從柳樹出發，斜斜地漂，漂得很漂亮，可是石頭已經快到了，木筏還在石頭的上游，一直沒有下來。最後「噗」的一聲，又上岸了，這一次在對岸石頭的上游，又是一堆泥巴。",
       "en": "The goat agreed at last. The boy left from the same tree, and the raft looked fine. But this time it didn't come down far enough. It landed in the mud again, on the other side of the stone.",
       "listen": "agreed",
       "next": "b11"
@@ -344,7 +349,7 @@
     },
     "b12a": {
       "type": "narration",
-      "text": "葉子又漂了三次，這一次一分鐘只有十二公尺，一秒二十公分。男孩一下子就算出來，一百二十秒，只會漂二十四公尺，比早上少十二公尺。所以他從柳樹出發，就剛好多了十二公尺。他把數字塗掉，又寫了一個新的。",
+      "text": "葉子又漂了三次，這一次一分鐘只有十二公尺，一秒二十公分。男孩一下子就算出來，一百二十秒，只會漂二十四公尺，比早上少十二公尺。所以他從柳樹出發，就多了十二公尺。他把數字塗掉，又寫了一個新的。",
       "en": "This time, the leaf went only twelve metres in one minute. \"Then the raft moves only twenty-four metres,\" said the boy. \"That is twelve metres less than this morning.\" He wrote the new number down.",
       "listen": "less",
       "next": "b13"
@@ -375,13 +380,13 @@
     "t01": {
       "type": "tale",
       "title": "第十趟",
-      "text": "下午最後一趟，男孩站在水邊，丟了一片葉子。他沒有看你，也沒有看愛爾莎，自己跟著葉子跑，嘴巴一直動，跑到第六十下停住。\n\n「十二公尺。」他說。\n\n他往回走，走到比柳樹低一點的地方，用竿子在地上劃了一條線。\n\n羊站在很遠的樹底下。\n\n男孩走過去，蹲下來，跟牠說話。大家都不知道他說了什麼，因為他說得很小聲，可是他講了好久，手一直指著葉子。羊聽著，嘴裡的草一直嚼。\n\n後來牠站起來了。牠走上木筏的時候，先用一隻腳試了試，再放第二隻。\n\n爸爸在對岸，把繩子拉緊。愛爾莎在這一岸，腳踩在石頭後面。\n\n竿子插進水裡。木筏斜斜地走。水蛇在下游一點的地方跟著，只露出兩隻眼睛，像在幫忙看路。你從一開始數，數到一百的時候，大石頭還在很前面。小龍的爪子抓著你的背心，抓得很緊，牠說牠沒有緊張，是背心太鬆。\n\n一百一十。\n\n一百二十。\n\n木筏輕輕碰了一下，停住了，剛好在白色的大石頭旁邊。\n\n羊先下去。四隻腳都踩在乾的石頭上，牠站著，甩了甩尾巴，往前走，走進草地裡。\n\n牠沒有回頭。\n\n「牠好像不要坐回來了。」女孩說。\n\n「牠會走橋。」男孩說。他坐在木筏上，竿子橫放在膝蓋，兩條腿一直在抖。他把那片葉子撈起來，放進口袋裡，拍了拍，口袋溼了一大塊。",
+      "text": "下午最後一趟，男孩站在水邊，丟了一片葉子。他沒有看你，也沒有看愛爾莎，自己跟著葉子跑，嘴巴一直動，跑到第六十下停住。\n\n「十二公尺。」他說。\n\n他往回走，走到比柳樹低一點的地方，用竿子在地上劃了一條線。\n\n羊站在很遠的樹底下。\n\n男孩走過去，蹲下來，跟牠說話。大家都不知道他說了什麼，因為他說得很小聲，可是他講了好久，手一直指著葉子。羊聽著，嘴裡的草一直嚼。\n\n後來牠站起來了。牠走上木筏的時候，先用一隻腳試了試，再放第二隻。\n\n爸爸在對岸，把繩子拉緊。愛爾莎在這一岸，腳踩在石頭後面。\n\n竿子插進水裡。木筏斜斜地走。水蛇在下游一點的地方跟著，只露出兩隻眼睛，像在幫忙看路。你從一開始數，數到一百的時候，大石頭還在很前面。小龍的爪子抓著你的背心，抓得很緊，牠說牠沒有緊張，是背心太鬆。\n\n一百一十。\n\n一百二十。\n\n木筏輕輕碰了一下，停在白色的大石頭旁邊。\n\n羊先下去。四隻腳都踩在乾的石頭上，牠站著，甩了甩尾巴，往前走，走進草地裡。\n\n牠沒有回頭。\n\n「牠好像不要坐回來了。」女孩說。\n\n「牠會走橋。」男孩說。他坐在木筏上，竿子橫放在膝蓋，兩條腿一直在抖。他把那片葉子撈起來，放進口袋裡，拍了拍，口袋溼了一大塊。",
       "next": "b15"
     },
     "b15": {
       "type": "narration",
-      "text": "太陽快下山，又有兩個孩子跑來，說也要學。爸爸把繩子收好，先不給他們竿子。他叫他們穿著背心，到水淺的地方躺下來，臉朝上，手張開，看著天空，不要動。他一直站在旁邊，水只到他的膝蓋。",
-      "en": "Two more children came and wanted to learn. The father didn't give them a pole. \"First, lie on your back in the shallow water,\" he said. \"Open your arms and look at the sky.\" He stood right beside them.",
+      "text": "太陽還很高，又有兩個孩子跑來，說也要學。爸爸把繩子收好，先不給他們竿子。他叫他們穿著背心，到水淺的地方躺下來，臉朝上，手張開，看著天空，不要動。他一直站在旁邊，水只到他的膝蓋。",
+      "en": "The sun was still high when two more children came and wanted to learn. The father didn't give them a pole. \"First, lie on your back in the shallow water,\" he said. \"Open your arms and look at the sky.\" He stood right beside them.",
       "listen": "shallow",
       "next": "b16"
     },
@@ -447,15 +452,15 @@
     },
     "d01": {
       "type": "narration",
-      "text": "第一天收到二十六顆蛋，三顆在路上破了，一顆孵出來了。男孩的媽媽天天煎蛋，煎到第四天，全村都聞得到。木筏換了新的繩子，兩邊加了扶手，羊也有自己的欄杆。只有一個老人不好意思不給，硬塞了一顆南瓜。",
+      "text": "第一天收到二十六顆蛋，三顆在路上破了，有一顆後來孵出一隻小雞。男孩的媽媽天天煎蛋，煎到第四天，全村都聞得到。木筏換了新的繩子，兩邊加了扶手，羊也有自己的欄杆。只有一個老人不好意思不給，硬塞了一顆南瓜。",
       "en": "On the first day, he got twenty-six eggs. One of them turned into a chick. His mother cooked eggs every day. The raft soon had new rope and a rail for old people, and another one for the goat.",
       "listen": "chick",
       "next": "d01a"
     },
     "d01a": {
       "type": "narration",
-      "text": "兩岸各立了一根竿子，頂上掛一片葉子。每天早上，三個孩子輪流丟葉子，把當天要從哪裡出發寫在竿子上，寫了又擦，擦了又寫。有一天下雨，水變成黃的，竿子上只寫兩個字：不開。拿著蛋的人在岸邊站了一下，自己回家煮來吃了。",
-      "en": "A pole with a leaf now stands on each side. Every morning, the children measure the water and write where to start. One day the river turned brown after the rain, and there was only one word on the pole: \"Closed.\"",
+      "text": "兩岸各立了一根竿子，頂上掛一片葉子。早上一次，下午再一次，三個孩子輪流丟葉子，大人站在旁邊，把要從哪裡出發寫在竿子上，寫了又擦，擦了又寫。有一天下雨，水變成黃的，竿子上只寫兩個字：不開。拿著蛋的人在岸邊站了一下，自己回家煮來吃了。",
+      "en": "A pole with a leaf now stands on each side. Every morning and every afternoon, the children measure the water, with an adult beside them. One day the river turned brown after the rain, and there was only one word on the pole: \"Closed.\"",
       "listen": "closed",
       "next": "d02"
     },
@@ -471,7 +476,7 @@
       "type": "ending",
       "endingId": "one-egg",
       "title": "渡口過一次收一顆雞蛋",
-      "entry": "男孩撐了三次都撐到泥巴裡，原來不是石頭在跑，是河在跑。早上漂三十六公尺，下午漂二十四公尺，差了十二公尺，所以每次出發以前都要先丟一片葉子。現在兩岸各有一根掛葉子的竿子，三個孩子跟他爸爸學撐竿，還沒有學會在水上漂的人，誰也不准碰竿子。",
+      "entry": "男孩撐了三次都撐到泥巴裡，原來不是石頭在跑，是河在跑。早上漂三十六公尺，下午漂二十四公尺，差了十二公尺，所以每次出發以前都要先丟一片葉子。現在兩岸各有一根掛葉子的竿子，男孩和另外兩個孩子都在跟他爸爸學，還沒有學會在水上漂的人，誰也不准碰竿子。",
       "rewards": [
         {
           "kind": "coins",
@@ -481,15 +486,15 @@
     },
     "e01": {
       "type": "narration",
-      "text": "第一天，有人撈了樹枝，有人換了一條繩子，有人幫羊梳毛。一位阿嬤做不動粗的，坐在竿子底下替大家看葉子，看得比誰都仔細。到了第五天，木筏上多了一把椅子、一個風車、三雙不知道誰忘記的鞋子。",
-      "en": "On the first day, someone pulled branches out of the water, and someone brushed the goat. One old lady watched the leaf for everyone. By the fifth day, the raft had a chair, a windmill, and three pairs of lost shoes.",
+      "text": "第一天，有人站在岸上用長鉤子撈樹枝，有人換了一條繩子，有人幫羊梳毛。一位阿嬤做不動粗的，坐在竿子底下替大家看葉子，看得比誰都仔細。到了第五天，木筏上多了一把椅子、一個風車、三雙不知道誰忘記的鞋子。",
+      "en": "On the first day, someone stood on the shore and pulled branches out with a long hook, and someone brushed the goat. One old lady watched the leaf for everyone. By the fifth day, the raft had a chair, a windmill, and three pairs of lost shoes.",
       "listen": "branches",
       "next": "e01a"
     },
     "e01a": {
       "type": "narration",
-      "text": "兩岸各立了一根竿子，頂上掛一片葉子。那位阿嬤每天早上叫三個孩子去丟葉子，自己數六十下，數得很慢，孩子們說她的一分鐘比別人的長。有一天下雨，水變黃了，她把葉子摘下來，放進口袋，誰來問她都搖頭。",
-      "en": "A pole with a leaf now stands on each side. Every morning, the old lady counts to sixty while the children run. One day the river turned brown after the rain. She put the leaf in her pocket and shook her head at everyone.",
+      "text": "兩岸各立了一根竿子，頂上掛一片葉子。那位阿嬤早上一次，下午再一次，叫三個孩子去丟葉子，男孩的爸爸站在水邊看著。她自己數六十下，孩子們說她的一分鐘比別人的長。有一天下雨，水變黃了，她把葉子摘下來，放進口袋，誰來問她都搖頭。",
+      "en": "A pole with a leaf now stands on each side. Every morning and every afternoon, the old lady counts to sixty while the children run and the father watches. One day the river turned brown after the rain. She put the leaf in her pocket and shook her head at everyone.",
       "listen": "pocket",
       "next": "e02"
     },

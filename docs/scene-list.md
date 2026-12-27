@@ -2112,7 +2112,7 @@
 |---|---|---|---|
 | `q6-fifty-cups--t01` | 章回頁 | 彎彎的塔梯，一段坐一個人，全部的人都舉著一隻張開五根手指的手往上看；藤壺騎士戴著鐵手套抬起腳正要跺，樓下的拉斯站在一堆杯子旁邊往上喊 | `shipwright`、`dock-worker`、`far-bank-woman`、`finn`、`barnacle-knight`、`las` |
 | `q6-tail-stuck--t01` | 章回頁 | 船塢裡，小龍尾巴黏在第三條船上動不了，角上掛著帽子和水壺，爪子套著紅線白線和兩把湯匙，背上晒毛巾，頭頂放著眼鏡；歐文正從牠面前走過去找眼鏡 | `dragon`、`shipwright`、`dock-worker`、`las` |
-| `q6-sand-road-bell--t02` | 章回頁 | 退潮的軟沙路上，船工陷著腳往後躺，大家拉直一條繩子讓他靠；蒂莉趴在沙上，整條手臂伸進洞裡撈鞋子，臉皺成一團 | `dock-worker`、`tilly`、`las`、`player`、`dragon` |
+| `q6-sand-road-bell--t02` | 章回頁 | 退潮的軟沙路上，船工陷著腳往後躺，大家拉直一條繩子讓他靠；拉斯在最後面兩手圍著嘴巴喊，蒂莉抓緊繩子，看一隻小螃蟹爬進留在沙洞裡的鞋子 | `dock-worker`、`tilly`、`las`、`player`、`dragon` |
 | `q6-sand-road-bell--t01` | 章回頁 | 外礁的大石頭上，船工和拉斯輪流壓錐子替皮帶打洞，半截錐子斷在皮上；蒂莉坐在最高處抱著沙漏，小龍黑著一張臉，旁邊一隻小章魚正要走掉 | `las`、`dock-worker`、`tilly`、`dragon`、`player` |
 | `q6-sand-road-bell--t03` | 章回頁 | 岸上的石頭堆插著綁紅布的木竿；歐文還筆直地舉著空空的右手，海鷗停在他帽子上，六個孩子排成一排，一個托著一個的手肘 | `shipwright`、`gull-girl` |
 | `q6-ten-steps-a-day--t01` | 章回頁 | 天還沒亮的路口，守路的人低頭用力擦一塊空白的牌子，背後的草地上，一個人推著單輪車繞過木欄 | `road-keeper`、`ralph` |

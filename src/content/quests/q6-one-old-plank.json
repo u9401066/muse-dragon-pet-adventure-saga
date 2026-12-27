@@ -60,7 +60,7 @@
       ],
       "when": "after",
       "talk": [
-        "船頭掛著木牌：「過港灣，載東西，一趟一條魚。不載大石頭，不載山羊。」山羊那一句是後來加的。",
+        "船頭掛著木牌：「過港灣，載東西，一趟一條魚。背心要穿。風大不開。不載山羊。」",
         "船底最裡面有一塊新板子，上面刻著：「也可以了。」刀痕很深，刻的人很用力。"
       ]
     }
@@ -76,7 +76,7 @@
       "object": "dock-tools",
       "talk": [
         "刨子、鑿子、木槌、尺，每一樣都在自己的框框裡。那把尺是舊船板削的，有一頭刻著字：“Good enough.”",
-        "尺的邊有一點彎。歐文說，量直的東西要用新的那把。可是他拿的都是這一把。"
+        "尺的邊有一點彎。歐文說，量直的東西要用另外那一把。可是他拿的都是這一把。"
       ]
     }
   ],
@@ -120,15 +120,15 @@
     "a04": {
       "type": "line",
       "speaker": "boat-sister",
-      "text": "不要罵我們，要罵就罵這些人。我每一家都去問過了，誰換過哪幾塊，我都寫下來了。九個人，二十五塊。",
-      "en": "Don't be angry with us. Be angry with these people! I went to every house and asked. Nine people have fixed this boat, and they changed twenty-five boards. I wrote it all down.",
+      "text": "不要罵我們，要罵就罵這些人。我每一家都去問過了，誰換過哪幾塊，我都寫下來了。修過九次，換了二十五塊。",
+      "en": "Don't be angry with us. Be angry with these people! I went to every house and asked. This boat has been fixed nine times, and they changed twenty-five boards. I wrote it all down.",
       "listen": "changed",
       "next": "p01"
     },
     "p01": {
       "type": "passage",
       "title": "修過餅乾的人",
-      "text": "（從最近的開始寫。妹妹寫的。）\n\n九、賣繩子的阿姨。四塊，去年。銅釘，還亮亮的。她說銅的不會生鏽，貴一點沒關係，她每天都要坐。\n\n八、隔壁的伯伯。一塊。圓頭鐵釘。他只換一塊，因為他只有一塊木頭。\n\n七、停石村的雙胞胎。三塊，圓頭鐵釘。一個人釘，一個人扶，兩個人都說是自己釘的。\n\n六、一個海民。兩塊。他沒有釘釘子，用繩子縫的。我本來不相信，翻過來看，真的是縫的。\n\n五、我外公。五塊，圓頭鐵釘，已經鏽了。那年船撞到石頭，破了好大一個洞。外婆說外公心疼得兩天沒有說話，第三天就去借鋸子了。\n\n四、外公的船長。一塊，方頭鐵釘。他說誰弄壞誰修。\n\n三、不知道名字的人。四塊。方頭鐵釘，鏽得只剩下一點點。\n\n二、一個賣魚的老闆。三塊，也是方頭的。他用船載魚，載到板子都有味道。\n\n一、第一個買它的人。兩塊。他過世很久了，是他孫女告訴我的。她說，爺爺講過，這條船是一個小孩做的，很便宜，漏得很厲害，可是划起來會自己往家的方向轉。\n\n【算一算】\n四加一加三加二加五加一加四加三加二，等於二十五。\n餅乾一共有二十六塊板子。\n\n【哥哥寫在旁邊】\n只剩下一塊了。那它還算是原來那一條嗎？\n【妹妹寫的】\n當然是啊！不然我們推的是誰？",
+      "text": "（從最近的開始寫。妹妹寫的。）\n\n九、賣繩子的阿姨。四塊，去年。銅釘，還亮亮的。她說銅的不會生鏽，貴一點沒關係，她每天都要坐。\n\n八、隔壁的伯伯。一塊。圓頭鐵釘。他只換一塊，因為他只有一塊木頭。\n\n七、停石村的雙胞胎。三塊，圓頭鐵釘。一個人釘，一個人扶，兩個人都說是自己釘的。\n\n六、一個海民。兩塊。他沒有釘釘子，用繩子縫的。我本來不相信，翻過來看，真的是縫的。\n\n五、我外公。五塊，圓頭鐵釘，已經鏽了。那年船撞到石頭，破了好大一個洞。外婆說外公心疼得兩天沒有說話，第三天就去借鋸子了。\n\n四、外公的船長。一塊，方頭鐵釘。他說誰弄壞誰修。\n\n三、不知道名字的人。四塊。方頭鐵釘，鏽得只剩下一點點。\n\n二、外婆的爸爸，賣魚的。三塊，也是方頭的。他用船載魚，載到板子都有味道，外婆小時候就坐在魚上面。\n\n一、第一個買它的人。兩塊。他過世很久了，是他孫女告訴我的。她說，爺爺講過，這條船是一個小孩做的，很便宜，漏得很厲害，可是划起來會自己往家的方向轉。\n\n【算一算】\n四加一加三加二加五加一加四加三加二，等於二十五。\n餅乾一共有二十六塊板子。\n\n【哥哥寫在旁邊】\n只剩下一塊了。那它還算是原來那一條嗎？\n【妹妹寫的】\n當然是啊！不然我們推的是誰？",
       "questions": [
         {
           "id": "q6-one-old-plank-p01-1",
@@ -138,7 +138,7 @@
             "隔壁的伯伯和外公的船長",
             "停石村的雙胞胎和外公",
             "賣繩子的阿姨和一個海民",
-            "賣魚的老闆和隔壁的伯伯"
+            "外婆的爸爸和隔壁的伯伯"
           ],
           "answer": 2,
           "explanation": "阿姨用的是銅釘，海民沒有釘釘子，用繩子縫的。其他人寫的都是圓頭或方頭的鐵釘。"
@@ -149,25 +149,25 @@
           "prompt": "還沒有換過的那一塊板子，上面的釘子最可能是什麼樣子？",
           "choices": [
             "跟賣繩子的阿姨一樣，是銅的",
-            "比方頭的還舊，九個人都沒有寫到",
+            "比方頭的還舊，名單上都沒有寫到",
             "跟停石村的雙胞胎一樣，是圓頭的",
             "沒有釘子，跟海民一樣用繩子縫"
           ],
           "answer": 1,
-          "explanation": "越早換的釘子越舊，最早那幾個人用的是方頭鐵釘。原來那一塊比他們都早，應該是更老的釘法。"
+          "explanation": "越早換的釘子越舊，最早那幾次用的是方頭鐵釘。原來那一塊比他們都早，應該是更老的釘法。"
         },
         {
           "id": "q6-one-old-plank-p01-3",
           "level": "evaluate",
           "prompt": "哥哥和妹妹看的是同一張紙，為什麼想的不一樣？",
           "choices": [
-            "哥哥算錯了，板子其實還剩下兩塊沒有換",
-            "妹妹沒有看到「二十五」那個很大的數字",
-            "哥哥不喜歡這條船，一直想買一條新的",
-            "哥哥看的是板子，妹妹看的是大家怎麼叫它"
+            "哥哥算的是剩幾塊，妹妹算的是一共修過幾次",
+            "哥哥覺得名單寫錯了，妹妹覺得沒有寫錯",
+            "哥哥看的是新板子，妹妹看的是最舊的那塊",
+            "哥哥看的是板子，妹妹看的是一直在用的這條船"
           ],
           "answer": 3,
-          "explanation": "數目兩個人都同意。哥哥想的是木頭，妹妹想的是這條船一路上的人和名字。"
+          "explanation": "數目兩個人都同意。哥哥想的是木頭換了多少，妹妹想的是大家一路推來修去的那一條，從來沒有停過。"
         }
       ],
       "next": "a05"
@@ -227,7 +227,7 @@
     "b03": {
       "type": "line",
       "speaker": "boat-sister",
-      "text": "當然是！外婆小時候就叫它餅乾，媽媽也叫它餅乾，沒有哪一天有人說，好，從今天起這是新的船了。",
+      "text": "當然是！外婆坐在魚上面的時候，它就叫餅乾，媽媽也叫它餅乾。沒有哪一天有人說，好，從今天起這是新的船了。",
       "en": "Of course it is! Grandma called it Biscuit when she was little, and so did Mum. Nobody ever stood up and said, \"From today, this is a new boat.\"",
       "listen": "grandma",
       "next": "ch1"
@@ -278,7 +278,7 @@
     },
     "b07": {
       "type": "narration",
-      "text": "歐文不幫哥哥，也不幫妹妹。他說他只會看木頭，這塊爛到心裡了，船明天要下水，今天就得有第二十六塊。他沒有自己動手。他到木料堆翻出一塊好板子，把刨子放在哥哥手上，自己的手蓋在上面。",
+      "text": "歐文不幫哥哥，也不幫妹妹。他說他只會看木頭，這塊爛到心裡了，要下水，就得有第二十六塊。他沒有自己動手。他到木料堆翻出一塊好板子，把刨子放在哥哥手上，自己的手蓋在上面。",
       "en": "Owen didn't help either of them win. \"I only know about wood,\" he said. He found a good piece and put the plane into the boy's hands. Then he put his own hands on top.",
       "listen": "win",
       "next": "b08"
@@ -293,30 +293,30 @@
     },
     "b09": {
       "type": "narration",
-      "text": "刨花一捲一捲掉下來，小龍撿了兩個掛在耳朵上。兄妹兩個輪流刨到太陽碰到海，板子還是一頭厚一點，一頭薄一點。歐文摸了摸，用指甲敲一敲，點了頭。妹妹向他借刀子，問她可不可以也刻字。",
-      "en": "The two of them worked until the sun touched the sea. One end was still a little thicker than the other. Owen felt it with his fingers and nodded. The girl asked to borrow his knife.",
+      "text": "刨花一捲一捲掉下來，小龍撿了兩個掛在耳朵上。兄妹兩個輪流刨，刨了兩個多鐘頭，板子還是一頭厚一點，一頭薄一點。歐文摸了摸，用指甲敲一敲，點了頭。妹妹向他借刀子，問她可不可以也刻字。",
+      "en": "The two of them worked for more than two hours. One end was still a little thicker than the other. Owen felt it with his fingers and nodded. The girl asked to borrow his knife.",
       "listen": "borrow",
       "next": "b10"
     },
     "b10": {
       "type": "narration",
-      "text": "她刻的是華語，四個字，後面還有一個很用力的句點：「也可以了。」第二天天剛亮，餅乾在石階旁邊下水。兄妹穿著軟木背心，歐文在岸上拉著繩子。第一刻鐘，大家都盯著船底看。船底是乾的。",
-      "en": "She cut four characters into the wood. They meant almost the same thing. At sunrise the next day, Biscuit went into the water. Owen held the rope from the steps. Everyone watched the floor of the boat. It stayed dry.",
+      "text": "她刻的是華語，四個字，後面還有一個很用力的句點：「也可以了。」太陽還亮亮的，餅乾就在石階旁邊下水了。兄妹穿著軟木背心，歐文在岸上拉著繩子。第一刻鐘，大家都盯著船底看。船底是乾的。",
+      "en": "She cut four characters into the wood. They meant almost the same thing. The sun was still high when Biscuit went into the water. Owen held the rope from the steps. Everyone watched the floor of the boat. It stayed dry.",
       "listen": "floor",
       "next": "b11"
     },
     "b11": {
       "type": "narration",
-      "text": "哥哥划了一圈，放開槳，讓船自己漂。它的頭轉過來，轉過來，又對著石階了，跟五十八年前一樣。歐文說，那是因為他當年左邊刨得比較薄，根本是做壞了。說完他自己笑起來，笑到要扶著牆。",
-      "en": "The boy let go of the oars. The boat turned by itself until it pointed at the steps again, just like the old story said. \"That's only because I made the left side too thin,\" said Owen, and he laughed and laughed.",
+      "text": "哥哥划了一圈，放開槳，讓船自己漂。它的頭轉過來，又對著石階了，跟五十八年前一樣。歐文說，那是他左邊刨得太薄，做壞了。後來的人都拿舊板子比著做，連做壞的地方也一塊一塊照做下來。說完他自己笑到要扶著牆。",
+      "en": "The boy let go of the oars. The boat turned by itself until it pointed at the steps again, just like the old story said. \"I made the left side too thin,\" said Owen, \"and everyone after me copied it, mistake and all!\" He laughed and laughed.",
       "listen": "oars",
       "next": "b12"
     },
     "b12": {
       "type": "line",
       "speaker": "boat-brother",
-      "text": "有人問我們可不可以幫他載兩袋鹽過去。一趟一條魚。……歐文爺爺，第一條魚給你。",
-      "en": "Someone asked us to carry two bags of salt across the bay, for one fish a trip. Grandpa Owen, the first fish is yours.",
+      "text": "有人請我們明天載兩袋鹽過去，一趟一條魚。……歐文爺爺，你在岸上看著，風大我們就不開。第一條魚給你。",
+      "en": "Someone asked us to carry salt across the bay, for one fish a trip. Grandpa Owen, will you watch us from the shore? We won't go if it's windy. The first fish is yours.",
       "listen": "across",
       "next": "b13"
     },
