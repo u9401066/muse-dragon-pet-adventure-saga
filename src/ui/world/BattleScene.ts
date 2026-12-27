@@ -7,6 +7,7 @@ import { lowerWard, raiseWard, wardFrame, type Ward } from '../../../assets/batt
 import { scatter } from '../../../assets/battle/impact.ts';
 import { signatureStrike, warning } from '../../../assets/battle/signature.ts';
 import Phaser from 'phaser';
+import { battleView } from '../battle/viewport.ts';
 import { gentle } from '../../../assets/gentle/mode.ts';
 import { familiar } from '../../../assets/gentle/display.ts';
 import type { Foe } from '../../content/schema.ts';
@@ -90,7 +91,7 @@ export class BattleScene extends Phaser.Scene {
     this.m = battleScale(W, H, small, size, lift);
     // 大龍後移，前景只稍微拉遠，古龍參戰時孩子仍看得清希爾薇與對手。
     if (grown(data.stage)) this.m = Math.min(this.m, H * .239, W * .196);
-    this.backdrop(W, H);
+    const background = this.backdrop(W, H);
     if (!this.quiet) {
       const turn = this.generation;
       warmSpells(this, () => turn === this.generation && this.sys.isActive());
@@ -112,6 +113,9 @@ export class BattleScene extends Phaser.Scene {
     this.sylvie = data.solo ? this.dragon : this.hero('sylvie', Math.max(W * .18, this.m * .90), floor);
     // 翅膀展開不會加寬腳印，懸浮的對手投影較淡。
     const footprint = Math.min(height * .44, size.radius * .8);
+    const top = Math.min(this.sylvie.y - this.sylvie.tall * 1.018, frame.y - frame.tall * 1.018,
+      y - size.height * this.m * 1.018 - (lift && !this.quiet ? 9 : 0));
+    this.watchArena(background, top);
     for (const [a, r] of [...(data.solo ? [] : [[this.sylvie, HEIGHT.sylvie * .24] as const]), [this.dragon, this.dragon.tall * (data.stage === 'egg' ? .29 : .40) / this.m], [this.foe, footprint]] as const)
       this.shadows.set(a, this.add.ellipse(a.x, a === this.foe ? floor : a.y, r * 2 * this.m, r * 0.36 * this.m, 0x2a1a0c, a === this.foe && lift ? .16 : .3).setDepth(1));
     this.foe.img.setDepth(2); this.sylvie.img.setDepth(3); this.dragon.img.setDepth(small ? 4 : 1.8);
@@ -263,13 +267,54 @@ export class BattleScene extends Phaser.Scene {
     }
   }
 
-  private backdrop(W: number, H: number): void {
+  /** 問題長短、喊名、鍵盤與轉向都可能改變可用高度，不重建物件或重啟回合。 */
+  private watchArena(bg: Phaser.GameObjects.Image, top: number): void {
+    const phone = this.game.canvas.closest('.phone');
+    if (!phone || typeof ResizeObserver === 'undefined') return;
+    const cam = this.cameras.main;
+    let bars: HTMLElement | null = null, lastWidth = 0, lastHud = 0;
+    const resize = () => {
+      if (!bars?.isConnected) return;
+      const { clientHeight: height, clientWidth: width } = bars;
+      if (!height || !width) return;
+      const edge = bars.getBoundingClientRect().top;
+      let hud = 0;
+      for (const el of bars.querySelectorAll('.party-head, .foe-head')) {
+        hud = Math.max(hud, el.getBoundingClientRect().bottom - edge + bars.scrollTop);
+      }
+      // 出招期間暫時收起預告，沿用上一格的留白，避免劍揮到一半忽然拉近。
+      if (width === lastWidth && !bars.querySelector('.warn')) hud = Math.max(hud, lastHud);
+      lastWidth = width; lastHud = hud;
+      const frame = battleView(this.w, this.h, top, width, height, hud);
+      cam.setZoom(this.d.dpr * frame.zoom).setScroll(frame.x, frame.y);
+      const art = battleBackdrop(this.d.scene, frame.wide, frame.tall, bg.width, bg.height);
+      bg.setPosition(frame.x + art.x, frame.y + art.y).setScale(art.scale);
+    };
+    const observer = new ResizeObserver(resize);
+    const listen = () => {
+      const current = phone.querySelector<HTMLElement>('.battle .bars');
+      if (current === bars) return;
+      observer.disconnect();
+      bars = current;
+      lastWidth = lastHud = 0;
+      if (!bars) return;
+      observer.observe(bars);
+      for (const el of bars.querySelectorAll('.party-head, .foe-head')) observer.observe(el);
+      resize();
+    };
+    // 重來時 Phaser 可能比 React 先啟動，持續監看外層直到新面板換掉舊面板。
+    const mounted = new MutationObserver(listen);
+    mounted.observe(phone, { childList: true });
+    listen();
+    this.events.once('shutdown', () => { mounted.disconnect(); observer.disconnect(); });
+  }
+
+  private backdrop(W: number, H: number): Phaser.GameObjects.Image {
     const scene = `scene-${this.d.scene}`;
     if (this.textures.exists(scene)) {
       const bg = this.add.image(0, 0, scene).setOrigin(0.5, 1);
       const { x, y, scale } = battleBackdrop(this.d.scene, W, H, bg.width, bg.height);
-      bg.setPosition(x, y).setScale(scale);
-      return;
+      return bg.setPosition(x, y).setScale(scale);
     }
     const key = `battle-${Math.round(W)}x${Math.round(H)}`;
     if (!this.textures.exists(key)) this.textures.addCanvas(key, canvas(W, H, 2, (ink) => {
@@ -280,7 +325,7 @@ export class BattleScene extends Phaser.Scene {
       for (let i = 0; i < 10; i++) ink.blot(ink.rnd(0, W), ink.rnd(base + 20, H), 70, WASH.grass, 0.22);
       ink.line([[0, base], [W, base]], 1.6, INK, 0.6, 2);
     }, 23));
-    this.add.image(0, 0, key).setOrigin(0).setScale(0.5);
+    return this.add.image(W / 2, H, key).setOrigin(.5, 1).setScale(.5);
   }
 
   /** 同一場只產生三張半尺寸的鱗光，與原圖共用錨點。離場即釋放，換回銀白不著色。 */

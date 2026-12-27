@@ -1,34 +1,39 @@
 /** 劇情插圖：分包版要等圖包下載，先留好位置，文字不會跳動 */
 import { useEffect, useState } from 'react';
-import { gentle } from '../../assets/gentle/mode.ts';
 import { urlNow, urlOf } from './bundle.ts';
 
 export function Plate({ src }: { src: string }) {
-  // 安心顯示時，圖片來源一變就立刻卸下前一張，慢連線也不把上一頁的畫面閃給孩子看。
-  return <PageImage key={gentle() ? src : ''} src={src} />;
+  // 換圖時連同前一張和刻字一起卸下，安心顯示或慢連線都不閃過前一頁。
+  return <PageImage key={src} src={src} />;
 }
 
 function PageImage({ src }: { src: string }) {
   const [url, setUrl] = useState(() => urlNow(src)), [gone, setGone] = useState(false);
   useEffect(() => {
+    if (url) return;
     let live = true;
-    setGone(false); setUrl(urlNow(src));
     // 圖沒送到就不放，故事照樣能讀
     urlOf(src).then((u) => { if (live) setUrl(u); }, () => { if (live) setGone(true); });
     return () => { live = false; };
-  }, [src]);
+  }, [src, url]);
   if (gone) return null;
+  if (!url) return <div className="plate wait" aria-hidden="true" />;
+  // 直接網址版也先排好插圖高度。小物、圖鑑和安心遠景仍依各自比例排版。
+  const webScene = !src.startsWith('data:') && src.includes('/scenes/');
+  const plate = inscription(src);
+  const image = <img className="plate" decoding="async" loading={webScene ? 'lazy' : 'eager'} src={url}
+    onError={() => setGone(true)} alt={plate?.alt ?? ''}
+    style={{ aspectRatio: webScene || src.startsWith('pack:scene-') ? '3 / 2' : undefined, marginBottom: plate ? 0 : undefined }} />;
   // 只在指定圖面落字，跟圖一起縮放。安心模式換成遠景時不疊字。
-  const plate = url && inscription(src);
   if (plate) {
     return <span style={{ display: 'block', position: 'relative', marginBottom: 14 }}>
-      <img className="plate" src={url} alt={plate.alt} style={{ marginBottom: 0 }} />
+      {image}
       <svg viewBox="0 0 1080 720" aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }}>
         {plate.ink}
       </svg>
     </span>;
   }
-  return url ? <img className="plate" src={url} alt="" /> : <div className="plate wait" aria-hidden="true" />;
+  return image;
 }
 
 function inscription(src: string) {

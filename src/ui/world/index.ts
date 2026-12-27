@@ -1,3 +1,7 @@
+import { towns } from '../../../assets/map/millstone/scenery.ts';
+import { steady } from '../../../assets/runtime/steady.ts';
+import { urlOf } from '../bundle.ts';
+import { fixedCanvas } from '../../../assets/map/kingdom048/edge.ts';
 import { cityGate } from './country.ts';
 import { compact, ImageQueue, TownSheets } from '../../../assets/map/town048/stream.ts';
 import { forgetBounds } from './gait.ts';
@@ -14,9 +18,37 @@ import { ZoneScene, type ZoneInit } from './ZoneScene.ts';
 
 type Rest<T> = Omit<T, 'dpr' | 'still'>;
 
+// 只預解碼第一幀會投影的屋舍和樹木，避免地面合成時一次補解整鎮原圖。
+const casters = new Set(Object.values(towns).flatMap(t =>
+  [...Object.values(t.houses), ...t.trees].map(id => 'town-' + id)));
+
+async function shadowSource(from: string): Promise<HTMLCanvasElement | HTMLImageElement> {
+  if (typeof createImageBitmap !== 'function') return loadImage(from);
+  const src = await urlOf(from);
+  if (/^(data|blob):/.test(src)) return loadImage(src);
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('bitmaprenderer');
+  if (!ctx) return loadImage(src);
+  const blob = await steady(src);
+  try {
+    const bitmap = await createImageBitmap(blob);
+    try {
+      canvas.width = bitmap.width;
+      canvas.height = bitmap.height;
+      ctx.transferFromImageBitmap(bitmap);
+      return canvas;
+    } finally { bitmap.close(); }
+  } catch {
+    // 部分裝置只支援用 Image 讀 WebP，沿用同一份下載。
+    const url = URL.createObjectURL(blob);
+    try { return await loadImage(url); } finally { URL.revokeObjectURL(url); }
+  }
+}
+
 export class World {
   /** 一個鎮約兩百張圖。一次只抓六張要排三十幾輪，進鎮會從三秒變成六秒 */
   private readonly images = new ImageQueue(loadImage, 24);
+  private readonly shadows = new ImageQueue(shadowSource, 5);
   private readonly towns = new TownSheets();
   private readonly battleImages = new BattleImages();
   /** 戰鬥前所在的場景，結束後回到原地 */
@@ -62,10 +94,11 @@ export class World {
   private async sheets(keys: readonly string[], local = false): Promise<void> {
     const { textures } = this.game;
     await Promise.all(keys.filter((k) => !textures.exists(k)).map(async (key) => {
-      const ink = FIGURES[key], img = await this.images.get(SHEETS[key]!.url).catch(() => (ink ? loadImage(dataUri(ink)).catch(() => null) : null));
+      const queue = local && casters.has(key) ? this.shadows : this.images;
+      const ink = FIGURES[key], img = await queue.get(SHEETS[key]!.url).catch(() => (ink ? loadImage(dataUri(ink)).catch(() => null) : null));
       if (!img || textures.exists(key)) return;
-      const body = compact(key,img);
-      if (body instanceof HTMLCanvasElement) textures.addCanvas(key,body);
+      const body = img instanceof HTMLCanvasElement ? img : compact(key, img);
+      if (body instanceof HTMLCanvasElement) fixedCanvas(textures, key, body);
       else textures.addImage(key,body);
       if (local) this.towns.added(key);
     }));

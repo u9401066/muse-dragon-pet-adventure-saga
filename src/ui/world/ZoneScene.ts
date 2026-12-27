@@ -198,11 +198,11 @@ export class ZoneScene extends Phaser.Scene {
     }
     this.clearAir = undefined;
     this.streetAir(lights, W, H);
-    this.daylight = room ? null : new Outdoors(this, data.still, this.party, lights);
+    this.daylight = room ? null : new Outdoors(this, data.still, this.party, lights, map.id);
     this.frame(W, H, !!room);
     if (room) mountRoom(this, map, room, dpr, HUD_TOP, below());
     else if (this.daylight) this.daylight.setHorizon(mountVista(this, map, dpr, props));
-    this.cameras.main.startFollow(this.party, true, 0.14, 0.14, 0, north * 7);
+    this.cameras.main.startFollow(this.party, false, 0.14, 0.14, 0, north * 7);
     this.cameras.main.centerOn(at[0], at[1]);
     if (!data.still && (room || data.back) && !data.quiet) this.cameras.main.fadeIn(260, 18, 11, 6);
     const resize = () => this.frame(W, H, !!room);
@@ -730,7 +730,7 @@ export class ZoneScene extends Phaser.Scene {
       }
     } else if (this.nudge && !this.crowded(p.x, p.y)) this.nudge = 0;
     this.stride += Math.hypot(p.x - party.x, p.y - party.y);
-    if (this.stride > CYCLE.hero / 2) { this.stride = 0; emit('step', this.sole(p.x, p.y)); }
+    if (this.stride > CYCLE.hero / 2) { this.stride %= CYCLE.hero / 2; emit('step', this.sole(p.x, p.y)); }
     party.moveTo(p.x, p.y, dt, held);
     this.groundTrail?.update(p.x, p.y, '', dt);
     this.torch?.setPosition(p.x, p.y - 26);

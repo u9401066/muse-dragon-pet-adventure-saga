@@ -1,12 +1,23 @@
 @import "../../assets/ui/controls.css";
 @import "../../assets/items/pack/dressing.css";
 /* 喚名戰畫面（docs/battle.md）。共用變數與按鈕在 game.css */
-.battle { position: absolute; inset: 0; z-index: 4; } .bars { position: absolute; top: calc(8px + env(safe-area-inset-top)); left: 10px; right: 10px; display: grid; grid-template-columns: 1fr 1.5fr; gap: 10px; align-items: start; }
+/* 上半場實際高度也是戰鬥鏡頭的高度。兩側依自己的銘文、提示和字型換行。 */
+.battle { position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; }
+.battle .bars {
+  /* 上方文字至少留出一段舞台，極短螢幕才讓狀態欄獨立捲動。 */
+  position: relative; flex: none; min-height: 45%; max-height: 52%; overflow-y: auto;
+  padding: calc(8px + env(safe-area-inset-top)) 10px 4px;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  grid-template-rows: auto minmax(clamp(82px, 19dvh, 145px), 1fr);
+  column-gap: 10px; align-items: start;
+}
+.battle .party-head, .battle .foe-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; overflow-wrap: anywhere; }
+.battle > .desk[inert] { display: none; }
 .bar { padding: 4px 9px 8px; background: #f5ead0f2; border: 1.5px solid var(--ink); border-radius: 5px; font-size: 14px; font-weight: 700; line-height: 1.5; } .bar em { margin-left: 8px; padding: 0 5px; font-style: normal; font-size: 13px; background: #f0d27c; border-radius: 3px; }
 .bar .c17-vital[data-compact="true"] .c17-channel { height: 11px; padding: 1px; } .bar.foe .c17-vital[data-compact="true"] .c17-channel { height: 8px; } .battle .c17-loot, .battle .c17-xp { margin: 8px 0; } .battle .c17-item { max-width: 104px; }
 .bar .words { display: flex; gap: 2px; margin: 0; } .bar .words b { flex: 1; max-width: 26px; height: 25px; text-align: center; font: 700 18px/24px var(--kai); border: 1px dashed #3a281799; border-radius: 2px; background: #fffaea; } .bar .words b.known { border-style: solid; background: #ecd9a4; }
-.battle .warn { position: absolute; right: 10px; top: calc(92px + env(safe-area-inset-top)); max-width: 62%; padding: 2px 10px; background: #f5ead0f2; border: 1.5px solid var(--ink); border-radius: 5px; font-size: 14px; font-weight: 700; } .battle .warn.hot { background: var(--red); color: #fff6e0; border-color: #5a1a0e; }
-.desk { position: absolute; left: 0; right: 0; top: 45%; bottom: 0; display: flex; flex-direction: column; gap: 9px; padding: 11px 14px calc(12px + env(safe-area-inset-bottom)); background: var(--paper); border-top: 3px solid var(--ink); } .desk > .go { flex: none; margin-top: auto; } .after { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 9px; } .after > * { flex: none; } .whole { font: 700 24px/1.5 var(--kai); color: var(--red); }
+.battle .warn { justify-self: end; max-width: 100%; padding: 2px 10px; background: #f5ead0f2; border: 1.5px solid var(--ink); border-radius: 5px; font-size: 14px; font-weight: 700; } .battle .warn.wait { visibility: hidden; } .battle .warn.hot { background: var(--red); color: #fff6e0; border-color: #5a1a0e; }
+.desk { position: relative; min-height: 0; flex: 1; display: flex; flex-direction: column; gap: 9px; padding: 11px 14px calc(12px + env(safe-area-inset-bottom)); background: var(--paper); border-top: 3px solid var(--ink); } .desk > .go { flex: none; margin-top: auto; } .after { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 9px; } .after > * { flex: none; } .whole { font: 700 24px/1.5 var(--kai); color: var(--red); }
 .status { display: flex; align-items: center; gap: 12px; }
 .clock { position: relative; flex: 1; height: 26px; border: 1.5px solid var(--ink); border-radius: 4px; background: #fffaea; overflow: hidden; } .clock i { position: absolute; inset: 0 auto 0 0; background: #dcb765; } .clock em { position: relative; display: block; text-align: center; font: 700 14px/23px var(--sans); font-variant-numeric: tabular-nums; } .clock.late { border-color: var(--red); } .status > .soft { flex: 1; }
 .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; } .skills.next { grid-template-columns: repeat(3, 1fr) 1.35fr; } .skills .go { padding: 4px; }
@@ -24,7 +35,6 @@
 .wearing button span small { display: block; font-size: 14px; font-weight: 400; } .wearing button em { font-style: normal; font-size: 14px; color: #7a4a1c; }
 .wearing button[aria-pressed=true] { background: #f3dfa6; border-color: var(--red); } .wearing button[aria-pressed=true] em { color: var(--red); }
 /* 喊出真名 */
-.battle:has(.words.two) .warn { top: calc(112px + env(safe-area-inset-top)); } .battle:has(.words:enabled) .warn { top: calc(118px + env(safe-area-inset-top)); } .battle:has(.words.two:enabled) .warn { top: calc(136px + env(safe-area-inset-top)); }
 .bar button.words { flex-wrap: wrap; width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: left; opacity: 1; } .bar button.words em { width: 100%; margin: 3px 0 0; padding: 1px 0; text-align: center; font-size: 13px; background: var(--red); color: #fff6dd; border-radius: 3px; }
 .bar .words.two { display: grid; grid-template-columns: repeat(8, 1fr); } .bar .words.two b { height: 20px; font: 700 15px/19px var(--kai); } .bar .words.two em { grid-column: 1 / -1; }
 .bar button.words:enabled b:not(.known) { border-color: var(--red); background: #fbe3a4; }
@@ -34,23 +44,22 @@
 .desk .risk { color: var(--red); font-weight: 700; margin: 0; }
 .desk .row.last { margin-top: auto; }
 /* 隨時可以離開或重來：放在我方體力條下面，不擋題目 */
-.battle > .quit { position: absolute; left: 10px; top: calc(74px + env(safe-area-inset-top)); min-height: 32px; padding: 2px 9px; font-size: 14px; font-weight: 700; color: var(--ink); background: #f5ead0f2; border: 1.5px solid var(--ink); border-radius: 5px; box-shadow: none; }
-.battle > .quit::after { content: ""; position: absolute; inset: -7px -8px; } .battle .ask-quit { z-index: 5; } .battle .ask-quit .row button { flex: 1; }
-.battle:has(.name-grid) .desk { top: 34%; gap: 8px; } .phone:has(.name-grid) .stage { transform: translateY(-7%); } .battle:has(.name-grid) .exam { display: none; }
+.battle .quit { justify-self: start; min-height: 44px; padding: 2px 9px; font-size: 14px; font-weight: 700; color: var(--ink); background: #f5ead0f2; border: 1.5px solid var(--ink); border-radius: 5px; box-shadow: none; }
+.battle .ask-quit { z-index: 5; } .battle .ask-quit .row button { flex: 1; }
+.battle:has(.name-grid) .bars { min-height: 34%; grid-template-rows: auto 1fr; } .battle:has(.name-grid) .desk { gap: 8px; } .battle:has(.name-grid) .exam { display: none; }
 .whole span { display: block; }
 .desk { overflow-y: auto; }
 /* 長題目：1 縮小行距，2 以上把戰鬥畫面往上推，讓選項都看得到。 */
 .battle:is([data-fit="1"], [data-fit="2"]) .prompt { font-size: 17px; line-height: 1.45; }
 .battle:is([data-fit="1"], [data-fit="2"]) .choices { gap: 6px; }
 .battle:is([data-fit="1"], [data-fit="2"]) .choice { min-height: 46px; padding: 6px 10px; line-height: 1.38; }
-.battle[data-fit="2"] .desk { top: 35%; }
+.battle[data-fit="2"] .bars { min-height: 35%; }
 .battle:is([data-fit="1"], [data-fit="2"]) .figure { max-height: 165px; }
-.phone:has(.battle[data-fit="2"]) .stage { transform: translateY(-7%); }
 .battle:is([data-fit="1"], [data-fit="2"]) .brief-options .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.battle .more { position: absolute; left: 50%; bottom: calc(74px + env(safe-area-inset-bottom)); transform: translateX(-50%); padding: 2px 14px; white-space: nowrap; font-size: 15px; font-weight: 700; color: var(--red); background: #fffaea; border: 1.5px solid var(--red); border-radius: 14px; pointer-events: none; }
+.battle .more { position: static; align-self: center; flex: none; padding: 1px 12px; line-height: 1.25; white-space: nowrap; font-size: 15px; font-weight: 700; color: var(--red); background: #fffaea; border: 1.5px solid var(--red); border-radius: 14px; pointer-events: none; }
 @media (max-height: 700px) {
   .battle .desk { line-height: 1.4; padding-top: 7px; gap: 6px; }
-  .battle .warn { top: 82px; font-size: 13px; }
+  .battle .warn { font-size: 13px; }
   .battle .prompt { font-size: 17px; line-height: 1.45; }
   /* 兩行放得下的選項並排，留出技能列。長句維持單欄捲動。 */
   .battle .brief-options .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
@@ -92,8 +101,7 @@
 @media (max-height: 500px) { .road-encounter .road-view { display: none; } }
 
 /* 題庫年級給想知道的人看，寫在戰場的角落，不搶題目。 */
-.battle .exam { position: absolute; right: 8px; top: calc(45% - 21px); padding: 0 6px; font-size: 12px; line-height: 17px; color: #f7eed6; background: #2b1a0e8c; border-radius: 3px; pointer-events: none; }
-.battle[data-fit="2"] .exam { top: calc(35% - 21px); }
+.battle .exam { grid-column: 2; align-self: end; justify-self: end; padding: 0 6px; font-size: 12px; line-height: 17px; color: #f7eed6; background: #2b1a0e8c; border-radius: 3px; pointer-events: none; }
 .phone .battle .desk { background: var(--rpg-paper, var(--vellum)); }
 .phone .battle .bar { background: var(--rpg-paper, var(--vellum)); border-color: var(--rpg-wood, #492819); }
 .battle .bar em { margin-left: 4px; padding-inline: 3px; }
@@ -182,3 +190,30 @@
 .bar .words b, .name-grid > *, .tiles button { min-width: 0; }
 @media (max-width: 340px) { .bar .words:not(.two) b { font-size: 16px; } }
 @media (max-height: 620px) { .desk:has(.name-grid) { gap: 5px; padding-top: 7px; padding-bottom: calc(7px + env(safe-area-inset-bottom)); } .desk:has(.name-grid) h2 { font-size: 20px; } .desk:has(.name-grid) p.soft:not(.risk) { display: none; } .desk:has(.name-grid) .name-grid > * { height: 38px; line-height: 35px; } }
+
+/* 極矮的橫向視窗保留可捲的答題區，提示有自己的位置。 */
+@media (max-height: 480px) {
+  .battle[data-fit] .bars { padding-top: calc(3px + env(safe-area-inset-top)); min-height: 45%; }
+  .battle .bar { padding: 1px 6px 3px; line-height: 1.25; }
+  .battle .desk { gap: 4px; padding: 4px 10px calc(4px + env(safe-area-inset-bottom)); }
+  .battle .desk > .scroll { min-height: 62px; }
+  .battle .more { font-size: 13px; }
+}
+
+@media (max-height: 480px) and (min-width: 410px) {
+  .battle .desk .kit { float: right; flex-direction: column; gap: 4px; width: 30%; margin: 0 0 4px 8px; }
+  .battle .desk .kit button { padding-inline: 4px; }
+  .battle .desk .kit small { display: block; font-size: 12px; margin-left: 0; }
+  .battle .desk .kit + .question-text { margin-top: 0; }
+  .battle .desk .question-text ~ * { clear: both; }
+  /* 手機橫放時把預告移到兩條體力之間，雙排銘文下方也能留下角色的高度。 */
+  .battle[data-fit] .bars {
+    grid-template-columns: 105px minmax(0, 1fr);
+    grid-template-rows: auto minmax(18px, 1fr);
+    column-gap: 6px;
+    min-height: 50%;
+  }
+  .battle .foe-head { grid-template-columns: 1fr 1.65fr; align-items: start; }
+  .battle .foe-head .bar { grid-area: 1 / 2; }
+  .battle .foe-head .warn { grid-area: 1 / 1; padding-inline: 5px; line-height: 1.35; }
+}

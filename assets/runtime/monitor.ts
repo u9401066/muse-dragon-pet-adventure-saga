@@ -8,3 +8,38 @@ export function watchMedia(fps: number) {
   monitor.museAssetStats = () => ({ fps, ...media.snapshot(), lastRoad: roadImages.snapshot() });
   return () => { delete monitor.museAssetStats; };
 }
+
+/** 手機驗收可從 console 查近 900 幀。只在查詢時排序，隱藏分頁的時間不計。 */
+export function frameSummary(values: Float64Array) {
+  const a = values.filter(ms => ms > 0).sort();
+  const at = (q: number) => Math.round((a[Math.ceil(q * a.length) - 1] ?? 0) * 10) / 10;
+  return { samples: a.length, p95ms: at(.95), p99ms: at(.99), worstMs: at(1),
+    over50ms: a.reduce((n, ms) => n + Number(ms > 50.5), 0) };
+}
+
+export function watchFrames() {
+  if (typeof window === 'undefined' || !new URLSearchParams(window.location.search).has('frameStats')) return;
+  const monitor = window as Window & { museFrameStats?: (reset?: boolean) => ReturnType<typeof frameSummary> };
+  const samples = new Float64Array(900);
+  let last: number | null = null, next = 0, id = 0;
+  const visibility = () => { last = null; };
+  const tick = (now: number) => {
+    if (!document.hidden) {
+      if (last !== null) samples[next++ % samples.length] = now - last;
+      last = now;
+    }
+    id = requestAnimationFrame(tick);
+  };
+  monitor.museFrameStats = reset => {
+    const stats = frameSummary(samples);
+    if (reset) { samples.fill(0); last = null; next = 0; }
+    return stats;
+  };
+  document.addEventListener('visibilitychange', visibility);
+  id = requestAnimationFrame(tick);
+  return () => {
+    cancelAnimationFrame(id);
+    document.removeEventListener('visibilitychange', visibility);
+    delete monitor.museFrameStats;
+  };
+}

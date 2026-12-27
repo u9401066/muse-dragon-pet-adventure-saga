@@ -1,3 +1,4 @@
+import { apprenticeFrames } from '../../../assets/map/party/apprentice.ts';
 import { drawnFrames } from '../../../assets/map/party/frames/play.ts';
 import { dragonStep } from '../../../assets/map/party/march.ts';
 /**
@@ -65,6 +66,7 @@ export function strides(textures: Phaser.Textures.TextureManager, key: string): 
   }
   const name = `${key}~walk`;
   if (textures.exists(name)) return name;
+  if (/^player(?:-side|-back)?$/.test(key) && textures.exists(key)) return apprenticeFrames(textures, key, name) ?? null;
   const actor = key.replace(/^party-.*-(dragon|juvenile|sylvie)(?=-side$|-back$|$)/, '$1').replace(/-(side|back)$/, '');
   if (!canStride(actor) || !textures.exists(key)) return null;
   const src = textures.get(key).getSourceImage() as HTMLImageElement, W = src.width, H = src.height, side = key.endsWith('-side');
@@ -81,7 +83,9 @@ export function strides(textures: Phaser.Textures.TextureManager, key: string): 
     else (side ? drawSide : drawFront)(g, src, b, build, pose(i));
     g.restore();
   }
-  const tex = textures.addCanvas(name, el)!;
+  const tex = textures.create(name, el);
+  if (!tex) return null;
+  tex.add('__BASE', 0, 0, 0, el.width, el.height);
   // 格子裡只存身體附近的像素，但對齊方式和原圖完全一樣
   for (let i = 0; i < FRAMES; i++) tex.add(i, 0, (i % columns) * fw, Math.floor(i / columns) * fh, fw, fh)!.setTrim(W, H, b.x - PAD, b.y - PAD / 2, fw, fh);
   return name;

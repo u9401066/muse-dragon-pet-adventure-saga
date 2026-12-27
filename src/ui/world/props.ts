@@ -1,3 +1,4 @@
+import { fixedCanvas } from '../../../assets/map/kingdom048/edge.ts';
 import { neighbour, neighbours } from '../../../assets/map/town048/people.ts';
 /**
  * 小地圖立牌登記表：有正式圖就用圖，沒有就用程式畫。
@@ -234,7 +235,7 @@ export class Props {
     });
   }
   make(key: string, draw: () => HTMLCanvasElement): string {
-    if (!this.textures.exists(key)) { this.textures.addCanvas(key, draw()); this.made.add(key); }
+    if (!this.textures.exists(key)) { fixedCanvas(this.textures, key, draw()); this.made.add(key); }
     return key;
   }
   /** 可拼接的地面材質；正式圖登記為 ground-grass 等 */

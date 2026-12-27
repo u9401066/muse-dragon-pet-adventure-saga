@@ -1,7 +1,7 @@
 import { FieldBook, finds } from '../../assets/map/atlas/FieldBook.tsx';
 import '../../assets/map/atlas/field.css';
 /** 城鎮地圖：右上角的羊皮紙小圖，點開看全鎮（docs/small-map.md）。只畫走過的地方 */
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Zone } from '../content/schema.ts';
 import { landmarks, spotOn, trace, SIGHT, type Landmark } from '../engine/chart.ts';
 import { groundAt, tileAt, TILE, type Ground } from '../engine/map.ts';
@@ -14,7 +14,7 @@ const WASH: Record<Ground, string> = { grass: '#e6d8a8', dirt: '#cfae78', cobble
 const DOT = { main: '#8f2d1b', taken: '#2f5d7c', open: '#2f5d7c' } as const, SIGN = { main: '！', taken: '！', open: '？' } as const;
 
 /** 把整張圖畫成墨線羊皮紙，再依足跡擦出看得見的部分。k 是一格幾個像素 */
-function draw(zone: Zone, points: Points, k: number, sight: number): HTMLCanvasElement {
+function ink(zone: Zone, k: number): HTMLCanvasElement {
   const W = zone.rows[0]!.length, H = zone.rows.length, el = document.createElement('canvas');
   el.width = W * k; el.height = H * k;
   const g = el.getContext('2d')!, line = Math.max(1, k * 0.09);
@@ -44,16 +44,36 @@ function draw(zone: Zone, points: Points, k: number, sight: number): HTMLCanvasE
     path([[x + 0.02, eave], [x + Math.min(0.7, w * 0.25), y + 0.12], [x + w - Math.min(0.7, w * 0.25), y + 0.12], [x + w - 0.02, eave]], '#b5653f');
     if (o.door) { g.fillStyle = INK; g.fillRect((o.door.at[0] + 0.3) * k, (y + h - 0.55) * k, 0.4 * k, 0.5 * k); }
   }
-  // 沒走過的地方留白，邊緣像墨還沒長到
-  const veil = document.createElement('canvas'); veil.width = el.width; veil.height = el.height;
-  const v = veil.getContext('2d')!;
-  const reach = SIGHT * k * (1 + sight);
-  for (const [c, r] of points) {
-    const x = (c + 0.5) * k, y = (r + 0.5) * k, s = v.createRadialGradient(x, y, reach * 0.72, x, y, reach * 1.15);
-    s.addColorStop(0, '#000'); s.addColorStop(1, '#0000'); v.fillStyle = s; v.fillRect(0, 0, veil.width, veil.height);
-  }
-  g.globalCompositeOperation = 'destination-in'; g.drawImage(veil, 0, 0);
   return el;
+}
+
+/** 大圖只畫一次，直接在底圖上遮罩。小圖保留底圖和走過的足跡，沿路補畫。 */
+function chart(base: HTMLCanvasElement, k: number, sight: number, mini = false) {
+  const layer = () => {
+    const el = document.createElement('canvas');
+    el.width = base.width; el.height = base.height;
+    return el;
+  };
+  const sheet = mini ? layer() : base, veil = layer();
+  const g = sheet.getContext('2d')!, v = veil.getContext('2d')!;
+  const reach = SIGHT * k * (1 + sight), radius = Math.ceil(reach * 1.15) + 1;
+  let previous: Points = [];
+  function update(points: Points) {
+    // 讀另一個存檔、退回先前的進度時，不能看見舊的足跡。
+    const append = previous.length <= points.length && previous.every(([c, r], i) => points[i]![0] === c && points[i]![1] === r);
+    if (!append) v.clearRect(0, 0, veil.width, veil.height);
+    for (let i = append ? previous.length : 0; i < points.length; i++) {
+      const [c, r] = points[i]!;
+      const x = (c + 0.5) * k, y = (r + 0.5) * k, s = v.createRadialGradient(x, y, reach * 0.72, x, y, reach * 1.15);
+      s.addColorStop(0, '#000'); s.addColorStop(1, '#0000'); v.fillStyle = s;
+      v.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+    }
+    previous = points;
+    if (mini) { g.globalCompositeOperation = 'copy'; g.drawImage(base, 0, 0); }
+    g.globalCompositeOperation = 'destination-in'; g.drawImage(veil, 0, 0);
+    return sheet;
+  }
+  return { sheet, update };
 }
 
 /** 地圖換了物件或走到新地方時才重畫 */
@@ -63,7 +83,11 @@ const VIEW = 92, STEP = 8;
 export function MiniMap({ zone, points, pins, onTrace, onOpen }: { zone: Zone; points: Points; pins: readonly Pin[]; /** 走到新的地方 */ onTrace: (points: [number, number][]) => void; onOpen: () => void }) {
   const box = useRef<HTMLCanvasElement>(null), at = useRef<[number, number] | null>(null);
   const { sight } = boots;
-  const sheet = useMemo(() => draw(zone, points, STEP * 2, sight), [signOf(zone, points), sight]);
+  // 足跡變動只更新迷霧；房子位置、外形或門口改變才重畫地形。
+  const buildings = zone.objects.filter((o) => o.kind === 'building').map((o) => [o.at, o.size, o.door?.at]);
+  const base = useMemo(() => ink(zone, STEP * 2), [zone.id, zone.rows, JSON.stringify(buildings)]);
+  const { sheet, update } = useMemo(() => chart(base, STEP * 2, sight, true), [base, sight]);
+  useLayoutEffect(() => { update(points); }, [update, points]);
   const paint = () => {
     const g = box.current?.getContext('2d'), k = STEP * 2, size = VIEW * 2;
     if (!g || !at.current) return;
@@ -86,7 +110,7 @@ export function MiniMap({ zone, points, pins, onTrace, onOpen }: { zone: Zone; p
     live.current.paint();
   }), []);
   useEffect(() => { at.current = null; }, [zone.id]);
-  useEffect(paint, [sheet, JSON.stringify(pins)]);
+  useEffect(paint, [sheet, points, JSON.stringify(pins)]);
   return <button type="button" className="mini" onClick={onOpen} aria-label={`打開${zone.name}的地圖`}><canvas ref={box} width={VIEW * 2} height={VIEW * 2} /><span>{zone.name}</span></button>;
 }
 
@@ -100,10 +124,10 @@ export function TownMap({ head, zone, points, pins, here, onGo }: { /** 面板�
   const goals = pins.flatMap((pin) => { const p = !pin.shy && spotOn(zone, pin.id); return p && (pin.kind !== 'open' || marks.some((m) => Math.hypot(m.c - p[0], m.r - p[1]) < 3)) ? [{ pin, p }] : []; });
   useEffect(() => {
     if (book) return;
-    const el = draw(zone, points, 40, sight), host = box.current!; el.setAttribute('aria-hidden', 'true');
+    const el = chart(ink(zone, 40), 40, sight).update(points), host = box.current!; el.setAttribute('aria-hidden', 'true');
     host.prepend(el);
     return () => el.remove();
-  }, [book, sight]);
+  }, [book, sight, signOf(zone, points)]);
   const place = ([c, r]: readonly [number, number]) => ({ left: `${(c / W) * 100}%`, top: `${(r / H) * 100}%` });
   /** 邊緣的字往內收，不被裁掉 */
   const tucked = (at: readonly [number, number]) => { const { left, top } = place(at); return { left: `clamp(20px, ${left}, calc(100% - 20px))`, top: `clamp(11px, ${top}, calc(100% - 11px))` }; };

@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from 'react';
 import { gentleText } from '../../assets/gentle/display.ts';
 /** 走路時上方那一列：現在該做的事、帶路、小地圖、存檔狀態 */
 import { SaveMark } from '../../assets/ui/kit.tsx';
@@ -18,7 +19,8 @@ const wayFrom = (travel: Travel | null, aims: Aims | null) => (travel ? bearing(
 export const routeOf = (travel: Travel | null, aims: Aims | null) => (aims ? wayTo(aims, wayFrom(travel, aims)?.dir) : undefined);
 
 export function Hud({ play: { shelf, notice, walk, trip, pages, aims } }: { play: Play }) {
-  const { book, save, refresh } = shelf, { world, where, zone, near, place, guiding, travel, fps } = walk, { explored, pins } = trip, { turn } = pages;
+  const { book, save, refresh } = shelf, { world, where, zone, near, place, guiding, meter } = walk, { explored, pins } = trip, { turn } = pages;
+  const { travel, fps } = useSyncExternalStore(meter.subscribe, meter.read, meter.read);
   const { aim, guide, heading, about } = aims ?? {}, way = wayFrom(travel, aims);
   const town = <>{about && <i className={about.side ? 'tag side' : 'tag'}>{about.side ? '委託' : '主線'}</i>}{gentleText(aim?.objective ?? aims?.onward ?? '')}</>;
   const open = <>

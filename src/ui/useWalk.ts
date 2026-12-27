@@ -1,7 +1,7 @@
 /** 走在世界裡：把 Phaser 開起來，記住人在哪裡、腳邊有什麼。進出地區在 useTravel.ts */
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import { type Encounter, RoadWatch } from '../../assets/battle/encounters/road.ts';
-import { watchMedia } from '../../assets/runtime/monitor.ts';
+import { watchFrames, watchMedia } from '../../assets/runtime/monitor.ts';
 import type { Zone } from '../content/schema.ts';
 import type { Book } from '../save/book.ts';
 import { sound } from './audio.ts';
@@ -21,6 +21,25 @@ export const TOWNS: PlaceMark[] = [...places, ...realm().stations.map((s) => ({ 
 
 export type Where = 'title' | 'kingdom' | 'zone';
 
+/** 座標和幀率只更新抬頭顯示。收起地圖時仍記住最新位置，讓手札與回顧拿到正確方向。 */
+function instruments() {
+  let value: { travel: Travel | null; fps: number } = { travel: null, fps: 0 };
+  const listeners = new Set<() => void>();
+  const update = (travel: Travel | null, fps: number) => {
+    const last = value.travel;
+    if (last?.at[0] === travel?.at[0] && last?.at[1] === travel?.at[1] && last?.terrain === travel?.terrain &&
+        last?.lon === travel?.lon && last?.lat === travel?.lat && value.fps === fps) return;
+    value = { travel, fps };
+    listeners.forEach((fn) => fn());
+  };
+  return {
+    read: () => value,
+    subscribe(fn: () => void) { listeners.add(fn); return () => { listeners.delete(fn); }; },
+    travel: (t: Travel) => update(t, value.fps),
+    fps: (f: number) => update(value.travel, Math.round(f)),
+  };
+}
+
 export function useWalk({ book, tell }: { book: RefObject<Book | null>; tell: (text: string) => void }) {
   const stage = useRef<HTMLDivElement>(null);
   const [world, setWorld] = useState<World | null>(null);
@@ -31,8 +50,7 @@ export function useWalk({ book, tell }: { book: RefObject<Book | null>; tell: (t
   const [guiding, setGuiding] = useState(false);
   const [near, setNear] = useState<Near | null>(null);
   const [place, setPlace] = useState<PlaceMark | null>(null);
-  const [travel, setTravel] = useState<Travel | null>(null);
-  const [fps, setFps] = useState(0);
+  const [meter] = useState(instruments);
   /** 腳邊的路邊故事 */
   const [beside, setBeside] = useState<SpotMark | null>(null);
   const [wayside, setWayside] = useState<string | null>(null);
@@ -46,10 +64,9 @@ export function useWalk({ book, tell }: { book: RefObject<Book | null>; tell: (t
   spot.current = where;
   const inside = useRef(zone);
   inside.current = zone;
-  useEffect(() => watchMedia(fps), [fps]);
 
   const step = (t: Travel) => {
-    setTravel(t); at.current = t.at;
+    at.current = t.at; meter.travel(t);
     if (spot.current === 'kingdom' && !hold.on && !document.hidden && book.current?.save.settings.encounters && !attire.resting) {
       const encounter = road.current?.advance(t.at, realm().ground(...t.at), stops.current, book.current.save, foes, performance.now());
       // 只在路旁冒出按鈕，不打斷走路；不理牠，再走一小段就不見了
@@ -63,20 +80,25 @@ export function useWalk({ book, tell }: { book: RefObject<Book | null>; tell: (t
   useEffect(() => {
     let alive = true;
     World.boot(stage.current!).then((w) => { if (alive) setWorld(w); }, (e: unknown) => { console.error('世界啟動失敗', e); setFailed(true); });
+    const stopFrames = watchFrames();
+    let stopStats = watchMedia(0);
     const off = [
       on('guiding', setGuiding), on('near', setNear), on('place', setPlace), on('spot', setBeside), on('mark', setWayside),
       on('lost', () => { void book.current?.flush(); setLost(true); }),
-      on('fps', (f) => setFps(Math.round(f))),
+      on('fps', (f) => {
+        if (meter.read().fps === Math.round(f)) return;
+        meter.fps(f); stopStats?.(); stopStats = watchMedia(meter.read().fps);
+      }),
       on('step', (g) => sound.play(`step-${g}`)), on('toll', (v) => sound.play('bell', 0, v)),
       on('hint', (text) => tell(text)),
       on('blocked', (g) => tell(WALLED[g] ?? WALLED['^']!)),
       on('travel', step),
     ];
-    return () => { alive = false; off.forEach((f) => f()); };
+    return () => { alive = false; stopFrames?.(); stopStats?.(); off.forEach((f) => f()); };
   }, []);
 
   return {
-    stage, world, failed, lost, where, setWhere, zone, setZone, guiding, near, place, setPlace, travel, fps, beside, wayside, shadow,
+    stage, world, failed, lost, where, setWhere, zone, setZone, guiding, near, place, setPlace, meter, get travel() { return meter.read().travel; }, get fps() { return meter.read().fps; }, beside, wayside, shadow,
     at, walked, road, stops, spot, inside,
     /** 換到大地圖：手邊的東西都先放下 */
     clear: () => { setNear(null); setBeside(null); setWayside(null); setShadow(null); setPlace(null); },

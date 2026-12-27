@@ -1,3 +1,4 @@
+import { apprenticeRoad } from '../../../assets/map/party/apprentice.ts';
 import { drawRoadFrame } from '../../../assets/map/party/frames/play.ts';
 /** 長路的一格畫面：地貌、驛站、路口、霧與隊伍。純繪圖，不改進度 */
 import type { RoadLight } from '../../../assets/map/daylight/road.ts';
@@ -108,6 +109,7 @@ export function paintRoad(g: Paint, t: Trek, art: Art, view: { width: number; he
     const glide = pet && advance && shape ? shape.flight * (9 + step * 4) : 0;
     shade(g, u, v, !pet ? 13 : look.pet === 'juvenile' ? 17 : 9);
     g.save(); g.translate(u, v - glide); g.scale(look.flip && level ? -1 : 1, 1);
+    if (advance && hero && apprenticeRoad(g, img, look.face, look.gone, scale)) { g.restore(); return; }
     if (advance && geared && (!pet || shape?.stride) &&
         drawRoadFrame(g,img,look.gone*(pet ? shape!.stride : 1),pet ? 26 : 50,scale)) {
       g.restore(); return;

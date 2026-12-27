@@ -1,3 +1,4 @@
+import { childFrame, stride as childStride } from '../../../assets/map/party/apprentice.ts';
 import { foot } from '../../../assets/map/party/appearance.ts';
 import { groundOrigin } from '../../../assets/map/party/march.ts';
 import { Mist } from '../../../assets/map/atlas/Mist.ts';
@@ -34,7 +35,7 @@ export class Pace {
 }
 
 /** 走完左右各一步的長度（畫面單位），幼龍的步子比較碎 */
-export const CYCLE = { hero: 62, guide: 50, dragon: 26, folk: 46 } as const;
+export const CYCLE = { hero: childStride, guide: 50, dragon: 26, folk: 46 } as const;
 
 /** 正式立牌保留彼此的身高差；墨線小人一律同高 */
 export const stature = (img: Phaser.GameObjects.Image, who: string, size: number): number => (SHEETS[who] ? figureScale(who) * (size / 64) : size / img.height);
@@ -114,7 +115,7 @@ export class Party {
     this.x = x; this.y = y;
     if (moved > 0.05) {
       this.went += moved; this.rest = 0; this.toward = [dx, dy];
-      face(this.hero, 'player', dx, dy, this.still ? undefined : frameAt(this.went, CYCLE.hero));
+      face(this.hero, 'player', dx, dy, this.still ? undefined : childFrame(this.went));
       const last = this.trail.at(-1);
       if (!last || Math.hypot(last.x - x, last.y - y) > 4) this.trail.push({ x, y });
       if (this.trail.length > 17 + extra * 2) this.trail.shift();

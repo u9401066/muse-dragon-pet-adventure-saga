@@ -83,7 +83,7 @@ export class KingdomScene extends Phaser.Scene {
     for (const [a, b] of data.walked) this.blank.wipe(a * S, b * S, 14 * S * (1 + boots.sight), true, false);
     this.blank.wipe(x * S, y * S, 11 * S * (1 + boots.sight), true);
     emit('guiding', false);
-    cam.startFollow(this.party, true, 0.14, 0.14, 0, 24); this.compose(true);
+    cam.startFollow(this.party, false, 0.14, 0.14, 0, 24); this.compose(true);
     this.country.stream(this.party.x - cam.followOffset.x, this.party.y - cam.followOffset.y, cam.width / cam.zoom, cam.height / cam.zoom);
     this.party.moveTo(this.party.x, this.party.y, 16);
   }
@@ -164,7 +164,7 @@ export class KingdomScene extends Phaser.Scene {
     this.daylight.update(delta, this.party, hold.on);
     const ground = realm.ground(p.x, p.y), sea = ground === 'b';
     this.groundTrail?.update(this.party.x, this.party.y, ground, dt);
-    if (!sea && (this.stepped += went * S) > CYCLE.hero / 2) { this.stepped = 0; emit('step', ground === '=' ? 'stone' : 'grass'); }
+    if (!sea && (this.stepped += went * S) > CYCLE.hero / 2) { this.stepped %= CYCLE.hero / 2; emit('step', ground === '=' ? 'stone' : 'grass'); }
     if (sea && (this.boat.texture.key === 'boat' || Math.hypot(go.x, go.y) > 0.1)) {
       const side = Math.abs(go.x) >= Math.abs(go.y), art = `life-boat-${side ? 'side' : go.y > 0 ? 'front' : 'back'}`;
       if (this.textures.exists(art)) { this.boat.setTexture(art).setFlipX(side && go.x < 0); this.boat.setScale(104 / this.boat.width); }

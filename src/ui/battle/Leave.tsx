@@ -6,10 +6,9 @@ import { companionOf } from './words.ts';
 
 export function Leave({ bout }: { bout: Bout }) {
   const { props: { foe, road, rite, onQuit }, round } = bout;
-  const { intro, over, ended, calling, leaving, known, setLeaving } = round;
+  const { over, ended, leaving, known, setLeaving } = round;
   return (
     <>
-      {!intro && !over && !ended && !calling && <button type="button" className="quit" onClick={() => setLeaving(true)}>離開・重來</button>}
       {leaving && !over && !ended && <section className="desk ask-quit" role="dialog" aria-modal="true" aria-labelledby="quit">
         <h2 id="quit">先不打了嗎？</h2>
         <div className="scroll">

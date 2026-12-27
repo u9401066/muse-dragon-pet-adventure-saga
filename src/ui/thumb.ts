@@ -38,7 +38,11 @@ export function vector(x: number, y: number): { x: number; y: number } {
 export function push(g: Grip, { w, h }: Box): { x: number; y: number } {
   if (!g.live) return { x: 0, y: 0 };
   const part = (d: number, from: number, full: number) => d / Math.min(REACH, Math.max(EDGE, d < 0 ? from : full - from));
-  return vector(part(g.at[0] - g.core[0], g.core[0], w), part(g.at[1] - g.core[1], g.core[1], h));
+  const v = vector(part(g.at[0] - g.core[0], g.core[0], w), part(g.at[1] - g.core[1], g.core[1], h));
+  // 拇指直推時容許約六度誤差，再漸進接回斜走；不干涉鍵盤、點地或帶路。
+  if (!v.y || Math.abs(v.x) >= Math.abs(v.y) * .25) return v;
+  const k = Math.max(0, (Math.abs(v.x / v.y) - .1) / .15);
+  return { x: k ? v.x * k : 0, y: v.y };
 }
 const tuck = (v: number, full: number) => (full < RIM * 2 ? full / 2 : Math.min(Math.max(v, RIM), full - RIM));
 /** 底盤畫在哪裡：靠近邊緣時往內推。只影響畫面，不會讓主角自己走起來 */

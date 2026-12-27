@@ -140,15 +140,31 @@ export class Ground {
 
   /** 畫一塊地面，邊緣多畫 PAD 像素，拼起來沒有縫 */
   tile(i: number, j: number): HTMLCanvasElement {
+    const draft = this.layers(i, j);
+    let part = draft.next();
+    while (!part.done) part = draft.next();
+    return part.value;
+  }
+
+  /** 只有 el 與 g 隨筆畫跨幀。共用的 mask、layer 必須在同段內建好並貼完，
+   * 這樣縮放或轉向時就能插隊製作另一塊前景地磚。 */
+  *layers(i: number, j: number): Generator<void, HTMLCanvasElement> {
     const el = document.createElement('canvas'); el.width = el.height = TILE + PAD * 2;
     const g = el.getContext('2d', { alpha: false })!, X = i * TILE, Y = j * TILE, realm = this.realm;
     g.translate(PAD - X, PAD - Y); g.lineJoin = g.lineCap = 'round';
     const x0 = X - PAD, y0 = Y - PAD, full = TILE + PAD * 2, rect = () => g.fillRect(x0, y0, full, full);
     const texture = (key: string, base: string): string | CanvasPattern => { let p = this.patterns.get(key); if (!p && this.art[key]?.naturalWidth) { p = g.createPattern(this.art[key]!, 'repeat')!; this.patterns.set(key, p); } return p ?? base; };
+    const washes = new Map<string, CanvasGradient>();
     const wash = (x: number, y: number, a: number, b: number, color: string, alpha: number) => {
       if (x + a < x0 || x - a > x0 + full || y + b < y0 || y - b > y0 + full) return;
-      const v = g.createRadialGradient(0, 0, 0, 0, 0, 1), hex = (n: number) => floor(n * 255).toString(16).padStart(2, '0');
-      v.addColorStop(0, color + hex(alpha)); v.addColorStop(1, color + '00');
+      // 同磚的漸層用單位圓繪製，色階相同即可重用，形狀仍由下方的縮放決定。
+      const ink = color + floor(alpha * 255).toString(16).padStart(2, '0');
+      let v = washes.get(ink);
+      if (!v) {
+        v = g.createRadialGradient(0, 0, 0, 0, 0, 1);
+        v.addColorStop(0, ink); v.addColorStop(1, color + '00');
+        washes.set(ink, v);
+      }
       g.save(); g.translate(x, y); g.scale(a, b); g.fillStyle = v; g.fillRect(-1, -1, 2, 2); g.restore();
     };
     const stamp = (key: string, x: number, y: number, w: number, h: number, flip: boolean) => {
@@ -175,6 +191,7 @@ export class Ground {
     }
     spread((w) => { const a = w.reduce((s, n, k) => s + n * LOOK[k]!.tint[3], 0), c = [0, 1, 2].map((q) => w.reduce((s, n, k) => s + n * LOOK[k]!.tint[q]! * LOOK[k]!.tint[3], 0) / (a || 1)); return [c[0]!, c[1]!, c[2]!, a]; });
     place(g);
+    yield;
     const at = (x: number, y: number) => near[min(N - 1, max(0, floor((y - Y) / step + 1))) * N + min(N - 1, max(0, floor((x - X) / step + 1)))]!;
     const lookAt = (x: number, y: number, t: number): Look => { const w = at(x, y); let s = 0; for (let k = 0; k < 6; k++) if ((s += w[k]!) > t) return LOOK[k]!; return LOOK[5]!; };
     const here = lookAt(X + TILE / 2, Y + TILE / 2, 0.5);
@@ -183,12 +200,14 @@ export class Ground {
     // 山腳的碎石坡，往山裡越來越深
     this.grid(X, Y, 46, 110, (x, y, t) => { if (realm.massif(x / S, y / S) > 0.3 + t(3) * 0.2) wash(x, y, 56 + t(4) * 40, 40 + t(5) * 22, at(x, y)[0]! > 0.4 ? '#5c6c80' : '#5a5346', 0.4); });
 
+    yield;
     slopes(g, this.mask, X, Y, TILE);
 
     if (nearRoute(realm, X, Y, TILE, 164)) this.grid(X, Y, 134, 164, (x, y) => hill(realm, x, y, lookAt(x, y, .5), wash));
     const fields = plotsAt(realm, X, Y, TILE);
     terraces(g, this.layer, fields, this.art);
 
+    yield;
     // ── 水 ──
     const cx = (X + TILE / 2) / S, cy = (Y + TILE / 2) / S, coast = realm.coast.near(cx, cy, 14), wet = coast || !realm.isLand(cx, cy), water = here.water;
     const deep = LOOK[4]!.water;
@@ -204,10 +223,12 @@ export class Ground {
       for (let width = 300; coast && width > 20; width -= 28) line(rim, '#98d7c316', width);
       this.grid(X, Y, 91, 175, (x, y, t) => wash(x, y, 107 + t(3) * 65, 47, t(4) > 0.45 ? '#10384b' : '#6dbfbc', coast ? 0.3 : 0.4));
       if (coast) { line(rim, '#b1dacdaa', 34); line(rim, '#fffae88c', 8); }
+      yield;
       this.ripples(g, X, Y);
       g.restore();
       if (coast) this.along(realm.coast, X, Y, 34, (x, y, n) => { if (sample(n, 77, 5) < 0.4) stamp('tideline', x, y + 9, 84, 23, sample(n, 32, 5) > 0.5); });
     }
+    yield;
     const dry = strokes(realm.dry, X, Y, 160);
     line(dry, '#6a4f2a38', 190); line(dry, '#d8c08a66', 168); line(dry, '#a58a5a5c', 104); line(dry, '#7f673f30', 46);
     const lakeGrain = () => this.grid(X, Y, 91, 175, (x, y, t) => wash(x, y, 107 + t(3) * 65, 47, t(4) > 0.45 ? '#15384e' : '#8fd0c0', 0.3));
@@ -219,6 +240,7 @@ export class Ground {
       if (tarn) { lake.forEach((q, n) => (n ? pond.lineTo(q[0] * S, q[1] * S) : pond.moveTo(q[0] * S, q[1] * S))); pond.closePath(); g.fillStyle = water; g.fill(pond); g.save(); g.clip(pond); lakeGrain(); g.restore(); }
       for (let width = w - 6; width > 10; width -= 9) line(river, '#15384e16', width);
       this.along(realm.rivers, X, Y, 22, (x, y, n) => { wash(x, y, 52, 38, sample(n, 6, 9) > 0.5 ? '#20617e' : '#a0d1b3', 0.24); });
+      yield;
       this.ripples(g, X, Y);
       this.along(realm.rivers, X, Y, 30, (x, y, n, a) => {
         for (const d of [-1, 1]) {
@@ -231,6 +253,7 @@ export class Ground {
       });
     } else if (realm.isLake(cx, cy)) { g.fillStyle = water; rect(); lakeGrain(); this.ripples(g, X, Y); }
 
+    yield;
     // ── 路 ──
     const land = realm.roads.near(cx, cy, 10) || realm.trails.near(cx, cy, 9);
     if (land && !(wet && !coast)) {
@@ -254,13 +277,16 @@ export class Ground {
       for (const extra of [24, 14, 6]) line(trail, here.edge + '1c', thin + extra);
       for (const [p, w] of lanes) line(p, soil, w);
       for (const [p, w] of lanes) { line(p, here.road + '44', w); line(p, here.dust + '20', w * .8); }
+      yield;
       verge.dress();
+      yield;
       this.grid(X, Y, 11, 8, (x, y, t) => {
         const v = realm.verge(x / S, y / S, 0.3); if (v > 0.18 || (v < -0.22 && t(3) < 0.86)) return;
         const r = 0.45 + t(4) * 2.5; g.fillStyle = here.edge + '6d'; g.beginPath(); g.ellipse(x, y, r, 0.64 * r, t(5), 0, PI * 2); g.fill(); g.fillStyle = here.dust + 'aa'; g.fillRect(x - r * 0.6, y - 0.5 * r, r, 1);
       });
       g.restore();
     }
+    yield;
     for (const entry of this.entries) if (abs(entry.x / S - cx) < 24 && abs(entry.y / S - cy) < 24) {
       court(g, entry, realm);
       stopGround(g, entry, realm);
@@ -271,17 +297,20 @@ export class Ground {
     });
 
 
+    yield;
     // ── 草與花 ──
     if (!wet || coast) {
-      const clear = (x: number, y: number, room: number) => { if (cultivated(fields, x, y)) return false; const c = realm.ground(x / S, y / S); return (c === '.' || c === 't') && realm.verge(x / S, y / S, 1) > room && !(coast && realm.coast.near(x / S, y / S, 0.5)); };
+      // ground 已排除離路緣不到 0.12 的點，草地所需的 0.1 不必再次搜尋整片道路。
+      const clear = (x: number, y: number) => { if (cultivated(fields, x, y)) return false; const c = realm.ground(x / S, y / S); return (c === '.' || c === 't') && !(coast && realm.coast.near(x / S, y / S, 0.5)); };
       this.grid(X, Y, 26, 42, (x, y, t) => {
-        const l = lookAt(x, y, t(9)); if (t(3) > 0.62 * l.lush || !clear(x, y, 0.1)) return;
+        const l = lookAt(x, y, t(9)); if (t(3) > 0.62 * l.lush || !clear(x, y)) return;
         const a = t(4) * 8 + 3; g.strokeStyle = t(5) > 0.52 ? l.dust + '62' : l.edge + '4b'; g.lineWidth = 0.9; g.beginPath();
         for (let k = 0; k < 4; k++) { const u = x + k * 1.5, lean = (t(13) - .5) * 9 + (l === LOOK[2] ? 6 : 0);
           g.moveTo(u, y); g.quadraticCurveTo(u + lean * .24, y - a * .53, u + lean + k * 2 - 3, y - a * (.42 + .64*t(6 + k))); }
         g.stroke();
       });
     }
+    yield;
     stationPaths(g, realm, X, Y, TILE);
     storyGround(g, realm, X, Y, TILE, texture('ground-dirt', '#c39a6d'), stamp);
     // 舊河原霧邊兩處鹽堆、漂流木用棧板托住，避開交岔的道路。
@@ -299,7 +328,8 @@ export class Ground {
     lines.lines.forEach((line, k) => {
       let rest = 0, n = 0;
       for (let i = 1; i < line.length; i++) {
-        const a = line[i - 1]!, b = line[i]!, len = hypot(b[0] - a[0], b[1] - a[1]) * S, far = a[0] * S < X - pad - len || a[0] * S > X + TILE + pad + len || a[1] * S < Y - pad - len || a[1] * S > Y + TILE + pad + len, angle = Math.atan2(b[1] - a[1], b[0] - a[0]);
+        const a = line[i - 1]!, b = line[i]!, len = hypot(b[0] - a[0], b[1] - a[1]) * S, far = a[0] * S < X - pad - len || a[0] * S > X + TILE + pad + len || a[1] * S < Y - pad - len || a[1] * S > Y + TILE + pad + len;
+        const angle = far ? 0 : Math.atan2(b[1] - a[1], b[0] - a[0]);
         for (; rest < len; rest += gap, n++) if (!far) draw((a[0] + ((b[0] - a[0]) * rest) / len) * S, (a[1] + ((b[1] - a[1]) * rest) / len) * S, n + k * 7919, angle);
         rest -= len;
       }

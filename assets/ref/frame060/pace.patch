@@ -1,0 +1,453 @@
+diff --git a/scripts/build-demo.ts b/scripts/build-demo.ts
+index 295f9429..862d2602 100644
+--- a/scripts/build-demo.ts
++++ b/scripts/build-demo.ts
+@@ -10,6 +10,7 @@ import { basename, relative, resolve } from 'node:path';
+ import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+ import { packsOf } from './list-content.ts';
+ import { artPacks } from './art-packs.ts';
++import { arrivalImages } from '../assets/runtime/arrival.ts';
+ import { GAME } from '../src/ui/game.ts';
+
+ process.chdir(resolve(import.meta.dir, '..')); // 從任何目錄執行都找得到字型與圖片
+@@ -53,9 +54,10 @@ async function split(web = false) {
+   const packs = Object.entries(packsOf()).map(([id, p]) => { const s = JSON.stringify(p); writeFileSync(`${dir}/packs/${id}.json`, s); return `${id} ${(Buffer.byteLength(s) / 1024).toFixed(0)} KB`; });
+   if (web) {
+     for (const f of home.keys()) cpSync(f, `${dir}/img/${relative('assets', f)}`);
+-    // 走進一個地區以後，在背景先抓的圖：人物頭像在前，劇情插圖在後
++    // 只送出需要預備的幾張圖，對話仍可依劇本直接取得其他圖片。
+     const ahead: Record<string, string[]> = {};
+     for (const kind of ['face', 'scene']) for (const [name, files] of Object.entries(art)) { const zone = new RegExp(`^${kind}-(.+)-\\d+$`).exec(name)?.[1]; if (zone && zone !== 'common') (ahead[zone] ??= []).push(...files.map(webUrl)); }
++    for (const zone of Object.keys(ahead)) ahead[zone] = arrivalImages(ahead[zone]!);
+     writeFileSync(`${dir}/packs/ahead.json`, JSON.stringify(ahead));
+     writeFileSync(`${dir}/.nojekyll`, '');
+   } else for (const [name, files] of Object.entries(art)) writeFileSync(`${dir}/packs/${name}.json`, JSON.stringify(Object.fromEntries(files.map((f) => [basename(f), readFileSync(f).toString('base64')]))));
+diff --git a/src/ui/Hud.tsx b/src/ui/Hud.tsx
+index 42688fe9..6c803331 100644
+--- a/src/ui/Hud.tsx
++++ b/src/ui/Hud.tsx
+@@ -1,3 +1,4 @@
++import { useSyncExternalStore } from 'react';
+ import { gentleText } from '../../assets/gentle/display.ts';
+ /** 走路時上方那一列：現在該做的事、帶路、小地圖、存檔狀態 */
+ import { SaveMark } from '../../assets/ui/kit.tsx';
+@@ -18,7 +19,8 @@ const wayFrom = (travel: Travel | null, aims: Aims | null) => (travel ? bearing(
+ export const routeOf = (travel: Travel | null, aims: Aims | null) => (aims ? wayTo(aims, wayFrom(travel, aims)?.dir) : undefined);
+
+ export function Hud({ play: { shelf, notice, walk, trip, pages, aims } }: { play: Play }) {
+-  const { book, save, refresh } = shelf, { world, where, zone, near, place, guiding, travel, fps } = walk, { explored, pins } = trip, { turn } = pages;
++  const { book, save, refresh } = shelf, { world, where, zone, near, place, guiding, meter } = walk, { explored, pins } = trip, { turn } = pages;
++  const { travel, fps } = useSyncExternalStore(meter.subscribe, meter.read, meter.read);
+   const { aim, guide, heading, about } = aims ?? {}, way = wayFrom(travel, aims);
+   const town = <>{about && <i className={about.side ? 'tag side' : 'tag'}>{about.side ? '委託' : '主線'}</i>}{gentleText(aim?.objective ?? aims?.onward ?? '')}</>;
+   const open = <>
+diff --git a/src/ui/Plate.tsx b/src/ui/Plate.tsx
+index 3fd55409..1e5e329c 100644
+--- a/src/ui/Plate.tsx
++++ b/src/ui/Plate.tsx
+@@ -1,34 +1,39 @@
+ /** 劇情插圖：分包版要等圖包下載，先留好位置，文字不會跳動 */
+ import { useEffect, useState } from 'react';
+-import { gentle } from '../../assets/gentle/mode.ts';
+ import { urlNow, urlOf } from './bundle.ts';
+
+ export function Plate({ src }: { src: string }) {
+-  // 安心顯示時，圖片來源一變就立刻卸下前一張，慢連線也不把上一頁的畫面閃給孩子看。
+-  return <PageImage key={gentle() ? src : ''} src={src} />;
++  // 換圖時連同前一張和刻字一起卸下，安心顯示或慢連線都不閃過前一頁。
++  return <PageImage key={src} src={src} />;
+ }
+
+ function PageImage({ src }: { src: string }) {
+   const [url, setUrl] = useState(() => urlNow(src)), [gone, setGone] = useState(false);
+   useEffect(() => {
++    if (url) return;
+     let live = true;
+-    setGone(false); setUrl(urlNow(src));
+     // 圖沒送到就不放，故事照樣能讀
+     urlOf(src).then((u) => { if (live) setUrl(u); }, () => { if (live) setGone(true); });
+     return () => { live = false; };
+-  }, [src]);
++  }, [src, url]);
+   if (gone) return null;
++  if (!url) return <div className="plate wait" aria-hidden="true" />;
++  // 直接網址版也先排好插圖高度。小物、圖鑑和安心遠景仍依各自比例排版。
++  const webScene = !src.startsWith('data:') && src.includes('/scenes/');
++  const plate = inscription(src);
++  const image = <img className="plate" decoding="async" loading={webScene ? 'lazy' : 'eager'} src={url}
++    onError={() => setGone(true)} alt={plate?.alt ?? ''}
++    style={{ aspectRatio: webScene || src.startsWith('pack:scene-') ? '3 / 2' : undefined, marginBottom: plate ? 0 : undefined }} />;
+   // 只在指定圖面落字，跟圖一起縮放。安心模式換成遠景時不疊字。
+-  const plate = url && inscription(src);
+   if (plate) {
+     return <span style={{ display: 'block', position: 'relative', marginBottom: 14 }}>
+-      <img className="plate" src={url} alt={plate.alt} style={{ marginBottom: 0 }} />
++      {image}
+       <svg viewBox="0 0 1080 720" aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }}>
+         {plate.ink}
+       </svg>
+     </span>;
+   }
+-  return url ? <img className="plate" src={url} alt="" /> : <div className="plate wait" aria-hidden="true" />;
++  return image;
+ }
+
+ function inscription(src: string) {
+diff --git a/src/ui/TownMap.tsx b/src/ui/TownMap.tsx
+index bf13d024..76225148 100644
+--- a/src/ui/TownMap.tsx
++++ b/src/ui/TownMap.tsx
+@@ -1,7 +1,7 @@
+ import { FieldBook, finds } from '../../assets/map/atlas/FieldBook.tsx';
+ import '../../assets/map/atlas/field.css';
+ /** 城鎮地圖：右上角的羊皮紙小圖，點開看全鎮（docs/small-map.md）。只畫走過的地方 */
+-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
++import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+ import type { Zone } from '../content/schema.ts';
+ import { landmarks, spotOn, trace, SIGHT, type Landmark } from '../engine/chart.ts';
+ import { groundAt, tileAt, TILE, type Ground } from '../engine/map.ts';
+@@ -14,7 +14,7 @@ const WASH: Record<Ground, string> = { grass: '#e6d8a8', dirt: '#cfae78', cobble
+ const DOT = { main: '#8f2d1b', taken: '#2f5d7c', open: '#2f5d7c' } as const, SIGN = { main: '！', taken: '！', open: '？' } as const;
+
+ /** 把整張圖畫成墨線羊皮紙，再依足跡擦出看得見的部分。k 是一格幾個像素 */
+-function draw(zone: Zone, points: Points, k: number, sight: number): HTMLCanvasElement {
++function ink(zone: Zone, k: number): HTMLCanvasElement {
+   const W = zone.rows[0]!.length, H = zone.rows.length, el = document.createElement('canvas');
+   el.width = W * k; el.height = H * k;
+   const g = el.getContext('2d')!, line = Math.max(1, k * 0.09);
+@@ -44,18 +44,38 @@ function draw(zone: Zone, points: Points, k: number, sight: number): HTMLCanvasE
+     path([[x + 0.02, eave], [x + Math.min(0.7, w * 0.25), y + 0.12], [x + w - Math.min(0.7, w * 0.25), y + 0.12], [x + w - 0.02, eave]], '#b5653f');
+     if (o.door) { g.fillStyle = INK; g.fillRect((o.door.at[0] + 0.3) * k, (y + h - 0.55) * k, 0.4 * k, 0.5 * k); }
+   }
+-  // 沒走過的地方留白，邊緣像墨還沒長到
+-  const veil = document.createElement('canvas'); veil.width = el.width; veil.height = el.height;
+-  const v = veil.getContext('2d')!;
+-  const reach = SIGHT * k * (1 + sight);
+-  for (const [c, r] of points) {
+-    const x = (c + 0.5) * k, y = (r + 0.5) * k, s = v.createRadialGradient(x, y, reach * 0.72, x, y, reach * 1.15);
+-    s.addColorStop(0, '#000'); s.addColorStop(1, '#0000'); v.fillStyle = s; v.fillRect(0, 0, veil.width, veil.height);
+-  }
+-  g.globalCompositeOperation = 'destination-in'; g.drawImage(veil, 0, 0);
+   return el;
+ }
+
++/** 大圖只畫一次，直接在底圖上遮罩。小圖保留底圖和走過的足跡，沿路補畫。 */
++function chart(base: HTMLCanvasElement, k: number, sight: number, mini = false) {
++  const layer = () => {
++    const el = document.createElement('canvas');
++    el.width = base.width; el.height = base.height;
++    return el;
++  };
++  const sheet = mini ? layer() : base, veil = layer();
++  const g = sheet.getContext('2d')!, v = veil.getContext('2d')!;
++  const reach = SIGHT * k * (1 + sight), radius = Math.ceil(reach * 1.15) + 1;
++  let previous: Points = [];
++  function update(points: Points) {
++    // 讀另一個存檔、退回先前的進度時，不能看見舊的足跡。
++    const append = previous.length <= points.length && previous.every(([c, r], i) => points[i]![0] === c && points[i]![1] === r);
++    if (!append) v.clearRect(0, 0, veil.width, veil.height);
++    for (let i = append ? previous.length : 0; i < points.length; i++) {
++      const [c, r] = points[i]!;
++      const x = (c + 0.5) * k, y = (r + 0.5) * k, s = v.createRadialGradient(x, y, reach * 0.72, x, y, reach * 1.15);
++      s.addColorStop(0, '#000'); s.addColorStop(1, '#0000'); v.fillStyle = s;
++      v.fillRect(x - radius, y - radius, radius * 2, radius * 2);
++    }
++    previous = points;
++    if (mini) { g.globalCompositeOperation = 'copy'; g.drawImage(base, 0, 0); }
++    g.globalCompositeOperation = 'destination-in'; g.drawImage(veil, 0, 0);
++    return sheet;
++  }
++  return { sheet, update };
++}
++
+ /** 地圖換了物件或走到新地方時才重畫 */
+ const signOf = (zone: Zone, points: Points) => `${zone.id}/${points.length}/${zone.objects.map((o) => o.id).join()}`;
+
+@@ -63,7 +83,11 @@ const VIEW = 92, STEP = 8;
+ export function MiniMap({ zone, points, pins, onTrace, onOpen }: { zone: Zone; points: Points; pins: readonly Pin[]; /** 走到新的地方 */ onTrace: (points: [number, number][]) => void; onOpen: () => void }) {
+   const box = useRef<HTMLCanvasElement>(null), at = useRef<[number, number] | null>(null);
+   const { sight } = boots;
+-  const sheet = useMemo(() => draw(zone, points, STEP * 2, sight), [signOf(zone, points), sight]);
++  // 足跡變動只更新迷霧；房子位置、外形或門口改變才重畫地形。
++  const buildings = zone.objects.filter((o) => o.kind === 'building').map((o) => [o.at, o.size, o.door?.at]);
++  const base = useMemo(() => ink(zone, STEP * 2), [zone.id, zone.rows, JSON.stringify(buildings)]);
++  const { sheet, update } = useMemo(() => chart(base, STEP * 2, sight, true), [base, sight]);
++  useLayoutEffect(() => { update(points); }, [update, points]);
+   const paint = () => {
+     const g = box.current?.getContext('2d'), k = STEP * 2, size = VIEW * 2;
+     if (!g || !at.current) return;
+@@ -86,7 +110,7 @@ export function MiniMap({ zone, points, pins, onTrace, onOpen }: { zone: Zone; p
+     live.current.paint();
+   }), []);
+   useEffect(() => { at.current = null; }, [zone.id]);
+-  useEffect(paint, [sheet, JSON.stringify(pins)]);
++  useEffect(paint, [sheet, points, JSON.stringify(pins)]);
+   return <button type="button" className="mini" onClick={onOpen} aria-label={`打開${zone.name}的地圖`}><canvas ref={box} width={VIEW * 2} height={VIEW * 2} /><span>{zone.name}</span></button>;
+ }
+
+@@ -100,10 +124,10 @@ export function TownMap({ head, zone, points, pins, here, onGo }: { /** 面板
+   const goals = pins.flatMap((pin) => { const p = !pin.shy && spotOn(zone, pin.id); return p && (pin.kind !== 'open' || marks.some((m) => Math.hypot(m.c - p[0], m.r - p[1]) < 3)) ? [{ pin, p }] : []; });
+   useEffect(() => {
+     if (book) return;
+-    const el = draw(zone, points, 40, sight), host = box.current!; el.setAttribute('aria-hidden', 'true');
++    const el = chart(ink(zone, 40), 40, sight).update(points), host = box.current!; el.setAttribute('aria-hidden', 'true');
+     host.prepend(el);
+     return () => el.remove();
+-  }, [book, sight]);
++  }, [book, sight, signOf(zone, points)]);
+   const place = ([c, r]: readonly [number, number]) => ({ left: `${(c / W) * 100}%`, top: `${(r / H) * 100}%` });
+   /** 邊緣的字往內收，不被裁掉 */
+   const tucked = (at: readonly [number, number]) => { const { left, top } = place(at); return { left: `clamp(20px, ${left}, calc(100% - 20px))`, top: `clamp(11px, ${top}, calc(100% - 11px))` }; };
+diff --git a/src/ui/ahead.ts b/src/ui/ahead.ts
+index 289b497a..3968a397 100644
+--- a/src/ui/ahead.ts
++++ b/src/ui/ahead.ts
+@@ -1,5 +1,5 @@
+ import { mayWarm } from '../../assets/gentle/scenes.ts';
+-/** 網站版：走進一個地區以後，在背景先抓那一區的頭像與插圖，對話時不必等。網路慢、省流量或切到別的分頁時就停下 */
++import { arrivalImages } from '../../assets/runtime/arrival.ts';
+ import { canWarm } from '../../assets/runtime/media.ts';
+
+ type List = Record<string, string[]>;
+@@ -8,12 +8,25 @@ export const aheadFrom = (f: () => Promise<List>): void => { load = f; list = nu
+
+ const seen = new Set<string>();
+ let turn = 0;
+-const one = (src: string): Promise<void> => new Promise((done) => { const img = new Image(); img.onload = img.onerror = () => done(); img.fetchPriority = 'low'; img.src = src; });
++const one = (src: string): Promise<void> => new Promise((done) => {
++  const img = new Image();
++  img.onload = () => { seen.add(src); done(); };
++  img.onerror = () => done();
++  img.decoding = 'async';
++  img.fetchPriority = 'low';
++  img.src = src;
++});
+
+-/** 同時抓兩張；走到別的地區就改抓新的那一區 */
++/** 進場先讓路給地圖與操作。一次一張，換區或切到背景就不再排下一張。 */
+ export async function aheadOf(zone: string): Promise<void> {
+-  if (!load) return;
+-  const mine = ++turn, todo = (await (list ??= load()).catch(() => { list = null; return {} as List; }))[zone]?.filter((s) => !seen.has(s)) ?? [];
+-  const next = async (): Promise<void> => { for (let s = todo.shift(); s && mine === turn && canWarm(); s = todo.shift()) { if (mayWarm(s)) { await one(s); seen.add(s); } } };
+-  await Promise.all([next(), next()]);
++  const mine = ++turn;
++  if (!load || !canWarm()) return;
++  await new Promise(resolve => setTimeout(resolve, 350));
++  if (mine !== turn || !canWarm()) return;
++  const files = (await (list ??= load()).catch(() => { list = null; return {} as List; }))[zone];
++  if (!files) return;
++  for (const src of arrivalImages(files)) {
++    if (mine !== turn || !canWarm()) return;
++    if (!seen.has(src) && mayWarm(src)) await one(src);
++  }
+ }
+diff --git a/src/ui/usePlay.ts b/src/ui/usePlay.ts
+index 9cc982c5..ef0f1499 100644
+--- a/src/ui/usePlay.ts
++++ b/src/ui/usePlay.ts
+@@ -1,8 +1,8 @@
+ /** 一本打開的書怎麼接起來：存檔、提示、走路、進出地區、故事、戰鬥、面板。先接的不必知道後接的；畫面在 App.tsx */
+ import { storyTerm } from '../../assets/map/daylight/calendar.ts';
+ import { sun } from '../../assets/map/daylight/sun.ts';
+-import { zones } from './content.ts';
+-import { useLayoutEffect, useState } from 'react';
++import { folkFiles, quests, scripts, traceFiles, zones } from './content.ts';
++import { useLayoutEffect, useMemo, useState } from 'react';
+ import type { Backend } from '../save/book.ts';
+ import { aimsOf } from './aims.ts';
+ import { coverOf } from './cover.ts';
+@@ -23,7 +23,8 @@ export function usePlay(given: Backend | undefined) {
+   const [overlay, show] = useState<Overlay | null>(null);
+   const notice = useNotice(), { tell, ready } = notice;
+   const walk = useWalk({ book, tell }), { world, stage, zone, at, road } = walk;
+-  const aims = save ? aimsOf(save, zone) : null;
++  // 走路時靠近物件、顯示提示不會改變任務。分包內容是原陣列追加，不能只比陣列本身。
++  const aims = useMemo(() => save ? aimsOf(save, zone) : null, [save, zone, quests.length, scripts.length, folkFiles.length, traceFiles.length]);
+   const term = save ? storyTerm(zones, save.progress, aims?.mainStop) : undefined;
+   useLayoutEffect(() => {
+     sun.term = term;
+diff --git a/src/ui/useWalk.ts b/src/ui/useWalk.ts
+index 28fa5483..b5b5e6d5 100644
+--- a/src/ui/useWalk.ts
++++ b/src/ui/useWalk.ts
+@@ -1,7 +1,7 @@
+ /** 走在世界裡：把 Phaser 開起來，記住人在哪裡、腳邊有什麼。進出地區在 useTravel.ts */
+ import { useEffect, useRef, useState, type RefObject } from 'react';
+ import { type Encounter, RoadWatch } from '../../assets/battle/encounters/road.ts';
+-import { watchMedia } from '../../assets/runtime/monitor.ts';
++import { watchFrames, watchMedia } from '../../assets/runtime/monitor.ts';
+ import type { Zone } from '../content/schema.ts';
+ import type { Book } from '../save/book.ts';
+ import { sound } from './audio.ts';
+@@ -21,6 +21,25 @@ export const TOWNS: PlaceMark[] = [...places, ...realm().stations.map((s) => ({
+
+ export type Where = 'title' | 'kingdom' | 'zone';
+
++/** 座標和幀率只更新抬頭顯示。收起地圖時仍記住最新位置，讓手札與回顧拿到正確方向。 */
++function instruments() {
++  let value: { travel: Travel | null; fps: number } = { travel: null, fps: 0 };
++  const listeners = new Set<() => void>();
++  const update = (travel: Travel | null, fps: number) => {
++    const last = value.travel;
++    if (last?.at[0] === travel?.at[0] && last?.at[1] === travel?.at[1] && last?.terrain === travel?.terrain &&
++        last?.lon === travel?.lon && last?.lat === travel?.lat && value.fps === fps) return;
++    value = { travel, fps };
++    listeners.forEach((fn) => fn());
++  };
++  return {
++    read: () => value,
++    subscribe(fn: () => void) { listeners.add(fn); return () => { listeners.delete(fn); }; },
++    travel: (t: Travel) => update(t, value.fps),
++    fps: (f: number) => update(value.travel, Math.round(f)),
++  };
++}
++
+ export function useWalk({ book, tell }: { book: RefObject<Book | null>; tell: (text: string) => void }) {
+   const stage = useRef<HTMLDivElement>(null);
+   const [world, setWorld] = useState<World | null>(null);
+@@ -31,8 +50,7 @@ export function useWalk({ book, tell }: { book: RefObject<Book | null>; tell: (t
+   const [guiding, setGuiding] = useState(false);
+   const [near, setNear] = useState<Near | null>(null);
+   const [place, setPlace] = useState<PlaceMark | null>(null);
+-  const [travel, setTravel] = useState<Travel | null>(null);
+-  const [fps, setFps] = useState(0);
++  const [meter] = useState(instruments);
+   /** 腳邊的路邊故事 */
+   const [beside, setBeside] = useState<SpotMark | null>(null);
+   const [wayside, setWayside] = useState<string | null>(null);
+@@ -46,10 +64,9 @@ export function useWalk({ book, tell }: { book: RefObject<Book | null>; tell: (t
+   spot.current = where;
+   const inside = useRef(zone);
+   inside.current = zone;
+-  useEffect(() => watchMedia(fps), [fps]);
+
+   const step = (t: Travel) => {
+-    setTravel(t); at.current = t.at;
++    at.current = t.at; meter.travel(t);
+     if (spot.current === 'kingdom' && !hold.on && !document.hidden && book.current?.save.settings.encounters && !attire.resting) {
+       const encounter = road.current?.advance(t.at, realm().ground(...t.at), stops.current, book.current.save, foes, performance.now());
+       // 只在路旁冒出按鈕，不打斷走路；不理牠，再走一小段就不見了
+@@ -63,20 +80,25 @@ export function useWalk({ book, tell }: { book: RefObject<Book | null>; tell: (t
+   useEffect(() => {
+     let alive = true;
+     World.boot(stage.current!).then((w) => { if (alive) setWorld(w); }, (e: unknown) => { console.error('世界啟動失敗', e); setFailed(true); });
++    const stopFrames = watchFrames();
++    let stopStats = watchMedia(0);
+     const off = [
+       on('guiding', setGuiding), on('near', setNear), on('place', setPlace), on('spot', setBeside), on('mark', setWayside),
+       on('lost', () => { void book.current?.flush(); setLost(true); }),
+-      on('fps', (f) => setFps(Math.round(f))),
++      on('fps', (f) => {
++        if (meter.read().fps === Math.round(f)) return;
++        meter.fps(f); stopStats?.(); stopStats = watchMedia(meter.read().fps);
++      }),
+       on('step', (g) => sound.play(`step-${g}`)), on('toll', (v) => sound.play('bell', 0, v)),
+       on('hint', (text) => tell(text)),
+       on('blocked', (g) => tell(WALLED[g] ?? WALLED['^']!)),
+       on('travel', step),
+     ];
+-    return () => { alive = false; off.forEach((f) => f()); };
++    return () => { alive = false; stopFrames?.(); stopStats?.(); off.forEach((f) => f()); };
+   }, []);
+
+   return {
+-    stage, world, failed, lost, where, setWhere, zone, setZone, guiding, near, place, setPlace, travel, fps, beside, wayside, shadow,
++    stage, world, failed, lost, where, setWhere, zone, setZone, guiding, near, place, setPlace, meter, get travel() { return meter.read().travel; }, get fps() { return meter.read().fps; }, beside, wayside, shadow,
+     at, walked, road, stops, spot, inside,
+     /** 換到大地圖：手邊的東西都先放下 */
+     clear: () => { setNear(null); setBeside(null); setWayside(null); setShadow(null); setPlace(null); },
+diff --git a/src/ui/world/country.ts b/src/ui/world/country.ts
+index 09255be4..70bd868d 100644
+--- a/src/ui/world/country.ts
++++ b/src/ui/world/country.ts
+@@ -3,6 +3,7 @@ import { TownPaths } from '../../../assets/map/footpaths/paths.ts';
+ import { prepareTerrace, takeTerrace, terrace } from '../../../assets/map/watch050/terrace.ts';
+ import { sheet as watchSheet } from '../../../assets/map/watch050/layout.ts';
+ import { atGate } from '../../../assets/map/living049/gate.ts';
++import { EdgeWork, fixedCanvas } from '../../../assets/map/kingdom048/edge.ts';
+ import { MapTextures } from '../../../assets/map/kingdom048/residency.ts';
+ import { PlantLayout } from '../../../assets/maps/turns/planting.ts';
+ import { lowPlant, obscures, storySite } from '../../../assets/maps/turns/roadside.ts';
+@@ -102,6 +103,7 @@ export class Country {
+   private sight: Sight;
+   private ground: Ground;
+   private tiles = new Map<string, Image>();
++  private readonly edge = new EdgeWork();
+   private readonly layout = new PlantLayout();
+   private groves = new Map<string, Image[]>();
+   private span = 0;
+@@ -142,7 +144,7 @@ export class Country {
+     for (const {x,y,angle,span} of this.ground.crossings) {
+       const deck = this.ground.bridge(x,angle);
+       if (!scene.textures.exists(deck.key)) {
+-        scene.textures.addCanvas(deck.key, deck.paint!());
++        fixedCanvas(scene.textures, deck.key, deck.paint!());
+         this.own(deck.key);
+       }
+       scene.add.image(x,y,deck.key).setOrigin(.5,deck.foot).setRotation(deck.angle).setScale(deck.scale * span / deck.length,deck.scale).setDepth(-7);
+@@ -238,13 +240,13 @@ export class Country {
+     for (let j = Math.floor((y - h / 2 - pad) / TILE); j <= Math.floor((y + h / 2 + pad) / TILE); j++) for (let i = Math.floor((x - w / 2 - pad) / TILE); i <= Math.floor((x + w / 2 + pad) / TILE); i++) out.push([`${i}/${j}`, Math.hypot((i + 0.5) * TILE - x, (j + 0.5) * TILE - y)]);
+     return out.sort((a, b) => a[1] - b[1]).map(([k]) => k);
+   }
+-  private lay(key: string): void {
++  private lay = (key: string): void => {
+     const [i, j] = key.split('/').map(Number) as [number, number], id = `soil-${key}`, { scene } = this;
+-    if (!scene.textures.exists(id)) scene.textures.addCanvas(id, this.relief.project(this.ground.tile(i, j), i, j));
++    if (!scene.textures.exists(id)) fixedCanvas(scene.textures, id, this.relief.project(this.ground.tile(i, j), i, j));
+     const img = scene.add.image(i * TILE + TILE / 2, j * TILE + TILE / 2, id).setDepth(-10);
+     this.tiles.set(key, img);
+-  }
+-  private plant(key: string): void {
++  };
++  private plant = (key: string): void => {
+     const [i, j] = key.split('/').map(Number) as [number, number], { scene } = this;
+     const growth = this.layout.get(key, () => {
+       const nearby = this.fixtures.filter(f => Math.abs(f.x-(i+.5)*TILE) < TILE/2 + 540 && Math.abs(f.y-(j+.5)*TILE) < TILE/2 + 330);
+@@ -265,7 +267,7 @@ export class Country {
+     // 樹根的影子貼在地上
+     for (const t of [...growth]) if (t.depth >= 0) growth.push(footShade(scene, t.displayWidth * 0.8).setPosition(t.x, t.y - 2).setDepth(-5).setAlpha(0.8));
+     this.groves.set(key, growth);
+-  }
++  };
+   private drop(key: string): void {
+     const t = this.tiles.get(key); if (!t) return;
+     t.destroy(); this.tiles.delete(key);
+@@ -282,8 +284,12 @@ export class Country {
+       trees.forEach(g => g.destroy()); this.groves.delete(key);
+     }
+     for (const k of this.want(x, y, w, h, 80)) if (!this.tiles.has(k)) this.lay(k);
+-    const soon = this.want(x, y, w, h, 330).find((k) => !this.tiles.has(k)), keep = new Set(this.want(x, y, w, h, 800));
+-    if (soon) this.lay(soon);
++    // 每次查視野時，地磚和一整排樹可能同時要補。保留必畫範圍，外圍改分幀準備。
++    this.edge.plan(
++      canopy(box, this.span, TILE, 96).filter(k => !this.groves.has(k)),
++      this.want(x, y, w, h, 330).filter(k => !this.tiles.has(k)),
++    );
++    const keep = new Set(this.want(x, y, w, h, 800));
+     for (const k of [...this.tiles.keys()]) if (!keep.has(k)) this.drop(k);
+     for (const f of this.fixtures) {
+       const close = nearby(box, f, this.wanted.has(f));
+@@ -349,7 +355,7 @@ export class Country {
+         const img = gate?.image ?? ((gate && await gate.pending) || await loadImage(f.url));
+         if (this.gone || !this.wanted.has(f)) return;
+         if (!scene.textures.exists(id)) {
+-          if (f.tall === null) scene.textures.addCanvas(id, boardOf(img));
++          if (f.tall === null) fixedCanvas(scene.textures, id, boardOf(img));
+           else scene.textures.addImage(id, img);
+           this.own(id, true);
+         }
+@@ -380,6 +386,7 @@ export class Country {
+   }
+   /** 樹梢隨風輕擺；遮擋只淡化在人物輪廓內 */
+   update(time: number, party: Party): void {
++    this.edge.step(this.plant, this.lay);
+     const cam = this.scene.cameras.main, view = cam.worldView;
+     for (const [f, item] of this.built) {
+       const { img, name } = item;
+@@ -406,5 +413,5 @@ export class Country {
+     for (const { img } of this.built.values()) this.sight.check(img);
+     this.sight.paint();
+   }
+-  destroy(): void { this.gone = true; this.layout.clear(); this.groves.clear(); this.wanted.clear(); for (const k of [...this.tiles.keys()]) this.drop(k); this.built.clear(); this.local.clear(); }
++  destroy(): void { this.gone = true; this.edge.plan([], []); this.layout.clear(); this.groves.clear(); this.wanted.clear(); for (const k of [...this.tiles.keys()]) this.drop(k); this.built.clear(); this.local.clear(); }
+ }

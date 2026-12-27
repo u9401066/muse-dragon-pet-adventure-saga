@@ -3,6 +3,8 @@ import { TownPaths } from '../../../assets/map/footpaths/paths.ts';
 import { prepareTerrace, takeTerrace, terrace } from '../../../assets/map/watch050/terrace.ts';
 import { sheet as watchSheet } from '../../../assets/map/watch050/layout.ts';
 import { atGate } from '../../../assets/map/living049/gate.ts';
+import { TileDraft, groundKeys } from '../../../assets/map/kingdom048/draft.ts';
+import { EdgeWork, fixedCanvas } from '../../../assets/map/kingdom048/edge.ts';
 import { MapTextures } from '../../../assets/map/kingdom048/residency.ts';
 import { PlantLayout } from '../../../assets/maps/turns/planting.ts';
 import { lowPlant, obscures, storySite } from '../../../assets/maps/turns/roadside.ts';
@@ -102,6 +104,8 @@ export class Country {
   private sight: Sight;
   private ground: Ground;
   private tiles = new Map<string, Image>();
+  private readonly edge = new EdgeWork();
+  private readonly draft = new TileDraft(key => this.lay(key));
   private readonly layout = new PlantLayout();
   private groves = new Map<string, Image[]>();
   private span = 0;
@@ -142,7 +146,7 @@ export class Country {
     for (const {x,y,angle,span} of this.ground.crossings) {
       const deck = this.ground.bridge(x,angle);
       if (!scene.textures.exists(deck.key)) {
-        scene.textures.addCanvas(deck.key, deck.paint!());
+        fixedCanvas(scene.textures, deck.key, deck.paint!());
         this.own(deck.key);
       }
       scene.add.image(x,y,deck.key).setOrigin(.5,deck.foot).setRotation(deck.angle).setScale(deck.scale * span / deck.length,deck.scale).setDepth(-7);
@@ -233,18 +237,19 @@ export class Country {
     }
     return frame;
   }
-  private want(x: number, y: number, w: number, h: number, pad: number): string[] {
-    const out: [string, number][] = [];
-    for (let j = Math.floor((y - h / 2 - pad) / TILE); j <= Math.floor((y + h / 2 + pad) / TILE); j++) for (let i = Math.floor((x - w / 2 - pad) / TILE); i <= Math.floor((x + w / 2 + pad) / TILE); i++) out.push([`${i}/${j}`, Math.hypot((i + 0.5) * TILE - x, (j + 0.5) * TILE - y)]);
-    return out.sort((a, b) => a[1] - b[1]).map(([k]) => k);
-  }
-  private lay(key: string): void {
+  private *lay(key: string): Generator<void, void> {
     const [i, j] = key.split('/').map(Number) as [number, number], id = `soil-${key}`, { scene } = this;
-    if (!scene.textures.exists(id)) scene.textures.addCanvas(id, this.relief.project(this.ground.tile(i, j), i, j));
+    if (!scene.textures.exists(id)) {
+      const soil = yield* this.ground.layers(i, j);
+      yield;
+      const projected = this.relief.project(soil, i, j);
+      yield;
+      fixedCanvas(scene.textures, id, projected);
+    }
     const img = scene.add.image(i * TILE + TILE / 2, j * TILE + TILE / 2, id).setDepth(-10);
     this.tiles.set(key, img);
   }
-  private plant(key: string): void {
+  private plant = (key: string): void => {
     const [i, j] = key.split('/').map(Number) as [number, number], { scene } = this;
     const growth = this.layout.get(key, () => {
       const nearby = this.fixtures.filter(f => Math.abs(f.x-(i+.5)*TILE) < TILE/2 + 540 && Math.abs(f.y-(j+.5)*TILE) < TILE/2 + 330);
@@ -265,7 +270,7 @@ export class Country {
     // 樹根的影子貼在地上
     for (const t of [...growth]) if (t.depth >= 0) growth.push(footShade(scene, t.displayWidth * 0.8).setPosition(t.x, t.y - 2).setDepth(-5).setAlpha(0.8));
     this.groves.set(key, growth);
-  }
+  };
   private drop(key: string): void {
     const t = this.tiles.get(key); if (!t) return;
     t.destroy(); this.tiles.delete(key);
@@ -281,9 +286,13 @@ export class Country {
     for (const [key, trees] of this.groves) if (!roots.has(key)) {
       trees.forEach(g => g.destroy()); this.groves.delete(key);
     }
-    for (const k of this.want(x, y, w, h, 80)) if (!this.tiles.has(k)) this.lay(k);
-    const soon = this.want(x, y, w, h, 330).find((k) => !this.tiles.has(k)), keep = new Set(this.want(x, y, w, h, 800));
-    if (soon) this.lay(soon);
+    for (const k of groundKeys(x, y, w, h, 80, TILE)) if (!this.tiles.has(k)) this.draft.finish(k);
+    // 每次查視野時，地磚和一整排樹可能同時要補。保留必畫範圍，外圍改分幀準備。
+    this.edge.plan(
+      canopy(box, this.span, TILE, 96).filter(k => !this.groves.has(k)),
+      this.draft.keep(groundKeys(x, y, w, h, 330, TILE).filter(k => !this.tiles.has(k))),
+    );
+    const keep = new Set(groundKeys(x, y, w, h, 800, TILE));
     for (const k of [...this.tiles.keys()]) if (!keep.has(k)) this.drop(k);
     for (const f of this.fixtures) {
       const close = nearby(box, f, this.wanted.has(f));
@@ -349,7 +358,7 @@ export class Country {
         const img = gate?.image ?? ((gate && await gate.pending) || await loadImage(f.url));
         if (this.gone || !this.wanted.has(f)) return;
         if (!scene.textures.exists(id)) {
-          if (f.tall === null) scene.textures.addCanvas(id, boardOf(img));
+          if (f.tall === null) fixedCanvas(scene.textures, id, boardOf(img));
           else scene.textures.addImage(id, img);
           this.own(id, true);
         }
@@ -380,6 +389,7 @@ export class Country {
   }
   /** 樹梢隨風輕擺；遮擋只淡化在人物輪廓內 */
   update(time: number, party: Party): void {
+    if (!this.draft.resume()) this.edge.step(this.plant, this.draft.start);
     const cam = this.scene.cameras.main, view = cam.worldView;
     for (const [f, item] of this.built) {
       const { img, name } = item;
@@ -406,5 +416,5 @@ export class Country {
     for (const { img } of this.built.values()) this.sight.check(img);
     this.sight.paint();
   }
-  destroy(): void { this.gone = true; this.layout.clear(); this.groves.clear(); this.wanted.clear(); for (const k of [...this.tiles.keys()]) this.drop(k); this.built.clear(); this.local.clear(); }
+  destroy(): void { this.gone = true; this.edge.plan([], []); this.draft.keep([]); this.layout.clear(); this.groves.clear(); this.wanted.clear(); for (const k of [...this.tiles.keys()]) this.drop(k); this.built.clear(); this.local.clear(); }
 }

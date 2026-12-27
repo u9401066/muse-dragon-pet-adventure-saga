@@ -5,6 +5,16 @@ import { BRIEF, DEAD, hub, linger, press, push, REACH, RIM, SLOP, slide, tapped,
 
 const box = { w: 360, h: 574 };
 describe('浮動搖桿', () => {
+  test('直走手指偏三點仍然直走，明確推斜線照常轉向', () => {
+    const move = (dx: number, dy: number) => push(slide(press(1, [180, 300], 0), [180 + dx, 300 + dy]), box);
+    for (const y of [-35,35]) {
+      expect(move(3,y)).toEqual(move(0,y));
+      expect(move(-3,y).x).toBe(0);
+      expect(move(5,y).x).toBeGreaterThan(0);
+      expect(move(5,y).x).toBeLessThan(move(10,y).x);
+      expect(move(10,y)).toEqual(vector(10 / REACH, y / REACH));
+    }
+  });
   test('點一下不算推；拖遠了或按久了才算', () => {
     const g = press(1, [180, 300], 0), near = slide(g, [180 + SLOP, 300]), far = slide(g, [180 + SLOP + 1, 300]);
     expect([near.live, tapped(near, 100), push(near, box)]).toEqual([false, true, { x: 0, y: 0 }]);

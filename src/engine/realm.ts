@@ -21,6 +21,8 @@ export const paceOf = (ground: string): number => PACE[ground] ?? 0;
 export const HALF = { road: 0.82, trail: 0.5, river: 1.15, bank: 0.35 } as const;
 
 const { abs, floor, hypot, max, min, sin } = Math;
+// 地圖點多，先排除一定在半徑外的點，邊界仍由原本的歐氏距離判定。
+const within = (dx: number, dy: number, radius: number) => abs(dx) < radius && abs(dy) < radius && hypot(dx, dy) < radius;
 const clamp = (n: number, a = 0, b = 1) => min(b, max(a, n));
 const smooth = (n: number) => { const t = clamp(n); return t * t * (3 - 2 * t); };
 /** 固定的雜訊：同一個地方永遠得到同一個數 */
@@ -72,9 +74,16 @@ export class Lines {
   /** reach 內最近的一點；太遠回傳 null */
   near(x: number, y: number, reach: number): Hit | null {
     const C = Lines.CELL; let best: Seg | null = null, d = reach, px = 0, py = 0;
-    for (let c = floor((x - reach) / C); c <= floor((x + reach) / C); c++) for (let r = floor((y - reach) / C); r <= floor((y + reach) / C); r++) for (const s of this.cells.get(c * 4096 + r) ?? []) {
-      const dx = s.b[0] - s.a[0], dy = s.b[1] - s.a[1], t = clamp(((x - s.a[0]) * dx + (y - s.a[1]) * dy) / (dx * dx + dy * dy || 1)), qx = s.a[0] + dx * t, qy = s.a[1] + dy * t, e = hypot(x - qx, y - qy);
-      if (e < d) { d = e; best = s; px = qx; py = qy; }
+    for (let c = floor((x - reach) / C); c <= floor((x + reach) / C); c++) for (let r = floor((y - reach) / C); r <= floor((y + reach) / C); r++) {
+      const segments = this.cells.get(c * 4096 + r);
+      if (!segments) continue;
+      for (const s of segments) {
+        const dx = s.b[0] - s.a[0], dy = s.b[1] - s.a[1], t = clamp(((x - s.a[0]) * dx + (y - s.a[1]) * dy) / (dx * dx + dy * dy || 1)), qx = s.a[0] + dx * t, qy = s.a[1] + dy * t;
+        // 圓必在同半徑的方框內，框內才算精確距離。保留掃描順序和等距時的原線段。
+        if (abs(x - qx) >= d || abs(y - qy) >= d) continue;
+        const e = hypot(x - qx, y - qy);
+        if (e < d) { d = e; best = s; px = qx; py = qy; }
+      }
     }
     return best && { d, at: [px, py], angle: Math.atan2(best.b[1] - best.a[1], best.b[0] - best.a[0]), line: best.line };
   }
@@ -250,13 +259,14 @@ export class Realm {
   ground(x: number, y: number): string {
     if (this.fade(x, y) >= 0.55) return '?';
     if (!this.land.has(x, y)) {
-      if (this.stops.some((s) => hypot(s.at[0] - x, s.at[1] - y) < 9)) return 'b';
+      if (this.stops.some((s) => within(s.at[0] - x, s.at[1] - y, 9))) return 'b';
       const r = this.roads.near(x, y, 7); return r ? 'b' : '~';
     }
-    const v = this.verge(x, y, 5);
+    // 這裡只判斷是否小於 0.12 或大於 2.4，截到 2.5 仍能分辨所有邊界。
+    const v = this.verge(x, y, 2.5);
     if (v < 0.12) return '=';
     if (this.tarn.has(x, y) || this.rivers.near(x, y, HALF.river) || this.creek?.(x, y)) return '~';
-    if (this.stops.some((s) => hypot(s.at[0] - x, s.at[1] - y) < 5) || this.stations.some((s) => !s.isle && hypot(s.at[0] - x, s.at[1] - y) < 2.6)) return '=';
+    if (this.stops.some((s) => within(s.at[0] - x, s.at[1] - y, 5)) || this.stations.some((s) => !s.isle && within(s.at[0] - x, s.at[1] - y, 2.6))) return '=';
     if (v > 2.4 && (this.massif(x, y) > 0.5 || this.cliffs.near(x, y, 0.8))) return '^';
     return this.woods.has(x, y) ? 't' : '.';
   }

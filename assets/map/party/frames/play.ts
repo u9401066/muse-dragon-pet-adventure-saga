@@ -67,8 +67,9 @@ export function drawnFrames(textures: Phaser.Textures.TextureManager, key: strin
   const cell = ready(textures.get(key).getSourceImage() as CanvasImageSource);
   if (!cell) return null;
   const {sheet,w,h,left,top} = cell;
-  const tex = textures.addCanvas(name, sheet);
+  const tex = textures.create(name, sheet);
   if (!tex) return null;
+  tex.add('__BASE', 0, 0, 0, sheet.width, sheet.height);
   for (let i=0; i<count; i++)
     tex.add(i,0,i%columns*w,Math.floor(i/columns)*h,w,h)!.setTrim(size,size,left,top,w,h);
   return name;

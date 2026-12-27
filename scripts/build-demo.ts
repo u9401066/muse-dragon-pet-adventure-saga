@@ -10,6 +10,7 @@ import { basename, relative, resolve } from 'node:path';
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { packsOf } from './list-content.ts';
 import { artPacks } from './art-packs.ts';
+import { arrivalImages } from '../assets/runtime/arrival.ts';
 import { GAME } from '../src/ui/game.ts';
 
 process.chdir(resolve(import.meta.dir, '..')); // 從任何目錄執行都找得到字型與圖片
@@ -53,9 +54,10 @@ async function split(web = false) {
   const packs = Object.entries(packsOf()).map(([id, p]) => { const s = JSON.stringify(p); writeFileSync(`${dir}/packs/${id}.json`, s); return `${id} ${(Buffer.byteLength(s) / 1024).toFixed(0)} KB`; });
   if (web) {
     for (const f of home.keys()) cpSync(f, `${dir}/img/${relative('assets', f)}`);
-    // 走進一個地區以後，在背景先抓的圖：人物頭像在前，劇情插圖在後
+    // 只送出需要預備的幾張圖，對話仍可依劇本直接取得其他圖片。
     const ahead: Record<string, string[]> = {};
     for (const kind of ['face', 'scene']) for (const [name, files] of Object.entries(art)) { const zone = new RegExp(`^${kind}-(.+)-\\d+$`).exec(name)?.[1]; if (zone && zone !== 'common') (ahead[zone] ??= []).push(...files.map(webUrl)); }
+    for (const zone of Object.keys(ahead)) ahead[zone] = arrivalImages(ahead[zone]!);
     writeFileSync(`${dir}/packs/ahead.json`, JSON.stringify(ahead));
     writeFileSync(`${dir}/.nojekyll`, '');
   } else for (const [name, files] of Object.entries(art)) writeFileSync(`${dir}/packs/${name}.json`, JSON.stringify(Object.fromEntries(files.map((f) => [basename(f), readFileSync(f).toString('base64')]))));
