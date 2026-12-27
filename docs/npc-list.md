@@ -6675,3 +6675,86 @@
 - 外觀：`a weathered medieval courier of forty-eight, long tanned face, short grizzled hair, an old scar through one eyebrow, worn pale leather coat, large satchel across his chest, boots with uneven worn heels, holding a wooden ladle wrapped in cloth`
 ### 蕾雅 `ribbon-woman`
 就是綁布條的女人，三年級叫「小蘆」。〈蕾雅不想再叫小蘆〉以後，大家改叫她本來的名字。長相同「小蘆」那一節。
+
+## 國一支線的新人物：灰渡前七條
+
+### 歐森 `olsen`
+〈三張畫蓋回一間船屋〉。從東橋來的木匠，什麼都說得很肯定。六十一歲，男，1.74 公尺。
+
+- 臉與髮：方臉，灰白短髮往後梳，眉毛很濃，下巴總是抬著
+- 衣著：深褐色皮背心，袖子捲到手肘，腰上掛一把舊鎚子
+- 隨身物：鎚子、一截炭筆夾在耳朵上
+- 姿態與脾氣：嗓門大，手常常叉腰，說錯了會愣一下，再很大聲地承認
+- 關係：與嘉黛、培力同一輛推車來灰渡
+- 立繪：neutral、proud、surprised
+- 地圖：目前只在對話裡出現（地圖上由嘉黛代表）
+- 外觀：`a sturdy sixty-one-year-old male carpenter, square face, swept-back short grey hair, thick eyebrows, chin raised, dark brown leather vest over a cream shirt with rolled sleeves, old hammer on belt, charcoal stick behind ear, hands on hips`
+
+### 培力 `pelle`
+〈三張畫蓋回一間船屋〉。第一次出遠門做工的年輕木匠。二十四歲，男，1.79 公尺。
+
+- 臉與髮：長臉，薑褐色捲髮，容易臉紅
+- 衣著：太新的帆布工作服，褲腳短一截，口袋插著木尺
+- 隨身物：一把木尺，什麼都要量三遍
+- 姿態與脾氣：肩膀縮著，說話很小聲，常先道歉
+- 關係：嘉黛和歐森的後輩
+- 立繪：neutral、shy、smile
+- 地圖：目前只在對話裡出現
+- 外觀：`a lanky twenty-four-year-old male apprentice carpenter, long face, curly ginger-brown hair, blushing cheeks, stiff new canvas work clothes slightly too short at the ankles, wooden ruler held in both hands, hunched shoulders`
+
+### 歐利 `orly`
+〈渡口有自己的年分〉。從石磨鎮過來的抄寫員。二十二歲，男，1.72 公尺。地圖暫用 `apprentice` 的小人。
+
+- 臉與髮：瘦長臉，黑髮中分，梳得一絲不亂，耳朵容易紅
+- 衣著：灰藍色長外衣，釦子扣到最上面一顆，袖口套著乾淨的白布袖套
+- 隨身物：六枝一樣長的筆、一把尺
+- 姿態與脾氣：坐得很直，手指常在對齊東西，不習慣留空白
+- 關係：汀娜寫信請來的後輩
+- 立繪：neutral、worried、smile
+- 地圖：名冊人家 [7,3]
+- 外觀：`a thin twenty-two-year-old male scribe, narrow face, neatly center-parted black hair, reddish ears, grey-blue long coat buttoned to the collar, clean white sleeve covers, holding a wooden ruler, six identical pens in a row at his chest pocket`
+
+### 米米 `mimi`
+〈全鎮只有一個小孩〉。跟著阿公搬回灰渡的孩子。八歲，女，1.24 公尺。地圖暫用 `girl` 的小人。
+
+- 臉與髮：圓臉，淺褐色頭髮綁一條歪歪的辮子，缺一顆門牙
+- 衣著：大人舊外套改小的紅褐色外套，兩隻襪子顏色不一樣，有補丁
+- 隨身物：一截炭筆、一張摺了很多次的紙
+- 姿態與脾氣：抬頭直直看人，說話很認真，丟石頭時喊得最大聲
+- 關係：阿公皮恩
+- 立繪：neutral、sad、happy
+- 地圖：河邊石階 [10,27]
+- 外觀：`an eight-year-old girl, round face, crooked light-brown braid, one missing front tooth, rust-red coat cut down from an adult's, mismatched patched socks, holding a stub of charcoal and a folded paper, looking up earnestly`
+
+### 皮恩 `pien`
+〈全鎮只有一個小孩〉。米米的阿公，在灰渡長大。六十歲，男，1.70 公尺。地圖暫用 `elder` 的小人。
+
+- 臉與髮：晒黑的臉，眼角皺紋多，灰髮剪得很短，戴扁帽
+- 衣著：深綠毛線衣，手肘補過，舊工作褲
+- 隨身物：一隻補到一半的襪子、針線
+- 姿態與脾氣：眼睛看襪子，手隨時伸過去擋住米米，不抬頭也不會擋錯
+- 關係：孫女米米；約恩小時候的玩伴
+- 立繪：neutral、smile
+- 地圖：河邊石階 [11,27]
+- 外觀：`a tanned sixty-year-old man, deep smile lines, very short grey hair under a flat cap, dark green knitted sweater with patched elbows, darning a small sock with needle and thread, one arm half stretched out protectively`
+
+### 費格 `feig`
+〈不鎖門的鎮丟了一隻鍋〉小說頁〈二十六塊〉。前天才搬回木匠巷的老先生，一個人住，沒有說家裡沒有米。七十一歲，男，1.66 公尺。只在插圖出現，地圖上沒有人物。
+
+- 臉與髮：瘦長臉，顴骨高，白髮梳得很整齊，鬍子刮得很乾淨
+- 衣著：舊的灰藍長外套，扣子全部扣好，袖口磨破又縫過
+- 隨身物：一個空的茶壺
+- 姿態與脾氣：背挺得很直，先說「我不用」，說完才看對方的臉
+- 關係：赫姆請他幫忙洗鍋子
+- 立繪：不需要
+- 外觀：`a thin dignified old man of seventy-one, long face, high cheekbones, neatly combed white hair, clean-shaven, old grey-blue long coat with every button done up, mended frayed cuffs, very straight back, holding an empty teapot`
+
+### 諾比和媽媽 `nobi`
+〈渡口有自己的年分〉小說頁〈那十八格〉。去年十月在回灰渡的路上出生的男嬰，三個月大；媽媽二十七歲，女，1.61 公尺，沒有報名字。只在插圖出現。
+
+- 臉與髮：嬰兒圓臉，頭髮很少，嘴巴往下彎，正要哭；媽媽圓臉，深褐長髮編成一條粗辮子
+- 衣著：嬰兒包在米白厚布裡，只露出臉；媽媽穿杏黃色厚披肩、深褐長裙
+- 隨身物：媽媽手臂上掛一個旅行布包
+- 關係：正要坐東橋的車去看外婆
+- 立繪：不需要
+- 外觀：`a three-month-old baby boy with a round face and very little hair, mouth turning down about to cry, wrapped in thick cream cloth, held by his twenty-seven-year-old mother with a round face and one thick dark-brown braid, apricot wool shawl, dark brown long skirt, a cloth travel bag on her arm`

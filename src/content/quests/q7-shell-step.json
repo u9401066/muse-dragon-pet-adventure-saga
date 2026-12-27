@@ -18,8 +18,8 @@
     {"object": "burn7", "at": "e01", "objective": "帶著石匠的單子，回去找伯恩"}
   ],
   "adds": [
-    {"id": "burn7", "kind": "npc", "sprite": "man", "name": "伯恩", "at": [6, 23], "talk": ["我以前送信，馬停在哪一家門口，我閉著眼睛都知道。門階我認得，有的人我只記得他的門階。"]},
-    {"id": "shell-step", "kind": "clue", "sprite": "stone", "name": "有貝殼的門階", "at": [4, 23], "talk": ["門階中間凹下去一點，是人踩出來的。靠右邊的地方，有一個貝殼的印子，一條一條的紋路像打開的扇子。"]},
+    {"id": "burn7", "kind": "npc", "sprite": "man", "name": "伯恩", "at": [6, 22], "talk": ["我以前送信，馬停在哪一家門口，我閉著眼睛都知道。門階我認得，有的人我只記得他的門階。"]},
+    {"id": "shell-step", "kind": "clue", "sprite": "stone", "name": "有貝殼的門階", "at": [4, 22], "talk": ["門階中間凹下去一點，是人踩出來的。靠右邊的地方，有一個貝殼的印子，一條一條的紋路像打開的扇子。"]},
     {"id": "shell-sill", "kind": "clue", "sprite": "detail-window-pot", "name": "排著貝殼的窗臺", "at": [3, 21], "talk": ["窗臺上排著二十二個貝殼，從小排到大。最大的那一個旁邊，還空著一個位子。"]}
   ],
   "changes": [

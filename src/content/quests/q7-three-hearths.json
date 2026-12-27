@@ -1,0 +1,688 @@
+{
+  "questId": "q7-three-hearths",
+  "title": "河泥底下還有三座灶",
+  "curriculum": [
+    "社 歷Ba-IV-1",
+    "國 Ad-IV-1",
+    "自 Lb-IV-2"
+  ],
+  "grade": 7,
+  "thread": "daily",
+  "status": "published",
+  "zone": "greyford",
+  "giver": "莉絲",
+  "note": "新碼頭的第一根柱子洞，挖到一座灶。灶底下還有一座，再底下又有一座。",
+  "needs": [
+    "done:m7-before-daybreak"
+  ],
+  "cast": {
+    "liss": "莉絲",
+    "ribbon-woman": "小蘆",
+    "hemm": "赫姆",
+    "edd": "埃德"
+  },
+  "beats": [
+    {
+      "object": "sitter-liss",
+      "at": "a01",
+      "until": "b01",
+      "objective": "莉絲跪在河邊的一個洞旁邊，手上拿著掃床的小刷子。問她在掃什麼"
+    },
+    {
+      "object": "hearth-pit",
+      "at": "b01",
+      "until": "c01",
+      "objective": "洞壁上有一條一條不一樣顏色的泥。到洞口邊，把它畫下來"
+    },
+    {
+      "object": "roll-shelf",
+      "at": "c01",
+      "until": "d01",
+      "objective": "哪一條泥是哪一次大水？去名冊人家翻《渡口簿》"
+    },
+    {
+      "object": "hearth-pit",
+      "at": "d01",
+      "until": "e01",
+      "objective": "赫姆在洞底找到一枚銅幣，跟大家想的對不起來。回洞口看看"
+    },
+    {
+      "object": "reed-woman",
+      "at": "e01",
+      "until": "f01",
+      "objective": "小蘆拿走了一塊染成藍色的石頭。去旗桿那裡找她"
+    },
+    {
+      "object": "hearth-pit",
+      "at": "f01",
+      "objective": "洞要蓋起來了。大家在洞口等你"
+    }
+  ],
+  "adds": [
+    {
+      "id": "hearth-pit",
+      "kind": "clue",
+      "sprite": "stone",
+      "name": "柱子洞",
+      "at": [
+        22,
+        23
+      ],
+      "when": "before",
+      "talk": [
+        "洞口很寬，四邊斜斜的，像一個大碗。周圍圍著一圈繩子，繩子上掛著小鈴，誰靠太近就會響。"
+      ]
+    },
+    {
+      "id": "hearth-lid",
+      "kind": "clue",
+      "sprite": "detail-stable-planks",
+      "name": "蓋著木板的洞",
+      "at": [
+        22,
+        23
+      ],
+      "when": "after",
+      "talk": [
+        "厚厚的木板，中間挖了一個圓圓的洞，洞上釘著一根橫木，看得進去，鑽不進去。旁邊放著一個小鏡子，太陽好的時候，可以把光照到最底下。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "sitter-liss",
+      "talk": [
+        "「我每天去看一次，看木板有沒有給人搬開。我也沒有要做什麼，就是去看一看，蓋好了沒有。」"
+      ]
+    },
+    {
+      "object": "reed-woman",
+      "talk": [
+        "「媽媽的鍋子我找到半個，放在窗臺上種蔥。蔥長出來，底下那一截有一點藍藍的，好好吃。」"
+      ]
+    },
+    {
+      "object": "ed7",
+      "talk": [
+        "「柱子往旁邊移三步，船就要多轉半個彎。沒關係，我轉給你看，很漂亮。」"
+      ]
+    },
+    {
+      "object": "hearth-lid",
+      "ending": "words-on-lid",
+      "talk": [
+        "木板上寫著：「底下有三座灶。最上面是樺娜的。中間是阿芒的，她還有一個字，我們不知道。最下面那一家，我們還不認識。」",
+        "從洞口往下看，黑黑的，過一會兒眼睛習慣了，就看得見三塊石頭。"
+      ]
+    },
+    {
+      "object": "hearth-lid",
+      "ending": "plain-lid",
+      "talk": [
+        "木板上沒有字，只有一個圓圓的洞，邊邊給手磨得很光滑。第一次來的人都會問，這是做什麼的？旁邊的人就說，你趴下來看。",
+        "從洞口往下看，黑黑的，過一會兒眼睛習慣了，就看得見三塊石頭。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "科學園區底下的村子",
+    "kind": "place",
+    "text": "故事裡一層泥、一層灶，在臺灣真的挖得到。臺南有一個科學園區，蓋工廠以前先請考古的人來看，在附近找到好幾十處很久以前有人住過的地方，最早的大約五千年前，最晚的三百多年前。那一帶從前常常淹水，曾文溪和鹽水溪帶來的泥沙，把房子、爐火和垃圾坑蓋在底下，反而保護得很好。挖的人要一層一層慢慢來，連泥土的顏色都要記下來，因為東西一搬走，就不知道它原來跟誰在一起了。",
+    "sketch": [
+      "現在的地面",
+      "氾濫的泥沙",
+      "住過人的那一層",
+      "更早的那一層"
+    ],
+    "sources": [
+      "https://www.airitilibrary.com/Article/Detail/02570520-202209-202209300005-202209300005-75-98",
+      "https://www.thenewslens.com/article/165316"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "一月十七日早上，碼頭那邊沒有人在敲東西。埃德的新渡船要一個新碼頭，新碼頭要八根柱子，第一根的洞昨天才開始挖，今天就停了。你走過去，看見莉絲跪在洞口旁邊，手上拿著一把掃床用的小刷子。",
+      "en": "On the morning of January seventeenth, nobody is hammering at the quay. Edd needs eight posts for his new landing. They started the first hole only yesterday. Now it has stopped. Liss is on her knees beside it, with a small bed brush in her hand.",
+      "listen": "brush",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "liss",
+      "text": "你走那一邊。這一邊有人在煮飯。……我是說，有人煮過。",
+      "en": "Walk on that side, please. Someone is cooking here. I mean, someone was.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "tale",
+      "title": "挖不下去的洞",
+      "text": "昨天下午，赫姆和埃德挖到膝蓋那麼深，鏟子碰到一個硬的東西，叩的一聲。\n\n埃德以為是石頭。他換一個地方，又是叩的一聲，再換一個地方，還是叩。他蹲下去，用手把泥撥開，撥出一塊紅磚，旁邊還有一塊，一塊接一塊，圍成半個圈。圈子裡面的土是黑的，用手指一捏就碎，手指頭也變成黑的。\n\n「灶。」埃德說。他把鏟子靠在旁邊，看了好一會兒，又拿起來，「挖過去吧。柱子要立深一點才穩。」\n\n那時候莉絲剛好走過去。她本來是要去收床單的，手上抱著一堆還沒有乾的床單，她看了一眼，就把床單往埃德的頭上一放。\n\n「等一下。」她說。\n\n埃德從床單底下說：「等什麼？」\n\n「我不知道。」莉絲說，「你先等一下。」\n\n她回去拿了一把刷子，刷了半個鐘頭，把整座灶都刷出來了。那座灶做得很認真，磚頭和磚頭中間塗著泥，旁邊還有一塊平平的石頭，剛好放得下一雙膝蓋。莉絲跪上去試了一下，馬上又站起來，好像坐到了別人的椅子。\n\n「後來呢？」小龍問。\n\n「後來我就叫他們從旁邊挖。」莉絲說，「我說，繞過去，不要碰到。他們就從灶的旁邊往下挖，挖過一層黃黃的泥。又是叩的一聲。」\n\n小龍的眼睛張得好大。\n\n「又一座！」\n\n「又一座。」莉絲說，「再底下，又是一層泥。赫姆說這次一定到底了，我們就下去看。我還沒有說話，他自己把鏟子放下來了，放得好輕，好像底下有人在睡覺。」\n\n她用刷子指給你看。洞已經挖得很大，像一個淺淺的大碗，四邊都斜斜的，旁邊用木板撐著。這是赫姆的規矩。他在礦場做過工，他說洞要是比人的腰還深，四邊一定要削斜，要撐木板，要有兩個大人在上面看著，小孩子不可以下去，一隻腳也不可以。\n\n「赫姆下去的時候，我在上面數。」莉絲說，「數到一百，就叫他一次。他要回答，不回答，我就喊人。他說他只是在想事情，我說，想事情也要回答。」\n\n小龍馬上把已經放下去的那隻腳收回來了。",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "洞口圍著一圈繩子，繩子上掛著幾個小鈴。你和小龍趴在木板上，頭伸出去一點點往下看。底下很暗。等眼睛習慣了，你看見最下面有三塊石頭，圓圓的，黑黑的，靠在一起，中間空著一個手掌寬的地方。",
+      "en": "There is a rope around the hole, with little bells on it. You and the dragon lie on a board and look over the edge. It is dark down there. When your eyes get used to it, you see three round black stones close together at the bottom.",
+      "listen": "bells",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "三塊石頭，鍋子放上去剛剛好！我們昨天在路上就是這樣煮的！",
+      "en": "Three stones, and the pot sits on top! That is how we cooked on the road yesterday!",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "埃德拿著一根長長的木頭走過來，走到洞邊，看了看，又扛回去。他已經扛來扛去三次了。莉絲說，她知道船要快點造好，雪一融，對岸就有人在等。她又說，可是她今天晚上要是睡得著，她就不是莉絲。",
+      "en": "Edd comes with a long post on his shoulder. He looks into the hole and carries the post away again. It is the third time today. \"I know he needs his landing,\" says Liss. \"But how can I sleep if we break them?\"",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "liss",
+      "text": "你的字小，畫得也清楚。幫我記下來好不好？在大家決定以前，至少有一個人記過。",
+      "en": "You write small, and you draw well. Will you put it all down for me? Before they decide, someone should have it on paper.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "赫姆把洞的一邊削得又平又直，像切開的蛋糕。他用水瓢輕輕潑一點水，泥的顏色就跳出來了，灰的，黃的，黑的，一條一條，有的厚，有的薄。你趴在上面看，赫姆站在底下量，一邊量一邊喊給你記。",
+      "en": "Hemm has cut one side of the hole flat and straight, like a slice of cake. He throws a little water on it, and the colors come out. Gray, yellow, black. You lie on the board and write. Hemm stands below and calls out the numbers.",
+      "listen": "slice",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "passage",
+      "title": "洞壁上的泥",
+      "text": "（從上面往下記。一掌，是赫姆的手掌打橫那麼寬。）\n\n一、現在的地面。木屑，碎石頭，枯掉的草。半掌。\n二、灰色的泥，很細，摸起來滑滑的，裡面沒有東西。一掌半。\n三、黑土，中間是【第一座灶】。紅磚，跟窯火坊的一樣。灰是細細白白的，莉絲說那是燒蘆葦的灰。有一塊石頭染成藍色，刷不掉。有一根骨頭做的針。\n四、黃色的泥，很細，沒有東西。一掌。\n五、黑土，中間是【第二座灶】。河邊撿的圓石頭，圍成一圈，有七塊。旁邊有破掉的陶鍋，外面印著繩子的花紋。燒剩的樹枝有手指頭那麼粗。\n六、灰白色的泥，很細，沒有東西。兩掌多，最厚。\n七、褐色的土，很薄。\n八、黑土，中間是【第三座灶】。三塊石頭。旁邊的炭好大塊，有的比我的手臂還粗。有一節魚骨頭，有我的大拇指那麼大。\n九、沙。赫姆說，再下去就都是沙了。\n\n【大家的話】\n埃德：船底下常常有這種細細的泥。大水來的時候，水是渾的，水停下來，泥就慢慢沉下去。\n赫姆：對。一次大水，鋪一層。所以上面的晚，下面的早。\n莉絲：有灶的那幾層是黑的，因為有人在上面走，掉飯，倒灰。\n小龍：第二座灶的人比較有錢，他有七塊石頭。\n小蘆：（她看了很久，沒有說話，後來問可不可以把那塊藍色的石頭借給她。）\n\n【我想的】\n三座灶，中間夾著三層細泥，加起來就是三次大水。\n最近的一次是四百一十三年。所以第三座灶，大概是《渡口簿》第一個人那時候的。",
+      "questions": [
+        {
+          "id": "q7-three-hearths-b02-1",
+          "level": "retrieve",
+          "prompt": "第三座灶的旁邊，挖到了什麼？",
+          "choices": [
+            "紅色的磚和一根骨頭做的針",
+            "外面印著繩子花紋的破陶鍋",
+            "七塊圍成一圈的圓石頭",
+            "粗粗的炭和很大的魚骨頭"
+          ],
+          "answer": 3,
+          "explanation": "第八條寫著：三塊石頭、比手臂還粗的炭、大拇指那麼大的魚骨頭。紅磚和骨頭針在第一座，陶鍋和七塊石頭在第二座。"
+        },
+        {
+          "id": "q7-three-hearths-b02-2",
+          "level": "infer",
+          "prompt": "細泥的裡面「沒有東西」，黑土裡面卻有針、有鍋、有灰。為什麼會這樣？",
+          "choices": [
+            "細泥是水帶來的，黑土是人住過的",
+            "細泥太滑，東西都掉到下面去了",
+            "黑土比較貴，大家才把東西放在裡面",
+            "挖細泥的人不仔細，沒有看到東西"
+          ],
+          "answer": 0,
+          "explanation": "埃德說渾水停下來，泥就沉下去，那是幾天裡的事，沒有人在上面過日子。莉絲說黑的那幾層「有人在上面走，掉飯，倒灰」。"
+        },
+        {
+          "id": "q7-three-hearths-b02-3",
+          "level": "interpret",
+          "prompt": "三座灶燒的東西，由下到上是大塊的炭、手指粗的樹枝、蘆葦灰。最合理的猜想是哪一個？",
+          "choices": [
+            "從前的人力氣大，才搬得動大木頭",
+            "後來的冬天比較暖，不必燒那麼多",
+            "河邊的大樹越來越少，只好燒細的",
+            "蘆葦燒起來比較香，大家都改用它"
+          ],
+          "answer": 2,
+          "explanation": "住的人要蓋屋子、造船、做碼頭，又要燒火，大樹一棵一棵用掉，剩下細的，最後剩下蘆葦。這是從三座灶的灰推想出來的，還要別的東西來對，才能更確定。"
+        },
+        {
+          "id": "q7-three-hearths-b02-4",
+          "level": "evaluate",
+          "prompt": "「我想的」那一段，哪裡最需要回頭再查？",
+          "choices": [
+            "畫的時候沒有上顏色，別人會看不懂",
+            "寫了小龍的話，讓整份紀錄看起來不認真",
+            "一掌有多寬每個人不一樣，所以全部不能用",
+            "有一層薄薄的褐土，沒有說清楚就跳過去"
+          ],
+          "answer": 3,
+          "explanation": "第七條只寫「褐色的土，很薄」，沒有寫裡面有什麼，也沒有算進去。數目剛好湊成三，看起來很漂亮，就容易忘了那一條。"
+        }
+      ],
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "你畫完，自己看了一遍，覺得很滿意。三座灶，三次大水，剛剛好。小龍說，那最下面那個人，搞不好就是寫《渡口簿》的第一個人，牠要去跟他說，你的灶還在。你們一路跑到名冊人家去。",
+      "en": "You look at your drawing and feel pleased. Three hearths and three floods. It fits so well. \"Maybe the lowest one belongs to the first man who wrote the River Book!\" says the dragon. You both run to the roll house.",
+      "listen": "floods",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "汀娜不在，桌上留著一張字條：「要看什麼自己拿，看完放回去，手要先洗。」你們洗了手，莉絲的指甲縫刷了三遍才乾淨。你把《渡口簿》抱下來，放在桌子正中間，翻到最前面。",
+      "en": "Tina is away, but there is a note on her desk. \"Take what you like. Put it back. Wash your hands first.\" You all wash. Liss brushes her nails three times. Then you lift down the River Book and open it at the front.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "passage",
+      "title": "《渡口簿》和回來生火的人",
+      "text": "【《渡口簿》第一個人寫的】\n河每一百年上下，搬一次家。老人說，一百一十八年搬過一次，水漲九級。\n二百二十一年，我自己看見，十級。\n　　〔第三個人改〕二百二十一年不是十級，是十一級。我爺爺在牆上刻了線，我去量過。\n\n【第六個人寫的】\n三百二十九年，十級。\n\n【第十一個人，後面赫姆加的】\n四百一十三年，十二級。最高。\n\n【夾在中間的一張紙，寫著「水退以後，誰先回來生火」。紙很舊，有一角泡過水。】\n二百二十一年十月。水退了，等滿一日一夜。大家都在坡上，十幾戶擠在三間屋子裡，沒有人敢先下去。\n我站在坡上看，水邊都是泥，白白的，跟我的小腿一樣深，一間屋子也不剩。\n第三天早上，有一條煙。\n我走下去看。一個女孩蹲在泥上，十三歲，撿了河邊的石頭，圍了一圈，在煮粥。\n我問她，家裡的人呢？她說，在坡上，還不敢下來，我先下來煮，聞到味道他們就會下來了。\n我問她，怎麼知道是這裡？她說，她數過，從大石頭走過來，四十步。\n她給我一碗。沒有鹽。\n後來一戶一戶下來了，都到她那裡借火。有人借了一根燒著的樹枝，走幾步就熄了，又回來借。她一個早上借出去十七次。\n她叫　　芒。\n\n（「芒」的前面還有一個字，剛好在泡過水的那一角。）\n\n【簿子最前面，另外一張小紙，汀娜的字】\n灰渡：長明曆二百年，搭碼頭，立界石。\n立界石以前，有沒有人住？第一個人寫「老人說」。那些老人，是從哪裡聽來的？",
+      "questions": [
+        {
+          "id": "q7-three-hearths-c02-1",
+          "level": "retrieve",
+          "prompt": "二百二十一年水退以後，那個女孩怎麼知道要在那裡生火？",
+          "choices": [
+            "從大石頭數四十步走過來",
+            "看見從前那座灶留下的石頭",
+            "寫紙條的那個人先告訴她的",
+            "家裡的人在那裡搖燈等她"
+          ],
+          "answer": 0,
+          "explanation": "「她數過，從大石頭走過來，四十步。」屋子和路都看不見了，她用步數找到原來的地方。"
+        },
+        {
+          "id": "q7-three-hearths-c02-2",
+          "level": "infer",
+          "prompt": "把洞壁和這幾張紙對在一起。第二座灶，最可能是誰生的火？",
+          "choices": [
+            "三百二十九年寫簿子的第六個人",
+            "四百一十三年住在窯火坊的人家",
+            "二百二十一年，那個女孩",
+            "二百年搭碼頭、立界石的那些人"
+          ],
+          "answer": 2,
+          "explanation": "第二座灶壓在灰白色的泥上面，那層泥又白又厚，跟紙條寫的「白白的，跟我的小腿一樣深」對得上。灶是河邊撿的石頭圍一圈，也對得上。"
+        },
+        {
+          "id": "q7-three-hearths-c02-3",
+          "level": "infer",
+          "prompt": "《渡口簿》一共記了四次大水。可是你在洞壁上只數到三層細泥。這表示什麼？",
+          "choices": [
+            "《渡口簿》是後來的人編的，全部不能相信",
+            "可能有一層很薄，畫的時候沒有認出來",
+            "有一次是別的鎮淹水，抄到這本簿子裡來了",
+            "後面的人把同一次大水，重複記了兩遍"
+          ],
+          "answer": 1,
+          "explanation": "一百一十八年、二百二十一年、三百二十九年、四百一十三年，四次。那一次只有九級，是最小的，泥也可能最薄。先回去看清楚，再說誰錯。"
+        },
+        {
+          "id": "q7-three-hearths-c02-4",
+          "level": "interpret",
+          "prompt": "女孩說：「我先下來煮，聞到味道他們就會下來了。」這句話跟簿子裡別的紀錄放在一起讀，多給了我們什麼？",
+          "choices": [
+            "那一次大水，水到底漲到第幾級才停",
+            "那一年的冬天，粥裡面為什麼沒有放鹽",
+            "水退以後，人怎麼一點一點回來",
+            "從前的人都相信，煙可以把水趕走"
+          ],
+          "answer": 2,
+          "explanation": "簿子記的是幾年、幾級，都很要緊。這張紙讓你看見水退了以後的第三天早上，有人在泥上生火，一戶一戶才回來。"
+        }
+      ],
+      "next": "c03"
+    },
+    "c03": {
+      "type": "tale",
+      "title": "只剩一個字",
+      "text": "莉絲把那張紙拿到窗戶旁邊，斜斜地對著光看。泡過水的那一角，紙毛毛的，墨水暈成一朵灰色的花。\n\n「你看一下。」小龍推推你，「你不是看得見嗎？別人看不見的字，你都看得見。」\n\n你把眼睛湊近。在晚梨村，在石磨鎮，那些不見了的字，你一看就會慢慢浮上來，像魚從水底游上來一樣。你等著。你把紙舉起來，讓光從後面透過來，再等一會兒。\n\n「沒有。」你說，「這個不是給白拿走的。就是溼掉了。」\n\n「那怎麼辦？」\n\n「不怎麼辦。」\n\n小龍不相信，牠也看了一遍，看到變成鬥雞眼，最後說，牠好像看到一條魚。那是紙上的一條皺紋。\n\n莉絲把手指放在「芒」字旁邊，沒有碰到。「十三歲。」她說，「一個人先下來。她媽媽一定在坡上急得要命，說這個孩子跑到哪裡去了。」\n\n「她會不會怕？」你問。\n\n「會吧。」莉絲想了想，「我帶過好多十三歲的。他們怕的時候，話都比較多。她說了三句，算多的。」\n\n她從前替全鎮帶孩子，四十六個名字，睡覺誰踢被子，誰怕打雷，她都還記得。你想起鈴樓牆上那張紙，靠牆的，中間兩排的，樓梯口的，一個也沒有漏掉。現在她站在那裡，嘴唇動了動，你知道她在試。阿芒，小芒，雨芒，秀芒，一個一個放到那個空空的地方去。每一個都很像。\n\n「叫她阿芒好了。」莉絲說，「叫了，她要是不高興，會說的。」\n\n你們照著汀娜的規矩，把紙夾回原來那一頁，把簿子放回架子上，推到底，咚的一聲。走到門口，莉絲又走回去，把那張汀娜寫的小紙條看了一遍。\n\n「老人說。」她念，「那些老人，是從哪裡聽來的？」\n\n「從更老的老人那裡。」小龍說。\n\n「那更老的呢？」\n\n小龍張開嘴，想了想，把嘴巴閉起來。一直到走回碼頭，牠都沒有再說話。這種事很少見，你還摸了摸牠的額頭。",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "你在路上把日子排了一遍。上面那層灰泥是四百一十三年，黃泥是三百二十九年，又白又厚的是二百二十一年。這樣一來，第三座灶在二百二十一年的泥底下，一百一十八年的那次大水，到底在它上面，還是在它下面？",
+      "en": "On the way back you put the years in order. The top mud is 413, the yellow mud is 329, and the thick white mud is 221. The third hearth lies under the white mud. Then where is the flood of 118? Above it, or below it?",
+      "listen": "flood",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "隔天下午，洞口圍了好多人。赫姆站在底下，手掌打開，掌心放著一枚銅幣，沾滿了泥。他說是在第三座灶旁邊找到的，離那三塊石頭不到兩步，一樣深。銅幣上面有一座塔，塔底下有字，埃德瞇著眼睛看了，念出來：三百九十年。",
+      "en": "The next afternoon a crowd has gathered. Hemm is standing in the hole with a copper coin on his palm. He found it beside the third hearth, just as deep, not two steps away. There is a tower on the coin, and a year. Edd reads it out. It says 390.",
+      "listen": "coin",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "tale",
+      "title": "銅幣掉下去的地方",
+      "text": "「三百九十年！」埃德說，「那底下這座灶，頂多四十一年！我那時候都二十歲了，我怎麼沒有看過！」\n\n大家都鬆了一口氣，也有一點失望。貝琪說她就知道，三塊石頭，她弟弟以前也這樣煮過蚌殼，煮得整條街都是臭的。有人說那就挖吧，挖深一點。埃德真的去拿那根長木頭了。\n\n莉絲沒有動。她蹲在那裡，兩隻手抱著膝蓋。\n\n「不對啊。」她小聲說。\n\n「哪裡不對？」\n\n「我說不出來。」莉絲說，「我就是覺得，棉被底下的東西，要先掀開棉被才放得進去。」\n\n你趴下去看。灰泥，黑土，黃泥，黑土，又白又厚的泥，褐土，黑土。要是銅幣是三百九十年以後才掉的，它要怎麼穿過這麼多層，跑到最底下去？中間的那幾層，每一層都蓋得好好的，沒有破。\n\n「赫姆，」你喊，「銅幣是在哪裡找到的？你用手指一下，不要動。」\n\n赫姆指了。莉絲把提燈放低，讓光貼著洞壁照過去。你順著他的手指往上看。那個地方的泥，顏色跟旁邊不一樣。旁邊是一條一條橫的，那裡是一整塊灰灰的，雜雜的，從上到下，直直的一條，跟水桶差不多寬，黃泥走到那裡斷掉了，過了那一塊才又接起來。\n\n「那裡有一個洞。」你說，「舊的洞，後來填起來了。」\n\n赫姆用手去摸那一塊泥，摸出一片爛掉的木頭，軟軟的，黑黑的，一捏就碎了。\n\n「柱子。」埃德說。他把那根新木頭慢慢放下來，「這是我們打的。四百零九年，碼頭往前接，我和松尼在這裡打過一根，後來歪了，又拔起來。」他抓抓頭，「拔起來的時候，松尼說他掉了一枚銅幣，找了一個下午，說是我藏起來的。」\n\n「你沒有藏？」小龍問。\n\n「我沒有！」埃德說，「我跟他說了好幾年，我沒有！」\n\n赫姆把銅幣擦乾淨，從洞底遞上來，遞到埃德手上。埃德把它翻過來，又翻過去。\n\n「在這裡啦。」他說，不知道在跟誰說，「你看，我就說沒有。」",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "赫姆跪在洞底，拿莉絲的刷子去刷那層褐土。刷著刷著，他的手慢下來。褐土裡面都是細細的草根，一根一根，還看得出來是直直往下長的。草根的下面，有一條細得像繩子的黃泥，只有一根手指寬，乾乾淨淨，什麼也沒有。",
+      "en": "Hemm kneels down and brushes the thin brown layer. His hand slows. It is full of tiny grass roots, still pointing down. And under the roots there is one more line of clean yellow mud, no thicker than a finger.",
+      "listen": "roots",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "hemm",
+      "text": "第四層。……一百一十八年。九級，最小的那一次。我差一點把它當作一條線。",
+      "en": "The fourth flood. The year 118. The smallest one. I almost took it for a scratch.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "第三座灶在這條黃泥的底下。你把手札翻回去，看著自己寫的「三座灶，三次大水」，拿筆畫掉，重新寫。那座灶生火的時候，還沒有碼頭，沒有界石，沒有《渡口簿》，也還沒有這個鎮的名字。",
+      "en": "The third hearth lies below even that. You find the line you wrote, \"three hearths, three floods,\" and you cross it out. When that fire was burning, there was no quay, no boundary stone and no River Book. The town did not have a name yet.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "order",
+      "prompt": "把這塊地上發生過的事，照先後排好。最早的先選",
+      "items": [
+        "有人用三塊石頭煮魚，燒很粗的木頭",
+        "一百一十八年的水，鋪了細細一條黃泥",
+        "沒有人住，長滿了草",
+        "二百二十一年的水，鋪了最厚的白泥",
+        "阿芒圍了七塊石頭，在泥上煮粥",
+        "三百二十九年的水，蓋住了七塊石頭"
+      ],
+      "hint": "從洞底往上念，就是從早到晚",
+      "explanation": "洞壁最下面的最早。第三座灶的上面有兩層水帶來的泥，中間夾著草根，有好長一段時間，沒有人在這裡生火。後來阿芒來了，再後來才是第一座灶。",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那他們去哪裡了？煮魚的那一家。",
+      "en": "Then where did they go? The people who cooked the fish.",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "沒有人回答牠。赫姆在三塊石頭旁邊又刷了一會兒，刷出一塊硬硬的小東西，跟梅子差不多大，是泥巴捏的，給火燒硬了。他放在手掌上遞上來。它有四隻腳，一條尾巴，頭的地方缺了一塊。",
+      "en": "Nobody answers. Hemm goes on brushing beside the three stones. He finds something small and hard, about as big as a plum. It is made of clay, and the fire has baked it. It has four legs and a tail. Part of its head is gone.",
+      "listen": "clay",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "passage",
+      "title": "最底下那一座",
+      "text": "（莉絲說，看見的寫一邊，猜的寫另外一邊，不可以混在一起。每個人猜的，後面都要寫名字，以後猜錯了，才知道要笑誰。）\n\n【看見的】\n三塊石頭，圓的，黑的，朝裡面的那一邊燒得最黑。\n炭，很大塊。\n魚骨頭一節，有大拇指那麼大。現在河裡釣到的，最大的只有小指頭那麼大。\n石頭旁邊的土有兩個淺淺的窩，一個大，一個小，靠得很近。\n泥巴捏的東西一個。四隻腳，一條尾巴。\n灶的上面蓋著一層細泥，沒有碎掉，沒有亂掉。石頭還在原來的地方。\n褐土的草根底下，還有一條黃泥，只有一根手指寬，裡面沒有東西。\n銅幣旁邊的土，從上到下一整條都是雜的，橫的泥到那裡就斷了。\n\n【猜的】\n那是一隻狗。（埃德）\n那是一隻羊。格爾看了一定說是羊。（貝琪）\n那是龍。你看牠的尾巴，那麼長，那麼好看。（小龍）\n是小孩子捏的，掉進火裡，所以燒硬了。（你）\n不是掉進去的，是大人幫他放進去烤的，要讓它硬一點，才不會壞。（莉絲）\n兩個窩是膝蓋跪出來的。大的顧火，小的在旁邊看。（小蘆）\n他們走得很急，所以東西沒有帶。（赫姆）\n他們走得不急，石頭排得好好的，也許想說會再回來。（埃德）\n水來的時候，他們有沒有走掉？（沒有人寫名字）\n\n【問過簿子的】\n一百一十八年以前，沒有字。\n老人說的那一句，就是最早的一句。\n他們叫什麼名字：不知道。\n他們怎麼叫這條河：不知道。",
+      "hand": "page",
+      "questions": [
+        {
+          "id": "q7-three-hearths-d10-1",
+          "level": "infer",
+          "prompt": "下面哪一句是「看見的」，不是猜的？",
+          "choices": [
+            "灶上面的細泥，沒有碎也沒有亂",
+            "泥巴捏的那一個東西，是一隻小羊",
+            "兩個窩，是一大一小兩個人跪出來的",
+            "那一家人走得很急，東西忘了帶"
+          ],
+          "answer": 0,
+          "explanation": "羊、兩個人、走得急，都是看了東西以後想出來的，可能對，也可能不對。細泥有沒有碎，用眼睛就看得到。"
+        },
+        {
+          "id": "q7-three-hearths-d10-2",
+          "level": "interpret",
+          "prompt": "赫姆說走得急，埃德說走得不急。他們看的是同一座灶，為什麼說法相反？",
+          "choices": [
+            "一個看得很仔細，另一個只看了一下子",
+            "赫姆不喜歡埃德，故意跟他說不一樣的",
+            "埃德怕趕不上造船，希望早一點有答案",
+            "一個看留下的東西，一個看排好的石頭"
+          ],
+          "answer": 3,
+          "explanation": "兩個人都有根據。東西沒有帶，像是走得急，石頭排得好好的，又像是不急。現在有的東西，還不夠決定是哪一個。"
+        },
+        {
+          "id": "q7-three-hearths-d10-3",
+          "level": "interpret",
+          "prompt": "把這一張和夾在簿子裡的那張紙放在一起。我們知道阿芒的事比較多，最主要是因為什麼？",
+          "choices": [
+            "她的石頭有七塊，比三塊多",
+            "有人走過去問她，又寫了下來",
+            "她住的時候水比較小，東西沒有沖走",
+            "她是這條河邊第一個生火的人"
+          ],
+          "answer": 1,
+          "explanation": "東西告訴我們燒什麼、吃什麼。她幾歲，為什麼先下來，那碗粥有沒有鹽，是站在坡上的那個人下去問了，寫下來的，還給水泡掉了一個字。"
+        },
+        {
+          "id": "q7-three-hearths-d10-4",
+          "level": "evaluate",
+          "prompt": "有人說，既然不知道，就在紙上寫「一家三口，姓氏不詳，因大水離開」，看起來比較完整。照這張紙的寫法，莉絲會怎麼想？",
+          "choices": [
+            "可以，反正那家人已經不在了，不會有人來抗議",
+            "不可以，那是猜的，要寫在猜的那一邊",
+            "可以，寫得完整，以後來看的人才會相信",
+            "不可以，因為三塊石頭應該是住著三個人才對"
+          ],
+          "answer": 1,
+          "explanation": "她一開始就說，看見的和猜的不可以混在一起，猜的要寫是誰猜的。「不知道」兩個字，也是她留在紙上的。"
+        }
+      ],
+      "next": "d03"
+    },
+    "d03": {
+      "type": "testify",
+      "speaker": "edd",
+      "prompt": "埃德說，明天一定有人來問，他先說一遍給你聽。哪幾句要請他改？",
+      "claims": [
+        {
+          "text": "越下面的越早，越上面的越晚。這個我懂。"
+        },
+        {
+          "text": "銅幣跟第三座灶一樣深，所以那座灶是三百九十年以後的。",
+          "evidence": "hole",
+          "reply": "對喔，那是柱子洞，是我自己打的。銅幣是從那裡掉下去的，跟灶沒有關係。"
+        },
+        {
+          "text": "三座灶，中間夾三層泥，所以一共是三次大水。",
+          "evidence": "thin",
+          "reply": "還有那條細細的。九級，最小的那一次。小的也是大水，也要算。"
+        },
+        {
+          "text": "最底下那一家，一定是急著逃走的。",
+          "evidence": "stone",
+          "reply": "……也許急，也許不急。我自己說過不急，我也寫在猜的那一邊。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "hole",
+          "title": "最底下那一座　看見的",
+          "quote": "銅幣旁邊的土，從上到下一整條都是雜的，橫的泥到那裡就斷了。"
+        },
+        {
+          "id": "thin",
+          "title": "最底下那一座　看見的",
+          "quote": "褐土的草根底下，還有一條黃泥，只有一根手指寬，裡面沒有東西。"
+        },
+        {
+          "id": "stone",
+          "title": "最底下那一座　看見的",
+          "quote": "石頭還在原來的地方。"
+        },
+        {
+          "id": "forty",
+          "title": "夾在簿子裡的紙",
+          "quote": "她數過，從大石頭走過來，四十步。"
+        }
+      ],
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "天黑了，赫姆爬上來，把梯子也拉上來。埃德拿了船上的帆布，把洞口整個蓋住，四個角用石頭壓好，中間架高，雨水才不會積在上面。他壓得比平常蓋自己的船還要仔細。那根長木頭靠在牆邊，沒有人再去扛它。",
+      "en": "It gets dark. Hemm climbs out and pulls the ladder up after him. Edd covers the hole with a sail and puts stones on the corners. He is more careful than he is with his own boat. Nobody touches the long post again.",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "tale",
+      "title": "半夜的雨",
+      "text": "一月二十一日半夜，下雨了。\n\n你是給小龍踩醒的。屋頂上沙沙沙，越來越密，冬天的雨很細，很冷，中間還夾著雪。你抓起衣服，提著燈跑出去，碼頭那邊已經有一盞燈了。\n\n是埃德。他趴在帆布上面，兩隻手兩隻腳張得開開的，像一隻晒乾的青蛙，替那個洞壓著帆布的角。風從河上吹過來，帆布鼓起來一下，他就跟著上去一下。\n\n「石頭滾掉了！」他喊，「快來一個重的！」\n\n小龍撲上去了。後來貝琪也來了，把整個人坐在另外一個角上，一面坐一面罵天氣。大家把臉盆、水桶、木瓢都拿來，雨水從高的地方流下來，流到洞邊，就把它舀走，一個傳一個，倒到河裡去。你和小龍的工作是提燈，站在繩子外面，哪裡有人滑倒，就照哪裡。\n\n雨下了一個晚上，又下了一個白天。大家輪流回去換衣服，輪流回來坐在帆布的角上。莉絲下午才來，手指頭給熱水泡得皺皺的，她在鈴樓洗了大半天的毯子。赫姆也來了，身上都是鐵屑。\n\n傍晚雨才停。掀開帆布一看，還是進了一點水，洞底積了淺淺的一灘，黃黃的，渾渾的，看不見石頭。莉絲看著那灘水，沒有說話，頭髮貼在臉上。\n\n「不要動它。」赫姆說，「等。」\n\n第二天早上，大家又回到洞口。那灘水不渾了，先看見水面上自己的臉，再看見底下，慢慢的，看見三塊石頭的頂。赫姆等水全部滲進沙子裡，才拿著梯子下去，用一根手指頭，在石頭上輕輕畫了一下。\n\n石頭上多了一層泥。薄薄的，黃黃的，滑滑的，一點東西也沒有，薄得像紙。\n\n「一天一夜，這麼多。」赫姆把手指舉起來給大家看。\n\n你看看他的手指，又看看洞壁上那條只有一根手指寬的黃泥，還有那一層又白又厚的。你在心裡算，一張紙那麼薄的是一天一夜，那麼厚的，要下多久，水要有多渾，站在坡上的人，等了幾天？\n\n埃德坐在帆布旁邊，頭髮還是溼的，他晚上又跑來看了兩次。莉絲把自己的披肩拿下來，蓋在他身上。\n\n「你不是要趕快立柱子嗎？」她說。\n\n「我在趕啊。」埃德說，牙齒喀喀響，「我先趕這個。」",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "雨停後的第二天，你去旗桿底下找小蘆。她坐在一個倒過來的籃子上，膝蓋上放著那塊藍色的石頭。她用袖子擦一擦，對著太陽看，又擦一擦。布條在她頭上飄來飄去，她一條也沒有看。",
+      "en": "Two days after the rain you go to see Reed at the flagpole. She is sitting on a basket with the blue stone on her knees. She rubs it with her sleeve and holds it up to the sun. The strips of cloth fly over her head, but she does not look up.",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "line",
+      "speaker": "ribbon-woman",
+      "text": "這個藍，刷不掉的。……我本來想等一下再說。等了好幾天，還是沒有人問我。",
+      "en": "This blue will never come off. I thought I would tell you later. I waited for days, and still nobody asked me.",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "tale",
+      "title": "河邊的染鍋",
+      "text": "那是她媽媽的灶。\n\n「我第一天看到就知道了。」小蘆說，「我也不敢說知道。我想，說不定別人家也有藍色的石頭。」\n\n樺娜住在木匠巷，可是染布不能在巷子裡染，味道太重，隔壁的人會來敲門。她就在河邊砌了一座灶，一個人砌的，磚頭是跟燒窯的炳恩要來的，要的都是燒壞的，歪歪的，所以那座灶也歪歪的。她每年夏天染一次，染一整個月。藍草放在鍋子裡，加了灰，等它發泡，等它變臭。臭了才會藍。\n\n「全鎮的布條都是她染的？」你問。\n\n「藍的都是。」小蘆說，「紅的不是，紅的是薇妮去長明城買的。」\n\n染好的布要拿到河裡洗，洗完掛在蘆葦上晒，一整排，藍的，灰藍的，還有一種很淡很淡，像天快亮的時候。船夫說，看到那排布，就知道灰渡到了，比燈還準。\n\n她小時候負責看火。火不可以大，水會滾，滾了藍就死掉了。媽媽叫她用手背去靠近鍋子，覺得暖暖的，不燙，就是剛好。她坐在那塊平平的石頭上，一坐一個下午，臭得一直想吐，又不可以走開。\n\n「我那時候最討厭這塊石頭。」小蘆說，「膝蓋都是紅的。我說我長大了一定不要染布，我要去外面，去沒有臭味的地方。」\n\n她把那塊藍色的石頭轉過來，讓你看另外一面。那一面有三道刻痕，很淺，一道比一道高。\n\n「攪棍靠在這裡，靠出來的。」她說，「上面那一道，是她。下面這一道，是我。」\n\n「中間那個呢？」小龍問。\n\n「也是我。」小蘆說，「我長高了。」\n\n河上有船在敲木頭，敲了好幾下。她把石頭放回膝蓋上，用手掌蓋住。\n\n「我在外面替人家補了十八年的衣服。」她說，「每次補到藍色的布，我都會先聞一聞。人家問我在聞什麼，我說，看乾淨了沒有。」\n\n她低下頭，又聞了一下那塊石頭，皺起鼻子。\n\n「還是臭的。」小蘆說。她笑了，笑得眼睛都瞇起來，瞇了好久才打開。",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "narration",
+      "text": "你問她，要不要把灶搬回木匠巷，放在她家後面。她搖搖頭，說搬不得，味道太重。她又說，她昨天夜裡睡不著，走到洞那邊去，跟赫姆要了一盞燈，照了半天。",
+      "en": "You ask her if she wants to move the hearth behind her house. She shakes her head. \"The smell,\" she says. Last night she could not sleep. She walked to the hole and asked Hemm for a lamp.",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "line",
+      "speaker": "ribbon-woman",
+      "text": "我媽媽的底下是阿芒，阿芒底下還有一家。……她不知道自己把灶砌在人家的灶上面。她要是知道，會先去打招呼的。",
+      "en": "Under my mother there is Amang. Under Amang there is another family. She never knew. If she had known, she would have gone to say hello.",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "narration",
+      "text": "她把石頭交給你，說這個要放回去，放在原來的地方，朝著河的那一面還是朝著河。骨頭針她留著。她站起來，拍拍裙子，說她要去找埃德，有一句話，她想了好多天，想好了。",
+      "en": "She gives you the stone. It must go back to its own place, with the same side facing the river. She will keep the bone needle. Then she stands up. She has something to say to Edd. It took her days to find the words.",
+      "listen": "needle",
+      "next": "f01"
+    },
+    "f01": {
+      "type": "narration",
+      "text": "一月二十五日，天氣很好，河面上亮亮的。埃德、赫姆、莉絲、小蘆，還有好幾個人，都站在洞口邊。小蘆本來準備了一大段話，她看著埃德，忽然全部忘光了，只說了一句：「柱子可不可以過去一點？」",
+      "en": "January twenty-fifth is a bright day. Edd, Hemm, Liss and Reed stand around the hole with a few others. Reed has a long speech ready. She looks at Edd and forgets all of it. \"Could the post move over a little?\" she asks.",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "tale",
+      "title": "移三步",
+      "text": "「過去多少？」埃德問。\n\n「三步。」小蘆說。\n\n埃德走到水邊去，看看左邊，看看右邊，又走回來，在地上踩了三步。他站在那裡，瞇著眼睛看河，手在空中比來比去，好像已經在開船了。\n\n「移三步，前面有一塊大石頭。」他說，「船過來，要先往左邊，再往右邊，才靠得好。每一趟都要多轉半個彎。」\n\n「很麻煩嗎？」莉絲問。\n\n「麻煩啊。」埃德說。\n\n埃德又看了一會兒，把帽子往後推。\n\n「大石頭。」他說，「阿芒說，從大石頭走過來，四十步。」\n\n他走到那塊大石頭旁邊去，把背靠在上面，站好，開始走。一步，兩步，他走得很慢，步子跨得小小的，像一個十三歲的人。大家看著他，有人跟著小聲數。他走到第三十八步，到了洞口的繩子旁邊，鈴響了一下。\n\n「差兩步！」小龍叫起來，「她在裡面兩步！」\n\n「她的腳比較小。」莉絲說。\n\n埃德站在繩子外面，低著頭看那個洞。他小時候也是這樣走回家的，他爸爸教他，天黑看不見，就數，從碼頭數到家門口。他不知道爸爸是跟誰學的。後來他說，柱子就是柱子，立在哪裡都一樣是柱子。船他划了三十年，多轉半個彎，他還轉得動。\n\n「可是我有一件事要先說清楚。」他說，「洞不能就這樣開著。小孩子會掉下去，牛會掉下去，巴特端著湯，眼睛都看著湯，他也會掉下去。」\n\n赫姆說，用木板蓋，蓋厚的，上面可以站五個大人。他要把土填回去一半，填到第一座灶的底下，兩邊才不會垮，最深的那個地方，用木頭撐一個方方的井口，留著。\n\n「那不就看不見了？」貝琪說，「好不容易挖出來。」\n\n「板子上挖一個洞就好了。」你說，「臉那麼大的，掉不下去。想看的人，趴下來看。」\n\n小龍馬上把臉伸過來，要你照牠的臉量。你說牠的鼻子太長了，會卡住。牠說那就挖深一點啊，量了三次，最後那個洞是照著莉絲的臉畫的，因為她說她每天都要來看。赫姆在洞的中間再釘了一根橫木，這樣眼睛看得進去，頭鑽不進去。小龍試了一下，說真的鑽不進去，牠試了四次。",
+      "next": "f03"
+    },
+    "f03": {
+      "type": "narration",
+      "text": "木板做好了，釘上去以前，貝琪問了一句話，大家又安靜下來。她說，要不要寫字？寫了，走過去的人才知道底下有誰。莉絲說要，小蘆說不要。她們兩個平常連一句大聲話都沒有說過。",
+      "en": "The boards are ready. Then Becky asks a question. Should there be words on them? Liss says yes. Reed says no. The two of them have never raised their voices to each other before.",
+      "next": "f04"
+    },
+    "f04": {
+      "type": "line",
+      "speaker": "liss",
+      "text": "沒有寫，再過幾年，又有人拿鏟子來挖了。寫了，就有人會說，等一下。",
+      "en": "If we write nothing, someone will come with a shovel one day. If we write, someone will say, wait a minute.",
+      "next": "f05"
+    },
+    "f05": {
+      "type": "line",
+      "speaker": "ribbon-woman",
+      "text": "我媽媽的可以寫。最底下那一家，人家沒有跟我們說過一句話。我們就替他們寫一塊牌子，掛在頭上？",
+      "en": "Write about my mother if you like. But the lowest family never said a word to us. Can we really hang a sign over their heads?",
+      "next": "f06"
+    },
+    "f06": {
+      "type": "choice",
+      "prompt": "兩個人都轉過頭來看你。紀錄是你寫的。",
+      "options": [
+        {
+          "text": "寫。知道的寫知道，不知道的就寫「我們還不認識」。",
+          "next": "f07a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-hearths-words"
+            }
+          ]
+        },
+        {
+          "text": "不寫在板子上。紀錄放在名冊人家，板子上留一個洞就好，看見的人自己會問。",
+          "next": "f07b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-hearths-plain"
+            }
+          ]
+        }
+      ]
+    },
+    "f07a": {
+      "type": "narration",
+      "text": "你寫了好幾次才寫好。小蘆站在後面看，看到最後一句，她指著「不認識」三個字，說，前面加一個「還」。你加上去。她點點頭，把那枝筆拿過去，替你把「樺娜」描深了一點。",
+      "en": "You try several times before it is right. Reed reads over your shoulder. She points to the last line, \"We do not know them.\" \"Put in the word yet,\" she says. So you add it. She nods. Then she takes the pen and makes her mother's name a little darker.",
+      "listen": "yet",
+      "next": "f08"
+    },
+    "f07b": {
+      "type": "narration",
+      "text": "莉絲想了很久，說好，可是她有一個條件，每年要有人來跟新來的小孩說一次，說的時候要帶他們趴下來看。她自己排第一年。小蘆說，那我第二年。貝琪說她的嗓門大，一次可以說給全鎮聽，她包後面十年。",
+      "en": "Liss thinks for a long time. \"All right,\" she says. \"But every year somebody must show the new children. They must lie down and look.\" She will take the first year, and Reed the second. \"I am loud,\" says Becky. \"Give me the next ten.\"",
+      "next": "f08"
+    },
+    "f08": {
+      "type": "narration",
+      "text": "蓋上去以前，赫姆最後一次下去，把藍色的石頭放回原位，也把那個四隻腳的小東西放回三塊石頭旁邊。大家還沒有說好它是狗，是羊，還是龍。赫姆說，它的主人知道就好。",
+      "en": "Before they close it, Hemm goes down one last time. He puts the blue stone back. He puts the little clay animal back beside the three stones. A dog, a sheep, or a dragon? They still do not agree. \"Its owner knows,\" says Hemm.",
+      "next": "f09"
+    },
+    "f09": {
+      "type": "narration",
+      "text": "太陽快下山的時候，莉絲端來一碗粥，放在木板上。她說她沒有要做什麼，只是剛好煮太多了。小蘆看了看，問她，有放鹽嗎？莉絲說沒有。兩個人蹲在那裡，等粥慢慢涼。白白的熱氣往上飄，飄得很直。",
+      "en": "Near sunset, Liss brings a bowl of porridge and sets it on the boards. \"I made too much,\" she says. \"Is there any salt in it?\" asks Reed. \"No,\" says Liss. They sit beside it while it cools. The steam goes straight up.",
+      "listen": "porridge",
+      "next": "f10"
+    },
+    "f10": {
+      "type": "narration",
+      "text": "隔天早上，碗是空的，旁邊有一排小小的爪印，看起來像貓。小龍發誓不是牠。埃德在三步以外的地方，立起了第一根柱子，敲下去的聲音很悶，咚，咚，很遠都聽得見。他敲一下，就停下來，看一看木板那邊。",
+      "en": "The next morning the bowl is empty. There are small paw prints beside it, perhaps a cat's. \"It was not me,\" says the dragon. Three steps away, Edd is putting up the first post. After every blow he stops and looks over at the boards.",
+      "next": "f11"
+    },
+    "f11": {
+      "type": "branch",
+      "if": {
+        "flag": "q7-hearths-words"
+      },
+      "then": "x01",
+      "else": "x02"
+    },
+    "x01": {
+      "type": "ending",
+      "endingId": "words-on-lid",
+      "title": "木板上寫著還不認識",
+      "entry": "我先寫了三座灶，三次大水，後來才看見還有很薄的一層，只好劃掉重寫。最上面是樺娜染布的灶。中間那個女孩十三歲，名字給水泡掉一個字，我們叫她阿芒。最底下那一家叫什麼，沒有人知道。柱子移了三步。板子上寫：我們還不認識。那隻泥巴做的，我覺得真的有一點像龍。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 55
+        }
+      ]
+    },
+    "x02": {
+      "type": "ending",
+      "endingId": "plain-lid",
+      "title": "木板上只留一個洞",
+      "entry": "木板上沒有字，只有一個洞，今天就有三個人趴下去看，問我底下是誰的。我說，最上面是樺娜染布的灶。中間那個女孩十三歲，名字給水泡掉一個字，我們叫她阿芒。最底下那一家叫什麼，沒有人知道。我先寫了三次大水，後來才看見還有很薄的一層，只好劃掉重寫。柱子移了三步，船要多轉半個彎。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 55
+        }
+      ]
+    }
+  }
+}

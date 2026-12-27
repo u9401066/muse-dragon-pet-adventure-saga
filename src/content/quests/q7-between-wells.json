@@ -1,0 +1,460 @@
+{
+  "questId": "q7-between-wells",
+  "title": "兩口井的人約在中間",
+  "curriculum": [
+    "數 S-7-3"
+  ],
+  "grade": 7,
+  "thread": "daily",
+  "status": "published",
+  "zone": "greyford",
+  "giver": "貝琪",
+  "note": "公告板要立在離兩口井一樣遠的地方。兩邊都量了，都沒有錯，可是不是同一個地方。",
+  "needs": [
+    "done:m7-before-daybreak"
+  ],
+  "cast": {
+    "becky": "貝琪",
+    "kole": "柯爾",
+    "edd": "埃德"
+  },
+  "beats": [
+    {
+      "object": "upper-well",
+      "at": "a01",
+      "until": "b01",
+      "objective": "上井旁邊有人在大聲說話，手上都拿著繩子。過去看看"
+    },
+    {
+      "object": "wash-line7",
+      "at": "b01",
+      "until": "c01",
+      "objective": "兩邊都說自己量得對。到中間去，親手量一次"
+    },
+    {
+      "object": "flag-pole",
+      "at": "c01",
+      "objective": "小龍站在旗桿底下，說牠也找到一個一樣遠的地方"
+    }
+  ],
+  "adds": [
+    {
+      "id": "upper-well",
+      "kind": "clue",
+      "sprite": "well",
+      "name": "上井",
+      "at": [
+        4,
+        17
+      ],
+      "talk": [
+        "井邊的石頭給水桶磨出一道一道的溝。這是坡上人家用的井，下面水邊還有一口，大家叫它下井。"
+      ]
+    },
+    {
+      "id": "notice-board",
+      "kind": "clue",
+      "sprite": "noticeboard",
+      "name": "公告板",
+      "at": [
+        9,
+        23
+      ],
+      "when": "after",
+      "talk": [
+        "兩塊舊門板拼成的公告板，頂上有一片小屋簷，下雨也不怕。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "upper-well",
+      "talk": [
+        "井邊的木牌寫著：「到公告板，四十步。」底下有人用炭筆加了一行：「埃德的腳，三十八步。」"
+      ]
+    },
+    {
+      "object": "notice-board",
+      "ending": "clean-board",
+      "talk": [
+        "第一張寫著：「貝琪家今天煮了蘿蔔湯。自己帶碗。」旁邊有好多手指印。",
+        "舊的紙都收到名冊人家去了，照日子排好。板子上每天早上都是空的，乾乾淨淨。"
+      ]
+    },
+    {
+      "object": "notice-board",
+      "ending": "thick-board",
+      "talk": [
+        "第一張寫著：「貝琪家今天煮了蘿蔔湯。自己帶碗。」現在上面又疊了好幾張，要掀起來才看得到。",
+        "板子越來越厚，摸起來軟軟的，像一本書。小孩子最喜歡從最上面一張一張往下掀。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "摺一次就找得到",
+    "kind": "why",
+    "text": "在紙上點兩個點，把紙摺起來，讓兩個點剛好疊在一起，再打開，中間會有一條直直的摺痕。摺痕上面隨便挑一個地方，到兩個點都一樣遠，因為摺起來的時候，這兩段路本來就疊在一起。這條線有一個名字，叫做中垂線：它穿過兩點的正中間，跟兩點連起來的那條線垂直。故事裡的人要是手上有一張大小照比例畫的地圖，摺一下，就不必量那麼多次了。",
+    "sketch": [
+      "兩個點",
+      "對摺",
+      "摺痕",
+      "到兩邊一樣遠"
+    ],
+    "sources": [
+      "https://math.ymhs.tyc.edu.tw/masterchen/chenyan/TeaPlan107/TeaPnCon/106SB4/Ch2/Ch2.2%E5%9E%82%E7%9B%B4%E3%80%81%E5%B9%B3%E5%88%86%E8%88%87%E7%B7%9A%E5%B0%8D%E7%A8%B1%E5%9C%96%E5%BD%A2(%E4%B8%8A%E8%AA%B2).pdf"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "一月十八日早上，雪停了。埃德在糧倉後面找到兩塊松尼從前刨好的門板，還沒有裝上去過，大家說拿來做公告板最好。板子有了，釘子也有了，只剩一件事，立在哪裡。為了這件事，已經吵了一個早上。",
+      "en": "January eighteenth. The snow has stopped. Behind the granary Edd has found two new doors that Sonny made long ago. They will be a fine notice board. There are nails, too. But where should the board stand? They have been arguing all morning.",
+      "listen": "nails",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "becky",
+      "text": "一樣遠！我們說好的，離上井跟下井一樣遠，誰也不吃虧。我量好了，就在那裡，他說不對！",
+      "en": "The same distance! That is what we agreed. The same from the upper well and the lower well. I found the place. And he says I am wrong!",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "kole",
+      "text": "我沒有說妳不對。我是說我也量了，我的也一樣遠。可是我站的地方，沒有妳啊。",
+      "en": "I never said you were wrong. I only said that I measured, too. Mine is the same distance. But when I stood there, I did not see you.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "tale",
+      "title": "井邊的人家",
+      "text": "灰渡有兩口井，斜斜對著，一口在西邊坡上，叫上井，一口在東邊碼頭，叫下井。\n\n從前，用上井的人叫上井的，用下井的人叫下井的。上井的水冰，泡茶好喝，下井的水軟，洗衣服比較乾淨，這兩件事沒有人吵。別的都吵。冬天哪一邊的雪先化，哪一邊的狗比較會看門，連打噴嚏都要比，誰的比較響。\n\n「我本來都忘記了。」貝琪說，「我在外面收了十八年舊衣服，誰問我哪裡人，我都說不知道。前天我去打水，看見他提著桶子從下面走上來，我的嘴巴自己就說了：『食飽未？』我說完自己都嚇一跳，趕快再補一句，你們下井的，跑來我們上井做什麼？」\n\n「我也嚇一跳。」柯爾說，「我的嘴巴也自己說了，妳們上井的，水都給妳們喝光了是不是？」\n\n兩個人說完，愣在井邊，你看我，我看你。然後他們就高興起來，站在那裡，把以前吵過的事，一件一件全部又吵了一次。吵到太陽下山，桶子裡的水都結冰了。\n\n「所以現在是在吵真的，還是在吵好玩的？」小龍問。\n\n「真的！」兩個人一起說。\n\n公告板這件事，是貝琪先說的。回來的人越來越多，東一個西一個，要找誰，要借什麼，都得一家一家去敲門。她昨天為了告訴大家她煮了一鍋湯，走了十四戶，走到最後一戶，湯已經涼了，回家一看，給貓喝掉一半。\n\n「要有一塊板子。」她說，「寫上去，大家自己來看。」\n\n大家都說好。然後有人問，那立在哪裡？\n\n貝琪馬上說，立在上井，柯爾馬上說，立在下井。後來埃德被他們吵得頭痛，就說，那你們找一個離兩邊一樣遠的地方。他以為這樣就可以回去敲他的船了。",
+      "glossary": [
+        {
+          "word": "食飽未",
+          "meaning": "渡口話，就是臺語，念作 tsia̍h-pá--buē，吃飽了嗎，見面時問候人的話"
+        }
+      ],
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "兩邊的人把量好的紙交給你，要你來評理。你把兩張紙並排放在井邊的石頭上，用兩顆小石子壓著。小龍也湊過來看，牠說，字比較大的那一張贏。",
+      "en": "They hand you their papers. You must be the judge. You put the two sheets side by side on the edge of the well, with a small stone on each. \"The one with the bigger writing wins,\" says the dragon.",
+      "listen": "judge",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "passage",
+      "title": "兩張量好的紙",
+      "text": "【上井這一邊量的】　貝琪寫\n我們拿一條長繩子，一頭綁在上井，一頭綁在下井，拉直。\n繩子對摺，找到正中間，做一個記號。\n從記號走到上井，三十六步。\n從記號走到下井，三十六步。\n量的時候繩子拉得很緊，沒有垂下來，也沒有碰到屋子。柯爾站在旁邊一直咳嗽，咳了也沒有用，還是三十六步。\n地方：珮娜家晒衣服的繩子底下。\n貝琪加一句：這就是正中間，沒有別的中間了。\n又加一句：我有請珮娜走一次。她也是三十六步。\n\n【下井這一邊量的】　柯爾寫\n我們沒有拉繩子，因為繩子都給她們拿走了。\n我先站在我們家窗戶前面，走到下井，三十七步。\n再回來，從窗戶前面走到上井，中間不可以繞路，要從人家晒的漁網底下鑽過去，三十七步。\n有一隻雞跟著我走，走到一半，去吃人家掉在地上的麵包了。牠的不算。\n地方：我們家廚房窗戶的前面。\n柯爾加一句：我只是隨便站一個地方試試看，沒有想到一次就對了。我自己也不相信，又走了兩次。\n又加一句：我請埃德走。他的腳大，三十五步，三十五步。也是一樣。\n\n【埃德寫在最底下】\n我兩邊都看著他們量的。沒有人偷走，也沒有人多走。\n貝琪說，那一定有一邊不算。柯爾說，那為什麼是我們這邊不算？\n我說，那兩邊都算，好不好？他們兩個一起說，不好。\n我現在頭更痛了。",
+      "questions": [
+        {
+          "id": "q7-between-wells-a06-1",
+          "level": "retrieve",
+          "prompt": "柯爾從窗戶走到上井，為什麼要從漁網底下鑽過去？",
+          "choices": [
+            "漁網後面的路比較不會滑",
+            "他想要讓晒網的人看見他",
+            "不可以繞路，要直直地走",
+            "繩子給貝琪她們拿走了"
+          ],
+          "answer": 2,
+          "explanation": "他寫著「中間不可以繞路」。繞過去步數就會變多，量出來的就不是兩個地方中間的距離了。"
+        },
+        {
+          "id": "q7-between-wells-a06-2",
+          "level": "infer",
+          "prompt": "埃德走柯爾那個地方是三十五步，柯爾自己走是三十七步。這表示柯爾量錯了嗎？",
+          "choices": [
+            "沒有，用同一個人的腳去比，兩邊還是一樣",
+            "有，埃德比較會量，應該以三十五步為準",
+            "有，兩個人步數不一樣，一定有一個走歪了",
+            "沒有，可是要兩個人加起來平均才能用"
+          ],
+          "answer": 0,
+          "explanation": "要問的是「兩邊一不一樣遠」。同一個人，用同一雙腳，三十五對三十五，三十七對三十七，都一樣。"
+        },
+        {
+          "id": "q7-between-wells-a06-3",
+          "level": "interpret",
+          "prompt": "貝琪說：「這就是正中間，沒有別的中間了。」這句話哪裡可以同意，哪裡要再想一想？",
+          "choices": [
+            "步數量得對，可是繩子對摺以後會變短，找到的不是正中間",
+            "她說得全對，柯爾的地方比較遠，所以不能算是一樣遠",
+            "她說得全錯，正中間應該是在比較多人住的那一邊才對",
+            "正中間只有一個，可是一樣遠的地方不必在繩子上"
+          ],
+          "answer": 3,
+          "explanation": "大家說好的是「離兩口井一樣遠」，不是「在兩口井的正中間」。正中間是其中一個。柯爾的地方也一樣遠，只是兩邊都遠了一步。"
+        }
+      ],
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "兩個地方，走過去真的都一樣遠。你自己量了一次，又請小龍量一次，牠的步子小，走了一百多步，數到一半忘了，又從頭來。珮娜的床單還是溼的，貝琪站的那個地方，水剛好滴在她的脖子裡面。",
+      "en": "You measure both places yourself, and both are right. Then the dragon tries. Its steps are so small that it needs more than a hundred, and it forgets the number twice. Penna's sheets are still wet. They drip down Becky's neck.",
+      "listen": "drip",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "becky",
+      "text": "立在這裡，會不會滴水？",
+      "en": "If the board stands here, will it get dripped on?",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "kole",
+      "text": "立在我們家窗戶前面，我煮飯的時候，全鎮的人都看得到我煮什麼。……我煮得不好。",
+      "en": "If it stands at my window, the whole town will see what I cook. And I cook badly.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "兩個人都不說話了。你想，既然一樣遠的地方有兩個，會不會還有第三個？你在床單和窗戶中間找了一個地方站，請埃德量，不對，差了一步。你往旁邊移，移過頭了，又差一步。你移來移去，好像在找一塊會動的地板。",
+      "en": "Nobody speaks. If there are two places, could there be a third? You stand somewhere between the sheets and the window. Edd walks it. One step too many. You move over. Now it is one step the other way. It is like hunting for a floor that moves.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "tale",
+      "title": "一整排的蘿蔔",
+      "text": "後來是蘿蔔幫了忙。\n\n貝琪家要煮湯，她從糧倉旁邊的雪底下挖出一籃蘿蔔，放在井邊等著洗。你跟她借了十條，你說，找到一個一樣遠的地方，就放一條蘿蔔。\n\n第一條放在床單底下，第二條放在窗戶前面。你從第一條走到第二條，再往前走幾步，停下來，請人量，三十九步，三十九步。第三條。\n\n「那中間呢？」小龍說。\n\n你回到第一條和第二條中間，這一次你不亂站了，你站在兩條蘿蔔連起來的線上面，請人量。一樣。第四條。\n\n量的人越來越多。埃德拉著繩子跑上井，柯爾跑下井，兩邊喊數字。「三十六半！」「三十六半！」「往這邊一點！」「你踩到蘿蔔了！」有人從麵包店跑出來問在做什麼，貝琪說，在種蘿蔔。\n\n另外一個方向也有。從床單底下，往北邊走，走過洗衣盆，走到鈴樓的旁邊，也是一樣遠。到後來已經不用量了，你只要瞇起一隻眼睛，看那些蘿蔔有沒有排成一直線，有，就放下去。放完才量，每一次都對。\n\n十條蘿蔔用完了。埃德把繩子放下來，手心都磨紅了。大家退到旁邊看，誰也沒有說話。\n\n白白的雪地上，十條蘿蔔，從北邊的鈴樓往南邊的河岸，排成一條線，直得像用尺畫的。上井在線的西邊，下井在線的東邊。\n\n「所以我們都對。」貝琪說。\n\n「都對。」柯爾說。\n\n「那你早上為什麼說我不對？」\n\n「我沒有說！我說妳不在那裡！」\n\n「所以，」埃德說，「不是沒有地方立，是地方太多了。」他把帽子拿下來，抓抓頭，「我以為這樣會比較好選。」\n\n小龍沒有在聽。牠沿著那條線走，走過第一條，第二條，走過最後一條蘿蔔，還一直走。牠的鼻子貼著地，直直地往前。",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "還沒有完！你們沒有蘿蔔了，可是線還有！",
+      "en": "It does not stop here! You have run out of radishes, but the line goes on!",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "小龍走到旗桿底下，頭撞到桿子，才停下來。柯爾走了一趟，到上井，四十步，再走一趟，到下井，四十步。旗桿上的布條飄起來，紅的，藍的，好多是這幾天才綁上去的。每個出門的人都會來這裡，回來的時候也會來。",
+      "en": "The dragon follows the line until its head hits the flagpole. Cole walks it. Forty steps to the upper well. Forty steps to the lower well. Strips of cloth fly above you. Everyone comes here before they leave town, and again when they are back.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "edd",
+      "text": "這根桿子不是隨便立的吧？……是誰立的？",
+      "en": "Somebody did not put this pole here by chance, did they? Who was it?",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "貝琪繞到桿子後面去，忽然「咦」了一聲。桿子背面，差不多跟她的頭一樣高的地方，有兩個生鏽的釘孔，兩個孔底下有一圈鐵箍，箍子裡塞著一小疊爛爛的紙。最外面的幾張一碰就碎了，裡面的還好，字還看得見。",
+      "en": "Becky walks around behind the pole. \"Oh!\" she says. There are two old nail holes there, as high as her head. Below them is an iron ring, and a small pack of paper is stuck inside it. The outer sheets break when she touches them. The inner ones are still good.",
+      "listen": "ring",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "passage",
+      "title": "鐵箍裡的紙",
+      "text": "（一共五張，有的寫得很好看，有的像是蹲著寫的。）\n\n【一】\n湘娜家今天煮了魚湯。自己帶碗。晚來的只有湯，沒有魚。\n　　〔另外一個人的字〕學堂今天提早放學，因為達里老師也要去喝。\n\n【二】\n誰撿到一隻手套？左手的，灰色。　沐恩\n　　〔另外一個人的字〕我撿到一隻右手的，灰色。是不是你的？\n　　〔沐恩〕右手的我有。\n　　〔另外一個人〕那現在你有兩隻右手了。\n\n【三】\n公告板今天重新立好。\n上井的人說要立在上井，下井的人說要立在下井，吵了三天。\n橋恩受不了，拿他搓的繩子來量，量了一個下午，立在這裡。他說，兩邊走來都是四十步，而且人本來就會來。\n上井的人說，橋恩的腳比較短，不算。\n下井的人說，他腳短，兩邊都是用他的腳量的，怎麼不算？\n後來請松尼也走一次。他的腳最長，大家讓路給他過，三十一步，三十一步。\n吵了三天的人都有來看，看完肚子餓了，就回去吃飯。\n\n【四】\n樺娜染了新的布條，藍的十二條，放在旗桿底下的籃子裡，要出門的自己拿。回來記得解下來，還給她，她要洗。\n去年少了三條。她不是要討，她只是問，那三個人回來了沒有？\n\n【五】\n板子貼滿了。舊的誰要拿走？沒有人拿，我就塞在後面。\n　　　　　　　　　　　　　　　　　　　　　　潘恩",
+      "questions": [
+        {
+          "id": "q7-between-wells-c04-1",
+          "level": "infer",
+          "prompt": "從前的公告板立在哪裡？把這疊紙和你們今天量的放在一起看。",
+          "choices": [
+            "床單底下，那裡才是兩口井真正的中間",
+            "旗桿這裡，有釘孔，也是四十步",
+            "上井旁邊，因為吵架是上井的人先開始的",
+            "下井旁邊，因為橋恩住的地方離水比較近"
+          ],
+          "answer": 1,
+          "explanation": "第三張寫「兩邊走來都是四十步」，今天柯爾從旗桿走出去，也是四十步，四十步。桿子背後還有兩個釘孔。"
+        },
+        {
+          "id": "q7-between-wells-c04-2",
+          "level": "interpret",
+          "prompt": "一樣遠的地方有好多個，橋恩為什麼選這一個？",
+          "choices": [
+            "這裡離兩口井最近，每個人走得最少",
+            "人本來就會來這裡，不必特別多走路",
+            "只有這裡沒有人住，不會有人來跟他吵",
+            "他的繩子只有四十步長，再遠就不夠了"
+          ],
+          "answer": 1,
+          "explanation": "他說「而且人本來就會來」。出門綁布條，回來解布條，都在旗桿。離兩口井最近的是床單底下，三十六步，他沒有選那裡。"
+        },
+        {
+          "id": "q7-between-wells-c04-3",
+          "level": "infer",
+          "prompt": "「上井的人說，橋恩的腳比較短，不算。」下井的人怎麼回答，道理才說得通？",
+          "choices": [
+            "腳短的人走得比較仔細，所以比較準",
+            "他是搓繩子的人，量東西一定不會錯",
+            "吵了三天，大家都很累，就算了吧",
+            "同一雙腳量兩邊，要比的是一不一樣"
+          ],
+          "answer": 3,
+          "explanation": "今天埃德的三十五步對三十五步，跟這個道理一樣。腳長腳短，步數會變，兩邊相等不會變。"
+        },
+        {
+          "id": "q7-between-wells-c04-4",
+          "level": "evaluate",
+          "prompt": "第五張只有兩行。這兩行，讓我們今天看得到前面四張。這樣說對嗎？",
+          "choices": [
+            "對，他把沒有人拿的舊紙塞進箍子，紙才留到現在",
+            "對，他每一張都重新抄過一次，所以字才那麼清楚",
+            "不對，紙是貝琪今天剛找到的，跟潘恩沒有關係",
+            "不對，他寫「沒有人拿」，表示舊紙不重要，應該丟掉"
+          ],
+          "answer": 0,
+          "explanation": "他只是懶得丟，順手塞在後面。最外面的幾張爛掉了，替裡面的擋了十八年的雨。"
+        }
+      ],
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "柯爾把第二張念了三遍，每念一遍就笑一次。念到第四遍，他沒有笑，把自己的兩隻手套拿出來，左手的，右手的，看了一下，又放回去。貝琪問大家，那隻左手的手套，後來到底有沒有找到？沒有人知道。",
+      "en": "Cole reads the second paper three times, and he laughs each time. The fourth time he does not laugh. He takes out his own two gloves, a left and a right. Then he puts them away again. \"Did he ever find his left glove?\" asks Becky. Nobody knows.",
+      "listen": "glove",
+      "next": "c05b"
+    },
+    "c05b": {
+      "type": "tale",
+      "title": "湯裡面有沒有魚",
+      "text": "貝琪站在一個倒過來的水桶上，把五張紙大聲念出來。她念東西給人聽最好，念到手套那一張，還學兩個人的聲音，一個高，一個低。旁邊的人越圍越多，笑得很大聲。\n\n「再念第一張！」有人喊。\n\n「湘娜家今天煮了魚湯。」貝琪念，「自己帶碗。晚來的只有湯，沒有魚。」\n\n大家又笑了。笑完，貝琪看見珂拉站在最後面，手上提著燈，她就不念了。\n\n珂拉走過來，伸出兩隻手，把那張紙接過去。\n\n「那天是我爸爸釣到的。」她說，「釣到一條這麼大的。」她用手比了一下，想想，又比大一點，「我媽媽說我們家吃不完，叫我去貼。我貼好回家，已經來了二十幾個人，坐到門外面去了。」\n\n「那妳有沒有吃到魚？」小龍問。\n\n「沒有。」珂拉說，「晚來的只有湯。我去貼那張紙，所以我最晚。」\n\n她說完，自己先笑起來。大家也跟著笑，柯爾笑得最大聲，笑到一半，忽然指著自己。\n\n「我有吃到！」他說，「我吃了兩塊！我那時候二十七、八歲，我坐在妳們家門檻上，有一根刺，卡在這裡，」他指著喉嚨，「妳媽媽叫我嘴巴張開，拿燈照著，用一根小鑷子夾出來的。她把刺放在我手上，說，留著，下次吃慢一點。」\n\n「你有留著嗎？」\n\n「有。放在口袋裡，好多年。」柯爾摸摸口袋，「後來我想不起來那是什麼。我想，我留一根魚刺做什麼？就丟掉了。」他站了一會兒，「我還一直以為，我是不愛吃魚。」\n\n珂拉把紙還給貝琪，貝琪不拿。\n\n「妳貼的，妳收著。」\n\n「不要。」珂拉說，「貼回去。它本來就是要給大家看的。」\n\n小蘆也來了，她沒有擠到前面去，只問第四張在誰那裡。拿到以後，她看了看那個「藍的十二條」，抬起頭，一條一條去數旗桿上的布條，數得嘴唇都在動。數完，她把紙摺好，又打開，再摺好。\n\n「幾條？」你小聲問她。\n\n「藍的，三條。」她說，「跟去年少的一樣多。」",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "order",
+      "prompt": "要找離兩口井一樣遠、又好用的地方，照今天的做法排一排",
+      "items": [
+        "把兩口井中間的繩子拉直，找到正中間",
+        "找到第二個一樣遠的地方",
+        "把兩個地方連起來，看出是一條直線",
+        "沿著直線一直走下去，多找幾個",
+        "挑一個大家本來就會去的"
+      ],
+      "hint": "先有點，才連得成線",
+      "explanation": "有兩個一樣遠的地方，就連得出那條線。線上每一個地方都一樣遠，最後要挑哪一個，就不是用量的了，要看人平常在哪裡走。",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "下午，板子立起來了，就在旗桿旁邊。松尼的門板刨得很平，拼起來一點縫也沒有。柯爾會修屋頂，他在上面加了一片小屋簷。埃德把釘子敲進去，敲一下就停一停，怕又有人說要移。",
+      "en": "That afternoon the board goes up beside the flagpole. Sonny's doors fit together without a gap. Cole mends roofs, so he puts a little one over the top. Edd waits a little after every nail, in case somebody wants to move it.",
+      "listen": "gap",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "becky",
+      "text": "有一件事先說好。板子會貼滿的。貼滿了，舊的怎麼辦？總不能又塞在後面。",
+      "en": "One thing first. The board will fill up. What shall we do with the old papers? We cannot stuff them behind the pole again.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "choice",
+      "prompt": "這次柯爾沒有搶著說。他們都看著你。",
+      "options": [
+        {
+          "text": "每天晚上把舊的拿下來，照日子排好，收到名冊人家去。",
+          "next": "c10a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-board-clean"
+            }
+          ]
+        },
+        {
+          "text": "不要拿。新的貼在舊的上面，想看的人自己往下掀。",
+          "next": "c10b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-board-thick"
+            }
+          ]
+        }
+      ]
+    },
+    "c10a": {
+      "type": "narration",
+      "text": "貝琪說好，乾淨，看得清楚。柯爾說，那誰去收？貝琪說單數的日子上井的收，雙數的日子下井的收。柯爾算了一下，說不公平，有的月份有三十一天，上井的多收一天。貝琪說，那是我們比較勤勞。",
+      "en": "\"Good,\" says Becky. \"Clean and easy to read.\" But who will do it? The upper well on odd days, and the lower well on even days. Cole counts. \"Some months have thirty-one days. You get one day more!\" \"We work harder,\" says Becky.",
+      "listen": "odd",
+      "next": "c11"
+    },
+    "c10b": {
+      "type": "narration",
+      "text": "柯爾說好，這樣走過去摸一摸，就知道鎮上發生過多少事。貝琪說，要是很要緊的事給蓋住了呢？兩個人想了想，決定要緊的事畫一個紅圈，誰也不可以貼在紅圈上面。貝琪說她每次煮湯都要畫紅圈。",
+      "en": "\"Good,\" says Cole. \"It will grow thick, like a book.\" \"And if something important gets covered?\" asks Becky. So they agree on a red circle. Nobody may cover a red circle. \"I will draw one,\" says Becky, \"every time I make soup.\"",
+      "listen": "circle",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "第一張要寫什麼？大家想了好多，歡迎回家，灰渡公告，還有人說要寫一首詩。貝琪說你們慢慢想，她先借一下筆。她寫完，用四根釘子釘好，退後兩步看，字有一點歪。",
+      "en": "What should the first paper say? Welcome home? Greyford News? Somebody wants a poem. \"You go on thinking,\" says Becky. \"Just lend me the pen.\" She writes something and nails it up. Then she steps back to look. The letters lean a little.",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "line",
+      "speaker": "kole",
+      "text": "「貝琪家今天煮了蘿蔔湯。自己帶碗。」……妳那十條蘿蔔，是不是在地上滾過？",
+      "en": "\"Becky has made radish soup today. Bring your own bowl.\" Those ten radishes. Were they not lying on the ground?",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "narration",
+      "text": "「洗過了！」貝琪喊。天快黑的時候，上井的人從坡上走下來，下井的人從水邊走上來，手上都拿著碗。小龍站在板子前面，把那一張念給每一個走過來的人聽，雖然大家都看得懂。",
+      "en": "\"I washed them!\" shouts Becky. As it gets dark, people come down the hill from the upper well and up from the river. They all have bowls in their hands. The dragon stands at the board and reads the paper to every one of them. They can read it perfectly well.",
+      "next": "c13b"
+    },
+    "c13b": {
+      "type": "tale",
+      "title": "四十步",
+      "text": "那鍋湯，本來說好給八個人喝的，後來來了二十幾個。\n\n貝琪把鍋子搬到旗桿底下，下面生了一小堆火，大家圍著鍋子站，碗捧在手上，熱氣把臉都遮住了。有人說蘿蔔有一點苦，有人說不會啊，很甜，後來才知道，他們兩個吃的是同一條的兩頭。\n\n最後一個到的是柯爾。他為了找碗，把家裡翻了一遍，跑得氣喘喘的，站在鍋子前面，用渡口話說：「歹勢，我來晏矣。」\n\n「晚來的只有湯。」貝琪說。她把湯勺伸到鍋子最底下，撈了好幾下，撈出三塊蘿蔔，全部放進他的碗裡。\n\n柯爾把碗喝乾，走到公告板前面，貼了第二張。上面寫著，下井柯爾家，明天煮湯。底下用小字寫，他煮得不好，先說好，不可以笑。\n\n「有魚嗎？」小龍問。\n\n「有。」柯爾說，「刺我會先挑掉。」\n\n約恩喝完湯，不回家，在那裡走來走去。原來他也想知道自己是幾步。他從旗桿走到上井，再走回來，說三十九，又說不對，中間咳了一下，那一步不知道有沒有算。後來每個人都去走了，月亮很亮，雪地上都是人，有人往坡上走，有人往水邊走，嘴巴都在數，走到了就大聲喊。\n\n「四十一！」\n\n「三十七！」\n\n「五十二！」那是珂拉。她慢半拍，步子又小。\n\n沒有兩個人喊的數字一樣，可是每一個人，走去上井是多少，走去下井就是多少，一步也沒有差。\n\n貝琪跟柯爾走到一半，在線上遇到了。一個要回上井，一個要回下井，雪地上那十條蘿蔔已經煮掉了，只剩下十個小小的坑。\n\n「妳的步子好大。」柯爾說。\n\n「你的好小。」貝琪說。\n\n他們又站在那裡吵了起來。小龍打了一個呵欠，說，這個是吵好玩的，牠現在聽得出來了。",
+      "glossary": [
+        {
+          "word": "歹勢，我來晏矣",
+          "meaning": "渡口話，就是臺語，念作 pháinn-sè, guá lâi uànn--ah，不好意思，我來晚了"
+        }
+      ],
+      "next": "c14"
+    },
+    "c14": {
+      "type": "branch",
+      "if": {
+        "flag": "q7-board-clean"
+      },
+      "then": "x01",
+      "else": "x02"
+    },
+    "x01": {
+      "type": "ending",
+      "endingId": "clean-board",
+      "title": "公告板立在旗桿旁邊",
+      "entry": "離兩口井一樣遠的地方不只一個。放了十條蘿蔔才看出來，它們排成一條直線，線走到底，就是旗桿。橋恩從前也選這裡，他說人本來就會來。鐵箍裡還有五張舊的紙。板子上的紙，每天晚上收到名冊人家去。沐恩的左手手套，我寫了一張貼上去問，還沒有人回答。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 35
+        }
+      ]
+    },
+    "x02": {
+      "type": "ending",
+      "endingId": "thick-board",
+      "title": "公告板立在旗桿旁邊",
+      "entry": "新的紙貼在舊的上面，最底下是鐵箍裡找到的那五張。以後不管貼多厚，掀到最後，都是湘娜家的魚湯。公告板立在旗桿旁邊，離兩口井都是四十步。一樣遠的地方很多，放了十條蘿蔔才看出來，它們排成一條直線。橋恩從前也選這裡，他說人本來就會來。貝琪每次煮湯都要畫紅圈。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 35
+        }
+      ]
+    }
+  }
+}

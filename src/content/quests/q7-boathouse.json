@@ -1,0 +1,828 @@
+{
+  "questId": "q7-boathouse",
+  "title": "三張畫蓋回一間船屋",
+  "curriculum": [
+    "數 S-7-2",
+    "藝 視 E-IV-4",
+    "社 地Af-IV-1"
+  ],
+  "grade": 7,
+  "thread": "daily",
+  "status": "published",
+  "zone": "greyford",
+  "giver": "埃德",
+  "note": "河邊收船的屋子給水帶走了，只留下三張畫。三個木匠照著畫，各蓋出一間不一樣的。",
+  "needs": [
+    "done:m7-before-daybreak"
+  ],
+  "cast": {
+    "edd": "埃德",
+    "ada": "艾妲",
+    "gada": "嘉黛",
+    "olsen": "歐森",
+    "pelle": "培力",
+    "nico": "尼可",
+    "cora": "珂拉"
+  },
+  "beats": [
+    {
+      "object": "ed7",
+      "at": "a01",
+      "until": "b01",
+      "objective": "埃德蹲在小漁船旁邊掃雪。跟他說你們回來了"
+    },
+    {
+      "object": "boat-sketches",
+      "at": "b01",
+      "until": "c01",
+      "objective": "碼頭的木箱上攤著三張舊畫。過去看清楚，每一張是站在哪裡畫的"
+    },
+    {
+      "object": "three-frames",
+      "at": "c01",
+      "until": "d01",
+      "objective": "三個木匠都說自己蓋好了。去河邊看看那三間"
+    },
+    {
+      "object": "nico-grey",
+      "at": "d01",
+      "until": "e01",
+      "objective": "有一張畫是站在燈臺上畫的。去問尼可"
+    },
+    {
+      "object": "cora-grey",
+      "at": "e01",
+      "until": "f01",
+      "objective": "珂拉說，她好像睡過那扇門。去渡口找她"
+    },
+    {
+      "object": "boat-sketches",
+      "at": "f01",
+      "objective": "門帶回來了。回木箱旁邊，大家在等你決定門檻"
+    }
+  ],
+  "adds": [
+    {
+      "id": "boat-sketches",
+      "kind": "clue",
+      "sprite": "crate",
+      "name": "攤著畫的木箱",
+      "at": [
+        7,
+        25
+      ],
+      "when": "before",
+      "talk": [
+        "三張畫用石頭壓著，風一吹，邊邊就翹起來。埃德每次走過去，都用手掌把它們壓平一次。"
+      ]
+    },
+    {
+      "id": "three-frames",
+      "kind": "clue",
+      "sprite": "crate",
+      "name": "三間木箱屋",
+      "at": [
+        4,
+        24
+      ],
+      "when": "before",
+      "talk": [
+        "三堆木箱排在河邊，每一堆都不一樣。小龍從這一間鑽到那一間，說牠要先住住看。"
+      ]
+    },
+    {
+      "id": "gada-grey",
+      "kind": "npc",
+      "sprite": "woman",
+      "name": "嘉黛",
+      "at": [
+        6,
+        23
+      ],
+      "when": "before",
+      "talk": [
+        "「木頭先放一夜。明天再鋸。」"
+      ]
+    },
+    {
+      "id": "new-boathouse",
+      "kind": "clue",
+      "sprite": "house",
+      "name": "河邊的船屋",
+      "at": [
+        4,
+        23
+      ],
+      "size": [
+        3,
+        2
+      ],
+      "when": "after",
+      "talk": [
+        "門開著，裡面有新木頭的味道。小漁船吊在正中間，船底離地一個手掌，正在滴水。"
+      ]
+    },
+    {
+      "id": "crate-house",
+      "kind": "clue",
+      "sprite": "crate",
+      "name": "小龍的木箱屋",
+      "at": [
+        2,
+        24
+      ],
+      "when": "after",
+      "talk": [
+        "三間木箱屋只留下一間，前面一格，中間三格，後面兩格。門口有爪子刻的兩個字：「有人」。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "quay-boat",
+      "talk": [
+        "小漁船晚上不睡在河邊了。埃德用繩子把它拉進船屋，左邊剩一個手掌，右邊也剩一個手掌。"
+      ]
+    },
+    {
+      "object": "ed7",
+      "talk": [
+        "「從前我一下雪就睡不好，要起來幫船掃雪。昨天我睡到天亮，醒來還嚇了一跳。」"
+      ]
+    },
+    {
+      "object": "cora-grey",
+      "talk": [
+        "「我換了一張新的床板，好平，平得我睡不著。後來我自己在上面刻了一行字，就睡著了。」"
+      ]
+    },
+    {
+      "object": "new-boathouse",
+      "ending": "flat-door",
+      "talk": [
+        "側門沒有門檻，牆上掛著一塊擋水板，旁邊寫著：「過了第六級，插上。」葛瑞每個月初五從這裡進來，一次也沒有踢到腳。",
+        "門邊有一行舊字，是刻的。你把手指放上去，摸得出每一筆。"
+      ]
+    },
+    {
+      "object": "new-boathouse",
+      "ending": "ramp-door",
+      "talk": [
+        "側門外面鋪了一段長長的斜坡，走得慢的人扶著欄杆就上得來。門檻還是那麼高，坐著看河剛剛好。",
+        "門邊有一行舊字，是刻的。你把手指放上去，摸得出每一筆。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "蓋房子要畫好幾張圖",
+    "kind": "why",
+    "text": "故事裡的三張畫，在真的世界裡，蓋房子的人到現在還是這樣畫。從上面看，畫出房間怎麼排、門開在哪裡，叫做平面圖。站在外面，正對著一面牆看，畫出有多高、窗戶開在哪裡，叫做立面圖。還有一種，像拿刀子把房子從中間切開來看，看得見每一層樓有多高，叫做剖面圖。一張圖只能說一個方向的事，所以要好幾張放在一起對。下次在工地的圍籬上看到圖，可以先找找看，畫的人是站在哪一邊看的。",
+    "sketch": [
+      "平面圖",
+      "立面圖",
+      "剖面圖"
+    ],
+    "sources": [
+      "https://vocus.cc/article/663b3e38fd897800014618b5"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "一月十六日中午，你們又走進界石裡面了。前天傍晚，你們把汀娜送到晚梨村，才知道再往西的路給塌下來的雪堵住一段，要等十天才清得開。汀娜說她剛好可以抄簿子。你和小龍、希爾薇就跟著一輛車走回來。",
+      "en": "It is noon on January sixteenth, and you are back in Greyford. Two days ago you took Tina to Late Pear Village. Snow had blocked the road going west. It would take ten days to clear. So you, the dragon and Sylvie came back with a wagon.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "tale",
+      "title": "推車上三個木匠",
+      "text": "車上坐著三個從東橋來的木匠，要來幫灰渡修房子。說坐著也不對，路上有一半的時間，是他們三個加上你們三個一起在推。\n\n第一個叫嘉黛，五十五歲，從小跟著爸爸修橋。她話很少，你跟她走了一天半，一共聽見九句，其中四句是「推」。\n\n第二個叫歐森，六十一歲，嗓門很大，說什麼都說得很肯定。他說往左邊走一定比較近，大家就往左邊走，走到一條結冰的水溝前面。他看了一會兒，說，這條水溝一定是昨天才有的。\n\n第三個叫培力，二十四歲，第一次出遠門做工。他每一樣東西都要量三遍。早上他量了自己的麵包，量了嘉黛的麵包，量完坐在那裡想了很久，把自己的那一塊掰了一小截給她，再量一次。\n\n「你在做什麼？」小龍問。\n\n「剛剛差半根手指。」培力說，「現在一樣長了。」\n\n嘉黛把那一小截吃掉了。她說：「好了。推。」\n\n培力看著她的嘴巴，又看看自己手上的麵包。你知道他在想什麼，現在又差半根手指了。\n\n小龍很喜歡這三個人，因為推車要一起喊，喊的時候牠最大聲。牠喊了一個早上，喊到嗓子啞了，才發現車輪邊的那塊木楔子沒有拿掉，大家等於拖著一塊木頭推了一個早上。歐森說他早就知道了。大家問他，知道怎麼不說？他說，他以為那是東橋人的規矩。\n\n嘉黛把木楔子撿起來，看了看，放進你的口袋。\n\n「留著。」她說，「以後想罵人，先摸一摸。」\n\n過了界石，歐森第一個停下來。煙囪在冒煙，你數了數，十一根，比你們走的那天多了兩根。鐵匠家旁邊有人在劈柴，劈一下，停一下，好像還不太習慣自己劈得出聲音。\n\n「我聽說這裡一個人也沒有。」歐森說。這一次他說得很小聲，也不怎麼肯定。\n\n培力拿出尺，想量什麼，又收起來了。",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "埃德在碼頭邊，拿著掃把，一下一下掃小漁船上的雪。船翻過來扣在地上，像一隻縮著脖子的烏龜。他掃完了，抬頭看看天，天上又飄下來幾片，他就再掃一次。",
+      "en": "Edd is on the quay with a broom, brushing snow off the little fishing boat. It lies upside down like a turtle. When he finishes, a few more flakes come down. He looks up, and he starts again.",
+      "listen": "broom",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "edd",
+      "text": "又下了。……沒有屋子收，船底會裂。補好才四天，我捨不得它睡在外面。",
+      "en": "Snow again. We have no house for it, and the wood will crack. I mended it only four days ago. I hate to leave it outside.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "水邊街最後面不是有一間船屋嗎？葛瑞睡的那一間！",
+      "en": "But there is a boathouse at the end of Water Street! The one where Gray sleeps!",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "埃德說，那一間是造船用的，在高的地方，門也朝著街。收船的是另外一間，就在水邊，全鎮的小船晚上都睡在裡面。四百一十三年那場大水，造船的留下來了，收船的連一塊板子也沒有剩。",
+      "en": "That one is for building boats, says Edd. It stands higher up. The house for keeping boats was right by the water. All the small boats slept there at night. The flood took it, every last board.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "「沒有剩也沒有關係。」艾妲從名冊人家跑過來，手上抓著幾張紙，跑得圍巾都掉了。汀娜的架子底下有一箱沒寫字的紙，她去幫忙整理，翻過來才發現，沒寫字的那一面，後面有畫。",
+      "en": "Ada comes running from the roll house with some papers in her hand. She was tidying a box of blank paper for Tina. But when she turned the sheets over, there were drawings on the back.",
+      "listen": "drawings",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "ada",
+      "text": "爸爸你看，三張！都是船屋！……這一張好醜喔。咦，這一張是我畫的。",
+      "en": "Look, Dad, three of them! All of the boathouse! This one is so ugly. Oh. I drew this one.",
+      "listen": "ugly",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "你們把三張紙攤在木箱上，用石頭壓好。一張是在河上畫的，一張是站在旁邊畫的，還有一張最奇怪，看不到牆，也看不到門，只有屋頂。三個木匠把頭湊在一起，誰也不說話。",
+      "en": "You spread the three papers on a crate and hold them down with stones. One was drawn from the river, and one from the side. The third is the strangest. It shows no walls and no door, only roofs.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "passage",
+      "title": "船屋的三張畫",
+      "text": "（你怕紙給風吹破，把三張都描在手札上。畫的人都用一格一格來畫，一格是三步寬、三步深，高一層樓。塗黑的，就是有屋子的地方。）\n\n【第一張】寫在練字紙的背面，炭筆塗得很用力。\n　　□　■　□\n　　■　■　□\n　　■　■　■\n　　左　中　右\n我坐在爸爸的船上畫的，船一直動，所以歪歪的。爸爸說畫完才可以吃糖，所以後面畫得比較快。\n左邊有兩排。前面那一排比較矮，屋頂上睡著一隻貓。貓的後面還有一面牆，牆上有窗，窗戶裡有人在罵貓。\n右邊矮矮的那一格，看起來很遠，很小。裡面掛著好多繩子，像麵線。\n左邊的牆腳露出兩隻腳，那是沐恩伯伯。別的地方給牆擋住了。他在晒太陽。\n　　　　四百零七年夏天　艾妲，八歲\n\n【第二張】寫在一張估價單的背面，墨水，線很直。\n　　□　■　□\n　　■　■　□\n　　■　■　■\n　　後　中　前\n從上游那一邊看，河在我的右手邊。\n要換的東西：靠河的柱子一根，中間的屋梁一條。柱子去年就說要換了，今年真的要換。\n我面前這面牆，板子從頭釘到尾，沒有門，也沒有窗。板子還很好，不用換。\n　　　　四百零三年冬天　松尼\n\n【第三張】畫在燈臺包燈芯的薄紙上，線很細。\n　　■　■　■　　後\n　　■　■　□　　中\n　　□　■　□　　前（河在這一邊）\n　　左　中　右\n師父出的功課：站在燈臺上往下看，看得見的畫下來，看不見的不可以畫。\n草地上有一條踩得白白的小路，從水邊街過來，走到左邊那面牆，就沒有了。最前面那一格的屋頂是溼的，剛剛有船進去。\n沐恩伯伯每天下午都走那條路。我今天看了一個下午，牆腳沒有人。\n　　　　四百一十二年秋天　尼可，十二歲",
+      "questions": [
+        {
+          "id": "q7-boathouse-b02-1",
+          "level": "infer",
+          "prompt": "第一張的右邊有矮矮的一格。跟第三張放在一起看，那一格其實在哪裡？",
+          "choices": [
+            "在最前面，船要進門的地方",
+            "在正中間，最高那一格的底下",
+            "在最後面，離河最遠的那一排",
+            "在左邊，貓睡覺的屋頂旁邊"
+          ],
+          "answer": 2,
+          "explanation": "第三張的右邊那一行，只有「後」那一排塗黑。艾妲也寫了，那一格「看起來很遠，很小」。她在河上，看得到它，可是看不出它有多後面。"
+        },
+        {
+          "id": "q7-boathouse-b02-2",
+          "level": "infer",
+          "prompt": "松尼那一張，為什麼看不出左邊和右邊的房間？",
+          "choices": [
+            "他站在側邊看，左右疊在一起了",
+            "他只畫要修的地方，別的都省略了",
+            "那一年，左邊和右邊都還沒有蓋",
+            "估價單的紙太小，畫不下整間屋子"
+          ],
+          "answer": 0,
+          "explanation": "他寫著「從上游那一邊看，河在我的右手邊」。站在側邊，看得出前、中、後，左右就前後重疊，看不出來了。每一張畫都有一個方向是看不見的。"
+        },
+        {
+          "id": "q7-boathouse-b02-3",
+          "level": "interpret",
+          "prompt": "四百零七年，沐恩伯伯坐在牆腳。四百一十二年，小路還是走到牆邊，牆腳卻沒有人。把三張放在一起，最可能是哪一種情形？",
+          "choices": [
+            "他那幾年搬了家，不走這條路了",
+            "尼可站得太高，把牆腳的人看漏了",
+            "艾妲那時候太小，把腳畫錯地方了",
+            "牆上後來開了門，他走進去了"
+          ],
+          "answer": 3,
+          "explanation": "尼可寫「每天下午都走那條路」，路又走到牆邊就沒有了。松尼畫牆的時候是四百零三年，那時候沒有門。中間那幾年，牆上可能多了什麼。這是推想出來的，三張畫都沒有直接寫。"
+        },
+        {
+          "id": "q7-boathouse-b02-4",
+          "level": "evaluate",
+          "prompt": "要照這三張畫蓋房子，動手以前最該先弄清楚哪一件事？",
+          "choices": [
+            "三張裡面，哪一張畫得最直、最漂亮",
+            "每一張是誰，在哪一年、站在哪裡畫的",
+            "三張裡面，哪一張最早畫，就聽那一張",
+            "畫的人裡面，誰的年紀最大、最有經驗"
+          ],
+          "answer": 1,
+          "explanation": "三張都老實，看起來卻不一樣，因為站的地方不同，年份也不同。知道這兩件事，才對得起來。艾妲的那張最歪，後院那一格有多遠，卻只有她寫出來。"
+        }
+      ],
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "「簡單。」歐森拿走第一張，「一定是從門口看才準。」培力小心地拿了第二張，因為那一張有線，可以量。剩下第三張，嘉黛拿起來，轉了一圈，又轉一圈，摺好，放進口袋。她說：「明天看。」",
+      "en": "\"Easy,\" says Olsen, and he takes the first drawing. \"From the front, of course.\" Perry takes the second one, because its lines are straight. The third is left. Gada turns it around once, and then again. \"Tomorrow,\" she says.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "你看見培力把紙拿在手上，最高的那一格在中間，最矮的在右邊。你想起船屋的門朝著河，就跟他說，你拿反了，矮的應該在左邊。培力趕快把紙翻過去，連著說了兩次對不起，對紙也說了一次。",
+      "en": "You look at the paper in Perry's hand. The low part is on the right. You think the river should be on the left. \"You are holding it the wrong way,\" you tell him. He turns it over at once. He says sorry to you, and then to the paper.",
+      "listen": "wrong",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "choice",
+      "prompt": "三個人各拿一張，已經要去搬木頭了。你要怎麼說？",
+      "options": [
+        {
+          "text": "「先蓋小的吧。用木箱疊給大家看，疊錯了，搬開就好。」",
+          "next": "b06a"
+        },
+        {
+          "text": "「我覺得一張不夠。可是我說不出來，缺的是什麼。」",
+          "next": "b06b"
+        }
+      ]
+    },
+    "b06a": {
+      "type": "narration",
+      "text": "三個人都說好。碼頭上有兩排空木箱，方方的，跟凳子一樣高。一個箱子當一格，誰的船屋疊得出來，大家一看就知道。歐森說，不用兩天，他一個下午就夠了。",
+      "en": "All three of them agree. There are empty crates on the quay, about as high as a stool. One crate can stand for one square. \"I only need an afternoon,\" says Olsen.",
+      "next": "b07"
+    },
+    "b06b": {
+      "type": "narration",
+      "text": "歐森說，說不出來就是沒有。嘉黛看了你一眼，走過去踢踢碼頭邊的空木箱，方方的，跟凳子一樣高。「先疊。」她說，「一箱一格。疊了就知道。」",
+      "en": "\"If you cannot say it, then there is nothing,\" says Olsen. Gada looks at you. Then she kicks an empty crate by the quay. It is as high as a stool. \"Build small first,\" she says. \"One crate, one square. Then we will see.\"",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "edd",
+      "text": "疊好了叫我。裡面要放得進船喔。",
+      "en": "Call me when they are done. And remember, a boat must fit inside.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "一月十七日傍晚，河邊多了三間船屋，每一間都只到你的肩膀。三個木匠各站在自己的屋子旁邊，手插在腰上，臉上都有同一種表情。再過去一點，希爾薇抿著嘴，看著河。",
+      "en": "By the evening of January seventeenth there are three boathouses by the river. Each one comes up to your shoulder. The three carpenters stand beside them, looking very proud. Sylvie is trying hard not to laugh.",
+      "listen": "proud",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "tale",
+      "title": "住起來怎麼樣",
+      "text": "歐森的船屋最氣派。從碼頭上看過去，左邊兩層，中間三層，右邊一層，跟第一張畫一模一樣。\n\n「怎麼樣？」歐森說。\n\n你繞到旁邊去看，看到一半就走完了。它只有一個箱子那麼深。從前面看是一間屋子，從旁邊看是一根柱子。小龍從左邊的門進去，馬上從後面出來了。\n\n「我還沒有進去耶。」小龍說，「我是不是已經出來了？」\n\n「裡面的東西可以靠牆放。」歐森說。\n\n「哪一面牆？」\n\n歐森想了想。「一定有一面。」他說。\n\n培力的船屋在第二個。他後來把紙轉來轉去，不知道該信你還是信自己，就兩邊都量了，結果疊出來是對的。前面一層，中間三層，後面兩層，直直的一排，每一條縫都對得很齊。從旁邊看，跟第二張畫一樣。從前面看，跟一根煙囪一樣。\n\n小龍從前面鑽進去。你聽見牠在裡面說：「好長喔。」過了一會兒又說：「我轉不過來。」再過一會兒，牠的屁股先出來了，尾巴上掛著一塊木屑。\n\n「住起來怎麼樣？」培力很緊張地問，手上拿著尺，準備要記。\n\n「像襪子。」小龍說。\n\n嘉黛那一間在最後面。後面三格，中間兩格，前面一格，照著第三張排得清清楚楚，連那條白白的小路，她都撒了一條木屑。可是整間屋子只有一個箱子高。\n\n「二樓呢？」歐森問。\n\n「紙上沒有。」嘉黛說。\n\n「三樓呢？」\n\n「也沒有。」\n\n小龍很高興，牠跳到屋頂上躺下來，翻了一個身，說這一間最好，屋頂都可以睡。牠一翻身，才發現屋頂就是屋子，屋子就是屋頂。\n\n「小漁船放哪裡？」埃德問。\n\n嘉黛看著自己的船屋。她蹲下來，看了很久。\n\n「放上面。」她說。\n\n三間屋子排成一排，太陽從後面照過來，影子落在雪地上，也是三個樣子。艾妲笑得蹲在地上，笑到一半，她忽然說：「可是我小時候看到的，真的是歐森那樣耶。」\n\n「我說吧！」歐森說。\n\n「我從旁邊看，也真的是培力那樣。」埃德說。\n\n大家都轉過頭去看嘉黛那一間。沒有人說得出來從天上看是什麼樣子，因為誰也沒有從天上看過。",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "你繞著三間屋子走了兩圈，數了數箱子。歐森用了六個，培力用了六個，嘉黛也用了六個。三個人聽見了，都很高興，歐森說這就對了，一定就是六格。",
+      "en": "You walk around the three houses twice and count the crates. Olsen used six, Perry used six, and Gada used six, too. All three are pleased. \"There you are,\" says Olsen. \"Six it is.\"",
+      "listen": "count",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "testify",
+      "speaker": "olsen",
+      "prompt": "歐森說得很大聲，也很肯定。哪幾句站不住腳？拿畫給他看",
+      "claims": [
+        {
+          "text": "正中間那裡最高，有三層。"
+        },
+        {
+          "text": "船屋就是一排，我從前面看得清清楚楚。",
+          "evidence": "plan",
+          "reply": "……前面、中間、後面，三排。我站在前面，後面的都給前面的擋住了。那我看到的不是假的，是只有一面。"
+        },
+        {
+          "text": "右邊那間矮的，跟大門一樣靠著河。",
+          "evidence": "far",
+          "reply": "很遠，很小。……她八歲就寫了，我六十一歲沒有看見。"
+        },
+        {
+          "text": "左邊那面牆有個側門，松尼四百零三年就裝好了。",
+          "evidence": "wall",
+          "reply": "從頭釘到尾，沒有門。好，那個門，不管有沒有，都是後來的事。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "plan",
+          "title": "第三張　尼可",
+          "quote": "看得見的畫下來，看不見的不可以畫。"
+        },
+        {
+          "id": "far",
+          "title": "第一張　艾妲",
+          "quote": "右邊矮矮的那一格，看起來很遠，很小。"
+        },
+        {
+          "id": "wall",
+          "title": "第二張　松尼",
+          "quote": "我面前這面牆，板子從頭釘到尾，沒有門，也沒有窗。"
+        },
+        {
+          "id": "boat",
+          "title": "第一張　艾妲",
+          "quote": "我坐在爸爸的船上畫的，船一直動，所以歪歪的。"
+        }
+      ],
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "培力把尺收起來。他小聲問，會不會三張畫的是同一間，只是每個人都少看了一邊？他問完，馬上又說對不起，好像踩到了誰的腳。嘉黛走到他後面，在他的背上拍了一下，拍得他往前跨了一步。",
+      "en": "Perry puts his ruler away. \"What if it is all one house?\" he asks quietly. \"What if each of them missed a side?\" Then he says sorry at once. Gada gives him a pat on the back. He almost falls over.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "gada",
+      "text": "對。同一間。……一張只說得出一邊。",
+      "en": "Yes. One house. One drawing tells one side.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "你從歐森那裡搬兩箱，從培力那裡搬兩箱，往嘉黛的船屋上面疊。中間疊三層，後面疊兩層。疊到左後面，你停住了。要是這一格也是兩層，或是只有一層，從前面、旁邊、上面看，都有辦法說得通。",
+      "en": "You start to put the crates together on top of Gada's floor. Three in the middle, two at the back. Then you stop. Some squares could be one high or two high. From the front, the side and the top, it would look just the same.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "你用不一樣的疊法試了好幾次，每一次都繞出去，前面看一遍，旁邊看一遍，再爬上木箱往下看。至少有五種，樣子都對得上三張畫。天快黑了，小龍從箱子縫裡探出頭，說牠可以五間都住。",
+      "en": "You try it one way, and then another. Each time you look from the front, from the side and from above. At least five ways fit all three drawings. It is getting dark. The dragon puts its head out between two crates. It could live in all five, it says.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "「這一張是我畫的。」後面有人說。尼可站在那裡，手縮在手套裡，看著第三張紙。他數了四拍，才又開口：「那是功課。師父有批改。後半張，還夾在燈臺的簿子裡。」",
+      "en": "\"I drew that one,\" says a voice behind you. It is Nico. He is looking at the third drawing. He counts four beats before he speaks again. \"It was my homework. My teacher marked it. The other half is still in the lamp book.\"",
+      "listen": "homework",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "一月十八日，雪停了。尼可帶你們爬上燈臺，第四級照樣嘎吱一聲。他把窗戶推開一點，用身體擋在前面，叫你們一個一個看，手扶著窗臺，肚子不可以超過去。",
+      "en": "On January eighteenth the snow stops. Nico takes you up the lamp tower. The fourth step still creaks. He opens the window a little. You look out one at a time. \"Hold the sill,\" he says. \"Do not lean out.\"",
+      "listen": "window",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "從這裡往下看，河邊的雪白白的一片，上面有好多黑黑的小點，排得很整齊。那是船屋柱子斷掉以後，留在土裡的根。站在河邊的時候，雪蓋著，你走過去好幾次，只覺得地上凹凹凸凸的。",
+      "en": "From up here the river bank is white. But there are small black dots in the snow, in neat lines. They are what is left of the old posts. You walked over them many times and never knew.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "你數了一遍，十三個。後面一排四個，再來一排四個，再來三個，靠河的只有兩個。把點和點連起來，跟尼可的畫一模一樣，連缺掉的三個角，都缺在同樣的地方。",
+      "en": "You count thirteen dots. Four, then four, then three. Near the river there are only two. If you join them up, you get the same shape as Nico's drawing.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "nico",
+      "text": "前面看，只看得到四根。別的都藏在後面。……我那時候數得很快，師父叫我數三次。",
+      "en": "From the front you see only four posts. The others hide behind them. I counted too fast, so my teacher made me count three times.",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "passage",
+      "title": "尼可的功課",
+      "text": "（尼可的字寫得很擠。空白的地方都是師父莫利的字，上面寫一句海語，底下再寫一次意思。）\n\n【功課】收船屋，從上面看\n我從上面看，看得到六格。數了三遍。\n　　Six on top. How many inside?\n　　上面六格。裡面有幾格？\n\n裡面我看不見。您說看不見的不可以畫。\n　　Good. Do not draw it. Go and ask.\n　　很好，不要畫。下去問人。問到了，把名字寫在旁邊。\n\n我去問了六個人。\n橋恩說，他的繩子放在右後面那一格，只有一層，上面就是屋頂，下大雨會漏。\n松尼說，正中間最高，三格疊在一起。船底要修的時候，就從那裡把船吊起來，人站在下面，仰著頭補，補到脖子抽筋。\n溫妮說，他們家的油桶放在左後面，在樓上。\n溫德說，沒有，在樓下，他昨天才踢到。他們家租了兩格，樓上樓下都是。兩個人說的都對，還是吵了一架。\n浦恩說，靠河那一格是船進門的地方，只有一層，什麼東西都不可以放。放了，晚上他就搖燈，把人叫回來搬走。\n埃德說，一共十格，六格收錢，四格不收。他收過錢，不會記錯。我問他哪四格不收，他說他要去划船了。\n\n剩下兩個地方，沒有人跟我說。\n一個是左邊中間。一個是正中間的後面。\n　　Look at the cat.\n　　看看貓。\n\n我看了，看到太陽下山。貓在左邊中間的屋頂上睡覺。有人喊吃飯，牠站起來，從那裡跳一下，就跳到地上了。別的屋頂牠都要先爬樹。\n　　So?\n　　所以呢？\n\n所以左邊中間只有一層。\n　　Yes. Now count.\n　　對。現在你可以算了。\n\n（最底下，有人用紅筆畫了一個圈，旁邊寫：）\n　　You asked six people. That is the real homework.\n　　你問了六個人。真正的功課是這個。",
+      "questions": [
+        {
+          "id": "q7-boathouse-d05-1",
+          "level": "infer",
+          "prompt": "十格裡面，尼可問到的和看到的已經有八格。正中間後面那一個地方，有幾層？",
+          "choices": [
+            "一層",
+            "兩層",
+            "三層",
+            "三張畫都沒有畫，算不出來"
+          ],
+          "answer": 1,
+          "explanation": "右後一格，正中三格，左後兩格，靠河一格，左中一格，加起來八格。埃德說一共十格，剩下的兩格就在正中間後面。只看三張畫有五種疊法，多了「十格」和「貓」，就只剩一種了。"
+        },
+        {
+          "id": "q7-boathouse-d05-2",
+          "level": "retrieve",
+          "prompt": "What did Morley tell Nico to do when he could not see inside?",
+          "choices": [
+            "To draw it anyway.",
+            "To wait for the cat.",
+            "To climb onto the roof.",
+            "To go and ask people."
+          ],
+          "answer": 3,
+          "explanation": "“Do not draw it. Go and ask.” 看不見的，不要自己畫上去，下去問知道的人。"
+        },
+        {
+          "id": "q7-boathouse-d05-3",
+          "level": "interpret",
+          "prompt": "溫妮說樓上，溫德說樓下。尼可是怎麼處理這兩句話的？",
+          "choices": [
+            "再問清楚，發現兩句合起來才完整",
+            "挑他比較喜歡的那一個人的話來寫",
+            "覺得兩個人都在騙他，把這兩句劃掉",
+            "請師父替他決定，樓上和樓下哪個對"
+          ],
+          "answer": 0,
+          "explanation": "他寫下他們家租了兩格，「兩個人說的都對」。那三張畫也是這樣，每一句都沒有錯，每一句也都少了一點。"
+        },
+        {
+          "id": "q7-boathouse-d05-4",
+          "level": "evaluate",
+          "prompt": "莫利說「真正的功課是這個」。把這一句和三張畫放在一起想，他要尼可學會的，最接近哪一件事？",
+          "choices": [
+            "把每一格都畫滿，不要讓人家看出空白",
+            "站得越高，就看得越清楚，不用再問別人",
+            "知道自己哪裡看不見，再去問看得見的人",
+            "數東西的時候要很快，才不會忘記"
+          ],
+          "answer": 2,
+          "explanation": "尼可從上面看得最清楚，還是有四格藏在底下。他沒有亂畫，他去問橋恩、松尼、溫妮、溫德、浦恩、埃德，一個人知道一點。"
+        }
+      ],
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "你在手札上寫：右後一層，左後兩層，中間三層，後面中間兩層，左中一層，靠河一層。一共十格。寫完，你忽然發現，這張紙上問過的六個人，現在還在灰渡的，只有埃德一個。",
+      "en": "You write it all down: one, two, three, two, one, one. Ten squares. Then you see something. Nico asked six people. Only Edd is still here.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "培力替你把木箱疊好。這一次用了十個，從前面看是歐森的，從旁邊看是他自己的，從上面看是嘉黛的。三個人各站一邊，誰也不肯換位子。歐森第一個開口。",
+      "en": "Perry puts up ten crates. From the front it is Olsen's house. From the side it is his own. From above it is Gada's. The three of them stand on three sides and look. Olsen speaks first.",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "olsen",
+      "text": "我說吧，一定是同一間。",
+      "en": "I told you so. It had to be the same house.",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "正中間後面那兩格，埃德一拍頭就想起來，是潘恩放油漆的。只有左邊中間那一格，沒有人說得出是誰家的。小路走到那裡，貓睡在上面，牆上到底有沒有門，誰也不知道。埃德說那一格他沒有收過錢，為什麼不收，他想不起來。",
+      "en": "One thing is still a puzzle. Nobody can say who used the square in the middle on the left. The path goes there. The cat slept on top. Was there a door? Edd scratches his head. He never took money for that one. But why?",
+      "listen": "puzzle",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "line",
+      "speaker": "cora",
+      "text": "側面的門？……是不是這麼寬，下面沒有門檻，摸起來一粒一粒的？",
+      "en": "A side door? Was it this wide, with no step, and little bumps all over it?",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "珂拉站在人群最後面，手上還拿著燈。她把兩隻手張開來比，比完，臉色有一點奇怪。大家都看著她，她吞了一口口水，說，她好像在那扇門上面睡了十八年。",
+      "en": "Cora is standing at the back with her lamp. She holds out her hands to show how wide. Her face looks strange. \"I think,\" she says, \"I have been sleeping on that door for eighteen years.\"",
+      "listen": "sleeping",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "一月十九日下午，埃德划船，載你、小龍和珂拉過河。每個人都穿了塞滿軟木的背心，坐在中間，誰也不站起來。二十槳，不多也不少，芬恩要是也在船上，一定會說他數了二十三。",
+      "en": "On the afternoon of January nineteenth Edd rows you, the dragon and Cora across the river. You all wear cork jackets and sit in the middle. Nobody stands up. It takes twenty strokes, no more and no less.",
+      "listen": "river",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "tale",
+      "title": "睡了十八年的床",
+      "text": "小屋還是老樣子，只是爐子冷了。珂拉搬回對岸以後，每隔幾天就過來一趟，開開窗戶，擦擦窗臺。她說，屋子也會覺得自己給人家忘了。\n\n「就是這個。」她把床上的草墊抱起來。\n\n底下是一整塊板子，用四塊石頭墊著。她說那年春天，水退了，岸邊的蘆葦裡卡著好多木頭，她揀了藍的、紅的，拿來釘牆。這一塊最大，又重又平，她一個人搬不動，就在底下墊圓木頭，一點一點滾，滾了兩天，滾進屋子裡當床。\n\n「我那時候想，運氣真好。」珂拉說，「剛剛好一個人長。」\n\n她說夏天晚上，她把門口那一頭墊高一點，躺著就看得見河，看得見對面白白的一片。冬天她把爐子燒得旺一點，整間屋子暖了，板子也暖暖的，有一股舊油漆的味道。她一直覺得那個味道很熟，可是想不起來在哪裡聞過。\n\n「跟碼頭的味道一樣。」小龍聞了一下說。\n\n埃德蹲下來，用袖子擦板子的邊邊。灰塵擦掉以後，露出一點顏色，很淡，是黃的。他再擦，擦出兩個生鏽的鐵片，一上一下。\n\n「鉸鏈。」埃德說。\n\n那是一扇門。你們四個一起把它抬起來，翻了一面，靠在牆上。小龍站得最近，牠先看見。\n\n「有字！」\n\n「哪裡有字？」珂拉說，「我每天鋪床，我怎麼沒有看見？」\n\n「在妳睡的那一面。」\n\n珂拉把臉湊過去。門的中間，差不多到腰的高度，從上到下刻滿了小小的字，一筆一筆挖進木頭裡，有些地方給墊子磨得發亮，有些地方塞滿了草屑。她伸出手去摸，摸了幾個字，把手收回來，去摸自己的背。\n\n「這裡有一塊，每天晚上都會頂到我。」她說，「我翻來翻去，還是會頂到。我想，這塊木頭怎麼沒有刨平，做門的人真不認真。後來睡習慣了，沒有它還睡不著。」\n\n小龍繞到她背後去看，好像她的背上會有字。\n\n「你們看我做什麼？」珂拉說，「念啊。快念，十八年了，我都不知道自己睡在什麼東西上面。」\n\n埃德拿了一把小刷子，把縫裡的草屑一點一點刷出來。窗戶很大，太陽斜斜地照進來，每一個字的旁邊都有一條細細的影子。你把手札翻開，跪在地上，從最上面開始抄。",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "passage",
+      "title": "刻在門後面的字",
+      "text": "（門的裡面，刀子刻的。上面一段字很方，下面的字歪歪的，一行一行，好像每一次都是換一天刻。）\n\n四百零八年九月。收船屋，側門一扇。\n\n給沐恩。\n他八十七歲了。每天下午走過來看河，大門的門檻高到膝蓋，他跨不過去，就坐在外面的牆腳。夏天晒，冬天冷，他說他就喜歡晒，就喜歡冷。\n我跟埃德說，門檻鋸低。埃德說，不行，水會進來。他說的也對。\n我就另外開一個門，開在側面，那邊的地高一點，不做門檻。\n這一格空著，本來要租給人家放桶子。埃德說，不用租了，擺一張椅子。\n不收錢。他硬要給。我收了，少一銅，我沒有說。　松尼\n\n（再來是另一個人的字。）\n\n這個門好。風從西邊來。　沐恩\n九月二十日。東南風。看到三艘船。\n十一月二日。北風，很大。松尼來修椅子，我跟他說不用錢，他說那是他要說的話。\n四百零九年三月。南風。有燕子，在屋梁上做窩，屎掉在我的帽子上。帽子不洗了，看牠明年還認不認得。\n四百一十年五月。西風，一下子換成北風。貓不高興。\n四百一十一年八月。南風，小小的。睡著了，醒來身上多一件衣服，不知道是誰的，扣子是貝殼做的。\n四百一十二年一月。北風。我跟人家說我八十，沒有人相信。\n四百一十二年十月。東風。艾妲來問我，伯伯，你每天看風要做什麼？我說，我不做什麼，我知道就好了。\n（最底下的一行，刻得比別的都淺。）\n四百一十三年一月六日。沒有風。我坐了一個下午，哪裡都沒有來。\n要去跟大家說。",
+      "questions": [
+        {
+          "id": "q7-boathouse-e03-1",
+          "level": "retrieve",
+          "prompt": "松尼為什麼不把大門的門檻鋸低？",
+          "choices": [
+            "大門是別人做的，他不可以亂動",
+            "沐恩說他喜歡坐在外面，不肯進去",
+            "鋸門檻要花很多錢，沐恩付不起",
+            "埃德怕水會進來，他覺得也有道理"
+          ],
+          "answer": 3,
+          "explanation": "「埃德說，不行，水會進來。他說的也對。」兩個人都有理由，他就在別的地方想辦法。"
+        },
+        {
+          "id": "q7-boathouse-e03-2",
+          "level": "infer",
+          "prompt": "尼可畫圖那天下午，牆腳為什麼沒有人？把三份文字放在一起，最完整的說法是哪一個？",
+          "choices": [
+            "四百零八年開了側門，他坐在裡面看風",
+            "他那天看到貓不高興，就提早回家了",
+            "他八十七歲以後走不動，不再來河邊了",
+            "松尼把他的椅子拿回家修，他沒有來"
+          ],
+          "answer": 0,
+          "explanation": "松尼四百零三年畫的牆沒有門，艾妲四百零七年看見他坐在外面，四百零八年九月開了門，尼可四百一十二年就看不到他了。四份東西各說一點，那條小路就有了去的地方。"
+        },
+        {
+          "id": "q7-boathouse-e03-3",
+          "level": "interpret",
+          "prompt": "「不收錢。他硬要給。我收了，少一銅，我沒有說。」這幾句讓你看見兩個怎樣的人？",
+          "choices": [
+            "一個很有錢，一個很窮，兩個人常吵架",
+            "一個不會算錢，另一個也沒有發現",
+            "一個愛占小便宜，一個知道了也不在意",
+            "一個很生氣，把這件事刻下來當證據"
+          ],
+          "answer": 2,
+          "explanation": "沐恩買麵包也是少給一銅，全鎮都知道。松尼看見了，沒有當面說，可是忍不住把它刻在門上。"
+        },
+        {
+          "id": "q7-boathouse-e03-4",
+          "level": "evaluate",
+          "prompt": "有人說：「風從哪裡來，每天刻一行，有什麼用？」照這扇門上的字來看，哪一個回答最站得住？",
+          "choices": [
+            "刻得越多，木頭就越堅固，水沖不壞",
+            "天天看的人，才看得出哪一天不對",
+            "只要看風，就算得出水會漲到第幾級",
+            "他刻字是為了賺錢，松尼會付錢給他"
+          ],
+          "answer": 1,
+          "explanation": "他記了四年多的風，東西南北都有。到了一月六日，他才寫得出「哪裡都沒有來」，而且知道「要去跟大家說」。門上沒有寫水會漲到哪裡，那是簿子的事。"
+        }
+      ],
+      "next": "e04"
+    },
+    "e04": {
+      "type": "narration",
+      "text": "抄到「要去跟大家說」，你的筆停住了。埃德說，沐恩那天真的有去說，從水邊街第一家說到最後一家，走到天黑，膝蓋都腫了。埃德那時候在綁船，只跟他點了點頭。",
+      "en": "You stop writing at \"I must tell everyone.\" He did tell them, says Edd. He went from the first house on Water Street to the last, until it was dark. Edd was busy with the boat that day. He only nodded.",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "narration",
+      "text": "珂拉把手掌貼在那幾行字上，從西風摸到北風，再摸到燕子。「頂到我的是這一個。」她摸到「貓不高興」的那個「貓」字，手停在那裡，「我每天晚上，都給沐恩伯伯的貓頂一下。」",
+      "en": "Cora puts her hand on the words. She feels the west wind, the north wind and the swallows. Then she stops at the word \"cat\". \"This is the one,\" she says. \"Mr. Moen's cat has poked me in the back every night.\"",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "choice",
+      "prompt": "門要帶回去了。珂拉的床只剩下四塊石頭。",
+      "options": [
+        {
+          "text": "請埃德先鋸一塊新床板給她，再把門抬走。",
+          "next": "e07a"
+        },
+        {
+          "text": "問她，要不要留一塊字給她。",
+          "next": "e07b"
+        }
+      ]
+    },
+    "e07a": {
+      "type": "narration",
+      "text": "埃德當場就量了，說明天鋸，今天晚上先睡蘆葦墊。珂拉說不用那麼急。你們把門抬上船，她又跑回去，把那四塊石頭排整齊，好像床還在。",
+      "en": "Edd measures at once. He will cut a new board tomorrow. \"There is no hurry,\" says Cora. You carry the door to the boat. She runs back and puts the four stones in a neat row, as if the bed were still there.",
+      "next": "e08"
+    },
+    "e07b": {
+      "type": "narration",
+      "text": "珂拉搖搖頭，說不可以鋸，鋸開了，風就接不起來了。她要你撕一張紙，蓋在「貓不高興」上面，拿炭筆輕輕塗，把那幾個字拓下來。她把紙摺好，放進空空的餅乾盒裡。",
+      "en": "Cora shakes her head. \"Do not cut it. The winds must stay together.\" She asks you for some paper. You lay it over the words about the cat and rub it with charcoal. She folds the paper and puts it in her empty cookie box.",
+      "next": "e08"
+    },
+    "e08": {
+      "type": "narration",
+      "text": "回程的時候，門橫放在船中間，埃德划得很慢。珂拉坐在後面，一隻手按著門，按了二十槳。河上吹著一點風，她把臉轉來轉去，問你，這算是哪裡來的？你舔了舔手指，舉起來，說，西邊。",
+      "en": "On the way back the door lies in the middle of the boat. Edd rows slowly. Cora keeps one hand on it for all twenty strokes. There is a little wind on the river. \"Where is it coming from?\" she asks you. You wet your finger and hold it up. \"The west,\" you say.",
+      "listen": "wind",
+      "next": "f01"
+    },
+    "f01": {
+      "type": "narration",
+      "text": "接下來四天，除了下大雨那一天，河邊從早敲到晚。下雨那天，三個木匠擠在造船的屋子裡磨鑿子。柱子還是立在那十三個黑點上，嘉黛說，從前的人選過的地方，不用再選一次。歐森管前面，培力管旁邊，尼可在燈臺上看，歪了就打燈。",
+      "en": "For the next four days there is hammering from morning to night, except for the day it rains. The new posts stand on the thirteen old spots. Olsen looks after the front, and Perry the side. Nico watches from the tower. When something is crooked, he flashes his lamp.",
+      "next": "f01t"
+    },
+    "f01t": {
+      "type": "tale",
+      "title": "十格是誰的",
+      "text": "牆板不夠。東橋載來的木頭只夠做柱子和屋梁，埃德正在發愁，第二天早上，碼頭上就多了一堆板子。\n\n沒有人說是自己拿來的。可是一看就知道。那塊粉紅色的，是楠娜家後面的雞舍。那塊一半綠一半黃的，是雜貨鋪的櫃子。赫姆拿來一塊畫滿線的，是他從前教徒弟看水尺用的，他說不用擦掉，朝裡面釘就好。貝琪一口氣扛來三塊，丟在地上，說拿去，不要問。\n\n培力拿著尺站在那一堆前面，不知道該怎麼辦。沒有兩塊是一樣長的。\n\n「鋸齊嗎？」他問。\n\n嘉黛搖搖頭。她把板子一塊一塊立起來，長的跟長的，短的跟短的，像在給小孩子排隊。「照顏色。」她說，「好看。」\n\n釘牆那天，全鎮的人都來看自己的板子釘在哪裡。看完了也不走，有人扶梯子，有人遞釘子，貝琪站在下面喊左邊一點，喊到釘釘子的人都不敢動。\n\n牆釘到一半，艾妲拿了一把小木片來。她說，從前每一格都有一塊牌子，寫誰家的。她小時候站在這裡學認字，第一個會寫的字是「油」。\n\n「我記得幾個。」埃德說。\n\n他想一個，你就寫一個。右後面，橋恩。左後面，樓下溫德，樓上溫妮。正中間最高那一層放槳，是洛姆的，因為只有他爬得上去。正中間後面，樓上潘恩，放他的油漆，樓下也是潘恩，放他更多的油漆。\n\n十塊牌子寫了六塊。船進門的那一格不寫，寫了，浦恩會來搖燈。吊船的那兩層也不寫。\n\n「那現在是誰的？」歐森問，「東西都沒有了，牌子要掛給誰看？」\n\n沒有人回答他。過了一會兒，赫姆走到右後面，把自己的繩子從肩膀上拿下來，掛在橋恩的牌子底下。他在牌子的背面寫了兩個字，翻過來給你看：借放。\n\n後來大家就都學他。貝琪借放在溫德那一格，尼可的燈油借放在溫妮那一格，艾妲把大家補船剩下的油漆，兩罐，借放在潘恩那裡。\n\n「他一定會說，才兩罐。」埃德說。\n\n小龍問，左邊中間那一格要不要寫。你把門上抄來的字翻出來，寫了「沐恩」，又想了一下，照著門上的樣子，在後面加了一個小小的「風」。",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "tale",
+      "title": "門檻要多高",
+      "text": "一月二十三日，牆釘好了，屋頂還差一個角，剩下最後一件事沒有決定。\n\n埃德抱著一塊厚木頭，從大門走到側門，往地上一放。那塊木頭有你的膝蓋那麼高。\n\n「門檻。」他說。\n\n「松尼說這裡不做門檻。」你說。\n\n「松尼做的時候，四百零八年。」埃德說，「四百一十三年，水就從這裡進來的。我那天晚上看著這個門，一下子就開了，桶子、繩子、椅子，全部漂出去。大門那邊的門檻，水還擋了半個晚上。」他用手摸了摸那塊木頭，「我不是說松尼不好。他做得很好。可是水會來。」\n\n沒有人說話。你看著那扇黃色的門，它靠在牆上，晒了幾天太陽，顏色亮了一點。\n\n「可是門檻做上去，」希爾薇說，「葛瑞初五要來。他看不見。」\n\n「我的膝蓋也不行。」約恩在後面說。他說他只是路過，可是他已經路過四次了，每次都帶著一塊餅，坐在同一根木頭上吃，「大門那一個，我試過了。我先抬左腳，左腳過了，右腳不肯來。」\n\n歐森說，一定可以兩個都要。大家問他怎麼要，他說，他正在想。\n\n培力蹲在側門的地方，量了三遍，抬起頭來。\n\n「要是擋水的板子可以拿起來呢？」他說，「平常掛在牆上。水來了，再插下去。門框兩邊刻一條溝就好了。」\n\n「半夜水來，誰去插？」埃德問。\n\n培力不說話了。\n\n嘉黛一直在磨鑿子。她磨完一面，翻過來，用拇指試了試，才說：「斜坡。」\n\n「什麼？」\n\n「門檻照做。外面，裡面，都鋪斜坡。」她說，「走上來，走下去。走得慢，沒關係。」\n\n「斜坡要多長？」\n\n「長。」\n\n她用腳在地上畫了一下，從門口一直畫到小路上，畫了九步。約恩看著那九步，說，坡是不陡，可是下雪天會滑，他要是滑下去，會一路滑到河裡。小龍說牠可以坐在下面接他。約恩看看小龍，說謝謝，不用了。\n\n兩個辦法都有人點頭，也都有人搖頭。埃德把那塊厚木頭抱起來，又放下。\n\n「你抄了那扇門。」他對你說，「你覺得呢？」",
+      "next": "f03"
+    },
+    "f03": {
+      "type": "choice",
+      "prompt": "側門要照哪一個辦法做？",
+      "options": [
+        {
+          "text": "照松尼的樣子，不做門檻。牆上掛一塊擋水板，寫清楚水到第幾級就要插上。",
+          "next": "f04a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-boathouse-flat"
+            }
+          ]
+        },
+        {
+          "text": "照埃德的意思，做門檻。裡外都鋪斜坡，釘上防滑的木條和欄杆。",
+          "next": "f04b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-boathouse-ramp"
+            }
+          ]
+        }
+      ]
+    },
+    "f04a": {
+      "type": "narration",
+      "text": "赫姆聽了，馬上去拿粉筆。他說碼頭的水尺過了第六級，他就來敲門，不管誰在裡面睡覺，都要起來一起插板子。珂拉管燈，睡得最晚，她說她也來。兩個人把名字寫在板子上，埃德看了兩遍，點點頭。",
+      "en": "Hemm goes to get his chalk. \"When the water passes six, I will knock,\" he says. Cora is always up late with the lamp. She will come, too. They both write their names on the board. Edd reads it twice and nods.",
+      "next": "f05"
+    },
+    "f04b": {
+      "type": "narration",
+      "text": "歐森鋪外面，培力鋪裡面，釘了一條又一條木條，踩上去一格一格的，不會滑。約恩第一個試，他扶著欄杆，走三步，停一下，再走三步，走到門檻上站住了。「從這裡看河，」他說，「比大門好看。」",
+      "en": "Olsen builds the ramp outside, and Perry builds the one inside. They nail on strips of wood so that no one will slip. Yorn tries it first. He holds the rail and goes up, three steps at a time. \"You can see the river better from here,\" he says.",
+      "next": "f05"
+    },
+    "f05": {
+      "type": "narration",
+      "text": "黃色的門裝上去那天，嘉黛把鉸鏈上了油，推了一下，它就自己慢慢關上，一點聲音也沒有。刻字的那一面朝裡，跟從前一樣。最底下那一行的下面，還有一塊手掌寬的地方，是空的。",
+      "en": "They hang the yellow door. Gada puts oil on the hinges and gives it a push. It closes slowly, without a sound. The words face the inside, just as before. Under the last line there is still a space as wide as a hand.",
+      "next": "f06"
+    },
+    "f06": {
+      "type": "narration",
+      "text": "一月二十四日早上，大家把小漁船翻過來，底下墊著圓木頭，一二三，一起推。船頭進去了，船身進去了，推到最後，船尾離門口剩下一個手掌。埃德左邊看看，右邊看看，左邊也剩一個手掌，右邊也剩一個手掌。",
+      "en": "On the morning of January twenty-fourth you all push the little boat inside, over round logs. One, two, three! At the end, there is only a hand of space behind it. Edd looks to the left. One hand. He looks to the right. One hand.",
+      "listen": "inside",
+      "next": "f07"
+    },
+    "f07": {
+      "type": "line",
+      "speaker": "edd",
+      "text": "剛剛好。……我八天前還跟你說，連一塊板子也沒有剩。",
+      "en": "Just right. And only a week ago I told you there was nothing left.",
+      "next": "f08"
+    },
+    "f08": {
+      "type": "narration",
+      "text": "小龍早就在裡面了。牠坐在左邊中間那一格，坐在約恩搬來的那張舊椅子旁邊，臉朝著河。側門開著，風吹進來，把地上的木屑吹成一堆。牠看看你，用爪子拍拍那塊空白的木頭，問你帶了刀子沒有。",
+      "en": "The dragon is inside already. It sits beside an old chair in the middle room on the left, looking at the river. The side door is open. The wind blows the wood dust into a heap. It taps the empty space on the door. \"Did you bring a knife?\"",
+      "next": "f09"
+    },
+    "f09": {
+      "type": "line",
+      "speaker": "edd",
+      "text": "我來刻，你們在旁邊看。……今天，寫什麼？",
+      "en": "I will do the cutting. You two watch. So, what shall I write for today?",
+      "next": "f10"
+    },
+    "f10": {
+      "type": "narration",
+      "text": "你跑到外面去，舔了手指，舉得高高的，等了好一會兒。艾妲也跑出來，歐森也跑出來，大家都舉著一根手指頭，站在河邊。歐森說，一定是南風。過了一會兒，風換了一邊，他說，現在一定是東風。",
+      "en": "You run outside, wet your finger and hold it up. Ada comes out, and Olsen, too. Soon everyone is standing by the river with one finger in the air. \"South, for sure,\" says Olsen. Then the wind turns. \"Now it is east, for sure.\"",
+      "next": "f11"
+    },
+    "f11": {
+      "type": "branch",
+      "if": {
+        "flag": "q7-boathouse-flat"
+      },
+      "then": "x01",
+      "else": "x02"
+    },
+    "x01": {
+      "type": "ending",
+      "endingId": "flat-door",
+      "title": "側門照樣不做門檻",
+      "entry": "三個木匠各拿一張畫，蓋出三間不一樣的船屋，後來才知道是同一間。我自己也看錯一次，還叫培力把紙轉過去。側門是松尼替沐恩開的，漂到對岸，給珂拉當了十八年的床。我們照松尼的樣子，沒有做門檻，牆上掛著擋水板。今天門上刻的是：東風，小漁船回來睡了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 55
+        }
+      ]
+    },
+    "x02": {
+      "type": "ending",
+      "endingId": "ramp-door",
+      "title": "側門外面鋪了斜坡",
+      "entry": "側門有門檻，也有斜坡，很長，約恩試走了四遍。那扇門是松尼替沐恩開的，漂到對岸，給珂拉當了十八年的床，現在裝回原來的地方了。三個木匠各拿一張畫，蓋出三間不一樣的船屋，後來才知道是同一間。我自己也看錯一次，還叫培力把紙轉過去。今天門上刻的是：東風，小漁船回來睡了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 55
+        }
+      ]
+    }
+  }
+}
