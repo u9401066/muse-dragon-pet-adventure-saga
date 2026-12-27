@@ -400,7 +400,7 @@
     },
     "c01": {
       "type": "narration",
-      "text": "書塔搬書來的那個春天，抄寫廳的桌子也一起上了車。安瑟在抄寫室裡走了一圈，把每張桌子都摸過去，搖搖頭：「都長得差不多，我認不出來了。」",
+      "text": "書從書塔搬過來的那年春天，抄寫廳的桌子也一起上了車。安瑟在抄寫室裡走了一圈，把每張桌子都摸過去，搖搖頭：「都長得差不多，我認不出來了。」",
       "en": "Ansel walks around and touches every desk. \"They all look the same,\" he says.",
       "listen": "touches",
       "next": "c02"

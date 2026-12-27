@@ -186,7 +186,7 @@
     "b03": {
       "type": "line",
       "speaker": "finn",
-      "text": "我在船艙裡找了你三圈，拉斯說你來找我了！瓶子兩枚，霧是送的，牌子上都有寫。……字是不是太小了？",
+      "text": "我在船艙裡找了你三圈，拉斯說你來找我了！瓶子兩枚銅幣，霧是送的，牌子上都有寫。……字是不是太小了？",
       "en": "I was looking for you! The bottle is two coins, and the fog is free. Are my words too small?",
       "listen": "small",
       "next": "b04"

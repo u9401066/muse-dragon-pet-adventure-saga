@@ -184,8 +184,8 @@
     },
     "b01": {
       "type": "narration",
-      "text": "沒有人說話，只聽得到爐子裡的柴裂開的聲音。十五年前，第一句要是先說出來，橋上那些人就不會跑了。大家都想到了，你從他們的臉上看得出來。奧斯卡把臉轉過去，用袖子擦了一下眼睛。",
-      "en": "Nobody speaks. If she had said the first of those sentences earlier, nobody would have run onto the bridge. You can see it on every face. Oscar turns away and wipes his eyes.",
+      "text": "沒有人說話，只聽得到爐子裡的柴裂開的聲音。十五年前，要是第一句先說出來，橋上那些人還會不會跑？這一題，現在誰也沒有辦法重算一次了。奧斯卡把臉轉過去，用袖子擦了一下眼睛。",
+      "en": "Nobody speaks. If she had said the first of those sentences earlier, would people still have run onto the bridge? Nobody can go back and find out. Oscar turns away and wipes his eyes.",
       "listen": "earlier",
       "next": "b02"
     },

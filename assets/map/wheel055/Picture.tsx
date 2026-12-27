@@ -30,7 +30,7 @@ export const pictures: Readonly<Partial<Record<string, readonly [string, string]
   'millstone/measure/1': [measure1, '碗裡的麥子堆得尖尖的，直木條抵著碗口。'],
   'millstone/measure/2': [measure2, '麥子刮得跟碗口一樣平，一隻小手把木條遞給大人。'],
   'silent-granary/boots/0': [boots0, '石門外的兩隻靴子裡，各有一顆圓石頭。'],
-  'silent-granary/boots/2': [boots2, '同一雙靴子還在門外，裡頭空了。'],
+  'silent-granary/boots/2': [boots2, '同一雙靴子還在門外，裡面空了。'],
   'silent-granary/dust/0': [dust0, '陽光從門縫照進來，一粒粒灰塵在光裡飄。'],
   'silent-granary/dust/1': [dust1, '門縫還在，光暗了下來，看不見剛才的灰塵了。'],
   'three-lamps-harbor/salt/1': [salt1, '岩石上的小水窪乾了，留下幾圈白邊。'],

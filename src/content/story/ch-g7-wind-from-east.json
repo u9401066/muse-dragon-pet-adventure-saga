@@ -390,15 +390,15 @@
     },
     "b01": {
       "type": "narration",
-      "text": "大地圖掛在柱子上，四個角都用石頭繩子拉住。五位塔主圍在前面，沒有人坐下。羅德舉著燈，葛蘭在地上用粉筆寫數目。",
-      "en": "The big map hangs on the wall. The five tower lords stand in front of it. Nobody sits down. Glenn is writing numbers on the ground.",
+      "text": "大地圖掛在柱子上，四個角各繫著一條繩子，繩尾綁著石頭，風才吹不動它。五位塔主圍在前面，沒有人坐下。羅德舉著燈，葛蘭在地上用粉筆寫數目。",
+      "en": "The big map hangs on a post, with a stone tied to each corner to hold it still. The five tower lords stand in front of it. Nobody sits down. Rhodes is holding a lamp, and Glenn is writing numbers on the ground.",
       "next": "b02"
     },
     "b02": {
       "type": "line",
       "speaker": "glenn",
-      "text": "灰渡到塔門，一百一十三公里。九天。一天十二又十分之六。",
-      "en": "It is one hundred and thirteen kilometers from Greyford to this door. Nine days. That makes 12.6 kilometers a day.",
+      "text": "灰渡到塔門，一百一十三公里。九天。一天大約十二點六公里。",
+      "en": "It is one hundred and thirteen kilometers from Greyford to this door. Nine days. That makes about 12.6 kilometers a day.",
       "next": "b03"
     },
     "b03": {

@@ -263,8 +263,8 @@
     },
     "n06b": {
       "type": "narration",
-      "text": "你把信念完了。原來寫信的人，就是眼前這位老人，他叫湯瑪。念到「重算了三遍」的時候，他的嘴唇也跟著動，好像慢慢想起來了。",
-      "en": "You read the last line. The old man cannot see the words. But his lips move with you.",
+      "text": "你念到「重算了三遍」的時候，老人的嘴唇也跟著動，好像在跟你一起念。你念到最後一行，寫信的人叫湯瑪。你抬起頭，看看眼前這位老爺爺。",
+      "en": "The old man cannot see the words. But his lips move with you. The last line is a name: Thomas. You look up at the old man.",
       "next": "n06c"
     },
     "n06c": {
@@ -387,8 +387,8 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "determined",
-      "text": "您放心，我不會傷害牠。補頁人，牠不是在生氣，牠是忘了自己的名字，心裡害怕。牠肩膀上還剩半個名字，你把它念出來，牠就會想起來。我用盾牌擋在你前面。",
-      "en": "I promise. It is afraid. Half of its name is still there. You read. I will stand by you.",
+      "text": "您放心，我不會傷害牠。補頁人，快到我的盾牌後面來！牠忘了自己的名字，嚇壞了。牠肩膀上還剩半個名字，你把它念出來，牠就會想起來。",
+      "en": "I promise. Get behind my shield! It forgot its name, and it is afraid. Half of its name is still there. Please read it.",
       "listen": "afraid",
       "next": "b01"
     },

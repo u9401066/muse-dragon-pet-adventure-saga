@@ -393,8 +393,8 @@
     },
     "b01": {
       "type": "narration",
-      "text": "奧提斯提著空籃子站在裝訂坊門口，正要去收紙片。他不是不講理的人，只是紙很貴，而他有四十本書正等著補背。你們把紙片照順序攤開，請他說說看，為什麼覺得這是亂畫的。",
-      "en": "Otis stood there with an empty basket. Paper was expensive, and forty books were waiting for him.",
+      "text": "奧提斯提著空籃子站在裝訂坊門口，正要去收紙片。紙很貴，他手上還有四十本書，正等著用紙補書背。你們把紙片照順序攤開，問他：「您是從哪裡看出來，這是亂畫的？」",
+      "en": "Otis stood there with an empty basket. Paper was expensive, and forty books were waiting for him. \"Why do you think it means nothing?\" you asked.",
       "listen": "expensive",
       "next": "v01"
     },

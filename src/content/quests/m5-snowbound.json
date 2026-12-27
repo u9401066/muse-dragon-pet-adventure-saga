@@ -685,9 +685,9 @@
     },
     "b12": {
       "type": "narration",
-      "text": "你念完了，沒有人說話，只聽見壁爐裡的柴塌下去的聲音。諾姆把兒子尼爾往懷裡拉了拉，問他冷不冷。尼爾說不冷，他說他餓了。",
+      "text": "你念完最後兩個字：「奧娜。」壁爐裡的柴啪的一聲塌了下去。諾姆把兒子尼爾往懷裡拉了拉，問他冷不冷。「不冷，」尼爾說，「我肚子餓。」",
       "next": "b13",
-      "en": "You finish reading. Nobody speaks. Norm holds his son Niall and asks, \"Are you cold?\" Niall says no. He says he is hungry."
+      "en": "You finish reading. A piece of wood falls in the fire. Norm holds his son Niall and asks, \"Are you cold?\" \"No,\" says Niall. \"I am hungry.\""
     },
     "b13": {
       "type": "line",
@@ -1222,7 +1222,7 @@
     },
     "e01": {
       "type": "narration",
-      "text": "吃過早餐，還有一件事沒有說定。剩下的麥子一人一天一瓢，撐六日，一瓢也不多。要是路晚一天才通怎麼辦？大家又看著屋子中間，奧娜的那袋麥種。",
+      "text": "吃過早餐，還有一件事沒有說定。剩下的麥子，一人一天一瓢，剛好吃六天，一瓢也不多。要是路晚一天才通怎麼辦？大家又看著屋子中間，奧娜的那袋麥種。",
       "next": "e02",
       "en": "After breakfast, there is one more question. The wheat is just enough for six days. What if the road opens one day late? Everyone looks at Ona's bag."
     },

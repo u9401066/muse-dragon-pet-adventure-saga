@@ -437,7 +437,7 @@
     },
     "c10": {
       "type": "narration",
-      "text": "諾拉用兩隻手捧著那封信，一級一級走下去。她心裡一直在想信上會寫什麼，四十二級樓梯，這次連一級也忘了數。",
+      "text": "諾拉用兩隻手捧著那封信，一級一級走下去。她心裡一直在想信上會寫什麼。四十二級樓梯，上來的時候她數了兩遍，這一次，連一級也沒有數。",
       "en": "Nora carried the paper in both hands. She did not count the steps this time.",
       "listen": "carried",
       "next": "d01"

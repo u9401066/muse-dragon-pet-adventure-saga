@@ -469,8 +469,8 @@
     },
     "d08": {
       "type": "narration",
-      "text": "他走出去了。其實潮水有海菈在看，用不著他。希爾薇知道他是不敢看，就沒有喊住他。她把木閂推開，檢查過抽屜邊上沒有釘子，才讓你來拉。",
-      "en": "He went out. Sylvie knew that he was afraid to look. She checked the drawer for nails, and then you opened it.",
+      "text": "他走出去了。潮水明明有海菈在看，用不著他。希爾薇看著他的背影，沒有喊住他。她把木閂推開，檢查過抽屜邊上沒有釘子，才讓你來拉。",
+      "en": "He went out. Hella was already watching the tide, but Sylvie did not call him back. She checked the drawer for nails, and then you opened it.",
       "next": "d09"
     },
     "d09": {

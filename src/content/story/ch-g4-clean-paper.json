@@ -233,8 +233,8 @@
     },
     "b07": {
       "type": "narration",
-      "text": "你問他，那原來的那一本在哪裡？你已經準備好了。他要是說在倉庫，你就去倉庫找。他要是說在屋頂，你也爬得上去。",
-      "en": "You ask, \"Where is the old book?\"",
+      "text": "「師傅，原來的那一本放在哪裡？」你問，袖子都捲好了。他要是說在倉庫，你就去倉庫找。他要是說在屋頂，你也爬得上去。",
+      "en": "You roll up your sleeves. You ask, \"Where is the old book?\"",
       "next": "b08"
     },
     "b08": {

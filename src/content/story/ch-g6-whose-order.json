@@ -207,8 +207,8 @@
     },
     "b12": {
       "type": "narration",
-      "text": "你看著他的眼睛。你在前面那些塔裡學會看一件事，一個人在騙你的時候，眼睛會先跑開。他沒有跑開。他看著你，等你告訴他，像學生在等老師說答案。",
-      "en": "You looked into his eyes. When people lie, their eyes run away first. His did not. He was waiting for you to tell him.",
+      "text": "你盯著他的眼睛，想看出他是不是在騙你。看了好久，眼睛沒有告訴你答案。他也看著你，等你告訴他是誰下的令，像學生在等老師說答案。",
+      "en": "Was it a lie? You looked into his eyes for a long time, but eyes could not tell you that. He only looked back, like a student waiting for his teacher's answer.",
       "listen": "lie",
       "next": "b13"
     },

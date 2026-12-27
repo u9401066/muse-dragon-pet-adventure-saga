@@ -264,14 +264,14 @@
     },
     "k12a": {
       "type": "narration",
-      "text": "最上面還有一行，要寫船從哪裡出發，你剛才沒有念，因為那裡真的沒有字。石磨鎮那封信，別人看不見，你看得見。可是這一行的「啟航」後面，連你也看不見，連一點刀痕都沒有。",
-      "en": "There is one more line at the top. In Millstone, you could read the letter. But this line is empty. Even for you.",
+      "text": "你剛才跳過了最上面那一行，那一行要寫船從哪裡出發。石磨鎮那封信，別人看不見，你看得見。可是這一行，你只念得出前面兩個字：「啟航」。後面應該刻著一個地方的名字，現在連你也看不見，連一點刀痕都沒有。",
+      "en": "You did not read the top line. In Millstone, you could read the letter. But here you can only read \"The boat left.\" From where? The name is gone. Even for you.",
       "next": "k13"
     },
     "k12b": {
       "type": "narration",
-      "text": "最上面還有一行，要寫船從哪裡出發，你剛才沒有念，因為那裡真的沒有字。別人看不見的字，你一向看得見。可是這一行的「啟航」後面，連你也看不見，連一點刀痕都沒有。",
-      "en": "There is one more line at the top. You can always see lost words. But this line is empty. Even for you.",
+      "text": "你剛才跳過了最上面那一行，那一行要寫船從哪裡出發。別人看不見的字，你一向看得見。可是這一行，你只念得出前面兩個字：「啟航」。後面應該刻著一個地方的名字，現在連你也看不見，連一點刀痕都沒有。",
+      "en": "You did not read the top line. You can always see lost words. But here you can only read \"The boat left.\" From where? The name is gone. Even for you.",
       "next": "k13"
     },
     "k13": {

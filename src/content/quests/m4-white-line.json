@@ -333,8 +333,8 @@
     },
     "b16": {
       "type": "narration",
-      "text": "晚鐘號那條補了又補的窗簾，就是那匹布做的。你看看窗簾，再看看白線。你心裡知道他說得對，只是下次輪到你，你大概還是會有一點生氣。",
-      "en": "The ship's window had that cloth on it. You looked at the cloth, and then at the line. He was right. But maybe you will still be a little angry next time.",
+      "text": "晚鐘號那條補了又補的窗簾，就是那匹布做的。你看看窗簾，再看看白線。要是下一次，水剛好碰到線，要留在岸上的人是你呢？你大概也會站在那裡，罵上半個鐘頭。",
+      "en": "The ship's window had that cloth on it. You looked at the cloth, and then at the line. What if you had to wait next time? Maybe you would be angry for half an hour, too.",
       "next": "b16a"
     },
     "b16a": {

@@ -363,8 +363,8 @@
     },
     "c07": {
       "type": "narration",
-      "text": "你好佩服那個學徒，心裡想，要是能見到她就好了。蒂莉也不生氣了，只是皺著眉頭：「可是，她那麼怕別人聽不懂，怎麼會把起霧寫成晴呢？」",
-      "en": "You like this girl very much. But Tilly has a question. Why did she write sunny?",
+      "text": "蒂莉不生氣了，可是她還是皺著眉頭。「我好想去星塔找她，當面問問她。」她說，「她那麼怕別人聽不懂，怎麼會把起霧寫成晴呢？」",
+      "en": "Tilly is not angry now. She wants to meet the girl in the tower. She has a question for her. Why did she write sunny?",
       "next": "c08"
     },
     "c08": {

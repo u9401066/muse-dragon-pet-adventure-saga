@@ -18,8 +18,8 @@ export const routes: Rule[] = [
     'fourth-count':['book','貨單上，三行數字都劃掉了。第四行旁邊，兩個人一起蓋了手印。'],
   }},
   { id:'bowl', from:'ch-g3-harbor-bowl', to:'millstone', object:'count-desk', endings:{
-    'lamp-at-door':['light','從港邊捎來的燈掛在屋簷下。燈底下，第四只碗還空著。'],
-    'dinner-at-pier':['bell','桌腳多了一只船鐘。港邊吃飯的時候敲一下，鎮上的人也跟著敲。'],
+    'lamp-at-door':['light','從港邊捎來的燈掛在屋簷下。燈底下，第四個碗還空著。'],
+    'dinner-at-pier':['bell','桌腳旁邊多了一個船鐘。港邊開飯的時候敲一下，鎮上的人也跟著敲。'],
   }},
   { id:'road', from:'ch-g3-missing-sign', to:'chime-watch', object:'post-stone', endings:{
     'sixth-sign':['sign','旅店寄來第六支路標的拓本。哨兵照著它，刻了一支指回旅店的。'],
@@ -133,7 +133,7 @@ export const routes: Rule[] = [
   }},
   { id:'winter', from:'m5-same-winter', to:'everlight', object:'bran', endings:{
     'what-happened-next':['book','你問後來呢？這本簿子每天都多一行。今天這行，留給你。'],
-    'one-more-bowl':['soup','長桌邊多擺一只碗，是那年冬天學來的。你看，今天又有人坐下了。'],
+    'one-more-bowl':['soup','長桌邊多擺一個碗，是那年冬天學來的。你看，今天又有人坐下了。'],
   }},
   { id:'stand', from:'m5-why-not-grab', to:'scale-tower', object:'queue-rope', endings:{
     'where-to-stand':['letters','繩子上夾著穀窖寄來的紙：兩千個人，要站在哪裡看？底下留了一大塊空白，等人來寫。'],

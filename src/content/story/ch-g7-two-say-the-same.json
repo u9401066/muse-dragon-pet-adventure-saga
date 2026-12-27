@@ -323,7 +323,7 @@
     },
     "b00": {
       "type": "narration",
-      "text": "走到第兩百步，你的腳踩到了石板。前面有房子的影子，一間、兩間、三間，都淡淡的，屋頂、煙囪和窗戶疊在一起，像用水畫的。",
+      "text": "走到第二百步，你的腳踩到了石板。前面有房子的影子，一間、兩間、三間，都淡淡的，屋頂、煙囪和窗戶疊在一起，像用水畫的。",
       "en": "After two hundred steps, your foot finds a stone road. There are houses in front of you, one behind another, very pale, as if painted with water.",
       "next": "b00a"
     },

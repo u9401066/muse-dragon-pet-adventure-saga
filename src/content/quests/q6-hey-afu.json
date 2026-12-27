@@ -9,7 +9,7 @@
   "status": "published",
   "zone": "scale-tower",
   "giver": "阿福的太太",
-  "note": "有一位太太在廣場中間喊「阿福」，喊到嗓子都啞了。",
+  "note": "有一位太太在廣場中間喊「阿福」，喊得聲音都啞了。",
   "needs": [
     "done:m6-own-walls"
   ],
@@ -65,7 +65,7 @@
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "九月二十二日夜裡，外牆上剛寫滿了數目，廣場的火一堆一堆蓋起來。有一位太太站在糧車旁邊，兩隻手圍著嘴巴，一直喊：「阿福！阿福！湯要冷了！」她喊到嗓子都啞了。她旁邊站著一位高高的大哥，也很著急，踮著腳幫她往遠的地方看。",
+      "text": "九月二十二日夜裡，外牆上剛寫滿了數目，廣場的火一堆一堆蓋起來。有一位太太站在糧車旁邊，兩隻手圍著嘴巴，一直喊：「阿福！阿福！湯要冷了！」喊得聲音都啞了。她旁邊站著一位高高的大哥，也很著急，踮著腳幫她往遠處看。",
       "en": "It is late on September twenty-second. A woman is standing near the carts and shouting. \"Afu! Afu! Your soup is getting cold!\" She has almost lost her voice. Next to her stands a tall man, who looks worried, too. He is on his toes, trying to see as far as he can.",
       "next": "a02"
     },

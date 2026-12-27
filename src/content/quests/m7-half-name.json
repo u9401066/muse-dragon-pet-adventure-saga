@@ -365,7 +365,7 @@
     },
     "b13": {
       "type": "narration",
-      "text": "村子那邊，有人在唱歌，唱得很難聽。康拉把手放在單子上，蓋住那個字，好像怕它冷。你想說話，可是嘴巴裡什麼也沒有。你忽然有一點懂那團羊毛是什麼了。",
+      "text": "村子那邊，有人在唱歌，唱得很難聽。康拉把手放在單子上，蓋住那個字，好像怕它冷。你想說話，張開嘴巴，卻一句話也說不出來。你忽然有一點懂那團羊毛是什麼了。",
       "en": "Somewhere in the village a man is singing badly. Conrad puts his hand over the word, as if it might be cold. You want to speak, but nothing comes. You think you know, now, how it felt.",
       "next": "c1"
     },
@@ -529,7 +529,7 @@
     "c03a": {
       "type": "line",
       "speaker": "opal",
-      "text": "裴什麼呢……你讓我想，不要吵。她捏我的梨，我就喊，裴……裴……哎喲，我的嘴巴記得，我的腦袋不記得！快，帶我去，我要對著她喊！",
+      "text": "裴什麼呢……你讓我想，不要吵。她捏我的梨，我就喊，裴……裴……哎喲，我的嘴巴記得，我的頭腦不記得！快，帶我去，我要對著她喊！",
       "en": "Now, what did I call her? Don't talk, let me think. She'd squeeze my pears, and I'd shout... Oh! My mouth remembers, but my head doesn't! Quick, take me there! I have to shout it at her!",
       "next": "c04"
     },

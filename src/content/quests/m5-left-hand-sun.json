@@ -101,7 +101,7 @@
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "第二天一早，你們跑到路口，燈還掛在架子上，鞋印裡卻沒有人。愛爾莎說，北邊那條新的路塌了一段，他喝完粥又趕回去幫忙攔車，要等路修好才會回來。",
+      "text": "第二天一早，你們跑到路口，燈還掛在架子上，地上只剩下那兩個鞋印，提燈的人不見了。愛爾莎說，北邊那條新的路塌了一段，他喝完粥又趕回去幫忙攔車，要等路修好才會回來。",
       "en": "The next morning, the man with the lamp was gone. The new road in the north was broken, and he went to help.",
       "listen": "road",
       "next": "a01b"

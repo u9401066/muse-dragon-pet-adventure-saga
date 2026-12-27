@@ -352,8 +352,8 @@
     },
     "a13": {
       "type": "narration",
-      "text": "屋子裡只聽得見雨聲。沒有人回答得出來。他後來做的每一件事，你現在都知道理由了，每一個理由你都聽得懂。可是把它們接在一起，就接成了一張誰也走不到的圖。",
-      "en": "No one could answer. You knew what he had done, and you knew the reasons. Every reason made sense. But together, they made a map that went nowhere.",
+      "text": "屋子裡只聽得見雨聲。他後來做的每一件事，你現在都知道理由了，每一個理由你都聽得懂。你看看舊圖，又看看新圖。新圖上的路比較多，角落裡卻寫著：沒有畫上去的，就是沒有路。",
+      "en": "You could hear only the rain. You knew what he had done, and you knew the reasons. Every reason made sense. But in the corner of the new map it said, \"If a road is not on this map, there is no road.\"",
       "listen": "reasons",
       "next": "b01"
     },

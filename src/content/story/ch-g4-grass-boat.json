@@ -40,7 +40,7 @@
     "b06d": {"type": "line", "speaker": "dragon", "text": "兩個人？另外一個人是誰？", "en": "Two people? Who was the other one?", "next": "b06e"},
     "b06e": {"type": "narration", "text": "埃德張開嘴巴，又閉上。他的兩隻手抬起來，在空中往回拉，左手，右手，拉了兩下，像前面還有一雙手一樣。他看著自己的手，看了很久。", "en": "Edd opens his mouth, but no words come. His hands go up. They pull a rope that is not there. Left, right.", "next": "b06f"},
     "b06f": {"type": "line", "speaker": "edd", "text": "她力氣很小……可是拉得很準。……對不起，我想不起來了。你們要不要喝水？", "en": "She was not strong. But she was very good at it. I am sorry. I cannot remember. Would you like some water?", "next": "b07"},
-    "b07": {"type": "line", "speaker": "sylvie", "text": "他划二十下，不會多，也不會少。要是這裡從前真的有河，河就是二十槳寬。我們有沒有辦法量量看？", "en": "He always rows twenty times. So the river was twenty strokes wide. Can we find out how wide that is?", "next": "b08"},
+    "b07": {"type": "line", "speaker": "sylvie", "text": "他每一趟都划二十下，不會多，也不會少。要是這裡從前真的有河，划二十下能走多遠呢？那條河有多寬，我們有沒有辦法量量看？", "en": "He always rows twenty times. How far is that? Can we find out how wide the old river was?", "next": "b08"},
     "b08": {"type": "choice", "prompt": "草底下有一大片圓石頭，船就停在中間。要知道這片石頭有多寬，哪一個辦法最好？", "options": [{"text": "問埃德，他天天過河，最清楚", "next": "b09"}, {"text": "拿船的長度去比，一條船一條船排過去", "next": "b10"}, {"text": "從石頭的這一邊走到那一邊，數自己走了幾步", "next": "b11"}]},
     "b09": {"type": "line", "speaker": "edd", "text": "河有多寬？二十槳啊。……你問一槳有多長？一槳，就是我划一下那麼長。", "en": "How wide is it? It is twenty strokes. How long is one stroke? It is as long as one stroke!", "next": "b11b"},
     "b10": {"type": "narration", "text": "船推不動，芬恩很熱心，說可以借你們用他的小船排。他把船扛起來，放下去，再扛起來，排到第三次就躺在草地上，說他要休息到明天。", "en": "You cannot move the big boat. Finn helps with his small boat. He picks it up three times. Then he lies down on the grass.", "next": "b11b"},

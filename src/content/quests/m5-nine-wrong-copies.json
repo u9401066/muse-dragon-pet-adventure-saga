@@ -78,7 +78,7 @@
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "半夜，有人用力敲書庫的大門。貝絲披著毯子去開。門外站著柯琳，鞋子穿錯了腳，手裡捏著她抄回去的藥方，後面跟著她的兒子，才七歲，整張臉皺在一起，像一顆酸梅。",
+      "text": "半夜，有人用力敲書庫的大門。貝絲披著毯子去開。門外站著柯琳，鞋子左右穿反了，手裡捏著她抄回去的藥方，後面跟著她的兒子，才七歲，整張臉皺在一起，像一顆酸梅。",
       "en": "Someone knocks at midnight. It is Colleen and her son. His face looks strange.",
       "listen": "midnight",
       "next": "a02"
