@@ -9,6 +9,7 @@ import type { SaveData } from '../save/types.ts';
 import { sound } from './audio.ts';
 import { folkAt } from './content.ts';
 import { Hands } from './Hands.tsx';
+import { Leave } from './Leave.tsx';
 import { Speech, voice } from './voice.ts';
 
 export function ChoreSheet({ zone, on, save, act, onClose }: { zone: Zone; on: string; save: SaveData; act: (a: GameAction) => boolean; onClose: () => void }) {
@@ -18,7 +19,7 @@ export function ChoreSheet({ zone, on, save, act, onClose }: { zone: Zone; on: s
   const [begun, setBegun] = useState(false), [text, setText] = useState<string | null>(null), [misses, setMisses] = useState(0), [done, setDone] = useState<'mine' | 'ours' | null>(null);
   const finish = (how: 'mine' | 'ours') => { act({ type: 'chore', zone: zone.id, id: chore.id }); sound.play('right'); setDone(how); };
   const give = () => { if (judge(h, text!)) return finish('mine'); sound.play('wrong'); setMisses(misses + 1); };
-  return <section className="sheet low chore">
+  return <>{begun && !done && <Leave onLeave={onClose} />}<section className="sheet low chore">
     <h2>{chore.name}</h2>
     <div className="scroll">
       {!begun ? <p className="sample"><b>{gentleText(chore.by)}</b>：「{gentleText(chore.ask)}」</p> : <>
@@ -30,13 +31,13 @@ export function ChoreSheet({ zone, on, save, act, onClose }: { zone: Zone; on: s
       </>}
     </div>
     <div className="row">
-      {!done && <button type="button" className="quiet" onClick={onClose}>先不要</button>}
+      {!begun && <button type="button" className="quiet" onClick={onClose}>先不要</button>}
       {!begun ? <button type="button" className="go" onClick={() => setBegun(true)}>好，我來</button>
         : done ? <button type="button" className="go" onClick={onClose}>不客氣</button>
         : <>{misses > 1 && <button type="button" className="quiet" onClick={() => finish('ours')}>一起做</button>}
           <button type="button" className="go" disabled={text === null} onClick={give}>做好了</button></>}
     </div>
-  </section>;
+  </section></>;
 }
 
 /** 牌子上的海語，按了會念 */

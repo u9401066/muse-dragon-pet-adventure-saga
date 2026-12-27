@@ -29,6 +29,9 @@ import wraithBlank from '../../assets/foes/ink-wraith-blank.webp';
 import oxBlank from '../../assets/foes/stone-ox-blank.webp';
 import houndBlank from '../../assets/foes/cairn-hound-blank.webp';
 import wraith from '../../assets/foes/ink-wraith-restored.webp';
+import harpy from '../../assets/foes/quill-harpy-restored.webp';
+import tomeBlank from '../../assets/foes/chained-tome-blank.webp';
+import tome from '../../assets/foes/chained-tome-restored.webp';
 import { gentle } from '../../assets/gentle/mode.ts';
 import { gentleUrl } from './battle-art.ts';
 import { AVATARS } from './art-list.ts';
@@ -38,7 +41,10 @@ export const COMPANIONS: Readonly<Record<string, string>> = {
   'lost-courier-horse-restored': horse, 'tankard-imp-blank': cups, 'tankard-imp-restored': imp,
   'grain-measure-restored': measure, 'gate-gargoyle-restored': gargoyle, 'gate-gargoyle-blank': gargoyleBlank, 'cairn-hound-restored': cairnHound, 'hollow-armor-blank': armorBlank, 'hollow-armor-restored': armor, 'straw-guard-restored': straw,
   'chest-mimic-blank': mimicBlank, 'loose-page-restored': page, 'chest-mimic-restored': mimic, 'old-treant-blank': treantBlank, 'parchment-wyvern-blank': wyvernBlank,
-  'old-treant-restored': treant, 'stone-ox-restored': ox, 'parchment-wyvern-restored': wyvern, 'prow-siren-restored': siren, 'river-serpent-restored': riverSerpent, 'net-crab-restored': crab, 'net-crab-blank': crabBlank, 'fog-bell-restored': fogBell, 'lamp-moth-restored': lampMoth, 'torn-banner-restored': tornBanner, 'half-thunderbird-restored': thunderbird,
+  'old-treant-restored': treant, 'stone-ox-restored': ox, 'parchment-wyvern-restored': wyvern, 'prow-siren-restored': siren, 'net-crab-restored': crab, 'net-crab-blank': crabBlank, 'fog-bell-restored': fogBell, 'half-thunderbird-restored': thunderbird,
+  'river-serpent-restored': riverSerpent,
+  'quill-harpy-restored': harpy, 'chained-tome-blank': tomeBlank, 'chained-tome-restored': tome,
+  'lamp-moth-restored': lampMoth, 'torn-banner-restored': tornBanner,
   'lost-courier-horse-blank': horseBlank, 'ink-wraith-blank': wraithBlank, 'ink-wraith-restored': wraith, 'stone-ox-blank': oxBlank, 'cairn-hound-blank': houndBlank,
 };
 export function avatarOf(code: string): string | undefined {

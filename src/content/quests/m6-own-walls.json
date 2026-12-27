@@ -291,7 +291,7 @@
     "b09": {
       "type": "narration",
       "text": "傍晚，你陪湯瑪坐在洋蔥袋子旁邊，把那本拆成一半的簿子拿給他看。他一行一行看完，問你，忘了寫的那一家，後來怎麼樣了。你說，寇爾把他們寫在他那一半的第一行。",
-      "en": "In the evening you show Thomas your half of the book. He asks about the family you forgot. You say Kober wrote them on his first line.",
+      "en": "In the evening you show Thomas your half of the book. He asks about the family you forgot. You say Cole wrote them on his first line.",
       "next": "b10"
     },
     "b10": {
@@ -477,7 +477,7 @@
     "d01": {
       "type": "narration",
       "text": "天黑以後，廣場那頭傳來敲釘子的聲音。寇爾在釘那塊洗得很乾淨的空木板。它掛得太高了，他要踮著腳，嘴裡咬著三根釘子，看見你來，用下巴指了指木板的另外一邊。",
-      "en": "After dark, you hear a hammer. Kober is putting up the empty board. He has three nails in his mouth, so he points with his chin.",
+      "en": "After dark, you hear a hammer. Cole is putting up the empty board. He has three nails in his mouth, so he points with his chin.",
       "next": "d02"
     },
     "d02": {
@@ -502,7 +502,7 @@
     "d04": {
       "type": "narration",
       "text": "牠的名字回來了，長矛靠在牆上，可是人還是站得直直的。寇爾走過去，跟牠並排站好，站了大約喝一碗湯那麼久，然後說：「我來換你。」稻草騎士慢慢地，一節一節地，坐了下來。",
-      "en": "Its name comes back, but it still stands. Kober goes and stands next to it. \"I will take your place,\" he says. Very slowly, the straw knight sits down.",
+      "en": "Its name comes back, but it still stands. Cole goes and stands next to it. \"I will take your place,\" he says. Very slowly, the straw knight sits down.",
       "next": "d05"
     },
     "d05": {
@@ -515,7 +515,7 @@
     "d06": {
       "type": "narration",
       "text": "寇爾回到木板前面，拿起炭筆。他說他在石門口站了十六年，想過很多事，有一件想得最清楚。他一條一條寫，寫到第一條，手停了一下，看看稻草騎士，又看看你，才寫下去。",
-      "en": "Kober takes the charcoal. He stood at a gate for sixteen years, and he had a lot of time to think. Now he writes down the rules.",
+      "en": "Cole takes the charcoal. He stood at a gate for sixteen years, and he had a lot of time to think. Now he writes down the rules.",
       "next": "p02"
     },
     "p02": {
@@ -612,7 +612,7 @@
     "d08": {
       "type": "narration",
       "text": "沒有人動。你第一次發現，等人回答的時候，時間走得這麼慢。以前你不等，你會說那我自己來好了。你的嘴巴已經張開，就要說出那一句了，寇爾在旁邊輕輕踩了你一腳。",
-      "en": "No one moves. You want to say, \"Then I will do it myself.\" Kober puts his foot on yours. The second box is still empty.",
+      "en": "No one moves. You want to say, \"Then I will do it myself.\" Cole puts his foot on yours. The second box is still empty.",
       "listen": "box",
       "next": "d09"
     },

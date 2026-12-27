@@ -135,7 +135,7 @@
     "a09": {
       "type": "narration",
       "text": "寇爾從樓下喊上來，問樓上可不可以借兩個人，門邊又倒了三個。林妮喊回去，說樓上也倒了，現在是在比誰比較慘嗎？寇爾說，那就算了。",
-      "en": "Kober calls up the stairs. Can they send two people down? “No!” Linnie calls back. “We have nobody left up here, either!” There is a short silence. “All right,” says Kober.",
+      "en": "Cole calls up the stairs. Can they send two people down? “No!” Linnie calls back. “We have nobody left up here, either!” There is a short silence. “All right,” says Cole.",
       "next": "a10"
     },
     "a10": {
@@ -919,7 +919,7 @@
     "d31": {
       "type": "narration",
       "text": "你再轉頭看樓梯口，那裡沒有人了。最上面那一階，毛巾掉了一條。你撿起來，疊好，聽見樓下寇爾在喊，下一組，誰來？",
-      "en": "You look at the stairs again. Nobody is there. One towel is lying on the top step. You pick it up. Downstairs, Kober is calling. “Next group! Who is coming?”",
+      "en": "You look at the stairs again. Nobody is there. One towel is lying on the top step. You pick it up. Downstairs, Cole is calling. “Next group! Who is coming?”",
       "next": "d32"
     },
     "d32": {

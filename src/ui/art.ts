@@ -33,6 +33,7 @@ export const PEOPLE: Readonly<Record<string, string>> = {
   // 四年級支線的失名者
   擋路的石像鬼: 'gate-gargoyle-blank', 守柵門的石像鬼: 'gate-gargoyle-restored', 碗櫃裡的酒杯小妖: 'tankard-imp-blank', 站在鍋邊的酒杯小妖: 'tankard-imp-restored', 到處掉字的羊皮飛龍: 'parchment-wyvern-blank', 羊皮飛龍: 'parchment-wyvern-restored', 停不下來的石牛: 'stone-ox-blank', 石牛魔像: 'stone-ox-restored', 養傷的信使馬: 'lost-courier-horse-restored', 板子底下的墨漬: 'ink-wraith-blank', 墨漬鬼影: 'ink-wraith-restored', 雪地裡的一團繩子: 'net-crab-blank', 霧鐘: 'fog-bell-restored', 舊箱子: 'chest-mimic-restored',
   擋路的老樹: 'old-treant-blank', 坡下的老樹: 'old-treant-restored', 一團墨: 'ink-wraith-blank', 漂亮的字: 'ink-wraith-restored', 土裡的石牛: 'stone-ox-blank', 磨石粉的石牛: 'stone-ox-restored', 到處亂跑的石堆犬: 'cairn-hound-blank', 坐在路口的石堆犬: 'cairn-hound-restored', 石像鬼: 'gate-gargoyle-restored', 蹲著的石像鬼: 'gate-gargoyle-blank', 守雞舍的石像鬼: 'gate-gargoyle-restored', 躲在桶子後面的小妖: 'tankard-imp-blank', 伙房的酒杯小妖: 'tankard-imp-restored',
+  蹲在牌子旁邊的石像鬼: 'gate-gargoyle-restored', 坐在岔路口的石堆犬: 'cairn-hound-restored', 稻草騎士: 'straw-guard-restored', 提燈的稻草騎士: 'straw-guard-restored', 村口的空盔甲: 'hollow-armor-restored',
   石斗: 'grain-measure-restored', 守風的石像鬼: 'gate-gargoyle-restored', 舉著木板的盔甲: 'hollow-armor-blank', 放下手的盔甲: 'hollow-armor-restored', 請假的稻草騎士: 'straw-guard-restored', 北坡的老樹人: 'old-treant-restored', 石牛: 'stone-ox-restored', 小飛龍: 'parchment-wyvern-restored', 船首像: 'prow-siren-restored',
   蘇娜: 'suna', 丹尼: 'danny', 妲雅: 'daya', 老漁夫的太太: 'fisher-wife', 丹尼的太太: 'danny-wife', 補網蟹: 'net-crab-restored', 不肯退房的補網蟹: 'net-crab-restored',
   守著蘆花的老樹人: 'old-treant-restored', 看家的老樹人: 'old-treant-restored',
@@ -62,9 +63,13 @@ export const PEOPLE: Readonly<Record<string, string>> = {
   莎妲: 'sada', 蕾妮: 'laney', 德魯: 'drew', 伊娜: 'ina', 瑟芙: 'seve', 奧本: 'auburn',
   寇爾: 'kober', 諾亞: 'noah', 桃樂: 'dolly', 提歐: 'theo',
   敏蒂: 'mindy', 彼得: 'peter', 晾衣繩後的男孩: 'peter', 約瑟: 'joseph', 蘇菲: 'sophie',
+  // 六年級支線：書塔
+  泰歐: 'teo', 康妮: 'connie', 伍德: 'wood', 卡斯帕: 'caspar', 琴恩: 'jean', 走廊裡的空盔甲: 'hollow-armor-blank', 提燈的空盔甲: 'hollow-armor-restored', 算錯帳的酒杯小妖: 'tankard-imp-blank', 算對帳的酒杯小妖: 'tankard-imp-restored', 栽進水桶的飛龍: 'parchment-wyvern-blank', 送信的羊皮飛龍: 'parchment-wyvern-restored', 羽筆鷹女: 'quill-harpy-restored', 掃落葉的老先生: 'leaf-sweeper', 法蘭: 'fran', 羅莎: 'rosa', 騎驢子的醫生: 'donkey-doctor', 木匠: 'tower-carpenter', 木匠的小徒弟: 'plane-boy', 咬袖子的書: 'chained-tome-blank', 想起名字的書: 'chained-tome-restored', 送紙來的阿姨: 'paper-carrier',
   // 灰渡的人（docs/npc-list.md）；阿石就是洛伊、哈維就是船長，同一個人用同一張臉
   薩羅: 'rope-saro',
   汀娜: 'granny-ink', 赫姆: 'hemm', 尼可: 'nico', 珂拉: 'cora', 埃德: 'edd', 佩格: 'peg', 羅德: 'rhodes', 約恩: 'yorn', 炘妮: 'bread-girl', 莉絲: 'sitter-liss', 葛瑞: 'grinder-grey', 小蘆: 'ribbon-woman', 小八: 'little-eight', 哈維: 'captain',
+  // 六年級支線（docs/npc-list.md）
+  大鬍子的大哥: 'big-beard', 修車的大叔: 'cart-fixer', 賣掃把的老木: 'broom-mu', 賣畚箕的老木: 'pan-mu', 趕車的大叔: 'birch-driver', 管糧車的大哥: 'cart-boss', 第十七圈的圈長: 'ring-head', 說話小聲的太太: 'soft-wife', 第六十二圈的圈長: 'other-head', 帶蘿蔔的阿嬤: 'radish-granny', 放石子的小男孩: 'stone-boy', 新婚的先生: 'groom', 新婚的太太: 'bride', 養羊的阿伯: 'goat-uncle', 黑山羊: 'black-goat', 很有學問的先生: 'arrow-man', 小栗: 'little-chestnut',
   // 六年級支線（潮塔、路塔；docs/npc-list.md）
   修船的哥哥: 'boat-brother', 修船的妹妹: 'boat-sister', 雷夫: 'ralph', 想撐船的男孩: 'pole-boy', 男孩的爸爸: 'pole-father', 數海鷗的女孩: 'gull-girl',
   量東西的酒杯小妖: 'tankard-imp-restored', 外礁的霧鐘: 'fog-bell-restored', 水蛇: 'river-serpent-restored', 會唱歌的船首像: 'prow-siren-restored',
