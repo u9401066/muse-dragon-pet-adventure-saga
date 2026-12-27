@@ -6016,13 +6016,13 @@
 | `items/item-malt-flake-cake.webp` | 麥芽酥餅 | 256×256 WebP | 19512 | `149c132554cb2349dd67776b32826c710d257ff067bc32f3785d3ce411923e5f` | 圓形酥餅，從中間掰開，餅皮一層一層很薄，中間的麥芽糖拉出金色的絲，盤子裡有碎屑 |
 | `items/item-big-round-sieve.webp` | 大圓竹篩 | 256×256 WebP | 23172 | `f6e337cf38e132edff047c63e0ebabf35bcf7bac464c6b46583778009b94a29e` | 寬邊大圓竹篩，細竹條交錯編成方格，邊框用藤皮綁緊，微微有手工的不整齊。大小夠幼龍蜷著躺 |
 | `items/item-whelp-scale.webp` | 幼龍的小天平 | 256×256 WebP | 16064 | `2f4e8f407fd22a6a1e8b754c2a00ed84a47e6754f7b282356c4dd1832b1fcaa9` | 木柱小天平，兩個黃銅小盤，左盤空空只留一點紅色果汁，右盤放著一小堆麥粒，沉到底 |
-| `items/item-eleven-town-wall.webp` | 十一鎮燈牆 | 256×256 WebP | 18206 | `d7f6c74604d8d0710ba308334a221b64e11d0719f2e9a5385e4c0789cfffd206` | 灰石砌成的迷你城牆，微微彎成弧形，十一個拱形小洞，其中三個點著蠟燭，石頭顏色各不相同 |
+| `items/item-eleven-town-wall.webp` | 十一鎮燈牆 | 256×256 WebP | 11496 | `83a1436e29e9a19e01ee821da05787ace564ee77f93a283aeabf8ce5ae0f27e3` | 灰石砌成的迷你城牆，微微彎成弧形，十一個拱形小洞，其中三個點著蠟燭，石頭顏色各不相同 |
 | `items/item-jumping-chestnut-cake.webp` | 跳栗餅 | 256×256 WebP | 21214 | `bc23c697a6110850bf33b86bfc96f974ef342647b38af31b333aea6af8989012` | 圓鼓鼓的金黃煎餅，邊緣焦脆，咬開一口露出淡黃色栗子泥，冒著熱氣，墊著一片大葉子 |
 | `items/item-seared-radish-cake.webp` | 煎得赤赤的蘿蔔糕 | 256×256 WebP | 21078 | `2e674dcfdeb4bff26456bb729313fca8837436663defc0611f7982133c6ea6e9` | 三片厚厚的白色方糕，兩面煎成焦黃色，切面看得見蘿蔔絲，鐵盤上還有一點油泡 |
 | `items/item-black-herb-jelly.webp` | 黑草熱凍 | 256×256 WebP | 18494 | `ac75a8d2f807a9236945f5c9a7a8a991a88fa4edd2f218236eddc647a4c5384e` | 陶碗裝著黑得發亮的熱湯，上面浮著花生、紫色芋頭塊和幾顆小圓子，冒白煙，碗邊已經有一圈凍起來 |
 | `items/item-dragon-barrel.webp` | 裝龍的木桶 | 256×256 WebP | 22432 | `d5e6ce10a9531057790b6169cbfadf45728ac065f6d325f103e6bb14c0353d68` | 矮胖的木桶，鐵箍有一點歪，桶板間看得見細縫，裡面鋪著舊毯子 |
 | `items/item-attic-hoist.webp` | 閣樓吊籃 | 256×256 WebP | 19670 | `0ecf04750998171e4c222956a6e9568d163b51184c55dd2e5371583d2be8ea49` | 木梁上掛一個有溝的木滑輪，繩子垂下一個方形藤籃，籃裡放著一塊餅乾，旁邊有綁繩的木樁 |
-| `items/item-eight-wind-chime.webp` | 八方小風鈴 | 256×256 WebP | 15382 | `2e0a622be72f9aac2d069767f0a6404607b5a30c3af5f573df26b5074f90058b` | 八角木架，每個角垂下一個小銅鈴，其中一個鈴綁著藍線當北方，中間掛一顆木星星 |
+| `items/item-eight-wind-chime.webp` | 八方小風鈴 | 256×256 WebP | 14434 | `5000cb52ca0a7535213746333e9e3dc8aa1c5e51376bc277bf35ad4b2ca1628b` | 八角木架，每個角垂下一個小銅鈴，其中一個鈴綁著藍線當北方，中間掛一顆木星星 |
 | `items/item-midnight-bean-gruel.webp` | 半夜的豆子粥 | 256×256 WebP | 19356 | `a2e7df867687a2a35a81f90c90d13b11cf23586cf8c8b1a26cd3dac2c0ed5e2d` | 小陶鍋裝著稠稠的紅豆米粥，旁邊的木鍋蓋上放著五顆豆子，一支木勺，一盞快燒完的燈 |
 | `items/item-open-book-bun.webp` | 翻開的夾肉包 | 256×256 WebP | 18350 | `0661fabb73b0382a60b2dd1b4ac74baa2788ad2872cc615733326bb61ed3d0a2` | 白色扁圓蒸餅對摺，夾一塊油亮的醬色燉肉、切碎的酸菜和花生粉，香菜一小片，冒熱氣，放在小木板上 |
 | `items/item-rubbed-seed-jelly.webp` | 搓出來的涼凍 | 256×256 WebP | 18090 | `13e8cd26ec3dc18aa591bab197c3a56e0c02dfc8ff90de17c6c6283cfc9b1bab` | 玻璃碗裡是淡金色的透明軟凍，切成不規則的塊，淋蜂蜜，放一片檸檬，旁邊有一個裝籽的小布包 |
@@ -6059,7 +6059,7 @@
 | `items/item-bean-barrel-button.webp` | 豆子桶裡的鈕扣 | 256×256 WebP | 10930 | `8d0f0f66d9a396e80378c51a9e9e42df16c7235326981be618021a5d8bfcd96d` | 深藍色四孔鈕扣，邊緣一小塊燙焦，旁邊兩顆乾黃豆 |
 | `items/item-off-key-feather.webp` | 黃鳥換下的羽毛 | 256×256 WebP | 12104 | `3fa90cb440813e0cf53a649d049c27da09af162991e92dc53ccae44c3519cf6d` | 一根鮮黃色小羽毛，尾端白色，羽軸微彎 |
 | `items/item-lamp-shutter-gloves.webp` | 扳燈手套 | 256×256 WebP | 21034 | `3dc5bfd6890b08282fbb466a700fb9882e8ec11fc380c1dcd1e98916e3edaea4` | 左右對稱的灰色厚手套，手心縫方形皮塊，邊緣有油漬 |
-| `items/item-fifteen-dot-ring.webp` | 十五點的戒指 | 256×256 WebP | 19826 | `dd572803b5a3b133cb4bb2c68af0ba483da72aa36174084f5c896fe4ff1c2610` | 銀色寬戒指，外圈可以轉，上面一圈小圓點，其中一點漆成白色 |
+| `items/item-fifteen-dot-ring.webp` | 十五點的戒指 | 256×256 WebP | 16918 | `875db4f0b5b0a6c55839cd9b9cc56e05a8a1457304e1ec2cfb49d000239f7f57` | 銀色寬戒指，外圈可以轉，上面一圈小圓點，其中一點漆成白色 |
 | `items/item-tunnel-leather-helm.webp` | 坑道硬皮盔 | 256×256 WebP | 16616 | `686195fee2338fa0905d914f57542099b3fb540e60ad798cf95492af50d30b05` | 黑褐色硬皮圓盔，頂上有一道加厚的脊，帽帶換成船繩，邊緣黏一小片乾海帶 |
 | `items/item-two-buckle-belt.webp` | 雙扣礦工帶 | 256×256 WebP | 15302 | `f17461c6c6266fed30458b9ccc1e57eec7e65b2d09de98dfcc21086fd1d1def0` | 寬皮帶，前後各一個大鐵扣，帶身沾紅土，中間有一個工具環 |
 | `items/item-clanging-helm.webp` | 愛敲鐘的頭盔 | 256×256 WebP | 12976 | `854ed28a5213edb8b1e4ee8d7ba155e06e74796a15b07403d519e9326f7b677b` | 鐵盔倒影像一口鐘，盔裡垂下一條像鐘繩的黑墨，兩側有震動的細線 |
@@ -6150,7 +6150,7 @@
 | `items/item-small-word-chalk.webp` | 寫過「走」的粉筆 | 256×256 WebP | 19326 | `2629bfcf7f634e262286a57545d8ba9405517a149aaeb8f6d56f19ddb37d09ba` | 一小截白粉筆，放在小黑板的木框上，黑板角落畫著一隻撞到樹的兔子 |
 | `items/item-zero-column-slip.webp` | 一欄零的月報 | 256×256 WebP | 8204 | `d165751d40311bb694a21e62b301152c480b6becb20556913910fe3e6724ccd8` | 窄長的紙條，直排八個工整的墨水圓圈，最後一個旁邊有一滴墨，右邊是直尺裁的切口 |
 | `items/item-road-mender-gloves.webp` | 砌路牛皮手套 | 256×256 WebP | 20602 | `067ef2e48b528ac71d30480e5a26f58b1142d5f1b20d88e8a34e420ca3698caa` | 厚牛皮手套，手心加一層深色皮，拇指補了又補，指尖沾著石粉，手背有一道刮痕 |
-| `items/item-twelve-step-ring.webp` | 十二階潮戒 | 256×256 WebP | 17884 | `13e0ff430da314771280b7671a175b67b43213a5f2c660b7f50bdaec1179caef` | 銀戒指，外圈刻十二格小階梯，凹槽裡有一顆會滑動的藍珠子，有幾格被海水鏽成淡綠 |
+| `items/item-twelve-step-ring.webp` | 十二階潮戒 | 256×256 WebP | 14570 | `568378f050390f453955cbc4da297533d6d44c867707bb163b04854e0b7c6941` | 銀戒指，外圈刻十二格小階梯，凹槽裡有一顆會滑動的藍珠子，有幾格被海水鏽成淡綠 |
 | `items/item-las-pot-helm.webp` | 拉斯的鍋子盔 | 256×256 WebP | 15486 | `712c8ed0f3cbc6dc2023ab53ae449c05670364ea33fbc94f9a321b03bb998b7c` | 舊鐵湯鍋倒過來當頭盔，兩個把手像耳朵，鍋底有一個小洞透出光，內緣縫一圈毛巾布 |
 | `items/item-scallion-gloves.webp` | 種蔥手套 | 256×256 WebP | 19806 | `92fabd43cbcfe7c1f9b7dab5f2a78dcfa9681b6441fe31bef63703f10f361279` | 洗淡的綠棉布手套，指尖染土，指縫裡掉出兩粒黑種子，手腕用草繩束緊 |
 | `items/item-map-scholar-cap.webp` | 學士量圖帽 | 256×256 WebP | 13718 | `646eee0baa2f14aa7b2f815d4bc2a272569d53e90f3c38d86420841366050982` | 深藍方頂學士帽，硬帽沿鑲木條，上面有細刻度，帽側一條金線，帽沿有一點雨漬 |
