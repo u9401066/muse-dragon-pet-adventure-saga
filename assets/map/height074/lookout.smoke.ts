@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test';
 import { heights } from '../../../src/engine/landform/index.ts';
+import { villageSite } from '../../../src/engine/landform/lookout.ts';
 import { climate } from '../../../src/engine/landform/climate.ts';
 import { tarnCenter,tarnLevel,tarnBank,spill } from '../../../src/engine/landform/alpine.ts';
 import { towerHills } from '../../../src/engine/landform/towers.ts';
@@ -84,6 +85,32 @@ test('四一二年石磨鎮上方東南雪坡有起滑段，坡腳留緩臺',()=
       expect(angle).toBeLessThan(38);
     }
     for(let d=4;d<=6;d+=.25)expect((z(d,s)-z(d+.25,s))/62.5).toBeLessThan(.03);
+  }
+});
+
+test('四一二年雪槽兩翼內彎，舊村址到下游沒有反坡',()=>{
+  const z=(d:number,s=0)=>h(576+.6*d-.8*s,535+.8*d+.6*s);
+  expect(z(0)).toBeCloseTo(2320);
+  expect(z(2)).toBeCloseTo(1982);
+  for(const s of [-2,2])expect(z(1,s)-z(1)).toBeGreaterThan(35);
+  // 從起滑面上緣量至候選址的直線落角，僅用來比較地形，積雪量仍未知。
+  const run=250*Math.hypot(villageSite[0]-576,villageSite[1]-535);
+  const angle=Math.atan((z(0)-h(...villageSite))/run)*180/Math.PI;
+  expect(angle).toBeCloseTo(27,0);
+  expect(h(...villageSite)).toBeLessThan(z(3));
+  expect(h(...villageSite)).toBeGreaterThan(z(4));
+  // 每 62.5 公尺量橫斷面的最低處，核對兩道彎和谷口的排水方向。
+  let last=z(3);
+  for(let i=13;i<=80;i++){
+    let low=Infinity,at=0;
+    for(let j=-20;j<=20;j++){
+      const level=z(i/4,j/10);
+      if(level<low){low=level;at=j/10;}
+    }
+    expect(low).toBeLessThan(last);
+    if(i===32)expect(at).toBeGreaterThan(.6);
+    if(i===48)expect(at).toBeLessThan(-.4);
+    last=low;
   }
 });
 

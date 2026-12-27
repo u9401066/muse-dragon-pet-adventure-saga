@@ -1,3 +1,5 @@
+import { easternBed } from './eastern-bed.ts';
+import { brookBeds } from './brook-beds.ts';
 import { flank } from './shoulders.ts';
 import { cleft } from './cleft.ts';
 import { divide, gorge, gullies } from './divide.ts';
@@ -23,9 +25,13 @@ import type { Shape, Pt } from '../realm.ts';
 const cell = terrain.cell, unit = kingdom.geo.kmPerUnit * 1000;
 const clamp = (n:number) => Math.max(0,Math.min(1,n));
 const smooth = (n:number) => { const t=clamp(n); return t*t*(3-2*t); };
-// Catmull–Rom 雙三次內插。穿過原格心，兩側共用中央差分斜率。
+// 等距格點的單調 Hermite 內插。山腳變平或轉向時收住斜率，避免在兩格間挖出假窪地。
+function tangent(a:number,b:number) {
+  return a*b<=0 ? 0 : 2*a*b/(a+b);
+}
 function cubic(a:number,b:number,c:number,d:number,t:number){
-  return b+.5*t*((c-a)+t*((2*a-5*b+4*c-d)+t*(3*(b-c)+d-a)));
+  const m=tangent(b-a,c-b), n=tangent(c-b,d-c);
+  return b+t*(m+t*(3*(c-b)-2*m-n+t*(m+n-2*(c-b))));
 }
 
 // 依緯帶分桶。只查會穿過這一帶的岸線，避免規劃時逐一掃過整個王國。
@@ -82,7 +88,7 @@ export function heights(shape:Shape = geography as unknown as Shape):Field {
     values[j*width+i]=southernHills(x,y,upland(x,y,h*(1+swell))+foothills(x,y))*smooth((inland-.44)/.56);
   }
   const at=(i:number,j:number)=>values[j*width+i] ?? 0;
-  function elevation(x:number,y:number){
+  function plain(x:number,y:number){
     if(!land(x,y)) return beaconHeight(x,y);
     if(lake(x,y)) return lakeLevel+islandRise(x,y);
     const shifted=flank(x,y);
@@ -94,8 +100,9 @@ export function heights(shape:Shape = geography as unknown as Shape):Field {
     const ground=carve(x,y,gullies(x,y,gorge(x,y,ridges)));
     const shelf=settlementHeight(x,y,outletHeight(x,y,ground));
     const banks=townwater(x,y,basins(x,y,shelf));
-    return cleft(x,y,cirque(x,y,passes(x,y,banks)));
+    return cleft(x,y,cirque(x,y,passes(x,y,easternBed(x,y,banks))));
   }
+  const elevation=brookBeds(plain,shape);
   function slope(x:number,y:number) {
     const s=cell/5;
     return Math.hypot(elevation(x+s,y)-elevation(x-s,y),elevation(x,y+s)-elevation(x,y-s))/(2*s*unit);

@@ -103,6 +103,11 @@ export const townStreams=[
 
 export function townwater(x:number,y:number,z:number) {
   if(y<430)return watershed(x,y,z);
+  // 東橋故道上口的天然堤沿舊岸斜伸，普通漲水先留在現河槽。
+  if(x>874 && x<886 && y>1057 && y<1064){
+    const u=x-879.75,v=y-1060.5;
+    z+=3.6*Math.max(0,1-((u+.35*v)/1.9)**2-((v-.35*u)/3.5)**2)**2;
+  }
   z=east.cut(x,y,west.cut(x,y,bend.cut(x,y,z)));
   return wheel.cut(x,y,inn.cut(x,y,greyPlain(x,y,port.cut(x,y,z))));
 }
