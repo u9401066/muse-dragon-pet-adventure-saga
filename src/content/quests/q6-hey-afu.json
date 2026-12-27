@@ -9,7 +9,7 @@
   "status": "published",
   "zone": "scale-tower",
   "giver": "阿福的太太",
-  "note": "有一位太太在廣場中間喊「阿福」，喊到嗓子都啞了。阿福就站在她旁邊，也在幫忙找。",
+  "note": "有一位太太在廣場中間喊「阿福」，喊到嗓子都啞了。",
   "needs": [
     "done:m6-own-walls"
   ],
@@ -37,7 +37,7 @@
       ],
       "when": "before",
       "talk": [
-        "阿福！阿——福！……你有沒有看到我先生？高高的，手很大，站在我旁邊的那個就是。"
+        "阿福！阿——福！……你有沒有看到我先生？高高的，手很大，衣服上有一塊藍的補丁。"
       ]
     }
   ],
@@ -124,7 +124,7 @@
     },
     "a08": {
       "type": "narration",
-      "text": "他們請你坐下來喝半碗湯。脖子扭到的地方，太太用熱布幫他敷著。你問他，為什麼小時候沒有名字。他摸摸頭，說也沒有什麼，就是名字用完了。太太把布翻一面，說，你要講就從頭講，人家才聽得懂。",
+      "text": "他們請你坐下來喝半碗湯。脖子僵住的地方，太太用一塊溫溫的布幫他敷著，叫他不要再轉。你問他，為什麼小時候沒有名字。他摸摸頭，說也沒有什麼，就是名字用完了。太太把布翻一面，說，你要講就從頭講，人家才聽得懂。",
       "en": "They give you half a bowl of soup, and his wife puts a warm cloth on his neck. \"Why didn't you have a name when you were little?\" you ask. \"It's nothing much,\" he says. \"They just ran out.\" \"Start from the beginning,\" says his wife, \"or nobody will understand.\"",
       "next": "p01"
     },
@@ -138,9 +138,9 @@
           "level": "infer",
           "prompt": "他真的從小就沒有人在意他的名字嗎？哪裡可以看出來？",
           "choices": [
-            "有人在意，他爸爸想過兩次，老了還記得欠他一樣東西",
+            "有人在意，他爸爸老了還記得這件事",
             "沒有人在意，因為他們只有五個名字",
-            "有人在意，隔壁的人把阿平讓給他用",
+            "有人在意，隔壁的人把阿平這個名字讓給他用",
             "沒有人在意，因為他自己說不缺什麼"
           ],
           "answer": 0,
@@ -152,9 +152,9 @@
           "prompt": "他聽見「欸」會馬上回頭，除了習慣，從故事裡還可以找到什麼原因？",
           "choices": [
             "他耳朵不好，只聽得見短的聲音",
-            "他怕別人罵他，所以回得很快",
-            "全家叫他喝水、關門、娶太太，都用這個字，從籃子裡就是在叫他",
-            "他家的牛也叫這個名字，他搶著先回答"
+            "他怕別人罵他，所以每一次都回得很快",
+            "從他睡在籃子裡，全家就這樣叫他",
+            "他的哥哥姊姊也叫「欸」，他要搶著先回答"
           ],
           "answer": 2,
           "explanation": "「欸」這個字底下，有媽媽哄他，有爸爸叫他，也有結婚那天的笑聲。別人聽起來很隨便，他聽了一輩子，每一次都真的是在叫他。"
@@ -171,8 +171,8 @@
     },
     "a10": {
       "type": "narration",
-      "text": "你先說，今天的豆腐好好吃。大哥說：「在！」你說，阿伯腳痛，誰來扶一下。他又說：「在！」還站起來要去扶。小龍說，屋頂上有蝙蝠。他說在，在，在，答得越來越快，臉上都是笑，說這個好簡單嘛。",
-      "en": "You start with words that sound like his name. \"This tofu is good.\" \"Here!\" says the tall man. You try another one, and another. \"Here! Here! Here!\" He answers every time, faster and faster. \"But this is easy!\" he says, and he is smiling all over his face.",
+      "text": "你先說，你這件衣服好好看。大哥說：「在！」你說，阿伯腳痛，誰來扶一下。他又說：「在！」還站起來要去扶。小龍說，屋頂上有蝙蝠。他說在，在，在，答得越來越快，臉上都是笑，說這個好簡單嘛。",
+      "en": "You start with words that sound like his name. \"That looks good on you.\" \"Here!\" says the tall man. You try another one, and another. \"Here! Here! Here!\" He answers every time, faster and faster. \"But this is easy!\" he says, and he is smiling all over his face.",
       "listen": "easy",
       "next": "a11"
     },
@@ -209,7 +209,7 @@
     },
     "a13": {
       "type": "narration",
-      "text": "湯瑪拿著一碗湯從旁邊走過，腳上那雙大了兩號的鞋啪嗒啪嗒響，也坐下來聽。聽完，他說他覺得不奇怪。他認識一位先生，叫了他好幾年「大人」，他都答應，有一次有人叫他的名字，他愣了好久，才想起來那是他自己。",
+      "text": "湯瑪拿著一碗湯從旁邊走過，腳上那雙大了兩號的鞋啪嗒啪嗒響，也坐下來聽。聽完，他說他覺得不奇怪。他認識一位先生，人家叫了他好幾年「大人」，他都答應，有一次有人叫他的名字，他愣了好久，才想起來那是他自己。",
       "en": "Thomas walks by in shoes that are too big for him, and he sits down to listen. \"It isn't so strange,\" he says. \"I know a man who answered to 'sir' for many years. One day somebody used his real name, and it took him quite a while to remember who that was.\"",
       "listen": "remember",
       "next": "a14"
@@ -231,7 +231,7 @@
     },
     "a15x": {
       "type": "narration",
-      "text": "小女孩拿著本子跟在後面，他取一個，她寫一個。寫到木牌、繩子、最上面那顆石頭都有了，她問，那我呢？大哥很認真地看了看她，說，妳已經有了嘛，不要貪心。她想了一下，說也對，就把那一頁撕下來，送給他。",
+      "text": "數帽子的小女孩拿著本子跟在後面，他取一個，她寫一個。寫到木牌、繩子、最上面那顆石頭都有了，她問，那我呢？大哥很認真地看了看她，說，妳已經有了嘛，不要貪心。她想了一下，說也對，就把那一頁撕下來，送給他。",
       "en": "The little girl follows him with her notebook and writes down every name. The board gets one, and so does the rope. \"What about me?\" she asks. He looks at her for a while. \"You've already got one,\" he says. \"Don't be greedy.\" She thinks that is fair, so she gives him the page.",
       "listen": "greedy",
       "next": "a16"

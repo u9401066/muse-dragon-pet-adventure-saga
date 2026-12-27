@@ -162,7 +162,7 @@
     },
     "b05": {
       "type": "narration",
-      "text": "七十八號是一個蓋著蓋子的鍋子，蓋子上寫「不要打開」。小龍看了很久，說牠只是要確定裡面沒有人在哭。七十九號是一位打瞌睡的阿嬤，嘴巴張開，手裡還抓著繩子。八十號最整齊，背挺得很直，穿一件藍外套，你跟它說早安，它沒有回答。",
+      "text": "七十八號是一個蓋著蓋子的鍋子，蓋子上寫「不要打開」。小龍把鼻子湊得很近，說牠只是要確定裡面沒有人在哭。七十九號是一位打瞌睡的阿嬤，嘴巴張開，手裡還抓著繩子。八十號最整齊，背挺得很直，穿一件藍外套，你跟它說早安，它沒有回答。",
       "en": "Number seventy-eight is a pot, and its lid says, \"Do not open.\" The dragon says he only wants to be sure that nobody is crying in there. Number seventy-nine is a granny, fast asleep. Number eighty wears a blue coat and stands very straight. You say good morning, but it does not answer.",
       "listen": "lid",
       "next": "b06"
@@ -203,12 +203,12 @@
         {
           "id": "q6-pumpkin-queue-p01-2",
           "level": "infer",
-          "prompt": "「有一位排得比主人還前面」是誰？牠有沒有錯？",
+          "prompt": "「有一位排得比主人還前面」，說的是哪一位？",
           "choices": [
-            "石頭先生，它應該讓阿樹排在前面",
-            "帽子，它應該跟著紅頭髮的姊姊去切蘿蔔",
-            "南瓜，它的主人排在八十二號以後",
-            "大黃，主人在第一百三十位，牠自己跑來七十四位排"
+            "石頭先生，阿樹排在它後面很遠的地方",
+            "帽子，紅頭髮的姊姊排在最後面切蘿蔔",
+            "稻草人，去看麥子的哥哥還沒有排到",
+            "大黃，主人叫牠回去，牠把頭轉開"
           ],
           "answer": 3,
           "explanation": "大黃在七十四，主人在一百三十。主人叫牠回去，牠也不要，所以沒有人請牠佔位子，牠是自己要排的。"
@@ -252,10 +252,10 @@
           "level": "infer",
           "prompt": "種南瓜的人，現在排在哪裡？",
           "choices": [
-            "她回家去拿別的南瓜了",
+            "她回家去拿別的南瓜，明天才會再來",
             "她還站在南瓜旁邊，不好意思承認",
             "她跑到最前面去等那位太太",
-            "她把位子送出去，自己從最後面重新排"
+            "她從隊伍的最後面重新排起"
           ],
           "answer": 3,
           "explanation": "紙條寫「這個位子不是我的了」「我去排最後面了」。她把位子讓出來，就照規矩從最後面排起。"
@@ -267,7 +267,7 @@
           "choices": [
             "她看見位子上有一顆南瓜，以為是別人的",
             "她半夜就抱著嬰兒回家去了",
-            "她不喜歡吃南瓜，所以不想坐在那裡",
+            "她不喜歡吃南瓜，所以不想坐在南瓜旁邊",
             "她找不到寫紙條的人，不敢進塔"
           ],
           "answer": 0,
@@ -279,8 +279,8 @@
           "prompt": "她為什麼不寫名字？",
           "choices": [
             "她怕別人笑她的字寫得太用力",
-            "她怕以後領糧的時候會少領一份",
-            "她想真的把位子送出去，不要人家還",
+            "她怕以後領糧的時候，會因為這樣少領一份",
+            "她不想讓人家把位子還給她",
             "她忘了，寫完才想起來"
           ],
           "answer": 2,
@@ -321,8 +321,8 @@
     "b13": {
       "type": "line",
       "speaker": "pumpkin-aunt",
-      "text": "……妳怎麼還在這裡？妳應該已經領到了啊！我昨天晚上沒有吃晚餐耶！",
-      "en": "Why are you still here? You should have your grain by now! And I didn't eat any dinner last night!",
+      "text": "……妳怎麼還在這裡？妳應該已經進去看過了啊！我昨天晚上沒有吃晚餐耶！",
+      "en": "Why are you still here? You should have been in to see the grain by now! And I didn't eat any dinner last night!",
       "listen": "dinner",
       "next": "b13x"
     },
@@ -335,7 +335,7 @@
     },
     "b14": {
       "type": "narration",
-      "text": "太太先笑出來，笑得眼淚掉下來，趕快用嬰兒的小被子擦。大嬸也笑了，問孩子叫什麼名字。太太說叫阿滿，大嬸說這個名字好，圓圓的，像南瓜。她從太太手上接過嬰兒，搖了兩下，說妳去坐一下，手一定痠死了。太太就在第七十一位坐了下來。",
+      "text": "太太先笑出來，笑得眼淚掉下來，趕快用嬰兒的小被子擦。大嬸也笑了，問孩子叫什麼名字。太太說叫阿圓，大嬸說這個名字好，跟南瓜一樣。她從太太手上接過嬰兒，搖了兩下，說妳去坐一下，手一定痠死了。太太就在第七十一位坐了下來。",
       "en": "The mother starts to laugh, and she has to wipe her eyes with the baby's blanket. \"What's the little one's name?\" asks the woman. She takes the baby in her arms. \"Now go and sit down. You must be so tired!\" So the mother sits down at last, at number seventy-one.",
       "listen": "arms",
       "next": "c01"
@@ -429,8 +429,8 @@
     },
     "c07": {
       "type": "narration",
-      "text": "南瓜後來煮成了湯。大嬸說給太太，太太說給大嬸，推來推去，推到南瓜滾到巴特的腳邊，巴特說，那我收了，一人一碗。大嬸喝了三碗，說她從昨天晚上餓到現在。種子洗乾淨，攤在木板上晒，嬰兒的小手抓了一顆，抓得好緊，誰也拿不下來。",
-      "en": "The two women both try to give the pumpkin away, until it rolls to Bart's feet. \"Then it's mine,\" he says. \"One bowl for each of you.\" The pumpkin lady has three. They wash the seeds and dry them in the sun. The baby takes one in her tiny hand and will not let go.",
+      "text": "南瓜後來煮成了湯。兩個人推來推去，推到南瓜滾到巴特的腳邊，巴特說，那我收了，一人一碗。大嬸喝了三碗，說她從昨天晚上餓到現在。種子洗乾淨，攤在木板上晒，嬰兒的小手抓了一顆，太太把那幾根小手指一根一根扳開，把種子拿回來。大嬸伸出自己的手指頭給她抓，她抓得好緊，就不放了。",
+      "en": "The two women both try to give the pumpkin away, until it rolls to Bart's feet. \"Then it's mine,\" he says. \"One bowl for each of you.\" The pumpkin lady has three. They wash the seeds and dry them in the sun. The baby grabs one, so her mother opens the tiny fingers one by one and takes it back. The pumpkin lady gives her a finger to hold instead.",
       "listen": "seeds",
       "next": "c08"
     },

@@ -148,7 +148,7 @@
       "type": "line",
       "speaker": "las",
       "text": "誰說我什麼也沒有做！我煮了二十六天的湯！妳知道兩千個人有多少嗎？我知道！",
-      "en": "Who says I did nothing? I made soup for twenty-six days! Do you know how many two thousand people are? I do!",
+      "en": "Who says I did nothing? I made soup for twenty-six days! Two thousand people! Do you know how many that is? I do!",
       "next": "a13"
     },
     "a13": {
@@ -161,7 +161,7 @@
     "a13x": {
       "type": "narration",
       "text": "他說到有人躺在溪溝裡那一段，聲音低了下來，木匙也放低了。他說那天晚上他煮了熱水，站在路口等，等到門板抬過來，才發現手上的水早就冷了。旁邊有人遞了一塊餅給小龍，小龍拿在手上，忘了吃。這種事情很少見。",
-      "en": "When he gets to the man in the ditch, his voice drops, and so does the spoon. \"I boiled some water that night, and I waited by the road,\" he says. \"By the time they carried him in, it had gone cold, and I never noticed.\" Someone gives the dragon a cake. He holds it and forgets to eat. That almost never happens.",
+      "en": "When he gets to the man in the ditch, his voice drops, and so does the spoon. \"I boiled some water that night, and I waited by the road,\" he says. \"By the time they carried him in, it had gone cold, and I hadn't noticed.\" Someone gives the dragon a cake. He holds it and forgets to eat. That almost never happens.",
       "listen": "ditch",
       "next": "a14"
     },
@@ -183,7 +183,7 @@
     "p01": {
       "type": "passage",
       "title": "拉斯要說的話",
-      "text": "（一共三張。你寫的，他說的。）\n\n瑪芮大人：\n\n我到的那天，門是關著的。外面有兩千個人，排了九天，繩子繞六圈。我站了三天，沒有敢開口。\n\n後來門開了一扇，大家進去摸麥子。只有摸，摸完就出來了。那天晚上我以為事情就好了。\n\n第二天少了四十袋。\n\n門又關了一半。有人看我，因為我是來借糧的。我把袋子倒出來給他們看。一個小妹妹幫我擦木匙。\n\n後來有人躺在溪溝裡，腿斷了，旁邊有三袋。去找他的人裡面，有前一天罵得最大聲的。他們用門板把他抬回來，走得很慢，怕他痛。\n\n後來袋子一袋一袋回來了，放在石斗旁邊。有的是晚上放的，天亮才看見。到今天還沒有全部回來。每天早上還是有人先去石斗那邊看一眼，看完不說什麼，就去打水。\n\n大人，您算過單子，一千二百人，兩個月，沒有多算，我知道。可是您沒有看過他們怎麼坐下來。\n\n二十五個人一堆火，一共八十堆。不認識的坐在一起，數麥子，數錯了就寫上去，寫三個錯的，一個對的。我本來以為他們會吵一整個月。他們是吵了一整個月，一邊吵，一邊把碗傳給後面的人。\n\n有一天我煮焦了一鍋。我要倒掉，有四圈的人跑來搶，說焦的比較香。我煮湯二十年，第一次有人搶我煮壞的。\n\n這裡沒有海帶，他們放蘿蔔，放南瓜，放別人給的一根蔥。每一鍋的味道都不一樣，我也不會說那是什麼湯。\n\n我想請您來看。帶碗。",
+      "text": "（一共三張。你寫的，他說的。）\n\n瑪芮大人：\n\n我到的那天，門是關著的。外面有兩千個人，排了六天，繩子繞六圈。我站了三天，沒有敢開口。\n\n後來門開了一扇，大家進去摸麥子。只有摸，摸完就出來了。那天晚上我以為事情就好了。\n\n第二天少了四十袋。\n\n門又關了一半。有人看我，因為我是來借糧的。我把袋子倒出來給他們看。一個小妹妹幫我擦木匙。\n\n後來有人躺在溪溝裡，腿斷了，旁邊有三袋。去找他的人裡面，有前一天罵得最大聲的。他們用門板把他抬回來，走得很慢，怕他痛。\n\n後來袋子一袋一袋回來了，放在石斗旁邊。有的是晚上放的，天亮才看見。到今天還沒有全部回來。每天早上還是有人先去石斗那邊看一眼，看完不說什麼，就去打水。\n\n大人，您算過單子，一千二百人，兩個月，沒有多算，我知道。可是您沒有看過他們怎麼坐下來。\n\n二十五個人一堆火，一共八十堆。大部分的圈，不認識的也坐在一起，數麥子，數錯了就寫上去，寫三個錯的，一個對的。我本來以為他們會打起來。他們是從第一天吵到今天，一邊吵，一邊把碗傳給後面的人。\n\n有一天我煮焦了一鍋。我要倒掉，有四圈的人跑來搶，說焦的比較香。我煮湯二十年，第一次有人搶我煮壞的。\n\n這裡沒有海帶，他們放蘿蔔，放南瓜，放別人給的一根蔥。每一鍋的味道都不一樣，我也不會說那是什麼湯。\n\n我想請您來看。帶碗。",
       "questions": [
         {
           "id": "q6-las-rehearses-p01-1",
@@ -201,22 +201,22 @@
         {
           "id": "q6-las-rehearses-p01-2",
           "level": "interpret",
-          "prompt": "「他們是吵了一整個月，一邊吵，一邊把碗傳給後面的人。」拉斯想說的是哪一種情形？",
+          "prompt": "「他們是從第一天吵到今天，一邊吵，一邊把碗傳給後面的人。」拉斯想說的是哪一種情形？",
           "choices": [
             "他們吵得太兇，連湯都打翻了",
             "他們只有喝湯的時候才不吵架",
-            "他們一直合不來，所以分成八十圈",
-            "他們還是會吵，可是沒有丟下旁邊的人"
+            "他們一直合不來，所以才會分成八十圈坐",
+            "他們會吵，可是也會顧到旁邊的人"
           ],
           "answer": 3,
-          "explanation": "他沒有說大家變得很和氣。吵是真的，傳碗也是真的，兩件事同時發生，他看了一個月才看懂。"
+          "explanation": "他沒有說大家變得很和氣。吵是真的，傳碗也是真的，兩件事同時發生，他看了好多天才看懂。"
         },
         {
           "id": "q6-las-rehearses-p01-3",
           "level": "infer",
           "prompt": "為什麼拉斯覺得「您算過單子」還不夠？",
           "choices": [
-            "單子上只有人數和天數，看不見人怎麼過日子",
+            "單子上只有人數和月數",
             "單子算錯了，應該是兩千人",
             "單子上沒有寫海帶湯要放多少鹽",
             "單子是別人寫的，瑪芮大人沒有看過"
