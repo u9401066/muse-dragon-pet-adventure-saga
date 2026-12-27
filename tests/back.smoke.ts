@@ -10,6 +10,8 @@ import { onPage } from './page.ts';
 import { Broken } from '../src/ui/Safe.tsx';
 import { Load } from '../src/ui/Title.tsx';
 import { Bag } from '../src/ui/Bag.tsx';
+import { Hearts } from '../src/ui/Hearts.tsx';
+import { Telling } from '../src/ui/Telling.tsx';
 import { mends, readings, zoneById, zones, scriptOf } from '../src/ui/content.ts';
 import { Drill, Journal } from '../src/ui/Journal.tsx';
 import { MendSheet } from '../src/ui/Mend.tsx';
@@ -157,6 +159,9 @@ describe('每一層怎麼退', () => {
     ['行囊', '收好行囊', () => h(Bag, { save, act: none, onHome: none, homeNearby: false, onLift: none, onClose: none } as never)],
     ['一起蓋，錢還不夠', '回去走走', () => h(MendSheet, { zone: zoneById(mends[0]!.zone), save, act: () => true, onClose: none })],
     ['一起蓋，出得起', '先不要', () => h(MendSheet, { zone: zoneById(mends[0]!.zone), save: { ...save, player: { ...save.player, coins: 9999 } }, act: () => true, onClose: none })],
+    ['剛拿到心石', '看看別的門', () => h(Hearts, { save, today: '', at: 'fire', won: true, onAt: none, onEnter: none, onClose: none })],
+    ['心石的門前', '再看看', () => h(Hearts, { save, today: '', at: 'fire', won: false, onAt: none, onEnter: none, onClose: none })],
+    ['塔底的五道門', '回龍巢', () => h(Hearts, { save, today: '', at: null, won: false, onAt: none, onEnter: none, onClose: none })],
     ['換版紙條', '等一下', () => h(Renewed, { onLater: none })],
   ])('%s：只登記一顆關閉鈕，按一次剛好退一層', (_, name, page) => { expect(shuts(page())).toEqual([name]); });
   test('小註按了來源，提示還開著：第一次返回只收提示，第二次才把小註夾回去', async () => {
@@ -171,6 +176,14 @@ describe('每一層怎麼退', () => {
       await back(); expect(doc.body.textContent).not.toContain('這會離開遊戲'); expect(shut).toBe(0);
       expect(doc.activeElement).toBe(doc.querySelector('[data-url]'));
       await back(); expect(shut).toBe(1);
+    });
+  });
+  test('改版後段數變少了：先離開時，照樣說得出回來要找誰', async () => {
+    const zone = zones.find((z) => { const id = scriptOf(z.story).beats.at(-1)?.object; return z.objects.some((o) => o.id === id && o.kind === 'npc'); })!, script = scriptOf(zone.story), last = script.beats.at(-1)!;
+    const page = { shelf: { book: { current: { save } }, act: none }, notice: {}, walk: { world: null, zone }, trip: { view: (z: typeof zone) => z, redress: none }, battle: {}, pages: {}, show: none, story: { stand: () => ({ beat: 99, at: last.at, ending: null }), keep: none }, overlay: { kind: 'story', script: zone.story, at: last.at } } as never;
+    await onPage(h(Telling, { play: page, save }), async (doc, step) => {
+      await step(() => doc.querySelector<HTMLElement>('.leave')!.click());
+      expect(doc.querySelector('.leave-ask')!.textContent).toContain(`回來找「${zone.objects.find((o) => o.id === last.object)!.name}」`);
     });
   });
   test('沙盤的「試試看」開著：第一次返回只收那張單子，第二次才闔上沙盤', async () => {

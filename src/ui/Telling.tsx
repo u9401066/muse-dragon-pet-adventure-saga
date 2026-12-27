@@ -26,8 +26,8 @@ import { Speech, voice } from './voice.ts';
 type Page<K extends Overlay['kind']> = { play: Play; save: SaveData; o: Extract<Overlay, { kind: K }> };
 
 function Tale(page: Page<'story'>) {
-  const { play: { shelf: { act } }, save, o } = page;
-  return !o.again && askName(save, o.script) ? <AskName onSkip={() => act({ type: 'flag', flag: ASKED })} /> : <Pages {...page} />;
+  const { play: { shelf: { act }, trip, show }, save, o } = page;
+  return !o.again && askName(save, o.script) ? <AskName onSkip={() => act({ type: 'flag', flag: ASKED })} onLeave={() => { show(null); trip.redress(); }} /> : <Pages {...page} />;
 }
 function Pages({ play, save, o }: Page<'story'>) {
   const { shelf: { book, act }, notice: { tell, cheer }, walk: { world, zone }, trip, story, battle, show } = play, { redress } = trip;

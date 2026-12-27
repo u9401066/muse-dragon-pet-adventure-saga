@@ -1,10 +1,13 @@
 /** Smoke：蛋裡聽見的名字、孩子替龍取的名字、沿途的稱呼、牠認定的真名（issue #33 第十、十一題 C） */
 import { expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
+import { act, createElement as h, type ReactElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { voiceLines } from '../scripts/list-voice.ts';
 import { silent, type StoryNode } from '../src/content/schema.ts';
 import { TABLE } from '../src/engine/closing.ts';
 import { ASKED, askName } from '../src/engine/crest.ts';
+import { STAGE_NAME } from '../src/engine/growth.ts';
 import { called, callOf, named, NAME_MAX, orDragon, petName, tidy, UNNAMED } from '../src/engine/names.ts';
 import { has } from '../src/engine/quest.ts';
 import { retell, turnOf } from '../src/engine/retell.ts';
@@ -14,9 +17,18 @@ import { parseSave } from '../src/save/schema.ts';
 import { adoptPet, batchSchema, dragonIn, settleBatch } from '../src/save/server.ts';
 import { defaultSave, type SaveData } from '../src/save/types.ts';
 import { PEOPLE } from '../src/ui/art.ts';
+import { stepBack } from '../src/ui/back.ts';
+import { ASK_HOLD } from '../src/ui/Coda.tsx';
 import { content, folkName, lookup, overheard, plateOf, quests, scriptOf, zones } from '../src/ui/content.ts';
+import { TIP_WAIT, flagOfTip } from '../src/ui/first-tips.ts';
+import { useFirstTips } from '../src/ui/FirstTips.tsx';
+import { Companions } from '../src/ui/Guide.tsx';
 import { memory } from '../src/ui/knight.ts';
+import { Recap } from '../src/ui/Recap.tsx';
 import { shotsOf } from '../src/ui/shots.ts';
+import { Status } from '../src/ui/Status.tsx';
+import { Telling } from '../src/ui/Telling.tsx';
+import { onPage } from './page.ts';
 import '../src/ui/packs-all.ts';
 
 const NOW = new Date('2026-12-26T03:00:00Z'), GO = 'ch-g0-last-line', TEN = 'm3-ten-steps', SHIFT = 'm7-last-shift';
@@ -96,6 +108,47 @@ test('認名以前還沒取名字，只問一次；取過的、讀到一半的�
   }
   const over = defaultSave(); over.progress.story[ask] = { beat: 9, at: null, ending: 'z', turns: [] };
   expect(askName(over, ask)).toBe(false);
+});
+const none = () => undefined, ASKING = '要不要替牠取個名字？';
+/** 翻開一段故事，或跟一個人說話。只給 Telling 用得到的那幾樣；act、show 記下做了什麼 */
+const telling = (save: SaveData, overlay: object, act: (a: GameAction) => unknown = none, show: (o: unknown) => void = none) => h(Telling, { save, play: { shelf: { book: { current: { save } }, act }, notice: {}, walk: { world: null, zone: zones[0] }, trip: { view: (z: unknown) => z, redress: none }, battle: {}, pages: {}, story: { stand: () => ({ beat: 0, at: null, ending: null }), keep: none }, show, overlay } as never });
+test('取名卡片真的接在〈九點以前〉前面；取過的、讀到一半的、從手札再走一次的都直接翻開', () => {
+  const at = scriptOf(TABLE.quest).beats[0]!.at, asks = (save: SaveData, o: object = {}) => renderToStaticMarkup(telling(save, { kind: 'story', script: TABLE.quest, at, ...o })).includes(ASKING);
+  const half = defaultSave(); half.progress.story[TABLE.quest] = { beat: 0, at: 'n04', ending: null, turns: [] };
+  expect([asks(defaultSave()), asks(run(defaultSave(), { type: 'callDragon', name: '栗子' })), asks(run(defaultSave(), { type: 'flag', flag: ASKED })), asks(half), asks(defaultSave(), { again: true })]).toEqual([true, false, false, false, false]);
+});
+test('取名卡片：連點的第二下不算「先不要」；按返回是先走開，不記旗標，下次再問', async () => {
+  const did: unknown[] = [], page = telling(defaultSave(), { kind: 'story', script: TABLE.quest, at: scriptOf(TABLE.quest).beats[0]!.at }, (a) => did.push(a), (o) => did.push(o));
+  await onPage(page, async (doc, step) => {
+    const skip = [...doc.querySelectorAll<HTMLElement>('button')].find((b) => b.textContent === '先不要')!;
+    await step(() => skip.click()); expect(did).toEqual([]);
+    await step(() => { expect(stepBack(doc, true)).toBe(true); }); expect(did).toEqual([null]);
+    await Bun.sleep(ASK_HOLD);
+    await step(() => skip.click()); expect(did).toEqual([null, { type: 'flag', flag: ASKED }]);
+  });
+});
+test('每一張會印牠名字的畫面，都印孩子取的那個；還沒取的都寫「小龍」', () => {
+  const line = Object.entries(scriptOf('q7-robbie-age').nodes).find(([, n]) => n.type === 'line' && n.speaker === 'dragon')![0], resting = quests.flatMap((q) => q.adds ?? []).find((o) => o.id === 'dragon-resting')!;
+  const said = (page: ReactElement) => renderToStaticMarkup(page);
+  for (const [save, name, not] of [[run(defaultSave(), { type: 'callDragon', name: '栗子' }), '栗子', '小龍'], [defaultSave(), '小龍', UNNAMED.dragon]] as const) {
+    memory.dragon = petName(save.dragon);
+    save.progress.story['q7-robbie-age'] = { beat: 0, at: line, ending: null, turns: [] };
+    // 前情提要：最後一句是牠說的；旅伴的名牌、餓了的提醒；狀態頁；地圖上躺著的牠
+    const talk = said(telling(save, { kind: 'talk', o: resting, line: 0 })), pal = said(h(Status, { save, alone: false, heed: { sylvie: false, dragon: true, hungry: true, grow: true }, open: false, quiet: true, onOpen: none, onTold: none }));
+    const sheets = { 前情提要: said(h(Recap, { save, here: null, place: '路上', next: '', onClose: none })).match(/<blockquote>.*?<\/b>/)?.[0], 旅伴: pal, 狀態頁: said(h(Companions, { save, alone: false })).match(new RegExp(`<b>[^<]*</b></p><p>${STAGE_NAME[save.dragon.stage]}`))?.[0], 對話名牌: talk.match(/<b>[^<]*<\/b>/)?.[0], 對話頭像: talk.match(/aria-label="[^"]*"/)?.[0] };
+    for (const [where, html] of Object.entries(sheets)) expect([where, html?.includes(name), html?.includes(not)]).toEqual([where, true, false]);
+    expect(pal.split(name)).toHaveLength(5);
+  }
+  memory.dragon = '';
+});
+test('第一場戰鬥的提示：前兩句說過了，答對一題就輪到牠開口，名牌是孩子取的名字', async () => {
+  const save = run(defaultSave(), { type: 'callDragon', name: '栗子' }); save.progress.flags.push(flagOfTip('warn'), flagOfTip('name'));
+  const Tips = () => { const { answered, view } = useFirstTips(save, { period: 4 }, 1, none); return h('div', null, h('button', { onClick: () => answered({ answer: 0 } as never, 0) }), view); };
+  await onPage(h(Tips), async (doc, step) => {
+    await step(() => doc.querySelector<HTMLElement>('button')!.click());
+    await act(() => Bun.sleep(TIP_WAIT + 50));
+    expect(doc.querySelector('.first-tip [role="img"]')?.getAttribute('aria-label')).toBe('栗子');
+  });
 });
 test('伺服器：驗證長度，不收空的；同一批重送不會再改', () => {
   const send = (raw: unknown, id: string, ...actions: unknown[]) => settleBatch(raw, { id, actions }, NOW, content).save;

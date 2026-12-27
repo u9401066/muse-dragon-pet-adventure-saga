@@ -176,6 +176,11 @@ test('改到以前校閱時對照過的格子，會提醒是哪一節', async ()
   const id = 'ch-g4-eighth-well', was = sectionOf(real, id)!, after = change(was, 'a05', (n) => ({ ...n, text: '換了一句' })), now: Tree = { ...treeOf(null), list: (d) => (d === 'data/proof' ? ['data/proof/m3-rider-north.tsv'] : real.list(d)), read: (f) => (f === 'data/proof/m3-rider-north.tsv' ? '# 讀\t2026-12-27\t甲\t乙\t讀過前後\tf12 對 ch-g4-eighth-well/a05\n' : real.read(f)) };
   expect(await impact(real, now, [{ id, was, now: after, cells: changedCells(was, after) }], [])).toContain('以前校閱時對照過：m3-rider-north/f12（甲，2026-12-27）');
 }, 20_000);
+test('提交和合併都會自動查：package.json 的兩個掛鉤都在', async () => {
+  const hooks = (await Bun.file(`${root}/package.json`).json())['simple-git-hooks'];
+  expect(hooks['pre-commit']).toContain('scripts/precommit-test.ts');
+  expect(hooks['pre-merge-commit']).toContain('scripts/proof.ts check');
+});
 test('遊戲沒有帶到合約的資料，下載不會變大', async () => {
   for await (const f of new Glob('src/**/*.{ts,tsx,css,html,json}').scan(root)) expect(/data\/(canon|proof)|scripts\/proof|proof-(core|diff)/.test(await Bun.file(`${root}/${f}`).text()), f).toBe(false);
 });

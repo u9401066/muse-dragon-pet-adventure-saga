@@ -1,8 +1,9 @@
 /** 孩子自己動手寫的幾格：填回缺的名字、報名字、替龍取名字，還有在頁邊寫一句（docs/main-g7.md） */
-import { useContext, useState, type ReactNode } from 'react';
+import { useContext, useRef, useState, type ReactNode } from 'react';
 import type { StoryNode } from '../content/schema.ts';
 import { DRAGON, NAME_MAX, ownName, UNNAMED } from '../engine/names.ts';
 import { DeskContext } from './desk.ts';
+import { Back } from './Leave.tsx';
 import { margin } from './storage.ts';
 
 type Node<T extends StoryNode['type']> = Extract<StoryNode, { type: T }>;
@@ -65,16 +66,20 @@ function Christen({ node, back, onDone }: Writing) {
   );
 }
 
-/** 走到認名那一幕，還沒替牠取名字的，問這麼一次。取好就翻開故事；先不要也翻開，以後不再問 */
-export function AskName({ onSkip }: { onSkip: () => void }) {
+/** 取名卡片剛出現，這麼久以內按「先不要」不算（毫秒） */
+export const ASK_HOLD = 400;
+/** 走到認名那一幕，還沒替牠取名字的，問這麼一次。取好就翻開故事；先不要也翻開，以後不再問。按返回是先走開，沒有回答，下次再問 */
+export function AskName({ onSkip, onLeave }: { onSkip: () => void; onLeave: () => void }) {
   const { callDragon } = useContext(DeskContext), [text, setText] = useState('');
+  // 這張卡片蓋在剛按過的「查看」上面，連點的第二下會落在「先不要」。只問一次，不能這樣就算答過
+  const born = useRef(performance.now()), skip = () => { if (performance.now() - born.current >= ASK_HOLD) onSkip(); };
   return (
-    <section className="sheet low write">
+    <><Back to={onLeave} /><section className="sheet low write">
       <h2 className="ask">要不要替牠取個名字？</h2>
-      <p className="soft">現在大家都叫牠{DRAGON}。你可以替牠取一個自己的名字，也可以先不要。以後點左下角的旅伴，在「狀態」頁也能取。</p>
+      <p className="soft">現在大家都叫牠{DRAGON}。你心裡是不是早就有一個自己的叫法？寫下來，以後就這樣叫牠。也可以先不要，以後點左下角的旅伴，在「狀態」頁也能取。</p>
       <NameLine label="龍的名字" text={text} onText={setText} empty="你想怎麼叫牠" />
-      <div className="row"><button type="button" data-back className="quiet" onClick={onSkip}>先不要</button><button type="button" className="go" disabled={!text.trim()} onClick={() => callDragon(text)}>就叫這個</button></div>
-    </section>
+      <div className="row"><button type="button" className="quiet" onClick={skip}>先不要</button><button type="button" className="go" disabled={!text.trim()} onClick={() => callDragon(text)}>就叫這個</button></div>
+    </section></>
   );
 }
 

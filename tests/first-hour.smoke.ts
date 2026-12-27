@@ -15,6 +15,7 @@ import { unmet } from '../src/engine/quest.ts';
 import { viewOf } from '../src/ui/aims.ts';
 import { handy } from '../src/ui/Nearby.tsx';
 import { missedCount, pagesOf } from '../src/ui/pages.ts';
+import { Companions } from '../src/ui/Guide.tsx';
 import { Recap } from '../src/ui/Recap.tsx';
 import { Status } from '../src/ui/Status.tsx';
 import { afterNext, HELLOS, helloFrom, passingBy, recapDue } from '../src/ui/welcome.ts';
@@ -171,6 +172,10 @@ test('序章以前就上路的舊存檔：早就認識希爾薇和小龍，在�
   // 新的一本照舊：遇見以前只有自己；城裡的委託不算上路
   const page = { beat: 0, at: 'n2', ending: null, turns: [] };
   expect([saw(fresh()), saw(read(fresh(), { [homeZone.story]: page })), unmet(homeZone, read(fresh(), { [homeZone.story]: page, 'q3-error-wall': page }).progress, zones)]).toEqual([true, true, true]);
+});
+test('還沒遇見希爾薇和小龍：狀態頁不提裝備，也不能取名字；遇見以後都有', () => {
+  const page = (alone: boolean) => renderToStaticMarkup(h(Companions, { save: fresh(), alone })), has = (html: string) => ['裝備和技能帶來的力量', '打開行囊', '替牠取名字'].map((t) => html.includes(t));
+  expect([has(page(true)), has(page(false))]).toEqual([[false, false, false], [true, true, true]]);
 });
 test('旁邊有行動按鈕時，旅伴先不說「幫我選一招」', () => {
   const walk = { where: 'zone', near: null, guiding: false, place: null, beside: null, wayside: null, shadow: null } as const, some = {} as never;

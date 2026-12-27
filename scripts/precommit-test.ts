@@ -25,7 +25,7 @@ interface Rule {
 }
 
 const RULES: Rule[] = [
-  { pattern: /^(src\/(engine\/(first|chart|dragon|plots|hearts)|content\/first-fight|save\/(actions|server)|ui\/(welcome|Recap|cover|first-tips|FirstTips|walk-tip|Stick|gauge|Settings|Safe|Status|pages|content|Fights))|data\/questions\/|assets\/battle\/encounters\/|tests\/first-hour)/, label: '第一個小時', tests: ['./tests/first-hour.smoke.ts'] },
+  { pattern: /^(src\/(engine\/(first|chart|dragon|plots|hearts)|content\/first-fight|save\/(actions|server)|ui\/(welcome|Guide|Recap|cover|first-tips|FirstTips|walk-tip|Stick|gauge|Settings|Safe|Status|pages|content|Fights))|data\/questions\/|assets\/battle\/encounters\/|tests\/first-hour)/, label: '第一個小時', tests: ['./tests/first-hour.smoke.ts'] },
   { pattern: /^(assets\/(battle\/worn|map\/party|ref\/atelier)\/|src\/(ui\/(battle-art|world\/BattleScene)|content\/(gear|goods\/))|tests\/headwear)/, label: '頭盔穿戴', tests: ['./tests/headwear.smoke.ts'] },
   { pattern: /^(src\/(engine\/streets|content\/(maps|quests|traces)|ui\/world\/(board|backdrop|passers|ZoneScene))|assets\/map\/(streets|horizon)\/|scripts\/streets|tests\/streets)/, label: '街景的房屋與路人', tests: ['./tests/streets.smoke.ts'] },
   { pattern: /^(assets\/map\/aisles\/|scripts\/check-quests|src\/ui\/world\/ZoneScene|src\/engine\/map\.ts)/, label: '互動通道', tests: ['./assets/map/aisles/aisles.smoke.ts'] },
@@ -90,8 +90,9 @@ const RULES: Rule[] = [
   { pattern: /^(src\/(engine\/mends|content\/(mends|maps\/|traces\/)|save\/(actions|schema|server|types)|ui\/(Mend|aims|sprites|useTravel))|scripts\/art-packs|tests\/mends)/, label: '一起蓋', tests: ['./tests/mends.smoke.ts'] },
   { pattern: /^(src\/content\/(story|quests|roads|clues|narration|novel)|scripts\/novel|src\/engine\/novel|src\/ui\/clues)/, label: '小說、線索與人名', tests: ['./tests/novel.smoke.ts', './tests/clues.smoke.ts', './tests/names.smoke.ts'] },
   { pattern: /./, label: '小龍的叫法', tests: ['./tests/dragon-word.smoke.ts'] },
-  { pattern: /^(src\/(engine\/names|ui\/(content|knight|Novel|Retelling|Recap|Dictation|shots|book\/Reader))|scripts\/dragon-word|tests\/names)/, label: '名字與名牌', tests: ['./tests/names.smoke.ts'] },
-  { pattern: /^(scripts\/proof|data\/(canon|proof)\/|src\/content\/(schema|truth))/, label: '文字合約', tests: ['./tests/proof.smoke.ts'] },
+  // 名字存在存檔裡，哪一張畫面都可能印到，所以整個 src/ui/ 都看
+  { pattern: /^(src\/(save|engine|ui)\/|assets\/battle\/|scripts\/dragon-word|tests\/names)/, label: '名字與名牌', tests: ['./tests/names.smoke.ts'] },
+  { pattern: /^(package\.json$|scripts\/proof|data\/(canon|proof)\/|src\/content\/(schema|truth))/, label: '文字合約', tests: ['./tests/proof.smoke.ts'] },
   { pattern: /^src\/content\/(readings\/|schema)/, label: '書庫', tests: ['./tests/reading.smoke.ts'] },
   { pattern: /^(src|assets|scripts\/modules)[/.].*tsx?$/, label: '模組界線', tests: ['./tests/architecture.smoke.ts'] },
   { pattern: /^daemon\//, label: 'daemon', tests: ['./tests/engine.smoke.ts'] },
