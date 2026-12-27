@@ -3,7 +3,7 @@ import { foot } from '../../../assets/map/party/appearance.ts';
 import { groundOrigin } from '../../../assets/map/party/march.ts';
 import { FogUpload } from '../../../assets/map/atlas/fogUpload.ts';
 import { Mist } from '../../../assets/map/atlas/Mist.ts';
-/** 玩家、希爾薇與幼龍：走路彈跳、翻面、跟隨。大地圖與小鎮共用 */
+/** 玩家、希爾薇與小龍：走路彈跳、翻面、跟隨。大地圖與小鎮共用 */
 import { figureScale, PERSON_FOOT } from '../../../assets/map/scale.ts';
 import type Phaser from 'phaser';
 import { Pause, type Attention } from '../../../assets/map/gestures/dragon/pause.ts';
@@ -35,7 +35,7 @@ export class Pace {
   stop(): void { this.x = this.y = 0; }
 }
 
-/** 走完左右各一步的長度（畫面單位），幼龍的步子比較碎 */
+/** 走完左右各一步的長度（畫面單位），小龍的步子比較碎 */
 export const CYCLE = { hero: childStride, guide: 50, dragon: 26, folk: 46 } as const;
 
 /** 正式立牌保留彼此的身高差；墨線小人一律同高 */
@@ -79,14 +79,14 @@ export class Party {
   lift?: (x: number, y: number) => number;
   ringStrength = 1;
   private rings: Halo[];
-  /** 幼龍聞到東西的地方；有值時牠先跑去那裡 */
+  /** 小龍聞到東西的地方；有值時牠先跑去那裡 */
   lure: { x: number; y: number } | null = null;
   x: number;
   y: number;
 
   /** 希爾薇就站在這張圖上，身後不要再跟一個 */
   apart = false;
-  /** 序章還沒遇見幼龍、希爾薇以前是 false */
+  /** 序章還沒遇見小龍、希爾薇以前是 false */
   together = true;
   constructor(private scene: Phaser.Scene, x: number, y: number, size: number, private still: boolean, big = 1) {
     this.x = x; this.y = y;
@@ -160,7 +160,7 @@ export class Party {
       ran = Math.hypot(this.dragon.x - from.x, this.dragon.y - from.y);
       this.dragonWent += ran;
       if (SHEETS[this.pet]) face(this.dragon, pet, ...way, ran > 0.015 && !this.still && stride ? frameAt(this.dragonWent * stride, CYCLE.dragon) : undefined);
-      else if (Math.abs(way[0]) > 1) this.dragon.setFlipX(way[0] > 0); // 墨線幼龍原圖朝左
+      else if (Math.abs(way[0]) > 1) this.dragon.setFlipX(way[0] > 0); // 墨線小龍原圖朝左
     } else if (SHEETS[this.pet] && this.dragon.texture.key.endsWith('~walk')) face(this.dragon, pet, x - from.x, y - from.y);
     const { dragon, pause } = this;
     dragon.scaleX = shape ? this.guideSize * shape.mapScale : this.petSize;

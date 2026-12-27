@@ -3,10 +3,11 @@ import { gentleText } from '../../assets/gentle/display.ts';
 import { lastRead, lastWords } from '../engine/chart.ts';
 import { boardOf } from './aims.ts';
 import { actNote } from './saga.ts';
+import { called } from '../engine/names.ts';
 import { unmet } from '../engine/quest.ts';
 import { retell } from '../engine/retell.ts';
 import type { SaveData } from '../save/types.ts';
-import { homeZone, nameOf, quests, scriptOf, zones } from './content.ts';
+import { homeZone, plateOf, quests, scriptOf, zones } from './content.ts';
 import { afterNext, passingBy } from './welcome.ts';
 
 export function Recap({ save, hello, place, here, next, onClose }: { save: SaveData; /** 隔天回來，小龍跑過來 */ hello?: string | undefined; /** 在哪個地方裡；路上是 null */ here: string | null; /** 你們現在在哪裡 */ place: string; /** 接下來要做的事 */ next: string; onClose: () => void }) {
@@ -21,7 +22,7 @@ export function Recap({ save, hello, place, here, next, onClose }: { save: SaveD
         {hello && <p>{hello}</p>}
         <p>{alone ? '你' : '你們'}停在{place}。</p>
         {script && <p>{state!.ending ? `上次完成了〈${gentleText(script.title)}〉${end?.type === 'ending' ? `：${gentleText(end.title)}` : ''}。` : `〈${gentleText(script.title)}〉做到一半。`}</p>}
-        {words && <blockquote>{words.who && <b>{gentleText(nameOf(words.who, script!.cast))}　</b>}{gentleText(words.text)}</blockquote>}
+        {words && !words.text.includes('{name}') && <blockquote>{words.who && <b>{plateOf(words.who, script!, words.id, save.dragon.name)}　</b>}{called(gentleText(words.text), save.dragon.name)}</blockquote>}
         {why && <p className="why">{gentleText(why)}</p>}
         {next && <p><b>接下來：</b>{gentleText(afterNext(next))}</p>}
         {news.length > 0 && <div className="passing"><b>路過可以看看</b>{news.map((n) => <p key={n}>{n}</p>)}</div>}

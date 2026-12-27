@@ -55,7 +55,7 @@
     },
     "a05b": {
       "type": "narration",
-      "text": "幼龍也想幫忙，從最低的小洞往外看，一邊看一邊扳爪子。牠小聲說：「我數到九，然後牠們走來走去，我就忘記誰是誰了。」那個男人點點頭，他也常常這樣。",
+      "text": "小龍也想幫忙，從最低的小洞往外看，一邊看一邊扳爪子。牠小聲說：「我數到九，然後牠們走來走去，我就忘記誰是誰了。」那個男人點點頭，他也常常這樣。",
       "en": "The dragon counts, too. One, two, three. But the birds walk and walk. Oh no!",
       "listen": "walk",
       "next": "a06"
@@ -217,14 +217,14 @@
     },
     "b05": {
       "type": "narration",
-      "text": "菈菈拿出一塊餅，分成五塊，一人一塊。餅很脆，咬了會有聲音，大家怕吵到鳥，都含在嘴裡，等它自己變軟。幼龍把下巴靠在你的膝蓋上，眼睛一直看著小洞。",
+      "text": "菈菈拿出一塊餅，分成五塊，一人一塊。餅很脆，咬了會有聲音，大家怕吵到鳥，都含在嘴裡，等它自己變軟。小龍把下巴靠在你的膝蓋上，眼睛一直看著小洞。",
       "en": "The girl has a cookie. She makes five pieces. One for you. One for everyone.",
       "listen": "cookie",
       "next": "b06"
     },
     "b06": {
       "type": "narration",
-      "text": "等了好久，幼龍想睡覺了，頭一點一點的。菈菈的頭也一點一點的。就在這時候，費南輕輕碰了碰你的手。那團白白的東西動了一下！",
+      "text": "等了好久，小龍想睡覺了，頭一點一點的。菈菈的頭也一點一點的。就在這時候，費南輕輕碰了碰你的手。那團白白的東西動了一下！",
       "en": "You are sleepy. The girl is sleepy, too. Look! The white thing moves.",
       "listen": "moves",
       "next": "b07"
@@ -294,7 +294,7 @@
     },
     "e01": {
       "type": "narration",
-      "text": "天黑了，你們才站起來，跟他們揮揮手。大家坐太久，腿都麻了，走路歪歪的，誰也不敢笑出聲音。一直走到大路上，幼龍才拉拉你的衣服。",
+      "text": "天黑了，你們才站起來，跟他們揮揮手。大家坐太久，腿都麻了，走路歪歪的，誰也不敢笑出聲音。一直走到大路上，小龍才拉拉你的衣服。",
       "en": "It is dark. You walk back to the road. The dragon looks at you.",
       "listen": "dark",
       "next": "e02"
@@ -317,7 +317,7 @@
     },
     "e04": {
       "type": "narration",
-      "text": "幼龍忍了一個下午，張開嘴巴要說話，卻想了好久。「……我沒有要說的了。」牠說。",
+      "text": "小龍忍了一個下午，張開嘴巴要說話，卻想了好久。「……我沒有要說的了。」牠說。",
       "en": "The dragon opens its mouth. It thinks and thinks. \"No,\" it says.",
       "listen": "mouth",
       "next": "end"

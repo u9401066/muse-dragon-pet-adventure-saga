@@ -30,7 +30,7 @@
 
 | 狀態 | 項目 |
 |---|---|
-| ✅ 已驗收 | 希爾薇 5 表情、幼龍 4 表情、湯瑪 2 表情、石牛魔像失名／復名（門獅與紙鳶曾驗收，已停用）、石磨鎮戰鬥背景、希爾薇與龍六階段身高設定稿、A 組全部主角動作、六隻失名者各三姿勢、12 件裝備與用品圖 |
+| ✅ 已驗收 | 希爾薇 5 表情、小龍 4 表情、湯瑪 2 表情、石牛魔像失名／復名（門獅與紙鳶曾驗收，已停用）、石磨鎮戰鬥背景、希爾薇與龍六階段身高設定稿、A 組全部主角動作、六隻失名者各三姿勢、12 件裝備與用品圖 |
 | 🔨 **現在要做** | 看 `docs/codex-tasks.md`：C8 小說頁插圖、C2 第二批失名者、C3 小地圖立牌、C6 人物立繪 |
 | ✅ 主人已定案 | 五種氣息與龍的外觀：設計見 [`elements.md`](elements.md)，工作包 C11 |
 
@@ -38,7 +38,7 @@
 
 ### 等身戰鬥的共同規格（A、B 組適用）
 
-戰鬥改成**全身等比例、左右對戰**：希爾薇與幼龍在左、面向右；對手在右、面向左。
+戰鬥改成**全身等比例、左右對戰**：希爾薇與小龍在左、面向右；對手在右、面向左。
 畫面約 390 × 380，題目在下方。版面與規則見 `docs/battle.md`。
 
 ```
@@ -47,7 +47,7 @@
 │                        │
 │   希爾薇          石牛   │   ← 都看得到腳，站在同一條地面線
 │  1.60 m         1.60 m  │
-│      幼龍 0.70 m        │
+│      小龍 0.70 m        │
 └────────────────────────┘
 ```
 
@@ -60,7 +60,7 @@
 - 全身入鏡，頭、腳、劍尖、翅膀、尾巴都不可被裁切。3/4 側面，看得到臉。
 - WebP 真透明背景，每張 ≤250KB。**不要畫地面影子、殘影、刀光、火焰**，特效由程式加上。
 - 主光從左上方來，配合 `battle/millstone-dawn.webp` 的晨光。
-- 服裝、髮飾、臉以 `portraits/sylvie-neutral.webp` 為準；幼龍以 `portraits/dragon-neutral.webp` 為準。
+- 服裝、髮飾、臉以 `portraits/sylvie-neutral.webp` 為準；小龍以 `portraits/dragon-neutral.webp` 為準。
 - 受傷的動作是踉蹌或皺眉，不畫血與傷口。
 
 ### A 組：等身戰鬥主角（最優先，請先交第 1 張確認）
@@ -99,7 +99,7 @@
 | 檔名 | 內容 | 規格 |
 |---|---|---|
 | `map/player.webp` | 補頁人：約十歲、性別不明顯的孩子，黃褐斗篷、行囊、抱著一本書 | 全身 3/4 正面，512×768 透明；縮到 64px 高仍看得清楚 |
-| `map/dragon.webp`、`map/thomas.webp`、`map/rose.webp`、`map/boy.webp` | 幼龍、湯瑪、蘿絲（三十多歲的磨坊女兒）、小布（八歲男孩） | 同上，五張比例與光源一致 |
+| `map/dragon.webp`、`map/thomas.webp`、`map/rose.webp`、`map/boy.webp` | 小龍、湯瑪、蘿絲（三十多歲的磨坊女兒）、小布（八歲男孩） | 同上，五張比例與光源一致 |
 | `portraits/rose-neutral.webp`、`portraits/boy-neutral.webp` | 蘿絲、小布的對話立繪 | 立繪規格 |
 | `map/granary.webp`、`map/mill.webp`、`map/house.webp` | 糧倉、停轉的磨坊、民宅（石砌底、木桁架、陡屋頂）；正面略俯視，糧倉牆面留白（文字由程式寫上） | 透明，寬 1200／864／640px |
 | `scenes/ch-g3-millstone-cover.webp` | P0 第 6 項插圖 | 插圖規格 |
@@ -112,10 +112,10 @@
 |---|---|---|---|
 | 1 | `portraits/sylvie-neutral.webp` | 希爾薇半身，直視玩家，平靜 ✅ 已驗收，後續以此圖為準 | 1 |
 | 2 | `portraits/sylvie-{gentle,determined,surprised,sad}.webp` | 同一姿勢，只換表情與頭部角度 | 4 |
-| 3 | `portraits/dragon-{neutral,excited,sad,hungry}.webp` | 銀白幼龍半身，緋紅小披風，不作大頭 Q 版 | 4 |
+| 3 | `portraits/dragon-{neutral,excited,sad,hungry}.webp` | 銀白小龍半身，緋紅小披風，不作大頭 Q 版 | 4 |
 | 4 | `portraits/thomas-{neutral,moved}.webp` | 湯瑪：七十歲左右的守倉人，手指沾滿乾掉的墨，舊圍裙，提一桶墨 | 2 |
 | 5 | `foes/stone-ox-blank.webp`、`foes/stone-ox-restored.webp` | 拉磨的石牛魔像：半身已成空白的羊皮紙、邊緣只剩墨線；復名後是安靜的石像 | 2 |
-| 6 | `scenes/ch-g3-millstone-cover.webp` | 直式插圖：清晨，老人在巨大糧倉牆前描字，孩子、騎士與幼龍站在遠處 | 1 |
+| 6 | `scenes/ch-g3-millstone-cover.webp` | 直式插圖：清晨，老人在巨大糧倉牆前描字，孩子、騎士與小龍站在遠處 | 1 |
 
 石牛魔像 prompt：
 

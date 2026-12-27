@@ -4,12 +4,12 @@ import { useEffect, useRef, useState } from 'react';
 import { heardTalks, lineTime, nextTalk, quietLeft, TALK, type Said } from '../engine/overheard.ts';
 import type { GameAction } from '../save/actions.ts';
 import type { SaveData } from '../save/types.ts';
-import { nameOf, overheard, zones } from './content.ts';
+import { overheard, plateOf, zones } from './content.ts';
 import { her, veil } from './knight.ts';
 import { on } from './world/link.ts';
 
 const TICK = 200, FADE = 700;
-const Words = ({ line }: { line: Said['lines'][number] }) => <>{line.who !== 'road' && <b>{line.who === 'sylvie' ? her() : nameOf(line.who)}</b>}{veil(line.text)}</>;
+const Words = ({ line }: { line: Said['lines'][number] }) => <>{line.who !== 'road' && <b>{line.who === 'sylvie' ? her() : plateOf(line.who)}</b>}{veil(line.text)}</>;
 
 export function Overheard({ zone, open, indoors, save, act }: { /** 不在城鎮裡是 null */ zone: string | null; /** 沒有別的事要看，可以說話 */ open: boolean; indoors: () => boolean; save: SaveData; act: (a: GameAction) => unknown }) {
   /** shown：排出來幾句；兩句都說完以後 fading，記進手札 */

@@ -58,7 +58,7 @@ export function artPacks(): Record<string, string[]> {
     pack.set(file, pack.has(file) ? 'map-common' : 'interiors');
   }
   for (const [file, name] of pack) if (!LAND_FILES.includes(file)) put(name, file);
-  // 人物按地區分小包。希爾薇與幼龍還會直接放進龍巢與手札的 img，保留獨立檔。
+  // 人物按地區分小包。希爾薇與小龍還會直接放進龍巢與手札的 img，保留獨立檔。
   const faces = new Map<string, { part: number; bytes: number }>();
   for (const folder of ['avatars', 'portraits']) {
     for (const f of readdirSync(`${root}/${folder}`).sort()) {

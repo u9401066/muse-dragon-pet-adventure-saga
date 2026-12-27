@@ -27,17 +27,17 @@ function Share({ advanced, index, next }: Props) {
     check(false);
   }
   return <>
-    <p>兩條麥餅一樣大。希爾薇留了 <strong>{take}/{parts}</strong> 條。分給幼龍一樣多，要拿幾塊？</p>
+    <p>兩條麥餅一樣大。希爾薇留了 <strong>{take}/{parts}</strong> 條。分給小龍一樣多，要拿幾塊？</p>
     {shown && <><small>希爾薇　平分成 {parts} 塊，拿了 {take} 塊</small>
       <Loaf parts={parts} take={take} /></>}
-    <small>幼龍　平分成 {pieces} 塊，拿了 {given} 塊</small>
+    <small>小龍　平分成 {pieces} 塊，拿了 {given} 塊</small>
     <Loaf parts={pieces} take={given} />
     <div className="actions">
       <button type="button" disabled={!given || done} onClick={() => change(given - 1)}>放回一塊</button>
       <button type="button" disabled={given === pieces || done} onClick={() => change(given + 1)}>拿一塊</button>
     </div>
     <p className="compare" role="status">{!shown ? '分數下方的數字告訴你整條平分成幾塊，上方的數字告訴你拿幾塊。' : !checked ? '金色是拿出來的麥餅。比比看，兩排金色一樣長嗎？'
-      : !done ? '幼龍的那一排' + (compare < 0 ? '短了，還不夠。' : '長了，分得太多了。') + (advanced ? '看看上面一塊能切成下面幾塊。' : '數一數兩排的金色方塊。')
+      : !done ? '小龍的那一排' + (compare < 0 ? '短了，還不夠。' : '長了，分得太多了。') + (advanced ? '看看上面一塊能切成下面幾塊。' : '數一數兩排的金色方塊。')
       : <><strong>分得一樣多了！</strong>{advanced ? `每一大塊都切成 ${split} 小塊，${take}/${parts} 和 ${given}/${pieces} 一樣多。` : `一條平分成 ${pieces} 塊，拿 ${given} 塊就是 ${given}/${pieces} 條。`}</>}</p>
     <button type="button" className="slab red" onClick={done ? next : () => {reveal(true); check(true);}}>{done ? '再分一次' : '比一比'}</button>
   </>;
@@ -59,7 +59,7 @@ function Wayfind({ advanced, index, next }: Props) {
     say(`往${h}走了一格，共走了 ${count + 1} 格。`);
   }
   return <>
-    <p>帶幼龍從「起」繞過山壁，到旅店休息。{advanced && <strong>每格代表 {trail.meters} 公尺。</strong>}</p>
+    <p>帶小龍從「起」繞過山壁，到旅店休息。{advanced && <strong>每格代表 {trail.meters} 公尺。</strong>}</p>
     <div className="hike" role="img" aria-label={`上北下南，左西右東。${Array.from({length: 20}, (_, i) => (i === at ? '你' : i === trail.inn ? '店' : trail.peaks.includes(i) ? '山' : '路') + (i % 5 === 4 ? '。' : '')).join('')}`}>
       {Array.from({ length: 20 }, (_, i) => <div key={i} className={i === at ? 'here' : path.includes(i) ? 'walked' : ''}>
         {i === trail.inn ? <img src={inn} alt="" /> : trail.peaks.includes(i) ? <img src={peak} alt="" /> : i === trail.start ? '起' : null}

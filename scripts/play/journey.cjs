@@ -60,7 +60,7 @@ if(process.env.VOLUME){const v=+process.env.VOLUME,d=await save();for(const s of
 const UNTIL='第'+['一','二','三'][+(process.env.PART||2)-1]+'部';
 const rounds={};let steps=0,follow=0,stuck=0,prev='',t0=Date.now();
 for(;steps<1200;steps++){
- if(await p.locator('.sheet.part').count()){await s();const d=await save();console.log('結尾 ✓',await T('.sheet.part .powers'));console.log('幼龍經驗',d.dragon.xp,d.dragon.stage,'希爾薇',d.sylvie.level,'銅幣',d.player.coins,'錯題',d.progress.wrongBook.length,'輸過',JSON.stringify(d.progress.losses));
+ if(await p.locator('.sheet.part').count()){await s();const d=await save();console.log('結尾 ✓',await T('.sheet.part .powers'));console.log('小龍經驗',d.dragon.xp,d.dragon.stage,'希爾薇',d.sylvie.level,'銅幣',d.player.coins,'錯題',d.progress.wrongBook.length,'輸過',JSON.stringify(d.progress.losses));
   const title=await T('.sheet.part h2');console.log('結尾頁',title,'｜',(await T('.sheet.part .soft')));await p.locator('.sheet.part .scroll').evaluate(e=>e.scrollTop=9999);await s();await p.locator('.sheet.part .go').click();await p.waitForTimeout(600);await s();if(!title.startsWith(UNTIL)&&title!=='全書完')continue;
   console.log(id,'✓ 走完',steps,'步',Math.round((Date.now()-t0)/1000),'秒');await b.close();return}
  if(!(await p.locator('.hud').count())){if(!(await talk())){console.log('✗ 對話卡住');break}await p.waitForTimeout(500);continue}
@@ -70,7 +70,7 @@ for(;steps<1200;steps++){
  if(/公里/.test(hud)||!(await p.locator('.mini').count())){const name=/回長明城，/.test(hud)?'長明城':/找到(.+?)(?: 約|沿路走|停下|$)/.exec(hud)?.[1];if(!name){console.log('✗ 大地圖沒有說去哪裡');await s();break}
   const st=[king.center,...king.regions.flatMap(r=>r.stops),...king.villages,...king.later.map(x=>x.within?king.center:x),king.finale].find(x=>x.name===name);await s();await reopen({zone:'kingdom',at:st.at});const a=await T('.act:not(.up)');if(a!=='走進'+name){console.log('✗ 走不進',name,a);break}const t0=Date.now();await p.locator('.act:not(.up)').click();if(!/* 讀取畫面也是一張 .sheet，要等它收起來、指引也換掉，才算走進去 */await p.waitForFunction(()=>!/翻到下一頁…/.test(document.body.innerText)&&!/公里/.test(document.querySelector('.hud')?.innerText??'')&&!!document.querySelector('.mini, .bubble, .novel, .sheet'),null,{timeout:45000}).then(()=>1,()=>0)){console.log('✗ 走進'+name+'以後一直沒有打開');await s();break}console.log('  走進',name,Date.now()-t0,'毫秒');await p.waitForTimeout(1500);continue}
  if(/按「離開」/.test(hud)){await s();
-  // 一章走完：照顧一下幼龍再上路
+  // 一章走完：照顧一下小龍再上路
   await p.locator('.pals').click();await p.waitForTimeout(300);await p.getByRole('tab',{name:'龍巢'}).click();await p.waitForTimeout(400);const f=p.locator('.feed:enabled');if(await f.count())await f.first().click();await p.waitForTimeout(300);await s();await p.getByRole('button',{name:'闔上',exact:true}).click().catch(()=>{});await p.waitForTimeout(300);
   await p.getByRole('button',{name:/手札/}).click();await p.waitForTimeout(400);const rr=p.getByRole('button',{name:'從頭重讀'}),many=await rr.count();let sum=0;for(let i=0;i<many;i++){await rr.nth(i).click();await p.waitForTimeout(150);sum+=(await T('.retell')).length;await p.locator('.retell .go').click();await p.waitForTimeout(100)}await s();console.log('  手札可重讀',many,'篇，共',sum,'字');await p.getByRole('button',{name:'闔上',exact:true}).click();await p.waitForTimeout(300);
   await p.getByRole('button',{name:'離開'}).click();await p.waitForTimeout(2500);continue}

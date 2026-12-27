@@ -5,7 +5,7 @@ import { useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNod
 import type { Flow } from '../engine/retell.ts';
 import type { Subtitle } from '../save/types.ts';
 import { faceOf } from './art.ts';
-import { nameOf, type Script } from './content.ts';
+import { plateOf, type Script } from './content.ts';
 import { named } from '../engine/names.ts';
 import { DeskContext } from './desk.ts';
 import { Face } from './Face.tsx';
@@ -90,7 +90,7 @@ export function Novel({ story, lines, rest, foot, onReach, onNext, onBack }: {
   const band = !whole && !foot;
   return (
     <div className="novel">
-      {band && <div className="band">{now.type === 'line' && <Face key={now.speaker} large code={faceOf(now.speaker, story.cast)} name={gentleText(nameOf(now.speaker, story.cast))} expr={now.expr} />}</div>}
+      {band && <div className="band">{now.type === 'line' && <Face key={now.speaker} large code={faceOf(now.speaker, story.cast)} name={plateOf(now.speaker, story, last, desk.dragon)} expr={now.expr} />}</div>}
       <section className="sheet letter">
         <div className="tools">
           {onBack && <button type="button" className="quiet small" onClick={() => { voice.stop(); onBack(); }}>往回看</button>}

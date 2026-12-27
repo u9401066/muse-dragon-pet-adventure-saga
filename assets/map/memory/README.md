@@ -42,7 +42,7 @@ bun run demo
 | river | 河搬走了 `ch-g5-river-moved` | ten-years-only、ask-the-riverside | 回頭礁 | 停石號 `stop-boat` |
 | ladles | 三支勺子 `q5-three-ladles` | fifteen-lines、ask-first | 東橋遺址 | 沒有水的渡船 `dry-ferry` |
 | dog | 國王退休 `q5-king-retires` | rule-crossed、rule-answered | 回頭礁 | 老狗 `old-dog` |
-| card | 幼龍的借書證 `q5-dragon-card` | honest-form、new-question | 長明城 | 布告板 `board` |
+| card | 小龍的借書證 `q5-dragon-card` | honest-form、new-question | 長明城 | 布告板 `board` |
 | write | 龍寫的第一個字 `q5-dragon-writes` | kept-close、twelve-sheets | 雷痕崖 | 路口的木板 `forecast-board` |
 | rest | 牠還扛著 `m5-still-holding` | all-twelve-read、soup-first | 無聲穀窖 | 看門人的石墩 `keeper-seat` |
 | back-to-bridge | 牠還扛著 `m5-still-holding` | all-twelve-read、soup-first | 東橋遺址 | 路口的提燈架 `board-lantern` |

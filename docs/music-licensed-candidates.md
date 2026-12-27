@@ -65,7 +65,7 @@
 | 節慶 | Enchanted Festival／Matthew Pablo | CC-BY 3.0 | https://opengameart.org/content/enchanted-festival | 2:06，loop 版 1:46（二手查證） | 高，有 loop 版 | 風笛、penny whistle、魯特琴、小提琴慶典 | 本身即中世紀慶典編制；疊人群鈴鼓 |
 | 節慶 | Medieval: King's Feast／RandomMind | CC0 | https://opengameart.org/content/medieval-kings-feast | 未查證 | 高，附 loop 檔 | 王室宴席 | 本身合用；杯盤人聲勿蓋題目語音 |
 | 龍巢 | Angevin／Kevin MacLeod | CC BY 4.0 | https://incompetech.com/music/royalty-free/full_list.html | 4:41 | 中，選段 loop | 長笛魯特琴合唱，慢速文藝復興幽暗感 | 編制貼合；疊龍息洞窟水滴 |
-| 龍巢 | Dragon and Toast／Kevin MacLeod | CC BY 4.0 | https://incompetech.com/music/royalty-free/full_list.html | 5:53 | 中低，選段淡入淡出 | 極簡主義，幼龍日常感 | 非典型中世紀；適合可愛幼龍，威嚴古龍換 Angevin |
+| 龍巢 | Dragon and Toast／Kevin MacLeod | CC BY 4.0 | https://incompetech.com/music/royalty-free/full_list.html | 5:53 | 中低，選段淡入淡出 | 極簡主義，小龍日常感 | 非典型中世紀；適合可愛小龍，威嚴古龍換 Angevin |
 | 演奏廳 | Canon in D for Two Renaissance Harps／Kevin MacLeod（原曲 Pachelbel） | CC BY 4.0（錄音／編曲） | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2000014&Search=Search | 5:40 | 中低，整首播放佳 | 雙文藝復興豎琴 | 編制正是文藝復興豎琴；加廳堂殘響 |
 | 演奏廳 | Teller of the Tales／Kevin MacLeod | CC BY 4.0 | https://incompetech.com/music/royalty-free/full_list.html | 3:32 | 中 | 130 BPM 吟遊詩人說書民謠 | 本身近民謠；疊廳堂殘響掌聲 |
 
@@ -148,7 +148,7 @@ Machaut 等低成本公版譜），城鎮／節慶／營火用 CC0 成品曲快�
   standalone 禁令與 Content ID 風險）、FreePD（已關站無存證）、授權不明者。
   本輪因此剔除閱讀位 Pixabay 豎琴曲，該位置只剩 2 首。
 
-### 故事過濾（星火王國／希爾薇＋幼龍／國小學科冒險／溫暖不恐怖）
+### 故事過濾（星火王國／希爾薇＋小龍／國小學科冒險／溫暖不恐怖）
 
 剔除或降優先：大編制史詩壓迫感（boss 兩首成品保留試聽但標降優先）、
 恐怖幽暗過重、現代電子音色過強（Battle Theme A、Drunken Sailor FM 合成保留
@@ -162,7 +162,7 @@ Machaut 等低成本公版譜），城鎮／節慶／營火用 CC0 成品曲快�
 | 位置 | # | 曲目 | 授權 | 選取原因（故事／循環／中世紀化） |
 |---|---|---|---|---|
 | 主曲/大地圖 main | 1 | Medieval: Exploration／RandomMind | CC0 | 探索民謠即王國大道氛圍；中段 loop；本身合用 |
-| | 2 | Thatched Villagers／MacLeod | CC BY 4.0 | 茅屋鄉村溫暖，幼龍同行感；裁中段 crossfade |
+| | 2 | Thatched Villagers／MacLeod | CC BY 4.0 | 茅屋鄉村溫暖，小龍同行感；裁中段 crossfade |
 | | 3 | Belle qui tiens ma vie／Arbeau（公版自演） | 公版 | 騎士帕凡，希爾薇主題感最強；反覆段 loop 佳；木笛化已做 |
 | 城鎮 town | 1 | Village Consort／MacLeod | CC BY 4.0 | 作者自述像素中世紀村莊，編制全對；loop 中高 |
 | | 2 | Medieval: Market Day／RandomMind | CC0 | 市集日常；免署名；確認 loop 檔 |
@@ -183,12 +183,12 @@ Machaut 等低成本公版譜），城鎮／節慶／營火用 CC0 成品曲快�
 | | 3 | 冬 Largo／Vivaldi（公版自演） | 公版 | 爐火看雪，撥奏雨聲即雪落；整段 loop 可 |
 | 夜晚營火 campfire | 1 | Folk Round／MacLeod | CC BY 4.0 | 作者描述如中世紀營火；canon 利循環 |
 | | 2 | The Bard's Tale／RandomMind | CC0 | 吟遊詩人說書底樂；附 loop 檔 |
-| | 3 | Wiegenlied／Brahms（公版自演） | 公版 | 搖籃曲溫暖，幼龍睡前；任一節 loop |
+| | 3 | Wiegenlied／Brahms（公版自演） | 公版 | 搖籃曲溫暖，小龍睡前；任一節 loop |
 | 節慶 festival | 1 | Enchanted Festival／Matthew Pablo | CC-BY 3.0 | 風笛哨笛魯特琴慶典編制全對；有 loop 版 |
 | | 2 | King's Feast／RandomMind | CC0 | 王室宴席；附 loop 檔；免署名 |
 | | 3 | Bransle Gay／Praetorius（公版自演，近似） | 公版 | 農民圓舞；loop 極佳；須對譜 |
 | 龍巢 nest | 1 | Angevin／MacLeod | CC BY 4.0 | 長笛魯特琴合唱，古龍莊嚴；選段 loop |
-| | 2 | Dragon and Toast／MacLeod | CC BY 4.0 | 極簡幼龍日常，可愛取向；選段淡入淡出 |
+| | 2 | Dragon and Toast／MacLeod | CC BY 4.0 | 極簡小龍日常，可愛取向；選段淡入淡出 |
 | | 3 | Kyrie／Machaut（公版自演，簡化） | 公版 | 中世紀等節奏莊嚴，龍巢時代感最強；須對譜重編 |
 | 演奏廳 concert | 1 | Canon for Two Renaissance Harps／MacLeod | CC BY 4.0 | 雙文藝復興豎琴正是演奏廳招牌；整首播放 |
 | | 2 | Teller of the Tales／MacLeod | CC BY 4.0 | 吟遊詩人說書，廳內表演感 |
@@ -335,9 +335,9 @@ road 本人**，其他位置挑與 road 調性／動機／情緒弧線相容的�
 | Boss（壓迫） | 原創 boss〈霧將軍〉：**E Phrygian 132**，同集合但 F→E 半音擠壓＝霧的壓迫 | Grieg 山魔王公版自演：移 **D 小調**，同主音漸強 ostinato，詼諧不恐怖 | Five Armies CC BY 4.0：F 大調帶 B♭，外來音＝外來大軍，只許壓迫級用 |
 | 港口（挑戰） | Port Horizon CC BY 4.0：**D 大調約72**，同主音、速度貼近 80，遠行出發 | Dowland Come Again 公版自演：G 大調，G 是 road 的 IV 級和弦 | Drunken Sailor CC0：A 小調屬音側；FM 音色風險，附 MIDI 可重演植動機 |
 | 雪山（挑戰） | Snowland Town CC-BY 3.0：**D 大調**約86，同主音的冷亮（F♯/C♯ 為雪光代價） | Vivaldi 冬 Largo 公版自演：移 D，撥奏如雪落，動機可慢速植入 | Frost Waltz CC BY 4.0：C 小調/E♭ 大調離集合最遠＋Celesta，road 軸下墊底 |
-| 夜晚營火（安息） | Folk Round CC BY 4.0：**D 小調**約99，同主音，road 的營火版親戚 | Bard's Tale CC0：A 大調約108，屬音轉大調的說書暖意，附 loop | Brahms 搖籃曲公版自演：G 大調 IV 側，幼龍睡前 |
+| 夜晚營火（安息） | Folk Round CC BY 4.0：**D 小調**約99，同主音，road 的營火版親戚 | Bard's Tale CC0：A 大調約108，屬音轉大調的說書暖意，附 loop | Brahms 搖籃曲公版自演：G 大調 IV 側，小龍睡前 |
 | 節慶（希望高點） | King's Feast CC0：G 小調約72，速度貼 road、宴席仍帶小調重量 | Enchanted Festival CC-BY 3.0：C 大調，C 是 road 的 VII 級，同集合 | Praetorius Bransle Gay 公版自演：G 大調 IV 側，圓舞可植動機 |
-| 龍巢（安息） | Angevin CC BY 4.0：**D 小調**約68，同主音放慢＝回家 | Machaut Kyrie 公版自演：D 小調等節奏，動機作 drone 莊嚴 | Dragon and Toast CC BY 4.0：B♭ 大調離軸，僅作幼龍日常可愛對比 |
+| 龍巢（安息） | Angevin CC BY 4.0：**D 小調**約68，同主音放慢＝回家 | Machaut Kyrie 公版自演：D 小調等節奏，動機作 drone 莊嚴 | Dragon and Toast CC BY 4.0：B♭ 大調離軸，僅作小龍日常可愛對比 |
 | 演奏廳（希望） | 雙豎琴 Canon CC BY 4.0：**D 大調**約86，同主音招牌曲 | Pachelbel Canon 公版自演：D 大調，**road 動機可作卡農聲部植入** | Teller of the Tales CC BY 4.0：A 小調屬音側吟遊詩人 |
 
 授權皆為 Apache 2.0 相容組（CC0／CC BY／公版自演／自有原創），

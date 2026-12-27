@@ -24,6 +24,7 @@ import pocket from '../../assets/items/pack/art/pocket.webp';
 import red from '../../assets/items/pack/art/red.webp';
 import socket from '../../assets/items/pack/art/socket.webp';
 import stone from '../../assets/items/pack/art/stone.webp';
+import { callOf } from '../engine/names.ts';
 import { her } from './knight.ts';
 
 export const SLOT_NAME: Record<Slot, string> = { weapon: '劍', shield: '盾', helm: '頭盔', armor: '鎧甲', gloves: '手套', boots: '靴子', belt: '腰帶', charm: '飾品', ring: '戒指', cape: '披風', bell: '鈴', crest: '額飾' };
@@ -51,7 +52,7 @@ export function Bag({ save, act, onHome, homeNearby, onLift, onClose }: { save: 
   const [tab, setTab] = useState<Item['kind']>('gear');
   const [panel, setPanel] = useState<Panel | null>(null);
   const grid = useRef<HTMLDivElement>(null);
-  const { equipment, dragon } = save, { lifted } = save.progress;
+  const { equipment, dragon } = save, { lifted } = save.progress, pet = callOf(dragon.name);
   const { tempered } = save.progress, find = (id: string) => forged(itemById(id), tempered);
   const wearing = (s: Slot): Item | undefined => (equipment[s] ? find(equipment[s]) : undefined);
   const worn = (id: string) => Object.values(equipment).includes(id), stuck = (s: Slot) => cursed(wearing(s), lifted);
@@ -59,7 +60,7 @@ export function Bag({ save, act, onHome, homeNearby, onLift, onClose }: { save: 
   // 穿在身上的看上面的格子，下面只列收著的
   const list = own.filter(({ i }) => i.kind === tab && !(i.kind === 'gear' && worn(i.id)));
   const run = (a: GameAction, slot?: Slot) => { if (act(a).refused === null) { setPanel(null); if (slot) setWho(DRAGON_SLOTS.includes(slot) ? 'dragon' : 'sylvie'); } };
-  const swap = () => setWho(who === 'sylvie' ? 'dragon' : 'sylvie'), name = who === 'sylvie' ? her() : dragon.name;
+  const swap = () => setWho(who === 'sylvie' ? 'dragon' : 'sylvie'), name = who === 'sylvie' ? her() : pet;
   const state = regaliaState(save.progress), title = state === 'restored' ? TRUE_NAME : '失名的禮甲';
   const cell = (s: Slot) => {
     const g = wearing(s), base = s === 'armor' && !g, ready = s === 'armor' && state === 'ready';
@@ -95,7 +96,7 @@ export function Bag({ save, act, onHome, homeNearby, onLift, onClose }: { save: 
     const placed = save.nest.includes(i.id), fits = gear && on ? own.filter((o) => o.i.kind === 'gear' && o.i.slot === gear.slot && o.i.id !== i.id).length : 0;
     return <Practice key={i.id} item={i} grade={save.player.grade}>
       <div className="focus"><ItemIcon className={bound ? 'bound' : ''} item={i} alt="" /><div>
-        <small>{gear ? `${DRAGON_SLOTS.includes(gear.slot) ? dragon.name : her()}的${SLOT_NAME[gear.slot]}${on ? '　穿戴中' : ''}${tempered[i.id] ? `　已${FORGE[tempered[i.id]! - 1]!.name}` : ''}` : `有 ${count} 個`}</small>
+        <small>{gear ? `${DRAGON_SLOTS.includes(gear.slot) ? pet : her()}的${SLOT_NAME[gear.slot]}${on ? '　穿戴中' : ''}${tempered[i.id] ? `　已${FORGE[tempered[i.id]! - 1]!.name}` : ''}` : `有 ${count} 個`}</small>
         <h2>{titleOf(i, lifted)}</h2>{i.kind !== 'keepsake' && <strong>{food ? food.text : describe(i)}</strong>}</div></div>
       <p>{gear?.curse && !bound ? gear.curse.restored : i.text}</p>
       {i.kind === 'keepsake' && <p className="memo">{i.story}</p>}
@@ -108,7 +109,7 @@ export function Bag({ save, act, onHome, homeNearby, onLift, onClose }: { save: 
         {gear && on && fits > 0 && !bound && <button type="button" className="slab" onClick={() => setPanel({ slot: gear.slot })}>換一件</button>}
         {gear && <button type="button" className={bound ? 'slab' : 'slab red'} disabled={stuck(gear.slot)} onClick={() => run({ type: 'equip', item: i.id }, gear.slot)}>{on ? '脫下' : old ? '換上' : '穿上'}</button>}
         {i.kind === 'decor' && <button type="button" className="slab red" disabled={!placed && save.nest.length >= 3} onClick={() => run({ type: 'place', item: i.id })}>{placed ? '從龍巢收起' : save.nest.length >= 3 ? '龍巢擺滿了' : '擺進龍巢'}</button>}
-        {food && <button type="button" className="slab red" disabled={food.disabled} onClick={() => run({ type: 'feed', item: i.id })}>餵{dragon.name}</button>}
+        {food && <button type="button" className="slab red" disabled={food.disabled} onClick={() => run({ type: 'feed', item: i.id })}>餵{pet}</button>}
         {i.kind === 'tool' && i.use === 'home' && <button type="button" className="slab red" disabled={homeNearby} onClick={() => onHome(i.id)}>{homeNearby ? '已到長明城' : '回長明城'}</button>}
       </div></Practice>;
   };
@@ -120,7 +121,7 @@ export function Bag({ save, act, onHome, homeNearby, onLift, onClose }: { save: 
         <Figure save={save} dragon={who === 'dragon'} />
         <div className="rack">{RACK[who][0].map(cell)}</div>
         <div className="rack">{RACK[who][1].map(cell)}<button type="button" className="socket stats" aria-label="全身裝備的力量" onClick={() => setPanel('stats')}><i /><i /><i /></button></div>
-        <div className="who"><button type="button" aria-label="換一位旅伴" onClick={swap}>◀</button><button type="button" className="tag" aria-label={`正在看${name}，換一位旅伴`} onClick={swap}>{name}</button><button type="button" aria-label="換一位旅伴" onClick={swap}>▶</button></div>
+        <div className="who"><button type="button" aria-label="換一位旅伴" onClick={swap}>◀</button><button type="button" className={[...name].length > 5 ? 'tag long' : 'tag'} aria-label={`正在看${name}，換一位旅伴`} onClick={swap}>{name}</button><button type="button" aria-label="換一位旅伴" onClick={swap}>▶</button></div>
       </div>
       <div className="kinds" role="tablist">{TABS.map(([k, t]) => <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => { setTab(k); grid.current?.scrollTo(0, 0); }}>{t}</button>)}</div>
       <div className="grid" ref={grid}>

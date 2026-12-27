@@ -662,12 +662,12 @@ export const questZones: readonly { id: string; zone: string; /** 只有主線 *
 ];
 /** 長路上的路邊故事：在哪一條路的第幾個路口 */
 export const roadTales: readonly { id: string; title: string; region: string; stop?: number; station?: string; grade: number; note: string; needs?: readonly string[]; /** 讀完會得到的東西 */ gifts?: readonly string[] }[] = [
-  {"id":"s3-borrowed-street","title":"夜市不見了","region":"crown","station":"lantern-market","grade":3,"note":"昨天晚上，幼龍在夜市欠了烤肉攤一枚銅幣。天亮了要去還錢，整條街的攤子都不見了。","gifts":["night-market-cap"]},
+  {"id":"s3-borrowed-street","title":"夜市不見了","region":"crown","station":"lantern-market","grade":3,"note":"昨天晚上，小龍在夜市欠了烤肉攤一枚銅幣。天亮了要去還錢，整條街的攤子都不見了。","gifts":["night-market-cap"]},
   {"id":"s3-cleanest-bowl","title":"小徒弟做涼凍","region":"whisperwood","station":"jelly-well","grade":3,"note":"茶棚的小徒弟偷偷做了一盆點心，等了一個早上，水都沒有凝起來。他想請你們看看，是哪一步做錯了。","gifts":["cleanest-shield"]},
   {"id":"s3-eleventh-key","title":"第十一把鑰匙","region":"old-riverbed","station":"banyan-market","grade":3,"note":"棋盤擺好了，天天來下棋的老西奧今天沒有來，只請人送來他那一大串鑰匙。","gifts":["stand-in-bean"]},
   {"id":"s3-everyone-out-of-step","title":"鼓號隊過不了橋","region":"silver-ridge","station":"swaying-bridge","grade":3,"note":"鼓號隊要去對岸表演，可是一走上吊橋，橋就晃得好厲害，已經退回來三次了。太陽下山以前，得幫他們想出辦法。","gifts":["half-beat-boots"]},
   {"id":"s3-forty-nine","title":"沼澤邊數鳥","region":"three-lamps","station":"spoonbill-marsh","grade":3,"note":"費南和菈菈躲在蘆葦牆後面數鳥，一個數到四十八，一個數到四十九。他們請你看看，是誰數錯了。","gifts":["spoonbill-crest"]},
-  {"id":"s3-last-cup","title":"路邊的茶亭","region":"crown","station":"free-tea","grade":3,"note":"路邊的亭子裡有一壺茶，誰都可以喝。幼龍一口氣喝了三杯，把茶喝光了，牠想找煮茶的人再煮一壺。","gifts":["too-shiny-ring"]},
+  {"id":"s3-last-cup","title":"路邊的茶亭","region":"crown","station":"free-tea","grade":3,"note":"路邊的亭子裡有一壺茶，誰都可以喝。小龍一口氣喝了三杯，把茶喝光了，牠想找煮茶的人再煮一壺。","gifts":["too-shiny-ring"]},
   {"id":"s3-one-bowl-left","title":"誰還沒回來喝湯","region":"silver-ridge","station":"cloud-sea-hut","grade":3,"note":"山上小屋的看守人叫大家進屋喝湯，一人一碗，桌上卻還剩下一碗。霧快來了，得趕快查出誰還沒回來。","gifts":["fog-rope-cape"]},
   {"id":"s3-pick-a-lie","title":"幫我挑一個謊話","region":"three-lamps","station":"turtle-back-isle","grade":3,"note":"渡船上有個孩子躲在毯子底下。他準備了三個謊話，不知道要用哪一個，請你幫他挑。","gifts":["no-hiding-cape"]},
   {"id":"s3-seat-of-the-river","title":"河邊那塊空地","region":"old-riverbed","station":"melon-sandbar","grade":3,"note":"河床上有一塊好地，約拿的叔叔年年空著，還插了木牌說「這裡有人坐」。約拿想種瓜，出三枚銅幣請你拔掉木牌。","gifts":["melon-vine-blade"]},

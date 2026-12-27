@@ -1,7 +1,7 @@
 /** 孩子自己動手寫的幾格：填回缺的名字、報名字、替龍取名字，還有在頁邊寫一句（docs/main-g7.md） */
 import { useContext, useState, type ReactNode } from 'react';
 import type { StoryNode } from '../content/schema.ts';
-import { NAME_MAX, ownName, UNNAMED } from '../engine/names.ts';
+import { DRAGON, NAME_MAX, ownName, UNNAMED } from '../engine/names.ts';
 import { DeskContext } from './desk.ts';
 import { margin } from './storage.ts';
 
@@ -59,7 +59,7 @@ function Christen({ node, back, onDone }: Writing) {
       <h2 className="ask">{node.prompt}</h2>
       {node.hint && <p className="soft">{node.hint}</p>}
       <NameLine label="龍的名字" text={text} onText={setText} empty="你想怎麼叫牠" />
-      {!had && <p><button type="button" className="quiet" onClick={onDone}>先叫{UNNAMED.dragon}</button></p>}
+      {!had && <p><button type="button" className="quiet" onClick={onDone}>先叫{DRAGON}</button></p>}
       <div className="row">{back}<button type="button" className="go" disabled={!text.trim()} onClick={() => { if (text.trim() !== dragon) callDragon(text); onDone(); }}>就叫這個</button></div>
     </section>
   );

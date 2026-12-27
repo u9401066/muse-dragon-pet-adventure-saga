@@ -83,7 +83,8 @@ test('讀過任何一頁就有前情提要；「接下來」不說兩次', () =>
 });
 test('隔天回來，小龍跑過來；當天、還沒遇見小龍時不說。每一句都不提隔多久、不責備', () => {
   const met = read(fresh(), { [homeZone.story]: { beat: homeZone.beats.length, at: null, ending: 'e', turns: [] } });
-  expect(helloFrom(met, later(24))).toContain(met.dragon.name);
+  expect(helloFrom(met, later(24))).toContain('小龍');
+  for (const name of ['光', '一二三四五六七八九十一二']) expect(helloFrom({ ...met, dragon: { ...met.dragon, name } }, later(24))).toContain(name);
   expect(helloFrom({ ...met, dragon: { ...met.dragon, name: '阿銀' } }, later(24))).toContain('阿銀');
   expect(helloFrom(met, later(7))).toBeUndefined();
   expect(helloFrom(read(fresh(), { [homeZone.story]: { beat: 0, at: 'n2', ending: null, turns: [] } }), later(48))).toBeUndefined();
@@ -160,7 +161,7 @@ test('種過的作物後來沒有了：前情提要、鎮上都照常打開，�
 test('序章以前就上路的舊存檔：早就認識希爾薇和小龍，在哪裡打開都看得到她們', () => {
   const old = parseSave(JSON.parse(readFileSync('dev-saves/legacy/v2-midgame.json', 'utf-8'))), now = new Date(Date.parse(old.sync.updatedAt) + 86_400_000);
   const saw = (s: SaveData, zone = homeZone) => pagesOf({ shelf: { save: s, act: () => {} }, walk: { where: 'zone', zone }, trip: {}, overlay: null, show: () => {} } as never).scene.alone;
-  expect(helloFrom(old, now)).toContain('小傢伙');
+  expect(helloFrom(old, now)).toContain('小龍');
   expect(renderToStaticMarkup(h(Recap, { save: old, here: 'millstone', place: '石磨鎮', next: '', onClose: () => {} }))).toContain('你們停在石磨鎮');
   expect([saw(old), saw(old, zoneById('millstone'))]).toEqual([false, false]);
   const door: SaveData = { ...old, dragon: { ...old.dragon, breaths: ['fire'] } };

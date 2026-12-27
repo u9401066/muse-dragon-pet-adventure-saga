@@ -5,6 +5,7 @@ import { spelled } from '../save/actions.ts';
 import { sound } from './audio.ts';
 import { gap, heardIn, type Heard, type Script } from './content.ts';
 import { portraitOf } from './art.ts';
+import { called } from '../engine/names.ts';
 import { voice } from './voice.ts';
 import { memory } from './knight.ts';
 import { Leave } from './Leave.tsx';
@@ -67,7 +68,7 @@ function Ask({ h, count, typed, onAnswer, onNext }: { h: Heard; count: string; t
         : <><p className="spell" aria-live="polite" lang="en">{now || '　'}</p>
           <div className="tiles">{letters.map((c, i) => <button key={i} type="button" disabled={over || picked.includes(i)} onClick={() => setPicked([...picked, i])}>{c}</button>)}
             <button type="button" className="undo" disabled={over || picked.length === 0} onClick={() => setPicked(picked.slice(0, -1))}>擦掉</button></div></>}
-      {tries > 0 && <p className="why" role="status">{ok ? '聽對了。' : over ? <>這個字是 <b lang="en">{h.word}</b>。</> : '差一點，再聽一次慢的。'}{over && <><br />{h.zh}</>}</p>}
+      {tries > 0 && <p className="why" role="status">{ok ? '聽對了。' : over ? <>這個字是 <b lang="en">{h.word}</b>。</> : '差一點，再聽一次慢的。'}{over && <><br />{called(h.zh, memory.dragon)}</>}</p>}
       {over ? <button type="button" className="go" onClick={onNext}>下一句</button> : <button type="button" className="go" disabled={!now} onClick={check}>就是這個字</button>}
     </section>
   );

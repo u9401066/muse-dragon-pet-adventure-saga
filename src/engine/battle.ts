@@ -1,8 +1,8 @@
 /**
- * 希爾薇 × 幼龍雙人戰鬥公式（草稿版，依 SPEC §2.4 / §2.6）
+ * 希爾薇 × 小龍雙人戰鬥公式（草稿版，依 SPEC §2.4 / §2.6）
  *
  * 雙成長線：主人工作 → 希爾薇斬擊加成（封頂 +40%）；
- * 小孩課業熟練度 → 幼龍龍息。學科 gamify 為主軸，工作線為加成。
+ * 小孩課業熟練度 → 小龍龍息。學科 gamify 為主軸，工作線為加成。
  * 獎勵結算一律 server action，前端不申報金額（AGENTS.md）。
  */
 import type { DragonStage } from '../save/types.ts';
@@ -12,7 +12,7 @@ export type Difficulty = 1 | 2 | 3;
 /** 答對基礎傷害（依題目難度） */
 export const SLASH_BASE: Record<Difficulty, number> = { 1: 10, 2: 18, 3: 30 };
 
-/** 幼龍龍息階段基礎值 */
+/** 小龍龍息階段基礎值 */
 export const BREATH_BASE: Record<DragonStage, number> = {
   egg: 0,
   hatchling: 15,

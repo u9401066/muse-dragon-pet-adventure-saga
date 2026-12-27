@@ -90,7 +90,7 @@
     {"id": "mimic", "kind": "foe", "sprite": "mimic", "name": "裝成魚箱的箱子", "at": [27, 14], "foe": "chest-mimic"},
     {"id": "chest-cape", "kind": "chest", "sprite": "chest", "name": "燈臺後面的木箱", "at": [27, 10], "talk": ["箱子已經空了，聞起來有一點蠟燭的味道。"], "loot": {"coins": 20, "items": ["soup-jar"]}},
     {"id": "chest-reef", "kind": "chest", "sprite": "chest", "name": "礁石縫裡的箱子", "at": [27, 26], "talk": ["箱子已經空了，只剩一顆圓圓的小石頭。有一隻寄居蟹躲在旁邊，你就把箱子留給牠。"], "loot": {"coins": 25}},
-    {"id": "chest-sand", "kind": "chest", "sprite": "chest", "name": "沙灘底下的小箱子", "at": [6, 16], "buried": true, "talk": ["箱子已經空了。旁邊有一排小小的爪印，是幼龍挖沙的時候留下來的，牠很得意。"], "loot": {"items": ["harbor-fish", "star-berry"]}}
+    {"id": "chest-sand", "kind": "chest", "sprite": "chest", "name": "沙灘底下的小箱子", "at": [6, 16], "buried": true, "talk": ["箱子已經空了。旁邊有一排小小的爪印，是小龍挖沙的時候留下來的，牠很得意。"], "loot": {"items": ["harbor-fish", "star-berry"]}}
   ],
   "rooms": [
     {

@@ -109,7 +109,7 @@
     {
       "object": "boot-ledger",
       "talk": [
-        "卡洛的帳本翻開著，最後一頁多了一行：「幼龍，四隻腳，四顆豆子。鞋子還沒有做，因為牠一直長大。」"
+        "卡洛的帳本翻開著，最後一頁多了一行：「小龍，四隻腳，四顆豆子。鞋子還沒有做，因為牠一直長大。」"
       ]
     }
   ],
@@ -500,7 +500,7 @@
     },
     "b10e": {
       "type": "narration",
-      "text": "幼龍跑到院子中間，張大嘴巴，把每個人的名字都喊了一遍。喊到補衣服的，她從洗衣房探出頭來，答了一聲「有」。渡鴉嚇得飛走了。",
+      "text": "小龍跑到院子中間，張大嘴巴，把每個人的名字都喊了一遍。喊到補衣服的，她從洗衣房探出頭來，答了一聲「有」。渡鴉嚇得飛走了。",
       "en": "The little dragon calls every name in the yard. The mender looks out and says, \"Here!\" The raven flies away.",
       "next": "b11"
     },
@@ -703,7 +703,7 @@
     },
     "d04a": {
       "type": "narration",
-      "text": "幼龍問他要怎麼拉。哈根說，外面的人不能亂拉，要跟著裡面的人走。他走一步，外面就放一步。繩子抖一下，是他說「我沒事」。繩子抖兩下，就是要大家拉他回來。",
+      "text": "小龍問他要怎麼拉。哈根說，外面的人不能亂拉，要跟著裡面的人走。他走一步，外面就放一步。繩子抖一下，是他說「我沒事」。繩子抖兩下，就是要大家拉他回來。",
       "en": "Hagen tells how it works. He walks one step, and they let out one step. One pull means \"I am fine.\" Two pulls mean \"Bring me back.\"",
       "next": "d04b"
     },
@@ -776,13 +776,13 @@
     },
     "e01": {
       "type": "narration",
-      "text": "你閉上眼睛，請大家一個一個答「有」。佛列、哥文、多姆，你都猜對了。幼龍學尤安的聲音，你也聽得出來，因為尤安答「有」的時候不會流口水。",
+      "text": "你閉上眼睛，請大家一個一個答「有」。佛列、哥文、多姆，你都猜對了。小龍學尤安的聲音，你也聽得出來，因為尤安答「有」的時候不會流口水。",
       "en": "You close your eyes. Everyone says \"Here!\" You know every voice. The little dragon cannot trick you.",
       "next": "e20"
     },
     "e11": {
       "type": "narration",
-      "text": "你提著一盞燈，大步往前走，走一步，停下來聽一聽。尤安跟在後面，幼龍跟在尤安後面。你回過頭說：「你們不要去，我去就好。」尤安馬上站住，覺得你好像真的是元帥。",
+      "text": "你提著一盞燈，大步往前走，走一步，停下來聽一聽。尤安跟在後面，小龍跟在尤安後面。你回過頭說：「你們不要去，我去就好。」尤安馬上站住，覺得你好像真的是元帥。",
       "en": "You take a lamp and walk with big steps. You look back and say, \"Do not come. I will go.\" Euan stops at once.",
       "next": "e20"
     },
@@ -869,7 +869,7 @@
       "type": "ending",
       "endingId": "ts-listen",
       "title": "你學元帥，聽聽看是誰沒有回來",
-      "entry": "三十年前下大雪，哥文出去收襪子，佛列替他答了「有」。元帥聽出是同一個聲音，提著燈走了三十步，把哥文背回來。我們量過了，三十步是二十四公尺。我閉著眼睛聽大家答「有」，每一個都猜對了，連幼龍學尤安說話，也被我聽出來。",
+      "entry": "三十年前下大雪，哥文出去收襪子，佛列替他答了「有」。元帥聽出是同一個聲音，提著燈走了三十步，把哥文背回來。我們量過了，三十步是二十四公尺。我閉著眼睛聽大家答「有」，每一個都猜對了，連小龍學尤安說話，也被我聽出來。",
       "rewards": [
         {
           "kind": "coins",

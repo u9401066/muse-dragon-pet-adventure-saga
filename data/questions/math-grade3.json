@@ -6,7 +6,7 @@
       "id": "math-g3-mul-001",
       "unitId": "math-3-muldiv",
       "type": "choice",
-      "prompt": "一盒星莓果有 48 顆，幼龍買了 6 盒，一共有幾顆？",
+      "prompt": "一盒星莓果有 48 顆，小龍買了 6 盒，一共有幾顆？",
       "answer": 1,
       "explanation": "48×6＝288，所以共有 288 顆。",
       "difficulty": 2,

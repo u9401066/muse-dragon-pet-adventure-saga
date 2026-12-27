@@ -12,7 +12,7 @@ const samples: Gear[] = [
   ['boots', '遠行長靴', '鞋底縫了兩層皮，山路上的碎石不再扎腳。', 'pace', .07],
   ['belt', '旅人皮帶', '皮帶上最後一個孔，是借給同行的小學徒時打的。', 'guard', .03],
   ['ring', '林間翠戒', '戒面裡夾著一點青苔，對著光看，像極了低語林。', 'time', .04],
-  ['crest', '晨星額飾', '額飾的兩側做成小翅膀，剛好繞過幼龍的角。', 'breath', .04],
+  ['crest', '晨星額飾', '額飾的兩側做成小翅膀，剛好繞過小龍的角。', 'breath', .04],
 ].map(([slot, name, text, kind, amount]) => ({
   id: 'try-' + slot, kind: 'gear', slot, name, text, price: null, perk: { kind, amount },
 } as Gear));

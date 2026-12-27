@@ -1,6 +1,7 @@
 /** 第一場戰鬥時，希爾薇和小龍在旁邊說的話。不接手指、不用按掉，過幾秒自己收起來。由 Fights.tsx 與路上的影子接上，不必改戰鬥畫面 */
 import { useEffect, useRef, useState } from 'react';
 import type { Foe, Question } from '../content/schema.ts';
+import { callOf } from '../engine/names.ts';
 import type { SaveData } from '../save/types.ts';
 import { Face } from './Face.tsx';
 import { flagOfTip, TIP_MS, TIP_WAIT, tipNow, type Tip } from './first-tips.ts';
@@ -24,6 +25,6 @@ export function useFirstTips(save: SaveData, foe: Pick<Foe, 'period'>, run: numb
   return {
     /** 每答一題叫一次 */
     answered: (q: Question, choice: number) => setCount((c) => { const was = c.run === run ? c : { answers: 0, right: 0 }; return { run, answers: was.answers + 1, right: was.right + Number(choice === q.answer) }; }),
-    view: busy && now ? <div className="first-tip"><p key={now.tip.id} role="status"><Face code={now.tip.who} name={now.tip.who === 'sylvie' ? '希爾薇' : save.dragon.name || '小龍'} /><span>{now.tip.text}</span></p></div> : null,
+    view: busy && now ? <div className="first-tip"><p key={now.tip.id} role="status"><Face code={now.tip.who} name={now.tip.who === 'sylvie' ? '希爾薇' : callOf(save.dragon.name)} /><span>{now.tip.text}</span></p></div> : null,
   };
 }

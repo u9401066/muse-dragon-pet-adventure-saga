@@ -97,7 +97,7 @@ export function aimsOf(save: SaveData, zone: Zone) {
   // 第一幕走完之後，接著演的那一幕
   const shut = !!shutOn(p), act2 = goal || shut ? undefined : actOf(quests, zone.id, p, zones), scene = act2 && beatOf(act2, p);
   const local = onOffer(quests, p).filter((q) => q.zone === zone.id && !(shut && q.questId === TABLE.quest)).map((q) => ({ q, state: stateOf(q, p), beat: beatOf(q, p) }));
-  /** 還埋在地下的目標不標出來，讓幼龍去聞 */
+  /** 還埋在地下的目標不標出來，讓小龍去聞 */
   const hidden = (id: string) => !p.opened.includes(`${zone.id}/${id}`) && objectsOf(viewOf(zone, p)).some((e) => e.id === id && e.buried);
   const pins: Pin[] = [
     ...(goal ? [{ id: goal.object, kind: 'main' as const, shy: !!goal.trail || hidden(goal.object) }] : []),

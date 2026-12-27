@@ -26,7 +26,7 @@ export class Pause {
     const prev = this.elapsed;
     const t = this.elapsed = Math.min(9200, prev + Math.max(0, Math.min(50, dt)));
     if (t < 750) return;
-    // 只在停穩後問一次。保留當下的位置，避免路人轉身時幼龍連續翻面。
+    // 只在停穩後問一次。保留當下的位置，避免路人轉身時小龍連續翻面。
     if (prev < 750) {
       const p = interest?.();
       if (p && Math.hypot(p.x - pet.x, p.y - pet.y) <= 182) this.target = { x: p.x, y: p.y };

@@ -141,7 +141,7 @@
 
 ### ⬜ `q3-taste-of-fish`　七星潭的柴魚
 
-- 故事：〈幼龍保管魚乾〉
+- 故事：〈小龍保管魚乾〉
 - 標示：1. 鰹魚、2. 去骨的魚塊、3. 木柴燻乾、4. 刨成薄片
 - 畫面：步驟圖四格：一條肚子有直條紋的正鰹；四塊去骨的長魚塊；魚塊排在竹架上，下面木柴冒著煙；一塊硬硬的柴魚和木頭刨刀，旁邊一堆捲捲的薄片。每格一個標示。
 - prompt: Naturalist-notebook ink and light watercolor sketch, four-step drawing: a whole skipjack tuna with belly stripes, four boned fillets, fillets on a bamboo rack smoking over smoldering firewood, a hard dried block beside a wooden plane with a heap of curled thin shavings, no people, no text in image
@@ -745,7 +745,7 @@
 
 ### ⬜ `q5-water-looks-back`　鏡子測驗
 
-- 故事：〈幼龍怕水〉
+- 故事：〈小龍怕水〉
 - 標示：1. 鏡子、2. 彩色記號、3. 腳爪、4. 喜鵲
 - 畫面：步驟圖兩格。第一格：喜鵲站在鏡子前歪著頭，喉嚨下方有一個黃色小圓點，鏡子裡映出同樣的點。第二格：喜鵲抬起一隻腳去抓自己喉嚨下的點。標示指到鏡子、彩色記號、抬起的腳爪、喜鵲。
 - prompt: Naturalist-notebook ink and light watercolor sketch, two-panel sketch of a black and white magpie before a small standing mirror, first tilting its head with a yellow dot on its throat reflected, then lifting one foot to scratch at the dot, no people, no text in image
@@ -2354,7 +2354,7 @@
 
 ### ⬜ `q3-fifth-smell`　機場裡的米格魯
 
-- 故事：〈幼龍聞箱子〉
+- 故事：〈小龍聞箱子〉
 - 標示：1. 米格魯、2. 坐下就是找到了、3. 行李箱、4. 藏著的水果
 - 畫面：機場地板上排著四個行李箱，一隻米格魯端端正正坐在第三個旁邊，鼻子對著箱子。那個箱子畫成半透明，看得到裡面衣服中間藏著一顆芒果。標示指到狗、坐姿、箱子、芒果。狗背心上不寫字。
 - prompt: Naturalist-notebook ink and light watercolor sketch, a beagle sitting politely beside the third of four suitcases on a floor, nose toward it, that suitcase drawn semi-transparent to reveal a mango hidden among folded clothes, dog wearing a plain vest, no people, no text in image

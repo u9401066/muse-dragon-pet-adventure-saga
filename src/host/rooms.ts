@@ -1,5 +1,5 @@
 /**
- * 房間接線（M-4）：各房開啟時 dragonIn(save, 房間)，here 才顯示幼龍與 line，
+ * 房間接線（M-4）：各房開啟時 dragonIn(save, 房間)，here 才顯示小龍與 line，
  * 不透露去向；點到牠送 {type:'found', room}，獎勵由 settleBatch 決定。
  * 龍巢互動同樣走 sendSave 送 feed/pet/play/train/sleep/wake。
  */

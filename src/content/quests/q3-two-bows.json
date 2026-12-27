@@ -180,7 +180,7 @@
     },
     "a13": {
       "type": "narration",
-      "text": "幼龍不相信，繞著木箱找船的屁股，卻忘了自己也有尾巴。啪！尾巴掃到一條還沒磨、只是先湊在一起的小船，小船飛出去，散成六塊。幼龍趕快坐下，用屁股把尾巴壓住。",
+      "text": "小龍不相信，繞著木箱找船的屁股，卻忘了自己也有尾巴。啪！尾巴掃到一條還沒磨、只是先湊在一起的小船，小船飛出去，散成六塊。小龍趕快坐下，用屁股把尾巴壓住。",
       "en": "The dragon walks around the box. Its tail hits a boat. Oh no! Now it is in six pieces.",
       "listen": "six",
       "next": "a14"
@@ -202,7 +202,7 @@
     },
     "b01": {
       "type": "narration",
-      "text": "希爾薇按住木塊，幼龍壓住圖紙的角，你拿著埃文的尺。第一塊是船底，圖紙上寫：「長十四公分五毫米。」你把木塊的一頭對準尺上的零，看另一頭，是十四公分八毫米。",
+      "text": "希爾薇按住木塊，小龍壓住圖紙的角，你拿著埃文的尺。第一塊是船底，圖紙上寫：「長十四公分五毫米。」你把木塊的一頭對準尺上的零，看另一頭，是十四公分八毫米。",
       "en": "Sylvie holds the wood. The dragon holds the paper. You have the ruler. Let us start!",
       "listen": "paper",
       "next": "b02"
@@ -293,7 +293,7 @@
     },
     "b07": {
       "type": "narration",
-      "text": "你們把剩下的也量完。座位板，圖紙要三公分九毫米，木塊是四公分二毫米。兩片船身，圖紙要十六公分，木塊是十六公分三毫米。幼龍扳著爪子算，算完舉起三根爪子給你看。",
+      "text": "你們把剩下的也量完。座位板，圖紙要三公分九毫米，木塊是四公分二毫米。兩片船身，圖紙要十六公分，木塊是十六公分三毫米。小龍扳著爪子算，算完舉起三根爪子給你看。",
       "en": "You measure all the pieces. Three, three, and three. The dragon shows you its hand.",
       "next": "b08"
     },
@@ -408,7 +408,7 @@
     },
     "b12": {
       "type": "narration",
-      "text": "原來多出來的三毫米，要用手慢慢磨掉。埃文教你們怎麼磨：把粗魚皮包在小木塊上，沙，沙，沙。你磨船底，希爾薇磨船身，幼龍負責吹掉木屑，每吹一次就打一個噴嚏。",
+      "text": "原來多出來的三毫米，要用手慢慢磨掉。埃文教你們怎麼磨：把粗魚皮包在小木塊上，沙，沙，沙。你磨船底，希爾薇磨船身，小龍負責吹掉木屑，每吹一次就打一個噴嚏。",
       "en": "Now we all work together. You rub the wood. Sylvie rubs the wood. The dragon blows. Achoo!",
       "listen": "work",
       "next": "b13"
@@ -448,13 +448,13 @@
     },
     "c03": {
       "type": "narration",
-      "text": "喀！小船拼好了，一條縫也找不到。埃文拿出一個小木人，放在船的座位上，又端來一盆水，把船放進去，輕輕一推。小船從你這邊，漂到幼龍那邊。",
+      "text": "喀！小船拼好了，一條縫也找不到。埃文拿出一個小木人，放在船的座位上，又端來一盆水，把船放進去，輕輕一推。小船從你這邊，漂到小龍那邊。",
       "en": "Click! The boat is ready. Evan puts a little wood man on the seat. The boat goes to the dragon.",
       "next": "c04"
     },
     "c04": {
       "type": "narration",
-      "text": "幼龍用鼻子把船頂回來。因為兩頭都是船頭，船不必轉身，小木人也不必轉身。船漂出去的時候，他的臉對著你；船漂回來，他的臉還是對著你。",
+      "text": "小龍用鼻子把船頂回來。因為兩頭都是船頭，船不必轉身，小木人也不必轉身。船漂出去的時候，他的臉對著你；船漂回來，他的臉還是對著你。",
       "en": "The wood man looks at you. The boat comes back. It does not turn. He still looks at you.",
       "listen": "turn",
       "next": "c05"
@@ -537,7 +537,7 @@
     },
     "c16": {
       "type": "narration",
-      "text": "幾天後，埃文又要坐船去買木頭。這一次，你、希爾薇、幼龍和雙胞胎，全站在棧橋的白線後面，用力對他揮手。埃文背對著船頭坐，臉又綠了，可是他一直笑，一直揮手。",
+      "text": "幾天後，埃文又要坐船去買木頭。這一次，你、希爾薇、小龍和雙胞胎，全站在棧橋的白線後面，用力對他揮手。埃文背對著船頭坐，臉又綠了，可是他一直笑，一直揮手。",
       "en": "Evan goes on the boat again. We all stand behind the white line. We wave and wave. He waves back.",
       "next": "c17"
     },

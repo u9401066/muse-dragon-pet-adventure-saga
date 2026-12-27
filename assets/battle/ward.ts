@@ -1,6 +1,6 @@
 import type Phaser from 'phaser';
 
-/** 濃色只留在朝向敵人的右緣。底部收尖，讓幼龍從透明的盾面透出。 */
+/** 濃色只留在朝向敵人的右緣。底部收尖，讓小龍從透明的盾面透出。 */
 const key = 'ward-fern';
 const W = 240, H = 432;
 const edge = 196, mid = 216;

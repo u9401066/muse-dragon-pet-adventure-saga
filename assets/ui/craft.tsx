@@ -103,7 +103,7 @@ export function Loading({ proverb, dragonSide, mapTile }: { proverb: string; dra
         </g>
       </g>
     </svg>
-    <strong>幼龍正在探路</strong>
+    <strong>小龍正在探路</strong>
     <span>{proverb}</span>
   </div>
 }

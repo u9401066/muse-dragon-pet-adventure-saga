@@ -182,7 +182,7 @@
     "a06": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "這一塊最糟！這是誰教出來的？叫他過來，我從怎麼拿刨子開始教！……底下還有字。小龍，燈拿近一點。",
+      "text": "這一塊最糟！這是誰教出來的？叫他過來，我從怎麼拿刨子開始教！……底下還有字。{dragon}，燈拿近一點。",
       "en": "This one is the worst of all! Who taught this person? Bring him here, and I will show him how to hold a plane. Wait, there are some words under it. Bring me the lamp.",
       "listen": "worst",
       "next": "a07"

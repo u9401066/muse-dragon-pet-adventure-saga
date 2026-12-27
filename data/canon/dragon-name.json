@@ -1,12 +1,17 @@
 {
   "id": "dragon-name",
-  "say": "龍的名字由孩子自己取，別人不會說出來。說話的名牌一律寫「幼龍」。",
-  "todo": "叫法還沒有統一：旁白在三、五年級大多寫「幼龍」，序章和四、六年級、國一寫「小龍」；別人說話時有 9 句叫「幼龍」、32 句叫「小龍」。設定集寫的是「小龍」，要主人決定",
+  "say": "龍的名字由孩子自己取。說話的名牌，和認識牠的人當面叫牠，用孩子取的名字；旁白、陌生人、名單、紙條、題目寫「小龍」。還沒取名以前都叫「小龍」。「幼龍」只當成長階段的名稱。",
   "cites": [
     ["ch-g0-last-line/b11d", "你來替牠取個名字吧"],
-    ["src/ui/content.ts", "dragon: '幼龍'"],
+    ["ch-g0-last-line/b11e", "可以先叫牠小龍"],
+    ["ch-g0-last-line/b11f", "{dragon}"],
+    ["src/ui/content.ts", "dragon: '小龍'"],
+    ["src/engine/names.ts", "DRAGON = '小龍'"],
+    ["src/engine/growth.ts", "hatchling: '幼龍'"],
     ["docs/canon-v5.md", "名字由玩家取。小說裡叫「小龍」"],
+    ["docs/canon-v5.md", "說話的名牌，和認識牠的人當面叫牠的時候，用孩子取的名字"],
+    ["docs/dragon-name.md", "認識牠的人當面叫牠"],
     ["docs/novel-style.md", "「小龍」照念"]
   ],
-  "seen": {"mark":"385901b5","day":"2026-12-27","by":"Claude","saw":"content.ts 名牌對 canon-v5；旁白和台詞的叫法數過，不統一，寫在 todo"}
+  "seen": {"mark":"4e8e451d","day":"2026-12-28","by":"Claude","saw":"b11e、b11f 對 b11d；content.ts 的 plateOf 對 names.ts 的 callOf；growth.ts 的階段名稱對 dragon-name.md；canon-v5 對 novel-style"}
 }

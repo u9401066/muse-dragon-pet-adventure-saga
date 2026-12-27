@@ -1,5 +1,5 @@
 /**
- * 幼龍需求衰減 + 行為引擎（草稿版）
+ * 小龍需求衰減 + 行為引擎（草稿版）
  *
  * 由 Python 原型 `pet-bot/pet.py` 1:1 移植（SPEC §8）：
  * 行為表八項、需求修正、80% 加權抽選 / 20% 純亂數搞怪。
@@ -42,7 +42,7 @@ export interface Behavior {
   effects: Partial<Record<NeedKey, number>>;
 }
 
-/** 行為表（原 pet.py 八項，台詞改幼龍口吻） */
+/** 行為表（原 pet.py 八項，台詞改小龍口吻） */
 export const BEHAVIORS: readonly Behavior[] = [
   { name: '覓食', weight: 10, modifier: 'hunger_low',
     lines: ['肚子咕嚕叫，繞著星莓果籃轉圈', '用鼻子拱了拱空碗，抬頭看你', '聞到城堡灶房飄來的香味，尾巴搖個不停', '盯著銅幣堆，好像在想能不能吃'],

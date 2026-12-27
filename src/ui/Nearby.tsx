@@ -16,7 +16,7 @@ import { scriptAt } from '../engine/trigger.ts';
 import type { SaveData } from '../save/types.ts';
 import { settledIn, townOf } from './aims.ts';
 import { sound } from './audio.ts';
-import { folkAt, foundAt, kingdom, quests, talesAt, zoneById, zoneNamed, zones } from './content.ts';
+import { folkAt, folkName, foundAt, kingdom, quests, talesAt, zoneById, zoneNamed, zones } from './content.ts';
 import { home } from './flow.ts';
 import { needPacks, roadPacks } from './packs.ts';
 import { markObject, roadTraces, stampOf, stations, taleAt, pageAt } from './realm.ts';
@@ -39,9 +39,9 @@ const helloFrom = (zone: Zone, npc: string, p: SaveData['progress']): string | u
 const lidded = (o: Near, zone: Zone, save: SaveData) => o.kind === 'chest' && !save.progress.opened.includes(`${zone.id}/${o.id}`);
 const nameOf = (near: Near, zone: Zone, save: SaveData) =>
   near.kind === 'gate' ? near.to === 'kingdom' && departure(zone, save.progress).locked ? '出城前還要做什麼？' : near.label
-    : near.kind === 'npc' ? `和${gentleText(near.name)}說話`
+    : near.kind === 'npc' ? `和${folkName(near.name)}說話`
     : near.kind === 'foe' ? `靠近${gentleName(near.foe ?? near.id, near.name)}`
-    : lidded(near, zone, save) ? near.buried ? '跟幼龍一起挖' : '打開箱子' : `查看${gentleText(near.name)}`;
+    : lidded(near, zone, save) ? near.buried ? '跟小龍一起挖' : '打開箱子' : `查看${gentleText(near.name)}`;
 
 function InTown({ play, near, save }: { play: Play; near: Near; save: SaveData }) {
   const { shelf: { act }, notice: { tell, cheer }, walk: { world, zone }, trip, story: { resume }, show } = play;

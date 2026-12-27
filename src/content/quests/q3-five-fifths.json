@@ -248,7 +248,7 @@
     },
     "b02": {
       "type": "choice",
-      "prompt": "派屑散成了三邊。幼龍只有一個鼻子，要先去聞哪裡？",
+      "prompt": "派屑散成了三邊。小龍只有一個鼻子，要先去聞哪裡？",
       "options": [
         {
           "text": "鹽桶後面",
@@ -298,14 +298,14 @@
     },
     "b05a": {
       "type": "narration",
-      "text": "大門的船牌底下乾乾淨淨，幼龍聞了又聞，只聞到風和鹽。派沒有從大門出去。牠轉過身，鼻子貼著牆腳往回走，走到西邊的小窗子底下，才停下來。",
+      "text": "大門的船牌底下乾乾淨淨，小龍聞了又聞，只聞到風和鹽。派沒有從大門出去。牠轉過身，鼻子貼著牆腳往回走，走到西邊的小窗子底下，才停下來。",
       "en": "There is no pie by the door. The dragon turns back. It stops under a small window.",
       "listen": "window",
       "next": "b06"
     },
     "b05b": {
       "type": "narration",
-      "text": "猜對了！幼龍的鼻子貼著牆腳，一路聞到西邊的小窗子底下，才停下來。牠抬起頭，鼻尖上黏著三粒派屑。",
+      "text": "猜對了！小龍的鼻子貼著牆腳，一路聞到西邊的小窗子底下，才停下來。牠抬起頭，鼻尖上黏著三粒派屑。",
       "en": "Yes! The dragon stops under a small window. It has crumbs on its nose.",
       "next": "b06"
     },

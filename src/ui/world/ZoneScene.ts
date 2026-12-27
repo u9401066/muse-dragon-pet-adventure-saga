@@ -67,7 +67,7 @@ import { Blank, CYCLE, face as turnFigure, footShade, Pace, Party, stature } fro
 export interface Town { zone: Zone; completed: string[]; /** 還沒走近看過的痕跡 */ fresh: string[]; /** 已經復名的對手 */ calmed: readonly string[] }
 export interface ZoneInit {
   explored?: readonly [number, number][];
-  zone: Zone; completed?: string[]; foes: Foe[]; childGrade: number; restored: boolean; calmed: string[]; /** 已打開的箱子 */ opened: string[]; /** 還沒有幼龍 */ alone: boolean; at: [number, number] | null; big: number; dpr: number; still: boolean;
+  zone: Zone; completed?: string[]; foes: Foe[]; childGrade: number; restored: boolean; calmed: string[]; /** 已打開的箱子 */ opened: string[]; /** 還沒有小龍 */ alone: boolean; at: [number, number] | null; big: number; dpr: number; still: boolean;
   /** 目前在哪個房間；從門進出時由場景自己填 */
   room?: string | null;
   /** 剛從門走出來：不再顯示地名 */
@@ -134,7 +134,7 @@ export class ZoneScene extends Phaser.Scene {
   private ready = false;
   private clues!: Clues;
   private trail: Trail | null = null;
-  /** 幼龍聞到、還埋在地下的東西 */
+  /** 小龍聞到、還埋在地下的東西 */
   private scent: { o: ZoneObject; x: number; y: number } | null = null;
   private sniff: Phaser.GameObjects.Text | null = null;
   private lamp: Phaser.GameObjects.Image | null = null;
@@ -391,7 +391,7 @@ export class ZoneScene extends Phaser.Scene {
   private underground(o: ZoneObject): boolean { return !!o.buried && !this.d.opened.includes(o.id); }
   /** 循著腳印或聲音去找；線索都在戶外 */
   follow(trail: Trail | null): void { this.trail = trail; if (this.ready) this.clues.follow(this.d.room ? null : trail); }
-  /** 幼龍聞到附近埋著東西：跑過去嗅，挖開或走遠才回來 */
+  /** 小龍聞到附近埋著東西：跑過去嗅，挖開或走遠才回來 */
   private smell(x: number, y: number): void {
     const at = (o: ZoneObject) => ({ o, x: (o.at[0] + 0.5) * TILE, y: (o.at[1] + 0.5) * TILE }), reach = TILE * 3.4 * (1 + boots.sight);
     const found = this.d.alone ? [] : this.map.objects.filter((o) => this.underground(o)).map(at).filter((s) => Math.hypot(s.x - x, s.y - y) < reach);
@@ -620,7 +620,7 @@ export class ZoneScene extends Phaser.Scene {
     this.tick = 100;
   }
 
-  /** 幼龍從這一刻起跟著走 */
+  /** 小龍從這一刻起跟著走 */
   befriend(): void {
     if (!this.d.alone) return;
     this.d.alone = false;

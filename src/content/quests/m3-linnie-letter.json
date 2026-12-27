@@ -45,7 +45,7 @@
       "object": "pella",
       "at": "g01",
       "until": "h01",
-      "objective": "幼龍聽到「米缸」就不見了。廚房裡有聲音，去看看牠在做什麼"
+      "objective": "小龍聽到「米缸」就不見了。廚房裡有聲音，去看看牠在做什麼"
     },
     {
       "object": "post",
@@ -282,7 +282,7 @@
           "next": "c13a"
         },
         {
-          "text": "幼龍也可以一起住嗎？",
+          "text": "小龍也可以一起住嗎？",
           "next": "c13b"
         },
         {
@@ -314,7 +314,7 @@
     },
     "c14": {
       "type": "narration",
-      "text": "幼龍忽然叫了你的名字，叫得比平常大聲好多。下棋的人停下來，連樓上的客人都探頭出來看。",
+      "text": "小龍忽然叫了你的名字，叫得比平常大聲好多。下棋的人停下來，連樓上的客人都探頭出來看。",
       "en": "Then the dragon calls your name. It is so loud! Everyone stops and looks at him.",
       "next": "c15"
     },
@@ -327,7 +327,7 @@
     },
     "c16": {
       "type": "narration",
-      "text": "你低頭一看，碗早就空了。幼龍把尾巴繞在你的腳上，繞了兩圈，一整個晚上都沒有放開。",
+      "text": "你低頭一看，碗早就空了。小龍把尾巴繞在你的腳上，繞了兩圈，一整個晚上都沒有放開。",
       "en": "But your bowl is empty. The dragon puts his tail around your foot. All night, he does not let go.",
       "next": "d01"
     },

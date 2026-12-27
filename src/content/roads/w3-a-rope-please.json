@@ -58,19 +58,19 @@
     },
     "x1": {
       "type": "narration",
-      "text": "對，是繩子！你跑去拿，可是繩子好大一捲，幼龍跑得比較快。「soap！他說的是肥皂！」牠把一塊肥皂放進那隻手裡，得意得尾巴翹得高高的。",
+      "text": "對，是繩子！你跑去拿，可是繩子好大一捲，小龍跑得比較快。「soap！他說的是肥皂！」牠把一塊肥皂放進那隻手裡，得意得尾巴翹得高高的。",
       "en": "You go to get the rope. But the dragon is fast. It puts soap in his hand!",
       "next": "a04"
     },
     "x2": {
       "type": "narration",
-      "text": "你把肥皂放進那隻手裡。幼龍在旁邊一直點頭：「對，soap！我也聽到他說 soap！」可是他要的其實是 rope，繩子。",
+      "text": "你把肥皂放進那隻手裡。小龍在旁邊一直點頭：「對，soap！我也聽到他說 soap！」可是他要的其實是 rope，繩子。",
       "en": "You put soap in his hand. Yes, soap! says the dragon.",
       "next": "a04"
     },
     "x3": {
       "type": "narration",
-      "text": "那隻手摸摸木槌，把它還給你，又做了一次拉長長東西的樣子。「我知道了，他說 soap！是肥皂！」幼龍搶著把一塊肥皂放上去。",
+      "text": "那隻手摸摸木槌，把它還給你，又做了一次拉長長東西的樣子。「我知道了，他說 soap！是肥皂！」小龍搶著把一塊肥皂放上去。",
       "en": "He does not want that. The dragon puts soap in his hand!",
       "next": "a04"
     },
@@ -221,7 +221,7 @@
     },
     "b03": {
       "type": "narration",
-      "text": "她把水桶放在船邊上。幼龍靠過來看，尾巴一掃，嘩！整桶水全倒進船裡。「不是我！」幼龍說。可是牠的尾巴還在滴水。",
+      "text": "她把水桶放在船邊上。小龍靠過來看，尾巴一掃，嘩！整桶水全倒進船裡。「不是我！」小龍說。可是牠的尾巴還在滴水。",
       "en": "The dragon turns around. Its tail hits the pail. Splash! The water goes into the boat.",
       "listen": "water",
       "next": "b04"
@@ -275,7 +275,7 @@
     },
     "x7": {
       "type": "narration",
-      "text": "你遞上一片木頭。沒有錯，他要的就是木頭。可是縫太細，木頭太厚，怎麼塞都塞不進去。這時候，幼龍捧著一團羊毛跑過來：「你聽錯了，是 wool，羊毛啦！」",
+      "text": "你遞上一片木頭。沒有錯，他要的就是木頭。可是縫太細，木頭太厚，怎麼塞都塞不進去。這時候，小龍捧著一團羊毛跑過來：「你聽錯了，是 wool，羊毛啦！」",
       "en": "You give him wood. That is right. But the wood is too big! The dragon has some wool.",
       "listen": "wool",
       "next": "b08"
@@ -289,7 +289,7 @@
     },
     "x9": {
       "type": "narration",
-      "text": "“Wood, please.” 他又摸了一次船板。你聽懂了，是木頭！可是縫太細，木頭太厚，塞不進去。幼龍早就捧好一團羊毛：「你聽錯了，是 wool，羊毛啦！」",
+      "text": "“Wood, please.” 他又摸了一次船板。你聽懂了，是木頭！可是縫太細，木頭太厚，塞不進去。小龍早就捧好一團羊毛：「你聽錯了，是 wool，羊毛啦！」",
       "en": "Wood, please, he says again. You give him wood. But it is too big! The dragon has some wool.",
       "listen": "wool",
       "next": "b08"
@@ -330,7 +330,7 @@
     },
     "e01": {
       "type": "narration",
-      "text": "地上到處都是木屑，要掃一掃了。安格斯對著大家說：“A rake, please.” 學徒知道他要耙子，伸手去拿。幼龍卻高興得跳起來。",
+      "text": "地上到處都是木屑，要掃一掃了。安格斯對著大家說：“A rake, please.” 學徒知道他要耙子，伸手去拿。小龍卻高興得跳起來。",
       "en": "There is wood all over the ground. A rake, please, says Angus.",
       "listen": "rake",
       "next": "e02"
@@ -346,7 +346,7 @@
     },
     "e03": {
       "type": "narration",
-      "text": "安格斯看看耙子，又看看幼龍，想了好久。然後他走進棚子，端出一個大蛋糕，請大家一起吃。",
+      "text": "安格斯看看耙子，又看看小龍，想了好久。然後他走進棚子，端出一個大蛋糕，請大家一起吃。",
       "en": "He looks at the rake. He looks at the dragon. Then he comes back with a big cake.",
       "next": "e04"
     },
@@ -363,7 +363,7 @@
       "type": "ending",
       "endingId": "cake-is-good-too",
       "title": "船修好了，大家一起吃蛋糕",
-      "entry": "船底下伸出一隻手，說：“A rope, please.” 幼龍聽成 soap，給了他一塊肥皂。他要釘子，希爾薇卻提來一桶水，被幼龍的尾巴掃翻了。可是木釘抹了肥皂，就滑進洞裡；水一倒，大家才看見船板有一條縫。修好了，他端出一個蛋糕。",
+      "entry": "船底下伸出一隻手，說：“A rope, please.” 小龍聽成 soap，給了他一塊肥皂。他要釘子，希爾薇卻提來一桶水，被小龍的尾巴掃翻了。可是木釘抹了肥皂，就滑進洞裡；水一倒，大家才看見船板有一條縫。修好了，他端出一個蛋糕。",
       "rewards": [
         {
           "kind": "coins",

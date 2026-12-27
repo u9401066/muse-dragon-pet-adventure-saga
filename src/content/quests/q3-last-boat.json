@@ -285,7 +285,7 @@
     },
     "b08": {
       "type": "narration",
-      "text": "渡船？布魯諾攤開自己的手看。他的掌心有一道橫橫的厚繭，那是長年握著長棍子才會有的，賣魚的人不會長在那裡。幼龍湊過去聞了好久，說：「你的手，聞起來有河的味道。」",
+      "text": "渡船？布魯諾攤開自己的手看。他的掌心有一道橫橫的厚繭，那是長年握著長棍子才會有的，賣魚的人不會長在那裡。小龍湊過去聞了好久，說：「你的手，聞起來有河的味道。」",
       "en": "Bruno looks at his hands. They are not a fish seller's hands. The dragon smells a river.",
       "listen": "hands",
       "next": "b09"

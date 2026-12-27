@@ -67,7 +67,7 @@ test('不先說破後面的事，也不印會被忘記的名字', () => {
     if (p.grade < 5) expect(text).not.toMatch(/灰渡|刮頁|艾薇|小蘆|誓約/);
   }
 });
-test('幼龍離隊、尾聲換了主角的時候不說話，頁面改寫那一句問題', () => {
+test('小龍離隊、尾聲換了主角的時候不說話，頁面改寫那一句問題', () => {
   expect(dragonSpeaks(read([COAL]))).toBe(true);
   expect(dragonSpeaks(read(['m7-fog-bell-silent']))).toBe(false);
   expect(dragonSpeaks(read(['m7-fog-bell-silent', 'm7-read-the-road']))).toBe(true);

@@ -98,7 +98,7 @@
 {"id":"q3-sea-on-which-side","title":"海在哪一邊","pack":"three-lamps-harbor","ending":"two-sided-sign","turns":["c07a/0"]},
 {"id":"q3-shell-queue","title":"寄居蟹等搬家","pack":"three-lamps-harbor","ending":"number-ten","turns":["b09a/0","c05a/0"]},
 {"id":"q3-slip-soup","title":"手滑湯","pack":"three-lamps-harbor","ending":"slip-self","turns":["b07a/0","b07b/1","b08/2","b13b/0","c09a/0","d05a/0","fa1/0"]},
-{"id":"q3-taste-of-fish","title":"幼龍保管魚乾","pack":"three-lamps-harbor","ending":"still-there","turns":["b08a/0","b12a/0"]},
+{"id":"q3-taste-of-fish","title":"小龍保管魚乾","pack":"three-lamps-harbor","ending":"still-there","turns":["b08a/0","b12a/0"]},
 {"id":"q3-two-bows","title":"兩頭都是船頭","pack":"three-lamps-harbor","ending":"no-stern","turns":["b03a/0","b06a/0","b10a/0"]},
 {"id":"q3-uneven-braids","title":"蒂莉的兩條辮子","pack":"three-lamps-harbor","ending":"again-tomorrow","turns":["c08a/0"]},
 {"id":"q3-wet-prints","title":"溼腳印","pack":"three-lamps-harbor","ending":"night-shift","turns":["b03a/0","c08a/0","d11a/0"]},
@@ -115,7 +115,7 @@
 {"id":"q3-first-nap","title":"漢克睡午覺","pack":"three-lamps-harbor","ending":"all-was-well","turns":["a10a/0","b06a/0","c08a/0"]}
 ]},
 {"title":"魚市大街","sub":"lamp-harbor-quay","leaves":[
-{"id":"q3-forty-baskets","title":"幼龍買了四十簍魚","pack":"lamp-harbor-quay","ending":"dana-shouted","turns":["b05a/0","c14a/0","d05a/0","e05a/0","g01/0"]}
+{"id":"q3-forty-baskets","title":"小龍買了四十簍魚","pack":"lamp-harbor-quay","ending":"dana-shouted","turns":["b05a/0","c14a/0","d05a/0","e05a/0","g01/0"]}
 ]},
 {"title":"坡上街","sub":"lamp-harbor-hill","leaves":[
 {"id":"q3-stone-says-thanks","title":"牆上的石頭會說謝謝","pack":"lamp-harbor-hill","ending":"stone-faces-out","turns":["b05a/0","b17a/0","c06a/0","d06a/0","f01/0"]}
@@ -162,7 +162,7 @@
 {"id":"q3-thirty-six-squares","title":"補好一條藍裙子","pack":"east-post","ending":"sounds-like-you","turns":["c04b/0","c06b/0","d07b/0","d12a/0","d19a/0","z01"]},
 {"id":"q3-early-roll-call","title":"戰旗的早點名","pack":"east-post","ending":"three-in-one","turns":["b04a/0","e01/0"]},
 {"id":"q3-east-on-top","title":"東邊在上面的地圖","pack":"east-post","ending":"sun-on-top","turns":["b03a/0","c07a/0","z01"]},
-{"id":"q3-fifth-smell","title":"幼龍聞箱子","pack":"east-post","ending":"blank-label","turns":["b10a/0"]},
+{"id":"q3-fifth-smell","title":"小龍聞箱子","pack":"east-post","ending":"blank-label","turns":["b10a/0"]},
 {"id":"q3-forge-stays","title":"搬不走的爐子","pack":"east-post","ending":"took-handle","turns":["c01/0","z01"]},
 {"id":"q3-honest-needle","title":"總是指錯的針","pack":"east-post","ending":"sword-on-wall","turns":["b03b/0","e01/0","z01"]},
 {"id":"q3-one-fat-letter","title":"八封信黏在一起","pack":"east-post","ending":"before-dawn","turns":["a11b/0","b05b/0"]},
@@ -489,7 +489,7 @@
 {"title":"封印書庫","sub":"sealed-library","leaves":[
 {"id":"q5-returned-poem","title":"被退回的詩","pack":"sealed-library","ending":"both-sides","turns":["f01/0"]},
 {"id":"q5-cloth-edge","title":"布邊上的字","pack":"sealed-library","ending":"read-it-again","turns":["c05a/0"]},
-{"id":"q5-dragon-card","title":"幼龍的借書證","pack":"sealed-library","ending":"honest-form","turns":["x01/0","x02/1","b02/2","f01/0","end-a"]},
+{"id":"q5-dragon-card","title":"小龍的借書證","pack":"sealed-library","ending":"honest-form","turns":["x01/0","x02/1","b02/2","f01/0","end-a"]},
 {"id":"q5-dragon-writes","title":"龍寫的第一個字","pack":"sealed-library","ending":"kept-close","turns":["f01/0"]},
 {"id":"q5-forty-one-keys","title":"四十一把鑰匙","pack":"sealed-library","ending":"door-names","turns":["f01/0","end-a"]},
 {"id":"q5-missing-dot","title":"墨方少了一個點","pack":"sealed-library","ending":"loud-and-wrong","turns":["c04a/0","c04b/2","c05/1","f01/0"]},
@@ -519,7 +519,7 @@
 {"id":"q5-one-knot","title":"半夜誰划船","pack":"turnback-reef","ending":"one-each","turns":["e03/0","f01/0"]},
 {"id":"q5-one-small-dot","title":"停石的由來","pack":"turnback-reef","ending":"two-sides-of-a-sign","turns":["b05a/0","b05b/2","b06/1"]},
 {"id":"q5-upside-down-boat","title":"每年漂來的小木桶","pack":"turnback-reef","ending":"named-cant-wait","turns":["a09/0","d06/0","f01/0"]},
-{"id":"q5-water-looks-back","title":"幼龍怕水","pack":"turnback-reef","ending":"carried-out","turns":["a02","d01/0","f13","end-a"]},
+{"id":"q5-water-looks-back","title":"小龍怕水","pack":"turnback-reef","ending":"carried-out","turns":["a02","d01/0","f13","end-a"]},
 {"id":"q5-you-are-late","title":"黑鳥說你遲到了","pack":"turnback-reef","ending":"answered-softly","turns":["e01/0"]},
 {"id":"q5-two-logbooks","title":"船長的兩本簿子","pack":"turnback-reef","ending":"beside-the-lamp-book","turns":["a10a/0","t02/0","f01/0"]},
 {"id":"q5-tie-your-shoe","title":"船首像學新歌","pack":"turnback-reef","ending":"home-again","turns":["b08a/0","b08b/2","b09/1"]}

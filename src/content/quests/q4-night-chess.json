@@ -36,7 +36,7 @@
     "a08": {"type": "narration", "text": "你把黑馬拿起來看。它的頭上和脖子上，沾著一層白白的粉，馬的兩隻耳朵中間最多，剛好是手指頭會捏的地方。別的棋子都是乾乾淨淨的。走這一步的人，手上有白粉。", "next": "a09"},
     "a09": {"type": "narration", "text": "伙房裡白白的東西有三種。麵粉，在麥袋旁邊的盆子裡。鹽，在醃蘿蔔的缸子旁邊。還有粉筆灰，牆上有一塊記豆子的板子，底下掉了一層。達克聽見你問，馬上伸出手指要去沾。大嬸用湯勺把他的手擋了回去，叫他站遠一點。", "next": "a10"},
     "a10": {"type": "choice", "prompt": "三種粉看起來都白白的。要怎麼知道馬頭上的是哪一種？", "options": [{"text": "舔一下就知道了", "next": "a11x"}, {"text": "把它放大，看清楚樣子", "next": "a11"}, {"text": "加水攪一攪，看誰先不見", "next": "a11y"}]},
-    "a11x": {"type": "line", "speaker": "cook", "text": "不可以！不知道是什麼的東西，誰都不准放進嘴巴！小龍，舌頭收回去！", "en": "No! Never put strange things in your mouth! Dragon, put your tongue back!", "next": "a12"},
+    "a11x": {"type": "line", "speaker": "cook", "text": "不可以！不知道是什麼的東西，誰都不准放進嘴巴！{dragon}，舌頭收回去！", "en": "No! Never put strange things in your mouth! Dragon, put your tongue back!", "next": "a12"},
     "a11y": {"type": "narration", "text": "藍帽子說不行，馬頭上只有這麼一點點，加了水，就什麼都沒有了，要是猜錯，連再看一次都不行。最好是不要動到它，只用眼睛看。可是那些粉那麼細，把眼睛貼上去，也只看到一片白。", "next": "a12"},
     "a11": {"type": "narration", "text": "不碰它，也不弄溼它，只用眼睛看，看完了粉還在馬頭上，明天要再看一次也可以。可是那些粉那麼細，你把眼睛貼上去，也只看到一片白。要有一個東西，可以讓小小的變大。", "next": "a12"},
     "a12": {"type": "line", "speaker": "sylvie", "text": "我小的時候，沒有放大鏡。老師教過我一個辦法，只要一片玻璃，和一滴水。", "en": "I had no lens when I was little. My teacher showed me a way. You need some glass and a drop of water.", "listen": "drop", "next": "b01"},

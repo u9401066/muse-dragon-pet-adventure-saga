@@ -180,7 +180,7 @@
     },
     "x1": {
       "type": "narration",
-      "text": "“It is loud! No, now it is quiet!” 一陣風吹過來，鐘聲就變小了，露比也說不準。幼龍把爪子按在紙上，要你看那一行：不要靠大聲小聲猜。",
+      "text": "“It is loud! No, now it is quiet!” 一陣風吹過來，鐘聲就變小了，露比也說不準。小龍把爪子按在紙上，要你看那一行：不要靠大聲小聲猜。",
       "en": "\"It is loud!\" said Ruby. \"No, now it is quiet!\" The wind was playing with the sound.",
       "listen": "wind",
       "next": "c01"
@@ -227,7 +227,7 @@
     },
     "x3": {
       "type": "narration",
-      "text": "「可是她數了兩次。」幼龍說，「數到十以前，她已經先數完一次二十了。」",
+      "text": "「可是她數了兩次。」小龍說，「數到十以前，她已經先數完一次二十了。」",
       "en": "\"But she counted two times,\" said the little dragon. \"There was a twenty before the ten.\"",
       "listen": "before",
       "next": "c02"
@@ -288,7 +288,7 @@
     },
     "x6": {
       "type": "narration",
-      "text": "“Turn left?” 露比照著念，“But the bell is on my left!” 幼龍倒抽一口氣。鐘在左邊，再往左轉，船就會撞上塔底下的石頭。",
+      "text": "“Turn left?” 露比照著念，“But the bell is on my left!” 小龍倒抽一口氣。鐘在左邊，再往左轉，船就會撞上塔底下的石頭。",
       "en": "\"Turn left?\" said Ruby. \"But the bell is on my left!\" There were rocks under the tower.",
       "listen": "rocks",
       "next": "c03"
@@ -442,7 +442,7 @@
       "type": "ending",
       "endingId": "what-comes-next",
       "title": "露比和爺爺平安靠岸了",
-      "entry": "霧裡傳來小女孩露比的聲音，小小的，幼龍說船一定還很遠。她只會數到二十，數完又從頭數到十，鐘才再響。加起來是三十，那就是我們頭頂上這座塔的鐘，船很近了。我們喊一句，她念一句，船掉了頭，躲開了礁石。上岸以後，她一路數到九十九。",
+      "entry": "霧裡傳來小女孩露比的聲音，小小的，小龍說船一定還很遠。她只會數到二十，數完又從頭數到十，鐘才再響。加起來是三十，那就是我們頭頂上這座塔的鐘，船很近了。我們喊一句，她念一句，船掉了頭，躲開了礁石。上岸以後，她一路數到九十九。",
       "rewards": [
         {
           "kind": "coins",

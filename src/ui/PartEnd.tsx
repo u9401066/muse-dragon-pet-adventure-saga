@@ -5,15 +5,16 @@ import { type Part, evidenceOf, stateOf } from '../engine/quest.ts';
 import { STAGE_NAME } from '../engine/growth.ts';
 import type { SaveData } from '../save/types.ts';
 import { quests, readings, scripts, towns } from './content.ts';
+import { callOf } from '../engine/names.ts';
 import { VOLUME } from './saga.ts';
 
 const PAGE: Record<Part['id'], { title: string; text: string[]; meanwhile: string; onward: string }> = {
   one: { title: '第一部完', meanwhile: '還可以做的事', onward: '冬天過去，雪融化了，山路也通了。下一站是', text: [
     '希爾薇把你們走過的地方寫滿了一整本。她把書交給你，說：「從頭翻翻看，好多事情都是你先發現的。」',
-    '你翻到最後，幼龍已經靠在書上睡著了。'] },
+    '你翻到最後，小龍已經靠在書上睡著了。'] },
   two: { title: '第二部完', meanwhile: '還可以做的事', onward: '雨季過去，往高原和海邊的路也開了。下一站是', text: [
     '雨停了，希爾薇把第二本書攤在窗邊晾乾。「比冬天那本還厚，」她說，「你寫的字也變多了。」',
-    '最後一頁只寫了一半。幼龍一直朝東邊看，牠也想知道後面的事。'] },
+    '最後一頁只寫了一半。小龍一直朝東邊看，牠也想知道後面的事。'] },
   three: { title: '第三部完', meanwhile: '還可以做的事', onward: '後面的故事寫好以前，還可以去', text: [
     '夏天的最後一個晚上，希爾薇把三本書從頭讀給你聽。讀到幾個地方，她都停了下來。',
     '「這裡、這裡，還有這裡，」她說，「少掉的都是同一個地方的名字。我們還沒有找到它。」'] },
@@ -35,7 +36,7 @@ export function PartEnd({ part, next, sequel, save, onClose }: { part: Part; /**
     ['答應過、也做到的事', `${done(false)} 件`],
     ['仔細讀過的文字', `${evidenceOf(scripts, p).length + readings.filter((r) => finished(r, p)).length} 篇`],
     ['想起自己名字的失名者', `${p.restored.length} 位`],
-    [dragon.name, STAGE_NAME[dragon.stage]],
+    [callOf(dragon.name), STAGE_NAME[dragon.stage]],
   ];
   return (
     <section className="sheet part">

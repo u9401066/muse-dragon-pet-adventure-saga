@@ -540,7 +540,7 @@
     "d03": {
       "type": "line",
       "speaker": "market-girl",
-      "text": "大家都在等，好無聊喔。這裡有十顆栗子，我烤焦了三顆。小龍，你眼睛閉起來抓一顆，猜猜看是不是焦的？",
+      "text": "大家都在等，好無聊喔。這裡有十顆栗子，我烤焦了三顆。{dragon}，你眼睛閉起來抓一顆，猜猜看是不是焦的？",
       "en": "Waiting is so boring. Here are ten chestnuts, and I burned three of them. Close your eyes, dragon, and take one. Will it be a burned one?",
       "listen": "burned",
       "next": "d04"

@@ -52,7 +52,7 @@ export const side = new Set([
   'q5-second-bend--c05', // 人群中有長著人臉的老樹
   'q5-sorry-donkey--c03', // 有角的帶翅石獸從石堆後面探頭
   'q5-sorry-donkey--t01', // 石像鬼守在路邊
-  'q5-tome-goes-out--a06', // 書本張嘴露出整排牙齒，嚇到幼龍
+  'q5-tome-goes-out--a06', // 書本張嘴露出整排牙齒，嚇到小龍
   'q5-two-hinge-recipes--a06', // 有角的石像鬼從門縫探頭，嚇到屋內的人
   'q5-upside-down-guests--t01', // 暗處的木板縫裡露出兩隻眼睛
   'q5-upside-down-guests--t02', // 暗洞裡倒掛著一排蝙蝠

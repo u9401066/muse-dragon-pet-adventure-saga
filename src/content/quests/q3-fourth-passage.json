@@ -87,7 +87,7 @@
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "你們走在旅店南邊的大路上，聽見坡上有人在吹笛子。聲音一下高，一下低，很好聽，幼龍的尾巴也跟著搖。忽然，有一個音又尖又歪，聽起來就像貓被踩到了尾巴。",
+      "text": "你們走在旅店南邊的大路上，聽見坡上有人在吹笛子。聲音一下高，一下低，很好聽，小龍的尾巴也跟著搖。忽然，有一個音又尖又歪，聽起來就像貓被踩到了尾巴。",
       "en": "You hear a song. It goes up and down. Then one note is bad. It sounds like a cat! Did someone step on its tail?",
       "listen": "song",
       "next": "a02"
@@ -306,7 +306,7 @@
     },
     "c01": {
       "type": "narration",
-      "text": "太陽快下山了，風變涼了。希爾薇坐到傑洛的右手邊，想把最底下的那個孔看清楚一點。傑洛拿好笛子，從第三段開始吹。你和幼龍坐在草地上聽。",
+      "text": "太陽快下山了，風變涼了。希爾薇坐到傑洛的右手邊，想把最底下的那個孔看清楚一點。傑洛拿好笛子，從第三段開始吹。你和小龍坐在草地上聽。",
       "en": "The sun is low. Sylvie sits by Jarro. He plays part three.",
       "listen": "sits",
       "next": "c02"
@@ -320,7 +320,7 @@
     },
     "c03": {
       "type": "narration",
-      "text": "這一次，聲音沒有變尖！它低低的，穩穩的，一個音接著一個音吹下去。傑洛高興得想大叫，可是嘴巴要吹笛子，不能叫。你趕快摀住幼龍的嘴巴，怕牠先叫出來。",
+      "text": "這一次，聲音沒有變尖！它低低的，穩穩的，一個音接著一個音吹下去。傑洛高興得想大叫，可是嘴巴要吹笛子，不能叫。你趕快摀住小龍的嘴巴，怕牠先叫出來。",
       "en": "The note is not high now. It is low. It is right! No one says a word.",
       "listen": "low",
       "next": "c04"
@@ -432,7 +432,7 @@
     },
     "c16": {
       "type": "narration",
-      "text": "天黑了，你們走回旅店，希爾薇走在最後面，手一直藏在披風裡。坡上起風了，風吹過籃子，明明沒有人在吹，笛子卻全都發出同一個低低的聲音。幼龍趕快說：「這次也不是我喔！」",
+      "text": "天黑了，你們走回旅店，希爾薇走在最後面，手一直藏在披風裡。坡上起風了，風吹過籃子，明明沒有人在吹，笛子卻全都發出同一個低低的聲音。小龍趕快說：「這次也不是我喔！」",
       "en": "It is dark. The wind blows. No one plays. But all the flutes sing one low note.",
       "listen": "wind",
       "next": "z01"

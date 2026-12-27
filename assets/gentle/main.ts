@@ -24,7 +24,7 @@ export const main = new Set([
   'm3-line-46--e04', // 帳箱突然彈起，把人嚇得跳了起來
   'm3-singing-road--t02', // 高大的樹人伸出枝爪，鳥群驚飛
   'm3-walking-griffin--t02', // 白床單下伸出利爪，朝木桶追去
-  'm4-three-sacks--t01', // 暴風雪中幼龍半身遭雪掩埋
+  'm4-three-sacks--t01', // 暴風雪中小龍半身遭雪掩埋
   'm5-airing-day--c10', // 夜裡門前蹲著長角的石像鬼
   'm5-count-together--c08', // 石像鬼近景，井口竄出白氣
   'm5-looks-full--a20', // 黑洞裡的空盔甲舉起雙手
@@ -38,7 +38,7 @@ export const main = new Set([
   'w3-house-to-let--b08', // 寄居蟹的螯與步足特寫
   'w3-left-by-the-ice--b10', // 山椒魚從黑暗石縫探頭，輪廓近似蛇
   'w3-sir-log--p01', // 鳥喙拉出蚯蚓的近景
-  'w5-letters-in-the-grass--b02', // 幼龍鼻尖上停著發光的甲蟲
+  'w5-letters-in-the-grass--b02', // 小龍鼻尖上停著發光的甲蟲
   'w5-letters-in-the-grass--b10', // 暗夜山坡上一排靜止的黑色人影
   'w5-the-box-that-smells--a06', // 葉面上近距離可見肥大的毛蟲
   'w5-tracks-going-in--d03', // 小獸口中叼著捕來的老鼠

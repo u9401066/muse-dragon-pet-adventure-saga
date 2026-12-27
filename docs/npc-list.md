@@ -30,7 +30,7 @@
 | 代號 | 人物 | 依據 |
 |---|---|---|
 | `sylvie` | 希爾薇，1.60 公尺，銀甲、緋紅披風、髮上舊紅緞帶 | `assets/ref/sylvie-dragon-scale.webp` 與現有立繪 |
-| `dragon` | 幼龍，肩高 0.70 公尺，銀白鱗、緋紅小披風 | 同上 |
+| `dragon` | 小龍，肩高 0.70 公尺，銀白鱗、緋紅小披風 | 同上 |
 | `player` | 玩家，約 1.35 公尺；旅人斗篷、抱著書。**只畫背影與手**，不露臉、不分性別 | 需要一張背面設定圖 `npc-player.webp`，與 `bart` 同批交 |
 
 ## 3. 第一批：石磨鎮、無聲穀窖與城裡（12 人）
@@ -1576,7 +1576,7 @@
 - 臉與髮：短短的深褐頭髮梳得很整齊，眼睛下面有黑眼圈，常常點頭
 - 衣著：深藍長外套，釦子扣到最上面一顆；做事的時候脫下來摺好，捲起白襯衫的袖子
 - 隨身物：一本數木頭的本子；一枝綁著線的鉛筆
-- 姿態與脾氣：對每個人都鞠躬，連幼龍也不漏；看見破船，臉色會變白，先問人平不平安
+- 姿態與脾氣：對每個人都鞠躬，連小龍也不漏；看見破船，臉色會變白，先問人平不平安
 - 關係：替瑪芮做事，很敬重她；不知道木頭要拿去做什麼
 - 立繪：neutral、smile、gentle、sad（沒畫以前暫用 `clerk`）
 - 地圖：碼頭，暫用 `clerk`
@@ -2477,7 +2477,7 @@
 - 外觀：`a gentle thin 26-year-old medieval scribe, neat dark brown hair, faint shadows under his eyes, clean grey-blue robe, rolled trouser legs, barefoot, hugging a pair of brown ankle boots to his chest with the soles outward, storybook style`
 
 ### 珀西 `percy`
-書庫管借書的人，三十四歲，男，1.73 公尺。〈幼龍的借書證〉的櫃臺人員。
+書庫管借書的人，三十四歲，男，1.73 公尺。〈小龍的借書證〉的櫃臺人員。
 - 臉與髮：尖下巴，紅棕色頭髮貼得很平，耳朵有點招風。
 - 衣著：芥末黃短袍，深色背心，袖口夾三枝筆。
 - 隨身物：借書表格、印泥、一把量紙的尺、一本厚規則。
@@ -2997,7 +2997,7 @@
 - 臉與髮：長臉，細長的鼻子，黑髮中分，梳得服服貼貼，兩道彎彎的眉毛
 - 衣著：剪裁很好的黑外套，酒紅領巾打得整齊，褲管捲到膝蓋，光腳，腳背上都是沙
 - 隨身物：一把小木尺、幾塊手掌大的木牌；結局時一塊比人還高的大木板
-- 姿態與脾氣：對誰都像對貴客，連幼龍的房子也認真登記；一緊張，領巾就歪
+- 姿態與脾氣：對誰都像對貴客，連小龍的房子也認真登記；一緊張，領巾就歪
 - 立繪：neutral、surprised、smile
 - 外觀：`a very tall thin overly formal medieval house agent on a beach, man of forty, long face with a slender nose, neatly combed center-parted black hair, arched eyebrows, well-cut black coat, tidy wine-red neckcloth, trousers rolled to the knees, bare sandy feet, little wooden ruler in hand, a few palm-sized blank wooden signs under one arm`
 
@@ -7285,7 +7285,7 @@
 - 衣著：深藍厚裙，袖子捲到手肘，皮圍裙
 - 隨身物：一本溼溼的簿子，夾在圍裙上的炭筆
 - 姿態與脾氣：嗓門大，手掌常常放在耳朵後面聽
-- 關係：跟黛娜在〈幼龍買了四十簍魚〉
+- 關係：跟黛娜在〈小龍買了四十簍魚〉
 - 立繪：neutral、gentle、surprised
 - 地圖：要（站在魚市前面，0.85 公尺寬以內）
 - 外觀：`a sturdy medieval fish-market auctioneer woman of fifty-five, round ruddy face, grey-brown hair pinned up, dark blue thick wool dress with rolled sleeves, leather apron, damp ledger under one arm, one hand cupped behind her ear`
@@ -7402,7 +7402,7 @@
 - 衣著：白色圍裙，藍白條紋的厚上衣
 - 隨身物：一支大木湯匙
 - 姿態與脾氣：愛揮手，買東西以前先聞一聞
-- 關係：在〈幼龍買了四十簍魚〉裡買走十二簍小魚
+- 關係：在〈小龍買了四十簍魚〉裡買走十二簍小魚
 - 立繪：neutral、smile
 - 地圖：不用，只有說話時的立繪
 - 外觀：`a cheerful medieval ship cook of about fifty, broad face, upturned moustache, white cloth tied round his head, blue and white striped wool shirt, white apron, big wooden spoon, storybook style`
@@ -7415,7 +7415,7 @@
 - 衣著：土黃色短上衣，袖子捲得很高，沾滿麵粉的圍裙
 - 隨身物：一支木鏟
 - 姿態與脾氣：說話快，先算錢再笑
-- 關係：在〈幼龍買了四十簍魚〉裡買走最後十簍，做小魚餅
+- 關係：在〈小龍買了四十簍魚〉裡買走最後十簍，做小魚餅
 - 立繪：neutral、smile
 - 地圖：不用，只有說話時的立繪
 - 外觀：`a round-faced medieval pancake seller of about forty, flour on his chin, short black hair, ochre tunic with high rolled sleeves, floury apron, wooden spatula, storybook style`

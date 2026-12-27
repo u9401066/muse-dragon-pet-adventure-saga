@@ -32,7 +32,7 @@ export const SUBJECTS: readonly Subject[] = [
   'integrated',
 ] as const;
 
-/** 城堡九房（幼龍漫遊範圍，龍巢為家） */
+/** 城堡九房（小龍漫遊範圍，龍巢為家） */
 export type RoomSlug =
   | 'zong-he-kong-jian' // 綜合空間
   | 'cheng-bao-shu-fang' // 城堡書房
@@ -84,7 +84,7 @@ export type SeaStep = (typeof SEA_STEPS)[number];
 /** 作答時間：標準、加長、不限時（家長可調） */
 export type TimeMode = 'standard' | 'relaxed' | 'off';
 
-/** 裝備欄位：前九格給希爾薇，後三格給幼龍 */
+/** 裝備欄位：前九格給希爾薇，後三格給小龍 */
 export const SLOTS = ['weapon', 'shield', 'helm', 'armor', 'gloves', 'boots', 'belt', 'charm', 'ring', 'cape', 'bell', 'crest'] as const;
 export type Slot = (typeof SLOTS)[number];
 export const DRAGON_SLOTS: readonly Slot[] = ['cape', 'bell', 'crest'];

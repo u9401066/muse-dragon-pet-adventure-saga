@@ -490,7 +490,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       dragon.lastAction = action.line;
       break;
     case 'work': {
-      // 工作只讓希爾薇變強，不給幼龍經驗（SPEC §2.6）
+      // 工作只讓希爾薇變強，不給小龍經驗（SPEC §2.6）
       if (action.events.some((e) => !(e in WORK_XP))) return refuse('unknown');
       const { gained } = workXpGain(action.events, save.daily.workXp);
       save.daily.workXp += gained;

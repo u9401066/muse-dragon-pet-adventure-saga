@@ -120,7 +120,7 @@ test('孩子和大人不共用名字：臉、立牌和身高都照名字找，�
   expect(cast.filter((o) => child(o.looks) && (adults.has(o.name) || grownup(o.name))).map((o) => `${o.name}（${o.id}）`)).toEqual([]);
 });
 
-test('升級橫幅與旅伴頁用得到幼龍和希爾薇的臉', () => {
+test('升級橫幅與旅伴頁用得到小龍和希爾薇的臉', () => {
   for (const [who, expr] of [['dragon', 'excited'], ['sylvie', 'neutral'], ['sylvie', 'gentle']] as const) expect(portraitOf(who, expr)).toContain(who);
 });
 

@@ -18,7 +18,7 @@ test('五境各十座地標具有預期的透明畫布，未借用通用圖', as
   expect(files.size).toBe(50);
 });
 
-test('換裝後武器、盾、胸針和幼龍頸飾各姿勢的掛點都在戰鬥原畫上', () => {
+test('換裝後武器、盾、胸針和小龍頸飾各姿勢的掛點都在戰鬥原畫上', () => {
   const human = ['sylvie', 'road-3', 'road-3-helm', 'road-3-coat'].flatMap(body => suitPoses.map(p => body + '-' + p));
   const pet = ['dragon', 'juvenile'].flatMap(body => ['idle', 'breath', 'hurt'].map(p => body + '-' + p));
   for (const slot of ['weapon', 'shield', 'charm', 'cape', 'bell']) {

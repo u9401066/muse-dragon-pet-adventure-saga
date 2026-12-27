@@ -9,7 +9,7 @@ type Point = readonly [number, number];
 /** 地形影響足跡累積速度。未列的地形不遇敵。 */
 const routes = {
   '=': { weight: 1, scene: 'open-road', lead: '石板路上，忽然多了一道影子。' },
-  '.': { weight: 1.1, scene: 'open-road', lead: '草叢窸窣作響，幼龍停下了腳步。' },
+  '.': { weight: 1.1, scene: 'open-road', lead: '草叢窸窣作響，小龍停下了腳步。' },
   t: { weight: 1.2, scene: 'whisperwood', lead: '樹梢沒有風，葉子卻在低聲說話。' },
   b: { weight: 1.05, scene: 'turnback-reef', lead: '浪花拍上船舷，水面浮起一道影子。' },
 } as const;

@@ -5,6 +5,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode }
 import type { Zone } from '../content/schema.ts';
 import { landmarks, spotOn, trace, SIGHT, type Landmark } from '../engine/chart.ts';
 import { groundAt, tileAt, TILE, type Ground } from '../engine/map.ts';
+import { folkName } from './content.ts';
 import { boots, on } from './world/link.ts';
 import type { Pin } from './world/ZoneScene.ts';
 
@@ -150,7 +151,7 @@ export function TownMap({ head, zone, points, pins, here, onGo }: { /** 面板�
           {pick && <i className="ring" style={place([pick.c, pick.r])} />}
         </div>
       </div>
-      {pick ? <div className="picked"><p><b>{pick.name}</b></p><button type="button" className="go" onClick={() => onGo(pick.id)}>走過去</button></div>
+      {pick ? <div className="picked"><p><b>{folkName(pick.name)}</b></p><button type="button" className="go" onClick={() => onGo(pick.id)}>走過去</button></div>
         : <p className="soft">{marks.length ? '點一個人或一棟房子，就帶你走過去。' : '走到哪裡，地圖就畫到哪裡。'}</p>}
     </section>
   );

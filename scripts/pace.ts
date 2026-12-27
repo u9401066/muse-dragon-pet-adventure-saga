@@ -338,7 +338,7 @@ export function walkBook(play: Play, kid: Kid, stops: readonly Stop[], tweak: Tw
   // ── 養成 ──
   const learn = () => {
     for (const who of ['sylvie', 'dragon'] as Who[]) for (let more = true; more;) {
-      // 幼龍先學練得最深的那一種氣息；希爾薇照劍、盾、路輪流往下學
+      // 小龍先學練得最深的那一種氣息；希爾薇照劍、盾、路輪流往下學
       const branches = who === 'sylvie' ? TREE[who] : [...TREE[who]].sort((a, b) => (save.dragon.essence[b.id as Breath] ?? 0) - (save.dragon.essence[a.id as Breath] ?? 0));
       const next = branches.flatMap((b) => b.skills.map((s, i) => ({ s, i }))).filter(({ s }) => skillGate(save, who, s.id) === 'ready').sort((a, b) => a.i - b.i)[0];
       more = !!next && !act_({ type: 'learn', who, skill: next.s.id }).refused;

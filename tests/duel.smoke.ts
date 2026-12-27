@@ -127,7 +127,7 @@ test('希爾薇與龍的待機圖、特效和替代圖共用身高基準', () =>
   }
 });
 
-test('smoke：護盾隨戰場縮放，命中點在幼龍前方，盾尖不伸入題目', () => {
+test('smoke：護盾隨戰場縮放，命中點在小龍前方，盾尖不伸入題目', () => {
   const { foes } = foeFileSchema.parse(json('src/content/foes.json'));
   for (const { id, height, lift } of foes) {
     const fit = foeMeasure(id, height, 1024, 1024);

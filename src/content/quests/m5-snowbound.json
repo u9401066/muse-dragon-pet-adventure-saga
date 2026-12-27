@@ -829,7 +829,7 @@
     },
     "c15": {
       "type": "choice",
-      "prompt": "柯爾被冤枉了，幼龍急得尾巴在地上掃來掃去。你要……",
+      "prompt": "柯爾被冤枉了，小龍急得尾巴在地上掃來掃去。你要……",
       "options": [
         {
           "text": "走過去，坐在柯爾旁邊",
@@ -843,7 +843,7 @@
     },
     "c16": {
       "type": "narration",
-      "text": "你在柯爾的鋪位上坐下來，讓大家知道你相信他。幼龍也跟過來，把下巴放在他的靴子上。柯爾往旁邊挪了挪，替你們騰出位子。「這是第四句。」他低聲說，「多謝。」",
+      "text": "你在柯爾的鋪位上坐下來，讓大家知道你相信他。小龍也跟過來，把下巴放在他的靴子上。柯爾往旁邊挪了挪，替你們騰出位子。「這是第四句。」他低聲說，「多謝。」",
       "en": "You sit down on the roof man's bed. The dragon puts its head on his boot. He moves over to make room for you. \"This is number four,\" he says softly. \"Thank you.\"",
       "next": "c17b"
     },

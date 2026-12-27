@@ -2,7 +2,7 @@
 
 Muse 的 `agent/muse/voice-ch-g3` 在 `94d7354` 交付 22 個分卷，內容是 Base64 文字。已逐卷解碼、合併、檢查 ZIP 與檔名，只取出 48 個原始 MP3，總共 1,861,056 位元組，未轉碼。請合併 `agent/codex/voice-g3`，不用把分卷再合進遊戲。
 
-錄音由 Muse 內建 TTS 產生，為 AI 生成語音。聲線和語速沿用 Muse 的交件紀錄。希爾薇 Lily 95、旁白 TruthTeller 95、湯瑪 hubert 90、蘿絲 paloma 95、小布 chip 95、幼龍 rumi 100。正式對外發布前請由 Muse 核對使用條款及署名。
+錄音由 Muse 內建 TTS 產生，為 AI 生成語音。聲線和語速沿用 Muse 的交件紀錄。希爾薇 Lily 95、旁白 TruthTeller 95、湯瑪 hubert 90、蘿絲 paloma 95、小布 chip 95、小龍 rumi 100。正式對外發布前請由 Muse 核對使用條款及署名。
 
 ## 共同入口
 

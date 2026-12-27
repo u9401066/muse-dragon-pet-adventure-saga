@@ -60,9 +60,9 @@ export function lastRead(quests: readonly Quest[], p: SaveData['progress']): str
   return latest(ids, (id) => begun(id) && !!p.story[id]!.at) ?? trackedOf(quests, p)?.questId ?? latest(ids, (id) => !!p.story[id]!.ending) ?? latest(ids, begun);
 }
 /** 最後聽到的一句話。太長的旁白只取前兩句 */
-export function lastWords(told: readonly Told[]): { who: string | null; text: string } | null {
-  const n = latest(told, (t) => t.node.type === 'line' || t.node.type === 'narration')?.node;
+export function lastWords(told: readonly Told[]): { id: string; who: string | null; text: string } | null {
+  const at = latest(told, (t) => t.node.type === 'line' || t.node.type === 'narration'), n = at?.node;
   if (!n || (n.type !== 'line' && n.type !== 'narration')) return null;
   const text = n.text.replaceAll('\n', '');
-  return { who: n.type === 'line' ? n.speaker : null, text: text.length <= 60 ? text : (text.match(/[^。！？]*[。！？][」』]?/g)?.slice(0, 2).join('') || text) };
+  return { id: at!.id, who: n.type === 'line' ? n.speaker : null, text: text.length <= 60 ? text : (text.match(/[^。！？]*[。！？][」』]?/g)?.slice(0, 2).join('') || text) };
 }
