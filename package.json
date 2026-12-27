@@ -49,5 +49,5 @@
     "pre-commit": "bun run scripts/precommit-test.ts"
   },
   "type": "module",
-  "version": "0.6.17"
+  "version": "0.6.17-1"
 }
