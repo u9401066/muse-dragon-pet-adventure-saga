@@ -2827,6 +2827,11 @@
 | `scenes/m7-nine-oclock--a15.webp` | 〈九點，桌上三樣東西〉a15 | 1080×720 WebP，不透明 | 161922 | `32b7fb6e17f25970c1285b768ffb8e988d6a9cae964ead4368be5a8f099b8506` | ImageGen 原創、ImageMagick 製版。葛蘭抬起大拇指，紙邊上多了一個麵粉印。 |
 | `scenes/m7-blank-slips--a19a.webp` | 〈康拉送來從缺單〉a19a | 1080×720 WebP，不透明 | 185580 | `a4e9854841669eac431488706775c9439ae4336c5c36a03df04b9d7d2f704c93` | ImageGen 原創、ImageMagick 製版。木桶匠的門前還有刨花，放小木桶的地方只剩下一圈白線。 |
 | `scenes/m7-boot-circles--a06.webp` | 〈羅德對著白喊名字〉a06 | 1080×720 WebP，不透明 | 212340 | `0e09657ffd8b20dc09c5bd070e71278081370e048b4596c957689a7756ae5288` | ImageGen 原創、ImageMagick 製版。羅德把補過的靴子踩進硬泥地上的腳印，從腳尖到腳跟都合。 |
+| `scenes/m7-count-yourselves--c18.webp` | 〈葛蘭叫大家自己數〉c18 | 1080×720 WebP，不透明 | 212464 | `eafff79d7000fd2764c84f4b7722ea84e68503555b23b201122377e3f2a49e90` | ImageGen 原創、ImageMagick 製版。布魯諾站在門檻上，鞋尖一轉，正好朝著草地上鞋印的方向。只見最近的幾個鞋印。 |
+| `scenes/m7-beds-and-boats--r21.webp` | 〈三百一十二人的床位〉r21 | 1080×720 WebP，不透明 | 205898 | `022f28a8f75c158157281e77762a09fe0f34bf19ddccd3a4d7c5a00a3a9ff793` | ImageGen 原創、ImageMagick 製版。赫姆把手移開，粉筆線右邊的木板上露出三種筆跡。 |
+| `scenes/m7-open-granary--a28.webp` | 〈葛蘭開倉煮粥〉a28 | 1080×720 WebP，不透明 | 201180 | `92e1e8d472e0950d55d766e648d1d52952e65b37f838608b2b8abb7ea1d7f53a` | ImageGen 原創、ImageMagick 製版。蘿絲把一塊小木牌擱在麥粥鍋邊，字朝向排隊的人。 |
+| `scenes/m7-read-the-road--c27.webp` | 〈五百個名字寫到天亮〉c27 | 1080×720 WebP，不透明 | 208338 | `ff0af6fa679dd8465853d0363add7e324ac9ba319af11940236237e785d36d9a` | ImageGen 原創、ImageMagick 製版。老梨樹下，希爾薇伸手摸摸頭上紅緞帶的結。 |
+| `scenes/m7-little-boats--b08.webp` | 〈小船名冊對上了門〉b08 | 1080×720 WebP，不透明 | 210034 | `f156f4fbba66eae7003f624cd090bc0a640395a17e1042f1500cc2e90210cfbc` | ImageGen 原創、ImageMagick 製版。晚梨村的長桌上，蒂莉把小船名冊的兩處錯字劃掉，在旁邊畫了一張吐舌頭的臉。 |
 | `scenes/ch-g3-millstone-wall--p01.webp` | 三上〈牆縫裡的信〉閱讀頁 | 1080×720 WebP，不透明 | 210122 | `7f5b42d8bc3a6842094ccdcd83c7efb99a477671f3a6bc29114396cd3d0367a0` | ImageGen 原創、ImageMagick 製版。孩子拿到的信，右上角覆灰泥，信文由遊戲排版 |
 | `scenes/ch-g3-millstone-wall--n08.webp` | 三上〈牆上的數字〉轉折 | 1080×720 WebP，不透明 | 216292 | `ab45c23350dca05ed44fd357b2e797f91e3d90cb915f3e144146bcd1045794c0` | ImageGen 原創、Sharp 製版。半邊褪白的石牛踏出磨坊，蘿絲護著小布躲到屋簷下 |
 | `scenes/ch-g3-millstone-wall--n12d.webp` | 三上〈牆上的數字〉結局 | 1080×720 WebP，不透明 | 217458 | `78bd32c9e9844ff714d1ad71a5635d1a3307645440db4368cb6a9f695b7ede87` | ImageGen 原創、Sharp 製版。石階午餐，湯瑪捧碗，蘿絲看著小布分半塊麵包給幼龍 |
