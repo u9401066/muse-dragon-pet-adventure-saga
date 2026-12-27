@@ -106,13 +106,20 @@ function extras(zone: Zone) {
   return { ...zone, objects };
 }
 
+/** 指定結局或旗標的前置條件。幾百件任務、上千種場面都要問，先挑出來 */
+interface Picky { flags: string[]; ends: [string, string][] }
+const pickyOf = (quests: readonly Quest[]): Picky => {
+  const all = quests.flatMap((q) => q.needs ?? []), done = all.filter((f) => f.startsWith('done:')).map((f) => f.split(':'));
+  return { flags: [...new Set(all.filter((f) => !f.startsWith('done:')))], ends: done.flatMap(([, id, end]): [string, string][] => (end ? [[id!, end]] : [])) };
+};
 /** 這個地點在一種進度下的樣子；done 是已完成的任務 */
-function sceneOf(zone: Zone, quests: readonly Quest[], done: ReadonlySet<string>, file?: TraceFile, ends?: ReadonlyMap<string, string[]>, turn = 0): { zone: Zone; active: Quest[]; missing: string[] } {
+function sceneOf(zone: Zone, quests: readonly Quest[], done: ReadonlySet<string>, picky: Picky, file?: TraceFile, ends?: ReadonlyMap<string, string[]>, turn = 0): { zone: Zone; active: Quest[]; missing: string[] } {
   const p = defaultSave().progress;
   // 有不同結局的，輪流走每一種，兩邊留下的東西都要擺得好
   for (const id of done) { const list = ends?.get(id); p.story[id] = { beat: 9, at: null, ending: list?.[turn % list.length] ?? 'x', turns: [] }; }
   // 指定結局與旗標的前置條件，一律當成有走過那一邊，才不會漏看
-  for (const q of quests) for (const f of q.needs ?? []) { const [, id, ending] = f.split(':'); if (!f.startsWith('done:')) p.flags.push(f); else if (ending && done.has(id!)) p.story[id!]!.ending = ending; }
+  p.flags.push(...picky.flags);
+  for (const [id, ending] of picky.ends) if (done.has(id)) p.story[id]!.ending = ending;
   const here = quests.filter((q) => q.zone === zone.id);
   // 做過某件事才擺上去的東西，也一律擺上去檢查
   p.flags.push(...here.flatMap((q) => q.adds ?? []).flatMap((o) => o.flag ?? []));
@@ -123,11 +130,22 @@ function sceneOf(zone: Zone, quests: readonly Quest[], done: ReadonlySet<string>
   return { zone: after, active, missing: wanted.filter((t) => !there.has(t.kind === 'swap' || t.kind === 'move' ? t.replaces! : t.id)).map((t) => t.id) };
 }
 
-function checkScene(zone: Zone, active: readonly Quest[], owner: (id: string) => string | undefined): Problem[] {
-  const out: Problem[] = [], tag = (o: ZoneObject) => { const quest = owner(o.id); return { object: o.id, ...(quest ? { quest } : {}) }; };
+/** 同一次總檢裡看過的場面：東西擺得一模一樣、要找的也一樣，結果就一樣，不必再走一遍。只差說的話不算不同 */
+interface Area { found: Problem[]; way: Set<string>; taken: Map<string, ZoneObject> }
+interface Looked { shapes: WeakMap<ZoneObject, string>; areas: Map<string, Area> }
+function checkScene(zone: Zone, active: readonly Quest[], owner: (id: string) => string | undefined, { shapes, areas }: Looked): Problem[] {
+  const out: Problem[] = [], shapeOf = (o: ZoneObject) => { let s = shapes.get(o); if (!s) shapes.set(o, (s = JSON.stringify({ ...o, talk: undefined }))); return s; };
+  const tag = (o: ZoneObject) => { const quest = owner(o.id); return { object: o.id, ...(quest ? { quest } : {}) }; };
   const targets = new Set([...active.flatMap((q) => q.beats.map((b) => b.object)), ...zone.beats.map((b) => b.object)]);
-  const area = (map: Zone, name: string, room: string | null) => {
-    const way = reachable(map), taken = new Map<string, ZoneObject>();
+  const area = (map: Zone, name: string, room: string | null): Area => {
+    const key = [zone.id, room, map.spawn, ...map.objects.map(shapeOf), '｜', ...map.objects.flatMap((o) => (targets.has(o.id) ? [o.id] : [])), '｜', ...(room ? [] : active.flatMap((q) => (q.beats.some((b) => b.trail) ? [q.questId] : [])))].join('\n');
+    let seen = areas.get(key);
+    if (!seen) areas.set(key, (seen = look(map, name, room)));
+    out.push(...seen.found);
+    return seen;
+  };
+  const look = (map: Zone, name: string, room: string | null): Area => {
+    const out: Problem[] = [], way = reachable(map), taken = new Map<string, ZoneObject>();
     for (const o of map.objects) {
       if (solid(o)) for (const c of cells(o)) { const other = taken.get(c); if (other) out.push({ where: name, what: `「${o.name}」和「${other.name}」疊在 [${c}]`, ...tag(owner(o.id) ? o : other) }); taken.set(c, o); }
       if (o.buried ? !way.has(o.at.join(',')) : !standTiles(o).some((c) => way.has(c.join(',')))) out.push({ where: name, what: `走不到「${o.name}」旁邊${targets.has(o.id) ? '（任務目標）' : ''}`, ...tag(o) });
@@ -152,7 +170,7 @@ function checkScene(zone: Zone, active: readonly Quest[], owner: (id: string) =>
     }
     const people = map.objects.filter((o) => o.kind === 'npc');
     for (const [i, o] of people.entries()) if (people.findIndex((e) => e.name === o.name) !== i) out.push({ where: name, what: `「${o.name}」同時出現兩次`, ...tag(o) });
-    return { way, taken };
+    return { found: out, way, taken };
   };
   const { way, taken } = area(zone, zone.name, null);
   for (const o of zone.objects) if (o.door) {
@@ -180,21 +198,24 @@ function* timelines(zone: Zone, quests: readonly Quest[]): Generator<Set<string>
   }
 }
 
-export function checkPlaces({ zones, quests, stories, traces }: World, only?: string): { problems: Problem[]; scenes: number } {
+/** only 是一個地區，或「這個地區要不要查」；後者的場面照全書編號，查到的和全部查一遍時一模一樣 */
+export function checkPlaces({ zones, quests, stories, traces }: World, only?: string | ((zone: string) => boolean)): { problems: Problem[]; scenes: number } {
   const found = new Map<string, Problem>(), owners = new Map(quests.flatMap((q) => (q.adds ?? []).map((a) => [a.id, q.questId] as const)));
   const ends = new Map([...stories.map((s) => [s.id, endingsOf(s.nodes)] as const), ...quests.map((q) => [q.questId, endingsOf(q.nodes)] as const)]);
-  let scenes = 0;
-  for (const zone of zones) if (!only || zone.id === only) for (const done of timelines(zone, quests)) {
-    const file = traces?.find((t) => t.zone === zone.id), s = sceneOf(zone, quests, done, file, ends, scenes); scenes++;
-    for (const p of checkScene(s.zone, s.active, (id) => owners.get(id))) found.set(`${p.where} ${p.what}`, p);
+  const picky = pickyOf(quests), looked: Looked = { shapes: new WeakMap(), areas: new Map() };
+  const mine = (id: string): boolean => (typeof only === 'function' ? only(id) : !only || id === only);
+  let scenes = 0, turn = 0;
+  for (const zone of zones) if (!mine(zone.id)) { if (typeof only === 'function') turn += [...timelines(zone, quests)].length; } else for (const done of timelines(zone, quests)) {
+    const file = traces?.find((t) => t.zone === zone.id), s = sceneOf(zone, quests, done, picky, file, ends, turn); scenes++; turn++;
+    for (const p of checkScene(s.zone, s.active, (id) => owners.get(id), looked)) found.set(`${p.where} ${p.what}`, p);
   }
   // 全部做完的時候，每一件痕跡都要真的擺得出來
-  for (const file of traces ?? []) if (!only || file.zone === only) {
+  for (const file of traces ?? []) if (mine(file.zone)) {
     const zone = zones.find((z) => z.id === file.zone), all = new Set([...stories.map((s) => s.id), ...quests.map((q) => q.questId)]);
     if (!zone) { found.set(file.zone, { where: file.zone, what: '痕跡檔寫了不存在的地方' }); continue; }
     for (const t of file.traces) if (t.from.startsWith('done:')) { const list = ends.get(t.from.slice(5)); if (!list || (t.ending && !list.includes(t.ending))) found.set(t.id, { where: zone.name, what: `痕跡 ${t.id} 的來源 ${t.from}${t.ending ? `（${t.ending}）` : ''} 不存在` }); }
     for (const q of [zone.story, ...quests.filter((e) => e.zone === zone.id).map((e) => e.questId)]) if (!file.traces.some((t) => t.from === `done:${q}`)) found.set(q, { where: zone.name, what: `${q} 做完以後，沒有留下任何看得見的東西` });
-    for (const turn of [0, 1, 2]) { const s = sceneOf(zone, quests, all, file, ends, turn); for (const id of s.missing) found.set(id, { where: zone.name, what: `痕跡 ${id} 擺不出來：位置被佔、在門口，或 on／replaces 的物件不在` }); }
+    for (const turn of [0, 1, 2]) { const s = sceneOf(zone, quests, all, picky, file, ends, turn); for (const id of s.missing) found.set(id, { where: zone.name, what: `痕跡 ${id} 擺不出來：位置被佔、在門口，或 on／replaces 的物件不在` }); }
   }
   return { problems: [...found.values()], scenes };
 }

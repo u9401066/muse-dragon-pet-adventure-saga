@@ -42,31 +42,36 @@ export function departure(z: Zone, p: Pick<Progress, 'story'>) {
 
 /** 一個地方同時進行（等人接或已接下）的支線上限。再多，孩子就不知道該先找誰 */
 export const AT_ONCE = 4;
-/** 只快取劇本不變的先決條件與深度。圖包換了陣列就重算，玩家進度每次重讀。 */
-const offerIndex = new WeakMap<readonly Quest[], Map<Quest, { needs: string[]; depth: number }>>();
-function offersOf(quests: readonly Quest[]) {
-  const ready = offerIndex.get(quests);
-  if (ready) return ready;
-  const all = new Map(quests.map(q => [q.questId, q]));
-  const byQuest = new Map<Quest, { needs: string[]; depth: number }>();
+/** 劇本不變的事只算一次：誰要先做什麼、接了幾層、主線誰接在誰後面。任務是一包一包加進同一個陣列的，多了就重算；玩家進度每次重讀。 */
+interface Links { size: number; byId: Map<string, Quest>; /** 支線的先決條件與深度 */ ranks: Map<Quest, { needs: string[]; depth: number }>; /** 做完這一篇以後接著演的主線 */ after: Map<string, string[]> }
+const linked = new WeakMap<readonly Quest[], Links>();
+function linksOf(quests: readonly Quest[]): Links {
+  const ready = linked.get(quests);
+  if (ready?.size === quests.length) return ready;
+  const byId = new Map<string, Quest>(), ranks: Links['ranks'] = new Map(), after: Links['after'] = new Map();
+  for (const q of quests) {
+    if (!byId.has(q.questId)) byId.set(q.questId, q);
+    if (q.thread === 'main') for (const id of new Set((q.needs ?? []).filter((f) => f.startsWith('done:')).map((f) => f.split(':')[1]!))) after.set(id, [...(after.get(id) ?? []), q.questId]);
+  }
   function rank(q: Quest): number {
-    const known = byQuest.get(q);
+    const known = ranks.get(q);
     if (known) return known.depth;
     const needs = (q.needs ?? []).map(f => f.split(':')[1] ?? '');
-    const depth = Math.max(0, ...needs.map(id => { const from = all.get(id); return 1 + (from ? rank(from) : 0); }));
-    byQuest.set(q, { needs, depth });
+    const depth = Math.max(0, ...needs.map(id => { const from = byId.get(id); return 1 + (from ? rank(from) : 0); }));
+    ranks.set(q, { needs, depth });
     return depth;
   }
   for (const q of quests) if (q.thread !== 'main') rank(q);
-  offerIndex.set(quests, byQuest);
-  return byQuest;
+  const links = { size: quests.length, byId, ranks, after };
+  linked.set(quests, links);
+  return links;
 }
 /**
  * 現在看得到的任務。主線、已接下與做完的都在；還沒接的支線，每個地方補到 AT_ONCE 條為止，
  * 而且同一個人身上一次只有一件事。做完一條，下一條才出現。
  */
 export function onOffer(quests: readonly Quest[], p: Progress): Quest[] {
-  const ranks = offersOf(quests), state = new Map(quests.map((q) => [q, stateOf(q, p)])), kept = new Set(quests.filter((q) => q.thread === 'main' || state.get(q) !== 'open'));
+  const { ranks } = linksOf(quests), state = new Map(quests.map((q) => [q, stateOf(q, p)])), kept = new Set(quests.filter((q) => q.thread === 'main' || state.get(q) !== 'open'));
   const count = new Map<string, number>(), busy = new Set<string>();
   const take = (q: Quest) => { kept.add(q); count.set(q.zone, (count.get(q.zone) ?? 0) + 1); busy.add(`${q.zone}/${q.beats[0]!.object}`); };
   const side = quests.filter((q) => q.thread !== 'main');
@@ -96,12 +101,12 @@ export function onOffer(quests: readonly Quest[], p: Progress): Quest[] {
 export function passed(id: string, quests: readonly Quest[], zones: readonly Zone[], p: Pick<Progress, 'story' | 'flags'>, seen: Set<string> = new Set()): boolean {
   if (seen.has(id)) return false;
   seen.add(id);
-  const next = [...quests.filter((q) => q.thread === 'main' && (q.needs ?? []).some((f) => f.startsWith('done:') && f.split(':')[1] === id)).map((q) => q.questId), ...zones.filter((z) => z.after === id).map((z) => z.story)];
+  const { after, byId } = linksOf(quests), next = [...(after.get(id) ?? []), ...zones.filter((z) => z.after === id).map((z) => z.story)];
   if (!next.length) {
-    const own = zones.find((z) => z.id === quests.find((q) => q.questId === id)?.zone), i = PARTS.findIndex((x) => (x.terms as readonly string[]).includes(own?.term ?? ''));
+    const own = zones.find((z) => z.id === byId.get(id)?.zone), i = PARTS.findIndex((x) => (x.terms as readonly string[]).includes(own?.term ?? ''));
     return !!own && !own.home && i >= 0 && p.flags.includes(partFlag(i, own.grade));
   }
-  const late = quests.find((q) => q.questId === id)?.late;
+  const late = byId.get(id)?.late;
   return next.some((n) => (!!p.story[n] && (late || !n.startsWith('q'))) || passed(n, quests, zones, p, seen));
 }
 /** 這個地方接下來的一幕主線；補看的不算 */

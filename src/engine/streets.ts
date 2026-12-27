@@ -20,8 +20,14 @@ export const KINDS: Readonly<Record<string, Kind>> = {
   alley: { size: [2, 2], homes: 0, tall: 3 }, wall: { size: [3, 1], homes: 0, tall: 1 },
   field: { size: [4, 3], homes: 0, tall: 0 }, far: { size: [12, 3], homes: 0, tall: 3 },
 };
+/** 排一張街景要問上千萬次，同一個代號只拆一次 */
+const known = new Map<string, Kind>();
 /** 圖的代號 ridge/front-a-snow → front */
-export const kindOf = (art: string): Kind => KINDS[/\/([a-z]+)/.exec(art)?.[1] ?? ''] ?? KINDS.front!;
+export function kindOf(art: string): Kind {
+  let kind = known.get(art);
+  if (!kind) known.set(art, (kind = KINDS[/\/([a-z]+)/.exec(art)?.[1] ?? ''] ?? KINDS.front!));
+  return kind;
+}
 export const homesIn = (houses: readonly House[]): number => houses.reduce((n, h) => n + kindOf(h.art).homes, 0);
 /** 看得到幾間：原有的建築加上背景房屋 */
 export const homesSeen = (zone: Zone, houses: readonly House[]): number => zone.objects.filter((o) => o.kind === 'building').length + homesIn(houses);
