@@ -1,5 +1,6 @@
 /** 已核對的支線插圖中，這些畫面在安心模式改用當地遠景。 */
 export const side = new Set([
+  'q5-armor-fitting--p01', // 坐在椅子上等量身的空盔甲
   'q5-window-desk--p01', // 空椅旁的盔甲
   'q5-armor-goes-home--a01', // 小船裡獨坐的空盔甲
   'q5-empty-shoulders--a03', // 石巨人坐在山壁旁，雙手環抱膝蓋
