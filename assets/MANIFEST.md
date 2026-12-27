@@ -76,7 +76,7 @@
 | `maps/wayside/estuary-sketch.webp` | 五境行旅，河口圖亭 | 768×640 WebP，透明背景 | 117664 | `8b76f612eaefe8078e49adf6f179b1882d8fdf3e5f6a84ac53525613ff2aff72` | ImageGen 原創，ImageMagick 切圖轉檔，洛恩地景與觀察小圖 |
 | `maps/wayside/white-claw.webp` | 五境行旅，白鉗潮坪 | 768×640 WebP，透明背景 | 93590 | `a5e130d6c7129ac16006a64de923f0f1c3c420092fc432f9ae33bcf2acfbca9c` | ImageGen 原創，ImageMagick 切圖轉檔，洛恩地景與觀察小圖 |
 | `maps/wayside/turtle-lookout.webp` | 五境行旅，龜背望台 | 768×640 WebP，透明背景 | 97750 | `575fb254981a4e0855ad1b2ad90bb851aab406b7407fd3f7011398cc148f7e4b` | ImageGen 原創，ImageMagick 切圖轉檔，洛恩地景與觀察小圖 |
-| `maps/kingdom.webp` | 洛恩王國全圖 | 2400×3360 WebP | 497768 | `a79eb2ad96d5b8b57682a77c4d31372d54aa68b5cea4f0a624f92f6e73f82c7f` | 原創地貌與海圖，王國行走座標、既有聚落與小站圖稿。見 assets/map/atlas053/README.md |
+| `maps/kingdom.webp` | 洛恩王國全圖，校正過河處 | 2400×3360 WebP | 498718 | `fc1f8344633f00fc481afd45f637fa44e1a47aa193dc46405a0d13068a9db3c5` | [Codex 原創製圖](ref/bridge-audit070/README.md) |
 | `maps/depth/watch-hill.webp` | 長明城外山稜、屋群、守衛、柑橘攤、八芒旗與入口鋪面 | 1024×688 WebP，透明背景 | 200890 | `ef55660443b706ff66cb599f248de79635a4030c7814f32604a55be36fe846dd` | Codex 使用 OpenAI 影像生成工具繪製，ImageMagick 分切組圖 |
 | `map/watch050/exit.jpg` | 長明城出城前後、城側與夜間比較 | 864×464 JPEG | 104554 | `d4300bf76eed384c18e447cd68f4658ec8246d0cab8930057132ab6228d83f7f` | Codex 擷取本專案 Phaser 實景，僅供驗收 |
 | `map/road051/road.jpg` | 王國大道轉角和直路更新前後對照 | 864×464 JPEG | 73119 | `84beac37c5b145c6c63a678d0a05f1960e832535c0be7982f30d87e1bd426163` | Codex 擷取本專案 Phaser 實景，僅供驗收 |
@@ -111,6 +111,8 @@
 | `maps/stations/seashell-pass.webp` | 王國小站，貝殼山口主景 | 512×474 WebP，透明背景 | 89110 | `513efa1c26942a7f93dd97c3a560dfaf3749b4481c516b13603a40ad77f29fd2` | ImageGen 依本專案原圖改繪，Sharp 拆圖轉檔，岩層內大小各異的貨幣石切面 |
 | `maps/stations/cloud-sea-hut.webp` | 王國小站，銀脊山脈，雲海小屋主景 | 512×401 WebP，透明背景 | 69808 | `a39624f5049dde0af96f4049f518c90e41079bbd9bc92996247c8dfe9c9fb64c` | ImageGen 原創、ImageMagick 裁切轉檔，每公尺 64 像素 |
 | `maps/depth/fir.webp` | 王國行走圖，高山冷杉 | 208×228 WebP，透明背景 | 24432 | `4e539e60e360c570c6070c02f0721662016506dee0538f5454fe049afdccd8dd` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，高山冷杉 |
+| `map/crossings070/pier.webp` | 東橋遺址刻字橋墩 | 271×306 WebP | 28932 | `a2c4a4affc75cd8a3b7b7b0f0ef442e303995430e2c5ac6dfffc0bd8b229e42b` | [Codex 以 ImageGen 原創](ref/bridge-audit070/README.md) |
+| `map/crossings070/timber.webp` | 王國長路繩欄木橋 | 368×592 WebP | 72876 | `9d562dad16162c1dfdca7d9436971be4aa11d52c170f90ebbeca87e216e4f89c` | [Codex 以 ImageGen 原創](ref/bridge-audit070/README.md) |
 | `maps/depth/stone-bridge.webp` | 王國行走圖，青苔石橋 | 306×136 WebP，透明背景 | 18598 | `127830dce11a6c01711cb84f0e594d131eb15a565472377b48e11e614c5b880b` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，青苔石橋 |
 | `maps/stations/long-net-beach.webp` | 王國小站，長繩灘主景 | 576×231 WebP，透明背景 | 62392 | `d1dc2adf3e4eed4f2797de83c80e93ff960aabc0fb72cf41b41a3bb7b79b953c` | ImageGen 原創，ImageMagick 切圖轉檔，中古奇幻寫實城外景物 |
 | `maps/stations/oyster-racks.webp` | 王國小站，蚵棚村主景 | 640×349 WebP，透明背景 | 71802 | `cb2818d9ef343b35fecd85f358817723f0ae01c0015edee86fcce7a8c6702c8b` | ImageGen 原創，ImageMagick 切圖轉檔，中古奇幻寫實城外景物 |
@@ -2163,7 +2165,7 @@
 | `map/millstone/bank-c.webp` | 溪岸野花 | 512×93 WebP | 27264 | `3d1f3487d3f3b0ac2d203151ffc4a234601ab7abda74f291a404060a8a6ee8b6` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，白花繞著鵝卵石 |
 | `map/millstone/beacon.webp` | 長明塔 | 248×350 WebP | 31724 | `475a5b1d8adb798f506bf4052fc8a83817d65668569b653dc8eefffa2892668d` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，白石雉堞與鏤鐵火盆 |
 | `map/millstone/binder.webp` | 裝訂坊 | 283×338 WebP | 36004 | `5bad612e579a735eac07066e0d6bad32492c0f9ad79c1225d0feb1197d7d8633` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，紅藤與深色窗板 |
-| `map/millstone/bridge.webp` | 木橋 | 336×366 WebP | 47576 | `db1db7ec5ce07552dd900dd47c614a9095d1c613f3d87dd0c3368a9cec112488` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，溪石橋墩、麻繩木欄 |
+| `map/millstone/bridge.webp` | 石磨鎮石橋 | 390×372 WebP | 55944 | `aed7cf451df3c7dc740aa1629019103cee3478e4001466385af36c79142bc616` | [Codex 以 ImageGen 原創](ref/bridge-audit070/README.md) |
 | `map/millstone/camphor.webp` | 老樟樹 | 324×316 WebP | 52544 | `6da18a5beda4d93be636ef89ff89925bd71544818cc5f01c3b05abad8ac24e75` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，低海拔闊葉巨木 |
 | `map/millstone/candles.webp` | 燭火商鋪 | 294×328 WebP | 36808 | `e8fd0970cde4a8e533fcea4b13ff1884483e09b0e6371315534d885dbc0462db` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，猩紅雨篷下的暖黃蠟燭店 |
 | `map/millstone/cottage.webp` | 葛妲的石屋 | 312×343 WebP | 33880 | `634e6b141a7d2f77b90474a006ccfa61e729c3bf5c58f5ba718ab67729eeac1e` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，背風雪屋、木柴和煙囪 |
@@ -5970,6 +5972,3 @@
 | `map/wheel055/salt2.webp` | 海水又漫過岩石，白邊不見了。 | 640×320 WebP | 57682 | `de003a2dc74c62e6c16ba94d4684d5538f37ae15e45638e93a50f6179d0544f0` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
 | `map/wheel055/nets0.webp` | 一格格網眼中間有幾條斷線，露出一個大洞。 | 640×320 WebP | 61810 | `95fa9df471afb6f6471600414cb960e2368b578b5ddebe13d840a9c0e61592bc` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
 | `map/wheel055/nets2.webp` | 削好的木片放在漁網旁，寬度剛好是一格。 | 640×320 WebP | 54896 | `68a84fc28b904f63ef7d050daae4063c60b98f42ef9a2b1c46c8f65b3ff8fd07` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
-
-### 王國橋梁 0.7.0
-石磨鎮石橋、繩欄木橋和東橋刻字橋墩為原創透明 WebP。見 [橋梁盤點與圖檔紀錄](ref/bridge-audit070/README.md)。
