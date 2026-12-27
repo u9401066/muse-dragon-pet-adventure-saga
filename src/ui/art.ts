@@ -89,6 +89,7 @@ export const PEOPLE: Readonly<Record<string, string>> = {
   背著長箱子的先生: 'box-man', 背箱子那家的女孩: 'box-girl', 門框家的女孩: 'box-girl', 發棚位的阿姨: 'tent-aunt', 貼花的師傅: 'roof-man', 排第一個的先生: 'loud-man',
   畫地圖的男孩: 'chalk-boy', 跳地圖的孩子: 'chalk-boy', 旅店的女孩: 'inn-girl', 校場的男孩: 'drill-boy', 排隊的阿姨: 'chalk-aunt', 抱嬰兒的媽媽: 'tent-mother', 養鵝的杜恩: 'duen', 牧場的男孩: 'pasture-boy', 沒有聲音的老先生: 'hoarse-man',
   畢利: 'duty-boy', 畢利的爸爸: 'boy-father', 明天值日的太太: 'next-aunt', 送雞湯的阿姨: 'late-aunt', 打鐵的師傅: 'hoop-smith', 不認識的小孩: 'small-kid',
+  龍: 'old-dragon', // 尾聲的大龍，圖還沒到以前顯示「龍」字，不借小龍的臉
 };
 /** 沒有這個表情時，依序改用相近的 */
 const NEAR: Readonly<Record<string, readonly string[]>> = {
