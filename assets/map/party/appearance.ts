@@ -1,3 +1,5 @@
+import { fitting } from '../../battle/worn/templates.ts';
+import { adjust, equipped as pins, stepMount, walkingKey, type Layer } from '../../battle/worn/placement.ts';
 /** 隊伍行走圖。玩家仍穿黃斗篷，盾與劍掛在希爾薇身上。和戰鬥、行囊讀同一份實際穿戴。 */
 import { dragonProfile } from '../../dragon/growth.ts';
 import egg from '../../dragon/egg.webp';
@@ -38,11 +40,6 @@ const square = () => {
 type Painter = CanvasRenderingContext2D;
 /** 輸出圖以 (128,226) 為腳點，沿用每公尺 128 像素。 */
 export const foot = 226 / 256;
-const stamp = (g: Painter, img: HTMLImageElement | undefined, x: number, y: number, size: number, angle = 0) => {
-  if (!img) return;
-  g.save(); g.translate(x,y); g.rotate(angle);
-  g.drawImage(img,-size / 2,-size / 2,size,size); g.restore();
-};
 const bodies = async (paths: readonly string[], read: typeof loadImage) => Promise.all(paths.map(url => read(url)));
 const sheet = (key: string) => views.map(face => SHEETS[key + face]!.url);
 const cut = (g: Painter, img: HTMLImageElement) => g.drawImage(img,128-img.width/2,226-Math.round(.94*img.height));
@@ -67,19 +64,24 @@ export async function compose({stage, look, gear: equipped}: Dress, read = loadI
       }
     })),
   ]);
+  const stamp = (g: Painter, slot: Layer, actor: string, face: View, frame: number) => {
+    const img = icons[slot], id = gear[slot];
+    if (!id || !img) return;
+    const original = stepMount(actor, face, frame, slot, id);
+    if (!original) return;
+    const m = adjust(original, fitting(pins, id, walkingKey(actor, face)));
+    g.save(); g.translate(m.x,m.y); g.rotate(m.angle);
+    g.drawImage(img,-m.width/2,-m.width/2,m.width,m.width); g.restore();
+  };
   const result: Company = {stage, knight: {} as SetOfViews, pet: {} as SetOfViews};
   for (const [index,face] of views.entries()) {
-    const side = face === '-side', back = face === '-back', h = square();
+    const h = square();
     cut(h,knight[index]!);
     // 金屬配件與身體分層，手臂後擺時讓盾跟著手走。站姿與步態共用穿戴判定。
     const knightGear = (g: Painter, frame = -1) => {
-      const t = frame * Math.PI / 4, sway = frame < 0 ? 0 : Math.cos(t), drop = frame < 0 ? 0 : Math.sin(t*2)*2;
       if (armor && body !== 'sylvie') walkingArmor(g, armor, face, frame);
       fitWalk(g,gear,face,frame,!!armor);
-      stamp(g, icons.helm, side ? 133 : 128, (frame < 0 ? 43 : 41) + drop, 54, side ? .13 : 0);
-      stamp(g, icons.weapon, side ? 111 : back ? 146 : 90, (back ? 108 : 155) + drop, 99, back ? -.2 : side ? -1.25 : 2.65);
-      stamp(g, icons.shield, side ? 128 + sway*10 : back ? 123 : 161, (back ? 99 : 124) + drop, 68, side ? -.18 + sway*.12 : .04);
-      if (!back) stamp(g,icons.charm,side ? 148 : 128,82 + drop,19);
+      for (const slot of ['helm','weapon','shield','charm'] as const) stamp(g,slot,body,face,frame);
     };
     knightGear(h);
     prepare(h.canvas,body,face,read,knightGear);
@@ -95,15 +97,7 @@ export async function compose({stage, look, gear: equipped}: Dress, read = loadI
           g.save(); g.globalCompositeOperation = 'source-atop'; g.globalAlpha = .32;
           g.fillStyle = color; g.fillRect(0,0,256,256); g.restore();
         }
-        const bob = frame < 0 ? 0 : Math.sin(frame*Math.PI/2) * (small ? 1 : 2);
-        const moving = frame >= 0;
-        const x = !side ? 128 : moving ? (small ? 151 : 187) : (small ? 140 : 162);
-        const y = (moving && side ? small ? 172 : 114 : small ? 174 : 112) + bob;
-        stamp(g,icons.cape,side ? x-(moving ? small ? 15 : 23 : small ? 12 : 28) : x, y+(small ? 5 : 12), (small ? 37 : 72)*(gear.cape==='guard-scarf' ? .72 : 1));
-        if (!back) {
-          stamp(g,icons.bell,x+(side ? small ? 9 : 18 : 0),y+(small ? 12 : 21),small ? 17 : 31);
-          stamp(g,icons.crest,side ? (moving ? small ? 152 : 193 : small ? 156 : 198) : 128,(small ? moving && side ? 143 : 151 : side ? 53 : 65)+bob,small ? 20 : 37);
-        }
+        for (const slot of ['cape','bell','crest'] as const) stamp(g,slot,shape.sprite,face,frame);
       };
       dragonGear(d);
       prepare(d.canvas,shape.sprite,face,read,dragonGear);
