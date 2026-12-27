@@ -1,0 +1,30 @@
+{
+ "zone": "tower-square",
+ "stages": [
+  {"share": 0, "text": "廣場上都在搬東西。有人把棉被頂在頭上，看不見路，旁邊的人就喊：「左邊，左邊，再左邊！」", "see": ["井邊排了一長排水壺", "巴特的鍋子一個接一個冒煙", "有人把狗也抱來了", "麵包店的燈一夜沒有關"]},
+  {"share": 0.34, "text": "各個鎮來的人擠滿了廣場，說話的腔調都不一樣。借一個碗，要先問清楚，你們那裡的碗是多大的碗。", "see": ["破水桶裡有一棵三片葉子的梨樹苗", "孩子在粉筆地圖上跳來跳去", "牆上掛著敲霧用的鍋子", "洗好的碗倒扣成一排"]},
+  {"share": 0.67, "text": "夜很深了，大人都沒有睡，孩子睡得東倒西歪。有人輪流替他們蓋被子，蓋到後來，不管是誰家的都蓋。", "see": ["爐邊烤著一排皺皺的蘋果", "有人用棉被圍著小梨樹", "拼起來的大毯子", "石板上有四個很深的爪印"]},
+  {"share": 1, "text": "早上七點，鐘響了。有人在樹下賣梨，有人追著帽子跑。塔門開著，風從這邊進去，又從那邊出來。", "see": ["一棵比屋簷高的梨樹", "石板上刻著一張大地圖", "塔門上面一整排燕子窩", "釘子上掛著一頂太大的帽子", "有個男孩坐在門邊看書"]}
+ ],
+ "traces": [
+  {"id": "tr-kettle-line", "from": "done:ch-g7-wind-from-east", "kind": "prop", "sprite": "detail-dou-bucket", "name": "排隊的水壺", "at": [8, 15], "size": [1, 1], "on": "last-well", "talk": ["井邊排著大大小小的水壺，壺嘴都朝同一邊。最小的那個沒有蓋子，有人撕了一片菜葉替它蓋著。"], "art": "kettles-row：井邊排著五個大小不同的水壺，壺嘴同一邊，最小的蓋著菜葉（1×1 格）"},
+  {"id": "tr-finger-walk", "from": "done:m7-road-signs-back", "kind": "prop", "sprite": "detail-floor-marks", "name": "地圖前的小腳印", "at": [15, 7], "size": [1, 1], "on": "road-map-wall", "talk": ["地圖前面都是小孩的腳印。有個孩子把手指放在晚梨村，一路走回長明城，走到一半，停下來吃了一片梨。"], "art": null},
+  {"id": "tr-fog-pot", "from": "done:m7-empty-seat", "kind": "prop", "sprite": "detail-pot-beans", "name": "敲霧用的鍋子", "at": [2, 14], "size": [1, 1], "on": "last-bread-shop", "talk": ["牆上掛著一個鍋子和一支木槌，鍋底都是小小的凹洞。旁邊的牌子寫：「起霧的時候，請敲。沒有霧，請不要敲。」"], "art": "iron-pot-drum：又厚又重的黑鐵鍋放在雪地上（另出倒扣的版本，旁邊放木槌）（1×1 格）"},
+  {"id": "tr-helmet-bowl", "from": "done:m7-open-granary", "kind": "prop", "sprite": "detail-dish-prize", "name": "倒扣的碗", "at": [11, 12], "size": [1, 1], "on": "stone-measure", "talk": ["洗好的碗排成一排，倒過來滴水。有木頭的，有陶的，最後一個是頭盔。用頭盔喝粥的人說，它不會燙手。"], "art": "bowls-helmet：一排倒扣的碗，最後一個是舊頭盔（1×1 格）"},
+  {"id": "tr-worn-pens", "from": "done:m7-nine-oclock", "ending": "margin", "kind": "prop", "sprite": "brushes", "name": "輪流用的筆", "at": [7, 6], "size": [1, 1], "room": "page-room", "on": "nine-table", "talk": ["桌上放著七、八枝筆，握的地方都磨得不一樣。最短的那一枝有小小的牙印，沒有人說是誰咬的。"], "art": null},
+  {"id": "tr-sparrow-bath", "from": "done:m7-names-on-door", "kind": "prop", "sprite": "detail-wash-basin", "name": "爪印裡的水", "at": [12, 17], "size": [1, 1], "on": "dragon-square", "talk": ["四個爪印裡積了雨水，麻雀在裡面洗澡，一個爪印一次可以洗兩隻。第三隻在旁邊等，等得很不高興。"], "art": "sparrow-bath：石板上一個深深的龍爪印積著水，兩隻麻雀在洗澡（貼地）（1×1 格）"},
+  {"id": "tr-finger-cloth", "from": "done:m7-who-missed-it", "kind": "prop", "sprite": "detail-river-cloth", "name": "包手指的布條", "at": [12, 3], "size": [1, 1], "room": "page-room", "on": "page-lamp", "talk": ["燈座旁邊放著一捲乾淨的布條，剪成一截一截，剛好包得住手指。底下壓著一張紙：「手痛要說。」"], "art": "cloth-strips：一捲白布條和幾截剪好的短布條（1×1 格）"},
+  {"id": "tr-clean-stone", "from": "done:m7-close-from-outside", "kind": "prop", "sprite": "detail-floor-marks", "name": "乾淨的石板", "at": [13, 6], "size": [1, 1], "on": "ever-door", "talk": ["門前有一塊石板特別乾淨。掃地的人說他還沒有掃到那裡，早上來的時候就這樣了。"], "art": "clean-stone：石板地中間有一小塊特別乾淨的圓（貼地）（1×1 格）"},
+  {"id": "tr-duty-box", "from": "done:m7-last-shift", "kind": "prop", "sprite": "detail-nail-box", "name": "值日的小木盒", "at": [14, 6], "size": [1, 1], "on": "duty-chart", "talk": ["小木盒裡放著一截粉筆、一條圍巾和兩顆糖，給今天值日的人用。糖每天都有人換新的，沒有寫是誰。"], "art": "duty-box：小木盒裡放著一截粉筆、一條圍巾和兩顆糖（1×1 格）"},
+  {"id": "tr-big-hat", "from": "done:m7-pick-up-the-pen", "kind": "prop", "sprite": "detail-bandit-hats", "name": "太大的帽子", "at": [2, 10], "size": [1, 1], "on": "last-school", "talk": ["釘子上掛著一頂太大的帽子，裡面塞了一圈羊毛。帽子的主人說，他明年就會長到剛好。"], "art": "big-hat：釘子上掛著一頂太大的帽子，帽裡塞了一圈羊毛（1×1 格）"},
+  {"id": "tr-pear-tree", "from": "stage:1", "kind": "prop", "sprite": "detail-sprout-pot", "name": "水桶裡的梨樹苗", "at": [4, 17], "size": [1, 1], "talk": ["破水桶裡種著一棵梨樹苗，只有三片葉子。歐珀把它從村子帶來，她說，樹不會走路，只好用抱的。"], "art": "pear-tub：破木桶裡種著一棵細細的梨樹苗，三片葉子（1×1 格）"},
+  {"id": "tr-pear-tree-2", "from": "stage:2", "kind": "swap", "sprite": "detail-sprout-pot", "name": "圍著棉被的樹苗", "replaces": "tr-pear-tree", "talk": ["有人把水桶搬到牆邊，又用一條棉被圍起來。風那麼大，三片葉子都還在。"], "art": "pear-tub-quilt：同一個木桶，外面圍著一條棉被，三片葉子露在上面（1×1 格）"},
+  {"id": "tr-pear-tree-3", "from": "stage:3", "kind": "swap", "sprite": "tree-oak-1", "name": "很老的梨樹", "replaces": "tr-pear-tree", "talk": ["梨樹長得比屋簷還高。樹幹上卡著一圈生鏽的桶箍，拿不下來，也沒有人想拿下來。", "樹下放著一籃梨，誰都可以拿。很硬，要放到天黑才會軟。"], "art": "pear-old：一棵老梨樹，樹幹卡著一圈生鏽的桶箍，樹下一籃梨（1×1 格）"},
+  {"id": "tr-town-circles", "from": "stage:1", "kind": "prop", "sprite": "detail-floor-marks", "name": "跳地圖", "at": [14, 15], "size": [1, 1], "talk": ["小孩用粉筆在地上畫了一張大地圖，一個鎮一個圓圈。喊到哪裡，那裡的人就要跳進去。大人也在跳，還會推人。"], "art": "map-chalk：石板地上一張粉筆畫的大地圖，每個鎮一個圓圈（貼地）（1×1 格）"},
+  {"id": "tr-town-circles-2", "from": "stage:3", "kind": "swap", "sprite": "detail-floor-marks", "name": "刻在地上的地圖", "replaces": "tr-town-circles", "talk": ["石板上刻著一張大地圖，一個鎮一個圓圈，邊邊都被鞋子磨得圓圓的。小孩還在上面跳，規則已經改過七次了。"], "art": "map-carved：石板上刻著一張大地圖，圓圈的邊被鞋子磨平（貼地）（1×1 格）"},
+  {"id": "tr-wrinkled-apples", "from": "stage:2", "kind": "prop", "sprite": "detail-basket", "name": "爐邊的蘋果", "at": [3, 14], "size": [1, 1], "on": "last-bread-shop", "talk": ["麵包店把爐門開著，讓睡在外面的人暖一暖。爐邊烤了一排蘋果，皮都皺起來了，聞起來好甜。"], "art": "roasted-apples：爐邊一排烤到皺皮的蘋果（1×1 格）"},
+  {"id": "tr-patch-blanket", "from": "stage:2", "kind": "prop", "sprite": "detail-sewing-basket", "name": "拼起來的毯子", "at": [2, 4], "size": [1, 1], "room": "sleep-room", "on": "sleep-straw", "talk": ["這條毯子是每一家剪一塊拼起來的，有條紋，有格子，還有一塊是麵粉袋。蓋過的人都說，麵粉袋那塊最暖。"], "art": "patch-blanket：用條紋、格子和麵粉袋拼成的毯子（1×1 格）"},
+  {"id": "tr-nest-row", "from": "stage:3", "kind": "prop", "sprite": "straw", "name": "一整排燕子窩", "at": [11, 5], "size": [2, 1], "on": "last-tower", "talk": ["塔門上面排著十一個燕子窩，新的疊在舊的旁邊。底下釘著一張布告：「請不要站在這裡。」字已經描過好多次了。"], "art": "swallow-row：石牆屋簷下一排新舊不同的燕子泥窩（2×1 格）"},
+  {"id": "tr-door-reader", "from": "stage:3", "kind": "npc", "sprite": "boy", "name": "萊姆", "at": [9, 18], "size": [1, 1], "talk": ["「我以為守門很厲害，結果就是坐著。」他翻了一頁書，又抬頭看看門，「不過坐著可以看書，那就很厲害了。」"], "art": null}
+ ]
+}
