@@ -1,0 +1,341 @@
+{
+  "questId": "q6-spare-board",
+  "title": "木匠多刨了一塊木牌",
+  "curriculum": [
+    "綜 Bb-III-1",
+    "藝 視 A-III-2"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "book-tower",
+  "giver": "木匠",
+  "note": "木匠每次都多刨一塊木板。這一塊磨得像肥皂一樣滑，沒有人知道該拿來做什麼。他的小徒弟緊張得把尺拿反了。",
+  "needs": [
+    "done:q6-hen-in-the-hall"
+  ],
+  "cast": {
+    "tower-carpenter": "木匠",
+    "plane-boy": "木匠的小徒弟",
+    "lia": "莉亞",
+    "veda": "維達"
+  },
+  "solo": true,
+  "beats": [
+    {
+      "object": "sp-carpenter",
+      "at": "a01",
+      "until": "b01",
+      "objective": "四月三日下午，塔門口的臺階上，木匠抱著一塊木牌走過來，又走回去。去問他怎麼了"
+    },
+    {
+      "object": "sp-carpenter",
+      "at": "b01",
+      "objective": "木頭要當什麼，想好了嗎？把尺的正面朝上，三個人一起做"
+    }
+  ],
+  "adds": [
+    {
+      "id": "sp-carpenter",
+      "kind": "npc",
+      "sprite": "man",
+      "name": "木匠",
+      "at": [
+        11,
+        11
+      ],
+      "when": "before",
+      "talk": [
+        "木頭會等人。人比較急。"
+      ]
+    },
+    {
+      "id": "sp-shavings",
+      "kind": "clue",
+      "sprite": "detail-basket",
+      "name": "一籃木屑",
+      "at": [
+        11,
+        11
+      ],
+      "when": "after",
+      "talk": [
+        "捲捲的木屑，一片可以拉到你的手肘那麼長。小徒弟留下來給維達生火的。最上面放著一片最長的，寫著「不要燒」。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "wood-pile",
+      "ending": "guest-chalkboard",
+      "talk": [
+        "木匠和小徒弟來過，柴堆旁邊多了一塊寫壞的小木片，練習寫著「今天誰住這裡」。",
+        "客房門口那一塊，今天寫著你的名字，還有一行：「小龍（也算）」。昨天的字擦過了，還看得到一點點。"
+      ]
+    },
+    {
+      "object": "wood-pile",
+      "ending": "hen-nameplate",
+      "talk": [
+        "柴堆旁邊晾著八塊小木片，圓圓的，上面還沒有字。莉亞說，要等見了面，才知道誰叫什麼。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "木頭會變胖",
+    "kind": "why",
+    "text": "樹砍下來做成木板，它還是會喝水。空氣溼的日子，木頭把水氣吸進去，就變胖一點，乾的日子又瘦回來。變胖有方向，順著紋路的那一邊，幾乎不會變長，橫過紋路的那一邊，變得比較多。所以家裡的木門和木抽屜，下了好幾天雨就會卡住，天氣乾了又好開了。木匠做桌子的時候，會先替木頭留一點位子，讓它有地方胖，不然它擠到沒有地方去，就會裂開。你可以找一個木抽屜，乾的日子和下雨的日子各拉一次，看看有沒有不一樣。卡住了請大人幫忙，不要用腳踢。",
+    "sketch": [
+      "順著紋路：不變",
+      "橫過紋路：變胖",
+      "留一點位子"
+    ],
+    "sources": [
+      "https://workshopcompanion.com/know-how/design/nature-of-wood/wood-movement.html"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "en": "On the afternoon of April third, the carpenter walks back and forth at the tower door. When he sees you, he turns around and looks at the wall.",
+      "listen": "carpenter",
+      "text": "四月三日下午，木匠在塔門口走過來，又走回去，懷裡抱著一塊用布包好的東西。他看見你，馬上轉身去研究牆壁。小龍跑到他腳邊聞了聞，大聲說，他的布包裡有一塊木頭，磨得好滑，聞起來像剛切開的蘋果。",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "tower-carpenter",
+      "en": "I wasn't going to show you this. I made one too many.",
+      "text": "……我本來不想拿出來的。是我多刨的。",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "en": "It's a smooth, clean board. Last month he made a name board for you, and this one came from the same tree. He can't burn it.",
+      "text": "布打開來，是一塊木牌，跟你的手臂差不多長，白白淨淨，摸起來像肥皂。上個月他替你做過一塊名字牌，這是跟它一起刨的，從同一棵樹上來的。他說不是要你寫名字，他只是不知道該拿它怎麼辦，又捨不得燒。",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "tower-carpenter",
+      "en": "I always make an extra one. Wood can crack, and then I need another. This time, nothing cracked.",
+      "text": "我每次都多刨一塊。木頭會裂，裂了才有得換。這一次，沒有裂。",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "en": "Behind him is a boy of twelve with wood dust in his hair. The carpenter asks for the ruler. The boy holds it out upside down.",
+      "listen": "ruler",
+      "text": "他背後站著一個十二歲的男孩，是他的小徒弟，頭髮上都是木屑，懷裡抱著刨刀、尺和一捲砂紙，抱得太多，臉只露出一半。木匠叫他把尺拿出來，他拿了，拿得很快，拿反了，數字全部朝著地上。",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "plane-boy",
+      "en": "I-I'm sorry. I've made wood shavings for half a year, but I've never made a thing by myself. My shavings are very long, though.",
+      "text": "對、對不起。我刨了半年的木屑，還沒有自己做過東西。……木屑我刨得很長，真的。",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "dragon",
+      "en": "How long?",
+      "text": "多長？",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "en": "He pulls a curl of wood out of his pocket. It's so thin that the light comes through. Then the dragon sniffs it too hard, and it breaks in two.",
+      "text": "小徒弟從口袋裡拿出一捲，用兩隻手慢慢拉開。木屑薄得透光，拉到他的手肘還沒有斷。小龍也伸手去拉另外一頭，拉到一半，想聞聞看是什麼樹，鼻子一吸，把它吸斷了。小徒弟沒有生氣，他說這樣就有兩條了。",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "當小龍的床",
+          "next": "a10a"
+        },
+        {
+          "text": "當切麵包的板子",
+          "next": "a10b"
+        }
+      ],
+      "prompt": "木匠看著小徒弟，又看看那塊木牌，搔了搔下巴。他問你，這塊木頭可以當什麼。你先說："
+    },
+    "a10a": {
+      "type": "narration",
+      "en": "The dragon lies down on it, and slides right off. \"Too smooth for a bed,\" says the carpenter. The boy laughs a little.",
+      "text": "小龍躺上去，頭在這一邊，尾巴在另外一邊，中間懸空，像一座橋。牠說很舒服，說完就滑下來了。木匠搖搖頭，說這塊磨得太滑，做床，睡的人會一整夜都在往下滑。小徒弟在旁邊偷偷笑了一聲。",
+      "next": "a11"
+    },
+    "a10b": {
+      "type": "line",
+      "speaker": "veda",
+      "en": "A bread board? It's too beautiful! My heart would hurt every time I used a knife on it. The bread would be scared too!",
+      "text": "切麵包？那麼漂亮，我刀子切下去會心痛！麵包也會緊張！",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "en": "\"Let's ask the wood,\" says the carpenter. He has a small notebook. It tells you where all his extra boards have gone.",
+      "listen": "notebook",
+      "text": "木匠說不急，木頭要當什麼，要先問木頭。他從布包裡拿出一本小簿子，封面給手摸得黑黑的，裡面記的都是他多刨的那一塊，後來到哪裡去了。他叫小徒弟念，小徒弟說他念得很慢，木匠說，慢一點好，慢的人聽得清楚。",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "多刨的那一塊",
+      "text": "【磨坊的門】\n做一扇門，多刨一塊。門裝好了，多的那塊在牆角放了兩年。\n後來磨坊的小孩出生，拿去做搖籃的底。\n現在他會走路了，搖籃底又拆下來，給他釘了一張凳子。他站上去，剛好看得見窗戶外面。\n\n【豬圈的牆】\n沒有多刨。隔天豬撞破一個洞。從那天起，每次都多刨一塊。\n\n【橋上的欄杆】\n多刨一根。放了三天，就有一匹馬把旁邊那一根撞斷了。\n難得剛剛好。\n\n【我的第一張椅子】\n那年我十三歲，師父叫我自己做。我量錯了，四隻腳，有一隻比較短。\n我把長的三隻鋸短，鋸過頭，換成別的那隻太長。再鋸。\n鋸到後來，椅子只有這麼高。（這裡畫了一條線，跟鞋子一樣高。）\n我以為師父會罵我。他坐下去，膝蓋碰到下巴，說，這個好，綁鞋帶很方便。\n他用了那張椅子二十年。\n\n【今年二月，下大雪】\n多刨了四塊，放在後門。隔壁屋頂破了，來敲門，問有沒有木板。\n有。四塊剛好，連磨都不用磨。\n\n【三月的名字牌】\n多刨一塊。紋路很直，沒有節，是我今年最喜歡的一塊。\n磨了三個晚上。其實一個晚上就夠了。\n還不知道要去哪裡。\n\n（簿子的最後一頁，有不同的字，歪歪的。）\n師父睡著了，我替他記。今天他又磨了一次。",
+      "glossary": [
+        {
+          "word": "節",
+          "meaning": "木頭上長過樹枝的地方，硬硬的一個圓點"
+        },
+        {
+          "word": "欄杆",
+          "meaning": "橋的兩邊，讓人扶的木頭"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q6-spare-board-p01-1",
+          "level": "infer",
+          "prompt": "看完這本簿子，木匠為什麼每次都要多刨一塊？",
+          "choices": [
+            "他常常把尺寸量錯，不多刨一塊會不夠",
+            "他想把多的那一塊賣掉，可以多賺一點錢",
+            "不知道什麼時候會有人用到，先準備好",
+            "師父規定他，每次都要送師父一塊木板"
+          ],
+          "answer": 2,
+          "explanation": "搖籃、欄杆、隔壁的屋頂，都是後來才發生的事。他先說木頭會裂，可是簿子上寫的，多半是「剛好有人要用」。"
+        },
+        {
+          "id": "q6-spare-board-p01-2",
+          "level": "interpret",
+          "prompt": "師父說矮椅子「綁鞋帶很方便」，還用了二十年。他想讓十三歲的木匠知道什麼？",
+          "choices": [
+            "椅子本來就應該做得跟鞋子一樣高才對",
+            "綁鞋帶是很重要的事，每天都要好好練習",
+            "以後不要再做椅子了，改去做別的東西",
+            "做得不夠好的東西，也可以有它的用處"
+          ],
+          "answer": 3,
+          "explanation": "他量錯又鋸過頭，怕師父罵。師父替那張椅子想出一個用處，還真的坐了二十年。那句話是在說椅子，也是說給徒弟聽的。"
+        },
+        {
+          "id": "q6-spare-board-p01-3",
+          "level": "infer",
+          "prompt": "最後一頁的字，是誰寫的？",
+          "choices": [
+            "木匠的師父，他來看木匠刨的木頭",
+            "小徒弟，他看見師父捨不得這塊木頭",
+            "磨坊的小孩，他會走路也會寫字了",
+            "木匠自己，他太累了，字就寫歪了"
+          ],
+          "answer": 1,
+          "explanation": "「師父睡著了，我替他記」，叫木匠師父的是小徒弟。前面木匠寫「磨了三個晚上」，徒弟看見的是，今天他又磨了一次。"
+        }
+      ],
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "en": "The boy goes red when he comes to the last page. The carpenter closes the notebook. \"You can write in this too,\" he says. \"And today, you will do the work.\"",
+      "text": "小徒弟念到最後一頁，臉一下子紅到耳朵。木匠看著那一行字，把簿子合起來，放在小徒弟抱著的那堆東西最上面，說以後這本你也可以寫。他又說，這一塊，今天你來做。",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "en": "Leah runs out with a feather in her hair, and puts both hands up. Then Veda calls from the kitchen window. \"Two guests went to the wrong beds again today!\"",
+      "listen": "guests",
+      "text": "莉亞從抄寫廳跑出來，頭髮上插著一根雞毛，她自己不知道。她問你們在做什麼，聽完，兩隻手馬上舉起來。維達的頭也從廚房的窗戶伸出來，她說她也有一個主意，客房今天又有兩個人走錯，坐到別人的床上去了。",
+      "next": "b01a"
+    },
+    "b01a": {
+      "type": "line",
+      "speaker": "lia",
+      "expr": "excited",
+      "en": "My hen is sitting on her eggs, and people still call her \"that hen\"! She needs a board with her name on it!",
+      "text": "我的母雞在孵蛋，大家還叫牠「那隻雞」！牠應該要有一塊牌子，上面寫牠的名字！",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "「放在客房門口，寫今天誰住這裡，用粉筆，可以擦。」",
+          "next": "c01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-board-guests"
+            }
+          ]
+        },
+        {
+          "text": "「給母雞當門牌，名字讓莉亞想，字讓徒弟刻。」",
+          "next": "d01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-board-hen"
+            }
+          ]
+        }
+      ],
+      "prompt": "兩個主意都是真的用得到的。小徒弟看你，木匠看木頭，莉亞看著大家。你說："
+    },
+    "c01": {
+      "type": "narration",
+      "en": "You draw the lines. The boy sands the four corners. He works so hard that he forgets to stop. One corner is as round as an egg.",
+      "listen": "corner",
+      "text": "你負責量，畫兩條直線，把木牌分成三格。小徒弟用砂紙磨四個角，磨得很專心，舌頭都咬住了。磨到第三個角，木匠咳了一聲，他沒聽見。那個角比別的圓了一大圈，摸起來像一顆蛋。",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "比較圓的那一個角",
+      "text": "「我磨過頭了。」小徒弟說。他把木牌抱在胸前，不讓別人看，「師父，對不起。這塊你磨了三個晚上。」\n\n木匠伸手把木牌接過來，摸了摸那個角，又摸了摸另外三個。\n\n「客房門口很暗。」他說，「晚上回來的人，要用手摸。摸到這一個角，就知道，客房到了。」\n\n小徒弟看著他。\n\n「另外三個角，沒有這個用處。」木匠說。\n\n莉亞也來摸了一下，說真的耶，閉著眼睛也找得到。她閉著眼睛摸了三次，第四次摸到小龍的鼻子。\n\n木牌塗了黑，晾了一個晚上，掛在客房的門口。第一個寫字的是維達，她寫：「今天誰住這裡」，下面寫了你的名字，下面再寫：「小龍（也算）」。小龍看了，要她把括弧拿掉。\n\n木匠走以前，把帳本攤在膝蓋上，寫今天的工錢。他寫完一行，想了想，在下面又寫了一行，字寫得比平常大。小徒弟湊過去看，看到那一行最前面是自己。\n\n「量木頭，半天。磨角，四個。」\n\n「有一個磨壞了。」小徒弟說。\n\n「那一個最貴。」木匠說。\n\n五月，你帶著一身雨水回來，先看見的是那塊牌子。上面的字已經換過很多次，擦掉的地方，留著淡淡的白印子，一層疊著一層。你看得出送羊毛的人住過，看得出有人叫「大鬍子」，還有一行寫著：「牧羊的，三個人，一隻羊（羊睡外面）」。維達說，母雞也帶著六隻小雞來看過，站在牌子底下，咕了一聲，走了。\n\n天黑以後，你伸手去摸門，摸到了那個圓圓的角。",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "ending",
+      "endingId": "guest-chalkboard",
+      "title": "今天誰住在這裡",
+      "entry": "木匠每次都多刨一塊木板，因為不知道誰會用到。這一塊做成客房門口的粉筆牌，小徒弟把一個角磨過頭，木匠說晚上摸黑剛好用得到。帳本上，小徒弟第一次有了自己的一行工錢。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 10
+        }
+      ]
+    },
+    "d01": {
+      "type": "narration",
+      "en": "Leah thinks of three names, and she keeps one. The boy holds the knife. The carpenter puts his hand over the boy's hand, and they cut the letters together.",
+      "listen": "together",
+      "text": "莉亞想了三個名字，寫在地上，又用腳擦掉兩個。你量好尺寸，把字的位子畫出來。刻刀由小徒弟拿，木匠的手蓋在他的手上，兩個人一起推，只推得動一點點。你和莉亞站在三步外，看木屑掉下來。",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "大姊",
+      "text": "莉亞選的名字是「大姊」。\n\n「牠幾歲？」小徒弟問。\n\n「兩歲。」莉亞說，「可是我們都是牠照顧的。」\n\n小徒弟點點頭，低下頭繼續刻。「大」字刻得很好，「姊」字比較難，右邊的那一撇，他推得太用力，一直滑到木牌的邊邊去了。他的手停住，肩膀縮起來，等著師父說話。\n\n木匠把木牌拿起來，轉過來，又轉過去。\n\n「這裡，」他指著那一撇，「像尾巴。」\n\n真的很像。那一撇收不住，尾端彎了上去，尖尖的，就是母雞走路的時候，後面那一把。莉亞拍手說，她本來就要有尾巴的，她只是忘了說。\n\n四個角是小徒弟自己磨的。他磨到第三個角，看到母雞從門口探出頭來喝水，看呆了，手沒有停，等他低頭，那個角已經圓得像一顆蛋。這一次他沒有說對不起。他先摸了一下，說：\n\n「這個角也是牠的。」\n\n牌子掛在草窩的旁邊。大姊坐在窩裡看了它一眼，伸出頭，啄了一下，沒有再啄第二下。莉亞說，這表示牠看過了，可以。\n\n木匠走以前，把帳本攤在膝蓋上，寫今天的工錢。寫完，他在下面又寫了一行：「刻字，兩個。磨角，四個。」小徒弟看見那一行最前面是自己，把帳本捧起來，看了正面，又翻過去看背面，好像背面還會有。\n\n五月，你回書塔過夜。草窩旁邊，除了「大姊」，又多了三塊小的木牌，一塊比一塊直。莉亞說，六隻小雞，三隻已經有名字了，叫「二姊」、「麵」和「等一下」。\n\n「為什麼叫等一下？」你問。\n\n一列小雞從你腳邊走過去，最後那一隻停下來看一片葉子。\n\n「等一下！」莉亞對前面的喊。前面五隻都停了。",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "ending",
+      "endingId": "hen-nameplate",
+      "title": "母雞的名字叫大姊",
+      "entry": "木匠的簿子裡，每一塊多刨的木頭，後來都有人用到。這一塊刻成母雞的門牌，名字是莉亞想的，叫大姊。小徒弟把一撇刻得太長，剛好變成尾巴。他的帳上有了第一行工錢，回家的路上抱著尺，拿對了邊。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 10
+        }
+      ]
+    }
+  }
+}

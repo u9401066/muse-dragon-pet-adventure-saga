@@ -1,0 +1,557 @@
+{
+  "questId": "q6-fifty-cups",
+  "title": "五十個杯子送上塔頂",
+  "curriculum": [
+    "英 Ab-III-2",
+    "國 Ac-III-3"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "tide-tower",
+  "giver": "拉斯",
+  "note": "塔頂要十五杯茶，樓下送上去五十個杯子，連拉斯喝湯的碗也去了。話是從哪一張椅子開始變的？",
+  "needs": [
+    "done:ch-g6-eight-ships"
+  ],
+  "cast": {
+    "las": "拉斯",
+    "maree": "瑪芮",
+    "dock-worker": "扛木頭的船工",
+    "shipwright": "歐文",
+    "far-bank-woman": "從河對岸來的太太",
+    "finn": "芬恩",
+    "barnacle-knight": "藤壺騎士"
+  },
+  "solo": true,
+  "beats": [
+    {
+      "object": "las",
+      "at": "a01",
+      "until": "b01",
+      "objective": "塔底下排了一長排人，手上都是杯子。去問拉斯，塔頂到底來了多少客人"
+    },
+    {
+      "object": "stair-chairs",
+      "at": "b01",
+      "until": "c01",
+      "objective": "把最後一個杯子送到燈室。再從樓梯口的椅子開始，一張一張往下問"
+    },
+    {
+      "object": "stair-chairs",
+      "at": "c01",
+      "objective": "大家都坐回自己的椅子上了。回到樓梯口，請瑪芮把同一句話再說一次"
+    }
+  ],
+  "adds": [
+    {
+      "id": "stair-chairs",
+      "kind": "clue",
+      "sprite": "detail-door-bench",
+      "name": "樓梯口的椅子",
+      "at": [
+        9,
+        7
+      ],
+      "room": "lamp-room",
+      "talk": [
+        "這是第一張傳話的椅子。往下看，每二十級還有一張，一共六張。坐墊有厚有薄，最厚的那一塊是歐文的。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "stair-chairs",
+      "ending": "say-it-back",
+      "talk": [
+        "樓梯上有人在唱：「兩籃麵包──」下面接：「兩籃麵包！」再下面又接一次。唱到第六張椅子，麵包都快涼了，可是真的是兩籃。"
+      ]
+    },
+    {
+      "object": "stair-chairs",
+      "ending": "six-slates",
+      "talk": [
+        "椅背上掛著小黑板：「麵包，2 籃。」底下多了一行很小的字：「誰的襪子掉在第三張椅子？」",
+        "第三張椅子的黑板上畫了一隻海鷗，戴著頭盔。畫得很像藤壺騎士，也有一點像海鷗。"
+      ]
+    },
+    {
+      "object": "las",
+      "ending": "say-it-back",
+      "talk": [
+        "兩鍋豆子湯！……你看，我現在聽人家講話，會自己跟著念。昨天蒂莉罵我，我也念了一遍，她就笑出來了。"
+      ]
+    },
+    {
+      "object": "las",
+      "ending": "six-slates",
+      "talk": [
+        "樓上今天寫的是「15」，寫得比我的臉還大。我那個湯碗也回來了，洗得好乾淨，我都認不出來。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "聽完先念一遍",
+    "kind": "word",
+    "text": "聽完先念一遍給對方聽，真的有這條規矩，醫院裡就在用，叫做「覆誦」。醫生用說的交代事情，聽的人先記下來，照著念出來，讓醫生確認有沒有錯。數字最容易聽錯，英文的 fifteen 重音在後面，fifty 重音在前面，隔著口罩或電話就很難分。你下次幫人家訂便當，也可以試試看，掛電話以前說：「我再念一次，十五個，對嗎？」塔裡的六張椅子是編的。",
+    "sketch": [
+      "fifTEEN",
+      "FIFty",
+      "念一遍",
+      "對，沒錯"
+    ],
+    "sources": [
+      "https://www.ntch.ntpc.gov.tw/userfiles/2180700/files/109-110%E5%B9%B4%E5%BA%A6%E9%86%AB%E9%99%A2%E9%86%AB%E7%99%82%E5%93%81%E8%B3%AA%E8%88%87%E7%97%85%E4%BA%BA%E5%AE%89%E5%85%A8%E5%B7%A5%E4%BD%9C%E7%9B%AE%E6%A8%99(%E8%A1%9B%E7%A6%8F%E9%83%A8%E5%AE%9A%E7%A8%BF).pdf",
+      "https://www.sbs.com.au/language/chinese/zh-hant/podcast-episode/minipod-pronunciation-stress-syllables/t1hvkvgbs"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "六月八日晚上，潮塔底下擠滿了人，大家都在傳杯子。陶杯、錫杯、量米的小木杯，還有一個蛋杯，一個接一個往樓梯上送，像螞蟻搬家。你剛從船塢走過來，小龍已經排進隊伍裡了。牠連在排什麼都不知道。",
+      "en": "On the evening of June 8th, a long line of people stood under the tower. They were passing cups up the stairs. The dragon joined the line without asking why.",
+      "listen": "cups",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "las",
+      "expr": "excited",
+      "text": "讓一讓！第三十六個！……你們來得正好，快幫我想想，塔裡還有哪裡有杯子？我連漱口的都拿來了！",
+      "en": "Make way! That's number thirty-six! Can you think of any more cups in this tower? I have already taken the ones we use for brushing our teeth!",
+      "listen": "teeth",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "拉斯說，塔頂在開會。半個鐘頭以前，瑪芮傳話下來，要五十杯熱茶。一百二十級樓梯，誰也不想為了一句話爬上爬下，所以塔裡有個老辦法：每二十級擺一張椅子，椅子上坐一個人，聽見上面說什麼，就照樣往下說。",
+      "en": "There was a meeting at the top. Maree had asked for fifty cups of tea. A person sat on every twentieth step, and each one passed the message down to the next.",
+      "listen": "message",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "五十個人在上面開會？那個房間，我轉身都會打到櫃子耶。",
+      "en": "Fifty people are having a meeting up there? I can't even turn around in that room without hitting the cupboard!",
+      "listen": "cupboard",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "拉斯停了一下，又繼續洗杯子。他說，瑪芮大人做事，一向有她的道理。說不定是要把杯子排在窗臺上，看茶會不會晃，好算出船穩不穩。他越說越相信，把自己喝湯的大碗也洗乾淨，放到你手上。",
+      "en": "Las stopped for a moment. \"She always has a reason,\" he said. \"Maybe she wants to see if the tea shakes.\" Then he washed his own soup bowl and gave it to you.",
+      "listen": "reason",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "las",
+      "text": "這是第五十個！你走慢一點，牆邊都是人。熱水不用你們傳，水壺我自己提，我一喊「熱水」，全部的人都要貼著牆站好。",
+      "en": "This one is number fifty! Walk slowly. Nobody else carries the hot water. When I shout \"Hot water!\", everyone must stand against the wall.",
+      "listen": "wall",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "爐子上排著四個大水壺。拉斯說，一壺倒十五杯，三壺只有四十五杯，所以要煮到第四壺。你算了算，第四壺會剩下十杯的水。他說那個可以拿去澆塔頂的花。你記得很清楚，塔頂沒有花。",
+      "en": "Las had four big kettles on the stove. One kettle filled fifteen cups, so three were not enough. \"The rest is for the flowers upstairs,\" he said. There were no flowers upstairs.",
+      "listen": "kettles",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "你抱著湯碗往上走。第一個二十級，椅子上坐著藤壺騎士，牠替你把路上的人都喊到旁邊去，喊得牆上的灰都掉下來。再上去是芬恩，再上去是河對岸來的太太。你每經過一張椅子，坐著的人都看看那個碗，誰也沒有說什麼。",
+      "en": "You carried the bowl up the stairs and passed six chairs. Everyone looked at the bowl, and you could see they had a question. But nobody asked it.",
+      "listen": "question",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "塔頂沒有五十個人。長桌旁邊擠了十四個工頭，加上瑪芮，一共十五個。桌子、窗臺、櫃子上全是杯子，地上也有，大家把腳縮到椅子上，不敢放下來。有個工頭已經拿杯子疊了八層，正在想要不要疊第九層。",
+      "en": "There were only fifteen people in the room. Cups covered the table, the windows and the floor. One man had built a tower of cups, and he was thinking about making it higher.",
+      "listen": "floor",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "“I asked for fifteen.” 我要的是十五個。……你手上那一個，是碗。",
+      "en": "I asked for fifteen. The thing in your hands is not a cup. It is a soup bowl.",
+      "listen": "bowl",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "她已經數過兩次了，多了三十五個。她說，塔裡傳話傳了十二年，沒有出過錯。她想了一下，又改成：至少沒有人來告訴她出過錯。明天早上要傳的，是第八條船用幾桶漆。要是也多出三十五桶，那就不是喝茶的事了。",
+      "en": "There were thirty-five extra cups. \"We have done this for twelve years without a mistake,\" Maree said. \"Or maybe nobody told me. Tomorrow's message is about paint. Please find the chair that changed my words.\"",
+      "listen": "mistake",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "smile",
+      "text": "一定是有人耳朵不好！我來檢查耳朵！我看過醫生檢查，要叫他把嘴巴張開。",
+      "en": "Somebody has bad ears! I know how to check them. First, you ask the person to open his mouth!",
+      "listen": "ears",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "你拿了紙和筆，從最上面那張椅子開始，每個人都問同一句話：「你聽到的是幾個？」小龍跟在旁邊，負責叫人家張開嘴巴。第一張椅子上坐的是扛木頭的船工，他的小女兒坐在第三張，晃著兩隻腳。",
+      "en": "You began at the top chair and asked everyone the same thing: \"How many cups did you hear?\" The dragon came along and asked them all to open their mouths.",
+      "listen": "everyone",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "dock-worker",
+      "text": "十五啊。我還比給歐文看，一隻手張開，比三次。……喔，不對，樓梯轉彎了，他看不到我的手。",
+      "en": "Fifteen, of course. I even showed Owen with my hand, five fingers, three times. Oh, wait. The stairs turn there, so he couldn't see me.",
+      "listen": "fingers",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "五十。我聽得清清楚楚。你叫我張嘴巴做什麼？我七十四歲，牙齒一顆也沒有少。",
+      "en": "Fifty. I heard it very clearly. And why must I open my mouth? I am seventy-four, and I still have all my teeth.",
+      "listen": "clearly",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "第三張椅子上的女孩說：「五十。」第四張椅子上，河對岸來的太太也說：「五十。」你在紙上把這四個數字排成一排，不用再問了，誰都看得出來是哪裡不對。你在第二個數字旁邊寫了四個字：「歐文聽錯。」",
+      "en": "The girl on the third chair said fifty. The woman on the fourth chair said fifty, too. You thought you had your answer, so you wrote, \"Owen heard it wrong.\"",
+      "listen": "answer",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "你一面寫，一面念給小龍聽，念得很大聲，上面和下面的椅子都聽見了。有人說，也難怪，年紀到了嘛。歐文把你手上那張紙看完，站起來，彎下腰，把自己的厚坐墊夾到手臂底下。",
+      "en": "You read it out loud while you wrote, and everybody on the stairs heard you. \"Well, he is old,\" someone said. Owen read the paper. Then he stood up and picked up his cushion.",
+      "listen": "cushion",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "這個位子，給耳朵好的人坐吧。我回船塢去。船講話，我從來沒有聽錯過。",
+      "en": "Give this chair to someone with good ears. I am going back to my ships. I have never heard a ship wrong.",
+      "listen": "chair",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "學徒！我問到第五張了，芬恩說他聽到十五！我叫他嘴巴張大一點，他還是說十五！",
+      "en": "Apprentice! I asked Finn on the fifth chair, and he heard fifteen! I made him open his mouth wider, but he still said fifteen!",
+      "listen": "wider",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "你把這個數字補上去，紙上變成：十五、五十、五十、五十、十五。再往下，第六張的藤壺騎士聽到的又是五十。你看了三遍。歐文坐在第二張。他要是耳朵不好，害大家都跟著他錯，那第五張椅子怎麼會跑出一個十五來？",
+      "en": "Now your list said fifteen, fifty, fifty, fifty, fifteen, fifty. You read it three times. If Owen was the only problem, how could the fifth chair hear fifteen?",
+      "listen": "problem",
+      "next": "ch1"
+    },
+    "ch1": {
+      "type": "choice",
+      "prompt": "第四個人聽到五十，第五個人卻聽到十五。這中間出了什麼事？",
+      "options": [
+        {
+          "text": "第四個人聽到一個數字，傳出去的是另外一個",
+          "next": "b13a"
+        },
+        {
+          "text": "樓梯裡的回音，把五十又變回十五了",
+          "next": "b13b"
+        }
+      ]
+    },
+    "b13a": {
+      "type": "narration",
+      "text": "你低頭看自己寫的那一欄，上面只有一句話：「聽到幾個？」你沒有問過任何人：「那你跟下面說幾個？」一張椅子有兩頭，一頭聽，一頭說，你只問了其中一頭，就把歐文的名字寫上去了。",
+      "en": "You looked at your paper again. You had asked, \"What did you hear?\" But you had never asked, \"What did you say?\" You had only done half of the job.",
+      "listen": "half",
+      "next": "b14"
+    },
+    "b13b": {
+      "type": "narration",
+      "text": "小龍馬上跑去試。牠坐在第四張椅子喊「五十」，你在第五張聽，五十就是五十，試了三次都一樣。回音會把話吃掉一點，可是不會替人多加一點上去。你再看自己的紙，上面只寫了「聽到幾個」，沒有寫他們往下說了幾個。",
+      "en": "The dragon tried it three times. Fifty stayed fifty. An echo can eat part of a word, but it can't add a new one. Then you noticed that you had never asked what people said.",
+      "listen": "echo",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "narration",
+      "text": "你先跑下樓，追到塔門口，請歐文等一下。他夾著坐墊，沒有回頭，也沒有再往前走。你把紙翻到背面，畫了兩欄，從第一張椅子重新問起。這一次小龍沒有檢查嘴巴，牠幫你拿著墨水。",
+      "en": "You ran after Owen and asked him to wait. Then you turned the paper over, drew two lines of boxes, and asked everyone again. This time, the dragon held the ink.",
+      "listen": "ink",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "樓梯上的兩欄",
+      "text": "（第一次只問一欄，寫壞了。這一張才算數。）\n\n【第一張　扛木頭的船工】\n聽到十五，說出去十五。\n「我說了兩次。第二次比較大聲，因為底下有人打噴嚏。」\n\n【第二張　歐文】\n聽到五十，說出去五十。\n「我是覺得多了點。可是她說要，我就照著說。」\n\n【第三張　數海鷗的女孩】\n聽到五十，說出去五十。\n「我也覺得很多！屋頂上的海鷗全部叫來，也沒有五十隻。可是我爸爸說，傳話就是照著講。」\n\n【第四張　從河對岸來的太太】\n聽到五十，說出去十五。\n「那麼多杯子，要麻煩人家一個一個搬。我想一定是上面說錯了，就改成十五。……我是不是應該跟誰說一聲？」\n\n【第五張　芬恩】\n聽到十五，說出去五十。\n「開會啊，朋友！十五杯怎麼夠？萬一有人要喝第二杯，第三杯呢？我這是替客人想。」\n\n【第六張　藤壺騎士】\n聽到五十，說出去五十。\n「我在。我喊了三遍。沒有人聽不見。」\n\n【樓下　拉斯】\n聽到五十，送上去五十。\n「我就覺得怪怪的，所以我才想，是不是要拿來看船穩不穩。」\n\n【寫在最底下】\n說出去的跟聽到的不一樣，有兩個人。\n心裡覺得數目不太對的，有五個人。\n轉過頭，跟上一張椅子說「你再說一次」的，沒有。",
+      "glossary": [
+        {
+          "word": "欄",
+          "meaning": "表格裡直的一排"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q6-fifty-cups-p01-1",
+          "level": "retrieve",
+          "prompt": "從船工說出去，到拉斯把杯子送上去，數目在樓梯上一共變了幾次？",
+          "choices": [
+            "變了一次",
+            "變了兩次",
+            "變了三次",
+            "變了四次"
+          ],
+          "answer": 2,
+          "explanation": "船工說十五，歐文聽成五十，是第一次。太太改成十五，是第二次。芬恩又改成五十，是第三次。"
+        },
+        {
+          "id": "q6-fifty-cups-p01-2",
+          "level": "infer",
+          "prompt": "要是芬恩照著他聽到的數字往下說，拉斯會送幾個杯子上去？",
+          "choices": [
+            "十五個",
+            "三十五個",
+            "五十個",
+            "六十五個"
+          ],
+          "answer": 0,
+          "explanation": "芬恩聽到的是十五。他照著說，第六張椅子和拉斯聽到的就都是十五。"
+        },
+        {
+          "id": "q6-fifty-cups-p01-3",
+          "level": "interpret",
+          "prompt": "太太和芬恩改的數字相反，兩個人卻做了同一件事。是哪一件？",
+          "choices": [
+            "都怕樓下的人搬杯子搬得太累",
+            "都沒有聽清楚上面說的那句話",
+            "都想讓塔頂的客人多喝幾杯茶",
+            "都照自己想的改，沒有回頭問"
+          ],
+          "answer": 3,
+          "explanation": "太太往少的改，芬恩往多的改。他們都覺得數字怪，也都沒有請上一張椅子再說一次。"
+        },
+        {
+          "id": "q6-fifty-cups-p01-4",
+          "level": "evaluate",
+          "prompt": "有人說：「只要芬恩不改，杯子就對了，可見樓梯本來沒有毛病。」這句話哪裡站不住？",
+          "choices": [
+            "芬恩就算不改，藤壺騎士還是會自己喊成五十",
+            "第二張早就聽錯了，是太太剛好猜中，才會對",
+            "拉斯本來就打算送五十個，跟樓梯沒有關係",
+            "瑪芮也許真的說過五十，只是她自己忘記了"
+          ],
+          "answer": 1,
+          "explanation": "歐文那裡已經從十五變成五十。後面變回十五，是太太猜的。下一次換一個數字，就不一定猜得中。"
+        }
+      ],
+      "next": "b15"
+    },
+    "b15": {
+      "type": "narration",
+      "text": "你念完，樓梯上只剩下拉斯洗杯子的聲音。芬恩先笑，笑到一半，發現沒有人陪他，就把帽子拿下來搧風。河對岸來的太太把布包抱在胸前，往上看看，又往下看看。",
+      "en": "You read it out loud. Finn laughed, but no one laughed with him, so he used his hat as a fan. The woman looked up the stairs, and then down.",
+      "listen": "fan",
+      "next": "b15a"
+    },
+    "b15a": {
+      "type": "line",
+      "speaker": "far-bank-woman",
+      "text": "原來可以往上問啊。我還以為，坐在這種椅子上，只能往下講。",
+      "en": "So I can ask the person above me? I thought these chairs only worked in one direction.",
+      "listen": "direction",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "narration",
+      "text": "你走到塔門口，把那張寫著「歐文聽錯」的紙撕成兩半，跟他說對不起，你只問了一半，就先寫了他的名字。歐文把坐墊換到另外一邊夾著，想了想。",
+      "en": "You went to Owen and tore the old paper in half. \"I'm sorry,\" you said. \"I only asked half of the question, and I wrote your name down.\"",
+      "listen": "sorry",
+      "next": "b17"
+    },
+    "b17": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "聽錯是真的，這個你沒有冤枉我。……不過我只錯了一次，後面他們改了兩次。這樣算起來，我還是最省的。",
+      "en": "I did hear it wrong. That part is true. But I made one mistake, and they changed it twice. So I am still the cheapest one here.",
+      "listen": "cheapest",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "還有一件事沒有弄清楚。歐文耳朵不差，船工也說得夠大聲，十五怎麼會變成五十？大家回到自己的位子，請瑪芮照原來的樣子，用原來那句海語再說一次。你擠在歐文旁邊，跟他分一塊坐墊。",
+      "en": "But why did fifteen turn into fifty? Everyone went back to their chairs, and Maree said the same words again. You sat next to Owen and shared his cushion.",
+      "listen": "shared",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "“Send up fifteen cups, please, and keep the kettle hot.”",
+      "en": "Send up fifteen cups, please, and keep the kettle hot.",
+      "listen": "fifteen",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "船工接著往下喊。聲音撞到彎彎的石牆，又彈回來，前一個字的尾巴疊在後一個字上面。你聽見的是：「Send up fif──cups。」中間那一截，像被誰咬了一口。你和歐文互相看了一眼。你剛剛也以為是五十。",
+      "en": "The worker shouted it down the stairs. The sound hit the round wall and came back. You heard, \"Send up fif... cups.\" The middle was gone. You thought it was fifty, too.",
+      "listen": "middle",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "finn",
+      "expr": "smile",
+      "text": "啊哈，這個我會！“Fif-TEEN.” 十五，重的在後面。“FIF-ty.” 五十，重的在前面。你們這條樓梯，專門吃後面。",
+      "en": "Aha, I know this one! Fifteen is heavy at the end. Fifty is heavy at the front. And your stairs like to eat the end of every word.",
+      "listen": "heavy",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "後面那半句倒是沒有被吃掉。「水壺要一直是熱的。」四個水壺，現在都還在冒煙。",
+      "en": "At least they didn't eat the second half. \"Keep the kettle hot.\" All four kettles are still hot.",
+      "listen": "second",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "第二次傳話",
+      "text": "瑪芮把窗子關上，站在樓梯口，把同一句話又說了一遍。這一次，她說得沒有比較大聲，也沒有比較慢。她說，明天、後天，她都會是這個樣子說話，要試就試平常的。\n\n船工往下喊。歐文把一隻手放在耳朵後面。\n\n他聽完，沒有馬上往下說。底下的女孩抬頭等著，再底下的太太也抬頭等著。等了幾口氣那麼久，歐文忽然轉過身，朝上面吼：\n\n「你說的是十五，還是五十？」\n\n船工嚇了一跳。他在這條樓梯上傳了三年的話，從來沒有人往上問過，一時不知道該怎麼辦，只好也轉過身，朝瑪芮喊：「他問，是十五，還是五十！」\n\n塔頂的十四個工頭都把頭伸了出來。\n\n瑪芮把手放在欄杆上，往下看。從她那裡看不到歐文，只看得到一截一截彎下去的牆。\n\n「十五。」她說，「一隻手，三次。」\n\n「一隻手，三次！」船工喊。\n\n「一隻手，三次。」歐文說。\n\n「一隻手，三次！」女孩把五根手指張開，舉得高高的，比了三次。太太也比了三次。芬恩本來已經張開嘴了，看看自己的手，又看看太太，老老實實地比了三次。藤壺騎士戴著鐵手套，張不太開，牠就用腳跺，一共跺了十五下，跺得整座塔都知道了。\n\n拉斯在樓下聽完，對著上面回喊：「一隻手，三次！那多的三十五個怎麼辦？」\n\n這一句，他們沒有請誰改，一張椅子一張椅子傳上去，一個字都沒有少。",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "瑪芮看著滿屋子的杯子，看了一圈。四壺水都燒好了，倒掉可惜。她把剛才那句話想了想，朝樓梯口說：「杯子既然都上來了，那就叫人也上來。」這一句傳得最快，還沒有傳到底，樓下的人已經在爬樓梯了。",
+      "en": "Maree looked at all the cups. The water was hot already. \"The cups are up here,\" she said, \"so send up the people, too.\" This message went down very fast.",
+      "listen": "people",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "塔頂坐不下，大家就在樓梯上喝。拉斯把水壺一個一個提上去放好，才准大家坐，從第一級排到最後一級。補網的人來了，看鐘的人也來了。藤壺騎士也分到一杯，牠掀開面罩，把整杯茶倒進自己的頭盔裡，站得直直的，等著。",
+      "en": "There was no room at the top, so everybody drank tea on the stairs. Las carried the hot kettles up first, before anyone could sit down. The knight opened his helmet, poured the tea inside, and stood there, waiting.",
+      "listen": "poured",
+      "next": "c07a"
+    },
+    "c07a": {
+      "type": "line",
+      "speaker": "barnacle-knight",
+      "text": "熱的。我在。……再一杯。",
+      "en": "It is hot. I am here. One more cup, please.",
+      "listen": "hot",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "明天開始，要傳的是漆、是釘子、是繩子。這條樓梯還會再吃字。你問過了每一張椅子，你說，往後怎麼傳？",
+      "en": "Tomorrow we will send messages about paint, nails and ropes. These stairs will eat more words. You talked to every chair. What should we do from now on?",
+      "listen": "ropes",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "大家端著茶，一起替你出主意。有人說，聽完先念給上一個人聽，對了再往下傳，這樣最牢，就是慢，漆都乾了話還沒有傳到。有人說，每張椅子掛一塊小黑板，看得見就不會聽錯，可是藤壺騎士的鐵手套抓不住粉筆。",
+      "en": "Everyone had an idea. You could say the words back before passing them on, but that is slow. Or you could hang a slate on each chair, but the knight can't hold chalk.",
+      "listen": "chalk",
+      "next": "ch2"
+    },
+    "ch2": {
+      "type": "choice",
+      "prompt": "兩個辦法都有人贊成，也都有一點麻煩。你選哪一個？",
+      "options": [
+        {
+          "text": "聽完先念一遍給上一個人聽，對了再往下傳",
+          "next": "d01"
+        },
+        {
+          "text": "每張椅子掛一塊小黑板，寫給下一個人看",
+          "next": "e01"
+        }
+      ]
+    },
+    "d01": {
+      "type": "narration",
+      "text": "第二天早上，第一句話是「白漆三桶」。船工說完，歐文念一遍，船工點頭，歐文才往下說。傳到底，太陽都照進門口了，拉斯的麵糰也多發了一倍。可是送到船塢的漆，真的是三桶，一桶也沒有多。",
+      "en": "The next morning, the message was \"Three buckets of white paint.\" Everyone said it back first. It was slow, but three buckets came to the ship house, and not one more.",
+      "listen": "buckets",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "念著念著，有人嫌無聊，加了一點調子。女孩把尾巴拉長，太太在底下接，接到後來，傳話變成了唱歌。工頭們上樓，走一走就會停下來，等第三張椅子唱完那個高音，才繼續往上走。",
+      "en": "Soon someone added a tune. The girl made the last word long, and the woman joined in below. Passing a message became singing. People stopped on the stairs just to listen.",
+      "listen": "tune",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "我這把年紀，還要一天到晚跟人家唱「兩籃麵包」。……你站過去一點，你擋到我換氣了。",
+      "en": "At my age, I have to sing \"two baskets of bread\" all day long. Move over a little, please. I need room to breathe.",
+      "listen": "breathe",
+      "next": "z1"
+    },
+    "z1": {
+      "type": "ending",
+      "endingId": "say-it-back",
+      "title": "每張椅子都先念一遍再傳",
+      "entry": "「兩籃麵包──」從塔頂唱下來，一張椅子接一張椅子，唱到第三張，女孩把尾巴拉得好長，工頭們都停在樓梯上等她換氣。歐文說他這把年紀不唱歌，可是他坐得最直，肚子吸得最飽。三十五個杯子搬了一個早上才搬回廚房。拉斯的湯碗沒有回來，瑪芮拿去放炭筆了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 12
+        }
+      ]
+    },
+    "e01": {
+      "type": "narration",
+      "text": "第二天早上，六張椅子都掛上了小黑板。瑪芮寫的是阿拉伯數字，寫得很大。歐文不用把手放在耳朵後面了，他抬頭一看，低頭照抄。傳到藤壺騎士那裡，牠抓不住粉筆，就把整塊黑板拿下來，抱著走下樓給拉斯看。",
+      "en": "The next morning, six small slates hung on the chairs. Maree wrote her numbers very big. The knight couldn't hold chalk, so he carried the whole slate down to Las.",
+      "listen": "slate",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "narration",
+      "text": "樓梯安靜了很多，聽得見海。不過黑板還有空的地方。先是女孩在數字旁邊畫了一隻海鷗，隔天芬恩在底下寫了一個笑話，再隔天，那位太太也用很小的字寫了一句：「今天的麵包很好吃。」",
+      "en": "The stairs were quiet now, and you could hear the sea. But the slates had some empty space. The girl drew a seagull on hers. Then Finn wrote a joke.",
+      "listen": "empty",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "“Two baskets of bread. Who lost a sock?” ……後面這一句，不是我寫的。先不要擦，等襪子有人領了再說。",
+      "en": "\"Two baskets of bread. Who lost a sock?\" I did not write the second part. Leave it there until someone comes for the sock.",
+      "listen": "sock",
+      "next": "z2"
+    },
+    "z2": {
+      "type": "ending",
+      "endingId": "six-slates",
+      "title": "樓梯上掛了六塊小黑板",
+      "entry": "最上面那一塊寫著大大的「15」。第二塊沒有字，歐文只畫了一隻手，五根手指張得開開的。第三塊有一隻戴頭盔的海鷗。第五塊是芬恩的笑話，寫到一半沒有地方了。藤壺騎士抓不住粉筆，牠每天早上抱著整塊黑板走下樓，走一步，黑板敲一下牆。欄杆上掛著一隻襪子，晃啊晃，等了三天，還沒有人來領。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 12
+        }
+      ]
+    }
+  }
+}

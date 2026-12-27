@@ -25,7 +25,7 @@ export const roundOf = (c: Chore, p: Progress) => c.rounds[(p.chores[c.id]?.time
 export function tend(z: Zone, f: FolkFile | undefined, p: Progress): Zone {
   const fresh = new Map((f?.chores ?? []).filter((c) => p.chores[c.id] && !choreReady(p.chores[c.id], answeredOf(p))).map((c) => [c.on, c.after]));
   if (!fresh.size) return z;
-  const look = (o: ZoneObject): ZoneObject => { const a = fresh.get(o.id); return a && !o.changed ? { ...o, tended: a.talk, sprite: a.sprite ?? o.sprite } : o; };
+  const look = (o: ZoneObject): ZoneObject => { const a = fresh.get(o.id); return a ? { ...o, tended: a.talk, sprite: o.changed ? o.sprite : a.sprite ?? o.sprite } : o; };
   return { ...z, objects: z.objects.map(look), rooms: z.rooms?.map((r) => ({ ...r, objects: r.objects.map(look) })) };
 }
 

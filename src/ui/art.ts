@@ -63,9 +63,17 @@ export const PEOPLE: Readonly<Record<string, string>> = {
   莎妲: 'sada', 蕾妮: 'laney', 德魯: 'drew', 伊娜: 'ina', 瑟芙: 'seve', 奧本: 'auburn',
   寇爾: 'kober', 諾亞: 'noah', 桃樂: 'dolly', 提歐: 'theo',
   敏蒂: 'mindy', 彼得: 'peter', 晾衣繩後的男孩: 'peter', 約瑟: 'joseph', 蘇菲: 'sophie',
+  // 六年級支線：書塔
+  泰歐: 'teo', 康妮: 'connie', 伍德: 'wood', 卡斯帕: 'caspar', 琴恩: 'jean', 走廊裡的空盔甲: 'hollow-armor-blank', 提燈的空盔甲: 'hollow-armor-restored', 算錯帳的酒杯小妖: 'tankard-imp-blank', 算對帳的酒杯小妖: 'tankard-imp-restored', 栽進水桶的飛龍: 'parchment-wyvern-blank', 送信的羊皮飛龍: 'parchment-wyvern-restored', 羽筆鷹女: 'quill-harpy-restored', 掃落葉的老先生: 'leaf-sweeper', 法蘭: 'fran', 羅莎: 'rosa', 騎驢子的醫生: 'donkey-doctor', 木匠: 'tower-carpenter', 木匠的小徒弟: 'plane-boy', 咬袖子的書: 'chained-tome-blank', 想起名字的書: 'chained-tome-restored', 送紙來的阿姨: 'paper-carrier',
   // 灰渡的人（docs/npc-list.md）；阿石就是洛伊、哈維就是船長，同一個人用同一張臉
   薩羅: 'rope-saro',
   汀娜: 'granny-ink', 赫姆: 'hemm', 尼可: 'nico', 珂拉: 'cora', 埃德: 'edd', 佩格: 'peg', 羅德: 'rhodes', 約恩: 'yorn', 炘妮: 'bread-girl', 莉絲: 'sitter-liss', 葛瑞: 'grinder-grey', 小蘆: 'ribbon-woman', 小八: 'little-eight', 哈維: 'captain',
+  // 六年級支線（docs/npc-list.md）
+  大鬍子的大哥: 'big-beard', 修車的大叔: 'cart-fixer', 賣掃把的老木: 'broom-mu', 賣畚箕的老木: 'pan-mu', 趕車的大叔: 'birch-driver', 管糧車的大哥: 'cart-boss', 第十七圈的圈長: 'ring-head', 說話小聲的太太: 'soft-wife', 第六十二圈的圈長: 'other-head', 帶蘿蔔的阿嬤: 'radish-granny', 放石子的小男孩: 'stone-boy', 新婚的先生: 'groom', 新婚的太太: 'bride', 養羊的阿伯: 'goat-uncle', 黑山羊: 'black-goat', 很有學問的先生: 'arrow-man', 小栗: 'little-chestnut',
+  // 六年級支線（潮塔、路塔；docs/npc-list.md）
+  修船的哥哥: 'boat-brother', 修船的妹妹: 'boat-sister', 雷夫: 'ralph', 想撐船的男孩: 'pole-boy', 男孩的爸爸: 'pole-father', 數海鷗的女孩: 'gull-girl',
+  量東西的酒杯小妖: 'tankard-imp-restored', 外礁的霧鐘: 'fog-bell-restored', 水蛇: 'river-serpent-restored', 會唱歌的船首像: 'prow-siren-restored',
+  雪莉: 'shelly', 雪莉的外婆: 'shelly-grandma', 戴貝殼的男孩: 'sea-kid', 雷尼的阿姨: 'renny-aunt', 妮塔: 'nita', 烤麵包的爸爸: 'bread-dad', 種菜的媽媽: 'garden-mom',
   布蘭: 'bran', 茉莉: 'molly', 老師: 'teacher', 皮普: 'pip', 希爾薇: 'sylvie',
 };
 /** 沒有這個表情時，依序改用相近的 */

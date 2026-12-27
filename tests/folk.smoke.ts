@@ -65,7 +65,7 @@ describe('內容', () => {
       }
       for (const s of f.signs) if (!find(s.on)) bad.push(`${f.zone} 沒有 ${s.on}`);
       const said = [...Object.values(f.greet).flat().map((l) => l.text), ...f.chores.flatMap((c) => [c.ask, ...c.after.talk, ...c.rounds.flatMap((r) => [r.prompt, r.thanks])])];
-      for (const t of said) { if (seen.has(t) && !/點出來。$/.test(t)) bad.push(`重複：${t}`); seen.set(t, f.zone); }
+      for (const t of said) { if (/希爾薇|騎士小姐/.test(t)) bad.push(`她不在的時候也會說到這句：${t}`); if (seen.has(t) && !/點出來。$/.test(t)) bad.push(`重複：${t}`); seen.set(t, f.zone); }
       expect(bad).toEqual([]);
     }
   });

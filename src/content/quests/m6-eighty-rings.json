@@ -233,13 +233,13 @@
     "a10a": {
       "type": "narration",
       "text": "葛蘭說，他從前也是這樣想的，一鎮一鎮地分，報上來的數目每次都很漂亮，漂亮得讓他睡不著。寇爾在旁邊說，那就兩種都試試看，今天天氣好，坐錯了，站起來拍拍屁股就好。",
-      "en": "Glenn says he did it that way for years. The numbers were always beautiful, and that worried him. \"Then let us try both,\" says Kober.",
+      "en": "Glenn says he did it that way for years. The numbers were always beautiful, and that worried him. \"Then let us try both,\" says Cole.",
       "next": "a11"
     },
     "a10b": {
       "type": "narration",
       "text": "葛蘭說，他也想過，可是他想到自己第一次來衡塔，誰也不認識，看見有人算錯了，回家想了三天才敢說。寇爾在旁邊說，那就兩種都試試看，今天天氣好，坐錯了，站起來就好。",
-      "en": "Glenn says that when he was new here, he once saw a mistake. He was too shy to say it for three days. \"Then let us try both,\" says Kober.",
+      "en": "Glenn says that when he was new here, he once saw a mistake. He was too shy to say it for three days. \"Then let us try both,\" says Cole.",
       "next": "a11"
     },
     "a11": {
@@ -334,7 +334,7 @@
       "type": "line",
       "speaker": "sophie",
       "text": "好！……寇爾叔叔說，一圈至少要兩個地方的人。那我們對門村，算一個地方，還是兩個？",
-      "en": "Hello! Kober says a circle needs people from two places. Is our village one place or two?",
+      "en": "Hello! Cole says a circle needs people from two places. Is our village one place or two?",
       "next": "b08"
     },
     "b08": {
