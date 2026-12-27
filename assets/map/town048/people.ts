@@ -34,7 +34,7 @@ const cast: Record<string,string> = {
   來聽消息的人:'pearl', 羅倫:'torben', 六口人家的爸爸:'barney',
   唱歌的女孩:'ochre', 排隊的小女孩:'braid-girl', 綁辮子的女孩:'braid-girl',
   牧場的大嬸:'apron', 撿羊毛的女孩:'ochre', 來玩的牧場孩子:'braid-girl',
-  杜克:'ferryman', 守路的人:'hunter', 戴帽子的人:'traveller', 伙房的大嬸:'bess', 送紙來的阿姨:'apron',
+  杜克:'ferryman', 席妮:'pena', 戴夫:'barlow', 凱雅:'emma', 新來的燒水工:'barlow', 做起司的一家:'bess', 守路的人:'hunter', 戴帽子的人:'traveller', 伙房的大嬸:'bess', 送紙來的阿姨:'apron',
   戴皮帽的人:'hunt', 守牌子的人:'flax',
 };
 const role: Record<string,string> = {
