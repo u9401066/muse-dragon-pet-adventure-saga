@@ -5955,6 +5955,18 @@
 | `map/folk066/shipwright.webp` | 鎮民巡路三向各六格 | 1176×672 WebP | 158636 | `a15e9c7d53a0ab118a03e6e676521068237d40c84bf16ae0db4f4cb782babf15` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
 | `map/wheel055/loose.webp` | 石磨鎮水車初訪，裂板拍水 | 640×320 WebP | 76612 | `8df27d4543cab86eeec2c6188f654df501f1eafb0e4d64afe59e773864323845` | Codex 以 ImageGen 原創，依遊戲劇情繪製並轉為 WebP |
 | `map/wheel055/mended.webp` | 石磨鎮水車回訪，換上淺色新木板 | 640×320 WebP | 75540 | `e9b458fb3e05c07d4d84ece53d7d6e59b92f3b89603e2b2ece19daa3109b16f8` | Codex 以 ImageGen 原創，依遊戲劇情繪製並轉為 WebP |
+| `map/streets/common/folk-01.webp` | 街坊閒聊 | 192×111 WebP | 8080 | `ba09138fca440340e5fdc16eb09551edd3c4eb282e46621ccd7338c12162f332` | OpenAI ImageGen 原創，提示詞見 [街景 folk](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/common/folk-02.webp` | 街坊等候 | 192×109 WebP | 9856 | `949bdb9931201ecf384540f3b6fa3b2c3d2153152935521ecedbb175e978bde1` | OpenAI ImageGen 原創，提示詞見 [街景 folk](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/common/folk-03.webp` | 街坊挑水 | 192×114 WebP | 10974 | `ec8d0d88ea87284ec03ac998525f91eba4be7646fab2825e87f5b3f7ff983213` | OpenAI ImageGen 原創，提示詞見 [街景 folk](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/common/folk-04.webp` | 街坊補籃子 | 192×103 WebP | 8626 | `324cc8354deda8f30b2322e97478d71e4886949d43b4d34956fc234de577ca60` | OpenAI ImageGen 原創，提示詞見 [街景 folk](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/common/folk-05.webp` | 街坊帶孩子 | 192×106 WebP | 6532 | `00d7ec465588a928d3c28bb47ce55ddd2ed30f8a0f184ad66a33eb657950ba9b` | OpenAI ImageGen 原創，提示詞見 [街景 folk](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/common/folk-06.webp` | 街坊賣竹籃 | 192×108 WebP | 10220 | `463fa1868caf1c8e5de15f3e0c67548e95cf9c0702bee95b3eb31e990def22da` | OpenAI ImageGen 原創，提示詞見 [街景 folk](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/common/folk-07.webp` | 街坊閒聊背面 | 192×101 WebP | 6978 | `b14b225e4852438da7b3f65403af0734eef15f4d62da4dbc51500cfaf1bc6b05` | OpenAI ImageGen 原創，提示詞見 [街景 folk](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/common/folk-08.webp` | 街坊排隊背面 | 192×108 WebP | 10036 | `7b38899b868b74f27eaaaa8a9f279efea63801b90ef31e9b76c3e20f392e9480` | OpenAI ImageGen 原創，提示詞見 [街景 folk](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/common/folk-09.webp` | 街坊提水背面 | 192×106 WebP | 7488 | `9959502238b4529d210b67d36a151584a9493a07810f657b91acc9462008a890` | OpenAI ImageGen 原創，提示詞見 [街景 folk](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/common/folk-10.webp` | 街坊修車背面 | 192×95 WebP | 8426 | `3c407b7c2a8ed3327837c8e29f1def3da683830410f9e0d3452afd79ce3b1d4e` | OpenAI ImageGen 原創，提示詞見 [街景 folk](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/common/folk-11.webp` | 街坊帶孩子背面 | 192×112 WebP | 6484 | `358f29b45469db8263c1f80ae9da3bd98f9bb9da983250600c029a0e72f89544` | OpenAI ImageGen 原創，提示詞見 [街景 folk](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/common/folk-12.webp` | 街坊買菜背面 | 192×108 WebP | 10088 | `ec37be08fb5d872f9b92114cfa36078fe1a8589d27eeabf2b924fc62301bf1f1` | OpenAI ImageGen 原創，提示詞見 [街景 folk](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
 | `map/wheel055/rain0.webp` | 街道一邊是乾的，另一邊的石板上還積著水。 | 640×320 WebP | 54352 | `a4e60c94902293ae89c0e60da04155f85de1daeb243d90f5fb5dd4a7c71c82a5` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
 | `map/wheel055/rain1.webp` | 屋簷下的靴子一雙挨著一雙，鞋尖都朝著街。 | 640×320 WebP | 45296 | `108801a96ca3964c6b984f63ac3c5e94a8812806b2c760566494c3ca25cabd19` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
 | `map/wheel055/blue0.webp` | 三隻長尾藍鵲排成一列，飛過溪谷。 | 640×320 WebP | 51570 | `e6fc80a3dae8a43c69f4bca38e48f48e11d45316ee6496d80c935cec71da838f` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
