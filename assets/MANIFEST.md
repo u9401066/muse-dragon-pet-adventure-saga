@@ -6035,3 +6035,201 @@
 | `items/item-four-maker-chair.webp` | 四種腳的椅子 | 256×256 WebP | 17518 | `c7f2cd884f5bbe1b6392ad294c9b8c97239186d1378263a93534aeec3bf48794` | 木頭小扶手椅，四隻腳形狀都不同：一隻圓、一隻方、一隻有螺旋、一隻刻了魚，微微歪向一邊 |
 | `items/item-coral-low-wall.webp` | 洞洞石小矮牆 | 256×256 WebP | 24488 | `3125157fe4bed041ae5b4ff4d62707140474e2b74dcfb3f903013703845ba5e3` | 白灰色珊瑚石疊成的弧形矮牆，石頭滿是小孔，縫裡長一棵小青菜，圍起來的地方鋪著草蓆 |
 | `items/item-old-lantern-nightlight.webp` | 舊燈罩夜燈 | 256×256 WebP | 16838 | `10e253963030acb9eb25c502a07d8cff28535fc813174aa1ffb7fe0cdc3ab667` | 大型多面玻璃燈罩，銅框有海水鏽痕，一格玻璃有細裂紋，用鉛條補過。裡面一根小蠟燭，光斑灑開 |
+
+## 四、六年級的裝備、材料與見聞（160 件）
+
+原創美術使用 OpenAI ImageGen，分切、透明邊界與 WebP 編碼使用 Sharp，交由遊戲依物品代號登記。
+
+| 檔案 | 名稱 | 尺寸與格式 | 位元組 | SHA-256 | 畫面 |
+|---|---|---|---:|---|---|
+| `items/item-pit-bark-vest.webp` | 坑木皮背心 | 256×256 WebP | 23514 | `5b38789f27352c13ddcfd6a7a554e357f3a2e85e0cd8ff8f4806af3e471c4bf8` | 深褐色厚樹皮一片片縫在棕色皮背心上，樹皮紋路很粗，胸前三個木扣，左下角少一片，露出皮底 |
+| `items/item-short-red-smock.webp` | 剪短的紅罩衫 | 256×256 WebP | 15330 | `0359a823e64cbc731f91954a7d2f4cf2099dd4fb511b3f13f03dc093f97ba516` | 洗成磚紅色的粗布罩衫，下襬剪短、毛邊沒有收，領口內側還留一點白 |
+| `items/item-granny-soft-shoes.webp` | 阿嬤的軟底鞋 | 256×256 WebP | 14654 | `0d5b3adf842f90ee7e96cd9132c1047aeb4e90808eab7ff798f1ddbeab88089c` | 灰藍色軟布鞋，底很薄，鞋頭磨得發亮，旁邊一條細棉繩鞋帶 |
+| `items/item-flat-nail-boots.webp` | 平頭釘礦靴 | 256×256 WebP | 13228 | `60e32e8d49dbad2a691ebd2528e14e0f181dbac72f5658f6a57392723544837d` | 高筒深棕皮靴，一隻側躺露出鞋底，整齊的平頭鐵釘，鞋口有兩條扣帶 |
+| `items/item-clapping-gloves.webp` | 一直拍手的手套 | 256×256 WebP | 18340 | `48198f0775b6cdfbe81f00f97a9fe73221557736bbaccbaddb0d1562d8135e56` | 一雙淺褐皮手套，兩隻手心正要合起來，手心各有一團墨漬，指縫飄一絲黑墨 |
+| `items/item-beam-knock-chip.webp` | 老梁的敲痕石 | 256×256 WebP | 16254 | `359fba7a313dfa6ecbf3edde4ebd7a47453f7ced0d023b262c4772ef4b6fbefc` | 灰褐色石片，平的那面有三個並排的淺圓坑，邊緣有礦石亮點 |
+| `items/item-box-old-hinge.webp` | 送單箱的舊鉸鏈 | 256×256 WebP | 18224 | `63279090ba6a5283de1c180bd2bee085215227dcb768f8ff2c92d00fd8f87881` | 生鏽的鐵鉸鏈，兩片葉片半開，軸磨得很亮，一邊只剩兩顆釘子 |
+| `items/item-red-wash-sand.webp` | 洗礦池的紅砂 | 256×256 WebP | 17920 | `33e8cb5d63c639db85a783e517a6184cd087233d7d1a5fb7e593f76feeccfe1d` | 一小堆細紅砂，裝在淺木碟裡，表面有手指抹過的痕跡 |
+| `items/item-torben-first-mallet.webp` | 托本的第一把木槌 | 256×256 WebP | 11344 | `f7861415a14cda02332feac0fc7648472d7621a78cdaa66d8f92692d94a69a8f` | 短柄木槌，槌頭缺一角，握把磨得發亮，繫著一小段麻繩 |
+| `items/item-three-dent-lid.webp` | 有三個凹痕的鍋蓋 | 256×256 WebP | 15758 | `e15b2b31a04b6491f349b51a7f9e9e83a123dce67aa7f69810c0c83b70f6e31f` | 舊錫鍋蓋，邊緣有三個靠在一起的小凹痕，木頭提鈕換過一次 |
+| `items/item-dirk-forgotten-knot.webp` | 忘了記什麼的結 | 256×256 WebP | 6896 | `25251d2cb8fd86c6d4533c183ccce43670b55c939de6fe8df39d55844f210136` | 短麻繩，中間一個特別大的結，兩旁有五六個小結 |
+| `items/item-red-flower-hanky.webp` | 繡紅花的手帕 | 256×256 WebP | 14178 | `5e4ec7661873269ea5516cf6e4ec41a5a6a9961b3d8c6443d64fb5c3b0611d25` | 洗成淡紅色的方手帕，四個角各繡一朵深一點的小紅花，摺成三角 |
+| `items/item-smile-paintbrush.webp` | 畫笑臉的紅漆刷 | 256×256 WebP | 13442 | `d68ee00c669915b9e2f26682626b39b238102510ee6d51ee01b39691eb31a6eb` | 扁木刷，刷毛硬硬的黏著乾紅漆，握把上有一個紅色拇指印 |
+| `items/item-sleepwashed-bowl.webp` | 夢裡洗的湯碗 | 256×256 WebP | 10360 | `f5e8b64a7567f71828e0e313212a8b90f03d253bd18abbee9e8639bdaf0c84bf` | 很亮的白陶大湯碗，倒映一扇小窗，碗底有細裂紋 |
+| `items/item-bean-barrel-button.webp` | 豆子桶裡的鈕扣 | 256×256 WebP | 10930 | `8d0f0f66d9a396e80378c51a9e9e42df16c7235326981be618021a5d8bfcd96d` | 深藍色四孔鈕扣，邊緣一小塊燙焦，旁邊兩顆乾黃豆 |
+| `items/item-off-key-feather.webp` | 黃鳥換下的羽毛 | 256×256 WebP | 12104 | `3fa90cb440813e0cf53a649d049c27da09af162991e92dc53ccae44c3519cf6d` | 一根鮮黃色小羽毛，尾端白色，羽軸微彎 |
+| `items/item-lamp-shutter-gloves.webp` | 扳燈手套 | 256×256 WebP | 21034 | `3dc5bfd6890b08282fbb466a700fb9882e8ec11fc380c1dcd1e98916e3edaea4` | 左右對稱的灰色厚手套，手心縫方形皮塊，邊緣有油漬 |
+| `items/item-fifteen-dot-ring.webp` | 十五點的戒指 | 256×256 WebP | 19826 | `dd572803b5a3b133cb4bb2c68af0ba483da72aa36174084f5c896fe4ff1c2610` | 銀色寬戒指，外圈可以轉，上面一圈小圓點，其中一點漆成白色 |
+| `items/item-tunnel-leather-helm.webp` | 坑道硬皮盔 | 256×256 WebP | 16616 | `686195fee2338fa0905d914f57542099b3fb540e60ad798cf95492af50d30b05` | 黑褐色硬皮圓盔，頂上有一道加厚的脊，帽帶換成船繩，邊緣黏一小片乾海帶 |
+| `items/item-two-buckle-belt.webp` | 雙扣礦工帶 | 256×256 WebP | 15302 | `f17461c6c6266fed30458b9ccc1e57eec7e65b2d09de98dfcc21086fd1d1def0` | 寬皮帶，前後各一個大鐵扣，帶身沾紅土，中間有一個工具環 |
+| `items/item-clanging-helm.webp` | 愛敲鐘的頭盔 | 256×256 WebP | 12976 | `854ed28a5213edb8b1e4ee8d7ba155e06e74796a15b07403d519e9326f7b677b` | 鐵盔倒影像一口鐘，盔裡垂下一條像鐘繩的黑墨，兩側有震動的細線 |
+| `items/item-lantern-moth-dust.webp` | 大蛾的銀翅粉 | 256×256 WebP | 18344 | `00a8faab266d31bb89b10137fce66fd67dd4790f9881f049c39c51a3e8aa57cb` | 小玻璃碟裡一撮銀白色鱗粉，碟邊有銀色指印，微微發亮 |
+| `items/item-fog-bell-belly-sand.webp` | 霧鐘肚子裡的沙 | 256×256 WebP | 16114 | `d901709610a27f30cd0963b3fc7d8dab858d8e2a111cd559d19d3a5ff666a6da` | 灰白細沙一小堆，裡面混著碎貝殼和綠銅屑，旁邊插一支長湯匙 |
+| `items/item-tide-worn-glass.webp` | 海水磨圓的玻璃 | 256×256 WebP | 12400 | `51b00505a1fe375cc59a70db61e82fb99c2d24b05128cef76502ae60dd2c603c` | 三片磨圓的霧面玻璃，海綠、淺藍、白色，邊緣透光 |
+| `items/item-big-letter-salt-jar.webp` | 字很大的鹽罐 | 256×256 WebP | 18176 | `3b498cb6fd77eab30dd4702f4d780539305944c333b711c65db2eea92c813a21` | 白陶罐配木蓋，罐身用很大的黑字寫 SALT，字母占滿一面，罐口有鹽粒 |
+| `items/item-railing-pudding-spoon.webp` | 船邊撿到的小木匙 | 256×256 WebP | 10202 | `7de3c02bed220798a61b7ff2f4f7c6e2bcdcab9709f859377c2701951dc3a3ee` | 小木匙，匙面黏著一點乾掉的淡黃色布丁，握把有一道被夾過的痕跡 |
+| `items/item-doorframe-pad.webp` | 門框上的軟布 | 256×256 WebP | 15866 | `56b8a28a5aaf8cc4232bddb29a7a1122648c0b6f84c659dd18eece59544b562e` | 捲起來一半的米色厚布，上面一排深淺不同的橢圓形額頭印 |
+| `items/item-eyebrow-brush.webp` | 畫眉毛的小刷子 | 256×256 WebP | 5696 | `b023772255f40df04874b3b5ba94688366d8d7233dfc59f74895d7767361673e` | 極細的漆刷，刷尖沾深褐色漆，木柄上畫了一道高高的彎眉 |
+| `items/item-next-year-pebble.webp` | 多放的小圓石 | 256×256 WebP | 17786 | `e906c06e3de8be9f481629fe67dbf19a95df4403479796b8c850c0d4036b300d` | 淺灰色小圓石，靠在一塊大一點的深色石頭旁邊，表面有鹽漬 |
+| `items/item-cotton-earplugs.webp` | 尼可的棉花耳塞 | 256×256 WebP | 19710 | `ff7762044e3a3c3d0ceb308813953efd7671cae8acc38ec68f067f6681a75a89` | 兩小團白棉花，用一條藍線綁在一起，放在摺好的小布上 |
+| `items/item-white-stripe-rag.webp` | 有白線的褲子碎布 | 256×256 WebP | 21778 | `6b91e53bc2e7fcdaa3c30921a747bbdd1ad66827fb22d44953f9c3f0b7f76625` | 深灰色粗布碎片，鋸齒狀剪邊，中間兩道平行的白漆 |
+| `items/item-free-soup-sign.webp` | 明天免費的湯牌 | 256×256 WebP | 21354 | `079e97fed340ff197e6a287739ee9be4d6cc047cd42a7adf3ea51484877abe53` | 木牌，上面寫 Free soup tomorrow!，tomorrow 寫得特別小，角落畫一個冒煙的碗 |
+| `items/item-stream-tall-boots.webp` | 溪水長筒靴 | 256×256 WebP | 12740 | `e2af8668e32cd4c23fbf1682c038c4aadfcb4b9a4854643ff1bba01290563275` | 及膝灰綠色皮長靴，一隻靴筒內側露出小口袋，口袋裡一塊圓餅，靴底滴水 |
+| `items/item-masters-old-belt.webp` | 師傅的舊皮帶 | 256×256 WebP | 14412 | `dbef5178f8e00ebb0b3aac5f9a79eb8db5559ba6aabf0066e9b1b032f96bfcc2` | 深褐舊皮帶，銅扣，第二和第四個洞拉得很大，第三個洞還是新的 |
+| `items/item-two-tone-offcut-ring.webp` | 兩色皮邊戒指 | 256×256 WebP | 11480 | `6702c716b674f4118826aef2c0eea1e979a0bb34a0c491545fd9fc21538347cb` | 皮編戒指，一半深棕、一半米白，接縫處用極小的線縫合 |
+| `items/item-timber-shoulder-vest.webp` | 扛坑木的皮甲 | 256×256 WebP | 20868 | `19019ae810c7340ca68bb701b572c4e75131209f6e55e9d81ef985d2cc5f871c` | 厚皮甲，左肩磨得發白起毛，右肩完整還縫了一塊軟布墊，沾紅土 |
+| `items/item-patch-sheep-thread.webp` | 碎皮羊的舊縫線 | 256×256 WebP | 15196 | `de1452f65d68eb4b51156290dbb859b9b5505aca27c860d80d50867ba8315604` | 一截捲起來的米白粗縫線，一端毛開，黏著一小塊三角形羊皮紙 |
+| `items/item-ox-paper-powder.webp` | 石牛磨的石粉 | 256×256 WebP | 19732 | `406c4701a821a9a6d3ce49b9d1f7b365de92ad8d68cb9ccd72e8743086d7c387` | 木桶裡細白的石粉，表面有一個手指按出的窩，桶邊一個牛蹄印 |
+| `items/item-drying-peg.webp` | 晾紙木夾 | 256×256 WebP | 11692 | `b2956223140f2ba8cac83fba9c4f0574319cdcd86af96bca5254c46ee4e3e539` | 一個木夾，夾口磨得光滑，夾著一角空白羊皮紙 |
+| `items/item-torn-note-lower-half.webp` | 紙條的下半截 | 256×256 WebP | 12582 | `e8e4ed1e6669508418e2bb9ea3eff598657e782286fd33d030baf07eef1b3a1d` | 撕成鋸齒邊的下半張紙條，只畫模糊字跡，邊角有兩個針孔 |
+| `items/item-mended-umbrella-rib.webp` | 修過的傘骨 | 256×256 WebP | 7352 | `ad5212e1bb6c2d145aa7b597918dcf9d5d738c2df02bfcad4d05ddb9ade7f54d` | 彎曲的細木條，斷過的地方綁藍布，布旁邊又裂了一道 |
+| `items/item-cat-slept-slipper.webp` | 貓睡過的拖鞋 | 256×256 WebP | 16860 | `63ef1a04ab47ac87087582e069a7ea5c6163a74280f9e54ac1b56b4aa3eaf80f` | 左腳的灰色羊毛拖鞋，中間被壓扁，裡面都是橘白色貓毛 |
+| `items/item-road-measuring-candle.webp` | 量路的蠟燭頭 | 256×256 WebP | 13050 | `11df2ca0f46130c77a857347edc16e91a1cdfb5ff29830ba9484adcc72ee80f5` | 短短的白蠟燭頭，側面有等距的刻線，一道蠟淚，底座是小鐵碟 |
+| `items/item-mouse-nest-scraps.webp` | 老鼠窩裡的碎紙 | 256×256 WebP | 20490 | `b82d60a96ffa808bc4120d1e29ca7fed724f9c6b9458d0f44ba00c68f6c68748` | 碎紙圍成的圓形小窩，紙絲柔軟，露出幾小片舊筆跡，中間空空的 |
+| `items/item-last-fish-scale.webp` | 溪裡撿的魚鱗 | 256×256 WebP | 22154 | `9e22a730a2ee61ef24fb342a0e69c1f53237cdc0789054c991a60e3c3b7903fa` | 一片半透明魚鱗，有粉紅、淺綠、藍色反光，放在摺起來的圍裙布上 |
+| `items/item-secret-receipt.webp` | 收到祕密的收條 | 256×256 WebP | 16672 | `0adffe054ef9041b0360d0a51ccaf0eecd2220cdb3340290a2cdd1a59e2ce169` | 細長收條，上面只有一個橢圓印記，摺了一次，下面壓著箱子的一角 |
+| `items/item-sesame-letter.webp` | 芬恩的芝麻字信 | 256×256 WebP | 18762 | `13ad2213bf4269cd0404eb4aa6973c9635b4b6ed31a6aa29f4174bff4b03a25e` | 寫滿極小字的信紙，用一排排小點表示，旁邊放一粒芝麻比大小 |
+| `items/item-lanolin-felt-helm.webp` | 羊油氈帽盔 | 256×256 WebP | 16568 | `c62b6d29b5ad0e99bbe2d5d0f56b66d9f8ad8931540f64cc426155343c75678f` | 厚羊毛氈帽盔，灰白色，表面有水珠滾落，帽沿捲起，一根青草黏在上面 |
+| `items/item-ferry-rope-belt.webp` | 渡繩腰帶 | 256×256 WebP | 16476 | `6c7db29b75677d33b4c0a4d669eeeac353c3474cbf696ae25cb44fdef7932143` | 三股粗麻繩編的腰帶，木頭扣，繩子有深淺不同的水痕 |
+| `items/item-red-palm-gloves.webp` | 紅掌心手套 | 256×256 WebP | 16860 | `52c912ccbded60b68725dc7e9641c40230aca2d5be9382597cb9aaeb325ac20f` | 棕色工作手套，掌心一大片洗不掉的紅，三處用不同顏色的皮補好 |
+| `items/item-bell-rope-ring.webp` | 鐘繩編的戒指 | 256×256 WebP | 15530 | `5f71cb7626ed972b77d19d438195e33bfeadde17e7fa91f16174f785dcae9ac1` | 細麻繩編的戒指，三圈，接頭壓平，內側有一點銅綠 |
+| `items/item-serpent-old-skin.webp` | 水蛇換下的舊皮 | 256×256 WebP | 16638 | `70a1fd88533070de35f1f84a86b3e8054b3d0ac7bf40036897293da87442c618` | 薄薄的淡青色蛇皮，整齊摺成方塊，格子花紋透光 |
+| `items/item-boots-old-lace.webp` | 靴子的舊鞋帶 | 256×256 WebP | 15358 | `a5f59bd6ac7f5e095226dcd1e63ff7b39beccc4e7a3bd6248a6448beeeb4450d` | 一條紅褐色舊鞋帶，中段打結的地方磨亮，兩端包銅頭 |
+| `items/item-griffin-down.webp` | 小獅鷲的絨毛 | 256×256 WebP | 20100 | `8217f5ad6368696917d3f16f6f37d7726f1045225eeddc0522f16f9bd895b338` | 一團金褐色絨毛，浮在一隻攤開的小木碟上方，周圍有細小風線 |
+| `items/item-seven-house-needle.webp` | 七戶輪流用的針 | 256×256 WebP | 19814 | `6c7bf1944647ea674452994725d7c047dee8f6a616d34436034171277f9923b2` | 一根亮鐵針插在小毛氈上，針尾一段紅線，毛氈邊有七道小刻記 |
+| `items/item-tight-knot-yarn.webp` | 線尾的小緊結 | 256×256 WebP | 6116 | `f7493895bbab45e2783608eaf3913f318468c40e398bf722cc91b1f0397b4757` | 一小段灰羊毛線，尾端一個很小很緊的結 |
+| `items/item-boy-dog-commands.webp` | 男孩寫的狗口令 | 256×256 WebP | 23136 | `9aeef591a703ea794082bd0887eb43d00c076c44bf934f2b97ffb2f05505f9b5` | 薄木片，四行炭筆線條，前三行旁邊打勾，最後一行畫圈 |
+| `items/item-sheep-shear-hair.webp` | 男孩的一撮頭髮 | 256×256 WebP | 16044 | `c042c0e5b84a7104546054046f8f5181585286cff8217a2f27ea7fff7a4a8a56` | 長短不齊的一撮棕色頭髮，用紅線綁好，旁邊沾一點白羊毛 |
+| `items/item-sheep-ferry-tag.webp` | 會踢人的羊船牌 | 256×256 WebP | 21054 | `b1d9b8f8375f34f5e1fa99237ad6a86832683ed35e5ee125a1893238021c30be` | 圓角小木牌，刻一隻羊和兩枚圓幣，穿著短繩，右下角一個小蹄印 |
+| `items/item-boot-eggshell.webp` | 靴子裡的蛋殼 | 256×256 WebP | 18644 | `f4041bc73e4d407a2a31ec8f8509e3f92ebf74498f8dee6ed33cfde5a54c1fa4` | 三片白蛋殼放在一塊皮革碎片上，旁邊一顆小鞋釘 |
+| `items/item-frog-page.webp` | 抄了青蛙的那一頁 | 256×256 WebP | 20776 | `dca36f21583c2d2cd6a920ca0c4e51884e2fc3b0c77fd73b11671fa9fb63f9a9` | 簿子撕下的一頁，三行淡墨線條，角落畫一隻小青蛙，邊緣有燈油漬 |
+| `items/item-rain-shelter-token.webp` | 躲雨的船牌 | 256×256 WebP | 21428 | `a55eea969ac4d36a9a4bded87dab59720048695b1b362dc37ebd0fb8b8144047` | 小木牌，刻 ONE TRIP 和一艘翻過來的小船，上面有幾滴雨水 |
+| `items/item-cart-walker-boots.webp` | 押車人短靴 | 256×256 WebP | 18556 | `a49e8e2f1f172072ef7b370352bdf70635767025724f3236b06dec367f7080a7` | 棕色短筒皮靴，鞋帶交叉。左腳外側的鞋底明顯比較薄，鞋頭沾著乾泥，靴口塞著一根麥稈 |
+| `items/item-carry-back-vest.webp` | 背人的皮甲 | 256×256 WebP | 19940 | `339a08762d8c7be698a08bdc98b5cadecc97df5d0a52916cc026e2c4c3c3a8bb` | 深棕皮背甲，兩肩各縫一塊灰藍格子舊毯子，線腳粗而整齊，側邊用皮帶扣緊 |
+| `items/item-knife-test-ring.webp` | 試刀鐵環 | 256×256 WebP | 12156 | `eceaf01d59352010c9b2cc69a7e687dee03b02c061d535268312d16f39714f9e` | 樸素的鐵指環，一面厚一面薄，薄的那面有許多平行的細刮痕 |
+| `items/item-let-down-gown.webp` | 放長的學士袍 | 256×256 WebP | 10538 | `c3b7a49acb7708b0729ec1794e16c685f7843b312806b2a9092427c4d438a2c6` | 深藍羊毛學士長袍，立領，銅扣。下襬有兩道拆線以後留下的淺色橫摺痕，針孔還看得見 |
+| `items/item-sparrow-weight.webp` | 麻雀坐過的砝碼 | 256×256 WebP | 17454 | `175ae383d3684d357bec08d29559173097e64b699eefaf30cd6c6a3e7b6a03c3` | 半個拳頭大的灰石圓柱砝碼，頂端有兩個淺淺的鳥爪印，印子裡卡著一粒麥子 |
+| `items/item-roll-call-thread.webp` | 點名旗的紅線 | 256×256 WebP | 13164 | `113d80e9c3bcb617190ba9638aadf3b29de272795afc2269e6a716c47aa107d6` | 一小束褪色的紅線，繞在斷掉的木針上，線尾沒有打結 |
+| `items/item-sack-tie-rag.webp` | 綁麻袋的布條 | 256×256 WebP | 15922 | `0fe8945da90b901dcd74670a3c625dd090d60629b80298498a76614175d8b17b` | 洗得發白的長布條，打過結的地方皺成一團，邊緣起毛 |
+| `items/item-pumpkin-stem.webp` | 南瓜的蒂 | 256×256 WebP | 12930 | `e4b8a66b098ded645765e9f4fe8bf75b6af6b07d56d3257ea7ba7372e071c7dc` | 乾掉的南瓜蒂，灰褐色，有深深的稜，彎成鉤子的形狀 |
+| `items/item-comb-two-teeth.webp` | 木梳的兩根齒 | 256×256 WebP | 7588 | `0da9838e81efc2d89887f27e7b38418dea77740b986acd50cfc1f760a393934b` | 兩根細長的木梳齒，用白棉線並排綁住，結很小，斷口是新的淺色 |
+| `items/item-one-more-day-stick.webp` | 多留一天的湯籤 | 256×256 WebP | 7510 | `abec94b842631c26e827bfbd7e62773f846fb39d10b9091a7360318e9e51982a` | 扁扁的竹籤，一頭有火烙的小湯勺印，另一頭被手摸得發亮 |
+| `items/item-blue-star-offcut.webp` | 剪剩的藍布角 | 256×256 WebP | 19370 | `64000558989a42ddcada3cd5ceb5eb58094b08989ed2939dd0c3b5de75842d82` | 深藍色碎布，中間剪掉一個五角星形的洞，邊緣有粉筆畫的線，一角別著針 |
+| `items/item-rained-on-duck.webp` | 淋過雨的鴨子 | 256×256 WebP | 21266 | `c09bdae1467aea978db5d1a5c96a693fecd9ffdbaf98c1611d51973955ec342c` | 巴掌大的粗紙，炭筆畫一隻張大嘴的鴨子，紙面有水滴乾掉的皺痕，角落有一小排直線當雨 |
+| `items/item-push-hard-label.webp` | 請用力的標籤 | 256×256 WebP | 13328 | `617bfb2480ad8884fd0732173c28907b96f518700d80d308fa3709dda2ffef11` | 折過的厚紙標籤，穿著麻繩，前面三個字清楚，後面全是暈開的藍墨水，邊上沾著一點綠色菜汁 |
+| `items/item-name-door-shaving.webp` | 寫名字的門板屑 | 256×256 WebP | 11256 | `6575943d4b51288db6decb52f099dd42acf7fba9177b531dbd3ffdbe039fa844` | 捲起來的薄木屑，淺棕色，外側有半個褪色的墨字，看得出是手寫的 |
+| `items/item-dated-slip.webp` | 只有日期的紙片 | 256×256 WebP | 6610 | `2b6384ce978f9b8d06b0e76efb82e98529dd9a0b350a8b2787675112d0ecdc27` | 裁得很整齊的小紙片，最上面有一行端正的日期，底下全空，角落有一個淡淡的油指印和麵包屑 |
+| `items/item-barrel-hoop-helm.webp` | 箍桶頭盔 | 256×256 WebP | 17392 | `c1bdc54fd203e8cce185d5d53a523c4689072157ccff6f440b581e03be384f70` | 十二片淺色杉木拼成半圓頭盔，外面箍兩道鐵圈，頂上一顆木釘，內裡襯羊毛 |
+| `items/item-hot-stone-belt.webp` | 烤石頭腰帶 | 256×256 WebP | 14652 | `062c93d7a6baa2d38502921deec5e3564511fdbaef68445faa4b9ec8efbaf850` | 厚羊毛布腰帶，前面三個有蓋的小口袋，一個開著，露出圓圓的灰石頭，銅扣 |
+| `items/item-rag-top-boots.webp` | 碎布邊雪靴 | 256×256 WebP | 20376 | `4219e2205ee52f317097ec00d0095da9524841c649fb6c7e158f9a3471296bfd` | 毛氈雪靴，厚底。左靴口一圈紅色碎布，右靴口一圈藍色碎布，靴底沾雪 |
+| `items/item-three-finger-mitts.webp` | 三指學士手套 | 256×256 WebP | 19150 | `50a8ee37b81e490bffe5c309509700fa6f07530e25e185bccec9b2ee9c6593dd` | 深藍毛線手套，右手拇指、食指、中指露出來，指口沾墨；左手是連指的，手背繡一條細金線 |
+| `items/item-five-notch-ring.webp` | 五格沙漏戒 | 256×256 WebP | 16960 | `441f0820dafb5eee83f03fbe42d9927c51dfc9b42aed5a9220f9d132cbff80b8` | 銀灰色戒指，戒面橫著一個米粒大的玻璃沙漏，玻璃上有五道細刻線，沙子是淡金色 |
+| `items/item-cinch-belt.webp` | 越勒越緊的皮帶 | 256×256 WebP | 21142 | `c29d1ef2f13f04ac755af33893ac670faf253d9367816c31975b7c5e7e07dff6` | 寬皮帶，鐵帶頭，帶孔特別多，最裡面那幾個被拉成長條。蜂蜜色皮面，縫線滲出黑墨，像兩隻小手抱著帶子 |
+| `items/item-star-hound-tuft.webp` | 星犬的亮毛 | 256×256 WebP | 16000 | `90c51796a1f1b77516b4f8e34f8dd0378d483d754dc0981a8af7521843efb596` | 一小撮銀白色的長毛，毛尖有細細的藍光，全部朝同一個方向 |
+| `items/item-worn-bell-clapper.webp` | 磨短的鈴舌 | 256×256 WebP | 9914 | `c2af96bfd7230f8bec55a7fee8ae48dadca720679e51c1e18201d1fe5dba890f` | 鐵製小鈴舌，上端有環，下端被敲得又短又扁，一側特別亮 |
+| `items/item-north-grit.webp` | 黏鐵釘的黑石屑 | 256×256 WebP | 20866 | `9bdeb69ae3b049069f553b169e8367437998c9bcc423d8d0d54b002cd01ed5c1` | 一小堆黑色石屑放在紙上，旁邊一根鐵釘，釘尖黏滿豎起來的黑屑，像鬍子 |
+| `items/item-unpicked-silver-thread.webp` | 拆下來的銀線 | 256×256 WebP | 22474 | `dfb84d7931344611b36cef2acfc27f801121293a53836d0c826393d958f82383` | 一小團皺皺的銀線，線頭起毛，裡面還插著一根針，旁邊黏著一點藍布纖維 |
+| `items/item-ink-bottle-ring-letter.webp` | 第十七封信的信角 | 256×256 WebP | 18054 | `cc63e1e99b854a718cf793c39c1780635033b27bdbf1506d59ca6660ce38ad8b` | 皺皺的信紙一角，印著一圈藍黑色的圓形瓶底印，旁邊畫了一隻很小的三隻腳的貓 |
+| `items/item-no-charge-saucer.webp` | 沒有收錢的碟子 | 256×256 WebP | 16376 | `0e85183d5d1c64a5e6b7b14c622fe71be4ef8106810312780781bca8cee9ba39` | 白釉小碟子，邊緣一處磨成圓滑的凹口，釉面有細裂紋，碟心有洗不掉的一點魚醬印 |
+| `items/item-yorn-sack-knot.webp` | 約恩打的繩結 | 256×256 WebP | 12300 | `9e9d3c2d92abad2f8b59644661dc941cef5bf98952a8cd8efd3ac9550d8cf8f6` | 一截粗麻繩，中間打著漂亮的活結，兩端纏了線防止散開 |
+| `items/item-yellow-pompom.webp` | 黃帽子的絨毛球 | 256×256 WebP | 19890 | `01a627d7137af1f52498d0b7e7f4bf68a5643461dce0ac90c11be9f29305ff93` | 鵝黃色毛線絨球，有點扁，沾著兩粒雪，底下留著一截斷掉的線 |
+| `items/item-shivering-star-note.webp` | 星星會不會冷 | 256×256 WebP | 16680 | `0f9370a3cc62e02dceb520665b9eee987d6b0557b2fc408cb038b045961c6ec3` | 小方紙片，一行端正的字，旁邊有小孩畫的五角星，星星旁邊畫了幾道抖動的線 |
+| `items/item-both-ways-chalk.webp` | 畫餅乾的粉筆 | 256×256 WebP | 20168 | `8d10e8ba7300e1ef61f8b895ed4c7b9083e7883c0136c37efca7f8ca37e59456` | 半截白粉筆，一頭有兩個小小的牙印，旁邊的石板碎片上畫著圓圈裡三個點 |
+| `items/item-mime-goose-feather.webp` | 啞戲裡的鵝毛 | 256×256 WebP | 18756 | `62de4ef9ddb8f5ab54b8c21046cd092454af3e360216f8c70661ca976df01efc` | 一根長長的白鵝毛，羽管乾淨，尾端有一點灰，躺在木椅腳邊的雪上 |
+| `items/item-six-sheet-armor.webp` | 六層紙甲 | 256×256 WebP | 22048 | `c3eabad32e4e6d752790b1ef742e44937f5b15e2a89278083dbd0866885b6ede` | 淡黃色厚紙板裁成的背甲，刷油以後半透明發亮，邊緣看得見六層。胸前隱約有一行重疊的墨字，肩帶是麻布 |
+| `items/item-scholar-soft-shoes.webp` | 學士軟底鞋 | 256×256 WebP | 15884 | `d9b3da83bfd97a1160fc0b796e1b971dbef54a3b8910c9f06f80902c13088507` | 深藍軟皮低筒鞋，薄鞋底，鞋面繡一條細金線，鞋底很乾淨，鞋尖有一滴墨 |
+| `items/item-harpy-quill-tip.webp` | 鷹女的舊筆尖 | 256×256 WebP | 10778 | `7ad94b375a8e70f865ee45d4f98fb10174ba05388e713921b9a88058f61f95dc` | 切下來的鵝毛筆尖，斜斜磨短一邊，裂縫裡有乾掉的黑墨，尾端留一點灰色羽枝 |
+| `items/item-fizzing-paper-edge.webp` | 會冒泡的紙邊 | 256×256 WebP | 15100 | `91627f42eda0603a059965b3aaec133e31ab7caffc0895dc6798ff0c90dded00` | 指甲大的米色紙邊放在白盤子裡，中間一滴醋，周圍一圈細小的泡泡 |
+| `items/item-ink-well-chip.webp` | 染了墨的井石 | 256×256 WebP | 14958 | `daf197068b7484ab60ec91bd7eefed3a4cfef41a1dd9d0bc8691f28743c51443` | 扁平的石片，斷面有深深淺淺的墨色條紋，像樹的年輪，表面被水磨滑 |
+| `items/item-pecked-bean-drawing.webp` | 被啄過的豆子畫 | 256×256 WebP | 23428 | `9b8eee4fe870b7261483db1bce8a1548b2f5af4e8d8779e8a75023a36ec0b570` | 米色紙片，墨水畫一顆仔細的豆子，有光影和一條細線，豆子上有三個被啄破的小洞 |
+| `items/item-half-bean-patch.webp` | 沒有補上去的紙 | 256×256 WebP | 16688 | `838c1d190525c036ff93b2b975e497b21ce8af71d6750ee748ef63abb63fb2b7` | 半圓形的小紙片，剪得很整齊，邊緣用鉛灰色畫了一圈線，旁邊放一把小剪刀 |
+| `items/item-forty-eighth-cord.webp` | 第四十八綁的繩子 | 256×256 WebP | 15344 | `37765a64d3d381fea82737e8053da239cc3241d75420f58b8d61a26ab3bebdbf` | 麻繩彎成方框的形狀，有四個折角，一端打過結的地方磨得起毛 |
+| `items/item-spare-comma.webp` | 多出來的逗號 | 256×256 WebP | 15150 | `2f0ce6955cd2f589fd63c14a9f85e54417d416d8a478ed065f62d787c84d152d` | 小木片刻成逗號形，背面有一個掛勾用的小孔，邊上沾著餅乾屑 |
+| `items/item-jean-charcoal-stub.webp` | 琴恩猜字的炭筆 | 256×256 WebP | 20682 | `cee2bb45035b4b1551958016c8af241710c0b899859fdd39ab039a2c8e8f40f3` | 兩公分長的炭筆頭，外面纏著褪色花布，布上有黑色指印，躺在一張寫滿小字的舊信背面 |
+| `items/item-three-night-sandpaper.webp` | 磨了三晚的砂紙 | 256×256 WebP | 21540 | `dbb4af22606f1aa577a7132e22d19e7084cef7ae7a46dce7f739e1e7e4e44aa9` | 折過的小張砂紙，砂粒幾乎磨光，折線處露出布底，旁邊有一小撮淺色細木屑 |
+| `items/item-small-word-chalk.webp` | 寫過「走」的粉筆 | 256×256 WebP | 19326 | `2629bfcf7f634e262286a57545d8ba9405517a149aaeb8f6d56f19ddb37d09ba` | 一小截白粉筆，放在小黑板的木框上，黑板角落畫著一隻撞到樹的兔子 |
+| `items/item-zero-column-slip.webp` | 一欄零的月報 | 256×256 WebP | 8204 | `d165751d40311bb694a21e62b301152c480b6becb20556913910fe3e6724ccd8` | 窄長的紙條，直排八個工整的墨水圓圈，最後一個旁邊有一滴墨，右邊是直尺裁的切口 |
+| `items/item-road-mender-gloves.webp` | 砌路牛皮手套 | 256×256 WebP | 20602 | `067ef2e48b528ac71d30480e5a26f58b1142d5f1b20d88e8a34e420ca3698caa` | 厚牛皮手套，手心加一層深色皮，拇指補了又補，指尖沾著石粉，手背有一道刮痕 |
+| `items/item-twelve-step-ring.webp` | 十二階潮戒 | 256×256 WebP | 17884 | `13e0ff430da314771280b7671a175b67b43213a5f2c660b7f50bdaec1179caef` | 銀戒指，外圈刻十二格小階梯，凹槽裡有一顆會滑動的藍珠子，有幾格被海水鏽成淡綠 |
+| `items/item-las-pot-helm.webp` | 拉斯的鍋子盔 | 256×256 WebP | 15486 | `712c8ed0f3cbc6dc2023ab53ae449c05670364ea33fbc94f9a321b03bb998b7c` | 舊鐵湯鍋倒過來當頭盔，兩個把手像耳朵，鍋底有一個小洞透出光，內緣縫一圈毛巾布 |
+| `items/item-scallion-gloves.webp` | 種蔥手套 | 256×256 WebP | 19806 | `92fabd43cbcfe7c1f9b7dab5f2a78dcfa9681b6441fe31bef63703f10f361279` | 洗淡的綠棉布手套，指尖染土，指縫裡掉出兩粒黑種子，手腕用草繩束緊 |
+| `items/item-map-scholar-cap.webp` | 學士量圖帽 | 256×256 WebP | 13718 | `646eee0baa2f14aa7b2f815d4bc2a272569d53e90f3c38d86420841366050982` | 深藍方頂學士帽，硬帽沿鑲木條，上面有細刻度，帽側一條金線，帽沿有一點雨漬 |
+| `items/item-one-house-belt.webp` | 一戶一結的腰帶 | 256×256 WebP | 17450 | `cbd7161f32381808ec6141a93eb2f7c116f887430a6eb73acbeba69e98fbd611` | 深藍粗繩編成的寬腰帶，密密麻麻打滿小結，有幾個結夾著不同顏色的線，繩尾繫金色小墜 |
+| `items/item-knights-barnacle.webp` | 騎士身上的藤壺 | 256×256 WebP | 16630 | `20f0575bfccd224666d6ef208ac1412a598caaf280ec080cdf882db931a78908` | 三顆連在一起的空藤壺殼，灰白色火山形狀，底部黏著一小片生鏽的鐵 |
+| `items/item-late-beat-shell.webp` | 慢半拍的貝片 | 256×256 WebP | 13724 | `f92672fe9c1ea239bb82ed556748d63ccbe8c78f0ad8433e1fbdb9cfe98acf95` | 三片大小不同的半透明貝殼，用細繩串起，最小的一片掛得比較低，邊緣有珍珠光 |
+| `items/item-boot-heel-iron.webp` | 軍靴的鞋跟鐵 | 256×256 WebP | 12294 | `b92d24ec752c7aeee280e1a2366b600e4b7b334d830ff23d4a8d3b37d3bd3b85` | 兩片馬蹄形的小鐵片，磨得很薄，各有三個釘孔，一片還留著彎掉的小釘子 |
+| `items/item-fifty-first-guess-cup.webp` | 傳錯話的茶杯 | 256×256 WebP | 8540 | `52162b79474f5e0e107931e94db96d34a4e883c1ff437911b6d850b29ceed157` | 樸素的白陶小茶杯，杯底朝上斜放，看得見炭筆寫的字跡（字由程式另加），杯口有一個小缺角 |
+| `items/item-walk-along-tag.webp` | 陪走的木片 | 256×256 WebP | 12726 | `b05ea344f2ad5a3285f88e1f3269f8a477aab720692cc1119f7cff40a8eafb3c` | 長方形小木片，上端穿麻繩，兩面磨得光滑，只剩淡淡的墨痕，邊緣圓潤 |
+| `items/item-six-straight-nails.webp` | 沒有用到的直釘子 | 256×256 WebP | 16398 | `6c62224c430e1991163f89506c42644844b76248dcb60c707f7822ed1b3adbb5` | 六根方頭鐵釘並排，用褪色紅繩綁成一束，鐵面有薄鏽，全部筆直 |
+| `items/item-one-notch-stick.webp` | 只刻一道的棍子 | 256×256 WebP | 7518 | `7e25b31058a2f741ecee6b9969ffb3097433ff510efbe954bd64e408304211a6` | 手掌長的淺色木棍，樹皮削掉，靠一端有一道清楚的刀痕，其餘光滑，另一端留一點樹皮 |
+| `items/item-boot-loan-slip.webp` | 只有借喔的紙條 | 256×256 WebP | 7600 | `9b8d11bdcaf5fee0179172794ee58be422a5af3569502297427c279150c5f547` | 折成小塊又攤開的黃紙條，正面有褪色的舊墨字，背面透出新的字跡，畫了三條空白的橫線 |
+| `items/item-good-enough-rubbing.webp` | 板子上拓的兩個字 | 256×256 WebP | 21236 | `556e6b3730579516ab72fcf85809b3d2746c81d4fa406bb6e157157e3ec5a9de` | 薄紙上用炭筆塗出的拓印，灰黑底浮出兩個歪歪的白色英文字 Good enough，看得見木紋 |
+| `items/item-table-leg-plank.webp` | 墊過桌腳的船板 | 256×256 WebP | 20616 | `e7efe9e1e85fe711336f2f06cd42779510ac5f25ab837c7dd03fb5dda0f7fcf8` | 巴掌大的舊船板，深棕色，一角有方形壓痕，兩個木釘孔，縫裡殘留藍色舊油漆和一片魚鱗 |
+| `items/item-harvey-gray-stone.webp` | 哈維的灰石子 | 256×256 WebP | 15128 | `37cc4f41ae15e128027a03d53cf4bbd22ffa365b5eb09c0576f76712eec6245b` | 圓潤的灰色小石子，一道白紋，放在摺了很多次的油布小船裡，船底有一點水 |
+| `items/item-three-step-lamp.webp` | 三步燈 | 512×512 WebP | 26998 | `58bc3c3afde4b85ebed0ec551842ddef9214745a488ad9f0f925ddeaa729d967` | 黃銅小油燈，圓肚子，掛在皮帶環上，玻璃罩裡一點橘色小火，燈底有紅土 |
+| `items/item-horned-pit-cap.webp` | 留角洞的小礦帽 | 512×512 WebP | 38550 | `c667ffdaccba019a12ef063272676157135439310f1bdbe028a3f98a2ab63578` | 小尺寸棕色皮礦工帽，兩側各一個縫了邊的角洞，裡面一圈白棉花，右邊的洞有重挖過的痕跡 |
+| `items/item-ship-bell-shield.webp` | 畫著船鐘的盾 | 512×512 WebP | 66274 | `adac92469e38ca7435164ccf7aeef65536a46b2f98c9db6225240df3310e55d9` | 深藍圓木盾，中央畫一口金色船鐘，邊緣包繩子，沾著乾掉的紅土 |
+| `items/item-ring-collar-cape.webp` | 領口有環的披風 | 512×512 WebP | 41600 | `5ba6e26b23b3c73da8716847a802c1f4c21e5911ef5c8b05a5861dcec68029c0` | 奶油色羊毛小披風，領口一個銅環（空的，沒有鈴），邊緣有雲朵狀的毛球 |
+| `items/item-ice-tapping-blade.webp` | 敲冰短劍 | 512×512 WebP | 32256 | `8b3cfaecf8985a1f214179851a7f73248d1d42890409af9fcbb7a1f27b76a17b` | 短劍，劍尖磨得較鈍，劍身有霜花反光，握把纏深藍繩子，旁邊的劍鞘比劍長一截 |
+| `items/item-six-point-star.webp` | 六角木星星 | 512×512 WebP | 35608 | `2c463d55883707761b6dacc5aede31b44e4ef541233b00c0aae5a22a2c88023a` | 木頭刻的六角星，刀痕明顯，其中一角比較短，頂端穿一條帆布繩 |
+| `items/item-lamp-glass-crest.webp` | 燈玻璃額飾 | 512×512 WebP | 31496 | `f0d53a22bc8069993876a63551e61a03ca90f11bdf07cb6324a6b18c8aa84983` | 指甲狀的弧形厚玻璃，透著暖黃的光，鑲在細銅框和深藍額帶上 |
+| `items/item-goat-ten-bell.webp` | 十號羊的鈴 | 512×512 WebP | 47304 | `b9551e1422249bb7a390cf3917fa1554df2026b1b83024f78d330fab5e5364b7` | 特大號銅鈴，掛在灰色皮項圈上，鈴身有十道刻線，黏著一撮灰羊毛 |
+| `items/item-drying-frame-shield.webp` | 晾架皮盾 | 512×512 WebP | 64394 | `57ac216471ab258cf9b0d0831feee5101d83fb9e16f8f83c4b414a93f0cb6b3f` | 方形木框繃著米白色生皮的盾，四邊用細繩拉緊，中央有兩個淡淡的小手印 |
+| `items/item-folded-wing-cape.webp` | 摺紙翅披風 | 512×512 WebP | 45184 | `39c86ee7e321a4c4a2fc63085369391e04608bc37bedfe4c8ccc1d568deefddf` | 羊皮紙色小披風，像摺扇一樣十二道摺痕，半開，邊緣有淡淡舊字跡 |
+| `items/item-night-watch-lens.webp` | 守夜人的鏡片 | 512×512 WebP | 53790 | `15d1cbb07f19a80879b8e70b3fd3a4fc78d7c3b8876b5ffc6b6340d380b2dd19` | 圓形水晶鏡片，鑲黃銅框，掛深藍繩，框上刻一口小鐘，背後襯著一角舊紙 |
+| `items/item-wooden-lamb-horns.webp` | 小羊的木頭角 | 512×512 WebP | 44650 | `6583ab47c26ef10db77a810fbc2fbd5af6d5963963bd931fe5cd3de794ee32cc` | 兩支木刻的小彎羊角，固定在紅帶子上，角上有年輪紋 |
+| `items/item-blocks-all-shield.webp` | 什麼都要擋的盾 | 512×512 WebP | 48124 | `929573c57887950f5162edff0afeb9740bef7b115ec07948303fd0b76b98c788` | 小型方木盾斜斜擋在一枝羽毛筆前面，盾面有乾墨點，背後伸出兩隻黑墨小手 |
+| `items/item-cliff-rail-bell.webp` | 崖邊欄杆鈴 | 512×512 WebP | 54850 | `7c91c792112f17639a46f1079359fa3dbfdadcabbf4dd883e2491c28848e9174` | 小銅鈴綁在一截木欄杆上，灰藍色繩子，鈴身有露珠 |
+| `items/item-crook-staff.webp` | 彎頭牧羊杖 | 512×512 WebP | 16046 | `530af27c67b5fefe9ef946c248397933d1be99220fcc68bd7f37cf86e438e9f1` | 長木杖，頂端彎成大鉤，握的地方磨得很亮，底部包鐵；整支斜放 |
+| `items/item-fog-net-cape.webp` | 接霧的小披風 | 512×512 WebP | 53752 | `fb501511be7be89a10c139aa9c86379edcc29d8606e0f3d333855db7c14f0bfe` | 半透明灰白細網小披風，網眼掛滿小水珠，下襬滴兩滴水 |
+| `items/item-left-aboard-blade.webp` | 忘在船上的短劍 | 512×512 WebP | 35302 | `9591ce31f703a393ee4aee21b1e9c8e3f7d82b509da59f965a4efd7d981e6e83` | 短劍，劍柄末端刻一口小鐘，擦得很亮，劍鞘上有一片乾草 |
+| `items/item-wandering-bell.webp` | 找不到在哪裡的鈴 | 512×512 WebP | 54822 | `0a28b80ece6377c3e3a74757e764244ddcbb93da4897828a94e688cab3446eda` | 小銀鈴掛在綠繩上，鈴身半透明，旁邊草叢探出一小團黑墨 |
+| `items/item-old-pan-shield.webp` | 舊秤盤盾 | 512×512 WebP | 53218 | `d7c3c26c49f28069c9bf8703232b12295ba5b0a3eb0a5e118ed0a4ee2e113aaa` | 淺淺的圓銅盤，中間有吊鍊拆掉以後留下的三個孔。底下嵌著一塊灰色的鉛，邊緣磨得發亮，背面加了皮把手 |
+| `items/item-soup-tent-cape.webp` | 湯棚布披風 | 512×512 WebP | 55548 | `3201dfb4e4cf72367f1077ce9a00edc01c2908e5212e9b9480e8ba95d9d06206` | 米白粗棉布披風，下緣留著綁棚子的銅孔。一角有洗不掉的淡褐色湯漬，補了一塊方格布 |
+| `items/item-hush-patrol-lamp.webp` | 巡夜人的小燈 | 512×512 WebP | 37474 | `330b154d15cd83a520b4f4358cf6b8419b46524ce4e5f922dc096ff7336ba839` | 巴掌大的鐵提燈，外面罩著細鐵網，燈下有一格淺水槽，頂上有小提環，火光是暖黃色 |
+| `items/item-seven-star-crest.webp` | 七顆星額飾 | 512×512 WebP | 46352 | `88dd6e2c65d8ff6daa8c3ce4e12c3f31fba0cbddad5f7d57d585c14504c533a0` | 深藍布額帶，銀線繡七顆五角星，第六顆歪到布邊。旁邊繫著一張墨水暈開的小標籤，字看不清楚 |
+| `items/item-recount-beads.webp` | 重數的珠串 | 512×512 WebP | 35576 | `b3185ac83656f92529a2b69b50a0058b1d90fded769e503419a2ef4fb793d5f7` | 十顆木珠串在麻繩上，中間一顆比較大，刻著一道橫線。珠子之間纏著一縷黑墨，墨裡伸出一根小手指在撥珠子 |
+| `items/item-chestnut-hand-bell.webp` | 熱栗子手鈴 | 512×512 WebP | 27090 | `a5e977cf27ae59ed3db02363f5c1a3cd3589e232184ec148f35513451c14081c` | 栗子形狀的黃銅鈴，短木柄被炭火燻黑一邊，鈴口有一個小凹痕，像被栗子打到 |
+| `items/item-snowman-half-felt.webp` | 跟雪人分的氈子 | 512×512 WebP | 48082 | `76384dfc66d1d5e8080ca18a0d922148dcab43fa674eee250d334c7847b0a681` | 灰白色厚羊毛氈小披風，一邊是整齊的原邊，另一邊是剪開的毛邊，用一根小樹枝當別針 |
+| `items/item-quiet-watch-blade.webp` | 不吵人的巡夜劍 | 512×512 WebP | 16558 | `e94488f9d50baaeb80804c3503238bccf22a06f039ac5e1f462afd28aba87231` | 直身長劍插在鞘裡，劍鞘用深灰布一圈一圈包好，鞘尾布磨破露出皮。劍格是簡單的橫條 |
+| `items/item-reading-dome.webp` | 半圓讀字石 | 512×512 WebP | 42398 | `f63dfba5e755f708a459a61fcd4d9347021445780bd9f8489b743d9cb64a7e6e` | 半球形透明水晶，平面朝下壓在手稿上，底下的字放大變彎，邊上包一圈細銅環，可以繫繩 |
+| `items/item-worn-quill-crest.webp` | 三枝禿筆額飾 | 512×512 WebP | 46646 | `ef31037be7916f649fbc03eac1ac2185ed028c1ec2b215bd2f0bc2792c26a824` | 三枝很短的白色鵝毛筆並排綁在皮帶上，筆尖磨禿染黑，羽毛翹起，中間繫深紅線 |
+| `items/item-book-carry-board.webp` | 背書的木板盾 | 512×512 WebP | 46594 | `0596718f753dd5680bac0338cd818075d04d20e1450c6c1c0892da8c7b6250fb` | 長方形橡木板，四角磨圓，正面有一塊顏色比較淺的書形印子，背面有拆過背帶的釘孔和新的木把手 |
+| `items/item-chick-leader-bell.webp` | 領小雞的鈴 | 512×512 WebP | 43384 | `0f59985dafc3745ca2a2963d1856d15d2c9505d132167cbd7736220c01d41d71` | 拇指大的黃銅小鈴，繫在軟布帶上，鈴身刻著一隻簡單的雞，布帶沾著一根黃絨毛 |
+| `items/item-lamp-hook-shield.webp` | 掛燈的巡夜盾 | 512×512 WebP | 48724 | `96cf21a34ee23797da6c8eacaf9d97f611eb9ae9656c762d5b486822e278ed52` | 圓木盾包鐵邊，背面朝外側畫，鐵鉤上掛一盞小提燈，把手纏著深灰布，正面有五座小塔的淺刻 |
+| `items/item-big-dipper-cape.webp` | 大湯匙披風 | 512×512 WebP | 44046 | `f3c1412894f6ff4be9cdcc4fce9e543bb4ee0647bede6a54aa1a037c1f622adc` | 深藍小披風，銀線繡北斗七星，有兩顆明顯歪掉，星與星之間有細虛線，領口用銀扣 |
+| `items/item-nodding-crest.webp` | 愛點頭的額飾 | 512×512 WebP | 30420 | `5c9b177ea0e7704530d58df64ac70b74d9c494ddc09a19d929c983471fc9e337` | 黃銅額飾，中間垂著一顆水滴形的厚銅墜，背面刻字。銅墜下緣流出一點黑墨，像一隻小手掌 |
+| `items/item-ship-nail-sword.webp` | 舊船釘長劍 | 512×512 WebP | 20800 | `2deff3c758d3b8a132b4ef044b663398384e473c4b645e72e5298d676d8f295d` | 寬身長劍，深灰鐵色，劍身有交錯的波浪紋，劍尾還看得出一顆方形船釘頭，握把纏舊帆繩 |
+| `items/item-locke-star-bell.webp` | 洛克的星星鈴 | 512×512 WebP | 27160 | `bb324189fe206241d5040be1563c584df5c6e2347dc6b9fc1c04ef07dfa6a2a9` | 銀色小鈴，鈴身只刻一顆亮星，刻得很正。深藍布帶上用銀線繡著小小的虛線，指向那顆星 |
+| `items/item-only-forward-sword.webp` | 只會往前的劍 | 512×512 WebP | 22948 | `ef50df8413350ac6da89772b5e01541831f4c0ea960fa7a7d243baf0a56fdbb5` | 直身長劍，劍尖像箭頭，劍格刻著一扇打開的小門。劍身銀灰色，一縷黑墨從劍格往劍尖飄，像被風往前吹 |
+
+## 四、六年級穿戴細圖（24 張）
+
+OpenAI ImageGen 原創，Sharp 分切與編碼。六件鎧甲依序為正面、斜面、側面、背面，依著裝讀取，行囊另用正面單品圖。
+
+| 檔案 | 名稱 | 尺寸與格式 | 位元組 | SHA-256 |
+|---|---|---|---:|---|
+| `battle/worn/detail-tunnel-leather-helm.webp` | 坑道硬皮盔 | 512×512 WebP | 43246 | `fa02f8180b62da9ea0ca9df356ece3e257dd64fd3c61fcc3807dc424c7f3318d` |
+| `battle/worn/detail-clanging-helm.webp` | 愛敲鐘的頭盔 | 512×512 WebP | 39240 | `e68093fd841228b01316dbcab4ec94602656c33128bbd9377b3be197631a0bad` |
+| `battle/worn/detail-lanolin-felt-helm.webp` | 羊油氈帽盔 | 512×512 WebP | 38972 | `5bf30aa58d9a3a66a786dc602914c6161fa9fa529aac29a86a1ab586d28dba16` |
+| `battle/worn/detail-barrel-hoop-helm.webp` | 箍桶頭盔 | 512×512 WebP | 46634 | `a96ae6c030ca65f840c7fd7639b2412cc8cb38f4b9fe2d3cc5828fefd0cd0c0f` |
+| `battle/worn/detail-las-pot-helm.webp` | 拉斯的鍋子盔 | 512×512 WebP | 45210 | `00194176f7074c976bd645da3fb61386d666fb9740698b8e7f751877500622e7` |
+| `battle/worn/detail-map-scholar-cap.webp` | 學士量圖帽 | 512×512 WebP | 29636 | `578b847e91763d319e0220d021e10e0f1edba4650c0aef283373ae62aec6f155` |
+| `battle/worn/detail-ring-collar-cape.webp` | 領口有環的披風 | 512×512 WebP | 34896 | `0a0e77bbb0b82675d6a64dc12d47b253c4198aa8522a15b2b668321879ba14a2` |
+| `battle/worn/detail-folded-wing-cape.webp` | 摺紙翅披風 | 512×512 WebP | 44928 | `7cfa036a72a92076048ff68ec65c5be9b8a9c7ad997da2da3cb988319a7dd880` |
+| `battle/worn/detail-fog-net-cape.webp` | 接霧的小披風 | 512×512 WebP | 50934 | `84807c2b40b346efcd2fe09a3f93933f93b4d04a4b911e22489ebdd488ab16af` |
+| `battle/worn/detail-soup-tent-cape.webp` | 湯棚布披風 | 512×512 WebP | 50730 | `85df9d0de90b9e613bb17a1072ab1b1c7249a1bf6fa2bbc1c12f5de30f9cf088` |
+| `battle/worn/detail-snowman-half-felt.webp` | 跟雪人分的氈子 | 512×512 WebP | 46044 | `85105d95058c40ecf1e86d2d662b07108847c3f37f735030cd15ad80ae7843bf` |
+| `battle/worn/detail-big-dipper-cape.webp` | 大湯匙披風 | 512×512 WebP | 40558 | `05ce3c6fb25c66f7d3651438f0f2383c3bfda7e574ae2dec99c1f7f33aebde46` |
+| `battle/worn/detail-ice-tapping-blade.webp` | 敲冰短劍 | 512×512 WebP | 20998 | `01394457d14ad78e0702227b89e63a51c21123231618430433898f0f385a825c` |
+| `battle/worn/detail-crook-staff.webp` | 彎頭牧羊杖 | 512×512 WebP | 16370 | `0a47c9bcf480abc26b2865258f8e556f45237d50aa241d016af79def74207f27` |
+| `battle/worn/detail-left-aboard-blade.webp` | 忘在船上的短劍 | 512×512 WebP | 18714 | `bbce9a28212502a46e102365257ba316e0188ee6b62d90462275cef829a05f39` |
+| `battle/worn/detail-quiet-watch-blade.webp` | 不吵人的巡夜劍 | 512×512 WebP | 18518 | `19e62264548d426a841c1b681cdb0f4d0cde354a8b937c72dab193aebe73369b` |
+| `battle/worn/detail-ship-nail-sword.webp` | 舊船釘長劍 | 512×512 WebP | 20592 | `96045b6809555d40e59b8c85321088d16ef640df86767d30c66a58aebadea858` |
+| `battle/worn/detail-only-forward-sword.webp` | 只會往前的劍 | 512×512 WebP | 23296 | `d0e468e1a301479284f6ecc82ef7ba2105ab5a94043f5472f79dc440de8ac1e2` |
+| `battle/worn/armor/pit-bark-vest.webp` | 坑木皮背心 | 768×244 WebP | 70350 | `571e86dee2174176516847488b1ea2dec4573dc8db3d0d21b3423a9b71a3f430` |
+| `battle/worn/armor/short-red-smock.webp` | 剪短的紅罩衫 | 768×244 WebP | 65676 | `730010e635785308d2bb3b7e18d237580f87fff17536ab0081b29944fdc5fa5e` |
+| `battle/worn/armor/timber-shoulder-vest.webp` | 扛坑木的皮甲 | 768×244 WebP | 59864 | `0d9a83ebc291c794d1b144808911ef8a5ab278aa906917dcd10e2e8f5e2af52f` |
+| `battle/worn/armor/carry-back-vest.webp` | 背人的皮甲 | 768×244 WebP | 56928 | `36bfe43abaa8a006e6d3b6f85bb8be8f727649ed7702aaa675523f3ccaeead8d` |
+| `battle/worn/armor/let-down-gown.webp` | 放長的學士袍 | 768×244 WebP | 52312 | `26e94e32c2eef1c1acd21e922b62f3cc76da7eda16691fd7fb373a6dfc4fdbcd` |
+| `battle/worn/armor/six-sheet-armor.webp` | 六層紙甲 | 768×244 WebP | 68876 | `43e91bf790e2c45f18e5090f9bd7c00bc9f46c113ce087949b71656796d4ac59` |
