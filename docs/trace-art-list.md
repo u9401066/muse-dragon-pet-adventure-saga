@@ -298,6 +298,27 @@
 | 264 | `patch-blanket` | 拼起來的毯子 | 1×1 | 用條紋、格子和麵粉袋拼成的毯子 | 塔前廣場 | `detail-sewing-basket` |
 | 265 | `swallow-row` | 一整排燕子窩 | 2×1 | 石牆屋簷下一排新舊不同的燕子泥窩 | 塔前廣場 | `straw` |
 
+### 六年級支線〈星塔〉加的（16 張，都是 1×1 格；不在上面 265 張的編號裡）
+
+| 代號 | 名稱 | 畫什麼 | 用在哪裡 | 現在借用 |
+|---|---|---|---|---|
+| `paw-towel` | 擦腳布 | 掛在木釘上的粗布，上面印著好幾個圓圓的灰色爪印 | `q6-bronze-rim` | `detail-soldier-blanket` |
+| `chestnut-root` | 破碗裡的栗子 | 缺角的陶碗裝著沙子，一顆裂開的栗子伸出短短的白根 | `q6-jumping-chestnuts` | `detail-sprout-pot` |
+| `anvil-needles` | 砧子上的三根針 | 黑色鐵砧的側面吸著三根細針，頭尾相接往下垂 | `q6-north-is-finn` | `detail-rope-ends` |
+| `window-chip` | 窗縫的木片 | 木窗留著一條縫，縫裡卡一片刻著小羊的木片 | `q6-six-headaches` | `detail-name-slips` |
+| `snow-ruler` | 量雪的木棍 | 插在雪堆上的木棍，刻著一格一格的線，最上面一條旁邊刻著小小的龍角 | `q6-snow-stall` | `detail-post` |
+| `iron-fish` | 會響的鐵魚 | 用細繩掛在門把上的小鐵魚，磨得發亮 | `q6-two-suppers` | `detail-rope-ends` |
+| `shared-pillow` | 兩個名字的枕頭 | 鼓鼓的麻布枕頭，正中間縫著一條紅線 | `q6-star-shift` | `detail-roll-beds` |
+| `dough-bucket` | 長大的麵團 | 木桶的蓋子被發起來的白麵團頂開，麵團鼓出桶口 | `q6-soup-round` | `detail-dou-bucket` |
+| `snow-parcel` | 包起來的雪 | 用羊毛氈裹了好幾層、拿繩子綁緊的大包，底下滲出一點點水 | `q6-snowman-coat` | `detail-goods` |
+| `sock-bird` | 襪子裡的鳥 | 雪地竹竿上綁著一隻舊毛線襪，襪口探出一隻小鳥的頭 | `q6-walk-straight` | `detail-post` |
+| `wood-chime` | 木片串成的風鈴 | 一串小木片用細繩掛著，跟銅鈴並排 | `q6-six-headaches` | `detail-name-slips` |
+| `bell-hourglass` | 綁鈴鐺的沙漏 | 木架沙漏，中間綁著一個小銅鈴 | `q6-star-shift` | `detail-eb-hourglass` |
+| `foot-outline` | 地上的腳印 | 地板上用白粉描出一雙腳印，外面再描一圈大的 | `q6-star-shift` | `detail-floor-marks` |
+| `shoulder-pads` | 一排肩墊 | 牆上一排木釘，掛著幾塊縫了不同圖案的布墊 | `q6-soup-round` | `detail-sewing-basket` |
+| `straw-knights` | 稻草小盔甲 | 窗臺上站著一排稻草編的小盔甲人，其中一個沒有頭 | `q6-snowman-coat` | `detail-straw` |
+| `snowball-board` | 雪球的木板 | 木板上用墨線畫著大小不同的雪球，前面擺著一顆真的雪球 | `q6-snowman-coat` | `detail-vote-jar` |
+
 ## 注意
 
 - `flower-sill`、`bunting`、`market-stall` 會重複看到，各多畫一到兩個顏色版本更好（代號後面加 `-2`、`-3`），但不是必要。
