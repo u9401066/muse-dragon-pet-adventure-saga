@@ -9,20 +9,13 @@ import { SCALE, STROLL, type Pt } from '../../../src/engine/realm.ts';
 import { FAR, places } from '../../../src/ui/content.ts';
 import { START } from '../../../src/ui/flow.ts';
 import { journeys } from '../../map/roads074/journeys.ts';
-import { realm, roadTraces, waysides, roadPages } from '../../../src/ui/realm.ts';
+import { realm, roadTraces, waysides, roadPages, travelMarks } from '../../../src/ui/realm.ts';
 import { visits } from '../../maps/ways070/visits.ts';
-import { nearestMark } from '../../maps/ways070/near.ts';
+import { nearestMark, nearestPlace } from '../../../src/engine/road-interactions.ts';
 import { PER_METER, PERSON_FOOT } from '../../map/scale.ts';
 
 const r = realm().retreat(3), ids = new Set(visits.map(v => v.id));
-const nature=roadPages.filter(p=>p.id.startsWith('nature-'));
-const marks = [
-  ...bankSurvey.map(v=>({id:v.id,at:v.at,reach:v.reach,view:{at:v.art}})),
-  ...nature.map(v=>({id:v.id,at:v.at,reach:v.reach,view:{at:v.art}})),
-  ...visits.map(v => ({ id: v.id, at: v.at, reach: v.reach, view: { at: v.art } })),
-  ...waysides.filter(w => !ids.has(w.id)).map(w => ({ id: w.id, at: w.at })),
-  ...roadTraces.map(t => ({ id: t.id, at: t.at })),
-];
+const marks = travelMarks(r,roadTraces,t=>t.sprite??'');
 const dist = (p: Pt, q: Pt) => Math.hypot(p[0]-q[0],p[1]-q[1]);
 const files = readFileSync(import.meta.dir + '/files.tsv','utf8').trim().split('\n');
 assert.equal(files.length,68);
@@ -86,7 +79,7 @@ for(const fps of [30,60]) for(const reverse of [false,true]) {
     const tick = Math.ceil(fps*.14), speed=STROLL/SCALE/fps;
     for(const q of path) while(dist(p,q)>=.55) {
       if(step%tick===0) {
-        const stop=stops.find(s=>dist(s.at,p)<3.6);
+        const stop=nearestPlace(stops,...p);
         const id=stop?.name ?? nearestMark(marks,...p)?.id;
         if(id && (stop || pageIds.has(id)) && !found.has(id)) {
           if(found.size) {

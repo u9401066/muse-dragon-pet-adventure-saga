@@ -1,4 +1,4 @@
-import { nearestMark } from '../../../assets/maps/ways070/near.ts';
+import { nearestMark, nearestPlace, nearestSpot } from '../../engine/road-interactions.ts';
 import { Ripples } from '../../../assets/map/kingdom048/ripples.ts';
 import { FOG } from '../../../assets/map/atlas/Mist.ts';
 import { bankGuard } from '../../../assets/map/banks054/channel.ts';
@@ -92,10 +92,10 @@ export class KingdomScene extends Phaser.Scene {
     this.shimmer = this.add.graphics().setDepth(-8);
     this.air = this.add.graphics().setDepth(89980).setScrollFactor(1);
     this.ferry = new Ferry(this, this.party, still, realm);
-    // 新增的見聞共用一圈提示，走到附近才亮。每幀不再逐一更新 68 圈。
+    // 所有見聞共用一圈提示，走到附近才在圖的腳點亮起。
     this.roadside = new Halo(this, 'folk', 48, still);
     this.roadside.update(0, 0, 0, false, false, 0);
-    this.halos = [...data.places.flatMap((q) => [q.at, ...(q.isle ? [q.isle] : [])].map((at) => ({ at, wide: 92, kind: 'door' as const }))), ...realm.spots.map((s) => ({ at: s.at, wide: 64, kind: 'folk' as const })), ...data.marks.filter(m => !m.reach).map((m) => ({ at: m.at, wide: 56, kind: 'folk' as const }))].map(({ at, wide, kind }) => ({ at, state: -1, halo: new Halo(this, kind, wide, still) }));
+    this.halos = [...data.places.flatMap((q) => [q.at, ...(q.isle ? [q.isle] : [])].map((at) => ({ at, wide: 92, kind: 'door' as const }))), ...realm.spots.map((s) => ({ at: s.at, wide: 64, kind: 'folk' as const })), ...data.marks.filter(m => !m.view).map((m) => ({ at: m.at, wide: 56, kind: 'folk' as const }))].map(({ at, wide, kind }) => ({ at, state: -1, halo: new Halo(this, kind, wide, still) }));
     this.blank = new Blank(this, 'kingdom-blank', W * S, H * S, FOG, 0.62);
     this.blank.image.setDepth(89990);
     // 舊存檔的足跡隔得比較開，讀檔時擦大一點，走過的路才連得起來
@@ -223,15 +223,14 @@ export class KingdomScene extends Phaser.Scene {
     const cam = this.cameras.main;
     this.country.stream(this.party.x - cam.followOffset.x, this.party.y - cam.followOffset.y, cam.width / cam.zoom, cam.height / cam.zoom);
     this.biome = realm.biomeAt(p.x, p.y, 0.5);
-    let found: PlaceMark | null = null, best = 3.6;
-    for (const q of this.d.places) { const d = Math.min(this.country.paths.approach(q.at, p.x, p.y), Math.hypot(q.at[0] - p.x, q.at[1] - p.y), q.isle ? Math.hypot(q.isle[0] - p.x, q.isle[1] - p.y) : 99); if (d < best) { best = d; found = q; } }
+    const found = nearestPlace(this.d.places, p.x, p.y, this.country.paths);
     if (found !== this.near) emit('place', (this.near = found));
-    const spot = realm.spots.findIndex((s) => Math.hypot(s.at[0] - p.x, s.at[1] - p.y) < 2);
+    const spot = nearestSpot(realm.spots, p.x, p.y);
     if (spot !== this.spot) { this.spot = spot; const s = realm.spots[spot]; emit('spot', s ? ({ region: s.region, fork: s.fork } satisfies SpotMark) : null); }
     // 靠近支線本身就讓出按鈕，避免鐘架的見聞擋住奧拉的故事。
     const fork = realm.spots[spot];
-    const hit = nearestMark(this.d.marks, p.x, p.y, this.path.length ? undefined : fork?.at);
-    const mark = hit?.id ?? null, art = hit?.reach && hit.view ? hit.view.at : null;
+    const hit = found ? undefined : nearestMark(this.d.marks, p.x, p.y, this.path.length ? undefined : fork?.at);
+    const mark = hit?.id ?? null, art = hit?.view?.at;
     this.roadside.update((art?.[0] ?? 0) * S, (art?.[1] ?? 0) * S, (art?.[1] ?? 0) * S - 40, true, !!art, time);
     if (mark !== this.mark) emit('mark', (this.mark = mark));
     emit('travel', { ...latLon(realm.k, [p.x, p.y]), terrain: NAMES[ground] ?? '岸邊', at: [p.x, p.y] });

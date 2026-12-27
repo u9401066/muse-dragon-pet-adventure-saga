@@ -17,7 +17,8 @@ import type { RoadMark, SaveData } from '../save/types.ts';
 import { kingdom, talesOn, terrain } from './content.ts';
 import { endOf, regionOf, trekOn } from './road/walk.ts';
 import { WIDTH } from '../../assets/maps/expedition/route.ts';
-import type { Tale } from './world/country.ts';
+import { traceApproach } from '../engine/road-interactions.ts';
+import type { Mark, Tale } from './world/country.ts';
 import type { SpotMark } from './world/link.ts';
 
 export const stations = stationFileSchema.parse(stationsJson).stations;
@@ -51,6 +52,17 @@ export const roadTraces: RoadTrace[] = marksJson.traces.map((t) => roadTraceSche
 export const marksIn = (p: SaveData['progress']): RoadTrace[] => activeTraces({ traces: roadTraces }, p, 0);
 /** 走近時當成一件可以讀的東西 */
 export const markObject = (t: RoadTrace): ZoneObject => ({ id: t.id, kind: t.kind === 'npc' ? 'npc' : 'clue', sprite: artOf(t), name: t.name, at: [0, 0], talk: t.talk });
+
+const views = roadPages.map(w => ({ id: w.id, at: w.at, reach: w.reach, view: { url: w.url, at: w.art, tall: w.tall } }));
+/** 同一份落點供遊戲與道路重播使用。先篩掉未解鎖的痕跡，再依當下白霧範圍決定是否顯示。 */
+export function travelMarks(r: Realm, traces: readonly RoadTrace[], sprite: (o: ZoneObject) => string): Mark[] {
+  return [
+    ...traces.filter(t => r.fade(...t.at) < .55).map(t => ({
+      id: t.id, at: t.at, sprite: sprite(markObject(t)), roadside: traceApproach(r,t.at),
+    })),
+    ...views.filter(m => r.fade(...m.at) < .55 && r.fade(...m.view.at) < .55),
+  ];
+}
 
 /** 收下的旅行木章，記在旗標裡 */
 export const stampOf = (id: string) => `stamp:${id}`;

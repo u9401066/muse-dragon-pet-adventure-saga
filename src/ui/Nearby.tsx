@@ -113,7 +113,7 @@ function OnRoad({ play, save }: { play: Play; save: SaveData }) {
   const { notice: { ready }, walk, trip, story: { resume }, show } = play, { guiding, wayside, place, beside, shadow } = walk;
   const camp = place && stations.find((s) => s.name === place.name), here = zoneNamed(place?.name);
   // 沿路走時也能主動停下來看。經過城門與小站時，入口優先。
-  const readable = wayside && !place && (!guiding || pageAt.has(wayside));
+  const readable = wayside && !place;
   const tale = !readable && !place && !guiding && beside ? taleAt(beside) : undefined, told = tale && save.progress.story[tale.id];
   // 旅伴不在身邊的時候，還沒讀完的路邊故事先不開口
   const hush = !told?.ending && apart(save.progress);
