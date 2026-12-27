@@ -211,7 +211,8 @@
 | [muse-report.md](muse-report.md) | Muse 的實機回報 |
 | [release-0.5.md](release-0.5.md) | 0.5.0 檢查表 |
 | [release-0.6.md](release-0.6.md) | 0.6.0 檢查表：和世界互動 |
-| [release-0.7.md](release-0.7.md) | 0.7.0 檢查表：平衡 |
+| [release-0.7.md](release-0.7.md) | 0.7.0 檢查表：平衡，和出版前還差什麼 |
+| [release-0.8.md](release-0.8.md) 🔒 | 0.8.0 工作單：地形、新路、近路和路邊的東西，還有試併過一次的經驗 |
 | [release-0.4.md](release-0.4.md) | 0.4.0 檢查表 |
 | [release-0.3.md](release-0.3.md) | 0.3.0 檢查表 |
 | [release-0.2.md](release-0.2.md) | 0.2.0 檢查表與版本編號規則 |
