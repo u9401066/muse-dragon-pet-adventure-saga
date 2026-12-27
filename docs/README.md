@@ -144,6 +144,7 @@
 | [world-map.md](world-map.md) | 大地圖設計 |
 | [world-scale.md](world-scale.md) | 世界多大、各地多少人、城鎮地圖要多大、街景怎麼擺才夠密 |
 | [street-art-list.md](street-art-list.md) | 給 Codex 的街景素材單：154 張不能進去的房子、圍牆、田地與人群 |
+| [wild-traces-list.md](wild-traces-list.md) | 野外痕跡圖單（16 張）：大路旁邊以前有人住過的樣子 |
 | [small-map.md](small-map.md) | 城鎮、野外、室內 |
 | [map-growth.md](map-growth.md) | 地圖擴大對任務的影響 |
 | [scene-objects.md](scene-objects.md) | 每個場景的人物、物件與觸發（自動產生） |
