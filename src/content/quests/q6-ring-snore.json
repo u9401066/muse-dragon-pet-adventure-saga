@@ -66,7 +66,7 @@
       ],
       "when": "before",
       "talk": [
-        "火堆旁邊鋪了一圈毯子，剛好二十五條。有三條毯子旁邊，空位特別大。"
+        "火堆旁邊鋪了一圈毯子，二十五條，離火都有三大步。有三條毯子旁邊，空位特別大。"
       ]
     },
     {
@@ -142,8 +142,8 @@
     },
     "a04": {
       "type": "narration",
-      "text": "你不相信，請他再說一次。那位太太你認得。她是全圈說話最小聲的人，昨天報名字，你請她說了三次還是聽不清楚，最後是她寫給你看的。今天早上她還端著熱水，很擔心地問每一個人：「昨天晚上，是不是有人在搬家呀？」",
-      "en": "You cannot believe it. That woman has the softest voice in the whole ring! This morning she brought everyone hot water and looked worried. \"Was somebody moving house last night?\" she asked them.",
+      "text": "你不相信，請他再說一次。那位太太你認得。她是全圈說話最小聲的人，昨天報名字，你請她說了三次還是聽不清楚，最後是她寫給你看的。今天早上她還端著熱水，很擔心地問每一個人：「我聽人家說，昨天晚上有人在搬家呀？」",
+      "en": "You cannot believe it. That woman has the softest voice in the whole ring! This morning she brought everyone hot water and looked worried. \"People say that somebody was moving house last night,\" she told them. \"Is that true?\"",
       "next": "a05"
     },
     "a05": {
@@ -164,7 +164,7 @@
     "p01": {
       "type": "passage",
       "title": "圈長沒有睡覺的那張紙",
-      "text": "（九月二十三日夜裡。我躺著，吸氣加吐氣算一口。）\n\n鋸木頭的：第四口、第八口、第十二口、第十六口……每隔四口氣一聲。很準。\n煮開水的：第六口、第十二口、第十八口……每隔六口氣一聲。也很準。\n搬櫃子的：第十口、第二十口、第三十口……每隔十口氣一聲。每一次地都會抖。\n\n第十二口，鋸子和開水一起響。我翻了一個身。還可以。\n第二十口，鋸子和櫃子一起響。旁邊的先生說了一句夢話，沒有醒。\n第三十口，開水和櫃子一起響。我把帽子蓋在臉上。\n\n第六十口，三個一起。\n全圈都坐起來了。第十八圈的嬰兒哭了。遠遠的有一隻狗在叫。只有他們三個沒有醒。\n\n大家重新躺下來。我想，這次總可以了吧，就閉上眼睛。\n（這裡有一條線，從紙的這一邊畫到那一邊。）\n第一百二十口，三個一起。嬰兒又哭了。\n\n天亮以前，一共聽到幾次三個一起，我沒有數完。有人小聲說，不如大家都起來，去幫忙挑水。真的有四個人去了，挑了滿滿兩缸。\n\n【算給自己看】\n一口氣大約四秒。我跟著塔門口的沙漏對過。\n六十口氣，兩百四十秒，剛好四分鐘。\n我平常躺下去，要三分鐘才睡得著。照理說，四分鐘夠了。\n可是我每次一躺下，就先生氣，氣一分鐘。再擔心下一次什麼時候來，擔心一分鐘。剩下兩分鐘，不夠睡。\n\n【我想出來的辦法】\n都是櫃子害的，她最大聲。把她換去別圈，換一個安靜一點的人回來，不就好了？\n換的時候不能說是為什麼，太失禮了。就說那一圈的風比較小。",
+      "text": "（九月二十三日夜裡。我躺著，吸氣加吐氣算一口。）\n\n鋸木頭的：第四口、第八口、第十二口、第十六口……每四口氣一聲。很準。\n煮開水的：第六口、第十二口、第十八口……每六口氣一聲。也很準。\n搬櫃子的：第十口、第二十口、第三十口……每十口氣一聲。每一次地都會抖。\n\n第十二口，鋸子和開水一起響。我翻了一個身。還可以。\n第二十口，鋸子和櫃子一起響。旁邊的先生說了一句夢話，沒有醒。\n第三十口，開水和櫃子一起響。我把帽子蓋在臉上。\n\n第六十口，三個一起。\n全圈都坐起來了。第十八圈的嬰兒哭了。遠遠的有一隻狗在叫。只有他們三個沒有醒。\n\n大家重新躺下來。我想，這次總可以了吧，就閉上眼睛。\n（這裡有一條線，從紙的這一邊畫到那一邊。）\n第一百二十口，三個一起。嬰兒又哭了。\n\n天亮以前，一共聽到幾次三個一起，我沒有數完。有人小聲說，不如大家都起來，去幫忙挑水。真的有四個人去了，挑了滿滿兩缸。\n\n【算給自己看】\n一口氣大約四秒。我跟著塔門口的沙漏對過。\n六十口氣，兩百四十秒，就是四分鐘。\n我平常躺下去，要三分鐘才睡得著。照理說，四分鐘夠了。\n可是我每次一躺下，就先生氣，氣一分鐘。再擔心下一次什麼時候來，擔心一分鐘。剩下兩分鐘，不夠睡。\n\n【我想出來的辦法】\n都是櫃子害的，她最大聲。把她換去別圈，換一個安靜一點的人回來，不就好了？\n換的時候不能說是為什麼，太失禮了。就說那一圈的風比較小。",
       "glossary": [
         {
           "word": "失禮",
@@ -174,16 +174,16 @@
       "questions": [
         {
           "id": "q6-ring-snore-p01-1",
-          "level": "retrieve",
-          "prompt": "紙上寫著，全圈都坐起來是在什麼時候？",
+          "level": "infer",
+          "prompt": "第六十口氣以前，鋸木頭的和煮開水的，兩個人一起響了幾次？",
           "choices": [
-            "第十二口氣，兩個人一起打呼",
-            "第二十口氣，地抖了一下",
-            "第三十口氣，有人用帽子蓋著臉",
-            "第六十口氣，三個人一起打呼"
+            "兩次",
+            "四次",
+            "五次",
+            "十次"
           ],
-          "answer": 3,
-          "explanation": "第六十口氣「三個一起。全圈都坐起來了」。兩個人一起的時候，有人翻身，有人說夢話，都還沒有醒。"
+          "answer": 1,
+          "explanation": "一個每四口氣一聲，一個每六口氣一聲，所以每十二口氣碰一次：第十二、二十四、三十六、四十八口，四次。紙上只寫了第十二口，另外三次圈長沒有寫。"
         },
         {
           "id": "q6-ring-snore-p01-2",
@@ -196,7 +196,7 @@
             "第二百四十口"
           ],
           "answer": 1,
-          "explanation": "第一次是第六十口，第二次是第一百二十口，每次隔六十口。六十也剛好是四、六、十都除得盡的數目，所以下一次是第一百八十口。"
+          "explanation": "第一次是第六十口，第二次是第一百二十口，每次隔六十口。六十是四、六、十都除得盡的數目，中間沒有更小的，所以下一次是第一百八十口。"
         },
         {
           "id": "q6-ring-snore-p01-3",
@@ -205,7 +205,7 @@
           "choices": [
             "撐得住，因為她每次打呼，地都會抖，聲音最大",
             "撐得住，因為她打得比另外兩個人都勤，都沒有停",
-            "撐不住，因為真正吵醒大家的，是三個人剛好一起的那一聲",
+            "撐不住，因為真正吵醒大家的，是三個人撞在一起的那一聲",
             "撐不住，因為紙上只寫了櫃子，沒有寫是誰在打呼"
           ],
           "answer": 2,
@@ -223,7 +223,7 @@
     },
     "a08": {
       "type": "narration",
-      "text": "希爾薇看著天空，沒有說話。圈長等你回答，等得眼睛都快要閉起來了。你也覺得有一個地方怪怪的，可是他說得很快：第六十二圈他已經去問過了，他們有一位伯伯，一整個晚上打不了幾聲，每隔十二口氣才一聲，而且很小聲。",
+      "text": "希爾薇看著天空，沒有說話。圈長等你回答，等得眼睛都快要閉起來了。你也覺得有一個地方怪怪的，可是他說得很快：第六十二圈他已經去問過了，他們有一位伯伯，一整個晚上打不了幾聲，每十二口氣才一聲，而且很小聲。",
       "en": "Sylvie looks up at the sky and says nothing. The ring head has already talked to ring sixty-two. They have an old man who snores only once every twelve breaths, and not very loudly.",
       "listen": "twelve",
       "next": "a09"
@@ -231,7 +231,7 @@
     "a09": {
       "type": "line",
       "speaker": "ring-head",
-      "text": "十二口氣才一聲！比我們誰都少。一圈要剛好二十五個人，他來，她去，人數也不會亂。",
+      "text": "十二口氣才一聲！比我們誰都少。一圈要二十五個人，他來，她去，人數也不會亂。",
       "en": "Only once every twelve breaths! That's less than anyone here. Each ring needs twenty-five people, so he comes here, and she goes there.",
       "next": "a10"
     },
@@ -269,7 +269,7 @@
     },
     "b05": {
       "type": "narration",
-      "text": "大家躺下來。第二十四顆石子，三個一起，嬰兒哭了。第三十六顆，又是三個一起。圈長坐在黑漆漆的地方，頭髮站起來，一句話也不說。昨天晚上，嬰兒隔六十口氣才哭一次，今天隔十二口氣就哭一次，連哭完一次的時間都不夠。",
+      "text": "大家躺下來。第二十四顆石子，三個一起，嬰兒哭了。第三十六顆，又是三個一起。圈長坐在黑漆漆的地方，頭髮都豎起來了，一句話也不說。昨天晚上，嬰兒隔六十口氣才哭一次，今天隔十二口氣就哭一次，連哭完一次的時間都不夠。",
       "en": "They lie down. At stone twenty-four, it happens again, and again at thirty-six. Last night, the baby cried once every sixty breaths. Tonight it is once every twelve, and he does not even have time to finish crying!",
       "next": "b06"
     },
@@ -288,13 +288,13 @@
     },
     "b08": {
       "type": "narration",
-      "text": "圈長說，那就再換一個。他白天還問到兩位，都答應了隨時可以來：第五圈有一位，每隔八口氣一聲；第四十圈有一位，每隔九口氣一聲。你先不要讓他去。你把石子掃回來，在地上排成一條長長的線，旁邊放三種東西，木片，茶葉，小樹枝。",
+      "text": "圈長說，那就再換一個。他白天還問到兩位，都答應了隨時可以來：第五圈有一位，每八口氣一聲；第四十圈有一位，每九口氣一聲。你先不要讓他去。你把石子掃回來，在地上排成一條長長的線，旁邊放三種東西，木片，茶葉，小樹枝。",
       "en": "\"Then let's change him for another one,\" says the ring head. He has found two more people. One snores every eight breaths, and one every nine. But this time you make him wait. You put the stones in one long line on the ground.",
       "next": "b09"
     },
     "b09": {
       "type": "narration",
-      "text": "每隔四顆放一塊木片，每隔六顆放一片茶葉。木片和茶葉每隔十二顆就會碰在一起，換誰來都一樣，那是他們兩個人的事。第三個人放在哪裡，才決定三樣東西多久會疊在同一顆石子上。你拿起一把小樹枝，先從八開始放。",
+      "text": "每四顆放一塊木片，每六顆放一片茶葉。木片和茶葉每十二顆就會碰在一起，換誰來都一樣，那是他們兩個人的事。第三個人放在哪裡，才決定三樣東西多久會疊在同一顆石子上。你拿起一把小樹枝，先從八開始放。",
       "en": "You put a piece of wood by every fourth stone, and a tea leaf by every sixth. Those two always meet at every twelfth stone. But when will the third person meet both of them? That is the real question.",
       "listen": "meet",
       "next": "b10"
@@ -331,8 +331,8 @@
     },
     "b12": {
       "type": "narration",
-      "text": "最後放十。十，二十，三十，四十，五十，每一次都差一點點，不是少了木片，就是少了茶葉。一直放到石子快要不夠用，第六十顆，三樣東西才碰在一起。排完你自己也愣住了。最大聲的那一位，才是最不容易跟別人撞在一起的。",
-      "en": "Then you try ten. Twenty, thirty, forty, fifty... each time, either the wood or the tea is missing. They all meet only at the sixtieth stone! The loudest person of all is the one who fits this ring best.",
+      "text": "最後放十。十，二十，三十，四十，五十，每一次都差一點點，有時候少了木片，有時候少了茶葉，有時候兩樣都沒有。一直放到石子快要不夠用，第六十顆，三樣東西才碰在一起。排完你自己也愣住了。最大聲的那一位，才是最不容易跟別人撞在一起的。",
+      "en": "Then you try ten. Twenty, thirty, forty, fifty... sometimes the wood is missing, sometimes the tea, and sometimes both. They all meet only at the sixtieth stone! The loudest person of all is the one who fits this ring best.",
       "listen": "loudest",
       "next": "b13"
     },
@@ -424,8 +424,8 @@
     },
     "c07b": {
       "type": "narration",
-      "text": "第十七圈的人重新排了位子。圈長跟太太說，側著睡可以看到火，比較溫暖，還在她背後塞了一個枕頭。她照做了，搬櫃子變成搬椅子。早上她又問大家睡得好不好，全圈一起說好，說得太整齊了，她很感動。",
-      "en": "Ring seventeen changes its sleeping places. \"If you sleep on your side, you can see the fire,\" the ring head tells her, and he puts a pillow behind her back. The cupboard becomes a chair. \"Did you all sleep well?\" she asks them in the morning.",
+      "text": "第十七圈的人重新排了位子，每個人都離火三大步。圈長跟太太說，側著睡看得到火，心裡比較暖，還在她背後塞了一個枕頭。她照做了，搬櫃子變成搬椅子。早上她又問大家睡得好不好，全圈一起說好，說得太整齊了，她很感動。",
+      "en": "Ring seventeen changes its sleeping places, and everyone stays three big steps away from the fire. \"If you sleep on your side, you can see the fire,\" the ring head tells her, and he puts a pillow behind her back. The cupboard becomes a chair. \"Did you all sleep well?\" she asks them in the morning.",
       "next": "c08b"
     },
     "c08b": {
@@ -436,7 +436,7 @@
     },
     "c09": {
       "type": "narration",
-      "text": "那天晚上，圈長把規矩寫在一塊木片上，插在火堆旁邊。三個人一起響完那一聲，大家就趕快閉眼睛，後面有六十口氣，四分鐘。他自己先試，第一次數到四十，第二次數到三十，第三次沒有人知道他數到多少，因為他自己也開始打呼了。每隔七口氣一聲。",
+      "text": "那天晚上，圈長把規矩寫在一塊木片上，插在火堆旁邊。三個人一起響完那一聲，大家就趕快閉眼睛，後面有六十口氣，四分鐘。他自己先試，第一次數到四十，第二次數到三十，第三次沒有人知道他數到多少，因為他自己也開始打呼了。每七口氣一聲。",
       "en": "That night, the ring head writes a new rule. After the big one, close your eyes at once, because you have sixty breaths. He tries it himself. Nobody knows how far he counts, because soon he is snoring, too. Once every seven breaths.",
       "listen": "rule",
       "next": "p02"
@@ -444,20 +444,20 @@
     "p02": {
       "type": "passage",
       "title": "插在火堆旁邊的木片",
-      "text": "第十七圈睡覺的規矩\n\n一、三個一起響的那一聲，叫「六十」。\n二、「六十」響完，馬上閉眼睛。不要說話，不要說「好大聲喔」，大家都有聽見。\n三、還沒有睡著也不要急，還有下一個六十。\n四、不可以搖人，不可以捏人家的鼻子。\n五、側著睡的人，背後的枕頭不能拿走。那個枕頭是全圈一起湊的稻草。\n六、第十八圈的嬰兒今天只哭一次，是肚子餓。跟我們沒有關係。\n七、別圈的人來問，可不可以把他們最吵的那一個換給我們，請他先坐下來，排石子給我們看。上次那位伯伯人很好，現在在第六十二圈睡得很好，他們那一圈沒有人是四口氣和六口氣的。\n\n【有人在下面加字】\n圈長昨天也打了。每隔七口氣。\n\n【圈長的字】\n哪有。\n\n【二十四個人的字，每個人寫一筆】\n有。\n\n【小孩的字】\n四、六、十，再加一個七，要到第幾口氣才會四個一起？\n我們排石子排到天亮，石子不夠。有沒有人要借我們石子？\n\n【另外一個小孩】\n我算出來了，四百二十。圈長可以留下來。",
+      "text": "第十七圈睡覺的規矩\n\n一、三個一起響的那一聲，叫「六十」。\n二、「六十」響完，馬上閉眼睛。不要說話，不要說「好大聲喔」，大家都有聽見。\n三、還沒有睡著也不要急，還有下一個六十。\n四、不可以搖人，不可以捏人家的鼻子。\n五、側著睡的人，背後的枕頭不能拿走。那個枕頭是全圈一起湊的稻草，要離火三大步。\n六、第十八圈的嬰兒今天只哭一次，是肚子餓。跟我們沒有關係。\n七、別圈的人來問，可不可以把他們最吵的那一個換給我們，請他先坐下來，排石子給我們看。上次那位伯伯人很好，現在在第六十二圈睡得很好，他們那一圈沒有人是四口氣和六口氣的。\n\n【有人在下面加字】\n圈長昨天也打了。每七口氣一聲。\n\n【圈長的字】\n哪有。\n\n【二十四個人輪流描，描得好粗】\n有。\n\n【小孩的字】\n四、六、十，再加一個七，要到第幾口氣才會四個一起？\n我們排石子排到天亮，石子不夠。有沒有人要借我們石子？\n\n【另外一個小孩】\n我算出來了，四百二十。圈長可以留下來。",
       "questions": [
         {
           "id": "q6-ring-snore-p02-1",
-          "level": "retrieve",
-          "prompt": "木片上說的「六十」，指的是什麼？",
+          "level": "infer",
+          "prompt": "第二條和第三條，是在對付圈長第一天晚上的哪一個毛病？",
           "choices": [
-            "第十七圈和第十八圈加起來的人數",
-            "三個人一起打呼的那一聲",
-            "每個人每天可以睡的時間",
-            "做木桶的大哥今年的年紀"
+            "他數呼吸數得太慢，數到一半就忘記了",
+            "他把帽子蓋在臉上，聽不清楚誰在打呼",
+            "他一躺下就生氣，又擔心下一次，把時間用掉了",
+            "他太早叫大家起來挑水，全圈都沒有睡飽"
           ],
-          "answer": 1,
-          "explanation": "第一條寫著：「三個一起響的那一聲，叫『六十』。」因為每隔六十口氣才會有一次。"
+          "answer": 2,
+          "explanation": "圈長那張紙算過，四分鐘裡他生氣一分鐘，擔心一分鐘，剩下兩分鐘不夠睡。木片請大家「馬上閉眼睛」，又說「不要急，還有下一個六十」，要省下來的就是那兩分鐘。"
         },
         {
           "id": "q6-ring-snore-p02-2",
@@ -473,6 +473,20 @@
           "explanation": "四、六、十每隔六十口氣碰在一起，六十再和七碰在一起，要到六十乘以七，四百二十。隔得那麼久，多一個圈長也不要緊。"
         }
       ],
+      "next": "c09x"
+    },
+    "c09x": {
+      "type": "branch",
+      "if": {
+        "flag": "q6-snore-told"
+      },
+      "then": "c10",
+      "else": "c09b"
+    },
+    "c09b": {
+      "type": "narration",
+      "text": "第二天早上，太太站在木片前面，從第一條看到最後一條。她問圈長，那個十口氣的是誰呀？圈長說，是他。她又問，那七口氣的呢？圈長說，也是他。她很同情地看著他，說一個人要打兩種，一定很累，就去煮薑湯了。那個「有」字，她也跟著描了一筆。",
+      "en": "The next morning, she reads the whole rule board. \"Who snores every ten breaths?\" she asks. \"I do,\" says the ring head. \"And every seven?\" \"That's me, too,\" he says. \"Oh, you poor man,\" she says, \"you have to do both!\" And she goes to make him some ginger soup.",
       "next": "c10"
     },
     "c10": {
@@ -493,7 +507,7 @@
       "type": "ending",
       "endingId": "snore-told",
       "title": "第十七圈都知道誰在搬櫃子",
-      "entry": "圈長把最大聲的太太換走，換來一位十二口氣才打一聲的伯伯，結果更吵。四、六、十，要六十才撞在一起，原來她最適合這一圈。做木桶的大哥把真話告訴她，她在毯子裡躲了一天，晚上自己側著睡，還問她是第幾拍。",
+      "entry": "圈長把最大聲的太太換走，換來一位十二口氣才打一聲的伯伯，結果更吵。四、六、十，要六十才撞在一起，原來她最適合這一圈。做木桶的大哥把真話告訴她，她在毯子裡躲了一天，晚上自己側著睡，還問自己是第幾拍。",
       "rewards": [
         {
           "kind": "coins",

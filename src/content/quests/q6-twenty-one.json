@@ -30,7 +30,7 @@
     {
       "object": "finn",
       "talk": [
-        "有兩個小孩來問我蘋果幾個銅板，我說 twenty-three。小的那個跟大的說：「就是借三根。」大的還點頭。",
+        "有兩個小孩來問我，新到的蘋果幾個銅板，我說 twenty-three。小的那個跟大的說：「就是借三根。」大的還點頭。",
         "Borrow three! 我也要這樣說，比較好賣。"
       ]
     },
@@ -131,8 +131,8 @@
     },
     "a12": {
       "type": "narration",
-      "text": "點完了，他抬頭看你，兩隻手攤開，好像在說：你看，沒有了。他沒有學不會，他很早就想好了。每一個數目都有一個地方可以放，放到第二十個，全身上下能放的地方都放滿了，再多一個，他真的不知道要放在哪裡。",
-      "en": "Then he looks at you and opens his empty hands. He has thought about this very carefully. Every number needs a place to sit on, and after twenty, his whole body is full.",
+      "text": "點完了，他抬頭看你，兩隻手攤開，好像在說：你看，沒有了。他一點也沒有不好意思。他把腳趾又動了動，大的小的都在，然後看著你，等你告訴他，後面到底還有什麼。",
+      "en": "Then he looks at you and opens his empty hands, as if he is saying, \"See? That's all.\" He is not shy about it at all. He moves his toes to check that they are all still there, and he waits for you to tell him what comes next.",
       "next": "p01"
     },
     "p01": {
@@ -142,16 +142,16 @@
       "questions": [
         {
           "id": "q6-twenty-one-p01-1",
-          "level": "retrieve",
-          "prompt": "小栗有一次只數到十九，是因為什麼？",
+          "level": "infer",
+          "prompt": "小栗說火堆有二十，排隊的人也是二十。照板子上寫的，他真正的意思是什麼？",
           "choices": [
-            "他忘記十九後面是二十",
-            "小腳趾穿過襪子的破洞，他沒看見",
-            "他戴著手套，少算了一根手指",
-            "媽媽要去煮湯，把手拿走了"
+            "他覺得全部的東西都一樣多",
+            "他數到二十就停，後面還沒數的，他說不知道",
+            "他怕說錯，所以每次都說同一個數目",
+            "他聽姊姊說過，廣場上什麼都是二十"
           ],
           "answer": 1,
-          "explanation": "板子上寫著：「是襪子破洞，小腳趾跑到洞外面去了，他沒有看見。」媽媽把手拿走，說的是數到二十五那一次。"
+          "explanation": "姊姊問他排隊的人怎麼會是二十，他說「後面的還沒有數，還沒有數的就不知道」。跟媽媽說的「摸過的才算數」放在一起看，他說的是他數過的有二十。"
         },
         {
           "id": "q6-twenty-one-p01-2",

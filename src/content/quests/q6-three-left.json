@@ -125,7 +125,7 @@
     "p01": {
       "type": "passage",
       "title": "紙袋上的 left",
-      "text": "（芬恩寫海語，小女孩幫忙寫旁邊的字。）\n\n1. “My left hand is cold.”\n他舉起左邊的手，往手上呵氣。\n\n2. “I had ten apples. I ate one and sold six. Three are left.”\n他本來有十個蘋果，吃掉一個，賣掉六個。他把口袋翻出來給我們看，沒有藏別的。\n\n3. “Turn left at the well.”\n他走到水井旁邊，轉彎，走過去，又走回來，撞到一位伯伯。\n\n4. “Is there any soup left?”\n他拿著空碗，去問煮湯的太太。太太看看鍋子，說沒有了。他很難過地走回來。\n\n5. “The girl on the left has two buttons left.”\n他先指我，再指我的衣服。我低頭一看，真的只剩兩顆扣子！另外三顆，不知道什麼時候掉的。\n\n【我自己加的，把五句分成兩堆】\n說哪一邊的：1、3，還有 5 前面那一個。\n說還有多少的：2、4，還有 5 後面那一個。\n分好以後，我去問大家：“How many are left?” 是在問什麼？有四個人把左手舉起來，一個人把右手舉起來。\n\n【很有學問的先生加的】\n我的海語是跟一本小冊子學的，在岸上撿到，只有前半本。left 在第九頁，寫「左」。我背了三十年，一次也沒有背錯。後半本讓老鼠吃掉了，我從來不知道後面還有。\n另外，我認為第五句裡面有兩個 left，所以是往左，再往左，她會走到牆上去。\n\n【小女孩加了一行】\n我才不會走到牆上去。他還說 left 一輩子只有一個意思，我說那是因為他只認識它的左邊。",
+      "text": "（芬恩寫海語，小女孩幫忙寫旁邊的字。）\n\n1. “My left hand is cold.”\n他舉起左邊的手，往手上呵氣。\n\n2. “I had ten apples. I ate one and sold six. Three are left.”\n他本來有十個蘋果，吃掉一個，賣掉六個。他把口袋翻出來給我們看，沒有藏別的。\n\n3. “Turn left at the well.”\n他走到水井旁邊，轉彎，走過去，又走回來，撞到一位伯伯。\n\n4. “Is there any soup left?”\n他拿著空碗，去問煮湯的太太。太太看看鍋子，說沒有了。他很難過地走回來。\n\n5. “The girl on the left has two buttons left.”\n他先指我，再指我的衣服。我低頭一看，真的只剩兩顆扣子！另外三顆，不知道什麼時候掉的。\n\n【我自己加的，把五句分成兩堆】\n第一堆：1、3。\n第二堆：2、4。\n第五句我抱在手上，走過來，走過去，放哪一堆都少一半。\n分好以後，我去問大家：“How many are left?” 是在問什麼？有四個人把左手舉起來，一個人把右手舉起來。\n\n【很有學問的先生加的】\n我的海語是跟一本小冊子學的，在岸上撿到，只有前半本。left 在第九頁，寫「左」。我背了三十年，一次也沒有背錯。後半本讓老鼠吃掉了，我從來不知道後面還有。\n另外，我認為第五句裡面有兩個 left，所以是往左，再往左，她會走到牆上去。\n\n【小女孩加了一行】\n我才不會走到牆上去。他還說 left 一輩子只有一個意思，我說那是因為他只認識它的左邊。",
       "glossary": [
         {
           "word": "呵氣",
@@ -135,16 +135,16 @@
       "questions": [
         {
           "id": "q6-three-left-p01-1",
-          "level": "retrieve",
-          "prompt": "哪兩句的 left，跟 “Three are left” 是同一個意思？",
+          "level": "infer",
+          "prompt": "小女孩說第五句「放哪一堆都少一半」。這是什麼意思？",
           "choices": [
-            "第 1 句和第 3 句",
-            "第 1 句和第 4 句",
-            "第 4 句，還有第 5 句的最後一個字",
-            "第 3 句，還有第 5 句的第一個 left"
+            "第五句太長，寫不進紙袋的一邊",
+            "兩個 left 都是左邊，說了兩次",
+            "扣子掉了三顆，只剩下兩顆",
+            "前一個 left 說哪一邊，後一個說還剩多少"
           ],
-          "answer": 2,
-          "explanation": "“Three are left” 是還剩三個。第 4 句問還有沒有剩下的湯，第 5 句最後說她只剩兩顆扣子，都是「剩下」。"
+          "answer": 3,
+          "explanation": "第一堆說的是方向，第二堆說的是還剩多少。第五句前面說左邊的那個女孩，後面說她剩兩顆扣子，兩個意思都有，所以兩堆都要它。"
         },
         {
           "id": "q6-three-left-p01-2",
@@ -177,8 +177,8 @@
     },
     "a10": {
       "type": "narration",
-      "text": "你站到車輪上，把牌子的意思大聲念給大家聽：剩三個蘋果，給排隊的小孩。隊伍安靜了一下。然後那位抱鍋子的太太先笑出來，笑聲跟著隊伍往後傳，傳到外牆那邊，最後面那個人大喊：「所以我們為什麼站在這裡？」",
-      "en": "You stand up on the wheel and read the sign to everyone. \"Three apples are left, and they are for the kids in line!\" It is quiet for a moment, and then they all start laughing. \"So why are we standing over here?\" shouts the last man.",
+      "text": "你站到木箱上，把牌子的意思大聲念給大家聽：剩三個蘋果，給排隊的小孩。隊伍安靜了一下。然後那位抱鍋子的太太先笑出來，笑聲跟著隊伍往後傳，傳到外牆那邊，最後面那個人大喊：「所以我們為什麼站在這裡？」",
+      "en": "You stand up on a wooden box and read the sign to everyone. \"Three apples are left, and they are for the kids in line!\" It is quiet for a moment, and then they all start laughing. \"So why are we standing over here?\" shouts the last man.",
       "next": "a11"
     },
     "a11": {
@@ -215,34 +215,38 @@
     },
     "a15": {
       "type": "choice",
-      "prompt": "三個蘋果要剛好分給十二個小孩，每個人一樣多。芬恩要怎麼切？",
+      "prompt": "你想一個人拿四分之一個。三個蘋果，夠幾個小孩拿？",
       "options": [
         {
-          "text": "每一個都切成三塊",
+          "text": "四個",
           "next": "a16x"
         },
         {
-          "text": "每一個都切成四塊",
+          "text": "七個",
+          "next": "a16x"
+        },
+        {
+          "text": "十二個",
           "next": "a16"
         }
       ]
     },
     "a16x": {
       "type": "narration",
-      "text": "芬恩還沒有切，先用手指在蘋果上比。一個三塊，三個九塊。小女孩已經數好人頭了，她說會有三個人沒有。芬恩把刀拿開，等你再想一次。你把十二個人分成三群，一群站在一個蘋果前面，一群剛好四個人，那就一個切四塊。",
-      "en": "Finn does not cut yet. He counts with his finger. Three pieces from each apple make nine, and three children would get nothing. So you put the children into three groups, with four children for each apple.",
+      "text": "芬恩還沒有切，先用手指在蘋果上比。一個切四塊，光是第一個蘋果，就有四個小孩可以拿。第二個，又是四個。小女孩把十二個人分成三群，一群站在一個蘋果前面，每一群都四個人，一個也沒有多出來。那就一個切四塊。",
+      "en": "Finn does not cut yet. He counts with his finger. If he cuts one apple into quarters, four children can each have a piece, and there are three apples. The little girl puts the children into three groups of four, and nobody is left over.",
       "next": "a16"
     },
     "a16": {
       "type": "narration",
-      "text": "一個蘋果切四塊，三個就是十二塊，一人拿到四分之一個。每一塊都有皮，也都有一點靠近果核的硬硬的地方。最小的那個孩子拿到以後沒有馬上吃，先聞了好久。排了好幾天隊，喝了好幾天湯，他說他忘記咬東西會有聲音了。喀滋。",
+      "text": "一個蘋果切四塊，三個就是十二塊，十二個人都有。每一塊都有皮，也都有一點靠近果核的硬硬的地方。最小的那個孩子拿到以後沒有馬上吃，先聞了好久。排了好幾天隊，喝了好幾天湯，他說他忘記咬東西會有聲音了。喀滋。",
       "en": "Four pieces from each apple make twelve, so everyone gets one quarter. The smallest boy smells his piece for a long time before he bites it. After so many days of soup, he forgot that food can go crunch!",
       "listen": "quarter",
       "next": "a17"
     },
     "a17": {
       "type": "narration",
-      "text": "吃完，手心裡還有東西。小女孩把種子收在一起，黑黑亮亮的，一共十七顆。有人說要丟掉，有人說可以種。芬恩拉出一個裝水會漏的木桶，裝土剛剛好。十二個小孩一人種一顆，戳一個洞，放進去，拍兩下。種完，小女孩看看手心，用海語喊了一句：“Five are left!”",
+      "text": "吃完，手心裡還有東西。小女孩把種子收在一起，黑黑亮亮的，一共十七顆。有人說要丟掉，有人說可以種。芬恩拉出一個裝水會漏的木桶，裝土正好。十二個小孩一人種一顆，戳一個洞，放進去，拍兩下。種完，小女孩看看手心，用海語喊了一句：“Five are left!”",
       "en": "When the apples are gone, there are still seventeen seeds. Finn has an old bucket that cannot hold water any more, but it can hold earth. Each child plants one. Then the little girl looks at her hand and shouts, \"Five are left!\"",
       "next": "a24"
     },
@@ -274,7 +278,7 @@
     },
     "a21": {
       "type": "narration",
-      "text": "傍晚，希爾薇請隊伍站回原來的地方。大家站起來，走了幾步，又走回去了。歪掉的那一段剛好靠著外牆，牆晒了一整天的太陽，靠著背暖暖的，風也吹不到。後來那條隊伍的尾巴就一直是彎的。新來的人問為什麼要彎這裡，大家都說，因為牌子上有寫。",
+      "text": "傍晚，希爾薇請隊伍站回原來的地方。大家站起來，走了幾步，又走回去了。歪掉的那一段靠著外牆，牆晒了一整天的太陽，靠著背暖暖的，風也吹不到。後來那條隊伍的尾巴就一直是彎的。新來的人問為什麼要彎這裡，大家都說，因為牌子上有寫。",
       "en": "In the evening, Sylvie asks the people to move back, but nobody wants to. The wall has been in the sun all day, and it is warm against their backs. When new people ask why the line turns here, everyone says, \"It was on the sign.\"",
       "next": "a22"
     },

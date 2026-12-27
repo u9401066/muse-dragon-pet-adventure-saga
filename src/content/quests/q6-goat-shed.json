@@ -70,7 +70,7 @@
     {
       "object": "soup-lady",
       "talk": [
-        "圍裙我把它縫回去了，中間補一塊藍的。牠每次看到我，都一直看那塊藍的。",
+        "圍裙的右邊吃掉了，我補了一大塊藍的。牠每次看到我，都一直看那塊藍的。",
         "蘿蔔葉不要丟，拿來給我。現在有三張嘴巴在等。"
       ]
     },
@@ -78,7 +78,7 @@
       "object": "long-table",
       "ending": "goat-written",
       "talk": [
-        "簿子最後面多了一頁，叫「不領糧，可是有來」。第一行是狗，第二行是山羊三隻。今天早上，有人抱著一隻雞在排隊。"
+        "簿子最後面多了一頁，叫「不領糧，可是有來」。第一行是山羊三隻，第二行是狗。今天早上，有人抱著一隻雞在排隊。"
       ]
     },
     {
@@ -154,26 +154,20 @@
     "p01": {
       "type": "passage",
       "title": "羊身上的東西，還有三個人的話",
-      "text": "【羊身上】\n一、蹄子縫裡有紅色的泥，乾了。廣場的泥是灰的。\n二、右邊的毛沾著鬼針草，只有右邊，很多。左邊一根也沒有。\n三、角上勾著一小撮棉花，還有一段紅線。\n四、脖子上的繩子，打的是蝴蝶結。左邊的圈很大，右邊的圈很小，像兩個人一人打一半。\n\n【背柴的大哥說】\n「不是我的。我怕羊，小時候給羊撞進水溝。我搖頭搖得快，是怕你們叫我去牽。」（他說話的時候，一直站在桌子的另外一邊。）\n\n【新婚的先生說】\n「不是我們的。我們車上只有棉被，還有……阿嬤！阿嬤在睡覺，不要過去吵她。我們從東邊的小路來的，那邊的路很紅，很不好走。」\n\n【新婚的太太說】\n「對，阿嬤。阿嬤年紀大了。」\n\n【小女孩說】\n「他們家的阿嬤好奇怪喔。她都不喝湯。她先生……那個先生每天來跟煮湯的太太要蘿蔔葉，說阿嬤要吃，一次要兩大把。有一天晚上我聽到阿嬤走路，叩，叩，叩，好像穿木鞋，穿了兩雙。」\n\n【寇爾翻簿子】\n新婚的夫妻，寫在同一行，左邊一個名字，右邊一個名字。兩個人。\n沒有阿嬤。",
-      "glossary": [
-        {
-          "word": "鬼針草",
-          "meaning": "路邊的野草，種子有刺，會黏在衣服和毛上"
-        }
-      ],
+      "text": "【羊身上】\n一、蹄子縫裡有紅色的泥，乾了。廣場的泥是灰的。\n二、角上勾著一小撮棉花，還有一段紅線。\n三、脖子上的繩子，打的是蝴蝶結。左邊的圈很大，右邊的圈很小，像兩個人一人打一半。\n\n【背柴的大哥說】\n「不是我的。我怕羊，小時候給羊撞進水溝。我搖頭搖得快，是怕你們叫我去牽。」（他說話的時候，一直站在桌子的另外一邊。）\n\n【新婚的先生說】\n「不是我們的。我們車上只有棉被，還有……阿嬤！阿嬤在睡覺，不要過去吵她。我們從東邊的小路來的，那邊的路很紅，很不好走。」\n\n【新婚的太太說】\n「對，阿嬤。阿嬤年紀大了。」\n\n【小女孩說】\n「他們家的阿嬤好奇怪喔。她都不喝湯。她先生……那個先生每天來跟煮湯的太太要蘿蔔葉，說阿嬤要吃，一次要兩大把。有一天晚上我聽到阿嬤走路，叩，叩，叩，好像穿木鞋，穿了兩雙。」\n\n【寇爾翻簿子】\n新婚的夫妻，寫在同一行，左邊一個名字，右邊一個名字。兩個人。\n沒有阿嬤。",
       "questions": [
         {
           "id": "q6-goat-shed-p01-1",
-          "level": "retrieve",
-          "prompt": "山羊的蹄子縫裡，有什麼跟廣場不一樣的東西？",
+          "level": "infer",
+          "prompt": "背柴的大哥搖頭也搖得很快。寫下來的東西裡，哪兩點放在一起，可以讓人先不懷疑他？",
           "choices": [
-            "一段紅色的線",
-            "紅色的乾泥",
-            "兩片蘿蔔葉",
-            "一小撮棉花"
+            "他說話很小聲，簿子上又找不到他的名字",
+            "他站得離羊很遠，羊身上也沒有一點柴屑",
+            "他常常去要蘿蔔葉，又知道羊愛吃什麼",
+            "他走的是東邊的小路，鞋底也有紅色的泥"
           ],
           "answer": 1,
-          "explanation": "第一條寫著：「蹄子縫裡有紅色的泥，乾了。廣場的泥是灰的。」紅線和棉花是勾在角上的。"
+          "explanation": "他說小時候給羊撞進水溝，說話的時候一直站在桌子的另外一邊，跟怕羊對得上。羊身上找到的是紅泥、棉花和紅線，沒有一樣跟背柴有關。"
         },
         {
           "id": "q6-goat-shed-p01-2",
@@ -247,26 +241,47 @@
       "speaker": "goat-uncle",
       "text": "就是今天晚上。牠自己會生，我們不要吵牠就好。……後面那些人，是來看戲的嗎？",
       "en": "It will be tonight. She knows how to do this herself, so we only have to leave her in peace. Are those people back there waiting for a show?",
+      "next": "b02a"
+    },
+    "b02a": {
+      "type": "narration",
+      "text": "他一邊說一邊看羊，話說一半就停下來，停完了又接到別的地方去。寇爾拿著筆在旁邊記，記完一看，順序全是倒的。",
+      "en": "He talks and watches the goat at the same time, so he stops in the middle, and then he starts again somewhere else. Cole writes it all down. When he looks at his paper, everything is backwards.",
+      "listen": "backwards",
+      "next": "b02b"
+    },
+    "b02b": {
+      "type": "line",
+      "speaker": "goat-uncle",
+      "text": "小的站得起來，找得到奶，我們就可以去睡了。那之前，要讓媽媽自己把牠舔乾。……喔，還要再之前，一落地，我先看牠有沒有喘氣。",
+      "en": "When the baby can stand and find milk, we can all go to bed. Before that, the mother has to lick it dry herself. Oh, and before that, I check if it is breathing.",
+      "next": "b02c"
+    },
+    "b02c": {
+      "type": "line",
+      "speaker": "goat-uncle",
+      "text": "牠用力的時候，誰都不要拉，也不要出聲。……那些看戲的，現在就請出去。乾草鋪厚一點，燈拿高，離草遠遠的。",
+      "en": "When she is pushing, nobody pulls, and nobody makes a sound. And send those people out now, please. Make the grass thick, and hold the lamp up high, far away from it.",
       "next": "b03"
     },
     "b03": {
       "type": "narration",
-      "text": "棚子外面擠了一百多個人，後面的人踩在車輪上看。你和寇爾牽起一條繩子，請大家退到長桌後面。希爾薇請前面的人坐下，免得後面的人推他們。小孩只能留兩個，一個提燈，一個遞乾草，都站在阿伯說的那條線外面。你拿到了燈。",
-      "en": "More than a hundred people are trying to look in. You and Cole hold up a rope and ask them to move back. Only two children may stay, one with the lamp and one with the grass, and they must stand behind a line. You get the lamp.",
+      "text": "棚子外面擠了一百多個人，後面的人踩在車輪上看。你和寇爾牽起一條繩子，請大家退到長桌後面。小孩只能留兩個，一個提燈，一個遞乾草。阿伯用鞋尖在地上畫了一條線，說拿燈的站那邊，不要靠近草。你拿到了燈，站到線的後面，希爾薇站在你旁邊。",
+      "en": "More than a hundred people are trying to look in. You and Cole hold up a rope and ask them to move back. Only two children may stay, one with the lamp and one with the grass. The old man draws a line on the ground. \"The lamp stays over there,\" he says. You take it and stand behind the line with Sylvie.",
       "listen": "lamp",
       "next": "b04"
     },
     "b04": {
       "type": "order",
-      "prompt": "阿伯說話很慢，說到一半又去看羊。照他的意思，把今天晚上要做的事排好",
+      "prompt": "阿伯說話很慢，說到一半又去看羊。他是倒著說的。把今天晚上要做的事，從頭排好",
       "items": [
-        "把看熱鬧的人請出去，燈放低，乾草鋪厚",
+        "把看熱鬧的人請出去，乾草鋪厚，燈舉高，離乾草遠遠的",
         "等羊自己用力，大家不出聲，也不去拉",
         "小羊落地，阿伯先看牠有沒有呼吸",
         "讓羊媽媽把小羊舔乾",
         "看小羊站起來，找到奶喝"
       ],
-      "hint": "小羊還沒有出來以前，先把地方準備好",
+      "hint": "聽到「那之前」，就要往前面排",
       "explanation": "地方要先準備好，羊才肯安心躺下。小羊出來，第一件事是看牠有沒有在呼吸，接著交給媽媽舔乾，最後才等牠站起來喝奶。",
       "next": "b05"
     },
@@ -322,16 +337,16 @@
       "questions": [
         {
           "id": "q6-goat-shed-p02-1",
-          "level": "retrieve",
-          "prompt": "第一隻小羊找奶的時候，先找錯了哪兩個地方？",
+          "level": "infer",
+          "prompt": "從落地到喝到奶，哪一隻小羊花的時間比較長？",
           "choices": [
-            "水桶和蘿蔔葉",
-            "柱子和乾草",
-            "媽媽的耳朵和鼻子",
-            "阿伯的手肘和水桶"
+            "第二隻，大約多六分之一個沙漏",
+            "第一隻，大約多三分之一個沙漏",
+            "兩隻一樣，都是一個沙漏",
+            "第二隻，大約多半個沙漏"
           ],
-          "answer": 3,
-          "explanation": "柱子上寫著：「牠先找到了阿伯的手肘，再來是水桶，第三次才對。」"
+          "answer": 0,
+          "explanation": "第一隻在第三次翻的時候落地，第四次剛翻就喝到，是一個沙漏。第二隻晚三分之一個沙漏落地，第四次漏到一半才喝到：1 又 1/2 減 1/3，是 1 又 1/6 個沙漏。"
         },
         {
           "id": "q6-goat-shed-p02-2",
@@ -364,8 +379,8 @@
     },
     "c01": {
       "type": "narration",
-      "text": "人慢慢散了。寇爾把簿子合起來，坐到你旁邊，小聲問你那輛車上有什麼。你告訴他了。他想了一下，說他昨天聽見有人在傳，家裡多一張嘴就要多報一份糧，報多了會算騙糧，東西會讓塔裡收走。那句話是假的，可是傳得很快。",
-      "en": "People go home slowly. Cole closes the book and quietly asks you what was on that cart, so you tell him. \"There is a story going around,\" he says. \"People think that if they bring an animal, the tower will take it away. It isn't true.\"",
+      "text": "人慢慢散了。寇爾把簿子合起來，坐到你旁邊，小聲問你那輛車上有什麼。你告訴他了。他想了一下，說從大家還在路上就有人在傳，家裡多一張嘴就要多報一份糧，報多了會算騙糧，東西會讓塔裡收走。那句話是假的，可是傳得很快。",
+      "en": "People go home slowly. Cole closes the book and quietly asks you what was on that cart, so you tell him. \"There was a story going around on the road,\" he says. \"People think that if they bring an animal, the tower will take it away. It isn't true.\"",
       "next": "c02"
     },
     "c02": {
@@ -423,7 +438,7 @@
     },
     "c04b": {
       "type": "narration",
-      "text": "寇爾點點頭，把筆收進布套裡。他走到柱子旁邊，大聲跟希爾薇說話，聲音剛好傳得到車子那邊。他說，剛才有人問他，羊要不要領糧。他說不用，羊吃草，塔裡也沒有人會收走別人的羊，他守了十六年的門，從來沒有這條規矩。希爾薇說，原來如此。",
+      "text": "寇爾點點頭，把筆收進布套裡。他走到柱子旁邊，大聲跟希爾薇說話，聲音傳得到車子那邊。他說，剛才有人問他，羊要不要領糧。他說不用，羊吃草，塔裡也沒有人會收走別人的羊，他守了十六年的門，從來沒有這條規矩。希爾薇說，原來如此。",
       "en": "Cole puts away his pen. Then he talks to Sylvie, a little too loudly. \"Someone asked me if the tower takes people's goats,\" he says. \"I kept the gate for sixteen years, and I never heard of such a rule.\" \"I see,\" says Sylvie, just as loudly.",
       "next": "c05b"
     },
@@ -435,8 +450,8 @@
     },
     "c06b": {
       "type": "narration",
-      "text": "寇爾彎著腰寫，寫得很專心，寫完要站起來，左腳的鞋子留在原地。小的那隻小羊把他的鞋帶咬斷了，嘴巴外面還掛著一截。先生嚇得一直鞠躬。寇爾看看鞋子，看看小羊，他的肩膀抖了起來。你認識他快一年了，第一次看見他笑到坐在地上。",
-      "en": "Cole writes it all down very carefully. But when he stands up, his left shoe stays on the ground. The smaller baby has eaten his shoelace! Cole looks at the shoe, and he laughs until he has to sit down.",
+      "text": "寇爾彎著腰寫，寫得很專心，寫完要站起來，左腳的鞋子留在原地。羊媽媽把他的鞋帶咬斷了，嘴巴外面還掛著一截，看起來很滿意。先生嚇得一直鞠躬。寇爾看看鞋子，他的肩膀抖了起來。你認識他快一年了，第一次看見他笑到坐在地上。",
+      "en": "Cole writes it all down very carefully. But when he stands up, his left shoe stays on the ground. The mother goat has eaten his shoelace, and she looks very pleased! The husband keeps saying sorry. Cole looks at the shoe, and he laughs until he has to sit down.",
       "next": "c07"
     },
     "c07": {
@@ -484,7 +499,7 @@
       "type": "ending",
       "endingId": "goat-told",
       "title": "他們自己牽著羊來報名",
-      "entry": "我以為我又漏寫了一位阿嬤，端著湯跑過去，棉被掀開是乾草，還有羊大便。阿嬤在量糧棚生了兩隻小羊。寇爾不拆穿他們，只大聲說塔裡不收別人的羊。第二天一早，兩個人自己牽著羊來了，小羊把寇爾的鞋帶吃掉。",
+      "entry": "我以為我又漏寫了一位阿嬤，端著湯跑過去，棉被掀開是乾草，還有羊大便。阿嬤在量糧棚生了兩隻小羊。寇爾不拆穿他們，只大聲說塔裡不收別人的羊。第二天一早，兩個人自己牽著羊來了，羊媽媽把寇爾的鞋帶吃掉。",
       "rewards": [
         {
           "kind": "coins",
