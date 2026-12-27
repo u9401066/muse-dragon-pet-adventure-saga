@@ -49,6 +49,12 @@ test('封面不必等出題程式：主程式碰不到句型與知識卡，只�
   expect([...seen].filter((f) => /engine\/(made|hands|loregen|\w+gen-g\d\w*|makers-all)\.ts$|content\/knowledge\.ts$/.test(f))).toEqual([]);
 });
 
+test('沙盤打開才下載：主程式只碰得到它的門', () => {
+  const seen = new Set<string>(), walk = (f: string): void => { if (seen.has(f) || !source.has(f)) return; seen.add(f); for (const g of uses(f, false)) walk(g); };
+  walk('src/ui/App.tsx');
+  expect([...seen].filter((f) => /^src\/(ui|engine)\/sand\/.*tsx?$/.test(f))).toEqual(['src/ui/sand/Door.tsx']);
+});
+
 // 遊戲用到的 assets/ 程式。分工見 docs/audit-structure.md，全貌用 bun run modules 看
 const all = graph(), game = [...reach(all, ENTRIES)].sort();
 /** 已經有遊戲程式的資料夾。只可以變少：改行為就改原來那一份，不要在旁邊再開一層 */
