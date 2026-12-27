@@ -1,5 +1,7 @@
 # 王國道路、橋梁與渡口盤點
 
+目前的路線調整與下一輪提案見 [第二次選線](draft.md)。下列七張表保留為改道前的比較基準。
+
 第一步，依 [交班](https://github.com/u9401066/muse-dragon-pet-adventure-saga/pull/210#issuecomment-8125105665) 盤點。採用地形 4948f6dc，路網取 fd959913。全表只供比對。尚未更動遊戲、喚名、舊存檔和劇本。若高程、水文變動，請重跑。
 
 ## 七張表怎麼看
@@ -35,3 +37,7 @@ bun assets/map/roads074/audit/story.ts
 bun assets/map/roads074/audit/water.ts
 bun assets/map/roads074/audit/art.ts
 ```
+
+### 讀圖小註的對照資料
+
+臺灣高屏溪的匯流示意依高屏溪流域管理委員會[《高屏溪流域整體經理綱要計畫》核定本，第 1-4 頁](https://www-ws.wra.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvb2xkRmlsZTIvbWVkaWEvMjAyNTMv6auY5bGP5rqq5rWB5Z%2bf5pW06auU57aT55CG57ax6KaB6KiI55WrLeaguOWumuacrC5wZGY%3d&n=6auY5bGP5rqq5rWB5Z%2bf5pW06auU57aT55CG57ax6KaB6KiI55WrLeaguOWumuacrC5wZGYu6auY5bGP5rqq5rWB5Z%2bf5pW06auU57aT55CG57ax6KaB6KiI55WrLeaguOWumuacrC5wZGYucGRm&icon=.pdf#page=10)重繪。旗山溪和荖濃溪隔山平行，在嶺口會合。王國的兩支水流則分別匯進王城河，圖上可點到各自的測線末端。

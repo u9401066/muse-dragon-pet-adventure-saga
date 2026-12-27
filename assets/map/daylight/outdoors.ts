@@ -7,6 +7,7 @@ import type Phaser from 'phaser';
 import type { Lights } from '../../../src/ui/world/air.ts';
 import { plate, radiance, SkyPlate } from './sky.ts';
 import { daylight, sun } from './sun.ts';
+import { NightLight, type Lamp } from '../../../src/ui/world/fx/night.ts';
 
 type Image = Phaser.GameObjects.Image;
 type Position = { x: number; y: number };
@@ -31,10 +32,17 @@ export class Outdoors {
   private torch: Image;
   private texture: Phaser.Textures.CanvasTexture;
   private pools = new Map<Image, Image | undefined>();
+  /** 支援 WebGL 時由這裡算燈光；沒有就照舊用小畫布挖洞 */
+  private rich: NightLight | null;
+  /** 上一格是不是華麗版。換了版本，小畫布上的洞也要跟著換 */
+  private wasRich = false;
+  /** 誰會被路燈照出影子 */
+  bodies: readonly Image[] = [];
 
   constructor(private scene: Phaser.Scene, private still: boolean, party: Position, lights?: Lights, zone?: string, town?: Zone) {
     const key = lights ? 'zone-sky' : 'kingdom-sky';
     this.texture = scene.textures.addCanvas(key, this.frame)!;
+    this.rich = NightLight.make(scene, key, lights ? 90002 : 89995);
     this.tint = scene.add.image(0, 0, key).setDepth(lights ? 90002 : 89995).setScrollFactor(0);
     if (!scene.textures.exists('night-lantern')) scene.textures.addCanvas('night-lantern', radiance(true));
     if (!scene.textures.exists('night-torch')) scene.textures.addCanvas('night-torch', radiance(false));
@@ -78,6 +86,9 @@ export class Outdoors {
   // 正午沿用同一色階，投影仍需跟著太陽移動。只讀時刻，不推進時間。
   get light() { return daylight(sun.step(0, this.still, true)); }
 
+  /** 會映在水面上的燈 */
+  gleams() { return [...this.pools.keys()].filter(i => i.alpha > .02).map(i => ({ x: i.x, y: i.y + i.displayHeight * .5, r: 150 })); }
+
   setHorizon(horizon: Image | undefined) {
     this.horizon = horizon;
     if (horizon && horizon.depth > this.tint.depth) horizon.setDepth(this.tint.depth - 1);
@@ -99,20 +110,23 @@ export class Outdoors {
     const cam = this.scene.cameras.main;
     const fresh = this.sky.refresh(hour);
     const { lamps, night, dawn, dusk } = this.sky.light;
-    this.tint.setVisible(night + dawn + dusk > 0).setPosition(cam.width / 2, cam.height / 2)
+    const rich = this.rich?.on ? this.rich : null, dim = night + dawn + dusk > 0;
+    const swapped = !!rich !== this.wasRich;
+    this.wasRich = !!rich;
+    this.tint.setVisible(dim && !rich).setPosition(cam.width / 2, cam.height / 2)
       .setDisplaySize(cam.width / cam.zoom + 2, cam.height / cam.zoom + 2);
-    this.torch.setPosition(party.x, party.y - 19).setAlpha(night * .25);
+    this.torch.setPosition(party.x, party.y - 19).setAlpha(night * (rich ? .12 : .25));
 
     // 讓隊伍周圍保有原圖對比。鏡頭跟上後，走路也不重畫這張小圖。
     const w = cam.width / cam.zoom, h = cam.height / cam.zoom, view = cam.worldView;
     const x = party.x - view.x, y = party.y - view.y - 19;
-    if (fresh || (night > 0 && (this.stations?.moved(view.x, view.y) || w !== this.last.w || h !== this.last.h ||
+    if (fresh || swapped || (night > 0 && (this.stations?.moved(view.x, view.y) || w !== this.last.w || h !== this.last.h ||
         Math.abs(x - this.last.x) > 8 || Math.abs(y - this.last.y) > 8))) {
       this.last = { x, y, w, h };
       const g = this.frame.getContext('2d')!, size = this.frame.width;
       g.clearRect(0, 0, size, size);
       g.drawImage(this.sky.canvas, 0, 0);
-      if (w && h && night > 0) {
+      if (w && h && night > 0 && !rich) {
         g.save(); g.scale(size / w, size / h);
         const glow = g.createRadialGradient(x,y,16,x,y,149);
         glow.addColorStop(0, '#000c'); glow.addColorStop(.53, '#0006'); glow.addColorStop(1, '#0000');
@@ -130,6 +144,14 @@ export class Outdoors {
       const visible = Math.max(0, Math.min(1, (img.y - edge) / 32));
       img.setAlpha(lamps * .71 * visible * (owner?.alpha ?? 1));
     }
+    if (rich && dim) {
+      // 光落在牆腳前的地上，不是停在窗子的高度
+      const lit: Lamp[] = lamps > .01 ? [...this.pools.keys()].filter(i => i.alpha > .02).map(i => ({ x: i.x, y: i.y + i.displayHeight * .55, r: 52 + i.displayWidth * 1.05, k: Math.min(1, i.alpha * 1.5) })) : [];
+      rich.cast(this.bodies, lit, lamps);
+      if (night > .02) lit.push({ x: party.x, y: party.y - 8, r: 165, k: .95 });
+      rich.update(lit, night, lamps, party, this.still);
+    } else rich?.hide();
+    if (!rich) this.rich?.hide();
     return lamps;
   }
 }

@@ -1,5 +1,5 @@
-import kingdom from '../../content/maps/kingdom.json';
 import { townStreams } from './townwater.ts';
+import { easternPath } from './eastern-bed.ts';
 import { spill } from './alpine.ts';
 import { northValley } from './north.ts';
 import { lakeValley } from './basins.ts';
@@ -28,25 +28,11 @@ export function channelAt(r:Realm,p:Pt) {
   return {name:streams[main.line]!,at:main.at,section:crossSection(r.rivers.lines[main.line]!,main.line,main.at)};
 }
 
-// 這幾段先供讀圖。沿用舊路通行，核定橋涵前不新增水面碰撞。
-function upperMill(path:Pt[]){
-  let distance=0;
-  const visible:Pt[]=[path[0]!];
-  for(const [x,y] of path.slice(1)){
-    const [a,b]=visible.at(-1)!;
-    const length=Math.hypot(x-a,y-b)*kingdom.geo.kmPerUnit;
-    if(distance+length>19){
-      const f=(19-distance)/length;
-      visible.push([a+(x-a)*f,b+(y-b)*f]);
-      break;
-    }
-    distance+=length;
-    visible.push([x,y]);
-  }
-  return visible;
-}
+// 地形測線只供讀圖。石磨溪畫到王城河，風切河與風切山溪各有河口。
+// 全圖和水文圖都用淺色，和行走時需要過橋的水面分開。
 export const surveyStreams=[
-  ...townStreams.map(s=>s.name==='石磨溪'?{...s,path:upperMill(s.path)}:s),
+  ...townStreams,
+  {name:'風切河',path:easternPath},
   {name:'北倉出海谷',path:northValley},
   {name:'南嶺東谷',path:lakeValley},
   {name:'冰斗湖出水口',path:spill},
@@ -72,6 +58,6 @@ export function waterPaths(r:Realm) {
       }
       last=p;
     }
-    return {d,marks,minor};
+    return {d,marks,minor,survey:i>=courseNames.length+brooks.length};
   });
 }

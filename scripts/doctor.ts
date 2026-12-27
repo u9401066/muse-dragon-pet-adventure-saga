@@ -8,6 +8,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs
 import { tmpdir } from 'node:os';
 import { faceless, faultOf, idle, MB, registered, root, scanned, sharedFaces, speeches, unnamed, wiring, type Scan } from './assets.ts';
 import { artIndex, bankIndex, indexOf, LISTS } from './list-content.ts';
+import { CEILING, said, WEIGHT_FILE, type Weight } from './weight.ts';
 
 /** what：發生什麼事；at：在哪裡；fix：怎麼修 */
 export interface Finding { must: boolean; what: string; at: string[]; fix: string }
@@ -85,6 +86,13 @@ export function built(dir = 'dist/web'): Finding[] {
   return lost.size ? [{ must: true, what: `打包好的網站（${dir}）少了檔案，出版後那張圖會消失`, at: [...lost].map(([to, from]) => `${to}（${from} 要用）`), fix: '重跑 bun run web，還是少就先不要出版' }] : [];
 }
 
+/** 打開網頁要先下載多少。打包時量好放在 dist/weight.json，沒有打包過就不看 */
+export function heavy(file = `${root}/${WEIGHT_FILE}`): { found: Finding[]; lines: string[] } {
+  if (!existsSync(file)) return { found: [], lines: [] };
+  const w = JSON.parse(readFileSync(file, 'utf-8')) as Weight, lines = said(w);
+  return { lines, found: w.first > CEILING ? [{ must: true, what: '打開網頁要下載的東西變大了，超過上限', at: lines, fix: '看最大的幾塊，走到才用得到的就拆出去；真的非變大不可，改 scripts/weight.ts 的 CEILING，並在提交訊息寫原因。不可以降低圖片畫質' }] : [] };
+}
+
 const LIMIT = { ask: 800 * MB, stop: 900 * MB };
 /** 會放上網站的部分：接了線的圖音字型，加上程式與內容約 31 MB（docs/audit-assets.md 的量測） */
 const CODE = 31 * MB;
@@ -141,9 +149,10 @@ if (import.meta.main) {
   // 三組一起跑，四核心的電腦約半分鐘。街景只看排好的結果；重排全國要多花十五秒，改排法時提交前會跑
   const later = [walked(), tested(['streets'], '背景房屋|間數|代號都有圖|路人不擋路'), tested(rest)], scan = await album(), { found, site, waiting } = ours(typeof scan === 'string' ? null : scan);
   if (typeof scan === 'string') found.push({ must: true, what: '圖的清冊跑不起來', at: [scan], fix: '執行 bun assets/ref/scene-check071/scan.ts 看細節' });
-  const all = [...stale(), ...built(), ...found, ...(await Promise.all(later)).flat()], must = all.filter((f) => f.must).length;
+  const load = heavy(), all = [...stale(), ...built(), ...load.found, ...found, ...(await Promise.all(later)).flat()], must = all.filter((f) => f.must).length;
   if (all.length) console.log(print(all, process.argv.includes('--list')));
   if (process.argv.includes('--list') && waiting.length) console.log(`\n還在等圖、先顯示姓名第一個字的人（${waiting.length}）\n     ${waiting.join('、')}`);
+  if (load.lines.length) console.log(`\n${load.lines.join('\n')}`);
   console.log(`\n${must ? `✗ 有 ${must} 件一定要修` : '✓ 沒有一定要修的'}。還在等臉的有 ${waiting.length} 人，整站約 ${Math.round(site / MB)} MB（上限 900），${Math.round((performance.now() - began) / 1000)} 秒`);
   if (must) process.exitCode = 1;
 }

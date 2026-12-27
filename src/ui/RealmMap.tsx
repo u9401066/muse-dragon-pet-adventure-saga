@@ -1,5 +1,5 @@
 /** 王國全圖：去過的地方、故事與委託在哪裡，以及驛馬（docs/world-map.md） */
-import { useState, type ReactNode } from 'react';
+import { memo, useState, type ReactNode } from 'react';
 import { ZoomSheet } from '../../assets/map/atlas053/zoom.tsx';
 import levels from '../../assets/maps/kingdom-height.webp';
 import { beacon, towerHills } from '../engine/landform/towers.ts';
@@ -11,15 +11,54 @@ import { WaterChart, readWater } from './WaterChart.tsx';
 import { Geography, waterNote } from './Geography.tsx';
 import { mapHint } from './terrain-notes.ts';
 import { heights } from '../engine/landform/index.ts';
+import { townStreams } from '../engine/landform/townwater.ts';
+import { MIST, type Pt } from '../engine/realm.ts';
 import mapImage from '../../assets/maps/kingdom.webp';
 import type { Zone } from '../content/schema.ts';
 import { rideTo, visited, type Ride } from '../engine/chart.ts';
 import { onOffer, stateOf, trackedOf, sealed } from '../engine/quest.ts';
 import type { SaveData } from '../save/types.ts';
-import { inCastle, inMist, kingdom, quests, stopNamed, zones } from './content.ts';
+import { FAR, inCastle, inMist, kingdom, quests, stopNamed, zones } from './content.ts';
 import { realm, stampOf } from './realm.ts';
 
 const bend = [877,940] as const;
+
+// 底圖不印灰渡支路和河口灣。從行走地圖取回露出白霧的部分，各圖層共用。
+const EasternMist=memo(function EasternMist({step,hydro}:{step:number;hydro:boolean}){
+  const r=realm(), [a,b]=kingdom.finale.at, [size,east]=MIST[step]!;
+  const visible=(path:readonly Pt[])=>{
+    let d='',pen=false;
+    for(const [x,y] of path){
+      if(r.fade(x,y)){pen=false;continue;}
+      d+=(pen?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
+      pen=true;
+    }
+    return d;
+  };
+  const road=r.roads.lines.find(line=>line.at(-1)?.[0]===a && line.at(-1)?.[1]===b);
+  const d=road && visible(road);
+  const bay=townStreams.find(s=>s.name==='灰渡河口灣')!;
+  return <svg className="river-lines" viewBox={`0 0 ${kingdom.size.join(' ')}`} aria-hidden="true">
+    <defs><radialGradient id="atlas-mist">
+      <stop stopColor="#faf2d9"/><stop offset=".6" stopColor="#fcf3dc"/>
+      <stop offset=".82" stopColor="#f8eed8" stopOpacity=".3"/>
+      <stop offset="1" stopColor="#f8eed8" stopOpacity="0"/>
+    </radialGradient></defs>
+    <g fill="none" strokeLinejoin="round">
+      {!hydro && step>0 && <path d={visible(bay.path)} stroke="#317793" strokeWidth="1.65"/>}
+      {d && <><path d={d} stroke="#744625" strokeWidth="5.5"/><path d={d} stroke="#eed69b" strokeWidth="3.6"/></>}
+    </g>
+    <ellipse cx={a+east} cy={b} rx={118*1.12*size} ry={96*1.12*size} fill="url(#atlas-mist)"/>
+    {!east && <text x={a} y={b+8} textAnchor="middle" letterSpacing="4" fontSize={20*size} fill="#897960">此處無圖</text>}
+    {/* 梨坡關和晚梨村相距只有 32 格，地名向兩側讓，灰渡的字避開河口灣。 */}
+    {FAR.filter(p=>p.step<=step && !r.fade(...p.at)).map(({name,at:[x,y],step})=>
+      <g key={name}>
+        <circle cx={x} cy={y} r="3.6" fill="#fdf0be" stroke="#582a1c" strokeWidth="1.8"/>
+        <text x={x+(step===1?-18:22)} y={y+29} fontSize="19" fontWeight="700" textAnchor="middle"
+          fill="#422712" stroke="#f6e7bf" strokeWidth="4.5" paintOrder="stroke">{name}</text>
+      </g>)}
+  </svg>;
+});
 
 function Channels(){
   const river=riverHistory();
@@ -47,8 +86,8 @@ export function RealmMap({ head, save, at, zone, target, onRide, onWalk }: { /**
   const [probe, setProbe] = useState<readonly [number,number]>();
   const [book, setBook]=useState(false);
   const [focus, setFocus]=useState<readonly [number,number]>();
-  const locate=(at:readonly [number,number])=>{
-    setBook(false);setChart(hydro?'water':'terrain');setPick(null);setProbe(at);setFocus([at[0],at[1]]);
+  const locate=(at:readonly [number,number],water=hydro)=>{
+    setBook(false);setChart(water?'water':'terrain');setPick(null);setProbe(at);setFocus([at[0],at[1]]);
   };
   const summit=(p:readonly [number,number])=>{
     const peak=nearestPeak(p,.01)?.peak;
@@ -90,21 +129,23 @@ export function RealmMap({ head, save, at, zone, target, onRide, onWalk }: { /**
       </div>
       <div className="atlas-body">
       {book && <Geography peaks={peaks} at={location} name={pick?.name ?? (probe ? '測量點' : zone?.name ?? '這裡')} locate={locate} summit={summit}/>}
-      <ZoomSheet focus={compare ? bend : focus} onRead={topo ? read : undefined} me={me} size={kingdom.size} kmPerUnit={kingdom.geo.kmPerUnit}><img draggable={false} src={topo ? levels : mapImage} alt={hydro ? "洛恩王國水文圖" : topo ? "洛恩王國等高線圖" : "洛恩王國全圖"} />
+      <ZoomSheet focus={compare ? bend : focus} onRead={topo ? read : undefined} me={me} size={kingdom.size} kmPerUnit={kingdom.geo.kmPerUnit}>
+        <img key={topo ? 'terrain' : 'map'} draggable={false} src={topo ? levels : mapImage} alt={hydro ? "洛恩王國水文圖" : topo ? "洛恩王國等高線圖" : "洛恩王國全圖"} />
+        <EasternMist step={realm().mistStep} hydro={hydro}/>
         {compare && <Channels/>}
-        {hydro && <WaterChart/>}
+        {hydro && <WaterChart key={realm().mistStep}/>}
         {peaks && <MountainChart at={location} level={level}/>}
         {!hydro && !peaks && spots.map((s) => <button key={s.z.id} type="button" className={`stop ${s.been ? 'been' : ''} ${pick === s.z ? 'on' : ''}`} style={css(stopOf(s.z))} aria-label={s.z.name} onClick={() => setPick(s.z)}>
           {s.goal ? <b className="main">！</b> : s.taken ? <b className="taken">！</b> : s.open ? <b className="open">？</b> : null}</button>)}
         {!hydro && !peaks && realm().stations.filter((s) => progress.flags.includes(stampOf(s.id))).map((s) => <span key={s.id} className="camp" style={css(s.isle ?? s.at)}>{s.name}</span>)}
-        {probe && !pick && <span className="probe" aria-label="測量點" style={css(probe)} />}
+        {topo && probe && !pick && <span className="probe" aria-label="測量點" style={css(probe)} />}
         <i style={css(me)} aria-label="你在這裡" /></ZoomSheet>
       <p className="reading" aria-live="polite">{compare && !pick && !probe ? riverCaption : topo ?
         hidden ? '白霧遮住了這一帶，先到別處量量看。' :
         <>{pick?.name ?? (probe ? (benchmarks.some(p=>p===probe) ? '三角點' : '測量點') : '目前位置')}　海拔約 {Math.round(height)} 公尺<br/>{compare ? (riverHint(location, progress) ?? riverCaption) :
           peaks ? peakNote(location,level) : hydro ? (probe && !pick && (readWater(probe)?.note || waterNote(probe)) || '箭頭朝下游，淺藍細線是推估的溪流。點河道查看水量。') :
           probe || pick ? (!pick && waterNote(location) || mapHint(location)) : '點圖測高。低地每 50 公尺一條線，從 200 公尺起每 200 公尺一條。'}</> :
-        <>褐線是聯絡道，虛線是航線。<br/>切換等高線圖，看看哪段路沿著山腰走。</>}</p>
+        <>褐線是聯絡道，海上虛線是航線。<br/>淺藍細線是推估的溪流，沿路走不用繞開。</>}</p>
       {info && ride ? <div className="picked"><div><p><b>{info.z.name}</b></p><p className="soft">{[
           info.goal && (following?.zone === info.z.id ? `〈${following.title}〉還在等你` : '接下來的故事在這裡'),
           info.taken > 0 && !(info.goal && following?.zone === info.z.id && info.taken === 1) && `答應了 ${info.taken} 件事`, info.open > 0 && `有 ${info.open} 個人想找你幫忙`,
@@ -117,7 +158,7 @@ export function RealmMap({ head, save, at, zone, target, onRide, onWalk }: { /**
           </label>
           <button type="button" className="quiet" onClick={()=>setBook(true)}>找山峰</button>
         </div> : chart==='terrain' ? <button type="button" className="quiet" onClick={()=>summit(((probe || pick) && nearestPeak(location)?.peak.at) ?? benchmarks[1])}>看山群與鞍部</button> :
-        <p className="soft">{hydro ? '細線只標出地勢往下的河段，尚未確認的地方會留白。' : '點一座去過的城鎮，可以搭驛馬直接到，也可以沿著大道走過去。'}</p>}
+        <p className="soft">{hydro ? '細線只標出地勢往下的河段，未確認的地方留白。沿路走不用繞開細線。' : '點一座去過的城鎮，可以搭驛馬直接到，也可以沿著大道走過去。'}</p>}
       </div>
     </section>
   );

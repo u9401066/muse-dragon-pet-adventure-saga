@@ -111,7 +111,7 @@ describe('孩子寫的字', () => {
     expect(thoughts.keep('a', 'x', SECRET)).toBe(false);
   });
   test('存檔裡沒有，同一格刪掉重開的書也看不到', async () => {
-    const wrote: string[] = [], backend: Backend = { where: 'device', read: async () => null, write: async (_, s) => { wrote.push(JSON.stringify(s)); }, remove: async () => {} };
+    const wrote: string[] = [], backend: Backend = { where: 'device', read: async () => null, write: async (_, s) => { wrote.push(JSON.stringify(s)); }, remove: async () => {}, aside: null };
     const one = new Book(backend, 0, defaultSave(), content, () => {}), two = new Book(backend, 0, defaultSave(), content, () => {});
     expect(one.save.sync.book).not.toBe(two.save.sync.book);
     thoughts.keep(one.save.sync.book, 'x', SECRET);
@@ -124,7 +124,7 @@ describe('孩子寫的字', () => {
   });
   test('送給伺服器的動作裡沒有；代號由伺服器給，之後不變', async () => {
     let row: unknown = null; const sent: string[] = [];
-    const backend: Backend = { where: 'cloud', read: async () => row, write: async () => {}, remove: async () => {}, send: async (_, b) => { sent.push(JSON.stringify(b)); row = JSON.parse(JSON.stringify(settleBatch(row, b, new Date(), content).save)); return row; } };
+    const backend: Backend = { where: 'cloud', aside: null, read: async () => row, write: async () => {}, remove: async () => {}, send: async (_, b) => { sent.push(JSON.stringify(b)); row = JSON.parse(JSON.stringify(settleBatch(row, b, new Date(), content).save)); return row; } };
     const b = new Book(backend, 0, defaultSave(), content, () => {});
     b.act({ type: 'tick' }); await b.flush();
     const id = b.save.sync.book;

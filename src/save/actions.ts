@@ -13,7 +13,7 @@ import type { Difficulty } from '../engine/battle.ts';
 import { sylvieLevel } from '../engine/battle.ts';
 import { gateOf, skillsOf, type Who } from '../engine/skilltree.ts';
 import { breathOf, BREATHS, idlest, LOOKS, type Breath } from '../engine/breath.ts';
-import { applyInteraction, clampNeeds, DECAY_PER_HOUR, decayNeeds, NEED_FLOOR } from '../engine/dragon.ts';
+import { applyInteraction, clampNeeds, DECAY_PER_HOUR, decayNeeds, lifted, NEED_FLOOR, REST_FLOOR, REST_HOURS } from '../engine/dragon.ts';
 import { deepEnough, doorOf, formOf, formsOf, grownFor, heartsFor, holds, LAYERS, spend, trialOf } from '../engine/hearts.ts';
 import { cursed, forgeable, forgeNext, perksOf } from '../engine/gear.ts';
 import { NAME_ROW } from '../engine/duel.ts';
@@ -28,7 +28,8 @@ import { ROOMS, type DragonStage, type Pace, type RoomSlug, type SaveData, type 
 export type GameAction =
   /** choice 為題庫原始的選項索引 */
   /** drill：學科練習，只記學習紀錄與錯題，不給經驗和金幣 */
-  | { type: 'answer'; id: string; choice: number; drill?: true }
+  /** strike：從「寫錯的題」翻回去，第二次才答對。只劃掉那一條，不再記一次 */
+  | { type: 'answer'; id: string; choice: number; drill?: true; strike?: true }
   /** 聽寫：id 為「listen:<劇本>/<節點>」 */
   | { type: 'dictate'; id: string; text: string }
   /** 動手題（docs/practice.md）：text 是把作答寫成的文字。只有學科練習會送，一律不給經驗和金幣 */
@@ -157,21 +158,24 @@ export const priceFor = (save: SaveData, shop: Shop, item: Item, now: Date): num
 export const resale = (item: Item): number => Math.floor((item.price ?? 0) / 2);
 
 /** 依離開的時間結算需求；不足 15 分鐘先不算，免得四捨五入誤差累積。時鐘倒退時只重設起點 */
-export function settle(save: SaveData, now: Date): SaveData {
-  const hours = (now.getTime() - Date.parse(save.dragon.lastTick)) / 3600_000;
+export function settle(save: SaveData, now: Date, away = now.getTime() - Date.parse(save.dragon.lastTick) >= REST_HOURS * 3600_000): SaveData {
+  const hours = (now.getTime() - Date.parse(save.dragon.lastTick)) / 3600_000, floor = away ? REST_FLOOR : NEED_FLOOR;
   if (hours >= 0 && hours < 0.25) return save;
   let { needs, sleeping } = save.dragon;
   if (hours > 0) {
     const { energy } = needs, nap = sleeping ? Math.min(hours, Math.max(0, CARE.wakeAt - energy) / CARE.sleepPerHour) : 0;
-    needs = decayNeeds(needs, hours);
+    needs = decayNeeds(needs, hours, floor);
     if (sleeping) {
       // 睡著時回復精力，睡飽自動醒來，之後才開始消耗
-      needs = clampNeeds({ ...needs, energy: energy + nap * CARE.sleepPerHour - (hours - nap) * DECAY_PER_HOUR.energy }, NEED_FLOOR);
+      needs = lifted(clampNeeds({ ...needs, energy: energy + nap * CARE.sleepPerHour - (hours - nap) * DECAY_PER_HOUR.energy }, NEED_FLOOR), floor);
       sleeping = nap === hours;
     }
   }
   return { ...save, dragon: { ...save.dragon, needs, sleeping, lastTick: now.toISOString() } };
 }
+
+/** 打開一本存檔時：0.6.17 以前寫的（沒記版本）可能餓到底了，先照顧好，只有這一次。讀檔本身不改動任何一項 */
+export const tended = (save: SaveData): SaveData => (save.sync.app ? save : { ...save, dragon: { ...save.dragon, needs: lifted(save.dragon.needs) } });
 
 /** 錯題本裡，臨時出的題（每題都不一樣）最多留這麼多，滿了先放掉最舊的；題庫的題不限 */
 export const MADE_WRONG = 500;
@@ -218,6 +222,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       if (!q || action.type !== (q.judge ? 'hand' : q.word !== undefined ? 'dictate' : 'answer')) return refuse('unknown');
       dragon.sleeping = false; // 要出門就會醒來
       const right = action.type === 'hand' ? q.judge!(action.text) : action.type === 'dictate' ? spelled(action.text) === spelled(q.word!) : action.choice === q.answer, times = progress.seen[action.id] ?? 0, missed = progress.wrongBook.indexOf(action.id);
+      if (action.type === 'answer' && action.strike) { if (right && missed >= 0) progress.wrongBook.splice(missed, 1); break; }
       const mine = progress.subjects[q.subject], depth = gradeOf(action.id);
       // 沒看過的題才拿來估程度；重做同一題不算
       const reach = depth && !times && missed < 0 ? reachAfter(mine.reach, mine.answered, right, depth, q.difficulty, action.type === 'answer' ? 0.25 : 0) : mine.reach;
@@ -417,10 +422,13 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       loot(inside);
       break;
     }
-    case 'plant':
-      if (progress.plots[action.zone] || !content.plot?.(action.zone)?.some((c) => c.id === action.crop)) return refuse('unknown');
+    case 'plant': {
+      const kinds = content.plot?.(action.zone), had = progress.plots[action.zone]?.crop;
+      // 種著已經沒有的作物，地就算空著，可以重種
+      if (kinds?.some((c) => c.id === had) || !kinds?.some((c) => c.id === action.crop)) return refuse('unknown');
       progress.plots[action.zone] = { crop: action.crop, from: answeredOf(progress) };
       break;
+    }
     case 'harvest': {
       const mine = progress.plots[action.zone], crop = content.plot?.(action.zone)?.find((c) => c.id === mine?.crop);
       if (!mine || !crop) return refuse('unknown');

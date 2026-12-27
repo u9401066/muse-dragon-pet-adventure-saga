@@ -28,7 +28,8 @@
     "hagen": "哈根",
     "waiting-man": "等路的人",
     "boy": "小布",
-    "mona": "媽媽"
+    "mona": "媽媽",
+    "bread-girl": "炘妮"
   },
   "beats": [
     {
@@ -191,8 +192,8 @@
     },
     "a31": {
       "type": "narration",
-      "text": "正中間寫的是灰渡那五天，一人補一段，字跡都不一樣。一月六日有了，七日有了，八日開始用船，九日，十日，都有了。可是七日和八日中間空著一行，剛好一行。",
-      "en": "In the middle are the five days in Greyford. Each part is in a different hand. All the days are there. But between the seventh and the eighth, one line is empty.",
+      "text": "正中間寫的是灰渡那幾天，一人補一段，字跡都不一樣。一月六日有了，七日有了，八日開始用船，九日，十日，十一日，都有了。可是七日和八日中間空著一行，剛好一行。",
+      "en": "In the middle is the story of Greyford, day by day. Each part is in a different hand. All the days are there. But between the seventh and the eighth, one line is empty.",
       "next": "a32"
     },
     "a32": {
@@ -204,21 +205,21 @@
     },
     "a33": {
       "type": "line",
-      "speaker": "linnie",
-      "text": "後來回信怎麼說？要寫啊，不然後面的人看不懂。為什麼大家等了那麼久？",
-      "en": "What did the answer say? We have to write it. If we don't, nobody will understand. Why did you all wait so long?",
+      "speaker": "bread-girl",
+      "text": "後來呢？信不是送到了嗎？那我們為什麼還等那麼久？要寫啊，不然後面的人看不懂。",
+      "en": "And then? The letter got here, didn't it? So why did we wait so long? We have to write it. If we don't, nobody will understand.",
       "next": "a34"
     },
     "a34": {
       "type": "narration",
-      "text": "埃德搖搖頭。珂拉也搖搖頭。灰渡的人都在這裡了，信送出去以後的事，在河那一邊的人，沒有一個知道。大家看來看去，屋子裡慢慢安靜了。",
-      "en": "Edd shakes his head. So does Cora. All the people from Greyford are here, but nobody on that side of the river knows what happened to the letter. The room becomes quiet.",
+      "text": "埃德搖搖頭。珂拉也搖搖頭。灰渡的人都在這裡了，信送到以後的事，在河那一邊的人，沒有一個知道。大家看來看去，屋子裡慢慢安靜了。",
+      "en": "Edd shakes his head. So does Cora. All the people from Greyford are here, but nobody on that side of the river knows what happened after the letter got here. The room becomes quiet.",
       "next": "a35"
     },
     "a35": {
       "type": "narration",
-      "text": "後來的事，你知道。諾拉也知道。你們兩個都沒有開口，也沒有看賽勒斯。你盯著自己手上的毛巾，毛巾已經涼了。",
-      "en": "You know. Nora knows, too. Neither of you says anything, and you do not look at Cyrus. You look at the towel around your hand. It is cold now.",
+      "text": "後來的事，你知道。諾拉知道，林妮也知道。桌子這一邊還有好幾個人知道。沒有一個人開口，也沒有一個人看賽勒斯。你盯著自己手上的毛巾，毛巾已經涼了。",
+      "en": "You know. Nora and Linnie know, too, and so do some others at the table. Nobody says anything, and nobody looks at Cyrus. You look at the towel around your hand. It is cold now.",
       "next": "a36"
     },
     "a36": {
@@ -663,7 +664,7 @@
     },
     "c35": {
       "type": "passage",
-      "title": "正中間的那五天",
+      "title": "正中間的那幾天",
       "text": "（不同的人寫的，字都不一樣。）\n\n一月六日。灰渡。風停了，八個鈴都不響。　　那個孩子寫的\n一月七日，夜裡。大風。橋斷了。派人騎馬連夜送信。　　埃德\n一月八日，天亮。信到了。信上說橋不可行。抄出來的令，漏了一個字，軍隊走了那座橋。　漏字的人是我。　　賽勒斯\n一月八日。開始用渡船。第二趟，抱嬰兒的太太。　　埃德\n一月九日。沒有人來。賀伯划了三趟。　　埃德\n一月十日。藍門那一家睡了三十一個人。碗不夠。　　汀娜\n一月十一日。最後一條船。水面上有歌。　　珂拉\n\n（旁邊用小字補的：）\n來借三百袋。一袋也沒有到。　　葛蘭\n風停了，沒有人敲鐘。守鈴的人，是我請他回家的。　　伊蓮\nNo. Help! 少抄了一個點，就變成 No help. 那個點是我拿掉的。　　瑪芮\n表上沒有的路，先寫待查。　　羅德（哈根代寫）\n有人來敲門，我會開的。　　歐珀說，賽勒斯寫\n我那時候還沒有出生。我想知道那座橋後來怎麼樣了。　　米菈",
       "questions": [
         {

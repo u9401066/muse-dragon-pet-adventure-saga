@@ -7,5 +7,6 @@ export const makeBackend = (a: HostActions): Backend => ({
   read: a.readSave,
   send: a.sendSave,
   remove: a.removeSave,
+  aside: null, // 整份存檔由伺服器管，前端不會蓋過原文
   write: async () => { throw new Error('請用 send'); },
 });

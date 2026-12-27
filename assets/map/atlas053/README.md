@@ -1,16 +1,23 @@
 # 洛恩王國全圖，單張連續縮放
 
-![同一張紙的全貌、長明城、石磨鎮近景](phone.jpg)
-
 主人指定全程看同一張地圖。繪製時固定北方、經緯線及圖例，手指可以沿河流與道路追到目的地。工具列另有隨倍率換算的距離尺。圖中的地點符號代表入口，建築圖示大小不代表占地。
 
 ## 王國全圖與等高線圖
 
 兩張圖都以 1200 × 1680 王國座標製圖，輸出 2400 × 3360 WebP。讀圖時用同一張紙的縮放位置與標記，手指點三角點可讀出圖上標高，點其他位置由相同高程模型內插。圖鑑和地圖均以公尺標高。圖上粗線每 1,000 公尺，細線每 200 公尺，低於 200 公尺的平原另加 50、100、150 公尺輔助線。走路時不畫等高線。
 
-重畫兩張圖時分別執行下方的指令。等高線圖在 `draw.ts dist/atlas.svg` 後加 `--terrain`，壓縮時將目標改為 500000 位元組。輸出分別放到 `assets/maps/kingdom.webp` 和 `assets/maps/kingdom-height.webp`，一併更新美術清單。地形依據見[地形筆記](../height074/README.md)，路網驗收見[聯絡道](../roads074/README.md)。本次已直接接上遊戲，不要再套舊補丁。
+![洛恩王國全圖](../../maps/kingdom.webp)
+![洛恩等高線圖](../../maps/kingdom-height.webp)
+
+山影、等高線與點圖測高共用 `heights()`。銀脊高峰圖記依地理誌的峰位與海拔配置。等高線上限由全幅取樣決定，本版最高一條是 6,000 公尺。道路依 `realm()` 的路線繪製，包含四條聯絡道與五十條小徑。石磨溪、風切河等淺藍測線與冰斗湖取自地形資料。白霧、灰渡支路及河口灣由 `RealmMap` 按進度疊上，推估溪流與流向箭頭只在水文圖出現。
+
+地形依據見[地形筆記](../height074/README.md)，路網驗收見[聯絡道](../roads074/README.md)。兩張底圖已直接接上遊戲，不要再套舊補丁。
+
+環形谷的坡影依岩壁頂線與內外兩側的高差描繪，南側留出谷口，西北緣保留瘦羊縫上方的岩牆。星塔入口在等高線圖上的圓點較小，方便辨認 2,480 公尺塔址周圍的 2,400 公尺閉合線。
 
 ## 舊版 0.5.2 的交班紀錄
+
+![舊版全貌、長明城、石磨鎮近景](phone.jpg)
 
 請收錄本分支的底圖、素材清單與縮放元件，再依 [接線說明](zoom.md) 套用 ui.patch 並提交 RealmMap.tsx 和 game.css。只合併圖片仍會沿用舊的固定寬度。與長明城布告板及屋頂繞行補丁互不相依。
 
@@ -25,10 +32,17 @@
 
 ```sh
 mkdir -p dist
-bun assets/map/atlas053/draw.ts dist/atlas.svg
-bun assets/map/atlas053/render.ts dist/atlas.svg dist/atlas.png
-magick dist/atlas.png -resize 2400x -define webp:method=6 -define webp:target-size=504000 -define webp:pass=5 -quality 67 dist/atlas.webp
-magick identify dist/atlas.webp
+bun assets/map/atlas053/draw.ts dist/kingdom.svg
+bun assets/map/atlas053/draw.ts dist/kingdom-height.svg --terrain
+for name in kingdom kingdom-height; do
+  bun assets/map/atlas053/render.ts "dist/$name.svg" "dist/$name.png"
+  magick "dist/$name.png" -background white -alpha remove -alpha off -resize 2400x -define webp:method=6 -define webp:target-size=496000 -define webp:pass=5 -quality 67 "dist/$name.webp"
+  magick identify "dist/$name.webp"
+  wc -c "dist/$name.webp"
+  sha256sum "dist/$name.webp"
+done
 ```
 
-更動地名、河道或入口後，請對照全圖、長明城往北的路、北倉鎮、航線與霧區，確認圖例和文字可讀。更新圖檔時同步更新 MANIFEST 的檔案大小與 SHA-256。
+請對照全圖、長明城往北的路、北倉鎮、鏡湖岸線、航線與霧區，確認圖例和文字可讀。兩圖各限 500,000 位元組。確認後將兩張 WebP 放到 `assets/maps/`，同步更新 `assets/MANIFEST.md` 的檔案大小與 SHA-256，執行 `bun test ./assets/map/atlas053/atlas.smoke.ts`。
+
+檢查會核對圖幅、清冊、路線、橋位、河湖，以及各山頂和每兩公里一格的高程抽樣。地形或路線改版時，先重製並驗圖，再用 `bun test ./assets/map/atlas053/atlas.smoke.ts --update-snapshots` 更新圖資快照。

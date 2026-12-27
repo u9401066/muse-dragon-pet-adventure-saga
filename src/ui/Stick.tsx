@@ -1,6 +1,7 @@
 /** 浮動搖桿：地圖上沒有按鈕的地方，按住拖動就出現（規則在 thumb.ts）。鍵盤方向鍵與 WASD 也寫進同一個輸入 */
 import { useEffect, useRef, useState } from 'react';
 import { BRIEF, type Grip, hub, linger, press, push, REACH, slide, vector } from './thumb.ts';
+import { useWalkTip } from './walk-tip.ts';
 import { stick } from './world/link.ts';
 
 const KEYS: Record<string, [number, number]> = {
@@ -10,7 +11,7 @@ interface View { hub: readonly [number, number]; x: number; y: number }
 
 export function Stick({ hidden, tip, onPush }: { hidden: boolean; /** 還沒走過路：教一次怎麼走 */ tip: boolean; onPush: () => void }) {
   const pad = useRef<HTMLDivElement>(null), grip = useRef<Grip | null>(null), wait = useRef(0);
-  const [view, setView] = useState<View | null>(null);
+  const [view, setView] = useState<View | null>(null), told = useWalkTip(tip && !hidden);
   const moved = useRef(onPush);
   moved.current = onPush;
   const set = (x: number, y: number) => { const v = vector(x, y); stick.x = v.x; stick.y = v.y; if (v.x || v.y) moved.current(); };
@@ -27,7 +28,7 @@ export function Stick({ hidden, tip, onPush }: { hidden: boolean; /** 還沒走�
   useEffect(() => {
     const down = new Set<string>();
     const apply = () => { let x = 0, y = 0; for (const k of down) { x += KEYS[k]![0]; y += KEYS[k]![1]; } set(x, y); };
-    const strike = (e: KeyboardEvent) => { if (KEYS[e.key]) { down.add(e.key); apply(); if (e.key.startsWith('Arrow')) e.preventDefault(); } };
+    const strike = (e: KeyboardEvent) => { if (KEYS[e.key]) { down.add(e.key); apply(); if (e.key.startsWith('Arrow') && !(e.target as Element).closest?.('.panel, .practice')) e.preventDefault(); } };
     const lift = (e: KeyboardEvent) => { if (down.delete(e.key)) apply(); };
     const stop = () => { down.clear(); release(); };
     window.addEventListener('keydown', strike); window.addEventListener('keyup', lift); window.addEventListener('blur', stop);
@@ -68,6 +69,6 @@ export function Stick({ hidden, tip, onPush }: { hidden: boolean; /** 還沒走�
       onPointerUp={end} onPointerCancel={end} onLostPointerCapture={end}>
       {view && <div className="stick" style={{ left: view.hub[0], top: view.hub[1] }}><i style={{ transform: `translate(${view.x * REACH}px, ${view.y * REACH}px)` }} /></div>}
     </div>
-    {tip && !view && <p className="walk-tip">手指按住畫面拖動，就能走路</p>}
+    {told && !view && <p className={told === 'fade' ? 'walk-tip fading' : 'walk-tip'}>手指按住畫面拖動，就能走路</p>}
   </>;
 }

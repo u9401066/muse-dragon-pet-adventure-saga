@@ -3,8 +3,8 @@ import { type Entrance } from '../../maps/station-fit/court.ts';
 
 type Paint = CanvasRenderingContext2D;
 
-// 村口已退到東岸。小船繫在穿湖棧道北側，舊村口留給石板路。
-export const punts = [[315.6,1081.48,-.51],[312.45,1083.12,-.52]] as const;
+// 村口已退到東岸。小船繫在環湖道北側的水灣，舊村口留給石板路。
+export const punts = [[313.15,1089.32,-.48],[310,1090.02,-.02]] as const;
 function punt(g: Paint, x: number, y: number, turn: number) {
   g.save(); g.translate(x, y); g.rotate(turn);
   for (const [w, h, color] of [[51, 20, '#132e3980'], [47, 16, '#472e1b'], [45, 14, '#d2a96c'], [40, 11, '#55351f']] as const) {

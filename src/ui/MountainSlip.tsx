@@ -1,3 +1,4 @@
+import { ConfluenceSlip } from './ConfluenceSlip.tsx';
 import { LookoutSlip } from './LookoutSlip.tsx';
 import { useState } from 'react';
 import { Plate } from './Plate.tsx';
@@ -84,6 +85,7 @@ const references:Record<string,number>={
 };
 export function TerrainReference({id}:{id:string}){
   if(id==='m3-ship-that-waits')return <LookoutSlip/>;
+  if(id==='w3-river-that-carries')return <><MountainSlip valleys start={references[id]!}/><ConfluenceSlip/></>;
   const start=references[id];
   return start===undefined?null:<MountainSlip key={id} valleys start={start}/>;
 }

@@ -1,3 +1,5 @@
+import { easternPath } from '../engine/landform/eastern-bed.ts';
+import { ConfluenceSlip } from './ConfluenceSlip.tsx';
 import { bankSurvey } from './bank-survey.ts';
 import { Geology } from './Geology.tsx';
 import { MountainSlip } from './MountainSlip.tsx';
@@ -65,10 +67,11 @@ function Rain({at,name}:{at:Pt;name:string}) {
   </>;
 }
 
-export function Geography({at,name,locate,summit,peaks}:{peaks:boolean;at:Pt;name:string;locate:(p:Pt)=>void;summit:(p:Pt)=>void}) {
+export function Geography({at,name,locate,summit,peaks}:{peaks:boolean;at:Pt;name:string;locate:(p:Pt,water?:boolean)=>void;summit:(p:Pt)=>void}) {
   const r=realm(), hidden=r.fade(...at)>.01;
   const hit=channelAt(r,at), here=hit?.section;
   const lines=courses(r);
+  const mouths=[{name:'風切河',at:easternPath.at(-1)!},{name:'風切山溪',at:brooks.find(b=>b.name==='風切山溪')!.path.at(-1)!}];
   const points=[...brooks.map(b=>({name:b.name,at:b.path[0]!,note:'流進'+courseNames[b.r]})),
     {name:'鏡湖',at:lake,note:'湖面約 '+lakeArea()+' 平方公里'}];
   return <section className="geo-book" aria-label="洛恩地理誌">
@@ -104,6 +107,10 @@ export function Geography({at,name,locate,summit,peaks}:{peaks:boolean;at:Pt;nam
     <p>雨落在山稜兩側，可能流進不同的河。選一條溪，從上游往下找。</p>
     {points.filter(p=>!r.fade(...p.at)).map(p=><button key={p.name} type="button" onClick={()=>locate(p.at)}>
       <b>{p.name}</b><span>{p.note}　›</span></button>)}
+    <ConfluenceSlip>
+      {mouths.filter(p=>!r.fade(...p.at)).map(p=><button key={p.name} type="button" onClick={()=>locate(p.at,true)}>
+        找{p.name}和王城河交會的地方　›</button>)}
+    </ConfluenceSlip>
     <h3>南嶺在哪裡轉彎？</h3>
     <p>從海岸的低丘出發，沿著南嶺往東北走，山脊會轉向北方。連著兩頭的低丘量，這一路約 {ridgeLength} 公里。</p>
     <p>運糧的車隊想過山，得先找兩座山頭之間的低處。這種地方叫埡口。</p>

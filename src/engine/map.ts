@@ -11,10 +11,12 @@ const covers = (o: ZoneObject, col: number, row: number): boolean => {
   return c >= 0 && r >= 0 && c < (o.size?.[0] ?? 1) && r < (o.size?.[1] ?? 1);
 };
 
-/** 站著人或擺著東西的格子也不能穿過；對手可以靠近，會走動的鎮民由場景處理 */
+/** 站著的人、擺著的東西會擋路；對手可以靠近，會走動的鎮民由場景處理 */
+const solid = (o: ZoneObject): boolean => o.kind === 'clue' || (o.kind === 'chest' && !o.buried) || (o.kind === 'npc' && !o.path);
+/** 站著人或擺著東西的格子也不能穿過 */
 export function isBlocked(zone: Zone, col: number, row: number): boolean {
   if (BLOCKED.has(tileAt(zone, col, row))) return true;
-  return zone.objects.some((o) => (o.kind === 'clue' || (o.kind === 'chest' && !o.buried) || (o.kind === 'npc' && !o.path)) && covers(o, col, row));
+  return zone.objects.some((o) => solid(o) && covers(o, col, row));
 }
 
 /** 依故事是否解開，只留下這時候在場的物件（室內也一樣） */
@@ -132,9 +134,12 @@ const center = ([c, r]: Point): Point => [(c + 0.5) * TILE, (r + 0.5) * TILE];
 function search(zone: Zone, start: Point, goals?: Set<string>) {
   const queue: Point[] = [];
   const previous = new Map<string, Point | null>();
+  // 擺著東西的格子先記好，走一遍地圖才不必每一格都把所有物件問一次
+  const taken = new Set<string>();
+  for (const o of zone.objects) if (solid(o)) for (let r = 0; r < (o.size?.[1] ?? 1); r++) for (let c = 0; c < (o.size?.[0] ?? 1); c++) taken.add(`${o.at[0] + c},${o.at[1] + r}`);
   const visit = (at: Point, from: Point | null) => {
-    const key = at.join();
-    if (previous.has(key) || isBlocked(zone, ...at)) return;
+    const key = `${at[0]},${at[1]}`;
+    if (previous.has(key) || BLOCKED.has(tileAt(zone, at[0], at[1])) || taken.has(key)) return;
     previous.set(key, from);
     queue.push(at);
   };

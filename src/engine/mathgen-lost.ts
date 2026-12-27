@@ -10,9 +10,9 @@ export const LOST3: Skill = {
   id: 'lost', unitId: 'math-3-number', codes: ['N-3-2', 'N-3-5', 'N-3-7'], name: '消失的規則', make: {
     1: [
       (r) => { const a = r.n(1200, 6900), b = r.n(385, 9990 - a), slips = addSlips(a, b), x = bare(slips);
-        return slips.length < 3 ? null : { q: `「進位」消失了。每一位滿 10，那個 10 就不見。${a} + ${b} 會算成多少？`, a: x, w: [a + b, ...slips.slice(0, -1), x + 10, x + 100], s: `每一位各自相加，滿 10 只留下個位，所以算成 ${x}。進位回來以後，${a} + ${b} = ${a + b}，一個也沒有少。` }; },
+        return slips.length < 3 ? null : { q: `「進位」消失了。每一位滿 10，那個 10 就不見。${a} + ${b} 會算成多少？`, a: x, real: a + b, w: [a + b, ...slips.slice(0, -1), x + 10, x + 100], s: `每一位各自相加，滿 10 只留下個位，就少了。有進位，滿 10 會往前一位加 1，一個也不會少。` }; },
       (r) => { const [a, b] = [r.n(1, 9), r.n(1, 9)], n = r.of([a * 1000 + b * 10, a * 1000 + b, a * 1000 + b * 100, a * 100 + b, a * 1000 + b * 100 + r.n(1, 9)]), x = noZero(n), s = `${n}`, i = s.indexOf('0');
-        return a === b || i < 0 ? null : { q: `「0」消失了，別的數字都還在。原來的 ${n} 會變成多少？`, a: x, w: [Number(s.slice(0, i) + s.slice(i + 1)), Number([...`${x}`].reverse().join('')), n, x * 10, x + 1], s: `把 0 都拿掉，剩下的數字靠在一起，變成 ${x}。0 看起來像「沒有」，卻替別的數字守著位置。它回來以後，${n} 又是原來的大小了。` }; },
+        return a === b || i < 0 ? null : { q: `「0」消失了，別的數字都還在。原來的 ${n} 會變成多少？`, a: x, real: n, w: [Number(s.slice(0, i) + s.slice(i + 1)), Number([...`${x}`].reverse().join('')), n, x * 10, x + 1], s: `把 0 都拿掉，剩下的數字就靠在一起了。0 看起來像「沒有」，卻替別的數字守著位置。` }; },
     ],
     2: [
       (r) => { const a = r.n(1, 9), b = r.n(1, 9), k = r.n(0, 2), base = a * 1000, all = [base + b * 100, base + b * 10, base + b], [lo, hi] = ([[base + 99, base + 1000], [base + 9, base + 100], [base, base + 10]] as const)[k]!;
@@ -25,7 +25,7 @@ export const LOST3: Skill = {
         const [big, small, rate, other, say] = r.of(d), n = rate === 10 ? r.n(11, 98) : r.n(2, 9), down = r.n(0, 1) === 0, [from, to] = down ? [big, small] : [small, big], [x, y] = down ? [n, n * rate] : [n * rate, n];
         return { q: `「單位」消失了。${say(`${x}`, from, `${y}`)}。標籤少了哪個單位？`, a: to, w: [from, ...other], s: `1 ${big} = ${rate} ${small}，所以 ${x} ${from}就是 ${y} ${to}。單位回來以後，光看標籤就不會弄錯了。` }; },
       (r) => { const a = r.n(3100, 9800), b = r.n(1050, a - 900), slips = subSlips(a, b), x = bare(slips);
-        return slips.length < 3 || x === a - b ? null : { q: `「退位」消失了，每一位都用大的減小的。${a} − ${b} 會算成多少？`, a: x, w: [a - b, ...slips.slice(0, -1), x + 100, x + 10], s: `每一位都用大的減小的，會算成 ${x}。退位回來以後，不夠減就向前一位借 1，${a} − ${b} = ${a - b}。` }; },
+        return slips.length < 3 || x === a - b ? null : { q: `「退位」消失了，每一位都用大的減小的。${a} − ${b} 會算成多少？`, a: x, real: a - b, w: [a - b, ...slips.slice(0, -1), x + 100, x + 10], s: `每一位都用大的減小的，就會算錯。有退位，不夠減就向前一位借 1。` }; },
     ],
     3: [
       (r) => { const k = r.n(4, 9), q = r.n(12, 38), m = r.n(1, k - 1), a = k * q + m;
@@ -45,7 +45,7 @@ export const LOST5: Skill = {
   id: 'lost', unitId: 'math-5-operations', codes: ['R-5-1', 'N-5-4', 'N-5-8', 'N-5-13'], name: '消失的規則', make: {
     1: [
       (r) => { const a = r.n(11, 60), b = r.n(4, 40), c = r.n(3, 9), x = a + b * c;
-        return { q: `「括號」消失了。(${a} + ${b}) × ${c} 變成 ${a} + ${b} × ${c}，會算成多少？`, a: x, w: [(a + b) * c, a * c + b, a + b + c, x + c], s: `沒有括號，就要先乘再加：${b} × ${c} = ${b * c}，${a} + ${b * c} = ${x}。括號回來以後，先算 ${a} + ${b} = ${a + b}，再乘以 ${c}，才是 ${(a + b) * c}。` }; },
+        return { q: `「括號」消失了。(${a} + ${b}) × ${c} 變成 ${a} + ${b} × ${c}，會算成多少？`, a: x, real: (a + b) * c, w: [(a + b) * c, a * c + b, a + b + c, x + c], s: `沒有括號，就要先乘再加：先算 ${b} × ${c} = ${b * c}，再加 ${a}。有括號，要先算 ${a} + ${b} = ${a + b}，再乘以 ${c}。` }; },
       (r) => { const p = r.n(1, 2), q = r.n(0, 1), a = r.n(101, 989), b = r.n(12, 98), x = 10 ** (p + q);
         return a % 10 === 0 || b % 10 === 0 ? null : { q: `「小數點」消失了。${tidy(a / 10 ** p)} × ${tidy(b / 10 ** q)} 被寫成 ${a} × ${b}，算出來的積是原來的幾倍？`, a: x, u: '倍', w: [10, 100, 1000, (p + q) * 10], s: `小數點往右移一位就是 10 倍。這裡兩個數一共少了 ${p + q} 位小數，所以是 ${x} 倍。小數點回來以後，積也跟著回到原來的大小。` }; },
     ],

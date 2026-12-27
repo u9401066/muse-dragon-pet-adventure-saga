@@ -15,22 +15,26 @@ const channels=[
  ...brooks.map(({name,path},i)=>({key:name,source:'溪口上限',path,i})),
  ...inferredStreams().map(({path},i)=>({path,key:'推估溪'+i,source:'格網',i})),
 ];
-type Channel=typeof channels[number];
-type Segment={water:Channel,a:Pt,b:Pt};
-const bins=new Map<number,Segment[]>();
+type Channel=typeof channels[number]&{ flow?:readonly number[] };
+type Segment={water:Channel,a:Pt,b:Pt,index:number};
 function cells(a:Pt,b:Pt,fn:(k:number)=>void) {
   for(let x=Math.floor(Math.min(a[0],b[0])/8);x<=Math.floor(Math.max(a[0],b[0])/8);x++)
     for(let y=Math.floor(Math.min(a[1],b[1])/8);y<=Math.floor(Math.max(a[1],b[1])/8);y++)fn(x*4096+y);
 }
-for(const water of channels){
+export function waterIndex(extra:readonly Channel[]=[]){
+ const bins=new Map<number,Segment[]>();
+ for(const water of [...channels,...extra]){
   const {path}=water;
   for(let i=1;i<path.length;i++){
-    const a=path[i-1]!,b=path[i]!,seg={water,a,b};
+    const a=path[i-1]!,b=path[i]!,seg={water,a,b,index:i-1};
     if(!distance(a,b))continue;
     cells(a,b,k=>{if(!bins.has(k))bins.set(k,[]);bins.get(k)!.push(seg);});
   }
+ }
+ return bins;
 }
-export function scan(path:Path){
+const original=waterIndex();
+export function scan(path:Path,bins=original){
   const found=new Map<string,{seg:Segment,p:Pt,km:number,angle:number}>();
   let km=0;
   for(let j=1;j<path.length;j++){
@@ -63,25 +67,33 @@ function mark(flow:number,width:number,depth:number,speed:number,bank:number,ang
   if(depth<.23&&speed<.45&&width<7)return '踏石候選，雨季禁涉';
   return width<6?'石板小橋':'木橋';
 }
-function describe({p,km,angle,seg:{a,b,water}}:ReturnType<typeof scan>[number],grid:FlowGrid){
+export function describe({p,km,angle,seg:{a,b,water,index}}:ReturnType<typeof scan>[number],grid:FlowGrid){
   const {key,source,i}=water;
   const idx=(pt:Pt)=>Math.floor(pt[1])*grid.w+Math.floor(pt[0]);
   const fall=(z(...a)-z(...b))/(distance(a,b)*unit);
   const upper=source==='溪口上限';
-  const flow=upper?brooks[i]!.flow:grid.runoff[idx(a)]!/31557.6;
+  const f=water.flow,t=distance(a,p)/distance(a,b);
+  const flow=f?f[index]!*(1-t)+f[index+1]!*t:upper?brooks[i]!.flow:grid.runoff[idx(a)]!/31557.6;
   const info=source==='河段'?crossSection(mains[i]!,i,p):fall>0?section(0,fall,flow*31557.6):undefined;
   const w=info?.width, q=info?.flow??flow;
   const bank=w?banks(p,a,b,w/2+10):null;
   const advice=info&&bank!==null?mark(q,info.width,info.depth,info.speed,bank,angle):'緩流段待量河槽';
   return [km.toFixed(3),key,...p.map(t=>t.toFixed(3)),angle.toFixed(1),source,q.toFixed(3),w?.toFixed(2)??'待測',bank?.toFixed(2)??'待測',banks(p,a,b,125).toFixed(2),banks(p,a,b,1000).toFixed(2),advice];
 }
-if(import.meta.main)drainage(1,g=>{
-  const header='距起點公里,水系,X,Y,夾角度,流量口徑,年均立方公尺每秒,估寬公尺,兩岸高差公尺,各退125公尺高差,各退1公里高差,初篩';
-  const existing=routes.flatMap(r=>scan(r.path).map(h=>({r,h})));
-  const bridges=spans(world).map(b=>{
+export const header='距起點公里,水系,X,Y,夾角度,流量口徑,年均立方公尺每秒,估寬公尺,兩岸高差公尺,各退125公尺高差,各退1公里高差,初篩';
+// 遊戲橋面中心離實際路河交點可達 146 公尺。盤點和新路複查都用原路河心交點配對。
+const roadHits=()=>routes.flatMap(r=>scan(r.path).map(h=>({r,h})));
+export function namedBridges(existing=roadHits()){
+  return spans(world).map(b=>{
     const p:Pt=[b.x/SCALE,b.y/SCALE];
     const hit=existing.filter(v=>v.h.seg.water.source==='河段').sort((u,v)=>distance(p,u.h.p)-distance(p,v.h.p))[0]!;
     if(distance(p,hit.h.p)>2)throw Error('找不到實際橋位 '+b.gate.name);
+    return {b,...hit};
+  });
+}
+if(import.meta.main)drainage(1,g=>{
+  const existing=roadHits();
+  const bridges=namedBridges(existing).map(({b,...hit})=>{
     const row=describe(hit.h,g);
     if(String(row.at(-1)).includes('渡船'))row[row.length-1]='保留有名橋，另查旁渡';
     return [flagOf(b.gate),b.gate.name,b.gate.material==='wood'?'木':'石',hit.r.id,...row];

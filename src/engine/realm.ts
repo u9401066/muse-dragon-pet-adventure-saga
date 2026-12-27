@@ -1,3 +1,4 @@
+import { grainRoad, lakeside, westBank } from './landform/haul.ts';
 import { alpineLake } from './landform/alpine.ts';
 import { onIsland } from './landform/island.ts';
 import { wind, watercourses } from './landform/wind.ts';
@@ -94,7 +95,7 @@ export const BIOMES = ['snow', 'forest', 'wind', 'river', 'coast', 'meadow'] as 
 export type Biome = (typeof BIOMES)[number];
 
 /** 白霧每退一步：剩下幾成大、中心往東退多少單位。0 是故事一開始；依序露出梨坡關、晚梨村、灰渡，最後只剩天邊一小塊 */
-const MIST: readonly (readonly [size: number, east: number])[] = [[1, 0], [0.83, 0], [0.6, 0], [0.6, 98], [0.3, 150]];
+export const MIST: readonly (readonly [size: number, east: number])[] = [[1, 0], [0.83, 0], [0.6, 0], [0.6, 98], [0.3, 150]];
 
 export class Realm {
   /** 看得到的城鎮；白霧裡的那幾座，要等霧退了才算 */
@@ -104,6 +105,7 @@ export class Realm {
   private readonly far: readonly { name: string; at: Pt }[];
   /** 白霧退到第幾步，見 MIST */
   private mist = 0;
+  get mistStep(): number { return this.mist; }
   readonly roads: Lines;
   readonly crossroads: readonly Crossroad[];
   readonly rivers: Lines;
@@ -136,6 +138,11 @@ export class Realm {
     const shoreline: Pt[] = [[harbor[0], harbor[1]], [548, 1120], [503, 1158], [452, 1205], [396, 1236], [340, 1252], [290, 1218], [266, 1180], [258, 1146], [266, 1116], [292, 1096], [glass[0], glass[1]]];
     const lines = [...shape.roads.map((r, i) => aroundGate(wind(leave(r.pts), i * 2.1 + 1, 1, still), center, r.id)), ...shape.lanes.map((l, i) => wind(l, i * 1.7 + 8, 0.9, still)), wind(shoreline, 4.4, 0.8, still)];
     this.shore = lines.length - 1;
+    const north=shape.roads.findIndex(r=>r.id==='silver-ridge');
+    if(north>=0)lines[north]=grainRoad(lines[north]!);
+    const east=shape.roads.findIndex(r=>r.id==='old-riverbed');
+    if(east>=0)lines[east]=westBank(lines[east]!);
+    lines[this.shore]=lakeside(lines[this.shore]!);
     // 離大道有一段的地方（學徒庭），補一條岔路過去
     const trunk = new Lines(lines);
     for (const p of still) { if (trunk.near(p[0], p[1], 3)) continue; const hit = trunk.near(p[0], p[1], 60); if (hit) lines.push(wind([hit.at, p], 7, 0.5, [hit.at, p])); }
@@ -168,7 +175,7 @@ export class Realm {
       for (let fork = 0; fork < 10; fork++) {
         // 十個路口平均分在四站之間；第 0、3、6、9 個貼近站口，所以各往前挪一點
         const f = (fork + 0.62) / 10.3, leg = min(2, floor(f * 3)), s = region === 4 ? f * total * 0.9 + 6 : marks[leg]! + (marks[leg + 1]! - marks[leg]!) * (f * 3 - leg);
-        const { mouth, end } = this.offshoot(along, s, (region + fork) % 2 ? 1 : -1, region * 73 + fork * 49, spots);
+        const { mouth, end } = this.offshoot(along, s, (region + fork) % 2 ? 1 : -1, region * 73 + fork * 49, spots, region === 0 ? fork : -1);
         spots.push({ region, fork, mouth, at: end });
         trails.push(wind([mouth, [(mouth[0] + end[0]) / 2, (mouth[1] + end[1]) / 2], end], region + fork, 0.12, [mouth, end]));
       }
@@ -179,8 +186,14 @@ export class Realm {
   }
 
   /** 在路旁找一塊放得下故事的乾地：先試 Codex 訂的那一側，不行再換邊或換長度 */
-  private offshoot(line: readonly Pt[], s: number, side: number, seed: number, taken: readonly Spot[]): { mouth: Pt; end: Pt } {
+  private offshoot(line: readonly Pt[], s: number, side: number, seed: number, taken: readonly Spot[], silverFork:number): { mouth: Pt; end: Pt } {
     const at = (d: number): number => { let g = 0; for (let i = 1; i < line.length; i++) { g += hypot(line[i]![0] - line[i - 1]![0], line[i]![1] - line[i - 1]![1]); if (g >= d) return i; } return line.length - 1; };
+    // 銀脊第六、八條小徑走已量過的山肩，保留原路口，避開谷壁與雪槽。
+    const shoulder = silverFork === 5 ? [6, 4] as const : silverFork === 7 ? [7, -7] as const : null;
+    if (shoulder) {
+      const mouth = line[at(s)]!;
+      return { mouth, end: [mouth[0] + shoulder[0], mouth[1] + shoulder[1]] };
+    }
     for (const shift of [0, 3, -3, 6, -6, 9, -9, 13, -13]) for (const reach of [7 + (seed % 30) / 12, 6, 8.5]) for (const way of [side, -side]) for (const lean of [0, 0.5, -0.5]) {
       const i = at(s + shift), p = line[i]!, end: Pt = [p[0] + lean * reach, p[1] + way * reach];
       if (this.stops.some((q) => hypot(q.at[0] - end[0], q.at[1] - end[1]) < 13 || hypot(q.at[0] - p[0], q.at[1] - p[1]) < 9) || this.stations.some((q) => hypot(q.at[0] - end[0], q.at[1] - end[1]) < 11) || taken.some((q) => hypot(q.at[0] - end[0], q.at[1] - end[1]) < 12)) continue;
@@ -190,7 +203,7 @@ export class Realm {
     const mouth = line[at(s)]!, end: Pt = [mouth[0], mouth[1] + side * 6];
     // 谷地南北兩側都塞滿時，不能讓支路收在另一座城的門內。沿路另找橫向空地。
     const towns = [...this.near, ...this.far];
-    if (towns.some(q => hypot(q.at[0]-end[0], q.at[1]-end[1]) < 8)) {
+    if (!this.dryLand(...end,1.4) || towns.some(q => hypot(q.at[0]-end[0], q.at[1]-end[1]) < 8)) {
       for (const shift of [0, 6, -6, 12, -12, 18, -18, 24, -24, 30, -30]) {
         const p = line[at(s+shift)]!;
         for (const dx of [-9,9,-7,7]) for (const dy of [0,5,-5,8,-8]) {

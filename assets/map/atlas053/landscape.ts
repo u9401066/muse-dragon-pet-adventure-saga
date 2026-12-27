@@ -1,5 +1,7 @@
 /** 王國製圖專用，執行時只載入製好的一張圖。座標同 kingdom.json。 */
 import { crc32, deflateSync } from 'node:zlib';
+import { heights } from '../../../src/engine/landform/index.ts';
+import { kingdom } from '../../../src/ui/content.ts';
 
 function chunk(tag: string, buf: Buffer) {
   const data = Buffer.concat([Buffer.from(tag), buf]);
@@ -23,42 +25,25 @@ function noise(x: number, y: number) {
   return mix(mix(hash(i,j),hash(i+1,j),u), mix(hash(i,j+1),hash(i+1,j+1),u), v);
 }
 
-// 逐階改變稜線方向，讓主脊分出小支稜。陰影往東南落，和圖章同向。
-function ridges(x: number, y: number) {
-  let h=0, amp=1;
-  for (let i=0; i<6; i++) {
-    const a = 1-Math.abs(noise(x,y));
-    h += a*a*amp;
-    const nx = x*1.54 - y*1.36;
-    y = x*1.36 + y*1.54 + 7;
-    x = nx + 13;
-    amp *= .47;
-  }
-  return h;
-}
-
+// 以等高線圖同一組格心高程取西北光照。紙紋只影響顏色。
 function relief() {
-  const W=1800, H=2520, stride=1+W*3;
+  const [W,H]=kingdom.size, stride=1+W*3, field=heights();
   const header=Buffer.alloc(13);
   header.writeUInt32BE(W); header.writeUInt32BE(H,4);
   header[8]=8; header[9]=2;
   const out=Buffer.alloc(stride*H), z=new Float32Array(W*H);
   for (let j=0; j<H; j++) for (let i=0; i<W; i++) {
-    const x=i/1.5, y=j/1.5;
-    const a=x + 26*noise(x/92, y/105), b=y + 18*noise(y/117, x/64);
-    z[j*W+i]=ridges((a-.22*b)/58, (a*.22+b)/76);
+    z[j*W+i]=field.elevation(i+.5,j+.5);
   }
   for (let j=0; j<H; j++) for (let i=0; i<W; i++) {
-    const x=i/1.5, y=j/1.5, k=j*W+i;
+    const x=i+.5, y=j+.5, k=j*W+i;
     const n=noise(x/72,y/85)*.27+noise(x/35,y/34)*.13+noise(x/13,y/12)*.08;
     const patch=(cx:number,cy:number,w:number,h:number)=>smooth(clamp(1.31+n-((x-cx)/w)**2-((y-cy)/h)**2));
-    const forest=patch(246,776,254,277), mountain=patch(540,330,420,288);
+    const forest=patch(246,776,254,277), mountain=smooth(clamp((z[k]!-360)/1550));
     const coast=patch(351,1219,190,122), highland=patch(978,495,218,212);
     const desert=patch(1009,1173,213,245), dry=patch(785,837,168,200);
-    const hills=patch(430,1140,188,170)+patch(479,624,199,130);
-    const rough=.24 + .8*mountain + .28*forest + .65*highland + .51*desert + .32*hills;
-    const delta=clamp(.5+((z[k+W+1]??0)-(z[k-W-1]??0))*2.5)-.5;
-    const light=rough*(delta*89+(z[k]!-1)*24)+n*31+hash(i,j)*4;
+    const rise=(z[k+W+1]??0)-(z[k-W-1]??0);
+    const light=62*Math.tanh(rise/145)+n*31+hash(i,j)*5;
     let r=189, g=177, b=109;
     function wash(a:number,red:number,green:number,blue:number) {
       r=mix(r,red,a); g=mix(g,green,a); b=mix(b,blue,a);
@@ -69,6 +54,7 @@ function relief() {
     wash(mountain,124,132,111);
     wash(highland,168,157,111);
     wash(desert,188,129,80);
+    wash(smooth(clamp((z[k]!-2800)/1750)),224,224,211);
     const o=j*stride+1+i*3;
     out[o]=Math.round(clamp((r+light)/255)*255);
     out[o+1]=Math.round(clamp((g+light)/255)*255);

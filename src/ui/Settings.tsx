@@ -1,5 +1,6 @@
 /** 設定：字的大小、聲音、字幕、限時 */
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
+import { gauge, useGauge } from './gauge.ts';
 import { STAMP } from './version.ts';
 import type { GameAction } from '../save/actions.ts';
 import type { SaveData, SeaStep, Subtitle, TalkMode } from '../save/types.ts';
@@ -7,6 +8,8 @@ import { PACING, SIZES } from './desk.ts';
 import { SoundChoice, TimeChoice } from './Title.tsx';
 import { GentleChoice } from '../../assets/gentle/Control.tsx';
 import { SkyChoice } from '../../assets/map/daylight/SkyChoice.tsx';
+import { RichChoice } from './world/fx/RichChoice.tsx';
+import { StillChoice } from './StillChoice.tsx';
 import { voice } from './voice.ts';
 import { readAll } from '../engine/novel.ts';
 import { Credits } from './Credits.tsx';
@@ -15,6 +18,13 @@ const SEA: readonly [SeaStep, string][] = [['off', '不加'], ['few', '慢慢加
 const SUBTITLES: readonly [Subtitle, string][] = [['zh', '中文'], ['both', '中英對照'], ['en', '只有英文'], ['listen', '先聽再看']];
 
 const TALKS: readonly [TalkMode, string][] = [['quiet', '安靜'], ['normal', '適中'], ['chatty', '健談'], ['off', '關']];
+
+/** 版號。連點五下，地圖上會多顯示每秒畫幾格，給回報問題的人看（gauge.ts） */
+function Edition() {
+  const on = useGauge(), [touched, setTouched] = useState(false);
+  return <p className="soft"><button type="button" className="edition" onClick={(e) => { if (gauge.tap(e.timeStamp)) setTouched(true); }}>{STAMP}</button>
+    {touched && <span role="status">{on ? '地圖上會顯示 FPS。再點五下就收起來。' : 'FPS 收起來了。'}</span>}</p>;
+}
 
 export function Settings({ head, save, act, onNovel }: { /** 面板的分頁列 */ head: ReactNode; save: SaveData; act: (a: GameAction) => void; /** 翻開電子小說 */ onNovel: () => void }) {
   const { settings } = save;
@@ -29,7 +39,9 @@ export function Settings({ head, save, act, onNovel }: { /** 面板的分頁列 
         <p className="soft">一句一句：按一下，下一句接在同一頁下面。整段：先把這一段全部排出來，讀完再往下走。讀故事的時候也可以換。</p>
         <TimeChoice value={settings.time} onChange={(mode) => act({ type: 'time', mode })} />
         <GentleChoice />
+        <StillChoice />
         <SkyChoice />
+        <RichChoice />
         <SoundChoice on={settings.sound} onChange={(on) => act({ type: 'sound', on })} />
         <fieldset><legend>英文配音</legend>{([[true, '開啟'], [false, '關閉']] as const).map(([v, t]) => (
           <label key={t}><input type="radio" name="voice" checked={settings.voice === v} onChange={() => act({ type: 'voice', on: v })} />{t}</label>))}</fieldset>
@@ -47,7 +59,7 @@ export function Settings({ head, save, act, onNovel }: { /** 面板的分頁列 
           <label key={v}><input type="radio" name="subtitle" checked={settings.subtitle === v} onChange={() => act({ type: 'subtitle', mode: v })} />{t}</label>))}</fieldset>
         <p className="soft">石磨鎮第一章有錄好的英文配音。其他地方{voice.canSay('') ? '先用這臺裝置的英文語音代替。' : '還沒有配音，這臺裝置也沒有英文語音，所以聽不到聲音。'}長篇的信和故事不配音，讓孩子自己讀；海語的紙頁可以按「念給我聽」。</p>
 
-        <p className="soft">{STAMP}</p>
+        <Edition />
         <Credits finished={readAll(save.progress)} onNovel={onNovel} />
       </div>
     </section>

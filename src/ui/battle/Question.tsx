@@ -35,9 +35,9 @@ function Kit({ bout: { round: { duel, live, playing }, tools } }: { bout: Bout }
 
 /** 四選一，或自己動手寫的那一題 */
 function Reply({ bout: { round, turn: { pick } } }: { bout: Bout }) {
-  const { task, picked, struck, playing, options: { choices, answer }, setDraft } = round, done = picked !== null;
+  const { q, task, picked, struck, playing, options: { choices, answer }, setDraft } = round, done = picked !== null;
   if (!task) return <div inert={playing} className={choices.every((c) => c.length <= 14) ? 'brief-options' : undefined}>
-    <Choices choices={choices} answer={answer} picked={done ? [picked] : []} done={done} struck={struck} once onPick={pick} /></div>;
+    <Choices choices={choices} answer={answer} real={q.real} picked={done ? [picked] : []} done={done} struck={struck} once onPick={pick} /></div>;
   return <div key={task.id} className="hand-duel">{!done && <p className="soft">這題自己寫，沙漏慢一倍。</p>}
     <Hands h={task} voiced={false} done={done} onChange={setDraft} />
     {done && <p>{picked === answer ? '寫對了，這一劍特別重！' : <>正確答案：<b>{task.shown}</b></>}</p>}</div>;
@@ -57,7 +57,8 @@ export function Question({ bout }: { bout: Bout }) {
           <Ask q={q} on={voice} done={done} className="prompt" /></div>
         {q.figure && <img className="figure" src={dataUri(q.figure)} alt="題目附圖" />}
         <Reply bout={bout} />
-        {done && <p className="why" ref={fit.why}>{q.explanation}{told && <><br /><b>這件事，你在〈{told}〉裡讀過。</b></>}</p>}
+        {/* 一開始就在，答完才放字進去，讀屏才會念（docs/access.md） */}
+        <div role="status">{done && <p className="why" ref={fit.why}>{q.explanation}{told && <><br /><b>這件事，你在〈{told}〉裡讀過。</b></>}</p>}</div>
         {done && !ended && !task && <OddButton key={q.id} id={q.id} />}
       </div>
       {live && !choosing && !casting && fit.more && <p className="more" role="status">往下滑，還有選項</p>}

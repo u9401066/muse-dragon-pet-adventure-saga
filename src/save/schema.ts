@@ -5,6 +5,7 @@ import { AIR_AT, AIR_XP, lightsOf } from '../engine/growth.ts';
 import { BREATH, breathOf, BREATHS, looksFor } from '../engine/breath.ts';
 import type { Foe } from '../content/schema.ts';
 import { NAME_MAX, tidy } from '../engine/names.ts';
+import { newer } from './edition.ts';
 import { reachFrom } from '../engine/reach.ts';
 import { volumeFlag } from '../engine/quest.ts';
 import { defaultSave, ENCOUNTER_RATES, SLOTS, SUBJECTS, PACES, SEA_STEPS, TALK_MODES, TEXT_SIZES, type SaveData, type Subject, type SubjectProgress } from './types.ts';
@@ -71,7 +72,7 @@ export const saveSchema: z.ZodType<SaveData, z.ZodTypeDef, unknown> = z.object({
     voice: z.boolean().default(true), subtitle: z.enum(['zh', 'both', 'en', 'listen']).default('zh'), sea: z.enum(SEA_STEPS).default('few'),
     visitor: z.object({ sparkDailyCap: count, sparkPerVisitorCap: count, leaderboardPublic: z.boolean(), allowGuestSave: z.boolean() }).optional(),
   }),
-  sync: z.object({ rev: count, updatedAt: z.string(), deviceId: z.string(), batches: z.array(z.string()), book: z.string().default('') }),
+  sync: z.object({ rev: count, updatedAt: z.string(), deviceId: z.string(), batches: z.array(z.string()), book: z.string().default(''), app: z.string().default('') }),
 }) as unknown as z.ZodType<SaveData, z.ZodTypeDef, unknown>;
 
 type Loose = Record<string, unknown>;
@@ -97,6 +98,18 @@ const RENAMED: Record<string, string> = { 'paper-kite': 'parchment-wyvern', 'gat
 function toV3(old: Loose): Loose {
   const base = defaultSave();
   return { ...old, version: 3, equipment: base.equipment, nest: [], daily: { ...obj(old.daily), haggled: null }, progress: { ...obj(old.progress), opened: [], restored: (Array.isArray(obj(old.progress).restored) ? (obj(old.progress).restored as unknown[]) : []).map((id) => RENAMED[String(id)] ?? id) } };
+}
+
+/** 整份還沒讀懂以前，先看是第幾次存的、哪一版寫的。原文壞到什麼程度都不會出錯 */
+export function tagOf(raw: unknown): { rev: number; updatedAt: string; /** 比這個程式新：不可以寫回去 */ later: boolean } {
+  const { version, sync } = obj(raw), { rev, updatedAt, app } = obj(sync);
+  return { rev: typeof rev === 'number' && rev >= 0 ? Math.floor(rev) : 0, updatedAt: typeof updatedAt === 'string' ? updatedAt : '', later: (typeof version === 'number' && version > 3) || (typeof app === 'string' && newer(app)) };
+}
+
+/** 寫進去以前，用讀檔的同一份規則看一遍；回傳哪幾格不合格。先變成文字再看，因為 NaN 寫進去會變成空的 */
+export function flawsOf(save: SaveData): string[] {
+  const seen = saveSchema.safeParse(JSON.parse(JSON.stringify(save)));
+  return seen.success ? [] : seen.error.issues.map((i) => `${i.path.join('.') || '整份'}：${i.message}`);
 }
 
 /** 讀檔：升級到現行版本並驗證；失敗時丟出錯誤，由呼叫端保留原檔 */

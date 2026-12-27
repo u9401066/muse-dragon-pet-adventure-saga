@@ -6,7 +6,7 @@ import type { ZoneObject } from '../content/schema.ts';
 import { hasAgain, marksOf } from '../engine/paths.ts';
 import { objectsOf } from '../engine/map.ts';
 import { changedTalk, has } from '../engine/quest.ts';
-import { retell } from '../engine/retell.ts';
+import { beatNow, retell } from '../engine/retell.ts';
 import type { SaveData } from '../save/types.ts';
 import { sawFlags, townOf } from './aims.ts';
 import { PEOPLE } from './art.ts';
@@ -14,6 +14,7 @@ import { folkAt, foeById, heardIn, quests, scriptOf } from './content.ts';
 import { Sign } from './Folk.tsx';
 import { Dictation } from './Dictation.tsx';
 import { gainText, type Overlay } from './flow.ts';
+import { Back } from './Leave.tsx';
 import { stampOf, stations } from './realm.ts';
 import { Retelling } from './Retelling.tsx';
 import { Bubble, StoryPanel } from './StoryPanel.tsx';
@@ -53,7 +54,7 @@ function Tale({ play, save, o }: Page<'story'>) {
   /** 離開以後回來找誰接著讀 */
   const finder = () => {
     if (o.again) return '翻開手札，再按一次「再走一次」';
-    const object = script.beats[stand(o.script).beat]?.object, near = tale ? undefined : objectsOf(trip.view(zone)).find((e) => e.id === object);
+    const object = script.beats[beatNow(script.beats.length, stand(o.script))]?.object, near = tale ? undefined : objectsOf(trip.view(zone)).find((e) => e.id === object);
     return near ? `回來${near.kind === 'npc' ? '找' : '看'}「${near.name}」` : '再走回這裡';
   };
   return <Speech.Provider value={{ on: save.settings.voice, subtitle: save.settings.subtitle, sea: save.settings.sea }}>
@@ -80,14 +81,15 @@ function Talk({ play, save, o }: Page<'talk'>) {
   const echo = echoes(zone, progress).find((e) => !e.read && e.object === o.o.id);
   const lines = [...(o.hello ? [o.hello] : []), ...(o.o.tended ?? []), ...(o.o.tended && !o.o.changed ? [] : words(o.o)), ...(o.o.left ?? []).flatMap((t) => t.talk ?? []), ...(echo ? [echo.text] : [])];
   const sign = folkAt(zone.id)?.signs.find((s) => s.on === o.o.id);
-  return <Bubble key={o.line} below={sign && o.line === 0 && save.settings.sea !== 'off' ? <Sign sign={sign} /> : undefined} who={gentleText(o.o.name)} face={o.o.kind === 'npc' ? PEOPLE[o.o.name] ?? '' : undefined} text={gentleText(lines[o.line]!)}
+  // 說到一半離開，不算聽過；再按一次就從頭說
+  return <><Bubble key={o.line} below={sign && o.line === 0 && save.settings.sea !== 'off' ? <Sign sign={sign} /> : undefined} who={gentleText(o.o.name)} face={o.o.kind === 'npc' ? PEOPLE[o.o.name] ?? '' : undefined} text={gentleText(lines[o.line]!)}
     onNext={() => {
       if (o.line + 1 < lines.length) return show({ ...o, line: o.line + 1 });
       if (echo) act({ type: 'flag', flag: echo.flag });
       for (const flag of sawFlags(o.o, progress)) act({ type: 'flag', flag });
       world!.zoneScene.dim(o.o.id);
       show(o.o.shop ? { kind: 'shop', id: o.o.shop } : o.o.forge ? { kind: 'forge' } : null);
-    }} />;
+    }} /><Back to={() => { voice.stop(); show(null); }} /></>;
 }
 
 export function Telling({ play, save }: { play: Play; save: SaveData }) {

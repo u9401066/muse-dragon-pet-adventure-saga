@@ -8,12 +8,17 @@ import type { SaveData } from '../save/types.ts';
 import { chapterTitle, quests, readings, zones } from './content.ts';
 import { her } from './knight.ts';
 
-export interface Keeping { where: Backend['where']; slot: number; state: BookState; savedAt: string; onSave: () => Promise<boolean>; onLeave: () => void }
+export interface Keeping { where: Backend['where']; slot: number; state: BookState; /** 手上這一份有一格不對，寫不進去 */ flawed: boolean; savedAt: string; onSave: () => Promise<boolean>; onLeave: () => void }
 const WHERE = { cloud: '你的帳號，換手機也能接著玩', device: '這臺裝置的瀏覽器', none: '這裡無法保存，關掉頁面就會重來' };
-const STATE = { saved: '已存好', saving: '正在寫…', failed: '還沒存好，會自動再試', conflict: '另一臺裝置有新的進度' };
+const STATE = { saved: '已存好', saving: '正在寫…', failed: '還沒存好，會自動再試', conflict: '另一份有新的進度', newer: '這一頁還是舊版的遊戲，先不寫進去' };
+
+const FLAWED = '有一個地方記錯了，先不寫進去';
 
 export function Record({ save, keep }: { save: SaveData; keep: Keeping }) {
-  const [done, setDone] = useState('');
+  /** 按過哪一顆：存檔，或換一本書 */
+  const [asked, setAsked] = useState<'save' | 'leave' | null>(null), flawed = keep.state === 'failed' && keep.flawed;
+  const said = !asked || keep.state === 'saving' ? '' : keep.state === 'saved' ? '寫好了。現在關掉也沒關係。' : keep.state === 'newer' ? '請重新整理，換成新版就能接著寫。'
+    : flawed ? '上次存好的那一份沒有動。重新打開遊戲，會從那裡接著玩。' : asked === 'leave' ? '還沒存好，先不離開。請等一下再試。' : '還沒存好，會自動再試。請先不要關掉。';
   const { progress: p, dragon, sylvie } = save, at = zones.find((z) => z.id === save.player.mapPos?.zone)?.name ?? '王國全圖';
   const ended = zones.filter((z) => p.story[z.story]?.ending), acts = quests.filter((q) => p.story[q.questId]?.ending);
   const right = Object.values(p.subjects).reduce((n, s) => n + s.correct, 0), all = Object.values(p.subjects).reduce((n, s) => n + s.answered, 0);
@@ -25,11 +30,11 @@ export function Record({ save, keep }: { save: SaveData; keep: Keeping }) {
   ];
   return <>
     <div className="grow"><h3>存檔</h3>
-      <p><b>{STATE[keep.state]}</b>　{new Date(keep.savedAt).toLocaleString('zh-TW', { month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</p>
+      <p><b>{flawed ? FLAWED : STATE[keep.state]}</b>　{new Date(keep.savedAt).toLocaleString('zh-TW', { month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</p>
       <p className="soft">存在{WHERE[keep.where]}。每答一題、每翻一頁都會自動存，走路時每 6 秒記一次位置。戰鬥打到一半離開，會從那一場的開頭再打。</p>
-      <div className="row"><button type="button" className="go" disabled={keep.state === 'saving'} onClick={() => void keep.onSave().then((ok) => setDone(ok ? '寫好了。現在關掉也沒關係。' : '還沒存好，會自動再試。請先不要關掉。'))}>{keep.state === 'saving' ? '正在寫…' : '立即存檔'}</button>
-        <button type="button" className="quiet" onClick={() => void keep.onSave().then((ok) => { if (ok) keep.onLeave(); else setDone('還沒存好，先不離開。請等一下再試。'); })}>換一本書</button></div>
-      {done && <p className="note" role="status">{done}</p>}</div>
+      <div className="row"><button type="button" className="go" disabled={keep.state === 'saving'} onClick={() => void keep.onSave().then(() => setAsked('save'))}>{keep.state === 'saving' ? '正在寫…' : '立即存檔'}</button>
+        <button type="button" className="quiet" onClick={() => void keep.onSave().then((ok) => { if (ok) keep.onLeave(); else setAsked('leave'); })}>換一本書</button></div>
+      {said && <p className="note" role="status">{said}</p>}</div>
     <article className="record"><p><b>第 {keep.slot + 1} 本</b></p>
       <dl>{rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></article>
   </>;

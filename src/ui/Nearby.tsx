@@ -133,6 +133,10 @@ function OnRoad({ play, save }: { play: Play; save: SaveData }) {
   </>;
 }
 
+/** 底下有行動按鈕：旅伴先不說話，免得把字遮住 */
+export const handy = ({ where, near, guiding, place, beside, wayside, shadow }: Pick<Play['walk'], 'where' | 'near' | 'guiding' | 'place' | 'beside' | 'wayside' | 'shadow'>): boolean =>
+  where === 'kingdom' ? !!(place || beside || wayside || shadow) : !!near && !guiding;
+
 export function Nearby({ play, save }: { play: Play; save: SaveData }) {
   const { where, near, guiding } = play.walk;
   if (where === 'kingdom') return <OnRoad play={play} save={save} />;

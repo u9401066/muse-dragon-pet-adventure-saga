@@ -1,7 +1,7 @@
 /** 封面：打開一本、開新的一本、回到封面 */
 import { sun } from '../../assets/map/daylight/sun.ts';
 import { RoadWatch } from '../../assets/battle/encounters/road.ts';
-import { beenAway } from '../engine/chart.ts';
+import { tended } from '../save/actions.ts';
 import { defaultSave, type SaveData } from '../save/types.ts';
 import { sound } from './audio.ts';
 import { homeZone, zones } from './content.ts';
@@ -13,12 +13,14 @@ import type { Shelf } from './useShelf.ts';
 import type { Story } from './useStory.ts';
 import type { Travel } from './useTravel.ts';
 import type { Walk } from './useWalk.ts';
+import { helloFrom, recapDue } from './welcome.ts';
 
 type Desk = { shelf: Shelf; notice: Notice; walk: Walk; trip: Travel; resume: Story['resume']; show: (o: Overlay | null) => void };
 
 export function coverOf({ shelf, notice, walk, trip, resume, show }: Desk) {
   const { act } = shelf, { at } = walk;
-  const open = (slot: number, data: SaveData, fresh: boolean) => {
+  const open = (slot: number, book: SaveData, fresh: boolean) => {
+    const data = tended(book);
     shelf.open(slot, data);
     walk.road.current = new RoadWatch();
     sun.open(data.settings.reducedMotion);
@@ -33,7 +35,8 @@ export function coverOf({ shelf, notice, walk, trip, resume, show }: Desk) {
     if (pos && stay) trip.goZone(stay, pos.at);
     else if (fresh) { trip.goZone(homeZone); show(resume(homeZone.story)); }
     else trip.goKingdom();
-    if (!fresh && beenAway(data.sync.updatedAt, new Date()) && Object.values(data.progress.story).some((s) => s.ending)) show({ kind: 'recap' });
+    const now = new Date();
+    if (!fresh && recapDue(data, now)) { const hello = helloFrom(data, now); show({ kind: 'recap', ...(hello && { hello }) }); }
   };
   const openBook = (slot: number, data: SaveData, fresh = false) => notice.ready(async () => {
     await needPacks(savePacks(data));

@@ -549,7 +549,7 @@ const FILE = new URL('../docs/pace.md', import.meta.url);
 const RULE_FILES = [
   ...['foes', 'gear', 'items', 'shops', 'finds', 'sets', 'hearts', 'plots', 'maps/kingdom', 'maps/kingdom-stations', 'maps/kingdom-waysides'].map((f) => `src/content/${f}.json`),
   ...['battle', 'breath', 'duel', 'foe', 'gear', 'growth', 'hearts', 'reach', 'realm', 'skilltree'].map((f) => `src/engine/${f}.ts`),
-  'src/save/actions.ts', 'src/ui/flow.ts', 'assets/battle/encounters/road.ts', 'assets/map/crossings070/bridges.ts', 'src/content/crossings.ts', 'assets/maps/ways070/visits.ts', 'docs/quests-g7.md', 'scripts/pace.ts', 'scripts/pace-report.ts', 'scripts/balance.ts',
+  'src/engine/landform/haul.ts', 'src/save/actions.ts', 'src/ui/flow.ts', 'assets/battle/encounters/road.ts', 'assets/map/crossings070/bridges.ts', 'src/content/crossings.ts', 'assets/maps/ways070/visits.ts', 'docs/quests-g7.md', 'scripts/pace.ts', 'scripts/pace-report.ts', 'scripts/balance.ts',
 ];
 /** 這份報告是用哪一版的規則與劇本算的 */
 export function stamp(stops: readonly Stop[]): string {

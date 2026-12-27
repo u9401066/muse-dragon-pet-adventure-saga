@@ -84,6 +84,7 @@ for(const fps of [30,60]) for(const reverse of [false,true]) {
         if(id && (stop || pageIds.has(id)) && !found.has(id)) {
           if(found.size) {
             intervals.push((step-last)/fps);
+            if((step-last)/fps>30)console.log('長段',Array.from(found).at(-1),id,(step-last)/fps);
             longest=Math.max(longest,(step-last)/fps);
             if((step-last)/fps<15) console.log('短段',Array.from(found).at(-1),id,(step-last)/fps);
             shortest=Math.min(shortest,(step-last)/fps);

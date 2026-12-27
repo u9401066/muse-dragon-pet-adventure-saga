@@ -10,14 +10,18 @@ import { basename, relative, resolve } from 'node:path';
 import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { packsOf } from './list-content.ts';
 import { artPacks } from './art-packs.ts';
+import { bootBody } from './boot.ts';
+import { weigh, WEIGHT_FILE } from './weight.ts';
 import { arrivalImages } from '../assets/runtime/arrival.ts';
 import { GAME } from '../src/ui/game.ts';
+import { version } from '../package.json';
 
 process.chdir(resolve(import.meta.dir, '..')); // 從任何目錄執行都找得到字型與圖片
-const sha = Bun.spawnSync(['git', 'rev-parse', '--short=7', 'HEAD']).stdout.toString().trim(), dirty = Bun.spawnSync(['git', 'status', '--porcelain', '-uno']).stdout.length > 0;
+const git = (...args: string[]) => Bun.spawnSync(['git', ...args]).stdout.toString().trim();
+const sha = git('rev-parse', '--short=7', 'HEAD'), dirty = git('status', '--porcelain', '-uno').length > 0;
 const now = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Taipei', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date()).replace(',', '');
 /** 建置代號會顯示在遊戲裡（src/ui/version.ts）。有還沒提交的改動時加上「＋」 */
-const define = { 'process.env.NODE_ENV': '"production"', __BUILD__: JSON.stringify(`${now}・${sha}${dirty ? '＋' : ''}`) };
+const build = `${now}・${sha}${dirty ? '＋' : ''}`, define = { 'process.env.NODE_ENV': '"production"', __BUILD__: JSON.stringify(build) };
 const HEAD = `<!doctype html>
 <html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${GAME.name}：${GAME.tagline}（試玩版）</title><meta name="claude:search" content="直拿手機試玩：在古地圖上旅行，走進石磨鎮、三燈港、無聲穀窖與雷痕崖，閱讀羊皮信、解開託付、限時喚名戰、照顧幼龍">`;
@@ -38,32 +42,46 @@ async function single() {
   writeFileSync('dist/demo.html', `${HEAD}<style>${css}</style></head>\n<body><div id="root"></div><script type="module">${js}</script></body></html>\n`);
   return `dist/demo.html ${mb(js.length)}（單一檔案）`;
 }
+/** 內容指紋 */
+const mark = (data: string | Uint8Array) => Bun.hash(data).toString(36).slice(0, 7);
 /** 網站版的圖留在原來的資料夾結構裡，網址帶內容指紋，換圖以後瀏覽器會重抓 */
-const webUrl = (f: string) => `img/${relative('assets', f)}?v=${Bun.hash(readFileSync(f)).toString(36).slice(0, 7)}`;
+const webUrl = (f: string) => `img/${relative('assets', f)}?v=${mark(readFileSync(f))}`;
 async function split(web = false) {
   const dir = web ? 'dist/web' : 'dist/game';
   rmSync(dir, { recursive: true, force: true });
   const art = artPacks(), home = new Map(Object.entries(art).flatMap(([name, files]) => files.map((f) => [f, name] as const)));
-  const out = ok(await Bun.build({
-    plugins: [{ name: '圖包', setup(b) { b.onLoad({ filter: /\.(webp|mp3)$/ }, ({ path }) => { const name = home.get(path); return name ? { loader: 'js', contents: `export default ${JSON.stringify(web ? webUrl(path) : `pack:${name}/${basename(path)}`)}` } : undefined; }); } }],
-    entrypoints: ['src/ui/main-packs.ts'], target: 'browser', minify: true, define: { ...define, __AHEAD__: String(web) }, outdir: dir, publicPath: '',
-    loader: { '.woff2': 'file', '.ttf': 'file', '.webp': 'file', '.mp3': 'file' }, splitting: true, naming: { entry: 'game-[hash].[ext]', chunk: 'part-[hash].[ext]', asset: 'img/[name]-[hash].[ext]' },
-  }));
-  const name = (ext: string) => out.outputs.find((o) => o.path.endsWith(ext) && o.kind !== 'chunk')!.path.split('/').at(-1)!;
-  mkdirSync(`${dir}/packs`); licences(dir);
-  const packs = Object.entries(packsOf()).map(([id, p]) => { const s = JSON.stringify(p); writeFileSync(`${dir}/packs/${id}.json`, s); return `${id} ${(Buffer.byteLength(s) / 1024).toFixed(0)} KB`; });
+  const packs: Record<string, string> = Object.fromEntries(Object.entries(packsOf()).map(([id, p]) => [id, JSON.stringify(p)]));
   if (web) {
-    for (const f of home.keys()) cpSync(f, `${dir}/img/${relative('assets', f)}`);
     // 只送出需要預備的幾張圖，對話仍可依劇本直接取得其他圖片。
     const ahead: Record<string, string[]> = {};
     for (const kind of ['face', 'scene']) for (const [name, files] of Object.entries(art)) { const zone = new RegExp(`^${kind}-(.+)-\\d+$`).exec(name)?.[1]; if (zone && zone !== 'common') (ahead[zone] ??= []).push(...files.map(webUrl)); }
     for (const zone of Object.keys(ahead)) ahead[zone] = arrivalImages(ahead[zone]!);
-    writeFileSync(`${dir}/packs/ahead.json`, JSON.stringify(ahead));
+    packs.ahead = JSON.stringify(ahead);
+  }
+  /** 檔名帶內容指紋：內容一改就是另一個檔，開著舊頁面的人不會拿到新內容 */
+  const named = Object.fromEntries(Object.entries(packs).map(([id, s]) => [id, `${id}-${mark(s)}`]));
+  const out = ok(await Bun.build({
+    metafile: true,
+    plugins: [{ name: '圖包', setup(b) { b.onLoad({ filter: /\.(webp|mp3)$/ }, ({ path }) => { const name = home.get(path); return name ? { loader: 'js', contents: `export default ${JSON.stringify(web ? webUrl(path) : `pack:${name}/${basename(path)}`)}` } : undefined; }); } }],
+    entrypoints: ['src/ui/main-packs.ts'], target: 'browser', minify: true, define: { ...define, __AHEAD__: String(web), __PACKS__: JSON.stringify(named) }, outdir: dir, publicPath: '',
+    loader: { '.woff2': 'file', '.ttf': 'file', '.webp': 'file', '.mp3': 'file' }, splitting: true, naming: { entry: 'game-[hash].[ext]', chunk: 'part-[hash].[ext]', asset: 'img/[name]-[hash].[ext]' },
+  }));
+  const name = (ext: string) => out.outputs.find((o) => o.path.endsWith(ext) && o.kind !== 'chunk')!.path.split('/').at(-1)!;
+  mkdirSync(`${dir}/packs`); licences(dir);
+  for (const [id, s] of Object.entries(packs)) writeFileSync(`${dir}/packs/${named[id]!}.json`, s);
+  if (web) {
+    for (const f of home.keys()) cpSync(f, `${dir}/img/${relative('assets', f)}`);
     writeFileSync(`${dir}/.nojekyll`, '');
+    // version.json：開著的頁面看它就知道有沒有換版（src/ui/edition.ts）。release.json：這一版自己的程式與內容，下一次出版時多留一版（publish-web.sh）
+    writeFileSync(`${dir}/version.json`, JSON.stringify({ version, build }));
+    const own = [...new Bun.Glob('{game,part}-*.{js,css}').scanSync(dir), ...Object.values(named).map((n) => `packs/${n}.json`)].sort();
+    writeFileSync(`${dir}/release.json`, `${JSON.stringify({ version, commit: git('rev-parse', 'HEAD'), dirty, files: own }, null, 1)}\n`);
   } else for (const [name, files] of Object.entries(art)) writeFileSync(`${dir}/packs/${name}.json`, JSON.stringify(Object.fromEntries(files.map((f) => [basename(f), readFileSync(f).toString('base64')]))));
-  writeFileSync(`${dir}/index.html`, `${HEAD}<link rel="stylesheet" href="${name('.css')}"></head>\n<body><div id="root"><p style="font:18px serif;text-align:center;padding-top:40vh;color:#ecdcb4">翻開書頁……</p></div><script type="module" src="${name('.js')}"></script></body></html>\n`);
+  writeFileSync(`${dir}/index.html`, `${HEAD}</head>\n<body style="margin:0;background:#2a1d12">${bootBody({ css: name('.css'), js: name('.js'), stamp: `版本 ${version}（${build}）` })}</body></html>\n`);
+  const weight = weigh(dir, name('.js'), name('.css'), out.metafile);
+  if (web) writeFileSync(WEIGHT_FILE, JSON.stringify(weight, null, 1));
   const heavy = (parts: boolean) => out.outputs.filter((o) => /\.(js|css|woff2)$/.test(o.path) && (o.kind === 'chunk') === parts).reduce((n, o) => n + o.size, 0);
-  return `${dir}/ 程式與字型 ${mb(heavy(false))}，翻開存檔時再載 ${mb(heavy(true))}，另有圖片 ${out.outputs.filter((o) => o.path.endsWith('.webp')).length} 張、圖包與聲音包 ${Object.keys(art).length} 個\n  ${packs.join('、')}`;
+  return `${dir}/ 程式與字型 ${mb(heavy(false))}，翻開存檔時再載 ${mb(heavy(true))}，另有圖片 ${out.outputs.filter((o) => o.path.endsWith('.webp')).length} 張、圖包與聲音包 ${Object.keys(art).length} 個\n  ${Object.entries(packs).map(([id, s]) => `${id} ${(Buffer.byteLength(s) / 1024).toFixed(0)} KB`).join('、')}\n  ${weight.lines.join('\n  ')}`;
 }
 /** 用到的程式與字型，授權全文要跟著一起散布 */
 function licences(dir: string) {

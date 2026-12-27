@@ -33,7 +33,8 @@ const walk = (nodes: Record<string, StoryNode>, from: string): Set<string> => {
 };
 
 /** 前置任務整條鏈，加上自己：目標可能是前面的任務擺上去的人 */
-const chain = (q: Quest): Quest[] => [...new Set([...(q.needs ?? []).flatMap((f) => quests.filter((x) => f.split(':')[1] === x.questId).flatMap(chain)), q])];
+const chains = new Map<Quest, Quest[]>(), named = new Map(quests.map((q) => [q.questId, quests.filter((x) => x.questId === q.questId)] as const));
+const chain = (q: Quest): Quest[] => { let all = chains.get(q); if (!all) chains.set(q, (all = [...new Set([...(q.needs ?? []).flatMap((f) => (named.get(f.split(':')[1] ?? '') ?? []).flatMap(chain)), q])])); return all; };
 const played = (q: Quest) => { const p = defaultSave().progress; for (const x of chain(q)) for (const f of x.needs ?? []) { const [, id, end] = f.split(':'); if (f.startsWith('done:')) p.story[id!] = { beat: 9, at: null, ending: end ?? 'x', turns: [] }; else p.flags.push(f); } return p; };
 
 describe('smoke：劇本', () => {
@@ -210,6 +211,24 @@ test('同一個地方最多四條支線、一人一件事；出現過的不會�
     finish(q.questId); look(q.questId);
   }
   expect(side.map((q) => q.questId).filter((id) => !seen.has(id))).toEqual([]);
+});
+
+test('走到新的地方才下載那裡的任務：先算過一次委託，再加進同一個陣列，新的支線照樣看得到', () => {
+  // 主線都走完的人：每個地方都有等人接的支線。最後一個地方當成還沒下載
+  const p = defaultSave().progress;
+  for (const q of quests) if (q.thread === 'main') p.story[q.questId] = { beat: 9, at: null, ending: 'done', turns: [] };
+  for (const z of zones) p.story[z.story] = { beat: 9, at: null, ending: 'done', turns: [] };
+  const late = onOffer(quests, p).filter((q) => q.thread !== 'main').at(-1)!, had = quests.filter((q) => q.zone !== late.zone);
+  expect(onOffer(had, p).filter((q) => q.zone === late.zone)).toEqual([]);
+  had.push(...quests.filter((q) => q.zone === late.zone));
+  expect(onOffer(had, p).filter((q) => q.zone === late.zone).length).toBeGreaterThan(0);
+});
+test('edge：走到第二個地方，劇本才一包一包加進來，新來的委託照樣輪得到', () => {
+  const p = defaultSave().progress, side = quests.filter((q) => q.thread !== 'main'), first = side.find((q) => q.needs?.length)!, pack = [first];
+  for (const f of side.flatMap((q) => q.needs ?? [])) { const [, id, end] = f.split(':'); if (f.startsWith('done:') && !side.some((q) => q.questId === id)) p.story[id!] = { beat: 9, at: null, ending: end ?? 'x', turns: [] }; }
+  onOffer(pack, p);
+  pack.push(...quests.filter((q) => q !== first)); // 遊戲就是這樣加的：同一個陣列，後面多幾件
+  expect(onOffer(pack, p).map((q) => q.questId)).toEqual(onOffer([...pack], p).map((q) => q.questId));
 });
 
 describe('smoke：任務指引', () => {

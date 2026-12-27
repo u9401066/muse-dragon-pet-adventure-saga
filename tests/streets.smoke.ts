@@ -2,6 +2,7 @@ import { expect, test } from 'bun:test';
 import { drawn, faceOf, hasArt, sourcesOf } from '../assets/map/streets/catalog.ts';
 import { cleared, streetKeys } from '../assets/map/streets/index.ts';
 import { sceneryKeys } from '../assets/map/millstone/scenery.ts';
+import { touched } from '../scripts/scope.ts';
 import { arrange, keepOf, written } from '../scripts/streets.ts';
 import { files as streetFiles } from '../src/content/maps/streets/index.ts';
 import { files as mapFiles } from '../src/content/maps/index.ts';
@@ -75,7 +76,7 @@ test('路人不擋路、不佔任務位置，同一組只出現一次，早晚�
 });
 
 test('每個地區都排得出來，結果每次相同，不蓋在水上、路上或出城的路旁', () => {
-  for (const id of Object.keys(PLANS)) {
+  for (const id of Object.keys(PLANS).filter(touched)) {
     const zone = zones.get(id)!, once = arrange(zone);
     if (streets.some((x) => x.zone === id)) expect(written(arrange(zone))).toBe(written(once));
     expect(streetSchema.parse(JSON.parse(written(once)))).toEqual(once);

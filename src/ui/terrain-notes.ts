@@ -27,7 +27,7 @@ const views:Record<string,string> = {
   衡塔:'沿東南方的運糧路，量量北倉鎮比塔低多少。',
   書塔:'沿東北方的路找河谷，哪一段坡最陡？',
   風鈴哨塔:'從西南方上高原，先經過哪個山口？',
-  星塔:'往南找鞍部。跟塔下的高地差幾條等高線？',
+  星塔:'星塔在高原北緣的山頭。往南找鞍部，再往西南找更高的山。',
   路塔:'往西北沿路量一量，舊河原哪裡最低？',
   潮塔:'從西北方接近海島，先看到塔還是岸邊的船？',
 };
@@ -40,7 +40,7 @@ export function mapHint([x,y]:readonly [number,number]) {
   const town=terraces.find(t=>near(t.at,6));
   if(town)return views[town.name]!;
   if(near(beacon,4))return '七層石塔在島上，船停在南邊。兩地相差多高？';
-  if(near(crater.center,47)) return '環形谷的等高線在南邊留了一個缺口。';
+  if(near(crater.center,47)) return '這座古老的隕石坑寬約 15 公里。谷底的水從哪個缺口流出去？';
   if(y>956 && y<=1070 && Math.abs(x-525)<28) return '這是南嶺東段。找一找山脊在哪裡轉向北方。';
   if(near(saddle,18)) return '這是埡口。沿山稜往兩旁量，哪邊更高？';
   if(near(southBasin,34)) return '這裡是盆地。往西北找找看，水能流到哪裡？';

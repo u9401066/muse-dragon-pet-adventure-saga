@@ -22,7 +22,7 @@
 .clock { position: relative; flex: 1; height: 26px; border: 1.5px solid var(--ink); border-radius: 4px; background: #fffaea; overflow: hidden; } .clock i { position: absolute; inset: 0 auto 0 0; background: #dcb765; } .clock em { position: relative; display: block; text-align: center; font: 700 14px/23px var(--sans); font-variant-numeric: tabular-nums; } .clock.late { border-color: var(--red); } .status > .soft { flex: 1; }
 .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; } .skills.next { grid-template-columns: repeat(3, 1fr) 1.35fr; } .skills .go { padding: 4px; }
 .skill { min-height: 50px; padding: 3px; border: var(--line); border-radius: 6px; background: #f3d98a; font-weight: 700; line-height: 1.25; } .skill small { display: block; font-size: 13px; } .skill.breath:enabled { background: #eda65a; } .skill.combo:enabled { background: var(--red); color: #fff6e0; } .skill:disabled { background: transparent; border: 1.5px dashed #3a281788; color: var(--soft); font-weight: 400; }
-.desk .scroll > * + * { margin-top: 10px; } .prompt { font-size: 19px; line-height: 1.65; white-space: pre-line; } .figure { display: block; max-width: 100%; max-height: 190px; margin-inline: auto; background: #fff; }
+.desk .scroll > * + * { margin-top: 10px; } .desk .scroll > :empty { margin-top: 0; } .prompt { font-size: 19px; line-height: 1.65; white-space: pre-line; } .figure { display: block; max-width: 100%; max-height: 190px; margin-inline: auto; background: #fff; }
 .kit { display: flex; gap: 8px; } .kit button { min-height: 40px; padding: 2px 12px; border: 1.5px solid var(--ink); border-radius: 6px; background: var(--deep); font-size: 15px; font-weight: 700; } .kit small { margin-left: 6px; font-weight: 400; }
 
 /* 換裝在開戰之前，不占用讀題時間。 */
@@ -217,3 +217,9 @@
   .battle .foe-head .bar { grid-area: 1 / 2; }
   .battle .foe-head .warn { grid-area: 1 / 1; padding-inline: 5px; line-height: 1.35; }
 }
+/* 全書第一場的三句提示：放在對手腳下的空地，不接手指，離題目、預告、幼龍和年級小字都遠（FirstTips.tsx） */
+.first-tip { position: absolute; z-index: 4; inset: 0 0 auto; height: 45%; display: flex; align-items: flex-end; justify-content: flex-end; padding: 0 8px 26px; pointer-events: none; }
+.phone:has(> .battle[data-fit="2"]) > .first-tip { height: 35%; }
+.first-tip p { display: flex; align-items: center; gap: 6px; max-width: 216px; margin: 0; padding: 4px 8px 4px 5px; border-radius: 8px; color: #fff6dc; background: #2a1505d9; font: 15px/1.4 var(--kai); animation: tip-in .5s ease-out both; }
+.first-tip .face { flex: none; width: 32px; height: 32px; font-size: 16px; }
+.phone:has(.ask-quit, .name-grid, .after) > .first-tip { visibility: hidden; }

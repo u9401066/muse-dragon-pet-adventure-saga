@@ -1,4 +1,5 @@
-/** 離線製圖。在王國座標取樣，底色與等高線使用同一個高度場。 */
+/// <reference lib="es2023.array" />
+/** 離線由 Bun 製圖（色階查找用 findLastIndex）。底色與等高線使用同一個高度場。 */
 import { contours, heights } from '../../../src/engine/landform/index.ts';
 import { realm } from '../../../src/ui/realm.ts';
 import { kingdom } from '../../../src/ui/content.ts';
@@ -10,10 +11,12 @@ export function topography() {
   const pixels=new Uint8Array(w*h*3);
   // 西北方斜照，坡向只改明暗，不移動等高線或道路。
   const row=new Float32Array(w);
+  let highest=0;
   for(let y=0;y<h;y++) {
     let left=0;
     for(let x=0;x<w;x++) {
       const z=field.elevation(x+.5,y+.5);
+      highest=Math.max(highest,z);
       const shade=Math.min(26,Math.max(-36,(z-left+z-row[x]!)*.32));
       row[x]=left=z;
       const k=Math.max(1,stops.findLastIndex(n=>z>=n)+1);
@@ -24,7 +27,7 @@ export function topography() {
   }
   const png=Bun.spawnSync(['magick','-size',w+'x'+h,'-depth','8','rgb:-','png:-'],{stdin:pixels});
   if(png.exitCode)throw Error(png.stderr.toString());
-  const levels=[50,100,150,...Array.from({length:19},(_,i)=>(i+1)*200)];
+  const levels=[50,100,150,...Array.from({length:Math.ceil(highest/200)},(_,i)=>(i+1)*200)];
   const paths=contours(field,w,h,2,levels);
   let marks='';
   const labels:[number,number][]=[];
