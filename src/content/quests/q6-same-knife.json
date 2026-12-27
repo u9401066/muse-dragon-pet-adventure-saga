@@ -1,0 +1,509 @@
+{
+  "questId": "q6-same-knife",
+  "title": "葛蘭每天來磨同一把刀",
+  "curriculum": [
+    "社 Ac-III-4",
+    "國 Ac-III-3",
+    "綜 Cb-III-3"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "scale-tower",
+  "giver": "磨刀的蓓塔",
+  "note": "有一位先生，每天拿同一把刀來磨。刀根本不鈍。磨刀的蓓塔說，再磨下去就要變成一根針了。",
+  "needs": [
+    "done:m6-one-list"
+  ],
+  "cast": {
+    "beta": "磨刀的蓓塔",
+    "joanna": "喬安",
+    "glenn": "葛蘭",
+    "queue-boy": "有三個弟弟的男孩"
+  },
+  "beats": [
+    {
+      "object": "beta",
+      "at": "a01",
+      "until": "b01",
+      "objective": "九月二十日，廣場邊來了一個磨刀攤。磨刀的女人在招手，好像有事要問你"
+    },
+    {
+      "object": "account-desk",
+      "at": "b01",
+      "until": "c01",
+      "objective": "去帳房問喬安，葛蘭那把刀是切什麼的"
+    },
+    {
+      "object": "beta",
+      "at": "c01",
+      "objective": "帶著抄好的紙，回磨刀攤找蓓塔"
+    }
+  ],
+  "adds": [
+    {
+      "id": "beta",
+      "kind": "npc",
+      "sprite": "woman",
+      "name": "磨刀的蓓塔",
+      "at": [
+        21,
+        18
+      ],
+      "talk": [
+        "剪刀放左邊，菜刀放右邊。拿來切過鐵絲的，自己站到後面去反省。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "beta",
+      "ending": "knife-tell",
+      "talk": [
+        "他後來又來了一次，沒有帶刀。他說，他是來敲門的。我說我這裡哪有門，他就敲了敲我的水桶。",
+        "慢一點，再慢一點。你踩那麼快，是要飛去哪裡？……好，今天的字認完了沒有？"
+      ]
+    },
+    {
+      "object": "beta",
+      "ending": "knife-walk",
+      "talk": [
+        "大人踩得有比昨天好一點點。真的只有一點點。",
+        "慢一點，再慢一點。你踩那麼快，是要飛去哪裡？……好，今天的字認完了沒有？"
+      ]
+    },
+    {
+      "object": "road-anvil",
+      "talk": [
+        "路砧旁邊多了一張矮凳子，凳腳鋸得剛好讓小孩踩得到地。凳子底下用刀尖刻著：「先認十個字，再踩一百下。」"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "六年變成九年",
+    "kind": "life",
+    "text": "臺灣從民國五十七年，也就是一九六八年開始，國民教育從六年變成九年，國中跟著國小一起念。在那以前，國小畢業想再往上念，要先通過考試，也有不少孩子留在家裡幫忙做生意、下田，或照顧弟弟妹妹。現在的法律寫得很清楚，六歲到十五歲的國民，都應該受國民教育。你可以問問阿公阿嬤，他們小學畢業那年夏天在做什麼，有沒有一樣本事，是學校沒有教、在家裡學會的。聽到不懂的地方，就請他們做一次給你看，危險的工具要大人自己拿。",
+    "sketch": [
+      "民國57年",
+      "國小六年",
+      "國中三年"
+    ],
+    "sources": [
+      "https://zh.wikisource.org/wiki/%E4%B9%9D%E5%B9%B4%E5%9C%8B%E6%B0%91%E6%95%99%E8%82%B2%E5%AF%A6%E6%96%BD%E6%A2%9D%E4%BE%8B",
+      "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=h0070001"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "九月二十日，糧車旁邊擺出一塊腳踩的磨刀石，生意好得不得了。菜刀、剪刀、鐮刀在地上排成一條龍，刀的主人排成另外一條。磨刀的是一個二十幾歲的女人，袖子捲得高高的，一邊踩，一邊罵，罵得每個人都很高興。",
+      "en": "It is September twentieth, and someone has set up a grindstone near the carts. Knives and scissors lie on the ground in one long line, and their owners stand in another. A young woman turns the stone with her foot. She shouts at everyone, and they all seem to enjoy it.",
+      "listen": "scissors",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "beta",
+      "text": "這把是怎麼回事？切石頭嗎？……切南瓜？你家的南瓜是石頭做的嗎？站過去一點，水會噴到你。",
+      "en": "What happened to this one? Did you cut stones with it? A pumpkin? Is your pumpkin made of stone? Now stand back, or you'll get wet.",
+      "listen": "stone",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "地上用炭筆畫了一條線，離磨刀石兩大步，寫著「頭髮、袖子、小孩、龍，都不要過來」。小龍把腳尖對齊那條線，一點也沒有超過，只有脖子伸得很長。女人叫蓓塔，楊樹鎮來的，今年二十六歲。她看見你手上的墨水，眼睛亮了一下。",
+      "en": "There is a line on the ground, two big steps from the stone. \"Hair, sleeves, children, and dragons, stay back,\" it says. The dragon puts his toes right on the line and stretches his neck. The woman's name is Beta. When she sees the ink on your hands, her eyes light up.",
+      "listen": "stretches",
+      "next": "a03x"
+    },
+    "a03x": {
+      "type": "narration",
+      "text": "排隊的人都說她罵得有道理。有一位大叔拿剪刀來，她問他剪過什麼，他說布。她把剪刀舉起來聞了一下，說，這是魚。大叔的耳朵紅了，低頭承認是魚，還是很鹹的那一種。後面的人自己把自己的刀看了一遍，有兩個悄悄走掉了。",
+      "en": "Everyone says that she is right to shout. One man tells her that his scissors have only cut cloth. She smells them. \"Fish,\" she says. His ears turn red. Yes, it was fish. The people behind him look at their own knives, and two of them quietly walk away.",
+      "listen": "quietly",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "beta",
+      "text": "你就是在長桌寫名字的那個？你應該認識很多人。那我問你，你們衡塔，有沒有一位先生，腦子不太好？",
+      "en": "Are you the one who wrote down all the names? Then you must know everyone. Tell me, is there a man here who is a little bit strange?",
+      "listen": "strange",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "她從水桶後面拿出一塊木板，上面一筆一筆記著誰磨了什麼。她的手指往下滑，停在同一行字，下一天又是同一行，再下一天還是。她說，這位先生每天太陽下山以前來，拿的是同一把小刀，一點也不鈍。她跟他說了，他還是付錢。",
+      "en": "She takes out a board with a list of every knife she has worked on. She puts her finger on one line, and then on the same line the next day, and the next. \"He comes every evening with the same little knife,\" she says. \"It doesn't need anything! I tell him so, but he pays me anyway.\"",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "beta",
+      "text": "磨完了他也不走，就站在線後面，看我的腳。……不是壞人那種看法。他在數我踩幾下。",
+      "en": "And then he doesn't leave. He stands behind the line and watches my foot. Not in a bad way. I think he's counting.",
+      "listen": "counting",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "高高的，很瘦，右手藏在左邊袖子裡，講話像在念帳本？",
+      "en": "Is he tall and thin, with one hand up his sleeve? Does he talk as if he were reading from a book?",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "蓓塔停下來，磨刀石還在自己轉。她說對，就是他，你們認識喔？你跟希爾薇互相看了一眼。蓓塔不知道那是誰，長桌那幾天她忙著磨刀，名字是請隔壁車的人代報的。她只知道那個人說話很客氣，每次都說「麻煩妳了」。",
+      "en": "Beta stops, but the stone goes on turning by itself. \"That's him! You know him?\" You and Sylvie look at each other. Beta has no idea who he is. She only knows that he is very polite. \"Sorry to trouble you,\" he says every time.",
+      "listen": "polite",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "beta",
+      "text": "你幫我去問一下。他要是喜歡看人家磨刀，坐著看就好，不用花錢。再磨下去，那把刀就要變成一根針了。",
+      "en": "Please go and ask him about it. If he likes to watch, he can sit down and watch for free. If I work on that knife much longer, it'll turn into a needle.",
+      "listen": "needle",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "葛蘭去塔底數麥子了，帳房裡只有喬安在擦桌子。你問她葛蘭那把刀是切什麼的。她把抹布放下，想了好一會兒，拉開抽屜。抽屜裡有一枝禿掉的筆、一小截蠟燭、一個空的刀套。她說，那一把叫裁紙刀，可是大人已經三年沒有裁過紙了，都是她裁的。",
+      "en": "Glenn is counting grain downstairs, so you ask Joanna about the knife. She opens a drawer and shows you its empty case. \"It's for cutting paper,\" she says. \"But he hasn't cut any paper for three years. I do that.\"",
+      "listen": "drawer",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "joanna",
+      "text": "難怪。我前天去切繩子，一碰就斷了，差一點切到自己。我還想，這把刀吃了什麼。",
+      "en": "No wonder. I used it to cut some string the other day. I hardly touched it! I wondered what he'd been feeding it.",
+      "listen": "string",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "桌上攤著一張舊紙，邊邊都毛了。你認得，那天半夜你從頭看到尾。喬安說，大人這幾天常常把它拿出來，手指停在同一個地方，停很久，又收回去。她看看門口，把紙往你這邊推了一點，自己轉過去擦已經很乾淨的窗戶。",
+      "en": "An old paper is lying on the desk. You know it. You saw it that night, from the first line to the last. \"He takes it out every day,\" says Joanna, \"and he always puts his finger on the same place.\" She moves it a little closer to you. Then she turns around and cleans a very clean window.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "磨刀的木板和那張舊紙",
+      "text": "【蓓塔的木板】\n\n九月十六日。賣蘋果的，小刀一把，黏黏的，罵了他，他說 “Sorry.” 煮湯棚，菜刀三把。高高的先生，小刀一把，不鈍。他問我是不是楊樹鎮來的，我說是。他就沒有再問了。\n九月十七日。剪刀五把，有一把切過鐵絲，罵了兩次。高高的先生，小刀，不鈍。我說不用磨，他說麻煩妳了。他站在線後面，嘴巴在動，好像在念什麼，我停下來，他也停。我問他念什麼，他說沒有。\n九月十八日。風很大，沒有生意，水盆吹翻兩次。高高的先生，小刀，不鈍。別人都躲到車子後面去了，他還是來。他問我，家裡幾個人，我說六個，現在四個，兩個妹妹嫁人了。他說「都好嗎」，我說都很好，很會吃。他站了一下，說，那就好。\n九月十九日。鐮刀兩把。有一個小男孩站在線後面看我踩，看了一早上，問他要磨什麼，他說沒有。傍晚，高高的先生，小刀，不鈍。他多給了一個銅板，我追出去還他。他走得好快，像做錯事。\n\n【你從那張舊紙上抄下來的】\n\n楊樹鎮，第三十一戶。磨刀，沒有田。六口人。\n四一四年一整年，換回來的麥子，全家吃完，還多出二十八瓢。\n領糧，四十八袋。一袋少一勺，是四十八勺，四勺一瓢，就是十二瓢。\n一袋少兩勺，是二十四瓢。\n\n（旁邊，記帳的人順手寫的小字：大女兒今年會踩磨刀石了，明年可多磨一些。）\n（再旁邊，另外一種筆跡，字很小：二十八減二十四，剩四瓢。六個人。不行。）\n（「兩勺」那一行畫掉了，畫得很重。）",
+      "questions": [
+        {
+          "id": "q6-same-knife-p01-1",
+          "level": "infer",
+          "prompt": "把兩張紙放在一起，葛蘭為什麼每天來看蓓塔踩磨刀石？",
+          "choices": [
+            "他想學會磨刀，以後就不用付錢了",
+            "他懷疑蓓塔多收了別人的銅板",
+            "他覺得裁紙刀還是太鈍，切不了繩子",
+            "他猜她就是紙上那一家的大女兒，想知道後來過得怎麼樣"
+          ],
+          "answer": 3,
+          "explanation": "紙上寫楊樹鎮、磨刀、六口人、大女兒會踩磨刀石。葛蘭問的正是這幾樣：哪一鎮來的、家裡幾個人、都好嗎。他問到了，還是不敢說自己是誰。"
+        },
+        {
+          "id": "q6-same-knife-p01-2",
+          "level": "infer",
+          "prompt": "如果一袋少兩勺，那一家會剩下幾瓢？葛蘭後來怎麼決定？",
+          "choices": [
+            "剩十六瓢，所以他決定收兩勺",
+            "剩四瓢，所以他把兩勺改成一勺",
+            "剩十二瓢，所以他請人送麥子去",
+            "剩二十八瓢，所以他一勺也不收"
+          ],
+          "answer": 1,
+          "explanation": "四十八袋少兩勺，是九十六勺，也就是二十四瓢，二十八減二十四剩四瓢。他寫「六個人。不行」，把兩勺畫掉，改收一勺，會剩十六瓢。"
+        },
+        {
+          "id": "q6-same-knife-p01-3",
+          "level": "evaluate",
+          "prompt": "只看這張舊紙，還不能知道哪一件事？",
+          "choices": [
+            "那一家有幾口人，靠什麼過日子",
+            "一袋少一勺，那一家一年少幾瓢",
+            "那年冬天，那一家到底過得怎麼樣",
+            "記帳的人覺得明年可以多磨一些刀"
+          ],
+          "answer": 2,
+          "explanation": "紙上有人口、有麥子、有算式，都是冬天以前寫的。冬天真的來了以後發生什麼事，要問那一家的人才知道。"
+        }
+      ],
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "四瓢，六個人，撐不了兩天。就算改成一勺，也只剩十六瓢。你把紙抄好，摺起來，心裡沉沉的。那一年蓓塔十二歲，跟你現在一樣大。你下樓的時候一直在想，要怎麼開口，才不會讓她太難過。小龍說，先帶兩塊蘿蔔餅去。",
+      "en": "Four ladles for six people! Even sixteen would not last a week. That year, Beta was twelve, the same age as you. All the way down the stairs, you try to think of a kind way to talk to her about it. \"Take her two radish cakes,\" says the dragon.",
+      "listen": "kind",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "蓓塔把餅一口吃掉半塊，說太鹹，又吃掉另外半塊。你先說今天天氣很好。你又說，小時候都很不容易。你再說，有些事情過去了，可是還是可以講出來，講出來會比較舒服。她嚼得越來越慢，看著你，又看看你後面的希爾薇。",
+      "en": "Beta eats half a cake in one bite. You tell her that the weather is nice. Then you say that being a child can be hard. Then you say that it sometimes helps to talk about sad things. She chews more and more slowly and stares at you.",
+      "listen": "chews",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "beta",
+      "text": "你是不是要跟我借錢？",
+      "en": "Are you trying to borrow money from me?",
+      "listen": "borrow",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "你趕快把紙拿出來。她不太會看，你就念給她聽，第三十一戶，六口人，多出二十八瓢，大女兒今年會踩磨刀石了。你念得很小聲，念完，準備好要說的話都在嘴邊了。蓓塔瞪大了眼睛，拍了一下自己的大腿，拍得好響。",
+      "en": "So you take out the paper and read it to her. House thirty-one, six people, twenty-eight ladles left over. \"The eldest daughter can turn the grindstone this year.\" You have your kind words ready. But Beta opens her eyes wide and slaps her knee.",
+      "listen": "ready",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "beta",
+      "text": "那是我啊！誰寫的？連我會踩磨刀石都寫進去！我那時候一天到晚跟人家講，講到全鎮的人都躲我！",
+      "en": "That's me! Who wrote this? They even wrote that I could turn the stone! I told everybody about it that year. People used to run when they saw me coming!",
+      "listen": "everybody",
+      "next": "c04x"
+    },
+    "c04x": {
+      "type": "narration",
+      "text": "她站起來，把手圍在嘴邊，朝旁邊那輛車喊，說有人把她寫進帳本裡了，十二歲就寫進去了。車上的人喊回來，寫妳什麼，寫妳很吵嗎？她大笑，笑完坐下來，請你把那一句再念一次。這一次她沒有出聲，跟著你的嘴巴，一個字一個字地念。",
+      "en": "She calls out to the people on the next cart. \"Somebody wrote about me in a book when I was twelve!\" \"What did they write?\" they shout back. \"That you're loud?\" She laughs, and then she asks you to read that line again. This time she moves her lips along with yours.",
+      "listen": "lips",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "你說，那年冬天，你們家一定很辛苦。她說辛苦啊，怎麼不辛苦。可是她說著說著，眼睛卻彎起來。她把腳從踏板上放下來，拿一塊布把刀蓋好，拍拍旁邊的木箱，叫你坐。她說你們那張紙，前面都對，後面那一段沒有人來問，所以沒有寫到。",
+      "en": "\"That must have been a very hard winter,\" you say. \"It was,\" she says, but her eyes are smiling. She covers the knives with a cloth and tells you to sit down. \"Your paper is right as far as it goes,\" she says. \"But nobody came to ask us about the rest.\"",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "那張紙上沒有的",
+      "text": "（蓓塔說，你寫。她叫你寫快一點，她等一下還有六把刀。）\n\n那年冬天，到了十二月，缸底就看得見了。我爸爸把磨刀石搬上車，跟我媽媽說，我們兩個去隔壁鎮，少兩張嘴吃飯，家裡就夠了。\n\n我好高興。我從來沒有去過隔壁鎮。\n\n我們去磨犁頭。冬天的犁頭都掛在牆上，大家都等到春天才磨，擠成一團。我爸爸說，現在磨便宜一點，春天就不用排隊。所以整個鎮都來了。我踩石頭，他拿犁頭，一個月，我踩到夢裡腳還在動。\n\n他們拿麥子付錢，這家兩瓢，那家三瓢。最後算起來是三十六瓢。還有一戶沒有麥子，抱一隻雞給我們。雞坐在我的腿上回家，一路都在下蛋。其實只有下一顆，我爸爸拿帽子接住的。\n\n過年的時候，我們家吃麵餅，我小妹妹吃到打嗝，打到半夜。\n\n所以你說那一年，我想到的是打嗝。\n\n【她停了一下，後來才叫你加上這一段】\n\n不過有一件事，也沒有人寫。\n\n我本來在上學，坐第二排，靠窗。我認字很快，老師說我可以幫忙教小的。那個冬天我請了一個月的假。回來以後，大家都知道我會踩了，春天的刀多得不得了，我爸爸一個人磨不完。\n\n我就說，下個月再去好了。\n\n沒有人叫我不要去。就是一直是下個月。\n\n窗戶旁邊那個位子，看得見一棵樹。後來坐誰，我不知道。",
+      "questions": [
+        {
+          "id": "q6-same-knife-p02-1",
+          "level": "infer",
+          "prompt": "舊紙上的算法，那年冬天剩十六瓢。照蓓塔說的，家裡實際上又多了多少？",
+          "choices": [
+            "多了兩瓢，還有一隻雞",
+            "多了三瓢，還有一顆蛋",
+            "多了三十六瓢，還有一隻雞",
+            "多了二十八瓢，還有六把刀"
+          ],
+          "answer": 2,
+          "explanation": "她和爸爸去隔壁鎮磨了一個月的犁頭，換回三十六瓢麥子和一隻雞。這些都是記帳以後才發生的，紙上不會有。"
+        },
+        {
+          "id": "q6-same-knife-p02-2",
+          "level": "infer",
+          "prompt": "「大女兒今年會踩磨刀石了」這句話，和她說的後半段放在一起，少寫了什麼？",
+          "choices": [
+            "她學會踩以後，就慢慢沒有去上學了",
+            "她踩得太快，常常被爸爸罵",
+            "她其實不會踩，是寫的人弄錯了",
+            "她踩了一個月以後，腳受傷了"
+          ],
+          "answer": 0,
+          "explanation": "記帳的人看見她會做事，覺得明年可以多賺一點。這是真的。可是她說「一直是下個月」，得到一樣，也放掉了一樣，紙上只有前面那一樣。"
+        },
+        {
+          "id": "q6-same-knife-p02-3",
+          "level": "interpret",
+          "prompt": "「沒有人叫我不要去。就是一直是下個月。」蓓塔說這句話的時候，最可能在想什麼？",
+          "choices": [
+            "她很氣爸爸不准她去上學",
+            "她覺得上學很無聊，不去正好",
+            "她在算自己下個月可以磨幾把刀",
+            "她有點捨不得，可是也找不到一個人可以怪"
+          ],
+          "answer": 3,
+          "explanation": "她沒有說誰不對，只說事情一天一天拖過去了。她連以前坐的位子都記得那麼清楚，第二排，靠窗，可見她還放在心上。"
+        }
+      ],
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "你寫完最後一行，手停在那裡。你帶著一肚子安慰的話來，結果她過得好好的地方，你先替她難過了，真的捨不得的地方，你想都沒有想到。蓓塔把腳放回踏板上，沒有踩。她問你，那張紙是誰寫的，連六個人剩四瓢都算到了。",
+      "en": "You stop writing. You came here to comfort her about the wrong thing. And the thing she really lost, you never thought of at all. Beta puts her foot back on the stone, but she does not turn it. \"Who made that paper?\" she asks. \"Who sat there and counted our ladles?\"",
+      "listen": "comfort",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "太陽快要下山了。往塔門那邊看過去，有一個高高瘦瘦的人正走下臺階，一隻手藏在袖子裡。他走到一半停下來，好像忘了什麼，轉身回去，過一會兒又出來。離他走到這裡，大概還有數到六十那麼久。",
+      "en": "The sun is going down. Over by the tower, a tall, thin man is coming down the steps with one hand up his sleeve. He stops, goes back in, and comes out again. You have about one minute before he gets here.",
+      "listen": "steps",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "choice",
+      "prompt": "蓓塔還在等你回答。",
+      "options": [
+        {
+          "text": "告訴她，那年有人為了她家，把兩勺改成一勺。",
+          "next": "d01a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-knife-tell"
+            }
+          ]
+        },
+        {
+          "text": "請她等一下，去陪葛蘭走過來，讓他自己說。",
+          "next": "d01b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-knife-walk"
+            }
+          ]
+        }
+      ]
+    },
+    "d01a": {
+      "type": "narration",
+      "text": "你說，那年有人算過妳家。本來一袋要少兩勺，他算到第三十一戶，剩四瓢，他就把兩勺畫掉，改成一勺，全國都改成一勺。那個人一個晚上沒有睡。蓓塔聽著，臉上的笑收起來了，眼睛跟著你的手指，去看紙上那條畫得很重的線。",
+      "en": "\"Someone worked it out that year,\" you say. \"He was going to take two scoops from every sack. Then he came to your house and saw that you'd have only four ladles left. So he crossed it out and took one, from everybody. He didn't sleep all night.\" Beta looks at the thick black line.",
+      "listen": "crossed",
+      "next": "d02a"
+    },
+    "d02a": {
+      "type": "narration",
+      "text": "她想了很久。她問，他為什麼一定要收那一勺？你說，這個要他自己說，你不能替他說。她點點頭，沒有再問。她說，算我們家的人，怎麼不來問我？那年他要是來敲門，我爸爸一定會跟他說，我們要去隔壁鎮，不用擔心，還會請他喝熱水。",
+      "en": "She is quiet for a long time. \"Why did he need it at all?\" she asks. \"He has to tell you that himself,\" you say. She nods. \"If he'd come and knocked on our door,\" she says, \"my father could have told him about the next town. He'd have given him a hot drink, too.\"",
+      "listen": "knocked",
+      "next": "d03a"
+    },
+    "d03a": {
+      "type": "line",
+      "speaker": "beta",
+      "text": "你幫我帶一句話。謝謝他少收一勺。還有，下次算到誰，先來敲門。",
+      "en": "Take him a message from me. Tell him thank you for the scoop. And next time you count somebody, knock on the door first.",
+      "listen": "message",
+      "next": "d04a"
+    },
+    "d04a": {
+      "type": "narration",
+      "text": "葛蘭走到線旁邊，手裡拿著刀。蓓塔接過去，跟平常一樣磨了三下，擦乾，還給他，沒有收錢。那天晚上，你把她的話念給他聽。他聽完，請你再念一次。第二天早上，帳桌上多了一張小紙條，上面寫著：「先敲門。」就貼在他每天放右手的地方。",
+      "en": "Glenn comes up to the line with his knife. Beta works on it as always and gives it back, but she won't take his money. That night, you read him her message. \"Read it again, please,\" he says. The next morning, there is a small note on his desk. \"Knock first,\" it says.",
+      "listen": "desk",
+      "next": "e01"
+    },
+    "d01b": {
+      "type": "narration",
+      "text": "你跑過去，在半路上跟葛蘭碰到。你跟他說，她就是第三十一戶。他說他知道。你說，她在問，紙是誰寫的。他看著前面那塊磨刀石，把刀換到左手，又換到右手，說，今天太晚了，明天再去。你沒有說話，只是跟他一起站著。他站了一下，往前走了。",
+      "en": "You run and meet Glenn halfway. \"She's from house thirty-one,\" you say. \"I know,\" he answers. \"She's asking who wrote the paper.\" He moves the knife from one hand to the other. \"It's late. Perhaps tomorrow,\" he says. You say nothing. You only stand there next to him. Then he starts to walk.",
+      "listen": "halfway",
+      "next": "d02b"
+    },
+    "d02b": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "妳家那一年……我……二十八。",
+      "en": "That year, your family... I... Twenty-eight.",
+      "listen": "family",
+      "next": "d03b"
+    },
+    "d03b": {
+      "type": "narration",
+      "text": "他就只說出這幾個字，後面的沒有了。蓓塔看著他，看著他那隻一直往袖子裡縮的手。她沒有催他，也沒有幫他接下去。過了一會兒，她把腳從踏板上移開，自己往旁邊坐了半邊，把磨刀石讓出來，下巴往空的地方點了一下。",
+      "en": "That is all he can say. Beta looks at him, and at the hand that is trying to hide in his sleeve. She does not hurry him. After a while, she moves over on her bench, and she points to the empty place with her chin.",
+      "listen": "bench",
+      "next": "d04b"
+    },
+    "d04b": {
+      "type": "narration",
+      "text": "葛蘭坐下來，照她說的踩。磨刀石往前轉半圈，又往後轉半圈，水噴了他一臉。她說，不要用腿，用腳踝。他很認真地說「好」，又噴了一次。踩到第二十八下，石頭終於順順地轉了一圈。他沒有擦臉上的水，轉過頭來說，是我算的。她說，我知道，看你踩成這樣，就知道你只會算。",
+      "en": "Glenn sits down and pushes with his foot. The stone goes forward, and then it goes back, and the water flies into his face. \"Not your whole leg!\" she says. He tries again and again. The twenty-eighth time, it goes all the way around. \"I was the one who counted,\" he says. \"I know,\" says Beta. \"You can't do anything else.\"",
+      "listen": "forward",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "你把刀接過來看，這一次刀口真的有一點鈍，還有幾道歪歪的痕跡。你問喬安，喬安說，昨天晚上大人自己在樓下磨過，拿一塊磚頭，關起門來，以為沒有人知道。蓓塔也看出來了。她把刀舉到夕陽底下照了照，說，這個磨法，要罰錢。",
+      "en": "You look at the knife. This time it really is dull, and there are some strange lines on it. Joanna tells you that he tried to do it himself last night, with a brick, behind a closed door. Beta holds it up to the light. \"For this,\" she says, \"he should pay extra.\"",
+      "listen": "brick",
+      "next": "e01x"
+    },
+    "e01x": {
+      "type": "narration",
+      "text": "你把這件事跟葛蘭說，說要罰錢。他把手伸進口袋，拿出一個銅板，很認真地數給她。她本來是說笑的，手已經伸出去，又縮回來，叫他留著買餅，臉上一點肉也沒有。葛蘭說，他數過了，他一天吃得到的。她說，又在數。",
+      "en": "You tell Glenn, and he takes out a coin at once. She was only joking. \"Keep it and buy yourself something to eat,\" she says. \"You're so thin!\" \"I have enough every day,\" says Glenn. \"I've counted.\" \"There he goes again,\" says Beta.",
+      "listen": "joking",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "line",
+      "speaker": "queue-boy",
+      "text": "那個……我可不可以試一下？我只要踩，刀我不會碰。",
+      "en": "Um, can I try it, too? I'll only use my foot. I won't touch the knives.",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "narration",
+      "text": "說話的是一個頭髮亂亂的男孩，你記得他，他是楊樹鎮的，在長桌說自己有三個弟弟。他今天不排隊，已經站在線後面看了一個下午。蓓塔看看他的腳，把一塊木頭墊在踏板底下，叫他把袖子捲起來，刀她先收走，石頭上什麼也不放。他踩了一下，踩得到。",
+      "en": "It is a boy with messy hair. You know him. He once told you that he had three little brothers. He has stood behind the line and watched all afternoon. Beta puts all the knives away, and she puts a piece of wood under his foot. \"Roll up your sleeves,\" she says. He pushes, and the stone turns.",
+      "listen": "messy",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "line",
+      "speaker": "beta",
+      "text": "可以。上午先去跟你們圈裡會寫字的那個人，認十個字，認完再來踩。……不准跟我說下個月。",
+      "en": "All right. But in the morning, you find someone in your ring who can write, and you learn ten words. Then you can come and push. And don't you ever tell me \"next month.\"",
+      "listen": "month",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "narration",
+      "text": "男孩跑掉了，跑回來，又跑掉，說他現在就去認。小龍還站在線後面，腳尖對得很齊。牠問蓓塔，龍的爪子可不可以磨。蓓塔看了看，說可以，一隻腳算五把刀。小龍算了半天，把腳收回去，說牠覺得這樣就很利了。",
+      "en": "The boy runs away, comes back, and runs away again. He is going to learn his ten words right now! The dragon still has his toes on the line. \"Do you do claws?\" he asks. \"Of course,\" says Beta. \"One foot costs the same as five knives.\" He thinks about it and puts his foot away.",
+      "listen": "claws",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "branch",
+      "if": {
+        "flag": "q6-knife-tell"
+      },
+      "then": "x01",
+      "else": "x02"
+    },
+    "x01": {
+      "type": "ending",
+      "endingId": "knife-tell",
+      "title": "蓓塔請我帶一句話",
+      "entry": "葛蘭每天去磨一把不鈍的刀，因為磨刀的人是他十四年前算過的那一家。我以為她小時候很可憐，結果她說那年賺了三十六瓢，還有一隻雞。她真正捨不得的是沒有再去上學。她請我告訴葛蘭，下次算到誰，先來敲門。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        }
+      ]
+    },
+    "x02": {
+      "type": "ending",
+      "endingId": "knife-walk",
+      "title": "葛蘭踩了二十八下",
+      "entry": "我陪葛蘭走到磨刀攤，他只說得出「二十八」，後來是坐下來踩磨刀石，踩到第二十八下才說，是他算的。水噴得他滿臉都是。那年的紙上沒有寫磨犁頭，沒有寫雞，也沒有寫蓓塔後來不上學了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        }
+      ]
+    }
+  }
+}

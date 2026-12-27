@@ -273,6 +273,13 @@
     {"n":303,"at":"q6-glenn-asleep/a02","en":"And last night he could not sleep at all.","zh":"而且昨天晚上他完全睡不著。","own":true,"w":["sleep","睡","睡不著"],"x":[["eat","吃","吃不下"],["walk","走","走不動"],["see","看","看不見"]]},
     {"n":304,"at":"q6-goat-shed/a07","en":"There is a piece of rope on the goat's neck.","zh":"山羊的脖子上有一截繩子。","own":true,"w":["neck","脖子"],"x":[["tail","尾巴"],["back","背"],["leg","腿"]]},
     {"n":305,"at":"q6-three-left/a03","en":"He is laughing so hard that he cannot speak!","zh":"他笑得太厲害，連話都說不出來！","own":true,"w":["laughing","笑"],"x":[["crying","哭"],["coughing","咳"],["running","跑"]]},
-    {"n":306,"at":"q6-twenty-one/a03","en":"The dragon's ears stand up.","zh":"龍的耳朵豎起來了。","own":true,"w":["ears","耳朵"],"x":[["wings","翅膀"],["horns","角"],["scales","鱗片"]]}
+    {"n":306,"at":"q6-twenty-one/a03","en":"The dragon's ears stand up.","zh":"龍的耳朵豎起來了。","own":true,"w":["ears","耳朵"],"x":[["wings","翅膀"],["horns","角"],["scales","鱗片"]]},
+    {"n":307,"at":"q6-box-and-barrel/d03","en":"He has never looked at the bottom of that one before.","zh":"他從來沒有看過那一個的底部。","own":true,"w":["bottom","底","底部"],"x":[["top","頂","頂部"],["price","價錢"],["color","顏色"]]},
+    {"n":308,"at":"q6-hide-seek/a06x","en":"When you finish, there is still one stone on the ground.","zh":"你做完以後，地上還有一顆石子。","own":true,"w":["stone","石子"],"x":[["leaf","葉子"],["shoe","鞋子"],["bowl","碗"]]},
+    {"n":309,"at":"q6-pumpkin-queue/a04","en":"Only the pumpkin and the stone stay calm.","zh":"只有南瓜和石頭很平靜。","own":true,"w":["calm","平靜"],"x":[["angry","生氣"],["afraid","害怕"],["hungry","餓"]]},
+    {"n":310,"at":"q6-same-knife/a01","en":"A young woman turns the stone with her foot.","zh":"一個年輕的女人用腳轉動石頭。","own":true,"w":["foot","腳"],"x":[["hand","手"],["nose","鼻子"],["elbow","手肘"]]},
+    {"n":311,"at":"q6-ledger-ducks/a05","en":"The last ones are real ducks, and they even have eyelashes.","zh":"最後那幾隻是真的鴨子，還有睫毛。","own":true,"w":["ducks","鴨子"],"x":[["frogs","青蛙"],["goats","山羊"],["horses","馬"]]},
+    {"n":312,"at":"q6-hey-afu/a01","en":"She has almost lost her voice.","zh":"她的聲音都快沒有了。","own":true,"w":["voice","聲音"],"x":[["shoe","鞋子"],["hat","帽子"],["key","鑰匙"]]},
+    {"n":313,"at":"q6-las-rehearses/a20","en":"It looks better than it does in ink.","zh":"看起來比用墨水寫的還要好。","own":true,"w":["better","好","還要好"],"x":[["worse","糟","還要糟"],["smaller","小","還要小"],["older","舊","還要舊"]]}
   ]
 }

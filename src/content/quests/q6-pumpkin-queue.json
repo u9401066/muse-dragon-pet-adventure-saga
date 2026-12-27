@@ -1,0 +1,491 @@
+{
+  "questId": "q6-pumpkin-queue",
+  "title": "南瓜也來排隊",
+  "curriculum": [
+    "國 Ac-III-3",
+    "社 Ac-III-1"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "scale-tower",
+  "giver": "排隊的小女孩",
+  "note": "隊伍開始往前動了，卻卡在第七十一位。排在那裡的，是一顆南瓜。",
+  "needs": [
+    "done:ch-g6-open-tower"
+  ],
+  "cast": {
+    "girl": "排隊的小女孩",
+    "shoe-uncle": "補鞋的大叔",
+    "one-foot": "單腳站的先生",
+    "nap-granny": "打瞌睡的阿嬤",
+    "straw-boy": "顧稻草人的男孩",
+    "baby-mother": "抱嬰兒的太太",
+    "pumpkin-aunt": "種南瓜的大嬸"
+  },
+  "beats": [
+    {
+      "object": "queue-kid",
+      "at": "a01",
+      "until": "b01",
+      "objective": "九月十二日，數帽子的小女孩數到一半停下來了。問她怎麼了"
+    },
+    {
+      "object": "queue-pumpkin",
+      "at": "b01",
+      "until": "c01",
+      "objective": "從第七十一位到第八十二位，一個一個查清楚誰有主人"
+    },
+    {
+      "object": "queue-board",
+      "at": "c01",
+      "objective": "大家都擠到木牌旁邊，要一條新的規矩"
+    }
+  ],
+  "adds": [
+    {
+      "id": "queue-pumpkin",
+      "kind": "clue",
+      "sprite": "barrel",
+      "name": "排第七十一位的南瓜",
+      "at": [
+        13,
+        16
+      ],
+      "when": "before",
+      "talk": [
+        "一顆好大的南瓜，端端正正坐在隊伍裡，前面後面都留著一步的距離。後面排的是一頂帽子。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "soup-shed",
+      "ending": "pumpkin-one-meal",
+      "talk": [
+        "棚子外面排著一整排奇怪的東西，一把傘、一隻木屐、一個洗臉盆。煮湯的太太拿湯匙敲著鍋子說：「吃完了沒有？傘還在等你！」"
+      ]
+    },
+    {
+      "object": "soup-shed",
+      "ending": "pumpkin-ask-neighbor",
+      "talk": [
+        "有人端著碗回頭喊：「那個……你叫什麼名字？再幫我站一下！」後面的人喊：「我昨天告訴過你了！」"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "鴿子變成南瓜以前",
+    "kind": "word",
+    "text": "跟人家約好了，結果沒有去，在臺灣叫做「放鴿子」。這三個字本來是真的在講鴿子。養鴿子的人把鴿子帶到很遠的地方放開，讓牠們自己飛回家。查教育部的國語辭典，「放鴿子」下面排了好幾個意思，第一個就是這樣放，後面才寫到約好了卻沒有來。一個詞用久了，常常會多長出一個意思，舊的意思也還在。你可以找一個家裡人常說的詞，去翻翻辭典，看它第一個意思寫什麼，再問問阿公阿嬤，他們小時候是怎麼說的。",
+    "sketch": [
+      "放鴿子",
+      "飛回家",
+      "辭典",
+      "第一個意思"
+    ],
+    "sources": [
+      "https://dict.revised.moe.edu.tw/search.jsp?md=1&word=%E6%94%BE%E9%B4%BF%E5%AD%90"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "九月十二日，塔門開了，隊伍終於往前動。大家一批一批進塔去看麥子，看完再回到自己的位子。數帽子的小女孩沿著繩子一路數，數到第七十頂，停住了。她彎下腰，看了看前面那一位，又站直，跑過來拉你的袖子。",
+      "en": "It is September twelfth. The tower door is open, and the line is moving at last. The little girl is counting hats again, but she stops after number seventy. She bends down and looks at the next one. Then she runs over and pulls your sleeve.",
+      "listen": "sleeve",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "南瓜算不算一個人？",
+      "en": "Does a pumpkin count as a person?",
+      "listen": "pumpkin",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "第七十一位，真的是一顆南瓜，很大，坐得很正。南瓜後面是一頂帽子。帽子後面是一塊石頭，臉上有眼睛，還有兩條眉毛。石頭後面是一隻黃狗，蹲得比誰都直，眼睛看著正前方，好像在想等一下要領幾袋。",
+      "en": "Number seventy-one really is a pumpkin. It is a big one, and it is sitting up very straight. Behind it there is a hat. Behind the hat there is a stone with a face. And behind the stone sits a yellow dog, who is looking straight ahead like a good citizen.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "前面的隊伍已經走了一大段，第七十位跟南瓜中間空出了好幾步。後面的人不敢往前。有人說南瓜前面不可以插隊，有人說南瓜又不會走，那我們排到冬天也輪不到。大家越說越大聲，只有南瓜跟石頭沒有生氣。",
+      "en": "The front of the line has moved on, but nobody dares to pass the pumpkin. \"It was here first!\" says one man. \"It can't walk!\" says another. \"We'll be here until winter!\" They get louder and louder. Only the pumpkin and the stone stay calm.",
+      "listen": "calm",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我知道石頭先生在想什麼。它在忍耐。我跟它比賽誰先眨眼睛，賭一碗湯，到現在它一次也沒有眨！",
+      "en": "I know what Mister Stone is thinking. He's being patient. We're having a contest to see who blinks first. He hasn't blinked even once!",
+      "listen": "blinks",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "希爾薇把湯碗放在你手上，說，這件事很要緊，請你們兩個去查。她的臉很正經，可是你看見她轉過去的時候肩膀在抖。小女孩把本子翻到新的一頁，畫了十二格，從七十一號寫到八十二號，說一格一格來，先不要猜。",
+      "en": "\"This is a serious matter,\" says Sylvie. \"You two had better look into it.\" Then she turns away, and her shoulders are shaking. The girl opens her notebook and draws twelve boxes, from seventy-one to eighty-two. \"One at a time,\" she says. \"And no guessing.\"",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "你先蹲下來看南瓜。它坐在一塊摺好的布上，擦得很亮，底下好像壓著東西，小女孩說等一下，要照順序，先寫看得到的。帽子裡面有幾根長長的紅頭髮。石頭的背後寫著炭筆字。大黃的尾巴一直在掃地。你們往後查，後面的人比東西還要奇怪。",
+      "en": "You start with the pumpkin. It is very clean, and it sits on a folded cloth. There are some long red hairs inside the hat, and there is writing on the back of the stone. The dog keeps sweeping the ground with his tail. Farther back, the people are even stranger than the things.",
+      "listen": "stranger",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "shoe-uncle",
+      "text": "七十五號是我，我是活的。不要碰那隻鞋，膠還沒有乾。人家付過錢的。",
+      "en": "I'm number seventy-five, and I'm alive. Don't touch that shoe, please. The glue is still wet, and it has been paid for.",
+      "listen": "glue",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "one-foot",
+      "text": "對，那隻是我的，我是七十七號。……你問我另外一隻腳？我正站著啊。",
+      "en": "Yes, that shoe is mine. I'm number seventy-seven. My other foot? Well, I'm standing on it.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "他說得一點也不臉紅。一隻腳踩在地上，另一隻只穿著襪子，縮起來，像一隻很有禮貌的水鳥。小女孩看看七十六號的鞋子，又看看七十七號的人，在本子上寫了一行，寫完畫一條線連起來，還把那條線描粗了。",
+      "en": "He is not ashamed at all. He stands on one foot, with the other one pulled up in its sock, like a very polite bird. The girl looks at number seventy-six, the shoe, and then at number seventy-seven, the man. She draws a thick line between them in her notebook.",
+      "listen": "polite",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "七十八號是一個蓋著蓋子的鍋子，蓋子上寫「不要打開」。小龍看了很久，說牠只是要確定裡面沒有人在哭。七十九號是一位打瞌睡的阿嬤，嘴巴張開，手裡還抓著繩子。八十號最整齊，背挺得很直，穿一件藍外套，你跟它說早安，它沒有回答。",
+      "en": "Number seventy-eight is a pot, and its lid says, \"Do not open.\" The dragon says he only wants to be sure that nobody is crying in there. Number seventy-nine is a granny, fast asleep. Number eighty wears a blue coat and stands very straight. You say good morning, but it does not answer.",
+      "listen": "lid",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "straw-boy",
+      "text": "它不會講話，它是稻草做的。我是八十一號，我在顧它。它是我哥哥的，我哥哥去看麥子。……看第三次了。",
+      "en": "It can't talk. It's made of straw. I'm number eighty-one, and I'm looking after it for my brother. He's gone to see the grain. For the third time.",
+      "listen": "straw",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "最後一格，八十二號，是一位抱嬰兒的太太。嬰兒剛睡著，她用一根手指頭放在嘴巴前面，對你們笑了笑。她的眼睛底下黑黑的，衣服肩膀上有一塊奶漬，腳邊放著一個小包袱。小女孩寫下「真的人」三個字，寫得很小聲，像怕把嬰兒寫醒。",
+      "en": "The last one, number eighty-two, is a mother with a baby. The baby has just gone to sleep, so she puts a finger to her lips and smiles at you. She looks very tired. \"Real person,\" writes the girl, and she writes it as quietly as she can.",
+      "listen": "baby",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "小女孩的調查簿",
+      "text": "（十二格，照順序。後面是她去問來的。）\n\n七十一　南瓜。底下有紙條，還沒看。早上天還沒亮就在了，沒有人看見是誰放的。\n七十二　帽子。裡面有長長的紅頭髮。巴特說，有一個紅頭髮的姊姊在幫他切蘿蔔，切了快一鍋，說她不能走太久，她還在排隊。\n七十三　石頭。背後寫：「石頭先生。替阿樹站。阿樹會回來。」阿樹在塔裡，靠著麥子袋睡著了，看的人說他睡得很高興。\n七十四　大黃。牠的主人在第一百三十位，叫牠回去，叫了三次，牠不要，牠把頭轉到另外一邊。\n七十五　補鞋的大叔。真的人。他叫我不要寫他禿頭，我沒有寫。\n七十六　鞋子一隻。左腳。\n七十七　單腳站的先生。真的人。右腳穿著鞋。\n七十八　鍋子。寫「不要打開」。小龍打開了，裡面是一張紙：「我就知道你會打開。我去洗衣服。」\n七十九　打瞌睡的阿嬤。真的人。她醒來一次，問我輪到幾號，我說七十，她說那還早，又睡了。睡著了還會跟著隊伍往前走，走一步，不會多。\n八十　　稻草人。藍外套。他哥哥去看麥子。\n八十一　顧稻草人的弟弟。真的人。\n八十二　抱嬰兒的太太。真的人，跟一個很小的人。她說嬰兒不用另外算，抱著，不佔位子。\n\n【我算的】\n真的人，五個。\n東西，六個。（鍋子不算裡面的紙。）\n狗，一隻。\n\n【我覺得怪怪的地方】\n有一個人，佔了兩格。\n有一位排得比主人還前面。\n還有一格，我問了一圈，都沒有人說是他的。前面的說是後面的，後面的說是前面的。",
+      "questions": [
+        {
+          "id": "q6-pumpkin-queue-p01-1",
+          "level": "infer",
+          "prompt": "「有一個人，佔了兩格」，說的是哪一個？",
+          "choices": [
+            "稻草人和他弟弟，八十號和八十一號",
+            "單腳站的先生，鞋子排七十六，人排七十七",
+            "抱嬰兒的太太，她跟嬰兒都是八十二號",
+            "補鞋的大叔，他排七十五，也在顧鞋子"
+          ],
+          "answer": 1,
+          "explanation": "七十六號是一隻左腳的鞋，七十七號先生只有右腳穿著鞋。鞋子跟人都是他的，卻各排了一個位子。"
+        },
+        {
+          "id": "q6-pumpkin-queue-p01-2",
+          "level": "infer",
+          "prompt": "「有一位排得比主人還前面」是誰？牠有沒有錯？",
+          "choices": [
+            "石頭先生，它應該讓阿樹排在前面",
+            "帽子，它應該跟著紅頭髮的姊姊去切蘿蔔",
+            "南瓜，它的主人排在八十二號以後",
+            "大黃，主人在第一百三十位，牠自己跑來七十四位排"
+          ],
+          "answer": 3,
+          "explanation": "大黃在七十四，主人在一百三十。主人叫牠回去，牠也不要，所以沒有人請牠佔位子，牠是自己要排的。"
+        },
+        {
+          "id": "q6-pumpkin-queue-p01-3",
+          "level": "infer",
+          "prompt": "哪一格問了一圈都沒有主人？要去哪裡找線索？",
+          "choices": [
+            "石頭，要去塔裡把阿樹叫醒",
+            "鍋子，要去井邊找洗衣服的人",
+            "南瓜，要看底下壓著的那張紙條",
+            "稻草人，要等哥哥第三次看完麥子"
+          ],
+          "answer": 2,
+          "explanation": "帽子、石頭、鞋子、鍋子、稻草人都寫了主人在哪裡，大黃也有主人。只有南瓜寫「沒有人看見是誰放的」，還有一張沒看的紙條。"
+        }
+      ],
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "後面已經有人在說閒話了。有人說，放南瓜的人一定還在睡覺，自己不來，叫一顆南瓜來。有人說，現在的人真懶。補鞋的大叔說，他今天早上天還沒有亮就醒了，南瓜就在那裡，他還跟它打過招呼，因為他沒有戴眼鏡。",
+      "en": "People are already talking. \"I bet the owner is still in bed,\" says one man. \"People are so lazy these days.\" The shoe mender says that the pumpkin was there before the sun came up. He even said hello to it, because he did not have his glasses on.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "你把南瓜抱起來。它好重，小龍用鼻子幫你頂著。紙條摺成一小塊，邊邊讓南瓜壓得很平。除了南瓜這一張，小女孩又去把石頭翻過來，把帽子裡的、稻草人口袋裡的，也都抄了一份。她說，查案要全部一起看，才不會冤枉人。",
+      "en": "You lift the pumpkin, and the dragon helps you with his nose. There is a small, flat note underneath. The girl also copies the words from the stone, the hat, and the pocket of the straw man. \"We have to read all of them,\" she says, \"or we might blame the wrong person.\"",
+      "listen": "blame",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "替主人說話的紙條",
+      "text": "【帽子裡】\n我去切蘿蔔，切完就回來。如果隊伍動了，請把我的帽子往前拿一步。謝謝。不要戴。\n\n【石頭先生背後，另外一種筆跡，下面加的】\n我是排在後面的人。我本來想把它搬走，看到它的臉，又放回去了。它的眉毛讓雨淋掉一條，我幫它補了。\n\n【稻草人的口袋】\n弟弟，有人問你，你就說我馬上回來。有人問第二次，你就說我真的馬上回來。第三次就說你不認識我。\n\n【南瓜底下】（字很用力，紙都快要穿過去了。）\n\n這個位子不是我的了。\n\n昨天晚上，我旁邊有一位太太，抱著嬰兒，一直走來走去，嬰兒哭，她也快要哭了。她排在很後面，第幾位我不知道。我跟她說，我這個位子給妳，妳往前來，早一點領了，早一點回家。她說謝謝，謝謝，可是天很黑，她大概沒有聽懂是哪一個位子。\n\n我等她等到半夜，她沒有來。\n\n我又不能站在這裡，我站在這裡，人家就會說，這個位子有人了。可是我走開，位子就會不見。\n\n所以我把晚餐放在這裡。南瓜很大，誰也不會說沒有看見。\n\n請大家幫忙留著。她穿灰色的衣服，肩膀上有奶漬。看到她，請跟她說，坐下來就好，南瓜可以拿去吃，煮湯很甜。\n\n我去排最後面了。\n\n我沒有寫名字。寫了，她會來還我。",
+      "questions": [
+        {
+          "id": "q6-pumpkin-queue-p02-1",
+          "level": "infer",
+          "prompt": "種南瓜的人，現在排在哪裡？",
+          "choices": [
+            "她回家去拿別的南瓜了",
+            "她還站在南瓜旁邊，不好意思承認",
+            "她跑到最前面去等那位太太",
+            "她把位子送出去，自己從最後面重新排"
+          ],
+          "answer": 3,
+          "explanation": "紙條寫「這個位子不是我的了」「我去排最後面了」。她把位子讓出來，就照規矩從最後面排起。"
+        },
+        {
+          "id": "q6-pumpkin-queue-p02-2",
+          "level": "infer",
+          "prompt": "那位抱嬰兒的太太，為什麼一直沒有來坐？把兩份紀錄合起來想想看",
+          "choices": [
+            "她看見位子上有一顆南瓜，以為是別人的",
+            "她半夜就抱著嬰兒回家去了",
+            "她不喜歡吃南瓜，所以不想坐在那裡",
+            "她找不到寫紙條的人，不敢進塔"
+          ],
+          "answer": 0,
+          "explanation": "調查簿說，抱嬰兒的太太一直在八十二位，南瓜就在她前面。紙條說她可能沒聽懂是哪一個位子。位子上放了東西，她更不會想到那是留給她的。"
+        },
+        {
+          "id": "q6-pumpkin-queue-p02-3",
+          "level": "interpret",
+          "prompt": "她為什麼不寫名字？",
+          "choices": [
+            "她怕別人笑她的字寫得太用力",
+            "她怕以後領糧的時候會少領一份",
+            "她想真的把位子送出去，不要人家還",
+            "她忘了，寫完才想起來"
+          ],
+          "answer": 2,
+          "explanation": "最後一行寫「寫了，她會來還我」。她知道對方會不好意思，就先把還的路關起來。"
+        }
+      ],
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "剛才說人家懶的那位先生，把帽子往下拉，拉到遮住眉毛。你抱著南瓜，跟小女孩走到第八十二位。太太還在輕輕搖著嬰兒，灰色的衣服，肩膀上一塊奶漬。你把紙條念給她聽，念到一半，她的眼睛就紅了。",
+      "en": "The man who called the owner lazy pulls his hat down over his face. You carry the pumpkin to number eighty-two. Gray dress, and a milk stain on her shoulder. It is her. You read the note out loud, and before you finish, there are tears in her eyes.",
+      "listen": "lazy",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "baby-mother",
+      "text": "我有來。我天一亮就來了。可是那裡坐著一顆南瓜，擦得那麼亮，我想，是誰的晚餐，不能亂動。……我還幫它擋過一次太陽。",
+      "en": "I did come. I came as soon as it was light. But there was a pumpkin there, and it was so clean and shiny. I thought it was somebody's dinner. I even kept the sun off it for a while.",
+      "listen": "shiny",
+      "next": "b11x"
+    },
+    "b11x": {
+      "type": "line",
+      "speaker": "straw-boy",
+      "text": "是我叫她站我後面的。她本來在第四百多位，抱著嬰兒走過來，看了南瓜好久，又不敢坐。",
+      "en": "I told her to stand behind me. She was number four hundred and something. She came all this way, looked at the pumpkin, and didn't dare to sit down.",
+      "listen": "dare",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "這時候最後面傳來一陣小跑步的聲音。有一位大嬸從隊伍的尾巴跑過來，頭上包著布巾，手上還有泥，一看見南瓜在你手上，就急著說，不可以拿不可以拿，那是留給人家的。說完她看見太太站在旁邊，兩個人都不說話了。小龍的肚子叫了一聲，很長。",
+      "en": "Then someone comes running from the end of the line. It is a woman with a cloth around her hair and mud on her hands. \"Don't take that!\" she cries. \"I'm keeping that place for somebody!\" Then she sees who is standing next to you. Nobody says a word. The dragon's stomach makes a long noise.",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "pumpkin-aunt",
+      "text": "……妳怎麼還在這裡？妳應該已經領到了啊！我昨天晚上沒有吃晚餐耶！",
+      "en": "Why are you still here? You should have your grain by now! And I didn't eat any dinner last night!",
+      "listen": "dinner",
+      "next": "b13x"
+    },
+    "b13x": {
+      "type": "narration",
+      "text": "太太想把位子還給她，她說送出去的東西哪有拿回來的。太太說我不知道是送我的，她說那妳現在知道了。小女孩拿著筆，不知道第七十一位到底要寫誰。她畫掉南瓜，寫大嬸，又畫掉，寫太太，最後乾脆畫了一個圓圓的東西，不知道是南瓜還是嬰兒。",
+      "en": "\"Take your place back,\" says the mother. \"A gift is a gift,\" says the woman. \"But I didn't know it was for me!\" \"Well, now you do.\" The girl does not know what to write in box seventy-one. In the end, she just draws something round.",
+      "listen": "round",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "narration",
+      "text": "太太先笑出來，笑得眼淚掉下來，趕快用嬰兒的小被子擦。大嬸也笑了，問孩子叫什麼名字。太太說叫阿滿，大嬸說這個名字好，圓圓的，像南瓜。她從太太手上接過嬰兒，搖了兩下，說妳去坐一下，手一定痠死了。太太就在第七十一位坐了下來。",
+      "en": "The mother starts to laugh, and she has to wipe her eyes with the baby's blanket. \"What's the little one's name?\" asks the woman. She takes the baby in her arms. \"Now go and sit down. You must be so tired!\" So the mother sits down at last, at number seventy-one.",
+      "listen": "arms",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "事情還沒有完。一堆人擠到木牌旁邊來了。單腳站的先生說，既然南瓜可以，他的鞋子為什麼不可以？補鞋的大叔說，你人就在旁邊，鞋子排什麼隊！稻草人的哥哥回來了，說他真的馬上就回來了。大家要小女孩說說看，東西到底可不可以佔位子。",
+      "en": "It is not over yet. A crowd has come to the board. \"If a pumpkin can hold a place, why can't my shoe?\" asks the man on one foot. \"Because you're standing right next to it!\" says the shoe mender. Then they all turn to the little girl. Can a thing hold a place in line, or not?",
+      "listen": "crowd",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "有人說可以，大家都要上廁所，都要喝湯，也都想去塔裡聞一聞麥子的味道。有人說不行，要是可以，明天早上排在前面的就會是一百顆南瓜，連一個人也看不見。小女孩咬著筆，轉頭看你。她說她只會數帽子，不會想規矩，這個比較難。",
+      "en": "\"Of course it can,\" says one man. \"We all have to eat, and we all have to use the toilet.\" \"No!\" says a woman. \"By tomorrow, we'll have a hundred pumpkins and not one person!\" The girl chews her pencil and looks at you. \"I can only count hats,\" she says. \"This is harder.\"",
+      "listen": "harder",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "你想起那張紙條。南瓜排得好好的，誰都看得見，可是它不會說話，它沒有辦法跟太太說，坐下來吧，這是妳的。你又想起帽子裡的那一張，請把我的帽子往前拿一步。帽子一直在七十二位，沒有人幫它拿，因為那句話寫在裡面，要拿起來才看得見。",
+      "en": "You think about the notes. Everyone could see the pumpkin, but it could not tell the mother to sit down. And the hat has a note that says, \"Please move me one step.\" Nobody did, because you have to pick up the hat before you can read it.",
+      "listen": "step",
+      "next": "c03x"
+    },
+    "c03x": {
+      "type": "line",
+      "speaker": "nap-granny",
+      "text": "……吵什麼啦。人走開，回來找不到位子，會哭。後面的人等不到，也會哭。你們想一條，兩邊都哭少一點的。……輪到幾號了？",
+      "en": "What's all this noise? If you lose your place, you cry. If you wait and wait, you cry, too. So make a rule with less crying in it. What number are we on?",
+      "next": "c03y"
+    },
+    "c03y": {
+      "type": "narration",
+      "text": "小女孩說，還是七十。阿嬤說喔，頭一點，又睡著了，手還抓著繩子。大家你看我，我看你，聲音都小了下來。單腳站的先生換了一隻腳想站，才發現那一隻沒有鞋子，又換回來。每個人都在等小女孩手上那枝筆，她把筆交給你。",
+      "en": "\"Still seventy,\" says the girl. \"Oh,\" says the granny, and she goes right back to sleep. Everyone looks at everyone else, and they all lower their voices. Now they are waiting for the girl's pencil. She hands it to you.",
+      "listen": "pencil",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "choice",
+      "prompt": "木牌底下還有一塊空地方。你要寫哪一條？",
+      "options": [
+        {
+          "text": "「東西可以佔位，最多一頓飯。旁邊要寫清楚，什麼時候回來。」",
+          "next": "c05a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-pumpkin-thing"
+            }
+          ]
+        },
+        {
+          "text": "「東西不可以。要走開，就拜託前後的人，跟他說你叫什麼名字。」",
+          "next": "c05b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-pumpkin-name"
+            }
+          ]
+        }
+      ]
+    },
+    "c05a": {
+      "type": "narration",
+      "text": "你寫好了，大家一個一個念過去。單腳站的先生想了想，把鞋子拿回來穿上，說一頓飯他站得住。那天晚上，隊伍裡多了一把傘、一隻木屐，一個洗臉盆，每一樣旁邊都插著一張紙條。有一張寫：「洗臉。洗完就回來。臉不大。」",
+      "en": "You write it down, and everyone reads it. The man puts his shoe back on. That evening, there is an umbrella in the line, then a wooden sandal, and then a washbowl. Each one has a little note. One of them says, \"Gone to wash my face. Back soon. It is a small face.\"",
+      "listen": "umbrella",
+      "next": "c06a"
+    },
+    "c06a": {
+      "type": "narration",
+      "text": "時間一到，煮湯的太太就拿湯匙敲鍋子，喊傘的主人，喊木屐的主人。有的人嘴巴裡還塞著蘿蔔就跑回來。也有人遲到了，他的洗臉盆讓大家傳到旁邊去，他站在那裡很不服氣，過了一會兒，抱起臉盆，自己走去最後面。",
+      "en": "When time is up, the soup lady bangs on her pot and calls the owner of the umbrella. People come running with food still in their mouths. One man is too late, so his washbowl has been moved out of the line. He is not happy about it, but he picks it up and walks to the end.",
+      "next": "c07"
+    },
+    "c05b": {
+      "type": "narration",
+      "text": "這一條寫上去以後，隊伍安靜了一下。大家排了九天，都認得前面那個人的後腦，可是誰也不知道他叫什麼。後來有人先轉過頭來。單腳站的先生說他叫阿穩，全部的人都笑了，連他自己也笑，一笑就站不穩，把補鞋的大叔也撞倒了。",
+      "en": "When they read this rule, the people in line go quiet. For nine days, they have looked at the back of the same head, but they don't know the name that goes with it. Then somebody turns around. \"I'm Steady,\" says the man on one foot. Everyone laughs, and he falls over.",
+      "next": "c06b"
+    },
+    "c06b": {
+      "type": "narration",
+      "text": "那天晚上，到處都聽得見人家在問名字。問完了去喝湯，喝完湯回來，又站在那裡想，剛剛那位叫什麼。有人想了半天，只好說，那個，不好意思，你姓什麼？對方說，我也在想你姓什麼。兩個人就再說一次，說得比第一次大聲。",
+      "en": "That evening, you hear people asking for names all along the line. Then they go to have soup, and when they come back, they have forgotten. \"Sorry, who are you again?\" says one man. \"I was just going to ask you that,\" says the other. So they both say it again, a little louder.",
+      "listen": "forgotten",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "南瓜後來煮成了湯。大嬸說給太太，太太說給大嬸，推來推去，推到南瓜滾到巴特的腳邊，巴特說，那我收了，一人一碗。大嬸喝了三碗，說她從昨天晚上餓到現在。種子洗乾淨，攤在木板上晒，嬰兒的小手抓了一顆，抓得好緊，誰也拿不下來。",
+      "en": "The two women both try to give the pumpkin away, until it rolls to Bart's feet. \"Then it's mine,\" he says. \"One bowl for each of you.\" The pumpkin lady has three. They wash the seeds and dry them in the sun. The baby takes one in her tiny hand and will not let go.",
+      "listen": "seeds",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "從那天起，衡塔這邊多了一句話。誰答應了要來，結果沒有來，大家就說他「放南瓜」。第一個被說的是小龍，牠答應要幫小女孩拿本子，聞到湯就跑掉了。小女孩站在那裡等，跟旁邊的人說，牠放我南瓜。大家一聽就懂，誰也不用解釋。",
+      "en": "From that day on, people here have a new saying. If you promise to come and then you don't, you have \"left a pumpkin.\" The first one to do it is the dragon. He promises to carry the girl's notebook, but then he smells the soup. \"He left me a pumpkin,\" she says, and everybody understands.",
+      "listen": "promise",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "只有石頭先生還在。阿樹睡醒以後，本來要把它搬走，旁邊的人說不要，看習慣了。他們把它移到繩子轉彎的地方，不佔誰的位子。傍晚你經過，它的眉毛又換了，一邊高一邊低。小龍坐在它對面，眼睛瞪得圓圓的，已經瞪到流眼淚了。",
+      "en": "Only Mister Stone is still there. His owner wants to take him away, but the people around him say no. So they move him to the corner, where he takes nobody's place. When you walk by that evening, he has new eyebrows. The dragon is sitting in front of him, and his eyes are full of tears.",
+      "listen": "corner",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "不要吵我。它快要眨了。",
+      "en": "Don't talk to me. He's about to blink.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "branch",
+      "if": {
+        "flag": "q6-pumpkin-thing"
+      },
+      "then": "x01",
+      "else": "x02"
+    },
+    "x01": {
+      "type": "ending",
+      "endingId": "pumpkin-one-meal",
+      "title": "第七十一位是一顆南瓜",
+      "entry": "大家以為放南瓜的人偷懶，結果她是把位子讓給抱嬰兒的太太，還餓了一個晚上。太太早就來了，看見南瓜，以為是別人的晚餐。我們寫了一條規矩，東西可以佔一頓飯的位子，要留紙條。小龍還在跟石頭比賽眨眼睛。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        }
+      ]
+    },
+    "x02": {
+      "type": "ending",
+      "endingId": "pumpkin-ask-neighbor",
+      "title": "排了九天才問名字",
+      "entry": "南瓜底下壓著一張紙條，是要把位子送給別人，沒有寫名字。拿到位子的人就站在後面，還幫南瓜擋太陽。現在要走開，先跟前後的人說名字，再拜託他站一下。大家喝完湯就忘了一半，只好再問一次。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        }
+      ]
+    }
+  }
+}

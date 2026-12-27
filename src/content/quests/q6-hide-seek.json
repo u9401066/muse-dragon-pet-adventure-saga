@@ -1,0 +1,915 @@
+{
+  "questId": "q6-hide-seek",
+  "title": "捉迷藏少找到一個",
+  "curriculum": [
+    "自 INc-III-1",
+    "國 Ac-III-3",
+    "社 Ac-III-4"
+  ],
+  "grade": 6,
+  "thread": "companion",
+  "status": "published",
+  "zone": "scale-tower",
+  "giver": "第六十三圈的圈長",
+  "note": "五個圈的小孩一起玩捉迷藏，玩到傍晚。端湯的時候，圈長們交上來的人數加起來，少了一個。",
+  "needs": [
+    "done:m6-eighty-rings"
+  ],
+  "cast": {
+    "paper-head": "第六十三圈的圈長",
+    "sleeve-head": "第六十一圈的圈長",
+    "bean-sister": "豆豆的姊姊",
+    "bean-boy": "豆豆",
+    "grass-girl": "編草蚱蜢的小女孩",
+    "cart-fixer": "修車的大叔",
+    "firewood-driver": "撿柴車的車夫",
+    "dirk": "達克",
+    "kober": "寇爾",
+    "torn-banner": "破破的舊戰旗"
+  },
+  "beats": [
+    {
+      "object": "paper-head",
+      "at": "a01",
+      "until": "b01",
+      "objective": "九月二十四日傍晚，第六十三圈的圈長手上拿著五張紙，一直在數。問他怎麼了"
+    },
+    {
+      "object": "yona-queue",
+      "at": "b01",
+      "until": "c01",
+      "objective": "少的是豆豆。去問最後看過他的小孩"
+    },
+    {
+      "object": "south-road",
+      "at": "c01",
+      "until": "e01",
+      "objective": "到大路口去，找希爾薇和達克。地上有兩種車輪印"
+    },
+    {
+      "object": "scale-sentinel",
+      "room": "tower-floor",
+      "at": "e01",
+      "objective": "回到衡塔了。塔底有一位還把秤盤放在地上，陪豆豆去跟牠說一聲"
+    }
+  ],
+  "adds": [
+    {
+      "id": "paper-head",
+      "kind": "npc",
+      "sprite": "man",
+      "name": "第六十三圈的圈長",
+      "at": [
+        20,
+        17
+      ],
+      "when": "before",
+      "talk": [
+        "二十六、二十四、二十五、二十五、二十四。……我再加一次。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "grain-cart",
+      "talk": [
+        "車夫拍了三下車板，掀開毯子看一眼，又彎下腰看看車底，才坐上去。旁邊的小孩一起喊：「沒有！」",
+        "車板上有一塊地方特別亮，是每天出發以前拍三下，拍出來的。"
+      ]
+    },
+    {
+      "object": "rest-stone",
+      "ending": "bean-all",
+      "talk": [
+        "石頭上用炭筆畫了一排小人，都是躲太久、忘了出來的小孩。最後一個小人戴著紅帽子，跟大家牽著手。",
+        "有兩個大人經過，看見豆豆，揮了揮手，沒有喊他的名字。他自己跑過去說，我回來了喔。"
+      ]
+    },
+    {
+      "object": "rest-stone",
+      "ending": "bean-quiet",
+      "talk": [
+        "石頭邊擺了兩個木樁當凳子。第六十一圈跟第六十三圈的圈長，每天端湯以前都在這裡坐一下，把人數對過一次。",
+        "豆豆在旁邊跑來跑去，誰也沒有特別看他。他好像很滿意。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "迷路了，抱住一棵樹",
+    "kind": "life",
+    "text": "一九八一年，美國加州有一個九歲的男孩在山裡走失，許多人去找，最後沒有來得及。帶隊找他的人很難過，就想出一套教小孩的辦法，名字叫做「抱住一棵樹」。發現自己迷路了，就不要再走，選一棵樹或一塊大石頭，待在旁邊，保持溫暖，聽見有人叫你，就大聲回答。待在同一個地方，比較快被找到，也沒有人會罵你。在百貨公司或車站也一樣，停下來，找穿制服的店員或站務員幫忙。出門以前，先告訴大人你要去哪裡、跟誰去、什麼時候回來。",
+    "sketch": [
+      "停下來",
+      "抱住一棵樹",
+      "吹哨子",
+      "出門先說"
+    ],
+    "sources": [
+      "https://www.sdmrt.org/safety/hug-a-tree",
+      "https://www.ojp.gov/ncjrs/virtual-library/abstracts/hug-tree-and-survive-lost-child-prevention-program"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "九月二十四日，廣場上的孩子發現了一件大好事。八十圈一分好，就有八十堆東西可以躲，八十條毯子可以掛，還有兩千個大人的腿。吃過午餐，第六十一圈到第六十五圈的小孩就合在一起，玩捉迷藏。你當然也去了，小龍也去了。",
+      "en": "On September twenty-fourth, the children of the square make a great discovery. Eighty rings mean eighty new places to hide! After lunch, the children from rings sixty-one to sixty-five play hide-and-seek together. You go, too, and so does the dragon.",
+      "listen": "discovery",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "全廣場最會躲的龍",
+      "text": "小龍說，牠是全廣場最會躲的龍。這句話沒有錯，因為全廣場只有一隻龍。\n\n第一回合，牠躲在煮湯棚的柱子後面。柱子有一根掃把那麼粗，牠有一匹馬那麼大。牠把鼻子貼在柱子上，閉起眼睛，覺得自己看不見別人，別人就看不見牠。當鬼的小孩從牠身邊走過去三次，都不好意思說。\n\n「我贏了！」小龍睜開眼睛說。\n\n第二回合，牠躲在乾草堆裡，躲得真的不錯，只有尾巴露在外面。煮湯的太太以為是誰的繩子，把一籃蘿蔔掛在上面。\n\n第三回合開始，大家請牠當鬼。\n\n當鬼的要趴在石斗上，從一數到一百。小龍數得很大聲，全廣場都聽得見。「一、二、三，那個紅帽子的跑慢一點，會跌倒，四、五、六，毯子後面不可以，已經有兩個人了，七。」\n\n「你偷看！」\n\n「我沒有偷看。」小龍說，「我是在幫大家看。八。」\n\n玩著玩著，規矩就越加越多。因為有人躲在別人阿公的椅子底下，阿公一坐下去，兩個人一起叫；有人躲進麻袋堆裡，麻袋滑下來，壓到腳，寇爾跑過來一隻手把他拎出來，臉都白了。每出一件事，第六十三圈的圈長就在紙上添一條，添完，喊附近的小孩過來聽。\n\n太陽往西邊走，塔的影子越來越長，躲起來越來越容易，找起來越來越難。小龍找到了第六十圈跑來湊熱鬧的兩個，找到睡著的一個，還找到一隻不知道是誰家的雞。牠鼻子上黏著稻草，跑來問你：「還有沒有人？」\n\n你剛才跑了一個下午，肚子好餓。湯的味道從那邊飄過來，是南瓜。你往四邊看了一下，到處都是小孩，跑來跑去，看起來一個也沒有少。\n\n「沒有了！」你把手圈在嘴巴旁邊，對著整個廣場喊，「都找到了！回來喝湯！」\n\n大家就呼啦一聲全散了。",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "傍晚端湯，要先算人數。這是八十圈的新規矩，一圈一張紙，湯照紙上的數目舀。你端著碗經過第六十三圈，圈長坐在木箱上，手上捏著五張紙。他把五張紙排開，加一次，換一個順序，再加一次。他的湯放在腳邊，一口也沒有喝。",
+      "en": "At soup time, every ring must hand in a paper with its number of people. You walk past the head of ring sixty-three. He is sitting on a box with five papers in his hand. He adds them up, moves them around, and adds them up again. His soup is getting cold.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "paper-head",
+      "text": "二十六、二十四、二十五、二十五、二十四。……還好，還好。第六十一圈多一個，還給少的那一圈，不就好了？",
+      "en": "Twenty-six, twenty-four, twenty-five, twenty-five, twenty-four. Oh, it's all right. Ring sixty-one has one too many. They can just give one back.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "你也覺得有道理。小孩子玩瘋了，坐錯圈是常有的事。你舀了一口南瓜湯，送到嘴邊，又停住了。你看著那五張紙，有兩張都寫著二十四。一圈本來是二十五個人，五圈應該有多少？你把湯匙放回碗裡，一張一張加起來。",
+      "en": "That sounds right to you. Children sit down in the wrong ring all the time. You lift your spoon, and then you stop. Two of the papers say twenty-four. There should be twenty-five people in each ring. You put your spoon back into the bowl and start to add.",
+      "listen": "spoon",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "choice",
+      "prompt": "五張紙加起來，再跟本來的人數比一比，會怎麼樣？",
+      "options": [
+        {
+          "text": "一樣多，把多的還回去就沒事了",
+          "next": "a06x"
+        },
+        {
+          "text": "少一個，還回去以後還是少一個",
+          "next": "a06"
+        },
+        {
+          "text": "少兩個，因為有兩圈都是二十四",
+          "next": "a06y"
+        }
+      ]
+    },
+    "a06x": {
+      "type": "narration",
+      "text": "圈長也希望是這樣。他陪你再加一次，用石子排，一圈排二十五顆，五圈排好，再把紙上的數目一個一個拿走。最後地上還有一顆石子，沒有人認領。你們兩個一起看著那顆石子。湯在旁邊冒煙。",
+      "en": "The man hopes so, too. You do it again with little stones, twenty-five for each ring. Then you take away one stone for every person on the papers. When you finish, there is still one stone on the ground. You both look at it.",
+      "next": "a07"
+    },
+    "a06y": {
+      "type": "narration",
+      "text": "圈長把第六十一圈那張抽出來，放在其中一張二十四旁邊。多的那一個還回去，這兩張就都是二十五了。剩下另外一張二十四，怎麼搬都沒有人可以還給它。少的不是兩個，是一個，可是真的少一個。",
+      "en": "He puts the paper with twenty-six next to one of the twenty-fours. If that extra child goes home, both of them will be right. But nobody is left for the other twenty-four. So it is not two children. It is one. But one is really missing.",
+      "next": "a07"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "一百二十四。應該要有一百二十五。圈長的嘴巴動了動，沒有發出聲音。多的那一個就算回家了，也只能補好一張二十四，另外一張還是二十四。他把五張紙放在膝蓋上，用手壓住，手在抖。",
+      "en": "One hundred twenty-four. There should be one hundred twenty-five. If the extra child goes back, one paper will be right, but the other will still say twenty-four. The man holds the papers on his knees, and his hands are shaking.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "你們先跑去第六十一圈，把多的那一個找出來。那是一個在編草蚱蜢的小女孩，坐在一位阿嬤旁邊，已經編了六隻。她說她是第六十二圈的，這裡的阿嬤教得比較好。沒有人問過她，她也不知道自己讓人家數進去了。",
+      "en": "First, you run to ring sixty-one. The extra child is a girl who is making grasshoppers out of grass. \"I'm from ring sixty-two,\" she says, \"but this granny is a better teacher.\" Nobody asked her, and she did not know that she had been counted.",
+      "listen": "grasshoppers",
+      "next": "a07x"
+    },
+    "a07x": {
+      "type": "narration",
+      "text": "小龍在旁邊聽，越聽尾巴垂得越低。牠是今天的鬼，牠抓到的人，牠都背得出來，因為每個人的味道不一樣。牠把鼻子抬起來，一個一個念，雞籠旁邊那個，毯子後面兩個，睡著的那個。念完，牠自己嚇了一跳。牠沒有念到蘿蔔味的那一個。",
+      "en": "The dragon listens, and his tail sinks lower and lower. He was the seeker today, and he knows every child by smell. He says them one by one. The one by the chickens, the two behind the blanket, the one who fell asleep. Then he stops. He never found the one who smells like radish.",
+      "listen": "smell",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "grass-girl",
+      "text": "那我現在回去，我們那一圈就對了嗎？……那還有誰不對？",
+      "en": "So if I go back now, will my ring be right? Then which ring is still wrong?",
+      "listen": "wrong",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "第六十五圈。圈長站起來喊名字，喊一個，就有一個人舉手。喊到「豆豆」，沒有人舉手。一個十歲的女孩端著兩碗湯走回來，看見大家都在看她。她說，弟弟在第六十三圈吃啊，他說他今天要跟朋友一起吃。第六十三圈的圈長說，他說他要回去跟姊姊吃。",
+      "en": "It is ring sixty-five. Someone reads out the names, and nobody answers to \"Bean.\" His sister is ten. She is holding two bowls of soup. \"He's eating at ring sixty-three,\" she says. The head of ring sixty-three turns pale. \"But he told us he was going home to eat with you.\"",
+      "listen": "names",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "bean-sister",
+      "text": "他六歲。眼睛小小的，笑起來就看不見了。戴紅帽子。……我把他那一碗也盛好了。",
+      "en": "He's six. He has small eyes, and when he laughs, you can't see them at all. He has a red hat. I already got his soup.",
+      "next": "a10x"
+    },
+    "a10x": {
+      "type": "narration",
+      "text": "她把兩碗湯端得很平，一滴也沒有灑，好像只要湯沒有灑，事情就還好。她又說，他很好認的，他走路會拖一隻腳，因為鞋子是她穿過的，太大。昨天她在鞋頭塞了一團布，他說塞了以後，跑得比風還快。",
+      "en": "She holds the two bowls very still, and she does not spill a drop. \"You'll know him right away,\" she says. \"He drags one foot, because those were my shoes, and they're too big for him. Yesterday I put some cloth inside. Now he says that he runs faster than the wind.\"",
+      "listen": "drags",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "你站在那裡，耳朵裡都是自己的聲音。都找到了，回來喝湯。是你喊的。你那時候往四邊看了一下，到處都是小孩，看起來一個也沒有少。你沒有數。你把這件事說出來，說到一半，喉嚨卡住了。",
+      "en": "You stand there and hear your own voice again. \"We found everyone! Come and have your soup!\" You were the one who shouted that. You looked around, and there were children everywhere, so you never counted them. You try to tell the others, but your throat closes.",
+      "listen": "throat",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "好，我聽到了。等找到他，你再跟他說。現在，把你下午看到的都想起來，那個比較有用。",
+      "en": "All right, I heard you. You can tell him when we find him. Now try to remember everything you saw this afternoon. That will help more.",
+      "listen": "remember",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "五張紙和一張規矩",
+      "text": "【端湯的紙，照圈長寫的】\n\n第六十一圈，二十六人。今天比較擠，碗多借了一個。\n第六十二圈，二十四人。有一個說要去學編東西，沒有說去哪裡學。\n第六十三圈，二十五人。都在，沒有客人。\n第六十四圈，二十五人。都在，有一個在哭，因為玩輸了。\n第六十五圈，二十四人。少的那一個在第六十三圈吃，他姊姊說的。\n\n【第六十三圈的圈長，貼在木箱上的捉迷藏規矩】\n\n一、當鬼的要數到一百，不可以跳過。\n二、不可以躲到大路上，不可以去井邊。這一條全部的人都聽到了，念了三遍，有人嫌煩。\n三、不可以躲在別人椅子底下。（第一回合以後加的。阿公說他還好，椅子不好。）\n四、龍不可以拿翅膀蓋住三個小孩，說他們不見了。（龍說牠沒有說謊，牠真的看不見他們。）\n五、不可以躲在麻袋堆裡，會倒下來。（第二回合以後加的。講給旁邊的小孩聽了，大概十幾個。）\n六、不可以躲進箱子裡，箱子會卡住，從裡面打不開。（同上。）\n七、不可以躲在車上，車子會走。（巴特敲過鍋蓋以後才加的，因為有人差一點給載去磨坊。講給旁邊的小孩聽了，八個，豆豆不在，他跑去換衣服了。）\n八、鬼喊「都找到了」，就是結束。\n\n【紙的背面，另外一種筆跡】\n\n規矩是貼給會認字的人看的。我六歲那個時候，也看不懂。\n後來加的那幾條，貼得那麼高，小孩要跳起來才看得到一半。\n有一個小孩真的一直跳，我問他上面寫什麼，他說寫「七」。",
+      "questions": [
+        {
+          "id": "q6-hide-seek-p01-1",
+          "level": "infer",
+          "prompt": "第六十五圈的人知道少了一個，為什麼沒有去找？",
+          "choices": [
+            "因為姊姊說他在別圈吃，沒有人再去問那一圈",
+            "因為那一圈的圈長太忙，忘了交紙",
+            "因為他們以為豆豆去大路上玩，等一下就回來",
+            "因為捉迷藏還沒有結束，不可以去找人"
+          ],
+          "answer": 0,
+          "explanation": "第六十五圈寫「少的那一個在第六十三圈吃，他姊姊說的」，第六十三圈卻寫「二十五人，都在」。兩張紙放在一起，就知道有人說錯了，可是交紙的時候沒有人把它們放在一起看。"
+        },
+        {
+          "id": "q6-hide-seek-p01-2",
+          "level": "infer",
+          "prompt": "豆豆為什麼可能還是躲在車上？",
+          "choices": [
+            "他知道規矩，可是故意不遵守",
+            "圈長忘了把車子的事寫下來",
+            "有人騙他說，車子今天不會走",
+            "那一條加上去的時候他不在，紙上的字他也看不懂"
+          ],
+          "answer": 3,
+          "explanation": "第七條旁邊寫「豆豆不在，他跑去換衣服了」，豆豆六歲，紙背面說六歲的孩子還看不懂字。規矩寫了，也講了，就是沒有講給他聽。"
+        },
+        {
+          "id": "q6-hide-seek-p01-3",
+          "level": "evaluate",
+          "prompt": "這八條規矩，哪一條最需要改？",
+          "choices": [
+            "第一條，數到一百太久了，應該數到五十",
+            "第四條，因為只有一隻龍，不用特別寫出來",
+            "第八條，喊「都找到了」以前，沒有說要怎麼確定",
+            "第二條，井邊離這裡很遠，小孩不會去"
+          ],
+          "answer": 2,
+          "explanation": "鬼只要喊一聲就算結束，可是誰也沒有規定要先數人。別的規矩再多，最後這一步漏掉了，還是會少一個。"
+        }
+      ],
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "天邊剩下一條紅色的光。寇爾已經把挑水的人叫來了，先繞著水井看了一圈，井蓋蓋得好好的，上面壓著石頭，沒有人動過。大家都鬆了一口氣，只鬆了一半。圈長們圍過來，問接下來怎麼找。",
+      "en": "There is only a thin red line left in the sky. Cole checks the well first. The lid is on, and there is still a heavy stone on top of it. Everyone breathes a little easier. \"How shall we look for him?\" ask the ring heads.",
+      "listen": "lid",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "narration",
+      "text": "有人說，敲鍋蓋，叫全廣場兩千個人都站起來找，馬上就會有消息。豆豆的姊姊抓著碗，很小聲地說，她弟弟很怕很多人看他。上次在鎮上走丟，回來的時候大家圍著他笑，他有四天不肯出門。圈長說，那就五圈的大人先安靜地找。可是天要黑了。",
+      "en": "\"Let's wake up the whole square!\" says one man. Bean's sister holds the bowls tight. \"He hates it when people stare at him,\" she says quietly. \"Once he got lost in town, and they all laughed. He didn't leave the house for four days.\" But it is getting dark.",
+      "listen": "stare",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "choice",
+      "prompt": "大家都在等人說一句話。你會怎麼說？",
+      "options": [
+        {
+          "text": "「請全廣場一起找。天快黑了，越快越好。」",
+          "next": "a16a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-bean-all"
+            }
+          ]
+        },
+        {
+          "text": "「先請五圈的大人找，一堆火一堆火去問。」",
+          "next": "a16b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-bean-quiet"
+            }
+          ]
+        }
+      ]
+    },
+    "a16a": {
+      "type": "narration",
+      "text": "巴特把鍋蓋敲得噹噹響。兩千個人放下碗，一圈一圈站起來，那個聲音像下雨。消息從這一圈傳到那一圈，六歲，紅帽子，瞇瞇眼。還沒有數到一百，就有七個小孩讓大人牽過來，說他們下午看見過豆豆。每個人說的都不一樣。",
+      "en": "Bart bangs on a pot lid. Two thousand people put down their bowls and stand up, ring after ring, and it sounds like rain. \"Six years old! Red hat! Small eyes!\" In a moment, seven children are standing in front of you. They all saw Bean today, and they all say something different.",
+      "next": "b01"
+    },
+    "a16b": {
+      "type": "narration",
+      "text": "五圈的大人分頭去問，一人十堆火，蹲下來小聲地說。沒有人敲鍋蓋，別的圈還在喝湯，還有人在唱歌。這樣慢很多，天一格一格暗下去，姊姊手上的那碗湯已經不冒煙了。等七個小孩都找齊，火光已經照得出人的影子。",
+      "en": "The grown-ups from the five rings go from fire to fire and ask in low voices. The other rings are still eating, and someone is singing. It takes much longer. The sky gets darker, and the soup in his sister's hands gets cold. At last, you have seven children who saw Bean today.",
+      "listen": "singing",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "七個小孩在尤娜排隊的地方坐成一排。他們有的在吃手指，有的在抖腳。圈長說，一個一個來，慢慢講，誰也不會挨罵。你把每一句話都記下來，連沒有用的也記。葛蘭說過，還沒弄清楚以前，誰知道哪一句是沒有用的。",
+      "en": "The seven children sit down in a row. \"One at a time,\" says the ring head. \"Nobody is in trouble.\" You write down every word, even the words that seem useless. You can't know yet which ones will help.",
+      "listen": "useless",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "七個小孩說的話",
+      "text": "（下午只有兩輛車出去。載水車先走，往南邊溪邊去。巴特敲鍋蓋叫大家吃點心的時候，它已經走了。撿柴車是敲過鍋蓋以後，才往樹林那邊去的。兩輛都還沒有回來。車夫走以前，都只喊了一聲「走囉」。）\n\n第一個，男生，七歲：豆豆躲在載水車裡！我看見他的紅帽子，從水桶中間露出來。那時候還沒有吃點心。我很確定，全部的人裡面，只有他戴紅帽子。\n\n第二個，女生，八歲：不對，他沒有在水車。敲鍋蓋以後他還來跟我要蘿蔔。他說「噓」，然後就笑得眼睛不見了。我給他半根，他一面吃一面跑，往撿柴的那一邊跑。\n\n第三個，男生，五歲：我看到一隻雞。牠走得很快。\n\n第四個，男生，九歲：撿柴車要走的時候，有一個小孩從後面爬上去，頭髮翹翹的，我不認識他。我看人都是看帽子，他沒有戴，所以不是豆豆。\n\n第五個，女生，六歲：豆豆跟我說，他有一個很厲害的辦法，鬼一定會找錯地方。他說帽子很重要。他說這是祕密，叫我不要講。……我現在講了。他會不會生氣？\n\n第六個，男生，七歲：撿柴車上有毯子。毯子很厚，下面有稻草。我早上在那裡睡過，很舒服，一下子就睡著了。\n\n第七個，男生，四歲：我要回去喝湯。（給他湯以後，他說：豆豆跟我說，要是龍來了，就說你什麼都不知道。我什麼都不知道。）\n\n（第三個後來又說，那隻雞也沒有戴帽子。大家請他再想想有沒有看見別的，他想了很久，說，有，還有一隻雞。）",
+      "questions": [
+        {
+          "id": "q6-hide-seek-p02-1",
+          "level": "infer",
+          "prompt": "第一個和第二個說的好像相反。有沒有可能兩個人都對？",
+          "choices": [
+            "不可能，一定有一個人看錯了，或是在說謊",
+            "可能，豆豆坐水車出去又坐水車回來",
+            "可能，水車上的是他的帽子，人那時候還在廣場",
+            "可能，廣場上有兩個戴紅帽子的小孩"
+          ],
+          "answer": 2,
+          "explanation": "第一個只看見帽子，沒有看見臉；第二個在水車走了以後，還看見豆豆本人。帽子和人分開，兩句話就都對了。"
+        },
+        {
+          "id": "q6-hide-seek-p02-2",
+          "level": "infer",
+          "prompt": "第四個說「所以不是豆豆」。他為什麼會弄錯？",
+          "choices": [
+            "他認人只看帽子，豆豆已經把帽子放到別的地方了",
+            "他站得太遠，看不清楚那個人有多高",
+            "他跟豆豆吵架了，不想幫忙找",
+            "他記錯了，撿柴車那時候還沒有要走"
+          ],
+          "answer": 0,
+          "explanation": "他說「我看人都是看帽子」。頭髮翹翹的，正是剛拿掉帽子的樣子。他看見的是對的，想的那一步錯了。"
+        },
+        {
+          "id": "q6-hide-seek-p02-3",
+          "level": "interpret",
+          "prompt": "把七個人的話合起來，豆豆的「厲害辦法」是什麼？",
+          "choices": [
+            "坐上水車，跑到溪邊，讓大家找不到",
+            "請第五個小孩騙大家，說他去喝湯了",
+            "跟一隻雞換位子，讓鬼找到那隻雞",
+            "帽子放在水車上騙人，自己躲進撿柴車"
+          ],
+          "answer": 3,
+          "explanation": "第五個說「鬼一定會找錯地方」，第一個看見帽子在水車，第四個看見沒戴帽子的小孩爬上撿柴車，第六個說那裡有毯子，很好睡。"
+        }
+      ],
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "你還沒有把七張紙排好，第六十一圈的圈長已經從後面擠進來了。他是一個急性子的大叔，袖子捲到肩膀上，聽到「水車」兩個字就要往外跑。他說一定在水車，有人親眼看見，溪邊的水那麼急，不能再等了。",
+      "en": "You are still putting the papers in order when the head of ring sixty-one pushes in. He hears the words \"water cart,\" and he is ready to run. \"He's on the water cart!\" he says. \"Somebody saw him! We can't wait!\"",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "testify",
+      "speaker": "sleeve-head",
+      "prompt": "他把想到的說了一遍。哪幾句站不住？拿出小孩說的話。",
+      "claims": [
+        {
+          "text": "下午出去的車只有兩輛，豆豆一定在其中一輛上面。"
+        },
+        {
+          "text": "有人看見他坐在載水車裡，親眼看見的。",
+          "evidence": "hat",
+          "reply": "帽子？……他說的是帽子。對，沒有人說看見臉。"
+        },
+        {
+          "text": "水車出去以後，廣場上就沒有人再看見他了。",
+          "evidence": "radish",
+          "reply": "那時候他還在這裡，跟人家要蘿蔔？"
+        },
+        {
+          "text": "撿柴車上那個小孩沒戴帽子，所以是別人家的。",
+          "evidence": "plan",
+          "reply": "他把帽子拿去騙鬼了。所以沒有戴帽子的，才是他。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "hat",
+          "title": "第一個小孩說的",
+          "quote": "我看見他的紅帽子，從水桶中間露出來。"
+        },
+        {
+          "id": "radish",
+          "title": "第二個小孩說的",
+          "quote": "敲鍋蓋以後他還來跟我要蘿蔔。"
+        },
+        {
+          "id": "chicken",
+          "title": "第三個小孩說的",
+          "quote": "我看到一隻雞。"
+        },
+        {
+          "id": "plan",
+          "title": "第五個小孩說的",
+          "quote": "他有一個很厲害的辦法，鬼一定會找錯地方。"
+        }
+      ],
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "sleeve-head",
+      "text": "……那溪邊還去不去？",
+      "en": "So do we still go to the stream, or not?",
+      "next": "b04x"
+    },
+    "b04x": {
+      "type": "narration",
+      "text": "你心裡很想說不用了，都已經想得這麼清楚了。可是你想到下午，你也是這麼有把握，對著整個廣場喊。你把嘴巴閉起來，看著寇爾。他已經在綁鞋帶了，綁兩個結，又順手把旁邊一個大哥的也綁緊。",
+      "en": "You want to say no. You have worked it out so well! But this afternoon you were just as sure, and you shouted it to the whole square. So you say nothing and look at Cole. He is already tying his boots.",
+      "listen": "boots",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "去。想得再對，水邊還是要有大人先去看一眼。我帶三個人走，看完就吹哨子。",
+      "en": "We go. Even if you're right, a grown-up must check the water first. I'll take three men. When I'm done, I'll blow my whistle.",
+      "listen": "whistle",
+      "next": "b05x"
+    },
+    "b05x": {
+      "type": "narration",
+      "text": "圈長問，那水車那邊要不要我也去？寇爾說不用，溪邊的石頭滑，人多了反而要照顧人。他要你記得一件事，小孩不要自己跑去水邊找，找人的人要是也不見了，大家就要找兩個。小龍趕快把伸出去的那隻腳收回來。",
+      "en": "\"Should I come, too?\" asks the ring head. \"No,\" says Cole. \"The stones by the water are wet. And children must never go there alone to look for someone. If you get lost, too, we'll have to find two.\" The dragon pulls back the foot that he has already put forward.",
+      "listen": "stones",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "寇爾帶著人往南邊跑了，燈在他們手上一跳一跳的。你跟第六十三圈的圈長去找修車的大叔，他中午才替兩輛車換過車軸。他聽完，放下槌子，從工具箱裡翻出一塊木板，上面記著每一輛車的毛病。他說車子跟人一樣，走路都有自己的樣子。",
+      "en": "Cole and his men run south, and their lamps go up and down in the dark. You find the wheel mender, who worked on both carts at noon. He takes out a board with notes about every cart. \"Carts are like people,\" he says. \"Each one has its own way of walking.\"",
+      "listen": "notes",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "cart-fixer",
+      "text": "兩輛的左邊後輪，邊上都缺了一小塊，每滾一圈，就在地上壓一個印。水車輪子大，從這邊到那邊五掌多。柴車的，四掌。",
+      "en": "Both of them have a back wheel with a small piece missing, so it leaves a mark on the ground every time it goes around. The wheel on the water cart is a bit more than five hands across. The other one is four.",
+      "listen": "mark",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "大路口在廣場的最南邊，今天傍晚下過幾滴雨，泥是軟的。希爾薇和達克已經提著燈在那裡等了。地上的車輪印疊在一起，有來的，有去的，有昨天的，有今天的，像一大盤麵條。你蹲下去看了半天，看不出哪一條是哪一條。",
+      "en": "The south road is soft, because there was a little rain this afternoon. Sylvie and Dirk are waiting there with two lamps. The ground is covered with wheel tracks, new ones and old ones, one on top of another. They look like a big plate of noodles.",
+      "listen": "noodles",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "dirk",
+      "text": "不要看線，看缺角的印子。一個印子到下一個印子，就是輪子滾一圈。滾一圈有多長，你算得出來嗎？",
+      "en": "Don't look at the lines. Look for the marks from the missing piece. From one mark to the next, the wheel goes around once. Can you work out how far that is?",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "choice",
+      "prompt": "撿柴車的輪子，從這邊到那邊四掌寬。它滾一圈，兩個印子大約隔多遠？",
+      "options": [
+        {
+          "text": "八掌，寬度的兩倍",
+          "next": "c04x"
+        },
+        {
+          "text": "十六掌，四個寬度",
+          "next": "c04y"
+        },
+        {
+          "text": "十二掌半，三個寬度多一點",
+          "next": "c04"
+        }
+      ]
+    },
+    "c04x": {
+      "type": "narration",
+      "text": "你拿繩子去量燈座的底。繞一圈，拉直，再拿它的寬度去比，一個、兩個、三個，後面還多出一小截。你不用再算，兩個寬度根本繞不完。那四掌寬的輪子，就是三個四掌，再多一點點。",
+      "en": "You put a string around the bottom of the lamp and pull it straight. Then you measure how many times the lamp fits along it. One, two, three, and a bit more. Two is not nearly enough. So for this wheel, it is three times four hands, and a bit more.",
+      "next": "c04"
+    },
+    "c04y": {
+      "type": "narration",
+      "text": "達克說，那要是輪子是方的，就對了。他從口袋裡掏出繩子，在燈座底下繞一圈，拉直給你看，三個寬度，再多一小截，不到四個。四掌寬的輪子，三個四掌十二，再加一點點。十六掌的那一種，是水車的。",
+      "en": "\"That would be right for a square wheel,\" says Dirk. He puts a string around the bottom of the lamp and pulls it straight. It is three times as long as the lamp is wide, and a bit more. So the cart you want is twelve and a half. Sixteen is the water cart!",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "你們在麻繩上打了兩種結，一種隔十二掌半，一種隔十六掌，兩個人拉著繩子，沿著泥地往前比。十六掌的印子，一路往左邊的小路去了，那邊是溪。十二掌半的，走到大石頭旁邊，往右彎，進了樹林。泥裡面還黏著幾根稻草。",
+      "en": "You tie knots in a rope, some twelve and a half hands apart, and some sixteen. Then you and Dirk carry it along the road. The marks that are sixteen apart go left, to the stream. The other ones turn right at a big stone, and they go into the woods. There is some straw in the mud.",
+      "listen": "knots",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "左邊遠遠的地方，傳來一長兩短的哨子聲。那是寇爾。溪邊沒有人，水車停在那裡洗桶子，桶子中間塞著一頂紅帽子。達克把哨子聲跟大家解釋一遍，說完停了一下，又說，帽子是乾的。你這才發現，自己剛才一直沒有吸氣。",
+      "en": "Far away on the left, you hear Cole's whistle, one long and two short. There is nobody at the stream. There is only a red hat between the water barrels. \"And the hat is dry,\" says Dirk. Only now do you notice that you were not breathing.",
+      "listen": "dry",
+      "next": "c05x"
+    },
+    "c05x": {
+      "type": "narration",
+      "text": "姊姊本來不肯留在廣場。希爾薇請她做一件事，在路口的石頭上點一盞燈，顧好它，不要離開，這樣大家回來才找得到路。姊姊點點頭，把湯放在膝蓋上，兩隻手圍著碗。你回頭看了三次，那一點光都在。",
+      "en": "Bean's sister wants to come with you. \"I need you for something else,\" Sylvie tells her. \"Keep a lamp burning on this stone, and stay with it, so that we can all find our way back.\" You look over your shoulder three times. The little light is always there.",
+      "listen": "shoulder",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "進樹林以前，希爾薇把大家排好。達克拿一盞燈走最前面，她拿另一盞走最後面，你走中間，手拉著繩子，繩子的另一頭綁在小龍身上。她說，腳看路，耳朵聽，誰要停下來，先喊一聲再停。小龍從來沒有這麼聽話過。",
+      "en": "Before you go into the woods, Sylvie puts everyone in order. Dirk walks in front with one lamp, and she walks behind with the other. You stay in the middle and hold a rope tied to the dragon. \"If you need to stop, say so first,\" she says.",
+      "next": "c06x"
+    },
+    "c06x": {
+      "type": "narration",
+      "text": "走著走著，小龍停下來，全部的人也跟著停。前面的草叢沙沙響了兩下，有兩隻亮亮的眼睛。達克把燈舉高，希爾薇的手放在你肩膀上。草叢裡慢慢走出來一隻雞。牠看看你們，從隊伍中間穿過去，往廣場的方向走了，走得很快。",
+      "en": "The dragon stops, so everyone stops. Something is moving in the grass, and two eyes are shining there. Dirk lifts his lamp. Out of the grass comes a chicken. It looks at you all, walks right through the middle of your line, and hurries off toward the square.",
+      "next": "c06y"
+    },
+    "c06y": {
+      "type": "line",
+      "speaker": "dirk",
+      "text": "……那個五歲的，說的是真的。",
+      "en": "So that five-year-old was telling the truth.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我聞到了。蘿蔔、稻草、還有……還有一個沒有洗腳的。是他！",
+      "en": "I can smell something! Radish, and straw, and feet that nobody has washed. That's him!",
+      "listen": "radish",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "點名點不完的旗子",
+      "text": "樹林的路不寬，兩旁的樹把天空遮住了。走了大約兩首歌那麼久，前面有光，還有一個很大的聲音。\n\n「再來一次！報數！」\n\n撿柴車停在路中間，車上的柴堆得高高的。車夫、他的太太、兩個大人，還有一個拿著小斧頭套子的大男孩，五個人在路邊站成一排，站得很直，臉都是垮的。他們對面立著一面旗子。那面旗破得只剩一半，旗桿上纏著墨線，沒有人拿著，自己站在路中間，誰想走過去，它就橫著一掃。\n\n「一！」車夫喊。\n\n「二！」\n\n「三！」\n\n「四！」\n\n「五！」大男孩喊完，打了一個大哈欠。\n\n旗子不動了，旗面鼓起來，好像在想事情。\n\n「六呢？」\n\n「沒有六！」車夫說，「旗子大哥，我們一共就五個人！我們已經報了三十四次了！」\n\n「六個。」旗子說，「我看見六個。有一個沒有喊『有』。再來一次，報數！」\n\n「它數錯了，」車夫看見你們的燈，差一點要哭出來，「它一直多數一個。我們天還亮著就在這裡了，馬都睡著了。你們去跟它說好不好，五個，就是五個！」\n\n你沒有回答他。你看著那輛車。\n\n車上的柴堆得很高，柴的前面，靠近車夫坐的地方，鋪著一條厚厚的毯子。毯子底下露出一點稻草。毯子的中間鼓起來一塊，不大，大概跟一隻縮起來的狗差不多。\n\n那一塊，慢慢地，高起來一點，又低下去一點。\n\n你想跑過去，手上的繩子拉住了你。希爾薇在後面說：「先停，還有它。」旗子已經轉過來了，破掉的那一邊在風裡啪啪地響。它看見你們四個，鼓得更大了。\n\n「好極了，」它說，「七、八、九、十。全部排好！」",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "line",
+      "speaker": "torn-banner",
+      "text": "有人走了，都不說一聲！早上點名是全的，晚上就少了！從現在起，一個也不准走！",
+      "en": "People go away, and they never tell me! In the morning everyone is here, and by night someone is gone! From now on, nobody leaves!",
+      "listen": "leaves",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "你把心石握在手裡。你知道它在氣什麼。你也喊過一次，都找到了，喊得很大聲，喊完就去喝湯。它一個人站在這條路上，喊了不知道多少次，每一次都不肯說「都到了」，因為真的沒有到。希爾薇拍拍你的背，說，去吧，它在等人幫它數完。",
+      "en": "You hold your heart stone tight. You know why it is so angry. You once shouted that everyone was found, and then you went to have soup. But this banner has never said that, because it was never true. \"Go on,\" says Sylvie. \"It needs somebody to help it finish counting.\"",
+      "listen": "banner",
+      "next": "b1"
+    },
+    "b1": {
+      "type": "battle",
+      "foe": "torn-banner",
+      "tune": {
+        "level": 5
+      },
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "「旗在人在，旗倒人扶，晨起點名，無一遺漏。」念完，墨線一條一條鬆開了，舊旗子垂下來，靠在路邊的樹上，喘了幾口氣。它的聲音變小了，變得有一點不好意思。它說，它剛才好像很兇，可是有一句話，它還是想說清楚。",
+      "en": "Its true name comes back, and the ink lines fall away. The old flag leans against a tree and rests for a while. Now its voice is much smaller. \"I think I was rather rude,\" it says. \"But there is one thing I must say.\"",
+      "listen": "rude",
+      "next": "d03x"
+    },
+    "d03x": {
+      "type": "narration",
+      "text": "車夫的腳一軟，就在路邊坐下來。他說，站了大半個晚上，他現在才敢承認，報到第二十次的時候，他自己也開始懷疑是不是真的有六個。他還偷偷數過自己的手指頭，數了兩遍。大男孩說，他也數了，他連馬都算進去過。",
+      "en": "The driver's legs give way, and he sits down by the road. \"After the first twenty times, I started to wonder,\" he says. \"I even counted my own fingers.\" \"Me, too,\" says the big boy. \"Once I tried counting the horse.\"",
+      "listen": "fingers",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "torn-banner",
+      "text": "我沒有數錯。真的是六個。……那邊那一個，從頭到尾都沒有答應。我怕他是出事了。",
+      "en": "I did not count wrong. There really are six. That one over there never answered me, and I was afraid that something had happened to him.",
+      "listen": "answered",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "希爾薇爬上車，一手提著燈，把毯子掀開。豆豆縮在稻草裡，臉睡得紅紅的，嘴角還黏著一點蘿蔔，手裡抱著一根柴，抱得很緊。車夫的太太用手摀住嘴巴，那條毯子，她中午就鋪在那裡，出發的時候沒有掀開來看過。",
+      "en": "Sylvie climbs onto the cart and lifts the blanket. There is Bean, curled up in the straw. His cheeks are red, and there is a bit of radish by his mouth. He is holding a piece of wood in his arms. The driver's wife covers her mouth. She never looked under there before they left.",
+      "listen": "blanket",
+      "next": "d05x"
+    },
+    "d05x": {
+      "type": "narration",
+      "text": "沒有人說話。車夫的臉慢慢白了。他說，等一下，那個毯子上面，他本來還要再疊兩捆柴的，是旗子一直叫他報數，才沒有疊成。說完他走到旗子前面，把帽子拿下來，不知道該跟一面旗子說什麼，就很用力地跟它的旗桿握了握手。",
+      "en": "Nobody speaks. The driver turns white. \"I was going to put two more loads of wood on top of that blanket,\" he says at last. \"I didn't, because that flag kept making me count.\" He walks over to the flag, takes off his hat, and shakes its pole as if it were a hand.",
+      "listen": "loads",
+      "next": "d05y"
+    },
+    "d05y": {
+      "type": "line",
+      "speaker": "firewood-driver",
+      "text": "你要我再報幾次都可以。一百次也可以。",
+      "en": "I'll count for you as many times as you want. I'll do it a hundred times.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "她把手背放在他的額頭上，又聽聽他的呼吸，再輕輕叫他的名字。叫到第三聲，豆豆睜開眼睛。他看看燈，看看樹，看看一面靠在樹上的破旗子，最後看見一隻龍的鼻子，離他只有一個拳頭遠。他想了一下。",
+      "en": "She feels his forehead and listens to him breathe. Then she says his name softly, three times. Bean opens his eyes. He sees a lamp, some trees, and an old flag. Then he sees a dragon's nose, very close to his own. He thinks about this for a moment.",
+      "listen": "forehead",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "bean-boy",
+      "text": "……我贏了嗎？",
+      "en": "Did I win?",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你贏了。你贏太多了。下次可不可以少贏一點！",
+      "en": "You won. You won much too much! Next time, could you please win a little less?",
+      "next": "d08x"
+    },
+    "d08x": {
+      "type": "narration",
+      "text": "豆豆自己伸手去摸帽子，摸到一頭稻草，才想起來帽子放在哪裡。你告訴他，寇爾叔叔幫他拿著，是乾的。他鬆了一口氣，說那頂是姊姊織的，織了兩次，第一次太大，可以當袋子。說到姊姊，他就不說話了，把手上那根柴握緊。",
+      "en": "Bean feels for his hat, but there is only straw in his hair. \"Mister Cole has it,\" you tell him, \"and it's dry.\" \"My sister made that,\" he says. \"She made it twice. The first one was so big that you could carry radishes in it.\" Then he remembers his sister, and he goes quiet.",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "大家都笑了，笑得很小聲，有人笑到一半去擦眼睛。你走到車子旁邊，把那件事告訴豆豆。你說，是你喊都找到了，你沒有數。豆豆聽得很認真，瞇著眼睛想了想，說，沒關係，他也沒有跟別人說他在哪裡。他問你，南瓜湯還有沒有。",
+      "en": "Everyone laughs quietly, and someone wipes his eyes. You go up to the cart. \"I was the one who said we'd found everybody,\" you tell him. \"I didn't count.\" Bean thinks about it. \"That's all right,\" he says. \"I didn't tell anyone where I was. Is there any soup left?\"",
+      "listen": "count",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "回去的路上，豆豆坐在車夫太太旁邊，身上包著毯子。舊旗子說它可不可以一起走，它站在路上好多年了，每天都有人從它前面過去，沒有人停下來讓它數完。車夫想了想，把它插在車尾巴。走沒兩步，它喊了一聲報數，這次有十個人答應。",
+      "en": "On the way back, Bean sits next to the driver's wife with the blanket around him. \"May I come, too?\" asks the old flag. The driver puts it on the back of the cart. After a few steps, it calls for a count, and this time ten people answer.",
+      "next": "d10x"
+    },
+    "d10x": {
+      "type": "narration",
+      "text": "走到一半，豆豆睡著了，頭靠在車夫太太的手臂上，手還是抱著那根柴。車夫把車趕得很慢，碰到石頭就先停一下，再慢慢繞過去。每走一段，舊旗子就很小聲地報一次數，像在哼歌，數到六號，它自己替他答了一聲有。",
+      "en": "Halfway home, Bean falls asleep again, still holding his piece of wood. The driver goes slowly around every stone. Now and then the old flag counts everyone in a low voice, like a song. When it gets to number six, it answers for him.",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "branch",
+      "if": {
+        "flag": "q6-bean-all"
+      },
+      "then": "d12a",
+      "else": "d12b"
+    },
+    "d12a": {
+      "type": "narration",
+      "text": "廣場的火全部亮著。兩千個人都沒有睡，站在路兩邊等。看見車子，有人大喊一聲：「找到了！」整個廣場一起歡呼，鍋蓋、湯匙、木桶，能敲的都在敲。豆豆的臉白了，把毯子拉起來蓋住頭。車子從這一頭走到那一頭，他都沒有拿下來。",
+      "en": "All the fires in the square are burning. Two thousand people have waited up, and they stand on both sides of the road. \"They found him!\" someone shouts, and everybody cheers and bangs on pots. Bean turns pale. He pulls the blanket over his head, and he keeps it there.",
+      "listen": "cheers",
+      "next": "e01"
+    },
+    "d12b": {
+      "type": "narration",
+      "text": "廣場上靜靜的，大部分的火都蓋起來了，只有五堆還亮著。姊姊坐在路口的石頭上，膝蓋上放著一碗湯，拿兩件衣服包住。她站起來，沒有喊，把湯遞過去，說，還溫溫的。豆豆說，喔。他坐在她旁邊，一口一口喝完了。",
+      "en": "The square is quiet, and only five fires are still burning. Bean's sister is sitting on a stone by the road. There is a bowl on her knees with two coats around it. She does not shout. \"It's still warm,\" she says, and she gives it to him. He sits down next to her and drinks it all.",
+      "listen": "coats",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "塔底的燈還亮著。喬安說，天平衛士從傍晚聽說少一個，就把左右兩個秤盤都放在地上，一動也不動。有人問牠怎麼了，牠說，少一個，不能秤。有人告訴牠找到了，牠說，牠沒有看到。你帶豆豆走進去，他拉著你的衣角。",
+      "en": "The lamp is still on in the tower. \"The guard of the scales has kept both pans on the floor all this time,\" says Joanna. \"It says that one is missing, so it can't weigh anything. We told it he was back, but it hasn't seen him.\" You bring Bean in. He is holding your sleeve.",
+      "listen": "pans",
+      "next": "e01x"
+    },
+    "e01x": {
+      "type": "narration",
+      "text": "路上他一直在練習要說什麼。先練「對不起」，又練「我沒有不見」，又問你，他需不需要告訴牠帽子的事。你說，說你想說的就好。走到牠面前，他抬起頭，牠好高，一隻手放下來，就跟他整個人一樣大。他把練過的全部忘光了。",
+      "en": "On the way, he practiced what to say. First it was \"I'm sorry,\" and then \"I was never lost.\" He even asked if he should tell it about the hat. \"Say what you like,\" you told him. But now it is standing in front of him, so tall that he must lean back to see its face, and he forgets every word.",
+      "listen": "practiced",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "line",
+      "speaker": "bean-boy",
+      "text": "……我回來了。",
+      "en": "I'm back.",
+      "next": "e02x"
+    },
+    "e02x": {
+      "type": "narration",
+      "text": "你本來想幫他多說幾句，說他去了哪裡，為什麼回來得這麼晚。話到嘴邊，你又吞回去了。這三個字，他自己說得很清楚。喬安站在旁邊，把抹布折過來，又折過去，一直看著牆角。姊姊站在門口，沒有走進來，只把燈提高了一點。",
+      "en": "You want to help him and explain where he has been. But you close your mouth again. He said it clearly all by himself. Joanna folds her cloth and looks hard at the wall. His sister does not come in. She only holds her lamp a little higher.",
+      "listen": "clearly",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "narration",
+      "text": "那麼大的一個身體彎下來，彎得很慢，一直彎到跟他的眼睛一樣高。牠看了一下，嗯了一聲，站直，把兩個秤盤一起拿起來。盤子晃了晃，平了。豆豆在底下抬著頭看，看了很久，然後把身上一根稻草拿下來，放在左邊的盤子裡。",
+      "en": "The big guard bends down until its eyes are as low as his. It looks at him and says, \"Hm.\" Then it stands up and lifts both pans. They move a little, and then they are even. Bean takes a piece of straw off his shirt and puts it in one of the pans.",
+      "listen": "lifts",
+      "next": "e03f"
+    },
+    "e03f": {
+      "type": "branch",
+      "if": {
+        "flag": "q6-bean-all"
+      },
+      "then": "d13a",
+      "else": "d13b"
+    },
+    "d13a": {
+      "type": "narration",
+      "text": "豆豆躲在姊姊背後，躲了三天，湯也在背後喝。第四天早上，有一個小孩走過去，對著姊姊的背後說，我也躲太久過，躲在雞籠旁邊，出來的時候大家都回家了。說完就走了。下午又來一個。後來排了一小排，都是來說自己躲太久的。聽到第九個，豆豆把頭伸出來問，那隻雞呢？",
+      "en": "Bean hides behind his sister for three days. He even has his soup there. On the fourth day, a boy comes up and talks to her back. \"I once hid too long, too,\" he says. \"When I came out, everyone had gone home.\" Then another child comes, and another. After the ninth one, Bean puts out his head. \"What about the chicken?\" he asks.",
+      "next": "e04"
+    },
+    "d13b": {
+      "type": "narration",
+      "text": "可是第六十一圈的圈長沒有去睡。他後來才聽人說，第六十三圈的圈長傍晚就看出數目不對，自己一個人加了一遍又一遍，差不多有煮一鍋湯那麼久，才讓別的圈知道。他走過去，臉很紅。兩個大人站在火邊，中間隔了好幾步。",
+      "en": "But the head of ring sixty-one is not asleep. He has just heard that the other ring head knew first, and that he sat there and added alone for as long as it takes to cook a pot of soup. He walks over to him with a red face.",
+      "listen": "asleep",
+      "next": "d14b"
+    },
+    "d14b": {
+      "type": "line",
+      "speaker": "sleeve-head",
+      "text": "我有四個小孩。要是我早一點知道，我可以叫他們去想。……你怕吵到人，我懂。可是你要告訴我。",
+      "en": "I have four children. If I had known earlier, I could have asked them. You didn't want to scare people. I understand that. But you should have told me.",
+      "listen": "earlier",
+      "next": "d15b"
+    },
+    "d15b": {
+      "type": "line",
+      "speaker": "paper-head",
+      "text": "是。我應該說的。我那時候在想，也許我只是加錯了。……下次，我加錯也先告訴你。",
+      "en": "You're right. I should have told you. I kept thinking that I had just added it up wrong. Next time I'll tell you, even if I'm wrong.",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "narration",
+      "text": "過了幾天，五個圈的小孩又要玩。圈長拿出那張寫滿規矩的紙，看了看，把它翻到背面，請大家一起重新想。這次不寫字，先用講的，講到每一個人都會背，連四歲那個要回去喝湯的都會背。最後才寫下來，寫的人是你。",
+      "en": "A few days later, the children want to play again. The ring head turns over his long list of rules. \"Let's think of new ones together,\" he says. This time, they say the rules out loud until even the four-year-old knows them. Only then do you write them down.",
+      "next": "e04x"
+    },
+    "e04x": {
+      "type": "narration",
+      "text": "有人說，那躲起來以前，要把地方寫在紙上，交給圈長。第四個小孩說，不行，圈長會不小心看那個地方，一看就輸了。小龍馬上看著天空，假裝牠從來沒有做過這種事。大家想了半天，最後想到一個辦法，跟一個自己選的夥伴說就好。",
+      "en": "\"We could write down our places and give them to the ring head,\" says one child. \"No!\" says another. \"He'll look at them, and then the seeker will know!\" The dragon stares at the sky as if he had never done such a thing. At last they agree. You only have to tell one friend.",
+      "listen": "agree",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "order",
+      "prompt": "「報圈」是新的捉迷藏。把一回合照順序排好",
+      "items": [
+        "每個人先跟一個夥伴說，自己要躲在哪一帶",
+        "鬼趴著數到一百，大家去躲",
+        "鬼找到不想找了，就大喊一聲「回來」",
+        "每個人跑回自己的圈，喊自己的數字",
+        "數字全部到齊，這一回合才算完"
+      ],
+      "hint": "躲之前和結束的時候，各多做一件事",
+      "explanation": "先說好，萬一出了事，有一個人知道去哪裡找。最後報數，少一個也不算完，誰也不能只看一眼就說都找到了。",
+      "next": "p03"
+    },
+    "p03": {
+      "type": "passage",
+      "title": "報圈",
+      "text": "【第六十三圈的圈長說，大家背好，你寫】\n\n一、不可以躲的地方有三個：車上、箱子裡、麻袋堆。車子會走，箱子會卡住，麻袋會倒。這三個，先說，每次玩都先說，有新來的就再說一次。\n二、躲以前，找一個夥伴，跟他說你在哪一帶。他不可以告訴鬼。真的找不到你的時候，他一定要告訴大人。\n三、鬼喊「回來」，不管躲得多好，都要回來。回來不算輸。\n四、每個人喊自己的數字。龍是最後一號。\n五、少一個，就還沒有玩完。\n\n【車夫們加的】\n車子出去以前，拍車板三下，喊「有沒有人」，等一下，再掀開毯子看一眼，也看車底。不要只聽。睡著的人不會答應。\n（我那天就是沒有看。我太太說，這一條要寫大一點。）\n\n【豆豆說，姊姊寫】\n我那個辦法是真的很厲害。帽子放在水車，鬼就去找帽子。\n可是我忘了，姊姊也會去找帽子。\n我在車上有聽到人家叫一次「都找到了」。我想，那我再躲一下，他們就會知道還有我。然後我就睡著了。\n毯子裡面很暖，有太陽的味道。醒來那麼多人看我，我不喜歡。龍看我，我喜歡。\n草蚱蜢姊姊說，她那天也給人家數錯了，數到別圈去。她多一個，我少一個，加起來沒有人發現，差一點就剛剛好。\n所以我現在喊數字都喊很大聲。二十五！\n\n【舊戰旗請人代寫】\n從前我只會喊，不會問人家去了哪裡。昨天有一個去送柴，走以前先來跟我說一聲。我等他，等得很高興。\n今天報數，全部都有答應。",
+      "questions": [
+        {
+          "id": "q6-hide-seek-p03-1",
+          "level": "infer",
+          "prompt": "豆豆聽見有人喊「都找到了」，為什麼反而不出來？",
+          "choices": [
+            "他在車上睡著了，那一聲沒有聽見",
+            "他怕出來以後會挨姊姊的罵",
+            "他生氣了，想讓大家多找一會兒",
+            "他以為再躲一下，別人就會發現還少了他"
+          ],
+          "answer": 3,
+          "explanation": "他說「我再躲一下，他們就會知道還有我」。他相信會有人數。沒有人數，他就一直等，等到睡著了。"
+        },
+        {
+          "id": "q6-hide-seek-p03-2",
+          "level": "infer",
+          "prompt": "「她多一個，我少一個，加起來沒有人發現」，跟端湯的那五張紙有什麼關係？",
+          "choices": [
+            "五張紙的總數是對的，所以不用再找",
+            "二十六和二十四湊在一起，看起來像只是坐錯了圈",
+            "草蚱蜢姊姊那一圈也是二十四，所以她也走丟了",
+            "五張紙都寫錯了，要全部重寫一次"
+          ],
+          "answer": 1,
+          "explanation": "第六十一圈多一個，圈長就說還給少的那一圈就好。多的那一個，差一點把少的那一個蓋過去了，要五張全部加起來才看得見。"
+        },
+        {
+          "id": "q6-hide-seek-p03-3",
+          "level": "evaluate",
+          "prompt": "車夫寫「不要只聽」。哪一件事最能說明，這一條為什麼要加？",
+          "choices": [
+            "小龍數到一百的時候，一直偷看別人",
+            "姊姊替他盛了湯，放到涼掉了",
+            "旗子在路上報了三十四次數，第六個一直沒有回答",
+            "第三個小孩說他只看到一隻雞"
+          ],
+          "answer": 2,
+          "explanation": "豆豆在車上睡著了，旗子喊那麼大聲他也沒有答應。所以喊完還要掀開毯子，用眼睛看一次。"
+        }
+      ],
+      "next": "e06"
+    },
+    "e06": {
+      "type": "narration",
+      "text": "新的玩法第一次玩，輪到小龍躲。牠聽完三個不可以躲的地方，很認真地跟你說，牠要躲在煮湯棚那一帶，叫你不要告訴別人。鬼還沒有數到二十，全廣場的人都看見一隻龍，鼻子貼著一根柱子，眼睛閉得緊緊的。",
+      "en": "In the first game with the new rules, the dragon hides. \"I'll be near the soup shed,\" he whispers to you. \"Don't tell anyone!\" Before the seeker gets to twenty, the whole square can see a dragon with his nose against a thin post and his eyes shut tight.",
+      "listen": "whispers",
+      "next": "e07"
+    },
+    "e07": {
+      "type": "narration",
+      "text": "沒有人說破。鬼從牠身邊走過去三次，最後大喊一聲「回來」。每一圈都響起數字，一個接一個，一，二，三，跑過來的腳步聲咚咚咚的。小龍喊了最後一號，喊得最大聲，喊完轉頭看了看豆豆。豆豆也在，喊二十五，瞇著眼睛在笑。",
+      "en": "Nobody says a word. The seeker walks past him three times and then shouts, \"Come back!\" Children run to their rings and call out their numbers. The dragon shouts the last number, louder than anyone. Then he looks over at Bean. Bean is there, too. He is laughing, so you can't see his eyes.",
+      "next": "e08"
+    },
+    "e08": {
+      "type": "branch",
+      "if": {
+        "flag": "q6-bean-all"
+      },
+      "then": "x01",
+      "else": "x02"
+    },
+    "x01": {
+      "type": "ending",
+      "endingId": "bean-all",
+      "title": "兩千個人一起找豆豆",
+      "entry": "我喊都找到了，其實沒有數，少了豆豆。全廣場一起找，很快就問到了線索。他把帽子放在水車騙人，自己在撿柴車上睡著。回來的時候大家歡呼，他反而躲了三天。現在我們玩捉迷藏，最後都要報數字，少一個就不算完。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 45
+        }
+      ]
+    },
+    "x02": {
+      "type": "ending",
+      "endingId": "bean-quiet",
+      "title": "五堆火等豆豆回來",
+      "entry": "捉迷藏那天，我沒有數就喊結束，少了一個六歲的。我們先安靜地找，比較慢，豆豆沒有給人家圍著看。可是第六十一圈的圈長很生氣，說我們應該早一點告訴他，後來說開了。舊戰旗一直說有六個人，它從頭到尾都沒有數錯。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 45
+        }
+      ]
+    }
+  }
+}

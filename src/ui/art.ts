@@ -66,7 +66,8 @@ export const PEOPLE: Readonly<Record<string, string>> = {
   薩羅: 'rope-saro',
   汀娜: 'granny-ink', 赫姆: 'hemm', 尼可: 'nico', 珂拉: 'cora', 埃德: 'edd', 佩格: 'peg', 羅德: 'rhodes', 約恩: 'yorn', 炘妮: 'bread-girl', 莉絲: 'sitter-liss', 葛瑞: 'grinder-grey', 小蘆: 'ribbon-woman', 小八: 'little-eight', 哈維: 'captain',
   // 六年級支線（docs/npc-list.md）
-  大鬍子的大哥: 'big-beard', 修車的大叔: 'cart-fixer', 賣掃把的老木: 'broom-mu', 賣畚箕的老木: 'pan-mu', 趕車的大叔: 'birch-driver', 管糧車的大哥: 'cart-boss', 第十七圈的圈長: 'ring-head', 說話小聲的太太: 'soft-wife', 第六十二圈的圈長: 'other-head', 帶蘿蔔的阿嬤: 'radish-granny', 放石子的小男孩: 'stone-boy', 新婚的先生: 'groom', 新婚的太太: 'bride', 養羊的阿伯: 'goat-uncle', 黑山羊: 'black-goat', 很有學問的先生: 'arrow-man', 小栗: 'little-chestnut',
+  大鬍子的大哥: 'big-beard', 修車的大叔: 'cart-fixer', 賣掃把的老木: 'broom-mu', 賣畚箕的老木: 'pan-mu', 趕車的大叔: 'birch-driver', 管糧車的大哥: 'cart-boss', 第十七圈的圈長: 'ring-head', 說話小聲的太太: 'soft-wife', 第六十二圈的圈長: 'other-head', 帶蘿蔔的阿嬤: 'radish-granny', 放石子的小男孩: 'stone-boy', 新婚的先生: 'groom', 新婚的太太: 'bride', 養羊的阿伯: 'goat-uncle', 黑山羊: 'black-goat', 很有學問的先生: 'arrow-man', 小栗: 'little-chestnut', 兩村的小石斗: 'grain-measure-restored', 破破的舊戰旗: 'torn-banner-restored', 飛走的說明頁: 'loose-page-restored',
+  米羅: 'miro', 羅莎: 'rosa', 梨樹村的村長: 'pear-chief', 石碗村的村長: 'bowl-chief', 木匠師傅: 'carpenter', 箍桶師傅: 'cooper', 第六十三圈的圈長: 'paper-head', 第六十一圈的圈長: 'sleeve-head', 豆豆的姊姊: 'bean-sister', 豆豆: 'bean-boy', 編草蚱蜢的小女孩: 'grass-girl', 撿柴車的車夫: 'firewood-driver', 補鞋的大叔: 'shoe-uncle', 單腳站的先生: 'one-foot', 打瞌睡的阿嬤: 'nap-granny', 顧稻草人的男孩: 'straw-boy', 抱嬰兒的太太: 'baby-mother', 種南瓜的大嬸: 'pumpkin-aunt', 磨刀的蓓塔: 'beta', 阿福: 'afu', 阿福的太太: 'afu-wife',
   布蘭: 'bran', 茉莉: 'molly', 老師: 'teacher', 皮普: 'pip', 希爾薇: 'sylvie',
 };
 /** 沒有這個表情時，依序改用相近的 */

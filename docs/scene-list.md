@@ -2121,6 +2121,20 @@
 | `q6-goat-shed--b10` | 轉折 | 燈光下的量糧棚，黑山羊舔著剛生的小羊，另一隻小羊四隻腳張開，搖搖晃晃站著；阿伯跪在旁邊，繩子外面一排人屏住呼吸 | `goat-uncle`、`player`、`kober`、`groom`、`bride` |
 | `q6-three-left--a04` | 轉折 | 小攤車上一塊紅漆牌子寫著 THREE LEFT，底下三個蘋果；地上畫著往左的箭頭，隊伍的尾巴歪到遠遠的外牆邊；戴帽子的攤販笑到蹲在地上 | `finn`、`arrow-man`、`queue-girl`、`player` |
 | `q6-twenty-one--a15` | 轉折 | 傍晚的糧車旁，三歲的小男孩光著腳，把手放在小龍伸出來的一根爪子上；女騎士的手墊在爪尖下面，姊姊停下針看著 | `little-chestnut`、`dragon`、`dana`、`sylvie` |
+| `q6-box-and-barrel--t01` | 章回頁 | 廣場南邊，一個方木箱和一個圓木桶並排放在地上，兩個村子的人各站一邊；兩個老村長同時張著嘴搶話，幼龍歪著頭看，中間空著一條沒有人踩的路 | `pear-chief`、`bowl-chief`、`player`、`sylvie`、`dragon` |
+| `q6-box-and-barrel--t02` | 章回頁 | 傍晚，一條金黃色的麥稈路從塔門鋪到乾草堆，戴白花的新娘子走在上面，花瓣跟麥稈一起落下來；兩邊的人站亂了，胖胖的師傅舉著鍋蓋當鑼 | `rosa`、`miro`、`bart`、`dragon`、`joanna`、兩村的人 |
+| `q6-box-and-barrel--d03` | 轉折 | 棚子裡，木匠和箍桶師傅把手一起伸進橫倒的方箱，臉靠得很近，孩子在旁邊提著燈 | `carpenter`、`cooper`、`player` |
+| `q6-hide-seek--t01` | 章回頁 | 煮湯棚邊，馬那麼大的龍把鼻子貼在一根細柱子上，閉緊眼睛，尾巴上掛著一籃蘿蔔；後面一群小孩摀著嘴笑 | `dragon`、`player`、`queue-cook`、小孩們 |
+| `q6-hide-seek--t02` | 章回頁 | 夜裡的樹林小路，一輛堆滿木柴的車停在中間，五個人筆直站成一排；破了一半的舊戰旗自己立在路上，車上的毯子鼓起小小一塊，遠處有兩盞燈 | `firewood-driver`、`torn-banner`、`player`、`sylvie`、`dirk`、`dragon` |
+| `q6-hide-seek--e03` | 轉折 | 塔底，高大的石衛士彎下腰，眼睛跟一個六歲小男孩一樣高，兩個秤盤放在地上；姊姊提燈站在門口 | `scale-sentinel`、`bean-boy`、`bean-sister`、`joanna` |
+| `q6-pumpkin-queue--a03` | 轉折 | 排隊的繩子旁，一顆大南瓜、一頂帽子、一塊畫了臉的石頭、一隻坐得筆直的黃狗排成一列，後面的人不敢往前；小女孩彎腰看著南瓜 | `queue-girl`、`player`、`dragon` |
+| `q6-pumpkin-queue--b12` | 轉折 | 抱嬰兒的太太和包頭巾的大嬸隔著一顆南瓜看著對方，兩個人都嚇了一跳 | `baby-mother`、`pumpkin-aunt`、`player`、`queue-girl` |
+| `q6-same-knife--a06` | 轉折 | 夕陽下，袖子捲高的女人踩著磨刀石，火花和水往旁邊飛；高瘦的老先生站在地上的線後面，低頭數她的腳 | `beta`、`glenn`、`dragon` |
+| `q6-same-knife--d04b` | 轉折 | 高瘦的老先生坐在磨刀石前面用力踩，水噴得滿臉都是，旁邊的女人笑著指他的腳踝 | `glenn`、`beta`、`player` |
+| `q6-ledger-ducks--a03` | 轉折 | 帳桌上一本舊帳，頁邊用墨水畫著三隻疊在一起的小鴨子，最上面那隻張嘴笑；鼻尖有墨漬的女孩、孩子和龍把頭湊在一起看，牆角的女書吏抬起眼睛 | `linnie`、`player`、`dragon`、`joanna` |
+| `q6-ledger-ducks--d04` | 轉折 | 下過雨的外牆，炭筆畫的鴨子和一顆長了兩隻腳的蘿蔔並排；司庫退後一步看，女書吏手叉著腰 | `glenn`、`joanna`、`linnie`、`player` |
+| `q6-hey-afu--a01` | 轉折 | 夜裡的火堆旁，太太圍著嘴巴大喊，站在她正旁邊的高個子先生踮著腳，很認真地往遠方看 | `afu-wife`、`afu`、`player`、`dragon` |
+| `q6-las-rehearses--a12` | 轉折 | 煮湯棚後面，廚子舉著大木匙指著一隻頭披抹布、坐在木箱上的龍，罵得很有精神；後面的鍋子冒著煙，沒有人看 | `las`、`dragon`、`player`、`bart`、`sylvie` |
 <!-- 六年級支線 結束 -->
 
 ## 3. 戰鬥背景
