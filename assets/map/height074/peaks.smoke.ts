@@ -29,12 +29,25 @@ test('用全境高程重建每個峰頂與關鍵鞍部，地理誌每點列一�
 
 test('銀脊雙峰與南嶺在不同高度分合；環形谷、湖心島和遠燈島各自辨認',()=>{
   const west=at([465,375]), east=at([685,295]), south=at([425,1135]), bend=at([525,1025]);
-  expect(above(west,1550)).toBe(above(east,1550));
-  expect(above(west,1600)).not.toBe(above(east,1600));
+  expect(above(west,1700)).toBe(above(east,1700));
+  expect(above(west,1750)).not.toBe(above(east,1750));
   expect(above(south,800)).toBe(above(bend,800));
   expect(above(south,1000)).not.toBe(above(bend,1000));
   expect(above(at([799,1118]),400)).toBe(above(at([848,1154]),400));
   expect(above(at(islandPeak),1)).not.toBe(above(west,1));
   expect(above(at(beacon),1)).not.toBe(above(at([645,1510]),1));
   expect(above(west,6500)).toBeUndefined();
+});
+
+test('銀脊兩側各有連續稜線，雪坡連著北倉東北峰，主峰與東峰間隔著高鞍',()=>{
+  const main=at([465,375]),east=at([484,377]),west=at([450,355]);
+  for(const p of [east,west]){
+    expect(above(main,5850)).toBe(above(p,5850));
+    expect(above(main,5900)).not.toBe(above(p,5900));
+  }
+  const snow=at([655,395]), north=at([685,295]);
+  expect(above(snow,3500)).toBe(above(north,3500));
+  expect(above(snow,3600)).not.toBe(above(north,3600));
+  expect(above(north,3900)).toBe(above(at([805,365]),3900));
+  expect(above(main,3900)).toBe(above(at([575,425]),3900));
 });

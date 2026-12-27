@@ -54,24 +54,36 @@ test('鏡湖一般岸段往陸上每公里抬升約三公尺，入湖口和出�
   expect(samples).toBeGreaterThan(100);
 });
 
-test('七井南側三種格距從低地循最大坡降流往墨水河',()=>{
-  expect(elevation(396,625)).toBeLessThan(408);
-  for (const step of [2,1,.5]) {
-    const center=(n:number)=>(Math.floor(n/step)+.5)*step;
-    let x=center(404), y=center(628);
-    for (let i=0;i<100 && !world.rivers.near(x,y,step*.75);i++) {
+test('七井南側的寬谷可排水，改變格距、取樣位置與高程精度仍流向墨水河',()=>{
+  expect(elevation(395,631)).toBeLessThan(390);
+  // 鞍部往四周兩公里也必須降低，避免只在格心之間留下一條狹縫。
+  for(let i=0;i<16;i++){
+    const a=i*Math.PI/8;
+    expect(elevation(395+8*Math.cos(a),631+8*Math.sin(a))).toBeLessThan(406);
+  }
+  // 東西與南北各移八次，每次八分之一格，選最靠近分水點的格心。
+  for (const step of [2,1,.5]) for (const round of [true,false])
+  for (let i=0;i<8;i++) for (let j=0;j<8;j++) {
+    const z=(x:number,y:number)=>round ? Math.round(elevation(x,y)*10) : elevation(x,y);
+    const center=(n:number,k:number)=>(Math.round(n/step-k/8)+k/8)*step;
+    let x=center(404,i), y=center(628,j), gap=Infinity;
+    // 八鄰格取最大坡降，不以填窪代替下坡。
+    for (let k=0;k<120 && !world.rivers.near(x,y,step*.75);k++) {
       let best=0, next:Pt=[x,y];
-      const z=Math.round(elevation(x,y)*10);
+      const here=z(x,y);
       for (let u=-1;u<=1;u++) for (let v=-1;v<=1;v++) {
         if (!u && !v) continue;
         const p:Pt=[x+u*step,y+v*step];
-        const slope=(z-Math.round(elevation(...p)*10))/Math.hypot(u,v);
+        const slope=(here-z(...p))/Math.hypot(u,v);
         if (slope>best) { best=slope; next=p; }
       }
       if (!best) break;
       [x,y]=next;
+      gap=Math.min(gap,Math.hypot(x-395,y-631));
     }
-    expect(world.rivers.near(x,y,step*.75)?.line).toBe(0);
+    const where=`格距 ${250*step} 公尺，偏移 (${i}/8, ${j}/8)，高程${round ? '取整' : '未取整'}`;
+    expect(gap,where).toBeLessThan(8);
+    expect(world.rivers.near(x,y,step*.75)?.line,where).toBe(0);
   }
 });
 

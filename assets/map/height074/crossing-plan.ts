@@ -128,7 +128,10 @@ export function crossings(streams: readonly Stream[]) {
   return list;
 }
 
+// 石磨溪的設計河線與格網推估會稍有偏移，核對點周圍一公里一併保留。
+export const millBridgeSites:Pt[]=[[585,716],[675,755]];
 function advice(r: Row) {
+  if(r.sink===2 && millBridgeSites.some(p=>distance(p,r.at)*km<=1))return '石磨溪下游保留橋位';
   if (r.bridge) return '先核對既有橋位';
   if (r.kind !== '穿越' || r.turn === null) return '先辨明接觸或穿越';
   if (r.repeated || r.turn >= 15 || r.slope >= 4 || r.angle < 30) return '比較改道與換橋位';
@@ -158,6 +161,10 @@ function summary(rows: Row[], count: number) {
     '# 全境推估溪線與道路交點（待核對）',
     '',
     `比對 ${count} 段推估溪線，找到 ${rows.length} 筆交點，道路 ${rows.length - trails} 筆、小徑 ${trails} 筆。涉及 ${new Set(rows.map(r => r.index)).size} 個溪段，其中有些溪段多次穿過路線。同一路線前後一公里內另有交點的共 ${rows.filter(r => r.repeated).length} 筆。交點筆數不能直接當成新橋數。本次保留全部道路、橋梁與通行規則。`,
+    '',
+    '## 石磨溪下游預留橋位',
+    '',
+    '（585,716）及（675,755）兩處留給橋梁，不設踏石。核對點周圍一公里的推估交點一併標出，待水文與路線核定後才選橋址。與舊橋接近處須先查同一橋台能否共用。此清冊不增修八座既有橋梁。',
     '',
     '## 初步分組',
     '',

@@ -69,13 +69,58 @@ test('兩處雪坡有連續的起滑段，四二八年雪坡向車道，繞山�
   // 繞山的小路只勘查坡勢，不新增玩家可走的道路。
   expect(northDetour[0]).toEqual(town);
   expect(northDetour.at(-1)).toEqual(granary);
+  let steep=0,climb=0,km=0;
   for(let i=1;i<northDetour.length;i++){
     const [x,y]=northDetour[i-1]!,[a,b]=northDetour[i]!;
-    const n=Math.ceil(4*Math.hypot(a-x,b-y));
+    const kmStep=Math.hypot(a-x,b-y)*unit/1000;
+    km+=kmStep;
+    const n=Math.ceil(kmStep*16);
+    let prev=h(x,y);
     for(let j=0;j<=n;j++){
       const u=x+(a-x)*j/n,v=y+(b-y)*j/n;
-      expect(field.slope(u,v)).toBeLessThan(.1);
+      const rise=h(u,v)-prev;
+      climb+=Math.max(0,rise);
+      steep=Math.max(steep,Math.abs(rise)*n/(kmStep*1000));
+      prev=h(u,v);
+      // 只供步行的舊徑避開雪崩坡，允許局部坡度超過車道標準。
+      expect(field.slope(u,v)).toBeLessThan(.15);
       expect(world.ground(u,v)).toMatch(/^[.t=]$/);
     }
   }
+  expect(km).toBeGreaterThan(35);
+  expect(steep).toBeGreaterThan(.1);
+  expect(climb).toBeGreaterThan(850);
+  // 取雪坡正下方的橫斷面。兩條路之間有深谷，谷底向北倉一側逐漸降。
+  expect(h(...pass(1.6))-h(...pass(-5))).toBeGreaterThan(200);
+  expect(h(...pass(-12))-h(...pass(-5))).toBeGreaterThan(500);
+  let last=0;
+  for(let t=10;t<=104;t+=.25){
+    const u=Math.max(0,Math.min(1,(t-62)/14)),s=-5.5+.9*Math.sin(t/8)+1.4*u*u*(3-2*u);
+    const floor=h(587+.6*t+.8*s,337+.8*t-.6*s);
+    expect(floor).toBeGreaterThan(last);
+    last=floor;
+  }
 });
+
+test('連接山脊後，銀脊八處谷底能在原水位流到海岸',()=>{
+  // 獨立從谷底沿等高或更低的格點找海岸，不拿已畫的河心充當出口。
+  const [w,height]=world.k.size, size=w*height;
+  const z=new Float32Array(size).fill(-1);
+  for(const [x,y] of [[355,405],[725,355],[295,465],[340,415],[565,265],[355,485],[565,475],[522,413]] as const){
+    const limit=h(x,y), stack=[y*w+x],seen=new Uint8Array(size);
+    let reached=false;
+    while(stack.length){
+      const p=stack.pop()!;
+      if(seen[p])continue;
+      seen[p]=1;
+      if(z[p]!<0)z[p]=h(p%w,Math.floor(p/w));
+      if(z[p]!>limit+.001)continue;
+      if(z[p]===0 && !world.isLand(p%w,Math.floor(p/w))){reached=true;break;}
+      for(const d of [-1,1,w,w-1,w+1,-w,-w-1,-w+1]){
+        const q=p+d;
+        if(q>=0 && q<size && !seen[q] && Math.abs(p%w-q%w)<=1)stack.push(q);
+      }
+    }
+    expect(reached,x+','+y).toBeTrue();
+  }
+},30000);

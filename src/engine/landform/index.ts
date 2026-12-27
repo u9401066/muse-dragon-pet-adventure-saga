@@ -1,3 +1,5 @@
+import { cleft } from './cleft.ts';
+import { divide, gorge, gullies } from './divide.ts';
 import { cirque } from './alpine.ts';
 import { north as northernRanges } from './north.ts';
 import { townwater } from './townwater.ts';
@@ -81,9 +83,12 @@ export function heights(shape:Shape = geography as unknown as Shape):Field {
     if(lake(x,y)) return lakeLevel+islandRise(x,y);
     const u=x/cell-.5,v=y/cell-.5,i=Math.floor(u),j=Math.floor(v);
     const z=mix(mix(at(i,j),at(i+1,j),u-i),mix(at(i,j+1),at(i+1,j+1),u-i),v-j);
-    const ground=carve(x,y,northernRanges(x,y,towerHeight(x,y,impact(x,y,z))));
+    const base=towerHeight(x,y,impact(x,y,z));
+    const ridges=divide(x,y,northernRanges(x,y,base));
+    const ground=carve(x,y,gullies(x,y,gorge(x,y,ridges)));
     const shelf=settlementHeight(x,y,outletHeight(x,y,ground));
-    return cirque(x,y,passes(x,y,townwater(x,y,basins(x,y,shelf))));
+    const banks=townwater(x,y,basins(x,y,shelf));
+    return cleft(x,y,cirque(x,y,passes(x,y,banks)));
   }
   function slope(x:number,y:number) {
     const s=cell/5;

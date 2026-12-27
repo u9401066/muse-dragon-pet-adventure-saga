@@ -60,3 +60,15 @@ test('舊存檔誤落河心會先找旁邊的岸，已能走的落點不搬動',
     expect(world.settle(...p)).toEqual(p);
   }
 });
+
+test('寬湖中央讀檔也會先查鄰近的陸地',()=>{
+  for(const [x,y] of [[281,1039],[295,1032],[768,378]] as const){
+    expect(world.isLake(x,y)).toBeTrue();
+    const p=world.settle(x,y);
+    expect(world.isLand(...p)).toBeTrue();
+    expect(paceOf(world.ground(...p))).toBeGreaterThan(0);
+    const distance=Math.hypot(p[0]-x,p[1]-y);
+    expect(distance).toBeLessThan(45);
+    expect(world.settle(...p)).toEqual(p);
+  }
+});

@@ -272,8 +272,10 @@ export class Realm {
     if (paceOf(this.ground(x, y))) return [x, y];
     // 新增水道後，舊存檔先在最近的岸邊找落腳點，避免隔著半片原野跳回大道。
     if (this.isLand(x,y) && !this.fade(x,y) && (this.creek?.(x,y) || this.rivers.near(x,y, HALF.river) || this.isLake(x,y))) {
-      for (let d=.25;d<=12;d+=.25) for(let j=0;j<32;j++) {
-        const a=j*Math.PI/16, u=x+Math.cos(a)*d, v=y+sin(a)*d;
+      // 寬湖中央也先找可站的岸。離岸較遠時放大步長，增加方向數。
+      const reach=this.isLake(x,y)?120:12;
+      for (let d=.25;d<=reach;d+=d<12?.25:1) for(let j=0;j<(d<=12?32:64);j++) {
+        const a=j*Math.PI/(d<=12?16:32), u=x+Math.cos(a)*d, v=y+sin(a)*d;
         if (this.isLand(u,v) && paceOf(this.ground(u,v)) && !this.creek?.(u,v)) return [u,v];
       }
     }

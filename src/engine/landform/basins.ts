@@ -12,9 +12,10 @@ export const lakeValley: Pt[] = [[475,1015],[464,1029],[443,1047],[419,1061],[40
 const valley = bands(15, 1.4);
 valley.add(lakeValley, t => 59 - 31 * t);
 
-// 七井南側向西開往墨水河，避免兩側鞍部高度取整後讓水系互換。
-const mine = bands(8, 1);
-mine.add([[407,635],[401,631],[396,625],[390,625]], t => 410 - 6 * t);
+// 七井南側在 (395,631) 開一條半寬 3.25 公里的谷地。
+// 從兩河分水點向西逐漸降低，西端接回通往墨水河的原坡面。
+const mine = bands(13, 1);
+mine.add([[410,634],[404,631],[395,631],[385,630]], t => 409 - 34 * t);
 
 // 故道的原始點列與行走折線都由北往南，依緯度安排遞降剖面。
 // 和現今灰河交會的兩處以現行河床為準，保留原來的通水斷面。
@@ -43,7 +44,7 @@ export function basins(x: number, y: number, z: number) {
     z = Math.min(z, crater.carve(x,y,z));
   } else if (x > 326 && x < 491 && y > 999 && y < 1092) {
     z = Math.min(z, valley.carve(x,y,z));
-  } else if (x > 381 && x < 416 && y > 616 && y < 644) {
+  } else if (x > 372 && x < 423 && y > 617 && y < 647) {
     z = Math.min(z, mine.carve(x,y,z));
   }
   return z;

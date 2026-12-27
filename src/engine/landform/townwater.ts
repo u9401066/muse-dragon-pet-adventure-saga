@@ -1,11 +1,12 @@
 import geography from '../../content/maps/kingdom-shape.json';
 import type { Pt, Shape } from '../realm.ts';
 import { watercourses } from './wind.ts';
-import { bands } from './valleys.ts';
+import { bands, greyBed } from './valleys.ts';
 
 // 河床控制點依序記錄投影座標與公尺數。用王城河的真實河心收尾，末端接回原河床。
 type Level=[number,number,number];
-const crown=watercourses(geography as unknown as Shape).rivers[2]!;
+const {rivers}=watercourses(geography as unknown as Shape);
+const crown=rivers[2]!, grey=rivers[1]!;
 function mouth(x:number,y:number,z:number):Level {
   const d=([a,b]:Pt)=>(x-a)**2+(y-b)**2;
   return [...crown.reduce((best,p)=>d(p)<d(best)?p:best),z];
@@ -27,9 +28,12 @@ const south:Level[]=[[424,783,184],[435,784,181],[447,786,179],[455,792,177],
   [522,866,148],[538,881,141],[557,896,136],[576,900,132],[592,908,128],
   [610,922,122],[624,936,115],[639,944,99],[649,938,62],mouth(659,942,54)];
 
-// 灰渡東側低平的河口灣，沿北側灣岸繞出海。三燈港街面向東南方的低處的碼頭下降。
-const estuary:Level[]=[[1003,1010,5.8],[1011,1004,5],[1023,987,3.6],[1035,989,2.4],
+// 灰河北支流從主河的河心分出，經過灰渡東側的碼頭，再從河口灣出海。
+const fork=grey.find(([x,y])=>x>=995 && y>1050)!;
+const estuary:Level[]=[[...fork,7.18],[1000,1043,6.8],[1005,1031,6.3],
+  [1002.8,1020,6],[1003,1010,5.8],[1011,1004,5],[1023,987,3.6],[1035,989,2.4],
   [1051,999,1.4],[1060,1000,.7],[1069,1002,0]];
+// 三燈港街面向東南方的碼頭下降。
 const quay:Level[]=[[587,1098,15],[590,1105,9],[593,1112,4],[598,1117,0]];
 
 // 轉角對座標和高程一起切角，保留溪源、河口；窄平底讓格心略偏離時也排得出去。
@@ -61,7 +65,18 @@ function valley(pins:Level[],width:number,shelf=1) {
   return {path,cut:(x:number,y:number,z:number)=>
     x<left || x>right || y<top || y>bottom ? z : Math.min(z,field.carve(x,y,z))};
 }
-const wheel=valley(mill,8), inn=valley(south,10), bay=valley(estuary,23,1.2), port=valley(quay,15,0);
+const wheel=valley(mill,8), inn=valley(south,10), bay=valley(estuary,6,.5), port=valley(quay,15,0);
+
+// 北岸先整片降成緩坡河階，再刻出河道。西北側收坡，留下較高的避難地。
+const plain=bands(41,16,false,.22), floor=bands(9,6.1);
+plain.add(bay.path,t=>20-12*t);
+floor.add(grey,greyBed);
+function greyPlain(x:number,y:number,z:number){
+  if(x<950 || x>1112 || y<944 || y>1095) return z;
+  const shelf=plain.carve(x,y,z);
+  const low=bay.cut(x,y,shelf);
+  return Math.min(z,Math.max(low,floor.carve(x,y,0)));
+}
 
 // 先以水文圖標示。現有路線通過的交點留待逐處決定淺灘、涵洞或小橋。
 export const townStreams=[
@@ -69,5 +84,5 @@ export const townStreams=[
 ];
 
 export function townwater(x:number,y:number,z:number) {
-  return wheel.cut(x,y,inn.cut(x,y,bay.cut(x,y,port.cut(x,y,z))));
+  return wheel.cut(x,y,inn.cut(x,y,greyPlain(x,y,port.cut(x,y,z))));
 }
