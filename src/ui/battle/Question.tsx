@@ -55,7 +55,7 @@ export function Question({ bout }: { bout: Bout }) {
         <div className="question-text"><span className="question-rank">{difficultyLabel[q.difficulty]}</span>
           {isLost(q.id) && <span className="question-rank lost">{picked === options.answer ? '回來了' : '有東西消失了'}</span>}
           <Ask q={q} on={voice} done={done} className="prompt" /></div>
-        {q.figure && <img className="figure" src={dataUri(q.figure)} alt="題目附圖" onLoad={fit.drawn} />}
+        {q.figure && <img className="figure" src={dataUri(q.figure)} alt="題目附圖" />}
         <Reply bout={bout} />
         {done && <p className="why" ref={fit.why}>{q.explanation}{told && <><br /><b>這件事，你在〈{told}〉裡讀過。</b></>}</p>}
         {done && !ended && !task && <OddButton key={q.id} id={q.id} />}
