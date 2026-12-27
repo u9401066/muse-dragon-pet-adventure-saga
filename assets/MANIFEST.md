@@ -330,6 +330,8 @@
 | `map/npc-queue-goose-back.webp` | 國一支線 來排隊的鵝 背面立牌 | 512×768 WebP，透明背景 | 2774 | `9c8f2fe5d6f3baac6ff83e93c70093591e98babac5419db627e07deaafe7cd13` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `map/daylight/river-life.webp` | 溪魚、鳳蝶與臺灣藍鵲 | 640×336 WebP | 47142 | `5783a93a8120cdde547bddb55b7e414f9ff9e69abed0f2bb3aeea4329dfedcf9` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
 | `map/traces/word-stone.webp` | 名字石立牌 | 244×118 WebP | 11932 | `f65b7dcfb93abff9330eb6f1961b2b7cdf67522ad605f0e68576570299caf987` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `map/traces/old-shaft.webp` | 七井礦場・釘上直木板的舊坑口，右側平石留白，岩縫長蕨 | 192×178 WebP，透明背景 | 24466 | `ee89cc8d5e7777836c05241f91a23db83d5855feafae0f6d302f7490da468651` | ImageGen 依專案礦坑原畫繪製，ImageMagick 裁切與轉檔 |
+| `map/traces/old-hoist.webp` | 七井礦場・倒在草裡的木架，橫木留有繩溝，右側為柱洞 | 192×64 WebP，透明背景 | 11094 | `b5f069f49a01227886515159bca91094a27c902b38f5d6ce344be23ac4689ea5` | ImageGen 依專案礦坑原畫繪製，ImageMagick 裁切與轉檔 |
 | `ui/stone-shards.webp` | 名字石碎片四面 | 1280×220 WebP | 103368 | `ea2b588d3a9c845c0dac860d18b9c166a74c14630072fbb91dcd1c789c00d513` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
 | `maps/stations/thousand-steps-stamp.webp` | 千階田旅行木章 | 256×256 WebP，單色透明背景 | 25820 | `a60a19fa802da803c2a9be360d2aecad8b887b4a82a61b731e8654cdd896ccca` | 原創向量刻紋，Inkscape 與 ImageMagick 轉檔 |
 | `maps/stations/switchback-stamp.webp` | 之字坡旅行木章 | 256×256 WebP，單色透明背景 | 25866 | `794180635a5d12bb85902da8f124ff78f17163f5642b5653373a42793924f230` | 原創向量刻紋，Inkscape 與 ImageMagick 轉檔 |
