@@ -1,3 +1,4 @@
+import { heights } from '../../../src/engine/landform/index.ts';
 import { test, expect } from 'bun:test';
 import { inferredStreams } from '../../../src/engine/landform/network.ts';
 import { channelAt, courses, surveyStreams, waterPaths } from '../../../src/engine/landform/hydrograph.ts';
@@ -14,6 +15,14 @@ import { drainage } from './runoff.ts';
 test('全境重算的水路可還原，流域包含直接入湖與入海，舊河道不算出湖河',()=>{
   const world=realm();
   drainage(1,g=>{
+    // 路塔東北方的低地須能向海排水，不能被新增支稜封住。溢流水位以分米儲存。
+    const field=heights();
+    let depth=0;
+    for(let y=1199;y<1300;y++)for(let x=959;x<1098;x++){
+      if(!world.isLand(x+.5,y+.5))continue;
+      depth=Math.max(depth,g.levels[y*g.w+x]!/10-field.elevation(x+.5,y+.5));
+    }
+    expect(depth).toBeLessThan(.1);
     const data=traceGrid(g);
     expect(data.rows).toEqual(grid);
     expect(data.bySink.every(n=>n>0)).toBe(true);

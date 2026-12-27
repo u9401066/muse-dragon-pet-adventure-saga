@@ -1,3 +1,4 @@
+import { promontory } from './cape.ts';
 import { easternBed } from './eastern-bed.ts';
 import { brookBeds } from './brook-beds.ts';
 import { flank } from './shoulders.ts';
@@ -66,7 +67,9 @@ const cache = new WeakMap<Shape,Field>();
 export function heights(shape:Shape = geography as unknown as Shape):Field {
   const previous=cache.get(shape);
   if(previous) return previous;
-  const land=inside([shape.land,...shape.isles].map(path=>wind(path,3.3,.5,[],true))), lake=inside([watercourses(shape).lake]);
+  const shores=[shape.land,...shape.isles].map(path=>wind(path,3.3,.5,[],true));
+  const cape=promontory(shores[0]!);
+  const land=inside(shores), lake=inside([watercourses(shape).lake]);
   const {terrain:rows}=terrain, width=rows[0]!.length, values=new Float32Array(width*rows.length);
   const carve=valleys(shape);
   const solid=rows.map((row,j)=>Uint8Array.from(row,(_,i)=>Number(land((i+.5)*cell,(j+.5)*cell))));
@@ -100,7 +103,7 @@ export function heights(shape:Shape = geography as unknown as Shape):Field {
     const ground=carve(x,y,gullies(x,y,gorge(x,y,ridges)));
     const shelf=settlementHeight(x,y,outletHeight(x,y,ground));
     const banks=townwater(x,y,basins(x,y,shelf));
-    return cleft(x,y,cirque(x,y,passes(x,y,easternBed(x,y,banks))));
+    return cape(x,y,cleft(x,y,cirque(x,y,passes(x,y,easternBed(x,y,banks)))));
   }
   const elevation=brookBeds(plain,shape);
   function slope(x:number,y:number) {
