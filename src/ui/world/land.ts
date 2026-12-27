@@ -1,3 +1,6 @@
+import { riparian } from './riparian.ts';
+import { shallows } from './riverbed.ts';
+import { paintBridgeBanks } from './bridge-banks.ts';
 import { channels, creekHalf } from '../../engine/landform/streams.ts';
 import { reachAt } from '../../engine/landform/river.ts';
 import { paintPause } from '../../../assets/runtime/paintPause.ts';
@@ -116,9 +119,15 @@ export class Ground {
         put(key, x, y, /rock|basalt|crag/.test(key) ? 72 + t(4) * 64 : 110 + t(4) * 115, side < 0);
       }
     }
+    // 岸邊留給低矮的河岸植被。以世界座標判斷，避免相鄰圖塊對同一棵樹取捨不同。
+    const onBank = (u: number, v: number, room: number) => {
+      const hit = channels.near(u, v, room + 1);
+      return (hit && hit.d < creekHalf[hit.line]! + room) || this.realm.rivers.near(u, v, HALF.river + room);
+    };
     this.grid(X, Y, 88, halo, (x, y, t) => {
       if (!mine(x, y) || cultivated(fields, x, y)) return;
       const u = x / S, v = y / S, g = this.realm.ground(u, v);
+      if (onBank(u, v, 1.4)) return;
       if (g === '^') {
         const cold = this.realm.biomes(u, v)[0]! > 0.4, key = t(3) < 0.2 ? (cold ? 'fir-snow' : 'cypress') : cold ? (t(4) < 0.16 ? 'crag' : 'snow-rock') : t(4) < 0.4 ? 'basalt' : 'crag';
         return put(key, x, y, 118 + t(5) * 118, t(6) > 0.5);
@@ -151,7 +160,7 @@ export class Ground {
     this.grid(X,Y,61,halo,(x,y,t) => {
       if (!mine(x,y) || t(3) > .45 || cultivated(fields,x,y)) return;
       const u=x/S, v=y/S, margin=this.realm.verge(u,v,5);
-      if (margin < .35 || this.realm.fade(u,v) > .02 || !this.open(u,v,.15)) return;
+      if (margin < .35 || onBank(u, v, .75) || this.realm.fade(u,v) > .02 || !this.open(u,v,.15)) return;
       const look = LOOK[this.realm.biomeAt(u,v,t(4))]!;
       const key = look.low[Math.floor(t(5)*look.low.length)]!;
       if (key === 'lily' || t(3) > .17 + .43*this.belt(x,y)*look.lush) return;
@@ -170,6 +179,7 @@ export class Ground {
       });
       if (plant && this.open(x/S, y/S, .2)) put(plant.key, x, y, plant.size, plant.flip);
     });
+    out.push(...riparian(this.realm,X,Y,TILE,halo,this.art,(x,y,h)=>this.open(x/S,y/S,h/S) && !cultivated(fields,x,y)));
     return spaced(out,X,Y,TILE);
   }
 
@@ -287,26 +297,20 @@ export class Ground {
     line(dry, '#6a4f2a38', 190); line(dry, '#d8c08a66', 168); line(dry, '#a58a5a5c', 104); line(dry, '#7f673f30', 46);
     const lakeGrain = () => this.grid(X, Y, 91, 175, (x, y, t) => wash(x, y, 107 + t(3) * 65, 47, t(4) > 0.45 ? '#15384e' : '#8fd0c0', 0.3));
     // 水面外緣含淺灘，保留橋台、河岸和碰撞範圍。主槽依河段的估計寬度調整。
-    const creek=channels.near(cx,cy,9);
+    const creek=channels.near(cx,cy,10);
     const feeder=() => {
       if(!creek) return;
       for(const [i,half] of creekHalf.entries()) {
         const p=strokes(channels,X,Y,90,false,i), w=half*S*2;
-        line(p,'#432f2366',w+12); line(p,'#bca67b',w+6); line(p,'#d9d8ab',w+3);
-        line(p,water,w); line(p,'#15384e27',w*.73); line(p,'#15384e29',w*.42);
+        line(p,'#3a2c204a',w+11); line(p,'#936d49ad',w+7); line(p,'#ddc795a8',w+4);
+        line(p,'#558e86',w); line(p,'#17545d4a',w*.73);
       }
-      this.along(channels,X,Y,21,(x,y,n,angle)=>{
-        const side=sample(n,8,44)<.5 ? -1 : 1;
-        const d=side*(15+sample(n,9,42)*10), a=x-d*sin(angle), b=y+d*cos(angle);
-        wash(a,b,19,14,sample(n,7,8)<.5?'#bfa677':'#708752',.48);
-        wash(x,y,14,14,sample(n,2,9)<.5?'#133e58':'#91ddd9',.25);
-        if(sample(n,7,42)>.56) stamp('rock-a',a,b+4,15,10,side<0);
-      });
+      this.along(channels,X,Y,17,(x,y,n,a,k)=>shallows(g,realm,wash,x,y,n,a,creekHalf[k]!*S));
     };
     if (realm.rivers.near(cx, cy, 12)) {
       const w = HALF.river * S * 2, river = strokes(realm.rivers, X, Y, 150), lake = realm.rivers.lines.at(-1)!, pond = new Path2D();
-      const banks = (p: Path2D) => { line(p, '#382c1b61', w + 24); line(p, '#ab9777', w + 13); line(p, '#dfd7b3', w + 6); };
-      banks(river); feeder(); line(river, water, w - 2); line(river, '#b6d1a245',w-3);
+      const banks = (p: Path2D) => { line(p, '#42362238', w + 20); line(p, '#9278529c', w + 14); line(p, '#dec898ae', w + 8); };
+      banks(river); feeder(); line(river, '#709e91', w - 1);
       const tarn = lake.some((q) => abs(q[0] - cx) < 60 && abs(q[1] - cy) < 60);
       if (tarn) { lake.forEach((q, n) => (n ? pond.lineTo(q[0] * S, q[1] * S) : pond.moveTo(q[0] * S, q[1] * S))); pond.closePath(); g.fillStyle = water; g.fill(pond); g.save(); g.clip(pond); lakeGrain(); g.restore(); }
       // 深水用同寬的河段一起描，分塊繪製時只處理碰到畫面的線。
@@ -323,21 +327,13 @@ export class Ground {
         }
       }
       for(const [width,path] of runs) {
-        line(path,'#15384e26',width); line(path,'#15384e31',width*.74); line(path,'#15384e30',width*.45);
+        line(path,'#16546933',width); line(path,'#155c7221',width*.74);
       }
       this.along(realm.rivers, X, Y, 22, (x, y, n) => { wash(x, y, 52, 38, sample(n, 6, 9) > 0.5 ? '#20617e' : '#a0d1b3', 0.24); });
       yield;
-      this.ripples(g, X, Y);
-      this.along(realm.rivers, X, Y, 30, (x, y, n, a) => {
-        for (const d of [-1, 1]) {
-          if (sample(n, d, 68) < 0.25) continue;
-          const u = x - sin(a) * d * (w / 2 + sample(n, d, 51) * 10), v = y + cos(a) * d * (w / 2 + sample(n, d, 51) * 10), size = 21 + sample(n, d, 44) * 22;
-          if (realm.verge(u / S, v / S, 2) < 0.5 || realm.isLake(u / S, v / S)) continue;
-          stamp(sample(n, d, 14) > 0.6 ? 'rock-a' : 'rock-b', u, v + 5, size * 0.7, size * 0.42, d < 0);
-          if (sample(n, d, 83) > 0.45 && at(u, v)[0]! < 0.4) stamp(sample(n, d, 84) > 0.5 ? 'reed' : 'fern', u - sin(a) * d * 8, v + cos(a) * d * 8 + 8, size * 0.8, size * 0.74, d < 0);
-        }
-      });
-    } else if (creek) { feeder(); this.ripples(g,X,Y); }
+      this.along(realm.rivers,X,Y,20,(x,y,n,a,k)=>shallows(g,realm,wash,x,y,n,a,w/2,k===4));
+      if(tarn)this.ripples(g,X,Y,true);
+    } else if (creek) { feeder(); }
     else if (realm.isLake(cx, cy)) { g.fillStyle = water; rect(); lakeGrain(); this.ripples(g, X, Y); }
 
     yield;
@@ -374,6 +370,7 @@ export class Ground {
       g.restore();
     }
     yield;
+    paintBridgeBanks(g, realm, X, Y, this.art);
     for (const entry of this.entries) if (abs(entry.x / S - cx) < 24 && abs(entry.y / S - cy) < 24) {
       court(g, entry, realm);
       stopGround(g, entry, realm);
@@ -410,8 +407,8 @@ export class Ground {
   }
 
   /** 沿著附近的折線每隔幾像素走一步；n 是全線的編號，換一塊也不會變 */
-  private along(lines: Lines, X: number, Y: number, gap: number, draw: (x: number, y: number, n: number, angle: number) => void): void {
-    const pad = lines === this.realm.roads ? 104 : 80;
+  private along(lines: Lines, X: number, Y: number, gap: number, draw: (x: number, y: number, n: number, angle: number, key: number) => void): void {
+    const pad = lines === this.realm.roads ? 104 : 108;
     // 多留一像素容納浮點誤差，入選後仍逐段用原條件判定。
     for (const block of spans(lines, gap)) {
       if (block.right < X - pad - 1 || block.left > X + TILE + pad + 1 || block.bottom < Y - pad - 1 || block.top > Y + TILE + pad + 1) continue;
@@ -420,13 +417,14 @@ export class Ground {
       for (let i = block.first; i < block.end; i++) {
         const a = line[i - 1]!, b = line[i]!, len = hypot(b[0] - a[0], b[1] - a[1]) * S, far = a[0] * S < X - pad - len || a[0] * S > X + TILE + pad + len || a[1] * S < Y - pad - len || a[1] * S > Y + TILE + pad + len;
         const angle = far ? 0 : Math.atan2(b[1] - a[1], b[0] - a[0]);
-        for (; rest < len; rest += gap, n++) if (!far) draw((a[0] + ((b[0] - a[0]) * rest) / len) * S, (a[1] + ((b[1] - a[1]) * rest) / len) * S, n + k * 7919, angle);
+        for (; rest < len; rest += gap, n++) if (!far) draw((a[0] + ((b[0] - a[0]) * rest) / len) * S, (a[1] + ((b[1] - a[1]) * rest) / len) * S, n + k * 7919, angle,k);
         rest -= len;
       }
     }
   }
-  private ripples(g: Paint, X: number, Y: number): void {
+  private ripples(g: Paint, X: number, Y: number, lakeOnly=false): void {
     this.grid(X, Y, 15, 20, (x, y, t) => {
+      if (lakeOnly && !this.realm.isLake(x/S,y/S)) return;
       const c = this.realm.ground(x / S, y / S); if (c !== '~' && c !== 'b') return;
       g.fillStyle = t(3) < 0.4 ? '#183f4e4c' : '#f0fff758'; g.fillRect(x - 6, y, 1 + t(4) * 12, 0.4 + t(5) * 1.1); if (t(6) > 0.9) g.fillRect(x - 2, y + 3, 1 + 8 * t(7), 0.7);
     });

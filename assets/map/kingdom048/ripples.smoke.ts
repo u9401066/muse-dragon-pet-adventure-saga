@@ -1,5 +1,8 @@
 import { test, expect } from 'bun:test';
-import { sample, SCALE } from '../../../src/engine/realm.ts';
+import { Realm, sample, SCALE, type Shape } from '../../../src/engine/realm.ts';
+import { channels, inCreek } from '../../../src/engine/landform/streams.ts';
+import shape from '../../../src/content/maps/kingdom-shape.json';
+import { kingdom, terrain } from '../../../src/ui/content.ts';
 import { Ripples } from './ripples.ts';
 
 test('河岸折返、跨負座標、縮放和白蝕退去，逐筆水光與每幀重查地形一致', () => {
@@ -24,4 +27,54 @@ test('河岸折返、跨負座標、縮放和白蝕退去，逐筆水光與每�
     expect(actual).toEqual(expected);
   }
   expect(calls).toBeLessThan(old / 4);
+});
+
+test('十條水道各有順流浪花，退霧前後均不爬上橋面、河岸或白蝕', () => {
+  const world = new Realm(kingdom,shape as unknown as Shape,terrain,[],()=>inCreek);
+  const ripples = new Ripples();
+  const paths = [...world.rivers.lines.slice(0,4),...channels.lines];
+  expect(paths).toHaveLength(10);
+  for (const mist of [0,4]) {
+    world.retreat(mist);
+    for (const [index,path] of paths.entries()) {
+      let count = 0;
+      for (let i=0;i<path.length;i+=8) {
+        const x=path[i]![0]*SCALE, y=path[i]![1]*SCALE;
+        const view = { x:x-320, y:y-380, right:x+320, bottom:y+380 };
+        let budget = 0;
+        ripples.draw(world,view,i*.121,()=>{},(m,a,b)=>{
+          budget++;
+          for (const side of [-1,0,1]) {
+            const u = (a-side*m.dy*m.radius)/SCALE, v = (b+side*m.dx*m.radius)/SCALE;
+            if (world.ground(u,v)!=='~' || world.fade(u,v)>0) throw Error(`浪頭離開水面 ${u},${v}`);
+          }
+          const hit = (index<4 ? world.rivers : channels).near(a/SCALE,b/SCALE,1.15);
+          if (!hit || hit.line!==(index<4 ? index : index-4)) return;
+          if (m.dx*Math.cos(hit.angle)+m.dy*Math.sin(hit.angle)>.95 && m.rate>0) count++;
+        });
+        expect(budget).toBeLessThanOrEqual(56);
+      }
+      expect(count,`水系 ${index}，白蝕進度 ${mist}`).toBeGreaterThan(0);
+    }
+  }
+});
+
+test('墨水河上游比入海前的河段多白沫，水面不重疊舊橫波，退霧後露出灰河', () => {
+  const world = new Realm(kingdom,shape as unknown as Shape,terrain,[],()=>inCreek);
+  const waves = new Ripples();
+  function watch(line: number, index: number) {
+    const [x,y] = world.rivers.lines[line]![index]!;
+    const view={x:x*SCALE-130,y:y*SCALE-160,right:x*SCALE+130,bottom:y*SCALE+160};
+    let old = 0, foam = 0, count = 0;
+    for (const t of [0,1,2,3]) {
+      waves.draw(world,view,t,()=>old++,m=>{count++;foam+=m.foam;});
+    }
+    expect(old).toBe(0);
+    return count ? foam/count : 0;
+  }
+  expect(watch(0,20)).toBeGreaterThan(watch(0,510));
+  const gray = world.rivers.lines[1]!.findIndex(([u,v])=>world.fade(u,v)===1)+30;
+  expect(watch(1,gray)).toBe(0);
+  world.retreat(4);
+  expect(watch(1,gray)).toBeGreaterThan(0);
 });
