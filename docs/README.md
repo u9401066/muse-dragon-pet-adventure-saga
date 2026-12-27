@@ -197,7 +197,7 @@
 
 | 文件 | 內容 |
 |---|---|
-| [playtest.md](playtest.md) | 試玩版怎麼執行、怎麼裝進 space |
+| [playtest.md](playtest.md) | 給大人用的試玩觀察單：看孩子玩 20 分鐘，再檢查這支手機 |
 | [platform.md](platform.md) | 平臺、備用入口與容量 |
 | [access.md](access.md) | 用鍵盤或讀屏玩：焦點放哪裡、Esc 關什麼、答完怎麼念 |
 | [packs.md](packs.md) | 走到哪一區才下載哪一區、換版時怎麼辦、打開要下載多少 |
@@ -207,7 +207,7 @@
 | [save-vault.md](save-vault.md) | 存檔放在哪裡、留幾份舊的、怎麼搬到別的裝置；寫不進去、讀不出來、地圖出錯時怎麼辦；各版樣本存檔 |
 | [audit-structure.md](audit-structure.md) | 模組與疊床架屋檢查：現況、重複的地方、目標結構、給 Codex 的交件規則 |
 | [audit-assets.md](audit-assets.md) | 素材管理、健康檢查 `bun run doctor`，以及看到怪的地方怎麼回報 |
-| [muse-tasks.md](muse-tasks.md) | 給 Muse 的任務單 |
+| [muse-tasks.md](muse-tasks.md) | 給 Muse 的任務單，和怎麼裝進 space |
 | [muse-report.md](muse-report.md) | Muse 的實機回報 |
 | [release-0.5.md](release-0.5.md) | 0.5.0 檢查表 |
 | [release-0.6.md](release-0.6.md) | 0.6.0 檢查表：和世界互動 |

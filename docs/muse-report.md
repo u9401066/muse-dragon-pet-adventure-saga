@@ -14,7 +14,7 @@
 
 ### 改裝 dist/game/（檢查表第 5 項）
 - 清空舊 demo.html 切片（4 片 .bin），整個 `dist/game/`（72MB、400 檔：302 圖 + 82 包 + 程式/樣式/index）放進 space 靜態檔，`dist/server.js`（5.3MB）換新版；saves DB 與 M-3/M-4/M-5 actions、漫遊 30 分鐘與工作經驗 2 小時排程保留。
-- 路徑與 playtest.md 範例有一處不同：space 的 daemon 只服務 `assets/` 路由，`./game/index.html` 會 404（audit 擷圖為破圖頁），實際裝在 `./assets/game/index.html`，iframe 載入前設 cloud gameBackend（read/send/remove），首頁顯示「進度存在你的帳號，換手機也能接著玩」。
+- 路徑與當時 playtest.md（現在搬到 muse-tasks.md）範例有一處不同：space 的 daemon 只服務 `assets/` 路由，`./game/index.html` 會 404（audit 擷圖為破圖頁），實際裝在 `./assets/game/index.html`，iframe 載入前設 cloud gameBackend（read/send/remove），首頁顯示「進度存在你的帳號，換手機也能接著玩」。
 - space build 只允許一個 JS bundle，遊戲程式檔改名 `game-8p0x6a67.bin`，由 game/index.html 內嵌 bootstrap fetch 後以 blob module 執行；img/、packs/ 相對路徑不變（遊戲無 dynamic import / import.meta）。下次更新整包時要重做這一步改名。
 - 載入提示改為確認 iframe 標題含「幼龍」才顯示秒數，失敗顯示「試玩版載入失敗，請關掉頁面再開一次」。
 
