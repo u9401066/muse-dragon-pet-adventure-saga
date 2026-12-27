@@ -65,7 +65,9 @@ export function bands(reach:number, shelf=0, channel=false, rise=0, bend=0, kind
     }
     // 山谷急彎內側有兩段谷線同樣接近。依距離連續加權，谷心仍使用本段高程。
     // 寬谷容許兩側共同影響坡形。主河及小溪只接平岸上接近等距的窄帶，保留平底排水。
-    const span=bend*Math.min(closest,reach*reach-closest);
+    // 溪岸內只混合接近等距的投影。直線上的下游端點不能拉低上游岸線，離岸後逐步放寬。
+    const width=bend===1 && rise>0 ? .12+.88*ease((Math.sqrt(closest)-shelf)/.55) : bend;
+    const span=width*Math.min(closest,reach*reach-closest);
     if(second-closest<span && (bend===1 || closest>shelf*shelf)) {
       let sum=0, weight=0;
       for(const r of candidates){

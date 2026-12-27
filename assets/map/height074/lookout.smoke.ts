@@ -10,19 +10,22 @@ import { paceOf, type Pt } from '../../../src/engine/realm.ts';
 const world=realm(), field=heights(), h=field.elevation;
 test('雷痕崖能看到星塔的火光，風鈴哨塔能望見東南外海',()=>{
   // 以地球半徑估曲率，不加折射。每 12.5 公尺檢查地面是否穿過視線。
-  function sight(a:Pt,b:Pt,eye:number,light:number,refraction=0){
+  function sight(a:Pt,b:Pt,eye:number,light:number,wave=0){
     const length=Math.hypot(a[0]-b[0],a[1]-b[1])*250;
     const start=h(...a)+eye, end=h(...b)+light;
     let min=Infinity;
     for(let i=12.5;i<length;i+=12.5){
       const u=i/length, z=h(a[0]+u*(b[0]-a[0]),a[1]+u*(b[1]-a[1]));
-      min=Math.min(min,start+(end-start)*u-(1-refraction)*i*(length-i)/12742000-z);
+      min=Math.min(min,start+(end-start)*u-i*(length-i)/12742000-Math.max(z,wave));
     }
     expect(min).toBeGreaterThan(0);
   }
   for(const eye of [1,1.6])sight([1015,590],[1005,425],eye,5);
-  expect(h(584,1102)).toBeCloseTo(90);
-  for(const top of [30,45])sight([584,1102],[645,1510],20,top,.13);
+  expect(h(584,1102)).toBeCloseTo(160);
+  // 潮塔燈離地 25 公尺，浪峰 3 公尺。連眼高一公尺的孩子也能看見。
+  for(const eye of [1,1.6])sight([584,1102],[645,1510],eye,25,3);
+  expect(h(590,1105)).toBeCloseTo(9.31,2);
+  expect(h(593,1112)).toBeCloseTo(3.57,2);
   expect(world.isLand(1061,949)).toBeFalse();
   sight([765,690],[1061,949],15,0);
 });

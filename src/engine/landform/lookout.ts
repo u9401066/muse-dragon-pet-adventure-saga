@@ -5,7 +5,7 @@ export function passes(x:number,y:number,z:number){
     // 三燈港西北岸的岩丘。頂上留半徑 45 公尺的緩坡平地，東側收在街面以前。
     const a=x-584,b=y-1102;
     const t=Math.hypot((a+.24*b)/4.25,b/3.35);
-    z+=(90-z)*smooth((1-t)/.94);
+    z+=(160-z)*smooth((1-t)/.94);
   }
   if(x>1014 && x<1016 && y>589 && y<591)
     z+=4*Math.max(0,1-((x-1015)**2+(y-590)**2)/.36)**2;

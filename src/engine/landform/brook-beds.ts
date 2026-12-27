@@ -16,7 +16,7 @@ export function brookBeds(plain:Height,shape:Shape):Height {
   old.add(wind(shape.oldRiver,6,.8,[]),()=>0);
   for(const path of [...watercourses(shape).rivers,outletPath])margins.add(path,()=>0);
   // 每格上升 4.3 公尺。畫面上的兩岸離溪心約 0.32 至 0.44 格，向外再漸接原坡。
-  const field=bands(3,.55,false,4.3,.01);
+  const field=bands(3,.55,false,4.3,1);
   for(const {path} of brooks){
     const heights=path.map(p=>plain(...p)), mouth=heights.at(-1)!;
     const arc=[0];

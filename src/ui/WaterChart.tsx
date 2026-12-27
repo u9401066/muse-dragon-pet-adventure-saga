@@ -15,9 +15,9 @@ const outlets:Record<string,number>={
   石磨溪:2, 南溪:2, 灰渡河口灣:6, 風切河:2, 北倉出海谷:6, 南嶺東谷:5, 冰斗湖出水口:6,
 };
 
-// 格心到測線之間每隔至多 1/8 格驗坡。遇稜線或閉窪就留白，不用填窪高度代替地表。
+// 格心到測線之間依距離分成 32 段的整數倍逐段驗坡。遇稜線或閉窪就留白，不用填窪高度代替地表。
 function drains([x,y]:Pt,[a,b]:Pt) {
-  const z=heights().elevation, n=Math.ceil(8*Math.hypot(a-x,b-y));
+  const z=heights().elevation, n=32*Math.ceil(Math.hypot(a-x,b-y)/4);
   const start=z(x,y);
   let last=start;
   for(let j=1;j<=n;j++){

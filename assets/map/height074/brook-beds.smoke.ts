@@ -25,3 +25,17 @@ test('八溪每段中點的兩岸比溪心高一至三公尺，進主河沖積�
     expect(sections,name).toBeGreaterThan(path.length/2);
   }
 });
+
+test('谷坡轉彎內側切換最近河段時沒有半公尺落差',()=>{
+  const z=heights().elevation;
+  // 三處舊斷階附近沿東西、南北兩方向掃過接縫，取相距 25 公分的兩點。
+  for(const [x,y] of [[324.8,534.8],[701.9,494.7],[800.7,496.7]] as const){
+    let jump=0;
+    for(let i=-5;i<=5;i++)for(let j=-200;j<200;j++){
+      const a=i*.03,b=j*.001;
+      jump=Math.max(jump,Math.abs(z(x+a,y+b)-z(x+a,y+b+.001)),
+        Math.abs(z(x+b,y+a)-z(x+b+.001,y+a)));
+    }
+    expect(jump).toBeLessThan(.5);
+  }
+});

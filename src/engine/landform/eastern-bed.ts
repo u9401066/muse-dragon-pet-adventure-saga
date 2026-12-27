@@ -31,7 +31,7 @@ function round(path:Control[]) {
 
 const bed=round(round(pins));
 export const easternPath:Pt[]=bed.map(([x,y])=>[x,y]);
-const valley=bands(6,.65,false,1.6,.02);
+const valley=bands(6,.65,false,1.6,1);
 const arc=[0];
 for(let i=1;i<bed.length;i++){
   const [x,y]=bed[i]!, [a,b]=bed[i-1]!;

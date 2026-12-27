@@ -109,7 +109,11 @@ test('推估溪與測線重合時只畫一條，匯流點沿地表順降，隔�
   expect(joins).toBeGreaterThan(200);
   expect(rows.length-visible.length).toBeGreaterThan(150);
   const at=(x:number,y:number)=>paths[rows.findIndex(r=>r.path[0]![0]===x&&r.path[0]![1]===y)]!;
-  expect(at(731.5,649.5)).toHaveLength(0); // 風切河下段
+  // 分水格重算會使首格偏移，按流域及實際河段去找，不把首格當成溪名。
+  const lower=rows.findIndex(r=>r.sink===2 && r.path.some(([x,y])=>Math.hypot(x-731.5,y-649.5)<3)
+    && Math.hypot(r.path.at(-1)![0]-670,r.path.at(-1)![1]-700)<5);
+  expect(lower).toBeGreaterThanOrEqual(0);
+  expect(paths[lower]).toHaveLength(0);
   expect(at(967.5,516.5).at(-1)).toEqual([959.5,516.5]);
   expect(readWater([960.5,516.5])?.note).toContain('推估流向王城河');
   // 灰渡灣與灰河相鄰，這股水仍要進灰河。
