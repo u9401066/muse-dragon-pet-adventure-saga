@@ -1,0 +1,62 @@
+diff --git a/src/ui/RealmMap.tsx b/src/ui/RealmMap.tsx
+index f958f9d7..2b79edbe 100644
+--- a/src/ui/RealmMap.tsx
++++ b/src/ui/RealmMap.tsx
+@@ -1,5 +1,6 @@
+ /** 王國全圖：去過的地方、故事與委託在哪裡，以及驛馬（docs/world-map.md） */
+-import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
++import { useState, type ReactNode } from 'react';
++import { ZoomSheet } from '../../assets/map/atlas053/zoom.tsx';
+ import mapImage from '../../assets/maps/kingdom.webp';
+ import type { Zone } from '../content/schema.ts';
+ import { rideTo, visited, type Ride } from '../engine/chart.ts';
+@@ -15,10 +16,8 @@ const WHY: Record<Exclude<Ride, 'ok'>, string> = {
+ };
+
+ export function RealmMap({ head, save, at, zone, target, onRide, onWalk }: { /** 面板的分頁列 */ head: ReactNode; save: SaveData; at: readonly [number, number]; /** 人在城鎮裡時，是哪一座 */ zone: Zone | null; target: Zone | undefined; onRide: (z: Zone) => void; /** 沿著大道自己走過去；人在城鎮裡時沒有 */ onWalk?: ((z: Zone) => void) | undefined }) {
+-  const box = useRef<HTMLDivElement>(null), [pick, setPick] = useState<Zone | null>(null), { progress } = save, [W, H] = kingdom.size;
++  const [pick, setPick] = useState<Zone | null>(null), { progress } = save, [W, H] = kingdom.size;
+   const me = zone ? stopOf(zone) : at;
+-  // 打開時把自己放在畫面中央
+-  useLayoutEffect(() => { const el = box.current!, w = (el.firstElementChild as HTMLElement).offsetWidth; el.scrollTo((w * me[0]) / W - el.clientWidth / 2, (w * me[1]) / W - el.clientHeight / 2); }, []);
+   const offers = onOffer(quests, progress).filter((q) => q.thread !== 'main').map((q) => ({ q, state: stateOf(q, progress) }));
+   const road = !!zone || realm().byRoad(...at);
+   // 塔前的幾張圖在長明城裡，目標標在城上
+@@ -32,11 +31,11 @@ export function RealmMap({ head, save, at, zone, target, onRide, onWalk }: { /**
+   const css = ([x, y]: readonly [number, number]) => ({ left: `${(x / W) * 100}%`, top: `${(y / H) * 100}%` });
+   return (
+     <section className="sheet map">{head}
+-      <div className="scroll" ref={box}><div className="sheetmap"><img src={mapImage} alt="洛恩王國全圖" />
++      <ZoomSheet me={me} size={kingdom.size} kmPerUnit={kingdom.geo.kmPerUnit}><img draggable={false} src={mapImage} alt="洛恩王國全圖" />
+         {spots.map((s) => <button key={s.z.id} type="button" className={`stop ${s.been ? 'been' : ''} ${pick === s.z ? 'on' : ''}`} style={css(stopOf(s.z))} aria-label={s.z.name} onClick={() => setPick(s.z)}>
+           {s.goal ? <b className="main">！</b> : s.taken ? <b className="taken">！</b> : s.open ? <b className="open">？</b> : null}</button>)}
+         {realm().stations.filter((s) => progress.flags.includes(stampOf(s.id))).map((s) => <span key={s.id} className="camp" style={css(s.at)}>{s.name}</span>)}
+-        <i style={css(me)} aria-label="你在這裡" /></div></div>
++        <i style={css(me)} aria-label="你在這裡" /></ZoomSheet>
+       {info && ride ? <div className="picked"><div><p><b>{info.z.name}</b></p><p className="soft">{[
+           info.goal && (following?.zone === info.z.id ? `〈${following.title}〉還在等你` : '接下來的故事在這裡'),
+           info.taken > 0 && !(info.goal && following?.zone === info.z.id && info.taken === 1) && `答應了 ${info.taken} 件事`, info.open > 0 && `有 ${info.open} 個人想找你幫忙`,
+diff --git a/src/ui/game.css b/src/ui/game.css
+index 504eaf61..b295a7f4 100644
+--- a/src/ui/game.css
++++ b/src/ui/game.css
+@@ -183,6 +183,19 @@ img.stone { object-fit: contain; }
+
+ /* 小站：全圖上的小字，與手札裡的木章 */
+ .sheetmap .camp { position: absolute; transform: translate(-50%, -50%); font-size: 11px; line-height: 1; padding: 3px 5px; border-radius: 9px; color: #6b2c1c; background: #f7ecd0d9; border: 1px solid #a5482f8c; white-space: nowrap; pointer-events: none; }
++.atlas-window .sheetmap .stop::before, .atlas-window .sheetmap i { transform: scale(var(--pin)); }
++.atlas-window .sheetmap .camp { transform: translate(-50%, -50%) scale(var(--pin)); }
++.atlas-window .sheetmap .stop > b { top: calc(22px - 20px * var(--pin)); transform: translate(-50%, -50%) scale(var(--pin)); }
++/* 王國全圖的工具列在紙張外，縮放不會擋住地名。 */
++.atlas-window { flex: 1; min-height: 128px; position: relative; overflow: clip; touch-action: none; cursor: grab; background: #d6c39e55; }
++.atlas-window:active { cursor: grabbing; }
++.atlas-window .sheetmap { position: absolute; left: 0; top: 0; }
++.atlas-window .sheetmap img { pointer-events: none; }
++.atlas-tools { display: flex; flex: none; gap: 4px; align-items: center; }
++.atlas-tools button { border: 1px solid #754724; background: linear-gradient(#fff6df,#ead1a4); box-shadow: inset 0 0 0 2px #fff3d599, 0 2px 2px #5529193b; border-radius: 6px; white-space: nowrap; font: 700 16px var(--sans); height: 44px; padding: 0 6px; flex: auto; }
++.atlas-tools button[aria-label] { font-size: 22px; flex: 0 0 44px; }
++.atlas-tools span { flex: 0 0 64px; font-size: 13px; text-align: center; }
++.atlas-tools span::after { content: ''; display: block; height: 5px; width: var(--measure); margin: 0 auto; border: solid #644323; border-width: 0 2px 2px; box-sizing: border-box; }
+ .stamps { display: flex; flex-wrap: wrap; gap: 8px; }
+ .stamps span { padding: 9px 11px; border: 2px solid #a5402c; border-radius: 48% 52% 50% 47%; color: #a5402c; font-size: 15px; transform: rotate(-3deg); }
+ .stamps span:nth-child(even) { transform: rotate(2deg); }

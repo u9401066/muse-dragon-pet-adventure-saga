@@ -56,7 +56,8 @@
 | `maps/wayside/gravel-refuge.webp` | 五境行旅，砂礫護卵灘 | 768×640 WebP，透明背景 | 98916 | `24ec84d35b7ae344d11d33730169279f18902cbf71f9f062d0740f80588fb788` | ImageGen 原創，ImageMagick 切圖轉檔，洛恩地景與觀察小圖 |
 | `maps/wayside/estuary-sketch.webp` | 五境行旅，河口圖亭 | 768×640 WebP，透明背景 | 117664 | `8b76f612eaefe8078e49adf6f179b1882d8fdf3e5f6a84ac53525613ff2aff72` | ImageGen 原創，ImageMagick 切圖轉檔，洛恩地景與觀察小圖 |
 | `maps/wayside/white-claw.webp` | 五境行旅，白鉗潮坪 | 768×640 WebP，透明背景 | 93590 | `a5e130d6c7129ac16006a64de923f0f1c3c420092fc432f9ae33bcf2acfbca9c` | ImageGen 原創，ImageMagick 切圖轉檔，洛恩地景與觀察小圖 |
-| `maps/wayside/turtle-lookout.webp` | 五境行旅，龜背望台 | 768×640 WebP，透明背景 | 97750 | `575fb254981a4e0855ad1b2ad90bb851aab406b7407fd3f7011398cc148f7e4b` | ImageGen 原創，ImageMagick 切圖轉檔，洛恩地景與觀察小圖 || `maps/kingdom.webp` | 洛恩王國全圖 | 1800×2520 WebP | 451504 | `b434c3acc61a7d7585f60a3a6b342b18f4cf8e8c29abd6678d0f6c66bd0267f8` | 王國大地圖，依原地形路線用 Canvas 與微縮景製作，見 assets/maps/depth/README.md |
+| `maps/wayside/turtle-lookout.webp` | 五境行旅，龜背望台 | 768×640 WebP，透明背景 | 97750 | `575fb254981a4e0855ad1b2ad90bb851aab406b7407fd3f7011398cc148f7e4b` | ImageGen 原創，ImageMagick 切圖轉檔，洛恩地景與觀察小圖 |
+| `maps/kingdom.webp` | 洛恩王國全圖 | 2400×3360 WebP | 497768 | `a79eb2ad96d5b8b57682a77c4d31372d54aa68b5cea4f0a624f92f6e73f82c7f` | 原創地貌與海圖，王國行走座標、既有聚落與小站圖稿。見 assets/map/atlas053/README.md |
 | `maps/depth/watch-hill.webp` | 長明城外山稜、屋群、守衛、柑橘攤、八芒旗與入口鋪面 | 1024×688 WebP，透明背景 | 200890 | `ef55660443b706ff66cb599f248de79635a4030c7814f32604a55be36fe846dd` | Codex 使用 OpenAI 影像生成工具繪製，ImageMagick 分切組圖 |
 | `map/watch050/exit.jpg` | 長明城出城前後、城側與夜間比較 | 864×464 JPEG | 104554 | `d4300bf76eed384c18e447cd68f4658ec8246d0cab8930057132ab6228d83f7f` | Codex 擷取本專案 Phaser 實景，僅供驗收 |
 | `map/road051/road.jpg` | 王國大道轉角和直路更新前後對照 | 864×464 JPEG | 73119 | `84beac37c5b145c6c63a678d0a05f1960e832535c0be7982f30d87e1bd426163` | Codex 擷取本專案 Phaser 實景，僅供驗收 |
