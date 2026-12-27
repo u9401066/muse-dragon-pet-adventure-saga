@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import type { Pack } from '../src/content/pack.ts';
 
 const root = resolve(import.meta.dir, '..');
-export const LISTS = ['readings', 'story', 'quests', 'maps', 'goods', 'roads', 'traces', 'heard', 'narration', 'clues', 'ponder'] as const;
+export const LISTS = ['readings', 'story', 'quests', 'maps', 'goods', 'roads', 'traces', 'folk', 'heard', 'narration', 'clues', 'ponder'] as const;
 export const indexOf = (dir: (typeof LISTS)[number]): string => {
   const files = readdirSync(`${root}/src/content/${dir}`).filter((f) => f.endsWith('.json') && !f.startsWith('kingdom')).sort();
   const name = (f: string) => f.replace('.json', '').replace(/-(\w)/g, (_, c: string) => c.toUpperCase());
@@ -42,11 +42,12 @@ export const catalogIndex = (): string => {
 };
 /** 分包：每個地區一包（主線＋支線），每個年級一包（題庫＋書庫）；聽過的海語跟著劇本 */
 export const packsOf = (): Record<string, Pack> => {
-  const packs: Record<string, Pack> = {}, at = (id: string) => (packs[id] ??= { stories: [], quests: [], banks: [], readings: [], tales: [], traces: [], heard: [] });
+  const packs: Record<string, Pack> = {}, at = (id: string) => (packs[id] ??= { stories: [], quests: [], banks: [], readings: [], tales: [], traces: [], folk: [], heard: [] });
   const zones = jsons('src/content/maps'), live = (x: Loose) => x.status === 'published';
   for (const s of jsons('src/content/story').filter(live)) { const z = zones.find((e) => e.story === s.chapterId); if (z) at(z.id!).stories.push(s); }
   for (const q of jsons('src/content/quests').filter(live)) if (packs[q.zone!]) at(q.zone!).quests.push(q);
   for (const t of jsons('src/content/traces')) if (packs[t.zone!]) at(t.zone!).traces.push(t);
+  for (const f of jsons('src/content/folk')) if (packs[f.zone!]) at(f.zone!).folk.push(f);
   for (const b of jsons('data/questions')) at(`grade-${b.grade}`).banks.push(b);
   for (const r of jsons('src/content/readings')) if (r.status === 'verified') at(`grade-${r.grade}`).readings.push(r);
   for (const t of jsons('src/content/roads').filter(live)) at(`road-${t.region}`).tales.push(t);

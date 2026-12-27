@@ -2,6 +2,7 @@ import { gentleName, gentleText } from '../../assets/gentle/display.ts';
 /** 走路時底下的行動按鈕：腳邊有什麼就做什麼。鎮上看手邊的物件，大地圖上依序是影子、路旁的東西、小站、城鎮、小路 */
 import type { Zone } from '../content/schema.ts';
 import { apart } from '../engine/company.ts';
+import { choreAt, greeting } from '../engine/folk.ts';
 import { TILE } from '../engine/map.ts';
 import { PLOT } from '../engine/plots.ts';
 import { dragonSpeaks } from '../engine/ponder.ts';
@@ -10,20 +11,28 @@ import { reactionOf } from '../engine/react.ts';
 import { surveyQuestion } from '../engine/survey.ts';
 import { scriptAt } from '../engine/trigger.ts';
 import type { SaveData } from '../save/types.ts';
-import { townOf } from './aims.ts';
+import { settledIn, townOf } from './aims.ts';
 import { sound } from './audio.ts';
-import { foundAt, kingdom, quests, talesAt, zoneById, zoneNamed, zones } from './content.ts';
+import { folkAt, foundAt, kingdom, quests, talesAt, zoneById, zoneNamed, zones } from './content.ts';
 import { home } from './flow.ts';
 import { needPacks, roadPacks } from './packs.ts';
 import { markObject, roadTraces, stampOf, stations, taleAt, waysides } from './realm.ts';
 import type { Play } from './usePlay.ts';
 import { attire, type Near } from './world/link.ts';
+import { partNow } from './SkyDial.tsx';
 
 const Act = ({ up, story, onClick, children }: { /** 疊在另一顆的上面 */ up?: boolean; /** 按下去會讀的故事；沒有就只是聊天或看看 */ story?: string | undefined; onClick: () => void; children: React.ReactNode }) =>
   <button type="button" className={up ? 'act up' : 'act'} data-story={story} onClick={onClick}>{children}</button>;
 
 /** 這次開著遊戲碰過幾下；不存檔 */
 const pats = new Map<string, number>();
+/** 這次開著遊戲和誰說過幾次話；招呼輪流說 */
+const met = new Map<string, number>();
+const helloFrom = (zone: Zone, npc: string, p: SaveData['progress']): string | undefined => {
+  if (!settledIn(zone, p)) return undefined;
+  const key = `${zone.id}/${npc}`, turn = met.get(key) ?? 0; met.set(key, turn + 1);
+  return greeting(folkAt(zone.id), npc, p, partNow(), turn);
+};
 const lidded = (o: Near, zone: Zone, save: SaveData) => o.kind === 'chest' && !save.progress.opened.includes(`${zone.id}/${o.id}`);
 const nameOf = (near: Near, zone: Zone, save: SaveData) =>
   near.kind === 'gate' ? near.label
@@ -64,9 +73,12 @@ function InTown({ play, near, save }: { play: Play; near: Near; save: SaveData }
     // 第一次仔細看，可能會發現小東西
     if (foundAt(zone.id, near.id) && !save.progress.opened.includes(`${zone.id}/${near.id}`))
       cheer(act({ type: 'open', zone: zone.id, object: near.id }).gains);
-    if (!shut && (near.talk || near.left)) show({ kind: 'talk', o: near, line: 0 });
+    if (!shut && (near.talk || near.left)) show({ kind: 'talk', o: near, line: 0, hello: near.kind === 'npc' ? helloFrom(zone, near.id, save.progress) : undefined });
   };
-  return <Act story={story} onClick={touch}>{nameOf(near, zone, save)}</Act>;
+  // 故事先說完，才輪到幫忙；自己按了才開始
+  const chore = !script && settledIn(zone, save.progress) ? choreAt(folkAt(zone.id), near.id, save.progress) : undefined;
+  return <>{chore && <Act up onClick={() => show({ kind: 'chore', on: near.id })}>{chore.name}</Act>}
+    <Act story={story} onClick={touch}>{nameOf(near, zone, save)}</Act></>;
 }
 
 /** 路旁的觀察牌，或做過的事留下的痕跡 */
