@@ -280,6 +280,13 @@
     {"n":310,"at":"q6-same-knife/a01","en":"A young woman turns the stone with her foot.","zh":"一個年輕的女人用腳轉動石頭。","own":true,"w":["foot","腳"],"x":[["hand","手"],["nose","鼻子"],["elbow","手肘"]]},
     {"n":311,"at":"q6-ledger-ducks/a05","en":"The last ones are real ducks, and they even have eyelashes.","zh":"最後那幾隻是真的鴨子，還有睫毛。","own":true,"w":["ducks","鴨子"],"x":[["frogs","青蛙"],["goats","山羊"],["horses","馬"]]},
     {"n":312,"at":"q6-hey-afu/a01","en":"She has almost lost her voice.","zh":"她的聲音都快沒有了。","own":true,"w":["voice","聲音"],"x":[["shoe","鞋子"],["hat","帽子"],["key","鑰匙"]]},
-    {"n":313,"at":"q6-las-rehearses/a20","en":"It looks better than it does in ink.","zh":"看起來比用墨水寫的還要好。","own":true,"w":["better","好","還要好"],"x":[["worse","糟","還要糟"],["smaller","小","還要小"],["older","舊","還要舊"]]}
+    {"n":313,"at":"q6-las-rehearses/a20","en":"It looks better than it does in ink.","zh":"看起來比用墨水寫的還要好。","own":true,"w":["better","好","還要好"],"x":[["worse","糟","還要糟"],["smaller","小","還要小"],["older","舊","還要舊"]]},
+    {"n":314,"at":"q6-soup-stick/a06","en":"He's put his stick in his hat!","zh":"他把籤插在帽子上！","own":true,"w":["hat","帽子"],"x":[["shoe","鞋子"],["pocket","口袋"],["bowl","碗"]]},
+    {"n":315,"at":"q6-hug-sacks/a04","en":"There is nothing in those sacks.","zh":"那些袋子裡什麼也沒有。","own":true,"w":["sacks","袋子"],"x":[["bowls","碗"],["shoes","鞋子"],["pots","鍋子"]]},
+    {"n":316,"at":"q6-short-crutch/b06b","en":"My neck got bigger!","zh":"是我的脖子變粗了！","own":true,"w":["neck","脖子"],"x":[["nose","鼻子"],["foot","腳"],["hand","手"]]},
+    {"n":317,"at":"q6-two-schools/b08","en":"Now it is just an ordinary piece of rope.","zh":"現在它只是一條很普通的繩子。","own":true,"w":["rope","繩子"],"x":[["bread","麵包"],["cloth","布"],["wood","木頭"]]},
+    {"n":318,"at":"q6-eleven-gifts/c05","en":"He has never met his grandmother.","zh":"他從來沒有見過他的阿嬤。","own":true,"w":["grandmother","阿嬤"],"x":[["teacher","老師"],["neighbor","鄰居"],["doctor","醫生"]]},
+    {"n":319,"at":"q6-two-more-seats/a15","en":"That's a potato.","zh":"那是馬鈴薯。","own":true,"w":["potato","馬鈴薯"],"x":[["frog","青蛙"],["radish","蘿蔔"],["stone","石頭"]]},
+    {"n":320,"at":"q6-opposite-stool/a08","en":"You open the door, and there's the river!","zh":"門一打開，就是河！","own":true,"w":["river","河"],"x":[["mountain","山"],["market","市集"],["road","路"]]}
   ]
 }

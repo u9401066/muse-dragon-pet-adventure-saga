@@ -441,19 +441,26 @@ import q5WormHiccups from './q5-worm-hiccups.json';
 import q5WorstDish from './q5-worst-dish.json';
 import q5YouAreLate from './q5-you-are-late.json';
 import q6BoxAndBarrel from './q6-box-and-barrel.json';
+import q6ElevenGifts from './q6-eleven-gifts.json';
 import q6EmptySacks from './q6-empty-sacks.json';
 import q6GlennAsleep from './q6-glenn-asleep.json';
 import q6GoatShed from './q6-goat-shed.json';
 import q6HeyAfu from './q6-hey-afu.json';
 import q6HideSeek from './q6-hide-seek.json';
+import q6HugSacks from './q6-hug-sacks.json';
 import q6LasRehearses from './q6-las-rehearses.json';
 import q6LedgerDucks from './q6-ledger-ducks.json';
+import q6OppositeStool from './q6-opposite-stool.json';
 import q6PumpkinQueue from './q6-pumpkin-queue.json';
 import q6RingSnore from './q6-ring-snore.json';
 import q6SameKnife from './q6-same-knife.json';
+import q6ShortCrutch from './q6-short-crutch.json';
+import q6SoupStick from './q6-soup-stick.json';
 import q6ThreeLeft from './q6-three-left.json';
 import q6TwentyOne from './q6-twenty-one.json';
+import q6TwoMoreSeats from './q6-two-more-seats.json';
 import q6TwoOldMu from './q6-two-old-mu.json';
+import q6TwoSchools from './q6-two-schools.json';
 export const files: readonly unknown[] = [
   m3BankedFire,
   m3BlackWhite,
@@ -897,17 +904,24 @@ export const files: readonly unknown[] = [
   q5WorstDish,
   q5YouAreLate,
   q6BoxAndBarrel,
+  q6ElevenGifts,
   q6EmptySacks,
   q6GlennAsleep,
   q6GoatShed,
   q6HeyAfu,
   q6HideSeek,
+  q6HugSacks,
   q6LasRehearses,
   q6LedgerDucks,
+  q6OppositeStool,
   q6PumpkinQueue,
   q6RingSnore,
   q6SameKnife,
+  q6ShortCrutch,
+  q6SoupStick,
   q6ThreeLeft,
   q6TwentyOne,
+  q6TwoMoreSeats,
   q6TwoOldMu,
+  q6TwoSchools,
 ];

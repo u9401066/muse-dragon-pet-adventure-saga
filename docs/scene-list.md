@@ -2135,6 +2135,21 @@
 | `q6-ledger-ducks--d04` | 轉折 | 下過雨的外牆，炭筆畫的鴨子和一顆長了兩隻腳的蘿蔔並排；司庫退後一步看，女書吏手叉著腰 | `glenn`、`joanna`、`linnie`、`player` |
 | `q6-hey-afu--a01` | 轉折 | 夜裡的火堆旁，太太圍著嘴巴大喊，站在她正旁邊的高個子先生踮著腳，很認真地往遠方看 | `afu-wife`、`afu`、`player`、`dragon` |
 | `q6-las-rehearses--a12` | 轉折 | 煮湯棚後面，廚子舉著大木匙指著一隻頭披抹布、坐在木箱上的龍，罵得很有精神；後面的鍋子冒著煙，沒有人看 | `las`、`dragon`、`player`、`bart`、`sylvie` |
+| `q6-soup-stick--t01` | 章回頁 | 下午的廣場，孩子坐在木箱上，龍坐得筆直；面前圍著一圈人，有人舉襪子，有人抱藍色棉被，阿婆坐在舊布中間織襪子 | `player`、`dragon`、`sock-granny`、排隊的人 |
+| `q6-soup-stick--t02` | 章回頁 | 傍晚的煮湯棚，圓胖的廚師舌頭伸出來，很慢地倒湯，長木勺裡畫著一條線；三個舊錫杯疊成的小人站在鍋邊，好多人端著碗等 | `bart`、`afu`、`afu-wife`、`tankard-imp`、`player` |
+| `q6-soup-stick--e05` | 轉折 | 圓胖的廚師低著頭，站在高個子的木訥男人面前道歉，旁邊的太太用手遮住臉，後面的隊伍都笑了 | `bart`、`afu`、`afu-wife`、`front-uncle` |
+| `q6-hug-sacks--t01` | 章回頁 | 半夜的火堆旁，十個大人圍成一圈睡著了，每個人都抱著一個空麻袋；孩子頭上蓋著一頂大草帽睡在草堆邊，龍的下巴擱在草上 | `straw-elder`、`round-wife`、`thin-man`、`player`、`dragon` |
+| `q6-hug-sacks--c12` | 轉折 | 早晨，瘦高的先生蹲在地上縫一塊灰布，縫得歪歪的；圓臉的太太從袋子的破洞伸出一根手指 | `thin-man`、`round-wife`、`player` |
+| `q6-short-crutch--a05` | 轉折 | 龍用翅膀夾著一支很高的拐杖神氣地走，六條抹布像旗子掛在拐杖頭上；煮湯的太太叉著腰看 | `dragon`、`dana`、`lorren`、`queue-cook` |
+| `q6-short-crutch--t01` | 章回頁 | 早上的棚子裡，瘦瘦的男人用一隻腳站直，兩邊有大人扶著；孩子拿著繩子從地面量到腋下，外面木箱上有個人背對著大家偷看 | `lorren`、`lorren-wife`、`sylvie`、`player`、`dana` |
+| `q6-two-schools--a01` | 轉折 | 廣場上，矮胖認真的男孩站在木箱上念一張長到拖地的紙，底下只坐著一條龍和一隻睡著的黃狗；遠處另一個女孩身邊坐滿了人 | `niall`、`dragon`、`dana` |
+| `q6-two-schools--b07` | 轉折 | 兩群小孩拉著一條繩子拔河，男孩衝進中間，手上長長的紙在後面飛 | `niall`、`dana`、`player`、小孩們 |
+| `q6-two-schools--c02` | 轉折 | 薄霧裡，一棵歪向一邊的老橡樹下擠滿了六十個小孩和推車的大人，每個人手上都拿著一樣的紙；羽毛是筆的鷹女站在木箱上低頭抄寫 | `quill-harpy`、`niall`、`dana`、`player` |
+| `q6-eleven-gifts--c05` | 轉折 | 雪地上，一條龍四腳朝天躺著，旁邊圓胖的廚師掀開一罐醃菜的布蓋；大家退到五步以外摀著鼻子 | `dragon`、`bart`、`dirk`、`joanna`、`player` |
+| `q6-eleven-gifts--t01` | 章回頁 | 夜裡的雪地，火堆旁一百多個人站著捧碗喝湯；龍把一張圓餅掰成兩半，塔門屋簷上有一片紅色的瓦 | `bart`、`dragon`、`player`、`stool-granny`、`dirk` |
+| `q6-two-more-seats--a14` | 轉折 | 火堆邊，頭髮亂亂的哥哥和弟弟坐在地上，頭靠著頭看一本線縫的小冊子，旁邊兩塊木頭空著 | `queue-boy`、`queue-brother`、`sore-uncle` |
+| `q6-opposite-stool--a16` | 轉折 | 門房地上用木炭畫了兩排小房子，老婆婆站在一排前面，老先生站在另一排前面，正好面對面；孩子舉著一盞燈當太陽 | `stool-granny`、`joseph`、`player`、`dragon`、`joanna` |
+| `q6-opposite-stool--b08` | 轉折 | 夜裡的門房，桌子兩邊坐著兩個老人，凳腳邊有一點融化的雪；瘦高的太太端著兩碗湯，站在旁邊不敢走過去 | `stool-granny`、`joseph`、`peg` |
 <!-- 六年級支線 結束 -->
 
 ## 3. 戰鬥背景

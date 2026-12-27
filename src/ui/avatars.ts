@@ -27,6 +27,7 @@ import oxBlank from '../../assets/foes/stone-ox-blank.webp';
 import houndBlank from '../../assets/foes/cairn-hound-blank.webp';
 import banner from '../../assets/foes/torn-banner-restored.webp';
 import wraith from '../../assets/foes/ink-wraith-restored.webp';
+import quillHarpy from '../../assets/foes/quill-harpy-restored.webp';
 import { gentle } from '../../assets/gentle/mode.ts';
 import { gentleUrl } from './battle-art.ts';
 import { AVATARS } from './art-list.ts';
@@ -37,7 +38,7 @@ export const COMPANIONS: Readonly<Record<string, string>> = {
   'grain-measure-restored': measure, 'gate-gargoyle-restored': gargoyle, 'gate-gargoyle-blank': gargoyleBlank, 'cairn-hound-restored': cairnHound, 'hollow-armor-blank': armorBlank, 'hollow-armor-restored': armor, 'straw-guard-restored': straw,
   'chest-mimic-blank': mimicBlank, 'loose-page-restored': page, 'chest-mimic-restored': mimic, 'old-treant-blank': treantBlank, 'parchment-wyvern-blank': wyvernBlank,
   'old-treant-restored': treant, 'stone-ox-restored': ox, 'parchment-wyvern-restored': wyvern, 'prow-siren-restored': siren, 'net-crab-restored': crab, 'net-crab-blank': crabBlank, 'fog-bell-restored': fogBell, 'half-thunderbird-restored': thunderbird,
-  'torn-banner-restored': banner, 'lost-courier-horse-blank': horseBlank, 'ink-wraith-blank': wraithBlank, 'ink-wraith-restored': wraith, 'stone-ox-blank': oxBlank, 'cairn-hound-blank': houndBlank,
+  'torn-banner-restored': banner, 'lost-courier-horse-blank': horseBlank, 'ink-wraith-blank': wraithBlank, 'ink-wraith-restored': wraith, 'quill-harpy-restored': quillHarpy, 'stone-ox-blank': oxBlank, 'cairn-hound-blank': houndBlank,
 };
 export function avatarOf(code: string): string | undefined {
   if (gentle()) {
