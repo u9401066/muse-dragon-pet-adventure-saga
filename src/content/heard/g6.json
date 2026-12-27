@@ -266,6 +266,13 @@
     {"n":263,"at":"m6-who-cried/b05","en":"I was nine that winter.","zh":"那年冬天，我九歲。","w":["nine","九"],"x":[["five","五"],["eleven","十一"],["nineteen","十九"]],"o":["b102134","d301243","b102341"]},
     {"n":264,"at":"m6-who-cried/d01","en":"You find Locke at a table downstairs.","zh":"你在樓下的桌子旁邊找到洛克。","own":true,"w":["downstairs","樓下"],"x":[["upstairs","樓上"],["outside","外面"],["inside","裡面"]],"o":["v10213456","p30124536","d40123546"]},
     {"n":265,"at":"m6-who-cried/d02","en":"She thinks nobody will come back.","zh":"她以為沒有人會回來。","own":true,"w":["nobody","沒有人"],"x":[["everyone","每個人","大家都"],["someone","有人"],["Dad","爸爸"]],"o":["a3012435","v4012354","s1102345"]},
-    {"n":266,"at":"m6-who-cried/d07","en":"I am going to sleep at night.","zh":"我晚上要睡覺。","w":["sleep","睡覺"],"x":[["read","看書"],["work","工作"],["dance","跳舞"]],"o":["b10213456","t30124356","p50123465"]}
+    {"n":266,"at":"m6-who-cried/d07","en":"I am going to sleep at night.","zh":"我晚上要睡覺。","w":["sleep","睡覺"],"x":[["read","看書"],["work","工作"],["dance","跳舞"]],"o":["b10213456","t30124356","p50123465"]},
+    {"n":300,"at":"q6-two-old-mu/a01","en":"He is much slower than you were.","zh":"他比你那時候慢多了。","own":true,"w":["slower","慢"],"x":[["faster","快"],["taller","高"],["younger","年輕"]]},
+    {"n":301,"at":"q6-empty-sacks/a08","en":"That same night, you saw her sewing by the lamp.","zh":"同一天晚上，你看見她在燈旁邊縫東西。","own":true,"w":["sewing","縫","縫東西"],"x":[["reading","讀","看書"],["sleeping","睡","睡覺"],["eating","吃","吃東西"]]},
+    {"n":302,"at":"q6-ring-snore/a04","en":"This morning she brought everyone hot water and looked worried.","zh":"今天早上她幫大家端熱水，看起來很擔心。","own":true,"w":["worried","擔心"],"x":[["happy","開心"],["angry","生氣"],["sleepy","想睡"]]},
+    {"n":303,"at":"q6-glenn-asleep/a02","en":"And last night he could not sleep at all.","zh":"而且昨天晚上他完全睡不著。","own":true,"w":["sleep","睡","睡不著"],"x":[["eat","吃","吃不下"],["walk","走","走不動"],["see","看","看不見"]]},
+    {"n":304,"at":"q6-goat-shed/a07","en":"There is a piece of rope on the goat's neck.","zh":"山羊的脖子上有一截繩子。","own":true,"w":["neck","脖子"],"x":[["tail","尾巴"],["back","背"],["leg","腿"]]},
+    {"n":305,"at":"q6-three-left/a03","en":"He is laughing so hard that he cannot speak!","zh":"他笑得太厲害，連話都說不出來！","own":true,"w":["laughing","笑"],"x":[["crying","哭"],["coughing","咳"],["running","跑"]]},
+    {"n":306,"at":"q6-twenty-one/a03","en":"The dragon's ears stand up.","zh":"龍的耳朵豎起來了。","own":true,"w":["ears","耳朵"],"x":[["wings","翅膀"],["horns","角"],["scales","鱗片"]]}
   ]
 }

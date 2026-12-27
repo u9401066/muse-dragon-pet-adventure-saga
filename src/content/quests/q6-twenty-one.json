@@ -1,0 +1,277 @@
+{
+  "questId": "q6-twenty-one",
+  "title": "小栗數到二十一",
+  "curriculum": [
+    "數 N-6-5",
+    "健 Db-III-5"
+  ],
+  "grade": 6,
+  "thread": "companion",
+  "status": "published",
+  "zone": "scale-tower",
+  "giver": "小栗",
+  "note": "三歲的小栗只會數到二十，再下去就沒有了。小龍說牠是全世界最會教的龍。",
+  "needs": [
+    "done:m6-nine-short"
+  ],
+  "cast": {
+    "chestnut": "小栗",
+    "dana": "丹娜"
+  },
+  "beats": [
+    {
+      "object": "dragon-cart",
+      "at": "a01",
+      "objective": "十月一日傍晚，小栗坐在糧車旁邊數小龍的鱗片。去聽聽他數到幾"
+    }
+  ],
+  "adds": [],
+  "changes": [
+    {
+      "object": "finn",
+      "talk": [
+        "有兩個小孩來問我蘋果幾個銅板，我說 twenty-three。小的那個跟大的說：「就是借三根。」大的還點頭。",
+        "Borrow three! 我也要這樣說，比較好賣。"
+      ]
+    },
+    {
+      "object": "queue-kid",
+      "talk": [
+        "我會數到兩百了。可是小栗問我，兩百要跟幾個人借？我到現在還在算。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "連腳趾一起數",
+    "kind": "why",
+    "text": "我們數到十就進一位，很多人猜，是因為人有十根手指頭。很久以前，住在中美洲的馬雅人數到二十才進一位。研究他們數字的人說，那幾乎可以確定，是連腳趾也一起數了。他們寫數字只用三種記號：一個點是一，一條橫線是五，一個貝殼是零，所以十九就是四個點加三條橫線。跟小栗一樣把鞋子脫掉數，一點也不丟臉，從前真的有很多人這樣算日子、算星星。你可以找一個家人，把兩個人的手指和腳趾加起來，看看能數到多少。",
+    "sketch": [
+      "十根手指",
+      "十根腳趾",
+      "點、橫線、貝殼"
+    ],
+    "sources": [
+      "https://mathshistory.st-andrews.ac.uk/HistTopics/Mayan_mathematics"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "十月一日傍晚，早上切過麵包的石板地剛剛掃乾淨，廣場上還聞得到一點烤麵粉的味道。小龍趴在糧車旁邊，肚皮貼著地，一動也不敢動。三歲多的小栗坐在牠身邊，一根手指頭按著牠背上的鱗片，按一片，念一個數目。",
+      "en": "It is the evening of October first, and the square still smells of baked bread. The dragon is lying by the cart, and he does not dare to move. Little Chestnut is counting his scales with one finger.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "chestnut",
+      "expr": "sleepy",
+      "text": "十八……十九……二十！一、二、三……",
+      "en": "Eighteen... nineteen... twenty! One, two, three...",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "小龍的耳朵豎了起來。牠從肚子底下算過自己的鱗片，算到二百多片的時候睡著了，後來就跟所有的人說是一千片。現在有人當著牠的面說牠只有二十片。牠轉過頭來看你，嘴巴張開又閉上，眼睛都圓了。",
+      "en": "The dragon's ears stand up. He once counted two hundred scales before he fell asleep, and since then he has told everyone he has a thousand. Now somebody says he has only twenty!",
+      "listen": "asleep",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你有沒有聽見？他說我二十片！隔壁攤子的魚都不只二十片！",
+      "en": "Did you hear that? He says I have twenty! Even a fish has more than twenty!",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "丹娜坐在車輪旁邊補襪子，頭也沒有抬。她說她弟弟什麼都是二十。廣場上的火有二十堆，早上的麵包有二十個，天上的星星也是二十顆。上個星期爸爸問他，排隊的人有多少，他很認真地跑去看，回來說二十，爸爸笑到腿又痛起來。",
+      "en": "Dana is mending a sock beside the wheel. \"Everything is twenty to him,\" she says. \"There are twenty fires and twenty stars. He told Dad there are twenty people in line, and Dad laughed until his leg hurt.\"",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "dana",
+      "text": "我教過他二十一。他說，太遠了。",
+      "en": "I tried to teach him twenty-one. He says it's too far.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "那是妳不會教。你們走運了，我是全世界最會教的龍！小栗，看著我的嘴巴！",
+      "en": "That's because you don't know how to teach. Lucky for you, I am the best teacher in the world! Chestnut, look at my mouth!",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "小龍的教法，是大聲。牠先喊了一次「二十一」，掛在車上的水桶跟著嗡嗡響。小栗看著牠的嘴巴，看得很專心，然後伸手指著說：「牙齒。」小龍以為是自己不夠大聲，又喊了一次。隔壁圈有人從帳篷裡跑出來，問是不是又有人要搶糧了。",
+      "en": "The dragon's way of teaching is to be loud. He shouts, \"TWENTY-ONE!\" and the bucket on the cart shakes. Chestnut looks into his mouth very carefully. \"Teeth,\" he says. So the dragon shouts it again.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "喊到第五次，養在第九圈的那隻母雞飛上了車頂，不肯下來。瓦阿嬤拿著拐杖走過來，她也不罵人，她把拐杖橫著放在小龍的嘴巴上，請牠含著。她跟小栗說，慢慢數，她六歲才會數到二十。說完，她拿著一塊麵包去請那隻母雞下來。",
+      "en": "After the fifth time, a hen flies up to the top of the cart and stays there. Granny Wa walks over and puts her stick across the dragon's mouth. \"Please hold this for me,\" she says.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "小龍含著拐杖，用眼睛叫你想辦法。你蹲下來，跟小栗一樣高，請他再數一次給你看，這次數什麼都可以。他想了想，沒有去摸鱗片。他把兩隻手伸到自己面前，先折一根大拇指，念：「一。」",
+      "en": "The dragon has a stick in his mouth, so he asks you for help with his eyes. You get down as low as Chestnut and ask him to count anything he likes. He holds out his own hands and bends one thumb. \"One.\"",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "手指頭一根一根折下去，折到小指頭，剛好是十。你以為他要從頭來過，他卻坐下來，開始脫鞋子。鞋子脫掉，襪子脫掉，大腳趾上沾著一點麵粉。他用手指頭去點，十一、十二、十三，點得很慢，點到最後一根小腳趾，是二十。",
+      "en": "He bends all his fingers, and that makes ten. Then he sits down and takes off his shoes and socks! He touches his toes one by one. When he gets to the last little toe, he says, \"Twenty.\"",
+      "listen": "toes",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "點完了，他抬頭看你，兩隻手攤開，好像在說：你看，沒有了。他沒有學不會，他很早就想好了。每一個數目都有一個地方可以放，放到第二十個，全身上下能放的地方都放滿了，再多一個，他真的不知道要放在哪裡。",
+      "en": "Then he looks at you and opens his empty hands. He has thought about this very carefully. Every number needs a place to sit on, and after twenty, his whole body is full.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "丹娜的板子",
+      "text": "（一塊裝麥子的薄木板，丹娜用木炭畫的，畫給弟弟看的。她自己加了字，免得明天忘記。）\n\n一到十，在手上。左手先，右手後。冷的時候戴手套，也要算十個，不可以算兩個。\n\n十一到二十，在腳上。要先脫鞋子。\n鞋子只有兩隻，腳趾有十根，不要數成鞋子。\n\n【數錯過的】\n有一次他數到十九就沒有了，大哭，說小腳趾掉了。我們全家趴在地上找。後來發現黏在襪子裡……是襪子破洞，小腳趾跑到洞外面去了，他沒有看見。\n\n有一次媽媽抱著他數，他數到二十五。我很高興，問他二十五在哪裡。他說在媽媽手上。媽媽的手借他五根，後來媽媽要去煮湯，手拿回去了，他就又剩下二十。\n\n【數過的東西】\n火堆，二十。麵包，二十。爸爸的鬍子，二十，數到一半爸爸打噴嚏，要重來。我問他，那排隊的人那麼多，也是二十嗎？他說對，後面的還沒有數，還沒有數的就不知道。\n我覺得他說得有道理，可是又覺得哪裡不對。\n\n【媽媽說的】\n不要催他。她小時候學織布，線也是一根一根摸，摸過的才算數。沒有摸到的，就只是聽人家說有。\n\n【我想的】\n二十一到底可以放在哪裡？\n耳朵？（他說耳朵看不到，不算。）\n鼻子？（他說鼻子要拿來流鼻水，沒有空。）\n肚臍？（太冷了，媽媽不准。）",
+      "questions": [
+        {
+          "id": "q6-twenty-one-p01-1",
+          "level": "retrieve",
+          "prompt": "小栗有一次只數到十九，是因為什麼？",
+          "choices": [
+            "他忘記十九後面是二十",
+            "小腳趾穿過襪子的破洞，他沒看見",
+            "他戴著手套，少算了一根手指",
+            "媽媽要去煮湯，把手拿走了"
+          ],
+          "answer": 1,
+          "explanation": "板子上寫著：「是襪子破洞，小腳趾跑到洞外面去了，他沒有看見。」媽媽把手拿走，說的是數到二十五那一次。"
+        },
+        {
+          "id": "q6-twenty-one-p01-2",
+          "level": "infer",
+          "prompt": "從這塊板子可以看出，小栗要怎麼樣才數得到二十以上？",
+          "choices": [
+            "有人多念幾次給他聽",
+            "天氣變暖，不用穿鞋襪",
+            "有一個摸得到的地方，可以放那個數目",
+            "把數目寫在木板上，讓他照著念"
+          ],
+          "answer": 2,
+          "explanation": "媽媽的手借他，他就數到二十五；手拿走，又剩二十。媽媽也說「摸過的才算數」。念給他聽，丹娜和小龍都試過了，沒有用。"
+        },
+        {
+          "id": "q6-twenty-one-p01-3",
+          "level": "interpret",
+          "prompt": "丹娜在板子上記下那麼多數錯的事，最可能是為了什麼？",
+          "choices": [
+            "想弄懂弟弟是怎麼數的，好找出教他的辦法",
+            "要拿給爸爸看，讓爸爸罵弟弟",
+            "想證明自己數得比弟弟好",
+            "怕弟弟以後忘了自己小時候的事"
+          ],
+          "answer": 0,
+          "explanation": "她記完那些事，最後寫的是「二十一到底可以放在哪裡」，還一個一個試，耳朵、鼻子、肚臍。她是在替弟弟找地方。"
+        }
+      ],
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "你把板子念給小龍聽。念到肚臍，牠把拐杖吐出來，低頭看自己的肚子。牠看了很久，又看看小栗那十根沾著麵粉的腳趾，看看自己的前腳。牠的爪子又黑又彎，早上剛被瓦阿嬤叫去洗過，還很亮。",
+      "en": "You read the board to the dragon. He drops the stick and thinks for a long time. He looks at the ten little toes, and then he looks at his own front foot, which has just been washed.",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "……那，這根借你。只有一根喔，要還。",
+      "en": "Well... you can borrow this one. Only this one, okay? And I want it back.",
+      "listen": "borrow",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "narration",
+      "text": "牠把前腳推過去，爪尖朝下，只伸出最旁邊的那一根，伸得很小心。希爾薇蹲過來，一隻手墊在爪尖下面，怕刮到人。小栗沒有馬上摸。他先把自己的手指頭看完，把腳趾頭也看完，全部都滿了，一個也沒有空。他才把手放到爪子上。",
+      "en": "He pushes out one claw, very carefully, and Sylvie keeps her hand under the sharp end. Chestnut checks his fingers first, and then his toes. They are all full. So he puts his hand on the claw.",
+      "next": "a16"
+    },
+    "a16": {
+      "type": "line",
+      "speaker": "chestnut",
+      "text": "二十……一。",
+      "en": "Twenty... one.",
+      "next": "a17"
+    },
+    "a17": {
+      "type": "narration",
+      "text": "說完，他自己嚇了一跳，馬上回頭看後面，好像二十一背後會有什麼東西跑出來。丹娜的針停在半空中。小龍的尾巴抬起來，又趕快放下去，怕把他嚇跑。過了一下，小栗把頭轉回來，看著小龍另外那幾根爪子，很有禮貌地問：「後面還有沒有？」",
+      "en": "He scares himself! He turns around to see if anything is coming out from behind twenty-one. Then he looks at the dragon's other claws. \"Are there any more back there?\" he asks politely.",
+      "next": "a18"
+    },
+    "a18": {
+      "type": "narration",
+      "text": "小龍的前腳有四根爪子，兩隻腳就是八根。一根一根借過去，借到二十八，牠把兩隻前腳都伸得直直的，下巴只好放在地上。達克剛好扛著木頭走過去，鬍子綁成兩條，小栗指著他，達克不知道是什麼事，還是蹲下來了。二十九，三十。",
+      "en": "The dragon has four claws on each front foot, so that makes twenty-eight. Then Dirk walks by with some wood. His beard is tied into two parts. He does not know what is going on, but he gets down anyway. Twenty-nine, thirty.",
+      "next": "a19"
+    },
+    "a19": {
+      "type": "narration",
+      "text": "巴特的長木勺，三十一。巴特的圍裙帶子，左邊一條三十二，右邊一條三十三。巴特問，借了要幹什麼，丹娜說，要數數。巴特點點頭，好像每天都有人來跟他借圍裙帶子數數。他站在那裡不敢走，因為現在他身上有三個數目。",
+      "en": "Bart's long spoon is thirty-one, and the two strings on his apron are thirty-two and thirty-three. \"What is this for?\" he asks. \"For counting,\" says Dana. So Bart cannot leave, because he is holding three numbers.",
+      "next": "a20"
+    },
+    "a20": {
+      "type": "narration",
+      "text": "要多一個，得有人再借他一樣東西。小栗的眼睛已經快要閉起來了，頭一點一點，還在找。你把手伸出去，伸出包著布的那一隻，一根手指頭露在外面，指甲旁邊還有洗不掉的墨。他用整隻手握住它。",
+      "en": "Chestnut needs one more. His eyes are almost closed, but he is still looking around. You hold out your own hand with the cloth on it. One finger is sticking out, with old ink on it, and he takes it.",
+      "next": "a21"
+    },
+    "a21": {
+      "type": "line",
+      "speaker": "chestnut",
+      "expr": "sleepy",
+      "text": "三十……四……",
+      "en": "Thirty... four...",
+      "next": "a22"
+    },
+    "a22": {
+      "type": "narration",
+      "text": "他握著三十四睡著了。大家都不敢動。小龍的前腳伸得直直的，達克蹲著，巴特舉著勺子，你彎著腰。丹娜趕快把弟弟的腳擦乾淨，襪子穿好，鞋子也穿好，天黑以後石板地很冰。穿到一半，小龍用很小很小的聲音問：「我現在可以拿回來了嗎？」",
+      "en": "He falls asleep holding number thirty-four, and nobody dares to move. Dana quickly puts his socks and shoes back on, because the ground is cold at night. \"Can I have my claws back now?\" the dragon whispers.",
+      "listen": "whispers",
+      "next": "a23"
+    },
+    "a23": {
+      "type": "line",
+      "speaker": "dana",
+      "text": "等一下。你先不要動，他還在用。",
+      "en": "Not yet. Don't move. He is still using them.",
+      "next": "a24"
+    },
+    "a24": {
+      "type": "narration",
+      "text": "第二天，小栗跟廣場上每一個小孩都說了。他說，二十以後很簡單，跟人家借就好了，二十三就是借三根。大一點的孩子笑他，笑完，自己也這樣說。喬安在塔門口登記糧車，有人問她今天來了幾輛，她正在忙，順口回答：「借兩根。」說完她愣了一下，低頭一看，簿子上也已經寫下去了。",
+      "en": "The next day, he tells every child in the square. After twenty it's easy, he says, because you just borrow. Twenty-three is \"borrow three.\" Even Joanna writes \"borrow two\" in her book, by mistake.",
+      "next": "a25"
+    },
+    "a25": {
+      "type": "ending",
+      "endingId": "chestnut-borrow",
+      "title": "小栗跟大家借到三十四",
+      "entry": "小栗只數到二十，因為手指跟腳趾用完了。小龍喊了五次都沒有用，後來牠借他一根爪子，就有二十一了。達克借鬍子，巴特借勺子，我借一根手指頭，那是三十四。他握著我睡著了，我彎著腰站了好久，腰很痠，可是沒有人敢動。喬安的簿子上有一行「借兩根」，她沒有擦掉。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 15
+        }
+      ]
+    }
+  }
+}
