@@ -89,7 +89,7 @@ export const haul=['礦露頭勘查','炭林勘查中心'].map(name=>{
 export const survey={sites:Object.keys(markers).map(observation),cells,lines,routes,haul,northDetour};
 if(import.meta.main){
   const dir=process.argv[2]!;
-  const csv=['地名,東向格,南向格,高程公尺,坡度百分比,年均溫度C,年降水毫米,年逕流毫米,春雨,夏雨,秋雨,冬雨,至車道公尺,至水線公尺',
+  const csv=['地名,東向格,南向格,高程公尺,坡度百分比,年均溫度C,年降水毫米,全年流出水量折合毫米,春雨,夏雨,秋雨,冬雨,至車道公尺,至水線公尺',
     ...survey.sites.map(({name,p,z,slope,mean,rain,runoff,seasons,road,water})=>[name,...p,...[z,slope,mean,rain,runoff,...seasons,road,water].map(v=>v>=20000?'超出20公里查找範圍':v.toFixed(2))].join(','))];
   await Bun.write(dir+'/sites.csv','\uFEFF'+csv.join('\n')+'\n');
   for(const row of survey.sites.slice(5,10))console.log(row.name,row.z.toFixed(1),row.slope.toFixed(1),row.road.toFixed(0),row.water.toFixed(0));

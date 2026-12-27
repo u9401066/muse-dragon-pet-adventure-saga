@@ -1,3 +1,7 @@
+> **版本說明**　以下四頁為 `0c71bc99` 的歷史試驗。銀脊修正版已採用谷彎與冰斗修正，另重建山稜、糧道和北倉谷口。風口、路塔和集水切溝試驗未套用。切勿在新版重複套用 valley.patch。舊試驗請在該提交重跑。
+>
+> 新版複查可先執行 `dir=$(mktemp -d)`，接著 `git archive a9cbeaf0 src/engine/landform src/content/maps | tar -x -C "$dir"`，最後執行 `bun assets/map/height074/atlas/relief/audit.ts "$dir" --baseline`。若有超標，程式回傳非零狀態碼。
+
 # 北境群峰、風口與岬角
 
 [四頁圖版](comparison.pdf)　·　[原高程環境誌](../README.md)

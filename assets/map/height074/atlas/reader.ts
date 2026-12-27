@@ -171,10 +171,10 @@ function map(index:number,season:number,x:number,y:number,w:number,scale:Scale){
   ctx.restore();ctx.strokeStyle='#a38350';ctx.lineWidth=1.7;ctx.strokeRect(x,y,w,w*1.4);
 }
 const symbols:Record<number,string[]>={
-  1:['#024666 三河與出入湖河','#176580 八條支流','#0b718a 六條勘查水線','#49879a 推估溪段 1,740 段'],
+  1:['#024666 三河與出入湖河','#176580 八條支流','#0b718a 六條勘查水線',`#49879a 推估溪段 ${atlas.inferred.length.toLocaleString('zh-TW')} 段`],
   2:mouths.map((m,i)=>basins[i]+' '+m),
-  7:['#b78349 勘查點','#9f361f 糧車道','#176580 推估溪線','#9b3525 地表逕流'],
-  8:['#287149 候選輪伐區','#9f361f 糧車道','#176580 推估溪線','#9b3525 地表逕流'],
+  7:['#b78349 勘查點','#9f361f 糧車道','#176580 推估溪線','#9b3525 地表水流'],
+  8:['#287149 候選輪伐區','#9f361f 糧車道','#176580 推估溪線','#9b3525 地表水流'],
   9:['#176580 排水谷線','#9f361f 糧車道','#49879a 推估溪線','#17393a 鎮心一公里圈']
 };
 function paragraph(value:string,y:number,width:number,n:number,c:string){
@@ -206,7 +206,7 @@ function paint(index:number){
     const x=992+i%2*274,y=328+Math.floor(i/2)*37,c=entry.slice(0,7),name=entry.slice(8);
     if(index===2||name.includes('候選輪'))box(x,y-9,28,18,c);
     else if(name.includes('勘查點')||name.includes('圈'))dot(x+13,y,7,c);
-    else line([[x,y],[x+32,y]],c,4,/推估|勘查|逕流|排水/.test(name)?[6,5]:[]);
+    else line([[x,y],[x+32,y]],c,4,/推估|勘查|水流|排水/.test(name)?[6,5]:[]);
     text(name,x+44,y,20,ink);
   });
   else {
@@ -256,7 +256,7 @@ canvas.onclick=e=>{
   const where=local?local.name+'　':'';
   if(!cover[p]&&!local){out.textContent='海面';return;}
   const z0=local?.z??z[p]!,c=local?.mean??weather[q]!/10,mm=small?local?.seasons[season]??weather[q+3+season]!:local?.rain??weather[q+1]!;
-  out.textContent=where+'（'+(local?.p??[x,y]).map(n=>n.toFixed(1)).join('，')+'）　海拔 '+Math.round(z0).toLocaleString('zh-TW')+' 公尺　年均 '+c.toFixed(1)+'°C　'+(small?['春','夏','秋','冬'][season]+'季':'全年')+'降水 '+Math.round(mm)+' 毫米'+(sel.selectedIndex===11?'　年逕流 '+Math.round(local?.runoff??weather[q+2]!)+' 毫米':'')+(sel.selectedIndex===2?'　'+mouths[basin[local?worldIndex(...local.p):p]!]:'');
+  out.textContent=where+'（'+(local?.p??[x,y]).map(n=>n.toFixed(1)).join('，')+'）　海拔 '+Math.round(z0).toLocaleString('zh-TW')+' 公尺　年均 '+c.toFixed(1)+'°C　'+(small?['春','夏','秋','冬'][season]+'季':'全年')+'降水 '+Math.round(mm)+' 毫米'+(sel.selectedIndex===11?'　全年流出的水折合 '+Math.round(local?.runoff??weather[q+2]!)+' 毫米':'')+(sel.selectedIndex===2?'　'+mouths[basin[local?worldIndex(...local.p):p]!]:'');
 };
 sel.onchange=show;
 document.querySelector<HTMLButtonElement>('#more')!.onclick=()=>layout(zoom*1.45);

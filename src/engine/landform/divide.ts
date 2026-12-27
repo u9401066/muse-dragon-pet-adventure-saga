@@ -4,7 +4,7 @@ import { bands } from './valleys.ts';
 type Crest=[number,number,number];
 const ridges:Crest[][]=[
   [[405,435,4738],[409,427,4610],[422,414,4330],[427,411,4520],[437,398,4860],
-    [444,394,5100],[453,384,5560],[465,375,6150],[475,379,5810],[484,377,6010],
+    [444,394,5100],[453,384,5560],[465,375,6150],[475,379,5865],[484,377,6010],
     [490,382,5720],[501,387,5260],[515,397,4550],[524,398,4610],[538,409,3920],
     [548,407,4150],[558,416,4310],[575,425,4931]],
   [[405,435,4738],[390,431,4430],[377,417,3720],[355,419,3340],[341,409,3010],[316,415,3130],[292,410,3362]],
@@ -39,21 +39,30 @@ export function gorge(x:number,y:number,z:number){
   if(x<560 || x>668 || y<335 || y>465)return z;
   const t=.6*(x-587)+.8*(y-337),s=.8*(x-587)-.6*(y-337);
   if(s>=1 || s<=-33 || t<=10 || t>=115)return z;
-  const center=-5.5+.9*Math.sin(t/8)+1.4*smooth((t-62)/14);
+  const center=-5.5+.9*Math.sin(t/8)+1.4*smooth((t-62)/14)-3.2*smooth((t-88)/17);
   const wall=smooth((-s-5)/6)*smooth((33+s)/13);
-  const shoulder=425*wall*smooth((t-54)/27)*smooth((114-t)/36);
-  const d=Math.abs(s-center), depth=smooth((t-10)/47)*smooth((115-t)/24);
+  const spur=425+smooth((-s-9)/9)*(22*Math.sin(t/5+s/4)-15*Math.cos(s/3));
+  const shoulder=spur*wall*smooth((t-54)/27)*smooth((114-t)/36);
+  // 上游谷頭分段收窄。谷底位置保留，東岸抵達車道前收坡，西岸較寬。
+  const width=s<center ? 4.1+1.1*Math.sin(t/5)+.45*Math.cos(t/2.9)+smooth((t-87)/14)*1.6
+    : (-center-.65)*(.85+.14*Math.sin(t/5-.8));
+  const d=Math.abs(s-center), depth=smooth((t-10)/47)*smooth((115-t)/27);
   const bed=1150+2.3*t;
-  const cut=smooth((4-d)/3.65)*depth;
+  const head=smooth((t-85)/20);
+  const cut=smooth((width-d)/(width-.35))*depth;
+  // 谷頭兩側有落差較小的支溝，越過分水稜前逐漸收尾。
+  const outlet=62*smooth((t-90)/17)*smooth((115-t)/8)
+    *smooth((3-Math.abs(s-center+2.8*head))/3)*smooth((center-s)/3);
+  z-=outlet;
   return z+shoulder-Math.max(0,z+shoulder-bed)*cut;
 }
 
 // 稜線兩側分頭出水。谷線按弧長遞降，下游若遇更低的原地面就順勢接回。
-const westFork=bands(14,1), coastFork=bands(15,1), eastFork=bands(18,1);
+const westFork=bands(14,1,false,0,true), coastFork=bands(15,1,false,0,true), eastFork=bands(18,1,false,0,true);
 westFork.add([[355,405],[344,400],[322,381],[316,368],[292,349],[264,347]], t=>2290-1500*t);
 coastFork.add([[295,465],[283,460],[275,448],[251,433],[225,429]], t=>2140-1380*t);
 eastFork.add([[725,355],[723,371],[709,384],[713,399],[705,409],[684,415]], t=>2820-960*t);
-const spurs=bands(10,.75);
+const spurs=bands(10,.75,false,0,true);
 spurs.add([[340,415],[330,426],[315,437],[300,457]],t=>2650-370*t);
 spurs.add([[565,265],[554,265],[542,259],[528,261],[520,267]],t=>1308-360*t);
 spurs.add([[355,485],[347,476],[328,462],[303,461]],t=>2525-243*t);

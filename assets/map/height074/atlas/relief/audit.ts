@@ -6,7 +6,10 @@ import { resolve } from 'node:path';
 const dir=process.argv[2];
 if(!dir)throw Error('請指定試驗目錄');
 const path=resolve(dir,'src/engine/landform/index.ts');
-const base=heights().elevation, adjusted:Field=(await import(path)).heights(), trial=preview(adjusted),r=realm();
+const other:Field=(await import(path)).heights(), current=heights().elevation, r=realm();
+// --baseline 指向舊版的工作副本，以現有引擎為複測對象。舊試驗則把補丁套在副本上。
+const compare=process.argv.includes('--baseline');
+const base=compare?other.elevation:current,trial=compare?current:preview(other);
 type Hill=(x:number,y:number)=>number;
 const edges:[number,number,number,number][]=[];
 const worst=(f:Hill,x:number,y:number,dx:number,dy:number)=>{
@@ -41,7 +44,8 @@ const before=check(base), after=check(trial);
 for(const {x,y,dx,dy} of before)edges.push([x,y,dx,dy]);
 console.log('原超標段最大殘差',Math.max(...edges.map(([x,y,dx,dy])=>Math.abs(trial(x,y)-trial(x+dx,y+dy)))));
 const spots=[[465,375],[484,377],[450,355],[405,435],[575,425],[685,295],[805,365],[768,378],[655,395],[587,337],[655,440],[765,690],[985,1245]] as const;
-for(const [x,y] of spots)if(Math.abs(base(x,y)-trial(x,y))>.01)throw Error('請核對控制點 '+[x,y]);
+for(const [x,y] of spots)if(Math.abs(base(x,y)-trial(x,y))>(compare ? .02 : .01))throw Error('請核對控制點 '+[x,y]);
+if(compare) for(const [x,y] of spots)console.log(x,y,base(x,y).toFixed(2),trial(x,y).toFixed(2));
 const L=Math.hypot(296,259)*250;
 for(let i=12.5;i<L;i+=12.5){
   const p=i/L;

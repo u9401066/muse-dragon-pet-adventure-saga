@@ -5,7 +5,9 @@ export const tarnCenter:Pt=[768,378], tarnLevel=3300;
 const offset=(u:number)=>.65*u*(1-u*u);
 function radius(x:number,y:number){
   const u=(x-768)/4;
-  return Math.hypot(u,(y-378-offset(u))/2.6);
+  // 岸線外的偏移逐步收束，避免曲線在冰斗範圍邊界被切斷。
+  const fade=Math.min(1,Math.max(0,(2.2-Math.abs(u))/.9));
+  return Math.hypot(u,(y-378-offset(u)*fade*fade*(3-2*fade))/2.6);
 }
 export function alpineLake(x:number,y:number){
   return x>=764 && x<=772 && y>=375 && y<=381 && radius(x,y)<=1;

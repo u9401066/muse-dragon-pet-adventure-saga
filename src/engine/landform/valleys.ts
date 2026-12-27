@@ -6,7 +6,7 @@ type Run = { a: Pt; dx: number; dy: number; d2: number; h: number; dh: number };
 type Profile = (t:number) => number;
 
 /** 求最接近的河段，在兩端高程間內插。把常用查詢距離也排進索引，沿路查詢只需看一格。 */
-export function bands(reach:number, shelf=0, channel=false, rise=0) {
+export function bands(reach:number, shelf=0, channel=false, rise=0, bend=false) {
   const cells = new Map<number,Run[]>();
   const bin = (x:number) => Math.floor(x/reach);
   function add(points:Pt[], profile:Profile) {
@@ -39,6 +39,20 @@ export function bands(reach:number, shelf=0, channel=false, rise=0) {
       const t=Math.max(0,Math.min(1,(u*r.dx+v*r.dy)/r.d2));
       const d2=(u-t*r.dx)**2+(v-t*r.dy)**2;
       if(d2<closest){closest=d2;level=r.h+t*r.dh;}
+    }
+    // 山谷急彎內側有兩段谷線同樣接近。依距離連續加權，谷心仍使用本段高程。
+    if(bend && closest>0 && closest<reach*reach) {
+      let sum=0, weight=0;
+      for(const r of candidates){
+        const u=x-r.a[0],v=y-r.a[1];
+        const t=Math.max(0,Math.min(1,(u*r.dx+v*r.dy)/r.d2));
+        const d2=(u-t*r.dx)**2+(v-t*r.dy)**2;
+        const k=1-(d2-closest)/Math.min(closest,reach*reach-closest);
+        if(k<=0)continue;
+        sum+=k*k*(r.h+t*r.dh);
+        weight+=k*k;
+      }
+      if(weight>0)level=sum/weight;
     }
     const d=Math.sqrt(closest);
     const t=Math.max(0,d-shelf)/(reach-shelf);

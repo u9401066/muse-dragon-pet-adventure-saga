@@ -124,3 +124,36 @@ test('連接山脊後，銀脊八處谷底能在原水位流到海岸',()=>{
     expect(reached,x+','+y).toBeTrue();
   }
 },30000);
+
+test('糧車沿實際路線到衡塔，每段細分後仍可行，兩座高峰的側稜與谷頭有落差',()=>{
+  for(const [x,y] of [[465,375],[685,295]] as const){
+    const ring=Array.from({length:360},(_,i)=>{
+      const a=i*Math.PI/180;
+      return h(x+15*Math.cos(a),y+15*Math.sin(a));
+    });
+    // 舊版圓頂在距峰心 3.75 公里處只差一百多公尺。
+    expect(Math.max(...ring)-Math.min(...ring)).toBeGreaterThan(500);
+  }
+  for(const road of [world.route(granary,town),world.route(town,[560,300])]){
+    expect(road.length).toBeGreaterThan(1);
+    let prior=h(...road[0]!);
+    for(let i=1;i<road.length;i++){
+      const [x,y]=road[i-1]!,[a,b]=road[i]!;
+      const meters=unit*Math.hypot(a-x,b-y),n=Math.ceil(meters/62.5);
+      for(let k=1;k<=n;k++){
+        const z=h(x+(a-x)*k/n,y+(b-y)*k/n);
+        expect(Math.abs(z-prior)).toBeLessThanOrEqual(.10*meters/n);
+        prior=z;
+      }
+    }
+  }
+  // 分水稜下方的谷頭轉向西岸，原有低線與新谷底都要能向北排水。
+  let last=-Infinity;
+  for(let t=10;t<=104;t+=.25){
+    const ease=(v:number)=>v<0?0:v>1?1:v*v*(3-2*v);
+    const s=-5.5+.9*Math.sin(t/8)+1.4*ease((t-62)/14)-3.2*ease((t-88)/17);
+    const z=h(587+.6*t+.8*s,337+.8*t-.6*s);
+    expect(z).toBeGreaterThan(last);
+    last=z;
+  }
+});
