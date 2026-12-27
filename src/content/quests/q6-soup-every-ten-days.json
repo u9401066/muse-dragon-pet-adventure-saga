@@ -1,0 +1,627 @@
+{
+  "questId": "q6-soup-every-ten-days",
+  "title": "十天才准喝一次湯",
+  "curriculum": [
+    "國 Ad-III-4",
+    "國 Ab-III-4",
+    "國 Be-III-1"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "book-tower",
+  "giver": "維達",
+  "note": "伍德從地窖搬出一塊舊牌子，說十天只能喝一次湯，走路來吃飯的人沒有飯吃。維達的蘿蔔湯沒人敢喝。",
+  "needs": [
+    "done:m6-hundred-copies"
+  ],
+  "cast": {
+    "veda": "維達",
+    "wood": "伍德",
+    "sylvie": "希爾薇",
+    "apprentice": "諾拉",
+    "copy-boy": "佩里",
+    "finn": "芬恩",
+    "tankard-imp-blank": "算錯帳的酒杯小妖",
+    "tankard-imp-restored": "算對帳的酒杯小妖"
+  },
+  "beats": [
+    {
+      "object": "veda",
+      "at": "a01",
+      "until": "b01",
+      "objective": "三月二日傍晚，學徒用跳的進廚房，卻沒有人敢喝湯。去問維達怎麼了"
+    },
+    {
+      "object": "sb-sign",
+      "at": "b01",
+      "until": "c01",
+      "objective": "去看看掛在牆上的那塊舊牌子"
+    },
+    {
+      "object": "shelf-top",
+      "at": "c01",
+      "until": "d01",
+      "objective": "三月三日下雨。跟諾拉到抄寫廳的書架，找同一個時候寫的舊書"
+    },
+    {
+      "object": "soup-pot",
+      "at": "d01",
+      "objective": "回廚房去。酒杯小妖坐在湯鍋的蓋子前面，誰也不准盛"
+    }
+  ],
+  "adds": [
+    {
+      "id": "sb-sign",
+      "kind": "clue",
+      "sprite": "sign",
+      "name": "蓋塔那年的牌子",
+      "at": [
+        4,
+        2
+      ],
+      "room": "guest-room",
+      "when": "before",
+      "talk": [
+        "木頭黑黑的，字刻得很深：「旬日一湯，不可廢也。湯畢，走赴食堂者，不與食。」"
+      ]
+    },
+    {
+      "id": "sb-wood",
+      "kind": "npc",
+      "sprite": "elder",
+      "name": "伍德",
+      "at": [
+        11,
+        6
+      ],
+      "room": "guest-room",
+      "talk": [
+        "帳要每天記。昨天的帳今天記，就會少一根蘿蔔。"
+      ]
+    },
+    {
+      "id": "sb-board",
+      "kind": "clue",
+      "sprite": "detail-ladle-board",
+      "name": "小心這個字",
+      "at": [
+        4,
+        2
+      ],
+      "room": "guest-room",
+      "when": "after",
+      "talk": [
+        "小木板，用粉筆寫，十天換一個字。最上面寫著：「小心這個字：走。從前是跑。」底下畫了一隻撞到樹頭的兔子。"
+      ]
+    },
+    {
+      "id": "sb-mat",
+      "kind": "clue",
+      "sprite": "detail-basket",
+      "name": "擦腳布的籃子",
+      "at": [
+        3,
+        8
+      ],
+      "room": "guest-room",
+      "when": "after",
+      "talk": [
+        "一籃乾布。「頭髮在滴水的人，先擦乾再進來。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "veda",
+      "talk": [
+        "湯今天有，明天也有。洗澡水是伍德在管，他現在一天去試三次水溫。"
+      ]
+    },
+    {
+      "object": "sb-wood",
+      "ending": "old-sign-with-note",
+      "talk": [
+        "舊牌子還掛著，旁邊的註是我寫的。上次來了一個客人，只看左邊，沒有看右邊，一路跑進來，差點撞翻湯。",
+        "我現在每十天洗一次。……好啦，洗兩次。"
+      ]
+    },
+    {
+      "object": "sb-wood",
+      "ending": "new-sign",
+      "talk": [
+        "新牌子大家都看得懂，沒有人來問我了，所以我站在這裡等人問。你要不要問我，從前是怎麼寫的？",
+        "我現在每十天洗一次。……好啦，洗兩次。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "臺語的走還在跑",
+    "kind": "word",
+    "text": "舊牌子上的「走」是跑，這件事不用翻古書，用臺語就聽得到。臺語叫人快跑，說「緊走」。跑不見了，說「走無去」。教育部的臺語辭典裡，「走」的第一個意思就寫著「跑」。慢慢用兩隻腳前進的那種走，臺語另外有一個字，叫「行」。所以阿公阿嬤說「走」，他們的「走」可能比你的快很多。成語也留著從前的意思，像「走馬看花」，是騎著馬跑過去看花，當然看不清楚。守著樹等兔子來撞的那個故事，古書裡寫的也是「兔走觸株」，兔子是跑過來撞上的，用走的不會撞得那麼慘。下次聽到長輩說「不要走」，先想一想，他是叫你不要離開，還是不要跑。",
+    "sketch": [
+      "走：跑",
+      "行：慢慢走",
+      "跑過來的兔子"
+    ],
+    "sources": [
+      "https://sutian.moe.edu.tw/zh-hant/su/3390/",
+      "https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&tsha=%E8%A1%8C",
+      "https://zh.wikisource.org/wiki/%E9%9F%93%E9%9D%9E%E5%AD%90/%E4%BA%94%E8%A0%B9"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "en": "On the evening of March second, the apprentices come to dinner. One hops in. One runs. The last one rolls through the door.",
+      "listen": "rolls",
+      "text": "三月二日傍晚，廚房的門砰的一聲打開，艾咪用兩隻腳跳進來，一路跳到位子上坐好。後面跟著的人也在跳。再後面有一個用跑的，煞不住，撞翻一張凳子。最後一個學徒橫著躺在地上，從門口滾進來，滾到桌腳才停。",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "dragon",
+      "en": "What day is it today? I want to roll too! Do I get more food if I roll in?",
+      "text": "今天是什麼日子？我也要滾！滾進來有沒有比較多？",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "en": "\"No, you don't,\" he says. \"But if you walk in, you get nothing.\" The soup smells wonderful, but nobody touches it.",
+      "text": "滾進來的那個站起來，拍拍袍子，說沒有比較多，可是用走的就沒有飯吃。八個人坐滿一桌，每個人面前都有麵包。桌子中間那鍋蘿蔔湯冒著煙，香得小龍流口水，卻沒有一個人伸手，大家看著它，像看著一鍋墨水。",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "veda",
+      "expr": "sad",
+      "en": "I have been cooking since noon! It has chestnuts in it. They say they can't have any until March eleventh!",
+      "text": "我從中午就開始煮！栗子也放了，鹽也剛剛好。他們說今天不可以喝，要等到三月十一日！",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "copy-boy",
+      "en": "It smells very good. Thank you. But the sign says we may have soup once in ten days, and we had some yesterday.",
+      "text": "很香，真的，謝謝妳。可是牌子上寫，十天才准喝一次湯。我們昨天喝過了。",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "en": "Sylvie has just mended the front door. She stops with one foot in the air. \"How should a knight come in?\" she asks.",
+      "listen": "knight",
+      "text": "希爾薇修完大門的門軸，站在廚房門口，一隻腳正要跨進來，聽見這句話，又把腳收回去。她看看自己的靴子，看看門檻，很認真地問，那騎士應該怎麼進去。沒有人答得出來。",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "跟大家一樣，用跳的進去",
+          "next": "a08a"
+        },
+        {
+          "text": "用跑的，跑到位子上",
+          "next": "a08b"
+        },
+        {
+          "text": "請希爾薇想辦法",
+          "next": "a08c"
+        }
+      ],
+      "prompt": "你的肚子叫了一聲。你決定："
+    },
+    "a08a": {
+      "type": "narration",
+      "en": "On the third hop you trip over a stool. Veda catches you with one arm. You are number five today.",
+      "text": "你跳到第三下，踩到剛才翻倒的凳子，整個人往前撲，被維達一把抱住，她另外一隻手還拿著湯勺。她說前面已經抱住四個了，再這樣下去，她要在門口鋪棉被。希爾薇把凳子扶起來，請大家等一等，先不要跳了。",
+      "next": "a09"
+    },
+    "a08b": {
+      "type": "narration",
+      "en": "You run four steps. Then someone rolls past you, someone hops past you, and all three of you crash at the table.",
+      "text": "你跑了四步，後面有人喊「借過」，一個滾的從你旁邊過去，另外一個跳的從左邊過去，三個人在桌子前面擠成一團。維達用湯勺敲鍋蓋，叫全部的人停住。希爾薇把翻倒的凳子扶起來，請大家先不要跑了。",
+      "next": "a09"
+    },
+    "a08c": {
+      "type": "line",
+      "speaker": "sylvie",
+      "en": "I will walk, and I'll carry you two. Then I'm the one who walked, and I'm the one who gets no dinner. You eat first.",
+      "text": "我用走的，你跟小龍坐在我的手臂上。這樣走路的是我，沒有飯吃的也是我。你們先吃。",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "wood",
+      "expr": "smile",
+      "en": "Good, good! Everyone is following the rule! This is the real old Book Tower!",
+      "text": "很好，很好，大家都照規矩來！這才是從前的書塔！",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "en": "This is Wood, who looks after the money and the cellar. His hair is very shiny. The dragon goes near him, then covers its nose and comes back.",
+      "listen": "nose",
+      "text": "說話的是伍德，六十一歲，管帳，也管地窖。他站在牆邊，背挺得很直，頭髮梳得亮亮的，貼在頭上，一根也不動。小龍本來要過去打招呼，走到一半停下來，用前腳蓋住鼻子，繞了一大圈，回到你旁邊。",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "dragon",
+      "en": "He smells like old paper and ink, and like many days. I don't know how to say it. He smells like many days.",
+      "text": "他聞起來有舊紙、墨水，還有……好多天。我不會說。就是好多天的味道。",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "en": "The sign hangs by the stove. Wood found it in the cellar this morning. It was made in the year when they built the tower.",
+      "text": "牌子就掛在爐子旁邊，木頭黑黑的，字刻得很深，比你的手掌還大。伍德說，他今天早上清地窖，在最裡面的架子後面找到的，背面刻著蓋塔的那一年。他高興得連早餐都沒有吃，從地窖一級一級扛上來，路上歇了三次。",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "wood",
+      "en": "Let me explain it. Once in ten days you have soup, and you must not stop. After the soup, if you walk to the dining room, you get no food.",
+      "text": "你聽我解釋。旬日，就是十天。十天喝一次湯，不可以廢掉。喝完湯，走路去食堂的人，不給飯吃。",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "en": "You read the old words aloud. He has explained every one of them. But all together, the rule sounds very strange.",
+      "text": "你照著牌子念了一遍：「旬日一湯，不可廢也。湯畢，走赴食堂者，不與食。」十八個字，他每一個都解釋了，每一個聽起來也都通。只有放在一起想的時候，會覺得從前蓋塔的人，脾氣好像不太好。",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "sylvie",
+      "en": "Why can't people eat if they walk? The builders were tired. Tired people walk.",
+      "text": "為什麼走路來的人，不能吃飯？蓋塔的人都很累，累的人才會用走的。",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "wood",
+      "expr": "determined",
+      "en": "Well, a rule is a rule. The words are right here. Cyrus is busy writing these days, so I won't trouble him.",
+      "text": "這個……規矩就是規矩。字都在這裡，我也沒有多說一個。賽勒斯這兩天忙著寫字，我就不去吵他了。",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "en": "It starts to rain, and Finn brings his shelf inside. A small sign says: \"SOAP. Very good soap. This winter I sold zero. Why?\" He looks at Wood and covers his nose.",
+      "listen": "soap",
+      "text": "外面下起雨來，芬恩把貨架搬進廚房躲雨。架上擺滿用油紙包著的肥皂，前面插一塊小木牌：“SOAP. Very good soap. This winter I sold zero. Why?” 他看看大家，又看看伍德，用頭巾把鼻子蓋起來，坐到離他最遠的地方。",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "finn",
+      "en": "This is nice soup, and it's still hot. Why does nobody eat it?",
+      "text": "“This is nice soup, and it's still hot. Why does nobody eat it?” 湯很好，還很熱，為什麼不喝？",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "en": "Nora looks at the sign for a long time. \"Old words can look the same and mean something else,\" she says. \"We must find other old books and compare.\"",
+      "listen": "compare",
+      "text": "沒有人知道怎麼跟他說明。諾拉放下麵包，走到牌子前面，一個字一個字看。她在書庫整理過很多舊書，她說從前的人用的字，樣子跟我們一樣，意思不一定一樣，要找同一個時候的人寫的東西來比，猜的不算。",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "apprentice",
+      "en": "I'll look on the shelves tomorrow. Other writing from that year must still be there. Will you climb the ladder for me?",
+      "text": "明天我去書架上找。蓋塔的那一年，應該還有別的字留下來。你幫我爬梯子，好不好？",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "en": "It rains all day on March third. You climb up and bring down two old books. One is full of old stories. The other is a diary.",
+      "listen": "diary",
+      "text": "三月三日，雨下了一整天。你白天念完該念的字，下樓的時候，諾拉已經把梯子架好了。你從最高的那一排抽出兩本，一本是說給小孩聽的老故事，一本是蓋塔那年管雜事的人寫的日記，紙邊都給蟲子咬成了花邊。",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "en": "Nora teaches you to skip a hard word and read on. Then you can go back. You copy all three pieces onto one page.",
+      "text": "諾拉挑出來的字，有的你認得，有的只認得一半。她教你先跳過去，看前面和後面在說什麼事，再回來猜。你們把三段抄在同一張紙上，牌子放在最上面，另外兩段放在下面，中間空一行。",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "同一個時候的三段字",
+      "text": "【一　地窖的牌子】\n旬日一湯，不可廢也。湯畢，走赴食堂者，不與食。\n\n【二　老故事】\n有人耕田。田中有株，兔走觸株，折頸而死。其人放下鋤頭，坐在株旁，日日等兔。等了一個春天，兔不再來，草長得比麥子高，村裡的小孩經過，都要笑他一次。\n路過的人問他在等什麼。他說等兔子。路過的人說：「兔子也在等你，等你再坐久一點，好把你的菜吃完。」\n\n【三　管雜事的人的日記】\n冬，十月初一。雪。今日湯。\n曼尼說湯太熱，不肯入。管湯的人用手試過，說不燙。曼尼伸一隻腳，叫了一聲，又縮回去。\n既入，又不肯出。管湯的人拿著大布巾，站在門外叫他，叫了三次。曼尼說：「再一下。」第四次，管湯的人說水要冷了，他才出來，手指都皺了。\n\n十月十一日。晴。今日湯。\n曼尼第一個到。湯畢，頭髮還滴著水，他就走。地上都是水，摔了三個人，一個摔在門口，一個摔在他身上，還有一個是我。我的膝蓋腫得像一顆梨子。\n明日請人刻牌。\n\n十月二十一日。陰。今日湯。\n牌掛好了，字刻得很深，連我的膝蓋都看得懂。曼尼湯畢，把頭髮擦乾，慢慢行到食堂，得粥兩碗。他說早知道有兩碗，上次就不走了。",
+      "glossary": [
+        {
+          "word": "株",
+          "meaning": "樹砍掉以後，留在地上的那一段樹頭"
+        },
+        {
+          "word": "觸",
+          "meaning": "撞到"
+        },
+        {
+          "word": "畢",
+          "meaning": "做完了"
+        },
+        {
+          "word": "行",
+          "meaning": "用腳一步一步前進"
+        },
+        {
+          "word": "不與食",
+          "meaning": "不給他吃飯"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q6-soup-every-ten-days-p01-1",
+          "level": "infer",
+          "prompt": "日記裡的曼尼「不肯入」「又不肯出」。「湯」在這裡應該是什麼？",
+          "choices": [
+            "一鍋很燙的湯，裡面有梨子",
+            "一間賣熱湯的店，門口很滑",
+            "一大盆熱水，人可以坐進去",
+            "一種藥，喝下去手指會變皺"
+          ],
+          "answer": 2,
+          "explanation": "人要「入」，要「出」，還伸一隻腳去試，出來要用大布巾，手指泡得皺皺的。這些只有洗熱水澡才說得通。"
+        },
+        {
+          "id": "q6-soup-every-ten-days-p01-2",
+          "level": "interpret",
+          "prompt": "「兔走觸株，折頸而死」。照這件事來看，從前的「走」最可能是什麼意思？",
+          "choices": [
+            "跑得很快",
+            "慢慢地散步",
+            "一跳一跳地玩",
+            "離開自己的家"
+          ],
+          "answer": 0,
+          "explanation": "兔子撞上樹頭，撞到脖子斷掉，一定衝得非常快。用走的、散步的，都不會撞成這樣。"
+        },
+        {
+          "id": "q6-soup-every-ten-days-p01-3",
+          "level": "infer",
+          "prompt": "把第一段和第三段放在一起看，牌子為什麼要刻「走赴食堂者，不與食」？",
+          "choices": [
+            "食堂的飯太少，走得慢的人就吃不到",
+            "洗完澡溼答答地跑去吃飯，會害人滑倒",
+            "洗過澡的人都要休息，不可以吃太飽",
+            "曼尼吃飯的時候，常常不等別人來"
+          ],
+          "answer": 1,
+          "explanation": "日記說曼尼「湯畢，頭髮還滴著水，他就走」，地上都是水，摔了三個人，隔天就請人刻牌。禁止的是洗完澡用跑的。"
+        }
+      ],
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "dragon",
+      "en": "Manny is just like me! First I don't want to get into the bath. Then I don't want to get out.",
+      "text": "曼尼跟我一樣！我洗澡也是先不要進去，後來就不要出來。",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "十天喝一次湯，喝完要快點跑去食堂",
+          "next": "x01b"
+        },
+        {
+          "text": "十天洗一次熱水澡，洗完跑去食堂的，沒有飯吃",
+          "next": "c05"
+        },
+        {
+          "text": "十天洗一次熱水澡，洗完要跑去食堂吃飯",
+          "next": "x01c"
+        }
+      ],
+      "prompt": "諾拉把三段字從頭再念一次，這次她換了兩個意思。你拿起筆，替牌子寫今天的說法："
+    },
+    "x01b": {
+      "type": "narration",
+      "en": "Nora points to the diary. Manny put his foot in it, so it isn't for drinking. You need to change both words.",
+      "text": "諾拉用手指點點日記。曼尼伸腳進去的那個東西，不能喝。她說「湯」要換，「走」也要換，換了一個，忘了另外一個，整句話又會往別的地方跑掉。你把紙翻過來，重寫一遍。",
+      "next": "c05"
+    },
+    "x01c": {
+      "type": "narration",
+      "en": "Nora points to the last words, \"gets no food.\" The man fell and hurt his knee. Why would he tell people to run?",
+      "text": "諾拉用手指點點最後三個字，「不與食」，不給他吃。寫的人自己都摔腫了膝蓋，怎麼會叫大家用跑的？你把那一句再讀一次，「走赴食堂者，不與食」，用跑的人，才沒有飯吃。",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "en": "Once in ten days, take a hot bath. If you run to dinner after it, you get no food. Now you see it. Everyone has been doing the one thing that the sign forbids!",
+      "text": "十天洗一次熱水澡，不可以省掉。洗完澡，跑去食堂的人，沒有飯吃。你們兩個人一起看著這句話，再想到昨天晚上那些跳的、跑的、滾的。整個書塔的人，正在做牌子上唯一不准做的那件事。諾拉笑到蹲在梯子旁邊。",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "apprentice",
+      "en": "Let's go and tell them, quickly! The third group is just about to eat, and yesterday they rolled in!",
+      "text": "我們快回去說！第三批的人現在正要開飯，他們昨天是用滾的！",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "en": "A small creature made of three tin cups is sitting by the soup pot. The marks on its cups are all gone. It hits every bowl that comes near.",
+      "text": "廚房裡比昨天還要亂。湯鍋的蓋子前面坐著一個小小的人，是三個錫杯疊起來的，兩隻細手抱著一枝比牠高的筆。牠一看見有人拿碗，就用筆敲那個碗。牠的杯底本來刻滿了字，現在光光滑滑，什麼也看不見。",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "tankard-imp-blank",
+      "en": "You had soup on March first! Come back on the eleventh! One more drop and you owe me! You owe me! You owe me!",
+      "text": "三月一日喝過了！十一日再來！四十個人，四十碗，再喝一口就是欠帳！欠帳！欠帳！",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "veda",
+      "expr": "determined",
+      "en": "It used to keep the book for the bathhouse. When the sign came up, the imp came too. It has been counting since last night.",
+      "text": "這是替澡間記帳的小妖，牌子搬出來，牠就跟著出來了。牠從昨天晚上算到現在，還沒有睡。",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "en": "A bathhouse book? You look at Nora. The imp is so upset that it says the dragon owes six hundred bowls. Sylvie holds up her shield.",
+      "text": "維達的話才說到一半，你就跟諾拉互相看了一眼。替澡間記帳的，怎麼會管到湯？小妖急得滿臉通紅，三個杯子撞來撞去，愈數愈亂，把小龍也算進去，說牠欠了六百碗。希爾薇把盾牌擋在湯鍋前面，叫你念牠的真名。",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "battle",
+      "foe": "tankard-imp",
+      "tune": {
+        "level": 5
+      },
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "en": "The three cups stand up straight, and their marks come back. The imp looks at the soup, jumps down, and bows to Veda.",
+      "text": "三個杯子疊正了，杯底的字一圈一圈浮出來。小妖低頭看見自己的帳，愣了一下，再看看後面那鍋蘿蔔湯，趕快從鍋蓋旁邊跳下來，對維達鞠躬，鞠得太低，最上面的杯子掉下來，在地上滾了一圈。",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "tankard-imp-restored",
+      "en": "This soup is for drinking! My soup is for washing! I counted them together. No wonder my numbers were wrong!",
+      "text": "這鍋是喝的！我管的湯是洗的！我把兩種湯算在一起了，怪不得怎麼加都不對！",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "en": "You tell them about the rabbit, the bath, and the swollen knee. Wood checks every line. Then he touches his own shiny hair.",
+      "text": "你把抄好的三段字貼在牌子旁邊，從兔子開始說，說到曼尼的手指，再說到摔腫的膝蓋。聽到「走」是跑，滾進來的那個學徒慢慢蹲到桌子底下去了。伍德一句一句對，對到最後，伸手去摸自己亮亮的頭髮。",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "tankard-imp-restored",
+      "en": "Shall I read my book to you? Amy, seven days ago. Perry, eight. Veda, yesterday. Wood, one month, zero times!",
+      "listen": "zero",
+      "text": "我背給你們聽！艾咪，七天前。佩里，八天前。維達，昨天。伍德，一個月，零次！",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "line",
+      "speaker": "wood",
+      "expr": "surprised",
+      "en": "Well, it was cold this winter. I wanted to wait for a warmer day. So I am the one who didn't follow the rule.",
+      "text": "……冬天冷，我就想，等天氣好一點再洗。原來我才是沒有照規矩的那一個。",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "line",
+      "speaker": "dragon",
+      "en": "That's the smell! I said \"many days,\" and it was thirty!",
+      "text": "就是這個味道！我說的好多天，就是三十天！",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "narration",
+      "en": "That evening they light the big stove in the bathhouse. Wood goes first. \"Too hot!\" he says. Then he won't come out.",
+      "text": "那天傍晚，澡間的大爐子重新生了火，水由大人一桶一桶倒進去，倒完先用手肘試，說不燙，才准人進去。伍德排第一個。他說太熱，不肯入，伸了一隻腳又縮回去。後來進去了，又不肯出來，維達拿著大布巾在門外叫了三次。",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "line",
+      "speaker": "wood",
+      "en": "Just a little longer! Just a little longer!",
+      "text": "再一下！再一下就好！",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "line",
+      "speaker": "finn",
+      "en": "I sold ten bars of soap! This is a very good day!",
+      "text": "“I sold ten bars of soap! This is a very good day!” 肥皂賣了十塊，今天真是好日子！",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "narration",
+      "en": "Everyone walks to dinner with dry hair. They all have two bowls of soup. Wood's hair is as soft as a cloud. Then he asks what to do with the sign.",
+      "text": "第二輪的人用走的進廚房，走得很慢，頭髮擦乾了，每個人都喝了兩碗蘿蔔湯。伍德最後才來，頭髮軟軟的，蓬得像一朵雲，大家差點認不得他。他坐下來喝湯，看著牆上那塊牌子，問你們該怎麼辦。",
+      "next": "d16"
+    },
+    "d16": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "舊牌子照樣掛，旁邊加一張註，把兩個字說清楚",
+          "next": "e01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-soup-note"
+            }
+          ]
+        },
+        {
+          "text": "舊牌子收好，換一塊今天的人看得懂的",
+          "next": "f01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-soup-new"
+            }
+          ]
+        }
+      ],
+      "prompt": "舊牌子一個字也沒有錯，只是今天的人看不懂了。你說："
+    },
+    "e01": {
+      "type": "narration",
+      "en": "Nora writes a note. \"Tang means hot water. Zou means run.\" The imp draws a rabbit beside it, and Wood hangs it by the sign.",
+      "text": "諾拉寫註，你在旁邊看有沒有漏。湯，熱水，這裡說的是洗澡。走，跑。寫完還有一點空位，小妖搶過筆，畫了一隻撞到樹頭的兔子。伍德把註掛在牌子的右邊，掛完退後三步，看了半天，又把它往左邊移一點。",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "narration",
+      "en": "\"Other words must do this too,\" says Perry. So Veda brings a small board and writes at the top, \"Be careful with this word.\"",
+      "text": "佩里站在註的前面看了很久，說那應該還有別的字也會這樣。維達拿來一塊空的小木板，用粉筆在最上面寫「小心這個字」，十天換一次，誰想到誰就寫。第一個就寫「走」。艾咪已經在排隊，她說她想到了第二個。",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "ending",
+      "endingId": "old-sign-with-note",
+      "title": "舊牌子旁邊掛上一張註",
+      "entry": "蘿蔔湯煮好了，沒有人敢喝，因為伍德說十天只能喝一次。我跟諾拉找到兔子和曼尼的故事，才知道從前的湯是洗澡水，走是跑。牌子要管的是洗完澡溼溼地跑去吃飯。伍德一個月沒有洗，進去以後叫了三次才出來。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 15
+        }
+      ]
+    },
+    "f01": {
+      "type": "narration",
+      "en": "Wood keeps the old sign safely in the cellar. The new one says, \"Take a hot bath every ten days. Dry your hair, and walk to dinner.\"",
+      "text": "伍德把舊牌子用布包好，說要放回地窖，放在最外面的架子，一伸手就拿得到。新的牌子由大家一起想，佩里念，艾咪寫：「十天至少洗一次熱水澡。頭髮擦乾，用走的來吃飯。」寫好掛上去，第一批進來的人看了一眼，就去擦頭髮。",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "narration",
+      "en": "But Wood misses the old words. Veda gives him a small board: \"Be careful with this word.\" He can change it every ten days.",
+      "text": "只有伍德覺得少了一點什麼。他站在新牌子底下，看見有人經過，就說從前不是這樣寫的喔。維達給他一塊小木板，用粉筆寫著「小心這個字」，十天換一個，讓他慢慢說。第一個字是「走」，小妖在底下畫了一隻撞到樹頭的兔子。",
+      "next": "f03"
+    },
+    "f03": {
+      "type": "ending",
+      "endingId": "new-sign",
+      "title": "伍德在新牌子底下等人問",
+      "entry": "學徒用跳的、用滾的進廚房，因為舊牌子寫「走赴食堂者，不與食」。我跟諾拉比了三段舊字，走是跑，湯是熱水，寫的人怕大家洗完澡滑倒。舊牌子收進地窖，新的一看就懂。伍德洗好澡，站在底下，一直等人來問他從前怎麼寫。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 15
+        }
+      ]
+    }
+  }
+}

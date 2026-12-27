@@ -1,0 +1,1043 @@
+{
+  "questId": "q6-moving-commas",
+  "title": "宿舍的標點會搬家",
+  "curriculum": [
+    "國 Ac-III-1",
+    "國 Ac-III-3",
+    "社 Aa-III-2"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "book-tower",
+  "giver": "康妮",
+  "note": "宿舍的規矩一個字也沒有少，標點卻每天換位置。第一天，佩里被十一個枕頭丟中。",
+  "needs": [
+    "done:q6-leaf-on-the-bucket"
+  ],
+  "cast": {
+    "connie": "康妮",
+    "copy-boy": "佩里",
+    "teo": "泰歐",
+    "lia": "莉亞",
+    "veda": "維達",
+    "hollow-armor-blank": "走廊裡的空盔甲",
+    "hollow-armor-restored": "提燈的空盔甲"
+  },
+  "solo": true,
+  "beats": [
+    {
+      "object": "mc-connie",
+      "at": "a01",
+      "until": "b01",
+      "objective": "三月二十六日早上，佩里抱著一大堆枕頭來吃早餐。去問舍監康妮怎麼回事"
+    },
+    {
+      "object": "mc-board",
+      "at": "b01",
+      "until": "c01",
+      "objective": "宿舍的樓梯口在抄寫廳裡。上去看看走廊那排規矩牌"
+    },
+    {
+      "object": "mc-armor",
+      "at": "c01",
+      "until": "d01",
+      "objective": "隔天早上，空盔甲擋在走廊中間，誰也不准上廁所。去請牠讓開"
+    },
+    {
+      "object": "mc-connie",
+      "at": "d01",
+      "until": "e01",
+      "objective": "把大家說的話拿給康妮看，找出是誰動了標點"
+    },
+    {
+      "object": "mc-board",
+      "at": "e01",
+      "until": "f01",
+      "objective": "晚上跟康妮一起守在規矩牌旁邊"
+    },
+    {
+      "object": "mc-connie",
+      "at": "f01",
+      "objective": "還有第一個晚上沒有人承認。回廚房找康妮，看看她的日誌"
+    }
+  ],
+  "adds": [
+    {
+      "id": "mc-connie",
+      "kind": "npc",
+      "sprite": "woman",
+      "name": "康妮",
+      "at": [
+        4,
+        7
+      ],
+      "room": "guest-room",
+      "talk": [
+        "四十個孩子，四十個枕頭，八十隻襪子。襪子從來沒有剛好八十隻過。"
+      ]
+    },
+    {
+      "id": "mc-board",
+      "kind": "clue",
+      "sprite": "sign",
+      "name": "宿舍的規矩牌",
+      "at": [
+        14,
+        9
+      ],
+      "room": "copy-hall",
+      "when": "before",
+      "talk": [
+        "一個字一塊木牌，用繩子串起來。標點是小小的薄木片，掛在字和字中間的鉤子上，拿得下來。"
+      ]
+    },
+    {
+      "id": "mc-armor",
+      "kind": "npc",
+      "sprite": "hollow-armor-blank",
+      "name": "走廊裡的空盔甲",
+      "at": [
+        11,
+        10
+      ],
+      "room": "copy-hall",
+      "when": "before",
+      "talk": [
+        "規矩怎麼寫，我就怎麼守。"
+      ]
+    },
+    {
+      "id": "mc-armor-lamp",
+      "kind": "npc",
+      "sprite": "hollow-armor-restored",
+      "name": "提燈的空盔甲",
+      "at": [
+        11,
+        10
+      ],
+      "room": "copy-hall",
+      "when": "after",
+      "talk": [
+        "半夜想上廁所，不可以忍。燈在我這裡，往左邊走，小心第三塊地板。"
+      ]
+    },
+    {
+      "id": "mc-rope",
+      "kind": "clue",
+      "sprite": "detail-relay-ropes",
+      "name": "會變臉的話",
+      "at": [
+        14,
+        9
+      ],
+      "room": "copy-hall",
+      "when": "after",
+      "talk": [
+        "繩子上掛著十一塊字牌，沒有標點：「今天早餐沒有魚肉也可以」。標點放在旁邊的盒子裡，自己掛。",
+        "有人掛成「沒有魚，肉也可以」，有人掛成「沒有魚肉，也可以」。盒子裡多了一片彎彎的問號，是泰歐刻的。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "mc-connie",
+      "ending": "told-at-breakfast",
+      "talk": [
+        "我現在戴眼鏡了。戴上去才發現，跟我說了三年晚安的那個人，是一件外套。",
+        "那天收枕頭，三個人一起收，我收得最多。我丟的嘛。"
+      ]
+    },
+    {
+      "object": "mc-connie",
+      "ending": "hung-back-at-night",
+      "talk": [
+        "牌子好了，我沒有問是誰掛的。早餐多煎三個蛋？我手滑。",
+        "眼鏡在這裡。……你不要一直看我，我是拿來看帳的。"
+      ]
+    },
+    {
+      "object": "amy",
+      "talk": [
+        "那條繩子上的話，我每天經過都要改一次標點。昨天泰歐改回去，今天我又改過來。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "一個逗號打了三年官司",
+    "kind": "word",
+    "text": "宿舍的牌子，標點搬一搬家，意思就倒過來了。大人的世界也有這種事。美國的緬因州有一條法律，列出哪些工作加班不另外算錢，最後幾個字寫的是「包裝，為了運送或分送」。英文那一句，在「或」的前面少了一個逗號。送牛奶的司機說，這句只講「包裝」，他們做的是「分送」，不在裡面，所以加班要給錢。公司說，「分送」是另外一項，也算在裡面。兩邊都念了好幾遍，都覺得自己沒有念錯。二○一七年，上訴法院說，法律寫得不夠清楚，就要照保護工作的人的方向來解釋，司機贏了。後來緬因州把那一句重新寫過。寫完一條規矩，請一個沒有看過的人念一遍，是很划算的。",
+    "sketch": [
+      "少掉的逗號",
+      "包裝",
+      "分送"
+    ],
+    "sources": [
+      "https://media.ca1.uscourts.gov/pdf.opinions/16-1901P-01A.pdf",
+      "https://en.wikipedia.org/wiki/Serial_comma"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "en": "On the morning of March twenty-sixth, a pile of pillows walks into the kitchen. \"Excuse me,\" it says. Behind it is Perry.",
+      "listen": "pillows",
+      "text": "三月二十六日早上，廚房的門被一堆枕頭推開了。枕頭後面有兩隻腳，一邊走一邊說「不好意思，借過」。走到桌子旁邊，枕頭山垮下來，露出佩里的臉。他的捲髮上插著六根羽毛，手上還抱著最後三個。",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "copy-boy",
+      "en": "Good morning. I counted them. I usually have one pillow. This morning I have eleven.",
+      "text": "早安。我數過了，一共十一個。平常我只有一個枕頭，今天早上醒來，有十一個。",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "en": "Eleven! When should I snore, if I want that many pillows?",
+      "text": "十一個！我要什麼時候打呼，才可以拿到那麼多枕頭？",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "en": "There are feathers in every bowl. Everyone looks tired, but Theo can't stop laughing.",
+      "listen": "feathers",
+      "text": "滿桌子的學徒低頭喝粥，粥碗裡漂著羽毛。有人的眼睛黑了一圈，有人在揉手臂，說丟得太用力了。只有泰歐笑得停不下來，笑到扶著桌子，額頭差點碰到粥。他旁邊那個牙痛的學徒摀著臉，用手肘一直撞他。",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "connie",
+      "expr": "determined",
+      "en": "Who threw the pillows last night? Stand up! There are forty pillows, and one of them is in a tree!",
+      "text": "昨天晚上，誰丟的枕頭？站起來！四十個枕頭，有一個現在還掛在外面的樹上！",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "en": "This is Connie, who looks after the bedrooms. Thirty-nine chairs move back, and thirty-nine people stand up.",
+      "text": "這是舍監康妮，五十五歲，腰上一大串鑰匙，走路叮叮噹噹。桌子旁邊的椅子一張一張往後推，三十九個人全部站了起來，一個也不少。連牙痛的那個也站起來，舉起手，說他本來睡在樓下，聽見樓上好熱鬧，也上來丟了一個。",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "en": "\"You stand up very straight,\" Connie tells someone by the door. It is a coat and a hat. \"The room is too dark,\" she says.",
+      "listen": "coat",
+      "text": "康妮很滿意地點點頭，轉過身，對著門邊說：「你今天又站得這麼直，很好。」門邊沒有人，那裡掛著維達的長外套和一頂帽子。維達咳了一聲。康妮說她的眼睛好得很，是廚房太暗了。",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "「你有沒有哪裡痛？」",
+          "next": "a09a"
+        },
+        {
+          "text": "「你不生氣嗎？」",
+          "next": "a09b"
+        }
+      ],
+      "prompt": "佩里已經把枕頭排成一排，正在找哪一個是他的。你坐到他旁邊，問他："
+    },
+    "a09a": {
+      "type": "line",
+      "speaker": "copy-boy",
+      "en": "No, pillows are soft. I was lying there, and I didn't know if I should say \"thank you\" or \"stop.\"",
+      "text": "不痛，枕頭很軟。可是我躺著，不知道要先說謝謝，還是先說不要。後來就來不及說了。",
+      "next": "a10"
+    },
+    "a09b": {
+      "type": "line",
+      "speaker": "copy-boy",
+      "en": "A little. But I do snore like a saw. They listened to me all winter, so I want to laugh too.",
+      "text": "有一點。可是我打呼真的很大聲，像有人在鋸木頭。他們忍了一個冬天，我聽了也想笑。",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "connie",
+      "en": "Snoring is just a noise that your body makes. He can't help it. We have a rule about this. No throwing!",
+      "text": "打呼是身體在響，又不是故意的。我們宿舍早就定了規矩，不可以丟！",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "en": "\"The rule says we must throw them,\" says Amy. Three people read it together, twice, before they went to get their pillows.",
+      "text": "桌上的人都低頭去看自己的粥。過了一下，艾咪放下湯匙，說話還是那麼短：「規矩說要丟。」坐在她對面的人也點頭，說他們怕看錯，三個人一起念過，念了兩次，才回去拿枕頭的。",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "connie",
+      "expr": "surprised",
+      "en": "I wrote that rule myself! You, come upstairs with me. You read it, and I'll listen.",
+      "text": "那是我寫的規矩，我會不知道？你，跟我上去看。你念，我聽。",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "en": "The rules hang in a long hall upstairs. Every word has its own piece of wood. The commas and full stops are small, thin pieces on hooks.",
+      "text": "宿舍在抄寫廳的樓上，樓梯窄窄的，走上去就是一條長走廊。規矩掛在牆上，站著就摸得到。一個字一塊木牌，用繩子串起來，標點另外做，是小小的薄木片，掛在兩個字中間的鉤子上。你把第一句念出來。",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "en": "\"You may not snore. Throw a pillow at him!\" That is what it says today. Connie touches every word. None of them is missing.",
+      "text": "「室友打呼不可以，用枕頭丟他！」你念完，康妮叫你再念一次。你又念了一次，連驚嘆號也念得很清楚。她把臉貼到牆上，鼻子快要碰到木牌，一個字一個字摸過去，十二個字，一塊也沒有少。",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "connie",
+      "en": "The words are all right! I wrote, \"If someone snores, don't throw pillows at him.\" How did it become a war?",
+      "text": "字都對啊！我寫的是，室友打呼，不可以用枕頭丟他。怎麼念起來，變成叫人家去打仗？",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "en": "There is an old list on the wall in Connie's writing. You read it, and copy the three rules into your notebook.",
+      "text": "牆上還釘著一張清單，是康妮自己寫的，紙角已經捲起來。她說她記得每一個字，不必看。你還是把紙角壓平，從頭看了一遍，順便把三句規矩原來的樣子抄在手札上。",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "規矩牌清單",
+      "text": "【宿舍規矩】一字一塊，共三十一塊。\n一、室友打呼，不可以用枕頭丟他。\n二、半夜想上廁所，不可以忍。\n三、不要讓母雞上床睡覺。\n\n【為什麼有這三句】\n第一句，去年冬天定的。佩里打呼，隔壁的丟枕頭過去，他丟回來，丟到窗戶外面。下雪，找了三天，找到的時候枕頭裡住了一隻老鼠。\n第二句，有一個孩子剛來，半夜不敢出去，忍到哭。我才知道，他以為熄燈以後就不可以動。\n第三句，為了莉亞。她的母雞在佩里的靴子裡生了一顆蛋，佩里早上穿靴子。\n\n【標點】\n標點是薄木片，沒有綁死，掛在鉤子上。\n掛在牆上的：逗號兩片，句號三片。\n備用盒裡的：逗號兩片，驚嘆號三片。句號用完了，有一片給老鼠咬壞，補過一次，就沒有了。\n驚嘆號是買木牌的時候店家送的，我們的規矩都好好講，一次也沒有用過。\n\n【保養】\n木牌怕潮。出大太陽的日子，全部拆下來晒，字朝上，照順序排在布上，標點另外放進籃子。\n收回來要一塊一塊念過，才算收好。\n有人走路撞到，小木片也會掉。撿到的請交給我，不要拿去當棋子。上一次找回來的那一片，背面已經畫了一個笑臉。\n　　　　　　　　　　　　康妮",
+      "glossary": [
+        {
+          "word": "保養",
+          "meaning": "照顧東西，讓它不容易壞"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q6-moving-commas-p01-1",
+          "level": "retrieve",
+          "prompt": "照這張清單，原來牆上掛著幾片驚嘆號？",
+          "choices": [
+            "一共兩片",
+            "一共三片",
+            "一片也沒有",
+            "清單上沒有寫"
+          ],
+          "answer": 2,
+          "explanation": "牆上的只有「逗號兩片，句號三片」。驚嘆號三片都在備用盒裡，「一次也沒有用過」。"
+        },
+        {
+          "id": "q6-moving-commas-p01-2",
+          "level": "infer",
+          "prompt": "要是牆上掉了一片句號，想補一片一樣的，會遇到什麼麻煩？",
+          "choices": [
+            "備用盒裡已經沒有句號了",
+            "備用盒裡的句號比較小片",
+            "句號綁得很緊，拿不下來",
+            "句號要等下雪天才買得到"
+          ],
+          "answer": 0,
+          "explanation": "清單寫：「句號用完了，有一片給老鼠咬壞，補過一次，就沒有了。」找得到的只有逗號和驚嘆號。"
+        },
+        {
+          "id": "q6-moving-commas-p01-3",
+          "level": "interpret",
+          "prompt": "康妮把「為什麼有這三句」也寫下來，最大的好處是什麼？",
+          "choices": [
+            "大家看了故事，就會忘記誰打呼",
+            "意思看不懂的時候，可以拿原因來對",
+            "木牌掉了一塊，可以從故事裡找字",
+            "新來的人不必看規矩，只要看故事"
+          ],
+          "answer": 1,
+          "explanation": "第一句是因為丟枕頭才定的，所以規矩一定是叫人「不要丟」。字讀起來怪怪的時候，原因可以幫你確定原來的意思。"
+        }
+      ],
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "en": "You count the small pieces. Two commas, two full stops, one exclamation mark. The list says there should be three full stops.",
+      "listen": "exclamation",
+      "text": "你站在牌子前面數木片。逗號兩片，跟清單一樣。句號只剩兩片，第二句一片，第三句一片。第一句的最後，本來應該是句號，現在掛著一片驚嘆號。備用盒裡的驚嘆號也剩兩片。你把數字寫下來：二、二、一。",
+      "next": "x01"
+    },
+    "x01": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "逗號搬到「枕頭」後面，句號不見了",
+          "next": "x01b"
+        },
+        {
+          "text": "逗號搬到「不可以」後面，句號變成驚嘆號",
+          "next": "b06"
+        },
+        {
+          "text": "多了一片逗號，也多了一片驚嘆號",
+          "next": "x01c"
+        }
+      ],
+      "prompt": "第一句的字一塊也沒有換，意思卻反過來了。只看標點，改了哪兩個地方？"
+    },
+    "x01b": {
+      "type": "narration",
+      "en": "You check it with your finger. The comma is after \"may not,\" and the last piece is an exclamation mark.",
+      "text": "你用手指在木牌上比。逗號要是在「枕頭」後面，就會念成「不可以用枕頭，丟他」，那是叫人換別的東西丟。牌子上的逗號在「不可以」後面，最後那一片，是上面胖胖、下面一點的驚嘆號。",
+      "next": "b06"
+    },
+    "x01c": {
+      "type": "narration",
+      "en": "You count again. There are still two commas. One of them has just moved to another hook.",
+      "text": "你又數了一次。逗號還是兩片，第一句一片，第二句一片，沒有多出來，只是第一句那一片換了鉤子。多出來的是驚嘆號，少掉的是句號，剛好一片換一片。",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "en": "The comma moved, so the meaning changed. First the rule stopped the pillows. Now it stops the snoring.",
+      "text": "「室友打呼，不可以……」本來打呼的後面停一下，現在變成不可以的後面才停。停的地方一換，禁止丟枕頭，就變成禁止打呼。最後那片驚嘆號又站在那裡大喊，四十個人看了，當然全部衝回去拿枕頭。",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "dragon",
+      "en": "One tiny piece of wood made thirty-nine people throw pillows. When I shout, nobody even throws me a cookie.",
+      "text": "那麼小一片木頭，可以叫三十九個人丟枕頭。我喊那麼大聲，他們都不肯丟餅乾給我。",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "connie",
+      "en": "Somebody touched my rules in the night! When I find him, he will fold forty blankets!",
+      "listen": "forty",
+      "text": "有人半夜來動我的牌子！查出來是誰，我罰他摺四十條棉被！",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "en": "Theo is laughing by the stairs again. There is new wood dust on his sleeves. Connie walks towards him with her keys.",
+      "text": "樓梯口傳來笑聲，泰歐靠在門邊，笑得肩膀一抖一抖。你看見他的袖口沾著一圈新的木屑，黃黃的。康妮瞇起眼睛，把鑰匙握在手裡，朝他走了三步。泰歐馬上不笑了，把兩隻手舉起來。",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "teo",
+      "en": "It wasn't me! I learned my lesson with the leaves! I'm laughing because it's funny!",
+      "text": "不是我！上次葉子那件事，我已經改了！我笑是因為好笑，好笑的時候誰都會笑！",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "請他說說看，昨天晚上在哪裡",
+          "next": "b12a"
+        },
+        {
+          "text": "先不問他，把牌子今天的樣子抄下來",
+          "next": "b12b"
+        }
+      ],
+      "prompt": "木屑、笑聲、上一次的葉子，看起來都指著泰歐。你怎麼做？"
+    },
+    "b12a": {
+      "type": "line",
+      "speaker": "teo",
+      "en": "I slept downstairs, next to the boy with the toothache. Ask him. He can't talk well, but he can write.",
+      "text": "我睡在樓下的小房間。他牙痛，叫我陪他。你去問他，他嘴巴腫起來，可是他會寫字。",
+      "next": "b13"
+    },
+    "b12b": {
+      "type": "narration",
+      "en": "You copy all three rules and write the date. Then Theo tells you himself. He slept downstairs, with the boy who has a toothache.",
+      "text": "你把三句話連標點一起抄下來，寫上日期。泰歐等著挨罵，沒有人罵他，反而不習慣，自己說了：他昨晚睡在樓下，陪那個牙痛的學徒。你也把這句話寫在日期底下。",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "narration",
+      "en": "You ask her not to touch the pieces yet. They may tell you something. So Connie shouts down the hall, \"No pillows tonight!\"",
+      "text": "康妮伸手就要把標點拿下來重掛，你請她等一下。備用盒裡沒有句號，掛回去也不完整，而且動過的東西一收好，就看不出是怎麼動的。她想了想，改用喊的，從走廊這一頭喊到那一頭：今天晚上，誰也不准丟枕頭。",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "en": "Very early the next morning, you hear feet jumping upstairs. More than twenty people are standing in the hall with their legs crossed.",
+      "text": "三月二十七日，天還沒有亮，你就被吵醒了。樓上有人在跳，一下，一下，跳得很小心。你跑上樓，走廊裡排著二十幾個穿睡衣的學徒，兩條腿夾得緊緊的，臉都皺成一團。廁所在走廊的另外一頭。",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "en": "An empty suit of armor is blocking the way. Rule two has changed: \"You may not go to the toilet at night. Hold it!\"",
+      "listen": "armor",
+      "text": "沒有人走得過去。本來站在牆角當擺飾的空盔甲，現在站在走廊正中間，兩隻手握著劍，劍尖抵著地板。牆上第二句規矩變了樣子：「半夜想上廁所不可以，忍！」第一句倒是好好的，跟清單上一模一樣。",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "hollow-armor-blank",
+      "en": "The rule says no. The rule says hold it. Nobody may pass until my master tells me.",
+      "text": "規矩寫不可以。規矩寫忍。沒有主人的命令，誰也不准過去。",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "copy-boy",
+      "expr": "sad",
+      "en": "I'm sorry, but could you please move? We are in a bit of a hurry. No, a big hurry.",
+      "text": "對不起，可以請您讓一下嗎？我們有一點急。……不是一點，是很急。",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "connie",
+      "expr": "determined",
+      "en": "Nobody holds it! That's bad for you. Follow me down the back stairs. Walk in a line, and I'll carry the lamp!",
+      "text": "誰都不要忍！忍尿會生病。跟我走後面的樓梯，井邊還有一間！排好，不要跑，燈我拿！",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "en": "The hall is empty now. The words on the armor's chest are gone. It has waited so long that rules are all it has left.",
+      "text": "康妮帶著大家叮叮噹噹往後面走，走廊一下子空了。你走到盔甲前面，看見牠的胸口有一塊牌子，字都不見了。小龍說牠不是壞，牠只是等一個人等太久，等到只剩下規矩可以聽。你握住心石。",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "battle",
+      "foe": "hollow-armor",
+      "tune": {
+        "level": 6
+      },
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "en": "The sword leaves the floor. The armor looks at the rule, gives a long sigh, and steps back against the wall.",
+      "listen": "sigh",
+      "text": "劍尖離開了地板。盔甲低頭看看自己的手，再看看牆上那句話，頭盔裡傳出一聲很長的嘆氣，嗡嗡的，像有人對著水桶說話。牠往旁邊退了一大步，背靠著牆，把路讓得寬寬的。",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "hollow-armor-restored",
+      "en": "My master told me to protect the children. He never said they couldn't use the toilet. I'm very sorry.",
+      "text": "我的主人說過，要保護這裡的孩子。他沒有說過，不准他們上廁所。我聽錯了，真對不起。",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "dragon",
+      "en": "You stood here all night. Did you see anyone? What did they take? Did they give you any food?",
+      "text": "你站在這裡一整晚，有沒有看見誰來？拿了什麼，跟你說了什麼，有沒有請你吃東西？",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "hollow-armor-restored",
+      "en": "One person came. He bowed to the board and said, \"Sorry to trouble you.\" Then he reached for it.",
+      "text": "前天晚上我臉朝著牆，沒有看見。昨天晚上有一個人，走到牌子前面，先鞠躬，對牌子說「對不起，打擾了」，才伸手去拿。",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "en": "Only one person in the whole tower says sorry to a board. Perry comes back up the stairs and puts his hand in the air.",
+      "text": "整個書塔，會跟一塊木牌說對不起的，你只想得到一個人。你回頭，佩里剛從後面的樓梯上來，溼著手，正在跟樓梯說謝謝。他看見你和盔甲一起看著他，就把手舉得高高的，跟上課一樣。",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "line",
+      "speaker": "copy-boy",
+      "en": "It was me. Last night, it was me. But I only changed one piece! The night before, I was asleep.",
+      "text": "是我。昨天晚上是我。可是我只換了一片！前天晚上真的不是我，前天晚上我在睡覺。",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "narration",
+      "en": "\"That's true,\" says the boy in the next bed. \"I heard him sleeping all night.\" You take out some paper and write it all down.",
+      "text": "走廊上的人都回來了，圍過來聽。睡在佩里隔壁床的學徒馬上說，這一點他可以作證，他整夜都聽見佩里在睡覺。大家笑了，佩里自己也笑，笑完又跟大家說了一次對不起。你拿出紙，請每一個人把話說完，一句一句寫。",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "en": "After breakfast, you show Connie the paper. She holds it as far away as she can. \"Too small,\" she says. Then she puts salt in her tea.",
+      "listen": "salt",
+      "text": "早餐以後，你把寫滿字的紙拿給康妮。她把紙拿得遠遠的，手臂伸到最直，還是說字太小。你說這是大字了，她說那就是墨太淡。她又把紙推回來，請你念。你念，她一邊聽，一邊把鹽加進她的茶裡。",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "五個人說的話",
+      "text": "【三月二十七日早上，走廊。你問，你寫。】\n\n佩里：昨天晚上是我。我先跟牌子說對不起，才動手。我把第一句改回來，逗號好搬，可是最後少一個句號，備用盒裡沒有，我就跟第二句借。第二句的最後空了，不好看，我把第一句的驚嘆號掛過去，算是跟它換。拆的時候，第二句的逗號掉了，我摸黑撿起來，摸到一個鉤子就掛上去。我沒有看它變成什麼，走廊很暗。\n\n睡佩里隔壁的學徒：前天晚上絕對不是他。他吃完晚餐，一躺下就開始打呼，打了一整夜，中間停過三次，每次我都以為可以睡了。昨天晚上他停了很久，我還以為他好了。\n\n泰歐：兩個晚上都不是我，我睡在樓下，丟枕頭那一次才上來。袖子上的木屑是別的事，現在還不能說，還沒做好。\n\n牙痛的學徒（他臉腫，用寫的）：泰歐兩個晚上都在，丟枕頭是我跟他一起上去的，丟完就下來了。他一直講笑話給我聽。請叫他不要再講了，我一笑，牙齒更痛。\n\n艾咪：我兩個晚上都起來上廁所，都沒有張開眼睛，所以什麼都不知道。第二個晚上我走到一半，撞到一個很硬的人，我還跟他說晚安。\n\n莉亞：我什麼都沒有看見。我的母雞也沒有看見。她晚上腳很冷，不可以上床，好可憐。",
+      "questions": [
+        {
+          "id": "q6-moving-commas-p02-1",
+          "level": "infer",
+          "prompt": "佩里說他沒有看第二句變成什麼。第二句的意思會變，主要是因為哪一件事？",
+          "choices": [
+            "第二句的字，他不小心拿走一塊",
+            "他把備用盒的句號掛了上去",
+            "逗號被他摸黑掛到別的鉤子上",
+            "空盔甲半夜又動了一次木片"
+          ],
+          "answer": 2,
+          "explanation": "他說第二句的逗號掉了，「我摸黑撿起來，摸到一個鉤子就掛上去」。逗號跑到「不可以」後面，「不可以忍」就變成「不可以，忍」。"
+        },
+        {
+          "id": "q6-moving-commas-p02-2",
+          "level": "evaluate",
+          "prompt": "哪一句話最能證明，第一個晚上動手的不是佩里？",
+          "choices": [
+            "佩里自己說前天晚上他在睡覺",
+            "空盔甲說看見有人對牌子鞠躬",
+            "莉亞說她跟母雞都沒有看見",
+            "隔壁的學徒說他打呼打了一整夜"
+          ],
+          "answer": 3,
+          "explanation": "佩里說自己在睡覺，只有他自己的話。隔壁床的人整夜聽見他打呼，那是別人的耳朵聽到的，才算作證。鞠躬那一次是第二個晚上。"
+        },
+        {
+          "id": "q6-moving-commas-p02-3",
+          "level": "interpret",
+          "prompt": "莉亞說的話，哪個地方最值得記下來？",
+          "choices": [
+            "她說母雞也沒有看見是誰來過",
+            "她覺得母雞不可以上床很可憐",
+            "她說自己前天晚上睡得特別好",
+            "她說這句規矩是康妮替她定的"
+          ],
+          "answer": 1,
+          "explanation": "大家都在說誰動了標點，只有她說到第三句規矩，還替母雞覺得可憐。她心裡想的事，跟那塊牌子有關係。"
+        }
+      ],
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "en": "You count the pieces again. The numbers are the same as yesterday, so Perry is telling the truth. Something happened before him.",
+      "text": "你把今天的木片數給康妮聽。逗號兩片，句號兩片，驚嘆號一片，總數跟昨天一模一樣，備用盒也沒有再少。佩里說的是真的，他只是把兩片換了位置。昨天多出一片驚嘆號、少掉一片句號，是他動手以前就有的事。",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "connie",
+      "en": "Then it was Leah! She came on the first night, and he came on the second! You see? It's simple!",
+      "text": "那就是莉亞！前天晚上是她，昨天晚上是他，一人一天！我就說，查一查就清楚了！",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "en": "Leah is sharing her breakfast with her brown hen. Connie bends down and asks her about the first night.",
+      "text": "莉亞正坐在門檻上，把自己的粥分給母雞，一人一口。母雞是咖啡色的，胖胖的，吃得比她快。她聽見自己的名字，抬起頭，缺了兩顆門牙的嘴巴張得圓圓的。康妮彎下腰，問她前天晚上有沒有動牌子。",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "lia",
+      "en": "On the first night I threw my pillow and fell asleep. I was asleep last night too. And tonight hasn't happened yet.",
+      "text": "前天我丟完枕頭就睡著了。昨天我也睡著了。今天……今天還沒有到晚上啊。",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "「第一個晚上，可能還有我們沒問到的人。」",
+          "next": "d07a"
+        },
+        {
+          "text": "「說不定一開始就猜錯了，重新想一次。」",
+          "next": "d07b"
+        }
+      ],
+      "prompt": "她說得很認真，還數了手指頭。康妮又氣又想笑，轉頭看你。你說："
+    },
+    "d07a": {
+      "type": "narration",
+      "en": "Connie has asked all forty children. Nobody touched the board on the first night. \"Then did the board grow legs?\" she says.",
+      "text": "康妮用手指算，宿舍四十個孩子，她今天早上問了三十八個，剩下兩個在洗碗，也問過了。沒有一個人碰過牌子，連貓都沒有。她說那就怪了，牌子總不會自己長腳。",
+      "next": "d08"
+    },
+    "d07b": {
+      "type": "narration",
+      "en": "\"Somebody's hand must have moved them,\" Connie says. The dragon quickly hides its feet under its tummy.",
+      "text": "康妮說怎麼可能猜錯，標點不會自己搬家，一定有一隻手去動它。你把「一定有一隻手」寫下來。小龍看看自己的爪子，趕快把兩隻前腳藏到肚子底下，說牠前天在睡覺，牠有證人，證人就是你。",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "veda",
+      "en": "If you want to catch someone, just watch the board tonight. I'll make you a pot of hot barley tea.",
+      "text": "要抓人，晚上去守著就好了。我煮一壺熱麥茶給你們，喝了才不會打瞌睡。",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "connie",
+      "en": "Good! I have never fallen asleep on watch. When I was young, I could stay awake for three nights!",
+      "text": "好！我守夜從來沒有睡著過。我年輕的時候，三個晚上不睡都沒事！",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "en": "Theo walks past with his hands behind his back. He asks how big the spare box is. He won't say why.",
+      "text": "泰歐從旁邊走過，把手藏在背後，問你們走廊那個備用盒有多大，一格放得下多寬的木片。康妮問他要做什麼，他說沒有要做什麼，說完倒退著走出去，撞到了那件長外套，還跟它點了點頭。",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "en": "At nine the lights go out. Connie sits by the board with a covered lamp. You and the dragon hide behind the blankets.",
+      "listen": "blankets",
+      "text": "晚上九點，宿舍熄燈。康妮把有罩子的燈放在走廊盡頭，搬一張椅子坐在牌子旁邊，鑰匙放在腿上。你和小龍躲在疊棉被的架子後面。空盔甲自己說要幫忙，牠提著一盞小燈站在廁所門口，臉朝著那扇門，一次也不回頭。",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "守在走廊的那一晚",
+      "text": "康妮說她從來沒有睡著過。\n\n這句話說完，大概過了喝半杯麥茶的時間，走廊裡就有人開始鋸木頭。先鋸一下，停一停，再鋸一下，後來愈鋸愈快，連棉被架子都跟著震。你從縫裡看出去，康妮的頭靠在牆上，嘴巴張開，鑰匙在她的腿上叮叮地跳。\n\n「她比佩里大聲。」小龍貼著你的耳朵說，「大三倍。」\n\n有一扇門開了。佩里抱著枕頭走出來，揉著眼睛，聽了一下，走到康妮旁邊，說：「不好意思，借過。」他把她的頭扶起來，枕頭塞到脖子後面，再幫她把身體轉一點點，讓她側著靠。鋸木頭的聲音小了一半。佩里又說了一次不好意思，才回去睡。\n\n你把這件事記下來，寫的是「第一位，佩里，沒有碰牌子」。\n\n後來出來的人很多。空盔甲太高興了，每來一個，牠就把燈舉高，說：「不可以忍！往左邊走！小心第三塊地板！」聲音嗡嗡的，本來不想上廁所的人也被牠叫醒了，乾脆起來走一趟。艾咪走得最快，去和回來都沒有張開眼睛。睡佩里隔壁的那一個走過去，嘴裡念著「怎麼又不打呼了」，又走回來。你一個一個寫，寫到第九個，字已經歪到格子外面。\n\n第十個是莉亞。\n\n她的袍子本來就太大，今天晚上特別大，肚子那裡鼓鼓的，她用兩隻手抱著，走路小小步。走到牌子底下，她停住了，仰著頭看。\n\n「妳在做什麼？」小龍從架子後面伸出鼻子。\n\n莉亞嚇了一跳。她的肚子說：「咕。」\n\n「我在看字。」莉亞說。\n\n「妳餓了嗎？」小龍問，「我的肚子也會叫，可是不是這樣叫。」\n\n「有一點。」莉亞說。她的肚子又說了兩聲，咕，咕。\n\n你把最後一杯麥茶分給她。你跟她說，喝完早一點睡，想看字，明天再看，字又不會跑掉。她很乖地點頭，肚子也跟著動了一下。你在紙上寫：「第十位，莉亞，肚子餓，看字。」\n\n寫完這一行，你想把頭靠在棉被上，靠一下就好。",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "narration",
+      "en": "You wake up, and it is morning. \"Nothing happened,\" says Connie. Then you hear shouting, and a very loud cluck.",
+      "text": "你醒過來的時候，天亮了，臉上壓著棉被的格子印。康妮也剛醒，坐得筆直，說她整晚都睜著眼睛，什麼也沒有發生。這時候左邊的房間裡傳來一聲大叫，接著右邊的房間也有人叫，中間還夾著一聲很響亮的「咕咕咕」。",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "narration",
+      "en": "Now rule three says, \"No! Let the hen sleep in the bed.\" So everyone took turns. The hen laid an egg on Perry's pillow.",
+      "text": "第三句變了：「不要！讓母雞上床睡覺。」整間宿舍的人半夜看見規矩，都照著做。母雞先睡艾咪的床，再睡泰歐的空床，後來大家怕不公平，排了次序，一人抱半個鐘頭。輪到佩里，她在他的枕頭上生了一顆蛋。",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "line",
+      "speaker": "copy-boy",
+      "en": "Good morning. Today I have one pillow and one egg. It's still warm. Who should I give it to?",
+      "text": "早安。這次是一個枕頭，加一顆蛋。蛋還是熱的，請問是要還給誰？",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "narration",
+      "en": "Two commas, two full stops, two exclamation marks. This time a new piece came from the box. You look at your notes, and stop at number ten.",
+      "text": "你數木片：逗號兩片，句號兩片，驚嘆號兩片。第二句還是昨天的樣子，第三句的「不要」後面多了一片驚嘆號，備用盒裡只剩一片。這一次有人從盒子裡拿了新的。你翻開昨天晚上的紀錄，看到第十位，停住了。",
+      "next": "x02"
+    },
+    "x02": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "艾咪走路沒有張開眼睛",
+          "next": "x02b"
+        },
+        {
+          "text": "佩里隔壁的學徒走過去，嘴裡念個不停",
+          "next": "x02b"
+        },
+        {
+          "text": "莉亞的肚子會「咕」，袍子又鼓鼓的",
+          "next": "e06"
+        }
+      ],
+      "prompt": "昨天晚上的紀錄裡，哪一件事，你寫的時候沒有想清楚？"
+    },
+    "x02b": {
+      "type": "narration",
+      "en": "That person never stopped at the board. Only one did, and her tummy made a very strange noise.",
+      "text": "那個人直直走過去，又直直走回來，你都看著，他沒有在牌子前面停過。停下來看字的只有一個，你還請她喝了麥茶。她的肚子叫了三聲，叫的是「咕」，小龍當場就說，肚子不是這樣叫的。",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "narration",
+      "en": "Leah is on the stairs, holding her hen. She hides her face in the feathers before anyone asks.",
+      "text": "莉亞坐在樓梯上，抱著母雞，下巴放在母雞的背上。你還沒有問，她先把臉藏進羽毛裡，只露出兩隻眼睛。康妮站在你後面，兩手扠腰，等著她開口。佩里也來了，手上捧著那顆蛋，不知道要放哪裡。",
+      "next": "e07"
+    },
+    "e07": {
+      "type": "line",
+      "speaker": "lia",
+      "en": "I only added one piece. I stood on the side of Connie's chair, and she didn't wake up. My hen's feet were cold. They really were. I touched them.",
+      "text": "我只加了一片。我踩在康妮阿姨的椅子邊邊掛的，她沒有醒。母雞的腳很冷，真的，我摸過了。",
+      "next": "e08"
+    },
+    "e08": {
+      "type": "line",
+      "speaker": "dragon",
+      "en": "But how did you know that piece would work? It doesn't say \"hen\" on it.",
+      "text": "可是妳怎麼知道，加那一片就可以？那一片又沒有寫「母雞」。",
+      "next": "e09"
+    },
+    "e09": {
+      "type": "line",
+      "speaker": "lia",
+      "en": "Yesterday everybody read \"Hold it!\" in a loud voice. So that piece is the loud one. I wanted my \"No\" to be loud.",
+      "listen": "loud",
+      "text": "大家昨天都念「忍！」念得好大聲。我就知道，那一片是大聲的。我想要「不要」大聲一點。",
+      "next": "e10"
+    },
+    "e10": {
+      "type": "narration",
+      "en": "Connie wants to say \"forty blankets,\" but she touches the hen's feet first. They really are cold. She asks for a basket near the stove.",
+      "text": "康妮本來要說四十條棉被，說到「四」就停了。她蹲下來，伸手去摸母雞的腳，摸完把手縮回來，在圍裙上搓了兩下，小聲說真的很冰。她叫維達找一個舊籃子，鋪上布，放在爐子旁邊，那裡整晚都是暖的。",
+      "next": "x03"
+    },
+    "x03": {
+      "type": "order",
+      "items": [
+        "第一句少了句號，多了一片驚嘆號",
+        "三十九個人把枕頭丟到佩里床上",
+        "佩里跟第二句換了一片，逗號掛錯鉤子",
+        "空盔甲照著「忍」字，守住走廊",
+        "莉亞從備用盒裡，拿走一片驚嘆號"
+      ],
+      "hint": "從每天早上的木片數目去想",
+      "explanation": "三月二十六日早上是二、二、一，第一句已經錯了，大家才丟枕頭。二十七日總數沒有變，是佩里換的，盔甲看到新的第二句才擋路。二十八日多了一片驚嘆號，是莉亞拿的。",
+      "prompt": "木片搬了好幾次家。把發生過的事，照先後排好。",
+      "next": "e11"
+    },
+    "e11": {
+      "type": "narration",
+      "en": "Perry came on the second night, and Leah on the third. But who was here on the first night? None of the forty children stopped at the board.",
+      "text": "排到這裡，你發現最上面那一格，還沒有寫是誰做的。佩里是第二個晚上，莉亞是第三個晚上，兩個人都說只動了一片，數目也都對。第一個晚上，句號不見了，驚嘆號跑出來，四十個孩子，沒有一個在牌子前面停過。那麼是誰？",
+      "next": "e12"
+    },
+    "e12": {
+      "type": "line",
+      "speaker": "connie",
+      "en": "Never mind. We will write it all in my book. It's in the kitchen. Come on!",
+      "text": "沒關係，全部寫進日誌裡，寫下來就跑不掉。日誌在廚房，走！",
+      "next": "f01"
+    },
+    "f01": {
+      "type": "narration",
+      "en": "Connie opens her thick book, but she can't read her own writing. \"My hand was tired,\" she says. She asks you to read it for her.",
+      "text": "康妮的舍監日誌有枕頭那麼厚，封面上沾著鹽。她翻開，臉湊過去，又把本子推到桌子的另一頭，瞇著眼睛看，看得鼻子都皺起來，最後推給你，說她昨天手痠，字寫得太草了。她請你把前幾天的先念一遍，她再接著寫。",
+      "next": "p03"
+    },
+    "p03": {
+      "type": "passage",
+      "title": "舍監日誌",
+      "text": "三月二十四日　陰\n襪子七十七隻。有一隻在小龍睡覺的地方找到，牠說那是牠的書籤。牠沒有書。\n佩里的靴子我每天早上檢查，今天裡面沒有蛋。\n\n三月二十五日　晴\n等了一個月，總算有大太陽。枕頭四十個，床單四十條，全部搬出去晒。走廊上那些會潮的東西，也一起拿下來晒，木頭有一點霉味了。\n下午風大，晒衣籃翻了兩次，東西滾了一地，我一件一件撿回來。\n收的時候天黑了。掛回牆上的，字我一塊一塊念過，都對。標點太小了，我用摸的，摸到鉤子就掛。有一片小的怎麼找也找不到，我就從盒子裡拿一片一樣的補上去，摸起來差不多。\n眼鏡借給廚房看帳，還沒有還。沒有關係，我的眼睛好得很。\n睡前巡房，三十九個人都睡了，佩里也睡了，全走廊都知道他睡了。\n巡到廚房，門邊那個高高的孩子還沒有睡，我跟他說晚安，他很害羞，沒有回答。\n\n三月二十六日　晴\n枕頭大戰。三十九個人，沒有一個人承認自己先丟。粥裡面有羽毛，維達說不是她放的。\n我的規矩牌給人動過了。是誰這麼大膽，我一定要查出來。\n門邊那個孩子今天沒有丟枕頭，值得稱讚。\n\n三月二十七日　多雲\n空盔甲的事辦好了。佩里承認了一片。\n早上的茶有一點鹹。\n守夜一整晚，沒有睡著。",
+      "questions": [
+        {
+          "id": "q6-moving-commas-p03-1",
+          "level": "retrieve",
+          "prompt": "三月二十五日，掛回去的時候少了一片小的，康妮怎麼辦？",
+          "choices": [
+            "從盒子裡拿一片，摸起來差不多就掛上",
+            "叫佩里到院子裡，把那一片找回來",
+            "空著不掛，等到出太陽那天再找一次",
+            "自己用木頭刻了一片一樣大的補上去"
+          ],
+          "answer": 0,
+          "explanation": "日誌寫：「我就從盒子裡拿一片一樣的補上去，摸起來差不多。」她是用摸的，沒有看清楚。"
+        },
+        {
+          "id": "q6-moving-commas-p03-2",
+          "level": "infer",
+          "prompt": "門邊那個「高高的、很害羞的孩子」，最可能是誰？",
+          "choices": [
+            "半夜還不肯睡覺的泰歐",
+            "新來的、還沒有名字的學徒",
+            "維達掛在門邊的長外套和帽子",
+            "站在走廊角落裡的空盔甲"
+          ],
+          "answer": 2,
+          "explanation": "康妮在廚房裡跟門邊的外套說過「你今天又站得這麼直，很好」。日誌裡那個孩子高高的、不回答、也沒有丟枕頭，三次說的都是那件外套。"
+        },
+        {
+          "id": "q6-moving-commas-p03-3",
+          "level": "evaluate",
+          "prompt": "她在二十六日寫「給人動過了」，二十五日那一段卻讓人懷疑這句話。主要是哪裡對不起來？",
+          "choices": [
+            "走廊上的木頭，前一天是她自己拿下來的",
+            "晒衣籃翻了兩次，她只撿回來一次",
+            "她說佩里睡了，全走廊的人都知道",
+            "她等了一個月，才等到一天大太陽"
+          ],
+          "answer": 0,
+          "explanation": "走廊上會潮、有霉味、一塊一塊念過、還有「一片小的」，清單上說規矩牌怕潮，要拆下來晒，標點是小木片。第一個動牌子的人，就是寫日誌的人。"
+        }
+      ],
+      "next": "f02"
+    },
+    "f02": {
+      "type": "narration",
+      "en": "Everyone in the kitchen stops and looks at Connie. She is still nodding. \"Yes,\" she says, \"it was very windy that day.\"",
+      "text": "你念到「摸起來差不多」，廚房裡洗碗的、削蘿蔔的、等著領母雞籃子的，全部停下來，轉頭看著康妮。只有康妮還在點頭，說沒錯，那天風真的很大。你把規矩牌清單攤開，放在日誌的旁邊，請她再說一次。",
+      "next": "f03"
+    },
+    "f03": {
+      "type": "testify",
+      "speaker": "connie",
+      "prompt": "康妮說了四句話，有的地方跟她自己寫的對不起來。把證據拿給她看。",
+      "claims": [
+        {
+          "text": "三句規矩都是我寫的，我倒著也背得出來。"
+        },
+        {
+          "text": "掛上去以後，我連一根手指頭都沒有碰過那塊牌子。",
+          "evidence": "diary",
+          "reply": "……那天晒的木頭，就是牌子？啊，是牌子。我自己拆的，我怎麼會忘記！"
+        },
+        {
+          "text": "我從盒子裡補上去的那一片，跟原來的一定一樣。",
+          "evidence": "list",
+          "reply": "沒有句號？那我摸到的是什麼？……上面胖胖的，下面一點。那是驚嘆號！"
+        },
+        {
+          "text": "那天風很大，晒衣籃翻了，東西滾了一地。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "diary",
+          "title": "舍監日誌，二十五日",
+          "quote": "走廊上那些會潮的東西，也一起拿下來晒"
+        },
+        {
+          "id": "list",
+          "title": "規矩牌清單",
+          "quote": "句號用完了，有一片給老鼠咬壞"
+        },
+        {
+          "id": "perry",
+          "title": "佩里說的話",
+          "quote": "我摸黑撿起來，摸到一個鉤子就掛上去"
+        }
+      ],
+      "next": "f04"
+    },
+    "f04": {
+      "type": "narration",
+      "en": "Connie sits down and thinks. She put the pillows out in the sun, and she hung up the rules. Then she puts up her own hand. Veda gives her the glasses.",
+      "text": "康妮拿著日誌，坐在板凳上，嘴裡一直算：枕頭是她晒的，牌子是她掛的，丟枕頭的是三十九個人，被丟的是佩里。逗號是她用摸的，掛錯一個鉤子，句號也是她用摸的，補錯一片。她算到最後，把自己的手舉起來，舉得跟佩里一樣高。維達從帳本底下找到眼鏡，擦了擦，遞給她。",
+      "next": "f05"
+    },
+    "f05": {
+      "type": "line",
+      "speaker": "connie",
+      "expr": "surprised",
+      "en": "Oh my. That child by the door is a coat? I have said good night to it for three years!",
+      "text": "……我的天。門邊那個孩子，是一件外套？我跟它說了三年晚安！",
+      "next": "f06"
+    },
+    "f06": {
+      "type": "narration",
+      "en": "Nobody laughs louder than Connie. Then the dragon crawls out from under the laundry basket. \"This cookie is too old,\" it says.",
+      "listen": "cookie",
+      "text": "笑得最大聲的是康妮自己，笑到眼鏡滑下來，她扶回去，再看一次外套，又笑。這時候小龍從晒衣籃底下爬出來，嘴裡咬著一片圓圓的東西，中間有一個洞。牠嚼了兩下，把它吐在桌上，說這個餅乾放太久了。",
+      "next": "f07"
+    },
+    "f07": {
+      "type": "narration",
+      "en": "It is the missing full stop, with two tooth marks. Now you have all the pieces. You put the three rules back together.",
+      "text": "那是句號，圓圓的，薄薄的，邊邊多了兩個小牙印。它從三月二十五日起，就一直躺在晒衣籃的破洞裡，哪裡也沒有去。東西找齊了，你把走廊的規矩抄成六塊紙條，打散了給大家看，請他們幫忙排回去。",
+      "next": "x04"
+    },
+    "x04": {
+      "type": "mend",
+      "prompt": "把三句規矩排回原來的樣子。照清單上的原因想，哪裡該停一下？",
+      "title": "宿舍的規矩",
+      "cols": 1,
+      "pieces": [
+        "一、室友打呼，",
+        "不可以用枕頭丟他。",
+        "二、半夜想上廁所，",
+        "不可以忍。",
+        "三、不要讓母雞",
+        "上床睡覺。"
+      ],
+      "explanation": "打呼的時候不可以丟，想上廁所的時候不可以忍。逗號放在事情說完的地方，後面才是該怎麼做。第三句一口氣念完，中間不停，母雞就只好睡籃子。",
+      "next": "f08"
+    },
+    "f08": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "「早餐的時候，三個人自己說出來吧。」",
+          "next": "g01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-commas-told"
+            }
+          ]
+        },
+        {
+          "text": "「今天晚上，誰動的，誰自己掛回去。我不說。」",
+          "next": "h01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-commas-quiet"
+            }
+          ]
+        }
+      ],
+      "prompt": "規矩要重新掛上去了。佩里站在你左邊，莉亞抱著母雞站在你右邊，康妮戴著眼鏡，三個人都不說話。整間宿舍的人還在問，到底是誰。你說："
+    },
+    "g01": {
+      "type": "narration",
+      "en": "At breakfast the next day, Connie hits a cup with her spoon. She, Leah and Perry stand in a line, and the dragon joins them.",
+      "text": "隔天早餐，康妮用湯匙敲杯子，全部的人都轉過來。她戴著眼鏡站在椅子前面，莉亞站在她左邊，佩里站在她右邊，三個人排得像要唱歌。小龍也站過去，牠說牠咬過句號，也要算一份。",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "早餐桌上的三個人",
+      "text": "「第一個是我。」康妮說。\n\n廚房裡沒有人笑，因為大家以為自己聽錯了。\n\n「牌子是我拆下來晒的，標點是我用摸的掛回去的。逗號掛錯一個鉤子，句號少一片，我補了一片驚嘆號。」她把眼鏡往上推，「我全部摸錯了。所以你們會去拿枕頭，是照我寫的做。佩里，十一個枕頭，都算我丟的。」\n\n佩里說沒有關係。說完他想了想，又說：「有兩個丟得很準，那兩個不要算您的。」\n\n這一次大家都笑了。有兩個人沒有笑，把碗舉得很高，擋住了臉。\n\n「第二個是我。」佩里說，「我想把第一句改好，就把第二句弄壞了。對不起，讓大家夾著腿跳了一個早上。」\n\n「第三個是我！」莉亞說得最大聲，像在領獎品，「我只加了一片！」\n\n「妳是加得最好的一個。」泰歐說。他把手從背後拿出來，手心裡放著一片新的木片，彎彎的，像一個小耳朵，底下帶著一點。原來那些木屑是從這裡來的。\n\n「這是問號。」他說，「逗號、句號、驚嘆號，都有人做過，只有這一種從來沒有。我看了好難過，就刻了。刻壞六片。」\n\n康妮把問號接過去，對著窗戶的光看了又看。她說規矩用不到問號，規矩要是用問的，誰要聽呢？可是她沒有還給他。她從牆上拿下一條空繩子，叫佩里出一句話，寫成字牌，不要掛標點，掛在規矩的旁邊，給大家自己玩。\n\n佩里很認真地想了一碗粥的時間。\n\n「今天早餐沒有魚肉也可以。」他說。\n\n「沒有魚，肉也可以！」半桌子的人馬上喊。\n\n「沒有魚肉，也可以。」維達抱著粥鍋說，「今天就是沒有。」",
+      "next": "g02"
+    },
+    "g02": {
+      "type": "narration",
+      "en": "That afternoon, the three of them bring in the pillows. Perry gets a bed by the wall and a long pillow. He snores less on his side.",
+      "text": "四十個枕頭那天下午又拿出去晒，由三個人一起收。康妮收得最多，她戴著眼鏡，連樹上那一個都看見了，叫人拿梯子去取。佩里搬到靠牆的床，康妮給他縫了一個長枕頭，抱著就會側著睡，聲音小了一半。",
+      "next": "g03"
+    },
+    "g03": {
+      "type": "ending",
+      "endingId": "told-at-breakfast",
+      "title": "康妮說第一個是她",
+      "entry": "十一個枕頭丟到佩里床上，是因為牌子上的逗號和句號搬了家。我數了三天木片：佩里換一片，莉亞加一片，第一晚是康妮晒完牌子沒戴眼鏡，逗號掛錯鉤子，句號補成驚嘆號。她在早餐桌上自己說了。走廊多了一條空繩子，佩里出的第一句是沒有魚肉也可以。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 18
+        }
+      ]
+    },
+    "h01": {
+      "type": "narration",
+      "en": "That night you don't hide. You only listen. Soft feet go down the hall, then a cluck. Then keys, for a second.",
+      "text": "那天晚上，你沒有躲在棉被架子後面，你在自己的床上，門留了一條縫。先是一個很輕的腳步聲，再來是另外一個，還夾著咕咕的聲音。最後是叮叮噹噹，響了兩下就停了，有人用手把鑰匙握住。",
+      "next": "t03"
+    },
+    "t03": {
+      "type": "tale",
+      "title": "三個人半夜碰在一起",
+      "text": "第一個到的是佩里。他跟牌子說了對不起，正要伸手，後面有人拉他的袍子。\n\n「你也來掛喔？」莉亞說。她把母雞夾在手臂底下，另外一隻手握著那片驚嘆號，握得都是汗。\n\n「妳先。」佩里說。\n\n「我拿不到，你抱我。」\n\n佩里把她抱起來，她抱著母雞，母雞抱著她的袖子。三個疊在一起，搖搖晃晃，剛好搆到「不要」後面的那個鉤子。莉亞把木片拿下來，放回盒子，還拍了兩下，叫它在裡面不要吵。\n\n樓梯口又有腳步聲。佩里抱著一個人和一隻雞，躲也來不及躲，只好站著不動。走過來的人提著燈，另外一隻手按著腰上的鑰匙，走到他們面前，把燈舉高。\n\n是康妮。她戴著眼鏡。\n\n三個人互相看了好一陣子。\n\n「我來看看牌子有沒有潮掉。」康妮說。\n\n「我來看看……我也是。」佩里說。\n\n「咕。」母雞說。\n\n康妮從口袋裡拿出那片有牙印的句號，掛到第二句的後面，把驚嘆號換下來。佩里把第二句的逗號搬回去，莉亞負責指，說這裡，不是，這裡。掛完了，他們從第一句念到第三句，念得很小聲，該停的地方，三個人一起停。\n\n空盔甲在廁所門口，把燈換到另外一隻手。牠什麼也沒有問，只說：「小心第三塊地板。」\n\n康妮踩到第三塊地板，嘎吱一聲，整條走廊都聽見了。左右兩邊的房間裡，有人把笑聲悶在枕頭裡。",
+      "next": "h02"
+    },
+    "h02": {
+      "type": "narration",
+      "en": "The next day, the rules are right again. Connie fries three extra eggs. Then Theo shows everyone a question mark that he made himself.",
+      "text": "隔天牌子好好的，一片也沒有錯。康妮什麼也沒有說，只是早餐多煎了三個蛋，一個給佩里，一個給莉亞，最後一個她自己吃了。泰歐到這時候才把手伸出來，手心裡是他刻壞六片才做好的問號，說逗號、句號、驚嘆號都有人做過，只有這一種從來沒有。",
+      "next": "h03"
+    },
+    "h03": {
+      "type": "narration",
+      "en": "Connie hangs up a new, empty rope. Perry writes a sentence with no commas, and everyone who walks past wants to change it.",
+      "text": "康妮在牌子旁邊掛了一條空繩子，叫佩里出一句話，只掛字，不掛標點。佩里寫：「今天早餐沒有魚肉也可以。」走過去的人都要停下來改一改，改到上課還沒有改完。佩里換到靠牆的床，抱著一個新縫的長枕頭側著睡。",
+      "next": "h04"
+    },
+    "h04": {
+      "type": "ending",
+      "endingId": "hung-back-at-night",
+      "title": "三個人半夜把標點掛回去",
+      "entry": "康妮把規矩牌拿去晒，沒戴眼鏡，逗號掛錯鉤子，句號補成驚嘆號，佩里就多了十一個枕頭。他去改，弄錯了廁所那一句。莉亞又替母雞加一片。我沒有說是誰，三個人半夜自己去掛，在走廊撞在一起。早餐多了三個蛋，走廊多了一句可以自己掛標點的話。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 18
+        }
+      ]
+    }
+  }
+}

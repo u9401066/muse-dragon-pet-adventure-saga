@@ -299,7 +299,7 @@
     "c06a": {
       "type": "narration",
       "text": "你從背包裡拿出寇爾的門簿，翻到他數了三遍都不夠的那一頁。你說，寇爾要我告訴您，他沒有寫錯。",
-      "en": "You take out the gatekeeper's book. You say, \"Kober wants you to know that he did not write it wrong.\"",
+      "en": "You take out the gatekeeper's book. You say, \"Cole wants you to know that he did not write it wrong.\"",
       "next": "c07a"
     },
     "c07a": {

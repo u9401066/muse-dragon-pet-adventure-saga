@@ -1,0 +1,888 @@
+{
+  "questId": "q6-empty-sacks",
+  "title": "三百個空袋子",
+  "curriculum": [
+    "數 N-6-3",
+    "社 Ce-III-2",
+    "綜 Cb-III-3"
+  ],
+  "grade": 6,
+  "thread": "greywater",
+  "status": "published",
+  "zone": "scale-tower",
+  "giver": "從白樺來的趕車人",
+  "note": "佩格家的閣樓裡，只放一種東西：洗乾淨的空袋子，一共三百個。她自己也不知道是要給誰的。",
+  "needs": [
+    "done:m6-bread-first"
+  ],
+  "remembers": {
+    "name": "佩格",
+    "note": "白樺縫袋子的人。閣樓裡一直放著三百個空袋子，撕掉一個，當天晚上就補一個。問她要給誰，她說不知道。"
+  },
+  "cast": {
+    "birch-driver": "趕車的大叔",
+    "peg": "佩格",
+    "woman": "煮湯的太太",
+    "cart-boss": "管糧車的大哥",
+    "ona": "奧娜",
+    "joanna": "喬安",
+    "glenn": "葛蘭",
+    "girl": "排隊的小女孩"
+  },
+  "beats": [
+    {
+      "object": "birch-cart",
+      "at": "a01",
+      "until": "b01",
+      "objective": "十月四日，白樺的空車到了，車上卻卸下五大疊麻袋。過去看看"
+    },
+    {
+      "object": "soup-lady",
+      "at": "b01",
+      "until": "c01",
+      "objective": "大家都在說佩格的袋子。到煮湯的棚子去，聽聽他們怎麼說"
+    },
+    {
+      "object": "peg-sacks",
+      "at": "c01",
+      "until": "d01",
+      "objective": "奧娜在看那些最舊的袋子。過去幫她一起看"
+    },
+    {
+      "object": "old-books",
+      "at": "d01",
+      "until": "e01",
+      "objective": "佩格想知道，有沒有別人也帶過這麼多袋子。到帳房的舊架子找一找"
+    },
+    {
+      "object": "outer-wall",
+      "at": "e01",
+      "objective": "十月六日早上，借出去的袋子都要還了。到外牆旁邊幫忙數"
+    }
+  ],
+  "adds": [
+    {
+      "id": "birch-cart",
+      "kind": "npc",
+      "sprite": "man",
+      "name": "趕車的大叔",
+      "at": [
+        13,
+        22
+      ],
+      "when": "before",
+      "talk": [
+        "從白樺到這裡，走了三天多。車上這些東西一點都不重，可是風一吹，整輛車就想往旁邊跑。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "peg",
+      "ending": "sacks-chair",
+      "talk": [
+        "八天到了，我又來了。門口那把椅子，今天有人坐。是一位老先生，他說他不累。我說不累也可以坐。",
+        "家裡的袋子又有三百個了。車子還沒有到白樺，我就補好了。"
+      ]
+    },
+    {
+      "object": "peg",
+      "ending": "sacks-ladle",
+      "talk": [
+        "八天到了，我又來了。葛蘭大人裝的那一袋，結打得好醜。我在家裡解開想重綁，想一想，又照原來的樣子綁回去了。",
+        "家裡的袋子又有三百個了。車子還沒有到白樺，我就補好了。"
+      ]
+    },
+    {
+      "object": "peg-sacks",
+      "talk": [
+        "佩格八天來一次，每次都帶一疊，誰的破了就拿去用。最上面那一個的底下，多縫了一塊別的布，是別人幫她補的。"
+      ]
+    },
+    {
+      "object": "soup-lady",
+      "talk": [
+        "我說過佩格是愛縫。……愛縫是真的，別的我就沒有說對。我後來端湯去給她，她又讓給後面的人，我就站在那裡，看她喝完才走。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "在冬天長大的小麥",
+    "kind": "place",
+    "text": "佩格和奧娜在秋天種麥子，你可能會覺得奇怪，冬天不是會冷死嗎？很多種小麥就是秋冬種下去，春天或夏天才收。臺灣也有人種。臺中的大雅，冬天涼涼的，雨又少，農夫收完水稻，田空下來，就接著種小麥。農業改良場介紹過一種叫臺中三十五號的小麥，建議十一月播種，隔年三月收成，剛好躲開春天的雨。所以三月去大雅，看得到一大片金黃色的麥田，到了夏天，同一塊田又變成水稻了。做麵包的麥子，大部分還是用船從國外運來的。",
+    "sketch": [
+      "十一月播種",
+      "三月收成",
+      "同一塊田",
+      "水稻"
+    ],
+    "sources": [
+      "https://www.moa.gov.tw/ws.php?id=2506655",
+      "https://www.nownews.com/news/3698931"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "十月四日早上，廣場上人人都在補袋子。再過三天糧車就要出發，袋子破一個洞，麥子就會漏一路。偏偏針只有二十幾根，你借我，我借你，借到後來，有人把針插在帽子上走來走去，後面跟著六個等著用的人。巴特說，那個人現在是全廣場最受歡迎的人。",
+      "en": "It is the morning of October fourth, and everyone is mending sacks. The carts will leave in three days, but there are only about twenty needles. One man keeps his needle in his hat, and six people are following him around.",
+      "listen": "needles",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "白樺的空車就是這時候到的。趕車的大叔把車停好，跳下來，開始卸東西。照道理，空車來裝糧，車上應該什麼也沒有。他卻抱下來一大疊麻袋，再一疊，又一疊，一共五疊，摺得四四方方，用布條綁好，全部都是空的。",
+      "en": "Then the empty cart from Birch arrives. It has come for grain, so there should be nothing on it. But the driver takes down a big pile of sacks, and then another, and another. There are five piles, all folded neatly, and all empty.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "birch-driver",
+      "text": "佩格在哪裡？她鄰居說她出門只帶了一疊，一定不夠，叫我把閣樓上的全部載來。",
+      "en": "Where is Peg? Her neighbor said she took only one pile with her, and that could never be enough. So I brought everything from her attic.",
+      "listen": "attic",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "佩格從隊伍後面走出來，看見那五疊袋子，兩隻手在圍裙上擦了又擦。她跟大叔說對不起，又跟大叔的驢子說對不起。她手上本來就有一疊。你數了數，一疊五十個，六疊，三百個，一個不多，一個不少。",
+      "en": "Peg comes out from the back of the crowd. When she sees the piles, she says sorry to the driver, and then she says sorry to his donkey. She already has one pile in her arms. Six piles of fifty make three hundred, exactly.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "三百個！妳要裝什麼？妳家有三百隻貓嗎？",
+      "en": "Three hundred! What are you going to put in them? Do you have three hundred cats at home?",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "peg",
+      "text": "沒有，沒有貓。就是……放著。有人袋子破了，就可以給他。",
+      "en": "No, no cats. I just keep them. If somebody's sack breaks, I can give them a new one.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "「放著？」趕車的大叔一屁股坐在車板上，用帽子搧風。他說，既然大家都在，他就要替白樺的人說一句公道話，這些袋子，他們整條街的人已經忍了十幾年了。佩格的臉一下子紅了，她說，這個就不用講了吧。當然來不及了，旁邊已經坐下來二十幾個人。",
+      "en": "\"You just keep them?\" says the driver, and he sits down on his cart. \"Our whole street has put up with these sacks for more than ten years!\" Peg turns red and asks him not to tell that story. But twenty people have already sat down to listen.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "白樺的三月",
+      "text": "我們白樺，趕車的大叔說，每年三月有一天，誰都不准洗衣服。\n\n這不是鎮長規定的，是佩格規定的。她人那麼客氣，怎麼會規定別人呢？她沒有規定，她是一家一家去敲門，站在門口說對不起，說明天能不能借一下晾衣服的竿子，如果不方便就算了，真的沒有關係。她說成這個樣子，你好意思不借嗎？\n\n那一天，天還沒有亮，她就把三百個袋子從閣樓搬下來，全部洗一遍。洗好了，從她家門口開始晾，晾到麵包店，晾到鐵匠家，再繞過水井晾回來。整條街都是袋子，滴滴答答，你走出門，要一路用手撥，撥到街尾，臉都是溼的。\n\n有一年鐵匠嫁女兒，日子就選在那一天。新娘子從家裡走出來，看不到路。大家只好一個接一個喊：「左邊！左邊有一個袋子！低頭！」喊了一整條街，新娘子走到新郎面前，頭髮上全是線頭，笑得站不直。後來白樺的人結婚，都有人問，要不要也掛幾個袋子？\n\n我去年問過她，我說佩格，袋子又沒有裝過東西，怎麼會髒呢？\n\n她想了很久，說，放久了會有灰。要是有一天突然要用，裡面有灰，人家的麥子就髒了。\n\n我說，誰要用？\n\n她就去把袋子翻面了。\n\n還有一件事，我也講出來好了。她那個袋子，一定要剛剛好三百個。有一次鎮上淹水，磨坊借了她四個去擋門縫，用完爛掉了，跟她說不好意思。她說沒關係沒關係。那天半夜，我起來餵驢子，看見她家的燈還亮著，在縫。第二天我問她縫什麼那麼急，她說補四個。我說又沒有人要用，慢慢補就好了嘛。\n\n「可是，」她說，「要三百。」\n\n她說的時候，也沒有在看我，她看著門口。\n\n「那妳數到三百，就放心了嗎？」我問她。\n\n她搖搖頭。她說，也沒有。數到三百的時候，還是覺得，少了什麼。",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "大家笑著聽完，聽到最後一段，笑聲就零零落落的。佩格低著頭，把一根線頭捲在手指上，捲緊，放開，又捲緊。她小聲說，她也知道這樣很怪。你想起上個月，她剪開一個最厚的袋子，替小栗包腳。那天晚上你看見她在燈下縫東西，原來就是在補那一個。",
+      "en": "Everyone laughs at the story, but the end of it makes them quiet. \"I know it's strange,\" Peg says softly. Last month, she cut up her thickest sack to cover a little boy's feet. That same night, you saw her sewing by the lamp. So that was why.",
+      "listen": "sewing",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "這時候，插著針的那個人擠到最前面，看著六疊乾乾淨淨的袋子，眼睛都亮了。有人跟著喊，一個袋子換三個雞蛋！有人喊四個！也有人在後面說，大家為了幾根針吵了兩天，她有三百個好袋子，怎麼都不早說？聲音愈來愈多，佩格一直往後退。",
+      "en": "Then the man with the needle sees the six clean piles. \"Three eggs for one sack!\" somebody shouts. \"Four eggs!\" says another. But in the back, someone asks why Peg said nothing while they were fighting over needles. She takes one step back, and then another.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "peg",
+      "text": "對不起，我忘了講……。先給後面的人，先給後面的人。破得最厲害的先拿。",
+      "en": "I'm sorry, I forgot to say... Please give them to the people in the back first. The ones with the worst sacks should go first.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "她連雞蛋也沒有收。不到半個上午，六疊袋子只剩下幾條綁過的布條。寇爾拿了一張紙，寫上誰借幾個，十月六日早上還，因為裝車的時候，各鎮要用自己的袋子。佩格每遞出去一個，就用手把它抹平一次，好像怕人家嫌它有摺痕。",
+      "en": "She does not take one egg. Before noon, all six piles are gone. Cole writes down who has borrowed them, and they must be back on the morning of October sixth. Each time Peg hands out a sack, she smooths it flat with her hand.",
+      "listen": "borrowed",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "袋子一到大家手上，話就跟著來了。中午你去端湯，煮湯的棚子裡吵得湯都忘了攪。每個人手上都有一個佩格的袋子，每個人都有一套說法。管糧車的大哥說，誰會沒事放三百個袋子在家裡？總有原因。他說這句話的時候，還用佩格的袋子墊著屁股。",
+      "en": "At noon, everyone in the soup shed has one of Peg's sacks, and everyone has an idea about them. \"Who keeps three hundred sacks for nothing?\" says the man who looks after the carts. He is sitting on one of them.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "cart-boss",
+      "text": "我看是要賣的。等到大家最缺的時候再拿出來，不就可以賣貴一點？",
+      "en": "I think she wants to sell them. If you wait until people really need them, you can ask for more money.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "她要賣，早上三個蛋就收了。我看她就是愛縫，跟我愛煮湯一樣，不為什麼。",
+      "en": "If she wanted to sell them, she would have taken those eggs. She just loves sewing, the way I love cooking.",
+      "next": "b03a"
+    },
+    "b03a": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我知道！她要把袋子全部縫在一起，做一條三百個袋子那麼大的棉被，給一隻很大很大的龍蓋！",
+      "en": "I know! She is going to sew them all together. It will be a blanket as big as three hundred sacks, for a very, very big dragon!",
+      "next": "b03b"
+    },
+    "b03b": {
+      "type": "narration",
+      "text": "「哪一隻龍？」煮湯的太太問。小龍說牠沒有說是誰，牠只是說，要是有這樣一隻龍，牠一定會很感謝她。棚子裡的人笑了一陣，又回頭去猜。猜到後來，他們猜的已經不是袋子了，有人說她家一定很大，有人說她從前是大戶人家的女兒。",
+      "en": "\"Which dragon?\" asks the soup lady. He does not want to say who, but that dragon would be very thankful. Everyone laughs, and then they go on guessing. Soon they are not even talking about sacks any more.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "又有人說，她是替白樺全鎮來領糧的，一個人領，所以袋子要多。每一種都有人點頭。你也在想。你想起昨天佩格站在塔門口，嘴裡一直念，三百，三百，念著念著，又搖頭。你心裡忽然跳出一個答案，沒有想第二遍，就說出來了。",
+      "en": "Someone else says she came to get the grain for her whole town. You are thinking, too. Yesterday you saw Peg at the tower door, saying \"three hundred\" again and again. An answer jumps into your head, and you say it out loud.",
+      "listen": "answer",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "「會不會是要替三百個人背糧？背一袋，收一點工錢。」棚子裡靜了一下，然後好多人一起「喔——」。這個說法太合理了，有三百，有袋子，連她為什麼不好意思講都有了。你有一點得意，喝了一大口湯。",
+      "en": "\"Maybe she carries grain for three hundred people, and they pay her for it,\" you say. \"Ohhh!\" says everyone in the shed. It explains the sacks, and the number, and even why she is so shy about it. You feel rather proud of yourself.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "話跑得比湯涼得還快。下午你經過繩子旁邊，佩格又在說「你先，你先」。前面的人看了她一眼，說，不用了，妳去忙妳的生意吧。她站在那裡，手還伸著。過了一會兒，她走過來問你，是不是她早上袋子發得不公平，大家才不高興。",
+      "en": "Words travel fast. That afternoon, Peg says \"You first\" to a man in line, as she always does. \"No, thank you,\" he says. \"Go and take care of your business.\" She comes over to you. \"Did I give out the sacks the wrong way?\" she asks.",
+      "listen": "business",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "peg",
+      "text": "我要是做錯了什麼，你跟我說，我去跟他們說對不起。",
+      "en": "If I did something wrong, please tell me, and I will say sorry to them.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "你的耳朵熱得發燙。你想說是我說的，聲音卡在喉嚨裡，只說了一句，妳沒有做錯。她謝謝你，又走回去了。小龍看著你，尾巴在地上掃來掃去，問你剛才那個很合理的說法，是誰跟你講的。你說沒有人講，是你想的。說完，你去找紙。",
+      "en": "Your ears burn. You want to say, \"It was me,\" but the words won't come out. \"You did nothing wrong,\" is all you can say. The dragon looks at you. \"Who told you that story about the money?\" he asks. Nobody did. You made it up. So you go and get some paper.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "希爾薇什麼也沒有問，她搬來一塊木板給你墊著寫。你去問每一個看過、聽過、摸過那些袋子的人，這一次，先問他是看見的，還是想到的。問到第五個，你就發現，這兩樣大家自己也分不清楚。",
+      "en": "Sylvie does not ask you anything. She only brings you a board to write on. You go to everyone who has seen or touched those sacks. This time, you ask each of them one thing first. \"Did you see that, or did you only think of it?\"",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "看見的寫左邊，想到的寫右邊",
+      "text": "（十月四日下午。左邊寫不下，所以改成上面和下面。）\n\n【看見的】\n\n趕車的大叔：「她在市集賣的，都是新縫的袋子，邊邊用白線。閣樓那三百個，邊邊是藍線，一個也沒有賣過。我載了她十年，沒有看過藍線的上車。」\n\n管糧車的大哥：「白樺的糧，三天前就分好了。五十二戶，每一戶自己帶袋子，自己簽名。」（他自己說到一半，停下來想了一下。）\n\n奧娜：「早上我搬不動，她幫我背了一袋，走了半個廣場。我問她背一袋要多少錢。她說，要錢？她以為我要跟她收錢，還去翻口袋。」\n\n排隊的小女孩：「她給我一個袋子裝石頭。我說石頭會把袋子磨破。她說沒關係，破了可以補。」\n\n插著針的那個人：「我借了三個，她問我要不要連針一起借。她只有兩根針，借我一根，自己留一根。」\n\n喬安：「簿子上寫，佩格，白樺，一個人。她今年該領的是兩袋，她一袋都還沒有來拿。我問過她三次，她說先給後面的。」\n\n【問到一半，自己換邊的】\n\n有一位先生說，他親眼看見她收錢。我問他看見幾個銅板，他說，沒有看到銅板，是看見她伸手。我問伸手做什麼，他想了想，說，好像是把袋子抹平。\n\n有一位太太說，大家都知道她在做生意。我問大家是誰，她說是隔壁。我去問隔壁，隔壁說是聽她說的。\n\n【想到的】\n\n要賣貴一點。\n替全鎮領糧。\n她就是愛縫。\n她家以前一定很有錢，袋子多到放不完。\n替三百個人背糧，收工錢。（這一條是我說的。沒有人看見過。）",
+      "questions": [
+        {
+          "id": "q6-empty-sacks-p01-1",
+          "level": "infer",
+          "prompt": "佩格自己也缺，卻還是先給了別人的，是哪兩樣東西？",
+          "choices": [
+            "雞蛋和袋子",
+            "工錢和石頭",
+            "針和麥子",
+            "白線和藍線"
+          ],
+          "answer": 2,
+          "explanation": "要合看兩個人說的話。針只有兩根，她借出去一根；該領的兩袋麥子，她說先給後面的，一袋也沒有拿。帶了三百個袋子來的人，自己連一袋麥子都沒有。"
+        },
+        {
+          "id": "q6-empty-sacks-p01-2",
+          "level": "infer",
+          "prompt": "「替三百個人背糧，收工錢」這個說法，被哪一件事打掉得最清楚？",
+          "choices": [
+            "佩格給小女孩一個袋子裝石頭，說破了可以補",
+            "奧娜問她背一袋多少錢，她聽不懂為什麼要錢",
+            "白樺五十二戶人家，都自己帶了袋子來簽名",
+            "喬安問過她三次，她都說先給後面的人"
+          ],
+          "answer": 1,
+          "explanation": "她真的背了一袋，卻沒想過要收錢，還以為是自己要付。五十二戶的事打掉的是「替全鎮領糧」，跟工錢沒有直接關係。"
+        },
+        {
+          "id": "q6-empty-sacks-p01-3",
+          "level": "evaluate",
+          "prompt": "你把自己說的那一條也寫進「想到的」，還註明沒有人看見過。這樣做最大的用處是什麼？",
+          "choices": [
+            "讓大家知道是你最先想到的",
+            "讓大家以後都不敢再猜佩格的事",
+            "讓佩格知道誰在背後說她",
+            "讓別人看得出來，這一條還沒有證據"
+          ],
+          "answer": 3,
+          "explanation": "那句話傳得很快，是因為聽起來合理。把它放在「想到的」那一邊，後面的人就知道它只是一個猜測，不會再當成有人親眼看見的事。"
+        }
+      ],
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "傍晚喝湯的時候，人最多。你拿著紙站到凳子上，腿有一點抖。你說，中午那個收工錢的說法，是你自己想出來的，你沒有看見過。棚子裡很多人轉頭看你，管糧車的大哥抱著手，說，那你說說看，到底是哪裡不對？",
+      "en": "That evening, when the shed is full, you climb onto a stool. Your legs are shaking a little. \"That story about the money was mine,\" you say. \"I made it up, and nobody ever saw it.\" The cart man folds his arms. \"Then tell me,\" he says, \"what is wrong with it?\"",
+      "next": "x03"
+    },
+    "x03": {
+      "type": "testify",
+      "speaker": "cart-boss",
+      "prompt": "管糧車的大哥把大家說的，一句一句再說一遍。哪幾句站不住？拿出你記的話。",
+      "claims": [
+        {
+          "text": "她帶來的袋子一共三百個，本來都放在她家的閣樓上。"
+        },
+        {
+          "text": "她是等大家最缺的時候，好賣得貴一點。",
+          "evidence": "driver",
+          "reply": "……藍線的一個也沒賣過。早上那三個蛋，她也沒有收。"
+        },
+        {
+          "text": "不然，她就是替白樺全鎮來領糧的。",
+          "evidence": "towns",
+          "reply": "五十二戶自己簽名，這是我自己說的嘛。我怎麼沒有想到。"
+        },
+        {
+          "text": "那一定是替人家背糧，背一袋收一點工錢。",
+          "evidence": "ona",
+          "reply": "她還去翻自己的口袋？……唉，這個人。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "driver",
+          "title": "趕車的大叔看見的",
+          "quote": "閣樓那三百個，邊邊是藍線，一個也沒有賣過。"
+        },
+        {
+          "id": "towns",
+          "title": "管糧車的大哥看見的",
+          "quote": "五十二戶，每一戶自己帶袋子，自己簽名。"
+        },
+        {
+          "id": "ona",
+          "title": "奧娜看見的",
+          "quote": "她以為我要跟她收錢，還去翻口袋。"
+        },
+        {
+          "id": "girl",
+          "title": "小女孩看見的",
+          "quote": "我說石頭會把袋子磨破。她說沒關係，破了可以補。"
+        }
+      ],
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "管糧車的大哥把墊在屁股底下的袋子抽出來，拍了三下，摺好，摺得比原來還要整齊。有人問，那到底是為了什麼？你說不知道。這一次你把這三個字說完，就從凳子上下來了，沒有再替佩格加上任何一句。",
+      "en": "The man pulls the sack out from under him, brushes it three times, and folds it neatly. \"So why does she keep them?\" someone asks. \"I don't know,\" you say, and you get down from the stool. You do not add one more word.",
+      "listen": "folds",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "佩格就站在棚子外面，端著空碗，不知道聽了多久。你走過去，這次把話說出來了：是我說的，對不起。她愣了一下，反過來安慰你，說你想得很好呀，要是真的有三百個人要背，她可以背，不用錢。煮湯的太太把她的碗拿過去，裝到滿出來。",
+      "en": "Peg is standing outside with an empty bowl. \"It was me who said it. I'm sorry,\" you tell her, and this time the words come out. \"But it was a good idea!\" she says. \"If three hundred people needed me, I would carry it for nothing.\" The soup lady fills her bowl to the top.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "十月五日，太陽很大，是難得的好天氣。借到袋子的人把返潮的麥子倒出來晒，廣場上鋪滿了一格一格的麥子，中間留下窄窄的路。小孩子拿著木耙，走過來翻一遍，走過去翻一遍。小龍負責趕麻雀，牠趕得很認真，麻雀都站在牠的背上看。",
+      "en": "October fifth is a beautiful sunny day. People pour out their damp grain to dry, and the whole square is covered with golden squares. Children turn it over with wooden tools. The dragon's job is to keep the birds away, and the birds are sitting on his back.",
+      "listen": "damp",
+      "next": "c01a"
+    },
+    "c01a": {
+      "type": "narration",
+      "text": "三百個藍線袋子到處都是。有人拿來裝麥子，有人在兩個袋子中間穿一根竹竿，一前一後抬。希爾薇走來走去，請大家不要疊過肩膀高，也不准小孩把頭伸進袋子裡玩，那樣會吸不到氣。話才說完，她就看見一個站著的袋子，底下有四隻腳，後面有一條尾巴。她馬上把袋子拉起來，裡面是小龍的頭。",
+      "en": "The blue-thread sacks are everywhere. Sylvie walks around to keep everyone safe. \"Never put your head inside a sack!\" she tells the children. \"You won't be able to breathe.\" Then she sees a sack with four legs and a tail, and she quickly pulls it off the dragon's head.",
+      "next": "c01b"
+    },
+    "c01b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我是在幫她檢查有沒有破洞！從裡面看，比較清楚。……好啦，裡面真的有一點悶。沒有破，都是太陽的味道。",
+      "en": "I was only looking for holes! You can see them better from the inside. All right, it is hard to breathe in there. But there are no holes, and it smells like sunshine.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "奧娜坐在牆邊補最後幾個破袋，手上的針忽然停住了。她把一個舊袋子翻到裡面，拿近一點看，又拿遠一點看，然後喊你過去。她種田也縫衣服，縫了大半輩子。她說，這不是佩格縫的。",
+      "en": "Ona is mending the last few sacks by the wall. Suddenly her needle stops. She turns an old sack inside out and looks at it very closely, and then she calls you over. \"Peg did not make this one,\" she says.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "ona",
+      "text": "你看線。每個人縫東西，手都不一樣，跟寫字一樣。這個人的針腳往左邊倒，是左撇子。",
+      "en": "Look at the thread. Everyone sews in a different way, just as everyone writes in a different way. These lean to the left, so this person was left-handed.",
+      "listen": "thread",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "你們把當天收得到的舊袋子都找來，排在牆邊，照顏色排，愈舊的愈淺。最舊的那三十幾個，布已經洗得很軟，軟得像手帕。奧娜一個一個翻開，看裡面的線，你在旁邊寫。看到第十個，她不說話了，只用手指給你看。",
+      "en": "You collect all the old sacks you can find and put them in a row, from the darkest to the lightest. The oldest ones have been washed so often that they feel as soft as handkerchiefs. Ona turns them inside out, one by one, and you write.",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "三十四個最舊的袋子",
+      "text": "（奧娜看，我寫。號碼是我們自己編的。邊邊那一圈藍線是佩格後來加上去的，不算，我們看裡面原來的線。）\n\n第一個到第六個：針腳往左邊倒，很密，打結打兩次。左撇子。\n第七個到第九個：針腳很大，歪歪的，有一針縫到外面去又回來。奧娜說，這是小孩縫的，大概六、七歲，縫得很用力。\n第十個：前面一半是那個小孩縫的，後面一半是大人接著縫的。大人沒有把小孩的拆掉。\n第十一個到第十九個：一針長，一針短，一針長，一針短。奧娜說，沒有看過這種縫法，不過很牢，她要學。\n第二十個：這個人不會縫，用綁的。綁了四十幾個結。\n第二十一個到第三十三個：又有四種不同的手，其中一個喜歡在最後面多縫一個小叉叉。\n第三十四個：裡面也是藍線，針腳很整齊，每一針都一樣長。這是佩格的。\n\n算起來，至少有九個人。（第十個袋子，後面接著縫的那個大人，說不定是前面哪一位，先不算。）\n\n【後來的袋子】\n第三十四個以後，每一個都跟第三十四個一樣。補過的地方也是佩格補的，補得很小心，都從裡面補，外面看不出來。左撇子的那幾個，有一個底破了，她補好以後，把左邊倒的針腳留著。\n奧娜說，要是她自己補，一定會拆掉重縫，比較快，也比較好看。這樣補，要照著別人的手，倒著下針，很慢。\n\n【我們去問佩格】\n問：這些是誰縫的？\n答：是我呀。……不是嗎？\n（她把第七個拿在手上看了很久，用手指去摸那一針縫到外面去的地方。）\n答：縫得真好。這個孩子縫得真好。",
+      "glossary": [
+        {
+          "word": "針腳",
+          "meaning": "縫東西的時候，線留下來的一段一段痕跡"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q6-empty-sacks-p02-1",
+          "level": "infer",
+          "prompt": "有人說，前六個左撇子的袋子也是佩格縫的。這張紙上，哪兩個地方放在一起，最能說明不是她？",
+          "choices": [
+            "第三十四個才是她的手，她補左撇子的袋子要倒著下針",
+            "第七個有一針縫到外面，第二十個是用綁的",
+            "邊邊都有一圈藍線，補過的地方也都看不出來",
+            "她把第七個拿在手上看，又說這個孩子縫得真好"
+          ],
+          "answer": 0,
+          "explanation": "第三十四個的針腳整齊，一樣長，那是佩格的手。她補左撇子的袋子，「要照著別人的手，倒著下針，很慢」，可見往左邊倒的針腳不是她自己的習慣。"
+        },
+        {
+          "id": "q6-empty-sacks-p02-2",
+          "level": "infer",
+          "prompt": "從這張紙，最能確定哪一件事？",
+          "choices": [
+            "佩格是跟奧娜學的，所以兩個人都會看針腳",
+            "最早的那些袋子，是好幾個不同的人縫的",
+            "縫第七個袋子的小孩，長大變成了左撇子",
+            "最舊的那些袋子，是佩格從市集買回來的"
+          ],
+          "answer": 1,
+          "explanation": "三十四個袋子裡，至少有九種不同的手，連小孩和不會縫的人都有。他們是誰、是不是一起縫的，紙上找不到，所以不能多說。"
+        },
+        {
+          "id": "q6-empty-sacks-p02-3",
+          "level": "interpret",
+          "prompt": "佩格補左撇子的袋子，把往左倒的針腳留著。這跟紙上哪一件事最像？",
+          "choices": [
+            "大人接著縫，沒有把小孩縫的拆掉",
+            "不會縫的人，用了四十幾個結",
+            "有人喜歡在後面加一個小叉叉",
+            "奧娜想學一針長、一針短的縫法"
+          ],
+          "answer": 0,
+          "explanation": "兩個人都是接在別人後面做，也都把前面那個人留下的樣子保存著，沒有改成自己的。"
+        }
+      ],
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "佩格把第七個袋子放在膝蓋上，用手掌蓋著。旁邊的麥子晒得發燙，有一陣風吹過來，掛在牆邊的空袋子一起鼓起來，又一起扁下去。她抬頭看了一下。她說，她每年洗袋子的時候，都覺得自己這個人很怪，從來不敢問。",
+      "en": "Peg puts sack number seven on her knees and covers it with her hand. A wind comes by, and all the empty sacks on the wall fill up with air and then go flat. \"Every year, when I wash them, I feel like such a strange person,\" she says.",
+      "listen": "strange",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "peg",
+      "text": "你們帳房裡，什麼都有記。以前有沒有別人，也帶過這麼多空袋子？……有的話，我就不會覺得，只有我一個這樣。",
+      "en": "You write everything down in that tower. Did anyone else ever come with so many empty sacks? If someone did, then I wouldn't feel like the only one.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "這是你第一次聽見她替自己要一樣東西。你馬上說好，說得太大聲，牆上的麻雀飛走了一半。",
+      "en": "It is the first time you have ever heard her ask for something for herself. \"Yes!\" you say, much too loudly, and half of the birds fly away.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "帳房的舊架子一直頂到天花板。喬安拿一條布綁住頭髮，踩上梯子，你在底下扶著，一本一本接。帳本記的是裝了多少，空袋子沒有裝，帳本上不會有。她想了一下，說那要找門簿，進塔的人，帶了什麼，等了多久，都寫在門簿上。",
+      "en": "The old shelves in the account room go all the way up to the ceiling. Joanna climbs the ladder, and you hold it. \"Account books only show full sacks,\" she says. \"We need the door books. They show who came, and what they brought.\"",
+      "listen": "shelves",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "門簿一年一本，灰塵很厚。小龍打了三個噴嚏，喬安請牠去門口坐。你們從四百二十八年往回翻。有人帶過二十個，有人帶過三十五個，最多的一次是六十個，後來才發現，是同一批袋子數了兩次。翻到窗戶外面的影子都斜了，喬安抽出四百一十三年的那一本。",
+      "en": "There is one book for every year, and they are full of dust. The dragon sneezes three times, so Joanna asks him to sit by the door. Somebody once brought thirty-five sacks, and somebody brought sixty. Late in the afternoon, she takes down the book for the year 413.",
+      "next": "d02a"
+    },
+    "d02a": {
+      "type": "narration",
+      "text": "你在底下聽喬安一年一年念，才知道門簿比帳本好看多了。四百二十五年，有人帶一隻鵝來，說是要當鎮上的代表。四百一十九年，有一位先生來問塔頂可不可以晒蘿蔔乾，喬安寫：「不可以。」隔天又寫：「又來問。不可以。」這件事一共寫了七天。",
+      "en": "You learn that door books are much more fun than account books. One year, a man brought a goose to speak for his town. Another year, someone asked if he could dry his radishes on the roof. \"No,\" wrote Joanna. The next day she wrote, \"He asked again. No.\"",
+      "next": "d02b"
+    },
+    "d02b": {
+      "type": "line",
+      "speaker": "joanna",
+      "text": "第八天我讓他晒了。……大人到現在都不知道，屋頂上為什麼會有一根蘿蔔。",
+      "en": "On the eighth day, I said yes. To this day, Lord Glenn does not know why there was a radish on his roof.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "她翻開第一張，手指放在上面，往下走了幾行。然後她把簿子拿到窗戶旁邊，有光的地方，又從頭看一次。你問她是不是找到了。她沒有回答，看了第三次，才把簿子轉過來給你。",
+      "en": "She opens it and moves her finger down the first page. Then she takes the book to the window, where there is more light, and she starts again. \"Did you find something?\" you ask. She reads it a third time before she turns the book around.",
+      "next": "p03"
+    },
+    "p03": {
+      "type": "passage",
+      "title": "四百一十三年的門簿，第一張",
+      "text": "（喬安的字，比現在的字圓一點。第一格寫日子，第二格寫誰來，第三格寫地名，第四格寫裝了多少。）\n\n一月二日。雪。有一個人推來三百個空袋。地名那一格，空著。還沒有裝。\n　　同一天，石磨鎮來，裝四十袋。\n一月三日。雪。推空袋的人還在等。\n　　松尾鎮來，裝二十袋。說路不好走，裝好就回去了。落下手套一隻，左手，灰色，掛在門後。\n一月四日。雪大。推空袋的人還在等。\n　　沒有車來。\n一月五日。雪大。推空袋的人還在等。\n　　銅鍋鎮來，裝三十五袋。借走繩子兩條。\n一月六日。雪。推空袋的人還在等。\n　　銅鍋鎮來還繩子，還了一條。\n一月七日。陰。推空袋的人還在等。\n　　楊樹鎮來，裝三十袋。車輪壞了，在量糧棚修到天黑。\n一月八日。雪。推空袋的人還在等。\n　　來問今年春天麥種幾時發的，一個。告訴他三月。\n一月九日。風大。推空袋的人還在等。\n　　沒有開門。風把木牌吹走，追到大路才追回來。\n一月十日。雪停了。推空袋的人把空袋推回去了。三百個。\n\n（這一行的最後面，有一滴墨，圓圓的，好像筆停在那裡很久。後面沒有寫字。）\n\n　　同一天，松尾鎮又來，裝二十五袋。手套領回去了。\n\n【這一張合計】（每寫滿一張，最下面要算一次。）\n來裝糧的：石磨鎮、松尾鎮兩次、銅鍋鎮、楊樹鎮，一共五趟。\n裝出去的麥子：四十、二十、三十五、三十、二十五，一共一百五十袋。\n推進來的空袋：三百個。推出去的空袋：三百個。\n沒有還的：繩子一條。\n地名沒有寫的：一格。",
+      "questions": [
+        {
+          "id": "q6-empty-sacks-p03-1",
+          "level": "infer",
+          "prompt": "有人說，那幾天雪太大，誰也裝不到糧，所以推空袋的人才一直等。哪兩筆記錄可以推翻這句話？",
+          "choices": [
+            "一月四日沒有車來，九日沒有開門",
+            "一月三日和五日都下雪，松尾鎮和銅鍋鎮照樣裝到了",
+            "一月六日還了一條繩子，十日領回一隻手套",
+            "一月二日推來三百個，十日推回去也是三百個"
+          ],
+          "answer": 1,
+          "explanation": "一月三日寫「雪」，松尾鎮裝走二十袋；五日寫「雪大」，銅鍋鎮裝走三十五袋。下雪的日子，別人也裝到了，所以不能說是雪的關係。"
+        },
+        {
+          "id": "q6-empty-sacks-p03-2",
+          "level": "infer",
+          "prompt": "只看這一張門簿，關於推空袋的人，可以確定的是哪一件事？",
+          "choices": [
+            "塔裡的麥子那幾天已經發完了，沒有人裝得到",
+            "是來得太晚，所以每天都排在別人的後面",
+            "等的那幾天，別的鎮陸續裝到了，這一車沒有",
+            "等不下去，是因為雪下得太大"
+          ],
+          "answer": 2,
+          "explanation": "五趟車都裝到了，一共裝走一百五十袋，推空袋的人每天都「還在等」，三百個進來，三百個出去。為什麼沒有裝到，簿子上沒有寫，雪停了才走，也不能說是因為雪大。"
+        },
+        {
+          "id": "q6-empty-sacks-p03-3",
+          "level": "interpret",
+          "prompt": "一月十日那一行的最後面，留著一滴墨。最可能是發生了什麼事？",
+          "choices": [
+            "寫的人想再寫一句，停了很久，沒有寫出來",
+            "寫的人那天忙著裝松尾鎮的車，把墨水瓶打翻了",
+            "推空袋的人想在簿子上簽名，後來又不簽了",
+            "那一天的麥子還沒有算清楚，先空著等人來算"
+          ],
+          "answer": 0,
+          "explanation": "旁邊寫著「好像筆停在那裡很久」。寫的人看著那三百個空袋推走，心裡有話，最後沒有寫下來。打翻墨水的話，不會只有圓圓的一滴。"
+        }
+      ],
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "joanna",
+      "text": "這是我的字。……我一點都不記得。我寫了七次「還在等」，銅鍋鎮少還一條繩子，我倒是記得。",
+      "en": "This is my own writing, but I don't remember it. I wrote \"still waiting\" seven times! I only remember that one town never gave back our rope.",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "你看著地名那一格。那裡空著，連一個點也沒有。別的鎮，不管來裝多少，不管忙不忙，喬安都寫得清清楚楚，只有這一格沒有寫。那個人是誰，從哪裡來，後來去了哪裡，簿子上一個字也沒有。你覺得很奇怪，想了很久，想到最後，還是只有奇怪。",
+      "en": "You look at the box for the name of the town, and there is nothing in it, not even a dot. Joanna never forgets to write a town's name. Who was that person? Where did they go? The book does not say. It is strange, and that is all you know.",
+      "next": "d05a"
+    },
+    "d05a": {
+      "type": "narration",
+      "text": "「我問過嗎？」喬安說。她不是在問你。她把前面幾年的門簿也抽出來，翻了好幾本，每一本的地名都是滿的。有一次有人喝醉了，把地名說成自己家的狗，她也照樣寫，旁邊再補上對的。她把簿子一本一本放回去，放得很慢，只留下手上這一本。",
+      "en": "\"Did I ask?\" says Joanna, but she is not asking you. She looks at the books from other years, and every box is full. Slowly, she puts them all back on the shelf, and she keeps only this one in her hand.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "喬安把手帕拿出來，沒有擦眼睛，先擦了擦那張紙上的灰。她說，佩格問有沒有別人，現在有了，這一張應該拿去給她看。可是照規矩，簿子上寫著有人等了九天沒有裝到，這種事，要先交給司庫。兩件事都對，天快黑了，只來得及先走一邊。",
+      "en": "Joanna cleans the dust off the page. Peg asked if there was ever anyone else, and now there is, so she should see this. But there is also a rule. If someone waited and got nothing, the treasurer must be told. It is getting dark, and there is only time for one of them.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "choice",
+      "prompt": "她把簿子抱在胸前，等你說。",
+      "options": [
+        {
+          "text": "「先念給佩格聽。是她問的，她在等。」",
+          "next": "d08a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-sacks-peg"
+            }
+          ]
+        },
+        {
+          "text": "「先交給葛蘭大人。等了九天，總要有人知道。」",
+          "next": "d08b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-sacks-glenn"
+            }
+          ]
+        }
+      ]
+    },
+    "d08a": {
+      "type": "narration",
+      "text": "佩格坐在摺好的袋子旁邊，聽你一行一行念。每一天都有「還在等」，念到第三次，她把手上的針放下來。念到銅鍋鎮來還繩子，她說，那有沒有問一聲呢？念到一月十日，她等了一下，等你念下一行。你說沒有了。她的眉頭整個皺起來。",
+      "en": "Peg sits by her sacks and listens to every line. Every day it says \"still waiting.\" The third time, she puts down her needle. Then you come to January tenth, and she waits for you to go on. \"That's the end,\" you say.",
+      "listen": "listens",
+      "next": "d09a"
+    },
+    "d09a": {
+      "type": "line",
+      "speaker": "peg",
+      "text": "就這樣推回去了？那個人好可憐喔。……後來呢？後來有沒有人裝給他？",
+      "en": "They just went home like that? Oh, that poor person. And later? Did anyone ever fill those sacks?",
+      "listen": "poor",
+      "next": "d10a"
+    },
+    "d10a": {
+      "type": "narration",
+      "text": "你說不知道，簿子上沒有寫。她把手放在袋子上，坐了好一會兒，連有人過來跟她借針，她都沒有聽見。後來她站起來，去找喬安。她先說了三次對不起，才說，她想要一樣東西，如果沒有就算了。她要一把椅子。",
+      "en": "You don't know, because the book does not say. Peg sits there for a while. Someone asks her for a needle, and she does not even hear it. Then she stands up and goes to Joanna. She says sorry three times before she asks for one thing. She wants a chair.",
+      "next": "d11a"
+    },
+    "d11a": {
+      "type": "line",
+      "speaker": "peg",
+      "text": "放在門口。給等很久的人坐。……叫人家進來坐，人家會說後面還有人。放在門口，就不用離開隊伍了。",
+      "en": "Put it by the door, for people who have waited a long time. If you ask them to come in, they'll say other people are waiting. But if it's by the door, they won't have to leave the line.",
+      "next": "d12a"
+    },
+    "d12a": {
+      "type": "narration",
+      "text": "喬安把自己坐的那一把搬了出來，坐墊都坐扁了。達克把椅腳鋸平，寇爾在椅背上寫了幾個字：「等很久的人坐。」大家請佩格先坐坐看，她說不用不用，她沒有等很久。喬安趁這個時候，把她一直沒有來領的兩袋冬糧也搬出來，一邊一袋，靠在椅子旁邊。",
+      "en": "Joanna brings out her own chair. Dirk makes the legs even, and Cole writes on the back, \"For people who have waited a long time.\" They ask Peg to try it. \"Oh no, I haven't waited long,\" she says. Then Joanna brings out Peg's own two sacks of winter grain.",
+      "next": "d13a"
+    },
+    "d13a": {
+      "type": "narration",
+      "text": "天黑以後，葛蘭也看了那一張門簿。你念給他聽的時候，他一直沒有出聲，念完了，他請你把簿子留下。後來你去提水，看見他站在那把椅子旁邊，手放在椅背上，像在等誰來坐。他站了很久，自己沒有坐下去。",
+      "en": "After dark, Glenn hears about the page, too. He says nothing, and he asks you to leave the book with him. Later, you see him standing by the chair with one hand on its back. He stays there for a long time, but he does not sit down.",
+      "next": "e01"
+    },
+    "d08b": {
+      "type": "narration",
+      "text": "葛蘭在塔底，腳邊放著他自己的冬糧，跟大家一樣，一個人兩袋。他把門簿放在大秤上，用手指一行一行地讀，讀得很慢。讀到一月十日，他翻到下一頁，又翻回來，找後面還有沒有寫別的。他問喬安，那個人把空袋推回去的時候，他在哪裡。",
+      "en": "Glenn is at the bottom of the tower with his own winter grain, two sacks, the same as everyone else. He reads the page slowly, line by line. After January tenth, he turns the page to look for more. \"Where was I when that person left?\" he asks.",
+      "next": "d09b"
+    },
+    "d09b": {
+      "type": "line",
+      "speaker": "joanna",
+      "text": "我不記得了，大人。我連那個人都不記得。",
+      "en": "I don't remember, my lord. I don't even remember the person.",
+      "next": "d10b"
+    },
+    "d10b": {
+      "type": "narration",
+      "text": "他站了很久。你以為他要去查帳本，他卻請達克幫忙，把自己的兩袋麥子搬到塔外面。佩格坐在那裡摺袋子。他在她旁邊蹲下來，解開袋口，拿木瓢一瓢一瓢往一個空袋裡舀，舀得很滿，每一瓢都沒有刮平。佩格問，大人，這是要給誰的？",
+      "en": "He stands there for a long time. Then he asks Dirk to help him carry his own two sacks outside, to where Peg is sitting. He opens them and fills an empty sack, one full ladle after another. \"Who is it for, my lord?\" she asks.",
+      "listen": "ladle",
+      "next": "d11b"
+    },
+    "d11b": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "給妳。妳的兩袋，到今天都沒有來拿。……後面的人都有了。我一個一個問過。",
+      "en": "It's for you. You never came for your own two sacks. Everybody behind you has theirs. I asked them, one by one.",
+      "next": "d12b"
+    },
+    "d12b": {
+      "type": "narration",
+      "text": "佩格張著嘴，找不到人可以讓。他繼續舀，舀過了一袋該有的線，還在舀，麥子從袋口滿出來。喬安看著他自己那兩袋愈來愈扁，才說：「好了，大人。」他停下來，自己打結。他當了二十年司庫，袋子都是別人綁的，那個結醜得連小龍都看不下去。",
+      "en": "Peg opens her mouth, but there is nobody left to go first. He keeps on filling the sack until the grain runs over the top. \"That's enough, my lord,\" Joanna says at last. He ties it himself, and it is the ugliest knot that anyone has ever seen.",
+      "next": "d13b"
+    },
+    "d13b": {
+      "type": "narration",
+      "text": "「那大人您自己吃什麼？」佩格急了。葛蘭想了想，說她名字底下的兩袋還在左邊那一堆，他等一下去領，一袋給她，一袋歸他，兩個人就都是兩袋。喬安拿出筆，把這件事記下來，記到一半，她在前面加了日期，加了佩格的名字，再寫上「白樺」，寫得特別大。",
+      "en": "\"But what will you eat, my lord?\" asks Peg. \"Your two sacks are still inside,\" he says. \"I'll bring you one of them, and I'll keep the other.\" Joanna writes it all down, with the date, and Peg's name, and the name of her town in extra large letters.",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "十月六日，你起得很早，外牆下已經有人了。昨天晚上寇爾貼了一張紙，借的袋子今天早上還，八十圈的人就拿著袋子排成一排，隊伍尾巴照樣歪到牆邊。佩格站在最前面，兩隻手接，接一個就說一次謝謝，明明是她借給人家的。",
+      "en": "On October sixth, you get up early, but there are already people by the wall. All eighty rings have come to give back the sacks. Peg takes them with both hands, and she says thank you for each one, though she was the one who lent them.",
+      "listen": "lent",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "narration",
+      "text": "袋子都倒空了，拍過了，摺得有好有壞。松尾鎮那一疊摺成三角形，小龍說像飯糰。接到第十幾個，佩格的手停了一下，她捏捏袋子的底，把袋口打開來看，又去捏下一個。她的臉色變了，轉過頭來找你，聲音很小。",
+      "en": "The sacks are empty and clean, and some are folded better than others. After ten or more, Peg's hands stop. She feels the bottom of one, and then she opens it and looks inside. She checks the next one, too. Then she turns to you.",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "line",
+      "speaker": "peg",
+      "text": "怎麼辦，他們沒有倒乾淨。底下還有麥子。",
+      "en": "Oh dear, they are not quite empty. There is still some grain at the bottom.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "每個底下都有一把",
+      "text": "「還有一點，你忘記倒了。」佩格把袋子還給前面那個人。\n\n那個人是達克。他看看天空，說，喔，是嗎？那個縫太深了，倒不出來。\n\n她把袋子翻過來，一抖就抖出來了，滿滿一把。達克說，那是佩格力氣大。\n\n下一個是抱鍋子的太太，她的袋子底下也有一把。她說她年紀大，眼睛不好，沒看見。再下一個是巴特，他乾脆說是老鼠放的。佩格說老鼠怎麼會放麥子進去，老鼠都是拿走的。巴特想了一下，說，這隻老鼠比較有良心。\n\n後面的人都在笑，笑得很小聲，用手遮著嘴。你忽然發現，他們互相看來看去，一個比一個驚訝。插著針的那個人小聲問隔壁：「你也有放？」隔壁說：「我以為只有我們這一圈。」\n\n沒有人講好，你後來去問過，真的沒有。第三圈的人說，他們是昨天晚上收袋子的時候，看它空空的，拿回去不好意思。第五十圈的人說，有個孩子先放了，大人看到，就跟著放。第十七圈的人說，他們想了很久，不知道說謝謝要怎麼說才夠，後來想到，她出門帶了三百個袋子，裡面一直什麼也沒有。\n\n排隊的小女孩還的袋子裝過石頭。底下也有一把，裡面混著一顆很圓很白的小石子。她說那一顆是她最好的，不是弄錯的。\n\n佩格不再往外倒了。\n\n她站在那裡，手伸到袋子裡，摸到了，就把手放在上面，停一下，再接下一個。她沒有說先給後面的人，因為後面的人，每一個都是來還袋子的。太陽從牆頭照過來，她的眼睛瞇著，鼻子紅紅的。\n\n有一位很老的爺爺排在最後面。他把袋子交給她，說：「妹妹，妳看，妳的袋子有裝過東西了。」\n\n「嗯。」佩格說。\n\n過了一下，她又說了一次：「嗯。」\n\n那天早上，她一句「對不起」也沒有說。喬安說她有在數，從第一個數到第三百個，一次都沒有。",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "narration",
+      "text": "三百個袋子，三百把麥子，倒在一塊大布上，堆成一座小山。小龍繞著它走了一圈，說這麼多，佩格發財了，一定裝得滿十袋。湯瑪拿了一把放進木瓢裡，再放一把，放了四把，瓢才平了。他看看你，手指已經在膝蓋上動，可是他忍住了，讓你來算。",
+      "en": "Three hundred handfuls of grain make a little hill on a big cloth. \"Peg is rich!\" says the dragon. \"That must be ten sacks!\" Thomas puts one handful into a ladle, and then another. It takes four to fill it. He looks at you and waits.",
+      "listen": "handfuls",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "choice",
+      "prompt": "一把是四分之一瓢，一袋要九十瓢才會滿。三百把，裝得滿一袋嗎？",
+      "options": [
+        {
+          "text": "裝得滿，還會剩下很多",
+          "next": "e06x"
+        },
+        {
+          "text": "不多也不少，就是一袋",
+          "next": "e06x"
+        },
+        {
+          "text": "裝不滿，還差一點",
+          "next": "e06"
+        }
+      ]
+    },
+    "e06x": {
+      "type": "narration",
+      "text": "你把手放進麥子裡，才想到要先算一把有多大。四把才一瓢，九十瓢要三百六十把。湯瑪點點頭，請小龍把麥子扒進袋子裡看。扒到最後一粒，袋口還是垂下來一截。小龍不相信，把袋子提起來，往裡面看了又看。",
+      "en": "You think again, and this time you start with one handful. Four handfuls make one ladle, so ninety ladles need three hundred sixty handfuls. The dragon pushes all the grain into one sack, but the top still hangs down. He cannot believe it.",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "narration",
+      "text": "九十瓢，一瓢四把，要三百六十把。這裡有三百把，合起來是七十五瓢，還差六十把。你把它們裝進一個藍線的袋子裡，袋口垂下來一截，夠打一個結。那麼大一座小山，三百個袋子，一個一把，才做得出一袋不滿的麥子。",
+      "en": "You need three hundred sixty handfuls for a full sack, and you have three hundred. That is seventy-five ladles, so sixty handfuls are missing. Three hundred handfuls look like a hill, but they do not even fill one sack.",
+      "next": "e07"
+    },
+    "e07": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "差六十把！我們去跟他們說，叫他們再放一次！",
+      "en": "We need sixty more! Let's go and tell them to do it again!",
+      "next": "e08"
+    },
+    "e08": {
+      "type": "line",
+      "speaker": "peg",
+      "text": "不要，不要。這樣就好了。……我那個袋子，本來裡面都沒有東西的。",
+      "en": "No, no, please don't. This is just fine. There was never anything in my sacks before.",
+      "next": "e09"
+    },
+    "e09": {
+      "type": "narration",
+      "text": "葛蘭走過來，問她，右邊那一堆還少九袋，這一袋要不要放進去。他問的時候，手放在袖子裡。佩格想了一下。你以為她會說好，因為她從來沒有對誰說過不好。她搖搖頭，說這是人家給她的。葛蘭點點頭，牆上的數目，他一個字也沒有改。",
+      "en": "Glenn walks over. Nine sacks are still missing from the pile on the right. Would she like to put this one there? You think she will say yes, because she always does. But she shakes her head. \"They gave it to me,\" she says. Glenn nods, and the number on the wall stays the same.",
+      "next": "e09a"
+    },
+    "e09a": {
+      "type": "narration",
+      "text": "湯瑪在後面說，不滿一袋，本來就不能算一袋。說完他好像覺得這句話太硬了，又咳了一聲，說他不是那個意思，他的意思是，不滿一袋的東西，也沒有哪一條規矩說要放進哪裡去，所以愛放哪裡，就放哪裡。他說了這麼多，自己都累了。",
+      "en": "\"Less than one sack does not count as a sack,\" says Thomas. Then he thinks that sounds too hard, and he coughs. What he means, he says, is that there is no rule about where to put it, so she can put it anywhere she likes.",
+      "next": "e10"
+    },
+    "e10": {
+      "type": "narration",
+      "text": "她把袋子抱在懷裡，走了幾步，又走回來，解開結，用碗舀出滿滿一碗。她去找奧娜，問她，這些麥子還可以種嗎？奧娜抓了幾粒放在手心，看顏色，用指甲壓一壓，再咬開一粒。她說，要種就趁現在，再晚地就硬了。",
+      "en": "She walks away with the sack in her arms, and then she comes back and fills one bowl from it. \"Can you still plant this?\" she asks Ona. Ona looks at the grains and bites one of them. \"Now is just the right time,\" she says. \"Later, the ground will be too hard.\"",
+      "listen": "plant",
+      "next": "e11"
+    },
+    "e11": {
+      "type": "narration",
+      "text": "外牆朝南的牆角，晒得到一整天的太陽，土也軟。大人拿鋤頭把地翻鬆，你們幾個孩子跟在後面，把石頭撿出來。奧娜教大家用手指在地上畫一條一條的淺溝，麥子放進去，蓋上薄薄的土，再用腳掌輕輕踩過。小女孩的那顆白石子，放在最旁邊當記號。",
+      "en": "In the south corner of the wall, the sun shines all day. The grown-ups dig, and the children pick out the stones. Ona shows everyone how to make long lines in the earth with their fingers. The little girl's white stone marks the corner.",
+      "next": "e12"
+    },
+    "e12": {
+      "type": "line",
+      "speaker": "ona",
+      "text": "過幾天就會冒出來。下雪也不要怕，它們在雪底下不會死。春天一到，長得比你還快。",
+      "en": "They will come up soon. Don't worry when it snows, because they can live under it. In spring, they'll grow faster than you do.",
+      "next": "e13"
+    },
+    "e13": {
+      "type": "narration",
+      "text": "佩格蹲在最後一條溝旁邊，手裡還有一小把。前面的人都放完了，奧娜問她，要不要給後面的人放。佩格回頭看，後面有十幾個孩子伸長了脖子。她看著手裡的麥子，再看著那條空空的溝。",
+      "en": "Peg is sitting by the last line with a few grains in her hand. \"Do you want to give those to the people behind you?\" asks Ona. Peg looks back, and there are more than ten children behind her. Then she looks at the empty line in the earth.",
+      "next": "e14"
+    },
+    "e14": {
+      "type": "line",
+      "speaker": "peg",
+      "text": "……這一把，我想自己種。",
+      "en": "This time... I would like to plant them myself.",
+      "next": "e15"
+    },
+    "e15": {
+      "type": "narration",
+      "text": "孩子們說好。她一粒一粒放，放得很密，奧娜說太擠了，她也沒有改。蓋土的時候，她用手掌抹平，跟平常抹袋子一樣，從中間往旁邊抹。抹好以後，她在那裡蹲了一會兒，手一直放在土上。",
+      "en": "\"All right!\" say the children. She puts them down one by one, very close together. \"Too close,\" says Ona, but Peg leaves them like that. Then she smooths the earth with her hand, from the middle to the sides, just as she smooths her sacks.",
+      "listen": "smooths",
+      "next": "e16"
+    },
+    "e16": {
+      "type": "narration",
+      "text": "中午，三個拿鑰匙的人要一起出發了。隔壁鎮有一輛空車先回去，順路載佩格。車上先放她的兩袋冬糧，再放六疊空袋子。趕車的大叔替她點過，兩百九十九個，有一個裝了東西，不能算空的。他說，這下好了，今天晚上又不用睡了。佩格笑了一下，把針線包拿出來，放在最上面。",
+      "en": "At noon, the three people with the keys leave together. An empty cart takes Peg, her two sacks of winter grain, and her six piles. There are only two hundred ninety-nine, because one is not empty any more. \"So you won't sleep tonight,\" says the driver. Peg smiles and takes out her needle.",
+      "next": "e17"
+    },
+    "e17": {
+      "type": "narration",
+      "text": "車子走到路口，她忽然請趕車的人停下來。你以為她忘了什麼。她從車上探出頭，對著塔門口用力揮手，手舉得好高，揮了好久，後面的車都讓她擋住了，按規矩排在她後面，一輛一輛等著。這一次，她沒有發現。",
+      "en": "At the corner, she asks the driver to stop. She turns around and waves to everyone at the tower door, with her arm high in the air. Three carts behind her have to wait. For once, she does not notice.",
+      "listen": "waves",
+      "next": "e18"
+    },
+    "e18": {
+      "type": "branch",
+      "if": {
+        "flag": "q6-sacks-peg"
+      },
+      "then": "x01",
+      "else": "x02"
+    },
+    "x01": {
+      "type": "ending",
+      "endingId": "sacks-chair",
+      "title": "佩格要了一把等人的椅子",
+      "entry": "佩格有三百個空袋子，撕掉一個就補一個，她不知道是為了誰。我亂猜她收工錢，害她被人家說，後來我站到凳子上自己講清楚。十六年前也有一個人推來三百個空袋，等了九天。佩格聽完很難過，請喬安在門口放一把椅子。還袋子那天，每個底下都有一把麥子。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 45
+        }
+      ]
+    },
+    "x02": {
+      "type": "ending",
+      "endingId": "sacks-ladle",
+      "title": "葛蘭替佩格裝滿一袋麥子",
+      "entry": "帶三百個空袋子來的佩格，自己一袋麥子也沒有拿。我亂猜她收工錢，後來站到凳子上自己講清楚。十六年前也有一個人推來三百個空袋，等了九天，又推回去了。葛蘭看完，把自己的麥子一瓢一瓢舀給佩格。還袋子那天，每個底下都有一把麥子。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 45
+        }
+      ]
+    }
+  }
+}

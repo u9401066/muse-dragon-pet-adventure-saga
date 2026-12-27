@@ -1,0 +1,296 @@
+{
+  "questId": "q6-ten-equal-pens",
+  "title": "芬恩賣十枝一樣長的筆",
+  "curriculum": [
+    "數 D-6-2",
+    "英 Ac-III-3"
+  ],
+  "grade": 6,
+  "thread": "companion",
+  "status": "published",
+  "zone": "book-tower",
+  "giver": "泰歐",
+  "note": "泰歐買了十枝一樣長的筆當籤，抽到紅的要洗大鍋。大家都說站在哪裡抽很要緊，小龍卻一次也沒有抽到紅的。",
+  "needs": [
+    "done:m6-hundred-copies"
+  ],
+  "cast": {
+    "teo": "泰歐",
+    "finn": "芬恩",
+    "sylvie": "希爾薇",
+    "copy-boy": "佩里",
+    "amy": "艾咪"
+  },
+  "beats": [
+    {
+      "object": "kitchen-table",
+      "at": "a01",
+      "until": "b01",
+      "objective": "三月七日晚餐後，廚房裡十個人搶著站中間。去看看他們在抽什麼"
+    },
+    {
+      "object": "kitchen-table",
+      "at": "b01",
+      "objective": "把三十回的記錄看完，再想想，小龍為什麼每次都抽不到紅的"
+    }
+  ],
+  "adds": [
+    {
+      "id": "tp-tube",
+      "kind": "clue",
+      "sprite": "barrel",
+      "name": "宿舍的籤筒",
+      "at": [
+        9,
+        3
+      ],
+      "room": "guest-room",
+      "when": "after",
+      "talk": [
+        "竹筒裡插著十枝一樣長的筆，尾巴乾乾的，什麼味道也沒有。筒子外面寫著：「先抽後抽都差不多。不信，去看記錄。」",
+        "底下補了一行：「小龍抽的時候，請先綁手帕。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "finn",
+      "talk": [
+        "“These pens are good for writing. They are good for washing pots, too!” 這些筆可以寫字，也可以用來決定誰洗鍋子。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "兩邊鼻孔可以分開動",
+    "kind": "wild",
+    "text": "小龍靠鼻子抽籤，真的有動物的鼻子這麼厲害，就是狗。狗的兩個鼻孔可以分開動，一邊往左聞，一邊往右聞，這樣就猜得出味道是從哪一邊飄過來的。人的兩個鼻孔只能一起動，你可以現在試試看，不要用手幫忙。狗吐氣的時候也很特別，舊的空氣從鼻子兩旁的細縫出去，還順便把新的空氣帶進來，所以牠可以一直聞，一直聞，中間不太會斷掉。遇到狗把鼻子伸過來，牠是在讀你今天去過哪裡、吃了什麼。不認識的狗，先問主人可不可以，再站好讓牠聞，手不要伸到牠的臉前面。",
+    "sketch": [
+      "左邊一個鼻孔",
+      "右邊一個鼻孔",
+      "兩旁的細縫"
+    ],
+    "sources": [
+      "https://www.pbs.org/wgbh/nova/article/dog-smell-olfaction-nose"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "en": "After dinner on March seventh, ten apprentices stand in a line. Everyone wants to be in the middle, so the line turns into a ball.",
+      "text": "三月七日晚餐後，廚房裡十個人排成一排，每個人都要站中間，沒有人要站兩邊，所以隊伍一直往中間擠，擠成了一個球。泰歐站在椅子上，手裡抱著一個竹筒，筒子裡插著十枝筆，喊大家不要擠。",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "teo",
+      "expr": "excited",
+      "en": "It's fair! There are ten pens, and three of them have red ends. If you pull out a red one, you wash the big pot!",
+      "text": "很公平！十枝筆，三枝的尾巴是紅的，藏在筒子裡面。抽到紅的，去洗大鍋！",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "en": "Theo bought the pens from Finn. They must all be the same length, or somebody will cheat. Finn measures them again.",
+      "listen": "length",
+      "text": "筆是跟芬恩買的。他把十枝筆立在桌子上，用手掌壓一壓，沒有一枝高出來，再拿尺量一次給大家看。泰歐說他要一樣長的，不然有人會先摸出來。芬恩聽了很感動，從來沒有人這麼認真地跟他買筆。",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "finn",
+      "en": "They are all the same length! Three are red. Seven are not.",
+      "text": "“They are all the same length! Three are red. Seven are not.” 全部一樣長！三枝是紅的，七枝不是。",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "amy",
+      "en": "The first person has the worst luck. All three red ones are still in there!",
+      "text": "第一個抽的最倒楣，三枝紅的都還在裡面！",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "copy-boy",
+      "en": "But the last person can't choose. They just get the one that's left. That's even worse.",
+      "text": "可是最後一個抽的，沒有得選，剩下哪一枝就是哪一枝。那才可憐。",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "「不要用說的，我們來試很多次，寫下來看。」",
+          "next": "a08a"
+        },
+        {
+          "text": "「我猜每個位子都一樣，可是要試給大家看。」",
+          "next": "a08b"
+        }
+      ],
+      "prompt": "十個人又開始擠，球滾到了爐子旁邊，維達用湯勺把他們趕回來。泰歐拜託你想想辦法。你說："
+    },
+    "a08a": {
+      "type": "line",
+      "speaker": "teo",
+      "en": "Good! But we can't use the pens. Then somebody would have to wash the pot. Let's use beans! Seven white and three red!",
+      "text": "好！不可以用筆，抽真的要洗鍋子。用豆子！七顆白的，三顆紅的！",
+      "next": "a09"
+    },
+    "a08b": {
+      "type": "line",
+      "speaker": "amy",
+      "en": "How can it be the same? If the first people take the white ones, only the red ones are left. Or maybe not. Oh, my head!",
+      "text": "怎麼會一樣？前面的人把白的抽走了，後面不就剩下紅的？……也可能前面先把紅的抽走。唉唷，我頭暈了。",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "en": "Veda lends you ten beans in a bag. Ten people each take one, and you write down who gets a red one. You will do it thirty times.",
+      "listen": "beans",
+      "text": "維達借出十顆豆子，裝在布袋裡，搖一搖。十個人照順序各抽一顆，抽完看是第幾個人拿到紅的，畫在桌上的紙上，再全部放回去，再搖。抽到第五回，就有人說不用抽了，答案很清楚。你說好了要三十回。",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "en": "After thirty rounds, the barley tea is gone. You write down what everyone said, and add up the red beans for each place in the line.",
+      "text": "三十回抽完，連麥茶都喝光了。每個人都有自己的看法，你一句一句寫下來，再把每個位子抽到的紅豆加起來，寫在最下面。小龍沒有排隊，牠說牠是專門替人抽筆的，豆子這種小東西，牠先不管。",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "抽豆子三十回",
+      "text": "【抽到第五回，大家說的話】\n\n第一個位子，五回裡抽到三次紅的。\n艾咪說：看吧，我就說第一個最倒楣。\n第十個位子，五回裡一次也沒有。\n佩里說：對不起，我說錯了，原來最後一個最好。\n於是大家都要站最後面。隊伍往後退，退到了門外。\n\n【抽到第十五回，大家說的話】\n\n第一個位子，後來十回只抽到一次。\n第十個位子，忽然連著三回都是紅的。\n泰歐說：豆子聽見你們說的話了。\n於是沒有人要站最後面。隊伍從門外走回來。\n\n【抽到第二十三回，大家說的話】\n\n第五個位子，已經有九次了。\n站第五個的人說：我要換位子。\n只有泰歐肯跟他換。\n下一回，他沒有抽到紅的，泰歐抽到了。泰歐說他是自願的，為了大家的知識。大家替他拍了手。\n\n【三十回，全部加起來】\n\n第一個位子，九次。\n第二個，八次。\n第三個，十次。\n第四個，九次。\n第五個，十一次。\n第六個，八次。\n第七個，九次。\n第八個，十次。\n第九個，七次。\n第十個，九次。\n一共九十次。每一回有三顆紅的，三十回，剛好九十顆，沒有漏掉。\n\n（看完以後，艾咪說，那要站哪裡？）\n（泰歐說，站哪裡都差不多。）\n（十個人想了一下，忽然都覺得，今天的隊伍好短。）",
+      "questions": [
+        {
+          "id": "q6-ten-equal-pens-p01-1",
+          "level": "interpret",
+          "prompt": "記錄的最後，為什麼要把十個位子加起來，看是不是九十次？",
+          "choices": [
+            "加到九十次，才看得出哪個位子最倒楣",
+            "每回一定有三顆紅的，加不到九十就是漏記了",
+            "每個位子都要抽到九次，加起來才會公平",
+            "豆子只有十顆，加起來不可以超過九十"
+          ],
+          "answer": 1,
+          "explanation": "「每一回有三顆紅的，三十回，剛好九十顆，沒有漏掉。」這是在檢查有沒有記錯。哪個位子多、哪個位子少，要看上面一行一行的數目。"
+        },
+        {
+          "id": "q6-ten-equal-pens-p01-2",
+          "level": "evaluate",
+          "prompt": "抽到第五回，艾咪就說第一個最倒楣。她太快下結論，是因為什麼？",
+          "choices": [
+            "她自己站第一個，所以故意要這樣說",
+            "第一個位子到最後，真的抽到最多次",
+            "五回太少，多抽幾回，結果就不一樣了",
+            "豆子的大小不一樣，紅的比較好摸到"
+          ],
+          "answer": 2,
+          "explanation": "第一個位子五回裡中了三次，後來十回只中一次，三十回加起來跟第十個一樣。只看前面幾回，很容易看錯。"
+        },
+        {
+          "id": "q6-ten-equal-pens-p01-3",
+          "level": "infer",
+          "prompt": "看完這張記錄，最好怎麼說？",
+          "choices": [
+            "第五個位子最倒楣，以後都不要站那裡",
+            "第九個位子最好，站那裡就一定不會中",
+            "每個位子一模一樣，一定都是抽到九次",
+            "十個位子差不多，看不出哪裡特別倒楣"
+          ],
+          "answer": 3,
+          "explanation": "七次到十一次，有多有少，都在九次附近。第五個多了兩次，再抽三十回，可能就換別的位子多了。"
+        }
+      ],
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "en": "Now they can use the pens. But then somebody notices the dragon. All afternoon it has been pulling pens for people, one chestnut each time. It never got a red one.",
+      "text": "這樣就可以排隊了，真的抽，抽真的筆。奇怪的事這時候才有人發現。今天下午泰歐試過幾次籤筒，小龍說牠願意替人抽，抽一次，收一顆栗子。牠抽了六次，六次都是白的，收了六顆栗子。",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "smile",
+      "en": "It's just luck. I've always been lucky. Look how cute I am. That's luck too.",
+      "text": "運氣啦。我從小運氣就很好。你們看，我長這麼可愛，也是運氣。",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "sylvie",
+      "en": "It could be luck. Let's test it. First I'll cover your eyes, and then you pull one.",
+      "text": "六次都沒有，也可能真的是運氣。要再試試看。我先遮住你的眼睛，你抽一次。",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "en": "She covers its eyes. It pulls out a white one, twice. Then she holds its nose shut. This time the pen is red.",
+      "listen": "nose",
+      "text": "希爾薇用手蓋住小龍的眼睛。牠把脖子伸到筒子上面，慢慢轉了半圈，咬出一枝，白的。再一次，還是白的。她想了一想，把手往下移，輕輕捏住牠的鼻子，請牠再抽一枝。牠用嘴巴咬出來，紅的。",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "en": "My luck is suddenly very bad.",
+      "text": "……偶的運氣，忽蘭變得好壞喔。",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "「紅的是什麼味道？」",
+          "next": "b08a"
+        },
+        {
+          "text": "「你要自己說，還是我替你說？」",
+          "next": "b08b"
+        }
+      ],
+      "prompt": "捏著鼻子說話，全部的人都聽得出來。佩里拿起一枝紅的筆，看了看尾巴，手指上沾了一點紅紅的東西。你問小龍："
+    },
+    "b08a": {
+      "type": "line",
+      "speaker": "dragon",
+      "en": "Beets. They smell sweet, and they're still wet. Theo painted them this morning. All three were calling my name.",
+      "text": "……甜菜。甜甜的，還有一點溼。泰歐今天早上才塗的。三枝都在喊我的名字，我怎麼會抽錯。",
+      "next": "t01"
+    },
+    "b08b": {
+      "type": "line",
+      "speaker": "dragon",
+      "en": "I'll say it. The red is beet juice, and it's still wet. I could smell it from the door. But nobody asked me about my nose.",
+      "text": "我自己說。那個紅的是甜菜汁，還沒有乾，我從門口就聞到了。……我沒有說謊喔，沒有人問我鼻子的事。",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "六顆栗子",
+      "text": "小龍把栗子拿出來還。\n\n牠先拿出兩顆，放在桌上，看看大家的臉，又從翅膀底下拿出一顆。過了一會兒，嘴巴裡又吐出來一顆，溼溼的。\n\n「還有兩顆。」泰歐說。\n\n「那兩顆，」小龍說，「已經變成我的一部分了。」\n\n艾咪說不公平，牠替六個人抽，六個人都沒有洗到鍋子，那本來該洗的人是誰？大家想了想，發現這個算不出來。沒有抽出來的紅筆，不會告訴你它本來是誰的。\n\n「我洗。」小龍說。\n\n說完牠去看那個鍋子，看了一眼，回頭說牠可以再說一次嗎。那個鍋子很大，牠站進去，只剩下兩隻角露在外面。維達早就把火滅了，鍋子放到完全涼，才肯讓牠碰。\n\n小龍跳進去，用尾巴刷底下，用翅膀刷旁邊，歌唱得很大聲，因為鍋子裡面有回音。唱到第三首，希爾薇捲起袖子，拿了一把刷子蹲下來，刷外面。\n\n「妳又沒有抽到紅的。」鍋子裡的聲音說。\n\n「我捏你的鼻子，沒有先問你。」希爾薇說，「這樣算我欠你一點。」\n\n你也拿了一塊布。佩里跟鍋子說了一聲打擾了，也蹲下來。泰歐說那他負責看。大家一起看著他，他就去打水了。\n\n洗到熄燈以前，鍋子亮得可以照出五張臉。芬恩把五張臉數了一遍，從架子上拿出一樣東西，放在小龍的頭上。那是一條小手帕，折起來，剛好可以綁住一個鼻子。\n\n“This is for your nose,” 他指指小龍的鼻子，說這個是給牠的，“Next time, it will be fair.” 下一次，就公平了。\n\n小龍把手帕綁上去，聞了一下，馬上拉下來。\n\n「都是肥皂的味道。」牠說，「我的運氣，還是要放在外面。」",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "en": "Two days later the beet juice is dry, and it doesn't smell anymore. The dormitory uses the pens for everything now. Nobody fights for the middle.",
+      "text": "甜菜汁過了兩天才乾透，乾了就沒有味道了。籤筒後來放在宿舍門口，倒垃圾、洗鍋子、誰睡窗邊，都用它決定。隊伍排得很整齊，沒有人再搶中間。小龍抽的時候，後面的人會先走過來，很有禮貌地替牠綁上一條手帕。",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "ending",
+      "endingId": "nose-knows-beets",
+      "title": "先抽後抽都差不多",
+      "entry": "十個人都說站在哪裡抽籤很重要，我們用豆子試了三十回，每個位子都差不多。小龍替人抽了六次，一次也沒有中，因為紅色是甜菜汁，牠聞得到。牠還了四顆栗子，另外兩顆沒辦法還，就去洗大鍋。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 10
+        }
+      ]
+    }
+  }
+}

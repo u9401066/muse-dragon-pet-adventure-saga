@@ -1,0 +1,339 @@
+{
+  "questId": "q6-ten-wrong-words",
+  "title": "老先生的信十個字錯三個",
+  "curriculum": [
+    "健 Aa-III-3",
+    "國 Ab-III-1",
+    "國 Bb-III-2"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "book-tower",
+  "giver": "掃落葉的老先生",
+  "note": "掃落葉的老先生每天念舊信給太太聽。昨天琴恩生氣了，說他念的那一封是假的。",
+  "needs": [
+    "done:m6-name-by-name"
+  ],
+  "cast": {
+    "leaf-sweeper": "掃落葉的老先生",
+    "jean": "琴恩",
+    "apprentice": "諾拉"
+  },
+  "solo": true,
+  "beats": [
+    {
+      "object": "gardener",
+      "at": "a01",
+      "objective": "五月十八日傍晚，掃落葉的老先生把同一堆葉子掃來掃去，不敢回家。去問他怎麼了"
+    }
+  ],
+  "changes": [
+    {
+      "object": "gardener",
+      "ending": "all-right-words",
+      "talk": [
+        "她回信給我了，一個字都沒有寫錯，我看不習慣，總覺得是別人的太太寫來的。",
+        "你聽，鈴鐺響了。她拉繩子，就是要聽信。今天要聽下大雨那一封。"
+      ]
+    },
+    {
+      "object": "gardener",
+      "ending": "three-wrong-words",
+      "talk": [
+        "她回信給我了，十個字錯三個。她是故意的！我笑到掃帚掉下去，差點打到貓。",
+        "你聽，鈴鐺響了。她拉繩子，就是要聽信。今天要聽下大雨那一封。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "有人替你把書念出來",
+    "kind": "life",
+    "text": "琴恩看不見了，信要有人念給她聽。現在有很多書，也是這樣一個字一個字念出來，錄成有聲書，給看不見的人聽的。彰化師範大學替錄音的志工寫過一本手冊，規矩很細。開始要先念書名和目錄，聽的人才知道這本書有什麼。碰到表格和地圖，不可以跳過去，要自己先看懂，再把它說成別人聽得懂的話。整本念完，要說「全書錄製完畢」，還要說是誰、在哪裡錄的。你可以找一頁有圖的書，念給閉著眼睛的家人聽，再請他說說看，圖上畫了什麼。他說得出來，你就念得很清楚了。",
+    "sketch": [
+      "先念書名",
+      "把圖說清楚",
+      "最後說是誰念的"
+    ],
+    "sources": [
+      "https://visual.ncue.edu.tw/attach/104manual.pdf"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "en": "It is the evening of May eighteenth. The old man has finished his work, but he keeps moving the same pile of leaves. The dragon is in it.",
+      "listen": "leaves",
+      "text": "五月十八日傍晚，抄寫廳都收工了，掃落葉的老先生還在院子裡。落葉早就掃完了，他把那一堆推到左邊，又推到右邊，推了三趟。小龍從葉子堆裡伸出頭來，頭上頂著一片葉子，說牠已經給他掃到三次了。",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "dragon",
+      "en": "Why don't you go home? It's the second house on the right. I can smell carrots there today.",
+      "text": "你為什麼不回家？你家不是在大門右邊第二間嗎？我聞得到，今天有蘿蔔。",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "leaf-sweeper",
+      "expr": "sad",
+      "en": "Jean is angry with me. She says the letter I read last night is false. But I wrote it myself, fifty years ago!",
+      "text": "琴恩生我的氣了。她說我昨天晚上念的信是假的。那是我五十年前自己寫的，怎麼會是假的？",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "en": "Jean is his wife, and she can hardly see now. When he was young he worked far away and wrote to her. Now he reads her one letter every evening.",
+      "text": "琴恩是他的太太，七十二歲。她的眼睛一年比一年看不清楚，今年春天，連窗戶在哪裡都要用手摸。老先生年輕的時候在外地做工，寫過一盒子的信給她。現在他每天晚上拿一封出來，坐在床邊念給她聽。",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "apprentice",
+      "en": "Which letter was it last night? Could you read it to us first?",
+      "text": "昨天晚上念的是哪一封？您可以先念給我們聽聽看嗎？",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "en": "He takes out an old folded paper, stands up straight, and reads. He reads beautifully. At the end he puts a hand on his heart.",
+      "text": "他從外套裡面拿出一張摺成小方塊的紙，清清喉嚨，站得很直，念了起來。念得真好，該停的地方停，該慢的地方慢，念到最後，還把一隻手放在胸口上。諾拉聽得忘了自己還揹著東西。",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "leaf-sweeper",
+      "en": "\"I miss you very much. Today it rained hard again. The moon is like a silver lamp, and it shines on my lonely heart.\"",
+      "text": "「我很想妳，今天又下大雨。月亮像一盞銀色的燈，照著我寂寞的心。」",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "下大雨的晚上，怎麼看得到月亮？",
+          "next": "a09a"
+        },
+        {
+          "text": "念得太好了，不像在念一封信。",
+          "next": "a09b"
+        }
+      ],
+      "prompt": "念完了，他偷偷看你們的臉。你覺得哪裡怪怪的？"
+    },
+    "a09a": {
+      "type": "narration",
+      "en": "His hand comes down slowly. \"The moon came later,\" he says. He puts the letter in your hand and goes back to his leaves.",
+      "text": "老先生的手從胸口慢慢放下來。他說那個月亮……是後來才有的。小龍抬頭看看天，問月亮後來是什麼時候來的。老先生咳了一聲，又咳一聲，把信塞到你手上，叫你們自己看，他先去把葉子再掃一遍。",
+      "next": "p01"
+    },
+    "a09b": {
+      "type": "narration",
+      "en": "\"Isn't it good to read well?\" he asks. But he looked at the sky, not at the paper. He gives you the letter and goes back to his leaves.",
+      "text": "老先生問你，念得好，不好嗎？你說很好，只是他眼睛看著天上，沒有看紙。他的耳朵紅了起來，咳了一聲，又咳一聲，把信塞到你手上，叫你們自己看，他先去把葉子再掃一遍。",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "五十年前的一封信",
+      "text": "【正面。字很大，寫得很用力，有的地方紙都破了】\n我很相你，今夭又下大兩。\n我門在何邊，般石頭做橋。\n牛餐有包子，流一伴給你。\n月低我就回加，門不要所。\n\n【背面。另外一個人的字，小小的，用炭筆寫】\n看了一個晚上，猜出來的先寫在這裡，等他回來要一個一個問他。\n「很相你」，相什麼？相親？跟我相親，我們已經結婚了。喔，是想。\n「夭」，少年夭折的夭？嚇我一跳！念了三遍才知道是天。\n「下大兩」，兩什麼？兩斤？兩個？隔壁的說她先生也在那裡，那邊天天下雨。是雨。\n「我門」，他變成一扇門了。\n「何邊」，哪一邊？他問我，我怎麼會知道。旁邊又有石頭又有橋，那是河邊。\n「般石頭」少了一隻手。沒有手，要怎麼搬？\n「牛餐」，吃牛？不可能，他哪裡有錢吃牛。下面寫包子，那是午餐。\n「流一伴給你」，這個我猜最久。包子怎麼會流？後來想，他是留一半給我。留了也寄不回來啊，傻瓜。\n最後一行，「低」是底，「加」是家，「所」是鎖，這一行我一下子就看懂了。\n月底他要回來，門不可以鎖。\n錯這麼多，下次寫信來，還是照這樣寫好了。\n我笑到隔壁來敲牆壁。",
+      "glossary": [
+        {
+          "word": "夭",
+          "meaning": "年紀很小就過世。跟「天」只差最上面那一筆"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q6-ten-wrong-words-p01-1",
+          "level": "infer",
+          "prompt": "琴恩看到「牛餐」，怎麼知道他想寫的是「午餐」？",
+          "choices": [
+            "去問隔壁，隔壁的先生吃過",
+            "牛和午念起來的聲音一模一樣",
+            "看後面的包子，也想到他沒有錢",
+            "他以前寫信也寫過一次牛餐"
+          ],
+          "answer": 2,
+          "explanation": "她寫：「他哪裡有錢吃牛。下面寫包子，那是午餐。」她用後面的字，加上她對他的認識來猜。牛和午是樣子像，聲音不像。"
+        },
+        {
+          "id": "q6-ten-wrong-words-p01-2",
+          "level": "infer",
+          "prompt": "最後一行「月低我就回加，門不要所」，哪三個字寫錯了？",
+          "choices": [
+            "低、加、所",
+            "月、回、門",
+            "低、就、要",
+            "我、加、不"
+          ],
+          "answer": 0,
+          "explanation": "他想寫的是「月底我就回家，門不要鎖」。低和底、加和家、所和鎖，聲音都很像。琴恩在背面說，這一行她一下子就看懂了。"
+        },
+        {
+          "id": "q6-ten-wrong-words-p01-3",
+          "level": "interpret",
+          "prompt": "琴恩說老先生念的「是假的」。她想聽到的是什麼？",
+          "choices": [
+            "更多像月亮和銀燈那樣漂亮的句子",
+            "當年那些寫錯的字，還有猜字的好笑",
+            "把錯字全部改對，念得更標準的信",
+            "一封新的信，不是五十年前那一封"
+          ],
+          "answer": 1,
+          "explanation": "她猜了一個晚上，笑到隔壁敲牆壁。改對以後，那些都不見了，信上又多了一個那天沒有的月亮。"
+        }
+      ],
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "en": "Nora counts. Every line has ten words, and three of them are wrong. \"I only went to school for two winters,\" says the old man.",
+      "text": "諾拉一個一個數，每一行十個字，每一行都剛好錯三個，連錯都錯得很整齊。老先生抱著掃帚站在旁邊，說他當年只上過兩個冬天的學，寫完還很得意。現在在書塔掃地，天天看學徒的字，才知道自己寫成那樣。",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "leaf-sweeper",
+      "en": "I was ashamed. So I put the right words in when I read, and I added two pretty lines. I thought they would make her happy.",
+      "listen": "ashamed",
+      "text": "我不好意思嘛。我念的時候就幫它改對，再加兩句漂亮的。我想，她聽了會高興。",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "en": "You turn the letter over. He thought the back was only a shopping list. Nora reads it to him, and he goes very quiet at the word \"silly.\"",
+      "text": "你把信翻過來，讓他看背面。他說背面他看過，寫得太小，他老花，以為是買菜的單子。諾拉念給他聽，念到「他變成一扇門了」，老先生愣住了，念到「傻瓜」，他把掃帚靠在樹上，靠了兩次才靠好。",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "leaf-sweeper",
+      "en": "So she laughed all night. She only told me that the letter had arrived.",
+      "text": "……她笑了一個晚上啊。她只告訴我，信收到了。",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "「照原來的樣子，再念一次給她聽。」",
+          "next": "b06a"
+        },
+        {
+          "text": "「我陪您去，錯的地方我幫您看著。」",
+          "next": "b06b"
+        }
+      ],
+      "prompt": "太陽快下山了，蘿蔔的味道愈來愈香。老先生看著自己家的門，問你們怎麼辦。你說："
+    },
+    "b06a": {
+      "type": "narration",
+      "en": "\"Read all my mistakes aloud?\" he says. \"I read things wrong every day,\" says the dragon. Nora knocks on the door first.",
+      "text": "他說一個一個念錯，那多難為情啊。小龍說牠每天都念錯，念了好幾年，一點也不難為情。老先生想了想，說那你們要陪我。諾拉先跑過去敲門，問琴恩婆婆，有客人來，可不可以進去。裡面說，手洗了就可以。",
+      "next": "c01"
+    },
+    "b06b": {
+      "type": "narration",
+      "en": "\"Good,\" he says. \"If I start to fix them again, pull my sleeve.\" The dragon offers to bite it. Nora knocks on the door first.",
+      "text": "他說好，你看著，他要是又偷偷改對，你就拉他的袖子。小龍說牠也要拉，牠可以用咬的。諾拉先跑過去敲門，問琴恩婆婆，有客人來，可不可以進去。裡面說，手洗了就可以。",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "en": "Jean is sitting up in bed. She counts everyone by their steps, and even gets the dragon's four feet right. But she turns her face away from her husband.",
+      "text": "琴恩靠在床上，頭髮梳得整整齊齊，兩隻手放在被子外面。床頭貼著一張告示，她每天用手指去摸那個角。她聽見你們的腳步，馬上說出一共有幾個人，連小龍有四隻腳都算對了，只有對老先生，她把臉轉向牆壁。",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "相什麼你",
+      "text": "老先生在床邊坐下來，椅子嘎的一聲。他把信打開，拿得很近，又拿得很遠。\n\n「我很……」他念。\n\n他停住了。你看見他的嘴巴已經要做出「想」的樣子。你拉了一下他的袖子。小龍也拉了一下，用咬的。\n\n「我很相你。」老先生說。\n\n床上的人沒有動。\n\n「相什麼？」琴恩對著牆壁說，「相親啊？」\n\n「今夭又下大兩。」\n\n「兩什麼？」琴恩的聲音有一點抖，你以為她要哭了，後來才發現不是，「兩斤還是兩個？」\n\n「我門……」\n\n「你變成一扇門了。」\n\n她把臉轉過來。她看不見他在哪裡，臉對著的是椅子旁邊的諾拉，可是她笑了，整張床都跟著搖。老先生愈念愈順，念得比剛才那個月亮好聽多了。他念「般石頭」，她說少一隻手。他念「牛餐」，她說你哪裡有錢吃牛。他們像兩個在拍手唱歌的小孩，一個打過來，一個接過去，一個字也沒有接錯。\n\n「流一伴給你。」老先生念。\n\n「傻瓜。」琴恩說。\n\n這一句，紙上沒有寫在正面。老先生念不下去了，他把信放在膝蓋上，用手背擦鼻子。\n\n「妳的眼睛不會好了，」他說，「醫生上個月告訴我的。我不知道怎麼跟妳說。」\n\n「我知道啊。」琴恩說，「醫生也告訴我了，他叫我不要跟你說。」\n\n兩個人都安靜了一下。外面有人推著紙車走過去。\n\n「門有沒有鎖？」琴恩問。\n\n「沒有鎖。」\n\n「那就好。晚上吃什麼？」\n\n「蘿蔔。」小龍說。",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "en": "After dinner you tie a rope to Jean's bed. The other end goes out of the window to a small bell. Now she can call him when she wants a letter.",
+      "listen": "bell",
+      "text": "晚餐是隔壁幫他們燉的蘿蔔，小龍吃了兩碗。吃飯的時候，琴恩說她白天一個人躺著，想聽信，喊了他又聽不見，他在外面掃得沙沙響。你們找來一根粗繩子，一頭綁在床頭，一頭從窗戶拉出去，掛上一個小鈴鐺。",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "jean",
+      "expr": "smile",
+      "en": "One pull, and he comes in. If we had this rope fifty years ago, he wouldn't have to write. But then I would have nothing to laugh at.",
+      "text": "我拉一下，他就進來。五十年前要是有這根繩子，他就不必寫信了。……那也不好，那就沒有得笑了。",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "en": "He wrote her a whole box of letters, and she never wrote back. She wants to do it now. She talks, and you write. \"Who is it for?\" he asks.",
+      "text": "她又說，他寫了一盒子的信給她，她一封也沒有回過。那時候她忙著帶孩子、養豬，後來他就回來了。現在她想回一封。她叫你拿筆，她說，你寫。老先生坐在旁邊擦碗，問要寫給誰。琴恩說，寫給一個搬石頭的。",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "每一個字都寫對，讓他看得清清楚楚",
+          "next": "d01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-jean-right"
+            }
+          ]
+        },
+        {
+          "text": "照他的老樣子，十個字故意寫錯三個",
+          "next": "e01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-jean-wrong"
+            }
+          ]
+        }
+      ],
+      "prompt": "琴恩說的第一句是：「我也想你，粥在鍋子裡面。」她壓低聲音，問你要怎麼寫。你決定："
+    },
+    "d01": {
+      "type": "narration",
+      "en": "You write every word correctly. \"It's very good,\" the old man says. \"But it feels like another man's letter.\" \"The porridge is yours,\" says Jean.",
+      "text": "你一筆一筆寫，寫得比抄寫廳的還整齊。老先生把信拿到窗邊去看，看了很久，說寫得真好，一個字也沒有錯，他看了好不習慣，好像偷看到別人家的信。琴恩說那就是你家的，粥在鍋子裡，自己去盛。",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "ending",
+      "endingId": "all-right-words",
+      "title": "琴恩回了一封全對的信",
+      "entry": "老先生念舊信給琴恩聽，偷偷把錯字改對，還加了一個月亮。琴恩生氣了，她要聽的是「我很相你」。我們陪他照原來的樣子念，她一句一句接，笑得床都在搖。她五十年來第一次回信，我幫她寫，一個字也沒有錯，他說看不習慣。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 12
+        }
+      ]
+    },
+    "e01": {
+      "type": "narration",
+      "en": "It is hard to make the right mistakes. The old man reads three words, and his shoulders shake. His broom falls down. \"Good,\" says Jean. \"He has read it.\"",
+      "text": "你想了半天，要寫錯，還要錯得像他，比寫對難多了。最後你寫：「我也相你，粥在過子理面。」老先生把信拿到窗邊，才看第三個字，肩膀就開始抖，掃帚從手上掉下去，咚的一聲。琴恩聽見了，說好，他看到了。",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "ending",
+      "endingId": "three-wrong-words",
+      "title": "琴恩故意寫錯了三個字",
+      "entry": "琴恩說信是假的，因為老先生不好意思，把五十年前的錯字都改對了才念。那些字她猜過一個晚上，背面還留著她寫的「傻瓜」。他照原來的樣子念，她都接得下去。她叫我替她回信，十個字故意錯三個，他笑到掃帚掉在地上。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 12
+        }
+      ]
+    }
+  }
+}

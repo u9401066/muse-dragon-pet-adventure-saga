@@ -1,0 +1,603 @@
+{
+  "questId": "q6-leaves-in-spring",
+  "title": "春天掃不完的落葉",
+  "curriculum": [
+    "自 INb-III-7",
+    "自 INd-III-2",
+    "國 Bb-III-3"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "book-tower",
+  "giver": "掃落葉的老先生",
+  "note": "春天了，別的樹都在冒新葉，只有涼香木天天掉葉子。老先生說，一定是學徒半夜倒回來的。",
+  "needs": [
+    "done:m6-burned-soup"
+  ],
+  "cast": {
+    "leaf-sweeper": "掃落葉的老先生",
+    "teo": "泰歐",
+    "girl": "提水的小學徒",
+    "lia": "莉亞",
+    "veda": "維達"
+  },
+  "solo": true,
+  "beats": [
+    {
+      "object": "gardener",
+      "at": "a01",
+      "until": "b01",
+      "objective": "三月三十日早上，老先生舉著掃帚，追著泰歐在院子裡跑。去看看"
+    },
+    {
+      "object": "lv-wall",
+      "at": "b01",
+      "until": "c01",
+      "objective": "看看牆上的數目，再聽泰歐把那天晚上的事說清楚"
+    },
+    {
+      "object": "lv-basket",
+      "at": "c01",
+      "until": "d01",
+      "objective": "三月三十一日早上。去看鋪在樹下的舊床單"
+    },
+    {
+      "object": "gardener",
+      "at": "d01",
+      "objective": "四月一日早上，老先生坐在樹下，掃帚放在地上。去陪他"
+    }
+  ],
+  "adds": [
+    {
+      "id": "lv-wall",
+      "kind": "clue",
+      "sprite": "tally",
+      "name": "牆上的數目",
+      "at": [
+        23,
+        15
+      ],
+      "talk": [
+        "老先生用木炭畫在牆上，一籃畫一筆。最近幾天的筆畫擠成一團，看得出來畫的人很生氣。"
+      ]
+    },
+    {
+      "id": "lv-basket",
+      "kind": "clue",
+      "sprite": "detail-basket",
+      "name": "綁了繩結的籃子",
+      "at": [
+        20,
+        19
+      ],
+      "when": "before",
+      "talk": [
+        "籃子的蓋子用紅繩綁著，打了三個結。最上面那個結，是小龍幫忙咬緊的。"
+      ]
+    },
+    {
+      "id": "lv-patch",
+      "kind": "clue",
+      "sprite": "detail-sprout-pot",
+      "name": "維達的南瓜地",
+      "at": [
+        20,
+        19
+      ],
+      "when": "after",
+      "talk": [
+        "一小塊剛翻好的土，南瓜子才種下去，插著木牌：「它們在睡覺，請走旁邊。」走道上鋪著厚厚一層舊葉子，踩起來沙沙響。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "gardener",
+      "ending": "yard-swept-clean",
+      "talk": [
+        "每天早上掃乾淨，再灑一點水。灑過水的地，聞起來像剛洗好的碗。",
+        "那棵樹還在換。你抬頭看，上面一天比一天亮。"
+      ]
+    },
+    {
+      "object": "gardener",
+      "ending": "ring-of-leaves",
+      "talk": [
+        "樹下那一圈是我忘了掃。……對，天天都忘。",
+        "跳以前，先叫我來用耙子翻一翻，看看有沒有石頭。我就坐在旁邊，叫一聲就到。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "春天才換衣服的樹",
+    "kind": "wild",
+    "text": "涼香木這種脾氣，在樟樹身上看得到。樟樹是常綠樹，一整年都有葉子，可是常綠的意思，不是葉子永遠不掉，是它不會一次掉光。在臺灣，二月就有幾片葉子先換，到了三、四月，新芽長出來，老葉子變紅，像下雨一樣掉個不停，同一棵樹上有紅、有黃、有綠。很多學校和路邊都種著樟樹。春天走過樹下，地上要是鋪滿紅色的落葉，不要以為它生病了，抬頭找一找，枝頭應該正亮著。撿一片剛掉下來的，折一折，聞一聞，手指會有一股涼涼的香味。撿的時候挑人行道裡面的，不要追著葉子跑到馬路上。",
+    "sketch": [
+      "春天的新芽",
+      "變紅的老葉",
+      "折一下，聞一聞"
+    ],
+    "sources": [
+      "https://www.e-info.org.tw/node/98426",
+      "https://www.e-info.org.tw/node/231585"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "en": "On the morning of March thirtieth, an old man chases Theo around the well. They go slower and slower. Now they are both walking.",
+      "listen": "chases",
+      "text": "三月三十日早上，泰歐從院子東邊跑到西邊，又從西邊跑回來。七十四歲的老先生舉著掃帚在後面追，一路喊站住。兩個人繞著水井跑了三圈，愈跑愈慢，最後變成一前一後在走路，還在追。",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "leaf-sweeper",
+      "expr": "determined",
+      "en": "Stop right there! No, wait. Let me catch my breath. Then you can run again!",
+      "text": "你站住！……你等我一下，讓我喘完，再繼續跑！",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "teo",
+      "en": "I didn't do it! I didn't pour the leaves out! Can I sit down too?",
+      "text": "我沒有倒！葉子不是我倒的！……我可不可以也坐一下？",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "en": "They sit on the stone bench, puffing. The yard is covered with leaves. \"I swept it all yesterday!\" says the old man.",
+      "listen": "swept",
+      "text": "兩個人在石椅上並排坐下來，一起喘氣，掃帚橫放在他們中間。院子的地上全是葉子，紅紅黃黃的，風一吹就跑。老先生說他昨天早上才掃乾淨，今天一起床，又滿了。他指著旁邊的菜畦、果樹和籬笆，要你自己看。",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "leaf-sweeper",
+      "en": "It's spring! Every other tree is growing leaves. So somebody must be pouring mine back out at night!",
+      "text": "現在是春天！別人家的樹都在長葉子，哪有樹在掉葉子的？一定是有人半夜把我掃好的，又倒回來！",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "en": "He points at Theo's pocket. Two red leaves are sticking out. Theo covers them with his hand, and a third one falls out of the other side.",
+      "listen": "pocket",
+      "text": "他伸手一指，指著泰歐的口袋。泰歐低頭看，口袋裡露出兩片葉子，紅紅的，還帶著梗。他趕快用手去遮，遮得太用力，又從另外一邊掉出來一片。小龍很有興趣，問他裡面還有沒有別的。",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "「泰歐，你先說，葉子怎麼會在你口袋裡？」",
+          "next": "a08a"
+        },
+        {
+          "text": "「老先生，您昨天掃了多少，有沒有記？」",
+          "next": "a08b"
+        }
+      ],
+      "prompt": "老先生看著葉子，泰歐看著天空。提水的小學徒放下水桶，坐在桶子旁邊等著看。你說："
+    },
+    "a08a": {
+      "type": "line",
+      "speaker": "teo",
+      "expr": "sad",
+      "en": "I did open the baskets. But only once! And I didn't make all of this mess!",
+      "text": "……我有去翻籃子。可是我只有翻一次！今天的不是我！昨天的也不是全部都是我！",
+      "next": "a09"
+    },
+    "a08b": {
+      "type": "line",
+      "speaker": "leaf-sweeper",
+      "en": "Of course I counted! I draw one line on the wall for each basket. Go and look. Something is very wrong here.",
+      "text": "當然有記！我天天記，一籃畫一筆，畫在牆上。你去看，看了就知道有鬼。",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "girl",
+      "en": "I want to look too. When Theo says \"only once,\" there's always a second time.",
+      "text": "我也要去看。……泰歐每次說「只有一次」，都會有第二次。",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "en": "The old man came here last fall. All the other trees lost their leaves, but the cool-wood tree kept every one. He was very proud of it.",
+      "listen": "proud",
+      "text": "牆在工具間的旁邊，太陽晒得到，木炭畫的線一排一排，像很多小籬笆。老先生說他去年秋天才來這裡掃地，那時候院子裡別的樹都掉光了，只有涼香木一片也不掉。他還摸著樹幹誇過它，說它最懂事。",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "牆上的數目和泰歐說的話",
+      "text": "【老先生的牆】\n\n（二十四日以前，每天半籃，都是別的地方吹來的。）\n三月二十五日，一籃。\n三月二十六日，一籃。那棵懂事的樹，掉了幾片，我想是風。\n三月二十七日，兩籃。\n三月二十八日，三籃。風很小。\n三月二十九日，四籃。沒有風。\n三月三十日，六籃！！\n（六字的旁邊，畫了一個很生氣的臉，鬍子也是生氣的。）\n\n掃完倒進籃子，籃子放在工具間門口。滿十籃，維達叫人來搬。\n\n【泰歐說的話，你寫的】\n\n二十九日晚上，我的刻刀不見了。\n\n我想，我下午坐在工具間門口刻東西，刻刀一定是掉進籃子裡。我就去翻。葉子太多，看不見，我就倒出來找。倒了一籃，沒有。又倒了一籃，也沒有。\n\n然後我發現刻刀在哪裡。在我手上。我一直拿著它在翻，怕弄丟。\n\n我本來要把葉子掃回去的。真的。可是天黑了，康妮阿姨在點名，我就跑了。我想，兩籃而已，風一吹就散開了，看不出來。\n\n口袋裡的葉子，是翻的時候跑進去的。\n\n就這一次。二十九日以前的，我連工具間都沒有去過。二十八日我整天在罰寫，康妮阿姨可以作證，罰什麼我不想說。\n\n（老先生聽完，過了一會兒才說話。）\n刀子有沒有收好？\n（泰歐說有，收在木套子裡。）\n那就好。你欠我兩籃。",
+      "glossary": [
+        {
+          "word": "點名",
+          "meaning": "一個一個叫名字，看人有沒有到齊"
+        },
+        {
+          "word": "作證",
+          "meaning": "把自己看到的說出來，讓別人相信"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q6-leaves-in-spring-p01-1",
+          "level": "infer",
+          "prompt": "三月三十日早上掃了六籃。照泰歐說的，有幾籃是樹自己掉的？",
+          "choices": [
+            "六籃，他倒出來的都給風吹走了",
+            "兩籃，只有他翻過的那兩籃才算",
+            "一籃，跟三月二十五日那天一樣多",
+            "四籃，六籃減掉他倒出來的兩籃"
+          ],
+          "answer": 3,
+          "explanation": "泰歐說「倒了一籃」「又倒了一籃」，一共兩籃。六減二是四。牆上寫著，前一天也是四籃，那四籃跟他沒有關係。"
+        },
+        {
+          "id": "q6-leaves-in-spring-p01-2",
+          "level": "evaluate",
+          "prompt": "老先生說「天天都有人半夜倒葉子」。哪一件事最能讓他重新想一想？",
+          "choices": [
+            "泰歐的刻刀，後來在自己的手上找到",
+            "老先生在六字旁邊，畫了生氣的臉",
+            "泰歐還沒有倒以前，籃數就愈來愈多了",
+            "維達會叫人來，把滿的籃子都搬走"
+          ],
+          "answer": 2,
+          "explanation": "二十五日一籃，二十七日兩籃，二十八日三籃，二十九日四籃，都是在他倒葉子以前。那幾天多出來的，要另外找原因。"
+        },
+        {
+          "id": "q6-leaves-in-spring-p01-3",
+          "level": "interpret",
+          "prompt": "老先生聽完，先問「刀子有沒有收好」。從這一句看得出什麼？",
+          "choices": [
+            "他雖然生氣，還是先擔心泰歐會不會受傷",
+            "他不相信泰歐說的話，想把刀子拿來看",
+            "他覺得刻刀很貴，想叫泰歐把刀賠給他",
+            "他忘了自己在生什麼氣，只好換個話題"
+          ],
+          "answer": 0,
+          "explanation": "刀子掉在葉子裡，手伸進去很危險。他先問刀，聽到收好了才說「那就好」，後面才算兩籃葉子的帳。"
+        }
+      ],
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "leaf-sweeper",
+      "en": "Then somebody else did it on the other days. I thought I heard something last night. It went swish, swish.",
+      "text": "那前幾天的，總有人倒。……昨天三更半夜，我好像聽見沙沙的聲音。",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "teo",
+      "expr": "excited",
+      "en": "Let's catch him! We can tie up the baskets and put something on the ground. In the morning, we'll know. I'm good at this!",
+      "text": "那我們來抓他！在籃子上綁繩子，地上鋪東西，明天早上一看就知道！我最會想這種主意了！",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "en": "Veda lends you an old sheet. You spread it under the tree and put a stone on each corner. Then you tie red string around the baskets.",
+      "listen": "sheet",
+      "text": "維達借出一條破掉的舊床單。你們把它鋪在涼香木底下，四個角用石頭壓好，籃子的蓋子綁上紅繩。守夜的卡斯帕說，今天晚上塔門他會親自關，連老鼠都要登記。葉子是從哪裡來的，明天看床單就知道。",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "床單下面也有葉子，上面反而沒有",
+          "next": "b06a"
+        },
+        {
+          "text": "繩子解開了，床單外面堆著一大堆",
+          "next": "b06b"
+        }
+      ],
+      "prompt": "傍晚，泰歐退後兩步看了看，很滿意。他問你，明天早上看到什麼，才算有人倒葉子。你說："
+    },
+    "b06a": {
+      "type": "narration",
+      "en": "Theo shakes his head. \"Leaves under the sheet were there before,\" he says. \"If someone pours them out, we'll see a pile, and the string will be open.\"",
+      "text": "泰歐想了想，搖頭。床單下面的葉子，是鋪以前就在那裡的，掃得不夠乾淨才會有。要是有人倒，葉子會堆成一堆，繩子也會解開。小龍聽得很專心，然後問床單明天可不可以借牠睡。",
+      "next": "b07"
+    },
+    "b06b": {
+      "type": "narration",
+      "en": "\"Right!\" says Theo. \"Poured leaves make a pile. Leaves from a tree land everywhere.\" He shows you with his hands.",
+      "text": "泰歐點頭，說對，倒出來的葉子會堆在一起，樹上掉的會散開，一片一片，哪裡都有。他用手比給小學徒看，一隻手倒，一隻手灑。小學徒說她懂了，叫他不要再灑了，她才剛剛掃過。",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "lia",
+      "en": "What if the leaves crawl back by themselves? My hen can help you watch them.",
+      "text": "要是葉子自己爬回來呢？我要不要也綁起來？我的母雞可以幫忙看。",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "en": "On March thirty-first, everyone gets up early. The string is still tied. The gate is still shut. But where is the sheet?",
+      "text": "三月三十一日，天剛亮，院子裡已經蹲了一圈人。繩結好好的，三個都在。塔門好好的，卡斯帕還在門縫夾了一根頭髮，頭髮也沒有斷。可是床單不見了，整條都不見了，樹下只有厚厚一片葉子。",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "dragon",
+      "en": "A thief took the sheet! And he paid us with leaves!",
+      "text": "賊把床單偷走了！還留了一大堆葉子賠我們！",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "en": "The old man moves some leaves with his broom. The sheet is still there, under all of them. They lie flat, and nobody poured them. Everyone looks up.",
+      "listen": "broom",
+      "text": "老先生伸出掃帚，在葉子上撥了一下，底下露出白白的布。床單還在，只是給蓋住了，蓋得一個角也沒有剩。葉子是散開的，一片疊著一片，躺得很平，沒有一個地方堆高。大家把頭抬起來，看著那棵樹。",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "en": "A leaf lands on the old man's hat. Another one lands on Theo's nose. Swish, swish. The tree is doing it all by itself.",
+      "text": "一片葉子就在這個時候掉下來，轉了兩圈，落在老先生的帽子上。又一片，落在泰歐的鼻子上。沙沙，沙沙，跟他前天夜裡聽到的聲音一模一樣。沒有腳印，也沒有別人，從頭到尾，都是它自己在掉。",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "teo",
+      "expr": "smile",
+      "en": "It isn't a person! It isn't me! It's the tree! Can I go now?",
+      "text": "不是人！不是我！是樹！……我可以走了嗎？",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "en": "The old man isn't laughing. He fills five baskets, and puts his hand on the tree. \"When I was small, our pear tree lost its leaves in spring,\" he says. \"It never woke up.\"",
+      "text": "老先生沒有笑。他把床單上的葉子掃起來，五籃，一片一片掃，掃得比平常慢。掃完，他把手掌貼在樹幹上，站了很長的時間。他說他小時候，家門口有一棵梨子樹，也是在春天掉葉子，掉完，就再也沒有醒過來。",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "girl",
+      "en": "Then let's give it some water. I'll carry it! With a leaf on top, I won't spill any!",
+      "text": "那我們給它喝水。我提！桶子裡放一片葉子，水就不會灑，提幾桶都可以！",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "en": "That day, you all water the tree. Theo carries eight buckets, and nobody asked him to. The dragon even gives the tree half of its bread.",
+      "listen": "bread",
+      "text": "那一天，小學徒提了六個半桶，泰歐提了八桶，沒有人叫他提。老先生替樹圍了一條舊圍巾。小龍把自己留到晚上的半塊麵包埋在樹根旁邊，埋完，走了五步，又回去挖出來，咬了一口，再埋。",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "en": "On April first, there are six baskets. The old man just sits under the tree. Leah pats the tree. \"Wake up,\" she says.",
+      "text": "四月一日早上，六籃。樹下的老先生坐在地上，掃帚橫放在旁邊，沒有在牆上畫。樹頂上看得到天空了，一塊一塊的。莉亞用手拍拍樹幹，叫它起床，跟她每天早上叫醒母雞的方法一樣。",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "leaf-sweeper",
+      "expr": "sad",
+      "en": "I shouldn't have praised it last fall for keeping its leaves. Maybe it was just holding on, all winter long.",
+      "text": "我秋天的時候，不該那樣誇它。說它不掉葉子，最懂事。它可能就一直忍著，忍到現在。",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "把掉下來的葉子撿起來，跟梨子樹的比",
+          "next": "d04a"
+        },
+        {
+          "text": "請小龍伸長脖子，去聞聞樹的上面",
+          "next": "d04b"
+        }
+      ],
+      "prompt": "沒有人知道該說什麼。你想再幫他看清楚一點。你決定："
+    },
+    "d04a": {
+      "type": "line",
+      "speaker": "leaf-sweeper",
+      "en": "The pear leaves were black. They fell to bits in my hand. But these are red and shiny. They're still soft.",
+      "text": "梨子樹那次，葉子是黑的，捲起來，一捏就碎。這個……這個是紅的，亮亮的。摸起來還軟。",
+      "next": "d04c"
+    },
+    "d04c": {
+      "type": "narration",
+      "en": "You let the dragon smell the leaf. Then it puts its nose into the lowest branch, and its ears go up.",
+      "text": "你把那片紅葉子拿給小龍聞。牠聞了聞，抬起頭，看見石椅旁邊有一根很低的樹枝，就把鼻子伸進去，吸了一大口。牠的耳朵豎了起來。",
+      "next": "d05"
+    },
+    "d04b": {
+      "type": "narration",
+      "en": "The dragon climbs onto the bench and sticks its nose into the lowest branch. It sneezes, and a shower of leaves falls on the old man.",
+      "listen": "sneezes",
+      "text": "小龍爬到石椅的椅背上，把脖子伸到最長，鼻子伸進最低的那根樹枝裡，吸了一大口。牠打了一個噴嚏，好幾十片葉子一起掉下來，全部掉在老先生身上。",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "en": "It smells cool and nice up there! It doesn't smell bad at all. It smells new, just like bean sprouts!",
+      "text": "上面涼涼的，香香的！不是壞掉的味道！是剛剛長出來的味道，跟豆芽一樣！",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "en": "You look where its nose is pointing. At the end of every branch, there are tiny new leaves. They are red too, so nobody noticed them.",
+      "listen": "tiny",
+      "text": "你站到石椅旁邊，順著小龍的鼻子往上看。每一根樹枝的最前面，都舉著一把小小的葉子，嫩嫩的，紅紅的，太薄了，太陽從後面照過來，像許多小燈籠。紅的混在紅的裡面，從底下看，誰都以為是快掉的老葉子。",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "veda",
+      "expr": "surprised",
+      "en": "But it does this every spring! Red leaves on my kitchen floor! For eight years, I thought it was your dirty shoes!",
+      "text": "它每年春天都這樣啊！我廚房的地上，一到這時候都是紅葉子，我還一直罵你們不擦鞋！罵了八年！",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "en": "Amy finds a book about trees. The old man stands up and wipes his hands before he takes it.",
+      "text": "維達說，後面書架上好像有一本寫樹的書，封面有一片壓乾的葉子。艾咪很快找了出來。那一頁從前的人讀過很多次，紙角都翻得軟軟的。老先生不坐了，站起來，把手在衣服上擦乾淨，才去接那本書。",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "寫樹的書，第十九頁",
+      "text": "【涼香木】\n\n高。老的可以長到塔的一半。樹皮有直直的裂紋，像乾掉的河。\n\n葉子搓一搓，涼而香。放在衣箱裡，蟲子不喜歡。\n\n這種樹常常害人白擔心。所以我要慢慢寫。\n\n有的樹怕冷，冬天來以前，就把葉子全部丟掉，光著身子睡覺，春天再長新的。大家看慣了，以為樹都是這樣。\n\n涼香木不丟。整個冬天，老葉子都留在樹上晒太陽。冬天的太陽很小，能晒一點是一點。所以秋天的時候，看它的人都說：這棵樹真聽話。\n\n到了春天，新的芽從枝頭鑽出來，老葉子就變紅，一片一片讓開。新的來一把，舊的走一把。前後大概一個月，最多的那幾天，像下雨一樣。\n\n第一年住在這種樹旁邊的人，都會來敲我的門，說樹要死了。我的門已經敲壞過一次。\n\n請你做一件事：抬頭。看枝頭，不要看地上。\n\n枝頭要是有嫩芽，它就在換衣服，不要吵它，也不用一直澆水，腳泡在水裡，誰都不舒服。\n\n枝頭要是光光的，折一小段，裡面乾乾脆脆，沒有一點綠，那才是真的病了，再來敲我的門。輕一點。\n\n（紙邊有不同的人寫的字。）\n第一年，敲了。\n第一年，敲了。對不起，門是我。\n第三年。今年沒有敲，帶朋友來看。朋友回去以後，也去敲了別人的門。",
+      "glossary": [
+        {
+          "word": "裂紋",
+          "meaning": "裂開的線"
+        },
+        {
+          "word": "搓",
+          "meaning": "用兩隻手來回磨"
+        },
+        {
+          "word": "枝頭",
+          "meaning": "樹枝的最前面"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q6-leaves-in-spring-p02-1",
+          "level": "infer",
+          "prompt": "照這一頁，涼香木為什麼到了春天才掉葉子？",
+          "choices": [
+            "它比別的樹怕冷，要等到天氣暖才敢掉",
+            "它把老葉子留著過冬，等新芽長出來才換",
+            "它在秋天喝的水太多，春天才會生病",
+            "它聽見有人誇它聽話，就忍著不肯掉"
+          ],
+          "answer": 1,
+          "explanation": "書上說，冬天老葉子「留在樹上晒太陽」，春天新的芽鑽出來，老葉子才「一片一片讓開」。聽話是看的人說的，樹沒有在忍。"
+        },
+        {
+          "id": "q6-leaves-in-spring-p02-2",
+          "level": "evaluate",
+          "prompt": "昨天大家替樹澆水、圍圍巾。照書上說的，今天該怎麼做？",
+          "choices": [
+            "再多澆幾桶，讓老葉子可以快一點變回綠的",
+            "把還沒有掉的老葉子，都搖下來幫它換",
+            "看看枝頭有嫩芽，就先不要再澆那麼多水",
+            "先折一段樹枝，看看裡面是不是乾的"
+          ],
+          "answer": 2,
+          "explanation": "書上說枝頭有嫩芽，「不要吵它，也不用一直澆水」。折樹枝是枝頭光光的時候才要做的。你們已經看見嫩芽了。"
+        }
+      ],
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "en": "The old man reads the page slowly. Then he takes the scarf off the tree. \"What about my eight buckets?\" asks Theo.",
+      "listen": "scarf",
+      "text": "老先生把這一頁讀得很慢，讀到「真聽話」那裡，把帽子往下拉了一點。讀完，他走到樹下，把那條舊圍巾解下來，摺好。泰歐說那八桶水怎麼辦。小學徒說，她提了六次，現在她的腳也想泡水。",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "line",
+      "speaker": "leaf-sweeper",
+      "expr": "gentle",
+      "en": "So you're just changing your clothes. Go on, then. Take your time. I'll do the sweeping.",
+      "text": "原來你是在換衣服。……換吧，換吧，慢慢換。掃地的事，有我。",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "en": "Veda wants the leaves for her garden path. It turns to mud when it rains. Theo will sweep for three days, because he owes two baskets.",
+      "listen": "mud",
+      "text": "葉子還會再掉半個月。維達說不要倒掉，菜畦中間的走道一下雨就變成爛泥，鋪一層厚厚的葉子，鞋子就不會黏在裡面。她還要在旁邊開一塊新的地。泰歐欠的兩籃，老先生說好，掃三天來還，不准用倒的。",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "「院子掃乾淨，早上灑一點水，大家走路都舒服。」",
+          "next": "e01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-leaves-swept"
+            }
+          ]
+        },
+        {
+          "text": "「在樹下留一圈不要掃，給她們跳，好不好？」",
+          "next": "f01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-leaves-ring"
+            }
+          ]
+        }
+      ],
+      "prompt": "樹下的葉子又厚了一層，莉亞已經站在旁邊，兩隻腳併在一起，準備要跳。老先生拿著掃帚看看她，又看看你。你說："
+    },
+    "e01": {
+      "type": "narration",
+      "en": "Theo sweeps for three days. On the first day he is too fast, and the leaves fly away. By the third day he is slow, and they follow his broom.",
+      "listen": "slow",
+      "text": "泰歐掃了三天。第一天掃得太快，葉子從他身邊飛走，他追，老先生坐在石椅上看，說你跑啊，我不追你。第三天，他掃得比誰都慢，一下一下，葉子乖乖跟著掃帚走。他說，原來要跟它們走一樣快。",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "灑過水的早上",
+      "text": "葉子掉到四月中，才慢慢少了。\n\n老先生每天早上掃完，提一桶水，用手潑在空地上。水落下去，灰塵就不飛了，地變成深深的顏色，有一股涼涼的味道。小學徒說她也會潑。她潑得比較遠，潑到了剛走出來的泰歐。\n\n「這次不是我自己弄的！」泰歐指著溼掉的袍子，要大家作證。\n\n菜畦的走道鋪滿了舊葉子，踩起來沙沙響。維達在旁邊開了一塊新地，撒了南瓜子，她說南瓜最不挑，哪裡都肯長。撒完她站在那裡看，看了一會兒，彎下腰，把其中一顆挖出來，換了一個方向，再埋回去。\n\n「有差嗎？」你站在旁邊問她。\n\n「應該沒有。我看它那樣躺，不太舒服。」\n\n過了一個多月，涼香木一片老葉子也沒有了，整棵樹都是新的，亮得像有人爬上去一片一片擦過。南瓜藤爬過第一塊石頭，正在考慮第二塊。\n\n你一走進院子，老先生就把你拉到牆邊，要給你看他的帳。五月一日，零籃。五月二日，零籃。後面連著十幾個零，每一個零裡面，都畫了一張笑臉。\n\n「明年春天，」他說，「它又要換了。明年我不會嚇到了。」\n\n他想了想，走回工具間，在門的裡面用木炭寫了一行大字。他說人老了會忘記，寫給自己看的。\n\n你湊過去看。上面寫著：「抬頭！」",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "ending",
+      "endingId": "yard-swept-clean",
+      "title": "樹在春天換衣服",
+      "entry": "老先生以為有人半夜倒葉子，追著泰歐跑了三圈。泰歐只倒過兩籃，其他都是樹自己掉的。涼香木整個冬天留著老葉子晒太陽，春天長新芽才換。現在院子每天早上灑水，聞起來像剛洗好的碗。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 15
+        }
+      ]
+    },
+    "f01": {
+      "type": "narration",
+      "en": "\"No, no,\" says the old man. Then he sweeps the whole yard, but he walks all the way around the tree. He leaves a big ring of leaves.",
+      "listen": "ring",
+      "text": "老先生說不行，樹下亂七八糟的，像什麼樣子。說完他就去掃別的地方了，掃到涼香木旁邊，繞了一個大圈，剛剛好繞過去。小學徒跟在後面，把漏掉的一片撿起來，很小心地放回圈子裡。",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "忘記掃的那一圈",
+      "text": "莉亞是第一個跳進去的。\n\n老先生本來裝作沒看見，看見她跑起來，就裝不下去了，喊了一聲等一下，拿著耙子走過來，把葉子堆翻了一遍。他翻出兩顆石頭、一根尖尖的樹枝，還有泰歐找了一個禮拜的襪子。\n\n「好了。」他說，「我什麼都沒看見。」\n\n莉亞跳進去，沙的一聲，人不見了，只剩下兩條辮子。過了一下，葉子裡伸出一隻手，抓著一把紅葉子往上丟。小學徒把水桶放好，也跳。泰歐說他十三歲了，不玩這個，他只是要進去拿襪子。\n\n他拿襪子拿了一個下午。\n\n小龍跳得最遠。牠從石椅上飛下去，掉在正中間，把一半的葉子都噴到外面。「你有翅膀，她們沒有。」老先生對牠說完，轉頭看莉亞和小學徒，「妳們從地上跳。」他把噴出去的葉子掃回來，掃成圓圓的一圈，掃得比原來還整齊。\n\n「您不是說沒看見嗎？」你問。\n\n「我是沒看見。」他說，「我是用聽的。」\n\n葉子掉到四月中才停。走道上也鋪了厚厚一層，下過雨，鞋底不黏泥。維達在旁邊撒了南瓜子，莉亞每天去問它們起床了沒有。\n\n五月的太陽有點大。你走進院子，涼香木的新葉子長滿了，樹下一整圈都是影子，地上那圈舊葉子爛了一半，軟軟的，黑黑的，踩下去有土的味道。幾棵小小的草從裡面鑽出來。\n\n「要不要掃掉？」你問老先生。\n\n「掃什麼？」他戴著草帽，坐在石椅上，眼睛看著別的地方，「那裡有東西嗎？」",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "ending",
+      "endingId": "ring-of-leaves",
+      "title": "有一圈葉子忘記掃",
+      "entry": "春天掉葉子的只有涼香木，老先生以為它要死了，替它圍了圍巾。小龍聞到新芽的味道，我們才知道要抬頭看。老葉子鋪了走道，樹下留了一圈，莉亞她們天天跳，老先生每天都說他忘了掃。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 15
+        }
+      ]
+    }
+  }
+}
