@@ -1,3 +1,4 @@
+import { ferryGround } from './wharf.ts';
 import { sample, type Realm } from '../../../src/engine/realm.ts';
 import { approaches, type Approach, type Bed } from './channel.ts';
 
@@ -111,4 +112,5 @@ export function storyGround(g:Paint,r:Realm,X:number,Y:number,tile:number,soil:I
       }
     }
   }
+  ferryGround(g,r,X,Y,tile,stamp);
 }

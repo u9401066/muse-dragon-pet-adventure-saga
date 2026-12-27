@@ -27,7 +27,7 @@ function shade(g: Paint, x: number, y: number, r: number): void {
   g.fillStyle = v; g.fillRect(-1, -1, 2, 2); g.restore();
 }
 
-export function paintRoad(g: Paint, t: Trek, art: Art, view: { width: number; height: number; dpr: number }, look: Look, signs: readonly (Sign | undefined)[], light: RoadLight, sight = 0): void {
+export function paintRoad(g: Paint, t: Trek, art: Art, view: { labelFont: string; width: number; height: number; dpr: number }, look: Look, signs: readonly (Sign | undefined)[], light: RoadLight, sight = 0): void {
   const { region: r, x, off } = t, zoom = lens(view.width, view.height), w = view.width / zoom, h = view.height / zoom, y = roadY(r, x) + off, places = kingdom.regions[r]!.stops;
   // 塔樓和書庫前稍稍抬高視線
   const tall = max(clamp((x - WIDTH + 430) / 320, 0, 1), r === 1 ? clamp((430 - abs(x - (WIDTH * 2) / 3)) / 320, 0, 1) : 0);
@@ -47,7 +47,7 @@ export function paintRoad(g: Paint, t: Trek, art: Art, view: { width: number; he
     labels.push([name,u,v]);
   };
   const drawLabel = ([name,u,v]: [string, number, number]) => {
-    g.save(); g.font = `bold 16px 'Kai Game', serif`; g.textAlign = 'center';
+    g.save(); g.font = view.labelFont; g.textAlign = 'center';
     const n = g.measureText(name).width * 0.5 + 17;
     // 牌子留在畫面裡，不被邊緣切掉
     g.translate(clamp(round(u), left + (n + 10) / zoom, left + w - (n + 10) / zoom), round(v)); g.scale(1 / zoom, 1 / zoom);

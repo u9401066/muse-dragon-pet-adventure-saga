@@ -1,3 +1,4 @@
+import { mapFont } from '../../map/lettering.ts';
 import { WIDTH, roadY, branches, SPEED } from './route.ts';
 import {exploredDepths,reveal,mist} from './mist.ts';
 import { drawTerrain } from './terrain.ts';
@@ -246,8 +247,9 @@ function station(i:number,u:number,v:number){
   stamp(l,u-half-3,v+7);stamp(rhs,u+half+6,v+12);
   return height;
 }
+const labelFont=`bold 16px ${mapFont('kai')}`;
 function label(name:string,x:number,y:number){
-  g.save();g.font='bold 16px "Noto Serif TC",serif';g.textAlign='center';
+  g.save();g.font=labelFont;g.textAlign='center';
   const n=g.measureText(name).width*.5+17;
   g.translate(Math.round(x),Math.round(y));g.scale(1/zoom,1/zoom);
   g.fillStyle='#462515f2';g.strokeStyle='#e8c782';g.lineWidth=1.5;

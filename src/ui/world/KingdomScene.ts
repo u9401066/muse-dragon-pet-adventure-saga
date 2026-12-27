@@ -5,12 +5,14 @@ import { bankGuard } from '../../../assets/map/banks054/channel.ts';
 import { Shadows } from '../../../assets/map/route-depth/shadows.ts';
 import { routeWeight } from '../../../assets/maps/route-land/route.ts';
 /** 王國：五個大區、海岸與王畿連成一片，每區從這頭走到那頭約五分鐘（docs/world-map.md） */
+import { Ferry } from './ferry.ts';
 import { Halo } from './halo.ts';
 import Phaser from 'phaser';
 import { Trail as GroundTrail } from '../../../assets/map/atlas/Trail.ts';
 import { align, mayPass, onBridge, walking } from '../../../assets/map/crossings070/bridges.ts';
 import { Outdoors } from '../../../assets/map/daylight/outdoors.ts';
 import { lens } from '../../../assets/maps/expedition/scale.ts';
+import { Boarding } from '../../engine/ferry.ts';
 import { latLon } from '../../engine/map.ts';
 import { paceOf, sample, SCALE, STROLL, type Pt, type Realm } from '../../engine/realm.ts';
 import { Country, type Mark, type Tale } from './country.ts';
@@ -33,9 +35,7 @@ export class KingdomScene extends Phaser.Scene {
   private country!: Country;
   private daylight!: Outdoors;
   private pace = new Pace();
-  private boat!: Phaser.GameObjects.Image;
-  /** 靠近畫面的船沿，蓋住人的腳，看起來才坐在船裡 */
-  private rim!: Phaser.GameObjects.Image;
+  private ferry!: Ferry;
   private blank!: Blank;
   private ripples = new Ripples();
   private shimmer!: Phaser.GameObjects.Graphics;
@@ -54,10 +54,12 @@ export class KingdomScene extends Phaser.Scene {
   private stepped = 0;
   /** 沿路走：還沒走完的路點 */
   private path: Pt[] = [];
+  private boarding!: Boarding;
   private greeted = new Set<number>();
   constructor() { super('kingdom'); }
 
   create(data: KingdomInit): void {
+    this.boarding = new Boarding(text=>emit('hint',text));
     this.d = data; this.near = null; this.spot = -1; this.mark = null; this.path = []; this.greeted.clear(); this.stuck = 0; this.tick = 999;
     const { realm, still } = data, [W, H] = realm.k.size, cam = this.cameras.main;
     let [x, y] = realm.settle(...data.at);
@@ -87,12 +89,11 @@ export class KingdomScene extends Phaser.Scene {
     this.party.interest = () => this.country.interest(this.party.dragon);
     this.shimmer = this.add.graphics().setDepth(-8);
     this.air = this.add.graphics().setDepth(89980).setScrollFactor(1);
-    this.boat = this.add.image(0, 0, 'boat').setOrigin(0.5, 0.85).setScale(0.3).setVisible(false);
+    this.ferry = new Ferry(this, this.party, still, realm);
     // 新增的見聞共用一圈提示，走到附近才亮。每幀不再逐一更新 68 圈。
     this.roadside = new Halo(this, 'folk', 48, still);
     this.roadside.update(0, 0, 0, false, false, 0);
     this.halos = [...data.places.flatMap((q) => [q.at, ...(q.isle ? [q.isle] : [])].map((at) => ({ at, wide: 92, kind: 'door' as const }))), ...realm.spots.map((s) => ({ at: s.at, wide: 64, kind: 'folk' as const })), ...data.marks.filter(m => !m.reach).map((m) => ({ at: m.at, wide: 56, kind: 'folk' as const }))].map(({ at, wide, kind }) => ({ at, state: -1, halo: new Halo(this, kind, wide, still) }));
-    this.rim = this.add.image(0, 0, 'boat').setVisible(false);
     this.blank = new Blank(this, 'kingdom-blank', W * S, H * S, FOG, 0.62);
     this.blank.image.setDepth(89990);
     // 舊存檔的足跡隔得比較開，讀檔時擦大一點，走過的路才連得起來
@@ -102,7 +103,7 @@ export class KingdomScene extends Phaser.Scene {
     cam.startFollow(this.party, false, 0.14, 0.14, 0, 24); this.compose(true);
     this.country.stream(this.party.x - cam.followOffset.x, this.party.y - cam.followOffset.y, cam.width / cam.zoom, cam.height / cam.zoom);
     data.first?.finishEntry();
-    this.party.moveTo(this.party.x, this.party.y, 16);
+    this.ferry.moveTo(this.party.x, this.party.y, 16, hold.on, realm.ground(x, y) === 'b', this.time.now);
   }
 
   private compose(first: boolean) {
@@ -178,31 +179,31 @@ export class KingdomScene extends Phaser.Scene {
         p.x=next.x/S; p.y=next.y/S;
       }
     }
+    const offer = !hold.on && this.boarding.step(realm, x, y, p, pushed, this.path.at(-1));
     const went = Math.hypot(p.x - x, p.y - y);
     if (!assist && !this.path.length) this.feel(dt, went, v * Math.hypot(go.x, go.y), x, y);
     else this.stuck = 0;
+    if (offer) {
+      const remaining = this.path;
+      this.halt(); this.pace.stop(); paths.release();
+      emit('ferry', { ...offer, choose: board => {
+        offer.choose(board);
+        if (board && remaining.length) { this.path = remaining; emit('guiding', true); }
+      } });
+    }
     // 沿路走時若被卡住，就停下來讓孩子自己走
     if (!hold.on && (this.path.length || assist) && (go.x || go.y) && went < v * 0.05) {
       if ((this.stalled += dt) > 900) { this.stalled = 0; this.halt(); paths.release(); }
     } else this.stalled = 0;
     this.shadows.strength = routeWeight(realm, p.x * S, p.y * S);
     this.party.ringStrength = 1 - .62 * this.shadows.strength;
-    this.party.moveTo(p.x * S, p.y * S, dt, hold.on);
+    const ground = realm.ground(p.x, p.y), sea = ground === 'b';
+    this.ferry.moveTo(p.x * S, p.y * S, dt, hold.on, sea, time);
     this.compose(false);
     this.daylight.update(delta, this.party, hold.on);
-    const ground = realm.ground(p.x, p.y), sea = ground === 'b';
     this.groundTrail?.update(this.party.x, this.party.y, ground, dt);
     if (!sea && (this.stepped += went * S) > CYCLE.hero / 2) { this.stepped %= CYCLE.hero / 2; emit('step', onBridge(realm,p.x*S,p.y*S)?.gate.material ?? (ground === '=' ? 'stone' : 'grass')); }
-    if (sea && (this.boat.texture.key === 'boat' || Math.hypot(go.x, go.y) > 0.1)) {
-      const side = Math.abs(go.x) >= Math.abs(go.y), art = `life-boat-${side ? 'side' : go.y > 0 ? 'front' : 'back'}`;
-      if (this.textures.exists(art)) { this.boat.setTexture(art).setFlipX(side && go.x < 0); this.boat.setScale(104 / this.boat.width); }
-    }
-    const roll = sea && !still ? Math.sin(time * 0.0022) : 0;
-    this.boat.setVisible(sea).setPosition(this.party.x, this.party.y + 16 + roll).setRotation(roll * 0.016).setDepth(this.party.y - 1);
-    const { boat, rim } = this, edge = boat.texture.key.endsWith('front') ? 0.65 : boat.texture.key.endsWith('back') ? 0.73 : boat.texture.key.endsWith('side') ? 0.49 : 1;
-    rim.setVisible(sea && edge < 1).setTexture(boat.texture.key).setOrigin(boat.originX, boat.originY).setPosition(boat.x, boat.y).setScale(boat.scaleX).setFlipX(boat.flipX).setRotation(boat.rotation).setDepth(this.party.y + 2);
-    rim.setCrop(0, boat.height * edge, boat.width, boat.height * (1 - edge));
-    this.party.dragon.setAlpha(sea ? 0 : 1); this.party.guide.setAlpha(sea ? 0 : 1);
+    if (sea) this.stepped = 0;
     // 王國光圈只有門口與居民兩種，沒有任務光圈的脈動。只在跨過距離門檻時更新。
     for (const marker of this.halos) {
       const [a, b] = marker.at, dx = a - p.x, dy = b - p.y;

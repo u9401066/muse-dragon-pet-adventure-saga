@@ -1,5 +1,6 @@
 /** 長路：城鎮之間要走上幾分鐘的大道，路旁有十條小路（docs/long-roads.md） */
 import { useEffect, useRef, useState } from 'react';
+import { mapFont } from '../../../assets/map/lettering.ts';
 import { SPEED, WIDTH, branches } from '../../../assets/maps/expedition/route.ts';
 import { media } from '../../../assets/runtime/media.ts';
 import { taleArt } from '../art.ts';
@@ -35,7 +36,7 @@ export function LongRoad({ trek, art, save, free, hidden, onTown, onTale, onPost
     const el = canvas.current!, g = el.getContext('2d', { alpha: false })!, still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || save.settings.reducedMotion;
     const light = new RoadLight();
     const look: Look = { face: '-side', flip: false, gone: 0, walking: false, pet, suit, still };
-    const view = { width: 0, height: 0, dpr: Math.min(2, window.devicePixelRatio || 1) };
+    const view = { labelFont: `bold 16px ${mapFont('kai')}`, width: 0, height: 0, dpr: Math.min(2, window.devicePixelRatio || 1) };
     let frame = 0, last = 0, step = 0, key = '', drawn = false, beat = 0, from = 0;
     const size = () => { view.width = el.clientWidth; view.height = el.clientHeight; el.width = Math.round(view.width * view.dpr); el.height = Math.round(view.height * view.dpr); drawn = false; };
     const watch = new ResizeObserver(size); watch.observe(el); size();
