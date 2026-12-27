@@ -1,0 +1,59 @@
+diff --git a/src/ui/Stones.tsx b/src/ui/Stones.tsx
+index d9a0d206..0c4045ed 100644
+--- a/src/ui/Stones.tsx
++++ b/src/ui/Stones.tsx
+@@ -10,4 +10,6 @@ import liFont from './fonts/moe-li.ttf';
+ import { Leave } from './Leave.tsx';
+ import { voice } from './voice.ts';
++import shards from '../../assets/ui/stone-shards.webp';
++const rock = { '--rock': 'url(' + shards + ')' } as React.CSSProperties;
+
+ /** 教育部隸書不能縮小，整套有 5 MB，看到東方的石頭才下載 */
+@@ -27,5 +29,5 @@ const Carved = ({ stone, at, li: ready }: { stone: Stone; at: number; li: Ready
+ /** 排好的一整排 */
+ function Row({ stone, li: ready }: { stone: Stone; li: Ready }) {
+-  return <ol className="stonerow" aria-label="從最早到最晚">{STYLES[stone.line].map(([name, look], i) => <li key={name}><Carved stone={stone} at={i} li={ready} /><b>{name}</b><small>{look}</small></li>)}</ol>;
++  return <ol className="stonerow" style={rock} aria-label="從最早到最晚">{STYLES[stone.line].map(([name, look], i) => <li key={name}><Carved stone={stone} at={i} li={ready} /><b>{name}</b><small>{look}</small></li>)}</ol>;
+ }
+ const Note = ({ stone }: { stone: Stone }) => <aside className="remark"><small>手札小註</small><b>{stone.note.title}</b><p>{stone.note.text}</p>
+@@ -55,8 +57,8 @@ export function StoneSheet({ stone, save, act, onClose }: { stone: Stone; save:
+       {step === 'sort' && <>
+         <p className="ask-text">讀完故事，把四片石頭從最早排到最晚。</p>
+-        <div className="slots" role="group" aria-label="排好的石頭，點一下可以拿下來">{[0, 1, 2, 3].map((i) => { const p = placed[i]; return <button key={i} type="button" className="slot" disabled={p === undefined}
++        <div className="slots" style={rock} role="group" aria-label="排好的石頭，點一下可以拿下來">{[0, 1, 2, 3].map((i) => { const p = placed[i]; return <button key={i} type="button" className="slot" disabled={p === undefined}
+           aria-label={p === undefined ? `第 ${i + 1} 格，空的` : `第 ${i + 1} 格：${looks[p]![1]}`} onClick={() => setPlaced(placed.filter((q) => q !== p))}>
+           {p === undefined ? <i>{i === 0 ? '最早' : i === 3 ? '最晚' : i + 1}</i> : <Carved stone={stone} at={p} li={ready} />}</button>; })}</div>
+-        <div className="shards">{order.map((p) => <button key={p} type="button" className="shard" disabled={placed.includes(p)} onClick={() => { sound.play('tap'); setPlaced([...placed, p]); }}>
++        <div className="shards" style={rock}>{order.map((p) => <button key={p} type="button" className="shard" disabled={placed.includes(p)} onClick={() => { sound.play('tap'); setPlaced([...placed, p]); }}>
+           <Carved stone={stone} at={p} li={ready} /><small>{looks[p]![1]}</small></button>)}</div>
+         {ready === 'none' && <p className="soft">有一片的字沒有載下來。看下面的說明，一樣排得出來。</p>}</>}
+diff --git a/src/ui/stones.css b/src/ui/stones.css
+index fec97099..cc90c565 100644
+--- a/src/ui/stones.css
++++ b/src/ui/stones.css
+@@ -19,2 +19,14 @@
+ .stoneshelf { margin-block: 10px; border-block: 1px solid #9a6a38; } .stoneshelf > summary { cursor: pointer; line-height: 44px; color: var(--red); font: 700 1em/44px var(--kai); }
+ @media (min-width: 480px) { .shards, .stonerow { grid-template-columns: repeat(4, minmax(0, 1fr)); } .shard [class*=sea], .stonerow [class*=sea] { font-size: 24px; } }
++
++/* 裂邊只跟著位置，不能從圖案猜出年代。保留字型、空格與鍵盤焦點。 */
++.shards .shard, .slots .slot:not(:disabled), .stonerow li {
++  background: var(--rock) var(--edge,0%) 50% / 400% 100% no-repeat;
++  border-color: transparent;
++  box-shadow: none;
++  text-shadow: 0 1px 2px #fff7d8;
++}
++.shards .shard, .stonerow li { padding: 13px 10px; }
++.shards > :nth-child(2), .slots > :nth-child(2), .stonerow > :nth-child(2) { --edge: 33.3333%; }
++.shards > :nth-child(3), .slots > :nth-child(3), .stonerow > :nth-child(3) { --edge: 66.6667%; }
++.shards > :nth-child(4), .slots > :nth-child(4), .stonerow > :nth-child(4) { --edge: 100%; }
+diff --git a/src/ui/world/ZoneScene.ts b/src/ui/world/ZoneScene.ts
+index 00e491a1..efa99ec7 100644
+--- a/src/ui/world/ZoneScene.ts
++++ b/src/ui/world/ZoneScene.ts
+@@ -210,5 +210,5 @@ export class ZoneScene extends Phaser.Scene {
+     this.clearAir = undefined;
+     this.streetAir(lights, W, H);
+-    this.daylight = room ? null : new Outdoors(this, data.still, this.party, lights, map.id);
++    this.daylight = room ? null : new Outdoors(this, data.still, this.party, lights, map.id, map);
+     this.frame(W, H, !!room);
+     if (room) mountRoom(this, map, room, dpr, HUD_TOP, below());

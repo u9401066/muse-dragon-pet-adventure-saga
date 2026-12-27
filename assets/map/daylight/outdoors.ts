@@ -1,3 +1,5 @@
+import type { Zone } from '../../../src/content/schema.ts';
+import { Wildlife } from './wildlife.ts';
 import { Seasonal, sites } from './scenery.ts';
 import { lampsByKey } from '../../maps/boroughs/index.ts';
 import { StationLayer } from '../../maps/station-life/layer.ts';
@@ -18,6 +20,7 @@ const relief: Record<string, readonly [number, number][]> = {
 
 /** 遠景與霧仍由地圖自行繪製。色層只佔一個螢幕，任務標記與名牌在上層。 */
 export class Outdoors {
+  private wildlife?: Wildlife;
   private season?: Seasonal;
   private stations?: StationLayer;
   private horizon: Image | undefined;
@@ -29,7 +32,7 @@ export class Outdoors {
   private texture: Phaser.Textures.CanvasTexture;
   private pools = new Map<Image, Image | undefined>();
 
-  constructor(private scene: Phaser.Scene, private still: boolean, party: Position, lights?: Lights, zone?: string) {
+  constructor(private scene: Phaser.Scene, private still: boolean, party: Position, lights?: Lights, zone?: string, town?: Zone) {
     const key = lights ? 'zone-sky' : 'kingdom-sky';
     this.texture = scene.textures.addCanvas(key, this.frame)!;
     this.tint = scene.add.image(0, 0, key).setDepth(lights ? 90002 : 89995).setScrollFactor(0);
@@ -38,6 +41,7 @@ export class Outdoors {
     this.torch = scene.add.image(0, 0, 'night-torch').setDepth(this.tint.depth + 1).setDisplaySize(206, 172).setBlendMode('ADD');
     if (lights) {
       this.relight(lights);
+      if (town && !still) this.wildlife = new Wildlife(scene, town);
       if (zone && sites[zone]) this.season = new Seasonal(scene, zone, still, sun.term);
     } else {
       this.stations = new StationLayer(scene, still);
@@ -91,6 +95,7 @@ export class Outdoors {
     this.season?.update(sun.term, dt, paused);
     const hour = sun.step(dt, this.still, paused);
     this.stations?.update(hour, dt, paused);
+    this.wildlife?.update(hour, dt, paused);
     const cam = this.scene.cameras.main;
     const fresh = this.sky.refresh(hour);
     const { lamps, night, dawn, dusk } = this.sky.light;
