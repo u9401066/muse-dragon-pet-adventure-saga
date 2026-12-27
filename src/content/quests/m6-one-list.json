@@ -544,7 +544,7 @@
     "c17": {
       "type": "narration",
       "text": "奧娜跟在後面，朝你點了一下頭。最後下車的是寇爾，他從東橋回穀窖看大家，才住兩天，信差就到了。他看見你臉上的墨水，桌上涼掉的湯，還有你張不開的那隻手。",
-      "en": "Ona gets down too, and then Kober. He looks at the ink on your face, your cold soup, and your tired hand.",
+      "en": "Ona gets down too, and then Cole. He looks at the ink on your face, your cold soup, and your tired hand.",
       "next": "c18"
     },
     "c18": {
@@ -577,7 +577,7 @@
     "c22": {
       "type": "narration",
       "text": "葛蘭從塔裡走出來，寇爾看見他，馬上站直了，跟從前在石門口一樣。兩個人隔著幾步，誰也不知道要先說什麼。後來是葛蘭先走過去，看著他的眼睛下面，看得很仔細。",
-      "en": "Glenn comes out of the tower. Kober stands up very straight, as he did at the gate. They look at each other.",
+      "en": "Glenn comes out of the tower. Cole stands up very straight, as he did at the gate. They look at each other.",
       "next": "c23"
     },
     "c23": {
@@ -611,7 +611,7 @@
     "d01": {
       "type": "narration",
       "text": "那天晚上，寇爾陪你走到送信的木箱旁邊。箱子上寫著：「往南，隔天出發。」少了四十袋的那天夜裡，你已經投過一封，是給湯瑪的。那個時候，你第一個想到的人就是他。信應該三天前就到石磨鎮了。",
-      "en": "That night, Kober walks with you to the letter box. You wrote to Thomas five days ago. He got the letter three days ago, you think.",
+      "en": "That night, Cole walks with you to the letter box. You wrote to Thomas five days ago. He got the letter three days ago, you think.",
       "next": "d02"
     },
     "d02": {
@@ -663,19 +663,19 @@
     "d05a": {
       "type": "narration",
       "text": "你寫完「我一個人做不完」這幾個字，看了好一陣子。以前你寫信給別人，都是問他們需不需要幫忙。寇爾探頭看了一眼，說寫得很好，他當年要是會寫這句，就少站好幾年。",
-      "en": "You look at the words, \"I cannot do this alone.\" You never wrote that before. Kober says it is a good line. He never learned to write it.",
+      "en": "You look at the words, \"I cannot do this alone.\" You never wrote that before. Cole says it is a good line. He never learned to write it.",
       "next": "d06"
     },
     "d05b": {
       "type": "narration",
       "text": "你寫的是秤。達克的礦場領糧少一勺，少了九年才知道，所以現在看到秤，他都要翻過來看看底下。寇爾看了點點頭，說有人請他來教，達克會把帽子戴正，今天晚上就想出發。",
-      "en": "You write about scales. Dirk's mine lost one scoop every time for nine years, so now he looks under every scale. Kober says Dirk will be proud to come.",
+      "en": "You write about scales. Dirk's mine lost one scoop every time for nine years, so now he looks under every scale. Cole says Dirk will be proud to come.",
       "next": "d06"
     },
     "d06": {
       "type": "narration",
       "text": "你把信投進箱子，掉下去一點聲音也沒有。回到長桌旁邊，你把厚簿子打開，從中間小心地拆成兩半，九百四十行那一半自己留著，後面空白的那一半，推到寇爾面前。",
-      "en": "You drop the letter into the box. Back at the table, you take your thick book apart. You give the empty half to Kober.",
+      "en": "You drop the letter into the box. Back at the table, you take your thick book apart. You give the empty half to Cole.",
       "next": "d07"
     },
     "d07": {
@@ -695,7 +695,7 @@
     "d09": {
       "type": "narration",
       "text": "你瞪了小龍一眼，瞪到一半自己先笑出來。這是三天以來你第一次笑，臉上乾掉的墨水裂開來，癢癢的。寇爾在他那一半的第一行，慢慢寫下六個名字，羅倫，羅倫的太太，丹娜，兩個弟弟妹妹，小栗。",
-      "en": "You start to laugh. It is your first laugh in three days. On line one of his half, Kober writes six names. They are Lorren's family.",
+      "en": "You start to laugh. It is your first laugh in three days. On line one of his half, Cole writes six names. They are Lorren's family.",
       "next": "t02"
     },
     "t02": {
@@ -717,7 +717,7 @@
     "d10": {
       "type": "narration",
       "text": "這些事，那天晚上你一件也不知道。你只知道長桌上多了一盞燈，對面坐了一個字很醜的人。輪到你去睡覺的時候，寇爾把你的筆拿過去，削尖了，放在你明天坐下來伸手就拿得到的地方。",
-      "en": "That night, you know nothing about this. You only know that someone is sitting across the table. When you go to sleep, Kober makes your pen sharp for tomorrow.",
+      "en": "That night, you know nothing about this. You only know that someone is sitting across the table. When you go to sleep, Cole makes your pen sharp for tomorrow.",
       "next": "end"
     },
     "end": {
