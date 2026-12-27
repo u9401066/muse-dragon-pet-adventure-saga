@@ -25,7 +25,9 @@ const PEOPLE = new Set(['Teacher', 'Dad', 'Sylvie', 'Finn', 'Martha', 'Tilly', '
   'Mom', 'Nico', 'Las', 'Barken', 'Nora', 'Edd', 'Mori', 'Torben', 'Mira', 'Glenn', 'Elaine', 'Rhodes', 'Maree', 'Cyrus', 'Locke', 'Sean', 'Joanna', 'Elsa', 'Leah', 'Rose', 'Tina', 'Linnie']);
 const bare = (w: string): string => w.replace(/[.,!?]/g, '').replace(/'s$/, '');
 const words = (en: string): string[] => en.slice(0, -1).split(' ');
-const whole = (w: string): RegExp => new RegExp(`(?<![\\w-])${w}(?![\\w-])`);
+const whole = (w: string): RegExp => new RegExp(`(^|[^\\w-])${w}(?![\\w-])`);
+/** 把句子裡整個的字換掉（連字號算同一個字） */
+const swap = (en: string, w: string, to: string): string => en.replace(whole(w), (_, before: string) => before + to);
 
 /** 一句可以拿來出題的條件：一個完整的句子、3–12 個字、沒有引號和刪節號、沒有陌生的名字；中文不長，也是一句 */
 export function quotable(en: string, zh: string): boolean {
@@ -40,7 +42,7 @@ const inLine = ([, gloss, said]: HeardWord): string => said ?? gloss;
 export function flaws(l: HeardLine): string[] {
   const four = [l.w, ...l.x], n = words(l.en).length, bad: string[] = [];
   if (!quotable(l.en, l.zh)) bad.push('句子不合條件');
-  if (l.en.split(whole(l.w[0])).length !== 2) bad.push('挖空的字要剛好出現一次');
+  if (l.en.split(whole(l.w[0])).length !== 3) bad.push('挖空的字要剛好出現一次');
   if (!l.zh.includes(inLine(l.w))) bad.push('中文裡找不到這個字的意思');
   if (new Set(four.map(([en]) => en.toLowerCase())).size < 4 || new Set(four.map(([, zh]) => zh)).size < 4 || new Set(four.map(inLine)).size < 4) bad.push('四個字有重複');
   if (l.o && new Set([l.en, ...l.o.map((o) => ordered(l.en, o))]).size < 4) bad.push('排字的四種排法有重複');
@@ -51,7 +53,7 @@ export function flaws(l: HeardLine): string[] {
 export const alive = (l: HeardLine, en: string | undefined): boolean => !!en?.includes(l.en);
 
 /** 換掉一個字的英文句子與中文意思 */
-const swapEn = (l: HeardLine, to: HeardWord): string => l.en.replace(whole(l.w[0]), to[0]);
+const swapEn = (l: HeardLine, to: HeardWord): string => swap(l.en, l.w[0], to[0]);
 const swapZh = (l: HeardLine, to: HeardWord): string => l.zh.split(inLine(l.w)).join(inLine(to));
 /** 照字序排出來的句子；換到前面的字改大寫，讓開頭的大小寫不會洩漏答案 */
 function ordered(en: string, code: string): string {
@@ -86,7 +88,7 @@ export function heardRef(id: string): { grade: number; n: number; kind: HeardKin
 export function heardQuestion(grade: number, l: HeardLine, kind: HeardKind, told: Told): Question | undefined {
   const filed = FILED[grade], id = heardId(grade, l, kind), full = `整句是「${l.en}」，意思是「${l.zh}」`;
   if (!filed || (kind === 5 && !l.o)) return undefined;
-  const d = kind === 1 ? { q: `「${l.zh}」\n海語怎麼說？少了一個字：\n${l.en.replace(whole(l.w[0]), '___')}`, a: l.w[0], w: l.x.map(([en]) => en), s: gloss(l) + full }
+  const d = kind === 1 ? { q: `「${l.zh}」\n海語怎麼說？少了一個字：\n${swap(l.en, l.w[0], '___')}`, a: l.w[0], w: l.x.map(([en]) => en), s: gloss(l) + full }
     : kind === 3 ? { q: `「${l.zh}」\n這句話，用海語要怎麼說？`, a: l.en, w: l.x.map((x) => swapEn(l, x)), s: gloss(l) + full }
     : kind === 5 ? { q: `「${l.zh}」\n這句海語的字散開了。哪一句排對了？`, a: l.en, w: l.o!.map((o) => ordered(l.en, o)), s: `排好是「${l.en}」。${l.o!.map((o) => misplaced(l.en, o)).filter((s, i, all) => all.indexOf(s) === i).join('；')}。` }
     : { q: `${l.en}\n這句海語是什麼意思？`, a: l.zh, w: l.x.map((x) => swapZh(l, x)), s: gloss(l) + full };

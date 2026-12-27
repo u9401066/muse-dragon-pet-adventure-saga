@@ -1,5 +1,6 @@
 /** 存檔放哪裡：能寫入帳號才用雲端，否則存在裝置上 */
 import { afterEach, expect, test } from 'bun:test';
+import { parseSave } from '../src/save/schema.ts';
 import { openBackend } from '../src/ui/storage.ts';
 
 const g = globalThis as unknown as { window?: unknown; localStorage?: unknown };
@@ -39,4 +40,13 @@ test('平台說不準時先試寫一次；被拒絕就存在裝置上', async ()
 test('只是一時連不上，不會把雲端的書換成裝置上的空書架', async () => {
   visit(null, 'unavailable');
   expect((await openBackend()).where).toBe('cloud');
+});
+
+test('一本壞掉，另外兩本照常讀得到，壞掉的原文也還在', async () => {
+  const { local } = visit(false);
+  local.set('dragon-book-1', '{"ok":1}'); local.set('dragon-book-2', '{"player":'); local.set('dragon-book-3', '{"ok":3}');
+  const b = await openBackend();
+  expect(await Promise.all([0, 1, 2].map((i) => b.read(i)))).toEqual([{ ok: 1 }, '{"player":', { ok: 3 }]);
+  expect(() => parseSave('{"player":')).toThrow();
+  expect(local.get('dragon-book-2')).toBe('{"player":');
 });

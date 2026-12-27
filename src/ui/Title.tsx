@@ -42,17 +42,17 @@ const keptIn = (slots: Slot[] | null): Kept[] => (slots ?? []).flatMap((s, slot)
 export const latest = (slots: Slot[] | null): Kept | undefined => keptIn(slots).sort((a, b) => b.save.sync.updatedAt.localeCompare(a.save.sync.updatedAt))[0];
 
 /** 讀取存檔：三本書排在一起，可以打開、刪掉，也能搬到別的裝置 */
-function Load({ slots, ready, onOpen, onRemove, onCarry }: { slots: Slot[]; ready: boolean; onOpen: (slot: number) => void; onRemove: (slot: number) => void; onCarry: () => void }) {
+function Load({ slots, where, ready, onOpen, onRemove, onCarry }: { slots: Slot[]; where: Backend['where']; ready: boolean; onOpen: (slot: number) => void; onRemove: (slot: number) => void; onCarry: () => void }) {
   const [drop, setDrop] = useState<number | null>(null);
   return <>
     {slots.map((s, i) => s && (
       <div key={i} className="book">
         {drop === i ? <>
-          <p><b>要刪掉這本書嗎？</b>刪掉後無法復原。</p>
+          <p><b>要刪掉這本書嗎？</b>{where === 'device' ? '進度還會在「搬存檔與備份」裡留三十天，「想一想」寫的字會馬上刪掉。' : '刪掉後無法復原。'}</p>
           <button type="button" className="quiet" onClick={() => setDrop(null)}>留著</button>
           <button type="button" className="quiet danger" onClick={() => { setDrop(null); onRemove(i); }}>刪掉</button>
         </> : 'broken' in s ? <>
-          <p><b>這本書讀不出來</b>原本的內容還留著，沒有被改動。</p>
+          <p><b>這本書讀不出來</b>原本的內容還留著，沒有被改動。可以到「搬存檔與備份」，拿回前幾天的進度。</p>
           <button type="button" className="quiet" onClick={() => setDrop(i)}>刪除</button>
         </> : <>
           <button type="button" className="go" data-muted={quiet(s.save)} disabled={!ready} onClick={() => onOpen(i)}>
@@ -62,7 +62,7 @@ function Load({ slots, ready, onOpen, onRemove, onCarry }: { slots: Slot[]; read
         </>}
       </div>))}
     {slots.every((s) => !s) && <p>這裡還沒有存檔。</p>}
-    <button type="button" className="quiet" onClick={onCarry}>把存檔搬到別的裝置</button>
+    <button type="button" className="quiet" onClick={onCarry}>搬存檔與備份</button>
   </>;
 }
 
@@ -101,13 +101,13 @@ export function Title({ slots, where, ready, failed, error, onOpen, onNew, onPra
         {noise}<GentleChoice />
         <p className="soft">之後在遊戲裡的「設定」，隨時都能改。</p></>}
     </>,
-    load: () => <><h2>讀取存檔</h2>{slots && <Load slots={slots} ready={ready} onOpen={onOpen} onRemove={onRemove} onCarry={() => turn('carry')} />}{back()}{slots && !error && <p className="soft">{KEPT[where]}</p>}</>,
-    carry: () => slots && <Carry slots={slots} onTake={onTake} onBack={() => turn('load')} />,
+    load: () => <><h2>讀取存檔</h2>{slots && <Load slots={slots} where={where} ready={ready} onOpen={onOpen} onRemove={onRemove} onCarry={() => turn('carry')} />}{back()}{slots && !error && <p className="soft">{KEPT[where]}</p>}</>,
+    carry: () => slots && <><h2>搬存檔與備份</h2><Carry slots={slots} onTake={onTake} onBack={() => turn('load')} /></>,
     menu: () => <>
       <h2>選單</h2>
       <button type="button" className="quiet" onClick={onPractice}>學科練習</button>
       <button type="button" className="quiet" onClick={() => setOpening('watch')}>看開場</button>
-      {slots && !error && <button type="button" className="quiet" onClick={() => turn('carry')}>搬存檔</button>}
+      {slots && !error && <button type="button" className="quiet" onClick={() => turn('carry')}>搬存檔與備份</button>}
       <button type="button" className="quiet" onClick={() => turn('parents')}>給家長的說明</button>
       <button type="button" className="quiet" onClick={() => turn('credits')}>製作群與致謝</button>
       {noise}<GentleChoice />{back()}<p className="soft">{STAMP}</p>

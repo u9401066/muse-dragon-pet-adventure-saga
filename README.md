@@ -84,7 +84,7 @@
 git clone https://github.com/u9401066/muse-dragon-pet-adventure-saga.git
 cd muse-dragon-pet-adventure-saga
 bun install        # 安裝依賴，也會掛上提交前的檢查
-bun run demo       # 打包。dist/demo.html 用瀏覽器打開就能玩
+bun run demo       # 打包到 dist/game/，用任何靜態伺服器打開就能玩
 ```
 
 | 指令 | 做什麼 |
