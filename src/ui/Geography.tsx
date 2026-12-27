@@ -1,3 +1,4 @@
+import { MountainBook } from './Mountains.tsx';
 import { climate } from '../engine/landform/climate.ts';
 import { heights } from '../engine/landform/index.ts';
 import { brooks } from '../engine/landform/brooks.ts';
@@ -58,7 +59,7 @@ function Rain({at,name}:{at:Pt;name:string}) {
   </>;
 }
 
-export function Geography({at,name,locate}:{at:Pt;name:string;locate:(p:Pt)=>void}) {
+export function Geography({at,name,locate,summit,peaks}:{peaks:boolean;at:Pt;name:string;locate:(p:Pt)=>void;summit:(p:Pt)=>void}) {
   const r=realm(), hidden=r.fade(...at)>.01;
   const hit=channelAt(r,at), here=hit?.section;
   const lines=courses(r);
@@ -67,6 +68,9 @@ export function Geography({at,name,locate}:{at:Pt;name:string;locate:(p:Pt)=>voi
   return <section className="geo-book" aria-label="洛恩地理誌">
     <h2>洛恩地理誌</h2>
     <p className="soft">在等高線圖或水文圖點一處，再翻開地理誌。雨量、氣溫和河寬都是依王國地形推估的。</p>
+    <details open={peaks} className="peak-list"><summary>找山群與鞍部　›</summary>
+      <MountainBook at={at} locate={summit}/>
+    </details>
     {here && hit && <><h3>{hit.name}的這一段</h3>
       <p>河寬約 {round(here.width)} 公尺，最深處約 {here.depth.toFixed(1)} 公尺。平均流速每秒 {here.speed.toFixed(1)} 公尺，每秒約有 {round(here.flow)} 立方公尺的水流過。</p></>}
     {hidden ? <p>這一帶還有白霧。</p> : r.isLand(...at) && !r.isLake(...at) ?
