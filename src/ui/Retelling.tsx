@@ -32,14 +32,14 @@ export function Para({ story, id, node, prev, faces = false, children }: { story
     <p className={`${node.type === 'line' ? 'says' : 'tells'}${mark ? ` ${mark}` : ''}`}>{children ?? named(display(node.text), names)}</p></>;
 }
 
-function One({ t: { id, node, chosen }, prev, story }: { t: Told; prev?: StoryNode | undefined; story: Script }) {
+function One({ t: { id, node, chosen, open }, prev, story }: { t: Told; prev?: StoryNode | undefined; story: Script }) {
   const art = taleArt(story.id, id);
   switch (node.type) {
     case 'narration': case 'line': return <Para story={story} id={id} node={node} prev={prev} />;
     case 'tale': case 'passage': return <article><h3>{display(node.title)}</h3>{art && <Plate src={art} />}{paras(display(node.text))}</article>;
     case 'choice': return <><Mark of={node} prev={prev} /><p className="soft">{display(node.prompt)}{chosen && <><br />你選了：{display(chosen)}</>}</p></>;
     case 'testify': return <article><Mark of={node} prev={prev} /><p className="soft">{display(node.prompt)}</p>{node.claims.map((c) => <p key={c.text}><b>{display(nameOf(node.speaker, story.cast))}</b>　{display(c.text)}</p>)}</article>;
-    case 'recall': return <article><p className="soft">{display(node.prompt)}</p><p>{display(node.answer)}</p></article>;
+    case 'recall': return <article><p className="soft">{display(node.prompt)}</p>{/* 還沒填完，不能先看到答案 */ !open && <p>{display(node.answer)}</p>}</article>;
     case 'write': return <p className="soft">{display(node.prompt)}</p>;
     case 'order': return <p className="soft">{display(node.prompt)}</p>;
     case 'mend': return <p className="soft">{display(node.prompt)}</p>;

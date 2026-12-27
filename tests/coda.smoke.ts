@@ -1,13 +1,17 @@
 import { expect, test } from 'bun:test';
+import { createElement as h } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { silent, storyChapterSchema } from '../src/content/schema.ts';
 import { apply } from '../src/save/actions.ts';
 import { defaultSave } from '../src/save/types.ts';
 import { content, foeById, scriptOf, zoneById } from '../src/ui/content.ts';
 import { named } from '../src/engine/names.ts';
+import { retell } from '../src/engine/retell.ts';
 import { rival, type Fight } from '../src/ui/flow.ts';
 import '../src/ui/packs-all.ts';
 import { objectsOf } from '../src/engine/map.ts';
 import { viewOf } from '../src/ui/aims.ts';
+import { Retelling } from '../src/ui/Retelling.tsx';
 import { BACK, BLANK, forgottenIn, her, memory, SHUT, veil } from '../src/ui/knight.ts';
 
 const end = { type: 'ending', endingId: 'e1', title: '完', entry: '字'.repeat(50) };
@@ -67,4 +71,12 @@ test('望海鏡：先喚名才看得見塔；舊存檔停在哪一格，都走�
   const walk = on('d18'), call = nodes.d18b!;
   expect([call.type, 'show' in call && call.show, 'answer' in call && call.answer]).toEqual(['recall', 'lookout', '望海鏡']);
   expect(walk.indexOf('d18b')).toBeLessThan(walk.indexOf('d19'));
+});
+test('名字還沒填完，往回看不會先印出答案；填完以後照樣看得到', () => {
+  const story = scriptOf('m3-ship-that-waits');
+  const seen = (at: string | null, beat = 3) => renderToStaticMarkup(h(Retelling, { story, told: retell(story, { beat, at, ending: null, turns: ['d16a/0', 'd23a/0'].slice(0, at === 'd18b' || at === 'd19' ? 1 : 2) }), done: '接著讀', onClose: () => undefined }));
+  expect(seen('d18b')).toContain('這支大鏡筒的名字是什麼');
+  expect(seen('d18b')).not.toContain('望海鏡');
+  expect(seen('d19')).toContain('望海鏡');
+  expect(seen(null, 4)).toContain('望海鏡');
 });

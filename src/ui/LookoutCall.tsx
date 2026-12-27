@@ -14,8 +14,8 @@ export function LookoutCall({ node, back, onDone }: { node: Node<'recall'>; back
   return (
     <section className="sheet low">
       <h2 className="ask">{clear ? node.answer : '小山丘上的大鏡筒'}</h2>
-      {/* 塔裡有誰，留給後面蒂莉說；這一頁先不給放大的按鈕 */}
-      <div className={`scroll lookout${clear ? ' first' : ''}`}><LookoutGlass named={clear} onCall={() => go('call')} /></div>
+      {/* 看見塔、塔裡有誰，都留給後面蒂莉說；鏡片下面換成這裡的話，除霧那一頁也先不給放大的按鈕 */}
+      <div className={`scroll lookout told${clear ? ' first' : ''}`}><p>{clear ? '鏡片上的霧散了，海上的霧還在。' : '裡面白白的，什麼也看不見。叫叫看它的名字吧！'}</p><LookoutGlass named={clear} onCall={() => go('call')} /></div>
       {clear ? <button type="button" className="go" onClick={onDone}>繼續</button> : back}
     </section>
   );

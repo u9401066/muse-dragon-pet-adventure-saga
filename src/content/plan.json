@@ -5,7 +5,7 @@
    "grade": 3,
    "acts": 43,
    "main": {
-    "chars": 261383,
+    "chars": 261413,
     "fights": 21,
     "questions": 362
    },
@@ -85,7 +85,7 @@
     {
      "term": "寒假",
      "acts": 11,
-     "chars": 67180,
+     "chars": 67210,
      "skills": [
       {
        "subject": "國語",
