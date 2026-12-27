@@ -1,0 +1,36 @@
+{
+ "zone": "cloud-pasture",
+ "stages": [
+  {"share": 0, "text": "草地的盡頭就是雲。羊每天走到沒有水的石頭旁邊，低頭喝一喝，再走回來。大嬸的廚房裡，奶鍋一直是熱的。", "see": ["剛擠的羊奶冒著煙", "每一家的門口，都多放一雙舊靴子", "小羊跟在媽媽後面學走路", "起司屋的門一開，整條路都是香的"]},
+  {"share": 0.34, "text": "七戶人家搬出一個木架，說好要一起織一條毯子。第一天只織了手掌寬，因為大家先吵了一個早上的顏色。", "see": ["木架上剛起頭的毯子", "舊奶罐裡種了薄荷", "孩子拿樹枝在泥地上算羊", "羊毛一袋一袋堆在棚子底下"]},
+  {"share": 0.67, "text": "山下的人上來買羊毛，說只住一晚，結果住了三晚。草地上有人喊，有人笑，羊抬頭看一看，又低下去吃草。", "see": ["毯子織到第四種花樣", "草地上用小石頭排的羊圈", "收羊毛的客人在學怎麼擠奶", "傍晚家家戶戶的窗戶都亮著"]},
+  {"share": 1, "text": "毯子織好了，攤在架子上晒太陽。傍晚的長凳坐不下，有人就坐到草捆上。羊一隻一隻走進牧舍，數到最後，牧場安靜得只剩下打呼的聲音。", "see": ["七種花樣的毯子", "起司屋前面的小旗", "坐滿了人的長凳", "住下來學做起司的客人", "小羊枕著毯子睡覺"]}
+ ],
+ "traces": [
+  {"id": "tr-blanket", "from": "stage:1", "kind": "prop", "sprite": "spindle", "name": "剛起頭的毯子", "at": [11, 13], "size": [1, 1], "talk": ["七戶人家合織一條毯子，一家織一段。今天輪到第二戶，前面才織好手掌寬。", "已經有人說左邊比較緊了。說的人是第一戶，左邊就是她織的。"], "art": "blanket-loom-1：立著的木織架，底下只織了手掌寬的一條，旁邊放七球不同顏色的羊毛線（1×1 格）"},
+  {"id": "tr-mint-pots", "from": "stage:1", "kind": "prop", "sprite": "detail-window-pot", "name": "舊奶罐裡的薄荷", "at": [5, 17], "size": [1, 1], "on": "house-kids", "talk": ["裂掉的奶罐拿來種薄荷，用手摸一摸，手指會涼涼的。有一罐只剩下梗，小羊的嘴巴今天聞起來特別清爽。"], "art": "flower-pots：兩個陶盆，一高一矮，開著小黃花（1×1 格）"},
+  {"id": "tr-blanket-half", "from": "stage:2", "kind": "swap", "sprite": "detail-pass-cloth", "name": "織到一半的毯子", "at": [11, 13], "size": [1, 1], "replaces": "tr-blanket", "talk": ["織到第四種花樣了，有方格，有山，有一排胖胖的羊。", "第五戶的叔叔提早把他那一段的線都理好了，一根一根排在旁邊，直得像用尺畫的。"], "art": "blanket-loom-2：同一個織架，毯子織到一半，四種花樣一段一段接起來（1×1 格）"},
+  {"id": "tr-pebble-fold", "from": "stage:2", "kind": "prop", "sprite": "detail-loft-pebbles", "name": "小石頭排的羊圈", "at": [13, 10], "size": [1, 1], "talk": ["孩子用小石頭排成羊圈，當羊的人要爬進去，不可以笑。昨天玩到一半，真的有一隻羊走進來，大家都說牠演得最像。"], "art": null},
+  {"id": "tr-wool-buyer", "from": "stage:2", "kind": "npc", "sprite": "man", "name": "喬爾", "at": [22, 12], "size": [1, 1], "talk": ["「我是來買羊毛的，本來早上就要走。」他伸出兩隻紅紅的手，「大嬸說擠奶很簡單。我擠了一個早上，只有半杯，還有一半在我的鞋子裡。」"], "art": null},
+  {"id": "tr-blanket-done", "from": "stage:3", "kind": "swap", "sprite": "detail-pass-cloth", "name": "七戶的毯子", "at": [11, 13], "size": [1, 1], "replaces": "tr-blanket", "talk": ["七種花樣接成一條了。有一段是第四戶的爺爺用手摸著織的，邊邊特別齊。", "本來要收進櫃子，可是有一隻小羊躺上去睡著了，大家只好等牠醒。"], "art": "blanket-loom-3：織好的毯子攤在木架上，七段不同的花樣，中間躺著一隻小羊（1×1 格）"},
+  {"id": "tr-cheese-flags", "from": "stage:3", "kind": "prop", "sprite": "detail-air-rack", "name": "起司屋的小旗", "at": [17, 7], "size": [1, 1], "on": "house-cheese", "talk": ["包起司的舊布洗乾淨，剪成一排小旗。風從坡下吹上來，旗子就飄出淡淡的起司味，小龍可以站在底下看一個下午。"], "art": "bunting：一條繩子拉著七、八面三角小布旗，緋紅、深藍、舊金相間，微微飄動（2×1 格）"},
+  {"id": "tr-cheese-learner", "from": "stage:3", "kind": "npc", "sprite": "woman", "name": "蘿敏", "at": [11, 20], "size": [1, 1], "talk": ["「我本來是走錯路的。」她把袖子捲得高高的，「他們給我一塊起司，我就問，可不可以留下來學。」", "「三個人一起教我。一個說多加鹽，一個說少加鹽，一個說——我還沒有聽到第三個說什麼。」"], "art": null},
+  {"id": "tr-pasture-bench", "from": "stage:3", "kind": "prop", "sprite": "detail-door-bench", "name": "看雲的長凳", "at": [9, 10], "size": [2, 1], "talk": ["長凳對著坡下，傍晚可以看到雲從腳底下流過去。坐久了，會有羊來把下巴放在你的膝蓋上，等你抓牠的耳朵。"], "art": "evening-bench：靠牆的木長凳，上面放一個坐墊和一個喝到一半的木杯（2×1 格）"},
+  {"id": "tr-red-mark", "from": "done:ch-g4-unseen-river", "kind": "prop", "sprite": "detail-rope-ends", "name": "今年的紅毛線", "at": [3, 2], "size": [1, 1], "room": "barn-room", "on": "flood-marks", "talk": ["今年的刻痕旁邊綁著一段紅毛線，要留給明年比長短。木片上寫：「少一公分。羊吃的。」"], "art": null},
+  {"id": "tr-hoof-flowers", "from": "done:m4-sunny-tomorrow", "kind": "prop", "sprite": "detail-breathing-grass", "name": "蹄印裡的小白花", "at": [18, 23], "size": [1, 1], "on": "rain-slope", "talk": ["被雨打倒的草站起來了。羊蹄踩出來的小坑積過水，現在開滿小白花，一朵擠著一朵，看起來像有一群開花的羊走過去。"], "art": "hoof-flowers：草地上三個羊蹄印，印子裡開滿細小的白花（貼地）（1×1 格）"},
+  {"id": "tr-palm-pot", "from": "done:m4-dry-the-lambs", "kind": "prop", "sprite": "detail-pot-beans", "name": "畫著手掌的奶鍋", "at": [9, 3], "size": [1, 1], "room": "barn-room", "on": "sick-lambs", "talk": ["小奶鍋的外面畫了一隻手掌。奶要熱到跟手心一樣，才可以給小羊喝。鍋底舔得好亮，連洗都不用洗。"], "art": null},
+  {"id": "tr-grease-jar", "from": "done:m4-extra-boots", "kind": "prop", "sprite": "detail-dou-oil", "name": "七戶輪流的羊油罐", "at": [23, 8], "size": [1, 1], "on": "door-boots", "talk": ["一罐羊油給七戶輪流擦靴子，蓋子上畫了七條線。擦完就把小石頭往前推一格，再把罐子拿給隔壁。小石頭今天停在第三格。"], "art": null},
+  {"id": "tr-roll-track", "from": "done:q4-cheese-race", "kind": "prop", "sprite": "detail-ruts", "name": "練習滾東西的溝", "at": [22, 4], "size": [1, 1], "on": "flat-hay", "talk": ["弟弟每天來這裡練習，草地上滾出一條彎彎的淺溝，繞了一圈，又回到原來的地方。阿嬤不准他再滾起司，他現在滾石頭。"], "art": null},
+  {"id": "tr-spider-net", "from": "done:q4-cloud-home", "kind": "prop", "sprite": "detail-air-rack", "name": "蜘蛛織的小網", "at": [27, 15], "size": [1, 1], "on": "cloud-posts", "talk": ["毛線網的角落，蜘蛛自己織了一張小的。早上兩張網都掛滿水珠，弟弟就跟大的說一聲早安，再跟小的說一聲。"], "art": null},
+  {"id": "tr-wider-hole", "from": "done:q4-dragon-sheep", "kind": "prop", "sprite": "detail-stable-planks", "name": "又鋸寬的洞", "at": [14, 15], "size": [1, 1], "on": "dragon-gate", "talk": ["小羊不肯走大門了，十九隻都要鑽小龍的洞。有兩隻卡在一起，巴肯只好把洞再鋸寬一點，木頭上還黏著好多白毛。"], "art": null},
+  {"id": "tr-four-needles", "from": "done:q4-half-a-sock", "kind": "prop", "sprite": "detail-sewing-basket", "name": "四副短短的織針", "at": [19, 16], "size": [1, 1], "on": "house-weaver", "talk": ["窗臺上放著四副樹枝磨的短織針，是給孩子學的。弟弟織的那一塊，中間有一個大洞，他說那是窗戶。"], "art": null},
+  {"id": "tr-knock-code", "from": "done:q4-half-a-trough", "kind": "prop", "sprite": "tally", "name": "敲水槽的暗號", "at": [8, 8], "size": [1, 1], "on": "trough", "talk": ["孩子把敲木溝的聲音變成暗號，畫在木板上：敲兩下，吃飯了；敲三下，快回來收襪子。敲四下是小龍發明的，意思是吃完了，還想吃。"], "art": null},
+  {"id": "tr-hen-came", "from": "done:q4-quiet-shepherd", "kind": "prop", "sprite": "town-logs", "name": "練習敲的木頭", "at": [25, 19], "size": [1, 1], "on": "wood-pile", "talk": ["柴堆旁邊多了兩塊小木頭，是牧場男孩的。他也學叔叔敲咚，咚，咚，敲了一個下午，只來了一隻雞。雞現在每天都來。"], "art": null},
+  {"id": "tr-rain-book", "from": "done:q4-rain-words", "kind": "prop", "sprite": "ledger", "name": "抄雨天的小本子", "at": [4, 6], "size": [1, 1], "on": "barn", "talk": ["牧舍的牆上掛著一本小本子，用油布包著。下雨的時候，誰走過去，就幫羊抄一個字。", "目前有「鹽」「明天」，還有半個「魚」。大家正在為這條魚編故事。"], "art": "open-notebook：攤開的手縫小簿子，頁上只有墨線和小圖，夾著一截炭筆（1×1 格）"},
+  {"id": "tr-dinner-word", "from": "done:q4-sheepdog-words", "kind": "prop", "sprite": "detail-relay-roster", "name": "貝絲的木牌", "at": [20, 7], "size": [1, 1], "on": "barken-house", "talk": ["木牌上抄著貝絲聽得懂的四句話。底下歪歪地加了第五句：“Dinner!” 吃飯了！", "巴肯說他沒有教。可是只要小聲念出來，貝絲的耳朵就會馬上豎起來。"], "art": null},
+  {"id": "tr-hat-sprout", "from": "done:q4-sheepproof-hat", "kind": "prop", "sprite": "detail-floor-sprout", "name": "發芽的帽帶", "at": [14, 17], "size": [1, 1], "on": "hat-stones", "talk": ["草編帽子剩下的一圈帽帶，發芽了，長出五根細細的草。帶頭的羊走過來聞一聞，好像想起什麼，又走開了。"], "art": null},
+  {"id": "tr-night-trainee", "from": "done:q4-sleepy-ewe", "kind": "prop", "sprite": "detail-boat-tag", "name": "「實習」的小牌子", "at": [3, 6], "size": [1, 1], "room": "barn-room", "on": "barn-sheep", "talk": ["「夜班」的木牌旁邊，多掛了一塊小的：「實習。」一隻小羊躺在老羊旁邊，學牠閉著眼睛，可是尾巴一直動。"], "art": null},
+  {"id": "tr-lamp-names", "from": "done:q4-walking-star", "kind": "prop", "sprite": "detail-boat-tag", "name": "三盞燈的名字", "at": [7, 10], "size": [1, 1], "on": "three-lamps", "talk": ["爺爺替三盞燈取了名字，叫「早睡」「加油」和「你走錯了」。最亮的是「你走錯了」，送籤的人說，他每次看到都覺得有人在罵他。"], "art": null},
+  {"id": "tr-wool-nest", "from": "done:q4-wool-tree", "kind": "prop", "sprite": "straw", "name": "羊毛做的鳥窩", "at": [8, 25], "size": [1, 1], "on": "wool-tree-sign", "talk": ["老樹身上的羊毛沒有撿乾淨，小鳥撿去做了一個窩，又白又厚。大嬸看了好久，說那個窩的手工比她家的枕頭還好。"], "art": "bird-nest：拳頭大的草編鳥巢，放在橫枝上，沾著一片花瓣（1×1 格）"}
+ ]
+}
