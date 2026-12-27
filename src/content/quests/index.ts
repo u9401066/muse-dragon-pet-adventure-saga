@@ -444,6 +444,7 @@ import q6BeansInTheWall from './q6-beans-in-the-wall.json';
 import q6BlanketsForBooks from './q6-blankets-for-books.json';
 import q6BootsForSpring from './q6-boots-for-spring.json';
 import q6BronzeRim from './q6-bronze-rim.json';
+import q6CheeseLikeTheMoon from './q6-cheese-like-the-moon.json';
 import q6DoctorsHand from './q6-doctors-hand.json';
 import q6DrawABean from './q6-draw-a-bean.json';
 import q6EmptySacks from './q6-empty-sacks.json';
@@ -460,7 +461,9 @@ import q6LeavesInSpring from './q6-leaves-in-spring.json';
 import q6LentToEveryone from './q6-lent-to-everyone.json';
 import q6MilestoneTwelve from './q6-milestone-twelve.json';
 import q6MovingCommas from './q6-moving-commas.json';
+import q6NobodyLikesIt from './q6-nobody-likes-it.json';
 import q6NorthIsFinn from './q6-north-is-finn.json';
+import q6OneCartOfPaper from './q6-one-cart-of-paper.json';
 import q6OneLeggedGulls from './q6-one-legged-gulls.json';
 import q6OneLineMore from './q6-one-line-more.json';
 import q6OneOldPlank from './q6-one-old-plank.json';
@@ -486,7 +489,9 @@ import q6TwelveCups from './q6-twelve-cups.json';
 import q6TwentyOne from './q6-twenty-one.json';
 import q6TwoFamiliesOneCart from './q6-two-families-one-cart.json';
 import q6TwoOldMu from './q6-two-old-mu.json';
+import q6TwoOldShops from './q6-two-old-shops.json';
 import q6TwoSuppers from './q6-two-suppers.json';
+import q6VerseByTheWell from './q6-verse-by-the-well.json';
 import q6WalkStraight from './q6-walk-straight.json';
 export const files: readonly unknown[] = [
   m3BankedFire,
@@ -934,6 +939,7 @@ export const files: readonly unknown[] = [
   q6BlanketsForBooks,
   q6BootsForSpring,
   q6BronzeRim,
+  q6CheeseLikeTheMoon,
   q6DoctorsHand,
   q6DrawABean,
   q6EmptySacks,
@@ -950,7 +956,9 @@ export const files: readonly unknown[] = [
   q6LentToEveryone,
   q6MilestoneTwelve,
   q6MovingCommas,
+  q6NobodyLikesIt,
   q6NorthIsFinn,
+  q6OneCartOfPaper,
   q6OneLeggedGulls,
   q6OneLineMore,
   q6OneOldPlank,
@@ -976,6 +984,8 @@ export const files: readonly unknown[] = [
   q6TwentyOne,
   q6TwoFamiliesOneCart,
   q6TwoOldMu,
+  q6TwoOldShops,
   q6TwoSuppers,
+  q6VerseByTheWell,
   q6WalkStraight,
 ];

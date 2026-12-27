@@ -2135,7 +2135,7 @@
 <!-- 六年級支線〈星塔〉 結束 -->
 
 <!-- 六年級支線 書塔 開始 -->
-### 六年級支線：書塔（14 條）
+### 六年級支線：書塔（19 條）
 
 | 節點 | 種類 | 畫面 | 出場 |
 |---|---|---|---|
@@ -2175,6 +2175,16 @@
 | `q6-ten-equal-pens--t01` | 章回頁 | 廚房的大鍋裡只露出兩隻龍角，希爾薇、主角和佩里蹲在外面刷，芬恩舉著一條小手帕 | `sylvie`、`copy-boy`、`finn`、`teo`、`player`、`dragon` |
 | `q6-spare-board--t01` | 章回頁 | 塔門口的臺階上，小徒弟低頭看帳本上自己的那一行工錢；旁邊一塊木牌，一個角特別圓 | `tower-carpenter`、`plane-boy`、`lia`、`player`、`dragon` |
 | `q6-spare-board--t02` | 章回頁 | 草窩旁掛著「大姊」的木牌，最後一撇翹得像尾巴；母雞伸頭啄了它一下，莉亞拍手 | `tower-carpenter`、`plane-boy`、`lia`、`player`、`dragon` |
+| `q6-one-cart-of-paper--t01` | 章回頁 | 林子裡鋪了木板的泥路上，一排人隔著一樣遠抱著紙走；佩里在中間張大嘴巴，小龍在路邊用尾巴拍木板 | `copy-boy`、`teo`、`player`、`dragon` |
+| `q6-one-cart-of-paper--t02` | 章回頁 | 塔裡的走廊拉了一條繩子，掛滿溼襪子；大家披著毛巾捧著湯碗，牆邊一堆乾的白紙，泰歐披著有流蘇的窗簾 | `paper-carrier`、`amy`、`teo`、`connie`、`copy-boy`、`player`、`dragon` |
+| `q6-one-cart-of-paper--t03` | 章回頁 | 樓梯口一疊皺皺的紙壓著石頭，莉亞把一張紙轉來轉去看；伍德把畫著額頭的紙拿得很遠 | `lia`、`copy-boy`、`teo`、`wood`、`player`、`dragon` |
+| `q6-cheese-like-the-moon--t01` | 章回頁 | 路口擠了三十幾個人，阿嬤的車子前面坐著一隻黃狗，旁邊坐著小龍，兩個都直直地看著起司 | `milk-granny`、`moon-waiter`、`amy`、`teo`、`player`、`dragon` |
+| `q6-cheese-like-the-moon--t02` | 章回頁 | 草地旁的車子，小木板上畫著三顆豆子，底下五個小杯子；坐在草地上的客人把一顆豆子投進第五杯 | `milk-granny`、`moon-waiter`、`amy`、`player`、`dragon` |
+| `q6-verse-by-the-well--t01` | 章回頁 | 井邊的黑石頭上搭著小小的遮雨板，一排人提著水桶念上面新的一句；小龍閉緊嘴巴看天空 | `girl`、`teo`、`apprentice`、`player`、`dragon` |
+| `q6-verse-by-the-well--t02` | 章回頁 | 黑石頭寫得滿滿的，字有高有低；醫生的大衣少了一顆釦子，用草綁著，艾咪拿著粉筆回頭看他 | `donkey-doctor`、`amy`、`veda`、`teo`、`player`、`dragon` |
+| `q6-two-old-shops--t01` | 章回頁 | 塔門口大樹下的矮桌子，桌腳墊著兩塊長招牌，兩個徒弟在收錢；桃麗和魯迪站在後面，手都背著 | `taffy`、`rudy`、`player`、`dragon` |
+| `q6-two-old-shops--t02` | 章回頁 | 大樹下，客人站在三步外舉著手，桃麗和魯迪漲紅了臉停下來；伍德低頭記滿一張紙的名字 | `taffy`、`rudy`、`wood`、`veda`、`player`、`dragon` |
+| `q6-nobody-likes-it--t01` | 章回頁 | 晚上的廚房，一長桌的人臉頰都鼓鼓的，佩里舉起一隻手；維達背對大家煎下一鍋，牆上貼著一張皺紙 | `veda`、`copy-boy`、`amy`、`teo`、`lia`、`player`、`dragon` |
 <!-- 六年級支線 書塔 結束 -->
 ### 六年級支線
 

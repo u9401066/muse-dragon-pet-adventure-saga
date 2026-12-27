@@ -502,6 +502,7 @@ export const questZones: readonly { id: string; zone: string; /** 只有主線 *
   {"id":"q6-blankets-for-books","zone":"book-tower"},
   {"id":"q6-boots-for-spring","zone":"road-tower"},
   {"id":"q6-bronze-rim","zone":"star-tower"},
+  {"id":"q6-cheese-like-the-moon","zone":"book-tower"},
   {"id":"q6-doctors-hand","zone":"book-tower"},
   {"id":"q6-draw-a-bean","zone":"book-tower"},
   {"id":"q6-empty-sacks","zone":"scale-tower"},
@@ -518,7 +519,9 @@ export const questZones: readonly { id: string; zone: string; /** 只有主線 *
   {"id":"q6-lent-to-everyone","zone":"book-tower"},
   {"id":"q6-milestone-twelve","zone":"road-tower"},
   {"id":"q6-moving-commas","zone":"book-tower"},
+  {"id":"q6-nobody-likes-it","zone":"book-tower"},
   {"id":"q6-north-is-finn","zone":"star-tower"},
+  {"id":"q6-one-cart-of-paper","zone":"book-tower"},
   {"id":"q6-one-legged-gulls","zone":"tide-tower"},
   {"id":"q6-one-line-more","zone":"book-tower"},
   {"id":"q6-one-old-plank","zone":"tide-tower"},
@@ -544,7 +547,9 @@ export const questZones: readonly { id: string; zone: string; /** 只有主線 *
   {"id":"q6-twenty-one","zone":"scale-tower"},
   {"id":"q6-two-families-one-cart","zone":"road-tower"},
   {"id":"q6-two-old-mu","zone":"scale-tower"},
+  {"id":"q6-two-old-shops","zone":"book-tower"},
   {"id":"q6-two-suppers","zone":"star-tower"},
+  {"id":"q6-verse-by-the-well","zone":"book-tower"},
   {"id":"q6-walk-straight","zone":"star-tower"},
 ];
 /** 長路上的路邊故事：在哪一條路的第幾個路口 */

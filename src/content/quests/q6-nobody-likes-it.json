@@ -1,0 +1,349 @@
+{
+  "questId": "q6-nobody-likes-it",
+  "title": "維達煮了一道怪菜",
+  "curriculum": [
+    "國 Ac-III-4",
+    "健 Fa-III-3",
+    "健 Ea-III-1"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "book-tower",
+  "giver": "維達",
+  "note": "維達自己想出一道新菜，大家都說很特別，說完搶著去洗碗。她放了一個罐子，請大家不寫名字，說實話。",
+  "needs": [
+    "done:q6-cheese-like-the-moon"
+  ],
+  "cast": {
+    "veda": "維達",
+    "lia": "莉亞",
+    "teo": "泰歐"
+  },
+  "solo": true,
+  "beats": [
+    {
+      "object": "soup-pot",
+      "at": "a01",
+      "until": "b01",
+      "objective": "五月二十一日晚上，晚餐還沒有吃完，大家已經搶著洗碗。去看看維達煮了什麼"
+    },
+    {
+      "object": "kitchen-table",
+      "at": "b01",
+      "objective": "罐子裡有四十張紙。陪維達一張一張念，分成幾堆"
+    }
+  ],
+  "adds": [
+    {
+      "id": "nl-wall",
+      "kind": "clue",
+      "sprite": "detail-ladle-board",
+      "name": "廚房牆上的新菜",
+      "at": [
+        8,
+        3
+      ],
+      "room": "guest-room",
+      "when": "after",
+      "talk": [
+        "牆上寫著一排老菜：蘿蔔湯、麵餅、豆子粥。最下面多了一行，粉筆字很新，後面留著一大塊空位，可以再寫。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "nl-wall",
+      "ending": "dish-called-socks",
+      "talk": [
+        "老菜的最下面，多了一行：「像襪子」。旁邊畫了一隻冒煙的襪子，不知道是誰畫的。",
+        "維達說，明天的客人要是問，你們就說，先吃再笑，或是先笑再吃，都可以。"
+      ]
+    },
+    {
+      "object": "nl-wall",
+      "ending": "dish-called-middle",
+      "talk": [
+        "老菜的最下面，多了一行：「中間那一口」。旁邊畫了一個圓，圓的中間塗滿了。",
+        "維達說，這道菜不可以搶，因為每個人都有自己的中間。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "討厭的菜，再吃一口",
+    "kind": "life",
+    "text": "先說最要緊的：吃了身體會癢、會喘、會肚子痛的東西，不可以為了禮貌吞下去。要是嘴唇腫起來，或是喘不過氣，馬上叫大人打一一九。如果只是味道不認識，那就是另外一回事了，舌頭常常先說不要。聯合國兒童基金會寫給爸爸媽媽的建議裡提到，很小的孩子遇到新的食物，可能要試十次以上，才決定自己喜不喜歡。這個月不喜歡的，下個月說不定就愛上了，所以不用急著說「我這輩子都不吃」。下次桌上有你不愛的菜，可以先請大人給你一小口，真的只有一小口，記下來是哪裡不喜歡，是味道、軟硬，還是顏色。過一陣子換一種煮法，再試一口看看。",
+    "sketch": [
+      "第一口：不要",
+      "第十口：咦？",
+      "會癢就不要吃"
+    ],
+    "sources": [
+      "https://www.unicef.org/thailand/parenting-hub/7-tips-for-winningover-a-picky-eater"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "en": "On the evening of May twenty-first, something very strange is happening. Dinner isn't over, but the apprentices are fighting to wash the dishes. They usually hide.",
+      "listen": "dishes",
+      "text": "五月二十一日晚上，廚房裡發生了一件從來沒有發生過的事。晚餐才吃到一半，十幾個人站起來搶著洗碗，泰歐搶到兩塊抹布，不肯分給別人。平常這個時候，他們都躲在桌子底下，等維達去找。",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "teo",
+      "expr": "smile",
+      "en": "Veda, your dish is very special! Really, very special! I'm going to go and wash up now!",
+      "text": "維達，妳今天的菜很特別！真的，很特別！我先去洗碗了！",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "en": "The big pot is still more than half full. Veda is sixteen. She has always cooked the old dishes on the wall, but tonight she made something new. It has carrots, chestnuts and that cheese.",
+      "listen": "carrots",
+      "text": "桌上的大鍋還剩一大半。維達站在鍋子旁邊，手在圍裙上擦了又擦。她十六歲，在廚房裡煮了八年的湯，煮的都是牆上寫的老菜。今天這一鍋，是她第一次自己想出來的，胡蘿蔔、栗子，還有送牛奶阿嬤的那種起司。",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "veda",
+      "en": "I asked first. Some people can't have milk or chestnuts, so I made something else for them. Everyone else could eat it. So why didn't they?",
+      "text": "不能吃奶的，不能吃栗子的，我都先問過了，有另外煮。所以他們不是不能吃。……那是為什麼？",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "dragon",
+      "en": "I ate mine! I finished it! But I held my breath the whole time. Does that count?",
+      "text": "我吃了！我吃完了！……我是憋著氣吃的。這樣算不算？",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "「我吃了兩口，味道有一點怪。」",
+          "next": "a07a"
+        },
+        {
+          "text": "「他們說的『很特別』，妳覺得是什麼意思？」",
+          "next": "a07b"
+        }
+      ],
+      "prompt": "維達看著你。你的盤子裡還有一塊，躲在一片麵包底下。你說："
+    },
+    "a07a": {
+      "type": "line",
+      "speaker": "veda",
+      "en": "A little strange. You're the first person who has said that today. Strange how? You can't explain it? That's all right. I'll think of something.",
+      "text": "有一點怪。……你是今天第一個這樣說的。怪在哪裡？你說不出來？沒關係，我再想辦法。",
+      "next": "a08"
+    },
+    "a07b": {
+      "type": "line",
+      "speaker": "veda",
+      "en": "That's just what I don't know. Does it mean very good, or very bad? They run away before I can ask.",
+      "text": "我就是不知道啊。是特別好吃，還是特別難吃？他們說完就跑，我連問都來不及。",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "en": "She puts an empty jar by the door, with some paper and charcoal. \"No names,\" she writes on it. \"Please tell the truth.\" Everyone has to put one note in.",
+      "listen": "truth",
+      "text": "她想了一下，把醃豆子的空罐子洗乾淨，擺在門口，旁邊放一疊小紙片和一枝炭筆。她在罐子上寫：「不用寫名字。請說實話。」每個人出去以前，都要丟一張。大家排著隊，寫得很慢，還用手擋住，寫完看都不敢看她。",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "en": "Now the kitchen is empty, and the jar is full. \"My hands are oily,\" says Veda. \"You read them to me.\" Leah and the dragon stay too.",
+      "text": "廚房空了，罐子滿了。維達把罐子抱到桌上，坐下來，又站起來，說她的手都是油，你來念。莉亞沒有走，她說她晚上本來就要等母雞吃完飯。小龍也沒有走，牠看著那半鍋菜，愈坐愈遠。",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "罐子裡的四十張紙",
+      "text": "（你念，莉亞分，維達聽。）\n\n一開始，莉亞分成兩堆，好的，不好的。分了五張，全部都在好的那一堆。維達愈聽愈奇怪，那一鍋明明還在。\n\n「很有想法。」\n「顏色很勇敢。」\n「我會記得這一天。」\n「盤子很漂亮。」\n「謝謝妳這八年煮的湯，每一碗。」\n\n後來你們改成三堆。\n\n【第一堆，說的是別的東西。二十六張】\n說顏色的，說盤子的，說從前的湯的，說維達很辛苦的。\n有一張寫：「窗戶外面的月亮好圓。」\n這一堆的共同點，是沒有一張提到味道。\n\n【第二堆，說了，可是聽不出來。十三張】\n「很特別。」六張。\n「沒有吃過這種的。」四張。\n「下次想吃蘿蔔湯。」兩張。\n「我不餓，真的，明天也不會餓。」一張。\n（莉亞說，最後這一張是泰歐。我們說好不猜，她說她沒有猜，是紙上有墨水和襪子的味道。）\n\n【第三堆，一張】\n紙給揉過，又攤平了。字寫得歪歪的，像是用另外一隻手寫的。\n\n「像襪子。\n胡蘿蔔太軟，栗子太硬，混在一起，嘴巴很忙。\n可是中間那一口好吃。起司剛剛好融掉，栗子上面有一點焦的那個地方。\n只有一口。我找了整盤，沒有第二口了。」\n\n（二十六，加十三，加一。四十張，都念完了。）",
+      "glossary": [
+        {
+          "word": "共同點",
+          "meaning": "大家都一樣的地方"
+        },
+        {
+          "word": "融掉",
+          "meaning": "受熱變軟，變成像水一樣"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q6-nobody-likes-it-p01-1",
+          "level": "interpret",
+          "prompt": "「顏色很勇敢」「盤子很漂亮」，為什麼不算說實話，也不算說謊？",
+          "choices": [
+            "說的都是真的，可是故意不提菜的味道",
+            "說的都是假的，因為盤子其實是舊的",
+            "說的人根本沒有吃，所以不知道菜是什麼顏色",
+            "說的人很會寫字，寫的字比別人漂亮"
+          ],
+          "answer": 0,
+          "explanation": "顏色和盤子也許真的很好。可是維達問的是菜。第一堆二十六張，「沒有一張提到味道」，這就看得出他們在躲什麼。"
+        },
+        {
+          "id": "q6-nobody-likes-it-p01-2",
+          "level": "evaluate",
+          "prompt": "維達想把菜改好。四十張裡，哪一張最有用？",
+          "choices": [
+            "「很有想法」那張，讓她更有信心再煮",
+            "「像襪子」那張，說出哪裡不好、哪裡好",
+            "「想吃蘿蔔湯」那張，她可以改煮別的",
+            "「很特別」那六張，說的人比較多"
+          ],
+          "answer": 1,
+          "explanation": "那一張說胡蘿蔔太軟，栗子太硬，還說中間有一口好吃，是因為起司融掉，栗子有一點焦。她知道要改哪裡，也知道要留哪裡。"
+        },
+        {
+          "id": "q6-nobody-likes-it-p01-3",
+          "level": "infer",
+          "prompt": "寫「像襪子」的人，真的討厭這道菜嗎？",
+          "choices": [
+            "很討厭，所以故意用另外一隻手寫，怕給維達知道",
+            "很討厭，因為襪子是他最不喜歡的東西",
+            "不討厭，他找了整盤，想再吃一口那個味道",
+            "不討厭，他本來就喜歡吃很軟的胡蘿蔔"
+          ],
+          "answer": 2,
+          "explanation": "他寫得很不客氣，可是最後說「我找了整盤，沒有第二口了」。不想吃的人，不會把整盤都找過。"
+        }
+      ],
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "veda",
+      "expr": "surprised",
+      "en": "Like socks. Like socks! Ha! I've been trying to think where I'd smelled this before!",
+      "text": "像襪子。……像襪子！哈！真的，我剛剛就一直在想，這個味道在哪裡聞過！",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "en": "She laughs so hard that she has to hold on to the table. The other thirty-nine notes made her sad, but this one makes her sit up. She sticks it on the wall and lights the stove again.",
+      "listen": "stove",
+      "text": "她笑到要扶著桌子，笑完，把那張紙拿過去，自己再看了一次。前面三十九張，她聽一張，肩膀就低一點，聽到這一張，反而坐直了。她把紙壓平，貼在爐子旁邊的牆上，把袖子捲起來，重新點火。",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "「看看鍋底，哪裡是焦的？」",
+          "next": "b05a"
+        },
+        {
+          "text": "「妳那時候，中間那裡跟旁邊有什麼不一樣？」",
+          "next": "b05b"
+        }
+      ],
+      "prompt": "中間那一口，只有一口，是怎麼來的？維達用鍋鏟把剩下的菜一塊一塊翻起來看。地上用粉筆畫了一條線，不拿鍋子的人不可以過去，你站在線的後面說："
+    },
+    "b05a": {
+      "type": "line",
+      "speaker": "veda",
+      "en": "In the middle! That's the hottest part of this pot. The chestnuts touched the bottom, with cheese on top. All the rest was sitting in carrot water.",
+      "text": "中間！這個鍋子中間最燙。栗子先碰到鍋底，起司蓋在它上面。旁邊的都泡在胡蘿蔔的水裡，當然軟軟的。",
+      "next": "b06"
+    },
+    "b05b": {
+      "type": "line",
+      "speaker": "veda",
+      "en": "I had a few chestnuts left, and I didn't want to mix them in. So I dropped them in the middle, with some cheese on top. The only good bite was the lazy one!",
+      "text": "我最後剩一把栗子，懶得攪，就丟在中間，再丟一塊起司上去。……原來好吃的，是我偷懶的那一口！",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "en": "She takes a flat pan. First come thin carrots, then the chestnuts, and last of all, the cheese. She puts the lid on and counts to thirty. It still smells a little like socks. Warm ones.",
+      "listen": "lid",
+      "text": "她換了一個扁扁的鍋子。胡蘿蔔切成薄片，先煎到邊邊捲起來，栗子拍扁，鋪在上面，起司最後才放，蓋上蓋子，數到三十。味道從蓋子的縫裡跑出來，還是有一點像襪子，不過是剛晒好、熱熱的那一種。",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "第二鍋",
+      "text": "第一個回來的是佩里，他說他忘了拿手帕。第二個是艾咪，她說她來找佩里。第三個什麼理由也沒有說，走進來就坐下了。\n\n維達切得很小，一人一塊，剛好一口。佩里的那一塊，是用另外一個小鍋子煎的，沒有放起司，她先拿給他。\n\n沒有人說話。\n\n她等了一下，還是沒有人說話。她的手又開始在圍裙上擦了。\n\n「怎麼樣？」她問。\n\n佩里舉起一隻手，請她等一等，他的嘴巴是滿的，他吞不下去的時候不講話。艾咪也是。全桌的人都是。小龍的臉頰鼓得像兩顆球，牠用尾巴指了指鍋子，又指了指自己的盤子。\n\n維達看著一桌子鼓起來的臉，忽然懂了，轉過身去煎下一鍋，背對著大家，背很直。\n\n沒多久，走廊上的腳步聲就多了。剛才搶著洗碗的人，現在都餓了。泰歐是最後來的，他抱著兩塊抹布，說碗洗好了。他盛了一塊，站著吃完，又盛了一塊，坐下來吃，再盛第三塊。\n\n「很特別。」他說。\n\n「你剛才也是這樣說的！」莉亞說。\n\n「不一樣。」泰歐想了很久，想找一句別的話，他抄過那麼多字，好像沒有一個剛剛好。最後他說，「就是……我洗碗的時候會想它。」\n\n維達把這一句記下來了，寫在那張「像襪子」的旁邊。\n\n佩里這時候才吞完。\n\n「不好意思，」他說，「我剛剛是要說，好吃。」",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "teo",
+      "en": "We have to write it on the wall! Nobody has ever added anything to that list. What's it called?",
+      "text": "要寫到牆上去！那面牆從我來的時候，就只有那幾樣，沒有人加過。……它叫什麼名字？",
+      "next": "b07b"
+    },
+    "b07b": {
+      "type": "narration",
+      "en": "\"Like Socks!\" shouts Theo. \"The Bite in the Middle!\" shouts Amy. The kitchen splits into two teams. Then they all look at Leah, because she hasn't voted yet.",
+      "listen": "voted",
+      "text": "「像襪子！」泰歐自己先喊。「中間那一口！」艾咪也喊，喊得比他還大聲。大家分成兩邊，各說各的好，說到後來，兩邊都轉過去看莉亞，因為她一直沒有舉手。",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "lia",
+      "expr": "excited",
+      "en": "I like both names! I'll vote for both! I have two hands!",
+      "text": "兩個都好！我兩個都要投！我有兩隻手！",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "「像襪子」，讓客人先笑，再吃。",
+          "next": "c01"
+        },
+        {
+          "text": "「中間那一口」，讓每個人都先挖中間。",
+          "next": "d01"
+        }
+      ],
+      "prompt": "大家投票，兩個名字一樣多，因為莉亞兩隻手都舉了。維達把粉筆放到你手上，請你寫。你寫的是："
+    },
+    "c01": {
+      "type": "narration",
+      "en": "You write \"Like Socks\" on the wall, and a whole row of people falls over laughing. Nobody asks who wrote that note. One person laughs louder than the rest, but nobody looks.",
+      "text": "你寫下「像襪子」，寫完，牆壁前面笑倒了一排人。維達說，以後要是有客人問，書塔的廚房有什麼好吃的，她就很大聲地回答他。貼在爐子旁邊的那張皺皺的紙，沒有人問是誰寫的。有一個人笑得特別大聲，大家也沒有去看。",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "ending",
+      "endingId": "dish-called-socks",
+      "title": "牆上有一道菜叫像襪子",
+      "entry": "維達煮了新菜，三十九張紙都在說別的，只有一張說像襪子，還說中間那一口好吃。她把中間那一口做成一整鍋，大家的嘴巴都是滿的。菜名寫到牆上，叫做像襪子。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 10
+        }
+      ]
+    },
+    "d01": {
+      "type": "narration",
+      "en": "You write \"The Bite in the Middle.\" Everyone digs into the middle of their own piece, and leaves a ring behind. \"All right,\" says Veda. \"Next time I'll make them so small that they're all middle.\"",
+      "text": "你寫下「中間那一口」。維達把下一鍋端上來，切得圓圓的，一人一塊，結果十幾枝湯匙一起伸出去，全部挖在正中間，留下十幾個圓圈。她看著那一桌的圓圈，說好吧，下次她做小一點，小到只剩下中間。",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "ending",
+      "endingId": "dish-called-middle",
+      "title": "每個人都先挖中間",
+      "entry": "大家說新菜很特別，說完就跑去洗碗。罐子裡有一張紙寫得很不客氣，說像襪子，也寫出中間那一口為什麼好吃。維達照著那一口重新煮，泰歐吃了三塊。菜名寫在牆上，每個人都先挖中間。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 10
+        }
+      ]
+    }
+  }
+}
