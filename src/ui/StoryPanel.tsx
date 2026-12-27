@@ -85,7 +85,7 @@ function ReadAloud({ id, text }: { id: string; text: string }) {
 }
 
 /** 書籤與字的大小。keep：記住讀到哪一段的代號；q：正在答第幾題；spot：答錯一次，翻到哪一段 */
-export function Page({ node, grade = 3, ink, found, art, tale, sea, done, keep, q = 0, spot, esc, onDone }: { spot?: Spot | undefined; /** 在面板裡，按 Esc 等於按最下面的按鈕 */ esc?: boolean; /** 這一篇是寫給幾年級的 */ grade?: number; ink?: Ink | undefined; keep?: string | undefined; q?: number; found?: string | undefined; node: { title: string; text: string; glossary?: Term[] | undefined; hand?: Hand | undefined }; art?: string | undefined; tale?: boolean; sea?: Sea | undefined; done: string; onDone: () => void }) {
+export function Page({ node, grade = 3, ink, found, art, tale, sea, done, keep, q = 0, spot, esc, onDone }: { spot?: Spot | undefined; /** 自己就是一張的時候，返回和 Esc 等於按最下面的按鈕；有「先離開」的就不寫 */ esc?: boolean; /** 這一篇是寫給幾年級的 */ grade?: number; ink?: Ink | undefined; keep?: string | undefined; q?: number; found?: string | undefined; node: { title: string; text: string; glossary?: Term[] | undefined; hand?: Hand | undefined }; art?: string | undefined; tale?: boolean; sea?: Sea | undefined; done: string; onDone: () => void }) {
   const [beside, setBeside] = useState(!!sea?.open), zh = beside ? sea?.zh?.split('\n\n') : undefined;
   const [word, setWord] = useState<Term | null>(null);
   const desk = useContext(DeskContext), box = useRef<HTMLDivElement>(null), [from] = useState(() => (spot === undefined && keep && desk.markOf(keep)?.y) || 0), here = useHere<HTMLHeadingElement>();
@@ -115,7 +115,7 @@ export function Page({ node, grade = 3, ink, found, art, tale, sea, done, keep, 
         <Prose text={gentleText(node.text)} terms={(node.glossary ?? []).map(({word,meaning}) => ({word: gentleText(word), meaning: gentleText(meaning)}))} onWord={setWord} zh={zh} en={!!sea} letter={hand === 'letter'} grade={grade} />
       </div></Veil>
       {word && <p className="gloss" role="status"><b>{word.word}</b>　{word.meaning}</p>}
-      <button type="button" className="go" {...(esc && { 'data-esc': true })} onClick={onDone}>{done}</button>
+      <button type="button" className="go" data-back={esc || undefined} onClick={onDone}>{done}</button>
     </section>
   );
 }

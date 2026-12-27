@@ -81,7 +81,7 @@ export function Title({ slots, where, ready, failed, error, onOpen, onNew, onPra
   const jacket = useArt(COVER.sky);
   const empty = slots?.findIndex((s) => s === null) ?? -1, used = slots?.some((s) => s !== null) ?? false, last = latest(slots), read = keptIn(slots).some(({ save }) => readAll(save.progress));
   if (opening) return <Opening onDone={() => { const next = opening; setOpening(null); if (next === 'new') onNew(empty); }} />;
-  const back = (to: Leaf = 'front') => <button type="button" className="quiet" onClick={() => turn(to)}>返回</button>;
+  const back = (to: Leaf = 'front') => <button type="button" data-back className="quiet" onClick={() => turn(to)}>返回</button>;
   const noise = <SoundChoice on={loud} onChange={(on) => { sound.enable(on); setLoud(on); }} />;
 
   const pages: Record<Leaf, () => ReactNode> = {

@@ -19,7 +19,7 @@ export function Survey({ play: { shelf: { act }, notice: { cheer }, show }, o }:
       <h2 className="ask">{q.prompt}</h2>
       <Choices choices={q.choices} answer={q.answer} picked={picked} done={done} onPick={(i) => show({ ...o, picked: [...picked, i] })} />
       {done && <p className="why">{q.explanation}</p>}
-      {done && <button type="button" className="go" onClick={() => { cheer(act({ type: 'survey', place }).gains); show(null); }}>記在地圖上</button>}
+      {done && <button type="button" data-back className="go" onClick={() => { cheer(act({ type: 'survey', place }).gains); show(null); }}>記在地圖上</button>}
     </section></>
   );
 }
@@ -27,7 +27,7 @@ export function Survey({ play: { shelf: { act }, notice: { cheer }, show }, o }:
 export const Closed = ({ zone, onClose }: { zone: Zone; onClose: () => void }) =>
   <section className="sheet low"><h2>{zone.name}</h2><p>路口拉著一條麻繩，繩子上掛著一塊木牌：</p>
     <blockquote>{zone.closed ?? '前面的路還沒有開。先把手邊的事做完，再回來看看。'}</blockquote>
-    <button type="button" className="go" onClick={onClose}>往回走</button></section>;
+    <button type="button" data-back className="go" onClick={onClose}>往回走</button></section>;
 
 const FAULT: Record<Fault, readonly [title: string, say: string]> = {
   renewed: ['書有新的一版', '重新打開就會換上。也可以先再試一次。'],
@@ -39,16 +39,16 @@ const FAULT: Record<Fault, readonly [title: string, say: string]> = {
 const STUCK: Partial<Record<Fault, string>> = { renewed: '先再試一次。', unread: '不是網路的問題，是裡面的字亂掉了。先再試一次；還是這樣，就把這一頁拍下來，拿給大人看。' };
 export function Waiting({ wait: { retry, fault = 'net', why }, onLater }: { /** 下載失敗了才有 retry */ wait: Wait; onLater: () => void }) {
   const { risky, said, press } = useReopen();
-  if (!retry) return <section className="sheet low top" role="status"><p>翻到下一頁……</p></section>;
+  if (!retry) return <section className="sheet low top" role="status" data-back="hold"><p>翻到下一頁……</p></section>;
   const newer = fault === 'renewed', open = !risky && (newer || fault === 'unread');
-  return <section className="sheet low top" role="status"><h2>{FAULT[fault][0]}</h2>
+  return <section className="sheet low top" role="status" data-back="hold"><h2>{FAULT[fault][0]}</h2>
     <p>{(risky && STUCK[fault]) || FAULT[fault][1]}{risky ? UNKEPT : '你的進度都還在。'}</p>{said && <p><b>{said}</b></p>}{why && !newer && <small className="serial">{why}</small>}
-    <div className="row"><button type="button" className="quiet" onClick={onLater}>等一下再說</button>{(!open || newer) && <button type="button" className={open ? 'quiet' : 'go'} onClick={retry}>再試一次</button>}</div>
+    <div className="row"><button type="button" data-back className="quiet" onClick={onLater}>等一下再說</button>{(!open || newer) && <button type="button" className={open ? 'quiet' : 'go'} onClick={retry}>再試一次</button>}</div>
     {open && <div className="row"><button type="button" className="go" onClick={press}>重新打開</button></div>}</section>;
 }
 
 export const Conflict = ({ mine, other, onMine, onOther }: { mine: SaveData; other: SaveData; onMine: () => void; onOther: () => void }) =>
-  <section className="sheet low top"><h2>另一臺裝置有新的進度</h2>
+  <section className="sheet low top" data-back="hold"><h2>另一臺裝置有新的進度</h2>
     <p>這本書在另一臺裝置上又往後翻了。要從哪一份繼續？沒選的那一份會被蓋掉。</p>
     <p className="soft">這裡：{levelOf(mine.dragon.xp)} 級　另一份：{levelOf(other.dragon.xp)} 級</p>
     <div className="row"><button type="button" className="quiet" onClick={onMine}>用這裡的</button>

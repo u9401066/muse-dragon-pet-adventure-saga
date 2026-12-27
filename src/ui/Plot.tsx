@@ -9,6 +9,7 @@ import { TRACE } from './art-list.ts';
 import { sound } from './audio.ts';
 import { cropById, crops, plotAt } from './content.ts';
 import { Plate } from './Plate.tsx';
+import { Back } from './Leave.tsx';
 import { voice } from './voice.ts';
 
 /** 這一階的圖：有這種作物自己的就用，還沒有就用共用的 */
@@ -25,7 +26,7 @@ export function PlotSheet({ zone, save, act, onClose }: { zone: Zone; save: Save
   const stage = mine && crop ? growthOf(crop, mine.from, answered) : 0, [picked, setPicked] = useState<Crop | null>(null), [said, setSaid] = useState<{ name: string; said: string } | null>(null);
   const spare = place.crops.map(cropById).filter((c) => countOf(save, cropItem(c.id)) > 0), people = place.give.filter((g) => zone.objects.some((o) => o.name === g.name));
   const left = mine && crop && stage < 3 ? crop.steps[stage as 0 | 1 | 2] - (answered - mine.from) : 0;
-  return <section className="sheet low plot">
+  return <section className="sheet low plot"><Back to={onClose} />
     <h2>{place.name}</h2>
     <div className="scroll">
       {picked ? <><p className="sample">你收了 {YIELD} 份{picked.name}，放進行囊。小龍湊過來聞了又聞。</p><Learned crop={picked} /></>
@@ -41,7 +42,7 @@ export function PlotSheet({ zone, save, act, onClose }: { zone: Zone; save: Save
     {!picked && !said && spare.length > 0 && people.map((g) => <button key={g.name} type="button" className="quiet" onClick={() => { if (act({ type: 'give', zone: zone.id, item: cropItem(spare[0]!.id) })) setSaid(g); }}>
       送一份{spare[0]!.name}給{gentleText(g.name)}</button>)}
     {crop && stage === RIPE && !picked && !said ? <button type="button" className="go" onClick={() => { const c = crop; if (act({ type: 'harvest', zone: zone.id })) { sound.play('chest'); setPicked(c); } }}>收成</button>
-      : <button type="button" className="go" onClick={() => { if (picked || said) { setPicked(null); setSaid(null); } else onClose(); }}>{picked || said ? '好' : '回去走走'}</button>}
+      : <button type="button" data-back className="go" onClick={() => { if (picked || said) { setPicked(null); setSaid(null); } else onClose(); }}>{picked || said ? '好' : '回去走走'}</button>}
   </section>;
 }
 

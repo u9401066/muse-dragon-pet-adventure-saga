@@ -64,6 +64,6 @@ export function Carry({ slots, onTake, onBack }: { slots: readonly Slot[]; /** �
         <button type="button" className="quiet" onClick={() => setWipe(false)}>留著</button>
         <button type="button" className="quiet danger" onClick={() => { setWipe(false); void Promise.all([...new Set(old.map((k) => k.book))].map(forget)).then(() => kept()).then(setOld); }}>清掉</button></div>
         : <button type="button" className="quiet" onClick={() => setWipe(true)}>清掉舊存檔</button>}</>}
-    <button type="button" className="quiet" onClick={onBack}>回去</button>
+    <button type="button" data-back className="quiet" onClick={onBack}>回去</button>
   </div>;
 }

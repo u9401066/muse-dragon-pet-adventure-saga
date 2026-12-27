@@ -75,7 +75,7 @@ export function RoadEncounter({ encounter, world, height, team, save, onAnswer, 
     <p className="soft" role="status">{state === 'failed' ? '暫時讀不到題目。可以再試一次，或先繞開。' :
       `這是失名者的影子。你念出答案，${team.solo ? '龍' : '希爾薇和龍'}迎戰。輸了就回城鎮休息，行囊裡的東西一樣都不會少。`}</p>
     <div className="row">
-      <button className="quiet" type="button" disabled={state === 'starting'} onClick={() => { left.current = true; onLeave(); }}>先繞開</button>
+      <button data-back className="quiet" type="button" disabled={state === 'starting'} onClick={() => { left.current = true; onLeave(); }}>先繞開</button>
       <button className="go" type="button" disabled={busy} onClick={() => void accept()}>{state === 'failed' ? '再試一次' : busy ? '準備中…' : '迎戰'}</button>
     </div>
   </section>;

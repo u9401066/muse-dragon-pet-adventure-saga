@@ -1,6 +1,6 @@
 /**
- * 鍵盤與讀屏（docs/access.md）：面板打開時焦點進去，關掉回到原來的按鈕，Esc 可以關；答完題移到「下一題」。
- * 只管面板和題目，不碰走路與戰鬥的按鍵。用手指點的時候看不出差別。
+ * 鍵盤與讀屏（docs/access.md）：面板打開時焦點進去，關掉回到原來的按鈕；答完題移到「下一題」。
+ * 只管面板和題目的焦點，不碰走路與戰鬥。Esc 和手機的返回都在 back.ts。用手指點的時候看不出差別。
  */
 import { useEffect, useRef, type KeyboardEvent as Pressed } from 'react';
 import type { Overlay } from './flow.ts';
@@ -53,8 +53,8 @@ export function useNext(ready: boolean) {
 }
 
 const SHEETS: ReadonlySet<Overlay['kind']> = new Set(['panel', 'bag', 'practice']);
-/** 走路面板、行囊和學科練習。Esc 按的是最上面那一個標了 data-esc 的按鈕，和用手點一樣 */
-export function useSheetKeys(o: Overlay | null): void {
+/** 走路面板、行囊和學科練習：打開時焦點進去，關掉回到原來的按鈕 */
+export function useSheetFocus(o: Overlay | null): void {
   const open = !!o && SHEETS.has(o.kind), at = open ? (o.kind === 'panel' ? o.tab : o.kind) : null, gone = o === null;
   const from = useRef<Key | null>(null), was = useRef(false);
   useEffect(() => { document.addEventListener('click', note, true); return () => document.removeEventListener('click', note, true); }, []);
@@ -62,16 +62,4 @@ export function useSheetKeys(o: Overlay | null): void {
     if (open && !was.current) { from.current = pressed; land(); } else if (open) { if (adrift()) land(); } else if (gone && was.current) back(from.current);
     was.current = open;
   }, [at, gone]);
-  useEffect(() => {
-    if (!open) return undefined;
-    const shut = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape' || e.isComposing || e.defaultPrevented) return;
-      const on = e.target as HTMLElement;
-      // 正在打字：先離開輸入框，寫到一半的字不會跟著面板關掉
-      if (on.matches?.('textarea, input:not([type=radio], [type=checkbox], [type=range])')) { on.blur(); return; }
-      const keys = document.querySelectorAll<HTMLButtonElement>('.phone [data-esc]:not(:disabled)');
-      if (keys.length) { e.preventDefault(); keys[keys.length - 1]!.click(); }
-    };
-    window.addEventListener('keydown', shut); return () => window.removeEventListener('keydown', shut);
-  }, [open]);
 }

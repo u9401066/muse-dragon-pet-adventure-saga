@@ -6,7 +6,7 @@ export function Ribbon({ name, tabs, tab, marks, onTab, onClose }: { name: strin
   return <header className="ribbon">
     <div role="tablist" aria-label={name}>{tabs.map(([id, text]) => <button key={id} type="button" role="tab" aria-selected={id === tab} onClick={() => onTab(id)}>{text}
       {!!marks[id] && <b className="heed">{marks[id] === true ? '' : marks[id]}</b>}</button>)}</div>
-    <button type="button" className="shut" data-esc aria-label="闔上" onClick={onClose}>×</button>
+    <button type="button" className="shut" data-back aria-label="闔上" onClick={onClose}>×</button>
   </header>;
 }
 /** 只有一欄可以捲的分頁 */

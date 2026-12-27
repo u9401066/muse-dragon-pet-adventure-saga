@@ -11,7 +11,8 @@ import { apply } from '../src/save/actions.ts';
 import { batchSchema } from '../src/save/server.ts';
 import { defaultSave } from '../src/save/types.ts';
 import { content, pageOf, practiceQuestions, readings, scripts } from '../src/ui/content.ts';
-import { useNext, useSheetKeys } from '../src/ui/focus.ts';
+import { useBack } from '../src/ui/back.ts';
+import { useNext, useSheetFocus } from '../src/ui/focus.ts';
 import { Missed } from '../src/ui/Journal.tsx';
 import { Choices } from '../src/ui/Quiz.tsx';
 import { Page } from '../src/ui/StoryPanel.tsx';
@@ -93,17 +94,26 @@ describe('焦點與 Esc', () => {
     let held = 0; const press = (repeat: boolean) => next.onKeyDown({ repeat, preventDefault: () => { held++; } } as never);
     press(false); expect(held).toBe(0); press(true); expect(held).toBe(1);
   });
-  test('Esc 按最上面那張的關閉；正在打字先離開輸入框；沒有面板就不管', () => {
-    const clicks: string[] = [], keys = ['底下', '最上面'].map((id) => ({ click: () => { clicks.push(id); } })), heard: ((e: object) => void)[] = [];
-    const quiet = { addEventListener: () => undefined, removeEventListener: () => undefined };
-    g.document = { ...quiet, body: null, activeElement: null, querySelector: () => null, querySelectorAll: (s: string) => (s.includes('[data-esc]') ? keys : []) };
-    g.window = { ...quiet, addEventListener: (what: string, f: (e: object) => void) => { if (what === 'keydown') heard.push(f); } };
-    const press = (key: string, target: object = { matches: () => false }) => heard.forEach((f) => f({ key, target, preventDefault: () => undefined }));
-    hooked(() => useSheetKeys(null)).run(); expect(heard).toHaveLength(0);
-    hooked(() => useSheetKeys({ kind: 'panel', tab: 'tasks' })).run(); expect(heard).toHaveLength(1);
+  /** 開著面板的畫面：App 裡管焦點和管返回的一起裝上。每按一顆關閉鈕，那一層就不見 */
+  const opened = (...layers: string[]) => {
+    const clicks: string[] = [], heard: ((e: object) => void)[] = [], quiet = { addEventListener: () => undefined, removeEventListener: () => undefined };
+    const keys = () => layers.map((id) => ({ dataset: { back: 'true' }, closest: () => null, click: () => { clicks.push(id); layers = layers.filter((x) => x !== id); } }));
+    const hear = (what: string, f: (e: object) => void) => { if (what === 'keydown') heard.push(f); };
+    g.document = { ...quiet, addEventListener: hear, body: null, activeElement: null, querySelector: () => null, querySelectorAll: (s: string) => (/data-(back|esc)/.test(s) ? keys() : []) };
+    g.window = { ...quiet, addEventListener: hear, history: { state: null, length: 1, go: () => undefined, pushState: () => undefined } };
+    hooked(() => { useSheetFocus({ kind: 'bag' }); useBack(true, () => clicks.push('再按一次就離開')); }).run();
+    return { clicks, press: (key: string, target: object = { matches: () => false }) => heard.forEach((f) => f({ key, target, preventDefault: () => undefined })) };
+  };
+  test('面板裡又翻開一張：Esc 按一次只關最上面那一張，不會兩張一起關', () => {
+    const { clicks, press } = opened('行囊', '物品卡');
     press('Enter'); expect(clicks).toEqual([]);
-    let left = 0; press('Escape', { matches: () => true, blur: () => { left++; } }); expect([left, clicks.length]).toEqual([1, 0]);
-    press('Escape'); expect(clicks).toEqual(['最上面']);
+    press('Escape'); expect(clicks).toEqual(['物品卡']);
+    press('Escape'); expect(clicks).toEqual(['物品卡', '行囊']);
+  });
+  test('正在打字時，Esc 先離開輸入框', () => {
+    const { clicks, press } = opened('面板'); let left = 0;
+    press('Escape', { matches: () => true, blur: () => { left++; } }); expect([left, clicks.length]).toEqual([1, 0]);
+    press('Escape'); expect(clicks).toEqual(['面板']);
   });
 });
 

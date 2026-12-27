@@ -21,7 +21,7 @@ export function Credits({ finished, onNovel }: { /** 讀完全書了 */ finished
     <div className="grow"><h3>《{GAME.name}》電子小說</h3>
       <p className="soft">{finished ? '你走過的整個故事，從頭排成一本書。支線和路上的事收在外傳裡。' : '整個故事排成一本書，支線和路上的事收在外傳裡。讀完全部的故事以後，首頁也會出現這一本。'}</p>
       {ask ? <><p className="note">書裡會從頭寫到結局。還沒走到的地方，也會先知道。要現在翻開嗎？</p>
-        <div className="row"><button type="button" className="quiet" onClick={() => setAsk(false)}>先不看</button><button type="button" className="go" onClick={onNovel}>翻開小說</button></div></>
+        <div className="row"><button type="button" data-back className="quiet" onClick={() => setAsk(false)}>先不看</button><button type="button" className="go" onClick={onNovel}>翻開小說</button></div></>
         : <button type="button" className="quiet" onClick={() => (finished ? onNovel() : setAsk(true))}>讀整本小說</button>}</div>
     <div className="grow"><h3>來源與致謝</h3><p className="soft">英文配音由 Muse 的文字轉語音工具產生，是 AI 生成語音，不是真人聲音。圖片由 Codex 與 Muse 以 AI 繪圖工具製作。音樂與音效為本作原創。字型為芫荽等開源字型（SIL Open Font License 1.1）；名字石上的隸書是中華民國教育部的「教育部隸書」（創用 CC 姓名標示－禁止改作 3.0 臺灣版）。</p></div>
   </>;

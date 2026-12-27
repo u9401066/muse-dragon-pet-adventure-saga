@@ -55,6 +55,7 @@ tests/          # 規則與內容測試
 | 戰鬥本身（抽題、回合、沙漏、出招） | `battle/useBout.ts` 接起各塊 | `BattlePanel.tsx`、`battle/*.tsx`，對照表在 `docs/battle.md` |
 | 面板與分頁 | `pages.ts`、`panels.ts` | `Panels.tsx` |
 | 提示與等待 | `useNotice.ts` | `Sheets.tsx`（短紙條） |
+| 手機返回與 Esc 退一層 | `back.ts` | 各畫面的關閉鈕寫 `data-back`，見 `docs/leave.md` |
 | 配樂、旅伴在地圖上的樣子 | `useAmbience.ts` | |
 
 「現在該做什麼」在 `aims.ts`（只從存檔推算，不碰畫面）。面板種類、一場戰鬥的來歷與收尾（`nextOf` 去哪裡、`billOf` 記什麼）在 `flow.ts`，由 `tests/battle-flow.smoke.ts` 守住。新增面板時先改 `flow.ts` 的 `Overlay`。

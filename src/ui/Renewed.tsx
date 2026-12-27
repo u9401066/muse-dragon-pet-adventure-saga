@@ -15,7 +15,7 @@ export function useReopen() {
 export function Renewed({ onLater }: { onLater?: () => void }) {
   const { said, press } = useReopen();
   return <aside className="renewed" role="status"><p>{said || NEWER}</p>
-    <div>{onLater && <button type="button" className="quiet" onClick={onLater}>等一下</button>}<button type="button" className="quiet" onClick={press}>重新打開</button></div></aside>;
+    <div>{onLater && <button type="button" data-back className="quiet" onClick={onLater}>等一下</button>}<button type="button" className="quiet" onClick={press}>重新打開</button></div></aside>;
 }
 
 /** 每次到了新的地方，或回到這個分頁時看一眼。place 是空的就不看：大地圖、戰鬥和讀故事時都不打擾 */

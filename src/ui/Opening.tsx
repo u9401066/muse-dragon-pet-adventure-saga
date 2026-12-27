@@ -131,7 +131,7 @@ export function Opening({ onDone }: { onDone: () => void }) {
     if (next && !still && canWarm()) void Promise.allSettled([prepareLayer(next.image), prepareLayer(next.front)]);
   }, [at, shot, still, calm, waiting]);
   return <section ref={root} className="opening" data-calm={calm || undefined} data-shot={shot?.id ?? 'title'}
-    data-paused={hidden || waiting || undefined} role="dialog" aria-modal="true" aria-label="開場">
+    data-paused={hidden || waiting || undefined} role="dialog" aria-modal="true" aria-label="開場" data-back="hold">
     {SHOTS.map((s, i) => (i === at || (!still && i === at - 1)) && <div key={s.id} data-scene={s.id} className={i === at ? 'shot' : 'shot out'} style={vars(s)} data-fallback={started.at === i && started.fallback || undefined}
       onAnimationEnd={event => {
         // 只接受本幕運鏡的結束事件，點擊切掉的上一幕不能再推進一格。

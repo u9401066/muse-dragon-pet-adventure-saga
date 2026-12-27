@@ -16,7 +16,7 @@ export function Lookout({ id, onClose }: { id: string; onClose: () => void }) {
     <h2>{w.name}</h2>
     <div className="scroll"><Leaf of={w} open={open} short /></div>
     <div className="row">{!open && w.note && <button type="button" className="quiet" onClick={() => setOpen(true)}>翻開手札小註</button>}
-      <button type="button" className="go" onClick={onClose}>繼續走</button></div>
+      <button type="button" data-back className="go" onClick={onClose}>繼續走</button></div>
   </section>;
 }
 
