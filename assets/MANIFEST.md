@@ -2912,6 +2912,10 @@
 | `scenes/q4-chalk-line--b04.webp` | 〈床腳的粉筆線〉b04 | 1080×720 WebP，不透明 | 160616 | `ac9cf7ba1d80fdf1908c55a02065b7e7b8d9ece49f32170a267705d5efa06956` | ImageGen 原創、ImageMagick 製版。赫姆扶著床站起來，床腳最上頭的白線還沾著粉筆灰。 |
 | `scenes/q4-chalk-line--p01.webp` | 〈床腳的粉筆線〉p01 | 1080×720 WebP，不透明 | 166618 | `c620f27177af4e44aa5953cfd550beac8487480c9753a174baa321433ab35b76` | ImageGen 原創、ImageMagick 製版。有一年水漲上來，礦工丟了三個水桶。好不容易找回一個，裡頭已經住了一隻蛙。 |
 | `scenes/q4-chalk-line--p02.webp` | 〈床腳的粉筆線〉p02 | 1080×720 WebP，不透明 | 142330 | `0de78544fc622b8d3a96b864da952360c517dbf569827d2cb271a0e8fe258067` | ImageGen 原創、ImageMagick 製版。太陽快下山了，赫姆把量水繩提起來，看看溼到哪裡。 |
+| `scenes/q4-dragon-receipt--a11.webp` | 〈小龍想要一張收條〉a11 | 1080×720 WebP，不透明 | 205484 | `7f595c66c5cfc27f754a6fbb55c332b74c2921426abe79a5367793702ba34bfd` | ImageGen 原創、ImageMagick 製版。紙坊門口，小龍在放舊紙的籃子裡坐著睡著了。一隻蝴蝶停在牠垂出籃外的尾巴尖上。 |
+| `scenes/q4-dragon-receipt--b01.webp` | 〈小龍想要一張收條〉b01 | 1080×720 WebP，不透明 | 209664 | `55790d47448bd35b99857dad7f6229fc4dd31327e33ada0ae7dfffff6a6b2857` | ImageGen 原創、ImageMagick 製版。小龍趴在桌子底下。希爾薇蹲下來，把牠背上的碎紙一片片拿掉。 |
+| `scenes/q4-dragon-receipt--c06.webp` | 〈小龍想要一張收條〉c06 | 1080×720 WebP，不透明 | 202502 | `33a766268c3b4bb6b0f77f1dfb353e4ed9c32d8e3ccb4724191bffa49afc01a5` | ImageGen 原創、ImageMagick 製版。小龍用嘴唇含著蓋了紅章的收條，繞著你和希爾薇跑。 |
+| `scenes/q4-dragon-receipt--p01.webp` | 〈小龍想要一張收條〉p01 | 1080×720 WebP，不透明 | 186460 | `f49bf2a25bd04f6fdd6704d581c1f64c58d01ced44f2790a270dd7812b86bb32` | ImageGen 原創、ImageMagick 製版。小學徒把石頭、餅乾、蠟燭、樹枝、鞋子和葉子排好，旁邊還有一疊紙條。 |
 | `scenes/ch-g3-millstone-wall--p01.webp` | 三上〈牆縫裡的信〉閱讀頁 | 1080×720 WebP，不透明 | 210122 | `7f5b42d8bc3a6842094ccdcd83c7efb99a477671f3a6bc29114396cd3d0367a0` | ImageGen 原創、ImageMagick 製版。孩子拿到的信，右上角覆灰泥，信文由遊戲排版 |
 | `scenes/ch-g3-millstone-wall--n08.webp` | 三上〈牆上的數字〉轉折 | 1080×720 WebP，不透明 | 216292 | `ab45c23350dca05ed44fd357b2e797f91e3d90cb915f3e144146bcd1045794c0` | ImageGen 原創、Sharp 製版。半邊褪白的石牛踏出磨坊，蘿絲護著小布躲到屋簷下 |
 | `scenes/ch-g3-millstone-wall--n12d.webp` | 三上〈牆上的數字〉結局 | 1080×720 WebP，不透明 | 217458 | `78bd32c9e9844ff714d1ad71a5635d1a3307645440db4368cb6a9f695b7ede87` | ImageGen 原創、Sharp 製版。石階午餐，湯瑪捧碗，蘿絲看著小布分半塊麵包給幼龍 |

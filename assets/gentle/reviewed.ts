@@ -230,6 +230,7 @@ const pages = [
   'q4-crab-sign a05 b02 p01',
   'q4-dented-pots b11 p01',
   'q4-dirk-boots b08 p01',
+  'q4-dragon-receipt a11 b01 c06 p01',
   'q4-dry-ditch b09 b16 p01',
   'q4-early-bell b04 p01 t01',
   'q4-figurehead-song a01 p01 t01',
