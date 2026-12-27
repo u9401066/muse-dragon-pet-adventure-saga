@@ -1,0 +1,21 @@
+{
+  "id": "old-mine",
+  "say": "七井從前是最大的礦，好挖的挖完了，大部分礦工搬去北倉後山，剩四十八戶。五年級七井開了新井，又有人搬來。只有工寮那裡有人說一次「搬去北邊的坑了」，其他只寫看得見的東西。搬走和白蝕沒有關係，礦坑也沒有塌。",
+  "cites": [
+    ["src/content/maps/seven-wells.json", "他們搬去北邊的坑了"],
+    ["src/content/maps/seven-wells.json", "兩邊的石頭挖得乾乾淨淨，一點紅色也沒有"],
+    ["src/content/maps/seven-wells.json", "兩道車溝，跟手掌一樣深"],
+    ["src/content/maps/north-store.json", "車輪在石頭上壓出兩道溝，跟手掌一樣深"],
+    ["src/content/maps/north-store.json", "靴筒裡面都用紅漆寫著「七井」"],
+    ["q5-ten-days/p01", "新搬來的人很多，光是說話的口音，就有五種"],
+    ["q5-ten-days/p01", "礦場開了新井，在那裡做一天的工錢，比得上在磨坊做三天"],
+    ["q5-mountain-sill/p01", "秋天新蓋的五戶木屋"],
+    ["q5-mountain-sill/p02", "一車一車倒在坡腳，倒了三十年"],
+    ["q5-mountain-sill/p02", "他小時候這裡沒有石堤，坡腳是一片草地"],
+    ["src/content/maps/millstone.json", "北邊山上才有的紅土"],
+    ["docs/canon-v5.md", "淺的、好挖的地方挖完了，大部分礦工一家一家搬去北方，剩四十八戶還在挖小坑"],
+    ["docs/canon-v5.md", "搬家在白蝕以前"],
+    ["docs/canon-v5.md", "七井開了新井，又有人搬來"]
+  ],
+  "seen": {"mark":"bf7408e3","day":"2026-12-28","by":"Claude","saw":"靴筒的紅漆字、車溝、工寮兩句，對過莫里的口信、五戶木屋和石堤兩頁、石磨鎮空屋的紅土；canon-v5 新加三條逐條看過，舊文字沒有動"}
+}

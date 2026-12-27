@@ -306,6 +306,20 @@
       ]
     },
     {
+      "id": "old-boots",
+      "kind": "clue",
+      "sprite": "detail-spare-boots",
+      "name": "架子上的舊靴子",
+      "at": [
+        4,
+        13
+      ],
+      "talk": [
+        "靴子有大有小，靴筒裡面都用紅漆寫著「七井」。",
+        "最小的那一雙，早就沒有人穿得下了。"
+      ]
+    },
+    {
       "id": "chest-store",
       "kind": "chest",
       "sprite": "chest",
