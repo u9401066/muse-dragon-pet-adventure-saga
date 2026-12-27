@@ -97,6 +97,7 @@
 | [taigi.md](taigi.md) | 臺語怎麼出現在故事裡 |
 | [taigi-words.md](taigi-words.md) | 臺語詞表與查證 |
 | [taiwan.md](taiwan.md) | 臺灣的物種、地名與山海怎麼放進故事 |
+| [taiwan-plan.md](taiwan-plan.md) | 0.7.0 臺灣特色分配表：哪條故事放哪一樣 |
 | [taiwan-notes.md](taiwan-notes.md) | 臺灣題材的查證筆記 |
 | [codex-review-reply.md](codex-review-reply.md) 🔒 | 對共讀建議的回覆：故事與題目 |
 | [codex-review-reply-eu.md](codex-review-reply-eu.md) 🔒 | 對共讀建議的回覆：教材與介面 |
