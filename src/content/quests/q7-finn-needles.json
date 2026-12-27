@@ -1,0 +1,398 @@
+{
+  "questId": "q7-finn-needles",
+  "title": "芬恩在荒地開了雜貨店",
+  "curriculum": [
+    "社 公Cc-IV-2",
+    "數 A-7-2"
+  ],
+  "grade": 7,
+  "thread": "daily",
+  "status": "published",
+  "zone": "pear-pass",
+  "giver": "芬恩",
+  "note": "最近的店要走三天，芬恩在營地擺起攤子，一根針賣十個銅幣。第二天，全營地沒有一個人跟他說話。",
+  "needs": [
+    "done:ch-g7-our-side-latch"
+  ],
+  "cast": {
+    "finn": "芬恩",
+    "tailor": "裁縫",
+    "shearer": "剪羊毛的阿姨",
+    "bart": "巴特"
+  },
+  "beats": [
+    {
+      "object": "finn-pass",
+      "at": "a01",
+      "until": "b01",
+      "objective": "九月二十五日，芬恩的攤子擺得好漂亮，旁邊卻一個人也沒有。問他怎麼了"
+    },
+    {
+      "object": "finn-pass",
+      "at": "b01",
+      "objective": "把芬恩的帳本攤開，算出一根針賣多少才不會虧"
+    }
+  ],
+  "adds": [],
+  "changes": [
+    {
+      "object": "finn-pass",
+      "ending": "four-coins",
+      "talk": [
+        "「四個銅幣，一根針！」芬恩說，「昨天有人來跟我殺價，殺了半個鐘頭。“Oh, I was so happy!”」"
+      ]
+    },
+    {
+      "object": "finn-pass",
+      "ending": "three-coins",
+      "talk": [
+        "「六十根都賣完了。」芬恩把口袋翻出來，「賺了零個銅幣！“Zero!” 可是我的晚餐，每一家都請。」"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "一瓶水為什麼不一樣貴",
+    "kind": "life",
+    "text": "日本的富士山上有山屋，一小瓶水大約要賣五百日圓，比山下貴好幾倍。水還是一樣的水，可是山上沒有自來水，電要自己發，吃的、喝的、燒的，全部要從山下一趟一趟運上去，運的人照重量收錢。一樣東西的價錢，除了做它要花的錢，還有運送、看店、壞掉賣不出去的錢。店家要是把這些寫清楚，買的人就比較能判斷，這個價錢合不合理。下次爬山看到貴貴的水，可以想想看，它是怎麼上來的。",
+    "sketch": [
+      "山下的店",
+      "揹上山的人",
+      "山屋的價錢"
+    ],
+    "sources": [
+      "https://www.jprime.jp/articles/-/42886",
+      "https://www.bepal.net/archives/704514"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "九月二十五日，芬恩的店開到第二天了。貨架打開來，就是一間小小的雜貨店：針插成一排，像一隻銀色的刺蝟，線有二十種顏色，鈕釦裝在玻璃罐裡。他在上面掛了一塊布，寫著「營地第一家」。這是真的，因為只有一家。",
+      "en": "It is September twenty-fifth, and Finn's shop is two days old. He has needles, thread in twenty colors, and buttons in jars. His sign says, \"The Best Shop in Camp.\" It's true, because it is the only one.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "可是今天早上，店門口一個人也沒有。芬恩把針重新插了三次，把線從紅排到藍，再從藍排到紅。有人從前面走過去，他馬上站起來。那個人忽然蹲下來綁鞋帶，綁完一隻，又綁另一隻，然後蹲著往旁邊走掉了。",
+      "en": "But this morning, nobody comes. Finn puts his thread in order, from red to blue, and then from blue to red. When a man walks by, he jumps up. The man gets down to tie his shoes. Then he goes away sideways, still down on the ground.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "Good morning, my friend! 你跟我說話了！你是今天第一個！昨天還有三個人，今天零個。Zero!",
+      "en": "Good morning, my friend! You spoke to me! You're the first today! Yesterday there were three people. Today, zero!",
+      "listen": "zero",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "會不會是你的襪子有味道？",
+      "en": "Is it because your socks smell?",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "襪子是新的！……沒有人罵我，也沒有人跟我殺價。做生意的，不怕人家罵，最怕沒有人罵。",
+      "en": "The socks are new! Nobody shouts at me. Nobody even asks for a better price. A seller isn't afraid of shouting. He's afraid of silence.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "你往長桌那邊看。裁縫的帳篷前面排著一條隊伍，八個人，手上都抱著破衣服。你走過去問他們在排什麼。他們說，在排針。昨天買了針的三個人，都不好意思拿出來。肯借人的只有一根，是裁縫自己帶來的，一個人只能縫半個鐘頭。",
+      "en": "Over by the long table, eight people are waiting with torn clothes. What are they waiting for? \"The needle,\" they say. Three people bought needles yesterday, but they are too shy to say so. Only the tailor is lending hers, for half an hour each.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "tailor",
+      "text": "一根針十個銅幣！十個！我在鎮上買，兩個銅幣還送你一段線。他當我們沒有地方買，就這樣賣。",
+      "en": "Ten coins for one needle! Ten! In town, it's two, and you get some thread, too. He knows that we can't buy one anywhere else.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "shearer",
+      "text": "我寧可用羊骨頭磨一根，也不跟他買。……你看，磨好了。就是有一點粗。",
+      "en": "I would rather make one out of a sheep bone. Look, I finished it. It's just a little thick.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "她手上那一根，粗得可以拿來釘帳篷。有個小弟弟的褲子已經被它縫過了，屁股後面多了五個大洞，風一吹就呼呼叫。小龍很熱心，伸出一根爪子說牠也可以當針，結果又多了兩個洞。",
+      "en": "Her needle is thick enough to hold down a tent. She has already used it on a boy's pants, and now they have five big holes. The dragon offers its claw as a needle. Now there are seven.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "choice",
+      "prompt": "你覺得呢？回去要怎麼跟芬恩說？",
+      "options": [
+        {
+          "text": "「你賣太貴了。進價多少，就賣多少嘛。」",
+          "next": "a11a"
+        },
+        {
+          "text": "「為什麼是十個？你怎麼算的？」",
+          "next": "a11b"
+        }
+      ]
+    },
+    "a11a": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "進價？一根一個銅幣。賣一個？那我走三天的路，吃的、住的、鞋子，誰給我？風嗎？",
+      "en": "What I paid? One coin each. Sell them for one? I walked for three days. Who pays for my food, my bed, my shoes? The wind?",
+      "next": "a12"
+    },
+    "a11b": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "算？我沒有算。……我就想，三天的路，腳好痛，十個！It sounded nice. 聽起來很圓。",
+      "en": "How did I work it out? I didn't. I walked for three days, and my feet hurt, so I thought, ten! It sounded nice. Nice and round.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "你說，那你把這些告訴大家不就好了？芬恩馬上用兩隻手把帳本蓋住，左看右看，壓低聲音。他說不行，賣東西的有一條規矩，他叔叔教的，他叔叔的叔叔也教的：什麼都可以說，就是不可以說進價。",
+      "en": "\"Why don't you just tell people that?\" you ask. Finn puts both hands over his account book. \"Never!\" he whispers. \"It's the first rule of selling. My uncle taught me, and his uncle taught him. Never tell them what you paid.\"",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "你說，那這條規矩今天有沒有幫到你？芬恩看看左邊，看看右邊，看看那排沒有人碰過的針。他想了很久，把手一根指頭一根指頭地從帳本上拿起來。他叫你小聲念，不要給針聽到。",
+      "en": "\"And did that rule help you today?\" you ask. Finn looks at the needles that nobody has touched. Slowly, he lifts his hands off the book. \"Read it softly,\" he says. \"Don't let the needles hear.\"",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "芬恩的帳本，九月這一趟",
+      "text": "【買的】三燈港\n針，六十根，進價一根一個銅幣。\n（線和鈕釦另外算，在下一頁，已經賣得差不多了，這一頁只算針。）\n\n【路上花的。我把這一趟的錢分成兩半，一半算線和鈕釦的，一半算針的。針的這一半：】\n住店和吃飯　七十個銅幣\n鞋底換一次　二十個銅幣\n過橋、修貨架　三十個銅幣\n加起來，一百二十個銅幣。\n這些錢，賣一根也要花，賣六十根也是花這麼多。\n\n【賣掉的】\n九月二十四日　一根十個銅幣。賣了三根。\n　第一位，付了錢，沒有說謝謝。\n　第二位，問我是不是開玩笑，我說不是。\n　第三位，買完走了三步，回頭看了我一眼。我也看了他一眼。我們兩個都不太高興。\n九月二十五日　零。\n\n【寫給自己看的】\n從三燈港走到這裡，七十六公里。第二天下雨，我用自己的外套蓋貨架，我自己沒有蓋。針一生鏽就完了。晚上住店，我先把六十根針一根一根擦乾，擦完才吃飯，飯已經冷了。\n我沒有跟大家說這件事。說了好像在討人情。\n定十個的時候，我沒有算。我只是把腳痛加進去了。\n我不是要賺很多。我只是怕這一趟賠掉，下一趟就沒有錢買貨，就不能再來了。\n可是他們怎麼會知道？我又沒有說。",
+      "glossary": [
+        {
+          "word": "進價",
+          "meaning": "做生意的人買進貨物的時候，自己付的價錢。"
+        },
+        {
+          "word": "賠",
+          "meaning": "賣東西收回來的錢，比花掉的還少。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q7-finn-needles-p01-1",
+          "level": "infer",
+          "prompt": "路上花的一百二十個銅幣，賣一根也要花，賣六十根也是花這麼多。那麼賣得愈多，每一根針分到的路費會怎麼樣？",
+          "choices": [
+            "愈多，因為每多賣一根，就要多走一趟路",
+            "不變，因為路上花的錢從頭到尾都一樣",
+            "看賣多少錢，賣得貴，分到的路費就會變少",
+            "愈少，因為一樣多的錢，分給比較多根針"
+          ],
+          "answer": 3,
+          "explanation": "一百二十個銅幣是一整趟的錢。只賣三根，一根要分四十個；六十根全部賣掉，一根只要分兩個。所以能不能不賠，要看賣掉幾根。"
+        },
+        {
+          "id": "q7-finn-needles-p01-2",
+          "level": "infer",
+          "prompt": "一根賣十個銅幣，他一共賣了三根。算到現在，針這一邊是賺還是賠？",
+          "choices": [
+            "賺了三十個銅幣",
+            "賺了二十七個銅幣",
+            "還賠很多，三十個連路上的錢都不夠",
+            "剛剛好，沒有賺也沒有賠"
+          ],
+          "answer": 2,
+          "explanation": "收了三十個，可是路上就花了一百二十，還沒算買針的錢。賣得貴，沒有人買，一樣會賠。"
+        },
+        {
+          "id": "q7-finn-needles-p01-3",
+          "level": "interpret",
+          "prompt": "「說了好像在討人情」，芬恩不說下雨的事，最可能是因為什麼？",
+          "choices": [
+            "他怕別人以為，他要大家可憐他",
+            "他怕別人知道，他的針都生鏽了",
+            "他怕別人笑他，走路走得太慢",
+            "他怕別人發現，他算錯了價錢"
+          ],
+          "answer": 0,
+          "explanation": "討人情就是要人家覺得欠他一份情。他覺得說自己辛苦很不好意思，寧可不說，結果大家只看見「十個銅幣」。"
+        },
+        {
+          "id": "q7-finn-needles-p01-4",
+          "level": "evaluate",
+          "prompt": "看完帳本，裁縫說的「他當我們沒有地方買，就這樣賣」，對了多少？",
+          "choices": [
+            "全對，他從一開始就想要賺很多錢",
+            "價錢真的太高，可是原因她不知道",
+            "全錯，十個銅幣是算得剛剛好的價錢",
+            "全錯，他一根針也沒有賣給別人過"
+          ],
+          "answer": 1,
+          "explanation": "芬恩自己說十個沒有算過，賣三根就沒有人來，價錢確實有問題。可是他怕的是賠掉、下次不能來，這一點裁縫沒看到，因為芬恩沒有說。"
+        }
+      ],
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "你把炭筆拿出來。不能賣一個，也不能賣十個，那要賣多少？你想，先假設賣四個好了。賣了幾根，才會剛好不賠也不賺？你不知道是幾根，就先給它一個記號，叫它「甲」。",
+      "en": "So not one coin, and not ten. Then how much? \"Let's try four,\" you think. How many needles must he sell, so that he doesn't lose any money? You don't know, so you give the number a name. You call it A.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "沒有賣掉的針不會壞，擦乾收好，下一趟還能賣，所以只算賣掉的。賣甲根，收四個甲；進價花一個甲，路上花一百二十。你寫成一行：四個甲，等於一個甲，加一百二十。兩邊都拿走一個甲，左邊剩三個甲，右邊剩一百二十。",
+      "en": "Needles don't go bad, so he can sell the rest on his next trip. You only count the ones he sells. For A needles, he gets four A. He paid one A for them, and a hundred and twenty for the road. So four A is the same as one A and a hundred and twenty. Take one A away from each side.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "choice",
+      "prompt": "三個甲等於一百二十。甲是多少？",
+      "options": [
+        {
+          "text": "四十根",
+          "next": "b05"
+        },
+        {
+          "text": "三十根",
+          "next": "b04x"
+        },
+        {
+          "text": "三百六十根",
+          "next": "b04x"
+        }
+      ]
+    },
+    "b04x": {
+      "type": "narration",
+      "text": "你拿芬恩的鈕釦來排。一百二十顆，分成三堆，一堆一堆分過去，分到最後，一堆是四十顆。小龍偷偷把一顆藏在舌頭底下，所以你第一次數，有一堆只有三十九。",
+      "en": "You use Finn's buttons. A hundred and twenty buttons, in three groups. Each group has forty. The first time you count, one group has only thirty-nine. The dragon has something under its tongue.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "四十根，不賠也不賺！第四十一根，開始賺！我有六十根。……那賣十個的時候呢？",
+      "en": "Forty needles, and I lose nothing! With number forty-one, I start to make money! I have sixty. And what if I sell them for ten?",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "你照樣再算一次。十個甲，等於一個甲，加一百二十，那就是九個甲等於一百二十，十三根多，要賣十四根才不賠。十四比四十少好多。芬恩皺著眉頭說，看起來十個比較好啊。你指指昨天那一行：三根。",
+      "en": "You do it again for ten. This time he must sell only fourteen. \"But fourteen is easier than forty!\" says Finn. You point to yesterday's line in his book. Three.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "……紙上的十四根，是紙上的人買的。外面的人，買了三根。",
+      "en": "The people on the paper bought fourteen. The people out there bought three.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "再便宜一點行不行？你又算了賣三個：三個甲，等於一個甲加一百二十，兩個甲是一百二十，甲是六十。六十根全部賣光，才剛好打平，一個銅幣也不賺。你把四和三兩個數目都圈起來，放到他面前。",
+      "en": "What about even cheaper? You try three. Then he must sell all sixty, just to come out even. You draw a circle around the four and the three, and you put the page in front of him.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "把帳本翻開來",
+      "text": "芬恩抱著帳本，在攤子後面走過來，走過去。\n\n「我叔叔會從海裡站起來罵我。」他說。\n\n「你叔叔不是在南邊賣魚乾嗎？」你問。\n\n「所以他要走很遠，走到海裡，再站起來。」芬恩說，“He is very serious about this rule.”\n\n他走到第七趟，停下來了。他把帳本翻到那一頁，拿一根針，把它釘在布招牌的正中間，把「營地第一家」四個字都遮住了。釘完，他馬上躲到貨架底下，只露出頭巾。\n\n第一個來看的是裁縫。她本來是要去打水的，走過去，又倒退回來。她把臉湊得很近，念得很小聲，念到「我自己沒有蓋」的時候，她沒有再念，看了看掛在旁邊的那件靛藍外套。外套的肩膀上有一大塊水印，洗過了，還看得到。\n\n第二個是剪羊毛的阿姨，再來是巴特。後來排針的那八個人都過來了，手上還抱著破衣服，一個看完，換下一個看。有人算起數來，算得很大聲，算錯了，旁邊的人教他。\n\n「一百二十，」有人說，「他一個人揹來的？」\n\n「七十六公里。」另一個人說，「你昨天還說他心肝黑。」\n\n「我說的是針很黑。」\n\n貨架底下的頭巾抖了一下。\n\n裁縫蹲下來，對著頭巾說話。「你是傻瓜嗎？」她說，「下雨不蓋自己，你要是病了，誰來賣針？」\n\n「……Is that shouting?」芬恩在底下問，聲音悶悶的，「妳是在罵我嗎？」\n\n「對！」\n\n芬恩從底下爬出來，頭上黏著兩根線頭，眼睛亮得不得了。\n\n「終於！」他說，「終於有人罵我了！」",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "那現在一根賣多少？要老實說喔，帳我都看過了。",
+      "en": "So how much is a needle now? Tell us the truth. We've all seen your book.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "choice",
+      "prompt": "芬恩轉過來看你。你把算好的紙拿給大家看，你建議哪一個？",
+      "options": [
+        {
+          "text": "四個銅幣。賣四十根就不賠，剩下的讓他賺，下次才來得了",
+          "next": "x01"
+        },
+        {
+          "text": "三個銅幣。不賺不賠，可是要先說好，六十根都有人要",
+          "next": "y01"
+        }
+      ]
+    },
+    "x01": {
+      "type": "narration",
+      "text": "有人小聲說，三個可以嗎？裁縫說，三個他就白走了，你要不要去走走看？那個人想了想七十六公里，把手伸進口袋。隊伍從攤子前面排到長桌，芬恩一根一根包，每一根都附一段線。線是他自己加的。",
+      "en": "\"Three?\" asks someone. \"Then he walked for nothing,\" says the tailor. \"Do YOU want to walk it?\" The man thinks about seventy-six kilometers and takes out his coins. Soon there is a long line. Finn puts in some free thread with each needle.",
+      "next": "x02"
+    },
+    "x02": {
+      "type": "narration",
+      "text": "昨天買的那三位，芬恩把多收的錢退給人家。到太陽下山，連那三根，一共賣了四十五根。收一百八十，買針花四十五，路上花一百二十，賺了十五個銅幣。芬恩把那十五個疊成一疊，看了又看。他說，比昨天夢想的少好多，可是昨天的是夢。",
+      "en": "First, Finn gives back the extra coins to yesterday's three buyers. By sunset, he has sold forty-five needles in all. After everything, he has made fifteen coins. He puts them in a little pile and looks at it. \"It's much less than I dreamed of yesterday,\" he says. \"But yesterday was a dream.\"",
+      "next": "x03"
+    },
+    "x03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那我可以殺價嗎？我想買一根，剔牙用。……兩個銅幣，加一個擁抱？",
+      "en": "Can I ask for a better price? I want one for my teeth. Two coins and a hug?",
+      "next": "x04"
+    },
+    "x04": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "No, no, no! 針不可以剔牙，會刺到！……兩個銅幣，我賣你一根木頭的牙籤。擁抱要給找零的，one hug back.",
+      "en": "No, no, no! Never use a needle on your teeth. It'll hurt you! For two coins, I'll sell you a wooden toothpick. And you get one hug back.",
+      "listen": "toothpick",
+      "next": "end1"
+    },
+    "end1": {
+      "type": "ending",
+      "endingId": "four-coins",
+      "title": "把進價寫在牌子上",
+      "entry": "芬恩今天被罵了一整個下午，高興得不得了。裁縫罵他下雨不蓋自己，巴特罵他有帳不早說，還有人罵他的字太醜。帳本釘在招牌上，誰都可以看：一根四個銅幣，賣到第四十根，就不賠了。今天賣到第四十五根。我本來還叫他照進價賣，照我的話，他連路費都收不回來。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 15
+        }
+      ]
+    },
+    "y01": {
+      "type": "narration",
+      "text": "芬恩先把昨天多收的錢退給那三位。六十根都有人要，這就難了。裁縫站到箱子上問，誰要？連昨天的三根，數到四十七，沒有了。大家你看我，我看你。巴特舉起手說，他再要五根，伙房的麻袋都破了。剪羊毛的阿姨看看自己的羊骨頭，也舉手了。",
+      "en": "First, Finn gives back the extra coins to yesterday's three buyers. But who wants all sixty needles? The tailor stands on a box and counts, with those three. Forty-seven. Then no more. \"Five more for me,\" says Bart. \"My sacks have holes.\" The sheep woman looks at her bone needle and puts up her hand, too.",
+      "next": "y02"
+    },
+    "y02": {
+      "type": "narration",
+      "text": "數到五十九，停住了。全營地的人都在找最後一個人。小龍慢慢地、慢慢地舉起一隻前腳。牠說牠要剔牙。你說針不可以拿來剔牙，會刺到。牠說好吧，那牠買來送人。牠送給了芬恩，讓他補外套。",
+      "en": "Fifty-nine. Everyone looks around for one more. Slowly, the dragon puts up a paw. It wants one for its teeth. \"Needles aren't for teeth,\" you say. \"You'll get hurt.\" So it buys one as a present. It gives it to Finn, to mend his coat.",
+      "next": "y03"
+    },
+    "y03": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "賺零個銅幣，賣光光！And everybody talked to me! ……下一趟，你們要什麼？先說好，我去揹。",
+      "en": "I made zero coins, and I sold everything! And everybody talked to me! What do you want next time? Tell me first, and I'll carry it here.",
+      "next": "end2"
+    },
+    "end2": {
+      "type": "ending",
+      "endingId": "three-coins",
+      "title": "六十根都有人要",
+      "entry": "六十根針，一根也沒有剩，芬恩賺了零個銅幣。第六十根是小龍買的，牠本來要拿來剔牙，後來送給芬恩補外套。外套肩膀上那塊雨水印子還在，他說洗不掉，就讓它在那裡。晚上有四家人請他吃飯，他每一家都去了，回來的時候，頭巾裡包著三個麵餅。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 15
+        }
+      ]
+    }
+  }
+}

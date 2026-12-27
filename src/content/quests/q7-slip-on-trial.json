@@ -1,0 +1,632 @@
+{
+  "questId": "q7-slip-on-trial",
+  "title": "布魯諾要告天氣籤說謊",
+  "curriculum": [
+    "數 D-7-1",
+    "英 D-IV-4"
+  ],
+  "grade": 7,
+  "thread": "daily",
+  "status": "published",
+  "zone": "pear-pass",
+  "giver": "布魯諾",
+  "note": "天氣籤寫著「十次裡六次有風」，布魯諾叫全營地綁好帳篷，結果一整天沒有風。他要開庭，告一張紙。",
+  "needs": [
+    "done:m7-count-yourselves"
+  ],
+  "cast": {
+    "bruno": "布魯諾",
+    "tovi": "托維",
+    "finn": "芬恩",
+    "quill-harpy": "羽筆鷹女"
+  },
+  "beats": [
+    {
+      "object": "bruno-court",
+      "at": "a01",
+      "until": "b01",
+      "objective": "十月七日中午，布魯諾把三個魚籃疊起來當桌子，說他要告一張紙。去問他怎麼了"
+    },
+    {
+      "object": "camp-list",
+      "at": "b01",
+      "until": "c01",
+      "objective": "書記官一直把同一句話抄個不停，抄滿了整個名冊架。去叫她停下來"
+    },
+    {
+      "object": "white-stakes",
+      "at": "c01",
+      "until": "d01",
+      "objective": "托維說她有三十張紙可以當證人。到木樁那邊找她"
+    },
+    {
+      "object": "gap-crate",
+      "at": "d01",
+      "objective": "時間到了，大家圍著箱子等你判。把該問的問完，再說你的決定"
+    }
+  ],
+  "adds": [
+    {
+      "id": "bruno-court",
+      "kind": "npc",
+      "sprite": "ruben",
+      "name": "布魯諾",
+      "at": [
+        11,
+        20
+      ],
+      "when": "before",
+      "talk": [
+        "「我叫布魯諾，住三燈港，賣魚的。」他對著空空的魚籃練習，「我要告的是，這一張紙。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "camp-list",
+      "talk": [
+        "名冊架上全是羽筆鷹女寫的小字，每一張都不一樣。今天的寫著：「中午，一隻瓢蟲走過第三十二個名字。牠走得很慢。」"
+      ]
+    },
+    {
+      "object": "finn-pass",
+      "talk": [
+        "「我在法庭上表現得很好，“very good!”」芬恩說，「我說的十句話，有六句是真的有看見。“Six out of ten!” 跟籤一樣準。」"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "降雨機率六成",
+    "kind": "why",
+    "text": "天氣預報說「明天的降雨機率是百分之六十」，意思是預報的那段時間裡，那個地方有六成的機會會下雨，不是下雨下六成的時間，也不是下得多大。那天沒有下雨，也不能馬上說預報錯了，因為本來就有四成的機會不下。要看預報準不準，得把很多次寫著六成的日子找出來，看看是不是大約有六成真的下了雨。中央氣象署會把預報和後來的天氣放在一起比。你也可以自己記一個月試試看。",
+    "sketch": [
+      "預報寫六成",
+      "那天的天氣",
+      "一個月對一次"
+    ],
+    "sources": [
+      "https://www.cwa.gov.tw/V8/C/",
+      "https://www.weather.gov/ffc/pop"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "十月七日，天空藍得像剛洗過。沒有風。營地裡每一頂帳篷都綁了兩倍的繩子，繩子上壓著石頭，晾衣繩是空的，連巴特的鍋蓋都用麻繩綁在鍋子上。大家站在大太陽底下，看著這些東西，誰也沒有說話。",
+      "en": "It is October seventh. The sky is blue, and there is no wind at all. Every tent has twice as many ropes as usual. Even Bart's pot lid is tied on. People stand in the sun and look at it all.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "這是昨天晚上綁的，綁到半夜。叫大家綁的人是布魯諾。他有一張剛送到的天氣籤，上面寫著：「明日可能有風，十次裡六次。」他拿著籤，一頂帳篷一頂帳篷去敲，說這張籤老實，要聽。",
+      "en": "They did it last night, and it took until midnight. It was Bruno's idea. His new weather slip said, \"It may be windy tomorrow, six times out of ten.\" This slip is honest, he told everyone. Listen to it.",
+      "listen": "honest",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我的尾巴也被綁了石頭。他說會被吹走。我說我會飛，他說那更危險。",
+      "en": "He tied a stone to my tail, too. He said I might blow away. I said I can fly. He said that was even worse.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "布魯諾坐在三個疊起來的魚籃後面，頭髮梳得很整齊，臉很紅。早上已經有十幾個人來問他：「風呢？」有一個還把手指沾溼，舉高高的，陪他站了很久。他把那張籤用石頭壓在籃子上，壓得死死的。",
+      "en": "Bruno sits behind his three fish baskets, and his face is red. All morning, people have asked him, \"Where's the wind?\" The slip lies in front of him, under a heavy stone.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "bruno",
+      "text": "你來得正好。你跟誰都熟，又不欠我魚錢。我要開庭。我要告它。",
+      "en": "You're just in time. You know everyone, and you don't owe me any fish money. I want a trial. I'm taking it to court.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "告誰？托維？星塔？還是風？",
+      "en": "Taking who? Tovi? The Star Tower? The wind?",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "bruno",
+      "text": "告這張紙。……托維道過歉了，信裡的那位也說我罵得對，人家都那麼有禮貌，我怎麼告得下去？紙又不會難過。",
+      "en": "This piece of paper. Tovi said sorry. The lady in the letter said I was right to be angry. They were so polite! How can I be angry at them? But paper has no feelings.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "這麼一說，好像也有道理。消息傳得很快，沒有風的日子大家本來就沒事做，箱子旁邊一下子圍了二、三十個人，有人還帶了小凳子。小龍自己說要當法警，把尾巴上的石頭舉起來，敲了一下地。",
+      "en": "That makes a kind of sense. Without wind, nobody has much to do, so thirty people come to watch. Some bring stools. The dragon says it will be the guard. It lifts its stone and hits the ground.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "肅靜！被告請起立！……它起不來，它壓著石頭。那就請坐。",
+      "en": "Silence! Will the slip please stand up! Oh, it can't. It's under a stone. Then please stay seated.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "你當評理的人。你想，那就先聽兩邊怎麼說，再決定。布魯諾從口袋裡拿出一張寫得滿滿的紙，清清喉嚨。他昨天晚上綁完帳篷，本來要睡覺，後來沒有風，太安靜了，睡不著，就寫了一半。今天早上又接著寫。",
+      "en": "You are the judge. You will hear both sides first. Bruno takes out a paper covered with writing. Last night it was so quiet, without any wind, that he couldn't sleep. So he began this, and he finished it this morning.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "布魯諾告天氣籤的狀子",
+      "text": "請小孩當評理的人，因為大人都笑過我了。\n告的人：布魯諾，五十五歲，在三燈港賣魚，賣了三十八年，沒有少秤過。\n被告的：天氣籤一張，十月六日寫的，邊邊有蠟。\n\n一、我先說我看見的。\n上個月，籤上寫「可能有風，大不大，不知道」。港裡的船三天沒有出去。那三天，出太陽，水面平得可以照鏡子。我少賣三天的魚，大約九籃。第三天我一個人走到碼頭最前面，站到太陽下山，等它來。它沒有來。\n昨天，新的籤寫「明日可能有風，十次裡六次」。我叫大家綁帳篷。二十三頂，加上兩條晾衣繩、一個鍋蓋、一條龍尾巴。\n今天，從天亮到我寫這一句，沒有風。我拿一根羽毛放在籃子上，牠一直在那裡。（寫錯，是「它」。）\n\n二、我再說我想的。\n六次比四次多。所以它的意思，就是會有風。\n它說會有風，沒有風，那就是說謊。我賣魚，早上說是新鮮的，下午就一定要是新鮮的，不能跟人家說，十條裡六條新鮮。\n它一定是在躲。寫「十次裡六次」的人，有風，他可以說你看吧；沒有風，他也可以說你看吧。這種話，我也會說。明天可能有魚，十次裡六次。\n我昨天替它說好話，說它老實，一頂一頂帳篷去說。今天大家看到我就笑。笑沒有關係，可是有一個小孩問我：「那明天的籤還要不要聽？」我答不出來。這個比較有關係。\n\n三、我要什麼。\n我不要它賠魚。\n我要它說清楚，十次裡六次，到底是有，還是沒有。\n如果它說不清楚，以後我聽海鷗的就好。",
+      "glossary": [
+        {
+          "word": "評理",
+          "meaning": "聽兩邊的人說話，判斷誰有道理。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q7-slip-on-trial-p01-1",
+          "level": "interpret",
+          "prompt": "「（寫錯，是『它』。）」布魯諾把那根羽毛寫成了「牠」，自己又改過來。這個小錯最可能透露什麼？",
+          "choices": [
+            "他寫得太急，整張紙都沒有回頭檢查過",
+            "他盯著它看太久，好像把它當成活的了",
+            "他本來要寫的是海鷗，寫到一半才改主意",
+            "他覺得羽毛是從鳥身上來的，應該算動物"
+          ],
+          "answer": 1,
+          "explanation": "「牠一直在那裡」，寫得像在說一個不肯走的客人。他從天亮看到現在，就等它動一下，看久了，手一滑就寫成活的。後面還特別改過來，表示他有檢查。"
+        },
+        {
+          "id": "q7-slip-on-trial-p01-2",
+          "level": "interpret",
+          "prompt": "下面哪一句是布魯諾的想法，不是他看見的事？",
+          "choices": [
+            "港裡的船三天沒有出去",
+            "今天從天亮起就沒有風",
+            "它說會有風，就是在說謊",
+            "他叫大家綁了二十三頂帳篷"
+          ],
+          "answer": 2,
+          "explanation": "船沒有出去、有沒有風、綁了幾頂帳篷，旁邊的人都看得到。說謊是要故意騙人，布魯諾是從「沒有風」推出來的，他自己也寫在「我想的」那一段。"
+        },
+        {
+          "id": "q7-slip-on-trial-p01-3",
+          "level": "infer",
+          "prompt": "布魯諾說「這種話，我也會說」，他真正不滿的是什麼？",
+          "choices": [
+            "怎麼樣都不算錯的話，聽的人沒有辦法檢查",
+            "賣魚的人也很會寫籤，可是沒有人來請他",
+            "籤上的字太少，應該要連魚的數量也寫",
+            "星塔的人學他說話，沒有先問過他"
+          ],
+          "answer": 0,
+          "explanation": "他舉了兩邊都可以說「你看吧」的例子。一句話如果不管發生什麼都對，就不知道該不該相信它。他其實問到了很重要的地方。"
+        }
+      ],
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "圍觀的人紛紛點頭。你也覺得他寫得滿有道理，尤其是「你看吧」那一段。六次比四次多，那就是會有風，今天沒有，不就是說錯了？你差一點就要拿炭筆寫「有罪」，手都舉起來了。",
+      "en": "People nod. You think he has a point, too. Six is more than four, so there should be wind. There was no wind, so the slip was wrong. Your hand is already up to write \"guilty.\"",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "被告還沒有說話呢。它不會說，就要有人替它找證據。書記官呢？剛才的話有沒有記下來？",
+      "en": "The other side hasn't spoken yet. The slip can't talk, so somebody must look for proof. Where is our writer? Did anyone write all this down?",
+      "listen": "proof",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "有人記。名冊架那邊傳來沙沙沙的聲音，好快，像一百隻蟲在吃葉子。架子上、木樁上、旁邊的帳篷上，貼滿了紙。你撕下一張來看，上面寫著：「它說會有風，沒有風，那就是說謊。」每一張都一樣。",
+      "en": "Somebody did. By the camp list, a pen is scratching very fast. There is paper everywhere. You take one sheet down. \"It said there would be wind. There was no wind. So it lied.\" They are all the same.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "寫字的是一個長著翅膀的影子，手指又細又長，指尖就是筆尖。她抄過星塔的籤，抄過布魯諾的狀子，抄什麼就是什麼，一個字也不改。你問她：「妳自己有沒有看到風？」她說：「妳自己有沒有看到風？」",
+      "en": "The writer has wings, and her long fingers end in pens. She copies everything and changes nothing. \"Did you see any wind yourself?\" you ask. \"Did you see any wind yourself?\" she says.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "bruno",
+      "text": "等、等一下！這樣一貼，大家都以為已經判了！我只是要問，沒有要給它判得那麼快！",
+      "en": "W-wait! If she puts these up everywhere, people will think the trial is over! I only wanted to ask!",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "已經有人拿著紙去生火了，說反正籤都是騙人的。布魯諾跑過去搶回來，搶得滿手是灰。他忽然站住，看著手上那張紙，上面是他自己的話，看起來卻好像是別人說的，而且說得好兇。",
+      "en": "Someone is already using the slips to light a fire. \"They're all lies anyway,\" he says. Bruno pulls one out of the ashes. The words are his own. But on this paper, they look so mean.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "她忘記自己看見什麼了，只記得別人說什麼。走，我們去叫醒她！",
+      "en": "She forgot what she saw. She only remembers what other people said. Come on, let's wake her up!",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "battle",
+      "foe": "quill-harpy",
+      "tune": {
+        "level": 7
+      },
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "她把翅膀收起來了。沙沙聲停了，草地上好安靜。她低頭看著自己寫的那麼多張紙，撿起一張乾淨的，咬著筆尖想了很久，才寫下一行。寫完，她自己先看了一遍，好像看到很新鮮的東西。",
+      "en": "She folds her wings. It is suddenly quiet. She looks at all the paper she has filled. Then she takes a clean sheet, thinks for a long time, and writes just one line.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "quill-harpy",
+      "text": "「今天早上，一根羽毛放在魚籃上。賣魚的人每隔一會兒，就偷偷對它吹一口氣。」",
+      "en": "\"This morning, there was a feather on a fish basket. Now and then, the fish man blew on it a little, when he thought nobody was looking.\"",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "大家一起轉過去看布魯諾。布魯諾的臉紅到耳朵。他說他只是想幫忙。他昨天跟每一頂帳篷都保證過了，今天要是有一點點風，一點點也好，他就不用中午吃飯的時候，一個人躲在籃子後面吃。",
+      "en": "Everyone turns to Bruno. \"I only wanted to help it,\" he says. He gave his word to every tent. If there had been even a little wind, he wouldn't have had to eat lunch alone behind his baskets.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "choice",
+      "prompt": "你要拿那些抄滿「說謊」的紙怎麼辦？",
+      "options": [
+        {
+          "text": "一張一張收回來，翻到背面，留著寫證據",
+          "next": "b11a"
+        },
+        {
+          "text": "先收起來壓好，等判完了再決定",
+          "next": "b11b"
+        }
+      ]
+    },
+    "b11a": {
+      "type": "narration",
+      "text": "二十幾個人幫你收，收了四十六張。羽筆鷹女把它們翻過來，壓平，疊得整整齊齊。她說背面沒有字，是新的。有幾張已經點了火，燒掉一角，她也留著，說燒掉也是今天看見的事。",
+      "en": "People help you collect them, all forty-six. The harpy turns them over. The backs are clean and new. A few have burned corners, but she keeps those, too. She saw that happen today.",
+      "next": "b12"
+    },
+    "b11b": {
+      "type": "narration",
+      "text": "二十幾個人幫你收，收了四十六張，壓在石頭底下。你在最上面放一張紙條：「還沒有判。」羽筆鷹女把那四個字看了好久，說這是她今天看到最短、又最難抄的一句話。",
+      "en": "People help you collect them, all forty-six. You put a stone on the pile and a note on top. \"Not decided yet.\" The harpy looks at it for a long time. She has never copied anything so short and so hard, she says.",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "bruno",
+      "text": "可是，到底要怎麼查？它說「可能」。可能這種東西，又看不到。",
+      "en": "But how do we check it? It says \"may.\" Nobody can see a \"may.\"",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "托維在木樁旁邊等你。她今天量完白，沒有回去睡，手上抱著一本很舊的簿子，封面被雨水泡過。她先把一句話說在前面：她是星塔的人，她說的話大家可以少信一點，所以她只帶數目來。",
+      "en": "Tovi is waiting by the posts with an old notebook. \"I come from the Star Tower,\" she says first. \"So you may not want to believe me. That's why I only brought numbers.\"",
+      "listen": "numbers",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "tovi",
+      "text": "這是塔上的草稿簿。夏天開始寫的，沒有把握，不敢給人看。前一天寫會不會有風，後一天寫真的有沒有。",
+      "en": "This is the tower's practice book. We started it in summer. We weren't sure, so we showed nobody. One day we wrote what might happen. The next day we wrote what did.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "所以妳們自己也在考自己！有沒有考零分的？",
+      "en": "So you gave yourselves tests! Did you ever get zero?",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "tovi",
+      "text": "有。七月十九日，寫十次裡一次。那天晚上，屋頂飛走了。",
+      "en": "Yes. On July nineteenth, we wrote \"one time out of ten.\" That night, the roof blew off.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "圍著的人笑了，笑到一半又停下來，因為托維沒有笑。她把那一頁翻給大家看，屋頂飛走那天寫得很清楚，旁邊還畫了一個箭頭，寫著飛到哪裡去。布魯諾本來離得遠遠的，這時候往前走了一步。",
+      "en": "People laugh, but Tovi doesn't. She shows them the page. It says what they wrote, and what really happened. There is even a little arrow to show where the roof went. Bruno takes a step closer.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "怎麼考一張紙",
+      "text": "你坐在地上，請托維把寫著「十次裡六次」的日子都找出來，一張一張念。她念，羽筆鷹女寫在背面，你排。有風的放左邊，沒有風的放右邊。\n\n第一張，七月二十二日，有風。左邊。\n\n第二張，有風。第三張，有風。小龍每次看到左邊多一張，就用尾巴拍一下地。第四張，沒有。布魯諾也想拍一下，拍下去才想到自己沒有尾巴，拍到的是芬恩的腳。\n\n排到第十張，左邊七張，右邊三張。\n\n「七張！」芬恩說，「比六還多，籤贏了！」\n\n「再來。」你說。\n\n第十一張到第二十張，運氣好像用完了。沒有，沒有，有，沒有。右邊一直長，左邊不動。布魯諾愈坐愈近，嘴巴動來動去，在替右邊數。排到二十，這十張裡面，有風的只有四張。\n\n「四張！」布魯諾跳起來，「比六少！它說謊，你看吧！」\n\n說完，他自己愣住了。\n\n「我剛才，」他說，「是不是說了『你看吧』？」\n\n「我也說了。」芬恩很小聲地說，“Me too.”\n\n小龍說牠本來也要說，只是嘴裡有東西。\n\n你看著地上的紙。如果你在第十張就停，籤贏。如果你只拿中間那十張，布魯諾贏。兩邊都沒有騙人，紙也沒有換過。同一疊紙，停在不一樣的地方，就有不一樣的人跳起來。那到底要停在哪裡？\n\n「不要挑。」托維說，「有幾張，就排幾張。」\n\n她繼續念。這一次沒有人喊，也沒有人拍地。大家都湊過來，連站在後面的人也蹲下來看。念到最後一張，九月三十日，有風。你把它放到左邊。\n\n左邊有一排，右邊有一排，中間一條窄窄的草地。你一張一張數，數完，請布魯諾也數一遍。\n\n他數得很慢，手指一張一張點過去，像在數他的魚。數完一遍，他站起來伸伸腰，又蹲下去，從另外一頭再數一遍。從另外一頭數，是他賣魚的老規矩，他說，人會看錯，可是很少兩個方向都看錯一樣的。",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "bruno",
+      "text": "十七張有風。十三張沒有。……一共三十。我數了兩遍。",
+      "en": "Seventeen with wind, thirteen without. Thirty in all. I counted twice.",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "呈給評理人的兩份證據",
+      "text": "【證據一。托維念，羽筆鷹女寫】\n草稿簿裡，夏天到九月底，寫「十次裡六次有風」的，共三十天。每一天都算，沒有挑，下雨的、放假的、寫的人感冒的那幾天也都在。\n　第一個十天，有風七天，沒有風三天。\n　第二個十天，有風四天，沒有風六天。\n　第三個十天，有風六天，沒有風四天。\n　合起來，有風十七天，沒有風十三天。\n另外，寫「十次裡兩次有風」的，共二十天，真的有風的是五天。寫「十次裡九次有風」的，共十天，真的有風的是九天。\n七月十九日寫「十次裡一次」，屋頂飛走。這一天也在簿子裡，沒有撕掉。\n以上是數目。數目裡面沒有寫今天會不會有風，也沒有寫賣魚的人該不該綁帳篷。那是人要決定的事。\n\n【證據二。芬恩寫，海語，他說在法庭上要說從小說的話】\nMy name is Finn. I sell socks.\nThis morning I hung up twelve pairs of socks. That was at eight.\nAt noon, they were still hanging straight down. They did not move at all.\nIt is a very bad slip.\nOne sock fell on the ground at ten, but that was not the wind. The dragon pulled it.\nThe sky was blue. I saw no clouds.\nBruno is the bravest fish seller in the world.\nI think it will be windy tomorrow. My left knee tells me so.\nThree years ago my knee was right. Two years ago it was wrong. I did not write down the other times.",
+      "glossary": [
+        {
+          "word": "pair",
+          "meaning": "一雙，兩個一組的東西。"
+        },
+        {
+          "word": "knee",
+          "meaning": "膝蓋。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q7-slip-on-trial-p02-1",
+          "level": "retrieve",
+          "prompt": "芬恩寫的這幾句，哪一句是他看見的事實？",
+          "choices": [
+            "“It is a very bad slip.”",
+            "“Bruno is the bravest fish seller in the world.”",
+            "“I think it will be windy tomorrow.”",
+            "“They did not move at all.”"
+          ],
+          "answer": 3,
+          "explanation": "襪子有沒有動，站在旁邊的人都可以去看。「很爛的籤」「最勇敢」是他的看法，「我想明天會有風」是猜的，連 think 都寫出來了。"
+        },
+        {
+          "id": "q7-slip-on-trial-p02-2",
+          "level": "infer",
+          "prompt": "十點鐘掉下來的那一隻襪子，芬恩為什麼要特別寫？",
+          "choices": [
+            "他想請小龍賠他一雙新的襪子",
+            "怕有人看到襪子掉了，就以為有風",
+            "他要證明自己的襪子賣得很好",
+            "他覺得法庭上的字寫得愈多愈好"
+          ],
+          "answer": 1,
+          "explanation": "“that was not the wind.” 襪子掉了，很容易被拿來當成有風的證據，他先把真正的原因寫清楚，免得別人弄錯。"
+        },
+        {
+          "id": "q7-slip-on-trial-p02-3",
+          "level": "evaluate",
+          "prompt": "照證據一的數目，「十次裡六次」這句話寫得準不準？",
+          "choices": [
+            "不準，因為第二個十天只有四天有風",
+            "很準，因為第一個十天有風的有七天",
+            "差不多，三十天裡十七天，接近六成",
+            "不能說，因為有一次連屋頂都飛走了"
+          ],
+          "answer": 2,
+          "explanation": "只看其中十天，有時多、有時少。三十天都算進去，十七除以三十大約是零點五七，跟六成很接近。屋頂那天寫的是「十次裡一次」，是另外一組。"
+        },
+        {
+          "id": "q7-slip-on-trial-p02-4",
+          "level": "evaluate",
+          "prompt": "把布魯諾的狀子和證據一放在一起看，他哪一句話需要改？",
+          "choices": [
+            "「六次比四次多。所以它的意思，就是會有風。」",
+            "「我少賣三天的魚，大約九籃。」",
+            "「今天，從天亮到我寫這一句，沒有風。」",
+            "「我不要它賠魚。」"
+          ],
+          "answer": 0,
+          "explanation": "寫六次的三十天裡，有十三天沒有風，所以六次從來不是「一定有」，本來就包含了沒有風的那幾次。其他三句是他遇到的事和他的要求，跟這疊紙沒有衝突。"
+        }
+      ],
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "布魯諾坐在兩排紙中間，看看左邊，看看右邊。他伸手把右邊那十三張理了一理，理得很整齊。他說，這十三天，每一天大概都有一個像他這樣的人，綁好了帳篷，站在大太陽底下。",
+      "en": "Bruno sits between the two rows of paper. He makes the thirteen on the right a little neater. On each of those days, he says, there was probably a man like him, standing in the sun beside a tent with too many ropes.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "bruno",
+      "text": "所以今天是四次裡面的一次。……它有跟我說有四次，我沒有聽到。我只聽到六。",
+      "en": "So today was one of the other four. It told me about those four. I didn't hear it. I only heard \"six.\"",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "tovi",
+      "text": "是我們沒有寫清楚。應該連「四次沒有」也寫上去。這個我要記下來。",
+      "en": "We didn't make it clear. We should have written \"four times without,\" too. I'll write that down.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "太陽慢慢偏西，箱子旁邊圍的人更多了。那張籤還壓在石頭底下。你站到箱子後面，小龍敲了一下地，這次沒有人笑。你想先弄清楚一件事：要是有人明天拿到一張一樣的籤，他該怎麼做？",
+      "en": "The sun is getting low, and the crowd is bigger. The dragon hits the ground with its stone. This time nobody laughs. First you want to be clear about one thing. What should a person do with a slip like this?",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "要看一種籤準不準，該怎麼做？照順序排好",
+      "items": [
+        "把寫著同一個數目的籤，全部找出來",
+        "對每一張，查那一天真的有沒有風",
+        "數一數有風的占了幾成，不可以挑",
+        "跟籤上寫的數目比，看差得多不多"
+      ],
+      "hint": "先收齊同一種，查完、數完，最後才能比",
+      "explanation": "一張籤只有「有」或「沒有」，看不出六成。要很多張同一種的放在一起，而且一張也不能挑掉，才能跟它說的數目比一比。",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "證人一個一個上來",
+      "text": "你叫證人上來。第一個是芬恩。\n\n他把右手放在一雙新襪子上，發誓說的都是真話。你問他，你寫說你的左膝蓋知道明天有風，它準不準？\n\n「很準！」芬恩說，“Very good knee!”\n\n「它準過幾次？」\n\n芬恩開始扳手指頭。扳了三根，停下來，又扳回去一根。「我只記得準的那幾次。」他說，「不準的時候，我大概就忘了。」\n\n布魯諾在旁邊用力點頭。點到一半，他想到了什麼，頭停在那裡。\n\n第二個證人是剪羊毛的阿姨。她說她看羊就知道，羊擠在一起，就要變天了。你問她今天早上羊有沒有擠在一起。她想了想，說有，可是那是因為小龍走過去。\n\n第三個證人是哈根。他一上來，袖子裡就掉出一顆豆子。你問他有沒有看到風，他說報告評理的，沒有，不過他今天變了三次戲法，三次都失手，他本來都說是風吹的。今天沒有風，他找不到理由，只好承認是自己手滑。\n\n「所以沒有風，對誰最不好？」小龍小聲問你。\n\n「布魯諾。」你說。\n\n「還有哈根。」牠說。\n\n最後，你請布魯諾自己上來。他站在魚籃前面，兩隻手不知道要放在哪裡。你問他，海鷗站在屋頂上，就只剩一個鐘頭，這是他自己寫的。那海鷗有沒有錯過？\n\n布魯諾張開嘴巴，又閉上了。圍著的人都在等他。\n\n「有。」他說，「有時候牠們站在屋頂上，只是因為樓下有貓。」\n\n大家笑了，他自己也笑了，笑完，他摸摸頭。「我從來沒有去怪過海鷗。」他說，「我只覺得，那天是我看錯了。」\n\n他轉過去，看著石頭底下那張小小的紙，看了好一會兒。",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那布魯諾昨天叫大家綁帳篷，到底對不對？今天沒有風耶，白綁了。",
+      "en": "So was Bruno right to tell us to tie the tents down? There was no wind. We did it all for nothing.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "choice",
+      "prompt": "大家都看著你。你覺得呢？",
+      "options": [
+        {
+          "text": "對。綁繩子只累一個晚上，沒有綁要是真的有風，帳篷就飛了",
+          "next": "d04a"
+        },
+        {
+          "text": "有一點太多了。帳篷要綁，鍋蓋和龍尾巴可以不用",
+          "next": "d04b"
+        }
+      ]
+    },
+    "d04a": {
+      "type": "line",
+      "speaker": "tovi",
+      "text": "七月十九日，我們要是有綁，屋頂說不定還在。……綁繩子，只花了一個晚上。屋頂，花了我們兩個月。",
+      "en": "If we had tied things down on July nineteenth, maybe we would still have that roof. Your ropes took one evening. Our roof took two months.",
+      "next": "d05"
+    },
+    "d04b": {
+      "type": "line",
+      "speaker": "bruno",
+      "text": "……鍋蓋是太多了。龍尾巴，我是怕牠飛起來撞到人。好啦，尾巴也太多了。",
+      "en": "All right, the pot lid was too much. The tail... I was afraid it would crash into somebody. Fine. The tail was too much, too.",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "布魯諾站在被告旁邊，把石頭從籤上拿起來，拿得很輕，好像怕壓痛它。他說，不管怎麼判，他都服氣。羽筆鷹女把乾淨的紙鋪好，筆尖停在半空中。你吸了一口氣。",
+      "en": "Bruno takes the stone off the slip, very gently. Whatever you decide, he will accept it, he says. The harpy has a clean sheet ready, and her pen is waiting. You take a deep breath.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "choice",
+      "prompt": "你怎麼判？",
+      "options": [
+        {
+          "text": "「籤沒有說謊。可是它要把『四次沒有』也寫出來。」",
+          "next": "x01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-slip-clear"
+            }
+          ]
+        },
+        {
+          "text": "「三十張還不夠。再記三十天，到那時候再判。」",
+          "next": "y01"
+        }
+      ]
+    },
+    "x01": {
+      "type": "narration",
+      "text": "你說完，大家想了一下，有人開始拍手。布魯諾走到箱子前面，把那張籤拿起來，吹掉上面的沙子，站直了，對著一張紙鞠了一個躬。他說，對不起，昨天沒有把你的話聽完。",
+      "en": "People think about it and begin to clap. Bruno picks up the slip and blows the sand off. Then he stands up straight and bows to a piece of paper. \"I'm sorry,\" he says. \"I didn't listen to the end.\"",
+      "next": "x02"
+    },
+    "x02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "被告說沒關係！……我替它說的。它被壓了一個早上，沒有力氣。",
+      "en": "It says that's all right! I'm speaking for it. It's tired. It was under a stone all morning.",
+      "next": "x03"
+    },
+    "x03": {
+      "type": "narration",
+      "text": "托維當場寫了一張新的給塔上，請他們以後兩邊都寫：六次有，四次沒有。寫完，布魯諾問她，明天呢？明天寫幾次？托維說，七次。布魯諾聽完，自己走回去檢查帳篷的繩子，鍋蓋沒有綁。",
+      "en": "Tovi writes to the tower at once. From now on, please write both, six with and four without. \"What about tomorrow?\" asks Bruno. \"Seven,\" says Tovi. He goes to check the tent ropes. He leaves the pot lid alone.",
+      "next": "x04"
+    },
+    "x04": {
+      "type": "line",
+      "speaker": "bruno",
+      "text": "給我一本空的簿子。我要天天來對帳。我判輸了，可是我還是要看著它。",
+      "en": "Give me an empty notebook. I'll check it every day. I lost the case, but I'm still going to keep an eye on that slip.",
+      "next": "x05"
+    },
+    "x05": {
+      "type": "narration",
+      "text": "他明天要走回三燈港去，路上要三天，回來也要三天。他把簿子交給幾個老是圍著木樁玩的小孩，交代了七件事，走了幾步，又走回來交代第八件：「沒有風，也要寫。沒有風最要寫。」",
+      "en": "Tomorrow he is walking back to his harbor, so he leaves the notebook with the children who always play by the stakes. He gives them seven rules. Then he comes back with number eight. \"Write it down when there's no wind, too. That's the most important one.\"",
+      "next": "end1"
+    },
+    "end1": {
+      "type": "ending",
+      "endingId": "slip-clear",
+      "title": "被告沒有說謊",
+      "entry": "布魯諾站直了，對著一張紙鞠躬，說昨天沒有把它的話聽完。三十張寫著一樣的籤，十七張有風，十三張沒有。以後星塔的籤，會把「四次沒有」也寫上去。布魯諾明天走回家，交代了小孩八件事，最後一件是「沒有風，也要寫」。他今天早上偷偷對羽毛吹氣，羽筆鷹女已經記下來了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        }
+      ]
+    },
+    "y01": {
+      "type": "narration",
+      "text": "你說完，有人抓抓頭，有人說那今天不是白站了。你說，三十張，十七張有風，看起來差不多，可是第二個十天只有四張，你不敢現在就說死。托維第一個點頭，點得很用力。",
+      "en": "Some people scratch their heads. \"Seventeen out of thirty looks about right,\" you say. \"But in the middle ten, there were only four. I don't want to be too sure yet.\" Tovi is the first to nod.",
+      "next": "y02"
+    },
+    "y02": {
+      "type": "line",
+      "speaker": "tovi",
+      "text": "我也是這樣想。……我只是不好意思自己說，怕大家以為我不敢認輸。",
+      "en": "I think so, too. I didn't want to say it myself. You might think that I was afraid to lose.",
+      "next": "y03"
+    },
+    "y03": {
+      "type": "line",
+      "speaker": "bruno",
+      "text": "再三十天？好！賣魚的最會等。那這三十天，這張籤不可以走遠，它還在受審。",
+      "en": "Thirty more days? Fine! Fish sellers know how to wait. But this slip can't leave town. It's still on trial.",
+      "next": "y04"
+    },
+    "y04": {
+      "type": "narration",
+      "text": "籤被夾在一塊木板上，掛在箱子旁邊，看得見風景，淋不到雨。布魯諾明天要走回三燈港，來回要六天，他問誰可以替他看著。老是圍著木樁玩的那幾個小孩全部舉手，羽筆鷹女也舉了一隻翅膀。",
+      "en": "They hang the slip on a board by the crate, out of the rain, with a nice view. Bruno will be gone for six days. \"Who will watch it for me?\" he asks. All the children who play by the stakes put up their hands. The harpy puts up a wing.",
+      "next": "y05"
+    },
+    "y05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我每天來探望它，念今天的天氣給它聽。……審了那麼久，都沒有人問過它想不想出去走走。",
+      "en": "I'll visit it every day and read it the weather. All this time, nobody has asked it if it wants to go for a walk.",
+      "listen": "walk",
+      "next": "end2"
+    },
+    "end2": {
+      "type": "ending",
+      "endingId": "thirty-more",
+      "title": "還在受審的籤",
+      "entry": "箱子旁邊掛著一張籤，還在受審。三十張一樣的排在一起，十七張有風，十三張沒有，看起來差不多。可是排到第十張的時候，大家就喊籤贏了，排到第二十張，又喊籤輸了，所以我不敢說死，請大家再記三十天。沒有風的日子也要寫，布魯諾交代了八次。被告今天一句話也沒有說。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        }
+      ]
+    }
+  }
+}

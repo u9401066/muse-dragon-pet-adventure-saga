@@ -1,0 +1,330 @@
+{
+  "questId": "q7-thirty-five-lines",
+  "title": "石屋牆上的三十五條線",
+  "curriculum": [
+    "數 N-7-3",
+    "社 歷A-IV-1"
+  ],
+  "grade": 7,
+  "thread": "daily",
+  "status": "published",
+  "zone": "pear-pass",
+  "giver": "歇腳的人",
+  "note": "石屋的牆上刻著三十五條短線，五條一組。有人說是犯人刻的，有人說是數羊，有人說是欠的酒錢。",
+  "needs": [
+    "done:m7-boot-circles"
+  ],
+  "cast": {
+    "shearer": "剪羊毛的阿姨",
+    "dutch": "達奇",
+    "tailor": "裁縫",
+    "rhodes": "羅德"
+  },
+  "beats": [
+    {
+      "object": "wall-lines",
+      "at": "a01",
+      "until": "b01",
+      "objective": "九月二十四日，外面下雨，大家擠在石屋裡，圍著一面牆在吵。過去看看牆上有什麼"
+    },
+    {
+      "object": "wall-lines",
+      "at": "b01",
+      "objective": "把蠟燭拿近一點，請大人幫你照著，一條一條看清楚"
+    }
+  ],
+  "adds": [
+    {
+      "id": "wall-lines",
+      "kind": "clue",
+      "sprite": "detail-charcoal-marks",
+      "name": "牆上的短線",
+      "at": [
+        7,
+        2
+      ],
+      "room": "rest-room",
+      "talk": [
+        "爐子旁邊的牆上，刻著一排短短的直線，五條一組。石頭摸起來涼涼的，線的邊邊有的利，有的已經磨圓了。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "wall-lines",
+      "ending": "he-carved-it",
+      "talk": [
+        "第八組只有一條線，刻得很深。旁邊放著一把收好的小刀，刀子上貼著一張紙：「元帥的。要用先問他。」"
+      ]
+    },
+    {
+      "object": "wall-lines",
+      "ending": "you-drew-it",
+      "talk": [
+        "第八組的第一條線，是用炭筆畫的。每天都有人經過，看它淡了，就再描一次。描的人都不一樣，所以那條線愈來愈粗。"
+      ]
+    },
+    {
+      "object": "rhodes",
+      "talk": [
+        "「石屋裡有一面牆，刻得很整齊。」羅德說，「你去看過沒有？刻的人很有耐心。我想請他喝碗湯。」"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "五個一組的記數法",
+    "kind": "word",
+    "text": "數東西的時候，畫一條線代表一個，畫到第五個，就湊成一組，這樣最後只要五、十、十五地數，不必一條一條重來。歐洲很多地方是先畫四條直線，第五條斜斜地劃過去，像綁成一把柴。在臺灣和華人的地方，大家習慣寫「正」字，一個「正」剛好五筆，選班長的時候黑板上常常看得到。有的考古學家在很古老的骨頭上，也找到過一排一排的刻痕，有人猜是在記數目，不過到底在數什麼，刻的人沒有寫，現在還沒有辦法確定。",
+    "sketch": [
+      "四直一斜",
+      "正字五筆",
+      "骨頭上的刻痕"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Tally_marks",
+      "https://en.wikipedia.org/wiki/Tally_stick"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "九月二十四日，快到中午的時候下起雨來。沒有事可以做的人都擠到石屋裡來烤火，襪子掛了一整排，屋子裡都是溼羊毛的味道。你進去的時候，沒有人在看火，大家都背對著門，看爐子旁邊那面牆。",
+      "en": "It started to rain just before noon. Everyone is inside the stone house, drying socks by the fire. When you come in, nobody is looking at the fire. They are all looking at the wall.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "牆上有字嗎？沒有。只有線，短短的，直直的，用刀子刻在石頭上，跟你的手指差不多長。五條擠在一起，空一點，再五條。小龍伸長脖子數，數了兩次，兩次都是三十五。牠很得意，因為平常牠兩次都不一樣。",
+      "en": "There are no words on it, only short lines, cut into the stone. Five lines, a space, then five more. The dragon counts them twice. Both times it gets thirty-five. It is very proud, because usually it gets two different numbers.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dutch",
+      "text": "這個我懂。酒錢！從前這裡一定有賣酒，欠一杯，刻一條。這個人欠了三十五杯，跑了。",
+      "en": "I know this one. It's for drinks! They sold wine here once. One line for every cup he didn't pay for. Thirty-five cups, and then he ran away!",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "shearer",
+      "text": "什麼酒錢，那是數羊。我們一天剪幾隻，就在柱子上刻幾條。五隻一組，一模一樣！",
+      "en": "Drinks? No, he was counting sheep! We cut a line on a post for every sheep. In fives, just like this!",
+      "listen": "sheep",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "tailor",
+      "text": "……你們都沒有想過嗎？一個人，關在一間石頭屋子裡，一天刻一條。他是犯人。",
+      "en": "Haven't any of you thought of this? A man, locked in a room of stone. One line a day. He was a prisoner.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "屋子裡安靜了一下，有人把襪子拿下來抱著。達奇說，那他在裡面關了三十五天。裁縫說，後來就沒有線了。大家一起看著第七組的最後一條，誰也不想問，後來是哪一種後來。",
+      "en": "The room goes quiet. \"So he was here for thirty-five days,\" says Dutch. \"And then there are no more lines,\" says the tailor. They all look at the last one. Nobody wants to ask what happened next.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "可是門沒有鎖耶。你們看，連鎖都沒有。他推一下就可以出去了。",
+      "en": "But there's no lock on the door. Look! He could just push it and walk out.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "裁縫有一點不高興，說她只是猜猜看。你把臉湊近牆壁，光線太暗，什麼都看不清楚。希爾薇端著蠟燭過來，沒有拿到正前面，她把蠟燭貼著牆，從旁邊照過去。那些線忽然都有了影子。",
+      "en": "The tailor isn't pleased. You put your face near the wall, but it is too dark. Sylvie brings a candle. She doesn't hold it in front. She holds it at the side, close to the wall. Suddenly every line has a shadow.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "從旁邊照，才看得出來，三十五條線沒有一條一樣。有的寬，有的窄；有的裡面積了灰，灰上面還有灰。大人舉著蠟燭，你拿炭筆照著畫，畫完一條，用指尖摸一條，摸了整整一個下午。",
+      "en": "With the light at the side, you can see that no two lines are the same. Some are wide, and some are thin. Some are full of old dust. The adults hold the candle, and you draw them all. It takes the whole afternoon.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "牆上的線，畫下來的和聽來的",
+      "text": "【畫下來的】\n一共三十五條。五條一組，七組。\n從左邊數過去：\n第一到第三條，寬寬的，像用鈍掉的刀。線裡的灰最厚，發黑。\n第四到第八條，窄一點，刀口往右邊歪。灰也很厚。\n第九到第十二條，又是另一把刀，刀尖缺了一角，每條線的最底下都有一個小岔。\n第十三到第十八條，刻得很淺，後面幾條在抖，像手凍僵了還在刻。\n第十九到第二十二條，很深，刀子很利。\n第二十三到第二十九條，深淺不一樣，最後的第二十九條刻了兩次才刻好。\n第三十到第三十五條，最乾淨，灰只有薄薄一層。\n有四條特別長，比別的多出半根手指：第三條，第十二條，第二十二條，第三十五條。\n\n【聽來的】\n達奇：酒錢。剪羊毛的阿姨：數羊。裁縫：犯人。\n哈根進來拿鍋子，看了一眼牆壁，鍋子就掉在地上了。問他，他說手滑。他把鍋子撿起來，忘了裝水，就出去了。\n\n【我自己記得的，從前幾天的手札抄過來】\n哈根帽子裡那張紙上寫的天數：\n四一六年三天，四一七年五天，四一八年四天，四一九年六天，四二〇年四天，四二一年七天，四二二年六天。\n七趟裡面，有四趟帶了一個人回來：四一六、四一八、四二〇、四二二年。\n\n【想不通的】\n如果是一次刻完的，灰為什麼不一樣厚？\n如果是七年，每年五天，那為什麼樣子變掉的地方，都不在兩組中間？\n刻的人是一天刻一條，還是走完一趟，回來再一起刻？牆上看不出來。",
+      "questions": [
+        {
+          "id": "q7-thirty-five-lines-p01-1",
+          "level": "interpret",
+          "prompt": "「像手凍僵了還在刻」，還有「第二十九條刻了兩次才刻好」。這兩句放在一起，看得出刻的人怎麼樣？",
+          "choices": [
+            "他刻得很急，想趕快刻完去做別的事",
+            "他刻到後來沒有興趣了，隨便刻一刻",
+            "他又冷又累，手不聽話，還是把線刻完",
+            "他年紀還小，拿刀子的手還不太熟練"
+          ],
+          "answer": 2,
+          "explanation": "線在抖，刻一次刻不好，表示手已經沒有力氣了。可是他沒有跳過去，刻壞了就再刻一次，一條也沒有少。"
+        },
+        {
+          "id": "q7-thirty-five-lines-p01-2",
+          "level": "infer",
+          "prompt": "從第一條看到第三十五條，刻的樣子一共變了幾次？每一段各有幾條？",
+          "choices": [
+            "變了七次，每一段都是五條",
+            "沒有變過，只是同一把刀愈來愈鈍",
+            "變了三次，前面十八條，後面十七條",
+            "變了六次，七段是三、五、四、六、四、七、六"
+          ],
+          "answer": 3,
+          "explanation": "第三、八、十二、十八、二十二、二十九條後面，樣子都變了。七段的條數，是三、五、四、六、四、七、六，加起來三十五。"
+        },
+        {
+          "id": "q7-thirty-five-lines-p01-3",
+          "level": "evaluate",
+          "prompt": "把「畫下來的」和「從手札抄來的」放在一起看，哪一個說法最站得住？",
+          "choices": [
+            "一段就是一趟，刻的是元帥每年出去的天數",
+            "一段就是一年，刻的人每年在這裡住五天",
+            "一條就是一隻羊，七年剪了三十五隻羊",
+            "一條就是一杯酒，每年都欠得比前一年多"
+          ],
+          "answer": 0,
+          "explanation": "三、五、四、六、四、七、六，跟紙上七年的天數一個一個對得上，連次序都一樣。分成五條一組，只是為了好數，跟哪一年沒有關係。"
+        },
+        {
+          "id": "q7-thirty-five-lines-p01-4",
+          "level": "infer",
+          "prompt": "比較長的四條，在第三、十二、二十二、三十五條。它們可能在說什麼？",
+          "choices": [
+            "那四天下大雨，刻的人心情不好",
+            "那四趟的最後一天，他帶了人回來",
+            "那四趟走得最久，帶的乾糧都吃完了",
+            "那四天換了新刀，刻起來比較順"
+          ],
+          "answer": 1,
+          "explanation": "這四條剛好是第一、三、五、七趟的最後一條。手札上，帶了人回來的也剛好是四一六、四一八、四二〇、四二二這四年。牆上沒有寫，不過兩邊對得很整齊。"
+        }
+      ],
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "你把炭筆放下來。屋子裡只剩下雨聲。達奇把帽子拿在手上，看著牆，嘴唇在動，是在數。剪羊毛的阿姨說，那幾年，她每年冬天都聽說有人在白的旁邊走，她還跟小孩說，不要去，那個人是瘋子。",
+      "en": "You put your pen down. There is only the sound of the rain. \"In those years,\" says the sheep woman, \"people said that a man was walking by the white every winter. I told my children to stay away. I said that he was crazy.\"",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "dutch",
+      "text": "……三十五天。我還說人家欠酒錢。",
+      "en": "Thirty-five days. And I said that he didn't pay for his drinks.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那他為什麼刻在這裡？他可以寫在紙上啊。",
+      "en": "But why here? He could have written it on paper.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "你也在想這個。他每一趟回來，都忘掉一點什麼。紙會掉，字會看不懂，可是一條線，誰都看得懂，連他自己也看得懂。你伸手去摸第二十九條，刻了兩次的那一條。那一趟走了七天，沒有帶回人。",
+      "en": "You have been thinking about that, too. Each time he came back, he had forgotten something. Paper gets lost. But anyone can read a line, even him. You touch line twenty-nine. That trip took seven days, and he came back alone.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "這是誰刻的",
+      "text": "門開了，一陣冷風，蠟燭歪了一下。\n\n羅德走進來。他的披風溼了，靴子上都是泥，手裡抱著一捆柴，是乾的，他用披風蓋著抱回來的。他把柴放在爐子旁邊，一根一根疊好，疊得很整齊，才抬起頭。\n\n全屋子的人都看著他，又趕快把眼睛轉開，看襪子，看鍋子，看自己的手。\n\n羅德看見牆了。\n\n他走過來。大家往兩邊讓。他站在那面牆前面，站得很近，兩隻手放在背後，看了好一會兒。雨水從他的頭髮滴下來，滴在領子裡，他也沒有擦。\n\n「這是誰刻的？」他問。\n\n沒有人回答。你聽見爐子裡有一根柴啪的一聲裂開。達奇的喉嚨動了一下，剪羊毛的阿姨把手按在嘴巴上。\n\n羅德又看了看，伸出右手，把拇指放在第一條上，慢慢往右邊摸過去。摸到第三條，他停了一下，又往下摸。他摸得很慢，像在黑黑的地方扶著牆走路。小龍屏住呼吸，你也是。\n\n「刻得很整齊。」他說，「五條一組，是當兵的人。」\n\n「您怎麼知道？」你問。\n\n「數人頭都是這樣數。」他說，「五個一排，少一個，馬上看得出來。」他的手停在第二十九條上，拇指在那裡來來回回摸了兩次，「這一條他沒有力氣了。……他後來有沒有吃飯？」\n\n你不知道要怎麼回答。你想起前幾天，他問過差不多的話，問的是那四個人後來有沒有鞋子穿。\n\n羅德的手摸到第三十五條，摸到線的盡頭，再過去是平平的石頭，什麼也沒有。他的手指在那塊空的地方，輕輕敲了兩下。\n\n「七組。」他說，「然後呢？他不等了嗎？」\n\n「門開了。」說話的是達奇，聲音啞啞的，「今年，門開了。所以……所以他不用刻了。」\n\n羅德想了想，搖搖頭。\n\n「門開了，人還沒有出來。」他說，「那今天就要算一天。」",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "他說得很平常，像在說柴沒有了，要再去撿。然後他低頭找東西，摸摸左邊的口袋，摸摸右邊的口袋，摸出一把小刀，刀口有一點鈍。他把刀子拿在手上，看看牆，又看看你，有一點不好意思。",
+      "en": "He says it very simply, as if they were out of firewood. Then he finds a small knife in his pocket. He looks at the wall, and at you, and he seems a little shy.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "這是人家的牆。不是我刻的，我可以加一條嗎？",
+      "en": "It's somebody else's wall. I didn't make these. Do you think I may add one?",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "choice",
+      "prompt": "全屋子的人都看著你。你怎麼說？",
+      "options": [
+        {
+          "text": "「可以。他一定不會介意。」",
+          "next": "x01"
+        },
+        {
+          "text": "「那我先用炭筆畫，等找到他，再請他自己刻。」",
+          "next": "y01"
+        }
+      ]
+    },
+    "x01": {
+      "type": "narration",
+      "text": "羅德點點頭。他在第七組後面空出一根手指寬，把刀口放好，先試了試，才往下刻。石頭很硬，他刻了好久，灰一點一點掉在他的靴子上。沒有人幫忙，也沒有人說話。希爾薇一直替他舉著蠟燭。",
+      "en": "Rhodes nods. He leaves a space after the seventh group and begins to cut. The stone is hard, and it takes a long time. Nobody helps, and nobody speaks. Sylvie holds the candle for him.",
+      "next": "x02"
+    },
+    "x02": {
+      "type": "narration",
+      "text": "刻完，他把灰吹掉，退後一步，看了看。那條線跟前面第十九條到第二十二條好像，很深，很直。達奇走過去，把手上那碗熱湯遞給他，兩隻手遞的。羅德說謝謝，問他是哪一站的。",
+      "en": "When he finishes, he blows the dust away and steps back. The new line is deep and straight, just like some of the old ones. Dutch gives him a bowl of hot soup, with both hands. \"Thank you,\" says Rhodes. \"Which post are you from?\"",
+      "next": "x03"
+    },
+    "x03": {
+      "type": "line",
+      "speaker": "dutch",
+      "text": "……我是釘桶子的，元帥。我從今天起，就是這一站的。",
+      "en": "I make barrels, sir. But from today, I'm from this one.",
+      "next": "end1"
+    },
+    "end1": {
+      "type": "ending",
+      "endingId": "he-carved-it",
+      "title": "第八組的第一條",
+      "entry": "第八組只有一條線，今天才刻的，灰還沒有掉乾淨。元帥問大家，前面那三十五條是誰刻的，沒有人回答他。他說門開了，人還沒有出來，那今天就要算一天。刻完，達奇端了一碗湯給他，用兩隻手端的。外面的雨早就停了，屋子裡的人一個也沒有走。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 15
+        }
+      ]
+    },
+    "y01": {
+      "type": "narration",
+      "text": "羅德覺得這樣很好。他把刀子收起來，站在旁邊看你畫。你在第七組後面空出一根手指寬，用炭筆畫了一條，畫得比別的都直。他看了說，很好，不過炭筆會掉，明天要記得再描。",
+      "en": "Rhodes thinks that is a good idea. He puts his knife away and watches you draw one straight line after the seventh group. \"Very good,\" he says. \"But it will fade. Somebody must draw it again tomorrow.\"",
+      "next": "y02"
+    },
+    "y02": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "要是找到刻的那個人，跟他說，這裡有人在幫他數。叫他先去睡。",
+      "en": "If you find the man who made these, tell him that we're counting for him now. Tell him to get some sleep.",
+      "next": "y03"
+    },
+    "y03": {
+      "type": "narration",
+      "text": "他拍拍手上的灰，去爐子旁邊烤他的手套。屋子裡的人一個一個走到牆壁前面來。剪羊毛的阿姨伸出手，沒有去摸，只是在那條炭筆線旁邊比了比。她說，明天她來描。達奇說，那後天是他。",
+      "en": "He goes to the fire to dry his gloves. One by one, the others come to the wall. The sheep woman says that she will draw the line again tomorrow. \"Then the day after is mine,\" says Dutch.",
+      "next": "end2"
+    },
+    "end2": {
+      "type": "ending",
+      "endingId": "you-drew-it",
+      "title": "有人在幫他數",
+      "entry": "牆上的三十五條線，一段一段，剛好是哈根紙上的天數。元帥站在牆前面看了很久，問這是誰刻的。他叫我帶話給那個人：有人在幫他數，叫他先去睡。我在第七組後面畫了一條炭筆線，畫得比別的都直。明天是剪羊毛的阿姨來描，後天是達奇。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 15
+        }
+      ]
+    }
+  }
+}

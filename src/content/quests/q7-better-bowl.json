@@ -1,0 +1,1052 @@
+{
+  "questId": "q7-better-bowl",
+  "title": "徒弟的碗做得比師傅好",
+  "curriculum": [
+    "藝 視 E-IV-4",
+    "社 公Ba-IV-1",
+    "國 Ad-IV-2"
+  ],
+  "grade": 7,
+  "thread": "daily",
+  "status": "published",
+  "zone": "late-pear",
+  "giver": "波莉",
+  "note": "陶匠路克的徒弟，泥揉到一半人就不見了。十五年後，有個高個子來買碗，一進棚子就撞到頭。",
+  "needs": [
+    "done:m7-little-boats"
+  ],
+  "cast": {
+    "luke": "路克",
+    "polly": "波莉",
+    "randy": "藍迪",
+    "dragon": "小龍"
+  },
+  "beats": [
+    {
+      "object": "potter-luke",
+      "at": "a01",
+      "until": "b01",
+      "objective": "十一月四日，吃一頓早餐要分三批，因為碗不夠。去陶匠家的棚子看看"
+    },
+    {
+      "object": "potter-slate",
+      "at": "b01",
+      "until": "c01",
+      "objective": "藍迪揉好泥了，路克叫他做一個碗。去石板旁邊看"
+    },
+    {
+      "object": "randy-crate",
+      "at": "c01",
+      "until": "d01",
+      "objective": "那個碗歪得很奇怪。隔天去木箱那邊，找藍迪問清楚"
+    },
+    {
+      "object": "potter-luke",
+      "at": "d01",
+      "until": "e01",
+      "objective": "碗坯乾了，要進窯了。十一月十二日，去棚子幫忙搬"
+    },
+    {
+      "object": "potter-slate",
+      "at": "e01",
+      "objective": "窯涼了。十一月十四日下午，大家等著開窯"
+    }
+  ],
+  "adds": [
+    {
+      "id": "potter-luke",
+      "kind": "npc",
+      "sprite": "man",
+      "name": "路克",
+      "at": [
+        20,
+        14
+      ],
+      "talk": [
+        "「天亮了嗎？……我知道天亮了，我是在問窯火。」"
+      ],
+      "later": [
+        "「四十下。」路克看著你的手說，「你剛剛那個算三十八。」"
+      ]
+    },
+    {
+      "id": "polly-pear",
+      "kind": "npc",
+      "sprite": "girl",
+      "name": "波莉",
+      "at": [
+        22,
+        13
+      ],
+      "when": "after",
+      "talk": [
+        "「他以前欠我兩顆糖。」波莉說，「他說他還了。他還的是十五年前的價錢！」"
+      ]
+    },
+    {
+      "id": "randy-crate",
+      "kind": "clue",
+      "sprite": "crate",
+      "name": "藍迪的木箱",
+      "at": [
+        23,
+        12
+      ],
+      "talk": [
+        "箱子外面貼著一張單子：「大窯藍迪師傅！天生的手！」天生的那三個字，有人用指甲刮過。"
+      ]
+    },
+    {
+      "id": "potter-slate",
+      "kind": "clue",
+      "sprite": "tally",
+      "name": "教徒弟的石板",
+      "at": [
+        18,
+        13
+      ],
+      "talk": [
+        "石板最底下那一行，寫到一半，粉筆斷了。"
+      ]
+    },
+    {
+      "id": "two-wheels",
+      "kind": "clue",
+      "sprite": "table",
+      "name": "並排的兩個轉盤",
+      "at": [
+        23,
+        13
+      ],
+      "when": "after",
+      "talk": [
+        "兩個轉盤，一高一矮。矮的那個墊了三塊磚，不然坐的人膝蓋會頂到下巴。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "potter-slate",
+      "talk": [
+        "斷掉的那一行，後面接上了新的粉筆字。底下多了兩欄，一欄寫藍迪，一欄寫路克。路克那一欄，今天是「做八個，留七個」。"
+      ]
+    },
+    {
+      "object": "potter-luke",
+      "ending": "bowl-kept-crooked",
+      "talk": [
+        "「屋簷下那個歪的？不賣。」路克說，「那個很難做。底那麼正，要歪成那樣，我做不出來。」他哼了一聲。"
+      ]
+    },
+    {
+      "object": "potter-luke",
+      "ending": "bowl-shown-true",
+      "talk": [
+        "「不要跟我講話，我在學收口。」路克說，「師傅很兇。……我說的是他。」他用沾滿泥的手指指旁邊。"
+      ]
+    },
+    {
+      "object": "randy-crate",
+      "talk": [
+        "箱子空了，十五個碗都拿出來用了。第六個給歐珀裝零錢，第三個在藍迪自己手上。外面那張單子，「天生的手」底下加了一行字：「晚梨村路克教的。」"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "碗會變小",
+    "kind": "word",
+    "text": "用轉盤做碗，叫作拉坯。剛做好的碗是溼的，泥的小顆粒中間夾著水。水慢慢乾掉，顆粒靠得比較近，碗就縮小一點；進了窯，火再讓顆粒黏在一起，又縮一次。很多陶土從溼的到燒好，會小掉十分之一左右，每一種泥都不太一樣，所以做碗的人，心裡要先想著一個比較大的碗。還沒有燒過的坯，泡回水裡會散開，又變成泥，可以重來；燒過的就回不去了。家裡的碗翻過來看，底部常常沒有上釉，摸起來粗粗的，那裡最看得出它是用什麼土做的。",
+    "sketch": [
+      "溼的時候",
+      "乾了以後",
+      "燒好以後"
+    ],
+    "sources": [
+      "https://digitalfire.com/glossary/drying+shrinkage",
+      "https://digitalfire.com/glossary/firing+shrinkage"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "十一月四日，早上的石板路上排著三排人。湯煮好了，麵包也切好了，大家都在等碗。全村只找得出四十一個碗，人卻有一百多個，第一批吃完，洗乾淨，才輪到第二批。你排在第三批，肚子叫得很大聲。",
+      "en": "It is the morning of November fourth. Three lines of people are waiting on the stone road. The soup is ready, and so is the bread, but there are only forty-one bowls in the whole village. You are in the third line, and your stomach is making a lot of noise.",
+      "listen": "bowls",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "hungry",
+      "text": "我可以不用碗。我把頭伸進鍋子裡就好。我以前都這樣，大家都說很有禮貌。",
+      "en": "I don't need a bowl. I can just put my head in the pot. I always do that. People say I'm very polite.",
+      "listen": "pot",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "陶匠家的棚子裡，路克已經坐在轉盤前面了。他從門裡出來才九天，做了三排碗，一個一個倒扣在木板上晾。他的女兒波莉蹲在旁邊，袖子捲到肩膀，一邊數一邊念：「還差六十幾個。爸爸，你要是有兩個人就好了。」",
+      "en": "Under the potter's roof, Luke is already at his wheel. He came out of the door only nine days ago. His daughter Polly is counting the new bowls. \"We still need more than sixty,\" she says. \"Dad, I wish there were two of you.\"",
+      "listen": "two",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "luke",
+      "text": "本來就有兩個。藍迪那個小鬼，晚上叫他揉一團泥，揉到一半，人不見了。",
+      "en": "There were two of us. I told that boy Randy to work the clay. Halfway through, he was gone.",
+      "listen": "were",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "波莉看了你一眼。藍迪是路克的徒弟，那天晚上，他是被叫出去的那一批，沒有留在門裡面。這件事，歐珀說過一次，康拉的單子上寫過一次，波莉自己又說了四次。路克每次都點點頭，說知道了，十五年了嘛。說完他還是會往棚子外面看一眼。",
+      "en": "Polly looks at you. Randy was Luke's student. He was called out that night, so he was never behind the door. Everybody has told Luke about the fifteen years. He always nods and says, \"I know.\" Then he looks outside again.",
+      "listen": "student",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "luke",
+      "text": "我知道啊，十五年。……他才十三歲，晚上會怕黑，出去也不知道多穿一件。",
+      "en": "I know, I know, fifteen years. But he's only thirteen, and he's afraid of the dark. He didn't even take a coat.",
+      "listen": "dark",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "「叩」的一聲，棚子的橫梁響了。有一個人彎著腰走進來，彎得不夠低，額頭撞在梁上。他長得很高，肩膀很寬，揹著一個木箱，靴子上都是別的地方的紅泥巴。他摀著頭，沒有喊痛，先抬頭看了看那根梁，好像在怪它變矮了。",
+      "en": "There is a loud knock. A tall man has hit his head on the wooden beam. He is carrying a big box, and there is red mud on his boots. He does not cry out. He looks up at the beam. Did it get shorter?",
+      "listen": "knock",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "luke",
+      "text": "小心頭。你要買什麼？",
+      "en": "Mind your head. What would you like to buy?",
+      "listen": "head",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "那個人張開嘴巴，又閉上。他看看路克，看看波莉，看看轉盤旁邊那張矮矮的小凳子。你聽見他吞了一口口水。「我買，」他說，「一個碗。」波莉說一個兩枚銅幣，還沒有燒的不賣，燒好的只剩門口這個。他把錢放在她手上，三枚，手一直在抖。",
+      "en": "The man opens his mouth and shuts it again. He looks at Luke, and then at a little stool by the wheel. \"I'd like to buy a bowl,\" he says at last. It costs two coins. He gives Polly three, and his hand is shaking.",
+      "listen": "shaking",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "luke",
+      "text": "你的大拇指。你也是玩泥巴的？學過幾年？",
+      "en": "Look at your thumb. You work with clay too, don't you? How many years did you learn?",
+      "listen": "thumb",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "randy",
+      "text": "三年。後來，師傅就沒有再教了。",
+      "en": "Three. After that, my master didn't teach me any more.",
+      "listen": "Three",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "luke",
+      "text": "三年夠做什麼！你的師傅也太早放手了。來，我這裡缺人，你先揉泥。揉四十下，會數吧？",
+      "en": "Three years is nothing! Your master let you go too soon. Come here. I need help. Work the clay forty times. You can count, can't you?",
+      "listen": "forty",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "那個人把木箱放下，走到泥槽旁邊，沒有問水在哪裡，也沒有問布在哪裡，手一伸就拿到了。他左手先推出去，右手才跟上，左腳的鞋跟還一翹一翹的。波莉手上的碗掉在地上，沒有破，滾了一圈。她指著他的腳，話都說不清楚了。",
+      "en": "He puts down his box and goes to the clay. He does not ask where the water is. He pushes with his left hand first, and his heel goes up and down. Polly drops a bowl. It rolls across the floor. She points at his foot.",
+      "listen": "heel",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "line",
+      "speaker": "polly",
+      "expr": "surprised",
+      "text": "藍、藍迪！是藍迪！只有他揉泥的時候會踩拍子！",
+      "en": "R-Randy! It's Randy! He's the only one who dances when he works the clay!",
+      "listen": "dances",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "narration",
+      "text": "「亂講，藍迪才這麼高。」路克舉起手，在自己的胸口前面比了一下。他比完，手沒有放下來，慢慢往上抬，抬過自己的下巴，抬過自己的頭頂，最後踮起腳，停在那個人額頭上剛剛撞紅的地方。棚子裡沒有人說話，只聽見泥巴「啪」的一聲，自己倒了下去。",
+      "en": "\"Nonsense,\" says Luke. \"Randy is only this tall.\" He holds his hand in front of his chest. Then the hand goes up slowly, past his own chin, past the top of his head. It stops at the red mark on the man's forehead. Nobody says a word.",
+      "listen": "forehead",
+      "next": "a16"
+    },
+    "a16": {
+      "type": "line",
+      "speaker": "luke",
+      "text": "……你那一團泥，還沒有揉完。",
+      "en": "You never finished that clay.",
+      "listen": "finished",
+      "next": "a17"
+    },
+    "a17": {
+      "type": "line",
+      "speaker": "randy",
+      "text": "我現在揉。",
+      "en": "I'll finish it now.",
+      "listen": "now",
+      "next": "a18"
+    },
+    "a18": {
+      "type": "narration",
+      "text": "他真的又揉了起來。路克坐回轉盤前面，背對著大家，腳踩了好幾下，轉盤上什麼泥都沒有放。他對著空空的轉盤說：「三十一的時候你偷懶，那一下不算。」藍迪說：「對。」波莉用袖子擦臉，擦得滿臉都是泥，她說：「你欠我兩顆糖！你還記不記得？」",
+      "en": "He starts again. Luke sits with his back to everyone. His foot turns the wheel, but there is no clay on it. \"Number thirty-one was lazy,\" he says. \"That one doesn't count.\" \"Yes, Master,\" says Randy. Polly rubs her face with a muddy sleeve. \"You still owe me two sweets!\"",
+      "listen": "lazy",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "四十下揉完，已經快中午了。波莉一直在旁邊問問題，問他幾歲，他說二十八。波莉不高興，她十一歲，從前他只比她大兩歲，什麼都要管她，好不容易快要追上，現在一口氣變成大十七歲。小龍安慰她，說不用追了，叫他停下來等就好。",
+      "en": "It is almost noon when the clay is ready. Randy says he is twenty-eight. That makes Polly angry. She is eleven, and he used to be only two years older. Now he is seventeen years older. \"Don't run after him,\" says the dragon. \"Tell him to stop and wait.\"",
+      "listen": "seventeen",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "luke",
+      "text": "哼。做一個碗我看看。十五年沒有我盯著，不知道歪到哪裡去了。",
+      "en": "Hmph. Make a bowl for me. Nobody has watched you for fifteen years. I'm afraid to look.",
+      "listen": "watched",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "藍迪坐到從前那張小凳子上，膝蓋幾乎頂到下巴。轉盤轉起來了。你站得近，看見他的兩隻手一放下去，泥就乖乖站直，一點也沒有晃，牆從他的手指中間長出來，薄薄的，整整齊齊。你正要說好漂亮，他抬頭看了路克一眼，兩隻大拇指忽然往碗口上一按。",
+      "en": "Randy sits on the little stool. His knees almost touch his chin. The wheel turns, and the clay stands up straight between his hands. It is beautiful. Then he looks at Luke, and suddenly he pushes both thumbs down on the edge of the bowl.",
+      "listen": "straight",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "碗歪了。歪得像一頂被坐過的帽子。棚子裡靜了一下，路克湊過去，看了左邊，看了右邊，然後他笑了，笑得肩膀一直抖。「我就知道！」他說，「就知道不可以沒有我！明天開始，早上先揉泥。」他把那個歪碗端到最上面一層架子，走路的樣子像剛吃飽。",
+      "en": "The bowl is crooked. It looks like a hat that somebody sat on. Luke looks at it from the left and from the right. Then he laughs until his shoulders shake. \"I knew it!\" he says. \"You can't do this without me!\" He puts the bowl on the top shelf.",
+      "listen": "shake",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "你心裡有一點不舒服。那個木箱外面貼著單子，寫著「大窯藍迪師傅，天生的手」，字很大，還畫了一頂王冠。天生的手，做出來的碗怎麼像帽子？你想，他在外面大概是說大話的，沒有想到一回來就要當場做給人看。你把這個想法小聲告訴小龍。",
+      "en": "Something bothers you. There is a paper on Randy's box. It says, \"Master Randy of the Big Kiln, born with golden hands!\" So why does his bowl look like a hat? Maybe he has been telling lies out there. You whisper this to the dragon.",
+      "listen": "lies",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "很有可能。我也認識一個很會說大話的。……你不要看我。",
+      "en": "That's possible. I know someone who talks big, too. Why are you looking at me?",
+      "listen": "me",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "路克去提水了。波莉叫你幫她把石板擦一擦，又馬上把你的手拉開，說不可以擦，上面還是爸爸十五年前寫的。那塊石板掛在柱子上，粉筆字一行一行，最底下還夾著一小截斷掉的粉筆。你把手放到背後，用眼睛看。",
+      "en": "Luke goes out for some water. A board of dark stone is hanging on the post. Polly asks you to clean it, and then she grabs your hand. \"No, don't! Dad wrote that before the door closed.\" You put your hands behind your back and read.",
+      "listen": "read",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "教徒弟的石板",
+      "text": "（白粉筆是路克寫的。旁邊小小的、歪歪的字，是波莉加的。）\n\n【四百一十四年十一月】\n初三　藍迪做碗六個，留一個。其他的都歪。\n　歪的碗，毛病不在碗口，在底。底的圈圈沒有坐在正中間，上面的牆就一邊厚、一邊薄，手再扶也扶不直。\n十六　做八個，一個也沒有留。他說是轉盤歪。我坐下去，用同一個轉盤、同一團泥做一個給他看，轉盤沒有歪。他說那就是凳子歪。凳子是有一點歪，我墊了一塊木片，他明天就不可以再說凳子了。\n　（爸爸做的那個後來也不能留，貓坐進去了。）\n二十九　做八個，留兩個。底有正一點。可是他怕歪，一直用大拇指去壓碗口。壓過的地方會留下兩個淺淺的坑，摸得出來。跟他說，不要壓。真的要壓，也是最後，底正了以後的事。\n\n【十二月】\n初三　他十三歲生日。做十個，留三個。波莉送他一個歪碗，他說這個不算碗，放在桌上會搖。波莉說會搖才好，一看就知道是誰的。兩個人吵到天黑。\n　（他後來有拿去喝湯，我看到了。）\n二十　他左手先推，右手才跟上。別人都是右手先。講了三年，改不過來。算了，底是正的就好。\n\n【四百一十五年一月】\n初八　客人來拿碗，問有沒有徒弟做的，比較便宜。我說沒有。架子上有四個是他做的，我跟客人說都是我做的，一樣的價錢。客人拿回去，沒有來退。\n十一　做十個，留七個。\n十九　做十個，留九個。留下來的，底的圈圈都坐在正中間，牆一樣厚。我沒有跟他說。跟他說了，他明天就不揉泥了。\n二十　早上揉泥，四十下。下午他去撿柴。晚上叫他再揉一團，明天要用的。明天教他收口。收口是最後一步，學會了，他就可以\n\n（寫到這裡，粉筆斷了。）",
+      "glossary": [
+        {
+          "word": "收口",
+          "meaning": "碗做到最後，把碗口修圓、修平的那一步"
+        }
+      ],
+      "hand": "slate",
+      "questions": [
+        {
+          "id": "q7-better-bowl-p01-1",
+          "level": "infer",
+          "prompt": "十六日，路克自己坐下去做了一個碗。他這樣做，是想查清楚什麼？",
+          "choices": [
+            "藍迪揉的那一團泥，是不是比他揉的還要軟",
+            "只換一個人，同一個轉盤做的碗還會不會歪",
+            "墊過木片以後，那張凳子坐起來還會不會歪",
+            "一團泥做成一個碗，最快要花掉多少工夫"
+          ],
+          "answer": 1,
+          "explanation": "轉盤一樣，泥也一樣，只有人換了。他做的沒有歪，毛病就不在轉盤，也不在泥。木片是後來才墊的。"
+        },
+        {
+          "id": "q7-better-bowl-p01-2",
+          "level": "infer",
+          "prompt": "一月十九日，路克「沒有跟他說」的是什麼？",
+          "choices": [
+            "明天要教他收口，叫他早一點來",
+            "他做的碗還是太歪，全部不能留",
+            "他生日那天收到的歪碗其實很好",
+            "他已經做得很好，十個留下九個"
+          ],
+          "answer": 3,
+          "explanation": "前面一句才寫「做十個，留九個」，底正，牆也一樣厚。後面又說，跟他說了，他明天就不肯揉泥了。沒有說的，是一句稱讚。"
+        },
+        {
+          "id": "q7-better-bowl-p01-3",
+          "level": "infer",
+          "prompt": "藍迪被叫走的那天晚上，做碗的每一步，他學到哪裡了？",
+          "choices": [
+            "揉泥、底和牆都會了，只差收口",
+            "揉泥會了，底還坐不到正中間",
+            "底坐正了，牆還是一邊厚一邊薄",
+            "每一步都學完了，只差路克稱讚他"
+          ],
+          "answer": 0,
+          "explanation": "一月十九日，十個留九個，底正，牆也一樣厚。二十日寫「明天教他收口」，那個明天沒有來。"
+        },
+        {
+          "id": "q7-better-bowl-p01-4",
+          "level": "evaluate",
+          "prompt": "有人說：「藍迪那個冬天進步很多。」石板上哪一種寫法最能讓人相信這句話？",
+          "choices": [
+            "波莉說他有拿歪碗去喝湯",
+            "路克說他左手先推，講了整整三年都改不過來",
+            "每次都寫做幾個、留幾個，從留一個到留九個",
+            "路克寫了「底有正一點」，語氣比較好"
+          ],
+          "answer": 2,
+          "explanation": "做幾個、留幾個，是同一個人用同一個標準一直數下來的，拿來比最清楚。語氣好不好，每個人看起來都不一樣。"
+        }
+      ],
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "你把石板看了兩遍，然後搬來一張矮凳子，請波莉把剛剛那個歪碗拿下來。泥還是軟的，你們三個都只用眼睛看。碗底的圈圈一圈一圈，坐得端端正正，像有人用尺量過。碗的牆，左邊跟右邊一樣厚。只有碗口多了兩個淺淺的坑，剛好放得下兩隻大拇指。",
+      "en": "You read the board twice. Then Polly takes the crooked bowl down from the shelf. The rings on the bottom are right in the middle. The wall is the same on both sides. But there are two small marks on the edge, just the size of two thumbs.",
+      "listen": "bottom",
+      "next": "x1"
+    },
+    "x1": {
+      "type": "testify",
+      "speaker": "polly",
+      "prompt": "波莉兩手叉腰，替爸爸生氣。她哪幾句站不住？拿石板上的話給她看。",
+      "claims": [
+        {
+          "text": "藍迪十五年都沒有練習，泥一放下去就放歪了。",
+          "evidence": "base",
+          "reply": "底的圈圈在正中間，牆也一樣厚。……那他一開始放得很正耶。"
+        },
+        {
+          "text": "他做碗的時候，爸爸一直坐在旁邊看。"
+        },
+        {
+          "text": "碗口那兩個坑，是泥太軟，自己塌下去的。",
+          "evidence": "thumb",
+          "reply": "剛好兩個。剛好這麼大。……是他按的。"
+        },
+        {
+          "text": "就算是他按的，也一定是因為怕歪才去按。",
+          "evidence": "last",
+          "reply": "底已經正了，牆也直了，他根本不用怕。那他按它做什麼？"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "base",
+          "title": "十一月初三",
+          "quote": "底的圈圈沒有坐在正中間，上面的牆就一邊厚、一邊薄"
+        },
+        {
+          "id": "thumb",
+          "title": "十一月二十九",
+          "quote": "壓過的地方會留下兩個淺淺的坑，摸得出來。"
+        },
+        {
+          "id": "cat",
+          "title": "波莉寫的",
+          "quote": "爸爸做的那個後來也不能留，貓坐進去了。"
+        },
+        {
+          "id": "last",
+          "title": "十二月二十",
+          "quote": "算了，底是正的就好。"
+        }
+      ],
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "波莉把碗放回去，放得很輕。「他故意的。」她說。你們一起看外面。藍迪在幫路克提水，兩個人各提一邊，藍迪太高，水桶斜斜的，水都往路克的鞋子上倒。路克一路罵他，罵得眉毛都飛起來了，從門裡出來這幾天，你第一次看見他罵人罵得這麼有精神。",
+      "en": "Polly puts the bowl back very carefully. \"He did it on purpose,\" she says. Outside, Randy and Luke are carrying one bucket between them. Randy is too tall, so the water runs into Luke's shoes. Luke is shouting at him. You have never seen Luke look so happy.",
+      "listen": "purpose",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "你想起自己剛剛跟小龍說的話，很想把它收回來。你說他說大話，可是他根本一句話也沒有說，單子是別人寫的，你只看了那張單子最大的幾個字。小龍說牠也只看了王冠。你決定明天去找藍迪，先把那張單子從頭到尾看完，再開口問。",
+      "en": "You remember what you said to the dragon, and you wish you could take it back. Randy never said that he was great. Someone else wrote that paper, and you only read the biggest words. Tomorrow you will read all of it before you ask him anything.",
+      "listen": "biggest",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "晚上你睡在石板路旁邊的棚子裡，還聽得見陶匠家的聲音。路克又把藍迪叫起來了，說他睡覺的樣子不對，手壓在身體底下，會麻，做碗的人手不能麻。藍迪說他都二十八歲了。路克說，二十八歲的手也會麻。過了一會兒，兩個人的打呼聲一高一低，像兩個轉盤在轉。",
+      "en": "That night you can still hear them. Luke has woken Randy up because he is sleeping on his hands. \"I'm twenty-eight!\" says Randy. \"So are your hands,\" says Luke. A little later they are both snoring, one high and one low, like two wheels turning.",
+      "listen": "hands",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "隔天早上，藍迪已經揉完泥了。他坐在木箱上吃麵包，麵包放在膝蓋上，自己找了一塊瓦片當盤子。他看見你走過來，往旁邊挪了一點，讓出半個箱子給你坐。你沒有坐，你指著箱子外面，問能不能看。他摸摸額頭上的包，說看吧，看了不要笑。",
+      "en": "The next morning, Randy has finished with the clay. He is sitting on his box, eating bread. You point at the paper and ask if you may read it. He touches the bump on his head. \"Go on,\" he says. \"But don't laugh.\"",
+      "listen": "bump",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "箱子裡墊著稻草，稻草裡塞著兩張摺起來的紙。一張皺巴巴的，是窯場老闆娘塞給他的；另一張，他拿出來又想收回去，最後還是放在你手上。「那張是要寄的。」他說，「寄了五天，還在我口袋裡。我就想，自己走來比較快。」",
+      "en": "There is straw in the box, and two more papers. One is from the owner of the kiln. Randy almost puts the other one back in his pocket. \"That's a letter,\" he says. \"I tried to send it for five days. Then I thought it would be faster to walk.\"",
+      "listen": "owner",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "木箱裡外的三張紙",
+      "text": "【貼在箱子外面的單子。賣碗的商人寫的】\n　大窯藍迪師傅！天生的手！五歲就會做碗，沒有跟任何人學過！\n　他的碗放在水面上，不歪不沉，可以載一隻小貓。（小貓不附送。）\n　用過的人都說，喝什麼湯都比較好喝，連白開水也有味道。\n　伯爵夫人家訂了六十個。現在訂，明年夏天拿。\n　買三個送一個。送的那個比較小。\n\n【窯場老闆娘的字條】\n　你要請二十天的假，我准了。老客人我去擋。\n　可是我要念你一句。新來的孩子一坐下來，你就叫人家揉泥四十下。人家問為什麼是四十，你說你也不知道，手就是這樣記得的。你來我這裡十年，每年一月二十日，一定要跟我借一個窯位燒一個碗，不賣，也不給人看。商人問你跟誰學的，你說想不起來，他就替你寫了「天生的」。你看見了，也沒有叫他改。\n　前天，騎馬送信的人來貼名單，叫大家看看有沒有認得的。你站在那張紙前面，從中午站到打烊。我就知道你想起來了。\n　你的兩個徒弟哭了，以為你不回來。我跟他們說，師傅也有師傅，他回去揉泥，揉好了就回來。他們不相信你也要揉泥。\n　去吧，窯我顧著。箱子裡那十五個，路上不要坐在上面。\n\n【藍迪寫的信。摺了四折，沒有寄出去】\n　師傅：我是藍迪。\n　我現在做得還可以。（劃掉）\n　我現在也有徒弟了。他們很煩。我從前是不是也這麼煩？（劃掉）\n　聽說您出來了。您的腰好不好？（劃掉）\n　那天晚上，有人在門外叫我的名字，我以為是您叫我去看窯火，就跑出去了。火我沒有顧到。（沒有劃掉，字比較重）\n　我明天就回去揉泥。",
+      "hand": "page",
+      "questions": [
+        {
+          "id": "q7-better-bowl-p02-1",
+          "level": "evaluate",
+          "prompt": "三張紙裡，哪一句最不能相信？",
+          "choices": [
+            "「你來我這裡十年」",
+            "「伯爵夫人家訂了六十個」",
+            "「沒有跟任何人學過」",
+            "「我以為是您叫我去看窯火」"
+          ],
+          "answer": 2,
+          "explanation": "老闆娘說，藍迪自己是說「想不起來」，商人就替他寫成了天生的。藍迪的信第一句又叫了「師傅」。別的幾句，紙上沒有東西跟它相反。"
+        },
+        {
+          "id": "q7-better-bowl-p02-2",
+          "level": "infer",
+          "prompt": "揉泥「四十下」，藍迪說不知道為什麼。你把這張字條和路克的石板放在一起，可以知道什麼？",
+          "choices": [
+            "大窯的泥比較硬，一定要揉四十下",
+            "商人規定的，揉四十下的碗比較貴",
+            "老闆娘教他的，她每天都在旁邊數",
+            "這是路克教的，他忘了人，手還記得"
+          ],
+          "answer": 3,
+          "explanation": "石板一月二十日寫著「早上揉泥，四十下」。字條說他答不出原因，「手就是這樣記得的」。他想不起是誰教的，教過的東西還在。"
+        },
+        {
+          "id": "q7-better-bowl-p02-3",
+          "level": "infer",
+          "prompt": "藍迪把信劃掉了好幾句，只有一句沒有劃掉，字還比較重。那一句說的是什麼？",
+          "choices": [
+            "他一直記掛那天晚上沒有顧到窯火",
+            "他現在的碗已經做得比從前好很多",
+            "他想問師傅的腰，又怕師傅不高興",
+            "他怪師傅晚上叫他出去，害他回不了家"
+          ],
+          "answer": 0,
+          "explanation": "沒有劃掉的是「火我沒有顧到」。他沒有怪別人，倒是記著自己漏掉的一件事，記了十五年。"
+        },
+        {
+          "id": "q7-better-bowl-p02-4",
+          "level": "interpret",
+          "prompt": "老闆娘說「箱子裡那十五個，路上不要坐在上面」。照她前面寫的來想，那十五個最可能是什麼？",
+          "choices": [
+            "伯爵夫人訂的碗裡，先做好的十五個",
+            "每年一月二十日燒的，不給人看的碗",
+            "十五個做壞了，準備丟在路上的碗",
+            "買三個送一個，送給客人的小碗"
+          ],
+          "answer": 1,
+          "explanation": "她說他每年一月二十日燒一個碗，不賣，也不給人看。從四百一十六年到四百三十年，一年一個，剛好十五個。"
+        }
+      ],
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "「窯火沒有熄。」你說，「你師傅一走出門，第一句就問天亮了沒有，第二句就問窯火。茉莉去看過，火還在，停在裡面等他。」藍迪聽完，低頭把麵包上的梨子醬吃乾淨，吃了很久，那塊麵包其實沒有多大。",
+      "en": "\"The kiln fire never went out,\" you tell him. \"It stopped when the door closed, and it was still there when he came out.\" Randy looks down at his bread. He takes a long time to finish it, and it is not a very big piece.",
+      "listen": "stopped",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "randy",
+      "text": "……那就好。我每年到了那一天，都睡不著。",
+      "en": "That's good to know. Every year, when that day came, I couldn't sleep.",
+      "listen": "sleep",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "他把稻草撥開，十五個碗一個一個拿出來，照次序排在木板上。前面兩個歪得厲害。再過去，一個比一個薄，一個比一個圓，最後幾個端在手裡，像端著半個蛋殼。他把它們翻過來。每一個碗的底，都有一行用木籤刻的小字。",
+      "en": "He takes fifteen bowls out of the straw and puts them in order. The first two are very crooked. After that, each one is thinner and rounder than the last. He turns them over. There is a line of small writing on the bottom of every bowl.",
+      "listen": "writing",
+      "next": "p03"
+    },
+    "p03": {
+      "type": "passage",
+      "title": "十五個碗底",
+      "text": "（一年一個，都在一月二十日做。字刻在碗底，泥還溼的時候刻的。）\n\n一　師傅，這個是歪的。這裡的泥比較紅。\n二　還是歪。沒有人罵我，我自己罵了。\n三　底正了。旁邊沒有人可以看。\n四　揉到三十九，忘了有沒有算第一下。從頭來。歪碗今天破了，留一片。\n五　到大窯做工。老闆娘問我會什麼，我說會揉泥。他們叫我阿弟。\n六　今年想不起師傅叫什麼名字。手還記得。\n七　有人問我，你師傅是哪裡人。我說，有梨子的地方。\n八　不歪了。拿給老闆娘看，她說好，很好，太好了。我等了一下，她沒有再說別的。\n九　不歪了。也沒有人說「哼」。\n十　我的徒弟問我，什麼時候可以不要再揉泥。我罵了他，罵完嚇一跳，那個聲音不是我的。\n十一　收口是我自己想的。不知道對不對。\n十二　這個最好。賣碗的說可以寫在單子上，我沒有給他寫。\n十三　比十二那個好。可是我比較喜歡三。\n十四　夢見窯火，半夜爬起來看。大窯的火好好的。\n十五　有一個女孩子送過我一個歪碗，我說那個不算碗。她現在應該二十六歲了。師傅，我的碗已經很正了，正得有一點難看。",
+      "hand": "stone",
+      "questions": [
+        {
+          "id": "q7-better-bowl-p03-1",
+          "level": "retrieve",
+          "prompt": "藍迪從哪一年開始，把底做正了？第一個碗是四百一十六年做的。",
+          "choices": [
+            "四百一十七年",
+            "四百一十八年",
+            "四百二十年",
+            "四百二十三年"
+          ],
+          "answer": 1,
+          "explanation": "第三個碗寫著「底正了」。第一個是四百一十六年，第三個就是四百一十八年。第八個寫的「不歪了」，是整個碗都不歪。"
+        },
+        {
+          "id": "q7-better-bowl-p03-2",
+          "level": "infer",
+          "prompt": "第九個碗寫著「也沒有人說『哼』」。「哼」這個字，最可能是誰的聲音？",
+          "choices": [
+            "大窯的老闆娘，她不喜歡別人半夜用窯",
+            "他的徒弟，他們都不想揉泥",
+            "買碗的商人，他嫌碗做得太慢",
+            "他的師傅，從前看見碗，就會哼一聲"
+          ],
+          "answer": 3,
+          "explanation": "十五行裡他一直在跟師傅說話。你也親耳聽過，路克叫藍迪做碗，第一個字就是「哼」。他想不起名字，還記得那一聲。"
+        },
+        {
+          "id": "q7-better-bowl-p03-3",
+          "level": "infer",
+          "prompt": "第十一個碗說「收口是我自己想的」。為什麼他要自己想？把石板也拿出來看。",
+          "choices": [
+            "大窯的碗不用收口，沒有人會教他",
+            "路克教過了，可是他每次都沒有聽",
+            "路克說好明天教，那個明天沒有來",
+            "他覺得師傅收口的方法不好看，不想學"
+          ],
+          "answer": 2,
+          "explanation": "石板最後寫著「明天教他收口」，那天是一月二十日。當天晚上，藍迪被叫出門，路克停在門裡面，那一課就空著了。"
+        },
+        {
+          "id": "q7-better-bowl-p03-4",
+          "level": "interpret",
+          "prompt": "第十五個碗說「正得有一點難看」。他想到了什麼，才會這樣說？",
+          "choices": [
+            "想到那個歪碗，那時候他還說它不算碗",
+            "想到自己年紀大了，手沒有從前那麼穩",
+            "想到商人嫌他的碗太正，不好賣",
+            "想到第一年的泥比較紅，顏色不好看"
+          ],
+          "answer": 0,
+          "explanation": "同一行的前半，寫的就是女孩送的歪碗。他把兩件事放在一起說：從前看不起的歪碗，現在回頭看，好像比自己這一排正的有味道。"
+        }
+      ],
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "你念到第六個，停了一下，才繼續往下念。念到第十五個，後面傳來吸鼻子的聲音。波莉抱著一疊木板站在那裡，不知道站了多久。「我才不是二十六歲。」她說，「還有，那個歪碗，你有拿去喝湯，我看到了！」藍迪說：「我帶出去了。那天晚上我手上就拿著它。」",
+      "en": "When you finish the last bowl, you hear a noise behind you. Polly is standing there. \"I'm not twenty-six!\" she says. \"And you did eat soup from my crooked bowl. I saw you!\" \"I was holding it that night,\" says Randy. \"I took it with me.\"",
+      "listen": "soup",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "polly",
+      "text": "那現在呢？碗呢？",
+      "en": "So where is it now?",
+      "listen": "now",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "randy",
+      "text": "第四年破掉了。我把破的那一片留著，做碗的時候，拿來刮底。所以每一個底，都是用它修的。",
+      "en": "It broke in the fourth year. I kept one piece. I use it to clean the bottom of every bowl I make.",
+      "listen": "kept",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "波莉不說話了，把木板抱得很緊。過了一會兒，藍迪小聲說起昨天的事。他本來想做一個最好的給師傅看，手都放上去了，抬頭看見路克坐在旁邊，兩隻手懸在膝蓋上面，隨時要伸過來扶他。「他一臉要教我的樣子。」藍迪說，「我就按下去了。」",
+      "en": "Randy tells you about the day before. He wanted to make his best bowl. But when he looked up, Luke was holding out both hands, ready to help him. \"He wanted to teach me so much,\" says Randy. \"So I pushed it down.\"",
+      "listen": "hands",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "randy",
+      "text": "他昨天笑成那樣。你們不要跟他說，好不好？我歪十天，不會怎麼樣。",
+      "en": "You saw him laugh yesterday. Please don't tell him. I can make crooked bowls for ten days. It won't hurt me.",
+      "listen": "hurt",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "polly",
+      "text": "可是爸爸等著看你做好，也等了三年耶。他只是都不說。石板上有寫。",
+      "en": "But Dad waited three years to see you do it well. He just never says so. It's on the board.",
+      "listen": "board",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "兩個人都轉過來看你。棚子裡，路克在喊藍迪，說泥又乾了，叫他過去潑水，喊得好大聲。小龍躲到你後面，小聲說牠兩邊都覺得對，所以牠決定去看鍋子。你低頭看那十五個碗，第三個離你的鞋子最近，碗口有一點點不平。",
+      "en": "They both turn to you. Under the roof, Luke is calling for Randy. The dragon hides behind you. \"I think you're both right,\" it whispers. \"So I'm going to look at the soup.\" You look down at the fifteen bowls.",
+      "listen": "both",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "choice",
+      "prompt": "你怎麼跟他們說？",
+      "options": [
+        {
+          "text": "好，我不說。他想教，就讓他再教幾天",
+          "next": "c14k",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "pear-bowl-kept"
+            }
+          ]
+        },
+        {
+          "text": "把第十五個碗端去給他看。他也等很久了",
+          "next": "c14s",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "pear-bowl-shown"
+            }
+          ]
+        }
+      ]
+    },
+    "c14k": {
+      "type": "narration",
+      "text": "你說你不說。波莉想了想，也把嘴巴閉起來，用手指在嘴唇上比了一條線，結果嘴唇上多了一條泥。從那天起，藍迪每天揉完泥就歪一個碗，歪得很用心，今天往左，明天往右。路克每天罵，罵完坐到他旁邊，抓著他的手，從頭教一次怎麼把泥放正。",
+      "en": "You promise to say nothing. Polly closes her mouth, too. Every day after that, Randy makes one crooked bowl. One day it leans left, and the next day it leans right. Every day, Luke shouts at him, sits down, takes his hands, and teaches him from the beginning.",
+      "listen": "teaches",
+      "next": "c16"
+    },
+    "c14s": {
+      "type": "narration",
+      "text": "你端起第十五個碗，兩隻手捧著，走進棚子。路克本來還在喊，看見碗，聲音就不見了。他沒有接。他先把手洗乾淨，洗了兩次，擦乾，才把碗捧過去，翻過來，看底，看牆，看那一行字。他看了好久，嘴唇一動一動的，一句「哼」也沒有。",
+      "en": "You carry the fifteenth bowl to Luke with both hands. He stops shouting. He washes his hands, twice, before he takes it. He looks at the bottom, and the wall, and the line of writing. For a long time he says nothing at all.",
+      "listen": "washes",
+      "next": "c15s"
+    },
+    "c15s": {
+      "type": "narration",
+      "text": "然後他把碗放下，走出去了。藍迪的臉都白了，一直看著你。路克繞著房子走了一圈，又走一圈，第三圈的時候，手上多了三塊磚。他把磚墊在那張小凳子底下，自己坐上去試一試，又站起來，把凳子推到藍迪面前。「你那麼高，坐這個，腰會壞掉。」他說。",
+      "en": "Then he puts the bowl down and walks out. Randy turns pale. Luke walks around the house once, and then again. When he comes back, he is carrying three bricks. He puts them under the little stool. \"You're too tall,\" he says. \"You'll hurt your back.\"",
+      "listen": "bricks",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "narration",
+      "text": "那幾天，棚子裡從早上忙到天黑。路克和藍迪做碗，波莉做波莉的碗，你負責揉泥。你第一天只揉得動十二下，第五天揉到三十三。做壞的坯，藍迪叫你不要丟，還沒有燒過，敲碎了泡回水裡，明天又是泥。小龍問牠踩破的那三個算不算做壞的。",
+      "en": "For days, everyone works until dark. Luke and Randy make bowls, and you work the clay. On the first day you can only do it twelve times. When a bowl goes wrong before it is fired, you break it and put it in water. The next day, it is clay again.",
+      "listen": "fired",
+      "next": "c17"
+    },
+    "c17": {
+      "type": "narration",
+      "text": "碗坯半乾的時候，要在底下按一個印子。從前路克按自己的大拇指，這一次波莉說，反正是全村要用的，誰的碗就誰來按。棚子前面又排起隊來。歐珀的拇指上有刀疤，葛萊一按就按穿了，芙洛阿嬤按完，把碗端得遠遠的看，說這是她八十一年來第一次在碗上簽名。",
+      "en": "When the bowls are half dry, someone must mark the bottoms. Luke always used his own thumb. \"These are for the whole village,\" says Polly. \"So everyone should come and press one.\" Soon there is a line. Gray pushes so hard that his thumb goes right through.",
+      "listen": "press",
+      "next": "c18"
+    },
+    "c18": {
+      "type": "narration",
+      "text": "有五個人在外地還沒有回來，歐珀說替他們留著。那五個碗底空空的，放在最旁邊。隔天早上你去看，每一個上面都有三個淺淺的小坑，排成三角形。小龍說牠不知道是誰，牠只知道那個人一定很好心，怕那些碗寂寞。牠的指甲縫裡都是泥。",
+      "en": "Five bowls are saved for people who are still away. The next morning, every one of them has three little marks on it, like a claw. \"I don't know who did it,\" says the dragon, \"but it must be someone very kind.\" There is clay under its nails.",
+      "listen": "saved",
+      "next": "c19"
+    },
+    "c19": {
+      "type": "line",
+      "speaker": "polly",
+      "text": "那五個人回來，要怎麼跟他們說？",
+      "en": "What are we going to tell those five people?",
+      "listen": "tell",
+      "next": "c20"
+    },
+    "c20": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "smile",
+      "text": "就說是名產。別的地方買不到。",
+      "en": "Tell them it's special. You can't buy one anywhere else.",
+      "listen": "special",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "那天的四十下",
+      "text": "你是藍迪。你十三歲又一個多月，早上的泥冷得像石頭。\n\n「四十下。」師傅說。\n\n你問過他為什麼是四十，問了三年。第一年他說，他的師傅說的。第二年他說，你哪裡來那麼多話。第三年，也就是上個月，他想了一下，說三十九下不夠，四十一下手會痠。你不相信，自己偷偷試過，三十九下跟四十下，你一點也分不出來。\n\n你左手先推，右手再推，腳跟踩在地上，一、二、一、二。你沒有在跳舞，是波莉亂講的，你只是這樣比較不會數錯。\n\n昨天你做了十個，留了九個。師傅把那九個一個一個拿起來看，你在旁邊等，等他說點什麼。他看到第九個，哼了一聲，就去添柴了。你跑去問波莉，剛剛那一聲是好的哼，還是壞的哼。波莉說，她要收兩顆糖才告訴你。\n\n所以你欠她兩顆糖。你還不知道答案。\n\n下午你去撿柴，手凍得沒有感覺。回來的時候，天已經暗了，家裡有湯的味道。波莉送你的那個歪碗還擺在桌上，沒有人用，因為它放不平，一碰就搖。你偷偷拿它盛了湯。它搖歸搖，拿在手上剛好，你的大拇指放得進它歪下去的地方。\n\n「不算碗。」你跟它說，然後把湯喝完了。\n\n晚上風很大。師傅在窯口看火，波莉在縫什麼東西。你揉著明天要用的泥，揉到二十一，手痠了，停下來把碗底剩的湯喝掉。你聽見有人在門外叫你的名字。\n\n「藍迪。」\n\n那個聲音很客氣，有一點喘，像是跑了很遠的路。你以為是師傅。師傅平常不叫你的名字，都叫小鬼，可是窯燒到最後的時候，他會很小聲，怕嚇到火。你想，輪到你去看火了。\n\n你沒有穿外套，看個火，馬上就回來了嘛。你手上還拿著那個碗，忘了放下。\n\n門外沒有師傅，也沒有看見叫你的人，只看見路上有好多人，提著燈，抱著棉被，往同一個方向走。隔壁的叔叔拉住你，說快點，快點，不要停。你說等一下，我師傅還在裡面，我去叫他，窯火沒有人顧。\n\n你回頭。\n\n路在那裡，樹在那裡。你家的窗戶本來有一格黃黃的光，你看著它，它一點一點變白，像有人在上面吹了一口氣。\n\n你喊了。喊的時候，你聽見自己先喊師傅，再喊波莉，喊了好多次。隔壁的叔叔把你整個人抱起來，扛在肩膀上。你一直在踢他，碗在你手上搖來搖去，沒有掉。\n\n後來的事情你記得不多。你只記得在船上，天快亮的時候，旁邊有一個不認識的婆婆分給你一塊泥巴色的麵包。你把麵包放在膝蓋上，兩隻手按下去，左手先，右手再跟上。\n\n你從二十二開始數，數到四十。然後從頭再數一次。",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "十一月十二日，天還沒有亮，窯前面已經擺好了一百零二個碗。最小的窯，也要大人才能碰。路克在地上用白粉畫了一條線，離窯口十步，說小孩站在線外面，一步也不准進來，火升起來以後，磚頭會燙得看不出來。小龍站在線上，問牠算不算小孩。",
+      "en": "It is before sunrise on November twelfth. A hundred and two bowls are waiting to go into the kiln. Luke draws a white line on the ground, ten steps away. \"Children stay behind this line,\" he says. \"Hot bricks don't always look hot.\" The dragon asks if it counts as a child.",
+      "listen": "line",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "你和波莉在線外面傳碗，傳給藍迪，藍迪再傳給路克。一個碗要經過四雙手，誰也不敢說話。傳到第六十幾個，木桶匠的兒子瑞奇跑來說早安，波莉一回頭，手一滑。那個碗掉在地上，沒有燒過的泥，碎得很安靜，像餅乾。",
+      "en": "You and Polly pass the bowls to Randy, and he passes them to Luke. Then Ricky, Gray's son, runs up to say good morning. Polly turns her head, and one bowl slips. It breaks very quietly, like a biscuit.",
+      "listen": "slips",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "燒到半夜，要有人輪流看火。藍迪說他去，路克也說他去，兩個人搶一張凳子，搶到最後，一人坐一半。瑪琪陪你和波莉在外面守著。你躺在線外面、離得遠遠的長板凳上，蓋著斗篷，還聽得見他們有一句沒一句地說話。火光一下亮，一下暗。",
+      "en": "Someone must watch the fire all night. Randy and Luke both want to do it, so in the end they share one stool. You lie on a long bench, far behind the line, and Maggie sits with you. You can still hear the two men talking.",
+      "listen": "share",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "randy",
+      "text": "師傅。那天晚上，火我沒有顧到。",
+      "en": "Master, I didn't look after the fire that night.",
+      "listen": "fire",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "luke",
+      "text": "那天本來就輪到我。你十三歲，誰會叫你半夜顧火？",
+      "en": "It was my turn that night. You were thirteen. Who would ask a boy to watch a fire at midnight?",
+      "listen": "my",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "很久都沒有聲音。藍迪吸了一下鼻子，說煙好大。你抬頭看，那天晚上風往另外一邊吹，煙都在山坡上，星星一顆一顆很清楚。路克從旁邊的簍子裡摸出一塊布，丟到藍迪頭上，說擦擦，不要滴到我的泥。",
+      "en": "It is quiet for a long time. Then Randy says, \"There's so much smoke.\" But the wind is blowing the other way, and you can see every star. Luke throws a cloth onto Randy's head. \"Wipe your face,\" he says. \"Don't drip on my clay.\"",
+      "listen": "smoke",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "branch",
+      "if": {
+        "flag": "pear-bowl-kept"
+      },
+      "then": "d08k",
+      "else": "d08s"
+    },
+    "d08k": {
+      "type": "narration",
+      "text": "火裡「啪」的響了一聲。「我教你收口。」路克忽然說，「講好明天教的。」他沒有等火燒完，抓了一團泥，就在膝蓋上做給藍迪看：大拇指在裡面，食指在外面，手不要動，讓碗自己轉過去。藍迪看著那隻手，看得眼睛都不眨。他後來告訴你，那是他自己想了十五年，也沒有想到的方法。",
+      "en": "\"I'll teach you how to finish the edge,\" says Luke suddenly. \"I said I'd do it tomorrow, didn't I?\" He shows Randy with a piece of clay on his knee. Your hand must not move. The bowl must turn by itself. In fifteen years, Randy never thought of doing it that way.",
+      "listen": "tomorrow",
+      "next": "d09k"
+    },
+    "d09k": {
+      "type": "line",
+      "speaker": "luke",
+      "text": "你這幾天歪來歪去，底倒是每一個都很正。……哼。",
+      "en": "You've made crooked bowls all week. Funny. Every bottom was perfect. Hmph.",
+      "listen": "bottom",
+      "next": "d10"
+    },
+    "d08s": {
+      "type": "narration",
+      "text": "「你那個收口，」路克看著自己的兩隻手，「大拇指放哪裡？」藍迪愣住了。路克抓了一團泥，塞到他手上，把凳子讓出來，自己蹲在旁邊，眼睛睜得好大。藍迪先做了一次給他看。路克照著做，做歪了，藍迪伸手去扶他的手，扶到一半，兩個人都停住，然後一起笑了出來。",
+      "en": "\"How do you finish the edge?\" asks Luke suddenly. \"Where do you put your thumb?\" Randy is too surprised to answer. He shows him once. Luke tries, and it goes wrong. Randy puts out a hand to help him. Then they both stop, look at each other, and laugh.",
+      "listen": "thumb",
+      "next": "d09s"
+    },
+    "d09s": {
+      "type": "line",
+      "speaker": "luke",
+      "text": "你剛剛那一下，再一次。慢一點。我眼睛花。……師傅，慢一點。",
+      "en": "Do that again, slower. My eyes are old. Slowly, please, Master.",
+      "listen": "Master",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "天亮以後，火慢慢退了。路克說急不得，窯要悶到明天，等磚頭用手背靠近也不熱，才可以拆門，不然裡面的碗一吹到冷風，會一個接一個裂開。小龍很失望，牠已經把自己的湯匙帶來了。你們只好先去做另外一件事，牆。",
+      "en": "In the morning, the fire goes down. \"We can't hurry,\" says Luke. \"If cold air gets in now, the bowls will crack one after another.\" The dragon is sad. It has already brought its spoon. So you all start on something else: the wall.",
+      "listen": "hurry",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "棚子朝馬路的那面牆，十五年沒有補，破了一個大洞。葛萊和達奇用木條和泥巴補好了，補得灰灰一大片，很難看。波莉說有辦法。她把一整籃燒壞的碎片搬出來，有的是從前的，有的是這幾天試火裂掉的，大人先用石頭把尖尖的邊都磨圓了，才給小孩拿。",
+      "en": "One wall by the road has been filled with new mud. It is big and grey and very ugly. Polly brings out a basket of broken pieces. The grown-ups have already rubbed the sharp edges smooth. She wants to press them into the mud while it is still wet.",
+      "listen": "ugly",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "narration",
+      "text": "拼什麼，大家又吵了。雅各要拼梨樹。小孩要拼小龍，小龍也要拼小龍。瑪琪說拼一張菜單最實在。蘇晴老師說，先不要決定，路過的人一個人放一片，看它自己變成什麼。放到下午，中間密密的，往外面越來越稀，大家退到馬路對面一看，誰也沒有說話。",
+      "en": "What should the picture be? Jacob wants a pear tree. The dragon wants the dragon. Miss Sunny says, \"Don't decide. Let everyone who passes put in one piece.\" By the afternoon, the wall is full. You all cross the road and look back.",
+      "listen": "passes",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "是我！……呃，也有一點像梨樹。是一隻長得很像梨樹的我。",
+      "en": "It's me! Well, it's a bit like a pear tree, too. It's me, looking exactly like a pear tree.",
+      "listen": "exactly",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "十一月十四日下午，磚頭涼了。藍迪把窯門的磚一塊一塊拿下來，全村的人站在白線外面，手上都拿著東西，有人拿湯匙，有人拿布，洛倫老闆直接把一鍋湯抬來了。裡面黑黑的。路克伸手進去，拿出第一個，用指甲輕輕彈了一下。",
+      "en": "On the afternoon of November fourteenth, the bricks are cold at last. Randy opens the kiln. The whole village is waiting behind the white line. Lorin from the inn has even brought a pot of soup. Luke takes out the first bowl and taps it with his nail.",
+      "listen": "taps",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "narration",
+      "text": "「叮。」聲音很清楚。大家都呼了一口氣。一百零一個碗，裂了五個，剩下九十六個，加上原來的四十一個，人人都有一個了，還多出好幾個。小龍馬上說，多出來的是牠的第二碗、第三碗和第四碗。",
+      "en": "It rings like a little bell, and everybody breathes out. Five bowls have cracked, but ninety-six are good. Now there is one for everybody, and a few more. \"Those are my second, third, and fourth bowls,\" says the dragon.",
+      "listen": "rings",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "narration",
+      "text": "碗一個一個傳出來。每一個都比進去的時候小了一圈，路克說這是當然的，泥裡的水跑掉了，做的時候就要先想到。碗底都按著一個大拇指印。有的印子寬寬的，有的長長的，有的小小的。葛萊那一個有洞，他捨不得丟，說要拿來種蔥。五個三角形的放在最旁邊，等人回來拿。",
+      "en": "The bowls are all a little smaller now, because the water has gone out of the clay. Every bowl has a thumb mark on the bottom. Some marks are wide, and some are long. Gray's bowl has a hole in it, so he is going to grow onions in it.",
+      "listen": "smaller",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "narration",
+      "text": "最後一個，在窯的最裡面。路克整個人趴進去，拿了很久才出來。那是藍迪第一天做的歪碗，像被坐過的帽子。火燒過以後，兩個拇指坑的地方，顏色比別處深一點，有一點像蜜。它也沒有裂。",
+      "en": "The last bowl is at the very back. It is the crooked one that Randy made on the first day. It still looks like a hat. The fire has turned the two thumb marks golden brown, like honey. It has not cracked.",
+      "listen": "golden",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "branch",
+      "if": {
+        "flag": "pear-bowl-kept"
+      },
+      "then": "e06k",
+      "else": "e06s"
+    },
+    "e06k": {
+      "type": "narration",
+      "text": "路克捧著它，走到藍迪前面，翻過來，用手指敲敲碗底。「圈圈坐得多正。」他說。藍迪的耳朵慢慢紅起來。「第一天我就看到了。」路克說，「你要給我教，我就教。你十三歲的時候，最不喜歡人家教。」他說完，自己拿錘子，把那個歪碗掛到屋簷底下，掛在最前面。",
+      "en": "Luke turns the bowl over and taps the bottom. \"Look how straight those rings are,\" he says. Randy's ears turn red. \"I saw it on the first day,\" says Luke. \"You wanted me to teach you, so I did.\" Then he hangs the crooked bowl at the front of the roof.",
+      "listen": "did",
+      "next": "e07k"
+    },
+    "e07k": {
+      "type": "line",
+      "speaker": "randy",
+      "text": "那您怎麼不說！我每天早上想要怎麼歪，想到頭痛！",
+      "en": "Why didn't you say so? I got a headache every morning, thinking of new ways to be crooked!",
+      "listen": "say",
+      "next": "e08k"
+    },
+    "e08k": {
+      "type": "line",
+      "speaker": "luke",
+      "text": "你也沒有說啊。……這個怎麼賣？不賣。客人叫我老路，沒有叫我傻瓜。",
+      "en": "You didn't say anything, either. No, it's not for sale. People call me Old Lu, not Old Fool.",
+      "listen": "say",
+      "next": "e09x"
+    },
+    "e06s": {
+      "type": "narration",
+      "text": "路克捧著它，看了半天，問藍迪，這個多少錢。藍迪說這個不能賣，這個是他第一天按壞的。「我知道是按的。」路克說，「那天我也看到底了。我以為你在笑我。我躺下去還在氣，氣到半夜，又想，算了，他肯回來笑我。」他拿錘子把歪碗掛到屋簷底下，掛在最前面。",
+      "en": "\"How much is this one?\" Luke asks. \"You can't sell that!\" says Randy. \"I pushed it down myself.\" \"I know,\" says Luke. \"I saw the bottom that day. I thought you were laughing at me. I was angry until midnight. Then I thought, well, at least he came home.\" He hangs the bowl under the roof.",
+      "listen": "laughing",
+      "next": "e07s"
+    },
+    "e07s": {
+      "type": "line",
+      "speaker": "randy",
+      "text": "我沒有笑您。我是想……您那兩隻手一直伸過來。",
+      "en": "I wasn't laughing at you. It was your hands. You were holding them out to help me.",
+      "listen": "hands",
+      "next": "e08s"
+    },
+    "e08s": {
+      "type": "line",
+      "speaker": "luke",
+      "text": "……喔。那個啊。改不過來。跟你的左手一樣。",
+      "en": "Oh, those. I can't stop them. They're like your left hand.",
+      "listen": "left",
+      "next": "e09x"
+    },
+    "e09x": {
+      "type": "narration",
+      "text": "那天的晚餐，全村的人第一次一起坐下來吃。石板路上的長桌坐滿了，坐不下的坐門檻，坐車子，雅各坐在一個倒過來的梨筐上。每個人喝湯以前，都先把碗翻過來看看是不是自己的，結果洛倫舀湯舀到一半，有一半的人把湯倒在褲子上。",
+      "en": "That evening, the whole village sits down to eat together for the first time. The long table is full, so people sit on steps and on carts. Everyone turns the bowl over to look for their own thumb, and half of them pour soup on their knees.",
+      "listen": "together",
+      "next": "e10"
+    },
+    "e10": {
+      "type": "narration",
+      "text": "藍迪的假只剩幾天。他說大窯那邊還有六十個碗的帳，他要回去做完，做完了再來。波莉問做完是哪一天，他說三月。路克沒有說話，他走進棚子，拿起粉筆，在石板那一行斷掉的字後面，慢慢接下去。",
+      "en": "Randy must go back soon. He has sixty bowls to make at the Big Kiln, and he will come home in March. Luke says nothing. He walks over to the stone board and picks up the chalk. He finishes the line that broke off fifteen years ago.",
+      "listen": "March",
+      "next": "e11"
+    },
+    "e11": {
+      "type": "narration",
+      "text": "「學會了，他就可以」，後面接的是：「不用每天來。可是凳子留著。」波莉在底下加了一行小的，寫她已經收到兩顆糖，其中一顆有點化掉了。小龍把鼻子湊過去看，看完說牠覺得少寫一件事，應該寫清楚，那五個三角形的碗是名產。",
+      "en": "\"When he has learned this, he can...\" The new chalk says: \"...stay away some days. But the stool stays here.\" Under it, Polly writes that she has got her two sweets. The dragon thinks something is missing. \"You forgot the five bowls with three little marks,\" it says. \"Those are special.\"",
+      "listen": "stool",
+      "next": "e12"
+    },
+    "e12": {
+      "type": "branch",
+      "if": {
+        "flag": "pear-bowl-kept"
+      },
+      "then": "end-k",
+      "else": "end-s"
+    },
+    "end-k": {
+      "type": "ending",
+      "endingId": "bowl-kept-crooked",
+      "title": "底是正的",
+      "entry": "藍迪歪了好幾天的碗，路克就教了他好幾天。我們三個都以為自己在瞞他，結果他第一天就看到底了。他沒有說，藍迪也沒有說，兩個人都說是為了對方好，害波莉憋得肚子痛。碗現在夠了。歪的那個掛在屋簷下，下雨的時候會積一點水，麻雀來喝。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 45
+        }
+      ]
+    },
+    "end-s": {
+      "type": "ending",
+      "endingId": "bowl-shown-true",
+      "title": "師傅，慢一點",
+      "entry": "我把第十五個碗端給路克看，他繞著房子走了三圈，搬了三塊磚回來。後來他叫藍迪師傅，藍迪差一點從凳子上跌下去。現在早上是藍迪數，路克揉，數到三十一的時候，藍迪說那一下不算。碗夠了，歪的那個掛在屋簷下，誰問都不賣。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 45
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,587 @@
+{
+  "questId": "q7-one-well",
+  "title": "一口井不夠一百多個人喝",
+  "curriculum": [
+    "社 地Ac-IV-3",
+    "數 A-7-7"
+  ],
+  "grade": 7,
+  "thread": "daily",
+  "status": "published",
+  "zone": "late-pear",
+  "giver": "葛萊",
+  "note": "井又見底了。先來的說後來的浪費，後來的說先來的占著不放，木桶匠葛萊夾在中間。",
+  "needs": [
+    "done:m7-half-name"
+  ],
+  "cast": {
+    "gray": "葛萊",
+    "dutch": "達奇",
+    "maggie": "瑪琪",
+    "molly": "茉莉",
+    "dragon": "小龍"
+  },
+  "beats": [
+    {
+      "object": "gray-well",
+      "at": "a01",
+      "until": "b01",
+      "objective": "十一月十六日下午，水井旁邊吵起來了。木桶匠葛萊坐在井邊不讓人過去"
+    },
+    {
+      "object": "village-well",
+      "at": "b01",
+      "until": "c01",
+      "objective": "第二天從天亮坐到天黑，記下每一桶水。去井邊跟葛萊會合"
+    },
+    {
+      "object": "green-grass",
+      "at": "c01",
+      "until": "d01",
+      "objective": "算出來了，還是不夠。照著草的顏色，去坡下找第二個出水的地方"
+    },
+    {
+      "object": "gray-well",
+      "at": "d01",
+      "objective": "十一月二十日傍晚，坡下的淺井挖好了。去找葛萊"
+    }
+  ],
+  "adds": [
+    {
+      "id": "gray-well",
+      "kind": "npc",
+      "sprite": "smith",
+      "name": "葛萊",
+      "at": [
+        15,
+        18
+      ],
+      "talk": [
+        "「不要靠在井邊講話。」葛萊說，「要吵架，退到白線後面吵。」"
+      ],
+      "later": [
+        "「一個鐘頭八桶。」葛萊拍拍井邊的石頭，「它一直都很準時。瑞奇要是有它一半就好了。」"
+      ]
+    },
+    {
+      "id": "green-grass",
+      "kind": "clue",
+      "sprite": "detail-cabbage-patch",
+      "name": "坡下的一片綠草",
+      "at": [
+        21,
+        24
+      ],
+      "when": "before",
+      "talk": [
+        "別的草都被霜打黃了，只有這一塊還是綠的。踩上去軟軟的，會有水冒出來。"
+      ]
+    },
+    {
+      "id": "wash-well",
+      "kind": "clue",
+      "sprite": "well",
+      "name": "坡下的淺井",
+      "at": [
+        21,
+        24
+      ],
+      "when": "after",
+      "talk": [
+        "水只到大人的膝蓋。旁邊圍了矮欄杆，蓋子是葛萊做的，上面釘著牌子：「洗東西的。不可以喝。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "village-well",
+      "talk": [
+        "井邊用白粉畫了一條線，小孩站在線外面。木板上寫著：「先喝，再煮，再給牲口。洗東西請到坡下。」水桶拉上來，清清的，一直滿到邊。"
+      ]
+    },
+    {
+      "object": "wash-well",
+      "ending": "well-take-turns",
+      "talk": [
+        "欄杆上掛著一塊兩面的木牌，今天翻到「村子」，明天翻到「營地」。兩邊都偷偷把井邊刷得比昨天乾淨，誰也不肯先承認。"
+      ]
+    },
+    {
+      "object": "wash-well",
+      "ending": "well-side-by-side",
+      "talk": [
+        "兩張矮凳子並排放在井邊，一張瑪琪的，一張達奇的。棉被擰到一半，兩個人一人抓一頭，為了要往左轉還是往右轉，吵了起來。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "地底下的水",
+    "kind": "place",
+    "text": "下雨以後，水會慢慢滲進土裡，填滿沙子和石頭中間的縫，這就是地下水。往下挖到有水的地方，水會從四周滲出來，就成了井。一口井的水打光了，要等旁邊的水再慢慢流過來，打得太快，它就跟不上。有些地方不用挖，水自己從低處冒出來，叫作湧泉。桃園龍潭的凌雲社區有五座這樣的泉水池，當地客家人叫它「泉水空」，到現在還有人去那裡洗衣、洗菜。野外的水看起來再清，也不要直接喝；看見井和水池，要有大人在旁邊才可以靠近。",
+    "sketch": [
+      "滲進土裡",
+      "從旁邊流過來",
+      "自己冒出來"
+    ],
+    "sources": [
+      "https://www.peopo.org/news/341785",
+      "https://www.usgs.gov/special-topics/water-science-school/science/groundwater-wells"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "十一月十六日下午，水井旁邊圍了兩群人，中間留了一條路，誰也不肯站到另外一邊去。瑪琪提著一個空桶子，達奇也提著一個空桶子，兩個人的鼻子快要碰在一起了。井繩拉上來，最底下的桶子裡只有半桶泥水，還有一隻很不高興的青蛙。",
+      "en": "On the afternoon of November sixteenth, two groups of people stand by the well, and nobody will cross to the other side. Maggie has an empty bucket. So does Dutch. When the rope comes up, there is only muddy water in the bucket, and one very unhappy frog.",
+      "listen": "empty",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "maggie",
+      "text": "我們住在這裡的時候，井從來沒有乾過！你們搬來一個月，它就乾了！",
+      "en": "When it was only us, this well was never dry! You've been here one month, and look at it!",
+      "listen": "dry",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dutch",
+      "text": "我們九十六個人，一人喝一口，也是九十六口！妳們三十二個人，天天在洗什麼東西，洗了一個早上！",
+      "en": "There are ninety-six of us! If each of us takes one mouthful, that's ninety-six already! There are only thirty-two of you. What do you wash all morning?",
+      "listen": "mouthful",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "後面的人也跟著喊。有人說先來的人占著井不放，有人說後來的人用水，好像跟水有仇。小龍站在中間，左邊聽一句，點點頭，右邊聽一句，也點點頭，點到後來頭暈了，坐到地上。只有葛萊沒有喊，他整個人坐在井邊的石頭上，手臂抱在胸前，像一個很大的蓋子。",
+      "en": "Everyone is shouting now. The dragon stands in the middle. It listens to the left and nods. It listens to the right and nods. In the end it feels dizzy and sits down. Only Gray says nothing. He sits on the stones of the well like a big lid.",
+      "listen": "dizzy",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "gray",
+      "text": "都不要靠過來。繩子斷過一次，就在這裡。要吵，退後三步再吵。",
+      "en": "Everybody stay back. The rope broke here once. If you want to fight, take three steps back first.",
+      "listen": "rope",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "大家真的退了三步，退完，聲音就小了一半，因為隔得比較遠，喊起來很累。葛萊拿白粉在地上畫了一條線，叫小孩都站到線外面。他說他做了三十年桶子，人家問他桶子漏不漏，他從來不用猜的，他裝水，放著，看它少多少。他看看你，問你的本子還有沒有空白的地方。",
+      "en": "They really do take three steps back. Now they are farther away, so shouting is hard work. Gray draws a white line on the ground and sends the children behind it. \"When people ask me if a barrel leaks,\" he says, \"I don't guess. I fill it and watch.\" Then he asks if your notebook has any empty pages.",
+      "listen": "guess",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "你本來心裡已經有答案了。九十六個人，三十二個人，誰用得多，這還用算嗎？你在本子上先寫了一行「營地用太多」，寫完，葛萊低頭看了一眼。他沒有說對，也沒有說不對，他說明天早上六點，帶早餐來，坐一整天，然後再決定那一行要不要留著。",
+      "en": "You already have an answer in your head. Ninety-six people, or thirty-two. Who uses more? That's easy. You write, \"The camp uses too much.\" Gray looks at it. He doesn't say yes, and he doesn't say no. \"Six o'clock tomorrow,\" he says. \"Bring breakfast. We'll sit here all day, and then you can decide if that line stays.\"",
+      "listen": "stays",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "達奇和一瓢水",
+      "text": "你是達奇。那是好幾年前的夏天，你推著一車空桶子，走在一條很長的路上，太陽把影子晒得只剩下腳底下一小塊。\n\n你的水壺中午就空了。\n\n下午你看到一個村子，村子中間有一口井，井邊有一棵大樹，樹下坐著人在乘涼。你好高興，你把車子停下來，拿著水壺走過去。\n\n「請問，」你說，「可不可以打一點水？」\n\n沒有人回答。有一個人站起來，把井繩收起來，掛到牆上很高的地方。他沒有罵你，他很有禮貌，他說，今年水少，我們自己的人都不太夠。\n\n你說，我只要一瓢。\n\n他說，昨天那個人也說只要一瓢。\n\n你看看那口井。井邊的石頭是溼的，剛剛才有人洗過菜，水還在往下滴，一滴，一滴，滴在土裡。你數了七滴。你說謝謝，然後推著車子走了。你還跟他說謝謝，你後來想到這件事，最氣的就是這個。\n\n走到天黑，你在河邊喝到水。水有土味，你一口氣喝了五大口，肚子痛了一個晚上。\n\n第二年你又走那條路。那個村子今年雨水很多，井滿滿的，那個人站在路邊，看見你，跟你招手，問你要不要喝水。你說不用，我不渴。\n\n你渴得要命。\n\n後來，你自己有了一個大桶子，放在車子最前面，走到哪裡都裝得滿滿的。有人跟你要，你就給，舀好大一瓢，水都滿出來了。可是你心裡有一個地方，一直在數，還剩多少，還剩多少。只要一看到桶底，你就睡不著。\n\n今天在井邊，瑪琪說，你們搬來一個月，它就乾了。\n\n她說的其實沒有很兇。她的頭髮亂亂的，袖子溼到手肘，看起來也累得半死。可是你聽見的，是另外一個人的聲音。你看見一條井繩，掛在牆上很高的地方。\n\n所以你就喊得那麼大聲了。",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "散掉的時候，瑪琪的桶子還是空的，達奇的也是。瑪琪往東邊走，達奇往西邊走，走了十幾步，兩個人都回頭看了一眼，看到對方也在看，馬上又轉回去。小龍把那隻青蛙捧到一片大葉子上，問牠是先來的還是後來的。青蛙鼓了鼓臉，跳回井邊去了。",
+      "en": "When the crowd breaks up, both buckets are still empty. Maggie goes east, and Dutch goes west. After ten steps they both look back, see each other, and quickly turn away. The dragon puts the frog on a big leaf. \"Were you here first,\" it asks, \"or did you come later?\"",
+      "listen": "later",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "十一月十七日早上六點，天剛亮。葛萊把一條打了結的繩子放進井裡，結跟結中間的距離，剛好是一桶水。繩子溼到第四十個結。井是滿的，四十桶。你坐在白線外面的矮凳上，膝蓋上放著本子，左邊坐瑪琪，右邊坐達奇，兩個人都說他們只是剛好路過。",
+      "en": "It is six o'clock on November seventeenth. Gray lets a rope down into the well. There is a knot for every bucket of water. The rope is wet up to knot number forty, so the well is full. Maggie sits on your left, and Dutch sits on your right. They both say they were just passing by.",
+      "listen": "knot",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "你寫了一整天，手都痠了。中午以前，井就見底了，葛萊請大家停一個鐘頭，誰也不要打。他讓你把沙漏翻過來，等沙子漏完，再把繩子放下去量。溼了八個結。他又量了一次，還是八個。「這口井，一個鐘頭回八桶。」他說，「你罵它，它也是八桶。」",
+      "en": "You write all day. Before noon the well is empty. Gray asks everyone to stop for one hour, and you turn over a sandglass. When the sand runs out, he measures again. Eight knots are wet. \"Eight buckets an hour,\" he says. \"You can shout at it, and it will still be eight.\"",
+      "listen": "sand",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "井邊一天的本子",
+      "text": "（十一月十七日。葛萊量水，我記。沒有問是誰家的人，不可以寫。）\n\n【井】\n　早上六點，滿的，四十桶。滿了以後，水就不再升高。\n　一個鐘頭回八桶。量了兩次，都一樣。\n\n【從早上六點到中午十二點，六個鐘頭】\n　喝的、煮的：三十二桶。村子八桶，營地二十四桶。\n　牛和馬：八桶。\n　洗衣服：想洗的，一共要九十六桶。村子要六十桶，營地要三十六桶。\n　（還沒有十點，井就見底了。後面排隊的都沒有洗到，桶子排在地上占位子，排到第三十一個。有一個桶子從昨天就排在那裡，不知道是誰的。）\n\n【從中午十二點到傍晚六點，六個鐘頭】\n　喝的、煮的：三十二桶。牛和馬：八桶。\n　沒有人洗衣服。問了，說洗衣服當然是早上洗，下午晒不乾。\n\n【旁邊記的】\n　量一桶，要把桶子裝到裡面那圈黑線。有人只裝到一半就說一桶，有人裝到滿出來也說一桶。葛萊說重來，所以十點以前記的，我又重問了一遍。\n　洗得最久的是一條藍棉被，四個人一起擰。擰出來的水是灰色的，可以拿去寫字。\n　村子的人為什麼要洗六十桶？瑪琪說，十五年沒有人在家，棉被裡都是灰，一條被子要換四次水。她說她昨天洗了自己的，又洗了隔壁老人家的。\n　營地的人為什麼天還沒有亮就來排隊？達奇說，他們怕來晚了就沒有。\n　村子的人為什麼也越來越早來？瑪琪說，她們看到營地的人那麼早來，也怕沒有。\n　有一個營地的婆婆，把洗菜的水留著洗腳，洗完腳再拿去澆花。她說她們那邊從前就是這樣。瑪琪聽了，跑去跟她學。\n　青蛙，三次。",
+      "hand": "page",
+      "questions": [
+        {
+          "id": "q7-one-well-p01-1",
+          "level": "infer",
+          "prompt": "村子有三十二個人，營地有九十六個人。平均一個人要洗的水，哪一邊比較多？",
+          "choices": [
+            "村子，大約是營地的五倍",
+            "村子，大約是營地的一倍半",
+            "營地，大約是村子的三倍",
+            "兩邊平均起來差不多一樣"
+          ],
+          "answer": 0,
+          "explanation": "村子六十桶分給三十二個人，一個人快要兩桶。營地三十六桶分給九十六個人，一個人不到半桶。只比六十和三十六，會忘記兩邊的人數也不一樣。"
+        },
+        {
+          "id": "q7-one-well-p01-2",
+          "level": "infer",
+          "prompt": "從早上六點到中午，井最多能給幾桶水？喝的、煮的和牛馬先用掉以後，剩下幾桶可以洗衣服？",
+          "choices": [
+            "給四十桶，剩下的剛好是零",
+            "給一百三十六桶，剩下九十六桶",
+            "給八十八桶，剩下四十八桶",
+            "給九十六桶，剩下五十六桶"
+          ],
+          "answer": 2,
+          "explanation": "一開始有四十桶，六個鐘頭再回四十八桶，一共八十八桶。喝的煮的三十二，牛馬八，用掉四十，剩下四十八桶。要洗的卻有九十六桶，還差一半。"
+        },
+        {
+          "id": "q7-one-well-p01-3",
+          "level": "infer",
+          "prompt": "要是把洗衣服分一些到下午，下午最多可以再洗幾桶？",
+          "choices": [
+            "四十八桶，因為下午又沒有人在洗衣服",
+            "八桶，下午回來的水大多要拿去喝和煮",
+            "零桶，因為下午洗的衣服晒不乾",
+            "四十桶，因為井到了中午又會是滿的"
+          ],
+          "answer": 1,
+          "explanation": "中午井是空的，下午六個鐘頭回四十八桶，喝的煮的和牛馬要四十桶，只剩八桶。早上四十八，下午八，一天最多洗五十六桶，還差四十桶。"
+        },
+        {
+          "id": "q7-one-well-p01-4",
+          "level": "interpret",
+          "prompt": "旁邊記的那幾行，兩邊的人為什麼都越來越早來排隊？",
+          "choices": [
+            "因為早上的水比較乾淨，洗的衣服比較白",
+            "因為葛萊規定，早到的人可以多拿一桶",
+            "因為兩邊說好了，要比賽看誰比較早起",
+            "因為都怕輪不到，看見別人早，就更早"
+          ],
+          "answer": 3,
+          "explanation": "營地怕來晚了沒有，就提早；村子看見營地提早，也跟著提早。兩邊怕的是同一件事，結果大家全擠在同一個時候。"
+        }
+      ],
+      "next": "x1"
+    },
+    "x1": {
+      "type": "testify",
+      "speaker": "dragon",
+      "prompt": "小龍把這兩天聽到的話，學了一遍。哪幾句站不住？拿本子上的話給牠看。",
+      "claims": [
+        {
+          "text": "「營地的人比較多，所以洗衣服的水，也是營地要用得比較多！」",
+          "evidence": "wash",
+          "reply": "六十比三十六。人少的那邊洗得比較多。……我昨天點頭點錯邊了。"
+        },
+        {
+          "text": "「這口井老了，水回得忽快忽慢，沒有一個準！」",
+          "evidence": "rate",
+          "reply": "兩次都八桶。它沒有老，它很準時。"
+        },
+        {
+          "text": "「還沒有十點，井就見底了！」"
+        },
+        {
+          "text": "「他們天還沒亮就來，是想要占便宜！」",
+          "evidence": "early",
+          "reply": "怕沒有，所以早來。那跟我排隊等吃飯的時候一樣。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "wash",
+          "title": "洗衣服的水",
+          "quote": "村子要六十桶，營地要三十六桶。"
+        },
+        {
+          "id": "rate",
+          "title": "井回水",
+          "quote": "一個鐘頭回八桶。量了兩次，都一樣。"
+        },
+        {
+          "id": "early",
+          "title": "達奇說的",
+          "quote": "他們怕來晚了就沒有。"
+        },
+        {
+          "id": "cow",
+          "title": "牛和馬",
+          "quote": "牛和馬：八桶。"
+        }
+      ],
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "你算完，把本子翻回第一頁，看著昨天寫的那一行「營地用太多」。你把它劃掉，又想在旁邊寫「村子用太多」，筆停在那裡。一條棉被換四次水，裡面有十五年的灰，那要叫誰不要洗？你把筆放下來。左邊跟右邊的兩個人，都湊過來在看你的本子。",
+      "en": "You turn back to the first page. You cross out \"The camp uses too much.\" Then you want to write \"The village uses too much,\" but your pen stops. There are fifteen years of dust in those quilts. Who would you tell not to wash them?",
+      "listen": "cross",
+      "next": "b03x"
+    },
+    "b03x": {
+      "type": "narration",
+      "text": "「你漏了一個。」達奇指著本子說。你以為他要吵架。他指的是最旁邊那一行，營地的人天還沒亮就來。他說他自己就是第一個，四點就來了，坐在石頭上等，凍得腳都沒有感覺。瑪琪愣了一下，說她四點半到的，她看到有一個黑黑的影子坐在那裡，嚇得要命，隔天就改成四點。",
+      "en": "\"You've missed something,\" says Dutch. He was always first in line, he tells you. He came at four in the morning and sat there until his feet were frozen. Maggie stares at him. \"I came at half past four,\" she says. \"I saw a black shape, and I was so scared that I came at four the next day.\"",
+      "listen": "frozen",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "dutch",
+      "text": "……十五年的灰啊。我還以為妳們在洗什麼漂亮衣服。",
+      "en": "Fifteen years of dust. I thought you were washing your nice dresses.",
+      "listen": "dust",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "maggie",
+      "text": "你們洗三十六桶，九十六個人。那不是洗衣服，那只是把它弄溼。",
+      "en": "Ninety-six people, and only thirty-six buckets? That isn't washing. You just make your clothes wet.",
+      "listen": "wet",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "兩個人都沒有笑，可是也沒有再把桶子舉起來。葛萊說，把洗的分到早上和下午，排好班，一天還是少四十桶，不管怎麼排，都是少四十桶。要嘛有人不洗，要嘛再找四十桶。有人說可以夜裡打水存起來。葛萊先瞪了達奇一眼，再瞪瑪琪一眼，說天黑不靠近井，四點也算天黑，這個沒得商量。他抬頭看看天，又看看腳下的地，說從前聽他爸爸講過，這個村子底下不只一條水。",
+      "en": "They don't laugh, but they don't lift their buckets, either. \"However we share it,\" says Gray, \"we're forty buckets short every day. And nobody comes near the well in the dark. Four in the morning is dark, too, you two. Either some people can't wash, or we find forty more.\" He looks at the ground. \"My father said there's more than one stream under this village.\"",
+      "listen": "forty",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "隔天，聽說要找水，願意幫忙的人多得不得了。有人寫了紙條，有人帶了鏟子，還有一位住在營地的老伯，帶了一根分岔的樹枝，說這根樹枝碰到水會自己往下點頭。小龍馬上去跟樹枝打招呼，樹枝沒有理牠。葛萊把紙條收過來，叫你先念完再出門。",
+      "en": "The next day, everyone wants to help find water. An old man has brought a stick that looks like the letter Y. \"When there's water below,\" he says, \"it nods.\" The dragon says hello to the stick. The stick doesn't answer. Gray gives you three notes to read first.",
+      "listen": "nods",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "三張找水的紙條",
+      "text": "【雅各寫的】\n　我小時候，學堂下面的坡底有一塊地，冬天霜最厚的時候，只有那裡不結霜，早上還會冒白煙。我們小孩都說底下住了一個老婆婆在煮湯。我去踩過，鞋子溼了，回家挨罵。我媽媽問我去哪裡弄溼的，我說是霧。大概是六十年前了。現在那裡怎麼樣，我沒有去看。\n\n　那塊地從前沒有人種東西，種什麼爛什麼。只有青蛙喜歡。我哥哥說，大旱那一年，井繩放到底才搆得到水，那塊地還是溼的。我沒有看到，是他說的。\n\n【營地的老伯寫的】\n　用我的樹枝就好。這根樹枝在我家傳了三代，找到過很多次水。有幾次沒有找到，那是因為拿樹枝的人心裡不相信。我昨天在客棧門口試，它有點頭。那時候剛好有人從廚房端湯出來，可是我覺得跟湯沒有關係。我覺得那裡底下一定有一條大河。\n\n【茉莉寫的】\n　找到了也不要高興得太早。淺的水離地面近，牛踩過，衣服洗過，髒的東西滲下去，沒有多遠就到了。看起來清，也不可以喝。要喝的，還是用原來那口深井。\n　所以地方要選在深井的下坡，洗過的髒水往更低的地方流，才不會流回井裡。\n　挖的時候大人挖，小孩不要下到坑裡，土溼了會塌。挖到大人的膝蓋就好，不用深。蓋子和欄杆要先做好，再開始用，不可以說明天再做。",
+      "hand": "notice",
+      "questions": [
+        {
+          "id": "q7-one-well-p02-1",
+          "level": "evaluate",
+          "prompt": "雅各和老伯，哪一個人的紙條比較適合先去查？為什麼？",
+          "choices": [
+            "老伯，因為他家的樹枝已經傳了三代，比較有經驗",
+            "老伯，因為他昨天才試過，雅各是很久以前的事",
+            "雅各，他寫了看得見的東西，可以自己去看對不對",
+            "雅各，因為他是村子的人，老伯是外面來的"
+          ],
+          "answer": 2,
+          "explanation": "雅各寫不結霜、冒白煙、鞋子溼了，去了就能查。老伯說沒有找到是因為人不相信，這樣說，不管結果怎麼樣都是他對，就沒有辦法查了。"
+        },
+        {
+          "id": "q7-one-well-p02-2",
+          "level": "infer",
+          "prompt": "要是有人在深井的上坡找到水，照茉莉寫的，為什麼還是不可以挖來洗東西？",
+          "choices": [
+            "上坡的水比較深，大人也挖不到",
+            "上坡太遠，提水的人會走得很累",
+            "上坡霜比較厚，水很快就會結冰",
+            "洗過的髒水往下流，會跑回井裡"
+          ],
+          "answer": 3,
+          "explanation": "茉莉寫「地方要選在深井的下坡」，洗過的水往更低的地方流，才不會流回井裡。選在上坡，剛好反過來，大家喝的水就髒了。"
+        },
+        {
+          "id": "q7-one-well-p02-3",
+          "level": "infer",
+          "prompt": "一天還差四十桶。不算夜裡存下來的水，新的淺井白天用十二個鐘頭，一個鐘頭至少要回幾桶才夠？把本子和這裡放在一起想。",
+          "choices": [
+            "至少兩桶",
+            "至少四桶",
+            "至少八桶",
+            "至少十二桶"
+          ],
+          "answer": 1,
+          "explanation": "一個鐘頭回三桶，十二個鐘頭是三十六桶，不夠。回四桶，就有四十八桶，超過四十桶，可以。"
+        },
+        {
+          "id": "q7-one-well-p02-4",
+          "level": "interpret",
+          "prompt": "茉莉為什麼特別寫「不可以說明天再做」？",
+          "choices": [
+            "蓋子和欄杆沒有做好，當天就可能有人掉下去",
+            "她怕葛萊做桶子太忙，會忘記還要來幫忙挖井",
+            "她覺得大家都很懶，不催就不會動",
+            "明天可能會下雨，木頭溼了就不能釘"
+          ],
+          "answer": 0,
+          "explanation": "水再淺，小孩掉進去也很危險。井一挖好就有水，沒有蓋子的那一天，就是最危險的一天。"
+        }
+      ],
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "你們照雅各的紙條，往學堂下面的坡走。霜把草都打黃了，踩起來沙沙響。走到坡底，小龍忽然停住，抬起一隻腳，甩了甩，說誰把洗腳水倒在這裡。你蹲下來看。黃黃的草中間，有一塊還是綠的，長長的一條，草葉細細圓圓的，像一把一把的針。",
+      "en": "You follow Jacob's note down the hill below the school. The grass is yellow with frost. Suddenly the dragon stops and shakes one foot. \"Who poured water here?\" it asks. You look down. In the middle of the yellow grass, there is one long green strip.",
+      "listen": "water",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "gray",
+      "text": "燈心草。這種草腳要泡在水裡才肯長。……你看，這裡沒有霜。",
+      "en": "Those are rushes. They only grow with their feet in water. And look, there's no frost here.",
+      "listen": "rushes",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "營地的老伯也來了，他的樹枝在綠草上面點了頭，點得很用力。瑞奇說，他明明先看到了草，手才動的。老伯把樹枝收到背後，沒有生氣，只是說，那也算找到了嘛。葛萊說算，拿鏟子來。大人挖，小孩站在繩子外面數鏟子，數到六十幾，坑底開始變暗，水從旁邊慢慢滲出來。",
+      "en": "The old man is here, too. His stick nods hard over the green grass. \"He saw the grass first,\" says Ricky. \"Well, I still found it,\" says the old man. The grown-ups dig, and the children count from behind a rope. After sixty, the bottom turns dark, and water comes in from the sides.",
+      "listen": "first",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "等到第二天，水清了，剛好到葛萊的膝蓋。他用打結的繩子量，一個鐘頭回五桶。你在心裡乘一乘，五乘以十二，六十桶，比四十桶多。達奇和瑪琪站在坑的兩邊，同時伸手去拿葛萊帶來的那個桶子，抓到了同一個把手。兩個人都沒有放開。",
+      "en": "The next day, the water is clear, and it comes up to Gray's knee. \"Five buckets an hour,\" he says. Five times twelve is sixty, and that's more than forty. Dutch and Maggie reach for the bucket at the same time. Now they are both holding the same handle.",
+      "listen": "Five",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "「你先。」達奇說。「你先。」瑪琪說。兩個人推來推去，水桶在中間晃，水潑出來，潑了葛萊一身。葛萊什麼也沒有說，把桶子拿走，自己下去舀了第一桶，洗他的褲子。後來大家都說，那口淺井洗的第一樣東西，是木桶匠的褲子，褲子上破了一個洞，也被全村看見了。",
+      "en": "\"You first,\" says Dutch. \"No, you,\" says Maggie. The bucket swings between them, and the water goes all over Gray. He takes the bucket away and washes his own trousers. So the first thing ever washed in the new well was Gray's trousers, and the whole village saw the hole in them.",
+      "listen": "trousers",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "十一月二十日傍晚，欄杆釘好了，蓋子也蓋上了，上面有一塊牌子，寫著洗東西的，不可以喝。葛萊還在旁邊挖了一條小水溝，讓髒水往更低的地方流。剩下最後一件事：誰來管？繩子會斷，蓋子要關，石頭會長青苔，總要有人每天去看。",
+      "en": "By the evening of November twentieth, there is a fence and a lid. A sign says, \"For washing. Do not drink.\" There is only one thing left. Who will take care of it? Ropes break, and lids must be closed. Someone has to look every day.",
+      "listen": "care",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "maggie",
+      "text": "輪流。一天村子，一天營地。那一天髒了，就知道要找誰。",
+      "en": "We'll take turns. The village one day, and the camp the next. If it's dirty, we'll know who to ask.",
+      "listen": "turns",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "dutch",
+      "text": "每天兩邊各來一個人，一起管。分成你的一天、我的一天，早晚又要吵。",
+      "en": "No, one from each side, together, every day. If we have your days and my days, we'll be fighting again soon.",
+      "listen": "together",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "葛萊說他只會做桶子，不會管人。旁邊的人聽了，也覺得兩個都對。輪流的話，責任清清楚楚，可是兩邊可能永遠碰不到面。一起的話，天天要見面，見了面，光是棉被要怎麼擰，就可以吵一個早上。大家又看著你，還有你的本子。",
+      "en": "Gray says he only knows about barrels, not about people. Both ways sound right. If they take turns, it's clear, but they may never meet. If they do it together, they'll meet every day, and they'll argue every day, too. Everyone looks at you and your notebook.",
+      "listen": "meet",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "choice",
+      "prompt": "淺井要怎麼管？你把哪一個寫上去？",
+      "options": [
+        {
+          "text": "輪流，一天一邊。清清楚楚，誰也不用猜",
+          "next": "d06t",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "pear-well-turns"
+            }
+          ]
+        },
+        {
+          "text": "每天兩邊各一個人，一起管。慢一點也沒關係",
+          "next": "d06s",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "pear-well-together"
+            }
+          ]
+        }
+      ]
+    },
+    "d06t": {
+      "type": "narration",
+      "text": "葛萊做了一塊木牌，一面寫村子，一面寫營地，每天早上翻一次。第一天輪到營地，達奇刷石頭刷到天黑。第二天瑪琪來接班，看見石頭亮得可以照鏡子，一句話也沒有說，回去拿了更大的刷子。到了第四天，連欄杆都有人打蠟了。",
+      "en": "Gray makes a wooden sign with two sides. On the camp's first day, Dutch brushes the stones until dark. The next morning, Maggie sees how they shine. She says nothing, and she goes home for a bigger brush. By the fourth day, somebody has even polished the fence.",
+      "listen": "brushes",
+      "next": "d07"
+    },
+    "d06s": {
+      "type": "narration",
+      "text": "第一天，瑪琪和達奇一起去。棉被太重，一個人擰不動，兩個人一人抓一頭，一個往左轉，一個也往左轉，轉了半天，棉被一滴水也沒有出來。小龍在旁邊提醒，說你們要轉不一樣的邊。水一下子噴出來，噴得兩個人滿頭滿臉，你第一次聽見達奇笑。",
+      "en": "On the first day, Maggie and Dutch go together. A wet quilt is too heavy for one, so each of them takes an end. They both turn it to the left. Nothing happens. \"You have to turn different ways,\" says the dragon. Then the water shoots out, all over their faces. For the first time, you hear Dutch laugh.",
+      "listen": "different",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "又過了幾天，村子的棉被差不多都洗過一輪了，現在一天要洗的，坡下那口就夠。傍晚，葛萊把打結的繩子放進大井裡，溼到第四十個結。滿的。排隊的人還是有，可是比較短，也沒有人天還沒亮就來了。達奇走過來，把井繩解開，舀了滿滿一瓢，遞給瑪琪。她喝了一口，剩下的遞給後面的人。",
+      "en": "A few days later, most of the dusty quilts are clean, and the new well is enough for all the washing. In the evening, Gray measures the big well again. It is full. There is still a line, but it is shorter, and nobody comes before sunrise any more. Dutch fills a cup right up to the top and hands it to Maggie. She drinks some and passes it on.",
+      "listen": "full",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "青蛙呢？",
+      "en": "What about the frog?",
+      "listen": "frog",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "gray",
+      "text": "搬家了。昨天自己走去坡下的，走了一個早上。我有替牠開門。",
+      "en": "It moved. It walked down the hill yesterday. It took all morning. I opened the gate for it.",
+      "listen": "moved",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "branch",
+      "if": {
+        "flag": "pear-well-turns"
+      },
+      "then": "end-t",
+      "else": "end-s"
+    },
+    "end-t": {
+      "type": "ending",
+      "endingId": "well-take-turns",
+      "title": "今天翻到營地",
+      "entry": "我第一天就寫「營地用太多」，坐了一整天才知道不是那樣。水不夠，是因為大家怕不夠，全都擠在早上。重新排過，一天還是少四十桶，後來在坡下找到第二口井，一個鐘頭回五桶。淺井一天一邊輪流管，石頭越刷越亮，亮到有一隻麻雀在上面滑倒。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        }
+      ]
+    },
+    "end-s": {
+      "type": "ending",
+      "endingId": "well-side-by-side",
+      "title": "棉被要往兩邊轉",
+      "entry": "淺井兩邊一起管，每天都有人在那裡吵，吵的是棉被要往哪邊轉。這口井是後來在坡下找到的，一個鐘頭回五桶。我第一天就寫「營地用太多」，坐了一整天才知道不是那樣。水不夠，是因為大家怕不夠，全都擠在早上。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        }
+      ]
+    }
+  }
+}

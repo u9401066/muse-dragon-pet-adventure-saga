@@ -1,0 +1,697 @@
+{
+  "questId": "q7-kids-watch",
+  "title": "小孩也排了一個守夜班",
+  "curriculum": [
+    "社 公Bc-IV-1",
+    "綜 輔 Dc-IV-2"
+  ],
+  "grade": 7,
+  "thread": "daily",
+  "status": "published",
+  "zone": "pear-pass",
+  "giver": "米雅",
+  "note": "孩子們輪流守木樁，第三夜有人睡著了。大人問是誰，沒有一個孩子肯說。大人說，那就都不要看了。",
+  "needs": [
+    "done:m7-count-yourselves"
+  ],
+  "cast": {
+    "mia": "米雅",
+    "rory": "羅瑞",
+    "didi": "迪迪",
+    "first-boy": "要當第一名的弟弟",
+    "hagen": "哈根",
+    "rhodes": "羅德",
+    "dutch": "達奇"
+  },
+  "beats": [
+    {
+      "object": "kids-stool",
+      "at": "a01",
+      "until": "b01",
+      "objective": "十月十一日早上，木樁旁邊站了一排小孩，誰也不說話。去看看發生了什麼事"
+    },
+    {
+      "object": "pass-cairn",
+      "at": "b01",
+      "until": "c01",
+      "objective": "米雅塞給你一張紙條：「石堆後面。不要帶大人。你算一半。」去石堆找他們"
+    },
+    {
+      "object": "camp-lamp",
+      "at": "c01",
+      "until": "d01",
+      "objective": "陪孩子們把規矩拿給大人看。大人都在燈底下"
+    },
+    {
+      "object": "kids-stool",
+      "at": "d01",
+      "objective": "今天晚上再試一次。天黑以前，到木樁旁邊去"
+    }
+  ],
+  "adds": [
+    {
+      "id": "kids-stool",
+      "kind": "clue",
+      "sprite": "trace-stool-bowl",
+      "name": "一張小凳子",
+      "at": [
+        18,
+        12
+      ],
+      "when": "before",
+      "talk": [
+        "木樁旁邊放著一張小凳子，椅面磨得亮亮的。旁邊有一塊板子，最後一格是空的。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "white-stakes",
+      "ending": "pairs-of-kids",
+      "talk": [
+        "板子上每一格都有兩個人的名字，有的還畫了圖。今天的交班寫著：「看見一隻刺蝟，兩顆流星，白沒有動。」"
+      ]
+    },
+    {
+      "object": "white-stakes",
+      "ending": "big-and-small",
+      "talk": [
+        "板子上每一格都有兩個名字，一個大人的，一個小孩的。最常寫「我睏了」的人是巴特，寫了四次。"
+      ]
+    },
+    {
+      "object": "hagen",
+      "talk": [
+        "「我昨天晚上說了。」哈根很得意，「我站起來說，報告，我睏了！元帥就讓我去睡。三十四年來第一次！」"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "為什麼要睡飽",
+    "kind": "life",
+    "text": "你有沒有發現，太晚睡的隔天，連簡單的題目都會看錯？人睡著的時候，身體在長大，腦袋也在整理白天學到的東西。國中生這個年紀，一個晚上大約要睡八到十個鐘頭，小學生要更多，九到十二個鐘頭。很睏的時候，光靠忍耐沒有用，眼睛會自己閉起來一兩秒，自己還不知道，所以開車的人、看護病人的人，都要輪班休息。要是你晚上常常睡不好，或是白天一直很想睡，跟家人或老師說一聲，這不是偷懶。",
+    "sketch": [
+      "兩個人一班",
+      "我睏了",
+      "換你去睡"
+    ],
+    "sources": [
+      "https://www.cdc.gov/sleep/about/index.html",
+      "https://aasm.org/resources/pdf/pediatricsleepdurationconsensus.pdf"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "十月十一日早上，木樁旁邊站了一排小孩，一共六個，從高排到矮。大人站在對面，也是一排。兩排人中間放著一張小凳子和一塊板子。你走過去的時候，沒有一個人在說話，連小龍都把腳步放輕了。",
+      "en": "On the morning of October eleventh, six children stand in a line by the posts. The adults stand across from them. Between them are a small stool and a board. Nobody is talking.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "事情是這樣的。白天看木樁，孩子們早就輪流在看了。從八號開始，天黑以後到睡覺以前，也有一班是孩子守的。葛蘭走的那天早上，把記數的板子交給他們，一個一個握了手，說交給你們了。大人的班接在後面，從九點守到天亮。",
+      "en": "The children already take turns by the stakes during the day. Since the eighth, they have had a watch after dark, too, before bedtime. On the morning Lord Glenn left, he gave them the board and shook hands with every one of them. The adults take over at nine and stay until dawn.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "凳子放在關著的那一扇門後面，離門檻有十步遠。羅德或哈根坐在關樓底下，看得見他們，也聽得見。孩子的工作只有一樣：每半個鐘頭看一次白停在哪裡，寫在板子上。前兩夜，寫得比大人還整齊。",
+      "en": "The stool is ten steps away from the door, and Rhodes or Hagen always sits where he can see it. The children look every half hour and write down where the white is. For two nights, they did it better than the adults.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "dutch",
+      "text": "昨天晚上，八點那一格是空的，八點半也是空的。我九點來接班，燈都熄了。有人睡著了。是哪一個？",
+      "en": "Last night there was nothing at eight, and nothing at half past eight. When I came at nine, the lamp was out. Somebody fell asleep. Who was it?",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "六個孩子低頭看自己的鞋子。你認得其中幾個。最高的是米雅，十一歲，綁兩條辮子。戴帽子的是羅瑞，九歲。最矮的是迪迪，六歲，他的手一直抓著羅瑞的衣角。要當第一名的那個弟弟，今天站在最後面。",
+      "en": "The six children look at their shoes. The tallest is Mia, eleven, with two braids. Rory, nine, has a hat. The smallest is Didi, who is six. The boy who always wants to be first is standing last today.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "dutch",
+      "text": "要是昨天晚上白進來了呢？……我又不會打人。說出來，我只是要知道是誰。",
+      "en": "What if the white had come in last night? I'm not going to hit anyone. I just want to know who it was.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "mia",
+      "expr": "determined",
+      "text": "我們知道是誰。我們不說。",
+      "en": "We know who it was. We aren't telling.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "大人互相看了看。有人嘆氣，有人說小孩子就是小孩子，還有人說，人命關天的事，怎麼可以交給他們。達奇抓抓頭，把板子從木樁上拿下來，夾在自己的手臂底下。他的聲音不兇，可是很清楚。",
+      "en": "The adults look at each other. \"Children are children,\" says someone. Dutch takes the board off the post and puts it under his arm. He doesn't sound angry, but his words are clear.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "dutch",
+      "text": "不說，那就都不要看了。從今天晚上起，全部由大人來。你們去睡覺，也比較好。",
+      "en": "If you won't tell, then none of you will watch. From tonight, the adults will do it all. You'll get more sleep, too.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "孩子們散開了，走得很慢。要當第一名的弟弟經過你旁邊，眼睛紅紅的，把臉轉開。達奇把你叫住，說你十三歲，不大不小，他們肯跟你講話，你去問問看，到底是誰。問到了，換掉一個就好，其他人照樣看。",
+      "en": "The children walk away slowly. Dutch stops you. \"You're thirteen, not big and not small,\" he says. \"They talk to you. Find out who it was. Then we only need to change one person.\"",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "聽起來很公平。睡著的只有一個，為什麼要六個人一起受罰？你點了頭。達奇就把板子和班表交給你，讓你先查。小龍用鼻子頂你的手，叫你看板子的角落，那裡有一塊擦過的地方，擦得很用力。",
+      "en": "That sounds fair. Only one of them fell asleep, so why should all six pay for it? You nod. Dutch gives you the board. The dragon points its nose at one corner. Somebody has rubbed something out there.",
+      "listen": "fair",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "木樁的板子，和孩子的班表",
+      "text": "【班表。哈根幫忙排的，一人守一個晚上，從七點到九點】\n十月八日　米雅\n十月九日　羅瑞\n十月十日　小麥（塗掉，咳嗽）　改成：第一名的弟弟（塗掉。旁邊是小孩的字：他昨天陪羅瑞，前天陪米雅，讓他睡）　改成：（字太糊，看不出來）\n十月十一日　迪迪\n十月十二日　小麥，如果不咳了\n\n【板子】\n十月八日\n七點　＋4　七點半　＋4　八點　＋4　八點半　＋4　米雅寫\n旁邊的小字：一個人坐，後面有聲音，回頭看，是哈根爺爺的椅子。後來又有聲音，我就不敢回頭了。\n十月九日\n七點　＋5　七點半　＋5　八點　＋5　八點半　＋5　羅瑞寫\n旁邊的小字：很冷。腳沒有感覺。可是我沒有說，達奇叔叔昨天誇我們像大人。\n十月十日\n七點　＋6　七點半　＋6（這個「6」少了一半）　八點　　　八點半\n旁邊有一塊擦掉的地方。對著太陽斜斜地看，還看得到一點點：「我好想睡，可是輪到我」\n\n【背面，達奇今天早上寫的】\n九點我來接班，燈熄了，白還是＋6，沒有動。\n那個孩子已經不在凳子上，我去的時候只看到有人跑進帳篷的背影，兩個。凳子是溫的。旁邊地上有兩種腳印，一大一小。\n木樁沒有人動過，數目也沒有錯。可是八點到九點那一個鐘頭，沒有人看著。",
+      "glossary": [
+        {
+          "word": "接班",
+          "meaning": "前一個人做完了，換下一個人來做。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q7-kids-watch-p01-1",
+          "level": "retrieve",
+          "prompt": "十月十日那天晚上，到九點達奇來接班的時候，白有沒有往門裡面走？",
+          "choices": [
+            "沒有，九點的時候還是正六",
+            "有，往裡面走了兩步，停在正四",
+            "不知道，因為八點以後都沒有人寫",
+            "有，不過大家一喊，它又退回去了"
+          ],
+          "answer": 0,
+          "explanation": "達奇在背面寫了，九點他來接班，白還是正六，沒有動。八點和八點半雖然空著，九點有人看過。"
+        },
+        {
+          "id": "q7-kids-watch-p01-2",
+          "level": "infer",
+          "prompt": "前三個晚上的紀錄，有什麼地方一樣？",
+          "choices": [
+            "每天晚上都有人咳嗽，要臨時換人",
+            "每天晚上白都往外面多退了兩步",
+            "每天晚上都有一大一小兩個人在守",
+            "都有不舒服的事沒說出來"
+          ],
+          "answer": 3,
+          "explanation": "米雅會怕，羅瑞腳冷，第三夜的人想睡。三個人都只寫在旁邊，羅瑞還寫了「可是我沒有說」，第三個人連寫了都要擦掉。"
+        },
+        {
+          "id": "q7-kids-watch-p01-3",
+          "level": "evaluate",
+          "prompt": "靠這兩塊板子，可以確定睡著的是誰嗎？",
+          "choices": [
+            "可以，就是一直去陪人家的第一名弟弟",
+            "可以，班表上明天輪到的迪迪最可疑",
+            "不可以，那個名字糊掉了，看不出來",
+            "不可以，因為根本沒有人真的睡著"
+          ],
+          "answer": 2,
+          "explanation": "班表上最後改成誰，字看不出來。每個孩子都有可能，也可能有人替人代班。看得出來的是有人很想睡，卻覺得不能說。"
+        }
+      ],
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "你把板子翻過來又翻過去。凳子是溫的，有兩種腳印。你想的還是一樣，問出是誰就好了。這時候有人從你旁邊跑過去，把一張小紙條塞進你手裡，辮子一甩就不見了。",
+      "en": "You turn the board over and over. You still think that one name will solve everything. Then somebody runs past and pushes a small note into your hand. Two braids disappear around the corner.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "石堆後面坐了六個人，圍成一圈。迪迪的懷裡抱著一根木樁，是備用的那種。他們讓出一個位子給你，又看看小龍，讓出兩個。米雅手上拿著炭筆，她說他們在開會，你可以聽，可是你算一半，所以只能舉一隻手。",
+      "en": "Behind the stones, six children sit in a circle. They make room for you, and twice as much for the dragon. Mia has a pen. It's a meeting, she says. You may listen, but you only count as half.",
+      "listen": "meeting",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "choice",
+      "prompt": "達奇叫你來問是誰。你先說什麼？",
+      "options": [
+        {
+          "text": "老實說：「達奇叫我來問是誰睡著的。」",
+          "next": "b03a"
+        },
+        {
+          "text": "先不提，坐下來聽他們怎麼說",
+          "next": "b03b"
+        }
+      ]
+    },
+    "b03a": {
+      "type": "line",
+      "speaker": "mia",
+      "text": "我知道。所以才說你算一半。……你有先講，那算一半多一點。",
+      "en": "I know. That's why you're half. But you told us first, so you're a little more than half.",
+      "next": "b04"
+    },
+    "b03b": {
+      "type": "line",
+      "speaker": "rory",
+      "text": "你是不是大人派來的？達奇走路很大聲，他跟你說話，我們在這裡都聽到了。",
+      "en": "Did the adults send you? Dutch is very loud. We heard every word from here.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "你用腳把一顆小石頭踢開，又踢回來。你說，可是說出來，其他五個人就可以繼續守了，不好嗎？圈子裡沒有人回答。過了一會兒，要當第一名的弟弟開口了，他今天說話很小聲，你要靠過去才聽得見。",
+      "en": "You push a small stone away with your foot. \"But if you tell,\" you say, \"the other five can keep watching. Isn't that good?\" Nobody answers. Then the boy who wants to be first speaks, very quietly.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "first-boy",
+      "text": "那下一個睡著的，也要換掉嗎？……換到最後一個，就沒有人了。",
+      "en": "And the next one who falls asleep? Will they change that one, too? In the end, there won't be anyone left.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "你想好的話，一句也用不上。你想到班表，一個人，兩個鐘頭，坐在黑黑的地方。你自己守過夜，前幾天輪到你，你也打瞌睡了，頭撞到木樁才醒過來。那件事，你沒有跟任何人說過。",
+      "en": "You had an answer ready, but it doesn't work now. One child, two hours, all alone in the dark. You took a turn at night, too, a few days ago. You fell asleep and hit your head on a post. You never told anyone.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "choice",
+      "prompt": "六個人都看著你。你要不要說？",
+      "options": [
+        {
+          "text": "說出來：「我也睡著過，頭還撞到木樁。」",
+          "next": "b08a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-kids-me-too"
+            }
+          ]
+        },
+        {
+          "text": "沒有說，摸了摸自己的額頭",
+          "next": "b08b"
+        }
+      ]
+    },
+    "b08a": {
+      "type": "narration",
+      "text": "大家安靜了一下。迪迪爬過來，很認真地看你的額頭，伸出一根手指頭，按了按那個還沒有消掉的包。「真的耶。」他說。圈子忽然鬆開了，有人把腿伸直，有人說，我那天也差一點。",
+      "en": "It is quiet. Didi crawls over and looks at your forehead. He presses the bump with one finger. \"It's true!\" he says. Suddenly everyone relaxes. \"I almost fell asleep, too,\" says somebody.",
+      "next": "b09"
+    },
+    "b08b": {
+      "type": "narration",
+      "text": "迪迪一直看著你的手。他爬過來，伸出一根手指頭，按在你額頭那個還沒有消掉的包上。「木樁。」他說。你點點頭。他沒有再問，回去坐好，圈子裡有人偷偷笑了一聲，不是笑你。",
+      "en": "Didi is watching your hand. He crawls over and puts one finger on the bump on your forehead. \"Post,\" he says. You nod. He asks nothing more and goes back to his place. Somebody laughs softly, in a kind way.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "mia",
+      "text": "所以我們要開的不是「是誰」的會。我們要開的是「下次怎麼辦」的會。……你會寫字，你來寫。",
+      "en": "So this isn't a meeting about who. It's a meeting about what we do next time. You can write, so write.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "六個半人的會",
+      "text": "會開了很久，因為每個人都有話要說，而且要輪流拿著那根木樁才可以說。這是迪迪想的。他說，沒有拿到木樁的人，嘴巴要休息。\n\n羅瑞拿到木樁，說，他覺得應該選一個最不會睡著的人，每天都讓那個人守。\n\n「誰？」\n\n大家都看小龍。小龍很高興，說牠可以，牠晚上眼睛最亮。米雅把木樁拿過去，問牠昨天晚上八點在做什麼。小龍想了想，說，在睡覺。\n\n木樁傳到咳嗽的小麥手上。她說，她怕的不是睡著，她怕的是睡著的時候，沒有人知道她睡著了。\n\n「有人看得到妳啊。」你說，「哈根就在關樓底下。」\n\n「他看得到我坐在那裡。」小麥說，「睡著也是坐在那裡。」\n\n你把這句話寫下來了。寫完，你看了好一會兒。\n\n傳到要當第一名的弟弟，他抱著木樁，不說話。大家等他。等了很久，他說，他第一個晚上去陪米雅，第二個晚上去陪羅瑞，都沒有人叫他去，是他自己去的，因為兩個人比較不會怕。「可是我沒有跟哈根爺爺說。」他說，「我怕他說，一個人守就好了。」\n\n「你來陪我的時候，」米雅說，「後面的聲音就沒有了。」\n\n「聲音還在。」弟弟說，「是我們兩個一起聽到，就比較像椅子了。」\n\n最後，木樁傳到你手上。你想了半天，說了一個主意。你說，那就在凳子底下放一根刺刺的樹枝，誰打瞌睡，就會痛醒。\n\n六個人一起看著你。\n\n「你今天，」米雅說，「真的只能算一半。」\n\n你把木樁還給她。你有一點不好意思，可是也覺得輕鬆，好像從很久以前就一直站得直直的，現在可以坐下來了。",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "太陽爬到頭頂上的時候，他們說好了三條。你寫一條，念一條，念給每一個人聽，有人皺眉頭，就停下來改。迪迪看不懂字，所以每一條他都要你念兩次，第二次要念慢一點。",
+      "en": "By noon, they have three rules. You write each one and read it aloud. If anyone makes a face, you stop and change it. Didi can't read yet, so he wants to hear every rule twice.",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "石堆後面開會的紀錄",
+      "text": "時間：十月十一日，早上到中午。\n來的人：米雅、羅瑞、小麥、迪迪、皮帽子的女生、想當第一名的。還有半個。還有一條龍。\n沒有來的人：沒有。\n\n【說好的三條】\n第一條，兩個人一班。\n　有人說，兩個人會聊天，就忘了看。大家試了一下，一面聊天一面看木樁，看得到。\n　有人說，要是兩個人都睡著呢？米雅說，那就會有一個人先看到另一個人睡著。\n第二條，可以說「我睏了」。\n　說了，就換人，或是叫大人。不會被罵，也不用說對不起。\n　有人問，那大家會不會每天都說？沒有人知道。小麥說，那就先相信看看。\n第三條，交班的時候，要把看見的說一遍。\n　前面的人說，後面的人也說一遍，說得一樣，才可以去睡。\n　有人問，沒有看到什麼，也要說嗎？要。說「沒有」。\n\n【沒有說好的】\n要不要告訴大人昨天晚上是誰。\n　兩個人說要，因為達奇叔叔一直問。四個人說不要。\n　後來有一個人自己舉手，說：「我想自己去說。可是不是今天。」\n　大家說好。\n　所以這一格先空著。\n\n【有人問，要是大人不答應呢？】\n想了很久。\n羅瑞說，那就再問一次。迪迪說，那就哭。大家說，哭不行。\n米雅說，那我們就把這張紙留著，明年再問一次。",
+      "glossary": [
+        {
+          "word": "交班",
+          "meaning": "把自己的工作和看到的事，交給下一個接著做的人。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q7-kids-watch-p02-1",
+          "level": "interpret",
+          "prompt": "交班的時候，為什麼要後面的人也把看見的說一遍？",
+          "choices": [
+            "這樣前面的人可以趁機多休息一下再走",
+            "這樣坐在遠處的大人，不用走過來也聽得見",
+            "說得一樣，才知道後面的人真的聽進去了",
+            "兩個人都說過，以後出錯才知道要怪哪一個"
+          ],
+          "answer": 2,
+          "explanation": "紀錄寫「說得一樣，才可以去睡」。只有前面的人說，後面的人點點頭，聽漏了也沒有人知道。自己說一遍，漏了哪一句，馬上聽得出來。"
+        },
+        {
+          "id": "q7-kids-watch-p02-2",
+          "level": "interpret",
+          "prompt": "第二條為什麼特別寫「不用說對不起」？",
+          "choices": [
+            "說睏了要是像做錯事，就沒人敢說",
+            "因為小孩子本來就不應該整夜守在外面",
+            "因為大人規定小孩不可以道歉",
+            "因為每天都說對不起，會浪費時間"
+          ],
+          "answer": 0,
+          "explanation": "前三夜都有人不舒服卻沒有說，第三夜的人還把「好想睡」擦掉。要讓人真的說出口，就要先說好，說了不會怎麼樣。"
+        },
+        {
+          "id": "q7-kids-watch-p02-3",
+          "level": "evaluate",
+          "prompt": "把板子和這份紀錄放在一起看，三條規矩最像是在補哪一個洞？",
+          "choices": [
+            "小孩太貪玩，守夜的時候一直聊天",
+            "小孩記性不好，忘記要看哪一根木樁",
+            "大人排班的時候，忘了排小麥和迪迪",
+            "一個人守，累了不敢說，也沒有人知道"
+          ],
+          "answer": 3,
+          "explanation": "板子上每一夜都只有一個人，害怕、冷、想睡都沒說。兩個人一班、可以說睏、交班說一遍，三條都在讓別人知道他現在怎麼樣。"
+        },
+        {
+          "id": "q7-kids-watch-p02-4",
+          "level": "infer",
+          "prompt": "「所以這一格先空著。」這樣寫有什麼好處？",
+          "choices": [
+            "可以讓大人以為他們忘記寫了",
+            "還沒說好的事，不假裝說好了",
+            "可以把紙省下來，後面再寫別的規矩",
+            "可以讓那個人永遠都不必去說"
+          ],
+          "answer": 1,
+          "explanation": "四個人贊成、兩個人反對，他們沒有硬把它寫成一條，也把那個人說的「不是今天」照樣記下來，以後看的人都知道這件事還在。"
+        }
+      ],
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "mia",
+      "text": "你拿去給大人看。你走前面，我們走後面。……可是要說是我們寫的喔。",
+      "en": "You take it to the adults. You go first, and we'll walk behind you. But tell them that we made it.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "燈桿底下，大人正在排今天晚上的班。達奇的桌上攤著一張紙，寫了又塗，塗了又寫。白天要搬東西，要挖溝，要煮飯，再加上晚上這一班，怎麼排都有人要連著守兩段。你把孩子的紙放在他面前。",
+      "en": "The adults are making tonight's list under the lamp pole. It is full of changes. They work all day, too, so someone always has to watch twice in a row. You put the children's paper in front of Dutch.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "dutch",
+      "text": "是誰，問到了沒有？",
+      "en": "Did you find out who it was?",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "choice",
+      "prompt": "六個孩子站在你後面，沒有人出聲。你怎麼回答？",
+      "options": [
+        {
+          "text": "「他們知道。我沒有問出來，我也不想再問了。」",
+          "next": "c04a"
+        },
+        {
+          "text": "「先看這張紙。看完了，要是還想知道，再問。」",
+          "next": "c04b"
+        }
+      ]
+    },
+    "c04a": {
+      "type": "narration",
+      "text": "達奇看著你，眉毛抬起來。你本來以為他會生氣。他把你從頭看到腳，又看看你後面那六個人，然後拉了一張椅子坐下來，開始讀。他讀得很慢，手指一行一行跟著走。",
+      "en": "Dutch looks at you with raised eyebrows. You think he will be angry. He looks at the six children behind you. Then he pulls up a chair, sits down, and begins to read, slowly.",
+      "next": "c05"
+    },
+    "c04b": {
+      "type": "narration",
+      "text": "達奇哼了一聲，還是把紙拿起來了。讀到「大家試了一下，一面聊天一面看木樁，看得到」，他的嘴角動了動。讀到第二條，他停下來，把那一條又讀了一遍，連旁邊的小字也讀了。",
+      "en": "Dutch grunts, but he picks up the paper. When he reads how they tested talking and watching together, his mouth moves a little. At the second rule he stops and reads it again.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "dutch",
+      "text": "「可以說我睏了。」……這條是誰想的？守夜的人，哪有人說自己睏的？",
+      "en": "\"You can say, 'I'm sleepy.'\" Who thought of this? Nobody on night watch ever says that.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "沒有人回答。過了一會兒，坐在旁邊補襪子的哈根咳了一聲。他把針別在襪子上，站起來，站得很直。他說他有一件事要報告，報告的時候，眼睛看著燈桿的頂端。",
+      "en": "Nobody answers. Then Hagen, who is mending a sock, coughs and stands up very straight. He has something to report, he says. He looks at the top of the lamp pole while he says it.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "哈根的報告",
+      "text": "「我當兵三十四年。」哈根說，「睡著過十一次。」\n\n大人都轉過頭來看他。\n\n「第一次，二十年前。我在哨站守第三班，下著雪，我站著睡著了。醒來的時候，天亮了，身上蓋著一件披風，紅的。站在我那個位置上的，是元帥。」\n\n羅德坐在凳子上，手裡拿著一顆小石頭，聽得很專心，像在聽別人的事。\n\n「我嚇得要命，等著他罵。他說，雪停了，沒有事。然後他就去睡了。後來我每次想到都覺得好丟臉。所以後來那十次，我都沒有說。」哈根的手去摸口袋，沒有摸到豆子，又放下來，「有一次，我睡著的時候，馬跑掉一匹。有人問，我說我沒有看到。這一句是真的。我只是沒有說，我為什麼沒有看到。」\n\n沒有人笑。達奇手上的紙放低了一點。\n\n「我們守夜的人，」哈根說，「都會背一句話，『我不睏』。長官問，你睏不睏？報告，不睏！全哨站的人都不睏，一個一個掛在柱子上，跟醃魚一樣。」\n\n「那匹馬，」小龍問，「後來有沒有回來？」\n\n「有。牠自己回來的。牠可能去睡覺了。」\n\n這時候羅德抬起頭。他看看哈根，看看那六個孩子，最後看著最矮的迪迪。\n\n「那個睡著的人，」他說，「醒來的時候，冷不冷？」\n\n孩子們互相看了看。要當第一名的弟弟低著頭，很小聲地說：「有人把外套給他蓋。」\n\n「那就好。」羅德說。他把小石頭放回口袋裡，「守夜要有兩個人。一個人守，另一個人看著他。」\n\n「元帥，」哈根說，「這是您以前定的規矩嗎？」\n\n羅德想了想。\n\n「不知道。」他說，「可是應該這樣吧？」",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "達奇把孩子的紙拿到自己那張班表旁邊，並排放著。他的班表上，每一格都只有一個名字，畫著好多箭頭。他看了很久，拿起筆，在自己的紙上，每一格旁邊，都多畫了一條橫線。",
+      "en": "Dutch puts the children's paper next to his own list. On his list, every box has just one name, and arrows go everywhere. After a while he picks up his pen. Beside every name, he draws an empty line.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "dutch",
+      "text": "……我也睡著過。六號那天。我還以為沒有人看到。",
+      "en": "I fell asleep once, too. On the sixth. I thought nobody saw.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "rory",
+      "text": "我們有看到啊。你打呼，跟青蛙一樣。我們沒有說。",
+      "en": "We saw you. You sounded like a frog. We didn't tell.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "燈桿底下好安靜，然後有人笑出來，笑的是巴特，接著是達奇自己，笑得臉都紅了。他把孩子的板子從手臂底下拿出來，擦了擦，雙手遞給米雅。米雅也用雙手接過去。",
+      "en": "It is very quiet under the lamp. Then Bart laughs, and then Dutch, with a red face. He takes the children's board, wipes it, and gives it back to Mia with both hands. She takes it with both hands, too.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "dutch",
+      "text": "那今天晚上照你們的辦法。……不過我要問一句，兩個人一班，是兩個小孩，還是一個大人一個小孩？",
+      "en": "All right. Tonight we do it your way. Just one question. Two people for each watch. Is that two children, or one adult and one child?",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "孩子們又圍成一圈，這次就在大人面前開會。有一半的人說要兩個小孩，他們自己做得到；另一半說，跟大人一班，大人也可以說「我睏了」。三比三。他們一起轉過頭，看著你。",
+      "en": "The children make a circle again. Three want two children, because they can do it by themselves. Three want one adult and one child, so that adults can say \"I'm sleepy,\" too. Then they all look at you.",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "line",
+      "speaker": "mia",
+      "text": "你算一半，剛好。……不管你選哪一邊，都不會超過很多，不要緊張。",
+      "en": "You're a half. That's perfect. Whatever you choose, it won't be too much. Don't be nervous.",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "choice",
+      "prompt": "你把那半票投給哪一邊？",
+      "options": [
+        {
+          "text": "兩個小孩一班，大人照樣坐在看得見的地方",
+          "next": "c15a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-kids-pairs"
+            }
+          ]
+        },
+        {
+          "text": "一個大人配一個小孩，誰都可以說「我睏了」",
+          "next": "c15b"
+        }
+      ]
+    },
+    "c15a": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "好。……我坐那裡。叫一聲，我就到。一聲就好，不用站起來跑。",
+      "en": "Good. I'll sit over there. Call me once, and I'll come. Once is enough. You don't have to run to me.",
+      "next": "d01"
+    },
+    "c15b": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "好。……那我跟誰一班？我會忘記事情，要一個記性好的。",
+      "en": "Good. Who will watch with me? I forget things, so I need somebody with a good memory.",
+      "next": "c16b"
+    },
+    "c16b": {
+      "type": "line",
+      "speaker": "dutch",
+      "text": "明天起，一大一小。今天晚上的班他們已經排好了，先讓兩個小孩坐，我坐在十步外看。我不會講話，我只看。",
+      "en": "From tomorrow, one adult and one child. For tonight, they've already made their list, so let the two kids sit there. I'll sit ten steps away. I won't talk. I'll only watch.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "太陽下山以前，凳子從一張變成兩張。第二張是達奇釘的，他量了迪迪的腿，椅腳鋸短了一截。燈添滿了油，用鐵罩子罩好，掛在桿子上，那是大人的工作。毯子也放了兩條，摺得四四方方。",
+      "en": "Before sunset, there are two stools. Dutch made the second one. He measured Didi's legs first and cut it a little lower. An adult fills the lamp and hangs it up. There are two blankets, too.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "order",
+      "prompt": "照三條規矩，今天晚上該怎麼守？照順序排好",
+      "items": [
+        "天黑以前，兩個人一起坐到凳子上",
+        "每半個鐘頭看一次白，寫在板子上",
+        "有人說「我睏了」，就叫大人換人",
+        "交班時把看見的說一遍，後面的人再說一遍",
+        "兩個人說得一樣，才回帳篷去睡"
+      ],
+      "hint": "從坐下來開始，到可以去睡為止",
+      "explanation": "從坐下來、記數，到有人累了怎麼換，最後把看見的交給下一班。後面的人要自己說一遍，前面的人聽見說得一樣，才放心去睡。",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "第一班是羅瑞和迪迪，達奇和你坐在十步外的箱子上看著。月亮出來了。七點，正七。七點半，正七。兩個小孩的背影，一個高一個矮，靠得很近。你聽見他們在說話，說的是晚餐的蘿蔔。",
+      "en": "Rory and Didi go first. You and Dutch sit on a crate ten steps away. The moon comes up. Seven o'clock, plus seven. Half past seven, plus seven. You can hear the two of them talking about radishes.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "快八點的時候，草叢裡有聲音。沙、沙、沙，停一下，又沙、沙。迪迪抓住羅瑞的袖子。達奇站起來了，手按在桌子上。羅瑞沒有跑，也沒有叫，他把燈罩轉開一點點，光照過去。",
+      "en": "Just before eight, something moves in the grass. It stops, then moves again. Didi holds on to Rory's sleeve. Dutch stands up. Rory doesn't run. He opens the lamp a little and lets the light fall on the grass.",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "didi",
+      "expr": "surprised",
+      "text": "刺蝟！是刺蝟！牠好小！……哥哥，我剛才有害怕。現在沒有了。",
+      "en": "A hedgehog! It's a hedgehog! It's so small! Rory, I was scared just now. I'm not anymore.",
+      "listen": "scared",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "他們沒有去碰牠，看著牠走進草叢裡。八點，正七。板子上多了一個圓圓的、長滿刺的圖。又過了一會兒，迪迪從凳子上滑下來，站好，轉過身，朝你們這邊大聲說了一句話，說得很清楚，每一個字都聽得見。",
+      "en": "They don't touch it. They just watch it go. Eight o'clock, plus seven. Now there is a round, spiky picture on the board. A little later, Didi gets down from his stool, stands up straight, and says something to you, loud and clear.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "didi",
+      "text": "我睏了！",
+      "en": "I'm sleepy!",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "達奇走過去，把毯子披在他肩膀上。接班的是米雅和小麥。迪迪站在她們面前，把看見的事一樣一樣說出來。說到一半，他打了一個大呵欠，還是接著說完了。",
+      "en": "Dutch goes over and puts a blanket around him. Mia and another girl are next. Didi stands in front of them and tells them everything he saw. In the middle he gives a big yawn, but he goes on to the end.",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "didi",
+      "text": "白沒有動。七。有一隻刺蝟，走到那邊去了，牠是好的。羅瑞的腳冷，他不肯說，我幫他說。",
+      "en": "The white didn't move. Seven. There's a hedgehog. It went over there, and it's nice. Rory's feet are cold. He won't tell you, so I'm telling you.",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "line",
+      "speaker": "mia",
+      "text": "白沒有動，七。有刺蝟，好的。羅瑞的腳冷。……收到了。你去睡。",
+      "en": "The white didn't move. Seven. There's a hedgehog, and it's nice. Rory's feet are cold. I've got it. Go to sleep.",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "達奇抱著迪迪回帳篷。走了幾步，迪迪趴在他肩膀上，忽然小小聲說了幾個字，你沒有聽見。達奇的腳步停了一下，又往前走。他走回來以後，什麼也沒有說，把那塊板子上「八點」「八點半」兩個空格，輕輕畫了一條線帶過去。",
+      "en": "Dutch carries Didi to his tent. After a few steps, Didi whispers something in his ear. You can't hear it. Dutch stops for a moment, then walks on. Later he says nothing about it. He only draws a line through the two empty boxes.",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "branch",
+      "if": {
+        "flag": "q7-kids-pairs"
+      },
+      "then": "x01",
+      "else": "y01"
+    },
+    "x01": {
+      "type": "narration",
+      "text": "後來每天晚上，都是兩個小孩一班。十四號那天，白退到正十，板子上六個晚上，除了達奇畫了線的那兩格，全部寫得滿滿的。哈根去看了，看見旁邊寫的小字：「我睏了，七次。害怕，三次。腳冷，九次。都有說。」",
+      "en": "After that, two children take each watch. By the fourteenth, the white is at plus ten. Except for the two boxes with Dutch's line, every box is full. In the corner, they have written, \"Sleepy, seven times. Scared, three times. Cold feet, nine times. We said it every time.\"",
+      "next": "x02"
+    },
+    "x02": {
+      "type": "line",
+      "speaker": "first-boy",
+      "text": "我不當第一個了。我要當第二個。第二個可以去叫人，第二個比較重要。",
+      "en": "I don't want to be first anymore. I want to be second. The second one can go and get help. That's more important.",
+      "next": "end1"
+    },
+    "end1": {
+      "type": "ending",
+      "endingId": "pairs-of-kids",
+      "title": "兩張小凳子",
+      "entry": "木樁旁邊有兩張小凳子，一張高，一張矮。板子上最常寫的字是「我睏了」，都有人去換班。達奇本來叫我去問出是誰睡著的，我去了，回來的時候帶的是三條規矩。大人後來也照著排，連哈根都站起來說過一次。是誰，我到現在都沒有問。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        }
+      ]
+    },
+    "y01": {
+      "type": "narration",
+      "text": "第二天起，每一班都是一個大人、一個小孩。第一個說「我睏了」的大人是巴特，他說完還東張西望，看有沒有人笑他。跟他一班的小麥把毯子拿給他，說：「好，你去睡，我去叫下一個。」巴特就真的去睡了。",
+      "en": "From the next day, every watch has one adult and one child. The first adult to say \"I'm sleepy\" is Bart. He looks around to see if anyone is laughing. The girl next to him gives him a blanket. \"OK,\" she says. \"Go to bed. I'll call the next one.\"",
+      "next": "y02"
+    },
+    "y02": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "元帥跟迪迪一班，一個會忘記，一個不會寫字。結果他們那一格，記得最清楚。",
+      "en": "The marshal watches with Didi. One of them forgets, and the other can't write. But their box on the board is the best one.",
+      "next": "end2"
+    },
+    "end2": {
+      "type": "ending",
+      "endingId": "big-and-small",
+      "title": "一大一小",
+      "entry": "巴特昨天晚上說了「我睏了」，小麥把毯子拿給他，自己跑去叫下一個人。現在每一班都是一個大人、一個小孩，交班的時候，兩個人都要把看見的說一遍。元帥那一格看得最清楚，是迪迪畫的圖。說睏了最多次的，是大人。第三天晚上是誰，達奇沒有再問，我也沒有。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        }
+      ]
+    }
+  }
+}

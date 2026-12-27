@@ -5,7 +5,8 @@ import { defaultSave, type SaveData } from '../src/save/types.ts';
 import { aimsOf, boardOf } from '../src/ui/aims.ts';
 import { quests, scriptOf, zones } from '../src/ui/content.ts';
 import { eventOf, pilesOf, sagaOf } from '../src/ui/events.ts';
-import { turnOf } from '../src/engine/retell.ts';
+import { lead, shotsOf } from '../src/ui/shots.ts';
+import { retell, turnOf } from '../src/engine/retell.ts';
 import { beatOf } from '../src/engine/quest.ts';
 import '../src/ui/packs-all.ts';
 
@@ -89,4 +90,18 @@ test('改版後多了幾步的故事，舊存檔走完的不會又被叫回去�
   const long = quests.find((q) => q.beats.length > 2 && !q.needs)!, save = defaultSave();
   save.progress.story[long.questId] = { beat: 1, at: null, ending: 'z', turns: [] };
   expect(beatOf(long, save.progress)).toBeUndefined();
+});
+
+test('插圖回顧：只有走過的格子，一張只出現一次，圖說不印記號也不切斷句子', () => {
+  // 序章照存檔真的走過的路；走到一半的事，後面的圖不先露出來
+  const id = 'ch-g0-last-line', script = scriptOf(id), all = { [id]: at(script.beats.length, 'end') };
+  const shots = shotsOf([id], all), walked = new Set(retell(script, all[id]).map((n) => `${id}/${n.id}`));
+  expect(shots.length).toBeGreaterThan(1);
+  expect(shots.every((s) => walked.has(s.key))).toBe(true);
+  expect(new Set(shots.map((s) => s.src)).size).toBe(shots.length);
+  expect(shotsOf([id], { [id]: at(1) }).length).toBeLessThan(shots.length);
+  expect(shotsOf(['沒做過'].filter((x) => x in all), all)).toEqual([]);
+  expect(lead('{name}，你來了。')).toBe('');
+  expect(lead('「你來了。」他說。\n\n他坐下。')).toBe('「你來了。」他說。他坐下。');
+  expect(lead('長'.repeat(80) + '。短。')).toBe('長'.repeat(80) + '。');
 });

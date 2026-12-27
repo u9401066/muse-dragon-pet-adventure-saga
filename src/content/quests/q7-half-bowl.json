@@ -1,0 +1,645 @@
+{
+  "questId": "q7-half-bowl",
+  "title": "第一碗粥只給半碗",
+  "curriculum": [
+    "自 Db-IV-1",
+    "健 Ba-IV-3"
+  ],
+  "grade": 7,
+  "thread": "daily",
+  "status": "published",
+  "zone": "pear-pass",
+  "giver": "巴特",
+  "note": "一個在山裡迷路的人走進營地，餓得站不穩。巴特只給他半碗稀粥，全營地都罵他小氣。你也覺得有一點少。",
+  "needs": [
+    "done:ch-g7-our-side-latch"
+  ],
+  "cast": {
+    "bart": "巴特",
+    "payne": "迷路的人",
+    "shearer": "剪羊毛的阿姨",
+    "tovi": "托維"
+  },
+  "beats": [
+    {
+      "object": "lost-man",
+      "at": "a01",
+      "until": "b01",
+      "objective": "九月二十二日傍晚，有一個人扶著樹走過來，坐在路邊。跟巴特一起過去看"
+    },
+    {
+      "object": "rest-house",
+      "at": "b01",
+      "until": "c01",
+      "objective": "巴特說不出道理，只說他看過。到石屋裡，把那個人的東西和茉莉的紙看清楚"
+    },
+    {
+      "object": "lost-man",
+      "at": "c01",
+      "until": "d01",
+      "objective": "小龍不見了，牠的那塊肉也不見了。快去找那個迷路的人"
+    },
+    {
+      "object": "cook-pot",
+      "at": "d01",
+      "objective": "今天晚上要有人輪流守著。去長桌旁邊找巴特和小龍"
+    }
+  ],
+  "adds": [
+    {
+      "id": "lost-man",
+      "kind": "npc",
+      "sprite": "man",
+      "name": "迷路的人",
+      "at": [
+        4,
+        18
+      ],
+      "when": "before",
+      "talk": [
+        "他靠著樹坐著，兩隻手抱著膝蓋，抱得很緊。你跟他說話，他點點頭，慢了半拍才點。"
+      ]
+    },
+    {
+      "id": "payne-pass",
+      "kind": "npc",
+      "sprite": "man",
+      "name": "培恩",
+      "at": [
+        4,
+        18
+      ],
+      "when": "after",
+      "talk": [
+        "「我在等客棧的老闆出來。」培恩說，「四個銅幣，十五年的利息怎麼算，我還沒有想好。」",
+        "「第一碗半碗，第二碗半碗，第三天我才吃到蘿蔔。」他說，「那塊蘿蔔，我現在還記得長什麼樣子。」",
+        "「茉莉打燈來交代過，現在每個人看到我，都先問今天幾號。」培恩說，「我一起床就先想好，免得答錯，又要半碗半碗來。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "bart-pass",
+      "talk": [
+        "巴特的長柄勺多了一道刻線，在一半的地方。他說那叫「第一碗」。平常舀湯用不到，可是一定要在那裡。",
+        "「看你餓一頓的，不用管那條線，坐下來吃到飽。」巴特說，「餓了好幾天的，先來找我。」"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "餓很久的人怎麼吃",
+    "kind": "why",
+    "text": "平常餓一頓、餓一天，回家好好吃飯就可以了。可是一個人如果好幾天幾乎沒有吃東西，突然吃下一大餐，血裡的磷和鉀會一下子降得很低，心臟和呼吸都可能出問題，醫生把這叫做「再餵食症候群」。英國的醫療指引說，超過五天吃得很少或沒有吃的人，頭兩天的量，不要超過平常需要的一半，還要有人觀察。遇到很久沒有吃東西的人，不要自己拿東西餵他，馬上告訴大人，請大人打一一九或送去醫院。你自己如果好幾天吃不下，也一樣要告訴大人。",
+    "sketch": [
+      "先一小口",
+      "再半碗稀粥",
+      "有人陪著看"
+    ],
+    "sources": [
+      "https://www.nice.org.uk/guidance/cg32/chapter/recommendations"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "太陽快下山的時候，西邊的樹林裡走出一個人。他走幾步，扶一棵樹，再走幾步。走到路邊那塊石頭旁，他低頭看看石頭，好像在問它可不可以坐，然後就坐下去了。",
+      "en": "Near sunset, a man comes out of the woods. He takes a few steps and holds on to a tree, then a few more. He reaches a stone by the road, looks at it, and sits down.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "你沒有自己跑過去。你站在長桌旁邊喊巴特，又喊希爾薇，三個人一起走。那個人大概四十幾歲，鬍子上黏著樹葉，兩頰凹下去，手一直抖。他抬頭看你們，笑了一下，笑得很有禮貌。",
+      "en": "You don't run to him alone. You call Bart and Sylvie, and the three of you go together. The man is about forty. There are leaves in his beard, and his hands are shaking. He gives you a very polite smile.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "payne",
+      "text": "不好意思，請問，梨坡關是不是往這邊？我好像……走錯了一個彎。",
+      "en": "Excuse me. Is this the way to Pear Pass? I think I took a wrong turn.",
+      "listen": "wrong",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "希爾薇蹲下來，摸他的額頭，問他叫什麼，今天是幾號。他叫培恩。今天是幾號，他想了很久，說錯了三天。巴特本來在看他的臉，後來低頭，看他的皮帶。",
+      "en": "Sylvie touches his forehead. She asks him his name and the date. His name is Payne. He gets the date wrong by three days. Bart is looking at his belt.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "水。用湯匙，一口，等一下，再一口。誰都不准給他別的。……我去弄。",
+      "en": "Water. One spoon, then wait, then one more. Nobody gives him anything else. I'll take care of this.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "培恩抓著水碗，眼睛一直看著長桌。今天晚上有蘿蔔燉肉，肉是來幫忙的人帶來的，味道一路飄到樹林裡。他說他就是跟著這個味道，才走對了路。長桌旁邊的人都站起來了，有人已經拿好了最大的碗。",
+      "en": "There is meat stew tonight. Payne followed the smell out of the woods, he says. The people at the long table are all standing now. Somebody is already holding the biggest bowl.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "巴特回來了。他端著一個小碗，裡面是粥，很稀，看得見碗底，而且只有半碗。他把碗放在培恩手裡，交代他慢慢喝。後面的人伸長脖子看，看清楚了，聲音就大起來。",
+      "en": "Bart comes back with a small bowl. The porridge is so thin that you can see the bottom, and there is only half a bowl. When people see it, their voices get loud.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "shearer",
+      "text": "半碗？你有沒有看到人家瘦成什麼樣子？鍋子裡還有那麼多！巴特，你什麼時候變得這麼小氣？",
+      "en": "Half a bowl? Don't you see how thin he is? The pot is full! Bart, when did you become so mean?",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "第一碗，半碗。等一下再半碗。今天就這樣。",
+      "en": "First bowl, half full. Later, another half. That's all for today.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "有人問為什麼。巴特說，就是這樣。有人說，那你把我的份給他好了。巴特說，不可以。他沒有再解釋，拿著勺子站在鍋子前面，像一個守門的人。你沒有看過他用身體擋住自己的鍋子。",
+      "en": "Somebody asks why. \"Because,\" says Bart. \"Then give him mine,\" says another. \"No,\" says Bart. He stands in front of the pot like a guard. You have never seen him do that before.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "巴特壞掉了。他昨天還追著我，叫我吃第四碗。……那個人的肚子叫得好大聲，我坐這裡都聽得到。",
+      "en": "Bart is broken. Yesterday he ran after me with a fourth bowl. That man's stomach is so loud that I can hear it from here.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "choice",
+      "prompt": "小龍問你，你覺得半碗夠不夠。你怎麼說？",
+      "options": [
+        {
+          "text": "「不夠啊，換成是我，三碗都不夠。」",
+          "next": "a13a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-half-said-no"
+            }
+          ]
+        },
+        {
+          "text": "「我也不知道。巴特平常不會這樣。」",
+          "next": "a13b"
+        }
+      ]
+    },
+    "a13a": {
+      "type": "narration",
+      "text": "你說的是實話，連一句「可是」都沒有加。小龍點點頭，點得很慢，像在心裡面決定一件大事。牠看看你，看看自己的盤子，盤子裡有一整塊肉，牠從中午留到現在，本來說要當消夜。",
+      "en": "It is true, so you say it. The dragon nods very slowly, as if it has just decided something big. On its plate is a whole piece of meat. It has been saving that since noon.",
+      "next": "a14"
+    },
+    "a13b": {
+      "type": "narration",
+      "text": "小龍歪著頭想。牠看看巴特，看看那個只剩碗底的小碗，又看看自己的盤子。盤子裡有一整塊肉，牠從中午留到現在，本來說要當消夜。牠沒有再問你，只說了一句：「可是他好餓。」",
+      "en": "The dragon thinks about it. It looks at Bart, at the small bowl, and at its own plate. There is a whole piece of meat on it, saved since noon. \"But he's so hungry,\" it says.",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "巴特不會無緣無故這樣做。他說不清楚，我們就去查清楚。培恩的包包先放在石屋裡，裡面還有茉莉給的藥箱。",
+      "en": "Bart must have a reason. If he can't explain it, let's find out for ourselves. Payne's bag is in the stone house, and Molly's medicine box is there, too.",
+      "listen": "reason",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "石屋的爐子燒得很暖。托維剛才蹲在樹下，把培恩說的話一句一句記下來，現在正在桌上對他的東西，看一樣，寫一樣。她把兩邊排在一起給你看，說她覺得有的地方對不起來，可是她還不知道是哪裡。",
+      "en": "It is warm in the stone house. Under the tree, Tovi wrote down everything that Payne said. Now she is looking at his things, one by one. Some parts don't fit together, she says, but she isn't sure which ones.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "培恩說的話，和培恩的東西",
+      "text": "【他說的】\n我是從西南邊的鎮上來的。聽說有人拿到梨坡關的鑰匙，我就出門了，連門都忘了鎖。\n大路要繞，我想走山裡比較快，結果起了霧。霧裡面每一棵樹都長得一樣，我好像跟同一棵樹打過三次招呼。\n我大概迷路兩天吧。兩天而已。\n路上有吃東西。第一天吃了乾糧，乾糧吃完，後來撿到一把栗子。\n水有喝，山裡有小溪。晚上我把樹葉堆起來，睡在裡面，不太冷。\n我精神很好，真的，不用麻煩。粥很好喝。那個肉湯，聞起來也很好喝。\n包包裡的罐子不能動，那是要還給人家的。\n（說到這裡，他把同一句話又說了一遍，好像不記得剛才說過。）\n\n【他的東西，我看見的】\n手杖一根。上面用刀刻了線，都是新的，五條。\n皮帶一條。舊的洞磨得很大，旁邊有兩個新的洞，是用釘子鑽的，邊邊還很白。\n乾糧袋一個，空的，翻過來也沒有東西。裡面是乾的，沒有發霉，縫線的地方被人用手指挖過，一粒碎屑也沒有留下。\n栗子殼，七個。他把殼收在口袋裡，有兩個殼咬得很碎。\n陶罐一個，蠟封得好好的，沒有打開過。上面寫著「醃梅子，還客棧」。\n銅幣四枚，用紙包著，紙上寫「晚餐」。\n\n【我不知道的】\n他說兩天，手杖上有五條線。哪一個對？線是一天一條，還是想到就刻，我沒有問。\n罐子裡就有吃的，他餓成這樣，為什麼不打開？",
+      "glossary": [
+        {
+          "word": "乾糧",
+          "meaning": "出門帶在路上吃的東西，不容易壞，像硬麵包。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q7-half-bowl-p01-1",
+          "level": "interpret",
+          "prompt": "罐子裡就有吃的，他餓了這麼多天也沒有打開。從他說的話和罐子上的字，看得出他是什麼樣的人？",
+          "choices": [
+            "欠別人的，他看得比自己的肚子還重",
+            "他做事很小心，怕梅子一打開就會壞掉",
+            "他很會打算，要把最好吃的留到最後",
+            "他膽子很小，怕客棧的人罵他偷吃東西"
+          ],
+          "answer": 0,
+          "explanation": "他說那是「要還給人家的」，罐子上也寫著「還客棧」，蠟封得好好的。他餓到連乾糧袋的縫都挖過了，還是不覺得那罐梅子是自己的。"
+        },
+        {
+          "id": "q7-half-bowl-p01-2",
+          "level": "infer",
+          "prompt": "哪些東西放在一起，最能說明他餓了不只兩天？",
+          "choices": [
+            "四枚銅幣和寫著「晚餐」的紙",
+            "陶罐上的字和封得好好的蠟",
+            "手杖上的五條線和皮帶上的兩個新洞",
+            "乾糧袋裡面是乾的，而且到現在都沒有發霉"
+          ],
+          "answer": 2,
+          "explanation": "一天刻一條，五條就是五天。皮帶要多鑽兩個洞才扣得緊，表示他這幾天瘦了很多。兩樣東西說的是同一件事。"
+        },
+        {
+          "id": "q7-half-bowl-p01-3",
+          "level": "interpret",
+          "prompt": "他一直說「精神很好，不用麻煩」。照他的樣子看，這幾句話最可能是什麼意思？",
+          "choices": [
+            "他故意騙人，想要多吃幾碗肉湯",
+            "他真的不餓，只是走路走得有點累",
+            "他覺得巴特的粥煮得不夠好喝",
+            "他怕麻煩人，也可能餓到糊塗了"
+          ],
+          "answer": 3,
+          "explanation": "他連今天幾號都說錯三天，手一直抖，還說自己很好。一個人自己說沒事，不一定真的沒事，要連同看見的一起想。"
+        }
+      ],
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "五天，只吃了一點乾糧和七顆栗子。你把五條線又數了一遍。小龍沒有跟你一起進來，你以為牠還在長桌旁邊聞湯。托維把藥箱推過來，箱蓋裡面貼著一張紙，是出發前茉莉寫的，字很小，寫得滿滿的。",
+      "en": "Five days, with a little dry bread and seven chestnuts. You count the marks again. The dragon didn't come in with you. Tovi pushes the medicine box over. Inside the lid is a page in Molly's small writing.",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "茉莉貼在藥箱裡的紙：很久沒吃東西的人",
+      "text": "先看清楚是哪一種。\n只餓了一頓、餓了一天的人，給他好好吃一頓飯就行，不用怕。\n下面說的，是好幾天幾乎沒有吃的人。\n\n人好幾天沒有東西吃，身體會改成燒自己的油和肉，像沒有柴的時候，把椅子拆來燒。肚子、心、手腳，全部都變慢，省著用。所以他走得慢，想得也慢，還會覺得冷。血裡面本來有一些像鹽一樣的東西，心跳要靠它，這時候也剩下不多了，可是從外面看不出來。\n這時候如果一下子吃一大餐，身體會急著把那些吃的收進去，血裡剩下的那一點，一下子就用光了。人看起來吃飽了，高高興興，過一兩天，忽然喘不過氣，心跳亂掉。\n他不是餓死的，是餓了以後，吃得太快。\n\n怎麼做：\n一、先喝水，一小口一小口。我包好的鹽糖粉，一包配一大瓶煮過的水，不要自己亂加。\n二、第一碗給半碗，要稀，看得見碗底。過一陣子沒有不舒服，再給半碗。\n三、頭兩天，一整天加起來，不要超過平常的一半。後面再一天一天加。\n四、頭三天，要有人看著他，晚上也要。\n五、每次給吃的以前，先問他三句話：你叫什麼？你在哪裡？哪裡不舒服？答得出來再給。\n六、有下面任何一樣，馬上去找懂醫的人，不要等：喘、腳腫起來、心跳很亂、說話糊塗、怎麼叫都叫不醒。\n七、就算都沒有，也要送消息給我。我寧可白跑一趟。\n這張紙我只會寫到這裡。每個人不一樣，真的遇到了，不要只看紙，要找人來看他。\n\n他會一直說餓，你會很難受。旁邊的人會罵你小氣。讓他們罵。",
+      "questions": [
+        {
+          "id": "q7-half-bowl-p02-1",
+          "level": "retrieve",
+          "prompt": "照茉莉寫的，哪一種人可以直接好好吃一頓飯？",
+          "choices": [
+            "五天只吃了七顆栗子的人",
+            "今天忙到只有一頓沒吃的人",
+            "已經喝過一瓶鹽糖水的人",
+            "看起來精神很好的人"
+          ],
+          "answer": 1,
+          "explanation": "紙上第一段就分開了：只餓一頓、一天的人不用怕。需要小心的，是好幾天幾乎沒有吃的人。"
+        },
+        {
+          "id": "q7-half-bowl-p02-2",
+          "level": "interpret",
+          "prompt": "「像沒有柴的時候，把椅子拆來燒」，是在說身體的哪一件事？",
+          "choices": [
+            "肚子餓的人會覺得冷，要坐在火旁邊",
+            "人一餓就會亂發脾氣，把東西弄壞",
+            "吃得太快，肚子裡會像著火一樣燙",
+            "身體拿自己的油和肉來撐著用"
+          ],
+          "answer": 3,
+          "explanation": "柴就是平常吃進去的東西。沒有柴，就拆家裡的椅子，說的是身體拿自己的一部分來撐過去。"
+        },
+        {
+          "id": "q7-half-bowl-p02-3",
+          "level": "evaluate",
+          "prompt": "把兩張紙放在一起看，巴特只給培恩半碗稀粥，哪一個說法最站得住？",
+          "choices": [
+            "他五天幾乎沒吃，所以要從少的、稀的開始",
+            "他只餓了兩天，所以給他半碗粥就已經太多了",
+            "他沒有不舒服的樣子，所以怎麼吃都可以",
+            "他有帶一罐醃梅子，所以不用再給他吃的"
+          ],
+          "answer": 0,
+          "explanation": "手杖和皮帶說明他餓了大約五天，正好是茉莉說的「好幾天幾乎沒有吃」。看起來沒事也不能放心，紙上寫了，危險從外面看不出來。"
+        },
+        {
+          "id": "q7-half-bowl-p02-4",
+          "level": "infer",
+          "prompt": "茉莉為什麼要特別寫「旁邊的人會罵你小氣。讓他們罵」？",
+          "choices": [
+            "她想讓餓的人聽見，自己就不好意思再要",
+            "她怕食物不夠，要大家省一點",
+            "她怕照顧的人心一軟，就多給了",
+            "她希望旁邊的人出聲，提醒他不要給太少"
+          ],
+          "answer": 2,
+          "explanation": "前一句寫「你會很難受」。照顧的人自己心軟，又被大家罵，很容易就多給了，所以她先把話說在前面。"
+        }
+      ],
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "tovi",
+      "text": "等一下。他日期說錯三天，一句話說兩遍。……這算第六條。我去打燈，現在就問茉莉。",
+      "en": "Wait. He was wrong about the date, and he said the same thing twice. That's number six on her list. I'll signal to Molly right now.",
+      "listen": "date",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "你把紙從箱蓋上小心撕下來，心裡想著，等一下要貼在長桌旁邊，貼在最大的那個碗上面。然後你想起一件事。剛才小龍看著自己的盤子，點頭點得好慢。你轉頭往窗外看，牠的位置是空的。",
+      "en": "You take the paper down carefully. You will put it by the long table, right over the biggest bowl. Then you remember how slowly the dragon nodded. You look out of the window. Its place at the table is empty.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "branch",
+      "if": {
+        "flag": "q7-half-said-no"
+      },
+      "then": "b06a",
+      "else": "b06b"
+    },
+    "b06a": {
+      "type": "narration",
+      "text": "盤子也是空的。盤子邊邊有一道油，一路滴到地上，往西邊去了。換成是我，三碗都不夠。這句話是你說的。你一手抓著那張紙，一手抓著他的手杖和布包，衝出門去。",
+      "en": "The plate is empty, too. Drops of fat go across the grass to the west. \"Three bowls wouldn't be enough for me.\" You said that. You take the paper, his stick, and his bag, and you run out of the door.",
+      "next": "c01"
+    },
+    "b06b": {
+      "type": "narration",
+      "text": "盤子也是空的。盤子邊邊有一道油，一路滴到地上，往西邊去了。你剛才說你不知道，說完就走了，也沒有叫牠等一下。你一手抓著那張紙，一手抓著他的手杖和布包，衝出門去。",
+      "en": "The plate is empty, too. Drops of fat go across the grass to the west. You told it you didn't know, and then you walked away. You take the paper, his stick, and his bag, and you run out of the door.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "樹底下坐著培恩，旁邊坐著小龍。小龍把頭靠在他的腳邊，尾巴輕輕拍著地，臉上是你從來沒有看過的表情，又心痛，又驕傲。培恩兩隻手捧著一塊很大的肉，已經舉到嘴邊了。",
+      "en": "Payne is sitting under the tree, and the dragon is lying at his feet. You have never seen that look on its face before. Payne has a big piece of meat in both hands. It is already at his lips.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "choice",
+      "prompt": "你離他還有十幾步。你要先做什麼？",
+      "options": [
+        {
+          "text": "大喊：「等一下！先不要吃！」",
+          "next": "c03a"
+        },
+        {
+          "text": "跑過去，用手按住那塊肉",
+          "next": "c03b"
+        }
+      ]
+    },
+    "c03a": {
+      "type": "narration",
+      "text": "你喊得好大聲，喊到後面，聲音都破了。培恩嚇了一跳，肉停在嘴巴前面。他看看你，看看肉，慢慢把手放下來，臉一點一點紅起來，像一個偷東西被抓到的人。",
+      "en": "You shout so loudly that your voice breaks. Payne stops. He looks at you, then at the meat. Slowly he puts his hands down. His face turns red, like a thief's.",
+      "next": "c04"
+    },
+    "c03b": {
+      "type": "narration",
+      "text": "你一路跑過去，按住那塊肉，手上都是油，喘得說不出話。培恩沒有跟你搶。他的手很冰，抖得比剛才還厲害。他鬆開手，把臉轉到另外一邊，一點一點紅起來。",
+      "en": "You run all the way and put your hand on the meat. You can't speak yet. Payne doesn't fight you for it. His hands are cold, and they are shaking. He lets go and looks away, and his face turns red.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "payne",
+      "expr": "sad",
+      "text": "對不起。……我有錢。我付錢。四個銅幣，夠不夠？不夠的話，我以後再還。",
+      "en": "I'm sorry. I have money. I'll pay. Are four coins enough? If not, I'll pay the rest later.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "你幹嘛！那是我的肉！我第一次給人家耶！我自己想給的！",
+      "en": "What are you doing? That was MY meat! I've never given my meat to anyone before! I wanted to!",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "小龍的眼睛裡有水。後面有腳步聲，剪羊毛的阿姨他們也趕來了，站在你背後，等著看你要怎麼說。你手上有茉莉的紙，可是沒有人有空聽你從頭念完。你要用幾句話，讓一個餓了五天的人自己把肉放下。",
+      "en": "There are tears in the dragon's eyes. The others have come, too, and they are waiting. You have Molly's paper, but nobody can wait for all of it. You need just a few words.",
+      "next": "m01"
+    },
+    "m01": {
+      "type": "mend",
+      "prompt": "把話排好，要一聽就懂，還要讓他不覺得自己做錯事",
+      "title": "你對培恩說的話",
+      "cols": 1,
+      "pieces": [
+        "你沒有做錯，肉也沒有錯。",
+        "可是你五天幾乎沒有吃，",
+        "肚子和心都還很慢，",
+        "一下子吃太多，心會跳亂。",
+        "所以先半碗，等一下再半碗。",
+        "這塊肉寫你的名字，替你留著。"
+      ],
+      "explanation": "先告訴他沒有人在怪他，再說他的身體現在怎麼樣、吃下去會怎麼樣，然後說現在可以怎麼吃，最後讓他知道肉還是他的。",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "培恩聽完，低頭看自己的手。你把手杖放進他手裡，他用拇指去摸上面的線，一條，兩條，摸到第五條，停下來。「五條啊。」他說，「我還以為是兩天。」他把那塊肉放回小龍的盤子裡，放得很輕。",
+      "en": "Payne listens and looks down at his hands. You give him his stick. His thumb moves over the marks on his stick. One, two... five. \"Five,\" he says. \"I thought it was two days.\" He puts the meat back on the dragon's plate.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "……我差一點把他害死了？我只是，我只是想讓他趕快好起來。",
+      "en": "Did I... almost kill him? I only... I only wanted him to get better fast.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "你想給他，這一點沒有錯。以後要給之前，先問一聲。你自己不也是，餓了就有人給你留一份嗎？",
+      "en": "Wanting to give wasn't wrong. Next time, just ask first. When you get hungry, somebody always saves something for you, too, right?",
+      "listen": "ask",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "剪羊毛的阿姨把你手上的紙拿過去，看得很慢，嘴巴跟著動。看完，她把紙傳給後面的人，自己轉過頭去找巴特。巴特還站在鍋子前面，勺子握在手上，沒有過來。她走過去，兩個人站了一會兒，都沒有說話。",
+      "en": "The sheep woman reads Molly's paper slowly and passes it on. Then she looks for Bart. He is still standing in front of his pot. She walks over to him. For a while, neither of them speaks.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "shearer",
+      "text": "你怎麼不說呢？你只要說一句「會死人」，我就不會罵你了。",
+      "en": "Why didn't you tell us? If you had only said, \"It could kill him,\" I wouldn't have shouted at you.",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "……我不會講。我只是看過。",
+      "en": "I'm no good at explaining. I just saw it happen once.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "天黑了。托維打燈打了三次，遠遠的那一座塔把話接過去。大家說好晚上輪流守著培恩，巴特、希爾薇、托維，一人一段，你可以陪第一段，陪到九點。火由巴特顧，粥也由巴特端。小龍坐得離鍋子遠遠的，把下巴放在地上。",
+      "en": "It is dark now. Tovi sends her message from lamp to lamp. The adults will take turns to watch Payne tonight. You may sit with Bart until nine. The dragon lies far from the pot, with its chin on the ground.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "巴特看過的那一次",
+      "text": "巴特在鍋子底下加了一根柴。\n\n「我二十幾歲的時候，在一個伙房當學徒。」他說，「那年冬天，雪下了二十天，山路都斷了。雪停的那天晚上，有一個人敲門。」\n\n他沒有看你，看著火。\n\n「是個趕車的，比我大幾歲，很會說笑話。他在山上的小屋裡困了八天。他一進門就說，你們這裡煮什麼，香得我在兩座山外面就聞到了。大家都笑了。」\n\n培恩在旁邊睡著了，蓋著兩條毯子，一隻手還放在布包上。巴特轉過頭，看他胸口的毯子，一上，一下。看了一會兒，才又轉回來。\n\n「我高興得不得了。」他說，「我那時候最喜歡看人家吃飯。我給他一碗，他吃完，說還要。我又給他一碗。麵包，肉，濃湯，他吃了五大碗。他說他這輩子沒有吃過這麼好吃的東西，還站起來，跟我鞠了一個躬。我高興到整個晚上睡不著。」\n\n勺子在他手裡轉了一圈。\n\n「第二天他說腳有點腫，大家說，是凍的。第三天早上，我煮了粥，端去叫他。」\n\n他沒有再說下去。鍋子裡的粥冒了一個泡，又冒了一個。\n\n「他鞠躬的時候帽子掉下來，我還幫他撿。」巴特說，「灰色的帽子。我現在看到灰色的帽子，手就會伸出去。」\n\n小龍不知道什麼時候過來了，坐在你旁邊，靠得很緊。\n\n「是我害的嗎？」巴特說，「我問了師傅。師傅說，不知道，也許是凍的，也許是病了。後來我問了很多人，問了好幾年。有一個老醫生聽完，跟我說，以後遇到這種人，第一碗，半碗。就這麼一句。我記到現在。」\n\n「他沒有跟你說為什麼嗎？」你問。\n\n「沒有。」巴特說，「我也沒有問。我怕他說，對，是你。」\n\n你把茉莉那張紙拿出來，放在他旁邊。火光一跳一跳的，照著那行小字：他不是餓死的，是餓了以後，吃得太快。巴特看得很慢，看完一遍，又從頭看。看到最後那一行，他用手背擦了一下鼻子。\n\n「讓他們罵。」他念出來，「哈。……她怎麼知道啊。」",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "八點半，培恩醒了，第一句話是「對不起，我睡著了」。巴特數他的呼吸，看他的腳有沒有腫，問他叫什麼、在哪裡、今天是幾號。他想了一下，這次日期說對了。然後巴特又端來半碗粥，跟第一碗一樣稀。這次沒有人罵他，長桌那邊有十幾個人，都站著看。",
+      "en": "At half past eight, Payne wakes up. \"Sorry, I fell asleep,\" he says. Bart counts his breaths, checks his feet, and asks him the date. This time he gets it right. Then Bart brings another half bowl. Nobody shouts. A dozen people stand and watch.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "order",
+      "prompt": "照茉莉的紙，遇到餓了好幾天的人，從頭到尾該怎麼做？照順序排好",
+      "items": [
+        "先給水，一小口一小口喝",
+        "給半碗稀粥，看他有沒有不舒服",
+        "過一陣子沒有事，再給半碗",
+        "夜裡輪流看著，有不對馬上找懂醫的人",
+        "第二天的份量，加起來還是不超過平常的一半"
+      ],
+      "hint": "從喝水開始，一步一步慢慢加，晚上也算在裡面",
+      "explanation": "先水，再半碗，確定沒事才有下一個半碗。夜裡不能放他一個人。第二天看起來好多了，也還是要忍住，一天一天慢慢加。",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "快九點的時候，燈語回來了。托維一個字一個字念：「做得對。先給水和半碗，不要再多。他糊塗過，夜裡要有人看著，醒了就問日期。再答錯、喘、腳腫、叫不醒，馬上用車送過來。我現在就出發，路上碰頭。茉莉。」她念完，又看了一次。「她要趕三天的路。」她說，「她沒有問要不要。」",
+      "en": "Just before nine, the answer comes back. \"You did right. Water and half bowls, no more. Watch him tonight, and ask him the date when he wakes. If he gets it wrong, put him in a cart and bring him. I'm leaving now. We'll meet on the road. Molly.\" \"That's three days on the road,\" says Tovi. \"She didn't even ask if we wanted her.\"",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "培恩喝完粥，精神好一點了。小龍一直看著他的布包，終於忍不住問，罐子裡明明有梅子，你餓成那樣，為什麼不打開來吃？培恩很驚訝，好像從來沒有想過這件事。",
+      "en": "After the porridge, Payne feels a little better. The dragon can't wait any longer. There were plums in that jar, it says. You were so hungry. Why didn't you open it? Payne looks surprised, as if he had never thought of it.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "payne",
+      "text": "那不是我的啊。關門的前一天，我在門裡面的客棧吃了一頓晚餐，沒帶錢。我說隔天就拿來還。",
+      "en": "But it isn't mine. The day before the gate closed, I had dinner at the inn inside. I had no money with me. I said, \"I'll bring it tomorrow.\"",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "payne",
+      "text": "隔天門就關了。……她那天還給我添了兩次飯，都沒有多算。",
+      "en": "The next day, the gate was closed. She gave me more food twice that night, and she never asked me to pay for it.",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "四個銅幣，十五年。小龍聽得嘴巴開開的。牠看看罐子，看看培恩，再看看自己那塊寫了名字的肉，忽然很小聲地問你，牠那塊肉，要放到第幾天才可以給他。你翻茉莉的紙，紙上沒有寫。你說，茉莉已經在路上了，等她到了，你陪牠去問。",
+      "en": "Four coins, fifteen years. The dragon stares at the jar, then at Payne. Quietly it asks you when he can have the meat. You look at the paper, but it doesn't say. \"Molly is on her way,\" you say. \"We'll ask her together.\"",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "choice",
+      "prompt": "大家都在問，剛才是誰偷偷給肉的。小龍把臉藏在你背後。你怎麼辦？",
+      "options": [
+        {
+          "text": "蹲下來問牠：「要不要自己說？我站你旁邊。」",
+          "next": "x01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-half-self"
+            }
+          ]
+        },
+        {
+          "text": "先跟大家說：「已經攔下來了，晚一點再說。」",
+          "next": "y01"
+        }
+      ]
+    },
+    "x01": {
+      "type": "narration",
+      "text": "小龍在你背後抖了一下。然後牠走出去，走到長桌前面，站得很直，聲音卻小得像蚊子。「是我。」牠說，「我以為給很多，就是對他好。」長桌很安靜，然後有一個人說，其實他口袋裡也藏了一個麵包，正想拿過去。",
+      "en": "The dragon walks out to the long table and stands up straight. \"It was me,\" it says in a tiny voice. \"I thought giving more was better.\" It is quiet. Then a man says that he had some bread in his pocket, too. He was going to give it to Payne.",
+      "next": "x02"
+    },
+    "x02": {
+      "type": "narration",
+      "text": "他把麵包放在桌上。旁邊的人摸摸口袋，拿出半塊乳酪。又有人拿出一條香腸，還有人拿出一個布包，打開來是三顆蛋。桌上愈堆愈高，每個人都不好意思地看著別人。巴特看著那一堆東西，把勺子放下來，又拿起來，不知道要先罵哪一個。",
+      "en": "He puts it on the table. Another person puts down some cheese. Then come a sausage and three eggs. The pile grows, and everyone looks a little ashamed. Bart puts his spoon down and picks it up again. He doesn't know who to shout at first.",
+      "next": "x03"
+    },
+    "x03": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "……要是全部都吃下去，他今天晚上就真的完了。你們這些人，心腸這麼好，會嚇死我。",
+      "en": "If he had eaten all that, he would be in real trouble tonight. You people are so kind that you scare me to death.",
+      "next": "x04"
+    },
+    "x04": {
+      "type": "narration",
+      "text": "笑聲從長桌這一頭傳到那一頭。巴特叫小龍過來，把勺子給牠看，問牠一半的地方在哪裡。小龍用爪子比了比，比得很準。巴特就照那個地方，用刀刻了一道線。他說刀是大人用的，線是牠畫的。",
+      "en": "Everyone laughs. Bart holds out his long spoon. \"Where is half?\" he asks. The dragon points with one claw. Bart cuts a line there with his knife. The knife is his, he says, but the line is the dragon's.",
+      "next": "end1"
+    },
+    "end1": {
+      "type": "ending",
+      "endingId": "everyone-had-some",
+      "title": "每個人的口袋裡",
+      "entry": "桌上堆著麵包、半塊乳酪、一條香腸和三顆蛋，全部是從口袋裡拿出來的，每個人都以為只有自己偷偷想給。培恩今天喝了兩個半碗。小龍自己去跟大家說，肉是牠給的，巴特就請牠比出一半在哪裡，照著刻在勺子上。那塊肉寫了培恩的名字，要等茉莉說可以，才輪得到他吃。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        }
+      ]
+    },
+    "y01": {
+      "type": "narration",
+      "text": "大家看看你背後那條露出來的尾巴，沒有人再問了。剪羊毛的阿姨咳了一聲，說那今天就早點睡吧。人慢慢散了，桌子邊只剩下你們和巴特。小龍還是不肯出來，牠說牠要在你背後住到明天。",
+      "en": "Everyone looks at the tail behind you, and nobody asks again. \"Well, let's go to bed,\" says the sheep woman. Soon there are only you, the dragon, and Bart. The dragon says it will live behind you until tomorrow.",
+      "next": "y02"
+    },
+    "y02": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "那年我要是有一個人跑過來，按住我的手就好了。……出來吧。你有人按，你運氣比我好。",
+      "en": "I wish somebody had come running and stopped my hand that year. Come out. Somebody stopped you. You were luckier than me.",
+      "next": "y03"
+    },
+    "y03": {
+      "type": "narration",
+      "text": "小龍從你手臂底下把頭伸出來。巴特把勺子放在桌上，叫牠看清楚，然後拿刀，在一半的地方刻了一道線。刻得不直，他又描一次。他說這道線叫「第一碗」，以後他要是一高興，忘了，牠就負責用尾巴打他的手。",
+      "en": "The dragon puts its head out from under your arm. Bart takes his knife and cuts a line at the half mark of his spoon. \"This is called the First Bowl,\" he says. \"If I get too happy and forget, hit my hand with your tail.\"",
+      "next": "y04"
+    },
+    "y04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那我要坐在鍋子旁邊看著才行。……每天。為了大家。",
+      "en": "Then I have to sit right next to the pot and watch you. Every day. For everyone.",
+      "next": "end2"
+    },
+    "end2": {
+      "type": "ending",
+      "endingId": "line-on-the-ladle",
+      "title": "勺子上的一道線",
+      "entry": "巴特的勺子上多了一道線，刻得不直，他又描了一次。他二十幾歲的時候，沒有人跑過來按住他的手。肉是誰給的，我沒有跟大家說，不過那條尾巴一直露在外面。培恩又睡著了。巴特坐在旁邊數他的呼吸，一直數到我被叫去睡覺，他還在數。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        }
+      ]
+    }
+  }
+}

@@ -972,11 +972,11 @@
     "fights": 8,
     "questions": 234
    },
-   "sides": 0,
+   "sides": 24,
    "side": {
-    "chars": 0,
-    "fights": 0,
-    "questions": 0
+    "chars": 129815,
+    "fights": 6,
+    "questions": 177
    },
    "books": 0,
    "terms": [

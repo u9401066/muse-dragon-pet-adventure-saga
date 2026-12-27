@@ -24,6 +24,7 @@ import mimicBlank from '../../assets/foes/chest-mimic-blank.webp';
 import mimic from '../../assets/foes/chest-mimic-restored.webp';
 import treantBlank from '../../assets/foes/old-treant-blank.webp';
 import page from '../../assets/foes/loose-page-restored.webp';
+import pageBlank from '../../assets/foes/loose-page-blank.webp';
 import horseBlank from '../../assets/foes/lost-courier-horse-blank.webp';
 import wraithBlank from '../../assets/foes/ink-wraith-blank.webp';
 import oxBlank from '../../assets/foes/stone-ox-blank.webp';
@@ -40,7 +41,7 @@ import { AVATARS } from './art-list.ts';
 export const COMPANIONS: Readonly<Record<string, string>> = {
   'lost-courier-horse-restored': horse, 'tankard-imp-blank': cups, 'tankard-imp-restored': imp,
   'grain-measure-restored': measure, 'gate-gargoyle-restored': gargoyle, 'gate-gargoyle-blank': gargoyleBlank, 'cairn-hound-restored': cairnHound, 'hollow-armor-blank': armorBlank, 'hollow-armor-restored': armor, 'straw-guard-restored': straw,
-  'chest-mimic-blank': mimicBlank, 'loose-page-restored': page, 'chest-mimic-restored': mimic, 'old-treant-blank': treantBlank, 'parchment-wyvern-blank': wyvernBlank,
+  'chest-mimic-blank': mimicBlank, 'loose-page-blank': pageBlank, 'loose-page-restored': page, 'chest-mimic-restored': mimic, 'old-treant-blank': treantBlank, 'parchment-wyvern-blank': wyvernBlank,
   'old-treant-restored': treant, 'stone-ox-restored': ox, 'parchment-wyvern-restored': wyvern, 'prow-siren-restored': siren, 'net-crab-restored': crab, 'net-crab-blank': crabBlank, 'fog-bell-restored': fogBell, 'half-thunderbird-restored': thunderbird,
   'river-serpent-restored': riverSerpent,
   

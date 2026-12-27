@@ -36,6 +36,6 @@
   {"id": "tr-map-big-goose", "from": "done:q6-who-is-in-the-middle", "ending": "third-village", "kind": "prop", "sprite": "detail-map-corner", "name": "四個村子的大地圖", "at": [19, 22], "size": [1, 1], "talk": ["四個村子一樣大。南瓜比村子大，鵝比南瓜大，今天早上又多了一根比鵝還大的蘿蔔。"], "art": "four-village-map-goose：畫著四個村子、大南瓜和大鵝的地圖（1×1 格）"},
   {"id": "tr-map-host-stone", "from": "done:q6-who-is-in-the-middle", "ending": "take-turns", "kind": "prop", "sprite": "detail-map-corner", "name": "四個村子的大地圖", "at": [19, 22], "size": [1, 1], "talk": ["這個月的石頭壓在第四村上。地圖邊邊寫著每一家可以睡幾個人，最多的那一家寫：「十一個，要自己帶枕頭。」"], "art": "four-village-map-stone：桌上的大地圖，一顆石頭壓在其中一個村子上（1×1 格）"},
   {"id": "tr-seven-things", "from": "done:q6-first-time-past-the-bar", "kind": "prop", "sprite": "detail-post-hung", "name": "守路的人寫的牌子", "at": [22, 15], "size": [1, 1], "talk": ["「一、野李樹，很酸。二、水溝，有青蛙。三、會聽到河。四、小石橋，三步。五、魚。六、棋盤。七、你自己去看。」", "底下剛剛又多了一行：「八、下雨天，青蛙有兩倍。」"], "art": "seven-things-sign：寫得滿滿的路牌，畫著一張皺起來的臉（1×1 格）"},
-  {"id": "tr-wet-coats", "from": "done:q6-house-with-no-door", "kind": "prop", "sprite": "detail-m3gone-cloaks", "name": "掛溼衣服的鉤子", "at": [22, 21], "size": [1, 1], "talk": ["一排木鉤，掛著六件溼溼的小衣服。門板上看得到綁過紅繩的淺印子。門沒有關，裡面在煮水。"], "art": "hooks-by-new-door：新門邊的一排木鉤，掛著孩子的溼衣服（1×1 格）"}
+  {"id": "tr-wet-coats", "from": "done:q6-house-with-no-door", "kind": "prop", "sprite": "detail-m3gone-cloaks", "name": "掛溼衣服的鉤子", "at": [24, 22], "size": [1, 1], "talk": ["一排木鉤，掛著六件溼溼的小衣服。門板上看得到綁過紅繩的淺印子。門沒有關，裡面在煮水。"], "art": "hooks-by-new-door：新門邊的一排木鉤，掛著孩子的溼衣服（1×1 格）"}
  ]
 }

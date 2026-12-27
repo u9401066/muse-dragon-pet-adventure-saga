@@ -1,0 +1,379 @@
+{
+  "questId": "q7-not-the-dragon",
+  "title": "小龍說牠沒有偷吃梨",
+  "curriculum": [
+    "國 Bd-IV-1"
+  ],
+  "grade": 7,
+  "thread": "companion",
+  "status": "published",
+  "zone": "late-pear",
+  "giver": "歐珀",
+  "note": "歐珀的梨攤少了四顆梨。沒有人問，小龍已經說了五次不是牠，還請你替牠寫證詞。",
+  "needs": [
+    "done:m7-wrote-alone"
+  ],
+  "cast": {
+    "opal": "歐珀",
+    "jacob": "雅各"
+  },
+  "beats": [
+    {
+      "object": "pear-stand",
+      "at": "a01",
+      "until": "b01",
+      "objective": "歐珀在梨攤前面數筐子，數了三遍。過去問她少了什麼"
+    },
+    {
+      "object": "jacob-pear",
+      "at": "b01",
+      "until": "c01",
+      "objective": "雅各說他半夜看見一個人坐在梨攤前面吃梨。去把他看見的寫下來"
+    },
+    {
+      "object": "pear-stand",
+      "at": "c01",
+      "objective": "兩份證詞都寫好了，回到梨攤。一句一句念給歐珀和小龍聽"
+    }
+  ],
+  "changes": [
+    {
+      "object": "pear-stand",
+      "ending": "said-it-in-the-book",
+      "talk": [
+        "攤子底下多了一個籃子，放得很低，牌子上寫著「可以吃的」。裡面都是掉過、撞過、咬過一口的。",
+        "帳本掛在旁邊，有一頁的角折起來。那一頁上，半顆也有寫。"
+      ]
+    },
+    {
+      "object": "pear-stand",
+      "ending": "said-it-itself",
+      "talk": [
+        "攤子底下多了一個籃子，放得很低，牌子上寫著「可以吃的」。裡面都是掉過、撞過、咬過一口的。",
+        "籃子的邊邊有一排爪印。歐珀說，牠每次要拿，都先跑來跟她講，講完才拿，有時候半夜也來講。"
+      ]
+    },
+    {
+      "object": "jacob-pear",
+      "talk": [
+        "「那個戴扁帽的人很有禮貌。」雅各說，「我每次跟他點頭，他也跟我點頭。……我應該問問他叫什麼名字。」"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "兔子的門牙後面還有牙",
+    "kind": "wild",
+    "text": "兔子上面有兩顆大門牙，誰都看得到。你要是翻開牠的嘴唇從旁邊看，大門牙的後面，還偷偷藏著兩顆小小的門牙，像木釘一樣，所以兔子上面一共有四顆門牙。老鼠和松鼠就沒有這兩顆，兔子跟牠們不是同一家的。兔子的牙齒一輩子都在長，要一直啃草，才磨得剛剛好。養兔子的人每天都要給牠吃很多乾草。水果很甜，只能偶爾給一小塊。看見野外的兔子，遠遠地看就好，不要去抓，牠會咬人，自己也會嚇壞。",
+    "sketch": [
+      "兩顆大門牙",
+      "後面兩顆小門牙",
+      "一大把乾草"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Lagomorpha",
+      "https://en.wikipedia.org/wiki/Rabbit"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "十月二十四日早上，歐珀在梨攤前面數梨。昨天晚上收攤，攤子上留了十顆最黃的，蓋著布，打算今天早上請大家吃。現在剩六顆。她數了三遍，還是六顆。你走過去，還沒有開口，後面先有一個聲音說話了。",
+      "en": "Last night Opal left ten yellow pears on her stand under a cloth. This morning there are only six. She counts them three times. You're going to ask her about it, but somebody else speaks first.",
+      "listen": "counts",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "不是我。",
+      "en": "It wasn't me.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "歐珀說，她又沒有說是牠。小龍說，喔，那就好。牠坐下來，看著天空，看了一會兒，又說不是牠。你幫歐珀看看攤子底下，小龍跟過來，說牠只是來跟你講一聲，不是牠。到了吃早餐的時候，牠已經說了五次，其中一次是對著一桶水說的。",
+      "en": "\"Nobody said it was you,\" says Opal. \"Good,\" says the dragon. It sits down and looks at the sky, and then it says so again. By breakfast it has said so five times, once to a bucket of water.",
+      "listen": "bucket",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "opal",
+      "text": "四顆梨，我請大家吃四十顆都沒有關係！我只是要知道是誰，不然我怎麼知道他吃的是哪一筐，會不會太硬？",
+      "en": "I don't mind about four pears. I'd give everybody forty! I just want to know who it was. What if the pears were still too hard?",
+      "listen": "mind",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "小龍聽到「誰」這個字，肩膀縮了一下。牠把你拉到旁邊，說這種事情用嘴巴說不算，要寫下來才算數。牠要請你寫一份證詞，證明牠很清白。牠念，你寫，一個字都不可以改。你就去拿了本子。",
+      "en": "The dragon pulls you to one side. \"Write down exactly what I say,\" it tells you. \"Don't change a word. Then everyone will know that I did nothing wrong.\" So you go and get your notebook.",
+      "listen": "exactly",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "tale",
+      "title": "證詞是怎麼寫的",
+      "text": "小龍站得很直，尾巴繞到前面，用兩隻前腳抓著，好像那是一根柱子。\n\n「我，小龍，」牠說，「沒有偷吃梨。」\n\n你寫好了，抬頭看牠。\n\n「這樣就好了。」你說。\n\n「這樣太短了。」小龍說，「壞人才寫這麼短。」\n\n牠在你面前走過來，走過去，想了一下，又加一句。你寫下來。牠湊過來看，覺得有一點不夠清楚，再加一句。加完了，牠問你，這樣看起來像不像有偷吃？你說，本來不像。\n\n「本來？」\n\n你說沒有，你寫你的。\n\n牠越說越快。牠說牠昨天晚上睡得有多好，說牠的爪子有多乾淨，說牠咬東西一向有多整齊。你的炭筆在紙上一直跑。寫到第四句，你停下來，把前面的看了一遍，又看看小龍。小龍正在看別的地方。\n\n「你確定這一句也要寫？」你問。\n\n「要。」小龍說，「寫清楚一點，大家才會相信。」\n\n「那這一句呢？」\n\n「那一句最重要。」\n\n你就寫了。寫到第五句，連牠自己也覺得好像有一點怪怪的。牠把臉貼近那張紙，從第一個字聞到最後一個字，聞了兩遍，什麼味道也沒有聞出來，只有炭。\n\n「我可以改嗎？」牠問。\n\n「你說一個字都不可以改。」\n\n「喔。」小龍說，「對。那是我說的。」\n\n牠在底下蓋了爪印。蓋得太用力，第二張紙上也有。",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "雅各在客棧前面的石頭上晒太陽。他一看見你拿著本子，就把帽子戴正，說他可以當證人，因為他昨天半夜睡不著，親眼看見了。他說這件事他記得很清楚，從頭到尾只拍了一下額頭，那是在趕蚊子。",
+      "en": "Jacob is sitting in the sun. When he sees your notebook, he puts his cap straight. \"I couldn't sleep last night,\" he says, \"and I saw everything. I remember it very well.\"",
+      "listen": "everything",
+      "next": "b01a"
+    },
+    "b01a": {
+      "type": "line",
+      "speaker": "jacob",
+      "text": "他吃梨很有規矩，先咬有梗的那一頭。我本來想請他過來坐，可是他在屋子裡面，我想說不要吵他。",
+      "en": "He eats pears very properly. He starts at the end with the stem. I wanted to ask him to sit with me, but he was inside the house, so I didn't bother him.",
+      "listen": "properly",
+      "next": "b01b"
+    },
+    "b01b": {
+      "type": "narration",
+      "text": "你問他，那個人後來走了沒有。雅各說，走了，他走的時候那個人也走了，兩個人是一起走的，走同一邊，走到窗戶的邊邊，那個人就不見了。說到這裡他停下來，把手舉起來，看了看自己的手，皺著眉頭，好像有哪裡不太對。然後他說，反正梨很好吃。",
+      "en": "\"Did the man leave?\" you ask. \"Yes,\" says Jacob. \"We both left at the same time, and we went the same way.\" He stops, as if something isn't right. \"Anyway,\" he says, \"the pears were good.\"",
+      "listen": "both",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "回梨攤的路上，你經過羊圈。羊圈裡沒有羊，只有一隻灰兔子坐在中間，旁邊的草吃得乾乾淨淨，剛好一個圓圈。牠的肚子鼓鼓的，看了你一眼，嘴巴還在動。歐珀也寫了一張，寫的是她自己看見的。你把三張紙放在膝蓋上，從頭讀。",
+      "en": "On your way back you pass the sheep pen. A gray rabbit sits inside with a very round belly. It has eaten the grass in a perfect circle. Then you put all three papers on your knees and read them.",
+      "listen": "circle",
+      "next": "p1"
+    },
+    "p1": {
+      "type": "passage",
+      "title": "兩份證詞和一張紀錄",
+      "text": "【小龍的證詞】（一個字都沒有改。）\n我，小龍，沒有偷吃梨。\n尤其是掉在地上的那半顆。\n我昨天整個晚上都在睡覺，從月亮在客棧屋頂上，睡到月亮跑到老梨樹那邊。\n地上的咬痕不是我的，我咬得比較整齊，一口就到梗。\n我的爪子洗了三次，本來就很乾淨。\n而且是酸的，一點也不好吃。\n\n【雅各的證詞】\n昨天半夜我走到梨攤，看見一個人坐在歐珀家的窗戶裡面。他戴扁帽，眉毛很長，手上拿著一顆梨，吃得很香。\n我跟他點點頭，他也跟我點點頭。我們都沒有說話，因為嘴巴裡有東西。\n他吃了兩顆。他吃完站起來，我也站起來。他是個有禮貌的人。\n掀布的時候，有兩顆滾到地上去，太暗了，我們都沒有找到。\n他長得好像我見過的誰，我想不起來。\n\n【歐珀的紀錄】\n昨天晚上：攤子上十顆。錢罐子裡沒有錢，我睡前倒空了。\n這十顆裡面，有一顆摘得太早，還是酸的。外面看起來一樣黃，沒有咬過的人不會知道。\n今天早上：攤子上六顆。錢罐子裡一枚銅幣。（我的梨，一枚銅幣三顆。）\n木板底下有兩個梨核，啃得很乾淨，排在一起。\n天還沒有亮，我起來一次，看見地上有一個梨核，還有半顆梨，都有一排一排細細的牙印，兩道兩道的，旁邊的草吃成圓圓的一圈。我太睏了，想說天亮再撿。\n天亮我去撿的時候，那半顆已經剩下梗了。\n地上有半顆梨，這件事我還沒有跟別人說過。",
+      "questions": [
+        {
+          "id": "q7-not-the-dragon-p1-1",
+          "level": "infer",
+          "prompt": "雅各看見的那個「戴扁帽的人」，最可能是誰？",
+          "choices": [
+            "他自己，照在黑黑的窗戶上",
+            "歐珀，她半夜起來收梨子",
+            "關口來的客人，不認識路",
+            "巴特，他半夜起來煮湯"
+          ],
+          "answer": 0,
+          "explanation": "那個人戴扁帽、眉毛長，在窗戶裡面；雅各點頭他就點頭，雅各站起來他就站起來，連嘴巴裡都一樣有東西。晚上屋裡暗，玻璃會照出外面的人。"
+        },
+        {
+          "id": "q7-not-the-dragon-p1-2",
+          "level": "retrieve",
+          "prompt": "歐珀的紀錄裡，哪一樣東西可以替雅各說話，說他沒有「偷」？",
+          "choices": [
+            "木板底下的兩個梨核",
+            "旁邊吃成一圈的草",
+            "錢罐子裡的一枚銅幣",
+            "攤子上剩下的六顆梨"
+          ],
+          "answer": 2,
+          "explanation": "罐子睡前倒空了，早上卻有一枚銅幣。歐珀寫了，一枚可以買三顆，他吃兩顆，錢只有多付，沒有少付。兩個梨核只能說他吃了兩顆，說不出有沒有付錢。"
+        },
+        {
+          "id": "q7-not-the-dragon-p1-3",
+          "level": "infer",
+          "prompt": "細細的牙印，兩道兩道的，旁邊的草吃成一圈。照歐珀的紀錄，這一位吃了多少？",
+          "choices": [
+            "剛好半顆",
+            "剛好兩顆",
+            "一顆半",
+            "三顆半"
+          ],
+          "answer": 2,
+          "explanation": "地上有一個梨核是整顆吃完的，另外半顆上面也有同樣的牙印，表示那一顆牠只吃了一半，剩下一半。把草吃成圓圈的，剛才羊圈裡就有一位。"
+        },
+        {
+          "id": "q7-not-the-dragon-p1-4",
+          "level": "evaluate",
+          "prompt": "少掉的四顆，要怎麼算才算得完？",
+          "choices": [
+            "雅各兩顆，兔子一顆半，另外有人半顆",
+            "雅各兩顆，兔子兩顆，沒有別的人了",
+            "雅各一顆，兔子一顆半，另外有人一顆半",
+            "雅各沒有吃，兔子一顆半，另外有人兩顆半"
+          ],
+          "answer": 0,
+          "explanation": "兩個排好的梨核是雅各的。他掀布的時候滾下去兩顆，一顆兔子整顆吃完，另一顆兔子吃了一半，加起來三顆半。天亮以前還在的那半顆，天亮就只剩下梗了，還要再找是誰吃的。"
+        }
+      ],
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "你把兩份證詞拿到梨攤。小龍已經坐在那裡了，坐得很端正，旁邊一桶水，爪子又洗了一次，現在是四次。歐珀靠在攤子上，手上剝著豆子，請你念。你念完一句，她的眉毛就抬高一點，念到最後，她的豆子一顆也沒有剝。",
+      "en": "You take the papers back to the stand. The dragon is sitting there very straight, and it has washed its claws again. You read its words to Opal, and her eyebrows go up a little with every line.",
+      "listen": "claws",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "testify",
+      "speaker": "dragon",
+      "prompt": "小龍請你把牠的證詞再念一遍，讓歐珀聽清楚。哪幾句，跟紀錄放在一起就站不住了？",
+      "claims": [
+        {
+          "text": "「我，小龍，沒有偷吃梨。尤其是掉在地上的那半顆。」",
+          "evidence": "half",
+          "reply": "咦？歐珀還沒有跟別人說過喔？……那我怎麼會知道地上有半顆。我、我可能是夢到的。"
+        },
+        {
+          "text": "「我昨天整個晚上都在睡覺。」",
+          "evidence": "moon",
+          "reply": "我睡覺的時候……眼睛有開一點點。……好啦，開了很多。"
+        },
+        {
+          "text": "「地上的咬痕不是我的，我咬得比較整齊，一口就到梗。」"
+        },
+        {
+          "text": "「而且是酸的，一點也不好吃。」",
+          "evidence": "sour",
+          "reply": "……。它本來就只剩一半了嘛。它躺在地上，我覺得它很可憐，就幫它嘗一下。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "half",
+          "title": "歐珀的紀錄，最後一句",
+          "quote": "地上有半顆梨，這件事我還沒有跟別人說過。"
+        },
+        {
+          "id": "moon",
+          "title": "小龍自己的證詞",
+          "quote": "從月亮在客棧屋頂上，睡到月亮跑到老梨樹那邊。"
+        },
+        {
+          "id": "sour",
+          "title": "歐珀寫的那一顆梨",
+          "quote": "外面看起來一樣黃，沒有咬過的人不會知道。"
+        },
+        {
+          "id": "coin",
+          "title": "歐珀的錢罐子",
+          "quote": "今天早上：攤子上六顆。錢罐子裡一枚銅幣。"
+        }
+      ],
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "（頭低低的）半顆算不算偷吃？我想了一個早上，越想越覺得算。……可是我想到的時候，已經吞下去了。",
+      "en": "(looks down) Is half a pear stealing? I thought about it all morning, and I think it is. But when I thought of that, I'd already swallowed it.",
+      "listen": "swallowed",
+      "next": "c03a"
+    },
+    "c03a": {
+      "type": "narration",
+      "text": "歐珀的嘴巴抿得緊緊的，肩膀一直抖。你以為她在生氣，後來才看出來，她是在忍。她背過身去，把兩個疊好的筐子拆開，又疊回去，拆了兩次，轉回來的時候臉還是紅的。她說，那一顆是她自己摘得太早，再放一天就甜了，是牠運氣不好。",
+      "en": "Opal's shoulders are shaking. You think that she's angry, but she's trying not to laugh. She turns around and stacks the same two baskets twice. \"It was sour,\" she says, \"because it needed one more day.\"",
+      "listen": "shaking",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "你這才想到一件事。歐珀從早上到現在，從來沒有說過「偷」。說偷的只有小龍，說了五次，寫了一次。你問牠，昨天晚上牠在歐珀家門口做什麼，那麼晚了，梨攤又不在回去睡覺的路上。小龍看看自己的腳。",
+      "en": "Then you notice something. Opal has never used the word \"steal\". Only the dragon has. \"What were you doing here so late last night?\" you ask. The dragon looks down at its feet.",
+      "listen": "steal",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我在練習坐著。……坐在門口，要坐很久，不可以睡著。這個我現在還不能講，不過跟梨沒有關係。",
+      "en": "I was practicing how to sit. I sit by the doors for a long time, and I mustn't fall asleep. I can't tell you why yet, but it's not about the pears.",
+      "listen": "practicing",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "牠說完，把嘴巴閉起來，閉得很緊，你從來沒有看過牠這樣。你沒有再問，在本子上這一頁的最底下寫了一行：半夜坐在門口，為什麼？後面留著空白。然後你把心思轉回梨子上，歐珀的帳還沒有寫完，那半顆還沒有人的名字。",
+      "en": "Then it shuts its mouth tightly. You've never seen it do that before. You write one line at the bottom of the page: \"Why does it sit by the doors at night?\" You leave a space after it.",
+      "listen": "tightly",
+      "next": "c06a"
+    },
+    "c06a": {
+      "type": "line",
+      "speaker": "jacob",
+      "expr": "neutral",
+      "text": "（從後面走過來，拿著帽子）歐珀，我好像還有一顆梨沒有拿。我也不知道為什麼，就是覺得妳欠我一顆。",
+      "en": "(comes up with his cap in his hand) Opal, I think I still have one pear to take. I don't know why, but I'm sure you owe me one.",
+      "listen": "owe",
+      "next": "c06b"
+    },
+    "c06b": {
+      "type": "narration",
+      "text": "歐珀沒有問他為什麼，挑了一顆軟的給他。雅各很高興，在攤子旁邊坐下來吃，吃到一半，他抬頭看見窗戶，舉起帽子，跟裡面的人打了一個招呼。歐珀看看你，又挑了一顆軟的，擦乾淨，放在那個窗臺上。",
+      "en": "Opal chooses a soft one for him. He sits down to eat it. Then he looks up at the window, lifts his cap and says hello to the man inside. Opal looks at you. Then she puts another soft pear on that windowsill.",
+      "listen": "lifts",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "choice",
+      "prompt": "歐珀的紀錄還差最後一行。小龍小聲問你：「那半顆，可不可以由你跟她說？」",
+      "options": [
+        {
+          "text": "幫牠寫進帳裡：小龍，半顆，地上的",
+          "next": "c08"
+        },
+        {
+          "text": "把筆放下，陪牠走過去，讓牠自己說",
+          "next": "c10"
+        }
+      ]
+    },
+    "c08": {
+      "type": "narration",
+      "text": "你在紀錄底下一行一行補齊：雅各，兩顆，付過一枚銅幣，還可以再拿一顆。灰兔，一顆半，沒有付。小龍，半顆，地上的。歐珀看完，在「半顆」後面畫了一個圈，說她做了一輩子生意，第一次有人把半顆也報給她，這個帳做得真漂亮。",
+      "en": "You finish the list. Jacob ate two and paid one copper, so he can have one more. The gray rabbit ate one and a half. The dragon ate half of one, from the ground. \"This is a beautiful list,\" says Opal.",
+      "listen": "paid",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "ending",
+      "endingId": "said-it-in-the-book",
+      "title": "帳本上寫著半顆梨",
+      "entry": "少了四顆梨：雅各兩顆，兔子一顆半，小龍半顆。雅各付過錢了，他自己不記得。沒有人說小龍偷吃，牠自己說了五次沒有。帳寫好以後，歐珀在攤子底下放了一個矮矮的籃子，寫著「可以吃的」。牠問兔子識不識字，歐珀說那你念給牠聽。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 20
+        },
+        {
+          "kind": "item",
+          "id": "ridge-pear"
+        }
+      ]
+    },
+    "c10": {
+      "type": "narration",
+      "text": "從你坐的地方，走到歐珀面前，只有六步，小龍走到第三步，又回頭看了你一次。牠說：「我吃了半顆。地上的。」說完牠把眼睛閉起來等。等了半天，沒有聲音，牠張開一隻眼睛，看見歐珀正在剝一顆新的梨，剝成兩半，一半遞過來。她說，半顆不好記帳，這一半也吃掉，剛好湊成一顆，要坐著吃完。",
+      "en": "It's only six steps to Opal, but after three the dragon turns to look at you. \"I ate half a pear,\" it says, and it shuts its eyes. When it opens one, Opal is holding out half of a new pear.",
+      "listen": "opens",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "ending",
+      "endingId": "said-it-itself",
+      "title": "小龍自己說了那半顆",
+      "entry": "地上的那半顆梨，是小龍吃的。雅各吃了兩顆，付過錢，兔子吃了一顆半，加起來剛好四顆。小龍自己走過去跟歐珀說了，走了六步，說了八個字。歐珀請牠吃了另外半顆，剛好湊成一顆。攤子底下現在有一個矮矮的籃子，寫著「可以吃的」。牠還是每次都先去說一聲，歐珀已經被牠吵醒過兩次了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 20
+        },
+        {
+          "kind": "item",
+          "id": "ridge-pear"
+        }
+      ]
+    }
+  }
+}

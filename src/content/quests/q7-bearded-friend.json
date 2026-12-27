@@ -1,0 +1,618 @@
+{
+  "questId": "q7-bearded-friend",
+  "title": "小時候的朋友長鬍子了",
+  "curriculum": [
+    "健 Fa-IV-2",
+    "國 Ac-IV-3"
+  ],
+  "grade": 7,
+  "thread": "daily",
+  "status": "published",
+  "zone": "late-pear",
+  "giver": "奧利",
+  "note": "奧利天天蹲在學堂前面的空地上等吉博，他們說好要把一盤彈珠彈完。滾進圈子裡的那顆彈珠，是一個大鬍子掉的。",
+  "needs": [
+    "done:m7-little-boats"
+  ],
+  "cast": {
+    "ollie": "奧利",
+    "gib": "大鬍子"
+  },
+  "beats": [
+    {
+      "object": "ollie-ring",
+      "at": "a01",
+      "until": "b01",
+      "objective": "學堂放學了，奧利一個人蹲在空地上，不跟別人玩。過去問他在等誰"
+    },
+    {
+      "object": "gib-road",
+      "at": "b01",
+      "until": "c01",
+      "objective": "鋪路的大鬍子掉了一樣東西，滾進奧利的圈子裡。過去看看是什麼"
+    },
+    {
+      "object": "marble-ring",
+      "at": "c01",
+      "until": "d01",
+      "objective": "兩張紙都寫好了，壓在彈珠圈旁邊。放在一起讀一遍"
+    },
+    {
+      "object": "ollie-ring",
+      "at": "d01",
+      "objective": "隔天早上下了霜。到空地去，看看他們兩個有沒有來"
+    }
+  ],
+  "adds": [
+    {
+      "id": "marble-ring",
+      "kind": "clue",
+      "sprite": "detail-floor-marks",
+      "name": "彈珠圈",
+      "at": [
+        18,
+        25
+      ],
+      "talk": [
+        "泥土上有一個圓圈，用繩子量過，畫得很圓。圈子裡什麼也沒有。"
+      ]
+    },
+    {
+      "id": "ollie-ring",
+      "kind": "npc",
+      "sprite": "boy",
+      "name": "奧利",
+      "at": [
+        17,
+        25
+      ],
+      "talk": [
+        "「這個位子有人了。」奧利說，「他只是還沒有到。」"
+      ]
+    },
+    {
+      "id": "gib-road",
+      "kind": "npc",
+      "sprite": "man",
+      "name": "鋪路的大鬍子",
+      "at": [
+        17,
+        24
+      ],
+      "when": "before",
+      "talk": [
+        "一把好大的鬍子，底下是一雙好大的靴子。他把石板敲平，退後兩步，歪著頭看，再敲一下。"
+      ]
+    },
+    {
+      "id": "gib-after",
+      "kind": "npc",
+      "sprite": "man",
+      "name": "吉博",
+      "at": [
+        19,
+        25
+      ],
+      "when": "after",
+      "talk": [
+        "「村子裡這一段，今天鋪到井邊了。」吉博說，「做完這一塊，他就放學了。我有看太陽。」",
+        "他的鬍子上黏著一點泥巴，剛好是下巴碰到地的那個地方。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "marble-ring",
+      "ending": "fourth-marble",
+      "talk": [
+        "彈珠圈的線又描深了一次。圈子旁邊有一雙好大的靴印，深深的，下過霜也沒有平。",
+        "靴印裡放著一顆彈珠，藍色的那一面朝上。他們每天彈的是別的，這一顆彈完就放回這裡。"
+      ]
+    },
+    {
+      "object": "marble-ring",
+      "ending": "too-bright-today",
+      "talk": [
+        "彈珠圈的線又描深了一次。圈子裡只有兩顆彈珠，藍色的那一顆停在線邊，再滾一根手指頭就出去了。",
+        "走過去的人都會繞開，連艾佛老先生的狗也繞開。誰也不去動它。"
+      ]
+    },
+    {
+      "object": "ollie-ring",
+      "ending": "fourth-marble",
+      "talk": [
+        "「他贏我一盤，我贏他兩盤。」奧利說，「他的手太大了，那不能怪我，那是他自己長的。」"
+      ]
+    },
+    {
+      "object": "ollie-ring",
+      "ending": "too-bright-today",
+      "talk": [
+        "「還是同一盤喔。」奧利說，「昨天風太大，前天太餓，今天……今天我再看看。」"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "用彈珠當塞子",
+    "kind": "life",
+    "text": "彈珠不只可以拿來彈，還可以拿來關門。彈珠汽水的瓶口沒有塞子，擋在那裡的就是一顆玻璃珠。汽水裡的氣一直想往外跑，把珠子從裡面往上頂，緊緊頂住瓶口一圈橡皮，氣就把自己關住了。要喝的時候，把珠子往下一壓，噗的一聲，它掉進瓶子中間，叮叮噹噹地響。瓶子的脖子特別捏成凹凹的，倒汽水時珠子卡在裡面，才不會又滾回去堵住出口。這種瓶子是英國人柯德在一八七二年想出來的。以前的小孩為了那顆珠子，常常把瓶子敲破。不要學他們，玻璃碎片會割手。",
+    "sketch": [
+      "玻璃珠",
+      "瓶口橡皮",
+      "往上擠的氣泡",
+      "凹下去的脖子"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Codd-neck_bottle"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "十一月四日，學堂放學了。別的孩子都跑去客棧看廚房煮點心，只有奧利一個人蹲在空地上。他拿一根繩子量來量去，在泥土上描一個圓。圓圈裡什麼也沒有。羅比抱著彈珠過來，問他要不要玩，他搖搖頭，說這個位子有人了。",
+      "en": "School is over for the day. Ollie kneels alone and draws a careful circle in the dirt. Robby wants to play marbles, but Ollie says that this place is taken.",
+      "listen": "circle",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "ollie",
+      "text": "我在等吉博。我們昨天那一盤還沒有彈完，說好今天要彈的。他大概會遲到。",
+      "en": "I'm waiting for Gib. We didn't finish our game yesterday, so we promised to finish it today. He'll probably be late.",
+      "listen": "promised",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "昨天？你從門裡面出來，都已經一個禮拜了。",
+      "en": "Yesterday? But you came out of that door a whole week ago.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "ollie",
+      "text": "我知道啊，老師有跟我說，外面過了十五年。十五年很久，所以他才會遲到這麼多天。",
+      "en": "I know. The teacher told me that fifteen years have passed out here. That's a long time, so of course he's a few days late.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "他說得好像很有道理，你一時想不出是哪裡怪怪的。他每天放學就來，先把圈子描一遍，再等到天黑。你翻了翻本子。那天晚上給叫出去的有三十九個人，後來走散在好多地方，有好幾個到現在還沒有名字。本子上找不到吉博。你問他，吉博長什麼樣子。",
+      "en": "It almost makes sense. You look in your notebook. Thirty-nine people were called out that night, and some of them still have no names. You can't find Gib. You ask what he looks like.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "ollie",
+      "text": "比我矮，到我眉毛這裡。他跑得比我慢，又怕黑，天黑以後都是我陪他走回家的。",
+      "en": "He's shorter than me. He comes up to here, by my eyebrows. He runs slower too, and he's afraid of the dark, so I always walk him home.",
+      "listen": "shorter",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "他一面說，一面拿手在自己的眉毛那裡比了一下，比得很準，好像那個人就站在旁邊。比完了，手沒有馬上放下來。然後他想起一件事，臉一下子板起來。",
+      "en": "He holds his hand beside his eyebrows, as if someone were standing right there. Then he remembers something, and his face changes.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "ollie",
+      "expr": "determined",
+      "text": "而且他犯規！圈子裡還剩一顆，早上我出來，就不見了。沒有彈完誰都不可以動，這條規則還是他自己訂的！",
+      "en": "And he broke the rules! There was one marble left, and in the morning it was gone. Nobody may touch it until the game is over. He made that rule himself!",
+      "listen": "rules",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "他用鞋尖輕輕踢了一下圈子的邊，踢出一個缺口。踢完他又後悔了，蹲下去，把缺口那一段重新描好。小龍想幫忙，用尾巴尖也描了一段，描得歪歪的，奧利看了一眼，說謝謝，等牠轉過頭去，再偷偷改回來。",
+      "en": "He kicks a small hole in the line. Then he feels sorry and draws it again. The dragon helps with its tail, and Ollie quietly fixes that part as well.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "叮的一聲，有個東西從石板路那邊滾下來，在草裡跳了兩下，滾過奧利剛描好的線，繞了半圈，停在圈子正中間。那是一顆泥巴燒的彈珠，圓得不太均勻，上面有一道藍色，彎彎的，像閃電。",
+      "en": "Something small rolls down from the road, jumps twice in the grass and stops in the middle of the circle. It's a clay marble with a blue line like lightning.",
+      "listen": "marble",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "有人跟在後面追過來。這幾天關口派了幾個工人，先來補村子裡的這一小段路，他是其中一個。你看過他好多次，每次先看到鬍子，再來是靴子，那雙靴子大得可以給小龍當枕頭。工人都叫他大鬍子。希爾薇走在他旁邊，手裡還拿著他忘記拿的錘子。",
+      "en": "A man comes running after it. He's one of the workers who are mending the road inside the village. First you notice his beard, and then his huge boots. Sylvie walks beside him with his hammer.",
+      "listen": "beard",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "gib",
+      "text": "對不起，那是我的。我把它放在石板上，看路平不平。它跑這麼遠，這一段一定還是斜的。",
+      "en": "Sorry, that's mine. I put it on the stones to see if the road is flat. It rolled a long way, so this part isn't flat yet.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "ollie",
+      "expr": "determined",
+      "text": "才不是你的！那是吉博的……不對，還沒有人贏到，那是我們兩個的！你從哪裡偷來的？",
+      "en": "It isn't yours! It's Gib's... no, nobody has won it yet. It belongs to both of us! Where did you steal it?",
+      "listen": "belongs",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "奧利整個人撲上去，用兩隻手把彈珠蓋住。大鬍子沒有跟他搶。他本來跑得很快，跑到圈子旁邊忽然站住了，兩隻大靴子並得整整齊齊，鞋尖剛好對著那條線，一步也沒有踩進來。",
+      "en": "Ollie covers the marble with both hands. The man doesn't try to take it. He has stopped right at the line, and he doesn't put even one boot inside.",
+      "next": "b05a"
+    },
+    "b05a": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "他的口袋聞起來有石頭粉，有泥巴，還有一點點梨子。梨子的味道好舊，比他的鬍子還要舊。",
+      "en": "His pocket smells of stone dust and clay, and a little bit of pears. The pear smell is very old, much older than his beard.",
+      "listen": "older",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "gib",
+      "expr": "surprised",
+      "text": "……你剛才說，那是誰的？",
+      "en": "What did you just say? Whose is it?",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "ollie",
+      "text": "吉博！他就到我眉毛這裡，他姑姑是賣針線的！",
+      "en": "Gib's! He comes up to my eyebrows, and his aunt sells needles and thread!",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "大鬍子的嘴巴動了一下，沒有聲音。他蹲下來，又動了一下，還是沒有聲音。「你再說一次。」他說，「說慢一點。」奧利就一個字一個字說給他聽，說得很兇：「吉。博。」",
+      "en": "The man's mouth moves, but no sound comes out. He bends down. \"Say it again,\" he says, \"slowly.\" So Ollie says the name once more, and he says it angrily.",
+      "listen": "slowly",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "他把那兩個字放在嘴裡，沒有出聲，只有鬍子在動。他說他身上帶著好多張工作的單子，寫名字的地方都是別人替他填的，有的填大鬍子，有的填補路的，有一張只填了一個「喂」。他說他自己本來也有一個，前幾年還會到處問，後來就不問了。",
+      "en": "He tries the name without a sound. \"On all my work papers,\" he says, \"other people wrote something for me: Big Beard, or Road Man, or just Hey. I once had a name of my own, but I stopped asking about it.\"",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "（小聲）可是奧利說吉博比他矮。他現在蹲著，都還比奧利高。",
+      "en": "(quietly) But Ollie said that Gib was shorter. This man is kneeling, and he's still taller than Ollie.",
+      "listen": "taller",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "奧利站起來了，把彈珠藏在背後。他從靴子看到膝蓋，再從膝蓋看到鬍子，退了一步，又從頭看一遍。你心裡鬆了一口氣，人找到了，等一下他們就會一起蹲下去彈彈珠了。奧利卻又退了一步。",
+      "en": "Ollie hides the marble behind his back. He looks at the boots, the knees and the beard, and he takes one step back. You think that everything is fine now. Then he takes another step back.",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "ollie",
+      "expr": "determined",
+      "text": "你騙人。你去問他，我叫什麼名字，他一定說不出來！",
+      "en": "You're lying. Ask him what my name is. I'm sure he can't tell you!",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "narration",
+      "text": "大鬍子看著他，看了很久。風把石頭粉從他的袖子上吹下來。「我不知道你叫什麼。」他說，「我應該要知道的。」奧利聽了，嘴巴閉得緊緊的，一句話也沒有回。",
+      "en": "The man looks at him for a long time. \"I don't know your name,\" he says. \"I should know it.\" Ollie presses his lips together and says nothing.",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "narration",
+      "text": "村子裡碰到這種事，有一個老辦法：兩個人分開坐，誰也不准看誰，各寫各的，寫完了再放在一起。你從本子上撕下兩張紙。奧利坐在學堂的臺階上寫，背對著空地。大鬍子趴在石板上寫，炭筆在他手裡細得像一根草。",
+      "en": "The village has a way to deal with this. Two people sit apart and write down what they remember. You give each of them a sheet of paper. Ollie turns his back, and the big man lies down on the road to write.",
+      "listen": "remember",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "太陽快下山的時候，兩張紙都寫好了。奧利把他那張摺了四摺，交給你就走開了。大鬍子那張沒有摺，上面有兩個大大的手印。他站在遠遠的地方，假裝在看他的石板。你蹲在圈子旁邊，把它們並排放好。",
+      "en": "Before sunset both papers are ready. Ollie's is folded four times. The other has two big black handprints on it. You kneel beside the circle and put them next to each other.",
+      "listen": "folded",
+      "next": "p1"
+    },
+    "p1": {
+      "type": "passage",
+      "title": "兩張分開寫的紙",
+      "text": "【奧利寫的】\n昨天放學以後，我跟吉博彈彈珠。\n圈子裡放七顆，一人彈一次，輪流，彈到線外面就是自己的。彈珠是路克叔叔燒碗的時候，塞在碗中間一起燒的，所以每一顆都不太圓。\n我贏了三顆，他也贏了三顆。最後一顆有藍色閃電，在圈子的正中間。\n輪到吉博。他趴下去瞄準，瞄好久。他每次瞄準，舌頭都會伸出來，他自己不知道。\n然後天黑了，看不到。我說明天再彈，他說好。沒有彈完，圈子裡的東西誰都不可以動，這是他訂的。\n晚上我聽見外面有人在叫名字，好多人在跑。我從學堂的窗戶看到吉博。他跑過去，又跑回來，蹲在空地上，再跑走。我喊他，喊得很大聲。他沒有回頭。\n早上我出來，彈珠就不見了。\n我寫的都是真的。我沒有在生氣。\n\n【大鬍子寫的】\n我的字很醜，請不要笑。\n我身上有一顆彈珠，有一道藍的。它不是我的。是誰的，我說不出來。我做過六個地方的工，換過五件外套，每次都先把它拿出來，放進新的口袋，外套再穿上去。人家問，我就說是拿來看路面平不平的。後來真的拿來看，還滿準的。\n我記得的事情不多。\n有一個很黑的晚上，姑姑拉著我，叫我快跑。我跑了一段，把她的手甩開，跑回去。地上有一顆彈珠。那麼多人在跑，一定會把它踩掉。我撿起來，想明天再放回去。\n我聽見後面有人在喊。我認得那個聲音。他跑得比我快，每次都是他在前面等我。我想他馬上就追上來了，所以沒有回頭看。\n走到有燈的地方，大人叫大家數一數。我說少一個。大人問我，少了誰。\n我說，少一個。\n最先沒有的是名字，再來是臉。別的都沒有了，剩下一句還在。我做事做到一半，常常會想起來：\n輪到我了。",
+      "questions": [
+        {
+          "id": "q7-bearded-friend-p1-1",
+          "level": "retrieve",
+          "prompt": "兩個人分開坐，沒有看對方的紙。哪一件事，兩張紙說得一樣？",
+          "choices": [
+            "彈珠是跟碗一起燒的，不太圓",
+            "窗戶裡有人看見吉博跑回空地",
+            "剩下最後一顆，輪到吉博來彈",
+            "規則是吉博自己訂的，不可以動"
+          ],
+          "answer": 2,
+          "explanation": "奧利寫「輪到吉博」，大鬍子寫「輪到我了」，說的是同一件事。另外三件，都只有奧利那一張才有。"
+        },
+        {
+          "id": "q7-bearded-friend-p1-2",
+          "level": "infer",
+          "prompt": "奧利說吉博「犯規」，拿走了彈珠。照大鬍子那張紙，他當時為什麼要拿？",
+          "choices": [
+            "怕逃跑的人踩掉它，想隔天放回去",
+            "想留一個紀念，免得忘了奧利的臉",
+            "想拿它來看看路面鋪得平不平",
+            "想算成自己贏的，這樣就有四顆"
+          ],
+          "answer": 0,
+          "explanation": "紙上寫：「那麼多人在跑，一定會把它踩掉。我撿起來，想明天再放回去。」拿來看路面平不平，是後來別人問起，他才想到的說法。"
+        },
+        {
+          "id": "q7-bearded-friend-p1-3",
+          "level": "interpret",
+          "prompt": "大人問「少了誰」，他又說了一次「少一個」。最可能是為什麼？",
+          "choices": [
+            "他沒有聽清楚，大人問的是哪件事",
+            "他怕奧利會挨罵，所以故意不肯說",
+            "他數錯了人數，想要從頭再數一次",
+            "那個人的名字，他已經說不出來了"
+          ],
+          "answer": 3,
+          "explanation": "下面接著寫：「最先沒有的是名字，再來是臉。」他知道少了一個人，卻答不出是誰，只好把同一句話再說一遍。"
+        },
+        {
+          "id": "q7-bearded-friend-p1-4",
+          "level": "evaluate",
+          "prompt": "奧利寫：「他沒有回頭。」把兩張紙合起來看，當時的情形是哪一種？",
+          "choices": [
+            "吉博跑得太快，沒有聽見後面的聲音",
+            "吉博聽見了，以為他很快就會追上來",
+            "吉博想要回頭，可是姑姑拉著他不放",
+            "吉博怕他還在生氣，所以不敢回頭看"
+          ],
+          "answer": 1,
+          "explanation": "大鬍子寫：「我聽見後面有人在喊。我認得那個聲音……我想他馬上就追上來了，所以沒有回頭看。」姑姑的手，他早就甩開了。"
+        }
+      ],
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "你把兩張紙念給他們聽。念到「舌頭會伸出來」，大鬍子馬上把嘴巴閉緊。念到「換過五件外套」，奧利的頭抬起來了。你把最後那一句念完，奧利從背後伸出手，把彈珠放回圈子中間，放得很輕。「我叫奧利。」他說。",
+      "en": "You read both papers aloud. When you finish the last line, Ollie puts the marble back in the middle of the circle. \"I'm Ollie,\" he says.",
+      "listen": "aloud",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "大鬍子點點頭，把這個名字也小聲念了一遍。你等著他們兩個笑，或是哭，或是抱在一起。都沒有。他們隔著圈子站著，一個看著另一個的釦子，一個看著另一個的頭頂。你想起自己的本子，就照他們說的，一句一句記下來。",
+      "en": "The man says the name softly. You wait for them to laugh or cry, but they just stand there with the circle between them. You open your notebook and write down every word.",
+      "next": "p2"
+    },
+    "p2": {
+      "type": "passage",
+      "title": "本子上記的那一頁",
+      "text": "（照他們說的次序寫。括號裡，是我看見的。）\n\n奧利說，你變了。\n（他先看鬍子，再看靴子。）\n吉博說，你也變了。\n奧利說，我沒有。我跟昨天一樣高。\n（吉博蹲下來，還是太高。他就坐到地上。）\n奧利問，你現在還怕黑嗎？\n吉博說，不怕了。鋪路常常要鋪到晚上。\n奧利說，喔。\n（過了一下。）\n奧利說，那你回家，不用人家陪了。\n吉博說，不用了。\n奧利問，你的鬍子可以剪掉嗎？\n吉博說，可以啊。\n奧利問，剪掉以後，你會變回來嗎？\n（吉博摸摸鬍子。他沒有說會，也沒有說不會。）\n（奧利在踢一顆小石子，踢出去，追上去，再踢回來，一共四次。）\n吉博說，我每到一個地方，看見跟我差不多大的人，都會多看兩眼。去年有一個，長得很高，走路很快，我跟在他後面，跟了半條街。\n奧利問，你跟他做什麼？\n吉博說，我以為你會長得很高。\n奧利說，我會啊。我只是還沒有長。\n吉博說，你講話跟從前一樣兇。\n奧利說，你又不記得從前。\n吉博說，這個我剛剛想起來了。\n（吉博把臉轉到另外一邊，看他鋪的那條路，看了很久。那條路上沒有人。）\n奧利說，我要進去吃晚餐了。你明天還在嗎？\n吉博說，村裡這一段，還要鋪六天。\n奧利說，我是問你明天。\n吉博說，在。\n奧利說，上次你也說好。\n（他走進學堂。他沒有關門。）",
+      "questions": [
+        {
+          "id": "q7-bearded-friend-p2-1",
+          "level": "infer",
+          "prompt": "奧利說了「你變了」，接下來問的都是怕不怕黑、要不要人陪。他沒有說出來的那一半，最可能是哪一句？",
+          "choices": [
+            "你的鬍子太長，我覺得很難看",
+            "你自己先長大，就不需要我了",
+            "你忘了規則，不能再跟我玩了",
+            "你的工作太累，應該要休息了"
+          ],
+          "answer": 1,
+          "explanation": "他聽到「不怕了」，只說了一聲「喔」，接著說：「那你回家，不用人家陪了。」從前天一黑，都是他陪吉博走回家的，現在這件事沒有了。"
+        },
+        {
+          "id": "q7-bearded-friend-p2-2",
+          "level": "interpret",
+          "prompt": "奧利明明一點也沒有變，吉博卻說「你也變了」。哪一句話，最能說明他為什麼這樣說？",
+          "choices": [
+            "「鋪路常常要鋪到晚上。」",
+            "「村裡這一段，還要鋪六天。」",
+            "「不用了。」",
+            "「我以為你會長得很高。」"
+          ],
+          "answer": 3,
+          "explanation": "這些年，吉博一直照著自己的年紀在找他，心裡的奧利每年都跟著長高。站在眼前的，卻是十五年前的那一個。"
+        },
+        {
+          "id": "q7-bearded-friend-p2-3",
+          "level": "retrieve",
+          "prompt": "奧利說：「上次你也說好。」他說的「上次」，寫在哪裡？",
+          "choices": [
+            "他自己那張紙上，天黑說明天再彈",
+            "大鬍子那張紙上，姑姑叫他快點跑",
+            "這一頁的前面，他們說好不怕黑了",
+            "大鬍子那張紙上，大人叫大家數人"
+          ],
+          "answer": 0,
+          "explanation": "奧利那張紙寫著：「我說明天再彈，他說好。」隔天早上，他走出門，吉博和彈珠都不見了。"
+        },
+        {
+          "id": "q7-bearded-friend-p2-4",
+          "level": "evaluate",
+          "prompt": "記的人說，括號裡都是「我看見的」。下面哪一句，也可以照這個規矩放進括號裡？",
+          "choices": [
+            "（他很捨不得，只是不好意思說。）",
+            "（他覺得對不起奧利，想要賠他。）",
+            "（他站起來，膝蓋上沾著兩塊泥。）",
+            "（他知道奧利一定會原諒他。）"
+          ],
+          "answer": 2,
+          "explanation": "膝蓋上有沒有泥，站在旁邊的人看得到。捨不得、覺得對不起、知道會被原諒，都是記的人替他們猜的。"
+        }
+      ],
+      "next": "c03a"
+    },
+    "c03a": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "（看著本子）他們兩個到底有沒有和好？你這裡都沒有寫。後面還有這麼多空白，是不是還沒有講完？",
+      "en": "(looks at your notebook) So are they friends again? You didn't write that down. There's a lot of space left here. Maybe they haven't finished yet.",
+      "listen": "space",
+      "next": "c03b"
+    },
+    "c03b": {
+      "type": "narration",
+      "text": "你說你也不知道。吉博把鋪好的石板敲起來一塊，又放回去，敲了兩下，走了。他走的時候沒有把彈珠帶走。那顆彈珠他帶在身上十五年，換過五件外套，現在它躺在泥土上，他走了二十幾步，手還放在空空的口袋裡。",
+      "en": "You don't know either. Gib picks up a stone, puts it down again and walks away. He leaves the marble in the circle. He has carried it for fifteen years, and his hand is still in his empty pocket.",
+      "listen": "empty",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "choice",
+      "prompt": "天快黑了，兩個人各走各的，彈珠留在圈子中間。你手上有三張紙：奧利的、吉博的，還有你自己記的這一頁。",
+      "options": [
+        {
+          "text": "把三張紙壓在圈子旁邊，讓他們自己來讀",
+          "next": "c05",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "pear-marble-read"
+            }
+          ]
+        },
+        {
+          "text": "把紙收好，先把圈子重新畫深一點",
+          "next": "c08"
+        }
+      ]
+    },
+    "c05": {
+      "type": "narration",
+      "text": "你撿了幾顆石頭，把三張紙的角壓住。先來的是吉博，他說他忘了拿錘子，錘子就插在他的皮帶上。他蹲在那裡，讀奧利的紙，再讀你記的那一頁，讀到「四次」那裡，伸手去摸那顆小石子躺著的地方。",
+      "en": "You leave the papers under some stones. Gib comes back first. He says he forgot his hammer, but it's in his belt. He reads everything slowly, down to the part about the little stone.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "吉博走了以後，學堂的門開了一條縫。奧利說他出來倒洗碗水，碗裡沒有水。他讀大鬍子那張，讀得很慢，有些字要念出聲音才認得。讀到「五件外套」，他伸出一隻手，一根一根彎手指，彎完了，把那隻手放進口袋裡。",
+      "en": "Later Ollie comes out with an empty bowl. He reads the big man's paper. At the part about five coats, he counts on his fingers, and then he puts that hand in his pocket.",
+      "listen": "counts",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "ollie",
+      "text": "他把「彈珠」的彈寫錯了，少一個口。你不要跟他說喔，我自己跟他說。",
+      "en": "He made a mistake in the word 'marble'. Don't tell him. I'll tell him myself.",
+      "next": "d01"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "你把紙夾進本子，什麼也沒有說，拿起繩子把圈子再描一次，描得比奧利深。吉博走回來拿錘子，錘子就插在他的皮帶上。他沒有馬上走，低著頭看那個圓。「這個圈子這麼小啊。」他說，「我記得很大，彈半天都彈不出去。」",
+      "en": "You put the papers away and draw the circle again. Gib comes back for the hammer that's already in his belt. \"It's so small,\" he says. \"I remember a big one.\"",
+      "listen": "already",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "他把右腳伸出來，放在圈子旁邊比了比，圈子只比他的靴子寬一點。他把腳收回去，收得很小心，怕碰到線。學堂二樓的窗戶後面有個矮矮的影子，看見你抬頭，影子一下子蹲了下去，只剩窗簾在動。",
+      "en": "He holds one boot beside the circle. It's almost as wide as the ring. Behind an upstairs window of the school, a small shadow is watching. When you look up, it disappears.",
+      "listen": "watching",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "gentle",
+      "text": "我看到了。我也假裝沒看到。……我們要不要告訴他們，兩個人都在看？",
+      "en": "I saw him, but I pretended I didn't. Should we tell them that they're both watching?",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "tale",
+      "title": "輪到吉博",
+      "text": "十一月五日早上下了霜，空地一片白。只有圈子旁邊有兩塊地方不白，是一雙靴印，好大的靴印，底下的草還是綠的。你蹲下去摸了摸，旁邊的草都結了一層冰，只有那兩塊沒有。霜還沒有下，就有人站在那裡了。\n\n吉博在井邊洗手。他說他剛到。\n\n學堂的門砰的一聲打開。奧利跑出來，釦子扣錯一顆，跑到一半看見你們，趕快改用走的，走得很慢，好像他只是剛好要經過這裡。\n\n他走到圈子旁邊，站住。\n\n「你來了。」他說。\n\n「嗯。」吉博說，「我遲到了。」\n\n奧利抬頭看看太陽，再看看他的鬍子。\n\n「有一點。」他說。\n\n他把手伸進口袋，掏出四顆彈珠，自己留一顆，其他三顆放在吉博的手掌上。「你贏的。我幫你收在枕頭底下。」三顆彈珠放在那隻手裡，小得像三粒豆子。吉博把手指頭慢慢合起來，又打開，數了一次。\n\n圈子中間還有一顆，藍色的那一面朝上。沒有人問要從哪裡開始。奧利把嘴巴張開，吉博也把嘴巴張開，兩個人一起說出來：\n\n「輪到我。」\n\n「輪到你。」\n\n吉博要趴下去，花了一點時間。他先把腰上的錘子拿下來，再把膝蓋放下去，然後是肚子，最後是鬍子。鬍子鋪了一地，他只好用左手把它按住。他太長了，兩隻靴子一直伸到路上，艾佛老先生的狗走過來，聞了聞鞋底，繞過去了。\n\n他選了一顆彈珠，彎起大拇指，開始瞄準。\n\n瞄了好久。\n\n奧利本來在看圈子裡的那顆珠子。後來他就不看珠子了。\n\n吉博的舌頭伸出來了。從鬍子中間，尖尖的一小截，歪向左邊。他自己不知道。\n\n奧利的鼻子吸了一下，吸得很大聲。他用袖子擦了一把，然後繞過圈子，在吉博旁邊趴下來，肚子貼著地，臉也貼著地。這樣子，他們兩個一樣高。\n\n「你不要催我。」吉博說，眼睛還是盯著珠子。\n\n「我又沒有催你。」\n\n「你昨天就一直催。」",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "branch",
+      "if": {
+        "flag": "pear-marble-read"
+      },
+      "then": "d03",
+      "else": "d06"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "啪的一聲，藍色閃電飛出去了。它飛過圈子的線，撞到一塊小石頭，彈回來，從奧利的鼻子前面滾過去，剛好滾進那個大靴印裡，停住。吉博自己也嚇了一跳。小龍跑過去看，說進洞了，然後又說，這個遊戲本來有洞嗎？",
+      "en": "The blue marble flies over the line, hits a stone and comes back. It rolls past Ollie's nose and stops inside a big bootprint. The dragon runs to look at it.",
+      "listen": "stops",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "ollie",
+      "expr": "smile",
+      "text": "四比三。你贏了。……那再來一盤。你把「彈」寫錯了，我順便教你。",
+      "en": "Four to three. You win. Let's play again. And you wrote one word wrong, so I'll teach you that too.",
+      "listen": "teach",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "ending",
+      "endingId": "fourth-marble",
+      "title": "第四顆彈珠掉進靴印裡",
+      "entry": "吉博今天贏了。奧利說那一盤一共彈了十五年又一天，他不服氣，要再來一盤。兩個人趴在地上，一個教另一個寫「彈」字，寫完一個就彈一次。工頭來找吉博，看見他的靴子伸在路中間，等了一下，沒有叫他，自己先去搬石頭了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 20
+        },
+        {
+          "kind": "item",
+          "id": "half-half-bowl"
+        }
+      ]
+    },
+    "d06": {
+      "type": "narration",
+      "text": "他的大拇指比那時候大了一倍，珠子從指甲旁邊滑出去，軟軟地滾了一段，碰到藍色閃電，閃電動了動，沒有出線。「換你了。」吉博說。奧利趴在那裡看著那顆珠子。只差一根手指頭，誰來彈都會贏。",
+      "en": "Gib's thumb is too big now. His marble rolls slowly and only touches the blue one. \"Your turn,\" he says. The blue marble is so close to the line that anybody could win.",
+      "listen": "touches",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "ollie",
+      "text": "（看看太陽，又看看那段還沒有鋪完的路）今天太亮了，看不清楚。明天再彈。",
+      "en": "(looks at the sun, then at the unfinished road) It's too bright today. I can't see well. Let's finish it tomorrow.",
+      "listen": "bright",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "ending",
+      "endingId": "too-bright-today",
+      "title": "今天太亮了，明天再彈",
+      "entry": "吉博沒有彈進，輪到奧利。只差一根手指頭就贏了，奧利卻說太亮，要等明天。他訂了一條新規則：沒有彈完，誰都不可以走。吉博點點頭，把鋪了一半的石板又敲起來一塊，說這一塊不太平，要重鋪。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 20
+        },
+        {
+          "kind": "item",
+          "id": "half-half-bowl"
+        }
+      ]
+    }
+  }
+}

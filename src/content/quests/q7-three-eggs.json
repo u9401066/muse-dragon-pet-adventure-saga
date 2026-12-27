@@ -1,0 +1,600 @@
+{
+  "questId": "q7-three-eggs",
+  "title": "三顆蛋欠了十五年",
+  "curriculum": [
+    "數 N-7-6",
+    "數 N-7-8"
+  ],
+  "grade": 7,
+  "thread": "daily",
+  "status": "published",
+  "zone": "late-pear",
+  "giver": "席格",
+  "note": "紅鬍子的席格推著一車母雞進村子，臉色很難看。他說他來還蛋，還不完的那一種。",
+  "needs": [
+    "done:m7-little-boats"
+  ],
+  "cast": {
+    "sig": "席格",
+    "opal": "歐珀",
+    "gray": "葛萊",
+    "sunny": "蘇晴老師",
+    "dragon": "小龍"
+  },
+  "beats": [
+    {
+      "object": "sig-hens",
+      "at": "a01",
+      "until": "b01",
+      "objective": "十一月八日，有人在村口叫母雞小聲一點。去石板路西邊看看"
+    },
+    {
+      "object": "tea-table",
+      "at": "b01",
+      "until": "c01",
+      "objective": "席格躲在茶桌旁邊算帳，越算越小聲。去幫他算清楚"
+    },
+    {
+      "object": "opal-eggs",
+      "at": "c01",
+      "objective": "躲也躲不掉，歐珀已經看見母雞了。陪席格去她家門口"
+    }
+  ],
+  "adds": [
+    {
+      "id": "sig-hens",
+      "kind": "clue",
+      "sprite": "cart",
+      "name": "一車母雞",
+      "at": [
+        4,
+        15
+      ],
+      "when": "before",
+      "talk": [
+        "籠子裡有十二隻母雞，全部看著你。車板上釘著一張很長的紙，最底下的數字被擦了好幾次。"
+      ]
+    },
+    {
+      "id": "sig-pear",
+      "kind": "npc",
+      "sprite": "smith",
+      "name": "席格",
+      "at": [
+        10,
+        16
+      ],
+      "when": "after",
+      "talk": [
+        "「我現在晚上睡得著了。」席格說，「我以前數羊，數到後面都會變成蛋。」"
+      ]
+    },
+    {
+      "id": "opal-eggs",
+      "kind": "npc",
+      "sprite": "elder",
+      "name": "歐珀",
+      "at": [
+        8,
+        14
+      ],
+      "when": "before",
+      "talk": [
+        "「我聽到雞在叫。」歐珀說，「我們村子現在哪裡有雞？」"
+      ]
+    },
+    {
+      "id": "three-hens",
+      "kind": "npc",
+      "sprite": "boy",
+      "name": "餵雞的小貴",
+      "at": [
+        7,
+        17
+      ],
+      "when": "after",
+      "talk": [
+        "「中間那隻不要摸，會啄。」小貴抓著一把碎麥子，「摸過雞要去洗手，席格叔叔說的，他自己都忘記。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "pear-stand",
+      "talk": [
+        "梨攤旁邊住進三隻母雞，紅的叫席格，黑的叫加倍，花的叫隔年。歐珀說牠們生蛋不看日子，看心情。"
+      ]
+    },
+    {
+      "object": "sig-pear",
+      "ending": "eggs-three",
+      "talk": [
+        "席格把一張新的借條摺好，放在帽子裡：「借蛋三顆。想到再還。」他說，「沒有寫加倍。我檢查過了，檢查了五遍。」"
+      ]
+    },
+    {
+      "object": "sig-pear",
+      "ending": "eggs-six",
+      "talk": [
+        "「六顆，還了，她還找我三顆。」席格把帽子拿下來給你看，裡面有一根雞毛。「我活到五十四歲，沒有這麼輕鬆過。」"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "母雞的冬天",
+    "kind": "wild",
+    "text": "母雞下不下蛋，跟白天的長短有關係。母雞的身體會感覺光，白天長，身體就開始準備蛋；秋天以後白天越來越短，很多母雞會換羽毛，舊的掉光，長出新的，力氣都用在羽毛上，蛋就變少，甚至停好幾個星期。所以從前農家的蛋，春天最多，冬天最貴。現在的養雞場會在清晨和傍晚多點幾個小時的燈，讓雞覺得白天還很長。家裡如果有機會摸到雞，摸完要用肥皂洗手，雞看起來很健康，身上還是可能帶著會讓人拉肚子的細菌。",
+    "sketch": [
+      "白天變短",
+      "換羽毛",
+      "春天蛋最多"
+    ],
+    "sources": [
+      "https://extension.arizona.edu/publication/lighting-schedules-arizona-backyard-laying-flocks",
+      "https://www.canr.msu.edu/news/decreasing-daylight-and-its-effect-on-laying-hens"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "十一月八日中午，石板路西邊傳來一陣奇怪的聲音，咕咕咕，咕咕咕，中間夾著一個男人的聲音，壓得很低：「噓，小聲一點，拜託，她耳朵很好。」你跟小龍走過去，看見一輛獨輪車，上面疊著三層籠子，十二隻母雞從縫裡伸出頭來，一起看著你們。",
+      "en": "At noon on November eighth, you hear strange sounds from the west end of the road. Cluck, cluck, cluck. Then a man whispers, \"Shh! Quiet, please! She has very good ears.\" You find a cart with three rows of cages. Twelve hens put out their heads and look at you.",
+      "listen": "Quiet",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "推車的是席格，紅鬍子的車輪匠。他十月三十日才來過，跟另外三個人一起來跟羅德道謝，喝了兩碗湯，講話很大聲。可是那天下午，歐珀在石板路那一頭喊了他一聲，他的臉一下子就跟鬍子一樣紅，隔天天還沒有亮，人就不見了，連早餐都沒有吃。",
+      "en": "It is Sig, the man with the red beard who makes wheels. He was here on October thirtieth, talking and laughing. But then Opal called his name from the other end of the road. His face turned as red as his beard, and by the next morning, he was gone.",
+      "listen": "beard",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "sig",
+      "text": "你們沒有看見我。你們也沒有看見雞。歐珀在不在？她有沒有在算什麼東西？",
+      "en": "You haven't seen me. You haven't seen any hens, either. Is Opal here? Is she counting anything?",
+      "listen": "hens",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "哇，十二隻！我可以幫你顧。我很會顧。我會一隻一隻顧。",
+      "en": "Wow, twelve of them! I can look after them for you. I'm very good at it. I'll do it one at a time.",
+      "listen": "time",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "席格把籠子往自己身後移。他說這些雞不是要吃的，是拿來還債的。說到「債」這個字，他看看左邊，看看右邊，蹲到車輪後面，叫你們也蹲下來。母雞也跟著把頭低下來。他從帽子裡拿出一根鉛筆頭，指著車板上釘的那張紙，紙很長，折了四折才不會拖到地上。",
+      "en": "Sig moves the cages behind him. These hens are not for eating, he says. They are for paying a debt. He looks left and right, sits down behind the wheel, and tells you to sit down, too. There is a long sheet of paper nailed to the cart.",
+      "listen": "debt",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "sig",
+      "text": "我跟歐珀借過三顆蛋。十五年前。……你不要笑，你先看完再笑。",
+      "en": "I once borrowed three eggs from Opal. It was fifteen years ago. Don't laugh. Read it first, and then laugh.",
+      "listen": "borrowed",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "釘在車上的帳",
+      "text": "（席格的字。前面寫得很漂亮，越到後面，筆壓得越重。）\n\n　四一五年　一月五日，跟歐珀借蛋三顆，要給自己做生日蛋糕。她問什麼時候還，我說，隔年沒有還，就加倍。男子漢說話算話。　　三顆\n　四一六年　在霧裡。元帥把我帶出來。忘了蛋，也忘了歐珀，只覺得鬍子癢癢的，好像欠誰東西。　　六顆\n　四一七年　十二顆。那時候還不知道。開始替人修車輪，生意不錯。\n　四一八年　二十四顆。也不知道。吃了很多煎蛋，都是買的，一點也沒有不好意思。\n　四一九年　四十八。那年過年，有人送我一籃蛋，我還分給鄰居。現在想起來，手會抖。\n　四二〇年　九十六\n　四二一年　一百九十二\n　四二二年　三百八十四\n　四二三年　七百六十八\n　四二四年　一千五百三十六\n　四二五年　三千零七十二。照這樣看，那年我就應該把車子賣掉了。\n　四二六年　六千一百四十四\n　四二七年　一萬兩千兩百八十八\n　四二八年　兩萬四千五百七十六\n　四二九年　四萬九千一百五十二\n　四三〇年　九萬八千三百零四\n\n　（以上全部是今年十月三十日晚上才算的。那天下午歐珀喊我的名字，我一回頭，三顆蛋全部想起來了。我算到半夜，蠟燭燒掉兩根。）\n\n　母雞十二隻，一天最多十二顆。九萬八千三百零四除以十二，八千一百九十二天。二十二年又五個月。那時候我七十七歲。前提是牠們一天都不休息，也沒有黃鼠狼。\n　（最底下的小字）\n　可是明年一月五日又要加倍了。",
+      "hand": "page",
+      "questions": [
+        {
+          "id": "q7-three-eggs-p01-1",
+          "level": "retrieve",
+          "prompt": "席格是什麼時候才發現自己欠了那麼多蛋？",
+          "choices": [
+            "四一五年一月，跟歐珀借蛋的那一天晚上",
+            "四一六年，元帥把他帶出來以後",
+            "今年十月三十日，聽見歐珀喊他以後",
+            "四二〇年，欠到九十六顆的時候"
+          ],
+          "answer": 2,
+          "explanation": "帳上寫「以上全部是今年十月三十日晚上才算的」。前面那些年，他完全忘了這件事，日子還過得很好。"
+        },
+        {
+          "id": "q7-three-eggs-p01-2",
+          "level": "infer",
+          "prompt": "從三顆到九萬八千三百零四顆，中間一共加倍了幾次？",
+          "choices": [
+            "十五次",
+            "十六次",
+            "三十次",
+            "三萬兩千七百六十八次"
+          ],
+          "answer": 0,
+          "explanation": "四一五年是三顆，還沒有加倍。從四一六年到四三〇年，一年一次，十五次。三萬兩千七百六十八是二連乘十五次的結果，不是次數。"
+        },
+        {
+          "id": "q7-three-eggs-p01-3",
+          "level": "infer",
+          "prompt": "就算今天就開始用十二隻母雞還，為什麼還是還不完？",
+          "choices": [
+            "再多買十二隻母雞就還得完，只是他沒有錢",
+            "蛋放太久會壞，要一直換新的",
+            "席格算錯了，十二隻母雞一天只會有六顆",
+            "每年還的蛋，比加倍多出來的少很多"
+          ],
+          "answer": 3,
+          "explanation": "十二隻雞一年最多四千多顆。明年一月五日一加倍，一口氣就多出九萬八千多顆，買到二十四隻也追不上。還得慢，長得快，永遠追不上。"
+        },
+        {
+          "id": "q7-three-eggs-p01-4",
+          "level": "evaluate",
+          "prompt": "這張帳上，哪一件事是席格「自己加上去」，借蛋那天沒有說過的？",
+          "choices": [
+            "一月五日借了三顆蛋",
+            "每過一年，就再加倍一次",
+            "借蛋是為了要做生日蛋糕",
+            "隔年沒有還，就要加倍"
+          ],
+          "answer": 1,
+          "explanation": "他說的話，紙上抄的是「隔年沒有還，就加倍」。第二年以後要不要一直加倍，那天誰也沒有說，是他算的時候自己接下去的。"
+        }
+      ],
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "你看到最後一行，真的笑不出來了。前面十年看起來都還好，一千多顆，咬咬牙還得完。後面五年，數字好像從山坡上滾下來，一次比一次大。你問席格，每一行是怎麼算的，他說就是上面那個乘二，乘二，乘二。「我本來覺得乘二是最善良的一種乘法。」他說。",
+      "en": "By the last line, you don't feel like laughing. For the first ten years it looks all right. Then the numbers come down like stones rolling down a hill. \"You just double it, and double it, and double it,\" says Sig. \"I always thought two was a nice, kind number.\"",
+      "listen": "rolling",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "席格的九天",
+      "text": "你是席格。你躺在三十里外自己的床上，眼睛睜得大大的，看著屋頂。\n\n你剛剛數過了，屋頂有四十二根木條。你又想到，四十二，要是加倍，就是八十四。你趕快把眼睛閉起來。\n\n太太問你怎麼了。你說沒事。太太說，你在發抖。你說，妳記不記得我們家一年吃多少蛋？太太說，誰會去記那個。你說，會喔，有人會。\n\n第二天你去找賣雞的。賣雞的問你要幾隻，你問他有幾隻。他說十二隻，你說全部。他很高興，問是不是要開店，你說不是，要還債。他又問還多少，你把那張紙攤給他看。他看了一會兒，把價錢算便宜了一點。\n\n第三天下雨。你推著車子出門，雞淋到雨，全部擠在一邊，車子一直往左邊歪，你走了一整天，發現自己繞了一圈，又回到家門口。太太在門口晒衣服，說，你忘記帶傘。\n\n第五天，你在半路的客棧過夜。老闆說雞不可以進來，你說那我也不進來了，你就跟牠們一起睡在車棚。半夜很冷，有一隻爬到你的肚子上，坐下來，咕了一聲，很暖和。你對牠說，你知不知道你要做到幾歲？牠把頭縮進翅膀裡。\n\n第七天，你練習要怎麼說。你對著一棵樹，把帽子拿下來，說，歐珀，我對不起妳。樹沒有反應。你又說一次，這次加上鞠躬。後面有人咳了一聲，是送信的，他站在那裡等著過路，不知道等多久了。他說，她要是真的愛你，會原諒你的。\n\n第九天中午，你看到石板路了，看到梨攤，看到那個屋頂冒著煙。你的腿忽然沒有力氣。\n\n其實不用這麼怕的，你想。她一直都對你很好。她給過你梨，給過你熱水，你講話那麼大聲，她也沒有嫌過你。\n\n就是因為這樣，你才這麼怕。\n\n「噓，」你跟母雞說，「小聲一點，拜託。」",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "席格把車子藏到茶桌後面，用油布蓋著。油布一直在動，還咕咕叫。大家很快就都來了，每個人都答應不說出去，說完就去叫另外一個人來。蘇晴老師把帳從頭到尾驗算一次，臉慢慢變白，說，一顆也沒有算錯。她拿樹枝在地上寫了一個短短的算式。",
+      "en": "Sig hides his cart behind the tea table and covers it. The cover moves and goes \"cluck.\" Soon everyone knows, because everyone promises not to tell, and then goes to get somebody else. Miss Sunny checks the numbers. \"Every one of them is right,\" she says, turning pale.",
+      "listen": "promises",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "sunny",
+      "text": "三，乘二，乘二，一直乘十五個二。寫不下，就寫三乘以二的十五次方，右上角那個小小的十五，就是在說有幾個二。",
+      "en": "Three, times two, times two, with fifteen twos. That's too long to write. So we write a little fifteen, up here on the right. It tells you how many twos there are.",
+      "listen": "long",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "「小小的？」席格瞪著那個十五。小龍也覺得它太小了，看不出來這麼會欠錢。瑞奇問那九萬八千三百零四，有沒有也可以寫短一點的，寫起來比較不可怕。蘇晴老師說有，先寫九點八，後面再乘以十，乘四次，右上角寫一個小小的四。差不多就是這麼多。",
+      "en": "\"That little thing?\" says Sig. He stares at the tiny fifteen. Is there a short way to write the big number, too? \"Yes,\" says Miss Sunny. \"Nine point eight, times ten, four times over. That's close enough.\" So she writes a tiny four.",
+      "listen": "short",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "gray",
+      "text": "我最大的桶子，一桶裝九十六顆蛋，稻草墊好，不會破。你要一千零二十四個桶子。我一年做三十個。",
+      "en": "My biggest barrel holds ninety-six eggs. You'll need one thousand and twenty-four of them. I make thirty a year.",
+      "listen": "barrel",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "大家開始幫忙想辦法。洛倫說，他可以煎一個蛋餅，先不管要煎多大。諾爾說屋頂不能放，他修過，他知道。巴特算出來，全村的人一餐一顆，一天三餐都吃，要吃到明年夏天，他說到第三天就會有人離家出走。小龍舉起爪子，說牠願意一個人負責全部。",
+      "en": "Everybody tries to help. Lorin offers to make one very big omelet. Bart works out that the whole village would have to eat eggs three times a day until next summer. \"People would run away by the third day,\" he says. The dragon puts up a claw. \"I'll take all of them,\" it says.",
+      "listen": "summer",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "determined",
+      "text": "一天一百顆，九百八十四天。我撐得住。這是為了朋友。",
+      "en": "A hundred a day, for nine hundred and eighty-four days. I can do it. It's for a friend.",
+      "listen": "hundred",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "席格蹲在地上，抱著頭。他說他在外面給人家修車輪，修了十幾年，從來沒有少找給客人一枚銅幣。他也想過一個辦法，他自己在霧裡面也待了一年，那一年他沒有過到，可不可以不算？那樣就只有十四次。你在地上替他算，少一個二，剩下一半，四萬九千一百五十二。",
+      "en": "Sig holds his head. In all his years of mending wheels, he has never cheated anyone. Then he has an idea. He was in the fog for a year himself. Could that year not count? You do the sum. One two less, so it's half as much. That is still forty-nine thousand, one hundred and fifty-two.",
+      "listen": "cheated",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "sig",
+      "text": "……好像沒有比較好。",
+      "en": "That doesn't seem much better.",
+      "listen": "better",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "你一直在看帳的第一行。上面寫，歐珀問什麼時候還。那天借蛋的事，席格的紙上只有席格自己的話，而且是他十五年後才寫的。你問他，有沒有當時寫的？席格想了一下，臉又白了一次。「有。」他說，「她叫我寫一張借條，釘在她家門後面。」",
+      "en": "You keep looking at the first line. This is Sig's own story, and he wrote it fifteen years later. \"Did anybody write anything down on that day?\" you ask. Sig thinks, and his face turns white again. \"Yes,\" he says. \"She made me write a note. It's on the back of her door.\"",
+      "listen": "day",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "opal",
+      "text": "席格！你躲在那邊做什麼？你的油布在叫！",
+      "en": "Sig! What are you doing over there? Your cover is clucking!",
+      "listen": "clucking",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "歐珀站在家門口，兩手叉腰。席格摘下帽子，推著車子慢慢走過去，後面跟了半個村子的人，走得像要去參加喪禮。走到她面前，他深深吸一口氣，把那張長長的帳單整個攤開來，風一吹，紙的尾巴飛起來，貼在歐珀臉上。",
+      "en": "Opal is standing at her door with her hands on her hips. Sig takes off his hat and walks towards her very slowly. Half the village follows him, like people at a funeral. He opens the long paper, and the wind blows the end of it into Opal's face.",
+      "listen": "funeral",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "sig",
+      "text": "九萬八千三百零四顆。我先還妳十二隻母雞，其他的，我做到死也會還。",
+      "en": "Ninety-eight thousand, three hundred and four eggs. I'll give you twelve hens now. I'll pay the rest until the day I die.",
+      "listen": "rest",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "歐珀把紙從臉上拿下來。她從頭看到尾，看得很慢，嘴巴一直動，看到四二四年的時候，她去搬了一張凳子出來坐。整條路都沒有聲音，連母雞都不叫了。看完了，她把紙摺起來，抬頭看著席格，一臉莫名其妙。",
+      "en": "Opal takes the paper off her face. She reads it from top to bottom, very slowly. Halfway down, she brings out a stool and sits on it. Even the hens are quiet. At last she folds it up and looks at Sig. She doesn't understand at all.",
+      "listen": "stool",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "opal",
+      "text": "你不是上個月才借的嗎？",
+      "en": "But didn't you borrow them just last month?",
+      "listen": "month",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "席格的嘴巴張開，沒有合起來。你趕快扳手指頭。一月五日借的，一月二十日起霧，十五天。她十月十五日走出門，到今天二十四天。十五加二十四，三十九天。歐珀還沒有過到隔年，她連隔年的影子都還沒有看到，她昨天晚上可能還在想，那三顆蛋不知道他蛋糕做得怎麼樣了。",
+      "en": "Sig's mouth falls open. You count on your fingers. He borrowed the eggs on January fifth. Fifteen days later, the fog came. She walked out of her door on October fifteenth, twenty-four days ago. For Opal, it has only been thirty-nine days. \"Next year\" hasn't started yet.",
+      "listen": "started",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "opal",
+      "text": "我就想說，不過三顆蛋，你那天看到我跑什麼跑。",
+      "en": "I did wonder why you ran away from me the other day. It was only three eggs.",
+      "listen": "ran",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "「可是我說過要加倍。」席格的聲音都啞了，「我寫了借條。」歐珀想起來了，她把門往外推，門板後面釘著一排紙，大大小小，都是人家跟她借東西寫的。她說她從來不看，都是他們自己要寫，寫完比較安心，她就給他們一根釘子。",
+      "en": "\"But I said I'd double it,\" says Sig. \"I wrote it down.\" Opal pulls the door open. On the back of it there is a row of little notes. \"I never read them,\" she says. \"People just feel better when they've written one. So I give them a nail.\"",
+      "listen": "nail",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "門板後面的借條",
+      "text": "（釘子一根一張。紙都還是白的，像上個月才寫的。）\n\n【第一張】\n　借梨三顆。秋天還妳三顆。　雅各\n　（背面）還了兩顆，路上吃掉一顆。不好意思。　雅各\n　（背面再下面）又想吃，借一顆。　雅各\n\n【第二張】\n　借鍋子一個，大的。煮完就還。　瑪琪\n　（底下另一種字）這個是我借給妳的吧？　歐珀\n　（再底下）對喔。　瑪琪\n\n【第三張】\n　借蛋三顆，做蛋糕。隔年沒有還，就加倍。　席格，一月五日\n　（旁邊有一個小孩畫的圖，一顆蛋長了紅鬍子。）\n　（再旁邊，大人的字，一筆一筆，寫得很慢）諾爾咳了三天，席格修完車輪沒有收錢，還揹他走了一個晚上，去找大夫。這個人說話太大聲，人很好。蛋不用還。\n\n【第四張】\n　借針一根。　羅伊\n　還了。　羅伊\n　又借。　羅伊\n　（歐珀的字）他每次都還同一根，彎的那根。我的直的那根呢？\n\n【第五張】\n　借碗兩個，家裡客人多。　路克\n　（歐珀的字）你是做碗的耶。\n　（路克的字）所以我才知道，全村哪一家的碗最多。\n　（再底下）還了三個。多的那個是波莉做的，會搖，妳拿去裝鈕釦。　路克\n\n【第六張】\n　我們沒有要借東西，我們只是也想寫一張。　安妮、安琪\n\n【最底下，紙最舊的一張，邊都黃了】\n　借火一把。天亮還。\n　（沒有寫名字。旁邊是歐珀媽媽的字：火怎麼還？傻孩子。）",
+      "hand": "letter",
+      "questions": [
+        {
+          "id": "q7-three-eggs-p02-1",
+          "level": "infer",
+          "prompt": "席格的借條上要多寫哪幾個字，他車上那張帳才會是對的？",
+          "choices": [
+            "「借蛋」前面多寫「不管大小」",
+            "「隔年」前面多寫「就算起了大霧」",
+            "「就加倍」後面多寫「加完這次就好」",
+            "「就加倍」後面多寫「以後每年都是」"
+          ],
+          "answer": 3,
+          "explanation": "借條只寫「隔年沒有還，就加倍」，說的是一次。車上那張帳連加十五次，要借條上寫了以後每年都一樣，才算得出來。"
+        },
+        {
+          "id": "q7-three-eggs-p02-2",
+          "level": "infer",
+          "prompt": "只照借條的字面算，過了隔年沒有還，席格最少該還幾顆？",
+          "choices": [
+            "三顆，因為歐珀在旁邊寫了不用還",
+            "六顆，因為只寫了加倍，加一次就是六顆",
+            "十二顆，因為他帶了十二隻母雞來",
+            "四十五顆，因為三乘以十五，等於四十五"
+          ],
+          "answer": 1,
+          "explanation": "三顆加倍一次是六顆。要不要再加第二次、第三次，字面上看不出來。歐珀的那一行是她自己的意思，不是借條上講好的。"
+        },
+        {
+          "id": "q7-three-eggs-p02-3",
+          "level": "evaluate",
+          "prompt": "把車上的帳和借條放在一起。九萬八千三百零四這個數目，問題出在哪裡？",
+          "choices": [
+            "乘法沒有錯，可是「每年加倍」是他自己想的",
+            "加倍的次數算錯了，應該是十六次才對",
+            "他把蛋跟母雞混在一起算，才會算出這麼多",
+            "蘇晴老師驗算的時候，漏看了最後一行"
+          ],
+          "answer": 0,
+          "explanation": "十五個二乘起來，再乘三，一點也沒有錯。錯在更前面，他把借條上的一句話，讀成了另外一句。算得再準，也救不回來。"
+        },
+        {
+          "id": "q7-three-eggs-p02-4",
+          "level": "interpret",
+          "prompt": "歐珀從來不看借條，可是在席格那一張旁邊寫了一行。那一行說明了什麼？",
+          "choices": [
+            "她很擔心席格會賴帳，先把證據寫下來",
+            "她覺得席格的字太醜，要替他補清楚",
+            "她記得他幫過的忙，早就沒有要他還",
+            "她想要席格以後再來幫她修一次車輪"
+          ],
+          "answer": 2,
+          "explanation": "她寫他修車輪沒有收錢，揹諾爾去看病，最後一句是「蛋不用還」。日期在起霧以前，那時候離他開始害怕，還有十五年。"
+        }
+      ],
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "席格把那張借條看了很久。他伸手摸了摸那顆紅鬍子的蛋，摸完，拿帽子蓋住臉。帽子後面傳出很大的吸鼻子聲。諾爾站在旁邊，也不好意思，說那個是他畫的，他那時候七歲，不太會畫鬍子。歐珀嘆了一口氣，叫席格不要站在門口擋風。",
+      "en": "Sig looks at the note for a long time. He touches the little egg with the red beard. Then he covers his face with his hat. \"I drew that,\" says Noel. \"I was seven. I wasn't very good at beards.\" Opal sighs. \"Come inside,\" she tells Sig. \"You're letting the cold in.\"",
+      "listen": "hat",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "sig",
+      "text": "我想了九天。九天！我連雞都買了！",
+      "en": "I've been thinking about it for nine days. Nine days! I even bought the hens!",
+      "listen": "nine",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "席格說不行，他這個人說話算話，一定要還。歐珀說好，那就還，可是要先講清楚，到底還幾顆，不要等一下又自己回去偷偷算。大家看著地上那一排數字，看著借條，又看著歐珀。母雞在後面咕咕叫，其中一隻，就在這個時候，下了一顆蛋。",
+      "en": "Sig says he must pay. \"Fine,\" says Opal. \"But let's agree on the number first. I don't want you going home and doing more sums.\" Everyone looks at the note. At that moment, one of the hens lays an egg.",
+      "listen": "number",
+      "next": "c10x"
+    },
+    "c10x": {
+      "type": "narration",
+      "text": "旁邊的人又分成兩邊。蘇晴老師說三顆，蛋是跟歐珀借的，就要看歐珀手上的日子過了幾天。葛萊說六顆，做生意的人看字據，外面的日子大家都過了，不能說沒有過。小龍說兩邊都對，所以三加六，九顆，多出來的牠先保管。沒有人理牠。",
+      "en": "People take sides again. \"Three,\" says Miss Sunny. \"They're Opal's eggs, so we should count Opal's days.\" \"Six,\" says Gray. \"In business, you go by what's written.\" \"Then it's three plus six,\" says the dragon. \"I'll keep the extra ones safe.\" Nobody listens.",
+      "listen": "business",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "choice",
+      "prompt": "席格請你來評評理。該還幾顆？",
+      "options": [
+        {
+          "text": "三顆。照歐珀的日子算，才借了三十九天，還沒有到隔年",
+          "next": "c12a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "pear-eggs-three"
+            }
+          ]
+        },
+        {
+          "text": "六顆。照借條的字面算，外面已經過了隔年，加倍一次",
+          "next": "c12b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "pear-eggs-six"
+            }
+          ]
+        }
+      ]
+    },
+    "c12a": {
+      "type": "narration",
+      "text": "「三顆。」你說。席格問，那外面過的十五年呢？你說，借蛋的是他，等著收蛋的是歐珀，她等了幾天，就算幾天。歐珀點頭，說這個小孩公道。席格從籠子裡摸出三顆蛋，一顆還是熱的，雙手捧著放進她的碗裡，放得比放玻璃珠還輕。",
+      "en": "\"Three,\" you say. \"Opal is the one who was waiting. For her, it has been thirty-nine days.\" Opal nods. Sig takes three eggs from the cages. One of them is still warm. He puts them in her bowl with both hands, as softly as he can.",
+      "listen": "waiting",
+      "next": "c13a"
+    },
+    "c13a": {
+      "type": "narration",
+      "text": "歐珀看看碗，又把那三顆蛋拿起來，塞回他手上。「再借你一次。」她說，「回去做蛋糕。你那天的生日蛋糕，我都還沒有吃到。」席格呆呆地站著，問那什麼時候還。歐珀說，想到再還。他馬上問有沒有加倍，她拿掃把把他趕出去了。",
+      "en": "Opal looks at the eggs. Then she puts them back into his hands. \"I'll lend them to you again,\" she says. \"Go and make that birthday cake. I still haven't had any.\" \"When should I pay you back?\" he asks. \"When you remember.\" \"And do we double it?\" She chases him out with a broom.",
+      "listen": "again",
+      "next": "c13x"
+    },
+    "c12b": {
+      "type": "narration",
+      "text": "「六顆。」你說。借條是兩個人都答應過的字，字怎麼寫，就怎麼算，沒有寫的，一顆也不加。席格聽完，把背挺直了，數了六顆蛋，一顆一顆放進歐珀的碗裡，一邊放一邊念，念到六，他停了一下，好像在等誰喊第七。沒有人喊。",
+      "en": "\"Six,\" you say. \"You both agreed to these words, so let's do exactly what they say, and not one egg more.\" Sig stands up straight and counts six eggs into her bowl. After six he stops, as if someone might say \"seven.\" Nobody does.",
+      "listen": "exactly",
+      "next": "c13b"
+    },
+    "c13b": {
+      "type": "narration",
+      "text": "歐珀把六顆蛋看了看，拿出三顆還給他。席格急了，說怎麼少收。她說這三顆是車輪的錢，那次他修完車輪不收錢，人跑得比輪子還快，她追不到。「現在換我還你。」她說，「沒有加倍喔，我沒有寫借條。」旁邊的人都笑了，席格笑得最大聲，笑到一半又去吸鼻子。",
+      "en": "Opal gives three of them back to him. \"These are for the wheel,\" she says. \"You mended my cart, and you wouldn't take any money. You ran away faster than the wheel did. Now I'm paying you back. And no, it isn't doubled. I never wrote you a note.\"",
+      "listen": "wheel",
+      "next": "c13x"
+    },
+    "c13x": {
+      "type": "narration",
+      "text": "席格走到石板路中間，把那張長長的帳攤在地上，問有沒有人要。蘇晴老師說給她，她要貼在學堂的牆上，讓大家看看二這個數字能做出什麼事來。席格想了想，又把紙拿回來，在最上面補了一行：「先去看借條，再算。」他寫得很大，差一點沒有位子放那三顆蛋。",
+      "en": "Sig holds up his long paper and asks if anyone wants it. \"I do,\" says Miss Sunny. \"I'll put it on the school wall, to show what a two can do.\" Sig takes it back for a moment and adds one line at the top: \"Look at the note first. Then count.\"",
+      "listen": "first",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "narration",
+      "text": "剩下的是母雞。十二隻，席格說他推不動了，那條路他再也不想聽牠們唱一次。九隻送到客棧後面，跟洛倫講好，蛋給大家煮湯。歐珀挑了三隻，一隻紅的，一隻黑的，一隻花的，讓牠們住在梨攤旁邊。她先聲明，她只是借牠們的位子，牠們不欠她什麼。",
+      "en": "That leaves twelve hens. Sig never wants to push them along that road again. Nine go to the inn, so there will be eggs in the soup. Opal chooses three for herself, a red one, a black one, and a spotted one. They will live beside her pear stand.",
+      "listen": "soup",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "line",
+      "speaker": "opal",
+      "text": "一天生幾顆？",
+      "en": "How many eggs do they lay in a day?",
+      "listen": "day",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "line",
+      "speaker": "sig",
+      "text": "春天，一隻一顆。現在天短了，牠們要換毛，可能兩三天才一顆，也可能不生。",
+      "en": "In spring, one each. But the days are short now, and they're growing new feathers. Maybe one every two or three days. Maybe none.",
+      "listen": "feathers",
+      "next": "c17"
+    },
+    "c17": {
+      "type": "narration",
+      "text": "你在心裡算了一下。要是真的要還九萬八千三百零四顆，照這三隻冬天的心情，大概要還到老梨樹三百多歲。小龍也在算，牠算的是別的，牠問那個蛋糕什麼時候做，做多大，要幾個人吃。席格說三顆蛋的蛋糕，全村一人一口。小龍問，一口是誰的口？",
+      "en": "You try to work out how long it would take these three hens to lay all those eggs. The old pear tree would be more than three hundred by then. The dragon is doing a sum, too. \"That cake,\" it says. \"If everyone gets one bite, whose mouth do we use?\"",
+      "listen": "three",
+      "next": "c18"
+    },
+    "c18": {
+      "type": "branch",
+      "if": {
+        "flag": "pear-eggs-three"
+      },
+      "then": "end-a",
+      "else": "end-b"
+    },
+    "end-a": {
+      "type": "ending",
+      "endingId": "eggs-three",
+      "title": "再借三顆",
+      "entry": "席格欠歐珀三顆蛋，他自己加倍了十五次，欠成九萬八千三百零四顆。乘法一點也沒有錯，可是借條上根本沒有寫每年。照歐珀的日子算，他才借了三十九天。他還了三顆，又借走三顆，晚上全村吃到蛋糕，一人一口。小龍的一口，我用湯匙量的。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        }
+      ]
+    },
+    "end-b": {
+      "type": "ending",
+      "endingId": "eggs-six",
+      "title": "六顆，找三顆",
+      "entry": "席格還了六顆蛋，歐珀找他三顆，說是車輪的錢。他本來推了一車雞來，因為他自己把三顆加倍了十五次，欠成九萬八千三百零四顆。乘法一點也沒有錯，可是借條上只寫加倍，沒有寫每年。那三顆晚上做成蛋糕，全村一人一口。席格吃完，又去門板後面看了一遍，確定沒有新的紙。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        }
+      ]
+    }
+  }
+}

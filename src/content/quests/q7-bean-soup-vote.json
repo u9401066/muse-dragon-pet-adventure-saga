@@ -1,0 +1,923 @@
+{
+  "questId": "q7-bean-soup-vote",
+  "title": "豆子湯贏了卻沒人高興",
+  "curriculum": [
+    "社 公Cc-IV-2",
+    "數 D-7-1",
+    "綜 輔 Dc-IV-2"
+  ],
+  "grade": 7,
+  "thread": "daily",
+  "status": "published",
+  "zone": "pear-pass",
+  "giver": "巴特",
+  "note": "營地投票決定每天煮什麼，豆子湯得了第一名。煮到第三天，大半的人對著碗嘆氣，巴特問是誰投的，沒有一個人敢舉手。",
+  "needs": [
+    "done:m7-boot-circles"
+  ],
+  "cast": {
+    "bart": "巴特",
+    "hagen": "哈根",
+    "dutch": "達奇",
+    "flo": "芙洛阿嬤",
+    "first-boy": "要當第一名的弟弟",
+    "shearer": "剪羊毛的阿姨",
+    "tailor": "裁縫",
+    "tovi": "托維",
+    "cup-imp": "酒杯小妖"
+  },
+  "beats": [
+    {
+      "object": "bart-pass",
+      "at": "a01",
+      "until": "b01",
+      "objective": "九月二十九日傍晚，長桌旁邊一片嘆氣聲。問巴特今天煮了什麼"
+    },
+    {
+      "object": "pass-well",
+      "at": "b01",
+      "until": "c01",
+      "objective": "裝票的三個錫杯跑掉了，井邊有人在喊「還沒付錢」。跟希爾薇一起過去看"
+    },
+    {
+      "object": "cook-pot",
+      "at": "c01",
+      "until": "d01",
+      "objective": "票沒有算錯，為什麼還是沒人高興？到長桌旁邊，再問大家一次"
+    },
+    {
+      "object": "camp-list",
+      "at": "d01",
+      "until": "e01",
+      "objective": "把五堆麥稈算清楚，聽三邊的人把話說完"
+    },
+    {
+      "object": "bart-pass",
+      "at": "e01",
+      "objective": "太陽快下山了。把你們的決定告訴巴特"
+    }
+  ],
+  "adds": [],
+  "changes": [
+    {
+      "object": "bart-pass",
+      "ending": "least-sighs",
+      "talk": [
+        "「今天嘆氣的有三個。」巴特很得意，「我問過了，兩個是鞋子溼，一個是想家。跟我的粥沒有關係。」"
+      ]
+    },
+    {
+      "object": "bart-pass",
+      "ending": "take-turns",
+      "talk": [
+        "「今天是豆子的日子。」巴特把勺子舉高，「要嘆氣的，請到那一邊，一起嘆，嘆完來領餅乾。」"
+      ]
+    },
+    {
+      "object": "cook-pot",
+      "talk": [
+        "長桌邊放著三個錫杯，直直疊在一起。誰喝了幾杯水，杯底都多一條細細的線，一條也沒有少。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "孔多塞想不通的事",
+    "kind": "why",
+    "text": "兩百多年前，法國有一位數學家叫孔多塞。他發現，三樣東西讓大家選，得票最多的那一個，跟別人一對一比，有時候每一場都會輸。更奇怪的是，一對一比，也可能繞成一圈：甲贏乙，乙贏丙，丙又贏甲，像剪刀、石頭、布一樣。所以怎麼問，也是規矩的一部分。現在有些地方選人，會請大家把名字從最喜歡排到最不喜歡，愛爾蘭選總統就是這樣做的。下次全班要選去哪裡玩，你可以先問一句：只能選一個，還是可以排順序？說不定答案會不一樣。",
+    "sketch": [
+      "豆子二十票",
+      "一對一再比",
+      "排出三個順位"
+    ],
+    "sources": [
+      "https://plato.stanford.edu/entries/voting-methods/",
+      "https://www.electoralcommission.ie/irelands-voting-system/"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "傍晚的長桌很安靜。往常這時候，巴特一喊開飯，連樹上的鳥都會飛走。今天大家慢慢走過來，領了碗，慢慢坐下，低頭看看碗裡，然後你聽見了一個聲音：「唉。」",
+      "en": "It is a quiet evening at the long table. People take their bowls, sit down, and look inside. Then you hear a sound. \"Haaah...\"",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "嘆氣會傳染。從長桌的這一頭傳到那一頭，繞了一圈，又傳回來。小龍坐在你旁邊，把臉伸進碗裡，過了一會兒伸出來，鼻尖頂著一顆豆子。",
+      "en": "One sigh starts another. It goes down the table and comes back again. Your dragon looks up from the bowl with a bean on its nose.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "第一天，好好吃。第二天，還是滿好吃。今天，我的舌頭看到豆子，自己躲到後面去了。",
+      "en": "On the first day it was great. On the second day it was still good. Today my tongue saw the beans and hid.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "又不是我要天天煮的！你們自己投的票！豆子湯，第一名！清清楚楚，二十根麥稈！",
+      "en": "I didn't choose this! You all voted! Bean soup came first, with twenty straws!",
+      "listen": "voted",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "巴特站在鍋子旁邊，長柄勺舉在半空中，湯一滴一滴滴回鍋子裡。他今天沒有罵人，聲音反而比平常小。他說，這三天他都比平常早起，豆子先泡過水，洋蔥炒到變甜，沒有偷懶。",
+      "en": "Bart holds up his long spoon. He got up early for three days, he says. He soaked the beans and cooked the onions until they were sweet.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "……好，我問一句就好。那二十個人，是哪二十個？舉個手，我想看看還有誰愛喝。",
+      "en": "All right, just one question. Who are the twenty? Put your hands up. I want to see who still likes my soup.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "沒有人舉手。剪羊毛的阿姨看裁縫，裁縫看達奇，達奇看著自己釘桶子的鐵鎚。五、六十個人坐在一起，竟然找不到一個投過豆子湯的人。你也低頭看碗。因為三天前的晚上，你那一根麥稈，投的就是豆子湯。",
+      "en": "Nobody moves. There are more than fifty people here, but no one voted for bean soup. You look down at your bowl. Three days ago, you did.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "choice",
+      "prompt": "你要不要舉手？",
+      "options": [
+        {
+          "text": "把手舉起來：「我投的。」",
+          "next": "a09a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-bean-owned"
+            }
+          ]
+        },
+        {
+          "text": "把臉埋進碗裡，先不說",
+          "next": "a09b"
+        }
+      ]
+    },
+    "a09a": {
+      "type": "narration",
+      "text": "你舉手了。全桌的人都轉過頭來看你，像看見一隻會走路的鍋子。巴特的眼睛亮了一下，馬上又多給你一大勺，滿到碗邊，豆子堆得像小山。你忽然明白，別人為什麼不敢舉手了。",
+      "en": "You put your hand up. Everyone stares. Bart's eyes light up, and he gives you another huge spoonful. Now you understand why nobody else did it.",
+      "next": "a10"
+    },
+    "a09b": {
+      "type": "narration",
+      "text": "你把臉埋進碗裡，喝得很大聲。小龍在旁邊看著你，看了很久，又看看巴特，牠的嘴巴張開了，你趕快塞了一塊餅乾進去。這塊餅乾，後來牠一直說是牠應得的。",
+      "en": "You hide your face in the bowl and drink loudly. The dragon looks at you, then at Bart. It opens its mouth. You quickly put a cookie in it.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "一個也沒有？那就怪了。二十根麥稈，難道是它們自己走進杯子裡的？",
+      "en": "Not one? That's strange. Did twenty straws walk into the cup by themselves?",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "哈根說著，兩手一攤，袖口滾出來三顆豆子，一顆接一顆，滾過桌面，停在巴特面前。長桌上沒有人說話，五十幾雙眼睛，從豆子慢慢移到哈根的袖子上。",
+      "en": "As Hagen opens his hands, three beans roll out of his sleeve. They stop in front of Bart. Fifty pairs of eyes move slowly to the sleeve.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "hagen",
+      "expr": "surprised",
+      "text": "這、這是變戲法用的！我投的是烤餅！我真的投烤餅！你們去問……你們去問我的袖子！",
+      "en": "Th-those are for my magic trick! I voted for flatbread! I really did! Ask... ask my sleeve!",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "這下子，大家終於有話說了。有人說一定有人投了兩次，有人說麥稈數錯了，還有人說，那天晚上本來就很亂。希爾薇沒有投那一場，她去關樓點燈了。她請你把那天晚上的事，從頭說一遍。",
+      "en": "Now everyone has something to say. Somebody voted twice! Somebody can't count! Sylvie was at the tower that night, so she asks you to tell her everything.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "那天晚上怎麼投的",
+      "text": "事情要從九月二十六日說起。\n\n那幾天，每天都有人走進營地。人一多，巴特的耳朵就不夠用了。他早上生火，有人來說，明天可不可以吃餅？他中午切菜，有人來說，昨天的粥很好，明天再來一次好不好？他晚上刷鍋子，一個小弟弟站在旁邊，問他明天吃什麼，後天吃什麼，大後天的大後天吃什麼。\n\n巴特說，好，都不要吵，投票。鍋子只有一個，一天只煮得了一樣，哪一樣票最多，以後就天天煮。\n\n他從石屋的架子上拿來三個錫杯，舊舊的，杯底刻滿一條一條的細線。因為有人不識字，他就在第一個杯子前面放一顆豆子，第二個前面放一片醃菜，第三個前面放一小塊烤餅。每個人發一根麥稈，想吃哪一樣，就投進哪一個杯子。\n\n聽起來很簡單。\n\n可是輪到第九個人的時候，第三個杯子前面的烤餅不見了。那個人在桌子前面走過來，走過去，問：「這個杯子是投什麼的？」後面的人都說不知道。小龍坐在桌子底下，嘴巴閉得很緊，鼻子上有餅屑。\n\n巴特又放了一塊。輪到第十五個人，又不見了。最後是裁縫拿針線，把一塊餅縫在布上，掛在杯子的把手上，才留到投完。\n\n那個小弟弟排在中間。他不急著投，先踮起腳尖，把三個杯子都看了一遍，再把麥稈投進最滿的那一個。\n\n「你喜歡豆子湯？」你問他。\n\n「我喜歡第一名。」他說。\n\n輪到芙洛阿嬤的時候，有人喊快一點，後面還很長。她說她今年八十一歲了，沒有在快的。\n\n你自己投得很快。那天有點冷，你想到熱熱的豆子湯，麥稈就放下去了。你沒有想到「以後天天」那四個字，是真的每一天。\n\n投完，巴特把麥稈倒在桌上，十根綁一把。豆子湯兩把。醃菜粥一把，還有八根。烤餅一把，還有六根。他數了兩遍，把勺子往鍋蓋上一敲，全營地都聽得見：「豆子湯！」\n\n有人拍手，有人說好啊。小弟弟跳得最高。\n\n你現在才想起來，拍手的聲音，好像不太大聲。",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "有兩張紙可以看。一張是巴特寫的，一張貼在洗碗盆旁邊。先把看見的跟猜的分開，再來說是誰搞鬼。",
+      "en": "We have two notes to read. Let's first divide what people saw from what they only guess. Then we can talk about cheating.",
+      "listen": "guess",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "鍋子旁邊的紙，和洗碗盆旁邊的紙",
+      "text": "【巴特寫的，貼在鍋子旁邊】\n九月二十六日晚上，問大家以後每天煮什麼。鍋子只有這一個大的，一天只煮得了一樣，所以要選。\n可以選的有三樣，都是現在有的東西：豆子還有兩袋，醃菜還有半桶多，麵粉還有一袋半。\n辦法：來投的人，一人一根麥稈，投進一個杯子。最多的那一樣，從明天開始天天煮，煮到吃完為止。我是煮的人，我不投，免得有人說我偏心。\n結果：\n　豆子湯，二十根。\n　醃菜粥，十八根。\n　烤餅，十六根。\n　一共五十四根。\n在門口站崗的沒有來投，睡著的沒有來投，抱在手上的也沒有。所以五十四不是營地的人數。營地現在有幾個人，沒有人知道。\n數了兩遍，兩遍一樣。\n豆子湯贏了。可見大家最愛我的豆子湯。\n\n【達奇寫的，貼在洗碗盆旁邊】\n這三天洗碗都是我，因為我說過一句「洗碗有什麼難的」。我把看到的寫下來。\n二十七日　鍋底是空的，碗也是空的。有人來問還有沒有第二碗，問了七個。\n二十八日　鍋裡剩下一瓢。有十一個碗，湯喝完了，豆子留在碗底，排成一排。來問第二碗的有兩個。\n二十九日　鍋裡剩下三瓢。有二十六個碗，碗底留著豆子。其中一個碗底下壓著一張小紙，寫著「對不起」。來問第二碗的，一個也沒有。\n嘆氣的有幾個，我沒有數，洗碗的水聲太大了。\n豆子一定是沒有煮軟，大家才不吃。我自己那碗倒是很軟，大概是我運氣好。\n\n【後面不知道誰加的，字很小】\n有人投了兩次。不然怎麼會一個人都不承認？你們去看哈根的袖子，裡面有豆子！",
+      "glossary": [
+        {
+          "word": "站崗",
+          "meaning": "在一個地方守著，注意有沒有事情發生。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q7-bean-soup-vote-p01-1",
+          "level": "retrieve",
+          "prompt": "「五十四」這個數目，說的是什麼？",
+          "choices": [
+            "營地裡全部的人，連小寶寶也算在內",
+            "九月二十九日那天晚上，喝了豆子湯的人",
+            "二十六日晚上，把麥稈投進杯子的人",
+            "三天下來，達奇一共洗過的碗"
+          ],
+          "answer": 2,
+          "explanation": "紙上寫明了，站崗的、睡著的、抱在手上的都沒有投，所以五十四只是來投票的人數。營地有多少人，巴特老實說沒有人知道。"
+        },
+        {
+          "id": "q7-bean-soup-vote-p01-2",
+          "level": "interpret",
+          "prompt": "下面哪一句，是寫的人親眼看見的？",
+          "choices": [
+            "二十九日有二十六個碗，碗底留著豆子",
+            "豆子一定是沒有煮軟，大家才不吃",
+            "可見大家最愛我的豆子湯",
+            "有人投了兩次，因為哈根的袖子裡有豆子"
+          ],
+          "answer": 0,
+          "explanation": "二十六個碗，是達奇洗的時候一個一個看見的。「一定是」「可見」後面接的都是猜想，袖子裡有豆子是真的，投兩次卻沒有人看見。"
+        },
+        {
+          "id": "q7-bean-soup-vote-p01-3",
+          "level": "infer",
+          "prompt": "投票那天，沒有把麥稈投給豆子湯的人有多少？",
+          "choices": [
+            "十六個，比投豆子湯的少",
+            "十八個，比投豆子湯的少一點",
+            "二十個，跟投豆子湯的一樣多",
+            "三十四個，比投豆子湯的多"
+          ],
+          "answer": 3,
+          "explanation": "醃菜粥十八，烤餅十六，加起來三十四。豆子湯是票最多的一樣，可是投別樣的人合起來更多。"
+        },
+        {
+          "id": "q7-bean-soup-vote-p01-4",
+          "level": "evaluate",
+          "prompt": "把兩張紙放在一起看，二十九日的二十六個碗，可以讓你確定什麼？",
+          "choices": [
+            "投豆子湯的二十個人，全部都後悔了",
+            "留下豆子的人裡面，一定有人沒投豆子湯",
+            "巴特數錯了，豆子湯沒有二十根麥稈",
+            "投烤餅的十六個人，每個人都留下了豆子"
+          ],
+          "answer": 1,
+          "explanation": "投豆子湯的只有二十人，留下豆子的碗卻有二十六個，所以不可能全是投豆子湯的人。至於是哪些人留的，兩張紙都沒有寫，不能說死。"
+        }
+      ],
+      "next": "a15"
+    },
+    "a15": {
+      "type": "narration",
+      "text": "你把猜的畫上圈圈，看見的畫上橫線。圈圈有三個，每一個都寫得很有自信。要查有沒有人投兩次，最快的辦法就是把麥稈和杯子拿出來，再數一遍。巴特說杯子就放在井邊晾著，天黑了，明天早上再去。",
+      "en": "You circle the guesses. There are three, and they all sound very sure. The best way to check is to count the straws again. Bart says the cups are drying by the well.",
+      "next": "a16"
+    },
+    "a16": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那我先說，烤餅的牌子是風吃掉的。那天晚上風很大。",
+      "en": "Let me say this first. The wind ate the bread sign. It was a very windy night.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "三十日早上，希爾薇陪你去井邊。架子上晾著四十幾個碗，就是沒有錫杯。五十四根麥稈撒了一地，從井邊一路撒到草叢裡。草叢後面有個尖尖的聲音，一直喊：「還沒付！你也還沒付！」",
+      "en": "In the morning, you and Sylvie go to the well. The cups are gone. There are straws all over the ground. Behind the grass, a high voice shouts, \"You haven't paid!\"",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "希爾薇先把井蓋壓好，叫你站在她後面，離井遠一點。草叢一晃，走出來三個疊在一起的錫杯，下面長著細細的腳，走路像踩在石子上。牠指著一棵樹說：「三杯！」又指著小龍說：「二十杯！」",
+      "en": "Sylvie closes the well and keeps you behind her. Out come three tin cups, one on top of another, on thin little legs. \"Three cups!\" it tells a tree. \"Twenty!\" it tells the dragon.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "二十杯什麼？我只喝了……好啦，第一天是四碗。可是那是碗，不是杯！",
+      "en": "Twenty cups of what? I only had... all right, four on the first day. But those were bowls!",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "你問牠，二十六日晚上，豆子湯有幾根麥稈。牠說十二。你再問一次，牠說五十。牠急得在原地打轉，翻過來看自己的杯底，那裡的細線糊成一片。牠把杯子蓋回頭上，衝過來了。",
+      "en": "You ask it how many straws there were for bean soup. \"Twelve,\" it says. You ask again. \"Fifty!\" It looks at the lines under its cups, but they are only a gray mess. Then it runs at you.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "battle",
+      "foe": "tankard-imp",
+      "tune": {
+        "level": 7
+      },
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "三個錫杯疊得直直的，兩手扠腰。牠想起來了：從前牠在石屋的架子上，替歇腳的人記帳，誰喝了幾杯梨子茶，牠都刻在杯底。那天晚上每一根麥稈落下來，也都碰過牠的杯底。",
+      "en": "The cups stand up straight again. Now the cup imp remembers. Long ago, it kept count of the pear tea in the stone house. That night, it felt every single straw fall in.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "cup-imp",
+      "text": "剪羊毛的，烤餅，一根！裁縫，醃菜粥，一根！袖子很吵的那個光頭，烤餅，一根！沒有人投兩次！",
+      "en": "The sheep woman, flatbread, one! The tailor, porridge, one! The bald man with the noisy sleeves, flatbread, one! Nobody voted twice!",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "牠站在井邊的石頭上，把五十四個人一口氣背完，愈來愈多人圍過來聽。哈根把帽子拿下來，朝大家鞠了一個躬。袖子裡又滾出一顆豆子，這次沒有人說什麼。",
+      "en": "It stands on a stone and calls out all fifty-four. People come to listen. Hagen takes off his hat and bows. Another bean falls out, but this time nobody says a word.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "cup-imp",
+      "text": "有尾巴的，烤餅，一根。還有烤餅的牌子，兩塊。牌子還沒付！",
+      "en": "The one with the tail, flatbread, one. It also ate two bread signs. It hasn't paid for those!",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "小龍抬頭看天上的雲，看得很專心。小妖轉過身，細細的手指頭又指向你：「拿手札的，豆子湯，一根。」",
+      "en": "The dragon becomes very interested in a cloud. Then the cup imp's thin finger points at you. \"The one with the notebook. Bean soup, one.\"",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "branch",
+      "if": {
+        "flag": "q7-bean-owned"
+      },
+      "then": "b12a",
+      "else": "b12b"
+    },
+    "b12a": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "這個我知道！昨天就舉手了，一個人舉的。……來，今天早上那鍋還有一點，我替你留著。",
+      "en": "I know that one! You put your hand up last night, all alone. Come here. I saved you some from the pot.",
+      "next": "b13"
+    },
+    "b12b": {
+      "type": "narration",
+      "text": "圍著的人都看你。巴特也看你，眉毛抬得很高。你的耳朵熱起來，只好說，對，是我投的。剪羊毛的阿姨笑了出來，旁邊有個人慢慢舉起手，說他也是。然後又一個。到最後，一共舉起了十九隻手，加上你，二十。",
+      "en": "Everybody looks at you. Your ears feel hot. \"Yes,\" you say, \"I did.\" Then a man puts his hand up, too. Then another. In the end, there are twenty hands, with yours.",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "所以票是真的。一根也沒有錯。……那怎麼辦？我煮了第一名，大家的臉長得像最後一名。",
+      "en": "So the votes were real. Every straw was right. Then what do I do? I cooked the winner, but everyone looks like I cooked the loser.",
+      "listen": "winner",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "會不會是大家變心了？重新投一次就好了啊！",
+      "en": "Maybe everyone changed their minds. Let's just vote again!",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "narration",
+      "text": "你覺得有道理。吃了三天豆子，誰都會變心，你自己就是。你跟小妖借杯子，跑去長桌旁邊，請大家中午再投一次。這一次，烤餅的牌子由希爾薇拿著，舉得高高的。",
+      "en": "That sounds right to you. You borrow the cups and ask everyone to vote again at noon. This time, Sylvie holds the bread sign, high above her head.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "中午，長桌旁邊排了一條長長的隊伍。三個錫杯自己站好，每落下一根麥稈，小妖就喊一聲。你一邊看，一邊已經在心裡把告示寫好了：第一名，換人。",
+      "en": "At noon there is a long line by the table. The cup imp calls out every straw. In your head, you are already writing the notice. \"We have a new winner.\"",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "投完，巴特把麥稈倒出來，十根綁一把。你看著他綁。豆子湯兩把。醃菜粥一把，還有八根。烤餅一把，還有六根。二十，十八，十六。跟四天前一模一樣，一根也沒有多，一根也沒有少。",
+      "en": "Bart counts the straws, and you watch. Bean soup, twenty. Porridge, eighteen. Flatbread, sixteen. It is exactly the same as four days ago.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "整張長桌安靜了一下。然後從最旁邊開始，傳過來一聲長長的「唉」。巴特把圍裙解下來，坐在柴堆上。你從來沒有看過他坐下。",
+      "en": "The whole table is quiet. Then comes one long sigh. Bart takes off his apron and sits down on the firewood. You have never seen him sit before.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "bart",
+      "expr": "sad",
+      "text": "你們投它，又不喝它。我煮了一輩子的飯，沒有看過這種事。",
+      "en": "You vote for it, and then you don't eat it. I have cooked all my life. I've never seen anything like this.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "你站在那裡，手上還拿著沒有貼出去的告示。你說錯了，大家沒有變心。那嘆氣的是誰？你決定不要站在杯子旁邊猜，拿著手札，去找那些嘆氣的人，一個一個問。",
+      "en": "So you were wrong. Nobody changed their mind. Then who is sighing? You stop guessing. You take your notebook and go to ask them one by one.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "嘆氣的人怎麼說",
+      "text": "第一個是剪羊毛的阿姨。她說她兩次都投烤餅，沒有變過。\n\n「那您不喜歡豆子湯？」\n\n阿姨看看左右，把你拉到羊毛堆後面，壓低聲音。她說，你有沒有注意到，這幾天晚上，大家的帳篷都把門簾打開睡？\n\n你說有，還以為是在看星星。\n\n「一頂帳篷睡八個人。」阿姨說，「八個人，都喝了三天的豆子湯。你想想看。」\n\n你想了一下，然後就懂了。小龍沒有懂，牠問了三次為什麼，後來是旁邊那群小孩用嘴巴學給牠聽，學得很像，笑到有一個跌進羊毛裡。\n\n「所以我最怕的就是豆子。」阿姨說，「烤餅沒有，沒關係，煮粥我也可以呀。粥又不會半夜唱歌。」\n\n第二個是裁縫。她投醃菜粥。她說豆子的皮會黏在牙齒上，她縫衣服的時候要用牙齒咬線，一咬，滿嘴都是豆子皮。\n\n「那烤餅呢？」\n\n「烤餅很好啊。」她連頭都沒有抬，「除了豆子，什麼都好。」\n\n裁縫旁邊還坐著一個來幫忙的叔叔，投的也是粥。他本來什麼都不肯說，你要走了，他才拉住你的袖子，問你可不可以不要寫他的名字。他說，那張壓在碗底下的「對不起」是他寫的。巴特每天天還沒亮就起來，他都看見了，所以他覺得剩下豆子很丟臉。可是他真的吃不下去。\n\n第三個是達奇。他投烤餅，理由講了很久，講的都是釘桶子的時候一隻手可以拿餅，一隻手可以拿鎚子。你問他，如果沒有烤餅呢？他說那就粥，粥也可以拿著喝。你問，那豆子湯呢？\n\n達奇放下鎚子，看著那個洗碗的大木盆。\n\n「我洗了三天的碗。」他說。他沒有再說別的。\n\n你往回走，低頭看手札，走著走著，停下來了。你問的是「您想吃什麼」，可是他們說得最久的，都是另外一件事：最不想吃的是哪一樣，還有，要是沒有最想吃的，哪一樣也可以。\n\n那些話，沒有一個杯子裝得下。一個人只有一根麥稈，投進去，就只說了一句話。\n\n「你怎麼不走了？」小龍撞到你的腿。\n\n你把手札翻到新的一頁，畫了三格。",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "一根麥稈只問得出誰是第一名。你想問的比較多，那就換一個問法，讓他們把三樣都說完。",
+      "en": "One straw can only tell you a person's favorite. If you want to know more, ask a different question. Let them talk about all three.",
+      "listen": "different",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "這一次要怎麼問，才不會漏掉嘆氣的人？照順序排好",
+      "items": [
+        "請每個人把三樣從最想吃排到最不想吃",
+        "讓次序一樣的人，把麥稈放在同一堆",
+        "把每一堆的麥稈數清楚，寫在板子上",
+        "拿兩樣出來單獨比，看哪一樣排在前面"
+      ],
+      "hint": "先問，再分堆，再數，最後才能比",
+      "explanation": "先讓每個人把三樣都說完，次序一樣的放在一起，數清楚有幾個人，才能拿任何兩樣出來一對一地比。只問第一名，後面的話就全部漏掉了。",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "下午，托維也來幫忙。她在地上用石頭壓了六塊布，每一塊代表一種次序。大家一個一個走過來，想一想，把麥稈放下去。那個要當第一名的弟弟走到最前面，又問：「哪一堆會贏？」托維說：「不知道。」他只好自己想。",
+      "en": "In the afternoon, Tovi puts six cloths on the ground, one for each order. People come up, think, and put down their straws. \"Which one will win?\" asks the little boy. \"I don't know,\" says Tovi. So he has to think for himself.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "first-boy",
+      "text": "那……豆子，再來餅，最後才是粥。粥是生病吃的。……原來我真的喜歡豆子湯！",
+      "en": "Then... beans, then bread, then porridge. Porridge is for sick people. Oh! I really do like bean soup!",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "托維的板子",
+      "text": "九月三十日下午。同樣是投過票的那五十四個人，每個人把三樣排出次序，左邊是最想吃的，右邊是最不想吃的。\n\n第一堆　豆子、粥、餅　十四人\n第二堆　豆子、餅、粥　六人\n第三堆　粥、餅、豆子　十四人\n第四堆　粥、豆子、餅　四人\n第五堆　餅、粥、豆子　十六人\n第六堆　餅、豆子、粥　沒有人\n\n加起來五十四。數了三遍。\n\n【看見的】\n上次投豆子湯的二十個人，今天還是把豆子放在第一。\n投烤餅的十六個人，今天全部站在同一堆。他們互相看了看，才知道原來大家都一樣。有兩個人從昨天起就在吵架，今天站在同一塊布旁邊，吵不下去了。\n第六堆那塊布，從頭到尾是空的。風把它吹走過一次，是一位小弟弟追回來的。他問，可不可以自己站進去，讓那一堆也有人。我說不可以，要照真的想吃的站。\n\n【聽見的，照原話寫】\n剪羊毛的：「沒有餅，粥也可以。」\n裁縫：「除了豆子，什麼都好。」\n達奇：「餅可以一隻手拿。粥兩隻手，也還可以。豆子的話，我現在不想談豆子。」\n一位沒有牙齒的老人家：「餅我看看就好。」\n有一位，投豆子湯，問他為什麼，他說：「我家的鍋子，從前也是這個味道。」後來就沒有再說，站了一會兒才走。\n還有四個人，把粥放第一，豆子放第二。他們說：「會嘆氣，是因為天天喝。隔幾天喝一次，我們就不嘆氣。」\n\n【不知道的】\n為什麼沒有人站第六堆，不知道。\n有沒有人說的跟心裡想的不一樣，不知道。\n明天再問，會不會一樣，不知道。",
+      "glossary": [
+        {
+          "word": "次序",
+          "meaning": "先後排列的順序，誰在前面，誰在後面。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q7-bean-soup-vote-p02-1",
+          "level": "retrieve",
+          "prompt": "把豆子湯排在最後一個的，一共有幾個人？",
+          "choices": [
+            "十四人",
+            "十六人",
+            "二十人",
+            "三十人"
+          ],
+          "answer": 3,
+          "explanation": "第三堆和第五堆，豆子都排在最右邊。十四加十六，等於三十人，比投豆子湯的二十人還多。"
+        },
+        {
+          "id": "q7-bean-soup-vote-p02-2",
+          "level": "infer",
+          "prompt": "如果只比「粥」和「豆子」，把粥排在豆子前面的有幾個人？",
+          "choices": [
+            "十八人，就是投醃菜粥的那些人",
+            "三十四人，第三、四、五堆都算",
+            "二十人，第一堆和第二堆都算",
+            "三十人，第三堆和第五堆都算"
+          ],
+          "answer": 1,
+          "explanation": "第三堆十四、第四堆四、第五堆十六，粥都在豆子前面，合起來三十四人。另外兩堆是豆子在前面，二十人。"
+        },
+        {
+          "id": "q7-bean-soup-vote-p02-3",
+          "level": "evaluate",
+          "prompt": "把這塊板子跟巴特貼在鍋子旁邊的紙對照，下面哪一句站得住？",
+          "choices": [
+            "大家沒有變心，只是第一次沒有問到第二名和最後一名",
+            "大家吃膩了，投豆子湯的人今天少了很多",
+            "巴特算錯了，醃菜粥才是二十根麥稈",
+            "投票的人不一樣了，所以兩次不能放在一起看"
+          ],
+          "answer": 0,
+          "explanation": "第一、二堆加起來是二十，第三、四堆加起來是十八，第五堆十六，跟巴特紙上的數目完全一樣。人和心意都沒有變，變的是問法。"
+        },
+        {
+          "id": "q7-bean-soup-vote-p02-4",
+          "level": "interpret",
+          "prompt": "托維為什麼要把「聽見的」照原話寫，另外放一格？",
+          "choices": [
+            "因為她覺得這些話都說錯了，要給大家改",
+            "因為板子太大，寫數目寫不滿，拿來補空白",
+            "因為數目看不出理由，而她也不想替別人解釋",
+            "因為要讓大家知道，誰說的話比較有道理"
+          ],
+          "answer": 2,
+          "explanation": "她把看見的、聽見的、不知道的分開。原話可以讓人自己去想理由，她沒有加上「所以」，也沒有說誰對。"
+        }
+      ],
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "你把板子搬到名冊旁邊，拿炭筆算。第一名是豆子湯，這是真的。可是把豆子湯排在最後一名的，也是最多人，這也是真的。同一樣東西，怎麼會又是第一名，又是最後一名？",
+      "en": "You take the board to the camp list and work it out. Beans are first for the most people. That is true. Beans are last for the most people, too. How can both be true?",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "choice",
+      "prompt": "只剩下粥和豆子湯，投烤餅的那十六個人會走到哪一邊？",
+      "options": [
+        {
+          "text": "走到粥那一邊",
+          "next": "d03"
+        },
+        {
+          "text": "走到豆子湯那一邊",
+          "next": "d02x"
+        },
+        {
+          "text": "一半一半",
+          "next": "d02x"
+        }
+      ]
+    },
+    "d02x": {
+      "type": "narration",
+      "text": "你回頭看第五堆的那一行：餅、粥、豆子。十六個人站在同一塊布旁邊，沒有一個人站在第六堆。餅沒有了，他們接下去的那一樣是粥。你把剛才寫的數目擦掉，重新加。",
+      "en": "You look at the fifth group again. Bread, porridge, beans. All sixteen of them chose the same order. Without bread, they take porridge. You rub out your number and add again.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "十八加十六，三十四。粥跟豆子湯單獨比，三十四比二十，粥贏。粥再跟烤餅單獨比，三十二比二十二，還是粥贏。醃菜粥跟誰比都不會輸，可是三樣放在一起、只能選一樣的時候，它是第二名。",
+      "en": "Eighteen and sixteen make thirty-four. Porridge beats beans, thirty-four to twenty. Porridge beats bread, too, thirty-two to twenty-two. But when all three are together, porridge only comes second.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "bart",
+      "expr": "surprised",
+      "text": "等一下。三個人賽跑，粥第二。兩個人賽跑，粥兩次都第一。……那到底是誰跑得比較快？",
+      "en": "Wait. Three in a race, and porridge is second. Two in a race, and porridge wins both times. So who is faster?",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "tovi",
+      "text": "票沒有錯，數也沒有錯。……問的話不一樣，答案就不一樣。這件事，我今天才知道。",
+      "en": "The votes are right, and the numbers are right. We asked a different question, so we got a different answer. I learned that today.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "達奇聽懂了，馬上站到桶子上，替大家做結論。他說話跟釘釘子一樣，一句一下，很有力。你對著兩張紙聽，覺得有幾句釘歪了。",
+      "en": "Dutch climbs on a barrel to explain it all to everyone. He speaks as he hammers, one hard hit at a time. But some of his nails go in crooked.",
+      "next": "y01"
+    },
+    "y01": {
+      "type": "testify",
+      "speaker": "dutch",
+      "prompt": "達奇說了四句話。哪幾句跟紙上寫的對不起來？",
+      "claims": [
+        {
+          "text": "第一次投票沒有算錯，豆子湯的麥稈真的最多。"
+        },
+        {
+          "text": "那是因為愛豆子湯的人，後來都變心了。",
+          "evidence": "same",
+          "reply": "……對喔，那二十個人都還站在那裡。那我洗的碗，是別人留的豆子。"
+        },
+        {
+          "text": "粥跟豆子湯單獨比，選粥的人比較多。"
+        },
+        {
+          "text": "所以愛喝豆子湯的沒有幾個，不用管他們。",
+          "evidence": "twenty",
+          "reply": "二十個……五十四個裡面有二十個。好，這一句我收回去。釘子還沒有釘到底，拔得出來。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "same",
+          "title": "托維的板子",
+          "quote": "他們今天還是把豆子放在第一。"
+        },
+        {
+          "id": "twenty",
+          "title": "巴特寫的紙",
+          "quote": "豆子湯，二十根。"
+        },
+        {
+          "id": "bowls",
+          "title": "達奇寫的紙",
+          "quote": "二十九日　鍋裡剩下三瓢。"
+        }
+      ],
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "shearer",
+      "text": "那就簡單了嘛！粥贏，以後每天煮粥！投豆子湯的，請你們忍耐一下，晚上我們要睡覺！",
+      "en": "Then it's easy! Porridge wins, so cook it every day! Bean people, please be patient. The rest of us need to sleep!",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "大家都笑了，有人拍手，這次拍得很大聲。投豆子湯的那二十個人裡面，有幾個也跟著笑，笑得慢一點。長桌的最尾端，有人把一個碗輕輕放在桌上。你轉過頭，是芙洛阿嬤。",
+      "en": "Everyone laughs, and this time they clap loudly. A few of the bean people laugh, too, but a little later. At the end of the table, somebody puts down a bowl. It is Granny Flo.",
+      "next": "t03"
+    },
+    "t03": {
+      "type": "tale",
+      "title": "芙洛阿嬤的碗",
+      "text": "芙洛阿嬤的碗是空的。\n\n你這才發現，這三天，她的碗一直都是空的。達奇洗碗的時候沒有寫，因為他只寫了留下豆子的那些。\n\n「阿嬤，您也投豆子湯，怎麼都不說為什麼？」你坐到她旁邊。\n\n「有人問我嗎？」她說。她伸出兩根手指頭，「我投了兩次。四天前一次，今天中午一次。大家都在問誰要負責，沒有人問我為什麼。」\n\n她把嘴巴張開，給你看。裡面粉紅粉紅的，上下都沒有牙齒。她說，烤餅很香，她每天坐在鍋子旁邊聞，聞完了，就把她那一塊分給小孩。粥她也喝得下，可是巴特醃的菜很脆，別人喀滋喀滋，咬得很高興，她含在嘴裡含很久，最後只好吐在手帕裡，再把手帕摺好。\n\n豆子不一樣。豆子煮得夠久，拿湯匙背一壓，就變成泥。她說她年輕的時候也不愛吃豆子，嫌它沒有聲音，人老了才知道，沒有聲音的東西也有它的好處。\n\n「巴特第一天端給我，」她說，「我一壓，它就散了。我就知道他半夜起來泡過豆子。」\n\n巴特就站在她後面。他把勺子從左手換到右手，又換回左手。\n\n「那您剛才為什麼不說呢？說了，大家就會知道了。」\n\n「說什麼？說我沒有牙齒？」芙洛阿嬤把手放在碗上，「大家都在笑，笑得那麼高興。這幾天很少聽到有人笑，我也想多聽一下。」\n\n剪羊毛的阿姨不笑了。她拿起自己的麥稈，看了看，好像不知道該放在哪裡。過了一會兒，她走過來，坐在芙洛阿嬤的另一邊，問她，烤餅要是泡在熱湯裡，泡久一點，能不能吃？\n\n「可以啊。」芙洛阿嬤說，「可是那樣就跟豆子一樣了嘛。」\n\n兩個人一起笑了。阿姨笑到一半，忽然停住，問她晚上睡哪一頂帳篷。\n\n「就在妳隔壁。」芙洛阿嬤說，「門簾打開的那一頂。」\n\n小龍聽到這裡，總算完全懂了。牠很小聲地說：「所以，半夜唱歌的是阿嬤。」\n\n你把牠的嘴巴壓住。可是芙洛阿嬤的耳朵很好，她伸手過來，在牠的鼻子上彈了一下。",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "……阿嬤，您怎麼不早說。您一個人的豆子，我用小鍋子壓就好了。",
+      "en": "Granny, why didn't you tell me? I can cook yours in a little pot.",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "line",
+      "speaker": "flo",
+      "text": "你一個人煮幾十個人的飯，我怎麼好意思。你先坐下來啦，看你看得我脖子好酸。",
+      "en": "You cook for so many people all by yourself. How could I ask for more? Now sit down. My neck hurts from looking up.",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "希爾薇說，要決定，就讓三邊都把話寫下來，貼在一起，大家看完再說。三邊的人各圍成一圈，低著頭寫。寫得最慢的是豆子湯那一邊，因為二十個人裡面，每個人都想加一句。",
+      "en": "Sylvie asks each side to write down what they want. Then everyone can read all three. The bean people are the slowest, because each of the twenty wants to add something.",
+      "next": "p03"
+    },
+    "p03": {
+      "type": "passage",
+      "title": "貼在一起的三張紙",
+      "text": "【豆子湯這一邊】\n我們有二十個人，不算少。兩次投票都是第一名，我們沒有作弊。\n昨天沒有舉手，對不起。看見別人嘆氣，就不好意思說自己喜歡。後來變成二十個人都以為，只有自己一個人喜歡。\n豆子可以煮很軟，沒有牙齒的人也能吃。\n我們知道有人喝了肚子會脹。如果天天喝，我們自己也有一點怕。第三天嘆氣的，老實說，也有我們。\n我們只想請大家不要說「以後都不要煮」。一次也不煮，跟天天煮，都太過頭了。\n\n【醃菜粥這一邊】\n粥跟誰比都贏，托維的板子上有，大家可以自己去加一遍：跟豆子比，三十四比二十；跟餅比，三十二比二十二。\n五十四個人裡面，把粥放在最後一名的只有六個。所以天天煮粥，嘆氣的人最少。我們不敢說大家都會很高興，只敢說，很生氣的人不會多。\n不過要老實說，我們十八個人裡面，也有人覺得，天天吃一樣的東西，再好吃也會怕。\n還有，醃菜只剩下半桶，天天煮，大概六天就見底了。見底以後怎麼辦，我們還沒有想到。\n\n【烤餅這一邊】\n我們是第三名，投了兩次都是第三名，本來想說算了。\n可是如果天天煮粥，我們就天天吃第二喜歡的，一次也吃不到最喜歡的。粥我們不討厭，我們只是想知道，什麼時候輪得到我們。就算要等很久也沒關係，知道是哪一天，就比較好等。\n麵粉也不多了。輪到我們的那天，餅可以做小一點，生火的柴我們自己去撿，請大人帶著去。\n（最底下有一個爪印，旁邊寫著：不可以做小一點。）",
+      "questions": [
+        {
+          "id": "q7-bean-soup-vote-p03-1",
+          "level": "retrieve",
+          "prompt": "醃菜粥這一邊，說了哪一件對自己不利的事？",
+          "choices": [
+            "沒有牙齒的人咬不動醃菜",
+            "麵粉不多了，餅要做小一點",
+            "醃菜只剩下半桶",
+            "粥跟烤餅單獨比，粥會輸"
+          ],
+          "answer": 2,
+          "explanation": "他們想要天天煮粥，卻老實寫出醃菜只剩半桶。咬不動醃菜是芙洛阿嬤說的，他們的紙上沒有寫到。"
+        },
+        {
+          "id": "q7-bean-soup-vote-p03-2",
+          "level": "interpret",
+          "prompt": "烤餅這一邊說「想知道什麼時候輪得到我們」，他們在意的是什麼？",
+          "choices": [
+            "粥太難吃，他們一口也吃不下",
+            "第三名的人，也想有一天吃到最喜歡的",
+            "投票的時候有人作弊，要重新來過",
+            "麵粉是他們帶來的，應該先給他們吃"
+          ],
+          "answer": 1,
+          "explanation": "他們說粥不討厭，所以問題不在粥。天天只煮大家都可以接受的一樣，他們就永遠等不到自己最喜歡的那一天。"
+        },
+        {
+          "id": "q7-bean-soup-vote-p03-3",
+          "level": "infer",
+          "prompt": "「一次也不煮，跟天天煮，都太過頭了。」這一句最可能是什麼意思？",
+          "choices": [
+            "豆子湯應該天天煮，一天也不能少",
+            "豆子很貴，煮多煮少都很浪費",
+            "他們其實不喜歡豆子湯，只是不敢說",
+            "兩種極端都不好，偶爾煮一次就可以了"
+          ],
+          "answer": 3,
+          "explanation": "前面說天天喝自己也怕，又請大家不要說以後都不煮。放在一起看，他們要的是中間：有時候煮，有時候不煮。"
+        },
+        {
+          "id": "q7-bean-soup-vote-p03-4",
+          "level": "evaluate",
+          "prompt": "醃菜粥這一邊說「把粥放在最後一名的只有六個」。要確定這句話對不對，該看哪裡？",
+          "choices": [
+            "托維板子上的第二堆和第六堆",
+            "巴特紙上的十八根麥稈",
+            "達奇寫的二十六個碗",
+            "托維板子上的第三堆和第四堆"
+          ],
+          "answer": 0,
+          "explanation": "粥排在最右邊的次序只有兩種：第二堆六人，第六堆沒有人。加起來六個，這句話對。巴特的紙只有第一名，查不到最後一名。"
+        }
+      ],
+      "next": "d12"
+    },
+    "d12": {
+      "type": "narration",
+      "text": "三張紙貼在一起，前面站滿了人。沒有人嘆氣，大家看得很慢，有人看到爪印笑了一下。巴特把手在圍裙上擦了又擦。他說，明天到底煮什麼，他聽大家的，可是要有一個人把辦法說出來。大家都轉過來看你。",
+      "en": "The three papers hang side by side. Nobody sighs. \"I'll cook what you want,\" says Bart, \"but someone has to tell me how to choose.\" Everyone looks at you.",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "choice",
+      "prompt": "兩個辦法都有人點頭，也都有人皺眉頭。你要跟大家說哪一個？",
+      "options": [
+        {
+          "text": "每天煮最少人討厭的那一樣，讓嘆氣的人最少",
+          "next": "d14a"
+        },
+        {
+          "text": "三樣輪流煮，每個人都等得到最喜歡的那一天",
+          "next": "d14b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-bean-turns"
+            }
+          ]
+        }
+      ]
+    },
+    "d14a": {
+      "type": "narration",
+      "text": "你說，天天都要吃，就先讓最少的人難過。板子上每天插三根麥稈，數短的，哪一樣短的最少，明天就煮哪一樣。烤餅那一邊有人舉手問，那我們什麼時候才吃得到？你老實說，你不知道，要看短麥稈。",
+      "en": "You say, \"We eat every day, so let's make the fewest people unhappy. Every day, we count the short straws.\" A bread man asks when they will get their turn. You tell him the truth. You don't know.",
+      "next": "d15"
+    },
+    "d14b": {
+      "type": "narration",
+      "text": "你說，三樣輪流，誰都看得到還有幾天。每一輪開始以前，再插一次長短麥稈，決定誰排前面。剪羊毛的阿姨馬上問，那豆子的那一天，我晚上怎麼辦？你老實說，三天裡面會有一天，有三十個人不高興。",
+      "en": "You say, \"Let's take turns, and everyone can see how many days are left. Before each round, we use the long and short straws again to decide who goes first.\" \"What about my nights?\" asks the sheep woman. You tell her the truth. One day in three, thirty people will be unhappy.",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "兩種都有人要忍耐。那就先試，寫明白試幾天，不好再改。",
+      "en": "Either way, someone has to put up with something. Let's try it, and write down for how long. If it doesn't work, we'll change it.",
+      "next": "m01"
+    },
+    "m01": {
+      "type": "mend",
+      "prompt": "達奇要把規矩刻在板子上，可是木片掉了一地。照順序拼回去",
+      "title": "明天吃什麼",
+      "cols": 1,
+      "pieces": [
+        "每個人三根麥稈，",
+        "長的插在最想吃的，",
+        "不長不短的插在中間，",
+        "短的插在最不想吃的。",
+        "先試六天，",
+        "不好再改。"
+      ],
+      "explanation": "先說一個人有幾根，再照長的、不長不短的、短的，說各插在哪裡，最後說試多久。「先試」和「再改」要放在一起，後面加入的人才知道這個規矩可以商量。",
+      "next": "d16"
+    },
+    "d16": {
+      "type": "narration",
+      "text": "達奇把板子釘在長桌旁邊，釘子每一根都是直的。酒杯小妖自己爬上去，坐在最上面，說牠要負責喊。那個小弟弟一口氣插了六根，被牠退回三根。",
+      "en": "Dutch puts up the board by the long table, and every nail goes in straight. The cup imp climbs to the top. The little boy puts in six straws. The cup imp gives him three back.",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "太陽快要碰到樹頂了。巴特把鍋子刷得發亮，圍裙重新綁好，站在鍋子前面，等著你念板子上的結果。你注意到柴堆旁邊多了一張小凳子，是芙洛阿嬤叫人搬來的，說煮飯的人也要有位子坐。",
+      "en": "The sun is low. Bart has cleaned the pot and tied his apron again. There is a small stool beside the firewood now. Granny Flo asked for it. Cooks need a seat, too, she said.",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "branch",
+      "if": {
+        "flag": "q7-bean-turns"
+      },
+      "then": "e10",
+      "else": "e03"
+    },
+    "e03": {
+      "type": "narration",
+      "text": "短麥稈最少的是醃菜粥，六根。那天晚上煮粥，醃菜切得細細的。你坐在長桌中間聽了一整頓飯，沒有聽見嘆氣，也沒有聽見有人喊「太好了」。大家喝完，把碗放進盆子裡，碗底都是乾淨的。",
+      "en": "Porridge has the fewest short straws, only six. So Bart makes porridge. You listen all through dinner. Nobody sighs. Nobody says \"Wonderful!\" either. But every bowl is empty.",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "narration",
+      "text": "只有芙洛阿嬤的碗裡，巴特另外放了一小坨壓爛的豆子。她吃了一口，舉起湯匙。過了一下，豆子湯那一邊有人小聲問，那個小鍋子，還有沒有？巴特說有。一個、兩個，後來排了十一個人。",
+      "en": "Only Granny Flo gets a spoon of soft beans on the side. Then a man asks quietly, \"Is there any more in the little pot?\" There is. Soon eleven people are waiting.",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "line",
+      "speaker": "dutch",
+      "text": "我喜歡餅。粥也可以。……我今天洗碗，五分鐘就洗完了。這個我很喜歡。",
+      "en": "I like bread. Porridge is all right. But today I washed all the bowls in five minutes. That I really like.",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "都沒有人嘆氣，我好不習慣喔。唉。……我幫大家嘆一個，做紀念。",
+      "en": "Nobody is sighing. It feels strange. Ahh... There. That one was from me, to remember it by.",
+      "next": "e07"
+    },
+    "e07": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "那我的豆子湯，到底好不好喝？你說實話。",
+      "en": "So is my bean soup good or not? Tell me the truth.",
+      "next": "e08"
+    },
+    "e08": {
+      "type": "narration",
+      "text": "你說，好喝，第一天你喝了兩碗。只是不可以天天。巴特把這句話想了一遍，點點頭，然後他在那張小凳子上坐下來，把自己那碗粥喝完了。他說粥是還可以，不過比起他的豆子湯，差一點點。",
+      "en": "\"It's good,\" you say. \"I had two bowls on the first day. Just not every day.\" Bart thinks about this. Then he sits down on the little stool and finishes his own porridge.",
+      "next": "end1"
+    },
+    "end1": {
+      "type": "ending",
+      "endingId": "least-sighs",
+      "title": "碗底是乾淨的",
+      "entry": "五十幾個碗，碗底都是乾淨的，達奇五分鐘就洗完了。豆子湯真的是第一名，也真的是最多人不想吃的那一樣，巴特說他到現在還在想這件事。以後每天數短麥稈，短的最少的那一樣，明天就煮。芙洛阿嬤有自己的小鍋子。烤餅那邊的人問我，什麼時候才輪得到他們，我說我不知道。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        }
+      ]
+    },
+    "e10": {
+      "type": "narration",
+      "text": "麥稈插完，還是粥排在最前面。粥那一邊的人商量了一下，說豆子已經煮了三天，餅一次也沒有，他們可以等，於是第一輪先從烤餅開始。達奇一手拿餅，一手拿鎚子，看起來像畫像裡的國王。芙洛阿嬤的那一塊，巴特替她泡在熱湯裡，泡到用湯匙就切得開。",
+      "en": "The straws say porridge first. But the porridge people say they can wait, so the first round begins with bread. Dutch holds his bread in one hand and his hammer in the other, like a king. Bart leaves Granny Flo's bread in hot soup until it is soft.",
+      "next": "e11"
+    },
+    "e11": {
+      "type": "narration",
+      "text": "板子上畫好了圈：餅、粥、豆子。剪羊毛的阿姨站在前面看了很久，在豆子那一天的旁邊，用炭筆寫了一行字：「這天晚上，帳篷的門簾請打開。」有人念給芙洛阿嬤聽。她接過炭筆，在底下畫了一個圓圈，抖抖的。",
+      "en": "The board shows the turns: bread, porridge, beans. Beside the bean day, the sheep woman writes, \"Please keep your tents open that night.\" Somebody reads it to Granny Flo. She takes the charcoal and draws a shaky circle under it.",
+      "next": "e12"
+    },
+    "e12": {
+      "type": "line",
+      "speaker": "shearer",
+      "text": "三天才一次，我就先把羊毛塞在耳朵裡。……還有鼻子。",
+      "en": "It's only one day in three. I'll put wool in my ears. And in my nose.",
+      "next": "e13"
+    },
+    "e13": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "原來要等，才會好吃！我決定了，烤餅的日子，我從前一天就開始不吃。……從前一天晚上。睡著以後。",
+      "en": "So waiting makes it taste better! I've decided. Before bread day, I won't eat for a whole day. Well, for a night. While I'm asleep.",
+      "next": "e14"
+    },
+    "e14": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "後天輪到豆子。喂，投豆子湯的，後天不准再低頭了，聽到沒有？手給我舉高一點！",
+      "en": "Beans are the day after tomorrow. Hey, bean people! No more looking down, all right? Put those hands up high!",
+      "next": "e15"
+    },
+    "e15": {
+      "type": "narration",
+      "text": "你舉手了。旁邊也有人舉手，一隻、兩隻，後來連芙洛阿嬤都舉起她的湯匙。巴特一個一個看過去，嘴巴動來動去，大概是在數。數完，他在小凳子上坐下來，背對著大家，拿圍裙擦了一下臉，說是煙。",
+      "en": "You put your hand up. Others do, too. Granny Flo puts up her spoon. Bart looks at each hand and counts. Then he sits down on the stool with his back to you and wipes his face. \"Smoke,\" he says.",
+      "next": "end2"
+    },
+    "end2": {
+      "type": "ending",
+      "endingId": "take-turns",
+      "title": "後天輪到豆子",
+      "entry": "板子上畫了一個圈：餅、粥、豆子。豆子那一天的旁邊寫著「帳篷的門簾請打開」，底下有一個抖抖的圓圈。那天會有三十個人嘆氣，他們自己也知道是哪一天。巴特又問了一次誰投豆子湯，我把手舉起來，這次旁邊還有好多隻手，跟一支湯匙。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        }
+      ]
+    }
+  }
+}

@@ -4966,7 +4966,7 @@
 - 外觀：`a lively medieval village woman of thirty-four, small round freckled face, thick chestnut braid with a stubborn cowlick, mustard yellow short jacket, dark green skirt with two mismatched knee patches, resoled old boots, holding a bundle of paper slips on a red string`
 
 ### 歐珀 `opal`
-〈兩個人說得一樣〉起。晚梨村賣梨的老阿嬤，第一個從門裡走出來。孫子諾爾（賽勒斯記的「賣梨的，第二個孩子」）418 年由羅德帶出來。停在六十二歲，女，1.54 公尺。
+〈兩個人說得一樣〉起。晚梨村賣梨的老阿嬤，第一個從門裡走出來。孫子諾爾（賽勒斯記的「賣梨的，第二個孩子」）418 年由羅德帶出來。停在六十二歲（352 年春天生，430 年秋天照曆書七十八歲），女，1.54 公尺。
 - 臉與髮：圓臉，臉頰紅紅的，眼角都是笑紋，灰白頭髮包在梨花圖案的頭巾裡
 - 衣著：苔綠長裙，米色圍裙，圍裙口袋插一把小刀
 - 隨身物：左手拿小刀，右手一顆削到一半的梨，皮垂成一長條
@@ -4974,11 +4974,90 @@
 - 地圖：正面立牌一張（先借用 `elder`）
 - 外觀：`a cheerful medieval pear seller, old woman of sixty-two, round rosy face, grey-white hair under a pear-blossom patterned headscarf, moss green long dress, cream apron, holding a small knife in her LEFT hand and a half-peeled pear with one long unbroken curl of peel in her right hand`
 
+### 晚梨村的人，這次站上地圖（正面立牌各一張，現在先借用別人的）
+年紀都停在 415 年一月。家裡還有誰，看下面「晚梨村的八戶」。
+
+### 路克 `luke`
+陶匠，波莉的爸爸。四十歲上下，男，1.70 公尺。〈徒弟的碗做得比師傅好〉
+- 臉與髮：方臉，短鬍子裡卡著乾泥，頭髮往後紮
+- 衣著：灰褐短衫，溼泥斑斑的皮圍裙，袖子捲到手肘
+- 隨身物：手裡常有一團泥
+- 姿態與脾氣：話少，看東西看很久，滿意的時候只哼一聲
+- 外觀：`a stocky medieval village potter around forty, square face, short beard dusted with dry clay, hair tied back, clay-spattered leather apron over a grey-brown tunic, sleeves rolled up, holding a lump of wet clay`
+
+### 波莉 `polly`
+路克的女兒，十一歲，女，1.40 公尺。
+- 臉與髮：圓臉，兩根短辮，臉頰上一抹泥
+- 衣著：磚紅洋裝，袖子捲得很高，兩手都是泥
+- 隨身物：口袋裡有幾顆糖
+- 姿態與脾氣：什麼消息都要收兩顆糖才說
+- 外觀：`a cheeky medieval village girl of eleven, two short braids, a smear of clay on her cheek, brick red dress with sleeves rolled high, muddy hands, a few wrapped sweets in one pocket`
+
+### 葛萊 `gray`
+木桶匠，瑞奇的爸爸。四十五歲上下，男，1.88 公尺。
+- 臉與髮：大個子，方下巴，笑起來少一顆牙
+- 衣著：深綠背心，粗布褲，腰上掛木槌
+- 隨身物：肩上扛一個沒有箍好的桶
+- 姿態與脾氣：力氣大，走路很輕，怕踩到小孩
+- 外觀：`a very tall broad medieval cooper in his forties, square jaw, warm grin with one missing tooth, dark green waistcoat, rough trousers, wooden mallet at his belt, a half-hooped barrel on his shoulder`
+
+### 走音的小羊 `tune-lamb`
+〈山上的羊都不認得他了〉。三十五隻裡最小的一隻，黑耳朵，白臉，叫起來最後一聲會走音。0.6 公尺，正面立牌一張（先借用 `sheep`）。
+- 外觀：`a small woolly mountain lamb, black ears, white face, mouth open in an off-key bleat`
+
+### 艾佛 `ivor`
+牧羊的老先生。七十歲上下，男，1.64 公尺。〈山上的羊都不認得他了〉
+- 臉與髮：瘦長的臉，白鬍渣，晒得很黑
+- 衣著：扁扁的舊帽子，羊毛短斗篷，綁腿
+- 隨身物：一根很長的牧羊棍；身邊跟著瘸腿的黃狗阿力（`ali-dog`，左後腿不敢用力）
+- 姿態與脾氣：鞋帶一定自己綁，綁得很慢；跟羊說話比跟人多
+- 外觀：`a lean weathered medieval shepherd of about seventy, white stubble, flat old cap, short woolen cape, leg wraps, a very long shepherd crook, a yellow dog with a lame left hind leg at his side`
+
+### 羅比 `robby`
+芙洛阿嬤的外孫，九歲，男，1.36 公尺（同班最高）。〈曆書說他今年二十五歲〉
+- 臉與髮：頭髮有一撮怎麼壓都翹起來，門牙缺一角
+- 衣著：淺褐短衫，褲子短了一截，腳踝都露出來
+- 隨身物：脖子上掛著一圈桶箍
+- 姿態與脾氣：愛裝大人，壓低聲音說話；睡覺會踢被子
+- 外觀：`a tall skinny medieval boy of nine, stubborn cowlick, chipped front tooth, light brown tunic, trousers too short at the ankles, a wooden barrel hoop worn around his neck`
+
+### 洛倫 `lorin`
+晚梨村客棧的老闆，瑪琪的哥哥。三十五歲上下，男，1.75 公尺。〈醃菜箱子等了十五年〉
+- 臉與髮：長臉，眼睛下面有一點青，頭髮梳得很整齊
+- 衣著：米色襯衫，酒紅背心，乾淨的長圍裙
+- 隨身物：一條擦杯子的布
+- 姿態與脾氣：見人就問「幾位」；做錯事會鞠躬
+- 外觀：`a neat medieval innkeeper in his mid thirties, long tired kind face, tidy combed hair, cream shirt, wine red waistcoat, clean long apron, a glass cloth over his arm`
+
+### 沃特 `walt`
+那天晚上住在客棧的客人，剛和佩妮結婚。二十五歲上下，男，1.72 公尺。
+- 臉與髮：年輕，臉圓，鬍子還留不起來
+- 衣著：出門穿的深藍外套，新靴子很亮
+- 隨身物：一只小皮箱
+- 姿態與脾氣：怕靴子弄髒，走路挑乾的地方踩
+- 外觀：`a newly married young medieval traveler of twenty-five, round clean-shaven face, dark blue travelling coat, very shiny new boots, a small leather trunk`
+
+### 席格 `sig`
+修車輪的，五十四歲，男，1.70 公尺。〈借三顆蛋還一車母雞〉
+- 臉與髮：紅鬍子，額頭冒汗，頭頂有一點禿
+- 衣著：補過的灰外套，出門戴寬邊帽
+- 隨身物：一輛載滿雞籠的小推車
+- 姿態與脾氣：心虛的時候會躲到油布後面；算術很好，膽子很小
+- 外觀：`a nervous medieval wheelwright of fifty-four, bushy red beard, balding, sweating brow, patched grey coat, wide-brimmed hat, pushing a small cart stacked with hen cages`
+
+### 諾爾 `noel`
+歐珀的孫子，修屋頂的，十九歲（曆書二十二歲），男，1.74 公尺。〈老梨樹要分一枝去河那邊〉
+- 臉與髮：有一點胖，笑起來眼睛不見了，鼻子晒傷
+- 衣著：補過的棕色工作服，新靴子
+- 隨身物：腰上一圈繩子
+- 姿態與脾氣：睡覺會打呼；爬高很快，下來很慢
+- 外觀：`a slightly plump cheerful medieval roofer of nineteen, sunburnt nose, eyes that vanish when he smiles, patched brown work clothes, new boots, a coil of rope at his waist`
+
 ### 席格 `sig`、諾爾 `noel`、海柔 `hazel-boots`
-羅德元帥從白裡帶出來的前三個人（416、418、420 年）。席格五十四歲，修車輪的，紅鬍子；諾爾十九歲（415 年七歲，418 年出來），歐珀的孫子，修屋頂的，有一點胖，靴子等了八年才穿得下；海柔六十八歲，學堂煮飯的，用羅德給她的那隻靴子種菊花。地圖不放立牌，只在〈小船名冊對上了門〉的小說頁和插圖出現。
+羅德元帥從白裡帶出來的前三個人（416、418、420 年）。席格五十四歲，修車輪的，紅鬍子；諾爾十九歲（415 年七歲，在霧裡停了三年，418 年出來；照曆書二十二歲），歐珀的孫子，修屋頂的，有一點胖，靴子等了八年才穿得下；海柔六十八歲，學堂煮飯的，用羅德給她的那隻靴子種菊花。地圖不放立牌，只在〈小船名冊對上了門〉的小說頁和插圖出現。
 
 ### 晚梨村的八戶（〈小船名冊對上了門〉出門的十七人）
-地圖不放立牌，年紀都停在 415 年一月。陶匠路克和女兒波莉（十一歲，袖子捲很高，兩手泥）；木桶匠葛萊（大個子，少一顆牙）和兒子瑞奇（十四歲，話多）；牧羊的艾佛老先生和瘸腿黃狗阿力；學堂蘇晴老師、奧利（九歲，矮）、羅比（十歲，高）；織布的蓋文（愛唱歌、唱得難聽）、莎莉、馬丁（十五歲，染坊學徒，鞋子有藍印子）、雙胞胎安妮和安琪（九歲，兩個都說自己是姊姊）；客棧老闆洛倫、妹妹瑪琪、客人沃特和佩妮（剛結婚，新靴子）。
+地圖不放立牌，年紀都停在 415 年一月。陶匠路克和女兒波莉（十一歲，袖子捲很高，兩手泥）；木桶匠葛萊（大個子，少一顆牙）和兒子瑞奇（十四歲，話多）；牧羊的艾佛老先生和瘸腿黃狗阿力；學堂蘇晴老師、奧利（九歲，矮）、羅比（九歲，高；405 年 12 月 5 日生，照曆書二十四歲）；織布的蓋文（愛唱歌、唱得難聽）、莎莉、馬丁（十五歲，染坊學徒，鞋子有藍印子）、雙胞胎安妮和安琪（九歲，兩個都說自己是姊姊）；客棧老闆洛倫、妹妹瑪琪、客人沃特和佩妮（剛結婚，新靴子）。
 
 ### 裴兒 `perle`
 康拉的妹妹。停在八歲，女，1.24 公尺。415 年一月到 430 年十一月都在門裡，手心一直握著哥哥外套上的一顆木釦子。
@@ -4989,7 +5068,8 @@
 - 地圖：先借用 `girl`
 - 外觀：`an eight-year-old medieval village girl, messy short pale blond hair like a bird nest, round face with a pink nose, faded light blue nightshirt with an oversized vest, barefoot, a red crayon in her left hand, the right hand closed around a small wooden button`
 
-### 康拉的媽媽 `conrad-mother`（蓮娜）、康拉的爸爸 `conrad-father`（羅伊）
+### 康拉的媽媽 `conrad-mother`
+名字叫蓮娜。丈夫是康拉的爸爸 `conrad-father`（羅伊）。
 康拉和裴兒的爸媽。蓮娜停在三十六歲，淡金色長辮子盤起來，圍裙上別著針線，煮梨子湯不放糖，說話很少；羅伊三十八歲，編木桶的繩圈，手上永遠纏著麻繩。地圖上蓮娜先借用 `woman`，羅伊不放立牌。
 
 ### 露西 `bell-rider`
@@ -6356,3 +6436,212 @@
 
 沿用的角色：`shipwright`、`las`、`maree`、`tilly`、`dock-worker`、`gull-girl`、`far-bank-woman`、`finn`、`barnacle-knight`、`road-keeper`、`moved-woman`、`step-girl`、`hagen`、`carlo`、`elsa`、`captain`（哈維船長，掛名「船長」）、`renny`、`order-rider`；失名者復名後沿用 `tankard-imp-restored`（量東西的酒杯小妖）、`fog-bell-restored`（外礁的霧鐘）、`river-serpent-restored`（水蛇）、`cairn-hound-restored`（石堆犬）、`lost-courier-horse-restored`（信使馬）、`lamp-moth-restored`（船燈蛾）、`hollow-armor-restored`（空盔甲）、`torn-banner-restored`（沒有軍隊的戰旗）。早歸號「會唱歌的船首像」沒有失名，暫用 `prow-siren-restored`，和四年級晚鐘號的船首像不是同一個。數海鷗的女孩在 `q6-sand-road-bell` 是扛木頭的船工的小女兒。
 <!-- 六年級支線（潮塔、路塔） 結束 -->
+
+## 國一支線的新人物：梨坡關與晚梨村
+
+### 培恩 `payne`
+### 迷路的人（培恩，還沒想起名字以前） `payne`
+四十三歲，男，1.76 公尺。迷路五天才走到梨坡關的人，欠門裡客棧四個銅幣的晚餐。出場：`q7-half-bowl`。
+- 臉與髮：長臉，兩頰凹下去，深棕色短鬍子黏著碎樹葉，眼窩很深，眼神很客氣。
+- 衣著：磨破的灰綠色旅行外衣，皮帶多鑽兩個新洞，褲腳沾泥。
+- 隨身物：刻了五條線的手杖、布包、封蠟的醃梅子陶罐。
+- 姿態與脾氣：走得慢，手會抖；怕麻煩人，什麼都先說不好意思。
+- 關係：等客棧的老闆出來，要還晚餐錢。
+- 立繪：需要，三種表情（平常、難過、溫柔）。
+- 地圖：現用 `man`，應改成拄手杖、抱布包的瘦男人；做完以後不拄杖。
+- 外觀：`a thin polite 43-year-old medieval traveler, long face with hollow cheeks, short dark brown beard with bits of leaves, worn grey-green travel coat, loose belt with extra holes, carved walking stick, cloth bundle and a sealed clay jar held to his chest, storybook style`
+
+### 芙洛阿嬤 `flo`
+八十一歲，女，1.46 公尺。外孫在門裡，她說不出名字。主線 `m7-count-yourselves` 提過，這裡是第一次有對白。出場：`q7-bean-soup-vote`、`q7-flo-candy`、`q7-wet-rope`。
+- 臉與髮：圓臉，皺紋很深，滿頭白髮挽成小髻，沒有牙齒，笑起來露出粉紅色牙齦。
+- 衣著：深藍色棉襖，灰圍裙，大釦子。
+- 隨身物：一塊每天晚上換紙的舊糖、一支湯匙。
+- 姿態與脾氣：坐得很直，說話慢，耳朵很好。
+- 關係：羅比的阿嬤，跟著達奇的麵粉車來的。
+- 立繪：需要，四種表情（平常、驚訝、溫柔、難過）。
+- 地圖：現用 `elder`，應改成矮小、挽髻、圍灰圍裙的老人家。
+- 外觀：`a tiny 81-year-old medieval grandmother, round deeply wrinkled face, white hair in a small bun, toothless pink-gummed smile, dark blue padded jacket, grey apron with one big button, a small paper-wrapped candy in her hand, storybook style`
+
+### 達奇 `dutch`
+四十五歲，男，1.78 公尺。釘桶子的，也推車。出場：`q7-bean-soup-vote`、`q7-kids-watch`、`q7-thirty-five-lines`。主線已經有名字，立繪請跟主線共用。
+- 臉與髮：方臉，短短的鬍渣，濃眉，額頭常有木屑。
+- 衣著：捲袖子的土黃襯衫，皮圍裙。
+- 隨身物：一把鐵鎚，圍裙袋裡的木釘。
+- 姿態與脾氣：說話一句一下，像釘釘子；走路很大聲，錯了會收回去。
+- 關係：孩子們叫他達奇叔叔。
+- 立繪：需要，三種表情（平常、驚訝、難過）。
+- 地圖：本批不單獨站在地圖上。
+- 外觀：`a sturdy 45-year-old medieval barrel maker, square stubbled face, thick eyebrows, wood shavings in his hair, rolled-up mustard shirt, leather apron with wooden pegs, iron hammer, storybook style`
+
+### 剪羊毛的阿姨 `shearer`
+五十歲上下，女，1.62 公尺。沒有名字，大家都這樣叫。出場：`q7-bean-soup-vote`、`q7-half-bowl`、`q7-thirty-five-lines`、`q7-finn-needles`。
+- 臉與髮：寬臉，晒紅的兩頰，褐色頭髮包在頭巾裡，衣服上黏著羊毛。
+- 衣著：米色厚毛衣，棕色長裙。
+- 隨身物：一把大剪刀（收在皮套裡）、一根羊骨頭磨的針。
+- 姿態與脾氣：嗓門大，罵人快，發現錯了也道歉得快。
+- 關係：跟裁縫、芙洛阿嬤的帳篷相鄰。
+- 立繪：需要，三種表情（平常、驚訝、難過）。
+- 地圖：本批不單獨站在地圖上。
+- 外觀：`a loud warm-hearted 50-year-old medieval sheep shearer, broad sun-reddened face, brown hair under a kerchief, cream wool sweater covered in tufts of fleece, brown skirt, shears in a leather sheath, storybook style`
+
+### 裁縫 `tailor`
+三十八歲，女，1.64 公尺。沒有名字。出場：`q7-bean-soup-vote`、`q7-thirty-five-lines`、`q7-finn-needles`。
+- 臉與髮：尖下巴，黑髮編成一條辮子盤在頭上，眉毛常常抬著。
+- 衣著：深紫色背心，白襯衫，領口別一排別針。
+- 隨身物：一根針、一捲線、布尺。
+- 姿態與脾氣：講話俐落，會想到最壞的情形。
+- 關係：營地裡大家的破衣服都找她。
+- 立繪：需要，兩種表情（平常、驚訝）。
+- 地圖：本批不單獨站在地圖上。
+- 外觀：`a brisk 38-year-old medieval tailor, pointed chin, black braid pinned around her head, raised eyebrow, dark purple vest, white shirt with pins along the collar, needle and thread, storybook style`
+
+### 要當第一名的弟弟 `first-boy`
+七歲，男，1.20 公尺。沒有名字。出場：`q7-bean-soup-vote`、`q7-kids-watch`、`q7-wet-rope`（人群）。主線七年級上出現過的那個弟弟，請跟主線共用。
+- 臉與髮：圓眼睛，門牙缺一顆，栗色頭髮翹起一撮。
+- 衣著：太大的藍外衣，袖子捲三層。
+- 隨身物：一根麥稈。
+- 姿態與脾氣：排隊一定擠到最前面；認真起來聲音很小。
+- 關係：米雅、羅瑞他們的玩伴。
+- 立繪：需要，三種表情（平常、驚訝、溫柔）。
+- 地圖：本批不單獨站在地圖上。
+- 外觀：`an eager 7-year-old medieval boy, round eyes, missing front tooth, chestnut hair with one tuft sticking up, oversized blue tunic with rolled sleeves, storybook style`
+
+### 米雅 `mia`
+十一歲，女，1.42 公尺。守木樁的孩子裡最大的。出場：`q7-kids-watch`。
+- 臉與髮：瘦長臉，兩條深棕色辮子，眼神很直。
+- 衣著：灰色斗篷，深綠裙子，厚襪子。
+- 隨身物：炭筆、開會用的紙條。
+- 姿態與脾氣：說話短，不讓步，會照顧小的。
+- 關係：六個孩子的主席。
+- 立繪：需要，三種表情（平常、堅定、溫柔）。
+- 地圖：本批不單獨站在地圖上。
+- 外觀：`a serious 11-year-old medieval girl, narrow face, two dark brown braids, steady eyes, grey cloak, dark green skirt, thick socks, charcoal stick in hand, storybook style`
+
+### 羅瑞 `rory`
+九歲，男，1.32 公尺。出場：`q7-kids-watch`。
+- 臉與髮：雀斑，薑黃色頭髮壓在毛線帽底下。
+- 衣著：紅褐色短外衣，褲腳太短，露出腳踝。
+- 隨身物：一盞有鐵罩的小燈（大人點好的）。
+- 姿態與脾氣：腳冷也不說，遇到事情先站著看。
+- 關係：迪迪常抓著他的衣角，不是親兄弟。
+- 立繪：需要，兩種表情（平常、驚訝）。
+- 地圖：本批不單獨站在地圖上。
+- 外觀：`a freckled 9-year-old medieval boy, ginger hair under a knitted cap, russet jacket, too-short trousers showing his ankles, holding a shuttered lantern, storybook style`
+
+### 迪迪 `didi`
+六歲，男，1.12 公尺。孩子裡最小的，不識字。出場：`q7-kids-watch`。
+- 臉與髮：圓臉，兩頰紅，淺棕色細軟頭髮。
+- 衣著：淡黃長衣，外面披一條毯子。
+- 隨身物：懷裡抱著一根備用木樁。
+- 姿態與脾氣：想到什麼就說，一句一句說得很清楚。
+- 關係：跟著羅瑞。誰睡著了，劇本沒有說，圖也請不要畫出來。
+- 立繪：需要，三種表情（平常、驚訝、溫柔）。
+- 地圖：本批不單獨站在地圖上。
+- 外觀：`a small 6-year-old medieval boy, round rosy face, fine light brown hair, pale yellow tunic, blanket around his shoulders, hugging a wooden stake, storybook style`
+
+### 貝娜 `bena`
+四十歲，女，1.60 公尺。帳篷東邊那一家。出場：`q7-walking-curtain`。
+- 臉與髮：圓鼻子，深金色頭髮用布條綁起來，說話時三根手指頭常舉著。
+- 衣著：橘紅色外衣，藍格子圍裙。
+- 隨身物：一個醃蘿蔔的空罐子。
+- 姿態與脾氣：說話快，氣上來得快，笑起來也快。
+- 關係：媽媽年輕時在關外的梨園煮飯。
+- 立繪：需要，四種表情（平常、驚訝、難過、溫柔）。
+- 地圖：本批不單獨站在地圖上。
+- 外觀：`a quick-talking 40-year-old medieval woman, round nose, dark blonde hair tied with a cloth strip, orange-red jacket, blue checked apron, holding an empty pickle jar and three raised fingers, storybook style`
+
+### 賀曼阿公 `herman`
+七十六歲，男，1.68 公尺。帳篷西邊那一家，睡著了會滾。出場：`q7-walking-curtain`。
+- 臉與髮：長下巴，白眉毛很長，頭頂稀疏，翹起幾根。
+- 衣著：灰背心，條紋睡衣，厚襪子。
+- 隨身物：一頂軟帽；半邊臉上的麵粉（只有做完守夜那天早上）。
+- 姿態與脾氣：愛發誓，坐得很直；錯了會自己走過去說。
+- 關係：蜜娜的阿公，太太不在了。
+- 立繪：需要，四種表情（平常、驚訝、難過、溫柔）。
+- 地圖：本批不單獨站在地圖上。
+- 外觀：`a dignified 76-year-old medieval grandfather, long chin, long white eyebrows, thin tufts of white hair, grey vest over a striped nightshirt, thick socks, soft cap in his hands, flour on one cheek, storybook style`
+
+### 蜜娜 `mina`
+八歲，女，1.26 公尺。賀曼的孫女。出場：`q7-walking-curtain`。
+- 臉與髮：小臉，黑色短髮，常低著頭。
+- 衣著：淡藍長衣，外面罩太大的背心。
+- 隨身物：記數目的小紙。
+- 姿態與脾氣：很小聲，做錯一點點就睡不著。
+- 關係：賀曼阿公的孫女，媽媽也在營地。
+- 立繪：需要，兩種表情（難過、溫柔）。
+- 地圖：本批不單獨站在地圖上。
+- 外觀：`a shy 8-year-old medieval girl, small face, short black hair, pale blue dress under an oversized vest, a small slip of paper in her hands, storybook style`
+
+### 藍迪 `randy`
+〈徒弟的碗做得比師傅好〉。陶匠路克從前的徒弟，那天晚上十三歲，被賽勒斯叫出去，後來在大窯做了十年碗，現在是師傅。二十八歲，男，1.80 公尺，左撇子。
+- 臉與髮：長臉，招呼人以前會先低頭；黑褐色短髮，髮尾沾著白泥
+- 衣著：洗得很乾淨的灰藍長衫，袖子捲到手肘；新的皮圍裙，口袋裡有兩顆糖
+- 隨身物：一個貼了紙的舊木箱，裡面十五個碗
+- 姿態與脾氣：客氣，怕傷到人，心裡有事就一直擦手；坐矮凳的時候膝蓋頂到下巴
+- 關係：路克的徒弟；波莉的玩伴，欠她兩顆糖十五年
+- 立繪：neutral、sad、smile
+- 地圖：先借用 `man`（這條沒有放立牌，出場在劇本裡）
+- 外觀：`a tall gentle medieval potter of twenty-eight, long face, short dark brown hair with dried white clay at the tips, grey-blue long tunic with sleeves rolled to the elbows, new leather apron, wiping his hands on a cloth, holding a slightly crooked bowl in his LEFT hand`
+
+### 小貴 `guy`
+### 餵雞的小貴 `guy`
+〈老梨樹接上別人的枝條〉。跟著營地搬來的孩子，每天來看老梨樹；後來在樹旁邊埋了一顆梨核。六歲，男，1.14 公尺。
+- 臉與髮：圓臉，很大的耳朵，黑色短髮睡得扁扁的
+- 衣著：太大的褐色舊外套，圍巾繞兩圈；一隻腳紅襪子，另一隻腳沒有（那隻給樹穿了）
+- 隨身物：一截插在土裡的小樹枝
+- 姿態與脾氣：說話很小聲，問的問題大人都答不出來
+- 立繪：neutral、surprised
+- 地圖：先借用 `boy`；〈三顆蛋欠了十五年〉做完後在梨攤旁邊餵雞
+- 外觀：`a small quiet six-year-old medieval boy, round face, big ears, flattened short black hair, oversized old brown coat, scarf wrapped twice, one red sock, crouching beside a twig stuck in the soil`
+
+### 吉博 `gib`
+### 鋪路的大鬍子（吉博，還沒說出名字以前） `gib`
+### 大鬍子（吉博） `gib`
+〈小時候的朋友長鬍子了〉。賽勒斯那一夜叫出來的三十九個人之一，當時九歲，後來忘了自己的名字，現在二十四歲，在關口的工班鋪路，工人都叫他大鬍子。奧利從前最好的朋友。男，1.88 公尺。
+- 臉與髮：深棕色大鬍子鋪到胸口，眉毛粗，眼睛圓圓的，還看得出小時候的樣子
+- 衣著：沾滿石粉的灰褐色短外套，皮帶上插一把錘子，一雙好大的舊皮靴
+- 隨身物：一顆泥燒的彈珠，上面有一道彎彎的藍紋
+- 姿態與脾氣：動作慢，怕踩壞東西；專心的時候舌頭會從嘴角伸出一點點，自己不知道
+- 立繪：neutral、surprised
+- 地圖：先借用 `man`
+- 外觀：`a very tall broad young medieval road-paver of twenty-four, huge dark brown beard down to his chest, round gentle eyes, grey-brown short jacket covered with stone dust, a hammer in his belt, enormous old leather boots, holding a small clay marble with a curved blue streak`
+
+### 奧利 `ollie`
+〈小船名冊對上了門〉已經出門，這裡第一次站在地圖上。停在九歲，男，1.24 公尺。
+- 臉與髮：圓臉，淺棕色短髮，前面有一撮翹起來
+- 衣著：米色長衫，藏青背心，釦子常常扣錯一顆
+- 隨身物：一根量圓圈的繩子，一口袋的泥彈珠
+- 姿態與脾氣：很守規則，講話兇，心很軟
+- 立繪：neutral、determined、smile
+- 地圖：先借用 `boy`
+- 外觀：`a short nine-year-old medieval schoolboy, round face, light brown hair with one tuft sticking up, cream tunic, navy vest with one button done up wrong, a loop of string in his hand, kneeling beside a circle drawn in the dirt`
+
+### 傑普 `jep`
+〈船工從二樓吊下籃子〉。三燈港的船工，只會說海語。三十四歲，男，1.85 公尺。
+- 臉與髮：方臉，曬紅的鼻子，沙黃色短髮，鬍渣
+- 衣著：深藍粗毛衣，捲起的帆布長褲，腳上一長一短的黃綠色毛襪，靴子提在手裡
+- 隨身物：小木刻刀；脖子上一條綠毛線編的項鍊，掛著兩顆梨
+- 姿態與脾氣：個子大，走路輕，很怕失禮
+- 立繪：neutral、smile
+- 地圖：先借用 `shipwright`
+- 外觀：`a big square-faced medieval ship carpenter of thirty-four, sun-reddened nose, short sandy hair, stubble, dark blue rough sweater, rolled canvas trousers, mismatched yellow-green wool socks, boots held in one hand, a green braided yarn necklace with two pears on it`
+
+### 諾恩 `noen`
+地圖上已經有他的痕跡 `tr-lost-traveler`。〈諾恩的地圖漏了一個村〉讓他正式出場。三十五歲，男，1.76 公尺。
+- 臉與髮：長臉，細框圓眼鏡可有可無，褐色頭髮梳得很整齊，中間分線很直
+- 衣著：深綠長外套，領子扣到最上面，靴子擦得很亮
+- 隨身物：長長的皮筒、一張摺線磨白的舊地圖、小圓規
+- 姿態與脾氣：很客氣，很固執，相信紙多過相信自己的腳
+- 立繪：neutral、surprised、determined
+- 地圖：先借用 `man`
+- 外觀：`a polite stubborn medieval map-carrier of thirty-five, long face, neatly parted brown hair, dark green long coat buttoned to the top, polished boots, a long leather map tube on his back, holding a large worn folded map and a small pair of compasses`
+
+### 蓋文（晚梨村織布的一家） `gavin`
+### 莎莉 `sally`
+### 安妮 `annie`
+### 安琪 `angie`
+織布的一家，〈小船名冊對上了門〉已經出門。年齡都停在 415 年一月。
+- 蓋文：四十歲，瘦高，灰布鞋，捲袖子，嘴巴張著在唱歌。地圖借 `man`
+- 莎莉：三十八歲，紅鞋帶，頭髮包布巾，手指上總是纏著一段紅線。地圖借 `woman`
+- 安妮、安琪：九歲，雙胞胎，長得一模一樣，同色的淺黃裙子。安妮的辮子綁在右邊，安琪綁在左邊。畫面上不要分出誰比較大。地圖借 `girl`
+- 外觀（雙胞胎）：`identical nine-year-old medieval twin girls, round faces, light brown hair in a single side braid (one on the right, one on the left, mirrored), pale yellow dresses, each holding one corner of a red flowered cloth`

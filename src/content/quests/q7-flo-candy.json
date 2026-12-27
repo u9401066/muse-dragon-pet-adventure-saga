@@ -1,0 +1,362 @@
+{
+  "questId": "q7-flo-candy",
+  "title": "芙洛阿嬤挑一塊糖",
+  "curriculum": [
+    "社 公Ba-IV-1"
+  ],
+  "grade": 7,
+  "thread": "daily",
+  "status": "published",
+  "zone": "pear-pass",
+  "giver": "芙洛阿嬤",
+  "note": "芙洛阿嬤站在糖罐前面，挑了一個早上。她要買給外孫，可是她說不出外孫叫什麼名字。",
+  "needs": [
+    "done:m7-count-yourselves"
+  ],
+  "cast": {
+    "flo": "芙洛阿嬤",
+    "finn": "芬恩"
+  },
+  "beats": [
+    {
+      "object": "flo-stall",
+      "at": "a01",
+      "until": "b01",
+      "objective": "十月十四日中午，芬恩的攤子前面排了好長的隊伍，都不會動。去看看最前面是誰"
+    },
+    {
+      "object": "flo-stall",
+      "at": "b01",
+      "objective": "陪芙洛阿嬤把記得的事一樣一樣寫下來，再去挑糖"
+    }
+  ],
+  "adds": [
+    {
+      "id": "flo-stall",
+      "kind": "npc",
+      "sprite": "elder",
+      "name": "芙洛阿嬤",
+      "at": [
+        8,
+        11
+      ],
+      "when": "before",
+      "talk": [
+        "「不要催，我今年八十一歲了。」芙洛阿嬤說。她前面的糖罐，蓋子一直沒有蓋上。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "finn-pass",
+      "ending": "with-a-thumbprint",
+      "talk": [
+        "「有指印的糖，賣得最快。」芬恩說，「大家說，那表示阿嬤試過了。“Tested by Flo!”」"
+      ]
+    },
+    {
+      "object": "finn-pass",
+      "ending": "hard-as-a-stone",
+      "talk": [
+        "「我又去批了一罐最硬的，也賣光了。」芬恩說，「大家都要買那種，可以放在口袋裡等很久的。“Good for waiting!”」"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "麥芽糖不是用蜂蜜做的",
+    "kind": "word",
+    "text": "麥芽糖的甜，是從麥子來的。小麥泡了水發芽，芽裡面會長出一種東西，能把煮熟的糯米裡的澱粉慢慢變成糖。做的人把麥芽切碎，跟糯米飯拌在一起，放在溫溫的地方等幾個鐘頭，再把流出來的汁擠出來，用小火熬到又黃又黏。整鍋沒有放一顆砂糖，也沒有蜂蜜。臺灣的夜市現在還看得到麥芽糖夾餅乾。你也可以自己試：把一口白飯放在嘴裡，慢慢嚼久一點，會愈來愈甜，那是口水也在做差不多的事。",
+    "sketch": [
+      "小麥發芽",
+      "拌糯米飯",
+      "熬成糖"
+    ],
+    "sources": [
+      "https://www.foodnext.net/life/health2/paper/5739105654",
+      "https://www.mirrormedia.mg/story/20190122bus002"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "十月十四日中午，七個早上都數完了，明天一大早你們就要出發。芬恩的攤子前面排了好長的隊伍，要買鞋帶的，要買線的，要買餅乾帶在路上吃的。隊伍從剛才到現在，一步也沒有動過。",
+      "en": "It is noon on October fourteenth. Tomorrow morning you leave. There is a long line in front of Finn's stall. For a long time, it hasn't moved at all.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "站在最前面的是芙洛阿嬤。她面前放著一個大玻璃罐，裡面是一塊一塊的麥芽糖，每一塊都用紙包著。她拿起一塊，對著太陽照一照，用拇指壓一下，放回去，再拿起一塊。",
+      "en": "Granny Flo is standing at the front. Before her is a big jar of malt candy, each piece in its own paper. She takes one, holds it up to the sun, presses it with her thumb, and puts it back.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "Excuse me, Granny. 這是第三十一塊。……它們都是同一鍋煮出來的，I promise.",
+      "en": "Excuse me, Granny. That's number thirty-one. They all came out of the same pot, I promise.",
+      "listen": "promise",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "flo",
+      "text": "同一鍋的也不一樣。我養了四個小孩，也是同一鍋的，你去看，哪有一樣？",
+      "en": "Things from the same pot can still be different. I had four children. They came from the same pot, too. Are any of them the same?",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "後面的人笑了，又嘆氣。小龍坐在攤子底下，仰著頭，等有沒有哪一塊會掉下來。你走過去，看見阿嬤的手指黏黏的，糖都被她握軟了，紙也黏住了。她的眼睛卻不像在挑糖，像在看很遠的地方。",
+      "en": "People laugh, and then they sigh. The dragon sits under the stall and hopes something will fall. Granny Flo's fingers are sticky. But her eyes aren't really on the candy. They are looking at something far away.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "阿嬤，妳是要買給誰的？要是買給我，不用挑，整罐都可以。",
+      "en": "Who is it for, Granny? If it's for me, you don't have to choose. I'll take the whole jar.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "flo",
+      "text": "買給我外孫的啦。你們明天不是要進去？他在裡面。他叫……",
+      "en": "It's for my grandson. You're going in tomorrow, aren't you? He's in there. His name is...",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "她的嘴巴張著，停在那裡。旁邊的人都不說話了。阿嬤的嘴唇動了動，試了一個音，搖搖頭，又試了一個。過了一會兒，她把嘴巴閉起來，低頭把手上那塊糖的紙重新包好，包得很仔細，四個角都摺進去。",
+      "en": "Her mouth stays open. Nobody around her speaks. She tries one sound, shakes her head, and tries another. Then she closes her mouth. She wraps the candy again, very carefully, and folds in all four corners.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "flo",
+      "text": "……等一下就會想起來。它就在這裡，舌頭這邊。十五年了，每天都說等一下。",
+      "en": "It'll come to me in a minute. It's right here, on my tongue. For fifteen years, I've been saying, \"In a minute.\"",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "choice",
+      "prompt": "你站在她旁邊。隊伍還在等。你怎麼做？",
+      "options": [
+        {
+          "text": "問她：「那您記得他什麼？」",
+          "next": "a11a"
+        },
+        {
+          "text": "先什麼也不說，搬一張凳子給她坐",
+          "next": "a11b"
+        }
+      ]
+    },
+    "a11a": {
+      "type": "line",
+      "speaker": "flo",
+      "text": "記得他什麼？……那可多了。你有沒有空？你要是有空，我說給你聽。",
+      "en": "What do I remember? Oh, so much. Do you have time? If you have time, I'll tell you.",
+      "next": "a12"
+    },
+    "a11b": {
+      "type": "narration",
+      "text": "她坐下來，拍拍膝蓋。後面有人說，阿嬤慢慢挑，我們先去吃麵餅，等一下再來。隊伍就這樣散開了，一個也沒有抱怨。阿嬤看看你，自己說起來了：「他啊，他很會吃。」",
+      "en": "She sits down. \"Take your time, Granny,\" says someone in the line. \"We'll go and eat first.\" One by one, they walk away, and nobody complains. She looks at you and begins by herself. \"That boy could really eat,\" she says.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "芬恩把罐子推到旁邊，拿出紙，說他今天休息，不賣了，賣也賣不動。你拿起炭筆。阿嬤說她不識字，她說什麼，你就照寫，說錯的也要寫，不可以幫她改得比較好聽。",
+      "en": "Finn pushes the jar aside and gives you some paper. His shop is closed, he says. Granny Flo can't read or write. \"Write down just what I say,\" she tells you. \"Even the wrong parts. Don't make it sound better.\"",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "她說得很快，想到什麼說什麼，有時候說到一半，又回頭去改前面的。你寫了滿滿兩張。寫完，你把紙鋪平，從頭念一遍給她聽。念到有的地方，她就笑；念到有的地方，她就把頭轉過去看羊。",
+      "en": "She talks fast, and sometimes she goes back and changes things. You fill two pages. Then you read it all back to her. At some parts she laughs. At some parts she turns her head and looks at the sheep.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "芙洛阿嬤記得的事",
+      "text": "（芙洛阿嬤說，我寫。照原話，沒有改。）\n\n名字：想不起來。先空著。\n年紀：關門那年，七歲。不對，八歲。他過生日的時候，我蒸了一個糕，他把上面的梨乾全部挖走，剩下一個洞。我記得那個洞。\n\n他愛吃麥芽糖。不咬，用含的，含到只剩下一點點，還要拿出來給我看，說：「阿嬤，妳看，還有。」\n有一次他拿著一塊出去玩，回來只剩半塊。我問他，另外半塊呢？他說給人了。給誰，他有說。我忘了。\n\n他睡覺會踢被子。他回家的時候，冬天我一個晚上要起來四次。第一次蓋肚子，第二次蓋腳，第三次連枕頭都要找。第四次我乾脆不睡了，坐在旁邊看他踢。他踢得很有力氣，我想，這個孩子以後很會走路。\n\n他寫字很用力，紙的背面都是凸的。寫什麼我看不懂，我就摸背面，摸到凸凸的，就說寫得很好。\n\n他怕黑，可是他不會說怕黑。他說：「阿嬤，妳一個人睡會不會怕？我陪妳。」\n\n臉：圓的。……眼睛像他媽媽。鼻子像誰，不知道。這幾年我每天晚上都想一遍他的臉，想到最近，有一點像隔壁賣布的小兒子。我怕我想錯了。\n\n我口袋裡有一塊糖，本來是要給他的。他那年住在村裡的學堂，放假才回來。最後那一次出門，我說，乖，回來再給你。他走到門口，又走回來，問我是哪一種顏色的紙。我說你回來就知道。\n那塊糖不能吃了，早就壞了。可是我每天晚上還是給它換一張紙。換到現在，裡面剩下多大，我也沒有看。\n\n以上。\n你問我怕什麼？\n我怕他出來，我站在他面前，叫不出來。",
+      "questions": [
+        {
+          "id": "q7-flo-candy-p01-1",
+          "level": "interpret",
+          "prompt": "「給誰，他有說。我忘了。」阿嬤說這一句的時候，最可能是什麼心情？",
+          "choices": [
+            "覺得那是小孩子的事，忘了也沒關係",
+            "生外孫的氣，怎麼把糖分給不認識的人",
+            "怪自己，他明明說過，她卻沒有記住",
+            "不太相信，那半塊說不定是他自己吃掉的"
+          ],
+          "answer": 2,
+          "explanation": "她沒有只說「我忘了」，還特別加一句「他有說」。後面她又說怕自己想錯、怕叫不出他來，她一直在怪的是自己。"
+        },
+        {
+          "id": "q7-flo-candy-p01-2",
+          "level": "infer",
+          "prompt": "他說「阿嬤，妳一個人睡會不會怕？我陪妳。」最可能是什麼意思？",
+          "choices": [
+            "他自己怕黑，不好意思直接說",
+            "他覺得阿嬤的膽子比他還小",
+            "他嫌自己的床太小，會踢到牆",
+            "他想半夜起來，去找糖果吃"
+          ],
+          "answer": 0,
+          "explanation": "前面一句阿嬤就說了，他怕黑，可是他不會說怕黑。他換了一個說法，阿嬤聽得懂。"
+        },
+        {
+          "id": "q7-flo-candy-p01-3",
+          "level": "interpret",
+          "prompt": "阿嬤為什麼特別說「我怕我想錯了」？",
+          "choices": [
+            "她記錯他的年紀，怕被外孫笑",
+            "她想了太多次，分不清哪些是真的",
+            "賣布的小兒子跟外孫是好朋友",
+            "她怕外孫長大了，臉跟八歲的時候不一樣"
+          ],
+          "answer": 1,
+          "explanation": "她每天晚上都想一遍，想久了，臉好像跟別人的混在一起。她老實說出來，沒有假裝自己記得很清楚。"
+        },
+        {
+          "id": "q7-flo-candy-p01-4",
+          "level": "evaluate",
+          "prompt": "名字那一格是空的。這張紙對明天進去找人的你們，有沒有用？",
+          "choices": [
+            "沒有用，沒有名字就不可能認出是誰",
+            "沒有用，因為阿嬤記錯了好幾件事",
+            "有用，只要照著那張圓臉去找就可以",
+            "有用，愛含糖、會踢被子，可以拿來問人"
+          ],
+          "answer": 3,
+          "explanation": "他怎麼吃糖、怎麼睡覺，跟他住過的人都會知道，問得到。臉阿嬤自己都說怕想錯，反而不能只靠那一樣。"
+        }
+      ],
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我有認識一個會踢被子的。……是我。可是我不是圓的。好啦，有一點圓。",
+      "en": "I know somebody who kicks off blankets. Me. But I'm not round. All right, a little round.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "阿嬤從口袋裡拿出那塊糖，放在你的手心。好輕。紙是新的，昨天晚上才換的，藍色，上面有小小的星星。她說她八十一歲了，記性跟牙齒一樣，一顆一顆自己走掉，也不跟她說一聲。",
+      "en": "Granny Flo takes the old candy out of her pocket and puts it in your hand. It weighs almost nothing. The paper is new, blue with small stars. \"My memory is like my teeth,\" she says. \"One after another, they leave without saying goodbye.\"",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "換了五千多次的紙",
+      "text": "「你們年輕人，」芙洛阿嬤說，「一定覺得，自己的外孫，怎麼會連名字都忘記。」\n\n你說沒有，你沒有這樣覺得。你想起羅德，想起你自己手札上那一行空白，你看了幾百次，還是空白。\n\n「剛開始我好氣。」她說，「氣自己。我就坐在床上罵，芙洛，妳這個老糊塗，妳給我想起來。罵了三個月。後來有一天晚上，我在換糖紙，手自己就摺起來了，四個角，先摺左邊，再摺右邊，最後面留一點點尾巴。」\n\n她拿一張紙，摺給你看。真的留了一小截，像兔子的尾巴。\n\n「我想，奇怪，我怎麼會這樣摺？人家包糖都兩邊扭一扭就好了。」她說，「然後我就想起來了。他手小，扭得緊的他打不開，急得一直叫阿嬤。我才給他留這個尾巴，一拉就開。」\n\n小龍把頭放在她的膝蓋上，她順手就摸起來了，摸牠的耳朵後面，摸得很準。\n\n「名字是走了。」阿嬤說，「可是你看，我的手還認得他。晚上我聽見風吹門簾，人還沒有醒，手就伸出去了，去幫他拉被子。隔壁床的那位太太，被我蓋過好多次，她後來都不生氣了。」\n\n「那妳是不是每天都換紙？」小龍問，「換了十五年？」\n\n「五千多次吧。」阿嬤說，「我不會算。反正紙很便宜。」\n\n芬恩一直在擦那個玻璃罐，擦了好久，已經很乾淨了，他還在擦。他清了清喉嚨，說那塊舊的，不能給小孩吃，吃了會肚子痛。阿嬤說她知道啊，她又不是真的糊塗，不然她今天站在這裡幹什麼？\n\n「所以要買一塊新的。」她說，「可是要買哪一塊？」\n\n她低頭看那個罐子，眉頭又皺起來了。\n\n「明天是給他的第一塊。十五年才一塊。我怕挑錯。」",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "原來是這樣。你和芬恩把罐子裡的糖全部倒出來，一塊一塊排在布上，六排。阿嬤這次沒有拿起來照太陽。她先看你寫的那張紙，請你把吃糖的那一段，再念一次。",
+      "en": "So that's why. You and Finn lay out all the candy on a cloth, in six rows. This time she doesn't hold it up to the sun. \"Read me that part again,\" she says. \"The part about how he eats it.\"",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "flo",
+      "text": "他用含的，不用咬的。那太軟的不行，一下子就沒有了。要硬一點，放得久的。……他還要拿出來給人家看。",
+      "en": "He doesn't bite it. He keeps it in his mouth. So not a soft one, it would be gone too fast. A hard one that lasts. He likes to take it out and show people, too.",
+      "listen": "hard",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "她用拇指一塊一塊壓過去。軟的往左邊放，硬的往右邊放，後來右邊剩下兩塊。一塊方方正正，硬得連拇指都壓不出印子；另外一塊歪歪的，她早上就壓過一次，上面有一個清清楚楚的指印。",
+      "en": "She presses each piece with her thumb, soft ones to the left, hard ones to the right. In the end, there are two. One is neat, and so hard that her thumb leaves no mark at all. The other is crooked, with a clear thumbprint on it.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "Two left! 終於！再挑下去，太陽就要下班了。",
+      "en": "Two left! At last! If this takes any longer, the sun will finish work and go home.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "choice",
+      "prompt": "阿嬤抬頭看你：「你說呢？」",
+      "options": [
+        {
+          "text": "有指印的那一塊。他一看就知道是您壓過的",
+          "next": "x01"
+        },
+        {
+          "text": "沒有印子的那一塊。最硬，可以含最久",
+          "next": "y01"
+        }
+      ]
+    },
+    "x01": {
+      "type": "narration",
+      "text": "阿嬤把那塊歪歪的糖拿起來，自己的拇指放進那個印子裡，剛剛好。她笑了，露出粉紅色的牙齦。她說，也對，他小時候喝粥，看見碗邊有我的指頭印，才肯喝，說那碗是阿嬤吹過的，不燙。",
+      "en": "She picks up the crooked one and puts her thumb in the mark. It fits. She laughs. \"When he was small,\" she says, \"he looked for my thumb mark on his bowl. Then he knew that I had blown on it, and it wasn't hot.\"",
+      "next": "x02"
+    },
+    "x02": {
+      "type": "narration",
+      "text": "她把糖包好，四個角摺進去，留一小截尾巴，沒有馬上交給你。她說，明天早上再給你，今天晚上，她還要再換一次紙。舊的那一塊，她放回口袋。芬恩不收她的錢，她把一枚銅幣壓在罐子底下，壓得很用力。",
+      "en": "She folds in the four corners and leaves a little tail. \"I'll give it to you tomorrow,\" she says. \"I want to change the paper one more time tonight.\" Finn won't take her money, so she pushes a coin under the jar.",
+      "next": "x03"
+    },
+    "x03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那剩下的那些，差不多每一塊都有妳的指印耶。……要不要我幫忙處理？",
+      "en": "But now almost all the others have your thumbprint on them. Do you want me to take care of those?",
+      "next": "end1"
+    },
+    "end1": {
+      "type": "ending",
+      "endingId": "with-a-thumbprint",
+      "title": "有指印的那一塊",
+      "entry": "名字那一格是空的，底下寫了滿滿兩張：他含糖不咬，會踢被子，怕黑不說怕黑。芙洛阿嬤的手還記得怎麼包糖給他，四個角摺進去，留一截尾巴，一拉就開。她挑了有自己指印的那一塊。今天晚上她還要再換一次紙，明天早上才交給我。那兩張紙，我摺好放在背包最裡面。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 15
+        }
+      ]
+    },
+    "y01": {
+      "type": "narration",
+      "text": "阿嬤拿起那塊方方正正的，敲一敲凳子，叩叩兩聲，很硬。她點點頭。她說，也對，他要是含得久，就會在旁邊坐得久；坐得久，她就可以多看他一下，慢慢看，說不定看著看著，就想起來了。",
+      "en": "She knocks the neat one on the stool. It is as hard as a stone. \"Good,\" she says. \"If it lasts a long time, he'll sit beside me for a long time. Then I can look at him slowly. Maybe his name will come back while I'm looking.\"",
+      "next": "y02"
+    },
+    "y02": {
+      "type": "narration",
+      "text": "她把漂亮的紙拆掉，換上自己帶來的，四個角摺進去，留一小截尾巴。她沒有馬上交給你，說明天早上再給，今天晚上還要再換一次紙。剩下的那些，差不多每一塊上面都有一個指印。芬恩看著它們，把頭巾拉下來，蓋住眼睛，又拉上去再看一次。",
+      "en": "She takes off the pretty paper and uses her own, with a little tail. \"I'll give it to you tomorrow morning,\" she says. Almost every other piece now has a thumbprint on it. Finn pulls his headscarf down over his eyes. Then he pushes it up and looks again.",
+      "next": "y03"
+    },
+    "y03": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "……Never mind. 我寫個牌子：「阿嬤試過，都是軟的。」一定賣得掉。",
+      "en": "Never mind. I'll write a sign. \"Tested by Granny. All soft.\" They'll sell.",
+      "next": "end2"
+    },
+    "end2": {
+      "type": "ending",
+      "endingId": "hard-as-a-stone",
+      "title": "可以含最久的那一塊",
+      "entry": "叩叩兩聲，芙洛阿嬤拿糖敲凳子，敲起來像石頭。她要最硬的那一塊，外孫含得久，她就可以看他看得久一點。他的名字，她今天還是沒有想起來，她說了滿滿兩張別的事，讓我帶進去問人。芬恩在剩下的糖旁邊掛了一塊牌子：「阿嬤試過，都是軟的。」",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 15
+        }
+      ]
+    }
+  }
+}

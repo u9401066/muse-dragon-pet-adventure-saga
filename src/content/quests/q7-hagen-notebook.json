@@ -1,0 +1,836 @@
+{
+  "questId": "q7-hagen-notebook",
+  "title": "哈根替元帥記了十五年",
+  "curriculum": [
+    "國 Be-IV-1",
+    "英 Ae-IV-7",
+    "國 Ba-IV-1"
+  ],
+  "grade": 7,
+  "thread": "companion",
+  "status": "published",
+  "zone": "pear-pass",
+  "giver": "哈根",
+  "note": "哈根的本子寫滿了，一天一行，十五年都在記元帥做了什麼。羅德借去看，看得入迷，還跟你說：「這個人很固執。」",
+  "needs": [
+    "done:m7-boot-circles"
+  ],
+  "cast": {
+    "hagen": "哈根",
+    "rhodes": "羅德",
+    "finn": "芬恩"
+  },
+  "beats": [
+    {
+      "object": "hagen",
+      "at": "a01",
+      "until": "b01",
+      "objective": "九月二十三日早上，哈根趴在草地上追一張一張的紙。問他在追什麼"
+    },
+    {
+      "object": "rhodes",
+      "at": "b01",
+      "until": "c01",
+      "objective": "羅德把哈根的本子借走了，坐在石堆旁邊看得入迷。去聽聽他怎麼說"
+    },
+    {
+      "object": "finn-pass",
+      "at": "c01",
+      "until": "d01",
+      "objective": "同一天的事，也許還有別人記得。去問芬恩四二四年十月到過哪裡"
+    },
+    {
+      "object": "camp-lamp",
+      "at": "d01",
+      "until": "e01",
+      "objective": "晚上，哈根拿著一疊紙條在燈底下等你"
+    },
+    {
+      "object": "hagen",
+      "at": "e01",
+      "objective": "九月二十九日，本子只剩最後一頁。去看看哈根和元帥"
+    }
+  ],
+  "adds": [],
+  "changes": [
+    {
+      "object": "hagen",
+      "ending": "told-him",
+      "talk": [
+        "「舊的那本，元帥自己收著。」哈根說，「他每天早上看最後一頁，看到自己的名字，就點一下頭。今天早上還跟我說，字很醜。」"
+      ]
+    },
+    {
+      "object": "hagen",
+      "ending": "kept-reading",
+      "talk": [
+        "「我每天早上多說一句。」哈根說，「有人託我轉告，湯要趁熱喝。元帥說，那個人很有道理，請我替他謝謝人家。」"
+      ]
+    },
+    {
+      "object": "rhodes",
+      "ending": "told-him",
+      "talk": [
+        "「這一本是我的。」羅德把手放在本子上，「裡面有一個人很固執。……我正在改。」他把披風的扣子扣起來了，天還沒有下雨。"
+      ]
+    },
+    {
+      "object": "rhodes",
+      "ending": "kept-reading",
+      "talk": [
+        "「有一本書很好看。」羅德說，「寫一個很固執的人。看完要從頭再看一次，才看得出他有很多朋友。」"
+      ]
+    },
+    {
+      "object": "finn-pass",
+      "talk": [
+        "「“My old little book!” 你們說有用？」芬恩很高興，「第一次有人說我的帳有用。以前大家只說，芬恩，你的帳有魚味。」"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "船上的日誌",
+    "kind": "life",
+    "text": "船在海上走，船員每天都要寫日誌：幾點、風從哪裡來、船在什麼地方、看見了什麼。寫的時候不能只寫「海很可怕」，要寫浪有多高、雲是什麼樣子，因為別人要靠這些字來判斷。兩百多年前，有些船在海上一趟就走好幾年，日誌一本一本留了下來。現在研究天氣的人把那些舊日誌找出來，一行一行抄進電腦裡，就能知道那時候的海上颳什麼風、有多冷。寫的人只是記下那一天的事，他們不知道後來會有人這樣讀。",
+    "sketch": [
+      "幾月幾日",
+      "風從哪裡來",
+      "看見了什麼"
+    ],
+    "sources": [
+      "https://www.oldweather.org/"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "九月二十三日早上，風有點大。哈根趴在草地上，兩隻手各按著一張紙，左腳踩著一張，下巴底下還壓著一張。他沒有手可以跟你揮，只好用眉毛。",
+      "en": "It is a windy morning. Hagen is lying on the grass with paper under his hands, his foot, and his chin. He can't wave, so he says hello with his eyebrows.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "早啊！右邊！右邊那張！不要用踩的，那是四二一年！",
+      "en": "Good morning! On your right! Get that one! Don't step on it, it's the year 421!",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "你跟小龍追了半個早上。紙飛到木樁旁邊，飛到晾衣繩上，有一張貼在希爾薇的背後，她走來走去，自己不知道，背上寫著「元帥今天剪頭髮」。最後總算一張不少，堆在路邊，用三顆梨子壓著。",
+      "en": "You and the dragon run after the papers all morning. One is on Sylvie's back. She walks around with it and doesn't know. It says, \"The marshal cut his hair today.\"",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "那是一個很厚的本子，有的是信紙背面，有的是包糖的紙，大小都不一樣，用縫銅扣的線縫在一起。昨天夜裡，線斷了。哈根把最後一頁翻給你看，字擠著字，只剩最外面細細一條紙邊是空的。",
+      "en": "It was a very thick notebook, made of old letters and candy paper, sewn with button thread. Last night the thread broke. The last page is full, even in the corners.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "元帥做了什麼，我一天記一行，記了十五年。五千七百多行。你看，沒有地方寫了，連縫的地方都寫了。",
+      "en": "I write one line every day about what the marshal does. It's been fifteen years, more than five thousand seven hundred lines. Look, there's no room left.",
+      "listen": "fifteen",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "五千七百行！都是寫他？那有沒有寫我？我三年前就認識他了耶！",
+      "en": "Five thousand seven hundred lines! All about him? Is there anything about me?",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "有一行。「今天來了一隻龍，吃了三天份的豆子。」……我想縫一本新的。新的第一頁，要寫什麼規矩才好，我想不出來。",
+      "en": "One line. \"A dragon came today and ate three days' beans.\" I want to make a new notebook. But I don't know what rules to put on the first page.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "他要請你做的事有兩件。先把舊的排回次序，再替他看看，這十五年到底記得好不好。他說這句話的時候沒有看你，低頭在搓線。旁邊的草地上，羅德正在數木樁，從左邊數到右邊，再從右邊數回來。",
+      "en": "He wants two things. First, put the old pages in order. Then tell him if he did a good job. He doesn't look at you when he says this. He is busy with the thread.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "有四張被露水弄溼了，年份看不見。不過裡面有寫到別的事，應該排得出來。",
+      "en": "Four pages got wet, and we can't read the years. But they talk about other things. We can work out the order.",
+      "listen": "order",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "四張紙的年份都糊掉了。照紙上寫的事，從最早排到最晚",
+      "items": [
+        "「元帥問了兩次燈點了沒有。我從今天開始記。」",
+        "「第一瓶墨水用完。元帥拔掉一根白頭髮。」",
+        "「墨水第三瓶。哨站來了一個帶龍的孩子。」",
+        "「墨水第四瓶。元帥頭髮全灰，叫我老兄。」"
+      ],
+      "hint": "先找第一天，再看墨水用到第幾瓶",
+      "explanation": "「從今天開始記」只能是第一張。再看墨水，第一瓶、第三瓶、第四瓶，順著排就對了。頭髮也從一根白的，變成全部都灰。沒有寫年份，也可以看別的東西變了多少。",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "你們坐在草地上，一張一張疊。小龍負責用鼻子壓紙，牠壓得很認真，壓完，每一張的右下角都有一個溼溼的圓圈。哈根說沒關係，那就當作頁碼。你挑了十一天，加上最後一行，先抄在手札上。",
+      "en": "You sit on the grass and put the pages back together. The dragon holds them down with its nose. You choose eleven days and copy them into your own notebook.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "哈根的本子，挑出來的十一天和最後一行",
+      "text": "四一五年二月一日　元帥問我燈點了沒有。我說點了。過了半個鐘頭，他又問了一次。我從今天開始記。\n\n四一七年三月四日　元帥自己剪頭髮，後面剪壞一塊，看得見頭皮。大家都看見了，沒有人敢說。我說了。他說：「那你幫我剪。」剪完，更糟。\n\n四一八年十二月一日　元帥教一個送信的孩子綁鞋帶，教了一個下午。孩子走了，他還蹲在那裡，把自己的鞋帶也重綁一次。湯喝兩碗。\n四一九年六月九日　元帥出門。不在。不知道。\n\n四一九年六月十日　不在。不知道。\n\n\n四二一年九月二日　下大雨。元帥站在門口看雨，看了一個鐘頭，披風也沒有披。他一定是在想以前打仗的事。\n\n四二四年十月十七日　元帥整天沒有跟我說話。我在他背後叫了三次，他都沒有回頭。晚上的湯，他也沒有喝。他在生我的氣，因為我把他左腳的靴子補壞了。\n\n四二四年十月十八日　元帥穿著那雙靴子出去巡路，走路有一點歪。還是沒有跟我說話。我在門口遇到他兩次，都趕快低頭走過去。氣還沒有消。\n\n四二四年十月十九日　元帥端了一碗湯，放在我面前，站了一下，走了。這是叫我好好反省。\n\n四二六年十二月某日　我去看牙齒。不在。不知道。\n（我抄到這裡，停下來。前幾天在草地上，哈根自己說的，那年冬天他蹲在大石頭後面，看元帥對著四面八方喊名字。）\n\n四三〇年四月二日　元帥早上問我他是誰。我說了。從今天起，每天都要說。後來每天的最後，我都寫：「今天也說了。」\n（本子最後一行，四三〇年九月二十二日。）元帥數木樁。喝兩碗湯。今天也說了。",
+      "glossary": [
+        {
+          "word": "反省",
+          "meaning": "自己想一想，哪裡做得不對。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q7-hagen-notebook-p01-1",
+          "level": "infer",
+          "prompt": "「過了半個鐘頭，他又問了一次。我從今天開始記。」哈根在擔心什麼？",
+          "choices": [
+            "擔心元帥不相信他，以為他沒有去點燈",
+            "擔心自己忘東忘西，燈到底點了沒有",
+            "擔心元帥的記性，跟從前不一樣了",
+            "擔心燈油不夠，晚上點不到天亮"
+          ],
+          "answer": 2,
+          "explanation": "同一句話，隔半個鐘頭又問一次，他就開始一天記一行。往後面看，到了四三〇年，元帥連自己是誰都要問，那天他擔心的就是這件事。"
+        },
+        {
+          "id": "q7-hagen-notebook-p01-2",
+          "level": "interpret",
+          "prompt": "下面哪一句是哈根看見的，沒有加上他的猜想？",
+          "choices": [
+            "元帥站在門口看雨，看了一個鐘頭",
+            "他一定是在想以前打仗的事",
+            "他在生我的氣，因為我補壞了靴子",
+            "這是叫我好好反省"
+          ],
+          "answer": 0,
+          "explanation": "站在門口、看了多久，在旁邊的人都看得見。元帥心裡在想什麼、有沒有生氣、為什麼端湯來，都是哈根替他想的。"
+        },
+        {
+          "id": "q7-hagen-notebook-p01-3",
+          "level": "infer",
+          "prompt": "四二六年那一行寫「我去看牙齒」。跟你抄在旁邊的那一句放在一起看，這一行有什麼問題？",
+          "choices": [
+            "他把看牙齒的日子記錯了，應該是在夏天",
+            "那一年元帥沒有出門，他把兩年記成一年",
+            "看牙齒是自己的事，不該寫進元帥的本子",
+            "他其實跟著元帥去了，沒有照實寫"
+          ],
+          "answer": 3,
+          "explanation": "他自己說過，那年冬天他蹲在石頭後面看元帥喊名字，人就在旁邊，並沒有去看牙齒。連自己的本子，他也寫成不在。"
+        },
+        {
+          "id": "q7-hagen-notebook-p01-4",
+          "level": "evaluate",
+          "prompt": "他好多行都只寫「不在。不知道」。這樣寫有什麼用處？",
+          "choices": [
+            "沒有用處，只是浪費了很多紙和墨水",
+            "讀的人分得出哪幾天他沒看見",
+            "可以證明元帥那幾天真的沒做什麼事",
+            "讓人以為哈根那幾天偷懶沒有上班"
+          ],
+          "answer": 1,
+          "explanation": "不知道就寫不知道，後面讀的人才不會把空著的日子當成「沒有事」，也會更相信他有寫的那些日子。"
+        }
+      ],
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "你把「看見的」畫上橫線，「猜的」畫上圈圈。哈根湊過來看，越看臉越長。四二四年那三天，圈圈比橫線還多。他說不會吧，他一直覺得自己只寫看見的事。至於牙齒那一行，他說墨水糊掉了，看不清楚。墨水一點也沒有糊。",
+      "en": "You draw a line under what he saw, and a circle around what he guessed. \"I only write what I see!\" says Hagen. Then he looks again. In those three days, there are more circles than lines.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "choice",
+      "prompt": "新本子的第一頁要寫什麼規矩？你先給他一個主意",
+      "options": [
+        {
+          "text": "只准寫看見的，猜的一句也不要寫",
+          "next": "a13a"
+        },
+        {
+          "text": "兩種都寫，中間畫一條線隔開",
+          "next": "a13b"
+        }
+      ]
+    },
+    "a13a": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "可是，我要是都不猜，他一整天站在那裡，我就只能寫「站」。一天一個字，本子是省了。",
+      "en": "But if I never guess, and he stands there all day, I can only write \"stood.\" One word a day. I'd save a lot of paper.",
+      "next": "a14"
+    },
+    "a13b": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "一邊看見的，一邊猜的。……那我要先看看，舊的這本，猜的那邊到底猜對幾個。",
+      "en": "What I saw on one side, what I guessed on the other. Then first I want to know how many of my old guesses were right.",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "narration",
+      "text": "你說猜也可以，只要不混在一起就好。哈根點點頭，把疊好的紙放在石頭上，去找線。等你們拿著線回來，石頭上只剩下三顆梨子。本子不見了。",
+      "en": "Guessing is fine, you say, but don't mix it in. Hagen goes to look for thread. When you come back, only the three pears are on the stone. The notebook is gone.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "本子在羅德手上。他坐在石堆旁邊，背挺得很直，一頁一頁翻，翻到有趣的地方，嘴角會動一下。哈根看見了，整個人站得像一根木樁，手上的線掉了也沒有撿。",
+      "en": "Rhodes has it. He is sitting by the pile of stones, turning the pages one by one. When Hagen sees him, he stands as stiff as a post.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "這本放在石頭上，我怕風吹走。……我翻了一下。可以借我看嗎？寫得很好。",
+      "en": "This was on a stone, and I was afraid the wind would take it. I looked inside. May I borrow it? It's very good.",
+      "listen": "borrow",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "hagen",
+      "expr": "surprised",
+      "text": "報、報告元帥，可以！您看！那是……那是一個……老兵寫的。",
+      "en": "Y-yes, sir! Please read it! It was written by... by an old soldier.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "他沒有說是哪一個老兵，也沒有說寫的是誰。本子從頭到尾都只寫「元帥」，沒有名字。東境的元帥只有一位，可是羅德抬起頭來，臉上只有一種很單純的好奇，像在問一本書好不好看。",
+      "en": "He doesn't say which soldier, or who it is about. The book only says \"the marshal.\" There is only one marshal in the East. But Rhodes looks up as if it were any other story.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "這個人很固執",
+      "text": "第二天早上，羅德又在看。第三天、第四天、第五天也是。\n\n他都坐在同一塊石頭上，都從第一頁開始看。哈根每天早上照樣先告訴他，他叫什麼名字，今天是幾月幾日。說完，羅德謝謝他，出去數木樁，數到石堆那裡，看見本子，彎下腰，說：「這是誰的？可以借我看嗎？」\n\n每天都是第一次。\n\n你坐在旁邊幫哈根縫新本子，聽他一面看一面說。\n\n「這個人很固執。」羅德說。\n\n哈根的針停了。\n\n「下大雨，他站在門口一個鐘頭，披風也不披。」羅德用手指點著那一行，「旁邊的人也不去勸一勸。」\n\n「有勸。」哈根說，「勸了四次。」\n\n「喔？」羅德抬頭，「你認識他？」\n\n「……聽人家說的。」\n\n羅德點點頭，又看下去。他看書的樣子跟數木樁一樣，一行一行，手指跟著走，誰也不准漏掉。看到「不在。不知道。」的地方，他就停一下，好像在想那幾天的那個人去了哪裡，有沒有帶夠水。\n\n他看到剪頭髮那一段，笑出聲音。你認識他這麼久，沒有聽他笑出聲音過，他笑起來像咳嗽。他伸手摸摸自己的後腦，說：「這種事真的很丟臉。我以前好像也有一次。」\n\n「真的嗎？」小龍把臉湊過去，「剪壞的是哪一邊？」\n\n「想不起來。」羅德說，「可是我一看到這裡，後面就覺得涼涼的。」\n\n哈根把頭低得好低，肩膀一抖一抖。你以為他哭了。他是在笑，笑得沒有聲音，把縫好的線又扯斷了。\n\n看到太陽偏西，羅德翻到一頁，不翻了。他把那一頁看了好幾遍，看完，把本子攤開放在膝蓋上，看著前面的白。\n\n「這個寫字的人，」他說，「他寫得很細。喝幾碗湯都寫。」\n\n「寫得太囉唆了，對不對？」哈根小聲說。\n\n「不會。」羅德說，「我是在想，他寫了這麼多年，那個固執的人知不知道，旁邊有一個人這樣在看他？」\n\n哈根沒有回答。他的手在口袋裡找東西，找了很久，什麼也沒有變出來。\n\n羅德又想了一下，自己搖搖頭。「我猜是不知道。這個人啊，走路只看前面。」\n\n說完，他從地上撿起一根麥稈，夾在那一頁，把本子闔好，放回石頭上，對齊。他說他明天要接著看。",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你怎麼不跟他說？他一直在罵自己，罵得好準喔。",
+      "en": "Why don't you tell him? He keeps telling himself off, and he's always right!",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "我本來要說的。可是他看得那麼高興。……我替他記了十五年，沒有想到，第一個讀的人是他。",
+      "en": "I was going to. But he looked so happy. I wrote it for fifteen years. I never thought that he would be the first reader.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "第五天傍晚你去收本子，順便看看麥稈夾在哪裡。是四二四年的十月，那三天。麥稈旁邊夾著一張小紙，字很硬，開頭寫著：「寫的人說，那個人在生氣。我不贊成。」哈根把那張紙看了又看，看完，照原來的地方夾回去，問你一件事。",
+      "en": "On the fifth evening, you find the straw in October, 424, at those three days. There is a small note, too, in stiff writing. \"The writer says that this man is angry. I don't agree.\" Hagen reads it again and again. Then he puts it back in the same place.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "你那天說，猜的跟看見的要分開。那三天，我一直當作是看見的。……六年了。有沒有辦法知道，那時候他是不是真的在生我的氣？",
+      "en": "You said I should keep guesses apart. For six years, I really thought that I saw him being angry at me. Is there any way to find out if he really was?",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "問羅德沒有用，他連昨天都不記得。你想了想，元帥那一天做了什麼，不是只有哈根一雙眼睛看見。哨站有十二個人，路上也會有人經過。你問哈根，那天還有誰在？他抓抓頭，說好像來過一個賣東西的。",
+      "en": "It is no use asking Rhodes. But Hagen's eyes were not the only eyes there. There were twelve men at the outpost, and people passed by. Who else was there? \"Somebody selling things, I think,\" says Hagen.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "芬恩正在把襪子一隻一隻掛起來。你問他，四二四年十月，有沒有到過東境哨站？他眼睛轉了一圈，忽然打了一個響指，整個人鑽進貨架底下，只剩兩隻腳在外面。",
+      "en": "Finn is hanging up socks. You ask if he ever went to the eastern outpost in October, 424. He thinks, snaps his fingers, and dives under his goods until only his feet are showing.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "424! My first winter in the east! 我第一次走那麼遠。Everything I sold, I wrote down. 帳本不可以丟，丟了就是丟錢！",
+      "en": "424! My first winter in the east! I had never walked so far. Everything I sold, I wrote down. If you lose the book, you lose the money!",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "你去過？我怎麼不知道？你從來沒有說過啊！",
+      "en": "You were there? Why don't I know that? You never told me!",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "You never asked, my friend! 而且那天你不在外面。有人說，有一個老兵在廚房後面削蘿蔔，削得很生氣，叫我不要過去。",
+      "en": "You never asked, my friend! And you weren't outside that day. They told me there was an old soldier behind the kitchen, cutting radishes very angrily. They told me to stay away.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "哈根低頭看自己的手，好像上面還有蘿蔔皮。芬恩翻出一本很小的帳本，封面有魚的味道，裡面都是海語。這時候小龍一直盯著哈根的帽子，牠說有豆子的味道，還有很舊的紙的味道。哈根把帽子拿下來，倒出一小包豆子。",
+      "en": "Hagen looks down at his hands. Finn finds a very small book that smells of fish. The dragon is looking at Hagen's hat. It smells beans, it says, and very old paper. Hagen takes out a little packet of beans.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "那包豆子是撤哨的時候包的，他一直當寶貝。包豆子的紙黃黃的，摺了四摺，上面有字。你認出來了，是哨站的日誌，寫的人是哥文。哈根放在頭上三年，沒有翻過來看過一次。",
+      "en": "He packed those beans when they left the outpost. The paper around them has writing on it. It is a page from the outpost's log, in Gowen's hand. It has been on Hagen's head for three years, and he has never read it.",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "包豆子的紙，和有魚味的帳本",
+      "text": "【包豆子的紙。東境哨站日誌，哥文寫】\n四二四年\n十月十五日　大雨。鹽車卡在西邊的溝裡。元帥帶三個人去推，推到半夜。四個人都溼透了。\n十月十六日　雨停。元帥著涼，打了二十一個噴嚏。我數的。佛列說二十二個，他把馬的也算進去了。\n十月十七日　元帥兩邊耳朵都塞住，聽不見。早上跟大家說過了：跟他說話要站到前面，用手比。哈根沒有來聽，他在廚房後面，不知道在忙什麼，聽說在補一隻靴子，補了三次。中午來了一個賣東西的年輕人。\n十月十八日　元帥左邊的耳朵通了。他問我，那個會掉豆子的老兵怎麼了，看見他就低頭走開。名字他說不出來，就用手比，比得很像。我說我不知道。元帥站在走廊上想了很久，又出去了一趟。\n十月十九日　元帥說，他大概做了什麼事，讓人家生氣，可是想不起來。他去端了一碗湯。他叫我不要說，我答應了。所以我只寫在這裡。\n（下面剪掉了，剪成剛好可以包一把豆子的大小。）\n\n【有魚味的帳本。芬恩寫，海語】\nOctober 17, 424. Eastern Outpost.\nSold: two spoons, one comb.\nThere was a big man on the front step. He sat there for a long time, with a warm cloth on one ear.\nI said, \"Good morning!\" He did not hear me. I said it again, louder. Nothing. Then I stood in front of him, and he smiled.\nHe did not look angry. He looked tired.\nI had no money for dinner. He gave me his soup. He watched me eat, and he pointed at my shoes. They were wet. He gave me dry straw to put inside.\nI never learned his name.",
+      "glossary": [
+        {
+          "word": "Outpost",
+          "meaning": "哨站，在邊界上守路的小屋子。"
+        },
+        {
+          "word": "comb",
+          "meaning": "梳子。"
+        },
+        {
+          "word": "straw",
+          "meaning": "麥稈，乾草。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q7-hagen-notebook-p02-1",
+          "level": "retrieve",
+          "prompt": "照芬恩的帳本寫的，那天晚上元帥的湯到哪裡去了？",
+          "choices": [
+            "給了沒有錢吃晚餐的芬恩",
+            "放到涼掉，後來倒掉了",
+            "端去廚房後面，給了哈根",
+            "元帥生氣，一口也沒有喝就走了"
+          ],
+          "answer": 0,
+          "explanation": "“He gave me his soup.” 芬恩身上沒有錢，元帥把自己那碗給了他，還看著他吃完。哈根只看見元帥沒有喝，沒看見湯去了哪裡。"
+        },
+        {
+          "id": "q7-hagen-notebook-p02-2",
+          "level": "infer",
+          "prompt": "十七日哈根在背後叫了三次，元帥都沒有回頭。最可能的原因是什麼？",
+          "choices": [
+            "元帥在推鹽車，人不在哨站",
+            "元帥氣他把靴子補壞了",
+            "元帥忘記哈根是誰了",
+            "元帥兩邊耳朵都塞住，聽不見"
+          ],
+          "answer": 3,
+          "explanation": "日誌寫那天要站到前面用手比，芬恩也寫說了兩次早安都沒有反應，站到前面，他才笑。兩份紙不約而同寫了同一件事。"
+        },
+        {
+          "id": "q7-hagen-notebook-p02-3",
+          "level": "evaluate",
+          "prompt": "芬恩寫 “He did not look angry. He looked tired.” 這兩句可以相信到什麼程度？",
+          "choices": [
+            "完全不能信，他是外地人，什麼都不懂",
+            "完全可以信，他把元帥心裡想的寫下來了",
+            "臉是他看見的，累不累還是他猜的",
+            "只能信一半，因為海語寫的比較不準"
+          ],
+          "answer": 2,
+          "explanation": "他用了 look，說的是「看起來」。他真的看見了那張臉，可是心裡怎麼樣，看臉也只能猜。好在日誌裡還有別的事可以對照。"
+        },
+        {
+          "id": "q7-hagen-notebook-p02-4",
+          "level": "interpret",
+          "prompt": "把兩份紙跟哈根的本子放在一起。十九日那一碗湯，元帥最可能是什麼意思？",
+          "choices": [
+            "要哈根好好反省，以後把靴子補好",
+            "以為哈根在生他的氣，想跟哈根和好",
+            "湯煮太多了，每個人都要多喝一碗",
+            "請哈根把湯轉交給賣東西的年輕人"
+          ],
+          "answer": 1,
+          "explanation": "哈根寫「叫我好好反省」，那是猜的。同一天的日誌寫著，元帥說自己大概做了什麼讓人家生氣，然後去端湯。"
+        }
+      ],
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "哈根把那張黃黃的紙拿得很近，又拿得很遠。讀完，他坐到草地上，帽子歪了也沒有扶。小龍問他是不是眼睛痛。他說不是，他在算，從那天到現在，他跟自己說過多少次「元帥生過我的氣」。",
+      "en": "Hagen holds the yellow paper close, and then far away. He sits down on the grass. He is counting, he says. How many times has he told himself, \"The marshal was angry at me once\"?",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "你怕他又混在一起，請他把那三天重新說一遍，說給你聽，你對著紙。哈根清清喉嚨，站直，像在報告軍情。",
+      "en": "You don't want him to mix things up again. So you ask him to tell you about those three days once more, while you check the papers. He clears his throat and stands up straight.",
+      "next": "y01"
+    },
+    "y01": {
+      "type": "testify",
+      "speaker": "hagen",
+      "prompt": "哈根重新說了四句。哪幾句跟兩份紙對不起來？",
+      "claims": [
+        {
+          "text": "十七日那天，元帥整天沒有跟我說話。"
+        },
+        {
+          "text": "我叫了他三次，他聽見了，就是不回頭。",
+          "evidence": "ears",
+          "reply": "……塞住了。二十一個噴嚏。那我站在他背後叫，跟叫一根柱子一樣嘛。"
+        },
+        {
+          "text": "他晚上沒有喝湯，是嫌那鍋湯是我煮的。",
+          "evidence": "soup",
+          "reply": "給你了？芬恩，那碗湯是你喝掉的？……好喝嗎？好喝就好。"
+        },
+        {
+          "text": "十九日，他端了一碗湯放在我面前，站了一下才走。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "ears",
+          "title": "哥文的日誌",
+          "quote": "元帥兩邊耳朵都塞住，聽不見。"
+        },
+        {
+          "id": "soup",
+          "title": "芬恩的帳本",
+          "quote": "I had no money for dinner. He gave me his soup."
+        },
+        {
+          "id": "cart",
+          "title": "哥文的日誌，十五日",
+          "quote": "鹽車卡在西邊的溝裡。"
+        }
+      ],
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "Best soup of my life! 我走的時候想，這個大叔人真好，可惜不會說話。",
+      "en": "Best soup of my life! When I left, I thought, what a kind man. What a pity that he can't talk.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "所以你以為他在生氣，他以為你在生氣。你們兩個都沒有生氣，然後都不敢講話。講了六年都沒有講！",
+      "en": "So you thought he was angry, and he thought you were angry. Nobody was angry! And for six years, nobody said a word about it!",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "哈根用力擤鼻子，聲音很大，芬恩掛著的襪子都晃了一下。擤完，他拿起炭筆，在四二四年十月那三天旁邊畫了三個很大的圈圈。圈圈旁邊，他寫：「猜錯了。」想了想，又加兩個字：「幸好。」",
+      "en": "Hagen blows his nose so loudly that Finn's socks move on the line. Then he draws three big circles beside those three days. Next to them he writes, \"Wrong guess.\" Then he adds, \"Thank goodness.\"",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "那碗湯後來呢？你有沒有喝？",
+      "en": "What about the soup he brought you? Did you drink it?",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "line",
+      "speaker": "hagen",
+      "expr": "sad",
+      "text": "……沒有。我以為他在罵我，不好意思喝。放到涼了，倒給雞吃。",
+      "en": "No. I thought he was telling me off, so I felt too bad to drink it. It got cold, and I gave it to the chickens.",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "narration",
+      "text": "沒有人說話。芬恩把一雙新襪子塞進哈根手裡，說不要錢，今天是特價，六年前的湯換的。哈根低頭看襪子，一隻紅的，一隻藍的。他說他可能要坐一下，叫你們先去忙。",
+      "en": "Nobody says anything. Finn puts a new pair of socks in Hagen's hand. \"No money,\" he says. \"It's for the soup, six years ago.\" One is red, and one is blue.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "二十八日晚上，營地都睡了，只有長桿子上那盞燈還亮著。哈根坐在燈底下等你，膝蓋上放著五張小紙條。元帥每天留一張，他每天看完，都照原來的地方夾回去。今天晚上，他第一次把五張一起拿出來，排在一起看，才發現不對勁。",
+      "en": "On the night of the twenty-eighth, only the lamp on the pole is still lit. Hagen has five small notes on his knee. The marshal left one in the notebook every day, and every day Hagen put it back in its place. Tonight, for the first time, he is reading all five together.",
+      "next": "p03"
+    },
+    "p03": {
+      "type": "passage",
+      "title": "夾在本子裡的五張紙條",
+      "text": "【第一張，九月二十四日，夾在第六頁】\n給下一位讀的人：前面五頁都在補靴子，可以跳過去。第六頁剪頭髮那裡很好笑，不要跳。\n\n【第二張，九月二十五日，夾在四二一年】\n給下一位讀的人：我照第一張說的，跳過前面五頁，快了很多。可是我不放心，又翻回去看。靴子其實很重要，你還是看一下。\n裡面這個人很固執。下雨要披披風。湯要趁熱喝。我想當面跟他說，可是他在書裡，聽不見。旁邊的人應該多勸他。\n\n【第三張，九月二十六日，夾在四二二年】\n給下一位讀的人：前面留紙條的有兩個人。第二個比較囉唆，可是說得有道理。\n寫本子的人，沒看見就寫「不知道」，讀到這裡，已經寫了兩百多次。有的人不知道，會隨便編一個。他沒有。所以他說看見的，我就相信他真的看見了。\n\n【第四張，九月二十七日，夾在四二四年】\n給下一位讀的人：寫的人說，那個人在生氣。我不贊成。隔天他就把補壞的那雙靴子穿出去了。真的生氣，不會穿。寫的人自己也寫了這件事，他寫了，卻沒有看見。\n還有，前面三張的字跟我的很像。大概當過兵的人，字都長這樣。\n\n【第五張，九月二十八日，夾在倒數第二頁】\n給下一位讀的人：我照你們說的地方讀，今天讀得最遠。謝謝前面四位。\n這個人後來記不得事情，每天早上要別人告訴他，他是誰。我讀到這裡，停了很久。我想，他會不會覺得很丟臉？\n後來我去數了。從四月二日到九月二十二日，寫的人每天都寫「今天也說了」，一百七十四天，沒有漏掉一天。\n有人肯跟他說一百七十四次，我想，那就不丟臉。\n還有一頁，明天讀。",
+      "questions": [
+        {
+          "id": "q7-hagen-notebook-p03-1",
+          "level": "retrieve",
+          "prompt": "第四張紙條用什麼理由，說那個人沒有在生氣？",
+          "choices": [
+            "他的耳朵塞住了，聽不見別人說話",
+            "他把自己的湯給了一個年輕人",
+            "他隔天穿著補壞的靴子出門",
+            "他每天早上都說「今天也說了」"
+          ],
+          "answer": 2,
+          "explanation": "紙條上只提了靴子：真的生氣，就不會穿。耳朵和湯是另外兩份紙寫的，羅德沒有讀過。他只靠本子裡的一行，就看出來了。"
+        },
+        {
+          "id": "q7-hagen-notebook-p03-2",
+          "level": "infer",
+          "prompt": "五張紙條其實都是同一個人寫的。紙條裡哪一點最能看出，他自己不知道？",
+          "choices": [
+            "他把前面幾張當成別人寫的",
+            "他每一張都寫了日期，也寫了第幾頁",
+            "他覺得靴子的事很重要，請人再看一次",
+            "他說還有一頁沒有讀完，明天要讀"
+          ],
+          "answer": 0,
+          "explanation": "「第二個比較囉唆」「謝謝前面四位」，他說的都是自己。連字很像都看出來了，也只猜是當過兵的人字都一樣。"
+        },
+        {
+          "id": "q7-hagen-notebook-p03-3",
+          "level": "interpret",
+          "prompt": "五張紙條夾的地方，一天比一天後面。為什麼他每天都忘記，卻還是越讀越遠？",
+          "choices": [
+            "他一天比一天記得多，不用從頭讀了",
+            "哈根偷偷把前面的幾頁都拿走了",
+            "後面的字寫得比較大，讀起來快",
+            "前一天的他留了話給他"
+          ],
+          "answer": 3,
+          "explanation": "第二張說照第一張跳過五頁快了很多，第五張也說「我照你們說的地方讀」。他記不得昨天，昨天寫的字卻替他省了路。"
+        },
+        {
+          "id": "q7-hagen-notebook-p03-4",
+          "level": "evaluate",
+          "prompt": "第五張寫「一百七十四天，沒有漏掉一天」。要確定這是真的，該怎麼做？",
+          "choices": [
+            "問羅德，因為紙條是他自己寫的",
+            "翻開本子，數一數有幾行「今天也說了」",
+            "看紙條的字寫得整不整齊",
+            "看前面四張紙條有沒有寫到一樣的數目"
+          ],
+          "answer": 1,
+          "explanation": "數目可以查。本子從四月二日到九月二十二日都在，一行一行數過去就知道。問羅德沒有用，他明天就不記得自己數過了。"
+        }
+      ],
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "你看，他每天都不記得昨天來過。可是他給明天的自己寫信。他還謝謝人家。",
+      "en": "See? He never remembers that he was here yesterday. But he writes letters to himself tomorrow. He even says thank you.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "燈火晃了一下。哈根把紙條一張一張排在膝蓋上，用豆子壓著。他說起從前的事，說得很慢，沒有變戲法，也沒有怪袖子。",
+      "en": "The lamp flickers. Hagen lays the notes on his knee and puts a bean on each. Then he begins to talk. He talks slowly, and he does no tricks.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "五千七百多行",
+      "text": "一開始，他不是為了元帥記的。\n\n「我是為了我自己。」哈根說，「那年二月，他問我燈點了沒有。我說點了。過了半個鐘頭，他又問一次，一樣的話，一樣的聲音，連站的地方都一樣。我那天晚上睡不著。我想，他五十三歲，記性比誰都好，全軍四百多雙靴子的尺寸他都背得出來。他怎麼會問兩次？」\n\n所以他找了一張包糖的紙，寫下來。他想，明天再看一看，後天再看一看，要是都沒有再問，就把那張紙丟掉。\n\n後來那張紙沒有丟掉，還縫上了第二張。\n\n「我本來想，等他好了，拿給他看，兩個人笑一笑。」哈根說，「你看，元帥，您那年春天有多糊塗。」\n\n後來他知道不會好了。可是已經寫習慣了，一天不寫，就像沒有刷牙。\n\n有的日子很好寫。元帥跟馬吵架。元帥把鹽當成糖，喝了一整碗，說很好喝。元帥教一個孩子綁鞋帶，教了一個下午。有的日子不好寫，他就只寫喝了幾碗湯。喝兩碗，是好日子；喝一碗，普通；沒有喝，他就去廚房站一下，看看有沒有別的東西可以端過去。\n\n「你問我記得好不好。」他說。其實是他自己問你的，你沒有說破。「我今天把圈圈數了一遍，才數到四一八年，就有四十一個。元帥一定很冷。元帥一定在想他媽媽。元帥一定覺得我很煩。」\n\n「猜對幾個？」小龍問。\n\n「哪知道啊。」哈根說，「沒有一個問過他。」\n\n他把五張紙條疊起來，對齊，又弄亂，再對齊。\n\n「我看著他十五年，」他說，「我一直以為，只有我在看他。結果那天，他跑去問哥文，那個會掉豆子的老兵怎麼了。」\n\n長桿子上的燈燒得很小了。哈根把梯子靠好，叫你站遠一點，自己上去添油。他爬到一半，停下來，低頭對你說：\n\n「明天就剩最後一頁了。明天他讀完，就會問我，後來呢？這個人後來怎麼樣了？」\n\n他看著你。\n\n「我要怎麼說？」",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "就說後來他就坐在這裡啊！就說，是你啦！……不行嗎？",
+      "en": "Just say, \"Then he sat down right here!\" Just say, \"It's you!\" Can't we?",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "你想了一會兒。告訴他，那些剪壞的頭髮、給出去的湯，就都是他的了；可是第五張紙條上那句「會不會覺得很丟臉」，也會變成在說他自己。不告訴他，他可以像一個普通的讀者，把最後一頁讀完，然後闔上，明天再從第一頁開始。",
+      "en": "You think about it. If he knows, all those days will be his. But that sad line about being ashamed will be his, too. If he doesn't know, he can finish the book like any other reader.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "choice",
+      "prompt": "明天早上，要不要告訴羅德，本子裡那個人就是他？",
+      "options": [
+        {
+          "text": "告訴他。這十五年是他的，他有權利知道",
+          "next": "d07a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-hagen-told"
+            }
+          ]
+        },
+        {
+          "text": "先讓他當一個讀者，好好讀完最後一頁",
+          "next": "d07b"
+        }
+      ]
+    },
+    "d07a": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "……好。那我來說。我寫的，我自己說。你站旁邊，我要是說到一半跑去看牙齒，你就把我抓回來。",
+      "en": "All right. I'll do it. I wrote it, so I should say it. You stand next to me. If I run off to see about a tooth, pull me back.",
+      "next": "d08"
+    },
+    "d07b": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "……好。那他要是問我後來怎麼樣，我就老實說，後來還沒有寫完。這句是真的，我沒有騙他。",
+      "en": "All right. If he asks me what happened next, I'll say, \"It isn't finished yet.\" That's true. I won't be lying to him.",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "哈根從梯子上下來，把燈油擦乾淨。新本子已經縫好了，放在他旁邊，第一頁中間畫了一條直線。你幫他把規矩排好，他一個字一個字描上去，描得滿頭大汗。",
+      "en": "Hagen comes down and wipes the oil from his hands. The new notebook is ready, with a line down the middle of page one. You help him with the rules.",
+      "next": "m01"
+    },
+    "m01": {
+      "type": "mend",
+      "prompt": "哈根把規矩寫在五張小紙上，被小龍打翻了。照順序排好",
+      "title": "新本子的規矩",
+      "cols": 1,
+      "pieces": [
+        "左邊寫看見的，",
+        "右邊寫猜的。",
+        "不在就寫不在，",
+        "不知道就寫不知道。",
+        "猜了，要記得去問。"
+      ],
+      "explanation": "先說本子怎麼分成兩邊，再說沒看見的時候怎麼辦。最後一條是哈根今天自己加的，寫得比前面四條都用力，紙背都凸起來了。",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "二十九日早上，草上都是露水。哈根把元帥的名字和日期說完，兩個人站在石堆旁邊。羅德彎下腰，拿起那個本子，說：「這是誰的？可以借我看嗎？」他翻開，看見第一張紙條，照著跳過五頁，又照著第二張，翻回去看。",
+      "en": "It is the morning of the twenty-ninth. \"Whose is this?\" asks Rhodes. \"May I borrow it?\" He finds the first note and skips five pages. Then he finds the second note and goes back.",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "narration",
+      "text": "快到中午，他讀到最後一頁了。他用手指壓著最後一行，念出來：「元帥數木樁。喝兩碗湯。今天也說了。」後面沒有字了。他翻過來，已經是封底了。他抬起頭，看著哈根。",
+      "en": "Near noon, he comes to the last page. He reads the last line out loud. \"The marshal counted posts. Two bowls of soup. I told him today, too.\" He turns the page. There is nothing more. He looks up at Hagen.",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "沒有了？……這個人，後來怎麼樣了？",
+      "en": "Is that all? What happened to him after that?",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "branch",
+      "if": {
+        "flag": "q7-hagen-told"
+      },
+      "then": "t03a",
+      "else": "t03b"
+    },
+    "t03a": {
+      "type": "tale",
+      "title": "是您",
+      "text": "哈根把帽子拿下來，抱在胸前。\n\n「報告元帥，」他說，「後來他今天早上七點起床，問我他是誰。我說了。他去數木樁，數了兩遍，兩遍一樣。然後他走到這裡，拿起一個本子，問是誰的。」\n\n羅德看著他。\n\n「這個人，」哈根說，「是您。寫字的人是我。」\n\n你站在旁邊，抓著自己的手札。小龍把尾巴收得很緊，怕掃到什麼東西。\n\n羅德低頭看本子。他沒有說不可能。他把本子從後面往前面翻，翻得很慢，翻到看雨那一頁，停一停，翻到剪頭髮那一頁，又停一停，伸手去摸後腦。\n\n「所以，」他說，「很固執的那個，是我。」\n\n「是，元帥。」\n\n「紙條也是我。」\n\n「五張都是。」\n\n「第二個比較囉唆。」羅德說。\n\n「……是。」哈根說，「可是說得有道理。」\n\n羅德把五張紙條拿起來，一張一張又看了一遍。看到第五張，他看了很久。你的心跳得好快，你知道他看到哪一句。你開始想，是不是不應該說。\n\n「這一張寫，會不會覺得丟臉。」他說。\n\n哈根的帽子被他自己捏扁了。\n\n「我現在可以回答他了。」羅德說，「有一點。」他想了一下，「可是後面這一句，他也沒有寫錯。」\n\n他把紙條夾回去，抬頭看哈根，看得很仔細，好像要把這張臉裝進什麼地方，雖然那個地方會漏。\n\n「一百七十四次，」他說，「你不煩嗎？」\n\n「煩啊。」哈根說。他說完嚇了一跳，好像不知道自己會說這句。「有時候很煩。早上又冷。可是我要是不說，那一整天就沒有開始。」\n\n羅德點點頭。他伸出手，把哈根那頂捏扁的帽子拿過來，用拳頭從裡面頂一頂，頂圓了，戴回哈根頭上。戴得有點歪，他又調正。\n\n「四二四年十月，」哈根忽然說，「您端過一碗湯給我。我沒有喝。」\n\n「為什麼？」\n\n「我以為您在生我的氣。」\n\n羅德很努力地想，想到眉毛都皺起來。後來他放棄了。\n\n「我不記得了。」他說。他轉過頭，朝長桌那邊大聲問：「還有沒有湯？」\n\n兩個人坐在石堆旁邊，一人一碗。哈根那碗喝得很燙，燙得眼淚都流出來，他還是一口氣喝完了，沒有停。",
+      "next": "e05a"
+    },
+    "e05a": {
+      "type": "narration",
+      "text": "喝完，羅德借了你的炭筆，在最後一頁的最底下寫字。上面沒有地方了，他就沿著最外面那條紙邊，寫成直直的一行。他寫得很用力，一個字一個字像釘在木頭上。寫完，他把本子交給哈根看。",
+      "en": "When the soup is gone, Rhodes borrows your charcoal. There is no room left on the last page, so he writes along the edge. Each word looks like it was hammered into wood.",
+      "next": "e06a"
+    },
+    "e06a": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "「我叫羅德。這些事我不記得。哈根看見的，我相信。哈根猜的，有一半不對。」……元帥，您怎麼知道是一半？",
+      "en": "\"My name is Rhodes. I don't remember these things. I believe what Hagen saw. Half of what he guessed is wrong.\" Sir, how do you know it's half?",
+      "listen": "believe",
+      "next": "e07a"
+    },
+    "e07a": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "看你的臉猜的。……這一句要寫右邊。",
+      "en": "I guessed it from your face. Write that one on the right side.",
+      "next": "e08a"
+    },
+    "e08a": {
+      "type": "narration",
+      "text": "哈根真的去翻開新本子，把這一句寫在右邊。寫完，他自己看了看，在旁邊加一個小小的勾。明天早上，羅德會再問他一次自己是誰。哈根說，明天他會先翻最後一頁給他看，那是元帥自己的字，他應該認得。",
+      "en": "So Hagen opens the new notebook and writes it on the right side. Tomorrow the marshal will ask him again who he is. This time, Hagen will show him the last page. He should know his own writing.",
+      "next": "end1"
+    },
+    "end1": {
+      "type": "ending",
+      "endingId": "told-him",
+      "title": "紙邊的那一行",
+      "entry": "本子最後一頁的紙邊上，現在有一行很硬的字，是元帥自己寫的。他說那些事他不記得，哈根看見的，他相信。哈根補喝了一碗湯，六年前的，燙得眼淚都流出來。明天早上元帥會再問一次自己是誰。哈根已經想好要先翻哪一頁給他看，他還拿一根麥稈夾在那裡。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        }
+      ]
+    },
+    "t03b": {
+      "type": "tale",
+      "title": "後來還沒有寫完",
+      "text": "「後來還沒有寫完。」哈根說。\n\n他說得很快，好像練習過很多遍。你知道他練習過，昨天晚上他在帳篷裡一直念，念到隔壁的人敲桿子叫他睡覺。\n\n「喔。」羅德說，「那寫的人還在寫？」\n\n「還在寫。」哈根說，「換了一本新的。」\n\n羅德很滿意。他把舊本子放在膝蓋上，用手掌壓平，坐著不動，像一個人吃飽了，還不想離開桌子。\n\n「這個人很固執。」他又說了一次，「可是我滿喜歡他的。」\n\n哈根咳起來，咳了好久。你趕快幫他拍背。\n\n「不過他有一個毛病。」羅德說，「有什麼事都自己放著。端一碗湯過去，站一下，就走了。這樣人家怎麼知道他要說什麼？」\n\n小龍看看哈根，又看看你，兩隻前腳把自己的嘴巴壓住，壓得眼睛都凸出來了。\n\n「那您覺得，」哈根慢慢地問，「他那時候應該怎麼做？」\n\n「坐下來。」羅德說，「自己也端一碗，坐在旁邊喝。喝著喝著，總有一個人會先說話。」\n\n哈根站在那裡，站了一會兒。然後他說，報告元帥，請等一下。他用跑的，跑去巴特那裡，跑回來的時候，兩隻手各端著一碗湯，灑了一路。他把一碗放在羅德面前，自己端著另外一碗，在旁邊的石頭上坐下來。\n\n兩個人都沒有說話。湯很燙，吹一口，喝一口。\n\n「你手很巧，」喝到一半，羅德說，「我這雙靴子，是你補的吧？」\n\n「……是。左腳那隻，補過三次。」哈根看著碗，「有一次補壞了。」\n\n羅德把左腳伸出來，轉一轉，看了看鞋底。\n\n「還能走很遠。」他說。\n\n你把臉轉開，假裝去看木樁。今天的木樁很好看，一根一根，都插得很直。\n\n喝完湯，羅德說他要在最後一頁留幾個字，不寫紙條了，紙條會掉。他問哈根，你覺得寫這本子的人，會不會介意？\n\n哈根說，不會。他說得很肯定。",
+      "next": "e05b"
+    },
+    "e05b": {
+      "type": "narration",
+      "text": "羅德沿著紙邊寫，字很硬，寫成直直的一行：「給裡面這個人：鞋子該換底了。湯要趁熱喝。你旁邊那一位，記得謝謝他。讀完的人。」寫完，他把本子還給哈根，拜託他一件事。",
+      "en": "Rhodes writes along the edge of the last page. \"To the man in this book: Your shoes need new soles. Drink your soup while it's hot. Remember to thank the man beside you. From a reader.\"",
+      "next": "e06b"
+    },
+    "e06b": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "你要是遇到這個人，幫我轉告他。我怕他沒有翻到最後一頁。",
+      "en": "If you ever meet him, please tell him for me. He may never get to the last page.",
+      "next": "e07b"
+    },
+    "e07b": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "是，元帥。我明天早上就會遇到他。……我一起床就去說。",
+      "en": "Yes, sir. I'll meet him tomorrow morning. I'll tell him as soon as I get up.",
+      "listen": "morning",
+      "next": "e08b"
+    },
+    "e08b": {
+      "type": "narration",
+      "text": "第二天早上，你特地早起。哈根站在帳篷前面，說完名字，說完日期，又說，有一位讀書的人託我轉告您，鞋子該換底了。羅德低頭看看自己的鞋子。「他說得對。」他說，「他是誰？人真好。你幫我謝謝他。」哈根說好，就轉過身去找鎚子，找了很久。",
+      "en": "The next morning you get up early to listen. \"Sir, a reader asked me to tell you that your shoes need new soles,\" says Hagen. Rhodes looks down at them. \"He's right,\" he says. \"Who is he? What a kind man. Please thank him.\"",
+      "next": "end2"
+    },
+    "end2": {
+      "type": "ending",
+      "endingId": "kept-reading",
+      "title": "請轉告裡面這個人",
+      "entry": "「給裡面這個人：鞋子該換底了。」元帥在最後一頁這樣寫，請哈根轉告。今天早上哈根真的去轉告了，元帥說那個人講得對，還問他是誰。我們沒有說。四二四年那碗湯是怎麼一回事，我們也還沒有說，我不知道哪一天說比較好。哈根去找鎚子換鞋底，找了一個早上，鎚子就插在他的腰帶上。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        }
+      ]
+    }
+  }
+}

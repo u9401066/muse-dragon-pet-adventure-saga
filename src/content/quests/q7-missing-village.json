@@ -1,0 +1,369 @@
+{
+  "questId": "q7-missing-village",
+  "title": "諾恩的地圖漏了一個村",
+  "curriculum": [
+    "數 G-7-1",
+    "社 地Aa-IV-1"
+  ],
+  "grade": 7,
+  "thread": "daily",
+  "status": "published",
+  "zone": "late-pear",
+  "giver": "諾恩",
+  "note": "拿地圖的諾恩說，這裡沒有村子，地圖上寫得清清楚楚。大家好心替他補上一個點，補出了六個不一樣的地方。",
+  "needs": [
+    "done:m7-read-the-road"
+  ],
+  "cast": {
+    "noen": "諾恩",
+    "opal": "歐珀",
+    "jacob": "雅各",
+    "conrad": "康拉",
+    "bart": "巴特"
+  },
+  "beats": [
+    {
+      "object": "noen",
+      "at": "a01",
+      "until": "b01",
+      "objective": "路上來了一個拿地圖的人，站在村子中間，說村子不應該在這裡。去聽他說"
+    },
+    {
+      "object": "noen-map",
+      "at": "b01",
+      "until": "c01",
+      "objective": "諾恩的地圖攤在桌上，上面多了六個點。看清楚是誰點的，再找出對的那一個"
+    },
+    {
+      "object": "noen",
+      "at": "c01",
+      "objective": "算出來了。把格子上的位置告訴諾恩，看他肯不肯點下去"
+    }
+  ],
+  "adds": [
+    {
+      "id": "noen",
+      "kind": "npc",
+      "sprite": "man",
+      "name": "諾恩",
+      "at": [
+        12,
+        19
+      ],
+      "when": "before",
+      "talk": [
+        "他看一眼地圖，看一眼屋子，再看一眼地圖，把地圖轉了半圈，屋子還是在那裡。"
+      ]
+    },
+    {
+      "id": "noen-map",
+      "kind": "clue",
+      "sprite": "desk",
+      "name": "攤開的地圖",
+      "at": [
+        11,
+        19
+      ],
+      "when": "before",
+      "talk": [
+        "地圖很舊，摺線的地方都磨白了。梨坡關往東，畫著一條路，路上什麼也沒有，乾乾淨淨。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "village-stone",
+      "ending": "crossed-it-out",
+      "talk": [
+        "界石旁邊貼著諾恩抄的一小塊地圖。晚梨村那個點畫得比長明城還大，把旁邊的山都擠歪了。",
+        "底下有一行字，用尺劃了一條直直的線，還看得出來是「此地不記」。旁邊的新字是：「梨買了，放到晚上再吃。」"
+      ]
+    },
+    {
+      "object": "village-stone",
+      "ending": "kept-the-note",
+      "talk": [
+        "界石旁邊貼著諾恩抄的一小塊地圖。晚梨村那個點畫得比長明城還大，把旁邊的山都擠歪了。",
+        "底下抄著爺爺的字：「硬如石頭。崩牙一顆。此地不記。」旁邊多了一行，寫得一樣斜：「孫子諾恩記了。梨很甜，要等。」"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "先畫上去，後來才有的村子",
+    "kind": "place",
+    "text": "有些地圖會漏掉村子，也有地圖故意多畫一個。大約一百年前，美國有兩個畫地圖的人，怕別人偷抄他們的地圖，就在紐約州兩條泥巴路的交叉口，寫了一個假的地名，叫做艾格洛。那裡什麼也沒有。過了幾年，另外一家公司的地圖上也出現艾格洛，他們就去問，是不是抄的？對方說沒有抄，那個地方真的有人用這個名字。原來有人照著地圖上的字，拿來當自己的招牌了。有人說那是一家雜貨店，附近的老住戶卻說沒有店，是一間給人釣魚住的小屋，到現在說法還不一樣。",
+    "sketch": [
+      "兩條泥巴路",
+      "假的地名",
+      "掛了假地名的招牌"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Agloe,_New_York"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "十二月二十二日，石板路通了兩天，就有人順著路走進來了。他揹著一個長長的皮筒，站在村子中間，把地圖打開，看了很久。歐珀請他坐，他坐了。巴特端湯給他，他說謝謝，也喝了。喝完他站起來，很客氣地對大家說，這裡沒有村子。",
+      "en": "The new road has been open for two days, and a man with a map walks into the village. He sits down and drinks Bart's soup. Then he says very politely that there's no village here.",
+      "listen": "politely",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "noen",
+      "expr": "determined",
+      "text": "地圖上寫得很清楚，梨坡關出去，要到河邊才有人家，中間是空的。所以，我一定還沒有走到你們這裡。",
+      "en": "The map is very clear. After Pear Slope Gate there are no houses until the river. So I can't be here yet.",
+      "listen": "until",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "小龍踩了踩地，地是硬的。牠把歐珀家的門打開，關上，再打開，請他看。諾恩點點頭，說門是好門，可是地圖是他爺爺畫的，他爺爺畫了一輩子地圖，梨坡關到長明城每一棵大樹都在上面，從來沒有漏過一樣東西。",
+      "en": "The dragon opens Opal's door, shuts it and opens it again. \"It's a good door,\" says Noen. \"But my grandfather made this map, and he never missed anything in his whole life.\"",
+      "listen": "missed",
+      "next": "a03a"
+    },
+    "a03a": {
+      "type": "line",
+      "speaker": "jacob",
+      "expr": "neutral",
+      "text": "我們村子又搬家了嗎？怎麼都沒有人跟我說。你坐，你坐，你說說看，那我們現在是在哪裡？",
+      "en": "Did our village move again? Why didn't anybody tell me? Sit down, sit down. So tell us, where are we now?",
+      "listen": "move",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "那你剛剛喝的湯呢？湯在哪裡？你指給我看，你的地圖上有沒有湯？",
+      "en": "What about the soup you just drank? Where is the soup? Show me the soup on your map!",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "諾恩低頭看看地圖，又看看空碗，第一次有一點不確定。他說，那也許是路走錯了，不是地圖錯了。皮亞問他，路就一條，要怎麼走錯？他想了想，說，也許是走得太快。大家看他這個樣子，都覺得他很可憐，決定幫他一個忙。",
+      "en": "Noen looks at the map and then at the empty bowl. \"Maybe I took the wrong road,\" he says. \"But there's only one road,\" says Pia. \"Then maybe I walked too fast.\" Everybody feels sorry for him, so they decide to help.",
+      "listen": "wrong",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "tale",
+      "title": "六個點",
+      "text": "「漏了就補上去嘛！」歐珀說，「又不難！」\n\n她從皮亞手上拿過筆，把地圖轉過來，對著大門旁邊用力一點。「這裡。推梨車一下子就到了，我天天推。」\n\n「那是空車。」雅各說，「裝滿了要推一個早上。不對，歐珀，妳點錯了，我們在河的旁邊。」他把筆接過去，手舉在半空中繞了兩圈，在另外一頭點了一個。點完，他拍了一下額頭：「不對，那是我阿姨家。」\n\n諾恩的臉有一點白。「這張地圖是我爺爺的。」他說。\n\n「你放心，我們都住在這裡！」歐珀說。\n\n巴特走過來看熱鬧，手上還拿著湯杓。他說他不會看地圖，不敢亂點。說完大家都低下頭，看著地圖上多出來的那一個圓圓的、油亮亮的點。\n\n「那個不是我點的。」巴特說，「那是蘿蔔湯。」\n\n芬恩覺得村子要是能離海近一點就好了，這樣他來回就不用騎兩天的馬。他說這個只是 suggestion，點得很小。\n\n輪到康拉。他沒有馬上拿筆。他先問諾恩，這張地圖有沒有規定字要多大、點要用什麼顏色、改過的地方要不要簽名。諾恩說沒有。康拉有點失望。他拿尺比了比，又比了比，最後在路的上面點了一個很小、很圓的點，退後一步，皺著眉頭，好像還是不太滿意。\n\n「你們都看不清楚啦！」小龍說，「要靠近一點看！」牠跳上桌子。\n\n桌子晃了一下。等牠把腳抬起來，路的中間多了一個大大的爪印。\n\n「這個也算一個點嗎？」希爾薇問。\n\n羅德一直站在旁邊。他沒有要拿筆，他拿一顆小石頭，沿著那條空空的路，從梨坡關的大門，一格一格往右邊放，放到河邊的旗桿。\n\n「十五格。」他說，「還有半格。」\n\n諾恩抱著空的皮筒，看著那六個點，看起來很想回家。",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "地圖上多了六個點，六個地方。沒有人說謊，每一個人都住在這裡，或是在這裡住了兩個多月。你先請大家把筆放下，把湯擦掉。諾恩的爺爺在地圖背面寫了好多字，你把它翻過來看，看完，又一個一個去問，那六個點是怎麼點出來的。",
+      "en": "Now there are six new dots in six different places. Nobody is lying. They all live here. You ask everybody to put down the pen, and you turn the map over, because the grandfather wrote something on the back.",
+      "listen": "lying",
+      "next": "b01a"
+    },
+    "b01a": {
+      "type": "narration",
+      "text": "你本來很有把握。大門到村子八公里，你就數了八格，用手指頭按住（11，4），說在這裡。康拉彎下腰，小聲地問，那大門到河邊的旗桿，是幾公里？三十一。圖上有幾格？你又數了一次，十五格半。你把手指頭拿開，那一格也沒有村子。",
+      "en": "You feel sure at first. It's eight kilometers from the gate, so you count eight squares. \"Then how far is it to the river?\" asks Conrad quietly. It's thirty-one, but there are only fifteen and a half squares.",
+      "listen": "sure",
+      "next": "p1"
+    },
+    "p1": {
+      "type": "passage",
+      "title": "地圖的正面和背面",
+      "text": "【正面】\n地圖上畫滿小方格。橫的格子，從左邊往右數；直的格子，從下面往上數。先寫橫的，再寫直的。\n梨坡關的大門，在（3，4）。\n河邊的旗桿，在（18.5，4），剛好是第十八格和第十九格的中間。\n大門到旗桿，畫著一條直直的路。路上是空的。\n\n【背面，爺爺的字】\n三九八年十月，出梨坡關往東。柏樹三棵，石橋一座，橋上鋪木板。\n從大門量到河邊的旗桿，三十一公里。路很直，一直往東。竹籬笆很長，晒著棉被。\n中午在路邊買梨，三顆一枚銅幣。賣梨的太太一直叫我不要急著咬。\n我咬了。硬如石頭。崩牙一顆。\n此地不記。\n\n【六個點是怎麼來的】\n歐珀，（4，4）。她說很近啊，推梨車一下子就到大門了。\n雅各，（17，4）。他說在河邊旗桿的隔壁。說完又說，也有可能是大門的隔壁。\n巴特，（6，1）。他說那不是點，那是湯。\n芬恩，（12，0）。他說離海近一點比較好。\n康拉，（7，5）。他說位置應該還要往下一格，可是那裡畫著路，字、字不可以壓到線，所以他寫在上面。\n小龍，從（9，2）到（13，7）。牠踩上去看，那是牠的前腳。\n\n【我自己的本子】\n十二月十八日，大家一起記的：梨坡關的大門，到晚梨村的界石，八公里。界石也在這條直路上。",
+      "questions": [
+        {
+          "id": "q7-missing-village-p1-1",
+          "level": "infer",
+          "prompt": "地圖上一格是多長？把正面和爺爺的字放在一起算。",
+          "choices": [
+            "兩公里",
+            "一公里",
+            "三公里",
+            "十五公里"
+          ],
+          "answer": 0,
+          "explanation": "大門在第三格，旗桿在第十八格半，中間隔了十五格半。爺爺量的是三十一公里，三十一除以十五點五，一格就是兩公里。"
+        },
+        {
+          "id": "q7-missing-village-p1-2",
+          "level": "infer",
+          "prompt": "晚梨村的界石，應該點在哪裡？",
+          "choices": [
+            "（11，4）",
+            "（4，7）",
+            "（7，5）",
+            "（7，4）"
+          ],
+          "answer": 3,
+          "explanation": "八公里是四格。從大門的（3，4）往東走四格，橫的變成七，直的不變，就是（7，4）。寫成（4，7）是橫的直的顛倒了；（11，4）是把八公里當成八格。"
+        },
+        {
+          "id": "q7-missing-village-p1-3",
+          "level": "interpret",
+          "prompt": "六個點裡面，哪一個人其實知道對的地方，只是沒有點在那裡？",
+          "choices": [
+            "歐珀，她覺得推車很快就到",
+            "康拉，他怕字壓到路的線",
+            "雅各，他把河邊和大門都說了",
+            "芬恩，他想離海邊近一點"
+          ],
+          "answer": 1,
+          "explanation": "康拉點在（7，5），還說「應該還要往下一格」，往下一格就是（7，4）。他為了不讓字壓到線，才往上移。"
+        },
+        {
+          "id": "q7-missing-village-p1-4",
+          "level": "evaluate",
+          "prompt": "爺爺的地圖為什麼會漏掉這個村子？照背面的字，最合理的是哪一個？",
+          "choices": [
+            "他走夜路，沒有看見路邊有村子",
+            "他來過，咬梨崩了牙，生氣不肯記",
+            "他的筆沒有墨水，畫不到這個地方",
+            "那時候村子還沒有蓋好，沒有人住"
+          ],
+          "answer": 1,
+          "explanation": "他寫了中午在路邊買梨，還跟賣梨的說過話，最後一行是「此地不記」。他看見了，也來過，是自己決定不畫的。"
+        }
+      ],
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "opal",
+      "expr": "surprised",
+      "text": "（把那幾個字看了兩遍）三九八年……有！有一個！我叫他放到晚上，他說他趕路，喀一聲！他罵得好大聲，牙齒還是我幫他找到的！",
+      "en": "(reads it twice) The year 398... Yes! There was a man like that! I told him to wait until night. Then I heard a crack, and he shouted at me. I even found his tooth for him!",
+      "listen": "tooth",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "諾恩把地圖拿起來，靠近鼻子，把爺爺那幾個字從頭讀了一遍。這張地圖他看了二十年，每天都帶在身上，從來沒有翻過背面。他說他小時候問過爺爺，為什麼少一顆門牙，爺爺每次都說，是跟熊打架打掉的。",
+      "en": "Noen reads the words on the back slowly. He has carried this map for twenty years, and he has never turned it over. His grandfather always said that he lost that tooth in a fight with a bear.",
+      "listen": "bear",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "noen",
+      "expr": "sad",
+      "text": "他還說，那隻熊比房子高。我跟班上每一個人都講過。我講了好多年。",
+      "en": "He said the bear was taller than a house. I told everyone in my class. I told that story for years.",
+      "listen": "taller",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "你拿繩子在地圖上比，從大門數過去，四格。你說，八公里，點在（7，4）。為了讓他放心，你又從另外一頭算一次，從旗桿往回數，十一格半，兩公里一格，二十三公里。前面八，後面二十三，加起來三十一，跟他爺爺量的一樣。",
+      "en": "You count four squares from the gate. Eight kilometers. Then you count back from the flagpole, and that's twenty-three. Eight and twenty-three make thirty-one, the same as his grandfather's number.",
+      "listen": "squares",
+      "next": "c01a"
+    },
+    "c01a": {
+      "type": "narration",
+      "text": "諾恩不說話，自己拿出一個小圓規，從大門跨了四步，到了。他換一支尺，再量一次，也到了。第三次他把眼睛閉起來，讓小龍喊停，小龍喊得太晚，跨到山裡面去了，那一次不算。他把圓規收好，低頭看看自己的鞋子，又看看圓規剛才停的地方。",
+      "en": "Noen measures it himself with his own tools. He gets the same place twice. The third time he shuts his eyes, and the dragon calls \"Stop!\" too late, so that one doesn't count. He looks down at his shoes.",
+      "listen": "measures",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "noen",
+      "expr": "surprised",
+      "text": "那……我現在是在這裡。（手指頭停在空空的那一格）我爺爺沒有漏掉，他是故意的。",
+      "en": "So I'm here now. (His finger stops on the empty square.) My grandfather didn't miss it. He left it out because he was angry.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "他拿起筆，點了一個點。他看了看，覺得太小，又描大一點，再看看，又描大一點。歐珀在旁邊說夠了夠了，他說不夠，三十二年都沒有寫，要補回來。等他停下來，那個點已經比長明城還要大，把旁邊的一座山擠歪了。",
+      "en": "He makes a dot. He thinks that it's too small, so he makes it bigger, and then bigger again. When he stops, the village is larger than Everlight City, and it has pushed a mountain to one side.",
+      "listen": "bigger",
+      "next": "c03a"
+    },
+    "c03a": {
+      "type": "narration",
+      "text": "裴兒擠進來看，說這個點不像村子，像一顆梨，問可不可以幫它畫一張臉。康拉馬上把她的紅蠟筆收走，收得很快，好像以前收過很多次。諾恩卻說，等一下，梗可以畫。他就讓她在上面畫了一根梗，彎彎的，畫得好用力，紙都凹下去了。",
+      "en": "Perle looks at the dot. \"It isn't a village,\" she says, \"it's a pear. Can I give it a face?\" Conrad takes away her red crayon at once. But Noen lets her draw a stem on top.",
+      "listen": "crayon",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "歐珀從圍裙口袋裡拿出一顆梨，黃的，一按就凹下去，放在地圖旁邊。這一顆放了三天。諾恩咬了一小口，用門牙咬的，咬得很小心。然後他坐下來，把整顆梨吃完，吃到只剩下梗，中間一句話也沒有說。",
+      "en": "Opal puts a yellow pear beside the map. It has waited for three days. Noen takes a small, careful bite. Then he sits down and eats all of it without a word.",
+      "listen": "careful",
+      "next": "c04a"
+    },
+    "c04a": {
+      "type": "line",
+      "speaker": "opal",
+      "expr": "gentle",
+      "text": "三十二年前我就叫他等到晚上了。……你爺爺那顆牙，我包在手帕裡，每年大掃除都沒有丟，想說他會回來拿。",
+      "en": "I told him to wait until night, thirty-two years ago. I kept that tooth in a handkerchief, and I never threw it away. I thought he'd come back for it.",
+      "listen": "kept",
+      "next": "c04b"
+    },
+    "c04b": {
+      "type": "narration",
+      "text": "康拉從背後拿出一張紙。他說地圖改過了，改的地方要寫清楚是誰改的，照什麼改的，以後有人要問，才知道去問誰。諾恩覺得很有道理，兩個人頭靠著頭寫了一張。那六個點也沒有擦掉，康拉在旁邊替每一個點都寫上名字，連蘿蔔湯也寫了。",
+      "en": "\"When you change a map,\" says Conrad, \"you must write down who changed it and why.\" Noen agrees, and they write it together. They keep the six wrong dots too, and each one gets a name, even the soup.",
+      "listen": "agrees",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "choice",
+      "prompt": "諾恩把地圖翻到背面，筆停在爺爺的最後一行上面。「此地不記。」他問你，這一行要怎麼辦？",
+      "options": [
+        {
+          "text": "劃掉。村子已經記上去了，這一行現在不對了",
+          "next": "c06"
+        },
+        {
+          "text": "留著。那是爺爺寫的，在旁邊再加一行",
+          "next": "c08"
+        }
+      ]
+    },
+    "c06": {
+      "type": "narration",
+      "text": "他劃了一條線，劃得很直，劃完，在旁邊寫了新的字，請歐珀看。歐珀看了，說「放到晚上」那幾個字要寫大一點，最好圈起來。諾恩就圈起來。他說，回去以後，他要在每一張地圖上都這樣寫，下一個人的牙齒就不會斷了。",
+      "en": "He draws a straight line through the words and writes new ones beside them. \"Make 'wait until night' bigger,\" says Opal. \"I'll write it on every map from now on,\" he says, \"so nobody else will lose a tooth.\"",
+      "listen": "straight",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "ending",
+      "endingId": "crossed-it-out",
+      "title": "地圖上多了一個好大的點",
+      "entry": "地圖上多了六個點，沒有一個對。大門到旗桿三十一公里，十五格半，一格兩公里，晚梨村往東四格，在（7，4）。諾恩把爺爺寫的「此地不記」劃掉，改成「梨買了，放到晚上再吃」。那個點畫得比長明城還大，他抄了一張，貼在界石旁邊才走。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 20
+        }
+      ]
+    },
+    "c08": {
+      "type": "narration",
+      "text": "他在底下加了一行，寫得跟爺爺的字一樣斜。寫完他看了看，兩行字排在一起，一個在生氣，一個剛吃飽。雅各湊過來念，念到「崩牙一顆」，笑得帽子都掉了。諾恩也笑，他說，以後人家問他爺爺的牙，他可以說真的了。",
+      "en": "He adds one line under the old words. One man was angry, and the other has just had a good meal. Jacob reads it and laughs until his hat falls off. Now Noen can tell the true story about the tooth.",
+      "listen": "true",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "ending",
+      "endingId": "kept-the-note",
+      "title": "爺爺的字旁邊多了一行",
+      "entry": "諾恩的爺爺來過這裡，咬梨崩了一顆牙，氣得不肯把村子畫上去。我們照格子把它補回來，在（7，4）。「此地不記」那一行還留著，諾恩在旁邊寫：「孫子諾恩記了。梨很甜，要等。」那個點畫得比長明城還大，他說爺爺在天上眼睛不好，小的看不到。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 20
+        }
+      ]
+    }
+  }
+}

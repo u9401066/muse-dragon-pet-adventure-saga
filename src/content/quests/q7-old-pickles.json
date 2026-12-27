@@ -1,0 +1,624 @@
+{
+  "questId": "q7-old-pickles",
+  "title": "十五年前的醃菜能不能吃",
+  "curriculum": [
+    "綜 家 Ab-IV-1",
+    "自 Db-IV-1"
+  ],
+  "grade": 7,
+  "thread": "daily",
+  "status": "published",
+  "zone": "late-pear",
+  "giver": "洛倫",
+  "note": "客棧老闆請客，端出一大盤醃菜，說是前天才醃的。滿屋子的人算了算，沒有人敢動筷子。",
+  "needs": [
+    "done:m7-little-boats"
+  ],
+  "cast": {
+    "lorin": "洛倫",
+    "maggie": "瑪琪",
+    "walt": "沃特",
+    "molly": "茉莉",
+    "dragon": "小龍",
+    "chest-mimic-blank": "醃菜箱子", "chest-mimic-restored": "醃菜箱子"
+  },
+  "beats": [
+    {
+      "object": "inn-table7",
+      "room": "inn-hall",
+      "at": "a01",
+      "until": "b01",
+      "objective": "十一月五日晚上，洛倫老闆開張請客。去客棧大廳坐下來"
+    },
+    {
+      "object": "pickle-shed",
+      "at": "b01",
+      "until": "c01",
+      "objective": "客棧旁邊的棚子裡，有一個箱子一直在罵人。跟洛倫去看看"
+    },
+    {
+      "object": "inn-shelf7",
+      "room": "inn-hall",
+      "at": "c01",
+      "until": "d01",
+      "objective": "三個罈子排在架子上，長得一模一樣。回客棧把話對清楚"
+    },
+    {
+      "object": "pickle-shed",
+      "at": "d01",
+      "objective": "洛倫決定了。第二天早上，去棚子那邊"
+    }
+  ],
+  "adds": [
+    {
+      "id": "pickle-shed",
+      "kind": "clue",
+      "sprite": "crate",
+      "name": "棚子裡的大木箱",
+      "at": [
+        7,
+        21
+      ],
+      "talk": [
+        "木箱上結了一層蜘蛛網，網上掛著好幾年份的灰。箱蓋自己掀開一條縫，又「啪」一聲關起來。"
+      ]
+    },
+    {
+      "id": "lorin-pear",
+      "kind": "npc",
+      "sprite": "innkeeper",
+      "name": "洛倫",
+      "at": [
+        12,
+        22
+      ],
+      "when": "after",
+      "talk": [
+        "「今天吃新的，明天也吃新的。」洛倫說，「我以前很會說，放得越久越有味道。現在我不說了。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "pickle-shed",
+      "talk": [
+        "箱子現在負責看門。蓋子上釘了一塊木板，寫著：「醃的日子，打開的日子，誰醃的。少一樣，不收。」"
+      ]
+    },
+    {
+      "object": "inn-shelf7",
+      "ending": "pickles-mother",
+      "talk": [
+        "架子上排著一個新罈子，紙條是你的字：「四百三十年十一月六日醃。打開：＿＿」下面有洛倫的一行小字：「媽，鹽三把，火我有顧。」"
+      ]
+    },
+    {
+      "object": "inn-shelf7",
+      "ending": "pickles-everyone",
+      "talk": [
+        "架子上排著一個新罈子，紙條貼了三張才夠寫：「四百三十年十一月六日醃。打開：＿＿。蘿蔔歐珀，高麗菜雅各，辣椒不知道誰，全村一起醃。」"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "舌頭嘗不出來的毒",
+    "kind": "life",
+    "text": "有一種細菌叫肉毒桿菌，喜歡沒有空氣的地方，沒有處理好的自製罐頭和醃漬食物，就可能讓它長出毒素。這種毒看不出來，聞不出來，也嘗不出來，只要一小口就可能致命。症狀常常在吃下去十二到三十六個小時以後才出現，像是看東西變成兩個、眼皮抬不起來、吞不下去、喘不過氣，要馬上送醫院。所以蓋子鼓起來、流湯、有怪味的，一定不要吃；看起來好好的，可是不知道放了多久、怎麼做的，也一樣丟掉，不要用嘗的來檢查。",
+    "sketch": [
+      "不知道就丟掉",
+      "不要用嘗的",
+      "寫上日期"
+    ],
+    "sources": [
+      "https://www.cdc.gov/botulism/prevention/index.html",
+      "https://www.fda.gov.tw/TC/newsContent.aspx?cid=4&id=19723"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "十一月五日晚上，客棧重新開張。洛倫老闆從門裡走出來才兩天，已經把大廳擦得發亮，袖子捲得高高的，看見人就問幾位。他說今天不收錢，全部他請。湯端上來了，麵包端上來了，最後他兩手捧著一個大盤子，笑咪咪地放在桌子正中間。",
+      "en": "On the evening of November fifth, the inn opens again. Lorin came out of the door only two days ago, but the big room is already shining. \"Tonight, everything is free,\" he says. He brings soup, and he brings bread. Last of all, he puts a big plate in the middle of the table.",
+      "listen": "free",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "lorin",
+      "expr": "smile",
+      "text": "我自己醃的蘿蔔！前天才醃好。來，大家不要客氣！",
+      "en": "My own pickled radishes! I made them only two days ago. Help yourselves, everyone!",
+      "listen": "days",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "二十幾雙筷子伸到一半，全部停在半空中。蘿蔔切得很漂亮，粉紅色的，亮晶晶的。每個人都在心裡算同一題：他說的前天，是哪一個前天？雅各先把筷子收回去，說他剛剛吃過了。歐珀說她牙齒不好。芬恩說他今天不吃菜，只吃肉，旁邊的人提醒他，他剛剛喝了三碗菜湯。",
+      "en": "Twenty hands stop in the air. The radishes are pink and shiny. Everyone is doing the same sum. Which \"two days ago\" does he mean? Jacob says he has just eaten. Opal says it's her teeth. Finn says he isn't eating vegetables today. He has just had three bowls of vegetable soup.",
+      "listen": "ago",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "lorin",
+      "text": "……是不是太鹹了？你們都還沒有吃，怎麼知道太鹹？",
+      "en": "Is it too salty? But how do you know? You haven't tried it yet!",
+      "listen": "salty",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "沒有人敢說。瑪琪拉拉哥哥的袖子，小聲跟他說了幾個字。洛倫的臉慢慢垮下來。他知道過了十五年，每個人都跟他說過，可是知道歸知道，他的手還記得前天切蘿蔔的感覺，指頭上還有那股味道。他站在那裡，不知道該把盤子端走，還是放著。",
+      "en": "Nobody dares to say it. Maggie pulls her brother's sleeve and whispers something. His smile goes away. He knows about the fifteen years. But his hands remember cutting those radishes, and he can still smell them on his fingers.",
+      "listen": "whispers",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "walt",
+      "text": "歐珀的梨也是十五年前的啊，我們吃了二十天了，沒有人拉肚子。門關起來，東西也停住了嘛。這個一定也沒事！",
+      "en": "Opal's pears are fifteen years old, too, and we've eaten them for twenty days. When the doors closed, the food stopped as well. This must be fine!",
+      "listen": "stopped",
+      "next": "a06x"
+    },
+    "a06x": {
+      "type": "narration",
+      "text": "沃特說著，還站起來轉了一圈，讓大家看看他有多健康。雅各馬上想到地窖裡那十二筐，想到自己已經吃了四十幾顆，手不知不覺摸著肚子。歐珀說她的梨她自己顧的，沒有人搬來搬去，門一打開，就在原來的地方。沃特說，對嘛，這個也一樣。真的一樣嗎？你一下子說不上來。",
+      "en": "Walt turns around once so that everyone can see how healthy he is. \"My pears stayed in one place,\" says Opal. \"Nobody moved them. When the door opened, they were just where I left them.\" \"See? It's the same with this,\" says Walt. Is it really the same? You aren't sure.",
+      "listen": "place",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "沃特是住在客棧的客人。那天晚上，停在客棧門裡的有洛倫兄妹、佩妮和他，四個人裡面他膽子最大。他說得很有道理，好幾雙筷子又慢慢伸了出去。小龍伸得最快，牠不用筷子，牠直接伸舌頭。茉莉坐在旁邊，頭也沒有抬，一把抓住牠的尾巴，把牠整隻往後拖了三步。",
+      "en": "Walt is a guest at the inn. He was behind that door, too, for all those years. What he says makes sense, so a few hands begin to move again. The dragon is the fastest. It doesn't use its hands. It uses its tongue. Without looking up, Molly grabs its tail and pulls it back three steps.",
+      "listen": "tongue",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我是龍！我什麼都可以吃！",
+      "en": "I'm a dragon! I can eat anything!",
+      "listen": "anything",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "molly",
+      "text": "你上次也這樣說，後來吐在我的鞋子裡。……洛倫老闆，這一罈，門關起來的那天晚上，放在哪裡？",
+      "en": "You said that last time, and then you were sick in my shoe. Lorin, where was this jar on the night the doors closed?",
+      "listen": "shoe",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "「架子上啊。」洛倫說。「樓梯底下。」瑪琪同時說。他們兩個互相看了一眼。另外一個客人佩妮從角落舉起手，說她有搬過，可是她不記得搬哪一罈。茉莉把筷子放下來，叫大家都先不要動，然後問你有沒有帶本子。你把四個人說的話，一個一個記下來。",
+      "en": "\"On the shelf,\" says Lorin. \"Under the stairs,\" says Maggie, at the same time. They look at each other. Then Penny, the other guest, puts up her hand and says she moved one, but she doesn't remember which. \"Nobody touch anything,\" says Molly. \"Have you got your notebook?\" she asks you.",
+      "listen": "moved",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "四個人說罈子在哪裡",
+      "text": "（你寫的。茉莉說，一個人說的話寫在一起，不要幫他們改。）\n\n【洛倫】\n　我一共有三罈，長得一模一樣，都是老路做的。兩罈放大廳，樓梯旁邊，一罈放外面的棚子，因為大廳放不下了。放棚子的那一罈是比較早醃的，好像是元旦前。今天切的這一罈，我從架子上拿的。我覺得是前天那一罈，因為我前天醃的就是放在架子上。蘿蔔是歐珀賣給我的，四根，她多送一根，叫我不要告訴別人。\n\n【瑪琪】\n　不是架子上，本來兩罈都在樓梯底下。架子上的是後來才放上去的。昨天，我說的是大家的昨天，十一月四日，我打掃，把看得到的罈子全部搬到架子上，擦乾淨。棚子裡很暗，我摸到就搬，走了兩趟，上面都是灰和蜘蛛網，每一罈擦了三遍。有一個箱子一直夾我的袖子，還砰砰響，我以為是風。擦完以後，排在一起，我就分不出來了。\n\n【佩妮】\n　霧來的那天晚上，我睡不著，下樓找水喝。樓梯底下好擠，我踢到腳，就搬了一罈到門外面去，借放在一個箱子裡。我本來要隔天早上再搬回來。我不記得有沒有搬回來。應該有吧？對我來說，那也才兩天前。\n\n【沃特】\n　我沒有看到罈子。可是我覺得門關起來以後，整個客棧都是一起停的，裡面跟外面應該一樣。佩妮很細心，她一定有搬回來。",
+      "hand": "page",
+      "questions": [
+        {
+          "id": "q7-old-pickles-p01-1",
+          "level": "retrieve",
+          "prompt": "瑪琪為什麼分不出哪一罈是棚子來的？",
+          "choices": [
+            "三罈的蘿蔔都是同一天切好的",
+            "她搬的時候天太黑，看不清楚",
+            "她把灰擦掉了，又排在一起",
+            "洛倫把罈子上的字都弄糊了"
+          ],
+          "answer": 2,
+          "explanation": "棚子來的本來有灰和蜘蛛網，一看就知道。她擦了三遍，三罈又長得一模一樣，記號就沒有了。"
+        },
+        {
+          "id": "q7-old-pickles-p01-2",
+          "level": "evaluate",
+          "prompt": "沃特相信佩妮有把罈子搬回來。瑪琪的哪一句話，讓這件事很難站得住？",
+          "choices": [
+            "棚子裡很暗，我摸到就搬，走了兩趟",
+            "不是架子上，本來兩罈都在樓梯底下",
+            "擦完以後，排在一起，我就分不出來了",
+            "有一個箱子一直夾我的袖子，還砰砰響"
+          ],
+          "answer": 0,
+          "explanation": "洛倫只放了一罈在棚子裡，搬一趟就夠了。瑪琪卻走了兩趟，多出來的那一罈，最可能就是佩妮借放的。沃特自己沒有看到，他是用猜的。"
+        },
+        {
+          "id": "q7-old-pickles-p01-3",
+          "level": "infer",
+          "prompt": "照這幾個人說的話，那天晚上最多可能有幾罈放在大廳外面？",
+          "choices": [
+            "一罈也沒有",
+            "一罈",
+            "三罈",
+            "兩罈"
+          ],
+          "answer": 3,
+          "explanation": "棚子本來就有一罈。佩妮又搬了一罈到門外，她不記得有沒有搬回來。要是沒有搬回來，就是兩罈。瑪琪從棚子搬東西，也剛好走了兩趟。"
+        }
+      ],
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "你把最後一句念完，沃特不說話了。罈子有沒有停住，要看它那天晚上在裡面，還是在外面。棚子那邊的事，沒有一個人看見。就在這個時候，外面傳來「啪、啪、啪」的聲音，接著有人破口大罵，聲音悶悶的，像把頭塞在桶子裡。",
+      "en": "When you finish reading, Walt has nothing to say. Did the jar stop, or not? It depends on whether it was inside or outside that night. Then you hear something outside. Clap, clap, clap! Somebody is shouting, and it sounds like a voice in a barrel.",
+      "listen": "inside",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "客棧旁邊的棚子，屋頂破了一半，看得見星星。洛倫提著燈，走在你前面。棚子裡沒有停住過，柱子爛了一根，地上都是老鼠的腳印。最裡面放著一個大木箱，墨線繞了一圈又一圈，箱蓋一開一關，每關一次，就噴出一團灰。",
+      "en": "The shed beside the inn has lost half its roof, and you can see the stars. Time never stopped in here. One post has gone soft, and there are mouse tracks on the floor. At the back stands a big wooden chest with black lines around it. Its lid opens and shuts.",
+      "listen": "tracks",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "chest-mimic-blank",
+      "text": "不准開！不准拿！我裡面是什麼？……我忘了！忘了也不准拿！",
+      "en": "Don't open me! Don't take anything! What's inside me? I forgot! You still can't have it!",
+      "listen": "forgot",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "lorin",
+      "text": "是我裝蘿蔔的箱子。……我、我把它丟在外面十五年。",
+      "en": "That's the chest I kept my jars in. I left it out here for fifteen years.",
+      "listen": "years",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "battle",
+      "foe": "chest-mimic",
+      "tune": {
+        "level": 7
+      },
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "墨線斷了，箱子「呼」的一聲，喘了一口好大的氣，裡面飛出兩隻蛾。它的蓋子慢慢打開，裡面墊著發黑的稻草，稻草上有兩個圓圓的印子，一個很深，一個淺淺的。它說，它想起來了，它是醃菜箱子，它顧過一罈，後來又來了一罈。",
+      "en": "The black lines break. The chest takes a very deep breath, and two moths fly out. There is old straw inside, with two round marks in it. One is deep, and the other is not. \"Now I remember,\" it says. \"I'm the pickle chest. I looked after one jar. Then there was another one.\"",
+      "listen": "another",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "chest-mimic-restored",
+      "text": "那個女孩子搬來的。她很有禮貌，她說，借放一下，明天早上來拿。",
+      "en": "The girl brought it. She was very polite. She said, \"May I leave this here until tomorrow morning?\"",
+      "listen": "polite",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "明天早上來拿",
+      "text": "你是一個箱子。你的工作是把蓋子關好。\n\n那天晚上風很大，門開了，走進來一個女孩子，光著腳，兩隻手抱著一個罈子，抱得很吃力。「對不起，」她說，「借放一下，明天早上來拿。」她把罈子放在你裡面，放在原來那一罈的旁邊，還替你把稻草鋪平。\n\n你說，好。她沒有聽見，箱子說話很少有人聽見。\n\n你等明天早上。\n\n外面白白的，沒有天亮，也沒有天黑。後來白慢慢退到屋子那邊去了，棚子這裡又有了太陽，可是客棧的門一直沒有開，也沒有人喊幾位。你想，明天早上還沒有到。\n\n夏天很熱。你肚子裡的兩個罈子開始冒泡，咕嚕，咕嚕，像有人在裡面偷偷講話。你把蓋子再關緊一點。\n\n冬天結冰了，它們就不講話了。\n\n有一隻老鼠來，牠想咬繩子。你把蓋子抬起來，「啪」，牠跑掉了。隔天牠帶了三個朋友來。你啪了一整個晚上。\n\n有一年下大雨，屋頂破了，水淹到你的腳。你的腳是木頭的，泡久了會軟。你站著沒有動，你一動，罈子會倒。\n\n你數冬天。一個，兩個。數冬天不難，難的是夏天的時候，要記得上一個數到幾。\n\n數到第七個，你忘了那個女孩子長什麼樣子，你只記得她沒有穿鞋。數到第十個，你忘了肚子裡裝的是什麼。你很想打開來看一眼，可是打開了，要是它們跑掉怎麼辦？\n\n數到第十三個，有一天，你忘了你是什麼。\n\n你不是門，門會有人走。你不是桌子，桌子會有人靠。你只記得一件事，記得很牢，比你自己叫什麼還牢：有人要來拿，在那以前，誰也不可以開。\n\n「不准開！」你喊。外面沒有人。你還是喊了，怕哪一天真的有人來，你會忘記要喊。\n\n然後有一天，有人把罈子拿走了。那個人拿著掃把，沒有說話，也沒有說她是來替誰拿的。你的肚子空了。\n\n「不准拿！」你喊得好大聲。\n\n可是已經拿走了。",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "箱子講完了，蓋子輕輕動了一下。佩妮站在棚子門口，她是跟過來看的，她聽到一半就把臉埋在圍巾裡。原來那一罈她真的沒有搬回來。箱子好像沒有要怪誰，它只是轉過來，對著洛倫，問了一個它大概想問很久的問題：它有沒有顧好？",
+      "en": "The chest has finished its story. Penny is standing at the door with her face in her scarf. So she never brought that jar back. But the chest doesn't seem angry with anyone. It turns to Lorin and asks, \"Did I look after them well?\"",
+      "listen": "angry",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "lorin",
+      "expr": "sad",
+      "text": "……你顧得很好。是我沒有來拿。",
+      "en": "You did very well. I'm the one who didn't come.",
+      "listen": "come",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "你們回到大廳，三個罈子排在架子上，擦得一樣亮。大家圍過來，現在事情清楚了一半：兩罈在外面過了十五年，一罈停在樓梯底下。清楚的那一半沒有用，因為誰也不知道哪一罈是哪一罈。茉莉請大家退後兩步，不要碰，她用布蒙住鼻子，一罈一罈看。",
+      "en": "The three jars stand on the shelf, and they all shine. Now you know half of the answer. Two of them spent fifteen years outside, and one stopped under the stairs. But which one is which? Molly asks everyone to step back. She covers her nose and looks at them one by one.",
+      "listen": "answer",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "三個罈子和兩張紙",
+      "text": "【你寫的。茉莉看，你記】\n　（左邊和中間的沒有打開。右邊那一罈是今天晚上切過的，茉莉拿一個盤子蓋住，誰也不准靠近。）\n　左邊的：蓋子鼓起來，邊邊流過湯，乾掉了，一圈白白的。站在兩步外面就聞得到臭味。\n　中間的：蓋子平平的。水有一點濁。聞不出什麼，離得遠，蒙著布。\n　右邊的：蓋子平平的。水是清的，粉紅色。蘿蔔看起來很脆。今天晚上切的，就是這一罈。\n\n【貼在廚房牆上，洛倫媽媽的字，很舊了】\n　醃菜的規矩：手要洗，罈子要燙過，菜要泡在水底下，不可以浮上來。鹽不要省。\n　蓋子鼓了，丟。發黏了，丟。有怪味，丟。\n　不記得是哪一天醃的，也丟。不要捨不得，菜再種就有了。\n\n【茉莉寫的，她說要貼在旁邊】\n　有一種毒，會長在封起來的罈子裡。沒有味道，沒有顏色，水也不一定會濁。\n　吃下去，肚子不一定會痛。肚子把吃的東西磨碎，送到腸子，腸子把好的壞的一起吸進血裡，血再帶到全身。所以常常隔天才發作，而且最危險的地方不是肚子：先是看東西變成兩個，眼皮抬不起來，接著吞不下去，最後喘不過氣。只要有一樣，馬上去找大夫，半夜也要去，不要等天亮。\n　我在河邊的村子看過一次。那家人說，他們有先嘗一小口，覺得沒事，就端出來請客了。住了很久才會好，有一個沒有好。\n　看起來壞了的，一定不能吃。看起來好的，不等於可以吃。",
+      "glossary": [
+        {
+          "word": "發作",
+          "meaning": "身體的病一下子出現"
+        }
+      ],
+      "hand": "page",
+      "questions": [
+        {
+          "id": "q7-old-pickles-p02-1",
+          "level": "infer",
+          "prompt": "右邊那一罈，水是清的，蘿蔔看起來也很脆。照茉莉寫的，這可以證明什麼？",
+          "choices": [
+            "證明它就是停在樓梯底下的那一罈",
+            "證明它可以吃，只要先煮過一次就好",
+            "證明它比左邊的那一罈早一點醃好",
+            "什麼都還不能證明，它也可能有毒"
+          ],
+          "answer": 3,
+          "explanation": "茉莉寫「沒有味道，沒有顏色，水也不一定會濁」。左邊的看得出壞了，那是壞的證據；右邊看不出壞，卻不是好的證據。"
+        },
+        {
+          "id": "q7-old-pickles-p02-2",
+          "level": "retrieve",
+          "prompt": "照茉莉寫的，為什麼不能「先嘗一小口看看」？",
+          "choices": [
+            "醃過的蘿蔔太鹹，嘗一口就會口渴",
+            "嘗不出來，常常隔天才發作",
+            "肚子馬上就會痛，後面的菜吃不下",
+            "只嘗一口的話，不夠分給大家試"
+          ],
+          "answer": 1,
+          "explanation": "這種毒沒有味道，嘗了也不知道。等到知道，常常已經是隔天，毒早就跟著血跑到全身。河邊那家人就是先嘗過一小口的。"
+        },
+        {
+          "id": "q7-old-pickles-p02-3",
+          "level": "evaluate",
+          "prompt": "把四個人說的話和這三張紙放在一起，最站得住的做法是哪一個？",
+          "choices": [
+            "留右邊的，因為它的水最清，看起來最新鮮",
+            "留中間的，因為左邊和右邊都有人碰過",
+            "三罈都不吃，因為分不出哪一罈是停住的",
+            "三罈各切一片，請膽子最大的人先吃吃看"
+          ],
+          "answer": 2,
+          "explanation": "知道一罈是停住的，卻沒有人認得出來。洛倫媽媽的規矩也寫了：「不記得是哪一天醃的，也丟。」"
+        },
+        {
+          "id": "q7-old-pickles-p02-4",
+          "level": "interpret",
+          "prompt": "洛倫媽媽寫「不要捨不得，菜再種就有了」。她沒有寫出來的後半句，最可能是什麼？",
+          "choices": [
+            "人吃壞了，就沒有辦法再種一個",
+            "種菜很容易，明年可以種多一點",
+            "罈子很貴，丟的時候不要打破了",
+            "醃菜本來就不好吃，丟了也好"
+          ],
+          "answer": 0,
+          "explanation": "她拿菜來跟吃菜的人比。菜可以重來，所以捨得丟；不能重來的，是吃的人。"
+        }
+      ],
+      "next": "x1"
+    },
+    "x1": {
+      "type": "testify",
+      "speaker": "walt",
+      "prompt": "沃特還是覺得很可惜，一條一條說給大家聽。哪幾句站不住？拿紙上的話給他看。",
+      "claims": [
+        {
+          "text": "中間的蓋子平平的，聞起來也好好的，那就是沒有壞。",
+          "evidence": "none",
+          "reply": "沒有味道，沒有顏色……那我的鼻子，不就跟沒有一樣？"
+        },
+        {
+          "text": "歐珀的梨可以吃，因為它一直鎖在地窖裡，沒有人搬過。"
+        },
+        {
+          "text": "不然我先吃一小口。我肚子很強，有沒有事，馬上就知道。",
+          "evidence": "late",
+          "reply": "隔天？那我睡覺的時候還會覺得自己很聰明。……好，不吃。"
+        },
+        {
+          "text": "右邊那一罈，至少我們知道它是哪一天醃的。",
+          "evidence": "mix",
+          "reply": "對喔。連瑪琪自己都分不出來，我們怎麼會知道。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "none",
+          "title": "茉莉寫的",
+          "quote": "沒有味道，沒有顏色，水也不一定會濁。"
+        },
+        {
+          "id": "late",
+          "title": "茉莉寫的，後面",
+          "quote": "所以常常隔天才發作，而且最危險的地方不是肚子"
+        },
+        {
+          "id": "mix",
+          "title": "瑪琪說的",
+          "quote": "擦完以後，排在一起，我就分不出來了。"
+        },
+        {
+          "id": "salt",
+          "title": "廚房牆上",
+          "quote": "罈子要燙過，菜要泡在水底下"
+        }
+      ],
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "大家都看著洛倫。他把右邊那一罈抱在懷裡，用袖子擦蓋子，擦了又擦。他說這個滷水是從他媽媽那一罈舀過來的，他媽媽那一罈，又是從外婆那裡舀來的，每次留一碗，舀來舀去，留了六十年。別的都可以丟，這個丟了，就再也沒有了。",
+      "en": "Everyone looks at Lorin. He is holding the jar on the right in his arms. \"This salt water came from my mother's jar,\" he says, \"and hers came from her mother's. We always kept one bowl of it. It's sixty years old. If I throw this away, there won't be any more.\"",
+      "listen": "her",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "小龍本來要說話，看了看茉莉，自己把嘴巴摀住。瑪琪走過去，沒有搶那個罈子，她去把牆上那張紙撕下來，放在罈子上面，讓他自己看。洛倫看了很久，他的手指停在最後一行，那一行的墨比別的地方都淡，看得出來有人摸過很多次。",
+      "en": "The dragon looks at Molly and puts both paws over its mouth. Maggie doesn't take the jar away from him. She takes down their mother's paper and lays it on top. Lorin reads it for a long time. His finger stops at the last line, where the ink is almost gone.",
+      "listen": "gone",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "lorin",
+      "text": "媽媽每次都寫得好兇。……好啦，我聽到了。三罈都不要。",
+      "en": "Mom always sounded so strict. All right. I heard you. We'll throw out all three.",
+      "listen": "strict",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "那我剛剛舔到一點點盤子邊邊，會怎麼樣？",
+      "en": "What if I licked the edge of the plate? Just a tiny bit?",
+      "listen": "licked",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "全部的人一起轉過頭。茉莉的臉都白了，一把抓起小龍的爪子，問牠是哪一個盤子，什麼時候，舔了幾下。小龍指了指麵包盤。茉莉再問一次，牠很小聲地說，真的是麵包盤，牠只是想知道，要是真的舔到了，大家會不會緊張。牠後來洗了兩天的碗。",
+      "en": "Everyone turns round. Molly goes white. \"Which plate? When?\" she asks. The dragon points at the bread plate. It only wanted to know if people would worry about it. They did. It has to wash the dishes for the next two days.",
+      "listen": "Which",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "第二天早上，達奇在離水井很遠的地方，挖了一個到腰那麼深的坑，也不靠近老梨樹，因為鹽水會傷到樹根。洛倫和茉莉用布包著手和臉，三罈都不打開，直接放進坑裡，再蓋土，蓋到踩不動。你們小孩站在石板路上看，瑞奇捏著鼻子，用嘴巴報告。",
+      "en": "The next morning, Dutch digs a deep hole, far from the well and far from the old pear tree. Lorin and Molly cover their hands and faces. They don't open the jars. They put all three into the hole and fill it with earth. You children watch from the road.",
+      "listen": "hole",
+      "next": "d01x"
+    },
+    "d01x": {
+      "type": "narration",
+      "text": "昨天晚上那一大盤切好的，也一起埋了。盤子、刀子、筷子和抹布，只要碰過的，茉莉全部丟進大鍋子裡，用滾水煮了很久，煮到廚房的窗戶都看不見外面。她把自己的手洗了又洗，再叫你們排成一排，一個一個檢查指甲。小龍排了兩次隊，牠喜歡肥皂的味道。",
+      "en": "The big plate from last night goes into the hole, too. Molly boils the plate, the knife, and all the cloths for a long time. Then she looks at everybody's hands. The dragon stands in line twice, because it likes the smell of the soap.",
+      "listen": "boils",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "洛倫把手洗了三遍，用很熱的水燙過新的罈子，才請大家進廚房。切菜的刀由大人拿，你們負責搓鹽。鹽粒粗粗的，搓到後來，手心又紅又癢。箱子也搬進來了，放在門邊，它一直問，哪一罈要給它顧？",
+      "en": "Lorin washes his hands three times and pours boiling water over a new jar. The grown-ups cut, and you children rub in the salt. The chest has been carried inside, too. \"Which jar is mine?\" it keeps asking.",
+      "listen": "new",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "maggie",
+      "text": "滷水沒有了，要從頭來。哥，你要怎麼醃？照媽媽的，還是另外弄一種？",
+      "en": "The old water is gone, so we have to start again. Will you make it Mom's way, or try something new?",
+      "listen": "again",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "洛倫捧著鹽，看著空罈子，站了一會兒。他說媽媽的味道他記得，舌頭記得，可是沒有了那碗滷水，不知道做不做得出來。他又說，昨天晚上坐在大廳裡的那些人，家裡一定也都有自己的味道，說不定可以一人帶一樣來。他轉過頭問你。",
+      "en": "Lorin stands there with salt in his hands. He remembers the taste of his mother's pickles, but can he make it without her water? Or he could ask everybody to bring something from home. He turns to you.",
+      "listen": "taste",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "choice",
+      "prompt": "第一罈新的醃菜，要怎麼做？",
+      "options": [
+        {
+          "text": "照你媽媽的做法。那張紙上都寫了，慢慢試",
+          "next": "d06m",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "pickles-moms-way"
+            }
+          ]
+        },
+        {
+          "text": "大家一人帶一樣來。這一罈就從今天開始算",
+          "next": "d06e",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "pickles-all-of-us"
+            }
+          ]
+        }
+      ]
+    },
+    "d06m": {
+      "type": "narration",
+      "text": "洛倫把那張紙貼回牆上，一條一條念，念一條，做一條。念到「鹽不要省」，他放了一把，想想，又放了一把，瑪琪在旁邊說，媽媽都放三把。他說妳那時候那麼小，怎麼會記得，瑪琪說，因為她每次都偷吃，每次都被鹹到哭。第三把就放下去了。",
+      "en": "Lorin puts the paper back on the wall and follows it line by line. \"Don't save salt,\" it says. He puts in one handful, and then another. \"Mom used three,\" says Maggie. \"How do you know?\" \"I always stole a piece,\" she says, \"and it always made me cry.\" In goes the third.",
+      "listen": "handful",
+      "next": "d07"
+    },
+    "d06e": {
+      "type": "narration",
+      "text": "不到一刻鐘，廚房就擠滿了人。歐珀帶蘿蔔，雅各帶高麗菜，芬恩帶了一條魚，被請出去了。有人放了一根辣椒，誰也不承認。洛倫一樣一樣洗，一樣一樣排，排得像在安排房間：你睡下面，你睡上面，你太大了，要切一半。最後罈子滿得差一點蓋不起來。",
+      "en": "Soon the kitchen is full of people. Opal has brought radishes, and Jacob has brought cabbage. Finn has brought a fish, and he is asked to leave. Lorin gives everything a place, like rooms in his inn. \"You sleep at the bottom. You're on top. You're too big, so I'll cut you in half.\"",
+      "listen": "rooms",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "封好蓋子，洛倫拿出一張乾淨的紙條，寫了幾個字，停下來，把筆交給你。「你來寫。」他說，「我現在不太相信我說的前天。」你寫，四百三十年十一月六日醃。下面留一格，等打開的那天再填。洛倫把紙條看了兩遍，用漿糊貼上去，四個角都壓平。",
+      "en": "When the lid is on, Lorin takes a clean piece of paper. Then he gives you the pen. \"You write it,\" he says. \"I don't really trust my own calendar any more.\" You write, \"Made on November sixth, 430.\" Under it you leave a space for the day it will be opened.",
+      "listen": "trust",
+      "next": "d07x"
+    },
+    "d07x": {
+      "type": "narration",
+      "text": "箱子要求再看一次紙條，看完，請你念給它聽，它說它不識字，可是它記性很好，它可以背。你念一遍，它背一遍，一個字也沒有錯。佩妮走過來，蹲在它前面，兩隻手放在蓋子上，說對不起，我真的說了明天早上。箱子說，沒關係，妳今天有來。",
+      "en": "The chest can't read, so you read the label aloud, and it learns the words by heart. Then Penny sits down in front of it and puts her hands on its lid. \"I'm sorry,\" she says. \"I did say tomorrow morning.\" \"That's all right,\" says the chest. \"You came today.\"",
+      "listen": "learns",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那今天吃什麼？",
+      "en": "So what do we eat today?",
+      "listen": "today",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "lorin",
+      "expr": "smile",
+      "text": "今天吃今天的。幾位？",
+      "en": "Today we eat today's food. How many of you?",
+      "listen": "How",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "branch",
+      "if": {
+        "flag": "pickles-moms-way"
+      },
+      "then": "end-m",
+      "else": "end-e"
+    },
+    "end-m": {
+      "type": "ending",
+      "endingId": "pickles-mother",
+      "title": "重新醃的那一罈放三把鹽",
+      "entry": "三罈醃菜都埋了，連水最清的那一罈也是，因為誰也分不出哪一罈停在門裡。洛倫埋的時候沒有說話，埋完，對著那塊土鞠了一個躬。後來他照他媽媽的紙，重新醃了一罈，鹽放了三把。紙條是我寫的，寫了醃的日子，打開的那一格還空著。箱子現在守在門邊，沒有日期的東西，它一樣也不收。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        }
+      ]
+    },
+    "end-e": {
+      "type": "ending",
+      "endingId": "pickles-everyone",
+      "title": "差一點蓋不起來",
+      "entry": "新的這一罈，是全村一人帶一樣來醃的，除了芬恩的魚。蓋子差一點蓋不起來。舊的三罈都埋了，連水最清的那一罈也是，因為誰也分不出哪一罈停在門裡。洛倫埋完，對著那塊土鞠了一個躬。紙條是我寫的，寫了醃的日子，打開的那一格還空著。箱子守在門邊，沒有日期的東西，它一樣也不收。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        }
+      ]
+    }
+  }
+}

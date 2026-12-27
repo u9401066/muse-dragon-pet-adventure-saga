@@ -1,0 +1,340 @@
+{
+  "questId": "q7-mud-pears",
+  "title": "裴兒帶哥哥去玩泥巴",
+  "curriculum": [
+    "社 公Ba-IV-1",
+    "綜 輔 Dc-IV-2"
+  ],
+  "grade": 7,
+  "thread": "daily",
+  "status": "published",
+  "zone": "late-pear",
+  "giver": "康拉",
+  "note": "裴兒要帶哥哥去玩泥巴。康拉三十一歲了，他先問有什麼規則、幾點結束，還要寫下來才肯去。",
+  "needs": [
+    "done:m7-half-name"
+  ],
+  "cast": {
+    "conrad": "康拉",
+    "perle": "裴兒",
+    "conrad-mother": "媽媽"
+  },
+  "beats": [
+    {
+      "object": "conrad",
+      "at": "a01",
+      "until": "b01",
+      "objective": "康拉拿著一張紙，紙上寫滿了問題，裴兒在旁邊跺腳。過去看看他在問什麼"
+    },
+    {
+      "object": "mud-patch",
+      "at": "b01",
+      "until": "c01",
+      "objective": "屋子旁邊的泥巴地，下過雨軟軟的。跟裴兒和康拉一起過去"
+    },
+    {
+      "object": "mud-patch",
+      "at": "c01",
+      "objective": "媽媽打水回來，走到泥巴地就停住了，她的兩個小孩全身都是泥巴。你去幫裴兒撿鞋子，才走到屋子轉角。回去看看"
+    }
+  ],
+  "adds": [
+    {
+      "id": "mud-patch",
+      "kind": "clue",
+      "sprite": "detail-ruts",
+      "name": "泥巴地",
+      "at": [
+        4,
+        8
+      ],
+      "talk": [
+        "下過雨的泥巴地，踩下去會咕的一聲。旁邊插著一根樹枝，離井邊還有好遠，裴兒說那是大門。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "village-well",
+      "ending": "three-in-a-row",
+      "talk": [
+        "井邊的石頭臺子上，一排泥巴捏的梨子在晒太陽。最漂亮的三顆是裴兒的，有一顆歪掉的是你的。",
+        "最旁邊那一顆扁扁的，裂了一條縫，上面用樹枝刻了編號。那是康拉的。媽媽每天來打水，都把它轉到前面。"
+      ]
+    },
+    {
+      "object": "village-well",
+      "ending": "towel-first",
+      "talk": [
+        "井邊的石頭臺子上，一排泥巴捏的梨子在晒太陽。底下墊著一條洗不乾淨的毛巾。",
+        "最旁邊那一顆扁扁的，裂了一條縫，上面用樹枝刻了編號。那是康拉的。媽媽每天來打水，都把它轉到前面。"
+      ]
+    },
+    {
+      "object": "conrad",
+      "talk": [
+        "康拉的指甲縫裡有泥巴，黑黑的一條。「洗、洗過了。」他說，「洗不掉。」他把手舉起來看了看，沒有很難過。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "會發亮的泥丸子",
+    "kind": "life",
+    "text": "泥巴丸子也可以亮得像玻璃珠。做法很簡單，要的是耐心：先用溼泥捏一顆緊緊的圓球，再用很細很細的乾土，一點一點拍上去，一面拍一面用手掌輕輕地滾。等它慢慢變乾，拿布一直擦，擦上好幾個小時，表面就會發亮，照得出窗戶的影子。日本的小孩很愛做這個，叫做「光亮的泥丸子」。沒有上漆，也沒有燒過，掉到地上還是會裂開。泥巴裡常常有細菌和小石頭，手上有傷口就先不要玩，玩完用肥皂把手洗乾淨，指甲縫也要洗。",
+    "sketch": [
+      "溼泥捏成球",
+      "拍上細細的乾土",
+      "用布慢慢擦",
+      "亮得像玻璃"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Dorodango"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "十一月十三日，康拉回家的第三天。前一天晚上下過雨，屋子旁邊那塊地變得又黑又軟。裴兒一早就穿好最舊的裙子，拉著哥哥的袖子往外走。康拉沒有動，他的手上拿著一張紙，正面已經寫滿了，翻到背面還在寫。",
+      "en": "It's Conrad's third day at home. It rained last night, and the ground by the house is soft and black. Perle is pulling him by the arm. He doesn't move. He's writing on a sheet of paper.",
+      "listen": "pulling",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "perle",
+      "expr": "excited",
+      "text": "走啦！玩泥巴！再不去就乾掉了啦！他說要先寫好才可以玩！",
+      "en": "Come on! Let's play in the mud! It'll get dry! He says that he has to write it down before we can play!",
+      "listen": "mud",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "conrad",
+      "text": "我、我只是問清楚。幾點開始，幾點結束，要帶什麼工具，做壞了可以重做幾次。這些都沒有寫。",
+      "en": "I... I'm only asking. When do we start? When do we stop? What tools do we need? If I make a mistake, how many times may I try again? Nobody wrote it down.",
+      "listen": "tools",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "他在書塔抄了十四年的書，每一件事都有一張單子，抄錯一個字就要整頁重來。裴兒聽不懂什麼叫做單子。她踮起腳看那張紙，好多字還不認得，你就一題一題念給她聽。念完了，她從口袋裡拿出紅蠟筆，說，那我幫你寫答案。",
+      "en": "Conrad copied books for fourteen years, and there was a form for everything. If he got one word wrong, he had to copy the whole page again. You read Perle the questions one by one. She takes out her red crayon. \"I'll write the answers,\" she says.",
+      "listen": "form",
+      "next": "p1"
+    },
+    "p1": {
+      "type": "passage",
+      "title": "康拉的單子，裴兒的紅蠟筆",
+      "text": "（黑色的字很整齊，是康拉寫的。紅色的字很大，是裴兒寫的，有的寫到格子外面。她不會寫的字，畫圖代替。）\n\n一、這個活動的名稱？\n　　玩泥巴。\n\n二、參加的人，每個人負責什麼？\n　　你，我，本子的那個人，龍。負責玩。\n\n三、開始時間、結束時間？\n　　現在。媽媽叫的時候。\n\n四、要捏什麼？尺寸多大？有沒有樣本可以照著做？\n　　梨。像梨的。沒有。\n\n五、捏壞了怎麼辦？\n　　再捏。\n\n六、可以重做幾次？\n　　（畫了好多好多圈圈，畫到紙的邊邊，旁邊寫：這麼多。）\n\n七、衣服弄髒，由誰負責？\n　　（這一題沒有寫字。畫了一個很小的人，跑得很快。）\n\n八、有沒有危險的地方？\n　　不可以去井旁邊。不可以吃。不可以丟眼睛。這三個是媽媽說的，真的不可以。\n\n九、除了第八題，還有什麼規則？\n　　沒有。沒有規則就是規則。\n\n十、最後交給誰檢查？\n　　（她想了很久，拿著蠟筆在紙上敲，敲出一排紅點點。）\n　　不要檢查啦。哥哥你好笨。\n\n（康拉在最底下又加了一行小字，寫得很輕：第十題，沒有收到答案。）",
+      "questions": [
+        {
+          "id": "q7-mud-pears-p1-1",
+          "level": "infer",
+          "prompt": "裴兒在第八題寫了三個「真的不可以」，到第九題又說「沒有規則」。把這兩題放在一起看，她心裡的「規則」最接近哪一種？",
+          "choices": [
+            "媽媽說的才算規則，哥哥問的那些都不算",
+            "規定要怎麼玩才算對；會受傷的事另外算",
+            "規則是寫給大人看的，小孩玩的時候不用管",
+            "規則就是不可以做的事，她忘了前面寫過三個"
+          ],
+          "answer": 1,
+          "explanation": "第八題的三件事，井邊、吃、丟眼睛，都會讓人受傷，她寫「真的不可以」，沒有要鬆開。第九題她說沒有的，是要捏多大、可以重做幾次那一種。她在第四題說「沒有」樣本，第五題說捏壞了「再捏」，都是同一個意思。"
+        },
+        {
+          "id": "q7-mud-pears-p1-2",
+          "level": "interpret",
+          "prompt": "第七題，裴兒沒有寫字，只畫了一個小人跑得很快。這張圖最可能是什麼意思？",
+          "choices": [
+            "跑得快的人，負責去拿乾淨衣服",
+            "衣服髒了沒有關係，跑一跑就乾",
+            "這一題太難，她想要跑去問媽媽",
+            "弄髒了，趕快跑掉，免得挨罵"
+          ],
+          "answer": 3,
+          "explanation": "問的是「衣服弄髒，由誰負責」，她畫一個人逃走，表示她很清楚後面會有人生氣。前面第三題她也寫過，玩到「媽媽叫的時候」為止。"
+        },
+        {
+          "id": "q7-mud-pears-p1-3",
+          "level": "infer",
+          "prompt": "從康拉問的十個問題，可以看出他平常是怎麼過日子的？",
+          "choices": [
+            "他照著樣本做事，做完要交給別人檢查",
+            "他管很多人，每天替大家分配要做的事",
+            "他做事不看時間，做到自己滿意才停下來",
+            "他小時候常常玩，知道哪些地方容易做壞"
+          ],
+          "answer": 0,
+          "explanation": "他問開始和結束的時間、尺寸、樣本、可以重做幾次、交給誰檢查，問的都是抄書人每天要遵守的事。第二題雖然問了誰負責什麼，可是最後一題他問的是「交給誰檢查」，要被檢查的是他自己。"
+        },
+        {
+          "id": "q7-mud-pears-p1-4",
+          "level": "evaluate",
+          "prompt": "康拉最後加的那一行說「沒有收到答案」。你同意嗎？",
+          "choices": [
+            "同意，她想了很久，最後只敲出一排紅點點",
+            "同意，她罵哥哥好笨，表示這一題她不想回答",
+            "不同意，她說不用交給誰，只是他沒想過可以這樣",
+            "不同意，第八題寫了媽媽，媽媽就是檢查的人"
+          ],
+          "answer": 2,
+          "explanation": "紅點點的下面，她寫的是「不要檢查啦」。康拉等的是一個人的名字，所以沒有把這句話當成答案。他每天交東西出去都有人檢查，沒想過可以不用。"
+        }
+      ],
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "smile",
+      "text": "第二題寫我負責玩耶。我從來沒有收過這麼好的單子。",
+      "en": "Number two says that my job is to play. That's the best form I've ever seen.",
+      "listen": "job",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "康拉把單子從頭看到尾，拿筆在每一題旁邊打勾，打到第十題，筆停住了。裴兒把他的筆拿走，插到自己的耳朵後面，兩隻手推著他的背，像在推一輛很重的梨車。他一面被推著走，一面說：「等一下，我還沒有簽名。」",
+      "en": "Conrad checks every answer. At number ten his pen stops. Perle takes the pen and pushes him from behind, as if he were a heavy cart. \"Wait!\" he says. \"I haven't signed it yet!\"",
+      "listen": "signed",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "泥巴地在屋子旁邊，離井邊有好長一段路。裴兒插了一根樹枝，說從這裡進去就算開始。她把鞋子脫了，一腳踩下去，咕的一聲。小龍也踩下去，咕、咕、咕、咕，四聲，牠高興得又走回來重踩一次。康拉站在樹枝外面，把袖子捲得一樣高。",
+      "en": "The mud is beside the house, far from the well. Perle takes off her shoes and steps in. The dragon steps in too, with all four feet. Conrad stands outside and makes both of his sleeves the same length.",
+      "listen": "steps",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "裴兒捏了一顆，兩隻手搓一搓，壓一壓，就是梨，還有梗。你也捏了一顆，歪了，不過看得出來是梨。康拉挖了一塊泥巴放在手上，先把裡面的草挑出來，再把小石頭挑出來，然後從口袋裡拿出一把尺。",
+      "en": "Perle rolls some mud in her hands, and it's a pear. Yours is crooked, but it's still a pear. Conrad takes out the grass, and then the little stones. Then he takes a ruler out of his pocket.",
+      "listen": "ruler",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "tale",
+      "title": "康拉的第一顆梨",
+      "text": "他量了三次。左邊多了一點，他就刮掉左邊。刮完右邊又多了，他就刮掉右邊。這顆梨一開始有拳頭那麼大，後來像雞蛋，再後來像一顆栗子。\n\n「哥哥，」裴兒說，「你的梨越來越小了。」\n\n「快好了。」康拉說。\n\n啪，梨從中間裂成兩半。\n\n康拉看著手上那兩半，臉慢慢地白了。你知道那個樣子，你在書塔看過，抄寫的人寫錯一個字，就是這樣坐著，誰叫都不動。他小聲地說：「這、這一張要重抄了。」\n\n裴兒把頭伸過來。她看看左邊那一半，再看看右邊那一半，然後把自己手上那顆最漂亮的梨舉起來，舉到他面前。\n\n「你看喔。」她說。\n\n她用力一捏。泥巴從她的指縫裡面跑出來，黑黑的，一條一條，滴到裙子上。\n\n「沒有了！」她說，高興得要命，「再捏就好啦！」\n\n康拉的嘴巴開開的。他先看地上，看那顆梨掉在哪裡，好像還有辦法把它撿起來拼回去。然後他看妹妹的手，再看自己的手。他的手指頭很長，指甲剪得很短，右手中指的旁邊有一塊硬硬的，是十幾年拿筆拿出來的。\n\n他把尺放回口袋裡。\n\n他挖了一塊泥巴，這一次沒有挑草。他學裴兒那樣，兩隻手搓一搓，壓一壓。那個東西扁扁的，一邊凸出來，一邊凹進去，梗插歪了，草從屁股後面伸出來一根。\n\n「這是什麼？」小龍問。\n\n「梨。」康拉說。\n\n小龍轉過去看裴兒。裴兒繞著它走了一圈，蹲下來，伸出三根手指頭，在上面捏了三下，好像在梨攤前面那樣。\n\n「好醜喔。」她說。\n\n康拉看著她。你想，糟糕了。\n\n「真的。」康拉說，「好醜。」他的肩膀開始抖，抖了一會兒，笑聲才跑出來，他笑起來跟裴兒一樣，會吸氣，一吸一吸的，停都停不下來。",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "後來就不太記得是誰先丟的了。小龍說是康拉，康拉說是風。總之有一塊泥巴飛過去，黏在小龍的鼻子上，牠打了一個大噴嚏，你們四個身上全部都有了。大家都記得第八題，沒有人丟眼睛。太陽從屋頂的這一邊，走到了那一邊。",
+      "en": "Nobody knows who threw the first piece. \"It was Conrad,\" says the dragon. \"It was the wind,\" says Conrad. Then the dragon sneezes, and there's mud on all four of you. But everyone remembers number eight, and nobody throws at the eyes.",
+      "listen": "threw",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "捏好的梨有十一顆，裴兒說要晒乾才算數，井邊的石頭臺子最晒得到太陽。照第八題，小孩不可以去井旁邊，康拉就叫你們在泥巴地等，自己一趟一趟端過去。最後一趟是他自己那顆，他先撿了一根細樹枝，在上面刻了編號，再用兩隻手捧著，走得特別慢。",
+      "en": "You have eleven mud pears, and the best place to dry them is the stone shelf by the well. Children can't go there, so Conrad carries them himself. With a thin stick, he writes a number on his own pear, and he takes that one last.",
+      "listen": "carries",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "line",
+      "speaker": "conrad-mother",
+      "expr": "determined",
+      "text": "康拉！裴兒！",
+      "en": "Conrad! Perle!",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "兩個名字一口氣喊出來，中間沒有停。裴兒馬上站好，康拉也馬上站好，兩隻手貼在褲子旁邊，貼得比裴兒還要直。他三十一歲，比媽媽只小五歲，高她一個頭。媽媽剛從井邊回來，水桶還提在手上，她從他的頭髮看到他的鞋子，一路上都是泥巴。",
+      "en": "She calls both names in one breath. Perle stands up straight, and Conrad stands even straighter. He's thirty-one, only five years younger than his mother, and he's a head taller. There's mud all over him.",
+      "listen": "breath",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "conrad-mother",
+      "expr": "determined",
+      "text": "衣服昨天才洗的！你是哥哥，你也不看著她！……你自己也是！耳朵裡面都有！",
+      "en": "I washed those clothes yesterday! You're the big brother. You should watch her! And look at you! There's mud in your ears!",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "康拉低著頭，說對不起。過了一下，你發現他的耳朵紅紅的，嘴角卻一直往上跑，他用力往下壓，壓下去又跑上來。十五年沒有人這樣罵過他了。媽媽也看見了，她本來還有一句，那一句就卡在嘴巴裡，沒有出來。",
+      "en": "Conrad looks down and says that he's sorry. But the corners of his mouth keep going up. Nobody has shouted at him like this for fifteen years. His mother sees it, and she forgets what she was going to say.",
+      "listen": "corners",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "conrad-mother",
+      "text": "（把水桶放到地上）……是誰帶頭的？",
+      "en": "(puts down the bucket) So who started this?",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "choice",
+      "prompt": "裴兒看哥哥，哥哥看裴兒。小龍看天空。媽媽還沒有看到你，你剛剛去幫裴兒撿鞋子，站在屋子轉角的影子裡，手上都是泥巴。",
+      "options": [
+        {
+          "text": "走過去，站到他們旁邊，排成一排",
+          "next": "c07"
+        },
+        {
+          "text": "先跑去拿水和毛巾，再回來一起挨罵",
+          "next": "c09"
+        }
+      ]
+    },
+    "c07": {
+      "type": "narration",
+      "text": "你走過去，站在康拉旁邊，把兩隻手伸出來給她看。小龍想了想，也過來排在最後面。媽媽從左邊看到右邊，一個比一個髒。她說，好，四個。她一個一個罵，罵完一個，拿圍裙擦一張臉，再罵下一個，罵到小龍的時候，圍裙已經沒有乾淨的地方了。",
+      "en": "You stand next to Conrad and show her your hands. The dragon joins the line too. \"Four of you,\" she says. She shouts at each of you and wipes each face, one after another, until her apron is black.",
+      "listen": "wipes",
+      "next": "c07a"
+    },
+    "c07a": {
+      "type": "narration",
+      "text": "罵完了，那桶水剛好給四個人洗手，她只好再去打一桶。你看見她在石頭臺子前面停下來，從第一顆看到第十一顆，最後拿起扁扁的那一顆，看裂縫旁邊的編號。「這顆是你的？」她在井邊喊。康拉舉手。她把它放到最外面，免得給別的擋住了。",
+      "en": "Four pairs of hands need a whole bucket, so she goes back to the well. She stops in front of the eleven pears and picks up the flat one. There's a tiny number on it. \"Is this yours?\" she calls. Conrad puts up his hand. She puts it back in front of the others.",
+      "listen": "flat",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "ending",
+      "endingId": "three-in-a-row",
+      "title": "媽媽一次罵了四個",
+      "entry": "裴兒帶哥哥去玩泥巴，康拉先寫了十個問題。裴兒說沒有規則，只有媽媽說的那三個不可以。康拉的第一顆梨越量越小，裂掉了，第二顆是全部裡面最醜的。媽媽把我們四個排成一排罵。康拉被罵的時候一直想笑，後來媽媽幫他擦耳朵，他就沒有動了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 20
+        }
+      ]
+    },
+    "c09": {
+      "type": "narration",
+      "text": "你請希爾薇提了一桶溫水，抱著毛巾跑回來。媽媽已經罵到第二輪了，看見毛巾，她停下來，再看見你的手和臉，嘆了一口氣說，又一個。你還是排到隊伍後面去。她先擦裴兒，再擦康拉，康拉說他自己來，她說你站好。",
+      "en": "You run back with towels, and Sylvie brings warm water. The mother sees your face too. \"And another one,\" she says. She washes Perle first, and then Conrad. \"I can do it myself,\" he says. \"Stand still,\" she says.",
+      "listen": "towels",
+      "next": "c09a"
+    },
+    "c09a": {
+      "type": "narration",
+      "text": "水換了兩次，毛巾黑了三條。媽媽把髒水端去澆菜，經過井邊的石頭臺子，停下來看了一會兒。她把最後一條毛巾擰乾，鋪在石頭上，再把泥巴梨子一顆一顆放上去，放到扁扁的那一顆，她看見上面刻著編號，用拇指摸了摸，放得特別輕。",
+      "en": "Three towels are black now. On her way past the well, the mother stops and looks at the pears. She puts a towel under them, one by one. The flat one has a tiny number on it. She's very gentle with that one.",
+      "listen": "gentle",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "ending",
+      "endingId": "towel-first",
+      "title": "毛巾擦黑了三條",
+      "entry": "康拉說玩泥巴要先問清楚，寫了十個問題。他的第一顆梨越量越小，裂掉了，第二顆是全部裡面最醜的。我跑去拿毛巾，回來還是一起挨罵。媽媽幫康拉擦耳朵，兩隻都擦過了，早就乾淨了，她又從第一隻開始擦。後來裴兒說她也要，他們兩個才換位子。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 20
+        }
+      ]
+    }
+  }
+}

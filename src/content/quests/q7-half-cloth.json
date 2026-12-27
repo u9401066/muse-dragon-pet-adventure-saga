@@ -1,0 +1,554 @@
+{
+  "questId": "q7-half-cloth",
+  "title": "半塊花布只剩左邊",
+  "curriculum": [
+    "數 S-7-4",
+    "數 S-7-5"
+  ],
+  "grade": 7,
+  "thread": "daily",
+  "status": "published",
+  "zone": "late-pear",
+  "giver": "蓋文",
+  "note": "蓋文的花布只剩左邊一半。安妮說翻過去就知道右邊的樣子，安琪說不行，可是她說不出為什麼。",
+  "needs": [
+    "done:m7-half-name"
+  ],
+  "cast": {
+    "gavin": "蓋文",
+    "annie": "安妮",
+    "angie": "安琪",
+    "sally": "莎莉"
+  },
+  "beats": [
+    {
+      "object": "gavin-weaver",
+      "at": "a01",
+      "until": "b01",
+      "objective": "織布的人家門口，雙胞胎又在吵架，這次吵的是一塊布。過去聽聽看"
+    },
+    {
+      "object": "cloth-pole",
+      "at": "b01",
+      "until": "c01",
+      "objective": "竿子上掛著半塊花布。把上面的花一格一格畫下來，試試看翻不翻得過去"
+    },
+    {
+      "object": "sally-weaver",
+      "at": "c01",
+      "until": "d01",
+      "objective": "莎莉看了你印好的那張紙，說不對。去問她哪裡不對"
+    },
+    {
+      "object": "cloth-pole",
+      "at": "d01",
+      "objective": "三天過去了，新的半塊織好了。到竿子旁邊去幫忙拉著布"
+    }
+  ],
+  "adds": [
+    {
+      "id": "cloth-pole",
+      "kind": "clue",
+      "sprite": "detail-river-cloth",
+      "name": "晾布的長竿",
+      "at": [
+        13,
+        7
+      ],
+      "talk": [
+        "長竿上只有半塊花布。斷掉的地方很直，一根線頭也沒有，像是有人拿尺比著剪的。"
+      ]
+    },
+    {
+      "id": "gavin-weaver",
+      "kind": "npc",
+      "sprite": "man",
+      "name": "蓋文",
+      "at": [
+        13,
+        8
+      ],
+      "talk": [
+        "他一面穿線一面唱歌，唱到高的地方上不去，就停下來，換一首從低的地方開始的。"
+      ]
+    },
+    {
+      "id": "annie-weaver",
+      "kind": "npc",
+      "sprite": "girl",
+      "name": "安妮",
+      "at": [
+        12,
+        8
+      ],
+      "talk": [
+        "「我是姊姊。」安妮說，「你不用寫下來，記在腦袋裡就好了。」"
+      ]
+    },
+    {
+      "id": "angie-weaver",
+      "kind": "npc",
+      "sprite": "girl",
+      "name": "安琪",
+      "at": [
+        12,
+        7
+      ],
+      "talk": [
+        "「我才是姊姊。」安琪說，「你可以寫下來，寫大一點。」"
+      ]
+    },
+    {
+      "id": "sally-weaver",
+      "kind": "npc",
+      "sprite": "woman",
+      "name": "莎莉",
+      "at": [
+        10,
+        8
+      ],
+      "talk": [
+        "「唱歌的那個人，我不認識。」莎莉說。她手上在理線，腳跟著拍子一下一下地點。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "cloth-pole",
+      "ending": "bright-half",
+      "talk": [
+        "長竿上晾著一整塊花布，左邊的紅淡淡的，右邊的紅亮得刺眼，中間縫了一條線。",
+        "左上角有一朵花沒有伴，右下角也有一朵沒有伴。風一吹，布摺起來，別的花都躲到對面去了，只剩下這兩朵。"
+      ]
+    },
+    {
+      "object": "cloth-pole",
+      "ending": "matched-half",
+      "talk": [
+        "長竿上晾著一整塊花布，紅得淡淡的，兩邊一樣。要走得很近，才找得到中間縫的那條線。",
+        "左上角有一朵花沒有伴，右下角也有一朵沒有伴。風一吹，布摺起來，別的花都躲到對面去了，只剩下這兩朵。"
+      ]
+    },
+    {
+      "object": "annie-weaver",
+      "talk": [
+        "「上面那一朵是我。」安妮說，「上面那一朵先織的，所以我是姊姊。你看，這個有證據。」"
+      ]
+    },
+    {
+      "object": "angie-weaver",
+      "talk": [
+        "「上面那一朵是我！」安琪說，「不過下面那一朵比較漂亮。下面那一朵也可以是我。」"
+      ]
+    },
+    {
+      "object": "gavin-weaver",
+      "talk": [
+        "你問他，上面那一朵到底是誰。蓋文笑了笑，拿起梭子，開始唱歌，唱得比平常都要大聲。"
+      ]
+    },
+    {
+      "object": "sally-weaver",
+      "talk": [
+        "「我從前以為他織錯了，記了這麼多年的帳。」莎莉說，「……唱歌的這個人，我可能認識。」"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "兩隻眼睛搬到同一邊",
+    "kind": "wild",
+    "text": "比目魚兩隻眼睛長在同一邊，另外一邊空空的。牠小時候可不是這樣。剛孵出來的比目魚跟別的魚一樣，左邊一隻眼睛，右邊一隻眼睛，直直地游。過一陣子，有一隻眼睛開始搬家，慢慢繞過頭頂，搬到另外一邊去，跟原來那隻作伴。搬完以後，牠就側躺在海底，兩隻眼睛都朝上看，身體的顏色也變得跟沙子差不多。搬到哪一邊要看是哪一種，有的種類兩眼都在左邊，有的都在右邊。白菜滷和沙茶醬裡，那股很香的扁魚味，就是把比目魚晒乾做出來的。",
+    "sketch": [
+      "小時候：一邊一隻",
+      "眼睛繞過頭頂",
+      "躺在沙子上",
+      "扁魚乾"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Flatfish"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "十一月十八日，織布的人家門口立著一根長竿，竿子上掛著半塊花布。真的只有半塊。左邊好好的，紅花一朵一朵，到了正中間，整整齊齊地沒有了。蓋文站在竿子旁邊唱歌，兩個女兒一人拉著布的一個角，在吵架。",
+      "en": "Half a cloth is hanging on a long pole. The left side is full of red flowers, and then, right in the middle, it just stops. Gavin is singing, and his two daughters are arguing.",
+      "listen": "middle",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "gavin",
+      "text": "一月的那天晚上，好冷，布晾在竿子上，一半在屋簷底下，一半在外面。早上我一看，外面那一半沒有了，切得比我剪的還要直。",
+      "en": "It was a cold night in January, and the cloth was on this pole. Half of it was under the roof, and half of it was outside. In the morning the outside half was gone.",
+      "listen": "outside",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "蓋文晾東西，一定把正中間對準屋簷，他說他就是這種人，看到歪的會睡不著。那天晚上的白停在屋簷外面，剛好把布分成兩半。這塊布他從來不賣，每年冬天拿出來晾一次，晾完再收進箱子裡。",
+      "en": "Gavin always hangs a cloth with its middle at the edge of the roof. Crooked things keep him awake. The white stopped just there. He never sells this cloth. He only takes it out once a year.",
+      "listen": "edge",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "annie",
+      "expr": "excited",
+      "text": "爸爸說，我們可以自己把右邊織回來！很簡單，翻過去就好了，左邊有什麼，右邊就有什麼，只是反過來！",
+      "en": "Dad says we can weave the right side again! It's easy. Just turn it over. Whatever is on the left is on the right too, only backwards!",
+      "listen": "backwards",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "angie",
+      "expr": "determined",
+      "text": "不行！不能翻過去！翻過去會多一朵，又少一朵！",
+      "en": "No! You can't just turn it over! Then there'll be one flower too many and one too few!",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "你問安琪，哪一朵多了，哪一朵少了。她張開嘴巴，指指這邊，又指指那邊，手停在半空中。她說她不知道，她只知道不行，她從小看這塊布看到大，要是翻過去，看起來就不像了。安妮說，這種不算理由。",
+      "en": "\"Which flower?\" you ask. Angie points here, then there, and then she stops. She doesn't know. She only knows that it won't look right. \"That isn't a reason,\" says Annie.",
+      "listen": "reason",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你們兩個自己不就是翻過去的嗎？長得一模一樣，一個在左邊，一個在右邊。",
+      "en": "Aren't you two just the same? You look exactly alike, one on the left and one on the right.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "「哪有！」兩個人一起說，說完又互相瞪了一眼。你發現蓋文不唱了。他平常話很多，這時候卻低下頭，去調織布機上一根本來就好好的線，調過去，又調回來，然後忽然又開始唱，唱得比剛才大聲。你覺得安妮說得比較有道理，就站到她那一邊去了。",
+      "en": "\"We are not!\" they say together. Gavin has stopped singing. He looks down and fixes a thread that isn't broken, and then he sings again, louder than before. You decide that Annie is right.",
+      "listen": "thread",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "你拿一張很薄的紙，中間摺一條線，打開，把左半塊的花一格一格點上去，花的地方點一滴紅墨水。莎莉的墨水調得很濃，每一滴都鼓鼓的。小龍在旁邊負責不要呼吸，因為牠上次呼吸，紙飛到了樹上。",
+      "en": "You fold a thin paper in the middle and open it again. On the left you put a drop of red ink for each flower. The dragon's job is not to breathe, because last time the paper flew into a tree.",
+      "listen": "breathe",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "趁墨水還沒有乾，你把紙沿著中間的線摺起來，用手掌壓一壓，再打開。右邊印出來了，一朵對一朵，漂亮極了。安妮高興得跳起來。安琪把臉湊得很近，鼻子差一點沾到墨水，看了又看，小聲說，就是不像。",
+      "en": "While the ink is still wet, you fold the paper, press it and open it. Now the right side has flowers too. Annie jumps for joy. Angie looks closely, and then she says softly that it's still wrong.",
+      "listen": "fold",
+      "next": "p1"
+    },
+    "p1": {
+      "type": "passage",
+      "title": "左半塊花布",
+      "text": "（照著布一格一格畫的。●是花，○是沒有花，一格就是一朵花那麼寬。右邊那條直線，是布斷掉的地方，也就是整塊布的正中間。）\n\n第一排　○○○○●｜\n第二排　●○○●○｜\n第三排　○○●○●｜\n第四排　○●○●○｜\n第五排　○○●○●｜\n第六排　○○○●○｜\n第七排　○○○○●｜\n\n（旁邊是大家說的話，誰說的都寫上名字。）\n\n蓋文說：織這種花布，我有一個規矩。左邊一朵花離中線多遠，右邊那一朵就要離中線一樣遠。要在同一排，不可以高一點，也不可以低一點。這樣把布沿著中線摺起來，左邊的每一朵都會剛好蓋住右邊的一朵。每一朵花都有伴。中線旁邊第一格有，另外一邊的第一格就要有；空了兩格，另外一邊也要空兩格。客人就是喜歡看這個，看久了眼睛很舒服。\n\n安妮說：那就對了嘛，翻過去就好了。\n\n安琪說：可是我記得，風吹起來的時候，布會摺到一起，有兩朵花沒有躲起來。我每次都在數它們。\n\n安妮說：妳那時候在吃梨，妳根本沒有在看。\n\n安琪說：我一面吃一面看。\n\n蓋文說：你們要不要喝水？\n\n（我問的是花，他回答我喝水。）",
+      "questions": [
+        {
+          "id": "q7-half-cloth-p1-1",
+          "level": "retrieve",
+          "prompt": "照蓋文的規矩翻過去，第三排的右半邊，從中線往右看，應該是哪一個？",
+          "choices": [
+            "●○●○○",
+            "○○●○●",
+            "○●○●○",
+            "●○○●○"
+          ],
+          "answer": 0,
+          "explanation": "第三排的左半邊是 ○○●○●，緊靠著中線的那一格有花，隔一格又有一朵。右邊也從中線數起：有花、沒有、有花、沒有、沒有。照著抄一遍不行，次序要反過來。"
+        },
+        {
+          "id": "q7-half-cloth-p1-2",
+          "level": "interpret",
+          "prompt": "第六排只有一朵花，從中線往左數，在第二格。照規矩，它的伴要放在哪裡？",
+          "choices": [
+            "第六排，從最右邊往左數第二格",
+            "第二排，從中線往右數第二格",
+            "第六排，從中線往右數第四格",
+            "第六排，從中線往右數第二格"
+          ],
+          "answer": 3,
+          "explanation": "規矩是「離中線一樣遠」「要在同一排」。所以還是第六排，從中線往右數第二格。從最右邊倒著數，數出來的是從中線算起的第四格，就離得太遠了。"
+        },
+        {
+          "id": "q7-half-cloth-p1-3",
+          "level": "evaluate",
+          "prompt": "只看這張圖，能不能知道安琪說的「兩朵花沒有躲起來」是真的還是假的？",
+          "choices": [
+            "能，安妮說她那時候在吃梨，沒有在看",
+            "不能，右半邊本來的樣子，圖上沒有",
+            "能，規矩是蓋文說的，每一朵都有伴",
+            "不能，因為安琪說不出她記得的是哪一天"
+          ],
+          "answer": 1,
+          "explanation": "圖上只有左半邊。蓋文說的是他「織這種花布」的規矩，這一塊布有沒有照規矩，還要找別的證據。一面吃梨，也可以一面看。"
+        },
+        {
+          "id": "q7-half-cloth-p1-4",
+          "level": "infer",
+          "prompt": "最後一行，括號裡為什麼特別記下「我問的是花，他回答我喝水」？",
+          "choices": [
+            "蓋文年紀大了，耳朵已經聽不清楚",
+            "蓋文可能知道什麼，不想在這時候說",
+            "大家畫了一個下午，真的都口渴了",
+            "蓋文不喜歡別人問他織布的規矩"
+          ],
+          "answer": 1,
+          "explanation": "他前面把規矩說得那麼仔細，聽得很清楚，也很願意說。只有說到「兩朵花沒有躲起來」，他才忽然問要不要喝水。記的人沒有猜原因，只把看到的寫下來。"
+        }
+      ],
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "annie",
+      "expr": "excited",
+      "text": "兩個對一個，照這張紙織！紅線給我，我從上面開始，妳從下面開始！",
+      "en": "It's two against one, so we'll weave it like this paper! Give me the red thread. I'll start at the top, and you can start at the bottom!",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "莎莉端著水走出來。她把那張漂亮的紙拿過去，從上面看到下面，再從左邊看到右邊，手指頭在上面一點一點的，嘴唇跟著動。點完，她把紙還給你，說：「花的數目不對。」說完她走回屋裡去了，在箱子裡翻東西。",
+      "en": "Sally brings out some water and looks at your beautiful paper. Her finger moves from flower to flower. \"The numbers are wrong,\" she says, and she goes back inside to look for something.",
+      "listen": "numbers",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "莎莉拿出來一本細長的帳本。紅線很貴，織一朵花要用掉一條，所以家裡每織一塊布，用幾條紅線，她都記下來，橫的數一遍，直的再數一遍，兩邊加起來要一樣，才算數。她翻到四〇五年，雙胞胎出生的那一年。",
+      "en": "Sally brings out her account book. Red thread is expensive, and each flower takes one piece. For every cloth she counts the flowers in rows, and then in columns. She opens it at the year 405, when the twins were born.",
+      "listen": "counts",
+      "next": "p2"
+    },
+    "p2": {
+      "type": "passage",
+      "title": "莎莉的紅線帳",
+      "text": "（帳本第一頁寫著她自己訂的規矩：一朵花，一條紅線。橫的數一遍，直的數一遍，兩邊加起來不一樣，今天晚上就不要睡。）\n\n四〇五年十月。蓋文織花布一塊，寬十格，高七排。本來要賣給梨坡關的人，後來說不賣了。\n\n橫的數，每一排用掉幾條紅線：\n第一排　二\n第二排　三\n第三排　四\n第四排　四\n第五排　四\n第六排　三\n第七排　二\n一共二十二條。\n\n直的數，從最左邊那一行，數到最右邊那一行：\n一、一、二、三、四，四、三、二、二、〇。\n一共二十二條。對。\n\n第一排先織，第七排最後織。\n\n有兩朵花怪怪的。我問他是不是織錯了，要不要拆掉重來，線還可以用。他說不要拆。\n我說客人會退貨。他說那就不要賣。\n紅線二十二條，沒有收到錢。\n\n（同一頁最底下，墨水的顏色比較新。）\n四一四年一月。花布拿出來晾，風大。兩個小的坐在竿子底下吃梨。安琪數花，數完跟我說，有兩朵好可憐，都沒有人跟它們玩。安妮說她數錯了，叫她再數一次。她又數了一次，還是兩朵。\n\n（下面是我剛剛寫的。我把翻過去印的那張紙，也照這個辦法數了一遍。）\n橫的：二、四、四、四、四、二、二。一共二十二。\n跟她的一樣多。那到底哪裡不對？",
+      "questions": [
+        {
+          "id": "q7-half-cloth-p2-1",
+          "level": "retrieve",
+          "prompt": "兩邊加起來都是二十二朵。為什麼還是看得出來，印的那張紙不對？",
+          "choices": [
+            "第一排和第七排，花的數目不一樣",
+            "帳上只有七排，紙上印出來有八排",
+            "紅線的錢沒有收到，所以帳不能算",
+            "第二排多了一朵，第六排少了一朵"
+          ],
+          "answer": 3,
+          "explanation": "帳本的第二排是三，紙上是四，多一朵；帳本的第六排是三，紙上是二，少一朵。一多一少剛好抵掉，所以只看總數，看不出來。安琪說的「多一朵，又少一朵」是對的。"
+        },
+        {
+          "id": "q7-half-cloth-p2-2",
+          "level": "infer",
+          "prompt": "左半邊的第二排有兩朵花，整排卻只有三朵。看直的那一列數字，哪一朵沒有伴？",
+          "choices": [
+            "最左邊那一格的那一朵",
+            "從最左邊數過來第四格的那一朵",
+            "這兩朵都沒有伴",
+            "兩朵都有伴，是帳本寫錯了"
+          ],
+          "answer": 0,
+          "explanation": "最左邊那一格要是有伴，它的伴會在最右邊那一行。可是最右邊那一行寫的是〇，一朵也沒有。所以沒有伴的，就是最左邊、第二排的那一朵。"
+        },
+        {
+          "id": "q7-half-cloth-p2-3",
+          "level": "interpret",
+          "prompt": "第六排一共三朵，左半邊有一朵。把橫的、直的數字都對過以後，右半邊從中線往右看，是哪一個？",
+          "choices": [
+            "○●○○○",
+            "●○○●○",
+            "○●○●○",
+            "○●○○●"
+          ],
+          "answer": 2,
+          "explanation": "左邊那朵的伴，在中線往右第二格，還要再多一朵。照規矩翻過去，右邊第四行只會有第四排的那一朵，帳本卻寫二，所以多的那一朵就在從中線數過來第四格。最右邊那一行是〇，不可以放。"
+        },
+        {
+          "id": "q7-half-cloth-p2-4",
+          "level": "evaluate",
+          "prompt": "讀完這一頁，下面哪一件事可以確定？",
+          "choices": [
+            "蓋文急著要賣布，所以數錯了格子",
+            "左上那一朵是安妮，右下那一朵是安琪",
+            "蓋文知道有兩朵花不成對，也不肯拆",
+            "莎莉把別塊布的花記到這一頁來了"
+          ],
+          "answer": 2,
+          "explanation": "莎莉寫著：她問要不要拆掉重來，「他說不要拆」，連賣都不賣了。為什麼不拆，這一頁沒有說；哪一朵代表誰，也沒有人寫過，現在說都是猜的。"
+        }
+      ],
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "你把帳本舉起來。安琪從第一個數字看到最後一個，慢慢地把下巴抬高。她沒有說「我就說吧」。她忍了好一會兒，忍得臉都紅了，最後還是說了。安妮拿起那張漂亮的紙，看了看，自己把它摺起來，放進口袋。",
+      "en": "You hold up the book. Angie's chin goes up little by little. She tries hard not to say \"I told you so\", and in the end she says it. Annie folds the pretty paper and puts it away.",
+      "listen": "tries",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "annie",
+      "text": "爸爸，你自己說的規矩，為什麼自己不照著做？",
+      "en": "Dad, that's your own rule. Why didn't you follow it?",
+      "listen": "follow",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "所有的人都看著蓋文。他把梭子放下來，又拿起來，再放下來。他看看莎莉，莎莉也在等，她等了好多年了。蓋文把嘴巴張開。你以為他又要開始唱歌，他沒有唱。",
+      "en": "Everybody looks at Gavin. Sally is waiting too. She has waited for many years. He opens his mouth. You think that he's going to sing again, but he doesn't.",
+      "listen": "waited",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "沒有伴的兩朵花",
+      "text": "那塊布本來是要賣的。\n\n那天晚上，莎莉在裡面的房間生孩子，接生的阿婆把蓋文趕出來，叫他不要在門口走來走去。他沒有地方可以去，就坐到織布機前面，織他的花布。他一面織，一面聽裡面的聲音，聽著聽著，就不知道自己在織什麼了。\n\n第一排織好了。第二排織到最左邊的時候，裡面哇的一聲。\n\n蓋文的手抖了一下，一朵花就織在最邊邊的那一格。\n\n「是女兒！」阿婆在門後面喊。\n\n他站起來，又坐下去。他想，等一下，要先把這朵花拆掉，這一朵的對面沒有留位子，它沒有伴，這樣的布客人會退貨的。他把針伸過去，針尖都碰到線了。\n\n他看著那朵花。小小的，自己一個，靠在布的最邊邊，紅得很用力，好像一點也不在乎對面有沒有人。\n\n他就把針收回來了。\n\n他繼續往下織。第三排、第四排、第五排，他織得好快，每一朵都有伴。他想，後面都照規矩來，前面那一朵就算了，誰家的布沒有一點毛病呢？織到第六排，門打開一條縫，阿婆的頭伸出來，頭髮都是亂的。\n\n「還有一個！」她說。\n\n「還有一個什麼？」\n\n裡面又是哇的一聲，比剛才那個還要響。\n\n蓋文坐在那裡，手上有一條紅線。第六排右邊，照規矩只有一朵花的位子。他想了一下，伸手過去，在更外面的地方又放了一朵，跟左上角那一朵離得遠遠的，也不在同一排，也不一樣高。\n\n「那一朵，不是手抖。」蓋文跟兩個女兒說，「那一朵，我是看得清清楚楚，才放上去的。」\n\n他說，後來莎莉問他是不是織錯了，他本來想說的。可是她那時候剛睡醒，頭髮貼在臉上，一手抱著一個，他看了一眼，就什麼都忘了，只說不要拆。\n\n「一朵算一個。」他說，「你們是兩個人，又不是一個人翻過去的。」",
+      "glossary": [
+        {
+          "word": "接生",
+          "meaning": "幫忙媽媽把孩子生下來"
+        }
+      ],
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "沒有人說話。莎莉把帳本拿過去，翻到那一頁，找了一枝筆，在「沒有收到錢」的旁邊畫了一個小小的勾。過了大概三次呼吸那麼久，安妮和安琪一起抬起頭，一起開口：「那上面那一朵是誰？」",
+      "en": "Nobody speaks. Sally opens her book and makes a small mark beside \"No money\". Then Annie and Angie look up and ask together, \"So who is the top one?\"",
+      "listen": "mark",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "gavin",
+      "expr": "smile",
+      "text": "上面那一朵，是先出來的那一個啊。……至於先出來的是哪一個呢，阿婆有說，她說，先出來的這個……（開始唱歌）",
+      "en": "The top one is the girl who came first, of course. And the girl who came first... well, the old woman told me. She said that... (starts to sing)",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "他再也不肯停下來。雙胞胎去問莎莉，莎莉說她那時候很忙，沒有在看。吵歸吵，布還是要織。她們的哥哥馬丁在染坊當學徒，紅線是他染的，鞋子上本來只有藍印子，現在多了好幾點紅。新染的紅，比舊的亮好多。安妮說要拿梨葉煮的水泡舊一點，兩邊才會一樣。安琪說不要，她喜歡亮的。",
+      "en": "He won't stop singing. Their brother Martin has dyed some red thread, but it's much brighter than the old cloth. Annie wants to wash it until it looks old, so both sides will match. Angie likes it bright.",
+      "listen": "brighter",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "choice",
+      "prompt": "兩姊妹一人一票，剛好平手。她們一起轉過頭來看你。",
+      "options": [
+        {
+          "text": "照安妮的意思，把線泡舊，讓布看起來像沒有斷過",
+          "next": "c09",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "half-cloth-matched"
+            }
+          ]
+        },
+        {
+          "text": "照安琪的意思，用亮的線，看得出哪一半是新織的",
+          "next": "c10"
+        }
+      ]
+    },
+    "c09": {
+      "type": "narration",
+      "text": "馬丁說這個他會，染坊天天都在把顏色變淡。安妮帶你們去撿梨樹的落葉，煮了一大鍋。莎莉管火，不准小孩靠近鍋子。線泡一刻鐘，拿起來比一比，再泡，前前後後泡了四次，比到安琪自己也分不出來哪一條是舊的。她哼了一聲，說好吧，那風吹起來會比較整齊。",
+      "en": "You collect fallen pear leaves, and Sally boils them in a big pot while the children stand back. They dip the thread four times. In the end even Angie can't tell which thread is old.",
+      "listen": "leaves",
+      "next": "d01"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "安琪把線捧在手上，跑去太陽底下照，紅得她瞇起眼睛。安妮說，這樣一看就知道斷過。安琪說，本來就斷過啊，右邊是我們兩個織的，織得這麼累，當然要讓人家看出來。安妮想了想，問她，那可不可以在邊邊繡上名字。",
+      "en": "Angie holds the thread in the sun, and it's so red that she almost closes her eyes. \"Everyone will see that the cloth was broken,\" says Annie. \"It was,\" says Angie, \"and we made the new half ourselves.\"",
+      "listen": "ourselves",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "tale",
+      "title": "從後面看",
+      "text": "開始織的第一天，兩姊妹就吵了三次。\n\n第一次吵的是誰先丟梭子。第二次吵的是剛才誰先丟的梭子。第三次是安妮織到第三排，停下來，把頭歪到左邊，又歪到右邊。她要看著舊的那一半，織出反過來的樣子，看一格，想一格，想得頭昏眼花。\n\n「有、沒有、有……不對，是從那一頭開始有。」她把三排都拆掉，從頭來。\n\n安琪不知道跑到哪裡去了。安妮喊她，喊了好幾聲，她的聲音才從竿子的另外一邊傳過來。\n\n「妳來這裡。」\n\n「妳在偷懶！」\n\n「我沒有。妳來這裡看。」\n\n安妮放下梭子，繞到竿子後面。你也跟過去。下午的太陽從正面照過來，把舊布照得透亮，一朵一朵的花都印到背面來了。安琪站在那裡，兩隻手叉在腰上。\n\n「站在前面看，是左邊那一半。」她說，「站在後面看，它就自己反過來了。照著織就好，不用想。」\n\n安妮看得嘴巴忘了閉起來。你也看，看完跑到前面去，再跑回來。靠中線的花，在前面是靠右手，到了後面就靠左手，一格也沒有錯。\n\n「那妳站在後面念，我坐在前面織。」安妮說。\n\n這樣就快多了。安琪念：「有、沒有、有。」安妮就織：有、沒有、有。小龍站在兩個人中間，負責把聲音傳過去，其實她們只隔著一塊布，牠傳得比她們還要大聲。\n\n只有兩個地方，安琪念到一半，自己停下來。\n\n「這裡，後面看有一朵。」她說，「可是不要織。這一朵是一個人的。」\n\n織到第六排的時候，她又停下來。\n\n「這裡，後面看沒有。」她說，「我們自己放一朵上去。」\n\n安妮把梭子交給她，換她坐下來織這一排。線斷了兩次。第三天傍晚，蓋文把新的半塊從織布機上取下來，莎莉拿針，沿著正中間，一針一針，把它跟舊的那一半縫在一起。",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "布掛到長竿上了。蓋文請你站左邊，小龍站右邊，拉著兩個角，走到一起，讓布沿著中線合起來。花一朵一朵貼上去，第一排的對第一排的，剛剛好。合到最後，左上角露出一朵，右下角也露出一朵，誰也沒有蓋住誰。",
+      "en": "You hold one corner, and the dragon holds the other. When you walk together, the cloth folds along the middle line. Every flower finds its partner except two, one at the top and one at the bottom.",
+      "listen": "partner",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "angie",
+      "expr": "excited",
+      "text": "就是這兩朵！我就說有兩朵沒有躲起來！……我真的一面吃一面看。",
+      "en": "Those are the two! I told you that two of them didn't hide! I really was eating and watching at the same time.",
+      "listen": "hide",
+      "next": "d03a"
+    },
+    "d03a": {
+      "type": "narration",
+      "text": "蓋文站在竿子後面，沒有唱歌。他把布的邊邊拉起來，用拇指去摸安琪織的那一朵，摸到一個小小的線頭，沒有剪掉。莎莉看見他在做什麼，走過去站在他旁邊，兩個人都沒有說話。過了一會兒，她開始小聲哼他平常唱的那一首，哼得比他準多了。",
+      "en": "Gavin stands behind the cloth and touches the new flower. For once he isn't singing. Sally comes and stands beside him. After a while she starts to hum his song, and she does it much better than he does.",
+      "listen": "hum",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "branch",
+      "if": {
+        "flag": "half-cloth-matched"
+      },
+      "then": "d05",
+      "else": "d07"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "風吹過來，整塊布鼓起來，紅得淡淡的，從左邊到右邊都是一樣的顏色。雅各走過去，又走回來，抬頭看了半天，說這塊布他認得，十五年沒看到了，還是老樣子。安妮聽了很高興。安琪跑過去把布的角拉平，說當然是老樣子，泡了四次耶。",
+      "en": "The wind fills the cloth, and the red is the same from side to side. Jacob walks past and comes back. \"I haven't seen that cloth for fifteen years,\" he says. \"It hasn't changed.\" Annie is very pleased.",
+      "listen": "pleased",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "ending",
+      "endingId": "matched-half",
+      "title": "花布翻過去，多出兩朵花",
+      "entry": "安妮說翻過去就好，安琪說不行，後來是紅線帳幫安琪說了話。第二排左邊有一朵，第六排右邊有一朵，都沒有伴，是蓋文在她們出生那天晚上織的，一人一朵。新線泡了四次梨葉水，兩半塊一樣舊。上面那一朵是誰，還在吵。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 20
+        }
+      ]
+    },
+    "d07": {
+      "type": "narration",
+      "text": "風吹過來，整塊布鼓起來，左邊淡淡的，右邊亮亮的，中間一條線，走在路上遠遠就看得見。艾佛老先生帶著他的狗經過，抬頭看了一眼，問右邊是誰織的，織得好緊。兩個人一起舉手。安妮的手舉得比安琪高，安琪就踮起腳來。",
+      "en": "The wind fills the cloth. The left side is pale, and the right side is so bright that you can see it from the road. Old Ivor asks who made that half. Both girls put up their hands.",
+      "listen": "pale",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "ending",
+      "endingId": "bright-half",
+      "title": "右半塊花布紅得發亮",
+      "entry": "半塊花布接回來了。照規矩翻過去，第二排會多一朵，第六排會少一朵，因為有兩朵花本來就沒有伴，雙胞胎一人一朵。右半塊用的是新染的紅線，遠遠就看得出來是後來織的。安琪說這樣很好，安妮在邊邊繡了兩個名字，自己的放在前面。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 20
+        }
+      ]
+    }
+  }
+}

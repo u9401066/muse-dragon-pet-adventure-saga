@@ -1,0 +1,587 @@
+{
+  "questId": "q7-pair-of-pears",
+  "title": "船工從二樓吊下籃子",
+  "curriculum": [
+    "英 Ac-IV-3",
+    "英 D-IV-2"
+  ],
+  "grade": 7,
+  "thread": "daily",
+  "status": "published",
+  "zone": "late-pear",
+  "giver": "皮亞",
+  "note": "客棧二樓住了一個生病的船工，喉嚨啞了，只能用籃子吊字條下來。字條是用海語寫的，請你們看看他要什麼。",
+  "needs": [
+    "done:m7-half-name"
+  ],
+  "cast": {
+    "pia": "皮亞",
+    "rhodes": "羅德",
+    "finn": "芬恩",
+    "jep": "傑普"
+  },
+  "beats": [
+    {
+      "object": "sock-stand",
+      "at": "a01",
+      "until": "b01",
+      "objective": "皮亞擺了一個賣襪子的攤子，一個早上都沒有客人。過去看看"
+    },
+    {
+      "object": "rope-basket",
+      "at": "b01",
+      "until": "c01",
+      "objective": "客棧二樓的窗戶垂下來一條繩子，綁著籃子。把東西放進去，等他回信"
+    },
+    {
+      "object": "pia",
+      "at": "c01",
+      "until": "d01",
+      "objective": "籃子來回了五次，越送越奇怪。跟皮亞把每一張字條攤開，從頭看一遍"
+    },
+    {
+      "object": "sock-stand",
+      "at": "d01",
+      "objective": "船工的病好了，自己走下樓來。到襪子攤等他"
+    }
+  ],
+  "adds": [
+    {
+      "id": "sock-stand",
+      "kind": "clue",
+      "sprite": "stall",
+      "name": "賣襪子的攤子",
+      "at": [
+        11,
+        12
+      ],
+      "talk": [
+        "毛襪排成一排，黃的綠的都有。每一雙都是一隻長、一隻短，用夾子夾在一起，免得有人以為拿錯了。"
+      ]
+    },
+    {
+      "id": "rope-basket",
+      "kind": "clue",
+      "sprite": "detail-basket",
+      "name": "窗戶吊下來的籃子",
+      "at": [
+        8,
+        21
+      ],
+      "when": "before",
+      "talk": [
+        "繩子從客棧二樓的窗戶垂下來，底下綁著一個小籃子。繩結打得很漂亮，是船上的人才會打的那種。"
+      ]
+    },
+    {
+      "id": "jep-after",
+      "kind": "npc",
+      "sprite": "shipwright",
+      "name": "傑普",
+      "at": [
+        8,
+        21
+      ],
+      "when": "after",
+      "talk": [
+        "“Good morning. My feet are happy.” 他拉起褲管給你看，左邊的襪子長一點，右邊的短一點。",
+        "“I came here to fix a door. Now I sell socks.” 傑普說完，自己也不太明白，抓了抓頭。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "sock-stand",
+      "ending": "sign-a-pair-of-pears",
+      "talk": [
+        "攤子旁邊掛著兩顆木頭刻的梨，各戴一頂毛線帽。底下寫著：“A PAIR OF PEARS”。",
+        "看不懂海語的人來問這是什麼，看得懂的人也來問這是什麼。問完了，大家都順便買一雙襪子。"
+      ]
+    },
+    {
+      "object": "sock-stand",
+      "ending": "sign-pairs-not-pears",
+      "talk": [
+        "攤子旁邊掛著兩顆木頭刻的梨，各戴一頂毛線帽。底下寫著：“PAIRS, NOT PEARS”。",
+        "每天還是有一兩個人來買梨。皮亞指指那個 NOT，再指指歐珀的攤子，手已經比得很熟了。"
+      ]
+    },
+    {
+      "object": "pia",
+      "talk": [
+        "「一隻長一隻短，現在是我們的特色了！」皮亞說，「有一個客人左腳真的比較長，他說他等這雙襪子等了四十年！」"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "三個聲音一樣的字",
+    "kind": "word",
+    "text": "兩隻襪子是 pair，一顆梨是 pear，還有一個字叫 pare，意思是削皮。三個字的寫法不同，念起來卻一模一樣。要是有人請你 “pare a pair of pears”，他是要你削兩顆梨的皮，聽起來就像同一個字說了三次。中文裡這種字更多，你念「ㄌㄧˊ」，人家不知道是梨子的梨，還是離開的離，所以我們說話常常把兩個字放在一起說，「梨子」「離開」，就不會弄錯了。英文也一樣，分不清楚的時候，看看它前面後面站著誰。pair 的後面常常跟著 of，再跟著襪子、鞋子或手套。刀子比較利，削梨請大人在旁邊。",
+    "sketch": [
+      "一雙襪子",
+      "兩顆梨",
+      "削下來的皮"
+    ],
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/pair",
+      "https://www.merriam-webster.com/dictionary/pare"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "十一月十二日，皮亞開張做生意了。她把一塊木板架在兩個桶子上，毛線是莎莉染的，襪子是她自己織的，一共二十雙，牌子上寫著：毛襪，一雙兩枚銅幣。從吃完早餐到現在，賣掉零雙。",
+      "en": "Pia has opened a stall today. She knitted twenty pairs of woolen socks, and each pair costs two coppers. Since breakfast she has sold none.",
+      "listen": "sold",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "pia",
+      "text": "怎麼都沒有人買！哪有不一樣長？一隻長一點，是因為腳也有一隻長一點啊，大家都這樣，不然你量量看你的！",
+      "en": "Why won't anybody buy them? They aren't different! One is a little longer because one foot is a little longer. Measure yours and see!",
+      "listen": "longer",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "你量了自己的腳，還真的差了一點點。小龍也把四隻腳伸出來，請皮亞算一算，牠應該買幾雙。皮亞說兩雙，要四枚銅幣，算牠三枚就好。小龍說牠沒有錢，不過可以站在攤子旁邊，把腳舉起來，讓大家看看穿襪子的樣子。",
+      "en": "You measure your feet, and one really is longer. The dragon asks how many pairs it needs. \"Two pairs,\" says Pia, \"for only three coppers.\" The dragon has no money, but it offers to be her model.",
+      "listen": "offers",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "雅各從客棧那邊走過來，手裡拿著一張溼溼的紙和四枚銅幣。昨天晚上，三燈港來了一個船工，是來幫忙修門的。茉莉看過了，說他發燒，喉嚨腫得說不出話，三天內誰都不要進他的房間，免得被傳染。所以他從二樓的窗戶吊了一個籃子下來。",
+      "en": "Jacob brings a wet note and four copper coins. A ship carpenter came to the inn last night. He has a fever and has lost his voice, so Molly says that nobody may go in. He sends things down in a basket.",
+      "listen": "fever",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "外面下著小雨，紙上的字中間糊掉了，剩下前面和後面：“Two p　　rs, please.” 你一看就笑了。這一句你太熟了，芬恩從十月開始，每天早上都對著梨攤練習，一個字也不差。“Two pears, please.” 請給我兩顆梨。",
+      "en": "Rain has washed away some letters. The note says \"Two p...rs, please.\" You smile, because you know this sentence. Finn has practiced it every morning since October. \"Two pears, please.\"",
+      "listen": "practiced",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "pia",
+      "expr": "sad",
+      "text": "梨啊？好吧，我還以為終於有客人了。……可是兩顆梨不用四枚啊，四枚可以買我兩雙襪子了呢！",
+      "en": "Pears? Oh. I thought I finally had a customer. But two pears don't cost four coppers. That's the price of two pairs of my socks!",
+      "listen": "price",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "你說，他是外地人，大概不會算我們這裡的錢。歐珀收了一枚，本來要多塞一顆，你把她攔住了，你說客人寫得很清楚，就是兩顆。剩下三枚你放回籃子裡，零錢也沒有少，你覺得自己這件事辦得很周到。",
+      "en": "\"He's from far away,\" you say, \"so he doesn't know our prices.\" Opal takes one copper. She wants to add one more pear, but you stop her. \"He said two,\" you say. You put the other three coppers back in the basket.",
+      "listen": "stop",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "客棧二樓的窗戶開了一半，繩子垂到地上。你請大家站遠一點，誰也不要站在籃子底下，再把兩顆梨放進去，拉一下繩子。籃子晃呀晃地上去了。過了好一會兒，它又下來了，梨不見了，多了一張紙，這一次是乾的。",
+      "en": "You ask everyone to stand away from the basket. You put in two pears and pull the rope. Up it goes. After a while it comes down again with a new note, and this one is dry.",
+      "listen": "rope",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "“Thank you. The pears are very good. But I need two pairs. One pair for today, and one pair for tomorrow.” 原來他還要兩顆，今天一顆，明天一顆。只有一個地方怪怪的，梨是 P-E-A-R，他後面寫成 P-A-I-R，連錯三次。",
+      "en": "\"One pair for today, and one pair for tomorrow.\" You think that he wants two more pears. But there's something strange. He spells the word P-A-I-R, and he does it three times.",
+      "listen": "spells",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "他剛剛明明寫對一次，後面怎麼就忘了？……發燒的人好可憐，連梨都不會寫。",
+      "en": "He spelled it right once, and then he forgot. Poor man! He has such a bad fever that he can't even write 'pear'.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "choice",
+      "prompt": "船工把 pears 寫成了 pairs。籃子還停在地上，等你放東西進去。",
+      "options": [
+        {
+          "text": "放兩顆梨，把寫錯的字圈起來，順便教他",
+          "next": "b05",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "pear-taught-spelling"
+            }
+          ]
+        },
+        {
+          "text": "放兩顆梨，字的事不要提，免得他難為情",
+          "next": "b06"
+        }
+      ]
+    },
+    "b05": {
+      "type": "narration",
+      "text": "你用炭筆把 pairs 圈起來，在旁邊寫上正確的，寫得很大：“P-E-A-R-S. Here are two more.” 你還在底下畫了一個笑臉，讓他知道你沒有笑他。籃子上去了。窗戶裡面安靜了很久，久到小龍打了一個呵欠。",
+      "en": "You circle the word and write the right one beside it in big letters. You draw a smile so that he won't feel bad. The basket goes up, and it's quiet for a very long time.",
+      "listen": "quiet",
+      "next": "b07"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "你在紙上寫：“One for today, one for tomorrow.” 寫的時候，你很小心地繞開那個字，不讓他發現他寫錯了。你跟皮亞說，替人家留面子，也是待客的禮貌。籃子上去了。窗戶裡面安靜了很久，久到小龍打了一個呵欠。",
+      "en": "You write, \"One for today, one for tomorrow.\" You're careful not to use that word, because you don't want him to feel bad. The basket goes up, and it's quiet for a very long time.",
+      "listen": "careful",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "籃子掉下來的速度比前兩次都快。“No more pears, please! I can't wear pears!” 皮亞湊過來問你什麼意思。你想了想，wear 是穿戴的意思，他說他沒有辦法把梨戴在身上。大家都看著那兩顆梨。圓圓滑滑的，這樣子當然戴不住。",
+      "en": "The basket drops fast this time. \"No more pears, please! I can't wear pears!\" Everybody looks at the pears. They're round and smooth. Of course he can't wear them.",
+      "listen": "smooth",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "pia",
+      "expr": "excited",
+      "text": "那要有繩子啊！早說嘛！我這裡什麼沒有，就是毛線最多！綠的好看，綠的配梨！",
+      "en": "Then he needs a string! Why didn't he say so? I have plenty of yarn here! Green is nice. Green goes well with pears!",
+      "listen": "string",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "她手指一動，三兩下編出一條辮子，把兩顆梨牢牢綁在上面，成了一條項鍊。小龍先試戴，低頭看了又看，不太願意拿下來。籃子上去。這一次，窗戶裡傳出一個聲音，不知道是咳嗽，還是別的什麼。",
+      "en": "She makes a green braid and ties two pears to it. Now it's a necklace. The dragon tries it on first and doesn't want to give it back. The basket goes up, and a strange sound comes from the window.",
+      "listen": "necklace",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "第四張下來了，寫得很用力，紙都快戳破了：“My feet are cold. I need something warm. Wool is best.” 你翻給大家聽，他腳冷，要暖的東西，羊毛最好。你最後一個字才剛說完，皮亞已經跳起來了。",
+      "en": "The fourth note almost has holes in it. \"My feet are cold. I need something warm. Wool is best.\" You've just finished reading when Pia jumps up.",
+      "listen": "warm",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "pia",
+      "expr": "excited",
+      "text": "梨要熱的！還要穿羊毛！你去找巴特，他爐子裡一定有火！帽子給我，我來織帽子，一人一頂！",
+      "en": "He wants hot pears, and they need wool! Go and ask Bart, he always has a fire! I'll knit the hats, one for each!",
+      "listen": "hats",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "tale",
+      "title": "兩頂小帽子",
+      "text": "巴特聽完，把湯杓放下來，問了你三次：「烤梨？他要拿來熱腳？」你說信上寫得很清楚。巴特說，外地人真講究。\n\n他用厚布包著手，從爐子裡夾出兩顆烤梨，放在盤子上吹涼。皮亞坐在門檻上，兩根棒針動得飛快。第一頂織好了，套上去，太大，整顆梨都不見了，只剩下一點梗露在外面。小龍說這樣牠看不到路。\n\n「梨不用看路。」皮亞說。\n\n「那它為什麼要戴帽子？」\n\n皮亞想了一下，把帽子往上捲了一圈，讓梨露出半張臉。小龍這才滿意，還幫忙把帽子轉到正面。帽子本來沒有正面，牠說有。\n\n雅各從後面走過來，站在旁邊看了一會兒。\n\n「這是在做什麼？」他問。\n\n「客棧那個船工腳冷。」你說，「他要羊毛的，要暖的。」\n\n「腳冷喔。」雅各說，「那給他一雙襪子不就好了？」\n\n「雅各，」皮亞頭也沒抬，「我們在忙梨的事。」\n\n「喔。」雅各說。他拍了一下額頭，走掉了。\n\n第二頂織得比較小，因為毛線快用完了。兩顆梨並排坐進籃子裡，一顆帽子大，一顆帽子小，熱熱的，看起來很有精神。你摸了摸，不燙手了，才在底下多墊一塊布，怕把籃子弄溼。\n\n「他是要拿腳吃嗎？」小龍問。\n\n巴特、皮亞，還有你，三個人都沒有回答。大家都覺得這句話好像應該再想一想，可是梨快要涼了。\n\n籃子就上去了。",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "narration",
+      "text": "第五張沒有字，是畫的。兩個胖胖的東西並排站著，上面細，下面圓，最上面各有一條橫線。皮亞說，畫得真像，梗都畫出來了。你也覺得像。羅德數著石頭走過去，走了三步，又倒退回來，低頭看那張紙。",
+      "en": "The fifth paper has no words, only a picture of two fat things. They're thin at the top and round at the bottom. They look just like pears. Rhodes walks past, stops, and comes back to look.",
+      "listen": "picture",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "這是左邊的，這是右邊的。……梨子有分左右嗎？",
+      "en": "This is the left one, and this is the right one. Do pears have a left and a right?",
+      "listen": "left",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "你張開嘴巴，又閉起來。你把那張畫轉過來，轉過去，看看羅德的手指頭，看看他的腳。羅德也低頭看自己的腳，他的大腳趾從襪子的破洞裡露出來。你又想起雅各剛才說的話，臉一下子燙起來。你跑回攤子，把每一張字條都攤在皮亞面前。",
+      "en": "You turn the picture around. You look at Rhodes's finger, and then at his feet. One big toe is coming out of his sock. Then you remember what Jacob said, and your face feels hot. You run back to Pia and put all the notes on her table.",
+      "listen": "toe",
+      "next": "p1"
+    },
+    "p1": {
+      "type": "passage",
+      "title": "籃子上上下下的紀錄",
+      "text": "第一次\n下來：四枚銅幣，一張溼掉的紙。\n“Two p　　rs, please.”\n上去：兩顆梨。三枚銅幣，多給的，還他。\n\n第二次\n下來：一張紙。三枚銅幣，他又放回來了，另外再加一枚。\n“Thank you. The pears are very good. But I need two pairs. One pair for today, and one pair for tomorrow.”\n上去：再兩顆梨。四枚銅幣，還他。\n\n第三次\n下來：一張紙。四枚銅幣，又來了。\n“No more pears, please! I can't wear pears!”\n上去：梨項鍊一條，綠色。銅幣還他，跟他說不用客氣。\n\n第四次\n下來：一張紙，很皺。四枚銅幣。\n“My feet are cold. I need something warm. Wool is best.”\n上去：熱的烤梨兩顆，各戴一頂羊毛帽。銅幣先放在皮亞這裡，免得一直掉來掉去。\n\n第五次\n下來：一張畫。兩個胖胖的東西，上面細，下面圓，最上面各有一條橫線。\n上去：還沒有。\n\n（下面是你剛剛才寫上去的，字有一點歪。）\n皮亞的牌子：毛襪，一雙兩枚銅幣。\n一共送上去八顆梨。\n他一次也沒有說過，他要梨。",
+      "questions": [
+        {
+          "id": "q7-pair-of-pears-p1-1",
+          "level": "infer",
+          "prompt": "第一張紙的字糊掉了，看不出來是 pairs 還是 pears。那時候，手上還有哪一樣東西可以幫忙判斷？",
+          "choices": [
+            "籃子的繩結，是船上的人打的",
+            "四枚銅幣，剛好是兩雙襪子的錢",
+            "紙是溼的，外面正好在下小雨",
+            "芬恩每天早上都在練習那一句"
+          ],
+          "answer": 1,
+          "explanation": "牌子上寫「一雙兩枚銅幣」，兩雙就是四枚；梨一枚可以買三顆，用不到四枚。芬恩練習的那一句，說的是芬恩自己想要什麼，跟這個船工沒有關係。"
+        },
+        {
+          "id": "q7-pair-of-pears-p1-2",
+          "level": "interpret",
+          "prompt": "“No more pears, please! I can't wear pears!” 他想說的是什麼？",
+          "choices": [
+            "梨上面沒有繩子，請你們綁好再送",
+            "梨不能穿在身上，請不要再送梨了",
+            "梨太大了，請換兩顆小一點的給他",
+            "梨還沒有吃完，請你們過兩天再送來"
+          ],
+          "answer": 1,
+          "explanation": "“No more pears” 是「不要再送梨了」。後面那一句在說原因：他要的是可以 wear（穿）的東西，梨怎麼能穿？"
+        },
+        {
+          "id": "q7-pair-of-pears-p1-3",
+          "level": "retrieve",
+          "prompt": "“One pair for today, and one pair for tomorrow.” 照這一句，他一共要幾隻襪子？",
+          "choices": [
+            "兩隻",
+            "三隻",
+            "八隻",
+            "四隻"
+          ],
+          "answer": 3,
+          "explanation": "a pair 是兩隻一起算。今天一雙，明天一雙，加起來兩雙，就是四隻。"
+        },
+        {
+          "id": "q7-pair-of-pears-p1-4",
+          "level": "evaluate",
+          "prompt": "第二張紙上，pairs 寫得清清楚楚。為什麼那時候還是看錯了？",
+          "choices": [
+            "心裡先認定他要梨，就說是他寫錯",
+            "他的字太潦草，每一個字母都很像",
+            "pairs 這個字太難，沒有人學過它",
+            "紙上的字太少，前後都沒有線索"
+          ],
+          "answer": 0,
+          "explanation": "同一張紙上，他寫了一次 pears，又寫了 pairs，前面說梨很好吃，後面用 But 轉到另外一件事。線索都在紙上，只是那時候已經想好答案了，跟答案不合的，就當成他寫錯。"
+        }
+      ],
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "pia",
+      "expr": "surprised",
+      "text": "襪子！他要襪子！……他拿四枚銅幣來買我的襪子，我把他的錢退回去，還叫他把梨戴起來？",
+      "en": "Socks! He wants socks! He tried to pay for my socks, and we gave back his money and told him to wear pears?",
+      "listen": "socks",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "branch",
+      "if": {
+        "flag": "pear-taught-spelling"
+      },
+      "then": "c04",
+      "else": "c05"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "你還想起一件更糟的事。人家一個字都沒有寫錯，你拿炭筆把它圈起來，改成錯的，還在底下畫了一個笑臉。你把耳朵遮住，可是耳朵還是很燙。小龍很好心，說那個笑臉畫得很不錯，真的。",
+      "en": "Then you remember something worse. He didn't make any mistakes, but you circled his word and changed it. You even drew a smile. The dragon says kindly that it was a very good smile.",
+      "listen": "worse",
+      "next": "c06"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "你還想起一件更糟的事。人家一個字都沒有寫錯，你還跟皮亞說，他寫錯了不要緊，你會替他留面子。你把耳朵遮住，可是耳朵還是很燙。小龍很好心，說沒關係，這句話是牠先說的，不算你的。",
+      "en": "Then you remember something worse. He didn't make any mistakes, but you told Pia that you were hiding his mistake to be nice. The dragon says kindly that it was the first to call it a mistake.",
+      "listen": "mistake",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "皮亞挑了兩雙最厚的，一隻長一隻短，用夾子夾好。你在紙上寫：“Two pairs of socks. We are very sorry.” 這一次你寫完，從第一個字讀到最後一個字，再讀一遍，才放進籃子裡。籃子上去以後，窗戶裡面傳出一個很沙啞的聲音，這次聽得出來，是在笑。",
+      "en": "Pia chooses her two thickest pairs. You write, \"Two pairs of socks. We are very sorry.\" You read it twice before you send it up. This time you can hear a man laughing behind the window.",
+      "listen": "laughing",
+      "next": "p2"
+    },
+    "p2": {
+      "type": "passage",
+      "title": "船工吊下來的信",
+      "text": "Dear friends,\n\nMy name is Jep. I build boats at Three Lantern Harbor. Yesterday I fell into a stream, and my only socks got wet. I put them too close to the fire. Now they are black, and they are very small.\n\nI have a bad cold, so I can't talk. I wrote you a note, and you sent me two pears. They were good, so I said thank you. Then you sent me two more. I thought, \"They like pears here.\"\n\nThen you sent me a necklace. I thought, \"Maybe today is a holiday, and everyone in this village wears pears.\" I didn't want to be rude, so I put it on. I am still wearing it.\n\nThen two hot pears came, and they had hats! I couldn't eat them. They looked too happy. I put one next to my left foot and one next to my right foot, and my feet got warm.\n\nThank you for the two pairs of socks. One sock is long and one is short, so I can find the left one in the dark. That is very smart.\n\nPlease don't take the pears back. I have a pair of socks for today, a pair of socks for tomorrow, and a pair of pears.\n\nYour friend,\nJep",
+      "glossary": [
+        {
+          "word": "stream",
+          "meaning": "小溪"
+        },
+        {
+          "word": "rude",
+          "meaning": "沒有禮貌"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q7-pair-of-pears-p2-1",
+          "level": "retrieve",
+          "prompt": "傑普原來的襪子怎麼了？",
+          "choices": [
+            "借給別人穿，那個人忘了還給他",
+            "破了一個洞，大腳趾會跑出來",
+            "掉進溪裡弄溼，又放得離火太近",
+            "留在三燈港，忘了帶到村子來"
+          ],
+          "answer": 2,
+          "explanation": "他寫：“I fell into a stream, and my only socks got wet. I put them too close to the fire.” 現在又黑又小，不能穿了。大腳趾跑出來的是羅德的襪子。"
+        },
+        {
+          "id": "q7-pair-of-pears-p2-2",
+          "level": "infer",
+          "prompt": "收到項鍊的時候，傑普為什麼把它戴起來？",
+          "choices": [
+            "他覺得戴起來，喉嚨比較不痛",
+            "他想等人來看，好好笑他們一下",
+            "他以為那天過節，全村都戴梨",
+            "他怕梨壞掉，要掛著慢慢吹乾"
+          ],
+          "answer": 2,
+          "explanation": "他猜：“Maybe today is a holiday, and everyone in this village wears pears.” 他不想失禮（rude），就戴上了。你們在猜他，他也在猜你們，兩邊都猜錯了。"
+        },
+        {
+          "id": "q7-pair-of-pears-p2-3",
+          "level": "interpret",
+          "prompt": "信的最後說 “a pair of pears”。他為什麼不說 “two pears”？",
+          "choices": [
+            "那兩顆梨戴著帽子，一左一右，像一雙襪子",
+            "他還是分不清楚 pair 和 pear 兩個字",
+            "他想要你們再送兩顆，湊成兩雙梨子",
+            "梨在海語裡面，一定要兩顆兩顆算"
+          ],
+          "answer": 0,
+          "explanation": "“Two pears” 沒有錯，芬恩天天都這樣說。傑普把它們放在左腳和右腳旁邊，跟襪子一樣成雙，所以故意跟前面的 “a pair of socks” 說成一排，把大家弄錯的兩個字放在一起。"
+        },
+        {
+          "id": "q7-pair-of-pears-p2-4",
+          "level": "evaluate",
+          "prompt": "把信和籃子的紀錄放在一起看。你們跟傑普，都犯了同一種錯，是哪一種？",
+          "choices": [
+            "寫字條寫得太快，把重要的字拼錯了",
+            "怕多花錢，所以一直把銅幣退回去",
+            "只顧著送東西，忘了在籃子裡放字條",
+            "碰到奇怪的事，先替對方想好了理由"
+          ],
+          "answer": 3,
+          "explanation": "你們看見 pairs，就想「他發燒，寫錯了」。他收到梨項鍊，就想「今天大概過節」。兩邊想的理由都很好心，也都不對，隔著一層樓，誰也沒有再多問一句。"
+        }
+      ],
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "你把信念給大家聽，念一句，停一下，換成大家聽得懂的話。念到項鍊那一段，歐珀笑得要扶著桶子。雅各問，那他的腳現在暖了沒有？你說暖了。雅各很滿意，他說他就知道，腳冷的人給他襪子就對了。這一次，所有的人都轉過去看他。",
+      "en": "You read the letter to everyone, one sentence at a time. Opal laughs so hard that she has to hold on to a barrel. \"Are his feet warm now?\" asks Jacob. \"I knew it. When feet are cold, you need socks.\" Everybody turns to look at him.",
+      "listen": "letter",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "pia",
+      "expr": "excited",
+      "text": "你們有沒有聽到，他說很 smart！一隻長一隻短，晚上摸得出左右！我本來就是這樣想的！……好啦，我現在開始這樣想的。",
+      "en": "Did you hear? He says it's smart! One long and one short, so you can tell them apart at night. That was my plan! Well, it's my plan now.",
+      "listen": "plan",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "三天以後，傑普的燒退了，茉莉說可以下樓了。他是個大個子，肩膀好寬，走起路來輕輕的，因為他只穿著襪子，靴子提在手上，捨不得讓襪子進到靴子裡去。他脖子上還掛著那兩顆梨，已經變軟了，一走就晃。",
+      "en": "Three days later Jep is well again. He comes downstairs in his new socks, and he carries his boots in his hand. The two pears are still hanging around his neck.",
+      "listen": "downstairs",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "jep",
+      "expr": "smile",
+      "text": "“Two pears... no, no! Two PAIRS, please.” （自己先笑出來）",
+      "en": "Good morning. Two pears... no, no! Two PAIRS, please. (He starts to laugh, and his voice is still a little rough.)",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "芬恩那天去關口送信，什麼都不知道。他把五張字條接過去，從第一張看到第五張，看到戴帽子的烤梨，就慢慢蹲到地上去了，肩膀一直抖。他擦著眼睛站起來，把傑普的話和你們的話，一句一句兩邊翻過去。",
+      "en": "Finn wasn't here that day, so he reads the five notes now. When he gets to the pears with hats, he has to sit down on the ground. Then he helps you talk with Jep.",
+      "listen": "ground",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "finn",
+      "expr": "smile",
+      "text": "我每天念那一句，念給你們聽……所以這個也算是我的 fault 嗎？……哈哈，好啦，算我一份，我也買一雙。",
+      "en": "I say that sentence every day, and you all hear me. So is this partly my fault? All right, I'll buy a pair too.",
+      "listen": "fault",
+      "next": "d04t"
+    },
+    "d04t": {
+      "type": "tale",
+      "title": "第九顆梨",
+      "text": "傑普說，他還有一筆帳沒有付。\n\n他走到歐珀的攤子前面，站得很直，把脖子上的項鍊托起來給她看，又比了比樓上的窗戶，然後伸出八根手指頭。\n\n「他說什麼？」歐珀問。\n\n芬恩站在中間。他還在笑，要先喘兩口氣。「他說，他一共吃了……收到八顆梨，他要付錢。」\n\n「八顆。」歐珀低頭算，「一枚三顆，兩枚六顆，三枚九顆。你跟他說，三枚。他第一天付過一枚了，再給我兩枚就好。」\n\n芬恩翻過去。傑普很認真地聽，掏出兩枚銅幣，放在木板上，排得整整齊齊。然後他說了好長一句話。\n\n「他說，三枚銅幣是九顆，他只拿了八顆。」芬恩說，「所以妳少給他一顆。」\n\n歐珀的眼睛亮了。她賣梨賣了一輩子，都是她多塞給別人，還沒有人敢說她少給。她轉過身，把筐子從最上面翻到最底下，翻出一顆黃得發亮的，塞進傑普的手裡，左右看了看，把聲音壓得很低：「這顆是最甜的。不要告訴別人。」\n\n芬恩也把聲音壓低，翻給傑普聽。\n\n傑普聽完，點點頭。他是船上長大的，船上的人答應了什麼事，都要大聲重說一遍，免得風大聽錯。他把背挺起來，對著整條街喊：\n\n“This is the sweetest pear! I will not tell anyone!”\n\n整條街的人都轉過頭來。\n\n「他說什麼？」雅各在客棧門口問。\n\n「他說他不會告訴別人。」芬恩說。\n\n「不會告訴別人什麼？」\n\n歐珀拿圍裙遮住臉。那天下午，來跟她要最甜的那一種梨的，一共有十一個人，其中有兩個還是用海語說的，說得很慢，“Two pears, please.”",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "傑普不會修別的，最會的就是木頭。他坐在攤子旁邊，用小刀刻了一個下午，刀口一直朝外，刻出兩顆木頭梨子。皮亞把那兩頂小帽子替它們戴上，正好。他說這個送給你們，當招牌。他又遞給你一塊小木板，請你決定上面要寫什麼。",
+      "en": "Jep is good with wood. He sits by the stall all afternoon and carves two wooden pears. Pia's little hats fit them perfectly. \"This can be your sign,\" he says, and he asks you what to write on it.",
+      "listen": "carves",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "choice",
+      "prompt": "兩顆木頭梨掛起來了，在風裡轉來轉去。底下的木板，要寫哪一句？",
+      "options": [
+        {
+          "text": "“A PAIR OF PEARS”，讓大家自己來問是什麼意思",
+          "next": "d07"
+        },
+        {
+          "text": "“PAIRS, NOT PEARS”，讓人一看就知道不要弄錯",
+          "next": "d09"
+        }
+      ]
+    },
+    "d07": {
+      "type": "narration",
+      "text": "你把那四個字寫上去。第一個來的是木桶匠，他看不懂海語，問這裡是不是改賣梨了。皮亞就從頭說給他聽，雨、籃子、項鍊、帽子，說到巴特出來喊開飯。說完，他買了一雙。第二個來了，她又從頭說一遍，這次比剛才還要長。",
+      "en": "You write the four words. The first man asks if Pia sells pears now, so she tells him the whole story, and he buys a pair of socks. Then the next person comes, and she tells it again.",
+      "listen": "whole",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "ending",
+      "endingId": "sign-a-pair-of-pears",
+      "title": "攤子上掛著一雙梨",
+      "entry": "傑普要兩雙襪子，我們送了八顆梨，兩顆做成項鍊，兩顆戴著帽子。他一個字也沒有寫錯。攤子的招牌寫著 “A PAIR OF PEARS”，每個客人都要問，皮亞每次都從頭說起，襪子賣得很慢，不過二十雙都賣完了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 20
+        }
+      ]
+    },
+    "d09": {
+      "type": "narration",
+      "text": "你把那三個字寫上去，NOT 寫得特別大。第一個來的是歐珀，她看不懂海語，只認得那兩顆梨，問皮亞為什麼要搶她的生意。皮亞跟她解釋了半天，歐珀聽懂了，走回去，在自己的攤子上也掛起一雙襪子，說這樣才公平。",
+      "en": "You write the three words, and you make NOT very big. Opal can't read them, but she can see the pears. \"Are you stealing my business?\" she asks. Pia explains, so Opal goes back and hangs a pair of socks on her own stall.",
+      "listen": "business",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "ending",
+      "endingId": "sign-pairs-not-pears",
+      "title": "招牌上的 NOT 寫得好大",
+      "entry": "字條上的字糊掉了，我先想好是梨，後面四張就都看成了梨。傑普要的是襪子。招牌寫著 “PAIRS, NOT PEARS”，歐珀不服氣，在梨攤上也掛了一雙襪子。現在常常有人走到梨攤去買襪子，再走到襪子攤去買梨。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 20
+        }
+      ]
+    }
+  }
+}

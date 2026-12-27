@@ -1,0 +1,564 @@
+{
+  "questId": "q7-walking-curtain",
+  "title": "帳篷中間的布每晚會走",
+  "curriculum": [
+    "健 Fa-IV-2",
+    "數 N-7-3"
+  ],
+  "grade": 7,
+  "thread": "daily",
+  "status": "published",
+  "zone": "pear-pass",
+  "giver": "貝娜",
+  "note": "兩家人合住一頂帳篷，中間掛一塊布。每天早上，布都又往東邊過來一點。東邊說是西邊推的，西邊發誓沒有碰。",
+  "needs": [
+    "done:m7-boot-circles"
+  ],
+  "cast": {
+    "bena": "貝娜",
+    "herman": "賀曼阿公",
+    "mina": "蜜娜",
+    "hagen": "哈根"
+  },
+  "beats": [
+    {
+      "object": "shared-tent",
+      "at": "a01",
+      "until": "b01",
+      "objective": "九月二十七日早上，有一頂帳篷的兩邊各站了一家人，誰也不看誰。過去問問"
+    },
+    {
+      "object": "hagen",
+      "at": "b01",
+      "until": "c01",
+      "objective": "你想到一個抓人的好辦法。去跟哈根借一點麵粉和一個鈴鐺"
+    },
+    {
+      "object": "shared-tent",
+      "at": "c01",
+      "until": "d01",
+      "objective": "兩家人都答應讓你們守一個晚上。天黑以後，跟希爾薇一起去帳篷門口"
+    },
+    {
+      "object": "cook-pot",
+      "at": "d01",
+      "objective": "天亮了，兩家人坐在長桌的兩頭。去跟他們說你看見了什麼"
+    }
+  ],
+  "adds": [
+    {
+      "id": "shared-tent",
+      "kind": "clue",
+      "sprite": "detail-pass-cloth",
+      "name": "兩家人的帳篷",
+      "at": [
+        11,
+        9
+      ],
+      "talk": [
+        "一頂帳篷，兩個門簾。東邊的門口排著三雙鞋，西邊的門口也排著三雙，鞋尖都朝外面。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "shared-tent",
+      "ending": "told-everyone",
+      "talk": [
+        "白天，中間那塊布捲起來綁好，兩家人的棉被晒在同一條繩子上。晚上睡覺才放下來。",
+        "布的旁邊縫了一個小鈴鐺，是賀曼阿公自己縫的。他說，他要是又走路，請大家叫他一聲。"
+      ]
+    },
+    {
+      "object": "shared-tent",
+      "ending": "told-him-first",
+      "talk": [
+        "白天，中間那塊布捲起來綁好，兩家人的棉被晒在同一條繩子上。晚上睡覺才放下來。",
+        "門口放著一個罐子，貼著一張紙：「這一罐，鹽只放一半。請你們老實說。」底下寫著兩個字：「太淡。」"
+      ]
+    },
+    {
+      "object": "hagen",
+      "talk": [
+        "「麵粉還我的時候，裡面有一個手印、一個膝蓋印，還有一個鼻子印。」哈根說，「我留著，做個紀念。」"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "睡覺時會翻幾次身",
+    "kind": "life",
+    "text": "你睡著以後，身體並不是一動也不動。大部分的人一個晚上會翻身、換姿勢很多次，有的人十幾次，有的人更多，只是早上起來都不記得。翻身有好處，同一個地方一直被壓著，血流不順，會痠會麻，嚴重的還會破皮。所以家裡要是有躺在床上不能自己動的人，照顧的人要記得時間，過一兩個鐘頭就幫他換個姿勢。下次你早上醒來，發現棉被在地上、枕頭在腳邊，不必懷疑別人，很可能就是你自己。",
+    "sketch": [
+      "睡著了還會動",
+      "換一個姿勢",
+      "棉被掉下去"
+    ],
+    "sources": [
+      "https://www.nhs.uk/conditions/pressure-sores/",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC5677378/"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "九月二十七日早上，你端著粥從一頂大帳篷旁邊走過，走過去了，又退回來。帳篷的東邊站著一家人，西邊也站著一家人。兩家人中間隔著一頂帳篷，全部把背對著對方，喝粥喝得好大聲。",
+      "en": "On the morning of September twenty-seventh, you walk past a big tent. A family is standing on the east side, and another on the west side. They have their backs to each other, and they are drinking their porridge very loudly.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "他們在比賽嗎？東邊的比較大聲。",
+      "en": "Is it a contest? The east side is louder.",
+      "listen": "contest",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "帳篷不夠，這一頂住了兩家。中間掛一塊藍布，從頂上垂到地面，下面用一排鞋子壓住。二十四日搬進來的那天，兩家人一起量的，剛好在正中間。你掀開門簾往裡面看，布歪歪的，東邊的那一家，棉被都疊到帳篷邊邊了。",
+      "en": "There aren't enough tents, so two families share this one. A blue cloth hangs in the middle, held down by a row of shoes. On the twenty-fourth, they put it exactly in the center. Now it isn't in the center at all.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "bena",
+      "text": "你來看，你來評評理。每天早上醒來，布就又往我們這邊過來一點。三天，七指！七指！再過幾天，我先生就要睡到外面去了。",
+      "en": "Come and look. Every morning the cloth is a little closer to us. Seven fingers in three days! Seven! In a few more days, my husband will be sleeping outside.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "她叫貝娜，說話很快，講到「七指」的時候，把兩隻手都舉起來，一隻伸五根，一隻伸兩根，故意轉向西邊，讓那邊也看得到。西邊的阿公賀曼也舉起一隻手，手掌張開，像在發誓。他旁邊有個八歲的小女孩，低著頭在數自己的腳趾。",
+      "en": "Her name is Bena. She holds up seven fingers so that the west side can see them, too. On the west side, Grandpa Herman lifts one hand, as if he is making a promise. Beside him, a girl of eight looks at her toes.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "herman",
+      "text": "我們沒有碰。我七十六歲了，發誓給你看，我們一根手指頭也沒有碰！……而且，我還沒有說你們呢！",
+      "en": "We didn't touch it. I'm seventy-six, and I promise you, not one finger! And I haven't even told you what YOU did!",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "bena",
+      "expr": "surprised",
+      "text": "我們怎麼了？",
+      "en": "What did we do?",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "herman",
+      "text": "每天早上我一醒，布就蓋在我臉上！不是你們推過來的，難道是它自己來親我？",
+      "en": "Every morning when I wake up, that cloth is on my face! If you didn't push it, did it come to kiss me?",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "兩邊的人一起往前踏了一步，又一起退回去，因為中間有帳篷。東邊說布往東走，西邊的阿公卻說布蓋到西邊來。同一塊布，一個晚上，怎麼走兩個方向？你把粥碗放下，跟他們要紙。",
+      "en": "Both sides take a step forward, then back again, because there is a tent in the way. The east says the cloth went east. The old man says it came west, onto his face. How can one cloth go both ways? You put down your bowl and ask for paper.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "結果兩邊都有紙。貝娜每天早上量一次，阿公的孫女蜜娜每天晚上睡覺前量一次。兩家人都說，拿去看，看完就知道是誰不對。你把兩張紙並排放在膝蓋上，小龍壓著角落。",
+      "en": "It turns out that both sides have been measuring. Bena does it every morning. The girl, Mina, does it every night before bed. \"Read it,\" both sides say. \"Then you'll know who's wrong.\"",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "東邊量的，和西邊量的",
+      "text": "【東邊，貝娜寫。每天早上一起床就量】\n帳篷正中間是零。往東是正的，也就是占到我們這邊來。單位是一根手指頭的寬。我用我自己的手指頭，每天都用同一隻手，量三次，三次一樣才寫。\n九月二十四日　晚上掛好，零。兩家人都看過。\n九月二十五日　早上，＋3。\n九月二十六日　早上，＋5。\n九月二十七日　早上，＋7。\n今天早上我先生的枕頭已經在帳篷外面了，人還在裡面。\n可見他們每天晚上都推。一天比一天過分。\n還有，第一天晚上的事，他們到現在一個字也沒有提。\n\n【西邊，蜜娜寫。阿公叫我寫的，每天晚上睡覺前量】\n正中間是零。往東是正的。跟她們一樣的寫法，比較不會吵。\n九月二十四日　晚上，零。\n九月二十五日　晚上，＋2。\n九月二十六日　晚上，＋4。隔壁今天說話都很大聲，可是都不是對我們說。\n阿公每天早上都很生氣，說他一醒，布就蓋在他臉上。媽媽說她睡著了，不知道。\n阿公說我們沒有碰，所以要寫「沒有碰」。\n沒有碰。\n（最底下有一行很小的字，寫了又擦掉，還看得到一點：）\n白天有。一點點而已。",
+      "questions": [
+        {
+          "id": "q7-walking-curtain-p01-1",
+          "level": "interpret",
+          "prompt": "貝娜寫「量三次，三次一樣才寫」，蜜娜寫「跟她們一樣的寫法，比較不會吵」。兩個人在意的有什麼不同？",
+          "choices": [
+            "貝娜想跟對方和好，蜜娜想證明是對方推的",
+            "貝娜想拿得出證據，蜜娜想要兩家不再吵",
+            "貝娜擔心自己手指太粗，蜜娜擔心字太醜",
+            "貝娜只管早上的事，蜜娜只管晚上的事"
+          ],
+          "answer": 1,
+          "explanation": "貝娜量得那麼仔細，後面接著寫「可見他們每天晚上都推」，她要的是證據。蜜娜連寫法都跟著對方，還把白天的事偷偷寫在最底下，她怕兩家再吵下去。"
+        },
+        {
+          "id": "q7-walking-curtain-p01-2",
+          "level": "infer",
+          "prompt": "把兩張紙接起來。二十五日早上到同一天晚上，布怎麼動？",
+          "choices": [
+            "從正三到正二，往西邊動了一指",
+            "從正三到正二，往東邊動了一指",
+            "從正三到正五，往東邊動了兩指",
+            "一直都在正三，白天沒有人去動"
+          ],
+          "answer": 0,
+          "explanation": "早上貝娜量到正三，晚上蜜娜量到正二，少了一，表示往西回去一指。白天有人把布推回去了一點。"
+        },
+        {
+          "id": "q7-walking-curtain-p01-3",
+          "level": "infer",
+          "prompt": "那麼每天「夜裡」，布往東邊走了幾指？",
+          "choices": [
+            "兩指，因為五減三等於二",
+            "五指，因為第二天早上是正五",
+            "七指，三天加起來總共就是七",
+            "三指，每一夜都從前一晚多三"
+          ],
+          "answer": 3,
+          "explanation": "二十四日晚上零，隔天早上三；二十五日晚上二，隔天早上五；二十六日晚上四，隔天早上七。每一夜都是多三。貝娜只看早上，看到的是三、五、七，要接上蜜娜的紙才看得出來。"
+        },
+        {
+          "id": "q7-walking-curtain-p01-4",
+          "level": "evaluate",
+          "prompt": "貝娜寫「可見他們每天晚上都推」。照這兩張紙，這句話站得住嗎？",
+          "choices": [
+            "站得住，因為每天早上數目都變大",
+            "站得住，因為蜜娜自己承認白天有推",
+            "還不行，沒有人看見布是怎麼動的",
+            "還不行，因為貝娜只用手指頭量，一定量得不準"
+          ],
+          "answer": 2,
+          "explanation": "數目只說明布夜裡往東走了三指，沒有說是誰、怎麼弄的。蜜娜寫的是白天，方向也相反。夜裡的事，要有人去看才知道。"
+        }
+      ],
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "你抬起頭找蜜娜。她已經躲到阿公的背後去了，只露出一隻眼睛，對著你拚命搖頭。你把紙摺起來，沒有念出那一行小字。貝娜那張紙上，有一句話你也看不懂：第一天晚上的事，是什麼事？",
+      "en": "You look for Mina. She is hiding behind her grandfather. Only one eye shows, and she is shaking her head at you. You fold the paper and don't read out the small line. But what happened on the first night?",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "你去找哈根，把辦法講給他聽：在布的兩邊撒麵粉，誰走過去，就會留下腳印；再綁一個鈴鐺，有人碰就會響。哈根聽得眼睛發亮，馬上把麵粉和鈴鐺都找出來了，還自己加了三個陷阱，一個比一個厲害。",
+      "en": "You tell Hagen your plan. Put flour on the ground to catch footprints, and tie a bell to the cloth. His eyes shine. He finds flour and a bell at once, and he adds three traps of his own.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "水桶掛在上面，繩子拉到腳邊，他一推，嘩！……不行？好吧。那豆子呢？豆子撒一地，踩到就滑倒！",
+      "en": "Hang a bucket of water over them. They push the cloth, and splash! No? All right, what about beans? Put beans on the floor, and they'll slip!",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "裡面有一位七十六歲的阿公，還有小孩。會讓人跌倒的，都不可以。",
+      "en": "There is a man of seventy-six in there, and children. Nothing that makes people fall.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "哈根把豆子收回去，收得很慢。希爾薇又問你，你打算什麼時候去撒麵粉？你說，等他們睡著以後，偷偷去。她沒有說不行，只是問，要是有人半夜偷偷進你的帳篷，在你床邊撒麵粉呢？",
+      "en": "Hagen puts his beans away slowly. \"And when will you do this?\" asks Sylvie. \"In secret, when they're asleep,\" you say. \"And if somebody came into YOUR tent at night,\" she asks, \"and put flour around your bed?\"",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "choice",
+      "prompt": "你想了一下，怎麼跟兩家人說？",
+      "options": [
+        {
+          "text": "照實說：「我們想在門口守一個晚上，看布怎麼走。」",
+          "next": "b06a"
+        },
+        {
+          "text": "只說：「今天晚上帳篷要檢查。」",
+          "next": "b06b"
+        }
+      ]
+    },
+    "b06a": {
+      "type": "narration",
+      "text": "你先去東邊說，再去西邊說。貝娜馬上說好，還說她今天要睡得很大聲，免得對方以為她醒著。賀曼阿公也說好，他說他等這一天等了三天，要讓大家看看，他們家的人睡覺有多規矩。",
+      "en": "You ask the east side, then the west side. \"Yes!\" says Bena at once. \"Yes!\" says Grandpa Herman. He has waited three days for this. Now everyone will see how well his family sleeps.",
+      "next": "b07"
+    },
+    "b06b": {
+      "type": "narration",
+      "text": "貝娜問檢查什麼。你說檢查帳篷。她問帳篷哪裡。你說布。她看著你，看了好久，你只好把話從頭說一遍，這一次照實說。她聽完說，早說嘛，我歡迎都來不及。西邊的阿公也一口答應了。",
+      "en": "\"Check what?\" asks Bena. \"The tent,\" you say. \"Which part?\" \"The cloth.\" She looks at you for a long time. So you start again and tell her the truth. \"Why didn't you say so?\" she says. \"You're welcome!\" The old man agrees, too.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "傍晚，你在帳篷裡量布的位置。今天一整天，帳篷門口都有人站著吵架，沒有人動過它，早上的正七，現在還是正七。你彎腰的時候，口袋裡的梨子掉了出來，咚，在地上滾。沒有人碰它，它自己滾過去，一直滾到東邊的帳篷邊，停住了。",
+      "en": "In the evening, you measure the cloth. It is still at plus seven. When you bend down, a pear falls out of your pocket. Nobody touches it, but it rolls all the way to the east side of the tent and stops there.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你的梨子逃走了。……牠也想住東邊嗎？",
+      "en": "Your pear ran away. Does it want to live on the east side, too?",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "你把梨子撿回來，擦一擦，沒有多想。那天晚上你滿腦子都是腳印。麵粉撒好了，鈴鐺綁好了，燈放在帳篷外面的石頭上，用罩子罩著。兩家人各自躺好，都把眼睛閉得緊緊的，一看就知道還醒著。",
+      "en": "You pick it up and think no more about it. Your head is full of footprints. The flour is ready, and so is the bell. The lamp stays outside on a stone. Both families lie down and close their eyes much too tightly.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "你和希爾薇坐在門口，蓋著同一條毯子。她說你可以睡，她會叫你，因為小孩不必一整夜不睡。你說你不睏。你是真的不睏，至少到十點都不睏。小龍說牠也不睏，說完就打呼了。",
+      "en": "You and Sylvie sit at the entrance under one blanket. \"You can sleep,\" she says. \"I'll wake you.\" You aren't sleepy, you tell her. That is true until ten o'clock. The dragon says it isn't sleepy, either. Then it starts to snore.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "半夜兩點的腳步聲",
+      "text": "希爾薇搖醒你的時候，月亮已經走到關樓的另外一邊了。\n\n她把一根手指頭放在嘴唇上，又指一指帳篷裡面。\n\n裡面好暗。罩子縫裡漏出來的一條光，剛好落在那塊藍布上。布在動。\n\n沒有風。沒有腳步聲。鈴鐺沒有響。布的下半截，慢慢地，慢慢地，鼓起來一塊，圓圓的，像有一顆很大的球，從西邊往東邊頂。\n\n小龍也醒了，牠的爪子抓著你的腳踝，抓得好痛。「有鬼。」牠用氣音說，「是圓的鬼。」\n\n你的心咚咚地跳。希爾薇把門簾掀開一點點，西邊的那一半，你看見了。\n\n最靠近帳篷邊的是蜜娜，縮成一團。中間是她媽媽，睡得很熟。再過來，應該是賀曼阿公的枕頭。枕頭在。枕頭上面沒有人。\n\n阿公在哪裡？\n\n阿公在往東邊走，不是用腳走的。他躺著，打著很小聲的呼嚕，翻一個身，停一停。過了一會兒，嘆一口氣，再翻一個身。他越過自己的棉被，越過撒好的麵粉，臉朝下過去的，再翻過來的時候，整張臉都是白的。\n\n他就這樣一路滾到布那裡，用背頂著布，頂著那一排鞋子，頂過去一點點，不動了。布垂下來，軟軟地蓋在他臉上。\n\n「一指，」你在心裡數，「兩指，三指。」\n\n小龍忘了要怕，嘴巴張得大大的。牠轉過來看你，又轉過去看阿公，用全身的力氣憋住，憋得尾巴都在抖。\n\n你們就這樣坐著，看著阿公蓋著布睡覺。天快亮的時候，第一隻鳥叫了。阿公動了一下，把臉上的布撥開，閉著眼睛坐起來，很不高興地說了一句：「又來了。」\n\n然後他用手和膝蓋爬回自己的枕頭，躺下去，把棉被蓋好，繼續睡。\n\n他的眼睛從頭到尾沒有張開過。\n\n東邊，貝娜的先生翻了個身，掉到帳篷外面去了。他也沒有醒。",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "太陽出來了。你走進去，量了一次。正十。麵粉上沒有一個腳印，只有一個手印，一個膝蓋印，還有一個圓圓的鼻子印。鈴鐺綁得太高了，在布的上半截，一整夜都沒有動過。",
+      "en": "The sun comes up. You measure the cloth. Plus ten. There are no footprints in the flour. There is a hand, a knee, and one round nose. You tied the bell too high, and it never moved.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "choice",
+      "prompt": "從正七到正十。可是，阿公為什麼總是往東邊滾，不往西邊滾？",
+      "options": [
+        {
+          "text": "因為他想去東邊看看貝娜家的東西",
+          "next": "c04x"
+        },
+        {
+          "text": "地面往東邊斜，跟那顆梨子一樣",
+          "next": "c04"
+        },
+        {
+          "text": "因為西邊有蜜娜和她媽媽擋著",
+          "next": "c04x"
+        }
+      ]
+    },
+    "c04x": {
+      "type": "narration",
+      "text": "你把口袋裡的梨子拿出來，放在阿公的枕頭旁邊，鬆開手。梨子搖了一下，開始滾，愈滾愈快，越過藍布，滾到東邊去了。昨天傍晚，它早就跟你說過一次了。",
+      "en": "You take the pear out of your pocket, put it down by the old man's pillow, and let go. It begins to roll, faster and faster, all the way to the east side. It told you this yesterday.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "帳篷是搭在坡上的。站著看不出來，躺下來，身體知道。",
+      "en": "This tent is on a hill. You can't see it when you stand. But when you lie down, your body knows.",
+      "listen": "hill",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "那白天的一指呢？你走出帳篷，蜜娜坐在門口等你，兩隻手抱著膝蓋。她說她每天下午都趁沒有人，把鞋子往回推一點點，只敢推一指，推多了怕人家發現。她以為真的是他們家的人半夜偷推的，她覺得很丟臉。",
+      "en": "And the one finger every day? Mina is waiting outside. Every afternoon she pushed the shoes back a little, she says, when nobody was looking. She thought somebody in her family was cheating at night, and she felt ashamed.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "mina",
+      "text": "阿公每天都發誓，發得好大聲。我不敢問他。……所以他沒有騙人？",
+      "en": "Grandpa promised every day, so loudly. I was afraid to ask him. So he wasn't lying?",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "沒有！他只是很會走路！躺著走！",
+      "en": "No! He's just very good at walking! Lying down!",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "蜜娜笑了出來，笑完，肩膀垂下來，好像把一個很重的書包放到地上。可是你又想到另外一件事。貝娜那張紙上寫的，第一天晚上。布的事情弄清楚了，那一句還是不清楚。你決定兩邊都去問。",
+      "en": "Mina laughs, and her shoulders drop, as if she had put down a heavy bag. But you remember something else. What happened on the first night? You know about the cloth now, but not about that. You decide to ask both sides.",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "第一天晚上的事，兩邊各說一遍",
+      "text": "（九月二十八日早上，我問的，照原話寫。）\n\n【貝娜說】\n我氣的本來不是布。說出來很好笑，你不要寫。……好啦，你寫。\n第一天晚上，我想，以後要住在一起，總要打個招呼。我就把我醃的蘿蔔，裝了一罐，從布底下推過去。那是我帶來的最後一罐，我媽媽教我醃的。她年輕的時候在關外的梨園煮飯，給採梨的人吃。她不在了，現在只剩我會醃。\n第二天早上，罐子還回來了，放在布底下。洗得好乾淨，裡面是空的。\n就這樣。沒有人說謝謝，沒有人說好吃，也沒有人說不好吃。\n我等了一天，又等了一天。難吃也可以說啊。\n後來我一看到布又過來，火就上來了。\n\n【賀曼阿公說】\n蘿蔔？有，有，我記得。\n唉，那個蘿蔔，鹹得我一個晚上起來喝了五次水。蜜娜的媽媽喝了四次。\n可是人家好心送來，我們怎麼可以說鹹？我叫大家全部吃完，一塊也不准剩，罐子洗乾淨，趕快還人家，免得她又裝一罐。\n我想，不要提最好，提了她會難過。\n你問我好不好吃？……你不要跟她說喔。\n我二十幾歲的時候，在這附近的梨園幫人家採過一個秋天的梨。煮飯的那個女孩子，每天中午都端一盤醃蘿蔔出來，鹹得要命，大家都不敢說。她站在旁邊問，好吃嗎？我們就一起點頭。\n這個蘿蔔，跟那個一樣鹹。一模一樣。我那天晚上起來喝水，喝著喝著，就坐在那裡，想了好久從前的事。",
+      "questions": [
+        {
+          "id": "q7-walking-curtain-p02-1",
+          "level": "retrieve",
+          "prompt": "賀曼家為什麼把罐子洗乾淨，趕快還回去？",
+          "choices": [
+            "因為罐子破了，怕被貝娜發現",
+            "因為怕貝娜以為他們喜歡，再送一罐來",
+            "因為他們急著要用那個罐子裝水",
+            "因為布一直動，罐子放著會打翻"
+          ],
+          "answer": 1,
+          "explanation": "阿公說「免得她又裝一罐」。他們覺得很鹹，又不好意思說，就想趕快把這件事結束。"
+        },
+        {
+          "id": "q7-walking-curtain-p02-2",
+          "level": "interpret",
+          "prompt": "貝娜真正生氣的是什麼？",
+          "choices": [
+            "布每天晚上都占掉她家三指寬",
+            "賀曼家的人半夜一直起來喝水",
+            "罐子還回來的時候沒有洗乾淨",
+            "她送了東西，等了好幾天沒人說一句"
+          ],
+          "answer": 3,
+          "explanation": "她自己說，本來氣的不是布，「難吃也可以說啊」。她等的是有人跟她說話，布只是讓火冒上來的那件事。"
+        },
+        {
+          "id": "q7-walking-curtain-p02-3",
+          "level": "infer",
+          "prompt": "把兩個人說的話放在一起，賀曼阿公年輕時遇到的那位煮飯的，可能是誰？",
+          "choices": [
+            "貝娜自己，她那時候也在採梨",
+            "蜜娜的媽媽，她也很會醃蘿蔔",
+            "貝娜的媽媽，不過還要問了才能確定",
+            "一定是別人，因為醃蘿蔔都一樣鹹"
+          ],
+          "answer": 2,
+          "explanation": "貝娜的蘿蔔是媽媽教的，媽媽在梨園煮過飯；阿公在梨園吃過一模一樣鹹的。兩邊合起來很像同一個人，可是沒有人提到名字，還要再問。"
+        }
+      ],
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "四天了，兩邊都沒有開口。……你打算怎麼說？",
+      "en": "Four days, and neither side has said a word about it. How are you going to tell them?",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "早餐的時候，兩家人坐在長桌的兩頭，中間空著六個位子。賀曼阿公的臉還沒有洗，左邊一片白白的麵粉，他自己不知道，坐得很直。旁邊的人看著他，想笑又不敢笑。他清了清喉嚨。",
+      "en": "At breakfast, the two families sit at the two ends of the long table, with six empty seats between them. One side of the old man's face is still white with flour. He doesn't know. He sits up very straight.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "herman",
+      "text": "怎麼樣？你們守了一個晚上。是不是跟我說的一樣，我們家的人，睡得規規矩矩？",
+      "en": "Well? You watched us all night. Was I right? Doesn't my family sleep beautifully?",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "choice",
+      "prompt": "全桌的人都轉過來看你。你怎麼說？",
+      "options": [
+        {
+          "text": "當著大家說出來，再請他摸摸自己的臉",
+          "next": "x01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-curtain-public"
+            }
+          ]
+        },
+        {
+          "text": "先走過去，小聲請他到帳篷裡看麵粉",
+          "next": "y01"
+        }
+      ]
+    },
+    "x01": {
+      "type": "narration",
+      "text": "你說，睡得很好，就是走得有點遠。你請阿公摸摸他的左臉。他摸了一下，看看自己白白的手指頭，再摸一下鼻子。全桌都安靜了。然後他慢慢地問：「我走到哪裡？」",
+      "en": "\"You slept very well,\" you say, \"but you traveled quite far.\" You ask him to touch his left cheek. He looks at his white fingers. The whole table is quiet. Then he asks slowly, \"How far did I go?\"",
+      "next": "x02"
+    },
+    "x02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "走到布那邊！翻了六次身！然後你說，又來了！然後你爬回去！眼睛都沒有打開！",
+      "en": "All the way to the cloth! You rolled over six times! Then you said, \"Not again!\" and crawled back! You never opened your eyes!",
+      "next": "x03"
+    },
+    "x03": {
+      "type": "narration",
+      "text": "賀曼阿公坐著不動，過了好一會兒，肩膀開始抖。你怕他生氣了。他是在笑，笑到咳嗽，笑到拍桌子，麵粉從臉上一塊一塊掉下來。「七十六歲，」他說，「我七十六歲還會離家出走！」全桌的人這才敢笑出來。",
+      "en": "The old man doesn't move. Then his shoulders begin to shake. He is laughing so hard that the flour falls off his face. \"I'm seventy-six,\" he says, \"and I still run away from home!\" Now everyone dares to laugh.",
+      "next": "x04"
+    },
+    "x04": {
+      "type": "line",
+      "speaker": "herman",
+      "text": "貝娜太太，對不起。是我推的。我發了三天的誓，發得那麼大聲。",
+      "en": "Mrs. Bena, I'm sorry. It was me. And I made all those promises, for three days, so loudly.",
+      "next": "x05"
+    },
+    "x05": {
+      "type": "narration",
+      "text": "貝娜也在笑，笑到一半，她問，那我的蘿蔔呢？長桌又安靜了。賀曼阿公看看你。你沒有幫他說。他低頭想了一下，把水杯推到她面前，很小心地說：「很鹹。……好久沒有吃到那麼鹹的了。妳媽媽是不是都會站在旁邊，問人家好不好吃？」",
+      "en": "Bena is laughing, too. Then she asks, \"And my radishes?\" It gets quiet again. The old man looks at you, but you don't help him. \"Very salty,\" he says carefully. \"Did your mother always stand there and ask people if they were good?\"",
+      "next": "x06"
+    },
+    "x06": {
+      "type": "narration",
+      "text": "貝娜的笑停在臉上。她看著他，看了很久。「你怎麼知道？」她說。阿公就站起來，端著碗，走過那六個空位子，坐到她旁邊去了。兩個人講了一整個早上。你只聽見貝娜一直說：「對，對，她就是這樣。」她先生端著粥坐在旁邊，小聲問你，那他今天晚上可不可以睡回帳篷裡。",
+      "en": "The smile stays on Bena's face, but she stops moving. \"How do you know that?\" she says. The old man gets up with his bowl, passes the six empty seats, and sits down beside her. They talk all morning. \"Yes,\" Bena keeps saying. \"Yes, that's just like her.\"",
+      "next": "end1"
+    },
+    "end1": {
+      "type": "ending",
+      "endingId": "told-everyone",
+      "title": "七十六歲還會離家出走",
+      "entry": "中間那塊布上縫了一個小鈴鐺，是賀曼阿公自己縫的，他說他要是又走路，請大家叫他一聲。昨天晚上我們撒麵粉抓腳印，抓到一個手印、一個膝蓋印，還有一個圓圓的鼻子印。早餐的時候，他端著碗走過六個空位子，坐到貝娜旁邊，跟她說蘿蔔很鹹。他們講到中午，還沒有講完。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        }
+      ]
+    },
+    "y01": {
+      "type": "narration",
+      "text": "阿公跟你走進帳篷，低頭看地上的麵粉。他看看那個手印，把自己的手放上去，一樣大。再看看那個鼻子印。他沒有把鼻子放上去，只是伸手摸了摸自己的臉，摸下來一片白的。他在枕頭上坐下來，坐了一會兒。",
+      "en": "In the tent, the old man looks at the flour. He puts his hand on the handprint. It fits. Then he looks at the nose. He touches his own face, and his fingers come away white. He sits down on his pillow.",
+      "next": "y02"
+    },
+    "y02": {
+      "type": "line",
+      "speaker": "herman",
+      "text": "……我太太以前都睡我旁邊，睡在外面那一邊。她說她是我的門閂。我還以為她在說笑話。",
+      "en": "My wife always slept beside me, on the outside. She used to say that she was my door bar. I thought it was a joke.",
+      "next": "y03"
+    },
+    "y03": {
+      "type": "narration",
+      "text": "他說完，把臉擦乾淨，扶著你的肩膀站起來，自己走回長桌。他沒有回原來的位子，他走過那六個空位子，走到貝娜面前，把帽子拿下來。全桌的人都看著他。",
+      "en": "He wipes his face and stands up, with one hand on your shoulder. He walks back to the long table, but not to his own seat. He passes the six empty seats, stops in front of Bena, and takes off his hat.",
+      "next": "y04"
+    },
+    "y04": {
+      "type": "line",
+      "speaker": "herman",
+      "text": "是我推的。我睡著了自己滾過去的，我今天才知道。……還有，妳的蘿蔔很鹹。",
+      "en": "It was me. I rolled over there in my sleep. I only found out today. And your radishes are very salty.",
+      "next": "y05"
+    },
+    "y05": {
+      "type": "narration",
+      "text": "貝娜站了起來。你以為她要罵人。她問：「有多鹹？」阿公說：「喝了五次水。」她把手按在嘴巴上，眼睛愈來愈亮。「我媽媽的也是要喝五次水。」她說，「她走了以後，我每一次醃，都怕不夠像，都沒有人敢跟我說。五次，那就對了。那就對了。」她拿袖子去擦眼睛。",
+      "en": "Bena stands up. You think she is going to shout. \"How salty?\" she asks. \"Five cups of water,\" he says. She puts her hand over her mouth. \"My mother's were five cups, too,\" she says. \"Since she died, I've been afraid that mine weren't the same. Nobody ever dared to tell me. Five cups! Then it's right.\" She wipes her eyes with her sleeve.",
+      "next": "end2"
+    },
+    "end2": {
+      "type": "ending",
+      "endingId": "told-him-first",
+      "title": "要喝五次水的蘿蔔",
+      "entry": "帳篷地上有一個鼻子印，我先帶賀曼阿公一個人去看。他看了很久，說他太太以前都睡在外面那一邊。然後他自己走到貝娜面前，說布是他推的，還有，蘿蔔很鹹，要喝五次水。貝娜站在那裡，說了兩次「那就對了」，拿袖子擦眼睛。今天下午她又醃了一罐，問大家鹽要放多少。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        }
+      ]
+    }
+  }
+}

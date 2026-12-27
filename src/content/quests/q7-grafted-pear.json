@@ -1,0 +1,914 @@
+{
+  "questId": "q7-grafted-pear",
+  "title": "老梨樹接上別人的枝條",
+  "curriculum": [
+    "自 Ga-IV-1",
+    "自 Db-IV-7",
+    "社 地Af-IV-1"
+  ],
+  "grade": 7,
+  "thread": "daily",
+  "status": "published",
+  "zone": "late-pear",
+  "giver": "歐珀",
+  "note": "歐珀揹著一把大鋸子往老梨樹走，全村的人擋在樹前面。她說，不鋸，它明年也不會結梨。",
+  "needs": [
+    "done:m7-half-name"
+  ],
+  "cast": {
+    "opal": "歐珀",
+    "noel": "諾爾",
+    "jacob": "雅各",
+    "gray": "葛萊",
+    "kid": "小貴",
+    "dragon": "小龍"
+  },
+  "beats": [
+    {
+      "object": "opal-saw",
+      "at": "a01",
+      "until": "b01",
+      "objective": "十一月二十日，歐珀揹著大鋸子往老梨樹走，後面跟了一大群人。去看看"
+    },
+    {
+      "object": "street-table",
+      "at": "b01",
+      "until": "c01",
+      "objective": "歐珀說給大家一天想清楚。去長桌看大家寫的字條"
+    },
+    {
+      "object": "orchard-tree",
+      "at": "c01",
+      "until": "d01",
+      "objective": "十一月二十二日，天氣很好，沒有風。老梨樹底下圍了繩子，去幫忙"
+    },
+    {
+      "object": "inn-hearth7",
+      "room": "inn-hall",
+      "at": "d01",
+      "until": "e01",
+      "objective": "十二月五日，四個布包都沒有動靜。大家在客棧的爐子邊開會"
+    },
+    {
+      "object": "orchard-tree",
+      "at": "e01",
+      "objective": "十二月十二日，信裡的話弄懂了，再接一次。去老梨樹底下"
+    }
+  ],
+  "adds": [
+    {
+      "id": "opal-saw",
+      "kind": "npc",
+      "sprite": "elder",
+      "name": "歐珀",
+      "at": [
+        6,
+        27
+      ],
+      "when": "before",
+      "talk": [
+        "「擋什麼擋，」歐珀說，「它小時候，我就在它上面睡午覺了。它聽我的。」"
+      ]
+    },
+    {
+      "id": "graft-ladder",
+      "kind": "clue",
+      "sprite": "ladder",
+      "name": "諾爾的梯子",
+      "at": [
+        2,
+        25
+      ],
+      "when": "before",
+      "talk": [
+        "梯腳釘了兩根鐵釘，插進土裡就不會滑。諾爾在最底下一階刻了字：「先看腳，再看梨。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "orchard-tree",
+      "ending": "old-branch-road",
+      "talk": [
+        "老樹上綁著八個布包，布條寫著日子和名字。朝馬路那邊，留著一整枝老的，枝條最尖的地方伸到石板路上面。"
+      ]
+    },
+    {
+      "object": "orchard-tree",
+      "ending": "old-branch-village",
+      "talk": [
+        "老樹上綁著八個布包，布條寫著日子和名字。朝村子那邊，留著一整枝老的，從歐珀家的窗戶看出來，剛好看得見。"
+      ]
+    },
+    {
+      "object": "pear-stand",
+      "talk": [
+        "攤子旁邊多了一個舊水桶，桶子上只剩一圈箍。歐珀說不裝水，是留給一個還沒有起床的客人。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "每年冬天重接的梨",
+    "kind": "wild",
+    "text": "臺灣的平地冬天不夠冷，又甜又軟的梨種在那裡，花芽睡不飽，開不了花。臺中東勢的農民想了一個辦法：平地的橫山梨不怕熱，就把它當作底，冬天的時候，把在寒冷地方睡飽的花芽剪下來，一小段一小段接在它的枝條上，綁緊，封好，不讓水跑掉。過完年，枝條開花，到了夏天就有梨可以採。這種梨叫作高接梨。接上去的花芽只結一次果，隔年冬天要全部重接，一棵樹要接上百個。所以吃到一顆平地的高接梨，至少有一個人，在冬天爬上梯子，替它包過一次布。",
+    "sketch": [
+      "橫山梨當作底",
+      "睡飽的花芽",
+      "綁緊、封好"
+    ],
+    "sources": [
+      "https://www.moa.gov.tw/ws.php?id=11618",
+      "https://today.line.me/tw/v3/article/oqZMqxN"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "十一月二十日，吃過早餐，歐珀揹著一把鋸子出門了。那把鋸子比她還高，她走一步，它就在背後「嗡」一聲。她走過長桌，走過水井，後面的人越跟越多，沒有人敢問她要去哪裡。走到村子西南邊的坡上，她停下來，抬頭看著那棵老梨樹。",
+      "en": "It is November twentieth. After breakfast, Opal walks through the village with a saw on her back. The saw is taller than she is. People begin to follow her, but nobody dares to ask. On the hill she stops and looks up at the old pear tree.",
+      "listen": "follow",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "jacob",
+      "expr": "surprised",
+      "text": "等一下！等一下等一下！妳要做什麼！它下個月就要過一百歲生日了！",
+      "en": "Wait! Wait, wait! What are you doing? It's going to be a hundred years old next month!",
+      "listen": "hundred",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "雅各跑得鞋子都掉了一隻，他張開手，整個人貼在樹幹上。皮亞站到他旁邊，葛萊站到皮亞旁邊，一個牽一個，很快就把樹圍了一圈。樹枝全是白的，從樹根一直白到最尖的地方，風吹過去，一片葉子也沒有。歐珀把鋸子放下來，坐在上面，喘了一口氣。",
+      "en": "Jacob runs so fast that he loses a shoe. He throws his arms around the trunk. Then the others take hands and make a circle around the tree. Its branches are white from top to bottom. Opal puts down her saw, sits on it, and gets her breath back.",
+      "listen": "circle",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "opal",
+      "text": "它十五年沒有結梨了。窖裡就那十二筐，吃完就沒有了。你們擋啊，擋到明年，看它會不會自己長給你們吃。",
+      "en": "It hasn't given us a pear for fifteen years. There are twelve baskets in the cellar, and when they're gone, they're gone. Go on, stand there. Let's see if it feeds you next year.",
+      "listen": "gone",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "jacob",
+      "text": "它是村子的樹！村子就是照它的歲數在過年的！妳把它鋸了，那我們今年是幾年？",
+      "en": "It's the village tree! We count our years by it! If you cut it down, what year is it?",
+      "listen": "years",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "「誰說要鋸掉。」歐珀往旁邊看。她的孫子諾爾從人群後面擠出來。他在霧裡停了三年，才被羅德帶出去，曆書上二十二歲，他自己過了十九年。他有一點胖，臉紅紅的，懷裡抱著一捆東西，用溼布包了三層，抱得像抱一個嬰兒。他把布打開，裡面是十二根樹枝，每一根都跟筷子差不多長，褐色的，上面有幾顆緊緊的芽。",
+      "en": "\"Who said anything about cutting it down?\" says Opal. Her grandson Noel comes forward. The calendar says he is twenty-two, but he stopped in the fog for three years, so he is really nineteen. He is holding something in wet cloth, like a baby. Inside there are twelve short brown twigs, with a few tight little buds on each one.",
+      "listen": "twelve",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "noel",
+      "text": "這是榆林鎮的蜜梨。很甜，咬下去水會流到手肘。我師傅院子裡剪的。",
+      "en": "These are honey pears, from the town where I live. They're so sweet. When you bite one, the juice runs down to your elbow.",
+      "listen": "sweet",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "hungry",
+      "text": "哪裡？水在哪裡？……這是樹枝啊。",
+      "en": "Where? Where's the juice? These are just sticks.",
+      "listen": "juice",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "雅各從樹幹上轉過頭來，說那種梨他知道，種在這裡不會活。他種過三棵，死了三棵。諾爾點點頭，說所以不種，是把這些枝條接到老樹身上，老樹的根認得這裡的土，讓它的根喝水，讓新的枝結梨。大家安靜了一下。瑞奇說，那不就是把別人的手指頭，縫在它的手上嗎？",
+      "en": "\"I know that pear,\" says Jacob. \"I planted three of those trees here, and all three died.\" \"So we won't plant them,\" says Noel. \"We'll join these twigs to the old tree. Its roots know this ground.\" Everyone is quiet. \"Like sewing someone else's fingers onto its hand?\" asks Ricky.",
+      "listen": "join",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "這句話說壞了，旁邊的人圍得更緊了。小孩子裡面有人哭起來，是六歲的小貴，跟著營地搬來的，他每天都來看樹。歐珀站起來，沒有拿鋸子。她走到一根低低的白樹枝前面，用大拇指的指甲，在樹皮上輕輕刮了一下，只刮了米粒那麼大的一塊。",
+      "en": "That was the wrong thing to say. A little boy called Guy begins to cry. He is six, and he comes to see the tree every day. Opal stands up. She goes to a low white branch and scratches the bark with her thumbnail. The mark is no bigger than a grain of rice.",
+      "listen": "scratches",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "你湊過去看。白的底下，是綠的。溼溼的，很薄，像葉子剛長出來的那種綠。歐珀換了一根比較高的枝條，再刮，也是綠的。她又走到朝山那一邊，刮了三個地方，那裡是褐色的，乾的，一折就「啪」一聲斷掉，斷口裡面全是粉。",
+      "en": "Under the white, it is green. It is wet and thin, like a new leaf. Opal tries another branch, and that is green, too. But on the side facing the mountain, it is brown and dry. When she bends a twig there, it breaks with a snap.",
+      "listen": "green",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "opal",
+      "text": "看到沒有？它活著，它在睡。朝山那邊的，睡死了。死的不鋸掉，會一路爛進來。",
+      "en": "See? It's alive. It's asleep. But on that side, the branches are dead. If we leave them, the rest will go bad, too.",
+      "listen": "asleep",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "沒有人說話，可是手也沒有人放開。歐珀看看他們，又看看小貴，嘆了一口氣。「好啦，」她說，「給你們一天。贊成的、不贊成的，都寫下來，不要用喊的，我耳朵還很好。後天要是沒有風，我就動手。」她把鋸子留在樹底下，自己空著手下坡去了。",
+      "en": "Nobody speaks, but nobody lets go, either. Opal sighs. \"All right,\" she says. \"I'll give you one day. Write down what you think. Don't shout. My ears still work.\" She leaves the saw under the tree and walks down the hill.",
+      "listen": "shout",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "narration",
+      "text": "諾爾把樹枝交給你，請你先收好，他要去找梯子。他又從背包裡抽出一張信紙，是榆林鎮的老園丁寫的，教人怎麼接枝。信紙在路上被一顆梨壓過，中間糊掉了一塊。你坐在樹底下，一手抱著樹枝，一手拿著信，小龍幫你壓住紙角，免得被風吹走。",
+      "en": "Noel asks you to look after the twigs while he finds a ladder. He gives you a letter from an old gardener who knows how to do this. A pear was sitting on it on the way here, so there is a wet patch in the middle. You sit down under the tree and read.",
+      "listen": "patch",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "老園丁教接枝的信",
+      "text": "諾爾：\n\n　你走了以後，屋頂又漏了，漏在我床上，你回來要先修我的。\n　你問接枝怎麼做。我做了四十年，十枝活六枝，就算很好了，不要貪心。\n\n　一、時候。葉子掉光，樹睡著了才可以動。天熱的時候樹醒著，傷口會一直流水。\n　二、刀要利，磨過再用，削一次就好，不要來回鋸。枝條的下面削成斜斜的長片，像鴨子的嘴巴。這件事大人做，小孩看就好。\n　三、老枝先鋸平，在旁邊切一道縫，把鴨嘴插進去。樹皮底下有一層綠的，很薄，水都從那裡過。兩邊的綠至少要有一邊對到，綠的碰到綠的，才長得在一起。對到木頭是沒有用的。\n　四、綁緊，封蠟，外面再包一層布。傷口怕乾，也怕雨。\n　五、芽朝天，不要插顛倒了。你笑，每年都有人插顛倒，有一年是我。你給它放反了，它不會跟你說，它就不長。\n　六、枝條剪下來，在接上去以前，要\n\n（這裡糊掉了，有三行看不清楚，只認得出一個「睡」字，一個「水」字，最後面好像是「就好」。）\n\n　七、老枝不要全部鋸光，至少留一大枝。一個道理是，它要有自己的葉子，才養得活根。另外一個道理很多人不知道：梨花很怪，自己的花粉對自己沒有用。一定要有另外一種梨也在開花，蜜蜂從那邊飛過來，才會結果。整座山只有一棵梨，開得再漂亮，也是白開。\n\n　你說那棵老樹一百歲。我沒有接過這麼老的。老樹的根深，喝得到別人喝不到的水，這是好處。壞處是它傷口好得慢，所以一年只動一部分，剩下的明年再說。\n　活了，不用謝我。沒有活，也不要罵樹。",
+      "glossary": [
+        {
+          "word": "花粉",
+          "meaning": "花裡面黃黃的細粉，要沾到另一朵花的中間，才會結出果子"
+        }
+      ],
+      "hand": "letter",
+      "questions": [
+        {
+          "id": "q7-grafted-pear-p01-1",
+          "level": "retrieve",
+          "prompt": "照信上說的，兩根枝條要長在一起，最要緊的是哪一件事？",
+          "choices": [
+            "兩邊的木頭都要削得一樣長",
+            "兩邊樹皮底下的綠色要對到",
+            "新枝條要比老枝條粗一點",
+            "接好以後要一直澆水"
+          ],
+          "answer": 1,
+          "explanation": "第三條寫「綠的碰到綠的，才長得在一起。對到木頭是沒有用的」。水從那一層過，新枝條才喝得到。"
+        },
+        {
+          "id": "q7-grafted-pear-p01-2",
+          "level": "infer",
+          "prompt": "信裡糊掉的那三行，只看留下來的幾個字，我們可以確定什麼？",
+          "choices": [
+            "枝條要放在暖和的地方，睡飽就好",
+            "枝條要泡在水裡，睡一個晚上就好",
+            "枝條剪下來，馬上就要接，一天也不可以等",
+            "只知道跟「睡」和「水」有關，怎麼做不知道"
+          ],
+          "answer": 3,
+          "explanation": "看得見的只有「睡」、「水」和「就好」。暖和、泡水、馬上接，都是自己補上去的。先記著：這裡不知道。"
+        },
+        {
+          "id": "q7-grafted-pear-p01-3",
+          "level": "infer",
+          "prompt": "「整座山只有一棵梨，開得再漂亮，也是白開。」為什麼？",
+          "choices": [
+            "花粉要從另一種梨來，沒有就不會結果",
+            "只有一棵樹的話，蜜蜂會嫌太遠，不肯飛過來",
+            "一棵樹的花太少，被風一吹就掉光了",
+            "只有一棵樹，花開得太漂亮，會被人摘走"
+          ],
+          "answer": 0,
+          "explanation": "前一句寫了，「自己的花粉對自己沒有用」，一定要有另外一種梨也在開花。蜜蜂肯不肯來，信上沒有說牠不來。"
+        },
+        {
+          "id": "q7-grafted-pear-p01-4",
+          "level": "interpret",
+          "prompt": "老園丁為什麼先說「十枝活六枝，就算很好了」？",
+          "choices": [
+            "他覺得諾爾的手不夠巧，先叫他放棄",
+            "他怕諾爾學會以後，會搶走他的工作",
+            "他要諾爾知道，照著做，也會有幾枝不活",
+            "他年紀大了記錯數目，每年活的其實是十枝"
+          ],
+          "answer": 2,
+          "explanation": "他做了四十年，還是有四枝不活。最後又寫「沒有活，也不要罵樹」。先說了，等一下看見乾掉的，才不會整個放棄。"
+        }
+      ],
+      "next": "a15"
+    },
+    "a15": {
+      "type": "narration",
+      "text": "你把樹枝重新包好。布是溼的，冰冰的，你抱了一下，手指頭就凍得發紅。那些芽看起來好可憐，縮得緊緊的，像小孩縮著脖子。信上說「睡」，那當然要睡在暖和的地方。你抱著它們走進客棧，在大爐子旁邊找了一個位子。",
+      "en": "You wrap the twigs up again. The cloth is so cold that your fingers turn red. The buds look like children with their heads pulled in. The letter says \"sleep,\" so of course they should sleep somewhere warm. You take them to the inn and find a place beside the big fire.",
+      "listen": "warm",
+      "next": "a16"
+    },
+    "a16": {
+      "type": "narration",
+      "text": "爐子邊的架子不大，你把四枝擺上去，剩下八枝放不下。洛倫老闆說，那就先放歐珀家的地窖吧，蘿蔔旁邊還有空位。歐珀叫你放最裡面，離梨筐遠遠的，她沒有說為什麼。你跑了一趟，把八枝塞在兩根蘿蔔中間，心裡有一點過意不去，覺得它們分到比較差的房間。",
+      "en": "The shelf by the fire is small. Only four twigs fit on it. \"Put the others in Opal's cellar,\" says Lorin. \"There's room next to the radishes.\" \"Right at the back,\" says Opal, \"far away from the pears.\" She doesn't say why. You feel a little sorry for those eight. They got the bad room.",
+      "listen": "cellar",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "第二天，長桌上壓了一堆字條。歐珀規定用寫的，所以大家寫得很用力，有一張紙都被筆尖戳破了。諾爾坐在旁邊，把字條一張一張攤平。他說他在榆林鎮修了好幾年屋頂，每一次拆舊屋頂，也都有人來攔，攔的人常常以後第一個來說謝謝。你叫他先不要這樣說，雅各在看。",
+      "en": "The next day, the long table is covered with notes. Someone has pushed so hard that the pen went through the paper. Noel is opening them one by one. \"When I mend roofs,\" he says, \"people always try to stop me, too.\"",
+      "listen": "through",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "長桌上的字條",
+      "text": "【雅各】\n　不可以鋸。它是我們的樹。界石、學堂、梨街，都是先有它才有的。\n　蜜梨我種過。第七十九年種第一棵，夏天葉子黃了，挖起來，根爛掉。第八十一年種第二棵，挑高的地方種，也是根爛掉。第八十三年第三棵，我每天去看它，還是爛掉。這裡的土底下是黏的，水排不走。老梨樹的根泡在水裡一整個夏天也沒事。我不知道它為什麼沒事。我為了這三棵樹，跟隔壁織布的吵了三年，他說我的樹擋到他晒布。樹死了，他還來跟我說對不起，我更生氣。\n\n【沒有寫名字，字很大】\n　接上去以後結的梨，叫什麼？還可以叫晚梨嗎？我們村子叫晚梨村，梨子要是不晚了，那怎麼辦？\n\n【葛萊】\n　我是做桶子的。桶子壞了一片木板，換一片新的，箍緊，還是那個桶子。我爸爸的桶子我換到只剩下箍是他的了，我還是說那是我爸爸的桶子。\n\n【瑪琪】\n　贊成。我不懂樹，我懂廚房。一百多個人，只有十二筐，梨子湯已經煮得像洗梨子的水了。\n\n【蘇晴】\n　查了大事簿。第七十八年：花開得很滿，秋天只有兩筐梨，原因不明。\n\n【歐珀】\n　原因我明。以前每年春天，賣鹽的人從關外面走石板路進來，都會順便帶三枝開花的梨枝，山下的，別種的，插在水桶裡，我媽媽把水桶吊在樹上。一枝換他三斤梨。她說不吊不行，她說是她媽媽說的，為什麼她也不知道。\n　第七十八年春天，橋斷了，賣鹽的沒有來。\n　這十五年，路也斷了。就算它開花，誰來吊水桶？\n\n【很小的字，貼著紙邊】\n　它會痛嗎。　小貴",
+      "hand": "page",
+      "questions": [
+        {
+          "id": "q7-grafted-pear-p02-1",
+          "level": "infer",
+          "prompt": "雅各種的三棵蜜梨都死了。照他自己寫的，最可能的原因是什麼？",
+          "choices": [
+            "他挑的地方都太低，太陽晒不到",
+            "他忘了澆水，夏天的時候葉子都乾了",
+            "這裡的土排水不好，蜜梨的根受不了",
+            "老梨樹把土裡的養分全部吸走了"
+          ],
+          "answer": 2,
+          "explanation": "三棵都是根爛掉。第二棵他還特別挑高的地方種，一樣爛。他寫「土底下是黏的，水排不走」。"
+        },
+        {
+          "id": "q7-grafted-pear-p02-2",
+          "level": "infer",
+          "prompt": "第七十八年的花開得很滿，為什麼秋天只有兩筐梨？把老園丁的信也拿出來看。",
+          "choices": [
+            "那年春天太冷，花還沒有開完就凍掉了",
+            "橋斷了，沒有別種梨的花粉可以用",
+            "歐珀的媽媽忘了澆水，梨子長不大",
+            "賣鹽的人沒有來，梨子沒有人要買"
+          ],
+          "answer": 1,
+          "explanation": "信上說梨花的粉對自己沒有用。每年吊在樹上的那三枝，就是別種梨的花。那年橋斷了，花枝沒有來，開得再滿也結不出來。"
+        },
+        {
+          "id": "q7-grafted-pear-p02-3",
+          "level": "evaluate",
+          "prompt": "葛萊用換木板的桶子來比老梨樹。這個比法，哪一個地方比得不夠像？",
+          "choices": [
+            "桶子跟樹都很大，要很多人才搬得動",
+            "桶子換了木板還能裝水，樹換了枝條還是能結果",
+            "桶子是葛萊爸爸的，樹是全村的人一起的",
+            "木板箍上去就能用，枝條接上去還要自己長好"
+          ],
+          "answer": 3,
+          "explanation": "兩個有像的地方，換了一部分，還是原來那一個。可是木板是死的，枝條是活的，要跟老樹長在一起才算接上，箍緊了也不一定會活。"
+        },
+        {
+          "id": "q7-grafted-pear-p02-4",
+          "level": "interpret",
+          "prompt": "把所有字條看完，哪一件事大家其實還沒有答案？",
+          "choices": [
+            "接上去的枝條結的梨，還叫不叫晚梨",
+            "蜜梨直接種在這裡的土裡，能不能活",
+            "從前為什麼要在樹上吊水桶",
+            "老梨樹朝山那邊的枝條是死是活"
+          ],
+          "answer": 0,
+          "explanation": "蜜梨種不活，雅各試過三次。吊水桶，看了信就懂了。朝山那邊，歐珀當場折給大家看過。只有叫什麼名字，紙上有人問，沒有人答。"
+        }
+      ],
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "你把老園丁的信放在歐珀的字條旁邊，用手指著，一行一行念給大家聽。念到花粉那裡，歐珀把手上的刀放下來。「三枝。」她說，「一定要三枝，兩枝她都會罵人。她罵了一輩子，也沒有人跟她講過為什麼。」她站起來，去倒水，背對著你們站了一會兒。",
+      "en": "You put the letter next to Opal's note and read them both aloud. When you get to the part about the flowers, Opal puts down her knife. \"Three branches,\" she says. \"Always three. My mother never knew why. Nobody ever told her.\" She turns away and gets herself some water.",
+      "listen": "three",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "jacob",
+      "text": "那我要是接了蜜梨上去，老的這邊，也會結得比較多？",
+      "en": "So if we put the honey pear on it, the old branches will give more pears, too?",
+      "listen": "old",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "noel",
+      "text": "對。你幫我，我幫你。所以不可以全部換掉，要兩種都在。",
+      "en": "Yes. Each one helps the other. That's why we can't change them all. We need both.",
+      "listen": "both",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "雅各沒有馬上說好。他把自己的字條拿回去，看了半天，在「不可以鋸」的後面加了幾個字：「不可以全部鋸。」他說他還是不喜歡。他十五年前一個人搬到三燈港，那邊的水也跟這裡不一樣，他喝了好久才習慣，剛去的時候一直拉肚子。說到這裡他就不說了。",
+      "en": "Jacob takes his note back. After \"Don't cut it,\" he adds one word, so now it says, \"Don't cut it all.\" He still doesn't like it. He once had to live in Three Lamps, he tells you, and the water there was different. It made him sick for a long time.",
+      "listen": "all",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "剩下小貴那一張，很小，貼著紙邊。你們互相看來看去，誰也不敢先回答。小龍說牠掉過鱗片，掉的時候不痛，不小心提早拔的才痛。最後歐珀把小貴叫過來，讓他坐在她的膝蓋上，說：「我不知道。我只知道朝山那邊，它已經沒有感覺了。活的那邊，我會削得很快。」",
+      "en": "The last note is Guy's. \"Does it hurt?\" it asks. Nobody wants to answer first. Opal calls him over. \"I don't know,\" she says. \"On the mountain side, it can't feel anything any more. On the live side, I'll be very quick.\"",
+      "listen": "hurt",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "天黑以前，蘇晴老師照村子的老規矩，請大家投豆子。黑豆是不鋸，紅豆是鋸，一個人一顆，丟進蓋著布的碗裡。倒出來數，紅豆比較多，黑豆有二十六顆，還有一顆剝了殼的核桃，沒有人承認。歐珀把二十六顆黑豆收進口袋，說這些人明天來拉繩子，站得最近，眼睛要睜得最大。",
+      "en": "Before dark they vote with beans. A black bean means no, and a red bean means yes. There are more red ones, but twenty-six are black. Opal puts those in her pocket. \"Tomorrow, these people will hold the rope,\" she says. \"They'll watch me more carefully than anyone.\"",
+      "listen": "beans",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "核桃是我的。我兩邊都想投，又很餓。",
+      "en": "The nut was mine. I wanted to vote for both sides, and I was hungry.",
+      "listen": "nut",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "歐珀去跟樹說話",
+      "text": "你是歐珀。你六十二歲，也有人說你七十八了，你懶得跟他們吵。\n\n半夜，你睡不著。諾爾在隔壁打呼，他小時候不會打呼的，他小時候咳嗽。你躺著聽，聽了一會兒，覺得打呼比咳嗽好聽多了。你披上外套，拿了一個小燈，走出門。\n\n坡上的草都結了霜，踩下去沙沙響。你扶著欄杆走，走得很慢，摔一跤，明天就鋸不成了。\n\n老梨樹站在那裡，白得像一棵用紙剪的樹。\n\n你在樹根上坐下來。這個地方你從五歲坐到現在，樹根都坐出一個凹洞了，剛好是你的屁股。你媽媽罵你，說樹根會被你坐壞。你說，它又沒有說不要。\n\n「我跟你講，」你說，「你明天要剃頭。」\n\n樹沒有回答。\n\n你跟它講諾爾。你說，那個小的，七歲那年走出去，回來就這麼大一個。他自己一個人在外面長大的。他師傅教他修屋頂，另外一個師傅教他種樹，還有一個大嬸教他煮飯，煮得很難吃。你數了數，他身上會的東西，沒有一樣是你教的。\n\n「他吃梨，還是先咬上面。」你說，「這個是我教的。」\n\n風從山那邊吹過來，枝條碰來碰去，叩，叩。\n\n你又講那個蜜梨。諾爾給你帶了一顆，你吃了。很甜，太甜了，一咬就有水，連牙齒都不用。你吃完，嘴巴裡什麼也沒有留下來。晚梨不一樣，晚梨咬下去硬邦邦，舌頭會澀，要放，放到天黑，它自己慢慢肯了，才跟你好。你不喜歡那個蜜梨。\n\n可是諾爾那天坐在你旁邊看著你吃，他問，阿嬤，好不好吃？眼睛睜得好大，跟七歲一模一樣。\n\n你說好吃。\n\n你是賣梨的，賣了四十年，沒有騙過客人，這一次你騙了。後來你又把那顆梨的核拿出來看，裡面有五個小房間，每個房間睡兩顆籽，黑黑亮亮的。跟晚梨一樣。切開來，裡面都長得一樣。\n\n「我替你留一枝老的。」你跟樹說，「最好的那一枝。」\n\n你把手放在樹幹上。它好冷。你把外套脫下來，圍在樹幹上，繞一圈，圍不起來，它比你胖多了。你還是讓外套掛在那裡。\n\n走回去的路上，你冷得一直發抖，心裡想，我真是老糊塗了，它又不穿衣服。\n\n隔天早上，諾爾看見那件外套，沒有問。他拿來一條更長的圍巾，把剩下沒有圍到的地方，圍起來了。",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "十一月二十二日，沒有風，太陽很亮。諾爾用繩子在樹旁邊圍了一個大圈，比樹還高的距離，小孩和看熱鬧的人都要站在繩子外面，鋸的時候誰也不可以跑進來撿東西。梯子的腳插進土裡，葛萊兩隻手扶著，一直扶到諾爾下來。",
+      "en": "November twenty-second is bright and still. Noel puts a rope around the tree in a very wide circle. \"Everybody stays outside the rope,\" he says. \"Nobody runs in to pick anything up.\" Gray holds the ladder with both hands.",
+      "listen": "outside",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "鋸朝山那邊的時候，聲音是「沙沙沙」，粉掉得像下雪。鋸到活的那一枝，聲音變了，變得比較低，「呼，呼」，木屑是溼的，有一點甜味。雅各把臉轉過去。大樹枝落在稻草堆上，震了一下。小貴牽著你的手，牽得很緊，他小聲數，一枝，兩枝，三枝。",
+      "en": "When Noel cuts the dead side, the saw sounds dry, and powder falls like snow. When he reaches the living branch, the sound becomes deeper. The air smells a little sweet. Jacob looks the other way. Guy holds your hand very tightly and counts.",
+      "listen": "powder",
+      "next": "c02x"
+    },
+    "c02x": {
+      "type": "narration",
+      "text": "死掉的大樹枝拖到繩子外面，大家才發現裡面是空的，黑黑的一條洞，洞裡有松鼠從前藏的核果殼，還有一枝小孩的炭筆。雅各認得，那是他八歲的時候藏的，本來要拿來寫情書，後來忘了藏在哪裡。葛萊問要寫給誰，雅各說，都空掉了，不要問了。",
+      "en": "When they pull the dead branch away, they see that it is empty inside. There are old nutshells in the hole, and a child's pencil. \"That's mine!\" says Jacob. \"I hid it when I was eight. I was going to write a love letter.\" \"Who to?\" asks Gray. Jacob does not say.",
+      "listen": "pencil",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "gray",
+      "text": "好了，下來。慢慢來。……你阿嬤在下面看你，比我還緊張。",
+      "en": "That's enough. Come down, slowly. Your grandma is more nervous than I am.",
+      "listen": "slowly",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "接枝在矮的地方做，站在地上就搆得到。歐珀和諾爾拿刀，刀磨過了，亮得照得見眉毛。你負責跑腿：從客棧的爐子邊，把那四枝抱來。它們在暖和的地方睡了兩天，芽胖了一圈，最尖的那一點甚至有一絲綠。大家看了都很高興，說這是好兆頭，它們等不及了。",
+      "en": "They do the joining on the low branches, standing on the ground. Only Opal and Noel hold knives. You run to the inn and bring the four twigs. After two days by the fire, their buds are fatter, and there is even a bit of green. \"That's a good sign!\" everyone says.",
+      "listen": "knives",
+      "next": "x1"
+    },
+    "x1": {
+      "type": "order",
+      "prompt": "諾爾的手上都是蠟，請你把信上的做法念給他聽。照順序排好",
+      "items": [
+        "把新枝條的下面削成鴨嘴的樣子",
+        "老枝鋸平，在旁邊切一道縫",
+        "芽朝天，插進縫裡，讓綠的對到綠的",
+        "用麻繩綁緊，不要晃",
+        "塗上蠟，把傷口封起來",
+        "外面包一層布，寫上日子和名字"
+      ],
+      "hint": "照信上二、三、四的次序，一條一條念下去",
+      "explanation": "信上第二條先削新枝，第三條才鋸老枝、切縫。有了縫才插得進去；先對好綠的，才可以綁；綁緊了不會動，蠟才封得住；布在最外面，擋雨。",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "四枝接好了，一共花了一個下午。歐珀削，諾爾插，葛萊綁，雅各顧蠟。蠟在小鍋子裡，火很小，他拿刷子沾一點，先在自己的手背上方吹涼，再輕輕刷上去。他說他不喜歡，可是他刷得比誰都仔細。你在每個布包上寫日子，寫誰削的，寫誰綁的，字被風吹得歪歪的。",
+      "en": "It takes a whole afternoon to join four twigs. Opal cuts, Noel puts them in, Gray ties them, and Jacob takes care of the wax. He says he still doesn't like it, but nobody is more careful. On each cloth you write the date and the names.",
+      "listen": "ties",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "smile",
+      "text": "四個包包。好像它也要出門去玩，揹了四個便當。",
+      "en": "Four little bags. The tree is going on a trip, and it has packed four lunches.",
+      "listen": "trip",
+      "next": "c06x"
+    },
+    "c06x": {
+      "type": "narration",
+      "text": "收工的時候，雅各把刷蠟的刷子洗乾淨，沒有還給人家，插在自己的腰帶上。葛萊看見了，用手肘頂了他一下，他說是怕弄丟。歐珀在地上掃木屑，掃成一小堆，用布包起來，說冬天放在衣櫃裡，衣服會香。那天晚上，全村的人身上都有一點梨樹的味道。",
+      "en": "Jacob washes the wax brush and puts it in his belt. He says he doesn't want to lose it. Opal sweeps up the wood dust and ties it in a cloth. \"Put this in with your clothes,\" she says, \"and they'll smell good all winter.\" That night, everyone smells a little of pear wood.",
+      "listen": "belt",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "三天以後，第一個布包頂上冒出一片小葉子，捲捲的，比指甲還小。全村都跑來看，瑪琪說要煮紅豆湯，雅各站在那裡，把那片葉子看了一刻鐘，回家的時候一路吹口哨。十一月冒葉子，連老人都沒有看過。歐珀沒有說話，她皺著眉頭，摸了摸樹幹。",
+      "en": "Three days later, a tiny leaf comes out of the first cloth. Everybody runs to see it. Jacob looks at it for a long time, and he whistles all the way home. A new leaf in November! Even the old people have never seen that. But Opal says nothing. She is frowning.",
+      "listen": "whistles",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "十二月五日，客棧的大廳裡沒有人說話。四個布包拆開來，放在爐子前面的桌上。那片小葉子早就黑了，一碰就碎。四根枝條都乾掉了，皮皺得像老人的手指。斷口乾乾淨淨的，新枝和老枝一點也沒有黏在一起，輕輕一拉就出來了。",
+      "en": "On December fifth, nobody is talking in the big room of the inn. The four cloths lie open on the table. The little leaf is black. All four twigs have dried up. When you pull, they come out at once. Nothing has grown together.",
+      "listen": "dried",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "jacob",
+      "expr": "sad",
+      "text": "是蠟。蠟是我煮的，我煮太燙了，把它燙死了。我說不喜歡，它聽到了。",
+      "en": "It was the wax. I made it, and I made it too hot. I said I didn't like it, and it heard me.",
+      "listen": "hot",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "「是我綁的。」葛萊說，「我綁桶子的手，力氣太大。」諾爾低著頭，說是他，他那天手在抖，沒有對準。歐珀說都不要吵，日子是她挑的，要怪就怪她。你從來沒有看過有人這樣吵架，每個人都搶著要當做錯的那一個，搶得臉紅脖子粗。",
+      "en": "\"I tied them,\" says Gray. \"My hands are too strong.\" \"No, it was me,\" says Noel. \"My hands were shaking.\" \"I chose the day,\" says Opal, \"so blame me.\" You have never heard an argument like this. Everyone wants to be the one who was wrong.",
+      "listen": "blame",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "你想起來，你有寫本子。從樹枝來的那天開始，你每天都記一點，本來只是怕自己忘記，現在你把它放在桌子中間，翻到十一月二十日。諾爾還從地窖拿來另外那八枝，蘿蔔旁邊的，一枝一枝排開，跟乾掉的四枝擺在一起。",
+      "en": "Then you remember your notebook. You have written a little every day since the twigs came. You open it on the table. Noel brings the other eight twigs up from the cellar and lays them beside the four dry ones.",
+      "listen": "beside",
+      "next": "p03"
+    },
+    "p03": {
+      "type": "passage",
+      "title": "四個布包的本子",
+      "text": "十一月二十日　諾爾帶來十二枝，芽都縮得緊緊的，褐色。布是溼的。我把四枝放在客棧的爐子邊，八枝放歐珀的地窖，因為爐子邊放不下。\n十一月二十一日　爐子邊的芽胖了一點。大家都說很好。\n十一月二十二日　沒有風。接四枝。歐珀削，一刀一枝，沒有來回鋸。諾爾插，插之前給我看過，四枝都有一邊是綠的對到綠的。葛萊綁，我拉了一下，不會動。雅各的蠟先吹涼，手背靠近也不燙，才刷。芽尖有一點綠。\n十一月二十五日　第一枝冒葉子！雅各吹口哨。歐珀皺眉頭，她說，它在喝誰的水？我聽不懂。\n十一月二十六日　第二枝、第四枝也冒葉子。瑪琪煮了紅豆湯。大家都說春天跑錯時間了。第三枝沒有冒，我有一點替它著急。\n十一月二十七日　晚上有霜。我怕布包凍壞，半夜去看了兩次。布包有蓋好，早上摸，裡面是乾的，沒有溼掉。小貴也在那裡，他說他沒有摸，他只有跟它們說早安。\n十二月二日　葉子軟軟的，垂下來。\n十二月四日　葉子黑了。\n十二月五日　拆開。麻繩沒有鬆，也沒有勒進皮裡。蠟沒有裂開，也沒有燙黑的痕跡。老枝那邊的綠，還是綠的，溼的。新枝這邊乾掉了，從芽開始乾，一直乾到下面。\n\n（最後一行是剛剛寫的）\n　地窖那八枝：芽縮得緊緊的，褐色。刮一點點，底下是綠的。跟剛來的時候一樣。",
+      "hand": "page",
+      "questions": [
+        {
+          "id": "q7-grafted-pear-p03-1",
+          "level": "retrieve",
+          "prompt": "十二月五日拆開來看，哪一個地方最先乾掉？",
+          "choices": [
+            "老枝鋸平的那個斷口",
+            "麻繩綁住的那一圈",
+            "蠟封起來的傷口",
+            "新枝條上面的芽"
+          ],
+          "answer": 3,
+          "explanation": "本子寫「從芽開始乾，一直乾到下面」。老枝那邊還是綠的，溼的，表示老樹沒有事。"
+        },
+        {
+          "id": "q7-grafted-pear-p03-2",
+          "level": "infer",
+          "prompt": "歐珀十一月二十五日問「它在喝誰的水」，她在擔心什麼？",
+          "choices": [
+            "樹旁邊的土太乾了，要趕快去井邊提水來澆",
+            "還沒有長在一起，葉子就先把枝條的水用光",
+            "有人忘了蓋布，雨水從蠟的縫流了進去",
+            "葉子喝了太多老樹的水，老樹會變得很弱"
+          ],
+          "answer": 1,
+          "explanation": "接上去才三天，兩邊還沒有長好，新枝喝不到老樹的水。葉子一打開就要用水，用的只能是枝條自己帶來的那一點點。"
+        },
+        {
+          "id": "q7-grafted-pear-p03-3",
+          "level": "evaluate",
+          "prompt": "要找出錯在哪裡，拿哪兩樣東西來比，最有用？",
+          "choices": [
+            "爐子邊的四枝，和地窖裡的八枝",
+            "歐珀削的枝條，和諾爾插的枝條",
+            "第一枝冒的葉子，和第二枝冒的葉子",
+            "雅各的蠟，和葛萊的麻繩"
+          ],
+          "answer": 0,
+          "explanation": "十二枝是同一天、同一棵樹來的，不一樣的只有放在哪裡。四枝醒了，八枝還在睡。別的那幾樣，四枝做的都一樣，比不出差別。"
+        },
+        {
+          "id": "q7-grafted-pear-p03-4",
+          "level": "infer",
+          "prompt": "把這本子和老園丁的信放在一起，信上糊掉的第六條，最可能在說什麼？",
+          "choices": [
+            "接好以後，要每天澆多少水才夠",
+            "枝條要用什麼顏色的布來包比較好",
+            "哪一種梨樹的枝條，比較適合剪下來接",
+            "接上去以前，怎麼讓枝條繼續睡，不要醒"
+          ],
+          "answer": 3,
+          "explanation": "第六條開頭是「枝條剪下來，在接上去以前，要」，又認得出「睡」和「水」。本子上，睡著的八枝還是好的，醒來的四枝乾了，剛好說的是同一件事。"
+        }
+      ],
+      "next": "x2"
+    },
+    "x2": {
+      "type": "testify",
+      "speaker": "jacob",
+      "prompt": "雅各一個一個替大家認錯。哪幾句站不住？拿本子上的話給他看。",
+      "claims": [
+        {
+          "text": "是我的蠟太燙，把枝條燙死了。",
+          "evidence": "wax",
+          "reply": "沒有黑？一點都沒有？……我那天是有吹涼。我以為我吹得不夠久。"
+        },
+        {
+          "text": "是葛萊綁得太緊，把它勒死了。",
+          "evidence": "rope",
+          "reply": "繩子剛剛好。葛萊，你不要再看你的手了。"
+        },
+        {
+          "text": "是諾爾手抖，沒有對準。",
+          "evidence": "green",
+          "reply": "四枝都有對到，還給你看過。那諾爾也沒有錯。"
+        },
+        {
+          "text": "葉子冒得很早，它們太急著要長了。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "wax",
+          "title": "拆開那天，蠟",
+          "quote": "蠟沒有裂開，也沒有燙黑的痕跡。"
+        },
+        {
+          "id": "rope",
+          "title": "拆開那天，繩子",
+          "quote": "麻繩沒有鬆，也沒有勒進皮裡。"
+        },
+        {
+          "id": "frost",
+          "title": "有霜那天",
+          "quote": "布包有蓋好，早上摸，裡面是乾的"
+        },
+        {
+          "id": "green",
+          "title": "接枝那天",
+          "quote": "四枝都有一邊是綠的對到綠的"
+        }
+      ],
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "大家都沒有錯，那就只剩下一行了。你看著自己寫的字：「我把四枝放在客棧的爐子邊。」你的耳朵開始發燙，一直燙到脖子。信上根本沒有寫暖和。「暖和」是你自己加上去的，加得那麼順，你連自己加過都不記得。",
+      "en": "So nobody was wrong. That leaves only one line. \"I put four of them by the fire.\" You wrote it yourself. Your ears feel hot. The letter never said \"warm.\" You added that word, and you did it so easily that you didn't even notice.",
+      "listen": "fire",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "「是我。」你說，「我把它們叫醒了。」你說得很小聲，可是大廳很安靜，每個人都聽見了。你等著。爐子裡的柴塌了一塊，火星往上飛。諾爾伸手拿起一枝乾掉的，看了看，放在你手上，說他第一年接了二十枝，一枝也沒有活，因為他二十枝全部插顛倒了。",
+      "en": "\"It was me,\" you say. \"I woke them up.\" The room is very quiet, so everybody hears. Then Noel puts one of the dry twigs in your hand. \"In my first year, I joined twenty twigs,\" he says. \"They all died. I'd put every one of them in upside down.\"",
+      "listen": "woke",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "opal",
+      "text": "你怕它冷嘛。……我也怕它冷，我還給樹穿外套。",
+      "en": "You were afraid they'd be cold. So was I. I put my coat on that tree.",
+      "listen": "cold",
+      "next": "d07x"
+    },
+    "d07x": {
+      "type": "narration",
+      "text": "原來那天早上掛在樹上的外套，不是誰忘記帶走的。諾爾低頭喝湯，喝得很大聲。小貴說，他也有給樹穿，他給它穿過一隻襪子。這下子大家才想起來，樹幹後面那隻紅襪子，掛了快半個月，每個人都以為是別人的，誰也沒有去拿。",
+      "en": "So nobody had forgotten that coat after all. Then Guy says that he gave the tree something, too. It was a sock. Everyone remembers it now. A small red sock has been hanging behind the trunk for two weeks, and nobody knew whose it was.",
+      "listen": "sock",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "雅各笑出來了，笑到一半趕快摀住嘴巴。葛萊也笑了。歐珀沒有再說什麼，把乾掉的四枝丟進爐子裡，說這樣它們總算真的暖和了。你寫了一封信去榆林鎮，把糊掉的地方畫下來，把八枝和四枝的事都寫了，請騎馬送信的露西帶去。信上最後一行，你問老園丁：要怎麼睡？",
+      "en": "Jacob laughs. Then Gray laughs, too. Opal drops the four dry twigs into the fire. \"Now they're warm at last,\" she says. You write to the old gardener and tell him everything. Your last line is a question: \"How should they sleep?\"",
+      "listen": "How",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "六天以後，露西回來了，臉色很不好看。她從懷裡拿出回信，紙的一邊溼溼的，缺了好幾個口。「麵粉吃的。」她說。你愣了一下，才想起麵粉是她的馬。馬站在門口，嘴角還有一小片紙，看起來一點也不覺得自己做錯了。",
+      "en": "Six days later, Lucy comes back with the answer. She looks unhappy. The letter is wet, and it is in pieces. \"Flour ate it,\" she says. Then you remember that Flour is her horse. There is still a bit of paper in the corner of its mouth.",
+      "listen": "pieces",
+      "next": "x3"
+    },
+    "x3": {
+      "type": "mend",
+      "prompt": "馬把信咬成好幾塊。照意思接回去，看看老園丁說要怎麼睡",
+      "title": "老園丁的回信",
+      "cols": 1,
+      "pieces": [
+        "枝條剪下來，還活著，只是在睡。要讓它",
+        "一直睡到接上去的那一天，所以放在又冷又",
+        "溼的地方，地窖就很好，蘿蔔不會介意。放在",
+        "暖的地方，它以為春天到了，芽就會打開，可是它",
+        "還沒有接上老樹，喝不到水，沒有幾天就會乾"
+      ],
+      "explanation": "睡到接上去的那天，要「又冷又溼」。一暖，芽就醒；醒了，還沒有人給它水喝，就乾掉了。地窖那八枝，正好放對了地方。",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "信的最背面還有一行，馬沒有吃到：「諾爾的朋友，你把醒來的和睡著的都寫下來給我看，我教了四十年的人，沒有一個寫得這麼清楚。八枝夠了。」你把這一行看了兩遍，摺好，放進口袋，後來一整天都覺得那個口袋熱熱的。",
+      "en": "There is one more line on the back. The horse didn't eat it. \"You wrote down the ones that woke and the ones that slept. In forty years, nobody has told me so clearly what went wrong. Eight is enough.\" You put it in your pocket.",
+      "listen": "clearly",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "地窖裡那八枝，從那天起有人站崗了。小貴每天早上去看一次，看完上來報告：「還在睡。」雅各去得更勤，他嫌蘿蔔太吵，把蘿蔔搬到另外一邊。洛倫有一次提著燈下去找洋蔥，燈才靠近一點，就被雅各趕了出來，他說你要熱醒誰啊。",
+      "en": "From that day on, the eight twigs in the cellar have guards. Guy goes down every morning. \"Still asleep,\" he reports. Jacob goes even more often. When Lorin comes down with a lamp to look for onions, Jacob chases him out. \"Who are you trying to wake up?\" he says.",
+      "listen": "asleep",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "十二月十二日，陰天，沒有風，也沒有下霜。繩子又圍起來了。八枝從地窖裡抱出來，一路用溼布蓋著，芽縮得緊緊的，像八個賴床的小孩。大家講話都不敢太大聲。瑞奇打了一個噴嚏，全部的人一起轉過頭去瞪他。",
+      "en": "On December twelfth, it is grey and still. The eight twigs come up from the cellar in their wet cloth. Their buds are tightly closed, like children who won't get up. Everybody speaks in a low voice. When Ricky sneezes, they all turn around and stare at him.",
+      "listen": "voice",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "narration",
+      "text": "要接八枝，老枝還得再鋸一枝。歐珀繞著樹走了三圈，指著兩根最粗的，一根朝馬路，枝條一直伸到石板路上頭；一根朝村子，從她家窗戶看得見。兩根都很好，上個月刮開來，都是綠的。她說只能留一根老的，另外一根，要讓給新來的。",
+      "en": "To hold eight twigs, one more old branch must be cut. There are two thick ones left. One reaches out over the road, and the other points to the village. Both are green inside. \"We can keep only one,\" says Opal. \"The other has to make room.\"",
+      "listen": "road",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "line",
+      "speaker": "jacob",
+      "text": "留朝馬路的。從前走路來的人，第一口吃到的就是那一枝。他們隔了多少年，都還認得那個味道。",
+      "en": "Keep the one by the road. When people walked here, that branch gave them their first bite. They'd know that taste anywhere.",
+      "listen": "bite",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "line",
+      "speaker": "gray",
+      "text": "留朝村子的。門裡出來的人，睡一覺，什麼都換了。至少窗戶打開，有一枝是舊的。",
+      "en": "Keep the one by the village. We slept for one night, and everything changed. At least there'd be one old thing outside the window.",
+      "listen": "changed",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "narration",
+      "text": "諾爾說他是修屋頂的，兩邊都不敢說。歐珀也不說，她拿著粉筆，看看這邊，看看那邊。小貴拉拉你的袖子。後來大家發現，每個人都已經說過一次了，只剩下你。歐珀把粉筆塞到你手裡，說你上次叫醒了四個，這次換你叫一個人留下來。",
+      "en": "Noel won't choose. Opal won't, either. Guy pulls your sleeve. Everybody has spoken except you. Opal puts the chalk in your hand. \"Last time you woke up four of them,\" she says. \"This time, you tell one of them to stay.\"",
+      "listen": "chalk",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "choice",
+      "prompt": "粉筆圈起來的那一枝，會留下來。你圈哪一枝？",
+      "options": [
+        {
+          "text": "朝馬路的。讓走路來的人，第一口就認得這裡",
+          "next": "e07r",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "pear-keep-road"
+            }
+          ]
+        },
+        {
+          "text": "朝村子的。讓住在這裡的人，打開窗戶就看得見",
+          "next": "e07v",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "pear-keep-village"
+            }
+          ]
+        }
+      ]
+    },
+    "e07r": {
+      "type": "narration",
+      "text": "你在朝馬路的那一枝畫了一個圈。葛萊點點頭，沒有再說什麼。他鋸朝村子的那一枝以前，先叫諾爾等一下，自己跑回家，拿來一個小木框，把切下來的一小段樹枝釘成一塊牌子，後來掛在歐珀家的窗戶旁邊。他說看不見樹的時候，還可以摸摸看。",
+      "en": "You draw a circle on the branch by the road. Gray nods. Before the other branch is cut, he runs home for his tools. He makes a small wooden sign out of a piece of it and hangs it beside Opal's window. \"When you can't see the tree,\" he says, \"you can touch this.\"",
+      "listen": "sign",
+      "next": "e08"
+    },
+    "e07v": {
+      "type": "narration",
+      "text": "你在朝村子的那一枝畫了一個圈。雅各把帽子拿下來，拍一拍，又戴回去。鋸朝馬路的那一枝的時候，他一直站在石板路上，仰著頭看。鋸完了，他把落下來的小樹枝撿成一捆，抱到村口的石頭旁邊放好，說給走路的人當柴燒，烤火的時候，聞起來也是梨子的味道。",
+      "en": "You draw a circle on the branch by the village. Jacob takes off his hat and puts it back on. When the other branch is down, he picks up all the small sticks and puts them by the stone at the village gate. \"For travelers' fires,\" he says. \"The smoke will smell of pears.\"",
+      "listen": "sticks",
+      "next": "e08"
+    },
+    "e08": {
+      "type": "narration",
+      "text": "這一次做得很慢。歐珀削，諾爾插，葛萊綁，雅各刷蠟。你的工作最冷：抱著溼布坐在樹蔭底下，一次只拿一枝出來，剩下的馬上蓋回去，手凍得像冰塊也不可以靠近火盆。接到第八枝，天都快黑了。沒有一個芽醒過來。",
+      "en": "This time they work slowly. Yours is the coldest job. You sit in the shade with the wet cloth in your arms, and you take out one twig at a time. You mustn't go near the fire. By the eighth, it is almost dark. Not one bud has woken up.",
+      "listen": "coldest",
+      "next": "e08x"
+    },
+    "e08x": {
+      "type": "narration",
+      "text": "最後一個布包，歐珀叫你自己綁。葛萊站在旁邊看，看你繞三圈，拉緊，塞進去，再繞一圈。他用手指彈了彈麻繩，說可以，桶子鋪缺人的話，他第一個就想到你。你在布條上寫日子，寫到名字的地方，把削的、插的、綁的、刷蠟的全部寫上去，再加一行小的：一直在睡的，八個。",
+      "en": "Opal lets you tie the last cloth yourself. Gray watches your hands. \"That's tight enough,\" he says. \"If I ever need help with my barrels, I'll ask you first.\" You write down everyone's names, and then one more line: \"Fast asleep: eight.\"",
+      "listen": "tight",
+      "next": "e09"
+    },
+    "e09": {
+      "type": "narration",
+      "text": "八個布包綁在老樹上，風吹過來，布角一起動。小貴在旁邊蹲了很久，他面前的地上插著一根小樹枝。那底下埋著一顆梨核，是他吃剩的晚梨。他問歐珀，他這顆會不會長出一棵一樣的老梨樹？歐珀本來要說會，想了想，在他旁邊蹲下來。",
+      "en": "Eight little bags hang in the old tree. Guy is sitting beside a small stick in the ground. He has buried a pear core there. \"Will it grow into another old tree, just like this one?\" he asks. Opal almost says yes. Then she sits down next to him.",
+      "listen": "buried",
+      "next": "e10"
+    },
+    "e10": {
+      "type": "line",
+      "speaker": "opal",
+      "text": "不會一樣。枝條接上去，結的梨跟它媽媽一樣。籽不是，籽是兩棵樹生的，長出來像誰，要等它自己長大才知道。",
+      "en": "Not just like it. A twig gives the same pears as the tree it came from. But a seed has two parents. You have to wait and see who it's like.",
+      "listen": "two",
+      "next": "e11"
+    },
+    "e11": {
+      "type": "line",
+      "speaker": "kid",
+      "text": "那它會不會怕這裡的土？",
+      "en": "Will it be afraid of the ground here?",
+      "listen": "ground",
+      "next": "e12"
+    },
+    "e12": {
+      "type": "line",
+      "speaker": "opal",
+      "text": "它媽媽就站在這裡，站了一百年。我猜不會。……這個是猜的，你先不要寫下來。",
+      "en": "Its mother has stood here for a hundred years, so I don't think so. That's only a guess. Don't write it down yet.",
+      "listen": "guess",
+      "next": "e13"
+    },
+    "e13": {
+      "type": "narration",
+      "text": "歐珀去找葛萊，問他有沒有不要的水桶。葛萊翻了半天，翻出一個底下有洞的，三圈箍只剩一圈。他說這個裝水會漏。「會漏才好。」歐珀說，「種東西就要會漏。」她把桶子洗乾淨，放在梨攤旁邊，要等那顆籽哪一天肯起來，長得夠大，才搬進去住。",
+      "en": "Opal asks Gray for an old bucket. The only one he can find has a hole in the bottom, and just one iron ring left. \"It'll leak,\" he says. \"Good,\" says Opal. \"Plants like that.\" She washes it and puts it beside her pear stand, for the day when the seed is big enough.",
+      "listen": "leak",
+      "next": "e14"
+    },
+    "e14": {
+      "type": "line",
+      "speaker": "jacob",
+      "text": "那接上去的那些，結了梨，到底要叫什麼？你們都沒有人回答那張字條。",
+      "en": "And what do we call the new pears? Nobody has answered that note yet.",
+      "listen": "call",
+      "next": "e15"
+    },
+    "e15": {
+      "type": "narration",
+      "text": "大家想了一陣子。瑞奇說叫晚蜜，雅各說太甜了。諾爾說叫早梨，歐珀說它還沒有出生，不要替它決定早晚。後來你把那張沒有名字的字條拿出來，釘在樹旁邊的木樁上，底下留一塊空白，寫著：明年秋天，吃過的人來填。",
+      "en": "They think for a while, but nobody likes anybody else's name. In the end, you nail the note to a post beside the tree and leave an empty space under the question. You write: \"Next autumn. For anyone who has tasted one.\"",
+      "listen": "empty",
+      "next": "e16"
+    },
+    "e16": {
+      "type": "narration",
+      "text": "那個冬天很長。布包淋過雨，也積過雪，歐珀不准任何人去拆，連摸也不行。後來天氣暖了，一個早上，諾爾在坡上大喊，全村的人又跑了一次，雅各又掉了一隻鞋子。八個布包，有五個的頂上，冒出了綠綠的尖。另外三個沒有動靜，歐珀把手放在上面，也沒有罵它們。",
+      "en": "The winter is long. Rain falls on the little bags, and then snow. Nobody is allowed to touch them. Then, one warm morning, Noel shouts from the hill. Of the eight, five have green points at the top. The other three never wake. Opal puts her hand on them, and she does not scold.",
+      "listen": "five",
+      "next": "e17"
+    },
+    "e17": {
+      "type": "branch",
+      "if": {
+        "flag": "pear-keep-road"
+      },
+      "then": "end-r",
+      "else": "end-v"
+    },
+    "end-r": {
+      "type": "ending",
+      "endingId": "old-branch-road",
+      "title": "第一口留給走路的人",
+      "entry": "信糊掉三行，我自己補了一個「暖」字，害死了四枝。後來把醒的和睡的放在一起比，才知道它們要睡在又冷又溼的地方。老樹朝馬路那一枝，我圈起來留著了。朝村子那邊接了八枝，歐珀每天早上打開窗戶，先摸一下葛萊做的木牌，再跟新來的說早安。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 45
+        }
+      ]
+    },
+    "end-v": {
+      "type": "ending",
+      "endingId": "old-branch-village",
+      "title": "窗戶外面那一枝",
+      "entry": "老梨樹朝村子那一枝，我圈起來留著了。朝馬路那邊接了八枝。原來的信糊掉三行，我自己補了一個「暖」字，先害死了四枝，後來把醒的和睡的放在一起比，才知道它們要睡在又冷又溼的地方。雅各說沒關係，以後走路來的人會先吃到新的，再走幾步，就吃到舊的。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 45
+        }
+      ]
+    }
+  }
+}

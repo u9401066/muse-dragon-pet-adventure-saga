@@ -1,0 +1,878 @@
+{
+  "questId": "q7-robbie-age",
+  "title": "羅比今年幾歲大家吵翻天",
+  "curriculum": [
+    "社 歷A-IV-1",
+    "數 A-7-3",
+    "數 N-7-5"
+  ],
+  "grade": 7,
+  "thread": "daily",
+  "status": "published",
+  "zone": "late-pear",
+  "giver": "蘇晴老師",
+  "note": "阿嬤說他二十四歲，要替他找工作。他自己說九歲，要去滾桶箍。學堂的牆上又寫著六十四。",
+  "needs": [
+    "done:m7-little-boats"
+  ],
+  "cast": {
+    "flo": "芙洛阿嬤",
+    "robby": "羅比",
+    "sunny": "蘇晴老師",
+    "dutch": "達奇",
+    "ollie": "奧利",
+    "dragon": "小龍",
+    "loose-page-blank": "飛走的大事簿"
+  },
+  "beats": [
+    {
+      "object": "flo-pear",
+      "at": "a01",
+      "until": "b01",
+      "objective": "十一月五日下午，芙洛阿嬤在學堂旁邊跟人吵架，手上拿著一雙大人的靴子。去看看"
+    },
+    {
+      "object": "flower-wall",
+      "at": "b01",
+      "until": "c01",
+      "objective": "蘇晴老師說，學堂的牆上有寫年分。去看牆上的字"
+    },
+    {
+      "object": "orchard-tree",
+      "at": "c01",
+      "until": "d01",
+      "objective": "學堂的大事簿掉了一頁，飛到老梨樹那邊去了。跟蘇晴老師去找"
+    },
+    {
+      "object": "street-table",
+      "at": "d01",
+      "until": "e01",
+      "objective": "十一月六日下午，把三種年分排在石板路上，一格一格對"
+    },
+    {
+      "object": "flower-wall",
+      "at": "e01",
+      "objective": "十一月九日，守夜的班表要貼出來了。去學堂，把羅比的歲數說清楚"
+    }
+  ],
+  "adds": [
+    {
+      "id": "flo-pear",
+      "kind": "npc",
+      "sprite": "elder",
+      "name": "芙洛阿嬤",
+      "at": [
+        22,
+        21
+      ],
+      "talk": [
+        "「他二十四歲了。」芙洛阿嬤說，「二十四歲還把糖果紙塞在鞋子裡，這樣怎麼找工作？」"
+      ],
+      "later": [
+        "「我八十一歲，只有一種算法。」芙洛阿嬤說，「可是我膝蓋好像比我大很多。」"
+      ]
+    },
+    {
+      "id": "flower-wall",
+      "kind": "clue",
+      "sprite": "tally",
+      "name": "數花的牆",
+      "at": [
+        17,
+        21
+      ],
+      "talk": [
+        "牆上用炭寫著一行一行的字，最後一行是「梨花開了第六十四回」。底下還留了很大一塊空白。"
+      ]
+    },
+    {
+      "id": "robby-pear",
+      "kind": "npc",
+      "sprite": "boy",
+      "name": "羅比",
+      "at": [
+        22,
+        19
+      ],
+      "when": "after",
+      "talk": [
+        "「我現在有兩個歲數。」羅比說，「阿嬤罵我的時候用大的，叫我去睡覺的時候用小的。這樣不公平。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "flower-wall",
+      "talk": [
+        "空白的地方多了一行，是羅比寫的：「第六十五回，還沒有。要等春天。大家都不可以先寫。」"
+      ]
+    },
+    {
+      "object": "village-school",
+      "talk": [
+        "門框上多了一把很長的尺，一天一小格，十天一大格。每個孩子從自己走出門的那一天開始刻，誰也不可以替別人刻。"
+      ]
+    },
+    {
+      "object": "robby-pear",
+      "ending": "robby-december",
+      "talk": [
+        "「十二月五日過生日，蛋糕上要寫兩個字。」羅比說，「一個寫九，一個寫二十五。蠟燭先插九根，其他的先欠著。」"
+      ]
+    },
+    {
+      "object": "robby-pear",
+      "ending": "robby-september",
+      "talk": [
+        "「我明年九月十二日十歲。」羅比說，「我有在數。阿嬤也有在數，她數得比我還快，我叫她不要偷跑。」"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "一個人三種歲數",
+    "kind": "life",
+    "text": "很多地方都有過不只一種算歲數的方法。韓國從前就有三種：出生就算一歲，每年元旦大家一起加一歲；用今年減掉出生那一年；從出生那天算起，過一次生日加一歲。同一個人，同一天，可能有三個不同的答案。二〇二三年六月，韓國改了法律，官方文件大多統一用過生日的那一種。臺灣的長輩說的「虛歲」，跟第一種很像，所以阿公阿嬤說的歲數，常常比你自己說的大一兩歲。下次有人問你幾歲，可以先問他：您要用哪一種？",
+    "sketch": [
+      "出生就一歲",
+      "減一減",
+      "過生日才加"
+    ],
+    "sources": [
+      "https://blogs.loc.gov/law/2023/01/koreans-becoming-younger-unification-of-age-counting-systems/"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "十一月五日下午，學堂旁邊圍了一圈人。中間站著芙洛阿嬤，八十一歲，背有一點彎，手上提著一雙大人的新靴子。她面前站著羅比，頭髮翹翹的，腳邊躺著一個木桶拆下來的鐵箍。達奇的麵粉車停在旁邊，達奇蹲在地上，正在很認真地看羅比的手臂。",
+      "en": "On the afternoon of November fifth, there is a crowd beside the school. In the middle stands Granny Flo, who is eighty-one. She is holding a pair of men's boots. In front of her is Robby. Dutch is looking very carefully at Robby's thin arms.",
+      "listen": "boots",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "flo",
+      "text": "我外孫，二十四歲，力氣很大。你的麵粉車缺人，我就想到他。",
+      "en": "This is my grandson. He's twenty-four, and he's very strong. You need a man for your flour cart, so I thought of him.",
+      "listen": "strong",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dutch",
+      "text": "……阿姨，他只到我的腰。",
+      "en": "Ma'am, he only comes up to my belt.",
+      "listen": "belt",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "「他只是比較矮。」芙洛阿嬤說。她要羅比扛一袋麵粉給達奇看。羅比很高興，他抱住袋子，袋子沒有動，他的臉動了，越來越紅，最後整個人從袋子上面滑過去，頭下腳上，兩隻腳在空中踢。奧利在旁邊數，數到四，才想起來要去拉他。",
+      "en": "\"He's just a little short,\" says Granny Flo. She asks Robby to lift a bag of flour. Robby hugs the bag. The bag does not move. He goes over the top of it, and now his feet are in the air. Ollie counts to four before he thinks of helping.",
+      "listen": "four",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "robby",
+      "text": "我不要工作！我九歲！九歲不用工作，九歲要去滾桶箍！",
+      "en": "I don't want a job! I'm nine! When you're nine, you don't work. You roll hoops!",
+      "listen": "nine",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "flo",
+      "text": "你是四百零五年十二月生的，今年四百三十年。我算術不好，我算了三遍，都是二十四。",
+      "en": "You were born in December of the year 405, and this is 430. I'm not good at numbers, but I did it three times. It's twenty-four.",
+      "listen": "numbers",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "robby",
+      "text": "可是我上個月才過九歲生日啊！蛋糕上面有梨子，妳自己烤的，烤焦了！",
+      "en": "But I had my birthday last month! There were pears on the cake. You made it yourself, and you burned it!",
+      "listen": "month",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "圍著看的人也分成兩邊。一邊的人說，年就是年，曆書上過了十五年，誰都不能賴掉。另一邊的人說，你看他那顆缺角的門牙，那是九歲的門牙。雅各說兩邊都有道理，結果兩邊都叫他閉嘴。小龍蹲在麵粉袋上，替他們數誰的聲音比較大。",
+      "en": "The crowd breaks into two sides. One side says that a year is a year. The other side says, \"Look at his front tooth! That's the tooth of a nine-year-old.\" Jacob says that both sides are right, so both sides tell him to be quiet.",
+      "listen": "tooth",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我也來算一下我幾歲。……算了，去年我也算過，算到一半，冬天就過去了。",
+      "en": "Let me work out how old I am, too. Oh, never mind. I tried last year, and it was spring before I finished.",
+      "listen": "finished",
+      "next": "a09x"
+    },
+    "a09x": {
+      "type": "narration",
+      "text": "這下子，門裡出來的人全都想起自己的麻煩了。客棧的規矩是十二歲以下住店不用錢，洛倫問奧利要不要補十五年的房錢。瑞奇說他二十九歲了，今天起不必聽爸爸的話。葛萊說好，二十九歲的人自己洗自己的襪子。瑞奇想了一下，說他十四歲。",
+      "en": "Now everyone from behind the doors has a problem. \"I'm twenty-nine!\" says Ricky. \"I don't have to listen to Dad any more.\" \"Fine,\" says Gray. \"A man of twenty-nine washes his own socks.\" Ricky thinks about it. \"I'm fourteen,\" he says.",
+      "listen": "socks",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "蘇晴老師拿著一塊抹布從學堂走出來。她三天前才把教室的灰擦完，今天貼了三張紙，三張紙都有一格要填歲數，她手上那支筆，在羅比的名字後面停了一個早上。「你來得正好。」她把你拉到旁邊，「我換算了三次，三次都不一樣。現在連我也不知道他幾歲。」",
+      "en": "Miss Sunny comes out of the school with a cloth in her hand. She has three papers to fill in, and every one of them asks for an age. \"I'm glad you're here,\" she says to you. \"I tried three times, and I got three answers.\"",
+      "listen": "age",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "sunny",
+      "text": "村子裡的人不說四百幾十年，我們說老梨樹幾歲。數花的老伯又有他自己的數法。",
+      "en": "We don't use the city's years here. We use the age of the old pear tree. And the old man who counted the flowers had a system of his own.",
+      "listen": "pear",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "你說這個不難，減一減就好了。你一向很會減。芙洛阿嬤把靴子塞到你手上，叫你先拿著，她要去找羅比，因為羅比趁大家吵架的時候，已經滾著桶箍跑到石板路的另外一頭去了，後面跟著一整排人的罵聲，還有一鍋差一點翻掉的湯。",
+      "en": "\"It's easy,\" you say. \"You just take one number away from the other.\" Granny Flo puts the boots in your hands. She has to run after Robby. While everyone was shouting, he rolled his hoop all the way down the stone road, right past the soup.",
+      "listen": "rolled",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "靴子很重，是牛皮的，鞋底釘了六顆釘子。芙洛阿嬤是照著一個二十四歲的人去訂的，鞋匠問她腳多大，她用手比了一下，比完自己也不確定，又往外面挪了一點。你把手伸進去，一直伸到手肘，才摸到鞋尖。裡面塞著一團紙，打開來，是一張麥芽糖的糖果紙，壓得很平。",
+      "en": "The boots are heavy. She ordered them for a man of twenty-four, and she had to guess the size. When you put your arm inside, it goes in up to the elbow. There is something in the toe. It is a sweet paper, folded flat. Robby has already found a use for them.",
+      "listen": "elbow",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "他有試穿。你看，兩隻腳可以放在同一隻靴子裡，他剛剛就是這樣跳過來的。",
+      "en": "He did try them on. Both his feet fit into one boot. That's how he jumped over here.",
+      "listen": "one",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "學堂朝南的那面牆刷了白灰，上面都是炭寫的字。蘇晴老師說，寫字的是老崔伯，他一輩子只管一件事，就是春天站在老梨樹底下，看花開了沒有。那天晚上他有被叫出去，後來在三燈港過世了，走的時候很安詳，還問人家外面的梨花開了幾回。",
+      "en": "The south wall of the school is covered with black writing. \"Old Trey did this,\" says Miss Sunny. \"Every spring, he stood under the pear tree and counted the flowers.\" He was called out that night, and years later he died peacefully in Three Lamps.",
+      "listen": "flowers",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "sunny",
+      "text": "他說他數的是花，樹幾歲不關他的事。所以他的數字，跟村子的年分對不起來。",
+      "en": "He always said, \"I count flowers. How old the tree is, that's not my business.\" So his numbers never matched the years of the village.",
+      "listen": "business",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "牆的最上面，有一截字刻在石頭裡，比炭寫的早很多，邊邊都磨圓了。你一行一行往下看，蘇晴老師搬了一張凳子給你站，自己扶著凳子的腳。羅比也來了，桶箍掛在脖子上，像一條很大的項鍊。他不看字，他看牆角那隻壁虎。",
+      "en": "At the top there are older words, cut into the stone. Miss Sunny brings a chair for you to stand on and holds it still. Robby is here, too, with the hoop around his neck like a big necklace. He isn't reading. He is watching a lizard.",
+      "listen": "necklace",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "學堂的白牆",
+      "text": "【最上面，刻在石頭裡】\n　第六十年，立界石，蓋學堂。界石上刻了兩種年分，一種給外面來的人看，寫長明曆三百九十年；一種給我們自己看。\n\n【底下，炭寫的。老崔伯的字，最早的已經擦掉了】\n　梨花開了第五十五回。開六天。冬天，芙洛家多了一個外孫，哭聲很大，半座山都聽得見。\n　梨花開了第五十七回。開四天。白天開的不算，我都是早上去數。有一天睡過頭，那天的不算，所以寫四天，其實可能是五天。\n　梨花開了第六十回。開七天，蜜蜂多。芙洛的外孫去摸蜂窩，被追到井邊。\n　梨花開了第六十一回。開五天。冷。學堂的小孩問，有沒有開過兩回的年，我說沒有，一年一回，它不會算錯，會算錯的都是人。\n　梨花開了第六十二回。開六天。有人問我，你數這個做什麼，我說，你數錢做什麼。他說錢可以買東西。我說，那你買一回給我看。\n　梨花開了第六十三回。開八天，我看過最好的一次。晚上不用點燈，整棵樹自己會亮。秋天收四十一筐。\n　梨花開了第六十四回。開三天，下大雨，花掉了一半。我站在樹下淋雨，歐珀罵我。秋天只收十九筐。\n　（下面沒有了。）\n\n【旁邊，蘇晴的字，很小】\n　老崔伯，學生問，第一回開花是樹幾歲的時候？你下次來，請寫在這裡：\n　（空白。老崔伯說他會問他阿公，他忘了他阿公已經不在了。）\n\n【再旁邊，很醜的字，看得出來是站在凳子上寫的】\n　花開幾回，就是樹幾歲啊。這麼簡單。　羅比\n　那你家的母雞生過幾次蛋，就是幾歲喔？　奧利",
+      "glossary": [
+        {
+          "word": "界石",
+          "meaning": "放在村子邊上，告訴人家這裡是哪裡的石頭"
+        }
+      ],
+      "hand": "stone",
+      "questions": [
+        {
+          "id": "q7-robbie-age-p01-1",
+          "level": "infer",
+          "prompt": "照最上面刻的字往後推，長明曆四百零五年的冬天，是村子的第幾年？",
+          "choices": [
+            "第六十五年",
+            "第七十年",
+            "第七十五年",
+            "第九十年"
+          ],
+          "answer": 2,
+          "explanation": "第六十年就是長明曆三百九十年。從三百九十到四百零五，過了十五年，六十加十五，是第七十五年。"
+        },
+        {
+          "id": "q7-robbie-age-p01-2",
+          "level": "infer",
+          "prompt": "只照這面牆，羅比出生的那個冬天，前面最近的一回花是第幾回？",
+          "choices": [
+            "第五十五回",
+            "第六十回",
+            "第六十一回",
+            "第六十四回"
+          ],
+          "answer": 0,
+          "explanation": "第五十五回後面寫著「冬天，芙洛家多了一個外孫」。第六十回那次，他已經大到會去摸蜂窩了。"
+        },
+        {
+          "id": "q7-robbie-age-p01-3",
+          "level": "evaluate",
+          "prompt": "羅比說「花開幾回，就是樹幾歲」。要檢查這句話對不對，最好去找什麼？",
+          "choices": [
+            "問更多人，看看有幾個人同意羅比說的話",
+            "找一棵比老梨樹更大的樹，數它開過幾次花",
+            "看看哪一回花開得最久，用那一回來算歲數",
+            "找一件事，花的回數有寫，樹的歲數也有寫"
+          ],
+          "answer": 3,
+          "explanation": "同一件事，兩邊都記了，才能把兩個數字放在一起比。人多不多、花開多久，都不會告訴你差多少。"
+        },
+        {
+          "id": "q7-robbie-age-p01-4",
+          "level": "infer",
+          "prompt": "老崔伯站在樹下淋雨，歐珀罵他。照牆上的字看，歐珀最可能是在氣什麼？",
+          "choices": [
+            "氣他把花數錯了，害秋天的梨子變少",
+            "花都掉了，他還站在雨裡，不怕生病",
+            "他每年都擋在樹下，害她不能摘梨",
+            "氣他寫的字太多，把學堂的牆弄髒了"
+          ],
+          "answer": 1,
+          "explanation": "牆上只寫了下大雨、花掉了、他站在樹下淋雨。數花不會讓梨變少，那時候是春天，也還沒有梨可以摘。"
+        }
+      ],
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "你從凳子上跳下來，馬上就算好了。第六十年是三百九十年，中間差三百三十。今年四百三十年，減掉三百三十，村子的年分是第一百年。老梨樹今年一百歲。你又看看牆上，最後一行寫第六十四回，那花呢？一百減六十四，差三十六。你很有把握，把三十六寫在手心上。",
+      "en": "You jump down with the answer. The sixtieth year was the year 390, so the difference is 330. That makes this year number one hundred. But the last line on the wall says sixty-four. One hundred minus sixty-four is thirty-six. You write thirty-six on your hand.",
+      "listen": "difference",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "robby",
+      "text": "所以，樹是三十六歲才第一次開花？那它跟我一樣，老師也說我開竅很晚。",
+      "en": "So the tree was thirty-six when it made its first flower? It's just like me. My teacher says I'm slow to open up, too.",
+      "listen": "slow",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "蘇晴老師本來在點頭，點到一半停住了。「不對。」她說，「我阿公種過梨。梨樹種下去，慢一點的，十幾二十年也會開了，等到三十六年，早就被砍去燒火了。」她又看了一遍牆，想翻學堂的大事簿來對，結果翻到最後面，簿子少了一頁，線斷了，紙邊還是新的。",
+      "en": "Miss Sunny is nodding, and then she stops. \"That can't be right. Some pear trees are slow, but not that slow.\" She opens the big book of the school to check. The last page is gone. Someone, or something, has torn it out.",
+      "listen": "right",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "ollie",
+      "text": "我知道！它剛剛自己飛出去了。它一邊飛一邊問，今年是第幾年，我說我也想知道。",
+      "en": "I know! It flew away by itself. It kept asking, \"What year is it?\" I told it I'd like to know, too.",
+      "listen": "year",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "十五顆麥芽糖",
+      "text": "你是芙洛。四百一十五年元旦剛過，你去河下游照顧生病的表妹，說好十天就回來。外孫不能跟，你把他寄在學堂，跟蘇晴老師和幾個小孩一起睡。\n\n出門那天早上，他追出來，追到石板路上，只穿了一隻鞋子。他問，妳要帶糖回來嗎？你說，帶。他問，幾顆？你說，看你有沒有踢被子。\n\n第九天晚上，河那邊起了好大的霧。\n\n第十天，你把包袱綁好，站在路口，忽然不知道要往哪裡走。你記得有一間學堂，記得有一個孩子，他睡覺會踢被子，愛吃麥芽糖，頭上有一撮頭髮怎麼壓都壓不下去。可是學堂在哪個村子，他叫什麼名字，你說不出來。表妹問，是不是發燒了？你摸摸自己的頭，沒有。\n\n你問了一整個春天。人家說，阿嬤，妳連村子的名字都沒有，我怎麼替妳找？\n\n那年十二月五日的早上，你醒過來，覺得今天要做一件事。水打了，雞餵了，你站在爐子前面，手自己去拿麵粉，拿了梨子，等你回過神來，烤爐裡已經有一個蛋糕，中間燒焦了，跟你每年烤的一樣焦。表妹問，今天誰生日啊？\n\n你說，那個踢被子的。\n\n蛋糕你們兩個人吃掉了。吃完，你去街上買了一顆麥芽糖，用紙包著，放進櫃子上的罐子裡。\n\n第二年，你又買了一顆。第三年，表妹什麼也沒有問，她把麵粉拿出來放在桌上，自己去餵雞。\n\n第七年，你咳嗽，咳了半個月，沒有辦法出門。五日那天，天快黑了，賣糖的小姐自己跑來敲門，手上拿著一顆糖，說她等了一整天，等得很著急。\n\n第十一年，表妹走了。你一個人吃蛋糕，吃了四天。\n\n第十五年，罐子快要滿了。你把糖倒出來數，十五顆，最底下那幾顆已經黏成一團。你對著那一團糖說，你到底叫什麼，怎麼讓人家等這麼久。\n\n第十六年的夏天，有人說，東邊的霧裡面，好像有房子。\n\n你把罐子寄在鄰居家，只拿了一顆放在口袋裡，就跟著人家走了。你八十一歲，走得很慢，前面的人每走一段，就停下來等你。你說不用等，我認得路。\n\n你根本不認得。你只是一直往前面走。每天晚上，你把口袋裡那顆糖拿出來，換一張乾淨的紙包好。有人問你，阿嬤，妳來這裡找誰？\n\n「我外孫。」你說。\n\n「叫什麼名字？」\n\n你張開嘴巴。風很大，帳篷啪啪響。\n\n「等一下，」你說，「我快要想起來了。」",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "老梨樹在村子西南邊的坡上，整棵還是白白的。蘇晴老師走在前面，叫你們不要跑，坡上的草溼溼的，會滑。那一頁紙卡在樹枝中間，撲來撲去，墨線纏得一圈一圈，一個字也看不清楚。它看見你們，喊得更大聲。",
+      "en": "The old pear tree stands on the hill, still white from top to bottom. \"Don't run,\" says Miss Sunny. \"The grass is wet.\" The lost page is caught in the branches. Black lines are wrapped around it, and it is shouting.",
+      "listen": "run",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "loose-page-blank",
+      "text": "八十四！不對，六十四！不對，四百一十四！……他們每個人都叫我不一樣的名字！我到底是哪一年？",
+      "en": "Eighty-four! No, sixty-four! No, four hundred and fourteen! Everybody calls me something different! Which year am I?",
+      "listen": "four",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "determined",
+      "text": "三個都先不要丟掉。你站好，我們一個一個問。",
+      "en": "Don't throw any of them away yet. Stand still, and we'll ask you one at a time.",
+      "listen": "one",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "battle",
+      "foe": "loose-page",
+      "tune": {
+        "level": 7
+      },
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "墨線一條一條鬆開，掉在草地上，慢慢化掉。那頁紙輕輕落下來，落在蘇晴老師手上，抖了兩下，像鳥收翅膀。它的聲音變小了，有一點不好意思。「原來三個都是我。」它說。蘇晴老師先跟它說對不起，她說她縫簿子的時候趕時間，線打了單結。",
+      "en": "The black lines fall into the grass and disappear. The page comes down into Miss Sunny's hands. \"So I'm all three of them,\" it says shyly. \"I'm sorry,\" Miss Sunny tells it. \"I was in a hurry when I sewed the book.\"",
+      "listen": "all",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "大事簿的最後一頁",
+      "text": "（村子的年，照老梨樹的歲數。每年由學堂的老師寫，大家說什麼大事，投豆子決定，寫不下就寫小一點。）\n\n　第七十五年　冬天，十二月初五，芙洛的外孫生。雪很大，產婆的馬走不動，她自己走進來的。取名羅比。\n　第七十六年　沒有什麼大事。很好。投了三次豆子，最高票是「葛萊的牙齒掉了一顆」。\n　第七十九年　換井繩。全村一起拉，繩子斷在中間，兩邊的人都坐到地上。\n　第八十年　小孩去摸蜂窩。大人開會，決定蜂窩搬遠一點。搬的人也被追到井邊。小孩說他沒有摸，他只有跟牠們打招呼。\n　第八十二年　新做長桌一張，第一天就被人刻字。查了三天，以為是小孩，結果刻的是大人。\n　第八十三年　收梨四十一筐，從來沒有這麼多。筐子不夠，用棉被包。那個冬天，家家的棉被都是梨子味。\n　第八十四年　春天下大雨，花掉了。收梨十九筐。達奇說沒有梨也沒關係，桶子可以拿去裝魚，裝了，後來那幾個桶子沒有人要用。\n　第八十四年　十二月初五，羅比九歲。蛋糕烤焦。大家都說好吃。\n　第八十五年　元旦，學堂量身高。羅比比奧利高半個頭。奧利說那是頭髮，叫老師把頭髮壓下去再量一次。壓下去，還是高。\n　第八十五年　一月二十日，起霧。\n\n（再下面，紙是白的。白的地方有一條一條淺淺的線，本來是準備寫字用的，一年一條。數一數，有十五條。）",
+      "hand": "page",
+      "questions": [
+        {
+          "id": "q7-robbie-age-p02-1",
+          "level": "infer",
+          "prompt": "哪一件事，學堂的白牆和大事簿都有寫，可以拿來對「花的回數」和「樹的歲數」？",
+          "choices": [
+            "立界石、蓋學堂的那一年",
+            "學堂元旦量身高的那一年",
+            "花掉了，只收十九筐的那一年",
+            "換井繩，大家坐到地上的那一年"
+          ],
+          "answer": 2,
+          "explanation": "十九筐，牆上寫第六十四回，大事簿寫第八十四年。換井繩和量身高，牆上都沒有寫；立界石那一行，沒有寫花開了第幾回。"
+        },
+        {
+          "id": "q7-robbie-age-p02-2",
+          "level": "infer",
+          "prompt": "第六十四回花是樹的第八十四年。照這樣算，樹第一次開花，是第幾年？",
+          "choices": [
+            "第二十年",
+            "第二十一年",
+            "第三十六年",
+            "第六十四年"
+          ],
+          "answer": 1,
+          "explanation": "八十四減六十四是二十，所以歲數等於回數加二十。第一回，一加二十，是第二十一年。用第六十三回和第八十三年再檢查一次，也對。"
+        },
+        {
+          "id": "q7-robbie-age-p02-3",
+          "level": "evaluate",
+          "prompt": "用「回數加二十等於歲數」去算今年，會發生什麼事？今年是第一百年。",
+          "choices": [
+            "會算出第八十回，可是花根本沒有開那麼多次",
+            "會算出第八十回，所以老崔伯漏寫了十六回",
+            "會算出第一百二十回，所以要改成減二十才對",
+            "會算出第六十四回，跟牆上寫的一樣，沒有問題"
+          ],
+          "answer": 0,
+          "explanation": "一百減二十是八十。可是牆上停在六十四，樹在霧裡面沒有開花，大事簿也留著空白。前面算得準的方法，後來的情形不一樣了，就不能一直用。"
+        },
+        {
+          "id": "q7-robbie-age-p02-4",
+          "level": "interpret",
+          "prompt": "最後那十五條空白的線，留著的是哪些年？",
+          "choices": [
+            "第七十六年以後，沒有大事的那幾年",
+            "寫字的人偷懶，沒有寫的那幾年",
+            "老崔伯跟大家吵架，不肯給人寫的那幾年",
+            "起霧以後，大家停在裡面的那些年"
+          ],
+          "answer": 3,
+          "explanation": "最後一件事是第八十五年一月二十日起霧，後面就沒有人寫了。從第八十六年到第一百年，一年一條，剛好十五條。"
+        }
+      ],
+      "next": "c05x"
+    },
+    "c05x": {
+      "type": "narration",
+      "text": "蘇晴老師要把最後一頁縫回去，翻到前一頁的時候，愣了一下。那一頁最底下有老崔伯畫的一朵花，旁邊寫，這一年的豆子我投給花，只有我一個人投。她拿針的手停在那裡。「他每一年都投花。」她說，「我每一年都跟他說，老崔伯，花不算大事。」",
+      "en": "Before she sews the page back, Miss Sunny looks at the one before it. Old Trey drew a little flower there. \"I voted for the flowers again,\" it says. \"Nobody else did.\" She stops. \"He voted for them every year,\" she says, \"and every year I told him that flowers weren't big news.\"",
+      "listen": "voted",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "你把手心上的三十六擦掉，擦不太掉，變成一團黑。蘇晴老師靠著樹幹，一直看那幾條空白的線。「我本來一直在想，我漏教了十五年的書。」她說。羅比抱著樹，仰著頭看，樹枝上什麼也沒有。他問：「那這棵樹，它現在幾歲？」",
+      "en": "You rub the thirty-six off your hand. Miss Sunny leans on the tree and looks at the empty lines. Robby puts his arms around the trunk and looks up. \"So how old is the tree now?\" he asks.",
+      "listen": "empty",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "sunny",
+      "text": "一百歲。可是花只開過六十四次。……它跟你一樣耶。",
+      "en": "It's a hundred years old. But it has only had flowers sixty-four times. It's just like you!",
+      "listen": "hundred",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "羅比聽了很滿意，拍拍樹幹，說原來你也是。小龍也把爪子放上去，拍了兩下，牠說牠跟這棵樹很熟，它是牠看過最不會搶東西吃的朋友。蘇晴老師把那一頁紙夾好，叫你們下坡的時候一個牽一個，因為羅比已經又想用滾的了。",
+      "en": "Robby likes that. He pats the tree. \"You, too,\" he says. The dragon pats it as well. \"This tree is my best friend,\" it says. \"It never eats my food.\" Then Miss Sunny makes everyone hold hands, because Robby wants to roll down the hill.",
+      "listen": "never",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "那天晚上你睡不著，躺著一直想那十六回沒有開的花。樹沒有漏掉它們，老崔伯也沒有漏記，它們就是沒有來。空白的線有十五條，花卻少了十六回，因為霧是一月來的，第八十五年的春天也沒有開。你爬起來，藉著爐火的光，把今天算錯的地方寫在本子上：沒有先問兩邊是從哪一年開始數的，就急著減。小龍翻了一個身，說牠都是先吃再問的。",
+      "en": "You can't sleep that night. You keep thinking about the sixteen springs without flowers. You get up and write down your mistake. You took one number from the other, but you never asked where each of them began. The dragon turns over. \"I always eat first and ask later,\" it says.",
+      "listen": "mistake",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "十一月六日下午，蘇晴老師把石板路借來當黑板。她從井邊開始，一大步畫一條白線，一條線是一年。你在線的左邊擺小石頭，寫村子的年分；瑞奇在右邊擺梨核，寫花的回數；康拉負責最旁邊那一排，寫長明曆，他寫得最整齊，也最慢。",
+      "en": "On the afternoon of November sixth, Miss Sunny uses the stone road as a blackboard. She draws a white line for every year. You put down stones for the years of the village. Ricky puts down pear cores for the flowers. Conrad writes the city's years. He is the neatest, and the slowest.",
+      "listen": "year",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "三排東西排好了，真的很奇怪，三排的頭都不一樣。長明曆的頭，在很遠很遠的地方，蘇晴老師說要走到梨坡關外面才擺得到。村子的頭在井邊。花的頭，要從井邊走二十步，第二十一步才開始。可是只要站在同一條線上，左邊和右邊說的，就是同一年。",
+      "en": "It looks strange, because the three rows don't begin in the same place. The first flower is twenty-one steps from the well. The city's first year is so far away that you'd have to leave the village. But if you stand on one line, all three rows are talking about the same year.",
+      "listen": "flower",
+      "next": "d02x"
+    },
+    "d02x": {
+      "type": "narration",
+      "text": "路過的人都要跳著走，怕踩壞。歐珀推著梨車過來，看見地上有一排梨核，以為是誰沒有公德心，拿起掃把就掃，一口氣把第一回到第十九回的花掃進畚箕。瑞奇喊得好慘。她弄清楚以後，坐下來又吃了幾顆，賠給他。瑞奇重新排了一次，這次在每一顆梨核旁邊寫了號碼，還派那隻壁虎站崗。",
+      "en": "People have to jump over the lines. Opal comes by and sees the pear cores. She thinks someone has been very messy, so she sweeps up nineteen years of flowers. Ricky cries out. Opal is sorry, and she eats more pears to pay him back. This time, Ricky writes a number beside every one.",
+      "listen": "sweeps",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "sunny",
+      "text": "每一種算法，零都放在不一樣的地方。先看清楚他的零在哪裡，再算。",
+      "en": "Every system puts its zero in a different place. Find the zero first. Then you can count.",
+      "listen": "zero",
+      "next": "d03x"
+    },
+    "d03x": {
+      "type": "narration",
+      "text": "蘇晴老師叫大家去站自己出生的那一年。人一站上去，路就活起來了。瑞奇站第七十年，波莉站第七十三年。歐珀拿著掃把站在第二十二年，左腳邊是村子的石頭，右腳邊是第二顆梨核。她看了很久，說她媽媽講過，生她的那個春天，山坡上那棵樹才第二次開花。",
+      "en": "\"Go and stand on the year you were born,\" says Miss Sunny. Suddenly the road is full of people. Opal stands on year twenty-two. On one side is a stone, and on the other is the second pear core. \"My mother told me,\" she says. \"That spring, the tree had flowers for the second time.\"",
+      "listen": "born",
+      "next": "d03y"
+    },
+    "d03y": {
+      "type": "narration",
+      "text": "芙洛阿嬤再往井邊走三條線，站在第十九年。她的右腳邊沒有梨核，花還沒有開始算。她說難怪，她小時候吃不到梨子。小龍也想站，牠往長明曆的那一頭一直走，一直走，走到樹林裡面去了，過了很久才聽見牠喊：「還要再過去嗎？這裡有蜘蛛！」",
+      "en": "Granny Flo stands on year nineteen. There is no pear core beside her, because the flowers haven't begun yet. The dragon wants to find its own year, too. It walks and walks until it is in the woods. \"Do I have to go farther?\" it calls. \"There are spiders here!\"",
+      "listen": "farther",
+      "next": "x1"
+    },
+    "x1": {
+      "type": "order",
+      "prompt": "大家把記得的事寫在紙條上，用的年分都不一樣。先換成同一種，再從最早排到最晚",
+      "items": [
+        "梨花開了第一回",
+        "第六十年，立界石、蓋學堂",
+        "長明曆四百零五年的冬天，羅比出生",
+        "梨花開了第六十三回，收四十一筐",
+        "長明曆四百一十五年元旦，學堂量身高",
+        "第一百年的十月，羅比走出學堂的門"
+      ],
+      "hint": "長明曆減三百三十是村子的年。花的回數要怎麼換，大事簿那一頁已經幫你對過了",
+      "explanation": "換成村子的年，分別是第二十一、六十、七十五、八十三、八十五和一百年。三種寫法不一樣，中間隔幾年是一樣的。",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "羅比沒有在聽。他推著桶箍，沿著白線從第七十五年一路滾，嘴裡喊，一歲，兩歲，三歲，經過蜂窩，經過焦掉的蛋糕，滾到第八十五年，他停下來。前面還有十五條白線，上面什麼都沒有，沒有石頭，沒有梨核。他抱著桶箍，看了很久。",
+      "en": "Robby isn't listening. He rolls his hoop along the lines from year seventy-five. \"One! Two! Three!\" he shouts. At year eighty-five, he stops. There are fifteen more lines in front of him, and they are all empty.",
+      "listen": "stops",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "robby",
+      "text": "這裡我沒有走過。",
+      "en": "I never walked here.",
+      "listen": "walked",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "芙洛阿嬤站在最後一條線上，第一百年，手裡抱著她的糖罐，昨天請人從河下游帶來的。她一直看著他，從那一頭看到這一頭。「你沒有走過，」她說，「我走過了。每一條都走了。」她說完，把罐子換到另外一隻手，那雙大人的靴子，今天她沒有帶出來。",
+      "en": "Granny Flo is standing on the last line. She is holding a jar of sweets. \"You never walked there,\" she says. \"But I did. I walked on every one of them.\" She has left the big boots at home today.",
+      "listen": "jar",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "沒有人說話。過了一會兒，羅比把桶箍放倒，踩進第八十六年，再踩進第八十七年。他走得很慢，走一條，就問一次：「阿嬤，這一年妳在做什麼？」芙洛阿嬤想一想，回答他。找你。養雞。找你。咳嗽。雞被黃鼠狼偷走。又養雞。你跟小龍把旁邊的人都趕去喝湯。",
+      "en": "Nobody speaks. Then Robby steps onto the next line, and the next. He goes slowly. \"Granny, what did you do this year?\" he asks. \"I looked for you,\" she says. \"I kept chickens. I looked for you. I had a cough. A weasel took the chickens. I got more chickens.\"",
+      "listen": "slowly",
+      "next": "d07x"
+    },
+    "d07x": {
+      "type": "narration",
+      "text": "走到第九十五年，羅比停下來問，這一年怎麼想這麼久？芙洛阿嬤說，那一年表妹走了，沒有人跟她搶蛋糕。羅比低頭看看腳底下的白線，把桶箍拿下來，輕輕放在那一條線上，放得很正，像放一個花圈，然後才牽著她的手，走到下一條去。",
+      "en": "At one line, she takes longer to answer. \"My cousin died that year,\" she says. \"There was nobody to share the cake with.\" Robby takes the hoop from his neck and lays it carefully on that line. Then he takes her hand, and they go on together.",
+      "listen": "lays",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "走到最後一條線，羅比的頭剛好在阿嬤的下巴旁邊。她把罐子打開，十五顆糖，一年一顆。茉莉早上看過了，罐子封得好，糖沒有受潮，可以吃，只是底下幾顆黏在一起。羅比伸手，又縮回來，問，這個要九歲的吃，還是二十四歲的吃？芙洛阿嬤說不出來。她轉過頭，看著你。",
+      "en": "When he reaches the last line, she opens the jar. There are fifteen sweets in it, one for every year. Molly has checked them. The jar was closed tight, and they are still dry. Robby puts out his hand and then pulls it back. \"Are these for someone who's nine,\" he asks, \"or for someone who's twenty-four?\"",
+      "listen": "one",
+      "next": "d08x"
+    },
+    "d08x": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "可以給我吃。我沒有歲數的問題，我什麼都可以。",
+      "en": "You can give them to me. My age is no problem at all.",
+      "listen": "me",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "你本來想說，九歲。可是罐子裡的糖有十五顆，九歲的人，從來沒有收過這十五顆。你又想說二十四歲，你看看他的門牙。你忽然不想急著算了。你問蘇晴老師，那三張要填歲數的紙，可不可以先拿來看看，看它們到底想問什麼。",
+      "en": "You want to say \"nine.\" But then why are there fifteen sweets? You want to say \"twenty-four.\" But look at that tooth! You stop doing sums. \"Miss Sunny,\" you say, \"may I see your three papers? I'd like to know what they're really asking.\"",
+      "listen": "asking",
+      "next": "p03"
+    },
+    "p03": {
+      "type": "passage",
+      "title": "要填歲數的幾張紙",
+      "text": "【第一張。廚房，巴特寫的】\n　分餅。十二歲以下半塊，十三歲以上一塊，六十歲以上先拿。\n　（有人在下面寫：瑪琪看了三天，全村最會吃的是十四歲的瑞奇，一個人吃三塊。最不會吃的是雅各，半塊還要包起來，說晚一點再吃。）\n　（巴特又寫：那是要我怎麼分！）\n\n【第二張。羅德貼的】\n　守夜。滿十六歲可以報名，兩個人一班。\n　要做的事：半夜添柴、提水、聽霧鐘、認得回來的路。水桶裝滿，一個人要提得動。想睡覺的時候，要叫得醒自己。\n　（底下有很多名字。有一個寫：羅比，二十四。二十四的四寫反了。）\n\n【第三張。蘇晴的】\n　學堂十一月十日上課。滿六歲可以來。\n　請填歲數，我好排座位。\n　（旁邊劃掉重寫）請寫你念到第幾課。波莉二十六歲了，她念到第十課，我不能叫她去坐大人那邊。歐珀七十八歲，她說她想從第一課開始念，我請她坐靠窗的位子，她可以順便看攤子。\n\n【第四張。不是我們要填的，夾在麵粉袋裡，達奇的】\n　徵一個人推麵粉車。滿二十歲，扛得動兩袋。\n　路遠，要在外面過夜，下雨也要走。一趟給八枚銅幣，摔破袋子自己賠。\n　（達奇在下面寫：阿姨，對不起，我不是嫌他。他很好，他就是輕了一點。）\n\n【第五張。糖罐蓋子的裡面，貼了一張發黃的紙】\n　十二月五日，一年一顆。給那個孩子。\n　如果他來了，不要管他多大，都給他。",
+      "hand": "notice",
+      "questions": [
+        {
+          "id": "q7-robbie-age-p03-1",
+          "level": "infer",
+          "prompt": "守夜的紙上，哪一項跟年紀的數字沒有關係，要他當場試一次才知道？",
+          "choices": [
+            "報名的人有沒有滿十六歲",
+            "霧鐘一個晚上會響幾次",
+            "是不是兩個人排成一班",
+            "裝滿的水桶，提不提得動"
+          ],
+          "answer": 3,
+          "explanation": "滿十六歲，拿出生的年一減就知道。水桶提不提得動，要讓這個人站到水桶旁邊才知道。霧鐘響幾次、幾個人一班，叫羅比試一次也試不出來。"
+        },
+        {
+          "id": "q7-robbie-age-p03-2",
+          "level": "infer",
+          "prompt": "蘇晴老師為什麼把「請填歲數」劃掉，改成「念到第幾課」？",
+          "choices": [
+            "她覺得問別人幾歲，實在很沒有禮貌",
+            "停在門裡的人，歲數變了，會的東西沒變",
+            "她想讓村子裡每個大人也都來學堂上課",
+            "她算不出波莉幾歲，只好改問別的"
+          ],
+          "answer": 1,
+          "explanation": "波莉幾歲她算得很清楚，二十六。可是波莉還是念到第十課。排座位要知道的是會了什麼，問歲數就問錯了。"
+        },
+        {
+          "id": "q7-robbie-age-p03-3",
+          "level": "interpret",
+          "prompt": "第五張紙說「不要管他多大，都給他」。這張紙是用哪一種算法放糖的？跟前面讀過的字比一比。",
+          "choices": [
+            "照曆書過的年，外面過了幾個十二月五日，就放幾顆",
+            "照羅比自己過的日子算，他自己多過了一天，就放一顆",
+            "照梨花開的回數，花開了一回，就放一顆",
+            "照老梨樹的歲數，樹幾歲，就放幾顆"
+          ],
+          "answer": 0,
+          "explanation": "大事簿寫羅比十二月初五出生，這張紙說「十二月五日，一年一顆」。糖是外面的人放的，外面過了十五個，就是十五顆，那時候樹沒有開花，羅比也沒有過到日子。"
+        },
+        {
+          "id": "q7-robbie-age-p03-4",
+          "level": "evaluate",
+          "prompt": "只看這幾張紙，用「曆書上的二十四歲」去處理哪一件事，會讓人受傷或出危險？",
+          "choices": [
+            "請他吃糖罐裡的十五顆糖",
+            "在大事簿上寫他是哪一年生的",
+            "分餅的時候，問他要半塊還是一塊",
+            "排他半夜守夜，去添柴、提水"
+          ],
+          "answer": 3,
+          "explanation": "添柴有火，提水要力氣，半夜還要認得路。這些要看身體，九歲的手就是九歲的手。別的幾件弄錯了，頂多多吃一口。"
+        }
+      ],
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "二十四歲的羅比",
+      "text": "你是羅比。今天是你當二十四歲的第一天，從太陽下山開始算。\n\n你想了一整天才想到這個辦法。當九歲，天一黑就要睡覺。當二十四歲，可以守夜，守夜的人半夜可以喝熱的梨子湯，還可以聽霧鐘。班表上面沒有說不可以。你趁沒有人看見，在紙上寫了自己的名字，後面寫二十四。\n\n你把阿嬤買的那雙靴子從床底下拿出來，兩隻腳都塞了稻草，走起來會叩、叩、叩，聽起來很像大人。你還借了葛萊叔叔的帽子。帽子一戴上去，什麼也看不到，你就把它往後推，用手扶著。\n\n火堆旁邊坐著羅德元帥。他看著你，從靴子看到帽子。\n\n「報名字。」他說。\n\n「羅比。」你把聲音壓低，「二十四。」\n\n「喔。」他點點頭，在地上挪出一個位子，「那今天就是我們兩個一班。」\n\n你好高興。他沒有笑你。他叫你先聽鐘，你聽了，咚，好遠好遠。他叫你數，兩聲中間隔多久，你數到一百二十，又響了，咚。你問他，要一直數嗎？他說，要一直數，數到早上。\n\n數到第七聲的時候，火小了。羅德說，柴在那邊，我去拿，你坐好，火的旁邊不可以站起來走。他自己去抱了一大捆回來，一根一根放。你在旁邊看，手放在膝蓋上，你覺得二十四歲好像也沒有什麼事可以做。\n\n數到第十聲，你的眼睛有沙子。你站起來跳兩下，靴子掉了一隻。\n\n數到第十二聲，羅德問你，二十四歲的人，都在想什麼？\n\n你想了好久。你本來要說想工作、想錢，大人都在說這個。可是你想到的是，阿嬤牽你手的時候，她的手怎麼變得那麼薄，好像一張紙，都看得到裡面藍藍的線。上個月她的手不是這樣的。你還想到，奧利今天說要跟你比誰先掉下一顆牙。\n\n「想睡覺。」你說。\n\n「我也是。」羅德說，「我六十八歲了，每天晚上都在想這個。」\n\n後來的事情，你記得不太清楚。你記得有人把你頭上的帽子拿掉，用一件很重的斗篷把你包起來，斗篷有馬的味道。你記得自己在往上飄，一晃一晃的。你還聽見阿嬤的聲音，很小聲：「這麼重，好像又重了一點。」\n\n然後羅德說：「阿嬤，靴子有一隻在我那邊。明天再拿。」\n\n「不用拿。」阿嬤說，「還早。」\n\n你很想跟他們說，你沒有睡著，你只是在數鐘。你數到十三了。",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "十一月九日，羅德要貼班表了。大家擠在學堂的牆前面，這一次沒有人先喊。蘇晴老師請你把那幾張紙一張一張念出來，念完一張，就問一次：這一張想知道的，是外面過了幾年，還是他的手有多大，還是他學會了什麼？",
+      "en": "On November ninth, Rhodes is ready to put up his list. Everyone comes to the school wall. You read the papers aloud, one by one. Each time, Miss Sunny asks, \"What does this paper want to know? How many years went by? How big his hands are? Or what he has learned?\"",
+      "listen": "read",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "narration",
+      "text": "守夜，看手。羅德提了一桶水來，放在羅比前面，兩個人都沒有說起前天晚上那雙靴子。羅比兩隻手抓住，提起來了，走了三步，水倒掉半桶，都倒在自己的褲子上。水桶自己站在旁邊，很冤枉的樣子。他還想再試，羅德蹲下來跟他說，不急，水桶不會跑掉，十六歲的那一天，再來跟他拿班表。「你自己的十六歲。」羅德說。",
+      "en": "The night watch is about hands. Rhodes puts a full bucket in front of Robby. Robby lifts it, takes three steps, and spills half the water on his trousers. \"There's no hurry,\" says Rhodes. \"Come back on the day you're sixteen. Your own sixteen.\"",
+      "listen": "spills",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "narration",
+      "text": "上學，看念到第幾課。羅比念到第九課，坐第二排，跟奧利一起。奧利說太好了，羅比說完蛋了。分餅，大家決定把那張紙撕掉，以後先給半塊，吃完還餓，就再來拿。小龍問可不可以拿到第幾次，巴特說，除了你，都沒有限制。",
+      "en": "School is about what you've learned. Robby has done nine lessons, so he will sit beside Ollie. As for the pie, they tear up that paper. Everyone gets half a piece first. If you're still hungry, you can come back. \"Everyone but you,\" Bart tells the dragon.",
+      "listen": "tear",
+      "next": "e03x"
+    },
+    "e03x": {
+      "type": "narration",
+      "text": "芙洛阿嬤把那雙靴子提來了，放在學堂的櫃子最上面，靴口塞了乾草，才不會塌掉。她用布條寫了羅比的名字綁上去。奧利問要放到什麼時候，她說放到穿得下。蘇晴老師搬梯子的時候看了一眼，說那個櫃子上面，本來就已經有三頂帽子和一件外套在等人了。",
+      "en": "Granny Flo has brought the boots. She fills them with dry grass and puts them on top of the school cupboard. They will stay there until they fit. Miss Sunny looks up. There are already three hats and a coat up there, waiting for someone to grow.",
+      "listen": "cupboard",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "line",
+      "speaker": "dutch",
+      "text": "推車那個，我也想好了。等他哪天扛得動兩袋，我就請他。我可以等。",
+      "en": "And I've thought about my flour cart. On the day he can lift two bags, I'll give him the job. I can wait.",
+      "listen": "wait",
+      "next": "e04x"
+    },
+    "e04x": {
+      "type": "narration",
+      "text": "每一張紙都有了答案，班表貼上去，座位也排好了。你在每一張紙的最上面多寫了一行，寫清楚這張紙到底要問的是什麼。蘇晴老師看了，說以後學堂出去的紙，都要先寫這一行。雅各跑回家拿了一張來，是他寫給自己的，上面問：我今天可不可以不要洗腳？",
+      "en": "Every paper has an answer now. At the top of each one, you write what it really wants to know. Miss Sunny likes that. Jacob runs home and brings back a paper of his own. It says, \"Do I have to wash my feet today?\"",
+      "listen": "top",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "line",
+      "speaker": "flo",
+      "text": "那糖呢？",
+      "en": "And what about the sweets?",
+      "listen": "sweets",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "narration",
+      "text": "這一題，大家想得最久。後來是羅比自己說的。他說糖是阿嬤的年，阿嬤過了十五年，所以十五顆都要拿。可是牙齒是他的牙齒，他的牙齒才九歲，所以一個禮拜只能吃一顆。芙洛阿嬤聽完，拿圍裙擦臉，她說這個算法，比她去問過的每一個大人都好。",
+      "en": "This one takes the longest. In the end, it is Robby who finds the answer. \"The sweets are Granny's years,\" he says, \"so I should take all fifteen. But these are my teeth, and they're only nine. So I'll eat one a week.\"",
+      "listen": "teeth",
+      "next": "e07"
+    },
+    "e07": {
+      "type": "narration",
+      "text": "蘇晴老師拿出一根磨鈍的鐵釘，在門框上畫了一把新的尺。舊的那把量身高，這把量日子。一天一小格，十天一大格，每個孩子從自己走出門的那天開始刻，刻的時候她站在旁邊扶著。羅比刻了十二格，波莉刻了十四格。波莉說她贏了，沒有人知道她贏了什麼。",
+      "en": "Miss Sunny takes an old nail and draws a new ruler on the door. The old one is for how tall they are. This one is for days. Each child starts from the day the door opened. Robby cuts twelve little lines, and Polly cuts fourteen. \"I win!\" says Polly. Nobody knows what.",
+      "listen": "days",
+      "next": "e07x"
+    },
+    "e07x": {
+      "type": "narration",
+      "text": "刻完了，大家往後退，兩把尺並排在門框上。舊的那把最高的一條，還停在元旦。奧利站過去量，頭頂剛好碰到自己從前那一條，一點也沒有多。他很失望。羅比也量，也沒有多。蘇晴老師說，才過十二天，要長高也要給它時間，明天把麵包邊也吃掉。",
+      "en": "Now there are two rulers on the door. Ollie stands against the old one. He is just as tall as he was on New Year's Day, and he's disappointed. \"It has only been twelve days,\" says Miss Sunny. \"Give it time. And tomorrow, eat your crusts.\"",
+      "listen": "disappointed",
+      "next": "e08"
+    },
+    "e08": {
+      "type": "narration",
+      "text": "刻完，羅比忽然想到一件很嚴重的事。「那我什麼時候十歲？」他問。你陪他在地上算。霧來的那天晚上，他九歲又四十六天。走出門到今天，又過了十二天。還差三百零七天，算到明年，是九月十二日。可是曆書上他的生日，下個月五日就到了。",
+      "en": "Then Robby thinks of something very serious. \"When will I be ten?\" You work it out together on the ground. By his own days, he will be ten next September, on the twelfth. But on the calendar, his birthday is December fifth. That's next month.",
+      "listen": "ten",
+      "next": "e09"
+    },
+    "e09": {
+      "type": "line",
+      "speaker": "flo",
+      "text": "我都可以。我烤了十五個蛋糕，沒有一個是你吃到的。",
+      "en": "Either is fine with me. I've baked fifteen cakes, and you didn't get to eat any of them.",
+      "listen": "cakes",
+      "next": "e10"
+    },
+    "e10": {
+      "type": "line",
+      "speaker": "robby",
+      "text": "那你說呢？我要過哪一天？",
+      "en": "What do you think? Which day should I have?",
+      "listen": "think",
+      "next": "e11"
+    },
+    "e11": {
+      "type": "choice",
+      "prompt": "羅比在等你。你怎麼說？",
+      "options": [
+        {
+          "text": "十二月五日。阿嬤每年都記得這一天",
+          "next": "e12d",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "robby-dec-birthday"
+            }
+          ]
+        },
+        {
+          "text": "明年九月十二日。那天你才真的滿十歲",
+          "next": "e12s",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "robby-sep-birthday"
+            }
+          ]
+        }
+      ]
+    },
+    "e12d": {
+      "type": "narration",
+      "text": "「那我下個月就過生日，」羅比扳著手指頭，「可是還是九歲。」他覺得這樣賺到了，過兩次九歲生日，全村只有他。奧利說他也要，瑞奇說他也要，連葛萊都舉手了。芙洛阿嬤已經在跟瑪琪借烤爐了，瑪琪問要烤多大，阿嬤說，很大，然後不要太早拿出來，他喜歡焦一點的。",
+      "en": "\"So I'll have a birthday next month,\" says Robby, \"but I'll still be nine!\" Two ninth birthdays! Everybody else wants that, too. He thinks that's a very good deal. Granny Flo is already asking Maggie for her oven. \"Don't take it out too early,\" she says. \"He likes it a bit burned.\"",
+      "listen": "oven",
+      "next": "e13d"
+    },
+    "e13d": {
+      "type": "line",
+      "speaker": "robby",
+      "text": "哪有！是妳每次都忘記拿出來，我才說好吃的！",
+      "en": "I do not! You always forgot to take it out, so I said it was good!",
+      "listen": "forgot",
+      "next": "end-d"
+    },
+    "e12s": {
+      "type": "narration",
+      "text": "「三百零七天。」羅比念了一遍，跑去門框旁邊，在尺的很遠很遠的地方，請蘇晴老師替他先畫一顆小星星。芙洛阿嬤把手放在星星上，量量它離今天有多遠。她說好，她先練習，下個月五日她還是會烤一個，那個算練習的，焦掉不算數。",
+      "en": "\"Three hundred and seven days,\" says Robby. He asks Miss Sunny to draw a little star far away on the new ruler. Granny Flo puts her hand on it. \"Good,\" she says. \"I'll practice. I'll still bake one next month, but if it burns, it doesn't count.\"",
+      "listen": "star",
+      "next": "e13s"
+    },
+    "e13s": {
+      "type": "line",
+      "speaker": "robby",
+      "text": "練習的可以吃嗎？可以吃對不對？",
+      "en": "Can I eat the practice cake? I can, can't I?",
+      "listen": "practice",
+      "next": "end-s"
+    },
+    "end-d": {
+      "type": "ending",
+      "endingId": "robby-december",
+      "title": "九歲又過一次",
+      "entry": "外面過了幾年，看曆書。提不提得動水桶，看手。坐第幾排，看念到第幾課。我一開始只會減，減出一棵三十六歲才開花的梨樹。羅比決定十二月五日過生日，還是九歲，蛋糕要焦的。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 45
+        }
+      ]
+    },
+    "end-s": {
+      "type": "ending",
+      "endingId": "robby-september",
+      "title": "三百零七天",
+      "entry": "羅比要等到明年九月十二日，才肯說自己十歲，門框上先畫了一顆星星。外面過了幾年，看曆書。提不提得動水桶，看手。坐第幾排，看念到第幾課。我一開始只會減，減出一棵三十六歲才開花的梨樹。芙洛阿嬤說她可以等，下個月五日先烤一個練習的，焦了不算。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 45
+        }
+      ]
+    }
+  }
+}

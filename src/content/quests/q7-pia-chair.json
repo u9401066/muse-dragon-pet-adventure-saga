@@ -1,0 +1,318 @@
+{
+  "questId": "q7-pia-chair",
+  "title": "皮亞坐不滿一刻鐘",
+  "curriculum": [
+    "國 Ad-IV-2"
+  ],
+  "grade": 7,
+  "thread": "daily",
+  "status": "published",
+  "zone": "late-pear",
+  "giver": "巴特",
+  "note": "皮亞每次坐下來，不到一刻鐘就站起來走掉。大家都在猜為什麼，巴特請你把她坐了多久記下來。",
+  "needs": [
+    "done:ch-g7-two-say-the-same"
+  ],
+  "cast": {
+    "bart": "巴特",
+    "pia": "皮亞",
+    "jacob": "雅各",
+    "opal": "歐珀"
+  },
+  "beats": [
+    {
+      "object": "bart-pear",
+      "at": "a01",
+      "until": "b01",
+      "objective": "巴特又多煮了一碗湯，那碗湯換了三個位子。去問他在煩惱什麼"
+    },
+    {
+      "object": "street-table",
+      "at": "b01",
+      "until": "c01",
+      "objective": "帶著沙漏，坐在長桌邊。皮亞每次坐下來，就把時間記下來"
+    },
+    {
+      "object": "pia",
+      "at": "c01",
+      "objective": "紀錄看懂了一半。皮亞又站起來了，這次跟在她後面走走看"
+    }
+  ],
+  "changes": [
+    {
+      "object": "pia",
+      "ending": "told-the-table",
+      "talk": [
+        "「我走我的，你們吃你們的！」皮亞說，「我現在只要說『我去看一下門』，巴特就幫我把湯蓋起來，回來還是熱的！」"
+      ]
+    },
+    {
+      "object": "pia",
+      "ending": "kept-it-quiet",
+      "talk": [
+        "「他們今天說我是在減肥！」皮亞笑得好大聲，「昨天說我腳底會癢。我每天都在等，看他們明天要說什麼！」"
+      ]
+    },
+    {
+      "object": "bart-pear",
+      "talk": [
+        "「椅仔徙去外口彼爿，伊就坐較久矣。」巴特拿湯杓比了比長桌最外面那張椅子，「今天坐了一刻鐘多一點點。我沒有說破，我怕我一說，她又站起來。」"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "一刻鐘從前短一點",
+    "kind": "word",
+    "text": "一刻鐘是十五分鐘，一個小時剛好有四刻。從前的一刻卻比較短。古時候的人用漏刻看時間：壺裡的水一滴一滴漏下去，一支木箭跟著水面移動，箭上刻著一條一條的線，線就叫「刻」。那時候把一天一夜分成一百刻，算起來，一刻只有十四分鐘多一點。後來西方的鐘傳過來，一天二十四個小時，一百刻怎麼分都分不平。到了清朝，就改成一天九十六刻，每個小時分到四刻，一刻才變成整整十五分鐘。現在看時鐘，長針走過三個數字，就是一刻。",
+    "sketch": [
+      "滴水的壺",
+      "刻了線的木箭",
+      "九十六刻"
+    ],
+    "sources": [
+      "https://zh.wikipedia.org/wiki/刻"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "十月十八日中午，長桌邊本來坐著八個人和一條龍。巴特一碗一碗盛湯，盛到皮亞那一碗，他端著碗站在那裡，不知道要放在哪裡。她剛才坐在這一頭，吃了兩口，換到那一頭，現在兩頭都沒有人，椅子還是溫的。",
+      "en": "It's noon on October eighteenth. Bart is holding a bowl of soup, but he doesn't know where to put it. Pia was sitting here, and then there. Now she's gone, and her chair is still warm.",
+      "listen": "warm",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "bart",
+      "expr": "sad",
+      "text": "伊閣走矣。三工矣，連一碗湯都食袂完。……三天都沒有喝完一碗耶。你說，她是不喜歡我的湯，還是不喜歡這裡？",
+      "en": "She's gone again. For three days she hasn't finished one bowl of soup. Is it my soup, or doesn't she like it here?",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "桌子旁邊的人馬上熱心起來。芬恩說，海語有一句話，坐不住的人就是 “ants in her pants”，褲子裡有螞蟻。小龍聽了，把頭伸到皮亞的椅子底下，找了好一會兒，回報說沒有螞蟻，只有半塊麵包皮，牠已經處理掉了。",
+      "en": "Everybody wants to help. \"She has ants in her pants,\" says Finn. The dragon looks under her chair very carefully. There are no ants, only an old piece of bread, and that's gone now too.",
+      "listen": "ants",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "opal",
+      "text": "我看是嫌我的梨硬！她小時候就這樣，坐下來咬一口，跑掉，等軟了再回來。",
+      "en": "My pears are too hard for her, I think! She was like this as a girl. She took one bite, ran away, and came back when it was soft.",
+      "listen": "bite",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "jacob",
+      "expr": "smile",
+      "text": "她本來就坐不住啊。學堂的椅子給她坐壞三張。……不對，是兩張，第三張是我坐壞的。",
+      "en": "She never could sit still. She broke three chairs at school. No, wait. She broke two. I broke the third one.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "你聽下來，覺得還有一個可能，沒有人想說。她在白裡面待過七年多，十五年後又走回來，村子裡只有一扇門是開的。說不定她一點也不喜歡回到這裡，只是不好意思講。巴特把沙漏塞給你，漏完一次剛好一刻鐘，請你幫他弄清楚。",
+      "en": "You can think of another reason, but nobody wants to say it. Maybe she doesn't like being back here. Bart gives you his sandglass. \"It takes a quarter of an hour,\" he says. \"Please find out.\"",
+      "listen": "quarter",
+      "next": "b00"
+    },
+    "b00": {
+      "type": "narration",
+      "text": "你先試了最簡單的辦法。希爾薇借你一條毯子，你把它摺成厚厚的墊子，鋪在皮亞的椅子上。皮亞坐下來，說好軟，說這輩子沒有坐過這麼軟的椅子，說完她彈了兩下，又站起來走了。那一次比平常還要快。",
+      "en": "First you try something easy. Sylvie lends you a blanket, and you make a thick cushion for Pia's chair. \"This is the softest chair of my life!\" says Pia. Then she gets up and leaves even faster than before.",
+      "listen": "cushion",
+      "next": "b00a"
+    },
+    "b00a": {
+      "type": "line",
+      "speaker": "pia",
+      "text": "太軟了不行啦，太軟我會睡著！睡著了還得了！椅子先借小龍，牠看起來很想坐！",
+      "en": "No, no, it's too soft! I might fall asleep, and that would be terrible! Let the dragon have it. I think it wants to sit there!",
+      "listen": "asleep",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "所以不是椅子。你改用沙漏，在長桌邊坐了一天半。皮亞一坐下，你就把沙漏倒過來；她一站起來，你就看看沙子漏了多少，寫在本子上。她說話太快，有一次你忙著聽，忘了倒，那一次就不算。小龍也幫忙記，牠記的是她每次剩下多少東西沒吃。",
+      "en": "So it isn't the chair. You sit at the long table for a day and a half with the sandglass. When Pia sits down, you turn the sandglass over. When she stands up, you write down how much sand has run through. The dragon writes down how much food is left.",
+      "listen": "sand",
+      "next": "p1"
+    },
+    "p1": {
+      "type": "passage",
+      "title": "皮亞坐了多久",
+      "text": "十月十八日、十九日。沙漏漏完一次是一刻鐘。\n\n一、中午，長桌靠裡面的位子，背對著屋子。漏了三分之一。她站起來以前，回頭看了四次。\n二、中午，換到桌子另外一頭，也是背對屋子。漏了不到三分之一。\n三、下午，歐珀家的門檻上。門開著，她靠著門框剝豆子。漏了快一整個。\n四、傍晚，歐珀家裡面的凳子。歐珀嫌風大，把門關上。沙子才剛開始漏，她就站起來，去把門打開，說裡面太熱。那天很冷。\n五、早上，長桌最外面的位子，面對路口，抬頭就是歐珀家的門，門開著。她一面說話一面看著那邊。漏了一大半。\n六、早上，長桌靠裡面，希爾薇坐在她對面，跟她說話，說得很好笑，她也笑了。漏了三分之一。\n\n她每次站起來，都是往屋子那邊走。走一圈回來，她的手指頭上都有白白的灰。\n\n第二次以後，我換了三次位子，想看清楚她在看哪裡。她看的都是我背後。我回頭，背後什麼也沒有，只有屋子。\n\n【別人說的】\n芬恩：褲子裡有螞蟻。（小龍找過了，沒有。）\n歐珀：嫌梨子硬。（第三次她吃了兩顆，都是硬的，還說好脆。）\n巴特：湯不好喝，不然就是椅子太硬。\n雅各：她從小就坐不住，學堂的椅子坐壞兩張。\n小龍：在長桌的那四次，每次都剩下半碗，沒有挑，肉和蘿蔔都有吃。\n我：她可能不喜歡這裡。（這是我猜的，她沒有說過。）",
+      "questions": [
+        {
+          "id": "q7-pia-chair-p1-1",
+          "level": "retrieve",
+          "prompt": "六次裡面，她坐得最久的是哪一次？",
+          "choices": [
+            "坐在長桌最外面，面對路口",
+            "坐在歐珀家裡面，把門關起來",
+            "坐在希爾薇對面，聽她說笑話",
+            "門開著，坐在歐珀家的門檻上"
+          ],
+          "answer": 3,
+          "explanation": "第三次「漏了快一整個」，比第五次的「一大半」還要久。希爾薇那一次聽得很高興，也只有三分之一。"
+        },
+        {
+          "id": "q7-pia-chair-p1-2",
+          "level": "infer",
+          "prompt": "把六次放在一起看，她坐得久不久，最可能跟什麼有關係？",
+          "choices": [
+            "看不看得到那扇打開的門",
+            "椅子的面是硬的還是軟的",
+            "旁邊的人說話好不好笑",
+            "那一餐有沒有她愛吃的"
+          ],
+          "answer": 0,
+          "explanation": "門檻硬硬的，她坐得最久。背對屋子的時候都很短，門一關上，她馬上站起來。面對路口的那次，抬頭就是歐珀家開著的門，也坐了一大半。"
+        },
+        {
+          "id": "q7-pia-chair-p1-3",
+          "level": "interpret",
+          "prompt": "雅各說「她從小就坐不住」。照這份紀錄，這句話可以怎麼看？",
+          "choices": [
+            "一定是假的，因為雅各常常會記錯",
+            "一定是真的，所以就不需要再記下去了",
+            "可能是真的，可是說不出現在的原因",
+            "跟她沒有關係，因為椅子是雅各坐壞的"
+          ],
+          "answer": 2,
+          "explanation": "從前坐不住，現在還是坐不住，兩件事都可以是真的。可是紀錄上她有時坐得久、有時坐得短，還會回頭看、往屋子走，這些「從小就這樣」都沒有辦法說明。"
+        },
+        {
+          "id": "q7-pia-chair-p1-4",
+          "level": "evaluate",
+          "prompt": "記的人把自己猜的也寫進去了。看完紀錄，這個猜測還站得住嗎？",
+          "choices": [
+            "站得住，不喜歡的人才會一直換位子坐",
+            "站得住，因為她說過歐珀家裡太熱了",
+            "站不太住，她每次都往屋子走，沒有往外走",
+            "站不住，因為每個人都說她很喜歡這裡"
+          ],
+          "answer": 2,
+          "explanation": "不喜歡一個地方的人，會往外走。她站起來都是往屋子那邊去，還帶著一手白灰回來。至於她喜不喜歡這裡，沒有人說過，也沒有人問過她。"
+        }
+      ],
+      "next": "b01a"
+    },
+    "b01a": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "我這邊也有紀錄！在長桌的那四次，每次剩半碗，加起來兩碗。我有幫忙記，記完了也有幫忙喝，一點都沒有浪費！",
+      "en": "I kept a record too! She ate at the long table four times, and she left half a bowl each time. That makes two bowls. I wrote it all down, and then I drank it all up!",
+      "listen": "record",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "你看著那幾個字：手指頭上有白白的灰。村子裡什麼東西會沾上白灰？你抬起頭，順著路看過去。八扇門，歐珀家那一扇是開的，木頭是褐色的。另外七扇還關著，白得像沒有寫過字的紙。小龍說，牠昨天也摸過一扇，舔了一下爪子，沒有味道。",
+      "en": "There's white dust on her fingers. Where does it come from? You look down the road. There are eight doors. Opal's is open and brown. The other seven are still shut, and they're as white as paper.",
+      "listen": "dust",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "「我去走一走！」皮亞又站起來了。你沒有叫她坐下，也沒有問她為什麼，你把沙漏放在桌上，跟了過去。她走得好快，你要小跑步才追得上。小龍跟了十步，說牠幫你們看著湯。",
+      "en": "\"I'm going for a walk!\" says Pia, and she's up again. You don't tell her to sit, and you don't ask why. You just go with her. She walks so fast that you have to run.",
+      "listen": "fast",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "走了三圈",
+      "text": "第一圈，她一直在說話。\n\n她說風，說昨天晚上的湯，說芬恩那句螞蟻她聽見了，她要去找他算帳。她一面說，一面沿著屋子走。走到一扇白白的門前面，她伸出手，在門板上摸一下，嘴巴沒有停。再走到下一扇，再摸一下。摸完第七扇，她走回村口，看見歐珀家的門開著，歐珀在裡面切蘿蔔。她把門往外推了推，推到底，靠在牆上，然後在門腳放了一筐梨，剛好擋住。\n\n「風大。」她說。\n\n那天沒有什麼風。你發現那筐梨不是剛剛才放的，地上已經磨出一道印子了。\n\n第二圈，她的話少了一點。\n\n走到學堂隔壁，她停下來。那裡本來有她的屋子，現在屋子沒有了，剩下一級石階，上面長著一層青苔。她站在石階前面，腳沒有踩上去。\n\n「那天晚上，我在裡面織襪子。」她說，「外面好像有人在喊什麼。我想，等一下，等我織完這一排就去看。就一排。我坐著，一針一針織。織完，我站起來，門就推不開了。」\n\n你沒有說話。她也沒有等你說。\n\n「我以前就坐不住，雅各沒有亂講。可是以前我站起來，是要去找人玩。」她把手指頭上的白灰在裙子上抹一抹，「現在我一坐下來，就會覺得，後面有一扇門正在關。我知道沒有，我真的知道。可是我要去看一下才行，看一下就好了。看完，我再回去坐，坐一坐，又會覺得。」\n\n第三圈，她沒有說話。\n\n你們一起走。她摸一扇門，你在旁邊等她。走到第四扇的時候，你也伸手摸了一下，木頭冰冰的，過了一會兒，好像又沒有那麼冰。她看看你，點點頭，往前走。到下一扇，她先停下來，等你的手也放上去，兩個人一起摸，摸完再一起走。她走得比剛才慢，你不用再小跑步了。\n\n走回村口，她在歐珀家的門檻上坐下來，把旁邊的灰拍一拍，拍出一個位子給你。\n\n「你要跟他們說也可以，」皮亞說，「不說也可以。我的嘴巴太忙了，這種話，它每次都來不及說。」",
+      "next": "c01a"
+    },
+    "c01a": {
+      "type": "line",
+      "speaker": "opal",
+      "expr": "surprised",
+      "text": "（在屋子裡喊）那筐梨誰放的？我每天搬進來，每天又跑出去！我還以為是我自己記錯了！",
+      "en": "(calls from inside) Who keeps putting that basket there? I bring it in every day, and every day it goes out again! I thought I was losing my memory!",
+      "listen": "basket",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "你們在門檻上坐了好一會兒，沒有人帶沙漏。歐珀切完蘿蔔，走過來要關門，看了看那筐梨，又看了看你們兩個，她把圍裙拉緊一點，走回去多穿了一件衣服，門就讓它開著。",
+      "en": "You both sit in the doorway for a long time, and nobody has a sandglass. Opal comes to shut the door. She looks at the basket and at the two of you. Then she goes and puts on another coat.",
+      "listen": "coat",
+      "next": "c02a"
+    },
+    "c02a": {
+      "type": "line",
+      "speaker": "pia",
+      "expr": "smile",
+      "text": "你有沒有發現，我今天坐了這麼久！……好啦，我去看一下，馬上回來。真的是馬上！",
+      "en": "Did you notice? I've been sitting here for so long! All right, I'll just go and look. I'll be right back. I really will!",
+      "listen": "notice",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "吃晚餐以前，你跟小龍把皮亞那張椅子搬走，搬到長桌的最外面，緊靠著路。從那裡抬起頭，可以看見村口歐珀家的門，還可以看見一整排屋子。小龍叼著毯子跟在後面，牠說太軟的不要浪費，牠可以墊下巴。巴特拿著湯杓走過來，問你，查出來了沒有，到底是湯，還是椅子？",
+      "en": "Before dinner you move Pia's chair to the very end of the table, next to the road. From there she can see Opal's door and all the other houses. \"Well?\" asks Bart. \"Is it the soup or the chair?\"",
+      "listen": "end",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "choice",
+      "prompt": "大家都在等你說。皮亞還沒有來，她在路的那一頭，正在摸第二扇門。",
+      "options": [
+        {
+          "text": "跟大家說：她要去看看門有沒有關上，看一下就回來",
+          "next": "c05"
+        },
+        {
+          "text": "只跟大家說：她的椅子以後放這裡，其他的不說",
+          "next": "c07"
+        }
+      ]
+    },
+    "c05": {
+      "type": "narration",
+      "text": "你照她說的話說，沒有多加。說完以後，桌子旁邊安靜了好一會兒。芬恩說，那句螞蟻他不要再說了。羅德站起來，沿著屋子走過去，一扇一扇，數了門，走回來坐下，說：「一扇開著，七扇關著，都沒有動。」",
+      "en": "You use her own words and add nothing. The table is quiet for a while. Then Rhodes gets up and walks past all the houses. \"One open, seven shut,\" he says when he comes back. \"None of them has moved.\"",
+      "listen": "moved",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "ending",
+      "endingId": "told-the-table",
+      "title": "吃飯的時候有人去看門",
+      "entry": "皮亞坐不滿一刻鐘，是因為怕背後的門又關起來。我陪她走了三圈，把她的椅子搬到看得見門的地方。她說可以說，我就跟大家說了。從那天起，吃飯吃到一半，總有人站起來說：「我去看一下，妳坐著。」皮亞說不用啦，不過那天她喝完了一整碗湯。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 20
+        }
+      ]
+    },
+    "c07": {
+      "type": "narration",
+      "text": "「就這樣？」巴特問。你說就這樣。大家看看那張椅子，又猜了起來。芬恩說外面涼快，歐珀說外面離她的梨比較近，雅各說他早就想到了，可是想不起來自己想到什麼。皮亞從後面走過來，聽了半天，笑得扶著桌子。",
+      "en": "\"Is that all?\" asks Bart. \"Yes,\" you say, \"that's all.\" So everybody starts to guess again. \"It's cooler there,\" says Finn. Pia comes up behind them. She listens for a while, and she laughs and laughs.",
+      "listen": "guess",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "ending",
+      "endingId": "kept-it-quiet",
+      "title": "椅子搬到長桌最外面",
+      "entry": "皮亞的椅子換到長桌的最外面，抬頭就看得見門。為什麼要換，我沒有說，巴特問了兩次就不問了。大家還是每天猜，猜得一天比一天離譜。皮亞坐下來，看一眼路口，喝一口湯，再看一眼。沙漏漏完的時候，我看見了，沒有告訴她。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 20
+        }
+      ]
+    }
+  }
+}

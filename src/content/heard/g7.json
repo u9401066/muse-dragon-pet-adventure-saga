@@ -268,6 +268,11 @@
     {"n":265,"at":"ch-g7-wind-from-east/b10","en":"Maree reads the paper two times and gives it back.","zh":"瑪芮把那張紙讀了兩遍，再還回去。","own":true,"w":["two","二","兩"],"x":[["three","三"],["four","四"],["five","五"]],"o":["a40123546789","s11023456789","d20132456789"]},
     {"n":266,"at":"ch-g7-wind-from-east/b24","en":"I did not count how fast the people walk.","zh":"我沒有算大家走得多快。","own":true,"w":["walk","走"],"x":[["eat","吃"],["run","跑"],["write","寫"]],"o":["n2013245678","a5012346758","d6012345768"]},
     {"n":267,"at":"ch-g7-wind-from-east/b26","en":"One village has a man with one leg.","zh":"有一個村子，有一位先生只有一條腿。","own":true,"w":["leg","腿","一條腿"],"x":[["arm","手臂","一隻手臂"],["eye","眼睛","一隻眼睛"],["tooth","牙齒","一顆牙齒"]],"o":["p501234675","d301243567","v201342567"]},
-    {"n":268,"at":"ch-g7-wind-from-east/b59","en":"You ask if the book is good.","zh":"你問她，那本書好不好。","own":true,"w":["book","書","那本書"],"x":[["soup","湯","那碗湯"],["song","歌","那首歌"],["boat","船","那艘船"]],"o":["d20134256","d30124356","b50123465"]}
+    {"n":268,"at":"ch-g7-wind-from-east/b59","en":"You ask if the book is good.","zh":"你問她，那本書好不好。","own":true,"w":["book","書","那本書"],"x":[["soup","湯","那碗湯"],["song","歌","那首歌"],["boat","船","那艘船"]],"o":["d20134256","d30124356","b50123465"]},
+    {"n":269,"at":"q7-one-well/d08","en":"What about the frog?","zh":"青蛙呢？","own":true,"w":["frog","青蛙"],"x":[["bucket","水桶"],["rope","繩子"],["goat","山羊"]]},
+    {"n":270,"at":"q7-robbie-age/e05","en":"And what about the sweets?","zh":"那糖呢？","own":true,"w":["sweets","糖"],"x":[["shoes","鞋子"],["pears","梨子"],["stones","石頭"]]},
+    {"n":271,"at":"q7-three-eggs/c04","en":"But didn't you borrow them just last month?","zh":"你不是上個月才借的嗎？","own":true,"w":["month","月","上個月"],"x":[["week","星期","上個星期"],["year","年","去年"],["night","晚上","昨天晚上"]]},
+    {"n":272,"at":"q7-finn-needles/a04","en":"Is it because your socks smell?","zh":"會不會是你的襪子有味道？","own":true,"w":["socks","襪子"],"x":[["hat","帽子"],["bread","麵包"],["sheep","羊"]]},
+    {"n":273,"at":"q7-grafted-pear/e11","en":"Will it be afraid of the ground here?","zh":"那它會不會怕這裡的土？","own":true,"w":["ground","土"],"x":[["wind","風"],["water","水"],["dark","黑"]]}
   ]
 }

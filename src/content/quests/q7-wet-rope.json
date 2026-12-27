@@ -1,0 +1,714 @@
+{
+  "questId": "q7-wet-rope",
+  "title": "下雨以後繩子短了七步",
+  "curriculum": [
+    "數 N-7-3",
+    "數 N-7-5"
+  ],
+  "grade": 7,
+  "thread": "daily",
+  "status": "published",
+  "zone": "pear-pass",
+  "giver": "托維",
+  "note": "第七個早上，白本來應該更遠了。你一看，紅布停在正二。昨天明明還在正九。你喊了一聲，全營地開始收帳篷。",
+  "needs": [
+    "done:m7-count-yourselves"
+  ],
+  "cast": {
+    "tovi": "托維",
+    "rhodes": "羅德",
+    "bruno": "布魯諾",
+    "hagen": "哈根",
+    "dutch": "達奇",
+    "flo": "芙洛阿嬤"
+  },
+  "beats": [
+    {
+      "object": "tovi-rope",
+      "at": "a01",
+      "until": "b01",
+      "objective": "十月十四日天剛亮，今天是最重要的第七個早上。跟托維一起去看紅布停在哪裡"
+    },
+    {
+      "object": "camp-lamp",
+      "at": "b01",
+      "until": "c01",
+      "objective": "全營地都在收帳篷。托維叫你不要跑，先去看繩子綁住的那一頭"
+    },
+    {
+      "object": "pass-gate",
+      "at": "c01",
+      "until": "d01",
+      "objective": "繩子不能信了。拿一根不會縮的木尺，跟大人一起從門檻重新量"
+    },
+    {
+      "object": "pass-cairn",
+      "at": "d01",
+      "until": "d04",
+      "objective": "大家在西邊的彎道等消息。跟希爾薇一起去叫他們回來"
+    },
+    {
+      "object": "camp-list",
+      "at": "d04",
+      "objective": "回到營地，太陽已經出來了。名冊前面，有人從剛才就在數人"
+    }
+  ],
+  "adds": [
+    {
+      "id": "tovi-rope",
+      "kind": "npc",
+      "sprite": "woman",
+      "name": "托維",
+      "at": [
+        18,
+        9
+      ],
+      "when": "before",
+      "talk": [
+        "「新的麻繩，一百步。」托維說，「每一步打一個結，我自己打的，打到手指都破皮。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "pass-cairn",
+      "talk": [
+        "石堆疊得比從前整齊。最上面多了一顆扁扁的，有一點魚味。大家說，不要拿，要拿的人還在裡面。",
+        "下過雨的早上，總有人繞過來看一眼，石堆有沒有倒。倒了就疊回去，疊在原來那個圓印子裡。"
+      ]
+    },
+    {
+      "object": "white-stakes",
+      "talk": [
+        "木樁旁邊立了一塊小牌子：「紅布只能告訴你紅布在哪裡。」底下是小孩補的字：「要走過去量。大人陪。」"
+      ]
+    },
+    {
+      "object": "hagen",
+      "talk": [
+        "「昨天早上我扛著六床棉被，跑得比元帥還快。」哈根說，「後來發現有五床是別人的。都怪繩子。」"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "繩子溼了為什麼變短",
+    "kind": "why",
+    "text": "麻繩是把很多細細的植物纖維扭在一起做成的。纖維吸了水會變胖，扭成一圈一圈的線就被撐開，整條繩子反而變粗、變短。新的繩子第一次淋溼，縮得最明顯，有的繩子十公尺會短掉好幾十公分，縮多少，要看是什麼材料、扭得多緊。所以從前的人搭帳篷，下雨以前要把麻繩放鬆一點，不然繩子一縮，會把木樁拔起來。現在的帳篷多半用尼龍或聚酯做的繩子，情形又不一樣。量長度的時候，先想想你手上的尺，會不會自己變。",
+    "sketch": [
+      "乾的時候",
+      "纖維吸水變胖",
+      "繩子變短"
+    ],
+    "sources": [
+      "https://rightrope.com/blog/so-whats-manila-rope-its-rich-history-top-3-uses-and-more/",
+      "https://www.iropes.com/blog/insights-4/best-rope-material-for-outdoor-use-manila-rope-guide-710"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "十月十四日。你醒得比誰都早。今天是第七個早上，只要再點一次名，一個也不漏，白也沒有往回走，明天就可以出發了。昨天夜裡下了整晚的雨，剛剛才停，帳篷外面全是白茫茫的霧，連自己的手都看不清楚。",
+      "en": "October fourteenth. You wake up before everyone. This is the seventh morning. If nothing goes wrong today, you can leave tomorrow. It rained all night, and now there is thick fog outside.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "tovi",
+      "text": "早。鞋子穿好，地上滑。……我一晚上沒有睡好。第七天，我不喜歡第七天。",
+      "en": "Good morning. Put your shoes on, it's slippery. I didn't sleep well. I don't like day seven.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "昨天傍晚，托維換了一個新辦法。她說白多半在夜裡動，可是昨天是陰天，守夜的人坐在門裡面，看不到第九根木樁那麼遠。所以她搓了一條一百步長的新麻繩，一頭綁在營地中間的燈桿上，另一頭綁一塊紅布，一直拉到門外，放在白的邊邊。",
+      "en": "Last evening, Tovi tried something new. She made a rope a hundred steps long. One end is tied to the lamp pole in the camp. At the other end is a red cloth, right at the edge of the white.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "繩子沿著石牆的牆腳走，出了門再順著木樁，不會有人從那裡過。沿路還綁了白布條，免得有人絆倒。她說，巴特晾抹布的繩子碰到白，就短了一截。所以天一亮，看紅布停在第幾根木樁，就知道白有沒有過來。昨天放好的時候，紅布在正九。",
+      "en": "The rope runs along the foot of the wall and then beside the posts, where nobody walks. There are white strips on it, too, so that no one falls over it. When the white touched Bart's clothesline, it got shorter. So the red cloth will tell them if the white has moved. Last evening, it was at plus nine.",
+      "listen": "shorter",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "你走到門口，不踏過門檻，扶著門往外看。霧好濃，第三根木樁後面就什麼都沒有了。可是你看見紅布了。它溼答答地垂在地上，就在第二根木樁旁邊。你又數了一次。一，二。",
+      "en": "You stop at the door and look out. Beyond the third post, you can see nothing. But you can see the red cloth. It is lying next to the second post. You count again. One, two.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "choice",
+      "prompt": "紅布停在正二。白站在兩步外面。你怎麼辦？",
+      "options": [
+        {
+          "text": "先轉頭找托維，小聲跟她說",
+          "next": "a07b"
+        },
+        {
+          "text": "大喊：「正二！它進來了！」",
+          "next": "a07a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-rope-shouted"
+            }
+          ]
+        }
+      ]
+    },
+    "a07a": {
+      "type": "narration",
+      "text": "你的聲音比你想的還要大。「正二！它進來了！」回音撞到關樓，又彈回來一次。第一頂帳篷的門簾掀開了，第二頂，第三頂。有人問，正多少？有人回答，正二！第三個人聽成負二。",
+      "en": "Your voice is louder than you thought. \"Plus two! It's coming in!\" One tent opens, then another. \"Plus what?\" \"Plus two!\" The third person hears \"minus two.\"",
+      "next": "a08"
+    },
+    "a07b": {
+      "type": "narration",
+      "text": "你小聲跟托維說了。可是霧裡面，小聲也傳得很遠。旁邊帳篷裡有人坐起來，問，正二？隔壁的人說，什麼正二？再隔壁的人聽成負二，掀開門簾就喊：「進來了！白進來了！」",
+      "en": "You whisper it to Tovi. But a whisper goes a long way in the fog. \"Plus two?\" says someone in a tent. \"Plus what?\" says the next. The third person hears \"minus two\" and shouts, \"It's in! The white is in!\"",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "人先走，東西後走。往西，到第一個彎。報數！",
+      "en": "People first, things later. Go west to the first bend. Count off!",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "昨天是九耶！一個晚上走了七步！它是不是知道今天是第七天？",
+      "en": "Yesterday it was nine! It came seven steps in one night! Does it know that today is day seven?",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "你在心裡減了一次，手心就出汗了。這十幾天，它從來沒有一次走過那麼多。你一直想，是誰漏掉了？昨天早上明明每一個人都喊了。還是有人吵架，沒有說？要是這樣，就要從頭再數七天。",
+      "en": "You do the sum in your head, and your hands get wet. It has never moved so far in one night. Who was missed? Everyone called out their names yesterday. If something went wrong, you must start again from day one.",
+      "listen": "sum",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "全營地往西邊跑",
+      "text": "羅德只喊了一聲，營地就動起來了。\n\n大家做得其實很好。十月四日那一次，誰也不知道要往哪裡走，這一次每一頂帳篷都知道。大的牽小的，兩個人一組，看著彼此的背。問題是霧太濃了，牽到的不一定是自己家的那一個。\n\n「姊姊！姊姊在哪裡？」\n\n「我在這裡！你牽的是誰？」\n\n「我是達奇。」達奇很老實地說。他四十幾歲了，被一位阿姨牽著跑了三十步，也不好意思說。\n\n巴特揹著鍋子。你沒有看錯，他把大鍋子倒過來扣在背上，走起路來像一隻很大的烏龜。鍋子裡還有昨天的湯，所以他後面跟著一條細細的湯，再後面跟著小龍。\n\n哈根扛著六床棉被，從你面前跑過去，只看得到兩隻腳。\n\n「芙洛阿嬤！」有人喊。\n\n「我在這裡啦！我坐在車子上！」芙洛阿嬤說，「推我的是哪一個？」\n\n「我也不知道！」推車的人說，「我本來要推麵粉！」\n\n「那你推得很穩。」芙洛阿嬤說，「繼續推。」\n\n一個一個名字在霧裡面飛來飛去，有人喊，有人應，應的人又去喊下一個。你站在路邊數，一頂帳篷、兩頂帳篷，數到後來你也跟著喊。沒有聽到回答的，就喊第二次。只有一個人，喊到第四次才應，他在找鞋子。\n\n隊伍走到第一個彎，前面忽然停住了。霧裡走出一個人，扁擔上挑著三個籃子，滿滿的魚，走了三天的路，鞋子都磨白了。\n\n「你們要去哪裡？」布魯諾問。\n\n沒有人停下來回答他。他看看左邊，看看右邊，六十幾個人從他兩邊跑過去，有棉被，有烏龜，有一條龍。布魯諾把扁擔轉了一個方向，跟著跑起來。\n\n他跑了一百多步，才跑到羅德旁邊，喘著氣問：\n\n「不好意思，我們在逃什麼？」",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "你沒有跟著跑。托維拉住你的袖子，她的手很冰，可是沒有發抖。希爾薇站在門口守著，手上拿著另一條繩子，她說她看著門，有事就喊。托維把板子塞給你，叫你先看，看哪裡怪怪的。",
+      "en": "You don't run. Tovi is holding your sleeve. Sylvie stands guard at the door. \"Look at the board,\" says Tovi. \"Something is wrong here. Find it.\"",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "托維的板子，和板子背面",
+      "text": "【正面】\n（門檻是零，往外是正，往裡面是負。一步八十公分。）\n十月八日　＋4\n十月九日　＋5　（這個「5」是小孩寫的，寫反了，我描過。）\n十月十日　＋6\n十月十一日　＋7　點名，一個不漏。\n十月十二日　＋8　有人睡過頭，光著腳趕上了。一個不漏。\n十月十三日　＋9　點名，一個不漏。傍晚改用新繩子，紅布放好，在＋9。夜裡下大雨。\n十月十四日　＋2？　紅布在第二根木樁旁邊。霧很濃，白的邊邊看不到。這六天，它每天都只動一步。\n\n【背面。新繩子的做法，寫給以後要做的人】\n材料：新的麻，沒有用過，沒有淋過雨。\n長度：從燈桿到紅布，剛好一百步，也就是八千公分。\n記號：每一步打一個結，共一百個結。最後一個結綁紅布。\n架子：不要從路中間過，沿著牆腳拉，放在四十五根矮叉子上，不要綁死，拉它就會動。每隔幾步綁一條白布條，免得有人絆倒。\n用法：晚上太黑看不見的時候，不用派人走到門外，天亮看一眼紅布就好。燈桿那一頭不會動。白要是碰到繩子，繩子會少掉一截，紅布就會往門裡面退。\n\n【最底下，今天早上寫的，字很急】\n要是白吃掉七步，那繩子剩下九十三步。\n紅布本來綁在最後一個結上。被吃掉的，應該是最外面那一段。\n那紅布怎麼還在？布上面連一個小洞也沒有。",
+      "glossary": [
+        {
+          "word": "麻",
+          "meaning": "一種植物，莖裡面的皮很韌，可以搓成繩子。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q7-wet-rope-p01-1",
+          "level": "interpret",
+          "prompt": "托維為什麼要特別寫「燈桿那一頭不會動」？",
+          "choices": [
+            "提醒守夜的人，有事先到燈桿旁邊集合",
+            "表示燈桿很牢，風再大也不會把燈吹倒",
+            "這樣紅布一退，就知道不是那一頭鬆掉了",
+            "這樣不用走到門口，在燈桿旁邊就看得到"
+          ],
+          "answer": 2,
+          "explanation": "一頭不會動，紅布要是往門裡面退，原因就只剩下兩種：外面那一頭出了事，或是繩子自己變了。先把一頭固定住，才有辦法往下查。"
+        },
+        {
+          "id": "q7-wet-rope-p01-2",
+          "level": "infer",
+          "prompt": "十月十三日到十四日，如果紅布的位置就是白的位置，白動了多少？",
+          "choices": [
+            "負七步，往門裡面走了七步",
+            "正七步，往門外面退了七步",
+            "負十一步，已經走到門裡面了",
+            "正二步，比昨天多退了兩步"
+          ],
+          "answer": 0,
+          "explanation": "正二減正九等於負七，負的表示往門裡面走。不過這句話前面有一個「如果」，紅布是不是真的在白的邊上，還沒有人看到。"
+        },
+        {
+          "id": "q7-wet-rope-p01-3",
+          "level": "evaluate",
+          "prompt": "最底下問「那紅布怎麼還在？」，為什麼是很重要的問題？",
+          "choices": [
+            "因為紅布要是不見了，今天早上就沒有數目可以寫",
+            "因為紅布溼了會變重，可能把繩子往下拉",
+            "因為紅布在霧裡很難認，說不定看到的是別的東西",
+            "因為最外面被吃掉的話，紅布應該最先不見"
+          ],
+          "answer": 3,
+          "explanation": "白從外面過來，先碰到的是綁著紅布的那一頭。紅布好好的，「繩子被吃掉」這個說法就說不通，要再找別的原因。"
+        }
+      ],
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "你和托維沿著繩子走，一直走到燈桿。她數左邊的叉子，你數繩子上的結。繩子溼透了，摸起來硬硬的，比昨天粗了一圈。九十八，九十九，一百。最後一個結上，綁著紅布。",
+      "en": "You and Tovi walk along the rope and count the knots. The rope is wet and hard, and it feels thicker than yesterday. Ninety-eight, ninety-nine, one hundred. The red cloth is on the last one.",
+      "listen": "thicker",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "tovi",
+      "text": "一百個。……一個也沒有少。那它是怎麼短的？",
+      "en": "A hundred. Not one is missing. Then how did it get shorter?",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "不是被咬掉，那就是縮起來了！我泡完水，尾巴也會縮起來一點。",
+      "en": "If nobody bit it off, then it shrank! My tail gets a little shorter after a bath, too.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "托維從腰帶上抽出一根木尺，剛好一步長，八十公分，她在星塔用了十六年。你把尺貼在兩個結中間。尺比繩子長。第一個結對齊了，第二個結卻不到尺的盡頭，還差一段，差不多有三根手指寬。",
+      "en": "Tovi has a wooden ruler, just one step long. It's eighty centimeters. You hold it between two knots. The first knot is at zero, but the second one is about three fingers short of the end.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "tovi",
+      "text": "七十四公分，再多半公分。每一步，都短了五公分半。",
+      "en": "Seventy-four and a half. Each step is five and a half centimeters too short.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "choice",
+      "prompt": "每一步短五公分半，一百步一共短了多少？大約是幾步？",
+      "options": [
+        {
+          "text": "五百五十公分，大約是七步",
+          "next": "b08"
+        },
+        {
+          "text": "五十五公分，還不到一步",
+          "next": "b07x"
+        },
+        {
+          "text": "五百五十公分，大約是五步半",
+          "next": "b07x"
+        }
+      ]
+    },
+    "b07x": {
+      "type": "narration",
+      "text": "你在板子上再算一次。五公分半，一百個，是五百五十公分。一步是八十公分，七步就是五百六十。你把木尺一尺一尺在地上排過去，排到第七尺，剛好差不多。小龍用尾巴幫你壓著起點。",
+      "en": "You work it out again on the board. A hundred times five and a half is five hundred and fifty centimeters. One step is eighty. You put the ruler down again and again. It comes to about seven steps.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "七步。你抬起頭，看著托維，托維也看著你。昨天紅布在正九，繩子縮了七步，紅布就被拉回到正二。白沒有過來。從頭到尾，在動的都是這條繩子。",
+      "en": "Seven steps. You look at Tovi, and she looks at you. The cloth was at plus nine. The rope pulled it back seven steps, to plus two. The white didn't come in. It was the rope that moved.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "tovi",
+      "text": "我只試過乾的。昨天搓好就拿來用，沒有想到會下雨。……我量了十六年的天氣，忘了繩子也在外面。",
+      "en": "I only tried it dry. I've measured the weather for sixteen years, and I forgot that my rope was out in the rain, too.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "choice",
+      "prompt": "大家還在往西邊走。你想馬上跑去喊他們回來。",
+      "options": [
+        {
+          "text": "先請人去說：「可能是繩子，先停在彎道那裡等消息。」",
+          "next": "b11a"
+        },
+        {
+          "text": "先量清楚再說。剛剛就是沒有看清楚，才害大家跑的",
+          "next": "b11b"
+        }
+      ]
+    },
+    "b11a": {
+      "type": "narration",
+      "text": "哈根扛著棉被跑回來看情況，剛好碰到你們。你請他去傳話。他記下來了：「可能是繩子，還不一定。停在彎道，不要拆帳篷。」他念了兩遍，丟下棉被，轉身就跑，跑得好快，原來沒有棉被他可以跑這麼快。",
+      "en": "Hagen comes back with his blankets to see what is going on. You ask him to take a message. \"Maybe it's the rope. We aren't sure yet. Wait at the bend.\" He drops the blankets and runs.",
+      "next": "c01"
+    },
+    "b11b": {
+      "type": "narration",
+      "text": "你忍住了。喊錯一次，大家收帳篷；喊錯兩次，以後就沒有人要聽了。你聽著霧裡面那些腳步聲愈來愈遠，心裡很急，可是你把木尺抱緊，跟著托維往門口走。",
+      "en": "You hold it in. Shout wrong once, and people pack their tents. Shout wrong twice, and nobody will listen again. The footsteps in the fog get farther away. You hold the ruler and follow Tovi to the door.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "門口的霧還是很濃。繩子的事想通了，可是白到底在哪裡，還是沒有人看見。希爾薇把一條乾的繩子綁在自己腰上，另一頭交給羅德。羅德已經把大家帶到彎道，一個人走回來了。你站在門檻裡面，負責記。",
+      "en": "The fog is still thick at the door. You understand the rope now, but nobody has seen the white yet. Sylvie ties a dry rope around her waist. Rhodes holds the other end. You stay inside the door and write.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我拿木尺，貼著地，一尺接一尺往外量。我走一步報一次。我要是不出聲，你就叫我的名字，大聲叫。",
+      "en": "I'll lay the ruler on the ground, again and again, going out. I'll call each step. If I go quiet, call my name, loudly.",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "這一次要怎麼量才靠得住？照順序排好",
+      "items": [
+        "先確定木尺是乾的木頭，長度沒有變",
+        "把尺的一頭對準門檻，從零開始",
+        "一尺接著一尺往外放，中間不留空",
+        "每放一尺就報一次，裡面的人記下來",
+        "走到真的看見白，才停下來寫數目"
+      ],
+      "hint": "先檢查尺，再從零開始，看到了才能寫",
+      "explanation": "尺先檢查過，起點要對準零，中間不可以跳。最重要的是最後一步：上一次寫的是紅布在哪裡，這一次要寫白在哪裡。",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "「正一。」「正二。」紅布就在她腳邊。她沒有停。「正三。」你看不見她了，只看得見繩子一點一點從羅德手裡滑出去。小龍伸長脖子去聞那片霧，舔了一下鼻子，忽然咦了一聲。",
+      "en": "\"Plus one.\" \"Plus two.\" The red cloth is by her foot, but she doesn't stop. \"Plus three.\" Now you can't see her. The dragon puts its nose into the fog and licks it.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "溼的！這個是溼的！白不是溼的，白舔起來什麼都沒有！這是霧！普通的霧！",
+      "en": "It's wet! The white isn't wet! The white doesn't taste like anything! This is fog! Just plain old fog!",
+      "listen": "fog",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "正四。正五。你把手伸出門檻，手背上馬上沾了一層細細的水珠，涼涼的。從昨天夜裡到現在，誰也沒有想到要摸一下。正六。正七。正八。她的聲音愈來愈遠，可是每一聲都聽得很清楚。",
+      "en": "Plus four. Plus five. You put your hand out, and it is covered with tiny drops of water. Nobody thought of touching it. Plus six, plus seven, plus eight. Her voice gets farther away, but it is clear.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "正九。昨天到這裡就停了。你的炭筆停在板子上。然後霧裡面，希爾薇喊：「正十！我看到了，在這裡！乾的，沒有味道，站得好好的！」羅德把繩子握緊，沒有笑，可是他的眉毛鬆開了。",
+      "en": "Plus nine. That was yesterday's number. Your pen stops. Then Sylvie calls from the fog. \"Plus ten! I can see it! It's right here!\" Rhodes doesn't smile, but his face relaxes.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "tovi",
+      "text": "……正十。比昨天多一步。今天是，正十。",
+      "en": "Plus ten. That's one step more than yesterday. Today it's plus ten.",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "十月十四日早上，兩次量的紀錄",
+      "text": "【第一次。天剛亮。用繩子】\n量的人：沒有人走出去，只從門口看紅布。\n看到的：紅布在第二根木樁旁邊。\n寫的：＋2。\n結果：全營地跑到西邊的彎道。六十幾個人，一條龍，兩輛車，一個背在背上的鍋子。沒有人受傷，有一個人掉了一隻鞋。\n\n【第二次。太陽出來以前。用木尺】\n量的人：希爾薇走出去，羅德拉繩子，我在門檻裡面記。\n木尺有沒有變：跟門板上刻的一步比過，一樣長。\n看到的：第二根木樁旁邊有紅布，沒有白，只有霧。霧是溼的。走到第十根木樁，才看見白。白是乾的，碰到手上沒有水。\n寫的：＋10。\n\n【為什麼差這麼多】\n繩子上一百個結都在，沒有斷，也沒有被吃掉。繩子比昨天粗，摸起來比較硬。\n乾的時候，結跟結中間八十公分。淋了一夜的雨，剩下七十四公分半。\n一步只差五公分半，看不出來。一百步加起來，差了五百五十公分，快要七步。\n這條繩子是第一次淋溼。晒乾以後會不會長回來，不知道，今天晒晒看。\n\n【今天早上寫錯的字】\n「白在＋2」。要改成「紅布在＋2」。\n我看見的是紅布。後面那一句，是我自己加上去的。\n第一個聽見的人，是聽我說的，第二個人聽第一個人說的，傳到第三個人，變成負二。一個字也沒有人故意說錯。",
+      "questions": [
+        {
+          "id": "q7-wet-rope-p02-1",
+          "level": "retrieve",
+          "prompt": "第二次量以前，她們怎麼確定木尺沒有變？",
+          "choices": [
+            "把木尺拿去淋雨，再看看有沒有縮短",
+            "請羅德用腳步從頭走一次來比較",
+            "跟門板上刻好的一步比一比，一樣長",
+            "數一數木尺上面打的結有沒有少"
+          ],
+          "answer": 2,
+          "explanation": "紀錄寫「跟門板上刻的一步比過，一樣長」。尺也要先檢查，才能拿來檢查別的東西。"
+        },
+        {
+          "id": "q7-wet-rope-p02-2",
+          "level": "infer",
+          "prompt": "用繩子量的結果和用木尺量的結果，相差幾步？白其實往哪一邊動了？",
+          "choices": [
+            "差八步；白比昨天多退了一步",
+            "差七步；白比昨天多進了七步",
+            "差十二步；白停在原來的地方",
+            "差八步；白比昨天多進了八步"
+          ],
+          "answer": 0,
+          "explanation": "正十減正二，差八步。昨天是正九，今天真的在正十，所以白往外多退了一步，紅布卻因為繩子縮短被拉回來七步。"
+        },
+        {
+          "id": "q7-wet-rope-p02-3",
+          "level": "interpret",
+          "prompt": "寫紀錄的人為什麼要把「白在＋2」改成「紅布在＋2」？",
+          "choices": [
+            "因為紅布的紅色，比白更容易讓人看清楚",
+            "因為正二的木樁插歪了，要重新插一次",
+            "因為他想把喊錯的責任推給那一塊紅布",
+            "因為他看到的只有紅布，白的位置是猜的"
+          ],
+          "answer": 3,
+          "explanation": "紅布真的在那裡，這句沒有錯。從紅布在哪裡推到白在哪裡，中間要靠繩子沒有變，偏偏繩子變了。"
+        },
+        {
+          "id": "q7-wet-rope-p02-4",
+          "level": "evaluate",
+          "prompt": "把板子背面的做法和這一份紀錄放在一起看，下次要用這條繩子，最該先做什麼？",
+          "choices": [
+            "把一百個結打得更緊，免得鬆掉",
+            "先淋溼、量一次，知道會變多少再用",
+            "換成更長的繩子，兩百步比較安全",
+            "叉子全部綁死，讓繩子不能動"
+          ],
+          "answer": 1,
+          "explanation": "做法上只寫了新的麻、沒有淋過雨，沒有人試過溼的會怎麼樣。先知道它會變多少，或是改掛在淋不到雨的地方，才敢相信它說的數目。"
+        }
+      ],
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "叫他們回來。……叫的時候，說清楚一點。",
+      "en": "Call them back. And this time, say it clearly.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "你、小龍和希爾薇一路跑到彎道。大家本來坐在路邊等消息，現在全部站起來了，棉被抱在胸前，排成歪歪的一條，正往山下走。隊伍後面有一個灰灰的東西跑過來，跑過去，跟趕羊一樣。",
+      "en": "You run to the bend with Sylvie and the dragon. Everyone was sitting there, waiting for news. Now they are walking down the hill in a long, crooked line. Something gray is running back and forth behind them, like a sheepdog.",
+      "listen": "sheepdog",
+      "next": "d01a"
+    },
+    "d01a": {
+      "type": "line",
+      "speaker": "dutch",
+      "text": "我只是停下來喘一口氣，牠就頂我的屁股！頂了兩次！",
+      "en": "I only stopped to catch my breath, and it pushed me from behind! Twice!",
+      "next": "d01b"
+    },
+    "d01b": {
+      "type": "narration",
+      "text": "那是一隻石頭疊成的狗。昨天夜裡的大雨把路邊的石堆沖倒了，石頭滾了一地，剩下的站起來，就成了牠。牠看見六十幾個人往西邊跑，高興得不得了，頂一下巴特的鍋子，噹，頂一下麵粉車，車子又往前走了好幾步。",
+      "en": "It is a dog made of stones. Last night's rain knocked down the old pile of stones beside the road, and what was left stood up. Sixty people going west! It is so happy. It pushes Bart's pot, and the pot rings like a bell.",
+      "next": "d01c"
+    },
+    "d01c": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "牠站錯彎了。前面那條溝昨天夜裡漲水，再走就到溝邊。……大家停！牽好旁邊的人，一步都不要動！",
+      "en": "It's at the wrong bend. There's a deep ditch down there, full of rain. Everyone, stop! Hold on to the person next to you, and don't move!",
+      "listen": "ditch",
+      "next": "d01d"
+    },
+    "d01d": {
+      "type": "narration",
+      "text": "大家停了，狗急了。牠繞著隊伍打轉，石頭一顆一顆往下掉，掉一顆，就更不知道該往哪裡走。你看見牠胸口刻著字，被泥水糊住了一半。一個記號，讓雨帶到不對的地方去，你今天早上已經看過一次了。你說，我去念給牠聽。希爾薇舉起盾牌，站到你前面。",
+      "en": "The people stop, and the dog gets worried. It runs around them, and with every step it loses a stone. There are words on its chest, half covered with mud. A mark in the wrong place, because of the rain. You have already seen one of those this morning. \"I'll read its name to it,\" you say. Sylvie steps in front of you with her shield.",
+      "next": "d01f"
+    },
+    "d01f": {
+      "type": "battle",
+      "foe": "cairn-hound",
+      "tune": {
+        "level": 7
+      },
+      "next": "d01g"
+    },
+    "d01g": {
+      "type": "narration",
+      "text": "「疊石為記，引人下山。」你念完，掉下來的石頭咔咔咔地滾回去，一顆一顆坐好。狗的耳朵立起來了。牠看看隊伍，看看路，低頭走回彎道旁邊那一塊沒有長草的圓印子，轉了一圈，坐下來，不動了。",
+      "en": "You read its name to the end, and the stones roll back into place, one by one. The dog lifts its ears. It looks at the people and at the road. Then it walks back to a round spot at the bend where no grass grows, turns around once, and sits down.",
+      "next": "d01h"
+    },
+    "d01h": {
+      "type": "line",
+      "speaker": "flo",
+      "text": "難怪。我坐在車子上想，這個推車的，怎麼愈推愈有力氣。",
+      "en": "So that's why. I was sitting on that cart and thinking, \"This young man gets stronger and stronger.\"",
+      "next": "d01i"
+    },
+    "d01i": {
+      "type": "narration",
+      "text": "牠背上還缺了幾顆。大家彎下腰去找，在草裡，在車輪底下，布魯諾在魚籃底下也找到一顆。有人說，這是從前進關的人放的，出來的時候要自己拿走。說完，誰也沒有再說話，疊得比剛才更慢，更小心。",
+      "en": "A few stones are still missing. People look for them in the grass and under the wheels. Bruno finds one under his fish. \"People left these when they went in,\" says someone. \"They were going to take them back on the way out.\" After that, nobody talks. They put the stones back very slowly.",
+      "next": "d01j"
+    },
+    "d01j": {
+      "type": "narration",
+      "text": "霧慢慢散了，太陽照下來，每個人身上都是泥巴。六十幾個人站在路邊，一起轉過來看你，等你說白到底在哪裡。你站到旁邊的大石頭上，深深吸了一口氣。",
+      "en": "The fog is going away, and you can see mud on everybody. Sixty people turn to you and wait. Where is the white? You climb on a big stone and take a deep breath.",
+      "next": "m01"
+    },
+    "m01": {
+      "type": "mend",
+      "prompt": "先說剛才錯在哪裡，再說白真的在哪裡。把話排好，讓最後一排也不會聽錯",
+      "title": "你站在石頭上喊的話",
+      "cols": 1,
+      "pieces": [
+        "剛才寫正二，",
+        "量的是紅布。",
+        "繩子淋溼，縮短了。",
+        "白在正十，",
+        "比昨天遠一步。",
+        "可以回去吃早餐了。"
+      ],
+      "explanation": "先把錯的那個數目拿出來，說清楚量到的是什麼、為什麼會錯，再說白真的在哪裡，是遠了還是近了。最後說現在可以做什麼。",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "沒有人說話。然後達奇問：「所以，我們在躲一條繩子？」有一個人先笑出來，接著是第二個。巴特想坐下來笑，忘了背上還有鍋子，整個人往後仰，四隻手腳在空中划來划去，三個人才把他扶起來。",
+      "en": "Nobody speaks. Then Dutch asks, \"So... we ran away from a rope?\" Someone laughs, and then everyone does. Bart tries to sit down and forgets the pot on his back. It takes three people to pull him up.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "bruno",
+      "text": "我走了三天，就為了跟你們一起跑一百步？……好，我記得了。以後我會先問，再跑。",
+      "en": "I walked for three days, just to run a hundred steps with you? All right. Next time I'll ask first and run later.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "可是今天早上還沒有點名耶！第七天！太陽都出來了，來得及嗎？",
+      "en": "But we haven't called the names yet! It's day seven, and the sun is already up! Is it too late?",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "哈根站在名冊前面，一直沒有出聲，手指在紙上一行一行往下走。他說他剛才扛著棉被，站在路口，聽見一個算一個。喊丈夫的，喊小孩的，喊隔壁那位的。他從第一行聽到最後一行，全部都有人喊，也全部都有人應。",
+      "en": "Hagen is at the camp list, and his finger is moving down the page. He stood at the corner this morning, he says, and listened. Husbands, children, neighbors. Somebody called every name on this list, and somebody answered every time.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "報告，一個也沒有漏。就是喊得很難聽。有一個人，被喊了四次，因為他一直在找鞋子。",
+      "en": "Sir, nobody was missed. It didn't sound pretty, though. One man was called four times. He was looking for his shoes.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "tovi",
+      "text": "……白，正十。名字，一個不漏。這兩件事我都看見了。第七天，算。",
+      "en": "The white is at plus ten. No name was missed. I have seen both of those. Day seven counts.",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "大家圍著名冊，還是又喊了一遍，這次站得很整齊，一個接一個，喊得很大聲。喊完，每個人都去幫別人找東西。哈根的六床棉被，有五床不是他的。巴特的鍋子裡面，找到一隻襪子。",
+      "en": "They all call their names again anyway, one after another, nice and loud. Then everyone helps to find lost things. Five of Hagen's six blankets are not his. There is a sock in Bart's pot.",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "branch",
+      "if": {
+        "flag": "q7-rope-shouted"
+      },
+      "then": "d10a",
+      "else": "d10b"
+    },
+    "d10a": {
+      "type": "narration",
+      "text": "等大家都散了，你還站在名冊旁邊。今天早上第一個喊「它進來了」的，是你。沒有人來罵你，也沒有人提起。芙洛阿嬤從車子上下來，拍拍你的頭，說很久沒有坐車兜風了。可是你自己知道，你看見的只有一塊紅布。",
+      "en": "When the others have gone, you stay by the list. You were the first to shout, \"It's coming in!\" Nobody is angry with you. But you know that all you saw was a red cloth.",
+      "next": "d11"
+    },
+    "d10b": {
+      "type": "narration",
+      "text": "等大家都散了，你還站在名冊旁邊。你只有小聲跟托維說，可是你說的是「白到正二了」，沒有說「紅布在正二」。隔壁帳篷的人聽見的，就是你說的那一句。沒有人來罵你，芙洛阿嬤還說，很久沒有坐車兜風了。",
+      "en": "When the others have gone, you stay by the list. You only whispered to Tovi. But you said, \"The white is at plus two,\" not \"The cloth is at plus two.\" That was what the next tent heard.",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "choice",
+      "prompt": "托維把板子放在你面前，今天那一行還空著。你想怎麼寫？",
+      "options": [
+        {
+          "text": "把「喊錯」也寫上去，寫自己的名字",
+          "next": "x01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-rope-signed"
+            }
+          ]
+        },
+        {
+          "text": "寫一條新規矩：以後喊以前，要用兩樣東西量過",
+          "next": "y01"
+        }
+      ]
+    },
+    "x01": {
+      "type": "narration",
+      "text": "你寫：「十月十四日，＋10。早上我看見紅布在＋2，說成白在＋2，害大家跑了一趟。」寫完，簽上名字。托維看了，拿過炭筆，在你的名字底下簽了她的。她說，繩子是她搓的，下雨她也沒有想到。",
+      "en": "You write, \"October fourteenth, plus ten. I saw the cloth at plus two, but I said the white was at plus two. Everyone had to run because of me.\" You sign your name. Tovi signs hers under it. It was her rope, she says.",
+      "next": "x02"
+    },
+    "x02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我也要簽。我說它知道今天是第七天。……後來想想，繩子不會數數。",
+      "en": "I'll sign, too. I said that it knew it was day seven. Now that I think about it, a rope can't count.",
+      "next": "x03"
+    },
+    "x03": {
+      "type": "narration",
+      "text": "後來又有人過來簽，那個聽成負二的人也簽了。本來只有一行的地方，簽了九個名字，還有一個爪印。最後面，布魯諾寫：「我什麼也不知道，可是我也有跑。」",
+      "en": "More people come to sign. The man who heard \"minus two\" signs, too. In the end there are nine names and one claw mark. Bruno writes, \"I didn't know anything. But I ran, too.\"",
+      "next": "end1"
+    },
+    "end1": {
+      "type": "ending",
+      "endingId": "nine-signatures",
+      "title": "九個名字和一個爪印",
+      "entry": "板子上十月十四日那一行，有九個名字，還有一個爪印。第一個是我的：看見的是紅布，我說成了白。繩子淋了一夜的雨，短了快七步，白其實在正十，比昨天還遠。逃跑的時候，每個名字都有人喊，也有人應，達奇被別人牽著跑了三十步。第七天算數，明天要出發了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        }
+      ]
+    },
+    "y01": {
+      "type": "narration",
+      "text": "你寫：「喊以前，用兩樣不一樣的東西量。兩個數目一樣，才可以喊。」托維看了很久，在後面加了一句：「要是兩個不一樣，就喊：『不知道，先準備。』」她說這樣慢的人也來得及，錯了也不用收帳篷。",
+      "en": "You write, \"Before you shout, measure with two different things.\" Tovi adds one more line. \"If the two numbers are different, shout, 'We don't know yet, but get ready.'\"",
+      "next": "y02"
+    },
+    "y02": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "這條好。……「先準備」。鞋子穿好，坐著等。我以前要是有這一條就好了。",
+      "en": "That's a good rule. \"Get ready.\" Put your shoes on, then sit and wait. I wish I had had a rule like that.",
+      "next": "y03"
+    },
+    "y03": {
+      "type": "narration",
+      "text": "那條新麻繩晒了一個下午。托維每半個鐘頭去量一次，繩子長回來一點點，可是沒有全部長回來。她把它收到石屋的屋簷下，淋不到雨的地方，旁邊釘上那根木尺，剛好一步長。",
+      "en": "The new rope dries in the sun all afternoon. It gets a little longer again, but not as long as before. Tovi hangs it under the roof of the stone house. Next to it, she puts up the wooden ruler, just one step long.",
+      "next": "end2"
+    },
+    "end2": {
+      "type": "ending",
+      "endingId": "two-measures",
+      "title": "不知道，先準備",
+      "entry": "布魯諾跑了一百多步，才問我們在逃什麼。我們在逃一條繩子。它淋了一夜的雨，一步短五公分半，一百步就短了快七步，把紅布拉回來，白其實在正十。板子上多了一條規矩：用兩樣東西量過，一樣，才可以喊；不一樣，就喊「不知道，先準備」。石堆狗坐在彎道，一整天都沒有動。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        }
+      ]
+    }
+  }
+}

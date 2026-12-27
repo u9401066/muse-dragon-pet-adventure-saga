@@ -68,7 +68,7 @@ export function Tasks({ head, save, here, onLead, reread, listen, onTable, onAga
         {list.map((t) => <div key={t.id} className="ask-for"><b>{gentleText(t.giver ?? t.title)}</b>{t.zone === here && t.object && <button type="button" className="quiet small" onClick={() => onLead(t, b.following ?? null)}>去問問看</button>}</div>)}</div>)}
 
       {piles.length > 0 && <><Head to="past" title="做完的事" note={`主線 ${ended.acts} 幕，委託 ${ended.errands} 件`} />
-        <p className="soft">點開一件事，看看那時候發生了什麼、你選了什麼。</p>
+        <p className="soft">點開一件事，看看那時候的插圖、發生了什麼、你選了什麼。</p>
         {piles.map((z, i) => <Past key={z.zone} pile={z} open={here ? z.zone === here : i === piles.length - 1} progress={save.progress} titleOf={titleOf} more={(id) => <>{reread(id)} {again(id)} {listen(id)}</>} />)}</>}
     </div>
   </section>;

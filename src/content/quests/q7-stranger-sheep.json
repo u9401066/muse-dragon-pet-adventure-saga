@@ -1,0 +1,740 @@
+{
+  "questId": "q7-stranger-sheep",
+  "title": "山上的羊都不認得他了",
+  "curriculum": [
+    "自 Ga-IV-3",
+    "自 Gc-IV-1"
+  ],
+  "grade": 7,
+  "thread": "daily",
+  "status": "published",
+  "zone": "late-pear",
+  "giver": "艾佛",
+  "note": "放羊的艾佛老先生天沒亮就要上山。山上有一群羊，沒有一隻理他。",
+  "needs": [
+    "done:m7-little-boats"
+  ],
+  "cast": {
+    "ivor": "艾佛",
+    "finn": "芬恩",
+    "jacob": "雅各",
+    "dragon": "小龍",
+    "last-footprint-restored": "沒有人的腳印"
+  },
+  "beats": [
+    {
+      "object": "ivor-pear",
+      "at": "a01",
+      "until": "b01",
+      "objective": "十一月七日天剛亮，羊圈那邊有人在綁鞋帶。去看看艾佛老先生"
+    },
+    {
+      "object": "hill-stone",
+      "at": "b01",
+      "until": "c01",
+      "objective": "跟艾佛、芬恩一起上山。走到西北邊山坡的大石頭那裡"
+    },
+    {
+      "object": "hill-spring",
+      "at": "c01",
+      "until": "c11",
+      "objective": "羊群自己往上走了。隔遠一點，跟著牠們"
+    },
+    {
+      "object": "hill-stone",
+      "at": "c11",
+      "until": "d01",
+      "objective": "霧從山溝爬上來，地上多出一排腳印，前面卻沒有人。抓好艾佛的長棍子，不要走散"
+    },
+    {
+      "object": "ivor-pear",
+      "at": "d01",
+      "objective": "太陽下山以前回到羊圈。後面好像有聲音跟著"
+    }
+  ],
+  "adds": [
+    {
+      "id": "ivor-pear",
+      "kind": "npc",
+      "sprite": "shepherd",
+      "name": "艾佛",
+      "at": [
+        19,
+        6
+      ],
+      "talk": [
+        "「阿力，坐。」艾佛說。阿力已經坐著了。"
+      ],
+      "later": [
+        "「牠又叫了。」艾佛笑得眼睛都看不見，「你聽，往上飄，飄到一半掉下來。跟黑耳一模一樣。」"
+      ]
+    },
+    {
+      "id": "hill-stone",
+      "kind": "clue",
+      "sprite": "cairn",
+      "name": "山坡上的大石頭",
+      "at": [
+        9,
+        2
+      ],
+      "talk": [
+        "大石頭朝南的那一面被磨得亮亮的，沾著幾根羊毛。很多年來，羊都在這裡抓癢。"
+      ]
+    },
+    {
+      "id": "hill-spring",
+      "kind": "clue",
+      "sprite": "stone",
+      "name": "石頭縫裡的泉水",
+      "at": [
+        4,
+        2
+      ],
+      "talk": [
+        "水從石頭縫裡冒出來，細細的一條。旁邊的泥巴上都是羊蹄印，一層蓋著一層。"
+      ]
+    },
+    {
+      "id": "hill-boots",
+      "kind": "clue",
+      "sprite": "detail-spare-boots",
+      "name": "石堆旁邊的舊靴子",
+      "at": [
+        12,
+        5
+      ],
+      "when": "after",
+      "talk": [
+        "一雙舊靴子並排放在石堆旁邊，鞋口塞著乾草，鞋尖朝著山上。鞋底的泥是溼的。艾佛說他沒有穿，他這幾天穿的都是腳上這雙。"
+      ]
+    },
+    {
+      "id": "small-sheep",
+      "kind": "npc",
+      "sprite": "sheep",
+      "name": "走音的小羊",
+      "at": [
+        20,
+        4
+      ],
+      "when": "after",
+      "talk": [
+        "「咩，咩咩……欸。」最後那一聲飄起來，又掉下去。阿力的耳朵動了一下。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "sheep-pen",
+      "talk": [
+        "六個鈴鐺還掛在欄杆上。羊圈裡鋪了新的稻草，兔子睡左邊，小羊睡右邊，中間有一條線，誰也不肯先踩過去。"
+      ]
+    },
+    {
+      "object": "hill-stone",
+      "ending": "sheep-stay-high",
+      "talk": [
+        "石頭上放著一塊鹽，舔得凹下去一個洞。艾佛每七天上來一次，坐在很遠的地方，什麼也不做，坐到太陽偏過去就下山。"
+      ]
+    },
+    {
+      "object": "hill-stone",
+      "ending": "sheep-gate-open",
+      "talk": [
+        "大石頭往下二十步的草地上，有一個舔過的凹印。鹽已經又往下搬了一段。羊圈的門開著，用一塊石頭抵住。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "媽媽教的地圖",
+    "kind": "wild",
+    "text": "英國北邊的湖區，有些山上沒有圍籬，好幾家的羊都在同一座山上吃草，卻不太會走散。每一群羊認得自己的那一塊地方，哪裡有草，哪裡可以躲風，都是小羊跟著媽媽走的時候學會的，長大再帶自己的小羊走一次，一代傳一代。那塊地方叫作 heft。要是整群羊一下子不見了，這張地圖也就斷了，新來的羊要重新教很多年。毛的顏色和角會長成什麼樣子，是爸媽傳下來的；路是學來的；耳朵上的缺口是人剪的。三種來歷都不一樣。",
+    "sketch": [
+      "爸媽傳下來的",
+      "跟媽媽學的",
+      "人剪上去的"
+    ],
+    "sources": [
+      "https://lakedistrict.gov.uk/protect/farming-in-the-lake-district/hefting/",
+      "https://en.wikipedia.org/wiki/Earmark_(agriculture)"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "十一月七日，天剛亮，羊圈的欄杆上結了一層白霜。艾佛老先生坐在石頭上綁鞋帶，綁得很慢，他的鞋跟兩隻都磨歪了，歪在外面那一邊。長棍子靠在旁邊。瘸腿的黃狗阿力趴在他腳邊，耳朵豎得直直的。六個鈴鐺掛在欄杆上，風一吹就輕輕碰一下，每碰一下，阿力就抬頭看一次。",
+      "en": "It is early on November seventh, and there is white frost on the fence. Old Ivor is tying his shoes. Both heels are worn down on the outside. His yellow dog, Ali, who has one bad leg, lies at his feet. Six bells hang on the fence. Every time they touch, Ali looks up.",
+      "listen": "fence",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "ivor",
+      "text": "昨天晚上有月亮。我看到山上有羊。",
+      "en": "There was a moon last night. I saw sheep on the mountain.",
+      "listen": "sheep",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "大家告訴過他，羊不在了，十五年了。他都有聽進去，也點了頭。可是山坡上真的有羊，雅各也說看過，有三十幾隻，這幾年不知道從哪裡來的，看到人就跑。隔壁山頭養羊的賽門一家很早就搬走了，羊棚也倒了。艾佛聽到三十幾隻，手停了一下，說那可能是秋天寄在他那裡的。他拿起棍子就要走。",
+      "en": "People have told him that his sheep are gone. But there really are sheep up there. Jacob has seen them, too, more than thirty, and they run away from people. Ivor's hands stop. \"They may be the ones I sent up to Simon that autumn,\" he says. He picks up his stick.",
+      "listen": "thirty",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "jacob",
+      "text": "等一下！歐珀說上山要兩個大人，還要天黑以前回來。芬恩，你去！你年輕！",
+      "en": "Wait! Opal says two grown-ups must go, and you must be back before dark. Finn, you go! You're young!",
+      "listen": "dark",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "我？我是開船的。山又不會動，我不習慣。",
+      "en": "Me? I sail boats. Mountains don't move. I'm not used to that.",
+      "listen": "move",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "芬恩最後還是去了，背包裡裝了水、麵包和一條毯子，外加一條他自己要吃的燻魚。小龍也去，牠說牠要負責跟羊談判。出發以前，艾佛帶你去看羊圈的門柱。柱子上刻滿了記號，他用手指一個一個摸過去，像在點名。",
+      "en": "In the end Finn goes, with water, bread, and a blanket in his bag. The dragon comes, too, to talk to the sheep. Before you leave, Ivor shows you the gatepost. It is covered with marks, and he touches them one by one, like a teacher calling out names.",
+      "listen": "talk",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "羊圈門柱上的記號",
+      "text": "（刀子刻的，艾佛的字。最底下幾行是四百一十四年秋天刻的。）\n\n　我家的羊，左耳剪一個缺口，圓的，像被咬一口餅乾。小羊生下來，過了第一個春天就剪，剪完抹藥。隔壁山頭賽門家的，剪右耳，尖的。兩家的羊混在一起，看耳朵就分得開。\n\n　黑耳，母的，七歲。兩隻耳朵全黑，臉白。叫起來走音，尾巴那一聲會飄上去，再掉下來。牠媽媽也是黑耳朵，牠外婆也是。\n　大角，公的。角轉兩圈，往外翻。牠生的小公羊，角都是往外翻。賽門家的角貼著臉，往前轉。\n　短尾，母的。尾巴小時候被門夾到，斷了一截。牠生了三隻小羊，尾巴都很長。\n\n　黑耳跟大角從前打過一架，為了一顆梨。梨被短尾吃掉了。\n\n　四百一十四年十月，乾草不夠過冬。把年輕的九隻寄到山上賽門的羊棚，他那邊草多，過完冬天再接回來。九隻裡面，有三隻是黑耳的女兒，兩隻是大角的兒子。老的六隻留在家，走不動那麼遠的路。賽門說九隻太多了，我說我請你喝湯。他說那要喝九碗。\n　送上去的九隻，耳朵都剪好了。出門以前我一隻一隻摸過。他家的十四隻，也在同一個棚子過冬。我上山穿的靴子也留在那裡，軍隊不要的，用一筐梨換來，很大，很能走。\n\n　每年春天最忙。剪毛，剪耳朵，抹藥，帶小羊認水。認水不用我教，我只要跟在後面走，看牠們的媽媽教。\n\n　記得：明年春天上去接。",
+      "hand": "stone",
+      "questions": [
+        {
+          "id": "q7-stranger-sheep-p01-1",
+          "level": "retrieve",
+          "prompt": "要分辨是艾佛家的羊，還是賽門家的羊，從前看哪裡最快？",
+          "choices": [
+            "看尾巴有沒有斷一截",
+            "看叫起來有沒有走音",
+            "看兩隻耳朵是不是全黑的",
+            "看缺口在左耳還是右耳"
+          ],
+          "answer": 3,
+          "explanation": "艾佛家剪左耳，圓的；賽門家剪右耳，尖的。刻字寫著「看耳朵就分得開」。黑耳朵只有某幾隻有。"
+        },
+        {
+          "id": "q7-stranger-sheep-p01-2",
+          "level": "infer",
+          "prompt": "短尾的尾巴斷了一截，牠生的三隻小羊尾巴卻都很長。這一行說明了什麼？",
+          "choices": [
+            "後來受的傷，不會生到小羊身上",
+            "小羊的尾巴，其實全部都像爸爸",
+            "尾巴長的小羊，會跑得比尾巴短的快",
+            "短尾記錯了，那三隻不是牠生的小羊"
+          ],
+          "answer": 0,
+          "explanation": "牠的尾巴是被門夾斷的，生下來本來是長的。小羊拿到的是她生下來就有的樣子，門夾的那一段不算。"
+        },
+        {
+          "id": "q7-stranger-sheep-p01-3",
+          "level": "infer",
+          "prompt": "門柱上寫的特點裡，哪一個最可能一代一代傳下去？",
+          "choices": [
+            "左耳上那個圓圓的缺口",
+            "被門夾斷了一截的尾巴",
+            "黑耳朵，媽媽和外婆都是",
+            "每年秋天送到山上去吃草"
+          ],
+          "answer": 2,
+          "explanation": "黑耳的媽媽、外婆都是黑耳朵，已經傳了三代。缺口是人剪的，尾巴是門夾的，兩樣都不是生下來就有的。"
+        }
+      ],
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "「看左耳。」艾佛說，「圓的缺口，我剪的，我一眼就認得出來。」他走在最前面，走得比你想的快很多，阿力一拐一拐跟在他腳邊。芬恩走在最後面，一路踩到牛糞、青苔和自己的鞋帶。你把左耳、圓的，在心裡念了好幾遍，心想，今天一定要第一個找到。",
+      "en": "\"Look at the left ear,\" says Ivor. \"A round cut. I made it myself, so I'll know it at once.\" He walks in front, much faster than you thought he could. Finn comes last and steps on everything. \"Left ear, round,\" you say to yourself. You want to be the first to find one.",
+      "listen": "left",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "上山的路一直轉彎。每轉一個彎，旁邊就有一堆疊起來的石頭，疊得跟你的腰一樣高。艾佛說那是記號，他爸爸疊的，他也疊過，起霧的時候，人就照著石堆走。走過的人要順手放一顆上去，沒有人放，風跟雨會一年一年把它推倒。你放了一顆。芬恩挑了一顆很大的，放上去，整堆塌了。",
+      "en": "At every turn of the path there is a pile of stones, as high as your waist. Ivor's father made them. In the fog, people walk from one pile to the next. Everyone who goes by should add a stone, or the wind and the rain will slowly push the pile down. You add one. Finn adds a very big one, and the whole pile falls over.",
+      "listen": "stones",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "……我疊回去。我現在就疊回去。你們先不要看。",
+      "en": "I'll fix it. I'll fix it right now. Please don't look.",
+      "listen": "fix",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "走到西北邊山坡的大石頭，霧剛好散開。羊就在前面，隔著一條淺淺的山溝，三十幾隻，毛很長，髒兮兮的，低著頭吃草。艾佛把手圈在嘴巴旁邊，喊了一聲。那個聲音又長又彎，在山谷裡轉了一圈才回來。羊全部抬起頭，看著他。",
+      "en": "When you reach the big stone, the mist opens. There are the sheep, more than thirty, with long dirty wool. Ivor puts his hands around his mouth and calls. It is a long, bending sound, and it goes right round the valley. All the sheep lift their heads and look at him.",
+      "listen": "calls",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "然後牠們低下頭，繼續吃草。艾佛又喊了一次。這一次只有兩隻抬頭，其中一隻還打了一個噴嚏。他站在那裡，手慢慢放下來，在褲子上擦了擦。阿力往前走了三步，最近的幾隻羊馬上往後退，退得很整齊，牠就停住了，尾巴垂下來，回頭看艾佛。",
+      "en": "Then they put their heads down again. Ivor calls once more, and this time only two look up. One of them sneezes. Ali takes three steps, and the nearest sheep move back at once. The dog stops, and his tail goes down. He turns to look at Ivor.",
+      "listen": "sneezes",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我去跟牠們說。……我說了。牠們說，你誰？",
+      "en": "I'll go and talk to them. All right, I talked. They said, \"Who are you?\"",
+      "listen": "Who",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "艾佛說不要靠近，野的羊會怕，一怕就往崖邊跑，大角的公羊低頭撞過來，連大人都站不住。你們就蹲在大石頭後面看，一隻一隻看左耳。沒有。沒有。沒有。你看得眼睛發酸，忽然看見一隻，耳朵邊邊真的缺了一塊。你差一點叫出來。",
+      "en": "\"Don't go near them,\" says Ivor. \"They're wild now. If they're afraid, they'll run toward the cliff, and a ram can knock a man down.\" So you hide behind the stone and look at every left ear. No. No. No. Then you see one with a piece missing!",
+      "listen": "near",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "左邊右邊？……是右耳。而且邊邊破破的，好像是勾到樹枝。",
+      "en": "Left or right? It's the right ear. And the edge is rough. I think it was caught on a branch.",
+      "listen": "right",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "你坐回草地上，拔了一根草，捏在手裡。三十五隻都看完了，沒有一隻有圓圓的缺口。艾佛靠著石頭，什麼話也沒有說，他把帽子拿下來，又戴上去。風從山溝吹過來，羊的味道、草的味道，都跟從前一樣。他說：「九隻呢。我上來接了，怎麼一隻也沒有。」",
+      "en": "You sit down again and pull at the grass. You have looked at all thirty-five of them, and there isn't one round cut. Ivor takes off his hat and puts it back on. \"I came to fetch them,\" he says. \"I sent up nine. Where are they?\"",
+      "listen": "nine",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "你想到門柱上的字。小羊過了第一個春天才剪，誰剪的？艾佛剪的。艾佛這十五年都在門裡面。你把這句話想了兩次，才敢說出來。你說，沒有人剪，當然不會有缺口。還有，你問他，一隻羊最多可以活幾年？艾佛看著自己的手，過了很久才回答。",
+      "en": "You remember the gatepost. Who cuts the ears of the lambs every spring? Ivor does. And where was Ivor for fifteen years? Behind his door. \"If nobody cut them, there won't be any cuts,\" you say. Then you ask, \"How long does a sheep live?\" Ivor looks at his hands.",
+      "listen": "live",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "ivor",
+      "text": "十年。照顧得好，十二年。……十五年的，我沒看過。",
+      "en": "Ten years. Twelve, if you take good care of them. I've never seen one live to fifteen.",
+      "listen": "care",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "阿力數羊",
+      "text": "你是阿力。你是一隻狗，你有三條好的腿，和一條不太好的。\n\n你的工作是數羊。你不會數數字，你是用鼻子數的。大角，有樹皮的味道。黑耳，有奶的味道，還有一點酸。短尾，牠什麼東西都要舔，所以牠身上有大家的味道。六個味道都在，你就可以睡覺。少一個，你就起來。\n\n那天晚上，你在門裡面，老先生把門關起來，外面好大的風。你聞到牠們在坡上。六個。你把鼻子放在門縫底下，數了一次，六個。你又數一次。\n\n然後味道就沒有了。\n\n味道不會這樣沒有的。味道走掉的時候，會慢慢淡，像湯冷掉。那天是一下子，像有人把碗拿走。\n\n你叫了。老先生說，阿力，不要吵。\n\n再開門，外面都是陽光。你第一件事就是跑到羊圈。你一拐一拐地跑，跑得老先生在後面喊你。羊圈裡有老木頭的味道，有兔子的味道，有很舊很舊的雨。沒有一個是牠們。\n\n你把整個羊圈聞了三遍。你不知道要跟誰說，你就坐在門口。老先生搖了搖鈴鐺，你知道，那是叫牠們回來吃飯的聲音，你站起來，往坡上看。\n\n沒有誰來。\n\n今天在山上，風從牠們那邊吹過來。三十五個味道，一個也不認得。有兩個聞起來像鬍子，跟別的不一樣。你往前走，牠們往後退。從前你往前走，牠們也會退，可是從前牠們退的時候，眼睛是看著你的，知道你要牠們去哪裡。\n\n你站在那裡，那條不太好的腿有一點痛。\n\n可是你又聞了一下。\n\n很淡，很淡，在最裡面，在草和泥巴和風的下面。酸酸的。有一點像奶。\n\n你把頭抬起來。你不會說話，你只會叫。你叫了一聲，叫得很小，老先生沒有聽見。\n\n那群羊裡面，有一隻把耳朵轉過來了。",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "羊群吃完那一片草，排成一排往上走。沒有誰在趕，最前面是一隻年紀大的母羊，後面的一隻接一隻，走的是一條窄窄的小路，路邊的草早就被踩禿了。艾佛站了起來。「牠們要去哪裡？」他的聲音有一點不一樣，「前面那邊，要轉彎。」",
+      "en": "The sheep finish the grass and walk up the hill in one long line. Nobody is driving them. An old ewe goes first along a narrow path. Ivor stands up. \"Where are they going?\" he says, and his voice is different now. \"They should turn up there.\"",
+      "listen": "path",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "牠們真的轉彎了。你們隔著很遠，輕輕地跟在後面。艾佛嘴裡一直小聲說，過了那棵歪樹要停一下，牠們就停了一下。他說，接下來走石頭左邊，牠們就走了左邊。最後三十幾隻羊全部停在一面岩壁前面，自己低下頭。岩壁底下有一條細細的泉水。",
+      "en": "They do turn. You follow, a long way behind. \"At the crooked tree, they'll stop for a moment,\" whispers Ivor, and they stop. \"Now they'll go left of the rock,\" and they go left. At last they all put down their heads. There is a little spring at the bottom of the cliff.",
+      "listen": "stop",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "ivor",
+      "text": "這條路，是我爸爸的羊走出來的。沒有人教牠們。……不對。有人教。",
+      "en": "My father's sheep made this path. Nobody taught these ones. No, wait. Somebody did.",
+      "listen": "taught",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "艾佛坐下來，請你把本子拿出來。他說不要再看缺口了，從現在開始，看生下來就有的，看媽媽教的，兩種都記。你們分工，芬恩數角，小龍看尾巴，你看耳朵。艾佛負責看那條路，還有負責叫芬恩小聲一點，因為芬恩每數一隻就要說一次「哇」。",
+      "en": "Ivor sits down and asks for your notebook. \"Forget the cuts,\" he says. \"Look for what they were born with, and for what their mothers taught them.\" Finn does the horns, the dragon does the tails, and you do the ears. Finn says \"wow\" at every single sheep.",
+      "listen": "born",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "泉水旁邊記下來的",
+      "text": "（十一月七日中午。三十五隻，隔著一百步看的。看不清楚的就寫看不清楚。）\n\n【先分清楚是不是羊群的羊。艾佛教的】\n　有鬍子，尾巴往上翹的，是山羊。\n　沒有鬍子，尾巴往下垂的，是我們養的那種綿羊。\n　小龍說：有兩隻有鬍子，尾巴翹起來，還站在樹上吃葉子。\n\n【剩下的，都是綿羊】\n　耳朵全黑、臉是白的：十一隻，大的小的都有。\n　角轉兩圈往外翻的：公的四隻。\n　角貼著臉往前轉的：公的兩隻。\n　左耳有圓缺口的：沒有。\n　右耳有尖缺口的：沒有。\n　尾巴特別短的：沒有。\n　帶頭的老母羊，耳朵全黑，左邊的牙齒掉光了。看不出來幾歲。\n\n【艾佛說的】\n　母羊大概兩三歲，就會生小羊。平均算兩年半，十五年可以傳六次。女兒，孫女，曾孫女，再過去就不知道怎麼叫了。\n　喝水的地方，小羊生下來不知道。第一年跟著媽媽走，走過一次，記得一輩子，等牠自己當媽媽，再帶小的走。\n　角跟耳朵，不用教。\n　叫聲呢？他想了很久，說他不知道，從前沒有想過要記。\n\n【看到什麼就寫什麼】\n　泥巴上除了羊蹄印，還有鞋印，很大，鞋跟外面那一邊磨掉了。鞋印走到離泉水一步的地方，就轉身回去。我問艾佛是誰的，他看了很久，沒有說話。\n　全部排成一排走，沒有誰搶第一個喝。小的喝水，大的站在靠崖的那一邊。\n　石頭邊邊有很多羊毛，新的疊著舊的，最底下的已經變成灰色，跟泥巴黏在一起。\n　賽門家的羊棚只剩一面牆，牆上長了一棵樹，樹比我高。\n\n【最後面，芬恩寫的】\n　有一隻小的，叫起來怪怪的，尾巴那一聲像開船的哨子壞掉。\n　這個要記嗎？",
+      "hand": "page",
+      "questions": [
+        {
+          "id": "q7-stranger-sheep-p02-1",
+          "level": "retrieve",
+          "prompt": "小龍看到的那兩隻，為什麼不算進羊群裡？",
+          "choices": [
+            "牠們站在樹上，離羊群太遠了",
+            "有鬍子，尾巴往上翹，那是山羊",
+            "牠們的耳朵不是黑的，角也太小",
+            "牠們的耳朵上沒有圓圓的缺口"
+          ],
+          "answer": 1,
+          "explanation": "艾佛先教了兩個分辨的地方：鬍子和尾巴。兩個都符合山羊。站在樹上只是讓人多看一眼，不是分類的理由。所以綿羊是三十三隻。"
+        },
+        {
+          "id": "q7-stranger-sheep-p02-2",
+          "level": "infer",
+          "prompt": "把門柱和這一頁放在一起。哪一個發現，最能說明這群羊裡有艾佛家的後代？",
+          "choices": [
+            "左耳有圓缺口的，一隻也沒有找到",
+            "有兩隻公羊，角是貼著臉往前轉的",
+            "帶頭的老母羊，左邊的牙齒掉光了",
+            "有黑耳朵白臉的，也有角往外翻的"
+          ],
+          "answer": 3,
+          "explanation": "門柱上寫，送上山的九隻裡有黑耳的女兒、大角的兒子，這兩個樣子都是會傳的。角往前轉的，倒是像賽門家的，兩家的羊早就混在一起了。"
+        },
+        {
+          "id": "q7-stranger-sheep-p02-3",
+          "level": "infer",
+          "prompt": "羊群自己走到泉水邊，這件事最可能是怎麼傳下來的？",
+          "choices": [
+            "母羊每年帶著小羊走，一代帶一代",
+            "羊生下來就知道哪裡有水，不用學",
+            "賽門每年春天上山，把牠們趕到那裡",
+            "泉水的聲音很大，每一隻都聽得見"
+          ],
+          "answer": 0,
+          "explanation": "艾佛寫「小羊生下來不知道，第一年跟著媽媽走」。最早知道這條路的，是艾佛爸爸的羊。走路的羊換了六代，路沒有換。"
+        },
+        {
+          "id": "q7-stranger-sheep-p02-4",
+          "level": "evaluate",
+          "prompt": "照這一頁，哪一件事到現在還不能確定？",
+          "choices": [
+            "山羊和綿羊的尾巴，樣子並不一樣",
+            "這群羊今天是沿著一條窄路走到泉水邊的",
+            "那隻小羊叫聲怪怪的，是不是黑耳傳的",
+            "三十五隻裡面，找不到圓圓的左耳缺口"
+          ],
+          "answer": 2,
+          "explanation": "門柱上說黑耳叫起來走音，芬恩聽到一隻小的也走音，像是像，可是叫聲會不會傳，紙上沒有人說過。先寫下來，旁邊畫一個問號。"
+        }
+      ],
+      "next": "x1"
+    },
+    "x1": {
+      "type": "testify",
+      "speaker": "ivor",
+      "prompt": "艾佛把他早上想的事，一件一件說出來，自己也想確定。哪幾句站不住？拿紙上的話給他看。",
+      "claims": [
+        {
+          "text": "「左耳沒有缺口，就不是我家的羊。」",
+          "evidence": "cut",
+          "reply": "對，那個是我剪的。我沒有來，誰來剪。這個不能怪牠們。"
+        },
+        {
+          "text": "「我送上山的九隻，現在大概都不在了。羊很少活那麼久。」"
+        },
+        {
+          "text": "「那這一群，就跟我沒有關係了。」",
+          "evidence": "ears",
+          "reply": "十一隻。黑的耳朵，白的臉。……牠外婆的外婆，就長這樣。"
+        },
+        {
+          "text": "「這條路，是牠們生下來就會走的。」",
+          "evidence": "path",
+          "reply": "第一年跟著媽媽走。那媽媽的媽媽，跟的是我爸爸的羊。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "cut",
+          "title": "門柱上寫的",
+          "quote": "小羊生下來，過了第一個春天就剪"
+        },
+        {
+          "id": "ears",
+          "title": "泉水邊記的",
+          "quote": "耳朵全黑、臉是白的：十一隻，大的小的都有。"
+        },
+        {
+          "id": "path",
+          "title": "艾佛自己說的",
+          "quote": "第一年跟著媽媽走，走過一次，記得一輩子"
+        },
+        {
+          "id": "beard",
+          "title": "分山羊",
+          "quote": "有鬍子，尾巴往上翹的，是山羊。"
+        }
+      ],
+      "next": "c04x"
+    },
+    "c04x": {
+      "type": "narration",
+      "text": "你數到第七隻黑耳朵的時候，手開始發抖，因為牠們越看越像。有一隻母的，走三步就回頭看一次小羊。有一隻公的，角翻得太大，喝水的時候會卡到石頭，每次都要歪著頭喝。芬恩記角記到一半，小聲跟你說，三燈港有一家賣魚的，爺爺、爸爸、兒子，三個人都是招風耳，站在一起，像三個杯子。",
+      "en": "By the seventh black-eared sheep, your hand is shaking. They look more and more alike. One ram has such big horns that he must drink with his head on one side. \"I know a family of fish sellers,\" Finn whispers. \"The grandpa, the dad, and the son all have big ears. They look like three cups in a row.\"",
+      "listen": "horns",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "艾佛把本子還給你，坐在那裡看羊喝水，看了好久。他扳著手指頭算，女兒，孫女，曾孫女，再三代。「曾孫女的曾孫女。」他說，「難怪不認得我。我也不認得我曾祖父的曾祖父，他站在我面前喊我，我大概也是打一個噴嚏。」說完，他自己笑了出來。",
+      "en": "Ivor watches them drink for a long time. He counts on his fingers. A daughter, a granddaughter, and so on, six times over. \"No wonder they don't know me,\" he says. \"If my great-grandfather's great-grandfather called me, I'd probably sneeze, too.\" And he laughs.",
+      "listen": "know",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "那六隻老的呢？就是有鈴鐺的那六隻。",
+      "en": "And what about the six old ones, the ones with the bells?",
+      "listen": "bells",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "艾佛沒有回答。阿力站起來，走過去，把下巴放在他的鞋子上。那天晚上，老的六隻在下面的坡上，沒有在門裡，也沒有在這座山上。沒有人看見。芬恩馬上低下頭，從背包裡找他的燻魚，找了很久，最後撕了一半，把刺一根一根挑乾淨，才拿給阿力，又撕了一小塊給小龍。",
+      "en": "Ivor doesn't answer. Ali gets up and puts his chin on Ivor's shoe. That night the six old ones were on the hill below. Nobody saw what happened to them. Finn quickly looks into his bag for his fish. He takes out all the bones and gives half of it to Ali, and a little piece to the dragon.",
+      "listen": "shoe",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "太陽開始偏了，該下山了。艾佛站在大石頭旁邊，看看羊，看看山下的羊圈。冬天快來了，羊圈空著，稻草都還在。他說，照規矩，羊過冬是要接下山的。可是牠們在這裡過了十五個冬天，沒有誰接，也過得好好的。他問你，要是你，你怎麼辦？",
+      "en": "The sun is getting low. Ivor looks at the sheep, and then at his empty pen far below. Winter is coming. \"You bring sheep down for the winter,\" he says. \"That's the rule. But these have had fifteen winters up here, and they're fine. What would you do?\"",
+      "listen": "down",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "choice",
+      "prompt": "這群羊，要不要接回羊圈？",
+      "options": [
+        {
+          "text": "讓牠們留在山上。你上來看牠們，不要靠近",
+          "next": "c10h",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "sheep-leave-high"
+            }
+          ]
+        },
+        {
+          "text": "羊圈的門開著，慢慢請牠們下來，來不來讓牠們自己選",
+          "next": "c10g",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "sheep-open-gate"
+            }
+          ]
+        }
+      ]
+    },
+    "c10h": {
+      "type": "narration",
+      "text": "艾佛想了想，點點頭。他從口袋裡拿出一塊粗鹽，本來是早上要拿來叫羊的，他把鹽放在大石頭上，擺得正正的。「七天上來一次。」他說，「我坐遠一點，牠們吃牠們的。總有一天，牠們會覺得，那個老爺爺本來就長在那裡。」",
+      "en": "Ivor nods. He takes a piece of salt out of his pocket and puts it on the big stone. \"I'll come every seven days,\" he says. \"I'll sit far away and let them eat. One day they'll think that old man has always been growing there.\"",
+      "listen": "salt",
+      "next": "c11"
+    },
+    "c10g": {
+      "type": "narration",
+      "text": "艾佛想了想，點點頭。他從口袋裡拿出一塊粗鹽，沒有放在大石頭上，他往下走了二十步，放在比較低的地方。「過幾天再往下二十步。」他說，「放到春天，大概就放到羊圈門口了。牠們要是走到一半不想來，鹽就送牠們，不用還。」",
+      "en": "Ivor nods. He takes a piece of salt out of his pocket, walks twenty steps down the hill, and puts it on the ground. \"In a few days, twenty steps more,\" he says. \"By spring it'll be at my gate. If they change their minds halfway, they can keep the salt.\"",
+      "listen": "salt",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "往下走，霧從山溝裡爬上來，太陽剩下一點邊邊。艾佛叫大家一個一個抓住他的長棍子，照著石堆走，看不見下一堆，就站著等。第一個彎，石堆在。第二個彎，石堆也在，疊得很醜，芬恩說那是他疊的，聲音很驕傲。到了第三個彎，前面什麼也看不見，只看見地上有一排腳印。",
+      "en": "On the way down, fog comes up the hill. Everyone holds on to Ivor's long stick. \"We walk from one pile to the next,\" he says. \"If we can't see it, we wait.\" The first pile is there. So is the second. It is very ugly, and Finn is proud of it. At the third turn, you can see nothing but a line of footprints.",
+      "listen": "wait",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "是人的鞋印，很大，剛剛才踩的，泥水還在往裡面流。它們走在羊踩出來的窄路旁邊，前面幾步很直，後來越走越歪，一直往崖那邊歪過去。芬恩鬆了一口氣，說有人走過了，跟著他走就好啦。艾佛把棍子橫過來，擋住他。「你又沒有看到，」艾佛說，「他後來有沒有走到。」",
+      "en": "They are the prints of big boots, and they are fresh. They go along beside the sheep's path. At first they are straight. Then they turn more and more toward the cliff. \"Somebody has been here,\" says Finn. \"Let's follow him!\" Ivor holds him back with the stick. \"You don't know if he ever got there,\" he says.",
+      "listen": "cliff",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "前面沒有人啊。……可是腳印還在走！你看，又多一個！",
+      "en": "There's nobody there. But the footprints are still walking! Look, there's another one!",
+      "listen": "walking",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "narration",
+      "text": "叩。叩。新的鞋印一個一個冒出來，走到霧最濃的地方，轉身，從你們旁邊走回去，走一走，又轉身。你蹲下來看。兩隻鞋的鞋跟，都磨掉了外面那一邊。這種鞋跟，你今天看過兩次，一次在泉水前面的泥巴裡，還有一次，是早上。你慢慢抬起頭，看著艾佛的腳。",
+      "en": "Knock. Knock. New prints come out of the ground, one by one. They walk into the fog, turn round, and come back. You bend down. The heels are worn down on the outside. You have seen heels like that twice today, once in the mud by the spring, and once this morning. Slowly, you look at Ivor's feet.",
+      "listen": "outside",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "line",
+      "speaker": "ivor",
+      "text": "……我上山穿的那雙。留在賽門的羊棚裡，留了十五年。",
+      "en": "Those are my hill boots. I left them in Simon's hut, fifteen years ago.",
+      "listen": "left",
+      "next": "c15a"
+    },
+    "c15a": {
+      "type": "narration",
+      "text": "霧裡站起來一雙磨破的舊軍靴，比人還大，靴口上面飄著一件斗篷的影子，裡面是空的，墨線從鞋帶一路纏上去。你想起門柱最底下那一行：「記得：明年春天上去接。」艾佛的嘴唇動了動。他停在門裡，那個春天沒有來，後面十五個春天也沒有來。靴子好像每一個都來了。",
+      "en": "A pair of old army boots stands up in the fog. They are bigger than a man. The shadow of a cloak hangs above them, and there is nobody inside. You remember the last line on the gatepost: \"Remember to fetch them next spring.\" Ivor didn't come that spring, or for fifteen springs after that. But it seems his boots did.",
+      "listen": "spring",
+      "next": "c15b"
+    },
+    "c15b": {
+      "type": "narration",
+      "text": "阿力沒有叫。牠把鼻子伸得長長的，聞了一下，尾巴慢慢搖了起來。靴子聽見聲音，猛地轉過來，重重往地上一踩，泥水噴得好高，牠不認得這裡的任何一個人。靴面上刻著字，只剩下幾筆。「讓我念念看。」你說。艾佛說好，站在我旁邊念，手不要放開棍子。",
+      "en": "Ali doesn't bark. He smells the air, and his tail begins to move. But the boots don't know any of you. They turn and stamp, and mud flies everywhere. There are words on the leather, almost gone. \"Let me try to read them,\" you say. \"All right,\" says Ivor. \"Stay beside me, and don't let go of the stick.\"",
+      "listen": "stamp",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "battle",
+      "foe": "last-footprint",
+      "tune": {
+        "level": 7
+      },
+      "next": "c17"
+    },
+    "c17": {
+      "type": "narration",
+      "text": "「走過的路總有人記。」你念完，靴子站住了，沒有再轉身。墨線從鞋帶上鬆開，滑進草裡。阿力一拐一拐走過去，把下巴放在右邊那隻的鞋面上，就像牠平常放在艾佛的鞋子上一樣。靴子越變越小，小到跟艾佛腳上那雙一樣大，往前踏了一步，停在他面前，鞋尖對著鞋尖。",
+      "en": "You read the name aloud, and the boots stand still. The black lines slip into the grass. Ali walks over and puts his chin on the right boot, just as he does with Ivor's shoe. The boots grow smaller and smaller. Then they take one last step and stop in front of Ivor, toe to toe.",
+      "listen": "step",
+      "next": "c18"
+    },
+    "c18": {
+      "type": "line",
+      "speaker": "last-footprint-restored",
+      "text": "……九隻。我來接九隻。",
+      "en": "Nine. I've come to fetch nine sheep.",
+      "listen": "fetch",
+      "next": "c18a"
+    },
+    "c18a": {
+      "type": "line",
+      "speaker": "ivor",
+      "text": "我知道。你有來。……牠們很好，生了好多。我今天數到三十三隻。",
+      "en": "I know. You came. They're all right. They had lambs, lots of them. I counted thirty-three today.",
+      "listen": "lambs",
+      "next": "c19"
+    },
+    "c19": {
+      "type": "narration",
+      "text": "靴子的鞋帶軟軟地垂下來，不動了。艾佛蹲下去，把兩隻靴子的泥刮乾淨，鞋口塞了乾草，並排放在石堆旁邊，鞋尖朝著山上。芬恩問，不帶回家嗎？艾佛說不用，明年春天還要走。霧慢慢變薄，下一堆石頭露出來了，最上面那一顆歪歪的，是你早上放的。",
+      "en": "The boots don't move any more. Ivor cleans off the mud, fills them with dry grass, and puts them beside the pile of stones, with their toes to the mountain. \"Aren't you taking them home?\" asks Finn. \"No,\" says Ivor. \"They'll have to walk again next spring.\" The fog is getting thin. You can see the next pile, with your own stone on top.",
+      "listen": "thin",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "霧在半山腰就散了，太陽還沒有下山。芬恩滑了兩次，兩次都坐在同一塊青苔上。走到村子上面的坡，阿力忽然停住，回頭看。你也聽見了，後面有腳步聲，很輕，你們停，它就停，你們走，它又走。小龍的脖子慢慢縮起來，問，那雙靴子不是放好了嗎？",
+      "en": "Halfway down, you are out of the fog, and the sun is still up. Finn falls twice, on the same green stone. Near the village, Ali stops and looks behind you. You hear it, too. There are soft footsteps. When you stop, they stop. The dragon pulls in its neck. \"Is it those boots again?\" it asks.",
+      "listen": "behind",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "草叢裡站著一隻小羊，今年春天生的，早就不吃奶了，毛還有一點捲。臉白白的，兩隻耳朵全黑，嘴巴邊邊沾著鹽。牠看看你們，看看阿力，張開嘴巴叫了一聲。「咩，咩咩……欸。」最後那一聲飄上去，飄到一半，掉了下來，像一個人唱歌唱到忘詞。",
+      "en": "A lamb is standing in the grass. It was born this spring. It has a white face, two black ears, and salt around its mouth. It looks at Ali and opens its mouth. \"Baa, baa-aa-eh.\" The last note goes up, and then it falls, like a singer who has forgotten the words.",
+      "listen": "mouth",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "艾佛手上的棍子掉在地上。他沒有撿，也沒有往前走，他慢慢蹲下來，蹲得跟小羊一樣高，不看牠，看旁邊的草。過了一會兒，小羊自己走過來了，從他旁邊走過去，走到阿力前面，聞了聞阿力那條不太好的腿，然後靠著牠，坐了下來。",
+      "en": "Ivor drops his stick. He doesn't pick it up. He sits down very slowly and looks at the grass, not at the lamb. After a while, the lamb walks past him to Ali. It smells the dog's bad leg. Then it lies down beside him.",
+      "listen": "smells",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "牠選狗！我去談判那麼久，牠選狗！",
+      "en": "It chose the dog! I talked to them all that time, and it chose the dog!",
+      "listen": "dog",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "「先不要抱。」艾佛說，「門開著就好。」你們就這樣走回羊圈，最前面是阿力，後面是小羊，再後面才是人。羊圈的門沒有關。要是牠明天想回山上，牠自己認得路。欄杆上的鈴鐺碰了一下，小羊抬起頭，對著鈴鐺叫，叫得又響又走音，叫完還很得意。",
+      "en": "\"Don't hold it,\" says Ivor. \"Just leave the gate open.\" So you walk home, first Ali, then the lamb, and then the people. If it wants to go back tomorrow, it knows the way. The bells touch in the wind. The lamb looks up and sings to them, loudly and very badly.",
+      "listen": "hold",
+      "next": "d05x"
+    },
+    "d05x": {
+      "type": "narration",
+      "text": "這幾天，有一隻灰兔子自己住進了羊圈。牠坐在正中間，坐得直直的，好像在等人報名字。小羊低下頭聞牠，兔子不動。小羊叫了一聲，走音走得很厲害，兔子的耳朵整個往後倒，然後很慢、很慢地，往左邊挪了一步，讓出右邊那一半的稻草。艾佛說，好，談好了。",
+      "en": "A grey rabbit has moved into the pen. It sits in the middle like the owner. The lamb bends down and smells it. Then the lamb sings. The rabbit's ears go flat. Very slowly, it moves one step to the left, and the right side of the straw is free. \"Good,\" says Ivor. \"That's settled.\"",
+      "listen": "step",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "jacob",
+      "text": "那是黑耳！那是黑耳的聲音！牠從前每天早上這樣叫，我都要拿枕頭蓋住頭！",
+      "en": "That's Black Ear! She used to do that every morning, and I put a pillow over my head!",
+      "listen": "pillow",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "雅各高興得一直拍欄杆，拍完才想起來，從明天早上開始，他又要拿枕頭蓋住頭了。他的笑容停了一下。艾佛沒有聽見，他在鋪稻草。你翻開本子，在芬恩寫的那一行旁邊，本來的問號你沒有擦掉，你在後面多寫了幾個字：雅各說很像。艾佛也說很像。",
+      "en": "Jacob is so happy that he hits the fence with his hand. Then he remembers that he'll need that pillow again tomorrow. Ivor is putting down new straw. In your notebook, there is a question mark beside Finn's line. You don't rub it out. You only add, \"Jacob says it's the same. Ivor does, too.\"",
+      "listen": "tomorrow",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "branch",
+      "if": {
+        "flag": "sheep-leave-high"
+      },
+      "then": "end-h",
+      "else": "end-g"
+    },
+    "end-h": {
+      "type": "ending",
+      "endingId": "sheep-stay-high",
+      "title": "每七天上去坐一次",
+      "entry": "我一直找左耳的缺口，找了三十五隻，後來才想到，缺口是人剪的，沒有人剪就不會有。黑耳朵是生下來的，去喝水的路是媽媽教的，這兩樣都還在。羊留在山上，艾佛每七天上去坐一次。小羊自己跟下來了，叫起來走音。那是不是黑耳傳的，我還是畫一個問號。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        }
+      ]
+    },
+    "end-g": {
+      "type": "ending",
+      "endingId": "sheep-gate-open",
+      "title": "鹽再往下二十步",
+      "entry": "艾佛把鹽一點一點往山下搬，羊圈的門開著，等牠們自己選。我一直找左耳的缺口，找了三十五隻，後來才想到，缺口是人剪的，沒有人剪就不會有。黑耳朵是生下來的，去喝水的路是媽媽教的，這兩樣都還在。小羊先跟下來了，叫起來走音。那是不是黑耳傳的，我還是畫一個問號。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        }
+      ]
+    }
+  }
+}

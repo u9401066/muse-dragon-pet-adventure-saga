@@ -523,6 +523,30 @@ import q6VerseByTheWell from './q6-verse-by-the-well.json';
 import q6WalkStraight from './q6-walk-straight.json';
 import q6WhoIsInTheMiddle from './q6-who-is-in-the-middle.json';
 import q6WhoseSnow from './q6-whose-snow.json';
+import q7BeanSoupVote from './q7-bean-soup-vote.json';
+import q7BeardedFriend from './q7-bearded-friend.json';
+import q7BetterBowl from './q7-better-bowl.json';
+import q7FinnNeedles from './q7-finn-needles.json';
+import q7FloCandy from './q7-flo-candy.json';
+import q7GraftedPear from './q7-grafted-pear.json';
+import q7HagenNotebook from './q7-hagen-notebook.json';
+import q7HalfBowl from './q7-half-bowl.json';
+import q7HalfCloth from './q7-half-cloth.json';
+import q7KidsWatch from './q7-kids-watch.json';
+import q7MissingVillage from './q7-missing-village.json';
+import q7MudPears from './q7-mud-pears.json';
+import q7NotTheDragon from './q7-not-the-dragon.json';
+import q7OldPickles from './q7-old-pickles.json';
+import q7OneWell from './q7-one-well.json';
+import q7PairOfPears from './q7-pair-of-pears.json';
+import q7PiaChair from './q7-pia-chair.json';
+import q7RobbieAge from './q7-robbie-age.json';
+import q7SlipOnTrial from './q7-slip-on-trial.json';
+import q7StrangerSheep from './q7-stranger-sheep.json';
+import q7ThirtyFiveLines from './q7-thirty-five-lines.json';
+import q7ThreeEggs from './q7-three-eggs.json';
+import q7WalkingCurtain from './q7-walking-curtain.json';
+import q7WetRope from './q7-wet-rope.json';
 export const files: readonly unknown[] = [
   m3BankedFire,
   m3BlackWhite,
@@ -1048,4 +1072,28 @@ export const files: readonly unknown[] = [
   q6WalkStraight,
   q6WhoIsInTheMiddle,
   q6WhoseSnow,
+  q7BeanSoupVote,
+  q7BeardedFriend,
+  q7BetterBowl,
+  q7FinnNeedles,
+  q7FloCandy,
+  q7GraftedPear,
+  q7HagenNotebook,
+  q7HalfBowl,
+  q7HalfCloth,
+  q7KidsWatch,
+  q7MissingVillage,
+  q7MudPears,
+  q7NotTheDragon,
+  q7OldPickles,
+  q7OneWell,
+  q7PairOfPears,
+  q7PiaChair,
+  q7RobbieAge,
+  q7SlipOnTrial,
+  q7StrangerSheep,
+  q7ThirtyFiveLines,
+  q7ThreeEggs,
+  q7WalkingCurtain,
+  q7WetRope,
 ];
