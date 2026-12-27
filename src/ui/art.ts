@@ -67,7 +67,8 @@ export const PEOPLE: Readonly<Record<string, string>> = {
   汀娜: 'granny-ink', 赫姆: 'hemm', 尼可: 'nico', 珂拉: 'cora', 埃德: 'edd', 佩格: 'peg', 羅德: 'rhodes', 約恩: 'yorn', 炘妮: 'bread-girl', 莉絲: 'sitter-liss', 葛瑞: 'grinder-grey', 小蘆: 'ribbon-woman', 小八: 'little-eight', 哈維: 'captain',
   // 六年級支線（潮塔、路塔；docs/npc-list.md）
   修船的哥哥: 'boat-brother', 修船的妹妹: 'boat-sister', 雷夫: 'ralph', 想撐船的男孩: 'pole-boy', 男孩的爸爸: 'pole-father', 數海鷗的女孩: 'gull-girl',
-  量東西的酒杯小妖: 'tankard-imp-restored', 外礁的霧鐘: 'fog-bell-restored', 水蛇: 'river-serpent-restored',
+  量東西的酒杯小妖: 'tankard-imp-restored', 外礁的霧鐘: 'fog-bell-restored', 水蛇: 'river-serpent-restored', 會唱歌的船首像: 'prow-siren-restored',
+  雪莉: 'shelly', 雪莉的外婆: 'shelly-grandma', 戴貝殼的男孩: 'sea-kid', 雷尼的阿姨: 'renny-aunt', 妮塔: 'nita', 烤麵包的爸爸: 'bread-dad', 種菜的媽媽: 'garden-mom',
   布蘭: 'bran', 茉莉: 'molly', 老師: 'teacher', 皮普: 'pip', 希爾薇: 'sylvie',
 };
 /** 沒有這個表情時，依序改用相近的 */

@@ -5370,7 +5370,7 @@
 <!-- 四年級支線 結束 -->
 
 <!-- 六年級支線（潮塔、路塔） 開始 -->
-## 六年級支線（潮塔、路塔）的新人物（5 人）
+## 六年級支線（潮塔、路塔）的新人物（12 人）
 
 ### 修船的哥哥 `boat-brother`
 
@@ -5432,5 +5432,89 @@
 - 地圖：不放在地圖上
 - 外觀：`a calm farmer of forty-three with a long face, thick upturned eyebrows and a sunburnt neck, ochre short tunic, wide straw hat hanging on his back, trousers rolled to the knee, both hands holding a thick safety rope at a river bank`
 
-沿用的角色：`shipwright`、`las`、`maree`、`tilly`、`dock-worker`、`gull-girl`、`far-bank-woman`、`finn`、`barnacle-knight`、`road-keeper`、`moved-woman`、`step-girl`、`hagen`、`carlo`、`elsa`；失名者復名後沿用 `tankard-imp-restored`（量東西的酒杯小妖）、`fog-bell-restored`（外礁的霧鐘）、`river-serpent-restored`（水蛇）。數海鷗的女孩在 `q6-sand-road-bell` 是扛木頭的船工的小女兒。
+### 雪莉 `shelly`
+
+〈不肯進港的船〉裡，海民船「早歸號」船長的外孫女。十四歲，女，1.58 公尺。從來沒有踩過不會動的地。出場：`q6-ship-turns-back`。
+
+- 臉與髮：晒得很深的圓臉，兩條長辮子亂甩，辮尾綁著小貝殼
+- 衣著：藍色短外衣，褲管捲到膝蓋，赤腳
+- 隨身物：一雙拿在手上捨不得穿的鞋子；一本字擠在一起的小本子
+- 姿態與脾氣：說話很快，一邊跟人說話一邊罵船；想到什麼就跑去做
+- 立繪：neutral、surprised、excited、gentle
+- 地圖：不放在地圖上（石階旁放船尾早餐攤）
+- 外觀：`a sun-browned sea girl of fourteen with a round lively face, two long messy braids tied with small shells, short faded blue sailor jacket, trousers rolled to the knee, bare feet, carrying a pair of unworn shoes, medieval fantasy harbour`
+
+### 雪莉的外婆 `shelly-grandma`
+
+「早歸號」的老船長，海民。七十一歲，女，1.55 公尺。把船首像當成老朋友。出場：`q6-ship-turns-back`。
+
+- 臉與髮：銀白短髮，滿臉深皺紋，眼睛很亮
+- 衣著：深藍色長外套，領子磨白，膝蓋包著毛布
+- 隨身物：一根舊槳當拐杖；一塊繡著歌詞的布
+- 姿態與脾氣：話不多，說錯了會承認；膝蓋咔咔響，不要人扶
+- 立繪：neutral、gentle、sad、smile
+- 地圖：不放在地圖上
+- 外觀：`an old sea captain woman of seventy-one, short silver hair, deeply wrinkled weathered face with bright eyes, long worn navy coat, wool wrapped around her knees, leaning on an old wooden oar as a cane, medieval fantasy ship deck`
+
+### 戴貝殼的男孩 `sea-kid`
+
+〈芬恩要賣一個新的字〉裡拉錯邊的海民孩子。九歲，男，1.30 公尺。出場：`q6-heave-ho`。
+
+- 臉與髮：黑色捲髮，缺一顆門牙
+- 衣著：寬大的條紋短衫，脖子掛一串貝殼
+- 隨身物：一截拿來練習的繩子
+- 姿態與脾氣：先跟著笑，再想一想自己是不是被笑了
+- 立繪：neutral、smile、surprised
+- 地圖：不放在地圖上
+- 外觀：`a small sea boy of nine with curly black hair and a missing front tooth, loose striped tunic, a string of shells around his neck, holding a short piece of rope the wrong way round, medieval fantasy pier`
+
+### 雷尼的阿姨 `renny-aunt`
+
+陪雷尼從橋那邊走到路塔的阿姨。三十八歲，女，1.62 公尺。出場：`q6-milestone-twelve`。
+
+- 臉與髮：瘦長臉，頭髮用布巾包起來，鼻子跟雷尼一樣翹
+- 衣著：淺綠色長裙，裙襬沾滿草籽
+- 隨身物：一雙一直倒出石頭的舊鞋
+- 姿態與脾氣：嘴上喊累，步數一步也沒有漏數
+- 立繪：neutral、weary、smile
+- 地圖：不放在地圖上
+- 外觀：`a thin tired village woman of thirty-eight with an upturned nose, hair wrapped in a cloth, pale green long dress with grass seeds on the hem, pouring pebbles out of an old shoe, medieval fantasy roadside`
+
+### 妮塔 `nita`
+
+〈說好春天來拿的小靴子〉裡用桃子換鞋帶的女孩，後來是卡洛的第一個徒弟。十七歲，女，1.70 公尺。出場：`q6-boots-for-spring`。
+
+- 臉與髮：高高瘦瘦，栗色頭髮紮成一把，鼻子上有雀斑
+- 衣著：黃色短衫，圍裙口袋鼓鼓的，涼鞋用草繩綁著
+- 隨身物：一籃桃子
+- 姿態與脾氣：說話像在討價還價；安靜下來的時候會背對大家；右腳踩得比較輕
+- 立繪：neutral、surprised、sad、smile
+- 地圖：不放在地圖上（店裡放她做的一雙靴子）
+- 外觀：`a tall lanky girl of seventeen with freckles and chestnut hair tied in one bunch, yellow short tunic, apron with full pockets, worn sandals tied with grass, carrying a basket of peaches, medieval fantasy cobbler shop`
+
+### 烤麵包的爸爸 `bread-dad`
+
+第一村第十九戶，安柏的哥哥，把車輪當桌子用了十一年。四十五歲，男，1.80 公尺。主線 `m6-four-villages` 出現過，沒有名字。出場：`q6-two-families-one-cart`。
+
+- 臉與髮：很壯，紅臉，短鬍子，眉毛上都是麵粉
+- 衣著：白色粗布衫，圍裙，袖子捲得很高
+- 隨身物：一籃麵包
+- 姿態與脾氣：嗓門大，臉紅得快，笑得也快
+- 立繪：neutral、surprised、determined、smile
+- 地圖：不放在地圖上
+- 外觀：`a big red-faced village baker of forty-five with a short beard and flour on his eyebrows, white rough shirt with rolled sleeves, long apron, holding a basket of round loaves, medieval fantasy village`
+
+### 種菜的媽媽 `garden-mom`
+
+第二村的媽媽，搬家那天坐過同一輛車。四十三歲，女，1.60 公尺。主線 `m6-four-villages` 那個抱鞋子的女孩就是她女兒。出場：`q6-two-families-one-cart`。
+
+- 臉與髮：晒紅的臉，深褐色頭髮盤起來，插著一根忘記拿下來的細木棒
+- 衣著：深綠色上衣，褲腳和靴子上都是泥巴
+- 隨身物：一把剛拔起來的青菜
+- 姿態與脾氣：站得很穩，手叉著腰；弄錯了馬上承認
+- 立繪：neutral、surprised、determined、smile
+- 地圖：不放在地圖上
+- 外觀：`a sturdy sunburnt farmer mother of forty-three, dark brown hair pinned up with a forgotten wooden stick, dark green shirt, muddy trousers and boots, one hand on her hip and a bunch of fresh greens in the other, medieval fantasy village`
+
+沿用的角色：`shipwright`、`las`、`maree`、`tilly`、`dock-worker`、`gull-girl`、`far-bank-woman`、`finn`、`barnacle-knight`、`road-keeper`、`moved-woman`、`step-girl`、`hagen`、`carlo`、`elsa`、`captain`（哈維船長，掛名「船長」）、`renny`、`order-rider`；失名者復名後沿用 `tankard-imp-restored`（量東西的酒杯小妖）、`fog-bell-restored`（外礁的霧鐘）、`river-serpent-restored`（水蛇）、`cairn-hound-restored`（石堆犬）、`lost-courier-horse-restored`（信使馬）。早歸號「會唱歌的船首像」沒有失名，暫用 `prow-siren-restored`，和四年級晚鐘號的船首像不是同一個。數海鷗的女孩在 `q6-sand-road-bell` 是扛木頭的船工的小女兒。
 <!-- 六年級支線（潮塔、路塔） 結束 -->

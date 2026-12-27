@@ -499,13 +499,20 @@ export const questZones: readonly { id: string; zone: string; /** 只有主線 *
   {"id":"q5-worst-dish","zone":"silent-granary"},
   {"id":"q5-you-are-late","zone":"turnback-reef"},
   {"id":"q6-beans-in-the-wall","zone":"road-tower"},
+  {"id":"q6-boots-for-spring","zone":"road-tower"},
   {"id":"q6-fifty-cups","zone":"tide-tower"},
+  {"id":"q6-heave-ho","zone":"tide-tower"},
+  {"id":"q6-milestone-twelve","zone":"road-tower"},
+  {"id":"q6-one-legged-gulls","zone":"tide-tower"},
   {"id":"q6-one-old-plank","zone":"tide-tower"},
   {"id":"q6-pole-across","zone":"road-tower"},
+  {"id":"q6-pot-in-the-air","zone":"tide-tower"},
   {"id":"q6-sand-road-bell","zone":"tide-tower"},
+  {"id":"q6-ship-turns-back","zone":"tide-tower"},
   {"id":"q6-tail-stuck","zone":"tide-tower"},
   {"id":"q6-ten-steps-a-day","zone":"road-tower"},
   {"id":"q6-twelve-cups","zone":"road-tower"},
+  {"id":"q6-two-families-one-cart","zone":"road-tower"},
 ];
 /** 長路上的路邊故事：在哪一條路的第幾個路口 */
 export const roadTales: readonly { id: string; title: string; region: string; stop?: number; station?: string; grade: number; note: string; needs?: readonly string[]; /** 讀完會得到的東西 */ gifts?: readonly string[] }[] = [

@@ -441,13 +441,20 @@ import q5WormHiccups from './q5-worm-hiccups.json';
 import q5WorstDish from './q5-worst-dish.json';
 import q5YouAreLate from './q5-you-are-late.json';
 import q6BeansInTheWall from './q6-beans-in-the-wall.json';
+import q6BootsForSpring from './q6-boots-for-spring.json';
 import q6FiftyCups from './q6-fifty-cups.json';
+import q6HeaveHo from './q6-heave-ho.json';
+import q6MilestoneTwelve from './q6-milestone-twelve.json';
+import q6OneLeggedGulls from './q6-one-legged-gulls.json';
 import q6OneOldPlank from './q6-one-old-plank.json';
 import q6PoleAcross from './q6-pole-across.json';
+import q6PotInTheAir from './q6-pot-in-the-air.json';
 import q6SandRoadBell from './q6-sand-road-bell.json';
+import q6ShipTurnsBack from './q6-ship-turns-back.json';
 import q6TailStuck from './q6-tail-stuck.json';
 import q6TenStepsADay from './q6-ten-steps-a-day.json';
 import q6TwelveCups from './q6-twelve-cups.json';
+import q6TwoFamiliesOneCart from './q6-two-families-one-cart.json';
 export const files: readonly unknown[] = [
   m3BankedFire,
   m3BlackWhite,
@@ -891,11 +898,18 @@ export const files: readonly unknown[] = [
   q5WorstDish,
   q5YouAreLate,
   q6BeansInTheWall,
+  q6BootsForSpring,
   q6FiftyCups,
+  q6HeaveHo,
+  q6MilestoneTwelve,
+  q6OneLeggedGulls,
   q6OneOldPlank,
   q6PoleAcross,
+  q6PotInTheAir,
   q6SandRoadBell,
+  q6ShipTurnsBack,
   q6TailStuck,
   q6TenStepsADay,
   q6TwelveCups,
+  q6TwoFamiliesOneCart,
 ];

@@ -2106,7 +2106,7 @@
 <!-- 四年級支線 結束 -->
 
 <!-- 六年級支線（潮塔、路塔） 開始 -->
-### 六年級支線（潮塔、路塔，第一批 8 條）
+### 六年級支線（潮塔、路塔，15 條）
 
 | 節點 | 種類 | 畫面 | 出場 |
 |---|---|---|---|
@@ -2120,6 +2120,15 @@
 | `q6-ten-steps-a-day--t02` | 章回頁 | 沒有月亮的夜裡，十歲的男孩一隻腳踩進水溝，矮矮的師父站在暗處，門縫的燈光照到一塊白石頭（不要出現鎮名） | `ralph` |
 | `q6-twelve-cups--t01` | 章回頁 | 傍晚的井邊，守路的人喝著歪杯子裡的水，水從底下的小洞流到褲子上，小龍伸出一根爪子堵洞，後面排了一長排人 | `dragon`、`road-keeper`、`hagen`、`finn` |
 | `q6-pole-across--t01` | 章回頁 | 新的河上，男孩撐著木筏斜斜地走，羊站在筏子上，水蛇在下游露出兩隻眼睛；兩岸各有一個大人拉著繩子，人人穿軟木背心 | `pole-boy`、`pole-father`、`elsa`、`river-serpent-restored`、`dragon` |
+| `q6-one-legged-gulls--t01` | 章回頁 | 傍晚的碼頭上海鷗站成一排，很多隻只露出一隻腳；女孩、船工和小龍趴在晒網後面偷看，船工手裡拿著一根胡蘿蔔 | `gull-girl`、`dock-worker`、`dragon` |
+| `q6-ship-turns-back--t01` | 章回頁 | 藍色的早歸號甲板上，雪莉赤著腳叉腰對船首像吼，外婆拄著舊槳從艙門走出來，膝蓋包著毛布；拉斯穿軟木背心，手裡忘了放下湯勺 | `shelly`、`shelly-grandma`、`prow-siren-restored`、`las`、`dragon` |
+| `q6-ship-turns-back--t02` | 章回頁 | 回憶：天還沒亮的濃霧裡，船首像帶著整條船扭過頭，一塊像房子的白冰擦過她的肩膀；霧的另一邊有一點黃燈，岸上只看得見一個喊話的模糊人影 | `shelly-grandma`、`prow-siren-restored` |
+| `q6-ship-turns-back--t03` | 章回頁 | 上午的石階前，船首像低頭看著一盞手提燈，船身剛靠上石階；岸上的人抱著毛巾和花，誰也沒有動，雪莉在甲板上把腳抬到欄杆上用袖子擦 | `shelly`、`prow-siren-restored`、`las`、`gull-girl`、`dragon` |
+| `q6-pot-in-the-air--t01` | 章回頁 | 船塢裡，兩個孩子一人抓一邊舊船舵的把手，大鍋子升到高臺旁；高臺伸出六隻手，六十個人站在白線外面抬頭看，白線裡一個人也沒有 | `gull-girl`、`shipwright`、`las`、`dock-worker`、`dragon` |
+| `q6-milestone-twelve--t01` | 章回頁 | 草地裡兩道矮草一直往前，石堆犬走最前面，卡洛用鏟子撥草，阿姨牽著雷尼踩過水裡的平石頭，騎士牽著低頭喝水的馬走最後 | `carlo`、`renny`、`renny-aunt`、`order-rider`、`cairn-hound-restored`、`dragon` |
+| `q6-two-families-one-cart--t01` | 章回頁 | 院子裡，一個木車輪平躺在木樁上掛滿襪子；小龍在旁邊張開兩隻手，手臂和翅膀上也掛著襪子，兩家大人滾著另一個車輪走過 | `bread-dad`、`garden-mom`、`hagen`、`dragon` |
+| `q6-two-families-one-cart--t02` | 章回頁 | 傍晚門外的圓桌，風掀起藍格子桌布，露出十二根車輪木條和一圈鐵邊；爸爸抓著桌布愣住，種菜的媽媽噴出水來 | `bread-dad`、`garden-mom`、`hagen`、`carlo`、`dragon` |
+| `q6-two-families-one-cart--t03` | 章回頁 | 天剛亮的路上，信使馬拉著車筆直往前走，後面兩道直直的車輪印；你和十四歲的女孩坐在車尾晃腳，遠遠有第三村的炊煙 | `lost-courier-horse-restored`、`bread-dad`、`dragon` |
 <!-- 六年級支線（潮塔、路塔） 結束 -->
 
 ## 3. 戰鬥背景

@@ -1,0 +1,524 @@
+{
+  "questId": "q6-pot-in-the-air",
+  "title": "一鍋綠豆湯吊在半空中",
+  "curriculum": [
+    "自 INb-III-4",
+    "數 S-6-3"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "tide-tower",
+  "giver": "拉斯",
+  "note": "一大鍋綠豆湯吊在第五條船旁邊，不上也不下，慢慢地轉。六十個人拿著碗，抬著頭，跟著它轉。",
+  "needs": [
+    "done:m6-thirtieth-name"
+  ],
+  "cast": {
+    "las": "拉斯",
+    "shipwright": "歐文",
+    "dock-worker": "扛木頭的船工",
+    "gull-girl": "數海鷗的女孩"
+  },
+  "solo": true,
+  "beats": [
+    {
+      "object": "hanging-pot",
+      "at": "a01",
+      "until": "b01",
+      "objective": "船塢裡有一鍋湯停在半空中，下面圍了好多人。去看看它為什麼不動了"
+    },
+    {
+      "object": "scrap-corner",
+      "at": "b01",
+      "until": "c00",
+      "objective": "湯先平安放回地上了。去堆舊東西的角落，找一樣可以把它送上去的東西"
+    },
+    {
+      "object": "hanging-pot",
+      "at": "c00",
+      "objective": "舊舵輪裝到架子上了。先吊沙桶，再吊綠豆湯"
+    }
+  ],
+  "adds": [
+    {
+      "id": "hanging-pot",
+      "kind": "clue",
+      "sprite": "bell",
+      "name": "半空中的綠豆湯",
+      "at": [
+        8,
+        8
+      ],
+      "room": "dock-hall",
+      "when": "before",
+      "talk": [
+        "鍋子在你頭上慢慢轉，先給你看左邊的把手，再給你看右邊的把手。聞得到綠豆的味道，喝不到。"
+      ]
+    },
+    {
+      "id": "scrap-corner",
+      "kind": "clue",
+      "sprite": "crate",
+      "name": "堆舊東西的角落",
+      "at": [
+        16,
+        4
+      ],
+      "room": "dock-hall",
+      "when": "before",
+      "talk": [
+        "斷掉的槳，沒有底的桶子，一隻左腳的靴子。最底下壓著一個舊船舵，比你的手臂張開還要寬。"
+      ]
+    },
+    {
+      "id": "crane-green-bean",
+      "kind": "clue",
+      "sprite": "ladder",
+      "name": "吊架「綠豆」",
+      "at": [
+        8,
+        8
+      ],
+      "room": "dock-hall",
+      "when": "after",
+      "talk": [
+        "四根木腳，一根橫木，旁邊裝著一個舊船舵。橫木上漆著兩個綠色的字：「綠豆」。",
+        "地上畫著一圈白線。白線裡寫著：「東西在上面的時候，誰都不准站在這裡。湯也算東西。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "ship-kitchen",
+      "ending": "stay-here",
+      "talk": [
+        "箱子旁邊釘著一張午餐表。吊湯的人一天換兩個，今天是阿弟和他姊姊。大人幫忙看著擋片，不可以偷喝。"
+      ]
+    },
+    {
+      "object": "dock-tools",
+      "ending": "on-wheels",
+      "talk": [
+        "桌上有四個小木輪，是備用的。歐文說「綠豆」一天到晚被推來推去，輪子磨得比船還快。"
+      ]
+    },
+    {
+      "object": "las",
+      "talk": [
+        "昨天兩個小鬼就把一鍋湯送上去了。兩個小鬼！我以前要四個大力士，還要聽他們四個人喊腰痛。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "水龍頭也是舵輪",
+    "kind": "why",
+    "text": "大輪子連著一根細軸，轉輪子，軸就跟著轉，這叫輪軸。輪子的半徑是軸的幾倍，出的力就大約可以省幾倍，不過手要多繞很遠的路，力氣沒有白白送人。古代的人用它從井裡打水，船上用它收很重的錨。你家也有：喇叭鎖的圓把手、水龍頭、螺絲起子。拿一枝沒有把手的螺絲起子轉轉看，馬上就知道把手有多重要。看到吊車在工作，要繞遠一點走，吊起來的東西下面，一秒鐘都不要站。",
+    "sketch": [
+      "大輪子",
+      "細細的軸",
+      "喇叭鎖",
+      "不要站下面"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Wheel_and_axle",
+      "https://en.wikipedia.org/wiki/Capstan_(nautical)"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "六月十三日，快到中午了。你走進船塢，看見六十個人拿著碗，全部抬著頭，頭一起往左邊轉，再一起往右邊轉。你也跟著抬頭。第五條船的旁邊，一口大鍋子吊在半空中，鍋蓋用布綁著，正在慢慢地轉。",
+      "en": "It was almost noon on June 13th. Inside the ship shed, sixty people held empty bowls and looked up. All their heads turned left, and then they all turned right. A huge pot hung in the air above them, going slowly around.",
+      "listen": "empty",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "las",
+      "text": "不要問我。……好啦，你問。那是綠豆湯，放涼的，我煮了一個早上。它要去那個高臺，它不去。它也不下來。",
+      "en": "Don't ask me. All right, you may ask. That's cold green bean soup. I cooked it all morning. It should be up on that platform, but it won't go up, and it won't come down.",
+      "listen": "platform",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "高臺在第五條船旁邊，離地三公尺，上面有十二個人在補船，從早上做到現在，汗一滴一滴滴下來，滴在排隊的人的碗裡。本來是四個大力士抬鍋子上去，可是樓梯太窄，鍋子卡在第三級，四個人和一鍋湯一起倒退下來。",
+      "en": "The platform was three metres high, and twelve hungry people were working on it. First, four strong men had tried to carry the pot up. But the stairs were too narrow, and they had to come down backwards.",
+      "listen": "narrow",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "dock-worker",
+      "text": "所以我想到滑輪啊！滑輪很省力！你看，這麼重的鍋子，我一個人就拉得動！……拉到一半，繩子沒有了。",
+      "en": "So I had a great idea: pulleys! They make things feel lighter. Look, I could lift that giant pot all by myself! But halfway up, I ran out of rope.",
+      "listen": "lift",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "繩子的尾巴在他手上繞了兩圈，再也沒有多的了。鍋底離地兩公尺半，還差半公尺。船工的臉很紅，手臂在發抖，他不敢放手，也不敢去擦汗。小龍飛到鍋子旁邊聞了一下，鍋子轉得更快了。",
+      "en": "He had no rope left, only the end around his hand. The pot was two and a half metres up. It needed half a metre more. The dragon flew up to smell it, and the pot turned even faster.",
+      "listen": "needed",
+      "next": "ch1"
+    },
+    "ch1": {
+      "type": "choice",
+      "prompt": "鍋子在半空中，船工快要撐不住了。先做什麼？",
+      "options": [
+        {
+          "text": "叫大家先離開鍋子下面",
+          "next": "a06a"
+        },
+        {
+          "text": "叫兩個大人來幫船工拉住繩子",
+          "next": "a06b"
+        }
+      ]
+    },
+    "a06a": {
+      "type": "narration",
+      "text": "你喊大家退開，喊了三次，才有人捨得把碗收起來。歐文拿白漆桶過來，在地上畫了一個大圈，把鍋子的影子整個圈在裡面，叫所有的人站到圈外。兩個大人跑過去，跟船工一起抓住繩子。",
+      "en": "\"Everybody, move back!\" you shouted. You had to shout it three times. Owen painted a big white circle on the floor under the pot and sent everyone outside it. Two adults ran to help hold the rope.",
+      "listen": "circle",
+      "next": "a07"
+    },
+    "a06b": {
+      "type": "narration",
+      "text": "兩個大人抓住繩子，船工這才敢喘氣。歐文看了一眼鍋子底下，臉都白了，有個小孩正站在正下面，張著嘴巴等。他把小孩拉走，拿白漆桶在地上畫了一個大圈，叫所有的人站到圈外。",
+      "en": "Two adults took hold of the rope, and the worker could breathe again. Then Owen saw a small boy right under the pot, waiting with his mouth open. He pulled him away and painted a big white circle on the floor.",
+      "listen": "pulled",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "東西在頭上的時候，誰都不准站在下面。湯也算東西。……好，三個人一起，慢慢放。放到地上再說。",
+      "en": "When something is above your head, you don't stand under it. Soup counts, too. Good. Now, all three of you, let it down slowly. We'll talk when it's on the ground.",
+      "listen": "ground",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "鍋子慢慢下來了，六十個頭也跟著慢慢低下來。它碰到地的時候，大家一起嘆氣，好像看完了一場戲。拉斯摸摸鍋子，說不涼了。上面的十二個人往下看，問湯是不是要改成明天的。",
+      "en": "The pot came down, and sixty heads came down with it. When it touched the floor, everybody sighed. Las put his hand on the pot. \"It isn't cold any more,\" he said sadly.",
+      "listen": "touched",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "las",
+      "text": "在這裡喝也可以，他們自己下來啊！……不行？上面的灰才塗一半，手一停就乾掉？你們這些造船的人，比湯還麻煩！",
+      "en": "Why don't they just come down and eat here? They can't? The putty will dry if they stop? You ship people are more trouble than soup!",
+      "listen": "trouble",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "dock-worker",
+      "text": "我再去借兩公尺繩子就好了嘛。……借不到。繩子全部綁在帆上了。",
+      "en": "I only need two more metres of rope. That's all! But I've asked everyone. Every piece of rope is tied to a sail today.",
+      "listen": "tied",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "歐文說，大鍋子不要拿來試，先做小的。你們去堆舊東西的角落，用木棍搭了一個矮架子，提了一桶沙當湯。女孩把兩條細繩拉直，一公尺一個結，說她數，誰都不准搶。小龍當力氣最小的那個人。",
+      "en": "\"Never test your ideas with the real pot,\" said Owen. \"Make a small one first.\" You built a little frame and used a bucket of sand for soup. The gull girl tied a knot in the string at every metre.",
+      "listen": "knot",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "gull-girl",
+      "text": "我們有三種吊法。小龍，你每一種都要拉，拉完要說累不累，不可以每次都說肚子餓！",
+      "en": "We'll try three ways. Dragon, you have to pull every time and tell us how tired you are. And you can't just say \"hungry\"!",
+      "listen": "tired",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "沙桶實驗",
+      "text": "（十二公斤的沙，每次都吊到一公尺高。數海鷗的女孩寫，小龍拉。）\n\n【第一種】滑輪釘在上面，不會動。\n要用幾公斤的力：十二。\n繩子拉了多長：一公尺。\n小龍說：跟自己提一樣重，可是往下拉比較好拉，因為可以整條龍掛在上面。\n\n【第二種】桶子上面綁一個滑輪，桶子上去，它也跟著上去。\n要用幾公斤的力：六。\n繩子拉了多長：兩公尺。\n小龍說：變輕了！有人偷了一半的沙！（沒有。我秤過。）\n\n【第三種】桶子上面綁兩個會跟著動的滑輪。\n要用幾公斤的力：三。\n繩子拉了多長：四公尺。\n小龍說：好輕，一根爪子就可以了。可是我倒退走，走到門外面去了，桶子還沒有到。外面有人問我在遛什麼，我說沙子。\n\n【船工叔叔的鍋子】\n用的是第三種。鍋子連湯九十公斤，他說他只用二十二公斤半的力就拉起來了，所以很得意。\n他的繩子，走來走去的不算，能拉的有十公尺。\n\n【第四種】\n小龍想把自己綁上去，看牠自己重不重。歐文伯伯說這一種不要試。\n\n【我發現的事】\n每一次，把「公斤」跟「公尺」乘起來，都是十二。我以為算錯了，又乘了一次，還是十二。小龍說十二是一個很固執的數字。",
+      "questions": [
+        {
+          "id": "q6-pot-in-the-air-p01-1",
+          "level": "infer",
+          "prompt": "照這張表，要用第三種吊法把鍋子送上三公尺高的臺子，能拉的繩子要多長？",
+          "choices": [
+            "六公尺，因為有兩個會動的滑輪",
+            "十公尺，因為他手上就是十公尺",
+            "十二公尺，因為每一公尺要拉四公尺",
+            "二十二公尺半，跟出的力一樣多"
+          ],
+          "answer": 2,
+          "explanation": "升一公尺，要拉四公尺。升三公尺就要十二公尺。他只有十公尺，十除以四，所以停在兩公尺半。"
+        },
+        {
+          "id": "q6-pot-in-the-air-p01-2",
+          "level": "infer",
+          "prompt": "「公斤」跟「公尺」乘起來每次都一樣，這在說什麼？",
+          "choices": [
+            "省下來的力，要多拉繩子來還",
+            "滑輪越多，桶子裡的沙就越少",
+            "繩子拉得越長，手就越沒有力",
+            "不管怎麼吊，用的力都是一樣的"
+          ],
+          "answer": 0,
+          "explanation": "力變成一半，繩子就變成兩倍。力變成四分之一，繩子就變成四倍。沒有白白省下來的。"
+        },
+        {
+          "id": "q6-pot-in-the-air-p01-3",
+          "level": "evaluate",
+          "prompt": "小龍說「有人偷了一半的沙」。女孩做了哪一件事，最能說明牠說錯了？",
+          "choices": [
+            "她把三次的結果都寫在同一張表裡",
+            "她叫小龍換一種吊法，再拉一次",
+            "她把公斤和公尺乘起來，又乘一次",
+            "她把桶子裡的沙，再秤了一次"
+          ],
+          "answer": 3,
+          "explanation": "小龍說的是沙變少了，那就去秤沙。表寫得再清楚，也沒有直接回答這件事。"
+        }
+      ],
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "dock-worker",
+      "text": "所以我沒有選錯嘛！真的很省力！……只是省下來的，都要用繩子還。好小氣的滑輪。",
+      "en": "So I wasn't wrong! It really does save your strength. But you have to pay it back in rope. What a mean little wheel!",
+      "listen": "strength",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "可是沒有多的繩子。你坐在一堆舊東西上想，坐到一個很硬、很彎的把手，跳起來。你們把上面的破桶子和爛槳搬開，底下是一個舊船舵，圓圓的，八根把手，中間穿著一根粗粗的木軸，轉一下，咿呀，還會動。",
+      "en": "But there was no more rope. You sat down on the old things to think, and something hard hit you from below. Under the broken oars lay an old ship's wheel with eight handles. You pushed it, and it still turned.",
+      "listen": "handles",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "gull-girl",
+      "text": "要是把繩子綁在中間那根木頭上，我們轉外面，繩子就會自己捲起來！跟捲毛線一樣！",
+      "en": "What if we tie the rope to the middle part and turn the outside? The rope will roll up by itself, like wool!",
+      "listen": "middle",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "有道理。……我量一下。把手到中間，四十公分。中間這根軸，從中心到邊邊，八公分。",
+      "en": "That makes sense. Let me measure it. From the middle to the handle, it's forty centimetres. This inside part is only eight centimetres, from the middle to the edge.",
+      "listen": "measure",
+      "next": "ch2"
+    },
+    "ch2": {
+      "type": "choice",
+      "prompt": "四十公分跟八公分，差五倍。轉這個舵輪，會怎麼樣？",
+      "options": [
+        {
+          "text": "出的力變成五分之一，手也不用多走",
+          "next": "b07a"
+        },
+        {
+          "text": "出的力變成五分之一，可是手要多走五倍的路",
+          "next": "b07b"
+        }
+      ]
+    },
+    "b07a": {
+      "type": "narration",
+      "text": "船工說，那就是白白省的囉？女孩說不會有那麼好的事，剛才十二乘了兩次都是十二。她在把手上綁一條紅毛線，轉一圈，沿著毛線走過的路量，兩公尺半。中間的繩子只捲了五十公分。",
+      "en": "\"So it's free?\" asked the worker. \"Nothing is free,\" said the girl. She tied red wool to a handle and turned the wheel once. The handle travelled two and a half metres. The rope moved only fifty centimetres.",
+      "listen": "free",
+      "next": "b08"
+    },
+    "b07b": {
+      "type": "narration",
+      "text": "女孩說，試試看才知道。她在把手上綁一條紅毛線，轉一圈，沿著毛線走過的路量，兩公尺半。中間的繩子只捲了五十公分。五倍，一點也沒有少。船工說，這個輪子也很小氣，不過它小氣得比較聰明。",
+      "en": "\"Let's test it,\" said the girl. She tied red wool to a handle and turned the wheel once. The handle travelled two and a half metres. The rope moved only fifty centimetres. \"That's five times more,\" she said.",
+      "listen": "travelled",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "多走的路，手在原地繞圈圈就走完了，不用退到門外面去，繩子也只要夠從上面垂到地上就好。船工聽到這裡，丟下破桶子，跑去鋸木頭。歐文在後面追著喊，叫他先量，先量再鋸。",
+      "en": "Your hands had to travel far, but they only went around and around in one place. And you didn't need any extra rope. The worker ran off to cut some wood. \"Measure it first!\" shouted Owen.",
+      "listen": "extra",
+      "next": "c00"
+    },
+    "c00": {
+      "type": "narration",
+      "text": "架子搭好了，四根木腳，一根橫木，舊舵輪裝在旁邊。歐文踢了每一根木腳一下，又叫兩個最重的大人掛上去，像在竿子上晒衣服。架子沒有動。他說，先吊沙桶，圈子外面的人也再退兩步，沙子會跳。",
+      "en": "The frame was ready, with four legs and the old wheel at its side. Owen kicked every leg. Then two heavy men hung from the top like wet clothes. It didn't move. \"Now, a bucket of sand,\" he said.",
+      "listen": "frame",
+      "next": "c00a"
+    },
+    "c00a": {
+      "type": "narration",
+      "text": "女孩和她哥哥轉了三圈，沙桶升得又穩又快。哥哥想抓一下鼻子，手才放開一隻，舵輪馬上往回跑，八根把手呼呼呼地轉，誰也不敢伸手去擋。咚！沙桶掉回地上，沙子跳得到處都是，還好圈子裡一個人也沒有。",
+      "en": "The girl and her brother turned the wheel three times. Then he let go with one hand, just to touch his nose. The wheel spun back, and nobody could stop it. Bang! There was sand everywhere, but nobody was in the circle.",
+      "listen": "sand",
+      "next": "c00b"
+    },
+    "c00b": {
+      "type": "line",
+      "speaker": "las",
+      "text": "……那要是我的湯呢？要是剛才那一桶是我的湯呢！",
+      "en": "What if that was my soup? What if that bucket was full of my soup!",
+      "listen": "bucket",
+      "next": "c00c"
+    },
+    "c00c": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "所以才要先用沙。手會癢，鼻子也會癢，要想一個辦法，讓輪子只肯往前，不肯往後。",
+      "en": "That's why we use sand first. Hands get tired, and noses itch. We need something that lets the wheel go forward but never back.",
+      "listen": "forward",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "第六圈",
+      "text": "歐文在輪子旁邊加了一塊斜斜的小木片，輪子往前轉，它就一格一格跳過去，咔、咔、咔。輪子想往回跑，它就頂住。\n\n「這個叫擋片。」歐文說，「手滑了，它不會滑。你們兩個，再來一次。鼻子先抓好。」\n\n女孩八歲，哥哥九歲，不過他對別人都說十歲。兩個人一人抓一邊把手，把鼻子抓好了。\n\n先吊沙桶。升到一半，歐文說放手。兩個人看看他，把手放開。沙桶停在那裡，連晃都沒有晃。咔、咔、咔，沙桶上去了，沙桶下來了。再吊沙桶加一個胖胖的大人，大人說他不要，換成兩袋鹽。上去了，下來了。\n\n「換湯。」拉斯說。他的聲音有一點抖。\n\n六十個人站在白線外面。鍋子離開地面的時候，誰也沒有說話，只有輪子的聲音。\n\n「一圈！」女孩喊。鍋子到了大人的膝蓋上面。\n\n「兩圈！」哥哥的臉漲得紅紅的，不過他還在笑。\n\n「三圈！」\n\n「四圈！」\n\n「五圈！」就是這裡，鍋子剛才停的地方。大家的頭全部抬起來，跟鍋子一樣高。船工兩隻手抓著自己的帽子，抓得帽子都扁了。\n\n「六圈！」\n\n咔。\n\n高臺上伸出來六隻手，抱住鍋子，把它拉進去，放穩。一個滿臉都是灰的人打開布，把鼻子伸進去。\n\n他抬起頭來，對著下面喊：\n\n「溫的！」\n\n下面安靜了一下。\n\n「溫的也要！」又有五個人在上面喊，「快點，碗呢！」\n\n拉斯這時候才想起來，六十個碗都在下面。",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "女孩拿炭筆在橫木上畫了六條線，一圈一條。拉斯把碗裝在籃子裡，咔咔咔送上去，又咔咔咔送下來。送到第三趟，下面的人發現，看籃子上上下下，比喝湯還好看，隊伍一下子就亂了，大家搶著問下一個可不可以換我轉。",
+      "en": "The girl drew six lines on the frame, one for each turn. Las sent up a basket of bowls. It went up and down, up and down. Soon nobody was watching the soup. Everyone wanted to turn the wheel.",
+      "listen": "basket",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我要坐籃子！我只有一點點重！我可以把尾巴留在下面！",
+      "en": "I want to ride in the basket! I'm very light! I can leave my tail down here!",
+      "listen": "ride",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "它是給湯坐的，不是給龍坐的。人也一樣。誰想上去，走樓梯。",
+      "en": "That basket is for soup. It isn't for dragons, and it isn't for people. If you want to go up, take the stairs.",
+      "listen": "stairs",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "女孩要把用法漆在橫木上，明天換別人吊，也不會弄錯。東西要平安送上去，該照什麼先後？",
+      "items": [
+        "看一看，白線裡面有沒有人",
+        "把鍋子綁好，蓋子用布包緊",
+        "兩個人轉輪子，轉到第六圈",
+        "聽見咔一聲，擋片頂住了，手才放開",
+        "上面的人把鍋子拉進去，放穩"
+      ],
+      "hint": "還沒有把圈子裡的人請出去以前，什麼都不要動",
+      "explanation": "先看人，再綁東西，才能轉。轉到頂，等擋片頂住了才放手，最後才由上面的人把鍋子接過去。",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "dock-worker",
+      "text": "這個架子要放哪裡？放在這裡，每天中午都有得用。要是裝四個輪子，那就可以推去吊木板、吊漁網、吊什麼都可以！",
+      "en": "Where should we keep it? If it stays here, we can use it every day at noon. But if we put wheels on it, we can lift boards and nets and anything, anywhere!",
+      "listen": "anywhere",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "las",
+      "text": "推來推去，中午我要到哪裡去找它？綠豆湯不會等人！……好，我承認，今天它等了。",
+      "en": "And where will I find it at noon? Soup doesn't wait for anyone! All right, all right. Today, it did.",
+      "listen": "wait",
+      "next": "ch3"
+    },
+    "ch3": {
+      "type": "choice",
+      "prompt": "兩個人的話都有道理。吊架要怎麼辦？",
+      "options": [
+        {
+          "text": "固定在第五條船旁邊，專門送飯",
+          "next": "d01a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-crane-stays"
+            }
+          ]
+        },
+        {
+          "text": "裝上四個輪子，哪裡要就推去哪裡",
+          "next": "d01b"
+        }
+      ]
+    },
+    "d01a": {
+      "type": "narration",
+      "text": "歐文把四根木腳釘牢，釘子敲得比平常還要用力。從那天起，高臺上的人中午不用爬樓梯，也不用倒退。別的地方要吊木板，還是得四個人抬。扛木板的人每次經過，都很羨慕地看一眼，湯自己上去了。",
+      "en": "Owen nailed the four legs to the floor. After that, lunch went up by itself every day. The people with heavy boards still had to carry them. They looked at the flying soup and wished they were soup.",
+      "listen": "wished",
+      "next": "e01"
+    },
+    "d01b": {
+      "type": "narration",
+      "text": "輪子裝好了，還裝了四塊木頭擋住輪子，停下來才吊得穩。下午它去吊木板，傍晚去吊漁網，推過來的時候咕嚕咕嚕響。拉斯每天中午要先跑出去找它，找到了就抱住一根木腳，大喊這是他的，等湯吊完才放手。",
+      "en": "They gave it four wheels, and four blocks to stop them. In the afternoon, it lifted boards. In the evening, it lifted nets. Every day at noon, Las had to run around, find it, and hold on to one of its legs.",
+      "listen": "blocks",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "橫木要漆名字，每個人想的都不一樣。拉斯說叫「準時」，歐文說叫「先量再鋸」，小龍說叫「小龍一號」。最後女孩拿起刷子，漆了兩個綠色的字。她說它是為了什麼做出來的，就叫什麼。",
+      "en": "It needed a name. \"On Time,\" said Las. \"Measure First,\" said Owen. \"Dragon Number One,\" said the dragon. At last, the girl painted two green words on it: Green Bean. \"It was made for that,\" she said.",
+      "listen": "painted",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "line",
+      "speaker": "las",
+      "text": "……明天煮紅豆的怎麼辦？",
+      "en": "But what if I make red bean soup tomorrow?",
+      "listen": "tomorrow",
+      "next": "br"
+    },
+    "br": {
+      "type": "branch",
+      "if": {
+        "flag": "q6-crane-stays"
+      },
+      "then": "z1",
+      "else": "z2"
+    },
+    "z1": {
+      "type": "ending",
+      "endingId": "stay-here",
+      "title": "綠豆湯轉六圈就到了",
+      "entry": "鍋子停在兩公尺半，差半公尺，我們退回去，用一個舊船舵從頭來過。現在每天中午咔咔咔響六圈，全船塢的人聽到第四圈就開始流口水。今天輪到阿弟和他姊姊轉。阿弟說他一個人轉也可以，轉到第二圈，他說他還是喜歡兩個人。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 20
+        }
+      ]
+    },
+    "z2": {
+      "type": "ending",
+      "endingId": "on-wheels",
+      "title": "拉斯每天中午都在追一臺吊架",
+      "entry": "吊架叫綠豆，會吊湯，會吊木板，會吊漁網，昨天還有一個人想吊自己，被歐文罵下來。它的輪子咕嚕咕嚕響，你在哪裡都聽得見它在別的地方。拉斯現在跑得很快，他說這樣不行，他要在綠豆上面掛一個鈴。小龍說牠可以當鈴。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 20
+        }
+      ]
+    }
+  }
+}
