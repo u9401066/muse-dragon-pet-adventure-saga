@@ -50,7 +50,6 @@ describe('種一塊地', () => {
       expect([p.zone, others.filter((o) => { const [w, h] = o.size ?? [1, 1], [c, r] = o.at!; return p.at[0] >= c && p.at[0] < c + w && p.at[1] >= r && p.at[1] < r + h; }).map((o) => o.id)]).toEqual([p.zone, []]);
       z.objects.push(viewOf(zones.find((e) => e.id === p.zone)!, defaultSave().progress).objects.find((o) => o.id === PLOT)!);
     }
-    expect(checkPlaces(world).problems.filter((p) => p.object === PLOT || /my-plot/.test(p.what))).toEqual([]);
     expect(checkPlaces(world).problems.map((p) => `${p.where}：${p.what}`)).toEqual([]);
   }, 60_000);
 });
