@@ -2804,6 +2804,11 @@
 | `scenes/ch-g4-grass-boat--d04.webp` | 〈舊渡口的船停在草地上〉d04 | 1080×720 WebP，不透明 | 176598 | `886cc69c6edd77000e4db24b8a6a10b7866b0464575d88a6e09b0e4c71410856` | ImageGen 原創、ImageMagick 製版。歐黛提著一盞燈，孩子和龍停在石階邊，前方只剩一片白。 |
 | `scenes/s3-two-hands--a08.webp` | 〈我有兩隻手〉a08 | 1080×720 WebP，不透明 | 218710 | `11b150ca2fe96de680cb1af2a1b4a6fc12a97e160ab61a1edda1febce7f4a7af` | ImageGen 原創、ImageMagick 製版。大家向岸上合力拉網，幼龍咬住繩尾，老水手用一隻手拉。 |
 | `scenes/s3-two-hands--b03.webp` | 〈我有兩隻手〉b03 | 1080×720 WebP，不透明 | 206716 | `d27e624836936adee3daf5038080c629459fa509f60ca8da07e6a5b62f92689e` | ImageGen 原創、ImageMagick 製版。賣鍋人高舉雙手，幼龍也舉起四隻腳，莫伊拉笑得蹲了下來。 |
+| `scenes/m6-four-villages--c03a.webp` | 〈四個村子一戶一戶問〉c03a | 1080×720 WebP，不透明 | 209158 | `615136c7e450725bafa1ff00dd671d76c23c1f6c9982a056b87e9851f7ab857e` | ImageGen 原創、ImageMagick 製版。井邊的老街圖邊角已經摸黑了，街旁多了狗、長凳和一棵柿子樹。 |
+| `scenes/m6-question-day--a06.webp` | 〈問塔日的門打開了〉a06 | 1080×720 WebP，不透明 | 214544 | `3a24d9158ea30f4d7f9b23445aac8daabc2bf907ca9c5b581be176a5319402a8` | ImageGen 原創、ImageMagick 製版。伊蓮撕下告示，木門上露出一塊方方的淺色木紋。 |
+| `scenes/m6-great-wind-chart--a08.webp` | 〈伊蓮讀到大風九日〉a08 | 1080×720 WebP，不透明 | 159014 | `4ee934a927ee52f391c4d70766439a69658a7fd5f62e80878746023911dac929` | ImageGen 原創、ImageMagick 製版。洛克在伊蓮肩後舉起三根手指，悄悄提醒孩子。 |
+| `scenes/m6-two-fewer--b06.webp` | 〈山上只少了兩盞燈〉b06 | 1080×720 WebP，不透明 | 162662 | `ada33d286062040c45dfda62f91df609d24fa0569930b5f50861e17faff2cfcf` | ImageGen 原創、ImageMagick 製版。星塔桌前，伊蓮的筆尖落在兩行劃掉的墨跡下。 |
+| `scenes/m6-one-ninety-one--a01.webp` | 〈蒂莉數出一百九十一人〉a01 | 1080×720 WebP，不透明 | 212670 | `5900fb3b13271bf72f9e2deea8606ec9e6249a366b18d4d40a3adc621760f975` | ImageGen 原創、ImageMagick 製版。辮子一長一短的蒂莉站在船頭，一手划槳，一手揮著紙。 |
 | `scenes/ch-g3-millstone-wall--p01.webp` | 三上〈牆縫裡的信〉閱讀頁 | 1080×720 WebP，不透明 | 210122 | `7f5b42d8bc3a6842094ccdcd83c7efb99a477671f3a6bc29114396cd3d0367a0` | ImageGen 原創、ImageMagick 製版。孩子拿到的信，右上角覆灰泥，信文由遊戲排版 |
 | `scenes/ch-g3-millstone-wall--n08.webp` | 三上〈牆上的數字〉轉折 | 1080×720 WebP，不透明 | 216292 | `ab45c23350dca05ed44fd357b2e797f91e3d90cb915f3e144146bcd1045794c0` | ImageGen 原創、Sharp 製版。半邊褪白的石牛踏出磨坊，蘿絲護著小布躲到屋簷下 |
 | `scenes/ch-g3-millstone-wall--n12d.webp` | 三上〈牆上的數字〉結局 | 1080×720 WebP，不透明 | 217458 | `78bd32c9e9844ff714d1ad71a5635d1a3307645440db4368cb6a9f695b7ede87` | ImageGen 原創、Sharp 製版。石階午餐，湯瑪捧碗，蘿絲看著小布分半塊麵包給幼龍 |
