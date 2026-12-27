@@ -71,15 +71,15 @@
       "id": "c-bell-lamp", "name": "陪尼可練打燈", "on": "store-lamps", "by": "尼可",
       "ask": "我有空的時候，會躲在倉庫裡練習。用手指敲箱子就好，不用點燈。……你要一起練嗎？兩個人練，比較不會數錯。",
       "rounds": [
-        { "prompt": "漁船要回家了。尼可想說「晚安，明天見」。把海語排好。", "deed": { "kind": "tiles", "words": ["Good", "night,", "see", "you", "tomorrow"], "sea": true, "end": "." }, "hint": "先說晚安。「明天見」的海語，是先說「看到你」，再說「明天」。", "thanks": "這句好長，我打完，手都熱了。漁船回我一個字：“OK.” 好短。" },
-        { "prompt": "短的亮一拍，長的亮三拍。N 是一長一短，O 是三個長。只算燈亮著的時候，打 NO 兩個字母，一共亮幾拍？", "deed": { "kind": "number", "answer": "13", "unit": "拍" }, "hint": "先算 N 亮幾拍，再算 O 亮幾拍。O 有三個長，每個都是三拍。", "thanks": "十三拍。所以說「不要」很累。我後來都懶得說不要，就一直加班。" },
+        { "prompt": "漁船要回家了。尼可想說「晚安，明天見」。把海語排好。", "deed": { "kind": "tiles", "words": ["Good", "night,", "see", "you", "tomorrow"], "sea": true, "end": "." }, "hint": "先說晚安。「明天見」的海語，是先說「看到你」，再說「明天」。", "thanks": "這句好長，我打完，手都熱了。漁船只回我「OK」，好短。" },
+        { "prompt": "短的亮一拍，長的亮三拍。N 是一長一短，O 是三個長。只算燈亮著的時候，打 NO 兩個字母，一共亮幾拍？", "deed": { "kind": "number", "answer": "13", "unit": "拍" }, "hint": "先算 N 亮幾拍，再算 O 亮幾拍。O 有三個長，每個都是三拍。", "thanks": "十三拍。所以說「不要」很累。我後來都懶得說不要，結果每天都是我在點燈。" },
         { "prompt": "我早上寫簿子的時候，眼睛快要閉起來了。你看看，有兩個字寫錯了。", "deed": { "kind": "typo", "text": "昨晚風很大，手逃又破了，明天請老水手幫我逢。", "fix": [["逃", "套"], ["逢", "縫"]] }, "hint": "一個戴在手上，一個要用針線。逃是逃走，逢是遇見。", "thanks": "手逃，手逃走了……難怪我只找到一隻。左邊那隻真的逃走了。" }
       ],
       "after": { "talk": ["紙船燈推到架子兩邊，中間空出一塊，夠兩個人坐。", "箱子上用粉筆畫了長長短短的線，旁邊寫著：「練習用，還沒有打出去。」"] }
     }
   ],
   "signs": [
-    { "on": "galley-house", "en": "WATCH YOUR HEAD", "zh": "小心頭" },
+    { "on": "galley-house", "en": "WATCH YOUR HEAD", "zh": "小心撞到頭" },
     { "on": "deck-barrel", "en": "RAIN WATER ONLY", "zh": "只裝雨水" },
     { "on": "store-oil", "en": "NO FIRE HERE", "zh": "這裡不可以點火" },
     { "on": "sea-fence", "en": "HOLD ON WITH BOTH HANDS", "zh": "兩隻手都要抓好" }
