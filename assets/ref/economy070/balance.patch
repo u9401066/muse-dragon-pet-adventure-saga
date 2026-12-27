@@ -1,0 +1,194 @@
+diff --git a/assets/items/checks/compare.ts b/assets/items/checks/compare.ts
+index 38636723..6a831ea0 100644
+--- a/assets/items/checks/compare.ts
++++ b/assets/items/checks/compare.ts
+@@ -23,5 +23,5 @@ export function compareGear(save: SaveData, gear: Gear, get: (id: string) => Ite
+       const d = after[k] - before[k];
+       if (Math.abs(d) < .00001) return [];
+-      const amount = CAP[k] > 1 ? String(d) : Math.round(100 * d) + '%';
++      const amount = CAP[k] > 1 ? String(d) : Math.round(1000 * d) / 10 + '%';
+       return [LABEL[k] + (d > 0 ? ' +' : ' ') + amount];
+     });
+@@ -29,4 +29,5 @@ export function compareGear(save: SaveData, gear: Gear, get: (id: string) => Ite
+   }
+   const k = gear.perk.kind;
++  if (k === 'guard' && after.guard > .2) notes.push('整套減傷超過兩成後，新增的部分會打折。');
+   if (after[k] >= CAP[k]) notes.push(LABEL[k] + '已達上限。');
+   if (save.settings.time === 'off' && (before.time !== after.time || k === 'time')) notes.push('目前不限時，開啟計時才會改變秒數。');
+diff --git a/assets/items/checks/sets.smoke.ts b/assets/items/checks/sets.smoke.ts
+index c87cb694..f029a7f7 100644
+--- a/assets/items/checks/sets.smoke.ts
++++ b/assets/items/checks/sets.smoke.ts
+@@ -18,4 +18,6 @@ const now = new Date('2026-12-25T09:00:00Z');
+ const catalogue = [items, gear, ...files].flatMap(f => itemFileSchema.parse(f).items);
+ const wear = catalogue.filter((g): g is Gear => g.kind === 'gear');
++// 減傷前 20 點全算。剩餘 15 點按各件合計計算，最後取到 0.1 個百分點。
++const expectedGuard = (x:number) => x <= .2 ? x : Math.round(350 - 2250 / (x * 100 - 5)) / 1000;
+ const materials = catalogue.filter(i => i.kind === 'material').map(i => i.id);
+ const sources = findFileSchema.parse(finds);
+@@ -76,10 +78,12 @@ for (const g of wear) test(`穿戴、打磨、刻銘、讀檔與卸下：${g.nam
+   } else {
+     const base = Math.round(g.perk.amount * 100);
+-    for (const [times, cost] of [[1, 20], [2, 60]] as const) {
++    const fee = Math.max(60, Math.ceil((g.price ?? 0) / 10) * 5);
++    s.player.coins = 20 + fee;
++    for (const [times, cost] of [[1, 20], [2, fee]] as const) {
+       const old = s.player.coins;
+       s = load(act(s, temper(times * 2)));
+       expect([s.player.coins, countOf(s, mat)]).toEqual([old - cost, times === 1 ? 4 : 0]);
+       const after = (base + times * Math.max(1, Math.round(base / 4))) / 100;
+-      expect(teamFor(s, 'stone-ox').perks[g.perk.kind]).toBe(after);
++      expect(teamFor(s, 'stone-ox').perks[g.perk.kind]).toBe(g.perk.kind === 'guard' ? expectedGuard(after) : after);
+     }
+     s.inventory.push({ item: mat, count: 4 });
+@@ -136,8 +140,10 @@ for (const grade of [3, 5] as const) test(`第 ${grade} 年級的套裝能從實
+       expect(!!row?.text).toBe(set.bonus.some(b => b.pieces <= idx + 1));
+       const expected = perksOf(s.equipment, itemById, [], [], s.sylvie);
++      expected.guard = wear.filter(i => s.equipment[i.slot] === i.id && i.perk.kind === 'guard').reduce((n,i)=>n+i.perk.amount,0);
+       for (const bonus of sets) for (const b of bonus.bonus) {
+         if (wear.filter(p => p.set === bonus.id && s.equipment[p.slot] === p.id).length >= b.pieces)
+-          expected[b.perk.kind] = Math.min(CAP[b.perk.kind], expected[b.perk.kind] + b.perk.amount);
++          expected[b.perk.kind] = Math.min(b.perk.kind === 'guard' ? Infinity : CAP[b.perk.kind], expected[b.perk.kind] + b.perk.amount);
+       }
++      expected.guard = expectedGuard(expected.guard);
+       const got = teamFor(load(s), 'stone-ox').perks;
+       for (const k of Object.keys(expected) as (keyof typeof expected)[]) expect(got[k]).toBeCloseTo(expected[k], 8);
+@@ -172,4 +178,4 @@ test('打磨和學會技能後，全身的加成仍受上限保護', () => {
+   s.sylvie.level = 20;
+   s.sylvie.skills = ['dawn-drill', 'first-step', 'slant-moon', 'stand-firm', 'look-first', 'no-retreat', 'look-twice'];
+-  expect(perksIn(s)).toMatchObject({ slash: .4, guard: .35, time: .4, hint: 2 });
++  expect(perksIn(s)).toMatchObject({ slash: .4, guard: .30, time: .4, hint: 2 });
+ });
+diff --git a/scripts/pace.ts b/scripts/pace.ts
+index 731f362c..231a3fa4 100644
+--- a/scripts/pace.ts
++++ b/scripts/pace.ts
+@@ -14,5 +14,5 @@ import { cast, draw, MAX_STARS, newDuel } from '../src/engine/duel.ts';
+ import { handTurn } from '../src/engine/duel-hand.ts';
+ import { KIND_SUBJECT } from '../src/engine/foe.ts';
+-import { FORGE, forgeable, forged } from '../src/engine/gear.ts';
++import { forgeQuote, forgeable, forged } from '../src/engine/gear.ts';
+ import { airOf, levelOf, nextStage, RULES, STAGES } from '../src/engine/growth.ts';
+ import { deepEnough, doorOf, heartsFor, levelsOf, trialOf } from '../src/engine/hearts.ts';
+@@ -402,5 +402,5 @@ export function walkBook(play: Play, kid: Kid, stops: readonly Stop[], tweak: Tw
+     // 身上的裝備拿去路砧：材料夠、錢也夠就打
+     for (const slot of SLOTS) {
+-      const g = save.equipment[slot] ? item(save.equipment[slot]!) : undefined, times = g ? save.progress.tempered[g.id] ?? 0 : 0, need = FORGE[times];
++      const g = save.equipment[slot] ? item(save.equipment[slot]!) : undefined, times = g ? save.progress.tempered[g.id] ?? 0 : 0, need = forgeQuote(g, times);
+       if (!g || !need || !forgeable(g) || save.player.coins < need.coins + 30) continue;
+       const bits = save.inventory.filter((i) => item(i.item)?.kind === 'material').flatMap((i) => Array<string>(i.count).fill(i.item)).slice(0, need.materials);
+diff --git a/src/engine/duel.ts b/src/engine/duel.ts
+index 1ca6b3b5..675a7c0c 100644
+--- a/src/engine/duel.ts
++++ b/src/engine/duel.ts
+@@ -130,7 +130,7 @@ const cold = (d: Duel): number => (d.chill ? GIFTS.ice[rankOf(d.team.arts, 'ice'
+ /** 首次不足一點先結算一點，之後扣回多算的零頭。全場誤差不到一點，詛咒同理。 */
+ export function gearPoints(base: number, rate: number, credit = 0) {
+-  const units = base * Math.round(rate * 100) - credit;
+-  const points = rate < 0 ? Math.floor(units / 100) : Math.ceil(units / 100);
+-  return { points, credit: points * 100 - units };
++  const units = base * Math.round(rate * 1000) - credit;
++  const points = rate < 0 ? Math.floor(units / 1000) : Math.ceil(units / 1000);
++  return { points, credit: points * 1000 - units };
+ }
+
+diff --git a/src/engine/gear.ts b/src/engine/gear.ts
+index db59421c..35d65faf 100644
+--- a/src/engine/gear.ts
++++ b/src/engine/gear.ts
+@@ -29,4 +29,10 @@ export function perksOf(equipment: SaveData['equipment'], item: (id: string) =>
+   for (const s of sets) for (const b of s.bonus) if ((worn.get(s.id) ?? 0) >= b.pieces) sum[b.perk.kind] += b.perk.amount;
+   if (sylvie) for (const s of sylvieSkills(sylvie)) if (s.perk) sum[s.perk.kind] += s.perk.amount;
++  // 前兩成全算，其後遞減，保留小數一位的百分比供試穿、戰鬥與行囊共用。
++  const extra = sum.guard - .2;
++  if (extra > 0) {
++    const room = CAP.guard - .2;
++    sum.guard = Math.round(1000 * (.2 + room * extra / (room + extra))) / 1000;
++  }
+   // 累加百分比後消除浮點尾差，避免正負相抵還顯示一行 +0%。
+   for (const k of Object.keys(CAP) as (keyof Perks)[]) sum[k] = Math.min(CAP[k], Math.round(sum[k] * 1e6) / 1e6);
+@@ -36,4 +42,11 @@ export function perksOf(equipment: SaveData['equipment'], item: (id: string) =>
+ /** 路砧（docs/forge.md）：第一次打磨、第二次刻銘。只加強百分比的能力，不會失敗，也不會弄壞 */
+ export const FORGE = [{ name: '打磨', materials: 2, coins: 20 }, { name: '刻銘', materials: 4, coins: 60 }] as const;
++/** 基礎打磨維持原價。高價裝備第二次加工才按定價計費，不受議價或轉賣影響。 */
++export function forgeQuote(item: Item | undefined, times: number) {
++  const step = FORGE[times];
++  if (!step || !forgeable(item)) return undefined;
++  const coins = times === 1 ? Math.max(step.coins, Math.ceil((item.price ?? 0) / 10) * 5) : step.coins;
++  return { ...step, coins };
++}
+ const WHOLE: readonly Perk['kind'][] = ['stars', 'hint', 'berry'];
+ export const forgeable = (i: Item | undefined): i is Gear => i?.kind === 'gear' && !WHOLE.includes(i.perk.kind);
+diff --git a/src/save/actions.ts b/src/save/actions.ts
+index 7fe8de67..d57b7300 100644
+--- a/src/save/actions.ts
++++ b/src/save/actions.ts
+@@ -15,5 +15,5 @@ import { breathOf, BREATHS, idlest, LOOKS, type Breath } from '../engine/breath.
+ import { applyInteraction, clampNeeds, DECAY_PER_HOUR, decayNeeds, NEED_FLOOR } from '../engine/dragon.ts';
+ import { deepEnough, doorOf, formOf, formsOf, grownFor, heartsFor, holds, LAYERS, spend, trialOf } from '../engine/hearts.ts';
+-import { cursed, FORGE, forgeable, perksOf } from '../engine/gear.ts';
++import { cursed, forgeQuote, forgeable, perksOf } from '../engine/gear.ts';
+ import { NAME_ROW } from '../engine/duel.ts';
+ import { ownName, tidy, UNNAMED } from '../engine/names.ts';
+@@ -380,5 +380,5 @@ export function apply(before: SaveData, action: GameAction, now: Date, content:
+       break;
+     case 'temper': {
+-      const item = content.item(action.item), times = progress.tempered[action.item] ?? 0, need = FORGE[times];
++      const item = content.item(action.item), times = progress.tempered[action.item] ?? 0, need = forgeQuote(item, times);
+       if (!need || !forgeable(item) || countOf(save, item.id) < 1 || action.with.length !== need.materials) return refuse('unknown');
+       if (cursed(item, progress.lifted)) return refuse('cursed');
+diff --git a/src/ui/Bag.tsx b/src/ui/Bag.tsx
+index d6bd838b..32367fb9 100644
+--- a/src/ui/Bag.tsx
++++ b/src/ui/Bag.tsx
+@@ -34,5 +34,5 @@ const RACK: Record<'sylvie' | 'dragon', readonly [readonly Slot[], readonly Slot
+ export const TOTAL: readonly [keyof Perks, string][] = [['slash', '劍技傷害'], ['breath', '龍息傷害'], ['guard', '減少受到的傷害'], ['time', '作答時間'], ['pace', '走路速度'], ['sight', '探路範圍'], ['stars', '開戰的星星'], ['hint', '劃掉錯誤選項'], ['berry', '多得的星莓']];
+ const COUNTED: readonly (keyof Perks)[] = ['stars', 'hint', 'berry'];
+-export const tally = (k: keyof Perks, n: number): string => `${n > 0 ? '+' : ''}${COUNTED.includes(k) ? n : `${Math.round(n * 100)}%`}`;
++export const tally = (k: keyof Perks, n: number): string => `${n > 0 ? '+' : ''}${COUNTED.includes(k) ? n : `${Math.round(n * 1000) / 10}%`}`;
+ const ART = Object.fromEntries(Object.entries({ corner, dark, hall, label, pocket, red, socket, stone }).map(([k, url]) => [`--${k}`, `url("${url}")`])) as CSSProperties;
+
+diff --git a/src/ui/Forge.tsx b/src/ui/Forge.tsx
+index ff45880e..24206c8a 100644
+--- a/src/ui/Forge.tsx
++++ b/src/ui/Forge.tsx
+@@ -2,5 +2,5 @@
+ import { useState } from 'react';
+ import type { Gear } from '../content/schema.ts';
+-import { CAP, perksOf, cursed, FORGE, forgeable, forged, perkText } from '../engine/gear.ts';
++import { CAP, perksOf, cursed, forgeQuote, FORGE, forgeable, forged, perkText } from '../engine/gear.ts';
+ import type { GameAction, Result } from '../save/actions.ts';
+ import type { SaveData } from '../save/types.ts';
+@@ -23,6 +23,8 @@ export function Forge({ save, act, onClose }: { save: SaveData; act: (a: GameAct
+   const gear = own.flatMap(({ i }) => (forgeable(i) && !cursed(i, lifted) ? [i] : [])), stuff = own.filter(({ i }) => i.kind === 'material');
+   const total = stuff.reduce((n, s) => n + s.count, 0), nameOf = (g: Gear) => (g.curse ? g.curse.trueName : g.name);
+-  const one = gear.find((g) => g.id === id), times = one ? tempered[one.id] ?? 0 : 0, need = FORGE[times];
+-  const cap = one && perksOf({ ...save.equipment, [one.slot]: one.id }, key => forged(itemById(key), tempered), lifted, sets, save.sylvie)[one.perk.kind] >= CAP[one.perk.kind];
++  const one = gear.find((g) => g.id === id), times = one ? tempered[one.id] ?? 0 : 0, need = forgeQuote(one, times);
++  const totalAt = (n: number) => one ? perksOf({ ...save.equipment, [one.slot]: one.id }, key => forged(itemById(key), key === one.id ? { [key]: n } : tempered), lifted, sets, save.sylvie)[one.perk.kind] : 0;
++  const before = totalAt(times), after = need ? totalAt(times + 1) : before;
++  const cap = one && before >= CAP[one.perk.kind];
+   // 圖還沒下載好就不演，文字和叮叮聲照樣有
+   const anvil = done ? urlNow(SHEETS['detail-road-anvil']!.url) : undefined;
+@@ -37,7 +39,10 @@ export function Forge({ save, act, onClose }: { save: SaveData; act: (a: GameAct
+           <p className="soft">{done ?? (times === 0 ? '還沒有打磨過。' : times === 1 ? '打磨過一次，還可以刻銘。' : '刻過銘了。已經是最好的樣子了。')}</p></div></article>
+         {need && !done && <>
++          {one.perk.kind === 'guard' && <p>穿上這件後，整套減傷從 {Math.round(before * 1000) / 10}% 變成 {Math.round(after * 1000) / 10}%。超過兩成後，新增的部分會打折。</p>}
++          {!cap && before === after && <p className="warn">這次強化不會提高整套能力，建議先留下材料。</p>}
+           {cap && <p className="warn">搭配現在這身裝備，這項能力已達上限。換掉其他裝備後，強化才會有差別。</p>}
+           {one.perk.kind === 'time' && save.settings.time === 'off' && <p>開啟計時後才會多出作答時間。</p>}
+           <p>{need.name}之後：<b>{perkText(forged(one, { [one.id]: times + 1 }))}</b></p>
++          {need.coins > FORGE[1].coins && <p className="soft">這件裝備的刻銘費按定價的一半算，零頭補到五枚。</p>}
+           <p className="soft">挑 {need.materials} 份材料放上鐵砧（{tray.length}／{need.materials}），另外要 {need.coins} 金幣。用掉的材料拿不回來。</p>
+           {stuff.map(({ i, count }) => { const used = tray.filter((x) => x === i.id).length; return (
+diff --git a/src/ui/Guide.tsx b/src/ui/Guide.tsx
+index 036fc735..3c37e612 100644
+--- a/src/ui/Guide.tsx
++++ b/src/ui/Guide.tsx
+@@ -20,5 +20,5 @@ import { habits, itemById, sets, zones } from './content.ts';
+ import { her, memory, veil } from './knight.ts';
+
+-const percent = (n: number) => `${n > 0 ? "+" : ""}${Math.round(n * 100)}%`;
++const percent = (n: number) => `${n > 0 ? "+" : ""}${Math.round(n * 1000) / 10}%`;
+
+ /** 一條看得到數字的進度 */
