@@ -7,6 +7,9 @@ const STARS = [[12, 10], [25, 22], [38, 7], [58, 15], [72, 8], [82, 21], [49, 25
 /** 弧線上的位置：左邊是東，右邊是西 */
 const spot = (t: number) => `translate(${(46 - 37 * Math.cos(Math.PI * t)).toFixed(1)} ${(37 - 27 * Math.sin(Math.PI * t)).toFixed(1)})`;
 
+/** 故事裡現在是清晨、白天、黃昏還是夜晚 */
+export const partNow = () => partOf(sun.mode === 'real' ? sun.step(0, true, true) : sun.now);
+
 export function skyWords(hour: number, now: Date): string {
   const phase = moonPhase(now), up = moonAlong(hour, phase) !== null, name = moonName(phase);
   const shape = name.startsWith('漸漸') ? `今天的月亮正${name.slice(0, 4)}` : `今天的月亮是${name}`;

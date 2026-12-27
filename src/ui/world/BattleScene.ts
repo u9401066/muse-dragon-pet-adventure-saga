@@ -21,6 +21,7 @@ import { canvas, INK, WASH } from './ink.ts';
 import { spell, warmSpells } from '../../../assets/battle/spells/paint.ts';
 import { chainLight } from '../../../assets/battle/trials/light.ts';
 import { stream } from '../../../assets/battle/stream.ts';
+import { armorFor, type Armor } from '../../../assets/battle/worn/armor/atlas.ts';
 import { fitBattle, thread } from '../../../assets/battle/worn/thread.ts';
 import { finish, reflects } from '../../../assets/battle/worn/surface.ts';
 
@@ -54,6 +55,7 @@ export class BattleScene extends Phaser.Scene {
   private movement = new Map<Actor, Phaser.Tweens.Tween>();
   private generation = 0;
   private cloth?: { layer: Phaser.GameObjects.Image; texture: Phaser.Textures.CanvasTexture; pose: string };
+  private armor: Armor | undefined;
   private hasFabric = false;
   private fabric: Partial<Record<Worn['slot'], string>> = {};
   private nameLines: Phaser.GameObjects.Image | undefined;
@@ -63,6 +65,7 @@ export class BattleScene extends Phaser.Scene {
   create(data: BattleInit): void {
     this.generation++;
     this.fabric = {};
+    this.armor = undefined;
     delete this.cloth;
     this.calm = gentle();
     this.nameLines = undefined;
@@ -141,6 +144,16 @@ export class BattleScene extends Phaser.Scene {
       this.cloth.layer.setVisible(false);
     }
     this.hasFabric = !this.d.solo && Object.keys(this.fabric).length > 0;
+    // 圖晚到時只重畫當前姿勢，不讓上一件甲覆蓋新選擇。
+    if (this.armor?.id !== this.fabric.armor) this.armor = undefined;
+    if (this.hasFabric && this.fabric.armor && !this.armor) {
+      const request = this.wearing;
+      void armorFor(this.fabric.armor, loadImage).then(armor => {
+        if (!armor || gen !== this.generation || request !== this.wearing || !this.sys.isActive()) return;
+        this.armor = armor;
+        if (this.cloth) this.cloth.pose = '';
+      });
+    }
     if (!this.cloth && this.hasFabric) {
       const key = 'battle-tailor';
       const texture = this.textures.createCanvas(key,480,410);
@@ -210,7 +223,7 @@ export class BattleScene extends Phaser.Scene {
       const { layer, texture } = this.cloth, img = this.sylvie.img;
       if (this.cloth.pose !== img.texture.key) {
         this.cloth.pose = img.texture.key;
-        fitBattle(texture.context, img.texture.getSourceImage() as CanvasImageSource, this.cloth.pose, this.fabric);
+        fitBattle(texture.context, img.texture.getSourceImage() as CanvasImageSource, this.cloth.pose, this.fabric, this.armor);
         texture.refresh();
       }
       layer.setVisible(img.visible).setPosition(img.x,img.y).setOrigin(img.originX,img.originY).setDepth(img.depth+.02)

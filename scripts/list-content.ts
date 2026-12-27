@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import type { Pack } from '../src/content/pack.ts';
 
 const root = resolve(import.meta.dir, '..');
-export const LISTS = ['readings', 'story', 'quests', 'maps', 'goods', 'roads', 'traces', 'heard', 'narration', 'clues', 'ponder'] as const;
+export const LISTS = ['readings', 'story', 'quests', 'maps', 'goods', 'roads', 'traces', 'folk', 'heard', 'narration', 'clues', 'ponder'] as const;
 export const indexOf = (dir: (typeof LISTS)[number]): string => {
   const files = readdirSync(`${root}/src/content/${dir}`).filter((f) => f.endsWith('.json') && !f.startsWith('kingdom')).sort();
   const name = (f: string) => f.replace('.json', '').replace(/-(\w)/g, (_, c: string) => c.toUpperCase());
@@ -40,17 +40,23 @@ export const catalogIndex = (): string => {
   const tales = jsons('src/content/roads').filter((t) => t.status === 'published').map((t) => row({ id: t.taleId, title: t.title, region: t.region, ...(t.station ? { station: t.station } : { stop: t.stop }), grade: t.grade, note: t.note, ...(t.needs ? { needs: t.needs } : {}), ...(giftsIn(t).length ? { gifts: giftsIn(t) } : {}) })).join('');
   return `/** 自動產生，請勿手改：bun run content */\nexport const lamps: readonly { grade: number; zone: string; acts: { id: string; endings: string[] }[] }[] = [\n${lamps}];\nexport const chapters: readonly { id: string; title: string }[] = [\n${chapters}];\nexport const questZones: readonly { id: string; zone: string; /** 只有主線 */ title?: string }[] = [\n${quests}];\n/** 長路上的路邊故事：在哪一條路的第幾個路口 */\nexport const roadTales: readonly { id: string; title: string; region: string; stop?: number; station?: string; grade: number; note: string; needs?: readonly string[]; /** 讀完會得到的東西 */ gifts?: readonly string[] }[] = [\n${tales}];\n`;
 };
-/** 分包：每個地區一包（主線＋支線），每個年級一包（題庫＋書庫＋聽過的海語） */
+/** 分包：每個地區一包（主線＋支線），每個年級一包（題庫＋書庫）；聽過的海語跟著劇本 */
 export const packsOf = (): Record<string, Pack> => {
-  const packs: Record<string, Pack> = {}, at = (id: string) => (packs[id] ??= { stories: [], quests: [], banks: [], readings: [], tales: [], traces: [], heard: [] });
+  const packs: Record<string, Pack> = {}, at = (id: string) => (packs[id] ??= { stories: [], quests: [], banks: [], readings: [], tales: [], traces: [], folk: [], heard: [] });
   const zones = jsons('src/content/maps'), live = (x: Loose) => x.status === 'published';
   for (const s of jsons('src/content/story').filter(live)) { const z = zones.find((e) => e.story === s.chapterId); if (z) at(z.id!).stories.push(s); }
   for (const q of jsons('src/content/quests').filter(live)) if (packs[q.zone!]) at(q.zone!).quests.push(q);
   for (const t of jsons('src/content/traces')) if (packs[t.zone!]) at(t.zone!).traces.push(t);
+  for (const f of jsons('src/content/folk')) if (packs[f.zone!]) at(f.zone!).folk.push(f);
   for (const b of jsons('data/questions')) at(`grade-${b.grade}`).banks.push(b);
   for (const r of jsons('src/content/readings')) if (r.status === 'verified') at(`grade-${r.grade}`).readings.push(r);
-  for (const h of jsons('src/content/heard')) at(`grade-${h.grade}`).heard.push(h);
   for (const t of jsons('src/content/roads').filter(live)) at(`road-${t.region}`).tales.push(t);
+  // 聽過的海語跟著它的劇本走：讀到那一段才用得到
+  const held = new Map(Object.entries(packs).flatMap(([id, p]) => [...p.stories, ...p.quests, ...p.tales].map((s) => { const l = s as Loose; return [l.chapterId ?? l.questId ?? l.taleId!, id] as const; })));
+  for (const h of jsons('src/content/heard') as unknown as { grade: number; lines: { at: string }[] }[]) for (const [id, p] of Object.entries(packs)) {
+    const lines = h.lines.filter((l) => held.get(l.at.split('/')[0]!) === id);
+    if (lines.length) p.heard.push({ grade: h.grade, lines });
+  }
   return packs;
 };
 /** 圖放進資料夾就會自動登記：物品 item-<id>、立繪 <人物>-<表情>、頭像 avatars/<人物>、戰鬥背景 battle/<地圖編號>、劇情插圖 scenes/<章節編號>--<節點>、地圖立牌 map/npc-<代號>[-side|-back]、龍的外觀 battle/looks/<外觀>-<姿勢>、任務留下的東西 map/traces/<代號> */
