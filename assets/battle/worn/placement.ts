@@ -17,12 +17,15 @@ export type Layer = 'helm'|'weapon'|'shield'|'charm'|'cape'|'crest'|'bell';
 export const walkingKey=(actor:string,face:string)=>'walk-'+actor+(face||'-front');
 
 /** 地圖校正量套在每一格原有的動作上，仍保留擺臂與振翅的位移。 */
-export function stepMount(actor:string, face:string, frame:number, slot:Layer, id:string):Mount|undefined {
+export function stepMount(actor:string, face:string, frame:number, slot:Layer, id:string, paired=false):Mount|undefined {
   const side=face==='-side', back=face==='-back', moving=frame>=0;
   const t=frame*Math.PI/4, sway=moving?Math.cos(t):0, drop=moving?Math.sin(t*2)*2:0;
   const at=(x:number,y:number,width:number,angle=0)=>({x,y,width,angle,originX:.5,originY:.5});
   if(slot==='helm') {
     const head = walkingHead(actor, face, frame);
+    // 正背圖在同一個方格內對準額頭 (64,88)，含髮頭寬 78，皆以 128 為準。
+    if(head && paired && !side)
+      return {...head, originY:88/128, width:head.width*128/78};
     return head && fitHelm(id, head);
   }
   if(slot==='weapon')return at(side?111:back?146:90,(back?108:155)+drop,99,back?-.2:side?-1.25:2.65);

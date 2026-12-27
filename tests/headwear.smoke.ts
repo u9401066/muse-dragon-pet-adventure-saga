@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs';
+import { hatPair } from '../assets/map/party/caps/index.ts';
 import { expect, test } from 'bun:test';
 import { baseMount, bodyPiece, mountOf, suitPoses, wardrobe } from '../src/ui/battle-art.ts';
 import { crowns, helmClip } from '../assets/battle/worn/headwear.ts';
@@ -13,6 +15,7 @@ const faces = ['', '-side', '-back'];
 test('每頂外掛頭盔都有帽緣和頭寬。新增裝備須量測或指定既有樣板', () => {
   expect(hats.length).toBeGreaterThanOrEqual(14);
   for (const hat of hats) {
+    expect(existsSync(hatPair(hat.id) ?? ''),hat.id).toBe(true);
     const ref = crowns[hat.id] ?? crowns[inherits(hat.id) ?? ''];
     expect(ref, hat.id).toBeDefined();
     const [x,y,w,a] = ref!;
@@ -36,6 +39,13 @@ test('兩種底衣各有三面站姿和八格步態，帽緣隨眉心移動，�
         expect([m.x,m.y,m.originX,m.originY]).toEqual([p.x,p.y,ox,oy]);
         expect(m.width*w).toBeCloseTo(p.width);
         expect(m.angle-a).toBeCloseTo(p.angle);
+        // 缺圖時用上述側面圖，正常時正背圖必須使用共同的額頭基準。
+        const oriented = stepMount(suit,face,frame,'helm',hat.id,true)!;
+        if (face === '-side') expect(oriented).toEqual(m);
+        else {
+          expect([oriented.x,oriented.y,oriented.originX,oriented.originY]).toEqual([p.x,p.y,.5,88/128]);
+          expect(oriented.width*78/128).toBeCloseTo(p.width);
+        }
       }
     }
     expect(positions.size).toBeGreaterThan(1);

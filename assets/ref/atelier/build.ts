@@ -1,3 +1,4 @@
+import { hatPair } from '../../map/party/caps/index.ts';
 import { formatVersion, templates } from '../../battle/worn/templates.ts';
 /** 只在美術端產生可攜式單檔，不加入玩家圖包。從專案根目錄執行。 */
 import { resolve } from 'node:path';
@@ -76,6 +77,8 @@ if(target==='--catalog'){
   for(const item of wardrobe){
     if(!parts[item.id])continue;
     art['battle-'+item.id]=await data(item.url);
+    const pair=item.slot==='helm' && hatPair(item.id);
+    if(pair)art['pair-'+item.id]=await data(pair);
     if(item.slot!=='helm'&&item.url.includes('/worn/'))art['walk-'+item.id]=await data('assets/items/item-'+item.id+'.webp');
   }
   for(const slot of ['weapon','cape'] as const)for(const suit of bodies(slot,false)){

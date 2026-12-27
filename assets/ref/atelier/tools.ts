@@ -18,8 +18,9 @@ const fields=Object.keys(fNames) as Field[];
 const key=(v:View)=>v.mode?walkingKey(v.actor,faces[v.mode-1]!):v.actor+'-'+actions(parts[v.id]!.slot)[v.at];
 const length=(v:View)=>v.mode?count+1:actions(parts[v.id]!.slot).length;
 const title=(v:View)=>v.mode?v.at?'步伐 '+v.at:'站姿':captions[actions(parts[v.id]!.slot)[v.at]!]!;
-const base=(v:View)=>v.mode?stepMount(v.actor,faces[v.mode-1]!,v.at-1,parts[v.id]!.slot,v.id):parts[v.id]!.points[key(v)];
-const art=(v:View)=>(v.mode&&original('walk-'+v.id))||original('battle-'+v.id);
+const pairOf=(v:View)=>(v.mode===1||v.mode===3) && original('pair-'+v.id);
+const base=(v:View)=>v.mode?stepMount(v.actor,faces[v.mode-1]!,v.at-1,parts[v.id]!.slot,v.id,!!pairOf(v)):parts[v.id]!.points[key(v)];
+const art=(v:View)=>pairOf(v)||(v.mode&&original('walk-'+v.id))||original('battle-'+v.id);
 const clamp=(field:Field,n:number,v:View)=>{
   const [lo,hi]=limits(key(v))[field];
   return Math.max(lo,Math.min(hi,Math.round(n)));
@@ -54,7 +55,8 @@ function paint(v:View,offset:Shift,only=false,bare=false){
     for(const [x,y] of clip)g.lineTo(x*w,y*h);
     g.closePath();g.clip();
   }
-  g.drawImage(img,0,0,w,h);
+  if(pairOf(v))g.drawImage(img,mode===3?img.width/2:0,0,img.width/2,img.height,0,0,w,h);
+  else g.drawImage(img,0,0,w,h);
   return c;
 }
 

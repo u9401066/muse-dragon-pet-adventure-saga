@@ -73,3 +73,5 @@ bun assets/ref/atelier/build.ts
 - 新增裝備時，在 `assets/battle/worn/headwear.ts` 量出帽緣內側中央、內寬和傾斜量。帽帶、旗子不計入內寬。沿用既有造型可用 `templates.ts` 的 `from`。
 - 換人物原畫時，在 `assets/map/party/head.ts` 量站姿和八格步態的眉心、含髮頭寬及傾斜角，戰鬥五姿勢在 `src/ui/battle-art.ts`。試衣間的微調最後套用，一次影響同一面九格。
 - 執行 `bun test ./tests/headwear.smoke.ts` 和試衣間「檢查全部姿勢」，再看合成圖。通過裁切檢查仍可能遮眼，須逐面看圖。
+
+地圖正面和背面共用一張 192 × 96 的透明 WebP，左正右背。每格 96 × 96，以 (48,66) 為眉心，含髮頭寬 58.5。原稿可用 128 × 128 的 (64,88) 及頭寬 78。交圖放在 `assets/map/party/caps/` 並在該目錄的 `index.ts` 登記。側面照戰鬥圖的帽緣校正值。正背圖尚未讀到時可退回側面圖。
