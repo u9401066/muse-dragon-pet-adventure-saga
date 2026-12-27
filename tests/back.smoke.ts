@@ -6,6 +6,7 @@ import '../src/ui/packs-all.ts';
 import { AGAIN, DEEP, REST, stepBack, watchBack } from '../src/ui/back.ts';
 import { defaultSave } from '../src/save/types.ts';
 import { parting } from '../src/ui/edition.ts';
+import { onPage } from './page.ts';
 import { Broken } from '../src/ui/Safe.tsx';
 import { Load } from '../src/ui/Title.tsx';
 import { Bag } from '../src/ui/Bag.tsx';
@@ -15,6 +16,7 @@ import { MendSheet } from '../src/ui/Mend.tsx';
 import { NotePage } from '../src/ui/Notes.tsx';
 import { Practice } from '../src/ui/Practice.tsx';
 import { Renewed } from '../src/ui/Renewed.tsx';
+import Truths from '../src/ui/truth/Book.tsx';
 import { Retelling } from '../src/ui/Retelling.tsx';
 import { Dictation } from '../src/ui/Dictation.tsx';
 import { Closed, Waiting } from '../src/ui/Sheets.tsx';
@@ -149,12 +151,27 @@ describe('每一層怎麼退', () => {
     ['短篇', '先離開', () => h(Reading, { keep: text.readingId, grade: 3, node: text, onAnswer: none, onLeave: none, onDone: none })],
     ['證物', '夾回去', () => h(Page, { node: text, done: '夾回去', esc: true, onDone: none })],
     ['小註', '夾回去', () => h(NotePage, { note: { id: '', from: '', of: { kind: 'note', text: '' } } as never, onClose: none })],
+    ['真的有這種事', '闔上', () => h(Truths, { save: null, who: 'child', onClose: none })],
     ['從頭重讀', '闔上這一篇', () => h(Retelling, { story: scriptOf(zones[0]!.story), told: [], done: '闔上這一篇', onClose: none })],
     ['行囊', '收好行囊', () => h(Bag, { save, act: none, onHome: none, homeNearby: false, onLift: none, onClose: none } as never)],
     ['一起蓋，錢還不夠', '回去走走', () => h(MendSheet, { zone: zoneById(mends[0]!.zone), save, act: () => true, onClose: none })],
     ['一起蓋，出得起', '先不要', () => h(MendSheet, { zone: zoneById(mends[0]!.zone), save: { ...save, player: { ...save.player, coins: 9999 } }, act: () => true, onClose: none })],
     ['換版紙條', '等一下', () => h(Renewed, { onLater: none })],
   ])('%s：只登記一顆關閉鈕，按一次剛好退一層', (_, name, page) => { expect(shuts(page())).toEqual([name]); });
+  test('小註按了來源，提示還開著：第一次返回只收提示，第二次才把小註夾回去', async () => {
+    let shut = 0;
+    const note = { id: '', from: '故事', of: { kind: 'note', title: '小註', text: '內文', sources: ['https://www.nps.gov/a', 'https://www.nps.gov/b'] } } as never;
+    await onPage(h(NotePage, { note, onClose: () => { shut++; } }), async (doc, step) => {
+      const say = (t: string) => [...doc.querySelectorAll<HTMLElement>('button')].find((b) => b.textContent!.includes(t))!, back = () => step(() => { expect(stepBack(doc, true)).toBe(true); });
+      await step(() => say('這是真的嗎').click());
+      for (let i = 0; i < 50 && !doc.querySelector('[data-url]'); i++) await step(() => undefined);
+      await step(() => doc.querySelector<HTMLElement>('[data-url]')!.click());
+      expect(doc.body.textContent).toContain('這會離開遊戲');
+      await back(); expect(doc.body.textContent).not.toContain('這會離開遊戲'); expect(shut).toBe(0);
+      expect(doc.activeElement).toBe(doc.querySelector('[data-url]'));
+      await back(); expect(shut).toBe(1);
+    });
+  });
   test('整個遊戲只有 back.ts 聽 Esc，不然按一次會關掉兩層', async () => {
     const root = `${import.meta.dir}/..`, heard: string[] = [];
     for (const dir of ['src', 'assets/map/atlas', 'assets/battle/encounters']) for (const f of new Bun.Glob(`${dir}/**/*.{ts,tsx}`).scanSync(root)) if (/'Escape'|"Escape"|data-esc/.test(await Bun.file(`${root}/${f}`).text())) heard.push(f);
@@ -171,7 +188,7 @@ describe('每一層怎麼退', () => {
   test('出錯頁蓋住時不動：自己擋著，也排在 App 所有蓋著的畫面後面', async () => {
     expect(top(h(Broken))).toBe('hold');
     const app = await Bun.file(`${import.meta.dir}/../src/ui/App.tsx`).text(), at = app.lastIndexOf('<Broken />');
-    for (const under of ['<Telling ', '<Fights ', '<Panels ', '<Overlays ', '<Practice ', '<Novel ', '<Waiting ', '<Conflict ', '<Newer ', '<Stuck ']) expect(app.lastIndexOf(under)).toBeLessThan(at);
+    for (const under of ['<Telling ', '<Fights ', '<Panels ', '<Overlays ', '<Practice ', '<Novel ', '<Truth ', '<Waiting ', '<Conflict ', '<Newer ', '<Stuck ']) expect(app.lastIndexOf(under)).toBeLessThan(at);
   });
   test('刪掉書、清掉舊存檔以前的那一問：開著的時候，外面的返回鈕讓開', async () => {
     const read = (f: string) => Bun.file(`${import.meta.dir}/../src/ui/${f}.tsx`).text(), load = h(Load, { slots: [{ save }, null, null], where: 'device', ready: true, onOpen: none, onRemove: async () => true, onCarry: none, onBack: none });

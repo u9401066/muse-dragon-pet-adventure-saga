@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { z } from 'zod';
 import { firstFightSchema, mendFileSchema, folkFileSchema, streetSchema, clueFileSchema, plotFileSchema, stoneFileSchema, habitFileSchema, ponderFileSchema, narrationFileSchema, findFileSchema, roadTraceFileSchema, waysideFileSchema, foeFileSchema, haggleFileSchema, heardFileSchema, heartFileSchema, itemFileSchema, kingdomSchema, questionFileSchema, questSchema, traceFileSchema, roadTaleSchema, readingSchema, setFileSchema, shapeSchema, shopFileSchema, stationFileSchema, storyChapterSchema, terrainSchema, zoneSchema } from '../src/content/schema.ts';
+import { siteFileSchema, truthFileSchema } from '../src/content/truth.ts';
 import { overheardFileSchema } from '../src/content/overheard.ts';
 import { planFileSchema } from '../src/content/plan.ts';
 
@@ -16,7 +17,7 @@ const novelFileSchema = z.array(z.object({ volume: z.number().int().min(3).max(7
 for (const path of process.argv.slice(2)) {
   const data: unknown = JSON.parse(readFileSync(path, 'utf-8'));
   const has = (key: string) => typeof data === 'object' && data !== null && key in data;
-  const schema = path.endsWith('content/first-fight.json') ? firstFightSchema : path.endsWith('assets/notes/marks.json') ? markFileSchema : path.endsWith('content/novel.json') ? novelFileSchema : path.endsWith('content/plan.json') ? planFileSchema : has('volumes') ? partFileSchema : has('mends') ? mendFileSchema : has('overheard') ? overheardFileSchema : has('crops') ? plotFileSchema : has('stones') ? stoneFileSchema : has('habits') ? habitFileSchema : has('threads') ? clueFileSchema : has('ponders') ? ponderFileSchema : has('acts') ? narrationFileSchema : has('lines') ? heardFileSchema : has('questId') ? questSchema : has('taleId') ? roadTaleSchema : has('chapterId') ? storyChapterSchema : has('readingId') ? readingSchema : has('regions') ? kingdomSchema
+  const schema = path.endsWith('content/first-fight.json') ? firstFightSchema : path.endsWith('assets/notes/marks.json') ? markFileSchema : path.endsWith('content/novel.json') ? novelFileSchema : path.endsWith('content/plan.json') ? planFileSchema : has('truths') ? truthFileSchema : has('sites') ? siteFileSchema : has('volumes') ? partFileSchema : has('mends') ? mendFileSchema : has('overheard') ? overheardFileSchema : has('crops') ? plotFileSchema : has('stones') ? stoneFileSchema : has('habits') ? habitFileSchema : has('threads') ? clueFileSchema : has('ponders') ? ponderFileSchema : has('acts') ? narrationFileSchema : has('lines') ? heardFileSchema : has('questId') ? questSchema : has('taleId') ? roadTaleSchema : has('chapterId') ? storyChapterSchema : has('readingId') ? readingSchema : has('regions') ? kingdomSchema
     : has('houses') ? streetSchema
     : has('greet') ? folkFileSchema
     : has('terrain') ? terrainSchema : has('lanes') ? shapeSchema : has('traces') ? (has('stages') ? traceFileSchema : roadTraceFileSchema) : has('stations') ? stationFileSchema : has('waysides') ? waysideFileSchema : has('rows') ? zoneSchema : has('placed') ? findFileSchema : has('foes') ? foeFileSchema : has('sets') ? setFileSchema : has('items') ? itemFileSchema : has('shops') ? shopFileSchema : has('hearts') ? heartFileSchema : has('haggles') ? haggleFileSchema : questionFileSchema;

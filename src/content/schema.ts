@@ -312,7 +312,7 @@ const castSchema = z.record(z.string().regex(/^[a-z-]+$/), z.string().min(1).max
 /** 一章一檔 JSON（src/content/story/<chapterId>.json） */
 const curriculumSchema = z.array(z.string().regex(/^[國英數自社健藝綜本] \S+/));
 
-/** 手札小註：用現在的話說出故事裡的事在真實世界是什麼（docs/notes.md）。sources 給審稿看，不顯示給孩子 */
+/** 手札小註：用現在的話說出故事裡的事在真實世界是什麼（docs/notes.md）。sources 平常收著，按「這是真的嗎？」才看得到（docs/truth.md） */
 const remarkSchema = z.object({
   title: z.string().min(1).max(16), text: z.string().min(60).max(420), sources: z.array(z.string().url()).min(1),
   /** place 地方與從前、wild 山海鳥獸、why 東西的道理、word 字與話、life 過日子 */

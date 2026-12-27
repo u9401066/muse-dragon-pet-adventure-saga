@@ -8,6 +8,7 @@ import type { SaveData } from '../save/types.ts';
 import { NOTE } from './art-list.ts';
 import { readings, scripts } from './content.ts';
 import { Plate } from './Plate.tsx';
+import { AskReal } from './truth/doors.tsx';
 
 /** 標示在圖上的位置：由左、由上算起的百分比，順序和小註的 labels 相同 */
 const MARKS: Readonly<Record<string, readonly (readonly number[])[]>> = marksJson;
@@ -23,8 +24,8 @@ function Sketch({ id, labels }: { id: string; labels: readonly string[] }) {
     {!pinned && <figcaption>{labels.map(gentleText).join('、')}</figcaption>}</figure>;
 }
 
-export const Remark = ({ id, of }: { /** 故事代號，用來找手稿圖 */ id?: string; of: Pick<Slip, 'title' | 'text' | 'sketch'> }) => <aside className="remark"><small>手札小註</small><b>{of.title}</b>
-  {id && of.sketch && <Sketch id={id} labels={of.sketch} />}<p>{gentleText(of.text)}</p></aside>;
+export const Remark = ({ id, of }: { /** 故事代號，用來找手稿圖 */ id?: string; of: Pick<Slip, 'title' | 'text' | 'sketch'> & Partial<Pick<Slip, 'sources'>> }) => <aside className="remark"><small>手札小註</small><b>{of.title}</b>
+  {id && of.sketch && <Sketch id={id} labels={of.sketch} />}<p>{gentleText(of.text)}</p>{of.sources && <AskReal urls={of.sources} />}</aside>;
 
 export interface Note { id: string; from: string; of: Slip }
 /** 收到的小註：故事走完、短篇讀完才會夾進來 */

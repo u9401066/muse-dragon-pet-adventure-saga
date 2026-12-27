@@ -12,6 +12,7 @@ import { RichChoice } from './world/fx/RichChoice.tsx';
 import { StillChoice } from './StillChoice.tsx';
 import { voice } from './voice.ts';
 import { readAll } from '../engine/novel.ts';
+import type { Reader as Who } from './truth/doors.tsx';
 import { Credits } from './Credits.tsx';
 
 const SEA: readonly [SeaStep, string][] = [['off', '不加'], ['few', '慢慢加'], ['more', '多一點']];
@@ -26,7 +27,7 @@ function Edition() {
     {touched && <span role="status">{on ? '地圖上會顯示 FPS。再點五下就收起來。' : 'FPS 收起來了。'}</span>}</p>;
 }
 
-export function Settings({ head, save, act, onNovel }: { /** 面板的分頁列 */ head: ReactNode; save: SaveData; act: (a: GameAction) => void; /** 翻開電子小說 */ onNovel: () => void }) {
+export function Settings({ head, save, act, onNovel, onTruth }: { /** 面板的分頁列 */ head: ReactNode; save: SaveData; act: (a: GameAction) => void; /** 翻開電子小說 */ onNovel: () => void; onTruth: (who: Who) => void }) {
   const { settings } = save;
   return (
     <section className="sheet nest">{head}
@@ -60,7 +61,7 @@ export function Settings({ head, save, act, onNovel }: { /** 面板的分頁列 
         <p className="soft">石磨鎮第一章有錄好的英文配音。其他地方{voice.canSay('') ? '先用這臺裝置的英文語音代替。' : '還沒有配音，這臺裝置也沒有英文語音，所以聽不到聲音。'}長篇的信和故事不配音，讓孩子自己讀；海語的紙頁可以按「念給我聽」。</p>
 
         <Edition />
-        <Credits finished={readAll(save.progress)} onNovel={onNovel} />
+        <Credits finished={readAll(save.progress)} onNovel={onNovel} onTruth={() => onTruth('child')} />
       </div>
     </section>
   );

@@ -3,6 +3,7 @@ import { GentleChoice } from '../../assets/gentle/Control.tsx';
 import { useState, type ReactNode } from 'react';
 import { levelOf, STAGE_NAME } from '../engine/growth.ts';
 import { readAll } from '../engine/novel.ts';
+import type { Reader as Who } from './truth/doors.tsx';
 import type { Backend } from '../save/book.ts';
 import type { SaveData, TimeMode } from '../save/types.ts';
 import { sound } from './audio.ts';
@@ -81,9 +82,9 @@ export function Load({ slots, where, ready, onOpen, onRemove, onCarry, onBack }:
 /** 存檔關了聲音，按下去就不要先響一聲 */
 const quiet = (save: SaveData) => !(sound.chosen ?? save.settings.sound) || undefined;
 
-export function Title({ slots, where, ready, failed, error, onOpen, onNew, onPractice, onNovel, onRemove, onRetry, onTake, fresh = false }: {
+export function Title({ slots, where, ready, failed, error, onOpen, onNew, onPractice, onNovel, onTruth, onRemove, onRetry, onTake, fresh = false }: {
   slots: Slot[] | null; where: Backend['where']; ready: boolean; failed: boolean; error: boolean;
-  onOpen: (slot: number) => void; onNew: (slot: number) => void; onPractice: () => void; /** 翻開電子小說 */ onNovel: () => void; onRemove: (slot: number, sure?: boolean) => Promise<boolean>; onRetry: () => void; onTake: ((slot: number, save: SaveData) => Promise<boolean>) | null; /** 有新的一版 */ fresh?: boolean;
+  onOpen: (slot: number) => void; onNew: (slot: number) => void; onPractice: () => void; /** 翻開電子小說 */ onNovel: () => void; /** 真的有這種事 */ onTruth: (who: Who) => void; onRemove: (slot: number, sure?: boolean) => Promise<boolean>; onRetry: () => void; onTake: ((slot: number, save: SaveData) => Promise<boolean>) | null; /** 有新的一版 */ fresh?: boolean;
 }) {
   /** 開場播完要做什麼：watch 回到選單，new 開新的一本 */
   const [opening, setOpening] = useState<'watch' | 'new' | null>(null);
@@ -124,8 +125,8 @@ export function Title({ slots, where, ready, failed, error, onOpen, onNew, onPra
       <button type="button" className="quiet" onClick={() => turn('credits')}>製作群與致謝</button>
       {noise}<GentleChoice />{back()}<p className="soft">{STAMP}</p>
     </>,
-    parents: () => <>{back('menu')}<ForParents />{back('menu')}</>,
-    credits: () => <>{back('menu')}<Credits finished={read} onNovel={onNovel} /></>,
+    parents: () => <>{back('menu')}<ForParents onTruth={() => onTruth('parent')} />{back('menu')}</>,
+    credits: () => <>{back('menu')}<Credits finished={read} onNovel={onNovel} onTruth={() => onTruth('child')} /></>,
   };
   return (
     <section className="title">
