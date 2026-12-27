@@ -440,7 +440,11 @@ import q5WindowDesk from './q5-window-desk.json';
 import q5WormHiccups from './q5-worm-hiccups.json';
 import q5WorstDish from './q5-worst-dish.json';
 import q5YouAreLate from './q5-you-are-late.json';
+import q6AtticTable from './q6-attic-table.json';
 import q6BronzeRim from './q6-bronze-rim.json';
+import q6EveryVoice from './q6-every-voice.json';
+import q6FatCandles from './q6-fat-candles.json';
+import q6GarlicSprout from './q6-garlic-sprout.json';
 import q6HalfBurnt from './q6-half-burnt.json';
 import q6JumpingChestnuts from './q6-jumping-chestnuts.json';
 import q6NorthIsFinn from './q6-north-is-finn.json';
@@ -452,6 +456,7 @@ import q6SoupRound from './q6-soup-round.json';
 import q6StarShift from './q6-star-shift.json';
 import q6TwoSuppers from './q6-two-suppers.json';
 import q6WalkStraight from './q6-walk-straight.json';
+import q6WhoseSnow from './q6-whose-snow.json';
 export const files: readonly unknown[] = [
   m3BankedFire,
   m3BlackWhite,
@@ -894,7 +899,11 @@ export const files: readonly unknown[] = [
   q5WormHiccups,
   q5WorstDish,
   q5YouAreLate,
+  q6AtticTable,
   q6BronzeRim,
+  q6EveryVoice,
+  q6FatCandles,
+  q6GarlicSprout,
   q6HalfBurnt,
   q6JumpingChestnuts,
   q6NorthIsFinn,
@@ -906,4 +915,5 @@ export const files: readonly unknown[] = [
   q6StarShift,
   q6TwoSuppers,
   q6WalkStraight,
+  q6WhoseSnow,
 ];

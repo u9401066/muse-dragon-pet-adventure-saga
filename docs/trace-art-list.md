@@ -298,7 +298,7 @@
 | 264 | `patch-blanket` | 拼起來的毯子 | 1×1 | 用條紋、格子和麵粉袋拼成的毯子 | 塔前廣場 | `detail-sewing-basket` |
 | 265 | `swallow-row` | 一整排燕子窩 | 2×1 | 石牆屋簷下一排新舊不同的燕子泥窩 | 塔前廣場 | `straw` |
 
-### 六年級支線〈星塔〉加的（16 張，都是 1×1 格；不在上面 265 張的編號裡）
+### 六年級支線〈星塔〉加的（26 張，都是 1×1 格；不在上面 265 張的編號裡）
 
 | 代號 | 名稱 | 畫什麼 | 用在哪裡 | 現在借用 |
 |---|---|---|---|---|
@@ -318,6 +318,15 @@
 | `shoulder-pads` | 一排肩墊 | 牆上一排木釘，掛著幾塊縫了不同圖案的布墊 | `q6-soup-round` | `detail-sewing-basket` |
 | `straw-knights` | 稻草小盔甲 | 窗臺上站著一排稻草編的小盔甲人，其中一個沒有頭 | `q6-snowman-coat` | `detail-straw` |
 | `snowball-board` | 雪球的木板 | 木板上用墨線畫著大小不同的雪球，前面擺著一顆真的雪球 | `q6-snowman-coat` | `detail-vote-jar` |
+| `candle-chess` | 蠟燭頭棋子 | 石頭上的棋盤，棋子是短短的蠟燭頭，一胖一瘦兩個國王 | `q6-fat-candles` | `detail-jar-notes` |
+| `red-thread` | 一長條紅線 | 木欄杆上繞了好幾圈的紅線，線頭垂下來 | `q6-fat-candles` | `detail-rope-ends` |
+| `lid-queue` | 排隊的桶蓋 | 三個靠牆立著的圓木桶蓋，大小不一 | `q6-whose-snow` | `detail-stable-planks` |
+| `bitten-lid` | 咬過的桶蓋 | 圓木桶蓋，邊緣缺了一口，留著一排齒印 | `q6-whose-snow` | `detail-stable-planks` |
+| `goose-notice` | 找鵝的紙條 | 釘在木板上的小紙條，畫著一隻用虛線描出來的鵝 | `q6-every-voice` | `detail-name-slips` |
+| `apron-peg` | 出借的圍裙 | 木釘上掛著一條舊圍裙，別著一張小紙條 | `q6-every-voice` | `trace-mittens-nail` |
+| `walk-riddle` | 猜腳印 | 雪地上一排腳印，兩個近，一個遠 | `q6-every-voice` | `detail-floor-marks` |
+| `green-ring` | 留著綠圈的碗 | 空的陶碗，碗底黏著一小圈綠色的葉子 | `q6-garlic-sprout` | `trace-warm-bowl` |
+| `garlic-rope` | 編到一半的草繩 | 掛在釘子上的草編繩，歪歪扭扭，中間留著三個圈 | `q6-garlic-sprout` | `detail-rope-ends` |
 
 ## 注意
 
