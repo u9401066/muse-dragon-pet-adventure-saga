@@ -5368,3 +5368,69 @@
 - 立繪：neutral、smile、surprised
 - 外觀：`a cheerful medieval carter's daughter of nine, round sun-flushed face, two short uneven braids, pale yellow cotton dress under her father's oversized old vest with bulging pockets`
 <!-- 四年級支線 結束 -->
+
+<!-- 六年級支線（潮塔、路塔） 開始 -->
+## 六年級支線（潮塔、路塔）的新人物（5 人）
+
+### 修船的哥哥 `boat-brother`
+
+〈船板換光了還是同一條船〉裡，把小船「餅乾」推來給歐文修的那個。十四歲，男，1.62 公尺。出場：`q6-one-old-plank`。
+
+- 臉與髮：瘦長臉，晒成深褐色，黑色短髮被海水弄得一撮一撮，跟妹妹一樣有一邊的酒窩
+- 衣著：洗到發白的藍布短褂，袖子捲到手肘，褲管溼到腰
+- 隨身物：一把借來的刨子；耳朵後面夾一支炭筆
+- 姿態與脾氣：被罵的時候頭會越來越低；算數很快，心裡不確定的事會想很久
+- 立繪：neutral、sad、surprised、smile
+- 地圖：不放在地圖上（地圖上放小船）
+- 外觀：`a lean sun-browned fisher boy of fourteen, short black hair in salty tufts, one dimple, faded blue work shirt with rolled sleeves, trousers soaked to the waist, a stub of charcoal behind one ear, holding a borrowed wooden hand plane, thoughtful lowered eyes, medieval fantasy harbour`
+
+### 修船的妹妹 `boat-sister`
+
+修船的哥哥的妹妹，挨家挨戶問出九個修過船的人。十一歲，女，1.42 公尺。出場：`q6-one-old-plank`。
+
+- 臉與髮：圓臉，酒窩跟哥哥同一邊，黑髮綁成一條粗辮子，髮尾還在滴水
+- 衣著：褪色的紅布上衣，外面套哥哥的舊背心，溼褲子
+- 隨身物：一張摺了很多次的紙，上面寫滿名字
+- 姿態與脾氣：別人罵她，她就把證據拿出來；雙手叉腰，說話不留空
+- 立繪：neutral、determined、excited、smile
+- 地圖：不放在地圖上
+- 外觀：`a bold round-faced girl of eleven with one dimple and a thick dripping black braid, faded red shirt under her brother's oversized old vest, wet trousers, one hand on her hip, holding up a much-folded paper, medieval fantasy harbour`
+
+### 雷夫 `ralph`
+
+〈每天鋪十步路〉裡一天鋪十步的鋪路工。五十二歲，男，1.74 公尺。從三十六歲鋪到現在，說不出路要通到哪裡。出場：`q6-ten-steps-a-day`。
+
+- 臉與髮：方臉，皺紋裡都是石灰，灰褐色短髮，下巴有沒刮乾淨的鬍渣，眼睛很專心
+- 衣著：灰色粗布上衣，皮護膝，靴子和褲管上一層灰
+- 隨身物：一輛單輪推車；腰帶後面插一根刻滿刀痕的木棍，有一截用布包著
+- 姿態與脾氣：話少，罵歪掉的石頭時話就多；常常先蹲下去看地上，再看人；被問到要去哪裡，會看自己的手
+- 立繪：neutral、surprised、gentle、determined
+- 地圖：不放在地圖上（路邊放他的白石頭）
+- 外觀：`a broad-shouldered road builder of fifty-two, square weathered face with stone dust in the wrinkles, short grey-brown hair and stubble, grey rough shirt, leather knee guards, dusty boots, a notched wooden stick tucked in the back of his belt with one part wrapped in cloth, hands on a one-wheeled cart of stones with a single white stone on top, quiet attentive eyes`
+
+### 想撐船的男孩 `pole-boy`
+
+路塔第二村的男孩，想在新的河上開渡口。十三歲，男，1.56 公尺。出場：`q6-pole-across`。
+
+- 臉與髮：鼻子和臉頰晒到脫皮，淺褐色短髮翹起來，濺著泥點
+- 衣著：無袖麻布衣，外面穿軟木背心，兩條褲管都是泥巴，常常少一隻鞋
+- 隨身物：一根比他高兩倍的長竿子；一片放在口袋裡的葉子
+- 姿態與脾氣：很用力、很不服氣，願意重來；跟羊說話的時候才會小聲
+- 立繪：neutral、weary、excited、determined
+- 地圖：不放在地圖上
+- 外觀：`a stubborn mud-splashed boy of thirteen with peeling sunburnt nose, tousled light brown hair, sleeveless linen shirt under a medieval cork swimming vest, muddy trousers, one bare foot, gripping a very long wooden raft pole`
+
+### 男孩的爸爸 `pole-father`
+
+想撐船的男孩的爸爸，種田的，負責在岸邊拉安全繩。四十三歲，男，1.77 公尺。出場：`q6-pole-across`。
+
+- 臉與髮：長臉，濃眉毛跟兒子一樣翹，晒紅的脖子
+- 衣著：土黃色短衫，寬邊草帽掛在背後，褲管捲到膝蓋
+- 隨身物：一捆粗繩子，從頭到尾沒有放手
+- 姿態與脾氣：慢吞吞，先說自己不懂，但是每一趟都站在水邊
+- 立繪：neutral、gentle、surprised
+- 地圖：不放在地圖上
+- 外觀：`a calm farmer of forty-three with a long face, thick upturned eyebrows and a sunburnt neck, ochre short tunic, wide straw hat hanging on his back, trousers rolled to the knee, both hands holding a thick safety rope at a river bank`
+
+沿用的角色：`shipwright`、`las`、`maree`、`tilly`、`dock-worker`、`gull-girl`、`far-bank-woman`、`finn`、`barnacle-knight`、`road-keeper`、`moved-woman`、`step-girl`、`hagen`、`carlo`、`elsa`；失名者復名後沿用 `tankard-imp-restored`（量東西的酒杯小妖）、`fog-bell-restored`（外礁的霧鐘）、`river-serpent-restored`（水蛇）。數海鷗的女孩在 `q6-sand-road-bell` 是扛木頭的船工的小女兒。
+<!-- 六年級支線（潮塔、路塔） 結束 -->

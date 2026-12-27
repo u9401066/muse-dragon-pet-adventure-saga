@@ -1,0 +1,517 @@
+{
+  "questId": "q6-pole-across",
+  "title": "撐竿過河都漂到下游去",
+  "curriculum": [
+    "數 N-6-7",
+    "自 INd-III-12",
+    "社 Ce-III-2"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "road-tower",
+  "giver": "想撐船的男孩",
+  "note": "第二村的男孩要開渡船，撐了三次，三次都對準對岸的石頭，三次都在下游的泥巴裡上岸。坐船的是同一隻羊，牠不肯再上去了。",
+  "needs": [
+    "done:m6-i-do-not-agree"
+  ],
+  "cast": {
+    "pole-boy": "想撐船的男孩",
+    "pole-father": "男孩的爸爸",
+    "elsa": "愛爾莎",
+    "river-serpent": "水蛇",
+    "step-girl": "踩石頭的女孩"
+  },
+  "solo": true,
+  "beats": [
+    {
+      "object": "second-village-sign",
+      "at": "a01",
+      "until": "b01",
+      "objective": "愛爾莎要去第二村量新的河。跟她一起走過去，看看是誰一直掉進泥巴裡"
+    },
+    {
+      "object": "second-village-sign",
+      "at": "b01",
+      "objective": "木筏每次都被水帶走。先量水流得多快，再算要從哪裡出發"
+    }
+  ],
+  "adds": [
+    {
+      "id": "second-village-sign",
+      "kind": "clue",
+      "sprite": "sign",
+      "name": "往第二村的牌子",
+      "at": [
+        16,
+        22
+      ],
+      "talk": [
+        "牌子上寫著：「第二村，五公里。有河。河邊沒有大人，不准下水。」最後一句寫得最大。"
+      ]
+    },
+    {
+      "id": "ferry-notice",
+      "kind": "clue",
+      "sprite": "detail-post",
+      "name": "掛葉子的竿子",
+      "at": [
+        18,
+        21
+      ],
+      "when": "after",
+      "talk": [
+        "一根跟渡口一樣的竿子，立在這裡給要過河的人看。上面掛著一片葉子，今天是綠的，表示水清，可以過。",
+        "竿子上刻著：「下過雨，水濁，不開。急著過河的人，請看上一句。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "second-village-sign",
+      "ending": "one-egg",
+      "talk": [
+        "牌子底下多釘了一塊小木板：「過河，一人一顆蛋。老人和上學的孩子不用。羊，半顆。」",
+        "有人在「半顆」旁邊畫了一個問號。"
+      ]
+    },
+    {
+      "object": "second-village-sign",
+      "ending": "one-thing-each",
+      "talk": [
+        "牌子底下多釘了一塊小木板：「過河不用錢，做一件事就好。」底下列了一串：撈樹枝、換繩子、餵羊、唱歌。",
+        "「唱歌」被劃掉了，旁邊寫著：「羊不喜歡。」"
+      ]
+    },
+    {
+      "object": "elsa",
+      "talk": [
+        "那條河，早上和下午是兩條河。我量了三十年的路，這句話是一個十三歲的孩子教我的，他自己還不知道。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "用一顆橘子量河水",
+    "kind": "wild",
+    "text": "要知道河水流得多快，真的可以丟一樣東西下去量。美國的環境教育手冊教大家用橘子，因為橘子會浮，顏色又很清楚。先在岸邊量好一段距離，請一個人在上游放手，一個人在下游用網子撈，看它漂過去要幾秒。至少量三次，再算平均。想玩水，要到有救生員的地方，跟大人一起去。看見上游烏雲很黑，或是溪水突然變濁，就馬上上岸，離開河邊。有人落水，不要自己跳下去救，大聲喊人，打一一九。",
+    "sketch": [
+      "放手",
+      "漂過去",
+      "網子撈",
+      "量三次"
+    ],
+    "sources": [
+      "https://archive.epa.gov/water/archive/web/html/vms51.html",
+      "https://www.mohw.gov.tw/cp-16-54896-1.html",
+      "https://www.nownews.com/news/6460540"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "八月十六日，天氣熱，路上走滿了去河邊的人。愛爾莎扛著量繩走在前面，踩石頭的女孩一路數步，數到第二村剛好五公里。還沒看見河，就先聽見打水仗的聲音，還有人大喊：「讓開！讓開！我停不下來！」",
+      "en": "On August 16th, Elsa walked to the second village to measure the new river. The girl counted every step. Before you saw the water, you heard someone shout, \"Get out of the way! I can't stop!\"",
+      "listen": "measure",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "一張木筏從你們面前橫著漂過去。筏子上有一個男孩，兩手抓著一根長竿子，臉朝著對岸，身體卻往旁邊走。他後面站著一隻羊，四隻腳張得開開的，表情像在等這件事趕快結束。過了一下，下游傳來「噗」的一聲。",
+      "en": "A wooden raft went past you sideways. A boy stood on it with a long pole. Behind him was a goat, and it looked very tired of the river. A moment later, you heard a soft, muddy sound.",
+      "listen": "sideways",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "pole-boy",
+      "text": "第三次了……。我明明對準那塊白色的大石頭！我每一次都對得很準！",
+      "en": "That's the third time! I pointed the raft right at that big white stone. I pointed it perfectly every time!",
+      "listen": "pointed",
+      "next": "a03a"
+    },
+    "a03a": {
+      "type": "narration",
+      "text": "他從泥巴裡拔出一隻腳，鞋子留在裡面，又伸手去拔鞋子。同一個地方已經有三個坑，一個比一個深，像有人特地挖來給他踩的。岸上的孩子替他算分，三次都給零分，給羊九分，因為羊從頭到尾沒有叫。",
+      "en": "He pulled one foot out of the mud, but his shoe stayed behind. There were already three holes in the same place. The children gave him no points at all. They gave the goat nine, because it had never made a sound.",
+      "listen": "points",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "男孩十三歲，兩條褲管都是泥巴。他想在新的河上開一個渡口。從前村子沒有河，現在有了，對岸的田要從上游的橋繞過去，走一個鐘頭。他爸爸坐在岸邊的樹下，腳邊放著一捆粗繩子，繩子另外一頭綁在木筏上，從頭到尾沒有放手過。",
+      "en": "The boy was thirteen, and he wanted to start a ferry. The fields on the other side were an hour away on foot. His father sat under a tree with a thick rope. The other end was tied to the raft.",
+      "listen": "ferry",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "pole-father",
+      "text": "撐得很用力，方向也沒有錯。……我也不知道為什麼。我是種田的，田不會跑。",
+      "en": "He pushes hard, and he goes the right way. I don't know what's wrong. I'm a farmer. Fields don't move.",
+      "listen": "farmer",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "很簡單，那塊石頭會跑。你往那邊撐，它就往上游躲。",
+      "en": "It's easy. The stone is moving. When you come closer, it hides up the river.",
+      "listen": "closer",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "羊從泥巴裡走上來，抖了抖毛，把你們每個人都濺到了。男孩拉牠，拿草給牠看，跟牠說好話。羊低頭把草吃掉，然後轉過身，走到離河最遠的那棵樹底下，坐下，不管誰叫都不起來了。",
+      "en": "The goat came out of the mud and shook itself. Now everyone was dirty. The boy showed it some grass. The goat ate the grass, walked to the farthest tree, and sat down. It was not coming back.",
+      "listen": "farthest",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "pole-boy",
+      "text": "連你也不相信我……。你們會算數，對不對？幫我想想看，石頭到底有沒有跑？",
+      "en": "Even you don't believe me! You're good with numbers, aren't you? Please help me. Is that stone moving or not?",
+      "listen": "numbers",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "elsa",
+      "text": "先穿背心。……要碰水的都一樣，大的小的，龍也一樣。繩子兩頭都要有大人，我守這邊，你爸爸從上游的橋繞過去，守那邊。",
+      "en": "Put on your cork jackets first. That means everyone who goes near the water, and dragons, too. I'll hold the rope on this side, and your father will go around and hold the other end.",
+      "listen": "jackets",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "爸爸把量繩的一頭帶到對岸，兩個大人拉直一讀，河寬六十公尺。最深的地方在哪裡，沒有人知道，竿子一插就歪了。小龍正要說牠可以進去量，河中間忽然冒出一個扁扁的頭，灰藍色的，兩隻眼睛溼溼亮亮的，看起來過得很好。",
+      "en": "The two adults pulled the rope straight. The river was sixty metres wide. But how deep was it? Just then, a flat, blue-grey head came up in the middle. Its eyes were bright and wet.",
+      "listen": "deep",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "river-serpent",
+      "text": "不好意思，打擾了。我住在這裡。……請問，你們是在找河嗎？我找到了，就是這一條。",
+      "en": "Excuse me. I'm sorry to trouble you. I live here. Are you looking for the river? I found it! It's this one.",
+      "listen": "trouble",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "是你！學徒，是那條在石頭上游泳的！你現在看起來好多了，你有水了！",
+      "en": "It's you! Apprentice, it's the one who was swimming on the stones! You look much better now. You have water!",
+      "listen": "swimming",
+      "next": "b03a"
+    },
+    "b03a": {
+      "type": "line",
+      "speaker": "river-serpent",
+      "text": "謝謝你們上次告訴我。現在的水很好，就是石頭有點滑。……你們的木筏每次經過，我都有讓路。",
+      "en": "Thank you for telling me the way last time. The water here is lovely, but the stones are a little slippery. I always move aside when your raft comes past.",
+      "listen": "aside",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "水蛇聽說要量深度，就很高興地把自己豎起來，一段一段往對岸移。水面到牠脖子上哪一條紋，牠就報哪一條，報以前一定先說不好意思。最深的地方，到男孩爸爸的胸口。女孩在岸上記，記到後來也跟著說不好意思。",
+      "en": "The snake stood up in the water like a ruler and moved slowly across. It said \"Excuse me\" before every number. The deepest part came up to the father's chest. The girl wrote it all down.",
+      "listen": "deepest",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "elsa",
+      "text": "這個深度，竿子撐得到底。那就不是竿子的問題。再來量水。……誰的腿最長，跑得最快？",
+      "en": "The pole can touch the bottom, so the pole isn't the problem. Next, we measure the water. Who can run the fastest?",
+      "listen": "bottom",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "做法很簡單，丟一片葉子，跟著它在岸上跑，離水邊三大步，跑一分鐘，看它漂了多遠。可是真的做起來，第一片葉子漂到草叢裡，第二片被小龍不小心打噴嚏吹回上游，第三片總算好好漂。你們量了三次，把三個數字都寫下來。",
+      "en": "You had to drop a leaf in the river, run beside it for one minute, and see how far it went. The first leaf got stuck. The dragon sneezed on the second. So you began again and did it three times.",
+      "listen": "drop",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "愛爾莎的量河簿",
+      "text": "（八月十六日早上，第二村。愛爾莎念，我寫。）\n\n河寬　六十公尺。\n最深　到大人的胸口。水蛇量的，牠很客氣。\n\n【水流得多快】\n葉子漂一分鐘，跑多遠？\n第一次　十七公尺\n第二次　十九公尺\n第三次　十八公尺\n三次差一點點，加起來平均，十八公尺。\n一分鐘六十秒，所以水每一秒往下游走三十公分。\n\n【木筏走得多快】\n在沒有流動的小水塘裡，男孩撐了六十公尺的一半，三十公尺，用了一分鐘。\n所以他每一秒往前走五十公分。\n\n【男孩寫的】\n我每次都很用力。臉有一直朝著石頭。\n\n【我寫的】\n他沒有錯，石頭也沒有跑。是河在跑。\n他往對岸走的時候，水也推著他往下游走，兩個同時在走。\n\n【小龍寫的】\n那羊呢？羊也同時在走，羊走得最累。\n\n【女孩寫的】\n我數過了，他上岸的那堆泥巴，離石頭四十三步。我的步子小，愛爾莎拿繩子去量，三十六公尺。三次的泥巴都在同一個地方，三個坑疊在一起，最大的那一個是羊的。羊看見我在量，自己走過去，又踩了一次。\n石頭我也看了，底下長滿青苔，還有一窩小螃蟹住在裡面。石頭要是會跑，螃蟹早就搬家了。\n\n【爸爸寫的】\n我只負責拉繩子。繩子很好。\n\n【愛爾莎寫的】\n量三次才算數。只量一次，量到的是運氣。",
+      "questions": [
+        {
+          "id": "q6-pole-across-p01-1",
+          "level": "interpret",
+          "prompt": "丟了三次葉子，三次的數字都不一樣。這代表什麼？",
+          "choices": [
+            "有兩次量錯了，要丟掉重新來",
+            "有一片葉子太重，不可以再用",
+            "河水的快慢變得太多，量不出來",
+            "每次都會差一點，要合起來看"
+          ],
+          "answer": 3,
+          "explanation": "十七、十九、十八，差得很少。只看一次可能剛好碰到快的或慢的，三次平均起來才比較可靠。"
+        },
+        {
+          "id": "q6-pole-across-p01-2",
+          "level": "infer",
+          "prompt": "男孩把木筏對準石頭，撐到對岸要多久？",
+          "choices": [
+            "三十秒",
+            "六十秒",
+            "一百二十秒",
+            "一百八十秒"
+          ],
+          "answer": 2,
+          "explanation": "河寬六十公尺，每秒走半公尺，六十除以零點五，是一百二十秒，剛好兩分鐘。"
+        },
+        {
+          "id": "q6-pole-across-p01-3",
+          "level": "interpret",
+          "prompt": "「是河在跑」這句話，在說什麼？",
+          "choices": [
+            "河邊的孩子都跑得比水還快",
+            "木筏一邊往前，水一邊把它往旁邊帶",
+            "這條河到了明年，又會搬到別的地方去",
+            "水蛇把木筏推到泥巴裡去了"
+          ],
+          "answer": 1,
+          "explanation": "男孩只看著前面，沒有想到水從頭到尾都在推他，所以每次都在下游上岸。"
+        }
+      ],
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "撐到對岸要一百二十秒，水一秒帶走三十公分，合起來是三十六公尺。你在沙地上畫了河，畫了石頭，又畫了一條斜斜的線。男孩蹲著看，伸出手指，從泥巴那裡往回走了三十六公尺，停在上游的一棵柳樹前面。",
+      "en": "Two minutes to cross, and the water moves thirty centimetres every second. That makes thirty-six metres! You drew it in the sand. The boy's finger moved up the river and stopped beside a willow tree.",
+      "listen": "sand",
+      "next": "b07a"
+    },
+    "b07a": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "三十六公尺，剛剛好是那三個泥巴坑！學徒，算出來的跟踩出來的一樣！",
+      "en": "Thirty-six metres! That's exactly where the three muddy holes are. Apprentice, your numbers and his feet found the same answer!",
+      "listen": "holes",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "pole-boy",
+      "text": "所以我不要對準石頭出發。我要從柳樹那裡出發，讓河送我過去！",
+      "en": "So I shouldn't start in front of the stone. I should start from the willow tree, and the river will take me there!",
+      "listen": "start",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "他一試就成了。木筏從柳樹出發，斜斜地漂過去，剛好靠在大石頭旁邊。岸上的人都叫起來，連水蛇也說了一聲不好意思，恭喜。男孩高興得又撐了四趟。然後大家去吃午餐，下午回來，他說要請羊再坐一次。",
+      "en": "It worked. The raft left the willow tree and landed right beside the big stone. \"Excuse me, well done,\" said the snake. The boy crossed four more times before lunch. In the afternoon, he asked the goat to try again.",
+      "listen": "landed",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "羊看了一眼對面，居然答應了。男孩從柳樹出發，斜斜地漂，漂得很漂亮，可是石頭已經快到了，木筏還在石頭的上游，一直沒有下來。最後「噗」的一聲，又上岸了，這一次在石頭上游的泥巴裡。",
+      "en": "The goat agreed at last. The boy left from the same tree, and the raft looked fine. But this time it didn't come down far enough. It landed in the mud again, on the other side of the stone.",
+      "listen": "agreed",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "……羊在看你。你自己去跟牠講。",
+      "en": "The goat is looking at you. You can talk to it yourself.",
+      "listen": "yourself",
+      "next": "ch1"
+    },
+    "ch1": {
+      "type": "choice",
+      "prompt": "早上剛剛好，下午卻撐過頭了。你要先檢查什麼？",
+      "options": [
+        {
+          "text": "再丟一次葉子，看看水是不是變了",
+          "next": "b12a"
+        },
+        {
+          "text": "先看他撐竿的力氣，是不是吃飽了變大",
+          "next": "b12b"
+        }
+      ]
+    },
+    "b12a": {
+      "type": "narration",
+      "text": "葉子又漂了三次，這一次一分鐘只有十二公尺，一秒二十公分。男孩一下子就算出來，一百二十秒，只會漂二十四公尺，比早上少十二公尺。所以他從柳樹出發，就剛好多了十二公尺。他把數字塗掉，又寫了一個新的。",
+      "en": "This time, the leaf went only twelve metres in one minute. \"Then the raft moves only twenty-four metres,\" said the boy. \"That is twelve metres less than this morning.\" He wrote the new number down.",
+      "listen": "less",
+      "next": "b13"
+    },
+    "b12b": {
+      "type": "narration",
+      "text": "你請他在小水塘裡再撐一次，三十公尺，還是一分鐘，沒有變快。那就不是他。愛爾莎沒說話，把葉子遞給你。葉子一分鐘只漂十二公尺，比早上慢多了。男孩算了算，一百二十秒，只會漂二十四公尺，少了十二公尺。",
+      "en": "He crossed the pond again in one minute, so his strength hadn't changed. Elsa gave you a leaf. It went only twelve metres in a minute. \"Then the raft moves twenty-four metres now,\" said the boy, \"not thirty-six.\"",
+      "listen": "strength",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "river-serpent",
+      "text": "不好意思。前天上游下過雨，今天早上水還多。到了下午，就退了。我每天都感覺得到，可是沒有人問我。",
+      "en": "Excuse me. It rained up the river two days ago, so there was more water this morning. By the afternoon, it had gone down. I can feel it every day, but nobody asks me.",
+      "listen": "rained",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "line",
+      "speaker": "elsa",
+      "text": "我以前畫地圖，只畫一條線，寫一個數字。……這條河，早上和下午是兩條。給你一個數字沒有用，要教你怎麼量。",
+      "en": "When I made maps, I drew one line and wrote one number. But this river is two rivers, one in the morning and one in the afternoon. One number won't help you. You have to know how to measure.",
+      "listen": "maps",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "第十趟",
+      "text": "下午最後一趟，男孩站在水邊，丟了一片葉子。他沒有看你，也沒有看愛爾莎，自己跟著葉子跑，嘴巴一直動，跑到第六十下停住。\n\n「十二公尺。」他說。\n\n他往回走，走到比柳樹低一點的地方，用竿子在地上劃了一條線。\n\n羊站在很遠的樹底下。\n\n男孩走過去，蹲下來，跟牠說話。大家都不知道他說了什麼，因為他說得很小聲，可是他講了好久，手一直指著葉子。羊聽著，嘴裡的草一直嚼。\n\n後來牠站起來了。牠走上木筏的時候，先用一隻腳試了試，再放第二隻。\n\n爸爸在對岸，把繩子拉緊。愛爾莎在這一岸，腳踩在石頭後面。\n\n竿子插進水裡。木筏斜斜地走。水蛇在下游一點的地方跟著，只露出兩隻眼睛，像在幫忙看路。你從一開始數，數到一百的時候，大石頭還在很前面。小龍的爪子抓著你的背心，抓得很緊，牠說牠沒有緊張，是背心太鬆。\n\n一百一十。\n\n一百二十。\n\n木筏輕輕碰了一下，停住了，剛好在白色的大石頭旁邊。\n\n羊先下去。四隻腳都踩在乾的石頭上，牠站著，甩了甩尾巴，往前走，走進草地裡。\n\n牠沒有回頭。\n\n「牠好像不要坐回來了。」女孩說。\n\n「牠會走橋。」男孩說。他坐在木筏上，竿子橫放在膝蓋，兩條腿一直在抖。他把那片葉子撈起來，放進口袋裡，拍了拍，口袋溼了一大塊。",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "narration",
+      "text": "太陽快下山，又有兩個孩子跑來，說也要學。爸爸把繩子收好，先不給他們竿子。他叫他們穿著背心，到水淺的地方躺下來，臉朝上，手張開，看著天空，不要動。他一直站在旁邊，水只到他的膝蓋。",
+      "en": "Two more children came and wanted to learn. The father didn't give them a pole. \"First, lie on your back in the shallow water,\" he said. \"Open your arms and look at the sky.\" He stood right beside them.",
+      "listen": "shallow",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "line",
+      "speaker": "pole-father",
+      "text": "會漂了，再學自己爬上木筏。爬得上去，才可以碰竿子。……我兒子也是今天才補考的。",
+      "en": "When you can float, you will learn to climb back onto the raft. Only then can you touch the pole. My son took that test today, too.",
+      "listen": "float",
+      "next": "b17"
+    },
+    "b17": {
+      "type": "narration",
+      "text": "男孩補考了四次。第一次爬上去，木筏翹起來，他又滑回水裡。第二次他爬上去了，背心卡在木頭中間。水蛇在旁邊說不好意思，左邊比較低。第四次他趴在木筏上，像一條剛釣上來的魚，舉起一隻手，說他過了。",
+      "en": "The boy had to try four times. Once he slid back into the water, and once his jacket got stuck. \"Excuse me,\" said the snake, \"the left side is lower.\" At last he lay on the raft and put up one hand.",
+      "listen": "slid",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "那天傍晚，男孩問大家，過河要不要收東西。他說木筏會爛，繩子要買，竿子已經斷過一根。踩石頭的女孩馬上說不行，路是大家的，河也是路，怎麼可以收錢。兩個人吵得連羊都換了一棵樹。",
+      "en": "That evening, the boy asked if people should pay to cross. \"Wood goes bad, and rope isn't free,\" he said. \"But roads are for everyone,\" said the girl, \"and a river is a road, too!\"",
+      "listen": "pay",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "step-girl",
+      "text": "那我以後走路都要先給我們家前面的石頭蛋嗎？",
+      "en": "Then do I have to give an egg to the stones in front of my house?",
+      "listen": "stones",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "pole-boy",
+      "text": "石頭不會爛啊！木筏會！爛了，誰修？我修！那我修的時候，誰幫我餵羊？",
+      "en": "Stones don't go bad! Rafts do! And when it breaks, who will fix it? Me! And who will feed the goat while I'm doing that?",
+      "listen": "feed",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "pole-father",
+      "text": "兩個都說得對。……問我沒有用，我是種田的。那位學徒，你坐過，你說。",
+      "en": "You are both right. Don't ask me, I'm a farmer. Apprentice, you have been on it. What do you think?",
+      "listen": "both",
+      "next": "ch2"
+    },
+    "ch2": {
+      "type": "choice",
+      "prompt": "這個渡口，要怎麼收？",
+      "options": [
+        {
+          "text": "收一顆蛋，老人和上學的孩子不用，錢和蛋拿來修木筏",
+          "next": "d01"
+        },
+        {
+          "text": "不收，可是坐的人都要做一件事",
+          "next": "e01"
+        }
+      ]
+    },
+    "d01": {
+      "type": "narration",
+      "text": "第一天收到二十六顆蛋，三顆在路上破了，一顆孵出來了。男孩的媽媽天天煎蛋，煎到第四天，全村都聞得到。木筏換了新的繩子，兩邊加了扶手，羊也有自己的欄杆。只有一個老人不好意思不給，硬塞了一顆南瓜。",
+      "en": "On the first day, he got twenty-six eggs. One of them turned into a chick. His mother cooked eggs every day. The raft soon had new rope and a rail for old people, and another one for the goat.",
+      "listen": "chick",
+      "next": "d01a"
+    },
+    "d01a": {
+      "type": "narration",
+      "text": "兩岸各立了一根竿子，頂上掛一片葉子。每天早上，三個孩子輪流丟葉子，把當天要從哪裡出發寫在竿子上，寫了又擦，擦了又寫。有一天下雨，水變成黃的，竿子上只寫兩個字：不開。拿著蛋的人在岸邊站了一下，自己回家煮來吃了。",
+      "en": "A pole with a leaf now stands on each side. Every morning, the children measure the water and write where to start. One day the river turned brown after the rain, and there was only one word on the pole: \"Closed.\"",
+      "listen": "closed",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "pole-father",
+      "text": "那顆南瓜，我們放在門口。人家問，我就說是過河的錢。……我這輩子沒有想過，河邊也長得出東西來。",
+      "en": "We put that pumpkin by our door. When people ask, I tell them it came from the river. I never thought anything could grow beside this water.",
+      "listen": "pumpkin",
+      "next": "z1"
+    },
+    "z1": {
+      "type": "ending",
+      "endingId": "one-egg",
+      "title": "渡口過一次收一顆雞蛋",
+      "entry": "男孩撐了三次都撐到泥巴裡，原來不是石頭在跑，是河在跑。早上漂三十六公尺，下午漂二十四公尺，差了十二公尺，所以每次出發以前都要先丟一片葉子。現在兩岸各有一根掛葉子的竿子，三個孩子跟他爸爸學撐竿，還沒有學會在水上漂的人，誰也不准碰竿子。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 12
+        }
+      ]
+    },
+    "e01": {
+      "type": "narration",
+      "text": "第一天，有人撈了樹枝，有人換了一條繩子，有人幫羊梳毛。一位阿嬤做不動粗的，坐在竿子底下替大家看葉子，看得比誰都仔細。到了第五天，木筏上多了一把椅子、一個風車、三雙不知道誰忘記的鞋子。",
+      "en": "On the first day, someone pulled branches out of the water, and someone brushed the goat. One old lady watched the leaf for everyone. By the fifth day, the raft had a chair, a windmill, and three pairs of lost shoes.",
+      "listen": "branches",
+      "next": "e01a"
+    },
+    "e01a": {
+      "type": "narration",
+      "text": "兩岸各立了一根竿子，頂上掛一片葉子。那位阿嬤每天早上叫三個孩子去丟葉子，自己數六十下，數得很慢，孩子們說她的一分鐘比別人的長。有一天下雨，水變黃了，她把葉子摘下來，放進口袋，誰來問她都搖頭。",
+      "en": "A pole with a leaf now stands on each side. Every morning, the old lady counts to sixty while the children run. One day the river turned brown after the rain. She put the leaf in her pocket and shook her head at everyone.",
+      "listen": "pocket",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "line",
+      "speaker": "pole-boy",
+      "text": "風車拿掉好不好？它一轉，羊就想下船。……椅子留著，椅子很好。",
+      "en": "Can we take the windmill off? Every time it turns, the goat wants to get off the raft. But keep the chair. The chair is great.",
+      "listen": "chair",
+      "next": "z2"
+    },
+    "z2": {
+      "type": "ending",
+      "endingId": "one-thing-each",
+      "title": "坐木筏的人都要做一件事",
+      "entry": "男孩本來想收一顆蛋，女孩說河也是路，兩個人各說各的，吵到羊換了樹。後來誰過河，誰就做一件事，木筏上多了椅子和鞋子，也有人從頭到尾只負責看葉子。水清的日子才開，下過雨、水濁就把木筏綁起來。那片葉子，每次出發以前都要重新丟。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 12
+        }
+      ]
+    }
+  }
+}

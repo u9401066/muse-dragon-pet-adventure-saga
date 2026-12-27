@@ -1,0 +1,343 @@
+{
+  "questId": "q6-one-old-plank",
+  "title": "船板換光了還是同一條船",
+  "curriculum": [
+    "國 Bd-III-3",
+    "綜 Cb-III-3"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "tide-tower",
+  "giver": "歐文",
+  "note": "一對兄妹推來一條漏水的小船，二十六塊板子換掉了二十五塊。歐文一塊一塊罵過去，罵到最後一塊，他不罵了。",
+  "needs": [
+    "done:m6-thirtieth-name"
+  ],
+  "cast": {
+    "shipwright": "歐文",
+    "boat-brother": "修船的哥哥",
+    "boat-sister": "修船的妹妹",
+    "las": "拉斯"
+  },
+  "solo": true,
+  "beats": [
+    {
+      "object": "leaky-boat",
+      "at": "a01",
+      "until": "b01",
+      "objective": "歐文在碼頭上罵人，罵得整排海鷗都飛走了。去看看他在罵誰"
+    },
+    {
+      "object": "leaky-boat",
+      "at": "b01",
+      "objective": "最後一塊板子也爛了。回到小船旁邊，看兄妹兩個怎麼修"
+    }
+  ],
+  "adds": [
+    {
+      "id": "leaky-boat",
+      "kind": "clue",
+      "sprite": "boat-hull",
+      "name": "兄妹的漏水小船",
+      "at": [
+        10,
+        11
+      ],
+      "when": "before",
+      "talk": [
+        "一條小船翻過來放在木架上。板子有新有舊，顏色一塊深一塊淺，像一床縫過很多次的被子。"
+      ]
+    },
+    {
+      "id": "biscuit-boat",
+      "kind": "clue",
+      "sprite": "boat-hull",
+      "name": "載東西的小船餅乾",
+      "at": [
+        10,
+        11
+      ],
+      "when": "after",
+      "talk": [
+        "船頭掛著木牌：「過港灣，載東西，一趟一條魚。不載大石頭，不載山羊。」山羊那一句是後來加的。",
+        "船底最裡面有一塊新板子，上面刻著：「也可以了。」刀痕很深，刻的人很用力。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "owen",
+      "talk": [
+        "那兩個孩子啊，昨天載了三趟，把一桶釘子掉進海裡。還好，沒有人跳下去撿，是回岸上找我借磁石，用繩子一根一根釣上來的。……刨得還是一高一低。也可以了。"
+      ]
+    },
+    {
+      "object": "dock-tools",
+      "talk": [
+        "刨子、鑿子、木槌、尺，每一樣都在自己的框框裡。那把尺是舊船板削的，有一頭刻著字：“Good enough.”",
+        "尺的邊有一點彎。歐文說，量直的東西要用新的那把。可是他拿的都是這一把。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "換了木板的老戰艦",
+    "kind": "why",
+    "text": "修了又修、換了又換，還叫同一個名字的船，真的有一條。美國波士頓有一艘木造的戰艦，叫做「憲法號」，兩百多年前造好的，到現在還浮在水上。這麼多年來，爛掉的木頭一塊一塊換新，照顧它的人估計，當年的木頭大概只剩下十分之一，最底下那根又長又粗的龍骨倒還是原來的。他們也說，這是有根據的猜測，沒有辦法量得很準。你家裡有沒有哪一樣東西，修過很多次，大家還是叫它原來的名字？",
+    "sketch": [
+      "新的木板",
+      "舊的木板",
+      "龍骨",
+      "還浮著"
+    ],
+    "sources": [
+      "https://ussconstitutionmuseum.org/2018/04/13/rebuilt-preserved-restored-uss-constitution-across-the-centuries/"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "六月十三日下午，一對兄妹用兩根圓木頭，把一條小船從石階推到歐文面前。船翻過來，板子一塊深一塊淺。哥哥十四歲，妹妹十一歲，兩個人的褲子都溼到腰。妹妹說，它叫餅乾，因為它一碰到水就軟掉。",
+      "en": "On the afternoon of June 13th, a brother and a sister pushed a small boat to Owen. Their trousers were wet. \"Her name is Biscuit,\" said the girl, \"because she goes soft in water.\"",
+      "listen": "biscuit",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "漏成這樣還敢坐？……這塊誰換的？木頭選錯了，這是做箱子的。這塊釘子歪了，這塊釘子太長，都戳出來了，是想釘魚嗎？",
+      "en": "You really sat in this? Who put this board here? This is wood for boxes. This nail isn't straight, and this one comes out on the other side. Were they trying to catch fish?",
+      "listen": "board",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "歐文一塊一塊往下罵，罵得很仔細，連釘子是左手釘的還是右手釘的都罵到了。小龍跟在後面學他，手背在背後，看到什麼都搖頭。哥哥的頭越來越低。妹妹沒有低頭，她拿出一張摺了很多次的紙。",
+      "en": "Owen was angry at every board, one after another. The dragon walked behind him and shook its head in the same way. The girl didn't look sad at all. She took out a piece of paper.",
+      "listen": "paper",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "boat-sister",
+      "text": "不要罵我們，要罵就罵這些人。我每一家都去問過了，誰換過哪幾塊，我都寫下來了。九個人，二十五塊。",
+      "en": "Don't be angry with us. Be angry with these people! I went to every house and asked. Nine people have fixed this boat, and they changed twenty-five boards. I wrote it all down.",
+      "listen": "changed",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "修過餅乾的人",
+      "text": "（從最近的開始寫。妹妹寫的。）\n\n九、賣繩子的阿姨。四塊，去年。銅釘，還亮亮的。她說銅的不會生鏽，貴一點沒關係，她每天都要坐。\n\n八、隔壁的伯伯。一塊。圓頭鐵釘。他只換一塊，因為他只有一塊木頭。\n\n七、停石村的雙胞胎。三塊，圓頭鐵釘。一個人釘，一個人扶，兩個人都說是自己釘的。\n\n六、一個海民。兩塊。他沒有釘釘子，用繩子縫的。我本來不相信，翻過來看，真的是縫的。\n\n五、我外公。五塊，圓頭鐵釘，已經鏽了。那年船撞到石頭，破了好大一個洞。外婆說外公心疼得兩天沒有說話，第三天就去借鋸子了。\n\n四、外公的船長。一塊，方頭鐵釘。他說誰弄壞誰修。\n\n三、不知道名字的人。四塊。方頭鐵釘，鏽得只剩下一點點。\n\n二、一個賣魚的老闆。三塊，也是方頭的。他用船載魚，載到板子都有味道。\n\n一、第一個買它的人。兩塊。他過世很久了，是他孫女告訴我的。她說，爺爺講過，這條船是一個小孩做的，很便宜，漏得很厲害，可是划起來會自己往家的方向轉。\n\n【算一算】\n四加一加三加二加五加一加四加三加二，等於二十五。\n餅乾一共有二十六塊板子。\n\n【哥哥寫在旁邊】\n只剩下一塊了。那它還算是原來那一條嗎？\n【妹妹寫的】\n當然是啊！不然我們推的是誰？",
+      "questions": [
+        {
+          "id": "q6-one-old-plank-p01-1",
+          "level": "retrieve",
+          "prompt": "名單上看得出來，哪兩個人換板子的時候沒有用鐵釘？",
+          "choices": [
+            "隔壁的伯伯和外公的船長",
+            "停石村的雙胞胎和外公",
+            "賣繩子的阿姨和一個海民",
+            "賣魚的老闆和隔壁的伯伯"
+          ],
+          "answer": 2,
+          "explanation": "阿姨用的是銅釘，海民沒有釘釘子，用繩子縫的。其他人寫的都是圓頭或方頭的鐵釘。"
+        },
+        {
+          "id": "q6-one-old-plank-p01-2",
+          "level": "infer",
+          "prompt": "還沒有換過的那一塊板子，上面的釘子最可能是什麼樣子？",
+          "choices": [
+            "跟賣繩子的阿姨一樣，是銅的",
+            "比方頭的還舊，九個人都沒有寫到",
+            "跟停石村的雙胞胎一樣，是圓頭的",
+            "沒有釘子，跟海民一樣用繩子縫"
+          ],
+          "answer": 1,
+          "explanation": "越早換的釘子越舊，最早那幾個人用的是方頭鐵釘。原來那一塊比他們都早，應該是更老的釘法。"
+        },
+        {
+          "id": "q6-one-old-plank-p01-3",
+          "level": "evaluate",
+          "prompt": "哥哥和妹妹看的是同一張紙，為什麼想的不一樣？",
+          "choices": [
+            "哥哥算錯了，板子其實還剩下兩塊沒有換",
+            "妹妹沒有看到「二十五」那個很大的數字",
+            "哥哥不喜歡這條船，一直想買一條新的",
+            "哥哥看的是板子，妹妹看的是大家怎麼叫它"
+          ],
+          "answer": 3,
+          "explanation": "數目兩個人都同意。哥哥想的是木頭，妹妹想的是這條船一路上的人和名字。"
+        }
+      ],
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "歐文把紙看完，哼了一聲，說難怪。他繞到船的另一邊，看見剩下的那一塊，罵得比前面二十五塊加起來還要兇。一頭厚，一頭薄，刨的人根本沒有在看木紋。用的是木頭做的釘子，連釘子都削得一粗一細。",
+      "en": "Owen read it and walked to the other side of the boat. Then he saw the last old board, and he was angrier than ever. It was thick at one end and thin at the other. Even the wooden nails were bad!",
+      "listen": "thick",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "這一塊最糟！這是誰教出來的？叫他過來，我從怎麼拿刨子開始教！……底下還有字。小龍，燈拿近一點。",
+      "en": "This one is the worst of all! Who taught this person? Bring him here, and I will show him how to hold a plane. Wait, there are some words under it. Bring me the lamp.",
+      "listen": "worst",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "板子內側刻著兩個歪歪的海語字，縫裡塞滿了舊油漆。你一個字母一個字母念出來：“Good enough.” 小龍說，這不是「很好」嗎？你想了想，good 是好，enough 是夠了，夠好了，意思是差不多就可以了。",
+      "en": "Two words were cut into the wood. \"Good enough,\" you read out loud. \"Doesn't that mean very good?\" asked the dragon. Not really, you thought. It means it isn't perfect, but it will do.",
+      "listen": "enough",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "歐文沒有接話。他把燈放在地上，拿袖子去擦那兩個字，擦了一遍，又擦了一遍。哥哥看看你，你看看小龍。停了一下，歐文把手掌攤開，蓋在那塊板子上，大拇指剛好落在刨壞的那個凹洞裡。",
+      "en": "Owen didn't say a word. He cleaned the letters with his sleeve again and again. Then he put his hand on the board. His thumb fitted right into the low place in the wood.",
+      "listen": "thumb",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "……是我。十六歲那一年，我做的第一條船。",
+      "en": "It was me. I was sixteen years old, and this was the first boat I ever made.",
+      "listen": "sixteen",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "他七十四歲，那是五十八年前的事了。師父叫他重做，他不要，他想趕快把船賣掉，買一雙新鞋子。師父說，那你自己刻，刻清楚一點，讓買的人知道你覺得這樣就好。他氣得要命，刻完就把刀子丟到海裡去了。",
+      "en": "That was fifty-eight years ago. His teacher told him to do it again, but Owen wanted money for new shoes. \"Then write on it,\" said the teacher, \"so the buyer knows what you think of your own work.\"",
+      "listen": "shoes",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "boat-brother",
+      "text": "歐文爺爺，那你說，它現在還是你做的那條船嗎？二十六塊，只剩一塊是你的。而且這塊也爛了，今天就要拿掉。",
+      "en": "Then tell us, Grandpa Owen. Is it still the boat you made? Only one board is yours, and even that one has gone bad. Today, we have to take it off.",
+      "listen": "bad",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "boat-sister",
+      "text": "當然是！外婆小時候就叫它餅乾，媽媽也叫它餅乾，沒有哪一天有人說，好，從今天起這是新的船了。",
+      "en": "Of course it is! Grandma called it Biscuit when she was little, and so did Mum. Nobody ever stood up and said, \"From today, this is a new boat.\"",
+      "listen": "grandma",
+      "next": "ch1"
+    },
+    "ch1": {
+      "type": "choice",
+      "prompt": "兄妹兩個都轉過頭來看你。你會怎麼說？",
+      "options": [
+        {
+          "text": "板子都不一樣了，是一條長得很像的新船",
+          "next": "b04a"
+        },
+        {
+          "text": "一塊一塊慢慢換的，沒有哪一天斷掉過，是同一條",
+          "next": "b04b"
+        }
+      ]
+    },
+    "b04a": {
+      "type": "narration",
+      "text": "哥哥很高興有人站在他這一邊。妹妹雙手叉腰問你，那要從換掉第幾塊開始算新的？第十三塊？第十四塊？你想了想，說不出一個數字。哥哥本來也想幫你說，張著嘴，在心裡數了半天，最後把話吞回去了。",
+      "en": "The brother was happy that you agreed with him. \"Then when did it become new?\" asked his sister. \"After the thirteenth board? The fourteenth?\" You couldn't find a number, and neither could he.",
+      "listen": "number",
+      "next": "b05"
+    },
+    "b04b": {
+      "type": "narration",
+      "text": "妹妹很高興有人站在她這一邊。哥哥問你，要是有人把換下來的二十五塊舊板子撿回來，拼成另外一條，那一條又叫什麼？你想像兩條餅乾並排停在碼頭上，有一條聞起來都是魚。你和妹妹都答不出來。",
+      "en": "The sister was happy that you agreed with her. \"What if someone kept all the old boards,\" asked her brother, \"and built another boat with them? Which one is Biscuit then?\" That was a hard one.",
+      "listen": "another",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我每年都換鱗片，換下來的都被風吹走了。那我是哪一年的龍？",
+      "en": "I get new scales every year, and the wind takes the old ones away. So which year's dragon am I?",
+      "listen": "scales",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "las",
+      "text": "你是每天早上先來問湯好了沒有的那一條，這個我認得。……歐文，湯給你放這裡。你怎麼不罵了？",
+      "en": "You are the dragon who asks for soup every morning before it is ready. I know that much. Owen, here is yours. Why have you stopped shouting?",
+      "listen": "shouting",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "歐文不幫哥哥，也不幫妹妹。他說他只會看木頭，這塊爛到心裡了，船明天要下水，今天就得有第二十六塊。他沒有自己動手。他到木料堆翻出一塊好板子，把刨子放在哥哥手上，自己的手蓋在上面。",
+      "en": "Owen didn't help either of them win. \"I only know about wood,\" he said. He found a good piece and put the plane into the boy's hands. Then he put his own hands on top.",
+      "listen": "win",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "順著木紋，不要跟它吵架。……對。哎，又歪了。歪了就從那一頭補過來。我從前就是不肯補這一下。",
+      "en": "Follow the lines in the wood, and don't fight with it. Yes, like that. Oh, now it's not flat. Then come back from the other side. That is the part I never wanted to do.",
+      "listen": "fight",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "刨花一捲一捲掉下來，小龍撿了兩個掛在耳朵上。兄妹兩個輪流刨到太陽碰到海，板子還是一頭厚一點，一頭薄一點。歐文摸了摸，用指甲敲一敲，點了頭。妹妹向他借刀子，問她可不可以也刻字。",
+      "en": "The two of them worked until the sun touched the sea. One end was still a little thicker than the other. Owen felt it with his fingers and nodded. The girl asked to borrow his knife.",
+      "listen": "borrow",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "她刻的是華語，四個字，後面還有一個很用力的句點：「也可以了。」第二天天剛亮，餅乾在石階旁邊下水。兄妹穿著軟木背心，歐文在岸上拉著繩子。第一刻鐘，大家都盯著船底看。船底是乾的。",
+      "en": "She cut four characters into the wood. They meant almost the same thing. At sunrise the next day, Biscuit went into the water. Owen held the rope from the steps. Everyone watched the floor of the boat. It stayed dry.",
+      "listen": "floor",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "哥哥划了一圈，放開槳，讓船自己漂。它的頭轉過來，轉過來，又對著石階了，跟五十八年前一樣。歐文說，那是因為他當年左邊刨得比較薄，根本是做壞了。說完他自己笑起來，笑到要扶著牆。",
+      "en": "The boy let go of the oars. The boat turned by itself until it pointed at the steps again, just like the old story said. \"That's only because I made the left side too thin,\" said Owen, and he laughed and laughed.",
+      "listen": "oars",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "boat-brother",
+      "text": "有人問我們可不可以幫他載兩袋鹽過去。一趟一條魚。……歐文爺爺，第一條魚給你。",
+      "en": "Someone asked us to carry two bags of salt across the bay, for one fish a trip. Grandpa Owen, the first fish is yours.",
+      "listen": "across",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "narration",
+      "text": "拆下來的那塊舊板子靠在牆邊。歐文說爛了，拿去燒掉。後來有一天，你在船塢看到木匠的工作桌，每樣工具都有畫好的框框，那個空了很久的框框裡，躺著一把新的尺。尺有一點彎，有一頭刻著兩個歪歪的字。",
+      "en": "Owen said the old board was good for nothing but the fire. But one day, you walked past his table in the ship house. One tool had always been missing. Now there was a new ruler, and it had two words on it.",
+      "listen": "ruler",
+      "next": "z1"
+    },
+    "z1": {
+      "type": "ending",
+      "endingId": "biscuit-floats",
+      "title": "歐文把第一條船的舊板子做成尺",
+      "entry": "歐文罵了二十六塊板子，罵得最兇的那一塊，是他十六歲自己刨的。餅乾修過九次，現在是第十次，每一塊都換過了。它是不是同一條船，兄妹兩個從石階吵到港灣對面，又從對面吵回來，中間順便載了兩袋鹽。舊板子沒有燒，它在歐文的桌上，專門量一些不用太直的東西。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 10
+        }
+      ]
+    }
+  }
+}

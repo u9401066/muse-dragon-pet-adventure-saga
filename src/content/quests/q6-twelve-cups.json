@@ -1,0 +1,500 @@
+{
+  "questId": "q6-twelve-cups",
+  "title": "少一個杯子誰都不准喝水",
+  "curriculum": [
+    "國 Bd-III-3",
+    "社 Ac-III-4"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "road-tower",
+  "giver": "守路的人",
+  "note": "小龍打破了井邊的一個杯子。照規矩，十二個杯子少了一個，誰都不准打水，井蓋已經蓋起來了。",
+  "needs": [
+    "done:ch-g6-whose-order"
+  ],
+  "cast": {
+    "road-keeper": "守路的人",
+    "hagen": "哈根",
+    "finn": "芬恩",
+    "step-girl": "踩石頭的女孩",
+    "moved-woman": "洗衣服的太太"
+  },
+  "solo": true,
+  "beats": [
+    {
+      "object": "rest-well",
+      "at": "a01",
+      "until": "b01",
+      "objective": "井邊排了一長排人，井蓋卻蓋起來了。去看看小龍為什麼把尾巴藏在背後"
+    },
+    {
+      "object": "rule-drawer",
+      "at": "b01",
+      "until": "c01",
+      "objective": "同一條規矩抄過五次。到守路人宿舍旁邊的抽屜，把五張紙找出來"
+    },
+    {
+      "object": "rest-well",
+      "at": "c01",
+      "objective": "規矩是怎麼變的，看懂了。回到井邊，跟大家說往後要怎麼寫"
+    }
+  ],
+  "adds": [
+    {
+      "id": "rule-drawer",
+      "kind": "clue",
+      "sprite": "desk",
+      "name": "放舊紙的抽屜",
+      "at": [
+        21,
+        12
+      ],
+      "talk": [
+        "抽屜裡都是舊的輪班表、舊的菜單、舊的規矩。守路的人什麼都不敢丟，怕哪一張還有用。"
+      ]
+    },
+    {
+      "id": "cup-nails",
+      "kind": "clue",
+      "sprite": "detail-hall-bench",
+      "name": "掛杯子的新釘子",
+      "at": [
+        19,
+        20
+      ],
+      "when": "after",
+      "talk": [
+        "一排新釘子，掛著十七個杯子，沒有兩個一樣。最右邊那個歪歪的，捏的人把自己的爪印也捏進去了。",
+        "歪杯子底下有一個小洞，要用手指堵住才喝得到。排隊的人都說不急，等那一個。喝完要先洗過，才傳給後面的人。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "rest-well",
+      "ending": "back-to-first",
+      "talk": [
+        "石板上只有一行大字：「井邊常備杯子，夠大家喝。少了就補。」",
+        "旁邊用小字寫著：「四二一年，有人用了沒洗的杯子，十九個人肚子痛。喝完請洗。」有人在底下畫了一個抱著肚子的人。"
+      ]
+    },
+    {
+      "object": "rest-well",
+      "ending": "every-because",
+      "talk": [
+        "石板上寫得滿滿的，每一條都有「因為」。最後一條是：「請不要站在這裡念完全部，因為後面的人也口渴。」",
+        "有個孩子念一條，喝一口。念到第六條，杯子空了。"
+      ]
+    },
+    {
+      "object": "rope-guard",
+      "talk": [
+        "我把宿舍裡的規矩全部拿出來看了一遍。有一條寫「掃把不可以唱歌」，我怎麼想也想不出來是為什麼。"
+      ]
+    },
+    {
+      "object": "finn",
+      "talk": [
+        "“Bring your own cup!” 自己的杯子自己帶！……我這裡剛好有賣杯子，朋友，你說巧不巧？"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "大家共用的一個杯子",
+    "kind": "life",
+    "text": "很多人共用一個杯子喝水，一百多年前真的很平常。美國的火車上，每節車廂的水桶旁邊只放一個杯子，誰口渴就拿起來喝，喝完放回去。一九〇七年，堪薩斯州有一位醫生在火車上看見，生病的人剛用過，一個小女孩馬上接著用同一個杯子喝水。他回去以後到處跟大家講，兩年後，那個州就規定不可以再放公用的杯子。現在你帶自己的水壺去學校，也是同樣的道理：喝水是好事，不要連別人的病菌一起喝下去。",
+    "sketch": [
+      "以前：一個杯子",
+      "現在：自己的",
+      "喝完洗乾淨"
+    ],
+    "sources": [
+      "https://www.khi.org/articles/who-was-dr-samuel-j-crumbine/",
+      "https://www.kansashistory.gov/kansapedia/samuel-j-crumbine/12025"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "七月十三日中午，路塔熱得連石頭都燙腳。井邊排了一長排人，有人插隊，有人拿帽子當碗，有人把小孩舉得高高的，說小孩不算插隊。小龍從後面伸長脖子，想先看看水涼不涼。牠的脖子過去了，尾巴也跟著轉過去了。",
+      "en": "At noon on July 13th, even the stones were hot. A long line of people stood by the well. The dragon put its neck out to look at the water, and its tail turned the other way.",
+      "listen": "neck",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "鏘。",
+      "en": "Crash!",
+      "listen": "crash",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "……這個杯子，它自己跳下來的。我有看到。它看起來早就很想跳了。",
+      "en": "That cup jumped down by itself. I saw it. I think it had wanted to jump for a very long time.",
+      "listen": "jump",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "井架上本來掛著十二個杯子，一個也沒有少，全路塔的人都很得意這件事。現在剩下十一個。守路的人臉都白了。他把掉在地上的碎片數了一遍，像是希望能數出一個杯子來，然後走過去，砰的一聲，把井蓋蓋上。",
+      "en": "There had always been twelve cups on the well. Now there were eleven. The road keeper turned white. He counted the broken pieces. Then he walked over and closed the well.",
+      "listen": "broken",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "road-keeper",
+      "text": "對不起，大家對不起。照規矩，杯子要有十二個。少了一個，沒有補齊以前，誰都不准打水。……我也很渴。",
+      "en": "I'm sorry, everyone. The rule says there must be twelve cups. If one is missing, no one may take any water until we find another. I'm thirsty, too.",
+      "listen": "thirsty",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "隊伍後面的人以為他在開玩笑，笑了兩聲，看見他坐到井蓋上，才不笑了。有人說他家裡有杯子，回去拿就好。守路的人搖頭，規矩上寫，要一樣的。可是做這種杯子的人，九年前就搬到海邊去了。",
+      "en": "People thought it was a joke, until he sat down on the well. \"I have a cup at home,\" someone said. But the rule said it must be the same kind, and the cup maker had moved away nine years ago.",
+      "listen": "joke",
+      "next": "a06a"
+    },
+    "a06a": {
+      "type": "narration",
+      "text": "大家開始幫他想辦法。有人說，規矩只說不准打水，沒有說不准看水，於是好幾個人輪流從井蓋的縫裡看，看完更渴。有人說拿帽子舀不算打。守路的人很認真地想了一遍，說帽子舀起來也是打。小龍說牠可以把舌頭伸下去。",
+      "en": "Everybody tried to find a way around the rule. \"It doesn't say we can't look at the water,\" said one man. So they looked through a hole, and then they were even thirstier. The dragon offered to use its tongue.",
+      "listen": "tongue",
+      "next": "a06b"
+    },
+    "a06b": {
+      "type": "line",
+      "speaker": "road-keeper",
+      "text": "舌頭……舌頭不行。舌頭是髒杯子。",
+      "en": "Your tongue? No. That would be the same as a dirty cup.",
+      "listen": "dirty",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "step-girl",
+      "text": "那我們要渴到什麼時候？渴到他搬回來嗎？",
+      "en": "Then how long do we have to be thirsty? Until he moves back?",
+      "listen": "until",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "先喝水，再講道理。渴的人講出來的道理，都是歪的。……塔裡有水缸，你跟我去提，水桶要兩個人抬。",
+      "en": "Drink first, and talk later. Thirsty people never make good sense. There is water inside the tower. Come and help me. It takes two to carry a bucket.",
+      "listen": "sense",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "哈根把水一勺一勺分給大家，先給小孩和老人，再給他自己的帽子，因為帽子也很熱。芬恩也來排隊，一面喝一面算，說這種天氣，一杯水可以賣兩個銅幣。大家一起看他，他馬上說，他只是說可以，他沒有說要。",
+      "en": "Hagen gave water to the children and the old people first. Finn drank his and began to count. \"On a day like this, you could sell one cup for two coins,\" he said. Everyone looked at him. \"I said could!\"",
+      "listen": "coins",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "等大家的脖子都不紅了，哈根才走到井蓋旁邊，跟守路的人坐在一起，問他這條規矩是誰寫的。守路的人說，是抄的，照著上一張抄。那上一張呢？也是抄的。照著再上一張。",
+      "en": "Later, Hagen sat down beside the road keeper. \"Who wrote this rule?\" he asked. \"I copied it,\" said the keeper, \"from the one before.\" And the one before? \"They copied that one, too.\"",
+      "listen": "copied",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "我當了三十四年的兵，抄過的東西比吃過的豆子還多。抄第一次會漏字，抄第五次會多出一條腿。……舊的那幾張還在不在？",
+      "en": "I was a soldier for thirty-four years, and I copied more papers than I ate beans. By the fifth copy, a horse has five legs. Do you still have the old ones?",
+      "listen": "soldier",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "守路的人什麼都不敢丟。他從抽屜裡搬出一大疊，有十年前的菜單，有一張寫著「掃把不可以唱歌」，誰也看不懂。翻到最底下，找到五張寫杯子的。紙上沒有寫年份，也沒有照順序，有兩張還黏在一起。",
+      "en": "The keeper never threw anything away. At the bottom of the drawer, you found five papers about the cups. They had no dates, they were not in order, and two of them were stuck together.",
+      "listen": "drawer",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "step-girl",
+      "text": "我來念！我念快一點。……欸，每一張都差不多嘛。這張跟那張只差一個字。",
+      "en": "I'll read them! I can read very fast. Hey, they are all almost the same. This one and that one have only one different word.",
+      "listen": "different",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "五張抄來的規矩",
+      "text": "（女孩隨手拿的，次序是亂的，先用圖案當記號。）\n\n【畫圓圈的】\n井邊常備杯子十二個。少了，就補。\n\n【畫三角形的】\n井邊必備相同的杯子十二個。少一個，沒有補齊以前，不准打水。髒杯子不可以共用。\n（紙角寫著：舊的那張被雨淋糊了，我重抄。它寫「先補再打水」，我想意思就是沒有補就不准打。寫清楚一點比較好。）\n\n【畫方塊的】\n井邊常備杯子，夠十二個人喝。少了就補。\n（背面寫著：今年修路的一共十二個人，搬石頭回來都渴得要命，請大家記得放杯子。喝完放回來，不要帶去工地。上次有一個在三里外的樹上找到，裡面住了兩隻小鳥，只好再等一個月。）\n\n【畫星星的】\n井邊必備相同的杯子十二個。少了，先補再打水。髒杯子不可以共用。\n（紙角寫著：上個月有人用了沒有洗的杯子，十九個人肚子痛。洗杯子的人說，杯子大小不一樣，疊不起來，很難洗，後來就有人偷懶不洗了。所以加了「相同」，也加了最後一句。）\n\n【畫月亮的】\n井邊必備杯子十二個。少了，就補。\n（紙角寫著：去年寫「常備」，有人說常常就好，不用天天，結果有三天沒有杯子，走遠路的人用帽子喝水，有一頂帽子還掉進井裡。改成「必備」。）",
+      "questions": [
+        {
+          "id": "q6-twelve-cups-p01-1",
+          "level": "infer",
+          "prompt": "哪一張是最早寫的？",
+          "choices": [
+            "畫圓圈的，因為五張裡面它的字最少",
+            "畫方塊的，因為看得出十二是哪來的",
+            "畫星星的，因為它加了髒杯子那一句",
+            "畫月亮的，因為它提到去年的事情"
+          ],
+          "answer": 1,
+          "explanation": "背面寫著那一年修路的剛好十二個人。後面幾張只剩下「十二個」，已經看不出是怎麼來的了。"
+        },
+        {
+          "id": "q6-twelve-cups-p01-2",
+          "level": "retrieve",
+          "prompt": "寫星星那一張的人，為什麼把杯子改成「相同」的？",
+          "choices": [
+            "相同的杯子裝一樣多，比較公平",
+            "相同的杯子掛成一排，比較好看",
+            "相同的杯子疊得起來，比較好洗",
+            "相同的杯子摔不破，比較耐用"
+          ],
+          "answer": 2,
+          "explanation": "紙角寫著，杯子大小不一樣，疊不起來，很難洗，才會有人用到髒杯子。改「相同」，是為了讓杯子洗得乾淨。"
+        },
+        {
+          "id": "q6-twelve-cups-p01-3",
+          "level": "interpret",
+          "prompt": "「夠十二個人喝」變成「杯子十二個」，意思變了什麼？",
+          "choices": [
+            "杯子要做得大一點，才裝得下更多水",
+            "從此以後，只有十二個人可以來喝",
+            "井邊的杯子可以借給別的村子用",
+            "本來看人喝夠了沒，變成數杯子"
+          ],
+          "answer": 3,
+          "explanation": "第一張在意的是人喝不喝得到。抄了以後，在意的變成杯子有沒有十二個，路上有幾個人都不管了。"
+        }
+      ],
+      "next": "b02a"
+    },
+    "b02a": {
+      "type": "line",
+      "speaker": "step-girl",
+      "text": "我知道了！字最少的一定最早，後面的人才會越加越多。所以畫圓圈的是第一張！",
+      "en": "I know! The shortest one must be the oldest, because people keep adding new words. So the one with the circle came first!",
+      "listen": "adding",
+      "next": "ch0"
+    },
+    "ch0": {
+      "type": "choice",
+      "prompt": "女孩說，字最少的就是最早的。你再看一次五張紙，覺得呢？",
+      "options": [
+        {
+          "text": "有的字是越加越多，可是也可能有字被漏掉",
+          "next": "b02b"
+        },
+        {
+          "text": "她說得對，先照字數排排看",
+          "next": "b02c"
+        }
+      ]
+    },
+    "b02b": {
+      "type": "narration",
+      "text": "你把方塊和圓圈並排放著。圓圈寫「杯子十二個」，方塊寫「夠十二個人喝」。要是圓圈在前面，寫方塊的人從哪裡知道要加上「人」？倒過來就很順，抄的人嫌太長，把「人喝」漏掉了，剩下十二，就變成杯子的十二。",
+      "en": "You put two papers side by side. One said \"twelve cups\", and the other said \"enough for twelve people\". Maybe someone left out the word \"people\" when he copied it. Then twelve became the number of cups.",
+      "listen": "number",
+      "next": "o01"
+    },
+    "b02c": {
+      "type": "narration",
+      "text": "照字數排，圓圈第一，月亮第二，方塊第三。排好一念就不對了。月亮才剛寫「必備」，後面的方塊又變回「常備」，還忽然多出十二個人來。女孩皺著眉頭說，除非有人會倒著改。你把方塊抽出來，放到最前面，這樣就順了。",
+      "en": "You tried it, but it didn't work. The words changed, and then they changed back again. \"Nobody copies backwards,\" said the girl. So you took the longer paper and put it at the front. Now it made sense.",
+      "listen": "backwards",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "每一張都是照著上一張改的。把五張紙從最早排到最晚。",
+      "items": [
+        "方塊：常備杯子，夠十二個人喝。少了就補",
+        "圓圈：常備杯子十二個。少了，就補",
+        "月亮：必備杯子十二個。少了，就補",
+        "星星：必備相同的杯子。先補再打水。不可以共用髒杯子",
+        "三角形：少一個，沒有補齊以前，不准打水"
+      ],
+      "hint": "看哪一張多改了一點，它就在後面",
+      "explanation": "先掉了「人」，再把「常備」改成「必備」，再加上「相同」和肚子痛那一句，最後才出現「不准打水」。",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "女孩把五張紙照順序壓在地上，從頭走到尾，走一步念一張。走到第三張，還有水喝。走到第四張，要等一下才有水喝。走到第五張，她站在那張紙上，看看腳底下，又回頭看看第一張。",
+      "en": "The girl put the five papers on the ground and walked along them. At the third one, there was still water. At the fourth, you had to wait. At the fifth, there was none. She looked back at the first one.",
+      "listen": "along",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "step-girl",
+      "text": "才走五步耶！我什麼壞事都沒有做，水就不見了。",
+      "en": "It's only five steps! I didn't do anything bad, and the water just disappeared.",
+      "listen": "disappeared",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "road-keeper",
+      "expr": "sad",
+      "text": "第五張……是我寫的。我爸爸那張的字被雨淋糊了，我重抄。我想，寫清楚一點，大家就不會弄錯。我還抄了兩遍，挑比較漂亮的那一張。",
+      "en": "I wrote the fifth one. My dad's copy got wet, so I made a new one. I wanted to make it clear for everyone. I even wrote it twice and chose the nicer one.",
+      "listen": "clear",
+      "next": "b05a"
+    },
+    "b05a": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "你寫得很清楚啊，清楚到一個縫都不剩。……我也做過一樣的事，我把「請大家小聲」抄成「不准說話」，全營安靜了三天，連吃飯都用比的。",
+      "en": "It was very clear, so clear that there was no room left. I once did the same thing. I copied \"Please be quiet\" as \"No talking\". For three days, a hundred soldiers asked for their bread with their hands.",
+      "listen": "quiet",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "他把那張紙拿起來，看自己的字。真的很漂亮，一筆一筆，連句點都很圓。小龍挪過去，坐在他旁邊。牠說杯子是牠打破的，不是杯子自己跳的，牠剛才說謊。兩個人一起看著地上，看起來很像兩個被罰站的學生。",
+      "en": "He looked at his own beautiful writing. The dragon sat down next to him. \"I broke the cup,\" it said. \"It didn't jump. I told a lie.\" They looked like two students in trouble.",
+      "listen": "trouble",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "太陽還是很大。大家又回到井邊，這一次沒有人插隊，因為都想聽。你把五張紙念了一遍，念完一張，後面的人就「喔」一聲，喔得越來越長。念到第五張，守路的人自己站起來，把井蓋搬開，手還有一點抖。",
+      "en": "Back at the well, you read all five papers out loud. After each one, the people said \"Oh,\" and it got longer every time. After the fifth, the keeper stood up and opened the well himself.",
+      "listen": "opened",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "小龍賠的杯子",
+      "text": "小龍說牠要賠。\n\n牠去問補鞋的卡洛有沒有泥土，卡洛說他那裡只有膠。牠去問洗衣服的太太，太太家後面有一塊黏土地，下雨會黏住鞋子，正好沒有人要。小龍挖了一大塊回來，坐在井邊開始捏。\n\n一開始圍了十幾個人看。\n\n「杯子是圓的。」有人說。\n\n「這個還沒有圓。」小龍說。\n\n捏到一半，杯子歪了，牠用爪子扶一下，留下三個爪印。牠把爪印抹平，杯子又往另外一邊歪。後來牠想通了，讓它歪著，只要兩邊歪得一樣多，看起來就是故意的。\n\n哈根把杯子拿去塔裡的爐子烤。大家等著。有人把午餐拿出來吃，有人回家拿自己的杯子，說拿都拿來了，不如放在這裡。芬恩也回去拿了一個，上面畫著鯨魚，他說這個不賣。\n\n傍晚，歪杯子烤好了，放涼了。小龍雙手捧著，舀了第一杯水，端給守路的人。\n\n守路的人接過來，剛要喝，褲子溼了一塊。\n\n大家把頭湊過去。杯子底下有一個小洞，水細細地往下流。\n\n「這裡。」小龍伸出一根爪子，把洞堵住，「這樣就好了。這個杯子要兩個人喝，一個喝，一個堵。」\n\n守路的人看看牠，喝了。他喝得很快，喝完抹抹嘴，說：「再一杯。這次我幫你堵。」\n\n後面的人全部都要排那一個。洗衣服的太太搬來一盆清水，放在旁邊：「可以。喝一個，洗一次。」",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "杯子越來越多，井架掛不下，哈根從塔裡拿來一盒釘子，在旁邊的木板上釘了一排。本來的十一個，加上小龍賠的一個，又加上五家人拿來的，一共十七個。女孩一個一個看過去，說沒有兩個一樣，這樣才不會拿錯。",
+      "en": "Hagen put a row of nails on a board. Eleven old cups, one from the dragon, and five from people's homes made seventeen. \"No two are the same,\" said the girl. \"Now nobody can take the wrong one.\"",
+      "listen": "seventeen",
+      "next": "c02a"
+    },
+    "c02a": {
+      "type": "narration",
+      "text": "芬恩的鯨魚杯掛在最中間，他每隔一會兒就過來把它轉正。有人說那隻鯨魚畫得像馬鈴薯，他假裝沒聽見。哈根的杯子是鐵的，敲起來最響，後來大家要叫人來喝水，都敲他的那一個。",
+      "en": "Finn's cup had a whale on it, and he kept coming back to turn it the right way. Someone said it looked like a potato. Hagen's iron cup was the loudest, so people used it as a bell.",
+      "listen": "whale",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "moved-woman",
+      "text": "每家掛自己的，自己的自己洗，就不會再肚子痛了。……四二一年那十九個人，有一個就是我。這件事可不能忘記喔。",
+      "en": "Hang up your own cup, and wash your own cup. Then nobody will get sick again. I was one of those nineteen people in 421. Please don't let anyone forget that part.",
+      "listen": "wash",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "石板上的舊字已經刮掉了。守路的人把炭筆遞給你，自己不敢寫，說他怕又寫得太清楚。有人說，照第一張寫回去，短短一行，最好懂。洗衣服的太太說，第一張沒有寫肚子痛的事，那一年他們又還沒有痛。",
+      "en": "The old words were gone from the stone. The keeper gave you the pencil. \"Just use the first one,\" said someone. \"It's short.\" \"But the first one doesn't say anything about getting sick,\" said the woman.",
+      "listen": "anything",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "要不然，每一條後面都寫「因為」。後面的人抄的時候，看得到前面的人在想什麼。……就是會很長。",
+      "en": "Or we could write \"because\" after every rule. Then the next person will know why it is there. But it's going to be very long.",
+      "listen": "because",
+      "next": "ch1"
+    },
+    "ch1": {
+      "type": "choice",
+      "prompt": "炭筆在你手上。新的石板要怎麼寫？",
+      "options": [
+        {
+          "text": "照第一張改回來，肚子痛的事另外寫在旁邊",
+          "next": "d01"
+        },
+        {
+          "text": "重寫一張，每一條後面都寫「因為」",
+          "next": "e01"
+        }
+      ]
+    },
+    "d01": {
+      "type": "narration",
+      "text": "你寫：「井邊常備杯子，夠大家喝。少了就補。」一行就寫完了。女孩念一遍，後面的人跟著念一遍，念完伸手就喝。肚子痛那件事，太太自己寫，寫得很小，因為她覺得不好意思，寫完又在旁邊畫了一個抱著肚子的人。",
+      "en": "You wrote one short line: \"Keep cups by the well, enough for everyone. If one is missing, bring another.\" The woman wrote about the bad year beside it, in very small letters, and drew a sick face.",
+      "listen": "enough",
+      "next": "d01a"
+    },
+    "d01a": {
+      "type": "narration",
+      "text": "隔了幾天，井邊來了三十幾個走遠路的人，十七個杯子不夠用。沒有人去數，後面的孩子看了一眼石板，自己跑回家抱了一堆碗來。守路的人站在旁邊，手本來已經伸向井蓋了，又收回來，去幫忙洗碗。",
+      "en": "A few days later, more than thirty travellers came to the well. There weren't enough cups. The children read the stone, ran home, and came back with bowls. The keeper didn't close the well. He helped to wash the bowls.",
+      "listen": "travellers",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "road-keeper",
+      "text": "很短耶。這麼短，下雨淋糊了，我也背得起來。……旁邊那個小小的，我也會背。十九個人，四二一年。",
+      "en": "It's so short. Even if the rain washes it away, I will remember it. And I'll remember the small words, too. Nineteen people, in the year 421.",
+      "listen": "remember",
+      "next": "z1"
+    },
+    "z1": {
+      "type": "ending",
+      "endingId": "back-to-first",
+      "title": "井邊的規矩改回第一張的樣子",
+      "entry": "同一條規矩抄了五次，每個人都只改一點點，也都有自己的理由，喝水的規矩就變成了不准喝水。第一張寫的是夠十二個人喝，因為那年修路的剛好十二個人。現在井邊的杯子有十七個，最多人排的是小龍捏的那一個，會漏水，要請後面的人幫忙用手指堵住。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 12
+        }
+      ]
+    },
+    "e01": {
+      "type": "narration",
+      "text": "你從第一條寫起：「杯子要放在井邊，因為走遠路的人會渴。」「髒杯子要洗，因為四二一年有十九個人肚子痛。」寫到第六條，石板快滿了。後面有人舉手問，可不可以先喝。你又加了一條，寫得很擠。",
+      "en": "\"Keep cups by the well, because people who walk far get thirsty. Wash them, because nineteen people got sick in 421.\" By the sixth rule, the stone was almost full. \"May we drink first?\" someone asked.",
+      "listen": "sixth",
+      "next": "e01a"
+    },
+    "e01a": {
+      "type": "narration",
+      "text": "隔了幾天，有個送貨的人問，自己帶了皮水袋，還要不要洗杯子。照從前，這種事會吵上半天。女孩帶他去看石板，念到「因為有十九個人肚子痛」，他自己就說，那水袋的嘴也要洗一洗，蹲下去洗得很仔細。",
+      "en": "A few days later, a man with a water bag stopped at the well. \"I don't use a cup, so do I have to wash anything?\" he asked. The girl showed him the reason. He read it and washed his bag very carefully.",
+      "listen": "reason",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "“Do not read all of this now, because people behind you are thirsty.” 不要現在全部念完，因為後面的人口渴！……最後這一條最好，我出的。",
+      "en": "Do not read all of this now, because the people behind you are thirsty. That last one is the best rule, my friend, and it was my idea!",
+      "listen": "last",
+      "next": "z2"
+    },
+    "z2": {
+      "type": "ending",
+      "endingId": "every-because",
+      "title": "井邊每一條規矩都寫上因為",
+      "entry": "守路的人把規矩抄得很清楚，清楚到大家都沒有水喝。舊的五張紙排在一起，看得出「人」先不見，「不准」最後才跑出來。新的石板寫得滿滿的，每一條都有因為，念完一遍，水都不涼了。哈根說沒關係，涼不涼是小事，下一個來抄的人看得懂比較要緊。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 12
+        }
+      ]
+    }
+  }
+}

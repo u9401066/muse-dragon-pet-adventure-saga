@@ -498,6 +498,14 @@ export const questZones: readonly { id: string; zone: string; /** 只有主線 *
   {"id":"q5-worm-hiccups","zone":"sealed-library"},
   {"id":"q5-worst-dish","zone":"silent-granary"},
   {"id":"q5-you-are-late","zone":"turnback-reef"},
+  {"id":"q6-beans-in-the-wall","zone":"road-tower"},
+  {"id":"q6-fifty-cups","zone":"tide-tower"},
+  {"id":"q6-one-old-plank","zone":"tide-tower"},
+  {"id":"q6-pole-across","zone":"road-tower"},
+  {"id":"q6-sand-road-bell","zone":"tide-tower"},
+  {"id":"q6-tail-stuck","zone":"tide-tower"},
+  {"id":"q6-ten-steps-a-day","zone":"road-tower"},
+  {"id":"q6-twelve-cups","zone":"road-tower"},
 ];
 /** 長路上的路邊故事：在哪一條路的第幾個路口 */
 export const roadTales: readonly { id: string; title: string; region: string; stop?: number; station?: string; grade: number; note: string; needs?: readonly string[]; /** 讀完會得到的東西 */ gifts?: readonly string[] }[] = [

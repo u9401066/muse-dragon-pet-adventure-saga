@@ -1,0 +1,337 @@
+{
+  "questId": "q6-beans-in-the-wall",
+  "title": "哈根的豆子從牆縫發芽",
+  "curriculum": [
+    "數 N-6-8",
+    "自 INe-III-12"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "road-tower",
+  "giver": "哈根",
+  "note": "哈根說，他變豆子戲法，今年只失手過三次。可是小龍在樓梯縫裡找到一棵豆苗，在旗桿洞裡又找到兩棵。",
+  "needs": [
+    "done:ch-g6-whose-order"
+  ],
+  "cast": {
+    "hagen": "哈根",
+    "carlo": "卡洛"
+  },
+  "solo": true,
+  "beats": [
+    {
+      "object": "stair-sprout",
+      "at": "a01",
+      "objective": "小龍說塔的樓梯縫裡長出一片葉子。去看看"
+    }
+  ],
+  "adds": [
+    {
+      "id": "stair-sprout",
+      "kind": "clue",
+      "sprite": "stone",
+      "name": "長出葉子的石階",
+      "at": [
+        12,
+        9
+      ],
+      "when": "before",
+      "talk": [
+        "石階裂了一條縫，縫裡有一片綠綠的葉子，剛剛好兩瓣，像在張嘴。"
+      ]
+    },
+    {
+      "id": "bean-trellis",
+      "kind": "clue",
+      "sprite": "fence",
+      "name": "塔門旁邊的豆架",
+      "at": [
+        10,
+        9
+      ],
+      "when": "after",
+      "talk": [
+        "豆架是用粉紅色的舊繩子搭的，繩子已經褪了色，藤倒是綠得很。最高的一棵快要爬到第二層的窗戶。",
+        "豆架底下放著三支小鏟子。有人在鏟子上寫：「給後面那個人。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "tower-door",
+      "talk": [
+        "門框旁邊爬著一條豆藤，每次開門都要小心。卡洛說，他每天經過都要被它打一次臉。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "豆藤往哪一邊轉",
+    "kind": "wild",
+    "text": "豆藤會爬竿子，可是它不是亂繞的。有科學家在世界各地看了一千四百八十五條會纏繞的莖，九成多都往同一邊轉，從上面往下看是逆時針，北半球和南半球都一樣。我們常吃的四季豆也是這樣。你可以自己種一顆：找一個有洞的小盆子，土要溼，不要泡水，放在晒得到太陽的窗邊，插一根筷子，等它爬。每天早上看一眼，畫下來，看它一天爬多高，有沒有哪一棵偏偏要跟別人不一樣。",
+    "sketch": [
+      "第一天",
+      "往上轉",
+      "快到頂了"
+    ],
+    "sources": [
+      "https://portfolio.jcu.edu.au/publications/JCU124647",
+      "https://par.nsf.gov/servlets/purl/10660739"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "七月十三日早上，路塔的人還在喝第一碗湯，小龍已經把鼻子塞進樓梯縫裡了。牠說那裡有東西在看牠。你趴下去，看見一片綠色的葉子，兩瓣，剛剛好打開。小龍又跑到旗桿的洞裡看，出來的時候，頭上頂著兩片。",
+      "en": "On the morning of July 13th, the dragon put its nose into a crack in the steps. \"Something is looking at me,\" it said. You looked, too. It was a small green leaf, opening like a mouth.",
+      "listen": "crack",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "carlo",
+      "text": "樓梯縫、旗桿洞、羅德的鍋子……羅德的鍋子裡那一棵還開花了。哈根，這是豆子吧？",
+      "en": "The steps, the flag pole, and Rhodes's old cooking pot. The one in the pot even has flowers. Hagen, these are beans, aren't they?",
+      "listen": "flowers",
+      "next": "a02a"
+    },
+    "a02a": {
+      "type": "narration",
+      "text": "那片葉子在晨光裡輕輕晃了一下。哈根正在喝湯，湯匙停在嘴巴前面，湯一滴一滴滴回碗裡。他低頭看了看碗，又看了看樓梯，把鬍子左邊捲一捲，右邊捲一捲，好像鬍子忽然變得很重要。",
+      "en": "Hagen was eating his soup. His spoon stopped in front of his mouth. He looked at his bowl, and then he looked at the steps. He began to turn the ends of his moustache, as if nothing else in the world mattered.",
+      "listen": "spoon",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "……鳥。鳥叼來的。這附近的鳥很勤快。",
+      "en": "Birds. Birds brought them here. The birds around this place work very hard.",
+      "listen": "birds",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "哈根的手背在後面，站得很直。卡洛說，哈根每天早上在窗邊練戲法，從人家耳朵後面變出豆子，今年春天來到現在，天天都練。哈根說，那都是變的，變的不會長出葉子。他還說，他今年只失手過三次，三次，不能再多了。",
+      "en": "Hagen stood very straight, with his hands behind his back. \"I practise my bean trick every morning,\" he said, \"but those beans don't grow. This year I've only dropped three. Three, and no more!\"",
+      "listen": "dropped",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "carlo",
+      "text": "我修了三十年的鞋子，沒有聽過鳥會挑鞋帶洞。",
+      "en": "I've been fixing shoes for thirty years, and I've never heard of a bird that liked shoe holes.",
+      "listen": "shoes",
+      "next": "a05a"
+    },
+    "a05a": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "……有一種鳥會。很少見。灰色的，飛得很低，你們沒有看過。",
+      "en": "There is one kind that does. You don't see it often. It is grey, and it flies very low.",
+      "listen": "often",
+      "next": "a05b"
+    },
+    "a05b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我會飛，我認識天上每一隻鳥，牠們都躲著我。沒有這一隻。",
+      "en": "I can fly, and I know every bird in the sky. They all hide from me. There is no bird like that.",
+      "listen": "sky",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "卡洛說，不如數一數。他要你們一層一層看，看到一棵就畫一棵。高的地方由他拿梯子去看，不准小孩爬窗臺，也不准龍爬。小龍說牠不是爬，牠是走上去的，被卡洛拿回地上。你拿紙，哈根在後面走，走得越來越慢。",
+      "en": "\"Let's count them,\" said Carlo. He used the ladder for the high places. No child could climb a window, and neither could a dragon. You drew every plant you found. Hagen walked behind you, slower and slower.",
+      "listen": "ladder",
+      "next": "a06b"
+    },
+    "a06b": {
+      "type": "narration",
+      "text": "數到倉格的時候，小龍壓低聲音問你，要不要先不要數了，哈根的耳朵都紅了。哈根聽見了，咳了一聲，說數，為什麼不數，當兵的人不怕點名。說完，他自己走到西邊的窗口前面，站著，剛好把一大片葉子擋住了，左邊還露出三棵。",
+      "en": "\"Maybe we should stop,\" the dragon said quietly. \"His ears are red.\" Hagen heard it. \"Soldiers aren't afraid of counting,\" he said. Then he stood in front of the west window and tried to hide a whole wall of leaves.",
+      "listen": "afraid",
+      "next": "a06c"
+    },
+    "a06c": {
+      "type": "line",
+      "speaker": "carlo",
+      "text": "老哈，你挪一下。你後面那個窗口，我們還沒有看。",
+      "en": "Hagen, my friend, please move a little. We haven't looked at the window behind you yet.",
+      "listen": "behind",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "哈根的豆子長在哪裡",
+      "text": "（從最下面一層往上數。畫的人是我，念的人是卡洛。）\n\n第一層，樓梯縫　一棵。小龍發現的，牠要自己簽名。\n\n第一層，鞋房的門後面　四棵。兩棵長在靴子裡，兩棵長在掃把後面。卡洛說，那是他等人來拿的靴子，豆子先搬進去住了，連房租都沒有付。\n\n第二層，倉格最裡面　兩棵。沒有土，只有灰塵。長得又白又細，伸著脖子，全部歪向有光的那一邊。\n\n第三層，羅德的舊鍋子　一棵，已經開花。羅德說，他每天早上都給它喝一點水，因為它看起來很渴，他以為是自己種的。\n\n頂樓，旗桿洞　兩棵。哈根每個月上去升一次旗，升旗的時候要立正，立正的時候袖子朝下。\n\n西邊的窗口　十三棵！\n這就是哈根每天早上練習的窗口。窗臺、窗縫、窗戶底下的牆，一直長到旁邊的石頭上。最高的一棵，已經爬到卡洛的肩膀了。\n\n【算一算】\n一加四加二加一加二加十三，等於二十三棵。\n\n【哈根自己在底下寫的】\n這些都是鳥。鳥最喜歡西邊，因為西邊風景好。\n\n【卡洛寫的】\n那這隻鳥每天早上都站在西邊的窗口。\n\n【小龍寫的】\n那隻鳥，鬍子很翹，每天早上吃兩碗湯。\n\n【羅德寫的】\n這位老兄的字我認得，寫得很用力。是哪一隻鳥都沒有關係，豆子要記得澆水。",
+      "questions": [
+        {
+          "id": "q6-beans-in-the-wall-p01-1",
+          "level": "retrieve",
+          "prompt": "除了西邊的窗口，其他地方的豆苗合起來有幾棵？",
+          "choices": [
+            "八棵",
+            "九棵",
+            "十棵",
+            "十三棵"
+          ],
+          "answer": 2,
+          "explanation": "一加四加二加一加二，等於十。西邊的窗口一個地方就有十三棵，比其他地方全部加起來還多。"
+        },
+        {
+          "id": "q6-beans-in-the-wall-p01-2",
+          "level": "infer",
+          "prompt": "哈根說只失手三次，卡洛為什麼不相信？",
+          "choices": [
+            "因為哈根早上喝了兩碗熱湯",
+            "因為棵數是三次的七倍多",
+            "因為豆子都是從靴子裡長的",
+            "因為羅德說那些都是他種的"
+          ],
+          "answer": 1,
+          "explanation": "二十三除以三，是七倍多。掉三次，怎麼會長二十三棵？"
+        },
+        {
+          "id": "q6-beans-in-the-wall-p01-3",
+          "level": "interpret",
+          "prompt": "小龍寫「那隻鳥，鬍子很翹」，牠在說什麼？",
+          "choices": [
+            "牠真的看到一隻長鬍子的鳥",
+            "灰鳥把哈根的鬍子叼走了",
+            "牠想請卡洛也留一把鬍子",
+            "牠早就知道那隻鳥是誰"
+          ],
+          "answer": 3,
+          "explanation": "翹鬍子的是哈根。小龍用他的說法，把他拆穿了。"
+        }
+      ],
+      "next": "a06a"
+    },
+    "a06a": {
+      "type": "narration",
+      "text": "卡洛把豆苗的樣子也教給你們看。剛冒出來的，頭還彎彎的，像在鞠躬。大一點的，兩瓣先張開，中間再伸出真正的葉子。最高的那一棵已經有藤了，藤的尖端在空中慢慢轉，像一隻手伸出去找扶手，碰到什麼就抱住。西邊窗口的那棵抱住了一根掃把。",
+      "en": "Carlo showed you how a bean plant grows. The youngest ones were still bent over, as if they were bowing. The tallest one had a long stem that turned in the air and looked for something to hold. It had found a broom.",
+      "listen": "broom",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "數到第二十三棵，大家都看著哈根。哈根看天，看牆，看他的靴子。然後他慢慢坐到石階上，舉起手，要擦額頭上的汗。袖子一抖，一顆豆子掉出來，在石階上跳了兩下，滾到你的腳邊，停住了。",
+      "en": "Everyone looked at Hagen. He looked at the sky, the wall, and his own boots. Then he sat down on the steps and lifted his arm. A bean fell out of his sleeve, jumped twice, and stopped by your foot.",
+      "listen": "sleeve",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "二十四！",
+      "en": "Twenty-four!",
+      "listen": "twenty-four",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "……好啦。手指頭不聽話了，冬天特別不聽話。我掉了就趕快用腳踩一下，踩進縫裡，不要讓人看見。我以為沒有人會知道。",
+      "en": "All right! My fingers don't listen to me any more, and they are worse in winter. When I drop one, I push it into a hole with my foot. I thought nobody would ever know.",
+      "listen": "fingers",
+      "next": "ch1"
+    },
+    "ch1": {
+      "type": "choice",
+      "prompt": "哈根把手藏在袖子裡。你想跟他說什麼？",
+      "options": [
+        {
+          "text": "「你沒有失手，你是種了二十三棵豆子。」",
+          "next": "b01a"
+        },
+        {
+          "text": "「那隻手現在還會變嗎？變給我看。」",
+          "next": "b01b"
+        }
+      ]
+    },
+    "b01a": {
+      "type": "narration",
+      "text": "哈根沒有說話。他看著那張圖，看了一圈，西邊的窗口，十三棵。他把大拇指放在數字上，按了一下，好像在點名。後來他把第二十四顆撿起來，遞給你，叫你自己挑一個縫。",
+      "en": "Hagen didn't answer. He looked at the picture for some time and put his thumb on the number thirteen, as if he were calling out names. Then he gave you the last bean. \"You choose the hole,\" he said.",
+      "listen": "choose",
+      "next": "b01e"
+    },
+    "b01b": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "會啊。你看，我的手在這裡，這裡什麼都沒有……（啪。）啊。……二十五。",
+      "en": "Of course it can. Look, my hand is here, and there is nothing in it. Oh! That makes twenty-five.",
+      "listen": "nothing",
+      "next": "b01e"
+    },
+    "b01e": {
+      "type": "narration",
+      "text": "他說，年輕的時候，他能一次變出五顆，五根手指各一顆，全營的人都拍手。現在一顆都拿不穩。他說完，把那隻手翻過來給你看，手背上都是斑，小指彎彎的伸不直。小龍把自己的爪子放在旁邊比了比，說牠五根爪子也拿不穩一顆豆子。",
+      "en": "\"When I was young, I could do five beans at once,\" he said. \"Now I can't hold one.\" He showed you his hand. The smallest finger wouldn't go straight. The dragon put its claw beside it. \"I can't hold one, either,\" it said.",
+      "listen": "either",
+      "next": "b01c"
+    },
+    "b01c": {
+      "type": "line",
+      "speaker": "carlo",
+      "text": "種下去的東西，要記是哪一天。五月十九日下過雨，那陣子你練得最勤快。……好，樓梯縫的這一棵，就算五月生的。",
+      "en": "When you plant something, you should write down the day. It rained on May 19th, and you practised a lot that week. All right, the one in the steps was born in May.",
+      "listen": "born",
+      "next": "b01d"
+    },
+    "b01d": {
+      "type": "narration",
+      "text": "卡洛拿了一塊粉筆，在每一棵旁邊寫生日。寫到靴子裡那兩棵，他停下來。靴子是等人來拿的，本來要把豆苗挖掉。他想了想，把兩株連著土移到盆子裡，靴子擦乾淨，放回架子上，裡面還塞了一張紙條：「地方借過，對不起。」",
+      "en": "Carlo wrote a birthday beside every plant. Then he came to the two in the boots. Someone would come back for those boots, so he moved the plants into a pot, cleaned the boots, and put a small note inside.",
+      "listen": "birthday",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "豆子要爬，就要有東西讓它爬。卡洛到倉格最裡面，拿了一捆舊繩子出來，本來是紅的，褪成粉紅色了。封路那一條，誰都沒有動。他和哈根把木架搭起來，你們綁繩子。哈根的手指綁不好結，他就負責拉緊，拉得比誰都緊。",
+      "en": "Beans need something to climb. Carlo found some old rope at the back of the store room. It had been red once, but now it was pink. Nobody touched the rope on the road. Hagen couldn't tie the knots, so he pulled them tight.",
+      "listen": "climb",
+      "next": "b02a"
+    },
+    "b02a": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "上面那一格太寬了，豆子的手沒有那麼長。……我怎麼知道？我每天早上站在那裡，一站半個鐘頭，我什麼都看得到。",
+      "en": "That space is too wide. A bean's arms aren't that long. How do I know? I stand by that window for half an hour every morning. I see everything.",
+      "listen": "wide",
+      "next": "b02b"
+    },
+    "b02b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那你為什麼沒有看到自己掉了二十三顆？",
+      "en": "Then why didn't you see your own twenty-three beans fall?",
+      "listen": "fall",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "從那天起，哈根變戲法還是會掉豆子。可是現在他一掉，後面就有人遞小鏟子過來，有時候是孩子，有時候是卡洛，有一次是羅德，他說這位老兄，你的豆子掉了，不要浪費，種下去，就種在這裡。哈根說，是，元帥。",
+      "en": "Hagen still drops beans every morning. But now somebody is always waiting behind him with a small shovel. One morning, it was Rhodes. \"You dropped a bean, my friend,\" he said. \"Let's not waste it. Plant it right here.\"",
+      "listen": "waste",
+      "next": "z1"
+    },
+    "z1": {
+      "type": "ending",
+      "endingId": "planted-beans",
+      "title": "哈根的豆子已經爬到第二層",
+      "entry": "哈根說只失手三次，我們數到二十三棵，自己又從袖子裡掉出第二十四顆。他現在不說失手了，他說種下去。豆架用褪成粉紅色的舊繩子搭在塔門旁邊，最高的一棵已經爬到第二層。羅德每天早上還是給鍋子裡那一棵喝水，問我它叫什麼名字。我說叫豆子，他說好名字。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 10
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,948 @@
+{
+  "questId": "q6-sand-road-bell",
+  "title": "退潮時走沙路去修鐘",
+  "curriculum": [
+    "數 N-6-7",
+    "英 Ae-III-2",
+    "國 Ac-III-3"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "tide-tower",
+  "giver": "拉斯",
+  "note": "外礁有一口鐘，本來是水要回來才會響，這幾天卻亂響。退潮的時候會露出一條沙路，走得到那裡，可是水不等人。",
+  "needs": [
+    "done:ch-g6-eight-ships"
+  ],
+  "cast": {
+    "las": "拉斯",
+    "tilly": "蒂莉",
+    "dock-worker": "扛木頭的船工",
+    "shipwright": "歐文",
+    "gull-girl": "數海鷗的女孩",
+    "fog-bell": "外礁的霧鐘"
+  },
+  "solo": true,
+  "beats": [
+    {
+      "object": "mussel-queue",
+      "at": "a01",
+      "until": "b01",
+      "objective": "岸邊排了一排提桶子的孩子，一個也不肯讓位。去問他們在等什麼"
+    },
+    {
+      "object": "tall-white-post",
+      "at": "b01",
+      "until": "c01",
+      "objective": "沙路露出來了。到岸上那根白柱子旁邊，照領航頁的話找路"
+    },
+    {
+      "object": "post-stub",
+      "at": "c01",
+      "until": "d01",
+      "objective": "對準的那根柱子有問題。去白柱子前面，蹲低一點找找看"
+    },
+    {
+      "object": "post-stub",
+      "at": "d01",
+      "objective": "兩根柱子疊成一根了。沿著那條線走到外礁去，先記好回頭的時間"
+    }
+  ],
+  "adds": [
+    {
+      "id": "mussel-queue",
+      "kind": "clue",
+      "sprite": "detail-basket",
+      "name": "排隊用的桶子",
+      "at": [
+        22,
+        14
+      ],
+      "talk": [
+        "六個桶子排成一排，代表六個人。人都跑去看海鷗了，桶子還在排，誰也不准插隊。"
+      ]
+    },
+    {
+      "id": "tall-white-post",
+      "kind": "clue",
+      "sprite": "detail-post",
+      "name": "岸上的白柱子",
+      "at": [
+        25,
+        12
+      ],
+      "when": "before",
+      "talk": [
+        "一根很高的柱子，白漆快要掉光了。站在它旁邊往海上看，看得到外礁黑黑的一小塊。"
+      ]
+    },
+    {
+      "id": "post-stub",
+      "kind": "clue",
+      "sprite": "stone",
+      "name": "長滿藤壺的木頭",
+      "at": [
+        24,
+        14
+      ],
+      "when": "before",
+      "talk": [
+        "一截短短的木頭，跟石頭擠在一起，長滿了藤壺。沒有人會多看它一眼。"
+      ]
+    },
+    {
+      "id": "red-white-posts",
+      "kind": "clue",
+      "sprite": "detail-post",
+      "name": "一紅一白的新柱子",
+      "at": [
+        25,
+        12
+      ],
+      "when": "after",
+      "talk": [
+        "高的漆白，矮的漆紅，都是船塢剩下的木頭做的。你往左邊跨一步，兩根就分開了；跨回來，又疊成一根。",
+        "柱子上刻著一行海語：“If you can see both poles, you have already gone too far.” 底下歐文用華語補了一句：看到兩根，就跟著矮的那一根走。"
+      ]
+    },
+    {
+      "id": "shore-bell",
+      "kind": "clue",
+      "sprite": "bell",
+      "name": "從外礁抬回來的鐘",
+      "at": [
+        21,
+        10
+      ],
+      "when": "after",
+      "flag": "q6-bell-came-home",
+      "talk": [
+        "鐘掛在木架上，誰走過去都要敲一下。它很有禮貌，每次都回答：「噹。水還沒有來。」",
+        "旁邊有一張輪班表，今天看水的是數海鷗的女孩。她在自己的名字後面畫了一對眼睛。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "count-board",
+      "talk": [
+        "潮水時間的旁邊多了一行大字：「這三天可以去撿淡菜。大人兩個，繩子一條，水回來以前上岸。」",
+        "最底下有人加了一句：“And one bucket each. We can count.” 每人一桶，我們會數。"
+      ]
+    },
+    {
+      "object": "las",
+      "ending": "bell-on-shore",
+      "talk": [
+        "今天的湯裡有淡菜，一碗五顆，不多不少。……你問那隻鞋啊？穿回來了。裡面那隻螃蟹我請牠搬家，牠搬到我的另外一隻裡面去了。"
+      ]
+    },
+    {
+      "object": "las",
+      "ending": "coughing-bell",
+      "talk": [
+        "咳，咳。……不是我，是鐘。現在全碼頭的媽媽叫小孩回家，都不用喊了，咳兩聲就好。害我感冒那幾天，沙灘上一個人也沒有。"
+      ]
+    },
+    {
+      "object": "tide-post",
+      "talk": [
+        "木樁還是歐文四〇四年立的那一根。旁邊多釘了一塊木牌，字很大：「這根是量水的，不是帶路的。」"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "把兩根疊成一根",
+    "kind": "why",
+    "text": "把兩根柱子看成一根來找路，真的有這種方法，叫做「導標」。港口附近會立一前一後兩座標誌，前面低，後面高，晚上還會點燈。船上的人看見兩座疊在一起，就知道自己走在深的水道上；分開了，就是偏了。臺灣的海邊也有退潮才露出來的沙灘。二〇二六年四月，彰化有兩個人第一次去那裡撿貝類，不知道水什麼時候回來，發現的時候水已經到胸口，最後是海巡和漁民把他們救上岸。去海邊以前先查潮汐表，跟熟悉那裡的大人一起去，水還沒有回來就先往岸上走。遇到危險，打 119。",
+    "sketch": [
+      "高的在後面",
+      "矮的在前面",
+      "走對了",
+      "走偏了"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Leading_lights",
+      "https://news.pts.org.tw/article/804415",
+      "https://www.ettoday.net/news/20260419/3151836.htm",
+      "https://www.cna.com.tw/news/asoc/202205250380.aspx"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "六月九日，太陽已經爬到塔的一半高。你從天一亮寫到現在，手指上都是炭粉。蒂莉走過來，把炭筆從你手裡抽走，夾到自己的耳朵後面。她說紙不會跑掉，淡菜會。",
+      "en": "On June 9th, you had been writing since sunrise. Tilly pulled the pencil out of your fingers. \"The paper won't run away,\" she said, \"but the mussels will!\"",
+      "listen": "pencil",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "塔東邊的岸上排了六個桶子，桶子後面站著六個孩子，每個人都緊緊踩著自己那一格沙子。最前面的是數海鷗的女孩。她說，月亮圓的這幾天，水退得最遠，外面黑石頭上的淡菜一年沒有人撿，每一顆都跟她的拳頭一樣大。",
+      "en": "Six children stood in a line by the sea, each with a bucket. The moon was full, so the water would go out very far today. The mussels out there were as big as your fist.",
+      "listen": "bucket",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "gull-girl",
+      "expr": "excited",
+      "text": "你排第七個！不可以插隊，小龍也不可以！……牠有四隻腳，要算兩個人。",
+      "en": "You are number seven! No jumping the line, and that means the dragon, too! It has four feet, so it takes up two places.",
+      "listen": "places",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "噹！噹噹！外礁那邊的鐘響了。六個孩子丟下桶子，轉頭就往岸上跑，跑到草地上才停。你也跟著跑了，跑完才問為什麼要跑。你們站在草地上往海邊看。水乖乖地躺在那裡，離桶子還有好大一段路。",
+      "en": "Clang! A bell rang far out on the reef. All the children dropped their buckets and ran, and you ran, too. Then you looked back. The water was still a long way off.",
+      "listen": "reef",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "las",
+      "text": "又來了！那口鐘是水要回來才會響的，誰聽到都要馬上往岸上跑。結果這幾天，它高興響就響。昨天害我丟掉半桶淡菜，還有一隻鞋子。你看我記的帳，氣死我了。",
+      "en": "There it goes again! That bell should only ring when the water is coming back. These days, it rings any time it likes. Yesterday I lost half a bucket of mussels and one shoe.",
+      "listen": "shoe",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "拉斯半桶淡菜的帳",
+      "text": "六月八日。這一天，十點二十分水退到最低。\n（水退到最低以前的七十五分鐘，還有以後的七十五分鐘，沙灘才走得過去。這是老規矩。）\n\n九點五十分。我走到第二塊黑石頭，開始撿。大顆的放左邊，更大顆的放右邊。\n\n十點零五分。外礁的鐘響了，三下。我把桶子一丟，往回跑。跑掉一隻鞋子，左腳的。\n\n十點十五分。我站在岸上喘氣。水還在很遠的地方。\n\n十點二十分。水退到最低。鐘又響了，兩下。\n\n十點四十分。鐘又響，七下，很急。沒有風，也沒有船。我決定不理它。\n\n十點五十分。我回去找桶子。有四隻海鷗坐在桶子旁邊，看起來都很飽。\n\n十一點。在岸邊的石頭底下找到鞋子。裡面住了一隻螃蟹，牠用鉗子跟我說這是牠家。\n\n十一點三十五分。水真的回來了，沒有聲音，從旁邊繞過來的，我差一點沒有看見。鐘呢？一下也沒有響。\n\n【少掉的】\n淡菜半桶。海鷗吃掉大顆的，更大顆的也吃掉了。\n鞋子一隻。\n晚上的湯，每個人少五顆。三十二碗，少了一百六十顆。\n\n【我想說的話】\n該響的時候不響，不該響的時候一直響。\n再過幾天，大家就會跟我一樣，聽到了也不跑。\n那比沒有鐘還可怕。沒有鐘的話，大家會自己抬頭看水。",
+      "questions": [
+        {
+          "id": "q6-sand-road-bell-p01-1",
+          "level": "retrieve",
+          "prompt": "這一天鐘第一次響，拉斯就跑了。那時候離水真的回來，還有多久？",
+          "choices": [
+            "十五分鐘",
+            "五十五分鐘",
+            "九十分鐘",
+            "一百二十分鐘"
+          ],
+          "answer": 2,
+          "explanation": "鐘第一次響是十點零五分，水真的回來是十一點三十五分，中間隔了九十分鐘。"
+        },
+        {
+          "id": "q6-sand-road-bell-p01-2",
+          "level": "infer",
+          "prompt": "十點四十分，鐘響得最急，拉斯為什麼「決定不理它」？",
+          "choices": [
+            "他正忙著把掉的鞋子穿回左腳上",
+            "它已經錯了兩次，他不相信它了",
+            "沒有風，他聽不清楚響了幾下",
+            "他看見海鷗，想先把牠們趕走"
+          ],
+          "answer": 1,
+          "explanation": "前兩次鐘響，水都還遠得很。被騙了兩次，第三次他就不跑了。"
+        },
+        {
+          "id": "q6-sand-road-bell-p01-3",
+          "level": "interpret",
+          "prompt": "拉斯說「那比沒有鐘還可怕」，他真正擔心的是什麼？",
+          "choices": [
+            "鐘太吵，會把海裡的魚都嚇跑",
+            "鐘響得太累，不久就會裂開",
+            "沒有人願意再走那麼遠去撿淡菜",
+            "水真的來了，大家聽見鐘也不跑"
+          ],
+          "answer": 3,
+          "explanation": "鐘常常亂響，大家就不再相信它。等到它說的是真的，已經沒有人會聽了。"
+        }
+      ],
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "女孩踮起腳尖說，那就修好它呀。拉斯嘆氣。從前都是划船去的，可是外礁四面都是尖石頭，去年兩條船都刮破了底。能走過去的只有沙子，今天和明天露得最遠，再來就要等半個月。",
+      "en": "\"Then go and mend it!\" said the girl. Las shook his head. Sharp rocks were all around the reef, so boats couldn't get near it. You could only walk there today or tomorrow.",
+      "listen": "sharp",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "tilly",
+      "text": "那就今天啊！我昨天看過木板，今天十一點十分退到最低。你們誰有帶修鐘的皮帶？",
+      "en": "Then let's go today! I read the board last night. The tide will be lowest at ten past eleven. Who has some leather straps for the bell?",
+      "listen": "lowest",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "las",
+      "expr": "determined",
+      "text": "等一下。兩個大人，一個走最前面，一個走最後面，中間一條繩子，每個人都要綁上去。時間到了就走，沒有修好也走。做不到的，留在岸上數海鷗。",
+      "en": "Wait. We can go, but listen first. One adult walks in front, and one walks at the back. Everyone is tied to one rope. When it's time to leave, we leave, even if the bell is still broken.",
+      "listen": "adult",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "dock-worker",
+      "text": "我去。皮帶我來背。……我女兒在岸上，我本來就想叫那口鐘不要再騙她了。",
+      "en": "I'll go, and I'll carry the straps. My little girl plays on this beach. I want that bell to stop lying to her.",
+      "listen": "beach",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "外礁離岸邊九百公尺。溼沙子不好走，一分鐘大約走四十五公尺，去一趟要二十分鐘，回來也要二十分鐘。你拿起掉在地上的一小截炭筆，在桶子上算給大家看。今天的水，從十一點十分往前數七十五分鐘，往後數七十五分鐘。",
+      "en": "The reef was nine hundred metres away. On wet sand, you could walk about forty-five metres in a minute. So it would take twenty minutes each way. You did the sums on a bucket.",
+      "listen": "metres",
+      "next": "ch1"
+    },
+    "ch1": {
+      "type": "choice",
+      "prompt": "沙路從九點五十五分露出來，十二點二十五分又會被水蓋住。你們最晚幾點要離開外礁？",
+      "options": [
+        {
+          "text": "十一點五十分，上岸以後還剩一點時間",
+          "next": "a11a"
+        },
+        {
+          "text": "十二點零五分，剛好趕在水來以前上岸",
+          "next": "a11b"
+        }
+      ]
+    },
+    "a11a": {
+      "type": "narration",
+      "text": "走二十分鐘，十二點十分上岸，離水來還有十五分鐘。拉斯看了你算的，點點頭。他說海上的人都是這樣，算好了時間，還要再送給自己一點，因為鞋子會掉，繩子會打結，總有人要停下來看螃蟹。",
+      "en": "Then you would be back at ten past twelve, and you would still have fifteen minutes. Las nodded. \"Always give yourself a little more time,\" he said. \"Shoes come off, and people stop to look at crabs.\"",
+      "listen": "fifteen",
+      "next": "a12"
+    },
+    "a11b": {
+      "type": "narration",
+      "text": "拉斯用手把桶子上的「十二點零五分」擦掉。他說，紙上剛剛好，沙子上就是來不及，鞋子會掉，繩子會打結，總有人要停下來看螃蟹。你往前挪了十五分鐘，寫上十一點五十分。這一次他沒有擦。",
+      "en": "Las wiped your answer off the bucket. \"On paper, that is just enough,\" he said. \"On sand, it's too late.\" So you wrote ten to twelve, fifteen minutes earlier. This time, he left it there.",
+      "listen": "earlier",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "蒂莉從她的小船上拿來一個沙漏，漏完一次是十分鐘。她把它掛在脖子上，說從現在開始她就是時間，誰都要聽她的。小龍問，可不可以把時間倒過來。她說可以，每十分鐘就可以倒一次。",
+      "en": "Tilly had a sandglass from her boat. It took ten minutes to empty. She hung it around her neck. \"I am the time now,\" she said. \"Everybody has to listen to me!\"",
+      "listen": "empty",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "水退得很快，沙灘一格一格露出來，亮得像剛擦過的桌子。上面有彎彎的波浪印，有海星，還有一大群小螃蟹舉著一隻大鉗子，不知道在跟誰打招呼。哪裡是硬的，哪裡是軟的，從上面完全看不出來。",
+      "en": "The water ran out quickly, and the wet sand began to shine. Hundreds of tiny crabs waved at you. But which sand was hard, and which sand was soft? You couldn't tell by looking.",
+      "listen": "shine",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "las",
+      "text": "我有這個。海民的領航頁，夾在鍋蓋裡當墊子，夾了好多年了。油是我滴的，不好意思。蒂莉，妳唸海語，我來講下面的小字。",
+      "en": "I have an old page from the sea people. I've used it under a hot pot for years, so the oil is mine. Sorry about that. Tilly, you read the top part.",
+      "listen": "page",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "領航頁：沙路",
+      "text": "（大字是海語，三八一年春天畫的。小字是後來的人用華語補的。）\n\n【畫了一張圖】\n岸上一根高柱子。離它三十公尺，靠近水的地方，一根矮柱子。兩根都漆成白的。再往外，一條直線，直線的盡頭是外礁。\n\n“Keep the two poles in one line, and the sand will hold you.”\n（小字）往外走的時候，要一直回頭看岸上。矮的那一根要剛好擋在高的前面，看起來像只有一根。這樣走，腳底下就是硬的。\n\n“If you can see both poles, you have already gone too far.”\n（小字）這一句我只會念，不會翻。我爸爸說，要是有人在後面喊這一句，就要站住，不可以再往前了。\n\n（小字）站在沙上，臉朝著岸，矮的那一根跑到哪一邊，你就往哪一邊走。走到兩根又疊起來為止。\n\n（小字）找不到矮的那一根，就蹲下來找。\n\n【沙路的兩邊】\n是軟沙。軟沙不會把整個人吞下去，那是騙小孩的。它只會抓住你的腳。可是水回來的時候，抓住腳就夠了。\n腳陷下去，不要用力拔，也不要跳。身體往後躺一點，兩隻腳輪流搖，叫大人把繩子拉直。\n\n“Walk out behind the falling tide. Never race the rising one.”\n（小字）跟在退潮的水後面出去。漲起來的，不要跟它比賽。",
+      "questions": [
+        {
+          "id": "q6-sand-road-bell-p02-1",
+          "level": "infer",
+          "prompt": "後面有人喊 “If you can see both poles, you have already gone too far.”，是要告訴你什麼？",
+          "choices": [
+            "兩根柱子都看得很清楚，你走得很好",
+            "柱子離你太遠，要趕快回頭拿燈來照",
+            "前面還有兩根柱子，走到那裡再停",
+            "兩根柱子分開了，你已經走偏了"
+          ],
+          "answer": 3,
+          "explanation": "照第一句，走對的時候兩根會疊成一根。兩根都看得見，就是沒有疊在一起，已經走過頭了。"
+        },
+        {
+          "id": "q6-sand-road-bell-p02-2",
+          "level": "retrieve",
+          "prompt": "四個人站在沙上，臉都朝著岸。照這一頁，誰做得對？",
+          "choices": [
+            "看見矮的在左邊，就往左邊走的人",
+            "看見矮的在右邊，就往左邊走的人",
+            "看見兩根分開，就再往前走的人",
+            "看見腳陷下去，就用力拔的人"
+          ],
+          "answer": 0,
+          "explanation": "矮的跑到哪一邊，就往哪一邊走。兩根分開的時候要先站住，腳陷下去要躺一點，輪流搖。"
+        },
+        {
+          "id": "q6-sand-road-bell-p02-3",
+          "level": "interpret",
+          "prompt": "「它只會抓住你的腳。可是水回來的時候，抓住腳就夠了。」寫的人想說什麼？",
+          "choices": [
+            "軟沙是騙小孩的，大人不用怕",
+            "只要會游泳，陷進沙裡也沒有關係",
+            "腳走不開，水一來就很危險",
+            "水回來以前，軟沙會自己變硬"
+          ],
+          "answer": 2,
+          "explanation": "軟沙本身吞不了人。可是腳被抓住，水漲上來就跑不掉，所以還是很危險。"
+        }
+      ],
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "高的那一根很好找，就在你旁邊，白漆掉得一塊一塊的。蒂莉往前跑了幾步，大聲說，矮的也找到了！靠水的地方站著一根木樁，直直的，不高不矮，跟圖上畫的一樣。你們走到兩根的外面，回頭看，左挪一步，右挪一步，疊起來了。",
+      "en": "The tall white post was right beside you. Then Tilly found a shorter one near the water. You walked past them, looked back, and moved left and right until they became one.",
+      "listen": "shorter",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "繩子綁好了，船工走第一個，接著是你、小龍、蒂莉，拉斯走最後，跟你們隔著一長段繩子。十點零五分，蒂莉把沙漏翻過來。沙子很硬，腳踩下去只留下淺淺的印子。小龍說，這條路比國王大道還好走。",
+      "en": "At five past ten, you all set out on one rope. The worker went first, and Las walked far behind you. The sand was hard and smooth. \"This is easy!\" said the dragon.",
+      "listen": "smooth",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "走了一百公尺，你回頭看，兩根柱子還是一根。兩百公尺，也是一根。你照著做，一步也沒有偏。可是船工的腳印變深了。再走幾步，你自己的鞋子拔出來的時候，啵的一聲，有水從洞裡冒上來。",
+      "en": "After two hundred metres, you looked back. The two posts were still one. You were doing everything right. But the footprints in front of you were getting deeper, and water came up in them.",
+      "listen": "deeper",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "學徒，沙子在吃我的腳！它一次吃四隻，不公平！",
+      "en": "Apprentice, the sand is eating my feet! It has all four of them at the same time. That isn't fair!",
+      "listen": "eating",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "船工的小腿一下子陷進去半截。他沒有拔，站在那裡搖一隻腳，再搖另一隻。風從旁邊吹過來，後面有人在喊。拉斯站得遠遠的，兩隻手圍在嘴巴旁邊，一個字一個字往這邊丟。",
+      "en": "The worker's leg went down into the sand. He didn't pull. He moved one foot, and then the other. Behind you, Las was shouting something into the wind.",
+      "listen": "shouting",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "las",
+      "text": "“If you can see both poles, you have already gone too far!”",
+      "en": "If you can see both poles, you have already gone too far!",
+      "listen": "already",
+      "next": "ch2"
+    },
+    "ch2": {
+      "type": "choice",
+      "prompt": "你回頭看，在你這裡，兩根還是疊成一根。拉斯卻喊成那樣。你要相信哪一邊？",
+      "options": [
+        {
+          "text": "我照領航頁做了，也沒有看到兩根。可是先聽他的，站住",
+          "next": "b09a"
+        },
+        {
+          "text": "請拉斯再喊一次，問他看到什麼",
+          "next": "b09b"
+        }
+      ]
+    },
+    "b09a": {
+      "type": "narration",
+      "text": "你喊停，大家都站住了。「可是我只看到一根啊！」你喊回去。拉斯搖頭，舉起兩根手指，指著岸上，又往他自己的左手邊指。他站得離你們很遠，從他那裡看過去，一定還有另外一根。",
+      "en": "You shouted \"Stop!\" and everyone stood still. \"But I can only see one!\" you called back. Las held up two fingers and pointed at the shore. He could see something that you couldn't.",
+      "listen": "pointed",
+      "next": "b10"
+    },
+    "b09b": {
+      "type": "narration",
+      "text": "「你看到什麼？」你喊。風把他的話切成一段一段：「兩根……不對……矮的……在旁邊！」他舉起兩根手指，拚命往自己的左手邊指。你再看一次，在你這裡明明只有一根。你們兩個看的，不可能是同一樣東西。",
+      "en": "\"What can you see?\" you shouted. The wind cut his answer into pieces. \"Two! Wrong! The short one!\" He held up two fingers. But from your place, there was only one post.",
+      "listen": "pieces",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "先退再說。你把手舉起來，讓前面和後面都看得到。蒂莉把沙漏塞進衣服裡，兩隻手抓緊繩子。船工站在最前面，也就是陷得最深的地方，他還有心情說，幸好今天穿的是舊鞋。",
+      "en": "You had to go back first. You put up your hand so that everyone could see it. The worker was in the deepest place. \"I'm glad these are my old shoes,\" he said.",
+      "listen": "deepest",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "倒著走",
+      "text": "拉斯先把繩子拉直。\n\n「誰都不要跳！」他在後面喊，「也不要用力拔！躺一點！像坐在椅子上，椅子還會搖的那一種！」\n\n船工照著做。他把身體往後躺，屁股快要碰到沙子了，然後搖左腳，搖右腳，再搖左腳。水從他的腳旁邊咕嚕咕嚕冒上來。你和小龍、蒂莉拉著繩子，沒有用力拉，只是拉直，讓他有東西可以靠。\n\n左腳出來了。右腳也出來了。右腳的鞋子沒有出來。\n\n蒂莉彎下腰，想伸手去撈。拉斯在後面喊得比風還大聲：「不要撿！鞋子我煮湯賠他！人先出來！」\n\n蒂莉把手縮回來。她抓緊繩子，跟著往後退一步，眼睛還盯著那個洞。洞裡的水轉了一圈，一隻小螃蟹從旁邊爬過來，在洞口停一下，看看左邊，看看右邊，走進去了。過了一會兒，有一隻鉗子伸出來，把洞口的沙子撥了撥。\n\n「我的鞋子。」船工說。\n\n「牠的鞋子。」蒂莉說，「你們碼頭的螃蟹，怎麼這麼喜歡鞋子？」\n\n船工剩下一隻鞋子，乾脆也脫下來，夾在腰帶裡。他說另外一隻要是自己走回來，還有個伴。\n\n大家倒著走。倒著走很難，看不到後面，只能看著前面的人越來越小，看著自己剛才踩出來的洞，一個一個離開自己。拉斯在後面替大家數步子，數到五十，小龍說：「我的腳回來了。」\n\n沙子又硬了。你們站在硬的地方，誰也沒有先開口。沙漏已經空了一次半。剛才的腳印裡積滿了水，亮晶晶的，排成一條很直的線，一路往軟沙裡面去。",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "tilly",
+      "expr": "surprised",
+      "text": "線是直的，你也沒有走歪。那就是柱子歪了？……可是柱子怎麼會歪，它又沒有腳！",
+      "en": "The line is straight, so you didn't walk the wrong way. Then the posts must be wrong! But how can a post be wrong? It doesn't have feet!",
+      "listen": "wrong",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "你們退回岸邊。拉斯說，他走在最後面，蹲下來綁鞋帶，一抬頭，看見白柱子前面的石頭堆裡，好像還有一個矮矮的東西，跟你們對的那一根不在一起。歐文從船塢跑過來，手上還拿著刨子，問你們怎麼這麼快就回來了。",
+      "en": "You went back to the shore. \"I bent down to tie my shoe,\" said Las, \"and I saw another thing in the rocks, a very low one.\" Then Owen came running from the ship house.",
+      "listen": "bent",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "你把領航頁給他看，指著那根矮的。他看看紙，又看看水邊那根直直的木樁，臉色變了。他說，等一下，等一下，那是我立的啊。他從圍裙口袋掏出一本厚厚的小簿子，翻到很前面，紙都黃了。",
+      "en": "You showed Owen the page and pointed at the shorter post. His face changed. \"Wait,\" he said. \"That one is mine. I put it there!\" He pulled a thick old notebook out of his apron.",
+      "listen": "notebook",
+      "next": "p03"
+    },
+    "p03": {
+      "type": "passage",
+      "title": "歐文立木樁的紀錄",
+      "text": "四〇四年，八月。\n\n月初颳大風，海水淹到潮塔的門口，碼頭的木板漂走了一半。潮塔寫信給各個港，請會木工的人來幫忙。我坐了兩天船過來，住了二十天。同來的還有兩個停石村的，他們帶了自己做的醃蘿蔔，吃到最後一天還沒有吃完。\n\n頭十天修碼頭。後來塔裡的人說，以後要知道水淹多高，請我立一根木樁，上面刻格子，一格一個手掌高。\n\n【立在哪裡】\n本來想立在大白柱子的正前面。那裡石頭堆裡有一截爛掉的舊木頭，斷得很低，長滿藤壺，礙手礙腳。我問這是做什麼的，問了五個人，沒有人知道。有一個說是壞掉的船，有一個說是凳子腳。\n\n爛的就不管它了。我往旁邊讓了三公尺，那裡的地硬，好挖。\n\n【木料】\n橡木一根。露在外面的有一個半人高。沒有上漆，怕把格子蓋住。\n\n【做完以後】\n塔裡的人很高興，在淹到的地方綁了一條布，寫上年份。\n有個小孩跑來問我，這根是不是新的帶路柱子。我說不是，這是量水的。他說喔，就走了。\n我那時候應該問他，什麼叫帶路柱子。\n\n臨走那天，我去看了一次。太陽下山的時候，木樁的影子剛好落在那截爛木頭上，兩個疊在一起。我覺得很好看，就畫下來了。畫得不太像。\n\n醃蘿蔔剩下三條，送給塔裡的人。",
+      "questions": [
+        {
+          "id": "q6-sand-road-bell-p03-1",
+          "level": "infer",
+          "prompt": "哪一件事看得出來，那一年還有人知道「帶路柱子」？",
+          "choices": [
+            "有人說那截爛木頭是壞掉的船",
+            "有個孩子問木樁是不是帶路柱子",
+            "有人說那截爛木頭是凳子的腳",
+            "有人請他在木樁上面刻出格子"
+          ],
+          "answer": 1,
+          "explanation": "小孩會這樣問，表示他聽過帶路柱子這回事。大人都說不知道，歐文也沒有追著問下去。"
+        },
+        {
+          "id": "q6-sand-road-bell-p03-2",
+          "level": "infer",
+          "prompt": "領航頁上的「矮柱子」，最可能是哪一個？",
+          "choices": [
+            "歐文自己立的那根橡木樁",
+            "小孩跑來問的那根新柱子",
+            "停石村的人帶來的木頭",
+            "長滿藤壺的那截爛木頭"
+          ],
+          "answer": 3,
+          "explanation": "領航頁是三八一年畫的，木樁是四〇四年才立的，晚了二十三年。爛木頭早就在那裡，又在白柱子的正前面，位置也對。"
+        },
+        {
+          "id": "q6-sand-road-bell-p03-3",
+          "level": "evaluate",
+          "prompt": "要是只說「歐文害大家走錯路」，漏掉了哪一件事？",
+          "choices": [
+            "他做的木樁一直都很直，沒有歪過",
+            "他是坐了兩天船，特地來幫忙的",
+            "他問過，當時已經沒有人知道",
+            "他把醃蘿蔔送給塔裡的人吃"
+          ],
+          "answer": 2,
+          "explanation": "他看見爛木頭，也問了。那個時候，記得矮柱子的人已經不在了，領航頁又沒有人拿給他看。"
+        }
+      ],
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "shipwright",
+      "expr": "sad",
+      "text": "二十六年了，我每次來都摸一摸它，想說我這根立得真直。……直有什麼用？直直的，把人帶到軟沙裡去。",
+      "en": "For twenty-six years, I touched that post every time I came here. I was so proud because it stood so straight. And it took you straight into the soft sand.",
+      "listen": "proud",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "歐文把刨子往腰上一插，大步走到白柱子前面的石頭堆。你們全部蹲下來。站著看，那裡只有石頭。蹲到膝蓋碰到水，才看見石頭縫裡有一截東西，比旁邊的石頭圓一點，藤壺一層蓋一層，像穿了一件很厚的衣服。",
+      "en": "Owen walked to the rocks in front of the white post, and you all got down on your knees. From there, you could see it. It was a short, round piece of wood, covered with barnacles.",
+      "listen": "knees",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "女孩也擠過來。她用指甲摳掉一小片藤壺，底下露出一點點顏色。白的。她把那一小點白色給每個人看，連小龍都看了兩次。歐文摘下帽子，對著那截木頭說，失禮了，那年把你當成凳子腳。",
+      "en": "The girl pulled off one small shell, and there was a bit of white paint under it. Everyone had to see it. Owen took off his hat. \"I'm sorry,\" he told the wood.",
+      "listen": "paint",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "才差三公尺，差一點點而已啊，為什麼會走到那麼遠的地方去？",
+      "en": "It was only three metres from the right place. That's nothing! So why did we end up so far away from the sand road?",
+      "listen": "end",
+      "next": "ch3"
+    },
+    "ch3": {
+      "type": "choice",
+      "prompt": "兩根柱子隔著三十公尺，前面那根認錯了，偏了三公尺。照著它往外走三百公尺，會離沙路多遠？",
+      "options": [
+        {
+          "text": "走得再遠，也還是差三公尺",
+          "next": "c07a"
+        },
+        {
+          "text": "每往外走三十公尺，就再多偏三公尺",
+          "next": "c07b"
+        }
+      ]
+    },
+    "c07a": {
+      "type": "narration",
+      "text": "歐文撿起兩根小樹枝，擺在沙上，開口只有一根手指寬。他順著樹枝往外畫，越畫越開，畫到他的鞋子那裡，已經塞得下一條小龍了。三百公尺是十個三十公尺，再加上本來的三公尺，偏了三十三公尺，早就走到軟沙的正中間了。",
+      "en": "Owen put two small sticks on the sand and drew two lines from them. The lines moved apart. The farther they went, the wider the space became. After three hundred metres, you were thirty-three metres away!",
+      "listen": "apart",
+      "next": "c08"
+    },
+    "c07b": {
+      "type": "narration",
+      "text": "三百公尺，十個三十公尺，多偏三十公尺，加上本來的三公尺，一共三十三公尺。歐文在沙上畫了兩條線，頭靠得那麼近，畫到他的鞋子旁邊，中間已經塞得下一條小龍。沙路只有十步寬，你們早就走到外面去了。",
+      "en": "Three metres for every thirty metres. After three hundred metres, you were thirty-three metres away from the line. The sand road was only ten steps wide. You had left it a long time ago.",
+      "listen": "wide",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "你們先走，不要等我。這一截太矮，走遠了就看不見，我站在它後面，把這塊紅布舉高，你們對準我。這次我保證，我站得很正。水一動，我就搖布，你們看到就回來，不要管鐘。",
+      "en": "Go now, and don't wait for me. This old stump is too low to see from far away. I'll stand behind it and hold up this red cloth. If the water moves, I'll wave it, and you must come back at once.",
+      "listen": "behind",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "船工換了一雙鞋，拿一根長木竿走在前面，先戳戳沙子，硬的才踩。歐文的紅布擋在白柱子前面，疊得剛剛好。你每走五十步就回頭一次。有一回紅布往左邊跑出來一點點，你不用等人喊，就往左邊讓了兩步。",
+      "en": "The worker tested the sand with a long pole before every step. You looked back often. The red cloth stood right in front of the white post. Once it moved a little to the left, so you moved to the left, too. The sand stayed hard.",
+      "listen": "cloth",
+      "next": "d01a"
+    },
+    "d01a": {
+      "type": "line",
+      "speaker": "tilly",
+      "expr": "smile",
+      "text": "你看，海底原來長這個樣子！我天天從上面划過去，都不知道底下有一個鍋子。……誰的鍋子啊？底都沒有破。",
+      "en": "Look, so this is the bottom of the sea! I row over it every day, and I never knew there was a pot down here. Whose pot is it? It still looks good.",
+      "listen": "bottom",
+      "next": "d01b"
+    },
+    "d01b": {
+      "type": "narration",
+      "text": "拉斯說，不可以撿，撿了走路會慢。蒂莉就把那個鍋子翻過來，讓裡面的魚跑出去，再把它擺正，說這樣明年還認得。旁邊有一塊沙子突然長出兩隻眼睛，往前滑了一步，又變回沙子。小龍踩到了，牠跳得比船工的帽子還高。",
+      "en": "Las said no, because carrying things makes you slow. So Tilly turned the pot over and let a fish out. Then a piece of sand opened two eyes and moved. The dragon jumped very high.",
+      "listen": "jumped",
+      "next": "d01c"
+    },
+    "d01c": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "沙子看我！它剛剛看了我一眼！……喔，是魚。你是魚就要說啊，躺成那樣，誰知道！",
+      "en": "The sand looked at me! It has eyes! Oh, you're a fish. Well, you should tell people that! How can anyone know, when you are lying there so flat?",
+      "listen": "flat",
+      "next": "d01d"
+    },
+    "d01d": {
+      "type": "narration",
+      "text": "你回頭看岸上。潮塔變得只有你的手掌那麼高，排桶子的孩子像六顆豆子，歐文的紅布像一片小小的葉子。紅布後面的白柱子還在，兩個疊成一個。只要它們疊著，你腳底下就有路。你把這句話記在手札上，字寫得歪歪的，因為你沒有停下來。",
+      "en": "You looked back again. The tower was as small as your hand, and the children looked like six beans. The red cloth and the white post were still one. As long as they stayed that way, you had a road.",
+      "listen": "road",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "外礁比你想的還要大，黑黑的，長滿淡菜，縫裡的水一動，小魚就全部轉彎。沙漏又空了一次，蒂莉說，十點四十分。最高的那塊石頭上有一個鐵架子，架子裡掛著一口鐘，跟水桶差不多大，綠綠的，正在自己搖來搖去。",
+      "en": "You reached the reef at twenty to eleven. It was black with mussels. On the highest rock, a green bell hung in an iron frame. There was no wind, but it was moving by itself.",
+      "listen": "frame",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "船工爬上去看。鐘的底下本來有兩條皮帶，一條綁鐘，一條牽著一塊浮木。水漲起來，浮木往上抬，就會拉一下鐘。現在兩條皮帶都爛了，浮木卡在石縫裡，一點點水聲，一隻海鷗，都能把它扯得噹噹亂響。",
+      "en": "The worker climbed up. Two leather straps held the bell and a piece of floating wood. When the tide came in, the wood went up and rang the bell. But both straps had gone bad.",
+      "listen": "straps",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "dock-worker",
+      "text": "難怪。我換過比這個大的……欸，你過來一點，我不會弄痛你。",
+      "en": "I see. I have fixed bigger things than this. Hey, come here. I won't hurt you, I promise.",
+      "listen": "promise",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "鐘聽見人聲，整口往後一縮，剩下的那一截皮帶啪地斷了。它沒有掉下來。它浮在架子外面，轉過來對著你們，裡面黑黑的，嗡嗡地響。拉斯張開手臂，把蒂莉和船工擋到石頭後面，叫你們先看它想做什麼。",
+      "en": "When the bell heard him, it pulled back, and the last strap broke. But it didn't fall. It hung in the air and turned to face you. Las quickly pushed the others behind a rock.",
+      "listen": "broke",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "fog-bell",
+      "text": "回去……不對。過來……不對。我是叫人回去的，還是叫人過來的？水來了沒有？水來了沒有？",
+      "en": "Go back! No, wait. Come here! No. Do I tell people to go, or do I tell them to come? Is the water here? Is the water here?",
+      "listen": "people",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "determined",
+      "text": "你問那麼多次，我怎麼回答！……學徒，它急得要撞人了！",
+      "en": "How can I answer when you keep asking? Apprentice, watch out! It's so upset that it's going to hit us!",
+      "listen": "answer",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "battle",
+      "foe": "fog-bell",
+      "tune": {
+        "level": 6
+      },
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "「霧起三響，引船歸港。」最後一個字念完，綠鏽掉了一地，鐘的邊緣亮出一圈銅色。它停在半空中，想了想，輕輕落回架子上。它沒有響。它在聽。你們也跟著聽，石頭底下的水，一動也不動。",
+      "en": "You read the whole name, and the green came off like old leaves. The bell shone. It went back to its frame and hung there without a sound. It was listening to the water.",
+      "listen": "listening",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "line",
+      "speaker": "fog-bell",
+      "text": "……還沒有來。水還在外面。我想起來了，我是叫人回家的。前面的皮帶爛了以後，我聽到什麼都像水聲。我怕漏掉，就全部都響。",
+      "en": "The water is not here yet. I remember now. I tell people to go home. When my straps went bad, every sound was like the tide. I was afraid to miss it, so I rang for everything.",
+      "listen": "afraid",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "鐘說，它想知道自己本來是怎麼響的。看看兩條皮帶和那塊浮木，把水回來的時候會發生的事，照先後說給它聽。",
+      "items": [
+        "漲潮的水流進外礁的石縫裡",
+        "浮木跟著水面往上抬",
+        "浮木上的皮帶拉緊了",
+        "鐘被拉得晃起來，噹噹響",
+        "沙灘上的人聽見，往岸上走"
+      ],
+      "hint": "從水剛剛回來的時候開始排",
+      "explanation": "水先抬起浮木，浮木才拉得動鐘。所以它不用自己去猜哪一種聲音是水，等浮木來拉它就好。",
+      "next": "d10a"
+    },
+    "d10a": {
+      "type": "line",
+      "speaker": "fog-bell",
+      "expr": "smile",
+      "text": "原來我不用一直聽。有東西會來拉我。……好。那我就等。",
+      "en": "So I don't have to listen to every sound. Something will come and pull me when it's time. That is good to know. I can wait for that.",
+      "listen": "pull",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "船工說，他懂。他大女兒小時候發燒，他一個晚上起來摸她的額頭，摸了二十幾次，後來連枕頭都覺得是燙的。鐘不知道發燒是什麼，可是很認真地「噹」了一聲。",
+      "en": "\"I understand,\" said the worker. \"When my daughter was sick, I touched her head twenty times in one night. In the end, even the pillow felt hot.\" The bell answered him very softly.",
+      "listen": "pillow",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "十一點半的外礁",
+      "text": "修鐘的皮帶要打洞。一條八個洞，皮很厚，錐子要兩個人輪流壓。船工壓，拉斯扶，壓完一個，換手。\n\n蒂莉坐在最高的石頭上，沙漏放在膝蓋中間。她每翻一次就報一次數，報得一次比一次大聲。\n\n「第三次！還有四次！」\n\n你和小龍負責把卡在石縫裡的浮木弄出來。浮木上長了十幾顆淡菜，還有一隻很小的章魚，手只有你的指甲寬。牠不肯走。小龍跟牠談了一下，牠噴了小龍一臉黑水，然後自己走了。\n\n「我們談好了。」小龍說，黑著一張臉。\n\n「第四次！還有三次！」\n\n拉斯一面扶皮帶，一面撿淡菜。他只撿手搆得到的，大顆的放左邊，更大顆的放右邊。今天沒有海鷗跟他搶，海鷗都在看蒂莉翻沙漏。撿到半桶，他就停了。\n\n「還有很多啊。」小龍說。\n\n「桶子滿了，走路會慢。」拉斯說，「再說，留一點，下個月才有。」\n\n第一條皮帶的八個洞打好了，穿過去，扣上，船工整個人吊在上面試了試，很牢。他把汗擦掉，拿起第二條，錐子放上去，壓。\n\n喀。\n\n錐子斷了。\n\n大家都看著那半截錐子。鐘也低下頭來看。\n\n「第五次。」蒂莉說。這一次她說得很小聲。",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "narration",
+      "text": "備用的錐子在岸上。十一點三十分，第二條皮帶一個洞也沒有打。鐘現在只有一邊綁著，歪歪的，風大一點就會掉進海裡。蒂莉把沙漏舉給大家看，離一定要走的時間，剩下兩次。",
+      "en": "The other awl was on the shore. It was half past eleven, and only one strap was finished. The bell hung to one side. A strong wind could throw it into the sea.",
+      "listen": "strong",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "line",
+      "speaker": "las",
+      "text": "把它拆下來，抬回岸上修，外礁半個月沒有鐘。不然拿布條先綁著，撐到下次大退潮。……抬鐘走得慢，一分鐘三十六公尺，要抬現在就動手。",
+      "en": "We can take the bell home and mend it, but the reef will have no bell for half a month. Or we can tie it with cloth for now. If we carry it, we must walk more slowly.",
+      "listen": "mend",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "narration",
+      "text": "九百除以三十六，二十五分鐘。同樣要在十二點十分以前上岸，抬著鐘就得提早五分鐘離開，十一點四十五分。蒂莉說布條她有，她的頭巾很長。船工說背鐘他也行，他每天背的木頭都比這個重。",
+      "en": "It would take twenty-five minutes with the bell, so you had to leave at a quarter to twelve. Tilly offered her long scarf. \"I can carry the bell,\" said the worker. \"My wood is heavier.\"",
+      "listen": "quarter",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "line",
+      "speaker": "fog-bell",
+      "text": "我想留在這裡。……可是我也想好好響一次，不要歪歪的。你們決定，我聽你們的。",
+      "en": "I want to stay here, but I also want to ring well again. I can't choose. You decide, and I will be happy with it.",
+      "listen": "decide",
+      "next": "ch4"
+    },
+    "ch4": {
+      "type": "choice",
+      "prompt": "鐘自己也說不準。沙漏在蒂莉手裡，沙子一直往下掉。",
+      "options": [
+        {
+          "text": "把鐘拆下來，抬回岸上慢慢修",
+          "next": "e01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-bell-came-home"
+            }
+          ]
+        },
+        {
+          "text": "用布條把另一邊綁好，讓它留在外礁",
+          "next": "f01"
+        }
+      ]
+    },
+    "e01": {
+      "type": "narration",
+      "text": "船工把鐘背到背上，用兩條繩子捆緊，拉斯在後面托著。走一步，鐘就小小地「嗡」一聲。你走在最前面，眼睛看著紅布，嘴巴數步子。走到一半，小龍說牠要幫忙，牠就用頭頂著鐘的屁股，一路頂到岸邊。",
+      "en": "The worker carried the bell on his back, and Las held it from behind. It hummed at every step. You walked in front and watched the red cloth. The dragon pushed with its head.",
+      "listen": "pushed",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "narration",
+      "text": "十二點十分，你們踩上乾的沙子。歐文遠遠地舉著一隻手，你們也對他揮揮手。你轉身往海上看。水回來了，安安靜靜，從左右兩邊繞過來，在沙路的中間碰頭。再過十五分鐘，外礁就只剩下一個黑點。",
+      "en": "At ten past twelve, you stepped onto dry sand. Owen held up his hand, and you waved back. Behind you, the water came quietly from both sides.",
+      "listen": "quietly",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "narration",
+      "text": "外礁有半個月沒有鐘。大家在岸上放了一張高腳椅，每天輪一個人坐上去看水，水一到最外面的黑石頭，就敲岸上這口鐘。第一天就吵架了，因為每個人都想坐椅子，沒有人想在下面玩水。",
+      "en": "For half a month, the reef had no bell. So the children took turns on a high chair and watched the water. On the first day, they had a fight. Everyone wanted the chair!",
+      "listen": "turns",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "line",
+      "speaker": "fog-bell",
+      "expr": "smile",
+      "text": "噹。水到第三塊黑石頭了。……我在這裡看得到大家跑回來。以前只聽得到腳步聲，不知道有沒有少一個。",
+      "en": "Clang! The water has reached the third black rock. From here, I can see everyone run home. On the reef, I only heard your feet, and I never knew if someone was missing.",
+      "listen": "missing",
+      "next": "g01"
+    },
+    "f01": {
+      "type": "narration",
+      "text": "蒂莉解下頭巾，船工解下綁腿，拉斯把圍裙也撕了一條下來。布條一圈一圈繞過鐘的脖子，綁在鐵架上，拉緊，打三個結。小龍說看起來很像喉嚨痛的人。浮木也牽好了。船工輕輕抬了一下，鐘響了。",
+      "en": "Tilly gave her scarf, and Las tore a piece off his apron. You wrapped the cloth around the bell and tied it three times. \"It looks like someone with a cold,\" said the dragon.",
+      "listen": "wrapped",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "line",
+      "speaker": "fog-bell",
+      "text": "咳。……咳咳。這是我的聲音嗎？",
+      "en": "Cough. Cough, cough! Oh dear. Is that really my voice?",
+      "listen": "voice",
+      "next": "f03"
+    },
+    "f03": {
+      "type": "narration",
+      "text": "蒂莉笑到差一點把沙漏掉進海裡。悶是悶了點，可是傳得很遠，岸上的紅布晃了兩下，歐文聽見了。十一點五十分，你們走。水在後面，還看不見，可是腳邊的小水溝已經改了方向，剛才往外流，現在往裡面流。",
+      "en": "Tilly laughed so hard that she almost dropped the sandglass. At ten to twelve, you left the reef. You couldn't see the tide yet. But the little streams by your feet had turned around.",
+      "listen": "turned",
+      "next": "f04"
+    },
+    "f04": {
+      "type": "narration",
+      "text": "沒有人停下來看螃蟹。十二點十分，你們踩上乾的沙子，歐文對你們舉著一隻手，你們也對他揮揮手。十二點二十分，外礁那邊傳來兩聲：「咳，咳。」你抬頭看，水剛剛漫過最外面的黑石頭，一分也不差。",
+      "en": "Nobody stopped to look at crabs this time. At ten past twelve, you were on dry sand. Ten minutes later, you heard it from the reef. Cough, cough. The water was just coming in.",
+      "listen": "heard",
+      "next": "f05"
+    },
+    "f05": {
+      "type": "line",
+      "speaker": "gull-girl",
+      "expr": "smile",
+      "text": "它咳嗽了！大家回家！……那我爸爸在家咳嗽的時候，我也要跑回來嗎？",
+      "en": "It coughed! Everybody go home! Wait. When my dad coughs at home, do I have to run back, too?",
+      "listen": "coughs",
+      "next": "t03"
+    },
+    "t03": {
+      "type": "tale",
+      "title": "歐文舉著紅布",
+      "text": "後來女孩告訴你，那段時間岸上是這樣過的。\n\n歐文站在那截矮木頭後面，兩隻腳踩得很穩，右手舉著紅布，舉得筆直。他說他答應過了，要站得很正，所以他不動。\n\n海鷗停在他的帽子上，他不動。\n\n小孩子問他要不要喝水，他說好，可是他沒有手可以拿，女孩就踮著腳，一口一口倒進他嘴裡，倒了一半在他的鬍子上。他還是不動。\n\n過了一次沙漏那麼久，他的手開始抖。女孩去替他托著手肘。女孩的手也開始抖，後面的男孩就來托她的手肘。第三個托第二個，第四個托第三個，後來六個人排成一排，跟早上排桶子一樣，只是這一次沒有人吵誰先誰後。\n\n最小的那個排在最後面，沒有手肘可以托，就去撿了一根很長的木竿來玩。\n\n女孩看著木竿，看了很久。\n\n「爺爺，」她說，「為什麼不把布綁在木竿上？」\n\n海浪沙沙地響。歐文看看木竿，又看看紅布，又看看排成一排的六個人。\n\n「妳什麼時候想到的？」他說。\n\n「剛剛。」\n\n「我也是。」歐文說，「我們就說是一開始就想到的。」\n\n他們把布綁上去，插在石頭堆裡，用三塊石頭夾緊。紅布在風裡飄得很好，比歐文舉得還高。\n\n只有一件事不太對。歐文的手放不下來了。它還舉在那裡，拿著一塊已經不在那裡的布。你們上岸的時候，看見他對你們舉著手，還以為他在打招呼，就全部都跟他揮了揮手。",
+      "next": "g01"
+    },
+    "g01": {
+      "type": "narration",
+      "text": "淡菜半桶，煮了一大鍋湯。拉斯在每一碗裡數五顆，數完發現自己那碗只剩湯。歐文沒有來喝。你們去船塢找他，他把八條船剩下的木頭翻出來，挑了一根長的，一根短的，正在刨。",
+      "en": "Half a bucket of mussels made a big pot of soup. Owen didn't come to eat. You found him in the ship house. He had chosen one long piece of wood and one short piece.",
+      "listen": "chosen",
+      "next": "g02"
+    },
+    "g02": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "高的漆白，矮的漆紅。以後誰來都看得出是兩根，不會拿別的湊數。……你幫我寫一塊牌子，掛在我那根木樁上。寫「這根是量水的，不是帶路的」。寫大一點。",
+      "en": "The tall one will be white, and the short one will be red. Please write a sign for my old post. \"This one is for measuring water. It does not show the way.\" Make it big.",
+      "listen": "sign",
+      "next": "g03"
+    },
+    "g03": {
+      "type": "narration",
+      "text": "新柱子立在原來的地方。藤壺那一截沒有拔掉，歐文把它留在紅柱子的腳邊，說新的爛了，舊的還可以告訴人家位置。隔天水又退了，岸邊排了十一個桶子，後面有兩個是海民的孩子，他們的船剛好來賣鹽。",
+      "en": "The new posts stood in the old places. Owen left the stump beside the red one. The next day, there were eleven buckets in the line. Two of them belonged to children from the sea people's boats.",
+      "listen": "belonged",
+      "next": "g04"
+    },
+    "g04": {
+      "type": "line",
+      "speaker": "las",
+      "text": "聽好了。沒有大人，沒有看過潮水表，誰都不准自己去。去的人兩個大人，一條繩子，水回來以前上岸。……還有，淡菜每人一桶，不要像我那天一樣貪心。",
+      "en": "Listen, everyone. Never go out there alone. You need two adults, one rope, and the right time from the tide board. And only one bucket each. Don't be greedy like me!",
+      "listen": "greedy",
+      "next": "br"
+    },
+    "br": {
+      "type": "branch",
+      "if": {
+        "flag": "q6-bell-came-home"
+      },
+      "then": "z1",
+      "else": "z2"
+    },
+    "z1": {
+      "type": "ending",
+      "endingId": "bell-on-shore",
+      "title": "把外礁的鐘抬回岸上慢慢修",
+      "entry": "領航頁沒有寫錯，歐文的木樁也立得很直，是我們拿量水的柱子來帶路。差三公尺，走出去就偏了三十三公尺。第二次我們蹲下來找，找到真正的那一根。錐子斷了，皮帶只綁好一半，我們就把鐘抬了回來。這半個月大家輪流坐在高腳椅上看水。椅子現在還在，鐘修好了也沒有人肯拆。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 20
+        }
+      ]
+    },
+    "z2": {
+      "type": "ending",
+      "endingId": "coughing-bell",
+      "title": "外礁的鐘用布條綁著，會咳嗽",
+      "entry": "外礁的鐘怕漏掉一次潮水，就把每一種聲音都當成水聲。我們走錯一次路，修好一條皮帶，斷了一支錐子，最後靠頭巾、綁腿和圍裙把它綁在架子上。它現在響起來像在咳嗽，全碼頭都聽得懂：咳兩聲，回家。每個月水退得最遠的那三天，岸邊會排一長排桶子，誰的桶子都不可以插隊。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 20
+        }
+      ]
+    }
+  }
+}
