@@ -202,3 +202,91 @@ Machaut 等低成本公版譜），城鎮／節慶／營火用 CC0 成品曲快�
    本輪為風格近似，辨識度不保證）。
 3. Credits／NOTICE 逐首署名格式定版；CC0 自願列名。
 4. loop 接點實聽、答題 ducking 混音、真機音量測試。
+
+## 六、2026-12-27 整體性重選（套組思維）
+
+主人補充：走路到一半切換曲不能換成突兀風格；每位置 3 候選
+（主曲 3 首挑、戰鬥 3 首選，依此類推）。本節以套組重選：
+先定整套聲音家族，再在套內挑位置，避免逐位置挑到不同世界。
+
+### 量測方法與限制
+
+調性以 35 秒試聽片段 chroma 對 Krumhansl 大／小調模板相關估計，
+速度以 onset envelope 自相關估計（有半拍／倍拍歧義，標「約」；
+modal 曲目調性為近似）。正式採用前以原曲全長複測。
+
+### 三套方案
+
+- **A 套 CC0 中世紀遊戲曲**：RandomMind Medieval 系列為骨幹
+  （Exploration／Market Day／Battle／Bard's Tale／King's Feast），
+  缺口以其他 CC0 補（Boss Battle Music、Drunken Sailor、Battle Theme A）。
+  優點：免署名、多附 loop、走路核心（大地圖↔城鎮↔戰鬥）同系列同製作。
+  缺點：閱讀／雪山／龍巢／演奏廳無同系列曲，boss 大編制與骨幹落差最大。
+- **B 套 MacLeod 民謠**：Kevin MacLeod CC BY 4.0 一人包辦 8 個位置，
+  且呈 **D 軸**：Thatched Villagers、Folk Round、Angevin 皆約 D 小調，
+  Village Consort、Port Horizon、雙豎琴 Canon 皆約 D 大調——
+  大地圖↔城鎮↔營火↔龍巢之間調性家族一致、製作音色一致。
+  缺口：戰鬥、節慶無同作者候選（節慶以 Matthew Pablo 風笛哨笛補，
+  編制同家族；戰鬥以 A 套 Medieval: Battle 補，屬事件型轉場）。
+- **C 套 公版自演統一音色**：全部 VSCO 取樣同一編制
+  （木笛／撥奏／豎琴／手鼓／低音弦樂）同一殘響，
+  且可**移調統一到 D Dorian／A Aeolian、速度對齊格線、
+  植入共同主題動機**，整體性上限最高。
+  代價：製作工時、須對 IMSLP 原譜、取樣拼貼死氣沉沉風險
+  （見 audio-bible 對策表），Susato／Praetorius／Machaut 目前為風格近似。
+
+### 每位置 3 候選（套別／調性約／速度約／編制家族）
+
+| 位置 | A 套 | B 套 | C 套 |
+|---|---|---|---|
+| 主曲/大地圖 | Exploration，A小調，約108，民謠弦樂木管 | Thatched Villagers，D小調，約92，吉他直笛民謠 | Arbeau Pavane，D小調，約72，木笛撥奏手鼓 |
+| 城鎮 | Market Day，F大調，約76，市集民謠 | Village Consort，D大調，約96，吉他直笛Gemshorn鼓 | Susato Ronde，G大調，約129，木笛撥奏手鼓 |
+| 閱讀/書庫 | （缺口）Bard's Tale 壓低，A大調，約108，吟遊民謠 | Suonatore di Liuto，A小調，約46，魯特琴獨奏 | Dowland Lachrimae，A小調，約65，豎琴代魯特琴 |
+| 戰鬥 | Medieval: Battle，C大調/A小調，約104，中世紀戰鬥 | （缺口，待同作者補查）暫以 Five Armies 前段，F大調，銅管 | La bataille，D大調，約118，號角鼓撥奏 |
+| Boss | Boss Battle Music，Bb大調，史詩管弦（落差最大） | Five Armies，F大調，銅管高潮 | Grieg 山魔王，B小調（可移D小調），低音撥奏漸強 |
+| 港口 | Drunken Sailor，A小調，船歌（FM音色風險） | Port Horizon，D大調，約72，港灣抒情 | Dowland Come Again，G大調，魯特琴歌 |
+| 雪山 | （缺口）Snowland Town，D大調，約86，奇幻民謠 CC-BY 3.0 | Frost Waltz，C小調/Eb大調，約99，Celesta圓舞 | Vivaldi 冬Largo，Eb大調（可移D），撥奏如雪落 |
+| 夜晚營火 | Bard's Tale，A大調，約108，吟遊民謠 | Folk Round，D小調，約99，吉他小提琴直笛手風琴 | Brahms 搖籃曲，G大調，木笛豎琴 |
+| 節慶 | King's Feast，G小調，約72，王室宴席 | （缺口）Enchanted Festival，C大調，風笛哨笛魯特琴 CC-BY 3.0 | Praetorius Bransle Gay，G大調，木笛群手鼓 |
+| 龍巢 | （缺口）Angevin 借 B 套 | Angevin，D小調，約68，長笛魯特琴合唱／Dragon and Toast，Bb大調，極簡可愛 | Machaut Kyrie，D小調，木笛弦樂長音 |
+| 演奏廳 | （缺口）Teller of the Tales 借 B 套 | 雙豎琴 Canon，D大調，約86／Teller of the Tales，A小調 | Pachelbel Canon，D大調，卡農層疊 |
+
+閱讀位原只有 2 首（Pixabay 已剔除），A 套以 Bard's Tale 壓低音量
+暫代並標缺口；正式版可補 Hildegard 聖詠自演（C 套，待渲染）。
+
+### 相鄰場景轉場評估
+
+| 轉場 | 頻率 | 風險 | 手法 |
+|---|---|---|---|
+| 大地圖→城鎮 | 最高 | 調性／速度跳變 | 3 秒 crossfade 對齊小節線；B 套 D小調→D大調同主音最順，A 套 A小調→F大調為關係調亦可，C 套移調後同調 |
+| 城鎮→戰鬥 | 高 | 能量突升（應有，但音色不可換世界） | 1.5–2 秒 crossfade＋鼓點 sting 切入；戰鬥曲保留共同樂器（手鼓／撥奏／直笛） |
+| 戰鬥→Boss | 低 | 大編制突兀 | 2 秒 crossfade＋低音 drone 橋；boss 允許對比，但音色家族不換（B/C 優於 A） |
+| 城鎮→閱讀/龍巢 | 中 | 室內變安靜 | 4 秒長 crossfade＋門聲/環境音遮罩；音量降 3–6 dB，魯特琴/豎琴為共同樂器 |
+| 大地圖→港口/雪山/營火/節慶 | 中 | 地域風格跳變 | 3 秒 crossfade＋環境音先行（海浪/風雪/柴火/人群）1 秒，音樂後進 |
+| 任何→演奏廳 | 低 | 表演空間 | 停走路曲、廳堂殘響切換，整首播放不 loop |
+
+共同原則：crossfade 一律對齊小節線（非任意時間點）、
+轉場前後響度對齊 -14 LUFS、答題 ducking 55% 不變；
+C 套另可植入主題動機（Arbeau 帕凡頭四音）進各曲開頭作聲音商標。
+
+### 轉場試聽
+
+主人本機 `music-preview/cohesion-set<A/B/C>.mp3`（各 73 秒）：
+主曲 20 秒→（3 秒 crossfade）城鎮 20 秒→（2 秒）戰鬥 20 秒→
+（2 秒）boss 20 秒。B 套戰鬥段取 Five Armies 前段、boss 段取高潮段
+（同曲分段示範缺口現況）。試聽不進 repo。
+
+### 推薦
+
+**推薦 B 套為骨幹**：8 個位置同作者同製作、D 小調/D 大調軸讓
+最高頻的走路轉場（大地圖↔城鎮↔營火↔龍巢）天然順耳，
+成品曲聽感不死氣沉沉、上線最快；代價是 CC BY 逐首署名。
+缺口補法：戰鬥用 A 套 Medieval: Battle（事件轉場＋sting，
+突兀感可控）、節慶用 Enchanted Festival（風笛哨笛同家族）、
+雪山二選一（Frost Waltz Celesta 現代感 vs Snowland Town D 大調
+與 B 套調性軸更合，傾向後者）。
+C 套保留給演奏廳與龍巢儀式感場景，或 B 套試聽不滿意時的整套替代；
+A 套適合不想署名時整套換（但 boss 與室內缺口要接受落差）。
+
+待主人裁決：選 A／B／C 哪一套骨幹（或 B 骨幹＋指定位置換套），
+選定後逐首授權存證、loop 接點與小節線 crossfade 點標記再接線。
