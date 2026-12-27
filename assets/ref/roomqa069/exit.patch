@@ -1,0 +1,29 @@
+--- a/src/ui/world/ZoneScene.ts
++++ b/src/ui/world/ZoneScene.ts
+@@ -32,7 +32,8 @@
+ import { gentle } from '../../../assets/gentle/mode.ts';
+ import { isTooHard } from '../../engine/foe.ts';
+ import { Halo } from './halo.ts';
+-import { approach, atGate, nearest, doorstep, gatesOf, groundAt, isBlocked, roomZone, routeTo, safePosition, standTiles, step, TILE, type Gate } from '../../engine/map.ts';
++import { leaving } from '../../../assets/map/roomqa069/exit.ts';
++import { approach, nearest, doorstep, gatesOf, groundAt, isBlocked, roomZone, routeTo, safePosition, standTiles, step, TILE, type Gate } from '../../engine/map.ts';
+ import { Air, drawAir, frameAir, type Lights } from './air.ts';
+ import { Clues } from './clues.ts';
+ import { FloorDraft } from '../../../assets/map/town048/floor.ts';
+@@ -757,6 +758,7 @@
+   override update(time: number, delta: number): void {
+     const dt = Math.min(delta, 50), { map, party } = this, held = hold.on || this.busy, v = held ? 0 : (136 * (1 + boots.pace) * dt) / 1000;
+     const [dx, dy] = this.movement(v, held, dt);
++    const attemptedY = party.y + dy;
+     const move = this.walk || held ? step : cornerStep;
+     const p = move(map, party.x, party.y, dx, dy);
+     // 鎮民見人就停下來，剛好站在窄路上會永遠擋著：先試著貼身繞過，持續往前就讓路
+@@ -792,7 +794,7 @@
+     if (this.busy) return;
+     if (this.owed) { const now = this.owed; this.owed = null; return this.refresh(now); }
+     // 走到房間門口的最外緣，直接走出去
+-    if (this.d.room && !held && stick.y > 0.3 && atGate(this.gates[0]!, p.x, p.y) && p.y > this.gates[0]!.y + 6) return this.pass(this.gates[0]!);
++    if (this.d.room && !held && stick.y > 0.3 && leaving(this.gates[0]!, p.x, p.y, attemptedY)) return this.pass(this.gates[0]!);
+     if ((this.tick += dt) < 100) return;
+     this.tick = 0;
+     const view = this.cameras.main.worldView;
