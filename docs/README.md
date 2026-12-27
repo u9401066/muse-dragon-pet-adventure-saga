@@ -13,6 +13,8 @@
 | [SPEC.md](../SPEC.md) | 功能規格、數值公式、資料模型 |
 | [ARCHITECTURE.md](../ARCHITECTURE.md) | 技術架構與模組邊界 |
 | [ROADMAP.md](../ROADMAP.md) | 先做什麼、做到什麼算完成 |
+| [`terrain-review.md`](terrain-review.md) | 地形複算：故事對群峰、水文、聚落的要求，和 Codex 的分工 |
+| [`roadmap-gap.md`](roadmap-gap.md) | 全作盤點：缺什麼、該重構什麼、哪一版做、不要做什麼、要主人決定的 |
 | [AGENTS.md](../AGENTS.md) | 協作規範，動手前必讀 |
 | [CHANGELOG.md](../CHANGELOG.md) | 每一版改了什麼 |
 | [stats.md](stats.md) | 任務、文本、題庫、物品與美術的數字（自動產生） |
