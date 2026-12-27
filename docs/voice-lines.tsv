@@ -711,7 +711,7 @@ ch-g4-grass-boat/a05.mp3	dragon	Barken was right! The boat is on the grass. But 
 ch-g4-grass-boat/a06.mp3	narrator	The oars go over the grass. It sounds like water. The man sees you. He stands up and puts out his hand.
 ch-g4-grass-boat/a07.mp3	edd	Good morning. I am Edd. Do you want to cross the river? One coin, please. I will give it back later.
 ch-g4-grass-boat/a08.mp3	dragon	Edd, where is the river?
-ch-g4-grass-boat/a09.mp3	narrator	"You are standing in it," says Edd. "Come up here. You will get wet!" The dragon looks at his feet. They are dry.
+ch-g4-grass-boat/a09.mp3	narrator	"You are standing in it," says Edd. "Come up here. You will get wet!" The dragon looks at its feet. They are dry.
 ch-g4-grass-boat/a11.mp3	edd	No river? But I crossed it this morning. If there is no river, how do my hands know when to stop?
 ch-g4-grass-boat/a12.mp3	narrator	He shows you his hands. They are hard from the oars. You think of the sheep on the hill. You give him a coin.
 ch-g4-grass-boat/a13.mp3	narrator	You give him a coin. His hands are hard from the oars. You think of the sheep. You will look first and guess later.
@@ -776,6 +776,7 @@ ch-g4-grass-boat/d15.mp3	odette	He rows there in the morning. He rows back in th
 ch-g4-grass-boat/d17.mp3	odette	Then we both do not know. That is all right. "I do not know" is better than a wrong answer.
 ch-g4-grass-boat/d18.mp3	odette	I say, "The water is flat today." Then he is happy. He says, "Good. It will be easy."
 ch-g4-grass-boat/d19.mp3	narrator	Edd gives you his little house for the night. He will sleep in the boat. There are many small boats on the wall. One boat is one day.
+ch-g4-grass-boat/d19a.mp3	narrator	There is a glass jar by the door, half full of coins. They are in small paper packets. "They are not mine," says Edd. "I just keep them."
 ch-g4-grass-boat/d19b.mp3	finn	Good night, everybody! You can put your shoes in my boat. No money!
 ch-g4-grass-boat/d20.mp3	narrator	There is a big pillow on the bed. There is a very small one, too. No one used the small one for a long time. You do not touch it.
 ch-g4-grass-boat/d20b.mp3	dragon	Can we ride in his boat again tomorrow? You can count for him. I can look ahead. He is always alone.
@@ -4967,6 +4968,7 @@ m4-easy-sums/b-nail.mp3	narrator	"Fifteen days," you say. The man is so happy. H
 m4-easy-sums/b17.mp3	granny	I have no question. I have a gift. Evan says there is ink on your fingers. Use this cloth and hot water.
 m4-easy-sums/b18.mp3	narrator	Evan's grandma puts a cloth in your hand. She feels your fingers. "Such small hands," she says. "They give you so much work."
 m4-easy-sums/b19.mp3	narrator	"I am not tired!" you say. That is true. You write every answer on paper. Soon you cannot see the kitchen wall.
+m4-easy-sums/b19a.mp3	finn	One answer, one coin! You count and I take the money. We will be rich! ... No? Not even a sign?
 m4-easy-sums/b20.mp3	mira	Are you always right? Did you ever make a mistake?
 m4-easy-sums/b21.mp3	narrator	"Yes," you say. "I made seventeen last year. I wrote them all down." "And now?" asks Mira. You look in your notebook. There are none.
 m4-easy-sums/b22.mp3	mira	Then can I ask you something, too?
@@ -5001,15 +5003,16 @@ m4-easy-sums/d06.mp3	narrator	"Did you draw this?" you ask. Hemm nods. He puts h
 m4-easy-sums/d07.mp3	hemm	I tasted it two days ago. I always drink a little first. Then I look at the water. I did it for twenty years.
 m4-easy-sums/d08.mp3	dragon	Two days ago? Why did you not tell us?
 m4-easy-sums/d09.mp3	hemm	The chart says we can drink it. You did all the numbers. So I thought, my tongue is old. I did not say it.
-m4-easy-sums/d10.mp3	narrator	You stop. You did the numbers and the times. You wrote "good to drink" on every line. But you did not taste the water. Not one time.
+m4-easy-sums/d10.mp3	narrator	You stop. You did the numbers and the times. You wrote "good to drink" on every line. But you did not taste the water. "Where do I write the taste?" he asked you before.
 m4-easy-sums/d11.mp3	narrator	You think of Hunt's white face. You want to ask Hemm something. You have the first word. Then a big hand hits your back.
 m4-easy-sums/d12.mp3	dirk	There you are! I heard about Well Three. You fixed it in one morning! From now on, we leave it all to you!
 m4-easy-sums/d13.mp3	narrator	There are four people behind him. They all have questions for you. You look back. Hemm smiles and nods. He takes his dry rope and walks away.
 m4-easy-sums/d14.mp3	narrator	It is the night of October 9. There is no moon, only stars. You see someone small by Hemm's shed. She looks behind her. She has an old scale in her hand.
-m4-empty-racks/a01.mp3	narrator	Four carts are in the yard. Men in grey carry the paper out.
+m4-empty-racks/a01.mp3	narrator	Four carts are in the yard. Men in gray carry the paper out.
 m4-empty-racks/a02.mp3	narrator	The racks are empty. There are only ropes now.
 m4-empty-racks/a03.mp3	paper-boy	They said good morning. They are very polite.
 m4-empty-racks/a04.mp3	narrator	The sheep says, "No! No!" But they do not stop.
+m4-empty-racks/a04a.mp3	narrator	The list is still on the wall. The sheets are gone. The big girl picks up the stone and holds it.
 m4-empty-racks/a05.mp3	narrator	The master gives you a letter.
 m4-empty-racks/a06.mp3	narrator	The date is yesterday. The ink is not dry.
 m4-empty-racks/a07.mp3	narrator	You look at the word "not". The dot stands very well.
@@ -5021,14 +5024,15 @@ m4-empty-racks/a12.mp3	narrator	Then two men bring out the old cabinet.
 m4-empty-racks/a13.mp3	narrator	The paper falls off. A man puts it back with care.
 m4-empty-racks/a14.mp3	narrator	Nora! She does not know! You must find her.
 m4-empty-racks/b01.mp3	narrator	She knows. She stands by the last cart with a small box.
-m4-empty-racks/b02.mp3	narrator	A man in grey talks to her. His voice is kind.
+m4-empty-racks/b02.mp3	narrator	A man in gray talks to her. His voice is kind.
+m4-empty-racks/b02a.mp3	narrator	He is kind to her. He puts his own scarf on the seat for her. Then he looks at his list again.
 m4-empty-racks/b03.mp3	narrator	You see his list. The words are small and clear.
 m4-empty-racks/b04.mp3	narrator	Two rubbings? The letter did not say that. How can they know?
 m4-empty-racks/b05.mp3	narrator	You run to the cart. "Nora, I ..."
 m4-empty-racks/b06.mp3	narrator	The cart starts to go. You cannot hold it.
 m4-empty-racks/c01.mp3	narrator	The big paper wyvern flies down.
 m4-empty-racks/c02.mp3	wyvern	Do not throw them away! They have words!
-m4-empty-racks/c03.mp3	narrator	It stands in the road. It thinks the paper is rubbish.
+m4-empty-racks/c03.mp3	narrator	It stands in the road. It thinks the paper is trash.
 m4-empty-racks/c04.mp3	narrator	The horses are afraid. The last cart goes down to the stream!
 m4-empty-racks/c05.mp3	sylvie	I will hold the cart! You talk to it!
 m4-empty-racks/c06.mp3	narrator	Sylvie pushes the wheel. Nora holds the cabinet.
@@ -5064,6 +5068,10 @@ m4-empty-racks/d15.mp3	narrator	You sit there for a long time. You want it to be
 m4-empty-racks/d16.mp3	dragon	Let us say sorry to Nora.
 m4-empty-racks/d17.mp3	narrator	Nora's desk is empty. There is only one short pen.
 m4-empty-racks/d18.mp3	dragon	My stone is not here. ... She took it.
+m4-empty-racks/d18a.mp3	narrator	The big girl is at the door. She has the copy sheets for the school. A small paper fell out of them.
+m4-empty-racks/d18b.mp3	girl	She wrote it to the master. ... I read it. You read it, too.
+m4-empty-racks/d18c.mp3	girl	I always thought I never made mistakes.
+m4-empty-racks/d18d.mp3	narrator	She puts the paper in her pocket. At the door, she turns around. She comes back and puts Nora's chair under the desk.
 m4-empty-racks/d19.mp3	narrator	You write, "I wanted to help you." You do not like it.
 m4-empty-racks/d20.mp3	narrator	You cannot start. The dragon says, "Write her name first."
 m4-empty-racks/d21.mp3	narrator	You do not send the letters. You put them in your bag.
@@ -5073,7 +5081,7 @@ m4-extra-boots/a01.mp3	narrator	The three lambs can jump now. You want to go sou
 m4-extra-boots/a02.mp3	pasture-people	They are gone! The extra boots at our door are gone! I saw them last night!
 m4-extra-boots/a03.mp3	narrator	There is nothing by the door. She lived here for twenty years. No one ever took the boots before.
 m4-extra-boots/a03b.mp3	finn	Not me! I sell boots. I do not take boots! And they are old. Who would buy them?
-m4-extra-boots/a04.mp3	narrator	The boy says, "Not me." The girl says, "Not me." Now everyone looks at the dragon. He hides behind Sylvie.
+m4-extra-boots/a04.mp3	narrator	The boy says, "Not me." The girl says, "Not me." Now everyone looks at the dragon. It hides behind Sylvie.
 m4-extra-boots/a06.mp3	dragon	No! Well, I put them on yesterday. But only for a short time! And I put them back!
 m4-extra-boots/a07.mp3	dragon	I saw that they are nice boots. I tried them yesterday. They are only good for two of my feet. But I put them back!
 m4-extra-boots/a08.mp3	sylvie	Thank you for telling us. Now look at the ground. The mud is soft. We can see who walked here.
@@ -5120,6 +5128,7 @@ m4-extra-boots/c19.mp3	pasture-girl	The day when the first lamb is born! Her nam
 m4-extra-boots/c20.mp3	narrator	One by one, all seven homes say yes. No one needs to vote. The cheese people say, "Fine. But we will cut the cheese!"
 m4-extra-boots/c21.mp3	narrator	That night, everyone cleans the boots. The oil smells bad. The dragon sneezes three times. One boot lifts its toe for you.
 m4-extra-boots/c22.mp3	dragon	It says thank you. Well, it did not say that. But I saw its toe go up high.
+m4-extra-boots/c22a.mp3	narrator	Granny feels the bottom of one boot. Then her fingers stop. There is a patch here, darker than the rest.
 m4-extra-boots/c23.mp3	narrator	Sylvie has the smallest pair. They are for a child. She cleans them for a long time. Everyone goes home, but she is still there.
 m4-extra-boots/c24.mp3	sylvie	Did I have boots like these when I was little? I cannot remember. I am not sure. I only wanted to tell you.
 m4-extra-boots/c25.mp3	narrator	You want to ask about her home. But she stands up and picks up the cloths. You write it in your notebook in small letters.
@@ -5141,6 +5150,11 @@ m4-extra-boots/d11f.mp3	barken	Good. You stopped in the middle. I heard it very 
 m4-extra-boots/d12.mp3	narrator	You tell Barken, "We will go south tomorrow." Barken already knows. He saw Sylvie fix her bag.
 m4-extra-boots/d12b.mp3	dragon	You saw the bag. You thought we would go. But Barken, you did not stop in the middle!
 m4-extra-boots/d12c.mp3	pasture-boy	I read that page to my grandpa! He cannot remember the water. But he said, "Read it again." I read it three times. Then he went to bed.
+m4-extra-boots/d12d.mp3	narrator	You go to say goodbye to the uncle. He is hammering. He cut his wood too thin that day. Now he is making little roofs with it.
+m4-extra-boots/d12e.mp3	narrator	Each roof covers one pair of boots. He made seven. "The first one is crooked," he says. "I'll keep that one."
+m4-extra-boots/d12f.mp3	finn	A house for boots! How much? ... Not for sale? Then I will carry them. One house, one piece of cheese!
+m4-extra-boots/d12h.mp3	narrator	You have names for the two lambs. One walked into a bucket. He is Bucket. The other one always follows him. She is Careful.
+m4-extra-boots/d12i.mp3	narrator	It is almost dark when you come out. Barken is waiting by the road. He points at the round stones with his long stick.
 m4-extra-boots/d13.mp3	barken	The stones go south. My father told me about a wide part of the river. There was a ferry there. He did not know its name.
 m4-extra-boots/d14.mp3	barken	There is still a boat. A man saw it two years ago. He said it was on the grass.
 m4-extra-boots/d15.mp3	dragon	On the grass? Does the boat eat grass?
@@ -5245,7 +5259,8 @@ m4-five-slips/b07d.mp3	boot-soldier	Who are you doing that for?
 m4-five-slips/b07e.mp3	sylvie	For the man who fixed our roof. Thank you.
 m4-five-slips/b07f.mp3	narrator	Later, Sylvie says, "I wanted to show Odette's paper to the man of the roads. I did! He read it. Then he told me to go and find that man."
 m4-five-slips/b07g.mp3	dragon	Then who takes care of the roads now?
-m4-five-slips/b09.mp3	sylvie	I think it is right. But only we three looked at it. What if we are wrong? These are people's names.
+m4-five-slips/b09.mp3	sylvie	Odette is sure about note four. But only we three looked at the other three notes.
+m4-five-slips/b09a.mp3	sylvie	What if we are wrong? These are people's names. Let's write all four together, or not at all.
 m4-five-slips/b10.mp3	narrator	You put down your pen. You will take the notes home. Your teacher and your friends can guess, too. Under note five, you draw a small question mark.
 m4-five-slips/b11.mp3	dragon	Is there nothing about the old man? But he taught you for so many days.
 m4-five-slips/b12.mp3	narrator	You have only the pen he gave you. You look at your notes. Your words get better and better. Now you write just like him.
@@ -5256,10 +5271,10 @@ m4-five-slips/b17.mp3	sylvie	The Star Tower is far in the north. The road is clo
 m4-five-slips/b18.mp3	narrator	"To find him, we must know who he is," says Sylvie. "And we do not know who to ask." You move his note to the side.
 m4-five-slips/b19.mp3	narrator	You will go to Lord Glenn first. He wrote to you. "You were right. And then?" You still do not know what to say.
 m4-five-slips/c01.mp3	narrator	Where is the dragon? Your cloak is in the corner. There is something in it. You can see a small tail.
-m4-five-slips/c03.mp3	narrator	You sit down and wait. You put some bread on the floor. A small foot comes out and takes it. Then you see his nose.
-m4-five-slips/c04.mp3	narrator	You lift the cloak. Two round eyes look at you. "I am not home," he says. "When will you be home?" you ask. "Soon," he says.
+m4-five-slips/c03.mp3	narrator	You sit down and wait. You put some bread on the floor. A small foot comes out and takes it. Then you see its nose.
+m4-five-slips/c04.mp3	narrator	You lift the cloak. Two round eyes look at you. "I am not home," it says. "When will you be home?" you ask. "Soon," it says.
 m4-five-slips/c05.mp3	dragon	I did not tell you something. I wanted to tell you on the ship. I still did not tell you.
-m4-five-slips/c06.mp3	narrator	He talks slowly. "The woman behind the door," he says. "I know her voice. I heard it when I was in my egg."
+m4-five-slips/c06.mp3	narrator	It talks slowly. "The woman behind the door," it says. "I know her voice. I heard it when I was in my egg."
 m4-five-slips/c07.mp3	sylvie	In your egg? What did she say?
 m4-five-slips/c08.mp3	dragon	I do not remember. I only remember the sound. There were other people, too. And someone had a book. I am not sure.
 m4-five-slips/c09.mp3	dragon	You liked her so much. I did not want to make you sad. And then you were sad about Nora. So I said nothing.
@@ -5285,12 +5300,12 @@ m4-five-slips/d05g.mp3	edd	Good. Write "The man on the boat, Old Ferry." The let
 m4-five-slips/d05h.mp3	narrator	He gives you a coin for the letter. You give it back. He gives it to you again. Then it falls on the ground. "Good," says the dragon. "Plant that, too!"
 m4-five-slips/d05i.mp3	dragon	If we get a coin tree, I want half!
 m4-five-slips/d05j.mp3	narrator	You see the road sign again. There are new words on the back. "Everlight, five days. This is a good road."
-m4-five-slips/d05k.mp3	narrator	There are new boot prints, too. You put your foot in one. It is so big! The dragon can stand in it with all his feet.
+m4-five-slips/d05k.mp3	narrator	There are new boot prints, too. You put your foot in one. It is so big! The dragon can stand in it with all its feet.
 m4-five-slips/d06.mp3	dragon	You know what? I think those five people are waiting. They hope that no one will ask.
 m4-five-slips/d07.mp3	narrator	You think about that for a long time. The grass is not so tall now. The road is easy to see. Your book is in your bag. You are going home.
 m4-five-slips/d07a.mp3	narrator	You think about this year. Seven wells. A ship with a lamp. A hundred sheep. A river that went away. You want to write to Mira. You want to write to Nora, too. But no letter can go to her.
 m4-five-slips/d07c.mp3	sylvie	Write to Mira tonight. Keep Nora's letters with you. A letter cannot go there. But maybe we can walk there.
-m4-five-slips/d07b.mp3	narrator	You write it in your book. "The dragon said this. He is not sure." He opens his mouth and waits. Oh, yes. Rule three! You give him some bread.
+m4-five-slips/d07b.mp3	narrator	You write it in your book. "The dragon said this. It is not sure." It opens its mouth and waits. Oh, yes. Rule three! You give him some bread.
 m4-five-slips/d08.mp3	sylvie	What will you do first at home?
 m4-five-slips/d10.mp3	dragon	I will sleep by the fire! Every day! That is three times!
 m4-five-slips/d11.mp3	sylvie	Take a bath first. You smell like old boots!
@@ -5314,6 +5329,8 @@ m4-half-rubbing/a15.mp3	narrator	Maybe he was in a hurry, you say. Nora feels co
 m4-half-rubbing/a16.mp3	dragon	He pushed hard. Maybe he was crying.
 m4-half-rubbing/a17.mp3	narrator	You ask, "How do you know?" It smells like salt.
 m4-half-rubbing/a18.mp3	narrator	Nora has some very thin paper. You have the charcoal.
+m4-half-rubbing/a18a.mp3	apprentice	The donkey man had it. It's made from a tree, not a sheep. ... I have only two.
+m4-half-rubbing/a18b.mp3	narrator	The sheep is very happy to hear that. "One for the first copy, one for the second," says Nora. She puts the other one away and checks it again.
 m4-half-rubbing/a19.mp3	apprentice	Can you do it? My hands are not still.
 m4-half-rubbing/a20.mp3	narrator	You are nervous, too. The cellar light is still on.
 m4-half-rubbing/b01.mp3	narrator	Nora holds the paper. The dragon tries not to breathe.
@@ -5325,6 +5342,7 @@ m4-half-rubbing/b06.mp3	narrator	Nora writes some notes by the side.
 m4-half-rubbing/b07.mp3	narrator	She writes the day. She does not know the place.
 m4-half-rubbing/b08.mp3	narrator	"Only a guess," she writes. The next person must know that.
 m4-half-rubbing/b09.mp3	narrator	"Four question marks," says the dragon. "Are they waiting, too?"
+m4-half-rubbing/b09a.mp3	narrator	Nora looks at the last three words. "I waited for someone once," she says. "I was very small."
 m4-half-rubbing/b10.mp3	narrator	Outside, the sheep shouts, "No!"
 m4-half-rubbing/b11.mp3	narrator	Nora puts out the lamp. Someone is walking outside.
 m4-half-rubbing/b12.mp3	old-penman	It is you. ... Are you still awake?
@@ -5385,6 +5403,8 @@ m4-half-sentence/a10b.mp3	door-voice	Say it for me. Some words are strong, and s
 m4-half-sentence/a10c.mp3	narrator	You said it again. SEE and LIGHT were strong. "Good," she said. "The wind is loud at sea. People hear only the strong words. But that is enough."
 m4-half-sentence/a10d.mp3	door-voice	Use your hands half of the time. The other half, look at the sea with your eyes.
 m4-half-sentence/a10e.mp3	narrator	"All right," you said. You always looked at the sea. You looked to the south all night.
+m4-half-sentence/a10f.mp3	door-voice	Count the boats. Count again.
+m4-half-sentence/a10g.mp3	narrator	You looked at the sea. There were no boats. "Zero," said the dragon. "I counted again. Zero." You laughed. She did not.
 m4-half-sentence/a10.mp3	narrator	On February second, it was easier. You wrote the two times in the book. You wrote the right days, too. The south did not answer.
 m4-half-sentence/a11.mp3	narrator	On February third, the waves were big. A fishing boat asked, "Where is the way?" You were afraid, but you knew the words. First you said, "Wait."
 m4-half-sentence/a11a.mp3	narrator	The big wave went by. Then you said, "Come in." You put the light on the way between the rocks. The boat came slowly. It was safe!
@@ -5416,7 +5436,7 @@ m4-half-sentence/c04.mp3	narrator	So you said, "Wait! Wait!" You did it too fast
 m4-half-sentence/c05.mp3	old-sailor	Where is the line? I cannot see it! It is under the water!
 m4-half-sentence/c06.mp3	narrator	The boat was close now. It was small. But there were so many people! A child was crying.
 m4-half-sentence/c07.mp3	old-sailor	That line is for twelve people. They were nineteen! The water was two fingers over the line.
-m4-half-sentence/c08.mp3	narrator	"When the boat is full, you cannot say it." You looked at your ship. You counted the beds. You never looked at the sea.
+m4-half-sentence/c08.mp3	narrator	"When the boat is full, you cannot say it." You looked at your ship. You counted the beds. You never looked at the sea. "Count the boats," she told you.
 m4-half-sentence/c09.mp3	narrator	Bang! Bang! Bang! Someone hit a door. It came from the island. The door of the lamp house was shaking.
 m4-half-sentence/c10.mp3	door-voice	Who did that? Who said the other part?
 m4-half-sentence/c11.mp3	narrator	You never heard her so loud. You opened your mouth, but there was no voice. Everyone looked at the door.
@@ -5426,7 +5446,7 @@ m4-half-sentence/c13.mp3	narrator	Then her voice broke. There was one more sound
 m4-half-sentence/c14.mp3	narrator	She cried very quietly. No one on the ship said anything. The dragon looked at you. Its eyes were wet, too.
 m4-half-sentence/c15.mp3	dragon	The boat is safe. Everyone is here. Why is she crying?
 m4-half-sentence/c15b.mp3	cabin-boy	The water is hot! We need more blankets. I took the window cloth, too! And no one can open that little girl's pot!
-m4-half-sentence/c15a.mp3	narrator	Sylvie put her cape on you. She did not say, "It is all right." She was not angry, too. "Change your socks first," she said. "Then we will make hot water."
+m4-half-sentence/c15a.mp3	narrator	Sylvie put her cape on you. She did not say, "It is all right." She was not angry, either. "Change your socks first," she said. "Then we will make hot water."
 m4-half-sentence/c15c.mp3	narrator	You took hot water to Nico. He had three blankets, but he was still so cold. You wanted to say sorry. The water moved in the cup.
 m4-half-sentence/c15d.mp3	nico	How many are here? Nineteen? Say it again. Nineteen. Good.
 m4-half-sentence/c15f.mp3	las	Lie down! Show me your feet! Next time, put your shoes on first!
@@ -5556,6 +5576,7 @@ m4-moth-lamp/c08a.mp3	las	What? I was not on this ship then. Maybe someone did n
 m4-moth-lamp/c08b.mp3	narrator	He washed the pot again. You thought about the mine. There was an old book there, too. It was from the same year. The Scale Tower did not want it.
 m4-moth-lamp/c09.mp3	sylvie	Let us sew the book again. Keep the torn paper, too. Then we can put the page back one day.
 m4-moth-lamp/c10.mp3	narrator	You had the needle. The cabin boy held the paper. You drew five moons in your notebook. You left one space, and you wrote a question mark there.
+m4-moth-lamp/c10a.mp3	nico	I wrote in the book today. One big moth. All boats home.
 m4-moth-lamp/d01.mp3	narrator	On January twenty-fourth, you ran to the island. You had so many things to tell her. The lamp, the mirror, the moth, and the three long lights.
 m4-moth-lamp/d07.mp3	door-voice	You are all watching the sea. I can go to bed early today.
 m4-moth-lamp/d08.mp3	narrator	She sounded so happy. You wanted to ask about the five pages. "Did anyone answer, that winter?" The words were in your mouth.
@@ -5571,7 +5592,7 @@ m4-one-seat/a04.mp3	narrator	A little girl sat by the fire with her pot. She had
 m4-one-seat/a05.mp3	pot-girl	It is water from our well. We cannot find our well now. This is all I have. Do not open it for long.
 m4-one-seat/a06.mp3	narrator	The old woman told you more. They came from a small village in the east. First, the sign was white. Then people could not find their doors. Then the well was gone.
 m4-one-seat/a07.mp3	village-gran	We had no water. So three families got in one boat. We could not remember our village's name.
-m4-one-seat/a08.mp3	narrator	The line was for twelve. They saw the water. But they did not say, "Get off." They were all neighbours. And there was no next boat.
+m4-one-seat/a08.mp3	narrator	The line was for twelve. They saw the water. But they did not say, "Get off." They were all neighbors. And there was no next boat.
 m4-one-seat/a09.mp3	village-gran	We were at sea for two days. There was no light. Then we saw your light. It said, "Come." Thank you, child.
 m4-one-seat/a10.mp3	narrator	She held your hand. You wanted to say, "Do not thank me." But no words came out. You looked down. You made the bread again. It was ready before.
 m4-one-seat/a10a.mp3	sylvie	The bread needs a rest now. You need a rest, too. I am here.
@@ -5585,6 +5606,7 @@ m4-one-seat/b05.mp3	narrator	Her father stood at the back. He smiled at you. You
 m4-one-seat/b06.mp3	narrator	You made only black dots on the board. Last time, you did not ask them. You put the charcoal in the old woman's hand.
 m4-one-seat/b07.mp3	sylvie	How do you want to go? You know your people best.
 m4-one-seat/b09.mp3	narrator	The boat made three trips. Before each trip, a child looked at the line. "It is dry!" they shouted. The last trip had no children. So you did it.
+m4-one-seat/b09b.mp3	narrator	Before the last trip, Las ran out with one small sock. It was still warm. The old man took it in his hat. Soon, a small bare foot waved at you from the big boat.
 m4-one-seat/b09a.mp3	narrator	Each time, they knocked on the big boat. Three long, two short. They were safe! Las knocked back with his pot. After the last trip, his pot was not round.
 m4-one-seat/b10.mp3	narrator	There were only three people on the last trip. You stood with the old sailor. He had his brush, but he did not paint. Then he spoke.
 m4-one-seat/b11.mp3	old-sailor	I did not finish my story about the big storm. Do you want to hear it now?
@@ -5599,6 +5621,7 @@ m4-one-seat/b18.mp3	narrator	You opened your eyes. You were a child again. The o
 m4-one-seat/b19.mp3	old-sailor	Seven people did not come back. I was the last one in the boat.
 m4-one-seat/b20.mp3	narrator	You remembered his seven paper boats and the seven names. You took his brush. You painted the white line for him.
 m4-one-seat/c01.mp3	narrator	The kitchen was empty now. Nineteen clean bowls were in a line. Las did not eat his soup.
+m4-one-seat/c01a.mp3	narrator	Half the table was clean. On the other half, there was still a village in flour. Las walked past it very carefully.
 m4-one-seat/c02.mp3	narrator	He sat on the empty flour bin. He was very quiet. You put his bowl next to him. "The soup will get cold," you said.
 m4-one-seat/c03.mp3	narrator	Las stood up. He took out a small old paper. "I am not good at writing," he said. "No one read this before."
 m4-one-seat/c04.mp3	las	All right. That is all. Give me my soup. It is cold, but it is good soup.
@@ -5681,7 +5704,8 @@ m4-one-spoon/c13.mp3	cook	Who did not eat?
 m4-one-spoon/c14.mp3	dragon	Nobody has come in nine years? Not one time?
 m4-one-spoon/c15.mp3	narrator	"One came," says the box. "Three years ago. A thin woman with a bucket. She looked at three papers. Then she put them back." You are busy with your candle. You do not hear it well.
 m4-one-spoon/c16.mp3	narrator	You sit on the floor. You put the papers on the floor. Last year. The year before. The oldest papers are yellow.
-m4-one-spoon/c18.mp3	narrator	There is a sack from Hunt's house by the wall. You run up the hill for the scale. You run back down. Seventy-one scoops and three spoons.
+m4-one-spoon/c18.mp3	narrator	There is a sack from Hunt's house by the wall. You run up the hill for the scale.
+m4-one-spoon/c18a.mp3	narrator	You weigh Hunt's bag, ten scoops at a time. The scale stops. Seventy-one scoops and three spoons.
 m4-one-spoon/c19.mp3	narrator	It is not only Mira's house. One big scale weighs for everyone. It started with that yellow paper. That was nine years ago.
 m4-one-spoon/d01.mp3	sylvie	What did you find? There is dust on your nose.
 m4-one-spoon/d02.mp3	narrator	You put the papers on the table. You talk faster and faster. Sylvie sits down. "Tell me first," she says.
@@ -6046,6 +6070,10 @@ m4-scraped-sheep/c13.mp3	narrator	You find six soft pieces.
 m4-scraped-sheep/c14.mp3	narrator	Nora reads the song. The sheep and the dragon go to sleep.
 m4-scraped-sheep/c15.mp3	narrator	"Did he come home?" says Nora.
 m4-scraped-sheep/c16.mp3	narrator	So many people were on this paper before.
+m4-scraped-sheep/c16a.mp3	narrator	Nora takes out her pen. "Let's write down the names first," she says. "The sheep runs a lot. We could lose them."
+m4-scraped-sheep/c16b.mp3	girl	But the school is waiting for paper. We read all day and made nothing.
+m4-scraped-sheep/c16c.mp3	narrator	Nora looks at the master. He knows the school needs paper. But he has no knife with him. "Then write fast," he says.
+m4-scraped-sheep/c16d.mp3	girl	Three Trees? That's my uncle! He fell out of a tree last month!
 m4-scraped-sheep/c17.mp3	narrator	"Keep the small skins," the master says. They bring a box.
 m4-scraped-sheep/c18.mp3	girl	How many skin blocks can go in this box?
 m4-scraped-sheep/c19.mp3	narrator	Three go in. Then three more go in. The box is full.
@@ -6054,12 +6082,18 @@ m4-scraped-sheep/c21.mp3	narrator	Six blocks go in. The box is full.
 m4-scraped-sheep/c22.mp3	girl	Six blocks. It is just right!
 m4-scraped-sheep/c23.mp3	narrator	The sheep moves its leg in a dream.
 m4-scraped-sheep/d01.mp3	narrator	The sheep turns its back to the master. "Read here!" it says.
+m4-scraped-sheep/d01a.mp3	narrator	Nora reads the ten names. "Which one is me?" asks the sheep. "None of them," says Nora.
+m4-scraped-sheep/d01b.mp3	sheep	They forgot to come and get them. That's OK. I'll carry them.
+m4-scraped-sheep/d01c.mp3	narrator	The sheep shows Nora its new patch. There are no words on it. "What do you want?" she asks twice. "Me," says the sheep.
+m4-scraped-sheep/d01d.mp3	narrator	So Nora writes the word "me". The sheep runs to the stream to look. In the water, the word is backwards. The sheep likes it very much.
 m4-scraped-sheep/d02.mp3	narrator	You tell the old man. He wants to see the sheep.
 m4-scraped-sheep/d03.mp3	narrator	Nora sees him. She stands very straight.
 m4-scraped-sheep/d04.mp3	narrator	The sheep smells his sleeve. It hides behind Nora.
 m4-scraped-sheep/d05.mp3	narrator	The dragon looks at you. You look away.
 m4-scraped-sheep/d06.mp3	narrator	He asks to see Nora's pen. It is very short.
-m4-scraped-sheep/d07.mp3	narrator	The next day, there is a new pen on Nora's desk.
+m4-scraped-sheep/d06a.mp3	narrator	That night the sheep has no bed. It stands at the door. Only the little worker opens his blanket.
+m4-scraped-sheep/d06b.mp3	narrator	He falls out of bed three times. In the morning, there are words on his face. They are from the sheep: "two spoons of honey".
+m4-scraped-sheep/d07.mp3	narrator	That morning, there is a new pen on Nora's desk.
 m4-scraped-sheep/d08.mp3	apprentice	It is from him. Is it for me?
 m4-scraped-sheep/d09.mp3	narrator	You are happy for her. But he never gave you a pen.
 m4-scraped-sheep/d10.mp3	narrator	Nora takes you behind the wall. She looks around.
@@ -6078,6 +6112,8 @@ m4-sunny-tomorrow/a10.mp3	narrator	Barken always tells you what he saw. Then he 
 m4-sunny-tomorrow/a11.mp3	pasture-people	Now? It will take us until midnight! We must cut the wool early tomorrow. And look! The note says sunny.
 m4-sunny-tomorrow/a11b.mp3	pasture-girl	A man will buy our wool in two days. If we do not finish, we cannot buy flour for the winter.
 m4-sunny-tomorrow/a12.mp3	narrator	She points at the note. "Sunny tomorrow." Barken wants to say more. But he is slow, and she is gone.
+m4-sunny-tomorrow/a12a.mp3	narrator	She drops one bag, then another. You pick them up, all the way to her house. There is a list behind the door.
+m4-sunny-tomorrow/a12b.mp3	narrator	You leave the house. The sun is very low. Barken puts the bag by the door. He says nothing more. He goes back to look at his sheep.
 m4-sunny-tomorrow/a13.mp3	sylvie	Barken says rain, but he is not sure. The paper says sun, and it looks sure. Who can we ask?
 m4-sunny-tomorrow/a14.mp3	narrator	You learned something this spring. If you do not know, ask someone who knows. A woman stands over there. She is looking at the sky.
 m4-sunny-tomorrow/b01.mp3	narrator	The woman wears a brown cloak. She is only passing by. There is a rain cape on her arm.
@@ -6114,12 +6150,12 @@ m4-sunny-tomorrow/c12.mp3	narrator	Who wants to move the sheep? Three hands go u
 m4-sunny-tomorrow/c13.mp3	pasture-boy	Three and four! That is so close! Can I vote, too? I am almost as tall as Mom!
 m4-sunny-tomorrow/c14.mp3	pasture-people	No, you are too little. All right. The sheep stay here. Let us eat and go to bed.
 m4-sunny-tomorrow/c15.mp3	barken	We voted. So we will do this.
-m4-sunny-tomorrow/c16.mp3	narrator	It is a happy evening. They bake bread outside. They sing. The dragon learns a dance. He turns too much and hits people.
+m4-sunny-tomorrow/c16.mp3	narrator	It is a happy evening. They bake bread outside. They sing. The dragon learns a dance. It turns too much and hits people.
 m4-sunny-tomorrow/c17.mp3	pasture-girl	One more time! Left, left, clap! No, do not clap with your tail!
 m4-sunny-tomorrow/c18.mp3	narrator	You see Barken walk up the hill. He comes back with five sheep. They are his own. He takes them into his house.
 m4-sunny-tomorrow/c19.mp3	dragon	Barken, the sheep will sleep in your bed. Where will you sleep?
 m4-sunny-tomorrow/c20.mp3	barken	I will sleep in my chair. I am old. I do not sleep much. Go and dance. You dance well.
-m4-sunny-tomorrow/c20b.mp3	narrator	The woman gives you a warm piece of bread. It is for the visitor. The dragon takes it to her. He comes back late.
+m4-sunny-tomorrow/c20b.mp3	narrator	The woman gives you a warm piece of bread. It is for the visitor. The dragon takes it to her. It comes back late.
 m4-sunny-tomorrow/c20c.mp3	dragon	She is under the big tree. I gave her the bread. She asked, "Where do the sheep sleep tonight?" I said, "On the hill. You said sunny."
 m4-sunny-tomorrow/c20d.mp3	narrator	"What did she say?" you ask. "Nothing," says the dragon. "She did not eat the bread." You think she is not hungry.
 m4-sunny-tomorrow/c21.mp3	narrator	You go to bed. You can see some stars. You think, today I asked someone first. Everyone is happy. You fall asleep fast.
@@ -6132,9 +6168,9 @@ m4-sunny-tomorrow/d05.mp3	narrator	A light! You count to nine. Then seven. Then 
 m4-sunny-tomorrow/d06.mp3	barken	Do not run around! The sheep will run, too. Listen to me. We do one thing at a time!
 m4-sunny-tomorrow/d07.mp3	narrator	Barken never talks this fast. He shouts four things. You remember them. Then you run and tell the others.
 m4-sunny-tomorrow/d08.mp3	narrator	The first sheep does not walk. You push from behind. The woman must pull from the front. One, two, three! Now the sheep takes a step.
-m4-sunny-tomorrow/d09.mp3	narrator	The other sheep follow. Their wool is full of water. It is very heavy. The dragon opens his wings and stops the wind for them.
+m4-sunny-tomorrow/d09.mp3	narrator	The other sheep follow. Their wool is full of water. It is very heavy. The dragon opens its wings and stops the wind for them.
 m4-sunny-tomorrow/d09b.mp3	pasture-boy	Two are missing! We have nineteen lambs. But I see only seventeen!
-m4-sunny-tomorrow/d09c.mp3	narrator	You run back to look for them. The dragon finds them. They are in a hole full of water. He covers them with his wings.
+m4-sunny-tomorrow/d09c.mp3	narrator	You run back to look for them. The dragon finds them. They are in a hole full of water. It covers them with its wings.
 m4-sunny-tomorrow/d10.mp3	narrator	The last sheep goes in. The boy counts them two times. No one is lost! But three lambs feel very cold.
 m4-sunny-tomorrow/d10b.mp3	dragon	They are all back! We did not lose one! Why is no one happy?
 m4-sunny-tomorrow/d11.mp3	narrator	The three lambs do not stand up. They cry in very small voices. Ferry cannot lift her head.
@@ -6145,6 +6181,7 @@ m4-sunny-tomorrow/d15.mp3	narrator	Everyone is busy. No one is angry at you. You
 m4-sunny-tomorrow/d16.mp3	narrator	You know this writing. It is Barken's. He even told you about the time when he was wrong.
 m4-sunny-tomorrow/d16b.mp3	sylvie	Look at these two days. One was wrong, and one was right. We did not read this to anyone yesterday.
 m4-sunny-tomorrow/d16c.mp3	dragon	This book was on the table yesterday. I put my bread on it.
+m4-sunny-tomorrow/d16d.mp3	narrator	She takes the list from her pocket. Wet wool can't be cut. She crosses out the sugar. Seven bags of flour become four. She does not touch the medicine.
 m4-sunny-tomorrow/d17.mp3	narrator	You close the book. Yesterday you asked a woman you did not know. Barken knows sheep very well. You did not ask him more.
 m4-sunny-tomorrow/d18.mp3	dragon	I was wrong, too. I said she was better than Barken. I said it very loudly.
 m4-sunny-tomorrow/d19.mp3	narrator	Barken comes in. His boots are full of water. You wait for his angry words. He gives you some dry cloths.
@@ -6245,6 +6282,7 @@ m4-three-sacks/a02.mp3	sylvie	I wrote a letter. He did not answer. So I will wal
 m4-three-sacks/a03.mp3	dirk	Now? The top of the mountain is white! Even the drivers look at the sky first.
 m4-three-sacks/a04.mp3	narrator	Sylvie takes out an old paper. You got it last year, on your first day on the road. It tells drivers how to go up a mountain.
 m4-three-sacks/a05.mp3	narrator	You read the paper two times. Dirk gives you a bag of sand. The cook gives you food. You look up at Mira's window. It is closed. "I will tell her later," you think.
+m4-three-sacks/a05a.mp3	finn	Warm socks! Buy two! One pair for your feet and one pair for your hands! ... Two for the dragon? Great!
 m4-three-sacks/a06.mp3	narrator	You go back to the stone house. The wind cries all night. Sylvie dries your socks by the fire. Her own boots are wet. She does not notice.
 m4-three-sacks/a07.mp3	sylvie	I made a promise. I did not keep it. Thomas is still waiting.
 m4-three-sacks/a08.mp3	dragon	I stop in the middle of my soup, too. I need to breathe. But do not take my bowl away! I am not done. You are not done, either.
@@ -6302,7 +6340,7 @@ m4-three-sacks/d13.mp3	narrator	You finish. There are many people now. Nobody sh
 m4-three-sacks/d14.mp3	four-family	It will come every month. Why did the letter not come one day sooner? I did not know. I only thought of my six.
 m4-three-sacks/d15.mp3	narrator	Nobody shouts at him. Nobody says it is OK. They all walk away slowly. Nobody puts the letter on the board.
 m4-three-sacks/d16.mp3	narrator	You put it up next to the first letter. You look at them. The letter was right. Your numbers were right, too. All of them.
-m4-three-sacks/d17.mp3	narrator	But sixteen houses have only half a sack. You look in your notebook. You cannot find the wrong line.
+m4-three-sacks/d17.mp3	narrator	But sixteen houses have only half a sack. You look in your notebook. You cannot find the wrong line. But one box on your chart is still empty.
 m4-three-sacks/d18.mp3	dragon	Can we walk around the square again, the other way? Will it all go back?
 m4-three-sacks/d19.mp3	narrator	That night, Sylvie sits next to you. "Did I not shout loud enough?" you ask. "You were very loud," she says.
 m4-three-sacks/d20.mp3	sylvie	They heard you. But they heard something else, too. It was in their heads. It was louder than you.
@@ -6434,6 +6472,8 @@ m4-twelve-years/c04.mp3	narrator	There is a red line on the candle. It means, "G
 m4-twelve-years/c05.mp3	narrator	Your letter came back! But there are new words on the side.
 m4-twelve-years/c06.mp3	narrator	It is from Dad. His words are very big.
 m4-twelve-years/c07.mp3	narrator	"Did you ask someone to write this? Please pay him."
+m4-twelve-years/c07a.mp3	narrator	There are three black dots next to one word. Dad does that when he can't remember a word. He waits, and taps the paper with his pen.
+m4-twelve-years/c07b.mp3	narrator	Lulu wrote a line, too. "Dad asked me how to write it. Mom was out. I didn't know. So he asked the neighbor's neighbor."
 m4-twelve-years/c08.mp3	narrator	Dad thinks you did not write it!
 m4-twelve-years/c09.mp3	narrator	You laugh and laugh. Mom wrote, "I told him. It is yours."
 m4-twelve-years/c10.mp3	narrator	Lulu drew a dragon with a pen.
@@ -6454,11 +6494,22 @@ m4-twelve-years/c24.mp3	old-penman	Your dad is right. One letter, two coins.
 m4-twelve-years/c25.mp3	narrator	You have only one coin. He takes it with a smile.
 m4-twelve-years/c26.mp3	narrator	He looks at the white side again. He is quiet.
 m4-twelve-years/c27.mp3	old-penman	It is good to get an answer.
+m4-twelve-years/c27a.mp3	narrator	The coin falls into the case. You find a very small book there.
+m4-twelve-years/c27b.mp3	old-penman	Go on, read it. First I asked, "Whose word is this?" Then I fixed it.
+m4-twelve-years/c27c.mp3	narrator	The first pages have people in them. The last pages only have numbers. "Why didn't you ask?" you say.
+m4-twelve-years/c27d.mp3	old-penman	I asked one man, and three more carts came. Wrong words can't wait.
+m4-twelve-years/c27e.mp3	dragon	But Zheng was happy! You asked him, so he wrote it big.
+m4-twelve-years/c27f.mp3	narrator	He looks at the third year for a while. Then he closes the case. "Go and write home," he says.
 m4-twelve-years/c28.mp3	narrator	You write back. You want to tell them about your teacher.
 m4-twelve-years/c29.mp3	narrator	You write, "My teacher made that rule on the wall."
 m4-twelve-years/c30.mp3	narrator	You write, "I made mistakes. He was never angry."
 m4-twelve-years/c31.mp3	narrator	You write the best line at the end.
-m4-twelve-years/c32.mp3	narrator	Then someone shouts outside. The young workers are running!
+m4-twelve-years/c31a.mp3	narrator	The little worker sits down in front of you. He puts an egg on the table. He wants a letter, too.
+m4-twelve-years/c31b.mp3	paper-boy	It's for my grandpa. Just write ... the soup is good here.
+m4-twelve-years/c31c.mp3	narrator	"What else?" you ask. "Nothing," he says. You look under the table at his shoes. You write big words and leave a wide side.
+m4-twelve-years/c31d.mp3	narrator	You read it to him. "Is this what you want to say?" He says yes. Then he wants one more line about radishes.
+m4-twelve-years/c31e.mp3	paper-boy	Grandpa hates radishes. He will write back and scold me!
+m4-twelve-years/c32.mp3	narrator	He takes his bucket and goes out. Then someone shouts outside. The young workers are running!
 m4-twelve-years/c33.mp3	paper-boy	The old skins! They are standing up! They can talk!
 m4-two-maps/a01.mp3	narrator	You are in the old man's hut. There are two old maps on his table. He holds each map down with a big hand.
 m4-two-maps/a02.mp3	boot-soldier	Look. This one has a river. That one has a river, too. But the river is not in the same place.
@@ -6478,6 +6529,8 @@ m4-two-maps/a11f.mp3	narrator	He looks at the small river for a long time. He is
 m4-two-maps/a13.mp3	boot-soldier	Someone had to change it. After ten years, someone had to measure again. Did they? Why do I not know?
 m4-two-maps/a14.mp3	boot-soldier	I do not know. They were in the box. See the wax here? Someone looked at this map for many nights.
 m4-two-maps/a15.mp3	narrator	He has an old, round mark on his finger. It looks like a drop of wax. You write it down. You saw it. You do not write a guess.
+m4-two-maps/a15a.mp3	narrator	There is one more small paper in the box. The writing is the same, small and straight. He holds it far away, then gives it to you.
+m4-two-maps/a15b.mp3	narrator	After a long time, he puts down the spoon and comes back. The dragon puts its nose on the first map. Then it looks up.
 m4-two-maps/a16.mp3	dragon	Edd! Come and look! Your boat is on this map!
 m4-two-maps/a17.mp3	narrator	Edd comes in. The dragon shows him the first map. There is a small boat on the line. Edd touches it very softly.
 m4-two-maps/a18.mp3	edd	This is very good. It was a cold winter day. A man sat in my boat and made a map. He asked me, "Is the river always here?"
@@ -6487,7 +6540,7 @@ m4-two-maps/a21.mp3	narrator	The old man picks up his nails. Then he gets a chai
 m4-two-maps/b01.mp3	narrator	The next day, you find the big white stone. The old map says, "Walk thirty steps east. The boats stop there."
 m4-two-maps/b03.mp3	dragon	Wait! In the morning, the sun is in the east! That way is west. We will walk home!
 m4-two-maps/b04.mp3	sylvie	The morning sun is in the east. If it is on your right, you look north. Turn. Yes, look at the sun.
-m4-two-maps/b05.mp3	narrator	You walk to the sun and count. The dragon counts, too. His legs are short, so his number is bigger. Thirty! But there is only grass.
+m4-two-maps/b05.mp3	narrator	You walk to the sun and count. The dragon counts, too. Its legs are short, so its number is bigger. Thirty! But there is only grass.
 m4-two-maps/b06.mp3	sylvie	Was the man who made the map very tall? Then his thirty steps are longer than yours.
 m4-two-maps/b07.mp3	narrator	The old man is here, too. He starts to walk. He does not look down. At thirty, he stops. "Here," he says.
 m4-two-maps/b08.mp3	dragon	How do you know? You did not look at the map!
@@ -6496,6 +6549,8 @@ m4-two-maps/b10.mp3	narrator	You all dig. Then you hit some wood. It is a thick,
 m4-two-maps/b10b.mp3	dragon	It is real! There was a small dot on the map. And here it is, in the ground!
 m4-two-maps/b10c.mp3	sylvie	Long ago, someone sat here and put that dot on the map.
 m4-two-maps/b11.mp3	edd	This is where I tie my boat! How strange. Who put the ground on top of it?
+m4-two-maps/b10d.mp3	finn	Old wood! How much? I know, I know. Not for sale. I just like to ask.
+m4-two-maps/b10e.mp3	edd	You can't buy it. The boat needs it. Your boat can use it, too.
 m4-two-maps/b12.mp3	narrator	Edd finds a small piece of old rope. He ties it on the post. He ties it in his strange way. Then he looks at it for a long time.
 m4-two-maps/b13.mp3	narrator	There is a big, flat stone near the posts. It is a cover. They push it a little. Cool air comes up. It is dark down there.
 m4-two-maps/b14.mp3	dragon	Something smells sweet in there!
@@ -6508,7 +6563,7 @@ m4-two-maps/b20.mp3	boot-soldier	Everyone had a bucket. The children, too. Someo
 m4-two-maps/b21.mp3	narrator	He never talks this much. Then he gives some bread to the dragon. "You did good work," he says. The dragon is very happy.
 m4-two-maps/c01.mp3	narrator	That afternoon, you hear a sound. The round stones are rolling! No one is pushing them. They go south. Then they turn and come back.
 m4-two-maps/c02.mp3	dragon	There is something in the stones! It is long! It is swimming!
-m4-two-maps/c03.mp3	narrator	A big snake looks up. It is blue and grey. It is very dry. "Excuse me," it says. "Where is the water?"
+m4-two-maps/c03.mp3	narrator	A big snake looks up. It is blue and gray. It is very dry. "Excuse me," it says. "Where is the water?"
 m4-two-maps/c04.mp3	edd	Oh, it is you. It asks me every day. And I always say, "You are in the water."
 m4-two-maps/c05.mp3	narrator	"Thank you," says the snake. It swims a little. The stones are hard and dry. It asks again, "Where is the water?"
 m4-two-maps/c06.mp3	sylvie	There are some words on its head. They are almost gone. It lost its name. Look out! Here comes its tail!
@@ -6518,6 +6573,7 @@ m4-two-maps/c11.mp3	narrator	"It took twenty years to go that far," you say. "Oh
 m4-two-maps/c12.mp3	narrator	"An old woman lived here," says the snake. "Every year, she put a stick by the water. Then she looked sad. I did not ask her why."
 m4-two-maps/c13.mp3	sylvie	But it is all white over there. How will you get to the river?
 m4-two-maps/c14.mp3	narrator	The snake puts its head on the stones. You listen, too. Far down, there is water. It is still going to the river.
+m4-two-maps/c14a.mp3	narrator	You open your notebook. "Write the sound first," the old man said. You listen again, and you write: very thin, always going.
 m4-two-maps/c15.mp3	dragon	When you get there, look for Edd's family! Tell them he rows every day!
 m4-two-maps/c16.mp3	narrator	The snake says yes. It goes down between the stones. The sound goes east, and then it stops. Edd takes off his hat and waves.
 m4-two-maps/c17.mp3	boot-soldier	Ask the people by the river. An old woman put her stick there every year. But who did she tell?
@@ -6526,7 +6582,7 @@ m4-two-maps/c19.mp3	sylvie	Are you not going to bed? Look, there is wax on the m
 m4-two-maps/c20.mp3	boot-soldier	Just a little more. If I look long enough, I may remember. That day, which way was the right way?
 m4-two-maps/d01.mp3	narrator	The next day, you stand on the stone steps. The boats stopped just down there. It is only six more steps.
 m4-two-maps/d02.mp3	narrator	You want to go down. Maybe there is a sign with the name. Maybe someone is waiting for Edd. Your foot is on step thirteen. You look back.
-m4-two-maps/d03.mp3	narrator	You think of Mira. You think of Nora. You did not ask them first. You think of Barken. You did not ask him, too.
+m4-two-maps/d03.mp3	narrator	You think of Mira. You think of Nora. You did not ask them first. You think of Barken. You did not ask him, either.
 m4-two-maps/d03b.mp3	narrator	Every time, someone else was hurt. So this time you sit down. "I want to go," you say. "But I will ask you all first."
 m4-two-maps/d04.mp3	dragon	What is for dinner?
 m4-two-maps/d05.mp3	sylvie	Edd wants to make shell soup. But we only have shells. So it is onion soup.
@@ -6661,6 +6717,8 @@ m4-waiting-cabinet/b15.mp3	narrator	Nora draws the last line on the floor.
 m4-waiting-cabinet/b16.mp3	apprentice	You will not tell anyone, will you?
 m4-waiting-cabinet/b17.mp3	narrator	You say no. You mean it.
 m4-waiting-cabinet/c01.mp3	narrator	What can you do now? The dragon says, "Ask the sheep!"
+m4-waiting-cabinet/c01a.mp3	narrator	After four days, eight sheets are safe. "You must say why," says the big girl. She puts a list on the wall.
+m4-waiting-cabinet/c01b.mp3	narrator	The big girl reads it. She does not say no again. She puts a clean stone on the sheets, so the wind can't take them.
 m4-waiting-cabinet/c02.mp3	narrator	One day, you find a burned paper. Only two lines are left.
 m4-waiting-cabinet/c03.mp3	narrator	It says, "About three hundred people. We have no names."
 m4-waiting-cabinet/c04.mp3	apprentice	They had no names. Did the names come later?
@@ -6679,6 +6737,11 @@ m4-waiting-cabinet/c16.mp3	narrator	You tell her. She looks surprised.
 m4-waiting-cabinet/c17.mp3	apprentice	He said "about"? ... Did you hear him right?
 m4-waiting-cabinet/c18.mp3	narrator	She knows a man like him. He never says "about".
 m4-waiting-cabinet/c19.mp3	narrator	"Who?" you want to ask. But she counts her paper again.
+m4-waiting-cabinet/c19a.mp3	narrator	You put ninety-nine bits of skin on the grass. One bit is one person. The little worker comes to help.
+m4-waiting-cabinet/c19b.mp3	paper-boy	He sells candy. He keeps ducks. He's afraid of thunder. His wife isn't!
+m4-waiting-cabinet/c19c.mp3	narrator	He stops at twenty-three. Nora stops at thirty-one. There are still sixty-eight more. The sheep smells every one.
+m4-waiting-cabinet/c19d.mp3	apprentice	Someone there is afraid of thunder, too. ... I'm sure.
+m4-waiting-cabinet/c19e.mp3	narrator	You count them again. Ninety-eight. You all look and look. The last one is under the dragon's foot. "I was keeping him company," it says.
 m4-waiting-cabinet/c20.mp3	narrator	At night you sit by the new pond with Sylvie.
 m4-waiting-cabinet/c21.mp3	sylvie	He said that?
 m4-waiting-cabinet/c22.mp3	narrator	You say yes. Sylvie throws a small stone.

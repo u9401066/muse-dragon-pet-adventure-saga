@@ -568,6 +568,18 @@
       "type": "narration",
       "text": "「老大，你請人代筆，要記得給人家錢。」",
       "en": "\"Did you ask someone to write this? Please pay him.\"",
+      "next": "c07a"
+    },
+    "c07a": {
+      "type": "narration",
+      "text": "「錢」那個字旁邊有三個小黑點。爸爸想不起來怎麼寫的時候，就會拿筆尖一直點著紙，等那個字自己出來。這一次，他等了很久。",
+      "en": "There are three black dots next to one word. Dad does that when he can't remember a word. He waits, and taps the paper with his pen.",
+      "next": "c07b"
+    },
+    "c07b": {
+      "type": "narration",
+      "text": "最旁邊還有露露擠進來的一行：「爸爸問我錢怎麼寫，媽媽不在家，我說我也不會，他就去問隔壁的隔壁。」那一行寫得太斜，最後一個字掉到邊邊外面去了。",
+      "en": "Lulu wrote a line, too. \"Dad asked me how to write it. Mom was out. I didn't know. So he asked the neighbor's neighbor.\"",
       "next": "c08"
     },
     "c08": {
@@ -700,6 +712,63 @@
       "speaker": "old-penman",
       "text": "有人回信，真好。",
       "en": "It is good to get an answer.",
+      "next": "c27a"
+    },
+    "c27a": {
+      "type": "narration",
+      "text": "箱子還開著。剛才那枚銅板滾進蓋子的夾層，你伸手去撿，摸到一本小簿子，只有手掌那麼大，封面寫著：「改字簿」。你問他可不可以看。",
+      "en": "The coin falls into the case. You find a very small book there.",
+      "next": "c27b"
+    },
+    "c27b": {
+      "type": "line",
+      "speaker": "old-penman",
+      "text": "看吧。改一個字，記一行。改以前，要先問那個字是誰的。",
+      "en": "Go on, read it. First I asked, \"Whose word is this?\" Then I fixed it.",
+      "next": "t03"
+    },
+    "t03": {
+      "type": "tale",
+      "title": "改字簿",
+      "text": "【第一年冬天】\n　　水圳的契約，「左」改成「右」。問過：兩位村長。兩個人都說是，說完就跑去看水了。\n\n【第二年秋天】\n　　橋頭的牌子，「八輛車」改成「三輛車」。問過：每天過橋賣西瓜的人。他說難怪，他一上去，橋就會叫。\n\n【第三年春天】\n　　一個孩子的戶口簿，「阿正」寫成了「阿止」。問過：他自己。他說對，這才是我。說完，他在旁邊又寫了一個，寫得比我的還大。\n\n【第五年夏天】\n　　燈塔的潮水表，晚了一個鐘頭。問過：看燈的人。他在睡覺，我把他搖醒才問的。\n\n【第七年冬天】\n　　藥鋪的欠帳，阿水欠「三十」，其實是「十三」。問過：阿水。他請我吃一碗麵，自己坐在旁邊看，他說他太高興了，吃不下。\n\n【第八年】\n　　三個村子的田契，一共四十個字。問過：其中一位村長。那天下雨，種田的人都沒有來。\n\n【第十一年】\n　　一車簿子，三百零二個字。問過：送簿子來的人。他說他只管送。\n\n【第十二年】\n　　一車簿子，四百六十個字。還沒有問。",
+      "glossary": [
+        {
+          "word": "戶口簿",
+          "meaning": "寫著一家有哪些人、叫什麼名字的簿子"
+        }
+      ],
+      "next": "t04"
+    },
+    "t04": {
+      "type": "tale",
+      "title": "沒有戴帽子的字",
+      "text": "你指著第三年春天那一行，問他阿正是誰。老先生把筆放下來。\n\n「我走到一個山腳下的村子，」他說，「學校外面坐著一個男孩，背靠著牆。裡面在念書，他就在外面跟著念，念得比裡面的人還大聲。」\n\n「他為什麼不進去？」\n\n「我也這樣問他。他說，簿子上沒有他。」\n\n簿子上有一個阿止，沒有阿正。老師說，等那個阿止來了，書就發給他。阿止一直沒有來。阿正的媽媽去問過三次，管簿子的人說，簿子不會錯，也許是妳記錯了。他就在牆外面坐了三年。\n\n改簿子的地方在鎮上，要走兩天。那個孩子牽著老先生的袖子，一路上都在念自己的名字，怕到了那裡，大人一問，他就說不出來。\n\n簿子打開了。老先生沒有先動筆，他把簿子轉過去，指著那個字問：「這個是你嗎？」\n\n阿正看了好久。\n\n「差一點點，」他說，「他沒有戴帽子。」\n\n你在手心上寫了一個「止」，又寫了一個「正」，笑了出來。真的，就差頭頂上那一橫。\n\n「我就幫他把帽子戴上去了。」老先生說。\n\n「後來呢？」\n\n「後來我陪他走回去。第二天早上，老師點名，點到阿正。」老先生用手指在桌上輕輕敲了一下，「他喊『有』，喊得好大聲，隔壁的雞全部飛到屋頂上。我那時候已經走到村子外面了，還聽得見。」",
+      "next": "c27c"
+    },
+    "c27c": {
+      "type": "narration",
+      "text": "你把最後兩頁又看了一次。前面有人搖醒看燈的人，有人在旁邊寫大大的字，後面只剩下數目。你問他，第十二年那些，為什麼還沒有問？",
+      "en": "The first pages have people in them. The last pages only have numbers. \"Why didn't you ask?\" you say.",
+      "next": "c27d"
+    },
+    "c27d": {
+      "type": "line",
+      "speaker": "old-penman",
+      "text": "我問完一個人，門口又多了三車。字錯了，不能一直等人。",
+      "en": "I asked one man, and three more carts came. Wrong words can't wait.",
+      "next": "c27e"
+    },
+    "c27e": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "可是阿正很高興啊。你有問他，他才會寫那麼大。",
+      "en": "But Zheng was happy! You asked him, so he wrote it big.",
+      "next": "c27f"
+    },
+    "c27f": {
+      "type": "narration",
+      "text": "小龍是在樓梯口說的。老先生把簿子拿過去，翻回第三年那一行，看了一會兒，才放進夾層。箱子扣起來，卡、卡。他叫你去寫回信，不要讓家裡等。",
+      "en": "He looks at the third year for a while. Then he closes the case. \"Go and write home,\" he says.",
       "next": "c28"
     },
     "c28": {
@@ -738,12 +807,45 @@
       "type": "narration",
       "text": "信的最後，你想了很久，把最好的一句話放在那裡。寫完，你念了一遍給小龍聽。小龍說，那你見過很多人嗎？你說，很多。",
       "en": "You write the best line at the end.",
+      "next": "c31a"
+    },
+    "c31a": {
+      "type": "narration",
+      "text": "小學徒搬了一個木箱，坐到你對面。代書攤的故事，他也聽你說過了。他在桌上放了一顆蛋，還溫溫的，問你可不可以幫他代筆。",
+      "en": "The little worker sits down in front of you. He puts an egg on the table. He wants a letter, too.",
+      "next": "c31b"
+    },
+    "c31b": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "text": "寫給我阿公。就寫……這裡的湯很好喝。",
+      "en": "It's for my grandpa. Just write ... the soup is good here.",
+      "next": "c31c"
+    },
+    "c31c": {
+      "type": "narration",
+      "text": "「還有呢？」你問。他說沒有了，這樣就好。你低頭看桌子底下，他的兩隻鞋子靠得緊緊的，鞋尖對著鞋尖。你把字寫大一點，邊上留了好寬的一條白。",
+      "en": "\"What else?\" you ask. \"Nothing,\" he says. You look under the table at his shoes. You write big words and leave a wide side.",
+      "next": "c31d"
+    },
+    "c31d": {
+      "type": "narration",
+      "text": "寫完，你從頭念給他聽，問他：「這樣寫，是不是你的意思？」他點點頭，點到一半又抬起來，說要再加一句：「湯裡面有蘿蔔。」",
+      "en": "You read it to him. \"Is this what you want to say?\" He says yes. Then he wants one more line about radishes.",
+      "next": "c31e"
+    },
+    "c31e": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "expr": "excited",
+      "text": "我阿公最討厭蘿蔔了。他看到，一定會寫信來罵我！",
+      "en": "Grandpa hates radishes. He will write back and scold me!",
       "next": "c32"
     },
     "c32": {
       "type": "narration",
-      "text": "你還沒有把信封好，窗戶外面有人大叫。接著是第二個，第三個，學徒們從溪邊跑回來，圍裙飛得好高。",
-      "en": "Then someone shouts outside. The young workers are running!",
+      "text": "他說完，抱起桶子，倒碎皮去了。你還沒有把信封好，窗戶外面有人大叫。接著是第二個，第三個，學徒們從溪邊跑回來，圍裙飛得好高。",
+      "en": "He takes his bucket and goes out. Then someone shouts outside. The young workers are running!",
       "next": "c33"
     },
     "c33": {
