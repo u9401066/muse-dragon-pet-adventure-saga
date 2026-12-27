@@ -1,4 +1,4 @@
-import { routeTo, step, TILE } from '../../../src/engine/map.ts';
+import { isBlocked, routeTo, step, TILE } from '../../../src/engine/map.ts';
 import type { Zone } from '../../../src/content/schema.ts';
 
 export type Stop = {x: number; y: number; bend?: boolean};
@@ -21,11 +21,22 @@ export function patrol(zone: Zone, foot: Stop, path?: readonly (readonly [number
   const stops = [foot];
   if (!path?.length) return stops;
   const points = path.map(([c,r]) => ({x:(c+.5)*TILE,y:(r+.5)*TILE}));
-  for (const to of [...points,foot]) {
+  for (const target of [...points,foot]) {
     const from = stops[stops.length-1]!;
+    let to = target;
+    // 長椅、分湯桌等占住原定停靠點時，在旁邊停。不能選自己已站的格子。
+    const col = Math.floor(to.x/TILE), row = Math.floor(to.y/TILE);
+    if (target !== foot && isBlocked(zone,col,row)) {
+      const around: [number,number][] = [[col-1,row],[col+1,row],[col,row-1],[col,row+1]];
+      const goals = around.filter(([c,r]) => !stops.some(s =>
+        s.x === (c+.5)*TILE && s.y === (r+.5)*TILE));
+      const near = routeTo(zone,from.x,from.y,goals).at(-1);
+      if (!near) continue;
+      to = {x:near[0],y:near[1]};
+    }
     if (!clear(zone,from,to)) {
       const way = routeTo(zone,from.x,from.y,[[Math.floor(to.x/TILE), Math.floor(to.y/TILE)]]);
-      if (!way.length) continue; // 終點被佔用，暫時略過這一站。
+      if (!way.length) continue;
       for (let i=1; i<way.length-1; i++) {
         const [px,py] = way[i-1]!, [nx,ny] = way[i+1]!;
         if (px === nx || py === ny) continue;

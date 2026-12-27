@@ -71,3 +71,24 @@ test('十一頭驢子上場後，葛蘭能繞過蒂爾達到西側，再走回�
     expect(Math.hypot(end.x-pos.x,end.y-pos.y)).toBeLessThan(.01);
   }
 });
+
+test('長椅、分湯桌或滾輪子的空地占住停靠點時，保留巡路並停在旁邊', async () => {
+  for (const [name,id,actor] of [
+    ['tide-tower','q6-lamp-too-bright','las'],
+    ['silent-granary','q5-three-ladles','mira'],
+    ['road-tower','q6-two-families-one-cart','elsa'],
+  ] as const) {
+    const raw = zoneSchema.parse(await Bun.file('src/content/maps/'+name+'.json').json());
+    const quest = questSchema.parse(await Bun.file('src/content/quests/'+id+'.json').json());
+    const p = defaultSave().progress;
+    p.story[id] = {beat:1,at:quest.beats[0]!.at,ending:null,turns:[]};
+    const town = dress(present(raw,true),[quest],p);
+    const o = town.objects.find(o => o.id === actor)!;
+    const home = {x:(o.at[0]+.5)*TILE,y:(o.at[1]+.5)*TILE};
+    const stops = patrol(town,home,o.path).filter(s => !s.bend);
+    expect(stops.length).toBe(1+o.path!.length);
+    const [x,y] = o.path!.at(-1)!, last = stops.at(-1)!;
+    expect(Math.abs(last.x/TILE-.5-x)+Math.abs(last.y/TILE-.5-y)).toBe(1);
+    expect(last).not.toEqual(home);
+  }
+});
