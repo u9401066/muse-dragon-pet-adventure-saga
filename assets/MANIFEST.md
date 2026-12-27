@@ -2818,7 +2818,7 @@
 | `scenes/m6-one-list--c13a.webp` | 〈一本簿子記不完兩千人〉c13a | 1080×720 WebP，不透明 | 186348 | `b94be05908b80bd583801ce57527b17769537bd4890ccb7f8e68cd180888a335` | ImageGen 原創、ImageMagick 製版。葛蘭把小簿子放到你的厚簿子旁邊。小簿子的封角都磨圓了。 |
 | `scenes/m6-nine-days-grain--a03.webp` | 〈葛蘭算出九天的糧〉a03 | 1080×720 WebP，不透明 | 146522 | `3a22c3de396d5ae6dc32dd1602931edf143c8ebc408a13be63c805fcbdc3ad36` | ImageGen 原創、ImageMagick 製版。葛蘭的兩隻手肘，剛好擱在桌面磨白的那兩塊地方。 |
 | `scenes/m6-nine-short--a07.webp` | 〈還有九袋沒有回來〉a07 | 1080×720 WebP，不透明 | 160390 | `8a9c3b01ae15b5614e75b5efaa3646a91720dc839367483938fda3dbee357807` | ImageGen 原創、ImageMagick 製版。葛蘭彎下腰，摸了摸麻袋上歪歪斜斜的補線。 |
-| `scenes/m6-forty-sacks--b08d.webp` | 〈一夜少了四十袋〉b08d | 1080×720 WebP，不透明 | 134364 | `4053751ded3ac0ed63acd0a547f2d72417e8cd7700eb1e8042857e9866d7948e` | ImageGen 原創、ImageMagick 製版。小女孩把木匙還給拉斯。剛才指著他的人，把手插進了口袋。 |
+| `scenes/m6-forty-sacks--b08d.webp` | 〈一夜少了四十袋〉b08d | 1080×720 WebP，不透明 | 132420 | `1e275d7dd7b495c8b0e35eebb4efb4bb8785116a49560f5635e25524f43f5f65` | ImageGen 原創、ImageMagick 製版。小女孩把木匙還給拉斯。剛才指著他的人，把手插進了口袋。 |
 | `scenes/m6-own-walls--b01.webp` | 〈湯瑪把數目寫在牆上〉b01 | 1080×720 WebP，不透明 | 195610 | `d6c66878b94b781a26c10dfa2a7070b47607c3fe11101d2a16b9c03945d55ce7` | ImageGen 原創、ImageMagick 製版。湯瑪摸到鎮名旁邊那塊空白的石頭，輕輕吹去上面的灰。 |
 | `scenes/m6-eighty-rings--a14.webp` | 〈兩千人分成八十圈〉a14 | 1080×720 WebP，不透明 | 215080 | `2e8c2f08665de3c4c387b1222fdfd4286deeee09adb221362672f863803d3fe1` | ImageGen 原創、ImageMagick 製版。大圈裡有五個小圓點，其中兩個塗黑了。葛蘭又在圈外劃了兩條線，一長一短。 |
 | `scenes/m7-before-daybreak--h4.webp` | 〈碼頭上念一百二十一個名字〉h4 | 1080×720 WebP，不透明 | 167534 | `3e0aaa74cff8a41b7dc0cee8b83f3154d328d73fa305205660cc1577c5a69f45` | ImageGen 原創、ImageMagick 製版。汀娜在船頭擱下一顆用紅紙包的糖，港邊的燈火映在水裡。 |
@@ -2838,6 +2838,12 @@
 | `scenes/q4-bottled-fog--t01.webp` | 〈芬恩賣瓶裝的霧〉t01 | 1080×720 WebP，不透明 | 198734 | `d23c26a81836d3c42f4f01b54b0a7bc6ec9268d87c2397be638c2018fb6504b2` | ImageGen 原創、ImageMagick 製版。小水手拍了拍倒過來的空瓶子，芬恩伸出雙手接霧，幼龍指著地上。 |
 | `scenes/q4-counting-bowls--c02.webp` | 〈小學徒接著數碗〉c02 | 1080×720 WebP，不透明 | 174842 | `b96e4b17fcf381ff076b0bbf739fcf9f78a828101fac080d259c2a9c56567b41` | ImageGen 原創、ImageMagick 製版。小學徒的手停在第九個碗旁邊。最後那個有缺口的碗，裡面空空的。 |
 | `scenes/q4-bell-company--c02a.webp` | 〈大家輪流陪霧鐘聊天〉c02a | 1080×720 WebP，不透明 | 206814 | `bbee9ecb2dce979ae2936381f5d1ad04cf2751448d9aa3679e6c896c57a76348` | ImageGen 原創、ImageMagick 製版。你緊緊抱住晚鐘，小水手用指節輕輕碰了一下，幼龍張大了嘴。 |
+| `scenes/q4-ask-the-captain--a01.webp` | 〈不要摸船長的頭〉a01 | 1080×720 WebP，不透明 | 210682 | `ac176aa50c3873c3fe65ede43152be697180474a08fd9406b533587c43e140f2` | ImageGen 原創、ImageMagick 製版。拉斯蹲在甲板上伸手等灰貓聞，老水手和芬恩排在他身後。 |
+| `scenes/q4-ask-the-captain--t01.webp` | 〈不要摸船長的頭〉t01 | 1080×720 WebP，不透明 | 187458 | `9d205b6cabb0975428cf3c193e3e6c446a3cb8869cbd260d9ca56447141a9585` | ImageGen 原創、ImageMagick 製版。小水手舉起胸前的木牌，拉斯的手停在他的鬈髮上方。 |
+| `scenes/q4-captains-cushion--a04.webp` | 〈船長的墊子沒有寄回來〉a04 | 1080×720 WebP，不透明 | 200364 | `22b22b75ea4f971ac5f0bd6db2bb7f05e60bd58d9e802b624367ebbf92936249` | ImageGen 原創、ImageMagick 製版。小水手拿起信，壓信的石頭放在一旁，灰貓從空木箱裡抬起頭。 |
+| `scenes/q4-captains-cushion--t01.webp` | 〈船長的墊子沒有寄回來〉t01 | 1080×720 WebP，不透明 | 190258 | `1d0008756ebb2bc8e0b2bf31ee2695a3fed93628e42cdf288f3e5e54fcc958dc` | ImageGen 原創、ImageMagick 製版。船長在有釦子的新墊子上坐下，小水手摀住嘴，轉過頭來看你。 |
+| `scenes/q4-captain-storm--t01.webp` | 〈史東船長遇到 storm〉t01 | 1080×720 WebP，不透明 | 200646 | `b22e2f8bd00ba87d3e96127bfcc68adae671bd89d7be77755594e1f877dd1139` | ImageGen 原創、ImageMagick 製版。拉斯瞇起眼睛看炭筆畫，躺在床上的怪物背上兩面帆、頭上一面帆，手裡端著熱茶。 |
+| `scenes/q4-captain-storm--t02.webp` | 〈史東船長遇到 storm〉t02 | 1080×720 WebP，不透明 | 196192 | `afff32dbc959f0b863c5c4d083ee9f7763ee06538a8958febedebc83556040de` | ImageGen 原創、ImageMagick 製版。三十九年前，窗外大風大雨，三個水手敲鍋唱歌，史東船長翻過身繼續睡。 |
 | `scenes/ch-g3-millstone-wall--p01.webp` | 三上〈牆縫裡的信〉閱讀頁 | 1080×720 WebP，不透明 | 210122 | `7f5b42d8bc3a6842094ccdcd83c7efb99a477671f3a6bc29114396cd3d0367a0` | ImageGen 原創、ImageMagick 製版。孩子拿到的信，右上角覆灰泥，信文由遊戲排版 |
 | `scenes/ch-g3-millstone-wall--n08.webp` | 三上〈牆上的數字〉轉折 | 1080×720 WebP，不透明 | 216292 | `ab45c23350dca05ed44fd357b2e797f91e3d90cb915f3e144146bcd1045794c0` | ImageGen 原創、Sharp 製版。半邊褪白的石牛踏出磨坊，蘿絲護著小布躲到屋簷下 |
 | `scenes/ch-g3-millstone-wall--n12d.webp` | 三上〈牆上的數字〉結局 | 1080×720 WebP，不透明 | 217458 | `78bd32c9e9844ff714d1ad71a5635d1a3307645440db4368cb6a9f695b7ede87` | ImageGen 原創、Sharp 製版。石階午餐，湯瑪捧碗，蘿絲看著小布分半塊麵包給幼龍 |
