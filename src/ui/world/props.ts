@@ -229,7 +229,7 @@ export class Props {
       const old = w.size * 0.8, y = w.y - w.size * 0.55;
       put(w.text, y, old, anew.strike ? 'rgba(31,20,10,.6)' : '#1f140a');
       if (anew.strike) { g.strokeStyle = '#1f140a'; g.lineWidth = w.size * 0.09; g.lineCap = 'round'; const half = w.text.length * old * 0.53; g.beginPath(); g.moveTo(w.x - half, y + 5); g.lineTo(w.x + half, y - 5); g.stroke(); }
-      put(anew.text, w.y + w.size * 0.62, anew.strike ? w.size * 1.12 : w.size * 0.44, anew.strike ? '#120b05' : '#3b342c');
+      put(anew.text, w.y + w.size * 0.62, anew.strike ? w.size * 1.12 : w.size * 0.54, anew.strike ? '#120b05' : '#3b342c');
       return el;
     });
   }
