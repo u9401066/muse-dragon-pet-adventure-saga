@@ -2746,6 +2746,15 @@
 | `scenes/m7-late-ferry--b04.webp` | 〈芬恩去對岸接珂拉〉b04 | 1080×720 WebP，不透明 | 168462 | `d6d6fade98311f61d0585ff152e2e63302e7b2f19d977a5ba0d0042a4867b0c7` | ImageGen 原創、ImageMagick 製版。船在月下轉了彎，船槳劃過的水上還留著一排凹痕。 |
 | `scenes/m7-five-doors--c07.webp` | 〈五扇門最底下的字〉c07 | 1080×720 WebP，不透明 | 218436 | `f5d3418f461a6f60b8a82d49c530b821ff2012f56e8980afefe5a6c8b85f9d2c` | ImageGen 原創、ImageMagick 製版。佩格把洗過的空麻袋放在糧倉第一格，輕輕拍平。 |
 | `scenes/m7-pass-the-papers--c03.webp` | 〈五張紙在桌上傳一圈〉c03 | 1080×720 WebP，不透明 | 200972 | `8ece40116b6503d5e933b4dc5f71e6f097d3b99f6a5c40361c3539cd725553a0` | ImageGen 原創、ImageMagick 製版。葛蘭擱下筆，桌邊的人都伸手可及。 |
+| `scenes/m7-two-sheets--a16c.webp` | 〈兩張紙放過一夜〉a16c | 1080×720 WebP，不透明 | 216596 | `8b9f82ba6943f557eee75232d5c2d6514b2f77b7aa28eda296887647dbde7aa0` | ImageGen 原創、ImageMagick 製版。兩張紙壓在扁石下，小布用打了補丁的手肘輕輕碰你。 |
+| `scenes/m7-wrong-word--b12.webp` | 〈黑板上那個錯字〉b12 | 1080×720 WebP，不透明 | 193420 | `ad65687ec98d72086d002181005094e336ce0acffd708b59ee374341a3a76d29` | ImageGen 原創、ImageMagick 製版。桌腳一把勺子，手指摸到桌板刻痕，小龍趴在裡頭。 |
+| `scenes/m6-thirty-nine--b08.webp` | 〈賽勒斯叫出三十九個人〉b08 | 1080×720 WebP，不透明 | 192306 | `751ece2010324ceb1c96e3c0b3ca4f1247a4bc2882e4abe1c636bfc18270fef9` | ImageGen 原創、ImageMagick 製版。賽勒斯攤開右手，微彎的指頭和掌紋染著陳年的墨。 |
+| `scenes/m6-thirtieth-name--b16.webp` | 〈寫到第三十個名字〉b16 | 1080×720 WebP，不透明 | 178326 | `2db043ec74e8c9ba1ad9d42bdc15166968fac9cfb764801ec1c26871dcf39757` | ImageGen 原創、ImageMagick 製版。港口桌上擱下的炭筆，指尖沾滿炭粉。 |
+| `scenes/m6-first-fire--b01.webp` | 〈伊蓮自己點了警火〉b01 | 1080×720 WebP，不透明 | 205320 | `304004d5607b46d26204d8aa616874959485cf41e9fd003bb6bdf3e5d9062a5b` | ImageGen 原創、ImageMagick 製版。星塔雪地裡，伊蓮手持打火石，火臺上乾柴堆好卻還沒有點亮。 |
+| `scenes/m6-i-do-not-agree--t02.webp` | 〈羅德交出關門的鑰匙〉t02 | 1080×720 WebP，不透明 | 201446 | `7b9f9d7ec3424ac6362b82a4e87cb86dee76a22d14fde1b1942f2c7064d907a6` | ImageGen 原創、ImageMagick 製版。羅德從衣領拉出皮繩，衣襟前垂著一把磨圓齒的長鐵鑰匙。 |
+| `scenes/m3-home-lamps--t01.webp` | 〈數到第四十一盞燈〉t01 | 1080×720 WebP，不透明 | 200694 | `6ace19f9107005d2c6c2b6956a961bd0f212d2055f6889cf15deb5051956a034` | ImageGen 原創、ImageMagick 製版。黃燈從塔邊一路亮到東門，威廉在街燈下等孩子。 |
+| `scenes/m3-home-lamps--t02.webp` | 〈數到第四十一盞燈〉t02 | 1080×720 WebP，不透明 | 201684 | `e54f2017529b28ac95e8c40fdd29ede43981920886c82e0a8d96ed82cc51fc11` | ImageGen 原創、ImageMagick 製版。媽媽翻開斗篷領子給幼龍看，桌上的蠟燭快燒完了。 |
+| `scenes/m3-thirty-steps--t01.webp` | 〈三十步外的雪堆〉t01 | 1080×720 WebP，不透明 | 209032 | `711974b3db15a93eca679d28b5320c032c9930d5bf216cbd26821d95081f078c` | ImageGen 原創、ImageMagick 製版。大雪裡，年輕的羅德提著燈，伸出手拉抱著襪子的哨兵。 |
 | `scenes/ch-g3-millstone-wall--p01.webp` | 三上〈牆縫裡的信〉閱讀頁 | 1080×720 WebP，不透明 | 210122 | `7f5b42d8bc3a6842094ccdcd83c7efb99a477671f3a6bc29114396cd3d0367a0` | ImageGen 原創、ImageMagick 製版。孩子拿到的信，右上角覆灰泥，信文由遊戲排版 |
 | `scenes/ch-g3-millstone-wall--n08.webp` | 三上〈牆上的數字〉轉折 | 1080×720 WebP，不透明 | 216292 | `ab45c23350dca05ed44fd357b2e797f91e3d90cb915f3e144146bcd1045794c0` | ImageGen 原創、Sharp 製版。半邊褪白的石牛踏出磨坊，蘿絲護著小布躲到屋簷下 |
 | `scenes/ch-g3-millstone-wall--n12d.webp` | 三上〈牆上的數字〉結局 | 1080×720 WebP，不透明 | 217458 | `78bd32c9e9844ff714d1ad71a5635d1a3307645440db4368cb6a9f695b7ede87` | ImageGen 原創、Sharp 製版。石階午餐，湯瑪捧碗，蘿絲看著小布分半塊麵包給幼龍 |
