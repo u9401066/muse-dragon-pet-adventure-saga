@@ -69,7 +69,7 @@ function Christen({ node, back, onDone }: Writing) {
 export function AskName({ onSkip }: { onSkip: () => void }) {
   const { callDragon } = useContext(DeskContext), [text, setText] = useState('');
   return (
-    <section className="sheet write">
+    <section className="sheet low write">
       <h2 className="ask">要不要替牠取個名字？</h2>
       <p className="soft">現在大家都叫牠{DRAGON}。你可以替牠取一個自己的名字，也可以先不要。以後點左下角的旅伴，在「狀態」頁也能取。</p>
       <NameLine label="龍的名字" text={text} onText={setText} empty="你想怎麼叫牠" />
