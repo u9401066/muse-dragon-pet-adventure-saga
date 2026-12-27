@@ -1,0 +1,22 @@
+{
+ "zone": "pear-pass",
+ "stages": [
+  {"share": 0, "text": "大門關著，石頭摸起來冷冷的。巴特在長桌上擺碗，擺得很大聲，擺完數一數，又多擺了兩個。", "see": ["長桌上的鍋子冒著煙", "一隻瓢蟲在石縫裡走", "帳篷的繩子上晾著襪子", "井邊的人在打水"]},
+  {"share": 0.33, "text": "門開了一扇。有人走到門檻那裡站一會兒，聽一聽，再走回來，把自己的碗洗乾淨。", "see": ["草地上多了一排靴印，通到門口", "木樁上停著一隻紅胸口的小鳥", "門軸抹了油，不再尖叫", "碟子裡的野莓少了一半"]},
+  {"share": 0.66, "text": "天剛亮，有人站在門口喊名字，喊完大家就去吃粥。有個小孩也喊了自己的名字，自己回答：「有！」", "see": ["草地踩出一條窄窄的路", "石屋的門口掛了拼布門簾", "長桌上有一碟野莓", "門邊的箱子裡放著大大小小的鞋"]},
+  {"share": 1, "text": "走回來的人，在門口排成一排刮鞋底。刮下來的泥堆成一小堆，有人在上面插了一根羽毛。", "see": ["兩個人可以並排走的土路", "井邊種了一排蔥", "孩子站在白線後面比誰喊得遠", "名冊旁邊有一盆黑黑的水", "巴特又多擺了兩個碗"]}
+ ],
+ "traces": [
+  {"id": "tr-gate-oil", "from": "done:ch-g7-our-side-latch", "kind": "prop", "sprite": "detail-dou-oil", "name": "門邊的油罐", "at": [20, 13], "size": [1, 1], "on": "pass-gate", "talk": ["門軸抹了油，開門的時候不再尖叫了。油是巴特從鍋子裡省下來的，所以大門聞起來有一點像煎餅。"], "art": null},
+  {"id": "tr-shoe-boxes", "from": "done:m7-boot-circles", "kind": "prop", "sprite": "detail-spare-boots", "name": "門邊的鞋子", "at": [14, 8], "size": [1, 1], "on": "gate-tower", "talk": ["架子上放著大大小小的鞋子，給走出來沒有鞋穿的人。每一雙裡面都塞了襪子。小龍一雙一雙聞過，說都洗過了。"], "art": "shoe-rack：兩層木架放四雙大小不同的鞋，鞋尖朝裡，最小的一雙歪著（1×1 格）"},
+  {"id": "tr-hand-towel", "from": "done:m7-count-yourselves", "kind": "prop", "sprite": "detail-wash-basin", "name": "洗手的水盆", "at": [13, 18], "size": [1, 1], "on": "camp-list", "talk": ["寫完名字的人在這裡洗手，水已經變黑了。毛巾上都是手印，大的小的疊在一起，最旁邊有一個是爪子。"], "art": null},
+  {"id": "tr-new-path", "from": "stage:1", "kind": "prop", "sprite": "detail-ruts", "name": "草地上的靴印", "at": [19, 16], "size": [1, 1], "talk": ["草地上有一排靴印，從營地通到門口。草只是彎下去，還沒有斷，太陽一晒，又慢慢站起來一點。"], "art": "path-bent：草地上一排靴印，草只是彎下去（貼地）（1×1 格）"},
+  {"id": "tr-new-path-2", "from": "stage:2", "kind": "swap", "sprite": "detail-ruts", "name": "窄窄的路", "replaces": "tr-new-path", "talk": ["靴印疊著靴印，草不再長回來了，變成一條窄窄的路。一個人走剛剛好，兩個人碰到，就要側著身子過。"], "art": "path-narrow：草地上一條窄窄的土路，鞋印疊著鞋印（貼地）（1×1 格）"},
+  {"id": "tr-new-path-3", "from": "stage:3", "kind": "swap", "sprite": "detail-ruts", "name": "踩寬的路", "replaces": "tr-new-path", "talk": ["路踩寬了，兩個人可以並排走。有人蹲在路中間撿石頭，一顆一顆放到旁邊，說晚上走路才不會踢到。"], "art": "path-wide：草地上一條可以兩人並排的土路，路邊堆著撿出來的小石頭（貼地）（1×1 格）"},
+  {"id": "tr-stake-robin", "from": "stage:1", "kind": "prop", "sprite": "npc-hawk", "name": "木樁上的小鳥", "at": [19, 11], "size": [1, 1], "on": "white-stakes", "talk": ["一隻紅胸口的小鳥，在每一根木樁上都停一下。停到最外面那一根，牠看了看前面，又飛回來了。"], "art": "robin-stake：一隻紅胸口的小鳥停在木樁頂上（1×1 格）"},
+  {"id": "tr-purple-berries", "from": "stage:1", "kind": "prop", "sprite": "detail-dish-prize", "name": "一碟野莓", "at": [11, 17], "size": [1, 1], "on": "cook-pot", "talk": ["碟子裡是山坡上摘的野莓。去摘的人說自己一顆也沒有吃，可是他一張開嘴，舌頭是紫色的。"], "art": "berry-dish：淺木碟裡裝著紫色野莓（1×1 格）"},
+  {"id": "tr-cloak-curtain", "from": "stage:2", "kind": "prop", "sprite": "detail-pass-cloth", "name": "拼布門簾", "at": [5, 7], "size": [1, 1], "on": "rest-house", "talk": ["石屋門口掛著一塊厚門簾，是六件破斗篷拼起來的。每一塊的味道都不一樣，有海，有馬，還有烤麵包。"], "art": "patch-curtain：門口掛著一塊厚門簾，用六塊不同顏色的舊斗篷拼成（1×1 格）"},
+  {"id": "tr-shout-line", "from": "stage:3", "kind": "prop", "sprite": "detail-floor-marks", "name": "比誰喊得遠", "at": [9, 22], "size": [1, 1], "talk": ["孩子站在白線後面喊自己的名字，比誰的回聲比較大。小龍也喊了一次，樹上的鳥全部飛走了，大家說不算。"], "art": "shout-line：草地上一條白粉線，線後面有幾對小腳印（貼地）（1×1 格）"},
+  {"id": "tr-well-onions", "from": "stage:3", "kind": "prop", "sprite": "detail-sprout-pot", "name": "井邊的蔥", "at": [8, 19], "size": [1, 1], "on": "pass-well", "talk": ["有人把吃剩的蔥頭插在井邊，三天就長了一根手指高。巴特每天來看，手上拿著剪刀，又忍住了。"], "art": null}
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "zone": "tide-tower",
+ "stages": [
+  {"share": 0, "text": "海風把敲釘子的聲音吹得到處都是。屋頂上站著一排海鷗，誰拿著魚走過去，牠們就一起轉頭。", "see": ["八條大船停在船塢裡", "貓坐在魚架下面，假裝看海", "有人在石階上數海草", "拉斯的豆子湯還有半鍋"]},
+  {"share": 0.34, "text": "船工坐在木板上吃午餐，開始問對方家裡有幾個人。有個人說七個，旁邊的人就把魚分他一半。", "see": ["草堆裡有三顆帶黑點的蛋", "孩子在石階上跳格子", "漁網旁邊多了兩團紅線", "木桌上有一杯蓋著盤子的茶"]},
+  {"share": 0.67, "text": "碼頭上有人認出別人的船了。「那個補丁是你的？」「對。你的桅杆怎麼還是歪的？」", "see": ["三隻小海鷗追著靴子啄", "大錨上掛著一串畫了船的木牌", "貓有自己的一鍋湯", "木板上排著手指長的小船"]},
+  {"share": 1, "text": "天一黑，塔上的燈就亮了。碼頭的孩子拿著自己的小提燈，一遮一放，也學它說 Hello。", "see": ["小海鷗排在木箱上學飛", "舊浮桶裡開著粉紅色的花", "有個男孩抱著洗衣盆往海邊走", "瑪芮的窗子開著", "每一條船都有人在喊名字"]}
+ ],
+ "traces": [
+  {"id": "tr-red-thread", "from": "done:ch-g6-eight-ships", "kind": "prop", "sprite": "detail-sewing-basket", "name": "三團紅線", "at": [25, 6], "size": [1, 1], "on": "dry-nets", "talk": ["漁網上插著一根補網的針，旁邊放著三團紅線，有兩團是別人送的。紙條上寫：“Not too tight.” 不要縫太緊。"], "art": null},
+  {"id": "tr-covered-tea", "from": "done:m6-thirtieth-name", "kind": "prop", "sprite": "detail-vote-jar", "name": "蓋著盤子的茶", "at": [8, 13], "size": [1, 1], "on": "pier-table", "talk": ["桌邊有兩個杯子，一個喝完了，一個還滿滿的。有人拿盤子把滿的那杯蓋起來，沙才不會吹進去。"], "art": "two-cups：兩個陶杯靠在一起，都冒著一點熱氣（1×1 格）"},
+  {"id": "tr-night-blanket", "from": "done:m6-twelve-years", "kind": "prop", "sprite": "detail-door-bench", "name": "椅子上的毯子", "at": [2, 5], "size": [1, 1], "room": "lamp-room", "on": "lamp-chair", "talk": ["椅子上多了一條厚毯子，摺得整整齊齊。放毯子的人留了一張紙條：“It is cold up here.” 上面很冷。"], "art": "stool-blanket：三腳凳上放著一條摺得整整齊齊的羊毛毯（1×1 格）"},
+  {"id": "tr-boat-tags", "from": "done:m6-one-ninety-one", "kind": "prop", "sprite": "detail-air-rack", "name": "一串船的木牌", "at": [20, 14], "size": [1, 1], "on": "pier-anchor", "talk": ["大錨上掛著一串小木牌，一塊畫一條船。蝦子號畫了一隻蝦，蝦子二號畫了兩隻，老闆說不然怕你們認錯。"], "art": "boat-tags：一條繩子串著十來塊小木牌，每塊畫著不一樣的小船記號（1×1 格）"},
+  {"id": "tr-nico-crib", "from": "done:m6-first-hello", "kind": "prop", "sprite": "detail-relay-roster", "name": "尼可的小抄", "at": [11, 3], "size": [1, 1], "room": "lamp-room", "on": "lamp-window", "talk": ["尼可在窗邊貼了一張小抄：“Hello.” 你好。“Wait.” 等一下。“Soup is ready.” 湯好了。最後一句是拉斯叫他加的。"], "art": "paper-pinned：一張邊角捲起的羊皮紙，用木釘釘住；紙上只畫墨線，不寫字（1×1 格）"},
+  {"id": "tr-gulls", "from": "stage:1", "kind": "prop", "sprite": "straw", "name": "草堆裡的三顆蛋", "at": [2, 7], "size": [1, 1], "talk": ["草堆裡有三顆灰綠色的蛋，上面都是黑點。旁邊插著一塊木片：“Do not touch. Dad bites.” 不要摸，爸爸會咬人。"], "art": "gull-eggs：草堆裡三顆灰綠色帶黑點的蛋，旁邊插一塊空白小木片（1×1 格）"},
+  {"id": "tr-gulls-2", "from": "stage:2", "kind": "swap", "sprite": "straw", "name": "三隻小海鷗", "replaces": "tr-gulls", "talk": ["三隻小海鷗孵出來了，灰灰的，毛都亂翹。牠們分不清誰是爸爸，看到誰的靴子都要啄一下。"], "art": "gull-chicks：三隻灰色絨毛亂翹的小海鷗，張著嘴（1×1 格）"},
+  {"id": "tr-gulls-3", "from": "stage:3", "kind": "swap", "sprite": "crate", "name": "學飛的小海鷗", "replaces": "tr-gulls", "talk": ["小海鷗在學飛。牠們排在木箱上，一隻一隻往下跳，跳完再走回來排隊。今天有一隻沒有走回來，牠在天上。"], "art": "gull-hop：三隻半大的小海鷗排在木箱上，第一隻張開翅膀（1×1 格）"},
+  {"id": "tr-month-hop", "from": "stage:1", "kind": "prop", "sprite": "detail-floor-marks", "name": "石階跳格子", "at": [4, 14], "size": [1, 1], "on": "tide-steps", "talk": ["孩子拿刻著月份的石階來跳格子，一階就是一個月。跳到最下面會踩到海草，滑一下，就要從一月再來一次。"], "art": null},
+  {"id": "tr-cat-pot", "from": "stage:2", "kind": "prop", "sprite": "detail-pot-beans", "name": "貓的小鍋", "at": [8, 7], "size": [1, 1], "on": "ship-shed", "talk": ["大湯鍋旁邊多了一個小鍋，上面寫著 “For the cat”，給貓的。船工聞了一下，說比自己碗裡的還香。"], "art": "two-pots：兩個小鐵鍋並排放著，一個冒煙（1×1 格）"},
+  {"id": "tr-tiny-fleet", "from": "stage:2", "kind": "prop", "sprite": "detail-bday-boats", "name": "手指長的船", "at": [9, 4], "size": [1, 1], "on": "new-planks", "talk": ["船工用剩下的木頭刻小船，刻好就排在木板上。每一艘底下都寫了名字，最小的那艘叫「還沒想好號」。"], "art": "tiny-boats：木板上排著五艘手指長的木刻小船（1×1 格）"},
+  {"id": "tr-buoy-flowers", "from": "stage:3", "kind": "prop", "sprite": "detail-window-pot", "name": "浮桶裡的花", "at": [24, 4], "size": [1, 1], "on": "net-house", "talk": ["半個舊浮桶裡開著粉紅色的小花，鹽風把葉子吹得硬硬的。歐文每天繞過來澆水，還說是順路。"], "art": "flower-pots：兩個陶盆，一高一矮，開著小黃花（1×1 格）"},
+  {"id": "tr-tub-captain", "from": "stage:3", "kind": "npc", "sprite": "boy", "name": "帕可", "at": [16, 13], "size": [1, 1], "talk": ["“My boat is ready!” 他抱著一個洗衣盆，說他的船準備好了，「媽媽說，要先在水桶裡開一個星期。」"], "art": null}
+ ]
+}

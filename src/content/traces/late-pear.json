@@ -1,0 +1,26 @@
+{
+ "zone": "late-pear",
+ "stages": [
+  {"share": 0, "text": "村子裡聽不見人的聲音，只有你們的腳步聲跟在後面。老梨樹的根旁邊，有一根很短的綠芽。", "see": ["樹根旁邊的綠芽", "晒在窗臺上的襪子還夾得好好的", "長桌上放著一碗梨", "有人蹲在井邊聽水聲"]},
+  {"share": 0.34, "text": "賣梨的攤子有人了。歐珀削梨，梨皮長長一條垂到地上，旁邊的人看得忘了自己要說什麼。", "see": ["攤子的釘子上掛著一條梨皮", "土裡插了一根小樹枝", "一隻兔子坐在羊圈門口", "小木桶裡放著一顆蛋"]},
+  {"share": 0.67, "text": "傍晚，有幾間屋子的窗亮了。有人站在自己家門口，摸一摸門框，站了好一會兒，才走進去。", "see": ["門框上多了新的刻痕", "客棧門口排著借來的椅子", "繩子上晾著黃綠色的毛線", "小樹枝旁邊鋪了一層稻草"]},
+  {"share": 1, "text": "早上有人打水，有人在巷子裡喊小孩，有人問能不能借一點鹽。鐘聲遠遠傳過來，大家停下來聽。", "see": ["屋簷下掛著一串一串梨乾", "稻草縫裡有一點綠", "路樁旁邊放著一顆梨", "有人走錯路，留下來喝湯", "借來的椅子還了一半"]}
+ ],
+ "traces": [
+  {"id": "tr-long-peel", "from": "done:ch-g7-two-say-the-same", "kind": "prop", "sprite": "detail-rope-ends", "name": "一整條梨皮", "at": [8, 18], "size": [1, 1], "on": "pear-stand", "talk": ["梨皮彎彎的一長條，中間沒有斷。歐珀把它掛在釘子上晾，說乾了可以泡茶。雅各問要晾幾天，她說，急什麼。"], "art": "pear-peel：一條長長彎彎的梨皮掛在釘子上，沒有斷（1×1 格）"},
+  {"id": "tr-egg-barrel", "from": "done:m7-blank-slips", "kind": "prop", "sprite": "barrel", "name": "裝了蛋的小木桶", "at": [21, 9], "size": [1, 1], "on": "cooper-house", "talk": ["最小的木桶裡放著一顆蛋，不大不小，剛好。上面壓著一張紙條，是巴特寫的：「借你的桶子用一下，很好用。」"], "art": "egg-barrel：手掌大的小木桶裡放著一顆蛋，剛剛好（1×1 格）"},
+  {"id": "tr-pia-chair", "from": "done:m7-wrote-alone", "kind": "prop", "sprite": "detail-door-bench", "name": "皮亞的椅子", "at": [12, 15], "size": [1, 1], "on": "street-table", "talk": ["長桌邊那張椅子的椅背綁了一條布，寫著「皮亞」。她坐不到一刻鐘就站起來走走，椅子還是替她留著。"], "art": "stool：圓面三腳的木凳，坐面磨亮，旁邊不畫人（1×1 格）"},
+  {"id": "tr-lent-chairs", "from": "done:m7-little-boats", "kind": "prop", "sprite": "detail-door-bench", "name": "借來的椅子", "at": [9, 22], "size": [2, 1], "on": "second-inn", "talk": ["客棧的椅子不夠坐，大家從家裡搬來矮凳、搖椅，還有倒過來的木桶。椅背都綁了布條，寫著要還給誰。"], "art": "borrowed-chairs：矮凳、搖椅和倒扣的木桶排成一排，椅背綁著布條（2×1 格）"},
+  {"id": "tr-pear-bite", "from": "done:m7-half-name", "kind": "prop", "sprite": "detail-dish-prize", "name": "咬成梨子的餅", "at": [5, 4], "size": [1, 1], "room": "conrad-room", "on": "conrad-table", "talk": ["四個碗都喝空了，還沒有收。最小的那個碗旁邊有半塊餅，咬了好幾口，咬成一顆梨的樣子。"], "art": null},
+  {"id": "tr-crust-dish", "from": "done:m7-fog-bell-silent", "kind": "prop", "sprite": "detail-dish-prize", "name": "留給小龍的麵包邊", "at": [17, 15], "size": [1, 1], "on": "name-board", "talk": ["盤子裡是烤焦的麵包邊，留給小龍的，牠想吃的時候再吃。上面蓋著布，布上壓一顆石頭，怕被老鼠先吃掉。"], "art": "crust-dish：小盤子裝著烤焦的麵包邊，蓋著布，布上壓一顆石頭（1×1 格）"},
+  {"id": "tr-pear-for-walker", "from": "done:m7-read-the-road", "kind": "prop", "sprite": "detail-basket", "name": "路樁旁的梨", "at": [23, 15], "size": [1, 1], "on": "half-milepost", "talk": ["路樁旁邊放著一把乾草和一顆梨。乾草給馬，梨給人。小孩問，如果來的是一匹很喜歡吃梨的馬，怎麼辦？"], "art": "milepost-gift：路樁腳下一小把乾草，上面放一顆梨（1×1 格）"},
+  {"id": "tr-pear-seed", "from": "stage:1", "kind": "prop", "sprite": "detail-pass-cloth", "name": "插著樹枝的土", "at": [6, 25], "size": [1, 1], "talk": ["有人把吃剩的梨核埋在這裡，插了一根小樹枝，怕被踩到。歐珀說，梨籽很會睡，要睡很久才肯起來。"], "art": "pear-twig：翻過的泥土上插著一根小樹枝，旁邊落著一片梨葉（1×1 格）"},
+  {"id": "tr-pear-seed-2", "from": "stage:2", "kind": "swap", "sprite": "straw", "name": "蓋著稻草的土", "replaces": "tr-pear-seed", "talk": ["小樹枝旁邊多了一圈石頭，土上鋪了一層稻草。有個孩子每天來問它起來了沒有，問得很小聲，怕吵到它。"], "art": "pear-blanket：一圈小石頭圍著鋪平的稻草，中間插一根小樹枝（1×1 格）"},
+  {"id": "tr-pear-seed-3", "from": "stage:3", "kind": "swap", "sprite": "detail-floor-sprout", "name": "冒芽的梨籽", "replaces": "tr-pear-seed", "talk": ["稻草底下的土裂了一條縫，看得到一點點綠。歐珀說，太早了吧，外面還這麼冷。", "說完，她去拿了一個缺角的破碗，晚上替它蓋著擋霜。"], "art": "pear-sprout：稻草縫裡冒出一點綠芽，旁邊一個缺了口的歪碗（1×1 格）"},
+  {"id": "tr-rabbit-guard", "from": "stage:1", "kind": "prop", "sprite": "detail-basket", "name": "羊圈裡的兔子", "at": [21, 5], "size": [1, 1], "on": "sheep-pen", "talk": ["羊圈裡住進一隻灰兔子。牠把草吃成一個圓圈，有人走過來，牠就坐得直直的，好像是牠在看門。"], "art": "rabbit-gate：一隻灰兔直直坐在木柵門中間，周圍的草吃成一個圓（1×1 格）"},
+  {"id": "tr-same-height", "from": "stage:2", "kind": "prop", "sprite": "tally", "name": "新的刻痕", "at": [18, 22], "size": [1, 1], "on": "village-school", "talk": ["門框上多了三道新的刻痕，跟旁邊的舊刻痕一樣高。有個孩子偷偷踮腳，被抓到了，又重新量一次。"], "art": null},
+  {"id": "tr-pear-yarn", "from": "stage:2", "kind": "prop", "sprite": "detail-q37-line", "name": "梨葉染的毛線", "at": [9, 7], "size": [1, 1], "on": "weaver-house", "talk": ["繩子上晾著一束一束的毛線，是用梨樹葉子煮出來的顏色。染的人說要黃色，煮出來是綠的，她就說綠的也好。"], "art": "dyed-yarn：繩子上晾著一束束黃綠色的毛線（1×1 格）"},
+  {"id": "tr-dried-pears", "from": "stage:3", "kind": "prop", "sprite": "detail-rope-ends", "name": "屋簷下的梨乾", "at": [19, 13], "size": [1, 1], "on": "potter-house", "talk": ["屋簷下掛著一串一串梨乾。有一個歪歪的碗放在底下，接滴下來的糖水，歪的那一邊剛好對著。"], "art": "pear-strings：屋簷下掛著一串串梨乾，底下一個歪碗接著糖水（1×1 格）"},
+  {"id": "tr-lost-traveler", "from": "stage:3", "kind": "npc", "sprite": "man", "name": "諾恩", "at": [12, 19], "size": [1, 1], "talk": ["「我走錯路了，我的地圖上沒有這個村子。」他把地圖打開給你看，「他們請我喝湯，還替我畫了一個點，畫得好大。」"], "art": null}
+ ]
+}
