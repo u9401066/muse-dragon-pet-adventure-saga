@@ -41,6 +41,11 @@ describe('世界的痕跡', () => {
     const z = zones.find((e) => e.id === 'millstone')!, wall = (ending: string) => objectsOf(viewOf(z, progress(`ch-g3-millstone-wall:${ending}`))).find((o) => o.id === 'granary')!.wall;
     expect(wall('seventy-six')).toEqual({ text: '七十六', strike: true });
     expect(wall('fourth-count')?.strike).toBeUndefined();
+    // 靠牆擺的東西不可以擋住字：字寫在糧倉左邊三格
+    const all = traceFiles.find((f) => f.zone === 'millstone')!.traces.filter((t) => t.from.startsWith('done:')).map((t) => `${t.from.slice(5)}:${t.ending ?? 'end'}`);
+    const left = objectsOf(viewOf(z, progress(...all))).find((o) => o.id === 'granary')!.left ?? [];
+    expect(left.map((t) => t.id)).toContain('tr-first-day-list');
+    expect(left.filter((t) => t.at && t.at[0] >= 7 && t.at[0] <= 9).map((t) => t.id)).toEqual([]);
   });
   test('看過的痕跡不再閃光', () => {
     const z = zones.find((e) => e.id === 'millstone')!, p = progress('ch-g3-millstone-wall:seventy-six', 'q3-ahoy-downstream'), shown = viewOf(z, p), fresh = freshIn(shown, p);

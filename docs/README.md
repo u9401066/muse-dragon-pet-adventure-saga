@@ -1,0 +1,182 @@
+# 文件總覽
+
+標 🔒 的文件會說出後面的劇情。還想自己玩的人，請先不要打開。
+
+標「自動產生」的文件請不要手改，重跑指令就會更新。
+
+## 先看這幾份
+
+| 文件 | 內容 |
+|---|---|
+| [WORLD.md](../WORLD.md) 🔒 | 世界觀、年表、五位塔主、人物、文本準則 |
+| [GAME-DESIGN.md](../GAME-DESIGN.md) | 遊戲企劃與雙成長線 |
+| [SPEC.md](../SPEC.md) | 功能規格、數值公式、資料模型 |
+| [ARCHITECTURE.md](../ARCHITECTURE.md) | 技術架構與模組邊界 |
+| [ROADMAP.md](../ROADMAP.md) | 先做什麼、做到什麼算完成 |
+| [AGENTS.md](../AGENTS.md) | 協作規範，動手前必讀 |
+| [CHANGELOG.md](../CHANGELOG.md) | 每一版改了什麼 |
+| [stats.md](stats.md) | 任務、文本、題庫、物品與美術的數字（自動產生） |
+
+## 故事總綱
+
+| 文件 | 內容 |
+|---|---|
+| [outline-for-owner.md](outline-for-owner.md) 🔒 | 背景與五卷大綱，先看這一份 |
+| [outline-full.md](outline-full.md) 🔒 | 完整大綱 |
+| [canon-v5.md](canon-v5.md) 🔒 | 世界設定的定案與暫定 |
+| [tower-lords.md](tower-lords.md) 🔒 | 五位塔主是怎麼一年一年變成的 |
+| [story-plan.md](story-plan.md) 🔒 | 主線與支線總規劃 |
+| [chapters.md](chapters.md) 🔒 | 每年級四章的章節規劃 |
+| [chapter-beats.md](chapter-beats.md) 🔒 | 分幕大綱與伏筆總表 |
+| [novel-plan.md](novel-plan.md) 🔒 | 小說版規劃 |
+| [novel-outline-g3.md](novel-outline-g3.md) 🔒 | 三年級分回大綱，84 回 |
+| [novel-outline-g5.md](novel-outline-g5.md) 🔒 | 五年級分回大綱，66 回 |
+| [novel-holes.md](novel-holes.md) 🔒 | 主線連讀找到的漏洞 |
+| [novel/g3-1.md](novel/g3-1.md) 🔒 | 小說試寫：三年級第一本 |
+| [novel/g3-2.md](novel/g3-2.md) 🔒 | 小說試寫：三年級第二本 |
+| [ending-program.md](ending-program.md) 🔒 | 結局與尾聲要做的程式 |
+| [dragon-lineage.md](dragon-lineage.md) 🔒 | 冒險的龍與龍巢的龍怎麼分 |
+| [dragon-moments.md](dragon-moments.md) 🔒 | 幼龍夥伴的時刻 |
+| [cast-reuse.md](cast-reuse.md) 🔒 | 現有人物在新故事裡做什麼 |
+| [east-letters.md](east-letters.md) 🔒 | 雁歸驛：東方書信與遺跡 |
+| [everlight-old-city.md](everlight-old-city.md) 🔒 | 長明城：蓋在城堡上的舊城 |
+| [opening.md](opening.md) | 封面與開場動畫 |
+
+## 主線逐幕
+
+| 文件 | 內容 |
+|---|---|
+| [main-g3.md](main-g3.md) 🔒 | 三年級：石磨鎮 |
+| [main-g3-harbor.md](main-g3-harbor.md) 🔒 | 三年級：三燈港 |
+| [main-g3-inn.md](main-g3-inn.md) 🔒 | 三年級：岔路旅店 |
+| [main-g3-tower.md](main-g3-tower.md) 🔒 | 三年級暑假：風鈴哨塔、東境哨站 |
+| [main-g4.md](main-g4.md) 🔒 | 四年級 |
+| [main-g5.md](main-g5.md) 🔒 | 五年級 |
+| [main-g5-cliff.md](main-g5-cliff.md) 🔒 | 五年級寒假：雷痕崖 |
+| [main-g5-library.md](main-g5-library.md) 🔒 | 五年級：封印書庫 |
+| [main-g5-reef.md](main-g5-reef.md) 🔒 | 五年級暑假：回頭礁、東橋 |
+| [main-g6.md](main-g6.md) 🔒 | 六年級 |
+| [main-g7.md](main-g7.md) 🔒 | 國一 |
+
+## 任務與支線
+
+| 文件 | 內容 |
+|---|---|
+| [quest-list.md](quest-list.md) 🔒 | 任務總表：狀態、玩法與均衡 |
+| [quests-g3.md](quests-g3.md) 🔒 | 三年級任務大綱 |
+| [quests-g4.md](quests-g4.md) 🔒 | 四年級任務大綱 |
+| [quests-g5.md](quests-g5.md) 🔒 | 五年級任務大綱 |
+| [quest-progress.md](quest-progress.md) | 寫到哪裡、連續任務、課綱涵蓋（自動產生） |
+| [long-roads.md](long-roads.md) | 長路與路邊故事 |
+| [stations.md](stations.md) | 王國三十個小站 |
+| [stations-outline.md](stations-outline.md) | 小站故事大綱 |
+| [clues.md](clues.md) | 線索頁怎麼寫 |
+| [reflect.md](reflect.md) 🔒 | 手札「想一想」 |
+| [traces.md](traces.md) | 做完一件事，世界留下什麼 |
+| [volume-plan.md](volume-plan.md) | 要多少任務，才有預期的遊戲時間 |
+| [long-reading.md](long-reading.md) | 每段連續閱讀有多少字（自動產生） |
+
+## 寫作準則
+
+| 文件 | 內容 |
+|---|---|
+| [style.md](style.md) | 中古世紀奇幻文學的風格準則 |
+| [first-principles.md](first-principles.md) | 故事為什麼存在，內部審查表 |
+| [dialogue.md](dialogue.md) | 臺詞要看得懂的規則，附改寫前後 |
+| [tw-usage.md](tw-usage.md) | 臺灣用語與語氣 |
+| [novel-style.md](novel-style.md) | 小說寫作與審稿規格 |
+| [story-format.md](story-format.md) | 劇本格式：主線、支線、地圖 |
+| [taigi.md](taigi.md) | 臺語怎麼出現在故事裡 |
+| [taigi-words.md](taigi-words.md) | 臺語詞表與查證 |
+| [taiwan.md](taiwan.md) | 臺灣的物種、地名與山海怎麼放進故事 |
+| [taiwan-notes.md](taiwan-notes.md) | 臺灣題材的查證筆記 |
+| [codex-review-reply.md](codex-review-reply.md) 🔒 | 對共讀建議的回覆：故事與題目 |
+| [codex-review-reply-eu.md](codex-review-reply-eu.md) 🔒 | 對共讀建議的回覆：教材與介面 |
+
+## 學習與題目
+
+| 文件 | 內容 |
+|---|---|
+| [curriculum-map.md](curriculum-map.md) 🔒 | 課綱與劇情對照 |
+| [reading.md](reading.md) | 書庫：閱讀測驗的產出準則 |
+| [chinese-exam-map.md](chinese-exam-map.md) | 國語題型對照表 |
+| [chinese-exam-map-g5.md](chinese-exam-map-g5.md) | 五年級國語題型對照表 |
+| [vanished.md](vanished.md) | 消失的知識：從少了什麼去想 |
+| [difficulty.md](difficulty.md) | 難度怎麼分 |
+| [practice.md](practice.md) | 學科練習 |
+| [english-voice.md](english-voice.md) | 英文配音與聽寫 |
+
+## 戰鬥與成長
+
+| 文件 | 內容 |
+|---|---|
+| [battle.md](battle.md) | 喚名戰的設計 |
+| [battle-depth.md](battle-depth.md) | 五、六年級的戰鬥深度 |
+| [balance.md](balance.md) | 戰鬥數值表（自動產生） |
+| [balance-report-muse.md](balance-report-muse.md) | 一次平衡調整的紀錄 |
+| [elements.md](elements.md) | 五種氣息 |
+| [growth.md](growth.md) | 希爾薇與幼龍的升級、技能與數值 |
+| [heart-stones.md](heart-stones.md) | 心石試煉與進化 |
+| [items.md](items.md) | 物品、裝備與商店規則 |
+| [shop.md](shop.md) | 商店與商品 |
+| [forge.md](forge.md) | 用材料加強裝備 |
+| [item-plan.md](item-plan.md) | 裝備與物品的長期清單 |
+| [bestiary.md](bestiary.md) 🔒 | 失名者圖鑑 |
+| [play-ideas.md](play-ideas.md) | 玩法提案，以及失敗之後怎麼辦 |
+
+## 地圖與介面
+
+| 文件 | 內容 |
+|---|---|
+| [world-map.md](world-map.md) | 大地圖設計 |
+| [small-map.md](small-map.md) | 城鎮、野外、室內 |
+| [map-growth.md](map-growth.md) | 地圖擴大對任務的影響 |
+| [scene-objects.md](scene-objects.md) | 每個場景的人物、物件與觸發（自動產生） |
+| [quest-board.md](quest-board.md) | 任務頁與支線管理 |
+| [sky.md](sky.md) | 日夜、月相與真正的時間 |
+| [leave.md](leave.md) | 每個出題畫面怎麼先離開 |
+| [trigger.md](trigger.md) | 同一件事只演一次 |
+| [ui-kit.md](ui-kit.md) | 介面元件清單 |
+| [audio.md](audio.md) | 音效與音樂 |
+
+## 美術與配音清單
+
+| 文件 | 內容 |
+|---|---|
+| [codex-tasks.md](codex-tasks.md) | 給 Codex 的工作包，先看這一份 |
+| [art-tasks.md](art-tasks.md) | 最早的美術任務單 |
+| [production-list.md](production-list.md) 🔒 | 製作總表：怪物、塔主、場景、人物 |
+| [scene-list.md](scene-list.md) 🔒 | 劇情插圖清單 |
+| [npc-list.md](npc-list.md) 🔒 | 人物設定清單 |
+| [portrait-list.md](portrait-list.md) 🔒 | 劇情立繪清單 |
+| [monster-list.md](monster-list.md) 🔒 | 失名者繪製清單 |
+| [map-art-list.md](map-art-list.md) | 地圖美術清單 |
+| [map-figures.md](map-figures.md) | 地圖上的人物立牌 |
+| [side4-art.md](side4-art.md) | 四年級支線的物件圖 |
+| [trace-art-list.md](trace-art-list.md) | 世界的痕跡要畫的圖 |
+| [gear-art-list.md](gear-art-list.md) | 裝備圖清單 |
+| [voice-casting.md](voice-casting.md) | 配音定版 |
+
+## 執行與出版
+
+| 文件 | 內容 |
+|---|---|
+| [playtest.md](playtest.md) | 試玩版怎麼執行、怎麼裝進 space |
+| [platform.md](platform.md) | 平臺、備用入口與容量 |
+| [packs.md](packs.md) | 走到哪一區才下載哪一區 |
+| [muse-tasks.md](muse-tasks.md) | 給 Muse 的任務單 |
+| [muse-report.md](muse-report.md) | Muse 的實機回報 |
+| [release-0.5.md](release-0.5.md) | 0.5.0 檢查表 |
+| [release-0.4.md](release-0.4.md) | 0.4.0 檢查表 |
+| [release-0.3.md](release-0.3.md) | 0.3.0 檢查表 |
+| [release-0.2.md](release-0.2.md) | 0.2.0 檢查表與版本編號規則 |
+| [release-0.1.md](release-0.1.md) | 0.1.0 檢查表 |
+
+## 來源
+
+| 文件 | 內容 |
+|---|---|
+| [CREDITS.md](../CREDITS.md) | 製作群，以及配音、字型、音樂、美術的來源 |
+| [REFERENCES.md](../REFERENCES.md) | 玩法與平臺參考 |
+| [data/SOURCES.md](../data/SOURCES.md) | 題庫與資料集的來源與授權 |
+| [assets/MANIFEST.md](../assets/MANIFEST.md) | 每一張圖的登記 |

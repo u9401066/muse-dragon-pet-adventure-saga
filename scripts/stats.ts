@@ -72,4 +72,17 @@ ${table(['地方', '主線', '支線', '支線字數'], zones.map((z) => { const
 ${table(['項目', '數量'], [['地方（可以走進去的地圖）', zones.length], ['對手', foes], ['裝備', gear], ['其他物品', items], ['做完任務後留在世界裡的變化', marks], ['劇情插圖：已完成／要畫', `${drawn}／${wanted.size}`], ['對話立繪', count('assets/portraits')], ['頭像', count('assets/avatars')]])}
 `;
 }
-if (import.meta.main) { writeFileSync(`${root}/docs/stats.md`, stats()); console.log('docs/stats.md 已更新'); }
+/** README 裡「現在有多少」那張小表：數字跟著統計走，不用手改 */
+export function brief(full = stats()): string {
+  const cell = (head: string, name: string, at: number): string => full.split(`## ${head}`)[1]!.split('\n').find((l) => l.startsWith(`| ${name} |`))!.split('|')[at]!.replaceAll('*', '').trim();
+  const text = (name: string, at: number) => cell('任務與文本', name, at);
+  const rows = [['主線', `${+text('主線章（每個地方的第一段）', 2) + +text('主線幕（後續）', 2)} 份劇本`], ['支線', `${text('支線', 2)} 個`], ['路邊與小站故事', `${+text('路邊故事', 2) + +text('小站故事', 2)} 則`],
+    ['中文文本', `${text('**合計**', 8)} 字`], ['故事裡的閱讀題', `${text('**合計**', 9)} 題`], ['戰鬥題庫', `${cell('戰鬥題庫', '**合計**', 7)} 題，另有現場出題`], ['可以走進去的地方', `${cell('世界與美術', '地方（可以走進去的地圖）', 2)} 處`]];
+  return `${table(['內容', '數量'], rows)}\n\n${version} 版的數字，由 \`bun run stats\` 更新。完整統計見 [docs/stats.md](docs/stats.md)。`;
+}
+const MARKS = ['<!-- 統計開始 -->', '<!-- 統計結束 -->'] as const;
+export const refill = (readme: string, body: string): string => { const a = readme.indexOf(MARKS[0]), b = readme.indexOf(MARKS[1]); if (a < 0 || b < a) throw new Error('README 少了統計的標記'); return `${readme.slice(0, a + MARKS[0].length)}\n${body}\n${readme.slice(b)}`; };
+if (import.meta.main) {
+  const full = stats(), readme = `${root}/README.md`; writeFileSync(`${root}/docs/stats.md`, full);
+  writeFileSync(readme, refill(readFileSync(readme, 'utf-8'), brief(full))); console.log('docs/stats.md 與 README 的數字已更新');
+}
