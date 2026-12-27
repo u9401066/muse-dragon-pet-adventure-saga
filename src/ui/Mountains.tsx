@@ -1,3 +1,4 @@
+import { MountainSlip } from './MountainSlip.tsx';
 import type { Pt } from '../engine/realm.ts';
 import { above, nearestPeak, ranges, reliefOf } from '../engine/landform/mountains.ts';
 import { realm } from './realm.ts';
@@ -38,6 +39,7 @@ export function MountainBook({at,locate}:{at:Pt;locate:(p:Pt)=>void}){
   const active=match && match.group;
   return <>
     <h3>一條山脈有幾座峰？</h3>
+    <MountainSlip />
     <p>只看比某條等高線更高的地方。兩座山中間的低處叫鞍部。選的高度比鞍部高，原本相連的山就分開了。</p>
     <p className="soft">紅色是你選的山，深綠色是和它相連的高點。調整高度，看看哪些三角形會變成淺色。</p>
     {match && match.peak.saddle && visible(match.peak.saddle) && !reliefOf(match.peak).lake &&
