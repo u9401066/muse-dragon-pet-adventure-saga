@@ -1,0 +1,298 @@
+{
+  "questId": "q6-three-left",
+  "title": "芬恩剩下三個蘋果",
+  "curriculum": [
+    "數 N-6-3",
+    "英 Ac-III-3"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "scale-tower",
+  "giver": "芬恩",
+  "note": "芬恩掛出一塊海語牌子，整條隊伍就歪到外牆那邊去了。沒有人知道為什麼要往左。",
+  "needs": [
+    "done:ch-g6-open-tower"
+  ],
+  "cast": {
+    "finn": "芬恩",
+    "girl": "排隊的小女孩",
+    "man": "很有學問的先生"
+  },
+  "beats": [
+    {
+      "object": "finn",
+      "at": "a01",
+      "objective": "排隊的隊伍歪掉了，歪的地方就在芬恩的攤子旁邊。過去看看他掛了什麼"
+    }
+  ],
+  "adds": [],
+  "changes": [
+    {
+      "object": "finn",
+      "talk": [
+        "“No apples left!” 一個也沒有剩，也不要往左！我現在每寫一塊牌子，都先問那個數帽子的小妹妹看不看得懂。",
+        "種子在桶子裡。有人每天來問我發芽了沒有，我說 “Not yet.” 他明天還會來。"
+      ]
+    },
+    {
+      "object": "queue-kid",
+      "talk": [
+        "隊伍歪掉的那個地方，現在大家搶著坐，因為外牆晒得暖暖的。我幫它取了名字，叫左邊。"
+      ]
+    },
+    {
+      "object": "queue-rope",
+      "talk": [
+        "繩子還是六圈，尾巴卻往外牆彎出去一大段。有人在彎的地方鋪了草，剛好可以靠著牆坐。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "蘋果種子要先過冬",
+    "kind": "why",
+    "text": "吃完蘋果，把種子馬上埋進土裡，常常等很久都沒有動靜。蘋果種子要先又冷又溼地過一段日子才肯發芽，不然秋天掉進土裡就長出來，小苗會讓冬天凍壞。美國有一個專門保存蘋果的地方，他們的做法是把種子放在溼溼的東西裡，擺在攝氏一到四度的暗處，至少六十天，有的要等到一百二十天才冒出根。家裡冰箱的冷藏室差不多就是這個溫度。想試的話，先問過大人，把種子包在溼紙巾裡，裝進盒子，寫上日期。種子不要拿來吃。等的時候，也可以在盒子上寫一句 “Not yet.”",
+    "sketch": [
+      "種子",
+      "溼紙巾",
+      "六十天",
+      "Not yet."
+    ],
+    "sources": [
+      "https://www.ars.usda.gov/northeast-area/geneva-ny/plant-genetic-resources-unit-pgru/apple-collection/apple-seed-germination/"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "九月十二日中午，塔門打開以後，大家輪流進去看麥子，看完再回來排隊。早上那條隊伍還彎得好好的，現在尾巴整個歪掉了，往左邊拖出去一大段，一直拖到塔的外牆。站在歪掉的地方的人，每一個都很認真，排得筆直。",
+      "en": "It is noon on September twelfth, and something is wrong with the line. This morning it went back and forth in six neat rows. Now its tail goes far off to the left, all the way to the wall.",
+      "listen": "tail",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "你問最後面的人，為什麼要往左。他說前面的人往左，他就往左。你問前面那個，他也這樣說。問到第十一個，是一位抱著鍋子的太太，她說一定有原因，大人說話不會沒有原因。她看看左邊的牆，又小聲問你：「所以是什麼原因？」",
+      "en": "You ask the last man why he moved left. \"Because the person in front of me moved left,\" he says. You ask eleven people, and every one of them gives the same answer. \"There must be a reason,\" says a woman with a pot.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "你一路問到隊伍開始歪的地方。那裡有一輛小小的攤車，芬恩蹲在車輪旁邊，肩膀一抖一抖，臉埋在帽子裡面。小龍以為他在哭，用鼻子推了推他。他抬起頭，眼淚都笑出來了，手指著攤子上那塊新牌子，一句話也說不出來。",
+      "en": "You follow the line until you find the place where it turns. It is right next to Finn's little cart. He is sitting on the ground with his face in his hat. He is laughing so hard that he cannot speak!",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "牌子上是海語，用紅色的漆寫的，寫得很大：“THREE LEFT. FOR KIDS IN LINE.” 牌子底下放著三個蘋果，擦得亮亮的。再旁邊，地上有人用樹枝畫了一個箭頭，指著左邊。",
+      "en": "There is a new sign on the cart, in big red letters. \"THREE LEFT. FOR KIDS IN LINE.\" Under the sign there are three shiny apples, and somebody has drawn an arrow on the ground.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "man",
+      "text": "箭頭是我畫的。我學過海語，three 是三，left 是左。三個，往左。我看大家都看不懂，就幫忙翻譯了一下。",
+      "en": "I drew that arrow. I studied this language, you know. Three is a number, and left is this way. \"Three, go left.\" Nobody else could read it, so I helped them.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "“No, no! I mean, only three!” 我的意思是，只有三個！",
+      "en": "No, no! I mean, only three!",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "那位先生聽見 only three，點點頭，馬上又翻譯給大家聽：「只准三個人留下。」站在前面的幾個人一聽，臉都白了，抱起袋子就往前擠，想要當那三個人。後面的人看見前面在擠，也跟著擠。芬恩不笑了，他跳起來，兩隻手一直揮。",
+      "en": "The man hears \"only three\" and nods. \"Only three people can stay!\" he tells everyone. The people in front turn pale, and they start to push. Finn stops laughing and jumps to his feet.",
+      "listen": "push",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "希爾薇走過去，站在隊伍旁邊，請大家先停下來，一步也不要動。她的聲音不大，可是前面的人停了，後面的就跟著停。她說糧還是照原來的順序領，一個人也不會少，那塊牌子跟領糧沒有關係。她說完看了你一眼，意思是，那跟什麼有關係，請你快一點弄清楚。",
+      "en": "Sylvie walks over and asks everybody to stand still. \"You will all get your grain,\" she says. \"This sign has nothing to do with it.\" Then she looks at you. She wants you to find out what it does mean, and soon.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "你請芬恩把海語說慢一點，說幾句有 left 的話來聽。他想了想，抓抓頭，說這個字很調皮。他寫了幾句在紙袋上，一句一句用手比。數帽子的小女孩蹲在你旁邊看，她說，她覺得這個字有兩個，只是長得一樣，像雙胞胎。",
+      "en": "You ask Finn to say more sentences with the word \"left,\" and to say them slowly. He writes some on a paper bag. The little girl looks at them, too. \"I think there are two words,\" she says. \"They only look the same, like twins.\"",
+      "listen": "twins",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "紙袋上的 left",
+      "text": "（芬恩寫海語，小女孩幫忙寫旁邊的字。）\n\n1. “My left hand is cold.”\n他舉起左邊的手，往手上呵氣。\n\n2. “I had ten apples. I ate one and sold six. Three are left.”\n他本來有十個蘋果，吃掉一個，賣掉六個。他把口袋翻出來給我們看，沒有藏別的。\n\n3. “Turn left at the well.”\n他走到水井旁邊，轉彎，走過去，又走回來，撞到一位伯伯。\n\n4. “Is there any soup left?”\n他拿著空碗，去問煮湯的太太。太太看看鍋子，說沒有了。他很難過地走回來。\n\n5. “The girl on the left has two buttons left.”\n他先指我，再指我的衣服。我低頭一看，真的只剩兩顆扣子！另外三顆，不知道什麼時候掉的。\n\n【我自己加的，把五句分成兩堆】\n第一堆：1、3。\n第二堆：2、4。\n第五句我抱在手上，走過來，走過去，放哪一堆都少一半。\n分好以後，我去問大家：“How many are left?” 是在問什麼？有四個人把左手舉起來，一個人把右手舉起來。\n\n【很有學問的先生加的】\n我的海語是跟一本小冊子學的，在岸上撿到，只有前半本。left 在第九頁，寫「左」。我背了三十年，一次也沒有背錯。後半本讓老鼠吃掉了，我從來不知道後面還有。\n另外，我認為第五句裡面有兩個 left，所以是往左，再往左，她會走到牆上去。\n\n【小女孩加了一行】\n我才不會走到牆上去。他還說 left 一輩子只有一個意思，我說那是因為他只認識它的左邊。",
+      "glossary": [
+        {
+          "word": "呵氣",
+          "meaning": "張開嘴，慢慢吐出熱氣"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q6-three-left-p01-1",
+          "level": "infer",
+          "prompt": "小女孩說第五句「放哪一堆都少一半」。這是什麼意思？",
+          "choices": [
+            "第五句太長，寫不進紙袋的一邊",
+            "兩個 left 都是左邊，說了兩次",
+            "扣子掉了三顆，只剩下兩顆",
+            "前一個 left 說哪一邊，後一個說還剩多少"
+          ],
+          "answer": 3,
+          "explanation": "第一堆說的是方向，第二堆說的是還剩多少。第五句前面說左邊的那個女孩，後面說她剩兩顆扣子，兩個意思都有，所以兩堆都要它。"
+        },
+        {
+          "id": "q6-three-left-p01-2",
+          "level": "infer",
+          "prompt": "分得出是「左邊」還是「剩下」，最可靠的線索是什麼？",
+          "choices": [
+            "看整句話在說方向，還是在說還有多少",
+            "看 left 寫得大還是寫得小",
+            "看 left 在一句話的前面還是後面",
+            "看說話的人舉起哪一隻手"
+          ],
+          "answer": 0,
+          "explanation": "第 3 句的 left 在中間，第 5 句有兩個，位置不能拿來判斷。說轉彎、哪一隻手的，是方向；說蘋果、湯、扣子還有多少的，是剩下。"
+        },
+        {
+          "id": "q6-three-left-p01-3",
+          "level": "infer",
+          "prompt": "照這樣讀，牌子上的 “THREE LEFT. FOR KIDS IN LINE.” 是在說什麼？",
+          "choices": [
+            "排隊的小孩，三個一組往左走",
+            "每個排隊的小孩可以拿三個",
+            "排在左邊三個位子的，才是小孩",
+            "蘋果還剩三個，要留給排隊的小孩"
+          ],
+          "answer": 3,
+          "explanation": "牌子底下剛好放著三個蘋果，“three left” 說的是還剩下三個，“for kids in line” 是給排隊的孩子。沒有一個字叫人往左。"
+        }
+      ],
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "你站到木箱上，把牌子的意思大聲念給大家聽：剩三個蘋果，給排隊的小孩。隊伍安靜了一下。然後那位抱鍋子的太太先笑出來，笑聲跟著隊伍往後傳，傳到外牆那邊，最後面那個人大喊：「所以我們為什麼站在這裡？」",
+      "en": "You stand up on a wooden box and read the sign to everyone. \"Three apples are left, and they are for the kids in line!\" It is quiet for a moment, and then they all start laughing. \"So why are we standing over here?\" shouts the last man.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "很有學問的先生沒有笑。他的耳朵紅紅的，走過去，用鞋底把地上的箭頭擦掉，擦得很仔細。芬恩把手搭在他的肩膀上，說他剛來岸上的時候，看見一家店寫著「小心地滑」，他就很小心地，在地上滑了一下。滑出去好遠，撞倒一排水桶。",
+      "en": "The man with the arrow does not laugh. He rubs it out with his shoe, and his ears are red. Finn puts a hand on his shoulder. \"I made mistakes, too, when I first came to land,\" he says.",
+      "next": "a23"
+    },
+    "a23": {
+      "type": "narration",
+      "text": "這一次，話要怎麼往後傳，希爾薇說要先想好。你請每一個人說完整的一句「蘋果剩下三個」，不可以只說「三個」，也不可以加自己的意見。你跟著那句話一路走到牆邊。最後面那個人聽完，點點頭說：「剩下三個啊。那不要叫我，我牙齒不好。」這就對了。",
+      "en": "\"This time,\" says Sylvie, \"let's think about how to pass the words along.\" You ask everyone to say the whole sentence, and to add nothing. You walk with it to the end of the line. \"Three apples left?\" says the last man. \"None for me. I have bad teeth.\"",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "man",
+      "text": "……那個字，真的有兩個意思？",
+      "en": "So that word really has two meanings?",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "“Two meanings, one word!” 你說對一半了，左邊也是對的！",
+      "en": "Two meanings, one word! You were half right!",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "narration",
+      "text": "現在剩下一個比較難的問題。蘋果有三個，歪掉的那一段隊伍裡，小孩有十二個，有的已經洗好手了。小龍也去排隊，排在第十三個，希爾薇請牠回來。芬恩拿出他的小刀，看著你，說刀子他來拿，怎麼切由你說。",
+      "en": "Now there is a harder problem. There are only three apples, but there are twelve children. The dragon stands in line as number thirteen, and Sylvie calls him back. \"I will hold the knife,\" says Finn, \"and you tell me how to cut.\"",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "choice",
+      "prompt": "你想一個人拿四分之一個。三個蘋果，夠幾個小孩拿？",
+      "options": [
+        {
+          "text": "四個",
+          "next": "a16x"
+        },
+        {
+          "text": "七個",
+          "next": "a16x"
+        },
+        {
+          "text": "十二個",
+          "next": "a16"
+        }
+      ]
+    },
+    "a16x": {
+      "type": "narration",
+      "text": "芬恩還沒有切，先用手指在蘋果上比。一個切四塊，光是第一個蘋果，就有四個小孩可以拿。第二個，又是四個。小女孩把十二個人分成三群，一群站在一個蘋果前面，每一群都四個人，一個也沒有多出來。那就一個切四塊。",
+      "en": "Finn does not cut yet. He counts with his finger. If he cuts one apple into quarters, four children can each have a piece, and there are three apples. The little girl puts the children into three groups of four, and nobody is left over.",
+      "next": "a16"
+    },
+    "a16": {
+      "type": "narration",
+      "text": "一個蘋果切四塊，三個就是十二塊，十二個人都有。每一塊都有皮，也都有一點靠近果核的硬硬的地方。最小的那個孩子拿到以後沒有馬上吃，先聞了好久。排了好幾天隊，喝了好幾天湯，他說他忘記咬東西會有聲音了。喀滋。",
+      "en": "Four pieces from each apple make twelve, so everyone gets one quarter. The smallest boy smells his piece for a long time before he bites it. After so many days of soup, he forgot that food can go crunch!",
+      "listen": "quarter",
+      "next": "a17"
+    },
+    "a17": {
+      "type": "narration",
+      "text": "吃完，手心裡還有東西。小女孩把種子收在一起，黑黑亮亮的，一共十七顆。有人說要丟掉，有人說可以種。芬恩拉出一個裝水會漏的木桶，裝土正好。十二個小孩一人種一顆，戳一個洞，放進去，拍兩下。種完，小女孩看看手心，用海語喊了一句：“Five are left!”",
+      "en": "When the apples are gone, there are still seventeen seeds. Finn has an old bucket that cannot hold water any more, but it can hold earth. Each child plants one. Then the little girl looks at her hand and shouts, \"Five are left!\"",
+      "next": "a24"
+    },
+    "a24": {
+      "type": "narration",
+      "text": "芬恩聽了，一下子沒有說話。他把帽子拿下來，對她行了一個禮，跟船上的人對船長行的禮一樣。很有學問的先生站在後面，嘴巴跟著小聲念，還剩五顆，還剩五顆，念了三遍，沒有往左邊看。那五顆種子，大家分給了最小的五個，讓他們再種一次。",
+      "en": "Finn takes off his hat to her, the way sailors do for their captain. The man with the arrow says the words after her, three times, and he does not look left. The last five seeds go to the five smallest children.",
+      "next": "a18"
+    },
+    "a18": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "明天就會長出來嗎？",
+      "en": "Will they come up tomorrow?",
+      "next": "a19"
+    },
+    "a19": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "“Not yet.” 還沒。要先讓它們冷一個冬天，春天才會醒。你太早叫它，它不理你。",
+      "en": "Not yet. They have to sleep in the cold all winter, and then they wake up in spring. If you call them too early, they won't listen.",
+      "next": "a20"
+    },
+    "a20": {
+      "type": "narration",
+      "text": "大家都看著他，因為「還沒」這兩個字，這個廣場上的人已經聽了好多天。小女孩想了想，拿起紅色的漆，在木桶外面照著芬恩寫的字，一個一個描上去：“NOT YET.” 寫完，她在旁邊畫了一個圓圓的東西。畫得不像蘋果，她說那是春天。",
+      "en": "They have all heard \"not yet\" so many times in this square. The little girl thinks about it. Then she takes the red paint and writes on the bucket, \"NOT YET.\" Next to it, she draws something round. \"That is spring,\" she says.",
+      "next": "a21"
+    },
+    "a21": {
+      "type": "narration",
+      "text": "傍晚，希爾薇請隊伍站回原來的地方。大家站起來，走了幾步，又走回去了。歪掉的那一段靠著外牆，牆晒了一整天的太陽，靠著背暖暖的，風也吹不到。後來那條隊伍的尾巴就一直是彎的。新來的人問為什麼要彎這裡，大家都說，因為牌子上有寫。",
+      "en": "In the evening, Sylvie asks the people to move back, but nobody wants to. The wall has been in the sun all day, and it is warm against their backs. When new people ask why the line turns here, everyone says, \"It was on the sign.\"",
+      "next": "a22"
+    },
+    "a22": {
+      "type": "ending",
+      "endingId": "three-left-shared",
+      "title": "三個 left 蘋果，分給十二個人",
+      "entry": "芬恩的牌子寫 THREE LEFT，是還剩三個，有人讀成三個往左，隊伍就歪到牆邊去了。後來一個蘋果切四塊，十二個小孩一人一塊。種子有十七顆，種在漏水的桶子裡，桶子上寫著 NOT YET。隊伍的尾巴到現在還是歪的，因為那面牆很暖。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 15
+        }
+      ]
+    }
+  }
+}

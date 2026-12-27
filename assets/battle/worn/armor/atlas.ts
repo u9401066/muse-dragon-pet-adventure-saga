@@ -1,4 +1,5 @@
 /** 每件一張透明圖，正面、斜面、側面和背面各佔一格。 */
+import type { Adjustment } from './fitting.ts';
 import leather from './oar-leather-vest.webp';
 import linen from './laundry-day-vest.webp';
 import fleece from './cliff-fleece-armor.webp';
@@ -14,7 +15,7 @@ export const armors: Readonly<Record<string, { url: string; width: number; hem: 
   'too-heavy-armor': { url: plate, width: 1.19, hem: .97, shoulder: .32 },
   'crooked-bark-armor': { url: bark, width: 1.08, hem: .98, shoulder: .18 },
 };
-export type Armor = { id: string; image: HTMLImageElement };
+export type Armor = { id: string; image: HTMLImageElement; adjustment?: Adjustment };
 /** 網頁只取當前一件。缺圖時讓原有絎縫衣接手。 */
 export async function armorFor(id: string | null | undefined, read: (src: string) => Promise<HTMLImageElement>): Promise<Armor | undefined> {
   if (!id || !armors[id]) return;

@@ -1,0 +1,908 @@
+{
+  "questId": "q6-two-families-one-cart",
+  "title": "兩家人搶一輛長草的車",
+  "curriculum": [
+    "數 S-6-3",
+    "自 INb-III-4",
+    "社 Ce-III-2"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "road-tower",
+  "giver": "烤麵包的爸爸",
+  "note": "一輛長滿草的搬家車，一個人拉左邊，一個人拉右邊，兩個人都說這是他們家的。車子沒有輪子，誰也拉不動。",
+  "needs": [
+    "done:m6-i-do-not-agree"
+  ],
+  "cast": {
+    "bread-dad": "烤麵包的爸爸",
+    "garden-mom": "種菜的媽媽",
+    "carlo": "卡洛",
+    "hagen": "哈根",
+    "lost-courier-horse": "信使馬"
+  },
+  "solo": true,
+  "beats": [
+    {
+      "object": "cart-three",
+      "at": "a01",
+      "until": "b01",
+      "objective": "塔前面還有一輛長草的搬家車，兩個大人在旁邊拔河。去看看他們在搶什麼"
+    },
+    {
+      "object": "rolling-ground",
+      "at": "b01",
+      "until": "c01",
+      "objective": "輪子找齊了，馬也來了。跟大家去空地，看車子跑不跑得動"
+    },
+    {
+      "object": "rolling-ground",
+      "at": "c01",
+      "until": "d01",
+      "objective": "馬沒有忘記路，車還是一直往右偏。量量看每個輪子"
+    },
+    {
+      "object": "wheel-table",
+      "at": "d01",
+      "objective": "少掉的那個大輪子，紙上寫過它最後在哪裡。去烤麵包的爸爸家吃晚餐"
+    }
+  ],
+  "adds": [
+    {
+      "id": "cart-three",
+      "kind": "clue",
+      "sprite": "cart",
+      "name": "三號搬家車",
+      "at": [
+        7,
+        19
+      ],
+      "when": "before",
+      "talk": [
+        "另一輛搬家車，草長得比車板還高。車身墊在四堆石頭上，側面漆著一個「三」，漆掉了，看起來像「二」。"
+      ]
+    },
+    {
+      "id": "cart-three-ready",
+      "kind": "clue",
+      "sprite": "cart",
+      "name": "走得很直的三號車",
+      "at": [
+        7,
+        19
+      ],
+      "when": "after",
+      "talk": [
+        "四個輪子一樣大，車板擦過油了。側面的「三」重新漆過，旁邊有兩家人的手印，一個白的，一個泥巴色的。"
+      ]
+    },
+    {
+      "id": "rolling-ground",
+      "kind": "clue",
+      "sprite": "detail-relay-ropes",
+      "name": "滾輪子的空地",
+      "at": [
+        9,
+        18
+      ],
+      "when": "before",
+      "talk": [
+        "地上有兩道車輪印，出發的時候直直的，然後往右，往右，再往右，最後繞回原來的地方。"
+      ]
+    },
+    {
+      "id": "wheel-table",
+      "kind": "clue",
+      "sprite": "table",
+      "name": "烤麵包的爸爸家的桌子",
+      "at": [
+        4,
+        18
+      ],
+      "when": "before",
+      "talk": [
+        "一張圓圓的桌子，擺在門外，桌布垂到地上。桌子的正中間插著一盆花，花盆卡在一個洞裡。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "cart-three-ready",
+      "ending": "by-turns",
+      "talk": [
+        "車身擦過油了，四個輪子一樣大。車板縫裡還有一根草沒有拔，開了一朵小黃花，兩家人都說是對方忘記拔的。"
+      ]
+    },
+    {
+      "object": "cart-three-ready",
+      "ending": "together",
+      "talk": [
+        "四個輪子一樣大。車上一邊有麵粉，一邊有泥巴，中間分不出來是什麼，聞起來很好吃。"
+      ]
+    },
+    {
+      "object": "horse-trough",
+      "talk": [
+        "信使馬在這裡喝水。牠現在走得筆直，看見有人往右彎，牠會停下來，回頭看一眼輪子。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "火車怎麼轉彎",
+    "kind": "why",
+    "text": "火車左右兩個輪子，跟中間的軸連在一起，一定要一起轉，跟路塔這輛老車一樣。可是轉彎的時候，外面那一邊的路比較長，怎麼辦？火車的輪子不是平平的，是斜的，一邊粗，一邊細。轉彎時輪子會往外滑一點點，外面的用粗的地方滾，多走一點，裡面的用細的地方滾，少走一點，車子就自己彎過去了。拿一個上寬下窄的紙杯，躺在桌上推推看，它會走出一個圓。只能在桌上試，看火車要站在黃線後面，不可以靠近鐵軌。",
+    "sketch": [
+      "斜斜的輪子",
+      "一根軸",
+      "紙杯滾一圈",
+      "黃線後面"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Wheelset_(rail_transport)",
+      "https://gigazine.net/gsc_news/en/20210920-train-wheels"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "八月十五日早上，塔前面的一輛搬家車在叫，咿，咿，咿。叫的不是車，是車板。一個手臂上都是麵粉的爸爸拉著左邊，一個褲腳都是泥巴的媽媽拉著右邊，兩個人都往後倒，像在拔河。車上的草被拔下來，飛得到處都是。",
+      "en": "On the morning of August 15th, the old moving cart was crying out loud. A father with flour on his arms was pulling it to the left. A mother with mud on her boots was pulling it to the right.",
+      "listen": "flour",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "bread-dad",
+      "text": "這是我們家的車！紅繩剪掉了，大家又敢出門了，我要去第三村賣麵包！我們當年就是坐這輛車來的，我坐在這裡，我太太坐在那裡！",
+      "en": "This is our cart! People are travelling again, and I'm going to sell bread in the third village! We came here on this cart. I sat here, and my wife sat there!",
+      "listen": "sell",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "garden-mom",
+      "text": "是我們家的！我的菜種了一整年，再不載出去就要開花了！我們搬家也是坐這一輛，我認得這塊板子，我靠在上面哭過！",
+      "en": "It's ours! My vegetables are ready, and they won't wait! We came here on this cart, too. I know this board. I put my head on it and cried!",
+      "listen": "vegetables",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "小龍繞著車子走了一圈，走到底下去看，又走出來。牠舉起一隻前爪，等了很久，沒有人理牠，牠就自己講了。牠說，這輛車好像少了一點東西。大家低頭看。車子放在四堆石頭上，底下一個輪子也沒有裝。",
+      "en": "The dragon walked around the cart and looked under it. It put up one foot, like a child in class, and waited. \"I think something is missing,\" it said. Everybody looked down. The cart had no wheels at all.",
+      "listen": "missing",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "兩個人同時鬆手，同時坐到地上去了。哈根抱著一本好大的簿子跑過來，喘得鬍子一翹一翹。他說搬家的車全部有編號，誰坐過，記得清清楚楚，這一輛是三號。他念給大家聽，念到一半，自己先安靜了。",
+      "en": "They both let go, and they both fell down. Then Hagen came running with a big book. \"Every cart has a number,\" he said, \"and I wrote down who sat in it. This is number three.\" He began to read.",
+      "listen": "number",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "三號車",
+      "text": "（哈根的搬村簿。一輛車坐四個人。）\n\n【四百一十六年，第一村】\n左前：烤麵包的先生。右前：烤麵包的太太。\n左後：大兒子，抱著一隻貓。貓不算人。\n右後：先生的弟弟安柏。人沒有來。先生不准別人坐那個位子，放了一袋麵粉，一路用手扶著。\n早上出發，中午到。車很好，走得很直。\n\n【四百一十九年，第二村】\n左前：種菜的太太。右前：她的先生。\n左後：外婆。右後：女兒，三歲，抱著一塊餅乾。\n下大雨。右前面的輪子壓到石頭，邊上裂了一塊，在第一村的井邊停下來。\n沒有新的輪子。從灑水的小車上拆了一個，先裝上去，到了再說。\n破的那一個靠在井邊，等人來修。\n傍晚才到。種菜的太太說，今天的路好像特別彎。\n\n【同一年，後來】\n三號車派出去載木頭。出門沒多久，自己回到門口。換了一匹馬，再出門，再回來。\n三號車派出去載水。同上。\n這輛車認家。以後不派了，停在塔前面。\n\n【四百二十年】\n往東的路封了。村子和村子中間的路沒有封，搬村的車照樣走，可是三號車會自己回家，沒有人要。輪子拆下來，大家要用的拿去用。\n三號車上面長出一棵草。\n\n【四百二十九年】\n草很高。有一隻鳥在裡面生了三顆蛋。我在旁邊插了牌子，不准大聲，牌子後來也長草了。",
+      "glossary": [
+        {
+          "word": "灑水",
+          "meaning": "把水撒在地上，讓灰塵不要飛起來"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q6-two-families-one-cart-p01-1",
+          "level": "infer",
+          "prompt": "兩家人都說坐過三號車。照這一頁，誰說得對？",
+          "choices": [
+            "烤麵包的爸爸對，他們家比較早坐",
+            "種菜的媽媽對，她們家坐得比較久",
+            "兩個都不對，哈根把車的編號寫錯了",
+            "兩個都對，中間隔了三年，坐同一輛"
+          ],
+          "answer": 3,
+          "explanation": "四百一十六年和四百一十九年都是三號車，兩家人的位子也都寫了。"
+        },
+        {
+          "id": "q6-two-families-one-cart-p01-2",
+          "level": "infer",
+          "prompt": "「這輛車認家」是哈根猜的。哪一件事，最能說明不是馬的關係？",
+          "choices": [
+            "車子每次出門，沒多久就回來了",
+            "換過一匹馬，車子還是自己繞回來",
+            "車子回來的時候，馬都沒有流汗",
+            "第一村搬家那年，車子走得很直"
+          ],
+          "answer": 1,
+          "explanation": "如果是馬的關係，換一匹就會好。換了還是一樣，就要去看沒有換過的東西。"
+        }
+      ],
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "garden-mom",
+      "text": "……你也哭了嗎？搬來的時候。",
+      "en": "Did you cry, too? On the day you came here?",
+      "listen": "cry",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "bread-dad",
+      "text": "沒有！……貓哭了。",
+      "en": "I did not! The cat did.",
+      "listen": "cat",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "兩個人坐在地上，誰也沒有看誰，過了一會兒，一起伸手去拔車上的草。草根把每一條縫都塞滿了。種菜的媽媽拔到右後面，摳出一個硬硬的東西，圓的，缺了一半。她拿起來，對著太陽看，嘴巴張得好大。",
+      "en": "They sat there without looking at each other. Then they both began to pull the grass out of the cart. In the back, the mother found something hard and round. Half of it was gone. She held it up to the sun.",
+      "listen": "half",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "garden-mom",
+      "text": "餅乾！她哭了一整路的那半塊餅乾！十一年了！……還好好的，連牙齒印都在。",
+      "en": "It's the cookie! She cried all the way here because of this half cookie! Eleven years, and you can still see her tooth marks!",
+      "listen": "cookie",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "……還可以吃嗎？我只是問問。……不可以喔。好。我只是問問。",
+      "en": "Can you still eat it? I'm only asking. No? All right. I was only asking.",
+      "listen": "asking",
+      "next": "ch1"
+    },
+    "ch1": {
+      "type": "choice",
+      "prompt": "車只有一輛，兩家都要。現在還沒有輪子。你想怎麼說？",
+      "options": [
+        {
+          "text": "先一起把車修好，再來吵",
+          "next": "a11a"
+        },
+        {
+          "text": "誰先找到四個輪子，車子就先給誰用",
+          "next": "a11b"
+        }
+      ]
+    },
+    "a11a": {
+      "type": "narration",
+      "text": "烤麵包的爸爸說好，先修，修好再吵，他吵架不怕晚。種菜的媽媽把袖子捲起來，說她也不怕。兩個人握了一下手，麵粉和泥巴黏在一起，變成一團麵糊，甩了好幾下才甩掉。",
+      "en": "\"All right, we'll mend it first and fight later,\" said the father. \"I'm never too tired to fight.\" They shook hands. The flour and the mud mixed together, and it took a while to get their hands apart.",
+      "listen": "later",
+      "next": "t01"
+    },
+    "a11b": {
+      "type": "narration",
+      "text": "話還沒有說完，兩個人就往不同的方向跑了。一個鐘頭以後，兩個人從不同的方向回來，手都是空的，還互相看對方的背後，看有沒有藏輪子。小龍說，看吧，這樣還是要一起。",
+      "en": "They ran off in different directions before you could finish. An hour later, they both came back with empty hands. Each looked behind the other for a hidden wheel. \"You see?\" said the dragon. \"You still have to do it together.\"",
+      "listen": "directions",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "四個輪子在哪裡",
+      "text": "第一個輪子在洗衣服的太太的院子裡。它平躺在一根木樁上，掛滿了襪子。推一下，襪子就排隊轉過去，一雙一雙晒得到太陽。\n\n「還是可以還，」洗衣服的太太說，「可是你們要幫我想，襪子怎麼辦。」\n\n小龍站到木樁旁邊，把兩隻手張開。牠掛了十二隻襪子，掛到有人來換牠為止。\n\n第二個輪子在守路的人的宿舍後面，當梯子用，靠著牆，踩著中間的木條，就爬得上屋頂。守路的人說他每次要修屋頂才爬，今年修了四十次，因為屋頂上的風很涼。第三十九次他摔下來過，所以現在要還你們，他一點也不難過。\n\n第三個輪子找不到。哈根說不可能，他這裡寫得很清楚，拿去用的人都簽了名。他翻開簿子，念出簽名的人：「哈根。」\n\n他合上簿子，咳了一聲，帶大家去他房間。輪子掛在牆上，每一條木條中間都掛著一樣東西，帽子、眼鏡、信、襪子，還有一把豆子。\n\n「這個很方便。」哈根小聲說。\n\n第四個輪子最好找。它一直靠在車子後面，被草蓋住了。\n\n「為什麼沒有人要這一個？」你問。\n\n大家想了想。守路的人說，他當年也看過它，拿起來踩，好像矮了一點，就換另外一個了。\n\n沒有人把這句話放在心上，因為鍋子響了，要吃午餐了。",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "下午，大人用厚厚的木墊把車身頂好，哈根踢了踢木墊，不會動，才准大家抬輪子。你和小龍站在旁邊遞釘子。這種老車，左右兩個輪子跟中間的軸釘在一起，要轉就一起轉。四個都裝好了，看起來神氣得很。",
+      "en": "That afternoon, the adults put thick blocks under the cart so that it couldn't fall. You handed them the nails. On this old kind of cart, the two front wheels are fixed to one bar, and they always turn together.",
+      "listen": "fixed",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "第一趟，載空氣！……出發！",
+      "en": "The first trip will carry nothing but air. Off you go!",
+      "listen": "air",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "塔裡的老馬拉著車出發了。大家在後面拍手。車子往前走了二十步，開始往右，又往右，經過一棵樹，經過那棵樹的另外一邊，經過洗衣服的太太，她揮揮手。過了一會兒，車子從左邊出來，回到大家面前，停下來。",
+      "en": "The old horse pulled the cart away, and everybody clapped. After twenty steps, it began to turn right. It went around a tree, and then right again. Soon it came back to you from the other side and stopped.",
+      "listen": "clapped",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "你們看！它認家！我早就寫過了！",
+      "en": "You see? It always comes home! I wrote that down years ago!",
+      "listen": "years",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "bread-dad",
+      "text": "是馬啦！這匹馬老了，忘記路了。",
+      "en": "It's the horse! That horse is old, and it has forgotten the way.",
+      "listen": "forgotten",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "馬聽見「忘記路」三個字，耳朵一下子貼平了。牠以前是送信的，封路以後，十年都只在同一段路上來回走。牠看看左邊的路，看看右邊的路，兩條都開著。牠開始發抖，鬃毛變灰，馬蹄鐵一個一個發出很冷的光。",
+      "en": "The horse heard the word \"forgotten\" and put its ears back. It used to carry the mail. For ten years, only one piece of road had been open. Now it saw two open roads, and it began to shake.",
+      "listen": "mail",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "lost-courier-horse",
+      "text": "左邊？右邊？……以前只有一條。怎麼有兩條！信呢？我要送去哪裡？",
+      "en": "Left? Right? There was only one road before. Why are there two? Where's the letter? Where am I going?",
+      "listen": "letter",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "carlo",
+      "text": "解開車子！所有的人退到牆邊，不要站在牠後面！",
+      "en": "Let the cart go! Everybody, get back to the wall! Don't stand behind it!",
+      "listen": "wall",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "battle",
+      "foe": "lost-courier-horse",
+      "tune": {
+        "level": 6
+      },
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "「認得每條回家的路，踏雪越嶺，信必親達。」最後一個字念完，馬站住了。灰色從牠的鬃毛上一點一點掉下來。牠把兩條路都聞了聞，往左走三步，停下來，回頭看你們，又往右走三步，再回頭看你們。",
+      "en": "You read the horse's whole name, and it stood still. The grey fell from its hair. It smelled both roads. Then it took three steps to the left, came back, and took three steps to the right. It knew them both.",
+      "listen": "both",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "lost-courier-horse",
+      "text": "左邊去第三村。右邊去河邊。……我都記得。我剛才走的，是左邊。",
+      "en": "The left road goes to the third village. The right road goes to the river. I remember them all. And just now, I was going left.",
+      "listen": "river",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "馬說牠走的是左邊，大家看看地上的車輪印，明明一直往右。卡洛把車重新套上，叫牠再走一次，自己跟在旁邊看。馬的頭朝左，脖子朝左，四隻腳都往左踩，車子卻在後面拉著牠，一點一點往右邊去。",
+      "en": "But the marks on the ground all went right. Carlo asked the horse to try again and walked beside it. Its head went left, and its feet went left. But behind it, the cart was pulling it to the right.",
+      "listen": "marks",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "carlo",
+      "text": "馬沒有問題。……是車不肯。",
+      "en": "There's nothing wrong with the horse. It's the cart that won't go straight.",
+      "listen": "wrong",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "八月十六日，太陽已經偏西了，空地上還圍著一圈人。每個人都有自己的辦法。有人說把馬綁在左邊一點，有人說載東西的時候左邊放輕一點，有人說乾脆只去右邊的村子。種菜的媽媽說，光用說的不會好，一個一個試。",
+      "en": "Late in the afternoon of August 16th, people stood around the cart, and everyone had an idea. \"Tie the horse more to the left.\" \"Only visit villages on the right.\" \"Talking won't help,\" said the mother. \"Let's try them, one by one.\"",
+      "listen": "idea",
+      "next": "c01a"
+    },
+    "c01a": {
+      "type": "narration",
+      "text": "先試哈根的。他叫四個大人站在右邊，一面走，一面把車往左邊推。車子真的直了，一直到大家推累了為止。四個人癱在地上，車子又自己往右邊去了，走得很輕鬆。哈根說這樣也可以，只要每天帶四個人去推就好。",
+      "en": "They tried Hagen's idea first. Four adults walked on the right and pushed the cart to the left. It went straight until they were too tired to push. Then it turned right again, all by itself.",
+      "listen": "pushed",
+      "next": "c01b"
+    },
+    "c01b": {
+      "type": "line",
+      "speaker": "garden-mom",
+      "text": "四個人推過去，誰來賣菜？……下一個！",
+      "en": "If four people have to push, who's going to sell the vegetables? Next!",
+      "listen": "next",
+      "next": "c01c"
+    },
+    "c01c": {
+      "type": "narration",
+      "text": "再試烤麵包的爸爸的。他說右邊一定是太重，就把三袋麵粉全部堆到左邊。車子歪著身體往右邊轉，轉到一半，最上面那一袋滑下來，砰，噗。白粉散開以後，馬變成白馬，哈根的鬍子又更白了一點。",
+      "en": "Next was the father's idea. He put three bags of flour on the left. The cart still turned right, and the top bag fell off. Bang! When the white cloud was gone, the horse was white, and Hagen's beard was even whiter.",
+      "listen": "cloud",
+      "next": "c01d"
+    },
+    "c01d": {
+      "type": "line",
+      "speaker": "bread-dad",
+      "text": "……好，不是太重。那一袋算我的。",
+      "en": "All right, so it wasn't too heavy on the right. I'll pay for that bag.",
+      "listen": "heavy",
+      "next": "c01e"
+    },
+    "c01e": {
+      "type": "narration",
+      "text": "最後試小龍的。牠說坐到左邊車頭上去，看到車子想往右，就大聲罵它。牠罵得很有禮貌，罵了一整圈，回到原來的地方，嗓子啞了。牠從車上爬下來，躺到你旁邊，順手拿了一個杯子，在地上推來推去。",
+      "en": "The dragon went last. It sat on the front of the cart and shouted, \"Left, please!\" all the way around the circle. When it came back, it had no voice. It lay down beside you and pushed a cup around on the ground.",
+      "listen": "voice",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "那是井邊拿來的木頭杯子，上面寬，底下窄。小龍把它放倒，用鼻子一推，杯子咕嚕咕嚕滾出去，滾著滾著轉彎了，繞了一圈，又滾回小龍的鼻子前面。牠再推一次，又回來了。牠說，這個杯子也認家。",
+      "en": "It was a wooden cup, wide at the top and narrow at the bottom. The dragon pushed it. It rolled away, turned, made a circle, and came right back to the dragon's nose. \"This cup always comes home, too,\" it said.",
+      "listen": "narrow",
+      "next": "ch2"
+    },
+    "ch2": {
+      "type": "choice",
+      "prompt": "杯子會繞圈圈，車子也會。是哪裡一樣？",
+      "options": [
+        {
+          "text": "杯子跟車子一樣，都是老東西，會自己找路回來",
+          "next": "c03a"
+        },
+        {
+          "text": "杯子兩頭不一樣大，說不定輪子也不一樣大",
+          "next": "c03b"
+        }
+      ]
+    },
+    "c03a": {
+      "type": "narration",
+      "text": "你叫小龍換一個杯子試。你找了一個上下一樣寬的，也很舊，還缺了角。小龍一推，它直直地滾出去，滾到路中間，被哈根撿起來，問是誰亂丟的。不是舊的關係。你低頭看看那兩個杯子，再抬頭看看車輪。",
+      "en": "So you tried a different cup. It was just as old, but the top and the bottom were the same size. It rolled away in a straight line and never came back. You looked at the two cups. Then you looked at the wheels.",
+      "listen": "size",
+      "next": "c04"
+    },
+    "c03b": {
+      "type": "narration",
+      "text": "你找了一個上下一樣寬的杯子來比。小龍一推，它直直地滾出去，滾到路中間，被哈根撿起來，問是誰亂丟的。一頭大一頭小的會轉彎，往小的那一邊轉。你們全部轉過頭，去看車子的四個輪子。",
+      "en": "You found another cup, with a top and a bottom of the same size. It rolled away in a straight line. So the first cup had turned toward its small end! Everybody looked at the four wheels.",
+      "listen": "end",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "bread-dad",
+      "text": "看起來都一樣啊。……有草，有泥巴，看不出來。滾滾看就知道了，滾十圈，看誰走得遠。",
+      "en": "They look the same to me, but there's mud all over them. Let's roll them! Ten turns each. Then we'll see which one goes the furthest.",
+      "listen": "roll",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "輪子滾十圈的紀錄",
+      "text": "（輪子拆下來，邊上綁一條紅線，紅線碰到地一次，算一圈。滾十圈，量走了多遠。）\n\n【八月十六日下午，第一次。烤麵包的爸爸滾，種菜的媽媽數】\n左前：三十一公尺四十公分。\n左後：三十一公尺四十公分。\n右後：三十一公尺四十公分。\n右前：三十一公尺零九公分。\n爸爸說，只差一點點，四個都一樣，不用再量了。\n\n【下面這一行是種菜的媽媽寫的】\n滾右前的時候，小孩子在旁邊喊「餅乾」，我有回頭一下。不知道有沒有數錯。\n要是多數了，那就是少滾了。要是少數了，那就是多滾了。\n\n【第二次。哈根滾，大家一起數，數得很大聲】\n左前：三十一公尺四十公分。\n左後：天快黑了，沒有再量一次。\n右前：二十八公尺二十六公分。\n\n【直徑，用繩子量的】\n左前，從這一邊到那一邊：一百公分。\n右前：九十公分。\n\n【大家的意見】\n哈根：我早就覺得它矮。\n守路的人：是我說它矮的。\n小龍：我的杯子最先知道。\n爸爸：第一次明明只差三十一公分！我沒有滾錯！\n媽媽：你沒有滾錯，是我數錯。\n爸爸：……喔。那沒有關係。\n\n【還有一件事】\n輪子滾一圈，會走直徑的三倍多一點點。大的是這樣，小的也是這樣，掛襪子的那一個也是這樣。",
+      "glossary": [
+        {
+          "word": "直徑",
+          "meaning": "從圓的一邊，穿過正中間，到另外一邊的長度"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q6-two-families-one-cart-p02-1",
+          "level": "infer",
+          "prompt": "第一次量右前輪，得到三十一公尺零九公分。最可能是怎麼回事？",
+          "choices": [
+            "輪子上有草和泥巴，滾得比較慢",
+            "紅線鬆掉了，所以少滾了一圈",
+            "媽媽回頭的時候，少數了一圈",
+            "爸爸怕丟臉，故意把數字寫大"
+          ],
+          "answer": 2,
+          "explanation": "九十公分的輪子，滾一圈約二公尺八十三公分。滾十一圈，就是三十一公尺零九公分左右。她回頭那一下，漏數了一圈，所以多滾了。"
+        },
+        {
+          "id": "q6-two-families-one-cart-p02-2",
+          "level": "infer",
+          "prompt": "前面兩個輪子一起轉十圈，左邊的會比右邊的多走多遠？",
+          "choices": [
+            "三公尺十四公分",
+            "三十一公分",
+            "十公分",
+            "一公尺"
+          ],
+          "answer": 0,
+          "explanation": "第二次的紀錄，三十一公尺四十公分減掉二十八公尺二十六公分，是三公尺十四公分。左邊走得遠，右邊走得近，車頭就一直往右邊轉。"
+        },
+        {
+          "id": "q6-two-families-one-cart-p02-3",
+          "level": "interpret",
+          "prompt": "哈根寫過「這輛車認家」。現在看，這句話是怎麼來的？",
+          "choices": [
+            "他想讓大家喜歡這輛舊車子",
+            "他看見的是真的，原因猜錯了",
+            "他早就量過輪子，不好意思說",
+            "他沒有看見，是聽別人說的"
+          ],
+          "answer": 1,
+          "explanation": "車子真的每次都繞回來。他記下了看見的事，再猜一個理由，就一直沒有人去量。"
+        }
+      ],
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "garden-mom",
+      "text": "所以搬家那天，不是路彎，是車彎。……我一路吐到這裡，還怪路。",
+      "en": "So on the day we moved, it wasn't the road that turned. It was the cart. I was sick all the way here, and I blamed the road!",
+      "listen": "blamed",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "女孩要問，車子為什麼會自己繞回來。照先後排好，講給她聽。",
+      "items": [
+        "右前面的大輪子破了，換上一個小輪子",
+        "左右兩個輪子跟軸釘在一起，轉的圈數一樣多",
+        "同樣轉十圈，小輪子走的路比較短",
+        "左邊一直走在前面，車頭就往右邊轉",
+        "一直往右，一直往右，繞了一個大圈回來"
+      ],
+      "hint": "先從那個下雨天發生的事開始，再想輪子轉十圈會怎麼樣",
+      "explanation": "換了小輪子，兩邊轉的圈數一樣，走的路卻不一樣長。左邊走得多，車頭就一直往右，最後繞回原來的地方。",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "carlo",
+      "text": "要換回大的。……新的我做不出來，做一個輪子，木頭要先在陰涼的地方晾兩年。原來那一個呢？",
+      "en": "We need the big one back. I can't make a new wheel. The wood has to dry in the shade for two years. So where's the old one?",
+      "listen": "dry",
+      "next": "ch3"
+    },
+    "ch3": {
+      "type": "choice",
+      "prompt": "原來的大輪子在哪裡？哈根的簿子你看過一次。",
+      "options": [
+        {
+          "text": "靠在第一村的井邊，等人來修",
+          "next": "c07a"
+        },
+        {
+          "text": "跟別的輪子一樣，被人簽名拿去用了",
+          "next": "c07b"
+        }
+      ]
+    },
+    "c07a": {
+      "type": "narration",
+      "text": "哈根翻回那一頁，念出來：「破的那一個，靠在井邊，等人來修。」大家都轉頭看烤麵包的爸爸，他家就在第一村的井邊。他很用力地想，說沒有看過，十一年前他很忙，那年他撿到一張桌子。",
+      "en": "Hagen found the line and read it out. \"We left the broken one by the well.\" Everyone looked at the baker, because his house was beside that well. \"I never saw a wheel,\" he said. \"I was busy that year. I found a table.\"",
+      "listen": "busy",
+      "next": "c08"
+    },
+    "c07b": {
+      "type": "narration",
+      "text": "哈根把簽名一個一個念完，沒有。他往前翻，翻到下大雨的那一天，用手指點著：「破的那一個，靠在井邊，等人來修。」是第一村的井邊。大家都轉頭看烤麵包的爸爸。他說沒有看過，那年他只有撿到一張桌子。",
+      "en": "Hagen read all the names, but it wasn't there. Then he turned back to the rainy day. \"We left the broken one by the well.\" Everyone looked at the baker. \"I never saw a wheel,\" he said. \"I only found a table that year.\"",
+      "listen": "rainy",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "……圓的嗎？",
+      "en": "Was it round?",
+      "listen": "round",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "bread-dad",
+      "text": "圓的。怎麼了？……你們為什麼這樣看我。先來我家吃晚餐啦，我太太煮了燉豆子。",
+      "en": "Yes, it was. Why? And why are you all looking at me like that? Come and have dinner at my house. My wife has made bean stew.",
+      "listen": "dinner",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "桌子擺在門外，圓圓的，鋪著一塊藍格子布，擠一擠，坐得下八個人。桌子的正中間插著一盆花，花盆不會倒，因為它卡在一個洞裡。種菜的媽媽和她女兒也來了。所有的人都坐好了，兩隻手放在膝蓋上，等別人先動。",
+      "en": "The table stood outside the house. It was round, with a blue cloth, and there was room for eight. In the middle, a flowerpot stood in a hole. Everyone sat down and put their hands on their knees.",
+      "listen": "hole",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "bread-dad",
+      "text": "吃啊！怎麼都不吃？這張桌子很好用，要拿遠一點的東西，轉一下就來了。你看，豆子，來！",
+      "en": "Eat! Why is nobody eating? This is a very good table. If you want something from the other side, you just turn it. Look! Beans, come here!",
+      "listen": "beans",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "請把輪子傳過來",
+      "text": "豆子來了。鹽來了。麵包來了。桌子轉了一圈，花盆在正中間，一動也不動。\n\n「爸爸。」他的小兒子說，「桌子為什麼會轉？」\n\n「好桌子都會轉。」爸爸說。\n\n種菜的媽媽把手伸到桌布底下摸。她摸到一根木條，再過去，又一根木條，每一根都從中間往外面長。她的嘴角開始發抖，趕快喝一口水。\n\n「你們家的桌子，」哈根很小心地問，「是哪裡買的？」\n\n「撿的！就靠在井邊，淋了雨，沒有人要。」爸爸很得意，「邊邊裂了一塊，我自己補好的。補了三天！你們看，補得多圓。」\n\n他把桌布掀起來一角，讓大家看他補的地方。\n\n大家看著他補的地方。大家也看著它的旁邊。\n\n一根，兩根，三根，十二根木條，從中間那個洞，整整齊齊往外面排，最外面是一圈木頭，再外面是一圈鐵。\n\n爸爸也在看。他的手還抓著桌布。\n\n風把布的另外一角也吹起來了。\n\n「……十一年。」他說，「我在上面切了十一年的麵包。」\n\n他太太把湯匙放下。「我問過你，」她說，「我第一天就問過你，為什麼桌子有鐵邊。你說那樣比較不會撞壞。」\n\n種菜的媽媽再也忍不住了，水從鼻子噴出來。她的女兒笑得趴在桌上，桌子就轉走了，把她的臉帶到哈根那邊去。\n\n「我不會認輪子，我會認麵包啊！」爸爸喊，喊完，自己也笑了，笑到掉眼淚，用滿是麵粉的手去擦，擦成一張白臉。\n\n笑完，大家還是把飯吃完了。最後一塊麵包是用轉的，傳給小龍。",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "bread-dad",
+      "text": "拿去吧。……拿去。讓我們再轉一次，轉完再拿。",
+      "en": "Take it. Go on, take it. But let us turn it one more time first. Then you can have it.",
+      "listen": "turn",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "桌布收起來以後，卡洛敲了敲補過的地方，聽聲音，說補得真好，他自己來也就是這樣。爸爸咳了一聲，說隨便補的。天黑了，大家提著燈，一起把它滾回路口。桌子走在路上，花盆由小兒子抱著。",
+      "en": "Carlo knocked on the mended part and listened. \"This is good work,\" he said. \"Oh, that was nothing,\" said the father. It was dark now, so they rolled the table down the road by the light of two lamps. The little boy walked behind it and carried the flowerpot.",
+      "listen": "rolled",
+      "next": "d04a"
+    },
+    "d04a": {
+      "type": "narration",
+      "text": "卡洛把輪子裝上去以前，叫你再綁一次紅線。十圈，大家一起數，連女兒都不喊餅乾了。種菜的媽媽這次沒有回頭，眼睛睜得好大。三十一公尺四十公分。她站起來，又蹲下去，從頭量了一遍，還是三十一公尺四十公分。",
+      "en": "\"Tie the red string on again,\" said Carlo. Everyone counted ten turns out loud, and this time the mother didn't look away. Thirty-one metres and forty centimetres! She measured it twice, just to be sure.",
+      "listen": "string",
+      "next": "d04b"
+    },
+    "d04b": {
+      "type": "narration",
+      "text": "四個輪子一樣大了。哈根把木墊抽掉，車子穩穩地坐到地上。大家退後兩步，看著它，看了好一會兒，都很高興。然後兩家人同時想起來，車子只有一輛，他們本來是在吵架的。",
+      "en": "Now all four wheels were the same. The cart stood on the ground at last, and everybody was happy. Then both families remembered something. There was only one cart, and they were in the middle of a fight.",
+      "listen": "remembered",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "garden-mom",
+      "text": "我先說清楚，菜不能等，一熱就軟了。輪子雖然是你家的桌子，車子可不是你家的。",
+      "en": "Let me say this first. Vegetables can't wait. They go soft in the heat. The wheel was your table, but the cart isn't yours.",
+      "listen": "soft",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "bread-dad",
+      "text": "麵包也不能等！早上烤，下午就硬了！哈根，拿紙來，我們寫下來，寫下來才算數！",
+      "en": "Bread can't wait, either! I bake it in the morning, and by the afternoon it's hard! Hagen, get some paper. Let's write it all down.",
+      "listen": "bake",
+      "next": "p03"
+    },
+    "p03": {
+      "type": "passage",
+      "title": "兩家人談條件",
+      "text": "（哈根寫。畫線的是劃掉的，劃掉的太多，他後來改成寫「劃掉」。）\n\n一、車子給麵包用。（劃掉。種菜的）\n一、車子給菜用。（劃掉。烤麵包的）\n一、車子給馬決定。（劃掉。兩家一起。馬聽見麵包兩個字就點頭，不公平）\n\n二、第三村的人早上八點出門工作，八點以前要到，不然賣給誰。這一條，兩家都同意。\n從路塔到第三村十二公里，車子載滿了，一個鐘頭走四公里。幾點出發，自己算。\n\n三、麵包怕壓。菜怕晒。菜放下面，麵包放上面。（劃掉。菜也怕壓）\n三、麵包放下面，菜放上面。（劃掉。菜會滴水）\n三、各放一邊，中間隔一塊板子。（板子就是我家的桌子，我現在沒有桌子。）\n\n四、賣的錢怎麼分？\n麵包一個兩枚，一車八十個。菜一把一枚，一車一百二十把。\n各拿各的。（還沒有劃掉。）\n要是一起載，麵包只能載四十個，菜只能載六十把。\n\n五、下雨怎麼辦？\n（空白）\n\n六、誰走在前面牽馬？\n輪流。兩家都說自己家的人比較會走路。\n\n七、要是又繞回來，不可以說是馬的關係。\n\n（最底下，孩子的字）\n安柏叔叔說，他當年是走路來的，要是有車經過，讓他搭一段，他就不會去睡樹上了。\n後面要留一個空位子。\n（沒有人劃掉這一條。）",
+      "questions": [
+        {
+          "id": "q6-two-families-one-cart-p03-1",
+          "level": "infer",
+          "prompt": "照第二條，最晚幾點要出發，才來得及？",
+          "choices": [
+            "四點",
+            "五點",
+            "六點",
+            "三點"
+          ],
+          "answer": 1,
+          "explanation": "十二公里，一個鐘頭走四公里，要三個鐘頭。八點往前數三個鐘頭，就是五點。"
+        },
+        {
+          "id": "q6-two-families-one-cart-p03-2",
+          "level": "infer",
+          "prompt": "要是各載各的，一天只載一家。要是一起載，一趟賣得的錢，比起來怎麼樣？",
+          "choices": [
+            "一起載比較多，因為有兩樣東西",
+            "一起載比較少，因為每一樣都少一半",
+            "跟只載菜的那一天，正好一樣多",
+            "比只載菜的多，比只載麵包的少"
+          ],
+          "answer": 3,
+          "explanation": "只載麵包一百六十枚，只載菜一百二十枚。一起載，麵包八十枚加菜六十枚，是一百四十枚，在中間。"
+        },
+        {
+          "id": "q6-two-families-one-cart-p03-3",
+          "level": "interpret",
+          "prompt": "「後面要留一個空位子」，為什麼沒有人劃掉？",
+          "choices": [
+            "後面的位子太重，不能再放東西",
+            "哈根寫累了，忘了要問兩家人",
+            "兩家都坐過這輛車，不忍心有人用走的",
+            "這一條是孩子寫的，本來就不算數"
+          ],
+          "answer": 2,
+          "explanation": "安柏走了三天，種菜的一家在雨裡停過半天。路上看見有人在走，要讓他上來，這件事不用商量。"
+        }
+      ],
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "寫了七條，劃掉五行。……還有一件事沒有寫，就是到底怎麼用。",
+      "en": "I've written seven rules and crossed out five lines. But the big question is still open. How will you share it?",
+      "listen": "share",
+      "next": "ch4"
+    },
+    "ch4": {
+      "type": "choice",
+      "prompt": "兩家人都看著你。車子只有一輛，每天早上五點只能出發一次。",
+      "options": [
+        {
+          "text": "輪流，一天載麵包，一天載菜，誰的日子誰作主",
+          "next": "e01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-cart-by-turns"
+            }
+          ]
+        },
+        {
+          "text": "合在一起，每天都去，東西各載一半",
+          "next": "f01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-cart-together"
+            }
+          ]
+        }
+      ]
+    },
+    "e01": {
+      "type": "narration",
+      "text": "八月十七日清晨五點，天還是深藍色的。擲銅板，麵包先。種菜的媽媽站在路口，手叉著腰，看著麵包一籃一籃搬上車，不服氣。她的眼睛轉來轉去，轉到牆邊，那個九十公分的小輪子孤零零地靠在那裡。",
+      "en": "At five in the morning on August 17th, the sky was dark blue. The bread won the first day. The mother stood by the road and wasn't happy about it. Then she saw the small wheel. Nobody was using it.",
+      "listen": "sky",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "line",
+      "speaker": "garden-mom",
+      "text": "一個輪子也是車！……卡洛，兩根長木棍，一個箱子，你有沒有？",
+      "en": "One wheel can be a cart, too! Carlo, have you got two long poles and a box?",
+      "listen": "poles",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "narration",
+      "text": "不到半個鐘頭，她推著一輛獨輪車衝出來了。前面一個輪子，後面兩根把手，中間一箱菜，搖搖晃晃，像一隻喝醉的鴨子。它只有一個輪子，要往哪邊就往哪邊，誰也不會拉著誰。她一面推，一面喊借過。",
+      "en": "Half an hour later, she ran out with a cart that had only one wheel. It had two long handles and a box of vegetables, and it shook like a wet duck. But one wheel can't pull against another. It went exactly where she wanted.",
+      "listen": "duck",
+      "next": "t03"
+    },
+    "f01": {
+      "type": "narration",
+      "text": "八月十七日清晨五點，天還是深藍色的。麵包一邊，菜一邊，中間沒有板子，烤麵包的爸爸說沒有關係，才三個鐘頭。最後面空了一個位子。走到半路，一位揹著籃子的老阿嬤上來坐了，籃子裡是一隻雞。",
+      "en": "At five in the morning on August 17th, the sky was dark blue. The bread went on one side, and the vegetables went on the other. There was no board between them. \"It's only three hours,\" said the father.",
+      "listen": "between",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "line",
+      "speaker": "bread-dad",
+      "text": "不要停，慢一點，前面有一個洞……啊。",
+      "en": "Don't stop. Slow down. There's a hole in the road, and... oh.",
+      "listen": "slow",
+      "next": "t03"
+    },
+    "t03": {
+      "type": "tale",
+      "title": "直直地走過去",
+      "text": "車子出發的時候，大家忘了拍手，都在看地上。\n\n兩道車輪印，從路口開始，一直往前。二十步，沒有彎。五十步，沒有彎。走到上次那棵樹旁邊，信使馬停下來，轉過頭看了輪子一眼，好像在問，你今天要不要。\n\n輪子沒有要。\n\n它們經過那棵樹，就這樣過去了，沒有繞到樹的另外一邊去。\n\n「直的！」哈根跳起來，帽子掉了，「它是直的！」\n\n洗衣服的太太站在院子裡，手已經舉起來要揮了，等了一會兒，沒有看到車子回來。她把手放下，想了一下，換另外一隻手，對著很遠的地方揮。\n\n你坐在車子後面，兩隻腳晃啊晃。路旁邊的草上都是露水。種菜的媽媽的女兒坐在你旁邊，今年十四歲，手裡拿著那半塊餅乾，拿得很高。\n\n「我那個時候三歲，」她說，「我只記得一件事，我記得一直轉，一直轉，樹轉過來，外婆轉過來，然後我的餅乾就不見了。」\n\n她把餅乾放在車板的縫裡，就是找到它的那條縫，用手指推進去。\n\n「你不留著嗎？」小龍問。\n\n「它又沒有到過第三村。」她說。\n\n天亮了。前面有煙，一條，兩條，好多條，是第三村的人在煮早餐。你聽見有人在喊，先是一個小孩，後來是好幾個，喊的是同一句話。\n\n「有麵包的味道！有人來賣東西了！」\n\n烤麵包的爸爸站起來，拉拉圍裙，把手上的麵粉拍掉，拍完，又從袋子裡抓了一點，抹回去。\n\n「這樣比較像。」他說。\n\n井邊的鐘敲了八下。",
+      "next": "br1"
+    },
+    "br1": {
+      "type": "branch",
+      "if": {
+        "flag": "q6-cart-together"
+      },
+      "then": "g01",
+      "else": "h01"
+    },
+    "g01": {
+      "type": "narration",
+      "text": "車子停在井邊，掀開布，兩家人都不說話了。過了那個洞以後，菜全部倒在麵包上，麵包全部壓在菜上，十二公里晃過來，壓得又扁又緊，誰也分不開誰。一個小孩伸出手指，戳了一下，問這個怎麼賣。",
+      "en": "They stopped by the well and lifted the cloth. The vegetables had fallen onto the bread, and the bread had fallen onto the vegetables. Now it was all as flat as a book. A small child touched it and asked, \"How much is this?\"",
+      "listen": "flat",
+      "next": "g02"
+    },
+    "g02": {
+      "type": "line",
+      "speaker": "garden-mom",
+      "text": "……三枚。",
+      "en": "Three coins.",
+      "listen": "coins",
+      "next": "g03"
+    },
+    "g03": {
+      "type": "line",
+      "speaker": "bread-dad",
+      "text": "三枚！裡面有麵包又有菜！……菜還有滴汁。欸，等一下，我自己先吃一個。……欸。",
+      "en": "Three! You get bread and vegetables in one! And the juice has gone into the bread. Wait, let me try one first. Oh! Oh, my.",
+      "listen": "juice",
+      "next": "g04"
+    },
+    "g04": {
+      "type": "narration",
+      "text": "半個鐘頭就賣完了。一個老先生買了兩個，走掉，又走回來，問明天還有沒有。烤麵包的爸爸說明天會小心一點，不會壓到了。老先生的臉垮下來。兩家人互相看了一眼，種菜的媽媽說，會壓，一定會壓。",
+      "en": "It was all gone in half an hour. An old man asked, \"Will you have it again tomorrow?\" \"Yes, and tomorrow the bread won't be flat,\" said the father. The old man looked very sad. \"It will!\" said the mother quickly. \"It will be flat!\"",
+      "listen": "quickly",
+      "next": "i01"
+    },
+    "h01": {
+      "type": "narration",
+      "text": "八點五分，麵包剛擺好，後面叮叮噹噹，獨輪車也到了。種菜的媽媽頭髮都散開來，菜還是青的。她在井邊找了一個位子，跟麵包隔著一口井，兩個人假裝沒有看見對方，喊得一個比一個大聲。",
+      "en": "At five past eight, the one-wheeled cart came around the corner. The mother's hair was a mess, but her vegetables were still green. She stood on the other side of the well, and the two of them shouted louder and louder.",
+      "listen": "louder",
+      "next": "h02"
+    },
+    "h02": {
+      "type": "line",
+      "speaker": "garden-mom",
+      "text": "菜喔──！青的喔──！比車先到……沒有，比車晚五分鐘──！",
+      "en": "Vegetables! Nice green vegetables! They came faster than the cart! No, all right, five minutes later!",
+      "listen": "minutes",
+      "next": "h03"
+    },
+    "h03": {
+      "type": "narration",
+      "text": "喊到後來，買麵包的人都問有沒有菜可以夾，買菜的人都問有沒有麵包。兩個人隔著井把東西丟來丟去，丟得很準。回程的時候，獨輪車空了，就放在大車的後面載回去，叮叮噹噹，跟空的麵包籃坐在一起。",
+      "en": "Soon, the people with bread wanted something green, and the people with vegetables wanted bread. So the two of them threw things to each other over the well. On the way home, the small cart rode on the back of the big one.",
+      "listen": "threw",
+      "next": "i01"
+    },
+    "i01": {
+      "type": "narration",
+      "text": "烤麵包的爸爸家沒有桌子了。那天晚上，一家人坐在地上吃飯，用腳夾著碗，要拿豆子的人得站起來走過去。小兒子說，爸爸，你轉一下嘛。他真的轉了一下，轉的是他自己。卡洛說，車上拆下來的舊木板，他留了幾塊。",
+      "en": "The baker's family had no table now. That night, they sat on the ground and ate. \"Turn it, Daddy,\" said the little boy. So the father stood up and turned himself around. \"I've kept some old boards,\" said Carlo.",
+      "listen": "boards",
+      "next": "i02"
+    },
+    "i02": {
+      "type": "line",
+      "speaker": "bread-dad",
+      "text": "要方的，不要圓的！……算了，還是圓的好了。",
+      "en": "Make it square this time, not round! No, wait. Round is better.",
+      "listen": "square",
+      "next": "br"
+    },
+    "br": {
+      "type": "branch",
+      "if": {
+        "flag": "q6-cart-together"
+      },
+      "then": "z2",
+      "else": "z1"
+    },
+    "z1": {
+      "type": "ending",
+      "endingId": "by-turns",
+      "title": "桌子變回輪子，車就走直了",
+      "entry": "大車噹噹噹，獨輪車叮叮叮，路塔的小孩聽聲音就知道今天早餐吃什麼。輪到菜的日子，烤麵包的爸爸就推獨輪車，他推得歪歪的，說是輪子太小。大家都說不是輪子的關係。我學會看地上的車輪印了，今天的有三道。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        }
+      ]
+    },
+    "z2": {
+      "type": "ending",
+      "endingId": "together",
+      "title": "壓扁的麵包夾菜三枚銅幣",
+      "entry": "第一天是不小心壓的，第二天開始，他們故意繞去壓那個洞。布棚上有兩家的姓，誰寫在前面，一個月換一次，換的那天兩家人都會吵。車子後面永遠空一個位子。昨天坐在那裡的是安柏，他說風景不錯，比樹上好。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        }
+      ]
+    }
+  }
+}

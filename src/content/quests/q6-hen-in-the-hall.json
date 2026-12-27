@@ -1,0 +1,557 @@
+{
+  "questId": "q6-hen-in-the-hall",
+  "title": "莉亞的母雞進抄寫廳",
+  "curriculum": [
+    "國 Bd-III-3",
+    "國 Be-III-3",
+    "社 Dc-III-1",
+    "自 INe-III-11"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "book-tower",
+  "giver": "莉亞",
+  "note": "咖啡色母雞坐進抄寫廳的紙箱，誰靠近就啄誰。艾咪要牠出去，莉亞要牠留下，兩個人都來找你幫忙。",
+  "needs": [
+    "done:q6-leaves-in-spring"
+  ],
+  "cast": {
+    "lia": "莉亞",
+    "amy": "艾咪",
+    "connie": "康妮",
+    "copy-boy": "佩里",
+    "teo": "泰歐"
+  },
+  "solo": true,
+  "beats": [
+    {
+      "object": "hh-box",
+      "at": "a01",
+      "until": "b01",
+      "objective": "四月二日早上，抄寫廳裡有一隻母雞和一群不敢靠近的人。去看看"
+    },
+    {
+      "object": "amy",
+      "at": "b01",
+      "until": "c01",
+      "objective": "莉亞和艾咪都要你幫忙準備。先把牠做過的事查清楚"
+    },
+    {
+      "object": "short-table",
+      "at": "c01",
+      "until": "d01",
+      "objective": "中午到了，兩個人一人講一次。去聽聽看"
+    },
+    {
+      "object": "hh-box",
+      "at": "d01",
+      "objective": "母雞自己下來喝水了。戴手套的康妮叫你過去看"
+    }
+  ],
+  "adds": [
+    {
+      "id": "hh-box",
+      "kind": "clue",
+      "sprite": "crate",
+      "name": "母雞的紙箱",
+      "at": [
+        14,
+        7
+      ],
+      "room": "copy-hall",
+      "when": "before",
+      "talk": [
+        "墨水架最底下的箱子，本來放寫壞的紙，現在放著一隻母雞。牠看你一眼，意思是不可以再近了。"
+      ]
+    },
+    {
+      "id": "hh-nest",
+      "kind": "clue",
+      "sprite": "straw",
+      "name": "孵蛋中",
+      "at": [
+        14,
+        7
+      ],
+      "room": "copy-hall",
+      "when": "after",
+      "talk": [
+        "抄寫廳的草窩裡，第一隻小雞出來了，溼溼的，靠著七顆蛋站著。旁邊的牌子寫著：「孵蛋中，請小聲。」",
+        "莉亞在牌子底下補了一行：「抄寫廳這一窩，是我的母雞孵的。院子雞舍那一窩，是另外一隻的。不要數錯。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "hh-nest",
+      "ending": "nest-in-corner",
+      "talk": [
+        "抄寫廳最裡面的角落，第一隻小雞出來了，溼溼的，靠著七顆蛋站著。母雞低頭咕一聲，蛋裡面有人唧一聲。",
+        "牌子上寫著：「抄寫廳這一窩，莉亞的母雞孵的。院子雞舍那一窩是別的雞，不要數錯。」"
+      ]
+    },
+    {
+      "object": "hh-nest",
+      "ending": "nest-by-door",
+      "talk": [
+        "窩搬到抄寫廳的門邊了，這裡只留著牌子：「請往門口。第一隻小雞出來了，還有七顆蛋。」",
+        "底下又寫：「這一窩是我的母雞孵的。院子雞舍那一窩是別的雞，不要數錯。莉亞。」"
+      ]
+    },
+    {
+      "object": "amy",
+      "talk": [
+        "我現在寫完一張，就先蓋起來。以前沒有蓋，茶也滴過，不能全部都怪牠。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "母雞坐著不走的三個禮拜",
+    "kind": "why",
+    "text": "母雞有時候會突然不愛走動，整天坐在窩裡，東西吃得少，水也喝得少，有人靠近就生氣。養雞的人看到就知道，牠想孵蛋了。蛋要一直溫溫的，裡面的小雞才長得大，雞蛋大約要孵二十一天。奇怪的是，牠想孵的時候，底下就算一顆蛋也沒有，牠也照樣坐著，因為是身體裡的變化叫牠坐的，跟蛋沒有關係。美國肯塔基大學教人養雞的資料上寫，等到小雞破殼，母雞聽見牠們唧唧叫，才知道可以站起來了。遇到這樣的母雞，不要伸手去摸牠的肚子底下，看就好。摸過雞或蛋以後，記得用肥皂洗手。",
+    "sketch": [
+      "坐著不走",
+      "大約二十一天",
+      "聽見唧唧叫"
+    ],
+    "sources": [
+      "https://publications.mgcafe.uky.edu/sites/publications.ca.uky.edu/files/ASC247.pdf"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "en": "On the morning of April second, forty apprentices stand in a big circle. In the middle, a brown hen is sitting in a box of old paper.",
+      "listen": "circle",
+      "text": "四月二日早上，抄寫廳空出了一個大圓圈。四十個學徒擠在圓圈的外面，沒有一個人敢走進去。圓圈的正中間是墨水架，墨水架最底下有一個放廢紙的箱子，箱子裡坐著一隻咖啡色的母雞，羽毛全部豎起來。",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "teo",
+      "expr": "surprised",
+      "en": "She was there yesterday too. I went to get some ink, and she pecked me. Perry said sorry to her, and she pecked him as well.",
+      "text": "牠昨天就在裡面了。我去拿墨水，牠啄我。佩里去跟牠說對不起，牠也啄佩里。",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "copy-boy",
+      "en": "She had a good reason. When I bent down, I was in her light.",
+      "text": "牠啄得很有道理。我蹲下去的時候，影子擋到牠了。",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "dragon",
+      "en": "Let me go! We're good friends! She has eaten my bread!",
+      "text": "我去！我跟牠很熟！牠吃過我的麵包！",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "en": "The dragon walks in. The hen makes a low sound. The dragon turns around at once. \"There's nothing to see over there,\" it says.",
+      "text": "小龍大步走進圓圈，走到剩下三步，母雞咕了一聲，很低，像鍋子底下的水快要滾了。小龍馬上轉彎，繞著圓圈走完一圈，從原來的地方出來。牠說牠看過了，那邊沒有什麼好看的。",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "amy",
+      "expr": "determined",
+      "en": "She walked on my copies! Two of them! The ink was still wet! This is a writing hall, not a hen house. She has to go!",
+      "text": "牠踩了我的紙！兩張！字都還沒有乾！這裡是抄寫廳，不是雞舍，牠要出去！",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "lia",
+      "expr": "determined",
+      "en": "She comes to class too! She comes every day, before Theo does! She isn't leaving, and I'm not leaving!",
+      "text": "牠也是來上課的！牠每天都來，比泰歐還早！牠不要出去，我也不要出去！",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "en": "Leah holds on to a chair leg. Amy holds up two sheets of paper with footprints on them. Both of them are shouting. Then Connie hits the table with her keys.",
+      "listen": "footprints",
+      "text": "莉亞兩隻手抱著椅子腳，坐在地上，艾咪站在她前面，手上舉著兩張紙，紙上各有三個爪印。兩個人同時講，愈講愈大聲，全廳的筆都停了。康妮從門口走進來，用鑰匙敲了一下桌子，叮，大家都不講了。",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "connie",
+      "en": "You both have a point, and you're both too loud. At lunch, each of you will speak once. Then we'll put up our hands.",
+      "text": "都對，都有道理，都太大聲。中午吃飯，一個人講一次，不准打斷。講完，大家舉手。",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "en": "Leah is only seven. She has never spoken in front of forty people. She pulls your sleeve. Then Amy comes too. \"Whose side are you on?\" they both ask.",
+      "text": "莉亞才七歲，沒有在四十個人面前講過話。她想了一下，跑過來拉你的袖子。艾咪也往你這邊走，走到一半看見莉亞，停下來，把紙背到後面。她們兩個都問你同一句話，你幫誰。",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "「兩邊我都幫，可是我寫的要是真的。」",
+          "next": "a12a"
+        },
+        {
+          "text": "「我先去查，查到什麼，兩邊都給。」",
+          "next": "a12b"
+        }
+      ],
+      "prompt": "兩個人都看著你，母雞也看著你。你說："
+    },
+    "a12a": {
+      "type": "line",
+      "speaker": "amy",
+      "en": "That's fine. Everything I say is true anyway. She has made a mess of lots and lots of paper.",
+      "text": "可以。反正我說的本來就是真的，牠弄髒了好多好多。",
+      "next": "b01"
+    },
+    "a12b": {
+      "type": "line",
+      "speaker": "lia",
+      "en": "Then write down that she's cute. You don't have to check that. Just look at her.",
+      "text": "那你要寫牠很可愛。這個不用查，看就知道了。",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "en": "You look everywhere. Perry counts the footprints, and Theo checks the book repair list. The dragon watches the hen from very far away.",
+      "text": "你拿著紙和筆，從裝廢紙的桶子查到書架後面。佩里幫你數爪印，泰歐替你翻修補書的本子，小龍負責盯著母雞，牠說牠從很遠的地方盯，比較看得清楚全部。一個早上，紙就寫滿了。",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "母雞做過的事，查到的",
+      "text": "【紙】\n全廳一天大約抄兩百四十張。母雞從三月初開始，每天進來。\n最近七天，全廳大約抄了一千六百八十張，有爪印的，一共四張。艾咪兩張，佩里一張，泰歐一張。\n泰歐那一張本來就寫錯了，他說踩得剛剛好。\n艾咪那兩張是大張的地契，重抄一張，要從早餐抄到中午。\n\n【蟲】\n書架後面有一種小蟲，專吃紙邊。\n二月，有洞的紙，九張。\n三月，有洞的紙，兩張。\n泰歐說蟲子是怕母雞，才搬家的。他沒有看見蟲子搬家。\n佩里看過母雞在書架後面低頭啄東西，兩次。沒有看清楚是什麼。\n二月比較溼，三月比較乾。也是在三月，康妮把所有的書搬出去晒過一次。\n\n【味道】\n問了十個人。七個說沒有注意，兩個說有一點，一個說那是泰歐的襪子。\n\n【聲音】\n母雞早上會咕咕叫，大約喝一杯水那麼久，叫完就不叫了。\n小龍肚子叫，一天五次，沒有人記過要請牠出去。\n（小龍要求把這一行擦掉。沒有擦。）\n\n【奇怪的事】\n昨天和今天，牠都坐在箱子裡，沒有出來走。碗裡的麥子，從昨天到現在只少了一點點。\n箱子裡的廢紙，給牠咬成一條一條，圍成一圈。\n莉亞說，牠最近每天早上進來以後，都會不見一陣子，她怎麼找都找不到，過一會兒，牠自己又走出來了，很得意的樣子。",
+      "glossary": [
+        {
+          "word": "得意",
+          "meaning": "覺得自己很厲害"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q6-hen-in-the-hall-p01-1",
+          "level": "evaluate",
+          "prompt": "把「四張」和「一千六百八十張」放在一起看，怎麼說對兩邊都公道？",
+          "choices": [
+            "踩到的紙很少，所以那四張根本不用重抄",
+            "踩到的紙很少，可是那幾張重抄要花時間",
+            "四張裡有兩張是艾咪的，牠是故意去踩她",
+            "踩到了四張，一天就是四張，七天很可怕"
+          ],
+          "answer": 1,
+          "explanation": "一千多張裡只有四張，不能說牠弄髒了「好多好多」。可是艾咪那兩張是地契，重抄一張要一個早上，也不能說沒有關係。四張是七天加起來的，不是一天。"
+        },
+        {
+          "id": "q6-hen-in-the-hall-p01-2",
+          "level": "evaluate",
+          "prompt": "莉亞想說：「有母雞，蟲洞從九張變成兩張，都是牠的功勞。」這樣說，哪裡站不穩？",
+          "choices": [
+            "母雞是咖啡色的，蟲子在暗處看不見牠",
+            "二月有九張，三月有兩張，沒有變少",
+            "三月比較乾，書也晒過，可能不只因為牠",
+            "佩里沒有看過牠在書架後面找東西吃"
+          ],
+          "answer": 2,
+          "explanation": "查到的紙上寫著，三月比較乾，康妮還晒過書。佩里看見牠啄東西，可是沒有看清楚是什麼。可以說「少了，牠可能也有幫忙」，不能說都是牠。"
+        },
+        {
+          "id": "q6-hen-in-the-hall-p01-3",
+          "level": "infer",
+          "prompt": "「奇怪的事」那一段，最可能是在說什麼？",
+          "choices": [
+            "牠生病了，吃不下東西，快要死掉了",
+            "牠跟艾咪吵過架，躲著不想看見她",
+            "牠咬紙是因為餓，想把廢紙當作麥子",
+            "牠每天躲起來下蛋，現在開始孵蛋了"
+          ],
+          "answer": 3,
+          "explanation": "每天早上不見一陣子，出來很得意；把紙咬成一圈，像在做窩；坐著不走，吃得很少。這幾件放在一起看，就像要孵蛋。這時候還沒有人去看過箱子底下。"
+        }
+      ],
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "en": "You sit down with Leah. Her first reason is \"She's cute.\" Her second reason is \"She's really cute.\" She can't think of a third one.",
+      "listen": "reason",
+      "text": "你先坐到莉亞旁邊。她的第一個理由是「牠很可愛」，第二個是「牠真的很可愛」，第三個還沒有想到。你說，艾咪要是回妳一句，墨水瓶也很可愛，怎麼辦？莉亞想了想，說墨水瓶沒有腳。",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "lia",
+      "expr": "sad",
+      "en": "I can't win against Amy. She uses long sentences.",
+      "text": "我講不贏艾咪。她會用很長的句子。",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "一件大家都看得到的事",
+          "next": "b05a"
+        },
+        {
+          "text": "一句艾咪一定會說的話，先想好怎麼回",
+          "next": "b05b"
+        }
+      ],
+      "prompt": "你把查到的紙放在她面前。她用手指頭指著，一行一行問你是什麼意思。要講給四十個人聽，你教她先挑："
+    },
+    "b05a": {
+      "type": "line",
+      "speaker": "lia",
+      "expr": "excited",
+      "en": "Four! There were one thousand, six hundred and eighty sheets, and she stepped on only four! Theo spoils four in one day!",
+      "text": "四張！一千六百八十張，牠只踩了四張！泰歐一天就寫壞四張！",
+      "next": "b06"
+    },
+    "b05b": {
+      "type": "line",
+      "speaker": "lia",
+      "expr": "excited",
+      "en": "Amy will say that my hen walked on the paper. Then I'll say yes, on four sheets, and I'm sorry. And then I'll say, but it was only four!",
+      "text": "她會說，牠踩了紙。那我就說，對，牠踩了四張，對不起。然後我說，可是牠只踩了四張！",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "en": "Then you help Amy. Her page begins with \"lots and lots.\" You show her the number. She looks at it, and draws a line through those words.",
+      "text": "換到艾咪那邊。她寫了滿滿一頁，第一句是「弄髒了好多好多」。你把查到的四張給她看，她看完，把「好多好多」畫掉。她咬著筆想了很久，寫下新的一句，寫完，自己點點頭，這一句比剛才那句好。",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "amy",
+      "en": "I'll write it this way. She stepped on four sheets. Two were mine, and each one took a whole morning. We can't buy those mornings back.",
+      "text": "我要這樣寫。踩髒四張，我那兩張是地契，每一張都是一個早上。紙可以再買，那兩個早上買不回來。",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "dragon",
+      "en": "You're both talking about the same four sheets. Why does her four sound small, and yours sound big?",
+      "text": "你們講的是同一個四張耶。怎麼她的四張很小，妳的四張很大？",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "en": "At noon, nobody touches the noodles. Amy speaks first. She holds up the four sheets. Two of them are important papers for an old man, and each one took a whole morning.",
+      "text": "中午，維達的麵湯端上來，沒有人先吃，大家都把椅子轉過來。艾咪先講。她站得很直，把四張紙一張一張舉起來，講到自己那兩張地契，她說重抄一張就是一個早上，那個老人家還等著要用。講完，好多人點頭。",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "en": "Leah climbs onto a stool with four cards. Her hands shake, and the cards fall on the floor. \"Which one goes first?\" she whispers.",
+      "listen": "whispers",
+      "text": "換莉亞。她站到凳子上，手上拿著四張卡片，是你們一起寫的。她吸了一口氣，手一抖，卡片全部掉到地上，混在一起了。你蹲下去替她撿。她小聲問你，哪一張先，哪一張後。",
+      "next": "x01"
+    },
+    "x01": {
+      "type": "order",
+      "items": [
+        "我想讓母雞留在抄寫廳。",
+        "因為牠會吃蟲，紙上的洞可能是牠幫忙變少的。",
+        "二月有九張紙有洞，三月只有兩張。",
+        "艾咪說牠踩髒了紙，對，四張。我們可以給紙做蓋子。"
+      ],
+      "hint": "先說妳要什麼，再說為什麼，再給大家看例子，最後回答對方。",
+      "explanation": "先說清楚想要什麼，大家才知道要聽什麼。後面接上道理和看得到的數目，最後才回答艾咪的話，而且先承認四張是真的。",
+      "prompt": "替莉亞把四張卡片排好，讓第一次聽的人也聽得懂。",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "莉亞站在凳子上",
+      "text": "莉亞把第一張念完，廳裡很安靜。她看看你，你點點頭，她就念第二張。\n\n第三張有數目，她念得特別大聲，念到「九」，還用手比了一個九。比完發現那是八，趕快補一根手指。\n\n到了第四張，她把卡片放下來了。\n\n「艾咪說，牠踩髒了紙。」她說，「對。四張。我跟艾咪說對不起，我也跟佩里說對不起。泰歐說不用。」\n\n泰歐在後面說，真的不用。\n\n「我們可以給紙做蓋子。」莉亞說，「蓋起來，母雞踩不到，茶也滴不到。艾咪上個禮拜，自己打翻了茶。」\n\n好幾個人轉頭去看艾咪。艾咪的耳朵紅了，可是她點了點頭，因為那也是真的。\n\n莉亞的卡片念完了。她站在凳子上，沒有下來。她說她還有一件事，沒有寫在卡片上。\n\n「我來這裡的第一天，」她說，「誰都不認識。晚上我都抱著牠睡，牠不會說話，可是牠會咕。我就想，明天早上牠還是會咕。後來你們就認識我了。」\n\n她想了想，好像沒有了。\n\n「我講完了。」莉亞說。\n\n她從頭到尾，把話說完了，一句也沒有忘記。沒有人告訴她接下來要做什麼，她就自己拍起手來，拍得很用力。坐在前面的佩里跟著拍，然後整個廳都拍了。艾咪也拍，拍到一半想起來自己是另外一邊的，停了一下，又繼續拍。\n\n康妮敲敲碗，說拍手不算，要舉手。\n\n就在這個時候，箱子那邊咕的一聲。\n\n母雞站起來了。",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "connie",
+      "expr": "determined",
+      "en": "Nobody move! She wants some water. I'll look when she's away from the box. Nobody else puts a hand in there.",
+      "text": "都不要動！牠要喝水。牠下來了，我才過去看。你們誰也不准把手伸進箱子裡。",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "en": "The hen jumps out and drinks. Connie puts on her thick gloves and looks inside the box. Then she waves to you, with one finger on her lips.",
+      "listen": "gloves",
+      "text": "母雞跳出箱子，抖抖翅膀，走到水碗旁邊，低頭喝一口，抬頭看大家一眼，再喝一口。康妮戴著燒鍋爐用的厚手套，彎下腰去看。她看了一會兒，直起身子，對你招招手，另外一隻手放在嘴唇上。",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "en": "There are eight eggs on a bed of feathers and old paper. Leah keeps her hands behind her back and counts them.",
+      "listen": "feathers",
+      "text": "咬成細條的廢紙圍成一圈，圈子裡鋪著羽毛，羽毛上躺著八顆蛋，一顆靠著一顆。有一條廢紙上看得見字，是泰歐寫壞的那一張，寫著「永遠」。莉亞把手背在後面，伸長脖子，一顆一顆數。",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "lia",
+      "expr": "surprised",
+      "en": "Eight! That's where she went every morning! Except for one day, when she laid an egg on Perry's pillow!",
+      "text": "八顆！牠每天不見，是在這裡下蛋！有一天沒有下在這裡，下在佩里的枕頭上了！",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "copy-boy",
+      "en": "So that one was in the wrong place.",
+      "text": "原來那一顆是走錯路的。",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "en": "The hen hurries back. Everyone steps away. She moves each egg with her beak, and then she sits down on all of them.",
+      "listen": "beak",
+      "text": "母雞喝完水，吃了五粒麥子，急急忙忙走回來，看見一群人圍著箱子，脖子上的毛又豎起來了。大家一起往後退，退得很整齊。牠跨進去，把蛋一顆一顆撥好，坐下去，肚子慢慢蓋住全部。",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "en": "The milk lady arrives with her cart and her rooster. She knows everything about hens. She can't write, so she talks slowly and you write it down.",
+      "listen": "rooster",
+      "text": "剛好送牛奶的阿嬤趕著車來了，她家的公雞每天都站在車頂上跟來，車子還沒停好，牠就跳下來找母雞。你跑出去問她孵蛋的事。阿嬤不認得字，她說她講慢一點，你寫，寫完念給她聽，寫錯她會知道。",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "送牛奶的阿嬤說，你寫",
+      "text": "牠要孵蛋了，那就坐著，誰來都不走。你不要去趕牠，牠現在脾氣很壞。我從前也是，我生老大的時候，我先生進門要先敲三下。\n\n要孵多久？二十一天。你從牠坐著不走的那天開始數。中間誰問你，今天會不會出來？你就說，不會，回去睡覺。\n\n牠一天會下來一次，吃一點，喝一點，上個廁所，很快就回去。你把水和麥子放在牠看得到的地方，不要放在窩裡面。不要以為牠不要了，去把蛋拿走。我隔壁的就拿走過，那隻雞追著他跑到河邊。\n\n牠會自己翻蛋，用嘴巴，一天翻好多次。你不要幫忙。你的手沒有牠的肚子熱。\n\n不是每一顆都會出來。這個你要先跟小的說，不要等到那一天才說。我養了五十年的雞，八顆出六顆，我就很高興了，我會煮麵請人家吃。\n\n到了二十天，你把耳朵靠近一點，不要太近，裡面會有聲音，唧，唧。牠在外面咕，裡面就唧。還沒有見過面，已經在說話了。\n\n再來，會破一個小洞。看到小洞，不要去剝它！不要去剝它！寫兩次！牠自己要出來的，很慢，可能要一個晚上。你替牠剝，牠會受傷。你就坐著看，手放在屁股底下。\n\n（寫完了，你念給她聽。她從頭到尾聽完，說有一個地方不對。）\n我是說，「很高興」，前面還有一個「就」。八顆出六顆，我就很高興了。\n（你看了一遍，紙上真的漏了一個「就」。你趕快補上去。）",
+      "questions": [
+        {
+          "id": "q6-hen-in-the-hall-p02-1",
+          "level": "infer",
+          "prompt": "母雞從四月一日清晨開始坐著不走。照阿嬤說的，大約哪一天會孵出來？",
+          "choices": [
+            "四月八日前後",
+            "四月二十二日前後",
+            "四月十二日前後",
+            "五月二十一日前後"
+          ],
+          "answer": 1,
+          "explanation": "阿嬤說「二十一天」，從牠坐著不走的那天開始數。四月一日再過二十一天，就是四月二十二日。早一天、晚一天都有可能，所以說「前後」。"
+        },
+        {
+          "id": "q6-hen-in-the-hall-p02-2",
+          "level": "interpret",
+          "prompt": "阿嬤為什麼要你先告訴小的，「不是每一顆都會出來」？",
+          "choices": [
+            "先知道會這樣，到時候才不會太難過",
+            "怕小孩子把沒有出來的蛋拿去煮麵",
+            "想讓他們早一點放棄，不要再等下去",
+            "因為八顆蛋裡，有兩顆是別人家的"
+          ],
+          "answer": 0,
+          "explanation": "她說「不要等到那一天才說」。先說了，莉亞心裡就有準備，出來幾隻，都可以像阿嬤那樣高興。"
+        }
+      ],
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "en": "You read it to everyone. Leah looks at the floor. \"Can we put those eggs next to the pumpkins?\" she asks. \"Yes,\" says Amy. \"I'll find a nice box.\"",
+      "text": "你把紙貼在牆上，念給大家聽。念到「不是每一顆都會出來」，莉亞低著頭，用腳尖在地上畫圈。畫完，她問那沒有出來的，可不可以埋在南瓜地旁邊。艾咪說可以，她去找一個漂亮一點的盒子。",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "connie",
+      "en": "Well then, do we still need to put up our hands?",
+      "text": "好了，還要不要舉手？",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "en": "Nobody wants to send her away now. But the box is right in the middle of the hall, and everyone needs ink. She can't be angry forty times a day.",
+      "text": "沒有人舉手，也沒有人說要牠出去了。可是箱子就在走道中間，大家要拿墨水，走來走去，母雞一天要生氣四十次。這樣牠累，拿墨水的人也很痛。泰歐把袖子拉起來，上面有兩個紅點，一人一點，他說他是替佩里也挨了一下。",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "「搬到廳裡最遠的角落，牠聽得見大家，大家也走不到。」",
+          "next": "e01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-hen-corner"
+            }
+          ]
+        },
+        {
+          "text": "「搬到門口裡面，靠牆，牠要出去吃草也方便。」",
+          "next": "f01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-hen-door"
+            }
+          ]
+        }
+      ],
+      "prompt": "康妮說，晚上牠想睡的時候，她戴手套，連窩帶蛋一起搬，只能搬一次。搬到哪裡，要今天決定。你說："
+    },
+    "e01": {
+      "type": "narration",
+      "en": "That night, Connie moves the nest to the far corner. Two days later, Amy puts a wooden lid on every pile of paper. She makes a sign too: \"Eggs here. Be quiet.\"",
+      "text": "晚上，康妮把窩抬到最裡面的角落，走一步，停一步。母雞只咕了一聲。過了兩天，艾咪在每一疊紙上加了一個木蓋子，是木匠拿剩下的木板做的，有大有小。她又寫了一塊牌子，寫了三次才滿意：「孵蛋中，請小聲。」",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "二十一天",
+      "text": "第五天，有人問會不會出來。莉亞說不會，回去睡覺。\n\n第十天，艾咪把桌子搬近了一點，說是那邊的光比較好。那邊沒有窗戶。\n\n第十五天，母雞下來喝水的時候，從艾咪的紙旁邊走過去，紙上有蓋子，牠踩在蓋子上，喀、喀、喀，走過去了。艾咪看著蓋子上那三個溼溼的爪印，沒有擦。\n\n第二十天晚上，莉亞和艾咪並排趴在地上，離窩兩步遠，手都放在肚子底下壓著。\n\n「唧。」\n\n「妳有沒有聽到？」莉亞用氣說。\n\n「有。」艾咪也用氣說。\n\n母雞咕了一聲。裡面又唧了一聲。那天晚上，抄寫廳的人走路都不穿鞋子。\n\n四月二十二日中午，出來了六隻，溼溼的，站不穩，過了一個下午就變成六顆黃色的毛球，滾來滾去。還有兩顆，等了三天，都沒有聲音。艾咪找來一個盒子，莉亞在裡面鋪了那張寫著「永遠」的廢紙，康妮戴上手套，把蛋放進去。盒子埋在南瓜地旁邊。大家都用肥皂洗了手，維達才煮了一大鍋麵。\n\n「開門慢一點，底下有人！」五月，你推開抄寫廳的門，就聽見艾咪在裡面喊。你低下頭，看見母雞從最裡面走出來，後面跟著一列小雞，從大到小，最後一隻走得很快，因為牠老是停下來看東西。牠們從四十個人的腳旁邊走過去，四十枝筆一起抬起來，等牠們走完，再放下去。\n\n「牠們每天這個時候要去院子。」艾咪沒有抬頭，「你站那裡會擋到，過來一點。」",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "ending",
+      "endingId": "nest-in-corner",
+      "title": "請小聲，這裡在孵蛋",
+      "entry": "母雞踩髒了四張紙，莉亞說只有四張，艾咪說有四張，兩個人說的都對。後來我們發現牠坐在八顆蛋上面。莉亞第一次在四十個人面前把話講完。窩搬到角落，六隻小雞每天排隊從我們腳邊走過去。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 15
+        }
+      ]
+    },
+    "f01": {
+      "type": "narration",
+      "en": "That night, Connie moves the nest next to the door. The next day, a carpenter makes a very small door at the bottom of the big one. Leah will open it every morning and close it at night.",
+      "text": "晚上，康妮把窩抬到門口裡面，靠牆放好，母雞只咕了一聲。隔天木匠來送木板，順便在門板的下面鋸了一個小門，剛好一隻雞高。莉亞自己說要管門，早上開，晚上關。她寫了一張紙貼在床頭，怕自己忘記：「門。雞。」",
+      "next": "t03"
+    },
+    "t03": {
+      "type": "tale",
+      "title": "一隻雞高的門",
+      "text": "開門的第一天，莉亞起得比太陽還早。\n\n第二天也是。第三天，她睡過頭了，鞋子只穿了一隻就往樓下跑。母雞坐在窩裡看著她，沒有生氣，牠還沒有要出去。莉亞坐在樓梯上喘了一會兒，把另外一隻腳也踩在地上，涼涼的。\n\n後來她每天晚上睡覺以前，都跟康妮說一次：「明天的門是我開的。」康妮說她知道，她的日誌裡已經寫了八次。\n\n艾咪每天下樓，都從那扇門走過。她說她是順路。她抄寫廳的位子在另外一邊。\n\n第二十天晚上，三個人坐在門邊，手都壓在屁股底下，這是送牛奶的阿嬤教的。\n\n「唧。」\n\n三個人都不敢動。母雞低下頭，咕了一聲。裡面又唧了一聲，像在問外面是誰。\n\n四月二十二日，出來了六隻。還有兩顆，等了三天，都沒有聲音。康妮戴著手套，把蛋放進艾咪找的盒子，莉亞陪她埋在南瓜地旁邊，回來用肥皂洗了手，照樣去關門。關門的時候她數，一，二，三，四，五，六，數完再數一次。\n\n維達煮了一大鍋麵，請所有的人吃。\n\n五月，你回書塔過夜。早上你被一種聲音吵醒，趴在窗戶上往下看，小門打開了，母雞走出來，後面六隻小的排成一列。最後面還有一個，是莉亞，她也排進去了，走得一樣慢。\n\n牠們要去涼香木底下找蟲。走到水井旁邊，最小的那一隻停下來看一片葉子，莉亞也停下來，等牠看完。",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "ending",
+      "endingId": "nest-by-door",
+      "title": "四月二十二日孵出六隻",
+      "entry": "艾咪要母雞出去，莉亞要母雞留下，我兩邊都幫，只寫查得到的事。中午講到一半，母雞站起來了，箱子裡有八顆蛋。窩搬到門口，莉亞每天開門關門，二十一天以後出來六隻，她數了兩次。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 15
+        }
+      ]
+    }
+  }
+}

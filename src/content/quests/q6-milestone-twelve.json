@@ -1,0 +1,609 @@
+{
+  "questId": "q6-milestone-twelve",
+  "title": "里程石說還有十二公里",
+  "curriculum": [
+    "數 N-6-7",
+    "自 INb-III-4",
+    "社 Ca-III-2"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "road-tower",
+  "giver": "第三村的雷尼",
+  "note": "石頭說到橋還有十二公里。三個走過這段路的人說騙人，每一個都覺得另外兩個在吹牛。還有一隻石頭做的狗，不准任何人碰它。",
+  "needs": [
+    "done:m6-four-villages"
+  ],
+  "cast": {
+    "renny": "雷尼",
+    "carlo": "卡洛",
+    "order-rider": "送命令的騎士",
+    "renny-aunt": "雷尼的阿姨",
+    "cairn-hound": "石堆犬"
+  },
+  "solo": true,
+  "beats": [
+    {
+      "object": "west-milestone",
+      "at": "a01",
+      "until": "c01",
+      "objective": "西邊路口有人在跟一塊石頭吵架。過去看看石頭上寫了什麼"
+    },
+    {
+      "object": "grass-line",
+      "at": "c01",
+      "until": "d01",
+      "objective": "石堆犬往草地裡跑了。跟卡洛一起，照著地上的痕跡找過去"
+    },
+    {
+      "object": "west-milestone",
+      "at": "d01",
+      "objective": "舊路找到了。回到石頭旁邊，讓大家知道它說的是哪一條路"
+    }
+  ],
+  "adds": [
+    {
+      "id": "west-milestone",
+      "kind": "clue",
+      "sprite": "stone",
+      "name": "西邊的里程石",
+      "at": [
+        3,
+        15
+      ],
+      "talk": [
+        "石頭上刻著：「到橋十二公里」。字很深，下雨的時候會積水，螞蟻把它當成十二個水池。"
+      ]
+    },
+    {
+      "id": "grass-line",
+      "kind": "clue",
+      "sprite": "detail-milestone",
+      "name": "草比較矮的地方",
+      "at": [
+        5,
+        18
+      ],
+      "when": "before",
+      "talk": [
+        "別的地方草長到你的膝蓋，這裡只長到腳踝，兩條，並排，一直往前去。"
+      ]
+    },
+    {
+      "id": "guard-dog",
+      "kind": "clue",
+      "sprite": "cairn",
+      "name": "坐得很直的石堆犬",
+      "at": [
+        4,
+        16
+      ],
+      "when": "after",
+      "talk": [
+        "牠頭上放著一顆小石子，你一走近，尾巴就在地上掃來掃去，掃出一個扇形。",
+        "你也放了一顆。牠抬起眼睛往上看，看不到，又不敢低頭，怕掉下來。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "west-milestone",
+      "ending": "stone-moved",
+      "talk": [
+        "石頭不在這裡了，洞還在，有人在洞裡種了一棵蔥。旁邊插著一塊木牌：「石頭搬到前面三公里的地方了。它說十二公里，是真的。」"
+      ]
+    },
+    {
+      "object": "west-milestone",
+      "ending": "two-roads",
+      "talk": [
+        "「到橋十二公里」。底下加刻了一行：「走新路，十五公里。」再底下是卡洛刻的小箭頭，一個往草地，一個往大路。"
+      ]
+    },
+    {
+      "object": "mail-man",
+      "talk": [
+        "以前我只管把信封送到，不看旁邊。那天才知道，我騎了八年的那個彎，裡面藏著一條路。……我的馬也不知道，牠很生氣。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "青苔不是指南針",
+    "kind": "wild",
+    "text": "很多人聽過，看青苔長在哪一邊，就知道哪邊是北。真的去樹林裡看，常常每一邊都有。青苔要的是陰涼和水氣，在北半球，樹的北面比較晒不到太陽，青苔有時候就多一點。可是旁邊有大樹、有山坡、有小溪，它哪一邊都長。英國的林地信託說得很清楚，迷路的時候，不要靠它。在山上找不到路，先停下來，留在原地，不要往溪谷走，穿暖一點，試著打 112，自己的電信沒有訊號，有時候也打得通。打不通，只在附近安全的開闊處再試，不要越走越遠。出門以前，先告訴家人你要走哪一條路。",
+    "sketch": [
+      "每一邊都有",
+      "陰涼又潮溼",
+      "停在原地",
+      "打 112"
+    ],
+    "sources": [
+      "https://woodlandtrust.org.uk/blog/2020/01/moss-and-trees",
+      "https://www.reconnectwithnature.org/news-events/the-buzz/myth-buster-moss-doesnt-grow-north-side/",
+      "https://news.tvbs.com.tw/life/1766510?from=fun_extend"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "八月十四日早上十點，西邊的路口有人在跟石頭吵架。吵的人有三個，石頭沒有回嘴。它有你的胸口那麼高，灰灰的，上面刻著「到橋十二公里」，有人剛剛踢過它，因為有一個人抱著腳在跳。",
+      "en": "At ten o'clock on August 14th, three people were shouting at a stone. The stone said, \"Twelve kilometres to the bridge.\" One of the three was jumping around on one foot. He had just kicked it.",
+      "listen": "kicked",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "renny",
+      "text": "騙人！我跟我阿姨從橋那邊來的，五點就出發，走到現在！五個鐘頭！十二公里哪有這麼遠！",
+      "en": "That's a lie! My aunt and I came from the bridge. We left at five o'clock, and we've only just arrived. Five hours! Twelve kilometres can't be that long!",
+      "listen": "arrived",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "carlo",
+      "text": "是你一直停下來撿東西。我上個星期送鞋子，也走這一條，三個鐘頭四十五分，中間還補了一雙鞋。……補鞋的時間，我沒有算進去。",
+      "en": "That's because you stop to pick things up. I walked the same road last week. Three hours and forty-five minutes, and I mended a shoe on the way. No, I didn't count the shoe.",
+      "listen": "mended",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "order-rider",
+      "text": "五個鐘頭？我去橋那邊送信，騎馬回來，一小時又十五分。你們是不是走著走著睡著了？",
+      "en": "Five hours? I rode here in one hour and fifteen minutes. Did you two fall asleep on the road?",
+      "listen": "rode",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "三個人互相看著，每個人的臉上都寫著「吹牛」。雷尼的阿姨坐在路邊脫鞋子，倒出三顆小石頭、一顆栗子，還有一隻不太高興的甲蟲。她說她不管幾公里，她的腳說很遠。",
+      "en": "They all looked at each other, and every face said, \"You're making it up.\" Renny's aunt sat down and emptied her shoes. Three stones, a nut, and an angry beetle fell out. \"My feet say it was far,\" she said.",
+      "listen": "emptied",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "renny",
+      "text": "……啊，補頁人！我記得你。我記在這裡，你九歲那年，來過我們村子的井邊。你幫我看看，是誰說錯了！",
+      "en": "Oh, it's you! I remember you. I wrote it down here. You came to our well. Please help us! Which one of us is wrong?",
+      "listen": "wrong",
+      "next": "ch1"
+    },
+    "ch1": {
+      "type": "choice",
+      "prompt": "三個人走同一段路，花的時間都不一樣。要先問什麼？",
+      "options": [
+        {
+          "text": "問每個人一小時走多遠，算算看",
+          "next": "a07a"
+        },
+        {
+          "text": "先說一定是走最久的雷尼記錯了",
+          "next": "a07b"
+        }
+      ]
+    },
+    "a07a": {
+      "type": "narration",
+      "text": "卡洛說，他走了一輩子的路，一個鐘頭四公里，跟時鐘一樣準。騎士說他的馬一個鐘頭十二公里，不吃蘋果的時候。雷尼不知道自己走多快，他阿姨知道，帶著他，一個鐘頭三公里。你蹲下來，在地上寫。",
+      "en": "\"I walk four kilometres an hour, like a clock,\" said Carlo. \"My horse does twelve,\" said the rider. \"With this boy, three,\" said the aunt. You sat down and wrote the numbers in the dust.",
+      "listen": "dust",
+      "next": "b01"
+    },
+    "a07b": {
+      "type": "narration",
+      "text": "雷尼把小簿子翻開，舉到你的鼻子前面。五點，出發。七點，看見一隻大青蛙。十點，到。時間寫得清清楚楚，連青蛙都畫了。你只好說對不起，蹲下來，重新問每個人一個鐘頭走多遠。四公里，十二公里，三公里。",
+      "en": "Renny held his notebook in front of your nose. Five o'clock, start. Seven o'clock, big frog. Ten o'clock, here. \"Sorry,\" you said. Then you asked everyone how far they go in an hour. Four, twelve, and three.",
+      "listen": "far",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "四乘三又四分之三。十二乘一又四分之一。三乘五。你算完第一個，看了一下，算完第二個，又看了一下。算完第三個，小龍也看懂了。三個答案都是十五。三個人都是真的走了十五公里。他們不好意思地互相點點頭。",
+      "en": "You worked it out for all three of them. Then you checked it again. Fifteen, fifteen, and fifteen! Nobody was making it up. They had all come fifteen kilometres. They nodded at each other, a little red in the face.",
+      "listen": "checked",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "order-rider",
+      "text": "那就是石頭說錯了。……十二，十五，差三公里。一定是有人半夜把它搬走了。",
+      "en": "Then the stone is wrong. Twelve and fifteen. That's three kilometres. Somebody must have moved it in the night.",
+      "listen": "moved",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "renny",
+      "text": "看青苔就知道！大人說，青苔都長在北邊！要是長錯邊，就是被轉過、被搬過！",
+      "en": "Look at the moss! Grown-ups say it only grows on the north side. If it's on the wrong side, somebody has turned the stone!",
+      "listen": "north",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "大家繞著石頭走了一圈。北邊有青苔。西邊也有，靠著水溝的那一邊最厚，軟得可以當枕頭。連刻字的「十」裡面都長了一點。雷尼把簿子上「看青苔」那一行劃掉，又在旁邊寫：問青苔沒有用。",
+      "en": "Everybody walked around it. There was moss on the north side. There was even more on the west side, next to a wet ditch. \"It grows where it's wet,\" said Carlo. Renny crossed out a line in his notebook.",
+      "listen": "crossed",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "carlo",
+      "text": "要知道一塊石頭有沒有搬過，不要看它的臉，要看它的腳。……我去借鏟子。",
+      "en": "If you want to know whether a stone has been moved, don't look at its face. Look at its feet. I'll go and borrow a shovel.",
+      "listen": "borrow",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "鏟子才碰到土，地上的碎石頭就嘩啦啦滾過來，疊起來，疊成一隻狗，擋在鏟子前面。你換一邊，牠也換一邊。牠聞聞石頭，搖搖頭，跑到十步外坐下，又跑回來，再換一個地方坐，怎麼坐都不對。",
+      "en": "The shovel touched the ground, and small stones came rolling from everywhere. They piled up into a dog. It stood in your way. Then it ran off, sat down, got up, and sat somewhere else. No place was right.",
+      "listen": "piled",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "cairn-hound",
+      "text": "不是這裡。是這裡。不是這裡！我要坐在路口。路口呢？我的路呢？",
+      "en": "Not here. Here! No, not here! I have to sit where the roads meet. Where is the crossing? Where is my road?",
+      "listen": "crossing",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "路就在你旁邊啊，這麼大一條！……學徒，牠低頭了。牠要撞過來了！",
+      "en": "The road is right beside you. It's huge! Apprentice, it's putting its head down. It's going to run at us!",
+      "listen": "beside",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "battle",
+      "foe": "cairn-hound",
+      "tune": {
+        "level": 6
+      },
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "「疊石為記，引人下山。」你念完，每一顆石頭都咔的一聲，坐進自己的位子裡。狗的耳朵立起來了。牠很小心地走到里程石旁邊，用鼻子推了推卡洛的鏟子，意思好像是，挖吧，輕一點。",
+      "en": "You read its whole name out loud. Every little stone clicked into place, and its ears went up. It walked over and pushed Carlo's shovel with its nose. \"All right,\" it seemed to say. \"Dig. But be gentle.\"",
+      "listen": "gentle",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "卡洛挖了一條窄窄的溝，只有手掌那麼深。上面是黑土，中間是黃土，再下面是碎貝殼，三層都平平的，一直貼到石頭邊邊。他說，這是石頭立好以後，幾十年慢慢積上去的，再往下，才是當年立石頭的人挖的坑。",
+      "en": "Carlo dug only as deep as his hand. There was black earth, then yellow earth, then broken shells, all flat and neat, right up to the stone. \"These came after the stone,\" he said. \"The old hole is deeper down.\"",
+      "listen": "earth",
+      "next": "ch2"
+    },
+    "ch2": {
+      "type": "choice",
+      "prompt": "土一層一層，平平的，貼著石頭。這表示什麼？",
+      "options": [
+        {
+          "text": "有人搬過石頭，再把土一層一層鋪好",
+          "next": "b12a"
+        },
+        {
+          "text": "石頭立好以後，就沒有人動過它",
+          "next": "b12b"
+        }
+      ]
+    },
+    "b12a": {
+      "type": "narration",
+      "text": "卡洛把挖出來的土填回去，叫你看。黑的、黃的、白的，全部混在一起，像一碗沒有煮好的湯。他說，挖過的土，誰也鋪不回原來的樣子。雷尼踩了兩下，說，所以，沒有人搬過它。",
+      "en": "Carlo threw the earth back into the hole. Black, yellow, and white were all mixed up. \"Nobody can put it back the way it was,\" he said. \"So nobody has moved this stone,\" said Renny.",
+      "listen": "hole",
+      "next": "b13"
+    },
+    "b12b": {
+      "type": "narration",
+      "text": "卡洛點點頭，把挖出來的土填回去。黑的、黃的、白的，全部混在一起了，像一碗沒有煮好的湯。他說，你看，挖過的土，就是這個樣子。要是有人搬過這塊石頭，一眼就看得出來。",
+      "en": "Carlo nodded and threw the earth back into the hole. Black, yellow, and white were all mixed up. \"This is what it looks like when somebody has dug,\" he said. \"The stone has never moved.\"",
+      "listen": "never",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "order-rider",
+      "text": "石頭沒有動。人沒有吹牛。那……難道是橋自己走掉了？",
+      "en": "The stone hasn't moved, and nobody is making things up. Then what? Did the bridge walk away by itself?",
+      "listen": "bridge",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "line",
+      "speaker": "renny",
+      "text": "橋沒有走！我早上才踩過它！",
+      "en": "It did not! I stood on it this morning!",
+      "listen": "stood",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "石堆犬在聽。聽到「橋」，牠跳起來，往大路的方向看了一眼，很不滿意地轉過身，跑進草地裡去了，跑幾步又回頭等你們。大路往左彎，牠走的是右邊，那裡只有草。卡洛把鏟子扛上肩膀，叫大家跟緊。",
+      "en": "The dog jumped up at the word \"bridge\". The big road turned left, but the dog didn't care. It ran right, straight into the grass, and waited for you. \"Stay close to me,\" said Carlo.",
+      "listen": "straight",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "剛開始什麼也看不出來。後來雷尼蹲下去繫鞋帶，叫了一聲。別的地方，草長到膝蓋，可是有兩條長長的地方，草只到腳踝，兩條並排，中間隔得一樣寬。他趴在地上，把手掌放進去，底下的土好硬。",
+      "en": "At first, there was only grass. Then Renny bent down to tie his shoe, and he shouted. In two long lines, side by side, the grass was much shorter. He put his hand there. The ground was as hard as a floor.",
+      "listen": "side",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "carlo",
+      "text": "車輪壓的。……壓了幾十年，土都壓緊了，草根鑽不進去。這裡從前是大路。",
+      "en": "Wheels did that. They rolled over it for so many years that the roots can't get in. This used to be the big road.",
+      "listen": "roots",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "路藏在草底下？那我們現在，是踩在路的頭上！",
+      "en": "The road is hiding under the grass? Then we're standing on its head!",
+      "listen": "hiding",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "草底下的路",
+      "text": "你們排成一排走。狗在最前面，再來是卡洛，他用鏟子撥開草。阿姨牽著雷尼，騎士牽著馬，馬走走停停，一直把頭伸到旁邊吃草。\n\n「我送了八年命令，」騎士說，「每年春天都從那邊那個大彎騎過去。我還想，這條路怎麼繞來繞去，是不是畫路的人喝醉了。」\n\n「一百步！」雷尼在數。他一面數一面寫。\n\n兩條矮草往前走，一點也不彎。有一個地方，正中間站著一棵樹，樹幹跟你的手臂一樣粗，樹根把路頂起來一塊。\n\n「八歲。」卡洛摸摸樹皮，「路不走了，它才長的。」\n\n「五百步！」\n\n有一個地方，兩條矮草不見了，前面是一片水，青蛙撲通撲通跳進去。狗站在水邊叫。卡洛先用鏟子的木柄探一探，只到他的小腿，底下鋪著平平的大石頭，一塊接一塊，沉在水裡。\n\n「有人鋪過。」你說。\n\n「叫大家踩著石頭走。大的牽小的。」卡洛說，「馬走最後，牠會把水弄濁。」\n\n馬走最後，把水弄濁了，還在中間停下來喝。\n\n「一千步！欸，不對，青蛙的時候，我有沒有數？」雷尼把簿子翻過來又翻過去，「我寫了青蛙，沒有寫幾步。」\n\n「我有數。」阿姨說，「從石頭走到這裡，一千五百步，我一步五十公分。你只管撿東西，我只管數，不然我帶著你，怎麼知道還有多久才能坐下來。」\n\n她後來總共數到兩千步。\n\n因為走到兩千步的時候，狗不走了。\n\n前面有一叢野玫瑰，長得比馬還高，全部都是刺。狗繞著它轉了一圈，轉了兩圈，然後坐下來，坐得很直，頭抬得高高的，尾巴在地上掃。\n\n那是牠今天第一次，坐下來就沒有再站起來。",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "卡洛戴上手套，把刺一枝一枝撥開。裡面灰灰的，有一個角，又有一個角。是一塊里程石，跟路口的一模一樣，上面爬滿了藤。雷尼等不及，把手伸長，用小樹枝刮掉字裡的土，一個字一個字念出來。",
+      "en": "Carlo put on his gloves and pulled the branches back. There was something grey inside, with corners. It was another milestone! Renny cleaned the letters with a stick and read them out, one by one.",
+      "listen": "corners",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "renny",
+      "expr": "excited",
+      "text": "到、橋、十、一、公里。……十一！剛才那一塊是十二！",
+      "en": "Eleven kilometres to the bridge. Eleven! The other one said twelve!",
+      "listen": "eleven",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "renny-aunt",
+      "text": "兩千步，一步五十公分。一千公尺，一公里。……它們兩個都沒有說謊。",
+      "en": "Two thousand steps, and each step is fifty centimetres. That's exactly one kilometre. They were both telling the truth.",
+      "listen": "truth",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "石頭背後還刻著字，是做石頭的人刻給修路的人看的。字很小，要用手指摸。你們輪流把臉湊過去，一個人念，一個人抄。騎士從信袋裡拿出一張舊的路程表，他每次出門都帶著，從來沒有看過背面。",
+      "en": "There was more writing on the back, very small. You read, and Renny wrote it down. The rider took an old paper out of his mail bag. He had carried it for eight years, but he had never looked at the other side.",
+      "listen": "carried",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "石頭背面，和騎士的路程表",
+      "text": "【石頭背面】\n這條路，從路塔到橋，照直線走。\n遇水鋪石，遇坡挖平，不繞。\n每一公里立一塊石頭，一共十二塊。埋下去的部分，跟露出來的一樣深，牛撞不倒，水沖不走。\n數目從橋那一頭算起，走一塊，少一公里。\n看不到下一塊的時候，不要亂走，站在這一塊旁邊等人。\n刻石頭的人　老貝\n\n【騎士的路程表，正面】\n路塔到第三村，十二公里。第三村到橋，三公里。\n（這一段在村子中間，不往東，沒有封，天天可以走。）\n路上有井兩口，賣餅的一家。騎馬送信，一個鐘頭又十五分，馬不可以停下來吃草。\n\n【路程表，背面】\n四百二十二年秋天，第三村搬來，新房子蓋在舊路的南邊。\n村子裡沒有路，買鹽的車進不來，看病的人出不去。大家商量了三個晚上，把大路往南邊彎過去，從村子的井旁邊經過。\n老人說太遠，腳會痠。孩子說很好，因為有餅。最後是一個媽媽說，她家的孩子上個月半夜發燒，她背著走，走到天亮才走到大路。大家就沒有再吵了。\n從今天起，車走新路。\n舊路沒有人掃了。\n石頭很重，今年先不搬。明年再搬。\n\n（明年那兩個字的旁邊，有人用不同顏色的墨水寫：後年。）\n（再旁邊：再說。）",
+      "questions": [
+        {
+          "id": "q6-milestone-twelve-p01-1",
+          "level": "infer",
+          "prompt": "三個人都走了十五公里，石頭寫十二公里。這幾張紙放在一起，怎麼說明才對？",
+          "choices": [
+            "老貝當年量錯了，少算了三公里",
+            "石頭說的是舊路，人走的是新路",
+            "石頭被村子的人搬走了三公里",
+            "新路比較直，所以走起來比較快"
+          ],
+          "answer": 1,
+          "explanation": "舊路照直線到橋是十二公里。新路先到第三村，十二公里，再到橋，三公里，合起來十五公里。"
+        },
+        {
+          "id": "q6-milestone-twelve-p01-2",
+          "level": "infer",
+          "prompt": "為什麼沒有人發現那十二塊石頭，有的已經看不見了？",
+          "choices": [
+            "石頭埋得太深，早就全部沉到土裡",
+            "騎士把石頭的數目抄錯，少抄了幾塊",
+            "第三村的人搬石頭去鋪了井邊的路",
+            "路口那塊在新路邊，別的留在草裡"
+          ],
+          "answer": 3,
+          "explanation": "路口是新路和舊路分開的地方，所以那一塊大家天天看見。過了路口，走新路的人就看不到其他石頭了。"
+        },
+        {
+          "id": "q6-milestone-twelve-p01-3",
+          "level": "evaluate",
+          "prompt": "有人說：「當年就不應該彎，害大家多走三公里。」要回答他，哪一件事最有用？",
+          "choices": [
+            "石頭埋下去的部分，跟露出來的一樣深",
+            "沒有彎過去，看病的人就出不了村子",
+            "舊路遇到水就鋪石頭，馬也走得過去",
+            "有人在紙上寫明年，後來又改成後年"
+          ],
+          "answer": 1,
+          "explanation": "多三公里是真的，彎過去的理由也是真的。要不要彎，得看換到了什麼。"
+        }
+      ],
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "order-rider",
+      "text": "第三村就有餅……難怪我每次都覺得，那三公里騎得特別開心。",
+      "en": "The third village sells flat bread. So that's why I always enjoyed those three extra kilometres!",
+      "listen": "enjoyed",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "cairn-hound",
+      "text": "路口。這裡。……可是來的人，現在都走那邊了。那我要坐哪裡？",
+      "en": "This was my crossing. I sat here. But now everyone goes the other way. Where should I sit?",
+      "listen": "everyone",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "回來的時候大家走得很快，因為知道路在哪裡了。十二點，你們又站在第一塊石頭前面，誰也沒有再踢它。剛才踢石頭的人是騎士，他拿袖子，把鞋印擦掉了。狗也跟來了，在兩邊看來看去。",
+      "en": "The way back was easy, because now you knew where the road was. At noon, you stood in front of the first stone again. The rider wiped off his own footprint with his sleeve. The dog looked left, and then right.",
+      "listen": "wiped",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "renny-aunt",
+      "text": "可是明天又有人來，又要在這裡吵。它說得對，也沒有用啊。腳還是走十五公里。",
+      "en": "But somebody else will come tomorrow, and they'll shout at it, too. The stone is right, but that doesn't help my feet. They still have to go fifteen.",
+      "listen": "help",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "carlo",
+      "text": "兩個辦法。一個，把它搬到新路上，真的還剩十二公里的地方，字就不用改。一個，它留在這裡，我在底下加刻一行。",
+      "en": "There are two ways. We can move it along the new road, to the place where twelve is true. Or it stays here, and I cut one more line under the old one.",
+      "listen": "along",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "renny",
+      "text": "搬！它就可以說真話了！……可是，搬走了，就沒有人知道這裡有兩條路了。欸，好難。",
+      "en": "Let's move it! Then it will be true again! But if we do, nobody will know that there were two roads. Oh, this is hard.",
+      "listen": "true",
+      "next": "ch3"
+    },
+    "ch3": {
+      "type": "choice",
+      "prompt": "石頭說的是舊路。大家走的是新路。你想怎麼做？",
+      "options": [
+        {
+          "text": "把石頭搬到新路上，讓十二公里是真的",
+          "next": "e01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-stone-moved"
+            }
+          ]
+        },
+        {
+          "text": "石頭留著，加刻一行新路的距離",
+          "next": "f01"
+        }
+      ]
+    },
+    "e01": {
+      "type": "narration",
+      "text": "石頭兩百四十公斤。卡洛先把四周的土挖開，一直挖到底，再拿一根長木棍伸進去，底下墊一塊小石頭，墊得離里程石很近。短的這邊三十公分，長的那邊兩百四十公分，是短邊的八倍。他用三十公斤的力往下壓，里程石抬起來了。",
+      "en": "The stone weighed two hundred and forty kilos. Carlo dug away all the earth around it. Then he pushed a long pole under it, over a small rock. The long end was eight times as long as the short one. He pressed down. Up it came!",
+      "listen": "pole",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "narration",
+      "text": "你和雷尼站在他背後，看到什麼不對就喊停，手和腳都不准靠近。三個大人把它滾過圓木，滾上一片厚木板，讓馬拖著走。用過的圓木要搬到前面再用一次，你跑前面，雷尼跑後面，三公里走了一個下午。",
+      "en": "You and Renny stood back and watched. \"Stop!\" you shouted, whenever it went wrong. The adults rolled the stone onto a thick board, and the horse pulled it. Three kilometres took the whole afternoon.",
+      "listen": "thick",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "narration",
+      "text": "新的洞挖得跟原來一樣深。石頭站好以後，大家退後看它，「到橋十二公里」，這一次誰也不能說它騙人了。狗在旁邊坐下，站起來，又坐下。雷尼撿了一顆小石子，踮起腳尖，放在牠的頭上。",
+      "en": "They dug the new hole as deep as the old one. \"Twelve kilometres to the bridge.\" Now it was true again! The dog sat down beside it. Renny picked up a tiny stone and put it on the dog's head.",
+      "listen": "tiny",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "line",
+      "speaker": "renny",
+      "text": "坐這裡就對了。……不要動喔，會掉下來。",
+      "en": "This is the right place for you. Don't move, or it'll fall off.",
+      "listen": "fall",
+      "next": "g01"
+    },
+    "f01": {
+      "type": "narration",
+      "text": "卡洛把刻字的鐵鑿拿出來，叫你們都站到他背後，石屑會飛。叮，叮，叮。舊的字底下多了一行：「走新路，十五公里。」他想了想，又加了兩個小箭頭。雷尼問箭頭要不要錢，他說一顆栗子。阿姨把鞋子倒過來，付了。",
+      "en": "Carlo told you all to stand behind him, because bits of stone would fly. Tap, tap, tap. A new line appeared: \"By the new road, fifteen.\" Then he added two small arrows. \"How much are they?\" asked Renny. \"One nut,\" said Carlo. The aunt took off her shoe and paid.",
+      "listen": "arrows",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "line",
+      "speaker": "order-rider",
+      "text": "那我以後就可以走舊路了！少三公里！……不行，舊路沒有餅。",
+      "en": "From now on, I can take the old road and save three kilometres! No, wait. There's no flat bread on the old road.",
+      "listen": "save",
+      "next": "f03"
+    },
+    "f03": {
+      "type": "narration",
+      "text": "第一個來的是一位推車的老先生。他看看左邊，看看右邊，看看石頭，把車停下來，問這是怎麼一回事。雷尼把簿子翻開，從三個人吵架說起，說到青蛙，說到野玫瑰。狗坐在旁邊聽，頭上放著一顆小石子。",
+      "en": "The first person to come was an old man with a cart. He read both lines and stopped. \"What's this about?\" he asked. Renny opened his notebook and told him everything, even the part about the frog.",
+      "listen": "everything",
+      "next": "g01"
+    },
+    "g01": {
+      "type": "narration",
+      "text": "傍晚，三個早上吵架的人坐在一起寫一張表，要釘在路邊，讓後面的人不用再吵。寫到「大人」都很順利，寫到「帶小孩」，雷尼和他阿姨又吵起來了。小龍說還少了一種，牠自己拿筆，寫在最底下。",
+      "en": "That evening, the three of them sat down together and made a table of times for the road. When they came to \"with a child\", Renny and his aunt had another fight. Then the dragon added its own line at the bottom.",
+      "listen": "table",
+      "next": "g02"
+    },
+    "g02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "「帶一隻一直停下來聞花的龍，兩天。」……我算過了，很準。",
+      "en": "\"With a dragon that stops to smell every flower: two days.\" I've worked it out. It's very exact.",
+      "listen": "smell",
+      "next": "br"
+    },
+    "br": {
+      "type": "branch",
+      "if": {
+        "flag": "q6-stone-moved"
+      },
+      "then": "z1",
+      "else": "z2"
+    },
+    "z1": {
+      "type": "ending",
+      "endingId": "stone-moved",
+      "title": "十二公里搬到三公里以外",
+      "entry": "石頭在馬後面走了一個下午，走得比雷尼還慢。現在它站在新路邊，野玫瑰換成蒲公英，狗坐在旁邊，頭上的小石子已經有四顆了，因為每個經過的人都想試試看。大家走到那裡都會停下來，靠著石頭坐一下，把鞋子裡的東西倒出來。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 20
+        }
+      ]
+    },
+    "z2": {
+      "type": "ending",
+      "endingId": "two-roads",
+      "title": "路口站著一塊說兩句話的石頭",
+      "entry": "十二公里，十五公里，一個箭頭往草地，一個箭頭往大路。今天有兩個孩子跟著爸爸走舊路去了，回來的時候褲子溼到膝蓋，手裡各拿一朵野玫瑰，說他們找到寫著「十」的那一塊。雷尼聽了，馬上把簿子翻到新的一頁，寫：還有九塊。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 20
+        }
+      ]
+    }
+  }
+}

@@ -298,7 +298,7 @@
     "a43": {
       "type": "narration",
       "text": "煮湯的巴特做得太快，手已經伸出去了，才想起來還沒有叫名字。他對面的人是看門的寇爾，寇爾把手背到後面去，不肯給他握。",
-      "en": "Bart puts out his hand too soon. He forgot to call the name. Kober stands across from him and hides his hand behind his back.",
+      "en": "Bart puts out his hand too soon. He forgot to call the name. Cole stands across from him and hides his hand behind his back.",
       "next": "a44"
     },
     "a44": {
@@ -312,13 +312,13 @@
       "type": "line",
       "speaker": "sylvie",
       "text": "半夜很睏的時候，你喊「換人」，十個人都會以為是在叫別人。你喊「寇爾」，只有一個人會醒。",
-      "en": "When people are tired at night, “change” can mean anyone. But if you call “Kober,” only one man wakes up.",
+      "en": "When people are tired at night, “change” can mean anyone. But if you call “Cole,” only one man wakes up.",
       "next": "a46"
     },
     "a46": {
       "type": "narration",
       "text": "巴特喊：「寇爾！」寇爾說：「在。」他的手從背後伸出來。後面有人拍手，有人喊，下一組，下一組。你把這條規矩記在手札上，寫完才想到，她教這件事，一定教了整個夏天。",
-      "en": "“Kober!” “Here.” They shake hands, and people clap. You write the rule in your notebook.",
+      "en": "“Cole!” “Here.” They shake hands, and people clap. You write the rule in your notebook.",
       "next": "a50"
     },
     "a50": {

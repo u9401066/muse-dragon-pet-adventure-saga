@@ -1,0 +1,408 @@
+{
+  "questId": "q6-one-legged-gulls",
+  "title": "十四隻獨腳海鷗",
+  "curriculum": [
+    "自 INa-III-10",
+    "自 INe-III-12",
+    "自 INg-III-2"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "tide-tower",
+  "giver": "數海鷗的女孩",
+  "note": "碼頭的海鷗，一個月以前只有一隻是獨腳，昨天傍晚變成十四隻。女孩說，有人在偷海鷗的腳。",
+  "needs": [
+    "done:ch-g6-eight-ships"
+  ],
+  "cast": {
+    "gull-girl": "數海鷗的女孩",
+    "dock-worker": "扛木頭的船工",
+    "las": "拉斯"
+  },
+  "solo": true,
+  "beats": [
+    {
+      "object": "gull-book",
+      "at": "a01",
+      "until": "b01",
+      "objective": "晒網旁邊攤著一本簿子，數海鷗的女孩站在那裡，誰走過去就看誰的腳。去問她怎麼了"
+    },
+    {
+      "object": "gull-book",
+      "at": "b01",
+      "objective": "太陽快要出來了。回到晒網旁邊，跟船工和女孩一起把腳再數一次"
+    }
+  ],
+  "adds": [
+    {
+      "id": "gull-book",
+      "kind": "clue",
+      "sprite": "ledger",
+      "name": "數海鷗的簿子",
+      "at": [
+        23,
+        7
+      ],
+      "when": "before",
+      "talk": [
+        "簿子用石頭壓著，畫滿了正字。有一頁畫了十四隻腳，每一隻旁邊都打了一個問號。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "gull-girl",
+      "ending": "heads-in-the-soil",
+      "talk": [
+        "“Thirty-two birds, sixty-three legs.” 三十二隻，六十三隻腳。現在是天亮數的，不會錯。……牠們氣了三天，坐在塔頂不理我們。第四天就自己去抓魚了。"
+      ]
+    },
+    {
+      "object": "gull-girl",
+      "ending": "heads-out-to-sea",
+      "talk": [
+        "“They go to work with the tide.” 牠們跟著潮水去上班，每天都晚一點。……可是那還是我們給的魚頭。爸爸說，下個月開始一天少倒幾個，少到沒有，牠們才不會忘記怎麼抓魚。"
+      ]
+    },
+    {
+      "object": "dry-nets",
+      "talk": [
+        "網子拉得平平的。旁邊多了一塊木牌：「太陽下山以後數到的腳，不算。」",
+        "底下有人補了一句：“Please do not wake them.” 請不要吵醒牠們。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "把一隻腳收起來",
+    "kind": "wild",
+    "text": "海鷗站著休息，真的會把一隻腳收進肚子的羽毛裡。鳥的腳沒有羽毛蓋著，兩隻都露在外面，熱就跑掉得比較多，收起一隻，可以省一點。露在外面的那一隻也有辦法，溫暖的血往下流，冰冰的血往上流，兩條血管靠得很近，熱就先傳過去了。看久一點，你會看見牠偷偷換腳。科學家也說，不一定每一次都是因為冷，說不定只是在休息。看海鳥請站遠一點，不要追，不要餵。野生動物吃慣了人給的東西，會改變找食物的方法，有的還會動手搶。",
+    "sketch": [
+      "收起來的腳",
+      "露在外面的腳",
+      "羽毛",
+      "站遠一點看"
+    ],
+    "sources": [
+      "https://nationalzoo.si.edu/node/17466",
+      "https://web.stanford.edu/group/stanfordbirds/text/essays/Temperature_Regulation.html",
+      "https://news.ltn.com.tw/news/life/paper/1735336"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "六月八日傍晚，數海鷗的女孩站在晒網旁邊，誰走過去，她就先看誰的腳。船工兩隻，沒有問題。你兩隻，沒有問題。輪到小龍，她數完還彎下去看看後面。她抱著一本簿子，嘴唇抿得好緊，眼睛裡都是大事。",
+      "en": "On the evening of June 8th, the gull girl stood by the nets and looked at everyone's feet. You had two. Good. The dragon had four, but she checked behind it, too.",
+      "listen": "evening",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "gull-girl",
+      "text": "有人在偷海鷗的腳！一個月以前，獨腳的只有一隻。昨天傍晚，十四隻！你不要笑，我數了兩遍！",
+      "en": "Somebody is stealing the gulls' feet! One month ago, only one gull had one foot. Last night, there were fourteen of them! Don't laugh. I counted twice!",
+      "listen": "stealing",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "小龍本來在旁邊舔碗，聽見這句，馬上坐下來，把四隻腳全部壓到肚子底下，連尾巴尖也收進去了。牠問，那個小偷，只偷鳥的，還是什麼都偷。女孩很認真地想了想，說目前還不知道。",
+      "en": "The dragon sat down at once and hid all four of its feet. \"Does this thief take only bird feet,\" it asked, \"or any feet?\" The girl thought about it carefully. \"We don't know yet,\" she said.",
+      "listen": "thief",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "dock-worker",
+      "text": "我女兒啦。她每天早晚各數一次海鷗，數一個月了。昨天晚上她睡覺，把我的腳也綁在床腳上，說這樣比較安全。……我早上起床，摔了一大跤。以後不可以綁人，聽到沒有？",
+      "en": "She's my daughter. She counts the gulls every morning and every evening. Last night, she tied my foot to the bed to keep it safe. When I got up this morning, I fell flat on my face. No more tying people up, all right?",
+      "listen": "safe",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "海鷗簿",
+      "text": "（一隻海鷗畫一筆，畫滿五筆是一個正字。）\n\n【五月十日】\n傍晚：碼頭八隻，塔頂二十四隻。獨腳一隻。\n牠的左腳是真的沒有了，底下圓圓的。牠站得最穩。我叫牠船長。\n\n【五月二十日】\n傍晚：碼頭十五隻，塔頂十七隻。獨腳五隻。\n奇怪，船長以外多了四隻。\n今天爸爸說，海鷗很準，牠們開始在木板上排隊，他就知道快要吃午餐了。\n\n【五月三十日】\n早上：碼頭二十三隻，塔頂九隻。獨腳一隻。\n我說好了，小偷把腳還回來了！\n傍晚：又少了九隻腳，連船長一共十隻獨腳。\n有一隻把阿弟手上的麵包叼走了。阿弟哭，海鷗沒有哭。\n\n【六月七日】\n早上：碼頭三十二隻，塔頂沒有。獨腳一隻。\n傍晚：碼頭三十二隻，塔頂沒有。獨腳十四隻。\n\n【問過的人】\n賣繩子的阿姨：沒有看見。\n拉斯：沒有看見，問我要不要喝湯。喝了。\n一個划船經過的海民漁夫：他說了一句海語，說得好快。我只聽懂幾個字，我把聽懂的寫下來。\nThey ＿＿ one leg, ＿＿ other one ＿＿ warm.\none leg 是一隻腳。\n他一定知道什麼！他還笑！\n\n【想到的事】\n小偷很高，跑得很快，鳥都不會叫。\n小偷早上會把腳還回來。\n為什麼要還？",
+      "questions": [
+        {
+          "id": "q6-one-legged-gulls-p01-1",
+          "level": "infer",
+          "prompt": "簿子裡有一件事，跟「有人偷腳」對不起來。是哪一件？",
+          "choices": [
+            "漁夫聽完以後笑了，還划著船走掉",
+            "同一天的早上，獨腳的又變回一隻",
+            "海鷗搶走了阿弟手上的一塊麵包",
+            "塔頂的海鷗越來越少，後來都沒有了"
+          ],
+          "answer": 1,
+          "explanation": "五月三十日和六月七日，早上都只有一隻獨腳，傍晚才變多。被偷走的腳，不會每天早上自己長回來。"
+        },
+        {
+          "id": "q6-one-legged-gulls-p01-2",
+          "level": "infer",
+          "prompt": "不管獨腳還是兩隻腳，一個月來海鷗一共有幾隻？",
+          "choices": [
+            "越來越多，從八隻變成三十二隻",
+            "越來越少，從三十二隻變成八隻",
+            "一直是三十二隻，牠們換了地方站",
+            "沒有辦法知道，她每次數的地方不同"
+          ],
+          "answer": 2,
+          "explanation": "八加二十四、十五加十七、二十三加九，都是三十二。碼頭上變多，是因為塔頂的下來了。"
+        },
+        {
+          "id": "q6-one-legged-gulls-p01-3",
+          "level": "interpret",
+          "prompt": "海鷗天天準時到同一個地方排隊。最值得去碼頭查的是哪一件？",
+          "choices": [
+            "牠們排隊的時候，誰站第一個",
+            "牠們認不認得搬木頭的爸爸",
+            "牠們走路比較快，還是飛比較快",
+            "快到中午，那裡是不是有什麼事"
+          ],
+          "answer": 3,
+          "explanation": "牠們排隊，是因為每天到了那個時候，同一個地方就有東西。去看看是什麼，就知道牠們為什麼搬家。"
+        }
+      ],
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "你把早上和傍晚的數目排成兩排給她看。早上一隻，傍晚十四隻，早上又一隻。女孩看了好久，說那就是小偷只有晚上上班。小龍說，牠也這樣想。船工嘆了一口氣，把外套脫下來鋪在地上，叫大家坐。",
+      "en": "You put the morning numbers beside the evening numbers. One, fourteen, one again. \"So the thief only works at night,\" said the girl. Her father sat down on his coat. \"Then let's wait for him,\" he said.",
+      "listen": "beside",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "等小偷的人",
+      "text": "太陽只剩下一條邊的時候，三十二隻海鷗全部在碼頭的木板上，一排一排，臉都朝著風來的方向。\n\n你們趴在晒網後面。女孩趴在最前面，手上拿著一根撈魚用的長棍子，準備對付小偷。船工把棍子拿走，換成一根胡蘿蔔。\n\n「不要講話。」女孩說，「一隻，兩隻，三隻……」\n\n她數腳。她從左邊數到右邊，數到第九隻的時候停下來，抓住你的手臂，抓得很痛。\n\n「你看！」她用氣音說，「第十隻！我剛剛看牠還有兩隻！」\n\n第十隻海鷗站在那裡，底下一根細細的腳，像插在木板上的筷子。沒有人靠近過牠。連風都沒有很大。\n\n「小偷是看不見的。」小龍的聲音在發抖。\n\n「小偷是透明的。」女孩馬上寫下來。\n\n第十一隻也有兩隻腳。你沒有眨眼睛，一直盯著牠。牠看看左邊，看看右邊，打了一個呵欠。你從來不知道海鷗會打呵欠。然後牠的左腳慢慢抬起來，縮一點，再縮一點，縮進白白的肚子底下，不見了。\n\n羽毛動了兩下，蓋好了。\n\n「啊。」你說。\n\n「啊。」船工也說。\n\n牠把頭轉到後面去，嘴巴插進翅膀裡。\n\n旁邊那一隻也打了一個呵欠。\n\n再旁邊那一隻，站著站著歪了一下，趕快放下一隻腳撐住，然後假裝沒有事，換了另外一隻收起來。\n\n女孩的嘴巴張得圓圓的。她數，十二，十三，十四。最後一隻是船長，船長沒有東西可以收，牠本來就只有那一隻，牠早就睡著了，睡得最熟，風吹過來，別的海鷗都晃了一下，牠沒有晃。\n\n「牠們……」女孩說，「在睡覺？」\n\n「噓。」船工把手指放在嘴巴上。\n\n小龍偷偷把自己的一隻腳從肚子底下拿出來，又拿出來一隻。一共四隻，牠數過了。",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "女孩用很小的聲音，把漁夫那句海語再念一次，念到空格就停下來等你。這次你知道空格裡是什麼了。“They sleep on one leg, so the other one can stay warm.” 牠們用一隻腳睡覺，另外一隻才不會冷。",
+      "en": "The girl whispered the fisherman's words again, and this time you could fill in the holes. \"They sleep on one leg, so the other one can stay warm.\" She said it three times.",
+      "listen": "warm",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "gull-girl",
+      "text": "……原來他是在告訴我答案。我還跟在他的船旁邊，罵了他一整條碼頭。",
+      "en": "So he was telling me the answer! And I ran along beside his boat and shouted at him all the way to the end of the pier.",
+      "listen": "answer",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "可是這樣還是不能確定。小龍說，說不定睡著的時候腳還在，半夜小偷才來。女孩覺得有道理。船工看看天，看看女兒，又看看那根胡蘿蔔，說好吧，那我們就睡在這裡，天一亮再數一次。",
+      "en": "\"But maybe the thief comes after midnight,\" said the dragon. The girl thought that was a good point. Her father looked at the sky, and then at her. \"All right,\" he said. \"We'll sleep right here.\"",
+      "listen": "midnight",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "六月九日，天還灰灰的，你被露水冰醒。船工坐得直直的，他說他沒有睡，臉上卻印著一格一格的網子。拉斯提著一壺熱茶走過來，四個人一條龍縮在一起，看著木板上那一排白白的影子。",
+      "en": "On June 9th, you woke up cold and wet before sunrise. \"I didn't sleep at all,\" said the ship worker, but there were net marks on his face. Las brought hot tea, and you all watched the gulls.",
+      "listen": "marks",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "光從海那邊過來，先照到船長。牠伸了一下翅膀。接著整排都醒了，左邊的放下一隻腳，右邊的也放下一隻腳，啪，啪，啪，踩在木板上，像很多人在穿拖鞋。女孩從頭數到尾，又從尾數到頭。",
+      "en": "The light came over the sea and touched the Captain first. Then the whole row woke up, and one foot after another came down on the wood. The girl counted from the left, and then from the right.",
+      "listen": "touched",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "gull-girl",
+      "text": "三十二隻海鷗，六十三隻腳！獨腳的一隻，是船長！……沒有人偷。牠們自己收起來，又自己拿出來。那我罵了一個月的小偷，是罵誰？",
+      "en": "Thirty-two gulls and sixty-three feet! Only the Captain has one foot. Nobody stole anything! Then who was I so angry with, for a whole month?",
+      "listen": "nobody",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "大家喝茶的時候，你把簿子翻回前面。腳的事知道了，還有一件事沒有說完，塔頂的海鷗為什麼全部搬到碼頭來？你指著爸爸說的那一句給他看。船工臉紅了，說牠們每天十一點五十分排隊，從來沒有遲到過。",
+      "en": "One question was still left. Why did all the gulls move from the tower to the pier? \"They stand in line at ten to twelve every day,\" said the ship worker. \"They have never been late.\"",
+      "listen": "question",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "gull-girl",
+      "text": "排隊等什麼？那裡又沒有賣東西！",
+      "en": "What are they waiting for? Nobody sells anything there!",
+      "listen": "waiting",
+      "next": "b05a"
+    },
+    "b05a": {
+      "type": "narration",
+      "text": "大家輪流猜。小龍猜牠們在等牠，因為牠很有名。女孩說不可能，牠才來兩天。拉斯本來在倒茶，忽然不說話了，把茶壺放下，從圍裙裡掏出一本油油的小簿子，翻了幾頁，又蓋起來，好像不太想給人看。",
+      "en": "Everyone took a guess. \"They're waiting for me,\" said the dragon, \"because I'm famous.\" Then Las put down the teapot. He took a small, oily book out of his apron and opened it. Then he closed it again.",
+      "listen": "famous",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "拉斯的廚房簿子",
+      "text": "（字很大，每一頁都有油印子。）\n\n【四月二十日】\n船塢的人四十個。魚一天十條。\n魚頭提到塔頂去晒，晒乾了給漁船拿去釣魚。一百二十級，來回兩趟。\n海鷗很壞，蹲在上面等我，一轉身就少兩個。\n\n【五月一日】\n人變多了，五十五個。魚一天二十條。\n魚頭二十個，提到塔頂，腿痠。\n漁船說，夠用了，不用再晒那麼多。\n\n【五月八日】\n又來了一批扛木頭的。現在要煮六十三個人的。\n魚一天四十條。\n魚頭四十個，兩大桶。提到第三張椅子，我坐下來想了一下，又提下來了。\n以後不晒了。中午十二點，湯起鍋，我順手把桶子倒在碼頭邊，離廚房門口十步。水會帶走。\n腿不痠了。早就該這樣。扛木頭的也說好，桶子不會再滴到他們頭上。\n\n【五月十五日】\n豆子買貴了。\n有一隻海鷗站在廚房門口看我。只有一隻腳，站得很直。我跟牠說，你沒有帶碗，不能吃。\n\n【六月一日】\n怪事。我一提桶子出來，木板上就站滿了。\n我想牠們是喜歡聽我唱歌。今天多唱了一首。\n\n【六月四日】\n今天嗓子痛，沒有唱。\n來的還是一樣多，一隻都沒有少。大概是在等我嗓子好。\n有人說碼頭變滑了，走路要小心。我撒了一點沙子。",
+      "questions": [
+        {
+          "id": "q6-one-legged-gulls-p02-1",
+          "level": "infer",
+          "prompt": "五月八日以前，塔頂的海鷗為什麼特別多？",
+          "choices": [
+            "塔頂的風比較大，牠們可以練習飛",
+            "那時候魚頭都是提到塔頂去晒的",
+            "那時候碼頭上人太多，牠們會害怕",
+            "塔頂看得比較遠，找得到海裡的魚"
+          ],
+          "answer": 1,
+          "explanation": "四月和五月初，魚頭都在塔頂。五月八日起改倒在碼頭邊，海鷗就跟著魚頭，一天一天搬下來了。"
+        },
+        {
+          "id": "q6-one-legged-gulls-p02-2",
+          "level": "evaluate",
+          "prompt": "拉斯覺得海鷗是來聽他唱歌的。要怎麼試，才知道他想的對不對？",
+          "choices": [
+            "請他唱得更大聲，看看海鷗會不會更多",
+            "問問碼頭上的人，他的歌唱得好不好聽",
+            "把海鷗每天來幾隻，從頭到尾再重新數一遍",
+            "有一天只唱歌不倒魚頭，看牠們還來不來"
+          ],
+          "answer": 3,
+          "explanation": "六月四日他沒有唱，海鷗還是來了，可是魚頭也照倒。要反過來，只唱歌，把魚頭拿掉，才知道牠們等的是什麼。"
+        }
+      ],
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "女孩看看他的簿子，又看看自己的簿子，手指頭一邊按著一個日子。拉斯蹲下來，很慢很慢地說，所以牠們不是來聽我唱歌的。沒有人忍心回答他。過了一會兒，他說，好吧，那是因為那裡離廚房最近。",
+      "en": "The girl put her book next to his, with one finger on each date. \"So they don't come for my songs,\" said Las slowly. No one had the heart to answer him. \"I threw the heads there because it was close.\"",
+      "listen": "songs",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "dock-worker",
+      "text": "所以我這一個月，都是聽魚頭吃午餐的！",
+      "en": "So all this month, it was the fish heads that told me when to eat lunch!",
+      "listen": "lunch",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "las",
+      "text": "我就覺得奇怪，怎麼有這麼多客人，而且都不說謝謝。……阿弟的麵包也是我害的。牠們現在看到人拿東西，就當作是要給牠們的。",
+      "en": "I did wonder why I had so many guests, and why none of them ever said thank you. Your brother lost his bread because of me. Now they think all food is for them.",
+      "listen": "guests",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "說到一半，船長飛過來，停在拉斯的帽子上，低頭看看壺嘴。拉斯站著不敢動。他說不能再這樣倒了，可是一天有四十個魚頭，總要有地方去。大家想了兩個辦法，吵來吵去，最後看著你。",
+      "en": "The Captain landed on his hat and looked into the teapot. Las didn't dare to move. \"I have to stop,\" he said, \"but there are forty fish heads every day. Where can they go?\" They all looked at you.",
+      "listen": "forty",
+      "next": "ch1"
+    },
+    "ch1": {
+      "type": "choice",
+      "prompt": "四十個魚頭，要送到哪裡去？",
+      "options": [
+        {
+          "text": "埋進土裡當肥料，海鷗要吃就自己去抓",
+          "next": "b10a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-heads-in-the-soil"
+            }
+          ]
+        },
+        {
+          "text": "划船載到遠遠的外面，跟著退潮的水漂出去",
+          "next": "b10b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-heads-out-to-sea"
+            }
+          ]
+        }
+      ]
+    },
+    "b10a": {
+      "type": "narration",
+      "text": "船塢後面有一塊沒有用的空地。船工挖坑，拉斯倒魚頭，女孩和小龍把土踩平。小龍踩得特別久，拉斯說牠是在聞。中午十一點五十分，三十二隻海鷗準時排好隊。十二點，什麼也沒有。牠們一起轉過頭，看著拉斯。",
+      "en": "They dug a hole behind the ship house and put the fish heads into the soil. At ten to twelve, thirty-two gulls stood in line. Twelve o'clock came, but no fish did. They all turned and looked at Las.",
+      "listen": "soil",
+      "next": "b11"
+    },
+    "b10b": {
+      "type": "narration",
+      "text": "拉斯和船工都穿上軟木背心，趁水剛開始退，流得還很慢，划到最外面那根木樁，桶子一倒，馬上划回來。退潮的水帶著魚頭一直漂。中午十一點五十分，三十二隻海鷗準時排好隊，等了一下，聞了聞風，全部拍拍翅膀，往外海飛去了。",
+      "en": "Las and the ship worker put on cork vests and rowed to the last wooden post. The tide had just turned. They emptied the bucket, came straight back, and the water carried the heads away. At ten to twelve, thirty-two gulls stood in line, smelled the wind, and flew out to sea.",
+      "listen": "tide",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "空地上本來就鬆鬆的土，拉斯捨不得浪費，把削下來的菜葉也埋進去。翻土的時候，女孩看見角落早就冒出一根藤，沒有人記得種過。拉斯蹲下來看，說他煮了三十年的菜，不認得這個是什麼瓜。",
+      "en": "Las put his old leaves into the soft soil, too. In the corner, the girl found a green plant. No one remembered planting it. \"I have cooked for thirty years,\" said Las, \"and I don't know what this is.\"",
+      "listen": "planting",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那就等它長大再說。……我可以在旁邊等。我不會挖。我只是坐著，很靠近地坐著。",
+      "en": "Then we wait until it grows. I can wait right here. I won't dig. I'll only sit. I'll sit very, very close to it.",
+      "listen": "grows",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "narration",
+      "text": "那天晚上，女孩拿出尺，在簿子上多畫了一條直線，本來兩欄，現在變成三欄。她在新的那一欄最上面，寫了五個字，寫得很用力：「睡覺的不算。」寫完，她去把爸爸床腳上的繩子解下來。繩子打了六個死結，她解了好久。",
+      "en": "That night, the girl drew a new line in her book. Above it she wrote, \"Sleeping birds don't count.\" Then she went home to take the rope off her father's bed. There were six knots in it.",
+      "listen": "knots",
+      "next": "br"
+    },
+    "br": {
+      "type": "branch",
+      "if": {
+        "flag": "q6-heads-in-the-soil"
+      },
+      "then": "z1",
+      "else": "z2"
+    },
+    "z1": {
+      "type": "ending",
+      "endingId": "heads-in-the-soil",
+      "title": "海鷗沒有少一隻腳",
+      "entry": "女孩抓了一個月的小偷，抓到的是三十二個在睡覺的客人。真的少一隻腳的，從頭到尾只有船長，牠睡得最好。魚頭改埋進土裡，海鷗在塔頂坐了三天，背對著我們。第四天，牠們自己去抓魚了。那天阿弟拿著麵包，從碼頭這一頭走到那一頭，一口也沒有少。船工說，他現在不知道什麼時候該吃午餐了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 8
+        }
+      ]
+    },
+    "z2": {
+      "type": "ending",
+      "endingId": "heads-out-to-sea",
+      "title": "海鷗上班，每天晚一點點",
+      "entry": "從頭到尾，真的少一隻腳的只有船長，牠睡得最好。女孩抓了一個月的小偷，抓到的是三十二個在睡覺的客人。魚頭改送到外面，要等退潮。潮水每天晚大約五十分鐘，海鷗上班也每天晚一點，傍晚挺著肚子回來，一隻一隻把腳收好。碼頭安靜多了，阿弟可以慢慢吃他的麵包。拉斯划船划得手臂變粗了，他說這樣也好，湯鍋變輕了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 8
+        }
+      ]
+    }
+  }
+}
