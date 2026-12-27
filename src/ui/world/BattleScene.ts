@@ -23,6 +23,7 @@ import { spell, warmSpells } from '../../../assets/battle/spells/paint.ts';
 import { chainLight } from '../../../assets/battle/trials/light.ts';
 import { stream } from '../../../assets/battle/stream.ts';
 import { armorFor, type Armor } from '../../../assets/battle/worn/armor/atlas.ts';
+import { bodyOutline } from '../../../assets/battle/worn/blade.ts';
 import { helmClip } from '../../../assets/battle/worn/headwear.ts';
 import { fitBattle, thread } from '../../../assets/battle/worn/thread.ts';
 import { finish, reflects } from '../../../assets/battle/worn/surface.ts';
@@ -50,6 +51,7 @@ export class BattleScene extends Phaser.Scene {
   private ward: Ward | null = null;
   private crest: Phaser.GameObjects.Image | undefined;
   private aura: Phaser.Tweens.Tween | null = null;
+  private cut?: { path: Phaser.GameObjects.Graphics; mask: Phaser.Display.Masks.GeometryMask; pose: string };
   private helmPose = '';
   private layers = new Map<string, Phaser.GameObjects.Image>();
   private wearing = new Map<string, Worn>();
@@ -224,6 +226,29 @@ export class BattleScene extends Phaser.Scene {
     a.img.setTexture(art + '-' + pose);
   }
 
+  /** 只在替換武器已到圖後遮住原劍。每場只建一個遮罩，換姿勢才更新輪廓。 */
+  private trimBlade(img: Phaser.GameObjects.Image): void {
+    const pose = img.texture.key;
+    if (this.cut?.pose !== pose) {
+      const line = bodyOutline(pose.replace(/^actor-/, ''));
+      if (!line) { img.clearMask(); return; }
+      if (!this.cut) {
+        const path = this.make.graphics({ add: false });
+        const mask = path.createGeometryMask();
+        this.cut = { path, mask, pose };
+        this.events.once('shutdown', () => { mask.destroy(); path.destroy(); delete this.cut; });
+      }
+      const { path } = this.cut;
+      this.cut.pose = pose;
+      path.clear().fillStyle(0xffffff).beginPath();
+      for (const [x,y] of line) path.lineTo(x - img.displayOriginX, y - img.displayOriginY);
+      path.closePath().fillPath();
+    }
+    const { path, mask } = this.cut;
+    path.setPosition(img.x, img.y).setRotation(img.rotation).setScale(img.scaleX, img.scaleY);
+    if (img.mask !== mask) img.setMask(mask);
+  }
+
   /** 裝備和身體共用腳底原點。每次換姿勢、移動或呼吸，都從當下的角色座標換算。 */
   update(): void {
     if (this.cloth && this.hasFabric) {
@@ -247,6 +272,7 @@ export class BattleScene extends Phaser.Scene {
       }
     }
     for (const [actor, shadow] of this.shadows) shadow.x = actor.img.x;
+    let armed = false;
     for (const [id, layer] of this.layers) {
       const item = this.wearing.get(id);
       if (!item) continue;
@@ -255,6 +281,7 @@ export class BattleScene extends Phaser.Scene {
       const actor = DRAGON_SLOTS.includes(slot) ? this.dragon : this.sylvie;
       const img = actor.img, mount = mountOf(img.texture.key, item);
       if (!mount) { layer.setVisible(false); continue; }
+      if (slot === 'weapon') { this.trimBlade(img); armed = true; }
       if (slot === 'helm' && this.helmPose !== img.texture.key) {
         this.helmPose = img.texture.key;
         // 只在首次舉劍時裁一張 128 像素的小圖，換姿勢後直接切換快取。
@@ -287,6 +314,7 @@ export class BattleScene extends Phaser.Scene {
       layer.setRotation(img.rotation + Math.atan2(Math.sin(mount.angle) * img.scaleY, Math.cos(mount.angle) * img.scaleX));
       layer.setScale(mount.width * img.scaleX / layer.width, mount.width * img.scaleY / layer.width);
     }
+    if (!armed && this.cut && this.sylvie.img.mask === this.cut.mask) this.sylvie.img.clearMask();
   }
 
   /** 問題長短、喊名、鍵盤與轉向都可能改變可用高度，不重建物件或重啟回合。 */

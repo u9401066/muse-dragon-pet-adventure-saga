@@ -1,4 +1,5 @@
 /** 行囊正式版只讀主線存檔，與獨立負重試玩沒有相依。 */
+import { bodyOutline } from '../../battle/worn/blade.ts';
 import { GUARD, REGALIA, TRUE_NAME, regaliaState } from '../../battle/worn/regalia.ts';
 import { ArmorPreview } from './ArmorPreview.tsx';
 import { useState } from 'react';
@@ -76,9 +77,11 @@ export function Figure({ save, dragon }: { save: SaveData; dragon: boolean }) {
   // 穿靴時隱藏底裝的鞋尖，避免鞋底穿出新靴子。保留兩腳之間的衣襬。
   const { boots } = save.equipment;
   const coverFeet = !dragon && (boots === 'quay-rope-boots' || boots === 'stamping-boots');
+  const outline = !dragon && items.some(i => i.slot === 'weapon') ? bodyOutline(shown + '-idle', coverFeet) : undefined;
+  const clipPath = outline && 'polygon(' + outline.map(([x,y]) => x / 12 + '% ' + y / 10.24 + '%').join(',') + ')';
   const scale = ACTOR_ART.sylvie!.perMeter / ACTOR_ART[actor]!.perMeter;
   return <div className={'dressed ' + actor} aria-hidden="true" style={{ width: 'calc(var(--figure-width) * ' + scale + ')' }}>
-    <img className={coverFeet ? 'body booted' : 'body'} alt="" src={skin !== failed ? skin ?? base : base} onError={() => setFailed(skin)} />
+    <img style={{ clipPath }} className={coverFeet ? 'body booted' : 'body'} alt="" src={skin !== failed ? skin ?? base : base} onError={() => setFailed(skin)} />
     {!dragon && <ArmorPreview suit={shown} id={save.equipment.armor}/>}
     {!dragon && <Details suit={shown} equipment={save.equipment}/>}
     {items.map(item => {

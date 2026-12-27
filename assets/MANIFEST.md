@@ -6280,6 +6280,8 @@
 | `battle/worn/detail-snow-rim-helm.webp` | 羊皮沿盔穿戴圖 | 256×256 WebP | 7390 | `13c4f04b67daf855da7c5473e569734c6dddd6f6ce7d9db3e6e99bae25e5a598` | ImageGen 依原創裝備圖另繪，ImageMagick 製版。右向三分之二側面，帽沿以下透明，額頭統一定位 |
 | `battle/worn/detail-snowpass-helm.webp` | 雪嶺護耳盔穿戴圖 | 256×256 WebP | 10632 | `2b8be2b1a7c96a77fda8bd2bd63a4309e56292ad6cc3b3a4fda85a3d7343d4f5` | ImageGen 依原創裝備圖另繪，ImageMagick 製版。右向三分之二側面，帽沿以下透明，額頭統一定位 |
 | `battle/worn/detail-threshing-hat.webp` | 晒麥草帽穿戴圖 | 256×256 WebP | 8194 | `a1fb12abb2e31d925ed36eaf792ebed1044fe6dbe46b5a0fefcab506216ee345` | ImageGen 依原創裝備圖另繪，ImageMagick 製版。右向三分之二側面，帽沿以下透明，額頭統一定位 |
+| `battle/worn/detail-cliff-rail-bell.webp` | 崖邊欄杆鈴穿戴圖 | 256×256 WebP | 10844 | `1e84d7905e8f523b9ab092706bfd787630769751f546932f3626e4088d40a32c` | ImageGen 依原創裝備圖另繪，保留掛環與鈴身，移除周圍景物 |
+| `battle/worn/detail-wandering-bell.webp` | 找不到在哪裡的鈴穿戴圖 | 256×256 WebP | 10630 | `a2243b5105c1c071fbc5856a4d759c30e4b5185f8ab2de03ec6848814943dcae` | ImageGen 依原創裝備圖另繪，保留掛環與鈴身，移除周圍景物 |
 | `battle/worn/detail-wool-cape.webp` | 雲羊毛披風穿戴圖 | 256×256 WebP | 11584 | `b19a585dec377ee6f9ac17292971465368c1723945b936870d83dee98715a600` | ImageGen 依原創裝備圖另繪，ImageMagick 製版。龍背側面短披風，右側領扣，衣襬朝尾部飄動 |
 | `battle/worn/detail-sail-cape.webp` | 風帆披風穿戴圖 | 256×256 WebP | 13582 | `6d4261f261e029e1116ebde38f342c7cb3850808cff272a4c5a3c6f8c3c44bfb` | ImageGen 依原創裝備圖另繪，ImageMagick 製版。龍背側面短披風，右側領扣，衣襬朝尾部飄動 |
 | `battle/worn/detail-oat-sack-cape.webp` | 麥袋小披風穿戴圖 | 256×256 WebP | 14588 | `02cf0e0dcd8fe1afd9691085bd077fb49af022417dcde0a718d64626e19ec3d2` | ImageGen 依原創裝備圖另繪，ImageMagick 製版。龍背側面短披風，右側領扣，衣襬朝尾部飄動 |

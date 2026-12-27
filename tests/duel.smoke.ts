@@ -1,4 +1,8 @@
 /** Smoke／edge：回合規則、抽題、打亂選項、測繪題 */
+import { bladeOf, shields } from '../assets/battle/worn/blade.ts';
+import { inherits } from '../assets/battle/worn/templates.ts';
+import { stepMount } from '../assets/battle/worn/placement.ts';
+import { bounds, count } from '../assets/map/party/frames/play.ts';
 import { response } from '../assets/battle/recoil.ts';
 import { stream } from '../assets/battle/stream.ts';
 import { dragonFrame, scaleColors } from '../assets/dragon/battle.ts';
@@ -716,7 +720,11 @@ test('試穿用側面帽沿和短披風，額飾隨龍的三個姿勢移動，�
   for (const crest of crests) {
     expect(mountOf('actor-egg-idle', crest)).toBeUndefined();
     for (const form of ['dragon', 'juvenile-flame', 'young', 'adult', 'ancient']) {
-      const points = ['idle', 'breath', 'hurt'].map(pose => mountOf('actor-' + form + '-' + pose, crest)!.x);
+      // 噴息與受擊的額心可以落在同一條垂線上，兩個座標都要核對。
+      const points = ['idle', 'breath', 'hurt'].map(pose => {
+        const { x, y } = mountOf('actor-' + form + '-' + pose, crest)!;
+        return [x,y].join(',');
+      });
       expect(new Set(points).size).toBe(3);
     }
   }
@@ -755,4 +763,35 @@ test('龍息小額加成第一口就有感，同一場不會每一口都進位',
     d = r.next;
   }
   expect(points).toEqual([19, 18, 19, 18, 18]);
+});
+
+test('行走裝備跟著每格手腕、領扣與額心，轉身收起看不到的胸飾、鈴與額飾', () => {
+  const knight = ['sylvie','road-3-helm','road-3-coat','road-3'];
+  for (const item of wardrobe) {
+    const { slot, id } = item;
+    if (slot!=='weapon' && slot!=='shield' && slot!=='charm' && slot!=='cape' && slot!=='bell' && slot!=='crest') continue;
+    const pet = slot==='cape' || slot==='bell' || slot==='crest';
+    const blade = bladeOf(id);
+    if (slot==='weapon') expect(blade,id).toBeDefined();
+    if (slot==='shield') expect(shields[id] ?? shields[inherits(id) ?? ''],id).toBeDefined();
+    for (const actor of pet ? ['dragon','juvenile'] : knight) for (const face of ['', '-side', '-back']) {
+      const hidden = face==='-back' && (slot==='charm' || slot==='bell' || slot==='crest');
+      const set = new Set<string>(), {left,top,w,h} = bounds(actor);
+      for (let frame=-1; frame<count; frame++) {
+        const m = stepMount(actor,face,frame,slot,id);
+        if (hidden) { expect(m).toBeUndefined(); continue; }
+        if (!m) throw Error([id,actor,face,frame].join('/'));
+        set.add(m.x+','+m.y);
+        expect(m.x>=left && m.x<left+w && m.y>=top && m.y<top+h && m.width>0 && Number.isFinite(m.angle)).toBe(true);
+        if (blade && slot==='weapon') {
+          // 把貼圖的劍尖換回角色座標，檢查不同握柄長度與素材留白。
+          const dx=(blade[2]/512-m.originX)*m.width,dy=(blade[3]/512-m.originY)*m.width;
+          const sx=m.x+dx*Math.cos(m.angle)-dy*Math.sin(m.angle);
+          const sy=m.y+dx*Math.sin(m.angle)+dy*Math.cos(m.angle);
+          expect(sx>=left && sx<left+w && sy>m.y && sy<top+h).toBe(true);
+        }
+      }
+      if (!hidden) expect(set.size,id+'/'+actor+face).toBeGreaterThan(1);
+    }
+  }
 });
