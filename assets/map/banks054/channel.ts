@@ -1,3 +1,4 @@
+import { inCreek } from '../../../src/engine/landform/streams.ts';
 import { paceOf, SCALE as S, sample, type Realm, type Spot } from '../../../src/engine/realm.ts';
 import { storySite } from '../../maps/turns/roadside.ts';
 import { kind } from './kinds.ts';
@@ -82,7 +83,7 @@ export function waterAt(r:Realm) {
   const wet = (x:number,y:number) => {
     const points=cells.get(Math.floor(x*S/cell)*65536+Math.floor(y*S/cell));
     if (points) for (const b of points) if ((b.x-x*S)**2+(b.y-y*S)**2 < b.radius**2) return true;
-    return false;
+    return inCreek(x,y);
   };
   queries.set(r,wet);
   return wet;

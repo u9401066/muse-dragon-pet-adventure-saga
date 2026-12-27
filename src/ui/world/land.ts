@@ -1,3 +1,5 @@
+import { channels, creekHalf } from '../../engine/landform/streams.ts';
+import { reachAt } from '../../engine/landform/river.ts';
 import { paintPause } from '../../../assets/runtime/paintPause.ts';
 import { spans } from '../../../assets/map/kingdom048/segments.ts';
 import { stationPaths } from '../../../assets/map/banks054/stations.ts';
@@ -24,9 +26,10 @@ const S = SCALE, PAD = 2, { abs, ceil, cos, floor, hypot, max, min, sin, PI } = 
 type Paint = CanvasRenderingContext2D;
 
 /** 附近的折線段，換算成像素；離這一塊太遠的不必描 */
-function strokes(lines: Lines, X: number, Y: number, pad: number, closed = false): Path2D {
+function strokes(lines: Lines, X: number, Y: number, pad: number, closed = false, only?: number): Path2D {
   const p = new Path2D(), [l, t, r, b] = [(X - pad) / S, (Y - pad) / S, (X + TILE + pad) / S, (Y + TILE + pad) / S], inside = (q: Pt) => q[0] > l && q[0] < r && q[1] > t && q[1] < b;
   for (const line of lines.lines) {
+    if (only !== undefined && line !== lines.lines[only]) continue;
     let pen = false;
     for (let i = 0; i < line.length + (closed ? 1 : 0); i++) {
       const q = line[i % line.length]!, keep = inside(q) || (i > 0 && inside(line[i - 1]!)) || (i + 1 < line.length && inside(line[i + 1]!));
@@ -283,13 +286,38 @@ export class Ground {
     const dry = strokes(realm.dry, X, Y, 160);
     line(dry, '#6a4f2a38', 190); line(dry, '#d8c08a66', 168); line(dry, '#a58a5a5c', 104); line(dry, '#7f673f30', 46);
     const lakeGrain = () => this.grid(X, Y, 91, 175, (x, y, t) => wash(x, y, 107 + t(3) * 65, 47, t(4) > 0.45 ? '#15384e' : '#8fd0c0', 0.3));
+    // 水面外緣含淺灘，保留橋台、河岸和碰撞範圍。主槽依河段的估計寬度調整。
+    const creek=channels.near(cx,cy,9);
+    const feeder=() => {
+      if(!creek) return;
+      for(const [i,half] of creekHalf.entries()) {
+        const p=strokes(channels,X,Y,90,false,i), w=half*S*2;
+        line(p,'#432f2366',w+12); line(p,'#bca67b',w+6); line(p,'#d9d8ab',w+3);
+        line(p,water,w); line(p,'#15384e44',w*.7); line(p,'#b1e3cf44',w*.2);
+      }
+    };
     if (realm.rivers.near(cx, cy, 12)) {
       const w = HALF.river * S * 2, river = strokes(realm.rivers, X, Y, 150), lake = realm.rivers.lines.at(-1)!, pond = new Path2D();
       const banks = (p: Path2D) => { line(p, '#382c1b61', w + 24); line(p, '#ab9777', w + 13); line(p, '#dfd7b3', w + 6); };
-      banks(river); line(river, water, w - 2);
+      banks(river); feeder(); line(river, water, w - 2); line(river, '#b6d1a245',w-3);
       const tarn = lake.some((q) => abs(q[0] - cx) < 60 && abs(q[1] - cy) < 60);
       if (tarn) { lake.forEach((q, n) => (n ? pond.lineTo(q[0] * S, q[1] * S) : pond.moveTo(q[0] * S, q[1] * S))); pond.closePath(); g.fillStyle = water; g.fill(pond); g.save(); g.clip(pond); lakeGrain(); g.restore(); }
-      for (let width = w - 6; width > 10; width -= 9) line(river, '#15384e16', width);
+      // 深水用同寬的河段一起描，分塊繪製時只處理碰到畫面的線。
+      const runs=new Map<number,Path2D>();
+      for(const block of spans(realm.rivers,22)) {
+        if(block.right<X-90 || block.left>X+TILE+90 || block.bottom<Y-90 || block.top>Y+TILE+90) continue;
+        const points=realm.rivers.lines[block.line]!;
+        for(let j=block.first;j<block.end;j++) {
+          const a=points[j-1]!, b=points[j]!, section=reachAt(block.line,j-1);
+          const width=section ? Math.min(104,Math.round((25+8*Math.sqrt(section.width))/4)*4) : 104;
+          if(!runs.has(width)) runs.set(width,new Path2D());
+          const path=runs.get(width)!;
+          path.moveTo(a[0]*S,a[1]*S); path.lineTo(b[0]*S,b[1]*S);
+        }
+      }
+      for(const [width,path] of runs) {
+        line(path,'#15384e26',width); line(path,'#15384e31',width*.74); line(path,'#15384e30',width*.45);
+      }
       this.along(realm.rivers, X, Y, 22, (x, y, n) => { wash(x, y, 52, 38, sample(n, 6, 9) > 0.5 ? '#20617e' : '#a0d1b3', 0.24); });
       yield;
       this.ripples(g, X, Y);
@@ -302,7 +330,8 @@ export class Ground {
           if (sample(n, d, 83) > 0.45 && at(u, v)[0]! < 0.4) stamp(sample(n, d, 84) > 0.5 ? 'reed' : 'fern', u - sin(a) * d * 8, v + cos(a) * d * 8 + 8, size * 0.8, size * 0.74, d < 0);
         }
       });
-    } else if (realm.isLake(cx, cy)) { g.fillStyle = water; rect(); lakeGrain(); this.ripples(g, X, Y); }
+    } else if (creek) { feeder(); this.ripples(g,X,Y); }
+    else if (realm.isLake(cx, cy)) { g.fillStyle = water; rect(); lakeGrain(); this.ripples(g, X, Y); }
 
     yield;
     // ── 路 ──

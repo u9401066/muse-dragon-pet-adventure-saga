@@ -1,9 +1,10 @@
 import { sample, SCALE as S, type Realm } from '../../../src/engine/realm.ts';
-import { court, jetty, type Entrance } from '../../maps/station-fit/court.ts';
+import { type Entrance } from '../../maps/station-fit/court.ts';
 
 type Paint = CanvasRenderingContext2D;
 
-// 玻璃匠村的入村點在穿湖棧道，兩岸各繫一艘渡船。中間仍是湖水。
+// 村口已退到東岸。小船繫在穿湖棧道北側，舊村口留給石板路。
+export const punts = [[315.6,1081.48,-.51],[312.45,1083.12,-.52]] as const;
 function punt(g: Paint, x: number, y: number, turn: number) {
   g.save(); g.translate(x, y); g.rotate(turn);
   for (const [w, h, color] of [[51, 20, '#132e3980'], [47, 16, '#472e1b'], [45, 14, '#d2a96c'], [40, 11, '#55351f']] as const) {
@@ -22,10 +23,7 @@ function punt(g: Paint, x: number, y: number, turn: number) {
 export function stopGround(g: Paint, entry: Entrance, realm: Realm) {
   const {x,y,doorX,doorY} = entry;
   if (x === 330*S && y === 1075*S) {
-    court(g, {x:x+60, y:y+448, doorX,doorY}, realm);
-    for (let i = 0; i < 7; i++) jetty(g, x+66-12*i, y+440, i, 0);
-    punt(g, x+27, y+62, -.54);
-    punt(g, x+4, y+371, -.12);
+    for(const [a,b,turn] of punts) if(realm.isLake(a,b)) punt(g,a*S,b*S,turn);
   } else if (x === 880*S && y === 1078*S) {
     // 東橋在改道後的舊河床。橋墩下的殘水到礫灘為止，留出西側道路與入口。
     g.save();

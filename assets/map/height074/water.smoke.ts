@@ -1,0 +1,76 @@
+import { test,expect } from 'bun:test';
+import { drainage, table, tributaryTable, share } from './runoff.ts';
+import { reaches } from '../../../src/engine/landform/reaches.ts';
+import { section, crossSection } from '../../../src/engine/landform/river.ts';
+import { heights } from '../../../src/engine/landform/index.ts';
+import { brooks } from '../../../src/engine/landform/brooks.ts';
+import { climate } from '../../../src/engine/landform/climate.ts';
+import { realm } from '../../../src/ui/realm.ts';
+import { spans } from '../crossings070/bridges.ts';
+import { SCALE } from '../../../src/engine/realm.ts';
+
+test('重新分水，分流只算一次，四條水路連同直接排入湖海的水量吻合',async()=>{
+  const d=drainage();
+  const root='src/engine/landform/';
+  expect(table(d.stations)).toBe(await Bun.file(root+'reaches.ts').text());
+  expect(tributaryTable(d)).toBe(await Bun.file(root+'brooks.ts').text());
+  const total=(j:number)=>d.stations.reduce((n,t)=>n+t.at(-1)![j]!,0);
+  expect(Math.abs(total(1)+d.direct-d.land)).toBeLessThan(.003);
+  expect(Math.abs(total(3)+d.directWater-d.totalWater)).toBeLessThan(.003);
+  const upstream=d.stations[0]!.filter(row=>row[0]<=d.fork).at(-1)!;
+  expect(d.transferred).toBeCloseTo(upstream[3]*share,2);
+  expect(reaches[3]![0]![3]).toBeGreaterThanOrEqual(d.transferred);
+},30000);
+
+test('河寬、水深、平均流速與梯形斷面流量一致，八橋都找得到所在河段',()=>{
+  for(const rows of reaches) for(const [,area,fall,v] of rows) {
+    const s=section(area,fall,v);
+    const bottom=s.width-3*s.depth, wet=(bottom+s.width)*s.depth/2;
+    const radius=wet/(bottom+2*Math.hypot(1,1.5)*s.depth);
+    expect(bottom).toBeGreaterThan(0);
+    expect(s.speed*wet).toBeCloseTo(s.flow,6);
+    expect(wet*radius**(2/3)*Math.sqrt(s.slope)/s.rough).toBeCloseTo(s.flow,6);
+  }
+  const world=realm(), bridges=spans(world);
+  expect(bridges).toHaveLength(8);
+  for(const b of bridges) {
+    const p=world.rivers.near(b.x/SCALE,b.y/SCALE,4)!;
+    const s=crossSection(world.rivers.lines[p.line]!,p.line,p.at)!;
+    expect(s.width).toBeGreaterThan(5);
+    expect(s.width).toBeLessThan(150);
+  }
+});
+
+test('六溪從山上流到河心，路肩與聚落可通行，舊存檔會移出水面',()=>{
+  const world=realm(),h=heights().elevation;
+  expect(brooks).toHaveLength(6);
+  for(const {name,path,r} of brooks) {
+    expect(world.rivers.lines[r]).toContainEqual(path.at(-1)!);
+    let prev=h(...path[0]!);
+    for(const [i,p] of path.entries()){
+      expect(world.ground(...p),name).toBe('~');
+      expect(world.verge(...p),name).toBeGreaterThan(3);
+      expect(world.ground(...world.settle(...p)),name).not.toBe('~');
+      expect(world.fade(...p)).toBe(0);
+      const [a,b]=path[Math.max(0,i-1)]!;
+      for(let j=1;j<=8;j++) {
+        const z=h(a+(p[0]-a)*j/8,b+(p[1]-b)*j/8);
+        expect(z,name).toBeLessThanOrEqual(prev+.00001);
+        prev=z;
+      }
+    }
+  }
+});
+
+test('地理誌使用王國緯度與地勢，西面來風遇山增雨，背風面減雨',()=>{
+  const high=climate(heights(),465,375), city=climate(heights(),600,800);
+  expect(city.lat).toBe(42);
+  expect(high.mean).toBeLessThan(city.mean);
+  for(const sign of [1,-1]) {
+    const field={elevation:(x:number)=>x<600?1000-sign*800:1000,slope:()=>0};
+    const c=climate(field,600,800);
+    expect((c.west-1)*sign).toBeGreaterThan(0);
+    expect(c.runoff).toBeLessThan(c.rain);
+    expect(c.seasons.reduce((a,b)=>a+b,0)).toBeCloseTo(c.rain);
+  }
+});

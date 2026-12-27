@@ -1,3 +1,4 @@
+import { brooks } from '../../../src/engine/landform/brooks.ts';
 import { crater, rimRadius, southRidge, saddle } from '../../../src/engine/landform/south.ts';
 import { spurs, benchmarks } from '../../../src/engine/landform/spurs.ts';
 import { heights } from '../../../src/engine/landform/index.ts';
@@ -45,6 +46,10 @@ for (let i=20;i>=1;i--) {
 shore+=stroke(coast,'#40605a',9,.65)+stroke(coast,'#f3df9a',6)+stroke(coast,'#76582e',2);
 const dry=route(r.dry.lines[0]!);
 water+=stroke(dry,'#855431',6,.43)+stroke(dry,'#d6b481',4)+stroke(dry,'#795737',1,.9,'1 5');
+for(const b of brooks) {
+  const d=route(b.path);
+  water+=stroke(d,'#ffe9bb',3.7,.85)+stroke(d,'#256973',1.85);
+}
 for(const [i,p] of r.rivers.lines.entries()){
   const d=route(p),w=[6,6,5,3,2][i]!;
   water+=stroke(d,'#795936',w+4,.8)+stroke(d,'#f0d794',w+2)+stroke(d,'#357077',w)+stroke(d,'#93cace',w*.48,.75);
