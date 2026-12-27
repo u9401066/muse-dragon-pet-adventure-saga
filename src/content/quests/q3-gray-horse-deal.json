@@ -6,6 +6,7 @@
   ],
   "grade": 3,
   "thread": "daily",
+  "remark": {"title": "看耳朵就知道", "kind": "wild", "text": "灰馬肯不肯走，看牠的耳朵就知道。馬的耳朵可以轉半圈，兩隻還能朝不同的方向。耳朵直直朝前，牠正在注意前面的東西。耳朵轉向後面，牠在聽騎的人說什麼。要是兩隻耳朵緊緊貼在脖子上，就是在生氣，趕快退開。馬會跟你討價還價是編的，不過很會「說話」倒是真的，只是牠用的是耳朵。遇到馬，先問主人可不可以靠近，再從牠看得見的旁邊慢慢走過去，不要站在屁股後面。", "sketch": ["朝前：注意", "朝後：在聽", "一前一後", "貼平：生氣"], "sources": ["https://njaes.rutgers.edu/FS525/", "https://www.pubs.ext.vt.edu/content/pubs_ext_vt_edu/en/380/380-107/380-107.html"]},
   "status": "published",
   "zone": "crossroads-inn",
   "giver": "喬恩",

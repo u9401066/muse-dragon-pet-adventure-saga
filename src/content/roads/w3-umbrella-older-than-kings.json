@@ -248,15 +248,5 @@
       ]
     }
   },
-  "remark": {
-    "title": "筆筒樹",
-    "text": "這把傘叫筆筒樹，長得像樹，其實是一種很高大的蕨類，臺灣的低海拔山坡上看得到，別的國家也有。它不開花，靠比灰塵還小的孢子長出下一代。老葉子掉了，留下橢圓形的印，有人看成眼睛，也有人說像蛇皮，所以它又叫「蛇木」。故事裡只有三十幾個印，真的筆筒樹，印子多到數不完。林業及自然保育署的資料說，三億多年前，地球上就有這一類像樹一樣高的蕨，和今天的不是同一種，那時候連恐龍都還沒有出現。捲捲的新葉子長在頂上，站遠一點才看得到。枯掉的大葉子還垂著的時候，不要站在下面，也不要去爬。",
-    "sources": [
-      "https://nativetree.forest.gov.tw/Story/Info?sid=dbf4d0a0700244d69cbbe846600a5bd7",
-      "https://www.trimt-nsa.gov.tw/zh-tw/ecology/49/",
-      "https://kmweb.moa.gov.tw/subject/subject.php?id=16987",
-      "https://taicol.tw/zh-hant/taxon/t0026462",
-      "https://pubs.usgs.gov/gip/dinosaurs/when.html"
-    ]
-  }
+  "remark": {"title": "筆筒樹", "kind": "wild", "text": "這把傘叫筆筒樹，長得像樹，其實是一種很高大的蕨類，臺灣的低海拔山坡上看得到，別的國家也有。它不開花，靠比灰塵還小的孢子長出下一代。老葉子掉了，留下橢圓形的印，有人看成眼睛，也有人說像蛇皮，所以它又叫「蛇木」。故事裡只有三十幾個印，真的筆筒樹，印子多到數不完。林業及自然保育署的資料說，三億多年前，地球上就有這一類像樹一樣高的蕨，和今天的不是同一種，那時候連恐龍都還沒有出現。捲捲的新葉子長在頂上，站遠一點才看得到。枯掉的大葉子還垂著的時候，不要站在下面，也不要去爬。", "sketch": ["捲捲的新葉", "像傘的大葉子", "落葉留下的印", "孢子"], "sources": ["https://nativetree.forest.gov.tw/Story/Info?sid=dbf4d0a0700244d69cbbe846600a5bd7", "https://www.trimt-nsa.gov.tw/zh-tw/ecology/49/", "https://kmweb.moa.gov.tw/subject/subject.php?id=16987", "https://taicol.tw/zh-hant/taxon/t0026462", "https://pubs.usgs.gov/gip/dinosaurs/when.html"]}
 }

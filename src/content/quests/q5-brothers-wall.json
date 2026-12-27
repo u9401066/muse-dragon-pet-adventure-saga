@@ -4,6 +4,7 @@
   "curriculum": ["自 INa-III-2", "綜 Ba-III-3"],
   "grade": 5,
   "thread": "daily",
+  "remark": {"title": "石頭自己長高", "kind": "why", "text": "兩兄弟吵了好多年，誰把牆推倒的？推的人是冰，而且是從底下推。冬天很冷的地方，地面的水結成冰，又會把更深、更暖的土裡的水慢慢吸上來，一層一層冰越結越厚，把土和石頭往上頂。春天冰化了，細土和小石子先流到大石頭底下，大石頭就掉不回原位了。一年高一點，年年這樣，埋著的石頭最後自己冒出地面。美國新英格蘭的農夫每年春天都要撿石頭，乾脆開玩笑叫它「新英格蘭馬鈴薯」。魯本和艾克家那一段牆腳又綠又溼，水多，當然最先倒。", "sketch": ["夏天的石頭", "冰層", "往上推", "掉進的細土"], "sources": ["https://northernwoodlands.org/outside_story/article/frost-heaves", "https://en.wikipedia.org/wiki/Patterned_ground"]},
   "status": "published",
   "zone": "thunder-cliff",
   "giver": "魯本",

@@ -7,6 +7,7 @@
     "藝 視 E-III-1"
   ],
   "thread": "companion",
+  "remark": {"title": "書包有多重", "kind": "life", "text": "石巨人放下斷橋，反而站不直，因為牠的身體記得要用力。你背書包的時候，身體也在偷偷用力。東西全在背後，人會被往後拉，為了不倒，你就會把肩膀往前彎。只背一邊呢，身體會歪過去。臺北市的規定是，書包不要超過體重的八分之一。你可以這樣量：先自己站上體重計，再背著書包站一次，兩個數字相減，就是書包的重量。四十公斤的人，書包最多五公斤。超過了，先把水壺、雨衣這些東西想一想，重的書貼著背放，兩條帶子都背好。", "sketch": ["重的靠背", "兩邊都背", "帶子拉緊", "體重計"], "sources": ["https://udn.com/news/story/7323/7730691", "https://www.japs.tp.edu.tw/uploads/1730111318632dxl0CG1F.pdf", "https://kidshealth.org/en/kids/backpack.html"]},
   "status": "published",
   "zone": "east-bridge",
   "giver": "石巨人",

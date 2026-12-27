@@ -9,6 +9,7 @@
   "grade": 3,
   "thread": "main",
   "act": 2,
+  "remark": {"title": "為了船才有的天氣預報", "kind": "why", "text": "天氣預報真的是從船難開始的。1859 年十月，英國遇上一場大風暴，毀了一百三十三艘船。有一位當過船長的人叫費茲洛伊，不想再看見這種事，就請各地的人把天氣報給他。要起大風，就在海邊掛起圓錐和圓筒，船上的人遠遠看一眼就懂。1861 年八月，他又把預報登在報紙上。星塔和三十一條船是編的。換你來想，你會掛什麼，表示「今天不要出海」？", "sketch": ["圓錐記號", "旗桿", "圓筒記號", "回港的船"], "sources": ["https://www.metoffice.gov.uk/research/library-and-archive/archive-hidden-treasures/robert-fitzroy", "https://metoffice.gov.uk/about-us/who-we-are/our-history/tragedy-and-warnings-the-origins-of-the-shipping-forecast"]},
   "status": "published",
   "zone": "three-lamps-harbor",
   "giver": "蒂莉",

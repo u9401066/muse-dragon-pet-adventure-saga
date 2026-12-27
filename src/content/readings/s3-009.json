@@ -85,5 +85,6 @@
       "explanation": "前一句是 “It flies so fast. It flies so far.”。小魚在夜空底下飛了很遠，好像一路在跟星星打招呼。魚沒有真的說話。"
     }
   ],
+  "remark": {"title": "飛魚怎麼飛", "kind": "wild", "text": "詩裡那個有翅膀、不會唱歌的東西是飛魚。牠的「翅膀」是兩片特別大的鰭，在水裡先收得緊緊的。大魚追來了，牠就拚命甩尾巴，衝出水面，再把大鰭打開，像紙飛機一樣滑過去。尾巴的下半邊比上半邊長，快要掉下去的時候，用它在水面上快快劃幾下，又能再往前衝，最遠可以滑四百公尺，差不多是操場一整圈。只是躲開了大魚，天上可能還有海鳥在等。", "sketch": ["大鰭收起來", "甩尾巴衝出水", "打開大鰭滑翔", "尾巴再劃幾下"], "sources": ["https://utmsi.utexas.edu/science-and-the-sea/radio-program/flying-fish/", "https://www.nmns.edu.tw/ch/learn/museum-education/naturalist/scienceimages/detail/SciencePhotography-03027/", "https://en.wikipedia.org/wiki/Flying_fish"]},
   "status": "verified"
 }

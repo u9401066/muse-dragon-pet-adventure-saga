@@ -7,6 +7,7 @@
   ],
   "grade": 3,
   "thread": "companion",
+  "remark": {"title": "法律規定要休息", "kind": "life", "text": "希爾薇忙了好多天，被大家推去休息。大人上班，真的有法律規定要休息。臺灣的《勞動基準法》說，工作的人每七天裡面，要有兩天休息，其中一天叫「例假」，一天叫「休息日」。會寫成法律，是因為有些人跟希爾薇一樣，自己不肯停；也有些老闆，會忘記請大家停。你家的大人今天放假嗎？如果是，就讓他多睡一下。如果他假日還要上班，問問他，這個星期哪一天休息。", "sketch": ["工作的五天", "休息的兩天", "掛起來的信袋", "拖鞋"], "sources": ["https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030001&flno=36"]},
   "status": "published",
   "zone": "chime-watch",
   "giver": "奧登",

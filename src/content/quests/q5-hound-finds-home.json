@@ -6,6 +6,7 @@
   ],
   "grade": 5,
   "thread": "companion",
+  "remark": {"title": "山路上的石堆", "kind": "place", "text": "石堆犬跑遍每座山頭，因為石堆是真的會指路的。光禿禿、沒有樹可以做記號的地方，人就把石頭一塊一塊疊起來，告訴後面的人：路在這邊。美國東北部有一座國家公園，一八九六年就有人設計出一種矮矮的石堆，下面兩個腳，上面架一塊長石板，像一張石頭凳子。凳子上再放一塊小石頭，尖尖的那一頭，指著要走的方向。管公園的人最怕兩件事：有人把石堆推倒，還有人覺得好玩，自己又疊了一堆。兩種都會害後面的人走錯。所以在山上看到石堆，看看就好，讓它繼續上班。", "sketch": ["指路石", "長石板", "兩個石腳", "下一座石堆"], "sources": ["https://www.nps.gov/articles/rockcairns.htm", "https://www.nps.gov/acad/blogs/waldrons-warriors-protecting-acadias-cairns.htm"]},
   "status": "published",
   "zone": "thunder-cliff",
   "giver": "阿石",

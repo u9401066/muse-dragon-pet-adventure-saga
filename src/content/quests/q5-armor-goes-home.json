@@ -7,6 +7,7 @@
   ],
   "grade": 5,
   "thread": "companion",
+  "remark": {"title": "藤壺", "kind": "wild", "text": "藤壺騎士身上那種硬硬的小火山，海邊的礁石和船底真的長得滿滿的。藤壺看起來像貝殼，卻是蝦子和螃蟹的親戚。牠會做出很強的天然膠水，把自己牢牢黏住，強到有人想學來賣。退潮時，牠關緊頂上的小門，把海水留在殼裡；漲潮了再開門，伸出羽毛一樣的腳，一下一下撈東西吃。船底要是長滿藤壺，船會變得不滑溜，最多得多燒四成的油。會走四天路回家的藤壺，大概只有故事裡這一位。", "sketch": ["硬殼", "小門", "羽毛腳", "黏住的底"], "sources": ["https://oceanservice.noaa.gov/facts/barnacles.html"]},
   "status": "published",
   "zone": "east-bridge",
   "giver": "藤壺騎士",

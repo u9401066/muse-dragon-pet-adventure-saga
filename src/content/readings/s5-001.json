@@ -102,5 +102,6 @@
       "explanation": "燈只是上下晃，沒有人告訴船長那是什麼意思，“It is telling us to turn right” 是他自己的解釋。顏色、霧和礁石都是他親眼看見的。"
     }
   ],
+  "remark": {"title": "霧是掉在地上的雲嗎", "kind": "why", "text": "航海日誌裡說，霧像一條溼毯子蓋下來，連自己的靴子都看不見。霧是很多很多小水滴，小到掉不下來，就飄在你旁邊。春天的海邊特別容易起霧：海水還冷冷的，從南邊來的空氣又暖又溼，一碰到冷冷的海面，空氣裡的水就變成小水滴，跟冰水杯外面冒水珠一樣。看不到兩百公尺外的東西，氣象署就會發「濃霧特報」。馬祖每年春天都有霧季，飛機常常停飛，要回家的人只好在機場等，或是改坐船。這種海上來的霧，有時候一整天都不散。遇到濃霧，船要開得很慢，仔細聽四周的聲音，Captain Moss 他們就是這樣做的。", "sketch": ["又暖又溼的空氣", "冷冷的海面", "變成小水滴", "慢慢開的船"], "sources": ["https://www.cwa.gov.tw/V8/C/P/Warning/W27.html?T=202612242035", "https://my.weather.gov.hk/tc/eservices/files/webdocs_4005_c.pdf", "https://www.cna.com.tw/news/ahel/202204260050.aspx"]},
   "status": "verified"
 }

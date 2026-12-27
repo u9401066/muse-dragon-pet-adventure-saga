@@ -258,15 +258,5 @@
       ]
     }
   },
-  "remark": {
-    "title": "臺灣櫻花鉤吻鮭",
-    "text": "這種魚真的有，叫臺灣櫻花鉤吻鮭。牠是臺灣特有亞種，住在大甲溪上游的冷水裡，一輩子不出海。嘉黛和她的橋是編出來的，可是魚回不去上游，是真的發生過的事：大水把魚沖到下游，溪裡擋砂石的壩又攔住了牠們。一九九〇年代初，只剩兩百條左右。後來有些壩拆掉或改善了，人們也養魚苗放回溪裡。每年都有人穿上潛水衣，到水裡一條一條地數；二〇二五年，估計大約有一萬六千條。在溪邊看見魚，看看就好，不餵，也不抓。你可以請家人找一張兩千元的鈔票，背面就有牠。",
-    "sources": [
-      "https://www.forest.gov.tw/0007996",
-      "https://research.nchu.edu.tw/upfile/web/07%E6%8B%86%E9%99%A4%E6%94%94%E6%B2%99%E5%A3%A9%E9%A0%86%E5%88%A9%E6%B4%84%E6%B8%B8%E7%B9%81%E8%A1%8D%E4%B8%80%E7%AA%BA%E5%9C%8B%E5%AF%B6%E9%AD%9A%E5%BE%A9%E8%82%B2%E4%B9%8B%E8%B7%AF.pdf",
-      "https://scitechvista.nat.gov.tw/Article/C000003/detail?ID=50da5639-fe68-402a-b681-ede7d90e714f",
-      "https://udn.com/news/story/7470/9247596",
-      "https://www.cbc.gov.tw/tw/cp-302-23328-3C42B-1.html"
-    ]
-  }
+  "remark": {"title": "臺灣櫻花鉤吻鮭", "kind": "wild", "text": "這種魚真的有，叫臺灣櫻花鉤吻鮭。牠是臺灣特有亞種，住在大甲溪上游的冷水裡，一輩子不出海。嘉黛和她的橋是編出來的，可是魚回不去上游，是真的發生過的事：大水把魚沖到下游，溪裡擋砂石的壩又攔住了牠們。一九九〇年代初，只剩兩百條左右。後來有些壩拆掉或改善了，人們也養魚苗放回溪裡。每年都有人穿上潛水衣，到水裡一條一條地數；二〇二五年，估計大約有一萬六千條。在溪邊看見魚，看看就好，不餵，也不抓。你可以請家人找一張兩千元的鈔票，背面就有牠。", "sketch": ["身上的斑紋", "冷冷的溪水", "魚游得上去", "攔砂壩"], "sources": ["https://www.forest.gov.tw/0007996", "https://research.nchu.edu.tw/upfile/web/07%E6%8B%86%E9%99%A4%E6%94%94%E6%B2%99%E5%A3%A9%E9%A0%86%E5%88%A9%E6%B4%84%E6%B8%B8%E7%B9%81%E8%A1%8D%E4%B8%80%E7%AA%BA%E5%9C%8B%E5%AF%B6%E9%AD%9A%E5%BE%A9%E8%82%B2%E4%B9%8B%E8%B7%AF.pdf", "https://scitechvista.nat.gov.tw/Article/C000003/detail?ID=50da5639-fe68-402a-b681-ede7d90e714f", "https://udn.com/news/story/7470/9247596", "https://www.cbc.gov.tw/tw/cp-302-23328-3C42B-1.html"]}
 }

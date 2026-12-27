@@ -306,14 +306,5 @@
       ]
     }
   },
-  "remark": {
-    "title": "淡水河的渡船",
-    "text": "新北市的淡水和八里隔著淡水河，從前過河主要靠渡船。1983 年關渡大橋通車，後來鐵路淡水線也停駛，渡船一度冷清下來；等捷運開到淡水，遊客變多，渡船又熱鬧起來。所以橋有時候真的有關係，只是常常不只一個原因，要一樣一樣拿證據來看。2026 年 5 月，河口又通了一座淡江大橋，渡船會怎麼樣呢？霍斯的帳是為了讓你算，才編得這麼整齊，真的紀錄會亂一點。下次聽見「都是它害的」，可以先問兩句：它來以前，是什麼樣子？同一段時間，還有什麼也變了？",
-    "sources": [
-      "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Place&id=592105",
-      "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Place&id=592103",
-      "https://udn.com/news/story/7266/9567695",
-      "https://www.twreporter.org/a/photo-danjiang-bridge-opening"
-    ]
-  }
+  "remark": {"title": "淡水河的渡船", "kind": "place", "text": "新北市的淡水和八里隔著淡水河，從前過河主要靠渡船。1983 年關渡大橋通車，後來鐵路淡水線也停駛，渡船一度冷清下來；等捷運開到淡水，遊客變多，渡船又熱鬧起來。所以橋有時候真的有關係，只是常常不只一個原因，要一樣一樣拿證據來看。2026 年 5 月，河口又通了一座淡江大橋，渡船會怎麼樣呢？霍斯的帳是為了讓你算，才編得這麼整齊，真的紀錄會亂一點。下次聽見「都是它害的」，可以先問兩句：它來以前，是什麼樣子？同一段時間，還有什麼也變了？", "sketch": ["渡船", "關渡大橋", "捷運", "河口的新橋"], "sources": ["https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Place&id=592105", "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Place&id=592103", "https://udn.com/news/story/7266/9567695", "https://www.twreporter.org/a/photo-danjiang-bridge-opening"]}
 }

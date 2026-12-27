@@ -85,5 +85,6 @@
       "explanation": "他只說 “The fish here are strange.”，還問 “Why?”，沒有去想：每條魚的嘴上都有洞，是因為有人把魚掛起來。其他三件事都是他自己寫下來的，他早就知道了。"
     }
   ],
+  "remark": {"title": "貓送來的禮物", "kind": "wild", "text": "船長床上每天多一條魚，貓真的會把抓到的東西叼回家，有時候是壁虎，有時候是小鳥，放在你的拖鞋旁邊。為什麼要這樣，科學家有兩個猜法。第一個：貓媽媽會把獵物帶回去，讓小貓吃，也讓小貓練習，家裡的貓可能把你當成不太會打獵的大小貓。第二個：家裡安全，東西帶回來慢慢吃最放心。要是貓真的叼來小動物，別用手摸，請大人來收拾。", "sketch": ["叼著魚的貓", "放在拖鞋旁", "貓媽媽教小貓", "安全的角落"], "sources": ["https://www.livescience.com/animals/domestic-cats/why-do-cats-bring-home-dead-animals"]},
   "status": "verified"
 }

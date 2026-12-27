@@ -10,13 +10,7 @@
   "grade": 3,
   "thread": "daily",
   "status": "published",
-  "remark": {
-    "title": "垃圾車的音樂",
-    "text": "在臺灣，垃圾車會一邊開一邊放音樂，最常聽到的是〈少女的祈禱〉和〈給愛麗絲〉。大家一聽見，就提著垃圾走到路邊等車。這兩首本來都是彈給人聽的鋼琴曲，在臺灣卻變成「倒垃圾的歌」。你家附近的垃圾車，放的是哪一首呢？",
-    "sources": [
-      "https://taiwaninsight.org/from-musical-garbage-trucks-to-garbage-consciousness-in-taiwan-2/"
-    ]
-  },
+  "remark": {"title": "垃圾車的音樂", "kind": "life", "text": "在臺灣，垃圾車會一邊開一邊放音樂，最常聽到的是〈少女的祈禱〉和〈給愛麗絲〉。大家一聽見，就提著垃圾走到路邊等車。這兩首本來都是彈給人聽的鋼琴曲，在臺灣卻變成「倒垃圾的歌」。你家附近的垃圾車，放的是哪一首呢？", "sketch": ["垃圾車", "音符", "提著的桶子", "家門口"], "sources": ["https://taiwaninsight.org/from-musical-garbage-trucks-to-garbage-consciousness-in-taiwan-2/"]},
   "zone": "crossroads-inn",
   "giver": "提歐",
   "note": "吹笛人提歐一吹他的新歌，全村的人就提著桶子衝出來，瞪著他看。他嚇得躲進木桶，請你們看看人走了沒有。",

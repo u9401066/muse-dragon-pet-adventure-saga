@@ -9,6 +9,7 @@
   "grade": 7,
   "thread": "main",
   "act": 3,
+  "remark": {"title": "怎麼數一大群人", "kind": "why", "text": "營地裡的人一直走來走去，數三遍有三個答案。真的有人為了這種事想破頭。有一位教新聞的老師叫雅各布斯，他的辦公室在高樓上，窗戶下面是一個大廣場，地上剛好有一格一格的線。學生來廣場上集會，他就數有幾格站滿了人，再算一格大概站幾個，乘起來就是總數。數不準，可是不會差太遠，也不怕有人去上廁所。現在的人用空拍照片，做的還是同樣的事。拿一把米撒在畫好格子的紙上，數其中三格，猜猜全部有幾粒。猜完再真的數一次，你就知道自己有多準。", "sketch": ["畫格子", "數一格", "有幾格", "乘起來"], "sources": ["https://en.wikipedia.org/wiki/Herbert_Jacobs", "https://en.wikipedia.org/wiki/Crowd_counting", "https://www.livescience.com/8578-crowd-size-estimated.html"]},
   "status": "published",
   "zone": "pear-pass",
   "giver": "葛蘭",

@@ -6,6 +6,7 @@
   ],
   "grade": 3,
   "thread": "companion",
+  "remark": {"title": "聽到聲音就流口水", "kind": "why", "text": "小獅鷲聽到三下鍋子就跳，跟一百多年前的一群狗很像。俄國的科學家巴夫洛夫，本來在研究狗怎麼消化食物。他發現食物還沒來，狗只聽到送飯的人的腳步聲，就開始流口水了！他覺得很奇怪，就每次餵東西以前，先發出一種聲音。後來，光有聲音，沒有食物，狗也會流口水。這是學來的，不是牠們生下來就會。想想看，有沒有哪一種聲音，你一聽就肚子餓？垃圾車的音樂不算。", "sketch": ["聽到聲音", "想到吃的", "流口水", "空的碗"], "sources": ["https://www.simplypsychology.org/pavlov.html", "https://nobelprize.org/prizes/medicine/1904/pavlov/biographical"]},
   "status": "published",
   "zone": "east-post",
   "giver": "多姆",

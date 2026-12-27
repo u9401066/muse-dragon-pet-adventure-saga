@@ -85,5 +85,6 @@
       "explanation": "輪到 Ben 是 “He is asleep.”，輪到 Pia 是 “She is asleep, too.”，只有 Mop 醒著，所以船長才訂了新規定。Mop 並不要錢，Ben 和 Pia 也沒有離開船。"
     }
   ],
+  "remark": {"title": "watch 本來是醒著", "kind": "word", "text": "船長貼的條子叫 Night Watch，就是夜裡值班。watch 這個字很老，跟 wake「醒」是同一家的，最早的意思就是別睡著，好好看著。從前的船四個小時換一班，有人專門看著沙漏，半小時漏完一次，就敲鐘：第一次敲一下，第二次敲兩下，敲到八下，下一班的人就要從被窩裡爬出來了。貓晚上精神好，船長選 Mop 值夜班，選得很聰明。", "sketch": ["半小時的沙漏", "敲一下鐘", "敲八下換班", "醒著的貓"], "sources": ["https://www.merriam-webster.com/dictionary/watch", "https://en.wikipedia.org/wiki/Ship%27s_bell"]},
   "status": "verified"
 }

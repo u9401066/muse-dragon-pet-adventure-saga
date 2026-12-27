@@ -2914,6 +2914,8 @@ export const WAYSIDE: Readonly<Record<string, string>> = {
   'white-claw': wayside8,
   'winter-wings': wayside9,
 };
+export const NOTE: Readonly<Record<string, string>> = {
+};
 export const AVATARS: Readonly<Record<string, string>> = {
   'ada': avatars0,
   'anno': avatars1,

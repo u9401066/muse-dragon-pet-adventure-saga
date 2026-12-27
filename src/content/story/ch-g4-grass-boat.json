@@ -2,6 +2,7 @@
   "chapterId": "ch-g4-grass-boat",
   "title": "舊渡口的船停在草地上",
   "curriculum": ["自 INc-II-8", "自 INc-II-9", "數 N-4-9", "社 Ca-II-1"],
+  "remark": {"title": "艋舺原來是一種船", "kind": "word", "text": "草地上停著一條船，那個地方卻想不起自己的名字。臺北有個地方正好相反，船早就看不見了，名字裡還留著船。三百多年前，凱達格蘭人划獨木舟，載番薯到河邊，和漢人換東西。有一種說法是，漢人照著獨木舟的叫法，寫成「艋舺」，船常常停靠的那個地方，也叫艋舺。一九二〇年，地名改成了「萬華」。這兩個字的左邊，都有一個「舟」。", "sketch": ["獨木舟", "一整根木頭挖的", "番薯", "河岸"], "sources": ["https://whdo.gov.taipei/cp.aspx?n=CAA666D84C56861F"]},
   "status": "published",
   "gradeBand": [3, 4],
   "unlock": {"type": "always"},

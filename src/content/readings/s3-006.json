@@ -81,5 +81,6 @@
       "explanation": "Kit 說 “I give you one. You give me one.”，一人換一隻，兩個人就都有一雙同樣顏色的襪子了。"
     }
   ],
+  "remark": {"title": "為什麼褲子是一雙", "kind": "word", "text": "襪子有兩隻，英文說 a pair of socks，很合理。可是一條褲子也叫 a pair of pants，為什麼？有一種說法：很久以前的褲子真的是兩件，一條腿一隻，分開穿上去，再綁在腰上；有人還故意左腳一個顏色，右腳另一個顏色。後來縫成一件，大家說慣了，就沒有改。襪子還是分開的，所以才會穿錯。", "sketch": ["左腳一隻", "右腳一隻", "綁在腰上", "後來縫成一件"], "sources": ["https://www.mentalfloss.com/language/why-do-we-call-pair-pants", "https://worldwidewords.org/qa-pai1.html", "https://www.merriam-webster.com/grammar/singular-of-scissors"]},
   "status": "verified"
 }

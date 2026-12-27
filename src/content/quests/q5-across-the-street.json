@@ -962,13 +962,5 @@
       ]
     }
   },
-  "remark": {
-    "title": "臺南西港的永樂里",
-    "text": "臺南的西港有一個「永樂里」，剛好跨在曾文溪的兩岸。從前，溪的北邊有一個地方叫「大塭寮」，溪的南邊也有一個地方叫「大塭寮」。後來，兩邊的大塭寮和旁邊的溪寮埔合成一個村子，大家希望能「永遠和樂」，就取名「永樂」。曾文溪從前改過好幾次道，河邊的村子也跟著搬過家。對門村、空凳子和十四年的薑，都是編的。下次在街上，抬頭看看門牌：很多地方，單號在一邊，雙號在另一邊。你家的對面是幾號？",
-    "sources": [
-      "https://community-culture.tainan.gov.tw/index.php?id=66&inter=community",
-      "https://sigang.tainan.gov.tw/cp.aspx?n=28341",
-      "https://lawsearch.chcg.gov.tw/GLRSNEWSOUT/LawContent.aspx?id=FL001858"
-    ]
-  }
+  "remark": {"title": "臺南西港的永樂里", "kind": "place", "text": "臺南的西港有一個「永樂里」，剛好跨在曾文溪的兩岸。從前，溪的北邊有一個地方叫「大塭寮」，溪的南邊也有一個地方叫「大塭寮」。後來，兩邊的大塭寮和旁邊的溪寮埔合成一個村子，大家希望能「永遠和樂」，就取名「永樂」。曾文溪從前改過好幾次道，河邊的村子也跟著搬過家。對門村、空凳子和十四年的薑，都是編的。下次在街上，抬頭看看門牌：很多地方，單號在一邊，雙號在另一邊。你家的對面是幾號？", "sketch": ["舊河道", "新河道", "同名的村", "渡船"], "sources": ["https://community-culture.tainan.gov.tw/index.php?id=66&inter=community", "https://sigang.tainan.gov.tw/cp.aspx?n=28341", "https://lawsearch.chcg.gov.tw/GLRSNEWSOUT/LawContent.aspx?id=FL001858"]}
 }

@@ -276,16 +276,5 @@
       ]
     }
   },
-  "remark": {
-    "title": "構樹皮做的紙",
-    "text": "拿一張不要的紙，撕開，湊近看撕破的邊邊。看到細細的毛了嗎？阿嬤說的「手拉著手」，就是它們。瑟琳家的那種樹叫構樹，也有人叫它鹿仔樹，臺灣的低海拔地方很常見。它樹皮裡的毛又細又長又結實，做出來的紙不容易破。南投埔里到現在還有人用手撈樹皮紙，泡軟、煮爛、洗淨、搥散、撈起來，壓掉水，再烘乾，和木板上寫的差不多。煮樹皮又燙又傷皮膚，不可以在家裡試；公園和路邊的樹，不要去剪，也不要剝皮。想做紙，可以找有師傅帶著做的紙廠。至於弟弟有沒有回信，只有瑟琳知道。",
-    "sources": [
-      "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Invisible&id=651333",
-      "https://www.taiwan-panorama.com/Articles/Details?Guid=547fbc8c-a54c-44fb-b45e-201be2ef00a3&CatId=7",
-      "https://www.taiwan-panorama.com/Articles/Details?Guid=088c03b7-ab9f-466f-aa19-bd4bce5b8f5b&CatId=9",
-      "https://ga.ntu.edu.tw/main_ch/fileRename/fileRename/2230/1997/1/2/1.%E8%BF%91%E7%8F%BE%E4%BB%A3%E6%AA%94%E6%A1%88%E7%B4%99%E8%B3%AA%E8%88%87%E4%BF%9D%E5%AD%98%E4%BF%AE%E8%AD%B7.pdf",
-      "https://research.sinica.edu.tw/paper-mulberry-dna-austronesian-history-chung-kuo-fang/",
-      "https://taicol.tw/zh-hant/taxon/t0040466"
-    ]
-  }
+  "remark": {"title": "構樹皮做的紙", "kind": "life", "text": "拿一張不要的紙，撕開，湊近看撕破的邊邊。看到細細的毛了嗎？阿嬤說的「手拉著手」，就是它們。瑟琳家的那種樹叫構樹，也有人叫它鹿仔樹，臺灣的低海拔地方很常見。它樹皮裡的毛又細又長又結實，做出來的紙不容易破。南投埔里到現在還有人用手撈樹皮紙，泡軟、煮爛、洗淨、搥散、撈起來，壓掉水，再烘乾，和木板上寫的差不多。煮樹皮又燙又傷皮膚，不可以在家裡試；公園和路邊的樹，不要去剪，也不要剝皮。想做紙，可以找有師傅帶著做的紙廠。至於弟弟有沒有回信，只有瑟琳知道。", "sketch": ["構樹皮", "煮軟搥散", "竹簾撈紙", "烘乾"], "sources": ["https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Invisible&id=651333", "https://www.taiwan-panorama.com/Articles/Details?Guid=547fbc8c-a54c-44fb-b45e-201be2ef00a3&CatId=7", "https://www.taiwan-panorama.com/Articles/Details?Guid=088c03b7-ab9f-466f-aa19-bd4bce5b8f5b&CatId=9", "https://ga.ntu.edu.tw/main_ch/fileRename/fileRename/2230/1997/1/2/1.%E8%BF%91%E7%8F%BE%E4%BB%A3%E6%AA%94%E6%A1%88%E7%B4%99%E8%B3%AA%E8%88%87%E4%BF%9D%E5%AD%98%E4%BF%AE%E8%AD%B7.pdf", "https://research.sinica.edu.tw/paper-mulberry-dna-austronesian-history-chung-kuo-fang/", "https://taicol.tw/zh-hant/taxon/t0040466"]}
 }

@@ -8,6 +8,7 @@
   "grade": 4,
   "thread": "main",
   "act": 5,
+  "remark": {"title": "一支桿子怎麼秤重", "kind": "why", "text": "米菈的小秤是真的有的東西，叫桿秤。提繩不綁在正中間，偏向一頭。短的那一頭掛要秤的東西，長的那一頭掛秤砣。東西重，秤砣就往外移；東西輕，就往裡移，移到桿子平平的不動，再看秤砣停在哪一條線。小小的秤砣站得夠遠，就能扛住一大袋麥子，跟蹺蹺板一樣。拿一支尺和一條線，你也能做一支不太準的。", "sketch": ["提繩", "短的一頭", "長的一頭", "秤砣"], "sources": ["https://en.wikipedia.org/wiki/Steelyard_balance"]},
   "status": "published",
   "zone": "seven-wells",
   "giver": "米菈",

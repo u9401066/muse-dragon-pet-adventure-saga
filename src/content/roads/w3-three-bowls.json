@@ -349,14 +349,5 @@
       ]
     }
   },
-  "remark": {
-    "title": "公筷母匙",
-    "text": "把菜放在桌子中間，大家一起吃，在臺灣很常見。疾病管制署提醒，和別人一起吃飯，要用公筷母匙，就像故事裡的大湯匙，只管舀，不進嘴巴。水手牙齦流血也是真的：從前的船一出海就是好幾個月，很久吃不到新鮮的蔬菜和水果，缺少維生素C，就會得「壞血病」。艾德娜阿嬤只有三個碗，國民健康署把食物分得更細，一共六類：全穀雜糧類、豆魚蛋肉類、蔬菜類、水果類、乳品類，還有油脂與堅果種子類。想一想，今天一整天你吃到了哪幾類，還缺哪一類？",
-    "sources": [
-      "https://www.mohw.gov.tw/fp-3790-39408-1.html",
-      "https://www.mohw.gov.tw/fp-3792-40152-1.html",
-      "https://www.nhs.uk/conditions/scurvy/",
-      "https://www.rmg.co.uk/stories/maritime-history/what-scurvy"
-    ]
-  }
+  "remark": {"title": "公筷母匙", "kind": "life", "text": "把菜放在桌子中間，大家一起吃，在臺灣很常見。疾病管制署提醒，和別人一起吃飯，要用公筷母匙，就像故事裡的大湯匙，只管舀，不進嘴巴。水手牙齦流血也是真的：從前的船一出海就是好幾個月，很久吃不到新鮮的蔬菜和水果，缺少維生素C，就會得「壞血病」。艾德娜阿嬤只有三個碗，國民健康署把食物分得更細，一共六類：全穀雜糧類、豆魚蛋肉類、蔬菜類、水果類、乳品類，還有油脂與堅果種子類。想一想，今天一整天你吃到了哪幾類，還缺哪一類？", "sketch": ["公筷", "母匙", "自己的碗", "夾回自己碗裡"], "sources": ["https://www.mohw.gov.tw/fp-3790-39408-1.html", "https://www.mohw.gov.tw/fp-3792-40152-1.html", "https://www.nhs.uk/conditions/scurvy/", "https://www.rmg.co.uk/stories/maritime-history/what-scurvy"]}
 }

@@ -280,13 +280,5 @@
       ]
     }
   },
-  "remark": {
-    "title": "高山午後的雲霧",
-    "text": "爬高山的人，常常一大早就出發。玉山國家公園提醒大家，山區午後常布滿雲霧，不要在路上逗留，要早一點到過夜的地方。這是因為水氣跟著氣流沿山坡往上升，到高處遇冷，就變成雲霧。臺灣海拔一千五百到兩千五百公尺的山上，一年到頭都常有雲霧。從上面往下看，像一片海，就叫作雲海。艾伯特的小屋只在故事裡，不過出門先說去哪裡、幾點回來，是真的很有用。萬一走散了，停下來，不要亂跑，等人來找。今天的早上、中午、傍晚，各抬頭看一次山或天空，雲在哪裡？",
-    "sources": [
-      "https://www.ysnp.gov.tw/StaticPage/Attention",
-      "https://www.moa.gov.tw/ws.php?id=2445093",
-      "https://www.ysnp.gov.tw/Announcement/C001000?ID=9e6b62dc-b0bd-4cbe-a00e-6c4427f6a9f3&PageIndex=10&PageType=1"
-    ]
-  }
+  "remark": {"title": "高山午後的雲霧", "kind": "why", "text": "爬高山的人，常常一大早就出發。玉山國家公園提醒大家，山區午後常布滿雲霧，不要在路上逗留，要早一點到過夜的地方。這是因為水氣跟著氣流沿山坡往上升，到高處遇冷，就變成雲霧。臺灣海拔一千五百到兩千五百公尺的山上，一年到頭都常有雲霧。從上面往下看，像一片海，就叫作雲海。艾伯特的小屋只在故事裡，不過出門先說去哪裡、幾點回來，是真的很有用。萬一走散了，停下來，不要亂跑，等人來找。今天的早上、中午、傍晚，各抬頭看一次山或天空，雲在哪裡？", "sketch": ["溼溼的氣流", "往上爬", "遇冷變成雲", "雲海"], "sources": ["https://www.ysnp.gov.tw/StaticPage/Attention", "https://www.moa.gov.tw/ws.php?id=2445093", "https://www.ysnp.gov.tw/Announcement/C001000?ID=9e6b62dc-b0bd-4cbe-a00e-6c4427f6a9f3&PageIndex=10&PageType=1"]}
 }

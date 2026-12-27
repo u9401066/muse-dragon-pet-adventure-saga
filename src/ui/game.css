@@ -167,11 +167,15 @@ img.stone { object-fit: contain; }
 .picked { display: flex; align-items: center; justify-content: space-between; gap: 10px; } .picked p b { font: 700 19px var(--kai); } .picked .go { flex: none; }
 @media (max-width: 360px) { .picked { flex-wrap: wrap; } .picked p { flex: 1 0 100%; } .picked :is(button, .go) { flex: 1; white-space: nowrap; } }
 .stop { position: absolute; width: 44px; height: 44px; margin: -22px; padding: 0; border: 0; background: none; } .stop::before { content: ''; position: absolute; inset: 13px; border: 3px solid var(--ink); border-radius: 50%; background: #fff6e0aa; } .stop.been::before { background: #fff6e0; box-shadow: 0 0 0 2px #fff6e0; } .stop.on::before { border-color: var(--red); inset: 9px; } .stop > b { left: 50%; top: 2px; } .sheetmap i { pointer-events: none; }
-/* 手札小註：讀完路邊故事後，另外夾進來的一張紙條 */
+/* 手札小註：讀完故事後，另外夾進來的一張手稿紙，用一段紙膠帶貼著 */
 .looking { background: radial-gradient(#fffaf0, #ecdcb0); border: 1px solid #a47237; border-radius: 4px; margin-bottom: 12px; } .looking .plate { width: auto; max-width: 100%; height: min(230px, 30vh); object-fit: contain; margin: 0 auto; border: 0; } .looking.short .plate { height: 104px; } .looking .plate.wait { aspect-ratio: 6 / 5; background: none; }
-.remark { margin: 10px 0 14px; padding: 12px 14px; background: #fffaf0; border: 1px solid #d9c391; border-left: 4px solid #6f8a5b; border-radius: 4px; text-align: left; }
-.remark b { color: #4c6340; }
-.remark p { margin: 6px 0 0; line-height: 1.8; }
+.remark { position: relative; margin: 20px 2px 16px; padding: 24px 16px 14px; text-align: left; color: #3b3226; background: repeating-linear-gradient(#fffdf6 0 30px, #d8cfb8 30px 31px); border: 1px solid #dccfae; border-radius: 2px 14px 3px 3px; box-shadow: 0 3px 8px #3a281733; }
+.remark::before { content: ''; position: absolute; top: -10px; left: 50%; width: 92px; height: 22px; margin-left: -46px; background: #b9c79acc; transform: rotate(-2deg); }
+.remark > small { display: block; color: #6a5a3c; font: 15px/1.4 var(--kai); } .remark > b { display: block; margin-bottom: 6px; color: #3f5a34; font: 700 23px/1.35 var(--kai); }
+.remark p { margin: 0; font: 18px/31px var(--kai); }
+.sketch { margin: 4px 0 10px; padding: 6px; background: #fffdf6; } .sketch > div { position: relative; } .sketch .plate { display: block; width: 100%; height: auto; margin: 0; border: 0; border-radius: 0; }
+.sketch span { position: absolute; transform: translate(-50%, -50%) rotate(-1.5deg); padding: 0 3px; white-space: nowrap; color: #8f2d1b; font: 700 16px/1.25 var(--kai); text-shadow: 0 0 3px #fffdf6, 0 0 3px #fffdf6, 0 0 3px #fffdf6; } .sketch figcaption { color: #6a5a3c; font: 15px/1.5 var(--kai); text-align: center; }
+.jumps button[aria-pressed='true'] { background: #dfe7cc; border-color: #55652c; }
 /* 長路（docs/long-roads.md） */
 .road { z-index: 0; position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; } .road[hidden] { display: none; }
 .hud.long .row { margin-top: 6px; } .hud.long .row button { min-height: 44px; }

@@ -7,6 +7,7 @@
   ],
   "grade": 5,
   "thread": "companion",
+  "remark": {"title": "市場裡的公秤", "kind": "life", "text": "石斗想回市集上工，牠的工作在臺灣的市場真的有，叫「公秤」。想拿到優良市場的標章，就要擺一臺大家都能用的秤，買完菜覺得怪怪的，可以自己拿去再秤一次。攤子上的秤也有人管：檢查合格的，會貼上一張合格單。二〇二六年端午節前，檢查的人跑了一百五十七個地方，看了五千五百多臺秤，只有一臺不合格。那一臺的老闆，大概比遇到石斗還緊張。跟大人去買菜時，找找看合格單貼在秤的哪裡，又寫著哪一年。", "sketch": ["公秤", "合格單", "秤盤", "青菜"], "sources": ["https://www.bsmi.gov.tw/wSite/public/Data/f1477553841869.pdf", "https://udn.com/news/story/7266/9548123", "https://www.bsmi.gov.tw/wSite/public/Data/f1617239042210.pdf"]},
   "status": "published",
   "zone": "silent-granary",
   "giver": "石斗",

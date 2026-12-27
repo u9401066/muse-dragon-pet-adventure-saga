@@ -10,6 +10,7 @@
   "grade": 7,
   "thread": "main",
   "act": 9,
+  "remark": {"title": "厝邊", "kind": "word", "text": "有事先問隔壁，臺語裡早就有一句話在等你了。鄰居叫「厝邊」，念 tshù-pinn，厝是房子，厝邊就是房子的旁邊。還有一句俗語，「千金買厝，萬金買厝邊」，意思是花一千買房子，要花一萬買好鄰居，好鄰居比房子還貴。當然沒有人真的在賣鄰居。這句話是說，住得舒不舒服，隔壁是誰差很多。跟你借醬油的、幫你收包裹的、你忘記帶鑰匙時讓你坐在他家寫功課的，都是厝邊。故事裡的人走了兩天的路來問一個問題，答案有時候就在牆的另一邊。你叫得出左邊和右邊鄰居的名字嗎？", "sketch": ["我們家", "厝邊", "借醬油", "小凳子"], "sources": ["https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&tsha=%E5%8E%9D%E9%82%8A", "https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&tsha=%E5%8D%83%E9%87%91%E8%B2%B7%E5%8E%9D"]},
   "status": "published",
   "zone": "everlight-tower",
   "giver": "排隊的人",

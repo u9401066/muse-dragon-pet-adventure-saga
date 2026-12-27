@@ -8,6 +8,7 @@
   "grade": 3,
   "thread": "main",
   "act": 8,
+  "remark": {"title": "遲到兩百多年的書", "kind": "life", "text": "書塔借走鎮史，二十一年沒有還，真的有人比它更久。美國第一位總統華盛頓，1789 年十月跟紐約的一間圖書館借了一本書，後來一直沒有還。借書的紀錄還留在圖書館的簿子裡。2010 年，管理他故居的人找不到原來那一本，就買了一本同樣版本的，慎重地送還給圖書館。這時候已經過了兩百二十一年。現在看看你的床底下，有沒有哪一本書在等著回家？", "sketch": ["空的一格", "借書簿", "舊書", "灰塵"], "sources": ["https://prnewswire.com/news-releases/mount-vernon-presents-george-washingtons-overdue-book-to-the-new-york-society-library-221-years-later-93988589.html"]},
   "status": "published",
   "zone": "millstone",
   "giver": "黛恩",

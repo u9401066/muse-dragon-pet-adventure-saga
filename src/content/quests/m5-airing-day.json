@@ -9,6 +9,7 @@
   "grade": 5,
   "thread": "main",
   "act": 8,
+  "remark": {"title": "把溼掉的書放進冷凍庫", "kind": "why", "text": "封印書庫的溼紙，大家在林子裡晾了三天；真的圖書館淹水，第一件事常常是把書送去冷凍。聽起來很怪吧？可是紙溼了，兩天之內就可能發霉，幾百本書根本晾不完。冰起來，黴菌就先停住，字也不會繼續暈開，等於替書按了暫停。之後再送進特別的機器，把空氣抽掉，讓冰直接變成水氣跑走，書就乾了。數量少、又只溼一點點的話，就不必這麼麻煩，跟你們一樣攤開來，讓風慢慢吹乾。你的課本要是掉進水裡，現在知道先做什麼了。", "sketch": ["溼掉的書", "冷凍暫停", "抽掉空氣", "攤開風乾"], "sources": ["https://www.nedcc.org/free-resources/preservation-leaflets/3.-emergency-management/3.6-emergency-salvage-of-wet-books-and-records"]},
   "status": "published",
   "zone": "sealed-library",
   "giver": "諾拉",

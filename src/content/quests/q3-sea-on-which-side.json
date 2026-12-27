@@ -4,6 +4,7 @@
   "curriculum": ["社 Aa-II-1", "國 Bb-II-1"],
   "grade": 3,
   "thread": "greywater",
+  "remark": {"title": "不說左也不說右", "kind": "word", "text": "走過去海在左邊，走回來海在右邊，水手早就有辦法。在船上，一個人臉朝前，一個人臉朝後，說「左邊」就會吵起來。所以船的兩邊有自己的名字：臉朝船頭的時候，右手那一邊叫 starboard，左手那一邊叫 port，人怎麼轉，名字都不變。從前的船用大槳轉彎，多半裝在右邊，starboard 就是「划船舵的那一邊」；另一邊沒有大槳擋著，就拿來靠碼頭。", "sketch": ["船頭", "右邊有大槳", "左邊靠碼頭", "船尾"], "sources": ["https://oceanservice.noaa.gov/facts/port-starboard.html", "https://www.merriam-webster.com/dictionary/starboard"]},
   "status": "published",
   "zone": "three-lamps-harbor",
   "giver": "瑪莎",

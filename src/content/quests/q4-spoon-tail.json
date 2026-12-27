@@ -4,6 +4,7 @@
   "grade": 4,
   "curriculum": ["自 INb-II-2"],
   "thread": "companion",
+  "remark": {"title": "磁鐵吸什麼", "kind": "why", "text": "鐵湯匙一支一支黏上去，錫杯、銅勺和木碗都不理它，真的磁鐵也這麼挑。常見的金屬裡，鐵、鎳、鈷會被吸住，鋁和銅不會。最會騙人的是不鏽鋼，有的吸得緊緊的，有的幾乎沒反應，要看裡面怎麼做的。拿一個冰箱上的磁鐵，去廚房問問每一支湯匙。先猜，再碰，猜輸的人負責把湯匙放回去。", "sketch": ["鐵湯匙", "銅勺", "木湯匙", "鋁罐"], "sources": ["https://www.goudsmitmagnetics.com/knowledge-base-ferromagnetic-materials"]},
   "status": "published",
   "zone": "seven-wells",
   "giver": "伙房的大嬸",

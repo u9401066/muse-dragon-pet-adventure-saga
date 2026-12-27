@@ -278,14 +278,5 @@
       ]
     }
   },
-  "remark": {
-    "title": "金針花",
-    "text": "花蓮和臺東的山坡上，種著一片一片的金針花，八月、九月最多。一朵花只開一天，早上開，傍晚謝。要拿來吃的，是開花前一天的花苞，那時候是淺淺的黃綠色；整片橘紅色的花海，是留著沒有採的。花苞採下來，蒸過、晒乾，才能放很久。新鮮的不可以生吃，要先泡水，再煮到熟透。瑪歌的外婆和那首歌，是為故事寫的。下次湯裡有金針，挑一條煮軟的，輕輕打開來看，花瓣和花蕊都還在裡面呢。數數看，有幾根花蕊？",
-    "sources": [
-      "https://acac.niu.edu.tw/var/file/43/1043/img/772/753462773.pdf",
-      "https://kmweb.moa.gov.tw/redirect_files.php?id=169406",
-      "https://www.moa.gov.tw/ws.php?id=22090",
-      "https://health.tvbs.com.tw/nutrition/319193"
-    ]
-  }
+  "remark": {"title": "金針花", "kind": "wild", "text": "花蓮和臺東的山坡上，種著一片一片的金針花，八月、九月最多。一朵花只開一天，早上開，傍晚謝。要拿來吃的，是開花前一天的花苞，那時候是淺淺的黃綠色；整片橘紅色的花海，是留著沒有採的。花苞採下來，蒸過、晒乾，才能放很久。新鮮的不可以生吃，要先泡水，再煮到熟透。瑪歌的外婆和那首歌，是為故事寫的。下次湯裡有金針，挑一條煮軟的，輕輕打開來看，花瓣和花蕊都還在裡面呢。數數看，有幾根花蕊？", "sketch": ["明天的花苞", "今天的花", "昨天的花"], "sources": ["https://acac.niu.edu.tw/var/file/43/1043/img/772/753462773.pdf", "https://kmweb.moa.gov.tw/redirect_files.php?id=169406", "https://www.moa.gov.tw/ws.php?id=22090", "https://health.tvbs.com.tw/nutrition/319193"]}
 }

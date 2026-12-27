@@ -9,14 +9,7 @@
   "grade": 3,
   "thread": "daily",
   "status": "published",
-  "remark": {
-    "title": "路隊",
-    "text": "臺灣的小學放學時，住同一個方向的同學會排成一隊，一起走回家，這叫做「路隊」。走在最前面的是路隊長，有的學校還有副隊長，走在最後面看著大家。你的學校有路隊嗎？誰走在最後面呢？",
-    "sources": [
-      "https://www.tc.edu.tw/cms-file/61aecb147dbc12770c39f5ae.pdf",
-      "https://school.tc.edu.tw/open-message/064626/get-file/66cfedc69781fb56190dd2dc"
-    ]
-  },
+  "remark": {"title": "路隊", "kind": "life", "text": "臺灣的小學放學時，住同一個方向的同學會排成一隊，一起走回家，這叫做「路隊」。走在最前面的是路隊長，有的學校還有副隊長，走在最後面看著大家。你的學校有路隊嗎？誰走在最後面呢？", "sketch": ["路隊旗", "排好的書包", "斑馬線", "家的方向"], "sources": ["https://www.tc.edu.tw/cms-file/61aecb147dbc12770c39f5ae.pdf", "https://school.tc.edu.tw/open-message/064626/get-file/66cfedc69781fb56190dd2dc"]},
   "zone": "millstone",
   "giver": "黛恩",
   "note": "放學的路隊明明走到家了，又轉頭走回來，一天走好幾圈。天越來越早黑，黛恩老師很不放心。",

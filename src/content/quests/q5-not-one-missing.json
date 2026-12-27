@@ -1115,13 +1115,5 @@
       ]
     }
   },
-  "remark": {
-    "title": "寄藥包",
-    "text": "從前，臺灣許多人家的牆上也掛著一個藥包，叫作「寄藥包」。有人背著藥箱、騎著車，一家一家去寄放。家裡有人不舒服，先拿來用，過一陣子他再來，看少了幾包，才收錢、補藥。後來看醫生越來越方便，大約從一九七〇年代起，寄藥包就慢慢少了。晚上尿床不是孩子的錯，多數人長大自然就好了。現在的法律規定，醫院和診所的人知道了你的病，沒有正當理由，不可以說出去。敏蒂、彼得和笑話榜都是編的。家裡的藥要請大人拿，不可以自己打開來吃。",
-    "sources": [
-      "https://collections.nmth.gov.tw/CollectionContent.aspx?a=132&rno=2010.031.0281",
-      "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0020021&flno=72",
-      "https://www.cmu-hch.cmu.edu.tw/NewsInfo/NewsArticle?no=4226"
-    ]
-  }
+  "remark": {"title": "寄藥包", "kind": "life", "text": "從前，臺灣許多人家的牆上也掛著一個藥包，叫作「寄藥包」。有人背著藥箱、騎著車，一家一家去寄放。家裡有人不舒服，先拿來用，過一陣子他再來，看少了幾包，才收錢、補藥。後來看醫生越來越方便，大約從一九七〇年代起，寄藥包就慢慢少了。晚上尿床不是孩子的錯，多數人長大自然就好了。現在的法律規定，醫院和診所的人知道了你的病，沒有正當理由，不可以說出去。敏蒂、彼得和笑話榜都是編的。家裡的藥要請大人拿，不可以自己打開來吃。", "sketch": ["藥袋", "藥包", "掛鉤", "舊藥", "新藥"], "sources": ["https://collections.nmth.gov.tw/CollectionContent.aspx?a=132&rno=2010.031.0281", "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0020021&flno=72", "https://www.cmu-hch.cmu.edu.tw/NewsInfo/NewsArticle?no=4226"]}
 }

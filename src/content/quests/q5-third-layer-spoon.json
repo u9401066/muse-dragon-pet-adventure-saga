@@ -7,6 +7,7 @@
   ],
   "grade": 5,
   "thread": "greywater",
+  "remark": {"title": "泥牆是一本倒著讀的書", "kind": "place", "text": "看湯匙埋在哪一層，就知道它是什麼時候掉的，這個辦法三百多年前就有人想通了。一六六九年，有個叫史坦諾的人在義大利的山裡看岩石，一層一層，像疊起來的棉被。他說，泥沙是一次一次蓋上去的，所以最下面的最老，越上面越新。聽起來很簡單，可是在他以前，沒有人把這件事說清楚。從此看懸崖就像看日記，只是要從最後一頁讀起。羅恩和哈爾寫的那塊木板，從上面往下數，數到的日子就越來越早。你的書包底下，最早塞進去的是哪一張紙？", "sketch": ["最新的一層", "細沙", "大水的石頭", "最老的一層"], "sources": ["https://www.nps.gov/articles/geologic-principles-superposition-and-original-horizontality.htm"]},
   "status": "published",
   "zone": "east-bridge",
   "giver": "羅恩",

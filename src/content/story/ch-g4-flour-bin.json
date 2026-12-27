@@ -2,6 +2,7 @@
   "chapterId": "ch-g4-flour-bin",
   "title": "燈船的麵粉桶是空的",
   "curriculum": ["數 N-4-13", "英 Ac-II-1", "英 C-II-2", "國 Bb-II-4"],
+  "remark": {"title": "船身上的那條線", "kind": "why", "text": "老水手蹲在船邊，看水離白線還有多遠，才決定能不能再加人。真的大貨船，船身兩邊也畫著線，叫做載重線。船上裝得越多，船就沉得越深；水碰到線，就是裝滿了，一箱都不可以再加。從前有些船裝得太重，船和船員都沒有回來。英國的議員普林索很著急，一八七六年，國會終於規定船上要畫線。現在的線有好幾條，因為海水和河水、夏天和冬天，船吃水的深度不一樣。", "sketch": ["還可以再裝", "剛好到線", "太重了", "水面"], "sources": ["https://oceanservice.noaa.gov/facts/plimsoll-line.html"]},
   "status": "published",
   "gradeBand": [3, 4],
   "unlock": {"type": "always"},

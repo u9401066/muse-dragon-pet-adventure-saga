@@ -2,6 +2,7 @@
   "chapterId": "ch-g4-unseen-river",
   "title": "羊走到看不見的河邊",
   "curriculum": ["數 D-4-1", "國 Be-II-1", "國 Cb-II-2", "社 Bc-II-1", "數 R-4-4", "自 INf-II-3"],
+  "remark": {"title": "藏在河床底下的水", "kind": "place", "text": "羊走到一條看不見的河邊。臺灣真的有看不見的水，乾乾的河床底下，石頭和沙子的縫裡，還有水慢慢在流，叫做伏流水。屏東來義的林邊溪，乾季的時候地面上沒有什麼水。大約一百年前，工程師鳥居信平帶人在河床底下蓋了一道牆和水道，把底下的水接出來，叫二峰圳。水穿過沙石，像過濾了一次，特別清。這條水圳到今天還在用，有人喝它的水，所以主水道裡不可以玩水。", "sketch": ["乾掉的河床", "沙石縫裡的水", "地下的牆", "接水的水道"], "sources": ["https://www.twreporter.org/a/opinion-to-solve-taiwan-drought-crisis-underflow-water", "https://news.pts.org.tw/article/759187"]},
   "status": "published",
   "gradeBand": [3, 4],
   "unlock": {"type": "always"},

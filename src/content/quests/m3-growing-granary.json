@@ -5,6 +5,7 @@
   "grade": 3,
   "thread": "main",
   "act": 9,
+  "remark": {"title": "叫做「土庫」的地方", "kind": "place", "text": "湯瑪的糧倉在石磨鎮，臺灣的雲林，有個地方連名字都可能跟糧倉有關，叫「土庫」。這個名字怎麼來的，大家說法不一樣。有一種說法是，從前那裡有用土蓋的倉庫，拿來放稻穀和貨物。查舊地圖的人還發現，一百多年前的臺灣，從北到南找得到十五個跟「土庫」有關的小地名，大多在大村子的旁邊，剛好是放倉庫的好地方。看看你家附近的路名和站牌，有沒有「倉」或是「庫」？", "sketch": ["土做的牆", "稻草屋頂", "小小的門", "一袋一袋的稻穀"], "sources": ["https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Place&id=147689"]},
   "status": "published",
   "zone": "millstone",
   "giver": "湯瑪",

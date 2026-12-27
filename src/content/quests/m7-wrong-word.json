@@ -9,6 +9,7 @@
   "grade": 7,
   "thread": "main",
   "act": 7,
+  "remark": {"title": "青字的一家人", "kind": "word", "text": "你在黑板上寫清、請、蜻、睛，它們右邊都是「青」。這種字叫形聲字，一半告訴你意思，一半告訴你聲音。三點水的清跟水有關，言字旁的請要開口說，虫字旁的蜻是蜻蜓，目字旁的睛是眼睛。右邊的青負責提醒你怎麼念，所以念起來都很像，只差一點點。這是很好用的辦法，快兩千年前的字典《說文解字》裡面，一百個字就有八十七個是這樣造的。看到不認識的字，可以先猜，不過聲音那一半有時候會騙人，猜完要查。青家還有好幾個兄弟，你再想得到哪一個？", "sketch": ["水", "說話", "蜻蜓", "眼睛"], "sources": ["https://zh.wikipedia.org/wiki/%E5%85%AD%E6%9B%B8", "https://dict.concised.moe.edu.tw/search.jsp?md=1&word=%E6%B8%85", "https://dict.concised.moe.edu.tw/search.jsp?md=1&word=%E7%9D%9B"]},
   "status": "published",
   "zone": "everlight-tower",
   "giver": "老師",

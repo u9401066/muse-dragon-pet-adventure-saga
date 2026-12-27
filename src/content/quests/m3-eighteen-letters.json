@@ -9,6 +9,7 @@
   "grade": 3,
   "thread": "main",
   "act": 4,
+  "remark": {"title": "跑步送信的舖兵", "kind": "life", "text": "老信使在換馬亭把信交給下一個人，兩三百年前的臺灣也有這樣的地方，叫做「舖」。那時候官府的公文，靠「舖兵」一站一站送，一個人跑到下一個舖，信交出去，再換另一個人往前跑。平常上午一班、下午一班；碰到很急的信，半夜也跑，下大雨也跑。全臺灣的舖兵大約只有兩百個人。舖裡還有一位舖司，專門把收到什麼信記在簿子上。信要是不見了，就找得出是在哪一站掉的。", "sketch": ["第一個舖", "草鞋", "記信的簿子", "下一個舖"], "sources": ["https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Object&id=164846"]},
   "status": "published",
   "zone": "crossroads-inn",
   "giver": "老信使",

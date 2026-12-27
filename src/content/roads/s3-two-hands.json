@@ -392,13 +392,5 @@
       ]
     }
   },
-  "remark": {
-    "title": "牽罟",
-    "text": "這種捕魚法在臺灣叫「牽罟（ㄍㄨ）」。小船把大網撒進海裡，圍成一個大彎，岸上的人分成兩邊，合力把網拉上沙灘。以前是吹螺，不是敲木梆，螺聲一響，海邊的人就趕來幫忙。有一句老話叫「倚繩分魚」，意思是來拉繩子的人，都分得到魚。宜蘭的頭城還有社區在教大家怎麼拉。莫伊拉和賣鍋人是編出來的，“hand” 卻不是編的：英文裡，它真的也可以指「幫手」。想一想，中文說的「人手不夠」，算的是手，還是人？",
-    "sources": [
-      "https://www.necoast-nsa.gov.tw/Articles.aspx?a=341&l=1",
-      "https://sutian.moe.edu.tw/zh-hant/su/7602/",
-      "https://www.lym.gov.tw/ch/collection/epaper/epaper-detail/7c6e5126-a895-11eb-b345-2760f1289ae7/"
-    ]
-  }
+  "remark": {"title": "牽罟", "kind": "life", "text": "這種捕魚法在臺灣叫「牽罟（ㄍㄨ）」。小船把大網撒進海裡，圍成一個大彎，岸上的人分成兩邊，合力把網拉上沙灘。以前是吹螺，不是敲木梆，螺聲一響，海邊的人就趕來幫忙。有一句老話叫「倚繩分魚」，意思是來拉繩子的人，都分得到魚。宜蘭的頭城還有社區在教大家怎麼拉。莫伊拉和賣鍋人是編出來的，“hand” 卻不是編的：英文裡，它真的也可以指「幫手」。想一想，中文說的「人手不夠」，算的是手，還是人？", "sketch": ["撒網的小船", "圍成大彎", "兩邊一起拉"], "sources": ["https://www.necoast-nsa.gov.tw/Articles.aspx?a=341&l=1", "https://sutian.moe.edu.tw/zh-hant/su/7602/", "https://www.lym.gov.tw/ch/collection/epaper/epaper-detail/7c6e5126-a895-11eb-b345-2760f1289ae7/"]}
 }

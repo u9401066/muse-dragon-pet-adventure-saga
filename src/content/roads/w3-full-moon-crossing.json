@@ -258,15 +258,5 @@
       ]
     }
   },
-  "remark": {
-    "title": "恆春半島的陸蟹",
-    "text": "替螃蟹封路，臺灣每年都在做。恆春半島有很多種陸蟹，平常住在海岸邊的樹林裡，農曆六月到十月，月圓前後的晚上，抱著卵的母蟹要過馬路去海邊。那幾個晚上，墾丁的公路會封十分鐘、開十分鐘，讓牠們先走。臺南的臺江國家公園也有護蟹的志工，要年滿十八歲，上過課才能去，所以小朋友不要自己到馬路上幫忙。想看螃蟹，也要跟大人待在路邊安全的地方，不要蹲在馬路上。歐黛和接生婆是編的，不過晚上坐車經過海邊，你可以請開車的大人慢一點，找找看路邊有沒有「陸蟹出沒」的牌子。",
-    "sources": [
-      "https://udn.com/news/story/7327/9647006",
-      "https://www.e-info.org.tw/node/238457",
-      "https://zoolstud.sinica.edu.tw/Journals/62/62-22.html",
-      "https://www.taiwan.nps.gov.tw/upload/cmNormalFile/2026-04-23/30de60fc-3610-4463-a0b3-a4663dca93bd/115%E5%B9%B4%E8%AD%B7%E8%9F%B9%E5%BF%97%E5%B7%A5%E6%8B%9B%E5%8B%9F%E6%9A%A8%E5%9F%B9%E8%A8%93%E8%A8%88%E7%95%AB%E6%9B%B8.pdf",
-      "https://www.1111.com.tw/news/jobns/156086"
-    ]
-  }
+  "remark": {"title": "恆春半島的陸蟹", "kind": "wild", "text": "替螃蟹封路，臺灣每年都在做。恆春半島有很多種陸蟹，平常住在海岸邊的樹林裡，農曆六月到十月，月圓前後的晚上，抱著卵的母蟹要過馬路去海邊。那幾個晚上，墾丁的公路會封十分鐘、開十分鐘，讓牠們先走。臺南的臺江國家公園也有護蟹的志工，要年滿十八歲，上過課才能去，所以小朋友不要自己到馬路上幫忙。想看螃蟹，也要跟大人待在路邊安全的地方，不要蹲在馬路上。歐黛和接生婆是編的，不過晚上坐車經過海邊，你可以請開車的大人慢一點，找找看路邊有沒有「陸蟹出沒」的牌子。", "sketch": ["海岸林", "抱卵的母蟹", "公路", "海"], "sources": ["https://udn.com/news/story/7327/9647006", "https://www.e-info.org.tw/node/238457", "https://zoolstud.sinica.edu.tw/Journals/62/62-22.html", "https://www.taiwan.nps.gov.tw/upload/cmNormalFile/2026-04-23/30de60fc-3610-4463-a0b3-a4663dca93bd/115%E5%B9%B4%E8%AD%B7%E8%9F%B9%E5%BF%97%E5%B7%A5%E6%8B%9B%E5%8B%9F%E6%9A%A8%E5%9F%B9%E8%A8%93%E8%A8%88%E7%95%AB%E6%9B%B8.pdf", "https://www.1111.com.tw/news/jobns/156086"]}
 }

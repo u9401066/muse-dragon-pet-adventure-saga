@@ -4,7 +4,7 @@ import type { Wayside } from '../content/schema.ts';
 import { WAYSIDE } from './art-list.ts';
 import { Plate } from './Plate.tsx';
 import { lookedAt, waysides } from './realm.ts';
-import { Remark } from './StoryPanel.tsx';
+import { Remark } from './Notes.tsx';
 
 const Leaf = ({ of: w, open, short }: { of: Wayside; open: boolean; /** 翻開小註時把圖縮小，字才放得下 */ short?: boolean }) => <>
   <div className={open && short ? 'looking short' : 'looking'}><Plate src={WAYSIDE[w.id]!} /></div>

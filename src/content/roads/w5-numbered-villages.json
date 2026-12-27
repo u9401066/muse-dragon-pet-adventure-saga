@@ -283,15 +283,5 @@
       ]
     }
   },
-  "remark": {
-    "title": "噶瑪蘭族和宜蘭的地名",
-    "text": "宜蘭有頭圍、二圍，也有一結、二結、五結，都是有號碼的地名。有一種說法是，兩百多年前漢人成群來開墾，用土牆或竹子圍起村子，叫「圍」；一起種田的人編成一組，叫「結」。可是那片平原上，早就住著噶瑪蘭族。Kavalan 的意思，是平原上的人。蘭陽博物館的文章記下，有些來開墾的漢人趁黑夜移動界碑，還在契約上動手腳。許多族人失去土地，一批一批搬到花蓮、臺東。族人爭取了很多年，2002 年政府才正式承認噶瑪蘭族，他們今天還在。歐薇恩和皺皮果是編的，不是噶瑪蘭語。查查看你住的地方，從前叫什麼，是誰這樣叫它？",
-    "sources": [
-      "https://www.lym.gov.tw/ch/collection/epaper/epaper-detail/de47138c-3b59-11eb-90c7-2760f1289ae7/",
-      "https://www.e-land.gov.tw/cp.aspx?n=14747",
-      "https://ilwct.e-land.gov.tw/cp.aspx?n=6502",
-      "https://www.lym.gov.tw/ch/collection/epaper/epaper-detail/Page1760000765523/",
-      "https://www.cip.gov.tw/zh-tw/tribe/grid-list/7088C08FB51F3383D0636733C6861689/info.html?cumid=D0636733C6861689"
-    ]
-  }
+  "remark": {"title": "噶瑪蘭族和宜蘭的地名", "kind": "place", "text": "宜蘭有頭圍、二圍，也有一結、二結、五結，都是有號碼的地名。有一種說法是，兩百多年前漢人成群來開墾，用土牆或竹子圍起村子，叫「圍」；一起種田的人編成一組，叫「結」。可是那片平原上，早就住著噶瑪蘭族。Kavalan 的意思，是平原上的人。蘭陽博物館的文章記下，有些來開墾的漢人趁黑夜移動界碑，還在契約上動手腳。許多族人失去土地，一批一批搬到花蓮、臺東。族人爭取了很多年，2002 年政府才正式承認噶瑪蘭族，他們今天還在。歐薇恩和皺皮果是編的，不是噶瑪蘭語。查查看你住的地方，從前叫什麼，是誰這樣叫它？", "sketch": ["竹子圍起的村子", "一起種的田", "原來的村子", "蘭陽平原"], "sources": ["https://www.lym.gov.tw/ch/collection/epaper/epaper-detail/de47138c-3b59-11eb-90c7-2760f1289ae7/", "https://www.e-land.gov.tw/cp.aspx?n=14747", "https://ilwct.e-land.gov.tw/cp.aspx?n=6502", "https://www.lym.gov.tw/ch/collection/epaper/epaper-detail/Page1760000765523/", "https://www.cip.gov.tw/zh-tw/tribe/grid-list/7088C08FB51F3383D0636733C6861689/info.html?cumid=D0636733C6861689"]}
 }

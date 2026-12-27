@@ -316,14 +316,5 @@
       ]
     }
   },
-  "remark": {
-    "title": "野柳女王頭",
-    "text": "新北市野柳的海邊，站著一塊有名的石頭，叫「女王頭」。它是蕈狀岩，頂上的石頭硬，脖子的砂岩比較軟，風、浪和海水裡的鹽，慢慢把脖子磨細。量出來的頸圍，2008 年是 138.27 公分，2017 年是 125.01 公分，2023 年是 118.3 公分，管理的人說，每年大約少一到兩公分。它四周圍著界線，請站在外面看，不要摸，也不要爬。桑德、量身婆婆和兩位侍女是想像出來的，圍巾會多磨掉幾公分，也是照道理推想的，我們沒有查到誰真的幫石頭圍過。拿一條繩子，量出一百一十八公分，放在桌上圍成一圈，看看女王的脖子有多粗。",
-    "sources": [
-      "https://news.ltn.com.tw/news/life/breakingnews/4523708",
-      "https://news.pts.org.tw/article/415961",
-      "https://zh.wikipedia.org/zh-tw/%E5%A5%B3%E7%8E%8B%E9%A0%AD",
-      "https://www.ylgeopark.org.tw/AboutYehliuView/CenturyOldRocks"
-    ]
-  }
+  "remark": {"title": "野柳女王頭", "kind": "why", "text": "新北市野柳的海邊，站著一塊有名的石頭，叫「女王頭」。它是蕈狀岩，頂上的石頭硬，脖子的砂岩比較軟，風、浪和海水裡的鹽，慢慢把脖子磨細。量出來的頸圍，2008 年是 138.27 公分，2017 年是 125.01 公分，2023 年是 118.3 公分，管理的人說，每年大約少一到兩公分。它四周圍著界線，請站在外面看，不要摸，也不要爬。桑德、量身婆婆和兩位侍女是想像出來的，圍巾會多磨掉幾公分，也是照道理推想的，我們沒有查到誰真的幫石頭圍過。拿一條繩子，量出一百一十八公分，放在桌上圍成一圈，看看女王的脖子有多粗。", "sketch": ["比較硬的頭", "比較軟的脖子", "風和浪", "以前的粗細"], "sources": ["https://news.ltn.com.tw/news/life/breakingnews/4523708", "https://news.pts.org.tw/article/415961", "https://zh.wikipedia.org/zh-tw/%E5%A5%B3%E7%8E%8B%E9%A0%AD", "https://www.ylgeopark.org.tw/AboutYehliuView/CenturyOldRocks"]}
 }

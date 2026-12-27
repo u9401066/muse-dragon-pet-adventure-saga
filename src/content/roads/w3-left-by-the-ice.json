@@ -267,14 +267,5 @@
       ]
     }
   },
-  "remark": {
-    "title": "山椒魚",
-    "text": "故事裡的房客，叫作山椒魚。名字裡有魚，卻是兩生類，和青蛙是親戚。研究山椒魚的人說，牠們的祖先在很久以前的冰河時期來到臺灣；後來天氣變暖，海水上升，回去的路斷了，牠們就往又冷又溼的高山上搬。臺灣一共有五種：臺灣山椒魚、阿里山山椒魚、觀霧山椒魚、南湖山椒魚、楚南氏山椒魚，都是臺灣特有種。哈康是編出來的，「不要翻石頭」卻是真的：石頭常常被翻動，會打擾牠們。上山跟著大人走步道，不在溪邊紮營，就是幫了大忙。五個名字裡藏著好幾個地名，攤開臺灣地圖，看看你找得到幾個。",
-    "sources": [
-      "https://scitechvista.nat.gov.tw/Article/c000003/detail?ID=86bd9b13-f044-4a3e-ad5f-140e0f278591",
-      "https://www.forest.gov.tw/file/199275",
-      "https://news.pts.org.tw/article/498280",
-      "https://www.twreporter.org/a/human-interference-on-wildlife-impact"
-    ]
-  }
+  "remark": {"title": "山椒魚", "kind": "wild", "text": "故事裡的房客，叫作山椒魚。名字裡有魚，卻是兩生類，和青蛙是親戚。研究山椒魚的人說，牠們的祖先在很久以前的冰河時期來到臺灣；後來天氣變暖，海水上升，回去的路斷了，牠們就往又冷又溼的高山上搬。臺灣一共有五種：臺灣山椒魚、阿里山山椒魚、觀霧山椒魚、南湖山椒魚、楚南氏山椒魚，都是臺灣特有種。哈康是編出來的，「不要翻石頭」卻是真的：石頭常常被翻動，會打擾牠們。上山跟著大人走步道，不在溪邊紮營，就是幫了大忙。五個名字裡藏著好幾個地名，攤開臺灣地圖，看看你找得到幾個。", "sketch": ["四隻短腳", "溼溼的皮膚", "大石頭", "冷冷的水"], "sources": ["https://scitechvista.nat.gov.tw/Article/c000003/detail?ID=86bd9b13-f044-4a3e-ad5f-140e0f278591", "https://www.forest.gov.tw/file/199275", "https://news.pts.org.tw/article/498280", "https://www.twreporter.org/a/human-interference-on-wildlife-impact"]}
 }

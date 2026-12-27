@@ -6,6 +6,7 @@
   ],
   "grade": 5,
   "thread": "daily",
+  "remark": {"title": "一天可以吃多少鹽", "kind": "life", "text": "巴特那鍋湯鹹得像海水，真的天天那樣喝，身體會受不了。衛福部建議，大人一天吃的鹽，加起來不要超過六公克，差不多一小茶匙。小孩更少，英國的建議是七到十歲一天五公克。你可能會說：我又沒有吃鹽！可是洋芋片、泡麵、醬油、貢丸，裡面都藏著鹽。包裝背面會寫「鈉」，二千四百毫克的鈉，就是六公克的鹽。找一包你愛吃的東西，看看它一份有多少鈉，再看看一包有幾份。乘一乘，你就知道巴特有沒有資格被笑了。", "sketch": ["一小茶匙", "鹽堆", "醬油", "泡麵"], "sources": ["https://mohw.gov.tw/cp-2704-26367-1.html", "https://www.nhs.uk/live-well/eat-well/food-types/salt-in-your-diet/"]},
   "status": "published",
   "zone": "silent-granary",
   "giver": "巴特",

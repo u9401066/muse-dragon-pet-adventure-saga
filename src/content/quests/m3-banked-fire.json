@@ -9,6 +9,7 @@
   "grade": 3,
   "thread": "main",
   "act": 8,
+  "remark": {"title": "蓋火的鐘聲", "kind": "word", "text": "睡前用灰把爐火蓋好，從前的歐洲人真的天天做。那時候房子靠得很近，一家失火，隔壁也會燒起來。所以天黑以後會敲鐘，提醒大家：該蓋火了！這口鐘叫 curfew，是古法語的「蓋」和「火」合起來的。現在 curfew 變成「幾點以前要回家」的意思，鐘不敲了，爐火也換成瓦斯爐，名字裡還藏著那堆火。你可以當家裡的敲鐘人，睡前問大人：廚房的火關了沒有？", "sketch": ["晚鐘", "灰", "火種", "小鏟子"], "sources": ["https://www.merriam-webster.com/wordplay/a-short-history-of-curfew"]},
   "status": "published",
   "zone": "east-post",
   "giver": "哈根",

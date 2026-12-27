@@ -7,6 +7,7 @@
   ],
   "grade": 5,
   "thread": "greywater",
+  "remark": {"title": "鰻魚從哪裡來", "kind": "wild", "text": "擱淺的鰻魚會不會找到家？真的鰻魚，家遠得嚇人。兩千多年前的希臘人亞里斯多德，怎麼找都找不到鰻魚的蛋，只好說牠是從爛泥裡自己長出來的。這個謎一直留到二〇〇九年五月，日本的研究船才在太平洋的西馬里亞納海嶺，撈到三十一顆小小的鰻魚蛋。原來東亞的鰻魚要游到那麼遠的海裡去生。孵出來的小鰻魚扁扁透明，像一片柳葉，隨著海流漂回來，有的就漂到臺灣，再游進河裡長大。所以那句「找得到河，就找得到家」，說得一點也沒錯，只是路很長。", "sketch": ["海裡的蛋", "柳葉鰻", "透明小鰻", "河裡的大鰻"], "sources": ["https://www.aori.u-tokyo.ac.jp/research/news/2011/files/unagi20110202.pdf", "https://tdr.lib.ntu.edu.tw/handle/123456789/70641"]},
   "status": "published",
   "zone": "thunder-cliff",
   "giver": "黛絲",

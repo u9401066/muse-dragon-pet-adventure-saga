@@ -341,14 +341,5 @@
       ]
     }
   },
-  "remark": {
-    "title": "澎湖的玄武岩石柱",
-    "text": "石頭不用請石匠，也能站成一排柱子。澎湖的海邊就有好多，這種岩石叫玄武岩。大約一千八百萬年前到八百萬年前，滾燙的熔岩好幾次從地底流出來，變涼、收縮，裂成五角、六角的柱子，六角形最常見。這種整齊的裂縫，地質學家叫它「柱狀節理」。泥巴是少了水才裂，熔岩是變涼才裂，原因不同，道理很像。柯維和他的稅單只貼在故事裡，澎湖的石柱上找不到漿糊印。去看石柱的時候，請站在步道上，不要攀爬，也不要敲一塊帶走；看看柱子的頂，數一數有幾個邊，不一定每一根都是六個。",
-    "sources": [
-      "https://landscape.forest.gov.tw/Front/LandscapeNews/communication/Periodicals.aspx?id=7KShBTi6PLM%3D&Cn=34&Sn=261",
-      "https://www.penghu-nsa.gov.tw/child/GeographicLocation/Geology02.htm",
-      "https://basalt.phhcc.gov.tw/b/b03_01.asp",
-      "https://www.forest.gov.tw/0007961"
-    ]
-  }
+  "remark": {"title": "澎湖的玄武岩石柱", "kind": "why", "text": "石頭不用請石匠，也能站成一排柱子。澎湖的海邊就有好多，這種岩石叫玄武岩。大約一千八百萬年前到八百萬年前，滾燙的熔岩好幾次從地底流出來，變涼、收縮，裂成五角、六角的柱子，六角形最常見。這種整齊的裂縫，地質學家叫它「柱狀節理」。泥巴是少了水才裂，熔岩是變涼才裂，原因不同，道理很像。柯維和他的稅單只貼在故事裡，澎湖的石柱上找不到漿糊印。去看石柱的時候，請站在步道上，不要攀爬，也不要敲一塊帶走；看看柱子的頂，數一數有幾個邊，不一定每一根都是六個。", "sketch": ["熔岩", "變涼縮小", "裂縫往下長", "六角形的柱子"], "sources": ["https://landscape.forest.gov.tw/Front/LandscapeNews/communication/Periodicals.aspx?id=7KShBTi6PLM%3D&Cn=34&Sn=261", "https://www.penghu-nsa.gov.tw/child/GeographicLocation/Geology02.htm", "https://basalt.phhcc.gov.tw/b/b03_01.asp", "https://www.forest.gov.tw/0007961"]}
 }

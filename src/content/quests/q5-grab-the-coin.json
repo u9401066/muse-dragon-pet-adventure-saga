@@ -6,6 +6,7 @@
   ],
   "grade": 5,
   "thread": "daily",
+  "remark": {"title": "水裡的東西看起來比較淺", "kind": "why", "text": "木盆裡的銀幣明明看得見，手伸下去卻撲空，巴納比沒有施魔法，是水把光弄彎了。光從水裡跑到空氣裡，會在水面轉一個彎，才進到你的眼睛。眼睛不知道它轉過彎，就照直線去找，結果把銀幣看得比真的還高、還淺。你可以在桌上變給家人看：杯子底黏一個硬幣，請他慢慢往後退，退到剛好看不見。這時候你往杯裡倒水，硬幣就自己浮出來了！它一動也沒動，是光繞了路去找他。變完再考他：要伸手去抓，該瞄準看到的地方，還是低一點？", "sketch": ["真的硬幣", "看到的硬幣", "轉彎的光", "水面"], "sources": ["https://osa.magnet.fsu.edu/futurescientists/easy/makemoneyappear.html", "https://physicslabs.colorado.edu/demos/optics/geometrical-optics/refraction-from-flat-surfaces/refraction-coin-trick/"]},
   "status": "published",
   "zone": "turnback-reef",
   "giver": "比爾",

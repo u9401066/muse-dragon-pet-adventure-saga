@@ -8,6 +8,7 @@
   "grade": 3,
   "thread": "main",
   "act": 7,
+  "remark": {"title": "降雨機率", "kind": "why", "text": "十格都寫晴，結果下大雨，真的天氣預報不會這樣寫。中央氣象署會告訴你「降雨機率」，比方說百分之七十，意思是那個地方、那段時間很可能會下雨。只要下到 0.1 毫米就算數，那麼一點點，地上剛溼而已。所以百分之七十，沒有說雨會很大，也沒有說會下很久。學學小布：早上抄下降雨機率，晚上記有沒有下雨，兩個星期後看看準不準。", "sketch": ["水桶", "積水", "雲", "天氣本"], "sources": ["https://www.cwa.gov.tw/Data/service/notice/download/publish_20200310092437.pdf", "https://opendata.cwa.gov.tw/opendatadoc/insrtuction/CWA_Data_Standard.pdf"]},
   "status": "published",
   "zone": "millstone",
   "giver": "貝嬸",

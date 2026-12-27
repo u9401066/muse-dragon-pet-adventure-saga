@@ -257,14 +257,5 @@
       ]
     }
   },
-  "remark": {
-    "title": "做糖用的蠣殼灰",
-    "text": "三百年前有一本書叫《臺海使槎錄》，寫下了臺灣糖坊的樣子：牛日夜輪班拉石輥，榨出甘蔗汁；汁滾得太厲害，就放進蠣殼燒成的灰，讓它靜下來。書裡也說，剛榨的汁混著泥土，要把髒東西濾掉。現在的糖廠還是在蔗汁裡加石灰，讓雜質聚在一起，再分開；臺東也有做黑糖的師傅說，雜質會跟著變成泡沫浮起來，一撈就掉。古時候的糖師有沒有想到這一層，書上沒有寫。這種灰會傷皮膚和眼睛，不可以自己試。下次吃黑糖，看看包裝背面，找找有沒有「甘蔗」兩個字。",
-    "sources": [
-      "https://zh.wikisource.org/wiki/%E8%87%BA%E6%B5%B7%E4%BD%BF%E6%A7%8E%E9%8C%84/%E5%8D%B73",
-      "https://www.foodnext.net/issue/paper/5975105735",
-      "https://moonmountain132.blogspot.com/2018/03/blog-post.html",
-      "https://www.iseetaiwan.org/feature/%E4%B8%BB%E9%A1%8C%E6%8E%A2%E7%B4%A2/bwFOikaOYT"
-    ]
-  }
+  "remark": {"title": "做糖用的蠣殼灰", "kind": "why", "text": "三百年前有一本書叫《臺海使槎錄》，寫下了臺灣糖坊的樣子：牛日夜輪班拉石輥，榨出甘蔗汁；汁滾得太厲害，就放進蠣殼燒成的灰，讓它靜下來。書裡也說，剛榨的汁混著泥土，要把髒東西濾掉。現在的糖廠還是在蔗汁裡加石灰，讓雜質聚在一起，再分開；臺東也有做黑糖的師傅說，雜質會跟著變成泡沫浮起來，一撈就掉。古時候的糖師有沒有想到這一層，書上沒有寫。這種灰會傷皮膚和眼睛，不可以自己試。下次吃黑糖，看看包裝背面，找找有沒有「甘蔗」兩個字。", "sketch": ["石輥", "甘蔗汁", "蠣殼灰", "浮起的泡沫"], "sources": ["https://zh.wikisource.org/wiki/%E8%87%BA%E6%B5%B7%E4%BD%BF%E6%A7%8E%E9%8C%84/%E5%8D%B73", "https://www.foodnext.net/issue/paper/5975105735", "https://moonmountain132.blogspot.com/2018/03/blog-post.html", "https://www.iseetaiwan.org/feature/%E4%B8%BB%E9%A1%8C%E6%8E%A2%E7%B4%A2/bwFOikaOYT"]}
 }

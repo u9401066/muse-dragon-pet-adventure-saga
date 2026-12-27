@@ -270,15 +270,5 @@
       ]
     }
   },
-  "remark": {
-    "title": "安平樹屋",
-    "text": "抱住老屋的樹，在臺灣叫榕樹，是原生種。枝幹上垂下來的長鬍鬚是氣根，碰到地面，會越長越粗，變成柱子一樣的根，幫忙撐起大樹。荷塔和村子裡的會，是寫故事的人想的，臺南安平卻真的碰過這種難題，還選了兩種做法。安平樹屋是一間老倉庫，人們把危險的地方補牢，搭起木頭走道，讓榕樹留下來，樹葉就像它的屋頂。離它不遠，有一道熱蘭遮堡的老牆，樹根鑽進磚縫，牆越撐越開，雨水也流了進去。專家開會討論以後，決定移除牆上的榕樹，把牆補牢，二〇二六年完成。要是你也坐在井邊，會怎麼舉手？問問家人，看他們和你一不一樣。",
-    "sources": [
-      "https://nativetree.forest.gov.tw/Story/Info?sid=2dd7fe03b00b4e6caa4f73f76ad1b538",
-      "https://www.twtainan.net/zh-tw/attractions/detail/806/",
-      "https://www.cna.com.tw/news/acul/202608130128.aspx",
-      "https://art.ltn.com.tw/article/breakingnews/5538515",
-      "https://alive.businessweekly.com.tw/single/Index/ARTL000037827"
-    ]
-  }
+  "remark": {"title": "安平樹屋", "kind": "place", "text": "抱住老屋的樹，在臺灣叫榕樹，是原生種。枝幹上垂下來的長鬍鬚是氣根，碰到地面，會越長越粗，變成柱子一樣的根，幫忙撐起大樹。荷塔和村子裡的會，是寫故事的人想的，臺南安平卻真的碰過這種難題，還選了兩種做法。安平樹屋是一間老倉庫，人們把危險的地方補牢，搭起木頭走道，讓榕樹留下來，樹葉就像它的屋頂。離它不遠，有一道熱蘭遮堡的老牆，樹根鑽進磚縫，牆越撐越開，雨水也流了進去。專家開會討論以後，決定移除牆上的榕樹，把牆補牢，二〇二六年完成。要是你也坐在井邊，會怎麼舉手？問問家人，看他們和你一不一樣。", "sketch": ["老倉庫的磚牆", "抓著牆的根", "樹葉屋頂", "木頭走道"], "sources": ["https://nativetree.forest.gov.tw/Story/Info?sid=2dd7fe03b00b4e6caa4f73f76ad1b538", "https://www.twtainan.net/zh-tw/attractions/detail/806/", "https://www.cna.com.tw/news/acul/202608130128.aspx", "https://art.ltn.com.tw/article/breakingnews/5538515", "https://alive.businessweekly.com.tw/single/Index/ARTL000037827"]}
 }

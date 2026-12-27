@@ -282,16 +282,5 @@
       ]
     }
   },
-  "remark": {
-    "title": "臺灣杉",
-    "text": "爬玉山的人，真的會看見樹一種換過一種。臺灣杉和檜木大約長在一千五百到兩千五百公尺，再上去是鐵杉和雲杉，然後是冷杉。過了三千六百公尺，玉山圓柏在風大的地方，常常貼著石頭長。塔維和路上的數字是編的，撞月樹卻有來歷：它就是臺灣杉，最早在臺灣發現，學名也用臺灣命名。魯凱族人稱它「撞到月亮的樹」。2023 年，找樹的人爬上大安溪上游一棵臺灣杉的樹頂，垂下皮尺，量到 84.1 公尺，是目前已知臺灣最高的樹。下次坐車上山，選個靠窗的位子，數數看樹換了幾次。",
-    "sources": [
-      "https://www.ysnp.gov.tw/StaticPage/Plant",
-      "https://www.forest.gov.tw/MagazineFile/7143",
-      "https://www.forest.gov.tw/MagazineFile/5697",
-      "https://www.frontiersin.org/news/2026/06/05/how-we-found-east-asias-tallest-tree",
-      "https://news.pts.org.tw/article/620440",
-      "https://landscapeplants.oregonstate.edu/plants/taiwania-cryptomerioides"
-    ]
-  }
+  "remark": {"title": "臺灣杉", "kind": "wild", "text": "爬玉山的人，真的會看見樹一種換過一種。臺灣杉和檜木大約長在一千五百到兩千五百公尺，再上去是鐵杉和雲杉，然後是冷杉。過了三千六百公尺，玉山圓柏在風大的地方，常常貼著石頭長。塔維和路上的數字是編的，撞月樹卻有來歷：它就是臺灣杉，最早在臺灣發現，學名也用臺灣命名。魯凱族人稱它「撞到月亮的樹」。2023 年，找樹的人爬上大安溪上游一棵臺灣杉的樹頂，垂下皮尺，量到 84.1 公尺，是目前已知臺灣最高的樹。下次坐車上山，選個靠窗的位子，數數看樹換了幾次。", "sketch": ["玉山圓柏", "冷杉", "鐵杉和雲杉", "臺灣杉和檜木"], "sources": ["https://www.ysnp.gov.tw/StaticPage/Plant", "https://www.forest.gov.tw/MagazineFile/7143", "https://www.forest.gov.tw/MagazineFile/5697", "https://www.frontiersin.org/news/2026/06/05/how-we-found-east-asias-tallest-tree", "https://news.pts.org.tw/article/620440", "https://landscapeplants.oregonstate.edu/plants/taiwania-cryptomerioides"]}
 }

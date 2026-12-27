@@ -5,6 +5,7 @@
   "grade": 4,
   "thread": "main",
   "act": 3,
+  "remark": {"title": "溼衣服先換掉", "kind": "life", "text": "巴肯擦乾小羊，一句罵人的話都沒說，因為溼溼的很冷，要先處理。人在山上淋溼了也一樣。衣服溼透就不保暖，再碰上大風，身體的熱會跑得更快，嚴重的叫失溫。醫師教的順序是先躲開風雨，把溼的換成乾的，再戴上帽子、圍巾。全身發抖是身體在喊冷，聽到了要告訴大人。你的書包裡，現在有沒有一件備用的乾衣服？", "sketch": ["躲開風", "脫掉溼的", "換上乾的", "戴帽子"], "sources": ["https://www.mirrormedia.mg/external/healthnews_70795", "https://www.cna.com.tw/news/ahel/202512290148.aspx"]},
   "status": "published",
   "zone": "cloud-pasture",
   "giver": "巴肯",

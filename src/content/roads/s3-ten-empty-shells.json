@@ -354,14 +354,5 @@
       ]
     }
   },
-  "remark": {
-    "title": "蚵苗",
-    "text": "葛倫看不出來，一點也不奇怪。剛黏上去的小蚵真的很小：二〇二〇年雲林臺西的蚵苗大豐收，最多的時候，一片殼上住了大約三百個。養蚵的人在舊蚵殼上打洞，用繩子串起來，掛進海裡，等漂在水裡的蚵寶寶黏上去。臺西的蚵苗，有很多會搬到嘉義和臺南，繼續養大。奧菲婆婆和三封信是編的。真正的蚵架在海裡，不可以自己走過去；蚵殼的邊邊很利，不要空手摸。下次吃蚵仔煎，問問看：這些蚵是在哪一個縣市長大的？",
-    "sources": [
-      "https://news.pts.org.tw/article/498077",
-      "https://www.foodnext.net/issue/paper/5098855625",
-      "https://oceanservice.noaa.gov/facts/spat.html",
-      "https://www.moa.gov.tw/ws.php?id=2512025"
-    ]
-  }
+  "remark": {"title": "蚵苗", "kind": "life", "text": "葛倫看不出來，一點也不奇怪。剛黏上去的小蚵真的很小：二〇二〇年雲林臺西的蚵苗大豐收，最多的時候，一片殼上住了大約三百個。養蚵的人在舊蚵殼上打洞，用繩子串起來，掛進海裡，等漂在水裡的蚵寶寶黏上去。臺西的蚵苗，有很多會搬到嘉義和臺南，繼續養大。奧菲婆婆和三封信是編的。真正的蚵架在海裡，不可以自己走過去；蚵殼的邊邊很利，不要空手摸。下次吃蚵仔煎，問問看：這些蚵是在哪一個縣市長大的？", "sketch": ["繩子", "舊蚵殼", "蚵苗", "漂來的蚵寶寶"], "sources": ["https://news.pts.org.tw/article/498077", "https://www.foodnext.net/issue/paper/5098855625", "https://oceanservice.noaa.gov/facts/spat.html", "https://www.moa.gov.tw/ws.php?id=2512025"]}
 }

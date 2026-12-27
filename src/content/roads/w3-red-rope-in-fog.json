@@ -312,14 +312,5 @@
       ]
     }
   },
-  "remark": {
-    "title": "帝雉",
-    "text": "霧王雉就是黑長尾雉，也叫帝雉，住在臺灣的高山，是臺灣特有種。山上下午常常起霧，起霧或下過小雨的時候，比較容易看見牠走出來。鄒族人早就認識這種鳥。一九〇六年，一位英國人看見鄒族人頭上戴著兩根長羽毛，寄回去請人看，外面的學者才知道牠。那兩根羽毛上有十二道淺色的橫紋，每一道大約隔三公分八毫米。找一張牠的照片，數數看尾巴上有幾道吧。紅繩和雅妮只住在故事裡。真的在山上迷了路，做法和故事不一樣：留在原地等人來找，不要到處找路，也不要往溪谷走。上山，一定要跟著大人。",
-    "sources": [
-      "https://www.moa.gov.tw/ws.php?id=2501252",
-      "https://kmweb.moa.gov.tw/redirect_files.php?id=309709",
-      "https://www.ysnp.gov.tw/StaticPage/Attention",
-      "https://www.ysnp.gov.tw/Announcement/C001000?ID=9e6b62dc-b0bd-4cbe-a00e-6c4427f6a9f3&PageIndex=10&PageType=1"
-    ]
-  }
+  "remark": {"title": "帝雉", "kind": "wild", "text": "霧王雉就是黑長尾雉，也叫帝雉，住在臺灣的高山，是臺灣特有種。山上下午常常起霧，起霧或下過小雨的時候，比較容易看見牠走出來。鄒族人早就認識這種鳥。一九〇六年，一位英國人看見鄒族人頭上戴著兩根長羽毛，寄回去請人看，外面的學者才知道牠。那兩根羽毛上有十二道淺色的橫紋，每一道大約隔三公分八毫米。找一張牠的照片，數數看尾巴上有幾道吧。紅繩和雅妮只住在故事裡。真的在山上迷了路，做法和故事不一樣：留在原地等人來找，不要到處找路，也不要往溪谷走。上山，一定要跟著大人。", "sketch": ["紅紅的臉", "亮藍黑的羽毛", "翅膀上的白線", "橫紋長尾"], "sources": ["https://www.moa.gov.tw/ws.php?id=2501252", "https://kmweb.moa.gov.tw/redirect_files.php?id=309709", "https://www.ysnp.gov.tw/StaticPage/Attention", "https://www.ysnp.gov.tw/Announcement/C001000?ID=9e6b62dc-b0bd-4cbe-a00e-6c4427f6a9f3&PageIndex=10&PageType=1"]}
 }

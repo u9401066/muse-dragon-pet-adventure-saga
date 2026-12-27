@@ -341,13 +341,5 @@
       ]
     }
   },
-  "remark": {
-    "title": "合歡山暗空公園",
-    "text": "星星一顆也沒有少，是地上的燈把夜空照亮，暗的星就看不出來了。南投的合歡山在 2019 年成為臺灣第一座國際暗空公園，縣政府還幫路燈加了燈罩。人的眼睛從亮處到暗處，大約要二十到四十分鐘才會習慣，看一眼強光，又要重新等；很暗的紅光影響比較小，歐嘉的燈才會包著紅布。退錢簿和點燈匠是編的。想試試看，找一個有大人陪、可以坐穩的地方，走路時燈還是要開著。坐下來先數一次，過半個鐘頭再數一次，看看兩個數目差多少。",
-    "sources": [
-      "https://darksky.org/news/hehuan-mountain-becomes-taiwans-first-international-dark-sky-park/",
-      "https://news.pts.org.tw/article/487902",
-      "https://nps.gov/articles/dark-adaptation-of-the-human-eye-and-the-value-of-red-flashlights.htm"
-    ]
-  }
+  "remark": {"title": "合歡山暗空公園", "kind": "why", "text": "星星一顆也沒有少，是地上的燈把夜空照亮，暗的星就看不出來了。南投的合歡山在 2019 年成為臺灣第一座國際暗空公園，縣政府還幫路燈加了燈罩。人的眼睛從亮處到暗處，大約要二十到四十分鐘才會習慣，看一眼強光，又要重新等；很暗的紅光影響比較小，歐嘉的燈才會包著紅布。退錢簿和點燈匠是編的。想試試看，找一個有大人陪、可以坐穩的地方，走路時燈還是要開著。坐下來先數一次，過半個鐘頭再數一次，看看兩個數目差多少。", "sketch": ["沒加罩的燈", "加了罩的燈", "看不見的星", "看得見的星"], "sources": ["https://darksky.org/news/hehuan-mountain-becomes-taiwans-first-international-dark-sky-park/", "https://news.pts.org.tw/article/487902", "https://nps.gov/articles/dark-adaptation-of-the-human-eye-and-the-value-of-red-flashlights.htm"]}
 }

@@ -7,6 +7,7 @@
   ],
   "grade": 5,
   "thread": "companion",
+  "remark": {"title": "鎖鏈書", "kind": "place", "text": "想出門的《百家書信帖》，在真的世界有一大群親戚。從中世紀到十八世紀，歐洲的圖書館怕書被拿走，最常用的辦法就是用鐵鍊拴住。英國赫里福德的主教座堂還留著一座，十七世紀做的，鍊子、鐵桿、鎖頭都在。鍊子一頭接在書的封面，另一頭套在書架下面的桿子上。更有意思的是，書都反過來放，書口朝外。這樣拿下來直接就能翻開，不必轉身，鍊子也不會打結。你可以在桌上讀，就是不能帶回家。會笑、會難為情的書，我就只認識故事裡這一本。", "sketch": ["鐵鍊", "鐵桿", "書口", "書桌"], "sources": ["https://www.herefordcathedral.org/chained-library"]},
   "status": "published",
   "zone": "sealed-library",
   "giver": "安瑟",

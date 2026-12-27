@@ -292,19 +292,5 @@
       ]
     }
   },
-  "remark": {
-    "title": "樟樹和樟腦",
-    "text": "涼香木的原型是樟樹。它有樟腦的氣味，能驅蟲，不過青帶鳳蝶的幼蟲照樣吃它的葉子。從前樟腦是臺灣外銷的大宗，人為了砍樟樹，越走越往山裡去，而山裡本來就有人住。在苗栗南庄，做樟腦的人要付租金給賽夏族；後來仍有衝突，日本政府把他們的土地當成公有的，族人在一九〇二年起來反抗。在桃園大嵙崁溪一帶，清朝和日本政府為了樟腦和土地出兵，泰雅族人抵抗了好多年。南庄和桃園復興區，今天仍住著他們的後代。阿爾文一家和訂貨簿是編的。公園裡常有樟樹，請大人陪你找一片落葉，聞一聞，再把手洗乾淨。",
-    "sources": [
-      "https://stv.naer.edu.tw/data/supplementary/%E5%8E%9F%E4%BD%8F%E6%B0%91%E6%97%8F%E9%87%8D%E5%A4%A7%E6%AD%B7%E5%8F%B2%E4%BA%8B%E4%BB%B6%E8%A3%9C%E5%85%85%E6%95%99%E6%9D%90-%E5%A4%A7%E5%B5%99%E5%B4%81%E4%BA%8B%E4%BB%B6.pdf",
-      "https://stv.naer.edu.tw/data/supplementary/%E5%8E%9F%E4%BD%8F%E6%B0%91%E6%97%8F%E9%87%8D%E5%A4%A7%E6%AD%B7%E5%8F%B2%E4%BA%8B%E4%BB%B6%E8%A3%9C%E5%85%85%E6%95%99%E6%9D%90-%E5%8D%97%E5%BA%84%E4%BA%8B%E4%BB%B6.pdf",
-      "https://stv.naer.edu.tw/data/supplementary/%E5%8E%9F%E4%BD%8F%E6%B0%91%E6%97%8F%E9%87%8D%E5%A4%A7%E6%AD%B7%E5%8F%B2%E4%BA%8B%E4%BB%B6%E8%A3%9C%E5%85%85%E6%95%99%E6%9D%90-%E5%A4%A7%E8%B1%B9%E7%A4%BE%E4%BA%8B%E4%BB%B6.pdf",
-      "https://www.cip.gov.tw/zh-tw/tribe/grid-list/8DF9561F4FCC6AF4D0636733C6861689/info.html?cumid=8F19BF08AE220D65",
-      "https://museum.haishan.ntpu.edu.tw/%E5%82%B3%E7%B5%B1%E7%94%A2%E6%A5%AD/%E4%B8%89%E5%B3%BD/",
-      "https://kmweb.moa.gov.tw/redirect_files.php?id=161687",
-      "https://kmweb.moa.gov.tw/redirect_files.php?id=160662",
-      "https://hakkadict.moe.edu.tw/static/resource/%E6%8A%80%E8%97%9D/110_%E8%A9%9E%E5%88%86_026_%E7%84%97%E8%85%A6.pdf",
-      "https://taicol.tw/zh-hant/taxon/t0040594"
-    ]
-  }
+  "remark": {"title": "樟樹和樟腦", "kind": "wild", "text": "涼香木的原型是樟樹。它有樟腦的氣味，能驅蟲，不過青帶鳳蝶的幼蟲照樣吃它的葉子。從前樟腦是臺灣外銷的大宗，人為了砍樟樹，越走越往山裡去，而山裡本來就有人住。在苗栗南庄，做樟腦的人要付租金給賽夏族；後來仍有衝突，日本政府把他們的土地當成公有的，族人在一九〇二年起來反抗。在桃園大嵙崁溪一帶，清朝和日本政府為了樟腦和土地出兵，泰雅族人抵抗了好多年。南庄和桃園復興區，今天仍住著他們的後代。阿爾文一家和訂貨簿是編的。公園裡常有樟樹，請大人陪你找一片落葉，聞一聞，再把手洗乾淨。", "sketch": ["樟樹葉的三條脈", "樟木箱", "青帶鳳蝶的幼蟲", "青帶鳳蝶"], "sources": ["https://stv.naer.edu.tw/data/supplementary/%E5%8E%9F%E4%BD%8F%E6%B0%91%E6%97%8F%E9%87%8D%E5%A4%A7%E6%AD%B7%E5%8F%B2%E4%BA%8B%E4%BB%B6%E8%A3%9C%E5%85%85%E6%95%99%E6%9D%90-%E5%A4%A7%E5%B5%99%E5%B4%81%E4%BA%8B%E4%BB%B6.pdf", "https://stv.naer.edu.tw/data/supplementary/%E5%8E%9F%E4%BD%8F%E6%B0%91%E6%97%8F%E9%87%8D%E5%A4%A7%E6%AD%B7%E5%8F%B2%E4%BA%8B%E4%BB%B6%E8%A3%9C%E5%85%85%E6%95%99%E6%9D%90-%E5%8D%97%E5%BA%84%E4%BA%8B%E4%BB%B6.pdf", "https://stv.naer.edu.tw/data/supplementary/%E5%8E%9F%E4%BD%8F%E6%B0%91%E6%97%8F%E9%87%8D%E5%A4%A7%E6%AD%B7%E5%8F%B2%E4%BA%8B%E4%BB%B6%E8%A3%9C%E5%85%85%E6%95%99%E6%9D%90-%E5%A4%A7%E8%B1%B9%E7%A4%BE%E4%BA%8B%E4%BB%B6.pdf", "https://www.cip.gov.tw/zh-tw/tribe/grid-list/8DF9561F4FCC6AF4D0636733C6861689/info.html?cumid=8F19BF08AE220D65", "https://museum.haishan.ntpu.edu.tw/%E5%82%B3%E7%B5%B1%E7%94%A2%E6%A5%AD/%E4%B8%89%E5%B3%BD/", "https://kmweb.moa.gov.tw/redirect_files.php?id=161687", "https://kmweb.moa.gov.tw/redirect_files.php?id=160662", "https://hakkadict.moe.edu.tw/static/resource/%E6%8A%80%E8%97%9D/110_%E8%A9%9E%E5%88%86_026_%E7%84%97%E8%85%A6.pdf", "https://taicol.tw/zh-hant/taxon/t0040594"]}
 }

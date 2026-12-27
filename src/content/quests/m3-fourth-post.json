@@ -9,6 +9,7 @@
   "grade": 3,
   "thread": "main",
   "act": 8,
+  "remark": {"title": "大潮和小潮", "kind": "why", "text": "海水退得特別遠的夜晚，真的有。農曆初一和十五前後，太陽、地球和月亮快要排成一直線，一起拉海水，漲潮漲得更高，退潮也退得更低，叫「大潮」。月亮只剩一半的時候，漲退的差別就小，叫「小潮」。所以抬頭看看月亮，就能猜到海邊今天是哪一種潮。猜歸猜，真的要去海邊，還是要跟大人一起，先查中央氣象署的潮汐預報。", "sketch": ["太陽", "地球", "月亮", "漲得高", "退得低"], "sources": ["https://pweb.cwa.gov.tw/PopularScience/ma/ma_5.html", "https://www.cwa.gov.tw/V8/C/M/Fishery/tide_30day_MOD/T001601.html"]},
   "status": "published",
   "zone": "three-lamps-harbor",
   "giver": "漢克",

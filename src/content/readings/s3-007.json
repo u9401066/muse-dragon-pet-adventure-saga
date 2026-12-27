@@ -89,5 +89,6 @@
       "explanation": "要準備的是麵包、起司和小黃瓜，最後一步是 “Eat the boat.”。船和船帆是好玩的說法，做出來的是可以吃的午餐，不是真的船。"
     }
   ],
+  "remark": {"title": "一位伯爵的名字", "kind": "word", "text": "把麵包切開，夾上起司和小黃瓜，就是三明治。這個名字從一個人來的。兩百多年前，英國有一位伯爵，封號叫 Sandwich。故事說，他打牌打得不肯下桌，就叫人把肉夾在兩片麵包中間送來，牌上才不會沾到油。也有人替他說話，說他是忙著辦公才沒空吃飯。不管哪一個是真的，他的名字現在天天被人咬一口。", "sketch": ["上面一片麵包", "中間夾肉", "下面一片麵包", "乾乾淨淨的牌"], "sources": ["https://www.merriam-webster.com/dictionary/sandwich", "https://en.wikipedia.org/wiki/Sandwich"]},
   "status": "verified"
 }

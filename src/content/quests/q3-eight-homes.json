@@ -7,6 +7,7 @@
   ],
   "grade": 3,
   "thread": "daily",
+  "remark": {"title": "桃園的八塊厝", "kind": "place", "text": "傳話的人把「八塊」說成「八戶」，在桃園的八德，這兩個還真的是同一件事。八德從前叫「八塊厝」，臺語的「厝」就是房子。這個名字怎麼來的，有一種說法是，很久以前有八個不同姓的人搬來開墾，每一家蓋一間房子，剛好八間。另一種說法是，它由八個小地方合起來。後來名字先縮短成「八塊」，又改成「八德」。臺灣還有三塊厝、五塊厝，翻開地圖找找看。", "sketch": ["八間房子", "剛開墾的田", "池塘", "八塊餅"], "sources": ["https://www.bade.tycg.gov.tw/cp.aspx?n=6460", "https://sutian.moe.edu.tw/zh-hant/su/5790/", "https://lingya.kcg.gov.tw/cp.aspx?n=6BEB590089A153E8"]},
   "status": "published",
   "zone": "millstone",
   "giver": "蘿絲",

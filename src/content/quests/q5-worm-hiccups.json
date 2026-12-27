@@ -7,6 +7,7 @@
   ],
   "grade": 5,
   "thread": "companion",
+  "remark": {"title": "打嗝", "kind": "why", "text": "書蠹打嗝掉出故事，人打嗝只會掉出一聲「嗝」。那聲音是這樣來的：肚子和胸口中間有一片薄薄的肌肉，叫橫膈膜，平常一上一下幫你呼吸。它有時會突然抽一下，空氣衝進來，喉嚨裡的聲帶馬上關起來，「嗝」！吃太快、喝汽水、太興奮，都可能讓它開始抽。大部分的打嗝幾分鐘就自己停了，不必緊張。如果連續打超過兩天，就要請大人帶你去看醫生。照這樣算，書蠹也該掛號了，只是不知道要看哪一科。", "sketch": ["聲帶", "肺", "橫膈膜", "空氣"], "sources": ["https://medlineplus.gov/hiccups.html", "https://www.nhs.uk/conditions/hiccups/"]},
   "status": "published",
   "zone": "sealed-library",
   "giver": "幼龍",

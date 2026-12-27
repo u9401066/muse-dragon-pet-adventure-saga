@@ -6,6 +6,7 @@
   ],
   "grade": 5,
   "thread": "companion",
+  "remark": {"title": "鞋帶為什麼會鬆", "kind": "why", "text": "朵兒的歌一開頭就叫人把鞋帶綁好，可是真的鞋帶，走著走著就是會鬆。美國有一群研究的人用慢動作攝影機拍跑步，才看清楚是怎麼回事。腳踩下去的時候，力道大約是重力的七倍，把結震鬆了一點。腳往前甩，兩條繩尾又跟著飛，像有一隻看不見的手在拉。一踩一甩，結只要開始鬆，幾秒鐘就全散了。綁法也有差：打底的那一下，跟後面做圈圈的那一下，兩次交叉的方向要相反，才是比較牢的平結；兩次都往同一邊繞，就比較容易散。低頭看看，你今天綁的是哪一種？", "sketch": ["踩地的力", "甩動的繩尾", "牢的結", "容易散的結"], "sources": ["https://news.berkeley.edu/2017/04/11/shoe-string-theory-science-shows-why-shoelaces-come-untied/"]},
   "status": "published",
   "zone": "turnback-reef",
   "giver": "朵兒",

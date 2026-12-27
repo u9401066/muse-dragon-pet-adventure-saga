@@ -298,16 +298,5 @@
       ]
     }
   },
-  "remark": {
-    "title": "玉山",
-    "text": "葛溫的三個名字是編的，靈感來自玉山真實的說法，可是沒有一個是翻譯。鄒族稱玉山為 Patungkuonu，有一種說法是「發亮的山」。布農族的郡群稱它 Usavih，巒群稱它 Saviq，有一種說法是「提供避難的山峰」。三百多年前的漢文書上，有一種說法是遠望都像白石，所以叫玉山。日本人統治時，又叫它新高山。它量出來的高度也變過好多次：3,950、3,997，後來是 3,952 公尺。可能是量的辦法在變，也可能是山自己還在動。據說從前有人在山頂立了三公尺高的銅像，想湊滿四千。下次看見一座山，問問住在旁邊的人怎麼叫它。",
-    "sources": [
-      "https://www.ysnp.gov.tw/Announcement/C001000?ID=1481d5f4-2ebe-48c3-9f60-481450c9ed8f&PageType=1",
-      "https://www.ysnp.gov.tw/FAQ/C007000?ID=79799d9d-6164-487f-990c-bde6fcc26c86&PageIndex=6&PageType=1",
-      "https://taiwanstory.naer.edu.tw/pdf/1_2/1_2.pdf",
-      "https://www.airitilibrary.com/Article/Detail/20725507-200406-201003260030-201003260030-62-81",
-      "https://news.pts.org.tw/article/399503",
-      "https://news.tvbs.com.tw/life/498357"
-    ]
-  }
+  "remark": {"title": "玉山", "kind": "word", "text": "葛溫的三個名字是編的，靈感來自玉山真實的說法，可是沒有一個是翻譯。鄒族稱玉山為 Patungkuonu，有一種說法是「發亮的山」。布農族的郡群稱它 Usavih，巒群稱它 Saviq，有一種說法是「提供避難的山峰」。三百多年前的漢文書上，有一種說法是遠望都像白石，所以叫玉山。日本人統治時，又叫它新高山。它量出來的高度也變過好多次：3,950、3,997，後來是 3,952 公尺。可能是量的辦法在變，也可能是山自己還在動。據說從前有人在山頂立了三公尺高的銅像，想湊滿四千。下次看見一座山，問問住在旁邊的人怎麼叫它。", "sketch": ["玉山主峰", "山頂的石頭", "白白的雪"], "sources": ["https://www.ysnp.gov.tw/Announcement/C001000?ID=1481d5f4-2ebe-48c3-9f60-481450c9ed8f&PageType=1", "https://www.ysnp.gov.tw/FAQ/C007000?ID=79799d9d-6164-487f-990c-bde6fcc26c86&PageIndex=6&PageType=1", "https://taiwanstory.naer.edu.tw/pdf/1_2/1_2.pdf", "https://www.airitilibrary.com/Article/Detail/20725507-200406-201003260030-201003260030-62-81", "https://news.pts.org.tw/article/399503", "https://news.tvbs.com.tw/life/498357"]}
 }

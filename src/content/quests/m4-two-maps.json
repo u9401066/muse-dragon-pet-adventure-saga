@@ -5,6 +5,7 @@
   "grade": 4,
   "thread": "main",
   "act": 3,
+  "remark": {"title": "可以疊起來看的老地圖", "kind": "place", "text": "兩張地圖，河畫在不一樣的地方，臺灣也能玩這種找不同。中央研究院把很多老地圖放到網路上，叫「臺灣百年歷史地圖」。你可以把一張舊的疊在現在的地圖上，調成半透明，看河跑到哪裡去、海邊多了哪些地。裡面有一種叫臺灣堡圖，一九〇四年做的，圖上一公分是地上兩百公尺。請大人幫你開，先找學校，看看那裡以前是什麼。", "sketch": ["老地圖", "現在的地圖", "從前的河", "現在的河"], "sources": ["https://gissrv4.sinica.edu.tw/gis/twhgis.aspx", "https://ndlsearch.ndl.go.jp/rnavi/asia/post_55"]},
   "status": "published",
   "zone": "old-ferry",
   "giver": "補靴子的老兵",

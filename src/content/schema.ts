@@ -306,12 +306,23 @@ const castSchema = z.record(z.string().regex(/^[a-z-]+$/), z.string().min(1).max
 /** 一章一檔 JSON（src/content/story/<chapterId>.json） */
 const curriculumSchema = z.array(z.string().regex(/^[國英數自社健藝綜本] \S+/));
 
+/** 手札小註：用現在的話說出故事裡的事在真實世界是什麼（docs/notes.md）。sources 給審稿看，不顯示給孩子 */
+const remarkSchema = z.object({
+  title: z.string().min(1).max(16), text: z.string().min(60).max(420), sources: z.array(z.string().url()).min(1),
+  /** place 地方與從前、wild 山海鳥獸、why 東西的道理、word 字與話、life 過日子 */
+  kind: z.enum(['place', 'wild', 'why', 'word', 'life']).default('place'),
+  /** 手稿圖 assets/notes/<代號>.webp 上要標的字，由程式疊上去；位置在 assets/notes/marks.json */
+  sketch: z.array(z.string().min(1).max(8)).min(2).max(5).optional(),
+});
+export type Remark = z.infer<typeof remarkSchema>;
+
 export const storyChapterSchema = z
   .object({
     chapterId: z.string().min(1),
     title: z.string().min(1),
     /** 對應的課綱條目，「科 代碼」；給編劇與家長頁用，不顯示給孩子 */
     curriculum: curriculumSchema.optional(),
+    remark: remarkSchema.optional(),
     /** draft 不進正式遊戲 */
     status: z.enum(['draft', 'published']),
     gradeBand: z.tuple([gradeSchema, gradeSchema]),
@@ -386,6 +397,7 @@ export const readingSchema = z
     translation: z.string().min(1).optional(),
     glossary: z.array(z.object({ word: z.string().min(1), meaning: z.string().min(1) })).min(2).max(8),
     questions: z.array(readingQuestionSchema),
+    remark: remarkSchema.optional(),
     /** draft 只存在 repo；verified 才會進遊戲 */
     status: z.enum(['draft', 'verified']),
   })
@@ -619,8 +631,6 @@ export type ZoneObject = Zone['objects'][number] & { /** 遊戲中才加上：�
 
 // ── 託付：支線（docs/story-format.md）──────────────────────────
 
-/** 手札小註：用現在的話說出這個故事在臺灣的真實原型。sources 給審稿看，不顯示給孩子 */
-const remarkSchema = z.object({ title: z.string().min(1).max(16), text: z.string().min(60).max(420), sources: z.array(z.string().url()).min(1) });
 
 /** 一條一檔 JSON（src/content/quests/<questId>.json）；劇本節點與主線相同 */
 
@@ -636,7 +646,6 @@ export const questSchema = z
     curriculum: curriculumSchema.min(1),
     /** main 主線、greywater 灰渡的人、daily 尋常日子、companion 夥伴與龍 */
     thread: z.enum(['main', 'greywater', 'daily', 'companion']),
-    /** 臺灣原型的故事才有 */
     remark: remarkSchema.optional(),
     /** 主線的第幾幕；第一幕寫在 story/ */
     act: z.number().int().min(2).max(16).optional(),
