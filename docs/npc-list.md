@@ -5896,7 +5896,7 @@
 - 姿態與脾氣：嘴巴厲害，什麼都要考人家；認錯也很快
 - 立繪：neutral、sad、smile
 - 地圖：正面立牌一張（先借用 `elder`）
-- 外觀：`a sharp-tongued tiny grandmother of seventy-four, small face with very bright eyes, thin white braid coiled on her head, dark green padded coat, bare feet by a stove, holding a bundle of old letters tied with a blue strip`
+- 外觀：`a sharp-tongued tiny grandmother of seventy-four, small face with very bright eyes, thin white braid coiled on her head, dark green padded coat, bare feet in a tub of warm water, holding a bundle of old letters tied with a blue strip`
 
 第三批沿用的角色：`bart`、`afu`、`afu-wife`、`dana`、`lorren`、`joanna`、`niall`、`kettle-smith`（銅鍋鎮的老鐵匠）、`dirk`、`peg`、`joseph`、`queue-boy`、`broom-mu`、圍藍布巾的巴力（長坡來的鄰居）、約拿（扛空袋子的叔叔）。
 <!-- 六年級支線 結束 -->

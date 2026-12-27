@@ -82,7 +82,7 @@
   "remark": {
     "title": "拐杖要用手撐",
     "kind": "life",
-    "text": "腳受傷要用腋下拐杖，高度得請醫護人員調整。站好以後，拐杖上面和腋下中間，要留兩根手指頭那麼寬。手自然垂下來，握把差不多就在手腕旁邊。走路的時候，用手把身體撐起來，不要把腋下壓在拐杖上，那裡有很重要的神經，壓久了，手會發麻。同學的拐杖不是玩具，不要借來玩。看到拿拐杖的人過來，替他擋一下門，把地上的水擦乾，就幫上大忙了。",
+    "text": "腳受傷的人，有時候要用腋下拐杖。真的受傷，要用醫院或醫療器材行的，不要自己做，高度也請醫護人員調整。站好以後，拐杖上面和腋下中間，要留兩根手指頭那麼寬。手自然垂下來，握把差不多就在手腕旁邊。走路的時候，用手把身體撐起來，不要把腋下壓在拐杖上，那裡有很重要的神經，壓久了，手會發麻。同學的拐杖不是玩具，不要借來玩，也不要學人家走路的樣子。看到拿拐杖的人過來，替他擋一下門，把地上的水擦乾，就幫上大忙了。",
     "sketch": [
       "留兩根手指",
       "手撐著",
@@ -104,8 +104,8 @@
     "a02": {
       "type": "line",
       "speaker": "dana",
-      "text": "第一支，爸爸往右邊歪。第二支，往左邊歪。第三支，他連搆都搆不到。……我想知道是誰的眼睛這麼不準。",
-      "en": "With the first one, my father leans to the right. With the second one, he leans to the left. He can't even reach the top of the third one. I'd like to know whose eyes are this bad.",
+      "text": "第一支，爸爸往右邊歪。第二支，往左邊歪。第三支，他夾都夾不進去。……我想知道是誰的眼睛這麼不準。",
+      "en": "With the first one, my father leans to the right. With the second one, he leans to the left. And the third one is so tall that it won't even go under his arm. I'd like to know whose eyes are this bad.",
       "listen": "leans",
       "next": "a03"
     },
@@ -141,7 +141,7 @@
     "p01": {
       "type": "passage",
       "title": "丹娜寫的，爸爸和三支拐杖",
-      "text": "【早上】\n柱子旁邊多了一支。一百一十七公分。頭上綁著藍色的布，綁了五個結，每一個都很用力。手握的地方磨過，好滑，一根刺也沒有，一定磨了很久。\n爸爸試了一下，往右邊歪。媽媽說他好像在偷看隔壁的鍋子。\n\n【中午】\n又多一支。一百二十八公分。沒有綁布，握的地方刻了一條一條的，怕手滑。旁邊的地上有木屑，還有一條繩子，是綁空袋子用的那一種。\n爸爸往左邊歪。這次像在偷看另外一邊的鍋子。\n\n【太陽快下山】\n又多一支。一百七十六公分。很直，本來是掃把的柄。頭上釘了一塊木頭，包著抹布，抹布洗過，摺得四四方方，一點也不皺。\n爸爸問，這是給誰的？\n\n【我問爸爸，今天有誰來看過他】\n很多人。戴藍布巾的巴力伯伯，天還沒有亮就來了，爸爸躺著，縮起來在睡覺，伯伯站了一下，沒有說話。\n約拿叔叔，早上端湯來。爸爸坐著，背靠柱子。\n喬安阿姨，巡夜的時候來過，外面沒有月亮。\n爸爸說，他每次張開眼睛，都有人在看他的腳，看得很仔細。他以為他們在想，要怎麼罵他。\n\n【我們家的人怎麼說】\n弟弟說，爸爸不管用哪一支，都像在跳舞。\n妹妹說，第三支可以拿來晒衣服，她算過，一次晒六件。\n小栗說他也要一支。\n爸爸說不用麻煩，他用爬的去就好了。媽媽說，你敢。\n說完她就笑了。媽媽上一次笑，是還沒有搬那兩袋以前，我記得是在排隊，有一隻狗也在排隊的那天。",
+      "text": "【早上】\n柱子旁邊多了一支。一百一十七公分。頭上綁著藍色的布，綁了五個結，每一個都很用力。手握的地方磨過，好滑，一根刺也沒有，一定磨了很久。\n爸爸試了一下，往右邊歪。媽媽說他好像在偷看隔壁的鍋子。\n\n【中午】\n又多一支。一百二十八公分。沒有綁布，握的地方刻了一條一條的，怕手滑。旁邊的地上有木屑，還有一條繩子，是綁空袋子用的那一種。\n爸爸往左邊歪。這次像在偷看另外一邊的鍋子。\n\n【太陽快下山】\n又多一支。一百七十六公分。很直，本來是掃把的柄。頭上釘了一塊木頭，包著抹布，抹布洗過，摺得四四方方，一點也不皺。\n爸爸問，這是給誰的？\n\n【我問爸爸，今天有誰來看過他】\n很多人。戴藍布巾的巴力伯伯，昨天半夜，爸爸的腿剛接好就來了。爸爸躺著，縮起來在睡覺，伯伯站了一下，沒有說話。\n約拿叔叔，早上端湯來。爸爸坐著，背靠柱子。\n喬安阿姨，巡夜的時候來過，一手掃把，一手抹布。外面沒有月亮。\n爸爸說，他每次張開眼睛，都有人在看他的腳，看得很仔細。他以為他們在想，要怎麼罵他。\n\n【我們家的人怎麼說】\n弟弟說，爸爸不管用哪一支，都像在跳舞。\n妹妹說，第三支可以拿來晒衣服，她算過，一次晒六件。\n小栗說他也要一支。\n爸爸說不用麻煩，他用爬的去就好了。媽媽說，你敢。\n說完她就笑了。媽媽上一次笑，是還沒有搬那兩袋以前，我記得是在排隊，有一隻狗也在排隊的那天。",
       "questions": [
         {
           "id": "q6-short-crutch-p01-1",
@@ -151,7 +151,7 @@
             "煮湯的太太，因為棚子裡有很多抹布",
             "喬安，掃把和摺好的抹布都像她的",
             "約拿，因為他來過，又常常帶著繩子",
-            "巴力，因為他天還沒有亮就來過了"
+            "巴力，因為他半夜就來看過爸爸了"
           ],
           "answer": 1,
           "explanation": "掃把柄、洗過又摺得四四方方的抹布，正是喬安每天用的東西。她巡夜的時候也來過，那時候沒有月亮。"
@@ -208,15 +208,15 @@
     },
     "b03": {
       "type": "narration",
-      "text": "他說他排第三個，排到現在，每天就是抱著袋子等，手上沒有事做，心裡就會一直想。做一支拐杖，那個下午過得特別快。丹娜問他為什麼不寫名字，他抓抓頭，說他本來要寫的，寫了怕人家不好意思不用。",
-      "en": "He has been third in line for so long, he says, and he does nothing all day but wait. When he made the crutch, the afternoon went by quickly. \"Why didn't you put your name on it?\" asks Dana. He scratches his head. \"Because then your father would have to use it,\" he says.",
+      "text": "他說他排第三個，排到現在，每天就是抱著袋子等，手上沒有事做，心裡就會一直想。做一支拐杖，那個上午過得特別快。丹娜問他為什麼不寫名字，他抓抓頭，說他本來要寫的，寫了怕人家不好意思不用。",
+      "en": "He has been third in line for so long, he says, and he does nothing all day but wait. When he made the crutch, the morning went by quickly. \"Why didn't you put your name on it?\" asks Dana. He scratches his head. \"Because then your father would have to use it,\" he says.",
       "listen": "quickly",
       "next": "b04"
     },
     "b04": {
       "type": "narration",
       "text": "再過去第二堆火，就是巴力。他的嗓門平常隔著五堆火都聽得見，今天坐在那裡，很小聲地在喝湯。看見你手上那支綁藍布的拐杖，他把脖子上的布巾往衣服裡塞，塞了兩次。那條布巾好像比昨天短。",
-      "en": "Barry is sitting by the second fire. He is the man with the blue scarf. You can usually hear him five fires away, but today he is drinking his soup very quietly. When he sees the crutch with the blue cloth on it, he pushes his scarf down inside his coat. It looks shorter than it did yesterday.",
+      "en": "Barry is sitting two fires away. He is the man with the blue scarf. You can usually hear him from the far end of the square, but today he is drinking his soup very quietly. When he sees the crutch with the blue cloth on it, he pushes his scarf down inside his coat. It looks shorter than it did yesterday.",
       "listen": "usually",
       "next": "b05"
     },
@@ -317,8 +317,8 @@
     },
     "c05": {
       "type": "narration",
-      "text": "要兩支一樣高的，都要一百三十九公分。現在有的是一百一十七、一百二十八、一百七十六，沒有一支對。三個人圍著三支拐杖，好像在看一鍋煮壞的湯。你把它們排在地上，一頭對齊，先看最長的那一支。",
-      "en": "You need two crutches, and both must be one hundred and thirty-nine centimeters long. You have one hundred and seventeen, one hundred and twenty-eight, and one hundred and seventy-six. You lay them side by side on the ground and look at the longest one first.",
+      "text": "要兩支一樣高的，都要一百三十九公分。現在有一百一十七、一百二十八、一百七十六，沒有一支對。一百二十八那支，喬安摸到中間有一條裂紋，說撐人會斷，先放旁邊。你把剩下兩支排在地上，一頭對齊，先看最長的那一支。",
+      "en": "You need two crutches, and both must be one hundred and thirty-nine centimeters long. You have one hundred and seventeen, one hundred and twenty-eight, and one hundred and seventy-six. But Joanna finds a crack in the middle one. \"This would break under him,\" she says, and she puts it aside. You lay the other two on the ground and look at the longest one first.",
       "listen": "centimeters",
       "next": "c06"
     },
@@ -342,15 +342,15 @@
     },
     "c06x": {
       "type": "narration",
-      "text": "兩支八十八，羅倫要趴著才能用。約拿已經把鋸子拿起來了，聽你這樣說，又放下去。他說，那還要再接上去，兩支都要接，兩支都不牢。你重新看了一次地上的三個數目，想辦法只要接一支就好。",
-      "en": "Two short ones of eighty-eight? Lorren would have to walk on his knees! \"Then we'd have to add a piece to both of them,\" says Yona. \"And neither one would be strong.\" You look at the three numbers again. Maybe you only need to add something to one of them.",
+      "text": "兩支八十八，羅倫要趴著才能用。約拿已經把鋸子拿起來了，聽你這樣說，又放下去。他說，那還要再接上去，兩支都要接，兩支都不牢。你重新看了一次地上的數目，想辦法只要接一支就好。",
+      "en": "Two short ones of eighty-eight? Lorren would have to walk on his knees! \"Then we'd have to add a piece to both of them,\" says Yona. \"And neither one would be strong.\" You look at the numbers again. Maybe you only need to add something to one of them.",
       "listen": "neither",
       "next": "c06"
     },
     "c06y": {
       "type": "narration",
-      "text": "小龍馬上點頭，抱著拐杖不放。煮湯的太太看看牠，又看看她剛洗好、重新晾上去的六條抹布，說：「不行。」喬安也說，新砍的木頭還是溼的，乾了會彎，最好用現成的。小龍很慢很慢地把拐杖還給你。",
-      "en": "The dragon nods at once and hugs the crutch. The soup lady looks at him. Then she looks at her six clean towels. \"No,\" she says. \"And fresh wood is still wet,\" says Joanna. \"It bends when it dries. We should use what we've got.\" Very slowly, the dragon gives it back.",
+      "text": "小龍馬上點頭，抱著拐杖不放。煮湯的太太擋在她剛洗好、重新晾上去的六條抹布前面，說：「不行。」喬安也說，新砍的木頭還是溼的，乾了會彎，最好用現成的。小龍把拐杖還給你，一次還一點點。",
+      "en": "The dragon nods at once and hugs the crutch. The soup lady steps in front of her six clean towels. \"No,\" she says. \"And fresh wood is still wet,\" says Joanna. \"It bends when it dries. We should use what we've got.\" The dragon gives it back, a little bit at a time.",
       "listen": "bends",
       "next": "c06"
     },
@@ -395,8 +395,8 @@
     },
     "c09": {
       "type": "narration",
-      "text": "只有布綁不住，還要夾板。約拿看看自己做的那一支，一百二十八公分，不上不下，用不到。他吸了一口氣，自己拿起鋸子，把它鋸成兩個握把、三片夾板。鋸第一下的時候，他把眼睛閉起來，喬安叫他張開。",
-      "en": "Cloth alone won't hold it. It needs strips of hard wood all around. Yona looks at his own crutch. It is no use to anyone now. He takes a deep breath, picks up the saw, and cuts it into two handles and three strips. He closes his eyes for the first cut. \"Open them!\" says Joanna.",
+      "text": "只有布綁不住，還要夾板。約拿那支有裂紋，兩頭的木頭還是好的。他吸了一口氣，自己拿起鋸子，避開裂紋，把它鋸成三片夾板，再替掃把柄那支鋸一個握把。鋸第一下的時候，他把眼睛閉起來，喬安叫他張開。",
+      "en": "Cloth alone won't hold it. It needs strips of hard wood all around. Yona's crutch has a crack in it, but both ends are still good. He takes a deep breath, picks up the saw, and cuts out three strips, and a handle for the other crutch. He closes his eyes for the first cut. \"Open them!\" says Joanna.",
       "listen": "strips",
       "next": "c10"
     },
@@ -472,7 +472,7 @@
     },
     "e02a": {
       "type": "narration",
-      "text": "巴力進來了，坐在草床旁邊的凳子上。兩個人坐了半天，一句話也沒有，丹娜數著，端湯的人來了又走，走了又來，一共三趟。後來羅倫拿起另外一支，看看上面的握把，說這個刻得好醜。巴力伸過頭去看，說，真的，好醜。",
+      "text": "巴力進來了，坐在草床旁邊的凳子上。兩個人坐了半天，一句話也沒有，丹娜數著，端湯的人來了又走，走了又來，一共三趟。後來羅倫拿起另外一支，指著上面的握把，說這個刻得好醜。巴力伸過頭去看，說，真的，好醜。",
       "en": "Barry comes in and sits on the stool by the bed. For a long time, neither of them says a word. Dana counts three rounds of soup. Then Lorren picks up the other crutch and looks at the handle. \"This is ugly work,\" he says. Barry leans over. \"You're right,\" he says. \"It really is ugly.\"",
       "listen": "ugly",
       "next": "e03a"
@@ -509,15 +509,15 @@
     },
     "e04": {
       "type": "narration",
-      "text": "三支拐杖，最後變成一對，還剩下一小截木頭。小栗把它要走了，說小龍也要有。他請丹娜在上面刻了一條線，刻在他自己的肩膀那麼高。小龍很認真地撐著它走了一圈，彎著腰，彎得比羅倫還低，說好用。",
-      "en": "Three crutches have turned into two, and one small piece is left over. Little Chestnut wants it for the dragon. Dana cuts a mark on it, just as high as his own shoulder. The dragon has to bend almost to the ground to use it. \"It's perfect,\" he says.",
+      "text": "三支拐杖，最後變成一對，還剩下一小截木頭。小栗把它要走了，說小龍也要有。他請丹娜在上面刻了一條線，剛好到他自己的膝蓋那麼高。小龍很認真地撐著它走了一圈，彎著腰，彎得比羅倫還低，說好用。",
+      "en": "Three crutches have turned into two, and one small piece is left over. Little Chestnut wants it for the dragon. Dana cuts a mark on it, just as high as his own knee. The dragon has to bend almost to the ground to use it. \"It's perfect,\" he says.",
       "listen": "perfect",
       "next": "e05"
     },
     "e05": {
       "type": "narration",
-      "text": "過了幾天，有一位扭到腳的阿伯來問，拐杖可不可以借。煮湯的太太請人在柱子旁邊釘了一個架子，長的短的都收，上面刻高度，用完放回來。每一支都有人量過，站著量，量三次。喬安的掃把也換了新柄，她說新的比較短，比較順手。",
-      "en": "A few days later, an old man with a bad ankle asks if he can borrow a crutch. So they put up a rack beside the shed. Each crutch has a number on it that tells you how long it is. And each one was measured three times, with the person standing up.",
+      "text": "過了幾天，有一位扭到腳的阿伯來問，拐杖可不可以借。煮湯的太太請人在柱子旁邊釘了一個架子，長的短的都收，上面刻高度，用完放回來。要借的人先站好，量三次，再挑一支。喬安的掃把也換了新柄，她說新的比較短，比較順手。",
+      "en": "A few days later, an old man with a bad ankle asks if he can borrow a crutch. So they put up a rack beside the shed. Each crutch has a number on it that tells you how long it is. But first you have to stand up straight and be measured, three times.",
       "listen": "ankle",
       "next": "e06"
     },

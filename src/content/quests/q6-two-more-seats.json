@@ -55,7 +55,7 @@
   "remark": {
     "title": "還沒出生就聽過了",
     "kind": "why",
-    "text": "媽媽肚子裡的小孩，大約到了第三十個星期，耳朵和腦袋裡聽聲音的地方就長好了。研究的人請剛出生一兩天的嬰兒聽聲音，用吸奶嘴的快慢，看他們有什麼反應。結果他們分得出媽媽平常說的話，跟沒有聽過的外國話。所以家裡要是有還沒出生的弟弟妹妹，現在就可以跟他說說話，念故事給他聽。他聽不懂你在講什麼，不過等他出來，你的聲音就不算陌生了。",
+    "text": "媽媽肚子裡的小孩，大約到了第三十個星期，耳朵和腦袋裡聽聲音的地方就長好了。研究的人請剛出生一兩天的嬰兒聽聲音，用吸奶嘴的快慢，看他們有什麼反應。結果媽媽平常說的話裡的聲音，跟沒有聽過的外國話的聲音，他們分得出來。所以家裡要是有還沒出生的弟弟妹妹，現在就可以跟他說說話，念故事給他聽。他聽不懂你在講什麼，不過等他出來，你的聲音就不算陌生了。",
     "sketch": [
       "三十個星期",
       "講故事",
@@ -129,7 +129,7 @@
     "p01": {
       "type": "passage",
       "title": "給弟弟的書",
-      "text": "第一頁。青蛙不可以放進媽媽的鞋子。爸爸的可以，他穿以前會先看。\n\n第二頁。哥哥的東西，要先問再拿。哥哥說不行，就過一下再問一次。\n\n第三頁。領糧要早點來。我天還沒有亮就來了，還是排到六百三十三。\n\n第四頁。尿床不要說是狗。狗會難過。\n\n第五頁。人家問你幾歲，就用手比。比錯了也沒有關係，他們會笑，然後給你東西吃。\n\n第六頁。打雷的時候，媽媽的左邊是我的，你可以睡右邊。要是你們兩個一起來，一個去睡爸爸那邊。爸爸會打呼，比打雷還大聲，所以就聽不到打雷了。\n\n第六頁的後面。要是媽媽那天很累，就都去爸爸那邊，用被子把耳朵包起來。我試過，很熱，可是有用。\n\n第七頁。不要跟別人說你有三個弟弟。他們會去數。\n\n第八頁。掉下來的牙齒，下面的丟到屋頂上，上面的丟到床底下。丟反了會怎麼樣，我不知道，我沒有試過。\n\n第九頁。有人欺負你，來跟我說。要是我不在，去找賣掃把的老木。要找對，有兩個。\n\n第十頁。\n（這一頁沒有字，畫了三個人手牽手。中間最大的那一個，頭髮亂亂的。左邊和右邊各一個小的，沒有畫眼睛，旁邊寫：「等看到再畫。」）",
+      "text": "第一頁。青蛙不可以放進媽媽的鞋子。爸爸的可以，他穿以前會先看。\n\n第二頁。哥哥的東西，弟弟要先問再拿。哥哥說不行，就過一下再問一次。\n\n第三頁。領糧要早點來。我天還沒有亮就來了，還是排到六百三十三。\n\n第四頁。尿床不要說是狗。狗會難過。\n\n第五頁。人家問你幾歲，就用手比。比錯了也沒有關係，他們會笑，然後給你東西吃。認識的人給的才可以拿，不認識的，先問媽媽。\n\n第六頁。打雷的時候，媽媽的左邊是我的，弟弟睡右邊。要是你們兩個一起來，一個去睡爸爸那邊。爸爸會打呼，比打雷還大聲，所以就聽不到打雷了。\n\n第六頁的後面。要是媽媽那天很累，就都去爸爸那邊，用被子把耳朵包起來。我試過，很熱，可是有用。\n\n第七頁。不要跟別人說你有三個弟弟。他們會去數。\n\n第八頁。掉下來的牙齒，下面的丟到屋頂上，上面的丟到床底下。丟反了會怎麼樣，我不知道，我沒有試過。\n\n第九頁。有人欺負你，來跟我說。要是我不在，去找賣掃把的老木。要找對，有兩個。\n\n第十頁。\n（這一頁沒有字，畫了三個人手牽手。中間最大的那一個，頭髮亂亂的。左邊和右邊各一個小的，沒有畫眼睛，旁邊寫：「等看到再畫。」）",
       "questions": [
         {
           "id": "q6-two-more-seats-p01-1",
@@ -175,7 +175,7 @@
     },
     "a09": {
       "type": "narration",
-      "text": "你念完第九頁，阿伯笑到坐在地上，也不管有沒有位子了。大家搶著說自己小時候尿床，都說是誰。有人說是貓，有人說是下雨。阿伯等大家都講完了，才擦擦眼睛，把手舉起來。",
+      "text": "你念完第九頁，阿伯笑到坐在地上，也不管有沒有位子了。大家搶著說自己小時候尿床，都賴給誰。有人說是貓，有人說是下雨。阿伯等大家都講完了，才擦擦眼睛，把手舉起來。",
       "en": "By page nine, the old man is sitting on the ground and laughing, and he has forgotten all about the logs. Everyone wants to say who wet the bed at their house. \"It was the cat.\" \"It was the rain.\" The old man waits until they have all finished. Then he wipes his eyes and puts up his hand.",
       "next": "a09b"
     },
@@ -247,7 +247,7 @@
     },
     "a17": {
       "type": "narration",
-      "text": "教到第三頁的時候，他站起來，把一塊木頭推到弟弟屁股底下。另外一塊，他抱著走了一圈，走到阿伯面前放下來。他說只是借喔。他跟人家要了炭筆，在兩塊木頭上都寫了兩個字，「先借」，寫完，自己再描一次。",
+      "text": "剛才教到第三頁的時候，他就站起來過，把一塊木頭推到弟弟屁股底下。另外一塊，他抱著走了一圈，走到阿伯面前放下來。他說只是借喔。他跟人家要了炭筆，在兩塊木頭上都寫了兩個字，「先借」，寫完，自己再描一次。",
       "en": "Before that, at page three, he got up and pushed one of the logs under his little brother. He picked up the other one, walked once around the fire, and put it down in front of the old man. \"It's only for now,\" he told him. He wrote the same thing on both logs. \"On loan.\"",
       "listen": "loan",
       "next": "a18"
@@ -284,16 +284,16 @@
     },
     "b03": {
       "type": "narration",
-      "text": "男孩想了很久，問那可不可以換。媽媽說不可以。他又問，妹妹會不會放青蛙，媽媽說她自己小時候放過，放了三隻。男孩的眼睛亮了起來。他跑去把冊子拿來，從第一頁開始，看到「弟弟」兩個字就畫掉，畫得很認真。",
-      "en": "He thinks about this. \"Can we change it?\" he asks. \"No,\" says his mother. \"Do sisters put frogs in shoes?\" \"I did,\" she says. \"Three of them.\" His eyes light up. He runs to get his book. Then he starts at page one, and every time he finds the word \"brother,\" he crosses it out.",
+      "text": "男孩想了很久，問那可不可以換。媽媽說不可以。他又問，妹妹會不會放青蛙，媽媽說她自己小時候放過，放了三隻。男孩的眼睛亮了起來。他跑去把冊子拿來，從第一頁開始，看到「弟弟」兩個字就停下來，畫掉，畫得很認真。",
+      "en": "He thinks about this. \"Can we change it?\" he asks. \"No,\" says his mother. \"Do sisters put frogs in shoes?\" \"I did,\" she says. \"Three of them.\" His eyes light up. He runs to get his book. Then he starts at page one, and when he finds the word \"brother,\" he stops and crosses it out.",
       "listen": "crosses",
       "next": "b04"
     },
     "b04": {
       "type": "narration",
-      "text": "他在旁邊改成「你」。哥哥的東西，你要先問再拿。打雷的時候，你可以睡右邊。改完，他把第十頁翻出來，在三個人旁邊再畫一個，畫得小小的，頭髮很亂，有眼睛。他弟弟趴在他背上看，說這個人好像馬鈴薯。",
-      "en": "He writes \"you\" in its place. When he is done, he turns to the picture on the last page and draws one more person. This one is small, with messy hair, and it has eyes. His little brother leans on his back and looks at it for a while. \"He looks like a potato,\" he says.",
-      "listen": "place",
+      "text": "他在旁邊改成「你」。哥哥的東西，你要先問再拿。打雷的時候，你睡右邊。第七頁那一個，他想了一下，留著。改完，他翻到第十頁，把沒有眼睛的小人擦掉一個，在自己旁邊畫了一個新的，頭髮很亂，有眼睛。弟弟趴在他背上看，說這個人好像馬鈴薯。",
+      "en": "He writes \"you\" in its place. When he is done, he turns to the picture on the last page. He rubs out one of the two without eyes. Then he draws a new one, right next to himself. This one has messy hair, and it has eyes. His little brother leans on his back and looks at it for a while. \"He looks like a potato,\" he says.",
+      "listen": "rubs",
       "next": "b05"
     },
     "b05": {
@@ -315,7 +315,7 @@
       "type": "ending",
       "endingId": "seats-on-loan",
       "title": "春天會來一個",
-      "entry": "第二十三圈的男孩替還沒出生的弟弟占了兩個位子，還寫了一本冊子要教他們。已經生出來的那個弟弟，在旁邊的地上坐了三天。後來兩塊木頭都先借人了。春天會來一個，說不定是妹妹，冊子上的「弟弟」全部改成「你」。",
+      "entry": "第二十三圈的男孩替還沒出生的弟弟占了兩個位子，還寫了一本冊子要教他們。已經生出來的那個弟弟，在旁邊的地上坐了三天。後來兩塊木頭都先借人了。春天會來一個，說不定是妹妹，哥哥把冊子上的「弟弟」改成了「你」。",
       "rewards": [
         {
           "kind": "coins",

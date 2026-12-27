@@ -75,7 +75,7 @@
       "object": "soup-shed",
       "ending": "stick-today",
       "talk": [
-        "大鍋旁邊多了一個小鍋，蓋著蓋子，上面放一顆洋蔥。煮湯的太太說，那是給路上的人留的，誰偷掀，誰就要負責剝全部的洋蔥。"
+        "大鍋旁邊多了一個小鍋，坐在小火上，蓋著蓋子，上面放一顆洋蔥。煮湯的太太說，那是給路上的人留的，誰偷掀，誰就要負責剝全部的洋蔥。"
       ]
     },
     {
@@ -101,7 +101,7 @@
   "remark": {
     "title": "芋頭會咬人",
     "kind": "life",
-    "text": "芋頭的皮和黏液裡有很細的針狀結晶，叫做草酸鈣，沾到手會又癢又刺。削以前，芋頭和手都不要弄溼，請大人戴手套來削。也可以整顆帶皮煮熟，再剝皮。煮熟以後，會讓人發癢的東西就破壞掉了，所以芋頭一定要煮熟才吃。",
+    "text": "芋頭的皮和黏液裡有很細的針狀結晶，叫做草酸鈣，沾到手會又癢又刺。削以前，芋頭和手都不要弄溼，請大人戴手套來削。也可以整顆帶皮煮熟，放涼一點，再剝皮。煮熟以後，會讓人發癢的東西就破壞掉了，所以芋頭一定要煮熟才吃。",
     "sketch": [
       "戴手套",
       "不要先沾水",
@@ -263,7 +263,7 @@
     },
     "b07a": {
       "type": "narration",
-      "text": "阿婆很滿意，把最厚的一雙拿出來。穿綠背心的先生抓抓頭，說他只有兩支。阿婆看看他的腳，兩隻鞋都開口了，腳趾頭露在外面。她說，那先欠一支，欠的那一支，幫她把毛線捲好。他坐下來捲，捲得比她自己捲的還要圓。",
+      "text": "阿婆很滿意，把最厚的一雙拿出來。穿綠背心的先生說他只有兩支。阿婆低頭一看，他兩隻鞋都開口了，腳趾頭露在外面。她說，那先欠一支，欠的那一支，幫她把毛線捲好。他坐下來捲，捲得比她自己捲的還要圓。",
       "en": "\"Three it is,\" says the old woman, and she takes out her thickest pair. \"But I've only got two,\" says the man. She looks at his shoes. His toes are sticking out. \"You can owe me one,\" she says. \"Wind up my wool for me, and we'll call it even.\" He is very good at it.",
       "listen": "thickest",
       "next": "t01"
@@ -277,8 +277,8 @@
     },
     "t01": {
       "type": "tale",
-      "title": "公證人的一個下午",
-      "text": "那天下午，你當了三個小時的公證人。\n\n第一件，有人要用一首歌換一支籤。他唱了，唱得很認真，唱到第二段，旁邊的驢子走掉了。出籤的人說不換了，唱歌的人說歌都唱完了，又不能收回來。你抓了半天頭，請他只收半支。半支籤怎麼給？小龍說牠可以幫忙咬。後來兩個人說好，籤算出籤的人的，不過傍晚那一勺湯，他們一人喝半勺。小龍有一點失望。\n\n第二件，有一個小女孩要用三隻蚱蜢換梳子，她說是新鮮的。阿婆說不要，她怕那個東西跳。小女孩說，那兩隻就好。\n\n第三件比較難。兩個兄弟合起來有五支籤，剛好可以借一個晚上的棉被。哥哥出三支，弟弟出兩支，晚上棉被要怎麼蓋？哥哥說他要蓋五分之三。弟弟說好，不過他要腳那一邊，因為他的腳比較冷。兩個人真的拿手掌去量棉被，量好了，在中間放一條繩子。大叔在旁邊看到後來，忍不住說，你們兩個靠在一起睡，不就都有一床了嗎？\n\n兩兄弟你看我，我看你。\n\n「可是他會踢人。」他們一起說。\n\n後來你抬起頭，發現布的兩邊越坐越長。有人擺出自己編的草鞋，有人說他會補鍋子，換兩支籤，沒有籤也可以，幫他抓背也可以。插籤在帽子上的先生也來了，他說他哪裡都不換，他就是喜歡有一支。大家問他，那你怎麼不喝湯？他說他不喜歡芋頭。\n\n你從口袋裡找手帕，要擦手上的墨，摸到一個硬硬的東西。細細的，一根手指長。\n\n是昨天中午巴特給你的那一支。你昨天晚上寫名字寫到忘了喝，今天也沒有拿出來用。你摸了摸它，想說，留著也好，哪一天特別餓的時候，還有這一支。\n\n你把它放回口袋最裡面，心裡覺得很舒服。然後你叫下一個。",
+      "title": "評理的一個下午",
+      "text": "那天下午，你當了三個小時評理的人。\n\n第一件，有人要用一首歌換一支籤。他唱了，唱得很認真，唱到第二段，旁邊的驢子走掉了。出籤的人說不換了，唱歌的人說歌都唱完了，又不能收回來。你抓了半天頭，請他只收半支。半支籤怎麼給？小龍說牠可以幫忙咬。後來兩個人說好，籤算出籤的人的，不過傍晚那一勺湯，他們一人喝半勺。小龍有一點失望。\n\n第二件，有一個小女孩要用三隻蚱蜢換梳子，她說是新鮮的。阿婆說不要，她怕那個東西跳。小女孩說，那兩隻就好。\n\n第三件比較難。兩個兄弟合起來有五支籤，剛好可以借一個晚上的棉被。哥哥出三支，弟弟出兩支，晚上棉被要怎麼蓋？哥哥說他要蓋五分之三。弟弟說好，不過他要腳那一邊，因為他的腳比較冷。兩個人真的拿手掌去量棉被，量好了，在中間放一條繩子。大叔在旁邊看到後來，忍不住說，你們兩個靠在一起睡，不就都有一床了嗎？\n\n兩兄弟你看我，我看你。\n\n「可是他會踢人。」他們一起說。吵到後來，棉被沒有借，籤各自收回去了。\n\n後來你抬起頭，發現布的兩邊越坐越長。有人擺出自己編的草鞋，有人說他會補鍋子，換兩支籤，沒有籤也可以，幫他抓背也可以。插籤在帽子上的先生也來了，他說他哪裡都不換，他就是喜歡有一支。大家問他，那你怎麼不喝湯？他說他不喜歡芋頭。\n\n你從口袋裡找手帕，要擦手上的墨，摸到一個硬硬的東西。細細的，一根手指長。\n\n是昨天中午巴特給你的那一支。你昨天晚上寫名字寫到忘了喝，今天也沒有拿出來用。你摸了摸它，想說，留著也好，哪一天特別餓的時候，還有這一支。\n\n你把它放回口袋最裡面，心裡覺得很舒服。然後你叫下一個。",
       "next": "b08"
     },
     "b08": {
@@ -305,8 +305,8 @@
     },
     "c03": {
       "type": "narration",
-      "text": "你請大家先不要倒進嘴巴，把籤全部交過來，連已經喝掉的也算。小龍一支一支排在木板上，十支一排，排了二十九排，還多七支。二百九十七支。站在最後面的那個小孩踮起腳看鍋子，他拿著碗的手慢慢放下去，沒有說話。",
-      "en": "You ask everyone to wait, and you collect all the sticks, even the ones that have been used. The dragon lays them on a board in rows of ten. There are twenty-nine rows, and seven more. That makes two hundred and ninety-seven! At the very end of the line, a little boy looks into the pot and lowers his bowl.",
+      "text": "你請大家先不要倒進嘴巴，把籤全部交過來，連已經換了湯的也算。小龍一支一支排在木板上，十支一排，排了二十九排，還多七支。二百九十七支。站在最後面的那個小孩踮起腳看鍋子，他拿著碗的手慢慢放下去，沒有說話。",
+      "en": "\"Please don't drink yet,\" you tell everyone. You collect all the sticks, even from the people who already have their soup. The dragon lays them out in rows of ten. There are twenty-nine rows, and seven more. That makes two hundred and ninety-seven! At the very end of the line, a little boy looks into the pot and lowers his bowl.",
       "listen": "collect",
       "next": "c04"
     },
@@ -341,7 +341,7 @@
     },
     "c08": {
       "type": "narration",
-      "text": "話傳得比湯還快。你看見阿福的太太端著空碗站在隊伍裡，前面的人往前移了一步，後面的人往後退了一步，她的兩邊就空出來了。她看看左邊，看看右邊，把碗抱在胸前，自己走出隊伍，往麥子車那邊去了。",
+      "text": "話傳得比湯還快。你看見阿福的太太端著空碗站在隊伍裡，前面的人往前移了一步，後面的人往後退了一步，她的兩邊就空出來了。她往前後各看了一眼，把碗抱在胸前，自己走出隊伍，往麥子車那邊去了。",
       "en": "The news travels fast. You see Afu's wife in the line with her empty bowl. The person in front of her takes a step forward, and the one behind her takes a step back. She looks around. Then she holds her bowl close and walks away from the line by herself.",
       "listen": "herself",
       "next": "c09"
@@ -355,9 +355,9 @@
     },
     "d01": {
       "type": "narration",
-      "text": "麥子車旁邊坐著兩個人。阿福正在把自己的那碗湯倒一半給他太太，倒得很小心。地上有一小堆竹屑，掃得整整齊齊，小刀就放在旁邊，根本沒有藏。你還沒有開口，他就站起來，問你是不是也肚子餓。",
-      "en": "Afu and his wife are sitting beside the cart. He is pouring half of his own soup into her bowl. There is a neat little pile of bamboo dust on the ground, and his knife is lying next to it. He hasn't hidden anything. Before you can speak, he asks if you are hungry, too.",
-      "listen": "pouring",
+      "text": "麥子車旁邊坐著兩個人。阿福把自己的湯倒一半到他太太的碗裡，叫她先喝，她叫他先喝，兩個人都還沒有喝。地上有一小堆竹屑，掃得整整齊齊，小刀就放在旁邊，根本沒有藏。你還沒有開口，他就站起來，問你是不是也肚子餓。",
+      "en": "Afu and his wife are sitting beside the cart. He has poured half of his soup into her bowl. \"You first,\" he says. \"No, you first,\" she says, so nobody has drunk any. There is a neat little pile of bamboo dust on the ground, and his knife is lying next to it. He hasn't hidden anything. Before you can speak, he asks if you are hungry, too.",
+      "listen": "poured",
       "next": "d02"
     },
     "d02": {
@@ -375,8 +375,8 @@
     },
     "d04": {
       "type": "narration",
-      "text": "他一點也不怕，還問你要不要再多削幾支。你跟希爾薇看著對方。小龍把尾巴收起來，很小聲地說，偷東西的人都會說沒有，他怎麼說有。你問阿福，是誰請他削的。他抓抓頭，想了好久，臉有一點紅。",
-      "en": "He is not afraid at all. He even offers to make some more. You and Sylvie look at each other. \"Thieves always say no,\" whispers the dragon. \"Why did he say yes?\" You ask Afu who told him to do it. He scratches his head and thinks for a long time.",
+      "text": "他一點也不怕，還問你要不要再多削幾支。小龍很小聲地說，偷東西的人都會說沒有，他怎麼說有。你問阿福，剛才巴特喊了三次，怎麼不答應？他說他聽見了，這名字才用了幾天，他還在想，那個阿福怎麼不趕快出來。你又問是誰請他削的，他想了好久。",
+      "en": "He is not afraid at all. He even offers to make some more. \"Don't thieves always say no?\" whispers the dragon. \"Why didn't you answer when Bart called you?\" you ask. \"I heard him,\" says Afu. He got that name only a few days ago. \"I was wondering why this Afu didn't come.\" Then you ask who told him to make the sticks, and he thinks for a long time.",
       "listen": "thieves",
       "next": "d05"
     },
@@ -444,7 +444,7 @@
     "p02": {
       "type": "passage",
       "title": "巴特柱子上的木板",
-      "text": "【巴特寫的】\n\n九月十八日。\n還沒有籤。二百四十勺，排兩次的人喝掉一半。最後一個小孩只喝到一湯匙，他跟我說謝謝。我不想再聽到那樣的謝謝，明天開始用籤。\n\n九月十九日。\n中午，發出去二百四十支。傍晚，收回二百支。\n湯剩下四十勺，倒給小孩分掉了，小孩很高興。\n竹筒看起來空空的。大概有人掉進湯裡了，明天撈撈看。\n晚上請人補到滿，數過，二百四十。\n手痛。去找一位大哥幫忙，他一次就答應了，我都還沒有說要做什麼。\n\n九月二十日。\n中午，發出去二百四十支。傍晚，收回二百二十支。\n湯剩下二十勺，小孩又很高興。小孩問我明天會不會也剩。\n有沒有籤掉在鍋子裡？撈過了，沒有。撈到一隻湯匙，不知道是誰的。\n有人問我，籤可不可以換襪子。我說籤是喝的，襪子是穿的。他說喔。走了幾步，又回來問，那可不可以換鞋子。\n晚上請人補到滿，數過，二百四十。\n明天放蝦米。\n\n九月二十一日。\n早上數蝦米，一百零六隻。小龍說是一百零五隻，牠說牠沒有吃，是我數錯。\n中午，發出去二百四十支。傍晚，收回二百九十七支！！！\n\n【旁邊，煮湯的太太寫的】\n你補籤的時候，有沒有想過，少掉的那些去哪裡了？\n\n【巴特寫的】\n沒有。我以為它們壞掉了。\n籤會壞掉嗎？\n應該會吧。我阿嬤說什麼東西都會壞掉。\n\n【再下面，很小的字】\n今天早上，我親眼看見巴特在擦眼淚，他說是洋蔥。明天只剩一天的洋蔥了。",
+      "text": "【巴特寫的】\n\n九月十八日。\n還沒有籤。二百四十勺，排兩次的人喝掉一半。最後一個小孩只喝到一湯匙，他跟我說謝謝。我不想再聽到那樣的謝謝，明天開始用籤。\n\n九月十九日。\n中午，發出去二百四十支。傍晚，收回二百支。\n湯剩下四十勺，倒給小孩分掉了，小孩很高興。\n竹筒看起來空空的。大概有人掉進湯裡了，明天撈撈看。\n晚上請人補到滿，數過，二百四十。\n手痛。去找一位大哥幫忙，他一次就答應了，我都還沒有說要做什麼。\n\n九月二十日。\n中午，發出去二百四十支。傍晚，收回二百二十支。\n湯剩下二十勺，小孩又很高興。小孩問我明天會不會也剩。\n有沒有籤掉在鍋子裡？撈過了，沒有。撈到一隻湯匙，不知道是誰的。\n有人問我，籤可不可以換襪子。我說籤是喝的，襪子是穿的。他說喔。走了幾步，又回來問，那可不可以換鞋子。\n晚上請人補到滿，數過，二百四十。\n明天放蝦米。\n\n九月二十一日。\n早上數蝦米，一百零六隻。小龍說是一百零五隻，牠說牠沒有吃，是我數錯。\n中午，發出去二百四十支。傍晚，收回二百九十七支！！！\n\n【旁邊，煮湯的太太寫的】\n你補籤的時候，有沒有想過，少掉的那些去哪裡了？\n\n【巴特寫的】\n沒有。我以為它們壞掉了。\n籤會壞掉嗎？\n應該會吧。我阿嬤說什麼東西都會壞掉。\n\n【再下面，很小的字】\n今天早上，我親眼看見巴特在擦眼淚，他說是洋蔥。洋蔥只剩一天的份了。",
       "questions": [
         {
           "id": "q6-soup-stick-p02-1",
@@ -516,7 +516,7 @@
           "reply": "請人補到滿……巴特，這是你的字嗎？你請人補，你自己怎麼不說！"
         },
         {
-          "text": "竹筒每天本來就是滿的，根本不用補。",
+          "text": "第一天的籤，傍晚全部都收回來了。",
           "evidence": "back",
           "reply": "第一天只收回二百支？那竹筒是真的空了四十支。"
         },
@@ -635,7 +635,7 @@
     "p03": {
       "type": "passage",
       "title": "杯底的字",
-      "text": "（三個杯底，一圈一圈的小字。牠說，這些人來換東西的時候，自己告訴牠的，牠就記下來了。）\n\n【第一個杯底】\n有棉被的大叔，十支。四個孩子，今天晚上一人一勺，明天一人一勺。剩兩支，給半夜會餓的那一個。\n剪頭髮的，三支。他說他沒有要喝，他只是喜歡數。\n兩兄弟，一支。上面有兩排牙印，他們吵過要怎麼分。\n\n【第二個杯底】\n留著籤的女孩，兩支。她媽媽去接外婆，外婆走得慢，還在路上。她前兩天各領一支，都不喝，她說媽媽到的那天，媽媽一支，外婆一支。她問我，籤放久了，湯會不會變少。\n包著腳的先生，四支。存到五支，要跟人家換藥膏。\n插在帽子上的，一支。不喜歡芋頭。\n半夜值班的大哥，兩支。他說晚上很冷，手伸進去摸一摸，就會想到湯。\n\n【第三個杯底】\n織襪子的阿婆，九支。她說，她從前有一年，什麼都換不到，連一碗熱水都換不到。所以現在手上有，就不想用掉。\n拿石頭的小孩，一支。\n第六圈的圈長，三支。他說圈裡要是有人忘了領，他就拿自己的給他。三天了，沒有人忘記。\n不說名字的，一支。他說他那天領了兩次，第二次是手自己伸出去的。他想還，不知道要還給誰。\n寫名字的那個孩子，一支。左邊口袋，最裡面。\n（還有二十位，十八位一支，兩位兩支。字太小，擠在邊邊。）\n\n【杯子自己加的】\n一共六十支，三十三個人。沒有一個人是壞人。\n我剛才說大家都沒有付錢，是我記錯了。大家付的，都是自己的那一勺。",
+      "text": "（三個杯底，一圈一圈的小字。牠說，有些是大家來換東西的時候告訴牠的，有些是牠自己看見的，牠全部都記下來了。）\n\n【第一個杯底】\n有棉被的大叔，十支。四個孩子，今天晚上一人一勺，明天一人一勺。剩兩支，給半夜會餓的那一個。\n剪頭髮的，三支。他說他沒有要喝，他只是喜歡數。\n兩兄弟，一支。上面有兩排牙印，他們吵過要怎麼分。\n\n【第二個杯底】\n留著籤的女孩，兩支。她媽媽去接外婆，外婆走得慢，還在路上。她前兩天各領一支，都不喝，她說媽媽到的那天，媽媽一支，外婆一支。她問我，籤放久了，湯會不會變少。\n包著腳的先生，四支。存到五支，要跟人家換藥膏。\n插在帽子上的，一支。不喜歡芋頭。\n半夜值班的大哥，兩支。他說晚上很冷，手伸進去摸一摸，就會想到湯。\n\n【第三個杯底】\n織襪子的阿婆，九支。她說，她從前有一年，什麼都換不到，連一碗熱水都換不到。所以現在手上有，就不想用掉。\n拿石頭的小孩，一支。\n第六圈的圈長，三支。他說圈裡要是有人忘了領，他就拿自己的給他。三天了，沒有人忘記。\n不說名字的，一支。他說他那天領了兩次，第二次是手自己伸出去的。他想還，不知道要還給誰。\n寫名字的那個孩子，一支。左邊口袋，最裡面。\n（還有二十位，十八位一支，兩位兩支。字太小，擠在邊邊。）\n\n【杯子自己加的】\n一共六十支，三十三個人。沒有一個人是壞人。\n我剛才說大家都沒有付錢，是我記錯了。大家付的，都是自己的那一勺。",
       "questions": [
         {
           "id": "q6-soup-stick-p03-1",
@@ -695,8 +695,8 @@
     },
     "e16": {
       "type": "narration",
-      "text": "剩下的問題是湯。二百九十七支，加上這三支，剛好三百支，鍋裡今天只煮了二百四十勺。還好前面的人聽你的話，碗都還端著，沒有喝。巴特把大家的湯請回鍋子裡，看看鍋子，看看隊伍，抓著頭髮問你，現在要怎麼辦，總不能一人喝一口空氣吧。",
-      "en": "Now there is still the soup. With these three, there are three hundred sticks, but only two hundred and forty scoops. Luckily, the people at the front have waited, and their bowls are still full. They pour it all back. \"What do we do now?\" asks Bart. \"I can't fill them up with air!\"",
+      "text": "剩下的問題是湯。二百九十七支，加上這三支，剛好三百支，鍋裡今天只煮了二百四十勺。還好大家都聽你的話，碗端在手上，沒有人碰過嘴巴。湯全部倒回鍋子裡，巴特重新煮滾，抓著頭髮問你，現在要怎麼辦，總不能一人喝一口空氣吧。",
+      "en": "Now there is still the soup. With these three, there are three hundred sticks, but only two hundred and forty scoops. The people at the front have waited, luckily, and nobody has touched a drop. They pour it all back, and Bart boils it again. \"What do we do now?\" he asks. \"I can't fill them up with air!\"",
       "listen": "luckily",
       "next": "e17"
     },
@@ -727,8 +727,8 @@
     },
     "e18y": {
       "type": "narration",
-      "text": "巴特看看勺子，說四分之五勺，那不是比一勺還多嗎？要是夠這樣倒，他剛才就不用喊了。你的臉熱起來，把兩個數目倒過來再算一次。湯比籤少，一支籤分到的，一定比一勺少一點。二百四十除以三百，五分之四。",
-      "en": "Bart looks at his ladle. \"Five quarters? That's more than one!\" he says. Your face feels hot. There is less soup than there are sticks, so each one must get a little less than a scoop. You turn the numbers around and try again. It is four fifths.",
+      "text": "巴特舉起勺子，說四分之五勺，那不是比一勺還多嗎？要是夠這樣倒，他剛才就不用喊了。你把兩個數目倒過來再算一次。湯比籤少，一支籤分到的，一定比一勺少一點。二百四十除以三百，五分之四。",
+      "en": "Bart looks at his ladle. \"Five quarters? That's more than one!\" he says. He's right. There is less soup than there are sticks, so each one must get a little less than a scoop. You turn the numbers around and try again. It is four fifths.",
       "listen": "numbers",
       "next": "e19"
     },
@@ -742,7 +742,7 @@
     "t02": {
       "type": "tale",
       "title": "三百碗少一點點的湯",
-      "text": "那天晚上的湯，每個人都少一點點。\n\n奇怪的是，沒有人說少。大家在比的是蝦米。蝦米本來就只有一小包，放進那麼大的鍋子，要運氣很好才撈得到。有人說他有一隻，有人說他有兩隻，插籤在帽子上的先生最後也來喝了，他說他不喜歡芋頭，可是他想看看自己有沒有蝦米。他有三隻。旁邊的人都不想跟他說話了。小男孩抱著那兩碗，左邊喝一口，右邊喝一口，很公平。\n\n巴特端著自己的那一碗，坐到麥子車旁邊去。\n\n「兩個晚上，你坐在這裡削，我連一碗湯都沒有給你。」巴特說。\n\n「你說謝謝了。」阿福說。\n\n「我有說嗎？」\n\n「你說，謝啦，欸。」\n\n巴特把臉埋進碗裡，過了好久才抬起來。他說他會還，一天還一碗。阿福說不用那麼多。巴特說那就兩天還一碗。阿福的太太說，一天一碗，她記得，要還到冬天。\n\n「你那個左手，」巴特又說，「切得真好看。斜斜的，插進竹筒裡，一眼就看得出來。我明天也來切斜的。」\n\n「那就分不出來是誰切的了。」\n\n「對喔。」\n\n他們兩個人想了一下，覺得分不出來也沒有什麼關係。\n\n錫杯小人坐在大鍋旁邊，巴特給了牠半杯湯。牠問這半杯要記在誰的帳上，巴特說不用記，牠不太習慣，過一會兒又問一次。後來牠自己想到了一個辦法。牠在杯底很小很小的地方，刻了三個字：「我喝的。」\n\n女孩的兩支，巴特也算進去了。她把那兩碗端給排在最後面的小男孩，籤還是握在手裡。她問你，她可不可以等媽媽到了，再喝她的。\n\n這句話，你沒有辦法馬上回答。要是大家明天都跟她一樣呢？後天呢？巴特放下碗，也在等你說。",
+      "text": "那天晚上的湯，每個人都少一點點。\n\n奇怪的是，沒有人說少。大家在比的是蝦米。蝦米本來就只有一小包，放進那麼大的鍋子，要運氣很好才撈得到。有人說他有一隻，有人說他有兩隻，插籤在帽子上的先生最後也來喝了，他說他不喜歡芋頭，可是他想看看自己有沒有蝦米。他有三隻。旁邊的人都不想跟他說話了。排在最後面的小男孩抱著兩碗，左邊喝一口，右邊喝一口，很公平。\n\n鍋子裡一滴也沒有剩，排前面的人說不行，在開始喝以前，一人舀一點點給巴特，湊成了一碗。巴特端著那一碗，坐到麥子車旁邊去。\n\n「兩個晚上，你坐在這裡削，我連一碗湯都沒有給你。」巴特說。\n\n「你說謝謝了。」阿福說。\n\n「我有說嗎？」\n\n「你說，謝啦，欸。」\n\n巴特把臉埋進碗裡，過了好久才抬起來。他說他會還，一天還一碗。阿福說不用那麼多。巴特說那就兩天還一碗。阿福的太太說，一天一碗，她記得，要還到冬天。\n\n「你那個左手，」巴特又說，「切得真好看。斜斜的，插進竹筒裡，一眼就看得出來。我明天也來切斜的。」\n\n「那就分不出來是誰切的了。」\n\n「對喔。」\n\n他們兩個人想了一下，覺得分不出來也沒有什麼關係。\n\n錫杯小人坐在大鍋旁邊，巴特把自己的湯分了半杯給牠。牠問這半杯要記在誰的帳上，巴特說不用記，牠不太習慣，過一會兒又問一次。後來牠自己想到了一個辦法。牠在杯底很小很小的地方，刻了三個字：「我喝的。」\n\n女孩的兩支，巴特也算進去了。她把那兩碗都給了小男孩，籤還是握在手裡。她問你，她可不可以等媽媽到了，再喝她的。\n\n這句話，你沒有辦法馬上回答。要是大家明天都跟她一樣呢？後天呢？巴特放下碗，也在等你說。",
       "next": "f01"
     },
     "f01": {
@@ -788,8 +788,8 @@
     },
     "g01a": {
       "type": "narration",
-      "text": "女孩聽完，點點頭，把兩支籤放回竹筒，放得很輕。她轉過身，走了三步，就站在那裡不走了。你追過去，話還沒有想好。巴特走得比你快，他從車上翻出一個小鍋子，擺在大鍋旁邊，盛了兩勺，蓋上蓋子，再壓上一顆洋蔥。",
-      "en": "The girl nods. She puts her two sticks back in the jar very gently and turns away. After three steps, she stops and just stands there. You run after her, but Bart is faster. He gets a small pot out of his cart, puts two scoops in it, and closes the lid. Then he puts an onion on top.",
+      "text": "女孩聽完，點點頭，把兩支籤放回竹筒，放得很輕。她轉過身，走了三步，就站在那裡不走了。你追過去，話還沒有想好。巴特走得比你快，他從車上翻出一個小鍋子，說明天的湯一煮好，就先盛兩勺，用小火一直熱著。",
+      "en": "The girl nods. She puts her two sticks back in the jar very gently and turns away. After three steps, she stops and just stands there. You run after her, but Bart is faster. He gets a small pot out of his cart. \"Tomorrow, as soon as the soup is ready, two scoops go in here,\" he says. \"And I'll keep it hot over a low fire.\"",
       "listen": "gently",
       "next": "g02a"
     },
@@ -803,9 +803,9 @@
     },
     "g03a": {
       "type": "narration",
-      "text": "第二天中午，路口來了兩個人，一個揹著包袱，一個拿著拐杖，走得很慢很慢。女孩跑出去，又跑回來，先把小鍋子的蓋子掀開來看，還在，還溫溫的，才又跑出去。外婆喝了一口，說芋頭煮得太爛了，然後把整碗都喝完了。",
-      "en": "At noon the next day, two people come up the road, very slowly. The girl runs to meet them, and then she runs back and looks under the lid. It is still there, and it is still warm! Then she runs out again. \"The taro is too soft,\" says her grandmother, and she finishes the whole bowl.",
-      "listen": "warm",
+      "text": "第二天中午，路口來了兩個人，一個揹著包袱，一個拿著拐杖，走得很慢很慢。女孩跑出去，又跑回來，先看小鍋子。蓋子上壓著一顆洋蔥，旁邊冒著白白的熱氣，她才又跑出去。外婆喝了一口，說芋頭煮得太爛了，然後把整碗都喝完了。",
+      "en": "At noon the next day, two people come up the road, very slowly. The girl runs to meet them, and then she runs back to look at the small pot. There is an onion on the lid to keep it shut, and steam is coming out all around it. Then she runs out again. \"The taro is too soft,\" says her grandmother, and she finishes the whole bowl.",
+      "listen": "steam",
       "next": "h01"
     },
     "g01b": {
@@ -825,8 +825,8 @@
     },
     "g03b": {
       "type": "narration",
-      "text": "第二天中午，路口來了兩個人，一個揹著包袱，一個拿著拐杖，走得很慢很慢。女孩把兩支籤舉得高高的，跑過整個廣場。那兩支籤已經讓她的手磨得亮亮的，巴特接過去，看了一會兒，說，這種的，今天可以多撈一隻蝦米。",
-      "en": "At noon the next day, two people come up the road, very slowly. The girl runs across the whole square with her two sticks held high. Her hands have made them smooth and shiny. Bart looks at them for a moment. \"For sticks like these,\" he says, \"there's one more shrimp.\"",
+      "text": "第二天中午，路口來了兩個人，一個揹著包袱，一個拿著拐杖，走得很慢很慢。女孩把兩支籤舉得高高的，跑過整個廣場。那兩支籤已經讓她的手磨得亮亮的，巴特接過去，看了一會兒，說，這種的，今天可以多撈一塊芋頭。",
+      "en": "At noon the next day, two people come up the road, very slowly. The girl runs across the whole square with her two sticks held high. Her hands have made them smooth and shiny. Bart looks at them for a moment. \"For sticks like these,\" he says, \"there's one more piece of taro.\"",
       "listen": "shiny",
       "next": "h01"
     },
@@ -839,7 +839,7 @@
     },
     "h02": {
       "type": "narration",
-      "text": "織襪子的阿婆把你叫過去，拿出一雙小的，說不用籤。你說不行，要公道。她想了一下，說，那你坐下來，幫我把針上的線穿過去，我眼睛不好。你穿了三次才穿過去。她看看線，看看你，說剛好，一雙。",
+      "text": "織襪子的阿婆把你叫過去，拿出一雙小的，說不用籤。你說不行，要公道。她想了一下，說，那你坐下來，幫我把線穿過針孔，我眼睛不好。你穿了三次才穿過去。她拉了拉那條線，說剛好，一雙。",
       "en": "The old woman calls you over and holds out a small pair of socks. \"No sticks,\" she says. You tell her that it must be fair. She thinks about it. \"Then sit down and thread this needle for me. My eyes are bad.\" It takes you three tries. \"There,\" she says. \"That's one pair.\"",
       "listen": "needle",
       "next": "h03"

@@ -192,23 +192,23 @@
     },
     "b01": {
       "type": "narration",
-      "text": "丹娜的學校沒有名字。她面前有一輛很小的推車，是用木箱蓋和兩個線軸做的，她在輪子上畫了一條線。她叫一個小孩放石頭進去，一顆一顆放，輪子就一點一點陷進沙土裡。陷到那條線，她就說停，再放，到了路上就推不動了。",
-      "en": "Dana's school has no name. She has made a tiny cart from the lid of a box, and there is a line on each wheel. A child puts in stones, one by one, and the wheels go deeper and deeper into the sand. When they reach the line, she says, \"Stop. Any more, and you'll never get it moving.\"",
+      "text": "丹娜的學校沒有名字。她面前有一輛很小的車，是用木箱蓋和兩個線軸做的，前面伸出兩根長車把，人要走在前面拉。她在輪子上畫了一條線，叫一個小孩放石頭進去，一顆一顆放。輪子陷到那條線，她就說停，再放，就拉不動了。",
+      "en": "Dana's school has no name. She has made a tiny cart from the lid of a box, with two long handles in front, because you walk ahead and pull it. There is a line on each wheel. A child puts in stones, one by one, and the wheels go deeper and deeper into the sand. When they reach the line, she says, \"Stop. Any more, and you'll never get it moving.\"",
       "listen": "deeper",
       "next": "b02"
     },
     "b02": {
       "type": "line",
       "speaker": "dana",
-      "text": "上坡以前，重的往前面挪。放在後面，車把會翹起來，你就抓不住了。……有人推過嗎？你來試。",
-      "en": "Before you go uphill, move the heavy things to the front. If they're at the back, the handles go up in the air. Who has pushed a cart before? Come and try.",
+      "text": "上坡以前，重的往前面挪。放在後面，車把會翹起來，你就抓不住了。……有人拉過車嗎？你來試。",
+      "en": "Before you go uphill, move the heavy things to the front. If they're at the back, the handles go up in the air. Who has pulled a cart before? Come and try.",
       "listen": "uphill",
       "next": "b03"
     },
     "b03": {
       "type": "narration",
-      "text": "小孩一個接一個去試，連大人都蹲在後面看。你也試了一次，真的，石頭往後挪一點，車把就自己往上跑。丹娜講得很少，手一直在動。她說的那些，都不是從書上看來的，她在路上推過，也看過別人推不動。",
-      "en": "One after another, the children try it, and even some of the grown-ups come to watch. You try it, too. She's right! You move one stone to the back, and up go the handles. Dana doesn't say much. She didn't read any of this in a book. She has been on the road, and she has pushed.",
+      "text": "小孩一個接一個去試，連大人都蹲在後面看。你也試了一次，真的，石頭往後挪一點，車把就自己往上跑。丹娜講得很少，手一直在動。她說的那些，都不是從書上看來的，她在路上拉過，也看過別人拉不動。",
+      "en": "One after another, the children try it, and even some of the grown-ups come to watch. You try it, too. She's right! You move one stone to the back, and up go the handles. Dana doesn't say much. She didn't read any of this in a book. She has been on the road, and she has pulled.",
       "listen": "handles",
       "next": "b04"
     },
@@ -256,9 +256,9 @@
     },
     "b10": {
       "type": "narration",
-      "text": "你還在想該怎麼跟尼爾說，老鐵匠就來了。他是銅鍋鎮的，肩膀跟門一樣寬。早上他在廣場架了一個爐子，要打一樣很要緊的東西，火三天三夜不能熄，柴卻只夠燒一個晚上。大人都在裝冬糧，搬得走不開。",
-      "en": "Before you can say anything, the old smith from Copper Pot comes along. This morning, he built a stove on the square. He is going to make something very important, and the fire must burn for three days and three nights. But he only has wood for one, and all the grown-ups are busy with the winter grain.",
-      "listen": "stove",
+      "text": "你還在想該怎麼跟尼爾說，老鐵匠就來了。他是銅鍋鎮的，肩膀跟門一樣寬。早上他在廣場架了一個爐子，要打一樣很要緊的東西，火三天三夜不能熄，柴卻只夠燒一個晚上。大人都在裝冬糧，要到明天早上才抽得出人。",
+      "en": "Before you can say anything, the old smith from Copper Pot comes along. This morning, he built a furnace on the square. He is going to make something very important, and the fire must burn for three days and three nights. But he only has wood for one, and all the grown-ups are busy with the winter grain until tomorrow.",
+      "listen": "furnace",
       "next": "b11"
     },
     "b11": {
@@ -271,9 +271,9 @@
     },
     "b12": {
       "type": "narration",
-      "text": "六十個小孩全部舉手，小龍舉手以前，先看了後面。希爾薇說可以，不過要照她的來：只撿掉在地上的乾樹枝，只走到看得見塔的地方，一組一個大人。小的有三十六個，大的有二十四個，每一組都要一樣，才不會有一組全是小的。",
-      "en": "Sixty hands go up. Sylvie says yes, but there are three things to remember. Take only dry wood from the ground. Always stay where you can see the tower. And every group needs a grown-up. There are thirty-six little ones and twenty-four big ones, and every group must have the same number of each.",
-      "listen": "group",
+      "text": "六十個小孩全部舉手，小龍舉手以前，先看了後面。希爾薇說可以，不過要照她的來：只撿掉在地上的乾樹枝，戴手套，先用棍子撥一撥，看有沒有蛇和蜂，只走到看得見塔的地方，一組一個大人。小的三十六個，大的二十四個，每一組都要一樣。",
+      "en": "Sixty hands go up. Sylvie says yes, but there are rules. Wear gloves. Take only dry wood from the ground, and poke it with a stick first, in case there are snakes or bees. Always stay where you can see the tower. And every group needs a grown-up. There are thirty-six little ones and twenty-four big ones, and every group must have the same number of each.",
+      "listen": "poke",
       "next": "b13"
     },
     "b13": {
@@ -310,8 +310,8 @@
     },
     "b14": {
       "type": "narration",
-      "text": "十二組，一組三個小的、兩個大的，再加一個大人。塔附近畫成十二塊地方，明天早上出發。尼爾寫一張，丹娜在旁邊念，每一組拿一張紙，紙上寫著他們要去哪裡，柴要怎麼裝車。寫到第一張，尼爾的手就痠了。",
-      "en": "So there will be twelve groups, each with three little ones, two big ones, and a grown-up. You draw a map with twelve places on it. Every group will get a sheet that tells them where to go and how to load the cart. Niall writes the first one, and his hand already hurts.",
+      "text": "十二組，一組三個小的、兩個大的，再加一個大人。塔附近畫成十二塊地方，一組拿一張紙，寫著要去哪裡，柴要怎麼裝車。尼爾寫，丹娜寫，你也寫，三個人輪流，寫到天黑才寫完，塗得亂七八糟，全部都要重抄一遍。",
+      "en": "So there will be twelve groups, each with three little ones, two big ones, and a grown-up. You draw a map with twelve places on it. Every group will get a sheet that tells them where to go and how to load the cart. Niall writes, Dana writes, and you write, too. By dark, all twelve are done. But they are such a mess that somebody will have to copy them.",
       "listen": "load",
       "next": "b15"
     },
@@ -332,8 +332,8 @@
     },
     "c01": {
       "type": "narration",
-      "text": "十月三日早上，起了薄薄的霧。六十個小孩拿著紙，十二個大人推著車，熱熱鬧鬧出發了。過了一會兒，你抬頭一看，北邊那棵老橡樹底下黑壓壓的，站滿了人。十二組全部都在。樹底下總共有七根樹枝。",
-      "en": "It is the morning of October third, and there is a thin fog. Sixty children set off with their sheets of paper, and twelve grown-ups follow with the carts. A little later, you look up. Under the old oak in the north, there is a big, dark crowd. All twelve groups are there. And under the tree, there are seven sticks.",
+      "text": "十月三日早上起霧，希爾薇不准大家出發。等霧散了，看得見塔頂了，六十個小孩才拿著紙，跟著十二個大人的車，熱熱鬧鬧地走了。過了一會兒，你抬頭一看，北邊那棵老橡樹底下黑壓壓的，十二組全部都在。樹底下總共有七根樹枝。",
+      "en": "On the morning of October third, there is fog, and Sylvie makes everyone wait. Only when they can see the top of the tower do they set off, sixty children with their sheets of paper, and twelve grown-ups with the carts. A little later, you look up. Under the old oak in the north, there is a big, dark crowd. All twelve groups are there. And under the tree, there are seven sticks.",
       "listen": "crowd",
       "next": "c02"
     },
@@ -406,7 +406,7 @@
     "p02": {
       "type": "passage",
       "title": "我看見的",
-      "text": "（羽筆鷹女寫的。她寫了很久，中間停下來好幾次。）\n\n十月三日早上，有霧，後來散了。\n\n六十個小孩站在同一棵樹下面，是我害的。十二張紙，寫的是十二個地方。我看了第一張，就照著第一張抄，抄得很漂亮。我抄過一萬頁，從來沒有人問我，妳寫的這個地方，妳去看過嗎？\n\n我今天去看了。\n\n我看見一個很小的孩子，扛一根比他還長的樹枝，轉過來，打到兩個人，轉過去，又打到一個。他說了三次對不起，每一次都說得很認真。\n\n我看見有人把重的柴放在車子後面，車把翹起來，推車的叔叔掛在上面，兩隻腳碰不到地。他沒有受傷，他說，再來一次。\n\n我看見兩個男孩要同一根樹枝。一個喊「第四條」，兩個人就把它放在地上，各退一步。退完，第三個孩子把它撿走了。\n\n我看見一個大人在數小孩，數到五，笑一下，再從頭數。他一路都在數。我數了他數幾次，二十六次。\n\n我看見高的那個老師在教人過下坡，教到一半，她看著南邊那條路，沒有聲音了。大家都在等。圓臉的那個老師忽然說：「第二條，說話先舉手。」大家就趕快舉手，舉了很久，也不知道要問什麼。後來高的那個老師說：「好了，放下來。車子要倒著走。」\n\n我看見柴疊好了，十二疊，一樣高。\n\n我看見那棵樹朝南邊歪。我問了六個人為什麼，有六種說法，都很好聽。我把六種都記下來了，沒有一種抄錯。\n\n我不知道這樣寫對不對。沒有東西可以讓我照著看。",
+      "text": "（羽筆鷹女寫的。她寫了很久，中間停下來好幾次。）\n\n十月三日早上有霧。等到霧散了，大家才出發。\n\n六十個小孩站在同一棵樹下面，是我害的。十二張紙，寫的是十二個地方。我看了第一張，就照著第一張抄，抄得很漂亮。我抄過一萬頁，從來沒有人問我，妳寫的這個地方，妳去看過嗎？\n\n我今天去看了。\n\n我看見一個很小的孩子，扛一根比他還長的樹枝，轉過來，打到兩個人，轉過去，又打到一個。他說了三次對不起，每一次都說得很認真。後來有個大人教他用拖的，就沒有再打到人了。\n\n我看見有人把重的柴放在車子後面，車把翹起來，拉車的叔叔掛在上面，兩隻腳碰不到地。他沒有受傷，他說，再來一次。\n\n我看見兩個男孩要同一根樹枝。一個喊「第四條」，兩個人就把它放在地上，各退一步。退完，第三個孩子把它撿走了。\n\n我看見一個大人在數小孩，數到五，笑一下，再從頭數。他一路都在數。我數了他數幾次，二十六次。\n\n我看見高的那個老師在教人過下坡，教到一半，她看著南邊那條路，沒有聲音了。大家都在等。圓臉的那個老師忽然說：「第二條，說話先舉手。」大家就趕快舉手，舉了很久，也不知道要問什麼。後來高的那個老師說：「好了，放下來。下坡的時候，車子倒過來，讓車先下去。人站在高的那一邊拉住，要兩個大人一起。」\n\n我看見柴疊好了，十二疊，一樣高。\n\n我看見那棵樹朝南邊歪。我問了六個人為什麼，有六種說法，都很好聽。我把六種都記下來了，沒有一種抄錯。\n\n我不知道這樣寫對不對。沒有東西可以讓我照著看。",
       "questions": [
         {
           "id": "q6-two-schools-p02-1",
@@ -520,7 +520,7 @@
     },
     "e03": {
       "type": "narration",
-      "text": "有人拆了一塊舊門板，刷成黑的，掛在外牆上當黑板。住在塔附近的小孩，從前要上學得走兩天，現在走到牆邊就好。喬安說，等大家都走了，她可以五天來教一次寫字，附近農家有位大姊姊會算數，她去問問看。",
+      "text": "有人拆了一塊舊門板，刷成黑的，掛在外牆上當黑板。住在塔附近的小孩，從前要上學得走兩天，現在走到牆邊就好。喬安說，等大家都走了，她可以每五天來教一次寫字，附近農家有位大姊姊會算數，她去問問看。",
       "en": "Somebody finds an old door, paints it black, and hangs it on the outer wall. The children who live near the tower used to walk two days to get to a school. Now they only have to walk to the wall. \"When everyone has gone home, I could come every five days and teach them to write,\" says Joanna.",
       "listen": "paints",
       "next": "e04"

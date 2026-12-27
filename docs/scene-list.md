@@ -2144,9 +2144,9 @@
 | `q6-short-crutch--t01` | 章回頁 | 早上的棚子裡，瘦瘦的男人用一隻腳站直，兩邊有大人扶著；孩子拿著繩子從地面量到腋下，外面木箱上有個人背對著大家偷看 | `lorren`、`lorren-wife`、`sylvie`、`player`、`dana` |
 | `q6-two-schools--a01` | 轉折 | 廣場上，矮胖認真的男孩站在木箱上念一張長到拖地的紙，底下只坐著一條龍和一隻睡著的黃狗；遠處另一個女孩身邊坐滿了人 | `niall`、`dragon`、`dana` |
 | `q6-two-schools--b07` | 轉折 | 兩群小孩拉著一條繩子拔河，男孩衝進中間，手上長長的紙在後面飛 | `niall`、`dana`、`player`、小孩們 |
-| `q6-two-schools--c02` | 轉折 | 薄霧裡，一棵歪向一邊的老橡樹下擠滿了六十個小孩和推車的大人，每個人手上都拿著一樣的紙；羽毛是筆的鷹女站在木箱上低頭抄寫 | `quill-harpy`、`niall`、`dana`、`player` |
+| `q6-two-schools--c02` | 轉折 | 早晨霧剛散，一棵歪向一邊的老橡樹下擠滿了六十個小孩和推車的大人，每個人手上都拿著一樣的紙；羽毛是筆的鷹女站在木箱上低頭抄寫 | `quill-harpy`、`niall`、`dana`、`player` |
 | `q6-eleven-gifts--c05` | 轉折 | 雪地上，一條龍四腳朝天躺著，旁邊圓胖的廚師掀開一罐醃菜的布蓋；大家退到五步以外摀著鼻子 | `dragon`、`bart`、`dirk`、`joanna`、`player` |
-| `q6-eleven-gifts--t01` | 章回頁 | 夜裡的雪地，火堆旁一百多個人站著捧碗喝湯；龍把一張圓餅掰成兩半，塔門屋簷上有一片紅色的瓦 | `bart`、`dragon`、`player`、`stool-granny`、`dirk` |
+| `q6-eleven-gifts--t01` | 章回頁 | 夜裡的雪地，火堆旁一百多個人站著捧碗喝湯；龍把一張圓餅掰成兩半，塔門邊的牆腳靠著一片紅色的瓦，蓋著薄雪 | `bart`、`dragon`、`player`、`stool-granny`、`dirk` |
 | `q6-two-more-seats--a14` | 轉折 | 火堆邊，頭髮亂亂的哥哥和弟弟坐在地上，頭靠著頭看一本線縫的小冊子，旁邊兩塊木頭空著 | `queue-boy`、`queue-brother`、`sore-uncle` |
 | `q6-opposite-stool--a16` | 轉折 | 門房地上用木炭畫了兩排小房子，老婆婆站在一排前面，老先生站在另一排前面，正好面對面；孩子舉著一盞燈當太陽 | `stool-granny`、`joseph`、`player`、`dragon`、`joanna` |
 | `q6-opposite-stool--b08` | 轉折 | 夜裡的門房，桌子兩邊坐著兩個老人，凳腳邊有一點融化的雪；瘦高的太太端著兩碗湯，站在旁邊不敢走過去 | `stool-granny`、`joseph`、`peg` |
