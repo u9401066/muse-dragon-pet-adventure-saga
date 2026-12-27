@@ -26,7 +26,7 @@ for(let k=0;k<400;k++){
   else if(st.bubble)await p.locator('.bubble,.novel .go').first().click({timeout:3000}).catch(()=>{});
   else if(st.letter)await p.locator('.sheet .go').click();
   else if(kind==='testify'){const ts=Object.values(nodes).filter(x=>x.type==='testify');const cl=ts.flatMap(x=>x.claims.map(c=>({...c,of:x}))).filter(x=>x.evidence);
-   const o=p.locator('.claims .choice:enabled');const bare=x=>x.replace(/^「|」$/g,''),all=(await o.allTextContents()).map(bare);const hit=cl.find(q=>all.includes(bare(q.text)));
+   const o=p.locator('.claims .choice:enabled');const bare=x=>x.replace(/[「」]/g,''),all=(await o.allTextContents()).map(bare);const hit=cl.find(q=>all.includes(bare(q.text)));
    if(hit){await o.nth(all.indexOf(bare(hit.text))).click();await p.waitForTimeout(150);const e=hit.of.evidence.find(x=>x.id===hit.evidence);await p.locator('.record',{hasText:e.quote}).filter({hasText:e.title}).first().click();await p.waitForTimeout(150);await s()}
    else await p.locator('.sheet .go').click()}
   else if(await p.locator('.recall').count()){if(st.go==='繼續')await p.locator('.sheet .go').click();else{const o=Object.values(nodes).find(x=>x.type==='recall'&&x.prompt===st.ask);const used=[];for(const c of o.answer){const i=o.tiles.findIndex((t,j)=>t===c&&!used.includes(j));used.push(i);await p.locator('.recall .tiles button').nth(i).click()}await p.locator('.sheet .go').click()}}
