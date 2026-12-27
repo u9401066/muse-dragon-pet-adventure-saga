@@ -530,7 +530,7 @@
    "grade": 5,
    "acts": 39,
    "main": {
-    "chars": 317079,
+    "chars": 317255,
     "fights": 16,
     "questions": 415
    },
@@ -545,7 +545,7 @@
     {
      "term": "上學期",
      "acts": 10,
-     "chars": 88770,
+     "chars": 88946,
      "skills": [
       {
        "subject": "國語",
@@ -783,7 +783,7 @@
    "grade": 6,
    "acts": 40,
    "main": {
-    "chars": 299679,
+    "chars": 299788,
     "fights": 19,
     "questions": 260
    },
@@ -798,7 +798,7 @@
     {
      "term": "上學期",
      "acts": 10,
-     "chars": 75468,
+     "chars": 75577,
      "skills": [
       {
        "subject": "國語",
