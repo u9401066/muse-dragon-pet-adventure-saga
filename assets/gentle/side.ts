@@ -1,5 +1,7 @@
 /** 已核對的支線插圖中，這些畫面在安心模式改用當地遠景。 */
 export const side = new Set([
+  'q4-name-pictures--c06', // 月光下的人形墨影
+  'q4-net-nest--b02', // 燈籠照見網裡的蟹螯
   'q4-crab-sign--p01', // 月夜蟹群過路，前景有放大的步足和螯
   'q3-crab-school--a01', // 巨蟹近景，長腳和大螯伸到眼前
   'q3-crab-school--t01', // 巨蟹張嘴揮螯追著漁網
