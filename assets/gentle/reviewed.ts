@@ -96,6 +96,8 @@ const pages = [
   'm6-ten-days a09',
   'm6-thirtieth-name b16',
   'm6-thirty-nine b08',
+  'm6-three-keys c04a',
+  'm6-who-cried a13a',
   'm7-ask-everything b16',
   'm7-beds-and-boats r12',
   'm7-before-daybreak v40',

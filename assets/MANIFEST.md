@@ -2788,6 +2788,8 @@
 | `scenes/ch-g5-empty-chair--t01.webp` | 〈司庫的空椅子〉t01 | 1080×720 WebP，不透明 | 207824 | `7d1d98a2770388cecf641a529d467987665b93b78e1b954748d8f5ddf5fa7ec0` | ImageGen 原創、ImageMagick 製版。礦場糧倉前排隊領糧，鐵牌握在手裡，井邊還留著手印。 |
 | `scenes/m6-beside-the-gate--b14.webp` | 〈希爾薇走回長明塔〉b14 | 1080×720 WebP，不透明 | 163176 | `e2aec4b5397707e6e4b314ee4ed65cba5f515531219fd474dc8cce62d20dc3ad` | ImageGen 原創、ImageMagick 製版。塔門燈火照著雨中的石碑，希爾薇手指停在兩道刻痕上。 |
 | `scenes/m6-not-one-less--a03.webp` | 〈五個人簽下的假話〉a03 | 1080×720 WebP，不透明 | 208358 | `b02a9b106c9a03e47f0e503ca619dc51726a85f531cb3d92102c264b94040401` | ImageGen 原創、ImageMagick 製版。書架前的希爾薇聽到「那個地方」，原本撥著緞帶的手停了下來。 |
+| `scenes/m6-who-cried--a13a.webp` | 〈蛋裡聽見有人哭〉a13a | 1080×720 WebP，不透明 | 156230 | `2ce8129840d9430146973e390068551b88b6fd2290e68a514973c4bfc3bf0000` | ImageGen 原創、ImageMagick 製版。星圖旁的厚手套，食指有一圈淺色補線。 |
+| `scenes/m6-three-keys--c04a.webp` | 〈三把鑰匙交給三個人〉c04a | 1080×720 WebP，不透明 | 135314 | `fb9ae2b44d047d4406f11f858c343ff39782770a6b2cf845b28f08c77b79374f` | ImageGen 原創、ImageMagick 製版。喬安替林妮一根手指一根地套好舊手套。 |
 | `scenes/ch-g3-millstone-wall--p01.webp` | 三上〈牆縫裡的信〉閱讀頁 | 1080×720 WebP，不透明 | 210122 | `7f5b42d8bc3a6842094ccdcd83c7efb99a477671f3a6bc29114396cd3d0367a0` | ImageGen 原創、ImageMagick 製版。孩子拿到的信，右上角覆灰泥，信文由遊戲排版 |
 | `scenes/ch-g3-millstone-wall--n08.webp` | 三上〈牆上的數字〉轉折 | 1080×720 WebP，不透明 | 216292 | `ab45c23350dca05ed44fd357b2e797f91e3d90cb915f3e144146bcd1045794c0` | ImageGen 原創、Sharp 製版。半邊褪白的石牛踏出磨坊，蘿絲護著小布躲到屋簷下 |
 | `scenes/ch-g3-millstone-wall--n12d.webp` | 三上〈牆上的數字〉結局 | 1080×720 WebP，不透明 | 217458 | `78bd32c9e9844ff714d1ad71a5635d1a3307645440db4368cb6a9f695b7ede87` | ImageGen 原創、Sharp 製版。石階午餐，湯瑪捧碗，蘿絲看著小布分半塊麵包給幼龍 |
