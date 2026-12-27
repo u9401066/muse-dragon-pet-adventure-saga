@@ -10,6 +10,7 @@
   ],
   "grade": 5,
   "thread": "daily",
+  "remark": {"title": "船的速度叫「節」", "kind": "word", "text": "芬恩和洛可吵的是該打幾個結，海上還有另一種「結」，是拿來量速度的。十七世紀的水手在船尾放下一片木板，木板綁著長繩，繩子上每隔一樣的距離就打一個結。船往前走，繩子就一直放出去。同時有人看著沙漏，沙子漏完，數一數溜出去幾個結，就知道船有多快。所以英文到現在還叫 knot，中文寫成「節」。一節，就是一小時走一海里，大約一點八五公里。船早就不必丟繩子了，結還留在話裡。", "sketch": ["木板", "繩結", "沙漏", "繩軸"], "sources": ["https://oceanservice.noaa.gov/facts/nautical-mile-knot.html"]},
   "status": "published",
   "zone": "turnback-reef",
   "giver": "海菈",

@@ -7,7 +7,7 @@
   "status": "published",
   "zone": "cloud-pasture",
   "giver": "巴肯",
-  "remark": {"title": "剛剪完毛的羊怕冷", "text": "羊每年都要剪毛，不剪的話，夏天會太熱。可是剛剪完的頭幾天，羊身上少了一大件外套，碰到冷風和雨，很容易生病。所以養羊的人剪毛以前會先看天氣，也會替羊準備擋風的地方，像是牧舍、樹林或一整排灌木。你剪完頭髮的那一天，會不會也覺得脖子涼涼的？", "sources": ["https://agriculture.vic.gov.au/livestock-and-animals/sheep/health-and-welfare/sheep-shelter-guidelines", "https://nre.tas.gov.au/biosecurity-tasmania/animal-welfare/hobby-farmers-and-smallholders/caring-for-sheep-in-cold-weather"]},
+  "remark": {"title": "剛剪完毛的羊怕冷", "kind": "wild", "text": "羊每年都要剪毛，不剪的話，夏天會太熱。可是剛剪完的頭幾天，羊身上少了一大件外套，碰到冷風和雨，很容易生病。所以養羊的人剪毛以前會先看天氣，也會替羊準備擋風的地方，像是牧舍、樹林或一整排灌木。你剪完頭髮的那一天，會不會也覺得脖子涼涼的？", "sketch": ["剪毛前", "剪毛後", "保暖外衣"], "sources": ["https://agriculture.vic.gov.au/livestock-and-animals/sheep/health-and-welfare/sheep-shelter-guidelines", "https://nre.tas.gov.au/biosecurity-tasmania/animal-welfare/hobby-farmers-and-smallholders/caring-for-sheep-in-cold-weather"]},
   "note": "羊總算乾了，今天補剪羊毛。剪下來的羊毛裝了滿滿一棚子，第二天早上，袋子全是空的。",
   "needs": ["done:m4-dry-the-lambs"],
   "cast": {"barken": "巴肯", "pasture-people": "牧場的大嬸", "pasture-boy": "牧場的男孩", "pasture-girl": "撿羊毛的女孩", "elder": "紡羊毛的阿嬤", "old-treant": "坡下的老樹"},

@@ -286,16 +286,5 @@
       ]
     }
   },
-  "remark": {
-    "title": "臺灣穿山甲",
-    "text": "碧翠阿嬤看錯的，是臺灣穿山甲，臺灣特有亞種。牠沒有牙齒，用長長的舌頭舔螞蟻和白蟻吃；嚇到了，就捲成一顆球。牠的爪子很會挖洞，白天多半在洞裡休息。媽媽搬家走遠路，寶寶會抱在牠的尾巴上。阿嬤和松果大賽當然是假的，狗的事卻是真的：在野外，牠現在最怕的就是被狗咬，有的連尾巴都被咬斷了。要是真的遇見牠，不碰、不追，也不要拿東西蓋住牠，站遠一點，請大人把狗牽好。看到牠流血、走路一跛一跛，就請大人打 1999，找動物救傷單位來。想一想，牠身上哪一個地方，最像你認識的工具？",
-    "sources": [
-      "https://www-ws.gov.taipei/001/Upload/432/relfile/57289/8446574/f1867b40-1076-424b-98ed-b9d70a3e122f.pdf",
-      "https://nbrp.sinica.edu.tw/uploads/ckeditor/attachments/1458/20230701%E5%9C%92%E5%8D%80%E7%89%A9%E7%A8%AE%E5%B0%8F%E4%BB%8B%E7%B4%B9_%E7%A9%BF%E5%B1%B1%E7%94%B2.pdf",
-      "https://taicol.tw/zh-hant/taxon/t0085879",
-      "https://www.forest.gov.tw/file/203394",
-      "https://www.cna.com.tw/news/aloc/202609300197.aspx",
-      "https://www.twreporter.org/a/mini-reporter-pangolin-habits"
-    ]
-  }
+  "remark": {"title": "臺灣穿山甲", "kind": "wild", "text": "碧翠阿嬤看錯的，是臺灣穿山甲，臺灣特有亞種。牠沒有牙齒，用長長的舌頭舔螞蟻和白蟻吃；嚇到了，就捲成一顆球。牠的爪子很會挖洞，白天多半在洞裡休息。媽媽搬家走遠路，寶寶會抱在牠的尾巴上。阿嬤和松果大賽當然是假的，狗的事卻是真的：在野外，牠現在最怕的就是被狗咬，有的連尾巴都被咬斷了。要是真的遇見牠，不碰、不追，也不要拿東西蓋住牠，站遠一點，請大人把狗牽好。看到牠流血、走路一跛一跛，就請大人打 1999，找動物救傷單位來。想一想，牠身上哪一個地方，最像你認識的工具？", "sketch": ["鱗片", "長舌頭", "會挖洞的爪子", "捲成一顆球"], "sources": ["https://www-ws.gov.taipei/001/Upload/432/relfile/57289/8446574/f1867b40-1076-424b-98ed-b9d70a3e122f.pdf", "https://nbrp.sinica.edu.tw/uploads/ckeditor/attachments/1458/20230701%E5%9C%92%E5%8D%80%E7%89%A9%E7%A8%AE%E5%B0%8F%E4%BB%8B%E7%B4%B9_%E7%A9%BF%E5%B1%B1%E7%94%B2.pdf", "https://taicol.tw/zh-hant/taxon/t0085879", "https://www.forest.gov.tw/file/203394", "https://www.cna.com.tw/news/aloc/202609300197.aspx", "https://www.twreporter.org/a/mini-reporter-pangolin-habits"]}
 }

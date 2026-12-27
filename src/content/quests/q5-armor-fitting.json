@@ -6,6 +6,7 @@
   ],
   "grade": 5,
   "thread": "companion",
+  "remark": {"title": "雞頭為什麼不會晃", "kind": "wild", "text": "貝琪拿來當尺的那隻母雞，不管肩甲怎麼歪，頭都端端正正，真的雞就是這樣。你把手機拿著走路，拍出來的畫面會搖來搖去；雞的眼睛也怕這件事。人的眼珠會轉，可以盯住一個東西；雞的眼珠不太能轉，只好用整顆頭來固定畫面。身體往左，頭就往右補回來。所以牠走路才會一點一點的：身體先往前走，頭留在原地看清楚，等脖子伸不過去了，再一下子跟上。鴿子也是這樣走。在公園看見鴿子，可以站遠一點，數牠走十步，頭停了幾次。", "sketch": ["不動的頭", "伸長的脖子", "歪掉的肩甲", "前進的身體"], "sources": ["https://cogsci.nl/blog/stabilizing-vision-do-the-chicken-head", "https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2017.00551/full"]},
   "status": "published",
   "zone": "silent-granary",
   "giver": "貝琪",

@@ -307,15 +307,5 @@
       ]
     }
   },
-  "remark": {
-    "title": "濁水溪",
-    "text": "臺灣最長的河叫濁水溪，大約有一百八十六公里。上游的山坡常常崩塌，沙和泥掉進河裡，水就變得灰灰濁濁的，名字也是這樣來的。這些泥沙被河水帶到下游，堆成了種稻子的田。灰，多半是因為泥沙；乾不乾淨、能不能喝，要另外檢查，清清的溪水也一樣，不可以直接喝。那封給山的信，是故事裡的人寫的；學摩頓等一等，你倒是做得到。拿透明塑膠罐裝水，放一匙土，蓋緊搖一搖，擺著不要動。過一分鐘看一次，過一夜再看一次，哪一層的顆粒比較粗？觀察完不要喝，倒進花圃就好。",
-    "sources": [
-      "https://www.wra.gov.tw/cp.aspx?n=3697",
-      "https://water.moenv.gov.tw/Public/CHT/River/Zhuoshui.aspx",
-      "https://www.airitilibrary.com/Publication/Index/0376477X-197609-25-3-183-190-a",
-      "https://wpcdn.web.wsu.edu/extension/uploads/sites/82/2023/02/Evaluating-Your-Soil-Texture-1.pdf",
-      "https://mohw.gov.tw/cp-16-14760-1.html"
-    ]
-  }
+  "remark": {"title": "濁水溪", "kind": "why", "text": "臺灣最長的河叫濁水溪，大約有一百八十六公里。上游的山坡常常崩塌，沙和泥掉進河裡，水就變得灰灰濁濁的，名字也是這樣來的。這些泥沙被河水帶到下游，堆成了種稻子的田。灰，多半是因為泥沙；乾不乾淨、能不能喝，要另外檢查，清清的溪水也一樣，不可以直接喝。那封給山的信，是故事裡的人寫的；學摩頓等一等，你倒是做得到。拿透明塑膠罐裝水，放一匙土，蓋緊搖一搖，擺著不要動。過一分鐘看一次，過一夜再看一次，哪一層的顆粒比較粗？觀察完不要喝，倒進花圃就好。", "sketch": ["清水", "細細的泥", "細沙", "小石子"], "sources": ["https://www.wra.gov.tw/cp.aspx?n=3697", "https://water.moenv.gov.tw/Public/CHT/River/Zhuoshui.aspx", "https://www.airitilibrary.com/Publication/Index/0376477X-197609-25-3-183-190-a", "https://wpcdn.web.wsu.edu/extension/uploads/sites/82/2023/02/Evaluating-Your-Soil-Texture-1.pdf", "https://mohw.gov.tw/cp-16-14760-1.html"]}
 }

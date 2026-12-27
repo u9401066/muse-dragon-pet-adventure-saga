@@ -311,14 +311,5 @@
       ]
     }
   },
-  "remark": {
-    "title": "水筆仔",
-    "text": "這種樹叫「水筆仔」，長在河口的泥灘上，是臺灣的原生種，淡水河邊的竹圍就有一大片。它的種子留在樹上發芽，長成十五到二十公分的一枝「筆」，成熟了才落下，有的插進泥裡，有的掉進水裡。臺灣大學有人用電腦模擬它們怎麼漂，發現大部分只在附近來來回回，能漂到遠方的很少很少。溫斯頓的七枝漂到同一座小島，是故事才有的好運氣。去看水筆仔，請走在木棧道上，讓「筆」留在樹上，等它自己放手。站著等一會兒，也許泥灘上會有一隻小螃蟹，正舉著大螯看你。",
-    "sources": [
-      "https://www.nmns.edu.tw/ch/learn/museum-education/naturalist/science/SciencePainting-113018/",
-      "https://www.forest.gov.tw/0007950",
-      "https://tdr.lib.ntu.edu.tw/retrieve/176fca64-5d21-47e1-a82d-05d56f488716/ntu-113-2.pdf",
-      "https://taicol.tw/zh-hant/taxon/t0054147"
-    ]
-  }
+  "remark": {"title": "水筆仔", "kind": "wild", "text": "這種樹叫「水筆仔」，長在河口的泥灘上，是臺灣的原生種，淡水河邊的竹圍就有一大片。它的種子留在樹上發芽，長成十五到二十公分的一枝「筆」，成熟了才落下，有的插進泥裡，有的掉進水裡。臺灣大學有人用電腦模擬它們怎麼漂，發現大部分只在附近來來回回，能漂到遠方的很少很少。溫斯頓的七枝漂到同一座小島，是故事才有的好運氣。去看水筆仔，請走在木棧道上，讓「筆」留在樹上，等它自己放手。站著等一會兒，也許泥灘上會有一隻小螃蟹，正舉著大螯看你。", "sketch": ["還掛在樹上", "插進泥裡", "漂走", "長成小樹"], "sources": ["https://www.nmns.edu.tw/ch/learn/museum-education/naturalist/science/SciencePainting-113018/", "https://www.forest.gov.tw/0007950", "https://tdr.lib.ntu.edu.tw/retrieve/176fca64-5d21-47e1-a82d-05d56f488716/ntu-113-2.pdf", "https://taicol.tw/zh-hant/taxon/t0054147"]}
 }

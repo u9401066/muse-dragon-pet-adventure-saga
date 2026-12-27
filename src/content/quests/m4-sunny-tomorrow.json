@@ -5,6 +5,7 @@
   "grade": 4,
   "thread": "main",
   "act": 2,
+  "remark": {"title": "會報天氣的俗語", "kind": "word", "text": "巴肯看羊就猜得到要下雨，臺灣的老人家看的是山，還把看到的編成一句話。宜蘭人說「龜山戴黑帽」，龜山島頂上蓋著烏雲，平地就快下雨了。還有一句說西北雨「落袂過車路」，意思是夏天下午的大雨，連一條馬路都還沒下過去就停了。這種話不是每次都準，可是帶傘的人不會吃虧。你家附近有沒有一座山，可以拿來當天氣預報？", "sketch": ["戴帽子的山", "平地", "馬路這邊", "馬路那邊"], "sources": ["https://lmjh.tc.edu.tw/var/file/101/1101/img/1075/770420546.pdf", "https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&tsha=%E8%A5%BF%E5%8C%97%E9%9B%A8"]},
   "status": "published",
   "zone": "cloud-pasture",
   "giver": "巴肯",

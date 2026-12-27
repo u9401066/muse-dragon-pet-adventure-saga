@@ -15,6 +15,7 @@
   "cast": {
     "sailor": "漢克"
   },
+  "remark": {"title": "七星潭的柴魚", "kind": "place", "text": "幼龍守著的金黃色魚乾，要是換成花蓮七星潭的，會硬得像一塊木頭。七星潭是一片石頭海灣，常常捕到很多鰹魚。從前海邊有將近三十間工廠，把魚煮熟、拿掉骨頭，再用木柴慢慢燻、慢慢烘，水分跑掉就不容易壞，叫做「柴魚」。最後一間工廠關門以後，改成了博物館。章魚燒上面會跳舞的薄片，就是柴魚刨出來的。它為什麼會動？熱氣往上跑，薄片就跟著扭。", "sketch": ["鰹魚", "去骨的魚塊", "木柴燻乾", "刨成薄片"], "sources": ["https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Place&id=218394", "https://keid.nat.gov.tw/creativelife/information/enjoy_ct?id=90", "https://fs.ntou.edu.tw/var/file/73/1073/attach/90/pta_37020_9261185_60137.pdf"]},
   "beats": [
     {
       "object": "hank",

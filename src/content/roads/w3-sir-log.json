@@ -269,16 +269,5 @@
       ]
     }
   },
-  "remark": {
-    "title": "黑冠麻鷺",
-    "text": "在公園的草地上，你說不定已經見過木頭爵士了。牠的名字叫黑冠麻鷺，是臺灣的原生種，最愛吃蚯蚓，清晨最有精神。牠一動也不動，常常是在找蚯蚓，拉不出來的時候，真的像在拔河。有人靠近，牠會伸長脖子站直，好像自己是一根木頭。所以看見牠脖子變長，就是在告訴你：太近了，請後退。也不要餵牠。以前這種鳥很少見，最近二、三十年才越來越多。會數木頭的麥隆，還有那位隊長，公園裡就找不到了。下次遇見牠，遠遠地數數看，牠過多久才走一步？",
-    "sources": [
-      "https://www.nmns.edu.tw/ch/research/specimen/featured/Collection-000530/",
-      "https://kmweb.moa.gov.tw/theme_data.php?theme=bird_illustration&id=138",
-      "https://e-info.org.tw/node/213366",
-      "https://e-info.org.tw/node/225352",
-      "https://newtalk.tw/news/view/2022-03-08/720160",
-      "https://taicol.tw/zh-hant/taxon/t0064796"
-    ]
-  }
+  "remark": {"title": "黑冠麻鷺", "kind": "wild", "text": "在公園的草地上，你說不定已經見過木頭爵士了。牠的名字叫黑冠麻鷺，是臺灣的原生種，最愛吃蚯蚓，清晨最有精神。牠一動也不動，常常是在找蚯蚓，拉不出來的時候，真的像在拔河。有人靠近，牠會伸長脖子站直，好像自己是一根木頭。所以看見牠脖子變長，就是在告訴你：太近了，請後退。也不要餵牠。以前這種鳥很少見，最近二、三十年才越來越多。會數木頭的麥隆，還有那位隊長，公園裡就找不到了。下次遇見牠，遠遠地數數看，牠過多久才走一步？", "sketch": ["平常的樣子", "伸長脖子", "蚯蚓"], "sources": ["https://www.nmns.edu.tw/ch/research/specimen/featured/Collection-000530/", "https://kmweb.moa.gov.tw/theme_data.php?theme=bird_illustration&id=138", "https://e-info.org.tw/node/213366", "https://e-info.org.tw/node/225352", "https://newtalk.tw/news/view/2022-03-08/720160", "https://taicol.tw/zh-hant/taxon/t0064796"]}
 }

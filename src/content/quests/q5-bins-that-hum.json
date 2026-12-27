@@ -4,6 +4,7 @@
   "curriculum": ["自 INe-III-6"],
   "grade": 5,
   "thread": "companion",
+  "remark": {"title": "對著瓶口吹氣", "kind": "why", "text": "空穀格嗚嗚叫，不是餓死的麥子變成鬼，米菈說得對，就像對著空瓶子吹氣。氣從瓶口橫著吹過去，瓶子裡的空氣就開始抖，抖出聲音。空氣多，聲音低；倒一點水進去，空氣剩得少，聲音就高。所以穀格有深有淺，叫出來才會高高低低。好玩的是，改用湯匙敲瓶子，結果剛好倒過來：這次抖的是玻璃和水，水越多，聲音越低。拿三個一樣的瓶子，裝不一樣多的水，先吹一輪，再輕輕敲一輪，就會聽到它們對調位置。至於故事裡最低的那個「呼嚕」，瓶子可吹不出來。", "sketch": ["吹過的風", "瓶裡的空氣", "水", "湯匙"], "sources": ["https://www.nemosciencemuseum.nl/en/discover/make-a-bottle-organ", "https://www.scienceworld.ca/resource/musical-bottles/"]},
   "status": "published",
   "zone": "silent-granary",
   "giver": "提爾",

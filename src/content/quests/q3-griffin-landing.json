@@ -7,6 +7,7 @@
   ],
   "grade": 3,
   "thread": "companion",
+  "remark": {"title": "飛機也要迎著風", "kind": "why", "text": "渡鴉停下來，頭都朝著風來的方向，真的飛機也這樣降落。飛機要靠空氣往翅膀上吹，才托得住自己。迎著風飛，就算對著地面慢慢來，吹過翅膀的風還是夠快，所以輪子碰到地的時候不會衝太快，也比較快停下來。機場的跑道兩頭都可以用，塔臺的人看風從哪邊來，就請飛機從另一邊飛進來。機場也掛著一個會飄的布筒子，叫「風向袋」，跟奧登塔頂那條褲子是同一種用處。", "sketch": ["風的方向", "風向袋", "迎風降落", "跑道"], "sources": ["https://scitechvista.nat.gov.tw/Article/C000003/detail?ID=e903845a-7040-4de2-a1c9-05deb276a284", "https://edu.cwa.gov.tw/PopularScience/wt/wt_7.html"]},
   "status": "published",
   "zone": "chime-watch",
   "giver": "奧登",

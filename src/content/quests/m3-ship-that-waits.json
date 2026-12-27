@@ -10,6 +10,7 @@
   "grade": 3,
   "thread": "main",
   "act": 3,
+  "remark": {"title": "在海上等四十天", "kind": "word", "text": "船到了港口卻停在外面，歷史上真的有，原因是怕傳染病。六百多年前，歐洲流行可怕的瘟疫，威尼斯規定，船要先在外面下錨，等四十天才可以上岸。義大利話的「四十」是 quaranta，後來英文就把「先隔開、等一等」叫做 quarantine。現在要隔開幾天，看是哪一種病，早就不一定是四十天了，名字裡的四十卻還在。海民等的那一聲「進來」，是故事編的。", "sketch": ["大船", "錨", "港口", "四十道刻痕"], "sources": ["https://www.pbs.org/wgbh/nova/article/short-history-of-quarantine/", "https://www.merriam-webster.com/dictionary/quarantine"]},
   "status": "published",
   "zone": "three-lamps-harbor",
   "giver": "蒂莉",

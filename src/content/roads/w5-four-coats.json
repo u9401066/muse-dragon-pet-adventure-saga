@@ -258,13 +258,5 @@
       ]
     }
   },
-  "remark": {
-    "title": "臺灣欒樹",
-    "text": "四衣樹是臺灣欒樹，臺灣特有種，全世界只有臺灣原來就有。春天長嫩葉，夏天綠得可以遮陰，夏末秋初開滿小黃花，接著結出紅紅的果。很多人把那一樹的紅當成花，其實是像燈籠的蒴果，裡面包著黑色的種子。果子慢慢變成紅褐色，葉子也黃了，落光，等下一個春天。每個地方、每一棵樹早晚都不一樣，所以黃花和紅果常常一起出現。吵架的四個人和奎爾，都是為了故事請來的。很多馬路旁邊都種著臺灣欒樹，挑一棵，每個月同一天去看它一次，把顏色記下來，你就有自己的樹譜了。",
-    "sources": [
-      "https://www.nmns.edu.tw/ch/exhibitions/galleries/botanical-garden/flowers/Theme-F00412/",
-      "https://newsletter.sinica.edu.tw/reviews/89/794/09.txt",
-      "https://taicol.tw/zh-hant/taxon/t0054151"
-    ]
-  }
+  "remark": {"title": "臺灣欒樹", "kind": "wild", "text": "四衣樹是臺灣欒樹，臺灣特有種，全世界只有臺灣原來就有。春天長嫩葉，夏天綠得可以遮陰，夏末秋初開滿小黃花，接著結出紅紅的果。很多人把那一樹的紅當成花，其實是像燈籠的蒴果，裡面包著黑色的種子。果子慢慢變成紅褐色，葉子也黃了，落光，等下一個春天。每個地方、每一棵樹早晚都不一樣，所以黃花和紅果常常一起出現。吵架的四個人和奎爾，都是為了故事請來的。很多馬路旁邊都種著臺灣欒樹，挑一棵，每個月同一天去看它一次，把顏色記下來，你就有自己的樹譜了。", "sketch": ["春天的嫩葉", "小黃花", "像燈籠的蒴果", "黑色種子"], "sources": ["https://www.nmns.edu.tw/ch/exhibitions/galleries/botanical-garden/flowers/Theme-F00412/", "https://newsletter.sinica.edu.tw/reviews/89/794/09.txt", "https://taicol.tw/zh-hant/taxon/t0054151"]}
 }

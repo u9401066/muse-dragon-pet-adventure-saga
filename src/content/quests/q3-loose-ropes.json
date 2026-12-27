@@ -10,15 +10,7 @@
   "grade": 3,
   "thread": "daily",
   "status": "published",
-  "remark": {
-    "title": "暴潮",
-    "text": "颱風會用強風把海水推向岸邊，海面變得比平常高，這叫做「暴潮」。臺灣的漁船在颱風來以前會先進港，漁民會去檢查纜繩，把船固定好。颱風天的海邊很危險，看船是大人的工作，我們留在屋子裡等風停就好。",
-    "sources": [
-      "https://south.cwa.gov.tw/inner/uWHF1703129128eknm",
-      "https://www.moa.gov.tw/ws.php?id=2515461",
-      "https://portal.ct.gov/DEEP/Boating/Preparing-Your-Boat-for-A-Hurricane"
-    ]
-  },
+  "remark": {"title": "暴潮", "kind": "why", "text": "颱風會用強風把海水推向岸邊，海面變得比平常高，這叫做「暴潮」。臺灣的漁船在颱風來以前會先進港，漁民會去檢查纜繩，把船固定好。颱風天的海邊很危險，看船是大人的工作，我們留在屋子裡等風停就好。", "sketch": ["平常的海面", "颱風推高的水", "太短的繩子", "留長的繩子"], "sources": ["https://south.cwa.gov.tw/inner/uWHF1703129128eknm", "https://www.moa.gov.tw/ws.php?id=2515461", "https://portal.ct.gov/DEEP/Boating/Preparing-Your-Boat-for-A-Hurricane"]},
   "zone": "three-lamps-harbor",
   "giver": "泰德",
   "note": "大風晚上就要來了。漁夫泰德昨天把船綁得緊緊的，今天早上繩子卻變長了。他想知道是誰半夜動了他的繩子。",

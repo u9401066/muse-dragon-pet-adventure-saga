@@ -254,16 +254,5 @@
       ]
     }
   },
-  "remark": {
-    "title": "恆春的落山風",
-    "text": "在恆春半島，這種風叫「落山風」，大約每年十月吹到隔年四月。冬天的東北季風碰到高高的中央山脈，翻不過去，就沿著山往南走。山到了南邊越來越矮，風終於翻得過去，順著山坡往下衝，變得又乾又強，七、八級的陣風很平常，再強一點，人真的會站不穩。至於全村連狗都斜著走，那是誇張的寫法，沒有這種村子。洋蔥倒是真的：落山風會把葉子吹彎，養分留在底下的球裡。遇到強風，要快點進屋，離大樹和招牌遠一點，千萬不要學菲茲在風裡練習。下次看到恆春的照片，猜猜看，那天的風從哪一邊來。",
-    "sources": [
-      "https://south.cwa.gov.tw/inner/tmHQ1573451049mIpe",
-      "https://south.cwa.gov.tw/inner/imow1572429930vFJC",
-      "https://case.ntu.edu.tw/highscope/%E8%90%BD%E5%B1%B1%E9%A2%A8-luo-shan-wind/index.html",
-      "https://www.nmns.edu.tw/ch/learn/museum-education/naturalist/scienceimages/detail/SciencePhotography-06006/",
-      "https://www.cna.com.tw/news/aloc/202112300126.aspx",
-      "https://www.foodnext.net/news/newsnow/paper/5357569698"
-    ]
-  }
+  "remark": {"title": "恆春的落山風", "kind": "why", "text": "在恆春半島，這種風叫「落山風」，大約每年十月吹到隔年四月。冬天的東北季風碰到高高的中央山脈，翻不過去，就沿著山往南走。山到了南邊越來越矮，風終於翻得過去，順著山坡往下衝，變得又乾又強，七、八級的陣風很平常，再強一點，人真的會站不穩。至於全村連狗都斜著走，那是誇張的寫法，沒有這種村子。洋蔥倒是真的：落山風會把葉子吹彎，養分留在底下的球裡。遇到強風，要快點進屋，離大樹和招牌遠一點，千萬不要學菲茲在風裡練習。下次看到恆春的照片，猜猜看，那天的風從哪一邊來。", "sketch": ["翻不過的高山", "越來越矮的山", "往下衝的風", "洋蔥"], "sources": ["https://south.cwa.gov.tw/inner/tmHQ1573451049mIpe", "https://south.cwa.gov.tw/inner/imow1572429930vFJC", "https://case.ntu.edu.tw/highscope/%E8%90%BD%E5%B1%B1%E9%A2%A8-luo-shan-wind/index.html", "https://www.nmns.edu.tw/ch/learn/museum-education/naturalist/scienceimages/detail/SciencePhotography-06006/", "https://www.cna.com.tw/news/aloc/202112300126.aspx", "https://www.foodnext.net/news/newsnow/paper/5357569698"]}
 }

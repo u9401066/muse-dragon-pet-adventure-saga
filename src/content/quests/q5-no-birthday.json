@@ -7,6 +7,7 @@
   ],
   "grade": 5,
   "thread": "greywater",
+  "remark": {"title": "白天最長的一天", "kind": "why", "text": "亞倫只記得那天太陽很晚很晚才下山，席恩就猜是六月二十一日，真的，那是夏至。二〇二六年的夏至，臺北的太陽早上五點零五分就起床，晚上六點四十七分才下山，白天有十三個多小時。冬天最短的那一天，只有十個半小時。臺灣還有一件好玩的事：北回歸線從嘉義、花蓮這些地方穿過去，夏至中午站在那裡，太陽正好在頭頂上，影子縮到腳底下，幾乎看不見。你可以挑一根固定的欄杆，每個月同一天的中午量一次影子，量到最短的時候，亞倫就過生日了。", "sketch": ["夏天的太陽", "冬天的太陽", "短影子", "長影子"], "sources": ["https://www.cna.com.tw/news/ahel/201906180176.aspx", "https://www.cwa.gov.tw/Data/astronomy/Timetable_PDF/sun2026_01taipeicity.pdf"]},
   "status": "published",
   "zone": "thunder-cliff",
   "giver": "亞倫",

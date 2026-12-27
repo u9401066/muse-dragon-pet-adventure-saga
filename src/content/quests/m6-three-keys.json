@@ -9,6 +9,7 @@
   "grade": 6,
   "thread": "main",
   "act": 10,
+  "remark": {"title": "三把鎖的箱子", "kind": "place", "text": "衡塔的門要三個人到齊才開，這種辦法在英國的老教堂真的用過。教堂裡放著又大又重的木箱，早一點的箱子是整段樹幹挖空做的，外面再釘上鐵條。箱子上有三個鎖，三把鑰匙給三個不同的人，少一個都打不開。八百多年前，英國國王下令在教堂裡放一種收捐款的箱子，三把鑰匙就分給主教、神父和一位普通的教友。後來村子裡的重要文件也鎖進去，由神父和兩位管事的人各拿一把。這樣誰想偷偷開，都得先說服另外兩個人。你們班的餅乾盒，要不要也裝三個鎖？", "sketch": ["挖空的樹幹", "鐵條", "三個鎖", "三把鑰匙"], "sources": ["https://www.buildingconservation.com/articles/church-chests/church-chests.html", "https://www.mkheritage.org.uk/tva/parish-chest/"]},
   "status": "published",
   "zone": "scale-tower",
   "giver": "葛蘭",

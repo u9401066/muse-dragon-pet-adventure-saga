@@ -9,6 +9,7 @@
   "grade": 4,
   "thread": "main",
   "act": 8,
+  "remark": {"title": "一個人一天用幾桶水", "kind": "life", "text": "米菈家一天用十桶水，每一桶都要從井邊扛上坡。在臺灣，水一開就有，用了多少就不太記得。水利署算過，二〇一八年平均每個人一天用掉兩百八十公升。拿一個裝十公升的水桶來裝，要裝二十八桶。洗澡、沖馬桶、洗衣服、洗碗，全都算在裡面。要是都得自己提上樓，你最想先省哪一桶？", "sketch": ["十公升一桶", "一天二十八桶", "扁擔", "井"], "sources": ["https://www-ws.wra.gov.tw/001/Upload/oldFile/media/95669/t57.pdf"]},
   "status": "published",
   "zone": "seven-wells",
   "giver": "米菈的媽媽",

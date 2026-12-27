@@ -8,6 +8,7 @@
   "grade": 3,
   "thread": "main",
   "act": 4,
+  "remark": {"title": "只有短和長的字母", "kind": "word", "text": "所有的船都看得懂的記號，真的有一套，叫做國際摩斯電碼。它只用兩樣東西：短的「點」和長的「劃」。規矩寫得很清楚，一劃要跟三個點一樣長。每個英文字母都有自己的排法，E 最簡單，只要短短一下；U 是短、短、長，正好跟漢克的「進來」一樣。用聲音打可以，用光打也可以。拿手電筒照牆壁，打一個 U 給家人看，記得不要照到眼睛。", "sketch": ["短", "長", "蓋子打開", "蓋子關上"], "sources": ["https://www.itu.int/dms_pubrec/itu-r/rec/m/R-REC-M.1677-0-200405-S!!PDF-E.pdf"]},
   "status": "published",
   "zone": "three-lamps-harbor",
   "giver": "漢克",

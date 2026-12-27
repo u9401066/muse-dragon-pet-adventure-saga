@@ -5,6 +5,7 @@
   "grade": 4,
   "thread": "main",
   "act": 4,
+  "remark": {"title": "蛾為什麼繞著燈飛", "kind": "wild", "text": "大蛾貼著燈不肯走，路燈下的小蛾也常常這樣，可是牠們可能一點也不喜歡燈。科學家用很快的攝影機拍，發現飛蟲會把背轉向亮的那一邊。在野外，最亮的是天空，背朝著天，就不會飛翻了。燈一亮，牠把燈當成天空，背一直轉過去，就繞著燈打轉，停不下來。比門板還大的蛾是編的。睡前把陽臺的燈關掉，就等於放牠們回家。", "sketch": ["背朝天空", "背朝著燈", "一直繞圈"], "sources": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC10827719/"]},
   "status": "published",
   "zone": "evening-bell",
   "giver": "尼可",

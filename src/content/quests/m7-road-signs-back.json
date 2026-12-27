@@ -8,6 +8,7 @@
   "grade": 7,
   "thread": "main",
   "act": 2,
+  "remark": {"title": "八角形的路牌", "kind": "place", "text": "康拉把五十二支路標一支一支插回去，路又會說話了。臺灣的路牌，連形狀都在說話，法律把每一種都規定好了。正三角形是警告，前面有事。圓形大多是規定，叫你不可以做什麼。倒過來的三角形是「讓路」。八角形只給一種牌子用，就是「停」。所以牌子就算被樹葉擋住一半，或者你從背後看，數一數有八個角，也知道那個路口的車子要先停下來。顏色也有分，棕色的帶你去玩，橙色的說前面在施工。走路上學的那一段，你會經過幾種形狀？要停下來看牌子的話，請站在人行道上。", "sketch": ["三角形：警告", "圓形：規定", "倒三角：讓路", "八角形：停"], "sources": ["https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0040014&flno=11", "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0040014&flno=12"]},
   "status": "published",
   "zone": "tower-square",
   "giver": "裴兒",

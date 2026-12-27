@@ -106,5 +106,6 @@
       "explanation": "Hob 說 “Dot ate it!”，Dot 也說 “when I ate it”，兩個人都承認是 Dot 吃掉的。他們吵的是「那時候算誰的」，所以「一直都是 Dot 的」只有 Dot 會這樣說。"
     }
   ],
+  "remark": {"title": "最後才吃的橘子", "kind": "why", "text": "廚子要大家最後吃橘子，說吃了每個人都會笑。從前的水手真的很需要它。船在海上走好幾個月，沒有新鮮的菜和水果，很多人牙齦流血、沒有力氣，最後連站都站不起來，這種病叫壞血病，害死的水手比打仗還多。一七四七年，英國船醫林德挑了十二個生病的水手，兩個人一組，分成六組，三餐都一樣，只有「藥」不同：有的喝蘋果酒，有的喝醋，有的喝海水，有一組每天吃柳橙和檸檬。結果吃水果的那兩個人好得最快，一個回去工作，另一個幫忙照顧別人。過了四十多年，英國海軍才規定全部的船都要發檸檬汁。後來的人才知道，水果裡幫上忙的東西叫維生素 C。", "sketch": ["喝醋的一組", "喝海水的一組", "吃水果的一組", "好得最快"], "sources": ["https://www.jameslindlibrary.org/?p=1172", "https://www.lindahall.org/about/news/scientist-of-the-day/james-lind/", "https://en.wikipedia.org/wiki/James_Lind"]},
   "status": "verified"
 }

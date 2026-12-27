@@ -6,6 +6,7 @@
   ],
   "grade": 3,
   "thread": "daily",
+  "remark": {"title": "空杯子裡裝滿了空氣", "kind": "why", "text": "塞在杯底的布放進水裡，拿出來還是乾的，這不是魔法，你也做得到。杯子看起來空空的，裡面裝滿了空氣。把杯子倒過來，直直地壓進水裡，空氣沒有路可以跑，水就擠不進去。很久以前的人用這個辦法到水底下工作：一口大鐘罩著人，慢慢放下去，鐘裡有空氣可以呼吸，叫「潛水鐘」。拿一張衛生紙塞緊在杯底，到洗手臺試試看。成功以後再把杯子歪一點，看看跑出來的是什麼？", "sketch": ["乾的布", "空氣", "水面", "歪了就冒泡"], "sources": ["https://www.navalunderseamuseum.org/wp-content/uploads/2020/04/Diving-Bell-Experiment.pdf", "https://www.sciencebuff.org/scienceactivity/the-power-of-air/"]},
   "status": "published",
   "zone": "east-post",
   "giver": "哈根",

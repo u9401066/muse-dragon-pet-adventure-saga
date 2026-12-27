@@ -247,16 +247,5 @@
       ]
     }
   },
-  "remark": {
-    "title": "漂流木",
-    "text": "颱風過後，臺灣的河灘常常堆滿漂流木。大雨讓山坡崩塌，樹跟著土石滾進溪裡，所以很多還帶著根，樹皮卻磨光了。這些木頭不能隨便撿：要等縣市政府公告地方和日期，沒有烙印、沒有記號的才可以；國有林裡面的，還是國家的財產。臺灣的溪又短又陡，山上下大雨，下游可能很快就漲水，不會等你半天。奧拉看的四件事，是故事裡守灘人的規矩，不能拿來判斷可不可以下水。颱風和大雨過後，不要去溪邊看木頭。在新聞照片裡找找看就好：哪一根帶著根？哪一根的切口是平的？",
-    "sources": [
-      "https://www.moa.gov.tw/ws.php?id=20324",
-      "https://www.forest.gov.tw/0004546/0076642",
-      "https://pingtung.forest.gov.tw/0000721/0076734",
-      "https://case.ntu.edu.tw/highscope/%E8%87%BA%E7%81%A3%E6%B2%B3%E5%B7%9D%E7%89%B9%E8%89%B2%E8%88%87%E6%B2%BB%E7%90%86/index.html",
-      "https://www.wra.gov.tw/wra10/cl.aspx?n=32951",
-      "https://www.cna.com.tw/news/ahel/202209125004.aspx"
-    ]
-  }
+  "remark": {"title": "漂流木", "kind": "why", "text": "颱風過後，臺灣的河灘常常堆滿漂流木。大雨讓山坡崩塌，樹跟著土石滾進溪裡，所以很多還帶著根，樹皮卻磨光了。這些木頭不能隨便撿：要等縣市政府公告地方和日期，沒有烙印、沒有記號的才可以；國有林裡面的，還是國家的財產。臺灣的溪又短又陡，山上下大雨，下游可能很快就漲水，不會等你半天。奧拉看的四件事，是故事裡守灘人的規矩，不能拿來判斷可不可以下水。颱風和大雨過後，不要去溪邊看木頭。在新聞照片裡找找看就好：哪一根帶著根？哪一根的切口是平的？", "sketch": ["崩塌的山坡", "連根的樹", "磨光的樹皮", "漂流木"], "sources": ["https://www.moa.gov.tw/ws.php?id=20324", "https://www.forest.gov.tw/0004546/0076642", "https://pingtung.forest.gov.tw/0000721/0076734", "https://case.ntu.edu.tw/highscope/%E8%87%BA%E7%81%A3%E6%B2%B3%E5%B7%9D%E7%89%B9%E8%89%B2%E8%88%87%E6%B2%BB%E7%90%86/index.html", "https://www.wra.gov.tw/wra10/cl.aspx?n=32951", "https://www.cna.com.tw/news/ahel/202209125004.aspx"]}
 }

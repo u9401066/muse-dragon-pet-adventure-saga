@@ -247,15 +247,5 @@
       ]
     }
   },
-  "remark": {
-    "title": "番薯",
-    "text": "紅皮根是真的，它就是番薯，也叫地瓜。它的老家在中美洲和南美洲，後來隨著船傳到世界各地。大約四百年前，有個叫陳第的人來到臺灣，他寫的〈東番記〉裡已經提到番薯。我們吃的那一塊是它膨大的根，剪一段藤插進土裡，就能長出新的。避風棚和那位外地人是故事編的。還有幾件事要分清楚：番薯發了芽，去掉芽還能吃，可是發霉、長黑斑或吃起來發苦的，就要整條丟掉；馬鈴薯是地下的莖，一發芽或變綠就有毒，也要整顆丟掉。下次上菜市場，找找看番薯的皮有幾種顏色。",
-    "sources": [
-      "https://aade.project.edu.tw/annetimes/journal/27/%E5%89%8D%E4%B8%96%E4%BB%8A%E7%94%9F%E5%A4%A7%E6%8F%AD%E5%AF%86%EF%BC%81%E8%8A%8B%E9%A0%AD%E3%80%81%E7%95%AA%E8%96%AF%E3%80%81%E5%B0%8F%E7%B1%B3%E5%9C%A8%E8%87%BA%E7%81%A3",
-      "https://nutr.hosp.ncku.edu.tw/p/406-1005-273741,r248.php",
-      "https://kmweb.moa.gov.tw/subject/news.php?id=2119&news_id=16738",
-      "https://www.chshb.gov.tw/node/190925560",
-      "https://www.fda.gov.tw/TC/newsContent.aspx?cid=5049&id=13757"
-    ]
-  }
+  "remark": {"title": "番薯", "kind": "wild", "text": "紅皮根是真的，它就是番薯，也叫地瓜。它的老家在中美洲和南美洲，後來隨著船傳到世界各地。大約四百年前，有個叫陳第的人來到臺灣，他寫的〈東番記〉裡已經提到番薯。我們吃的那一塊是它膨大的根，剪一段藤插進土裡，就能長出新的。避風棚和那位外地人是故事編的。還有幾件事要分清楚：番薯發了芽，去掉芽還能吃，可是發霉、長黑斑或吃起來發苦的，就要整條丟掉；馬鈴薯是地下的莖，一發芽或變綠就有毒，也要整顆丟掉。下次上菜市場，找找看番薯的皮有幾種顏色。", "sketch": ["番薯藤", "膨大的根", "馬鈴薯是莖", "芽眼"], "sources": ["https://aade.project.edu.tw/annetimes/journal/27/%E5%89%8D%E4%B8%96%E4%BB%8A%E7%94%9F%E5%A4%A7%E6%8F%AD%E5%AF%86%EF%BC%81%E8%8A%8B%E9%A0%AD%E3%80%81%E7%95%AA%E8%96%AF%E3%80%81%E5%B0%8F%E7%B1%B3%E5%9C%A8%E8%87%BA%E7%81%A3", "https://nutr.hosp.ncku.edu.tw/p/406-1005-273741,r248.php", "https://kmweb.moa.gov.tw/subject/news.php?id=2119&news_id=16738", "https://www.chshb.gov.tw/node/190925560", "https://www.fda.gov.tw/TC/newsContent.aspx?cid=5049&id=13757"]}
 }

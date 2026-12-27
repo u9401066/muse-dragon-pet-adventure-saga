@@ -9,6 +9,7 @@
   "grade": 5,
   "thread": "main",
   "act": 3,
+  "remark": {"title": "橋墩怕腳下被挖空", "kind": "why", "text": "石巨人扛著斷橋，石頭灰一點一點往下掉；真的橋，最怕的是腳底下被挖空。水流遇到橋墩，會繞著它打轉，把底下的泥沙一點一點淘走，大水的時候淘得特別快。橋從上面看好好的，下面可能已經露出腳來。美國的統計說，公路橋會倒，最常見的原因就是這個。臺灣的河又陡又急，也遇過好幾次，高雄和屏東中間的高屏大橋，就有一段橋墩被溪水沖毀過。所以有人固定去檢查橋的腳，跨河的橋一年要看兩次，大地震以後也要去看。橋站得穩，是因為一直有人蹲下去看。", "sketch": ["橋墩", "打轉的水", "挖空的洞", "露出的基腳"], "sources": ["https://www.usgs.gov/news/science-snippet/earthword-scour", "https://pubs.usgs.gov/fs/2000/0107/report.pdf", "https://news.pts.org.tw/article/448574"]},
   "status": "published",
   "zone": "east-bridge",
   "giver": "寇爾",

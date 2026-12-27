@@ -8,6 +8,7 @@
   "grade": 4,
   "thread": "main",
   "act": 6,
+  "remark": {"title": "拓印", "kind": "why", "text": "諾拉用炭把看不見的字變出來，真的人也用這招把石碑帶回家。先在石碑上塗一層水蠟，蓋上有點溼的薄紙，再輕輕槌，讓紙陷進字的凹洞裡。墨包拍上去，凸的地方變黑，凹下去的字就留白。這叫拓印。在敦煌的石室裡，找到過一張一千三百多年前的。拿一張薄紙蓋住硬幣，用鉛筆側面輕輕塗，你也能印出一張。", "sketch": ["蓋上溼紙", "輕輕槌", "拍墨", "揭下來"], "sources": ["https://ed.arte.gov.tw/uploadfile/Design/172_2023116115734180.pdf"]},
   "status": "published",
   "zone": "parchment-mill",
   "giver": "諾拉",

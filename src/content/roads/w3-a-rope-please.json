@@ -372,14 +372,5 @@
       ]
     }
   },
-  "remark": {
-    "title": "木船怎麼塞縫",
-    "text": "安格斯和他的蛋糕是編出來的，塞船縫卻是真的功夫。木船是一塊一塊木板拼起來的，板子中間的縫沒有塞好，水就會跑進來。丹麥的維京船博物館照老方法造船，會在木頭相接的地方夾一層沾了焦油的羊毛。臺灣的師傅有別的辦法：造基隆八斗子的木頭漁船「罾（ㄗㄥ）子船」，是用桐油灰把縫填滿。蘭嶼的達悟族（也叫雅美族）用許多木板拼成拼板舟，不用鐵釘。下次跟大人去漁港，數數看，還有幾艘船是木頭做的？",
-    "sources": [
-      "https://vikingeskibsmuseet.dk/en/professions/boatyard/building-projects/gislingeboat-2016/the-hull/keel-and-stem",
-      "https://vocus.cc/article/6870b2e1fd89780001d059e3",
-      "https://www.cna.com.tw/news/aloc/202408040131.aspx",
-      "https://cna.com.tw/news/aloc/202606150161.aspx"
-    ]
-  }
+  "remark": {"title": "木船怎麼塞縫", "kind": "why", "text": "安格斯和他的蛋糕是編出來的，塞船縫卻是真的功夫。木船是一塊一塊木板拼起來的，板子中間的縫沒有塞好，水就會跑進來。丹麥的維京船博物館照老方法造船，會在木頭相接的地方夾一層沾了焦油的羊毛。臺灣的師傅有別的辦法：造基隆八斗子的木頭漁船「罾（ㄗㄥ）子船」，是用桐油灰把縫填滿。蘭嶼的達悟族（也叫雅美族）用許多木板拼成拼板舟，不用鐵釘。下次跟大人去漁港，數數看，還有幾艘船是木頭做的？", "sketch": ["木板", "板縫", "塞進去的羊毛", "外面的焦油"], "sources": ["https://vikingeskibsmuseet.dk/en/professions/boatyard/building-projects/gislingeboat-2016/the-hull/keel-and-stem", "https://vocus.cc/article/6870b2e1fd89780001d059e3", "https://www.cna.com.tw/news/aloc/202408040131.aspx", "https://cna.com.tw/news/aloc/202606150161.aspx"]}
 }

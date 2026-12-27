@@ -4,6 +4,7 @@
   "curriculum": ["自 INb-II-7", "綜 Ca-II-1"],
   "grade": 3,
   "thread": "companion",
+  "remark": {"title": "石虎不是家裡的貓", "kind": "wild", "text": "被網子纏住的花斑貓是野生的，臺灣的山邊也有一種野生的貓，叫「石虎」。牠跟家裡的貓差不多大，要怎麼分？看額頭，石虎有兩條白色的直線，一直連到眼睛旁邊；再看耳朵背後，黑黑的，中間有一塊白斑，家貓沒有。身上是一點一點的斑。牠會爬樹，也會游泳，常常在天剛亮和天快黑的時候出來找老鼠。要是看到動物受傷或被纏住，不要自己伸手，趕快去找大人。", "sketch": ["額頭兩條白線", "耳背的白斑", "一點一點的斑", "家貓的耳背"], "sources": ["https://web3.nmns.edu.tw/exhibits/107/leopardcat/cont1.html", "https://taicol.tw/zh-hant/taxon/t0105762"]},
   "status": "published",
   "zone": "millstone",
   "giver": "小布",

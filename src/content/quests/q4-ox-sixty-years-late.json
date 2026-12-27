@@ -8,6 +8,7 @@
     "自 INg-II-3"
   ],
   "thread": "companion",
+  "remark": {"title": "挖到古物先停下來", "kind": "life", "text": "希爾薇挖池子挖到石牛，馬上叫大家往後退，這個做法很對。在臺灣，挖土挖到看起來很古老的東西，法律規定要先停工，通知縣市政府，請專門的人來看。東西躺在哪一層土、旁邊有什麼，都是線索。自己一拔出來，線索就斷了。所以不要洗，不要撿回家，拍張照，記住地方，告訴大人。會醒來跟你說話的石牛是編的，請不要等它。", "sketch": ["先停下來", "不要拔", "拍照記地方", "通知政府"], "sources": ["https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=H0170001&flno=57", "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=H0170001&flno=76"]},
   "status": "published",
   "zone": "parchment-mill",
   "giver": "希爾薇",

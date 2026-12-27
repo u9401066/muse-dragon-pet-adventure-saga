@@ -7,6 +7,7 @@
     "藝 表 P-II-4"
   ],
   "thread": "daily",
+  "remark": {"title": "路口誰先走", "kind": "life", "text": "兩邊都在門口讓來讓去，誰也過不去，馬路上就先把規矩說好了。沒有紅綠燈的路口，看到倒三角形的「讓」，或是「停」，那一邊的車就要先停下來，讓大路的車先走。兩邊的路一樣大，就讓直走的先，轉彎的等一下；大家都直走，就讓右邊來的車先過。不過最大的規矩是：斑馬線上有人，車子都要停。你走斑馬線的時候，還是要先停、先看，確定車子真的停了再走。", "sketch": ["大路先走", "小路先停", "斑馬線", "倒三角牌"], "sources": ["https://168.motc.gov.tw/theme/news/post/1906121101620", "https://www.npa.gov.tw/ch/app/faq/view?module=faq&id=2144&serno=A1081132"]},
   "status": "published",
   "zone": "east-post",
   "giver": "佛列",

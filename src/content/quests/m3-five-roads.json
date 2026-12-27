@@ -10,6 +10,7 @@
   "grade": 3,
   "thread": "main",
   "act": 2,
+  "remark": {"title": "路牌上的梅花和盾牌", "kind": "place", "text": "羅德的五條大路是編的，不過臺灣的大路也真的有號碼和自己的牌子。國道的牌子是一朵梅花，省道的牌子是一面藍色的盾牌，快速公路的盾牌換成紅色。號碼裡還藏著方向：南北向的路多半用單號，東西向的路多半用雙號。像國道 1 號跑南北，國道 2 號跑東西。坐車的時候找找看，窗外先出現的是梅花，還是盾牌？", "sketch": ["國道梅花", "省道盾牌", "快速公路", "往北", "往東"], "sources": ["https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014", "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040002", "https://www.freeway.gov.tw/Print.aspx?cnid=1276"]},
   "status": "published",
   "zone": "crossroads-inn",
   "giver": "哈洛",

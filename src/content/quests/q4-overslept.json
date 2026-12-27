@@ -4,6 +4,7 @@
   "grade": 4,
   "curriculum": ["自 INe-II-5"],
   "thread": "daily",
+  "remark": {"title": "公雞身體裡的鬧鐘", "kind": "wild", "text": "公雞睡過頭會被大家笑，因為牠身體裡真的有鬧鐘。日本的科學家把公雞養在一直暗暗的房間裡，看不到天亮，牠們還是差不多照時間叫。平常牠們大約在天亮前兩小時就開始了。叫也要排隊，地位最高的那隻先叫，第二名、第三名才照順序接下去。排在最後的那隻就算早醒了，也得忍著。你們家早上誰是第一個出聲的？", "sketch": ["第一名先叫", "第二名", "第三名", "天還沒亮"], "sources": ["https://www.nationalgeographic.com/animals/article/130318-rooster-crow-circadian-clock-science", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4512148/"]},
   "status": "published",
   "zone": "seven-wells",
   "giver": "達克",

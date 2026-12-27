@@ -4,6 +4,7 @@
   "curriculum": ["數 N-4-8", "社 Ca-II-2", "自 INc-II-4"],
   "grade": 4,
   "thread": "daily",
+  "remark": {"title": "路邊的里程牌", "kind": "place", "text": "豆溝村的路，每四分之一公里有一根石柱。臺灣的公路也有，每一公里立一塊，在路的右邊，從起點零公里開始數。牌子上半是白的，黑字寫這條路幾號。下半是黑的，白字寫幾公里。兩面的數字都一樣，走反方向也看得懂。車子壞在半路，說得出旁邊牌子的數字，來幫忙的人就找得到你。坐車的時候，可以跟旁邊的人比賽誰先看到。", "sketch": ["上白下黑", "每一公里", "路的右邊", "石柱"], "sources": ["https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0040014&flno=116"]},
   "status": "published",
   "zone": "old-ferry",
   "giver": "趕車的爸爸",

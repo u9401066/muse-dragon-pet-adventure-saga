@@ -16,7 +16,7 @@ import kingdomJson from '../content/maps/kingdom.json';
 import terrainJson from '../content/maps/kingdom-terrain.json';
 import { files as zoneFiles } from '../content/maps/index.ts';
 import type { Pack } from '../content/pack.ts';
-import { findFileSchema, habitFileSchema, foeFileSchema, haggleFileSchema, heardFileSchema, heartFileSchema, isSea, itemFileSchema, kingdomSchema, questionFileSchema, questSchema, readingSchema, ROAD_STOPS, roadTaleSchema, setFileSchema, shopFileSchema, storyChapterSchema, traceFileSchema, terrainSchema, zoneSchema, type Foe, type HeardLine, type Heart, type Item, type Quest, type Question, type QuestionFile, type Reading, type ReadingLevel, type RoadTale, type StoryChapter, type StoryNode, type TraceFile, type Zone } from '../content/schema.ts';
+import { findFileSchema, habitFileSchema, foeFileSchema, haggleFileSchema, heardFileSchema, heartFileSchema, isSea, itemFileSchema, kingdomSchema, questionFileSchema, questSchema, readingSchema, ROAD_STOPS, roadTaleSchema, setFileSchema, shopFileSchema, storyChapterSchema, traceFileSchema, terrainSchema, zoneSchema, type Foe, type HeardLine, type Heart, type Item, type Quest, type Question, type QuestionFile, type Reading, type ReadingLevel, type Remark, type RoadTale, type StoryChapter, type StoryNode, type TraceFile, type Zone } from '../content/schema.ts';
 import setJson from '../content/sets.json';
 import shopJson from '../content/shops.json';
 import type { Difficulty } from '../engine/battle.ts';
@@ -61,10 +61,10 @@ export const talesOn = (region: string) => Array.from({ length: ROAD_STOPS }, (_
 /** 章名在目錄裡，不必先下載整章 */
 export const chapterTitle = (id: string): string => need(listed.find((c) => c.id === id), `章節 ${id}`).title;
 /** 正在走的一份劇本：主線的段落寫在地圖，支線的寫在自己檔案裡 */
-export interface Script { id: string; title: string; nodes: Record<string, StoryNode>; beats: Zone['beats']; quest: Quest | null; /** 路邊故事 */ tale: RoadTale | null; /** 這份劇本裡通用小人的名字 */ cast: Readonly<Record<string, string | undefined>> }
+export interface Script { id: string; title: string; nodes: Record<string, StoryNode>; beats: Zone['beats']; quest: Quest | null; /** 路邊故事 */ tale: RoadTale | null; /** 讀完夾進手札的小註 */ remark?: Remark | undefined; /** 這份劇本裡通用小人的名字 */ cast: Readonly<Record<string, string | undefined>> }
 const toScript = (id: string): Script | undefined => {
   const quest = quests.find((q) => q.questId === id), zone = zones.find((z) => z.story === id), ch = stories.find((s) => s.chapterId === id), tale = tales.find((t) => t.taleId === id);
-  return quest ? { id, title: quest.title, nodes: quest.nodes, beats: quest.beats, quest, tale: null, cast: quest.cast ?? {} } : ch && zone ? { id, title: ch.title, nodes: ch.nodes, beats: zone.beats, quest: null, tale: null, cast: ch.cast ?? {} } : tale ? { id, title: tale.title, nodes: tale.nodes, beats: [{ objective: tale.note, object: tale.taleId, at: tale.startNode }], quest: null, tale, cast: tale.cast ?? {} } : undefined;
+  return quest ? { id, title: quest.title, nodes: quest.nodes, beats: quest.beats, quest, tale: null, remark: quest.remark, cast: quest.cast ?? {} } : ch && zone ? { id, title: ch.title, nodes: ch.nodes, beats: zone.beats, quest: null, tale: null, remark: ch.remark, cast: ch.cast ?? {} } : tale ? { id, title: tale.title, nodes: tale.nodes, beats: [{ objective: tale.note, object: tale.taleId, at: tale.startNode }], quest: null, tale, remark: tale.remark, cast: tale.cast ?? {} } : undefined;
 };
 const byId = new Map<string, Script>();
 export const scriptOf = (id: string): Script => { let s = byId.get(id); if (!s) byId.set(id, (s = need(toScript(id), `劇本 ${id}`))); return s; };

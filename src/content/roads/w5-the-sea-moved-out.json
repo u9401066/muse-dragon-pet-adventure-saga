@@ -275,14 +275,5 @@
       ]
     }
   },
-  "remark": {
-    "title": "臺江內海",
-    "text": "田裡的碼頭是想像出來的，海真的搬走過。三百多年前，臺南外面有一片大大的內海，叫臺江，船可以開進來停。河流和海水不斷帶來泥沙，海底早就一點一點變高了。1823 年一場大雨，曾文溪改了道，把大量泥沙沖進臺江，後來又有幾場大風雨，內海很快就變成陸地。人們到新的土地上開墾，慢慢有了村子、魚塭和鹽田。所以那場大雨是推了一大把，不是它一個人的功勞。打開臺南的地圖，看看海邊那些一格一格的地方：猜猜看，三百年前，哪裡可以開船？",
-    "sources": [
-      "https://landscape.forest.gov.tw/Front/LandscapeNews/communication/Periodicals.aspx?id=7KShBTi6PLM%3D&Cn=22&Sn=160",
-      "https://thcts.sinica.edu.tw/themes/rf04.php",
-      "https://tainanstudy.nmth.gov.tw/article/detail/499/read",
-      "https://the.nmth.gov.tw/nmth/zh-tw/Special/SpecialDetail/1f317b78-c5dd-4ae3-bf83-65bfd7c585a7"
-    ]
-  }
+  "remark": {"title": "臺江內海", "kind": "place", "text": "田裡的碼頭是想像出來的，海真的搬走過。三百多年前，臺南外面有一片大大的內海，叫臺江，船可以開進來停。河流和海水不斷帶來泥沙，海底早就一點一點變高了。1823 年一場大雨，曾文溪改了道，把大量泥沙沖進臺江，後來又有幾場大風雨，內海很快就變成陸地。人們到新的土地上開墾，慢慢有了村子、魚塭和鹽田。所以那場大雨是推了一大把，不是它一個人的功勞。打開臺南的地圖，看看海邊那些一格一格的地方：猜猜看，三百年前，哪裡可以開船？", "sketch": ["從前的內海", "沙洲", "帶著泥沙的河", "後來的魚塭"], "sources": ["https://landscape.forest.gov.tw/Front/LandscapeNews/communication/Periodicals.aspx?id=7KShBTi6PLM%3D&Cn=22&Sn=160", "https://thcts.sinica.edu.tw/themes/rf04.php", "https://tainanstudy.nmth.gov.tw/article/detail/499/read", "https://the.nmth.gov.tw/nmth/zh-tw/Special/SpecialDetail/1f317b78-c5dd-4ae3-bf83-65bfd7c585a7"]}
 }

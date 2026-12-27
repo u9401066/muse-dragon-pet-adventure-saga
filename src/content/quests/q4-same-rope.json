@@ -4,6 +4,7 @@
   "grade": 4,
   "curriculum": ["數 S-4-3", "數 N-4-3"],
   "thread": "daily",
+  "remark": {"title": "一圈繩子圍最大", "kind": "why", "text": "一樣走二十八步，正方形圍出來的地比長長扁扁的大，這件事你可以在桌上做。拿一條毛線，頭尾打結，圍成細長的，裡面只放得下幾顆花生。圍成正方形，放得比較多。最厲害的是圓形，同一條線，沒有別的形狀圍得比它大。古時候的希臘人就知道了，可是要到十九世紀，才有人把為什麼證明得清清楚楚。", "sketch": ["細長的", "正方形", "圓形最大", "同一條繩"], "sources": ["https://en.wikipedia.org/wiki/Isoperimetric_inequality"]},
   "status": "published",
   "zone": "seven-wells",
   "giver": "伙房的大嬸",

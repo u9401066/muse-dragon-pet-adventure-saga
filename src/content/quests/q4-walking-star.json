@@ -4,6 +4,7 @@
   "curriculum": ["自 INc-II-10", "自 INc-II-4"],
   "grade": 4,
   "thread": "daily",
+  "remark": {"title": "用拳頭量星星", "kind": "why", "text": "爺爺的本子說，星星一個小時走一個半拳頭，這在真的天空也量得到。手臂伸直，握起拳頭，一個拳頭大約遮住十度。天空一天轉一圈，一個小時就是十五度，剛好一個半拳頭。小孩拳頭小，可是手臂也短，所以你量的跟大人差不多。只有北極星幾乎不動，別的星星都繞著它轉。真的在轉的是我們腳下的地球。", "sketch": ["伸直手臂", "一個拳頭", "北極星", "一小時後"], "sources": ["https://earthsky.org/astronomy-essentials/sky-measurements-degrees-arc-minutes-arc-seconds/", "https://physics.weber.edu/schroeder/ua/starmotion.html", "https://en.wikipedia.org/wiki/Polaris"]},
   "status": "published",
   "zone": "cloud-pasture",
   "giver": "第四戶的爺爺",

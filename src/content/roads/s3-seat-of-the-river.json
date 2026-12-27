@@ -326,14 +326,5 @@
       ]
     }
   },
-  "remark": {
-    "title": "河邊的西瓜田",
-    "text": "約拿家的田不是憑空想的。西瓜怕泡水，喜歡排水好的沙地，雲林、彰化的濁水溪邊，就有人在河邊的灘地種西瓜。沙子留不住水，有些瓜農一天要澆兩次。大雨一來，河邊的瓜田很容易受災，有的公所會在颱風季以前，先請瓜農登記種了多少。空一塊地給河、把種子分成兩袋，是故事裡的辦法。山上下大雨，河水幾秒鐘就會漲上來，所以河床不是玩的地方。真的碰到溪水變濁、變急，什麼都不要拿，馬上跟大人往高處走。有時候什麼前兆也沒有。山上下雨的日子，就不要到河邊去。下次吃西瓜，問問賣瓜的人，它是在哪一種地上長大的。",
-    "sources": [
-      "https://www.twreporter.org/a/photo-taxi-watermelon",
-      "https://www.moa.gov.tw/ws.php?id=2448195",
-      "https://www.afcd.gov.hk/tc_chi/agriculture/agr_useful/agr_useful_spe/files/watermelon3.pdf",
-      "https://news.pts.org.tw/article/549890"
-    ]
-  }
+  "remark": {"title": "河邊的西瓜田", "kind": "life", "text": "約拿家的田不是憑空想的。西瓜怕泡水，喜歡排水好的沙地，雲林、彰化的濁水溪邊，就有人在河邊的灘地種西瓜。沙子留不住水，有些瓜農一天要澆兩次。大雨一來，河邊的瓜田很容易受災，有的公所會在颱風季以前，先請瓜農登記種了多少。空一塊地給河、把種子分成兩袋，是故事裡的辦法。山上下大雨，河水幾秒鐘就會漲上來，所以河床不是玩的地方。真的碰到溪水變濁、變急，什麼都不要拿，馬上跟大人往高處走。有時候什麼前兆也沒有。山上下雨的日子，就不要到河邊去。下次吃西瓜，問問賣瓜的人，它是在哪一種地上長大的。", "sketch": ["西瓜藤", "沙地", "水往下漏", "溪"], "sources": ["https://www.twreporter.org/a/photo-taxi-watermelon", "https://www.moa.gov.tw/ws.php?id=2448195", "https://www.afcd.gov.hk/tc_chi/agriculture/agr_useful/agr_useful_spe/files/watermelon3.pdf", "https://news.pts.org.tw/article/549890"]}
 }

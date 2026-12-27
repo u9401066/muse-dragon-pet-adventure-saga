@@ -7,6 +7,7 @@
   ],
   "grade": 5,
   "thread": "greywater",
+  "remark": {"title": "臺灣高度的起點", "kind": "place", "text": "薇拉量門檻，說五戶的頂端都一樣高，靠的是同一碗水的水面；全臺灣量高度，也要有一個大家說好的起點。那個起點叫「水準原點」，在基隆一座高架橋的下面，安安靜靜的，不像有什麼大事。它自己大約高五點六八公尺，量的人從它出發，一站一站接力，把高度傳到全島。山有多高，路會不會淹水，地有沒有往下沉，都是這樣比出來的。離島隔著海，水準儀接不過去，就用自己當地的起點。想想看，如果每個人都從自己家地板開始量，玉山會有幾種高度？", "sketch": ["起點的標石", "標尺", "水平視線", "斜坡"], "sources": ["https://web.wra.gov.tw/landsubsidence/water_new/File/LevelFile/2965/NBK999.pdf", "https://www.cwa.gov.tw/V8/C/M/OBS_Marine.html"]},
   "status": "published",
   "zone": "silent-granary",
   "giver": "達克",

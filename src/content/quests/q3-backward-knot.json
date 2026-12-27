@@ -17,6 +17,7 @@
     "man": "大徒弟",
     "sailor": "泰德"
   },
+  "remark": {"title": "左手用的剪刀", "kind": "life", "text": "莎賓打的結跟大家相反，是她打結的方向不同。剪刀也有相反的。左撇子拿到一般的剪刀，會覺得它在作怪。一般的剪刀是照著右手做的：右手捏下去，兩片刀刃會緊緊貼在一起；換成左手，力氣的方向相反，兩片會分開，紙就容易夾在中間，剪得歪歪的。所以有人做了左手剪刀，兩片刀刃剛好交換，好像照鏡子。班上有左撇子嗎？問問他用哪一種。", "sketch": ["右手剪刀", "左手剪刀", "上面的刀刃", "貼緊的地方"], "sources": ["https://www.howitworksdaily.com/?p=32752", "https://www.whiteley.co.uk/left-handed-scissors/"]},
   "beats": [
     {
       "object": "backknot-sabin",

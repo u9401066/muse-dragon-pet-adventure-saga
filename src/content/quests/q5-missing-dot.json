@@ -7,6 +7,7 @@
   ],
   "grade": 5,
   "thread": "daily",
+  "remark": {"title": "小數點的寫法", "kind": "word", "text": "墨方上的小點被蟲吃掉，三點零五就變成三十點五；真的世界裡，小數點還有兩種長相。臺灣和美國寫 3.05，用的是點；歐洲有許多國家寫成 3,05，用的是逗號。數字一樣大，看的人卻可能嚇一跳。管量東西規矩的人想了幾個辦法：小於一的數，前面一定要寫 0，寫 0.5，不要只寫 .5，免得那個點太小，被看漏了。很長的數字，三個三個分開時留一點空白，不打逗號，誰也不會看錯。諾拉在後面補寫「三點零五」，跟這個想法很像：怕看錯，就多留一條路。", "sketch": ["墨方", "蛀洞", "小墨瓶", "大墨桶"], "sources": ["https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-10-more-printing-and-using-symbols-and-numbers"]},
   "status": "published",
   "zone": "sealed-library",
   "giver": "帕克",

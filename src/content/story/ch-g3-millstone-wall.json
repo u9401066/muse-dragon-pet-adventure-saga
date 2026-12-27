@@ -2,6 +2,7 @@
   "chapterId": "ch-g3-millstone-wall",
   "title": "糧倉牆上的數字",
   "curriculum": ["數 N-3-3", "數 N-3-5", "數 N-3-7", "國 Ac-II-4", "國 Ad-II-2", "國 Bc-II-2"],
+  "remark": {"title": "不容易改的數字", "kind": "word", "text": "糧倉的牆上寫著「一百二十日」。在真的世界，寫很要緊的數目時，會換成筆畫多的大寫數字：壹、貳、參、肆、伍、陸、柒、捌、玖、拾。「一」太簡單了，多畫一筆就成了「十」，多畫兩筆就成了「三」。「壹」有十二畫，想偷改就難多了。銀行的支票也用大寫數字寫金額，寫錯了連塗改都不行，要整張作廢，重新開一張。你家今天吃了幾碗飯？用大寫寫寫看，手會不會痠？", "sketch": ["一筆的橫畫", "多加兩筆", "筆畫很多的字"], "sources": ["https://zh.wikipedia.org/wiki/中文數字", "https://www.twnch.org.tw/faqList/faq05.html"]},
   "status": "published",
   "gradeBand": [
     3,

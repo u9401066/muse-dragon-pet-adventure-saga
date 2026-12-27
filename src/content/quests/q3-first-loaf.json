@@ -4,6 +4,7 @@
   "curriculum": ["國 Bc-II-2"],
   "grade": 3,
   "thread": "companion",
+  "remark": {"title": "會吹氣的小幫手", "kind": "why", "text": "麵團睡一覺就會變胖，是因為裡面住著會吹氣的小幫手，叫「酵母」。它們小到眼睛看不見，吃麵團裡的糖，放出氣來，跟你吐氣的時候放出來的是同一種。氣跑不出去，就在麵團裡撐出一個一個小洞。有一群小學生做過實驗，用冰水、溫水、很燙的水揉麵團，結果溫水的長得最好，太冷它們懶得動，太燙又受不了。撕開一塊麵包或饅頭看看，那些洞，就是小幫手住過的房間。", "sketch": ["剛揉好", "睡一覺", "小氣泡", "烤好的洞"], "sources": ["https://twsf.ntsec.gov.tw/activity/race-1/54/pdf/080219.pdf"]},
   "status": "published",
   "zone": "millstone",
   "giver": "希爾薇",

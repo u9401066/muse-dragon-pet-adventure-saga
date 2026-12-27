@@ -21,6 +21,7 @@ import { DeskContext, SIZES } from './desk.ts';
 import { Recall, Write } from './Coda.tsx';
 import { Face } from './Face.tsx';
 import { Leave } from './Leave.tsx';
+import { Remark } from './Notes.tsx';
 import { TowerReply } from '../../assets/battle/masters/TowerReply.tsx';
 import { ProofSeal } from '../../assets/battle/masters/ProofSeal.tsx';
 import glennStand from '../../assets/battle/masters/glenn-stand.webp';
@@ -29,8 +30,6 @@ import glennYield from '../../assets/battle/masters/glenn-yield.webp';
 /** 對證時的全身立繪：還在堅持，以及被說服 */
 const STANCE: Record<string, { stand: string; yield: string } | undefined> = { glenn: { stand: glennStand, yield: glennYield } };
 
-/** 手札小註：讀完之後，用現在的話說出故事在臺灣的真實原型（docs/taiwan.md） */
-export const Remark = ({ of }: { of: { title: string; text: string } }) => <aside className="remark"><b>手札小註・{of.title}</b><p>{gentleText(of.text)}</p></aside>;
 type Passage = Extract<StoryNode, { type: 'passage' }>;
 
 /** 走在路上和人閒聊、看東西：一次一句 */
@@ -290,7 +289,7 @@ export function StoryPanel({ story, again, hear, onLeave, finder, at, until, hol
   const [lines, setLines] = useState<readonly string[]>(() => { const t = told(); return t.at(-1)?.id === id ? stretchOf(t) : flows(story.nodes[id]) ? [id] : []; });
   /** 換了幾頁 */
   const leaf = useRef(0);
-  const node = story.nodes[id]!, desk = useContext(DeskContext), remark = (story.tale ?? story.quest)?.remark;
+  const node = story.nodes[id]!, desk = useContext(DeskContext), remark = story.remark;
   const [pictures] = useState(() => new DialogueImages());
   useEffect(() => {
     if (!past) return pictures.schedule(upcoming(story, id, until));
@@ -349,7 +348,7 @@ export function StoryPanel({ story, again, hear, onLeave, finder, at, until, hol
     case 'ending': return (
       <section className="sheet low ending"><p className="count">{story.quest || story.tale ? gentleText(story.title) : `${gentleText(story.title)}　完`}</p><h2><Phrases text={gentleText(node.title)} /></h2>
         <Entry text={node.entry} />
-        {remark && <Remark of={remark} />}
+        {remark && <Remark id={story.id} of={remark} />}
         {story.quest?.remembers && <p><b>想起來的人：{gentleText(story.quest.remembers.name)}</b><br />{gentleText(story.quest.remembers.note)}</p>}
         {!again && gifts(story.id, node.endingId).map((i) => <div key={i.id} className="gift"><ItemIcon item={i} alt="" /><p><b>得到{i.name}</b>{i.text}</p></div>)}
         {act && <p className="still"><b>還要再查</b>{act.still}</p>}

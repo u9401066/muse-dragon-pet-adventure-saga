@@ -9,6 +9,7 @@
   "grade": 3,
   "thread": "main",
   "act": 5,
+  "remark": {"title": "從埔里虎子山量起", "kind": "place", "text": "從兩個地方，朝同一個目標各拉一條直線，線碰在一起，目標就在那裡。畫地圖的人真的這樣做，叫「三角測量」。從前測量臺灣的人爬上高高的山頂，埋下石頭做的「三角點」，互相對看，一個三角形接著一個三角形，把整座島量出來。最早的時候，每一個點都從南投埔里的虎子山算起。1999 年的大地震，連山頂上的標石都震裂了，還移了位置。", "sketch": ["第一個地方", "第二個地方", "目標", "三角點"], "sources": ["https://gis.rchss.sinica.edu.tw/mapclub_20250630/", "https://kmweb.moa.gov.tw/redirect_files.php?theme=knowledgebase&id=466953"]},
   "status": "published",
   "zone": "east-post",
   "giver": "補衣服的女人",

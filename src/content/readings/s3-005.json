@@ -89,5 +89,6 @@
       "explanation": "前面說牠的嘴 “looks like a spoon”，最後才說 “It is not a cook.”。有湯匙不一定會煮湯，這是逗人笑的話，不是真的有人喝過牠煮的湯。"
     }
   ],
+  "remark": {"title": "bill 是嘴，也是帳單", "kind": "word", "text": "湯匙鳥的嘴，故事裡叫 bill。鳥的嘴可以叫 bill，吃完飯要付錢的帳單也叫 bill，字一模一樣，意思差很遠。這種鳥真的有，是黑面琵鷺，冬天會飛來臺灣。牠把嘴張開一點點，放進水裡左右掃來掃去，一碰到魚就馬上夾住，不必用眼睛找。英文名字 spoonbill 拆開來，就是「湯匙」加「嘴」。", "sketch": ["黑黑的湯匙嘴", "在水裡左右掃", "碰到就夾住", "桌上的帳單"], "sources": ["https://www.merriam-webster.com/dictionary/bill", "https://www.wetlandpark.gov.hk/en/biodiversity/reserve-highlights/bird-of-the-month/platalea-minor/1"]},
   "status": "verified"
 }

@@ -4,6 +4,7 @@
   "curriculum": ["綜 Cb-II-1"],
   "grade": 4,
   "thread": "daily",
+  "remark": {"title": "羊毛怎麼變成線", "kind": "why", "text": "故事裡的半隻襪子，是從撿羊毛開始的。真的羊毛彎彎捲捲，表面還有很小很小的鱗片，彼此容易勾住。把洗好的羊毛慢慢拉長，一邊拉一邊扭，它們就纏成一條線了，這叫紡紗。沒有扭的毛一扯就散，扭緊了才拉得住。拿一小團棉花，用手指拉長再扭一扭，你會得到一條很醜，可是真的可以用的線。", "sketch": ["捲捲的毛", "拉長", "扭一扭", "毛線"], "sources": ["https://en.wikipedia.org/wiki/Wool", "https://en.wikipedia.org/wiki/Spinning_(textiles)"]},
   "status": "published",
   "zone": "cloud-pasture",
   "giver": "撿羊毛的女孩",

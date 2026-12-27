@@ -6,6 +6,7 @@
   ],
   "grade": 5,
   "thread": "greywater",
+  "remark": {"title": "港口的紅燈和綠燈", "kind": "place", "text": "艾克只看見燈，看不出是哪一種燈，一夜沒睡；海上的人早就吃過這種虧。從前每個國家的燈和浮標，顏色各有各的規矩，船到了別的港口就容易看錯。一九八〇年，管海上標誌的人開會，把規矩縮成兩種。臺灣、日本和美洲用同一種：船從海上開進港，紅燈要在右手邊，綠燈在左手邊，走中間就安全。歐洲剛好相反，左右對調。所以同樣一盞紅燈，在高雄和在倫敦，意思就不一樣。燈約要大家都知道才算數，洛伊那盞燈少的，就是這一句說明。", "sketch": ["紅燈在右", "綠燈在左", "防波堤", "進港的船"], "sources": ["https://sailtrain.org.uk/?p=389", "https://en.wikipedia.org/wiki/Lateral_mark"]},
   "status": "published",
   "zone": "thunder-cliff",
   "giver": "艾克",

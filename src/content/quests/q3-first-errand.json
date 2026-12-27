@@ -8,6 +8,7 @@
   ],
   "grade": 3,
   "thread": "companion",
+  "remark": {"title": "馬的腳上一片大指甲", "kind": "why", "text": "把鐵釘釘在馬腳上，馬不痛嗎？馬蹄最外面那一層，跟你的指甲是同一種東西做的，叫角蛋白。它也像指甲一樣一直長，一個月大約長一公分，差不多一年就換了一整個新的蹄。蹄鐵只釘在這一層，就像剪指甲不會痛。可是釘得太深就會痛了，所以釘蹄鐵要請專門的師傅。蹄長了，師傅也要先把蹄鐵拿下來修一修，再釘回去。羅文出發前四隻腳都看一遍，是很好的馬夫會做的事。", "sketch": ["蹄壁", "蹄鐵", "釘子", "蹄底"], "sources": ["https://www.petmd.com/horse/what-horse-hoof-made", "https://extension.umn.edu/horse/caring-your-horses-hooves"]},
   "status": "published",
   "zone": "crossroads-inn",
   "giver": "信使馬",

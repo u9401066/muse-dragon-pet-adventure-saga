@@ -4,6 +4,7 @@
   "curriculum": ["綜 Ad-III-1"],
   "grade": 5,
   "thread": "companion",
+  "remark": {"title": "草囷", "kind": "life", "text": "稻草騎士站了十六年的崗，肚子裡裝的是稻草；臺灣的農家從前也離不開稻草，還會把它堆成一座小房子。臺語叫「草囷」，念起來像「草坤」。割完稻子，把晒乾的稻草一圈一圈往上疊，底下圓圓的，頂上尖尖的，像一座胖胖的涼亭。高的有一、兩層樓。要用的時候，從旁邊抽一把：可以燒火煮飯，可以餵牛，可以蓋在菜園上替菜保暖。手巧的人還拿來編草鞋、草蓆，做成包著茶壺保溫的套子。這樣說起來，稻草從來沒有真的放過假。", "sketch": ["尖頂", "圓底", "草鞋", "茶壺套"], "sources": ["https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&tsha=%E8%8D%89%E5%9E%BA", "https://kmweb.moa.gov.tw/redirect_files.php?id=162105"]},
   "status": "published",
   "zone": "silent-granary",
   "giver": "稻草騎士",

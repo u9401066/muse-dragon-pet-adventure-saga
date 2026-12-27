@@ -57,8 +57,8 @@ describe('海語讀物', () => {
     expect(longest.length / qs.length).toBeLessThan(0.35);
     for (const i of [0, 1, 2, 3]) expect(qs.filter((q) => q.answer === i).length / qs.length).toBeGreaterThan(0.18);
   });
-  test('海語不出戲：給孩子看的字不說英文、英語、單字、文法', () => {
-    for (const r of sea) expect(`${r.readingId} ${JSON.stringify(r).match(/英文|英語|單字|文法|臺灣/)?.[0] ?? ''}`).toBe(`${r.readingId} `);
+  test('海語不出戲（小註寫真實世界，不算）：給孩子看的字不說英文、英語、單字、文法', () => {
+    for (const { remark: _, ...r } of sea) expect(`${r.readingId} ${JSON.stringify(r).match(/英文|英語|單字|文法|臺灣/)?.[0] ?? ''}`).toBe(`${r.readingId} `);
   });
   test('去過三燈港就撿得到，從第一篇開始；沒去過海邊還看不到', () => {
     expect(seaOpen({ explored: { millstone: [] } })).toBe(false);

@@ -293,13 +293,5 @@
       ]
     }
   },
-  "remark": {
-    "title": "太魯閣峽谷",
-    "text": "「被切斷的比較老」，是地質學家真的在用的辦法。岩石的裂縫、鑽進來的白色岩脈，還有河水切出來的山谷，都比它們切過的石頭年輕。花蓮的太魯閣峽谷，就是一本這樣的書：海裡生物的遺骸堆成石灰岩，埋進地底，受熱受壓，變成大理岩；後來大地把它抬高，立霧溪一邊往下切，切出又深又窄的峽谷，最窄的地方只有十幾公尺寬。魯道、三個徒弟和白紋峽，都是編出來的。峽谷會落石，要去以前，請先查太魯閣國家公園的公告，看哪些步道開放。書桌上也有先來後到：找一張有摺痕、有字、又沾到水的紙，猜猜看，哪一樣最先，哪一樣最後？",
-    "sources": [
-      "https://landscape.forest.gov.tw/Front/land_search/Landscape.aspx?id=kVsq7hIIvoI%3D&Sn=298",
-      "https://www.taiwan.net.tw/m1.aspx?sNo=0001124&id=R43",
-      "https://www.nps.gov/articles/geologic-principles-cross-cutting-relationships.htm"
-    ]
-  }
+  "remark": {"title": "太魯閣峽谷", "kind": "why", "text": "「被切斷的比較老」，是地質學家真的在用的辦法。岩石的裂縫、鑽進來的白色岩脈，還有河水切出來的山谷，都比它們切過的石頭年輕。花蓮的太魯閣峽谷，就是一本這樣的書：海裡生物的遺骸堆成石灰岩，埋進地底，受熱受壓，變成大理岩；後來大地把它抬高，立霧溪一邊往下切，切出又深又窄的峽谷，最窄的地方只有十幾公尺寬。魯道、三個徒弟和白紋峽，都是編出來的。峽谷會落石，要去以前，請先查太魯閣國家公園的公告，看哪些步道開放。書桌上也有先來後到：找一張有摺痕、有字、又沾到水的紙，猜猜看，哪一樣最先，哪一樣最後？", "sketch": ["最老的岩層", "後來的白脈", "再後來的裂縫", "最年輕的河"], "sources": ["https://landscape.forest.gov.tw/Front/land_search/Landscape.aspx?id=kVsq7hIIvoI%3D&Sn=298", "https://www.taiwan.net.tw/m1.aspx?sNo=0001124&id=R43", "https://www.nps.gov/articles/geologic-principles-cross-cutting-relationships.htm"]}
 }

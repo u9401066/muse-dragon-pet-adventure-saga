@@ -4,6 +4,7 @@
   "curriculum": ["國 Bb-III-1", "社 Aa-III-3"],
   "grade": 5,
   "thread": "daily",
+  "remark": {"title": "推敲", "kind": "word", "text": "蓓卡的詩被改了一個字，氣得不想拿回來；唐朝有個詩人賈島，為了改一個字，想到手都動起來。他寫一個和尚，月光下來到門前，那個字該用「推」門，還是「敲」門？賈島想了好久，手就在空中比：推一下，敲一下，再推一下。大詩人韓愈告訴他：用「敲」好。就這樣定了。從此大家把反覆想一個字、一件事，叫作「推敲」。你可以念念看，推門沒有聲音，敲門有聲音，夜裡那麼安靜，你會選哪一個？", "sketch": ["推門", "敲門", "月光", "驢子"], "sources": ["https://dict.revised.moe.edu.tw/search.jsp?md=1&word=%E6%8E%A8%E6%95%B2", "https://dict.concised.moe.edu.tw/search.jsp?md=1&word=%E6%8E%A8%E6%95%B2"]},
   "status": "published",
   "zone": "sealed-library",
   "giver": "蓓卡",

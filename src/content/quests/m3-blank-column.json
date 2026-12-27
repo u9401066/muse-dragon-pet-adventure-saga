@@ -9,6 +9,7 @@
   "grade": 3,
   "thread": "main",
   "act": 6,
+  "remark": {"title": "船身上寫著家在哪裡", "kind": "life", "text": "伊妲說，船牌最要緊的是第一行，寫船從哪裡來。臺灣的船也有規定，船名要寫在船頭的左右兩邊，還要寫在船尾；船尾的船名下面，再寫上它的家，是哪一個港口。字也不可以太小，二十噸以上的船，最小的字都有二十五公分，差不多跟你的手臂到手腕一樣長。這樣在海上遠遠看見，或是船出了事，大家就知道要去哪裡報信。到漁港的時候，繞到船尾找找看，那艘船的家在哪裡？", "sketch": ["船頭的船名", "船尾的船名", "船的家", "船牌"], "sources": ["https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0070013"]},
   "status": "published",
   "zone": "three-lamps-harbor",
   "giver": "瑪莎",

@@ -4,6 +4,7 @@
   "curriculum": ["數 R-4-4"],
   "grade": 4,
   "thread": "daily",
+  "remark": {"title": "狼、羊和高麗菜過河", "kind": "why", "text": "狗、雞和麥子一次只能載一樣，這種難題一千多年前就有人在想了。一位叫阿爾琴的老師收了一本題目，裡面要過河的是狼、羊和高麗菜。狼會吃羊，羊會吃菜，船一次又只能載一樣。最少要划七趟。祕訣是載過去的東西，還可以再載回來。拿三個瓶蓋當狼、羊、菜，在桌上划划看，誰先被吃掉誰洗碗。", "sketch": ["狼", "羊", "高麗菜", "小船"], "sources": ["https://mathshistory.st-andrews.ac.uk/HistTopics/Alcuin_book/", "https://en.wikipedia.org/wiki/Wolf,_goat_and_cabbage_problem"]},
   "status": "published",
   "zone": "old-ferry",
   "giver": "埃德",

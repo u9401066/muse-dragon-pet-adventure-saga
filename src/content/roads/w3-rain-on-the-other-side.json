@@ -283,14 +283,5 @@
       ]
     }
   },
-  "remark": {
-    "title": "東北季風",
-    "text": "山的兩邊天氣不一樣，這是真的。冬天，臺灣常吹東北風，風帶著海上的水氣，碰到山往上爬，北部和東北部就常常下雨；中央山脈把風擋住，南部冬天就很少下雨。中央氣象署把三十年的紀錄平均起來，十二月裡，宜蘭的蘇澳大約有二十一天會下雨，臺南只有三天。強勁的西南風來的時候，就可能換成西南部下大雨。兩座鐘樓和那床被子，在地圖上是找不到的。你有親戚朋友住在別的縣市嗎？問問他們，現在那邊的天氣和你這裡一不一樣。",
-    "sources": [
-      "https://edu.cwa.gov.tw/PopularScience/kids/wt/wt_11.html",
-      "https://edu.cwa.gov.tw/PopularScience/wt/wt_3.html",
-      "https://www.cwa.gov.tw/V8/C/C/Statistics/MonthlyMean/MOD/Taiwan_precpday.html",
-      "https://www.cwa.gov.tw/V8/C/C/Statistics/MonthlyMean/MOD/Taiwan_precp.html"
-    ]
-  }
+  "remark": {"title": "東北季風", "kind": "why", "text": "山的兩邊天氣不一樣，這是真的。冬天，臺灣常吹東北風，風帶著海上的水氣，碰到山往上爬，北部和東北部就常常下雨；中央山脈把風擋住，南部冬天就很少下雨。中央氣象署把三十年的紀錄平均起來，十二月裡，宜蘭的蘇澳大約有二十一天會下雨，臺南只有三天。強勁的西南風來的時候，就可能換成西南部下大雨。兩座鐘樓和那床被子，在地圖上是找不到的。你有親戚朋友住在別的縣市嗎？問問他們，現在那邊的天氣和你這裡一不一樣。", "sketch": ["海上的水氣", "爬上山變成雨", "中央山脈", "乾乾的另一邊"], "sources": ["https://edu.cwa.gov.tw/PopularScience/kids/wt/wt_11.html", "https://edu.cwa.gov.tw/PopularScience/wt/wt_3.html", "https://www.cwa.gov.tw/V8/C/C/Statistics/MonthlyMean/MOD/Taiwan_precpday.html", "https://www.cwa.gov.tw/V8/C/C/Statistics/MonthlyMean/MOD/Taiwan_precp.html"]}
 }

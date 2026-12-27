@@ -7,6 +7,7 @@
   ],
   "grade": 5,
   "thread": "daily",
+  "remark": {"title": "頁邊的蝸牛騎士", "kind": "place", "text": "騎士大戰蝸牛，真的畫在中世紀歐洲的舊書上。那時候的書用手抄，頁邊留了空白，有人就在上面畫兔子、怪物，還有拿著長槍的騎士。奇怪的是，騎士常常要跟一隻蝸牛打，而且滿臉擔心，好像快輸了。為什麼是蝸牛？研究的人猜了很多種答案，有人說是在笑某一群人，有人說只是好玩，到現在還沒有定論。騎在蝸牛上、一路跟兔子鬥二十多年的那一位，是這個故事編的。你的課本頁邊，如果也有一位騎士，他會跟誰打架？", "sketch": ["頁邊", "騎士", "蝸牛", "正文"], "sources": ["https://www.smithsonianmag.com/smart-news/why-were-medieval-knights-always-fighting-snails-1728888/"]},
   "status": "published",
   "zone": "sealed-library",
   "giver": "芙莉",

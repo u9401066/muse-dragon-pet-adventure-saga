@@ -4,6 +4,7 @@
   "curriculum": ["自 INd-II-7", "自 INd-II-4"],
   "grade": 3,
   "thread": "daily",
+  "remark": {"title": "發霉的餅為什麼不能吃", "kind": "why", "text": "沒有風，溼氣留在屋子裡，餅就發霉了，臺灣的梅雨天也常常這樣。空氣裡飄著很多看不見的黴菌種子，掉在麵包或餅乾上，碰到又溫暖又潮溼的地方，就開始長。你看到的綠毛，只是它露在外面的部分，還有很細很細的絲，已經往裡面鑽進去了。所以把發霉的那一角挖掉再吃，也不行，衛生局說要整個丟掉。餅乾吃不完，馬上把袋子綁緊，黴菌就比較難住進來。", "sketch": ["外面的綠毛", "鑽進去的細絲", "飄來的種子", "綁緊的袋子"], "sources": ["https://www.chshb.gov.tw/node/190924922", "https://www.chshb.gov.tw/node/219118850"]},
   "status": "published",
   "zone": "millstone",
   "giver": "奈德",

@@ -7,6 +7,7 @@
   ],
   "grade": 3,
   "thread": "daily",
+  "remark": {"title": "會算命的颱風草", "kind": "wild", "text": "哈根的問風草，在臺灣有一種很像的，大家叫它「颱風草」，正式的名字是棕葉狗尾草。葉子很長，上面有橫紋。老一輩的人說，數一數有幾道橫紋，就知道今年會來幾個颱風。真的準嗎？有國小學生摘了好多葉子來數，發現連同一棵草，每一片葉子的摺痕都不一樣多。摺痕是葉子還小的時候，被別的葉子包住、擠出來的，跟颱風沒有關係。想看今年會不會有颱風，還是要看氣象署。", "sketch": ["葉片", "橫的摺痕", "直的葉脈", "包起來的嫩葉"], "sources": ["https://www.nmns.edu.tw/ch/exhibitions/galleries/botanical-garden/flowers/Theme-F00625/", "https://e-info.org.tw/node/237142", "https://twsf.ntsec.gov.tw/activity/race-1/48/pdf/081553.pdf"]},
   "status": "published",
   "zone": "chime-watch",
   "giver": "奧登",

@@ -4,6 +4,7 @@
   "grade": 4,
   "curriculum": ["健 Ca-II-2", "自 INf-II-7"],
   "thread": "daily",
+  "remark": {"title": "礦坑裡的金絲雀", "kind": "wild", "text": "以前英國的礦工真的帶金絲雀下坑。坑裡會有一氧化碳，看不見，也聞不到。小鳥比人先受不了，牠一沒精神，大家就趕快往外走。後來有人做了一種小籠子，上面裝著氧氣瓶，鳥一昏過去就關上門給牠氧氣，讓牠醒過來。到一九八六年，機器才接了牠們的班。家裡用瓦斯熱水器也要小心一氧化碳，窗戶要通風。覺得頭昏，先出去，請大人打一一九。", "sketch": ["金絲雀", "小圓門", "氧氣瓶", "提把"], "sources": ["https://www.smithsonianmag.com/smart-news/what-happened-canary-coal-mine-story-how-real-life-animal-helper-became-just-metaphor-180961570/", "https://collection.sciencemuseumgroup.org.uk/objects/co8412250/cage-for-reviving-canary-with-resuscitation-equipment", "https://www.jinshan.ntpc.gov.tw/userfiles/3240800/files/%E4%B8%80%E6%B0%A7%E5%8C%96%E7%A2%B3%E4%B8%AD%E6%AF%92%E9%98%B2%E7%AF%84.pdf"]},
   "status": "published",
   "zone": "seven-wells",
   "giver": "托本",

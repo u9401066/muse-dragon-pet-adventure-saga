@@ -7,6 +7,7 @@
   ],
   "grade": 5,
   "thread": "daily",
+  "remark": {"title": "羊的瞳孔是橫的", "kind": "wild", "text": "牧羊犬「國王」看羊看了一輩子，不知道有沒有發現，羊的瞳孔是橫的，像存錢筒的投幣口。研究的人比了兩百多種動物，發現在地上吃草、怕被抓的動物，瞳孔常常是橫的，左右兩邊看得很寬，容易發現有誰靠過來。那羊低頭吃草，瞳孔不就直起來了嗎？不會！牠的眼珠會跟著轉，能轉五十度以上，讓那一條線一直跟地面一樣平。人的眼睛也會轉，只有牠的十分之一。想偷偷靠近一隻正在吃草的羊，恐怕不太容易。", "sketch": ["橫的瞳孔", "抬頭", "低頭吃草", "地平線"], "sources": ["https://news.berkeley.edu/2015/08/07/pupil-shape/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4643806/"]},
   "status": "published",
   "zone": "thunder-cliff",
   "giver": "妮莎",

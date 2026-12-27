@@ -5,6 +5,7 @@
   "grade": 3,
   "thread": "main",
   "act": 4,
+  "remark": {"title": "選票本來是小球", "kind": "word", "text": "用麥粒投票是編的，用小球投票倒是真的。從前義大利的威尼斯人投票，投的就是小球，別人看不出哪一顆是你的。英文的選票叫 ballot，本來就是義大利話的「小球」。後來小球換成了紙，名字一直沒有換。石磨鎮的那塊布簾也有道理：臺灣的憲法寫著，選舉要「無記名投票」，票上不寫自己的名字。想一想，同樂會要玩什麼，舉手選和寫紙條選，結果會一樣嗎？", "sketch": ["小球", "投票罐", "布簾", "白麥粒"], "sources": ["https://www.merriam-webster.com/dictionary/ballot", "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000001&flno=129"]},
   "status": "published",
   "zone": "millstone",
   "giver": "蘿絲",

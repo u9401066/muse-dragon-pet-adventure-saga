@@ -7,6 +7,7 @@
   ],
   "grade": 3,
   "thread": "daily",
+  "remark": {"title": "還沒有信封的時候", "kind": "why", "text": "信要用蠟封起來，是因為從前沒有信封。寫信的人把信紙自己摺成一個小包，摺一摺、插進去，再滴上熱熱的蠟黏住。蠟變硬以後，誰偷偷打開過，一看就知道。有些人還會剪一條紙帶穿過去當鎖，不撕破就打不開，研究的人給它取了名字，叫「信件鎖」。蠟怕熱，羊皮飛龍晒太陽晒到黏成一團，不能怪牠。拿一張紙，不用膠水也不用膠帶，你能摺出一封不會自己打開的信嗎？", "sketch": ["寫好的信紙", "摺成小包", "穿紙帶", "滴上藍蠟"], "sources": ["https://www.kcl.ac.uk/news/how-letters-were-kept-secure-for-centuries-before-the-invention-of-the-modern-envelope"]},
   "status": "published",
   "zone": "east-post",
   "giver": "莉茲",

@@ -278,15 +278,5 @@
       ]
     }
   },
-  "remark": {
-    "title": "寄居蟹",
-    "text": "寄居蟹背瓶蓋，不是開玩笑。有一群科學家在網路上找大家拍的照片，找到三百八十六隻用人造的東西當殼的陸寄居蟹，十隻裡有八隻以上背的是塑膠，很多就是瓶蓋。屏東的後灣也有人看過。墾丁國家公園裡不可以撿貝殼，管理處也請大家「不買賣、不捕捉、不撿殼」。想幫忙，也不要買貝殼去送牠們，把沙灘上的貝殼留在原地就好。蒙提先生只有故事裡才有，不過他的規矩可以借來用：跟大人去淨灘，戴上手套，撿瓶蓋以前，先看看裡面有沒有房客。",
-    "sources": [
-      "https://www.phys.org/news/2024-01-tropical-coasts-hermit-crabs-homes.pdf",
-      "https://udn.com/news/story/7327/9504587",
-      "https://udn.com/news/story/7470/9651695",
-      "https://www.nps.gov.tw/uploads/files/a8ca8cfccea16ad8cd21adf5d09c8c49f19b870e47b7b2850382f7137d6a039d.pdf",
-      "https://www.sow.org.tw/sites/sow/files/sow_288_p07-09.pdf"
-    ]
-  }
+  "remark": {"title": "寄居蟹", "kind": "wild", "text": "寄居蟹背瓶蓋，不是開玩笑。有一群科學家在網路上找大家拍的照片，找到三百八十六隻用人造的東西當殼的陸寄居蟹，十隻裡有八隻以上背的是塑膠，很多就是瓶蓋。屏東的後灣也有人看過。墾丁國家公園裡不可以撿貝殼，管理處也請大家「不買賣、不捕捉、不撿殼」。想幫忙，也不要買貝殼去送牠們，把沙灘上的貝殼留在原地就好。蒙提先生只有故事裡才有，不過他的規矩可以借來用：跟大人去淨灘，戴上手套，撿瓶蓋以前，先看看裡面有沒有房客。", "sketch": ["自己的硬殼", "軟軟的肚子", "貝殼", "塑膠瓶蓋"], "sources": ["https://www.phys.org/news/2024-01-tropical-coasts-hermit-crabs-homes.pdf", "https://udn.com/news/story/7327/9504587", "https://udn.com/news/story/7470/9651695", "https://www.nps.gov.tw/uploads/files/a8ca8cfccea16ad8cd21adf5d09c8c49f19b870e47b7b2850382f7137d6a039d.pdf", "https://www.sow.org.tw/sites/sow/files/sow_288_p07-09.pdf"]}
 }

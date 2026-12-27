@@ -4,6 +4,7 @@
   "curriculum": ["數 R-4-4", "社 Ba-II-1"],
   "grade": 4,
   "thread": "companion",
+  "remark": {"title": "算數的小石頭", "kind": "word", "text": "巴肯數羊，過去兩隻，袋子裡就多一顆小石頭。古時候的羅馬人算數，也會在算板上擺小石頭。小石頭的拉丁文是 calculus，「擺石頭」就是「計算」的意思。英文的 calculate（計算）跟它是一家人。所以你每次按計算機，嘴巴上說的還是石頭。石頭有個好處，數到一半打噴嚏，它也不會忘記。", "sketch": ["兩隻羊", "一顆石頭", "石頭袋", "算板"], "sources": ["https://www.merriam-webster.com/dictionary/calculus"]},
   "status": "published",
   "zone": "cloud-pasture",
   "giver": "巴肯",

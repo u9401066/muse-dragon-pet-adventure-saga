@@ -5,6 +5,7 @@
   "grade": 5,
   "thread": "main",
   "act": 6,
+  "remark": {"title": "看不見的一氧化碳", "kind": "life", "text": "葛蘭不准把炭爐搬進屋，這條規矩在真的世界一樣要守，而且每年冬天都要再說一次。木炭燒的時候，會跑出一種氣體，叫一氧化碳。它沒有顏色，也沒有味道，門窗關緊了，就越積越多。人吸進去會頭痛、想吐、全身沒力氣，自己卻不知道出了什麼事。所以烤肉爐、炭爐只能在屋子外面用。臺灣還有另一個常見的原因：熱水器裝在不通風的地方，陽臺又晾滿衣服。消防局的提醒是保持通風。要是家裡好幾個人都頭痛想吐，先叫大家走到屋子外面，再請人打一一九。", "sketch": ["炭爐放外面", "打開的窗", "熱水器", "通風"], "sources": ["https://www.health.nsw.gov.au/environment/Pages/carbon-monoxide-translations/chinese-traditional.aspx", "https://udn.com/news/story/7320/9260371"]},
   "status": "published",
   "zone": "silent-granary",
   "giver": "葛蘭",

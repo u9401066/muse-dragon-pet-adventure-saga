@@ -286,13 +286,5 @@
       ]
     }
   },
-  "remark": {
-    "title": "夜市",
-    "text": "臺灣有些夜市天天開，有些一個星期只開幾天。宜蘭冬山的清溝夜市，每個星期三晚上才來，攤子排成一點五公里長。二〇二三年，有人把廚餘倒進水溝，又有攤子擋住路口，鄉公所就請整個夜市停了四個星期，等水溝清乾淨、改善了才再開。臺北市也規定，有些攤販營業結束後，要把整個環境清理好。凱西的紅石頭是編的，借了街就要還，倒是真的。下次逛夜市，留意一下：吃完的木籤和湯，應該送到哪裡去？",
-    "sources": [
-      "https://www.cna.com.tw/news/aloc/202306140343.aspx",
-      "https://laws.gov.taipei/Law/LawSearch/LawArticleContent/FL093568",
-      "https://supertaste.tvbs.com.tw/pack/350443"
-    ]
-  }
+  "remark": {"title": "夜市", "kind": "life", "text": "臺灣有些夜市天天開，有些一個星期只開幾天。宜蘭冬山的清溝夜市，每個星期三晚上才來，攤子排成一點五公里長。二〇二三年，有人把廚餘倒進水溝，又有攤子擋住路口，鄉公所就請整個夜市停了四個星期，等水溝清乾淨、改善了才再開。臺北市也規定，有些攤販營業結束後，要把整個環境清理好。凱西的紅石頭是編的，借了街就要還，倒是真的。下次逛夜市，留意一下：吃完的木籤和湯，應該送到哪裡去？", "sketch": ["竹籤", "廚餘桶", "收好的攤車", "乾淨的水溝"], "sources": ["https://www.cna.com.tw/news/aloc/202306140343.aspx", "https://laws.gov.taipei/Law/LawSearch/LawArticleContent/FL093568", "https://supertaste.tvbs.com.tw/pack/350443"]}
 }

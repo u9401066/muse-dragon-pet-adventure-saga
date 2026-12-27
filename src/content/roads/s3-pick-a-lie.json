@@ -421,14 +421,5 @@
       ]
     }
   },
-  "remark": {
-    "title": "龜山島",
-    "text": "宜蘭外海的龜山島，真的會「轉頭」。沿著海邊走，從南邊看和從北邊看，烏龜的頭會朝著不同的方向。有一位在頭城長大的作者寫過：坐火車回家，只要看見龜頭轉到和自己前進的同一個方向，就快到站了。尼克和渡船歌是編的，臭雞蛋的味道不是：龜頭附近的海底一直冒出溫泉和氣體，海水變成淡淡的牛奶色，還聞得到硫磺味。從前島上有一個小村子，一九七七年，全村搬到了對岸。你回家的路上，看見什麼就知道快到了？",
-    "sources": [
-      "https://web.arte.gov.tw/uploadfile/ArtCreate/Article/file/2316_%E7%9C%8B%E4%B8%80%E5%BA%A7%E5%B3%B6.pdf",
-      "https://www.lym.gov.tw/ch/collection/epaper/epaper-detail/459cc0fc-0d14-11eb-94d3-2760f1289ae7/",
-      "https://news.ltn.com.tw/news/life/breakingnews/3243722",
-      "https://news.pts.org.tw/article/798787"
-    ]
-  }
+  "remark": {"title": "龜山島", "kind": "place", "text": "宜蘭外海的龜山島，真的會「轉頭」。沿著海邊走，從南邊看和從北邊看，烏龜的頭會朝著不同的方向。有一位在頭城長大的作者寫過：坐火車回家，只要看見龜頭轉到和自己前進的同一個方向，就快到站了。尼克和渡船歌是編的，臭雞蛋的味道不是：龜頭附近的海底一直冒出溫泉和氣體，海水變成淡淡的牛奶色，還聞得到硫磺味。從前島上有一個小村子，一九七七年，全村搬到了對岸。你回家的路上，看見什麼就知道快到了？", "sketch": ["龜頭", "龜殼", "從南邊看", "從北邊看"], "sources": ["https://web.arte.gov.tw/uploadfile/ArtCreate/Article/file/2316_%E7%9C%8B%E4%B8%80%E5%BA%A7%E5%B3%B6.pdf", "https://www.lym.gov.tw/ch/collection/epaper/epaper-detail/459cc0fc-0d14-11eb-94d3-2760f1289ae7/", "https://news.ltn.com.tw/news/life/breakingnews/3243722", "https://news.pts.org.tw/article/798787"]}
 }

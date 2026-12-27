@@ -7,6 +7,7 @@
   ],
   "grade": 5,
   "thread": "companion",
+  "remark": {"title": "數雷聲", "kind": "why", "text": "小雷鳥先打雷、後閃光，大家數雷的紙條就全亂了；天上的真雷，順序是固定的。閃電和雷聲本來是同時發生的，只是光跑得太快，一下就到你眼睛裡，聲音慢，還在後面跑。看到閃光開始數，數到三，雷離你差不多一公里；數到六，就是兩公里。不過數的時候，人要在屋子裡面。只要聽得到雷聲，就表示閃電已經打得到你這邊，操場、大樹下、水邊都要馬上離開，進到房子或車子裡。先進屋，再來數。", "sketch": ["閃光先到", "雷聲後到", "三秒一公里", "安全的屋子"], "sources": ["https://www.hko.gov.hk/tc/education/weather/thunderstorm-and-lightning/00031-what-are-thunderstorms.html", "https://www.weather.gov/safety/lightning-science-thunder"]},
   "status": "published",
   "zone": "thunder-cliff",
   "giver": "雷鳥",

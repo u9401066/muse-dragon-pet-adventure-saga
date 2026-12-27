@@ -6,6 +6,7 @@
     "自 INc-II-10"
   ],
   "thread": "companion",
+  "remark": {"title": "滿月隔二十九天半", "kind": "why", "text": "尼可每天記月亮，他的簿子拿到真的天空底下也對得上。月亮從圓的變細，再變圓，一圈大約二十九天半。圓的那天很好認，太陽一下山，月亮就從另外一邊爬上來，像在換班。半個月亮就沒那麼準時，有時候天還亮著，它已經掛在上面了。會幫漁船打燈的大蛾是編的。月曆上哪一天月亮最圓？", "sketch": ["滿月", "半個", "看不見", "二十九天半"], "sources": ["https://science.nasa.gov/moon/moon-phases/", "https://spaceplace.nasa.gov/moon-phases/en/"]},
   "status": "published",
   "zone": "evening-bell",
   "giver": "尼可",

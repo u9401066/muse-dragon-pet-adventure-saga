@@ -25,6 +25,7 @@ import { Jumps } from './Ribbon.tsx';
 import { type Lead, Tasks } from './Tasks.tsx';
 import { voice } from './voice.ts';
 import { memory } from './knight.ts';
+import { type Note, NotePage, NoteShelf, notesOf } from './Notes.tsx';
 
 const GENRE: Record<Text['genre'], string> = { tale: '傳說', letter: '書信', record: '紀錄', guide: '須知', notice: '告示', ballad: '歌謠', bestiary: '生靈志', debate: '爭論' };
 
@@ -32,10 +33,12 @@ const GENRE: Record<Text['genre'], string> = { tale: '傳說', letter: '書信',
 export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDictate, onTable, onAgain }: { /** 面板的分頁列 */ head: ReactNode; tab: 'tasks' | 'finds'; here: string; onGo: (id: string) => void; onLead: Lead; save: SaveData; onAnswer: (id: string, choice: number) => void; onDictate: (script: string) => void; onTable: () => void; /** 把做完的事再走一次 */ onAgain: (id: string) => void }) {
   const [proof, setProof] = useState<ReturnType<typeof evidenceOf>[number] | null>(null);
   const [open, setOpen] = useState<Text | null>(null);
+  const [slip, setSlip] = useState<Note | null>(null);
   const [again, setAgain] = useState<string | null>(null);
   const [think, setThink] = useState<Pondering | null>(null);
   const { progress } = save;
-  if (open) return <Reading key={open.readingId} keep={open.readingId} node={open} found={open.found} translation={open.translation} known={finished(open, progress)} onAnswer={onAnswer} onLeave={() => setOpen(null)} onDone={() => setOpen(null)} />;
+  if (open) return <Reading key={open.readingId} keep={open.readingId} node={open} found={open.found} translation={open.translation} known={finished(open, progress)} onAnswer={onAnswer} onLeave={() => setOpen(null)} onDone={() => { if (open.remark && !finished(open, progress)) setSlip({ id: open.readingId, from: open.title, of: open.remark }); setOpen(null); }} />;
+  if (slip) return <NotePage note={slip} onClose={() => setSlip(null)} />;
 
   if (again) return <Retelling story={scriptOf(again)} told={retell(scriptOf(again), progress.story[again])} done="闔上這一篇" onClose={() => setAgain(null)} />;
   if (think) return <PonderPage of={think} book={save.sync.book} speaks={dragonSpeaks(progress)} onClose={() => setThink(null)} />;
@@ -43,7 +46,7 @@ export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDicta
 
   const { fresh, read } = shelf(readings.filter((r) => !isSea(r)), save.player.grade, progress), sea = seaOpen(progress) ? shelf(readings.filter(isSea), save.player.grade, progress) : undefined;
   const done = [...read, ...(sea?.read ?? [])];
-  const proofs = tab === 'finds' ? evidenceOf(scripts, progress) : [], thinks = tab === 'finds' ? ponderings(ponders, progress) : [];
+  const proofs = tab === 'finds' ? evidenceOf(scripts, progress) : [], notes = tab === 'finds' ? notesOf(progress) : [], thinks = tab === 'finds' ? ponderings(ponders, progress) : [];
   const people = quests.flatMap((x) => (x.remembers && stateOf(x, progress) === 'done' ? [x.remembers] : []));
   const stamps = stations.filter((s) => save.progress.flags.includes(stampOf(s.id)));
   const roads = walked(progress.roads);
@@ -57,7 +60,7 @@ export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDicta
   );
   if (tab === 'tasks') return <Tasks head={head} save={save} here={here} onLead={onLead} reread={reread} listen={listen} onTable={onTable} onAgain={onAgain} />;
   return <section className="sheet">{head}
-    <Jumps list={[['found', '紙頁', fresh.length + (sea?.fresh.length ?? 0)], ['proof', '證物', proofs.length], ...(thinks.length ? [['think', '想一想', 0] as const] : []), ['foes', '失名者', 0], ['road', '足跡', 0]]} />
+    <Jumps list={[['found', '紙頁', fresh.length + (sea?.fresh.length ?? 0)], ['note', '小註', notes.length], ['proof', '證物', proofs.length], ...(thinks.length ? [['think', '想一想', 0] as const] : []), ['foes', '失名者', 0], ['road', '足跡', 0]]} />
     <div className="scroll">
       <h3 id="to-found">撿到的文字</h3>
       <p className="soft">{fresh.length > 0 ? memory.away ? '路上撿到的紙頁，都夾在這裡。讀完一張，又會翻出一張。' : '路上撿到的紙頁，希爾薇都替你夾在這裡。讀完一張，又會翻出一張。' : '夾著的紙頁都讀完了。再往前走，還會撿到新的。'}</p>
@@ -66,6 +69,7 @@ export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDicta
       {sea ? sea.fresh.map(row) : <p className="soft">海民也會留下紙頁，寫的是海語。走到靠海的地方，就撿得到。</p>}
       {sea?.fresh.length === 0 && <p className="soft">海語的紙頁都讀完了。</p>}
       {done.length > 0 && <details className="done"><summary><b>讀過的</b>　{done.length} 篇</summary>{done.map(row)}</details>}
+      <NoteShelf list={notes} onOpen={setSlip} />
       <h3 id="to-proof">證物</h3>
       <p className="soft">{proofs.length > 0 ? '讀過的信、帳本和抄件都收在這裡。有人說的話和它對不上的時候，再拿出來看。' : '還沒有證物。讀過的信和帳本會收在這裡。'}</p>
       {proofs.map((n) => <button key={n.title} type="button" className="found" onClick={() => setProof(n)}><span><b>{n.title}</b></span><span>{n.text.replaceAll('\n', ' ').slice(0, 34)}……</span></button>)}
