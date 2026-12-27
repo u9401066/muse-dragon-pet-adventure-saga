@@ -7,7 +7,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { foeFileSchema, type Foe } from '../src/content/schema.ts';
 import type { Difficulty } from '../src/engine/battle.ts';
 import { NO_PERKS } from '../src/engine/gear.ts';
-import { answer, canUse, cast, clueOf, intentOf, newDuel, NEW_TEAM, opening, timeout, type Duel, type Team } from '../src/engine/duel.ts';
+import { answer, canUse, cast, clueOf, FRESH, intentOf, newDuel, NEW_TEAM, opening, timeout, type Duel, type Team } from '../src/engine/duel.ts';
 
 const FILE = new URL('../docs/balance.md', import.meta.url), ROUNDS = 1500;
 /** 答對率：簡單、中等、困難。late 為沙漏流完才作答的比例 */
@@ -35,8 +35,8 @@ function skills(d: Duel, foe: Foe, plans: boolean): Duel {
   if (canUse(d, 'breath') && (!plans || opening(d, foe)?.effect === 'breath' || d.stars >= 4)) return cast(d, 'breath', foe).next;
   return d;
 }
-export function fight(foe: Foe, team: Team, kid: (typeof KIDS)[number], rnd: () => number, /** 只出這些難度的題（心石試煉） */ levels?: readonly Difficulty[], /** 每答一題說一聲 */ heard?: (right: boolean, difficulty: Difficulty) => void): { won: boolean; asked: number } {
-  let d = newDuel(foe.hp, team);
+export function fight(foe: Foe, team: Team, kid: (typeof KIDS)[number], rnd: () => number, /** 只出這些難度的題（心石試煉） */ levels?: readonly Difficulty[], /** 每答一題說一聲 */ heard?: (right: boolean, difficulty: Difficulty) => void, /** 真名分幾句 */ verses = 1): { won: boolean; asked: number } {
+  let d = newDuel(foe.hp, team, { ...FRESH, verses });
   while (d.answered < 60) {
     d = skills(d, foe, kid.plans);
     if (d.foeHp <= 0) return { won: true, asked: d.answered };
@@ -51,8 +51,8 @@ export function fight(foe: Foe, team: Team, kid: (typeof KIDS)[number], rnd: () 
   }
   return { won: false, asked: 60 };
 }
-export function measure(foe: Foe, team: Team, kid: (typeof KIDS)[number], rounds = ROUNDS, levels?: readonly Difficulty[]) {
-  const rnd = seeded([...foe.id].reduce((n, c) => n * 31 + c.charCodeAt(0), 7) | 0), all = Array.from({ length: rounds }, () => fight(foe, team, kid, rnd, levels));
+export function measure(foe: Foe, team: Team, kid: (typeof KIDS)[number], rounds = ROUNDS, levels?: readonly Difficulty[], verses = 1) {
+  const rnd = seeded([...foe.id].reduce((n, c) => n * 31 + c.charCodeAt(0), 7) | 0), all = Array.from({ length: rounds }, () => fight(foe, team, kid, rnd, levels, undefined, verses));
   return { win: all.filter((x) => x.won).length / rounds, asked: all.map((x) => x.asked).sort((a, b) => a - b)[rounds >> 1]! };
 }
 export function warnings(foe: Foe, results: readonly { win: number; asked: number }[]): string[] {

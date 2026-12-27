@@ -10,7 +10,7 @@ import { sound } from '../audio.ts';
 import type { BattleProps } from './props.ts';
 import type { Round } from './useRound.ts';
 import type { Turn } from './useTurn.ts';
-import { adviceText } from './words.ts';
+import { adviceText, verseText } from './words.ts';
 
 export const SKILLS: readonly { id: Skill; name: string }[] = [{ id: 'guard', name: '守護' }, { id: 'breath', name: '龍息' }, { id: 'combo', name: '合擊' }];
 
@@ -47,13 +47,13 @@ export function useMoves({ foe, command, growth: { name: pet } }: BattleProps, r
       case 'breath': {
         const preview = forecast(duel, rules, air);
         scene.breath(r.dealt, hit, air, enhanced);
-        round.setNote(`${enhanced ? '加強' : ''}${preview.name}打了 ${r.dealt} 點。${preview.effect}。`);
+        round.setNote(`${enhanced ? '加強' : ''}${preview.name}打了 ${r.dealt} 點。${preview.effect}。${verseText(duel, r.next)}`);
         break;
       }
       case 'combo': {
         const airs = team.attuned ?? [];
         scene.combo(r.dealt, hit, airs, enhanced);
-        round.setNote(`${team.solo ? (gentle() ? `你喊一聲，${pet}使出合擊，` : `你喊一聲，和${pet}一起衝過去，`) : `希爾薇和${pet}使出${enhanced ? '加強' : ''}合擊，`}打了 ${r.dealt} 點！` + (airs.length ? airs.map((b) => BREATH[b].name).join('、') + '一起發動。' : ''));
+        round.setNote(`${team.solo ? (gentle() ? `你喊一聲，${pet}使出合擊，` : `你喊一聲，和${pet}一起衝過去，`) : `希爾薇和${pet}使出${enhanced ? '加強' : ''}合擊，`}打了 ${r.dealt} 點！` + (airs.length ? airs.map((b) => BREATH[b].name).join('、') + '一起發動。' : '') + verseText(duel, r.next));
       }
     }
     if (r.next.foeHp <= 0) round.setOver('won');

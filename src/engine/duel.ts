@@ -62,15 +62,19 @@ export interface Duel {
   difficulty: Difficulty;
   answered: number;
   correct: number;
+  /** 真名一句一句念：每一句念完時還剩幾點，由大到小。一次出招最多念完一句（growth.ts 的 versesOf） */
+  gates?: readonly number[];
 }
 
 /** 開場時已經有的幫助：全部由孩子看得見的事得來，不悄悄降低難度 */
-export interface Start { /** 營火的餘燼 */ ember: boolean; /** 上次念回、還亮著的真名比例 */ kept: number; /** 來幫忙的夥伴 */ ally: string | null; /** 輸過幾次 */ times: number }
+export interface Start { /** 營火的餘燼 */ ember: boolean; /** 上次念回、還亮著的真名比例 */ kept: number; /** 來幫忙的夥伴 */ ally: string | null; /** 輸過幾次 */ times: number; /** 真名分幾句念（growth.ts 的 versesOf）；沒給就是一口氣念完 */ verses?: number }
 export const FRESH: Start = { ember: false, kept: 0, ally: null, times: 0 };
 export const EMBER_STARS = 2;
 
+/** 每一句念完時還剩幾點 */
+const gatesOf = (hp: number, verses = 1): number[] => Array.from({ length: verses - 1 }, (_, i) => Math.round(hp * (verses - 1 - i) / verses));
 export const newDuel = (foeHp: number, team: Team = NEW_TEAM, start: Start = FRESH): Duel => ({
-  team, foeHp: Math.max(1, Math.round(foeHp * (1 - start.kept))), hp: PLAYER_HP, turn: 0, acted: false, shield: start.ally !== null, chill: 0, burn: 0, stars: Math.min(MAX_STARS, team.perks.stars + (start.ember ? EMBER_STARS : 0)), chain: 0, streak: 0, wrongStreak: 0, difficulty: 1, answered: 0, correct: 0,
+  gates: gatesOf(foeHp, start.verses), team, foeHp: Math.max(1, Math.round(foeHp * (1 - start.kept))), hp: PLAYER_HP, turn: 0, acted: false, shield: start.ally !== null, chill: 0, burn: 0, stars: Math.min(MAX_STARS, team.perks.stars + (start.ember ? EMBER_STARS : 0)), chain: 0, streak: 0, wrongStreak: 0, difficulty: 1, answered: 0, correct: 0,
 });
 
 /** 對手預告：普通攻擊……蓄力、大招，依 period 循環 */
@@ -78,6 +82,14 @@ export function intentOf(turn: number, period: number): Intent {
   const step = turn % period;
   return step === period - 1 ? 'heavy' : step === period - 2 ? 'charge' : 'attack';
 }
+
+/** 這一句念完時還剩幾點 */
+const gateOf = (d: Duel): number => d.gates?.find((at) => at < d.foeHp) ?? 0;
+/** 一次出招真的打掉幾點：念完這一句就停，多的不算 */
+const landed = (d: Duel, power: number): number => Math.min(d.foeHp - gateOf(d), power);
+/** 念完一句，牠會重新蓄力：原本要打出來的那一招不算了。turn 是下一回合最早從哪裡算起 */
+export const verseDone = (was: Duel, next: Pick<Duel, 'foeHp'>): boolean => next.foeHp > 0 && next.foeHp <= gateOf(was) && gateOf(was) > 0;
+const rally = (turn: number, period: number): number => { while (intentOf(turn, period) !== 'charge') turn++; return turn; };
 
 /** 每種對手都留一個可觀察的機會，預告與結算使用同一份規則。 */
 type Opening = 'slash' | 'breath' | 'combo' | 'block' | 'weaken';
@@ -184,7 +196,7 @@ export function answer(d: Duel, right: boolean, q: Pick<Question, 'difficulty'>,
     const streak = d.streak + 1;
     const base = Math.round(slashDamage({ difficulty: q.difficulty, sylvieLevel: d.team.sylvieLevel, streak: d.streak, speedBonus: speed }) * weight);
     const slash = gearPoints(base, d.team.perks.slash, d.slashCredit);
-    dealt = Math.min(d.foeHp, base + slash.points + (chance?.effect === 'slash' ? chance.amount : 0));
+    dealt = landed(d, base + slash.points + (chance?.effect === 'slash' ? chance.amount : 0));
     mid = {
       ...d, slashCredit: slash.credit, answered, correct: d.correct + 1, chain: Math.min(CHAIN.need, d.chain + 1), streak, wrongStreak: 0, foeHp: d.foeHp - dealt,
       stars: Math.min(MAX_STARS, d.stars + (streak >= 3 ? 2 : 1)),
@@ -196,11 +208,12 @@ export function answer(d: Duel, right: boolean, q: Pick<Question, 'difficulty'>,
     const kept = d.answered === d.correct && d.team.arts?.includes('try-again');
     mid = { ...d, answered, chain: charged(d) ? d.chain : 0, streak: kept ? d.streak : 0, wrongStreak: difficulty === d.difficulty ? wrongStreak : 0, difficulty, stars: Math.max(0, d.stars - 1) };
   }
-  // 餘火不管答對答錯都會燒，燒完最後一點，對手就來不及出手
-  const burnt = d.burn > 0 ? Math.min(mid.foeHp, GIFTS.fire[rankOf(d.team.arts, 'fire')]) : 0;
+  // 餘火不管答對答錯都會燒，燒完最後一點，或念完一句，對手就來不及出手
+  const burnt = d.burn > 0 ? landed(mid, GIFTS.fire[rankOf(d.team.arts, 'fire')]) : 0;
   if (d.burn > 0) mid = { ...mid, foeHp: mid.foeHp - burnt, burn: d.burn - 1 };
-  const hit = mid.foeHp > 0 && (!right || intent === 'heavy') ? foeActs(mid, foe, chance) : { next: mid, taken: 0, blocked: false };
-  return { dealt, burnt, taken: hit.taken, blocked: hit.blocked, next: { ...hit.next, turn: d.turn + 1, acted: false } };
+  const done = verseDone(d, mid), hit = mid.foeHp > 0 && !done && (!right || intent === 'heavy') ? foeActs(mid, foe, chance) : { next: mid, taken: 0, blocked: false };
+  const turn = done ? rally(d.turn + 1, foe.period) : d.turn + 1;
+  return { dealt, burnt, taken: hit.taken, blocked: hit.blocked, next: { ...hit.next, turn, acted: false } };
 }
 
 /** 逾時：對手照預告先行動一次，不算答錯、不影響連對與星星 */
@@ -247,8 +260,9 @@ export function cast(d: Duel, skill: Skill, foe?: Pick<Rules, 'id' | 'period' | 
     power = comboDamage(base + slash.points, fire);
     paid.slashCredit = slash.credit;
   }
-  const dealt = Math.min(d.foeHp, power + (power > 0 ? boost + (chance?.effect === skill ? chance.amount : 0) : 0) + (airs.includes('earth') ? GIFTS.earth[rankOf(d.team.arts, 'earth')] : 0));
-  return { next: airs.reduce(gifted, { ...paid, foeHp: d.foeHp - dealt }), dealt };
+  const dealt = landed(d, power + (power > 0 ? boost + (chance?.effect === skill ? chance.amount : 0) : 0) + (airs.includes('earth') ? GIFTS.earth[rankOf(d.team.arts, 'earth')] : 0));
+  const left = { foeHp: d.foeHp - dealt }, turn = foe && !d.acted && verseDone(d, left) ? rally(d.turn, foe.period) : d.turn;
+  return { next: airs.reduce(gifted, { ...paid, ...left, turn }), dealt };
 }
 /** 五種氣息各自的餘威；土息多打的直接算在傷害裡 */
 function gifted(d: Duel, breath: Breath): Duel {
@@ -276,6 +290,11 @@ export function inscriptionOf(text: string, foeHp: number, max: number): { char:
   const chars = [...text], missing = chars.flatMap((_, i) => (i % 3 === 0 ? [] : [i]));
   const back = new Set(missing.slice(0, Math.floor((1 - foeHp / max) * missing.length)));
   return chars.map((char, i) => ({ char, known: i % 3 === 0 || back.has(i) }));
+}
+/** 每一句念到第幾個字為止（最後一句不用標） */
+export function stopsOf(text: string, gates: readonly number[] = [], max: number): Set<number> {
+  const missing = [...text].flatMap((_, i) => (i % 3 === 0 ? [] : [i]));
+  return new Set(gates.map((at) => missing[Math.floor((1 - at / max) * missing.length)]! - 1));
 }
 
 /** 真名補回一半以後，可以把剩下的字猜出來、直接喊完 */

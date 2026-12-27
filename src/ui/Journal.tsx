@@ -5,6 +5,7 @@ import { available, practiceSet } from '../../assets/gentle/quiz.ts';
 import { StationAlbum } from '../../assets/maps/station-fit/Album.tsx';
 import { STATION, PORTRAIT } from './art-list.ts';
 import { EchoBook } from '../../assets/map/memory/Book.tsx';
+import { MendList } from './Mend.tsx';
 import { Changes } from './Changes.tsx';
 import { FoeBook, metFoes } from './FoeBook.tsx';
 import { CropShelf } from './Plot.tsx';
@@ -84,6 +85,7 @@ export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDicta
       <h3 id="to-foes">失名者圖鑑{metFoes(progress).length > 0 && <small>　{metFoes(progress).length} 種</small>}</h3>
       <FoeBook progress={progress} />
       <h3 id="to-road">走過的地方</h3>
+      <MendList mended={progress.mended} />
       <Changes progress={progress} here={here} onGo={onGo} />
       <EchoBook progress={progress} zones={zones} here={here} onGo={onGo} />
       <HeardBook save={save} />

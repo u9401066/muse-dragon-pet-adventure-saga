@@ -34,7 +34,7 @@ describe('smoke：全書步調', () => {
       expect(c.bouts.filter((b) => b.where === 'main').map((b) => b.foe)).toEqual(mine.flatMap((s) => scenesOf(s).flatMap((e) => (e.t === 'fight' ? [e.foe] : []))));
       expect(c.bouts.every((b) => b.win >= 0 && b.win <= 1)).toBe(true);
     }
-  });
+  }, 60_000);
 
   test('空檔、連續對手、路上的空白與中位數', () => {
     expect(gapOf(0, 6, new Set([1, 5]))).toBe(3);

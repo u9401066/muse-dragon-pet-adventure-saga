@@ -328,6 +328,8 @@ details.done { margin-top: 14px; } details.done summary { cursor: pointer; min-h
 .seawords { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; } .seawords .seaword { margin: 0; }
 
 /* 種一塊地 */
+.mend .shares, .mended .shares { display: flex; gap: 8px; margin: 0 0 10px; justify-content: center; } .shares i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #a47237; } .shares i.on { background: #d9a441; }
+.mended { display: flex; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px dotted rgba(75,52,22,.35); } .mended img { width: 84px; height: 84px; object-fit: contain; flex: none; } .mended p { margin: 0 0 4px; } .mended .shares { justify-content: flex-start; margin: 4px 0 0; }
 .plot .bed { height: 150px; } .plot .bed .plate { max-height: 134px; image-rendering: auto; } .plot .seeds { display: grid; gap: 10px; } .plot .seeds small { display: block; font: 15px/1.5 var(--sans); }
 .talk .sign { margin: 0 0 8px; box-shadow: 0 2px 6px #0004; }
 .made span { display: block; font-weight: 700; }

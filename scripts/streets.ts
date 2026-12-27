@@ -15,7 +15,7 @@ import type { Street, Zone, ZoneObject } from '../src/content/schema.ts';
 import { reachable } from '../src/engine/map.ts';
 import { plotObject } from '../src/engine/plots.ts';
 import { cellsOf, COMPANIES, faults, hides, homesIn, homesSeen, KINDS, kindOf, mayBuild, mostFolk, peopleIn, PLANS, porchOf, SIDE, SKYLINE, SOUTH, touching, type Cell, type House } from '../src/engine/streets.ts';
-import { plotAt, quests, traceFiles, zones } from '../src/ui/content.ts';
+import { mends, plotAt, quests, traceFiles, zones } from '../src/ui/content.ts';
 
 const between = ([a, b]: Cell, [c, d]: Cell): Cell[] => { const n = Math.max(Math.abs(c - a), Math.abs(d - b), 1); return Array.from({ length: n + 1 }, (_, i) => [Math.round(a + (c - a) * i / n), Math.round(b + (d - b) * i / n)]); };
 /** 所有任務、所有狀態在街上會出現的東西：原有的、支線加的、小田、名字石 */
@@ -34,6 +34,7 @@ export function keepOf(zone: Zone): Cell[] {
     for (let i = 1; i < stops.length; i++) keep.push(...between(stops[i - 1]!, stops[i]!));
   }
   for (const t of traceFiles.filter((f) => f.zone === zone.id).flatMap((f) => f.traces)) if (!t.room && t.at) keep.push(t.at);
+  for (const m of mends) if (m.zone === zone.id) keep.push(...[m, ...m.extras].map((o): Cell => [o.at[0], o.at[1]]));
   for (const s of stones) if (s.zone === zone.id) keep.push([s.at[0]!, s.at[1]!]);
   return keep;
 }
