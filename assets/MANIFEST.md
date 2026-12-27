@@ -503,6 +503,30 @@
 | `map/traces/plot-mint-1.webp` | 菜圃・薄荷・冒芽 | 192×184 WebP，透明背景 | 13186 | `a5469cddeaba1964d473e9467ef01fbacb7d75d0915c77d67cb692d69ef5ba94` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
 | `map/traces/plot-mint-2.webp` | 菜圃・薄荷・長大 | 192×184 WebP，透明背景 | 14490 | `3b4688c4bfd2eba5525ceb93262ac5beb8a3787aee1c42acb48c382fb4b375c3` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
 | `map/traces/plot-mint-3.webp` | 菜圃・薄荷・可收成 | 192×184 WebP，透明背景 | 17156 | `cdef2cdb42676a50f26a617ab0347878d6337bec07c53588df7cdf375bdb7a6e` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-loofah-1.webp` | 菜圃・絲瓜・冒芽 | 192×280 WebP，透明背景 | 20016 | `fe0b47484bd7c1f980b1252ac56c357779e2993736e88d86fb7a0309f638a4f9` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-loofah-2.webp` | 菜圃・絲瓜・長大 | 192×280 WebP，透明背景 | 31024 | `bd35568f67e0c6dc8787c300236fe6b1bbdc24c9dfda1759f3bad33db926a54f` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-loofah-3.webp` | 菜圃・絲瓜・可收成 | 192×280 WebP，透明背景 | 32092 | `203cee925f7e2cc68e95411e7274afe208b6ec08a909550f48a01608f80133c0` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-potato-1.webp` | 菜圃・馬鈴薯・冒芽 | 192×184 WebP，透明背景 | 14606 | `7755cdd9b6ef994b39c13f833ecbae3559dae3958151bc54b4a37ad0ca8fa28b` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-potato-2.webp` | 菜圃・馬鈴薯・長大 | 192×184 WebP，透明背景 | 18570 | `02ebc1d0f213653614b6b520bbe6d3f90e156bfedae4fca6ef96d485a5af93ab` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-potato-3.webp` | 菜圃・馬鈴薯・可收成 | 192×184 WebP，透明背景 | 18756 | `8fc7871bd9cb4bbf6b5a428c9444f08f8d1f570c306ddb2734c5e0209aaf940b` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-bean-sprout-1.webp` | 菜圃・豆芽・冒芽 | 192×184 WebP，透明背景 | 15698 | `d7b26030099e590918e8e79a4a72be3f4bfa07e55a70d9042b20a2457c60c494` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-bean-sprout-2.webp` | 菜圃・豆芽・長大 | 192×184 WebP，透明背景 | 16226 | `07f8a5a117076ebc763b3cd72a554d499dcc169b94b95bb901ab02ef0826e937` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-bean-sprout-3.webp` | 菜圃・豆芽・可收成 | 192×184 WebP，透明背景 | 17790 | `9cfa262c6cf542830a3e2bac3327f0148b1c8206879fcb066d2ba1187982474b` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-water-spinach-1.webp` | 菜圃・空心菜・冒芽 | 192×184 WebP，透明背景 | 16462 | `53a571875e9df6aa602d2ec39013d0ce07102cea4b343854b0ead65a7bc29316` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-water-spinach-2.webp` | 菜圃・空心菜・長大 | 192×184 WebP，透明背景 | 18062 | `f7814f7713dcaf646128abe496a991109ce7ba3abe9042bcdf16b13b5beee0e5` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-water-spinach-3.webp` | 菜圃・空心菜・可收成 | 192×184 WebP，透明背景 | 21626 | `527e30c5ee185a3ef205376d37edd1ea7202370c5778c396048283e2b9940045` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-tomato-1.webp` | 菜圃・番茄・冒芽 | 192×184 WebP，透明背景 | 14810 | `e783d48e2f8eae9b34aba10245e17d3df21c5a84a1b1316b40aef57c3eae7fe5` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-tomato-2.webp` | 菜圃・番茄・長大 | 192×184 WebP，透明背景 | 18098 | `ef6edd1bd6628b920ad64fbf0cc85984c16f334d10b19751884220aa8cccd5f1` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-tomato-3.webp` | 菜圃・番茄・可收成 | 192×184 WebP，透明背景 | 18902 | `45baaefe4ac924cc8b4c32aa9443997b363f758edaa8ab96f6f99bab51fe2915` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-wheat-1.webp` | 菜圃・小麥・冒芽 | 192×184 WebP，透明背景 | 17262 | `72582e1b0e9000c16d41043c94d5e2320c255ea69da330a788f1e4db45a5620b` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-wheat-2.webp` | 菜圃・小麥・長大 | 192×184 WebP，透明背景 | 21380 | `29312a87033096d29728e1fe7762dbcc8d4a54358e827cb4c2770783061e6a39` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-wheat-3.webp` | 菜圃・小麥・可收成 | 192×184 WebP，透明背景 | 21246 | `5cc52ba93b480880cf6a1a05bd212bdc3e06de04f445551f3c0ab2c4e4a9161c` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-sunflower-1.webp` | 菜圃・向日葵・冒芽 | 192×184 WebP，透明背景 | 14000 | `717829d52b2c7c5da9ab8f421de4f936a64b42babe9f1dc3692a0fb7558a8375` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-sunflower-2.webp` | 菜圃・向日葵・長大 | 192×280 WebP，透明背景 | 29614 | `60638c4fb2883b5e4de3e8eb27a5811f0082a4fb7a4715aaf49700b836265c7d` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-sunflower-3.webp` | 菜圃・向日葵・可收成 | 192×280 WebP，透明背景 | 32832 | `07d77dff1eb4cbe0cc839c59323a1f5ed78817bb2e222a9be2423de848284058` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-strawberry-1.webp` | 菜圃・草莓・冒芽 | 192×184 WebP，透明背景 | 13922 | `d9e0c6ae50fad6678386cb5441e5d3e4a31eff5dac88a5ecc6b0a454f09bd78b` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-strawberry-2.webp` | 菜圃・草莓・長大 | 192×184 WebP，透明背景 | 16764 | `6332d2494bd78d00bdd3c6ac761abfcfe62e446ad0d816074029a92dd1b24e43` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-strawberry-3.webp` | 菜圃・草莓・可收成 | 192×184 WebP，透明背景 | 17248 | `fed6435627c36e8972dbc9cac3f71bfdcd333df5842081b59ee9da384c50ceff` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
 | `map/traces/bird-nest.webp` | 世界的痕跡・空巢 | 168×111 WebP，透明背景 | 13928 | `c19906ed970759e6718433577d20bfca669552dbbd3f02532d0d907835b36436` | ImageGen 原創，ImageMagick 分切與轉檔 |
 | `map/traces/bread-basket.webp` | 世界的痕跡・蓋布的餅籃 | 168×137 WebP，透明背景 | 14550 | `d4d734a6a73861e351ad40acc6b70a92e76b150751ef4caa434bc1ec8ac7813b` | ImageGen 原創，ImageMagick 分切與轉檔 |
 | `map/traces/bunting.webp` | 世界的痕跡・拉起來的彩旗 | 330×104 WebP，透明背景 | 17378 | `38e1eaae9cb9f775bd5c15b18820602dbbc167834844939901c9d37ce14c8071` | ImageGen 原創，ImageMagick 分切與轉檔 |
