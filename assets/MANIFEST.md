@@ -6229,7 +6229,7 @@ OpenAI ImageGen 原創，Sharp 分切與編碼。六件鎧甲依序為正面、�
 | `battle/worn/detail-only-forward-sword.webp` | 只會往前的劍 | 512×512 WebP | 23296 | `d0e468e1a301479284f6ecc82ef7ba2105ab5a94043f5472f79dc440de8ac1e2` |
 | `battle/worn/armor/pit-bark-vest.webp` | 坑木皮背心 | 768×244 WebP | 70350 | `571e86dee2174176516847488b1ea2dec4573dc8db3d0d21b3423a9b71a3f430` |
 | `battle/worn/armor/short-red-smock.webp` | 剪短的紅罩衫 | 768×244 WebP | 65676 | `730010e635785308d2bb3b7e18d237580f87fff17536ab0081b29944fdc5fa5e` |
-| `battle/worn/armor/timber-shoulder-vest.webp` | 扛坑木的皮甲 | 768×244 WebP | 59864 | `0d9a83ebc291c794d1b144808911ef8a5ab278aa906917dcd10e2e8f5e2af52f` |
+| `battle/worn/armor/timber-shoulder-vest.webp` | 扛坑木的皮甲 | 768×244 WebP | 56530 | `c92ab52a08605caeb8d720a1e312b36f2616b88a90e9b9358f1975a16cb73d02` |
 | `battle/worn/armor/carry-back-vest.webp` | 背人的皮甲 | 768×244 WebP | 56928 | `36bfe43abaa8a006e6d3b6f85bb8be8f727649ed7702aaa675523f3ccaeead8d` |
 | `battle/worn/armor/let-down-gown.webp` | 放長的學士袍 | 768×244 WebP | 52312 | `26e94e32c2eef1c1acd21e922b62f3cc76da7eda16691fd7fb373a6dfc4fdbcd` |
 | `battle/worn/armor/six-sheet-armor.webp` | 六層紙甲 | 768×244 WebP | 68876 | `43e91bf790e2c45f18e5090f9bd7c00bc9f46c113ce087949b71656796d4ac59` |
