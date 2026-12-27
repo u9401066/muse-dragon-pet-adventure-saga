@@ -1,7 +1,7 @@
 import type { Field } from './index.ts';
 
 export interface Contour { meters:number; path:string }
-const levels = [500,1000,1500,2000,2500,3000,3500] as const;
+const levels = [500,1000,1500,2000,2500,3000,3500,4000,4500,5000,5500,6000] as const;
 
 /** 等高線沿相鄰格子共用的邊內插。回傳王國座標，SVG 及 Canvas Path2D 都能直接描線。 */
 export function contours(field:Field, width:number, height:number, step=12,

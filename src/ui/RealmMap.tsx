@@ -113,7 +113,7 @@ export function RealmMap({ head, save, at, zone, target, onRide, onWalk }: { /**
           {ride === 'ok' && <button type="button" className="go" onClick={() => onRide(info.z)}>搭驛馬</button>}</div>
         : peaks ? <div className="ridge-controls">
           <label>只看海拔 <output>{level}</output> 公尺以上
-            <input aria-label="山群最低海拔" type="range" min="0" max="3900" step="50" value={level===1?0:level} onChange={e=>setLevel(Math.max(1,Number(e.target.value)))}/>
+            <input aria-label="山群最低海拔" type="range" min="0" max="6200" step="50" value={level===1?0:level} onChange={e=>setLevel(Math.max(1,Number(e.target.value)))}/>
           </label>
           <button type="button" className="quiet" onClick={()=>setBook(true)}>找山峰</button>
         </div> : chart==='terrain' ? <button type="button" className="quiet" onClick={()=>summit(((probe || pick) && nearestPeak(location)?.peak.at) ?? benchmarks[1])}>看山群與鞍部</button> :

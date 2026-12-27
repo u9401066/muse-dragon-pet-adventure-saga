@@ -1,0 +1,73 @@
+import geography from '../../content/maps/kingdom-shape.json';
+import type { Pt, Shape } from '../realm.ts';
+import { watercourses } from './wind.ts';
+import { bands } from './valleys.ts';
+
+// 河床控制點依序記錄投影座標與公尺數。用王城河的真實河心收尾，末端接回原河床。
+type Level=[number,number,number];
+const crown=watercourses(geography as unknown as Shape).rivers[2]!;
+function mouth(x:number,y:number,z:number):Level {
+  const d=([a,b]:Pt)=>(x-a)**2+(y-b)**2;
+  return [...crown.reduce((best,p)=>d(p)<d(best)?p:best),z];
+}
+
+// 磨坊的上、下游沿用石磨鎮河階的泉溝。過水車後繞過山腳再向東。
+const mill:Level[]=[];
+for(let a=-18;a<=10;a+=2){
+  const b=-6.5+1.1*Math.sin(a/6);
+  mill.push([575-(a+2*b)/Math.sqrt(5),632+(2*a-b)/Math.sqrt(5),446-1.7*a]);
+}
+mill.push([574,650,409],[580,661,375],[582,671,337],[576,684,290],[569,692,259],
+  [570,701,237],[579,710,224],[590,715,211],[599,725,202],[612,734,193],
+  [623,746,182],[637,751,179],[650,749,178],[668,751,176.5],mouth(681,757,173.5));
+
+// 岔路旅店西南側的窪地。南溪順著南嶺以北的緩坡，從長明城南面繞出。
+const south:Level[]=[[424,783,184],[435,784,181],[447,786,179],[455,792,177],
+  [468,798,175],[477,807,171],[481,824,167],[502,846,161],[507,858,154],
+  [522,866,148],[538,881,141],[557,896,136],[576,900,132],[592,908,128],
+  [610,922,122],[624,936,115],[639,944,99],[649,938,62],mouth(659,942,54)];
+
+// 灰渡東側低平的河口灣，沿北側灣岸繞出海。三燈港街面向東南方的低處的碼頭下降。
+const estuary:Level[]=[[1003,1010,5.8],[1011,1004,5],[1023,987,3.6],[1035,989,2.4],
+  [1051,999,1.4],[1060,1000,.7],[1069,1002,0]];
+const quay:Level[]=[[587,1098,15],[590,1105,9],[593,1112,4],[598,1117,0]];
+
+// 轉角對座標和高程一起切角，保留溪源、河口；窄平底讓格心略偏離時也排得出去。
+function valley(pins:Level[],width:number,shelf=1) {
+  const field=bands(width,shelf);
+  let line=pins;
+  for(let k=0;k<2;k++){
+    const next=[line[0]!];
+    for(let i=1;i<line.length;i++){
+      const [x,y,z]=line[i-1]!, [u,v,w]=line[i]!;
+      for(const t of [.25,.75]) next.push([x+t*(u-x),y+t*(v-y),z+t*(w-z)]);
+    }
+    line=[...next,line.at(-1)!];
+  }
+  const distances=[0];
+  for(let i=1;i<line.length;i++){
+    const [x,y]=line[i]!,[u,v]=line[i-1]!;
+    distances.push(distances[i-1]!+Math.hypot(u-x,v-y));
+  }
+  const path=line.map(([x,y]):Pt=>[x,y]);
+  field.add(path,t=>{
+    const d=t*distances.at(-1)!;
+    const i=distances.findIndex(s=>s>=d-.000001);
+    return line[i]![2];
+  });
+  const xs=path.map(p=>p[0]),ys=path.map(p=>p[1]);
+  const left=Math.min(...xs)-width, right=Math.max(...xs)+width;
+  const top=Math.min(...ys)-width, bottom=Math.max(...ys)+width;
+  return {path,cut:(x:number,y:number,z:number)=>
+    x<left || x>right || y<top || y>bottom ? z : Math.min(z,field.carve(x,y,z))};
+}
+const wheel=valley(mill,8), inn=valley(south,10), bay=valley(estuary,23,1.2), port=valley(quay,15,0);
+
+// 先以水文圖標示。現有路線通過的交點留待逐處決定淺灘、涵洞或小橋。
+export const townStreams=[
+  {name:'石磨溪',path:wheel.path},{name:'南溪',path:inn.path},{name:'灰渡河口灣',path:bay.path},
+];
+
+export function townwater(x:number,y:number,z:number) {
+  return wheel.cut(x,y,inn.cut(x,y,bay.cut(x,y,port.cut(x,y,z))));
+}

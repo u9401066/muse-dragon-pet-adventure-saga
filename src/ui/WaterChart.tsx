@@ -1,10 +1,12 @@
+import { alpineLake, tarnCenter } from '../engine/landform/alpine.ts';
 import { memo } from 'react';
 import { Lines, type Pt } from '../engine/realm.ts';
-import { channelAt, courseNames, waterPaths } from '../engine/landform/hydrograph.ts';
+import { channelAt, courseNames, surveyStreams, waterPaths } from '../engine/landform/hydrograph.ts';
 import { inferredStreams } from '../engine/landform/network.ts';
 import { islandPeak, onIsland } from '../engine/landform/island.ts';
 import { realm } from './realm.ts';
 
+const local=new Lines(surveyStreams.map(s=>s.path));
 // 只在看水文圖時展開格網。依流量分成三筆 SVG 路徑，避免為各段溪流建立獨立元件。
 function prepare() {
   const r=realm(), lines=inferredStreams();
@@ -39,8 +41,11 @@ export function readWater(at:Pt) {
   const r=realm();
   if(r.fade(...at))return;
   if(Math.hypot(at[0]-islandPeak[0],at[1]-islandPeak[1])<=3) return {at:islandPeak};
+  if(alpineLake(...at))return {at:tarnCenter};
   if(r.isLake(...at) || onIsland(...at))return {at};
-  const main=channelAt(r,at);
+  const main=channelAt(r,at), near=local.near(...at,3);
+  if(near && !r.fade(...near.at) && (!main || near.d<Math.hypot(main.at[0]-at[0],main.at[1]-at[1])))
+    return {at:near.at,note:surveyStreams[near.line]!.name+'　沿著箭頭找找水往哪裡流。'};
   const {lines,records}=chart(), test=lines.near(...at,3);
   if(main && (!test || Math.hypot(main.at[0]-at[0],main.at[1]-at[1])<=test.d+.6))return {at:main.at};
   if(!test)return;

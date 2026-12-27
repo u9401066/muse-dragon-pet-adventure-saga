@@ -1,10 +1,13 @@
 import { test, expect } from 'bun:test';
 import { inferredStreams } from '../../../src/engine/landform/network.ts';
-import { channelAt, courses, waterPaths } from '../../../src/engine/landform/hydrograph.ts';
+import { channelAt, courses, surveyStreams, waterPaths } from '../../../src/engine/landform/hydrograph.ts';
 import { islandPeak } from '../../../src/engine/landform/island.ts';
 import { brooks } from '../../../src/engine/landform/brooks.ts';
 import grid from '../../../src/engine/landform/drainage.json';
-import { realm } from '../../../src/ui/realm.ts';
+import { Realm, type Shape } from '../../../src/engine/realm.ts';
+import { kingdom, terrain } from '../../../src/ui/content.ts';
+import geography from '../../../src/content/maps/kingdom-shape.json';
+import { realm, stations } from '../../../src/ui/realm.ts';
 import { traceGrid } from './network.ts';
 import { drainage } from './runoff.ts';
 
@@ -23,8 +26,13 @@ test('全境重算的水路可還原，流域包含直接入湖與入海，舊�
     expect(path.every(([x,y],j)=>!j || Math.hypot(x-path[j-1]![0],y-path[j-1]![1])<=Math.SQRT2)).toBe(true);
   }
   expect(channelAt(world,islandPeak)).toBeUndefined();
-  const paths=waterPaths(world);
-  expect(paths.length).toBe(5+brooks.length);
+  const expanded=new Realm(kingdom,geography as unknown as Shape,terrain,stations).retreat(4);
+  const paths=waterPaths(expanded);
+  const hidden=waterPaths(new Realm(kingdom,geography as unknown as Shape,terrain,stations));
+  const bay=5+brooks.length+surveyStreams.findIndex(s=>s.name==='灰渡河口灣');
+  expect(hidden[bay]!.d).toBe('');
+  expect(paths[bay]!.d.length).toBeGreaterThan(0);
+  expect(paths.length).toBe(5+brooks.length+surveyStreams.length);
   expect(paths.every(m=>!!m.marks && !m.d.includes('NaN'))).toBe(true);
   const out=courses(world)[4]!;
   expect(channelAt(world,out[25]!)?.name).toBe('鏡湖出湖河');

@@ -21,8 +21,8 @@ test('王國全圖從高山經聚落走到海岸，四條河皆順流而下，�
     expect(levels[0]!).toBeGreaterThan(levels.at(-1)!);
     for(let i=1;i<levels.length;i++) expect(levels[i]!).toBeLessThanOrEqual(levels[i-1]!+.001);
   }
-  expect(shape.lake.every(p=>Math.abs(h(p)-h(shape.lake[0]!))<.001)).toBe(true);
-  expect(h(shape.rivers[3]!.at(-1)!)).toBeCloseTo(h(shape.lake[0]!),2);
+  expect(realm().rivers.lines[4]!.every(p=>Math.abs(field.elevation(...p)-28)<.001)).toBe(true);
+  expect(h(shape.rivers[3]!.at(-1)!)).toBeCloseTo(28,2);
   const [ridge,,,,bay]=kingdom.regions;
   const mountain=h(ridge!.stops.at(-1)!.at), coastal=h(bay!.stops[0]!.at);
   expect(mountain).toBeGreaterThan(h(kingdom.center.at));
@@ -41,7 +41,7 @@ test('外海、地圖邊界與縮放到極端時，等高線不產生無限迴�
   expect(field.slope(0,0)).toBe(0);
   expect(()=>contours(field,1200,1680,0)).toThrow();
   expect(()=>contours(field,1200,1680,0.01)).toThrow();
-  expect(contours(field,1200,1680,17,[6000])[0]?.path).toBe('');
+  expect(contours(field,1200,1680,17,[7000])[0]?.path).toBe('');
 });
 
 test('銀脊最高峰與風切高原的高度，並保留高原邊緣的山脊', () => {
@@ -49,8 +49,8 @@ test('銀脊最高峰與風切高原的高度，並保留高原邊緣的山脊',
   const [width,height]=kingdom.size as [number,number];
   let peak=0;
   for(let y=0;y<=height;y++) for(let x=0;x<=width;x++) peak=Math.max(peak,elevation(x,y));
-  expect(peak).toBeGreaterThanOrEqual(3800);
-  expect(peak).toBeLessThanOrEqual(3952);
+  expect(peak).toBeGreaterThanOrEqual(6000);
+  expect(peak).toBeLessThanOrEqual(6200);
   expect(elevation(465,375)).toBe(peak);
   function onTable(x:number,y:number){
     const z=elevation(x,y);

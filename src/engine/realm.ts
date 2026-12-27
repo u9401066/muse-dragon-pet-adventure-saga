@@ -1,3 +1,4 @@
+import { alpineLake } from './landform/alpine.ts';
 import { onIsland } from './landform/island.ts';
 import { wind, watercourses } from './landform/wind.ts';
 import { rockFace, nearbyFoot, shoreEntry, approachByPass } from './landform/relief.ts';
@@ -207,7 +208,7 @@ export class Realm {
   dryLand(x: number, y: number, margin = 0): boolean { return this.dryGround(x, y, margin) && this.fade(x, y) < 0.02; }
   /** 是不是陸地，不管白霧蓋住了沒有 */
   dryGround(x: number, y: number, margin = 0): boolean {
-    return this.land.has(x, y) && !this.tarn.has(x, y) && !this.coast.near(x, y, margin || 0.01) && !this.rivers.near(x, y, HALF.river + margin);
+    return this.land.has(x, y) && !this.tarn.has(x, y) && !alpineLake(x,y) && !this.coast.near(x, y, margin || 0.01) && !this.rivers.near(x, y, HALF.river + margin);
   }
   private crossings(): Bridge[] {
     const out: Bridge[] = [];
@@ -235,7 +236,8 @@ export class Realm {
   byRoad(x: number, y: number): boolean { return this.verge(x, y, 4) < 3 || this.ground(x, y) === 'b' || this.stops.some((s) => hypot(s.at[0] - x, s.at[1] - y) < 8); }
   isLand(x: number, y: number): boolean { return this.land.has(x, y); }
   isWoods(x: number, y: number): boolean { return this.woods.has(x, y); }
-  isLake(x: number, y: number): boolean { return this.tarn.has(x, y) && !onIsland(x, y); }
+  isLake(x: number, y: number): boolean { return alpineLake(x,y) || this.isMirrorLake(x,y); }
+  isMirrorLake(x: number, y: number): boolean { return this.tarn.has(x, y) && !onIsland(x, y); }
   /** 離大路或小路多遠；路面內為負 */
   verge(x: number, y: number, reach = 6): number {
     const a = this.roads.near(x, y, reach + HALF.road), b = this.trails.near(x, y, reach + HALF.trail);
@@ -252,7 +254,7 @@ export class Realm {
     const v = this.verge(x, y, 2.5);
     if (v < 0.12) return '=';
     if (onIsland(x, y)) return '^';
-    if (this.tarn.has(x, y) || this.rivers.near(x, y, HALF.river) || this.creek?.(x, y)) return '~';
+    if (this.isLake(x,y) || this.rivers.near(x, y, HALF.river) || this.creek?.(x, y)) return '~';
     if (this.stops.some((s) => within(s.at[0] - x, s.at[1] - y, 5)) || this.stations.some((s) => !s.isle && within(s.at[0] - x, s.at[1] - y, 2.6))) return '=';
     if (v > 2.4 && (this.massif(x, y) > 0.5 || this.cliffs.near(x, y, 0.8))) return '^';
     return this.woods.has(x, y) ? 't' : '.';
@@ -269,10 +271,10 @@ export class Realm {
   settle(x: number, y: number): [number, number] {
     if (paceOf(this.ground(x, y))) return [x, y];
     // 新增水道後，舊存檔先在最近的岸邊找落腳點，避免隔著半片原野跳回大道。
-    if (this.creek?.(x,y) && this.isLand(x,y) && !this.tarn.has(x,y) && !this.fade(x,y)) {
-      for (let d=.25;d<=3;d+=.25) for(let j=0;j<16;j++) {
-        const a=j*Math.PI/8, u=x+Math.cos(a)*d, v=y+sin(a)*d;
-        if (this.isLand(u,v) && paceOf(this.ground(u,v)) && !this.creek(u,v)) return [u,v];
+    if (this.isLand(x,y) && !this.fade(x,y) && (this.creek?.(x,y) || this.rivers.near(x,y, HALF.river) || this.isLake(x,y))) {
+      for (let d=.25;d<=12;d+=.25) for(let j=0;j<32;j++) {
+        const a=j*Math.PI/16, u=x+Math.cos(a)*d, v=y+sin(a)*d;
+        if (this.isLand(u,v) && paceOf(this.ground(u,v)) && !this.creek?.(u,v)) return [u,v];
       }
     }
     const foot=nearbyFoot(x,y);

@@ -11,7 +11,13 @@ export function climate(field:Field,x:number,y:number) {
   const wind=(dx:number,dy:number)=>{
     const up=(km:number)=>field.elevation(x+dx*km/geo.geo.kmPerUnit,y+dy*km/geo.geo.kmPerUnit);
     const near=up(6), mid=up(15), far=up(30);
-    const rise=Math.max(0,z-(near+mid)/2), barrier=Math.max(0,near-z,mid-z,.6*(far-z));
+    const rise=Math.max(0,z-(near+mid)/2);
+    let barrier=.6*(far-z);
+    // 沿迎風方向逐公里找山脊，十五公里外逐步減弱雨影。
+    for(let km=1;km<30;km++){
+      const ridge=km===6?near:km===15?mid:up(km);
+      barrier=Math.max(0,barrier,(ridge-z)*(1-.4*Math.max(0,km-15)/15));
+    }
     return clamp(1+.00062*rise-.00034*barrier,.42,2.45);
   };
   const west=wind(-1,0), sea=wind(.8,.6);

@@ -29,12 +29,12 @@ test('用全境高程重建每個峰頂與關鍵鞍部，地理誌每點列一�
 
 test('銀脊雙峰與南嶺在不同高度分合；環形谷、湖心島和遠燈島各自辨認',()=>{
   const west=at([465,375]), east=at([685,295]), south=at([425,1135]), bend=at([525,1025]);
-  expect(above(west,1750)).toBe(above(east,1750));
-  expect(above(west,1800)).not.toBe(above(east,1800));
+  expect(above(west,1550)).toBe(above(east,1550));
+  expect(above(west,1600)).not.toBe(above(east,1600));
   expect(above(south,800)).toBe(above(bend,800));
   expect(above(south,1000)).not.toBe(above(bend,1000));
   expect(above(at([799,1118]),400)).toBe(above(at([848,1154]),400));
   expect(above(at(islandPeak),1)).not.toBe(above(west,1));
   expect(above(at(beacon),1)).not.toBe(above(at([645,1510]),1));
-  expect(above(west,4000)).toBeUndefined();
+  expect(above(west,6500)).toBeUndefined();
 });

@@ -1,4 +1,4 @@
-import { watercourses } from './wind.ts';
+import { watercourses, wind } from './wind.ts';
 import { escarpment } from './pass.ts';
 import type { Pt, Shape } from '../realm.ts';
 
@@ -6,7 +6,7 @@ type Run = { a: Pt; dx: number; dy: number; d2: number; h: number; dh: number };
 type Profile = (t:number) => number;
 
 /** 求最接近的河段，在兩端高程間內插。把常用查詢距離也排進索引，沿路查詢只需看一格。 */
-export function bands(reach:number, shelf=0, channel=false) {
+export function bands(reach:number, shelf=0, channel=false, rise=0) {
   const cells = new Map<number,Run[]>();
   const bin = (x:number) => Math.floor(x/reach);
   function add(points:Pt[], profile:Profile) {
@@ -30,7 +30,7 @@ export function bands(reach:number, shelf=0, channel=false) {
       }
     }
   }
-  function carve(x:number,y:number, elevation:number) {
+  function carve(x:number,y:number, elevation:number, factor=1) {
     const candidates=cells.get(bin(y)*4096+bin(x));
     if (!candidates) return elevation;
     let closest=reach*reach, level=elevation;
@@ -42,7 +42,7 @@ export function bands(reach:number, shelf=0, channel=false) {
     }
     const d=Math.sqrt(closest);
     const t=Math.max(0,d-shelf)/(reach-shelf);
-    const bank=channel ? Math.min(2,(.11+.0038*level)*Math.max(0,(d-1.15))) : 0;
+    const bank=channel ? Math.min(2,(.11+.0038*level)*Math.max(0,(d-1.15))) : d*rise*factor;
     return level+bank+(elevation-level-bank)*t*t*(3-2*t);
   }
   return {add,carve};
@@ -62,23 +62,31 @@ function interpolate(bed:number[],t:number){
   return bed[i]!+(bed[i+1]!-bed[i]!)*(p-i);
 }
 
+export const greyBed = (t:number) => interpolate(beds[1]!, t);
+
 export function valleys(shape:Shape){
   const {rivers,lake}=watercourses(shape);
-  const shore=bands(14),river=bands(19,2.1,true),tarn=bands(18,3.5);
-  for(const ring of [shape.land,...shape.isles]) shore.add([...ring,ring[0]!],()=>0);
+  // 鏡湖岸外一公里每格升 .75 公尺（3‰），再平順接回底圖。
+  const shore=bands(14),river=bands(19,2.1,true),tarn=bands(18,4,false,.75);
+  for(const path of [shape.land,...shape.isles]) {
+    const ring=wind(path,3.3,.5,[],true);
+    shore.add([...ring,ring[0]!],()=>0);
+  }
   rivers.forEach((path,i)=>{
     const start=path[0]!;
     const bed=beds[i] ?? [river.carve(start[0],start[1],130),lakeLevel];
     river.add(path,t=>interpolate(bed,t));
   });
   tarn.add([...lake,lake[0]!],()=>lakeLevel);
-  // 風切高原沿斷崖有窄稜。舊河床留下淺槽，沒有重新灌水。
-  const rim=bands(6), bed=bands(10);
+  // 入湖分流的河心與淺灘不抬高，往兩岸才逐漸恢復湖岸緩坡。
+  const inlet=bands(8,1.15);
+  if (rivers[3]) inlet.add(rivers[3],()=>0);
+  // 風切高原沿斷崖有窄稜。故道的遞降剖面在 basins.ts。
+  const rim=bands(6);
   for(const cliff of shape.cliffs) rim.add(cliff,()=>240);
-  bed.add(shape.oldRiver,()=>24);
   return (x:number,y:number,z:number) => {
     const spine=rim.carve(x,y,0);
-    const relief=Math.max(0,z+(spine ? spine*escarpment(x,y) : 0)-bed.carve(x,y,0));
-    return shore.carve(x,y,tarn.carve(x,y,river.carve(x,y,relief)));
+    const relief=Math.max(0,z+(spine ? spine*escarpment(x,y) : 0));
+    return shore.carve(x,y,tarn.carve(x,y,river.carve(x,y,relief),inlet.carve(x,y,1)));
   };
 }

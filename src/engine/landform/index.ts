@@ -1,3 +1,9 @@
+import { cirque } from './alpine.ts';
+import { north as northernRanges } from './north.ts';
+import { townwater } from './townwater.ts';
+import { basins } from './basins.ts';
+import { passes } from './lookout.ts';
+import { wind, watercourses } from './wind.ts';
 import { settlementHeight } from './settlements.ts';
 import { towerHeight, beaconHeight } from './towers.ts';
 import { foothills } from './spurs.ts';
@@ -48,7 +54,7 @@ const cache = new WeakMap<Shape,Field>();
 export function heights(shape:Shape = geography as unknown as Shape):Field {
   const previous=cache.get(shape);
   if(previous) return previous;
-  const land=inside([shape.land,...shape.isles]), lake=inside([shape.lake]);
+  const land=inside([shape.land,...shape.isles].map(path=>wind(path,3.3,.5,[],true))), lake=inside([watercourses(shape).lake]);
   const {terrain:rows}=terrain, width=rows[0]!.length, values=new Float32Array(width*rows.length);
   const carve=valleys(shape);
   const solid=rows.map((row,j)=>Uint8Array.from(row,(_,i)=>Number(land((i+.5)*cell,(j+.5)*cell))));
@@ -75,8 +81,9 @@ export function heights(shape:Shape = geography as unknown as Shape):Field {
     if(lake(x,y)) return lakeLevel+islandRise(x,y);
     const u=x/cell-.5,v=y/cell-.5,i=Math.floor(u),j=Math.floor(v);
     const z=mix(mix(at(i,j),at(i+1,j),u-i),mix(at(i,j+1),at(i+1,j+1),u-i),v-j);
-    const ground=carve(x,y,towerHeight(x,y,impact(x,y,z)));
-    return settlementHeight(x,y,outletHeight(x,y,ground));
+    const ground=carve(x,y,northernRanges(x,y,towerHeight(x,y,impact(x,y,z))));
+    const shelf=settlementHeight(x,y,outletHeight(x,y,ground));
+    return cirque(x,y,passes(x,y,townwater(x,y,basins(x,y,shelf))));
   }
   function slope(x:number,y:number) {
     const s=cell/5;

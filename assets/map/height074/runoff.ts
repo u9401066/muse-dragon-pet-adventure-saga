@@ -1,5 +1,7 @@
+import { alpineLake } from '../../../src/engine/landform/alpine.ts';
 // 離線分水。從海、湖與已知河道回填窪地，再往八鄰格中最陡的下坡排水。
 import { outletPath } from '../../../src/engine/landform/outlet.ts';
+import type { Pt } from '../../../src/engine/realm.ts';
 import { climate } from '../../../src/engine/landform/climate.ts';
 import { heights } from '../../../src/engine/landform/index.ts';
 import { realm } from '../../../src/ui/realm.ts';
@@ -13,11 +15,24 @@ export type FlowGrid={
   order:number[]; w:number; area:number; owner:Int8Array; parent:Int32Array;
   runoff:Float64Array; count:Int32Array; offsets:number[];
 };
+/** 製圖用的折線會延伸到海中。河段統計只量到實際岸線，保留原河段起點序號。 */
+export function toCoast(line: readonly Pt[]) {
+  const world = realm();
+  const i = line.findIndex(p => !world.isLand(...p));
+  if (i < 0) return line;
+  if (!i) throw Error('河源落在海上');
+  let land = line[i-1]!, sea = line[i]!;
+  for (let k=0;k<32;k++) {
+    const mid:Pt=[(land[0]+sea[0])/2,(land[1]+sea[1])/2];
+    if (world.isLand(...mid)) land=mid; else sea=mid;
+  }
+  return [...line.slice(0,i),land];
+}
 export function drainage(step = 1, inspect?:(grid:FlowGrid)=>void) {
   const world = realm(), { elevation } = heights();
   const [w,h] = kingdom.size.map(s => s / step) as [number,number];
   const size = w*h, area = (step*unit)**2;
-  const lines = world.rivers.lines.slice(0,4), fork = lines[0]!.indexOf(lines[3]![0]!);
+  const lines = world.rivers.lines.slice(0,4).map(toCoast), fork = lines[0]!.indexOf(lines[3]![0]!);
   if (fork < 0) throw Error('分流點未接回主河');
   lines.push(outletPath);
   const source = new Int32Array(size).fill(-1), owner = new Int8Array(size).fill(-1);
@@ -47,7 +62,7 @@ export function drainage(step = 1, inspect?:(grid:FlowGrid)=>void) {
   const count = new Int32Array(size);
   for (let p=0;p<size;p++) {
     const x=(p%w+.5)*step, y=(Math.floor(p/w)+.5)*step;
-    const lake=world.isLake(x,y);
+    const lake=world.isMirrorLake(x,y);
     const dry=world.isLand(x,y) && !lake;
     if(lake) { lakeArea+=area; lakeRain+=climate(heights(),x,y).rain*area; }
     if (dry) {
@@ -55,7 +70,8 @@ export function drainage(step = 1, inspect?:(grid:FlowGrid)=>void) {
       // 一公里氣候格。地形格保持較細，水量以千立方公尺計。
       const i=Math.floor(x*unit), j=Math.floor(y*unit), id=j*kingdom.size[0]+i;
       if(!rain.has(id)) rain.set(id,climate(heights(),(i+.5)/unit,(j+.5)/unit).runoff);
-      totalWater+=runoff[p]=rain.get(id)!*area;
+      // 高山湖的融雪已在集水坡面計入，湖上只加淨降水，隨地形越過西岸岩檻。
+      totalWater+=runoff[p]=(alpineLake(x,y) ? Math.max(0,climate(heights(),x,y).rain-500) : rain.get(id)!)*area;
     }
     else owner[p]=-1;
     levels[p]=Math.round(elevation(x,y)*10);
@@ -81,7 +97,7 @@ export function drainage(step = 1, inspect?:(grid:FlowGrid)=>void) {
         local[r]![source[p]!]!+=count[p]!*area;
         water[r]![source[p]!]!+=runoff[p]!;
       } else {
-        if(world.isLake((p%w+.5)*step,(Math.floor(p/w)+.5)*step)) {
+        if(world.isMirrorLake((p%w+.5)*step,(Math.floor(p/w)+.5)*step)) {
           lakeLand+=count[p]!*area; lakeWater+=runoff[p]!;
         } else {
           direct+=count[p]!*area; directWater+=runoff[p]!;
@@ -201,7 +217,7 @@ export function meander(path:[number,number][]) {
 export function tributaryTable(data:ReturnType<typeof drainage>) {
   const selections:[string,number,number,number,number][]=[
     ['銀脊南溪',0,377,626,0],['西稜溪',0,358,663,0],['北鞍溪',2,656,553,0],
-    ['風切山溪',2,669,703,0],['東丘溪',1,869,908,0],['湖西溪',3,313,921,16],['南原溪',2,664,968,0],['西谷溪',4,124,1008,0],
+    ['風切山溪',2,669,703,0],['東丘溪',1,869,923,0],['湖西溪',3,313,921,16],['南原溪',2,664,968,0],['西谷溪',4,124,1008,0],
   ];
   const rows=selections.map(([name,r,x,y,start])=>{
     const t=data.tributaries.find(t=>t.r===r && Math.hypot(t.path.at(-1)![0]-x,t.path.at(-1)![1]-y)<1);

@@ -7,7 +7,7 @@ type Site=[number,Pt,number,number,number,number];
 const relief:Record<string,Site> = {
   '衡塔':[2040,[587,337],51,68,37,1.53], // 北倉鎮與運糧大道
   '書塔':[535,[173,869],33,46,25,1.84], // 林間大道，西南長尾稜
-  '風鈴哨塔':[652,[726,719],34,53,23,1.82], // 高原西南入口
+  '風鈴哨塔':[915,[726,719],46,55,34,1.96], // 高原西南入口
   '星塔':[2480,[1014,463],39,47,28,1.7], // 高原北緣，南側低鞍
   '路塔':[425,[966,1209],31,40,24,1.91], // 舊河原西北來路
   '潮塔':[245,[614,1477],23,32,17,1.78], // 面向西北航道的岬角
@@ -24,13 +24,18 @@ export const towerHills=Object.entries(relief).map(([name,[peak,watch,front,back
 export function towerHeight(x:number,y:number,base:number) {
   for(const t of towerHills){
     const dx=x-t.at[0],dy=y-t.at[1];
-    if(Math.abs(dx)>t.back || Math.abs(dy)>t.back) continue;
+    const extent=Math.max(t.back,t.front,t.width);
+    if(Math.abs(dx)>extent || Math.abs(dy)>extent) continue;
     const along=dx*t.ux+dy*t.uy, across=dy*t.ux-dx*t.uy;
     const side=across/t.width, axial=along/(along>0?t.front:t.back);
     const d=Math.sqrt(side*side+axial*axial);
     if(d>=1)continue;
-    const ribs=1+.16*Math.sin(3*Math.atan2(side,axial))*d;
-    return base+Math.max(0,t.peak-base)*(1-d)**t.power*ribs;
+    // 塔心半徑 125 公尺，坡面從平台邊緣逐漸下降。
+    const r=Math.hypot(dx,dy);
+    if(r<=.5)return t.peak;
+    const u=d*(r-.5)/(r-.5*d);
+    const ribs=1+.16*Math.sin(3*Math.atan2(side,axial))*u;
+    return base+Math.max(0,t.peak-base)*(1-u)**t.power*ribs;
   }
   return base;
 }
@@ -39,5 +44,7 @@ export function towerHeight(x:number,y:number,base:number) {
 export const beacon:Pt=[542.181,1411.34];
 export function beaconHeight(x:number,y:number) {
   const u=(x-beacon[0])/5.6,v=(y-beacon[1])/3.85;
-  return 84*Math.max(0,1-u*u-v*v)**2;
+  const d=Math.hypot(u,v), r=Math.hypot(x-beacon[0],y-beacon[1]);
+  if(r<=.5)return 84;
+  return 84*Math.max(0,1-d*d*Math.min(1,(r-.5)/1.5))**2;
 }

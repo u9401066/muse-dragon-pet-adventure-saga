@@ -1,3 +1,7 @@
+import { townStreams } from './townwater.ts';
+import { spill } from './alpine.ts';
+import { northValley } from './north.ts';
+import { lakeValley } from './basins.ts';
 import type { Pt, Realm } from '../realm.ts';
 import { brooks } from './brooks.ts';
 import { channels, outletChannel } from './streams.ts';
@@ -23,9 +27,17 @@ export function channelAt(r:Realm,p:Pt) {
   return {name:streams[main.line]!,at:main.at,section:crossSection(r.rivers.lines[main.line]!,main.line,main.at)};
 }
 
+// 這幾段先供讀圖。沿用舊路通行，核定橋涵前不新增水面碰撞。
+export const surveyStreams=[
+  ...townStreams,
+  {name:'北倉出海谷',path:northValley},
+  {name:'南嶺東谷',path:lakeValley},
+  {name:'冰斗湖出水口',path:spill},
+];
+
 /** 河線從上游排到下游。白霧中斷後另起一筆，不在尚未露出的地方連線。 */
 export function waterPaths(r:Realm) {
-  return [...courses(r),...brooks.map(b=>b.path)].map((path,i)=>{
+  return [...courses(r),...[...brooks,...surveyStreams].map(b=>b.path)].map((path,i)=>{
     const minor=i>=courseNames.length;
     let d='', marks='', run=0, last:Pt|undefined;
     for(const p of path){
@@ -35,7 +47,7 @@ export function waterPaths(r:Realm) {
       if(last) {
         const a=x-last[0], b=y-last[1], len=Math.hypot(a,b);
         run+=len;
-        if(len && run>(minor?21:58)) {
+        if(len && run>(minor?Math.min(21,path.length):58)) {
           const w=minor?4.4:6, u=w*a/len, v=w*b/len;
           marks+='M'+(x-u-v*.76).toFixed(1)+' '+(y-v+u*.76).toFixed(1)+'l'+(2*u+v*.76).toFixed(1)+' '+(2*v-u*.76).toFixed(1)+'l'+(-2*u+v*.76).toFixed(1)+' '+(-2*v-u*.76).toFixed(1)+'Z';
           run=0;

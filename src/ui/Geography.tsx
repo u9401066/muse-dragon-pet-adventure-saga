@@ -1,3 +1,5 @@
+import { alpineLake, tarnCenter } from '../engine/landform/alpine.ts';
+import { defiles } from '../engine/landform/defiles.ts';
 import { MountainBook } from './Mountains.tsx';
 import { climate } from '../engine/landform/climate.ts';
 import { heights } from '../engine/landform/index.ts';
@@ -33,6 +35,7 @@ function lakeArea(){
 export function waterNote(at:Pt) {
   const r=realm();
   if(r.fade(...at)) return;
+  if(alpineLake(...at)) return '銀脊東段的冰斗湖　湖面海拔約 3,300 公尺。西側有一道缺口，水往那裡流。';
   if(r.isLake(...at)) return '鏡湖　湖面約 '+lakeArea()+' 平方公里。湖面的海拔和水深是兩回事。';
   if(onIsland(...at)) return '湖心島　島頂比湖面高 40 公尺。';
   const hit=channelAt(r,at);
@@ -76,6 +79,12 @@ export function Geography({at,name,locate,summit,peaks}:{peaks:boolean;at:Pt;nam
     {hidden ? <p>這一帶還有白霧。</p> : r.isLand(...at) && !r.isLake(...at) ?
       <Rain at={at} name={name}/> : <p>{waterNote(at) ?? '海上沒有雨量站。到岸上找找看。'}</p>}
     {hit?.brook && <p>{waterNote(at)} 上游的集水區約有 {round(hit.brook.area)} 平方公里。</p>}
+    <h3>高山上怎麼也有湖？</h3>
+    <p>冰河曾在銀脊東段磨出一個像碗的凹地。積雪融化後，水沿著岩壁流進碗裡。西邊的碗沿最低，湖水漲到這裡就會往外流。</p>
+    <button type="button" onClick={()=>locate(tarnCenter)}>量量冰斗湖的海拔　›</button>
+    <h3>山擋住了路，怎麼過去？</h3>
+    {defiles.filter(p=>!r.fade(...p.at)).map(p=><details key={p.name}><summary>{p.name}　{p.kind==='短隧道'?'短隧道勘查':p.kind}</summary>
+      <p>{p.note}</p><button type="button" onClick={()=>locate(p.at)}>到圖上找　›</button></details>)}
     <h3>湖水往哪裡去？</h3>
     <p>墨水河有一股水往南流進鏡湖。沿著湖岸往西找，兩邊的山坡之間有一道缺口，湖水從這裡流了約 32 公里才到海邊。</p>
     <button type="button" onClick={()=>locate(outletPath[3]!)}>到西岸找出湖口　›</button>
@@ -109,7 +118,7 @@ export function Geography({at,name,locate,summit,peaks}:{peaks:boolean;at:Pt;nam
     <h3>一張圖有兩種大小</h3>
     <p>量兩座城的距離，可以用比例尺。橋和溪畫得比較寬，才看得清楚。想知道水面多寬，請在等高線圖上點河道。</p>
     <p>鏡湖的水面比海面高約 28 公尺。要知道船底離湖底多遠，還得拿繩子下去量。</p>
-    <p>湖水還會蒸發。假設一年蒸發掉 800 毫米，湖面要維持一樣高，平均每秒就得有約 110 立方公尺的水流出鏡湖。</p>
+    <p>湖水還會蒸發。假設一年蒸發掉 800 毫米，湖面要維持一樣高，平均每秒就得有約 108 立方公尺的水流出鏡湖。</p>
     <details><summary>對照真實地圖　日本的琵琶湖</summary>
       <p>琵琶湖約有 669 平方公里。鏡湖約有 {lakeArea()} 平方公里。假如把琵琶湖的面積分成十份，鏡湖大約占六份。</p>
       <p>日本有 117 條一級河川流進琵琶湖。順著湖水往外找，天然流出的河卻只有一條，叫瀨田川。人們還開了水道，把一部分湖水送到京都。</p>
