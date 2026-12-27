@@ -5897,6 +5897,33 @@
 | `map/craft049/hills.webp` | 城鎮工坊與生活器具九件 | 480×480 WebP，透明背景 | 103112 | `b68e09d65c65fa010d95868d58987dc05cbf9b05f942ae618a41a9c2cf7f120e` | Codex 使用 OpenAI 影像生成工具繪製專案原創圖，分切與轉檔 |
 | `map/craft049/peaks.webp` | 城鎮工坊與生活器具九件 | 480×480 WebP，透明背景 | 92334 | `2fcf20772088cf1208534d9c95b1001f636145eab339743b73b862bcc51ab39e` | Codex 使用 OpenAI 影像生成工具繪製專案原創圖，分切與轉檔 |
 | `map/living049/exit.jpg` | 長明城進出比較，僅供驗收 | 880×472 JPEG | 114255 | `765a930acdad81aa21efe4896185b3bee86172594bf2e77393fc448f68c6884c` | Codex 擷取本專案的 Phaser 實景，未納入遊戲載入清單 |
+| `map/folk066/anno.webp` | 鎮民巡路三向各六格 | 1068×720 WebP | 138422 | `8aa9998a8689a195fbb5a31340e0299ba2e8e297dc72703c379c8ee386578e12` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `map/folk066/apron.webp` | 鎮民巡路三向各六格 | 1008×648 WebP | 114780 | `a933ba646bf38df7ccb9329ef0552bd8e6727a34808fc118e4218ff7856f095a` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `map/folk066/bess.webp` | 鎮民巡路三向各六格 | 1008×660 WebP | 149112 | `3bdba63141193506d50bd5e4976b96c66107950f3d8bd7426257c234c4e4c598` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `map/folk066/bill.webp` | 鎮民巡路三向各六格 | 840×576 WebP | 99530 | `99aa8332769505475d73f566984df76670af181041cbc83fd5ab1d885a244c93` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `map/folk066/braid-girl.webp` | 鎮民巡路三向各六格 | 816×540 WebP | 95028 | `77bb2910eeadb8c33326e950d725ae30754fe2f5cd05c9b163d46e8e95176dc2` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `map/folk066/bram.webp` | 鎮民巡路三向各六格 | 744×528 WebP | 157498 | `ee7d3677d5aad9d292780fd908e3786d47ee6165aa425f1c3cd7227c72673b7b` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `map/folk066/bruno.webp` | 鎮民巡路三向各六格 | 1104×720 WebP | 166604 | `bcd31922877b2915d5a4571fac5d7ce1452b82d0eb384106e5bd07397cbf0737` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `map/folk066/cian.webp` | 鎮民巡路三向各六格 | 1116×732 WebP | 134356 | `7c68029ee6e2f664153bcbb5a76c268bc2a66bad65cd13264c43ae06933e9a3d` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `map/folk066/conrad.webp` | 鎮民巡路三向各六格 | 1056×672 WebP | 118464 | `f6c0fcebb9e33204cf102c9da7f7a1f316de7a33fe09d76d077d7f9d68da0328` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `map/folk066/dorn.webp` | 鎮民巡路三向各六格 | 1140×732 WebP | 167210 | `bd5e30886a62847c2e7f24a6c17bd972253143d996d34a97cdc5e3c7543f482d` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `map/folk066/dorrie.webp` | 鎮民巡路三向各六格 | 804×516 WebP | 92896 | `7bcf87d3a65a6143470b9590d4362b7917b92d96206aa8d8827a37424986944f` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `map/folk066/dugan.webp` | 鎮民巡路三向各六格 | 1164×744 WebP | 172152 | `92e35aab9bedb0c9558ca4c553e5b5177afa3f8cf3875ac73db9bba8eb683287` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `map/folk066/ewan.webp` | 鎮民巡路三向各六格 | 1080×696 WebP | 159042 | `744bf3f36ef544def9a0f6aafb6e264730e395bfb3691f9a0cceb68813a907b7` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `map/folk066/ferryman.webp` | 鎮民巡路三向各六格 | 1140×696 WebP | 165552 | `69e348c09fb1f1ebbb2f80e49e4fdec3edb4bee9211502e2983fa4e50dda75d0` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `map/folk066/flax.webp` | 鎮民巡路三向各六格 | 1032×684 WebP | 121104 | `883a969a78caae90d06d3290b65ddf321e157e4dcc86c11f7ee75d702e54117e` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `map/folk066/glenn.webp` | 鎮民巡路三向各六格 | 1128×720 WebP | 236320 | `64206b9c24b04f86a7e03f29cc9326f3117229c2c24b827b8a56acf168e32f4c` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `map/folk066/indigo.webp` | 鎮民巡路三向各六格 | 1020×660 WebP | 126108 | `6eabbd4695d7615c3d197751db5784e2162f90241ad8affd4fc16a3fa0beea94` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `map/folk066/marin.webp` | 鎮民巡路三向各六格 | 1044×672 WebP | 162404 | `ad5fbf603ea1a5644478ab1a83011302c1286f5dd6dcb6540a7b6a2cec0c7e4c` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `map/folk066/mira.webp` | 鎮民巡路三向各六格 | 864×564 WebP | 107750 | `f433cb9a6184e62d8800bdf528b7a3126f5a6386a4000cefd0a30ab6a54c53a2` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `map/folk066/molly.webp` | 鎮民巡路三向各六格 | 1044×660 WebP | 145764 | `077b0e7d0f64b0dc0ed77844da6fda88f20393e8b465f4bdee6db92fef8292ba` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `map/folk066/nisha.webp` | 鎮民巡路三向各六格 | 864×564 WebP | 91518 | `1ccf740f6303715cd3dff160bdc7b75169b5de9656267dbfe033d759cc73b956` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `map/folk066/ochre.webp` | 鎮民巡路三向各六格 | 816×528 WebP | 78976 | `fbbe3417c281413d3ae22f3fc8bc0de391ed5f03e36448afcee856d817990dfa` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `map/folk066/pip.webp` | 鎮民巡路三向各六格 | 852×540 WebP | 108496 | `cfd97a20856fe39d8c44f4ebd0edcb50f286933d33e2f1d97f1af4483bf63f8d` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `map/folk066/rose.webp` | 鎮民巡路三向各六格 | 984×660 WebP | 227090 | `c0b0c242b08fc02cffebe2bb2d1ba466fbbb98e0f1b0378d7358e61c68fa4821` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `map/folk066/ruben.webp` | 鎮民巡路三向各六格 | 1116×696 WebP | 136726 | `2376c2296ed695cd6a28c8fbd654ba058458aefeb5c5c560c8c89e643352698e` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `map/folk066/shepherd.webp` | 鎮民巡路三向各六格 | 984×660 WebP | 160360 | `7659ff49d80008b20136ae7fe740ff9b498cea97278b7f3b9e82adf37b497f2f` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `map/folk066/shipwright.webp` | 鎮民巡路三向各六格 | 1176×672 WebP | 158636 | `a15e9c7d53a0ab118a03e6e676521068237d40c84bf16ae0db4f4cb782babf15` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
 | `map/wheel055/loose.webp` | 石磨鎮水車初訪，裂板拍水 | 640×320 WebP | 76612 | `8df27d4543cab86eeec2c6188f654df501f1eafb0e4d64afe59e773864323845` | Codex 以 ImageGen 原創，依遊戲劇情繪製並轉為 WebP |
 | `map/wheel055/mended.webp` | 石磨鎮水車回訪，換上淺色新木板 | 640×320 WebP | 75540 | `e9b458fb3e05c07d4d84ece53d7d6e59b92f3b89603e2b2ece19daa3109b16f8` | Codex 以 ImageGen 原創，依遊戲劇情繪製並轉為 WebP |
 | `map/wheel055/rain0.webp` | 街道一邊是乾的，另一邊的石板上還積著水。 | 640×320 WebP | 54352 | `a4e60c94902293ae89c0e60da04155f85de1daeb243d90f5fb5dd4a7c71c82a5` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
