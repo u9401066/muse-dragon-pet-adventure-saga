@@ -1311,3 +1311,5 @@
 | 幾千年前的漁網石頭 | 〈縫進網裡的工錢〉`q4-wages-in-the-net` | 臺灣 | [1](https://scholars.lib.ntu.edu.tw/entities/publication/8401af5a-0cfa-40fc-b68a-d6d80e0eb69f/details)、[2](https://museum.sinica.edu.tw/en/collection/19/item/623/) | 正文寫幾千年前，不指名是哪一族的祖先。 |
 | 馬路白線裡的玻璃珠 | 〈三個漁夫坐到白漆〉`q4-wet-paint` | 臺灣 | [1](https://news.ltn.com.tw/news/life/paper/1675517)、[2](https://tdr.lib.ntu.edu.tw/jspui/handle/123456789/68608) | 反光與止滑的取捨是縣府的說明。 |
 | 怎麼對折都像自己的紙 | 〈誰浪費得多〉`q4-who-wastes-more` | 世界 | [1](https://www.cl.cam.ac.uk/~mgk25/iso-paper.html)、[2](https://www.historytoday.com/archive/months-past/lichtenberg-ratio) | — |
+| 一個晚上長一寸 | 〈碎皮縫的羊叫人刮牠〉`m4-scraped-sheep` | 臺灣 | [1](https://uijin.idv.tw/files/teach/folklore-intro/02%E6%B0%91%E8%AC%A0%E6%A6%82%E8%AB%96.pdf) | 洪惟仁〈民謠概論〉：平澤丁東 1917 年收了十首同一母題、字句不同的育囝歌。只引一句，寫成「嬰仔睏」。 |
+| 繫在腰上的木牌 | 〈伙房把帳交給學徒算〉`m4-easy-sums` | 臺灣 | [1](https://collections.culture.tw/Object.aspx?SYSUID=112&RNO=MjAwMzAyMDA2MDAw) | 文化部典藏網，日治時期臺陽公司瑞芳金礦木牌，8.4×5.4×0.7（原頁沒寫單位，照常理是公分）。故事裡掛回鉤子的做法是自己編的。 |
