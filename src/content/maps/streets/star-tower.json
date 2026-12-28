@@ -1,14 +1,16 @@
 {
   "zone": "star-tower",
   "houses": [
-    {"art":"ridge/front-a-snow","at":[9,-1]},
+    {"art":"ridge/empty-a-snow","at":[9,-1]},
     {"art":"ridge/front-b-snow","at":[12,-1]},
-    {"art":"ridge/side-b-snow","at":[6,-1],"flip":true},
+    {"art":"ridge/side-c-snow","at":[6,-1],"flip":true},
     {"art":"ridge/side-a-snow","at":[18,-1]},
-    {"art":"ridge/side-b-snow","at":[2,2]},
-    {"art":"ridge/side-a-snow","at":[1,9]},
+    {"art":"ridge/side-a-snow","at":[2,2]},
+    {"art":"ridge/shed-snow","at":[23,9]},
+    {"art":"ridge/side-b-snow","at":[1,9]},
     {"art":"ridge/row-a-snow","at":[3,29]},
-    {"art":"ridge/empty-a-snow","at":[16,29]}
+    {"art":"ridge/front-c-snow","at":[16,29]},
+    {"art":"ridge/shed-snow","at":[19,29]}
   ],
   "folk": [
     {"look":"flax","at":[14,7],"path":[[16,7]]},

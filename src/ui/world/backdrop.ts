@@ -18,6 +18,8 @@ type Scene = Pick<Phaser.Scene, 'textures'>;
 const shut = (code: string) => `street-${code}-shut`;
 /** 烘好的圖腳底在哪裡；從屋裡走回街上時圖還在，不必再烘 */
 const feet = new Map<string, number>();
+/** 每一張有哪些煙囪：離中央幾像素、離腳底多高。只有時間停住的鎮會在上面畫煙 */
+const flues = new Map<string, [number, number][]>();
 
 /** 熄燈：把透著火光的窗戶壓成深色的玻璃，窗格還看得到 */
 function snuff(g: CanvasRenderingContext2D, w: number, h: number): void {
@@ -36,13 +38,13 @@ function bake(scene: Scene, props: Props, code: string): { key: string; foot: nu
   if (scene.textures.exists(shut(code)) && feet.has(code)) return { key: shut(code), foot: feet.get(code)! };
   const parts = borrowed[code]!.map((p) => {
     const look = props.look(p.src), img = scene.textures.get(look.key).getSourceImage() as HTMLImageElement, k = look.scale * (p.k ?? 1);
-    return { p, img, w: img.width * k, h: img.height * k, foot: look.foot };
+    return { p, img, w: img.width * k, h: img.height * k, foot: look.foot, flue: look.spots.chimney?.map((v) => v * (p.k ?? 1)) };
   });
   const half = Math.max(...parts.map(({ p, w }) => Math.abs(p.x ?? 0) + w / 2)), rise = Math.max(...parts.map(({ p, h, foot }) => (p.lift ?? 0) + h * foot)), dip = Math.max(...parts.map(({ p, h, foot }) => h * (1 - foot) - (p.lift ?? 0)), 0);
   const key = props.make(shut(code), () => {
     const el = document.createElement('canvas'); el.width = Math.ceil(half * 2 * FINE); el.height = Math.ceil((rise + dip) * FINE);
     const g = el.getContext('2d')!;
-    for (const { p, img, w, h, foot } of parts) {
+    const put = ({ p, img, w, h, foot }: (typeof parts)[number]) => {
       const one = document.createElement('canvas'); one.width = Math.ceil(w * FINE); one.height = Math.ceil(h * FINE);
       const q = one.getContext('2d', { willReadFrequently: !!p.lit })!;
       q.imageSmoothingQuality = 'high'; q.drawImage(img, 0, 0, one.width, one.height);
@@ -51,7 +53,8 @@ function bake(scene: Scene, props: Props, code: string): { key: string; foot: nu
       if (p.flip) g.scale(-1, 1);
       g.drawImage(one, -one.width / 2, 0); g.restore();
       one.width = 0;
-    }
+    };
+    for (const part of parts) put(part);
     // 淡一點、灰一點，孩子才不會一間一間試著開門
     const veil = document.createElement('canvas'); veil.width = el.width; veil.height = el.height;
     const v = veil.getContext('2d')!; v.drawImage(el, 0, 0); v.globalCompositeOperation = 'source-in'; v.fillStyle = '#6e6962'; v.fillRect(0, 0, el.width, el.height);
@@ -61,21 +64,24 @@ function bake(scene: Scene, props: Props, code: string): { key: string; foot: nu
     return el;
   });
   feet.set(code, rise / (rise + dip));
+  flues.set(code, parts.flatMap(({ p, flue }) => (flue ? [[(p.x ?? 0) + flue[0]! * (p.flip ? -1 : 1), flue[1]! + (p.lift ?? 0)]] : [])));
   return { key, foot: feet.get(code)! };
 }
 
 /** 地圖以外往北的房子也要排在地面前面，所以深度壓在一小段裡 */
 const depthOf = (y: number): number => (y > 8 ? y - 8 : -3 + y / 1000);
 
-/** 立起這個地區的背景房屋。stand 由場景提供：登記色調、投影與走到後面會變透明；flat 是貼在地上的田圃，兩樣都不要 */
-export function raise(scene: Scene, zone: Zone, props: Props, stand: (key: string, x: number, y: number, scale: number, foot: number, flat: boolean) => Phaser.GameObjects.Image): void {
-  const { houses } = streetOf(zone.id);
+/** 立起這個地區的背景房屋，回傳煙囪口的位置：[左右, 上下, 前後]。stand 由場景提供：登記色調、投影與走到後面會變透明；flat 是貼在地上的田圃，兩樣都不要 */
+export function raise(scene: Scene, zone: Zone, props: Props, stand: (key: string, x: number, y: number, scale: number, foot: number, flat: boolean) => Phaser.GameObjects.Image): [number, number, number][] {
+  const { houses } = streetOf(zone.id), smoke: [number, number, number][] = [];
   for (const { art, at: [c, r], flip } of houses) {
     const own = drawn[art];
     if (!own && !borrowed[art]?.every((p) => scene.textures.exists(p.src) || scene.textures.exists(shut(art)))) continue;
     const { key, foot } = own ? { key: `street-${art}`, foot: own.foot } : bake(scene, props, art), { size: [w, d], tall } = kindOf(art), y = (r + d) * TILE;
     stand(key, (c + w / 2) * TILE, y, own?.scale ?? 1 / FINE, foot, !tall).setFlipX(!!flip).setDepth(tall ? depthOf(y) : -3.5);
+    for (const [dx, up] of own ? [] : flues.get(art) ?? []) smoke.push([(c + w / 2) * TILE + (flip ? -dx : dx), y - up, depthOf(y)]);
   }
+  return smoke;
 }
 /** 烘好以後就用不到的原圖，拿掉才不會多佔貼圖記憶體。這個地區的任務與房間也會用到的留著 */
 export function giveBack(scene: Scene, zone: Zone): void {

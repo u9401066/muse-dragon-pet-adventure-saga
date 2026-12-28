@@ -10,6 +10,9 @@ import { city } from './city/sheet.ts';
 import { common } from './common/sheet.ts';
 import { ridge } from './ridge/sheet.ts';
 import houseA from '../house-a.webp';
+import snowCottage from './snow/cottage.webp';
+import snowHut from './snow/hut.webp';
+import snowLodge from './snow/lodge.webp';
 import type { Sheet } from '../../../src/ui/world/props.ts';
 
 /** sheet.ts 的一筆：佔幾格、腳底在圖高的比例、縮放。門窗已經關著、顏色已經淡一點，直接貼上去 */
@@ -21,8 +24,10 @@ export const drawn: Readonly<Record<string, Drawn>> = Object.fromEntries(Object.
 export interface Piece { src: string; x?: number; k?: number; lift?: number; flip?: true; lit?: true }
 const vacant = 'town-vacant', rose = 'town-rose', binder = 'town-binder', ivy = 'town-ivyinn', quay = 'town-quayinn', fisher = 'town-fisher',
   store = 'town-store', stable = 'town-stable', home = 'town-home', thatch = 'house-1', slate = 'house-2', long = 'street-house-a',
-  scribe = 'detail-scribe-house', wall = 'stone-wall', fence = 'fence', barn = 'town-stores', cottage = 'town-cottage', dome = 'town-dome';
-const LIT = new Set([binder, ivy, quay, home, scribe, cottage, dome]);
+  scribe = 'detail-scribe-house', wall = 'stone-wall', fence = 'fence', barn = 'town-stores',
+  // 雪屋是現有兩間房子改的（scripts/art/snow-houses.py）：沒有煙，也沒有觀星的銅頂。灰渡全鎮停住，煙囪不可以冒煙
+  cottage = 'street-snow-cottage', hut = 'street-snow-hut', lodge = 'street-snow-lodge';
+const LIT = new Set([binder, ivy, quay, home, scribe, cottage, hut, lodge]);
 const one = (src: string, more: Partial<Piece> = {}): Piece[] => [{ src, ...(LIT.has(src) ? { lit: true as const } : {}), ...more }];
 /** 三間連在一起：中間那間退後一點，屋頂才有高低 */
 const row = (a: string, b: string, c: string): Piece[] => [...one(b, { k: 0.88, lift: 12 }), ...one(a, { x: -90, k: 0.86 }), ...one(c, { x: 90, k: 0.86, flip: true })];
@@ -45,10 +50,10 @@ export const borrowed: Readonly<Record<string, readonly Piece[]>> = {
   ...region('wind', [thatch, vacant, long, slate], [thatch, vacant], [vacant, slate], store),
   ...region('river', [thatch, rose, long, slate], [rose, thatch], [vacant, slate], stable),
   ...region('bay', [quay, fisher, long, slate], [fisher, quay], [vacant, fisher], stable),
-  // 銀脊山脈的雪天版還沒有圖。借積雪的石屋、穀倉和圓頂屋
-  'ridge/front-a-snow': one(cottage), 'ridge/front-b-snow': one(barn), 'ridge/front-c-snow': one(dome), 'ridge/front-d-snow': one(cottage, { flip: true }),
-  'ridge/side-a-snow': one(cottage, { k: 0.8 }), 'ridge/side-b-snow': one(dome, { k: 0.8, flip: true }), 'ridge/empty-a-snow': one(barn), 'ridge/empty-b-snow': one(barn, { flip: true }),
-  'ridge/row-a-snow': row(cottage, barn, cottage), 'ridge/row-b-snow': row(barn, cottage, barn), 'ridge/back-a-snow': back(cottage, barn, dome), 'ridge/back-b-snow': back(barn, cottage, barn),
+  // 銀脊山脈的雪天版還沒有圖。住家只用三間雪屋；穀倉沒有窗戶，不算住家，只當棚子
+  'ridge/front-a-snow': one(cottage), 'ridge/front-b-snow': one(lodge), 'ridge/front-c-snow': one(hut), 'ridge/front-d-snow': one(lodge, { flip: true }),
+  'ridge/side-a-snow': one(cottage, { k: 0.8 }), 'ridge/side-b-snow': one(lodge, { k: 0.8, flip: true }), 'ridge/side-c-snow': one(hut, { k: 0.8 }), 'ridge/empty-a-snow': one(hut), 'ridge/empty-b-snow': one(lodge), 'ridge/shed-snow': one(barn, { k: 0.66 }),
+  'ridge/row-a-snow': row(cottage, lodge, hut), 'ridge/row-b-snow': row(lodge, hut, lodge), 'ridge/back-a-snow': back(cottage, lodge, hut), 'ridge/back-b-snow': back(lodge, cottage, lodge),
 };
 
 export const hasArt = (code: string): boolean => code in drawn || code in borrowed;
@@ -59,5 +64,6 @@ export const sourcesOf = (codes: Iterable<string>): string[] => [...new Set([...
 /** 登記成地圖立牌，跟著地區的圖包走 */
 export const streetSheets: Record<string, Sheet> = {
   [long]: { url: houseA, scale: 0.157, foot: 0.985 },
+  [cottage]: { url: snowCottage, scale: 0.46, chimney: [27, 125] }, [hut]: { url: snowHut, scale: 0.46 }, [lodge]: { url: snowLodge, scale: 0.45 },
   ...Object.fromEntries(Object.entries(drawn).map(([code, { url, foot, scale }]) => [`street-${code}`, { url, foot, scale }])),
 };

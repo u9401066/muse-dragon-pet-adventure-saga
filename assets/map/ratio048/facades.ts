@@ -12,6 +12,7 @@ export const openings: Readonly<Record<string, number>> = {
   'town-store': 51, 'town-rose': 49, 'town-vacant': 47, 'town-stores': 51, 'town-fisher': 45,
   'town-bookTower': 53, 'detail-bridge-inn': 53, 'detail-bridge-inn-turned': 53,
   'detail-relay-house': 50, 'detail-old-beacon': 56,
+  'street-snow-cottage': 46, 'street-snow-hut': 46, 'street-snow-lodge': 47,
 };
 const target = Math.round(PER_METER * 1.9);
 
@@ -24,6 +25,7 @@ const foot: Readonly<Record<string, number>> = {
   'town-herbs':680/683, 'town-binder':335/338, 'town-stores':234/236,
   'town-vacant':602/632, 'town-fisher':305/307, 'town-quayinn':307/309,
   'town-shipyard':294/296, 'town-dome':324/326, 'town-cottage':341/343,
+  'street-snow-cottage':274/276, 'street-snow-hut':250/252, 'street-snow-lodge':233/235,
   'detail-relay-house':397/410, 'arch-left':450/453, 'arch-right':448/451, throne:479/483,
 };
 

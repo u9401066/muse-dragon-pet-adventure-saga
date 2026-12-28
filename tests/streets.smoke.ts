@@ -43,7 +43,12 @@ test('同一塊地在不同年級是兩張地圖，房子要一模一樣', () =>
 test('雪地只用積雪的房子，還沒畫好的大圖留著空地', () => {
   for (const s of streets) {
     const zone = zones.get(s.zone)!, spare = spareOf(s.zone).map((c) => c.join());
-    if (PLANS[s.zone]!.snow) expect(s.houses.filter((h) => !h.art.endsWith('-snow'))).toEqual([]);
+    if (PLANS[s.zone]!.snow) {
+      expect(s.houses.filter((h) => !h.art.endsWith('-snow'))).toEqual([]);
+      // 穀倉不算住家；煙畫死在圖裡的石屋、有銅頂的觀星小屋，都不可以一整排蓋在街上
+      const homes = sourcesOf(s.houses.filter((h) => kindOf(h.art).homes).map((h) => h.art));
+      expect(homes.filter((k) => ['town-stores', 'town-cottage', 'town-dome'].includes(k))).toEqual([]);
+    }
     expect(s.houses.filter((h) => [...cellsOf(h)].some((c) => spare.includes(c.join())))).toEqual([]);
     // 留的地不可以佔到走得到的格子，以後放上大圖才不會改變通行
     for (const [c, r] of spareOf(s.zone)) if (inside(zone, c, r)) expect(mayBuild(zone, c, r), `${s.zone} ${c},${r}`).toBe(true);
