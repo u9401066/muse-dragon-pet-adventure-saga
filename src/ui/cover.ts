@@ -1,4 +1,5 @@
 /** 封面：打開一本、開新的一本、回到封面 */
+import { canWarm } from '../../assets/runtime/media.ts';
 import { sun } from '../../assets/map/daylight/sun.ts';
 import { RoadWatch } from '../../assets/battle/encounters/road.ts';
 import { tended } from '../save/actions.ts';
@@ -39,9 +40,8 @@ export function coverOf({ shelf, notice, walk, trip, resume, show }: Desk) {
     if (!fresh && recapDue(data, now)) { const hello = helloFrom(data, now); show({ kind: 'recap', ...(hello && { hello }) }); }
   };
   const openBook = (slot: number, data: SaveData, fresh = false) => notice.ready(async () => {
-    await needPacks(savePacks(data));
+    await needPacks([...(fresh ? zonePacks(homeZone.id) : []), ...savePacks(data)]);
     const z = fresh ? homeZone : zones.find((e) => e.id === data.player.mapPos?.zone);
-    if (fresh) await needPacks(zonePacks(homeZone.id));
     if (z) await walk.world!.prepare(trip.spritesOf(z), z);
     else await trip.fetchLand(data.player.mapPos?.zone === 'kingdom' ? data.player.mapPos.at : START);
   }, () => open(slot, data, fresh));
@@ -49,6 +49,13 @@ export function coverOf({ shelf, notice, walk, trip, resume, show }: Desk) {
     openBook,
     /** 所有人都從第一卷讀起；題目的深淺另外照各科程度 */
     begin: (slot: number) => openBook(slot, defaultSave(), true),
+    /** 孩子還在看開場，先把長明城的劇本和前幾場要用的題庫抓回來。一次一包，網路慢或切到背景就停；沒抓到也不說，按下去時會再抓 */
+    ahead: async (): Promise<void> => {
+      for (const id of [...zonePacks(homeZone.id), ...savePacks(defaultSave())]) {
+        if (!canWarm()) return;
+        try { await needPacks([id]); } catch { return; }
+      }
+    },
     backToTitle: () => { shelf.close(); show(null); walk.setWhere('title'); },
   };
 }
