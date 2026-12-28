@@ -64,3 +64,9 @@ import { AnvilWork, BuffIcon, ChapterCard, Combo, CompareMark, ItemFrame, Loadin
 | `Loading` | 使用 `map/dragon-side.webp` 原尺寸與腳底留白。預設畫墨線地圖，有已載入的地圖分塊可傳 `mapTile`。諺語由劇本傳入。 |
 
 兩種整頁內容都在換場時使用，不與作答或搖桿併排。開啟減少動態或加上 `c17-still` 時，章節文字、路砧與小龍都會直接顯示靜態畫面。元件不播放聲音，存檔、前進與按鈕狀態不依賴動畫結束事件。
+
+## 路砧成品顯示與圖檔覆蓋
+
+Claude 請一併套用 [Forge 呼叫端補丁](forge.patch)。三種加工沿用 ItemIcon，收槌後同一格顯示本件成品。減少動態、缺鐵砧圖時直接顯示。未套用呼叫端的舊版只有鐵砧與共用金屬條。示範見 gallery.html，靜態替代使用原來欄位墨圖，未換裝備或改能力。
+
+從專案根目錄執行 `bun assets/ui/coverage.ts`，由作物、物品、裝備、商品的註冊代號回查 iconOf。基於 23715af4 共 551 件，446 件指到現有 WebP，105 件走通用圖示，包含國一 104 件與沒刮過的新羊皮紙。可強化 192 件中 31 件走通用圖示，水閘圓盾已有原圖。清單見 [gaps.csv](gaps.csv)。本檢查不驗證線上封包與圖意。

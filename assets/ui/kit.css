@@ -385,3 +385,19 @@
     animation: none !important;
   }
 }
+
+/* 路砧第三響後留下這次的成品。兩層佔同一格，避免按鈕在動畫結束時移位。 */
+.c17-work[data-result] { grid-template-columns: minmax(0,1fr); }
+.c17-work[data-result] > svg, .c17-result { grid-area: 1 / 1; aspect-ratio: 164/154; width: 100%; }
+.c17-work[data-result] > svg { opacity: 0; }
+.c17-result { display: grid; place-items: center; min-width: 0; overflow: hidden; }
+.c17-result img { width: 78%; height: auto; object-fit: contain; }
+.c17-work[data-work="polish"] .c17-result img { filter: brightness(1.12); }
+.c17-work[data-work="engrave"] .c17-result img { filter: drop-shadow(0 2px 3px #180c04); }
+.c17-work[data-work="edge"] .c17-result img { filter: drop-shadow(0 0 3px #ffcf70); }
+@media (prefers-reduced-motion: no-preference) {
+  .c17-work[data-result="strike"] > svg { animation: c17-away .2s .84s backwards; }
+  .c17-work[data-result="strike"] .c17-result { animation: c17-engrave .22s .94s backwards; }
+}
+@keyframes c17-away { from { opacity: 1; } }
+.c17-still .c17-work[data-result] > :is(svg, .c17-result) { animation: none; }
