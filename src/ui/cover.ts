@@ -53,6 +53,8 @@ export function coverOf({ shelf, notice, walk, trip, resume, show }: Desk) {
     await Promise.all([openInside(), needPacks([...(fresh ? zonePacks(homeZone.id) : []), ...savePacks(data)])]);
     const z = fresh ? homeZone : zones.find((e) => e.id === data.player.mapPos?.zone);
     if (!live()) return;
+    // 剛才翻開別本又不去了，季節可能還是那一本的
+    sun.term = undefined;
     if (z) await walk.world!.prepare(trip.spritesOf(z), z, lookOf(z, data.progress), live);
     else {
       // 和進場一樣先退霧、找可走的岸，備的地磚才對得上。舊長路存檔可能離實際落腳點很遠。

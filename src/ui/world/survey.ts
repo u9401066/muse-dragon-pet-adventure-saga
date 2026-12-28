@@ -6,6 +6,8 @@ import type Phaser from 'phaser';
 import { giants, guideStones } from './exploration.ts';
 import cairn from '../../../assets/map/prop-slip-cairn.webp';
 import type { Term } from '../../../assets/map/daylight/calendar.ts';
+import { sun } from '../../../assets/map/daylight/sun.ts';
+import { laidOn } from '../../../assets/map/daylight/weather.ts';
 import { decks } from '../../../assets/map/crossings070/deck.ts';
 import { fixedCanvas } from '../../../assets/map/kingdom048/edge.ts';
 import { atGate } from '../../../assets/map/living049/gate.ts';
@@ -197,10 +199,10 @@ export class Survey {
     }
     return frame;
   }
-  /** 這一塊種哪些樹石，會被擋住的不種。路旁的東西擺得不一樣，或是圖又多到了幾張（要圖的長寬才排得了），就重排 */
+  /** 這一塊種哪些樹石，會被擋住的不種。路旁的東西擺得不一樣，或是圖又多到了幾張（要圖的長寬才排得了），就重排。季節和積雪換了也是：雪裡不長蕨和百合 */
   resetPlants(){this.layout.clear();}
   sow(key: string, fixtures: readonly Fixture[]): Growth[] {
-    const known = [...fixtures.slice(this.fixtures.length).map((f) => `${f.key}@${f.x},${f.y}`), ...Object.keys(this.art).filter((k) => k === 'range-snow' || !/^(ground|range)-/.test(k)).sort()].join();
+    const known = [...fixtures.slice(this.fixtures.length).map((f) => `${f.key}@${f.x},${f.y}`), ...Object.keys(this.art).filter((k) => k === 'range-snow' || !/^(ground|range)-/.test(k)).sort(), sun.term, laidOn(sun)].join();
     if (known !== this.known) { this.known = known; this.layout.clear(); }
     const [i, j] = key.split('/').map(Number) as [number, number];
     return this.layout.get(key, () => {

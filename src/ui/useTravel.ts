@@ -73,8 +73,8 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
   /** 走上大地圖以前：地面樹石，還有走在路上的三個夥伴；第一眼看得到的地方先畫好。
    * 第一次去，或是搭驛馬、回家跨過大區時，畫地面的圖一到就動筆，不等樹石和房子。選配圖失敗時只等這一次。 */
   const fetchLand = async (live: Live, start: Pt = at.current, save: SaveData = book.current!.save) => {
-    // 還在封面時，usePlay 還沒把故事天氣換上。先照這份存檔設好，不然進場先看到綠地，過幾秒才變成雪地
-    if (spot.current === 'title') sun.story = pinsOf(save.progress, quests, zones);
+    // 還在封面時，usePlay 還沒把季節和故事天氣換上。先照這份存檔設好，不然進場先看到綠地，雪裡也會長出蕨來
+    if (spot.current === 'title') { sun.story = pinsOf(save.progress, quests, zones); sun.term = storyTerm(zones, save.progress, aimsOf(save, inside.current).mainStop); }
     const whole = hasLand(start), { art, floor, all } = landArt.enter(realm(), start);
     if (whole) return world!.approach(outside(save, start, art), live);
     const rest = Promise.all([all, world!.party(), prepareMist(kingdom.size, SCALE)]);
