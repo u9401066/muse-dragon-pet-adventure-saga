@@ -16,6 +16,12 @@ export function hush() {
   hushed.push(warn, error);
   return warn;
 }
+/** 把模組或物件裡的一個做法換成假的，giveBack 一起換回去 */
+export function swap(where: object, name: string, work: (...a: never[]) => unknown): void {
+  hushed.push(spyOn(where as Record<string, () => unknown>, name).mockImplementation(work as () => unknown));
+}
+/** 自己換掉的別的東西，說好怎麼還；giveBack 一起做 */
+export const owe = (undo: () => void): void => { hushed.push({ mockRestore: undo }); };
 /** 全部還回去 */
 export function giveBack(): void {
   for (const [name, was] of owed) if (was) Object.defineProperty(globalThis, name, was); else Reflect.deleteProperty(globalThis, name);

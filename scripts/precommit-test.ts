@@ -147,7 +147,7 @@ const RULES: Rule[] = [
   // 每一張受影響的地圖走一遍：小田、名字石、一起蓋的東西和任務都擺上去，擋不擋路只在這裡查
   { pattern: /^(src\/(engine\/(map|quest|trace|trail|plots|stones|mends|company|retell|reach)\.ts|content\/(maps\/(?!streets|kingdom)|quests\/|story\/|traces\/|roads\/|plots|stones|mends|schema)|save\/types)|data\/curriculum-map|scripts\/(check-quests|quest-progress)|assets\/map\/aisles\/|tests\/check-quests)/, label: '任務總檢查', tests: ['./tests/check-quests.smoke.ts'] },
   { pattern: /^(assets\/notes\/|src\/(ui\/Notes|content\/(story|quests|roads|readings)\/)|tests\/notes)/, label: '手札小註', tests: ['./tests/notes.smoke.ts'] },
-  { pattern: /^(assets\/voice\/|src\/content\/story\/ch-g3-millstone-wall|tests\/voice)/, label: '錄音', tests: ['./tests/voice.smoke.ts'] },
+  { pattern: /^(assets\/voice\/|docs\/voice-lines|scripts\/list-voice|src\/content\/(schema|story\/ch-g3-millstone-wall)|tests\/voice)/, label: '錄音', tests: ['./tests/voice.smoke.ts'] },
   { pattern: /^((src|assets)\/.*\.css$|src\/ui\/StoryPanel|tests\/layout)/, label: '版型', tests: ['./tests/layout.smoke.ts'] },
   { pattern: /^(src\/(engine\/plots|content\/(plots|maps\/))|scripts\/check-quests|tests\/plots)/, label: '種一塊地', tests: ['./tests/plots.smoke.ts'] },
   { pattern: /^(src\/(engine\/(chart|closing|retell)|save\/(actions|schema|server|types)|ui\/(aims|content|realm)|content\/(schema|story\/ch-g0-|quests\/m7-(nine-oclock|last-shift|pick-up-the-pen)))|tests\/(chart|closing))/, label: '地圖任務與闔書', tests: ['./tests/chart.smoke.ts', './tests/closing.smoke.ts'] },
@@ -159,8 +159,12 @@ const RULES: Rule[] = [
   { pattern: /^(src\/ui\/world\/(ferry|walker|link)|tests\/ferry-motion)/, label: '搭船的動作', tests: ['./tests/ferry-motion.smoke.ts'] },
   { pattern: /^(src\/content\/(questions\/|banks|schema)|data\/(questions\/|curriculum)|tests\/(bank|curriculum))/, label: '題庫數量與課綱', tests: ['./tests/bank.smoke.ts', './tests/curriculum.smoke.ts'] },
   { pattern: /^(src\/(content\/(roads\/|maps\/kingdom|schema)|ui\/(road\/|realm)|engine\/quest)|assets\/maps\/expedition\/|tests\/road)/, label: '走長路', tests: ['./tests/road.smoke.ts'] },
+  // 把遊戲接起來玩一小段：搭驛馬、落敗回城、用東西回家再出城，地圖放棄，存檔寫不進去
+  { pattern: /^(src\/(ui\/(use(Travel|Battle|Walk|Play|Shelf|Notice)|crossing|App|Safe|Hud|Sheets|loop-guard|storage|edition|flow|cover|inside-door|world-door|world\/(index|veil|nap|link))|save\/(book|actions|types)|engine\/kingdom-walk)|assets\/items\/checks\/consumables|tests\/play)/, label: '接起來玩一小段', tests: ['./tests/play.smoke.ts'] },
   { pattern: /^((src|assets)\/.*\.tsx?$|tests\/old-phone)/, label: '舊手機沒有的寫法', tests: ['./tests/old-phone.smoke.ts'] },
   { pattern: /^(src\/(content\/(maps|quests|traces)\/|engine\/(trace|quest)\.ts|ui\/(sprites|realm|battle-art|content|bundle|world\/(ZoneScene|foe-map|props|figures|survey))\b)|assets\/(gentle\/|map\/(details|traces|town048|ratio048|gestures|folk066|harbor070))|tests\/left-art)/, label: '留下的東西找得到圖', tests: ['./tests/left-art.smoke.ts'] },
+  { pattern: /^(src\/content\/(quests|maps|story)\/|data\/quest-days|tests\/quest-days)/, label: '任務寫的第幾天', tests: ['./tests/quest-days.smoke.ts'] },
+  { pattern: /^tests\/|\.(smoke|edge)\.tsx?$/, label: '測試的壞習慣', tests: ['./tests/habits.smoke.ts'] },
   // 共用型別/schema 變更：受影響模組全部（仍不跑無關模組）
   { pattern: /^(package\.json|tsconfig\.json)$/, label: '共用設定', tests: ['./tests/engine.smoke.ts', './tests/save.smoke.ts'] },
 ];

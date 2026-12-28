@@ -175,6 +175,8 @@ pre-commit 的增量 edge case test 與 smoke test，速度優先、抓大放小
   - 不自己寫時限。單獨跑用 `bun run t ./tests/<檔名>`，和提交檢查一樣每項給 120 秒。
   - 不真的坐著等，也不拿真的時鐘比大小。用 `tests/kit/clock.ts` 自己撥，機器忙的時候才不會誤報。
   - 借用 `window`、`localStorage`、`console` 這些全域的東西，用 `tests/kit/borrow.ts`，用完一定還。
+  - 上面三條由 `tests/habits.smoke.ts` 自動擋。舊的例外列在 `tests/habits.tsv`，只能變少。
+  - 任務寫了「第幾天」，就在 `data/quest-days.tsv` 補一行，寫故事哪一頁、哪一句說是那一天。
 - Hook 壞掉或誤擋：先修 hook（屬不用問範圍），不要繞過；
   修不好就在 issue 回報並標記主人。
 

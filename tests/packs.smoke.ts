@@ -13,7 +13,7 @@ import { urlNow, urlOf } from '../src/ui/bundle.ts';
 import { needPacks, packsFrom, savePacks, zonePacks } from '../src/ui/packs.ts';
 import { questZones, roadTales } from '../src/content/catalog.ts';
 import { giveBack, lend } from './kit/borrow.ts';
-import { start, stop, through } from './kit/clock.ts';
+import { later, passed, start, stop, through } from './kit/clock.ts';
 
 afterEach(() => { start(); giveBack(); });
 
@@ -87,12 +87,12 @@ describe('圖包與聲音包', () => {
     stop(); const get = (url: string) => through(steadyJson(url), 100);
     let n = serve(async (i) => { if (i < 3) throw new Error('斷線'); return Response.json({ ok: i }); });
     expect(await get('a')).toEqual({ ok: 3 }); expect(n()).toBe(3);
-    const from = Date.now(); n = serve((i) => (i === 1 ? new Promise<Response>(() => undefined) : Promise.resolve(Response.json({ ok: i }))));
-    expect(await get('b')).toEqual({ ok: 2 }); expect(Date.now() - from).toBeWithin(patience.stall, patience.stall + 2 * patience.wait);
+    const from = passed(); n = serve((i) => (i === 1 ? new Promise<Response>(() => undefined) : Promise.resolve(Response.json({ ok: i }))));
+    expect(await get('b')).toEqual({ ok: 2 }); expect(passed() - from).toBeWithin(patience.stall, patience.stall + 2 * patience.wait);
     n = serve(async () => new Response('', { status: 404 }));
     expect(await get('c').catch(String)).toContain('404'); expect(n()).toBe(1);
     // 一塊一塊慢慢來，加起來比 stall 久很多，每一塊都比 stall 快一點
-    n = serve(async () => new Response(new ReadableStream({ async start(c) { for (const s of [...'{"a": 123}']) { await new Promise((ok) => setTimeout(ok, patience.stall - 1000)); c.enqueue(new TextEncoder().encode(s)); } c.close(); } })));
+    n = serve(async () => new Response(new ReadableStream({ async start(c) { for (const s of [...'{"a": 123}']) { await later(patience.stall - 1000); c.enqueue(new TextEncoder().encode(s)); } c.close(); } })));
     expect(await get('d')).toEqual({ a: 123 }); expect(n()).toBe(1);
     n = serve(async () => { throw new Error('一直斷'); });
     expect(await get('e').catch(String)).toContain('一直斷'); expect(n()).toBe(patience.tries);

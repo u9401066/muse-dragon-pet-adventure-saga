@@ -21,7 +21,7 @@ import { Book } from '../src/save/book.ts';
 import { content } from '../src/ui/content.ts';
 import type { ZodTypeAny } from 'zod';
 import { giveBack, lend } from './kit/borrow.ts';
-import { start, stop, through } from './kit/clock.ts';
+import { later, start, stop, through } from './kit/clock.ts';
 
 const root = `${import.meta.dir}/..`;
 
@@ -87,7 +87,7 @@ describe('換版', () => {
     expect(await faultOf(new Error('Failed to fetch'))).toBe('net'); expect(await renewed()).toBe(true);
     on = true; expect(await faultOf(new Error('404'))).toBe('renewed');
     // 紙條沒有人在等，手機忙的時候慢一點回來也算數
-    stop(); editionFrom(() => new Promise((ok) => setTimeout(() => ok({ build: '新的' }), 4300))); expect(await through(renewed())).toBe(true);
+    stop(); editionFrom(() => later(4300, { build: '新的' })); expect(await through(renewed())).toBe(true);
   });
   test('拿不到新的首頁就不重新整理', async () => {
     let reloads = 0;
@@ -133,9 +133,8 @@ describe('換版', () => {
     packsFrom(async () => ({ stories: [{ 新格式: 1 }], quests: [], banks: [], readings: [], tales: [], traces: [], folk: [], heard: [] }));
     const why = await needPacks(['millstone']).then(() => null, (e: unknown) => e);
     expect(why).toBeInstanceOf(Unread); expect(await faultOf(why)).toBe('unread');
-    const real = globalThis.fetch, was = { ...patience }; Object.assign(patience, { tries: 1 });
-    globalThis.fetch = (async () => new Response('<html>請先登入</html>')) as unknown as typeof fetch;
-    try { expect(await steadyJson('x').then(() => null, (e: unknown) => e)).toBeInstanceOf(Unread); } finally { globalThis.fetch = real; Object.assign(patience, was); }
+    const was = { ...patience }; Object.assign(patience, { tries: 1 }); lend('fetch', async () => new Response('<html>請先登入</html>'));
+    try { expect(await steadyJson('x').then(() => null, (e: unknown) => e)).toBeInstanceOf(Unread); } finally { giveBack(); Object.assign(patience, was); }
     editionFrom(async () => ({ build: '新的' })); expect(await faultOf(why)).toBe('renewed');
     const say = (fault: 'renewed' | 'unread' | 'net') => renderToStaticMarkup(createElement(Waiting, { wait: { retry: () => undefined, fault }, onLater: () => undefined }));
     expect(say('renewed')).toContain('書有新的一版'); expect(say('renewed')).toContain('重新打開</button>');

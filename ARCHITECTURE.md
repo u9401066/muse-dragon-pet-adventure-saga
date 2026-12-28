@@ -415,7 +415,8 @@ src/content/
   不寫逐函數 unit test；`*.smoke.ts` / `*.edge.ts` 放 `tests/`，美術的放圖旁邊，
   用 Bun 內建 test runner 跑，不引入額外框架。
 - **測試共用工具**：`tests/kit/`（自己撥的時鐘、借用全域、Phaser 替身、
-  快速複製存檔）與 `tests/page.ts`（假網頁）。
+  快速複製存檔）與 `tests/page.ts`（假網頁）。`tests/play.smoke.ts` 用它們把
+  真的 App、存檔和地圖接起來玩一小段，只有 Phaser 是假的。
 - 題庫 schema 驗證併入 pre-commit，只驗變更的題庫檔。
 
 ## Muse 執行環境限制（摘要）

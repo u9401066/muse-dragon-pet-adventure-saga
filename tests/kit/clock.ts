@@ -5,8 +5,14 @@ import { jest } from 'bun:test';
 const soon = setImmediate;
 /** 讓 React 和已經到了的 Promise 把手上的事做完：不看時鐘，時間停住的時候也走得過去 */
 export const settle = (): Promise<void> => new Promise<void>((ok) => { soon(() => ok()); });
-export const stop = (): void => { jest.useFakeTimers({ now: Date.now() }); };
-export const start = (): void => { jest.useRealTimers(); };
+let from: number | null = null;
+export const stop = (): void => { jest.useFakeTimers({ now: Date.now() }); from = Date.now(); };
+export const start = (): void => { jest.useRealTimers(); from = null; };
+const held = (): number => { if (from === null) throw new Error('時鐘還在走，先 stop()'); return from; };
+/** 停住以後，一共撥了多久 */
+export const passed = (): number => Date.now() - held();
+/** 假裝要花這麼久的事（下載、寫入）。只能在時鐘停住的時候用，不會真的坐著等 */
+export const later = <T = void>(ms: number, value?: T): Promise<T> => { held(); return new Promise<T>((ok) => { setTimeout(() => ok(value as T), ms); }); };
 /** 一次撥過去：中途才排進來的計時，要等下一次撥 */
 export const pass = async (ms: number): Promise<void> => { jest.advanceTimersByTime(ms); await settle(); };
 /** 一小步一小步撥，每一步都讓後面的事接著排：好幾段等待接在一起時用 */

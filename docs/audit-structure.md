@@ -111,12 +111,25 @@
 8. **提交要排隊。** 同一臺電腦的工作樹同時最多兩個人在跑，第三個印出在等誰，輪到就自己開始（`scripts/queue.ts`）。位子是系統檔案鎖，放在共用的 `.git/precommit-line`；程式當掉、被強制關掉，系統自己放開。文字合約、舊檔名、有沒有登記這些很快的先查，沒過不必排。
 9. **整次有總時限。** 從輪到自己開始算 15 分鐘，時間到就全部停掉，印出是哪兩份測試。bun 每項的 120 秒停不住轉不完的迴圈，沒有總時限，後面的人會一直排。
 
+### 2026-12-28 第四次：補上以前擋不住的錯
+
+每一條都先故意把遊戲弄壞，看到新檢查失敗，再還原。
+
+| 擋什麼 | 在哪裡 |
+|---|---|
+| 搭驛馬、打輸回城、用東西回家以後，出城站錯地方；地圖放棄了沒有出錯頁；存不進去卻寫「已存檔」 | `tests/play.smoke.ts`，用真的 App、存檔與地圖玩一小段 |
+| 錄音清單裡說話的人和劇本不一樣 | `tests/voice.smoke.ts`，直接讀劇本，不用產生器的結果 |
+| 舊 iPhone 沒有的函式（底線 Safari 15.4） | `tests/old-phone.smoke.ts` |
+| 故事留下的東西、任務加的人和物找不到圖 | `tests/left-art.smoke.ts`，一件一件交給 `ZoneScene` 自己擺 |
+| 任務寫的「第幾天」和故事不同 | `tests/quest-days.smoke.ts`，登記在 `data/quest-days.tsv` |
+| 測試自己寫短時限、拿真時鐘比快慢、坐著等、自己借全域 | `tests/habits.smoke.ts`，舊的例外在 `tests/habits.tsv`，總數不可以比上一次提交多 |
+
 **共用工具在 `tests/kit/`，寫新測試時先看有沒有現成的：**
 
 | 檔 | 給什麼 |
 |---|---|
-| `clock.ts` | `stop()` 停住時間、`pass(毫秒)` 一次撥過去、`run(毫秒)` 一小步一小步撥、`through(工作)` 撥到做完、`settle()` 不撥時鐘只讓手上的事做完、`start()` 還原 |
-| `borrow.ts` | `lend(名稱, 替身)` 借、`hush()` 主控台先安靜、`drawer()` 假的 localStorage；`afterEach(giveBack)` 全部還回去 |
+| `clock.ts` | `stop()` 停住時間、`pass(毫秒)` 一次撥過去、`run(毫秒)` 一小步一小步撥、`through(工作)` 撥到做完、`settle()` 不撥時鐘只讓手上的事做完、`later(毫秒)` 假裝要花這麼久的事、`passed()` 一共撥了多久、`start()` 還原 |
+| `borrow.ts` | `lend(名稱, 替身)` 借、`hush()` 主控台先安靜、`drawer()` 假的 localStorage、`swap(模組, 名稱, 做法)` 換掉一個做法、`owe(怎麼還)` 自己換掉的別的東西；`afterEach(giveBack)` 全部還回去 |
 | `phaser.ts` | 引入就換成 Phaser 的替身。換掉的套件還不回去，所以大家都用這一份 |
 | `plain.ts` | `plainCopies()`：走全書時快速複製存檔 |
 | `../page.ts` | 假網頁、按鈕、鍵盤 |

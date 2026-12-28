@@ -25,6 +25,7 @@ class El {
   get dataset() { return Object.fromEntries([...this.attrs].flatMap(([k, v]) => (k.startsWith('data-') ? [[k.slice(5), v]] : []))); }
   insertBefore(kid: El, next: El | null) { kid.parentNode?.removeChild(kid); this.kids.splice(next ? this.kids.indexOf(next) : this.kids.length, 0, kid); kid.parentNode = this; return kid; }
   appendChild(kid: El) { return this.insertBefore(kid, null); }
+  append(...kids: El[]) { for (const kid of kids) this.appendChild(kid); }
   removeChild(kid: El) { this.kids = this.kids.filter((k) => k !== kid); kid.parentNode = null; return kid; }
   setAttribute(k: string, v: unknown) { this.attrs.set(k, String(v)); }
   getAttribute(k: string) { return this.attrs.get(k) ?? null; }
