@@ -3,7 +3,7 @@ import { roadTower, coastWalks, halts, pier, posts, straight, villages, throughV
 import { length, Lines } from '../../../src/engine/realm.ts';
 import { inferredStreams } from '../../../src/engine/landform/network.ts';
 import { distance, unit, world, z } from './audit/routes.ts';
-import { survey, walk } from './cape-survey.ts';
+import { survey, walk, homeward } from './cape-survey.ts';
 
 const road=world.ways[3]!;
 test('路塔在內陸，校場不搬，東境哨站到塔約一百四十四公里',()=>{
@@ -59,4 +59,14 @@ test('小石橋、竹筏和海口用同一條溪線，每五公尺檢查下坡',
     expect(level).toBeLessThanOrEqual(prior+.0001);
     prior=level;
   }
+});
+
+test('校場回城候選線從塔院接到校場，再沿既有道路回長明城',()=>{
+  const {candidate,branch}=homeward();
+  expect(candidate[0]).toEqual(roadTower);
+  expect(branch.at(-1)).toEqual([770,1100]);
+  expect(candidate.at(-1)).toEqual(world.k.center.at);
+  expect(length(candidate)*unit).toBeLessThan(180);
+  expect(survey(branch).peak).toBeLessThan(8);
+  expect(survey(branch).wet).toBe(0); // 既有主河、海湖。推估支流由分水格另外列出。
 });

@@ -51,24 +51,42 @@ export function survey(path:readonly Pt[]){
   return {km:length(path)*unit,peak,wet};
 }
 
+// 獨立比較回程。不把近路填進去程路網，避免在封路解除前抄近路。
+export function homeward(){
+  const road=world.ways[3]!.pts,castle:Pt=[600,800],school:Pt=[770,1100];
+  const join=road.findIndex(([x,y])=>x>=950&&y>=1189);
+  if(join<0)throw Error('月牙荒地附近路線有變，請重新量回程');
+  const branch:Pt[]=[school,[785,1082],[810,1070],[835,1069],[856,1079],
+    [880,1098],[914,1131],[938,1166],[950,1189],...road.slice(join)];
+  const trunk=world.route(castle,school);
+  if(distance(trunk.at(-1)!,school)>.1)throw Error('校場未接回城內');
+  const candidate=[...branch.slice(1).reverse(),...trunk.slice().reverse()];
+  return {candidate,branch:branch.slice().reverse(),current:world.route(roadTower,castle)};
+}
+
 if(import.meta.main){
   const {detour,unsealed}=coastWalks(world.ways[3]!.pts);
   for(const path of [detour,unsealed,straight,throughVillage])console.log(survey(path));
   console.log('視線轉折',sightChanges(detour));
+  const {candidate,branch,current}=homeward();
+  console.log('現行導航、校場方案各幾公里',length(current)*unit,length(candidate)*unit);
+  console.log('路塔到校場',survey(branch));
   drainage(1,({w,count,runoff,area})=>{
     const index=([x,y]:Pt)=>Math.floor(y)*w+Math.floor(x);
     const b=index(stoneBridge);
     console.log('橋下集水平方公里、年均流量估計 m³/s',count[b]!*area,runoff[b]!/31557.6);
-    for(const path of [detour,unsealed]){
+    for(const [name,path] of Object.entries({北繞上岸:detour,近路上岸:unsealed,路塔回校場:branch})){
+      console.log(name);
       console.log('途經集水達 12 平方公里的格子，合併相鄰格，保留集水面積最大處');
       let end=-1;
-      const crossings:{km:number;at:Pt;area:number}[]=[];
+      const crossings:{km:number;at:Pt;area:number;flow:number}[]=[];
       for(const {at,km} of walk(path)){
         const size=count[index(at)]!*area;
         if(size<12)continue;
+        const flow=runoff[index(at)]!/31557.6;
         const last=crossings.at(-1);
-        if(!last || km-end>.375)crossings.push({km,at,area:size});
-        else if(size>last.area)Object.assign(last,{km,at,area:size});
+        if(!last || km-end>.375)crossings.push({km,at,area:size,flow});
+        else if(size>last.area)Object.assign(last,{km,at,area:size,flow});
         end=km;
       }
       console.log(crossings);
