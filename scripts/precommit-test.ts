@@ -102,6 +102,8 @@ const RULES: Rule[] = [
   { pattern: /^(src\/ui\/(Wayside|cleft-posts|realm|world\/(country|survey|KingdomScene))|src\/engine\/(realm|kingdom-walk|walls|bridges|creeks|ferry|landform\/(streams|tributaries))|src\/content\/(crossings|maps\/kingdom)|assets\/maps\/(wayside|ways070)\/|tests\/(wayside|kingdom-walk|walls|creeks))/, label: '王國大道', tests: ['./tests/wayside.smoke.ts', './tests/realm.smoke.ts', './tests/kingdom-walk.smoke.ts', './tests/walls.smoke.ts', './tests/creeks.smoke.ts', './assets/ref/bridge-audit070/gates.smoke.ts'] },
   { pattern: /^(src\/engine\/(roam\/|realm)|tests\/roam\.)/, label: '野外的失名者', tests: ['./tests/roam.smoke.ts'] },
   { pattern: /^(src\/(engine\/roam\/|save\/(actions|schema)|ui\/(roaming|[Dd]odge|useWild|wild|flow|useBattle|useWalk|useTravel|usePlay|Fights|Campfire|Nearby|Hud|world\/(herd|link|KingdomScene|detour)))|tests\/roaming)/, label: '野外的失名者接上大地圖', tests: ['./tests/roaming.smoke.ts'] },
+  // 這兩支讀的是 foes.json 的數值：血量、力道和週期改了，打不打得贏、打贏賺多少都會變
+  { pattern: /^src\/content\/foes\.json$/, label: '戰鬥數值表', tests: ['./tests/duel.smoke.ts', './assets/items/economy/economy.smoke.ts'] },
   { pattern: /^(src\/(content\/(haunts|foe-notes|foes|sites)|engine\/(roam\/|landform\/ecology)|save\/(actions|schema|server|types)|ui\/(wild|FoeOrigin|FoeBook|flow|Fights|packs))|dev-saves\/|tests\/wild)/, label: '野外的失名者：資料、存檔和獎勵', tests: ['./tests/wild.smoke.ts'] },
   { pattern: /^(src\/engine\/(spot|tries|mathgen-lost)|src\/ui\/(focus|back|Quiz|Practice|StoryPanel|Journal|Panels|content)|src\/content\/(story|quests|roads|readings)|tests\/reply)/, label: '答題以後', tests: ['./tests/reply.smoke.ts'] },
   // 哪一張畫面都可能多一顆關閉鈕、多聽一次 Esc，所以整個 src/ui/ 都看
@@ -132,7 +134,7 @@ const RULES: Rule[] = [
   { pattern: /^src\/content\/(readings\/|schema)/, label: '書庫', tests: ['./tests/reading.smoke.ts'] },
   { pattern: /^(src|assets|scripts\/modules)[/.].*tsx?$/, label: '模組界線', tests: ['./tests/architecture.smoke.ts'] },
   { pattern: /^daemon\//, label: 'daemon', tests: ['./tests/engine.smoke.ts'] },
-  { pattern: /^(scripts\/(passed|precommit-test)|tests\/passed)/, label: '通過紀錄', tests: ['./tests/passed.smoke.ts'] },
+  { pattern: /^(scripts\/(passed|precommit-test)|tests\/(passed|precommit))/, label: '提交檢查自己', tests: ['./tests/passed.smoke.ts', './tests/precommit.smoke.ts'] },
   { pattern: /^(scripts\/(doctor|assets)|src\/ui\/([Pp]eek|main|App)|assets\/(runtime\/monitor|ref\/(scene-check071|art-review070))|tests\/doctor)/, label: '健康檢查與檢查面板', tests: ['./tests/doctor.smoke.ts'] },
   { pattern: /^(scripts\/(publish-web|release|boot|build-demo|weight)|src\/ui\/(edition|Renewed|Outside|Sheets|useNotice|usePlay|packs|main-packs|Title)|src\/save\/(schema|types)|assets\/runtime\/steady|tests\/release)/, label: '開機與更新', tests: ['./tests/release.smoke.ts'] },
   // 走完整部作品要十來秒，只在改到「碰到什麼會演哪一段」的程式時跑；臺詞怎麼改都不影響
@@ -235,6 +237,8 @@ function due(from: string): string[] {
   const now = unsaved(), late = owing([...unproven(from, 'HEAD'), [now]]);
   return [...pick([...new Set([...stagedAgainst(from), ...now])])].filter((t) => late.has(t)).sort();
 }
+// 只印出改到這些檔要跑哪幾支，不真的跑：bun run precommit --pick 檔名…
+if (process.argv[2] === '--pick') { console.log([...pick(process.argv.slice(3))].sort().join('\n')); process.exit(0); }
 if (process.argv[2] === '--due') { console.log(due(process.argv[3]!).join('\n')); process.exit(0); }
 
 const began = performance.now(), seconds = (from = began): string => ((performance.now() - from) / 1000).toFixed(1);
