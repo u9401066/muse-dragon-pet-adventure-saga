@@ -62,3 +62,29 @@ test('高山、霧林、板岩與背風坡製磚時，山壁取樣和阻擋位�
   }
   expect(hits).toEqual(new Set(ledges));
 });
+
+import { opening, outlook } from '../../../src/ui/world/ridgeline.ts';
+
+test('山地遠景避開主路、小徑和岔口，霧林比背風坡濃，平地不出現山帶',()=>{
+  const forest:Pt=[837.77,644.22], dry:Pt=[612.8,347.6];
+  expect(outlook(...forest).mist).toBeGreaterThan(outlook(...dry).mist);
+  expect(outlook(575,632).weight).toBe(0);
+  for(const at of [forest,dry,[1010.62,592.88],[500,357]] as Pt[]){
+    expect(r.settle(...at)).toEqual(at);
+    expect(outlook(...at).weight).toBeGreaterThan(.9);
+    let exposed=0;
+    for(let i=-4;i<=4;i++)for(let j=-8;j<=-4;j++)
+      exposed+=opening(r,at[0]+i,at[1]+j);
+    expect(exposed).toBeGreaterThan(0);
+  }
+  // 道路對角線上的遮罩也要是透明的，否則縮放後的內插會在路中央漏出雲帶。
+  let seen=0, covered=0;
+  for(const line of [...r.roads.lines,...r.trails.lines]) for(const [x,y] of line){
+    if(!outlook(x,y).weight)continue;
+    seen++;
+    for(const u of [-1,1]) for(const v of [-1,1])
+      covered+=opening(r,x+u,y+v);
+  }
+  expect(seen).toBeGreaterThan(0);
+  expect(covered).toBe(0);
+});

@@ -1,3 +1,5 @@
+import { TerrainAudio } from '../audio-terrain.ts';
+import { ridgeline } from './ridgeline.ts';
 import { nearestMark, nearestPlace, nearestSpot } from '../../engine/road-interactions.ts';
 import { Ripples } from '../../../assets/map/kingdom048/ripples.ts';
 import { FOG } from '../../../assets/map/atlas/Mist.ts';
@@ -41,8 +43,10 @@ export class KingdomScene extends Phaser.Scene {
   private blank!: Blank;
   private lastRipple = -Infinity;
   private ripples = new Ripples();
+  private terrainAudio = new TerrainAudio();
   private shimmer!: Phaser.GameObjects.Graphics;
   private air!: Phaser.GameObjects.Graphics;
+  private ridges!: ReturnType<typeof ridgeline>;
   private clouds: Clouds | null = null;
   private biome = 5;
   private near: PlaceMark | null = null;
@@ -63,6 +67,7 @@ export class KingdomScene extends Phaser.Scene {
   constructor() { super('kingdom'); }
 
   create(data: KingdomInit): void {
+    this.terrainAudio.bind(this.events);
     this.boarding = new Boarding(text=>emit('hint',text));
     this.d = data; this.near = null; this.spot = -1; this.mark = null; this.path = []; this.greeted.clear(); this.stuck = 0; this.tick = 999;
     const { realm, still } = data, [W, H] = realm.k.size, cam = this.cameras.main;
@@ -94,6 +99,7 @@ export class KingdomScene extends Phaser.Scene {
     this.lastRipple = -Infinity;
     this.shimmer = this.add.graphics().setDepth(-8);
     this.air = this.add.graphics().setDepth(89980).setScrollFactor(1);
+    this.ridges = ridgeline(this,realm,data.art,still);
     this.clouds = still ? null : Clouds.make(this, 89985);
     this.ferry = new Ferry(this, this.party, still, realm);
     // 所有見聞共用一圈提示，走到附近才在圖的腳點亮起。
@@ -185,6 +191,7 @@ export class KingdomScene extends Phaser.Scene {
         p.x=next.x/S; p.y=next.y/S;
       }
     }
+    this.terrainAudio.update(time,realm,p.x,p.y,hold.on);
     const offer = !hold.on && this.boarding.step(realm, x, y, p, pushed, this.path.at(-1));
     const went = Math.hypot(p.x - x, p.y - y);
     if (!assist && !this.path.length) this.feel(dt, went, v * Math.hypot(go.x, go.y), x, y);
@@ -207,6 +214,7 @@ export class KingdomScene extends Phaser.Scene {
     this.ferry.moveTo(p.x * S, p.y * S, dt, hold.on, sea, time);
     this.compose(false);
     this.daylight.update(delta, this.party, hold.on);
+    this.ridges(dt,hold.on);
     this.clouds?.update(dt, hold.on, this.daylight.light);
     this.groundTrail?.update(this.party.x, this.party.y, ground, dt);
     if (!sea && (this.stepped += went * S) > CYCLE.hero / 2) { this.stepped %= CYCLE.hero / 2; emit('step', onBridge(realm,p.x*S,p.y*S)?.gate.material ?? (ground === '=' ? 'stone' : 'grass')); }
