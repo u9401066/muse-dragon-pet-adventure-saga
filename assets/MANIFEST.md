@@ -7069,3 +7069,26 @@ OpenAI ImageGen 原創，Sharp 分切與編碼。六件鎧甲依序為正面、�
 | `map/quarters090/g/stool.webp` | 矮凳木面磨亮，與高背椅有別 | 130×123 WebP | 11120 | `0b8f98bc0be20d4a09b45df9f1490ccda19a6c8d9084bf35e9817d72bb6423cc` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
 | `map/quarters090/g/window.webp` | 狹縫可見深藍天色，窗臺另疊八石 | 163×218 WebP | 23454 | `7fdcbd0a56767bcd4025c1c49192beaeebfc4c202fd6e5775ee7f77ff10c9cb8` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
 | `map/traces/glove-flower.webp` | 塔前廣場窗內的銀色舊盔甲，左手插白花 | 168×224 WebP | 22956 | `0e7752719d07ef63bb5b06031140222b82ad953431aeeaeeff1cc2eca43bc04d` | 本專案原創，OpenAI ImageGen |
+| `map/interior/bedroll.webp` | 教室通鋪的靛藍格織毯 | 164×166 WebP | 12440 | `7452738c7e7bb42615985a98fbfc6b13426f33d4c78c14a9c874f443b9ecdd50` | 本專案原創，OpenAI ImageGen 圖集 |
+| `map/interior/blanket.webp` | 教室的磚紅織毯與小布枕 | 164×167 WebP | 12518 | `368a14ff4e5bc5cd58604c76b0a44f79035b91438149952a5950a126e8ceac28` | 本專案原創，OpenAI ImageGen 圖集 |
+| `map/interior/boats.webp` | 島倉木架上的紙船 | 189×158 WebP | 11300 | `db25ef92b737924040b4ed3eab5379432b40e6de77942f6f06c96c6fd9df583a` | 本專案原創，OpenAI ImageGen 圖集 |
+| `map/interior/bound-chime.webp` | 風鈴哨塔第十一個銅鈴 | 81×184 WebP | 5828 | `2b487e10de9576a34eedd815bbd0c49422dac3856d6e69e4c806c3f7de998501` | 本專案原創，OpenAI ImageGen 圖集 |
+| `map/interior/bunk.webp` | 兩處船艙的窄木床 | 216×268 WebP | 21554 | `7734e8cf015f576cf05d20db0ff563e198dd0c5453d96330e59f1d9a6abe70fe` | 本專案原創，OpenAI ImageGen 圖集 |
+| `map/interior/cargo.webp` | 島倉兩處橡木貨箱 | 292×263 WebP | 33430 | `ae383e9deac752db05d01b6d39ce25c54f810f7f19504763f94510be00baba09` | 本專案原創，OpenAI ImageGen 圖集 |
+| `map/interior/empty-shelf.webp` | 城根的空木架 | 168×183 WebP | 9816 | `49f9e28befc7649a11a75fa6289056e9bb8172edc2580dc9a274d6ac9182d063` | 本專案原創，OpenAI ImageGen 圖集 |
+| `map/interior/galley-stove.webp` | 晚鐘號固定湯爐 | 252×346 WebP | 30082 | `8b0604b4d75837f3934447114c25bf199ed2a8623399837d2628ec90ab10a3bc` | 本專案原創，OpenAI ImageGen 圖集 |
+| `map/interior/hearth-cold.webp` | 石磨與城根的冷爐 | 356×381 WebP | 40378 | `dcb9dbb4acef942cf151bf221f35b4e86f23d56bfc9e7da7f225746b92f9e736` | 本專案原創，OpenAI ImageGen 圖集 |
+| `map/interior/heavy-chime.webp` | 塔頂重銅鈴 | 240×242 WebP | 25544 | `a12a1c9d119c0ebf5caeb49079ce0414fcf132f716c02c62fa130eaca7e28acb` | 本專案原創，OpenAI ImageGen 圖集 |
+| `map/interior/hook.webp` | 回頭礁空燈鉤 | 146×265 WebP | 9308 | `3efe77bec1750e88471e9e90ef6b6e3c0257b72d35662c87e91adfe32d4915db` | 本專案原創，OpenAI ImageGen 圖集 |
+| `map/interior/iron.webp` | 東境熨斗爐 | 204×252 WebP | 17136 | `9e0bf25f2a1ae336c93277c0b8e2ce7094dcf267381263d304800e5db6d4aa87` | 本專案原創，OpenAI ImageGen 圖集 |
+| `map/interior/laundry-tub.webp` | 東境洗衣盆 | 192×155 WebP | 14708 | `513fd07e39db2c99eacf4d5e9279926974bec195879517c08a7b05258757945e` | 本專案原創，OpenAI ImageGen 圖集 |
+| `map/interior/mugs.webp` | 回頭礁杯架 | 206×138 WebP | 10872 | `bd48a1739022cc61b466b233787d08c95bf7d197dd8abda7551aece07fa03437` | 本專案原創，OpenAI ImageGen 圖集 |
+| `map/interior/pear.webp` | 晚梨村毯角露出的布縫梨 | 51×73 WebP | 2066 | `bbaf55d00240071e0ba1fee3c20e5fed152b41459f86b9e34f435b081ce84fde` | 本專案原創，OpenAI ImageGen 圖集 |
+| `map/interior/pennant.webp` | 哨塔測風旗 | 223×280 WebP | 11664 | `6cde3dabdc9929fd4d40ac4a5c23930514ee7fe7b9cdb0170907fea69e2c8f52` | 本專案原創，OpenAI ImageGen 圖集 |
+| `map/interior/reading-desk.webp` | 封印書庫的木質閱覽桌 | 244×209 WebP | 19726 | `dd8226da7aae06aa577dea4fb48f3cd2c217773af8f731e54c1464ea330dd52b` | 本專案原創，OpenAI ImageGen 圖集 |
+| `map/interior/robes.webp` | 東境待補的靛藍罩袍 | 252×263 WebP | 29370 | `a770bab8c37bd1be8c038336c529de59b332026926bb6ec0f560f1837c5d345b` | 本專案原創，OpenAI ImageGen 圖集 |
+| `map/interior/rolled.webp` | 城根尚未入住的床 | 201×218 WebP | 12956 | `4c35b54a26f0a997590cf94112109a16ae2f73c2ad6974a65bd7de5706bc178a` | 本專案原創，OpenAI ImageGen 圖集 |
+| `map/interior/signs.webp` | 島倉掉落的三塊木牌 | 244×239 WebP | 23212 | `fa668808b0bc751c2b18ffadba9a5f1f5c372bb757922c33803ad04c136e0f63` | 本專案原創，OpenAI ImageGen 圖集 |
+| `map/interior/tea-table.webp` | 塔頂石桌 | 184×198 WebP | 14086 | `41c01fbce7d5d7ded2ac8eff21c8a71b4737dcbc5abe82e86dcb2428e0845900` | 本專案原創，OpenAI ImageGen 圖集 |
+| `map/interior/tubs.webp` | 回頭礁三個封口桶 | 232×227 WebP | 20574 | `0de27ab954234c9e4edeca9c979b9846c3350754b10269cdd959518088eafece` | 本專案原創，OpenAI ImageGen 圖集 |
+| `map/verge/deck.webp` | 兩間船艙的門外甲板 | 1024×1024 WebP | 314122 | `8ebfd8d6b460e379d2a2ed191d1dbc69bfc121292839e74fbff6f56cf15cd3b4` | 本專案原創，OpenAI ImageGen |

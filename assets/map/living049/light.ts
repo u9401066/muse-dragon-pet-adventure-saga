@@ -30,7 +30,7 @@ export function beam(hour:number) {
 }
 
 /** 僅重繪靠窗的一小條，光柵被牆面截斷。使用室外時鐘，進屋不改變旅程經過時間。 */
-function shaft(scene:Phaser.Scene,map:Zone) {
+function shaft(scene:Phaser.Scene,map:Zone,round:boolean) {
   const {top,windows}=windowWall(map);
   if(!windows.length) return;
   const key='town-window-shaft', width=map.rows[0]!.length*T;
@@ -56,9 +56,14 @@ function shaft(scene:Phaser.Scene,map:Zone) {
       g.translate(x,-46);
       g.globalAlpha=1-strength;
       g.fillStyle='#0e2146';
-      g.beginPath();g.moveTo(-12,-2);g.lineTo(-12,-19);
-      g.quadraticCurveTo(-12,-31,0,-37);g.quadraticCurveTo(12,-31,12,-19);
-      g.lineTo(12,-2);g.closePath();g.fill();g.restore();
+      g.beginPath();
+      if (round) g.arc(0,-12,14,0,Math.PI*2);
+      else {
+        g.moveTo(-12,-2);g.lineTo(-12,-19);
+        g.quadraticCurveTo(-12,-31,0,-37);g.quadraticCurveTo(12,-31,12,-19);
+        g.lineTo(12,-2);g.closePath();
+      }
+      g.fill();g.restore();
       g.save();g.globalAlpha=strength;
       // 上下界已有漸層，左右用半影軟化；只在時辰改變時刷新這條小圖。
       for (const offset of [-4,0,4]) {
@@ -86,8 +91,10 @@ export class StreetLight {
   private base=0xffffff;
   private reflections:Image[];
   private wait=0;
-  constructor(scene:Phaser.Scene, map:Zone, private inside:boolean, private still:boolean, private party:Image[], lights:Lights) {
-    if(inside) this.rays=shaft(scene,map);
+  constructor(scene:Phaser.Scene, map:Zone, private inside:boolean, private still:boolean, private party:Image[], lights:Lights, panes?: 'shut' | 'round') {
+    if(inside) {
+      if (panes !== 'shut') this.rays=shaft(scene,map,panes === 'round');
+    }
     else for (const [r,row] of map.rows.entries()) for(let c=0;c<row.length;c++) {
       if(row[c]==='T') this.leaves.push({x:(c+.5)*T,y:(r+1)*T,r:78});
     }

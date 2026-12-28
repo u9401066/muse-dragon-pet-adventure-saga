@@ -46,7 +46,7 @@ node assets/ref/town-depth090/compare.cjs /tmp/town-old /tmp/town-new /tmp/zones
 
 原先中優先的十六區也已逐區處理。石磨鎮側門的圖向磨坊移 34 像素，門格、巡路和水車不動。南門市集兩個穿門格共用原圖，以裁切分出拱楣與雙塔。站在拱楣下只有中央淡到 38%，左右仍為 100%。七井留出坑口後方的岩壁，保留 35 戶背景。編排街景時一起檢查地圖和產生器。
 
-interiors.csv 依區域及房間代號記錄 79 張實景，含觀察、缺圖數和本次截圖的 SHA-256。截圖由 752 × 704 的 Chromium 視窗取得，燈火和人物會動，重拍不會有相同指紋。這一輪特別調整了長明塔圓桌、路塔靴子與路線、七井礦坑和星塔觀星石。九間另記「可再改善」，包含晚鐘號及斜船艙的船肋、塔頂陳設重複等。晚梨村康拉家的襪子依初見繪製，隔天改掛四雙仍待另外接任務狀態。
+interiors.csv 依區域及房間代號記錄 79 張實景，含觀察、缺圖數和本次截圖的 SHA-256。截圖由 752 × 704 的 Chromium 視窗取得，燈火和人物會動，重拍不會有相同指紋。這一輪特別調整了長明塔圓桌、路塔靴子與路線、七井礦坑和星塔觀星石。當時另記「可再改善」的九間已在下一輪重拍，結果見下方。晚梨村康拉家的襪子依初見繪製，隔天改掛四雙仍待另外接任務狀態。
 
 未窮舉全部支線結局和世界痕跡。跟主線版本核對時，請保留 0.7.6 找不到疊圖時略過的保護。塔前廣場「手套裡的花」另補 1 張 22,956 位元組的透明圖。沿用原來的任務觸發與互動格。after049 將掛在塔上的盔甲移到門上方的石窗，不再落地。
 
@@ -55,4 +55,23 @@ interiors.csv 依區域及房間代號記錄 79 張實景，含觀察、缺圖�
 ```sh
 node assets/ref/town-depth090/window.cjs /tmp/town-window
 bun test ./assets/map/after049/revisit.smoke.ts ./tests/trace.smoke.ts
+```
+
+## 九間室內與石磨鎮冷爐複驗
+
+以 `wip/v080` 的 `81e51022` 為底，重拍原來九間與石磨鎮空屋。十張初見實景都沒有缺圖，截圖檔名與 SHA-256 已更新到 interiors.csv。其餘六十九張保留原紀錄。這批新增 23 張 WebP，共 702,690 位元組，審查分冊逐張記錄用途、材質與畫面觀察。
+
+依 `docs/style.md` 核對十三、十四世紀歐洲中古奇幻的工藝與比例。書桌採拱形木雕、皮裝冊與拴書鐵鍊，爐身採砌石和鍛鐵。臥鋪以靛藍粗織毯與手縫布梨區別，洗衣用箍木盆和炭火熨斗。船艙以木肋、釘縫、麻繩、錫杯與舷側透光表現深度，失事船的海平面保持水平。對白指定的紙船燈用小船與西式方燭匣，尚未點火。銅框圓窗和有護條的固定爐是本作船具的奇幻設計，不作年代考證。未套用雁歸驛的東方造型例外。
+
+另取四張結局實景，缺圖均為零。城根借火後窗板打開，貝蒂跟傑可回家，碗架、床鋪及爐火歸位。第十一鈴剪掉、解開布條時用 `trace-chime-free`，放鬆布條時用 `trace-chime-two-rounds`，三者都保留原木架。未窮舉其他任務組合。室內測試另走遊戲進度與圖包流程，檢查家具、門、走道及互動格。
+
+開啟上述 site.mjs 後可用區域代號，或用 `區域--房間` 單獨取景。要複驗特定結局時可以指定 ROOM_ENDINGS。
+
+```sh
+node assets/ref/town-depth090/rooms.cjs /tmp/rooms chime-watch--tower-top crossroads-inn--stable-hall east-post--laundry-room evening-bell--galley evening-bell--store everlight-oldwall--quiet-room sealed-library--library-hall tower-square--sleep-room turnback-reef--cabin millstone--empty-house
+ROOM_ENDINGS='{"q4-borrowed-embers":"lid-name"}' node assets/ref/town-depth090/rooms.cjs /tmp/lid-name everlight-oldwall--quiet-room
+for ending in ribbon-loosened ribbon-untied ribbon-cut; do
+  ROOM_ENDINGS="{\"m3-eleventh-ring\":\"$ending\"}" node assets/ref/town-depth090/rooms.cjs "/tmp/$ending" chime-watch--tower-top
+done
+bun test ./assets/map/rooms069/rooms.smoke.ts ./assets/map/verge/room.smoke.ts
 ```

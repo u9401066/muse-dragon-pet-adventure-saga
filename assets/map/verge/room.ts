@@ -1,3 +1,5 @@
+import { rooms } from '../rooms069/rooms.ts';
+import deck from './deck.webp';
 import type Phaser from 'phaser';
 import type { Zone } from '../../../src/content/schema.ts';
 import { TILE } from '../../../src/engine/map.ts';
@@ -7,10 +9,11 @@ import port from './port.webp';
 import snow from './snow.webp';
 import vault from './vault.webp';
 
-const courts = { wood, port, snow, vault };
+const courts = { wood, port, snow, vault, deck };
 type Plan = Pick<Zone, 'water' | 'ground' | 'rows'>;
 
-export function courtyard(zone: Plan, room: string): keyof typeof courts {
+export function courtyard(zone: Plan & Pick<Zone, 'id'>, room: string): keyof typeof courts {
+  if (rooms[zone.id + '/' + room]?.heel !== undefined) return 'deck';
   if (room.includes('cellar')) return 'vault';
   if (zone.water === 'sea') return 'port';
   return zone.ground === 'snow' ? 'snow' : 'wood';
@@ -65,7 +68,7 @@ export function mountRoom(scene: Phaser.Scene, zone: Zone, room: string, dpr: nu
   if (scene.textures.exists(key)) return attach();
   void loadImage(courts[kind]).then(img => {
     if (!live) return;
-    // 手機只保留最近一種門景，避免四張解碼後的圖一併留在顯示記憶體。
+    // 手機只保留最近一種門景，避免各張解碼後的圖一併留在顯示記憶體。
     for (const name of Object.keys(courts)) {
       const old = 'courtyard-' + name;
       if (old !== key && scene.textures.exists(old)) scene.textures.remove(old);

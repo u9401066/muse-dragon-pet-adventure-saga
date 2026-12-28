@@ -7,12 +7,17 @@ export const sizes = {
   dishes: 42, jars: 39, ladles: 33, winch: 42, paper: 41, rope: 32, sewing: 29,
   shelf: 43, mail: 42, shoes: 38, wool: 40, basin: 36, barrel: 31, crate: 39,
   net: 43, anchor: 33, hay: 43, lantern: 22, cloak: 35, bales: 82, quilt: 35,
-  yarn: 32, pots: 33,
+  yarn: 32, pots: 33, cargo: 72, bedroll: 44, blanket: 44, frame: 51, pear: 13, bookshelf: 41,
 };
 
 export type Art = keyof typeof sizes;
 export type Floor = 'straw' | 'slate' | 'indigo' | 'wine' | 'reed' | 'ocean' | 'moss' | 'dust';
-const scene = (floor: Floor, ...items: Art[]) => ({ floor, items });
+// 船艙的傾角同時決定甲板板縫、船肋及固定在甲板上的家具。零表示平穩航行。
+type Design = {
+  floor: Floor; items: Art[]; heel?: number; shuttered?: boolean;
+  stable?: boolean; dormitory?: boolean; chimes?: boolean;
+};
+const scene = (floor: Floor, ...items: Art[]): Design => ({ floor, items });
 
 export const rooms: Readonly<Record<string, ReturnType<typeof scene>>> = {
   'everlight/throne-hall': scene('wine', 'lantern', 'lantern'),
@@ -22,7 +27,7 @@ export const rooms: Readonly<Record<string, ReturnType<typeof scene>>> = {
   'everlight-eastgate/stair-room': scene('reed', 'dishes', 'shoes', 'pots', 'basin', 'herb-bundle'),
   'everlight-market/long-hall': scene('straw', 'crate', 'pots', 'yarn', 'rice-sacks', 'jars', 'rope', 'lantern'),
   // 主人收得乾乾淨淨才離開，只留下帶不走的兩樣
-  'everlight-oldwall/quiet-room': scene('reed', 'cloak', 'crate'),
+  'everlight-oldwall/quiet-room': { ...scene('reed', 'cloak', 'crate'), shuttered:true },
 
   'millstone/granary-hall': scene('straw', 'rice-sacks', 'grain-bin', 'pallet', 'basket', 'winnow', 'grain-spill', 'lantern', 'tools', 'crate'),
   'millstone/rose-home': scene('moss', 'herb-bundle', 'sewing', 'yarn', 'orchid'),
@@ -35,10 +40,10 @@ export const rooms: Readonly<Record<string, ReturnType<typeof scene>>> = {
   'lamp-harbor-quay/trade-hall': scene('ocean', 'crate', 'jars', 'cloak', 'fern', 'lantern'),
   'lamp-harbor-hill/pickle-hall': scene('reed', 'basket', 'pots', 'net', 'herb-bundle'),
   'crossroads-inn/inn-hall': scene('wine', 'cloak', 'boots', 'quilt', 'dishes', 'lantern'),
-  'crossroads-inn/stable-hall': scene('straw', 'hay', 'basket', 'rope', 'herb-bundle'),
+  'crossroads-inn/stable-hall': { ...scene('straw', 'hay', 'basket', 'rope', 'herb-bundle'), stable:true },
   'crossroads-inn/relay-post': scene('dust', 'mail', 'bench', 'boots', 'rope', 'lantern'),
   'chime-watch/watch-hall': scene('moss', 'cloak', 'shoes', 'bench', 'quilt', 'quills', 'herb-bundle'),
-  'chime-watch/tower-top': scene('slate', 'winch', 'rope', 'lantern'),
+  'chime-watch/tower-top': { ...scene('slate', 'winch', 'rope', 'lantern'), chimes:true },
   'east-post/mess-room': scene('reed', 'ladles', 'pots', 'persimmons', 'bench', 'herb-bundle', 'basket'),
   'east-post/guard-room': scene('indigo', 'mail', 'boots', 'quilt', 'basin', 'cloak', 'bench'),
   'east-post/laundry-room': scene('ocean', 'rack', 'basin', 'yarn', 'basket', 'herb-bundle'),
@@ -48,8 +53,8 @@ export const rooms: Readonly<Record<string, ReturnType<typeof scene>>> = {
   'seven-wells/mira-room': scene('moss', 'orchid', 'basket', 'boots', 'pots', 'herb-bundle'),
   'seven-wells/hemm-room': scene('dust', 'tools', 'shoes', 'crate', 'bench', 'lantern'),
   'seven-wells/mine-room': scene('slate', 'winch', 'rope', 'barrel', 'pallet', 'tools', 'crate'),
-  'evening-bell/galley': scene('ocean', 'ladles', 'crate', 'pots', 'rope', 'net', 'lantern'),
-  'evening-bell/store': scene('straw', 'net', 'pallet', 'basket', 'rope', 'anchor', 'lantern'),
+  'evening-bell/galley': { ...scene('dust', 'ladles', 'crate', 'pots', 'rope', 'net', 'lantern'), heel:0 },
+  'evening-bell/store': scene('straw', 'net', 'cargo', 'basket', 'rope', 'anchor', 'lantern'),
   'parchment-mill/mill-hall': scene('dust', 'rack', 'paper', 'basin', 'press', 'basket', 'quills', 'fern'),
   'parchment-mill/cellar-room': scene('slate', 'press', 'books', 'barrel', 'paper', 'lantern'),
   'parchment-mill/store-room': scene('dust', 'rack', 'paper', 'books', 'pallet', 'press', 'lantern'),
@@ -67,11 +72,11 @@ export const rooms: Readonly<Record<string, ReturnType<typeof scene>>> = {
   'thunder-cliff/stone-home': scene('reed', 'herb-bundle', 'pots', 'sewing', 'quilt'),
   'thunder-cliff/star-room': scene('indigo', 'quills', 'books', 'shoes', 'cloak'),
   'thunder-cliff/fire-house': scene('slate', 'lantern', 'boots', 'pots', 'bench', 'herb-bundle'),
-  'sealed-library/library-hall': scene('wine', 'shelf', 'books', 'paper', 'bench', 'quills', 'orchid', 'lantern'),
+  'sealed-library/library-hall': scene('wine', 'bookshelf', 'books', 'paper', 'bench', 'quills', 'orchid', 'lantern'),
   'sealed-library/scriptorium': scene('indigo', 'mail', 'books', 'quills', 'paper', 'fern'),
   'sealed-library/bindery-room': scene('dust', 'press', 'basket', 'paper', 'tools'),
   'sealed-library/notice-room': scene('moss', 'mail', 'paper', 'bench', 'books', 'quills'),
-  'turnback-reef/cabin': scene('ocean', 'lantern', 'rope', 'crate', 'net', 'pots'),
+  'turnback-reef/cabin': { ...scene('dust', 'lantern', 'rope', 'crate', 'net', 'pots'), heel:.115 },
   'turnback-reef/captain-room': scene('indigo', 'anchor', 'boots', 'quills', 'fern', 'cloak'),
   'turnback-reef/lamp-room': scene('slate', 'winch', 'rope', 'boots', 'bench', 'tools', 'lantern'),
   'east-bridge/inn-hall': scene('wine', 'dishes', 'shoes', 'persimmons', 'bench', 'fern', 'cloak'),
@@ -101,5 +106,5 @@ export const rooms: Readonly<Record<string, ReturnType<typeof scene>>> = {
   'everlight-tower/copy-room': scene('indigo', 'press', 'paper', 'books', 'quills', 'lantern'),
   'everlight-tower/class-room7': scene('moss', 'shelf', 'books', 'paper', 'bench', 'quills'),
   'tower-square/page-room': scene('wine', 'mail', 'quills', 'bench', 'shelf', 'paper', 'orchid', 'lantern'),
-  'tower-square/sleep-room': scene('reed', 'cloak', 'quilt', 'shoes', 'basin', 'bench', 'basket'),
+  'tower-square/sleep-room': { ...scene('reed', 'cloak', 'quilt', 'shoes', 'basin', 'bench', 'basket'), dormitory:true },
 };

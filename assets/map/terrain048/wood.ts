@@ -119,7 +119,7 @@ function patina(zone:Zone) {
 }
 
 /** 室內沿用同一把尺，以修補的板縫和磨亮的中央通道打散重複紋理。 */
-export function interior(g:Paint,zone:Zone,wood:Tile,stone:Tile) {
+export function interior(g:Paint,zone:Zone,wood:Tile,stone:Tile,heel=0) {
   const cols=zone.rows[0]!.length,rows=zone.rows.length,w=cols*T,h=rows*T;
   const oak=new Path2D(), flag=new Path2D(), full=new Path2D();
   let planks=false;
@@ -132,8 +132,14 @@ export function interior(g:Paint,zone:Zone,wood:Tile,stone:Tile) {
   }
   g.fillStyle=texture(g,stone,1,.84);g.fill(flag);
   if (planks) {
-    g.fillStyle=texture(g,wood,1.44,.75); g.fill(oak);
-    g.save();g.clip(oak);seams(g,wood,0,0,cols,rows);g.restore();
+    g.save();g.clip(oak);
+    // 擱淺船艙只傾斜木板與釘縫，仍以原始格線裁切，門檻及碰撞不動。
+    const extra = Math.ceil(Math.max(cols,rows)*Math.abs(heel));
+    g.rotate(heel);
+    g.fillStyle=texture(g,wood,1.44,.75);
+    g.fillRect(-extra*T,-extra*T,w+2*extra*T,h+2*extra*T);
+    seams(g,wood,-extra,-extra,cols+extra,rows+extra);
+    g.restore();
   }
   g.save();g.clip(full);
   const top=zone.rows.findIndex(row=>row.includes('_')||row.includes(':'))*T;
