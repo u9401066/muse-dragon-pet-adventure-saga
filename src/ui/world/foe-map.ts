@@ -2,12 +2,18 @@
 import { PER_METER } from '../../../assets/map/scale.ts';
 import type Phaser from 'phaser';
 import { FOES, gentleUrl } from '../battle-art.ts';
+import { foes } from '../content.ts';
 import { fixedCanvas } from '../../../assets/map/kingdom048/edge.ts';
 import { steady } from '../../../assets/runtime/steady.ts';
 import { urlOf } from '../bundle.ts';
 import { dataUri, FOE_ART, loadImage } from './figures.ts';
 
 export { PER_METER };
+/** 圖名是哪一隻失名者、什麼樣子：straw-guard-restored。這種名字沒有登記成立牌，要用 mapBody 和 mapFigure 畫 */
+export function foeOf(sprite: string) {
+  const [, id, pose] = /^(.+)-(blank|restored)$/.exec(sprite) ?? [], foe = foes.find((f) => f.id === id);
+  return foe && { foe, pose: pose as 'blank' | 'restored' };
+}
 const TALL = 200;
 const gentleKeys = new Map<string, string>();
 // 不同遊戲實例有各自的貼圖庫。舊存檔仍在下載的圖不可誤當成新實例已經載好。

@@ -54,6 +54,7 @@ import { overlaps, sheltered } from '../../../assets/map/sightline/view.ts';
 import { detailOf, openedKey } from '../../../assets/map/details.ts';
 import { bodyOf, isDrawn, Props, settle, SHEETS, spriteOf } from './props.ts';
 import { artOf } from '../../engine/trace.ts';
+import { foeOf } from './foe-map.ts';
 import { gestureFrame } from '../../../assets/map/gestures/index.ts';
 import { CYCLE as VISIT_CYCLE, errand, turnTo, type Turn } from '../../../assets/map/gestures/revisits.ts';
 import { Resident, type Traffic } from '../../../assets/map/folk066/travel.ts';
@@ -405,7 +406,17 @@ export class ZoneScene extends Phaser.Scene {
     const [w, h] = o.size ?? [1, 1], bottom = (o.at[1] + h) * TILE, big = o.kind === 'building';
     for (const t of o.left ?? []) {
       if (!t.sprite) continue;
-      const look = this.props.look(settle(artOf(t))), x = ((t.at?.[0] ?? o.at[0]) + 0.5) * TILE, y = big ? bottom + 2 : bottom - 18;
+      const x = ((t.at?.[0] ?? o.at[0]) + 0.5) * TILE, y = big ? bottom + 2 : bottom - 18, was = foeOf(t.sprite);
+      // 失名者沒有登記成立牌的圖，和自己站一格時一樣，照牠真正的身高縮小
+      if (was) {
+        const img = this.add.image(x, y, mapBody(this.textures, was.foe.id, was.pose)).setOrigin(.5, .95).setScale(.13).setDepth(bottom + (big ? 1 : .2));
+        mapFigure(img, was.foe.id, this.d.zone.id, was.foe.height, was.pose);
+        this.tinted.push(img);
+        continue;
+      }
+      const look = this.props.look(settle(artOf(t)));
+      // 圖還沒畫好就先不擺，不然會是一塊綠框黑底；走過去一樣讀得到字
+      if (!this.textures.exists(look.key)) continue;
       // 靠牆擺在建築前面；疊在桌上、櫃上的縮小一點，才看得見底下的東西
       const img = this.add.image(x, y, look.key).setOrigin(0.5, look.foot).setScale(look.scale).setDepth(bottom + (big ? 1 : 0.2)), room = TILE * (big ? 1 : 0.72);
       if (img.displayWidth > room) img.setScale(look.scale * room / img.displayWidth);
