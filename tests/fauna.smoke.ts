@@ -10,16 +10,21 @@ import { realm } from '../src/ui/realm.ts';
 import { roadFile } from '../src/ui/road/art.ts';
 import { animalArt, watchAnimal } from '../src/ui/world/fauna.ts';
 import { hold, on } from '../src/ui/world/link.ts';
-import { Ground, TILE } from '../src/ui/world/land.ts';
+import { Ground, TILE, type Growth } from '../src/ui/world/land.ts';
 import { LAND_ART } from '../src/ui/world/land-art.ts';
 
-test('河段與森林各有訪客，跨磚折返仍在原處，落腳與小跳都留在路外乾岸',()=>{
+function woodland() {
   const r = realm();
   const art = Object.fromEntries(LAND_ART.map(key=>{
     const [width,height] = dimensions(readFileSync(roadFile(key)))!;
     return [key,{width,height,naturalWidth:width,naturalHeight:height}];
   }));
   const ground:Ground = Object.assign(Object.create(Ground.prototype),{realm:r,art,entries:[]});
+  return {r,ground};
+}
+
+test('河段與森林各有訪客，跨磚折返仍在原處，落腳與小跳都留在路外乾岸',()=>{
+  const {r,ground} = woodland();
   const sites = [
     ['source','dipper',803.2,669.81], ['middle','kingfisher',348.48,686.8],
     ['lower','egret',864.39,935.25], ['meadow','magpie',591.84,923.61],
@@ -47,6 +52,68 @@ test('河段與森林各有訪客，跨磚折返仍在原處，落腳與小跳�
     expect(inCreek(u,v,reach)).toBeFalse();
     const [width,height] = dimensions(readFileSync(animalArt[key]!))!;
     expect(Math.abs(width!/height! - a.w/a.h)).toBeLessThan(.1);
+  }
+});
+
+test('跨磚的藍鵲先後跟跳、小白鷺沿乾岸錯開探食，晚載入與暫停不打亂動作',async()=>{
+  const {r,ground} = woodland();
+  const hour = sun.now, paused = hold.on;
+  function actor(g:Growth,still:boolean) {
+    const image = () => ({x:g.x,y:g.y,visible:false,alpha:0,rotation:0,flipX:g.flip});
+    const img = image(), shade = image();
+    return {g,img,shade,update:watchAnimal(img,shade,g,still,async()=>true)};
+  }
+  try {
+    sun.now = 12;
+    hold.on = false;
+    for (const [key,u,v,count] of [['magpie',576,798,3],['egret',864.2,935.8,2]] as const) {
+      const x = u*SCALE, y = v*SCALE;
+      const view = {x:x-140,y:y-140,right:x+140,bottom:y+140};
+      const party = {x:x+180,y};
+      const birds:Growth[] = [];
+      const row = Math.floor(y/TILE), col = Math.floor(x/TILE);
+      for (let i=col-1;i<=col+1;i++) for (let j=row-1;j<=row+1;j++)
+        birds.push(...ground.scatter(i,j).filter(a=>a.key===key && Math.hypot(a.x-x,a.y-y)<90));
+      expect(birds).toHaveLength(count);
+      if (key==='magpie') expect(new Set(birds.map(b=>Math.floor(b.x/TILE))).size).toBe(2);
+      for (const a of birds) {
+        const p = a.x/SCALE, q = a.y/SCALE, reach = (a.w/2+6)/SCALE;
+        expect(r.verge(p,q)).toBeGreaterThan(reach);
+        expect(r.dryLand(p,q,reach)).toBeTrue();
+        expect(inCreek(p,q,reach)).toBeFalse();
+        if (key==='egret') expect(riverNear(r,p,q,3.8)?.stage).toBe('lower');
+        else expect(['grove','meadow']).toContain(habitatAt(r,p,q).id);
+      }
+      const actors = birds.map(b=>actor(b,false));
+      const fixed = actor(birds[0]!,true);
+      const moved = new Set<Growth>();
+      for (let time=0;time<=12_000;time+=40) {
+        fixed.update(time,40,1,view,party,time);
+        const active:Growth[] = [];
+        for (const [i,{g,img,shade,update}] of actors.entries()) {
+          if (time < i*240) continue;
+          update(time,40,1,view,party,time);
+          expect(Math.abs(img.x-g.x)).toBeLessThanOrEqual(6);
+          expect(shade.x).toBe(img.x);
+          expect(shade.y).toBe(g.y);
+          if (time<1200 || (key==='magpie' ? img.y===g.y : Math.abs(img.rotation)<.06)) continue;
+          active.push(g);
+          moved.add(g);
+          hold.on = true;
+          const pose = {...img}, shadow = {...shade};
+          update(time+40,40,1,view,party,time+40);
+          expect(img).toEqual(pose);
+          expect(shade).toEqual(shadow);
+          hold.on = false;
+        }
+        expect(active.length).toBeLessThanOrEqual(1);
+        await Promise.resolve();
+      }
+      expect(moved.size).toBe(count);
+      expect(fixed.img).toMatchObject({x:fixed.g.x,y:fixed.g.y,rotation:0,visible:true});
+    }
+  } finally {
+    sun.now = hour; hold.on = paused;
   }
 });
 

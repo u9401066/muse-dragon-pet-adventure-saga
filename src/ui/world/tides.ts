@@ -1,0 +1,131 @@
+import type Phaser from 'phaser';
+import { sun } from '../../../assets/map/daylight/sun.ts';
+import { spans } from '../../../assets/map/kingdom048/segments.ts';
+import { moonPhase } from '../../engine/heavens.ts';
+import { sample, SCALE as S, type Realm } from '../../engine/realm.ts';
+import { shoreAt } from './foreshore.ts';
+import { hold } from './link.ts';
+
+const { PI, sin, cos, min, max, abs }=Math;
+
+/** 與小天空共用遊戲時辰和真實月相。月、日兩個半日潮疊加，朔望相加、上下弦相消。
+ * 高度是洛恩的相對水位，延遲一個半鐘頭是演出設定，不能當成現實潮汐表。 */
+export function tideAt(hour=sun.now,phase=moonPhase(new Date())) {
+  const solar=(hour-1.5)*PI/6, lunar=solar-4*PI*phase;
+  const level=.5+.36*cos(lunar)+.14*cos(solar);
+  const rising=.36*sin(lunar)+.14*sin(solar)<0;
+  const stage=level<=.32?'low':level>=.68?'high':rising?'rising':'falling';
+  return {level,stage,phase} as const;
+}
+
+type View=Pick<Phaser.Geom.Rectangle,'x'|'y'|'right'|'bottom'>;
+type Ink=Phaser.GameObjects.Graphics;
+type Point={x:number;y:number;dx:number;dy:number;shelf:number;seed:number};
+type Strip={a:Point;b:Point};
+
+/** 以原岸線為高潮邊界，緩坡進退較遠。海側淺水線到陸岸的距離，單位為畫面像素。 */
+export function waterline(level:number,shelf:number) {
+  const f=min(1,max(0,(level-.05)/.77));
+  return 4+(57-13*shelf)*(1-f*f*(3-2*f));
+}
+
+// 沿用地磚的折線索引。只在鏡頭快走出暫存區、縮放或退霧時重找岸線。
+// 兩段共用端點法向，浪頭在轉角不會裂開。港口、陸橋和河口跟著原來的靜態地磚留白。
+export function tidalStrips(r:Realm,v:View) {
+  const strips:Strip[]=[];
+  // 內陸不必為潮水建立整條海岸的取樣索引。
+  const reach=(Math.hypot(v.right-v.x,v.bottom-v.y)*.5+210)/S;
+  if(!r.coast.near((v.x+v.right)/(2*S),(v.y+v.bottom)/(2*S),reach))return strips;
+  for(const block of spans(r.coast,78)) {
+    if(block.right<v.x-210 || block.left>v.right+210 || block.bottom<v.y-210 || block.top>v.bottom+210)continue;
+    const line=r.coast.lines[block.line]!;
+    const point=(i:number):Point|undefined=>{
+      const [x,y]=line[i]!;
+      if(x*S<v.x-300 || x*S>v.right+300 || y*S<v.y-300 || y*S>v.bottom+300 || r.fade(x,y)>0)return;
+      const [a,b]=line[(i+line.length-1)%line.length]!, [u,w]=line[(i+1)%line.length]!;
+      const angle=Math.atan2(w-b,u-a), edge=shoreAt(r,x,y,angle);
+      if(!edge)return;
+      const dx=-sin(angle)*edge.sea,dy=cos(angle)*edge.sea;
+      if(r.ground(x+dx*.08,y+dy*.08)!=='~' || r.ground(x+dx*1.85,y+dy*1.85)!=='~')return;
+      return {x:x*S,y:y*S,dx,dy,shelf:edge.shelf,seed:sample(i,block.line,864)};
+    };
+    let a=point(block.first-1);
+    for(let i=block.first;i<block.end+(block.end===line.length?1:0);i++) {
+      const b=point(i%line.length);
+      if(a && b && a.dx*b.dx+a.dy*b.dy>.8)strips.push({a,b});
+      a=b;
+    }
+  }
+  return strips;
+}
+
+function wash(g:Ink, strips:Strip[], level:number) {
+  // 水色分成 25 階，WebGL 能重用同一批漸層色帶；白沫的位置仍連續移動。
+  const strength=Math.round(24*min(1,max(0,(level-.12)/.56)))/24;
+  const ramp=[
+    {color:0x8ecfbb,alpha:.91*strength},
+    {color:0x459b9b,alpha:.97*strength,offset:.28},
+    {color:0x38878d,alpha:.86*strength,offset:.54},
+    {color:0x26798b,alpha:0},
+  ];
+  for(const {a,b} of strips) {
+    const da=waterline(level,a.shelf)+2*a.seed,db=waterline(level,b.shelf)+2*b.seed;
+    const x=a.x+da*a.dx,y=a.y+da*a.dy,u=b.x+db*b.dx,v=b.y+db*b.dy;
+    const endX=a.x+83*a.dx,endY=a.y+83*a.dy,farX=b.x+83*b.dx,farY=b.y+83*b.dy;
+    // 相鄰水色在岸線方向各留四分之一像素，避免 Canvas 反鋸齒露出下層的黑色礁縫。
+    const pad=.25/max(1,Math.hypot(u-x,v-y)),dx=(u-x)*pad,dy=(v-y)*pad;
+    g.fillLinearGradient((x+u)/2,(y+v)/2,(endX+farX)/2,(endY+farY)/2,ramp)
+      .beginPath().moveTo(x-dx,y-dy).lineTo(u+dx,v+dy)
+      .lineTo(farX+dx,farY+dy).lineTo(endX-dx,endY-dy).closePath().fillPath();
+  }
+  // 每段近浪兩頭接在潮線，細白沫隨波峰分開。只在推進遊戲時間時改畫。
+  for(const {a,b} of strips) {
+    const da=waterline(level,a.shelf)+2*a.seed,db=waterline(level,b.shelf)+2*b.seed;
+    const x=a.x+da*a.dx,y=a.y+da*a.dy,u=b.x+db*b.dx,v=b.y+db*b.dy;
+    const dx=(a.dx+b.dx)*.5,dy=(a.dy+b.dy)*.5;
+    const hump=1+4*a.seed;
+    g.lineStyle(1.6+2.3*b.seed,0xf5ffed,.41+.45*a.seed).beginPath().moveTo(x,y);
+    for(let i=1;i<=7;i++) {
+      const f=i/7,k=sin(f*PI)*(hump+1.6*sin(i*4+b.seed*7));
+      g.lineTo(x+(u-x)*f+dx*k,y+(v-y)*f+dy*k);
+    }
+    g.strokePath();
+    g.lineStyle(1.4,0xf8fff5,.75).beginPath();
+    for(let i=1;i<=4;i++) {
+      const f=i*.2,k=sin(f*PI)*hump+3+(i*b.seed*9)%6;
+      const px=x+(u-x)*f+dx*k,py=y+(v-y)*f+dy*k;
+      g.moveTo(px,py).lineTo(px+(u-x)*.07,py+(v-y)*.07);
+    }
+    g.strokePath();
+  }
+}
+
+export class Tides {
+  private next=0;
+  private last=Infinity;
+  private box?:View;
+  private stops?:Realm['stops'];
+  private strips:Strip[]=[];
+  private ink?:Ink;
+  constructor(private scene:Phaser.Scene,private realm:Realm,private still:boolean) {}
+
+  update(time:number,v:View) {
+    if(time<this.next || hold.on || document.hidden)return;
+    this.next=time+(this.still?300:125);
+    const box=this.box;
+    if(!box || this.stops!==this.realm.stops || abs(box.x-v.x)>80 || abs(box.y-v.y)>80 ||
+        abs(box.right-v.right)>80 || abs(box.bottom-v.bottom)>80) {
+      this.box={x:v.x,y:v.y,right:v.right,bottom:v.bottom};
+      this.stops=this.realm.stops;
+      this.strips=tidalStrips(this.realm,v);
+      this.last=Infinity;
+      if(!this.strips.length)this.ink?.clear();
+    }
+    if(!this.strips.length)return;
+    const {level}=tideAt();
+    if(abs(level-this.last)<.002)return;
+    this.last=level;
+    this.ink??=this.scene.add.graphics().setDepth(-9);
+    wash(this.ink.clear(),this.strips,level);
+  }
+}

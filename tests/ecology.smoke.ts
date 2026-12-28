@@ -9,7 +9,7 @@ import { SCALE, type Pt } from '../src/engine/realm.ts';
 import { realm, roadPages, roadTraces } from '../src/ui/realm.ts';
 import { roadFile } from '../src/ui/road/art.ts';
 import { animalArt } from '../src/ui/world/fauna.ts';
-import { hinterland, workYards, yardArt } from '../src/ui/world/hinterland.ts';
+import { farmAt, seasonalTile, hinterland, workYards, yardArt } from '../src/ui/world/hinterland.ts';
 import { landPack, localArt } from '../src/ui/world/district.ts';
 import { plotsAt } from '../assets/maps/route-land/fields.ts';
 import { Ground, TILE, type Art } from '../src/ui/world/land.ts';
@@ -122,4 +122,36 @@ test('跨磚造景保留農具、麥捆與晒魚架，長明城不先抓港口�
   expect(seen.has('石磨鎮/grain')).toBeTrue();
   expect(seen.has('三燈港/prop-fishrack')).toBeTrue();
   expect(localArt(r,...r.k.center.at)).not.toContain('prop-fishrack');
+});
+
+test('城郊、梯田及百塘支渠換季時田界固定，只有走到農田旁才讀得到當季作物',()=>{
+  const span=Math.max(...r.k.size)*SCALE;
+  const yards=hinterland(r,0,0,span), fields=plotsAt(r,0,0,span);
+  const farmland=[...yards.filter(y=>['rice','tea','roots','pasture'].includes(y.work)),
+    ...fields.filter(f=>f.kind!=='coast')];
+  const seasons=['second','summer','first','winter'] as const;
+  for (const p of farmland) {
+    const x=p.x/SCALE,y=p.y/SCALE;
+    const log=seasons.map(term=>farmAt(r,x,y,term)!);
+    expect(new Set(log.map(f=>f.stage)).size).toBe(4);
+    expect(log.every(f=>f.note && f.name===log[0]!.name && f.at[0]===x && f.at[1]===y)).toBeTrue();
+    for(const a of [-p.rx,0,p.rx]) for(const b of [-p.ry,0,p.ry]) {
+      const i=Math.floor((p.x+a)/TILE),j=Math.floor((p.y+b)/TILE);
+      expect(seasonalTile(r,i*TILE,j*TILE,TILE)).toBeTrue();
+    }
+  }
+  for (const p of [...yards.filter(y=>['wood','grain','fish'].includes(y.work)),...fields.filter(f=>f.kind==='coast')])
+    expect(farmAt(r,p.x/SCALE,p.y/SCALE)).toBeUndefined();
+  expect(farmAt(r,600,800)).toBeUndefined();
+  expect(farmAt(r,604,809,'second')?.stage).toBe('插秧');
+  expect(farmAt(r,604,809,'first')?.stage).toBe('稻穗成熟');
+  expect(farmAt(r,604,809+82/SCALE+.74)?.name).toBe('稻田');
+  expect(farmAt(r,604,809+82/SCALE+.76)).toBeUndefined();
+  expect(farmAt(r,838.25,902.8,'winter')?.name).toBe('稻田');
+  expect(seasonalTile(r,838*SCALE,902*SCALE,TILE)).toBeTrue();
+  expect(seasonalTile(r,0,0,TILE)).toBeFalse();
+  expect(farmAt(r,774,679,'second')?.note).toContain('高的坡地');
+  expect(farmAt(r,448,530,'winter')?.note).toContain('雨量較少');
+  expect(farmAt(r,874,609,'summer')?.name).toBe('牧草地');
+  expect(farmAt(r,589,795,'first')?.name).toBe('番薯田');
 });

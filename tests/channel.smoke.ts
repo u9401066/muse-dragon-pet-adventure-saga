@@ -205,3 +205,50 @@ test('腹地按區選圖，折返不重抓，跨兩區後不把遲到的山水�
   await enter(peak);
   expect(cache.art['range-cascade']).toBeDefined();
 });
+
+import { Sun } from '../assets/map/daylight/sun.ts';
+import { tidalStrips, tideAt, waterline } from '../src/ui/world/tides.ts';
+
+test('一個遊戲日兩次漲退，朔望潮差大於弦月，暫停與減少動態不補算潮位',()=>{
+  const clock=new Sun();
+  for(const phase of [0,.25,.5,.75]) {
+    clock.open(false);
+    const readings=Array.from({length:3000},()=>tideAt(clock.step(100,false,false),phase));
+    const turns=readings.filter((r,i)=>readings.at(i-1)!.stage!==r.stage);
+    expect(turns.filter(t=>t.stage==='high')).toHaveLength(2);
+    expect(turns.filter(t=>t.stage==='low')).toHaveLength(2);
+    const levels=readings.map(t=>t.level);
+    const range=Math.max(...levels)-Math.min(...levels);
+    if(phase===0 || phase===.5) expect(range).toBeGreaterThan(.95);
+    else expect(range).toBeLessThan(.5);
+    expect(tideAt(clock.step(90_000,false,true),phase)).toEqual(readings.at(-1)!);
+    clock.open(true);
+    expect(tideAt(clock.step(90_000,true,false),phase)).toEqual(tideAt(12,phase));
+  }
+});
+
+test('手機視野下潮水漫過岩池、退回溼沙，陡岸進退較短，避開陸地與航道',()=>{
+  const r=realm().retreat(4);
+  const shore=(x:number,y:number)=>tidalStrips(r,{
+    x:x*SCALE-195,y:y*SCALE-422,right:x*SCALE+195,bottom:y*SCALE+422,
+  });
+  const sand=shore(870.83,1231.77),rock=shore(1065.08,390.63);
+  expect(shore(601.6,805.05)).toHaveLength(0);
+  const dry=tideAt(7.5,0),wet=tideAt(13.5,0);
+  expect(dry.stage).toBe('low');expect(wet.stage).toBe('high');
+  const width=(slope:number)=>waterline(dry.level,slope)-waterline(wet.level,slope);
+  expect(sand.some(s=>s.a.shelf===0)).toBeTrue();
+  expect(rock.some(s=>s.a.shelf===1)).toBeTrue();
+  expect(width(0)).toBeGreaterThan(width(1));
+  // 潮池中心在岸外 24 像素，深約 11 像素。高、低水線要落在它的兩側。
+  expect(waterline(dry.level,1)).toBeGreaterThan(35);
+  expect(waterline(wet.level,1)).toBeLessThan(13);
+  for(const {a,b} of [...sand,...rock,...shore(597,1115),...shore(615,1467)]) {
+    for(const p of [a,b])for(const level of [wet.level,.5,dry.level]) {
+      const d=waterline(level,p.shelf)+2*p.seed;
+      const x=(p.x+p.dx*d)/SCALE,y=(p.y+p.dy*d)/SCALE;
+      expect(r.isLand(x,y)).toBeFalse();
+      expect(r.ground(x,y)).toBe('~');
+    }
+  }
+});

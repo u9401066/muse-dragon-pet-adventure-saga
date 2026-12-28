@@ -1,10 +1,11 @@
+import { sun } from '../../../assets/map/daylight/sun.ts';
 import { foreshore, strand } from './foreshore.ts';
 import { clearsYard, drawHinterland, hinterland, workYards } from './hinterland.ts';
 import { paintShoals, shoals } from './shoals.ts';
 import { paintBends } from './meander.ts';
 import { outfall } from '../../engine/landform/channel.ts';
 import { cascades, riverEdge } from './gorge.ts';
-import { animalArt, animalAt } from './fauna.ts';
+import { animalArt, animalAt, animalBand } from './fauna.ts';
 import { hillshade, escarpment, uphill, shelf, cleftRim } from './range.ts';
 import { cleftEnds, school, schoolGate, southGate } from '../../engine/landform/school.ts';
 import { byDitch, fieldCorner } from './field-corner.ts';
@@ -134,8 +135,8 @@ export class Ground {
       h = nativeSpan(h,img.height);
       out.push({ key, x, y, h, w: (h * img.width) / img.height, flip });
     } };
-    const fields = plotsAt(this.realm, X-halo, Y-halo, TILE + halo*2);
-    const yards=hinterland(this.realm,X-280,Y-280,TILE+560);
+    const fields = plotsAt(this.realm, X-350, Y-350, TILE+700);
+    const yards=hinterland(this.realm,X-350,Y-350,TILE+700);
     fields.push(...yards);
     const mine = (x: number, y: number) => !byDitch(x,y) && x >= X-halo && x < X + TILE + halo && y >= Y-halo && y < Y + TILE + halo;
     // 屋後的防風林或岩坡用當地樹種。樹腳必須在屋後，樹冠仍交給道路淨空檢查。
@@ -180,8 +181,8 @@ export class Ground {
     // 林地的樹根可能在下一塊地磚，樹冠卻在鳥獸正前方。只多看一圈稀疏的動物候選點。
     // 晝夜共用林間空隙，入夜換動物時不用抽掉大樹。
     const clearing: Growth[] = [];
-    this.grid(X, Y, 238, 280, (x, y, t) => {
-      if (t(3) > .65 || y < Y-280 || y > Y+TILE+halo || x < X-280 || x > X+TILE+280 ||
+    this.grid(X, Y, 238, 350, (x, y, t) => {
+      if (t(3) > .65 || y < Y-350 || y > Y+TILE+halo+70 || x < X-350 || x > X+TILE+350 ||
           byDitch(x,y) || cultivated(fields, x, y)) return;
       const u = x / S, v = y / S, g = this.realm.ground(u, v);
       if ((g !== '.' && g !== 't') || this.realm.verge(u, v, 2) < 0.6 || !this.open(u, v, 0.5)) return;
@@ -189,8 +190,10 @@ export class Ground {
       const a=animalAt(this.realm,u,v,t(4));
       if(!a)return;
       const host={...a,x,y,flip:t(5)>.5};
-      if (animalArt[a.key]) clearing.push(host);
-      if (mine(x,y)) out.push(host);
+      for (const bird of animalBand(this.realm,host,(a,b)=>!byDitch(a,b) && !cultivated(fields,a,b) && this.open(a/S,b/S,.5))) {
+        if (animalArt[bird.key]) clearing.push(bird);
+        if (mine(bird.x,bird.y)) out.push(bird);
+      }
     });
     // 百合從原圖單獨繪製，避免先縮進土面、坡度投影再縮放。每一塊最多幾叢。
     this.grid(X, Y, 106, halo, (x,y,t) => {
@@ -311,10 +314,11 @@ export class Ground {
 
     if (nearRoute(realm, X, Y, TILE, 164)) this.grid(X, Y, 134, 164, (x, y) => hill(realm, x, y, lookAt(x, y, .5), wash));
     const fields = plotsAt(realm, X, Y, TILE);
-    terraces(g, this.layer, fields, this.art);
-    fieldCorner(g, this.layer, this.art, X, Y, TILE);
+    const term=sun.term;
+    terraces(g, this.layer, fields, this.art,term);
+    fieldCorner(g, this.layer, this.art, X, Y, TILE,term);
     const yards=hinterland(realm,X,Y,TILE);
-    drawHinterland(g,this.layer,yards,this.art);
+    drawHinterland(g,this.layer,yards,this.art,term);
     fields.push(...yards);
 
     yield;

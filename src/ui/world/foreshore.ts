@@ -82,20 +82,14 @@ export function foreshore(g:Ink,r:Realm,x:number,y:number,n:number,angle:number)
     }
   }
   g.globalAlpha=1;
-  // 遠一道碎浪只留半弧，近一道在礁邊碎開，保留海色透過浪沫。
-  for(let j=0;j<2;j++) {
-    const l=28+seed(15+j)*24,d=reach+21*shelf+j*(16+11*seed(19));
-    g.beginPath();
-    for(let i=0;i<=22;i++) {
-      const f=i/11-1, u=l*f, v=d+(f*f-.5)*12+sin(f*6+n)*2+seed(30+i)*2;
-      if(!i)g.moveTo(u,v);else g.lineTo(u,v);
-      if(!j && i%3) {
-        g.fillStyle='#ebfff5aa';g.fillRect(u,v+seed(60+i)*5,seed(90+i)*4,1.4);
-      }
-    }
-    g.lineWidth=j?1.4:4.5;g.strokeStyle=j?'#c6ffe89e':'#f2fff299';g.stroke();
-    if(!j){g.lineWidth=1.25;g.strokeStyle='#fffde3';g.stroke();}
+  // 外海的碎浪留在底圖。靠岸的白沫交給潮汐層，隨著潮位移動。
+  const l=28+seed(16)*24,d=reach+21*shelf+24+11*seed(19);
+  g.beginPath();
+  for(let i=0;i<=22;i++) {
+    const f=i/11-1, u=l*f, v=d+(f*f-.5)*12+sin(f*6+n)*2+seed(30+i)*2;
+    if(!i)g.moveTo(u,v);else g.lineTo(u,v);
   }
+  g.lineWidth=1.4;g.strokeStyle='#c6ffe89e';g.stroke();
   g.restore();
   return coast;
 }

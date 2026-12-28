@@ -1,6 +1,7 @@
 import type Phaser from 'phaser';
 import { sample, SCALE, type Realm } from '../../engine/realm.ts';
 import { riverNear } from '../../engine/landform/channel.ts';
+import { inCreek } from '../../engine/landform/streams.ts';
 import { habitatElevation } from '../../engine/landform/ecology.ts';
 import { vegetation, vegetationAt } from './vegetation.ts';
 import { emit, hold } from './link.ts';
@@ -48,6 +49,43 @@ export function animalAt(r: Realm, x:number, y:number, t:number) {
   if (key && t < .68) return key === 'night-heron' ? shape(key,15,20) : shape(key,26,30);
 }
 
+type Member = Growth & { flock?: { seed:number; delay:number } };
+
+// 藍鵲在林緣結伴，小白鷺沿下游岸線分開覓食。以原落點取樣，讓隔磚也能排出同一群。
+// 偏移最多 64 像素；空間不足就少一隻，不往路上、農地或水裡擠。
+export function animalBand(r:Realm, host:Growth, clear:(x:number,y:number)=>boolean):Member[] {
+  const magpie = host.key === 'magpie';
+  if (!magpie && host.key !== 'egret') return [host];
+  const roll = (salt:number) => sample(Math.round(host.x),Math.round(host.y),salt);
+  const chance = roll(122);
+  if (chance >= (magpie ? .82 : .5)) return [host];
+  const total = magpie && chance < .52 ? 3 : 2;
+  const axis = magpie ? roll(123)*Math.PI*2 : r.rivers.near(host.x/SCALE,host.y/SCALE,3.8)?.angle;
+  if (axis === undefined) return [host];
+  const seed = roll(41);
+  const group:Member[] = [{...host,flock:{seed,delay:0}}];
+  for (let i=0; i<4 && group.length<total; i++) {
+    const angle = axis + (magpie ? i*2.4 : i*Math.PI) + (roll(126+i)-.5)*.6;
+    const d = (magpie ? 40 : 52) + roll(130+i)*(magpie ? 24 : 12);
+    const x = host.x + Math.cos(angle)*d, y = host.y + Math.sin(angle)*d;
+    const u = x/SCALE, v = y/SCALE;
+    if (group.some(a=>Math.hypot(x-a.x,y-a.y)<36) || !clear(x,y)) continue;
+    const g = r.ground(u,v);
+    if ((g !== '.' && g !== 't') || r.verge(u,v,2)<.6 || !r.dryLand(u,v,.6) || inCreek(u,v,.6)) continue;
+    if (magpie) {
+      const site = vegetationAt(r,u,v);
+      if (site !== vegetation.grove && site !== vegetation.meadow) continue;
+    } else {
+      const bank = riverNear(r,u,v,3.8);
+      if (bank?.stage !== 'lower' || bank.cascade>.4) continue;
+    }
+    const size = .91 + .12*roll(134+i);
+    const delay = group.length*(magpie ? .4 : 1.3) + .14*roll(138+i);
+    group.push({key:host.key,x,y,w:host.w*size,h:host.h*size,flip:roll(142+i)<.5,flock:{seed,delay}});
+  }
+  return group.length>1 ? group : [host];
+}
+
 // 日照時鐘已把四季日出、日落對到 6、18 點。每個落腳點的作息略有差別，
 // 不因時段重排整塊林地，也不讓同一山坡的鳥一起出現。
 function active(key:string, hour:number, seed:number) {
@@ -66,16 +104,16 @@ type View = Pick<Phaser.Geom.Rectangle,'x'|'y'|'right'|'bottom'>;
 const sightMs = 280;
 
 /** 不可見的候選點先不取圖。手札只記下近處、已顯影的動物。 */
-export function watchAnimal(img:Image, shade:Image, g:Growth, still:boolean, load:()=>Promise<boolean>) {
+export function watchAnimal(img:Image, shade:Image, g:Member, still:boolean, load:()=>Promise<boolean>) {
   const {x,y} = img;
   const {key,flip:flipX} = g;
-  const seed = sample(Math.round(g.x), Math.round(g.y), 41);
-  const phase = (x + y*17) % 29;
+  const seed = g.flock?.seed ?? sample(Math.round(g.x), Math.round(g.y), 41);
+  const phase = g.flock ? 8 + seed*24 - g.flock.delay : (x + y*17) % 29;
   const hops = key === 'magpie' || key === 'dipper';
   const dir = flipX ? 1 : -1;
   const speed = key === 'dipper' ? 6 : key === 'leopard-cat' ? .85 : key === 'night-heron' ? .6 : 1.9;
-  let ready = false, retry = 0, fade = 0, t = phase, seen = 0;
-  return (time:number, dt:number, fog:number, view:View, party:{x:number;y:number}) => {
+  let ready = false, retry = 0, fade = 0, t = phase, seen = 0, shadow = .8;
+  return (time:number, dt:number, fog:number, view:View, party:{x:number;y:number}, clock?:number) => {
     const awake = active(key,sun.now,seed);
     if (!ready) {
       if (awake && time >= retry && x > view.x-96 && x < view.right+96 && y > view.y-96 && y < view.bottom+96) {
@@ -87,7 +125,7 @@ export function watchAnimal(img:Image, shade:Image, g:Growth, still:boolean, loa
     fade = still ? Number(awake) : Math.max(0,Math.min(1,fade + (awake ? dt : -dt)/540));
     img.visible = shade.visible = fade > 0;
     img.alpha = fog*smooth(fade);
-    shade.alpha = .8*img.alpha;
+    shade.alpha = shadow*img.alpha;
     if (seen < sightMs) {
       const visible = awake && !hold.on && img.alpha >= .8 &&
         img.x-g.w/2 >= view.x && img.x+g.w/2 <= view.right && img.y-g.h >= view.y && img.y <= view.bottom &&
@@ -96,7 +134,9 @@ export function watchAnimal(img:Image, shade:Image, g:Growth, still:boolean, loa
       if (seen >= sightMs) emit('sighting',key,x/SCALE,g.y/SCALE);
     }
     if (still || hold.on || !img.alpha) return;
-    t += dt*.001;
+    // 共用扣掉暫停的時間，即使同伴在鄰磚、稍晚才取得圖片，仍依序跟進。
+    t = clock === undefined ? t + dt*.001 : phase + clock*.001;
+    if (x<view.x-40 || x>view.right+40 || y<view.y-40 || y>view.bottom+40) return;
     // 所有小跳都回到自己的落腳點。腳影沿地移動，起跳後仍留在地上。
     let leap = 0;
     if (hops) {
@@ -106,7 +146,17 @@ export function watchAnimal(img:Image, shade:Image, g:Growth, still:boolean, loa
       img.x = shade.x = x + dir*6*(back ? 1-step : step);
       img.y = y - leap*4;
       img.flipX = back !== flipX;
-      shade.alpha = (.8 - leap*.38)*img.alpha;
+      shadow = .8 - leap*.38;
+      shade.alpha = shadow*img.alpha;
+    } else if (key === 'egret') {
+      // 先慢步、停看，再低頭探食，回身時仍沿乾岸原路走。
+      const back = t%10 >= 5, beat = t%5;
+      const step = smooth(Math.min(1,beat/1.1));
+      img.x = shade.x = x + dir*6*(back ? 1-step : step);
+      img.flipX = back !== flipX;
+      const dip = Math.max(0,1-Math.abs(beat-2.7)*2.4);
+      img.rotation = (img.flipX ? 1 : -1)*(.014*Math.sin(t*3) + .21*smooth(dip));
+      return;
     }
     // 河烏頻頻屈膝，黑冠麻鷺靜立，石虎偶爾低頭嗅聞。
     const nod = Math.max(0,Math.cos(t*speed))**8;

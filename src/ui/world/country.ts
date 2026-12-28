@@ -1,3 +1,7 @@
+import { sun } from '../../../assets/map/daylight/sun.ts';
+import { seasonalTile } from './hinterland.ts';
+import { hold } from './link.ts';
+import { Tides } from './tides.ts';
 import { trackKingdom } from '../../../assets/runtime/monitor.ts';
 import { outlook } from './ridgeline.ts';
 import { decks } from '../../../assets/map/crossings070/deck.ts';
@@ -99,6 +103,8 @@ export class Country {
   readonly relief: Relief;
   private sight: Sight;
   private ground: Ground;
+  private term=sun.term;
+  private stale = new Set<string>();
   private tiles = new Map<string, Image>();
   private readonly edge = new EdgeWork();
   private readonly draft = new TileDraft((key, background) => this.lay(key, background));
@@ -129,6 +135,7 @@ export class Country {
     this.relief = new Relief(realm, TILE, reliefWeight);
     this.sight = new Sight(scene, party);
     this.paths = new TownPaths(realm);
+    this.tides=new Tides(scene,realm,still);
     this.ground = first ?? new Ground(realm, art);
     // 地面烘焙只用原圖，樹石也等真正出現在視野附近才上傳。
     const untrack = trackKingdom(()=>({
@@ -250,16 +257,19 @@ export class Country {
   }
   private *lay(key: string, background: boolean): Generator<void | typeof nextFrame, void> {
     const [i, j] = key.split('/').map(Number) as [number, number], id = `soil-${key}`, { scene } = this;
-    if (!scene.textures.exists(id)) {
+    if (this.stale.has(key) || !scene.textures.exists(id)) {
       const soil = yield* this.ground.layers(i, j, background);
       yield;
       const projected = this.relief.project(soil, i, j);
       yield nextFrame;
+      if(this.stale.has(key)) this.drop(key);
       inkedCanvas(scene.textures, id, projected, () => this.relief.project(this.ground.tile(i, j), i, j), soil);
     }
     const img = scene.add.image(i * TILE + TILE / 2, j * TILE + TILE / 2, id).setDepth(-10);
     this.tiles.set(key, img);
   }
+  private animalTime=0;
+  private tides:Tides;
   private wildlife = new Map<string,Promise<HTMLImageElement>>();
   private animals = new WeakMap<Image,ReturnType<typeof watchAnimal>>();
   private async inhabit(img:Image,g:Growth,url:string) {
@@ -328,11 +338,22 @@ export class Country {
   };
   private drop(key: string): void {
     const t = this.tiles.get(key); if (!t) return;
+    this.stale.delete(key);
     t.destroy(); this.tiles.delete(key);
     if (this.scene.textures.exists(`soil-${key}`)) this.scene.textures.remove(`soil-${key}`);
   }
   /** 鏡頭看得到的先畫；外圈一次只補一塊，走路才不會頓 */
   stream(x: number, y: number, w: number, h: number): void {
+    // 主線跨季時只重畫有作物的地磚。先留舊畫面，等分幀完成後再換上新的一張。
+    if(this.term!==sun.term) {
+      this.term=sun.term;
+      this.draft.keep([]);
+      this.ground.finishEntry();
+      for (const key of this.tiles.keys()) {
+        const [i,j]=key.split('/').map(Number) as [number,number];
+        if (seasonalTile(this.realm,i*TILE,j*TILE,TILE)) this.stale.add(key);
+      }
+    }
     const next = district(x/S,y/S);
     if (next !== this.area) {
       this.area = next;
@@ -354,6 +375,7 @@ export class Country {
     const keep = Math.min(w,h) <= 620 ? TILE : 800;
     const plan = groundPlan(x, y, w, h, TILE, this.tiles, this.lastView, keep);
     this.lastView = { x, y };
+    for(const k of this.stale) if(plan.keep(k)) plan.queue.push(k);
     this.edge.plan(
       canopy(box, this.span, TILE, 96).filter(k => !this.groves.has(k)),
       this.draft.keep(plan.queue, plan.buffer),
@@ -466,6 +488,7 @@ export class Country {
   update(time: number, party: Party): void {
     this.edge.step(this.plant, this.draft.start, this.resumeTile);
     const cam = this.scene.cameras.main, view = cam.worldView;
+    this.tides.update(time,view);
     for (const [f, item] of this.built) {
       const { img, name } = item;
       if (item.rise < 1) {
@@ -487,6 +510,7 @@ export class Country {
     const veil=outlook(view.centerX/S,view.centerY/S).weight;
     const sky=Math.min(.365*view.height,310);
     const dt = Math.min(100,this.scene.game.loop.delta);
+    if(!hold.on && !this.still) this.animalTime+=dt;
     for (const trees of this.groves.values()) for (const g of trees.images) {
       if(g.depth===-6)continue;
       const distance=sky>0?(g.y-view.y)/sky:1;
@@ -495,7 +519,7 @@ export class Country {
       if (g.depth < 0) continue;
       const animal = this.animals.get(g);
       if (animal) {
-        animal(time,dt,alpha,view,party);
+        animal(time,dt,alpha,view,party,this.animalTime);
         this.sight.check(g);
         continue;
       }

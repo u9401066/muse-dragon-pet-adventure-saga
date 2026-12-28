@@ -3,6 +3,9 @@ import { annualRain, habitatElevation } from '../../engine/landform/ecology.ts';
 import { inCreek } from '../../engine/landform/streams.ts';
 import { plotsAt, terraces } from '../../../assets/maps/route-land/fields.ts';
 import { PER_METER } from '../../../assets/map/scale.ts';
+import type { Term } from '../../../assets/map/daylight/calendar.ts';
+import { paddy, paddyOnTile } from './field-corner.ts';
+import { rootsBed, meadow } from './crops.ts';
 import type { Art, Growth } from './land.ts';
 
 export const yardArt = ['grain','prop-cart','logs','roots','prop-fishrack','rope'];
@@ -60,6 +63,77 @@ export function hinterland(r:Realm,x:number,y:number,span:number):Yard[] {
   return plan(r).filter(p=>abs(p.x-x-span/2)<=span/2+p.rx+32 && abs(p.y-y-span/2)<=span/2+p.ry+48);
 }
 
+const farmNames = { rice:'稻田', tea:'茶園', roots:'番薯田', pasture:'牧草地' } as const;
+type Crop = keyof typeof farmNames;
+const grows = (kind: string): kind is Crop => Object.hasOwn(farmNames,kind);
+
+// 世界曆用四段主線呈現農事。這是王國的示範田，並非全臺各地都在同一季播種收成。
+const calendar:Record<Crop,Record<Term,[string,string]>> = {
+  rice: {
+    second:['插秧','一叢叢秧苗之間映著天光。田埂能留住淺水，讓剛插下去的秧苗生根。'],
+    summer:['分蘗','一株稻從基部冒出好幾支新莖，叫作分蘗。葉子越長越密，還看得到多少水面？'],
+    first:['稻穗成熟','穀粒長得飽滿，稻穗被壓彎了。臺灣有些稻田一年可以收兩次稻。'],
+    winter:['收割後','田裡剩下一截截短稻稈。看看田埂旁的水圳，猜猜春天的水會從哪裡進田？'],
+  },
+  tea: {
+    second:['春芽','枝頭冒出較淺色的嫩芽。茶農說的「一心二葉」，就是頂芽和下面的兩片嫩葉。'],
+    summer:['枝葉茂密','一排排樹冠連了起來。茶樹是多年生植物，採走嫩葉，枝上還能長出新芽。'],
+    first:['茶花開','深綠的葉間有白花和黃色花蕊。泡茶用的是茶樹的芽和葉。'],
+    winter:['修枝','修過的樹冠變矮了，茶樹仍留著綠葉。成排的矮茶樹也方便人伸手採茶。'],
+  },
+  roots: {
+    second:['插藤','把一段番薯藤斜插進高起的土畦。藤上的節能長出新根，畦溝能排走多餘的水。'],
+    summer:['藤蔓伸展','番薯藤沿著土畦往外爬，心形的葉子蓋住泥土。泥土底下，有些根正在變粗。'],
+    first:['掘番薯','翻開土畦，露出紅皮的番薯。吃的是膨大的根，跟馬鈴薯的地下莖不同。'],
+    winter:['整畦','收成後重新堆高土畦。臺灣各地的番薯採收時間會隨氣候和種植時間而變。'],
+  },
+  pasture: {
+    second:['新草','枯草間露出短短的新芽。山上比平地冷，春草長得也慢。'],
+    summer:['青翠草坡','雨水充足，草葉密密地長。羊啃掉葉尖，靠近地面的部分還能長出新葉。'],
+    first:['草籽成熟','草穗變成金褐色。牧人會留些乾草，好在冬天餵羊。'],
+    winter:['枯草期','高處天冷，草長得慢。找找草根附近，還留著多少綠色？'],
+  },
+};
+
+/** 只在換季時查已鋪過的地磚。像素範圍與繪圖相同，連跨磚的田埂也要更新。 */
+export function seasonalTile(r:Realm,X:number,Y:number,span:number) {
+  return paddyOnTile(X,Y,span) || hinterland(r,X,Y,span).some(p=>grows(p.work))
+    || plotsAt(r,X,Y,span).some(p=>grows(p.kind));
+}
+
+type Farm = { crop:Crop; x:number; y:number; rx:number; ry:number };
+const farms = new WeakMap<Realm,Farm[]>();
+function cultivatedSites(r:Realm) {
+  const old=farms.get(r);
+  if(old)return old;
+  const list:Farm[]=[{...paddy,crop:'rice'}];
+  for (const p of plan(r)) if(grows(p.work)) list.push({...p,crop:p.work});
+  for (const p of plotsAt(r,0,0,Math.max(...r.k.size)*SCALE)) if(grows(p.kind)) list.push({...p,crop:p.kind});
+  farms.set(r,list);
+  return list;
+}
+
+/** 王國座標。站在田埂外約四分之三格內就能觀察，漁網、晒場和岩棚不算農田。 */
+export function farmAt(r:Realm,x:number,y:number,term:Term='first') {
+  let best:Farm|undefined, distance=Infinity;
+  for (const p of cultivatedSites(r)) {
+    const dx=x*SCALE-p.x, dy=y*SCALE-p.y;
+    if (abs(dx)>p.rx+.75*SCALE || abs(dy)>p.ry+.75*SCALE ||
+      (dx/(p.rx+.75*SCALE))**2 + (dy/(p.ry+.75*SCALE))**2 > 1) continue;
+    const d=dx*dx+dy*dy;
+    if (d<distance) { best=p; distance=d; }
+  }
+  if (!best) return;
+  const {crop}=best, at:[number,number]=[best.x/SCALE,best.y/SCALE];
+  const [stage,detail]=calendar[crop][term];
+  let note=detail;
+  if (crop==='tea' && term==='second' && habitatElevation(...at)>=550)
+    note='這片茶園在較高的坡地，天氣涼，嫩芽比低地的晚冒出來。找找枝頭淺綠色的芽。';
+  if (crop==='roots' && term==='winter' && annualRain(...at)<1100)
+    note='這一帶雨量較少。農人把乾草鋪在土畦上，讓水分蒸發得慢一點。';
+  return { name:farmNames[crop], stage, note, at };
+}
+
 // 圖幅高度（公尺）、腳點（像素），取和鎮上人物相同的尺。正的橫移指靠路的一側。
 const props:Record<Work,readonly [key:string,meters:number,x:number,y:number][]> = {
   grain:[['prop-cart',1.65,82,12],['grain',1.16,-90,26],['grain',.96,-60,40],['grain',1.13,-50,7]],
@@ -81,6 +155,8 @@ export function yardArtNear(r:Realm,x:number,y:number):string[] {
 export function workYards(yards:Yard[],art:Art):Growth[] {
   const out:Growth[] = [];
   for (const p of yards) for (const [key,meters,a,b] of props[p.work]) {
+    // 收穫物跟著地面換季，不重排樹叢、牲畜和車輛。
+    if (p.work==='roots' || (p.work==='rice' && key==='grain')) continue;
     const img = art[key];
     if (!img?.naturalWidth) continue;
     const h = meters * PER_METER;
@@ -139,40 +215,31 @@ function drying(g:Paint,fish:boolean,seed:number) {
   g.restore();
 }
 
-export function drawHinterland(g:Paint,layer:HTMLCanvasElement,yards:Yard[],art:Art) {
+export function drawHinterland(g:Paint,layer:HTMLCanvasElement,yards:Yard[],art:Art,term:Term='first') {
   for (const p of yards) {
     const {x,y,side,work,seed} = p;
     g.save();
     g.translate(x,y);g.scale(side,1);
     if (work==='tea'||work==='rice') {
-      terraces(g,layer,[{...p,x:-19,y:0,rx:107,ry:64}],art);
+      terraces(g,layer,[{...p,x:-19,y:0,rx:107,ry:64,upland:habitatElevation(x/SCALE,y/SCALE)>=550}],art,term);
     } else {
-      const soil=work==='pasture'?'#93954d':work==='roots'?'#765234':work==='fish'?'#d1b479':'#b3884a';
+      const soil=work==='pasture'?{first:'#a8823c',winter:'#937555',second:'#799346',summer:'#537633'}[term]:work==='roots'?'#765234':work==='fish'?'#d1b479':'#b3884a';
       patch(g,0,0,134,78,soil);
       for (let n=0;n<12;n++) {
         const a=sample(seed,n,3)*176-88, b=sample(seed,n,4)*90-45;
         patch(g,a,b,32,20,n%3?soil:'#695636');
       }
       if (work==='fish'||work==='grain') drying(g,work==='fish',seed);
-      if (work==='roots') {
-        // 番薯種在排水好的高畦。畦溝、土沿與葉片各自順著緩坡起伏。
-        for (let row=0;row<5;row++) {
-          const path = new Path2D();
-          for (let a=-98;a<=48;a+=4) {
-            const b=19*row-42+5*sin(seed+a/42+row*.2);
-            path.lineTo(a,b);
-          }
-          g.lineCap='round';
-          for(const [dy,width,color] of [[6,14,'#3922138f'],[2,12,'#a77849'],[0,7,'#d29b65']] as const){
-            g.save();g.translate(0,dy);g.lineWidth=width;g.strokeStyle=color;g.stroke(path);g.restore();
-          }
-          const leaf=art.tea;
-          if (leaf?.naturalWidth) for(let k=0;k<10;k++){
-            const a=-95+15*k+sample(seed,k,row)*6,b=19*row-42+5*sin(seed+a/42+row*.2);
-            const w=14+sample(seed,k,row+5)*10;
-            g.drawImage(leaf,a-w/2,b-w*.48,w,w*.68);
-          }
-        }
+      if (work==='roots') rootsBed(g,seed,term,annualRain(x/SCALE,y/SCALE)<1100);
+      if (work==='pasture') meadow(g,seed,term);
+    }
+    if (term==='first' && (work==='roots'||work==='rice')) {
+      for (const [key,meters,a,b] of props[work]) {
+        const img=art[key];
+        if (key==='prop-cart'||!img?.naturalWidth) continue;
+        const h=meters*PER_METER, w=h*img.width/img.height;
+        patch(g,a+2,b-2,w*.68,h*.26,'#301d0b');
+        g.drawImage(img,a-w/2,b-h,w,h);
       }
     }
     // 田邊擋土的小石與雜草。貼圖缺張時仍保留地面及可走範圍。

@@ -1,4 +1,5 @@
 import { SCALE, type Pt } from '../../engine/realm.ts';
+import type { Term } from '../../../assets/map/daylight/calendar.ts';
 import { terraces } from '../../../assets/maps/route-land/fields.ts';
 
 // 百塘的支渠是田間小景，沿著同一條田埂進水，不增加一條會阻擋行走的河。
@@ -9,10 +10,14 @@ export function byDitch(a:number,b:number){
   return a>x-74 && a<x+169 && b>y-39 && b<y+138;
 }
 
+export function paddyOnTile(X:number,Y:number,tile:number) {
+  return X<=x+220 && X+tile>=x-110 && Y<=y+195 && Y+tile>=y-80;
+}
+
 export function fieldCorner(g:CanvasRenderingContext2D, scratch:HTMLCanvasElement,
-  art:Record<string,HTMLImageElement>, X:number,Y:number,tile:number) {
-  if(X>x+220 || X+tile<x-110 || Y>y+195 || Y+tile<y-80)return;
-  terraces(g,scratch,[paddy],art);
+  art:Record<string,HTMLImageElement>, X:number,Y:number,tile:number, term:Term='first') {
+  if(!paddyOnTile(X,Y,tile))return;
+  terraces(g,scratch,[paddy],art,term);
   g.save();
   g.translate(x,y);
   const race=new Path2D();
