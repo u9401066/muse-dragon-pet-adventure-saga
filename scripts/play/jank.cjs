@@ -1,0 +1,20 @@
+// GAME=<網址> [SLOW=4] [DPR=2] node jank.cjs　量換地圖時主執行緒卡多久：CPU 放慢 4 倍，錄 profile，列出每一段超過 50 毫秒的卡頓和裡面最花時間的函式
+const {chromium}=require('playwright'),fs=require('fs');const R=require('path').resolve(__dirname,'../..')+'/';const J=f=>JSON.parse(fs.readFileSync(R+f));
+(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader']});
+const c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,deviceScaleFactor:+(process.env.DPR||2)}),p=await c.newPage();p.setDefaultTimeout(30000);p.on('pageerror',e=>console.log('ERR',e.message.slice(0,150)));
+const d=J('dev-saves/newbie.json'),g0=J('src/content/story/ch-g0-last-line.json');d.player.mapPos={zone:'kingdom',at:[590,1106.6]};d.settings.encounters=false;d.progress.explored={everlight:[[1,1]],'three-lamps-harbor':[[1,1]]};
+d.dragon.lastTick=d.sync.updatedAt=new Date().toISOString();d.progress.flags.push('tip-walk');d.progress.story['ch-g0-last-line']={beat:0,at:null,ending:Object.values(g0.nodes).find(n=>n.type==='ending').endingId,turns:[]};
+await p.goto(process.env.GAME);await p.evaluate(s=>localStorage.setItem('dragon-book-1',JSON.stringify(s)),d);await p.reload();
+await p.evaluate(()=>{window.lt=[];new PerformanceObserver(l=>{for(const e of l.getEntries())lt.push([Math.round(e.startTime),Math.round(e.duration)])}).observe({entryTypes:['longtask']})});
+const cdp=await c.newCDPSession(p);await p.waitForTimeout(3000);await cdp.send('Emulation.setCPUThrottlingRate',{rate:+(process.env.SLOW||4)});await cdp.send('Profiler.enable');await cdp.send('Profiler.setSamplingInterval',{interval:500});
+const step=async(name,act,done)=>{await p.evaluate(()=>{lt.length=0});await cdp.send('Profiler.start');const t=Date.now();await act();await done();const ms=Date.now()-t;await p.waitForTimeout(1500);const{profile}=await cdp.send('Profiler.stop');
+ const l=await p.evaluate(()=>lt.slice());const self=new Map(),N=new Map(profile.nodes.map(n=>[n.id,n]));profile.samples.forEach((id,i)=>{const n=N.get(id),f=n.callFrame;const k=f.functionName+' '+f.url.split('/').pop().slice(0,16)+':'+f.lineNumber+':'+f.columnNumber;self.set(k,(self.get(k)||0)+(profile.timeDeltas[i]||0)/1000)});
+ console.log(`== ${name} 共 ${ms}ms；長工作 ${l.length} 段，合計 ${l.reduce((a,x)=>a+x[1],0)}，最長 ${l.map(x=>x[1]).sort((a,b)=>b-a).slice(0,8)}`);
+ for(const[k,v]of[...self].filter(([k])=>!/^\((idle|program)/.test(k)).sort((a,b)=>b[1]-a[1]).slice(0,14))console.log('  ',v.toFixed(0).padStart(6),k);fs.writeFileSync(`${name}.cpuprofile`,JSON.stringify(profile))};
+const btn=t=>p.locator('button').filter({hasText:t}).first();
+await step('開存檔進大地圖',()=>p.locator('.book .go').first().click(),async()=>{const g=p.getByRole('button',{name:'接著走'}),m=btn(/^地圖$/);await g.or(m).first().waitFor();if(await g.count())await g.first().tap();await m.waitFor()});
+await p.waitForTimeout(800);
+await step('走進三燈港',()=>btn(/^走進/).tap(),()=>btn(/^離開$/).waitFor());
+await step('離開三燈港',()=>btn(/^離開$/).tap(),()=>btn(/^走進/).waitFor());
+await step('再走進三燈港',()=>btn(/^走進/).tap(),()=>btn(/^離開$/).waitFor());
+await b.close()})().catch(e=>{console.log('壞',e.message.slice(0,300));process.exit(1)});

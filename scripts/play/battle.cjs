@@ -98,9 +98,8 @@ async function play(browser, id) {
     // 動手題隨機排在第 2、3、5 題；檢查時讓它一定排在前面，才不會沒遇到就打完。不可以固定成同一個數：引擎的圖檔編號也用亂數，會撞在一起
     if (kind.hands) await p.evaluate(() => { window.realRandom ??= Math.random; Math.random = () => window.realRandom() * 0.33; });
     await kind.enter(k); await (kind.road ? k.b('迎戰') : k.open()).waitFor(); await k.wait(300);
-    if (kind.hands) await p.evaluate(() => { Math.random = window.realRandom; });
   };
-  const begin = async () => { await (kind.road ? k.b('迎戰') : k.open()).click(); await p.locator('.battle .prompt').waitFor(); await k.wait(400); };
+  const begin = async () => { await (kind.road ? k.b('迎戰') : k.open()).click(); await p.locator('.battle .prompt').waitFor(); await k.wait(400); if (kind.hands) await p.evaluate(() => { Math.random = window.realRandom; }); };
   const fighting = async () => !!await p.locator('.battle').count();
   /** 現場出的題不在題庫裡：從畫面元件讀這一題的答案，只給試玩用 */
   const right = () => p.evaluate(() => {

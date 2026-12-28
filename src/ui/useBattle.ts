@@ -1,7 +1,6 @@
 /** 一場戰鬥的前後：開戰前存檔、旅途用品、落敗後去哪裡。戰鬥本身在 engine/duel.ts 與 battle/useBout.ts */
 import { useRef, useState, type RefObject } from 'react';
 import { REGALIA, regaliaState } from '../engine/regalia.ts';
-import type { RoadWatch } from '../../assets/battle/encounters/road.ts';
 import type { Question, Zone } from '../content/schema.ts';
 import { attuned, breathOf, BREATHS, forceOf, vigor, type Breath } from '../engine/breath.ts';
 import { crestOf } from '../engine/crest.ts';
@@ -27,16 +26,16 @@ export const teamFor = (save: SaveData, id: string): Team => ({ perks: perksIn(s
 type Trip = {
   world: World | null; stage: RefObject<HTMLDivElement | null>; book: RefObject<Book | null>; zone: Zone;
   /** 大地圖上的位置與路上的遭遇 */
-  at: RefObject<[number, number]>; road: RefObject<RoadWatch | null>;
+  at: RefObject<[number, number]>;
   act: (a: GameAction) => Result; tell: (text: string) => void; mark: () => void; show: (o: Overlay | null) => void;
-  goZone: (z: Zone, from: [number, number] | null) => void; fetchZone: (z: Zone) => Promise<void>;
+  goZone: (z: Zone, from: [number, number] | null) => void; fetchZone: (z: Zone) => Promise<void>; moveTo: (z: Zone) => void;
   /** 先備好內容與圖再繼續 */
   ready: (job: () => Promise<unknown>, then: () => void) => void;
   /** 劇本停在哪裡、從那裡接著走 */
   stand: (id: string) => { at: string | null }; resume: (id: string, at?: string) => Overlay | null;
 };
 
-export function useBattle({ world, stage, book, zone, at, road, act, tell, mark, show, goZone, fetchZone, ready, stand, resume }: Trip) {
+export function useBattle({ world, stage, book, zone, at, act, tell, mark, show, goZone, fetchZone, moveTo, ready, stand, resume }: Trip) {
   /** 營火旁找來的幫手，只幫下一場 */
   const helper = useRef<string | null>(null);
   /** 這一場用掉的旅途用品：贏了才真的扣，輸了或中途關掉就和開戰前一樣 */
@@ -58,9 +57,8 @@ export function useBattle({ world, stage, book, zone, at, road, act, tell, mark,
   const retreat = () => {
     const [x, y] = at.current, away = (z: Zone) => { const p = gateOf(z); return Math.hypot(p[0] - x, p[1] - y); };
     const near = towns.filter((z) => z.home || visited(z, book.current!.save.progress)).sort((a, b) => away(a) - away(b))[0]!;
-    mark(); at.current = gateOf(near);
-    road.current?.arrive(at.current);
-    ready(() => fetchZone(near), () => rest(near));
+    mark();
+    ready(() => fetchZone(near), () => { moveTo(near); rest(near); });
   };
   const fight = (f: Fight) => {
     const { progress, dragon } = book.current!.save, foe = rival(f, book.current!.save);
