@@ -1,0 +1,9 @@
+{
+  "zone": "sealed-library",
+  "houses": [
+    {"art":"wood/side-a","at":[4,-2],"flip":true},
+    {"art":"wood/side-b","at":[12,26]}
+  ],
+  "folk": [],
+  "groups": []
+}

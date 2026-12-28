@@ -45,8 +45,9 @@ export const borrowed: Readonly<Record<string, readonly Piece[]>> = {
   ...region('wind', [thatch, vacant, long, slate], [thatch, vacant], [vacant, slate], store),
   ...region('river', [thatch, rose, long, slate], [rose, thatch], [vacant, slate], stable),
   ...region('bay', [quay, fisher, long, slate], [fisher, quay], [vacant, fisher], stable),
-  // 銀脊山脈的雪天版還沒有圖，只有臨街、連排與後排
+  // 銀脊山脈的雪天版還沒有圖。借積雪的石屋、穀倉和圓頂屋
   'ridge/front-a-snow': one(cottage), 'ridge/front-b-snow': one(barn), 'ridge/front-c-snow': one(dome), 'ridge/front-d-snow': one(cottage, { flip: true }),
+  'ridge/side-a-snow': one(cottage, { k: 0.8 }), 'ridge/side-b-snow': one(dome, { k: 0.8, flip: true }), 'ridge/empty-a-snow': one(barn), 'ridge/empty-b-snow': one(barn, { flip: true }),
   'ridge/row-a-snow': row(cottage, barn, cottage), 'ridge/row-b-snow': row(barn, cottage, barn), 'ridge/back-a-snow': back(cottage, barn, dome), 'ridge/back-b-snow': back(barn, cottage, barn),
 };
 

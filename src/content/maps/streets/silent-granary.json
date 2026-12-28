@@ -1,0 +1,10 @@
+{
+  "zone": "silent-granary",
+  "houses": [
+    {"art":"ridge/side-b-snow","at":[5,-1]},
+    {"art":"ridge/empty-a-snow","at":[7,0]},
+    {"art":"ridge/side-b-snow","at":[10,-1]}
+  ],
+  "folk": [],
+  "groups": []
+}

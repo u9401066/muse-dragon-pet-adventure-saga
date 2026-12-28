@@ -1,0 +1,15 @@
+{
+  "zone": "late-pear",
+  "houses": [
+    {"art":"river/side-b","at":[1,-2],"flip":true},
+    {"art":"river/empty-b","at":[3,-1]},
+    {"art":"river/side-a","at":[14,-2]},
+    {"art":"river/front-c","at":[16,-1]},
+    {"art":"river/side-a","at":[21,-2],"flip":true},
+    {"art":"river/side-b","at":[23,-2]},
+    {"art":"river/shed","at":[1,31]},
+    {"art":"river/empty-a","at":[3,31]}
+  ],
+  "folk": [],
+  "groups": []
+}

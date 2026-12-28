@@ -1,0 +1,21 @@
+{
+  "zone": "crossroads-inn",
+  "houses": [
+    {"art":"wood/front-a","at":[3,-1]},
+    {"art":"wood/side-b","at":[14,-2]},
+    {"art":"wood/side-b","at":[1,-1]},
+    {"art":"wood/empty-a","at":[7,0]},
+    {"art":"wood/shed","at":[8,22]},
+    {"art":"wood/front-c","at":[12,22]},
+    {"art":"wood/side-a","at":[15,21]}
+  ],
+  "folk": [
+    {"look":"flax","at":[12,6],"path":[[12,9],[10,6]]},
+    {"look":"apron","at":[3,11],"path":[[10,11]]},
+    {"look":"indigo","at":[11,19],"path":[[11,12]]}
+  ],
+  "groups": [
+    {"art":"common/folk-03","at":[6,6],"flip":true},
+    {"art":"common/folk-04","at":[16,9]}
+  ]
+}

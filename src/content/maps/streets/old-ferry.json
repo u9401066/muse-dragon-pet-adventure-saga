@@ -1,0 +1,13 @@
+{
+  "zone": "old-ferry",
+  "houses": [
+    {"art":"river/side-b","at":[13,-2],"flip":true},
+    {"art":"river/empty-a","at":[16,0]},
+    {"art":"river/side-b","at":[22,-1],"flip":true},
+    {"art":"river/side-a","at":[27,-1]},
+    {"art":"river/shed","at":[23,30]},
+    {"art":"river/empty-b","at":[14,31]}
+  ],
+  "folk": [],
+  "groups": []
+}

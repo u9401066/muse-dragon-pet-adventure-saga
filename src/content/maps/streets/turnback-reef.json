@@ -1,0 +1,14 @@
+{
+  "zone": "turnback-reef",
+  "houses": [
+    {"art":"bay/side-a","at":[18,-2]},
+    {"art":"bay/empty-a","at":[3,0]},
+    {"art":"bay/side-b","at":[6,-1],"flip":true},
+    {"art":"bay/shed","at":[25,0]},
+    {"art":"bay/side-b","at":[27,-1]},
+    {"art":"bay/front-a","at":[28,11]},
+    {"art":"bay/side-a","at":[31,10]}
+  ],
+  "folk": [],
+  "groups": []
+}

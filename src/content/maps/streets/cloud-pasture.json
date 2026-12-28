@@ -1,0 +1,17 @@
+{
+  "zone": "cloud-pasture",
+  "houses": [
+    {"art":"wind/side-a","at":[23,-2]},
+    {"art":"wind/front-c","at":[25,-1]},
+    {"art":"wind/side-b","at":[5,-1]},
+    {"art":"wind/front-a","at":[5,31]}
+  ],
+  "folk": [
+    {"look":"flax","at":[12,6],"path":[[12,13],[12,3]]},
+    {"look":"apron","at":[22,11],"path":[[17,11],[25,11]]},
+    {"look":"indigo","at":[16,18],"path":[[21,18],[12,18]]}
+  ],
+  "groups": [
+    {"art":"common/folk-09","at":[27,29],"flip":true}
+  ]
+}

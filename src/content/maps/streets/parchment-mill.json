@@ -1,0 +1,22 @@
+{
+  "zone": "parchment-mill",
+  "houses": [
+    {"art":"wood/side-b","at":[18,0]},
+    {"art":"wood/empty-a","at":[0,18],"flip":true},
+    {"art":"wood/shed","at":[29,18]},
+    {"art":"wood/front-c","at":[12,28]},
+    {"art":"wood/side-a","at":[18,27]},
+    {"art":"wood/front-d","at":[25,28]},
+    {"art":"wood/front-b","at":[28,28]}
+  ],
+  "folk": [
+    {"look":"flax","at":[16,6],"path":[[16,13],[16,3]]},
+    {"look":"apron","at":[7,9],"path":[[11,9]]},
+    {"look":"indigo","at":[15,15],"path":[[15,8],[21,15]]},
+    {"look":"apron","at":[24,12],"path":[[22,12]]}
+  ],
+  "groups": [
+    {"art":"common/folk-09","at":[22,11],"flip":true},
+    {"art":"common/folk-10","at":[7,12]}
+  ]
+}

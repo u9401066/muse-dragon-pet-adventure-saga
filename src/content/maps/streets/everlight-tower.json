@@ -1,0 +1,12 @@
+{
+  "zone": "everlight-tower",
+  "houses": [
+    {"art":"city/row-a","at":[12,0]},
+    {"art":"city/field-c","at":[20,-1],"flip":true},
+    {"art":"city/front-b","at":[2,27]},
+    {"art":"city/empty-a","at":[5,27]},
+    {"art":"city/empty-b","at":[18,27]}
+  ],
+  "folk": [],
+  "groups": []
+}

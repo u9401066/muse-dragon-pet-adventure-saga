@@ -10,14 +10,15 @@ import { files as streetFiles } from '../src/content/maps/streets/index.ts';
 import { files as mapFiles } from '../src/content/maps/index.ts';
 import { streetSchema, zoneSchema } from '../src/content/schema.ts';
 import { isBlocked, TILE } from '../src/engine/map.ts';
-import { about, cellsOf, COMPANIES, CROWD, faults, homesSeen, inside, kindOf, mayBuild, peopleIn, PLANS, porchOf, touching } from '../src/engine/streets.ts';
+import { about, cellsOf, COMPANIES, CROWD, faults, homesSeen, inside, kindOf, mayBuild, peopleIn, PLANS, porchOf, spareOf, touching } from '../src/engine/streets.ts';
 import { cut } from '../src/ui/world/board.ts';
 
 const zones = new Map(mapFiles.map((f) => zoneSchema.parse(f)).map((z) => [z.id, z]));
 const streets = streetFiles.map((f) => streetSchema.parse(f));
 
 test('背景房屋不佔可走的格子、不擋門口與任何任務物件，相鄰的不重複', () => {
-  expect(streets.map((s) => s.zone).sort()).toEqual(['everlight', 'everlight-eastgate', 'everlight-market', 'everlight-oldwall', 'lamp-harbor-hill', 'lamp-harbor-quay', 'millstone']);
+  // 排進規劃的每一個地區都要有街景，一個都不能少
+  expect(streets.map((s) => s.zone).sort()).toEqual(Object.keys(PLANS).sort());
   for (const s of streets) {
     const zone = zones.get(s.zone)!;
     expect(faults(zone, s.houses, keepOf(zone))).toEqual([]);
@@ -26,9 +27,27 @@ test('背景房屋不佔可走的格子、不擋門口與任何任務物件，�
   }
 });
 
-test('間數照 docs/world-scale.md 與 docs/town-renewal.md：石磨鎮 37、長明城 60、魚市大街 36、坡上街 29，長明城三區 32、32、26', () => {
+test('間數照 docs/world-scale.md 與 docs/town-renewal.md 的表', () => {
   const count = Object.fromEntries(streets.map((s) => [s.zone, homesSeen(zones.get(s.zone)!, s.houses)]));
-  expect(count).toEqual({ millstone: 37, everlight: 60, 'everlight-market': 32, 'everlight-eastgate': 32, 'everlight-oldwall': 26, 'lamp-harbor-quay': 36, 'lamp-harbor-hill': 29 });
+  expect(count).toEqual({
+    millstone: 37, everlight: 60, 'everlight-market': 32, 'everlight-eastgate': 32, 'everlight-oldwall': 26, 'lamp-harbor-quay': 36, 'lamp-harbor-hill': 29,
+    'three-lamps-harbor': 20, 'north-store': 40, greyford: 40, 'seven-wells': 30, 'crossroads-inn': 10, 'cloud-pasture': 9, 'east-post': 9, 'old-ferry': 8, 'late-pear': 14, 'parchment-mill': 11, 'sealed-library': 6, 'silent-granary': 9, 'turnback-reef': 11,
+    'tide-tower': 12, 'road-tower': 8, 'book-tower': 9, 'scale-tower': 10, 'star-tower': 14, 'everlight-tower': 12, 'tower-square': 12,
+  });
+});
+
+test('同一塊地在不同年級是兩張地圖，房子要一模一樣', () => {
+  for (const [id, { twin }] of Object.entries(PLANS)) if (twin) expect(streets.find((s) => s.zone === id)!.houses).toEqual(streets.find((s) => s.zone === twin)!.houses);
+});
+
+test('雪地只用積雪的房子，還沒畫好的大圖留著空地', () => {
+  for (const s of streets) {
+    const zone = zones.get(s.zone)!, spare = spareOf(s.zone).map((c) => c.join());
+    if (PLANS[s.zone]!.snow) expect(s.houses.filter((h) => !h.art.endsWith('-snow'))).toEqual([]);
+    expect(s.houses.filter((h) => [...cellsOf(h)].some((c) => spare.includes(c.join())))).toEqual([]);
+    // 留的地不可以佔到走得到的格子，以後放上大圖才不會改變通行
+    for (const [c, r] of spareOf(s.zone)) if (inside(zone, c, r)) expect(mayBuild(zone, c, r), `${s.zone} ${c},${r}`).toBe(true);
+  }
 });
 
 test('每個代號都有圖，進那張地圖以前就會載入', () => {
@@ -75,7 +94,8 @@ test('路人不擋路、不佔任務位置，同一組只出現一次，早晚�
     expect(Math.abs(out(22).all - day * 0.2)).toBeLessThanOrEqual(1.5);
     expect([out(22).stalls, out(12, true).stalls]).toEqual([0, 0]);
   }
-  for (const id of ['everlight-tower', 'tower-square', 'late-pear']) expect(peopleIn(arrange(zones.get(id)!))).toBe(0);
+  // 白掉的塔、沒醒的村子、沒有人住的地方，街上不可以多出人來
+  for (const id of ['everlight-tower', 'tower-square', 'late-pear', 'greyford', 'silent-granary', 'old-ferry', 'sealed-library', 'turnback-reef']) expect(peopleIn(streets.find((s) => s.zone === id)!)).toBe(0);
 });
 
 test('每個地區都排得出來，結果每次相同，不蓋在水上、路上或出城的路旁', () => {

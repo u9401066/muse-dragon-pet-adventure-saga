@@ -1,0 +1,24 @@
+{
+  "zone": "tide-tower",
+  "houses": [
+    {"art":"bay/side-b","at":[5,-3]},
+    {"art":"bay/side-a","at":[7,-3]},
+    {"art":"bay/front-d","at":[14,-2]},
+    {"art":"bay/side-a","at":[17,-3],"flip":true},
+    {"art":"bay/side-a","at":[3,-2]},
+    {"art":"bay/empty-a","at":[19,-1]},
+    {"art":"bay/side-b","at":[22,-1],"flip":true},
+    {"art":"bay/shed","at":[-2,3]},
+    {"art":"bay/side-a","at":[0,2],"flip":true},
+    {"art":"bay/side-a","at":[27,4],"flip":true}
+  ],
+  "folk": [
+    {"look":"flax","at":[9,5],"path":[[16,5],[6,5]]},
+    {"look":"apron","at":[17,10],"path":[[17,14]]},
+    {"look":"indigo","at":[7,14],"path":[[11,14]]}
+  ],
+  "groups": [
+    {"art":"common/folk-09","at":[26,9],"flip":true},
+    {"art":"common/folk-12","at":[9,10]}
+  ]
+}

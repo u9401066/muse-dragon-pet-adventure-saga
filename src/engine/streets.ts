@@ -80,12 +80,13 @@ export function touching(a: House, b: House): boolean {
  * 回傳看得懂的說明，沒有問題就是空的。
  */
 export function faults(zone: Zone, houses: readonly House[], keep: readonly Cell[]): string[] {
-  const out: string[] = [], used = new Map<string, number>();
+  const out: string[] = [], used = new Map<string, number>(), spare = new Set(spareOf(zone.id).map((c) => c.join()));
   for (const [i, h] of houses.entries()) {
     const name = `第 ${i + 1} 間 ${h.art} ${h.at.join(',')}`;
     for (const [c, r] of cellsOf(h)) {
       const key = `${c},${r}`;
       if (!mayBuild(zone, c, r)) out.push(`${name}：${key} 不能蓋房子`);
+      if (spare.has(key)) out.push(`${name}：${key} 留給還沒畫好的圖`);
       if (used.has(key)) out.push(`${name}：${key} 和第 ${used.get(key)! + 1} 間重疊`);
       used.set(key, i);
     }
@@ -96,26 +97,36 @@ export function faults(zone: Zone, houses: readonly House[], keep: readonly Cell
 }
 
 /** 每個地方蓋成什麼樣子：哪一區的圖、一共要看得到幾間（docs/world-scale.md 第五節）、每個畫面多幾個路人 */
-export interface Plan { region: 'city' | 'ridge' | 'wood' | 'wind' | 'river' | 'bay'; snow?: true; /** 連原有的建築一共幾間 */ goal?: number; /** 或在原有的建築以外再加幾間 */ more?: number; /** 空屋佔幾成 */ empty: number; /** 一個畫面多幾個路人 */ folk: number }
+export interface Plan { region: 'city' | 'ridge' | 'wood' | 'wind' | 'river' | 'bay'; snow?: true; /** 連原有的建築一共幾間 */ goal?: number; /** 或在原有的建築以外再加幾間 */ more?: number; /** 空屋佔幾成 */ empty: number; /** 一個畫面多幾個路人 */ folk: number; /** 一排房子最寬連幾格，再寬就斷開。不寫是 9 */ line?: number; /** 房子照抄另一張地圖：同一塊地在不同年級是兩張地圖 */ twin?: string; /** 留給還沒畫好的大圖：左上角、寬、深 */ spare?: readonly (readonly [number, number, number, number])[] }
 export const PLANS: Readonly<Record<string, Plan>> = {
   everlight: { region: 'city', goal: 60, empty: 0.3, folk: 5 },
   // 長明城的三個城區
   'everlight-market': { region: 'city', goal: 32, empty: 0.12, folk: 5 }, 'everlight-eastgate': { region: 'city', goal: 32, empty: 0.12, folk: 4 }, 'everlight-oldwall': { region: 'city', goal: 26, empty: 0.3, folk: 1.5 },
-  'everlight-tower': { region: 'city', more: 6, empty: 0.3, folk: 0 }, 'tower-square': { region: 'city', more: 6, empty: 0.3, folk: 0 },
-  millstone: { region: 'ridge', goal: 37, empty: 0.12, folk: 2.5 }, 'seven-wells': { region: 'ridge', goal: 30, empty: 0.12, folk: 2.5 },
-  'north-store': { region: 'ridge', snow: true, goal: 40, empty: 0.12, folk: 2.5 }, greyford: { region: 'ridge', snow: true, goal: 40, empty: 0.3, folk: 0 },
-  'scale-tower': { region: 'ridge', more: 4, empty: 0.12, folk: 1 }, 'silent-granary': { region: 'ridge', snow: true, more: 2, empty: 0.3, folk: 0 },
-  'star-tower': { region: 'wind', snow: true, more: 4, empty: 0.12, folk: 1 }, 'cloud-pasture': { region: 'wind', more: 4, empty: 0.12, folk: 1 },
-  'crossroads-inn': { region: 'wood', goal: 10, empty: 0.12, folk: 1.5 }, 'parchment-mill': { region: 'wood', more: 4, empty: 0.12, folk: 1 },
-  'book-tower': { region: 'wood', more: 4, empty: 0.12, folk: 1 }, 'sealed-library': { region: 'wood', more: 2, empty: 0.3, folk: 0 },
-  'late-pear': { region: 'river', goal: 14, empty: 0.3, folk: 0 }, 'road-tower': { region: 'river', more: 4, empty: 0.12, folk: 1 },
-  'east-post': { region: 'river', more: 3, empty: 0.12, folk: 1 }, 'old-ferry': { region: 'river', more: 3, empty: 0.3, folk: 0 },
-  'three-lamps-harbor': { region: 'bay', goal: 30, empty: 0.12, folk: 2.5 }, 'tide-tower': { region: 'bay', more: 4, empty: 0.12, folk: 1 },
+  // 同一塊地，國一先後是兩張地圖：房子要一模一樣，才不會有一天忽然少了五間。塔前要莊重，不放路人
+  'everlight-tower': { region: 'city', more: 6, empty: 0.3, folk: 0, twin: 'tower-square' }, 'tower-square': { region: 'city', more: 6, empty: 0.3, folk: 0, line: 6 },
+  millstone: { region: 'ridge', goal: 37, empty: 0.12, folk: 2.5 },
+  // 從前一百多戶，現在四十八戶：房子多、關著的多、街上的人少。舊坑口右邊留給廢石堆
+  'seven-wells': { region: 'ridge', goal: 30, empty: 0.4, folk: 1.6, line: 7, spare: [[9, 2, 3, 2]] },
+  // 進鎮的路兩邊留給一排糧倉和空馬廄
+  'north-store': { region: 'ridge', snow: true, goal: 40, empty: 0.2, folk: 2, line: 8, spare: [[14, 21, 8, 3], [0, 22, 6, 3]] },
+  // 四十戶都在，街上沒有不認識的人
+  greyford: { region: 'ridge', snow: true, goal: 40, empty: 0.3, folk: 0, line: 7 },
+  'scale-tower': { region: 'ridge', more: 6, empty: 0.12, folk: 1, line: 6 }, 'silent-granary': { region: 'ridge', snow: true, more: 3, empty: 0.3, folk: 0, line: 6 },
+  'star-tower': { region: 'wind', snow: true, goal: 14, empty: 0.12, folk: 1, line: 6 }, 'cloud-pasture': { region: 'wind', more: 4, empty: 0.12, folk: 0.5, line: 5 },
+  'crossroads-inn': { region: 'wood', goal: 10, empty: 0.12, folk: 1.5, line: 6 }, 'parchment-mill': { region: 'wood', goal: 11, empty: 0.12, folk: 1, line: 6 },
+  'book-tower': { region: 'wood', goal: 9, empty: 0.12, folk: 1, line: 6 }, 'sealed-library': { region: 'wood', more: 2, empty: 0.3, folk: 0, line: 4 },
+  // 還沒醒的人不可以站在街上
+  'late-pear': { region: 'river', goal: 14, empty: 0.3, folk: 0, line: 5 }, 'road-tower': { region: 'river', more: 4, empty: 0.12, folk: 0.6, line: 5 },
+  'east-post': { region: 'river', goal: 9, empty: 0.12, folk: 0.4, line: 5 }, 'old-ferry': { region: 'river', goal: 8, empty: 0.3, folk: 0, line: 4 },
+  'three-lamps-harbor': { region: 'bay', goal: 20, empty: 0.12, folk: 2.5, line: 7 }, 'tide-tower': { region: 'bay', goal: 12, empty: 0.12, folk: 1, line: 6 },
   // 三燈港的兩個城區
   'lamp-harbor-quay': { region: 'bay', goal: 36, empty: 0.12, folk: 4 }, 'lamp-harbor-hill': { region: 'bay', goal: 29, empty: 0.12, folk: 2 },
-  'turnback-reef': { region: 'bay', more: 2, empty: 0.12, folk: 0 },
-  // 長明塔前的兩張要莊重，不放路人。東橋遺址、雷痕崖、梨坡關、風鈴哨塔、晚鐘號只補外框，要保持空
+  'turnback-reef': { region: 'bay', goal: 11, empty: 0.12, folk: 0, line: 5 },
+  // 東橋遺址、雷痕崖、梨坡關、風鈴哨塔、晚鐘號只補外框，要保持空
 };
+
+/** 留給還沒畫好的大圖的格子：不蓋房子，也不可以被前面的房子遮住 */
+export const spareOf = (zone: string): Cell[] => (PLANS[zone]?.spare ?? []).flatMap(([c, r, w, d]) => Array.from({ length: w * d }, (_, i): Cell => [c + i % w, r + Math.floor(i / w)]));
 
 /** 每張地圖最多幾個路人 */
 export const CROWD = 24;

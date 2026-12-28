@@ -14,7 +14,7 @@ import { stones } from '../src/content/stones.json';
 import type { Street, Zone, ZoneObject } from '../src/content/schema.ts';
 import { reachable } from '../src/engine/map.ts';
 import { plotObject } from '../src/engine/plots.ts';
-import { cellsOf, COMPANIES, faults, hides, homesIn, homesSeen, KINDS, kindOf, mayBuild, mostFolk, peopleIn, PLANS, porchOf, SIDE, SKYLINE, SOUTH, touching, type Cell, type House } from '../src/engine/streets.ts';
+import { cellsOf, COMPANIES, faults, hides, homesIn, homesSeen, KINDS, kindOf, mayBuild, mostFolk, peopleIn, PLANS, porchOf, SIDE, SKYLINE, SOUTH, spareOf, touching, type Cell, type House } from '../src/engine/streets.ts';
 import { mends, plotAt, quests, traceFiles, zones } from '../src/ui/content.ts';
 
 const between = ([a, b]: Cell, [c, d]: Cell): Cell[] => { const n = Math.max(Math.abs(c - a), Math.abs(d - b), 1); return Array.from({ length: n + 1 }, (_, i) => [Math.round(a + (c - a) * i / n), Math.round(b + (d - b) * i / n)]); };
@@ -36,6 +36,7 @@ export function keepOf(zone: Zone): Cell[] {
   for (const t of traceFiles.filter((f) => f.zone === zone.id).flatMap((f) => f.traces)) if (!t.room && t.at) keep.push(t.at);
   for (const m of mends) if (m.zone === zone.id) keep.push(...[m, ...m.extras].map((o): Cell => [o.at[0], o.at[1]]));
   for (const s of stones) if (s.zone === zone.id) keep.push([s.at[0]!, s.at[1]!]);
+  keep.push(...spareOf(zone.id));
   return keep;
 }
 /** 路面也不讓房子蓋住，走在街上才看得到自己 */
@@ -51,16 +52,20 @@ function houses(zone: Zone): House[] {
   const cols = zone.rows[0]!.length, rows = zone.rows.length, here = [...seen].map((k) => k.split(',').map(Number) as [number, number]);
   const own = zone.objects.filter((o) => o.kind === 'building').map((o) => ({ x: o.at[0] + (o.size?.[0] ?? 1) / 2, y: o.at[1] + (o.size?.[1] ?? 1), n: 1 }));
   const goal = Math.max(0, (plan.goal ?? own.length + (plan.more ?? 0)) - homesSeen(zone, []));
-  const variants = (kind: string): string[] => ['-a', '-b', '-c', '-d', ''].map((v) => `${plan.region}/${kind}${v}`).flatMap((c) => (plan.snow && hasArt(`ridge/${c.split('/')[1]}-snow`) ? [`ridge/${c.split('/')[1]}-snow`] : hasArt(c) ? [c] : []));
-  const out: House[] = [], used = new Map<string, number>(), taken = new Set<string>();
+  const variants = (kind: string): string[] => ['-a', '-b', '-c', '-d', ''].map((v) => `${plan.region}/${kind}${v}`).flatMap((c) => { const art = plan.snow ? `ridge/${c.split('/')[1]}-snow` : c; return hasArt(art) ? [art] : []; }); // 雪地只用積雪的圖，綠藤和稻田不可以出現
+  const out: House[] = [], used = new Map<string, number>(), taken = new Set<string>(), spare = new Set(spareOf(zone.id).map((c) => c.join()));
 
+  /** 一個畫面裡已經有幾間一模一樣的 */
+  const alike = (h: House) => out.filter((o) => o !== h && faceOf(o.art) === faceOf(h.art) && Math.abs(o.at[0] - h.at[0]) < 8 && Math.abs(o.at[1] - h.at[1]) < 9).length;
   /** 同一種裡挑一張：不和鄰居一樣，而且用得最少的 */
   const pick = (kind: string, at: [number, number]): House | null => {
     const list = variants(kind).map((art) => ({ art, at })).filter((h) => !out.some((o) => faceOf(o.art) === faceOf(h.art) && touching(o, h)));
-    list.sort((a, b) => (used.get(a.art) ?? 0) - (used.get(b.art) ?? 0) || hash(...at, a.art.length, a.art.charCodeAt(a.art.length - 1)) - hash(...at, b.art.length, b.art.charCodeAt(b.art.length - 1)));
+    // 小地方房子少，一眼看得完：附近有同一款的也排後面
+    const twins = plan.line ? new Map(list.map((h) => [h.art, alike(h)])) : null;
+    list.sort((a, b) => (twins ? twins.get(a.art)! - twins.get(b.art)! : 0) || (used.get(a.art) ?? 0) - (used.get(b.art) ?? 0) || hash(...at, a.art.length, a.art.charCodeAt(a.art.length - 1)) - hash(...at, b.art.length, b.art.charCodeAt(b.art.length - 1)));
     return list[0] ?? null;
   };
-  const put = (h: House) => { out.push(hash(...h.at, 5) < 0.45 ? { ...h, flip: true } : h); used.set(h.art, (used.get(h.art) ?? 0) + 1); for (const c of cellsOf(h)) taken.add(c.join()); };
+  const put = (h: House) => { out.push(hash(...h.at, 5) < 0.45 ? { ...h, flip: true } : h); used.set(h.art, (used.get(h.art) ?? 0) + 1); for (const c of cellsOf(h)) taken.add(c.join()); for (const b of views(h)) b.n += kindOf(h.art).homes; };
 
   /** 每一種可以放的位置先算好，離人走得到的地方有多遠也先量 */
   const sites = (['front', 'side', 'row', 'back', 'shed', 'wall', 'alley', 'field'] as const).flatMap((kind) => {
@@ -69,7 +74,7 @@ function houses(zone: Zone): House[] {
     const [w, d] = KINDS[kind]!.size, list: { h: House; cells: string[]; kind: typeof kind; at: [number, number]; far: number; faces: number }[] = [];
     for (let r = -SKYLINE; r + d <= rows + SOUTH; r++) for (let c = -SIDE; c + w <= cols + SIDE; c++) {
       const h: House = { art, at: [c, r] };
-      if (![...cellsOf(h)].every(([x, y]) => mayBuild(zone, x, y)) || clear.some(([x, y]) => hides(h, x, y))) continue;
+      if (![...cellsOf(h)].every(([x, y]) => mayBuild(zone, x, y) && !spare.has(`${x},${y}`)) || clear.some(([x, y]) => hides(h, x, y))) continue;
       const far = Math.min(...here.map(([x, y]) => Math.max(c - x, x - (c + w - 1), 0) + Math.max(r - y, y - (r + d - 1), 0) * 0.8));
       const faces = Array.from({ length: w }, (_, i) => seen.has(`${c + i},${r + d}`)).filter(Boolean).length / w;
       list.push({ h, cells: [...cellsOf(h)].map((x) => x.join()), kind, at: [c, r], far, faces });
@@ -79,8 +84,13 @@ function houses(zone: Zone): House[] {
   /** 一個畫面（8 × 17 格）裡已經有幾間 */
   const crowd = (x: number, y: number) => [...own, ...out.map((h) => ({ x: h.at[0] + wide(h) / 2, y: footOf(h), n: kindOf(h.art).homes }))].reduce((n, o) => n + (Math.abs(o.x - x) < 4.5 && Math.abs(o.y - y) < 8 ? o.n : 0), 0);
   const want = plan.region === 'city' ? 6 : 5;
-  /** 往左右數，連在一起的有幾格寬 */
-  const run = (h: House): number => { let width = 0; const queue = [h], met = new Set<House>(); while (queue.length) { const a = queue.pop()!; width += wide(a); for (const o of out) if (!met.has(o) && o !== a && footOf(o) === footOf(a) && (o.at[0] === a.at[0] + wide(a) || a.at[0] === o.at[0] + wide(o))) { met.add(o); queue.push(o); } } return width; };
+  /** 寫了 line 的地方房子要分散：站在哪裡都看得到幾間。回傳蓋在這裡以後，有多少原本空空的位置會看到它 */
+  const bare = here.map(([x, y]) => ({ x: Math.max(0, Math.min(cols - 1, x)) + 0.5, y: y + 0.5, n: own.filter((o) => Math.abs(o.x - x - 0.5) < 4.5 && Math.abs(o.y - 1.5 - y) < 8).length }));
+  const views = (h: House) => { const x = h.at[0] + wide(h) / 2, y = footOf(h) - 1; return bare.filter((b) => Math.abs(b.x - x) < 4.5 && Math.abs(b.y - y) < 8); };
+  const fills = (h: House) => (plan.line ? Math.min(1, views(h).reduce((n, b) => n + Math.max(0, 1 - b.n / 2), 0) / 50) * 7 : 0);
+  /** 往左右數，連在一起的有幾格寬。寫了 line 的地方，只隔一棵樹也算連在一起 */
+  const slack = plan.line ? 1 : 0;
+  const run = (h: House): number => { let width = 0; const queue = [h], met = new Set<House>(); while (queue.length) { const a = queue.pop()!; width += wide(a); for (const o of out) if (!met.has(o) && o !== a && footOf(o) === footOf(a) && ((o.at[0] >= a.at[0] + wide(a) && o.at[0] <= a.at[0] + wide(a) + slack) || (a.at[0] >= o.at[0] + wide(o) && a.at[0] <= o.at[0] + wide(o) + slack))) { met.add(o); queue.push(o); } } return width; };
 
   const place = (kinds: readonly string[], enough: () => boolean, rows = Infinity) => {
     while (!enough()) {
@@ -102,8 +112,8 @@ function houses(zone: Zone): House[] {
         if (s.kind === 'alley' && !(next(h.at[0], 0) && next(h.at[0] + wide(h), 1))) continue;
         if (s.kind === 'wall' && !out.some((o) => footOf(o) === foot && across(o, h) === 0)) continue;
         const beside = out.some((o) => footOf(o) === foot && across(o, h) === 0), line = run(h), x = h.at[0] + wide(h) / 2;
-        const score = 20 - s.far * 1.5 + s.faces * 4 + (beside ? 3 : 0) - Math.max(0, line - 9) * 0.9 - Math.max(0, crowd(x, foot) + n - want) * 1.4
-          + (s.kind === 'row' ? 0.6 : s.kind === 'back' ? 3 : 0) + hash(...h.at, wide(h)) * 1.6;
+        const score = 20 - s.far * 1.5 + s.faces * 4 + (beside ? 3 : 0) - Math.max(0, line - (plan.line ?? 9)) * (plan.line ? 2.4 : 0.9) - Math.max(0, crowd(x, foot) + n - want) * 1.4
+          + (s.kind === 'row' ? 0.6 : s.kind === 'back' ? 3 : 0) + hash(...h.at, wide(h)) * 1.6 + fills(h) + (s.kind === 'front' && plan.empty >= 0.4 ? 3 : 0); // 只有正面那種寬度畫了空屋，空屋特別多的地方要多放幾間
         // 挑圖最花時間，分數夠高才挑
         if (score > top) { const picked = pick(s.kind, s.at); if (picked) { top = score; best = picked; } }
       }
@@ -119,11 +129,11 @@ function houses(zone: Zone): House[] {
   place(['field'], () => out.filter((h) => !kindOf(h.art).tall).length >= Math.ceil(goal / 18));
   place(['shed', 'wall'], () => out.length >= extra + Math.floor(goal / 5));
   // 一部分是空屋：關著窗、門口長草，散在各處
-  const singles = out.filter((h) => /\/front-/.test(h.art)).length, count = Math.min(Math.round(goal * plan.empty), Math.ceil(singles * 0.6)), order = out.map((h, i) => ({ h, i })).filter(({ h }) => /\/front-/.test(h.art)).sort((a, b) => hash(...a.h.at, 71) - hash(...b.h.at, 71));
+  const singles = out.filter((h) => /\/front-/.test(h.art)).length, count = Math.min(Math.round(goal * plan.empty), Math.ceil(singles * Math.max(0.6, plan.empty * 2))), order = out.map((h, i) => ({ h, i })).filter(({ h }) => /\/front-/.test(h.art)).sort((a, b) => hash(...a.h.at, 71) - hash(...b.h.at, 71));
   let done = 0;
   for (const { h, i } of order) {
     if (done >= count) break;
-    const art = variants('empty').filter((v) => !out.some((o) => o !== h && faceOf(o.art) === faceOf(v) && touching(o, h))).sort((a, b) => (used.get(a) ?? 0) - (used.get(b) ?? 0))[0];
+    const art = variants('empty').filter((v) => !out.some((o) => o !== h && faceOf(o.art) === faceOf(v) && touching(o, h)) && !(plan.line && alike({ ...h, art: v }) - (faceOf(h.art) === faceOf(v) ? 1 : 0) > 1)).sort((a, b) => (used.get(a) ?? 0) - (used.get(b) ?? 0))[0];
     if (!art) continue;
     out[i] = { ...h, art }; used.set(art, (used.get(art) ?? 0) + 1); done++;
   }
@@ -181,7 +191,7 @@ function folk(zone: Zone, total: number, standing: Street['groups'], blocks: rea
 
 export function arrange(zone: Zone): Street {
   if (!PLANS[zone.id]) return { zone: zone.id, houses: [], folk: [], groups: [] };
-  const blocks = houses(zone), standing = groups(zone, blocks);
+  const twin = PLANS[zone.id]!.twin, blocks = houses(twin ? zones.find((z) => z.id === twin)! : zone), standing = groups(zone, blocks);
   return { zone: zone.id, houses: blocks, folk: folk(zone, mostFolk(zone) - peopleIn({ folk: [], groups: standing }), standing, blocks), groups: standing };
 }
 /** 一筆一行，手動微調時才看得清楚 */
