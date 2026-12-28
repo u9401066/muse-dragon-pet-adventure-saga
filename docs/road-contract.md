@@ -387,7 +387,7 @@
 | 橋 | `src/content/crossings.ts` | `sites` 的座標跟著新河口改，代號不改 |
 | 水面種類 | `src/engine/creeks.ts` | 照大區與路口編號寫死，路口故事移位後逐一重看 |
 | 王國大道規則 | `src/engine/realm.ts`、`src/engine/avenue.ts`、`src/engine/bridges.ts`、`src/engine/kingdom-walk.ts`、`src/engine/ferry.ts`、`src/engine/walls.ts` | 見下一節 |
-| 畫面 | `src/ui/realm.ts`、`src/ui/road/walk.ts`、`src/ui/useTravel.ts`、`src/ui/RealmMap.tsx`、`src/ui/world/` 的 `KingdomScene.ts`、`country.ts`、`land.ts`、`ferry.ts`、`link.ts` | 多半自動跟著變，看截圖確認 |
+| 畫面 | `src/ui/realm.ts`、`src/ui/road/walk.ts`、`src/ui/useTravel.ts`、`src/ui/RealmMap.tsx`、`src/ui/world/` 的 `KingdomScene.ts`、`country.ts`、`survey.ts`、`land.ts`、`ferry.ts`、`link.ts` | 多半自動跟著變，看截圖確認 |
 | 路旁美術 | `assets/map/road051/`、`assets/map/kingdom048/`、`assets/map/banks054/`、`assets/map/atlas053/`、`assets/map/route-depth/`、`assets/map/living049/`、`assets/map/watch050/`、`assets/maps/depth/current.ts`、`assets/maps/route-land/`、`assets/maps/expedition/`、`assets/maps/turns/`、`assets/maps/grounding/`、`assets/maps/station-fit/`、`assets/maps/castle-turn/`、`assets/maps/boroughs/` | `current.ts` 寫死四條河的控制點，其他多半照路算 |
 | 遇敵 | `assets/battle/encounters/road.ts`、`assets/battle/encounters/frequency.ts` | 種類看腳下地形；`frequency.ts` 固定取樣九條路，路數變了要改 |
 | 存檔位置 | `src/save/schema.ts`、`src/save/actions.ts`、`src/ui/realm.ts` 的 `placeOf`、`roadsAt` | 見[存檔](#存檔) |

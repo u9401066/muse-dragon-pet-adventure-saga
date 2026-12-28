@@ -23,7 +23,7 @@ test.each([[true, '等一下就看得到結果'], [false, '盤子裡有水']] as
   const none = () => undefined, page = h(Journal, { head: null, tab: 'finds', here: '', save: defaultSave(), onGo: none, onLead: none, onAnswer: none, onDictate: none, onTable: none, onAgain: none } as never);
   await onPage(page, async (doc, step) => {
     await step(() => [...doc.querySelectorAll<HTMLElement>('button')].find((b) => b.textContent!.includes('水往哪裡流'))!.click());
-    for (let i = 0; i < 100 && !doc.querySelector('.sand-meter'); i++) await step(() => undefined);
+    for (const late = Date.now() + 4000; Date.now() < late && !doc.querySelector('.sand-meter');) await step(() => Bun.sleep(5)); // 沙盤另外下載，電腦忙時會晚到，照時間等
     expect(doc.querySelector('.sand-meter')!.textContent).toContain(words);
   });
 });

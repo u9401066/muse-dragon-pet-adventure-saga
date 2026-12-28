@@ -17,6 +17,7 @@ import type { SaveData } from '../save/types.ts';
 import { content, foeById, heartOf, itemById, towns } from './content.ts';
 import { billOf, gateOf, gradesFor, nextOf, prizeOf, rite, rival, startOf, type Close, type Fight, type Overlay } from './flow.ts';
 import { skillsOf } from '../engine/skilltree.ts';
+import type { Live } from './crossing.ts';
 import { bankOf, nearGrades, needPacks } from './packs.ts';
 import type { World } from './world/index.ts';
 
@@ -28,14 +29,18 @@ type Trip = {
   /** 大地圖上的位置與路上的遭遇 */
   at: RefObject<[number, number]>;
   act: (a: GameAction) => Result; tell: (text: string) => void; mark: () => void; show: (o: Overlay | null) => void;
-  goZone: (z: Zone, from: [number, number] | null) => void; fetchZone: (z: Zone) => Promise<void>; moveTo: (z: Zone) => void;
+  goZone: (z: Zone, from: [number, number] | null) => void; moveTo: (z: Zone) => void;
+  /** 路上落敗，換到鎮上 */
+  fetchZone: (z: Zone, live: Live) => Promise<void>; cross: (to: string, prepare: (live: Live) => Promise<unknown>, then: () => void) => void;
+  /** 正要換地圖就先不去了 */
+  halt: () => void;
   /** 先備好內容與圖再繼續 */
   ready: (job: () => Promise<unknown>, then: () => void) => void;
   /** 劇本停在哪裡、從那裡接著走 */
   stand: (id: string) => { at: string | null }; resume: (id: string, at?: string) => Overlay | null;
 };
 
-export function useBattle({ world, stage, book, zone, at, act, tell, mark, show, goZone, fetchZone, moveTo, ready, stand, resume }: Trip) {
+export function useBattle({ world, stage, book, zone, at, act, tell, mark, show, goZone, fetchZone, cross, halt, moveTo, ready, stand, resume }: Trip) {
   /** 營火旁找來的幫手，只幫下一場 */
   const helper = useRef<string | null>(null);
   /** 這一場用掉的旅途用品：贏了才真的扣，輸了或中途關掉就和開戰前一樣 */
@@ -58,14 +63,14 @@ export function useBattle({ world, stage, book, zone, at, act, tell, mark, show,
     const [x, y] = at.current, away = (z: Zone) => { const p = gateOf(z); return Math.hypot(p[0] - x, p[1] - y); };
     const near = towns.filter((z) => z.home || visited(z, book.current!.save.progress)).sort((a, b) => away(a) - away(b))[0]!;
     mark();
-    ready(() => fetchZone(near), () => { moveTo(near); rest(near); });
+    cross(`落敗 ${near.id}`, (live) => fetchZone(near, live), () => { moveTo(near); rest(near); });
   };
   const fight = (f: Fight) => {
     const { progress, dragon } = book.current!.save, foe = rival(f, book.current!.save);
     if (absent('dragon', progress)) { tell('小龍還躺著，不能陪你喚名。先回晚梨村看看牠。'); return; }
     if (f.curse === REGALIA && regaliaState(progress) !== 'ready') return;
     // 開戰前先存檔，寫不進去也不擋住孩子，照常會再試
-    flush(); clearTools();
+    halt(); flush(); clearTools();
     // 開場的幫助在這裡定下來；戰鬥中途關掉不會用掉餘燼
     const start = startOf(f, foe, book.current!.save, helper.current);
     ready(() => needPacks(gradesFor(foe, nearGrades(progress), book.current!.save).map(bankOf)), () => void world!.battle({ foe, scene: f.bridge ? 'east-bridge' : f.heart ? 'tower-deep' : zone.id, height: Math.round(stage.current!.clientHeight * 0.45), solo: absent('sylvie', book.current!.save.progress), stage: dragon.stage, crest: crestOf(book.current!.save), look: dragon.look, vigor: vigor(book.current!.save, breathOf(foe.kind)) })

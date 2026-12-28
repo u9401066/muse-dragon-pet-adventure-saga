@@ -39,9 +39,9 @@ export function usePlay(given: Backend | undefined) {
     sun.term = term;
     return () => { sun.term = undefined; };
   }, [term]);
-  const trip = useTravel({ walk, shelf, notice, aims, overlay, show }), { mark, goZone, fetchZone, moveTo } = trip;
+  const trip = useTravel({ walk, shelf, notice, aims, overlay, show }), { mark, goZone, fetchZone, cross, halt, moveTo } = trip;
   const story = useStory({ shelf, notice, aims, free: trip.free, place: walk.place?.name, show }), { stand, resume } = story;
-  const battle = useBattle({ world, stage, book, zone, at, act, tell, mark, show, goZone, fetchZone, moveTo, ready, stand, resume });
+  const battle = useBattle({ world, stage, book, zone, at, act, tell, mark, show, goZone, fetchZone, cross, halt, moveTo, ready, stand, resume });
   useLayoutEffect(() => {
     let pending = false;
     // 橋頭問一次橋名，喚回來以後永遠雙向通行。還沒贏過第一場的孩子先放行，不讓守橋人搶在教學戰前面；

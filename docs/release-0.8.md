@@ -72,6 +72,22 @@
 - **舊路還走得通。** 用程式照主線的順序走五個年級，28 段都到得了。瀏覽器裡的自動行走沒有跑完，下次要補。
 - 搬移工具還沒寫。
 
+### 0.7.2 的「換地圖不再停住」怎麼併
+
+0.7.2 把 `country.ts` 裡「樹、城鎮、橋排在哪裡」搬到 `survey.ts`，換地圖改由 `crossing.ts` 一次只走一趟（做法見 [`audit-engine.md`](audit-engine.md) 四之二）。逐檔試併過：`country.ts` 10 處衝突、`useTravel.ts` 7、`world/index.ts` 3、`battle.cjs` 3、`cover.ts` 2、`KingdomScene.ts` 2、`README.md` 和 `precommit-test.ts` 各 1。之後 0.7.2 又改過，實際會更多。
+
+**不要用自動合併的結果。** 照字面解完，有些東西會默默不見。先以 0.8.0 的 `country.ts` 為底，重新抽出 `survey.ts`，再逐條確認：
+
+- [ ] **樹石交回 0.8.0 的視野共用貼圖**。0.7.2 的 `nursery` 會把地面以外的圖全部搬進顯示卡而且一直留著，0.8.0 多了十一張 `range-*` 和農舍，會一起留下來。`nursery` 只留橋面。
+- [ ] **換了大區要重新排位**。0.8.0 的 `landArt()` 是同一個物件，圖會隨大區增減；`survey()` 用「是不是同一個物件」判斷，會以為沒變。判斷要多加大區代號。
+- [ ] **跨區要補圖**。`fetchLand` 只看 `land.current` 有沒有，搭驛馬跨區時新區的圖不會補，改看 0.8.0 的 `hasLand`。0.7.2 的 `landArt()` 改成一次給 `art`、`floor`（畫地面要的圖）、`all`，兩邊要接起來。
+- [ ] **巨木、導引石堆、校場地景、鏡頭借景**：0.8.0 改在 `country.ts` 的 `settle` 和 `camera`，要搬到 `survey.ts`。
+- [ ] **進場要帶的東西補齊**：`KingdomInit` 的 `wild`、進鎮的 `gate`、痕跡用的 `travelMarks`，補進 `useTravel.ts` 的 `outside()` 和 `goZone`。
+- [ ] **先備好的位置要和進場的位置一樣**。0.8.0 開存檔時會先退霧、再找能站的岸，這邊沒有位置時用 `START`。兩邊算出不同的地方，備的地磚就白畫了。
+- [ ] **下載失敗要能重來**。`party()` 兩邊現在都會重抓，留一份就好。
+- [ ] 0.7.2 拿掉了 `land.ts` 的 `prime`、`first`、`finishEntry`，0.8.0 若還在叫要一起拿掉。
+- [ ] 併完跑 `tests/crossing.smoke.ts` 和 `scripts/play/jank.cjs`，貼圖上限也要過。
+
 ## 怎樣才能出版（建議，等主人看過）
 
 - 地形、路線和橋，主人都看過圖。

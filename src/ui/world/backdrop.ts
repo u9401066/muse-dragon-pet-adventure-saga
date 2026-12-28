@@ -73,15 +73,24 @@ function bake(scene: Scene, props: Props, code: string): { key: string; foot: nu
 /** 地圖以外往北的房子也要排在地面前面，所以深度壓在一小段裡 */
 const depthOf = (y: number): number => (y > 8 ? y - 8 : -3 + y / 1000);
 
+/** 借來的圖到齊了沒有，或已經拼好了 */
+const ready = (scene: Scene, art: string): boolean => !!(overgrown[art] ?? borrowed[art])?.every((p) => scene.textures.exists(p.src) || scene.textures.exists(shut(art)));
+/** 專屬的圖直接用，不必拼 */
+const own = (art: string) => (overgrown[art] ? undefined : drawn[art]);
+/** 進場以前先把要拼的房子拼好，一次一間 */
+export function* bakeAhead(scene: Scene, zone: Zone, props: Props): Generator<void> {
+  for (const art of new Set(streetOf(zone.id).houses.map((h) => h.art))) if (!own(art) && ready(scene, art)) { bake(scene, props, art); yield; }
+}
+
 /** 立起這個地區的背景房屋，回傳煙囪口的位置：[左右, 上下, 前後]。stand 由場景提供：登記色調、投影與走到後面會變透明；flat 是貼在地上的田圃，兩樣都不要 */
 export function raise(scene: Scene, zone: Zone, props: Props, stand: (key: string, x: number, y: number, scale: number, foot: number, flat: boolean) => Phaser.GameObjects.Image): [number, number, number][] {
   const { houses } = streetOf(zone.id), smoke: [number, number, number][] = [];
   for (const { art, at: [c, r], flip } of houses) {
-    const own = overgrown[art] ? undefined : drawn[art];
-    if (!own && !(overgrown[art] ?? borrowed[art])?.every((p) => scene.textures.exists(p.src) || scene.textures.exists(shut(art)))) continue;
-    const { key, foot } = own ? { key: `street-${art}`, foot: own.foot } : bake(scene, props, art), { size: [w, d], tall } = kindOf(art), y = (r + d) * TILE;
-    stand(key, (c + w / 2) * TILE, y, own?.scale ?? 1 / FINE, foot, !tall).setFlipX(!!flip).setDepth(tall ? depthOf(y) : -3.5);
-    for (const [dx, up] of own ? [] : flues.get(art) ?? []) smoke.push([(c + w / 2) * TILE + (flip ? -dx : dx), y - up, depthOf(y)]);
+    const mine = own(art);
+    if (!mine && !ready(scene, art)) continue;
+    const { key, foot } = mine ? { key: `street-${art}`, foot: mine.foot } : bake(scene, props, art), { size: [w, d], tall } = kindOf(art), y = (r + d) * TILE;
+    stand(key, (c + w / 2) * TILE, y, mine?.scale ?? 1 / FINE, foot, !tall).setFlipX(!!flip).setDepth(tall ? depthOf(y) : -3.5);
+    for (const [dx, up] of mine ? [] : flues.get(art) ?? []) smoke.push([(c + w / 2) * TILE + (flip ? -dx : dx), y - up, depthOf(y)]);
   }
   return smoke;
 }

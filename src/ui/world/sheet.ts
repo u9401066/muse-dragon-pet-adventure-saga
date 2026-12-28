@@ -2,6 +2,7 @@
  * 點陣圖（ImageBitmap）不理會 WebGL 的上下翻轉與預乘設定，所以解的時候就先翻好；開場拿一張小圖兩種載法比對，
  * 有一點不同就整場沿用原本的載法。網址加 ?decode=old 也會退回去，方便對照。 */
 import type Phaser from 'phaser';
+import { thin } from '../../../assets/map/route-depth/thin.ts';
 import { crop } from '../../../assets/map/town048/stream.ts';
 import { steady } from '../../../assets/runtime/steady.ts';
 import { urlOf } from '../bundle.ts';
@@ -48,11 +49,14 @@ async function download(from: string): Promise<{ src: string; blob: Blob | null 
 }
 const original = async (blob: Blob): Promise<HTMLImageElement> => { const url = URL.createObjectURL(blob); try { return await loadImage(url); } finally { URL.revokeObjectURL(url); } };
 
-/** 直接貼在畫面上的圖。回傳的仍是原圖，之後要拿來畫步伐、影子都和以前一樣 */
-export async function loadSheet(from: string): Promise<HTMLImageElement> {
+/** 直接貼在畫面上的圖。回傳的仍是原圖，之後要拿來畫步伐都和以前一樣。cast：影子要用的小圖有多高 */
+export async function loadSheet(from: string, cast = 0): Promise<HTMLImageElement> {
   const { src, blob } = await download(from);
   if (!blob) return loadImage(src);
-  const [img, bitmap] = await Promise.all([original(blob), createImageBitmap(blob, FLIPPED).catch(() => null)]);
+  const [img, bitmap, small] = await Promise.all([original(blob), createImageBitmap(blob, FLIPPED).catch(() => null),
+    cast ? createImageBitmap(blob, { resizeHeight: cast, resizeQuality: 'medium' }).catch(() => null) : null]);
+  // 比例或大小不對的（舊瀏覽器不認得縮小的選項）就不用，影子照舊從原圖畫
+  if (small && small.height < img.height && Math.abs(small.width / small.height - img.width / img.height) < 0.02) thin.set(img, small); else small?.close();
   if (bitmap && bitmap.width === img.width && bitmap.height === img.height) waiting.set(img, bitmap); else bitmap?.close();
   return img;
 }
@@ -74,10 +78,33 @@ export async function loadDrawn(from: string, person = false): Promise<HTMLCanva
   } catch { return original(blob); } finally { bitmap?.close(); }
 }
 
+/** 同一張圖有好幾個名字（點燈和沒點燈的房子、大小不同的同一棵樹）時共用一份貼圖。記著最先登記的是哪一個 */
+const first = new WeakMap<HTMLImageElement, { textures: Phaser.Textures.TextureManager; key: string }>();
+type Source = Phaser.Textures.TextureSource;
+/** 還有幾個名字在用同一份貼圖。最後一個收掉才真的還給顯示卡 */
+const users = new WeakMap<object, { count: number }>();
+function share(source: Source, users: { count: number }): void {
+  const drop = source.destroy;
+  source.destroy = function (this: Source) { if (--users.count > 0) this.glTexture = null as never; drop.call(this); };
+}
+function twin(textures: Phaser.Textures.TextureManager, key: string, img: HTMLImageElement): boolean {
+  const one = first.get(img), old = one?.textures === textures && textures.exists(one.key) ? textures.get(one.key).source[0] : undefined;
+  if (!old?.glTexture || old.image !== img) return false;
+  const source = textures.addImage(key, old.glTexture as unknown as HTMLImageElement)?.source[0];
+  if (!source) return false;
+  source.source = img; source.image = img;
+  let using = users.get(old.glTexture);
+  if (!using) { users.set(old.glTexture, using = { count: 1 }); share(old, using); }
+  using.count++; share(source, using);
+  return true;
+}
+
 /** 登記一張圖。有解好的點陣圖就搬那一張，搬完換回原圖：手機收走繪圖資源再還回來時，Phaser 會拿原圖重搬 */
 export function mount(textures: Phaser.Textures.TextureManager, key: string, img: HTMLImageElement): void {
+  if (twin(textures, key, img)) return;
   const bitmap = waiting.get(img); waiting.delete(img);
   const texture = textures.addImage(key, (bitmap ?? img) as HTMLImageElement);
+  if (texture) first.set(img, { textures, key });
   if (!bitmap) return;
   const source = texture?.source[0];
   if (source) { source.source = img; source.image = img; if (source.glTexture) source.glTexture.pixels = img; }

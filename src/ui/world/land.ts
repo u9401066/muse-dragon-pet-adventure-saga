@@ -1,4 +1,4 @@
-import { paintPause } from '../../../assets/runtime/paintPause.ts';
+import { flush } from '../../../assets/runtime/slices.ts';
 import { spans } from '../../../assets/map/kingdom048/segments.ts';
 import { stationPaths } from '../../../assets/map/banks054/stations.ts';
 import { stopGround } from '../../../assets/map/banks054/stops.ts';
@@ -45,36 +45,6 @@ export interface Growth { key: string; x: number; y: number; w: number; h: numbe
 export class Ground {
   private shore: Path2D | null = null;
   private patterns = new Map<string, CanvasPattern>();
-  // 只提前鋪中心周圍四塊的底色和地貌。城門、腳印、路肩和迷霧等進場後再讀。
-  private first = new Map<string, Generator<void, HTMLCanvasElement>>();
-  async prime(at: Pt) {
-    const x = Math.floor(at[0] * S / TILE - .5), y = Math.floor(at[1] * S / TILE - .5);
-    for (let j = y; j <= y + 1; j++) for (let i = x; i <= x + 1; i++) {
-      const draw = this.layers(i, j, true);
-      // 這兩段只取三張地表材質與不變的地形。與地圖背景預繪用同一份筆畫。
-      for (let pass = 0; pass < 2; pass++) {
-        draw.next();
-        await paintPause();
-      }
-      this.first.set(i + '/' + j, draw);
-    }
-  }
-  finishEntry() { this.first.clear(); }
-
-  private samplePixel?: Paint | null;
-  /** Chromium 可能等到投影時才把底色與漸層一口氣畫完。背景磚在兩個停筆點
-   * 讓瀏覽器先取一次畫布快照；目標只用一個像素，不讀回像素，也不改原畫布。 */
-  private submit(source: HTMLCanvasElement): void {
-    if (this.samplePixel === undefined) {
-      const scratch = document.createElement('canvas');
-      scratch.width = scratch.height = 1;
-      this.samplePixel = scratch.getContext('2d');
-    }
-    const g = this.samplePixel;
-    if (!g) return;
-    g.drawImage(source, 0, 0, 1, 1, 0, 0, 1, 1);
-    g.clearRect(0, 0, 1, 1);
-  }
   private mask = document.createElement('canvas');
   private layer = document.createElement('canvas');
   readonly crossings: ReturnType<typeof bridgeSites>;
@@ -182,11 +152,6 @@ export class Ground {
   /** 只有 el 與 g 隨筆畫跨幀。共用的 mask、layer 必須在同段內建好並貼完，
    * 這樣縮放或轉向時就能插隊製作另一塊前景地磚。 */
   *layers(i: number, j: number, background = false): Generator<void, HTMLCanvasElement> {
-    const key = i + '/' + j, draw = this.first.get(key);
-    if (draw) {
-      this.first.delete(key);
-      return yield* draw;
-    }
     const el = document.createElement('canvas'); el.width = el.height = TILE + PAD * 2;
     const g = el.getContext('2d', { alpha: false })!, X = i * TILE, Y = j * TILE, realm = this.realm;
     g.translate(PAD - X, PAD - Y); g.lineJoin = g.lineCap = 'round';
@@ -229,7 +194,7 @@ export class Ground {
     }
     spread((w) => { const a = w.reduce((s, n, k) => s + n * LOOK[k]!.tint[3], 0), c = [0, 1, 2].map((q) => w.reduce((s, n, k) => s + n * LOOK[k]!.tint[q]! * LOOK[k]!.tint[3], 0) / (a || 1)); return [c[0]!, c[1]!, c[2]!, a]; });
     place(g);
-    if (background) this.submit(el);
+    if (background) flush(el);
     yield;
     const at = (x: number, y: number) => near[min(N - 1, max(0, floor((y - Y) / step + 1))) * N + min(N - 1, max(0, floor((x - X) / step + 1)))]!;
     const lookAt = (x: number, y: number, t: number): Look => { const w = at(x, y); let s = 0; for (let k = 0; k < 6; k++) if ((s += w[k]!) > t) return LOOK[k]!; return LOOK[5]!; };
@@ -239,7 +204,7 @@ export class Ground {
     // 山腳的碎石坡，往山裡越來越深
     this.grid(X, Y, 46, 110, (x, y, t) => { if (realm.massif(x / S, y / S) > 0.3 + t(3) * 0.2) wash(x, y, 56 + t(4) * 40, 40 + t(5) * 22, at(x, y)[0]! > 0.4 ? '#5c6c80' : '#5a5346', 0.4); });
 
-    if (background) this.submit(el);
+    if (background) flush(el);
     yield;
     slopes(g, this.mask, X, Y, TILE);
 

@@ -1,6 +1,7 @@
 /** 只替換現有隊伍的材質。站位、遮擋與獨行由場景負責。 */
 import type Phaser from 'phaser';
 import { dragonProfile } from '../../dragon/growth.ts';
+import { fixedCanvas } from '../kingdom048/edge.ts';
 import { drawnKey } from './frames/play.ts';
 import { PERSON_FOOT } from '../scale.ts';
 import { foot, travellers, views, type Company } from './appearance.ts';
@@ -45,8 +46,8 @@ export class Skins {
     this.guide = this.prefix + 'sylvie';
     this.pet = this.prefix + this.shape.sprite;
     for (const v of views) {
-      this.scene.textures.addCanvas(this.guide + v, next.knight[v]);
-      this.scene.textures.addCanvas(this.pet + v, next.pet[v]);
+      fixedCanvas(this.scene.textures, this.guide + v, next.knight[v]);
+      fixedCanvas(this.scene.textures, this.pet + v, next.pet[v]);
     }
     guide.setOrigin(.5, foot);
     dragon.setTexture(this.pet + side).setOrigin(.5, foot);

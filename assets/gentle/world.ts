@@ -1,13 +1,15 @@
 /** 城鎮、室內的人物與線索共用。地圖在戰鬥時只睡著，選單切換也要立刻換圖。 */
 import type Phaser from 'phaser';
 import { foeSkin } from '../../src/ui/battle-art.ts';
-import { foeOnMap, foeReady, PER_METER, scaleOf } from '../../src/ui/world/foe-map.ts';
+import { foeOnMap, foeReady, inkOnMap, PER_METER, scaleOf } from '../../src/ui/world/foe-map.ts';
 import { gentleBody } from './display.ts';
 import { gentle, onGentle } from './mode.ts';
 
 type Pose = 'blank' | 'restored';
 type Picture = Phaser.GameObjects.Image;
 const managed = new WeakSet<Picture>();
+/** 正式圖這麼久還沒到，先換成墨線圖（毫秒） */
+const PATIENCE = 1200;
 /** 失名者只有一個方向。轉身時留住現在的圖，不然正式圖會換回墨線圖，大小還是正式圖的 */
 export function mapFacing(img: Picture, who: string): string {
   return managed.has(img) ? img.texture.key : who;
@@ -48,16 +50,33 @@ export function mapFigure(img: Picture, id: string, zone: string, height: number
       resize(img, scaleOf(height));
       label?.(tall + 8);
     };
+    const sketch = () => {
+      img.setTexture(mapBody(textures, id, pose)).setOrigin(.5, .95);
+      // 一般顯示照原來的做法：墨線圖維持進場時的大小，正式圖好了才定身高和名牌。沒有墨線圖的先借替身，照身高縮。
+      if (calm) img.scene.tweens?.killTweensOf(img);
+      resize(img, calm || img.texture.key !== base.key ? tall / Math.max(1, img.height) : base.scale);
+      if (calm || turn > 1) label?.(tall + 8);
+    };
     const near = calm ? null : foeReady(textures, skin, pose);
     if (near) { show(near); return; }
-    img.setTexture(mapBody(textures, id, pose)).setOrigin(.5, .95);
-    // 一般顯示照原來的做法：墨線圖維持進場時的大小，正式圖好了才定身高和名牌。沒有墨線圖的先借替身，照身高縮。
-    if (calm) img.scene.tweens?.killTweensOf(img);
-    resize(img, calm || img.texture.key !== base.key ? tall / Math.max(1, img.height) : base.scale);
-    if (calm || turn > 1) label?.(tall + 8);
+    // 復名時新圖還在路上：先留著原來的正式圖，不換成替身
+    if (!calm && turn > 1 && !textures.exists(id + '-' + pose) && img.texture.key.startsWith('map-') && !img.texture.key.startsWith('map-gentle-')) label?.(tall + 8);
+    else sketch();
     if (calm && !skin.startsWith('gentle-')) return;
+    const mine = () => turn === ticket && img.active;
+    // 斷線或太慢時改用墨線圖。剛復名的那一刻，不能一直是失名的樣子；連墨線圖都沒有才用替身
+    let swapped = false;
+    const redraw = async () => {
+      if (calm || swapped || !mine()) return;
+      swapped = true;
+      await inkOnMap(textures, id, pose);
+      if (mine() && !foeReady(textures, skin, pose)) sketch();
+    };
+    const late = setTimeout(redraw, PATIENCE);
     void foeOnMap(textures, skin, pose).then(key => {
-      if (key && turn === ticket && img.active && textures.exists(key)) show(key);
+      clearTimeout(late);
+      if (!key) return redraw();
+      if (mine() && textures.exists(key)) show(key);
     });
   }
   const off = onGentle(paint);

@@ -1,4 +1,5 @@
 import type Phaser from 'phaser';
+import { fixedCanvas } from '../kingdom048/edge.ts';
 
 type Image = Phaser.GameObjects.Image;
 const key = 'threshold-shade';
@@ -16,7 +17,7 @@ export function contact(body:Image, house:boolean, room:boolean) {
     wash.addColorStop(.5,'rgba(36,21,11,.53)');
     wash.addColorStop(1,'rgba(38,23,12,0)');
     g.fillStyle=wash; g.fillRect(0,0,128,128);
-    scene.textures.addCanvas(key,c);
+    fixedCanvas(scene.textures,key,c);
   }
   const depth = Math.min(house ? 38 : 24, Math.max(7, h*.25));
   const shade = scene.add.image(body.x,body.y-depth*.09,key)

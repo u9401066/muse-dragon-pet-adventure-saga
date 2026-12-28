@@ -8,6 +8,8 @@ type Image = Phaser.GameObjects.Image;
 type Load = (url:string)=>Promise<HTMLImageElement>;
 let reserve: { image?:HTMLImageElement; promise:Promise<HTMLImageElement|null> } | undefined;
 
+/** 外城那一張的網址 */
+export { url as terraceUrl };
 /** 城內與城外共用解碼。若載不到裝飾，原來的城門仍可顯示與通行。 */
 export function prepareTerrace(inside:boolean,load:Load) {
   if(!inside){reserve=undefined;return;}

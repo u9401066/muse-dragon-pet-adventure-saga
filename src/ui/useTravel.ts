@@ -1,12 +1,16 @@
 /** 進出地區與大地圖、帶路、記下走到哪裡。走路時的狀態在 useWalk.ts */
 import { useEffect, useRef } from 'react';
+import { flushSync } from 'react-dom';
 import { journeyHome } from '../../assets/items/checks/consumables.ts';
 import { remember } from '../../assets/map/memory/echoes.ts';
+import { canWarm } from '../../assets/runtime/media.ts';
 import type { Zone } from '../content/schema.ts';
+import type { SaveData } from '../save/types.ts';
 import { objectsOf } from '../engine/map.ts';
 import { departure, unmet } from '../engine/quest.ts';
 import { calmedIn } from '../engine/trigger.ts';
 import { aheadOf } from './ahead.ts';
+import { Crossing, unmoved, type Live, type Stand } from './crossing.ts';
 import { completedOf, freshIn, gateHint, viewOf, type Aims } from './aims.ts';
 import { FAR, foes, kingdom, mistOf, zones } from './content.ts';
 import { metNoOne } from './met.ts';
@@ -20,13 +24,23 @@ import type { Shelf } from './useShelf.ts';
 import { TOWNS, type Walk } from './useWalk.ts';
 import { prepareMist } from '../../assets/map/atlas/Mist.ts';
 import { SCALE, type Pt } from '../engine/realm.ts';
-import { Ground, type Art } from './world/land.ts';
+import type { Art } from './world/land.ts';
 import { landArt, type Mark } from './world/country.ts';
+import type { KingdomInit } from './world/KingdomScene.ts';
 import { hold, on } from './world/link.ts';
 import { bodyOf } from './world/props.ts';
 
 /** 大道旁的觀察牌：圖擺在路外，走在路上就讀得到 */
 const views: Mark[] = roadPages.map((w) => ({ id: w.id, at: w.at, reach: w.reach, view: { url: w.url, at: w.art, tall: w.tall } }));
+
+/** 照這個進度走進去，那裡看起來是什麼樣子：地面和人物先照它備好 */
+export const lookOf = (z: Zone, progress: SaveData['progress']) => { const map = remember(viewOf(z, progress), progress); return { map, calmed: calmedIn(objectsOf(map), progress) }; };
+
+/** 小龍小一點，長大以後大一點 */
+const bigOf = (save: SaveData) => (save.dragon.stage === 'hatchling' ? 1 : 1.4);
+
+/** 進城這麼久以後，趁孩子在鎮上，先把大地圖的地面樹石抓回來（毫秒） */
+const SOON = 1500;
 
 type Trip = { walk: Walk; shelf: Shelf; notice: Notice; aims: Aims | null; overlay: Overlay | null; show: (o: Overlay | null) => void };
 
@@ -43,18 +57,32 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
   const bound = useRef<readonly [number, number] | null>(null);
   /** 王國的地面與樹石；第一次走出城時下載 */
   const land = useRef<Art | null>(null);
-  /** 走上大地圖以前：地面樹石，還有走在路上的三個夥伴 */
-  const first = useRef<Ground | undefined>(undefined);
-  const fetchLand = async (start: Pt = at.current) => {
-    let floor: Ground | undefined;
-    const artReady = landArt(async art => {
-      floor = new Ground(realm(), art);
-      await floor.prime(start);
-    });
-    const [art] = await Promise.all([artReady, world!.prepare([]), prepareMist(kingdom.size, SCALE)]);
-    first.current = floor;
-    land.current = art;
+  /** 大地圖此刻的樣子 */
+  const outside = (save: SaveData, start: Pt, art: Art): Omit<KingdomInit, 'dpr' | 'still'> => {
+    const { progress } = save, step = mistOf(progress);
+    return {
+      realm: realm().retreat(step), art, at: [start[0], start[1]], walked: walked.current, places: [...TOWNS, ...FAR.filter((f) => f.step <= step)],
+      tales: () => talesIn(book.current?.save.progress ?? progress),
+      marks: [...marksIn(progress).map((t) => ({ id: t.id, at: t.at, sprite: bodyOf(markObject(t)) })), ...views.filter(m => realm().fade(...m.at) < .55 && realm().fade(...m.view!.at) < .55)], big: bigOf(save),
+    };
   };
+  /** 走上大地圖以前：地面樹石，還有走在路上的三個夥伴；第一眼看得到的地方先畫好。第一次去時，畫地面的圖一到就動筆，不等樹石和房子 */
+  const fetchLand = async (live: Live, start: Pt = at.current, save: SaveData = book.current!.save) => {
+    if (land.current) return world!.approach(outside(save, start, land.current), live);
+    const { art, floor, all } = landArt(), rest = Promise.all([all, world!.party(), prepareMist(kingdom.size, SCALE)]);
+    // 地面先失敗時由 floor 回報
+    rest.catch(() => {});
+    await floor;
+    if (!live()) return;
+    await world!.approach(outside(save, start, art), live, rest);
+    if (live()) land.current = art;
+  };
+  /** 換地圖都從這裡走：一次一趟，後按的算數。介面和地圖在遮幕底下一起換好，掀開時才不會看到舊的字 */
+  const trips = useRef<Crossing | null>(null);
+  const cross = (to: string, prepare: (live: Live) => Promise<unknown>, then: () => void) =>
+    (trips.current ??= new Crossing(() => world?.stay())).go(to, ready, prepare, () => flushSync(then));
+  /** 不去了 */
+  const halt = () => trips.current?.cancel();
   useEffect(() => on('ferry', offer => show({ kind: 'ferry', offer })), [show]);
   useEffect(() => {
     hold.on = overlay !== null || wait !== null || where === 'title';
@@ -87,7 +115,6 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
     return () => { clearInterval(t); document.removeEventListener('visibilitychange', leave); window.removeEventListener('pagehide', gone); };
   }, []);
 
-  const big = () => (book.current!.save.dragon.stage === 'hatchling' ? 1 : 1.4);
   /** 尾聲：一百年後的院子，身後沒有人跟著 */
   const later = (z: Zone) => {
     const s = book.current?.save.progress.story;
@@ -102,23 +129,27 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
   };
   const goKingdom = () => {
     if (blocked()) return;
-    if (!land.current) return ready(fetchLand, goKingdom);
+    // 人已經在路上（換裝長大、改了減少動態、用回城物品）就直接重畫
+    if (land.current && spot.current !== 'zone') return arrive();
+    const now = (): Stand => ({ spot: spot.current, zone: inside.current, book: book.current, page: openBag.current }), was = now();
+    cross('kingdom', (live) => fetchLand(live).catch((e: unknown) => {
+      if (!land.current) throw e;
+      console.warn('大地圖沒有先備好，進場再畫', e);
+    }), () => { if (unmoved(was, now())) arrive(); else world!.stay(); });
+  };
+  /** 真的走上大地圖 */
+  const arrive = () => {
     if (spot.current === 'zone') marker.current();
     road.current?.arrive(at.current);
-    const { progress } = book.current!.save, step = mistOf(progress);
-    stops.current = [...TOWNS, ...FAR.filter((f) => f.step <= step)];
-    world!.kingdom({
-      realm: realm().retreat(step), art: land.current, first: first.current, at: at.current, walked: walked.current, places: stops.current,
-      tales: () => talesIn(book.current!.save.progress),
-      marks: [...marksIn(progress).map((t) => ({ id: t.id, at: t.at, sprite: bodyOf(markObject(t)) })), ...views.filter(m => realm().fade(...m.at) < .55 && realm().fade(...m.view!.at) < .55)], big: big(),
-    });
-    first.current = undefined;
+    const init = outside(book.current!.save, at.current, land.current!);
+    stops.current = init.places;
+    world!.kingdom(init);
     walk.clear(); show(null); walk.setWhere('kingdom');
   };
 
-  const view = (z: Zone) => remember(viewOf(z, book.current!.save.progress), book.current!.save.progress);
+  const view = (z: Zone) => lookOf(z, book.current!.save.progress).map;
   const completed = () => completedOf(book.current!.save.progress);
-  const calmed = (z: Zone) => calmedIn(objectsOf(view(z)), book.current!.save.progress);
+  const calmed = (z: Zone) => lookOf(z, book.current!.save.progress).calmed;
   const looks = (z: Zone) => objectsOf(view(z)).map((e) => `${e.id}${e.sprite}${e.at}${e.left?.map((t) => t.id) ?? ''}`).join() + '/' + completed().join() + '/' + calmed(z).join();
   const shown = useRef('');
   /** 劇情走完一段後，把新出現或消失的東西換上 */
@@ -138,30 +169,39 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
     shown.current = looks(z);
     world!.zone({
       zone: view(z), explored: progress.explored[z.id] ?? [], completed: completed(), fresh: freshIn(view(z), progress), foes, childGrade: player.grade,
-      restored: solved || !!z.home, alone: unmet(z, progress, zones) || later(z), unmet: metNoOne(progress), calmed: calmed(z), opened, at: from, big: big(),
+      restored: solved || !!z.home, alone: unmet(z, progress, zones) || later(z), unmet: metNoOne(progress), calmed: calmed(z), opened, at: from, big: bigOf(book.current!.save),
     });
     explored.current = [...progress.explored[z.id] ?? []];
     inside.current = z; walk.setZone(z); walk.setPlace(null); show(null); walk.setWhere('zone');
+    // 第一次出城才不必等下載。省流量、網路慢就不先抓
+    if (!land.current) setTimeout(() => { if (canWarm()) landArt(); }, SOON);
   };
-  const fetchZone = async (z: Zone) => { await needPacks(zonePacks(z.id)); await world!.prepare(spritesOf(z), z); void aheadOf(z.id); };
-  const enter = (z: Zone, from: [number, number] | null = null) => ready(() => fetchZone(z), () => goZone(z, from));
+  const fetchZone = async (z: Zone, live: Live) => {
+    await needPacks(zonePacks(z.id));
+    if (!live()) return;
+    await world!.prepare(spritesOf(z), z, lookOf(z, book.current!.save.progress), live);
+    if (live()) void aheadOf(z.id);
+  };
+  const enter = (z: Zone, from: [number, number] | null = null) => cross(`${z.id}@${from ?? ''}`, (live) => fetchZone(z, live), () => goZone(z, from));
   /** 換到這座城的城門外。要等內容備好、馬上要換畫面時才叫：還在下載的時候大地圖仍然每一格回報位置，會把人寫回原地 */
   const moveTo = (z: Zone) => { at.current = gateOf(z); road.current?.arrive(at.current); };
   /** 搭驛馬到去過的地方 */
   const ride = (z: Zone) => {
     if (blocked()) return;
     marker.current();
-    ready(() => fetchZone(z), () => { moveTo(z); goZone(z); tell(`驛馬把你們送到了${z.name}`); });
+    cross(`驛馬 ${z.id}`, (live) => fetchZone(z, live), () => { moveTo(z); goZone(z); tell(`驛馬把你們送到了${z.name}`); });
   };
 
   const homeNearby = where === 'zone' ? !!zone.home : walk.place?.name === home.name || Math.hypot(at.current[0] - START[0], at.current[1] - START[1]) < .5;
   const returnHome = (item: string) => {
     const current = book.current;
+    let went = false;
     journeyHome(
       () => !!current && current === book.current && !homeNearby && overlay?.kind === 'bag' && overlay === openBag.current,
-      (arrive) => (land.current ? arrive() : ready(fetchLand, arrive)),
+      (go) => cross('回鎮上', (live) => fetchLand(live, START), () => { go(); if (!went) world!.stay(); }),
       () => { marker.current(); return !act({ type: 'use', item }).refused; },
       () => {
+        went = true;
         openBag.current = null;
         bound.current = null;
         at.current = [...START];
@@ -186,7 +226,7 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
 
   return {
     /** 沒有蓋著任何東西，可以走路 */ free, pins, explored, errand, bound, homeNearby, returnHome,
-    mark: () => marker.current(), later, view, redress, goKingdom, goZone, fetchZone, fetchLand, spritesOf, enter, ride, walkTo, moveTo,
+    mark: () => marker.current(), later, view, redress, goKingdom, goZone, cross, halt, fetchZone, fetchLand, spritesOf, enter, ride, walkTo, moveTo,
   };
 }
 export type Travel = ReturnType<typeof useTravel>;

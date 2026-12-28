@@ -71,7 +71,9 @@ const KINDS = {
   },
 };
 /** 同一個對手，換成五年級的存檔：每一場都有一題動手題 */
-KINDS.hand = {...KINDS.map, name: '五年級的動手題', hands: true, edit: d => { KINDS.map.edit(d); d.player.grade = 5; }};
+/** 失名者會飄來飄去，按鈕隔幾秒才回來一次 */
+const settle = async (k, ok) => { for (let i = 0; i < 24; i++) { if (await ok().catch(() => false)) return true; await k.wait(500); } return false; };
+KINDS.hand = {...KINDS.map, name: '五年級的動手題', hands: true, edit: d => { KINDS.map.edit(d); d.player.grade = 5; /* 全書第一場只出簡單的題，不出動手題，所以當作以前贏過 */ d.dragon.essence = {...d.dragon.essence, fire: 1}; }};
 
 const marks = {ok: 0, bad: 0};
 async function play(browser, id) {
@@ -137,7 +139,7 @@ async function play(browser, id) {
   try {
     await load(); await enter(); await k.shot('intro');
     await k.b(kind.road ? '先繞開' : '先不打').click(); await k.wait(700);
-    await check('先不打，回到原處', async () => !await fighting() && await kind.back(k));
+    await check('先不打，回到原處', async () => !await fighting() && await settle(k, () => kind.back(k)));
 
     await enter(); await begin(); await k.shot('live');
     if (kind.road) await check('影子不拿用品出來用', !await k.b('劃掉一個').count());
@@ -160,7 +162,7 @@ async function play(browser, id) {
     await k.shot('again');
     await check('重來以後，真名和星星都和一開始一樣', start === await state());
     await quit('先離開'); await k.shot('left');
-    await check('打到一半離開，回到原處', async () => !await fighting() && await kind.back(k));
+    await check('打到一半離開，回到原處', async () => !await fighting() && await settle(k, () => kind.back(k)));
     let s = await save();
     await check('離開不算輸，餘燼和用品都還在', clean(s));
     if (kind.quest) await check('故事停在開戰前', s.progress.story[kind.quest].at === kind.stop);
