@@ -86,13 +86,31 @@ for(const ref of new Set(args.filter(a=>a.startsWith('--branch=')).map(a=>a.slic
     const b=owners.get(file)||[];b.push(ref);owners.set(file,b);
   }
 }
+// 同一路徑可能只是前一批圖被後續分支帶入。比對 blob 後才分派，不重審相同版本。
+const variants=new Map<string,Map<string,string[]>>();
+const shared=[...owners].filter(([,refs])=>refs.length>1);
+for(const ref of new Set(shared.flatMap(([,refs])=>refs))){
+  const paths=shared.filter(([,refs])=>refs.includes(ref)).map(([file])=>file);
+  for(let i=0;i<paths.length;i+=100){
+    for(const line of git('ls-tree','-r',ref,'--',...paths.slice(i,i+100))){
+      const [meta,file]=line.split('\t'),blob=meta?.split(' ')[2];
+      if(!file||!blob)throw Error('無法比對分支圖檔 '+line);
+      const versions=variants.get(file)??new Map<string,string[]>();
+      versions.set(blob,[...(versions.get(blob)??[]),ref]);variants.set(file,versions);
+    }
+  }
+}
+const sameBranchArt=(file:string,refs:string[])=>{
+  const versions=variants.get(file);
+  return refs.length===1||!!versions&&versions.size===1&&[...versions.values()][0]?.length===refs.length;
+};
 // 把每個分支獨有的圖讀進記憶體，不改工作樹。同一路徑衝突就留給人判讀。
 const overlays=new Map<string,Buffer>();
 const include=(f:string)=>!f.startsWith('assets/ref/')||f.startsWith('assets/ref/cast070/');
 if(args.includes('--include-open')){
   if(option('--decisions') || option('--motion-decisions') || args.includes('--apply')) throw Error('簽核請到實際圖檔所在的工作樹執行');
   const local=new Set([...git('diff','--name-only','origin/main','--','assets'),...git('ls-files','--others','--exclude-standard','--','assets')]);
-  const chosen=[...owners].filter(([file,refs])=>refs.length===1&&include(file)&&!local.has(file));
+  const chosen=[...owners].filter(([file,refs])=>sameBranchArt(file,refs)&&include(file)&&!local.has(file));
   for(let start=0;start<chosen.length;start+=32){
     const batch=chosen.slice(start,start+32);
     const input=batch.map(([file,refs])=>refs[0]+':'+file+'\n').join('');
@@ -143,7 +161,7 @@ report('spec',entries.filter(e=>e.alert));
 report('changes',entries.filter(e=>e.state==='context-changed'||e.state==='image-changed'||e.state==='review'));
 report('missing',missing);report('duplicates',[...bySha].filter(([,v])=>v.length>1).map(([sha,paths])=>({sha,paths})));
 report('queue',entries.filter(e=>e.state!=='pass').map(e=>({...e,branches:owners.get(e.file)||[]})).sort((a,b)=>a.group.localeCompare(b.group)||a.file.localeCompare(b.file)));
-report('claimed',[...owners].sort().map(([file,refs])=>({file,refs,collision:refs.length>1,inWorkspace:existsSync(file)})));
+report('claimed',[...owners].sort().map(([file,refs])=>({file,refs,collision:!sameBranchArt(file,refs),shared:refs.length>1&&sameBranchArt(file,refs),inWorkspace:existsSync(file)})));
 console.log('張數',entries.length,'舊紀錄缺圖',missing.length,'同內容組數',[...bySha.values()].filter(v=>v.length>1).length,'分支領件',owners.size);
 console.log(Object.fromEntries([...new Set(entries.map(e=>e.state))].map(k=>[k,entries.filter(e=>e.state===k).length])));
 const motionFile='assets/ref/art-review070/motion.jsonl', motionKnown=new Map<string,Mark>();
