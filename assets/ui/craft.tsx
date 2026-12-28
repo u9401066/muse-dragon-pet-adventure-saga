@@ -46,9 +46,9 @@ export function Combo({ count }: { count: 2 | 3 | 5 }) {
 }
 
 const works = { polish: '打磨', engrave: '刻銘', edge: '鑲邊' } as const
-export function AnvilWork({ action, anvil }: { action: keyof typeof works; anvil: string }) {
-  return <span className="c17-work" role="status" data-work={action} key={action}>
-    <svg viewBox="0 -24 164 154" aria-hidden="true">
+export function AnvilWork({ action, anvil, children }: { action: keyof typeof works; anvil?: string | undefined; children?: ReactElement }) {
+  return <span className="c17-work" role="status" data-work={action} data-result={children ? (anvil ? "strike" : "ready") : undefined} key={action}>
+    {anvil && <svg viewBox="0 -24 164 154" aria-hidden="true">
       <image href={anvil} x="24" y="51" width="78" height="78"/>
       <path fill="#e48f35" stroke="#78371b" strokeWidth="1.5" d="M40 53 53 49H99V54H53Z"/>
       <g className="c17-hammer" stroke="#362414" strokeWidth="1.5" strokeLinejoin="round">
@@ -66,7 +66,8 @@ export function AnvilWork({ action, anvil }: { action: keyof typeof works; anvil
       </g>
       {action === 'engrave' && <path className="c17-glyph" d="m93 71 7 9-7 9-7-9Z M93 65v30" fill="#674124" stroke="#ffe595" strokeWidth="2"/>}
       {action === 'edge' && <path className="c17-glyph" d="M87 68h20v13q0 8-10 13-10-5-10-13Z" fill="#1f3c37" stroke="#ffd76a" strokeWidth="3.5" strokeLinejoin="round"/>}
-    </svg>
+    </svg>}
+    {children && <span className="c17-result" aria-hidden="true">{children}</span>}
     <strong>{works[action]}</strong>
   </span>
 }

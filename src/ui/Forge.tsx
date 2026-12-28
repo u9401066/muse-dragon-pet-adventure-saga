@@ -32,7 +32,7 @@ export function Forge({ save, act, onClose }: { save: SaveData; act: (a: GameAct
   const whole = (n: number) => one ? perksOf({ ...save.equipment, [one.slot]: one.id }, (key) => forged(itemById(key), key === one.id ? { [key]: n } : tempered), lifted, sets, save.sylvie)[one.perk.kind] : 0;
   const before = whole(times), after = need ? whole(times + 1) : before, worth = one && need ? forgeWorth(one, times, before, after) : undefined, cap = worth?.kind === 'none', share = (n: number) => `${Math.round(n * 100)}%`;
   const lack = need && !done ? [total < need.materials && `材料還不夠，還差 ${need.materials - total} 份。`, save.player.coins < need.coins && `還差 ${need.coins - save.player.coins} 枚銅幣。`].filter((x) => x !== false) : [];
-  // 圖還沒下載好就不演，文字和叮叮聲照樣有
+  // 鐵砧還沒下載好就直接顯示成品。沿用本件裝備的圖和分包處理。
   const anvil = done ? urlNow(SHEETS['detail-road-anvil']!.url) : undefined;
   const back = () => { setId(null); setTray([]); setDone(null); };
 
@@ -40,7 +40,7 @@ export function Forge({ save, act, onClose }: { save: SaveData; act: (a: GameAct
     <section className="sheet bag forge">
       <div className="top"><h2>{nameOf(one)}</h2><span className="coins">{save.player.coins} 銅幣</span></div>
       <div className="scroll">
-        {done && anvil && <p className="hammer"><AnvilWork action={WORK[times - 1]!} anvil={anvil} /></p>}
+        {done && <p className="hammer"><AnvilWork action={WORK[times - 1]!} anvil={anvil}><ItemIcon item={one} /></AnvilWork></p>}
         <article className="item"><ItemFrame state={FINISH[times]!} name={nameOf(one)}><ItemIcon item={one} /></ItemFrame><div><b>{perkText(forged(one, tempered))}</b>
           {done && <p className="soft">{done}</p>}<p className="soft">{standing(one, times)}</p></div></article>
         {need && !done && <>

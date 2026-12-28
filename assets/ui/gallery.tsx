@@ -65,9 +65,9 @@ function Gallery() {
           <section>
             <h2>路砧</h2>
             <div className="pair works">
-              <AnvilWork action="polish" anvil={anvil}/>
-              <AnvilWork action="engrave" anvil={anvil}/>
-              <AnvilWork action="edge" anvil={anvil}/>
+              <AnvilWork action="polish" anvil={anvil}><img src="../items/item-weir-shield.webp" alt="水閘圓盾" /></AnvilWork>
+              <AnvilWork action="engrave" anvil={anvil}><img src="../items/item-mill-blade.webp" alt="石磨鎮長劍" /></AnvilWork>
+              <AnvilWork action="edge" anvil={anvil}><img src="../items/item-breakwater-blade.webp" alt="" /></AnvilWork>
             </div>
             <button type="button" data-repeat="">再敲三下</button>
           </section>
