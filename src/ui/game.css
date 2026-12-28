@@ -1,5 +1,5 @@
 @font-face { font-family: 'Kai Game'; src: url('./fonts/kai-game.woff2') format('woff2'); font-display: swap; }
-/* 介面、章名、喚名與古字：誰用哪一種見 docs/fonts.md，由 scripts/fonts/faces.py 產生 */
+/* 介面、章名、喚名與古字：誰用哪一種見 docs/fonts.md，由 scripts/fonts/faces.py 產生。用到才下載；古字沒到以前先空著（block），不拿別的字代替 */
 @font-face { font-family: 'Round Game'; src: url('./fonts/round-game.woff2') format('woff2'); font-display: swap; }
 /* 粉圓的「真」是舊字形，這幾個字用昭源環方 */
 @font-face { font-family: 'Round Game'; src: url('./fonts/round-fix.woff2') format('woff2'); font-display: swap; unicode-range: U+5861, U+55D4, U+5DD4, U+614E, U+6EC7, U+771F, U+7672, U+7E1D, U+93AE, U+985B; }
@@ -9,10 +9,10 @@
 @font-face { font-family: 'Quint Game'; src: url('./fonts/quint-game.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Song Game'; src: url('./fonts/song-game.woff2') format('woff2'); font-weight: 900; font-display: swap; }
 @font-face { font-family: 'Brush Game'; src: url('./fonts/brush-game.woff2') format('woff2'); font-weight: 700; font-display: swap; }
-@font-face { font-family: 'Rune Game'; src: url('./fonts/rune-game.woff2') format('woff2'); font-display: swap; unicode-range: U+16A0-16F8; }
-@font-face { font-family: 'Seal Game'; src: url('./fonts/seal-game.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Uncial Game'; src: url('./fonts/uncial-game.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Black Game'; src: url('./fonts/black-game.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Rune Game'; src: url('./fonts/rune-game.woff2') format('woff2'); font-display: block; unicode-range: U+16A0-16F8; }
+@font-face { font-family: 'Seal Game'; src: url('./fonts/seal-game.woff2') format('woff2'); font-display: block; }
+@font-face { font-family: 'Uncial Game'; src: url('./fonts/uncial-game.woff2') format('woff2'); font-display: block; }
+@font-face { font-family: 'Black Game'; src: url('./fonts/black-game.woff2') format('woff2'); font-display: block; }
 :root { --ink: #3a2817; --soft: #6b5234; --paper: #f5ead0; --deep: #ecdcb4; --red: #8f2d1b; --green: #55652c; --line: 2px solid var(--ink);
   color-scheme: light;
   /* 字型只在這裡排定順序。地圖也從根元素讀取 --kai 和 --sans。 */
