@@ -31,10 +31,12 @@ test('新街景的原畫全部能從指定區域取得，建物與線索分開�
     }
     if(z.id==='chime-watch')use('town-qa-wind-wing');
     if(z.id==='tide-tower'){use('town-tideTower');use('town-tide-awake')}
-    if(z.id==='millstone')expect([...keys].map(k=>SHEETS[k]?.url).filter(url=>url?.includes('/quarters090/'))).toEqual([]);
+    if(z.id==='millstone')expect([...keys].filter(k=>SHEETS[k]?.url.includes('/quarters090/'))).toEqual(['town-qf-mill-side']);
+    if(z.id==='cloud-pasture')expect(keys.has('detail-street-sheep-trough')).toBe(true);
+    if(z.id==='crossroads-inn')expect(keys.has('detail-street-sheep-trough')).toBe(false);
   }
   const root=import.meta.dir.replace(/millstone$/, 'quarters090');
-  const originals=['a','b','c'].flatMap(path=>readdirSync(root+'/'+path).filter(f=>f.endsWith('.webp')).map(f=>root+'/'+path+'/'+f));
+  const originals=['a','b','c','d','e','f','g'].flatMap(path=>readdirSync(root+'/'+path).filter(f=>f.endsWith('.webp')).map(f=>root+'/'+path+'/'+f));
   expect([...images].sort()).toEqual(originals.sort());
 });
 test('潮塔點燈依七月四日的任務，同地刷新會替換內外燈具',()=>{
@@ -48,4 +50,17 @@ test('潮塔點燈依七月四日的任務，同地刷新會替換內外燈具',
   expect(towerLit(lit)).toBe(true);
   for(const k of ['town-qc-great-dark','town-tideTower','town-coldRoom'])expect(SHEETS[k]?.fire).toBeUndefined();
   for(const k of ['town-qc-great-lit','town-tide-awake'])expect(SHEETS[k]?.fire).toBeDefined();
+});
+
+import { bearings, bootRows } from '../ratio048/evidence.ts';
+test('觀星窗留北方較遠的一石，路塔鞋尖向門，前十雙後四雙',()=>{
+  expect(bearings.length).toBe(8);
+  expect(bearings[0]![1]).toBeLessThan(Math.min(...bearings.slice(1).map(v=>v[1])));
+  const [back,front]=bootRows;
+  expect([back!.length,front!.length]).toEqual([4,10]);
+  expect(back![3]!.width).toBeLessThan(back![2]!.width);
+  expect(back![3]!.y).toBeLessThan(front![0]!.y);
+  for(const group of bootRows)for(const [i,pair] of group.entries()){
+    expect(pair.x+pair.width).toBeLessThanOrEqual(group[i+1]?.x??360);
+  }
 });

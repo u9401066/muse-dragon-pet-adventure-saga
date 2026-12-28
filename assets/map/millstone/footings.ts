@@ -7,7 +7,7 @@ export const courts: Readonly<Record<string, Record<string, number>>> = {
   'book-tower': { 'stair-tower':98 },
   everlight: { tower:117, palace:327 }, 'everlight-tower': { 'ever-tower':117, 'palace-7':327 }, 'tower-square': { 'last-tower':117, 'palace-7':327 },
   'chime-watch': { 'watch-tower':170 }, 'north-store': { 'scale-tower':173 },
-  'scale-tower': { 'tower-door':173 }, 'pear-pass': { 'gate-tower':180 },
+  'scale-tower': { 'tower-door':173 },
   greyford: { 'bell-tower7':180, 'lamp-tower':180 }, 'turnback-reef': { lighthouse:180 },
 };
 

@@ -2,9 +2,12 @@ import type { Zone } from '../../../src/content/schema.ts';
 import { TILE } from '../../../src/engine/map.ts';
 import { houses } from '../quarters090/b/sheet.ts';
 
+import { paint as upper } from './upper.ts';
+import { paint as coast } from './coast.ts';
+import { paint as inland } from './inland.ts';
+
 export function paintDistrict(g:CanvasRenderingContext2D,z:Zone){
-  g.save();paintMill(g,z);g.restore();
-  g.save();paintSnow(g,z);g.restore();
+  for(const paint of [paintMill,paintSnow,upper,coast,inland]) {g.save();paint(g,z);g.restore()}
 }
 
 // 只在已封閉的建築格內補地面。水槽沿屋背通入涵洞，不另設阻擋或穿越街道。

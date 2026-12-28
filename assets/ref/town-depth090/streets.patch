@@ -72,6 +72,37 @@ index 68cffbc4..fa6bb5b4 100644
      {"id": "deck-barrel", "kind": "clue", "sprite": "barrel", "name": "接雨水的桶子", "at": [5, 14], "talk": ["海水不能喝，下雨的時候，大家把所有鍋子都搬到甲板上。桶子外面寫著 Rain。"]},
      {"id": "reef-stone", "kind": "clue", "sprite": "stone", "name": "畫白圈的礁石", "at": [21, 10], "talk": ["石頭上畫了一個白圈，漲潮的時候，圈圈會不見。看不到圈圈，就不要往下走。"]},
      {"id": "islet-cairn", "kind": "clue", "sprite": "cairn", "name": "疊起來的石頭", "at": [25, 15], "talk": ["每一個冬天來過的人，都在這裡放一顆石頭。最上面那一顆是新的，還沒有長青苔。"]},
+diff --git a/src/content/maps/everlight-oldwall.json b/src/content/maps/everlight-oldwall.json
+index fe7cef5b..c21b7a32 100644
+--- a/src/content/maps/everlight-oldwall.json
++++ b/src/content/maps/everlight-oldwall.json
+@@ -345,7 +345,7 @@
+       "name": "等著用的石頭",
+       "at": [
+         25,
+-        11
++        12
+       ],
+       "size": [
+         1,
+@@ -362,7 +362,7 @@
+       "name": "靠著牆的梯子",
+       "at": [
+         20,
+-        10
++        11
+       ],
+       "talk": [
+         "梯子綁在牆上的鐵環裡，不會滑。第三格纏著布條，海倫每天在那一格休息。"
+@@ -375,7 +375,7 @@
+       "name": "露出來的牆心",
+       "at": [
+         24,
+-        10
++        11
+       ],
+       "size": [
+         1,
 diff --git a/src/content/maps/everlight-tower.json b/src/content/maps/everlight-tower.json
 index b346040a..a2d88a42 100644
 --- a/src/content/maps/everlight-tower.json
@@ -116,6 +147,53 @@ index 2430a009..ad657e74 100644
      "T..............==.............T..T",
      "T...HHH..HHH...==.HHH..HHH..T....T",
      "T...HHH..HHH...==.HHH..HHH.......T",
+diff --git a/src/content/maps/road-tower.json b/src/content/maps/road-tower.json
+index f7bc1fce..8c0e5f27 100644
+--- a/src/content/maps/road-tower.json
++++ b/src/content/maps/road-tower.json
+@@ -22,19 +22,19 @@
+     "#...HHH...:::::::::.........##",
+     "#.........:::::::::.........##",
+     "#.........:::::::::.........##",
+-    "==============================",
+-    "==============================",
++    "===========================:::",
++    "===========================:::",
+     "#............==.............##",
+     "#............==.......HHH...##",
+     "##...........==.......HHH...##",
+     "##...........==............###",
+     "##...........==............###",
+-    "###..........==............###",
+-    "###..........==...........####",
+-    "####.........==..........#####",
+-    "#####........==........#######",
+-    "#######......==.....##########",
+-    "#############==###############"
++    "###.........::::...........###",
++    "###........::::::.........####",
++    "####.......::::::........#####",
++    "#####.......::::.......#######",
++    "#######.............##########",
++    "#############..###############"
+   ],
+   "spawn": [
+     13,
+diff --git a/src/content/maps/sealed-library.json b/src/content/maps/sealed-library.json
+index 05e78956..0ca9ba2d 100644
+--- a/src/content/maps/sealed-library.json
++++ b/src/content/maps/sealed-library.json
+@@ -422,8 +422,8 @@
+       "sprite": "ladder",
+       "name": "靠在牆邊的長梯",
+       "at": [
+-        15,
+-        4
++        14,
++        5
+       ],
+       "talk": [
+         "梯子旁邊貼著一張單子：「屋簷上這隻石像鬼，以前是看守城門的。城門拆掉以後，請牠來看守書庫。牠每天晚上還是會繞著書庫，找牠的城門。」"
 diff --git a/src/content/maps/silent-granary.json b/src/content/maps/silent-granary.json
 index eace42aa..9ed46781 100644
 --- a/src/content/maps/silent-granary.json
@@ -142,6 +220,80 @@ index 1660712e..ed971a16 100644
      "##TTT.......==.......TT###",
      "####TTTTTTT.==.TTTTT######"
    ],
+diff --git a/src/content/maps/streets/seven-wells.json b/src/content/maps/streets/seven-wells.json
+index 260857cb..b09598d0 100644
+--- a/src/content/maps/streets/seven-wells.json
++++ b/src/content/maps/streets/seven-wells.json
+@@ -1,38 +1,38 @@
+ {
+   "zone": "seven-wells",
+   "houses": [
+-    {"art":"ridge/front-a","at":[12,1]},
+-    {"art":"ridge/front-d","at":[15,1],"flip":true},
++    {"art":"ridge/front-c","at":[9,0]},
++    {"art":"ridge/shed","at":[23,1]},
+     {"art":"ridge/empty-b","at":[3,2]},
+     {"art":"ridge/side-b","at":[6,1],"flip":true},
+     {"art":"ridge/front-a","at":[19,2]},
+-    {"art":"ridge/front-b","at":[22,2],"flip":true},
+     {"art":"ridge/front-c","at":[25,2]},
++    {"art":"ridge/front-d","at":[28,2]},
+     {"art":"ridge/empty-b","at":[-3,3],"flip":true},
+     {"art":"ridge/empty-a","at":[0,3],"flip":true},
+-    {"art":"ridge/front-d","at":[29,4]},
++    {"art":"ridge/front-b","at":[30,5]},
+     {"art":"ridge/empty-b","at":[-2,6]},
+-    {"art":"ridge/shed","at":[31,6]},
+     {"art":"ridge/empty-b","at":[-1,9]},
+     {"art":"ridge/front-a","at":[30,9]},
+     {"art":"ridge/shed","at":[30,12]},
+     {"art":"ridge/empty-a","at":[-1,13]},
+     {"art":"ridge/empty-a","at":[-2,17]},
+-    {"art":"ridge/front-c","at":[31,17]},
+-    {"art":"ridge/front-b","at":[31,20]},
++    {"art":"ridge/front-d","at":[31,17]},
++    {"art":"ridge/front-c","at":[31,20]},
+     {"art":"ridge/empty-a","at":[-2,21]},
+-    {"art":"ridge/front-d","at":[30,23],"flip":true},
++    {"art":"ridge/front-b","at":[30,23],"flip":true},
+     {"art":"ridge/empty-b","at":[-1,27]},
+-    {"art":"ridge/wall-b","at":[27,28],"flip":true},
+     {"art":"ridge/front-a","at":[30,27]},
++    {"art":"ridge/field-c","at":[33,26]},
+     {"art":"ridge/front-b","at":[12,28]},
++    {"art":"ridge/shed","at":[0,29],"flip":true},
+     {"art":"ridge/empty-a","at":[2,29]},
+     {"art":"ridge/front-c","at":[18,29]},
+-    {"art":"ridge/front-b","at":[21,29]},
++    {"art":"ridge/front-d","at":[21,29]},
+     {"art":"ridge/empty-b","at":[6,30],"flip":true},
+     {"art":"ridge/front-a","at":[9,30]},
+-    {"art":"ridge/field-c","at":[25,29]},
+-    {"art":"ridge/field-a","at":[29,29]}
++    {"art":"ridge/front-a","at":[25,30]},
++    {"art":"ridge/field-a","at":[28,29]}
+   ],
+   "folk": [
+     {"look":"flax","at":[22,8],"path":[[25,8]]},
+diff --git a/src/content/maps/three-lamps-harbor.json b/src/content/maps/three-lamps-harbor.json
+index 5952f2e7..bd5f1221 100644
+--- a/src/content/maps/three-lamps-harbor.json
++++ b/src/content/maps/three-lamps-harbor.json
+@@ -15,11 +15,11 @@
+     "T.HHH...==...HHH...T",
+     "T..=....==...HHH...T",
+     "T..=======....=....T",
+-    "........==.....=====",
++    "........==....======",
+     "====....==..T..=...T",
+     "T..=============...T",
+-    "T.......==......HHH#",
+-    "T.HHH...==.T....HHH#",
++    "T.......==......HHHH",
++    "T.HHH...==.T....HHHH",
+     "T.HHH...==.......=.#",
+     "...===============.#",
+     "#::::::::::::::::::#",
 diff --git a/src/content/maps/thunder-cliff.json b/src/content/maps/thunder-cliff.json
 index 98b4274c..b474f530 100644
 --- a/src/content/maps/thunder-cliff.json
@@ -202,8 +354,21 @@ index ba4573e2..acaa7429 100644
  }
 
  /** 地區與所有房間裡的物件 */
+diff --git a/src/engine/streets.ts b/src/engine/streets.ts
+index dd4404b7..509a9219 100644
+--- a/src/engine/streets.ts
++++ b/src/engine/streets.ts
+@@ -146,7 +146,7 @@ export const PLANS: Readonly<Record<string, Plan>> = {
+   'everlight-tower': { region: 'city', more: 6, empty: 0.3, folk: 0, twin: 'tower-square' }, 'tower-square': { region: 'city', more: 6, empty: 0.3, folk: 0, line: 6 },
+   millstone: { region: 'ridge', goal: 37, empty: 0.12, folk: 2.5 },
+   // 從前一百多戶，現在四十八戶：房子多、關著的多、街上的人少。舊坑口右邊留給廢石堆
+-  'seven-wells': { region: 'ridge', goal: 35, each: 3, empty: 0.4, folk: 0.9, line: 7, spare: [[9, 2, 3, 2]] },
++  'seven-wells': { region: 'ridge', goal: 35, each: 3, empty: 0.4, folk: 0.9, line: 7, spare: [[9, 2, 3, 2], [12, 1, 7, 2]] },
+   // 進鎮的路兩邊留給一排糧倉和空馬廄
+   'north-store': { region: 'ridge', snow: true, goal: 40, empty: 0.2, folk: 2, line: 8, spare: [[14, 21, 8, 3], [0, 22, 6, 3]] },
+   // 四十戶都在，街上沒有不認識的人
 diff --git a/src/ui/world/ZoneScene.ts b/src/ui/world/ZoneScene.ts
-index 2e2080d4..cc24ea5c 100644
+index 2e2080d4..1d5141ab 100644
 --- a/src/ui/world/ZoneScene.ts
 +++ b/src/ui/world/ZoneScene.ts
 @@ -1,3 +1,5 @@
@@ -212,7 +377,16 @@ index 2e2080d4..cc24ea5c 100644
  import { townBridge } from '../../engine/bridges.ts';
  import { stance } from '../../../assets/map/aisles/stance.ts';
  import { lettered, mapFont } from './lettering.ts';
-@@ -436,10 +438,15 @@ export class ZoneScene extends Phaser.Scene {
+@@ -7,7 +9,7 @@ import { StreetLight } from '../../../assets/map/living049/light.ts';
+ import { finishRoom } from '../../../assets/map/rooms069/floor.ts';
+ import { dressRoom } from '../../../assets/map/rooms069/mount.ts';
+ import { dressWorkshop } from '../../../assets/map/craft049/workshop.ts';
+-import { mountHarbor, raiseRoof } from '../../../assets/map/harbor070/index.ts';
++import { mountHarbor, raiseRoof, splitArch } from '../../../assets/map/harbor070/index.ts';
+ import { dressAfter } from '../../../assets/map/after049/scene.ts';
+ import { neighbourScale } from '../../../assets/map/town048/people.ts';
+ import { contact } from '../../../assets/map/town048/contact.ts';
+@@ -436,10 +438,23 @@ export class ZoneScene extends Phaser.Scene {
        mapFigure(img, foe.id, this.d.zone.id, o.height ?? foe.height, pose);
        return;
      }
@@ -221,10 +395,19 @@ index 2e2080d4..cc24ea5c 100644
 +    const facade = streetFace === 'tideTower' && towerLit(this.d.completed ?? []) ? 'tide-awake' : streetFace;
      const key = facade && this.textures.exists('town-'+facade) ? 'town-'+facade : o.kind === 'chest' && this.d.opened.includes(o.id) ? openedKey(o.id) : detailOf(o, this.d.completed) ?? spriteOf(o);
      const look = this.props.look(key.startsWith('detail-') && !this.textures.exists(key) ? o.sprite : key, o.wall), big = o.kind === 'building';
-     const img = this.stand(look.key, x, y + (big ? 2 : -3), look.scale, look.foot, big ? 8 : 0), { windows, chimney, fire } = look.spots;
+-    const img = this.stand(look.key, x, y + (big ? 2 : -3), look.scale, look.foot, big ? 8 : 0), { windows, chimney, fire } = look.spots;
++    // 磨坊的側門格是人站的位置，門框貼在左側牆上。保留門前落腳和選取圈。
++    const wallX = key === 'town-qf-mill-side' ? x - 34 : x;
++    const img = this.stand(look.key, wallX, y + (big ? 2 : -3), look.scale, look.foot, big ? 8 : 0), { windows, chimney, fire } = look.spots;
 +    if (key === 'town-qa-wind-stair' && this.textures.exists('town-qa-wind-wing')) {
 +      const wing = this.props.look('town-qa-wind-wing');
 +      this.stand(wing.key, x + stairDX, y + 2, wing.scale, wing.foot, 8);
++    }
++    if (key === 'town-great-gate') {
++      const arch = splitArch(this,img);
++      this.tinted.push(...arch.sides);
++      const cover = this.covers.find(c=>c.img===img);
++      if (cover) { cover.l=x-arch.half; cover.r=x+arch.half; }
 +    }
      const shed = big && !this.d.room ? raiseRoof(this, img) : undefined;
      if (shed) {

@@ -4,12 +4,17 @@ import * as a from './a/sheet.ts';
 import * as b from './b/sheet.ts';
 import * as c from './c/sheet.ts';
 
+import * as d from './d/sheet.ts';
+import * as e from './e/sheet.ts';
+import * as f from './f/sheet.ts';
+import * as g from './g/sheet.ts';
+
 type Region = {
   art:Record<string,Sheet>;
   houses:Record<string,Record<string,string>>;
   props:Record<string,Sheet>;
 };
-const parts:Region[]=[a,b,c];
+const parts:Region[]=[a,b,c,d,e,f,{art:{},houses:{},props:g.props}];
 export const art:Record<string,Sheet>={'town-qa-wind-wing':a.stairWing};
 export const props:Record<string,Sheet>={};
 export const houses:Region['houses']={};
@@ -32,6 +37,7 @@ export const towerLit=(done:readonly string[])=>done.includes('m6-first-hello');
 export function streetDetail(o:ZoneObject,done:readonly string[]){
   if(o.kind!=='clue')return;
   if(o.id==='great-lamp')return towerLit(done)?'town-qc-great-lit':'town-qc-great-dark';
+  if(o.id==='trough' && o.name==='羊喝水的木槽')return 'detail-street-sheep-trough';
   const id='detail-street-'+o.id;
   if(props[id])return id;
 }

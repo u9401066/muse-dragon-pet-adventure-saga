@@ -1,3 +1,4 @@
+import { evidence } from './evidence.ts';
 /** 鎮上的量尺以正面門洞為準。地面尺寸、樹冠、屋脊和煙囪本身維持原比例。 */
 import type { Sheet, Look } from '../../../src/ui/world/props.ts';
 import { PER_METER, SHEET_SCALE } from '../scale.ts';
@@ -65,6 +66,7 @@ export function facadeSize(name: string, sheet: Sheet, image: Pick<Image,'width'
 }
 
 export function facade(name: string, key: string, sheet: Sheet, image: Image, make: Make): Look {
+  if(name.startsWith("detail-street-")) key=evidence(key,image,make);
   const {opening,original,scale,anchor,ground,lift,w,h,outScale,foot:origin} = facadeSize(name,sheet,image);
   if (!opening && anchor === ground && scale === original) return {key,scale,foot:anchor,spots:sheet};
   const ratio = scale/original, gap = (ground-anchor)*image.height*scale;

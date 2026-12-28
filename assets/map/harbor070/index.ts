@@ -9,6 +9,16 @@ import { landmarks } from './sheets.ts';
 export const harborKeys = (id: string): string[] => [...new Set([...(walls[id] || steps[id] ? ['quay-wall'] : []), ...(flights[id] ? ['stair-street'] : []), ...(moored[id] ?? []).map((s) => s.art)])];
 
 /** 走得進去的棚子：柱子和地板畫在人後面，屋頂裁下來放在人前面。cut 是屋頂佔圖高的比例，rows 是棚子有幾格深 */
+/** 南門兩側的塔身固定。拱楣沿門洞兩邊的石縫切，三段共用原材質。 */
+export function splitArch(scene: Phaser.Scene, img: Phaser.GameObjects.Image) {
+  const side = Math.round(img.width * 11 / 32);
+  const tower = (start:number) => scene.add.image(img.x, img.y, img.texture.key)
+    .setOrigin(img.originX, img.originY).setScale(img.scaleX, img.scaleY)
+    .setDepth(img.depth).setCrop(start, 0, side, img.height);
+  img.setCrop(side, 0, img.width - 2 * side, img.height);
+  return { sides: [tower(0),tower(img.width-side)], half:(img.width/2-side)*img.scaleX };
+}
+
 const sheds: Partial<Record<string, { cut: number; rows: number }>> = { 'fish-hall': { cut: .5, rows: 4 } };
 /** 把棚子拆成前後兩層，回傳前面那一層屋頂；不是棚子就不動 */
 export function raiseRoof(scene: Phaser.Scene, img: Phaser.GameObjects.Image): { roof: Phaser.GameObjects.Image; edge: number } | undefined {
