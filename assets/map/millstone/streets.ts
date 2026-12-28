@@ -15,6 +15,7 @@ import { edgesOf, towns } from './scenery.ts';
 import { masonry } from '../verge/masonry.ts';
 import { buildingShade } from '../verge/shade.ts';
 import { fringe } from '../verge/fringe.ts';
+import { frosted, frosty } from '../verge/frost.ts';
 import { softenJoins } from '../sightline/paving.ts';
 import { paintWaterBed } from '../motion/water.ts';
 
@@ -37,6 +38,8 @@ export function finishFloor<S extends Sheetlike>(el: S, zone: Zone, room: string
   north: number, textures: Phaser.Textures.TextureManager, side=0, scale=2): S {
   const art = towns[zone.id];
   if (!art) return el;
+  // 雪地上的影子是淡藍色，黑影會像髒掉的一塊
+  const snow = zone.ground==='snow';
   const g = el.getContext('2d')!, h = zone.rows.length, w = zone.rows[0]!.length;
   g.save();
   g.setTransform(scale, 0, 0, scale, side * T * scale, north * T * scale);
@@ -64,11 +67,11 @@ export function finishFloor<S extends Sheetlike>(el: S, zone: Zone, room: string
   const stamp = (key: string, x: number, y: number, width: number, foot=.95, flip=false) => {
     const id = 'town-' + key;
     if (!textures.exists(id)) return;
-    const img = textures.get(id).getSourceImage() as HTMLImageElement;
+    const plain = textures.get(id).getSourceImage() as HTMLImageElement, img = snow && frosty(zone.id, key) ? frosted(plain) : plain;
     const height = width * img.height / img.width;
     if (!here(x-width, y-foot*height-width, width*2, height+width*2)) return;
     g.save(); g.translate(x,y); if (flip) g.scale(-1,1);
-    if (foot > .8) dab(width*.08,0,width*.67,width*.14,'#2c1e12ab');
+    if (foot > .8) dab(width*.08,0,width*.67,width*.14,snow?'#41527470':'#2c1e12ab');
     g.drawImage(img,-width/2,-foot*height,width,height); g.restore();
   };
 
@@ -125,7 +128,7 @@ export function finishFloor<S extends Sheetlike>(el: S, zone: Zone, room: string
   fringe(g, zone, north, Math.round(el.height / (scale*T)) - north - h, wash, stamp, side);
 
   // 巷道底色隨地景變化。碎石與淺溝已沿泥路外緣繪製。
-  const snow=zone.ground==='snow', sea=zone.water==='sea', low=edgesOf(zone);
+  const sea=zone.water==='sea', low=edgesOf(zone);
   const limit = vergeOf(zone);
   const blocked = new Set(zone.objects.map(o=>o.at.join(',')));
   for (let r=0;r<h;r++) for(let c=0;c<w;c++) {
@@ -143,7 +146,7 @@ export function finishFloor<S extends Sheetlike>(el: S, zone: Zone, room: string
         if (size) stamp(id,px,py,size,.94,flip);
       }
     }
-    if (tile==='T'||tile==='#') wash(x+33,y+42,48,22,'#1e211e88');
+    if (tile==='T'||tile==='#') wash(x+33,y+42,48,22,snow?'#6f84a826':'#1e211e88');
     if (tile==='~' && zone.water!=='mist') {
       wash(x+26,y+24,52,42,sea?'#15516a9e':'#2066658f');
       for (let i=0;i<10;i++) {
@@ -176,7 +179,7 @@ export function finishFloor<S extends Sheetlike>(el: S, zone: Zone, room: string
   for (const o of zone.objects) {
     if (o.kind!=='building'||!o.size) continue;
     const [a,b]=o.size, x=(o.at[0]+a*.5)*T, y=(o.at[1]+b)*T;
-    wash(x+9,y,a*T*.63,19,'#30221bc9');
+    wash(x+9,y,a*T*.63,19,snow?'#38435c8c':'#30221bc9');
     if (!snow) for (const edge of [-1,1]) stamp(art.edges[0]!,x+edge*(a*T*.48),y+5,22,.95,edge===1);
   }
   // 背景房屋的地基：屋前踩實的泥土，牆腳壓一道短影，牆角長草。
@@ -185,7 +188,7 @@ export function finishFloor<S extends Sheetlike>(el: S, zone: Zone, room: string
     const { size: [a,b], tall } = kindOf(code), x=(c+a/2)*T, y=(r+b)*T;
     if (!tall) continue;
     if (tall > 2) wash(x,y+10,a*T*.52,24,snow?'#6153473d':'#6b4c2c66');
-    wash(x+7,y-3,a*T*.58,tall > 2 ? 17 : 10,'#30221bc4');
+    wash(x+7,y-3,a*T*.58,tall > 2 ? 17 : 10,snow?'#38435c82':'#30221bc4');
     if (!snow && yard) for (const edge of [-1,1]) stamp(yard,x+edge*a*T*.47,y+4,20+(c*5+r*3&7),.95,edge===1);
   }
   if (zone.id === 'millstone' || zone.id === 'everlight') {
@@ -193,9 +196,9 @@ export function finishFloor<S extends Sheetlike>(el: S, zone: Zone, room: string
     for (let c=0; c<w; c++) {
       if (at(c,1)!=='#' || at(c,2)!=='.') continue;
       const x=(c+.5)*T;
-      wash(x,2*T-5,66,27,'#26321cea');
+      wash(x,2*T-5,66,27,snow?'#8496b48c':'#26321cea');
       stamp('tea',x+11,2*T+8,24+(c*11)%19,.94,c%2===0);
-      if (c%3===2) stamp('lily',x-9,2*T+4,19,.94,true);
+      if (c%3===2 && !snow) stamp('lily',x-9,2*T+4,19,.94,true);
     }
   }
   if(zone.id==='millstone') {
@@ -203,9 +206,9 @@ export function finishFloor<S extends Sheetlike>(el: S, zone: Zone, room: string
     for (let r=0;r<4;r++) for (let c=0;c<w;c++) {
       if (at(c,r)!=='#') continue;
       const x=(c+.5)*T, y=(r+1)*T;
-      wash(x,y-14,64,45,'#364726ee');
+      wash(x,y-14,64,45,snow?'#c3cfdfe0':'#364726ee');
       if (at(c,r+1)==='#') continue;
-      wash(x,y+5,60,31,'#58602eed');
+      wash(x,y+5,60,31,snow?'#d9e1ebe0':'#58602eed');
       stamp(c%3===0?'tea':'fern', x-9, y+7, 32+(c*7)%21,.94,c%2===0);
       stamp('fern',x+14,y+9,26+(c*13)%19,.96,c%3===0);
     }

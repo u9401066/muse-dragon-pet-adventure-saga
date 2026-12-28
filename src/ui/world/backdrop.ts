@@ -10,6 +10,7 @@ import { streetOf } from '../../../assets/map/streets/index.ts';
 import { lentKeys } from '../../../assets/map/millstone/scenery.ts';
 import { objectsOf, TILE } from '../../engine/map.ts';
 import { quests } from '../content.ts';
+import { frosted } from '../../../assets/map/verge/frost.ts';
 import { bodyOf, spriteOf, type Props } from './props.ts';
 
 /** 每個邏輯像素兩個圖片像素，和正式圖的規格一樣 */
@@ -79,8 +80,15 @@ const ready = (scene: Scene, art: string): boolean => !!(overgrown[art] ?? borro
 const own = (art: string) => (overgrown[art] ? undefined : drawn[art]);
 /** 進場以前先把要拼的房子拼好，一次一間 */
 export function* bakeAhead(scene: Scene, zone: Zone, props: Props): Generator<void> {
-  for (const art of new Set(streetOf(zone.id).houses.map((h) => h.art))) if (!own(art) && ready(scene, art)) { bake(scene, props, art); yield; }
+  for (const art of new Set(streetOf(zone.id).houses.map((h) => h.art))) {
+    const mine = own(art);
+    if (mine ? !scene.textures.exists(`street-${art}`) : !ready(scene, art)) continue;
+    if (!mine) { bake(scene, props, art); yield; }
+    if (zone.ground === 'snow') { white(scene, props, mine ? `street-${art}` : shut(art), !kindOf(art).tall); yield; }
+  }
 }
+/** 積了雪的城：草皮、菜圃和屋腳的蕨撒上雪 */
+const white = (scene: Scene, props: Props, key: string, flat: boolean): string => (scene.textures.exists(key) || scene.textures.exists(key + '~frost') ? props.make(key + '~frost', () => frosted(scene.textures.get(key).getSourceImage() as HTMLImageElement, flat ? 'plot' : 'foot')) : key);
 
 /** 立起這個地區的背景房屋，回傳煙囪口的位置：[左右, 上下, 前後]。stand 由場景提供：登記色調、投影與走到後面會變透明；flat 是貼在地上的田圃，兩樣都不要 */
 export function raise(scene: Scene, zone: Zone, props: Props, stand: (key: string, x: number, y: number, scale: number, foot: number, flat: boolean) => Phaser.GameObjects.Image): [number, number, number][] {
@@ -89,7 +97,7 @@ export function raise(scene: Scene, zone: Zone, props: Props, stand: (key: strin
     const mine = own(art);
     if (!mine && !ready(scene, art)) continue;
     const { key, foot } = mine ? { key: `street-${art}`, foot: mine.foot } : bake(scene, props, art), { size: [w, d], tall } = kindOf(art), y = (r + d) * TILE;
-    stand(key, (c + w / 2) * TILE, y, mine?.scale ?? 1 / FINE, foot, !tall).setFlipX(!!flip).setDepth(tall ? depthOf(y) : -3.5);
+    stand(zone.ground === 'snow' ? white(scene, props, key, !tall) : key, (c + w / 2) * TILE, y, mine?.scale ?? 1 / FINE, foot, !tall).setFlipX(!!flip).setDepth(tall ? depthOf(y) : -3.5);
     for (const [dx, up] of mine ? [] : flues.get(art) ?? []) smoke.push([(c + w / 2) * TILE + (flip ? -dx : dx), y - up, depthOf(y)]);
   }
   return smoke;

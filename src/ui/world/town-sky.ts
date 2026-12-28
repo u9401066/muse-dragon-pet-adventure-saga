@@ -16,7 +16,7 @@ export class TownSky {
   private clock = 0;
   private skies: Skies;
   private hill: number;
-  constructor(scene: Phaser.Scene, private at: readonly [number, number], still: boolean, private leafy = true, private audio = new TerrainAudio()) {
+  constructor(scene: Phaser.Scene, private at: readonly [number, number], still: boolean, private leafy = true, private snowy = false, private audio = new TerrainAudio()) {
     this.skies = new Skies(scene, still, LAYER.town);
     this.hill = hillAt(...at);
     audio.bind(scene.events);
@@ -27,7 +27,7 @@ export class TownSky {
     if (now.still) this.halted += ms;
     this.clock = time;
     this.audio.shower(time, held, now.rain, gustOf(now));
-    this.skies.update(now, time, ms, held, { eye, spots, hill: this.hill, leafy: this.leafy, paper });
+    this.skies.update(now, time, ms, held, { eye, spots, hill: this.hill, leafy: this.leafy && !this.snowy, snowy: this.snowy, paper });
     return { now, time: time - this.halted };
   }
 }

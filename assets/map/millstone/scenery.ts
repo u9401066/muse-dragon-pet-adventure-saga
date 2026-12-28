@@ -238,8 +238,8 @@ export const towns: Record<string, Town> = {
   },
 };
 
-/** 路邊長什麼矮草。積了雪就只剩乾掉的芒草 */
-export const edgesOf = (zone: Pick<Zone, 'id' | 'ground'>): Art[] => { const all = towns[zone.id]!.edges; return zone.ground === 'snow' && all.includes('reed') ? ['reed'] : all; };
+/** 路邊長什麼矮草。積了雪就只剩乾掉的芒草，沒有芒草的地方也不開花 */
+export const edgesOf = (zone: Pick<Zone, 'id' | 'ground'>): Art[] => { const all = towns[zone.id]!.edges; return zone.ground !== 'snow' ? all : all.includes('reed') ? ['reed'] : all.filter((id) => id !== 'lily'); };
 
 /** 這個地區原有的房子、樹石與陳設 */
 function placeKeys(id: string): string[] {

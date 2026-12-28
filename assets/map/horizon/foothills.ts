@@ -4,6 +4,7 @@ import { TILE } from '../../../src/engine/map.ts';
 import { partKey, swatch } from '../../../src/ui/world/board.ts';
 import { outcrop, outskirts } from './terrain.ts';
 import { edgesOf, towns } from '../millstone/scenery.ts';
+import { frosted, frosty } from '../verge/frost.ts';
 import { cleared } from '../streets/index.ts';
 import { BED, SIDE, SKYLINE } from './bounds.ts';
 
@@ -46,9 +47,11 @@ export function hillsOf(zone: Zone) {
   return { trees: art.trees, rocks: art.ledges?.[0] ?? art.rock, fog, villages: [], roofs: [] };
 }
 
-function picture(textures: Phaser.Textures.TextureManager, id: string) {
+function picture(textures: Phaser.Textures.TextureManager, id: string, zone?: Zone) {
   const key = 'town-' + id;
-  if (textures.exists(key)) return textures.get(key).getSourceImage() as HTMLImageElement;
+  if (!textures.exists(key)) return;
+  const img = textures.get(key).getSourceImage() as HTMLImageElement;
+  return zone?.ground === 'snow' && frosty(zone.id, id) ? frosted(img) : img;
 }
 
 /** 由遠而近畫背光的小聚落、稜線和靠近街道的樹梢。只用這座城已載入的原畫。
@@ -70,7 +73,7 @@ export function foothills(zone: Zone, textures: Phaser.Textures.TextureManager, 
   const rnd = () => (seed = Math.imul(seed, 16807) >>> 0) / 4294967296;
   const at = (x: number) => 68 + 12 * Math.sin(x / 82) + 7 * Math.cos(x / 47);
   function draw(id: string, x: number, y: number, w: number, flip = false) {
-    const img = picture(textures, id);
+    const img = picture(textures, id, zone);
     if (!img) return;
     w = Math.min(w,(y - 2) * img.width / img.height);
     const h = w * img.height / img.width;
@@ -103,7 +106,7 @@ export function foothills(zone: Zone, textures: Phaser.Textures.TextureManager, 
   const haze = g.createLinearGradient(0, 0, 0, RISE);
   haze.addColorStop(0, palette.fog + '52');
   haze.addColorStop(.63, palette.fog + '26');
-  haze.addColorStop(1, '#1a342941');
+  haze.addColorStop(1, zone.ground === 'snow' ? '#7d92b441' : '#1a342941');
   g.fillStyle = haze;
   g.fillRect(0, 0, width, RISE);
   g.globalCompositeOperation = 'destination-out';
@@ -160,7 +163,7 @@ export function canopyShade(g: CanvasRenderingContext2D, town: Zone, textures: P
     }
   }
   ink.globalCompositeOperation = 'source-in';
-  ink.fillStyle = '#17231c50';
+  ink.fillStyle = zone.ground === 'snow' ? '#3a4d7038' : '#17231c50';
   ink.fillRect(0, 0, w, h);
   g.save();
   g.imageSmoothingEnabled = true;
@@ -184,7 +187,7 @@ export function headland(textures: Phaser.Textures.TextureManager, zone: Zone, c
   g.imageSmoothingQuality = 'high';
   g.translate(SPUR / 2, PASS);
   const stamp = (id: string, x: number, y: number, w: number, flip = false) => {
-    const img = picture(textures, id);
+    const img = picture(textures, id, zone);
     if (!img) return;
     g.save();
     g.translate(x, y);

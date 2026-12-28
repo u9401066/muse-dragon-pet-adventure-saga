@@ -14,6 +14,8 @@ import { gateOf } from '../src/ui/flow.ts';
 import { skyWords } from '../src/ui/SkyDial.tsx';
 import { framing } from '../assets/maps/station-fit/frame.ts';
 import { edgesOf } from '../assets/map/millstone/scenery.ts';
+import { ceiling } from '../src/ui/world/country.ts';
+import { Motes } from '../src/ui/world/fx/motes.ts';
 import { gustOf, Skies } from '../src/ui/world/skies.ts';
 import { LAYER, look, stage, town } from './sky-stage.ts';
 
@@ -125,6 +127,21 @@ test('大地圖走近城門，鏡頭慢慢拉遠，雪、葉子、雨絲都不�
   delete sun.weather;
 });
 
+test('平常的飛絮也一樣：鏡頭拉遠時不會跳，下雨、下雪時不畫', () => {
+  const W = 390, H = 844, at = { x: 575 * 48, y: 632 * 48 }, gate = { at, ...at, width: 200, height: 220 }, motes = new Motes(), air = [0xffebbf, 90, 9, 1.6] as const;
+  let now: number[][] = [], before: number[][] | null = null, far = 0, last = 0, zoomed = 0;
+  const pen = { fillStyle: () => pen, fillCircle: (x: number, y: number) => { now.push([x, y]); return pen; } } as never;
+  for (let f = 0; f < 420; f++) {
+    const y = at.y + 500 - f * 1.1, { zoom } = framing(at.x, y, W, H, gate), view = { x: at.x - W / zoom / 2, y: y - H / zoom / 2, width: W / zoom, height: H / zoom };
+    now = []; motes.draw(pen, view, 1800 + f * .0167, air, true);
+    const spots = now.map(([a, b]) => [(a! - view.x) * zoom, (b! - view.y) * zoom, 1]);
+    if (before && Math.abs(zoom - last) > 1e-5) { zoomed++; far = Math.max(far, ...hops(before, spots, W + 20 * zoom, H + 20 * zoom)); }
+    before = spots; last = zoom;
+  }
+  expect(now.length).toBe(26); expect(zoomed).toBeGreaterThan(200); expect([far < 8, far]).toEqual([true, far]);
+  now = []; motes.draw(pen, { x: 0, y: 0, width: W, height: H }, 1810, air, false); expect(now.length).toBe(0);
+});
+
 test('大風雨開了半小時，風向慢慢變，雨絲照樣沿著畫出來的斜度走', () => {
   const s = stage(), skies = new Skies(s.scene, false, LAYER.kingdom), w = 390 + 60, h = 780 + 32, slopes: number[] = [];
   let before: [number, number, number, number][] = [];
@@ -188,8 +205,38 @@ test('故事說積了雪的鎮，走進去是雪地；融了就不是。大地�
   for (const [r, z] of wild) {
     const p = reach(r); expect([r.id, z.id, lookOf(z, p).map.ground]).toEqual([r.id, z.id, 'snow']);
     expect(lookOf(z, defaultSave().progress).map.ground).toBeUndefined();
-    expect(edgesOf({ ...z, ground: 'snow' })).toEqual(edgesOf(z).includes('reed') ? ['reed'] : edgesOf(z));
+    expect(edgesOf({ ...z, ground: 'snow' })).toEqual(edgesOf(z).includes('reed') ? ['reed'] : edgesOf(z).filter((id) => id !== 'lily'));
     expect(lyingOn({ ...sun, story: [pinOf(r)] } as never, ...r.where[0]!.at)).toBe(1);
   }
   expect(lyingOn({ ...sun, story: [] } as never, 575, 632)).toBe(0);
+});
+
+test('地名停在任務牌、座標和小天空下面；左右走、換一塊碰到，都不會忽然跳', () => {
+  // 320 寬的手機：任務牌的底邊 72，左上座標和已存檔，右上小天空，還有畫面下面的按鈕
+  const top = 72, info = { left: 10, right: 212, top: 78, bottom: 112 }, dial = { left: 218, right: 310, top: 78, bottom: 140 }, button = { left: 0, right: 320, top: 500, bottom: 560 };
+  for (const half of [22, 32, 60]) {
+    let before = NaN;
+    for (let x = -80; x < 400; x++) {
+      const y = ceiling(x - half, x + half, top, [info, dial, button]);
+      if (x + half > info.left + 4 && x - half < info.right - 4) expect([half, x, y >= info.bottom]).toEqual([half, x, true]);
+      if (x + half > dial.left + 4 && x - half < dial.right - 4) expect([half, x, y >= dial.bottom]).toEqual([half, x, true]);
+      expect(y).toBeLessThanOrEqual(dial.bottom);
+      if (x > -80) expect([half, x, Math.abs(y - before) < 5]).toEqual([half, x, true]);
+      before = y;
+    }
+  }
+  expect(ceiling(100, 160, top, [button])).toBe(top);
+});
+
+test('雲影、陽光和夜裡的燈，透明度不會剛好是零：Phaser 會把那一點整個丟掉，草地上就是一格一格的色塊', async () => {
+  const read = (f: string) => Bun.file(new URL(`../src/ui/world/fx/${f}.ts`, import.meta.url)).text();
+  expect(await read('clouds')).toMatch(/max\([^;]+, 0\.012\)/);
+  expect(await read('night')).toMatch(/max\([^;]+min\(glow, 0\.012\)\)/);
+});
+
+test('沒有 WebGL 或雲海還沒畫出來時，說雲海是 0，黃昏的天色才不會跟著調淡', () => {
+  const s = stage(), skies = new Skies(s.scene, false, LAYER.kingdom), shore = { k: 1, unit: 48, at: () => 0, feet: () => [] };
+  expect(skies.sea).toBe(0);
+  skies.update({ rain: 0, snow: 0, fog: .9, cloud: 0, ground: 'dry', wind: { dx: 1, dy: 0, force: .2 }, still: false, why: '' }, 16, 16, false, { ...look(s.view), shore });
+  expect([skies.sea, s.fog().length]).toEqual([0, 1]);
 });

@@ -30,7 +30,7 @@ export function stage() {
 export const look = (view: { x: number; y: number }): Look => ({ eye: { x: view.x + 195, y: view.y + 390 }, spots: () => [], hill: .5, leafy: true });
 /** 城裡的天空，放在假場景上 */
 export function town(at: Pt, still = false) {
-  const s = stage(), sky = new TownSky(s.scene, at, still, true, new TerrainAudio(() => null)), { eye, spots } = look(s.view);
+  const s = stage(), sky = new TownSky(s.scene, at, still, true, false, new TerrainAudio(() => null)), { eye, spots } = look(s.view);
   return { ...s, sky: { update: (time: number, held: boolean) => sky.update(time, held, eye, spots) } };
 }
 export { LAYER };

@@ -70,7 +70,7 @@ test('夜裡站著不動，華麗和省電互換時，身邊的光馬上重畫',
   const sky = Object.assign(Object.create(Outdoors.prototype), {
     still: true, scene: { cameras: { main: { width: 390, height: 844, zoom: 1, worldView: { x: 0, y: 0 } } } }, bodies: [], pools: new Map(), last: { x: -999, y: -999, w: 0, h: 0 }, wasRich: false,
     sky: { refresh: () => false, canvas: {}, light: { lamps: 1, night: 1, dawn: 0, dusk: 0 } }, frame: { width: 64, getContext: () => ctx }, texture: { refresh() {} } as unknown as Phaser.Textures.CanvasTexture,
-    tint: image, torch: image, rich: { get on() { return on; }, cast() {}, update() {}, hide() {} },
+    tint: image, torch: image, rich: { image, get on() { return on; }, cast() {}, update() {}, hide() {} },
   }) as InstanceType<typeof Outdoors>;
   const look = () => { drawn.length = 0; sky.update(16, { x: 195, y: 422 }, true); return [...drawn]; };
   globalThis.document = { hidden: false } as Document;
