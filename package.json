@@ -54,5 +54,5 @@
     "pre-merge-commit": "[ ! -f scripts/proof.ts ] || bun run scripts/proof.ts check"
   },
   "type": "module",
-  "version": "0.7.3"
+  "version": "0.7.4"
 }

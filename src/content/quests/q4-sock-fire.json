@@ -26,7 +26,7 @@
     {"object": "cook", "talk": ["長屋的人現在吃飯也點名。少一個，誰都不准動湯匙。這樣很好，湯不會有人喝兩碗。"]}
   ],
   "nodes": {
-    "a01": {"type": "narration", "text": "雨下了五天，今天早上總算停了。長屋的屋頂還在滴水，窗戶裡卻冒出灰灰的煙。門「碰」的一聲打開，跑出來兩個人，咳得彎下腰，後面又跑出來三個。昆恩住在隔壁的繩子房，是他最先看到煙的。他站在路中間，舉起兩隻手，叫大家都到木樁旁邊去。", "next": "a02"},
+    "a01": {"type": "narration", "text": "雨下了五天，昨天傍晚總算停了。長屋的屋頂還在滴水，窗戶裡卻冒出灰灰的煙。門「碰」的一聲打開，跑出來兩個人，咳得彎下腰，後面又跑出來三個。昆恩住在隔壁的繩子房，是他最先看到煙的。他站在路中間，舉起兩隻手，叫大家都到木樁旁邊去。", "next": "a02"},
     "a02": {"type": "line", "speaker": "quinn", "text": "彎低一點！用袖子蓋住鼻子！不要拿東西，出來！出來！", "en": "Stay low! Cover your nose! Leave everything! Get out!", "listen": "low", "next": "a03"},
     "a03": {"type": "narration", "text": "長屋是一間長長的大房間，中間有爐子，兩邊是床。住在裡面的礦工一個一個出來，有人只穿一隻鞋。有人抱著枕頭，跑到外面才想起來不可以拿，只好繼續抱著。希爾薇把你和小龍拉到木樁後面。", "next": "a04"},
     "a04": {"type": "line", "speaker": "quinn", "text": "學徒，你在這裡不要動，幫我數！長屋住十一個人，看夠不夠十一個！", "en": "Stay here and count them for me! Eleven people live here. Are there eleven?", "listen": "count", "next": "a05"},
