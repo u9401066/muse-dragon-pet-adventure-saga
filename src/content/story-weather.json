@@ -11,6 +11,7 @@
 {"id":"g3-harbor-clear-sea","kind":"main","from":[["past:m3-ship-that-waits:2"]],"until":[["done:m3-ship-that-waits"]],"where":[{"place":"three-lamps-harbor","name":"三燈港","at":[590,1105],"r":14}],"rain":"none","snow":false,"fog":"none"},
 {"id":"g3-harbor-lamps-fog","kind":"main","from":[["past:m3-lamps-by-turns:2"]],"until":[["past:m3-lamps-by-turns:3"]],"where":[{"place":"three-lamps-harbor","name":"三燈港","at":[590,1105],"r":14}],"rain":"none","snow":false,"fog":"thick"},
 {"id":"g3-inn-horse-in-rain","kind":"main","from":[["open:ch-g3-missing-sign:4"]],"until":[["past:ch-g3-missing-sign:6"]],"where":[{"place":"crossroads-inn","name":"岔路旅店","at":[440,775],"r":12}],"rain":"some","snow":false,"fog":"none"},
+{"id":"g3-inn-sun-after-rain","kind":"main","from":[["past:ch-g3-missing-sign:6"]],"until":[["done:ch-g3-missing-sign"]],"where":[{"place":"crossroads-inn","name":"岔路旅店","at":[440,775],"r":12}],"rain":"none","snow":false,"fog":"none"},
 {"id":"g3-inn-song-dry","kind":"main","from":[["done:m3-five-roads"]],"until":[["done:m3-singing-road"]],"where":[{"place":"crossroads-inn","name":"岔路旅店","at":[440,775],"r":14}],"rain":"none","snow":false,"fog":"none"},
 {"id":"g3-inn-long-rain","kind":"main","from":[["done:q3-always-east"]],"until":[["done:m3-sign-gone"]],"where":[{"place":"crossroads-inn","name":"岔路旅店","at":[440,775],"r":20}],"rain":"heavy","snow":false,"fog":"none","water":"rise"},
 {"id":"g3-inn-drizzle","kind":"main","from":[["done:m3-sign-gone"]],"until":[["open:m3-what-to-write:3"]],"where":[{"place":"crossroads-inn","name":"岔路旅店","at":[440,775],"r":14}],"rain":"light","snow":false,"fog":"none"},
@@ -101,6 +102,7 @@
 {"id":"g6-star-great-storm","kind":"main","from":[["open:m6-two-fewer:2"]],"until":[["past:m6-two-fewer:3"]],"where":[{"place":"star-tower","name":"星塔","at":[1005,425],"r":18}],"rain":"heavy","snow":false,"fog":"none","wind":"strong","water":"rise"},
 {"id":"g6-star-flood-falls","kind":"main","from":[["past:m6-two-fewer:3"]],"until":[["done:m6-two-fewer"]],"where":[{"place":"star-tower","name":"星塔","at":[1005,425],"r":16}],"rain":"none","snow":false,"fog":"none","water":"rise"},
 {"id":"g6-road-tower-drizzle","kind":"main","from":[["done:q6-ten-steps-a-day"]],"until":[["past:m6-i-do-not-agree:1"]],"where":[{"place":"road-tower","name":"路塔","at":[985,1245],"r":12}],"rain":"light","snow":false,"fog":"none"},
+{"id":"g6-road-tower-after-drizzle","kind":"main","from":[["past:m6-i-do-not-agree:1"]],"until":[["done:m6-i-do-not-agree"]],"where":[{"place":"road-tower","name":"路塔","at":[985,1245],"r":12}],"rain":"none","snow":false,"fog":"none"},
 {"id":"g6-old-bed-full-moon","kind":"main","from":[["past:m6-four-villages:3"]],"until":[["done:m6-four-villages"]],"where":[{"place":"road-tower","name":"路塔","at":[985,1245],"r":24}],"rain":"none","snow":false,"fog":"none","water":"low"},
 {"id":"g6-castle-long-rain","kind":"main","from":[["done:m6-i-do-not-agree"]],"until":[["past:m6-beside-the-gate:3"]],"where":[{"place":"castle","name":"長明城","at":[600,800],"r":12}],"rain":"light","snow":false,"fog":"none"},
 {"id":"g6-tide-tower-fog","kind":"main","from":[["past:ch-g6-eight-ships:3"]],"until":[["done:ch-g6-eight-ships"]],"where":[{"place":"tide-tower","name":"潮塔","at":[645,1510],"r":14}],"rain":"none","snow":false,"fog":"thick"},
@@ -128,5 +130,6 @@
 {"id":"g7-pass-noon-rain","kind":"side","from":[["open:q7-thirty-five-lines:0"]],"until":[["done:q7-thirty-five-lines"]],"where":[{"place":"pear-pass","name":"梨坡關","at":[876,1000],"r":10}],"rain":"some","snow":false,"fog":"none"},
 {"id":"g7-hill-sheep-fog","kind":"side","from":[["past:q7-stranger-sheep:3"]],"until":[["past:q7-stranger-sheep:4"]],"where":[{"place":"late-pear","name":"晚梨村","at":[908,1000],"r":10}],"rain":"none","snow":false,"fog":"thick"},
 {"id":"g7-greyford-door-rain","kind":"side","from":[["open:q7-missing-pot:0"]],"until":[["past:q7-missing-pot:3"]],"where":[{"place":"greyford","name":"灰渡","at":[1000,1010],"r":10}],"rain":"heavy","snow":false,"fog":"none"},
+{"id":"g7-greyford-door-after-rain","kind":"side","from":[["past:q7-missing-pot:3"]],"until":[["done:q7-missing-pot"]],"where":[{"place":"greyford","name":"灰渡","at":[1000,1010],"r":10}],"rain":"none","snow":false,"fog":"none"},
 {"id":"g7-pass-no-wind","kind":"side","from":[["open:q7-slip-on-trial:0"]],"until":[["done:q7-slip-on-trial"]],"where":[{"place":"pear-pass","name":"梨坡關","at":[876,1000],"r":10}],"rain":"none","snow":false,"fog":"none","wind":"calm"}
 ]}

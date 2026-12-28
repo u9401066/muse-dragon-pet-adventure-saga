@@ -30,7 +30,7 @@ const GALE = 0.7;
 /** 打贏的那一隻：道謝，再走回家，或走出畫面。由 world/herd.ts 畫 */
 export interface Thanks { id: string; x: number; y: number; /** 住下來的走回這裡 */ home: Pt | null }
 /** 每一格由大地圖給的 */
-export interface Seen { x: number; y: number; vx: number; vy: number; view: View; clear: View; held: boolean; guided: boolean; left: number; sky: Weather; slow: boolean }
+export interface Seen { x: number; y: number; vx: number; vy: number; view: View; clear: View; hidden?: Now['hidden']; held: boolean; guided: boolean; left: number; sky: Weather; slow: boolean }
 
 export const rateOf = ({ settings }: Pick<SaveData, 'settings'>): Rate => (settings.encounters ? settings.encounterRate ?? 'rare' : 'off');
 
@@ -129,13 +129,13 @@ export class Wilds {
     if (!save) return [];
     if (now - this.checked > 2000) { this.checked = now; this.renew(save); }
     this.keep(save);
-    const { x, y, vx, vy, view, clear, held, guided, left, sky, slow } = see, rate = rateOf(save);
+    const { x, y, vx, vy, view, clear, hidden, held, guided, left, sky, slow } = see, rate = rateOf(save);
     this.here = [x, y];
     // 戰鬥沒有開成、畫面又回到路上：當作先離開，免得野外一直停著
     if (this.roam.fighting && !held) { if ((this.loose += dt) > 2) this.finish('left'); } else this.loose = 0;
     const today = save.daily.date === this.day;
     const out = this.roam.step(dt, {
-      kid: { x, y, vx, vy }, view, clear, rate, held, guided, left, slow, night: daylight(sun.now).night > 0.5,
+      kid: { x, y, vx, vy }, view, clear, hidden, rate, held, guided, left, slow, night: daylight(sun.now).night > 0.5,
       peace: alone(save) || !fought(save), truce: today && save.daily.wild.calm,
       wait: now < this.until, rain: sky.rain > 0.15, wind: sky.wind.force > GALE, ready: this.ready,
     });

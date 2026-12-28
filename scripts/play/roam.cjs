@@ -65,8 +65,14 @@ const WAYS = {
   dodge: [() => {}, [14, 60], async k => {
     const s = await k.meet(true); await k.shot('notice'); k.check(`沿路走時，${s?.chaser?.id ?? '沒有一隻'} 抬頭看見孩子`, !!s);
     const came = await k.until(10, s => s?.chaser?.mood === 'come' && Math.hypot(s.chaser.x - s.me[0], s.chaser.y - s.me[1]) < 4 && s); await k.shot('come'); k.check('牠自己走過來', !!came);
-    let fought = false;
-    const away = await k.until(16, async s => { if (s?.bout) return fought = true; if (!s?.chaser) return s; await k.steer(s.me[0] - s.chaser.x, s.me[1] - s.chaser.y); });
+    let fought = false, last = null, still = 0, turn = 0;
+    // 往牠的反方向走；前面是樹或水、走不動了，就和孩子一樣改往旁邊
+    const away = await k.until(16, async s => {
+      if (s?.bout) return fought = true; if (!s?.chaser) return s;
+      still = last && Math.hypot(s.me[0] - last[0], s.me[1] - last[1]) < 0.02 ? still + 1 : 0; last = s.me;
+      if (still > 3) { still = 0; turn = turn > 0 ? -turn : 1 - turn; }
+      const a = Math.atan2(s.me[1] - s.chaser.y, s.me[0] - s.chaser.x) + turn * 1.2; await k.steer(Math.cos(a), Math.sin(a));
+    });
     await k.stop(); await k.shot('away'); k.check('往旁邊走，躲開了', !!came && !!away && !fought && !await k.p.locator('.battle').count());
     k.check('躲的時候帶路沒有取消，放手後接回去', !!await k.until(6, async () => await k.b('停下').count()));
   }],

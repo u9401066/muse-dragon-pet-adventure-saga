@@ -13,7 +13,7 @@ import type { Thanks, Wilds } from '../roaming.ts';
 import { foeOnMap, PER_METER, scaleOf } from './foe-map.ts';
 import { Halo } from './halo.ts';
 import { lettered, mapFont } from './lettering.ts';
-import { ABOVE_DECK, brow, deck, emit } from './link.ts';
+import { ABOVE_DECK, brow, covers, deck, emit } from './link.ts';
 import { footShade } from './walker.ts';
 
 type Pose = 'blank' | 'restored';
@@ -65,14 +65,20 @@ export class Herd {
   get chased(): boolean { return this.chasing; }
 
   update({ x, y, dt, held, guided, left, sky }: Scout): void {
-    const { wild, stage: { scene, dpr } } = this, secs = Math.min(dt, 50) / 1000, was = this.last ?? { x, y }, jump = Math.hypot(x - was.x, y - was.y) > 3;
+    const { wild, stage: { scene, dpr, lift } } = this, secs = Math.min(dt, 50) / 1000, was = this.last ?? { x, y }, jump = Math.hypot(x - was.x, y - was.y) > 3;
     this.last = { x, y }; this.clock += secs;
     this.strain(secs, held);
     const { left: l, right: r, top: t, bottom: b, width } = scene.cameras.main.worldView;
     if (!width) return;
     const px = dpr / scene.cameras.main.zoom, view = { left: l / S, right: r / S, top: t / S, bottom: b / S };
     const clear = { ...view, top: (t + brow.height * px) / S + BARE, bottom: (b - (deck.height + ABOVE_DECK / 2) * px) / S };
-    const news = wild.step(secs, { x, y, vx: secs && !jump ? (x - was.x) / secs : 0, vy: secs && !jump ? (y - was.y) / secs : 0, view, clear, held, guided, left, sky, slow: this.slow });
+    // 小天空和提示字後面：看身體的中間有沒有被蓋住
+    const hidden = (u: number, v: number) => {
+      const left = (u * S - l) / px, top = (v * S - lift(u * S, v * S) - BARE * S - t) / px;
+      for (const c of covers.values()) if (left > c.left && left < c.right && top > c.top && top < c.bottom) return true;
+      return false;
+    };
+    const news = wild.step(secs, { x, y, vx: secs && !jump ? (x - was.x) / secs : 0, vy: secs && !jump ? (y - was.y) / secs : 0, view, clear, hidden, held, guided, left, sky, slow: this.slow });
     for (const e of news) {
       if (e.type === 'notice' || e.type === 'face') { this.ring(e.body); emit('cue', 'notice'); }
       if (e.type === 'touch') { this.ring(e.body); emit('meet', { id: e.body.kind.id, at: [e.body.nest.home[0], e.body.nest.home[1]], wet: e.body.nest.wet }); }

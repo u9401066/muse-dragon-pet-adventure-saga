@@ -78,7 +78,8 @@ export function move(b: Body, kid: Walker, dt: number, visible: boolean, under: 
     }
     case 'notice':
       if (visible) b.seen += dt;
-      if (safe) quit(); else if (b.age >= TUNE.notice) turn(b, 'come');
+      // 孩子看到牠抬頭了才動身；一直沒進畫面就算了，不會從看不到的地方走過來
+      if (safe) quit(); else if (b.age >= TUNE.notice && b.seen >= TUNE.glance - 1e-9) turn(b, 'come'); else if (b.age >= TUNE.patience) quit();
       break;
     case 'come': {
       if (visible) b.seen += dt;

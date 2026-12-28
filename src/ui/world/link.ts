@@ -64,6 +64,18 @@ export const stick = { x: 0, y: 0 };
 export const deck = { height: 66 };
 /** 上面任務列的底邊離畫面頂多遠（含手機上緣的安全區）；躲在它後面的不算看得到 */
 export const brow = { height: 72 };
+/** 浮在地圖上的小東西（小天空、提示字）蓋住哪一塊，從畫面左上角算幾像素；躲在它後面的也不算看得到 */
+export const covers = new Map<Element, { left: number; right: number; top: number; bottom: number }>();
+/** 放在那個東西的 ref 上：量好、跟著變大變小，拿掉就忘掉 */
+export function covering(el: HTMLElement | null): (() => void) | undefined {
+  const phone = el?.closest('.phone');
+  if (!el || !phone) return;
+  const tell = () => { const { left, right, top, bottom } = el.getBoundingClientRect(), o = phone.getBoundingClientRect(); covers.set(el, { left: left - o.left, right: right - o.left, top: top - o.top, bottom: bottom - o.top }); };
+  const watch = new ResizeObserver(tell);
+  // 掛在哪裡，那裡變高變寬就會跟著移動
+  tell(); for (const at of [el, el.offsetParent]) if (at) watch.observe(at);
+  return () => { watch.disconnect(); covers.delete(el); };
+}
 /** 行動按鈕、它和底部列的空隙，再加上主角腳下的光環 */
 export const ABOVE_DECK = 84;
 /** 對話或面板開啟時為 true，世界暫停接受移動 */

@@ -77,6 +77,7 @@ export class Brushes {
   private count = 0;
   private elapsed = 0;
   private last = -1;
+  private halted = 0;
   private key: string;
   constructor(private scene: Phaser.Scene, water = false) {
     this.key = 'landscape-' + scene.sys.settings.key;
@@ -90,12 +91,15 @@ export class Brushes {
   }
 
   // 只跟著主迴圈走，戰鬥、切到背景後不追趕時間。每秒最多更新 24 次。
-  begin(dt: number) {
-    this.elapsed += Math.min(dt, 60) / 1000;
+  // halt：時間停住的地方。筆觸留在同一刻，鏡頭移動時照樣補畫。
+  begin(dt: number, halt = false) {
+    const step = Math.min(dt, 60) / 1000;
+    this.elapsed += step;
+    if (halt) this.halted += step;
     if (this.elapsed - this.last < 1 / 24) return;
     this.last = this.elapsed;
     this.count = 0;
-    return this.elapsed;
+    return this.elapsed - this.halted;
   }
 
   put(frame: Brush, x: number, y: number, w: number, h: number, alpha: number, rot = 0) {

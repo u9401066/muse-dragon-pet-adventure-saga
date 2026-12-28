@@ -86,6 +86,16 @@ export class TerrainAudio {
     this.next = 0;
   };
 
+  /** 城鎮裡只聽雨：和大地圖同一層聲音、一樣大聲，沒有野外的風和河 */
+  shower(time: number, held: boolean, rain: number) {
+    if (time < this.next && !held) return;
+    const d = held || rain <= .01 ? null : this.desk();
+    if (!d) { if (this.wash) this.stop(); return; }
+    this.next = time + 250;
+    this.wash ??= layer(d, noiseOf(d), 2600, 1);
+    this.wash.set(.023*rain);
+  }
+
   update(time: number, r: Realm, x: number, y: number, held: boolean, stage?: Water, rain=0) {
     if (time < this.next && !held) return;
     const d = held ? null : this.desk();

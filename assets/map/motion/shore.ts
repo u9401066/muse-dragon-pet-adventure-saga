@@ -62,8 +62,8 @@ export class ShoreMotion {
     this.brush = new Brushes(scene, !!this.reflections);
   }
 
-  update(dt: number, px: number, py: number, restored: boolean) {
-    const b = this.brush, t = b.begin(dt);
+  update(dt: number, px: number, py: number, restored: boolean, halt = false) {
+    const b = this.brush, t = b.begin(dt, halt);
     if (t === undefined) return;
     const v = this.scene.cameras.main.worldView;
     this.reflections?.draw(b,t,px,py,restored,v);

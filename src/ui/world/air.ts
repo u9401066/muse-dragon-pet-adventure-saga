@@ -1,6 +1,7 @@
 /** 光與空氣：燭光、炊煙、落葉、飛鳥、室內的塵埃。全部共用一張圖，粒子固定數量、重複使用 */
 import Phaser from 'phaser';
 import type { Gate } from '../../engine/map.ts';
+import type { Weather } from '../../engine/weather.ts';
 import { canvas, INK } from './ink.ts';
 
 const KEY = 'air';
@@ -63,7 +64,8 @@ export class Air {
     a.img.setPosition(g.x + (g.dir === 'west' ? d : g.dir === 'east' ? -d : 0), g.y + (g.dir === 'north' ? d : g.dir === 'south' ? -d : 0));
   }
 
-  update(time: number, dt: number, dusk?: number): void {
+  /** sky：戶外現在的天氣，time 已經扣掉停住的時間（town-sky.ts） */
+  update(time: number, dt: number, dusk?: number, sky?: Weather): void {
     const t = time / 1000, view = this.scene.cameras.main.worldView;
     for (const l of this.lights) {
       const shine = dusk === undefined ? 1 : (l.img.depth < 90000 ? .16 + dusk * .84 : .64 + dusk * .36);
@@ -71,7 +73,12 @@ export class Air {
     }
     if (this.still) return;
     for (const a of this.arrows) this.bob(a, Math.sin(t * 3) * 3);
+    // 下雨時雨絲取代落葉，鳥也不飛；時間停住時葉子停在半空中
+    const dry = !sky || sky.rain <= .01, calm = !sky?.still;
+    if (!calm) dt = 0;
     for (const m of this.leaves) {
+      m.img.setVisible(dry);
+      if (!dry) continue;
       m.x -= dt * 0.013 * (1 + Math.sin(m.seed)); m.y += dt * 0.021;
       // 飄出畫面就從另一側進來，永遠只有這幾片
       const x = Phaser.Math.Wrap(m.x - view.x, -30, view.width + 30), y = Phaser.Math.Wrap(m.y - view.y, -30, view.height + 30);
@@ -86,7 +93,7 @@ export class Air {
     if (this.flock > 17000) this.flock = 0;
     const k = this.flock / 8000;
     this.birds.forEach((m, i) => {
-      if (k > 1) { m.img.setVisible(false); return; }
+      if (k > 1 || !dry || !calm) { m.img.setVisible(false); return; }
       m.img.setVisible(true).setFrame(Math.sin(t * 9 + i) > 0 ? 'up' : 'flat').setPosition(view.x - 60 + k * (view.width + 160) - i * 24, view.y + view.height * (0.42 - k * 0.2) + (i % 2) * 18 + Math.sin(t * 2 + i) * 4);
     });
     for (const m of this.dust) m.img.setPosition(m.x + Math.sin(t * 0.3 + m.seed) * 22, m.y + Math.cos(t * 0.23 + m.seed * 2) * 16).setAlpha(0.3 + 0.3 * Math.sin(t * 0.8 + m.seed));

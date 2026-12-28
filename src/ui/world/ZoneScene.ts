@@ -62,13 +62,14 @@ import { requestWalk, standingView } from '../../../assets/map/folk066/originals
 import { loadImage } from './figures.ts';
 import { pace } from './fx/level.ts';
 import { TownWater } from './fx/water.ts';
+import { TownSky } from './town-sky.ts';
 import { Blank, CYCLE, face as turnFigure, footShade, Pace, Party, stature } from './walker.ts';
 
 /** 鎮上現在的樣子；劇情走完一段、對手復名以後換上 */
 export interface Town { zone: Zone; completed: string[]; /** 還沒走近看過的痕跡 */ fresh: string[]; /** 已經復名的對手 */ calmed: readonly string[] }
 export interface ZoneInit {
   explored?: readonly [number, number][];
-  zone: Zone; completed?: string[]; foes: Foe[]; childGrade: number; restored: boolean; calmed: string[]; /** 已打開的箱子 */ opened: string[]; /** 身後沒有小龍跟著：還沒遇見，或是一百年後的尾聲 */ alone: boolean; /** 還沒遇見希爾薇和小龍（src/ui/met.ts） */ unmet: boolean; at: [number, number] | null; big: number; dpr: number; still: boolean;
+  zone: Zone; completed?: string[]; foes: Foe[]; childGrade: number; restored: boolean; calmed: string[]; /** 已打開的箱子 */ opened: string[]; /** 身後沒有小龍跟著：還沒遇見，或是一百年後的尾聲 */ alone: boolean; /** 還沒遇見希爾薇和小龍（src/ui/met.ts） */ unmet: boolean; at: [number, number] | null; /** 站在大地圖的哪裡走進來的；城裡的天氣照那一點 */ gate: readonly [number, number]; big: number; dpr: number; still: boolean;
   /** 目前在哪個房間；從門進出時由場景自己填 */
   room?: string | null;
   /** 剛從門走出來：不再顯示地名 */
@@ -113,6 +114,8 @@ export class ZoneScene extends Phaser.Scene {
   private localLight?: StreetLight;
   private motion: StreetMotion | null = null;
   private water: TownWater | null = null;
+  /** 屋裡沒有天氣 */
+  private sky: TownSky | null = null;
   private sunShadows: Shadows | null = null;
   private blank: Blank | null = null;
   private actors: Actor[] = [];
@@ -196,6 +199,7 @@ export class ZoneScene extends Phaser.Scene {
     else this.lawn(map);
     this.motion = room || data.still ? null : new StreetMotion(this, map);
     this.water = room || data.still ? null : TownWater.make(this, map);
+    this.sky = room ? null : new TownSky(this, data.gate, data.still);
     this.sunShadows = !room && pieces[map.id] ? new Shadows(this, () => this.daylight!.light) : null;
     if (this.sunShadows) for (const item of dressBanks(this, map)) {
       this.tinted.push(item);
@@ -874,10 +878,12 @@ export class ZoneScene extends Phaser.Scene {
       const goal = c.hide ? c.faded : 1, now = c.img.alpha;
       if (now !== goal) c.img.setAlpha(this.d.still || Math.abs(goal - now) < 0.02 ? goal : now + (goal - now) * Math.min(1, dt * 0.009));
     }
-    this.air.update(time, dt, this.daylight?.update(delta, party, held));
+    const sky = this.sky?.update(time, held || document.hidden), halt = !!sky?.now.still;
+    if (this.daylight) this.daylight.halted = halt;
+    this.air.update(sky?.time ?? time, dt, this.daylight?.update(delta, party, held), sky?.now);
     this.localLight?.update(dt, held);
-    this.motion?.update(time, dt, p.x, p.y, this.d.restored);
-    if (this.water && this.daylight) this.water.update(dt, held, this.daylight.light, this.daylight.gleams());
+    this.motion?.update(time, dt, p.x, p.y, this.d.restored, halt);
+    if (this.water && this.daylight) this.water.update(dt, held || halt, this.daylight.light, this.daylight.gleams());
     if (this.busy) return;
     if (this.owed) { const now = this.owed; this.owed = null; return this.refresh(now); }
     // 走到房間門口的最外緣，直接走出去

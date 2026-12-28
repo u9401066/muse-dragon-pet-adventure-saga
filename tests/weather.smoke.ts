@@ -253,11 +253,13 @@ test('同一時間、同一地方，誰來問、先問後問，都是同一個�
   sun.weather = 'still'; expect([skyAt(sun, 575, 632).still, stopped(sun, 1, 1)]).toEqual([true, true]);
 });
 
-test('小天空說的是同一份天氣：下雨說下雨，停住說停住，晴天和鎮裡不說', () => {
+test('小天空說的是同一份天氣：下雨說下雨，停住說停住，晴天不說；人在屋裡，說的是外面', () => {
   const at = new Date(2026, 11, 26, 20, 41), say = (story: Pin[], [x, y]: readonly [number, number]) => skyWords(12, at, weatherAt(when(12), x, y, story));
   expect(say([pin('g3-harbor-storm')], row('g3-harbor-storm').where[0]!.at)).toContain('這裡正在下雨。');
   expect(say([pin('g7-greyford-still')], [1000, 1010])).toContain('這裡的風和水都停住了。');
   expect(say([pin('g3-mill-sun')], [575, 632])).toBe(skyWords(12, at));
+  const inside = (id: string) => skyWords(12, at, weatherAt(when(12), ...row(id).where[0]!.at, [pin(id)]), true);
+  expect(inside('g3-harbor-storm')).toContain('外面正在下雨。'); expect(inside('g7-greyford-still')).toContain('外面的風和水都停住了。');
 });
 
 test('便宜：最熱鬧的時候，一格畫面問到的全部加起來不到半毫秒', () => {

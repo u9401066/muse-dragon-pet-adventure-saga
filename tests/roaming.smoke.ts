@@ -1,7 +1,7 @@
 /** 野外的失名者接上大地圖：走過來、碰到、打完怎麼收，和存檔、戰鬥怎麼接（src/ui/roaming.ts、flow.ts） */
 import { afterEach, expect, test } from 'bun:test';
 import type { Pt } from '../src/engine/realm.ts';
-import { apply } from '../src/save/actions.ts';
+import { apply, taipeiDate } from '../src/save/actions.ts';
 import { parseSave } from '../src/save/schema.ts';
 import { defaultSave, type SaveData } from '../src/save/types.ts';
 import { content } from '../src/ui/content.ts';
@@ -62,6 +62,19 @@ test('關掉觀察卡以後兩秒：走過去也不開打；時間到了才算',
   expect(w.chaser).toBeTruthy(); w.pause(60);
   go(6); expect(w.roam.fighting).toBeNull();
   w.pause(0); go(20); expect(w.roam.fighting).toBeTruthy();
+});
+
+test('牠抬著頭的時候小龍病倒、選了先別過來、關掉設定：馬上放開；好了以後走過去照樣打得到', () => {
+  const stops: ((d: SaveData) => void)[] = [() => { attire.resting = true; }, (d) => { d.daily.date = taipeiDate(new Date()); d.daily.wild.calm = true; }, (d) => { d.settings.encounters = false; }];
+  for (const [i, stop] of stops.entries()) {
+    const save = { now: book() }, { w, me, step, go } = stroll(save, 0), from = { ...me };
+    for (let k = 0; k < 60 && !w.roam.coming; k++) go(0.25);
+    expect([i, w.roam.coming?.mood]).toEqual([i, 'notice']);
+    save.now = book(stop); step(0, 0); step(0, 0);
+    expect([i, w.roam.coming, w.chaser, w.roam.fighting]).toEqual([i, null, null, null]);
+    attire.resting = false; save.now = book(); Object.assign(me, from); step(0, 0); go(25);
+    expect([i, !!w.roam.fighting]).toEqual([i, true]);
+  }
 });
 
 test('蓋著面板的時候整個停住；戰鬥沒有開成又回到路上，過一下就放開，不會一直卡著', () => {

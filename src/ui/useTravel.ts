@@ -143,7 +143,7 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
     shown.current = looks(z);
     world!.zone({
       zone: view(z), explored: progress.explored[z.id] ?? [], completed: completed(), fresh: freshIn(view(z), progress), foes, childGrade: player.grade,
-      restored: solved || !!z.home, alone: unmet(z, progress, zones) || later(z), unmet: metNoOne(progress), calmed: calmed(z), opened, at: from, big: big(),
+      restored: solved || !!z.home, alone: unmet(z, progress, zones) || later(z), unmet: metNoOne(progress), calmed: calmed(z), opened, at: from, gate: [...at.current], big: big(),
     });
     explored.current = [...progress.explored[z.id] ?? []];
     inside.current = z; walk.setZone(z); walk.setPlace(null); show(null); walk.setWhere('zone');

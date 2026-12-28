@@ -47,7 +47,8 @@ export function Hud({ play: { shelf, notice, walk, trip, pages, aims } }: { play
       </div>
       {save && where === 'zone' && <MiniMap zone={trip.view(zone)} points={explored.current} pins={pins}
         onTrace={(p) => { explored.current = p; refresh(); }} onOpen={() => turn('town')} />}
-      <SkyDial onTell={notice.tell} at={where === 'kingdom' ? walk.at : undefined} />
+      {/* 進出城鎮時位置不一樣，換一個重新量 */}
+      <SkyDial key={where} onTell={notice.tell} at={walk.at} inside={() => where === 'zone' && !!world?.zoneScene.indoors} />
       <div className="whisper">
         {where === 'kingdom' && travel &&
           <small>北緯 {degree(travel.lat)}　{travel.lon < 0 ? '西' : '東'}經 {degree(travel.lon)}　{travel.terrain}</small>}

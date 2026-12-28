@@ -30,13 +30,13 @@ export class StreetMotion {
     this.wheel={house,disk:scene.add.image(house.x+50.75,house.y-34.76,key).setScale(.25).setDepth(house.depth+.1).setVisible(false)};
   }
 
-  update(t:number, dt:number, x:number, y:number, restored:boolean): void {
+  update(t:number, dt:number, x:number, y:number, restored:boolean, halt=false): void {
     if(this.wheel && restored) {
       const {house,disk}=this.wheel;
       disk.setVisible(house.visible && house.alpha>.98).setTint(house.tintTopLeft);
-      disk.rotation += dt*.00036;
+      if(!halt) disk.rotation += dt*.00036;
     }
-    this.shore.update(dt, x, y, restored);
+    this.shore.update(dt, x, y, restored, halt);
     if(!this.tracks.length) return;
     for(const print of this.tracks) if(print.alpha) print.setAlpha(Math.max(0,print.alpha-dt*.00006));
     if(!this.last){this.last={x,y};return;}

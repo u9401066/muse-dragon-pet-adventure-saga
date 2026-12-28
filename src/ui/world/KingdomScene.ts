@@ -1,4 +1,4 @@
-import { RiverLayer, shower } from './rain.ts';
+import { Framed, RiverLayer, shower } from './rain.ts';
 import { sun } from '../../../assets/map/daylight/sun.ts';
 import { skyAt } from '../../../assets/map/daylight/weather.ts';
 import type { Weather } from '../../engine/weather.ts';
@@ -50,6 +50,9 @@ export class KingdomScene extends Phaser.Scene {
   private ferry!: Ferry;
   private blank!: Blank;
   private lastRipple = -Infinity;
+  /** 雨絲和飛絮上次畫到哪一刻、哪一塊 */
+  private aired = 0;
+  private framed = new Framed();
   private river!: RiverLayer;
   private ripples = new Ripples();
   private terrainAudio = new TerrainAudio();
@@ -260,7 +263,10 @@ export class KingdomScene extends Phaser.Scene {
     }
     this.country.update(time, this.party, this.halted);
     this.blank.wipe(this.party.x, this.party.y, 11 * S * (1 + boots.sight));
-    if (!hold.on && !document.hidden) this.breathe(time);
+    // 讀故事時停在原來那一刻；手機轉向了，照新的範圍補畫
+    const moved = this.framed.moved(this.cameras.main.worldView);
+    if (!hold.on && !document.hidden) this.breathe(this.aired = time);
+    else if (moved) { this.lastRipple = -Infinity; this.breathe(this.aired); }
     if ((this.tick += dt) < 140) return;
     this.tick = 0;
     this.left = this.path.length ? this.remaining(p.x, p.y) : Infinity;

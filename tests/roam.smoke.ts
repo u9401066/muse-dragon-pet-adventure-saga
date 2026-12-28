@@ -56,6 +56,8 @@ function journey(roam: Roam, seed: string, road: Road, mind: Mind, rate: Rate, t
   const dice = diceOf(`${seed}/孩子`), log: string[] = [], seen: number[] = [];
   let [x, y] = road.pts[0]!, clock = 0, came = 0, caught = 0, sought = 0, n = 0, freed = -Infinity, wrong = 0, dodged = 0;
   const left = new Map<string, number>(), tried = new Map<string, number>();
+  /** 每一隻抬著頭、孩子也看得到牠，幾秒了 */
+  const glance = new Map<string, number>();
   type Spot = { x: number; y: number };
   let last = new Map<string, Spot & { mate: Spot | null }>();
   roam.arrive('load', rate);
@@ -109,6 +111,7 @@ function journey(roam: Roam, seed: string, road: Road, mind: Mind, rate: Rate, t
       const either = (b: Spot & { mate: Spot | null }) => inView(b) || (!!b.mate && inView(b.mate));
       for (const [key, b] of roam.bodies) if (!last.has(key) && either(b)) wrong++;
       for (const [key, b] of last) if (!roam.bodies.has(key) && either(b)) wrong++;
+      for (const [key, b] of roam.bodies) if (b.mood === 'notice') glance.set(key, (b.age <= DT ? 0 : glance.get(key) ?? 0) + (shown(b) ? DT : 0));
       last = new Map([...roam.bodies].map(([k, b]) => [k, { x: b.x, y: b.y, mate: b.mate && { x: b.mate.x, y: b.mate.y } }]));
       for (const e of events) {
         const { key } = e.body.nest;
@@ -117,7 +120,9 @@ function journey(roam: Roam, seed: string, road: Road, mind: Mind, rate: Rate, t
         if (e.type === 'notice') { came++; if (!shown(e.body)) wrong++; if (before > DT + 1e-9 || clock - freed < TUNE.quiet.after[rate as 'rare'] - DT * 2) wrong++; }
         if (e.type === 'quit') { dodged++; freed = clock; left.set(key, clock); }
         if (e.type !== 'touch') continue;
-        if (e.sought) sought++; else { caught++; seen.push(e.body.seen); if (e.body.seen < (land.at(x, y).wet ? TUNE.fair.sea : TUNE.fair.land) || !inView(e.body)) wrong++; }
+        if (e.sought) sought++; else { caught++; seen.push(e.body.seen); if (e.body.seen < (land.at(x, y).wet ? TUNE.fair.sea : TUNE.fair.land) || !inView(e.body)) wrong++;
+          // 沒看到牠抬頭，就不會碰到
+          if (glance.get(key)! < TUNE.glance - DT * 1.5) wrong++; }
         // 躲掉的那一隻，150 走路秒內不會自己再追上來
         if (!e.sought && clock - (left.get(key) ?? -Infinity) < TUNE.again.secs) wrong++;
         if (shuns.some((s) => s.kind === 'town' && hypot(s.at[0] - x, s.at[1] - y) < 10)) wrong++;
@@ -209,8 +214,8 @@ test('先離開以後，同一隻 150 走路秒內怎麼碰都不開打；站著
   roam.arrive('tab', 'rare');
   expect(push(6)).toEqual(['touch']);
   roam.resolve('left', 'rare');
-  expect(b.mood).toBe('home'); expect(roam.quiet).toBe(110);
-  stand(200); expect(roam.quiet).toBe(110);
+  expect(b.mood).toBe('home'); expect(roam.quiet).toBe(TUNE.quiet.after.rare);
+  stand(200); expect(roam.quiet).toBe(TUNE.quiet.after.rare);
   expect(push(140)).toEqual([]);
   expect(push(20)).toContain('touch');
   // 離開 4 單位以上再走回來，不用等
@@ -246,7 +251,7 @@ test('放下手機躲不掉已經在追的；走進保護範圍牠就回家；�
   expect(got).toEqual(['touch']);
   const safe = make('追'); chased(safe);
   expect(safe.step(DT, at(160, flat(160), 1, 0, { rate: 'often' })).map((e) => e.type)).toEqual(['quit']);
-  expect(safe.coming).toBeNull(); expect(safe.quiet).toBe(22);
+  expect(safe.coming).toBeNull(); expect(safe.quiet).toBe(TUNE.quiet.after.often);
 });
 
 test('切走分頁只是停住：回來還是同一隻、同樣的距離，照樣過來', () => {
@@ -259,17 +264,62 @@ test('切走分頁只是停住：回來還是同一隻、同樣的距離，照�
   const calm = make(); calm.arrive('tab', 'often'); expect(calm.quiet).toBe(20);
 });
 
+/** 任務列蓋住上面，牠在後面抬頭、孩子看不到 */
+const behind = (x: number, y: number): Partial<Now> => ({ rate: 'often', clear: { ...eye(x, y), top: y - 2 } });
+function waiting() {
+  const roam = make('追'), { b } = meet(roam); let y = b.y + 5;
+  for (let i = 0; i < 200 && !roam.coming; i++) { y -= TUNE.kid * DT; expect(roam.step(DT, at(b.x, y, 0, -TUNE.kid, behind(b.x, y)))).toEqual([]); }
+  expect(roam.coming).toBe(b); expect([b.mood, b.told, b.seen]).toEqual(['notice', false, 0]);
+  const stand = (secs: number, more: Partial<Now> = {}) => { const got: string[] = []; for (let t = 0; t < secs; t += DT) got.push(...roam.step(DT, at(b.x, y, 0, 0, { ...behind(b.x, y), ...more })).map((e) => e.type)); return got; };
+  return { roam, b, stand };
+}
+test('牠抬頭了、孩子還沒看到：留在原地等，不會走過來；最多等四秒就回去，不響、不用掉安靜時間，走過去還是打得到', () => {
+  const { roam, b, stand } = waiting(), from = [b.x, b.y];
+  expect(stand(TUNE.patience - 0.5)).toEqual([]); expect([roam.coming, b.x, b.y]).toEqual([b, ...from]);
+  expect(stand(1)).toEqual([]); expect([roam.coming, roam.quiet, roam.willing(b)]).toEqual([null, 0, true]);
+  // 等到一半看到了：響一聲，看夠了才動身
+  const late = waiting(); late.stand(2);
+  const all = { clear: eye(late.b.x, late.b.y) };
+  expect(late.stand(TUNE.glance - DT * 2, all)).toEqual(['notice']); expect(late.b.mood).toBe('notice');
+  late.stand(DT * 3, all); expect(late.b.mood).toBe('come');
+});
+
+test('等到一半什麼都可能發生：每一種都放得開，後面照樣有別隻過來', () => {
+  const calm: Partial<Now>[] = [{ peace: true }, { truce: true }, { rate: 'off' }];
+  const patient: Partial<Now>[] = [{ ready: () => false }, { wait: true }, { slow: true }, { night: true }, { guided: true, left: 5 }, { rain: true, wind: true }];
+  for (const more of [...calm, ...patient, { held: true }]) {
+    const { roam, b, stand } = waiting();
+    if (more.held) { stand(30, more); expect([roam.coming, b.age < 1]).toEqual([b, true]); }
+    // 小龍病倒、選了先別過來、設定關掉：馬上放開。其他的最多等四秒
+    stand(calm.includes(more) ? DT : TUNE.patience + DT, more.held ? {} : more); expect([more, roam.coming, roam.fighting]).toEqual([more, null, null]);
+    chased(roam); expect(roam.coming).not.toBeNull();
+  }
+  // 人到了別的地方、換日、孩子自己找上另一隻
+  const gate = waiting().roam; gate.arrive('gate', 'often'); expect(gate.coming).toBeNull();
+  const next = waiting().roam; next.dawn(diceOf('隔天')); expect([next.coming, next.quiet]).toEqual([null, 0]);
+  const tab = waiting(); tab.roam.arrive('tab', 'often'); tab.stand(TUNE.patience + DT); expect(tab.roam.coming).toBeNull();
+});
+
 test('任務列後面不算看得到：短音和光圈等牠走出來才放，從那時起才數夠不夠久；冒出來仍要在整個畫面外', () => {
   const roam = make('追'), cover = (x: number, y: number) => ({ ...eye(x, y), top: y - 2 });
   const { b } = meet(roam); let told = 0, touched = 0;
   // 從上面來的那一隻：站到牠正下方五單位，朝牠走
   const me = { x: b.x, y: b.y + 5 };
   for (let i = 0; i < 400 && !touched; i++) {
-    const still = roam.coming ? 0 : -1.375;
+    // 看到牠抬頭才站住
+    const still = roam.coming?.told ? 0 : -1.375;
     me.y += still * DT;
     for (const e of roam.step(DT, at(me.x, me.y, 0, still, { rate: 'often', clear: cover(me.x, me.y) }))) { if (e.type === 'notice') { expect(e.body.y).toBeGreaterThan(me.y - 2); told = i; } if (e.type === 'touch') { touched = i; expect(e.body.seen).toBeGreaterThanOrEqual(TUNE.fair.land); } }
   }
   expect(told).toBeGreaterThan(0); expect((touched - told) * DT).toBeGreaterThanOrEqual(TUNE.fair.land - DT);
+});
+
+test('小天空和提示字後面也不算看得到：不響、不動身，等不到就回去；移開以後才重新數', () => {
+  const { roam, b, stand } = waiting(), open = eye(b.x, b.y + 3), all: Partial<Now> = { clear: open }, dial = (x: number, y: number) => hypot(x - b.x, y - b.y) < 0.5;
+  expect(stand(TUNE.patience - 1, { ...all, hidden: dial })).toEqual([]); expect([b.mood, b.told, b.seen]).toEqual(['notice', false, 0]);
+  // 蓋住的是別的地方就沒關係
+  expect(stand(TUNE.glance + DT, { ...all, hidden: (x, y) => dial(x - 3, y) })).toEqual(['notice']); expect([roam.coming, b.mood]).toEqual([b, 'come']);
+  const lost = waiting(); expect(lost.stand(TUNE.patience + DT, { clear: open, hidden: () => true })).toEqual([]); expect([lost.roam.coming, lost.roam.quiet, lost.roam.willing(lost.b)]).toEqual([null, 0, true]);
 });
 
 test('還沒打過第一場、小龍在休養：說得出不會開打，孩子靠近就讓開，不會一路被趕走', () => {
@@ -307,25 +357,25 @@ test('打到一半、追到一半換日：安靜時間照給；畫面裡的走�
   const won = make(); meet(won).push(8); const key = won.fighting!.nest.key; won.dawn(diceOf('隔天')); won.prepare(); won.resolve('won', 'rare');
   expect(won.bodies.has(key)).toBe(false); expect((won as unknown as { empty: Map<string, number> }).empty.size).toBe(0);
   const run = make('追'), at0 = chased(run), chaser = run.coming!;
-  run.dawn(diceOf('隔天')); expect(run.coming).toBeNull(); expect(run.quiet).toBe(22); expect(chaser.mood).toBe('home');
+  run.dawn(diceOf('隔天')); expect(run.coming).toBeNull(); expect(run.quiet).toBe(TUNE.quiet.after.often); expect(chaser.mood).toBe('home');
   run.step(DT, at(at0, flat(at0), 0, 0, { rate: 'often' })); expect([...run.bodies.values()]).toContain(chaser);
 });
 
 test('追到一半去設定關掉，再打開不會馬上又有一隻', () => {
   const roam = make('追'), x = chased(roam);
   roam.step(DT, at(x, flat(x), 1.72, 0, { rate: 'off' })); roam.step(DT, at(x, flat(x), 1.72, 0, { rate: 'off' })); expect(roam.bodies.size).toBe(0);
-  roam.step(DT, at(x, flat(x), 0, 0, { rate: 'often' })); expect(roam.quiet).toBe(22);
+  roam.step(DT, at(x, flat(x), 0, 0, { rate: 'often' })); expect(roam.quiet).toBe(TUNE.quiet.after.often);
   const calm = make(); calm.step(DT, at(300, 200, 0, 0, { rate: 'off' })); calm.step(DT, at(300, 200, 0, 0, { rate: 'often' })); expect(calm.quiet).toBe(20);
 });
 
 test('安靜時間取長的：進出城、換分頁不會變短，追到一半進城也算躲掉', () => {
   const roam = make('追'); chased(roam); roam.arrive('gate', 'rare');
-  expect(roam.coming).toBeNull(); expect(roam.quiet).toBe(110);
-  roam.arrive('load', 'rare'); roam.storied('rare'); expect(roam.quiet).toBe(110);
+  expect(roam.coming).toBeNull(); expect(roam.quiet).toBe(TUNE.quiet.after.rare);
+  roam.arrive('load', 'rare'); roam.storied('rare'); expect(roam.quiet).toBe(TUNE.quiet.after.rare);
   const sore = make(); sore.arrive('sore', 'often'); expect(sore.quiet).toBe(60); sore.arrive('gate', 'often'); expect(sore.quiet).toBe(60);
   const worn = make(); meet(worn).push(8); expect(worn.fighting).not.toBeNull(); worn.resolve('lost', 'often', 3); expect(worn.quiet).toBe(180);
   // 打到一半就換地方：當作先離開，不會卡在那一場
-  const half = make(); meet(half).push(8); half.arrive('gate', 'rare'); expect(half.fighting).toBeNull(); expect(half.quiet).toBe(110);
+  const half = make(); meet(half).push(8); half.arrive('gate', 'rare'); expect(half.fighting).toBeNull(); expect(half.quiet).toBe(TUNE.quiet.after.rare);
 });
 
 test('白天和夜裡各一個住客、不連續同一種、年級沒到的不出來；下雨時怕雨的不過來', () => {
@@ -365,15 +415,16 @@ test('家在水面上的只有會游泳或會飄的；來回打贏換了人，�
   let same = 0, pairs = 0, changed = 0;
   for (const day of ['換一', '換二', '換三']) {
     const roam = make(day), now = new Map<string, string>();
-    for (let t = 0; t < 12; t++) for (let i = 20; i < 480; i += 1.72 * DT) {
-      const x = t % 2 ? 500 - i : i;
-      for (const e of roam.step(DT, at(x, flat(x), t % 2 ? -1.72 : 1.72, 0, { rate: 'often' }))) if (e.type === 'touch') { now.delete(e.body.nest.key); roam.resolve('won', 'often'); changed++; }
+    // 走上下的那條路：左右走的話，一直往前走的孩子很少被追上
+    for (let t = 0; t < 14; t++) for (let i = 20; i < 396; i += 1.72 * DT) {
+      const y = t % 2 ? 416 - i : i;
+      for (const e of roam.step(DT, at(tall(y), y, 0, t % 2 ? -1.72 : 1.72, { rate: 'often' }))) if (e.type === 'touch') { now.delete(e.body.nest.key); roam.resolve('won', 'often'); changed++; }
       for (const [k, b] of roam.bodies) { if (now.has(k)) expect([k, b.kind.id]).toEqual([k, now.get(k)!]); now.set(k, b.kind.id); }
     }
     for (const [k, id] of now) { const [road, n] = k.split(':'), next = now.get(`${road}:${Number(n) + 1}`); if (next) { pairs++; if (next === id) same++; } }
   }
   console.log(`換了 ${changed} 次人，隔壁同一種 ${same}／${pairs}`);
-  expect(changed).toBeGreaterThan(40); expect(pairs).toBeGreaterThan(15); expect(same / pairs).toBeLessThan(0.1);
+  expect(changed).toBeGreaterThan(40); expect(pairs).toBeGreaterThan(10); expect(same / pairs).toBeLessThan(0.1);
 });
 
 test('第一次喚回名字的住下來，每種一隻，不再打；同一種的別隻照樣出現', () => {

@@ -15,6 +15,7 @@ export interface View { left: number; top: number; right: number; bottom: number
 export interface Now {
   kid: Walker; /** 整個畫面。冒出來、收掉都要在這外面 */ view: View; rate: Rate; night: boolean;
   /** 沒被任務列和按鈕列蓋住的那一塊：進了這裡，孩子才算看得到牠。沒給就是整個畫面 */ clear?: View;
+  /** 腳站在這裡的，是不是躲在浮著的小東西（小天空、提示字）後面 */ hidden?: ((x: number, y: number) => boolean) | undefined;
   /** 劇情、對話、選單、戰鬥、載入、切走分頁：全部停住 */ held: boolean;
   /** 小龍是蛋、在休養、還沒打過故事裡的第一場：看得到，不過來，也不開打 */ peace?: boolean;
   /** 孩子選了「先別讓牠們過來」：不過來，自己走過去還是能打 */ truce?: boolean;
@@ -146,16 +147,16 @@ export class Roam {
     const strayed = this.wake(now);
 
     const foot = land.at(kid.x, kid.y), refuge = (x: number, y: number) => this.shuns.refuge(x, y), safe = refuge(kid.x, kid.y);
-    const calm = safe || !!now.peace;
+    const calm = safe || !!now.peace, shown = (b: Body) => this.sees(clear, b.x, b.y) && !now.hidden?.(b.x, b.y);
     let out: Happening[] | null = null, best: Body | null = null, bestAt = Infinity;
     const tell = (type: Happening['type'], body: Body, sought = false) => { (out ??= []).push({ type, body, sought }); };
     if (strayed?.told) tell('quit', strayed);
     for (const b of this.bodies.values()) {
-      const path = (x: number, y: number) => pathOf(b, land, refuge, x, y), chasing = this.chaser === b, was = b.push, seen = this.sees(clear, b.x, b.y);
+      const path = (x: number, y: number) => pathOf(b, land, refuge, x, y), chasing = this.chaser === b, was = b.push, seen = shown(b);
       const gone = !this.sees(now.view, b.x, b.y, TUNE.unseen) && !this.sees(now.view, b.nest.home[0], b.nest.home[1], TUNE.unseen);
       const step = move(b, kid, dt, seen, foot, calm || !!now.truce, path, { wait: now.wait, shy: this.mild, gone });
       if (step === 'quit') { this.giveUp(b, now.rate); if (b.told) tell('quit', b); continue; }
-      if (chasing && !b.told && this.sees(clear, b.x, b.y)) { b.told = true; tell('notice', b); }
+      if (chasing && !b.told && shown(b)) { b.told = true; tell('notice', b); }
       if (step === 'touch') { this.begin(b, false); tell('touch', b); return out!; }
       if (b.mood === 'face') {
         // 等太久，或孩子走開了：不打，也不算一場
@@ -185,7 +186,7 @@ export class Roam {
     // 有一隻正在面對面等題目，就不再叫別隻
     if (best && !this.chaser && ![...this.bodies.values()].some((b) => b.mood === 'face')) {
       turn(best, 'notice'); best.seen = 0; this.chaser = best;
-      if ((best.told = this.sees(clear, best.x, best.y))) tell('notice', best);
+      if ((best.told = shown(best))) tell('notice', best);
     }
     return out ?? NONE;
   }
@@ -203,9 +204,9 @@ export class Roam {
     if (!this.old.has(b)) this.wary.set(b.nest.key, b.wary);
     if (this.chaser === b) this.chaser = null;
   }
-  /** 孩子從頭到尾沒看到牠的，不算躲掉一隻，不用掉一段安靜 */
+  /** 孩子從頭到尾沒看到牠的，不算躲掉一隻：不用掉一段安靜，等一下自己走過去也打得到 */
   private giveUp(b: Body, rate: Rate): void {
-    this.sendHome(b);
+    this.sendHome(b); b.parted = !b.told;
     if (rate !== 'off' && b.told) this.hush(TUNE.quiet.after[rate]);
   }
 

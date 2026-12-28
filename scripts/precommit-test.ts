@@ -38,6 +38,7 @@ const RULES: Rule[] = [
   { pattern: /^(assets\/map\/aisles\/|scripts\/check-quests|src\/ui\/world\/ZoneScene|src\/engine\/map\.ts)/, label: '互動通道', tests: ['./assets/map/aisles/aisles.smoke.ts'] },
   { pattern: /^(src\/ui\/([Oo]pening|cover|packs)|assets\/opening\/|tests\/opening)/, label: '開場動畫', tests: ['./tests/opening.smoke.ts'] },
   { pattern: /^(src\/(engine\/(weather|quest)|content\/(story|quests|roads|maps|narration|traces|schema)|ui\/(SkyDial|usePlay|world\/(KingdomScene|rain|tides)))|assets\/map\/(daylight\/(weather|sun)|kingdom048)|scripts\/story-weather|tests\/weather)/, label: '天氣', tests: ['./tests/weather.smoke.ts', './assets/map/kingdom048/ripples.smoke.ts'] },
+  { pattern: /^(src\/(engine\/weather|content\/(story-weather|maps\/kingdom)|ui\/(audio-terrain|flow|world\/(town-sky|rain)))|assets\/map\/daylight\/(weather|sun)|tests\/town-rain)/, label: '城鎮裡的天氣', tests: ['./tests/town-rain.smoke.ts'] },
   { pattern: /^src\/engine\//, label: '引擎', tests: ['./tests/engine.smoke.ts', './tests/engine.edge.ts', './tests/stats.smoke.ts', './tests/zone.smoke.ts', './tests/duel.smoke.ts', './tests/save.smoke.ts', './tests/quest.smoke.ts', './tests/trace.smoke.ts'] },
   { pattern: /^(src\/engine\/(mathgen|gen[.-])|tests\/(mathgen|figure-reader))/, label: '數學出題', tests: ['./tests/mathgen.smoke.ts'] },
   { pattern: /^(src\/engine\/(sciencegen|gen[.-])|tests\/(sciencegen|figure-reader))/, label: '自然出題', tests: ['./tests/sciencegen.smoke.ts'] },

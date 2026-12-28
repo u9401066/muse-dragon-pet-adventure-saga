@@ -38,6 +38,8 @@ export class Outdoors {
   private wasRich = false;
   /** 誰會被路燈照出影子 */
   bodies: readonly Image[] = [];
+  /** 時間停住了：城裡的魚、蝴蝶和鳥跟著停 */
+  halted = false;
 
   constructor(private scene: Phaser.Scene, private still: boolean, party: Position, lights?: Lights, zone?: string, town?: Zone) {
     const key = lights ? 'zone-sky' : 'kingdom-sky';
@@ -106,7 +108,7 @@ export class Outdoors {
     this.season?.update(sun.term, dt, paused);
     const hour = sun.step(dt, this.still, paused);
     this.stations?.update(hour, dt, paused);
-    this.wildlife?.update(hour, dt, paused);
+    this.wildlife?.update(hour, dt, paused || this.halted);
     const cam = this.scene.cameras.main;
     const fresh = this.sky.refresh(hour);
     const { lamps, night, dawn, dusk } = this.sky.light;

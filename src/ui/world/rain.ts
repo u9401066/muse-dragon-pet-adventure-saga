@@ -66,6 +66,16 @@ export class RiverLayer implements Freshet {
   };
 }
 
+/** 記住上次畫的是哪一塊。讀故事時雨停著不動，手機轉向、鏡頭移了，才知道要照新的範圍補畫 */
+export class Framed {
+  private x=NaN; private y=0; private width=0; private height=0;
+  moved({ x, y, width, height }: Phaser.Geom.Rectangle): boolean {
+    if (x===this.x && y===this.y && width===this.width && height===this.height) return false;
+    this.x=x; this.y=y; this.width=width; this.height=height;
+    return true;
+  }
+}
+
 /** 陣雨取代飛絮，用原有畫筆一次描完雨絲。 */
 export function shower(g:Ink, view:Phaser.Geom.Rectangle, t:number, rain:number) {
   const w=view.width+32,h=view.height+32;
