@@ -582,7 +582,7 @@
 | `maps/depth/old-ferry.webp` | 王國行走圖，舊渡口 | 1320×827 WebP，透明背景 | 401638 | `a8ef81606cde4e4e52e09c7dfa3b1d695098a52f142eb4032190eb952b58d48f` | ImageGen 原創，WebP 透明街廓。舊渡口，門檻、入口與燈位見 maps/boroughs/streets.ts。 |
 | `maps/depth/east-bridge.webp` | 王國行走圖，東橋遺址 | 356×312 WebP，透明背景 | 48566 | `97009de5550267f9b9924994a394d692cb009782b2d269bfb546f701835ffe1d` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，東橋遺址 |
 | `maps/depth/glass-lake.webp` | 王國行走圖，玻璃匠村 | 1200×768 WebP，透明背景 | 405246 | `08fd6a518cc56c2686247798f6338fd2ebf43dc2eb738b153f9f3352a35dab0b` | ImageGen 原創，WebP 透明街廓。玻璃匠村，門檻、入口與燈位見 maps/boroughs/streets.ts。 |
-| `maps/depth/knights.webp` | 環形谷，騎士校場、古石拱與馬廄 | 1536×1024 WebP，透明背景 | 495830 | `ea9ef7982f98ea2bf29eb71f1a4ed1c47ec7437270650f080680c4e264010d76` | ImageGen 原創，WebP 透明街廓。騎士校場，門檻、入口與燈位見 maps/boroughs/streets.ts。 |
+| `maps/depth/knights.webp` | 環形谷，騎士校場、古石拱與馬廄 | 1536×1024 WebP，透明背景 | 493442 | `8c9610c822a57ef842e98a126d3c6cfece4363ba5b86fcf3df3efd55649ef23c` | ImageGen 原創及馬廄局部重繪，WebP 透明街廓。騎士校場改用兩捆繩紮乾草，門檻、入口與燈位見 maps/boroughs/streets.ts。 |
 | `maps/depth/book-tower.webp` | 王國行走圖，書塔 | 348×386 WebP，透明背景 | 63808 | `37fb7f5678a84cc6a91cfcbceedcfafd56ba9a8f3d82578cea23ceb2cc79b6e6` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，書塔 |
 | `maps/depth/scale-tower.webp` | 王國行走圖，衡塔 | 362×386 WebP，透明背景 | 43724 | `c6a25dd3df48383db185edd633aef701fc285e9ded166bd83f03aeb9047fe7bf` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，衡塔 |
 | `maps/depth/star-tower.webp` | 王國行走圖，星塔 | 330×386 WebP，透明背景 | 37034 | `43bdc8ef5aefc093a3e48177631c947c2199a617c59d87d8a3e6599aa377a173` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，星塔 |
