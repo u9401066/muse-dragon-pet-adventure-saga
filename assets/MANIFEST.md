@@ -579,6 +579,16 @@
 | `map/roads074/posts/tea-stop.webp` | 岔路奉茶棚 | 352×352 WebP，透明背景 | 59204 | `47f7cc4e640940afb594e90134b7bd60fdb7ae9dd097d307e890711759a5b76a` | ImageGen、ImageMagick，原創寫實微縮 |
 | `map/roads074/posts/north-watch.webp` | 環形谷北哨與石獸吐水口 | 560×560 WebP，透明背景 | 76454 | `73d12d233049a25d6b940380a4d4e1ebcf94a33ead67b6670f54b3e6422bdcbd` | ImageGen、ImageMagick，原創寫實微縮 |
 | `map/roads074/posts/south-watch.webp` | 環形谷南哨與水尺、警鐘 | 558×560 WebP，透明背景 | 92750 | `d0468c66c8cbae91433d67be6e8ab38d3904cddd10209e390327517198b39d5f` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/relief080/snow.webp` | 高山刃脊與積雪 | 1088×182 WebP，透明背景 | 67154 | `5f713e929f1dd19c4760451ab7d665d1c653d0b4adfd09c12b7b963512064ba2` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/relief080/slate.webp` | 板岩山壁 | 1088×175 WebP，透明背景 | 57560 | `1820c063299787e04500be0f0f193a32af009b8a2b04bb70e307be99205ad5d3` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/relief080/ochre.webp` | 背風坡砂岩 | 1088×180 WebP，透明背景 | 78108 | `8e48057324018acd071104afc2fc6b270da6108c33b9e7342642574c11c50d2a` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/relief080/forest.webp` | 山麓蕨類與苔岩 | 1088×187 WebP，透明背景 | 67646 | `1069c5bf3417984c21a9f69d9629bf0d8c84bbdf6f440c7c8bdd051ab9f1498c` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/roads074/posts/cleft-outside.webp` | 環形谷瘦羊縫，外口石臺 | 634×562 WebP，透明背景 | 115720 | `08cab238e5244c19611dad2017d808659b4752a22912e53b6e2676e31986267d` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/roads074/posts/cleft-inside.webp` | 環形谷瘦羊縫，內口石臺 | 634×547 WebP，透明背景 | 121106 | `97d27dd0ff8f8617b39532eb6ea1a7c318189526f4944f22db380c0a480c997e` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/roads074/posts/cleft-sign.webp` | 環形谷瘦羊縫，趕羊人的木牌 | 291×412 WebP，透明背景 | 40168 | `ffbc166c8be6f5af6517845eef74b504ef9701e894595b1e8c3ad729fa4f194a` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/roads074/posts/cleft-pen.webp` | 環形谷瘦羊縫，谷裡的羊圈 | 620×359 WebP，透明背景 | 85452 | `ca489d92be0221f6c77fced6290c7160c0431d33ac5ce74625c22f69e5467580` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/roads074/posts/cleft-wall.webp` | 環形谷瘦羊縫，外口白色礦脈 | 1024×336 WebP | 46742 | `cefb914f229ffb9ecb280f6b327fde37ad4ab2cf17c3f9209567997bb414f261` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/roads074/posts/cleft-chisel.webp` | 環形谷瘦羊縫，內口岩鑿痕跡 | 1024×336 WebP | 48986 | `d1792ed7339745a534902b8ec9fcc8489e0c4c0c00498c473735d1d09890dcc4` | ImageGen、ImageMagick，原創寫實微縮 |
 | `maps/depth/road-tower.webp` | 王國行走圖，路塔與塔院 | 512×640 WebP，透明背景 | 80918 | `1689cab68f2f3068d5c0c7eb84ffd25a4a0f6caef37350eb07030110547e4a06` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，路塔 |
 | `maps/stations/free-tea-a.webp` | 王國小站，奉茶亭，大陶壺與杯架 | 304×272 WebP，透明背景 | 27082 | `503330129e90cd848b81ce81275e670b5e9e843e7fb36544371cc0e427f7874f` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |
 | `maps/stations/free-tea-b.webp` | 王國小站，奉茶亭，倒茶圖案木牌 | 265×400 WebP，透明背景 | 39750 | `d9f1d5e8da0cabf303fa509e4158073ac45f1a15167da22a9d1076b33dc880cc` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |

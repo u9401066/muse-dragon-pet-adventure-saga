@@ -1,3 +1,4 @@
+import { cleftPosts, cleftWalls } from '../src/ui/cleft-posts.ts';
 import { junctionPosts } from '../src/ui/junction-posts.ts';
 import { schoolPosts } from '../src/ui/school-posts.ts';
 import { borderPosts, borderWildlife } from '../src/ui/border-posts.ts';
@@ -6,6 +7,9 @@ import { expect, test } from 'bun:test';
 import '../src/ui/packs-all.ts';
 import { existsSync } from 'node:fs';
 import { artPacks } from '../scripts/art-packs.ts';
+import { nearestMark as nearestInteraction } from '../src/engine/road-interactions.ts';
+import { cleftEnds } from '../src/engine/landform/school.ts';
+import { rockFace } from '../src/engine/landform/relief.ts';
 import { paceOf } from '../src/engine/realm.ts';
 import { WAYSIDE } from '../src/ui/art-list.ts';
 import { kingdom } from '../src/ui/content.ts';
@@ -58,14 +62,14 @@ test('68 處見聞共用地圖和手札的圖。蜂車與招潮蟹沿用原紀�
   expect(roadPages.length).toBe(pageAt.size);
   expect(originalPages.length).toBe(waysides.length + 66);
   expect(bankSurvey).toHaveLength(3);
-  expect(pageAt.size).toBe(originalPages.length + observations.length + bankSurvey.length + borderPosts.length + borderWildlife.length + schoolPosts.length + junctionPosts.length);
+  expect(pageAt.size).toBe(originalPages.length + observations.length + bankSurvey.length + borderPosts.length + borderWildlife.length + schoolPosts.length + cleftPosts.length + junctionPosts.length);
   expect(borderPosts).toHaveLength(4);
   for (const post of borderWildlife) {
     expect(pageAt.get(post.id)).toBe(post);
     expect(packs.land).toContain(post.url);
     expect(packs['visits-' + post.region]).not.toContain(post.url);
   }
-  for (const post of [...borderPosts,...schoolPosts,...junctionPosts]) {
+  for (const post of [...borderPosts,...schoolPosts,...cleftPosts,...junctionPosts]) {
     expect(pageAt.get(post.id)).toBe(post);
     expect(packs['visits-' + post.region]).toContain(post.url);
   }
@@ -160,5 +164,29 @@ test('百塘水門對準支渠，岔路圖、稻田與溝岸都留在路肩外',
     const u=sluiceAt[0]+x/SCALE,v=sluiceAt[1]+y/SCALE;
     expect(r.verge(u,v)).toBeGreaterThan(0);
     expect(r.dryLand(u,v)).toBeTrue();
+  }
+});
+
+test('瘦羊縫兩口對準岩臺，四處見聞可沿地表靠近，手札的岩壁圖另包取用',()=>{
+  const packs=artPacks();
+  const walls=packs['visits-cleft-walls']!;
+  const marks=roadPages.map(p=>({id:p.id,at:p.at,view:{at:p.art},reach:p.reach}));
+  expect(walls).toHaveLength(2);
+  expect(cleftPosts.filter(p=>cleftWalls[p.id]).map(p=>p.art)).toEqual(cleftEnds.map(p=>[...p]));
+  for(const post of cleftPosts){
+    const close=cleftWalls[post.id];
+    if(close){
+      expect(walls).toContain(close);
+      expect(packs['visits-cleft']).not.toContain(close);
+    }
+    // 從提示點到圖的落腳處都走得到，且沿途不會有互動斷點。
+    const [a,b]=post.at,[u,v]=post.art;
+    expect(far(post.at,post.art)).toBeLessThan((post.reach??1.5)+1.5);
+    for(let n=0;n<=24;n++){
+      const x=a+(u-a)*n/24,y=b+(v-b)*n/24;
+      expect(nearestInteraction(marks,x,y)?.id).toBe(post.id);
+      expect(rockFace(x,y)).toBeLessThan(.5);
+      expect(paceOf(r.ground(x,y))).toBeGreaterThan(0);
+    }
   }
 });

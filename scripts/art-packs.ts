@@ -1,3 +1,4 @@
+import { cleftPosts, cleftWalls } from '../src/ui/cleft-posts.ts';
 import { junctionPosts } from '../src/ui/junction-posts.ts';
 import { schoolPosts } from '../src/ui/school-posts.ts';
 import { borderPosts } from '../src/ui/border-posts.ts';
@@ -125,7 +126,8 @@ export function artPacks(): Record<string, string[]> {
     if (file) put(suffix === '-stamp' ? 'wood-stamps' : 'stations-' + s.region, resolve(file));
   }
   // 觀察牌：十張不大，跟著同一區的大道走，不必下載整區小站
-  for (const post of [...borderPosts,...schoolPosts,...junctionPosts]) put('visits-' + post.region, resolve(post.url));
+  for (const post of [...borderPosts,...schoolPosts,...cleftPosts,...junctionPosts]) put('visits-' + post.region, resolve(post.url));
+  for (const wall of Object.values(cleftWalls)) if(wall) put('visits-cleft-walls', resolve(wall));
   for (const v of visits) put('visits-' + v.region, resolve(v.url));
   for (const w of waysides) put('wayside-' + w.region, resolve(WAYSIDE[w.id]!));
   for (const w of past) put('wayside-past', resolve(WAYSIDE[w.id]!));

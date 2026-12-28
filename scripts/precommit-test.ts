@@ -24,6 +24,8 @@ interface Rule {
 }
 
 const RULES: Rule[] = [
+  { pattern: /^(assets\/map\/(relief080|route-depth)|src\/ui\/world\/(land\.|range|country|KingdomScene|riverbed|tarn))/, label: '山谷投影', tests: ['./assets/map/relief080/range.smoke.ts','./assets/map/route-depth/depth.smoke.ts'] },
+  { pattern: /^(src\/ui\/(nature\/|cleft-posts|realm\.)|tests\/nature-comparisons)/, label: '沿途對照', tests: ['./tests/nature-comparisons.smoke.ts'] },
   { pattern: /^(scripts\/ecology-grid|src\/(engine\/landform\/(ecology|streams|tributaries)|ui\/world\/(land\.|vegetation|riparian))|assets\/map\/road051|tests\/ecology)/, label: '沿路棲地', tests: ['./tests/ecology.smoke.ts','./assets/map/road051/road.smoke.ts'] },
   { pattern: /^(src\/(ui\/(RealmMap|Geography|AtlasProfile|PlaceFinder|place-index|ConfluenceSlip|WaterChart|pages|terrain-notes)|engine\/(realm|landform\/(hydrograph|network)))|assets\/(map\/atlas053|maps\/kingdom(-height)?\.webp)|tests\/realm-chart)/, label: '王國全圖', tests: ['./tests/place-index.smoke.ts','./tests/realm-chart.smoke.ts','./assets/map/atlas053/atlas.smoke.ts'] },
   { pattern: /^(src\/(engine\/(road-interactions|realm|landform\/haul)|ui\/realm|content\/maps\/kingdom)|assets\/(maps\/ways070|map\/roads074\/haul)|tests\/road-interactions)/, label: '沿路互動', tests: ['./tests/road-interactions.smoke.ts','./assets/map/roads074/haul.smoke.ts'] },
@@ -59,7 +61,7 @@ const RULES: Rule[] = [
   { pattern: /^(src\/ui\/(thumb|Stick|panels|Ribbon|Dock|Status|App|Hud|Nearby|Panels|pages|useWalk|useTravel)|tests\/walk)/, label: '走路介面', tests: ['./tests/walk.smoke.ts'] },
   { pattern: /^(src\/ui\/(motion|useTravel|Novel|StoryPanel|world\/(ZoneScene|index|nap))\.|assets\/map\/daylight\/outdoors)/, label: '改設定後重畫地圖', tests: ['./tests/redraw.smoke.ts', './tests/calm.smoke.ts'] },
   { pattern: /^(src\/ui\/(flow|useBattle|Fights|Campfire)|src\/engine\/hearts|src\/save\/actions|tests\/battle-flow)/, label: '戰鬥收尾', tests: ['./tests/battle-flow.smoke.ts'] },
-  { pattern: /^(src\/(content|engine|ui)\/([Oo]verheard|knight)|src\/engine\/company|src\/save\/(actions|schema|server|types)|src\/content\/maps\/(everlight|millstone|silent-granary|three-lamps-harbor)|tests\/overheard)/, label: '路上聽見的話', tests: ['./tests/overheard.smoke.ts'] },
+  { pattern: /^(src\/(content|engine|ui)\/([Oo]verheard|knight|field-talks)|src\/engine\/company|src\/save\/(actions|schema|server|types)|src\/content\/maps\/(everlight|millstone|silent-granary|three-lamps-harbor)|tests\/overheard)/, label: '路上聽見的話', tests: ['./tests/overheard.smoke.ts'] },
   { pattern: /^(src\/ui\/(FoeBook|StoryPanel)|src\/content\/(story|quests|roads|foes)|tests\/foebook)/, label: '證詞關與圖鑑', tests: ['./tests/foebook.smoke.ts'] },
   { pattern: /^(src\/ui\/(BattlePanel|battle\/)|src\/engine\/duel|tests\/(battle-words|duel-hand))/, label: '戰鬥畫面', tests: ['./tests/battle-words.smoke.ts', './tests/architecture.smoke.ts', './tests/duel.smoke.ts', './tests/duel-hand.smoke.ts', './assets/battle/encounters/grade.smoke.ts'] },
   { pattern: /^(assets\/runtime\/capacity|scripts\/art-packs|src\/ui\/(Lineage|useBattle|world\/index))/, label: '圖包與戰鬥貼圖', tests: ['./assets/runtime/capacity/capacity.smoke.ts', './tests/packs.smoke.ts'] },
@@ -69,7 +71,7 @@ const RULES: Rule[] = [
   { pattern: /^(assets\/(gentle\/|foes\/gentle-|scenes\/|battle\/masters\/|runtime\/capacity\/battle)|src\/content\/(foes|story\/|quests\/|roads\/)|src\/engine\/(duel\.ts|hearts|regalia)|src\/ui\/(art|avatars|battle-art|battle\/|BattlePanel|content\.ts|world\/(foe-map|ZoneScene|BattleScene)))/, label: '安心顯示', tests: ['gentle', 'review', 'trials', 'world'].map((n) => `./assets/gentle/${n}.smoke.ts`) },
   { pattern: /^(assets\/(map\/(atlas|kingdom048|route-depth|town048|folk066)|maps\/station-fit|runtime\/paintPause)|src\/ui\/world|src\/content\/maps)[/.]/, label: '分段鋪地與鎮民巡路', tests: ['./assets/map/atlas/fogUpload.smoke.ts', './assets/map/atlas/mist-start.smoke.ts', './assets/map/kingdom048/ripples.smoke.ts', './assets/map/kingdom048/segments.smoke.ts', './assets/map/route-depth/steps.smoke.ts', './assets/map/town048/floor.smoke.ts', './assets/maps/station-fit/frame.smoke.ts', './assets/map/folk066/patrol.smoke.ts', './assets/map/town-life/layout.smoke.ts', './assets/items/checks/exploration.smoke.ts'] },
   { pattern: /^src\/ui\//, label: '畫面', tests: ['./tests/engine.smoke.ts', './tests/leave.smoke.ts'] },
-  { pattern: /^(src\/ui\/(Wayside|realm|world\/country)|src\/engine\/realm|src\/content\/maps\/kingdom|assets\/maps\/(wayside|ways070)\/|tests\/wayside)/, label: '王國大道', tests: ['./tests/wayside.smoke.ts', './tests/realm.smoke.ts'] },
+  { pattern: /^(src\/ui\/(Wayside|cleft-posts|realm|world\/country)|src\/engine\/realm|src\/content\/maps\/kingdom|assets\/maps\/(wayside|ways070)\/|tests\/wayside)/, label: '王國大道', tests: ['./tests/wayside.smoke.ts', './tests/realm.smoke.ts'] },
   { pattern: /^(src\/engine\/(spot|tries|mathgen-lost)|src\/ui\/(focus|back|Quiz|Practice|StoryPanel|Journal|Panels|content)|src\/content\/(story|quests|roads|readings)|tests\/reply)/, label: '答題以後', tests: ['./tests/reply.smoke.ts'] },
   // 哪一張畫面都可能多一顆關閉鈕、多聽一次 Esc，所以整個 src/ui/ 都看
   { pattern: /^(src\/ui\/|assets\/(map\/atlas|battle\/encounters)\/|tests\/back)/, label: '返回退一層', tests: ['./tests/back.smoke.ts'] },

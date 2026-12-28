@@ -11,9 +11,8 @@ import { PlantLayout } from '../../../assets/maps/turns/planting.ts';
 import { lowPlant, obscures, storySite } from '../../../assets/maps/turns/roadside.ts';
 import { canopy, caption, nearby, smooth, sweep } from '../../../assets/maps/turns/window.ts';
 import { LOOK } from './land-art.ts';
-import { Relief } from '../../../assets/map/route-depth/relief.ts';
+import { Relief, reliefWeight } from '../../../assets/map/route-depth/relief.ts';
 import type { Shadows } from '../../../assets/map/route-depth/shadows.ts';
-import { routeWeight } from '../../../assets/maps/route-land/route.ts';
 /** 鏡頭附近的王國：地面一塊塊畫好再掛上，樹石、房屋與故事地標依前後排序，走遠就收掉 */
 import { Sight, sill } from '../../../assets/maps/station-fit/sight.ts';
 import { boroughs } from '../../../assets/maps/boroughs/index.ts';
@@ -134,14 +133,14 @@ export class Country {
   }
 
   constructor(private scene: Phaser.Scene, private realm: Realm, art: Art, tales: () => readonly Tale[], marks: readonly Mark[], private still: boolean, private density: number, party: ConstructorParameters<typeof Sight>[1], private shadows: Shadows, first?: Ground) {
-    this.relief = new Relief(realm, TILE, routeWeight);
+    this.relief = new Relief(realm, TILE, reliefWeight);
     this.sight = new Sight(scene, party);
     this.paths = new TownPaths(realm);
     this.ground = first ?? new Ground(realm, art);
     // 地面與岸線由 Ground 直接取原圖烘製，不必再放一份到 Phaser。
     for (const [k, img] of Object.entries(art)) {
       const id = 'land-' + k;
-      if (/^(ground-|bank-|tideline$)/.test(k) || scene.textures.exists(id)) continue;
+      if (/^(range-|ground-|bank-|tideline$)/.test(k) || scene.textures.exists(id)) continue;
       scene.textures.addImage(id, img);
       this.own(id);
     }
@@ -284,7 +283,7 @@ export class Country {
       const tree = scene.add.image(g.x, g.y - this.relief.lift(g.x, g.y), `land-${g.key}`).setOrigin(0.5, 0.97).setDepth(g.y).setFlipX(g.flip).setDisplaySize(g.w, g.h);
       if (lowPlant(g.key)) return tree.setDepth(-6);
       tree.setData('sway', /camphor|cypress|fern|rain|taiwania|fir/.test(g.key) ? sample(Math.round(g.x), Math.round(g.y), 3) * 6 : null);
-      if (g.h > 52 && routeWeight(this.realm, g.x, g.y) > .1) this.shadows.track(tree, 'tree');
+      if (g.h > 52 && reliefWeight(this.realm, g.x, g.y) > .1) this.shadows.track(tree, 'tree');
       return tree;
     });
     // 樹根的影子貼在地上
@@ -411,7 +410,7 @@ export class Country {
         if (way?.flatten) item.shade.displayHeight = width * .22;
         parts.push(item.shade);
       }
-      if (!field && routeWeight(this.realm, f.x, f.y) > .1 && !way?.tall)
+      if (!field && reliefWeight(this.realm, f.x, f.y) > .1 && !way?.tall)
         this.shadows.track(img, f.resident ? 'folk' : img.displayHeight > 112 ? 'house' : 'verge');
       this.write(f, item);
       this.built.set(f, item);

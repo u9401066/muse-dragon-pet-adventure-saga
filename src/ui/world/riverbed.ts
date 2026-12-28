@@ -1,4 +1,7 @@
-import { sample, SCALE as S, type Realm } from '../../engine/realm.ts';
+export { paintTarn } from './tarn.ts';
+import { habitatElevation } from '../../engine/landform/ecology.ts';
+import type { Art } from './land.ts';
+import { HALF, sample, SCALE as S, type Realm } from '../../engine/realm.ts';
 
 type Paint=CanvasRenderingContext2D;
 type Wash=(x:number,y:number,a:number,b:number,color:string,alpha:number)=>void;
@@ -33,21 +36,62 @@ function gravel(seed:number) {
   return image;
 }
 
+// 每隔一公里估河床縱坡和岸高，使用既有棲地格。只在鋪地磚時取值，不逐幀載入高程模型。
+// 地形格的精度不足以推定單一懸崖，有連續落差才表現急流，湖面不畫。
+export function flowAt(x:number,y:number,a:number){
+  const u=2*cos(a),v=2*sin(a);
+  const before=habitatElevation(x-u,y-v),after=habitatElevation(x+u,y+v);
+  return Math.min(1,Math.max(0,(before-after-16)/64));
+}
+
+// 水流在露出水面的岩塊前方堆高，繞過兩側後在下游碎成白沫。
+function riffle(g:Paint,n:number,half:number,current:number) {
+  const seed=(j:number)=>sample(n,951,j);
+  if(seed(1)>.55*current)return;
+  const tall=Math.min(14,.46*half)*(.34+.66*seed(2));
+  g.save();g.translate(0,(seed(3)-.5)*half*.82);
+  g.scale(tall/10,tall*(.67+seed(4)*.42)/10);
+  g.fillStyle='#0524386f';g.beginPath();g.moveTo(-5,-7);g.lineTo(9,-6);g.lineTo(14,6);g.lineTo(-2,10);g.fill();
+  g.fillStyle='#3e5353';g.beginPath();g.moveTo(-5,-3);g.lineTo(-2,-9);g.lineTo(3,-7);
+  g.lineTo(5,5);g.lineTo(-1,8);g.lineTo(-6,3);g.closePath();g.fill();
+  g.fillStyle='#938d7b';g.beginPath();g.moveTo(-5,-2);g.lineTo(-1,-8);g.lineTo(3,3);
+  g.lineTo(-3,5);g.closePath();g.fill();
+  for(const side of [-1,1]){
+    g.strokeStyle='#eeffeaaa';g.lineWidth=.85+seed(6+side)*.6;
+    g.beginPath();g.moveTo(-6,side);g.lineTo(-3,side*9);
+    g.quadraticCurveTo(2,side*11,(9+seed(11+side)*9),side*(7+seed(14+side)*7));g.stroke();
+  }
+  for(let i=0;i<15;i++){
+    const u=6+seed(40+i)*17,v=(seed(60+i)-.5)*20;
+    g.fillStyle=i%3?'#e1ffefc0':'#bcf5f675';g.fillRect(u,v,seed(80+i)*6+1,seed(100+i)+.6);
+  }
+  g.restore();
+}
+
 /** 依河心弧長取樣。世界座標決定砂洲、淺灘和明暗，分塊畫時不能在接縫換亂數。 */
-export function shallows(g:Paint,r:Realm,wash:Wash,x:number,y:number,n:number,a:number,half:number,lake=false) {
+export function shallows(g:Paint,r:Realm,wash:Wash,x:number,y:number,n:number,a:number,half:number,lake=false,slope?:number) {
   const dx=-sin(a),dy=cos(a),small=half<32;
+  const current=lake?0:slope===undefined?flowAt(x/S,y/S,a):Math.max(0,Math.min(1,(slope-.012)/.042));
+  const elevation=habitatElevation(x/S,y/S);
   const deep=.23*half*sin(n*.27)+.09*half*sin(n*.82);
-  wash(x+dx*deep,y+dy*deep,half*.82,half*.83,'#123d50',.32);
+  wash(x+dx*deep,y+dy*deep,half*.82,half*.83,elevation>900?'#0d3655':'#123d50',.32+.28*current);
   for(const sign of [-1,1]) {
     const t=(k:number)=>sample(n,sign,164+k);
     const edge=half+sin(n*.38+sign)*2+3*t(2)-1.5;
     const u=x+sign*dx*edge,v=y+sign*dy*edge;
     if(lake && r.isLake(u/S,v/S))continue;
     if(r.verge(u/S,v/S,1.6)<.4)continue;
+    const rise=habitatElevation(x/S+sign*dx*3,y/S+sign*dy*3)-elevation;
+    const ledge=Math.min(1,Math.max(0,(rise-14)/84));
+    if(ledge>.05) {
+      // 陡岸投影落在水面內側，坡腳留窄窄的亮邊。岩壁立牌另由 riparian 依腳點排序。
+      wash(u-sign*dx*half*.25,v-sign*dy*half*.25,half*.53,half*.56,'#092435',.62*ledge);
+      wash(u,v,27,20,'#322e2c',.66*ledge);
+    }
     const inlet=.45+.35*sin(n*.37+sign)+.2*t(1);
     const dist=sign*half*inlet*.38;
-    wash(u-dx*dist,v-dy*dist,small?11:24,small?11:23,t(4)<.6?'#9ecdb1':'#73b9ac',.55);
-    wash(u,v,16+inlet*10,14+inlet*9,t(5)<.45?'#5b6533':'#a48d57',.62);
+    wash(u-dx*dist,v-dy*dist,small?11:24,small?11:23,elevation>900?'#a1e9ec':t(4)<.6?'#9ecdb1':'#73b9ac',.55-.41*ledge);
+    wash(u,v,16+inlet*10,14+inlet*9,elevation>1700?'#585d64':t(5)<.45?'#5b6533':'#a48d57',.62-.4*ledge);
     if(t(6)<.17)continue;
     const size=(small ? .52 : .74)+inlet*.37;
     g.save();g.translate(u,v);g.rotate(a+t(7)*.35-.175);g.scale(size,size);
@@ -57,6 +101,7 @@ export function shallows(g:Paint,r:Realm,wash:Wash,x:number,y:number,n:number,a:
   if(lake) return;
   // 水面短紋沿水流彎曲，與會移動的亮點分開。水紋只在畫地磚時產生一次。
   g.save(); g.translate(x,y);g.rotate(a);
+  if(current>0 && r.verge(x/S,y/S,2)>.95)riffle(g,n,half,current);
   for(let i=0;i<(small?3:7);i++){
     const v=(sample(n,i,274)-.5)*half*1.55;
     const u=(sample(n,i,275)-.5)*22, l=3+sample(n,i,276)*12;
@@ -95,4 +140,50 @@ export function mouth(g:CanvasRenderingContext2D, path:readonly (readonly [numbe
     g.beginPath();g.moveTo(u,v);g.lineTo(u+6+sample(n,2,11)*13,v+v*.035);g.stroke();
   }
   g.restore();
+}
+
+// 主河線只從能辨識出河槽的地方畫起。把圓形筆端藏進岩腳，讓上游水從礫石間露出。
+// 第四條是分汊，第五條是湖岸。兩者沿用原來的匯流與岸線。
+export function sourceBanks(g:Paint,r:Realm,X:number,Y:number,tile:number,art:Art){
+  const radius=HALF.river*S, pad=radius+100;
+  for(let k=0;k<3;k++){
+    const channel=r.rivers.lines[k];
+    if(!channel?.[1])continue;
+    const [u,v]=channel[0]!, [a,b]=channel[1];
+    const x=u*S,y=v*S;
+    if(x<X-pad||x>X+tile+pad||y<Y-pad||y>Y+tile+pad)continue;
+    if(r.verge(u,v,5)<pad/S||r.bridges.some(({at})=>Math.hypot(at[0]-u,at[1]-v)<5))continue;
+    const upstream=Math.atan2(v-b,u-a);
+    g.save();g.translate(x,y);
+    const stones:{px:number;py:number;w:number;key:string}[]=[];
+    for(let i=-12;i<=12;i++){
+      const t=(j:number)=>sample(i+12,k,312+j);
+      const theta=upstream+i*PI/24;
+      const reach=radius+3+9*(t(1)-.5);
+      const dx=cos(theta),dy=sin(theta);
+      g.save();g.translate(dx*reach,dy*reach);g.rotate(theta+PI/2);
+      g.drawImage(gravel(Math.floor(t(2)*8)),-25,-16,50,32);g.restore();
+      const core=Math.max(0,1-Math.abs(i)/11);
+      const w=11+(9+24*core)*t(3);
+      const dist=reach-2-15*core*t(4);
+      stones.push({px:dx*dist,py:dy*dist+w*.3,w,key:t(5)<.48?'rock-a':'rock-b'});
+    }
+    stones.sort((a,b)=>a.py-b.py);
+    for(const {px,py,w,key} of stones){
+      const img=art[key];
+      if(!img?.naturalWidth)continue;
+      const h=w*img.naturalHeight/img.naturalWidth;
+      g.fillStyle='#13272354';g.beginPath();g.ellipse(px,py-1,w*.48,h*.17,0,0,PI*2);g.fill();
+      g.drawImage(img,px-w/2,py-h,w,h);
+    }
+    // 細白水紋沿第一段河槽向下游散開，不把未量測的上游另畫成瀑布。
+    g.rotate(upstream+PI);
+    for(let i=0;i<36;i++){
+      const d=sample(i,k,363);
+      const spread=(sample(i,k,364)-.5)*(18+d*26);
+      g.fillStyle=i%3?'#daf5efa6':'#24445680';
+      g.fillRect(-radius*.65+38*d,spread,1+sample(i,k,365)*7,1);
+    }
+    g.restore();
+  }
 }

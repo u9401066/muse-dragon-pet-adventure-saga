@@ -1,3 +1,4 @@
+import { ledges } from './range.ts';
 /** 五區與王畿的色調、樹石和要載的圖；不碰畫面，分包程式也讀 */
 export interface Look { tint: readonly [number, number, number, number]; shade: string; light: string; road: string; dust: string; edge: string; water: string; trees: string[]; low: string[]; dense: number; lush: number }
 /** 順序與 realm.ts 的 BIOMES 相同：雪嶺、古林、高原、舊河原、海岸、王畿田野 */
@@ -9,5 +10,5 @@ export const LOOK: readonly Look[] = [
   { tint: [255, 240, 188, 0.34], shade: '#886532', light: '#fff4ca', road: '#b47538', dust: '#fff0bd', edge: '#835838', water: '#22748a', trees: ['basalt', 'cypress', 'fern-tree', 'cypress', 'crag'], low: ['reed', 'fern', 'lily', 'rock-b'], dense: 0.3, lush: 0.45 },
   { tint: [132, 153, 55, 0.22], shade: '#48501a', light: '#edd371', road: '#c79a5e', dust: '#fff0c0', edge: '#5c4426', water: '#4c8a90', trees: ['camphor', 'cypress', 'rain-tree', 'fir', 'camphor'], low: ['fern', 'tea', 'reed', 'lily', 'rock-b'], dense: 0.4, lush: 0.85 },
 ];
-export const LAND_ART = [...new Set(['ground-grass', 'ground-snow', 'ground-dirt', 'ground-cobble', 'footbridge', 'stone-bridge', 'tideline', 'bank-a', 'bank-b', 'night-heron', 'leopard-cat', 'otter', 'prop-sheep-gray', ...LOOK.flatMap((l) => [...l.trees, ...l.low])])];
+export const LAND_ART = [...new Set([...ledges,'ground-grass', 'ground-snow', 'ground-dirt', 'ground-cobble', 'footbridge', 'stone-bridge', 'tideline', 'bank-a', 'bank-b', 'night-heron', 'leopard-cat', 'otter', 'prop-sheep-gray', ...LOOK.flatMap((l) => [...l.trees, ...l.low])])];
 

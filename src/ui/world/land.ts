@@ -1,4 +1,5 @@
-import { school, schoolGate, southGate } from '../../engine/landform/school.ts';
+import { hillshade, escarpment, uphill, shelf, cleftRim } from './range.ts';
+import { cleftEnds, school, schoolGate, southGate } from '../../engine/landform/school.ts';
 import { byDitch, fieldCorner } from './field-corner.ts';
 import { habitatElevation } from '../../engine/landform/ecology.ts';
 import { groundCover, vegetationAt } from './vegetation.ts';
@@ -8,7 +9,7 @@ import { paintIsland } from './island.ts';
 import { onIsland } from '../../engine/landform/island.ts';
 import { riparian } from './riparian.ts';
 import { outletPath, outletHalf } from '../../engine/landform/outlet.ts';
-import { shallows, mouth } from './riverbed.ts';
+import { shallows, mouth, paintTarn, sourceBanks } from './riverbed.ts';
 import { paintBridgeBanks } from './bridge-banks.ts';
 import { tributaries } from '../../engine/landform/tributaries.ts';
 import { channels, creekHalf, feeders, inCreek } from '../../engine/landform/streams.ts';
@@ -119,6 +120,8 @@ export class Ground {
         if (abs(u-southGate[0])<3.6 && abs(v-southGate[1]-1)<5) return;
         if (abs(u-schoolGate[0]-2)<2.4 && abs(v-schoolGate[1])<4) return;
       }
+      if(h>50 && x/S>737 && x/S<759 && y/S>1069 && y/S<1090 &&
+         cleftEnds.some(([u,v])=>abs(u-x/S)<3 && abs(y/S-v-.3)<3.6)) return;
       h = nativeSpan(h,img.height);
       out.push({ key, x, y, h, w: (h * img.width) / img.height, flip });
     } };
@@ -147,16 +150,19 @@ export class Ground {
       const u = x / S, v = y / S, g = this.realm.ground(u, v);
       if (onIsland(u,v) || onBank(u, v, 1.4)) return;
       if (g === '^') {
+        // 連續山壁已烘在地表，只在山腳保留零星落石或樹木。
+        if (t(9) > .23 && this.art['range-slate']?.naturalWidth) return;
         const look = vegetationAt(this.realm,u,v);
         const key = t(3) < .2 && look.trees.length ? look.trees[floor(t(7)*look.trees.length)]! :
           habitatElevation(u,v) >= 2900 ? 'snow-rock' : t(4) < .4 ? 'basalt' : 'crag';
-        return put(key, x, y, 118 + t(5) * 118, t(6) > 0.5);
+        return put(key, x, y, 62 + t(5) * 94, t(6) > 0.5);
       }
       if ((g !== '.' && g !== 't') || !this.open(u, v, 0.8)) return;
       const verge = this.realm.verge(u, v, 3), look = vegetationAt(this.realm,u,v);
       if (!look.trees.length) return;
       const tree = look.trees[floor(t(8) * look.trees.length)]!;
       const key = tree === 'fir' && habitatElevation(u,v)>2550 && t(7)<.7 ? 'fir-snow' : tree, stone = /rock|basalt|crag/.test(key), tall = stone ? 56 + t(9) * 74 : 132 + t(9) * 112;
+      if (stone && this.art['range-slate']?.naturalWidth && (uphill(this.realm,u,v) || t(12)<.54)) return;
       if (verge < 0.45 + (tall / S) * 0.22 || t(3) > look.dense * (0.36 + this.belt(x, y)) || !this.realm.dryLand(u, v, 0.55)) return;
       put(key, x, y, tall, t(6) > 0.5);
     });
@@ -289,6 +295,14 @@ export class Ground {
     fieldCorner(g, this.layer, this.art, X, Y, TILE);
 
     yield;
+    if(hillshade(g,this.mask,realm,X,Y,TILE)) escarpment(g,this.mask,this.layer,this.art,X,Y,TILE);
+    yield;
+    this.grid(X,Y,116,150,(x,y,t)=>{
+      const u=x/S, v=y/S, bank=uphill(realm,u,v);
+      if(!bank || !this.open(u,v,.45) || cultivated(fields,x,y))return;
+      shelf(g,this.art,x,y,bank.width,bank.height,bank.angle,t(3)<.5);
+    });
+    cleftRim(g,this.art,X,Y,TILE);
     // ── 水 ──
     const cx = (X + TILE / 2) / S, cy = (Y + TILE / 2) / S, coast = realm.coast.near(cx, cy, 14), wet = coast || !realm.isLand(cx, cy), water = here.water;
     const deep = LOOK[4]!.water;
@@ -389,10 +403,11 @@ export class Ground {
       }
       this.along(realm.rivers, X, Y, 22, (x, y, n) => { wash(x, y, 52, 38, sample(n, 6, 9) > 0.5 ? '#20617e' : '#a0d1b3', 0.24); });
       yield;
-      this.along(realm.rivers,X,Y,20,(x,y,n,a,k)=>shallows(g,realm,wash,x,y,n,a,w/2,k===4));
+      this.along(realm.rivers,X,Y,20,(x,y,n,a,k,j)=>shallows(g,realm,wash,x,y,n,a,w/2,k===4,reachAt(k,j)?.slope));
+      sourceBanks(g,realm,X,Y,TILE,this.art);
       if(tarn)this.ripples(g,X,Y,true);
     } else if (creek) { feeder(); }
-    else if (realm.isLake(cx, cy) || onIsland(cx,cy)) { g.fillStyle = water; rect(); lakeGrain(); this.ripples(g, X, Y); }
+    else if (realm.isMirrorLake(cx, cy) || onIsland(cx,cy)) { g.fillStyle = water; rect(); lakeGrain(); this.ripples(g, X, Y); }
     // 夜泳客的原畫帶著水紋，僅在低地大河水面露頭。留出橋面與渡船航線。
     if (realm.rivers.near(cx,cy,12)) this.grid(X,Y,150,64,(x,y,t)=>{
       if (t(3) > .32) return;
@@ -411,6 +426,7 @@ export class Ground {
       wash(x*S,y*S,68,25,'#508e94',.82);
       wash(x*S,y*S,49,16,'#316977',.54);
     }
+    paintTarn(g,X,Y,TILE,this.art);
     paintIsland(g,X,Y,TILE,this.art);
 
     yield;
@@ -484,7 +500,7 @@ export class Ground {
   }
 
   /** 沿著附近的折線每隔幾像素走一步；n 是全線的編號，換一塊也不會變 */
-  private along(lines: Lines, X: number, Y: number, gap: number, draw: (x: number, y: number, n: number, angle: number, key: number) => void): void {
+  private along(lines: Lines, X: number, Y: number, gap: number, draw: (x: number, y: number, n: number, angle: number, key: number, segment: number) => void): void {
     const pad = lines === this.realm.roads ? 104 : 108;
     // 多留一像素容納浮點誤差，入選後仍逐段用原條件判定。
     for (const block of spans(lines, gap)) {
@@ -494,7 +510,7 @@ export class Ground {
       for (let i = block.first; i < block.end; i++) {
         const a = line[i - 1]!, b = line[i]!, len = hypot(b[0] - a[0], b[1] - a[1]) * S, far = a[0] * S < X - pad - len || a[0] * S > X + TILE + pad + len || a[1] * S < Y - pad - len || a[1] * S > Y + TILE + pad + len;
         const angle = far ? 0 : Math.atan2(b[1] - a[1], b[0] - a[0]);
-        for (; rest < len; rest += gap, n++) if (!far) draw((a[0] + ((b[0] - a[0]) * rest) / len) * S, (a[1] + ((b[1] - a[1]) * rest) / len) * S, n + k * 7919, angle,k);
+        for (; rest < len; rest += gap, n++) if (!far) draw((a[0] + ((b[0] - a[0]) * rest) / len) * S, (a[1] + ((b[1] - a[1]) * rest) / len) * S, n + k * 7919, angle,k,i-1);
         rest -= len;
       }
     }

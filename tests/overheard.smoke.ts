@@ -10,6 +10,9 @@ import { parseSave } from '../src/save/schema.ts';
 import { settleBatch } from '../src/save/server.ts';
 import { defaultSave, type SaveData } from '../src/save/types.ts';
 import { content, overheard, zoneById } from '../src/ui/content.ts';
+import { fieldIds } from '../src/content/field-talks.ts';
+import { fieldArt, heardInField, nextInField } from '../src/ui/field-talks.ts';
+import { realm } from '../src/ui/realm.ts';
 
 const file: Overheard = overheard, all = file.overheard.flatMap((p) => p.talks.map((t) => ({ ...t, zone: p.zone, gates: p.gates })));
 /** 主線與支線的原始檔：代號、結局與會立的旗標 */
@@ -123,4 +126,34 @@ test('存檔：舊的打得開，預設適中；伺服器只收認得的片段',
   expect([r.save.settings.talk, r.save.progress.talks]).toEqual(['chatty', { 'millstone/wheel/0': '' }]);
   expect(r.save.dragon.xp).toBe(parseSave(old).dragon.xp);
   expect(() => send([{ type: 'talk', mode: 'loud' }])).toThrow();
+});
+
+test('野外只說當地見聞，北哨、南哨、草場、山口各有配圖。聽完才進手札，讀檔不重播', () => {
+  const r = realm();
+  expect(fieldIds.size).toBe(16);
+  for (const key of fieldIds.values()) expect(fieldArt[key], key).toBeTruthy();
+  const saved = defaultSave();
+  const fieldSites = [
+    ['north', [761.16, 1067.12]], ['south', [770, 1126]], ['school', [770, 1094]], ['pass', [405, 1144]],
+    ['cleft', [744.4, 1068.4]], ['frost', [500, 330]], ['ravine', [550, 330]], ['meadow', [764, 1094]],
+    ['stream', [575.5, 709.5]], ['cloud', [411, 1151]], ['grove', [399, 1144]], ['pasture', [614.5, 462.8]],
+    ['fir', [566.03, 306.94]], ['shore', [590.07, 1115.98]], ['sea', [592.15, 1123.35]], ['dry', [483.04, 545.83]],
+  ] as const;
+  expect(new Set(fieldSites.map(([key])=>key)).size).toBe(fieldIds.size);
+  for (const [key, spot] of fieldSites) {
+    const said = nextInField(file, r, saved.progress, [...spot])!;
+    expect(said.id).toBe('wild/' + key + '/0');
+    expect(heardInField(saved.progress)).toEqual([]);
+    const res = settleBatch(saved, { id:'b1', actions:['','other'].map(version=>({type:'overheard',id:said.id,version})) }, NOW, content);
+    expect(res.refused).toEqual([null, 'unknown']);
+    const p = parseSave(res.save).progress;
+    expect(heardInField(p)).toEqual([said]);
+    expect(nextInField(file, r, p, [...spot])).toBeNull();
+  }
+});
+
+test('霧裡與同伴離隊時不插話', () => {
+  const r = realm();
+  expect(nextInField(file, Object.create(r, { fade:{value:()=>1} }), at([]), [770,1126])).toBeNull();
+  for (const a of ABSENCES) expect(nextInField(file, r, at([a.after]), [770,1126])).toBeNull();
 });

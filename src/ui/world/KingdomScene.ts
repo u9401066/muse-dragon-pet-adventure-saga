@@ -3,7 +3,7 @@ import { Ripples } from '../../../assets/map/kingdom048/ripples.ts';
 import { FOG } from '../../../assets/map/atlas/Mist.ts';
 import { bankGuard } from '../../../assets/map/banks054/channel.ts';
 import { Shadows } from '../../../assets/map/route-depth/shadows.ts';
-import { routeWeight } from '../../../assets/maps/route-land/route.ts';
+import { reliefWeight } from '../../../assets/map/route-depth/relief.ts';
 /** 王國：五個大區、海岸與王畿連成一片，每區從這頭走到那頭約五分鐘（docs/world-map.md） */
 import { Ferry } from './ferry.ts';
 import { Halo } from './halo.ts';
@@ -201,7 +201,7 @@ export class KingdomScene extends Phaser.Scene {
     if (!hold.on && (this.path.length || assist) && (go.x || go.y) && went < v * 0.05) {
       if ((this.stalled += dt) > 900) { this.stalled = 0; this.halt(); paths.release(); }
     } else this.stalled = 0;
-    this.shadows.strength = routeWeight(realm, p.x * S, p.y * S);
+    this.shadows.strength = reliefWeight(realm, p.x * S, p.y * S);
     this.party.ringStrength = 1 - .62 * this.shadows.strength;
     const ground = realm.ground(p.x, p.y), sea = ground === 'b';
     this.ferry.moveTo(p.x * S, p.y * S, dt, hold.on, sea, time);

@@ -1,6 +1,7 @@
 import { approaches, type Bed } from '../../../assets/map/banks054/channel.ts';
 import { spans } from '../../../assets/map/kingdom048/segments.ts';
 import { nativeSpan } from '../../../assets/maps/turns/roadside.ts';
+import { habitatElevation } from '../../engine/landform/ecology.ts';
 import { tributaries } from '../../engine/landform/tributaries.ts';
 import { vegetationAt } from './vegetation.ts';
 import { channels, creekHalf, feeders, inCreek } from '../../engine/landform/streams.ts';
@@ -57,12 +58,16 @@ export function riparian(r: Realm, X: number, Y: number, tile: number, halo: num
             const t = sample(n,id,439);
             const options = vegetationAt(r,px/S,py/S).low;
             if (!options.length) continue;
-            const key = creek && t < .32 ? (t < .16 ? 'rock-a' : 'rock-b') :
+            // 陡岸才有伸入谷中的大石，低地彎岸留下草灘。
+            const bed=habitatElevation(px/S,py/S);
+            const rise=habitatElevation(px/S-dy*side*3,py/S+dx*side*3)-bed;
+            const shelf=rise>42 && t<Math.min(.68,rise/150);
+            const key = shelf ? (bed>=2700?'snow-rock':t<.24?'crag':'basalt') : creek && t < .32 ? (t < .16 ? 'rock-a' : 'rock-b') :
               lake && options.includes('reed') && t < .36 ? 'reed' :
               options[Math.floor(sample(n,id,441)*options.length)]!;
             const img = art[key];
             if (!img?.naturalWidth || !img.naturalHeight) continue;
-            const h = nativeSpan(height(key,sample(n,id,442)),img.naturalHeight);
+            const h = nativeSpan(shelf?42+sample(n,id,442)*37:height(key,sample(n,id,442)),img.naturalHeight);
             const w = h*img.naturalWidth/img.naturalHeight;
             const room = Math.hypot(w,h)/2 + 3;
             const offset = side*(half + room + 3 + sample(n,id,443)*21);

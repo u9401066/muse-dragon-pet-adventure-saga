@@ -1,12 +1,14 @@
 /** 大道旁的觀察牌：走近讀一兩句，再翻手札小註；看過的收在手札「沿路看見的」 */
 import { useState } from 'react';
+import { cleftWalls } from './cleft-posts.ts';
 import { Plate } from './Plate.tsx';
 import { lookedAt, pageAt, pastPages, roadPages, type RoadPage } from './realm.ts';
 import { Remark } from './Notes.tsx';
 
-const Leaf = ({ of: w, open, short }: { of: Pick<RoadPage, 'name' | 'look' | 'note' | 'topic' | 'url'>; open: boolean; /** 翻開小註時把圖縮小，字才放得下 */ short?: boolean }) => <>
+const Leaf = ({ of: w, open, short }: { of: Pick<RoadPage, 'id' | 'name' | 'look' | 'note' | 'topic' | 'url'>; open: boolean; /** 翻開小註時把圖縮小，字才放得下 */ short?: boolean }) => <>
   <div className={open && short ? 'looking short' : 'looking'}><Plate src={w.url} /></div>
   <p className="sample">{w.look}</p>
+  {open && cleftWalls[w.id] && <div className="looking short"><Plate src={cleftWalls[w.id]!} /></div>}
   {open && w.note && <Remark of={{ title: w.topic ?? w.name, text: w.note }} />}
 </>;
 

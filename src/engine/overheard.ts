@@ -1,3 +1,4 @@
+import { fieldIds } from '../content/field-talks.ts';
 /** 路上聽見的話：現在能說哪一段、隔多久說一次。純函式，不碰畫面（docs/small-map.md「路上的話」） */
 import type { Overheard, Talk } from '../content/overheard.ts';
 import type { SaveData, TalkMode } from '../save/types.ts';
@@ -57,7 +58,7 @@ export function nextTalk(file: Overheard, zone: string, p: Progress, at: readonl
 
 /** 有沒有這一段、這一種說法；存檔只收認得的 */
 export const knownTalk = (file: Overheard, id: string, version: string): boolean =>
-  file.overheard.some((e) => e.talks.some((t) => t.id === id && (version === '' || !!t.versions?.some((v) => v.key === version))));
+  (version === '' && fieldIds.has(id)) || file.overheard.some((e) => e.talks.some((t) => t.id === id && (version === '' || !!t.versions?.some((v) => v.key === version))));
 
 /** 手札：聽過的話，照當時的說法。後來選了別的路，也不改寫 */
 export const heardTalks = (file: Overheard, p: Progress): Said[] =>
