@@ -7069,3 +7069,9 @@ OpenAI ImageGen 原創，Sharp 分切與編碼。六件鎧甲依序為正面、�
 | `map/quarters090/g/stool.webp` | 矮凳木面磨亮，與高背椅有別 | 130×123 WebP | 11120 | `0b8f98bc0be20d4a09b45df9f1490ccda19a6c8d9084bf35e9817d72bb6423cc` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
 | `map/quarters090/g/window.webp` | 狹縫可見深藍天色，窗臺另疊八石 | 163×218 WebP | 23454 | `7fdcbd0a56767bcd4025c1c49192beaeebfc4c202fd6e5775ee7f77ff10c9cb8` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
 | `map/traces/glove-flower.webp` | 塔前廣場窗內的銀色舊盔甲，左手插白花 | 168×224 WebP | 22956 | `0e7752719d07ef63bb5b06031140222b82ad953431aeeaeeff1cc2eca43bc04d` | 本專案原創，OpenAI ImageGen |
+| `map/road-surface/avenue.webp` | 大道的淺赭夯土與細石 | 256×256 WebP | 29174 | `0fadcbe1d15525aaa8dc924b36671ae08d5a15a91cab4a806a0fec1e5fc65bf8` | 本專案原創，OpenAI ImageGen 圖集及週期接邊 |
+| `map/road-surface/cart.webp` | 牛車路的褐色礫土和碎稈 | 256×256 WebP | 32432 | `a7542572a64f5ed02d9c0486bfc568bf5402dcfefa3b36112b3f0ee08bace71b` | 本專案原創，OpenAI ImageGen 圖集及週期接邊 |
+| `map/road-surface/foot.webp` | 小徑的深褐腐植土、細根與落葉 | 256×256 WebP | 33156 | `c20d170879cd667fb934e0db46d5d30f025d5803033004ecb9d4497277a7af30` | 本專案原創，OpenAI ImageGen 圖集及週期接邊 |
+| `map/road-surface/grass.webp` | 草地接邊的短草、根鬚與裸土 | 256×256 WebP | 38008 | `96cd54f5aae945c9613b7da295238eccfdc57cb04c42f3c6ed05a7aa5f7859cf` | 本專案原創，OpenAI ImageGen 圖集及週期接邊 |
+| `map/road-surface/marsh.webp` | 溼地接邊的泥、草梗與淺積水 | 256×256 WebP | 31076 | `0ddbb1897b65c3e93b9c218628b997802714eaba61513467089733e09fb0154a` | 本專案原創，OpenAI ImageGen 圖集及週期接邊 |
+| `map/road-surface/snow.webp` | 雪地接邊的殘雪、碎石與壓黑的融雪 | 256×256 WebP | 30242 | `333ed5fcf6956abe35bd9bf82d6162d68037a40dc44934258398757cf60eb985` | 本專案原創，OpenAI ImageGen 圖集及週期接邊 |
