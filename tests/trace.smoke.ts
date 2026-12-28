@@ -1,7 +1,7 @@
 /** 世界的痕跡：做完的事要留在畫面上（docs/traces.md） */
 import { describe, expect, test } from 'bun:test';
-import { traceFileSchema, type TraceFile, type Zone, type ZoneObject } from '../src/content/schema.ts';
-import { activeTraces, leaveTraces, shareOf, stageOf } from '../src/engine/trace.ts';
+import { traceFileSchema, type Trace, type TraceFile, type Zone, type ZoneObject } from '../src/content/schema.ts';
+import { activeTraces, artOf, leaveTraces, shareOf, stageOf } from '../src/engine/trace.ts';
 import { defaultSave } from '../src/save/types.ts';
 import { objectsOf } from '../src/engine/map.ts';
 import { freshIn, sawFlags, townOf, viewOf } from '../src/ui/aims.ts';
@@ -9,8 +9,8 @@ import { quests, traceFiles, zones } from '../src/ui/content.ts';
 import '../src/ui/packs-all.ts';
 import { scripts } from '../src/ui/content.ts';
 import { markObject, marksIn, realm, roadTraces } from '../src/ui/realm.ts';
-import { bodyOf, SHEETS } from '../src/ui/world/props.ts';
 import { foeOf } from '../src/ui/world/foe-map.ts';
+import { bodyOf, isDrawn, settle, SHEETS } from '../src/ui/world/props.ts';
 import { checkPlaces, loadWorld } from '../scripts/check-quests.ts';
 
 const file = (traces: object[]): TraceFile => traceFileSchema.parse({ zone: 'town', stages: [0, 0.34, 0.67, 1].map((share) => ({ share, text: '一句話', see: ['一件事'] })), traces });
@@ -19,6 +19,18 @@ const town = { id: 'town', story: 'ch-town', spawn: [1, 1], rows: ['....', '....
 const progress = (...done: string[]) => { const p = defaultSave().progress; for (const d of done) { const [id, ending] = d.split(':'); p.story[id!] = { beat: 1, at: null, ending: ending ?? 'end', turns: [] }; } return p; };
 
 describe('世界的痕跡', () => {
+  test('每一筆留下的東西都畫得出來：有登記的圖、程式畫的圖，或是失名者。疊在別的東西上的失名者，也走失名者的畫法', async () => {
+    const all = [...traceFiles.flatMap((f) => f.traces), ...roadTraces].filter((t) => t.sprite), has = (name: string) => !!SHEETS[name] || !!SHEETS[name.replace(/-lit$/, '')] || isDrawn(name);
+    expect(all.length).toBeGreaterThan(50);
+    // 換了樣子的人（swap）和人一樣，用鎮民的立牌
+    const person = (t: (typeof all)[number]) => t.kind === 'npc' || t.kind === 'swap', drawn = (t: (typeof all)[number]) => { const name = settle(artOf(t)); return has(name) || !!foeOf(name) || (person(t) && has(bodyOf({ ...markObject(t as Trace), kind: 'npc' }))); };
+    // 窗裡的盔甲還沒有圖（docs/trace-art-list.md 的 glove-flower）。疊在塔上的東西沒有圖就先不擺，畫好以後從這裡刪掉
+    expect(all.filter((t) => !drawn(t)).map((t) => t.id)).toEqual(['tr-glove-flower']);
+    expect(all.filter((t) => 'on' in t && t.on && foeOf(t.sprite!)).map((t) => t.id)).toContain('tr-straw-knight');
+    // 直接拿名字去找立牌的圖，會變成一塊綠框黑底
+    const zone = await Bun.file(new URL('../src/ui/world/ZoneScene.ts', import.meta.url)).text(), lay = zone.slice(zone.indexOf('private lay('), zone.indexOf('private glints'));
+    expect(lay.indexOf('mapBody(')).toBeGreaterThan(0); expect(lay.indexOf('mapBody(')).toBeLessThan(lay.indexOf('props.look(')); expect(lay).toContain('textures.exists(look.key)');
+  });
   test('做完才出現；不同的結局留下不同的東西', () => {
     const f = file([prop, { ...prop, id: 'tr-a', ending: 'a' }, { ...prop, id: 'tr-b', ending: 'b' }]);
     expect(activeTraces(f, progress(), 0)).toEqual([]);
@@ -72,11 +84,6 @@ describe('世界的痕跡', () => {
   test('鎮上多出來的小物件（detail-）都有圖，不會變成黑色方框', () => {
     const blank = traceFiles.flatMap((f) => f.traces).filter((t) => t.kind === 'prop' || t.kind === 'swap').map((t) => ({ id: t.id, key: t.sprite ?? '' })).filter((t) => t.key.startsWith('detail-') && !SHEETS[t.key]);
     expect(blank).toEqual([]);
-  });
-  test('以失名者模樣留在鎮上的（糧倉門邊的稻草騎士），認得出是哪一隻，才不會變成缺圖的方塊', () => {
-    const left = traceFiles.flatMap((f) => f.traces).filter((t) => /-(blank|restored)$/.test(t.sprite ?? ''));
-    expect(left.map((t) => t.id)).toContain('tr-straw-knight');
-    expect(left.filter((t) => !foeOf(t.sprite!)).map((t) => t.id)).toEqual([]);
   });
   test('大道旁的痕跡：故事真的存在、圖拿得到、擺在走得到的地方，做完才出現', () => {
     const boats = new Set(['tr-r-both-wave', 'tr-r-slow-boats', 'tr-r-either-end']); // 停在水上的船

@@ -401,6 +401,8 @@ export class ZoneScene extends Phaser.Scene {
         continue;
       }
       const look = this.props.look(settle(artOf(t)));
+      // 圖還沒畫好就先不擺，不然會是一塊綠框黑底；走過去一樣讀得到字
+      if (!this.textures.exists(look.key)) continue;
       // 靠牆擺在建築前面；疊在桌上、櫃上的縮小一點，才看得見底下的東西
       const img = this.add.image(x, y, look.key).setOrigin(0.5, look.foot).setScale(look.scale).setDepth(bottom + (big ? 1 : 0.2)), room = TILE * (big ? 1 : 0.72);
       if (img.displayWidth > room) img.setScale(look.scale * room / img.displayWidth);
