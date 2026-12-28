@@ -3,7 +3,7 @@ import { expect, test } from 'bun:test';
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname } from 'node:path';
-import { spentIn, split } from '../scripts/lanes.ts';
+import { slower, spentIn, split } from '../scripts/lanes.ts';
 import { curfew } from '../scripts/queue.ts';
 
 const pick = (...files: string[]): string[] => Bun.spawnSync([process.execPath, 'scripts/precommit-test.ts', '--pick', ...files], { cwd: `${import.meta.dir}/..` }).stdout.toString().trim().split('\n');
@@ -31,6 +31,12 @@ test('秒數真的讀得到：一支測試檔一列，裡面的小節不重複�
   expect(spentIn(junit, 1.5, true)).toEqual({ './tests/a.smoke.ts（部分地區）': 1, './tests/b.smoke.ts（部分地區）': .5 });
   expect(spentIn('', 1, false)).toEqual({});
 });
+test('變慢很多的列得出來：三倍以上又多十秒；機器忙、本來就短的、沒有紀錄的不冤枉', () => {
+  const before = { 甲: 3.2, 乙: .1, 丙: 20 };
+  expect(slower({ 甲: 55, 乙: 9, 丙: 50, 丁: 99 }, .5, before)).toEqual([['甲', 3.2, 55]]);
+  expect(slower({ '甲（部分地區）': 55 }, 1, before)).toEqual([['甲（部分地區）', 3.2, 55]]);
+  expect([slower({ 甲: 55 }, 4, before).length, slower({ 甲: 30 }, 4, before).length]).toEqual([1, 0]); // 四件事搶一顆核心
+});
 
 test('刪掉沒有人用的程式，不必重走每張地圖；還有人用的、資料檔、一起刪掉卻漏了一個的，照樣全部查', () => {
   const dir = mkdtempSync(`${tmpdir()}/precommit-`), env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith('GIT_')));
@@ -45,11 +51,11 @@ test('刪掉沒有人用的程式，不必重走每張地圖；還有人用的�
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
+/** 等它說出這句話：不看過了多久，說了才往下。沒給話，就聽到管子斷為止 */
+const hears = (kid: { stdout: ReadableStream<Uint8Array> }) => { const from = kid.stdout.getReader(), read = new TextDecoder(); let said = ''; return async (word?: string) => { while (!word || !said.includes(word)) { const { done, value } = await from.read(); if (done && word) throw new Error(`結束了還沒說「${word}」：${said}`); if (done) break; said += read.decode(value); } return said.trim(); }; };
 test('排隊：同時最多兩個人，第三個印出在等誰；坐著的人當掉，位子馬上空出來', async () => {
   const dir = mkdtempSync(`${tmpdir()}/line-`), kids: ReturnType<typeof come>[] = [];
   const come = (who: string) => Bun.spawn([process.execPath, '-e', `import { seat } from '${import.meta.dir}/../scripts/queue.ts'; await seat('${dir}/隊', '${who}', console.log); console.log('輪到${who}'); await new Promise(() => setInterval(() => {}, 1000));`], { stdout: 'pipe', stderr: 'inherit' });
-  /** 等它說出這句話：不看過了多久，說了才往下 */
-  const hears = (kid: ReturnType<typeof come>) => { const from = kid.stdout.getReader(), read = new TextDecoder(); let said = ''; return async (word: string) => { while (!said.includes(word)) { const { done, value } = await from.read(); if (done) throw new Error(`結束了還沒說「${word}」：${said}`); said += read.decode(value); } return said; }; };
   try {
     for (const who of ['甲', '乙']) { const kid = come(who); kids.push(kid); await hears(kid)(`輪到${who}`); }
     const third = come('丙'), says = hears(third); kids.push(third);
@@ -59,10 +65,19 @@ test('排隊：同時最多兩個人，第三個印出在等誰；坐著的人�
     await says('輪到丙');
   } finally { for (const kid of kids) kid.kill('SIGKILL'); await Promise.all(kids.map((k) => k.exited)); rmSync(dir, { recursive: true, force: true }); }
 });
-test('edge：轉不完的測試，時間到了停得掉，再說是誰；做完了就不會響', async () => {
+/** 一條線：自己轉不完，又再開一個也轉不完的小程式。兩個都停了，管子才會斷；沒有人來停，30 秒後自己說出來 */
+const SPIN = "process.on('SIGTERM', () => {}); for (const t = Date.now(); Date.now() - t < 30_000;) {} console.log('沒有停')", LANE = `Bun.spawn([process.execPath, '-e', ${JSON.stringify(SPIN)}], { stdout: 'inherit', stderr: 'inherit' }); console.log('開了'); ${SPIN}`;
+test('edge：轉不完的測試，時間到了停得掉，它再開的小程式也一起停；做完了就不會響', async () => {
   let late = 0;
-  const spin = () => Bun.spawn([process.execPath, '-e', "process.on('SIGTERM', () => {}); for (;;) {}"]), stuck = spin(), clock = curfew(() => { late++; }, 200);
-  clock.watch(stuck); await stuck.exited;
-  expect([late, stuck.signalCode]).toEqual([1, 'SIGKILL']);
+  const stuck = Bun.spawn([process.execPath, '-e', LANE], { detached: true, stdout: 'pipe' }), says = hears(stuck);
+  await says('開了'); const clock = curfew(() => { late++; }, 20); clock.watch(stuck);
+  expect(await says()).toBe('開了'); await stuck.exited; clock.done(); expect([late, stuck.signalCode]).toEqual([1, 'SIGKILL']);
   const quick = curfew(() => { late++; }, 1); quick.done(); await Bun.sleep(5); expect(late).toBe(1);
+});
+test('edge：提交檢查自己被強制關掉，正在跑的測試、它再開的小程式、暫存的資料夾都不會留下來', async () => {
+  const junk = mkdtempSync(`${tmpdir()}/junk-`);
+  const boss = Bun.spawn([process.execPath, '-e', `import { curfew } from '${import.meta.dir}/../scripts/queue.ts'; curfew(() => {}, 60_000, '${junk}').watch(Bun.spawn([process.execPath, '-e', ${JSON.stringify(LANE)}], { detached: true, stdout: 'inherit' })); await new Promise(() => {});`], { stdout: 'pipe' });
+  const says = hears(boss); await says('開了'); boss.kill('SIGKILL');
+  expect(await says()).toBe('開了');
+  while (existsSync(junk)) await new Promise((ok) => { setImmediate(ok); });
 });

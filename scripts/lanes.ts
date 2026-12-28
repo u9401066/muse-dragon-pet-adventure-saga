@@ -27,10 +27,19 @@ export function learn(more: Seconds): void {
   const file = book(), mine = `${file}.${process.pid}`;
   writeFileSync(mine, JSON.stringify({ ...read(), ...more }, null, 1)); renameSync(mine, file);
 }
-/** bun test 的 junit 紀錄裡，每一支測試檔實際花了幾秒；乘上這條線的 CPU 比例，機器忙的時候也差不多 */
+/** bun test 的 junit 紀錄裡，每一支測試檔實際花了幾秒 */
+export const waitedIn = (junit: string, some: boolean): Seconds => Object.fromEntries([...junit.matchAll(/^ {2}<testsuite [^>]*?file="([^"]+)"[^>]*? time="([\d.]+)"/gm)].map(([, file, s]) => [nameOf(`./${file!}`, some), Number(s)]));
+/** 乘上這條線的 CPU 比例，機器忙的時候也差不多 */
 export function spentIn(junit: string, cpu: number, some: boolean): Seconds {
-  const rows = [...junit.matchAll(/^ {2}<testsuite [^>]*?file="([^"]+)"[^>]*? time="([\d.]+)"/gm)].map(([, file, s]) => [file!, Number(s)] as const), all = rows.reduce((n, [, s]) => n + s, 0);
-  return Object.fromEntries(rows.map(([file, s]) => [nameOf(`./${file}`, some), Math.round(s * Math.min(1, cpu / (all || 1)) * 100) / 100]));
+  const rows = Object.entries(waitedIn(junit, some)), all = rows.reduce((n, [, s]) => n + s, 0);
+  return Object.fromEntries(rows.map(([name, s]) => [name, Math.round(s * Math.min(1, cpu / (all || 1)) * 100) / 100]));
+}
+/**
+ * 比上次慢很多的測試：實際秒數超過上次的三倍，又多出 10 秒以上。只列出來，不擋：測試不自己寫時限，遊戲變慢要靠這裡看見。
+ * crowd 是一顆核心平均有幾件事在搶，搶得越兇，等久一點越正常。沒有紀錄的不比；只看部分地區的那一份還沒有紀錄，就和全部查的比
+ */
+export function slower(waited: Seconds, crowd: number, before: Seconds = read()): [name: string, before: number, now: number][] {
+  return Object.entries(waited).flatMap(([name, now]) => { const all = name.replace('（部分地區）', ''), was = before[name] ?? before[all] ?? GUESS[name] ?? GUESS[all], fair = (was ?? 0) * Math.max(1, crowd); return was !== undefined && now > fair * 3 && now - fair > 10 ? [[name, was, now] as [string, number, number]] : []; });
 }
 
 /** 分成兩份：[接在型別後面的, 另一條線]。久的先放，每次放進比較空的那一條。沒有型別要查、加起來又不到四秒，就不必多開一個行程 */

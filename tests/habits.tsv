@@ -1,27 +1,31 @@
 檔名	毛病	幾處	為什麼還留著
 assets/gentle/world.smoke.ts	坐著等	1	圖來了就走，最多等 2.5 秒
-assets/gentle/world.smoke.ts	真時鐘	1	上面那個等待的盡頭，不比快慢
-assets/gentle/world.smoke.ts	自己借	5	finally 裡都還了
+assets/gentle/world.smoke.ts	真時鐘	2	上面那個等待的盡頭，不比快慢
+assets/gentle/world.smoke.ts	自己借	4	fetch 和 Image，finally 裡都還了
 assets/runtime/dialogue.smoke.ts	坐著等	5	等背後的下載排完，每次 15 到 20 毫秒
 assets/runtime/media.smoke.ts	自己借	4	fetch，finally 裡都還了
 assets/runtime/road.smoke.ts	坐著等	1	假裝下載要 4 毫秒
 tests/audio.smoke.ts	坐著等	1	等 5 毫秒，讓聲音關掉
 tests/audio.smoke.ts	自己借	1	AudioContext 和 document，finally 裡還了
+tests/back.smoke.ts	自己借	1	假時鐘，afterEach 還了；要一口氣撥過去，不能中途讓別人做事
+tests/breath.smoke.ts	自己借	2	今天是哪一天，finally 裡還了
 tests/channel.smoke.ts	坐著等	1	等 5 毫秒，讓河面畫完
-tests/channel.smoke.ts	真時鐘	1	確認不必等圖全部載完就回來，最多 3 秒
-tests/channel.smoke.ts	自己借	2	Path2D，finally 裡還了
+tests/channel.smoke.ts	真時鐘	2	確認不必等圖全部載完就回來，最多 3 秒
+tests/channel.smoke.ts	自己借	3	Path2D，finally 裡還了
 tests/cover-font.smoke.ts	坐著等	14	等背後換字型，每次 1 到 30 毫秒
-tests/cover-font.smoke.ts	自己借	6	fetch、document 等五樣，afterAll 還了
+tests/cover-font.smoke.ts	自己借	8	fetch、document 等五樣，afterAll 還了
 tests/crossing.smoke.ts	坐著等	1	大多由停住的時鐘撥；三條沒有停
-tests/crossing.smoke.ts	真時鐘	1	畫地面每一段忙 1 毫秒，要試得出中途停手
-tests/first-load.smoke.ts	自己借	4	window 和 fetch，finally 裡還了
+tests/crossing.smoke.ts	真時鐘	2	畫地面每一段忙 1 毫秒，要試得出中途停手
+tests/first-load.smoke.ts	自己借	5	window 和 fetch，finally 裡還了；假網頁自己的 window 補兩格
 tests/gait.smoke.ts	坐著等	1	讓一輪，不是等時間
 tests/opening.smoke.ts	坐著等	1	假裝下載要 1 毫秒，數同時有幾個
 tests/opening.smoke.ts	自己借	2	navigator，finally 裡還了
 tests/page.ts	自己借	1	假網頁自己借、自己還，每一支都用它
-tests/precommit.smoke.ts	坐著等	2	試的就是真的排隊和總時限
+tests/play.smoke.ts	自己借	2	假網頁自己的 window 和 Image，網頁收掉就一起沒了
+tests/precommit.smoke.ts	坐著等	1	試的就是真的總時限
+tests/proof.smoke.ts	自己借	3	git 的三個環境變數，finally 裡還了
 tests/release.smoke.ts	自己借	1	讀了就出錯的 localStorage，先用 lend 記住原來的，giveBack 會還
-tests/roam.smoke.ts	真時鐘	1	遇敵每一格的花費不可以超過上限
+tests/roam.smoke.ts	真時鐘	2	遇敵每一格的花費不可以超過上限
 tests/sky-draw.smoke.ts	坐著等	1	等天氣那一包載好，20 毫秒
 tests/town-rain.smoke.ts	真時鐘	1	把起點往回撥一半，不比快慢
-tests/weather.smoke.ts	真時鐘	1	算天氣每一格的花費不可以超過上限
+tests/weather.smoke.ts	真時鐘	2	算天氣每一格的花費不可以超過上限

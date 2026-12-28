@@ -402,6 +402,7 @@ src/content/
   （`scripts/lanes.ts`，秒數記在 `.git/precommit-seconds.json`）。
 - **排隊**：同一臺電腦的工作樹同時最多兩個人在跑（`scripts/queue.ts`，
   用系統檔案鎖，程式當掉自己放開）；整次最多 15 分鐘，轉不完的直接停掉。
+  不管怎麼結束，測試和它再開的小程式都一起停。
 - **增量判定**：`scripts/precommit-test.ts` 依 staged 路徑對照模組邊界
   （engine/dragon/questions/save/ui/content），只跑受影響模組的測試；
   共用型別/schema 變更才擴大到相依模組，文件變更不跑測試。

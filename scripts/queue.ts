@@ -40,11 +40,23 @@ export async function seat(dir: string, who: string, say: (text: string) => void
   }
 }
 
-/** 總時限：時間到了，還在跑的全部停掉，再叫 onLate。轉不完的程式不理會客氣的通知，只能直接停 */
-export function curfew(onLate: () => void, ms = LIMIT) {
-  const kids = new Set<Subprocess>(), bell = setTimeout(() => { for (const kid of kids) kid.kill('SIGKILL'); onLate(); }, ms);
+/** 看門的小程式：讀到最後一行為止，那一行是還在跑的幾組。提交檢查不管怎麼結束，這條管子都會斷，它就把那幾組整組停掉、清掉暫存的資料夾 */
+const GUARD = 'now=; while read -r line; do now=$line; done; for g in $now; do kill -s KILL -- "-$g"; done; rm -rf -- "$1"';
+/** 連同它自己再開的小程式，整組一起停。要用 detached 開，才會自成一組；轉不完的程式不理會客氣的通知，只能直接停 */
+function fell(kid: Subprocess): void { try { process.kill(-kid.pid, 'SIGKILL'); } catch { kid.kill('SIGKILL'); } } // 整組都結束了，或系統沒有「組」
+
+/**
+ * 總時限：時間到了，還在跑的全部停掉，再叫 onLate。提交檢查自己被強制關掉時，沒有人計時，由看門的小程式停。
+ * junk 是這一次暫存的資料夾，結束時一起清掉。
+ */
+export function curfew(onLate: () => void, ms = LIMIT, junk = '') {
+  const kids = new Set<Subprocess>(), guard = Bun.spawn(['sh', '-c', GUARD, 'guard', junk], { detached: true, stdin: 'pipe', stdout: 'ignore', stderr: 'ignore' });
+  const tell = (): void => { guard.stdin.write(`${[...kids].map((k) => k.pid).join(' ')}\n`); void guard.stdin.flush(); };
+  const bell = setTimeout(() => { for (const kid of kids) fell(kid); onLate(); }, ms);
+  guard.unref();
   return {
-    watch(kid: Subprocess): void { kids.add(kid); void kid.exited.then(() => kids.delete(kid)); },
-    done(): void { clearTimeout(bell); },
+    /** 看著它：它結束了，留下來的小程式也一起停 */
+    watch(kid: Subprocess): void { kids.add(kid); tell(); void kid.exited.then(() => { fell(kid); kids.delete(kid); tell(); }); },
+    done(): void { clearTimeout(bell); void guard.stdin.end(); },
   };
 }

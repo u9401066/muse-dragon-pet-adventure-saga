@@ -8,10 +8,10 @@
  * 新增模組時同步更新下方對照表（先做後報標記）。
  */
 import { execSync, spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { existsSync, mkdtempSync, readdirSync, readFileSync } from 'node:fs';
+import { availableParallelism, loadavg, tmpdir } from 'node:os';
 import { basename, dirname, extname, join, resolve } from 'node:path';
-import { learn, spentIn, split, typesOf } from './lanes.ts';
+import { learn, slower, spentIn, split, typesOf, waitedIn } from './lanes.ts';
 import { check, treeOf } from './proof-core.ts';
 import { graph, reach } from './modules.ts';
 import { otherSide, remember, stagedAgainst, unproven, unsaved } from './passed.ts';
@@ -321,14 +321,16 @@ console.log(`[precommit] 變更模組：${[...labels].join('、') || '（未對�
 const lined = performance.now(), leave = await seat(join(resolve(execSync('git rev-parse --git-common-dir', { encoding: 'utf-8' }).trim()), 'precommit-line'), basename(process.cwd()), (text) => console.log(`[precommit] ${text}`)), waited = (performance.now() - lined) / 1000;
 /** 還沒做完的，各在跑什麼 */
 const busy = new Map<string, string>();
+/** 這一次暫存的東西都放這裡，測試自己開的暫存資料夾也是；不管怎麼結束都會清掉 */
+const notes = mkdtempSync(join(tmpdir(), 'precommit-'));
 /** 整次的總時限，從輪到自己開始算。停掉以後直接結束，不等任何東西，位子才真的空得出來 */
-const clock = curfew(() => { console.error(`[precommit] 沒過：跑了 ${LIMIT / 60_000} 分鐘還沒完，全部停掉，不讓後面的人一直等。多半是有測試轉不完，還在跑的是\n${[...busy].map(([label, what]) => `  ${label}：${what}`).join('\n')}`); process.exit(1); });
+const clock = curfew(() => { console.error(`[precommit] 沒過：跑了 ${LIMIT / 60_000} 分鐘還沒完，全部停掉，不讓後面的人一直等。多半是有測試轉不完，還在跑的是\n${[...busy].map(([label, what]) => `  ${label}：${what}`).join('\n')}`); process.exit(1); }, LIMIT, notes);
 
 /** 跑一個子行程，回傳用了幾 CPU 秒；quiet 的等做完再一次印出來，才不會和另一個的輸出混在一起 */
 let cpu = 0;
 const failed: string[] = [], spent: string[] = [];
 async function run(label: string, cmd: string[], quiet = false, env: Record<string, string | undefined> = {}): Promise<number> {
-  const from = performance.now(), child = Bun.spawn(cmd, { env: { ...process.env, ...env }, stdin: 'ignore', stdout: quiet ? 'pipe' : 'inherit', stderr: quiet ? 'pipe' : 'inherit' });
+  const from = performance.now(), child = Bun.spawn(cmd, { detached: true, env: { ...process.env, TMPDIR: notes, ...env }, stdin: 'ignore', stdout: quiet ? 'pipe' : 'inherit', stderr: quiet ? 'pipe' : 'inherit' });
   clock.watch(child); busy.set(label, cmd.filter((c) => c.startsWith('./')).join(' ') || cmd.join(' '));
   const said = quiet ? await Promise.all([new Response(child.stdout as ReadableStream).text(), new Response(child.stderr as ReadableStream).text()]) : [];
   if (await child.exited) failed.push(label);
@@ -348,18 +350,21 @@ if (failed.length) process.exit(1);
 //    增量 smoke + edge test：跟地區走的檢查只看受影響的地區。
 const zones = zonesOf(files), some = !!zones;
 if (zones?.length) console.log(`[precommit] 跟地區走的檢查只看：${zones.join('、')}`);
-const kind = types ? typesOf(files) : null, [after, beside] = split([...tests], kind, some), notes = mkdtempSync(join(tmpdir(), 'precommit-')), took: Record<string, number> = {};
+const kind = types ? typesOf(files) : null, [after, beside] = split([...tests], kind, some), took: Record<string, number> = {}, waits: Record<string, number> = {};
 /** 每支給 120 秒：好幾個人同時用一臺電腦時，走遍全書的檢查會超過預設的 5 秒；放寬等候，檢查的內容不變 */
 async function lane(label: string, list: readonly string[], quiet: boolean): Promise<void> {
   if (!list.length) return;
   const note = join(notes, `${label}.xml`), used = await run(label, ['bun', 'test', '--timeout', '120000', '--reporter=junit', `--reporter-outfile=${note}`, ...list], quiet, { PRECOMMIT_ZONES: zones?.join(',') });
-  if (existsSync(note)) Object.assign(took, spentIn(readFileSync(note, 'utf-8'), used, some));
+  if (existsSync(note)) { const text = readFileSync(note, 'utf-8'); Object.assign(took, spentIn(text, used, some)); Object.assign(waits, waitedIn(text, some)); }
 }
 await Promise.all([
   (async () => { if (kind) took[kind] = await run('型別', ['bun', 'scripts/typecheck.ts'], true); await lane(kind ? '型別後面的測試' : '另一半測試', after, true); })(),
   lane('測試', beside, false),
 ]);
-rmSync(notes, { recursive: true, force: true });
+const slow = slower(waits, loadavg()[0]! / availableParallelism());
+if (slow.length) console.log(`[precommit] 比上次慢很多，要看一下是不是遊戲變慢了（不擋）：\n${slow.map(([name, was, now]) => `  ${name}：上次 ${was.toFixed(1)} 秒，這次 ${now.toFixed(1)} 秒`).join('\n')}`);
+// 變慢的先不當成新的標準，不然再跑一次就看不到了；真的提交過了才算
+if (named.length || failed.length) for (const [name] of slow) delete took[name];
 learn(took); clock.done(); leave();
 
 const own = process.cpuUsage(), total = `${seconds(began + waited * 1000)} 秒（${waited >= 1 ? `不算排隊 ${waited.toFixed(0)} 秒；` : ''}${spent.join('、')}；CPU ${(cpu + (own.user + own.system) / 1e6).toFixed(1)} 秒）`;
