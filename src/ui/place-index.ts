@@ -4,7 +4,8 @@ import { fieldId, fieldNote } from './nature/field-notes.ts';
 import { spans } from '../engine/bridges.ts';
 import stone from '../../assets/maps/depth/stone-bridge.webp';
 import plank from '../../assets/maps/depth/plank-bridge.webp';
-import { textures } from '../../assets/maps/depth/textures.ts';
+import { covered } from './world/vegetation.ts';
+import { landmarks, textures } from '../../assets/maps/depth/textures.ts';
 import { flagOf, towns, type Crossing } from '../content/crossings.ts';
 import { seaStops } from '../engine/ferry.ts';
 import { tarnCenter } from '../engine/landform/alpine.ts';
@@ -83,7 +84,8 @@ export function placeIndex(progress:SaveData['progress'], shown:readonly string[
     const zone=placesByName.get(name);
     if(zone && !shown.includes(name)) continue;
     const id=builtIn[name]??zone;
-    add({kind:'城鎮',id:'town:'+name,name,at,image:id==='greyford'?roadFile('quayinn'):id && (textures[id]??BACKDROP[id]),
+    const pair = id && landmarks[id], seasonal = pair && (covered(...at) ? pair.snow : pair.bare);
+    add({kind:'城鎮',id:'town:'+name,name,at,image:id==='greyford'?roadFile('quayinn'):id && (seasonal??textures[id]??BACKDROP[id]),
       ...(id==='knights'?{note:ringNote,keyword:'環形谷 隕石坑 撞擊坑 遺跡 北哨 南門 南哨',profile:[[at[0]-44,at[1]],at,[at[0]+44,at[1]]] as Pt[],
         answer:'南門。草場看起來很平，從場中央往南走一公里，地面大約低了一公尺半。雨水順著淺溝，從南口流出去。'}:{note:mapHint(at)})});
     const gate=zone && towns[zone];

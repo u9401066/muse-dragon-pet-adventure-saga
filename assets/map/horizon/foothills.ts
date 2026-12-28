@@ -3,7 +3,7 @@ import type { Zone } from '../../../src/content/schema.ts';
 import { TILE } from '../../../src/engine/map.ts';
 import { partKey, swatch } from '../../../src/ui/world/board.ts';
 import { outcrop, outskirts } from './terrain.ts';
-import { edgesOf, towns } from '../millstone/scenery.ts';
+import { edgesOf, townKey, towns } from '../millstone/scenery.ts';
 import { frosted, frosty } from '../verge/frost.ts';
 import { cleared } from '../streets/index.ts';
 import { BED, SIDE, SKYLINE } from './bounds.ts';
@@ -47,11 +47,11 @@ export function hillsOf(zone: Zone) {
   return { trees: art.trees, rocks: art.ledges?.[0] ?? art.rock, fog, villages: [], roofs: [] };
 }
 
-function picture(textures: Phaser.Textures.TextureManager, id: string, zone?: Zone) {
-  const key = 'town-' + id;
+function picture(textures: Phaser.Textures.TextureManager, id: string, zone: Zone) {
+  const key = townKey('town-' + id, zone.ground === 'snow');
   if (!textures.exists(key)) return;
   const img = textures.get(key).getSourceImage() as HTMLImageElement;
-  return zone?.ground === 'snow' && frosty(zone.id, id) ? frosted(img) : img;
+  return zone.ground === 'snow' && frosty(zone.id, id) ? frosted(img) : img;
 }
 
 /** 由遠而近畫背光的小聚落、稜線和靠近街道的樹梢。只用這座城已載入的原畫。
@@ -152,7 +152,7 @@ export function canopyShade(g: CanvasRenderingContext2D, town: Zone, textures: P
       if (row[c] !== '#' && row[c] !== 'T') continue;
       const tree = outcrop(zone, c, r);
       if (!tree || !art.trees.some(id => id === tree.id)) continue;
-      const src = picture(textures, tree.id);
+      const src = picture(textures, tree.id, zone);
       if (!src) continue;
       const height = tree.width * src.height / src.width;
       ink.save();

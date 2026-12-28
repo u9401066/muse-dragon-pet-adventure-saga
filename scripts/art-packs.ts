@@ -9,7 +9,7 @@ import { addArtGroups } from '../assets/runtime/capacity/groups.ts';
 import { blocks } from '../assets/maps/boroughs/streets.ts';
 import { pages } from '../assets/map/atlas/index.ts';
 /** 分包版的圖包與聲音包：哪些檔案放在一起（docs/packs.md）。只收走 loadImage 或 voice 載入的檔案 */
-import { sceneryKeys } from '../assets/map/millstone/scenery.ts';
+import { sceneryKeys, townKey } from '../assets/map/millstone/scenery.ts';
 import { readdirSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import '../src/ui/packs-all.ts';
@@ -45,6 +45,11 @@ export function artPacks(): Record<string, string[]> {
     const objects = [...z.objects, ...(z.rooms ?? []).flatMap((r) => r.objects), ...quests.filter((q) => q.zone === z.id).flatMap((q) => q.adds ?? [])];
     for (const key of zoneSheets([...sceneryKeys(z.id), ...plotKeys(z.id), ...mendSprites(mendAt(z.id)).map(settle), ...(folkAt(z.id)?.chores ?? []).flatMap((c) => c.after.sprite ?? []), ...objects.flatMap((o) => [o.sprite, bodyOf(o)]), ...traceSheets(traceFiles.find((f) => f.zone === z.id)?.traces ?? [])])) where.set(key, (where.get(key) ?? new Set()).add(z.id));
   }
+  // 同一張屋頂與樹石的兩種狀態，沿用相同的地區名單。
+  for (const [key, places] of where) for (const snow of [false, true]) {
+    const name = townKey(key, snow);
+    if (name !== key) where.set(name, places);
+  }
   // 大道旁的痕跡：只有一個鎮用的圖，也收進王國自己的包，走在路上不必下載整個鎮
   const marks = new Set(zoneSheets(roadTraces.map((t) => bodyOf(markObject(t)))).filter((k) => roadTraces.some((t) => bodyOf(markObject(t)) === k)));
   const camps = new Map(stations.map(s => ['st-' + s.id, 'stations-' + s.region]));
@@ -55,7 +60,8 @@ export function artPacks(): Record<string, string[]> {
   for (const [key, s] of Object.entries(SHEETS)) {
     // 街景一區一包：各區的檔名相同（front-a…），同一區的城鎮也只下載一次
     const file = resolve(s!.url), used = file.includes('/map/horizon/') ? where.get(key) : users.get(s!.url), street = /\/map\/streets\/([^/]+)\//.exec(file)?.[1], name = street ? `streets-${street}` : camps.get(key.replace(/^npc-/, '')) ?? (party.has(key) ? 'map-party' : marks.has(key) && (used?.size ?? 0) < 2 ? 'map-marks' : used?.size === 1 ? `map-${[...used][0]}` : used?.size === 2 ? 'map-shared' : used ? 'map-common' : 'map-rest');
-    if (file.startsWith(`${root}/map/`) && !(pack.has(file) && pack.get(file) !== 'map-rest')) pack.set(file, name);
+    // 多鎮共用的融雪圖另成一包，免得沒有山景的村鎮也要先載滿它們。
+    if (file.startsWith(`${root}/map/`) && !(pack.has(file) && pack.get(file) !== 'map-rest')) pack.set(file, name === 'map-common' && key.endsWith('~bare') ? 'map-thaw' : name);
   }
   // 散在不同城鎮的舊陳設改放共用包，避免進屋要讀其他鎮的圖。新圖另在進屋才取用。
   for (const {url} of Object.values(catalog)) {

@@ -36,7 +36,7 @@ import { habitatElevation } from '../../engine/landform/ecology.ts';
 import { latLon } from '../../engine/map.ts';
 import { offRoad, wayfinding, type Way } from '../../engine/foot.ts';
 import { paceOf, sample, SCALE, STROLL, type Pt, type Realm } from '../../engine/realm.ts';
-import { Country, type Mark, type Tale } from './country.ts';
+import { Country, landArt, type Mark, type Tale } from './country.ts';
 import { Detour } from './detour.ts';
 import { ABOVE_DECK, boots, deck, emit, hold, mayPass, stick, type PlaceMark, type SpotMark } from './link.ts';
 import { district } from './district.ts';
@@ -44,7 +44,8 @@ import { animalArt } from './fauna.ts';
 import { LAND_ART } from './land-art.ts';
 import { TILE, type Art } from './land.ts';
 import { loadSheet } from './sheet.ts';
-import { idOf, nursery, Stock, survey, tallOf, wayside, type Fixture, type Survey } from './survey.ts';
+import { winterCrown } from './vegetation.ts';
+import { fixturePicture, nursery, Stock, survey, tallOf, wayside, type Fixture, type Survey } from './survey.ts';
 import { Blank, CYCLE, Pace, Party } from './walker.ts';
 import type { Wilds } from '../roaming.ts';
 import type { Herd } from './herd.ts';
@@ -99,7 +100,12 @@ export class KingdomScene extends Phaser.Scene {
     const fetch = async (id: string, url: string, cast: number) => { if (!open && textures.exists(id)) return; const img = await loadSheet(url, cast).catch(() => null); if (img && turn === this.turn) stock.art.set(id, img); };
     const near = fixtures.filter((f) => seen(f, box));
     // 和樹石共用原圖的（樟樹、木料、巨木）已經在抓了，到齊以後由 ahead 一起放進來
-    this.pictures = Promise.all([...near.filter((f) => !LAND_ART.includes(f.key)).map((f) => fetch(idOf(f), f.url, CAST)), ...(near.some((f) => f.key === 'relief-castle') ? [fetch(watchSheet, terraceUrl, 500)] : [])]);
+    const files = new Map<string, string>();
+    for (const f of near) {
+      const { id, url, source } = fixturePicture(f, term);
+      if (!source || !LAND_ART.includes(source)) files.set(id, url);
+    }
+    this.pictures = Promise.all([...Array.from(files, ([id, url]) => fetch(id, url, CAST)), ...(near.some((f) => f.key === 'relief-castle') ? [fetch(watchSheet, terraceUrl, 500)] : [])]);
     await this.steadily((function* () {
       for (const key of groundKeys(x, y, w, h, 80, TILE)) {
         const [i, j] = key.split('/').map(Number) as [number, number], soil = yield* plan.ground.layers(i, j, true, term);
@@ -116,10 +122,15 @@ export class KingdomScene extends Phaser.Scene {
     stock.story=sun.story;
     const fixtures = [...plan.fixtures, ...wayside(data.marks)], box = sweep(...this.frame(data, plan));
     const lend = (key: string) => { const id = 'land-' + key, img = data.art[key]; if (img?.naturalWidth && (open || !textures.exists(id))) stock.art.set(id, img); };
+    const tree = (g: { key: string; x: number; y: number }) => {
+      const winter = winterCrown(g.key, g.x, g.y, stock.term);
+      if (winter) void landArt.winterTree(winter);
+      lend(winter ?? g.key);
+    };
     await this.steadily((function* () {
       yield* nursery(textures, data.art, plan.ground);
-      for (const key of canopy(box, plan.span, TILE)) { for (const g of plan.sow(key, fixtures)) if (!animalArt[g.key]) lend(g.key); yield; }
-      for (const f of fixtures) if (LAND_ART.includes(f.key) && seen(f, box)) lend(f.key);
+      for (const key of canopy(box, plan.span, TILE)) { for (const g of plan.sow(key, fixtures)) if (!animalArt[g.key]) tree(g); yield; }
+      for (const f of fixtures) if (LAND_ART.includes(f.key) && seen(f, box) && fixturePicture(f, stock.term).source) tree(f);
     })());
     await Promise.race([this.pictures, new Promise((ok) => setTimeout(ok, 200))]);
   }

@@ -14,7 +14,7 @@ import { atGate } from '../../../assets/map/living049/gate.ts';
 import { Relief, reliefWeight } from '../../../assets/map/route-depth/relief.ts';
 import { PER_METER } from '../../../assets/map/scale.ts';
 import { boroughs } from '../../../assets/maps/boroughs/index.ts';
-import { textures as RELIEF } from '../../../assets/maps/depth/textures.ts';
+import { landmarks, textures as RELIEF } from '../../../assets/maps/depth/textures.ts';
 import { objectScale, stops as TOWNS } from '../../../assets/maps/expedition/scale.ts';
 import { arrange, framing, widthOf } from '../../../assets/maps/station-fit/frame.ts';
 import { sizes } from '../../../assets/maps/station-fit/sizes.ts';
@@ -32,6 +32,7 @@ import type { Gate } from '../../engine/walls.ts';
 import { NPC, STATION } from '../art-list.ts';
 import { landmarkOf, roadFile } from '../road/art.ts';
 import { Ground, TILE, type Art, type Growth } from './land.ts';
+import { covered, winterCrown } from './vegetation.ts';
 import { LOOK } from './land-art.ts';
 import { inkedCanvas } from './lettering.ts';
 import { type Sheet, SHEETS } from './props.ts';
@@ -237,8 +238,24 @@ export function wayside(marks: readonly Mark[]): Fixture[] {
   for (const m of marks) { const sheet = m.sprite && SHEETS[m.sprite]; if (sheet) out.push({ key: `mark-${m.sprite}`, url: sheet.url, x: m.at[0] * S, y: m.at[1] * S, sheet }); }
   return out;
 }
-/** 地標在貼圖庫裡的名字 */
-export const idOf = (f: Fixture): string => (f.key.startsWith('relief-') ? f.key : `land-${f.key}`);
+/** 圖號和網址一起選，快取不會在換季時誤用舊圖。建築與樹的大小、座標仍由勘地決定。 */
+export function fixturePicture(f: Fixture, term = sun.term) {
+  const id = f.key.startsWith('relief-') ? f.key : 'land-' + f.key;
+  const crown = winterCrown(f.key, f.x, f.y, term);
+  if (crown) return { id: 'land-' + crown, url: roadFile(crown), source: crown };
+  const pair = landmarks[f.key.replace(/^relief-/, '')];
+  // 衡塔旁的岩山和其他城鎮旁的倉、杉，與小鎮共用同一組原圖。
+  const neighbour = SHEETS['town-' + f.key + '~bare'];
+  if (neighbour && SHEETS['town-' + f.key]?.url === f.url && !covered(f.x / S, f.y / S, term))
+    return { id: id + '~bare', url: neighbour.url, source: undefined };
+  if (pair) {
+    const { x, y } = f.gate?.at ?? f;
+    const snow = covered(x / S, y / S, term);
+    return { id: id + (snow ? '~snow' : '~bare'), url: snow ? pair.snow ?? f.url : pair.bare, source: undefined };
+  }
+  return { id, url: f.url, source: f.key };
+}
+export const idOf = (f: Fixture): string => fixturePicture(f).id;
 // 無雪苔石上疊一截指路枝。兩種枝形各烘一張小圖，五處石堆共用。
 function branchStone(pic:HTMLImageElement, needles:boolean) {
   const canvas=document.createElement('canvas');
@@ -259,10 +276,10 @@ function branchStone(pic:HTMLImageElement, needles:boolean) {
   }
   return canvas;
 }
-export function hangPicture(textures: Textures, f: Fixture, img: HTMLImageElement): void {
-  if (f.way?.tall === null) fixedCanvas(textures, idOf(f), boardOf(img));
-  else if(f.key.startsWith('forest-cairn-')) fixedCanvas(textures,idOf(f),branchStone(img,f.key.endsWith('taiwania')));
-  else mount(textures, idOf(f), img);
+export function hangPicture(textures: Textures, f: Fixture, img: HTMLImageElement, id = idOf(f)): void {
+  if (f.way?.tall === null) fixedCanvas(textures, id, boardOf(img));
+  else if(f.key.startsWith('forest-cairn-')) fixedCanvas(textures,id,branchStone(img,f.key.endsWith('taiwania')));
+  else mount(textures, id, img);
 }
 
 /** 立牌大約多高。進場以前要知道哪些看得到 */
@@ -298,10 +315,11 @@ export class Stock {
       if (textures.exists(id)) continue;
       this.plan!.hang(textures, key, tile); this.hung.add(id); yield;
     }
+    const byId = new Map(fixtures.map(f => [fixturePicture(f, this.term).id, f]));
     for (const [id, img] of this.art) {
       if (textures.exists(id)) continue;
-      const f = fixtures.find((f) => idOf(f) === id);
-      if (f) hangPicture(textures, f, img); else mount(textures, id, img);
+      const f = byId.get(id);
+      if (f) hangPicture(textures, f, img, id); else mount(textures, id, img);
       this.hung.add(id); yield;
     }
   }

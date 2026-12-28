@@ -7,7 +7,7 @@ import type { Zone } from '../../content/schema.ts';
 import { kindOf } from '../../engine/streets.ts';
 import { borrowed, drawn, overgrown } from '../../../assets/map/streets/catalog.ts';
 import { streetOf } from '../../../assets/map/streets/index.ts';
-import { lentKeys } from '../../../assets/map/millstone/scenery.ts';
+import { lentKeys, townKey } from '../../../assets/map/millstone/scenery.ts';
 import { objectsOf, TILE } from '../../engine/map.ts';
 import { quests } from '../content.ts';
 import { frosted } from '../../../assets/map/verge/frost.ts';
@@ -16,7 +16,7 @@ import { bodyOf, spriteOf, type Props } from './props.ts';
 /** 每個邏輯像素兩個圖片像素，和正式圖的規格一樣 */
 const FINE = 2;
 type Scene = Pick<Phaser.Scene, 'textures'>;
-const shut = (code: string) => `street-${code}-shut`;
+const shut = (code: string, snow: boolean) => `street-${code}-shut${snow ? "~snow" : ""}`;
 /** 烘好的圖腳底在哪裡；從屋裡走回街上時圖還在，不必再烘 */
 const feet = new Map<string, number>();
 /** 每一張有哪些煙囪：離中央幾像素、離腳底多高。只有時間停住的鎮會在上面畫煙 */
@@ -35,14 +35,14 @@ function snuff(g: CanvasRenderingContext2D, w: number, h: number): void {
 }
 
 /** 把暫借的一到三間房子、或空屋和它門前的草拼成一張，熄燈、降飽和度 */
-function bake(scene: Scene, props: Props, code: string): { key: string; foot: number } {
-  if (scene.textures.exists(shut(code)) && feet.has(code)) return { key: shut(code), foot: feet.get(code)! };
+function bake(scene: Scene, props: Props, code: string, snow: boolean): { key: string; foot: number } {
+  if (scene.textures.exists(shut(code, snow)) && feet.has(code)) return { key: shut(code, snow), foot: feet.get(code)! };
   const parts = (overgrown[code] ?? borrowed[code]!).map((p) => {
-    const look = props.look(p.src), img = scene.textures.get(look.key).getSourceImage() as HTMLImageElement, k = look.scale * (p.k ?? 1);
+    const look = props.look(townKey(p.src, snow)), img = scene.textures.get(look.key).getSourceImage() as HTMLImageElement, k = look.scale * (p.k ?? 1);
     return { p, img, w: img.width * k, h: img.height * k, foot: look.foot, flue: look.spots.chimney?.map((v) => v * (p.k ?? 1)) };
   });
   const half = Math.max(...parts.map(({ p, w }) => Math.abs(p.x ?? 0) + w / 2)), rise = Math.max(...parts.map(({ p, h, foot }) => (p.lift ?? 0) + h * foot)), dip = Math.max(...parts.map(({ p, h, foot }) => h * (1 - foot) - (p.lift ?? 0)), 0);
-  const key = props.make(shut(code), () => {
+  const key = props.make(shut(code, snow), () => {
     const el = document.createElement('canvas'); el.width = Math.ceil(half * 2 * FINE); el.height = Math.ceil((rise + dip) * FINE);
     const g = el.getContext('2d')!;
     const put = ({ p, img, w, h, foot }: (typeof parts)[number]) => {
@@ -75,16 +75,16 @@ function bake(scene: Scene, props: Props, code: string): { key: string; foot: nu
 const depthOf = (y: number): number => (y > 8 ? y - 8 : -3 + y / 1000);
 
 /** 借來的圖到齊了沒有，或已經拼好了 */
-const ready = (scene: Scene, art: string): boolean => !!(overgrown[art] ?? borrowed[art])?.every((p) => scene.textures.exists(p.src) || scene.textures.exists(shut(art)));
+const ready = (scene: Scene, art: string, snow: boolean): boolean => !!(overgrown[art] ?? borrowed[art])?.every((p) => scene.textures.exists(townKey(p.src, snow)) || scene.textures.exists(shut(art, snow)));
 /** 專屬的圖直接用，不必拼 */
 const own = (art: string) => (overgrown[art] ? undefined : drawn[art]);
 /** 進場以前先把要拼的房子拼好，一次一間 */
 export function* bakeAhead(scene: Scene, zone: Zone, props: Props): Generator<void> {
   for (const art of new Set(streetOf(zone.id).houses.map((h) => h.art))) {
     const mine = own(art);
-    if (mine ? !scene.textures.exists(`street-${art}`) : !ready(scene, art)) continue;
-    if (!mine) { bake(scene, props, art); yield; }
-    if (zone.ground === 'snow') { white(scene, props, mine ? `street-${art}` : shut(art), !kindOf(art).tall); yield; }
+    if (mine ? !scene.textures.exists(`street-${art}`) : !ready(scene, art, zone.ground === 'snow')) continue;
+    if (!mine) { bake(scene, props, art, zone.ground === 'snow'); yield; }
+    if (zone.ground === 'snow') { white(scene, props, mine ? `street-${art}` : shut(art, true), !kindOf(art).tall); yield; }
   }
 }
 /** 積了雪的城：草皮、菜圃和屋腳的蕨撒上雪 */
@@ -95,8 +95,8 @@ export function raise(scene: Scene, zone: Zone, props: Props, stand: (key: strin
   const { houses } = streetOf(zone.id), smoke: [number, number, number][] = [];
   for (const { art, at: [c, r], flip } of houses) {
     const mine = own(art);
-    if (!mine && !ready(scene, art)) continue;
-    const { key, foot } = mine ? { key: `street-${art}`, foot: mine.foot } : bake(scene, props, art), { size: [w, d], tall } = kindOf(art), y = (r + d) * TILE;
+    if (!mine && !ready(scene, art, zone.ground === 'snow')) continue;
+    const { key, foot } = mine ? { key: `street-${art}`, foot: mine.foot } : bake(scene, props, art, zone.ground === 'snow'), { size: [w, d], tall } = kindOf(art), y = (r + d) * TILE;
     stand(zone.ground === 'snow' ? white(scene, props, key, !tall) : key, (c + w / 2) * TILE, y, mine?.scale ?? 1 / FINE, foot, !tall).setFlipX(!!flip).setDepth(tall ? depthOf(y) : -3.5);
     for (const [dx, up] of mine ? [] : flues.get(art) ?? []) smoke.push([(c + w / 2) * TILE + (flip ? -dx : dx), y - up, depthOf(y)]);
   }
@@ -104,7 +104,7 @@ export function raise(scene: Scene, zone: Zone, props: Props, stand: (key: strin
 }
 /** 烘好以後就用不到的原圖，拿掉才不會多佔貼圖記憶體。這個地區的任務與房間也會用到的留著 */
 export function giveBack(scene: Scene, zone: Zone): void {
-  const lent = lentKeys(zone.id);
+  const lent = lentKeys(zone.id).map(key => townKey(key, zone.ground === 'snow'));
   if (!lent.length) return;
   const mine = new Set([...objectsOf(zone), ...quests.filter((q) => q.zone === zone.id).flatMap((q) => q.adds ?? [])].flatMap((o) => [o.sprite, spriteOf(o), bodyOf(o)]));
   for (const key of lent) if (!mine.has(key) && (!drawn[key.slice(7)] || overgrown[key.slice(7)])) for (const k of [key, `${key}~entry`]) if (scene.textures.exists(k)) scene.textures.remove(k);

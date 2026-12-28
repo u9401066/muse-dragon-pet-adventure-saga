@@ -205,6 +205,8 @@ const innLights = {
 } as const;
 
 export const details: Readonly<Record<string, Sheet>> = {
+  // 星塔支線堆的雪坡在融雪後也要看得見，與背景山岩分開登記。
+  'detail-snow-hill': scenerySheets['town-snow-rock']!,
   'detail-pier-words': { url: carvedPier, scale: .24 },
   ...landmarks,
   'detail-scraped-sheep-run': { url: fleeceTurn },

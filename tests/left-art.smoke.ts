@@ -1,6 +1,6 @@
 /**
  * 做完的事留在地圖上的東西、任務臨時加的人和物、站著不動的失名者：一件一件交給畫面真正擺東西的那一段（ZoneScene 的 place 和 lay），看它拿到的圖在不在。
- * 圖庫裡只有走進那座鎮以前真的會備好的（spritesOf → zoneSheets），沒有登記、名字打錯、忘了備料都會被擋。
+ * 圖庫裡只有走進那座鎮以前真的會備好的（spritesOf → townSheets），沒有登記、名字打錯、忘了備料都會被擋。
  * 以前只檢查登記表，沒有問畫面怎麼找，稻草騎士和塔前的窗都變成綠框黑底的方塊（0.7.5、0.7.6）。
  */
 import './kit/phaser.ts';
@@ -17,7 +17,7 @@ import '../src/ui/packs-all.ts';
 import { markObject, roadTraces } from '../src/ui/realm.ts';
 import { spritesOf } from '../src/ui/sprites.ts';
 import { inkOf } from '../src/ui/world/foe-map.ts';
-import { bodyOf, partySheets, Props, zoneSheets } from '../src/ui/world/props.ts';
+import { bodyOf, partySheets, Props, townSheets } from '../src/ui/world/props.ts';
 import { wayside } from '../src/ui/world/survey.ts';
 
 const { ZoneScene } = await import('../src/ui/world/ZoneScene.ts');
@@ -33,8 +33,8 @@ const SHADE = ['threshold-shade', 'foot-shade'];
 /** 走進這座鎮以前備好的圖，加上一個只會擺東西的場景 */
 function stage(zone: Zone) {
   const sprites = spritesOf(zone), lost = [...sprites.flatMap((s) => { const m = /^(.+)-(blank|restored)$/.exec(s); return m ? [[m[1]!, m[2] as 'blank' | 'restored'] as const] : []; }), ...objectsOf(zone).flatMap((o) => o.foe ? [[o.foe, 'blank'] as const] : [])];
-  const shelf = new Set([...SHADE, ...partySheets(), ...zoneSheets(sprites), ...lost.flatMap(([id, pose]) => { const skin = foeSkin(id, zone.id); return FOES[skin]?.[pose] ? [`map-${skin}-${pose}`] : inkOf(`${id}-${pose}`) ? [`${id}-${pose}`] : []; })]);
-  const { ground: _, ...bare } = zone; // 屋頂積雪是另外畫上去的，不影響找圖
+  const shelf = new Set([...SHADE, ...partySheets(), ...townSheets(sprites), ...lost.flatMap(([id, pose]) => { const skin = foeSkin(id, zone.id); return FOES[skin]?.[pose] ? [`map-${skin}-${pose}`] : inkOf(`${id}-${pose}`) ? [`${id}-${pose}`] : []; })]);
+  const { ground: _, ...bare } = zone; // 這裡只查無雪版，積雪版另測
   const textures = { exists: (k: string) => shelf.has(k), get: () => ({ getSourceImage: () => ({ width: 200, height: 200 }) }) }, put: Pic[] = [], scene = new ZoneScene();
   const props = Object.assign(new Props(textures as never), { make: (key: string) => { shelf.add(key); return key; } });
   const add = new Proxy({}, { get: (_, kind) => (x: number, y: number, key: string) => { const pic = picture(scene, x, y, kind === 'image' ? key : ''); if (kind === 'image') put.push(pic); return pic; } });
