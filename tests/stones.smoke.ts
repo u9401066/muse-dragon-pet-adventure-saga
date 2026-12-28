@@ -2,8 +2,6 @@
 import { describe, expect, test } from 'bun:test';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
-import { checkPlaces, loadWorld } from '../scripts/check-quests.ts';
-import { touched } from '../scripts/scope.ts';
 import { objectsOf } from '../src/engine/map.ts';
 import { choicesOf, pieced, scattered, settled, STONE } from '../src/engine/stones.ts';
 import { apply } from '../src/save/actions.ts';
@@ -43,15 +41,13 @@ describe('名字石', () => {
     const once = apply(defaultSave(), { type: 'flag', flag: pieced('water') }, new Date('2026-12-27T04:00:00Z'), content).save;
     expect(apply(once, { type: 'flag', flag: pieced('water') }, new Date('2026-12-27T05:00:00Z'), content).save.progress.flags.filter((f) => f === pieced('water'))).toHaveLength(1);
   });
-  test('擺在每個地方都不擋路、不擋門，也不和任務、痕跡、菜圃搶位子', () => {
-    const world = loadWorld();
+  // 擋不擋路、擋不擋門，任務總檢查（check-quests.smoke.ts）把石頭一起擺上去走
+  test('不和任務、痕跡、菜圃搶位子，而且真的擺得出來', () => {
     for (const s of stones) {
-      const z = world.zones.find((e) => e.id === s.zone)!, near = [...z.objects, ...quests.filter((q) => q.zone === z.id).flatMap((q) => q.adds ?? []), ...(traceFiles.find((t) => t.zone === z.id)?.traces ?? []).filter((t) => t.at), ...plots.filter((p) => p.zone === z.id).map((p) => ({ id: 'my-plot', at: p.at }))].filter((o) => !('room' in o && o.room)) as { id: string; at: [number, number]; size?: [number, number] }[];
+      const z = zones.find((e) => e.id === s.zone)!, near = [...z.objects, ...quests.filter((q) => q.zone === z.id).flatMap((q) => q.adds ?? []), ...(traceFiles.find((t) => t.zone === z.id)?.traces ?? []).filter((t) => t.at), ...plots.filter((p) => p.zone === z.id).map((p) => ({ id: 'my-plot', at: p.at }))].filter((o) => !('room' in o && o.room)) as { id: string; at: [number, number]; size?: [number, number] }[];
       expect([s.zone, near.filter((o) => { const [w, h] = o.size ?? [1, 1], [c, r] = o.at; return s.at[0] >= c && s.at[0] < c + w && s.at[1] >= r && s.at[1] < r + h; }).map((o) => o.id)]).toEqual([s.zone, []]);
-      const shown = objectsOf(viewOf(zones.find((e) => e.id === s.zone)!, defaultSave().progress)).find((o) => o.id === STONE);
+      const shown = objectsOf(viewOf(z, defaultSave().progress)).find((o) => o.id === STONE);
       expect([s.zone, shown?.at]).toEqual([s.zone, s.at]);
-      z.objects.push(shown!);
     }
-    expect(checkPlaces(world, touched).problems.map((p) => `${p.where}：${p.what}`)).toEqual([]);
-  }, 120_000);
+  });
 });

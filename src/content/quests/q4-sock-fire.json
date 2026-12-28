@@ -9,7 +9,7 @@
   "zone": "seven-wells",
   "giver": "昆恩",
   "note": "長屋裡冒出煙來，大家都跑出來了。小羅站在門口，忽然又跑了回去。",
-  "needs": ["done:m4-read-aloud"],
+  "needs": ["done:q4-chalk-line"],
   "cast": {"quinn": "昆恩", "luo": "小羅", "hunt": "杭特", "dirk": "達克", "cook": "伙房的大嬸"},
   "beats": [
     {"object": "row-house-a", "at": "a01", "until": "b01", "objective": "長屋的窗戶在冒煙！不要靠近。到外面的木樁旁邊去，跟大人站在一起"},

@@ -10,10 +10,10 @@
 import { execSync, spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, dirname, extname, join } from 'node:path';
-import { checkChanged } from '../assets/map/aisles/changed.ts';
 import { check, treeOf } from './proof-core.ts';
 import { graph, reach } from './modules.ts';
-import { LIST, zonesOf } from './scope.ts';
+import { otherSide, remember, stagedAgainst, unproven, unsaved } from './passed.ts';
+import { LIST, onlyVersion, zonesOf } from './scope.ts';
 
 interface Rule {
   pattern: RegExp;
@@ -30,8 +30,10 @@ const RULES: Rule[] = [
   { pattern: /^(assets\/(battle\/worn|map\/party|ref\/atelier)\/|src\/(ui\/(battle-art|world\/BattleScene)|content\/(gear|goods\/))|tests\/headwear)/, label: '頭盔穿戴', tests: ['./tests/headwear.smoke.ts'] },
   { pattern: /^(src\/(engine\/streets|content\/(maps|quests|traces)|ui\/world\/(board|backdrop|passers|ZoneScene))|assets\/map\/(streets|horizon)\/|scripts\/streets|tests\/streets)/, label: '街景的房屋與路人', tests: ['./tests/streets.smoke.ts'] },
   { pattern: /^(assets\/map\/aisles\/|scripts\/check-quests|src\/ui\/world\/ZoneScene|src\/engine\/map\.ts)/, label: '互動通道', tests: ['./assets/map/aisles/aisles.smoke.ts'] },
-  { pattern: /^(src\/ui\/([Oo]pening|cover|packs)|assets\/opening\/|tests\/opening)/, label: '開場動畫', tests: ['./tests/opening.smoke.ts'] },
-  { pattern: /^src\/engine\//, label: '引擎', tests: ['./tests/engine.smoke.ts', './tests/engine.edge.ts', './tests/stats.smoke.ts', './tests/zone.smoke.ts', './tests/duel.smoke.ts', './tests/save.smoke.ts', './tests/quest.smoke.ts', './tests/trace.smoke.ts'] },
+  { pattern: /^(src\/ui\/([Oo]pening|cover|packs|game\.)|assets\/opening\/|tests\/opening)/, label: '開場動畫', tests: ['./tests/opening.smoke.ts'] },
+  { pattern: /^src\/engine\//, label: '引擎', tests: ['./tests/engine.smoke.ts', './tests/engine.edge.ts', './tests/stats.smoke.ts', './assets/items/checks/compare.smoke.ts'] },
+  // 出題程式各科有自己的規則，不必連戰鬥數值表、任務與痕跡一起算
+  { pattern: /^src\/engine\/(?!((math|science|social|chinese|english|lore|heard)?gen|hands|made)\b)/, label: '引擎的規則', tests: ['./tests/zone.smoke.ts', './tests/duel.smoke.ts', './tests/save.smoke.ts', './tests/quest.smoke.ts', './tests/trace.smoke.ts'] },
   { pattern: /^(src\/engine\/(mathgen|gen[.-])|tests\/(mathgen|figure-reader))/, label: '數學出題', tests: ['./tests/mathgen.smoke.ts'] },
   { pattern: /^(src\/engine\/(sciencegen|gen[.-])|tests\/(sciencegen|figure-reader))/, label: '自然出題', tests: ['./tests/sciencegen.smoke.ts'] },
   { pattern: /^(src\/engine\/(socialgen|gen[.-])|tests\/(socialgen|figure-reader))/, label: '社會出題', tests: ['./tests/socialgen.smoke.ts'] },
@@ -55,6 +57,9 @@ const RULES: Rule[] = [
   { pattern: /^src\/ui\/world\/index/, label: '遊戲迴圈的保護', tests: ['./tests/rescue.smoke.ts'] },
   { pattern: /^(src\/(save\/|ui\/(vault|Carry|Take|storage)|content\/questions)|dev-saves\/midgame|tests\/(carry|keep))/, label: '搬存檔與保險箱', tests: ['./tests/carry.smoke.ts', './tests/keep.smoke.ts'] },
   { pattern: /^(src\/(ui\/(realm|world\/props)|engine\/trace)\.ts|src\/content\/traces\/)/, label: '後來才出現的鎮民', tests: ['./tests/faces.smoke.ts'] },
+  // 逐支試過，挪動地圖上的東西、換名字或改路面就會壞的美術夾測試；全部一起不到三秒
+  { pattern: /^src\/content\/maps\/(?!streets)/, label: '鎮上的人與擺設', tests: ['./tests/faces.smoke.ts', ...['after049/revisit', 'aisles/aisles', 'atlas/atlas', 'board053/board', 'craft049/workshop', 'daylight/scenery', 'folk066/travel', 'gestures/revisits', 'horizon/terrain', 'living049/light', 'memory/echoes', 'motion/shore', 'route-depth/depth', 'route-depth/dress', 'sightline/streets'].map((n) => `./assets/map/${n}.smoke.ts`)] },
+  { pattern: /^src\/content\/(maps\/(?!streets)|quests\/)/, label: '任務帶來的人與預留的空地', tests: ['./assets/map/town-life/clearance.smoke.ts', './assets/map/town048/people.smoke.ts', './assets/map/town048/stream.smoke.ts'] },
   { pattern: /^(assets\/map\/(daylight|memory|motion|horizon|atlas|continuity)|assets\/items\/learning|src\/ui\/world)\//, label: '天色、回音與地景', tests: ['./assets/map/daylight/daylight.smoke.ts', './assets/map/memory/echoes.smoke.ts', './assets/map/motion/shore.smoke.ts', './assets/map/horizon/terrain.smoke.ts', './assets/map/atlas/atlas.smoke.ts', './assets/map/continuity/set.smoke.ts', './assets/items/learning/practice.smoke.ts'] },
   { pattern: /^(src\/ui\/(aims|Tasks|Journal|Practice|content|realm|Changes)|src\/engine\/(quest|steady|made)|data\/curriculum\.json|tests\/(board|practice))/, label: '任務頁與練習', tests: ['./tests/board.smoke.ts', './tests/practice.smoke.ts'] },
   { pattern: /^(src\/ui\/(aims|content|realm)|src\/engine\/(quest|steady|made))/, label: '世界的痕跡', tests: ['./tests/trace.smoke.ts'] },
@@ -97,7 +102,7 @@ const RULES: Rule[] = [
   { pattern: /^src\/content\//, label: '內容', tests: ['./tests/content.smoke.ts', './tests/objects.smoke.ts', './tests/zone.smoke.ts', './tests/quest.smoke.ts', './tests/trace.smoke.ts', './tests/reading.smoke.ts'], validateJson: true },
   // 圖有沒有登記。地圖、任務與痕跡的測試只引用圖的檔名，不看內容；圖刪了、改名了還有人引用，由 dangling 擋
   { pattern: /^assets\//, label: '素材', tests: ['./tests/content.smoke.ts', './tests/objects.smoke.ts', './tests/reading.smoke.ts'], validateJson: true },
-  { pattern: /^assets\/.*\.tsx?$/, label: '素材的程式', tests: ['./tests/zone.smoke.ts', './tests/quest.smoke.ts', './tests/trace.smoke.ts'] },
+  { pattern: /^assets\/.*\.tsx?$/, label: '素材的程式', tests: ['./tests/font.smoke.ts', './tests/zone.smoke.ts', './tests/quest.smoke.ts', './tests/trace.smoke.ts'] },
   { pattern: /^(src\/(engine\/(quest|map)|content\/maps\/(everlight|lamp-harbor|three-lamps-harbor)|ui\/(aims|content|events|packs|RealmMap)|save\/actions)|assets\/map\/harbor070\/|tests\/ward)/, label: '城區', tests: ['./tests/ward.smoke.ts'] },
   { pattern: /^(src\/(engine\/mends|content\/(mends|maps\/|traces\/)|save\/(actions|schema|server|types)|ui\/(Mend|aims|sprites|useTravel))|scripts\/art-packs|tests\/mends)/, label: '一起蓋', tests: ['./tests/mends.smoke.ts'] },
   { pattern: /^(src\/content\/(story|quests|roads|clues|narration|novel)|scripts\/novel|src\/engine\/novel|src\/ui\/clues)/, label: '小說、線索與人名', tests: ['./tests/novel.smoke.ts', './tests/clues.smoke.ts', './tests/names.smoke.ts'] },
@@ -108,23 +113,35 @@ const RULES: Rule[] = [
   { pattern: /^src\/content\/(readings\/|schema)/, label: '書庫', tests: ['./tests/reading.smoke.ts'] },
   { pattern: /^(src|assets|scripts\/modules)[/.].*tsx?$/, label: '模組界線', tests: ['./tests/architecture.smoke.ts'] },
   { pattern: /^daemon\//, label: 'daemon', tests: ['./tests/engine.smoke.ts'] },
+  { pattern: /^(scripts\/(passed|precommit-test)|tests\/passed)/, label: '通過紀錄', tests: ['./tests/passed.smoke.ts'] },
   { pattern: /^(scripts\/(doctor|assets)|src\/ui\/([Pp]eek|main|App)|assets\/(runtime\/monitor|ref\/(scene-check071|art-review070))|tests\/doctor)/, label: '健康檢查與檢查面板', tests: ['./tests/doctor.smoke.ts', './assets/runtime/monitor.smoke.ts'] },
   { pattern: /^(scripts\/(publish-web|release|boot|build-demo|weight)|src\/ui\/(edition|Renewed|Outside|Sheets|useNotice|usePlay|packs|main-packs|Title)|src\/save\/(schema|types)|assets\/runtime\/steady|tests\/release)/, label: '開機與更新', tests: ['./tests/release.smoke.ts'] },
   // 走完整部作品要十來秒，只在改到「碰到什麼會演哪一段」的程式時跑；臺詞怎麼改都不影響
   { pattern: /^(src\/(engine\/(trigger|quest|retell|company)|ui\/aims)\.ts|tests\/trigger)/, label: '同一件事不演兩次', tests: ['./tests/trigger.smoke.ts'] },
   { pattern: /^(src\/ui\/world\/(gait|walker)|assets\/map\/(party|folk066)\/|tests\/gait)/, label: '走路的步伐', tests: ['./tests/gait.smoke.ts'] },
+  // 每一張受影響的地圖走一遍：小田、名字石、一起蓋的東西和任務都擺上去，擋不擋路只在這裡查
+  { pattern: /^(src\/(engine\/(map|quest|trace|trail|plots|stones|mends|company|retell|reach)\.ts|content\/(maps\/(?!streets|kingdom)|quests\/|story\/|traces\/|roads\/|plots|stones|mends|schema)|save\/types)|data\/curriculum-map|scripts\/(check-quests|quest-progress)|assets\/map\/aisles\/|tests\/check-quests)/, label: '任務總檢查', tests: ['./tests/check-quests.smoke.ts'] },
+  { pattern: /^(assets\/notes\/|src\/(ui\/Notes|content\/(story|quests|roads|readings)\/)|tests\/notes)/, label: '手札小註', tests: ['./tests/notes.smoke.ts'] },
+  { pattern: /^(assets\/voice\/|src\/content\/story\/ch-g3-millstone-wall|tests\/voice)/, label: '錄音', tests: ['./tests/voice.smoke.ts'] },
+  { pattern: /^((src|assets)\/.*\.css$|src\/ui\/StoryPanel|tests\/layout)/, label: '版型', tests: ['./tests/layout.smoke.ts'] },
   { pattern: /^(src\/(engine\/plots|content\/(plots|maps\/))|scripts\/check-quests|tests\/plots)/, label: '種一塊地', tests: ['./tests/plots.smoke.ts'] },
   { pattern: /^(src\/(engine\/(chart|closing|retell)|save\/(actions|schema|server|types)|ui\/(aims|content|realm)|content\/(schema|story\/ch-g0-|quests\/m7-(nine-oclock|last-shift|pick-up-the-pen)))|tests\/(chart|closing))/, label: '地圖任務與闔書', tests: ['./tests/chart.smoke.ts', './tests/closing.smoke.ts'] },
   { pattern: /^(src\/(engine\/(hearts|breath|growth|reach|study|made|foe)|save\/(actions|schema|server|types)|ui\/content|content\/(hearts|catalog|foes))|dev-saves\/midgame|tests\/(hearts|study|reach))/, label: '星星、複習與各科程度', tests: ['./tests/hearts.smoke.ts', './tests/study.smoke.ts', './tests/reach.smoke.ts'] },
   { pattern: /^(src\/(engine\/(folk|hands-core|map)|save\/(actions|types)|ui\/(aims|content)|content\/(folk\/|finds|shops|maps\/|schema))|tests\/(folk|finds))/, label: '順手幫忙與地上撿到的東西', tests: ['./tests/folk.smoke.ts', './tests/finds.smoke.ts'] },
+  { pattern: /^(src\/(engine\/heavens|ui\/SkyDial)|assets\/map\/daylight\/(sun|calendar)|tests\/sky)/, label: '小天空', tests: ['./tests/sky.smoke.ts'] },
+  { pattern: /^(src\/(engine\/(company|crest|closing|growth)|save\/(actions|schema|server|types)|content\/story\/ch-g0-)|tests\/(company|crest))/, label: '離隊與龍巢的紋章', tests: ['./tests/company.smoke.ts', './tests/crest.smoke.ts'] },
+  { pattern: /^(src\/(engine\/react|ui\/audio|content\/(maps\/|schema))|tests\/react)/, label: '東西會回應', tests: ['./tests/react.smoke.ts'] },
+  { pattern: /^(src\/ui\/world\/(ferry|walker|link)|tests\/ferry-motion)/, label: '搭船的動作', tests: ['./tests/ferry-motion.smoke.ts'] },
+  { pattern: /^(src\/content\/(questions\/|banks|schema)|data\/(questions\/|curriculum)|tests\/(bank|curriculum))/, label: '題庫數量與課綱', tests: ['./tests/bank.smoke.ts', './tests/curriculum.smoke.ts'] },
+  { pattern: /^(src\/(content\/(roads\/|maps\/kingdom|schema)|ui\/(road\/|realm)|engine\/quest)|assets\/maps\/expedition\/|tests\/road)/, label: '走長路', tests: ['./tests/road.smoke.ts'] },
   // 共用型別/schema 變更：受影響模組全部（仍不跑無關模組）
   { pattern: /^(package\.json|tsconfig\.json)$/, label: '共用設定', tests: ['./tests/engine.smoke.ts', './tests/save.smoke.ts'] },
 ];
 
-/** 最久的一支：型別查完以後，接在那一條線上跑，另一條線不必等它 */
-const LONG = './tests/trigger.smoke.ts';
-/** 還沒登記在哪條規則裡、只有改到測試本身才會跑的。只可以變少：登記好就從這裡拿掉 */
-const LOOSE = new Set(`bank check-quests company crest curriculum docs ferry-motion layout notes react road sky voice`.split(/\s+/));
+/** 最久的幾支：型別查完以後，接在那一條線上跑，另一條線不必等它們 */
+const LONG = ['trigger', 'check-quests', 'streets', 'mathgen', 'pace'].map((n) => `./tests/${n}.smoke.ts`);
+/** 還沒登記在哪條規則裡、只有改到測試本身才會跑的。只可以變少：登記好就從這裡拿掉。docs 查的是文件，文件不跑測試 */
+const LOOSE = new Set(['docs']);
 /** tests/ 裡沒有登記的測試：沒有登記，改壞了也沒有人知道 */
 const listed = new Set(RULES.flatMap((r) => r.tests));
 const stray = readdirSync('tests').filter((f) => /\.(smoke|edge)\.ts$/.test(f) && LOOSE.has(f.split('.')[0]!) === listed.has(`./tests/${f}`));
@@ -143,6 +160,20 @@ function nearby(file: string): string[] {
   return [];
 }
 
+/** 太多測試都引用的共用檔（所有內容、格式、存檔的樣子）：全跑就等於全量，只照上面的規則挑 */
+const HUBS = new Set(['src/ui/content.ts', 'src/ui/packs-all.ts', 'src/content/schema.ts', 'src/save/types.ts']);
+let importers: Map<string, string[]> | undefined;
+/** 測試自己寫著引用這個檔的，改了就跑，不必登記。美術夾的測試常常查 src/ 的規則，靠這個才不會漏 */
+function direct(file: string): string[] {
+  if (HUBS.has(file) || !/\.(tsx?|json)$/.test(file)) return [];
+  if (!importers) {
+    importers = new Map();
+    for (const t of new Bun.Glob('{tests,assets,src}/**/*.{smoke,edge}.ts').scanSync('.')) if (!t.startsWith('assets/ref/'))
+      for (const [, at] of readFileSync(t, 'utf-8').matchAll(/(?:from |import |import\()'(\.[^']+)'/g)) { const f = join(dirname(t), at!); importers.set(f, [...(importers.get(f) ?? []), `./${t}`]); }
+  }
+  return importers.get(file) ?? [];
+}
+
 function stagedFiles(): string[] {
   try {
     return execSync('git diff --cached --name-only --no-renames -z', { encoding: 'utf-8' }) // 改名要看得到舊檔名
@@ -152,6 +183,40 @@ function stagedFiles(): string[] {
     return [];
   }
 }
+
+/** 讀檔、列資料夾，或引用了事先不知道的檔：看引用關係判斷不出它在查什麼 */
+const READS = /node:(fs|child_process)|\bBun\b|from 'bun'|import\(\s*[^'")\s]/;
+let links: ReturnType<typeof graph> | undefined;
+/** 一支測試一路引用到的程式，和裡面有沒有讀檔的 */
+const uses = new Map<string, { used: Set<string>; reads: boolean }>();
+function usedBy(test: string): { used: Set<string>; reads: boolean } {
+  let u = uses.get(test);
+  if (!u) { const used = reach((links ??= graph()), [test.slice(2)]); uses.set(test, (u = { used, reads: [...used].some((f) => READS.test(readFileSync(f, 'utf-8'))) })); }
+  return u;
+}
+/** 這支測試碰不碰得到這個程式檔。一路引用都沒有用到、也不讀檔的測試，程式怎麼改它的結果都一樣，不必跑 */
+function touches(test: string, file: string): boolean {
+  if (!/^(src|assets)\/.*\.tsx?$/.test(file) || file.endsWith('.d.ts') || !existsSync(file)) return true;
+  const { used, reads } = usedBy(test);
+  return !used.size || used.has(file) || reads;
+}
+/** 改了這些檔，要跑哪幾支測試 */
+function pick(files: readonly string[], seen?: (rule: Rule, file: string) => void): Set<string> {
+  const out = new Set<string>();
+  for (const file of files.filter((f) => !f.endsWith('.md'))) {
+    [...nearby(file), ...direct(file)].forEach((t) => out.add(t));
+    for (const rule of RULES) if (rule.pattern.test(file)) { seen?.(rule, file); rule.tests.filter((t) => !out.has(t) && touches(t, file)).forEach((t) => out.add(t)); }
+  }
+  return out;
+}
+/** 沒有紀錄證明通過的提交，各要跑哪幾支：和每一個上層都不同的才算 */
+const owing = (commits: string[][][]): Set<string> => new Set(commits.flatMap((sides) => { const [first, ...rest] = sides.map((f) => pick(f)); return [...first!].filter((t) => rest.every((r) => r.has(t))); }));
+/** 健康檢查用：從某個提交到現在改到的、又沒有紀錄證明通過的測試（scripts/doctor.ts） */
+function due(from: string): string[] {
+  const now = unsaved(), late = owing([...unproven(from, 'HEAD'), [now]]);
+  return [...pick([...new Set([...stagedAgainst(from), ...now])])].filter((t) => late.has(t)).sort();
+}
+if (process.argv[2] === '--due') { console.log(due(process.argv[3]!).join('\n')); process.exit(0); }
 
 const began = performance.now(), seconds = (from = began): string => ((performance.now() - from) / 1000).toFixed(1);
 const named = process.argv.slice(2), files = named.length > 0 ? named : stagedFiles();
@@ -165,22 +230,13 @@ if (proof?.bad.length) {
   process.exit(1);
 }
 
-const codeFiles = files.filter((f) => !f.endsWith('.md')); // 文件不跑測試
+const codeFiles = files.filter((f) => !f.endsWith('.md') && !onlyVersion(f)); // 文件不跑測試，只改版號也一樣
 
 if (codeFiles.length === 0) {
   console.log('[precommit] 僅文件變更，跳過測試');
   process.exit(0);
 }
 
-/** 讀檔、列資料夾，或引用了事先不知道的檔：看引用關係判斷不出它在查什麼 */
-const READS = /node:(fs|child_process)|\bBun\b|from 'bun'|import\(\s*[^'")\s]/;
-let links: ReturnType<typeof graph> | undefined;
-/** 這支測試碰不碰得到這個程式檔。一路引用都沒有用到、也不讀檔的測試，程式怎麼改它的結果都一樣，不必跑 */
-function touches(test: string, file: string): boolean {
-  if (!/^(src|assets)\/.*\.tsx?$/.test(file) || file.endsWith('.d.ts') || !existsSync(file)) return true;
-  const used = reach((links ??= graph()), [test.slice(2)]);
-  return !used.size || used.has(file) || [...used].some((f) => READS.test(readFileSync(f, 'utf-8')));
-}
 /** 改了這個檔，型別可不可能變。只由載入清單帶進來的 JSON 一律當 unknown（scripts/typecheck.ts），內容怎麼改都不影響 */
 function typed(file: string): boolean {
   if (/\.(tsx?|mts)$|^(package|tsconfig[^/]*)\.json$|^bun\.lockb?$/.test(file)) return true;
@@ -211,21 +267,21 @@ function dangling(files: readonly string[]): string[] {
 if (stray.length && codeFiles.some((f) => /^(tests\/|scripts\/precommit-test)/.test(f))) {
   console.error(`[precommit] 沒過：這幾支測試要登記在 scripts/precommit-test.ts 的一條規則裡，改到哪些檔才會跑；已經登記的，從 LOOSE 拿掉\n  ${stray.join('\n  ')}`); process.exit(1);
 }
-const broken = dangling(codeFiles);
+// 合併時，我們刪掉的圖，對方可能剛剛才開始用；那要和對方比才看得到
+const other = named.length ? null : otherSide(), broken = dangling([...new Set([...codeFiles, ...(other ? stagedAgainst(other) : [])])]);
 if (broken.length) { console.error(`[precommit] 沒過：檔案刪掉或改名了，還有程式引用舊檔名\n  ${broken.join('\n  ')}`); process.exit(1); }
 
-const tests = new Set<string>();
 const labels = new Set<string>();
 const contentJson = new Set<string>(); // 只驗題庫/劇本檔，不含課綱、schema、存檔等其他 JSON
-for (const file of codeFiles) {
-  nearby(file).forEach((t) => tests.add(t));
-  for (const rule of RULES) {
-    if (rule.pattern.test(file)) {
-      labels.add(rule.label);
-      rule.tests.filter((t) => touches(t, file)).forEach((t) => tests.add(t));
-      if (rule.validateJson && file.endsWith('.json') && existsSync(file)) contentJson.add(file);
-    }
-  }
+const tests = pick(codeFiles, (rule, file) => { labels.add(rule.label); if (rule.validateJson && file.endsWith('.json') && existsSync(file)) contentJson.add(file); });
+// 合併：只和我們這邊不同、和對方一模一樣的，對方提交時已經跑過（scripts/passed.ts）。兩邊都改到的、衝突解過的、對方沒有紀錄的才跑
+let types = files.some((f) => /\.tsx?$/.test(f)) || codeFiles.some(typed);
+// 還在等主人點頭，所以先不啟用；要試用時加環境變數 PRECOMMIT_SKIP_PROVEN=1
+if (other && process.env.PRECOMMIT_SKIP_PROVEN) {
+  const mine = stagedAgainst(other), debt = unproven('HEAD', other), keep = new Set([...pick(mine), ...owing(debt)]), all = tests.size;
+  for (const t of [...tests]) if (!keep.has(t) && !mine.some((f) => usedBy(t).used.has(f))) tests.delete(t);
+  types &&= [...mine, ...debt.flat(2)].some(typed);
+  console.log(`[precommit] 合併：${all} 支裡有 ${all - tests.size} 支，對方已經跑過而且沒有再改，不重跑${debt.length ? `；對方有 ${debt.length} 筆提交沒有通過紀錄，改到的照跑` : ''}`);
 }
 
 console.log(`[precommit] 變更模組：${[...labels].join('、') || '（未對照，僅 typecheck）'}`);
@@ -249,20 +305,16 @@ if (failed.length) process.exit(1);
 // 2) 兩件事同時做，最多兩個行程：
 //    增量 typecheck：上次的結果留在 precommit.tsbuildinfo（不進 git），只重查有變的檔和受牽連的檔；
 //    增量 smoke + edge test：跟地區走的檢查只看受影響的地區。不必查型別時，測試檔分成兩份跑。
-const zones = zonesOf(files), types = files.some(typed);
+const zones = zonesOf(files);
 if (zones?.length) console.log(`[precommit] 跟地區走的檢查只看：${zones.join('、')}`);
-const long = types ? [LONG].filter((t) => tests.delete(t)) : [], env = { PRECOMMIT_ZONES: zones?.join(',') };
+const long = types ? LONG.filter((t) => tests.delete(t)) : [], env = { PRECOMMIT_ZONES: zones?.join(',') };
 await Promise.all([
-  types ? run('型別', ['bun', 'scripts/typecheck.ts'], true).then(() => (long.length ? run('走完全書', ['bun', 'test', '--timeout', '120000', ...long], true, env) : undefined)) : null,
+  types ? run('型別', ['bun', 'scripts/typecheck.ts'], true).then(() => (long.length ? run('較久的測試', ['bun', 'test', '--timeout', '120000', ...long], true, env) : undefined)) : null,
   // 好幾個人同時用一臺電腦時，走遍全書的檢查會超過預設的 5 秒；放寬等候，檢查的內容不變
   tests.size > 0 ? run('測試', ['bun', 'test', '--timeout', '120000', ...(types || tests.size < 4 ? [] : ['--parallel=2', '--no-isolate']), ...tests], false, env) : null,
 ]);
 
-// 3) 只重跑這次有改地圖、任務或痕跡的地區，不寫回資料。
-const from = performance.now();
-try { await checkChanged(codeFiles); } catch (e) { console.error(e instanceof Error ? e.message : e); failed.push('通道'); }
-spent.push(`通道 ${seconds(from)}`);
-
 const own = process.cpuUsage(), total = `${seconds()} 秒（${spent.join('、')}；CPU ${(cpu + (own.user + own.system) / 1e6).toFixed(1)} 秒）`;
 if (failed.length) { console.error(`[precommit] 沒過：${failed.join('、')}。${total}`); process.exit(1); }
+if (!named.length) remember(other);
 console.log(`[precommit] 通過，${total}`);

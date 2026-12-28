@@ -467,8 +467,12 @@ describe('逐件試穿戰鬥裝備，以實際結算和空手比較', () => {
 
 test('數值表是最新的，而且每種對手普通孩子都打得贏', () => {
   const foes = foeFileSchema.parse(JSON.parse(readFileSync(`${import.meta.dir}/../src/content/foes.json`, 'utf8'))).foes;
-  expect(readFileSync(`${import.meta.dir}/../docs/balance.md`, 'utf8')).toBe(table(foes));
-  for (const f of foes) expect(measure(f, TEAMS[0]!.team, KIDS[1]).win).toBeGreaterThan(0.6);
+  const now = table(foes);
+  expect(readFileSync(`${import.meta.dir}/../docs/balance.md`, 'utf8')).toBe(now);
+  // 表上「剛出發勝率」依序是還在學、普通、熟練；要算的都在表裡，不必再模擬一次
+  const wins = [...now.matchAll(/^\| .+<br>`([\w-]+)` \|(?: [^|]+ \|){4} \d+%／(\d+)%／\d+% \|/gm)];
+  expect(wins.map(([, id]) => id).sort()).toEqual(foes.map((f) => f.id).sort());
+  expect(wins.filter(([, , win]) => Number(win) <= 60).map(([, id]) => id)).toEqual([]);
 }, 30_000);
 
 test('喚名戰：每個登場對手和製作總表上的可交戰對手都有主材與伴隨物', () => {

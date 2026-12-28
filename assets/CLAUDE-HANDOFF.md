@@ -197,4 +197,4 @@ bun run demo
 - 本批 140 張 WebP 逐件核對 SHA-256 與大小。分支單獨合併時，請保留各自的 MANIFEST 列，最後執行 `bun run content` 重建共同索引。
 - Chromium 模擬 360 × 640，從龍巢練習打完 12 位對手，全對每場 4 至 7 題，涵蓋守護、龍息、合擊和復名。剛到地區便立刻進練習時，地區標題會短暫疊在開場，請 Claude 評估進戰鬥時提早關閉到達提示。
 - 石磨鎮 48 句離線解碼、正常播放、慢放、切句與停止通過，15 個聽寫字均有錄音。未逐句人工聽校。測試機型為瀏覽器模擬。
-- 增量檢查 91 項通過。重跑可用 `bun assets/voice/register.ts --check` 及 `bun test assets/items/pack/model.test.ts ./tests/voice.smoke.ts ./tests/reading.smoke.ts ./tests/save.smoke.ts ./tests/content.smoke.ts ./tests/zone.smoke.ts ./tests/duel.smoke.ts`。
+- 增量檢查 91 項通過。重跑可用 `bun assets/voice/register.ts --check` 及 `bun test assets/items/pack/model.edge.ts ./tests/voice.smoke.ts ./tests/reading.smoke.ts ./tests/save.smoke.ts ./tests/content.smoke.ts ./tests/zone.smoke.ts ./tests/duel.smoke.ts`。

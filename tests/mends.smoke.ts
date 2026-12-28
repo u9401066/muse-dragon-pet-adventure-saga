@@ -3,7 +3,6 @@ import { describe, expect, test } from 'bun:test';
 import { resolve } from 'node:path';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { checkPlaces, loadWorld } from '../scripts/check-quests.ts';
 import '../src/ui/packs-all.ts';
 import { MEND, mendObjects, mendSprites } from '../src/engine/mends.ts';
 import { gatesOf, isBlocked, nearest, objectsOf, TILE } from '../src/engine/map.ts';
@@ -80,16 +79,14 @@ describe('smoke：一起蓋', () => {
       expect([m.zone, paid, sides.length >= 2]).toEqual([m.zone, paid, true]);
     }
   });
-  test('擺在每個地方都不擋路、不擋門，也不和任務、痕跡、地、石頭搶位子', () => {
-    const world = loadWorld();
+  // 擋不擋路、擋不擋門，任務總檢查（check-quests.smoke.ts）照全部做好的樣子一起擺上去走
+  test('不擺在水上、牆上，也不和任務、痕跡、地、石頭搶位子', () => {
     for (const m of mends) {
-      const z = world.zones.find((e) => e.id === m.zone)!, mine = mendObjects(m, 3);
+      const z = zoneById(m.zone), mine = mendObjects(m, 3);
       const others = [...z.objects, ...quests.filter((q) => q.zone === z.id).flatMap((q) => q.adds ?? []), ...(traceFiles.find((t) => t.zone === z.id)?.traces ?? []), ...[plotAt(z.id), stoneAt(z.id)].filter((e) => !!e)].filter((o) => !('room' in o && o.room) && o.at);
       const hits = mine.flatMap(({ at }) => others.filter((o) => { const [w, h] = ('size' in o && o.size) || [1, 1], [c, r] = o.at!; return at[0] >= c! && at[0] < c! + w! && at[1] >= r! && at[1] < r! + h!; }));
       expect([m.zone, hits]).toEqual([m.zone, []]);
       expect([m.zone, mine.filter((o) => /[T~#WH]/.test(z.rows[o.at[1]]![o.at[0]]!)).map((o) => o.at)]).toEqual([m.zone, []]);
-      z.objects.push(...mine);
     }
-    expect(checkPlaces(world).problems.map((p) => `${p.where}：${p.what}`)).toEqual([]);
-  }, 120_000);
+  });
 });

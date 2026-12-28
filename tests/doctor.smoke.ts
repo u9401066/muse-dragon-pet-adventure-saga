@@ -1,7 +1,7 @@
 /** 健康檢查（scripts/doctor.ts）與檢查面板（src/ui/peek.ts）：找得到錯、說得清楚，也不洩漏孩子的名字 */
 import { expect, test } from 'bun:test';
 import { faultOf, registered, wiring } from '../scripts/assets.ts';
-import { artTests, failures, print, stale } from '../scripts/doctor.ts';
+import { ALWAYS, caught, chosen, everything, failures, print, sourceOf, stale } from '../scripts/doctor.ts';
 import { hide, plain, reportOf, wordsOf } from '../src/ui/peek.ts';
 
 test('檢查的輸出翻成白話：哪裡壞、檔名、怎麼修；超時不算遊戲壞', () => {
@@ -14,7 +14,15 @@ test('檢查的輸出翻成白話：哪裡壞、檔名、怎麼修；超時不�
   expect(print([])).toBe('');
   // 美術夾的測試要寫出整個路徑，照著打得開
   expect(failures('assets/map/rooms069/rooms.smoke.ts:\n(fail) 家具 [1ms]')[0]).toMatchObject({ must: true, at: ['assets/map/rooms069/rooms.smoke.ts'], fix: '執行 bun test ./assets/map/rooms069/rooms.smoke.ts 看細節' });
-  expect(artTests().length).toBeGreaterThan(90);
+});
+test('出版只跑改到的測試：讀得出上次出版的提交；查不到就說出來，查成品的照樣跑', async () => {
+  expect(sourceOf('網站版：0.7.1（來自 8352b3aa）')).toBe('8352b3aa');
+  expect(sourceOf('網站版：退回 0.6.18（來自 83ee12cd）')).toBe('83ee12cd');
+  expect(await chosen('')).toMatchObject({ files: ALWAYS, found: [{ must: false }] });
+  expect(await chosen('0000000')).toMatchObject({ files: ALWAYS, found: [{ must: true }] });
+  expect(everything().length).toBeGreaterThan(180);
+  expect(everything()).toEqual(expect.arrayContaining(ALWAYS)); // 檔案改名了，這裡要跟著改
+  expect(caught('文字合約', () => { throw new Error('排不進小說：q3-x\n    at novel'); })).toMatchObject([{ must: true, at: ['排不進小說：q3-x'] }]);
 });
 test('程式用到的檔案都在，自動清單和資料夾一致', () => {
   const { used, broken } = wiring();

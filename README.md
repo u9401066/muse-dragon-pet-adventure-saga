@@ -90,7 +90,7 @@ bun run demo       # 打包到 dist/game/，用任何靜態伺服器打開就能
 | 指令 | 做什麼 |
 |---|---|
 | `bun run typecheck` | 型別檢查 |
-| `bun run test` | 全部測試 |
+| `bun run test` | 全部測試。平常不用跑，提交時會自動跑改到的那幾支（`AGENTS.md`「測試原則」） |
 | `bun run web` | 打包網站版到 `dist/web/` |
 | `bun run content` | 新增劇本、地圖或短文後，重新產生內容清單 |
 | `bun run quests` | 檢查任務會不會互相擋住 |

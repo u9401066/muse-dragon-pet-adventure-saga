@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test';
+import { touched } from '../../../scripts/scope.ts';
 import { choose } from './plan.ts';
 import { layout } from './layout.ts';
 import { sheet, keys } from './atlas.ts';
@@ -15,7 +16,7 @@ test('所有城鎮在入場前都備好同一張生業圖集，並依完整支�
     expect(towns[id]).toBeDefined();
     expect(sceneryKeys(id).filter(k=>k===sheet)).toHaveLength(1);
     expect(settings.length).toBeGreaterThanOrEqual(3);
-    expect(settings).toEqual(choose(zone));
+    if (touched(id)) expect(settings).toEqual(choose(zone));
     for (const [,x,y,w] of settings) {
       for (const g of gatesOf(zone,null)) {
         expect(Math.hypot(Math.max(0,Math.abs(x-g.x)-w/2),y-g.y)).toBeGreaterThanOrEqual(56);

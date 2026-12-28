@@ -2,14 +2,10 @@ import { expect, test } from 'bun:test';
 import { count, prepare, size } from '../assets/map/party/frames/play.ts';
 import { FRAMES, buildOf, canStride, frameAt, pose, readyStride } from '../src/ui/world/gait.ts';
 
-test('步伐依走過的距離推進，走完一輪回到第一格', () => {
-  expect(frameAt(0, 62)).toBe(0);
-  expect(frameAt(62, 62)).toBe(0);
-  expect(new Set(Array.from({ length: 62 }, (_, d) => frameAt(d, 62))).size).toBe(FRAMES);
-});
-
-test('兩條腿反向擺動，同一時間最多抬起一隻腳', () => {
-  for (let i = 0; i < FRAMES; i++) {
+test('走一輪：依走過的距離一格一格推進，兩條腿反向擺動、最多抬起一隻腳，走完回到第一格', () => {
+  const walked = Array.from({ length: 63 }, (_, d) => frameAt(d, 62));
+  expect([walked[0], walked[62], new Set(walked).size]).toEqual([0, 0, FRAMES]);
+  for (const i of walked) {
     const p = pose(i);
     expect(p.lead + p.trail).toBeCloseTo(0);
     expect(Math.min(p.leadUp, p.trailUp)).toBeCloseTo(0);
