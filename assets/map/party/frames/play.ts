@@ -1,6 +1,7 @@
 import type Phaser from 'phaser';
 import type { View } from '../appearance.ts';
 import { cycles } from './files.ts';
+import { canWarm } from '../../../runtime/media.ts';
 import { still } from '../../../../src/ui/motion.ts';
 
 /** 原畫以角色腳點配準。只為當前穿戴、實際朝向製作貼圖。 */
@@ -10,7 +11,7 @@ type Brush = CanvasRenderingContext2D;
 type Read = (url: string) => Promise<HTMLImageElement>;
 type Attach = (g: Brush, frame: number) => void;
 type Cell = { sheet: HTMLCanvasElement; w: number; h: number; left: number; top: number };
-type Pose = { fetch?: () => void; cell?: Cell; paint?: () => Cell };
+type Pose = { fetch?: () => void; /** 圖還在路上 */ coming?: boolean; cell?: Cell; paint?: () => Cell };
 const poses = new WeakMap<CanvasImageSource, Pose>();
 
 /** 不保留每格留白。依角色分配裁切框，武器和翅尖也在框內。 */
@@ -43,11 +44,12 @@ export function prepare(standing: HTMLCanvasElement, actor: string, face: View, 
   const file = cycles[actor]?.[face === '' ? 0 : face === '-side' ? 1 : 2];
   if (!file) return;
   const pose: Pose = {};
-  // 不預先解碼所有朝向。未入隊、未轉身、已登船的同伴不必為每件裝備讀六張圖。
+  // 換裝時先不抓圖。走到那個方向才抓，或站著沒事時由 drawAhead 一次抓一張；沒有跟在身邊的同伴不必讀圖。
   pose.fetch = () => {
+    pose.coming = true;
     void read(file).then(img => {
       if (img.width === size*columns && img.height === size*rows) pose.paint = () => draw(img,actor,attach);
-    }).catch(() => { /* 保留原步態，下次裝備或讀檔時重試 */ });
+    }).catch(() => { /* 保留原步態，下次裝備或讀檔時重試 */ }).finally(() => { pose.coming = false; });
   };
   poses.set(standing,pose);
 }
@@ -77,6 +79,20 @@ export function drawnFrames(textures: Phaser.Textures.TextureManager, key: strin
   for (let i=0; i<count; i++)
     tex.add(i,0,i%columns*w,Math.floor(i/columns)*h,w,h)!.setTrim(size,size,left,top,w,h);
   return name;
+}
+
+/**
+ * 站著沒事時先準備這個方向：圖到了就畫好；還沒抓的，網路好才抓，前一張到了再抓下一張。
+ * 回傳 true 表示這一輪有事在做，先不要看下一個方向。
+ */
+export function drawAhead(textures: Phaser.Textures.TextureManager, key: string): boolean {
+  if (still() || textures.exists(drawnKey(key))) return false;
+  const pose = poses.get(textures.get(key).getSourceImage() as CanvasImageSource);
+  if (pose?.paint) return !!drawnFrames(textures, key);
+  if (pose?.coming) return true;
+  if (!pose?.fetch || !canWarm()) return false;
+  drawnFrames(textures, key);
+  return true;
 }
 
 /** 長路用 Canvas，與 Phaser 共用圖格。原點在腳底，先由場景處理向左翻面。 */

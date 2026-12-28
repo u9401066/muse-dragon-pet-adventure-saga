@@ -203,7 +203,7 @@ export class Party {
       this.rings[i]!.update(who.x, who.y - 1 - rise, who.y - 2, i === 0, who.visible && who.alpha > 0.5, 0, this.ringStrength);
     });
   }
-  /** 站著沒事的時候，把隊伍還沒畫的方向先畫好，一次一張，走到一半轉彎才不會頓一下。沒有跟在身邊的人不畫 */
+  /** 站著沒事的時候，把隊伍還沒畫的方向先畫好，一次一張，走到一半轉彎才不會頓一下。旅伴的圖也一次只抓一張，省流量或網路慢就不先抓。沒有跟在身邊的人不畫 */
   private warm(dt: number, held: boolean): void {
     if (this.still || held || this.rest < 800 || (this.spare += dt) < 250) return;
     this.spare = 0;
