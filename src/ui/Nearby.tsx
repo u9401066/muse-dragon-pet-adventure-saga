@@ -53,6 +53,8 @@ function InTown({ play, near, save }: { play: Play; near: Near; save: SaveData }
   /** 這一下會讀哪個故事：寫在按鈕上，才分得出是新的一段，還是做完以後的閒聊 */
   const script = scriptAt(quests, zone, near.id, save.progress, zones), quest = quests.find((q) => q.questId === script);
   const story = script && (quest ? `${quest.thread === 'main' ? '主線' : '委託'}〈${quest.title}〉` : '主線') + (save.progress.story[script] ? '接著讀' : '');
+  // 故事先說完，才輪到幫忙；自己按了才開始
+  const chore = !script && settledIn(zone, save.progress) ? choreAt(folkAt(zone.id), near.id, save.progress) : undefined;
   const touch = () => {
     if (near.kind === 'gate') {
       const next = near.to === 'zone' ? zoneById(near.zone!) : null;
@@ -85,10 +87,10 @@ function InTown({ play, near, save }: { play: Play; near: Near; save: SaveData }
     // 第一次仔細看，可能會發現小東西
     if (foundAt(zone.id, near.id) && !save.progress.opened.includes(`${zone.id}/${near.id}`))
       cheer(act({ type: 'open', zone: zone.id, object: near.id }).gains);
+    // 看過了就讓旁邊的東西輪到。這個人有事要幫忙時不讓，免得那顆按鈕跟著不見
+    if (!shut && !chore) world!.zoneScene.looked(near.id);
     if (!shut && (near.talk || near.left)) show({ kind: 'talk', o: near, line: 0, hello: near.kind === 'npc' ? helloFrom(zone, near.id, save.progress) : undefined });
   };
-  // 故事先說完，才輪到幫忙；自己按了才開始
-  const chore = !script && settledIn(zone, save.progress) ? choreAt(folkAt(zone.id), near.id, save.progress) : undefined;
   return <>{chore && <Act up onClick={() => show({ kind: 'chore', on: near.id })}>{chore.name}</Act>}
     <Act story={story} onClick={touch}>{nameOf(near, zone, save)}</Act></>;
 }

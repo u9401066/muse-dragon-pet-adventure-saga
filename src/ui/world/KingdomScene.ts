@@ -33,6 +33,7 @@ import { Boarding } from '../../engine/ferry.ts';
 import { follow, ontoDeck, walk } from '../../engine/kingdom-walk.ts';
 import { habitatElevation } from '../../engine/landform/ecology.ts';
 import { latLon } from '../../engine/map.ts';
+import { offRoad, wayfinding, type Way } from '../../engine/foot.ts';
 import { paceOf, sample, SCALE, STROLL, type Pt, type Realm } from '../../engine/realm.ts';
 import { Country, type Mark, type Tale } from './country.ts';
 import { Detour } from './detour.ts';
@@ -167,6 +168,8 @@ export class KingdomScene extends Phaser.Scene {
   private stepped = 0;
   /** 沿路走：還沒走完的路點 */
   private path: Pt[] = [];
+  /** 正在找的路：一格畫面算一點，算好才出發 */
+  private plan: { to: Pt; work: Generator<void, Way> } | null = null;
   /** 沿路走的終點，和還有幾秒會到 */
   private goal: Pt | null = null;
   private left = Infinity;
@@ -180,12 +183,12 @@ export class KingdomScene extends Phaser.Scene {
   create(data: KingdomInit): void {
     this.terrainAudio.bind(this.events);
     this.boarding = new Boarding(text=>emit('hint',text));
-    this.d = data; this.near = null; this.spot = -1; this.mark = null; this.path = []; this.goal = null; this.detour.drop(); this.herd = null; this.greeted.clear(); this.stuck = 0; this.tick = 999;
+    this.d = data; this.near = null; this.spot = -1; this.mark = null; this.path = []; this.plan = null; this.goal = null; this.detour.drop(); this.herd = null; this.greeted.clear(); this.stuck = 0; this.tick = 999;
     const { realm, still } = data, [W, H] = realm.k.size, cam = this.cameras.main;
     let [x, y] = realm.settle(...data.at);
     cam.setBackgroundColor('#22748a').setBounds(0, 0, W * S, H * S);
     const fit = () => cam.setZoom(this.wide = data.dpr * lens(cam.width / data.dpr, cam.height / data.dpr)); fit();
-    this.scale.on('resize', fit); this.events.once('shutdown', () => { this.scale.off('resize', fit); this.path = []; this.detour.drop(); emit('guiding', false); });
+    this.scale.on('resize', fit); this.events.once('shutdown', () => { this.scale.off('resize', fit); this.path = []; this.plan = null; this.detour.drop(); emit('guiding', false); });
     this.party = new Party(this, x * S, y * S, 64, still, data.big);
     this.daylight = new Outdoors(this, still, this.party);
     this.shadows = new Shadows(this, () => this.daylight.light);
@@ -240,9 +243,31 @@ export class KingdomScene extends Phaser.Scene {
   walkTo(to: Pt): boolean {
     const { realm } = this.d, here: Pt = [this.party.x / S, this.party.y / S];
     this.country.paths.release(); this.stalled = 0;
-    this.path = realm.route(here, to).filter((_, i) => i % 2 === 0);
+    // 要去的地方或現在站的地方不在路上，就要穿過原野（engine/foot.ts）。一口氣算完，手機會停住一兩秒
+    this.path = []; this.plan = offRoad(realm, to) || offRoad(realm, here) ? { to, work: wayfinding(realm, here, to) } : null;
+    if (!this.plan) return this.setOff(here, to);
+    this.goal = to; this.detour.drop(); emit('guiding', true);
+    return true;
+  }
+  /** 找路一格畫面算幾毫秒，找到就出發。畫面慢的手機多算一點，才不會站著等太久 */
+  private think(): void {
+    if (!this.plan) return;
+    const { to, work } = this.plan, until = performance.now() + Math.max(12, Math.min(60, this.game.loop.rawDelta * .5));
+    do {
+      const step = work.next();
+      if (!step.done) continue;
+      this.plan = null;
+      if (!step.value.path.length) emit('hint', '從這裡走不過去。先自己找到大路，再按「沿路走」。');
+      this.setOff([this.party.x / S, this.party.y / S], to, step.value);
+      return;
+    } while (performance.now() < until);
+  }
+  private setOff(here: Pt, to: Pt, foot?: Way): boolean {
+    const { realm } = this.d;
+    this.path = foot?.path ?? realm.route(here, to).filter((_, i) => i % 2 === 0);
     if (this.path.length) {
-      this.path.push(to);
+      if (!foot) this.path.push(to);
+      if (foot?.whole === false) emit('hint', '那裡隔著水或山壁，先帶你到最近的路邊。');
       this.path = this.country.paths.join(here, this.path);
       this.corners = this.country.paths.turns;
       if (!this.path.length) emit('hint', '前面有房子，繞到路旁再按「沿路走」。');
@@ -261,8 +286,8 @@ export class KingdomScene extends Phaser.Scene {
   }
   /** 沿路走的時候推了搖桿：平常就不帶了；有一隻正在過來，先換手，放手一下再接回去（detour.ts） */
   private guide(dt: number, pushed: boolean): void {
-    const to = this.goal, turn = this.detour.step(dt, { pushed, guiding: this.path.length > 0, chased: !!this.herd?.chased, to, held: hold.on }, (at) => this.walkTo(at));
-    if (turn === 'swap') this.path = [];
+    const to = this.goal, turn = this.detour.step(dt, { pushed, guiding: this.path.length > 0 || !!this.plan, chased: !!this.herd?.chased, to, held: hold.on }, (at) => this.walkTo(at));
+    if (turn === 'swap') { this.path = []; this.plan = null; }
     // 規則已經收掉了，這裡把路點清掉、跟畫面說
     if (turn === 'halt') this.halt();
     if (turn === 'again') { this.goal = to; emit('guiding', true); }
@@ -270,13 +295,13 @@ export class KingdomScene extends Phaser.Scene {
   }
   /** 讀完一則故事，換上打勾的牌子 */
   relabel(): void { this.country.relabel(); }
-  halt(): void { if (this.path.length || this.detour.on) { this.path = []; this.detour.drop(); emit('guiding', false); } }
+  halt(): void { if (this.path.length || this.plan || this.detour.on) { this.path = []; this.plan = null; this.detour.drop(); emit('guiding', false); } }
 
   private steer(): { x: number; y: number } {
     const here = [this.party.x / S, this.party.y / S] as const;
     while (this.path.length && Math.hypot(this.path[0]![0] - here[0], this.path[0]![1] - here[1]) < (this.corners > 0 ? .18 : .55)) { this.path.shift(); if (this.corners > 0) this.corners--; }
     const to = this.path[0];
-    if (!to) { emit('guiding', false); return { x: 0, y: 0 }; }
+    if (!to) { emit('guiding', false); emit('came'); return { x: 0, y: 0 }; }
     const { realm, tales } = this.d, i = realm.spots.findIndex((s, n) => !this.greeted.has(n) && Math.hypot(s.mouth[0] - here[0], s.mouth[1] - here[1]) < 1.1);
     if (i >= 0) {
       this.greeted.add(i); const s = realm.spots[i]!, tale = tales().find((t) => t.region === s.region && t.fork === s.fork);
@@ -297,6 +322,7 @@ export class KingdomScene extends Phaser.Scene {
     const { realm, still } = this.d, dt = Math.min(delta, 50), x = this.party.x / S, y = this.party.y / S, pushed = Math.hypot(stick.x, stick.y) > 0.12;
     if (hold.on) this.pace.stop();
     this.guide(dt, pushed);
+    this.think();
     const paths = this.country.paths;
     if (hold.on) paths.release();
     const assist = hold.on || this.path.length ? null : paths.assist(x, y, stick);

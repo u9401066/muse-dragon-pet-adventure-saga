@@ -86,7 +86,7 @@ test('手札的自然圖鑑：小龍陪著猜動物，所以遇見以後才翻�
 /** 地圖的畫面：走到 id 旁邊，哪一件按得到、哪幾件有光環 */
 async function onMap(zone: typeof homeZone, d: { alone: boolean; unmet: boolean }) {
   const { ZoneScene } = await import('../src/ui/world/ZoneScene.ts'), any: unknown = new Proxy(() => undefined, { get: () => any, apply: () => any });
-  const s = Object.assign(Object.create(ZoneScene.prototype), { d: { zone, room: null, calmed: [], opened: [], still: true, ...d }, pins: [], halos: [], sills: [], gates: gatesOf(zone, null), actors: [], inspection: new Set(), targets: new Set(), scent: null, party: { dragon: any }, add: any, textures: { exists: () => true } });
+  const s = Object.assign(Object.create(ZoneScene.prototype), { d: { zone, room: null, calmed: [], opened: [], still: true, ...d }, pins: [], halos: [], sills: [], gates: gatesOf(zone, null), actors: [], inspection: new Set(), targets: new Set(), seen: new Set(), scent: null, party: { dragon: any }, add: any, textures: { exists: () => true } });
   Object.defineProperty(s, 'map', { value: zone });
   const use = s as unknown as { ring(): void; befriend(): void; closest(x: number, y: number): { id: string } | null; halos: { o: { id: string } }[] };
   use.ring();

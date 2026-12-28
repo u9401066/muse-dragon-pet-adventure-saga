@@ -1,5 +1,5 @@
 /** 王國全圖：去過的地方、故事與委託在哪裡，以及驛馬（docs/world-map.md） */
-import { memo, useState, type ReactNode } from 'react';
+import { memo, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { ZoomSheet } from '../../assets/map/atlas053/zoom.tsx';
 import levels from '../../assets/maps/kingdom-height.webp';
 import { beacon, towerHills } from '../engine/landform/towers.ts';
@@ -21,7 +21,13 @@ import { rideTo, visited, type Ride } from '../engine/chart.ts';
 import { onOffer, stateOf, trackedOf, sealed } from '../engine/quest.ts';
 import type { SaveData } from '../save/types.ts';
 import { FAR, hostOf, inMist, kingdom, mistOf, quests, stopNamed, zones } from './content.ts';
+import { spread } from '../engine/roam/whereabouts.ts';
+import { TUNE } from '../engine/roam/tune.ts';
+import { FoeFace } from './FoeFace.tsx';
+import type { Seek } from './FoeHome.tsx';
+import { lodges } from './homes.ts';
 import { realm, stampOf } from './realm.ts';
+import './homes.css';
 
 const bend = [877,940] as const;
 
@@ -74,30 +80,34 @@ function Channels(){
   </svg>;
 }
 
+/** 小圖照這個大小排：一格 2/3 像素，正好是打開全圖時的樣子。再縮小，小圖和挪開的距離會一起縮，排法不變 */
+const DRAWN = 2 / 3;
 const stopOf = (z: Zone) => stopNamed((hostOf(z) ?? z).name).at;
 const WHY: Record<Exclude<Ride, 'ok'>, string> = {
   here: '你現在就在這裡。', unknown: '還沒去過。第一次要自己走，走到了，驛馬才認得路。',
   closed: '時候還沒到，路口封著。', wild: '這裡沒有大道，驛馬走不進來。先走回大道上，再叫牠。',
 };
 
-export function RealmMap({ head, save, at, zone, target, onRide, onWalk }: { /** 面板的分頁列 */ head: ReactNode; save: SaveData; at: readonly [number, number]; /** 人在城鎮裡時，是哪一座 */ zone: Zone | null; target: Zone | undefined; onRide: (z: Zone) => void; /** 沿著大道自己走過去；人在城鎮裡時沒有 */ onWalk?: ((z: Zone) => void) | undefined }) {
+export function RealmMap({ head, save, at, zone, target, onRide, onWalk, onSeek }: { /** 面板的分頁列 */ head: ReactNode; save: SaveData; at: readonly [number, number]; /** 人在城鎮裡時，是哪一座 */ zone: Zone | null; target: Zone | undefined; onRide: (z: Zone) => void; /** 沿著大道自己走過去；人在城鎮裡時沒有 */ onWalk?: ((z: Zone) => void) | undefined; /** 帶路去找住下來的失名者 */ onSeek?: Seek }) {
   const [pick, setPick] = useState<Zone | null>(null), { progress } = save, [W, H] = kingdom.size;
   const [chart, setChart] = useState<'map'|'terrain'|'peaks'|'water'|'river'>('map');
   const topo=chart!=='map', compare=chart==='river', hydro=chart==='water', peaks=chart==='peaks';
   const [level, setLevel]=useState(800);
   const [probe, setProbe] = useState<readonly [number,number]>();
   const [book, setBook]=useState(false);
+  /** 點了哪一隻住下來的失名者 */
+  const [den, setDen]=useState('');
   const [pin,setPin]=useState<Place>();
   const [focus, setFocus]=useState<readonly [number,number]>();
   const locate=(at:readonly [number,number],water=hydro)=>{
     setPin(undefined);
-    setBook(false);setChart(water?'water':'terrain');setPick(null);setProbe(at);setFocus([at[0],at[1]]);
+    setBook(false);setChart(water?'water':'terrain');setPick(null);setDen('');setProbe(at);setFocus([at[0],at[1]]);
   };
   const summit=(p:readonly [number,number])=>{
     setPin(undefined);
     const peak=nearestPeak(p,.01)?.peak;
     if(peak)setLevel(Math.max(1,Math.floor(reliefOf(peak).altitude*.6/50)*50));
-    setBook(false);setChart('peaks');setPick(null);setProbe(p);setFocus([p[0],p[1]]);
+    setBook(false);setChart('peaks');setPick(null);setDen('');setProbe(p);setFocus([p[0],p[1]]);
   };
   const jump=(place:Place)=>{
     if(place.chart==='peaks') summit(place.at);
@@ -115,6 +125,13 @@ export function RealmMap({ head, save, at, zone, target, onRide, onWalk }: { /**
     // 沒去過的地方只標出下一站，其餘留給孩子自己發現
     return { z, been, goal: goal?.id === z.id, taken: here.filter((o) => o.state === 'taken').length, open: been ? here.filter((o) => o.state === 'open').length : 0 };
   }).filter((s) => s.been || s.goal || (s.z.closed && !sealed(s.z, progress)));
+  const camps = realm().stations.filter((s) => !realm().fade(...(s.isle ?? s.at)) && progress.flags.includes(stampOf(s.id)));
+  // 住下來的失名者。小圖避開城鎮、任務記號、小站的字和孩子站的地方，用細線牽回牠住的地方
+  const homes = useMemo(() => lodges({ progress }), [progress]), dens = hydro || peaks || compare ? [] : homes, lodge = !pick && dens.find((h) => h.id === den);
+  const shifts = useMemo(() => spread(homes.map((h) => h.at), [
+    { at: me, r: 13 }, ...spots.flatMap(({ z, goal, taken, open }) => { const [x, y] = stopOf(z); return [{ at: [x, y] as const, r: 13 }, ...(goal || taken || open ? [{ at: [x, y - 20 / DRAWN] as const, r: 12 }] : [])]; }),
+    ...camps.flatMap((s) => { const [x, y] = s.isle ?? s.at, half = s.name.length * 5.5; return [-half, 0, half].map((dx) => ({ at: [x + dx / DRAWN, y] as const, r: 9 })); }),
+  ], DRAWN), [homes, me.join(), camps.length, spots.map((s) => [s.z.id, s.goal, s.taken, s.open]).join()]);
   const info = pick && spots.find((s) => s.z.id === pick.id)!, ride = pick && rideTo(pick, zone?.id ?? null, road, progress), following = trackedOf(quests, progress);
   const css = ([x, y]: readonly [number, number]) => ({ left: `${(x / W) * 100}%`, top: `${(y / H) * 100}%` });
   const location = pick ? stopOf(pick) : probe ?? me;
@@ -122,7 +139,7 @@ export function RealmMap({ head, save, at, zone, target, onRide, onWalk }: { /**
   const height = topo && !hidden && realm().isLand(...location) ? heights().elevation(...location) : 0;
   const read = (x:number, y:number) => {
     setPin(undefined);
-    setPick(null);
+    setPick(null);setDen('');
     if(peaks) { setProbe(nearestPeak([x,y],10)?.peak.at ?? [x,y]); return; }
     if(hydro) { setProbe(readWater([x,y])?.at ?? [x,y]); return; }
     // 縮成全圖後，一個螢幕像素可能跨過整個三角點。
@@ -148,12 +165,15 @@ export function RealmMap({ head, save, at, zone, target, onRide, onWalk }: { /**
         {compare && <Channels/>}
         {hydro && <WaterChart key={realm().mistStep}/>}
         {peaks && <MountainChart at={location} level={level}/>}
-        {!hydro && !peaks && spots.map((s) => <button key={s.z.id} type="button" className={`stop ${s.been ? 'been' : ''} ${pick === s.z ? 'on' : ''}`} style={css(stopOf(s.z))} aria-label={s.z.name} onClick={() => {setPin(undefined);setPick(s.z);}}>
+        {dens.map((h, i) => { const [dx, dy] = shifts[i]!, { left, top } = css(h.at); return <button key={h.id} type="button" className={`stop foe-pin ${lodge && lodge.id === h.id ? 'on' : ''}`} aria-label={`${h.name}，住在${h.where}`}
+          style={{ '--x': left, '--y': top, '--dx': dx, '--dy': dy, '--long': Math.hypot(dx, dy), '--turn': `${Math.atan2(-dy, -dx)}rad` } as CSSProperties} onClick={() => { setPin(undefined); setPick(null); setDen(h.id); }}><u /><FoeFace id={h.id} /></button>; })}
+        {!hydro && !peaks && spots.map((s) => <button key={s.z.id} type="button" className={`stop ${s.been ? 'been' : ''} ${pick === s.z ? 'on' : ''}`} style={css(stopOf(s.z))} aria-label={s.z.name} onClick={() => {setPin(undefined);setDen('');setPick(s.z);}}>
           {s.goal ? <b className="main">！</b> : s.taken ? <b className="taken">！</b> : s.open ? <b className="open">？</b> : null}</button>)}
-        {!hydro && !peaks && realm().stations.filter((s) => !realm().fade(...(s.isle ?? s.at)) && progress.flags.includes(stampOf(s.id))).map((s) => <span key={s.id} className="camp" style={css(s.isle ?? s.at)}>{s.name}</span>)}
+        {!hydro && !peaks && camps.map((s) => <span key={s.id} className="camp" style={css(s.isle ?? s.at)}>{s.name}</span>)}
         {(topo || pin) && probe && !pick && !realm().fade(...probe) && <span className="probe" aria-label="測量點" style={css(probe)} />}
         <i style={css(me)} aria-label="你在這裡" /></ZoomSheet>
-      <p className="reading" aria-live="polite">{compare && !pick && !probe ? riverCaption : topo ?
+      {/* 點了住下來的那一隻，下面就說牠；矮的手機放不下兩段字 */}
+      {!lodge && <p className="reading" aria-live="polite">{compare && !pick && !probe ? riverCaption : topo ?
         hidden ? '白霧遮住了這一帶，先到別處量量看。' :
         probe && !pick && !peaks && !compare && !hydro && !realm().isLand(...probe) && isReef(...probe) ?
         <>海角的礁岩　這裡沒有量過水深。<br/>對照岸上的山稜，看看哪一列礁岩順著它伸進海裡。</> :
@@ -161,13 +181,15 @@ export function RealmMap({ head, save, at, zone, target, onRide, onWalk }: { /**
           peaks ? peakNote(location,level) : hydro ? (probe && !pick && (readWater(probe)?.note || waterNote(probe)) || '箭頭朝下游，淺藍細線是推估的溪流。點河道查看水量。') :
           probe || pick ? (!pick && waterNote(location) || mapHint(location)) : '點圖測高。低地每 50 公尺一條線，從 200 公尺起每 200 公尺一條。'}</> :
         pin && !realm().fade(...pin.at) ? <>{pin.name}　圈起來的地方是你查的位置。<br/>點「地理誌」回去看小註。</> :
-        <>褐線是聯絡道，海上虛線是航線。<br/>淺藍細線是推估的溪流，沿路走不用繞開。</>}</p>
+        <>褐線是聯絡道，海上虛線是航線。<br/>淺藍細線是推估的溪流，沿路走不用繞開。{homes.length > 0 && <><br/>綠框的小圖是住下來的失名者。</>}</>}</p>}
       {info && ride ? <div className="picked"><div><p><b>{info.z.name}</b></p><p className="soft">{[
           info.goal && (following && inside(following.zone, info.z) ? `〈${following.title}〉還在等你` : '接下來的故事在這裡'),
           info.taken > 0 && !(info.goal && following && inside(following.zone, info.z) && info.taken === 1) && `答應了 ${info.taken} 件事`, info.open > 0 && `有 ${info.open} 個人想找你幫忙`,
           ride !== 'ok' && WHY[ride]].filter(Boolean).join('　') || '去過的地方。'}</p></div>
           {onWalk && ride !== 'here' && ride !== 'closed' && <button type="button" className="quiet" onClick={() => onWalk(info.z)}>沿路走</button>}
           {ride === 'ok' && <button type="button" className="go" onClick={() => onRide(info.z)}>搭驛馬</button>}</div>
+        : lodge ? <div className="picked" aria-live="polite"><FoeFace id={lodge.id} /><div><p><b>{lodge.name}</b></p><p className="soft">住在{lodge.where}。{!zone && Math.hypot(at[0] - lodge.at[0], at[1] - lodge.at[1]) <= TUNE.settled.practice && '牠就在旁邊。'}</p></div>
+          {onSeek && <button type="button" className="go" onClick={() => onSeek(lodge)}>帶路</button>}</div>
         : peaks ? <div className="ridge-controls">
           <label>只看海拔 <output>{level}</output> 公尺以上
             <input aria-label="山群最低海拔" type="range" min="0" max="6200" step="50" value={level===1?0:level} onChange={e=>setLevel(Math.max(1,Number(e.target.value)))}/>

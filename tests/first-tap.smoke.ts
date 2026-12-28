@@ -24,8 +24,8 @@ test('規則：剛換上來不算，還在連點也不算；停一下再點才�
 });
 
 test('畫面一出來就點到選項：不算作答；看好了再點一下，開始；再點選項才算。限時、不限時都一樣', async () => {
-  const was = performance.now.bind(performance); let ahead = 0;
-  performance.now = () => was() + ahead;
+  const was = performance.now.bind(performance), start = was(); let ahead = 0;
+  performance.now = () => start + ahead;
   try {
     for (const time of ['standard', 'off'] as const) {
       const said: Question[] = [], props = { world: { battleScene: any } as BattleProps['world'], foe: foeById('old-treant'), team: { perks: {}, arts: [], stage: 'hatchling', sylvieLevel: 1, level: 1, solo: false, mastery: 1, force: {}, attuned: [] } as unknown as BattleProps['team'],

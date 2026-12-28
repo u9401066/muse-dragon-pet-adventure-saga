@@ -53,7 +53,7 @@ const RULES: Rule[] = [
   { pattern: /^(src\/engine\/(heardgen|mathgen-core)|src\/content\/(heard|story|quests|roads|schema)|src\/ui\/content\.ts|scripts\/list-content|tests\/heardgen)/, label: '聽過的海語', tests: ['./tests/heardgen.smoke.ts'] },
   { pattern: /^(src\/engine\/(loregen|gen[.-])|tests\/loregen|src\/content\/knowledge|data\/knowledge\/)/, label: '知識卡出題', tests: ['./tests/loregen.smoke.ts'] },
   { pattern: /^(src\/(content\/|ui\/(Parents|ForParents|Title|Report))|scripts\/(pace|plan|novel|volume)\.ts|data\/curriculum)/, label: '給家長的說明', tests: ['./tests/parents.smoke.ts'] },
-  { pattern: /^(src\/(content|engine)|data\/(questions|knowledge)|scripts\/fonts|src\/ui\/fonts)\//, label: '字型', tests: ['./tests/font.smoke.ts'] },
+  { pattern: /^((src\/(content|engine|ui)|data\/(questions|knowledge)|scripts\/fonts)\/|docs\/foe-new|tests\/font\.)/, label: '字型', tests: ['./tests/font.smoke.ts'] },
   // 封面、提示、設定和開頭那幾頁的字，小字型都要有（scripts/fonts/cover-text.ts 的 SCREENS）
   { pattern: /^(src\/(ui\/|save\/carry|engine\/growth|content\/(maps\/|story\/ch-g0-))|assets\/(gentle\/Control|map\/daylight\/SkyChoice|runtime\/(steady|media))|scripts\/(boot|weight|fonts\/)|tests\/cover-font)/, label: '封面的小字型', tests: ['./tests/cover-font.smoke.ts'] },
   // 動手題沿用各科的句型與字詞表，戰鬥抽題也要確認沒有混進來
@@ -117,6 +117,8 @@ const RULES: Rule[] = [
   // 圖有沒有登記。地圖、任務與痕跡的測試只引用圖的檔名，不看內容；圖刪了、改名了還有人引用，由 dangling 擋
   { pattern: /^assets\//, label: '素材', tests: ['./tests/content.smoke.ts', './tests/objects.smoke.ts', './tests/reading.smoke.ts'], validateJson: true },
   { pattern: /^assets\/.*\.tsx?$/, label: '素材的程式', tests: ['./tests/font.smoke.ts', './tests/zone.smoke.ts', './tests/quest.smoke.ts', './tests/trace.smoke.ts'] },
+  { pattern: /^(src\/(engine\/map|content\/(maps\/|plots|traces\/)|ui\/(aims|Nearby|world\/ZoneScene))|assets\/(maps\/turns\/step|map\/aisles\/stance)|tests\/at-hand)/, label: '手邊的東西都按得到', tests: ['./tests/at-hand.smoke.ts'] },
+  { pattern: /^(src\/(engine\/(foot|realm|creeks|roam\/)|content\/(haunts|maps\/kingdom)|ui\/(homes|FoeHome|FoeFace|FoeBook|RealmMap|wild|roaming|realm))|tests\/homes)/, label: '住下來的失名者在哪裡', tests: ['./tests/homes.smoke.ts'] },
   { pattern: /^(src\/(engine\/(quest|map)|content\/maps\/(everlight|lamp-harbor|three-lamps-harbor)|ui\/(aims|content|events|packs|RealmMap)|save\/actions)|assets\/map\/harbor070\/|tests\/ward)/, label: '城區', tests: ['./tests/ward.smoke.ts'] },
   { pattern: /^(src\/(engine\/mends|content\/(mends|maps\/|traces\/)|save\/(actions|schema|server|types)|ui\/(Mend|aims|sprites|useTravel))|scripts\/art-packs|tests\/mends)/, label: '一起蓋', tests: ['./tests/mends.smoke.ts'] },
   { pattern: /^(src\/content\/(story|quests|roads|clues|narration|novel)|scripts\/novel|src\/engine\/novel|src\/ui\/clues)/, label: '小說、線索與人名', tests: ['./tests/novel.smoke.ts', './tests/clues.smoke.ts', './tests/names.smoke.ts'] },

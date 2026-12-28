@@ -121,15 +121,17 @@ test('取名卡片：連點的第二下不算「先不要」；按返回是先�
   const did: unknown[] = [], page = telling(defaultSave(), { kind: 'story', script: TABLE.quest, at: scriptOf(TABLE.quest).beats[0]!.at }, (a) => did.push(a), (o) => did.push(o));
   // 先按「查看」，卡片蓋上來，「先不要」剛好在手指底下
   const Look = () => { const [on, open] = useState(false); return h(Phone, null, on ? page : h('button', { onClick: () => open(true) }, '查看')); };
-  await onPage(h(Look), async (doc, step) => {
+  // 時間由測試自己撥：機器再忙，連著按的兩下也不會變成隔很久
+  const now = performance.now; let clock = now.call(performance); performance.now = () => clock;
+  try { await onPage(h(Look), async (doc, step) => {
     const skip = () => [...doc.querySelectorAll<HTMLElement>('button')].find((b) => b.textContent === '先不要')!;
     lay(doc, skip);
     await step(() => doc.querySelector<HTMLElement>('button')!.click());
     await step(() => skip().click()); expect(did).toEqual([]);
     await step(() => { expect(stepBack(doc, true)).toBe(true); }); expect(did).toEqual([null]);
-    await Bun.sleep(HOLD + 60);
+    clock += HOLD + 60;
     await step(() => skip().click()); expect(did).toEqual([null, { type: 'flag', flag: ASKED }]);
-  });
+  }); } finally { performance.now = now; }
 });
 test('每一張會印牠名字的畫面，都印孩子取的那個；還沒取的都寫「小龍」', () => {
   const line = Object.entries(scriptOf('q7-robbie-age').nodes).find(([, n]) => n.type === 'line' && n.speaker === 'dragon')![0], resting = quests.flatMap((q) => q.adds ?? []).find((o) => o.id === 'dragon-resting')!;
