@@ -1,4 +1,5 @@
-import { borderPosts } from './border-posts.ts';
+import { schoolPosts } from './school-posts.ts';
+import { borderPosts, borderWildlife } from './border-posts.ts';
 import { bankSurvey } from './bank-survey.ts';
 import { pictures } from './nature/pictures.ts';
 import { onTheRoad } from './nature/trail.ts';
@@ -40,7 +41,7 @@ export const originalPages: RoadPage[] = [
     return { ...v, name: v.action.slice(1), look: old?.look ?? v.look, note: old?.note ?? v.note ?? '' };
   }),
 ];
-export const roadPages = [...originalPages, ...onTheRoad(pictures), ...bankSurvey, ...borderPosts];
+export const roadPages = [...originalPages, ...onTheRoad(pictures), ...bankSurvey, ...borderPosts, ...borderWildlife, ...schoolPosts];
 /** 從路上撤下的舊牌子，只給手札用。 */
 export const pastPages = past.map((w) => ({ ...w, url: WAYSIDE[w.id]! }));
 export const pageAt = new Map(roadPages.map(w => [w.id, w]));

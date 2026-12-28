@@ -1,3 +1,4 @@
+import { schoolHeight } from './school.ts';
 import { promontory } from './cape.ts';
 import { easternBed } from './eastern-bed.ts';
 import { brookBeds } from './brook-beds.ts';
@@ -106,7 +107,7 @@ export function heights(shape:Shape = geography as unknown as Shape):Field {
     const shelf=settlementHeight(x,y,outletHeight(x,y,ground));
     const banks=townwater(x,y,basins(x,y,shelf));
     const rim=cape(x,y,cleft(x,y,cirque(x,y,passes(x,y,easternBed(x,y,banks)))));
-    return inner?towerHeight(x,y,rim):rim;
+    return inner?towerHeight(x,y,rim):schoolHeight(x,y,rim);
   }
   const elevation=brookBeds(plain,shape);
   function slope(x:number,y:number) {

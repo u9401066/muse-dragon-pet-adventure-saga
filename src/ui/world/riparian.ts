@@ -1,25 +1,16 @@
 import { approaches, type Bed } from '../../../assets/map/banks054/channel.ts';
 import { spans } from '../../../assets/map/kingdom048/segments.ts';
 import { nativeSpan } from '../../../assets/maps/turns/roadside.ts';
-import { channels, creekHalf } from '../../engine/landform/streams.ts';
+import { tributaries } from '../../engine/landform/tributaries.ts';
+import { vegetationAt } from './vegetation.ts';
+import { channels, creekHalf, feeders, inCreek } from '../../engine/landform/streams.ts';
 import { HALF, SCALE as S, sample, type Realm } from '../../engine/realm.ts';
 import type { Art, Growth } from './land.ts';
 
-// 沿用 LAND_ART。雪嶺的 snow-rock 是一座山，不能縮小當卵石。
-const banks = [
-  ['rock-b', 'rock-b', 'rock-a', 'rock-b'],
-  ['fern', 'fern', 'fern-tree', 'fern', 'rock-a', 'lily', 'rock-b'],
-  ['rock-a', 'reed', 'rock-b', 'reed', 'rock-a'],
-  ['reed', 'fern', 'reed', 'rock-a', 'rain-tree', 'reed', 'lily'],
-  ['reed', 'rock-a', 'basalt', 'reed', 'rock-b', 'fern'],
-  ['fern', 'reed', 'rock-b', 'lily', 'reed', 'rock-a', 'fern'],
-] as const;
-const widest = Math.max(...creekHalf);
 const gap = 36;
 const height = (key: string, t: number) =>
   key.startsWith('rock-') ? 11 + t * 11 :
-  key.endsWith('-tree') ? 86 + t * 35 :
-  key === 'basalt' ? 42 + t * 21 : 21 + t * 15;
+  21 + t * 15;
 
 /** 河岸散景。輸入、回傳及 open 都是世界像素。跨磚候選交給 scatter 的 spaced 去重。 */
 export function riparian(r: Realm, X: number, Y: number, tile: number, halo: number,
@@ -43,12 +34,12 @@ export function riparian(r: Realm, X: number, Y: number, tile: number, halo: num
     }
     return local.some(b => (b.x-x)**2 + (b.y-y)**2 < (b.radius+room+8)**2);
   }
-  for (const water of [r.rivers, channels]) {
-    const creek = water === channels;
+  for (const water of [r.rivers, channels, feeders]) {
+    const creek = water !== r.rivers;
     for (const block of spans(water, gap)) {
       if (block.right < left-pad || block.left > right+pad || block.bottom < top-pad || block.top > bottom+pad) continue;
       const k = block.line, points = water.lines[k]!;
-      const half = (creek ? creekHalf[k]! : HALF.river) * S;
+      const half = (water === feeders ? tributaries[k]!.half : creek ? creekHalf[k]! : HALF.river) * S;
       const lake = !creek && k === water.lines.length-1;
       let { rest, n } = block;
       for (let j = block.first; j < block.end; j++) {
@@ -60,13 +51,14 @@ export function riparian(r: Realm, X: number, Y: number, tile: number, halo: num
           if (px < left-pad || px > right+pad || py < top-pad || py > bottom+pad) continue;
           for (let side = -1; side <= 1; side += 2) {
             // 每段分別抽兩岸的疏密，留下整段空灘。小溪偏碎石，湖灣的芒草較成片。
-            const id = (creek ? 500 : 100) + k*2 + side;
+            const id = (water === feeders ? 900 : creek ? 500 : 100) + k*2 + side;
             const patch = sample(Math.floor(n/6),id,437);
             if (sample(n,id,438) > .10 + .73*patch*patch) continue;
             const t = sample(n,id,439);
-            const options = banks[r.biomeAt(px/S,py/S,sample(n,id,440))]!;
+            const options = vegetationAt(r,px/S,py/S).low;
+            if (!options.length) continue;
             const key = creek && t < .32 ? (t < .16 ? 'rock-a' : 'rock-b') :
-              lake && options !== banks[0] && t < .36 ? 'reed' :
+              lake && options.includes('reed') && t < .36 ? 'reed' :
               options[Math.floor(sample(n,id,441)*options.length)]!;
             const img = art[key];
             if (!img?.naturalWidth || !img.naturalHeight) continue;
@@ -79,7 +71,7 @@ export function riparian(r: Realm, X: number, Y: number, tile: number, halo: num
             if (x < left || x >= right || y < top || y >= bottom) continue;
             // 以圖幅外接圓檢查另一岸、彎道、匯流和橋頭。以樹腳排序，保留路肩。
             const u = x/S, v = cy/S, margin = room/S;
-            if (!r.dryLand(u,v,margin) || channels.near(u,v,widest+margin) ||
+            if (!r.dryLand(u,v,margin) || inCreek(u,v,margin) ||
                 r.verge(u,v,4) < margin+.45 || r.bridges.some(b => (u-b.at[0])**2+(v-b.at[1])**2 < (margin+3.25)**2) ||
                 !open(x,cy,room) || !open(x,y,room) || besideStory(x,cy,room)) continue;
             const g = r.ground(u,y/S);

@@ -1,3 +1,6 @@
+import { feederSites, sites } from '../../../src/content/crossings.ts';
+import { feeders } from '../../../src/engine/landform/streams.ts';
+import { tributaries } from '../../../src/engine/landform/tributaries.ts';
 import { SCALE, type Realm, type Spot } from '../../../src/engine/realm.ts';
 import type { Growth } from '../../../src/ui/world/land.ts';
 
@@ -12,7 +15,7 @@ function locate(r: Realm, s: Spot) {
   const x = s.at[0] * SCALE, y = s.at[1] * SCALE;
   const dry = r.dryGround(...s.at,.15);
   const width = dry ? 168 : 112;
-  const offsets = [0,-24,24,-48,48,-72,72,-96,96,-112,112,-128,128,-144,144,-160,160];
+  const offsets = [0,-24,24,-48,48,-72,72,-96,96,-112,112,-128,128,-144,144];
   for (const dy of [-56,-72,-88,-40,-24,0,16,32,-104]) for (const dx of offsets) {
     const u = x + dx, v = y + dy;
     if (dry && ![-66,0,66].every(a => r.dryGround((u+a)/SCALE,v/SCALE,.05))) continue;
@@ -43,7 +46,7 @@ export function obscures(g: Growth, f: Feature) {
 
 /** 原地標落在河心，不一定落在路心。沿實際路線往兩側找橋頭，湖岸保留連續棧道。 */
 export function bridgeSites(r: Realm) {
-  return r.bridges.flatMap(b => {
+  const main = r.bridges.flatMap(b => {
     if (r.rivers.near(...b.at,1)?.line === r.rivers.lines.length - 1) return [];
     const root = r.roads.near(...b.at,1.5);
     if (!root) return [];
@@ -58,6 +61,28 @@ export function bridgeSites(r: Realm) {
       return p.at;
     };
     const a = bank(-1), z = bank(1), dx = z[0]-a[0], dy = z[1]-a[1];
-    return [{ x:(z[0]+a[0])*SCALE/2, y:(z[1]+a[1])*SCALE/2, angle:Math.atan2(dy,dx), span:Math.hypot(dx,dy)*SCALE }];
+    const site=sites.find(([x,y])=>Math.hypot(x-b.at[0],y-b.at[1])<3);
+    if (!site) return [];
+    return [{ x:(z[0]+a[0])*SCALE/2, y:(z[1]+a[1])*SCALE/2, angle:Math.atan2(dy,dx), span:Math.hypot(dx,dy)*SCALE, gate:site[2] }];
   });
+  const side=feederSites.flatMap(([x,y,gate])=>{
+    const road=r.roads.near(x,y,.25), water=feeders.near(x,y,.25);
+    if (!road || !water) return [];
+    const half=tributaries[water.line]!.half;
+    // 在交會點各往前、往後量到乾岸，另留一段長度安放橋台。兩端取實際路心。
+    const bank=(dir:number)=>{
+      let p=road;
+      for(let i=0;i<48;i++){
+        const q=r.roads.near(p.at[0]+dir*.08*Math.cos(p.angle),p.at[1]+dir*.08*Math.sin(p.angle),.18);
+        if (!q || q.line!==road.line) break;
+        p=q;
+        if (!feeders.near(...q.at,half+.48)) break;
+      }
+      return p.at;
+    };
+    const a=bank(-1), z=bank(1);
+    return [{x:(a[0]+z[0])*SCALE/2,y:(a[1]+z[1])*SCALE/2,
+      angle:Math.atan2(z[1]-a[1],z[0]-a[0]),span:Math.hypot(z[0]-a[0],z[1]-a[1])*SCALE,gate}];
+  });
+  return [...main,...side];
 }

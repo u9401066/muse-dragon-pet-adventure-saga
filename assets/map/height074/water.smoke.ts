@@ -53,7 +53,7 @@ test('河寬、水深、平均流速與梯形斷面流量一致，八橋都找�
     expect(s.speed*wet).toBeCloseTo(s.flow,6);
     expect(wet*radius**(2/3)*Math.sqrt(s.slope)/s.rough).toBeCloseTo(s.flow,6);
   }
-  const world=realm(), bridges=spans(world);
+  const world=realm(), bridges=spans(world).filter(b=>world.rivers.near(b.x/SCALE,b.y/SCALE,.3));
   expect(bridges).toHaveLength(8);
   for(const b of bridges) {
     const p=world.rivers.near(b.x/SCALE,b.y/SCALE,4)!;

@@ -1,5 +1,7 @@
 import { spans } from '../../../assets/map/crossings070/bridges.ts';
 import { HALF, SCALE, sample, type Realm } from '../../engine/realm.ts';
+import { feeders, inCreek } from '../../engine/landform/streams.ts';
+import { tributaries } from '../../engine/landform/tributaries.ts';
 import { crossSection } from '../../engine/landform/river.ts';
 
 type Paint = CanvasRenderingContext2D;
@@ -39,7 +41,7 @@ function buttress(g:Paint,r:Realm,b:Bridge,end:number,side:number,art?:Art){
     const x=b.x+b.c*u-b.s*v,y=b.y+b.s*u+b.c*v;
     const width=(i<7?14:3)*(1+noise(n+2)*.85);
     if(r.verge(x/SCALE,y/SCALE,2)*SCALE<width*.44+2)continue;
-    const wet=!!r.rivers.near(x/SCALE,y/SCALE,HALF.river+.03);
+    const wet=!!r.rivers.near(x/SCALE,y/SCALE,HALF.river+.03) || inCreek(x/SCALE,y/SCALE,.03);
     group.push({x,y,width,wet,t:noise(n+3)});
   }
   group.sort((a,b)=>a.y-b.y);
@@ -86,10 +88,23 @@ export function paintBridgeBanks(g:Paint,realm:Realm,X:number,Y:number,art?:Art)
   for(const b of spans(realm)){
     const pad=b.span*.5+100;
     if(b.x<X-pad || b.x>X+g.canvas.width+pad || b.y<Y-pad || b.y>Y+g.canvas.height+pad)continue;
-    const hit=realm.rivers.near(b.x/SCALE,b.y/SCALE,2);
+    const creek=feeders.near(b.x/SCALE,b.y/SCALE,.3);
+    const hit=creek ?? realm.rivers.near(b.x/SCALE,b.y/SCALE,2);
     if(!hit)continue;
     g.save();
     for(const end of [-1,1])for(const side of [-1,1])buttress(g,realm,b,end,side,art);
+    if(creek){
+      // 小橋橫跨淺溪，岸上落墩。橋口兩側只留水花，窄溪不再立水中樁。
+      const half=tributaries[creek.line]!.half*SCALE;
+      for(const sign of [-1,1]){
+        const dist=sign*56/Math.max(.4,abs(sin(b.angle-creek.angle)));
+        const x=creek.at[0]*SCALE+dist*cos(creek.angle),y=creek.at[1]*SCALE+dist*sin(creek.angle);
+        const at=feeders.near(x/SCALE,y/SCALE,half/SCALE);
+        if(at)wash(g,at.at[0]*SCALE,at.at[1]*SCALE,at.angle,.6,true);
+      }
+      g.restore();
+      continue;
+    }
     // 斜橋不能假設樁腳正在河心。依真實流向量出各側主槽，再用河段流速決定尾波。
     let speed=speeds.get(b);
     if(speed===undefined){

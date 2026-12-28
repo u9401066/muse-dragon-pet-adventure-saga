@@ -1,3 +1,6 @@
+import { PlaceFinder } from './PlaceFinder.tsx';
+import type { Place } from './place-index.ts';
+import type { SaveData } from '../save/types.ts';
 import { BorderNotes } from './BorderNotes.tsx';
 import { easternPath } from '../engine/landform/eastern-bed.ts';
 import { ConfluenceSlip } from './ConfluenceSlip.tsx';
@@ -68,7 +71,7 @@ function Rain({at,name}:{at:Pt;name:string}) {
   </>;
 }
 
-export function Geography({at,name,locate,summit,peaks}:{peaks:boolean;at:Pt;name:string;locate:(p:Pt,water?:boolean)=>void;summit:(p:Pt)=>void}) {
+export function Geography({at,name,locate,summit,peaks,progress,shown,initial,jump}:{progress:SaveData['progress'];shown:readonly string[];initial:Place|undefined;jump:(place:Place)=>void;peaks:boolean;at:Pt;name:string;locate:(p:Pt,water?:boolean)=>void;summit:(p:Pt)=>void}) {
   const r=realm(), hidden=r.fade(...at)>.01;
   const hit=channelAt(r,at), here=hit?.section;
   const lines=courses(r);
@@ -77,6 +80,7 @@ export function Geography({at,name,locate,summit,peaks}:{peaks:boolean;at:Pt;nam
     {name:'鏡湖',at:lake,note:'湖面約 '+lakeArea()+' 平方公里'}];
   return <section className="geo-book" aria-label="洛恩地理誌">
     <h2>洛恩地理誌</h2>
+    <PlaceFinder progress={progress} shown={shown} at={at} name={name} initial={initial} jump={jump}/>
     <MountainSlip valleys/>
     <Geology/>
     <BorderNotes locate={locate}/>

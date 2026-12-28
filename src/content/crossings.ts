@@ -3,6 +3,17 @@ export interface Crossing { id: string; name: string; verse: string; material: '
 const gate = (id: string, name: string, verse: string, stone = false): Crossing =>
   ({ id, name, verse, material: stone ? 'stone' : 'wood' });
 /** 以固定代號存檔，河流順序和畫面尺寸都不影響已喚回的名字。 */
+// 橋址取現役道路與河心的交會點，座標僅用來選定附近的道路，橋頭依水面重算。
+// 匯流橋和奉茶橋只隔一小段河灘，不能用同一個查找半徑猜名字。
+export const feederSites: [number, number, Crossing][] = [
+  [575.01,706.05,gate('grain-cart','糧車橋','兩道車轍一深一淺')],
+  [578.02,638.77,gate('wheel','聽磨橋','隔著溪水聽磨聲')],
+  [675.54,754.52,gate('confluence','匯流橋','兩溪的水在這裡碰頭')],
+  [575.57,652.45,gate('rice-husk','穀殼橋','風吹穀殼落溪面',true)],
+  [591.34,908.16,gate('reed','蘆花橋','蘆花沾了半船白')],
+  [538.82,881.35,gate('south-inn','歸店橋','過了橋就聞到飯香')],
+  [355.75,1053.70,gate('ridge-ford','山腳橋','山腳下的溪水流進湖')],
+];
 export const sites: [number, number, Crossing][] = [
   [343,691,gate('paper','抄紙橋','竹簾撈起一張紙')],
   [191,851,gate('rain','聽雨橋','雨敲橋板人過溪')],
@@ -12,6 +23,7 @@ export const sites: [number, number, Crossing][] = [
   [865,945,gate('ferry','舊渡橋','渡船歇在樟樹下')],
   [874,1027,gate('bell','繫鐘橋','過橋先聽一聲鐘')],
   [669,861,gate('study','習字橋','橋頭石上學寫字')],
+  ...feederSites,
 ];
 export const towns: Partial<Record<string, Crossing>> = {
   millstone: gate('mill','石磨橋','水車轉動石磨響',true),

@@ -1,4 +1,5 @@
-import { borderPosts } from '../src/ui/border-posts.ts';
+import { schoolPosts } from '../src/ui/school-posts.ts';
+import { borderPosts, borderWildlife } from '../src/ui/border-posts.ts';
 /** 大道旁的觀察牌：讀得到、不擋路、不和小站與故事搶位置（docs/world-map.md） */
 import { expect, test } from 'bun:test';
 import '../src/ui/packs-all.ts';
@@ -56,8 +57,13 @@ test('68 處見聞共用地圖和手札的圖。蜂車與招潮蟹沿用原紀�
   expect(roadPages.length).toBe(pageAt.size);
   expect(originalPages.length).toBe(waysides.length + 66);
   expect(bankSurvey).toHaveLength(3);
-  expect(pageAt.size).toBe(originalPages.length + observations.length + bankSurvey.length + borderPosts.length);
+  expect(pageAt.size).toBe(originalPages.length + observations.length + bankSurvey.length + borderPosts.length + borderWildlife.length + schoolPosts.length);
   expect(borderPosts).toHaveLength(4);
+  for (const post of borderWildlife) {
+    expect(pageAt.get(post.id)).toBe(post);
+    expect(packs.land).toContain(post.url);
+    expect(packs['visits-' + post.region]).not.toContain(post.url);
+  }
   for (const post of borderPosts) {
     expect(pageAt.get(post.id)).toBe(post);
     expect(packs['visits-' + post.region]).toContain(post.url);
@@ -122,4 +128,20 @@ test('路旁見聞依實體底緣落地，木牌用牌腳，已裁邊的新圖�
     }
   }
   expect(anchored).toBe(bottom.size);
+});
+
+test('草裡的木樁從舊河原大道讀得到，圖不壓路口故事，也不碰任務痕跡',()=>{
+  const bird = pageAt.get('border-heron')!;
+  const marks = [...roadPages.map(w=>({...w,view:{at:w.art}})),...roadTraces];
+  expect(r.ground(...bird.at)).toBe('=');
+  expect(r.dryLand(...bird.art,.6)).toBeTrue();
+  expect(r.verge(...bird.art)).toBeGreaterThan(1);
+  for(const p of [bird.at,bird.art]) {
+    expect(nearestMark(marks,...p)?.id).toBe(bird.id);
+    for(const s of r.spots) {
+      expect(far(p,s.at)).toBeGreaterThan(5);
+      expect(far(p,s.mouth)).toBeGreaterThan(4);
+    }
+    for(const trace of roadTraces) expect(far(p,trace.at)).toBeGreaterThan(5);
+  }
 });

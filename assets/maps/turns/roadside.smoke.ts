@@ -23,8 +23,9 @@ test('五十個支路故事的畫面在路肩外，光圈和互動座標維持�
     }
     expect(min, [s.region,s.fork].join('/')).toBeGreaterThan(8);
   }
-  // 只有一座真的在水上；霧裡那座是陸地，不可以配棧道
-  expect(wet).toBe(1);
+  // 湖岸改道後五十處都在陸地上，不能替舊座標保留水上棧道。
+  expect(r.spots.every(s=>r.dryGround(...s.at,.15))).toBeTrue();
+  expect(wet).toBe(0);
   expect(r.spots.map(s => s.at)).toEqual(original);
 });
 
@@ -46,7 +47,7 @@ test('路邊物件留空，低草不蓋住主景，跨圖塊兩邊採用同一�
 });
 
 test('斜跨河流的橋頭對準兩岸的道路中心，不疊加湖岸棧道', () => {
-  const r = realm(), bridges = bridgeSites(r);
+  const r = realm(), bridges = bridgeSites(r).filter(b=>r.rivers.near(b.x/SCALE,b.y/SCALE,.3));
   expect(bridges).toHaveLength(8);
   for (const b of bridges) {
     for (const side of [-1,1]) {

@@ -1,9 +1,3 @@
-import { villageCreek } from './cape-journey.ts';
-import { townStreams } from './townwater.ts';
-import { easternPath } from './eastern-bed.ts';
-import { spill } from './alpine.ts';
-import { northValley } from './north.ts';
-import { lakeValley } from './basins.ts';
 import type { Pt, Realm } from '../realm.ts';
 import { brooks } from './brooks.ts';
 import { channels, outletChannel } from './streams.ts';
@@ -29,16 +23,8 @@ export function channelAt(r:Realm,p:Pt) {
   return {name:streams[main.line]!,at:main.at,section:crossSection(r.rivers.lines[main.line]!,main.line,main.at)};
 }
 
-// 地形測線只供讀圖。石磨溪畫到王城河，風切河與風切山溪各有河口。
-// 全圖和水文圖都用淺色，和行走時需要過橋的水面分開。
-export const surveyStreams=[
-  ...townStreams,
-  {name:'風切河',path:easternPath},
-  {name:'北倉出海谷',path:northValley},
-  {name:'南嶺東谷',path:lakeValley},
-  {name:'冰斗湖出水口',path:spill},
-  {name:'第二村溪',path:villageCreek},
-];
+import { surveyStreams } from './tributaries.ts';
+export { surveyStreams } from './tributaries.ts';
 
 /** 河線從上游排到下游。白霧中斷後另起一筆，不在尚未露出的地方連線。 */
 export function waterPaths(r:Realm) {

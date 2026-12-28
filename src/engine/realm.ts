@@ -1,3 +1,5 @@
+import { backFromCart } from './landform/wind-bank.ts';
+import { schoolFace } from './landform/school.ts';
 import { grainRoad, lakeside, westBank } from './landform/haul.ts';
 import { alpineLake } from './landform/alpine.ts';
 import { onIsland } from './landform/island.ts';
@@ -266,6 +268,7 @@ export class Realm {
       const r = this.roads.near(x, y, 7); return r ? 'b' : '~';
     }
     // 這裡只判斷是否小於 0.12 或大於 2.4，截到 2.5 仍能分辨所有邊界。
+    if (schoolFace(x,y) > .5) return "^";
     const v = this.verge(x, y, 2.5);
     if (v < 0.12) return '=';
     if (onIsland(x, y)) return '^';
@@ -366,7 +369,10 @@ export class Realm {
       }
       return b;
     };
-    const start=nearest(from),water=(x:number,y:number)=>this.ground(x,y)==='~';
+    const water=(x:number,y:number)=>this.ground(x,y)==='~';
+    const entry=backFromCart(from,water);
+    from=entry.at(-1)??from;
+    const start=nearest(from);
     const shore=shoreEntry(from,pts[start]!,water);
     const a = shore ? nearest(shore) : start, z = nearest(to), dist = new Float64Array(pts.length).fill(Infinity), prev = new Int32Array(pts.length).fill(-1), open = new Set([a]);
     dist[a] = 0;
@@ -377,6 +383,20 @@ export class Realm {
     }
     if (a !== z && prev[z]! < 0) return [];
     const way: Pt[] = []; for (let i = z; i >= 0; i = prev[i]!) way.push(pts[i]!);
-    return approachByPass(from,way.reverse(),water);
+    way.reverse();
+    // 站在兩橋中間時，最近的路點可能在背後那座橋上。仍保留路點個數與轉角順序，
+    // 只把起訖點收在所在路段的垂足，避免「沿路走」倒退去叫另一座橋的名字。
+    const trim=(p:Pt,i:number,j:number)=>{
+      const a=way[i]!,b=way[j]!,dx=b[0]-a[0],dy=b[1]-a[1];
+      const t=((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy || 1);
+      if (t<=0 || t>=1) return;
+      const x=a[0]+t*dx,y=a[1]+t*dy;
+      if (hypot(x-p[0],y-p[1])<HALF.road && this.ground(...p)==='=' && this.ground(x,y)==='=') way[i]=[x,y];
+    };
+    if (way.length>1) {
+      trim(from,0,1);
+      trim(to,way.length-1,way.length-2);
+    }
+    return entry.concat(approachByPass(from,way,water));
   }
 }

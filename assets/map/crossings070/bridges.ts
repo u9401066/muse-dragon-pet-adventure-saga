@@ -1,7 +1,7 @@
 import { HALF, SCALE, type Realm } from '../../../src/engine/realm.ts';
 import { TILE } from '../../../src/engine/map.ts';
 import { bridgeSites } from '../../maps/turns/roadside.ts';
-import { sites, towns, type Crossing } from '../../../src/content/crossings.ts';
+import { towns, type Crossing } from '../../../src/content/crossings.ts';
 export { bridgeFlags, flagOf, towns, type Crossing } from '../../../src/content/crossings.ts';
 
 type Body = { x: number; y: number };
@@ -11,8 +11,6 @@ export function spans(r: Realm): Span[] {
   const known = cache.get(r);
   if (known) return known;
   const result = bridgeSites(r).flatMap(b => {
-    const site = sites.find(([x,y]) => Math.hypot(x-b.x/SCALE,y-b.y/SCALE)<6);
-    if(!site)return [];
     const c=Math.cos(b.angle),s=Math.sin(b.angle);
     // 直橋下的舊路可能是彎的。只在建橋時量兩側最窄處，保留道路外緣的碰撞餘裕。
     let lo=-29,hi=29;
@@ -24,7 +22,7 @@ export function spans(r: Realm): Span[] {
       lo=Math.max(lo,offset-HALF.road*SCALE);
       hi=Math.min(hi,offset+HALF.road*SCALE);
     }
-    return [{...b,gate:site[2],c,s,lo,hi}];
+    return [{...b,c,s,lo,hi}];
   });
   cache.set(r,result);
   return result;

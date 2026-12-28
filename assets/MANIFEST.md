@@ -398,8 +398,8 @@
 | `maps/wayside/estuary-sketch.webp` | 五境行旅，河口圖亭 | 768×640 WebP，透明背景 | 117664 | `8b76f612eaefe8078e49adf6f179b1882d8fdf3e5f6a84ac53525613ff2aff72` | ImageGen 原創，ImageMagick 切圖轉檔，洛恩地景與觀察小圖 |
 | `maps/wayside/white-claw.webp` | 五境行旅，白鉗潮坪 | 768×640 WebP，透明背景 | 93590 | `a5e130d6c7129ac16006a64de923f0f1c3c420092fc432f9ae33bcf2acfbca9c` | ImageGen 原創，ImageMagick 切圖轉檔，洛恩地景與觀察小圖 |
 | `maps/wayside/turtle-lookout.webp` | 五境行旅，龜背望台 | 768×640 WebP，透明背景 | 97750 | `575fb254981a4e0855ad1b2ad90bb851aab406b7407fd3f7011398cc148f7e4b` | ImageGen 原創，ImageMagick 切圖轉檔，洛恩地景與觀察小圖 |
-| `maps/kingdom.webp` | 洛恩王國全圖，山影、河湖、道路與五十條小徑 | 2400×3360 WebP | 486480 | `8bfe0ef620fc007aec0805a9339fac186b6942b257e96285913a319786a37c09` | [Codex 原創製圖](map/atlas053/README.md) |
-| `maps/kingdom-height.webp` | 洛恩等高線圖，低地五十公尺、二百公尺起每二百公尺至六千公尺 | 2400×3360 WebP | 483294 | `07bf034752844bce03de4a642c7187063c389073f5580b60eb455caab133f1f1` | [Codex 原創製圖](map/atlas053/README.md) |
+| `maps/kingdom.webp` | 洛恩王國全圖，山影、河湖、道路與五十條小徑 | 2400×3360 WebP | 490340 | `b4e5fedf019b0b421867d51d2452ec13f33388bc3785a6d42c649e64158d672b` | [Codex 原創製圖](map/atlas053/README.md) |
+| `maps/kingdom-height.webp` | 洛恩等高線圖，低地五十公尺、二百公尺起每二百公尺至六千公尺 | 2400×3360 WebP | 483408 | `71784b47575cd542992fbe826f601404516be9d32fab212dd6d34ac651b1b1e7` | [Codex 原創製圖](map/atlas053/README.md) |
 | `nature074/plates/muntjac.webp` | 生態圖鑑・山羌 示意圖 | 362×362 WebP | 45548 | `8ec8e66252db53b089e30b6fef7a7ef1a53bef7b3da1e4acfad357ad7b7b85b1` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
 | `nature074/plates/paper-mulberry.webp` | 生態圖鑑・構樹 示意圖 | 362×362 WebP | 35778 | `d4367ba40a8f2b0ecbb8c2ce31e2800241cba2f671dd53fe6f9c95428e25cc64` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
 | `nature074/plates/civet.webp` | 生態圖鑑・白鼻心 示意圖 | 362×362 WebP | 44522 | `912d2c06fb687743b47d87357eac2b2f6604e6b917ce9e2de471ce9388708f8f` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
@@ -566,7 +566,7 @@
 | `maps/depth/old-ferry.webp` | 王國行走圖，舊渡口 | 1320×827 WebP，透明背景 | 401638 | `a8ef81606cde4e4e52e09c7dfa3b1d695098a52f142eb4032190eb952b58d48f` | ImageGen 原創，WebP 透明街廓。舊渡口，門檻、入口與燈位見 maps/boroughs/streets.ts。 |
 | `maps/depth/east-bridge.webp` | 王國行走圖，東橋遺址 | 356×312 WebP，透明背景 | 48566 | `97009de5550267f9b9924994a394d692cb009782b2d269bfb546f701835ffe1d` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，東橋遺址 |
 | `maps/depth/glass-lake.webp` | 王國行走圖，玻璃匠村 | 1200×768 WebP，透明背景 | 405246 | `08fd6a518cc56c2686247798f6338fd2ebf43dc2eb738b153f9f3352a35dab0b` | ImageGen 原創，WebP 透明街廓。玻璃匠村，門檻、入口與燈位見 maps/boroughs/streets.ts。 |
-| `maps/depth/knights.webp` | 王國行走圖，騎士校場 | 1376×902 WebP，透明背景 | 434072 | `e22811b63fe9f715eeedf2351b0d7d1c628f465e5be9a86542f7f18ae889b989` | ImageGen 原創，WebP 透明街廓。騎士校場，門檻、入口與燈位見 maps/boroughs/streets.ts。 |
+| `maps/depth/knights.webp` | 舊河原，騎士校場與石門 | 1536×1024 WebP，透明背景 | 483198 | `15f29f0e35182b026666e7650035c16151bb61e858763b501cdc5066122084bb` | ImageGen 原創，WebP 透明街廓。騎士校場，門檻、入口與燈位見 maps/boroughs/streets.ts。 |
 | `maps/depth/book-tower.webp` | 王國行走圖，書塔 | 348×386 WebP，透明背景 | 63808 | `37fb7f5678a84cc6a91cfcbceedcfafd56ba9a8f3d82578cea23ceb2cc79b6e6` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，書塔 |
 | `maps/depth/scale-tower.webp` | 王國行走圖，衡塔 | 362×386 WebP，透明背景 | 43724 | `c6a25dd3df48383db185edd633aef701fc285e9ded166bd83f03aeb9047fe7bf` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，衡塔 |
 | `maps/depth/star-tower.webp` | 王國行走圖，星塔 | 330×386 WebP，透明背景 | 37034 | `43bdc8ef5aefc093a3e48177631c947c2199a617c59d87d8a3e6599aa377a173` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，星塔 |
@@ -574,6 +574,7 @@
 | `map/roads074/posts/flag.webp` | 邊關小註，海角旗臺 | 368×357 WebP，透明背景 | 42534 | `78404777783fc5535db1463f7eacfe91c5ba4c6ac4804bfef776e4a187a25a8a` | ImageGen、ImageMagick，原創寫實微縮 |
 | `map/roads074/posts/arch.webp` | 邊關小註，三步石橋 | 362×368 WebP，透明背景 | 41180 | `374423764ae92bd582160c61b1df6e73e28b4356a799a637f8218d811f95e25c` | ImageGen、ImageMagick，原創寫實微縮 |
 | `map/roads074/posts/raft.webp` | 邊關小註，第二村竹筏 | 368×368 WebP，透明背景 | 42942 | `936b507ba367dae5146c5926ff77cdb18357c0027e800c0274835fb6e76f1585` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/roads074/posts/school-relay.webp` | 校場外的驛站與馬場 | 512×328 WebP，透明背景 | 52552 | `119f6be118418d4560d27f8bfde8cdf08e70be0be5c8d1e8fd001d62a386c91e` | ImageGen、ImageMagick，原創寫實微縮 |
 | `maps/depth/road-tower.webp` | 王國行走圖，路塔與塔院 | 512×640 WebP，透明背景 | 80918 | `1689cab68f2f3068d5c0c7eb84ffd25a4a0f6caef37350eb07030110547e4a06` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，路塔 |
 | `maps/stations/free-tea-a.webp` | 王國小站，奉茶亭，大陶壺與杯架 | 304×272 WebP，透明背景 | 27082 | `503330129e90cd848b81ce81275e670b5e9e843e7fb36544371cc0e427f7874f` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |
 | `maps/stations/free-tea-b.webp` | 王國小站，奉茶亭，倒茶圖案木牌 | 265×400 WebP，透明背景 | 39750 | `d9f1d5e8da0cabf303fa509e4158073ac45f1a15167da22a9d1076b33dc880cc` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |

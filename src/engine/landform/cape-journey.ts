@@ -14,7 +14,7 @@ export const throughVillage = [roadTower,villages[2]!,stoneBridge];
 
 // 六年級手札的兩種走法。碼頭在海灣東岸，最後一段接回月牙荒地的現行大道。
 export const pier: Pt = [701.5,1170];
-export const posts = [[739,1145],[770,1100],[810,1060],[856,1070]] as const;
+export const posts = [[739,1145],[764,1088.3],[810,1060],[856,1070]] as const;
 export const halts = [14,29,41,55,69,82,96] as const;
 export function coastWalks(road:readonly Pt[]){
   const land:Pt[]=[pier,[713,1160],posts[0]];

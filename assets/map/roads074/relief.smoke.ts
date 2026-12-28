@@ -90,3 +90,47 @@ test('路塔回內陸，從月牙荒地雙向實走，潮塔任務完成前仍�
     expect(closedTo(z,p)).toBeFalse();
   }finally{r.retreat(step);}
 });
+
+import { school, schoolGate, schoolFace } from '../../../src/engine/landform/school.ts';
+import { heights } from '../../../src/engine/landform/index.ts';
+
+test('騎士校場石門是唯一入口，舊落點與場外十二方均能繞去門口',()=>{
+  const openings:boolean[]=[];
+  for(let i=0;i<360;i++){
+    const a=i*Math.PI/180;
+    const p:Pt=[school[0]+5*Math.cos(a),school[1]+5*Math.sin(a)];
+    openings.push(paceOf(r.ground(...p))>0);
+    if(schoolFace(...p)>.5){
+      const safe=r.settle(...p);
+      expect(paceOf(r.ground(...safe))).toBeGreaterThan(0);
+      expect(d(safe,p)).toBeLessThan(3);
+    }
+  }
+  expect(openings.filter((v,i)=>v && !openings[(i+359)%360])).toHaveLength(1);
+  expect(r.verge(...schoolGate)).toBeLessThan(0);
+  for(let i=0;i<12;i++){
+    const a=i*Math.PI/6;
+    const from:Pt=[school[0]+9*Math.cos(a),school[1]+9*Math.sin(a)];
+    const way=r.route(from,school).filter((_,j)=>j%2===0);
+    expect(d(walk(from,[...way,school]),school)).toBeLessThan(.56);
+  }
+  expect(d(walk(school,[schoolGate,[769,1092]]),[769,1092])).toBeLessThan(.56);
+});
+
+test('校場內側雨水由石門流出，250 和 125 公尺兩種格網都沒有封閉窪地',()=>{
+  const z=heights().elevation;
+  for (const step of [1,.5]) {
+    const drained=new Set<string>(),queue:Pt[]=[[769,1092]];
+    for (let i=0;i<queue.length;i++) {
+      const p=queue[i]!;
+      for(const u of [-step,0,step]) for(const v of [-step,0,step]){
+        const q:Pt=[p[0]+u,p[1]+v];
+        if(d(q,school)>9 || drained.has(String(q)) || z(...q)<z(...p)) continue;
+        drained.add(String(q));
+        queue.push(q);
+      }
+    }
+    for(let dx=-3;dx<=3;dx+=step) for(let dy=-3;dy<=3;dy+=step)
+      if(Math.hypot(dx,dy)<=3)expect(drained.has(String([770+dx,1100+dy]))).toBeTrue();
+  }
+});

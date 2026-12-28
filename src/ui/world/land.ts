@@ -1,4 +1,6 @@
-import { villageCreek, raft } from '../../engine/landform/cape-journey.ts';
+import { habitatElevation } from '../../engine/landform/ecology.ts';
+import { groundCover, vegetationAt } from './vegetation.ts';
+import { raft } from '../../engine/landform/cape-journey.ts';
 import { reefs } from '../../engine/landform/reefs.ts';
 import { paintIsland } from './island.ts';
 import { onIsland } from '../../engine/landform/island.ts';
@@ -6,7 +8,8 @@ import { riparian } from './riparian.ts';
 import { outletPath, outletHalf } from '../../engine/landform/outlet.ts';
 import { shallows, mouth } from './riverbed.ts';
 import { paintBridgeBanks } from './bridge-banks.ts';
-import { channels, creekHalf } from '../../engine/landform/streams.ts';
+import { tributaries } from '../../engine/landform/tributaries.ts';
+import { channels, creekHalf, feeders, inCreek } from '../../engine/landform/streams.ts';
 import { reachAt } from '../../engine/landform/river.ts';
 import { paintPause } from '../../../assets/runtime/paintPause.ts';
 import { spans } from '../../../assets/map/kingdom048/segments.ts';
@@ -106,6 +109,8 @@ export class Ground {
   /** 腳印在這一塊裡的樹、岩與動物。會遮住人，所以不畫進地面 */
   scatter(i: number, j: number): Growth[] {
     const X = i * TILE, Y = j * TILE, out: Growth[] = [], put = (key: string, x: number, y: number, h: number, flip: boolean) => { const img = this.art[key]; if (img?.naturalWidth) {
+      // 校場內保留平地，岩壁與唯一入口交給專屬地貌處理。
+      if (h > 50 && hypot(x/S-770,y/S-1100) < 5.6) return;
       h = nativeSpan(h,img.height);
       out.push({ key, x, y, h, w: (h * img.width) / img.height, flip });
     } };
@@ -119,36 +124,42 @@ export class Ground {
         const x = base.x + side * (base.width * .43 + (n - 1) * 66 + 32 * t(1));
         const y = base.y - 66 - 95 * t(2);
         if (!mine(x, y) || !this.realm.dryLand(x / S, y / S, 1.2)) continue;
-        const look = LOOK[this.realm.biomeAt(x / S, y / S, .5)]!;
+        const look = vegetationAt(this.realm,x/S,y/S);
+        if (!look.trees.length || inCreek(x/S,y/S,1.2)) continue;
         const key = look.trees[Math.floor(t(3) * look.trees.length)]!;
         put(key, x, y, /rock|basalt|crag/.test(key) ? 72 + t(4) * 64 : 110 + t(4) * 115, side < 0);
       }
     }
     // 岸邊留給低矮的河岸植被。以世界座標判斷，避免相鄰圖塊對同一棵樹取捨不同。
     const onBank = (u: number, v: number, room: number) => {
-      const hit = channels.near(u, v, room + 1);
-      return (hit && hit.d < creekHalf[hit.line]! + room) || this.realm.rivers.near(u, v, HALF.river + room);
+      return inCreek(u,v,room) || this.realm.rivers.near(u, v, HALF.river + room);
     };
     this.grid(X, Y, 88, halo, (x, y, t) => {
       if (!mine(x, y) || cultivated(fields, x, y)) return;
       const u = x / S, v = y / S, g = this.realm.ground(u, v);
       if (onIsland(u,v) || onBank(u, v, 1.4)) return;
       if (g === '^') {
-        const cold = this.realm.biomes(u, v)[0]! > 0.4, key = t(3) < 0.2 ? (cold ? 'fir-snow' : 'cypress') : cold ? (t(4) < 0.16 ? 'crag' : 'snow-rock') : t(4) < 0.4 ? 'basalt' : 'crag';
+        const look = vegetationAt(this.realm,u,v);
+        const key = t(3) < .2 && look.trees.length ? look.trees[floor(t(7)*look.trees.length)]! :
+          habitatElevation(u,v) >= 2900 ? 'snow-rock' : t(4) < .4 ? 'basalt' : 'crag';
         return put(key, x, y, 118 + t(5) * 118, t(6) > 0.5);
       }
       if ((g !== '.' && g !== 't') || !this.open(u, v, 0.8)) return;
-      const verge = this.realm.verge(u, v, 3), look = LOOK[this.realm.biomeAt(u, v, t(7))]!, key = look.trees[floor(t(8) * look.trees.length)]!, stone = /rock|basalt|crag/.test(key), tall = stone ? 56 + t(9) * 74 : 132 + t(9) * 112;
+      const verge = this.realm.verge(u, v, 3), look = vegetationAt(this.realm,u,v);
+      if (!look.trees.length) return;
+      const tree = look.trees[floor(t(8) * look.trees.length)]!;
+      const key = tree === 'fir' && habitatElevation(u,v)>2550 && t(7)<.7 ? 'fir-snow' : tree, stone = /rock|basalt|crag/.test(key), tall = stone ? 56 + t(9) * 74 : 132 + t(9) * 112;
       if (verge < 0.45 + (tall / S) * 0.22 || t(3) > look.dense * (0.36 + this.belt(x, y)) || !this.realm.dryLand(u, v, 0.55)) return;
       put(key, x, y, tall, t(6) > 0.5);
     });
     this.grid(X, Y, 330, halo, (x, y, t) => {
       if (!mine(x, y) || t(3) > 0.4 || cultivated(fields, x, y)) return;
-      const u = x / S, v = y / S, g = this.realm.ground(u, v), b = this.realm.biomeAt(u, v, 0.5);
+      const u = x / S, v = y / S, g = this.realm.ground(u, v);
       if ((g !== '.' && g !== 't') || this.realm.verge(u, v, 2) < 0.6 || !this.open(u, v, 0.5)) return;
-      if (b === 1 || b === 3) put(t(4) > 0.5 ? 'night-heron' : 'leopard-cat', x, y, t(4) > 0.5 ? 38 : 36, t(5) > 0.5);
-      else if (b === 5 || b === 2) put('prop-sheep-gray', x, y, 36, t(5) > 0.5);
-      else if (b === 4 && this.realm.coast.near(u, v, 2.4)) put('otter', x, y, 28, t(5) > 0.5);
+      const {wildlife} = vegetationAt(this.realm,u,v);
+      if (!wildlife.length || inCreek(u,v,.45) || !this.realm.dryLand(u,v,.45)) return;
+      const animal = wildlife[floor(t(4)*wildlife.length)]!;
+      put(animal, x, y, animal === 'night-heron' ? 32 : 36, t(5) > .5);
     });
     // 百合從原圖單獨繪製，避免先縮進土面、坡度投影再縮放。每一塊最多幾叢。
     this.grid(X, Y, 106, halo, (x,y,t) => {
@@ -156,8 +167,8 @@ export class Ground {
       const u = x/S, v = y/S;
       const margin = this.realm.verge(u,v,4);
       if (margin < .95 || margin > 3.15 || !this.open(u,v,.25)) return;
-      const l = LOOK[this.realm.biomeAt(u,v,t(4))]!;
-      if (!l.low.includes('lily') || !this.realm.dryLand(u,v,.54)) return;
+      const l = vegetationAt(this.realm,u,v);
+      if (!l.low.includes('lily') || inCreek(u,v,.54) || !this.realm.dryLand(u,v,.54)) return;
       const ground = this.realm.ground(u,v);
       if (ground === '.' || ground === 't') put('lily',x,y,23+t(5)*10,t(6)>.5);
     });
@@ -166,7 +177,8 @@ export class Ground {
       if (!mine(x,y) || t(3) > .45 || cultivated(fields,x,y)) return;
       const u=x/S, v=y/S, margin=this.realm.verge(u,v,5);
       if (margin < .35 || onBank(u, v, .75) || this.realm.fade(u,v) > .02 || !this.open(u,v,.15)) return;
-      const look = LOOK[this.realm.biomeAt(u,v,t(4))]!;
+      const look = vegetationAt(this.realm,u,v);
+      if (!look.low.length) return;
       const key = look.low[Math.floor(t(5)*look.low.length)]!;
       if (key === 'lily' || t(3) > .17 + .43*this.belt(x,y)*look.lush) return;
       const terrain = this.realm.ground(u,v);
@@ -176,9 +188,11 @@ export class Ground {
       if (!img?.naturalWidth || margin*S < 6 + Math.hypot(height,height*img.width/img.height/2)) return;
       put(key,x,y,height,t(7)<.5);
     });
-    if (nearRoute(this.realm, X, Y, TILE, halo)) this.grid(X, Y, 49, halo, (x, y, t) => {
+    // 全部大道及小徑。以圖塊半對角加路肩距離粗篩，不看玩家鏡頭。
+    const reach = Math.SQRT2*(TILE/2+halo)/S + 3.3;
+    if (this.realm.verge((X+TILE/2)/S,(Y+TILE/2)/S,reach) < reach) this.grid(X, Y, 49, halo, (x, y, t) => {
       if (!mine(x,y) || t(3) > .65 || cultivated(fields,x,y)) return;
-      const plant = cluster(this.realm, x, y, LOOK, key => {
+      const plant = cluster(this.realm, x, y, key => {
         const img = this.art[key];
         return img?.naturalWidth ? img.width / img.height : 0;
       });
@@ -230,7 +244,7 @@ export class Ground {
 
     // ── 地面：先抓一張 64 像素一格的地貌分布，放大後當作柔邊的遮罩 ──
     const N = 10, step = TILE / 8, near: number[][] = [];
-    for (let b = 0; b < N; b++) for (let a = 0; a < N; a++) near.push(realm.biomes((X + (a - 0.5) * step) / S, (Y + (b - 0.5) * step) / S));
+    for (let b = 0; b < N; b++) for (let a = 0; a < N; a++) near.push(groundCover(realm,(X + (a - 0.5) * step) / S, (Y + (b - 0.5) * step) / S));
     const spread = (paint: (w: number[], k: number) => readonly [number, number, number, number]) => {
       this.mask.width = this.mask.height = N; const m = this.mask.getContext('2d')!, d = m.createImageData(N, N);
       near.forEach((w, k) => { const c = paint(w, k); d.data.set([c[0], c[1], c[2], c[3] * 255], k * 4); }); m.putImageData(d, 0, 0);
@@ -332,6 +346,15 @@ export class Ground {
       }
       this.along(channels,X,Y,17,(x,y,n,a,k)=>shallows(g,realm,wash,x,y,n,a,creekHalf[k]!*S));
     };
+    // 支流水面先畫，接著讓主河覆蓋河口的岸線；保留長測線跨地磚的連續性。
+    if (feeders.near(cx,cy,10)) {
+      for(const [i,{half}] of tributaries.entries()){
+        const p=strokes(feeders,X,Y,90,false,i), w=half*S*2;
+        line(p,'#42362248',w+12); line(p,'#92785298',w+8); line(p,'#dec898ad',w+4);
+        line(p,'#6eaaa2',w); line(p,'#316e7680',w*.68);
+      }
+      this.along(feeders,X,Y,20,(x,y,n,a,k)=>shallows(g,realm,wash,x,y,n,a,tributaries[k]!.half*S));
+    }
     if (realm.rivers.near(cx, cy, 12)) {
       const w = HALF.river * S * 2, river = strokes(realm.rivers, X, Y, 150), lake = realm.rivers.lines.at(-1)!, pond = new Path2D();
       const banks = (p: Path2D) => { line(p, '#42362238', w + 20); line(p, '#9278529c', w + 14); line(p, '#dec898ae', w + 8); };
@@ -360,15 +383,20 @@ export class Ground {
       if(tarn)this.ripples(g,X,Y,true);
     } else if (creek) { feeder(); }
     else if (realm.isLake(cx, cy) || onIsland(cx,cy)) { g.fillStyle = water; rect(); lakeGrain(); this.ripples(g, X, Y); }
+    // 夜泳客的原畫帶著水紋，僅在低地大河水面露頭。留出橋面與渡船航線。
+    if (realm.rivers.near(cx,cy,12)) this.grid(X,Y,150,64,(x,y,t)=>{
+      if (t(3) > .32) return;
+      const u=x/S, v=y/S;
+      if (!realm.rivers.near(u,v,.34) || habitatElevation(u,v) >= 900 || !realm.isLand(u,v) ||
+          realm.verge(u,v,3)<2 || realm.ground(u,v) !== '~' || !this.open(u,v,.6)) return;
+      const img=this.art.otter;
+      if (img?.naturalWidth) stamp('otter',x,y+8,42,42*img.height/img.width,t(4)>.5);
+    });
     if (creek) for(const sea of [false,true]) {
       const [u,v]=sea ? outletPath.at(-1)! : outletPath[0]!;
       if (abs(u-cx)<9 && abs(v-cy)<9) mouth(g,outletPath,outletHalf,sea);
     }
-    // 村旁淺灘沿用水文圖的測線。只在附近地磚畫，不改八座橋的喚名與碰撞。
-    if(cx>978 && cx<1091 && cy>1233 && cy<1266){
-      const p=new Path2D();
-      for(const [x,y] of villageCreek)p.lineTo(x*S,y*S);
-      line(p,'#654a3266',19); line(p,'#d4be91',15); line(p,'#6eaaa2',10); line(p,'#316e7680',5);
+    if(abs(cx-raft[0])<9 && abs(cy-raft[1])<9){
       const [x,y]=raft;
       wash(x*S,y*S,68,25,'#508e94',.82);
       wash(x*S,y*S,49,16,'#316977',.54);
@@ -426,7 +454,7 @@ export class Ground {
       // ground 已排除離路緣不到 0.12 的點，草地所需的 0.1 不必再次搜尋整片道路。
       const clear = (x: number, y: number) => { if (cultivated(fields, x, y)) return false; const c = realm.ground(x / S, y / S); return (c === '.' || c === 't') && !(coast && realm.coast.near(x / S, y / S, 0.5)); };
       this.grid(X, Y, 26, 42, (x, y, t) => {
-        const l = lookAt(x, y, t(9)); if (t(3) > 0.62 * l.lush || !clear(x, y)) return;
+        const l = lookAt(x, y, t(9)); if (t(3) > 0.62 * l.lush || habitatElevation(x/S,y/S)>=3000 || !clear(x, y)) return;
         const a = t(4) * 8 + 3; g.strokeStyle = t(5) > 0.52 ? l.dust + '62' : l.edge + '4b'; g.lineWidth = 0.9; g.beginPath();
         for (let k = 0; k < 4; k++) { const u = x + k * 1.5, lean = (t(13) - .5) * 9 + (l === LOOK[2] ? 6 : 0);
           g.moveTo(u, y); g.quadraticCurveTo(u + lean * .24, y - a * .53, u + lean + k * 2 - 3, y - a * (.42 + .64*t(6 + k))); }

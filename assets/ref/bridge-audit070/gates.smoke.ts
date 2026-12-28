@@ -11,8 +11,8 @@ import { surface } from '../../map/atlas/surface.ts';
 import { paceOf, SCALE } from '../../../src/engine/realm.ts';
 
 const r=realm().retreat(3);
-test('八座跨河橋，兩端擋第一次進入，喚名後雙向通行，橋上不揚塵',()=>{
-  expect(spans(r)).toHaveLength(8);
+test('十五座跨河橋，兩端擋第一次進入，喚名後雙向通行，橋上不揚塵',()=>{
+  expect(spans(r)).toHaveLength(15);
   for(const b of spans(r)){
     const pt=(u:number,v=0)=>({x:b.x+b.c*u-b.s*v,y:b.y+b.s*u+b.c*v});
     for(const sign of [-1,1]){
@@ -41,7 +41,7 @@ test('鎮內只在三座跨水橋喚名，碼頭、船和棧道除外',()=>{
 });
 test('每座單獨存檔。戰敗、退出不開橋，成功後讀檔與重試不會開另一座或結算劇情',()=>{
   const all=[...spans(r).map(b=>b.gate),...Object.values(towns)];
-  expect(bridgeFlags.size).toBe(11);
+  expect(bridgeFlags.size).toBe(18);
   const now=new Date();
   for(const bridge of all){
     const f:Fight={bridge:bridge!,foe:'bridge-colossus',script:null,object:null,next:null};
@@ -108,7 +108,7 @@ test('斜橋側邊接到乾岸也不能越過護欄，舊渡與繫鐘不再從�
   expect(drySides.has('bell')).toBe(true);
 });
 
-test('八座橋逐像素驗算兩側腳點，橋頭留接路的寬度，隊友與讀檔不會被推到水裡',()=>{
+test('十五座橋逐像素驗算兩側腳點，橋頭留接路的寬度，隊友與讀檔不會被推到水裡',()=>{
   for(const b of spans(r)){
     expect(b.hi-b.lo,b.gate.name).toBeGreaterThan(48);
     for(let u=-b.span/2;u<=b.span/2;u+=1)for(const side of [-1,1]){

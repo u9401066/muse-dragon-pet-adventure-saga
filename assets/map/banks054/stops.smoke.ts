@@ -19,9 +19,9 @@ test('各退霧階段，陸站仍接大道，航站仍在海面', () => {
   }
 });
 
-test('八處跨河橋頭與橋心皆能通行', () => {
+test('十五處跨河橋頭與橋心皆能通行', () => {
   const r = realm().retreat(4), bridges = bridgeSites(r);
-  expect(bridges.length).toBeGreaterThanOrEqual(8);
+  expect(bridges.length).toBe(15);
   for (const b of bridges) for (let n=-10; n<=10; n++) {
     const u = (b.x + n*b.span/20*Math.cos(b.angle))/S;
     const v = (b.y + n*b.span/20*Math.sin(b.angle))/S;

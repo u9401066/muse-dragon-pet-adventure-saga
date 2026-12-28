@@ -440,3 +440,10 @@ details.done { margin-top: 14px; } details.done summary { cursor: pointer; min-h
 .survey .ridge-controls input { width:100%; height:36px; display:block; margin:0; accent-color:#85412a; }
 .survey .ridge-controls button { min-height:44px; }
 .geo-book .peak-list summary { color:#73351b; }
+
+/* 地理誌的地名索引。長地名交給手機原生選單，圖只讀目前這一張。 */
+.geo-book .place-finder > div:first-child { display:grid; grid-template-columns:minmax(0,1fr) minmax(7em,37%); gap:6px; margin:8px 0 6px; }
+.place-finder input, .place-finder select { display:block; width:100%; min-width:0; box-sizing:border-box; min-height:44px; padding:5px; font:16px var(--kai); color:#392919; background:#fff9e8; border:1px solid #97683d; border-radius:5px; }
+.place-finder .place-art .plate { display:block; width:100%; height:clamp(120px,27vh,220px); object-fit:contain; margin:10px 0; }
+.place-finder .habitat { margin:8px 0; padding:8px 10px; color:#284638; border-left:3px solid #617847; background:#819b621c; }
+.place-finder .habitat p { margin:3px 0; }

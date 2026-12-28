@@ -1,3 +1,4 @@
+import { schoolGate } from '../../engine/landform/school.ts';
 import { decks } from '../../../assets/map/crossings070/deck.ts';
 import { inkedCanvas, lettered, mapFont } from './lettering.ts';
 import { TownPaths } from '../../../assets/map/footpaths/paths.ts';
@@ -95,7 +96,7 @@ function roomyWithoutRoad(realm: Realm, x: number, y: number, w: number, h: numb
 }
 
 /** 名字的上緣：地標寫在屋頂上方，路口故事寫在圖的下緣 */
-const nameTop = (f: Fixture, img: Phaser.GameObjects.Image): number => f.y + (f.gate ? -img.displayHeight - 32 : 4);
+const nameTop = (f: Fixture, img: Phaser.GameObjects.Image): number => f.y + (f.gate || f.key==='relief-knights' ? -img.displayHeight - 32 : 4);
 /** 立牌的圖框大多透明，照看得見的身形算：[半寬, 身高]。margin 讓名字不會在邊緣來回跳 */
 const BODY = { hero: [12, 46], guide: [15, 53], dragon: [26, 49], juvenile: [58, 104] } as const;
 function covers({ hero, guide, dragon }: Party, name: Phaser.GameObjects.Text, top: number, margin: number): boolean {
@@ -150,10 +151,10 @@ export class Country {
       if (tree?.height) this.span = Math.max(this.span, 122 * tree.width / tree.height + 8);
     }
     // 遠側與橋板壓在腳下，近側欄杆在隊伍前。長短沿河岸量，寬度保持固定。
-    for (const {x,y,angle,span} of this.ground.crossings) {
+    for (const {x,y,angle,span,gate} of this.ground.crossings) {
       const turn = Math.atan2(Math.sin(angle),Math.cos(angle));
       const a = Math.abs(turn)>Math.PI/2 ? turn-Math.sign(turn)*Math.PI : turn;
-      const stone = Math.abs(a)<.25, key = stone?'arch-span':'wood-span';
+      const stone = gate.material==='stone', key = stone?'arch-span':'wood-span';
       const picture = art[stone?'stone-bridge':'footbridge'] ?? art[stone?'footbridge':'stone-bridge'] ?? art['ground-cobble'] ?? art['ground-dirt']!;
       if (!scene.textures.exists(key)) {
         const deck = decks(picture,stone);
@@ -186,6 +187,12 @@ export class Country {
       const roomy = (px: number, py: number, half: number) => Math.min(...[-half, 0, half].map((d) => realm.verge((px + d) / S, py / S, 5))) - (taken.some(([a, b, h]) => Math.abs(a - px) < h + half && Math.abs(b - py) < 52) ? 9 : 0);
       const spot = (list: readonly (readonly [number, number])[], half: number): [number, number] => { const best = list.map(([dx, dy], i) => ({ dx, dy, v: Math.min(1.1, roomy(x + dx, y + dy, half)) - i * 0.05 })).sort((a, b) => b.v - a.v)[0]!; taken.push([x + best.dx, y + best.dy, half]); return [x + best.dx, y + best.dy]; };
       const key = block?.key ?? (big ? `relief-${big[0]}` : town![0]);
+      // 校場整圈是可行走的地景。以北門對準岔路，不套用民房退縮、引道、投影或遮擋。
+      if (block?.id === 'knights') {
+        this.fixtures.push({key, url: RELIEF[block.id]!, x: schoolGate[0]*S-block.dx,
+          y: schoolGate[1]*S-block.dy, width:block.width, label:()=>s.name, main:true});
+        continue;
+      }
       const [w, h] = sizes[key] ?? [250, 250], width = block?.width ?? big?.[1] ?? w * objectScale(key, h);
       const height = h * width / w;
       const [mx, my] = big?.[0] === 'castle' ? [x, y - 96] : setback(realm, x, y, width, height, sea);
@@ -390,7 +397,9 @@ export class Country {
       if (release) img.once('destroy', release);
       img.setScale(scale).setDepth(f.y - sill(f.key, img.displayHeight));
       // 有地基的建築已把接地陰影畫進地面，避免再疊一層放大的腳影。
-      const grounded = f.gate && this.ground.entries.some((e) => e.base?.x === f.x && e.base.y === f.y);
+      const field = f.key==='relief-knights';
+      if (field) img.setDisplaySize(boroughs.騎士校場!.width,boroughs.騎士校場!.height).setDepth(-4);
+      const grounded = field || f.gate && this.ground.entries.some((e) => e.base?.x === f.x && e.base.y === f.y);
       const view = scene.cameras.main.worldView;
       const late = loading && !warm && !this.still &&
         f.x + img.displayWidth / 2 + 40 >= view.x && f.x - img.displayWidth / 2 - 40 <= view.right &&
@@ -403,7 +412,7 @@ export class Country {
         if (way?.flatten) item.shade.displayHeight = width * .22;
         parts.push(item.shade);
       }
-      if (routeWeight(this.realm, f.x, f.y) > .1 && !way?.tall)
+      if (!field && routeWeight(this.realm, f.x, f.y) > .1 && !way?.tall)
         this.shadows.track(img, f.resident ? 'folk' : img.displayHeight > 112 ? 'house' : 'verge');
       this.write(f, item);
       this.built.set(f, item);
@@ -436,7 +445,7 @@ export class Country {
       this.sight.check(g); const sway = g.getData('sway') as number | null;
       if (!this.still && sway !== null) g.setRotation(Math.sin(time / 1300 + sway) * 0.011);
     }
-    for (const { img } of this.built.values()) this.sight.check(img);
+    for (const { img } of this.built.values()) if (img.depth>=0) this.sight.check(img);
     this.sight.paint();
   }
   destroy(): void { this.gone = true; this.edge.plan([], []); this.draft.keep([]); this.layout.clear(); this.groves.clear(); this.wanted.clear(); for (const k of [...this.tiles.keys()]) this.drop(k); this.built.clear(); this.local.clear(); }

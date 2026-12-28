@@ -1,0 +1,110 @@
+import { spans } from '../../assets/map/crossings070/bridges.ts';
+import stone from '../../assets/maps/depth/stone-bridge.webp';
+import plank from '../../assets/maps/depth/plank-bridge.webp';
+import { textures } from '../../assets/maps/depth/textures.ts';
+import { flagOf, towns, type Crossing } from '../content/crossings.ts';
+import { seaStops } from '../engine/ferry.ts';
+import { tarnCenter } from '../engine/landform/alpine.ts';
+import { brooks } from '../engine/landform/brooks.ts';
+import { defiles } from '../engine/landform/defiles.ts';
+import { channelAt, courseNames, courses, surveyStreams } from '../engine/landform/hydrograph.ts';
+import { islandPeak } from '../engine/landform/island.ts';
+import { ranges } from '../engine/landform/mountains.ts';
+import { feeders } from '../engine/landform/streams.ts';
+import { tributaries } from '../engine/landform/tributaries.ts';
+import { SCALE, type Pt } from '../engine/realm.ts';
+import type { SaveData } from '../save/types.ts';
+import { BACKDROP, STATION } from './art-list.ts';
+import { latLon } from '../engine/map.ts';
+import { kingdom, zones } from './content.ts';
+import { entries } from './nature/entries.ts';
+import { more } from './nature/more.ts';
+import { pictures } from './nature/pictures.ts';
+import { natureId } from './nature/trail.ts';
+import { lookedAt, pageAt, realm, roadPages, stampOf, taleAt } from './realm.ts';
+import { mapHint } from './terrain-notes.ts';
+
+export interface Place {
+  id:string;
+  kind:'城鎮'|'小站'|'橋渡'|'沿途見聞'|'山群'|'溪谷湖泊'|'自然觀察';
+  at:Pt;
+  name:string;
+  note:string;
+  image?:string|undefined;
+  chart?:'water'|'peaks';
+  keyword?:string;
+  answer?:string;
+}
+
+const builtIn:Record<string,string>={長明城:'castle',學徒庭:'practice',玻璃匠村:'glass-lake',騎士校場:'knights',燭匠街:'lantern-street'};
+const placesByName=new Map(zones.map(z=>[z.name,z.id]));
+const streams=[...brooks,...surveyStreams];
+export const ringNote='老一輩說，這裡掉過一顆星。騎士在圈裡練馬、擲矛。四周的土坡擋風，馬也不容易跑遠。雨一大，草地上就多了幾道淺淺的水溝。順著水溝走，能找到出口嗎？';
+
+// 城鎮沿用全圖的可見名單，故事和圖鑑只收親自讀過的。村子有些只有地標，沒有獨立場景。
+export function placeIndex(progress:SaveData['progress'], shown:readonly string[]):Place[] {
+  const r=realm(), flags=new Set(progress.flags), list:Place[]=[];
+  const visible=(p:Pt)=>!r.fade(...p);
+  const add=(p:Place)=>{if(visible(p.at))list.push(p);};
+  const bridge=(gate:Crossing,at:Pt,near:string,inside=false)=>{
+    const named=flags.has(flagOf(gate)), rock=gate.material==='stone';
+    const suffix=named||inside?'':'（北緯 '+latLon(kingdom,at).lat.toFixed(2)+'°）';
+    add({kind:'橋渡',id:'bridge:'+gate.id,at,name:near+'・'+(named?gate.name:'未喚名的'+(rock?'石橋':'木橋'))+suffix,
+      image:rock?stone:plank,chart:'water',
+      note:(named?'橋上刻著「'+gate.verse+'」。':'第一次過橋，要先喚回橋的名字。')+
+        (inside?'圖上標的是城鎮。進去後，再沿著水邊找橋。':'在橋上望向下游，水流向哪裡？')});
+  };
+  for(const {name,at} of r.stops){
+    const zone=placesByName.get(name);
+    if(zone && !shown.includes(name)) continue;
+    const id=builtIn[name]??zone;
+    add({kind:'城鎮',id:'town:'+name,name,at,image:id && (textures[id]??BACKDROP[id]),
+      ...(id==='knights'?{note:ringNote,answer:'草地往北微微傾斜。水順著坡往下流，從北偏西的缺口排出去。'}:{note:mapHint(at)})});
+    const gate=zone && towns[zone];
+    if(gate) bridge(gate,at,name,true);
+  }
+  for(const s of r.stations){
+    if(flags.has(stampOf(s.id)))add({kind:'小站',id:'station:'+s.id,name:s.name,at:s.isle??s.at,
+      note:s.isle?'沿著航線找這座小島。船要從哪一面靠岸？':mapHint(s.at),image:STATION[s.id]});
+  }
+  for(const b of spans(r)){
+    const at:Pt=[b.x/SCALE,b.y/SCALE];
+    const arm=feeders.near(...at,1);
+    bridge(b.gate,at,arm?tributaries[arm.line]!.name:channelAt(r,at)?.name??'大道');
+  }
+  for(const pier of seaStops(r)){
+    if(shown.includes(pier.destination))add({kind:'橋渡',id:'pier:'+pier.destination,name:'往'+pier.destination+'的碼頭',
+      at:[pier.x/SCALE,pier.y/SCALE],note:'找到木棧板，沿著它走到水邊。船離岸後，回頭看看海岸往哪邊彎。'});
+  }
+  const seen=(id:string)=>flags.has(lookedAt(id));
+  for(const p of roadPages){
+    if(seen(p.id)&&visible(p.art))add({kind:'沿途見聞',id:'page:'+p.id,name:p.name,at:p.at,image:p.url,
+      note:p.look+(p.note?' '+p.note:''),keyword:p.topic??''});
+  }
+  for(const spot of r.spots){
+    const tale=taleAt(spot);
+    if(tale && progress.story[tale.id]?.ending)add({kind:'沿途見聞',id:'tale:'+tale.id,name:tale.title,at:spot.at,note:tale.note});
+  }
+  for(const group of ranges)for(const p of group.peaks){
+    add({kind:'山群',id:'peak:'+p.at.join(),name:group.name+'・'+p.label,at:p.at,note:group.note,keyword:group.range,chart:'peaks'});
+  }
+  for(const d of defiles)add({kind:'溪谷湖泊',id:'pass:'+d.name,name:d.name,at:d.at,note:d.note});
+  const lines=courses(r);
+  const rivers=[...courseNames.map((name,i)=>({name,path:lines[i]!})),...streams];
+  for(const {name,path} of rivers){
+    // 不把霧中的河口名稱漏給上游。
+    if(!visible(path.at(-1)!))continue;
+    const at=path[Math.floor(path.length/2)]!;
+    add({kind:'溪谷湖泊',id:'river:'+name,name,at,chart:'water',note:'跟著箭頭往下游找。沿途有別條溪流進來嗎？'});
+  }
+  add({kind:'溪谷湖泊',id:'lake',name:'鏡湖',at:[298,1050],chart:'water',note:'看看西岸。山坡之間有一道缺口，湖水從那裡流出去。'});
+  add({kind:'溪谷湖泊',id:'island',name:'湖心島',at:islandPeak,chart:'water',note:'島頂海拔 68 公尺，湖面海拔 28 公尺。站在島頂，往下看湖面，相差多少公尺？'});
+  add({kind:'溪谷湖泊',id:'tarn',name:'銀脊冰斗湖',at:tarnCenter,chart:'water',note:'冰河在山裡磨出了一個像碗的凹地。雪融了，水就流進碗裡。'});
+  for(const e of [...entries,...more]){
+    const p=pageAt.get(seen(natureId(e.id))?natureId(e.id):e.page);
+    if(p && seen(p.id) && visible(p.art))add({kind:'自然觀察',id:'nature:'+e.id,name:e.name,at:p.at,
+      image:pictures[e.id]??p.url,keyword:e.habitat,
+      note:'洛恩見聞〈'+p.name+'〉。'+(pictures[e.id]?'':'圖中畫的是當地景物。')+'臺灣的'+e.habitat+'　'+e.fact+' '+e.observe});
+  }
+  return list;
+}

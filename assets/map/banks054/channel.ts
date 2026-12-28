@@ -95,7 +95,8 @@ export function bankGuard(r:Realm, leader:Feet, wall:(p:Feet)=>void) {
   const wet=waterAt(r);
   return (p:Feet) => {
     wall(p);
-    if (!wet(p.x/S,p.y/S)) return;
+    // 玩家與隊友站在橋面時，水在橋下。後續由橋欄的 align 校正隊形。
+    if (!wet(p.x/S,p.y/S) || r.verge(p.x/S,p.y/S,.2)<.12) return;
     const dx=p.x-leader.x, dy=p.y-leader.y;
     for (const a of [PI/4,-PI/4,PI/2,-PI/2,PI]) {
       const x=leader.x+dx*cos(a)-dy*sin(a), y=leader.y+dx*sin(a)+dy*cos(a);

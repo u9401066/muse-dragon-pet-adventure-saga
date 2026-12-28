@@ -121,7 +121,8 @@ export const header='距起點公里,水系,X,Y,夾角度,流量口徑,年均立
 // 遊戲橋面中心離實際路河交點可達 146 公尺。盤點和新路複查都用原路河心交點配對。
 const roadHits=(bins=original)=>routes.flatMap(r=>scan(r.path,bins).map(h=>({r,h})));
 export function namedBridges(existing=roadHits()){
-  return spans(world).map(b=>{
+  // 此表限有實測斷面模型的主河。新增橋另由 crossings070/active.smoke.ts 核對，不沿用主河的流量。
+  return spans(world).filter(b=>world.rivers.near(b.x/SCALE,b.y/SCALE,.3)).map(b=>{
     const p:Pt=[b.x/SCALE,b.y/SCALE];
     const hit=existing.filter(v=>v.h.seg.water.source==='河段').sort((u,v)=>distance(p,u.h.p)-distance(p,v.h.p))[0]!;
     if(distance(p,hit.h.p)>2)throw Error('找不到實際橋位 '+b.gate.name);
