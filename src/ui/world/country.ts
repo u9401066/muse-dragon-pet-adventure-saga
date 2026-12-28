@@ -6,7 +6,8 @@ import { habitatElevation } from '../../engine/landform/ecology.ts';
 import { sun } from '../../../assets/map/daylight/sun.ts';
 import { laidOn } from '../../../assets/map/daylight/weather.ts';
 import { seasonalTile } from './hinterland.ts';
-import { brow, covers as panels, hold, jots, visibleWildlife } from './link.ts';
+import { aloft, fading } from './aloft.ts';
+import { brow, buttons, covers as panels, hold, jots, visibleWildlife } from './link.ts';
 import { Tides } from './tides.ts';
 import { trackKingdom } from '../../../assets/runtime/monitor.ts';
 import { outlook } from './ridgeline.ts';
@@ -40,11 +41,12 @@ import { hangPicture, idOf, nursery, wayside, type Fixture, type Mark, type Stoc
 import { animalArt, watchAnimal } from './fauna.ts';
 import { district, LandImages } from './district.ts';
 import { footShade } from './walker.ts';
+import { Glade } from './glade.ts';
 
 type Image = Phaser.GameObjects.Image;
 const S = SCALE;
 export type { Mark, Tale } from './survey.ts';
-interface Landmark { court?: ReturnType<typeof terrace>; parts: Phaser.GameObjects.GameObject[]; img: Image; shade?: Image; name?: Phaser.GameObjects.Text; rise: number; /** 地名為了讓開孩子移了多少、讓開了沒有 */ shift?: number; aside?: boolean; /** 地名最高可以寫到畫面的哪裡 */ floor?: number | undefined }
+interface Landmark { court?: ReturnType<typeof terrace>; parts: Phaser.GameObjects.GameObject[]; img: Image; shade?: Image; name?: Phaser.GameObjects.Text; rise: number; /** 地名為了讓開孩子移了多少、讓開了沒有 */ shift?: number; aside?: boolean; /** 地名最高可以寫到畫面的哪裡 */ floor?: number | undefined; /** 為了讓開下面的按鈕移了多少 */ lift?: number }
 
 // 在長明城先解碼城門。首次使用或換鎮即放手，沿用地標原有的貼圖回收。
 let outside: { image?: HTMLImageElement; pending: Promise<HTMLImageElement | null> } | undefined;
@@ -82,11 +84,15 @@ export function ceiling(left: number, right: number, top: number, boxes: Iterabl
   return y;
 }
 
+/** 樹和岩石最高畫多高（像素）。和 assets/maps/turns/window.ts 的 canopy 往下多看的一樣 */
+const TALLEST = 244;
+
 export class Country {
   readonly plan: Survey;
   private readonly art: Art;
   readonly relief: Relief;
   private sight: Sight;
+  private glade: Glade;
   private ground: Ground;
   private term=sun.term;
   private laid=laidOn(sun);
@@ -125,7 +131,7 @@ export class Country {
     // 白霧又退了一步、換了大區或換了季節，先畫好的就不算數
     if (stock.plan !== plan || stock.term !== sun.term || laidOn({term:sun.term,story:stock.story??[]})!==laidOn(sun)) stock.clear(scene.textures);
     this.relief = plan.relief; this.ground = plan.ground; this.span = plan.span;
-    this.sight = new Sight(scene, party);
+    this.sight = new Sight(scene, party); this.glade = new Glade(still);
     this.paths = new TownPaths(realm);
     for (const [gate, dx] of plan.walls) this.paths.add(gate, dx);
     this.tides=new Tides(scene,realm,still);
@@ -449,7 +455,15 @@ export class Country {
   watch = (body: Phaser.GameObjects.Image, reach: number): (() => void) => this.sight.watch(body, reach);
   /** 眼前立著的樹和岩石 */
   feet = (): Image[] => { const v = this.scene.cameras.main.worldView; return [...this.groves.values()].flatMap((g) => g.images.filter((i) => i.depth > 0 && i.visible && i.displayWidth > 34 && Math.abs(i.x - v.centerX) < v.width / 2 + 60 && i.y > v.y && i.y < v.bottom + 40)); };
-  /** 樹梢隨風輕擺；遮擋只淡化在人物輪廓內 */
+  /** 可能蓋住這個人的樹和岩石：根在他腳邊到前面一棵樹高的那幾塊地裡，再加上另外立的大樹 */
+  private *standing({ x, depth }: { x: number; depth: number }): Generator<Image> {
+    const reach = this.span / 2;
+    for (let j = Math.floor(depth / TILE); j <= Math.floor((depth + TALLEST) / TILE); j++) for (let i = Math.floor((x - reach) / TILE); i <= Math.floor((x + reach) / TILE); i++)
+      for (const g of this.groves.get(`${i}/${j}`)?.images ?? []) if (g.depth > 0 && !this.animals.has(g)) yield g;
+    for (const [f, { img }] of this.built) if (this.woody(f)) yield img;
+  }
+  private woody = (f: Fixture): boolean => !!f.way?.tall && !!this.art[f.key];
+  /** 樹梢隨風輕擺；被擋住的人還會在樹前面描出輪廓 */
   /** halted：在時間停住的地方待了多久。樹從停住的那一刻接著晃。gust：強風，0 到 1，樹晃得大。rough：下雪或大風，鳥躲起來 */
   update(time: number, party: Party, halted = 0, gust = 0, rough = false): void {
     this.edge.step(this.plant, this.draft.start, this.resumeTile);
@@ -481,12 +495,16 @@ export class Country {
       const y = home + item.shift, push = view.y + ((item.floor ?? floor) + 3) / px - y;
       name.y = y + Math.max(0, push);
       if (push > 0) name.setAlpha(name.alpha * (1 - smooth(Math.max(0, Math.min(1, (push - Math.max(16, f.y - 58 - tall - home)) / 44)))));
+      const low = (name.y - view.y) * px, up = aloft({ left: at - half, right: at + half, top: low, bottom: low + tall * px }, buttons.values());
+      item.lift = item.lift === undefined || this.still ? up : item.lift + (up - item.lift) * ease;
+      if (item.lift > .5) name.setAlpha(name.alpha * fading(item.lift)).y -= item.lift / px;
     }
     // 與遠景共用同一條霧帶。樹根進入天際時，樹石、鳥獸、腳影和投影一同退到山後。
     const veil=outlook(view.centerX/S,view.centerY/S).weight;
     const sky=Math.min(.365*view.height,310);
     const dt = Math.min(100,this.scene.game.loop.delta);
     if(!hold.on && !this.still) this.animalTime+=dt;
+    this.glade.step(Math.min(50, dt), this.sight.bodies, (body) => this.standing(body));
     for (const trees of this.groves.values()) for (const g of trees.images) {
       if(g.depth===-6)continue;
       const distance=sky>0?(g.y-view.y)/sky:1;
@@ -499,13 +517,18 @@ export class Country {
         this.sight.check(g);
         continue;
       }
-      if(g.alpha!==alpha)g.setAlpha(alpha);
+      const clear=alpha*this.glade.of(g);
+      if(g.alpha!==clear)g.setAlpha(clear);
       this.sight.check(g);
       if (this.still || !g.visible) continue;
       const sway = g.getData('sway');
       if (typeof sway === 'number') g.setRotation(Math.sin((time - halted) / 1300 + sway) * 0.011 * (1 + 1.6 * gust));
     }
-    for (const { img } of this.built.values()) if (img.depth>=0) this.sight.check(img);
+    for (const [f, { img, rise }] of this.built) {
+      if (img.depth < 0) continue;
+      if (rise === 1 && this.woody(f)) img.setAlpha(this.glade.of(img));
+      this.sight.check(img);
+    }
     this.sight.paint();
   }
   destroy(): void { this.gone = true; this.edge.plan([], []); this.draft.keep([]); this.groves.clear(); this.wanted.clear(); for (const k of [...this.tiles.keys()]) this.drop(k); this.built.clear(); this.local.clear(); }

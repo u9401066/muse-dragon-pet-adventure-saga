@@ -1,3 +1,5 @@
+import { thin } from '../route-depth/thin.ts';
+
 /** 只根據目前在場的立牌判定，不從任務表猜測人物或寶箱。 */
 interface Figure { x: number; y: number; visible: boolean; depth: number }
 interface Screen { img: Figure; l: number; r: number; t: number; b: number }
@@ -30,8 +32,10 @@ export function overlaps(front: Figure, target: Figure) {
     try {
       const sheet = document.createElement('canvas');
       sheet.width = sheet.height = side;
-      const g = sheet.getContext('2d')!;
-      g.drawImage(f.source.image as CanvasImageSource,f.cutX,f.cutY,f.cutWidth,f.cutHeight,0,0,side,side);
+      const g = sheet.getContext('2d', { willReadFrequently: true })!;
+      // 大地圖的樹已經在背景縮好一份小的。有就用它，不必在主執行緒把整張原圖解開
+      const whole = f.source.image as CanvasImageSource & { width: number }, small = thin.get(whole), k = small ? small.width / whole.width : 1;
+      g.drawImage(small ?? whole,f.cutX*k,f.cutY*k,f.cutWidth*k,f.cutHeight*k,0,0,side,side);
       alpha = g.getImageData(0,0,side,side).data;
     } catch {
       // 在外部圖包不允許讀回畫素的情形，保守沿用外框。

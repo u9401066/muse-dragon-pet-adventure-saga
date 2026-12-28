@@ -28,6 +28,7 @@ interface Rule {
 }
 
 const RULES: Rule[] = [
+  { pattern: /^(src\/ui\/world\/(glade|aloft|country|ZoneScene)\.|assets\/map\/sightline\/view|tests\/sightline-map)/, label: '擋住人的樹與名字讓位', tests: ['./tests/sightline-map.smoke.ts'] },
   { pattern: /^(assets\/map\/(relief080|route-depth)|src\/ui\/world\/(land\.|range|ridgeline|gorge|country|KingdomScene|riverbed|tarn))/, label: '山谷投影', tests: ['./assets/map/relief080/range.smoke.ts','./assets/map/route-depth/depth.smoke.ts'] },
   { pattern: /^(src\/ui\/(nature\/|cleft-posts|realm\.)|tests\/nature-comparisons)/, label: '沿途對照', tests: ['./tests/nature-comparisons.smoke.ts'] },
   { pattern: /^(src\/(engine\/landform\/(channel|river)|ui\/world\/(land\.|land-art|district|shoals|foreshore|tides|meander|gorge|fauna|country|riverbed))|assets\/map\/(fauna083|relief080)|tests\/(fauna|channel))/, label: '河段與野生動物', tests: ['./tests/fauna.smoke.ts','./tests/channel.smoke.ts'] },
