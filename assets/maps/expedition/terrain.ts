@@ -240,12 +240,21 @@ function flow(g:Paint,r:number,x:number,y:number,w:number,h:number,t:number,low:
 }
 
 function paint(g: Paint, r: number, X: number, Y: number, images: Art) {
-  const z = r===0 && X<4096?foothill:zones[r]!, road = (x:number) => roadY(r,x);
+  const z = zones[r]!, road = (x:number) => roadY(r,x);
   const ends = branches(r).filter(p => abs(p.x-X-SIZE/2) < SIZE/2+720);
   const startX = X-12, startY = Y-12, endX = X+SIZE+12, endY = Y+SIZE+12;
   const bridges=crossings(r,X-630,X+SIZE+630);
   const stream=(cx:number,y:number)=>channel(r,cx,y);
-  const coast=r===4,river=r===3,snow=r===0 && X>=4096,side=coast?1:-1;
+  const coast=r===4,river=r===3,side=coast?1:-1;
+  // 在世界座標上混合雪線。若按分塊原點挑整組顏色，草地、車轍與溪水會在第八塊同步變色。
+  const biome=(x:number,n:number)=>r===0 && n>=snowline(x)?foothill:z;
+  const ink=(key:'edge'|'road'|'dust'|'water',alpha='')=>{
+    if(r!==0 || startX>=5350) return z[key]+alpha;
+    if(endX<=3100) return foothill[key]+alpha;
+    const mix=g.createLinearGradient(3100,0,5350,0);
+    mix.addColorStop(0,foothill[key]+alpha); mix.addColorStop(1,z[key]+alpha);
+    return mix;
+  };
   const bank=(x:number)=>coastAt(r,x);
   const wet = (x:number,y:number,margin=0) =>
     ((coast || river) && (y-bank(x))*side > -margin) ||
@@ -297,8 +306,8 @@ function paint(g: Paint, r: number, X: number, Y: number, images: Art) {
     mist.addColorStop(0,'#8ea8bf00');mist.addColorStop(1,alpine.tint);
     g.globalAlpha=1;g.fillStyle=mist;rect();g.restore();
   }
-  grid(118,275,(x,y,t)=>wash(x,y,124+t(3)*147,53+t(4)*106,t(5)>.55?z.shade:z.light));
-  grid(54,84,(x,y,t)=>wash(x,y,28+t(5)*55,18+t(6)*26,t(7)>.63?z.light:z.shade));
+  grid(118,275,(x,y,t)=>wash(x,y,124+t(3)*147,53+t(4)*106,t(5)>.55?biome(x,t(9)).shade:biome(x,t(9)).light));
+  grid(54,84,(x,y,t)=>wash(x,y,28+t(5)*55,18+t(6)*26,t(7)>.63?biome(x,t(9)).light:biome(x,t(9)).shade));
   const path=(vertical:boolean,from:number,to:number,step:number,f:(s:number)=>number)=>{
     const p=new Path2D();
     for(let s=floor(from/step)*step;s<=to+step;s+=step) {
@@ -306,7 +315,7 @@ function paint(g: Paint, r: number, X: number, Y: number, images: Art) {
     }
     return p;
   };
-  const line=(p:Path2D,color:string|CanvasPattern,width:number)=>{
+  const line=(p:Path2D,color:string|CanvasPattern|CanvasGradient,width:number)=>{
     g.lineWidth=width; g.strokeStyle=color; g.stroke(p);
   };
   g.lineJoin='round'; g.lineCap='round';
@@ -315,7 +324,7 @@ function paint(g: Paint, r: number, X: number, Y: number, images: Art) {
   for (const cx of bridges) {
     const water=path(true,startY-160,endY+160,9,y=>stream(cx,y)+3*sample(y,cx,17));
     line(water,'#382c1b61',115); line(water,'#ab9777',103); line(water,'#dfd7b3',96);
-    line(water,z.water,89);
+    line(water,ink('water'),89);
     // 深淺沿河床漸變，窄石灘的碎色打散岸線。
     for(let width=86;width>7;width-=6)line(water,'#15384e16',width);
     for(let y=floor((startY-96)/8)*8;y<endY+96;y+=8){
@@ -368,7 +377,7 @@ function paint(g: Paint, r: number, X: number, Y: number, images: Art) {
         const a=stream(cx,b)+d*(45+sample(v,d,51)*11);
         if ((sea && (b-bank(a))*side>0) || abs(road(a)-b)<53) continue;
         const width=21+sample(v,d,44)*22;
-        if (snow) stamp(sample(v,d,14)>.7?'rock-a':'rock-b',a,b,width*.6,width*.35,d<0);
+        if (r===0 && sample(v,d,74)<snowline(a)) stamp(sample(v,d,14)>.7?'rock-a':'rock-b',a,b,width*.6,width*.35,d<0);
         else {
           stamp('rock-a',a,b,width*.52,width*.26,d<0);
           if (sample(v,d,83)>.47) stamp(coast?'reed':'fern',a+d*4,b+2,width*.49,width*.46,d<0);
@@ -395,10 +404,10 @@ function paint(g: Paint, r: number, X: number, Y: number, images: Art) {
     lanes.push({p,width:45});
   }
   const soil=texture('ground-dirt','#c39a6d');
-  for(const l of lanes) { line(l.p,z.edge+'34',l.width+14); line(l.p,z.edge+'74',l.width+5); }
+  for(const l of lanes) { line(l.p,ink('edge','34'),l.width+14); line(l.p,ink('edge','74'),l.width+5); }
   for(const l of lanes) line(l.p,soil,l.width);
-  for(const l of lanes) line(l.p,z.road,l.width);
-  for(const l of lanes) line(l.p,z.dust+'24',l.width*.58);
+  for(const l of lanes) line(l.p,ink('road'),l.width);
+  for(const l of lanes) line(l.p,ink('dust','24'),l.width*.58);
   // 草叢切進路肩，車轍兩側隱約可見散落碎石。
   for(let x=X-36;x<=endX+36;x+=12) {
     const u=floor(x/12)*12;
@@ -407,16 +416,16 @@ function paint(g: Paint, r: number, X: number, Y: number, images: Art) {
     for(const d of [-1,1]){
       const a=sample(u,d,83), v=mid+d*(41*Math.hypot(1,slope)+7*a);
       if(a<.33) {
-        const key=z.low[floor(sample(u,d,551)*z.low.length)]!;
+        const {low}=biome(u,sample(u,d,552)),key=low[floor(sample(u,d,551)*low.length)]!;
         const w=7+sample(u,d,45)*15;
         stamp(key,u,v+w*.33,w,w*.73,d===1);
       }
-      if (a>.72) wash(u,v,19,8,z.edge+'69');
+      if (a>.72) wash(u,v,19,8,biome(u,a).edge+'69');
     }
   }
   for(const k of [-1,1]) {
     const rut=path(false,startX-40,endX+40,12,x=>road(x)+k*(16+sin(x/105)*1.6)+sample(x,r,841)*1.2);
-    line(rut,z.edge+'23',4); line(rut,z.dust+'42',1);
+    line(rut,ink('edge','23'),4); line(rut,ink('dust','42'),1);
   }
   grid(8,10,(x,y,t)=>{
     let edge=abs(abs(y-road(x))-40);
@@ -424,12 +433,12 @@ function paint(g: Paint, r: number, X: number, Y: number, images: Art) {
       edge=Math.min(edge,abs(abs(x-e.x)-23));
     if(edge>10 && (t(3)<.8||abs(y-road(x))>34))return;
     const w=.45+t(4)*2.5;
-    g.fillStyle=z.edge+'6d';g.beginPath();g.ellipse(x,y,w,.64*w,t(5),0,Math.PI*2);g.fill();
-    g.fillStyle=z.dust+'aa';g.fillRect(x-w*.6,y-.5*w,w,1);
+    g.fillStyle=biome(x,t(6)).edge+'6d';g.beginPath();g.ellipse(x,y,w,.64*w,t(5),0,Math.PI*2);g.fill();
+    g.fillStyle=biome(x,t(6)).dust+'aa';g.fillRect(x-w*.6,y-.5*w,w,1);
   });
   for(const cx of bridges){
     const cy=road(cx);
-    if (hasFalls(r,cx)) rockFace(g,images,snow,cx,cy);
+    if (hasFalls(r,cx)) rockFace(g,images,r===0 && snowline(cx)>.5,cx,cy);
     g.save();g.translate(cx,cy);g.rotate(Math.atan((road(cx+50)-road(cx-50))/100));
     // 柱腳從橋底深入水面。畫在橋圖後面，水花的位置與柱腳對齊。
     const d=river?-1:1,angle=Math.atan((road(cx+50)-road(cx-50))/100),gap=54/Math.cos(angle);
@@ -449,7 +458,7 @@ function paint(g: Paint, r: number, X: number, Y: number, images: Art) {
   grid(20,42,(x,y,t)=>{
     if(t(3)>.58 || wet(x,y,7) || near(x,y,0,0))return;
     const a=t(4)*8+3;
-    g.strokeStyle=t(5)>.52?z.dust+'91':z.edge+'63';g.lineWidth=.9;
+    g.strokeStyle=t(5)>.52?biome(x,t(9)).dust+'91':biome(x,t(9)).edge+'63';g.lineWidth=.9;
     g.beginPath();
     for(let k=0;k<4;k++){
       const u=x+k*2;
@@ -459,7 +468,7 @@ function paint(g: Paint, r: number, X: number, Y: number, images: Art) {
   });
   grid(46,70,(x,y,t)=>{
     if (t(3)>.11+belt(x,y)*.75 || wet(x,y,9) || near(x,y,6,11)) return;
-    const key=z.low[floor(t(4)*z.low.length)]!;
+    const {low}=biome(x,t(9)),key=low[floor(t(4)*low.length)]!;
     const w=9+t(5)*(key.startsWith('rock')?12:r===2?41:31);
     stamp(key,x,y,w,key.startsWith('rock') ? w*.6 : w*.85,r!==2&&t(6)>.55);
   });

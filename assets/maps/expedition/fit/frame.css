@@ -1,0 +1,13 @@
+/* 矮手機讓出地標的高度，保留 44 像素觸控區。 */
+@media (max-height: 710px) {
+  .phone .hud.long { padding: 6px 10px; }
+  .phone .hud.long p { gap: 5px; font-size: 15px; }
+  .phone .hud.long p span { font-size: 13px; }
+  .phone .hud.long .rail { margin: 6px 7px; }
+  .phone .hud.long .row { margin: 0; }
+  .phone .hud.long .row button { padding-block: 4px; min-height: 44px; }
+  .phone:has(.hud.long) .party { padding: 7px 9px; gap: 3px; }
+  .phone:has(.hud.long) .party .face { display: none; }
+  .phone:has(.hud.long) .party .who > span:last-child { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+  .phone:has(.hud.long) .party .who i { grid-column: 1 / -1; }
+}
