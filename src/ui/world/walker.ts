@@ -9,7 +9,7 @@ import type Phaser from 'phaser';
 import { Pause, type Attention } from '../../../assets/map/gestures/dragon/pause.ts';
 import { Poses } from '../../../assets/map/gestures/dragon/pose.ts';
 import { Skins } from '../../../assets/map/party/skins.ts';
-import { frameAt, stepTo, forgetBounds } from './gait.ts';
+import { frameAt, readyStride, stepTo, forgetBounds } from './gait.ts';
 import { Halo } from './halo.ts';
 import { attire } from './link.ts';
 import { SHEETS } from './props.ts';
@@ -74,6 +74,8 @@ export class Party {
   private dragonWent = 0;
   /** 站著不動多久（毫秒） */
   private rest = 0;
+  /** 離上一次趁閒畫步伐多久（毫秒） */
+  private spare = 0;
   private toward: [number, number] = [0, 1];
   private shades: Phaser.GameObjects.Image[];
   lift?: (x: number, y: number) => number;
@@ -190,6 +192,7 @@ export class Party {
     this.dragon.scaleY = this.dragon.scaleX * (this.still || held || ran ? 1 : 1 + Math.sin(this.scene.time.now / (pause.gesture === 'rest' ? 540 : 260)) * 0.02);
     if (attire.resting) { this.dragon.setVisible(false); this.shades[1]!.setVisible(false); }
     this.follow(dt);
+    this.warm(dt, held);
     [this.hero, this.dragon, this.guide].forEach((who, i) => {
       const rise = this.lift?.(who.x, who.y) ?? 0;
       if (this.lift && who.displayHeight) {
@@ -199,6 +202,16 @@ export class Party {
       }
       this.rings[i]!.update(who.x, who.y - 1 - rise, who.y - 2, i === 0, who.visible && who.alpha > 0.5, 0, this.ringStrength);
     });
+  }
+  /** 站著沒事的時候，把隊伍還沒畫的方向先畫好，一次一張，走到一半轉彎才不會頓一下。沒有跟在身邊的人不畫 */
+  private warm(dt: number, held: boolean): void {
+    if (this.still || held || this.rest < 800 || (this.spare += dt) < 250) return;
+    this.spare = 0;
+    const { hero, dragon, guide, skins } = this;
+    for (const [img, who] of [[hero, 'player'], [guide, skins.guide || 'sylvie'], [dragon, skins.pet || this.pet]] as const) {
+      if (!img.visible || !img.alpha) continue;
+      for (const view of ['-side', '', '-back']) if (readyStride(this.scene.textures, who + view)) return;
+    }
   }
   /** 希爾薇踩著走過的路跟上來，停在一步之外；離得近時不擠到孩子身上 */
   private follow(dt: number): void {

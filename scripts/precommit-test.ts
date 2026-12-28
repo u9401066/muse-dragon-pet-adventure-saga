@@ -105,6 +105,7 @@ const RULES: Rule[] = [
   { pattern: /^(scripts\/(publish-web|release|boot|build-demo|weight)|src\/ui\/(edition|Renewed|Outside|Sheets|useNotice|usePlay|packs|main-packs|Title)|src\/save\/(schema|types)|assets\/runtime\/steady|tests\/release)/, label: '開機與更新', tests: ['./tests/release.smoke.ts'] },
   // 走完整部作品要十來秒，只在改到「碰到什麼會演哪一段」的程式時跑；臺詞怎麼改都不影響
   { pattern: /^(src\/(engine\/(trigger|quest|retell|company)|ui\/aims)\.ts|tests\/trigger)/, label: '同一件事不演兩次', tests: ['./tests/trigger.smoke.ts'] },
+  { pattern: /^(src\/ui\/world\/(gait|walker)|assets\/map\/(party|folk066)\/|tests\/gait)/, label: '走路的步伐', tests: ['./tests/gait.smoke.ts'] },
   { pattern: /^(src\/(engine\/plots|content\/(plots|maps\/))|scripts\/check-quests|tests\/plots)/, label: '種一塊地', tests: ['./tests/plots.smoke.ts'] },
   { pattern: /^(src\/(engine\/(chart|closing|retell)|save\/(actions|schema|server|types)|ui\/(aims|content|realm)|content\/(schema|story\/ch-g0-|quests\/m7-(nine-oclock|last-shift|pick-up-the-pen)))|tests\/(chart|closing|coda))/, label: '地圖任務、闔書與尾聲', tests: ['./tests/chart.smoke.ts', './tests/closing.smoke.ts', './tests/coda.smoke.ts'] },
   { pattern: /^(src\/(engine\/(hearts|breath|growth|reach|study|made|foe)|save\/(actions|schema|server|types)|ui\/content|content\/(hearts|catalog|foes))|dev-saves\/midgame|tests\/(hearts|study|reach))/, label: '星星、複習與各科程度', tests: ['./tests/hearts.smoke.ts', './tests/study.smoke.ts', './tests/reach.smoke.ts'] },
@@ -116,7 +117,7 @@ const RULES: Rule[] = [
 /** 最久的一支：型別查完以後，接在那一條線上跑，另一條線不必等它 */
 const LONG = './tests/trigger.smoke.ts';
 /** 還沒登記在哪條規則裡、只有改到測試本身才會跑的。只可以變少：登記好就從這裡拿掉 */
-const LOOSE = new Set(`bank check-quests company crest curriculum docs ferry-motion gait layout notes react road sky voice`.split(/\s+/));
+const LOOSE = new Set(`bank check-quests company crest curriculum docs ferry-motion layout notes react road sky voice`.split(/\s+/));
 /** tests/ 裡沒有登記的測試：沒有登記，改壞了也沒有人知道 */
 const listed = new Set(RULES.flatMap((r) => r.tests));
 const stray = readdirSync('tests').filter((f) => /\.(smoke|edge)\.ts$/.test(f) && LOOSE.has(f.split('.')[0]!) === listed.has(`./tests/${f}`));

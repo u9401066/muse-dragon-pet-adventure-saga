@@ -1,7 +1,7 @@
 import { useWalk } from '../../../assets/map/folk066/originals.ts';
 import { fitOf, paint, STEPS } from '../../../assets/map/folk066/step.ts';
 import { apprenticeFrames } from '../../../assets/map/party/apprentice.ts';
-import { drawnFrames } from '../../../assets/map/party/frames/play.ts';
+import { drawnFrames, drawnKey } from '../../../assets/map/party/frames/play.ts';
 import { dragonStep } from '../../../assets/map/party/march.ts';
 /**
  * 同行角色優先使用八格原畫。其他角色與載圖期間的備援從立牌生成步伐。
@@ -93,6 +93,16 @@ export function strides(textures: Phaser.Textures.TextureManager, key: string, q
   // 格子裡只存身體附近的像素，但對齊方式和原圖完全一樣
   for (let i = 0; i < count; i++) tex.add(i, 0, (i % columns) * fw, Math.floor(i / columns) * fh, fw, fh)!.setTrim(W, H, b.x - PAD, b.y - PAD / 2, fw, fh);
   return name;
+}
+
+/**
+ * 還沒走到那個方向，就先把步伐畫好；回傳 true 是這一次真的畫了一張。
+ * 有手繪步伐的旅伴只等原畫，圖還在路上時不畫備援，免得白做一張。
+ */
+export function readyStride(textures: Phaser.Textures.TextureManager, key: string): boolean {
+  if (!textures.exists(key) || textures.exists(drawnKey(key))) return false;
+  if (key.startsWith('party-')) return !!drawnFrames(textures, key);
+  return !textures.exists(key + '~walk') && !!strides(textures, key);
 }
 
 type Pose = ReturnType<typeof pose>;
