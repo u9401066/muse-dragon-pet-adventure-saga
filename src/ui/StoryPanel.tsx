@@ -84,6 +84,9 @@ function ReadAloud({ id, text }: { id: string; text: string }) {
 }
 
 /** 書籤與字的大小。keep：記住讀到哪一段的代號；q：正在答第幾題；spot：答錯一次，翻到哪一段 */
+/** 燈語簿用小黑點隔開字，中間沒有空格。讓它在點和下一個字之間換行，字和點都不會從中間切開 */
+const dotted = (text: string) => text.replace(/●(?=[A-Za-z])/g, '●\u200b');
+
 export function Page({ node, grade = 3, ink, found, art, tale, sea, done, keep, q = 0, spot, esc, onDone }: { spot?: Spot | undefined; /** 自己就是一張的時候，返回和 Esc 等於按最下面的按鈕；有「先離開」的就不寫 */ esc?: boolean; /** 這一篇是寫給幾年級的 */ grade?: number; ink?: Ink | undefined; keep?: string | undefined; q?: number; found?: string | undefined; node: { title: string; text: string; glossary?: Term[] | undefined; hand?: Hand | undefined }; art?: string | undefined; tale?: boolean; sea?: Sea | undefined; done: string; onDone: () => void }) {
   const [beside, setBeside] = useState(!!sea?.open), zh = beside ? sea?.zh?.split('\n\n') : undefined;
   const [word, setWord] = useState<Term | null>(null);
@@ -111,7 +114,7 @@ export function Page({ node, grade = 3, ink, found, art, tale, sea, done, keep, 
       {sea && <div className="aids"><ReadAloud id={sea.key} text={gentleText(node.text)} />{sea.zh && <button type="button" className={beside ? 'quiet small on' : 'quiet small'} aria-pressed={beside} onClick={() => setBeside(!beside)}>中文對照</button>}</div>}
       <Veil ink={ink} text={gentleText(node.text)} art={plate} again={q > 0 || from > 0 || spot !== undefined}><div className="scroll" ref={box} onScroll={note} onLoadCapture={back} onPointerDown={() => { touched.current = true; }} onWheel={() => { touched.current = true; }}>
         {plate}
-        <Prose text={gentleText(node.text)} terms={(node.glossary ?? []).map(({word,meaning}) => ({word: gentleText(word), meaning: gentleText(meaning)}))} onWord={setWord} zh={zh} en={!!sea} letter={hand === 'letter'} grade={grade} />
+        <Prose text={dotted(gentleText(node.text))} terms={(node.glossary ?? []).map(({word,meaning}) => ({word: gentleText(word), meaning: gentleText(meaning)}))} onWord={setWord} zh={zh} en={!!sea} letter={hand === 'letter'} grade={grade} />
       </div></Veil>
       {word && <p className="gloss" role="status"><b>{word.word}</b>　{word.meaning}</p>}
       <button type="button" className="go" data-back={esc || undefined} onClick={onDone}>{done}</button>
@@ -144,7 +147,7 @@ export function Reading({ node, grade, ink, art, found, keep, translation, known
         if (log === 'first') onAnswer(q.id, given); else if (log) onAnswer(q.id, given, true);
         setPicked((p) => [...p, i]);
       }} />
-      <div className="told" role="status">{done ? <p className="why"><b>{right ? '答對了' : `一起看看為什麼。答案是：${gentleText(q.choices[q.answer]!)}`}</b>{gentleText(q.explanation)}</p>
+      <div className="told" role="status">{done ? <p className="why"><b>{right ? '答對了' : `一起看看為什麼。答案是：${gentleText(q.choices[q.answer]!)}`}</b>{dotted(gentleText(q.explanation))}</p>
         : missed > 0 && <p className="why">再想想。按「再讀一次文章」，{!spot ? '回去找一找。' : spot.by === 'answer' ? '會翻到答案附近的那一段。' : '會翻到題目說的那句話。'}</p>}</div>
       <div className="row">
         {!done && back}<button type="button" className="quiet again" {...again} onClick={() => setLetter(true)}>再讀一次文章</button>
@@ -189,7 +192,7 @@ function Testimony({ node, story, back, onDone }: { back: React.ReactNode; node:
           <button key={i} type="button" className={`choice${ok ? ' right' : no ? ' struck' : i === claim ? ' on' : ''}`} aria-pressed={i === claim} disabled={left === 0 || ok || no} onClick={() => pick(i)}>{quoted(c.text)}{ok && <b>{node.unmoved ? '問過了' : '說錯了，已經找到'}</b>}{no && <b>沒有說錯</b>}</button>); })}</div>
         {left > 0 && <><h3 ref={records} className={claim === null ? 'wait' : ''}><i>2</i>{claim === null ? '再點一張和它對不上的紀錄' : '哪一張紀錄和這句話對不上？'}</h3>
           {claim !== null && <blockquote>{quoted(node.claims[claim]!.text)}</blockquote>}
-          <div className="choices records">{node.evidence.map((e) => <button key={e.id} type="button" className={claim === null ? 'choice record wait' : 'choice record'} onClick={() => show(e.id)}><b className="name">{e.title}</b>{e.quote}</button>)}</div></>}
+          <div className="choices records">{node.evidence.map((e) => <button key={e.id} type="button" className={claim === null ? 'choice record wait' : 'choice record'} onClick={() => show(e.id)}><b className="name">{e.title}</b>{dotted(e.quote)}</button>)}</div></>}
       </div>
       {says && <p className="why" role="status">{says.hit && !node.unmoved && <ProofSeal speaker={node.speaker} />}{says.text}</p>}
       {left === 0 ? <button type="button" className="go" onClick={onDone}>接著聽下去</button> : back}

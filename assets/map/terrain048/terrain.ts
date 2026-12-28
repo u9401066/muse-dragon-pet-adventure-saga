@@ -14,8 +14,39 @@ export function surface(zone: Zone, rows: number) {
     cells.push(kind);
     kinds.add(kind);
   }
+  settle(zone, cells, stride);
   const is = (...allowed: Ground[]): Has => (c, r) => allowed.includes(cells[(r+1)*stride+c+1]!);
   return { is, kinds };
+}
+
+/**
+ * 零星的石頭和河床上的小塊，跟著旁邊的地面鋪。
+ * 岩盤的底色只留給連成一片的山壁（湊得出兩格見方）；一格兩格的石頭鋪了底色，圖蓋不滿，會露出一塊深色方格。
+ * 「=」離草地兩格以上會算成石板大廳，河床中間和夾在山壁裡的出口因此冒出幾格石板，太小的就改回泥地。
+ */
+function settle(zone: Zone, cells: Ground[], stride: number) {
+  const was = [...cells], ring = [-stride-1, -stride, -stride+1, -1, 1, stride-1, stride, stride+1];
+  const rock = (i: number) => was[i] === 'rock';
+  const inside = (i: number) => i%stride > 0 && i%stride < stride-1 && i >= stride && i < was.length-stride;
+  for (let i=0; i<was.length; i++) {
+    if (!inside(i)) continue;
+    if (rock(i)) {
+      if ([-1,1].some(a => [-stride,stride].some(b => rock(i+a) && rock(i+b) && rock(i+a+b)))) continue;
+      const near = new Map<Ground, number>();
+      // 崖外是雲，不是水面：崖邊的石頭跟著崖上的地走
+      for (const d of ring) if (!rock(i+d) && (zone.water !== 'mist' || was[i+d] !== 'water')) near.set(was[i+d]!, (near.get(was[i+d]!) ?? 0) + 1);
+      // 路邊的石頭站在草地（或雪地）上，不把泥路拉出一個方角；大半圍在泥裡的才算在溪床中間
+      if (near.has('grass') && near.get('dirt')! < 5) near.delete('dirt');
+      cells[i] = [...near].sort((a,b) => b[1]-a[1] || Number(b[0]==='grass')-Number(a[0]==='grass'))[0]?.[0] ?? 'rock';
+    }
+  }
+  const seen = new Set<number>();
+  for (let i=0; i<cells.length; i++) {
+    if (cells[i] !== 'flag' || seen.has(i) || !inside(i)) continue;
+    const patch = [i]; seen.add(i);
+    for (const j of patch) for (const d of [-1,1,-stride,stride]) if (cells[j+d] === 'flag' && !seen.has(j+d) && inside(j+d)) { seen.add(j+d); patch.push(j+d); }
+    if (patch.length <= 9 && patch.every(j => zone.rows[Math.floor(j/stride)-1]?.[j%stride-1] === '=')) for (const j of patch) cells[j] = 'dirt';
+  }
 }
 
 export function texture(g: Paint, tile: Tile, stretch = 1, depth = 1) {

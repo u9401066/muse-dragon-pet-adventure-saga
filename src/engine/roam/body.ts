@@ -78,8 +78,8 @@ export function move(b: Body, kid: Walker, dt: number, visible: boolean, under: 
     }
     case 'notice':
       if (visible) b.seen += dt;
-      // 孩子看到牠抬頭了才動身；一直沒進畫面就算了，不會從看不到的地方走過來
-      if (safe) quit(); else if (b.age >= TUNE.notice && b.seen >= (lesson ? TUNE.lesson.glance : TUNE.glance) - 1e-9) turn(b, 'come'); else if (b.age >= TUNE.patience + (lesson ? TUNE.lesson.glance : 0)) quit();
+      // 孩子看到牠抬頭了才動身；一直沒進畫面就算了，不會從看不到的地方走過來。時間到了卻正好露出來，就讓孩子看完，不會一露臉就轉身
+      if (safe) quit(); else if (b.age >= TUNE.notice && b.seen >= (lesson ? TUNE.lesson.glance : TUNE.glance) - 1e-9) turn(b, 'come'); else if (!(visible && b.seen > 0) && b.age >= TUNE.patience + (lesson ? TUNE.lesson.glance : 0)) quit();
       break;
     case 'come': {
       if (visible) b.seen += dt;

@@ -1,5 +1,6 @@
 import type { Zone } from '../../../src/content/schema.ts';
 import { TILE as T } from '../../../src/engine/map.ts';
+import { surface } from '../terrain048/terrain.ts';
 import { daylight, sun } from '../daylight/sun.ts';
 import type { Brushes } from './brush.ts';
 
@@ -18,12 +19,13 @@ export function paintWaterBed(g: CanvasRenderingContext2D, zone: Zone, side: num
   const rand = () => (seed = Math.imul(seed, 16807) >>> 0) / 4294967296;
 
   // 按水道的輪廓裁切。北岸留給泥岸的斷面，向左右和南側延伸到鏡頭邊界。
+  const stone = surface(zone, rows.length).is('water');
   const left = -side*T, span = (cols + 2*side)*T, top = start*T;
   g.save();
   g.beginPath();
   for (let r = start; r < bottom; r++) {
     for (let c = -side; c < cols + side; c++) {
-      if (at(c,r) !== '~') continue;
+      if (at(c,r) !== '~' && !(rows[r]?.[c] === '#' && stone(c,r))) continue;
       const north = at(c,r-1);
       const lip = north === '~' ? 0 : north === 'B' ? 8 : 10;
       g.rect(c*T,r*T+lip,T,T-lip);

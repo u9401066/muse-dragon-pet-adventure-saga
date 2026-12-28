@@ -21,6 +21,7 @@ import { fringe } from '../verge/fringe.ts';
 import { frosted, frosty } from '../verge/frost.ts';
 import { softenJoins } from '../sightline/paving.ts';
 import { paintWaterBed } from '../motion/water.ts';
+import { surface } from '../terrain048/terrain.ts';
 
 type Mark = [key: string, col: number, row: number, width: number];
 // 座標是物件底邊中央，用小數落在路肩或牆腳。野生動物只作遠景。
@@ -133,6 +134,8 @@ export function finishFloor<S extends Sheetlike>(el: S, zone: Zone, room: string
   // 巷道底色隨地景變化。碎石與淺溝已沿泥路外緣繪製。
   const sea=zone.water==='sea', low=edgesOf(zone);
   const limit = vergeOf(zone);
+  // 站在水裡的石頭，底下也是同一片水
+  const wet = surface(zone,h).is('water');
   const blocked = new Set(zone.objects.map(o=>o.at.join(',')));
   for (let r=0;r<h;r++) for(let c=0;c<w;c++) {
     const tile=at(c,r), x=c*T, y=r*T;
@@ -149,6 +152,7 @@ export function finishFloor<S extends Sheetlike>(el: S, zone: Zone, room: string
         if (size) stamp(id,px,py,size,.94,flip);
       }
     }
+    if (tile==='#' && zone.water!=='mist' && wet(c,r)) wash(x+26,y+24,52,42,sea?'#15516a9e':'#2066658f');
     if (tile==='T'||tile==='#') wash(x+33,y+42,48,22,snow?'#6f84a826':'#1e211e88');
     if (tile==='~' && zone.water!=='mist') {
       wash(x+26,y+24,52,42,sea?'#15516a9e':'#2066658f');

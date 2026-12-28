@@ -53,6 +53,8 @@ export class Herd {
   /** 不會開打的那幾隻，上一次點頭的時間 */
   private greeted = new Map<string, number>();
   private foggy = false;
+  /** 整本書第一次教怎麼躲的那一隻：頭上有箭頭、腳邊的圈畫在樹的前面，一眼就知道說的是誰 */
+  private taught: { key: string; g: Phaser.GameObjects.Graphics } | null = null;
   private slow = false; private lag = 0; private clock = 0;
   private off: () => void;
 
@@ -93,6 +95,7 @@ export class Herd {
 
     for (const a of this.actors.values()) a.live = false;
     for (const body of wild.roam.bodies.values()) this.body(body, x, y, chaser);
+    this.point(chaser);
     this.residents(x, y, view, held);
     this.farewell(secs, x, y, view, held);
     for (const [key, a] of this.actors) if (!a.live) { this.drop(a); this.actors.delete(key); }
@@ -109,6 +112,18 @@ export class Herd {
       red: alert ? (b === chaser ? 1 : 0.8) : b.mood === 'wander' && willing ? 0.45 : 0, nod: this.clock - (this.greeted.get(key) ?? -Infinity) });
     const m = b.mate;
     if (m) this.show({ key: `${b.nest.key}+${m.kind.id}`, id: m.kind.id, pose: 'blank', x: m.x, y: m.y, face: Math.abs(m.dx) > 1e-4 ? m.dx : b.x - m.x, moving: m.dx !== 0 || m.dy !== 0, red: 0 });
+  }
+  /** 指出旅伴正在說的那一隻。牠常常站在大樹中間，只有紅圈找不到；話說完了，也一直指到牠走開或開打 */
+  private point(b: Body | null): void {
+    const key = b && b.nest.key + b.kind.id;
+    if (this.taught && this.taught.key !== key) { this.taught.g.destroy(); this.taught = null; }
+    const a = key ? this.actors.get(key) : undefined;
+    if (!b || !key || !a?.img.visible || (!this.taught && !(this.wild.lesson && b.told))) return;
+    const { scene, still, lift } = this.stage, { g } = (this.taught ??= { key, g: scene.add.graphics().setDepth(LAYER.kingdom.over) });
+    const x = b.x * S, y = b.y * S - lift(b.x * S, b.y * S), top = y - a.img.displayHeight - 12 - (still ? 0 : 4 + 4 * Math.sin(this.clock * 5));
+    g.clear();
+    for (const [w, color, alpha] of [[8, 0x34220e, .55], [4, 0xffd9a0, 1]] as const) { g.lineStyle(w, color, alpha); outline(g, this.wild.kind(b.kind.id).kind, x, y, 42); }
+    for (const [r, color] of [[17, 0x34220e], [12, 0xff9484]] as const) g.fillStyle(color, 1).fillTriangle(x - r, top - r * 1.1, x + r, top - r * 1.1, x, top + r * .75);
   }
   /** 住下來的：顏色完整、沒有紅圈，走近有名牌、點個頭 */
   private residents(x: number, y: number, v: { left: number; right: number; top: number; bottom: number }, held: boolean): void {
@@ -231,7 +246,7 @@ export class Herd {
   private drop(a: Actor): void { a.off(); a.img.destroy(); a.shade.destroy(); a.ring?.destroy(); a.tag?.destroy(); }
   private clear(): void { for (const a of this.actors.values()) this.drop(a); this.actors.clear(); }
   private close(): void {
-    this.off(); this.clear(); for (const r of this.rings) r.g.destroy(); this.rings = [];
+    this.off(); this.clear(); for (const r of this.rings) r.g.destroy(); this.rings = []; this.taught?.g.destroy(); this.taught = null;
     this.wild.thanks.length = 0; this.wild.picture = null;
     if (this.chasing) emit('chase', false);
     if (this.friend) emit('friend', null);

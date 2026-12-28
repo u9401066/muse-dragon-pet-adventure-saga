@@ -1,5 +1,6 @@
 import type { Zone } from '../../../src/content/schema.ts';
 import { groundAt, TILE } from '../../../src/engine/map.ts';
+import { surface } from '../terrain048/terrain.ts';
 
 /** 只選已有道路中，石板接上泥路的位置。橋面、岸邊、牆腳都不跨越。 */
 export function joins(zone: Zone) {
@@ -22,7 +23,10 @@ export function joins(zone: Zone) {
 
 /** 在地面烘焙時加入踩鬆的碎石。每處固定種子，重進場景不換位置。 */
 export function softenJoins(g: CanvasRenderingContext2D, zone: Zone) {
+  const dirt = surface(zone, zone.rows.length).is('dirt');
   for (const {x,y,turn} of joins(zone)) {
+    // 改鋪泥地的幾格沒有石板邊
+    if (dirt(Math.floor((x+Math.cos(turn)*TILE/2)/TILE), Math.floor((y+Math.sin(turn)*TILE/2)/TILE))) continue;
     let seed = x * 167 + y;
     const random = () => (seed = Math.imul(seed, 16807) >>> 0) / 4294967296;
     g.save(); g.translate(x,y); g.rotate(turn);

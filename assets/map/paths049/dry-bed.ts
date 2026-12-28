@@ -15,7 +15,8 @@ export function dryBed(g:Paint,z:Zone) {
   };
   const earth=new Path2D();
   for(let r=1;r<35;r++)for(let c=10;c<=21;c++){
-    if(r!==17 && '.='.includes(z.rows[r]![c]!))earth.rect(c*T,r*T,T,T);
+    // 河床中間的石頭底下也是溪床，兩岸的山壁不算
+    if(r!==17 && (c>12&&c<21 ? '.=#' : '.=').includes(z.rows[r]![c]!))earth.rect(c*T,r*T,T,T);
   }
   g.save();g.clip(earth);
   const spine=(y:number)=>T*(15.95+1.16*Math.sin(y/258-.89)+.37*Math.sin(y/107));

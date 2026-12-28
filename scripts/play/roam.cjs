@@ -92,16 +92,26 @@ const WAYS = {
     k.check('設定關掉，牠不見了，話也收掉', !(await k.look()).all.length && !await line.count()); k.check('沒讀完，不算說過', !await told());
     await rate(2); k.check('再打開，下一隻抬頭', !!(await k.meet(true) || await k.meet(true))); await line.waitFor({timeout: 2000}).catch(() => {}); await k.shot('again'); k.check('再說一次', await line.count() === 1);
   }],
-  dodge: [() => {}, [14, 60], async k => {
+  // 離城鎮太近，躲著躲著就走進城門的保護範圍，牠會自己回家，看不出有沒有躲掉
+  dodge: [() => {}, [14, 90, 0, 24], async k => {
     const s = await k.meet(true); await k.shot('notice'); k.check(`沿路走時，${s?.chaser?.id ?? '沒有一隻'} 抬頭看見孩子`, !!s);
     const came = await k.until(10, s => s?.chaser?.mood === 'come' && Math.hypot(s.chaser.x - s.me[0], s.chaser.y - s.me[1]) < 4 && s); await k.shot('come'); k.check('牠自己走過來', !!came);
-    let fought = false, last = null, still = 0, turn = 0;
-    // 往牠的反方向走；前面是樹或水、走不動了，就和孩子一樣改往旁邊
+    let fought = false;
+    // 和孩子一樣看著路躲：八個方向裡挑走得過去、又離牠最遠的，不會自己走進河邊的死角
     const away = await k.until(16, async s => {
       if (s?.bout) return fought = true; if (!s?.chaser) return s;
-      still = last && Math.hypot(s.me[0] - last[0], s.me[1] - last[1]) < 0.02 ? still + 1 : 0; last = s.me;
-      if (still > 3) { still = 0; turn = turn > 0 ? -turn : 1 - turn; }
-      const a = Math.atan2(s.me[1] - s.chaser.y, s.me[0] - s.chaser.x) + turn * 1.2; await k.steer(Math.cos(a), Math.sin(a));
+      const [dx, dy] = await k.p.evaluate(([x, y, bx, by]) => {
+        let best = [0, 0], most = -Infinity;
+        for (let i = 0; i < 8; i++) {
+          const u = Math.cos(i * Math.PI / 4), v = Math.sin(i * Math.PI / 4); let clear = 0;
+          while (clear < 6 && window.wilds.land.at(x + u * (clear + .5), y + v * (clear + .5)).pace) clear += .5;
+          // 半路離牠多近也要算，不能從牠身上穿過去
+          const near = Math.min(...[.25, .5, 1].map(f => Math.hypot(x + u * clear * f - bx, y + v * clear * f - by) / (f < 1 ? .8 : 1)));
+          if (clear >= 1 && near > most) { most = near; best = [u, v]; }
+        }
+        return best;
+      }, [...s.me, s.chaser.x, s.chaser.y]);
+      await k.steer(dx, dy);
     });
     await k.stop(); await k.shot('away'); k.check('往旁邊走，躲開了', !!came && !!away && !fought && !await k.p.locator('.battle').count());
     k.check('躲的時候帶路沒有取消，放手後接回去', !!await k.until(6, async () => await k.b('停下').count()));
@@ -138,7 +148,8 @@ const WAYS = {
     const {at} = (await k.save()).player.mapPos, far = to => Math.hypot(at[0] - to[0], at[1] - to[1]); await k.shot('leave');
     k.check(`離開後站在石磨鎮外（${at}），不是打輸的地方（${me.map(Math.round)}）`, await pinned(k.p) > 0 && far(TOWN) < 6 && far(me) > 6);
   }],
-  camp: [d => { d.settings.time = 'off'; d.daily = {...d.daily, date: new Date(Date.now() + 288e5).toISOString().slice(0, 10), wild: {right: 0, wins: 0, lost: 2, easy: false, calm: false}}; }, [36, 140], async k => {
+  // 離每一座城鎮都超過 30 單位（TUNE.haven），輸了才是就地坐下
+  camp: [d => { d.settings.time = 'off'; d.daily = {...d.daily, date: new Date(Date.now() + 288e5).toISOString().slice(0, 10), wild: {right: 0, wins: 0, lost: 2, easy: false, calm: false}}; }, [36, 140, 0, 36], async k => {
     await k.meet(); await k.touched(); await k.stop(); await k.fight(false); await k.p.locator('.battle .desk > .go').click(); await k.wait(700); await k.shot('camp');
     k.check('離城鎮遠：就地坐下，可以接著走', await k.p.locator('.camp .go', {hasText: '接著走'}).count() === 1);
     await narrow(k, '接著走');

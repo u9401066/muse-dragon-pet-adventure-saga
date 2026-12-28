@@ -8,8 +8,9 @@ import { deckEdges } from './wood.ts';
 
 const zones = files.map(z => zoneSchema.parse(z));
 
-test('地板預查與實際地貌一致，包含地圖外沿、道路轉角與操作鈕下方', () => {
-  let checked=0;
+test('地板預查與實際地貌一致，只有零星石頭和河床上的幾格石板跟著旁邊鋪', () => {
+  let checked=0, stones=0;
+  const slabs:string[]=[];
   for (const zone of zones) {
     const {floor,high:rows}=outskirts(zone);
     const cols=floor.rows[0]!.length;
@@ -17,12 +18,23 @@ test('地板預查與實際地貌一致，包含地圖外沿、道路轉角與�
     const flags=[...kinds].map(kind=>({kind,has:is(kind)}));
     for (let r=-1;r<=rows;r++) for (let c=-1;c<=cols;c++) {
       const expected=groundAt(floor,c,r);
-      if (flags.some(f=>f.has(c,r)!==(f.kind===expected)) || !kinds.has(expected))
+      const drawn=flags.find(f=>f.has(c,r))?.kind;
+      if (drawn && drawn!==expected) {
+        const rock=(x:number,y:number)=>groundAt(floor,x,y)==='rock';
+        // 連成一片的山壁（兩格見方）一定要保留岩盤
+        const wall=[-1,1].some(a=>[-1,1].some(b=>rock(c+a,r)&&rock(c,r+b)&&rock(c+a,r+b)));
+        if (expected==='rock' && !wall) { stones++; continue; }
+        if (expected==='flag' && drawn==='dirt') { slabs.push(zone.id); continue; }
+      }
+      if (drawn!==expected || !kinds.has(expected))
         throw new Error(`${zone.id} (${c},${r}) 地貌應為 ${expected}`);
       checked++;
     }
   }
   expect(checked).toBeGreaterThan(30000);
+  expect(stones).toBeGreaterThan(200);
+  // 東橋的河床，和另外三處夾在山壁中間的出口
+  expect([...new Set(slabs)].sort()).toEqual(['cloud-pasture','east-bridge','road-tower','thunder-cliff']);
 });
 
 test('跨橋、轉向和上岸的通路不設外樑，只在臨水側伸出木樁', () => {

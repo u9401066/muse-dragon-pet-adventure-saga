@@ -26,14 +26,6 @@ function trail(g: Paint, c: number, end: number) {
 
 // 由關樓東角往南的界石留在路肩，止於封路橫柵前；只畫低矮、可跨過的石塊。
 function pass(g: Paint) {
-  const x = 14*TILE, y = 6*TILE;
-  g.fillStyle = '#60513b';
-  g.fillRect(x,y,5*TILE,TILE*1.15);
-  for(let j=0;j<4;j++)for(let i=0;i<10;i++){
-    g.fillStyle = (i+j)%2 ? '#987e5c' : '#a68f70';
-    g.fillRect(x+24*i+1,y+14*j+1,23,13);
-    g.fillStyle = '#e7cb989e'; g.fillRect(x+24*i+2,y+14*j+1,21,1);
-  }
   for (const [c,r] of [[19.1,8.85],[19.65,9.1],[20.06,9.64],[20.3,10.3],[20.45,11.18],[20.57,12.1],[20.62,12.82]] as const){
     const u=c*TILE, v=r*TILE;
     g.fillStyle='#2d1e134d'; g.beginPath();g.ellipse(u+3,v+2,10,4,.2,0,2*Math.PI);g.fill();

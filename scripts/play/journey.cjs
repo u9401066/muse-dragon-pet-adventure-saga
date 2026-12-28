@@ -62,10 +62,15 @@ if(process.env.VOLUME){const v=+process.env.VOLUME,d=await save();for(const s of
  for(const m of(process.env.PASSED??'').split(',').filter(Boolean))d.progress.flags.push(`part-${m}-read-${v}`);
  d.player.grade=v;for(let g=3;g<v;g++)for(const m of['one','two','three'])d.progress.flags.push(`part-${m}-read-${g}`);d.progress.flags.push('volume-'+v);await p.goto('about:blank');await p.goto(process.env.GAME);await p.evaluate(d=>localStorage.setItem('dragon-book-1',JSON.stringify(d)),d);await p.reload();await p.waitForTimeout(1500);await s()}
 const UNTIL='第'+['一','二','三'][+(process.env.PART||2)-1]+'部';
+// 六年級走到「第三部完」，書還沒讀完：長明城還有最後一幕，讀完才算走完
+const CODA='m6-beside-the-gate';let coda=false;
 const rounds={};let steps=0,follow=0,stuck=0,prev='',t0=Date.now();
 for(;steps<1200;steps++){
+ // 「翻到下一頁……」還蓋著，讀到的是上一個地方的按鈕
+ for(const w0=Date.now();/翻到下一頁/.test(await p.evaluate(()=>document.body.innerText))&&Date.now()-w0<45000;)await p.waitForTimeout(150);
+ if(coda&&await p.locator('.hud').count()&&(await save()).progress.story[CODA]?.ending){await s();console.log(id,'✓ 走完，含',CODA,steps,'步',Math.round((Date.now()-t0)/1000),'秒');await b.close();return}
  if(await p.locator('.sheet.part').count()){await s();const d=await save();console.log('結尾 ✓',await T('.sheet.part .powers'));console.log('小龍經驗',d.dragon.xp,d.dragon.stage,'希爾薇',d.sylvie.level,'銅幣',d.player.coins,'錯題',d.progress.wrongBook.length,'輸過',JSON.stringify(d.progress.losses));
-  const title=await T('.sheet.part h2');console.log('結尾頁',title,'｜',(await T('.sheet.part .soft')));await p.locator('.sheet.part .scroll').evaluate(e=>e.scrollTop=9999);await s();await p.locator('.sheet.part .go').click();await p.waitForTimeout(600);await s();if(!title.startsWith(UNTIL)&&title!=='全書完')continue;
+  const title=await T('.sheet.part h2');console.log('結尾頁',title,'｜',(await T('.sheet.part .soft')));await p.locator('.sheet.part .scroll').evaluate(e=>e.scrollTop=9999);await s();await p.locator('.sheet.part .go').click();await p.waitForTimeout(600);await s();if(!title.startsWith(UNTIL)&&title!=='全書完')continue;if(process.env.VOLUME==='6'&&UNTIL==='第三部'){coda=true;console.log('  第三部完，接著走',CODA);continue}
   console.log(id,'✓ 走完',steps,'步',Math.round((Date.now()-t0)/1000),'秒');await b.close();return}
  if(!(await p.locator('.hud').count())){if(!(await talk())){console.log('✗ 對話卡住');break}await p.waitForTimeout(500);continue}
  const hud=(await T('.hud')).replace(/\n/g,' ');const goal=hud.replace(/ ?約?.{0,8}公里.*| \d\d:\d\d.*/,'');rounds[goal]=(rounds[goal]??0)+1;if(rounds[goal]>60){console.log('✗ 一直回到同一步',goal);await s();break}if(hud!==prev){console.log(`[${steps}]`,hud);stuck=0;prev=hud}else if(++stuck>9){console.log('✗ 一直停在同一步');await s();break}
@@ -94,4 +99,4 @@ for(;steps<1200;steps++){
  if(!beat.trail&&act&&!(o&&act.includes('挖'))){await p.locator('.act:not(.up)').click();await p.waitForTimeout(400);continue}
  let ok=false;for(const[dx,dy]of[[0,1],[0,-1],[-1,0],[1,0],[1,1],[-1,1]]){await reopen({zone:zone.id,at:[(o.at[0]+(dx>0?(o.size?.[0]??1)-1:0)+dx)*48+24,(o.at[1]+dy)*48+24]});let a='';for(let w=0;w<16;w++){a=await T('.act:not(.up)');if(a)break;await p.waitForTimeout(250)}if(a.includes(o.name)||/挖|打開箱子/.test(a)){ok=true;break}}
  console.log('  循線索',o.name,ok?'找到':'✗ 找不到');if(!ok){await s();break}await p.locator('.act:not(.up)').click();await p.waitForTimeout(400)}
-console.log(id,'✗ 停在',prev);await s();await b.close()})().catch(e=>{console.log(id,'✗',String(e.stack).slice(0,900));process.exit(1)})
+console.log(id,'✗ 停在',prev);await s();await b.close();process.exit(1)})().catch(e=>{console.log(id,'✗',String(e.stack).slice(0,900));process.exit(1)})

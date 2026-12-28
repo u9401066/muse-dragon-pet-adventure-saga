@@ -24,7 +24,7 @@ export interface Step {
 }
 /** from 是世界像素，dx、dy 是王國座標；ferry 不給就不問船（世界暫停的時候） */
 export function walk(realm: Realm, walls: TownPaths, from: Readonly<Point>, dx: number, dy: number, may: (b: Crossing) => boolean,
-  ferry?: { boarding: Boarding; pushing: boolean; goal?: Pt | undefined }): Step {
+  ferry?: { boarding: Boarding; pushing: boolean; goal?: Pt | undefined; path?: readonly Pt[] }): Step {
   const x = from.x / S, y = from.y / S, step: Step = { ...walls.step(x, y, dx, dy), barred: false };
   if (step.x !== x || step.y !== y) {
     const next = { x: step.x * S, y: step.y * S };
@@ -35,7 +35,7 @@ export function walk(realm: Realm, walls: TownPaths, from: Readonly<Point>, dx: 
       step.x = next.x / S; step.y = next.y / S;
     }
   }
-  const offer = ferry?.boarding.step(realm, x, y, step, ferry.pushing, step.barred ? undefined : ferry.goal);
+  const offer = ferry?.boarding.step(realm, x, y, step, ferry.pushing, step.barred ? undefined : ferry.goal, ferry.path);
   if (offer) step.offer = offer;
   return step;
 }

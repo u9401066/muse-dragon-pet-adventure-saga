@@ -1,5 +1,6 @@
 import { TILE as T } from '../../../src/engine/map.ts';
 import type { Zone } from '../../../src/content/schema.ts';
+import { surface } from '../terrain048/terrain.ts';
 
 type G = CanvasRenderingContext2D;
 
@@ -37,10 +38,12 @@ function reef(g: G, z: Zone) {
   const wave = (x:number,y:number) => Math.sin(x*.073+y*.035)+Math.cos(x*.039-y*.064);
   const shelf = g.createLinearGradient(0,18*T,0,33*T);
   shelf.addColorStop(0,'#ab926f');shelf.addColorStop(.6,'#9d896d');shelf.addColorStop(1,'#7c7569');
+  // 礁上零星的石頭和船骸，底下也是礁面
+  const slab = surface(z,z.rows.length).is('flag');
   g.beginPath();
   for (let r=18;r<z.rows.length;r++) {
     const row = z.rows[r]!;
-    for (let c=0;c<row.length;c++) if (row[c]===':') g.rect(c*T,r*T,T,T);
+    for (let c=0;c<row.length;c++) if (row[c]===':' || (row[c]==='#' || row[c]==='H') && slab(c,r)) g.rect(c*T,r*T,T,T);
   }
   g.save();
   g.clip();

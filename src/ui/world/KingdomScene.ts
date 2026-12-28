@@ -334,7 +334,7 @@ export class KingdomScene extends Phaser.Scene {
     const want = hold.on ? { x: 0, y: 0 } : this.path.length ? this.steer() : stick;
     const go = assist ?? (still || this.path.length ? want : this.pace.toward(want.x, want.y, dt));
     const v = hold.on ? 0 : (STROLL * (1 + boots.pace) * dt) / 1000 / S;
-    const p = walk(realm, paths, this.party, go.x * v, go.y * v, mayPass, hold.on ? undefined : { boarding: this.boarding, pushing: pushed, goal: this.path.at(-1) }), { offer } = p;
+    const p = walk(realm, paths, this.party, go.x * v, go.y * v, mayPass, hold.on ? undefined : { boarding: this.boarding, pushing: pushed, goal: this.path.at(-1), path: this.path }), { offer } = p;
     if (p.barred) { this.halt(); this.pace.stop(); paths.release(); }
     if (p.entered) emit('hint', p.entered.gate.name);
     const sky = this.sky = skyAt(sun, p.x, p.y);

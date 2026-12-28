@@ -29,6 +29,18 @@ export function seaStops(realm: Realm) {
   return piers;
 }
 
+/** 要去的地方不在海灣裡時，說這條路真正會靠的下一個港：出了海，第一次踏上岸的地方最近的那一站 */
+function landing(realm: Realm, path: readonly Pt[]): string | undefined {
+  let sea = false;
+  for (const p of path) {
+    if (!realm.isLand(...p)) { sea = true; continue; }
+    if (!sea) continue;
+    const far = (s: { at: readonly [number, number] }) => Math.hypot(s.at[0] - p[0], s.at[1] - p[1]);
+    return [...realm.k.regions[bayOf(realm)]!.stops].reduce((a, b) => (far(b) < far(a) ? b : a)).name;
+  }
+  return undefined;
+}
+
 type Position = { x: number; y: number };
 export interface Passage {
   destination: string;
@@ -45,7 +57,8 @@ export class Boarding {
   private launch: Position | null = null;
   private declined = false;
 
-  step(realm: Realm, x: number, y: number, next: Position, pushing: boolean, goal?: Pt): Passage | undefined {
+  /** goal 是沿路走要去的地方，path 是還沒走的路點 */
+  step(realm: Realm, x: number, y: number, next: Position, pushing: boolean, goal?: Pt, path: readonly Pt[] = []): Passage | undefined {
     if (this.launch) {
       Object.assign(next, this.launch);
       this.launch = null;
@@ -74,7 +87,7 @@ export class Boarding {
         return;
       }
     }
-    const destination = target?.name ?? (island ? '三燈灣主航線' : pier.destination);
+    const destination = target?.name ?? (goal && landing(realm, path)) ?? (island ? '三燈灣主航線' : pier.destination);
     this.waiting = true;
     return { destination, guided: !!goal, choose: board => {
       if (!this.waiting) return;

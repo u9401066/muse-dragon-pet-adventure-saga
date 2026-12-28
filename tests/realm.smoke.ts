@@ -189,6 +189,21 @@ test('沿路走往返三燈港與潮塔，每趟只問一次，確認後能走�
   }
 });
 
+test('沿路走要去的地方不在海灣裡，碼頭問的是這條路真正會靠的港', () => {
+  const tower = kingdom.regions[4]!.stops[3]!, port = kingdom.regions[4]!.stops[0]!, road = kingdom.regions.flatMap((q) => q.stops).find((s) => s.name === '路塔')!;
+  const trip = new Boarding(), prompts: string[] = [], path = r.route(tower.at, road.at);
+  let [x, y] = tower.at;
+  path.forEach(([a, b], n) => {
+    for (let i = 0; i < 40 && !prompts.length && Math.hypot(a - x, b - y) > .15; i++) {
+      const d = Math.hypot(a - x, b - y), next = r.step(x, y, .07 * (a - x) / d, .07 * (b - y) / d);
+      const offer = trip.step(r, x, y, next, false, path.at(-1), path.slice(n));
+      if (offer) prompts.push(offer.destination);
+      ({ x, y } = next);
+    }
+  });
+  expect(prompts).toEqual([port.name]);
+});
+
 test('碼頭外的淺灘不能直接開船，島上仍可回航', () => {
   const world = realm().retreat(4);
   const prompts:string[] = [];

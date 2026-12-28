@@ -59,7 +59,9 @@ export function groundCover(r:Realm, x:number, y:number,term?:Term,lying=0) {
 // 林帶邊界隨固定的地點亂數錯開，過坡時兩種樹會混生。
 // 只在配置地磚時選一次。水岸、草場和背風乾坡都保留原有的低密度。
 export function canopy(stand:ReturnType<typeof vegetationAt>, z:number, roll:number, mix:number, snow=0) {
-  const base=stand.trees[Math.floor(roll*stand.trees.length)]!;
+  const pick=stand.trees[Math.floor(roll*stand.trees.length)]!;
+  // 雪線底下已經有一點雪的地方，不站樹蕨
+  const base=pick==='fern-tree' && snow>.08 ? 'cypress' : pick;
   const level=z+(mix-.5)*340;
   if(stand===vegetation.grove || stand===vegetation.meadow) {
     if(level<620 && roll<.29)return 'banyan';
@@ -76,12 +78,12 @@ export function canopy(stand:ReturnType<typeof vegetationAt>, z:number, roll:num
   if(stand===vegetation.frost || stand===vegetation.alpine)
     return snow>mix?'snow-rock':base==='snow-rock'?'crag':base;
   if(stand===vegetation.scrub) {
-    if(level<3200 && roll<.14)return snow>mix?'fir-snow':'fir';
+    if(level<3200 && roll<.14)return snow>mix*.5?'fir-snow':'fir';
     return base;
   }
   if(stand===vegetation.fir) {
     if(level>=2980 && roll<.3)return 'juniper';
-    if(base==='fir' && snow>mix)return 'fir-snow';
+    if(base==='fir' && snow>mix*.5)return 'fir-snow';
   }
   return base;
 }

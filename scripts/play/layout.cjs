@@ -79,12 +79,15 @@ if (require.main === module) {
       const see = async (t) => { await p.waitForTimeout(450); n++; bad += await inspect(p, `${at} ${t}`); if (process.env.SHOT) await p.screenshot({ path: `${width}${text}-${String(n).padStart(3, '0')}-${t}.png` }); };
       await p.goto(game); await p.evaluate((d) => localStorage.setItem('dragon-book-1', JSON.stringify(d)), d); await p.reload();
       await p.locator('.book .go').first().waitFor(); await see('封面');
-      const press = (t) => p.getByRole('button', { name: t }).first().click();
+      // 剛換上來、剛捲到的按鈕 0.4 秒內按到不算（防連點），每次都等一下再按
+      const press = async (t) => { const b = p.getByRole('button', { name: t }).first(); await b.scrollIntoViewIfNeeded(); await p.waitForTimeout(500); await b.click(); };
       await press('新遊戲'); await see('首頁-新遊戲'); await press('返回'); await press('讀取存檔'); await see('首頁-讀取'); await press('返回');
       await press('選單'); await see('首頁-選單'); await press('製作群與致謝'); await see('首頁-致謝'); await press('讀整本小說'); await see('首頁-先問'); await press('翻開小說');
       await p.locator('.ebook').waitFor(); await see('小說-目錄'); await p.locator('.ebook summary').first().click(); await see('小說-一章'); await p.locator('.ebook li button').first().click(); await p.locator('.ebook .says').first().waitFor(); await see('小說-內文');
       for (const f of [0.3, 0.7, 1]) { await p.evaluate((f) => { const e = document.querySelector('.ebook .scroll'); e.scrollTop = e.scrollHeight * f; }, f); await see('小說-捲動'); }
-      await press('目錄'); await press('闔上'); await press('返回'); await press('返回');
+      // 小說收起來以後，才按得到下面的「返回」
+      await press('目錄'); await press('闔上'); await p.locator('.ebook').waitFor({ state: 'detached' });
+      await press('返回'); await press('返回');
       await p.locator('.book .go').first().click(); await p.locator('canvas').first().waitFor(); await p.waitForTimeout(1500);
       for (let i = 0; i < 6; i++) { const b = p.getByRole('button', { name: /^(接著走|知道了|繼續|出發)$/ }).first(); if (!await b.isVisible().catch(() => false)) break; await see('開場'); await b.click(); await p.waitForTimeout(400); }
       await see('地圖');
