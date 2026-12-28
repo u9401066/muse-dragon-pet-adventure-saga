@@ -10,6 +10,7 @@ export const crowns: Readonly<Record<string, Crown>> = {
   'look-back-helm':      [.49, .65, .60, .01],
   'tunnel-leather-helm': [.49, .77, .76, 0],
   'clanging-helm':       [.49, .69, .73, -.02],
+  'queue-helm':          [.5, .72, .64, .085],
   'lanolin-felt-helm':   [.49, .74, .75, .02],
   'snow-rim-helm':       [.51, .65, .52, .03],
   'threshing-hat':       [.51, .66, .46, .07],

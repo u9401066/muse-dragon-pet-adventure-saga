@@ -13,6 +13,7 @@ import hat10 from './snow-rim-helm.webp';
 import hat11 from './snowpass-helm.webp';
 import hat12 from './threshing-hat.webp';
 import hat13 from './tunnel-leather-helm.webp';
+import queue from './queue-helm.webp';
 
 /** 左半是正面，右半是背面。側面沿用戰鬥圖。只讀身上這頂。 */
 const pairs: Readonly<Partial<Record<string,string>>> = {
@@ -30,5 +31,6 @@ const pairs: Readonly<Partial<Record<string,string>>> = {
   'snowpass-helm': hat11,
   'threshing-hat': hat12,
   'tunnel-leather-helm': hat13,
+  'queue-helm': queue,
 };
 export const hatPair = (id: string) => pairs[id] ?? pairs[inherits(id) ?? ''];

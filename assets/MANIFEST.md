@@ -582,7 +582,7 @@
 | `maps/depth/old-ferry.webp` | 王國行走圖，舊渡口 | 1320×827 WebP，透明背景 | 401638 | `a8ef81606cde4e4e52e09c7dfa3b1d695098a52f142eb4032190eb952b58d48f` | ImageGen 原創，WebP 透明街廓。舊渡口，門檻、入口與燈位見 maps/boroughs/streets.ts。 |
 | `maps/depth/east-bridge.webp` | 王國行走圖，東橋遺址 | 356×312 WebP，透明背景 | 48566 | `97009de5550267f9b9924994a394d692cb009782b2d269bfb546f701835ffe1d` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，東橋遺址 |
 | `maps/depth/glass-lake.webp` | 王國行走圖，玻璃匠村 | 1200×768 WebP，透明背景 | 405246 | `08fd6a518cc56c2686247798f6338fd2ebf43dc2eb738b153f9f3352a35dab0b` | ImageGen 原創，WebP 透明街廓。玻璃匠村，門檻、入口與燈位見 maps/boroughs/streets.ts。 |
-| `maps/depth/knights.webp` | 環形谷，騎士校場、古石拱與馬廄 | 1536×1024 WebP，透明背景 | 495830 | `ea9ef7982f98ea2bf29eb71f1a4ed1c47ec7437270650f080680c4e264010d76` | ImageGen 原創，WebP 透明街廓。騎士校場，門檻、入口與燈位見 maps/boroughs/streets.ts。 |
+| `maps/depth/knights.webp` | 環形谷，騎士校場、古石拱與馬廄 | 1536×1024 WebP，透明背景 | 493442 | `8c9610c822a57ef842e98a126d3c6cfece4363ba5b86fcf3df3efd55649ef23c` | ImageGen 原創及馬廄局部重繪，WebP 透明街廓。騎士校場改用兩捆繩紮乾草，門檻、入口與燈位見 maps/boroughs/streets.ts。 |
 | `maps/depth/book-tower.webp` | 王國行走圖，書塔 | 348×386 WebP，透明背景 | 63808 | `37fb7f5678a84cc6a91cfcbceedcfafd56ba9a8f3d82578cea23ceb2cc79b6e6` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，書塔 |
 | `maps/depth/scale-tower.webp` | 王國行走圖，衡塔 | 362×386 WebP，透明背景 | 43724 | `c6a25dd3df48383db185edd633aef701fc285e9ded166bd83f03aeb9047fe7bf` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，衡塔 |
 | `maps/depth/star-tower.webp` | 王國行走圖，星塔 | 330×386 WebP，透明背景 | 37034 | `43bdc8ef5aefc093a3e48177631c947c2199a617c59d87d8a3e6599aa377a173` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，星塔 |
@@ -5848,9 +5848,9 @@
 | `map/party/frames/road-3/road-3-front.webp` | 希爾薇・雨盔旅衣逐格步態，正面八格 | 1024×512 WebP，透明背景 | 107724 | `e37083aa566721515207b73693ed85690d5559cc1e7d8a5f0ab2efbfd4866c0a` | 本作專用。繪製工具未知：提交 65343a55（2026-12-26）與 `map/party/README.md` 只寫「逐格重製」，沒有寫用什麼畫的 |
 | `map/party/frames/road-3/road-3-side.webp` | 希爾薇・雨盔旅衣逐格步態，右側八格 | 1024×512 WebP，透明背景 | 111254 | `61c38d064d5242ee79dadcce697023d1fd7a18ebc319c0214f70c06e14fe257b` | 本作專用。繪製工具未知：提交 65343a55（2026-12-26）與 `map/party/README.md` 只寫「逐格重製」，沒有寫用什麼畫的 |
 | `map/party/frames/road-3/road-3-back.webp` | 希爾薇・雨盔旅衣逐格步態，背面八格 | 1024×512 WebP，透明背景 | 97570 | `adbbbdb377e787e03170174170a3552943862657ecd2acb1d3044e8bd9d6efa5` | 本作專用。繪製工具未知：提交 65343a55（2026-12-26）與 `map/party/README.md` 只寫「逐格重製」，沒有寫用什麼畫的 |
-| `map/party/frames/road-3-coat/road-3-coat-front.webp` | 希爾薇・旅衣逐格步態，正面八格 | 1024×512 WebP，透明背景 | 106456 | `0b9e67d95e51eeeee2e63c9ad42e0ffdac8e53c3afdd0a6981f22e410e2b48b9` | 本作專用。繪製工具未知：提交 65343a55（2026-12-26）與 `map/party/README.md` 只寫「逐格重製」，沒有寫用什麼畫的 |
+| `map/party/frames/road-3-coat/road-3-coat-front.webp` | 希爾薇・旅衣逐格步態，正面八格，紅帶在畫面左側 | 1024×512 WebP，透明背景 | 94706 | `1441b82a98606f51de3d927408728800cd743daf99f469c3549e50314b038369` | 本作專用。繪製工具未知：提交 65343a55（2026-12-26）與 `map/party/README.md` 只寫「逐格重製」，沒有寫用什麼畫的。此次由 Codex 沿用頭部畫格重新配準髮飾 |
 | `map/party/frames/road-3-coat/road-3-coat-side.webp` | 希爾薇・旅衣逐格步態，右側八格 | 1024×512 WebP，透明背景 | 113862 | `8d7ccf04e96e772c985fc99afb5bebe1b7cedfb225f2f4ce7b7e5ed2b304eb40` | 本作專用。繪製工具未知：提交 65343a55（2026-12-26）與 `map/party/README.md` 只寫「逐格重製」，沒有寫用什麼畫的 |
-| `map/party/frames/road-3-coat/road-3-coat-back.webp` | 希爾薇・旅衣逐格步態，背面八格 | 1024×512 WebP，透明背景 | 98858 | `2ed405922845bde8e7263b645fe56cb1b70b5d37de60dad88275837ec342b667` | 本作專用。繪製工具未知：提交 65343a55（2026-12-26）與 `map/party/README.md` 只寫「逐格重製」，沒有寫用什麼畫的 |
+| `map/party/frames/road-3-coat/road-3-coat-back.webp` | 希爾薇・旅衣逐格步態，背面八格，紅帶在畫面右側 | 1024×512 WebP，透明背景 | 86486 | `288565557a34c239a937864ba75aba7b65e1cf66d6e8e9140ba93c7132f05a22` | 本作專用。繪製工具未知：提交 65343a55（2026-12-26）與 `map/party/README.md` 只寫「逐格重製」，沒有寫用什麼畫的。此次由 Codex 沿用頭部畫格重新配準髮飾 |
 | `map/party/frames/road-3-helm/road-3-helm-front.webp` | 希爾薇・雨盔禮甲逐格步態，正面八格 | 1024×512 WebP，透明背景 | 121324 | `5b8060a890ac9513844c0c6fb773c41be8031b6c455833f87bef87f0f089d7a2` | 本作專用。繪製工具未知：提交 65343a55（2026-12-26）與 `map/party/README.md` 只寫「逐格重製」，沒有寫用什麼畫的 |
 | `map/party/frames/road-3-helm/road-3-helm-side.webp` | 希爾薇・雨盔禮甲逐格步態，右側八格 | 1024×512 WebP，透明背景 | 135996 | `4e756106020ddd4dd0e7d51531f0d1738049bf0897548b9a19a12c19dbaef134` | 本作專用。繪製工具未知：提交 65343a55（2026-12-26）與 `map/party/README.md` 只寫「逐格重製」，沒有寫用什麼畫的 |
 | `map/party/frames/road-3-helm/road-3-helm-back.webp` | 希爾薇・雨盔禮甲逐格步態，背面八格 | 1024×512 WebP，透明背景 | 109776 | `ac069052352886f1c771a9d998009efe9daac3ac42a9277deef67a1c23979490` | 本作專用。繪製工具未知：提交 65343a55（2026-12-26）與 `map/party/README.md` 只寫「逐格重製」，沒有寫用什麼畫的 |
@@ -6595,7 +6595,7 @@
 | `map/folk066/anno.webp` | 鎮民巡路三向各六格 | 1068×720 WebP | 138422 | `8aa9998a8689a195fbb5a31340e0299ba2e8e297dc72703c379c8ee386578e12` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
 | `map/folk066/apron.webp` | 鎮民巡路三向各六格 | 1008×648 WebP | 114780 | `a933ba646bf38df7ccb9329ef0552bd8e6727a34808fc118e4218ff7856f095a` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
 | `map/folk066/bess.webp` | 鎮民巡路三向各六格 | 1008×660 WebP | 149112 | `3bdba63141193506d50bd5e4976b96c66107950f3d8bd7426257c234c4e4c598` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
-| `map/folk066/bill.webp` | 鎮民巡路三向各六格 | 840×576 WebP | 99530 | `99aa8332769505475d73f566984df76670af181041cbc83fd5ab1d885a244c93` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `map/folk066/bill.webp` | 比爾巡路三向各六格，清除髮梢與鞋旁雜線，校正換腳 | 840×576 WebP，透明背景 | 101930 | `6954b16f84b8816e48eaf3d3e01f97115685ceaf19adc9f3311342bd1f856b33` | OpenAI ImageGen 原創，沿用原圖分格與腳點，由 Codex 重排、轉檔 |
 | `map/folk066/braid-girl.webp` | 鎮民巡路三向各六格 | 816×540 WebP | 95028 | `77bb2910eeadb8c33326e950d725ae30754fe2f5cd05c9b163d46e8e95176dc2` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
 | `map/folk066/bram.webp` | 鎮民巡路三向各六格 | 744×528 WebP | 157498 | `ee7d3677d5aad9d292780fd908e3786d47ee6165aa425f1c3cd7227c72673b7b` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
 | `map/folk066/bruno.webp` | 鎮民巡路三向各六格 | 1104×720 WebP | 166604 | `bcd31922877b2915d5a4571fac5d7ce1452b82d0eb384106e5bd07397cbf0737` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
@@ -6603,14 +6603,14 @@
 | `map/folk066/conrad.webp` | 鎮民巡路三向各六格 | 1056×672 WebP | 118464 | `f6c0fcebb9e33204cf102c9da7f7a1f316de7a33fe09d76d077d7f9d68da0328` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
 | `map/folk066/dorn.webp` | 鎮民巡路三向各六格 | 1140×732 WebP | 167210 | `bd5e30886a62847c2e7f24a6c17bd972253143d996d34a97cdc5e3c7543f482d` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
 | `map/folk066/dorrie.webp` | 鎮民巡路三向各六格 | 804×516 WebP | 92896 | `7bcf87d3a65a6143470b9590d4362b7917b92d96206aa8d8827a37424986944f` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
-| `map/folk066/dugan.webp` | 鎮民巡路三向各六格 | 1164×744 WebP | 172152 | `92e35aab9bedb0c9558ca4c553e5b5177afa3f8cf3875ac73db9bba8eb683287` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `map/folk066/dugan.webp` | 杜根巡路三向各六格，保留右腰馬蹄鐵，校正圍裙下的步伐 | 1164×744 WebP，透明背景 | 176344 | `bff339356a8f7a2d88d2631fd32a41b5924b07394234cdfd8ab799dff0270d64` | OpenAI ImageGen 原創，沿用原圖分格與腳點，由 Codex 重排、轉檔 |
 | `map/folk066/ewan.webp` | 鎮民巡路三向各六格 | 1080×696 WebP | 159042 | `744bf3f36ef544def9a0f6aafb6e264730e395bfb3691f9a0cceb68813a907b7` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
 | `map/folk066/ferryman.webp` | 鎮民巡路三向各六格 | 1140×696 WebP | 165552 | `69e348c09fb1f1ebbb2f80e49e4fdec3edb4bee9211502e2983fa4e50dda75d0` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
 | `map/folk066/flax.webp` | 鎮民巡路三向各六格 | 1032×684 WebP | 121104 | `883a969a78caae90d06d3290b65ddf321e157e4dcc86c11f7ee75d702e54117e` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
 | `map/folk066/glenn.webp` | 鎮民巡路三向各六格 | 1128×720 WebP | 236320 | `64206b9c24b04f86a7e03f29cc9326f3117229c2c24b827b8a56acf168e32f4c` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
 | `map/folk066/indigo.webp` | 鎮民巡路三向各六格 | 1020×660 WebP | 126108 | `6eabbd4695d7615c3d197751db5784e2162f90241ad8affd4fc16a3fa0beea94` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
 | `map/folk066/marin.webp` | 鎮民巡路三向各六格 | 1044×672 WebP | 162404 | `ad5fbf603ea1a5644478ab1a83011302c1286f5dd6dcb6540a7b6a2cec0c7e4c` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
-| `map/folk066/mira.webp` | 鎮民巡路三向各六格 | 864×564 WebP | 107750 | `f433cb9a6184e62d8800bdf528b7a3126f5a6386a4000cefd0a30ab6a54c53a2` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `map/folk066/mira.webp` | 米菈巡路三向各六格，提燈時雙腳輪流前伸 | 864×564 WebP，透明背景 | 110042 | `e88181dae3293cd0492366fdbe127278b9cccd00cb0180c7b43c33cbe00ad635` | OpenAI ImageGen 原創，沿用原圖分格與腳點，由 Codex 重排、轉檔 |
 | `map/folk066/molly.webp` | 鎮民巡路三向各六格 | 1044×660 WebP | 145764 | `077b0e7d0f64b0dc0ed77844da6fda88f20393e8b465f4bdee6db92fef8292ba` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
 | `map/folk066/nisha.webp` | 鎮民巡路三向各六格 | 864×564 WebP | 91518 | `1ccf740f6303715cd3dff160bdc7b75169b5de9656267dbfe033d759cc73b956` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
 | `map/folk066/ochre.webp` | 鎮民巡路三向各六格 | 816×528 WebP | 78976 | `fbbe3417c281413d3ae22f3fc8bc0de391ed5f03e36448afcee856d817990dfa` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
@@ -6618,7 +6618,7 @@
 | `map/folk066/rose.webp` | 鎮民巡路三向各六格 | 984×660 WebP | 227090 | `c0b0c242b08fc02cffebe2bb2d1ba466fbbb98e0f1b0378d7358e61c68fa4821` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
 | `map/folk066/ruben.webp` | 鎮民巡路三向各六格 | 1116×696 WebP | 136726 | `2376c2296ed695cd6a28c8fbd654ba058458aefeb5c5c560c8c89e643352698e` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
 | `map/folk066/shepherd.webp` | 鎮民巡路三向各六格 | 984×660 WebP | 160360 | `7659ff49d80008b20136ae7fe740ff9b498cea97278b7f3b9e82adf37b497f2f` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
-| `map/folk066/shipwright.webp` | 鎮民巡路三向各六格 | 1176×672 WebP | 158636 | `a15e9c7d53a0ab118a03e6e676521068237d40c84bf16ae0db4f4cb782babf15` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `map/folk066/shipwright.webp` | 船匠巡路三向各六格，右手舉鐵釘，左手隨步伐擺動 | 1176×672 WebP，透明背景 | 206844 | `01bfc54fa8d7a264ad20d97c0b15335170beac3a4c3f0d275f09595d21f9c5a3` | OpenAI ImageGen 原創，依原角色補繪右手持釘側身，沿用原圖分格與腳點，由 Codex 重排、轉檔 |
 | `map/wheel055/loose.webp` | 石磨鎮水車初訪，裂板拍水 | 640×320 WebP | 76612 | `8df27d4543cab86eeec2c6188f654df501f1eafb0e4d64afe59e773864323845` | Codex 以 ImageGen 原創，依遊戲劇情繪製並轉為 WebP |
 | `map/wheel055/mended.webp` | 石磨鎮水車回訪，換上淺色新木板 | 640×320 WebP | 75540 | `e9b458fb3e05c07d4d84ece53d7d6e59b92f3b89603e2b2ece19daa3109b16f8` | Codex 以 ImageGen 原創，依遊戲劇情繪製並轉為 WebP |
 | `map/streets/common/folk-01.webp` | 街坊閒聊 | 192×111 WebP | 8080 | `ba09138fca440340e5fdc16eb09551edd3c4eb282e46621ccd7338c12162f332` | OpenAI ImageGen 原創，提示詞見 [街景 folk](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
@@ -6974,6 +6974,30 @@ OpenAI ImageGen 原創，Sharp 分切與編碼。六件鎧甲依序為正面、�
 | `map/party/caps/snowpass-helm.webp` | 晒麥草帽（正面、背面） | 192×96 WebP | 4904 | `fb36ad77f7205c9d05c07308c09afbf75be9c91cab36648cfa5c3be1e786f9c4` |
 | `map/party/caps/threshing-hat.webp` | 晒麥草帽（正面、背面） | 192×96 WebP | 6062 | `a8570411abc94649c9631170a4436d8034b8ef023bf9f3a2b76a8892065a35b0` |
 | `map/party/caps/tunnel-leather-helm.webp` | 坑道硬皮盔（正面、背面） | 192×96 WebP | 4626 | `b04b55d2f959f47b7111429db94f9e853166e800bcb7c56feb1354b18d74cec2` |
+| `map/height074/atlas/sketch/0.webp` | 手札與地理誌・銀脊等高線圖 | 960×960 WebP | 25656 | `1e853e0c6f7fef3473f05bb2a27dfc91c3c9670cf568443bd866a39b8b719503` | [洛恩王國自製高程圖](map/height074/atlas/ranges.md) |
+| `map/height074/atlas/sketch/1.webp` | 手札與地理誌・玉山群峰等高線圖 | 960×960 WebP | 46712 | `9f977e6ca35744f070fa59e5a62446e42aa5a4a4baeac09d60455d72fa3e553d` | [Mapzen Terrain Tiles 高程重繪，詳圖源與署名](map/height074/atlas/ranges.md) |
+| `map/height074/atlas/sketch/2.webp` | 手札與地理誌・合歡山等高線圖 | 960×960 WebP | 41774 | `e3aa6cd424bc14ef59d57974e25afab978cca6fcf4c447b7c5e970e53d293d98` | [Mapzen Terrain Tiles 高程重繪，詳圖源與署名](map/height074/atlas/ranges.md) |
+| `map/height074/atlas/sketch/3.webp` | 手札與地理誌・奇萊山等高線圖 | 960×960 WebP | 44892 | `f196d583dfedd2152781b489264a197feef86988f6463ecd8f56743ac9b456e0` | [Mapzen Terrain Tiles 高程重繪，詳圖源與署名](map/height074/atlas/ranges.md) |
+| `map/height074/atlas/sketch/4.webp` | 手札與地理誌・雪山等高線圖 | 960×960 WebP | 47436 | `7e349ced58f5f154e91f933207ade1f3a91aaebb7c8631345050b2dd8d00ed05` | [Mapzen Terrain Tiles 高程重繪，詳圖源與署名](map/height074/atlas/ranges.md) |
+| `map/height074/atlas/sketch/5.webp` | 手札與地理誌・馬博拉斯山等高線圖 | 960×960 WebP | 47544 | `88bea927f58747e2c45d1aec2491fcff3797f8a9a2a6ba33374ff597c39fd0d8` | [Mapzen Terrain Tiles 高程重繪，詳圖源與署名](map/height074/atlas/ranges.md) |
+| `map/height074/atlas/sketch/6.webp` | 手札與地理誌・關山等高線圖 | 960×960 WebP | 45082 | `c41fbb2ac938526f409c5418cbe4dc4039148ba70059d164d78c7abc9b839243` | [Mapzen Terrain Tiles 高程重繪，詳圖源與署名](map/height074/atlas/ranges.md) |
+| `map/height074/atlas/sketch/7.webp` | 手札與地理誌・大劍山等高線圖 | 960×960 WebP | 47100 | `481c10fdf8ce469ac265727e1b5c04aac56b3eff78d8a8114df7db973cbb329c` | [Mapzen Terrain Tiles 高程重繪，詳圖源與署名](map/height074/atlas/ranges.md) |
+| `map/height074/atlas/sketch/8.webp` | 手札與地理誌・品田山等高線圖 | 960×960 WebP | 46494 | `7b7d618a8015f349f28ec75e9a4d18b1a4229a12a746d885b251eee0232ab08a` | [Mapzen Terrain Tiles 高程重繪，詳圖源與署名](map/height074/atlas/ranges.md) |
+| `map/height074/atlas/sketch/9.webp` | 手札與地理誌・無明山等高線圖 | 960×960 WebP | 45178 | `7c1e034152d2a44e7ea129a8bd6dab2eb894a160e94d16359f26675208551436` | [Mapzen Terrain Tiles 高程重繪，詳圖源與署名](map/height074/atlas/ranges.md) |
+| `map/height074/atlas/sketch/10.webp` | 手札與地理誌・能高南峰等高線圖 | 960×960 WebP | 45046 | `e563cfce6a2c9da5087666d9ae7993a7b43030bbfd463925dd50e990ca2cf49c` | [Mapzen Terrain Tiles 高程重繪，詳圖源與署名](map/height074/atlas/ranges.md) |
+| `map/height074/atlas/sketch/11.webp` | 手札與地理誌・新康山等高線圖 | 960×960 WebP | 47230 | `39e30780614219f7780cc8c8b2868a74281bf540d353bd1618c8abd166bc72a9` | [Mapzen Terrain Tiles 高程重繪，詳圖源與署名](map/height074/atlas/ranges.md) |
+| `map/height074/atlas/sketch/valley0.webp` | 手札與地理誌・運糧道等高線圖 | 960×960 WebP | 26556 | `2350671db470130e78152f2e4ac1296a9fb78b52781c824e64f6f9edbc7cb7f0` | [洛恩王國自製高程圖](map/height074/atlas/corridor.md) |
+| `map/height074/atlas/sketch/valley1.webp` | 手札與地理誌・塔塔加等高線圖 | 960×960 WebP | 51708 | `4cbccf3eddf08025c58abd660109bf3d3ece9c8503712ce1397ac638b54176c0` | [Mapzen Terrain Tiles 高程重繪，詳圖源與署名](map/height074/atlas/corridor.md) |
+| `map/height074/atlas/sketch/valley2.webp` | 手札與地理誌・南嶺等高線圖 | 960×960 WebP | 25478 | `a8d44c79864730283a5ccd651e8a333b36a8e29b296328e6d1e1ece7bd90288f` | [洛恩王國自製高程圖](map/height074/atlas/corridor.md) |
+| `map/height074/atlas/sketch/valley3.webp` | 手札與地理誌・大雪山西麓等高線圖 | 960×960 WebP | 50296 | `b97c91b43681bfc896740fbc278c6a682920223c5994fd1358974de605986ad2` | [Mapzen Terrain Tiles 高程重繪，詳圖源與署名](map/height074/atlas/corridor.md) |
+| `map/height074/atlas/sketch/valley4.webp` | 手札與地理誌・墨水河等高線圖 | 960×960 WebP | 36080 | `8674d9f675782dca988bb2b210c479e109e6591e8c889d1b54c7d1ef9c20a0b9` | [洛恩王國自製高程圖](map/height074/atlas/corridor.md) |
+| `map/height074/atlas/sketch/valley5.webp` | 手札與地理誌・濁水溪等高線圖 | 960×960 WebP | 48472 | `7bb899cef94d57a9eb9a6133d5e3d4e6355efb1f66ad4adde6a10853a6959429` | [Mapzen Terrain Tiles 高程重繪，詳圖源與署名](map/height074/atlas/corridor.md) |
+| `map/height074/atlas/sketch/valley6.webp` | 手札與地理誌・鏡湖東岸等高線圖 | 960×960 WebP | 10920 | `d9b1baa9474a06802a2e4deccbcb4bec8df990023b7c6e4404fa9f4200364d57` | [洛恩王國自製高程圖](map/height074/atlas/corridor.md) |
+| `map/height074/atlas/sketch/valley7.webp` | 手札與地理誌・日月潭等高線圖 | 960×960 WebP | 59026 | `c83122a11d02f0e3ec5d9263bff7b092c4b276b145e1cca6ac99faa4d61762d5` | [Mapzen Terrain Tiles 高程重繪，詳圖源與署名](map/height074/atlas/corridor.md) |
+| `map/height074/atlas/sketch/valley8.webp` | 手札與地理誌・風切東岸等高線圖 | 960×960 WebP | 15818 | `f7efeeaa6413b4c68f6a45ac4897bc28231e071c05f339ee405007fccc4cfe3c` | [洛恩王國自製高程圖](map/height074/atlas/corridor.md) |
+| `map/height074/atlas/sketch/valley9.webp` | 手札與地理誌・清水斷崖等高線圖 | 960×960 WebP | 29838 | `87ad8924d44a81e374c8cc4ebaaf2fac7fa52ce03f0977a731dc508bd25acbea` | [Mapzen Terrain Tiles 高程重繪，詳圖源與署名](map/height074/atlas/corridor.md) |
+| `map/height074/atlas/sketch/valley10.webp` | 手札與地理誌・七井山道等高線圖 | 960×960 WebP | 30818 | `8fbfc44480937485e5b36befcc346995b5d10e20dd274ea919aebea3dc792717` | [洛恩王國自製高程圖](map/height074/atlas/corridor.md) |
+| `map/height074/atlas/sketch/valley11.webp` | 手札與地理誌・蘭陽溪山谷等高線圖 | 960×960 WebP | 69228 | `86075f13a01b6298aa1b3487d09c8b96e100a8a749ef066b86bda4f7f881b9fe` | [Mapzen Terrain Tiles 高程重繪，詳圖源與署名](map/height074/atlas/corridor.md) |
 | `map/height074/optic/hill.webp` | 三燈港西北山丘上的望海鏡，〈不靠岸的船〉d18a | 1080×720 WebP，不透明 | 185184 | `301b594208891d3d5ed9d61c42dd207a29b599cd52777caf43f535172e9aeec9` | OpenAI ImageGen 原創，ImageMagick 轉檔 |
 | `map/height074/optic/instrument.webp` | 望海鏡與石座，喚名那一頁 | 640×427 WebP，透明背景 | 56592 | `0ad0a4ff4a8f7c4bc4f8e3bd624105f60b3929870a64a9692b9c42f655d7035f` | OpenAI ImageGen 原創，ImageMagick 轉檔 |
 | `map/height074/optic/lenses.webp` | 透鏡小註的手稿，〈不靠岸的船〉的手札小註 | 960×640 WebP | 40920 | `9093cadb04c38ed6f54dbcbf66cd1ed1ae55e01a09ffa4776434b27a8ff5b058` | OpenAI ImageGen 原創，ImageMagick 轉檔 |
@@ -7073,3 +7097,5 @@ OpenAI ImageGen 原創，Sharp 分切與編碼。六件鎧甲依序為正面、�
 | `map/quarters090/f/pears-open.webp` | 晚梨村敲門後，木門向內開 | 336×303 WebP，透明背景 | 51342 | `0c89e3db0ffd9c3ced47f9d5678fbd59d34ee3b077deb0e4544ddd53f05d1c16` | 本作原創，ImageGen、ImageMagick |
 | `map/traces/swallow-dye-1.webp` | 東門染坊簷下靛線泥巢 | 210×196 WebP，透明背景 | 22376 | `c4abf0f89155239c18325756aaeb936350ae76338a59c3c6a53e20c8889cd06d` | 本作原創，ImageGen、ImageMagick |
 | `map/traces/swallow-dye-2.webp` | 東門染坊簷下五隻雛燕 | 210×196 WebP，透明背景 | 24388 | `8736c6c7a2e1290ad6f801795c5f247303a561f63e127d0cf4b1282afa4a81a8` | 本作原創，ImageGen、ImageMagick |
+| `battle/worn/detail-queue-helm.webp` | 排隊人的圓盔，穿戴側面 | 512×512 WebP，透明背景 | 40650 | `a7d75ced13bc26594446bf08b60ca7ee8ae6c92fae0396e30e441b72d11466f5` | 本作原創，ImageGen、ImageMagick |
+| `map/party/caps/queue-helm.webp` | 排隊人的圓盔，行走正面與背面 | 192×96 WebP，透明背景 | 4958 | `42b0a6ffa9e94481b2ab48292baef0cd42922298502874fa2668bf3182a982c9` | 本作原創，ImageGen、ImageMagick |

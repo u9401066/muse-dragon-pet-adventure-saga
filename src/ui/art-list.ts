@@ -5708,40 +5708,41 @@ import worn23 from '../../assets/battle/worn/detail-oat-sack-cape.webp';
 import worn24 from '../../assets/battle/worn/detail-oilcloth-cape.webp';
 import worn25 from '../../assets/battle/worn/detail-only-forward-sword.webp';
 import worn26 from '../../assets/battle/worn/detail-quay-rope-boots.webp';
-import worn27 from '../../assets/battle/worn/detail-quiet-watch-blade.webp';
-import worn28 from '../../assets/battle/worn/detail-red-vane-helm.webp';
-import worn29 from '../../assets/battle/worn/detail-ring-collar-cape.webp';
-import worn30 from '../../assets/battle/worn/detail-sack-grip-gloves.webp';
-import worn31 from '../../assets/battle/worn/detail-sail-cape.webp';
-import worn32 from '../../assets/battle/worn/detail-ship-nail-sword.webp';
-import worn33 from '../../assets/battle/worn/detail-snow-rim-helm.webp';
-import worn34 from '../../assets/battle/worn/detail-snowman-half-felt.webp';
-import worn35 from '../../assets/battle/worn/detail-snowpass-helm.webp';
-import worn36 from '../../assets/battle/worn/detail-snowpass-mittens.webp';
-import worn37 from '../../assets/battle/worn/detail-soup-tent-cape.webp';
-import worn38 from '../../assets/battle/worn/detail-stamping-boots.webp';
-import worn39 from '../../assets/battle/worn/detail-stamping-front.webp';
-import worn40 from '../../assets/battle/worn/detail-threshing-hat.webp';
-import worn41 from '../../assets/battle/worn/detail-thunderfeather-cape.webp';
-import worn42 from '../../assets/battle/worn/detail-tunnel-leather-helm.webp';
-import worn43 from '../../assets/battle/worn/detail-wandering-bell.webp';
-import worn44 from '../../assets/battle/worn/detail-wayfarer-belt.webp';
-import worn45 from '../../assets/battle/worn/detail-wool-cape.webp';
-import worn46 from '../../assets/battle/worn/road-3-attack.webp';
-import worn47 from '../../assets/battle/worn/road-3-coat-attack.webp';
-import worn48 from '../../assets/battle/worn/road-3-coat-guard.webp';
-import worn49 from '../../assets/battle/worn/road-3-coat-hurt.webp';
-import worn50 from '../../assets/battle/worn/road-3-coat-idle.webp';
-import worn51 from '../../assets/battle/worn/road-3-coat-windup.webp';
-import worn52 from '../../assets/battle/worn/road-3-guard.webp';
-import worn53 from '../../assets/battle/worn/road-3-helm-attack.webp';
-import worn54 from '../../assets/battle/worn/road-3-helm-guard.webp';
-import worn55 from '../../assets/battle/worn/road-3-helm-hurt.webp';
-import worn56 from '../../assets/battle/worn/road-3-helm-idle.webp';
-import worn57 from '../../assets/battle/worn/road-3-helm-windup.webp';
-import worn58 from '../../assets/battle/worn/road-3-hurt.webp';
-import worn59 from '../../assets/battle/worn/road-3-idle.webp';
-import worn60 from '../../assets/battle/worn/road-3-windup.webp';
+import worn27 from '../../assets/battle/worn/detail-queue-helm.webp';
+import worn28 from '../../assets/battle/worn/detail-quiet-watch-blade.webp';
+import worn29 from '../../assets/battle/worn/detail-red-vane-helm.webp';
+import worn30 from '../../assets/battle/worn/detail-ring-collar-cape.webp';
+import worn31 from '../../assets/battle/worn/detail-sack-grip-gloves.webp';
+import worn32 from '../../assets/battle/worn/detail-sail-cape.webp';
+import worn33 from '../../assets/battle/worn/detail-ship-nail-sword.webp';
+import worn34 from '../../assets/battle/worn/detail-snow-rim-helm.webp';
+import worn35 from '../../assets/battle/worn/detail-snowman-half-felt.webp';
+import worn36 from '../../assets/battle/worn/detail-snowpass-helm.webp';
+import worn37 from '../../assets/battle/worn/detail-snowpass-mittens.webp';
+import worn38 from '../../assets/battle/worn/detail-soup-tent-cape.webp';
+import worn39 from '../../assets/battle/worn/detail-stamping-boots.webp';
+import worn40 from '../../assets/battle/worn/detail-stamping-front.webp';
+import worn41 from '../../assets/battle/worn/detail-threshing-hat.webp';
+import worn42 from '../../assets/battle/worn/detail-thunderfeather-cape.webp';
+import worn43 from '../../assets/battle/worn/detail-tunnel-leather-helm.webp';
+import worn44 from '../../assets/battle/worn/detail-wandering-bell.webp';
+import worn45 from '../../assets/battle/worn/detail-wayfarer-belt.webp';
+import worn46 from '../../assets/battle/worn/detail-wool-cape.webp';
+import worn47 from '../../assets/battle/worn/road-3-attack.webp';
+import worn48 from '../../assets/battle/worn/road-3-coat-attack.webp';
+import worn49 from '../../assets/battle/worn/road-3-coat-guard.webp';
+import worn50 from '../../assets/battle/worn/road-3-coat-hurt.webp';
+import worn51 from '../../assets/battle/worn/road-3-coat-idle.webp';
+import worn52 from '../../assets/battle/worn/road-3-coat-windup.webp';
+import worn53 from '../../assets/battle/worn/road-3-guard.webp';
+import worn54 from '../../assets/battle/worn/road-3-helm-attack.webp';
+import worn55 from '../../assets/battle/worn/road-3-helm-guard.webp';
+import worn56 from '../../assets/battle/worn/road-3-helm-hurt.webp';
+import worn57 from '../../assets/battle/worn/road-3-helm-idle.webp';
+import worn58 from '../../assets/battle/worn/road-3-helm-windup.webp';
+import worn59 from '../../assets/battle/worn/road-3-hurt.webp';
+import worn60 from '../../assets/battle/worn/road-3-idle.webp';
+import worn61 from '../../assets/battle/worn/road-3-windup.webp';
 import look0 from '../../assets/battle/looks/branch-breath.webp';
 import look1 from '../../assets/battle/looks/branch-hurt.webp';
 import look2 from '../../assets/battle/looks/branch-idle.webp';
@@ -11499,40 +11500,41 @@ export const WORN: Readonly<Record<string, string>> = {
   'detail-oilcloth-cape': worn24,
   'detail-only-forward-sword': worn25,
   'detail-quay-rope-boots': worn26,
-  'detail-quiet-watch-blade': worn27,
-  'detail-red-vane-helm': worn28,
-  'detail-ring-collar-cape': worn29,
-  'detail-sack-grip-gloves': worn30,
-  'detail-sail-cape': worn31,
-  'detail-ship-nail-sword': worn32,
-  'detail-snow-rim-helm': worn33,
-  'detail-snowman-half-felt': worn34,
-  'detail-snowpass-helm': worn35,
-  'detail-snowpass-mittens': worn36,
-  'detail-soup-tent-cape': worn37,
-  'detail-stamping-boots': worn38,
-  'detail-stamping-front': worn39,
-  'detail-threshing-hat': worn40,
-  'detail-thunderfeather-cape': worn41,
-  'detail-tunnel-leather-helm': worn42,
-  'detail-wandering-bell': worn43,
-  'detail-wayfarer-belt': worn44,
-  'detail-wool-cape': worn45,
-  'road-3-attack': worn46,
-  'road-3-coat-attack': worn47,
-  'road-3-coat-guard': worn48,
-  'road-3-coat-hurt': worn49,
-  'road-3-coat-idle': worn50,
-  'road-3-coat-windup': worn51,
-  'road-3-guard': worn52,
-  'road-3-helm-attack': worn53,
-  'road-3-helm-guard': worn54,
-  'road-3-helm-hurt': worn55,
-  'road-3-helm-idle': worn56,
-  'road-3-helm-windup': worn57,
-  'road-3-hurt': worn58,
-  'road-3-idle': worn59,
-  'road-3-windup': worn60,
+  'detail-queue-helm': worn27,
+  'detail-quiet-watch-blade': worn28,
+  'detail-red-vane-helm': worn29,
+  'detail-ring-collar-cape': worn30,
+  'detail-sack-grip-gloves': worn31,
+  'detail-sail-cape': worn32,
+  'detail-ship-nail-sword': worn33,
+  'detail-snow-rim-helm': worn34,
+  'detail-snowman-half-felt': worn35,
+  'detail-snowpass-helm': worn36,
+  'detail-snowpass-mittens': worn37,
+  'detail-soup-tent-cape': worn38,
+  'detail-stamping-boots': worn39,
+  'detail-stamping-front': worn40,
+  'detail-threshing-hat': worn41,
+  'detail-thunderfeather-cape': worn42,
+  'detail-tunnel-leather-helm': worn43,
+  'detail-wandering-bell': worn44,
+  'detail-wayfarer-belt': worn45,
+  'detail-wool-cape': worn46,
+  'road-3-attack': worn47,
+  'road-3-coat-attack': worn48,
+  'road-3-coat-guard': worn49,
+  'road-3-coat-hurt': worn50,
+  'road-3-coat-idle': worn51,
+  'road-3-coat-windup': worn52,
+  'road-3-guard': worn53,
+  'road-3-helm-attack': worn54,
+  'road-3-helm-guard': worn55,
+  'road-3-helm-hurt': worn56,
+  'road-3-helm-idle': worn57,
+  'road-3-helm-windup': worn58,
+  'road-3-hurt': worn59,
+  'road-3-idle': worn60,
+  'road-3-windup': worn61,
 };
 export const LOOK: Readonly<Record<string, string>> = {
   'branch-breath': look0,
