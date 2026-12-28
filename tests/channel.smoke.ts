@@ -54,6 +54,12 @@ test('三河的河岸都在海岸線收束，延伸到外海的測線不再觸�
 
 import { district, LandImages, landPack, localArt } from '../src/ui/world/district.ts';
 import { curve, meanders } from '../src/ui/world/meander.ts';
+import { islandPeak } from '../src/engine/landform/island.ts';
+import { tarnCenter } from '../src/engine/landform/alpine.ts';
+import { paintIsland } from '../src/ui/world/island.ts';
+import { paintTarn } from '../src/ui/world/tarn.ts';
+import { LOOK } from '../src/ui/world/land-art.ts';
+import type { Art } from '../src/ui/world/land.ts';
 
 test('內岸隨水流轉向，反走岸別互換，河彎成對避開渡口與支流',()=>{
   expect(curve([0,0],[10,0],[10,1]).side).toBe(1);
@@ -81,22 +87,58 @@ test('王畿不先抓河谷和雪景，換區讀檔或連續跨界時共用進�
   expect(district(...city)).not.toBe(district(599,804));
   const sent:string[]=[];
   const cache=new LandImages(async k=>{sent.push(k);return {naturalWidth:1} as HTMLImageElement;});
-  const art=await cache.enter(r,city,async images=>{
-    expect(images['ground-grass']).toBeDefined();
-    expect(images['ground-dirt']).toBeDefined();
-  });
+  const {art,floor,all}=cache.enter(r,city);
+  await floor;
+  // 地磚動筆的時候，會畫進地面的都要在手邊
+  for(const name of ['ground-grass','ground-dirt','rock-a','rock-b','fern','reed','otter','grain'])expect(art[name]).toBeDefined();
+  await all;
+  expect(art.camphor).toBeDefined();
   for(const name of ['range-snow','range-cascade','range-spring','range-wall','ground-snow','range-bar','range-cut']){
     expect(sent).not.toContain(name);
     expect(landPack(name)).not.toBe('land');
   }
   cache.warm(r,...source);
   cache.warm(r,...source);
-  expect(await cache.enter(r,source,async images=>{expect(images['ground-snow']).toBeDefined();})).toBe(art);
+  const next=cache.enter(r,source);
+  expect(next.art).toBe(art);
+  await next.floor;
+  for(const name of ['ground-snow','range-cascade','range-wall'])expect(art[name]).toBeDefined();
+  await next.all;
   expect(new Set(sent).size).toBe(sent.length);
   for(const name of ['range-spring','range-cascade','range-wall','ground-snow'])expect(art[name]).toBeDefined();
   for(const [k] of ledgeIndex.entries()){
     const [x,y]=cascadeAt(r,k)!;
     for(const d of [-28,28])expect(localArt(r,x,y+d)).toContain('range-cascade');
+  }
+});
+
+test.each([['湖心島', islandPeak, paintIsland], ['冰斗湖', tarnCenter, paintTarn]] as const)('%s的樹石畫進地磚：地面動筆時就要到齊，晚到的不會補畫', async (_, at, paint) => {
+  const r = realm(), late: (() => void)[] = [], tree = new Set([...LOOK.flatMap((l) => l.trees), 'footbridge', 'stone-bridge', 'prop-cart']);
+  const cache = new LandImages((key) => new Promise((ok) => {
+    const come = () => ok({ key, width: 90, height: 90, naturalWidth: 90, naturalHeight: 90 } as unknown as HTMLImageElement);
+    // 樹石和橋排到最後才到；沒有人等就一直不到
+    if (tree.has(key)) late.push(come); else come();
+  }));
+  // 只記畫了哪些圖，不真的畫
+  const drawn = (art: Art) => {
+    const seen: string[] = [], g = new Proxy({}, { get: (_t, k) => (k === 'drawImage' ? (i: { key: string }) => seen.push(i.key) : () => ({ addColorStop() {} })), set: () => true });
+    const tile = (n: number) => Math.floor(n * SCALE / 512) * 512;
+    paint(g as CanvasRenderingContext2D, tile(at[0]), tile(at[1]), 512, art);
+    return seen;
+  };
+  const had = Object.getOwnPropertyDescriptor(globalThis, 'Path2D');
+  Object.defineProperty(globalThis, 'Path2D', { configurable: true, writable: true, value: class { moveTo() {} lineTo() {} closePath() {} } });
+  try {
+    const { art, floor, all } = cache.enter(r, at); let ready = false;
+    void floor.then(() => { ready = true; });
+    await new Promise((ok) => setTimeout(ok, 5));
+    expect(ready).toBe(false);
+    for (const come of late) come();
+    await floor; const first = drawn(art); await all;
+    expect(first.length).toBeGreaterThan(90);
+    expect(drawn(art)).toEqual(first);
+  } finally {
+    if (had) Object.defineProperty(globalThis, 'Path2D', had); else Reflect.deleteProperty(globalThis, 'Path2D');
   }
 });
 
@@ -109,7 +151,7 @@ test('山壁斷線重試只補失敗圖，必要地面失敗則不允許進場',
     if (first && ['range-cascade','ground-dirt'].includes(k))throw Error('離線');
     return {naturalWidth:1} as HTMLImageElement;
   });
-  const visit=()=>cache.enter(r,source,async()=>{});
+  const visit=async()=>{const {art,floor,all}=cache.enter(r,source);await floor;await all;return art;};
   await expect(visit()).rejects.toThrow('地面沒有下載完整');
   expect((await visit())['range-cascade']).toBeDefined();
   expect(sent.filter(k=>k==='ground-grass')).toHaveLength(1);
@@ -181,7 +223,7 @@ test('腹地按區選圖，折返不重抓，跨兩區後不把遲到的山水�
     if(k==='range-cascade') await slow;
     return {naturalWidth:1} as HTMLImageElement;
   });
-  const enter=(at:typeof town | typeof port | typeof peak)=>cache.enter(r,at,async()=>{});
+  const enter=(at:typeof town | typeof port | typeof peak)=>cache.enter(r,at).all;
   await enter(town);
   expect(cache.art.grain).toBeDefined();
   expect(sent).not.toContain('prop-fishrack');

@@ -1,6 +1,6 @@
 import { GentleChoice } from '../../assets/gentle/Control.tsx';
 /** 書封：選一本存檔繼續，或翻開新的一本 */
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { readAll } from '../engine/novel.ts';
 import type { Reader as Who } from './truth/doors.tsx';
 import type { Backend } from '../save/book.ts';
@@ -35,7 +35,7 @@ export function SoundChoice({ on, onChange }: { on: boolean; onChange: (on: bool
     <label key={t}><input type="radio" name="sound" checked={on === v} onChange={() => onChange(v)} />{t}</label>))}</fieldset>;
 }
 
-/** 選新遊戲才預取開場，繼續舊進度不取 */
+/** 選新遊戲才先拿開場的圖；接著舊進度的人用不到 */
 function Ahead({ src }: { src: string }) { useArt(src); return null; }
 
 /** 首頁翻到哪一頁。front 是一打開看到的，其他都從那裡進去 */
@@ -82,14 +82,16 @@ export function Load({ slots, where, ready, onOpen, onRemove, onCarry, onBack }:
 /** 存檔關了聲音，按下去就不要先響一聲 */
 const quiet = (save: SaveData) => !(sound.chosen ?? save.settings.sound) || undefined;
 
-export function Title({ slots, where, ready, failed, error, onOpen, onNew, onAhead, onPractice, onNovel, onTruth, onRemove, onRetry, onTake, fresh = false }: {
+export function Title({ slots, where, ready, failed, error, onOpen, onNew, onDrawn, onAhead, onLettered, onPractice, onNovel, onTruth, onRemove, onRetry, onTake, fresh = false }: {
   slots: Slot[] | null; where: Backend['where']; ready: boolean; failed: boolean; error: boolean;
-  onOpen: (slot: number) => void; onNew: (slot: number) => void; /** 看開場時，在背後先準備第一章 */ onAhead: () => void; onPractice: () => void; /** 翻開電子小說 */ onNovel: () => void; /** 真的有這種事 */ onTruth: (who: Who) => void; onRemove: (slot: number, sure?: boolean) => Promise<boolean>; onRetry: () => void; onTake: ((slot: number, save: SaveData) => Promise<boolean>) | null; /** 有新的一版 */ fresh?: boolean;
+  onOpen: (slot: number) => void; onNew: (slot: number) => void; /** 封面的圖到了、也能按了：在背後先抓整套字型和隊伍的圖 */ onDrawn: () => void; /** 看開場時，在背後先準備第一章 */ onAhead: () => void; /** 要翻到字比封面多的頁：等整套字型到了，或決定先用手機的字型，才叫 then */ onLettered: (then: () => void) => void; onPractice: () => void; /** 翻開電子小說 */ onNovel: () => void; /** 真的有這種事 */ onTruth: (who: Who) => void; onRemove: (slot: number, sure?: boolean) => Promise<boolean>; onRetry: () => void; onTake: ((slot: number, save: SaveData) => Promise<boolean>) | null; /** 有新的一版 */ fresh?: boolean;
 }) {
   /** 開場播完要做什麼：watch 回到選單，new 開新的一本 */
   const [opening, setOpening] = useState<'watch' | 'new' | null>(null);
-  const [leaf, turn] = useState<Leaf>('front'), [loud, setLoud] = useState(sound.on);
-
+  const [leaf, flip] = useState<Leaf>('front'), [drawn, setDrawn] = useState(false), [loud, setLoud] = useState(sound.on);
+  useEffect(() => { if (drawn && ready) onDrawn(); }, [drawn, ready]);
+  /** 製作群和給家長的說明，字比封面多，等字型到了再翻。等的時候已經翻到別頁，就不要再翻 */
+  const turn = (to: Leaf) => (to === 'credits' || to === 'parents' ? onLettered(() => flip((now) => (now === leaf ? to : now))) : flip(to));
   const empty = slots?.findIndex((s) => s === null) ?? -1, used = slots?.some((s) => s !== null) ?? false, last = latest(slots), read = keptIn(slots).some(({ save }) => readAll(save.progress));
   if (opening) return <Opening {...(opening === 'new' && { onLoaded: onAhead })} onDone={() => { const next = opening; setOpening(null); if (next === 'new') onNew(empty); }} />;
   const back = (to: Leaf = 'front') => <button type="button" data-back className="quiet" onClick={() => turn(to)}>返回</button>;
@@ -130,7 +132,7 @@ export function Title({ slots, where, ready, failed, error, onOpen, onNew, onAhe
   };
   return (
     <section className="title">
-      <Cover />
+      <Cover onDrawn={() => setDrawn(true)} />
       {leaf === 'new' && <Ahead src={SHOTS[0]!.image} />}
       <h1 className="book-name"><span><BookName /><small>{GAME.tagline}</small></span></h1>
       <div key={leaf} className={`binding ${leaf}`}>

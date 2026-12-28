@@ -1,9 +1,12 @@
 import { yardArt, yardArtNear } from './hinterland.ts';
 import { cascadeAt, ledgeIndex } from '../../engine/landform/channel.ts';
 import { annualRain, habitatElevation } from '../../engine/landform/ecology.ts';
+import { islandPeak } from '../../engine/landform/island.ts';
+import { tarnCenter } from '../../engine/landform/alpine.ts';
+import { islandArt } from './island.ts';
 import { meanders } from './meander.ts';
 import type { Pt, Realm } from '../../engine/realm.ts';
-import { LAND_ART } from './land-art.ts';
+import { LAND_ART, LOOK } from './land-art.ts';
 import type { Art } from './land.ts';
 
 // 地磚烘焙用的圖可以延後，會交給 Phaser 建立牌的樹石保留在共用包。
@@ -61,6 +64,21 @@ export function localArt(r:Realm, u:number, v:number) {
   });
 }
 
+/** 平常只當立牌用的：樹、橋面、山羊和攤車。其他的都會畫進地面，沒到齊以前地磚不能動筆。例外的兩處在 BAKED */
+const STANDING = new Set([...LOOK.flatMap((l) => l.trees), 'ground-cobble', 'footbridge', 'stone-bridge', 'prop-sheep-gray', 'prop-cart']);
+
+/** 湖心島的樹和岩、冰斗湖岸的雪岩直接畫進地磚。第一眼會鋪到這兩處時，這幾張也要先等到，不然那塊地磚會一直少掉它們 */
+const BAKED: readonly (readonly [Pt, (key: string) => boolean])[] = [
+  [islandPeak, (k) => islandArt.has(k)], [tarnCenter, (k) => k === 'snow-rock'],
+];
+/** 比最大的螢幕第一眼鋪得到的範圍再寬一點（格） */
+const BAKE = 64;
+/** 站在這裡，這張圖可以晚點到嗎 */
+const canWait = (key: string, at: Pt) => STANDING.has(key) && !BAKED.some(([spot, has]) => has(key) && Math.hypot(spot[0] - at[0], spot[1] - at[1]) < BAKE);
+
+/** 走進一個地方要的圖。正在下載的也會加進 art。floor：畫得了地面；all：樹石與橋也到齊 */
+export interface LandLoad { art: Art; floor: Promise<unknown>; all: Promise<unknown> }
+
 export class LandImages {
   readonly art: Art = {};
   private pending = new Map<string,Promise<void>>();
@@ -100,13 +118,16 @@ export class LandImages {
     return job;
   };
 
-  async enter(r:Realm, at:Pt, prime:(art:Art)=>Promise<void>) {
+  /** 走進這一帶。裝飾圖抓不到照樣能走，地面的兩張抓不到就不能進場；再叫一次只補失敗的 */
+  enter(r:Realm, at:Pt):LandLoad {
     const keys = [...common,...this.select(r,...at)];
-    const ground = keys.filter(k=>/^ground-(grass|snow|dirt)$/.test(k));
-    const first = Promise.all(ground.map(this.load)).then(()=>prime(this.art));
-    await Promise.all([first,...keys.filter(k=>!ground.includes(k)).map(this.load)]);
-    if (!this.art['ground-grass'] || !this.art['ground-dirt']) throw new Error('王國的地面沒有下載完整');
-    return this.art;
+    const floor = Promise.all(keys.filter(k=>!canWait(k,at)).map(this.load)).then(()=>{
+      if (!this.art['ground-grass'] || !this.art['ground-dirt']) throw new Error('王國的地面沒有下載完整');
+    });
+    const all = Promise.all([floor,...keys.filter(k=>canWait(k,at)).map(this.load)]);
+    // 先抓著備用時沒有人在等，斷線不必回報
+    all.catch(()=>{});
+    return { art:this.art, floor, all };
   }
 
   warm(r:Realm,x:number,y:number) {

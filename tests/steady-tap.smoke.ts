@@ -14,7 +14,7 @@ import { Hands } from '../src/ui/Hands.tsx';
 import { Novel } from '../src/ui/Novel.tsx';
 import { Opening } from '../src/ui/Opening.tsx';
 import { Shop } from '../src/ui/Shop.tsx';
-import { Bubble } from '../src/ui/StoryPanel.tsx';
+import { Bubble, Mend } from '../src/ui/StoryPanel.tsx';
 import { HOLD, LINGER, PAGE_HOLD, steadyTaps, WATCH, type Seen, type Tap } from '../src/ui/steady-tap.ts';
 import { fire, key, lay, onPage, Phone } from './page.ts';
 
@@ -51,6 +51,49 @@ test('規則：底下換了別顆、又才剛換好，就不算；同一顆、�
   // 按下去的還在原處，旁邊的一顆本來就可以馬上按
   t = fresh(); t.tap(press(start, 0)); expect(t.tap(press(close, 50, 20))).toBe(true);
   t = fresh(); t.tap(press(start, 0)); under = close; expect(t.tap(press(close, WATCH + 1))).toBe(true);
+});
+test('規則：孩子自己捲過來的不等；真的換掉的，捲過也照樣等', () => {
+  let under: Seen | null = null;
+  const scrap: Seen = { sign: '碎紙' }, slot: Seen = { sign: '格子', slid: true }, close: Seen = { sign: '收工', slid: true }, fresh: Seen = { sign: '剛出現' };
+  const press = (on: Seen, at: number): Tap => ({ at, x: 0, y: 0, keys: false, on }), start = () => { under = scrap; const t = steadyTaps(() => under); t.tap(press(scrap, 0)); return t; };
+  // 捲過去的路上經過空白，也不會重新計時
+  let t = start(); expect([t.roll(100), t.roll(120)]).toEqual([true, false]); under = null; t.watch(140); under = slot; t.watch(180);
+  expect(t.tap(press(slot, 200))).toBe(true);
+  // 先換掉才捲：從換掉的那一刻算
+  t = start(); under = { sign: '結果' }; t.watch(20); t.roll(100); under = close; t.watch(140);
+  expect([t.tap(press(close, 200)), t.tap(press(close, 20 + HOLD))]).toEqual([false, true]);
+  // 捲到一半才換上來的
+  t = start(); t.roll(100); under = null; t.watch(140); under = fresh; t.watch(300);
+  expect([t.tap(press(fresh, 350)), t.tap(press(fresh, 300 + HOLD))]).toEqual([false, true]);
+  // 沒有捲，或過了太久才捲，都不必記
+  t = start(); expect(t.roll(WATCH + 1)).toBe(false);
+});
+test('拼碎紙：點碎紙、捲一下、馬上點格子，放得進去；程式自己捲的、捲的時候被擠過來的，照樣擋', async () => {
+  const node = { type: 'mend', title: '信', prompt: '拼起來', cols: 1, pieces: ['一', '二', '三'], explanation: '好了', next: '' } as unknown as Parameters<typeof Mend>[0]['node'];
+  const go = (how: 'finger' | 'wheel' | 'program' | 'pushed') => onPage(h(Phone, null, h(Mend, { node, onDone: () => undefined })), async (doc, step) => {
+    const box = doc.querySelector('.scroll')!, slots = () => [...doc.querySelectorAll<HTMLElement>('.slot')], scraps = () => [...doc.querySelectorAll<HTMLElement>('.loose button')]; let pushed = 0;
+    // 格子排在上面，碎紙排在下面，每個高 100；捲了多少，全部跟著移多少
+    const place = () => [...slots(), ...scraps()].forEach((b, i) => Object.assign(b, { getBoundingClientRect: () => ({ left: 0, top: i * 100 + pushed - box.scrollTop }) }));
+    place(); box.scrollTop = 300; const first = slots()[0]!; let under = scraps()[0]!;
+    lay(doc, () => under); await step(() => under.click()); expect(doc.querySelectorAll('.held').length).toBe(1); await Bun.sleep(60);
+    if (how !== 'program') await step(() => fire(box, { type: how === 'wheel' ? 'wheel' : 'pointercancel' }));
+    if (how === 'pushed') pushed = 40;
+    box.scrollTop = pushed; under = first; await Bun.sleep(60); await step(() => first.click());
+    const filled = how === 'finger' || how === 'wheel';
+    expect([how, first.getAttribute('aria-label') !== '第 1 個位置，空的']).toEqual([how, filled]);
+    if (!filled) { await rest(HOLD + 60); await step(() => first.click()); expect(first.getAttribute('aria-label')).not.toBe('第 1 個位置，空的'); }
+  });
+  for (const how of ['finger', 'wheel', 'program', 'pushed'] as const) await go(how);
+});
+test('捲一下也騙不過去：剛打開的卡片、剛換上來的按鈕，還是要等', async () => {
+  const log: string[] = [];
+  await onPage(h(Swap, { log }), async (doc, step) => {
+    lay(doc, () => doc.querySelector('button')); await step(() => named(doc, '甲').click()); await Bun.sleep(60);
+    const up = doc.querySelector('button')!.parentElement!; await step(() => fire(up, { type: 'pointercancel' }));
+    up.scrollTop = 30; Object.assign(named(doc, '乙'), { getBoundingClientRect: () => ({ left: 0, top: -30 }) });
+    await step(() => named(doc, '乙').click()); expect(log).toEqual(['甲']);
+    await rest(HOLD + 60); await step(() => named(doc, '乙').click()); expect(log).toEqual(['甲', '乙']);
+  });
 });
 test('路砧：連點兩下「開始打磨」，看得到結果，不會跟著收工；過一下再按才收工', async () => {
   const save = defaultSave(); save.player.coins = 100; save.inventory = [{ item: 'mill-blade', count: 1 }, { item: 'ox-hoof-flint', count: 5 }];

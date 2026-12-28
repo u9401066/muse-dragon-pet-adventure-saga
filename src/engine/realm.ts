@@ -241,6 +241,8 @@ export class Realm {
 
   /** 白蝕有多濃；1 為全白，走不進去 */
   fade(x: number, y: number): number { const [a, b] = this.k.finale.at, [size, east] = MIST[this.mist]!; return smooth((1.12 - hypot((x - a! - east) / (118 * size), (y - b!) / (96 * size))) / 0.12); }
+  /** 白霧現在退到第幾步 */
+  get faded(): number { return this.mist; }
   /** 白霧退到第幾步；露出來的城鎮才走得到。只在走上大地圖以前叫 */
   retreat(step: number): this { this.mist = clamp(step, 0, MIST.length - 1); this.stops = [...this.near, ...this.far.filter((s) => this.fade(s.at[0], s.at[1]) < 0.02)]; return this; }
   /** 山有多深，0–1；從全圖的地形格內插，邊界才不會一格一格 */

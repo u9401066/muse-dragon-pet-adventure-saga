@@ -16,6 +16,9 @@ const scenery = [
   ['reed', -69, 55, 29], ['fern', -48, 56, 23], ['rock-a', 19, 66, 18],
 ] as const;
 
+/** 島上會畫進地磚的東西；裡面有的樹在別處是立牌，鋪這裡以前也要等到 */
+export const islandArt: ReadonlySet<string> = new Set(scenery.map(([key]) => key));
+
 /** 只在鋪地磚時畫。含樹冠、淺灘及磚邊留白，跨磚部分用同一組位置和筆觸。 */
 export function paintIsland(g: CanvasRenderingContext2D, X: number, Y: number, tile: number, art: Art) {
   const reach = 160;

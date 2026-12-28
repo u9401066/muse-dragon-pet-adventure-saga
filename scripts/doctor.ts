@@ -1,20 +1,24 @@
 #!/usr/bin/env bun
 /**
- * 健康檢查：bun run doctor。素材、劇本、地圖、圖包一次看完，約半分鐘，只讀不改。
- * 分「一定要修」（孩子會看到，或打包會壞）和「要看一下」。--list 列出每一筆。
- * 原有的檢查直接拿來跑（CHECKS、scripts/check-quests.ts、assets/ref/scene-check071/scan.ts），這裡只補它們沒看的，再把結果翻成白話。
+ * 健康檢查：bun run doctor。只讀不改，分「一定要修」（孩子會看到，或打包會壞）和「要看一下」。--list 列出每一筆。
+ * 成品檢查每次都做：壞檔、缺圖、容量、清單、文字合約、每一條任務走不走得到。
+ * 測試不跑全量（AGENTS.md「測試原則」）：直接查成品的七支（ALWAYS）每次都跑，其餘只跑上次出版到現在改到的，而且提交時沒有留下通過紀錄的（scripts/passed.ts）。
+ * --all 才把每一支測試都跑一遍，要主人開口才用。
+ * 原有的檢查直接拿來跑（scripts/check-quests.ts、assets/ref/scene-check071/scan.ts、各支測試），這裡只補它們沒看的，再把結果翻成白話。
  */
-import { existsSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { faceless, faultOf, idle, MB, registered, root, scanned, sharedFaces, speeches, unnamed, wiring, type Scan } from './assets.ts';
-import { artIndex, bankIndex, indexOf, LISTS, sizeIndex } from './list-content.ts';
+import { artIndex, bankIndex, catalogIndex, indexOf, LISTS, sizeIndex } from './list-content.ts';
+import { vouch } from './passed.ts';
 import { owed } from './proof.ts';
 import { CEILING, said, WEIGHT_FILE, type Weight } from './weight.ts';
 
 /** what：發生什麼事；at：在哪裡；fix：怎麼修 */
 export interface Finding { must: boolean; what: string; at: string[]; fix: string }
 
-/** 現有的檢查：檔名 → 壞了代表什麼、怎麼修。痕跡、名字石與菜圃的擺放，check-quests 已經一起看了 */
+/** 這幾支測試壞了代表什麼、怎麼修：檔名 → 白話。沒寫在這裡的，只說哪一項沒通過 */
 const CHECKS: Record<string, readonly [what: string, fix: string]> = {
   content: ['劇本、題庫、物品或對手的資料寫錯', '照下面寫的檔名與欄位改，再執行 bun run content'],
   zone: ['地圖有問題：走不到、門通錯地方，或目標不見了', '改 src/content/maps/ 裡那張地圖'],
@@ -51,15 +55,33 @@ export function failures(text: string): Finding[] {
   }
   return out;
 }
-async function run(cmd: string[]): Promise<{ text: string; ok: boolean }> {
+async function run(cmd: string[]): Promise<{ out: string; text: string; ok: boolean }> {
   const p = Bun.spawn(cmd, { cwd: root, stdout: 'pipe', stderr: 'pipe', env: { ...process.env, NO_COLOR: '1' } });
   const [a, b] = await Promise.all([new Response(p.stdout).text(), new Response(p.stderr).text()]);
-  return { text: `${a}\n${b}`, ok: await p.exited === 0 };
+  return { out: a, text: `${a}\n${b}`, ok: await p.exited === 0 };
 }
-/** 美術夾裡的測試：家具、鎮民的步伐、窗光、海浪……。assets/ref 是一次性的稽核，不算 */
-export const artTests = (): string[] => [...new Bun.Glob('assets/**/*.{smoke,edge}.ts').scanSync(root)].filter((f) => !f.startsWith('assets/ref/')).sort();
-async function tested(files: readonly string[], only?: string): Promise<Finding[]> {
-  const { text, ok } = await run(['bun', 'test', '--timeout', '60000', ...(only ? ['-t', only] : []), ...files.map((f) => `./${f}`)]), found = failures(text);
+/** 每一支測試，只有 --all 才跑。assets/ref 是一次性的稽核，不算 */
+export const everything = (): string[] => [...readdirSync(`${root}/tests`).filter((f) => /\.(smoke|edge)\.ts$/.test(f)).map((f) => `tests/${f}`), ...[...new Bun.Glob('assets/**/*.{smoke,edge}.ts').scanSync(root)].filter((f) => !f.startsWith('assets/ref/'))].sort();
+/** 任務總檢查那一支：下面的 walked 每次都做，不重跑 */
+const WALK = 'tests/check-quests.smoke.ts';
+/** 直接查成品的：缺字、缺臉、分包、開場、錄音、小註、版型。不看改了什麼，每次都跑；提交檢查的規則表漏了一條，還有這裡擋著 */
+export const ALWAYS = ['font', 'faces', 'packs', 'opening', 'voice', 'notes', 'layout'].map((n) => `tests/${n}.smoke.ts`);
+const git = (...a: string[]): string => spawnSync('git', a, { cwd: root, encoding: 'utf-8' }).stdout?.trim() ?? '';
+/** 出版紀錄的標題寫著「（來自 xxxxxxxx）」，那就是 main 上的提交 */
+export const sourceOf = (title: string): string => /來自 ([0-9a-f]+)/.exec(title)?.[1] ?? '';
+/** 這次要跑哪些測試。查不出範圍時要說出來，不可以默默當成沒有 */
+export async function chosen(from: string): Promise<{ files: string[]; found: Finding[] }> {
+  const none = (must: boolean, what: string, fix: string) => ({ files: ALWAYS, found: [{ must, what, at: [from || '找不到 gh-pages 的出版紀錄'], fix }] });
+  if (!from) return none(false, '不知道上次出版的是哪一版，改到的測試沒有跑', '執行 git fetch origin gh-pages 再試一次；真的還沒出版過，問主人要不要加 --all');
+  if (!git('rev-parse', '-q', '--verify', `${from}^{commit}`)) return none(true, '上次出版的那個提交不在這臺電腦上，算不出改了哪些', '執行 git fetch --unshallow 或 git fetch origin main，再試一次');
+  const { out, text, ok } = await run(['bun', 'scripts/precommit-test.ts', '--due', from]);
+  return ok ? { files: [...new Set([...ALWAYS, ...out.split('\n').filter(Boolean).map((f) => f.replace(/^\.\//, ''))])], found: [] } : none(true, '算不出這次要跑哪些測試', text.split('\n').find((l) => /error/i.test(l)) ?? '執行 bun run typecheck');
+}
+async function tested(all: readonly string[]): Promise<Finding[]> {
+  const files = all.filter((f) => f !== WALK);
+  if (!files.length) return [];
+  // 一支測試一個乾淨的環境：擠在同一個程序裡，前一支留下的替身會讓後一支誤判
+  const { text, ok } = await run(['bun', 'test', '--parallel=3', '--timeout', '120000', ...files.map((f) => `./${f}`)]), found = failures(text);
   return ok || found.length ? found : [{ must: true, what: '檢查自己跑不起來，多半是有檔案不見了或寫壞了', at: plain(text).split('\n').filter((l) => /error|Cannot find/i.test(l)).slice(0, 5), fix: '先執行 bun run typecheck' }];
 }
 /** 走路、擺放、觸發：scripts/check-quests.ts 已經會說人話，也會建議搬到哪裡 */
@@ -69,6 +91,11 @@ async function walked(): Promise<Finding[]> {
   return ok || out.length ? out : [{ must: true, what: '任務總檢查跑不起來', at: lines.filter((l) => /error/i.test(l)).slice(0, 5), fix: '執行 bun run quests 看細節' }];
 }
 
+/** 檢查做到一半停下來，也印成一條「一定要修」，其他的照樣列出來 */
+export function caught(what: string, look: () => Finding[]): Finding[] {
+  try { return look(); } catch (e) { return [{ must: true, what: `${what}查到一半停下來了`, at: [(e as Error).message.split('\n')[0]!], fix: '照這一行改；看不懂就執行 bun run content 看細節' }]; }
+}
+
 /** 自動產生的清單和資料夾對不上：圖放進來了遊戲不知道，或圖刪了清單還在 */
 export function stale(): Finding[] {
   const out: Finding[] = [], read = (f: string) => readFileSync(`${root}/${f}`, 'utf-8');
@@ -76,7 +103,7 @@ export function stale(): Finding[] {
   const fresh = [...now].filter((f) => !was.has(f)), gone = [...was].filter((f) => !now.has(f));
   if (fresh.length) out.push({ must: true, what: '圖已經放進資料夾，遊戲還不知道，畫面不會出現', at: fresh, fix: '執行 bun run content' });
   if (gone.length) out.push({ must: true, what: '清單上有這張圖，檔案卻不見了，打包會失敗', at: gone, fix: '檔案是誤刪就救回來；真的不要就執行 bun run content' });
-  const lists = [...LISTS.map((d) => [`src/content/${d}/index.ts`, indexOf(d)] as const), ['src/content/banks.ts', bankIndex()] as const, ['assets/maps/station-fit/sizes.ts', sizeIndex()] as const].filter(([f, text]) => read(f) !== text).map(([f]) => f);
+  const lists = [...LISTS.map((d) => [`src/content/${d}/index.ts`, indexOf(d)] as const), ['src/content/banks.ts', bankIndex()] as const, ['src/content/catalog.ts', catalogIndex()] as const, ['assets/maps/station-fit/sizes.ts', sizeIndex()] as const].filter(([f, text]) => read(f) !== text).map(([f]) => f);
   if (lists.length) out.push({ must: true, what: '內容檔有增減，或主景的圖換過，自動產生的清單還是舊的', at: lists, fix: '執行 bun run content' });
   return out;
 }
@@ -148,14 +175,17 @@ export function print(found: readonly Finding[], all = false): string {
 }
 
 if (import.meta.main) {
-  const began = performance.now(), names = Object.keys(CHECKS), at = (n: string) => `tests/${n}.smoke.ts`, rest = names.filter((n) => n !== 'streets').map(at);
-  // 三組一起跑，四核心的電腦約半分鐘；美術夾的一百多支測試也在這裡跑，約十秒。街景只看排好的結果；重排全國要多花十五秒，改排法時提交前會跑
-  const later = [walked(), tested([at('streets')], '背景房屋|間數|代號都有圖|路人不擋路'), tested([...rest, ...artTests()])], scan = await album(), { found, site, waiting } = ours(typeof scan === 'string' ? null : scan);
+  // publish-web.sh 會把上次出版的提交放在 PUBLISHED；平常自己看 origin/gh-pages
+  const began = performance.now(), full = process.argv.includes('--all'), from = process.env.PUBLISHED ?? sourceOf(git('log', '-1', '--format=%s', 'origin/gh-pages')), pick = full ? { files: everything(), found: [] } : await chosen(from);
+  console.log(full ? `測試：全部 ${pick.files.length} 支（--all）` : `測試：查成品的 ${ALWAYS.length} 支，加上上次出版${from ? `（來自 ${from.slice(0, 8)}）` : ''}到現在改到、提交時沒有通過紀錄的 ${pick.files.length - ALWAYS.length} 支`);
+  const later = [walked(), tested(pick.files)], scan = await album(), { found, site, waiting } = ours(typeof scan === 'string' ? null : scan);
   if (typeof scan === 'string') found.push({ must: true, what: '圖的清冊跑不起來', at: [scan], fix: '執行 bun assets/ref/scene-check071/scan.ts 看細節' });
-  const load = heavy(), all = [...stale(), ...owed(), ...built(), ...load.found, ...found, ...(await Promise.all(later)).flat()], must = all.filter((f) => f.must).length;
+  const load = heavy(), all = [...pick.found, ...caught('自動產生的清單', stale), ...caught('文字合約', owed), ...built(), ...load.found, ...found, ...(await Promise.all(later)).flat()], must = all.filter((f) => f.must).length;
   if (all.length) console.log(print(all, process.argv.includes('--list')));
   if (process.argv.includes('--list') && waiting.length) console.log(`\n還在等圖、先顯示姓名第一個字的人（${waiting.length}）\n     ${waiting.join('、')}`);
   if (load.lines.length) console.log(`\n${load.lines.join('\n')}`);
   console.log(`\n${must ? `✗ 有 ${must} 件一定要修` : '✓ 沒有一定要修的'}。還在等臉的有 ${waiting.length} 人，整站約 ${Math.round(site / MB)} MB（上限 900），${Math.round((performance.now() - began) / 1000)} 秒`);
   if (must) process.exitCode = 1;
+  // 每一支該跑的都跑完、也通過了才記；有「電腦太忙沒查完」的不算
+  else if (from && !all.some((f) => /沒有檢查完|沒有跑/.test(f.what))) vouch();
 }

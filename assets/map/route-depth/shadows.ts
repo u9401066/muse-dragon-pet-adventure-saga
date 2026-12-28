@@ -1,5 +1,6 @@
 import type Phaser from 'phaser';
 import { PERSON_FOOT } from '../scale.ts';
+import { thin } from './thin.ts';
 import type { Light } from '../daylight/sun.ts';
 
 type Image = Phaser.GameObjects.Image;
@@ -31,7 +32,8 @@ function silhouette(g: CanvasRenderingContext2D, body: Image, bend: number, reac
   g.clearRect(0, 0, WIDTH, HEIGHT);
   g.save();
   g.transform(scale * (body.flipX ? -1 : 1), 0, -scale * bend, -scale * reach, WIDTH / 2, 4);
-  g.drawImage(f.source.image as CanvasImageSource, f.cutX, f.cutY, f.cutWidth, f.cutHeight,
+  const whole = f.source.image as HTMLImageElement, small = thin.get(whole), k = small ? small.height / whole.height : 1;
+  g.drawImage(small ?? whole, f.cutX * k, f.cutY * k, f.cutWidth * k, f.cutHeight * k,
     f.x-f.realWidth/2, -sole(f.realHeight,f.y,team ? anchor(body) : body.originY), f.cutWidth, f.cutHeight);
   g.restore();
   g.save();

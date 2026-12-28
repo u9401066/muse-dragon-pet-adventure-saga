@@ -1,5 +1,7 @@
 /** 現在該做什麼：目標、標記、線索與下一站。只從存檔推算，不碰畫面 */
+import { remember } from '../../assets/map/memory/echoes.ts';
 import type { Quest, Zone, ZoneObject } from '../content/schema.ts';
+import { calmedIn } from '../engine/trigger.ts';
 import { visited } from '../engine/chart.ts';
 import { objectsOf, present } from '../engine/map.ts';
 import { absent, apart, shelved } from '../engine/company.ts';
@@ -162,3 +164,6 @@ export function boardOf(save: SaveData, here: string) {
     halfway: route.filter((z) => z.id !== heading?.id && begun(z) && !(shut && z.id === zoneOfTable())).flatMap((z) => { const t = actTask(z, p); return t ? [t] : []; }),
   };
 }
+
+/** 照這個進度走進去，那裡看起來是什麼樣子：地面和人物先照它備好 */
+export const lookOf = (z: Zone, progress: SaveData['progress']) => { const map = remember(viewOf(z, progress), progress); return { map, calmed: calmedIn(objectsOf(map), progress) }; };

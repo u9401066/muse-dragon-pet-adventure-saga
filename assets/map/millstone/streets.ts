@@ -43,19 +43,32 @@ export function finishFloor<S extends Sheetlike>(el: S, zone: Zone, room: string
   let seed = 1729;
   const rand = () => (seed = Math.imul(seed, 16807) >>> 0) / 4294967296;
   const at = (x: number, y: number) => zone.rows[y]?.[x] ?? '';
-  const wash = (x: number, y: number, a: number, b: number, color: string) => {
+  // 整片地面分幾塊畫時，落在別塊的筆畫不必送出去。亂數照抽，位置才不會變。
+  const here = (x: number, y: number, a: number, b: number) =>
+    !el.holds || el.holds((x+side*T)*scale, (y+north*T)*scale, a*scale, b*scale);
+  // 漸層都是單位圓，形狀交給縮放，同一種顏色只要做一次。
+  const inks = new Map<string, CanvasGradient>();
+  const dab = (x: number, y: number, a: number, b: number, color: string) => {
+    let grad = inks.get(color);
+    if (!grad) {
+      grad = g.createRadialGradient(0,0,0,0,0,1);
+      grad.addColorStop(0,color); grad.addColorStop(1,color.slice(0,7)+'00');
+      inks.set(color, grad);
+    }
     g.save(); g.translate(x,y); g.scale(a,b);
-    const grad = g.createRadialGradient(0,0,0,0,0,1);
-    grad.addColorStop(0,color); grad.addColorStop(1,color.slice(0,7)+'00');
     g.fillStyle = grad; g.fillRect(-1,-1,2,2); g.restore();
+  };
+  const wash = (x: number, y: number, a: number, b: number, color: string) => {
+    if (here(x-a, y-b, a*2, b*2)) dab(x,y,a,b,color);
   };
   const stamp = (key: string, x: number, y: number, width: number, foot=.95, flip=false) => {
     const id = 'town-' + key;
     if (!textures.exists(id)) return;
     const img = textures.get(id).getSourceImage() as HTMLImageElement;
     const height = width * img.height / img.width;
+    if (!here(x-width, y-foot*height-width, width*2, height+width*2)) return;
     g.save(); g.translate(x,y); if (flip) g.scale(-1,1);
-    if (foot > .8) wash(width*.08,0,width*.67,width*.14,'#2c1e12ab');
+    if (foot > .8) dab(width*.08,0,width*.67,width*.14,'#2c1e12ab');
     g.drawImage(img,-width/2,-foot*height,width,height); g.restore();
   };
 

@@ -1,6 +1,13 @@
+import { flush, inSlices } from '../../../assets/runtime/slices.ts';
+import { groundKeys } from '../../../assets/map/kingdom048/draft.ts';
+import { CAST } from '../../../assets/map/route-depth/thin.ts';
+import { sheet as watchSheet } from '../../../assets/map/watch050/layout.ts';
+import { terraceUrl } from '../../../assets/map/watch050/terrace.ts';
+import { canopy, sweep } from '../../../assets/maps/turns/window.ts';
 import { Framed, RiverLayer, shower } from './rain.ts';
 import { sun } from '../../../assets/map/daylight/sun.ts';
 import { skyAt } from '../../../assets/map/daylight/weather.ts';
+import type { Term } from '../../../assets/map/daylight/calendar.ts';
 import type { Weather } from '../../engine/weather.ts';
 import { spray } from './gorge.ts';
 import { TerrainAudio } from '../audio-terrain.ts';
@@ -27,7 +34,12 @@ import { paceOf, sample, SCALE, STROLL, type Pt, type Realm } from '../../engine
 import { Country, type Mark, type Tale } from './country.ts';
 import { Detour } from './detour.ts';
 import { ABOVE_DECK, boots, deck, emit, hold, mayPass, stick, type PlaceMark, type SpotMark } from './link.ts';
-import type { Art, Ground } from './land.ts';
+import { district } from './district.ts';
+import { animalArt } from './fauna.ts';
+import { LAND_ART } from './land-art.ts';
+import { TILE, type Art } from './land.ts';
+import { loadSheet } from './sheet.ts';
+import { idOf, nursery, Stock, survey, tallOf, wayside, type Fixture, type Survey } from './survey.ts';
 import { Blank, CYCLE, Pace, Party } from './walker.ts';
 import type { Wilds } from '../roaming.ts';
 import type { Herd } from './herd.ts';
@@ -37,9 +49,78 @@ const NAMES: Record<string, string> = { '=': '王國大道', b: '航線', '.': '
 /** 五區與王畿的風：雪、林間的光點、草屑、落葉、海風、花瓣。[顏色, 橫風, 落速, 大小] */
 const AIR: readonly (readonly [number, number, number, number])[] = [[0xffffff, 14, 30, 1.7], [0xf3f28e, 8, -3, 1.4], [0xffebbf, 90, 9, 1.6], [0xdfa346, 40, 13, 1.8], [0xf8f4df, 26, 10, 1.3], [0xfbe3b4, 22, 11, 1.5]];
 
-export interface KingdomInit { realm: Realm; art: Art; first?: Ground | undefined; at: [number, number]; walked: [number, number][]; places: PlaceMark[]; tales: () => readonly Tale[]; /** 大道旁的痕跡 */ marks: readonly Mark[]; /** 野外的失名者。那一包還在下載時是 null，到了才畫，地圖不等它 */ wild?: () => Wilds | null; big: number; dpr: number; still: boolean }
+export interface KingdomInit { realm: Realm; art: Art; /** 故事走到哪一季。開存檔時畫面還沒換上，備料要先照它畫作物 */ term?: Term | undefined; at: [number, number]; walked: [number, number][]; places: PlaceMark[]; tales: () => readonly Tale[]; /** 大道旁的痕跡 */ marks: readonly Mark[]; /** 野外的失名者。那一包還在下載時是 null，到了才畫，地圖不等它 */ wild?: () => Wilds | null; big: number; dpr: number; still: boolean }
+
+/** 鏡頭離人多遠、放多大。最底下是旅伴與按鈕的一條列，上面還有行動按鈕：主角的腳不可以低於它們 */
+function aim(plan: Survey, x: number, y: number, w: number, h: number) {
+  const { zoom, dx, dy } = plan.camera(x, y, w, h);
+  return { zoom, dx, dy: Math.min(dy, (h / 2 - deck.height - ABOVE_DECK) / zoom) };
+}
+
+/** 立牌有沒有碰到這個範圍 */
+const seen = (f: Fixture, box: ReturnType<typeof sweep>): boolean => { const half = (f.gate?.width ?? f.width ?? 144) / 2; return f.x + half > box.left && f.x - half < box.right && f.y > box.top && f.y - tallOf(f) < box.bottom; };
+/** 這一趟的勘地。備料和進場都從這裡拿，算出來才會是同一份 */
+const planOf = ({ realm, art, at }: KingdomInit): Survey => survey(realm, art, district(...realm.settle(...at)));
 
 export class KingdomScene extends Phaser.Scene {
+  private readonly stock = new Stock();
+  /** 第幾次備料。又換了目的地，前一次就停手 */
+  private turn = 0;
+  /** 放掉先備好、結果沒走上去的那一份 */
+  forget(): void { this.turn++; this.stock.clear(this.textures); }
+  /** 看得到的地標，正在背景下載、解開 */
+  private pictures: Promise<unknown> = Promise.resolve();
+  /** 第一眼看到的範圍。人站在哪裡、鏡頭怎麼擺，和進場時算的一樣 */
+  private frame({ realm, at, dpr }: KingdomInit, plan: Survey) {
+    const [x, y] = realm.settle(...at).map((n) => n * S) as [number, number], w = this.scale.width / dpr, h = this.scale.height / dpr;
+    const { zoom, dx, dy } = aim(plan, x, y, w, h);
+    return [x - dx, y - dy, w / zoom, h / zoom] as const;
+  }
+  /** 遮幕還沒蓋上，舊畫面也停著，一次可以做長一點。讓出時排到隊伍後面：下載的圖也要在主執行緒收件，不能一直插在它前面 */
+  private steadily(work: Iterator<unknown>): Promise<boolean> {
+    const { turn } = this;
+    return inSlices(work, () => turn === this.turn, { budget: 16, pause: () => new Promise<void>((ok) => setTimeout(ok, 0)) });
+  }
+  /** 大地圖還開著：眼前的貼圖等一下會跟著舊場景收掉，要另外備一份 */
+  private get open(): boolean { return this.scene.isActive() || this.scene.isSleeping(); }
+  /** 走上大地圖以前，先畫好第一眼看得到的地磚，地標的圖同時在背景解好。畫地面的圖到了就能動筆，不等樹石 */
+  async floor(data: KingdomInit): Promise<void> {
+    this.forget();
+    const { stock, textures, turn } = this, plan = stock.plan = planOf(data), term = stock.term = 'term' in data ? data.term : sun.term, [x, y, w, h] = this.frame(data, plan);
+    const fixtures = [...plan.fixtures, ...wayside(data.marks)], box = sweep(x, y, w, h);
+    const { open } = this;
+    const fetch = async (id: string, url: string, cast: number) => { if (!open && textures.exists(id)) return; const img = await loadSheet(url, cast).catch(() => null); if (img && turn === this.turn) stock.art.set(id, img); };
+    const near = fixtures.filter((f) => seen(f, box));
+    // 和樹石共用原圖的（樟樹、木料、巨木）已經在抓了，到齊以後由 ahead 一起放進來
+    this.pictures = Promise.all([...near.filter((f) => !LAND_ART.includes(f.key)).map((f) => fetch(idOf(f), f.url, CAST)), ...(near.some((f) => f.key === 'relief-castle') ? [fetch(watchSheet, terraceUrl, 500)] : [])]);
+    await this.steadily((function* () {
+      for (const key of groundKeys(x, y, w, h, 80, TILE)) {
+        const [i, j] = key.split('/').map(Number) as [number, number], soil = yield* plan.ground.layers(i, j, true, term);
+        flush(soil); yield;
+        const sheet = plan.relief.project(soil, i, j);
+        flush(sheet); stock.soil.set(key, { soil, sheet }); yield;
+      }
+    })());
+  }
+  /** 再把樹排好，第一眼看得到的那幾種樹石先放進來，換場時一張張搬。地標的圖還在路上最多再等 200 毫秒，到了再淡出來；不讓孩子乾等 */
+  async ahead(data: KingdomInit): Promise<void> {
+    const { textures, stock, open } = this, { plan } = stock;
+    if (!plan) return;
+    const fixtures = [...plan.fixtures, ...wayside(data.marks)], box = sweep(...this.frame(data, plan));
+    const lend = (key: string) => { const id = 'land-' + key, img = data.art[key]; if (img?.naturalWidth && (open || !textures.exists(id))) stock.art.set(id, img); };
+    await this.steadily((function* () {
+      yield* nursery(textures, data.art, plan.ground);
+      for (const key of canopy(box, plan.span, TILE)) { for (const g of plan.sow(key, fixtures)) if (!animalArt[g.key]) lend(g.key); yield; }
+      for (const f of fixtures) if (LAND_ART.includes(f.key) && seen(f, box)) lend(f.key);
+    })());
+    await Promise.race([this.pictures, new Promise((ok) => setTimeout(ok, 200))]);
+  }
+  /** 把備好的搬進顯示卡，一次一張 */
+  async hang(data: KingdomInit): Promise<void> {
+    const { stock, textures, turn } = this;
+    if (stock.plan) await inSlices(stock.hang(textures, [...stock.plan.fixtures, ...wayside(data.marks)]), () => turn === this.turn);
+  }
+
   private d!: KingdomInit;
   private party!: Party;
   private groundTrail: GroundTrail | null = null;
@@ -102,7 +183,8 @@ export class KingdomScene extends Phaser.Scene {
     this.daylight = new Outdoors(this, still, this.party);
     this.shadows = new Shadows(this, () => this.daylight.light);
     for (const body of [this.party.hero, this.party.dragon, this.party.guide]) this.shadows.track(body, 'team');
-    this.country = new Country(this, realm, data.art, data.tales, data.marks, still, data.dpr, this.party, this.shadows, data.first);
+    this.country = new Country(this, realm, planOf(data), data.tales, data.marks, still, data.dpr, this.party, this.shadows, this.stock);
+    this.turn++;
     const paths = this.country.paths;
     [x, y] = paths.restore([x, y]);
     this.party.constrain = follow(realm, paths, this.party);
@@ -133,16 +215,14 @@ export class KingdomScene extends Phaser.Scene {
     emit('guiding', false);
     cam.startFollow(this.party, false, 0.14, 0.14, 0, 24); this.compose(true);
     this.country.stream(this.party.x - cam.followOffset.x, this.party.y - cam.followOffset.y, cam.width / cam.zoom, cam.height / cam.zoom);
-    data.first?.finishEntry();
+    this.country.settled();
     this.ferry.moveTo(this.party.x, this.party.y, 16, hold.on, realm.ground(x, y) === 'b', this.time.now);
   }
 
   private compose(first: boolean) {
     const cam = this.cameras.main, { dpr } = this.d;
     const { x, y } = this.party;
-    const w = cam.width / dpr, h = cam.height / dpr, { zoom, dx, dy: down } = this.country.camera(x, y, w, h);
-    // 最底下是旅伴與按鈕的一條列，上面還有行動按鈕：主角的腳不可以低於它們
-    const dy = Math.min(down, (h / 2 - deck.height - ABOVE_DECK) / zoom);
+    const w = cam.width / dpr, h = cam.height / dpr, { zoom, dx, dy } = aim(this.country.plan, x, y, w, h);
     if (dpr * zoom < cam.zoom - .015) this.tick = 999;
     cam.setZoom(dpr * zoom).setFollowOffset(dx, dy);
     if (first) cam.centerOn(x - dx, y - dy);

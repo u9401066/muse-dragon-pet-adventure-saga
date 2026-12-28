@@ -47,8 +47,11 @@ const fontFiles = (dir: string): Bun.BunPlugin => ({
   name: '字型', setup(b) {
     b.onResolve({ filter: /\.woff2$/ }, ({ path, importer }) => {
       const from = resolve(dirname(importer), path), to = `img/${basename(path, '.woff2')}-${mark(readFileSync(from))}.woff2`;
-      cpSync(from, `${dir}/${to}`); return { path: to, external: true };
+      cpSync(from, `${dir}/${to}`);
+      // 程式自己下載的（typeface.ts）拿到的是網址；樣式裡的照原樣寫成 url()
+      return /\.tsx?$/.test(importer) ? { path: to, namespace: 'font-url' } : { path: to, external: true };
     });
+    b.onLoad({ filter: /./, namespace: 'font-url' }, ({ path }) => ({ loader: 'js', contents: `export default ${JSON.stringify(path)}` }));
   },
 });
 /** 內容指紋 */

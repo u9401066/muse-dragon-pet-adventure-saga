@@ -5,7 +5,7 @@ import { FOES, gentleUrl } from '../battle-art.ts';
 import { fixedCanvas } from '../../../assets/map/kingdom048/edge.ts';
 import { steady } from '../../../assets/runtime/steady.ts';
 import { urlOf } from '../bundle.ts';
-import { loadImage } from './figures.ts';
+import { dataUri, FOE_ART, loadImage } from './figures.ts';
 
 export { PER_METER };
 const TALL = 200;
@@ -39,6 +39,21 @@ export function foeOnMap(textures: Phaser.Textures.TextureManager, id: string, p
     busy.set(key, job);
   }
   return job;
+}
+
+/** 讀不到正式圖時畫失名者用的墨線圖。每張一兩 MB，要用到才放進顯示卡 */
+export const inkOf = (key: string): string | undefined => { const m = /^(.+)-(blank|restored)$/.exec(key); return m ? FOE_ART[m[1]!]?.[m[2] as 'blank' | 'restored'] : undefined; };
+const keepers = new WeakMap<object, (key: string) => void>();
+/** 搬進來的墨線圖跟著城鎮一起收，由 World 登記 */
+export const keepInk = (textures: object, added: (key: string) => void): void => { keepers.set(textures, added); };
+/** 備好一張墨線圖，回傳圖名；沒有畫過這一隻就是 null */
+export async function inkOnMap(textures: Phaser.Textures.TextureManager, id: string, pose: 'blank' | 'restored'): Promise<string | null> {
+  const key = `${id}-${pose}`, svg = inkOf(key);
+  if (textures.exists(key)) return key;
+  const img = svg ? await loadImage(dataUri(svg)).catch(() => null) : null;
+  if (!img) return null;
+  if (!textures.exists(key)) { textures.addImage(key, img); keepers.get(textures)?.(key); }
+  return key;
 }
 
 /** 交給瀏覽器非同步解碼原畫，避免用小畫布找透明邊時才同步解整張戰鬥圖。

@@ -25,14 +25,14 @@ import { towns } from '../../../assets/map/millstone/scenery.ts';
 import { finishFloor } from '../../../assets/map/millstone/streets.ts';
 import { StreetMotion } from '../../../assets/map/millstone/motion.ts';
 import { BED, NORTH, SIDE, SOUTH, outskirts, outcrop } from '../../../assets/map/horizon/terrain.ts';
-import { mountVista } from '../../../assets/map/horizon/vista.ts';
+import { mountVista, paintVista } from '../../../assets/map/horizon/vista.ts';
 import { Outdoors } from '../../../assets/map/daylight/outdoors.ts';
 import { mountRoom } from '../../../assets/map/verge/room.ts';
 import { stepPin } from '../../../assets/map/verge/sizing.ts';
 import { SIGHT } from '../../engine/chart.ts';
 import type { Foe, Trail, Zone, ZoneObject } from '../../content/schema.ts';
 import { foes } from '../content.ts';
-import { mapBody, mapFigure, mapFacing } from '../../../assets/gentle/world.ts';
+import { mapBody, mapFigure, mapFacing, mapFirst } from '../../../assets/gentle/world.ts';
 import { gentleName } from '../../../assets/gentle/display.ts';
 import { gentle } from '../../../assets/gentle/mode.ts';
 import { isTooHard } from '../../engine/foe.ts';
@@ -41,9 +41,10 @@ import { leaving } from '../../../assets/map/roomqa069/exit.ts';
 import { approach, nearest, doorstep, gatesOf, groundAt, isBlocked, roomZone, routeTo, safePosition, standTiles, step, TILE, type Gate } from '../../engine/map.ts';
 import { Air, drawAir, frameAir, type Lights } from './air.ts';
 import { Clues } from './clues.ts';
-import { FloorDraft } from '../../../assets/map/town048/floor.ts';
-import { giveBack, raise } from './backdrop.ts';
-import { Board, partKey, spread } from './board.ts';
+import { FloorDraft, finishedFor } from '../../../assets/map/town048/floor.ts';
+import { flush, inSlices } from '../../../assets/runtime/slices.ts';
+import { bakeAhead, giveBack, raise } from './backdrop.ts';
+import { type Board, partKey, Slabs, spread } from './board.ts';
 import { Passers } from './passers.ts';
 import { cleared } from '../../../assets/map/streets/index.ts';
 import { drawRoom, groundLayers, type Tiles } from './ground.ts';
@@ -156,22 +157,72 @@ export class ZoneScene extends Phaser.Scene {
   private passing = false;
   constructor() { super('zone'); }
 
-  private readonly draft = new FloorDraft<Board>();
+  private readonly draft = new FloorDraft<Slabs>();
+  /** 第幾次備料。又換了目的地，前一次就停手 */
+  private turn = 0;
+  /** 進場以前就登記好的地面、遠景與背景房屋是照哪個樣子畫的；空的表示沒有先登記 */
+  private early = '';
+  /** 放掉先備好、結果沒走進去的那一座鎮 */
+  forget(): void {
+    this.turn++;
+    if (this.early) this.props.clear();
+    this.early = '';
+  }
+  /** 同一座鎮馬上要重新進場：地面和拼好的房子留著，和進出房間一樣 */
+  again(zone: Zone): void { if (this.ready && this.d.zone.id === zone.id) this.passing = true; }
   prepareFloor(zone: Zone | undefined, materials: Promise<void>) {
+    this.forget();
     return this.draft.prepare(zone, materials, z => this.pave(z, new Props(this.textures).draftTile));
   }
-  private pave(zone: Zone, tiles: Tiles) {
-    const { floor, scale, high, parts } = outskirts(zone);
-    return groundLayers(floor, high, scale, tiles, spread(parts));
+  /**
+   * 鎮上的圖到了，把地面收尾、搬進顯示卡，一塊一塊來。以前四塊擠在進場那一格做完，手機會停住一下。
+   * free：場景空著，可以先登記；還有人站在鎮上時只畫好，不登記，名字會和眼前這座鎮撞在一起，兩座鎮的地面也不該同時佔著顯示卡。
+   */
+  async finishAhead(zone: Zone, free: boolean): Promise<void> {
+    const slabs = this.draft.peek(zone), { turn } = this;
+    // 已經收好尾，或是停在半路。停在半路的疊著一半的草，不能接著用，進場時整份重畫
+    if (!slabs || slabs.done) return;
+    this.props ??= new Props(this.textures);
+    if (free) this.early = finishedFor(zone);
+    if (await inSlices(this.finish(slabs, zone, free), () => turn === this.turn) && free) this.draft.take(zone);
+  }
+  private *finish(slabs: Slabs, zone: Zone, free = false): Generator<void> {
+    const { scale } = outskirts(zone);
+    // 半路停下來的不能接著用，會疊上兩層
+    slabs.done = '畫到一半';
+    for (const [i, board] of slabs.boards.entries()) {
+      finishFloor(board, zone, null, BED, this.textures, SIDE, scale); yield;
+      flush(board.sheets[0]!); yield;
+      if (free) { this.props.make(partKey(zone.id, i), () => board.sheets[0]!); yield; }
+    }
+    slabs.done = finishedFor(zone);
+  }
+  /** 立牌全部到齊以後，拼背景房屋。只有場景空著時才先做 */
+  adorn(zone: Zone): Promise<unknown> { return this.sooner(zone, bakeAhead(this, zone, this.props)); }
+  /** 霧化遠景、山腳和北口坡道 */
+  horizon(zone: Zone, dpr: number): Promise<unknown> { return this.sooner(zone, paintVista(this.textures, zone, dpr, this.props)); }
+  private async sooner(zone: Zone, work: Generator<void>): Promise<void> {
+    const { turn } = this;
+    if (this.early && this.early === finishedFor(zone)) await inSlices(work, () => turn === this.turn);
+  }
+  private *pave(zone: Zone, tiles: Tiles): Generator<void, Slabs> {
+    const { floor, scale, high, parts } = outskirts(zone), boards: Board[] = [];
+    for (const i of parts.keys()) {
+      const board = yield* groundLayers(floor, high, scale, tiles, spread(parts, i));
+      yield;
+      flush(board.sheets[0]!); boards.push(board);
+      yield;
+    }
+    return new Slabs(boards);
   }
   /** 街上的地面切成幾塊，合起來是一整片 */
   private lawn(map: Zone): void {
     const { scale, parts } = outskirts(map), keys = parts.map((_, i) => partKey(map.id, i));
     if (!keys.every(k => this.textures.exists(k))) {
-      let board = this.draft.take(map);
-      if (!board) { const work = this.pave(map, this.props.tile); let next = work.next(); while (!next.done) next = work.next(); board = next.value; }
-      finishFloor(board, map, null, BED, this.textures, SIDE, scale);
-      keys.forEach((k, i) => this.props.make(k, () => board.sheets[i]!));
+      let slabs = this.draft.take(map);
+      if (!slabs || (slabs.done && slabs.done !== finishedFor(map))) { const work = this.pave(map, this.props.tile); let next = work.next(); while (!next.done) next = work.next(); slabs = next.value; }
+      if (!slabs.done) for (const _ of this.finish(slabs, map)) { /* 沒有先備好，只好現在一次做完 */ }
+      keys.forEach((k, i) => this.props.make(k, () => slabs.boards[i]!.sheets[0]!));
     }
     parts.forEach((p, i) => this.tinted.push(this.add.image(p.x / scale - SIDE * TILE, p.y / scale - BED * TILE, keys[i]!).setOrigin(0).setScale(1 / scale).setDepth(-10)));
   }
@@ -183,6 +234,9 @@ export class ZoneScene extends Phaser.Scene {
     this.residents = []; this.actors = []; this.covers = []; this.tinted = []; this.chests.clear(); this.bodies.clear(); this.near = null; this.marks = []; this.halos = []; this.sills = []; this.blank = null; this.lamp = null; this.torch = null; this.busy = false; this.passing = false; this.tick = 0; this.scent = null; this.sniff = null;
     this.sight.length = 0;
     this.props ??= new Props(this.textures);
+    // 先備好的那一份只給這一次用。備好以後鎮上又變了（剛交了任務），就整份重做
+    if (this.early && (room || this.early !== finishedFor(this.map))) this.props.clear();
+    this.early = ''; this.turn++;
     this.props.make('air', drawAir); frameAir(this.textures);
     const { map, props } = this, { dpr } = data, W = map.rows[0]!.length * TILE, H = map.rows.length * TILE, blankKey = `${data.zone.id}-blank`;
     this.gates = gatesOf(data.zone, room);
@@ -417,9 +471,12 @@ export class ZoneScene extends Phaser.Scene {
       // 還沒有正式圖、只用程式畫的動物（牧羊犬）要先畫出來
       const resting = o.id === 'king-dog' && this.d.completed?.includes('q5-king-retires') && this.textures.exists('npc-king-dog-rest');
       const pose = !o.path && gestureFrame(o.id, false, this.time.now, this.d.still, this.d.completed);
-      const body = resting ? 'npc-king-dog-rest' : pose && this.textures.exists(pose) ? pose : bodyOf(o), drawn = !this.textures.exists(body) && isDrawn(body) ? this.props.look(body) : null, img = this.add.image(x, y - 4, body).setOrigin(0.5, SHEETS[body]?.foot ?? 0.95).setDepth(y - 4);
-      img.setScale(neighbourScale(o, body) ?? drawn?.scale ?? stature(img, body, 64)); this.tinted.push(img);
       const was = /^(.+)-(blank|restored)$/.exec(o.sprite), foe = was && foes.find(f => f.id === was[1]);
+      const body = resting ? 'npc-king-dog-rest' : pose && this.textures.exists(pose) ? pose : bodyOf(o), drawn = !this.textures.exists(body) && isDrawn(body) ? this.props.look(body) : null;
+      // 墨線圖只有正式縮圖沒到才會搬進來。沒有的名字不能先拿來用，檢查面板會記成缺圖
+      const first = foe && !this.textures.exists(body) ? mapFirst(this.textures, foe.id, this.d.zone.id, was[2] as 'blank' | 'restored') : body;
+      const img = this.add.image(x, y - 4, first).setOrigin(0.5, SHEETS[body]?.foot ?? 0.95).setDepth(y - 4);
+      img.setScale(neighbourScale(o, body) ?? drawn?.scale ?? stature(img, body, 64)); this.tinted.push(img);
       if (!(foe && gentle()) && !o.path && !this.d.still) this.tweens.add({ targets: img, scaleY: img.scaleY * 1.02, duration: 900 + x, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
       const actor: Actor = { o, img, home: foot, goal: foot };
       if (o.path) {

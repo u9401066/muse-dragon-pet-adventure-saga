@@ -8,7 +8,7 @@ import { Ink } from './ink.ts';
 /** 一塊在整張地面裡的位置，單位是像素 */
 export interface Part { x: number; y: number; w: number; h: number }
 /** 能拿來畫地面的紙：一張畫布，或切成幾塊的 Board */
-export interface Sheetlike { width: number; readonly height: number; getContext(kind: '2d'): CanvasRenderingContext2D | null }
+export interface Sheetlike { width: number; readonly height: number; getContext(kind: '2d'): CanvasRenderingContext2D | null; /** 這一小塊落不落在紙上；單位是像素。沒有這一項就當作都在 */ holds?(x: number, y: number, w: number, h: number): boolean }
 
 /** 一塊的邊長上限。4096 的顯示晶片也留著一半餘裕 */
 const LONGEST = 2600, LAP = 4;
@@ -49,22 +49,36 @@ export class Board implements Sheetlike {
   private pen: CanvasRenderingContext2D;
   readonly height: number;
   private wide: number;
-  constructor(readonly parts: readonly Part[]) {
+  private readonly mine: readonly Part[];
+  /** only：只畫其中一塊。寬高照樣是整片地面的，畫的人要靠它算出南邊還有幾列 */
+  constructor(readonly parts: readonly Part[], only?: number) {
     this.wide = Math.max(...parts.map((p) => p.x + p.w));
     this.height = Math.max(...parts.map((p) => p.y + p.h));
-    this.sheets = parts.map((p) => { const el = document.createElement('canvas'); el.width = p.w; el.height = p.h; return el; });
-    this.pen = fan(this.sheets.map((el) => el.getContext('2d') as Brush), parts);
+    const mine = this.mine = only === undefined ? parts : [parts[only]!];
+    this.sheets = mine.map((p) => { const el = document.createElement('canvas'); el.width = p.w; el.height = p.h; return el; });
+    this.pen = fan(this.sheets.map((el) => el.getContext('2d') as Brush), mine);
     this.pen.setTransform(1, 0, 0, 1, 0, 0);
   }
   get width(): number { return this.wide; }
   /** 和畫布一樣，寬度設成 0 就把記憶體還回去 */
   set width(n: number) { this.wide = n; if (!n) for (const el of this.sheets) el.width = 0; }
   getContext(_kind: '2d'): CanvasRenderingContext2D { return this.pen; }
+  holds(x: number, y: number, w: number, h: number): boolean { return this.mine.some((p) => x < p.x + p.w + 2 && x + w > p.x - 2 && y < p.y + p.h + 2 && y + h > p.y - 2); }
+}
+
+/** 一座鎮的地面，一塊一張紙。分開畫，兩塊之間才能讓出主執行緒 */
+export class Slabs {
+  /** 收尾時鎮上的樣子（town048/floor.ts 的 finishedFor）；空的表示還只有底圖 */
+  done = '';
+  constructor(readonly boards: Board[]) {}
+  get width(): number { return this.boards[0]?.width ?? 0; }
+  /** 寬度設成 0 就把記憶體還回去 */
+  set width(n: number) { if (!n) for (const b of this.boards) b.width = 0; }
 }
 
 /** 和 ink.ts 的 canvas 一樣用邏輯座標畫，只是畫在切好的幾塊上 */
-export const spread = (parts: readonly Part[]) => (_w: number, _h: number, scale: number, draw: (ink: Ink) => void, seed: number): Board => {
-  const board = new Board(parts), g = board.getContext('2d');
+export const spread = (parts: readonly Part[], only?: number) => (_w: number, _h: number, scale: number, draw: (ink: Ink) => void, seed: number): Board => {
+  const board = new Board(parts, only), g = board.getContext('2d');
   g.setTransform(scale, 0, 0, scale, 0, 0);
   draw(new Ink(g, seed));
   return board;

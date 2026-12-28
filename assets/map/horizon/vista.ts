@@ -33,6 +33,24 @@ function soften(img: HTMLImageElement) {
   return el;
 }
 
+/** 天色、山腳林帶、北口坡道，一次一張。進場以前先備好（ZoneScene.adorn），進場那一格就只要掛上。坡道要抄一段路面，得排在地面後面 */
+export function* paintVista(textures: Phaser.Textures.TextureManager, zone: Zone, dpr: number, props: Props): Generator<void> {
+  if (!vistas[zone.id]) return;
+  const source = 'town-sky-' + zone.id, key = 'vista-' + zone.id;
+  if (!textures.exists(key)) {
+    if (!textures.exists(source)) return;
+    props.make(key, () => soften(textures.get(source).getSourceImage() as HTMLImageElement));
+    yield;
+  }
+  if (hillsOf(zone)) { props.make('ridge-' + zone.id, () => foothills(zone, textures, dpr)); yield; }
+  if (!textures.exists(partKey(zone.id, 0))) return;
+  for (const centre of passes(zone)) {
+    props.make(bend(zone, centre), () => headland(textures, zone, centre, zone.rows[0]!.length * TILE));
+    yield;
+  }
+}
+const bend = (zone: Zone, centre: number) => 'north-bend-' + zone.id + '-' + centre;
+
 export function mountVista(scene: Phaser.Scene, zone: Zone, dpr: number, props: Props, _legacyDepth?: number) {
   const view = vistas[zone.id];
   if (!view) return;
@@ -40,24 +58,20 @@ export function mountVista(scene: Phaser.Scene, zone: Zone, dpr: number, props: 
   const width=zone.rows[0]!.length*TILE;
   // 隨地區圖包載入。烘好後用 Props 管理遠景，在真正離開城鎮時一起釋放。
   const source = 'town-sky-' + zone.id;
-  if (!scene.textures.exists(key)) {
-    if (!scene.textures.exists(source)) return;
-    props.make(key,()=>soften(scene.textures.get(source).getSourceImage() as HTMLImageElement));
-  }
+  for (const _ of paintVista(scene.textures, zone, dpr, props)) { /* 還沒備好的現在補上 */ }
+  if (!scene.textures.exists(key)) return;
   if (scene.textures.exists(source)) scene.textures.remove(source);
   // 遠景只佔北側場外最上面的五格，落腳在地圖以北三格；中間那三格蓋得到背景房屋。
   // 地板在 -10，山林、屋頂和所有人都在遠景之前。
   // 水平方向保留緩慢的視差，垂直方向交給相機，沿側邊或南門走時不會再浮上來。
   const foot=-SKYLINE*TILE, height=(NORTH-SKYLINE)*TILE;
   const img=scene.add.image(0,foot-height,key).setDepth(-9).setOrigin(0).setScrollFactor(0,1);
-  const land = hillsOf(zone);
   const still = (scene.sys.settings.data as { still?: boolean } | undefined)?.still ?? false;
-  const ridge = land ? scene.add.image(0, foot - RISE, props.make('ridge-' + zone.id, () => foothills(zone, scene.textures, dpr)))
+  const ridge = hillsOf(zone) ? scene.add.image(0, foot - RISE, 'ridge-' + zone.id)
     .setOrigin(0).setDepth(-8.9).setDisplaySize(ridgeWidth(zone), RISE) : undefined;
   if (scene.textures.exists(partKey(zone.id, 0))) {
     for (const centre of passes(zone)) {
-      const key = props.make('north-bend-' + zone.id + '-' + centre, () => headland(scene.textures, zone, centre, width));
-      scene.add.image(centre, foot - PASS, key).setOrigin(.5, 0).setDepth(-8.8).setDisplaySize(SPUR, PASS);
+      scene.add.image(centre, foot - PASS, bend(zone, centre)).setOrigin(.5, 0).setDepth(-8.8).setDisplaySize(SPUR, PASS);
     }
   }
   let lastWidth = -1, lastX = NaN;

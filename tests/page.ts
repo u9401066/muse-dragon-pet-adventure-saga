@@ -13,6 +13,10 @@ class El {
   get firstChild(): El | null { return this.kids[0] ?? null; }
   get lastChild(): El | null { return this.kids.at(-1) ?? null; }
   get nextSibling(): El | null { return this.parentNode?.kids[this.parentNode.kids.indexOf(this) + 1] ?? null; }
+  get parentElement(): El | null { return this.parentNode?.nodeType === 1 ? this.parentNode : null; }
+  /** 量不出版面：要用到位置的測試，自己蓋掉這三個 */
+  scrollTop = 0; scrollLeft = 0;
+  getBoundingClientRect() { return { left: 0, top: 0 }; }
   get isConnected(): boolean { return this.nodeType === 9 || !!this.parentNode?.isConnected; }
   get nodeValue() { return this.data; } set nodeValue(v: string) { this.data = v; }
   get textContent(): string { return this.nodeType === 3 ? this.data : this.kids.map((k) => k.textContent).join(''); }
@@ -75,7 +79,7 @@ export async function onPage(page: ReactElement, walk: (doc: Document, step: (f:
 export const Phone = ({ children }: { children?: ReactNode }) => createElement('div', useSteadyTaps(), children);
 /** 說好手指底下是哪一顆：量不出版面，由測試指定 */
 export const lay = (doc: Document, under: () => Element | null | undefined): void => { (doc as unknown as { under: () => unknown }).under = () => under() ?? null; };
-/** 手指點一下以外的事：程式代按（isTrusted: false）、手指剛碰到（type: 'pointerdown'）、正在捲（type: 'scroll'） */
+/** 手指點一下以外的事：程式代按（isTrusted: false）、手指剛碰到（type: 'pointerdown'）、正在捲（type: 'scroll'）、手指拖著開始捲（type: 'pointercancel'） */
 export const fire = (el: Element | null | undefined, more: object): void => (el as unknown as El).fire(more);
 /** 用鍵盤按現在停著的那一顆；按 Enter 會連帶按下去 */
 export const key = (doc: Document, name: string): void => { const on = doc.activeElement; fire(on, { type: 'keydown', key: name }); if (name === 'Enter') fire(on, { detail: 0 }); };

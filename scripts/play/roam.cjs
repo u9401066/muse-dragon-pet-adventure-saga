@@ -1,7 +1,7 @@
 // 野外的失名者：真的走在大道上，看牠抬頭、走過來，躲開一次、碰到一次，贏一場、輸一場，再找住下來的那一隻練習
 // node roam.cjs [走法…]，走法是 dodge win bye lose camp friend；不寫就全部都走，一種開一次瀏覽器
 // GAME 要指到打包好的遊戲。這支會自己加上 ?debug=1&roam=soon：不等安靜的時間，並讀得到牠在哪裡
-const {chromium} = require('playwright'), fs = require('fs'), path = require('path'), {BRIDGES, trial, scout} = require('./wild.cjs'), {squeeze} = require('./layout.cjs');
+const {chromium} = require('playwright'), fs = require('fs'), path = require('path'), {BRIDGES, TOWN, trial, pin, pinned, scout} = require('./wild.cjs'), {squeeze} = require('./layout.cjs');
 const R = path.resolve(__dirname, '../..') + '/', KEY = 'dragon-book-1', PHONE = {width: 390, height: 844};
 const told = {beat: 9, at: null, ending: 'e1', turns: []};
 function seed(edit = () => {}) {
@@ -99,8 +99,13 @@ const WAYS = {
   lose: [d => { d.settings.time = 'off'; }, [14, 29], async k => {
     await k.meet(); await k.touched(); await k.stop(); await k.fight(false); await k.shot('lost'); await k.p.locator('.battle .desk > .go').click(); await k.wait(700); await k.shot('camp');
     k.check('離城鎮近：主要的按鈕是回城', await k.p.locator('.camp .go', {hasText: '回石磨鎮'}).count() === 1 && await k.b('再試一次').count() === 1);
+    const {me} = await k.look(); await pin(k.p);
     await k.b('回石磨鎮').click(); await k.wait(4500); const s = await k.save(); await k.shot('town');
     k.check('回到鎮上，不寫進故事的落敗紀錄', s.player.mapPos.zone === 'millstone' && !Object.keys(s.progress.losses).length && s.daily.wild.lost === 1);
+    // 出城要站在石磨鎮外，不是站回打輸的地方
+    await k.p.getByRole('button', {name: '離開', exact: true}).tap(); await k.until(20, async () => (await k.save()).player.mapPos.zone === 'kingdom'); await k.wait(6500);
+    const {at} = (await k.save()).player.mapPos, far = to => Math.hypot(at[0] - to[0], at[1] - to[1]); await k.shot('leave');
+    k.check(`離開後站在石磨鎮外（${at}），不是打輸的地方（${me.map(Math.round)}）`, await pinned(k.p) > 0 && far(TOWN) < 6 && far(me) > 6);
   }],
   camp: [d => { d.settings.time = 'off'; d.daily = {...d.daily, date: new Date(Date.now() + 288e5).toISOString().slice(0, 10), wild: {right: 0, wins: 0, lost: 2, easy: false, calm: false}}; }, [36, 140], async k => {
     await k.meet(); await k.touched(); await k.stop(); await k.fight(false); await k.p.locator('.battle .desk > .go').click(); await k.wait(700); await k.shot('camp');

@@ -241,6 +241,13 @@ describe('出版與退版演練', () => {
     // 字型用到才下載：開著舊頁面的人，換版以後才走到的章名、署名也要拿得到
     expect(live('img/song-v3.woff2')).not.toBeNull(); expect(live('img/song-v1.woff2')).toBeNull();
 
+    // 出版過，標題卻讀不出是哪個提交：停下來；告訴它是哪一個才繼續
+    const was = live('index.html'), odd = sh(['git', '-C', far, 'commit-tree', 'gh-pages^{tree}', '-p', 'gh-pages', '-m', '網站版：換了寫法'], { GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t' }).out.trim(), before = sh(['git', '-C', far, 'rev-parse', 'gh-pages']).out.trim();
+    sh(['git', '-C', far, 'update-ref', 'refs/heads/gh-pages', odd]); bump(5); pack(5);
+    const lost = publish(); expect(lost.ok).toBe(false); expect(lost.out).toContain('讀不出上次是從哪個提交出版的'); expect(live('index.html')).toBe(was);
+    const told = sh(['bash', 'scripts/publish-web.sh'], { PUBLISHED: git('rev-parse', 'HEAD^') }); expect(told.ok).toBe(true); expect(live('index.html')).toContain('v5');
+    sh(['git', '-C', far, 'update-ref', 'refs/heads/gh-pages', before]);
+
     write('unread', ''); const no = publish('rollback'); expect(no.ok).toBe(false); expect(no.out).toContain('沒有退'); expect(live('index.html')).toContain('v4');
     rmSync(`${repo}/unread`); const tip = sh(['git', '-C', far, 'rev-parse', 'gh-pages']).out.trim();
     expect(publish('rollback').ok).toBe(true);

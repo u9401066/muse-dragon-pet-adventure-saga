@@ -1,6 +1,5 @@
-@font-face { font-family: 'Kai Game'; src: url('./fonts/kai-game.woff2') format('woff2'); font-display: swap; }
+/* 芫荽（Kai Game）和粉圓（Round Game）先用 fonts/cover.css 的小字型，整套由 typeface.ts 在背後抓 */
 /* 介面、章名、喚名與古字：誰用哪一種見 docs/fonts.md，由 scripts/fonts/faces.py 產生。用到才下載；古字沒到以前先空著（block），不拿別的字代替 */
-@font-face { font-family: 'Round Game'; src: url('./fonts/round-game.woff2') format('woff2'); font-display: swap; }
 /* 粉圓的「真」是舊字形，這幾個字用昭源環方 */
 @font-face { font-family: 'Round Game'; src: url('./fonts/round-fix.woff2') format('woff2'); font-display: swap; unicode-range: U+5861, U+55D4, U+5DD4, U+614E, U+6EC7, U+771F, U+7672, U+7E1D, U+93AE, U+985B; }
 @font-face { font-family: 'Song Text'; src: url('./fonts/song-text.woff2') format('woff2'); font-weight: 500; font-display: swap; }
@@ -16,10 +15,11 @@
 :root { --ink: #3a2817; --soft: #6b5234; --paper: #f5ead0; --deep: #ecdcb4; --red: #8f2d1b; --green: #55652c; --line: 2px solid var(--ink);
   color-scheme: light;
   /* 字型只在這裡排定順序。地圖也從根元素讀取 --kai 和 --sans。 */
-  --kai: 'Kai Game', 'BiauKai', 'DFKai-SB', serif;
-  --sans: 'Round Game', system-ui, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
-  --song: 'Song Game', 'Kai Game', 'Noto Serif TC', serif;
-  --brush: 'Brush Game', 'Kai Game', serif;
+  --iansui: 'Kai Game'; --huninn: 'Round Game';
+  --kai: var(--iansui), 'BiauKai', 'DFKai-SB', serif;
+  --sans: var(--huninn), system-ui, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+  --song: 'Song Game', var(--iansui), 'Noto Serif TC', serif;
+  --brush: 'Brush Game', var(--iansui), serif;
   --print: 'Song Text', var(--kai);
   --sign: 'Sign Game', var(--kai);
   --learner: Andika, var(--sans);
@@ -35,6 +35,9 @@
   --black: 'Black Game', serif;
   --li: 'Moe Li', var(--kai);
 }
+/* wait：整套字型還在路上，小字型沒有的字照原來的寬度先空著。phone：小字型還沒到、整套等太久或抓不到，整句都用手機的字型（typeface.ts） */
+:root[data-fonts='wait'] { --iansui: 'Kai Game', 'Blank Game'; --huninn: 'Round Game', 'Blank Game'; }
+:root[data-fonts='phone'] { --iansui: 'BiauKai'; --huninn: system-ui; }
 * { box-sizing: border-box; }
 html, body { font-family: var(--sans); margin: 0; height: 100%; background: #2a1d12; overflow: hidden; overscroll-behavior: none; }
 .phone { position: relative; width: 100%; max-width: 480px; height: 100dvh; margin: 0 auto; overflow: hidden; background: var(--deep); color: var(--ink); font: 17px/1.7 var(--sans); -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }

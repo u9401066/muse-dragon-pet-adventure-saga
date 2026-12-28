@@ -9,12 +9,14 @@
  * 擺放有問題時會建議最近的空位；加 --fix 直接改進任務檔。
  */
 import { inspect } from '../assets/map/aisles/check.ts';
+import { mendObjects } from '../src/engine/mends.ts';
 import { plotObject } from '../src/engine/plots.ts';
 import { stoneObject } from '../src/engine/stones.ts';
+import mends from '../src/content/mends.json';
 import plots from '../src/content/plots.json';
 import stones from '../src/content/stones.json';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { plotFileSchema, stoneFileSchema, questSchema, storyChapterSchema, traceFileSchema, zoneSchema, type TraceFile, type Quest, type StoryNode, type Zone, type ZoneObject } from '../src/content/schema.ts';
+import { mendFileSchema, plotFileSchema, stoneFileSchema, questSchema, storyChapterSchema, traceFileSchema, zoneSchema, type TraceFile, type Quest, type StoryNode, type Zone, type ZoneObject } from '../src/content/schema.ts';
 import { gatesOf, nearest, objectsOf, present, reachable, roomZone, standTiles, tileAt, TILE } from '../src/engine/map.ts';
 import { printsAlong } from '../src/engine/trail.ts';
 import { codeOf, entries, idOf, outlines, scripts as written } from './quest-progress.ts';
@@ -96,11 +98,12 @@ const solid = (o: ZoneObject) => (o.kind === 'clue' || o.kind === 'npc' || o.kin
 
 const beds = plotFileSchema.parse(plots).places;
 const tablets = stoneFileSchema.parse(stones).stones;
-/** 依照遊戲畫面順序，田地、名字石先讓給已在場的任務物件，再擺任務痕跡。 */
-function extras(zone: Zone) {
-  const bed = beds.find(b => b.zone === zone.id), stone = tablets.find(s => s.zone === zone.id);
+const builds = mendFileSchema.parse(mends).mends;
+/** 依照遊戲畫面順序，田地、名字石、一起蓋的東西先讓給已在場的任務物件，再擺任務痕跡。一起蓋的等鎮上的事解決了才有，照全部做好的樣子算 */
+function extras(zone: Zone, solved: boolean) {
+  const bed = beds.find(b => b.zone === zone.id), stone = tablets.find(s => s.zone === zone.id), build = solved || zone.home ? builds.find(m => m.zone === zone.id) : undefined;
   const objects = [...zone.objects];
-  for (const add of [bed && plotObject(bed, undefined, 0), stone && stoneObject(stone)]) {
+  for (const add of [bed && plotObject(bed, undefined, 0), stone && stoneObject(stone), ...(build ? mendObjects(build, build.steps.length) : [])]) {
     if (add && !objects.some(o => o.at[0] === add.at[0] && o.at[1] === add.at[1])) objects.push(add);
   }
   return { ...zone, objects };
@@ -123,7 +126,7 @@ function sceneOf(zone: Zone, quests: readonly Quest[], done: ReadonlySet<string>
   const here = quests.filter((q) => q.zone === zone.id);
   // 做過某件事才擺上去的東西，也一律擺上去檢查
   p.flags.push(...here.flatMap((q) => q.adds ?? []).flatMap((o) => o.flag ?? []));
-  const active = here.filter((q) => ['open', 'taken'].includes(stateOf(q, p))), town = extras(dress(present(zone, done.has(zone.story)), here, p));
+  const active = here.filter((q) => ['open', 'taken'].includes(stateOf(q, p))), town = extras(dress(present(zone, done.has(zone.story)), here, p), done.has(zone.story));
   if (!file) return { zone: town, active, missing: [] };
   const wanted = activeTraces(file, p, stageOf(file, shareOf(zone, quests, p))), after = leaveTraces(town, wanted, new Set(active.flatMap((q) => q.beats.map((b) => b.object))));
   const there = new Set(objectsOf(after).flatMap((o) => [o.id, ...(o.left ?? []).map((t) => t.id)]));

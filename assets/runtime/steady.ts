@@ -9,7 +9,7 @@ export class Gone extends Error {}
 export class Unread extends Error {}
 const rest = (ms: number) => new Promise<void>((ok) => setTimeout(ok, ms));
 
-async function once(url: string): Promise<Blob> {
+async function once(url: string, how?: RequestInit): Promise<Blob> {
   const stop = new AbortController();
   let timer: ReturnType<typeof setTimeout> | undefined, quit: (e: Error) => void = () => undefined;
   const stalled = new Promise<never>((_, no) => { quit = no; });
@@ -17,7 +17,7 @@ async function once(url: string): Promise<Blob> {
   const alive = () => { clearTimeout(timer); timer = setTimeout(() => { quit(new Error(`下載 ${url} 太久沒有回應`)); stop.abort(); }, patience.stall); };
   alive();
   try {
-    const res = await Promise.race([fetch(url, { signal: stop.signal }), stalled]);
+    const res = await Promise.race([fetch(url, { ...how, signal: stop.signal }), stalled]);
     if (!res.ok) throw new (res.status === 404 ? Gone : Error)(`下載 ${url} 失敗：${res.status}`);
     const type = res.headers.get('content-type') ?? '';
     if (!res.body) return await Promise.race([res.blob(), stalled]);
@@ -31,7 +31,7 @@ async function once(url: string): Promise<Blob> {
   } finally { clearTimeout(timer); }
 }
 
-export const steady = (url: string): Promise<Blob> => again(() => once(url));
+export const steady = (url: string, how?: RequestInit): Promise<Blob> => again(() => once(url, how));
 /** 失敗就隔一下再試，次數照 patience */
 export async function again<T>(job: () => Promise<T>): Promise<T> {
   for (let n = 1; ; n++) {

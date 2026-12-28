@@ -287,7 +287,7 @@
 
 | 代號 | 旁邊要有 | 原句 | 硬度 |
 |---|---|---|---|
-| `tr-r-low-field` | 千階田旁，山坡梯田 | 「山坡上的麥田一層一層往上」 | 故事靠它 |
+| `tr-r-low-field` | 千階田旁，山坡梯田 | 「山坡上的稻田一層一層往上」 | 故事靠它 |
 | `tr-r-stop-and-look` | 之字坡的轉彎處 | 「這裡要停車，看左右」 | 故事靠它 |
 | `tr-r-bridge-knots` | 搖橋村橋頭 | 「在橋頭放了三截短繩」 | 故事靠它 |
 | `tr-r-two-shells` | 山口 | 「從海邊的回頭礁走到這個山口，最快也要好幾天」 | 故事靠它 |
@@ -387,7 +387,7 @@
 | 橋 | `src/content/crossings.ts` | `sites` 的座標跟著新河口改，代號不改 |
 | 水面種類 | `src/engine/creeks.ts` | 照大區與路口編號寫死，路口故事移位後逐一重看 |
 | 王國大道規則 | `src/engine/realm.ts`、`src/engine/avenue.ts`、`src/engine/bridges.ts`、`src/engine/kingdom-walk.ts`、`src/engine/ferry.ts`、`src/engine/walls.ts` | 見下一節 |
-| 畫面 | `src/ui/realm.ts`、`src/ui/road/walk.ts`、`src/ui/useTravel.ts`、`src/ui/RealmMap.tsx`、`src/ui/world/` 的 `KingdomScene.ts`、`country.ts`、`land.ts`、`ferry.ts`、`link.ts` | 多半自動跟著變，看截圖確認 |
+| 畫面 | `src/ui/realm.ts`、`src/ui/road/walk.ts`、`src/ui/useTravel.ts`、`src/ui/RealmMap.tsx`、`src/ui/world/` 的 `KingdomScene.ts`、`country.ts`、`survey.ts`、`land.ts`、`ferry.ts`、`link.ts` | 多半自動跟著變，看截圖確認 |
 | 路旁美術 | `assets/map/road051/`、`assets/map/kingdom048/`、`assets/map/banks054/`、`assets/map/atlas053/`、`assets/map/route-depth/`、`assets/map/living049/`、`assets/map/watch050/`、`assets/maps/depth/current.ts`、`assets/maps/route-land/`、`assets/maps/expedition/`、`assets/maps/turns/`、`assets/maps/grounding/`、`assets/maps/station-fit/`、`assets/maps/castle-turn/`、`assets/maps/boroughs/` | `current.ts` 寫死四條河的控制點，其他多半照路算 |
 | 遇敵 | `src/engine/roam/`、`src/ui/roaming.ts` 的 `countryOf`、`src/content/haunts.json` | 住處沿路自動排，路、城鎮、小站、橋、故事路口都從現在的地圖拿，不抄座標。改完跑 `tests/roam.smoke.ts`、`tests/roaming.smoke.ts` |
 | 存檔位置 | `src/save/schema.ts`、`src/save/actions.ts`、`src/ui/realm.ts` 的 `placeOf`、`roadsAt` | 見[存檔](#存檔) |

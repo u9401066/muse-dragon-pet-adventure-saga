@@ -1,5 +1,5 @@
 /** Smoke：故事裡下雨，城鎮裡也在下（docs/sky.md「城鎮」）。故事表裡發生在城鎮的，一筆一筆走到那一刻去看 */
-import { expect, test } from 'bun:test';
+import { afterAll, expect, test } from 'bun:test';
 import { sun } from '../assets/map/daylight/sun.ts';
 import { skyAt } from '../assets/map/daylight/weather.ts';
 import { stopsOf } from '../scripts/pace.ts';
@@ -14,6 +14,9 @@ import { TerrainAudio } from '../src/ui/audio-terrain.ts';
 import { quests, towns, zones } from '../src/ui/content.ts';
 import { gateOf, stopOf } from '../src/ui/flow.ts';
 import { TownSky } from '../src/ui/world/town-sky.ts';
+
+const { term, now, story } = sun;
+afterAll(() => { Object.assign(sun, { term, now, story }); });
 
 type P = SaveData['progress'];
 const line = (over: object) => ({ beat: 0, at: null, ending: null, turns: [], ...over });

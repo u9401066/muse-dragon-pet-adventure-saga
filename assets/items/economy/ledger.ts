@@ -7,6 +7,13 @@ import { content, itemById, scripts, zones } from '../../../src/ui/content.ts';
 
 export const day = new Date('2026-12-26T04:00:00Z');
 export const start = () => defaultSave('旅人', 3, day);
+/** 有些東西做完某件事才上架（goods 的 after），先把那件事記成做完 */
+export function shelved(s: SaveData, item: { after?: string | undefined }): SaveData {
+  const [, id, ending] = /^done:([^:]+)(?::(.+))?$/.exec(item.after ?? '') ?? [];
+  if (id) s.progress.story[id] = { beat: 0, at: null, ending: ending ?? 'e1', turns: [] };
+  else if (item.after) s.progress.flags.push(item.after);
+  return s;
+}
 export function act(s: SaveData, action: GameAction) {
   const result = apply(s, action, day, content);
   if (result.refused) throw Error(JSON.stringify({ action, refused: result.refused }));

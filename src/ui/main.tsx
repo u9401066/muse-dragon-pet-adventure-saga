@@ -4,6 +4,7 @@ import type { Backend } from '../save/book.ts';
 import { App } from './App.tsx';
 import { watchMishaps } from './mishaps.ts';
 import { Safe } from './Safe.tsx';
+import { watchFonts } from './typeface.ts';
 import type { Play } from './usePlay.ts';
 import { trial } from './world/link.ts';
 import '../../assets/ui/controls.ts';
@@ -30,6 +31,7 @@ function hostBackend(): Backend | undefined {
 
 trackViewport(window);
 watchMishaps();
+watchFonts();
 const root = createRoot(document.getElementById('root')!);
 const start = () => root.render(<Safe><App backend={hostBackend()} /></Safe>);
 // 檢查面板另外一包，網址加上 ?debug=1 才下載；平常的網址完全沒有它

@@ -143,8 +143,8 @@ export function App({ backend, onPlay }: { backend?: Backend | undefined; /** æª
     <main className="phone" data-text={desk.size} {...steady} onClick={click}>
       <div ref={walk.stage} className="stage" />
       {where === 'title' && <Title slots={shelf.slots} where={shelf.backend?.where ?? 'none'} ready={!!world} failed={walk.failed} error={shelf.error}
-        onOpen={(i) => { const s = shelf.slots![i]; if (s && 'save' in s) cover.openBook(i, s.save); }} onNew={cover.begin} onAhead={() => void cover.ahead()}
-        onPractice={() => show({ kind: 'practice' })} onNovel={() => play.novel()} onTruth={(who) => play.truth(who)} onRetry={shelf.list} onRemove={shelf.remove} onTake={shelf.take} fresh={play.edition.fresh} />}
+        onOpen={(i) => { const s = shelf.slots![i]; if (s && 'save' in s) cover.openBook(i, s.save); }} onNew={cover.begin} onDrawn={() => void cover.settle()} onAhead={() => void cover.ahead()}
+        onLettered={play.lettered} onPractice={() => play.lettered(() => show({ kind: 'practice' }))} onNovel={() => play.novel()} onTruth={(who) => play.truth(who)} onRetry={shelf.list} onRemove={shelf.remove} onTake={shelf.take} fresh={play.edition.fresh} />}
       {free && play.edition.fresh && !toast && !book.current?.stuck && <Renewed onLater={play.edition.later} />}
 
       {free && <Hud play={play} />}

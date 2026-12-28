@@ -63,15 +63,17 @@ const KINDS = {
     after: async k => /過關了/.test(await k.text('.hearts')),
   },
 };
+/** 失名者會飄來飄去，按鈕隔幾秒才回來一次 */
+const settle = async (k, ok) => { for (let i = 0; i < 24; i++) { if (await ok().catch(() => false)) return true; await k.wait(500); } return false; };
 /** 同一個對手，換成五年級的存檔：每一場都有一題動手題 */
-KINDS.hand = {...KINDS.map, name: '五年級的動手題', hands: true, edit: d => { KINDS.map.edit(d); d.player.grade = 5; }};
+KINDS.hand = {...KINDS.map, name: '五年級的動手題', hands: true, edit: d => { KINDS.map.edit(d); d.player.grade = 5; /* 全書第一場只出簡單的題，不出動手題，所以當作以前贏過 */ d.dragon.essence = {...d.dragon.essence, fire: 1}; }};
 
 /** PART=1 只走先離開，2 只走輸，3 只走贏。機器忙的時候分開跑，瀏覽器才不會開太久 */
 const PART = Number(process.env.PART) || 0, part = n => !PART || PART === n;
 const marks = {ok: 0, bad: 0};
 async function play(browser, id) {
   const kind = KINDS[id], c = await browser.newContext({viewport: {width: 390, height: 844}, hasTouch: true, isMobile: true}), p = await c.newPage();
-  p.setDefaultTimeout(9000);
+  p.setDefaultTimeout(+(process.env.WAIT||9000));
   p.on('pageerror', e => { marks.bad++; console.log('ERR', e.stack.slice(0, 400)); });
   let shots = 0;
   const k = {
@@ -95,8 +97,17 @@ async function play(browser, id) {
     if (kind.road) await k.wild.settle(d, open, kind.near); else await open(d);
   };
   /** 走到開場；野外碰到的沒有開場，直接是第一題 */
-  const enter = async () => { await kind.enter(k); await (kind.road ? p.locator('.battle .prompt') : k.open()).waitFor(); };
-  const begin = async () => { if (!kind.road) await k.open().click(); await p.locator('.battle .prompt').waitFor(); await k.wait(kind.road ? 800 : 400); if (kind.road) { await p.locator('.battle .prompt').tap(); await k.wait(500); } }; // 野外的第一下只用來開始，緊接著的第二下不算
+  const enter = async () => {
+    // 動手題隨機排在第 2、3、5 題；檢查時讓它一定排在前面，才不會沒遇到就打完。不可以固定成同一個數：引擎的圖檔編號也用亂數，會撞在一起
+    if (kind.hands) await p.evaluate(() => { window.realRandom ??= Math.random; Math.random = () => window.realRandom() * 0.33; });
+    await kind.enter(k); await (kind.road ? p.locator('.battle .prompt') : k.open()).waitFor(); await k.wait(300);
+  };
+  const begin = async () => {
+    if (!kind.road) await k.open().click();
+    await p.locator('.battle .prompt').waitFor(); await k.wait(kind.road ? 800 : 400);
+    if (kind.road) { await p.locator('.battle .prompt').tap(); await k.wait(500); } // 野外的第一下只用來開始，緊接著的第二下不算
+    if (kind.hands) await p.evaluate(() => { Math.random = window.realRandom; });
+  };
   const fighting = async () => !!await p.locator('.battle').count();
   /** 現場出的題不在題庫裡：從畫面元件讀這一題的答案，只給試玩用 */
   const right = () => p.evaluate(() => {
@@ -127,7 +138,7 @@ async function play(browser, id) {
       else if (await onward.count()) await next(); else await k.wait(300);
     }
   };
-  const quit = async name => { await k.b('離開・重來').click(); await k.b(name).click(); await k.wait(900); };
+  const quit = async name => { await k.b('離開・重來').click(); await k.b(name).click(); await k.wait(900); /* 失名者會飄來飄去，等按鈕回來 */ for (let i = 0; i < 12 && !await fighting() && !await kind.back(k).catch(() => false); i++) await k.wait(500); };
   const clean = s => s.progress.ember && same(s.progress.losses, {}) && s.inventory.find(i => i.item === 'proof-slip')?.count === 2;
 
   console.log(kind.name);
@@ -137,13 +148,13 @@ async function play(browser, id) {
     await load(); await enter(); await k.shot('intro');
     if (!kind.road) {
       await k.b('先不打').click(); await k.wait(700);
-      await check('先不打，回到原處', async () => !await fighting() && await kind.back(k));
+      await check('先不打，回到原處', async () => !await fighting() && await settle(k, () => kind.back(k)));
       await enter();
     }
     await begin(); await k.shot('live');
     await k.b('劃掉一個').click(); await k.wait(200); await check('用木籤劃掉一個選項', await p.locator('.choice.struck').count() === 1);
     const start = await state();
-    await k.b('改成手動').click(); await k.wait(150); await k.shot('manual');
+    await k.b('改成手動').click(); await k.wait(500) /* 同一個位置換了字，0.4 秒內再按不算 */; await k.shot('manual');
     // 有星星時先停下來選招，回到題目才看得到「交給夥伴」
     await check('切成手動，馬上可以選招', await p.locator('.skills .skill:enabled').count() > 0); await k.b('回到題目').click();
     await k.b('交給夥伴').click(); await k.wait(150);
@@ -160,7 +171,7 @@ async function play(browser, id) {
     await k.shot('again');
     await check('重來以後，真名和星星都和一開始一樣', start === await state());
     await quit('先離開'); await k.shot('left');
-    await check('打到一半離開，回到原處', async () => !await fighting() && await kind.back(k));
+    await check('打到一半離開，回到原處', async () => !await fighting() && await settle(k, () => kind.back(k)));
     s = await save();
     await check('離開不算輸，餘燼和用品都還在', clean(s));
     if (kind.quest) await check('故事停在開戰前', s.progress.story[kind.quest].at === kind.stop);

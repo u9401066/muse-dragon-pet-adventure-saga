@@ -4,14 +4,14 @@ import { settleBatch } from '../../../src/save/server.ts';
 import { content, foes } from '../../../src/ui/content.ts';
 import { example, purse } from './advice.ts';
 import { base, cases, compare, duel, patterns, withItem } from './duels.ts';
-import { catalog, day, discount, start, stories } from './ledger.ts';
+import { catalog, day, discount, shelved, start, stories } from './ledger.ts';
 
 test('各店同一商品買進、轉賣，原價與殺價後都不能多拿錢', () => {
   const { shelves } = catalog();
   expect(shelves.length).toBeGreaterThan(0);
   for (const { shop, item, price, deal } of shelves) {
     for (const [s, cost] of [[start(), price], [discount(start()), deal]] as const) {
-      s.player.coins = cost;
+      shelved(s, item).player.coins = cost;
       const actions = [{ type: 'buy', shop: shop.id, item: item.id }, { type: 'sell', item: item.id }];
       const { save, refused } = settleBatch(s, { id: 'market', actions }, day, content);
       expect(refused).toEqual([null, null]);

@@ -1,4 +1,5 @@
 import type Phaser from 'phaser';
+import { fixedCanvas } from '../kingdom048/edge.ts';
 
 const frames = {
   glint: [0, 250, 96, 104], ripple: [0, 358, 142, 42],
@@ -82,7 +83,8 @@ export class Brushes {
   constructor(private scene: Phaser.Scene, water = false) {
     this.key = 'landscape-' + scene.sys.settings.key;
     const el = draw(water);
-    const sheet = scene.textures.addCanvas(this.key, el)!;
+    fixedCanvas(scene.textures, this.key, el);
+    const sheet = scene.textures.get(this.key);
     for (const [frame, [x, y, w, h]] of Object.entries(frames)) if (y+h <= el.height) sheet.add(frame, 0, x, y, w, h);
     scene.events.once('shutdown', () => {
       this.images.length = 0;

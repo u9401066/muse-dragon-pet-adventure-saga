@@ -21,6 +21,7 @@ import { SCALE } from '../engine/realm.ts';
 import { content, foeById, heartOf, itemById, towns, zoneById } from './content.ts';
 import { billOf, gradesFor, nextOf, prizeOf, rite, rival, startOf, stopOf, type Close, type Fight, type Overlay, type Wild } from './flow.ts';
 import { skillsOf } from '../engine/skilltree.ts';
+import type { Live } from './crossing.ts';
 import { bankOf, nearGrades, needPacks } from './packs.ts';
 import { realm } from './realm.ts';
 import type { Wilds } from './roaming.ts';
@@ -36,7 +37,11 @@ type Trip = {
   at: RefObject<[number, number]>; wild: RefObject<Wilds | null>; arrive: (why: Arrival) => void;
   /** 換到這座城的城門外 */ moveTo: (z: Zone) => void;
   act: (a: GameAction) => Result; tell: (text: string) => void; mark: () => void; show: (o: Overlay | null) => void;
-  goZone: (z: Zone, from: [number, number] | null) => void; fetchZone: (z: Zone) => Promise<void>;
+  goZone: (z: Zone, from: [number, number] | null) => void;
+  /** 路上落敗，換到鎮上 */
+  fetchZone: (z: Zone, live: Live) => Promise<void>; cross: (to: string, prepare: (live: Live) => Promise<unknown>, then: () => void) => void;
+  /** 正要換地圖就先不去了 */
+  halt: () => void;
   /** 先備好內容與圖再繼續 */
   ready: (job: () => Promise<unknown>, then: () => void) => void;
   /** 劇本停在哪裡、從那裡接著走 */
@@ -50,7 +55,7 @@ const PORT = 60;
 /** 野外輸了去哪裡：zone 是最近去過的城鎮，near 是近到可以直接回去 */
 export interface Shelter { zone: Zone; near: boolean; deck: boolean }
 
-export function useBattle({ world, stage, book, zone, at, wild, arrive, moveTo, act, tell, mark, show, goZone, fetchZone, ready, stand, resume }: Trip) {
+export function useBattle({ world, stage, book, zone, at, wild, arrive, moveTo, act, tell, mark, show, goZone, fetchZone, cross, halt, ready, stand, resume }: Trip) {
   /** 營火旁找來的幫手，只幫下一場 */
   const helper = useRef<string | null>(null);
   /** 這一場用掉的旅途用品：贏了才真的扣，輸了或中途關掉就和開戰前一樣 */
@@ -83,7 +88,7 @@ export function useBattle({ world, stage, book, zone, at, wild, arrive, moveTo, 
   const retreat = () => {
     const near = shelter().zone;
     mark();
-    ready(() => fetchZone(near), () => { wild.current?.finish('lost'); moveTo(near); arrive('sore'); rest(near); });
+    cross(`落敗 ${near.id}`, (live) => fetchZone(near, live), () => { wild.current?.finish('lost'); moveTo(near); arrive('sore'); rest(near); });
   };
   /** 在野外打的：先擋住地圖再備題庫和圖。走近時已經抓好，平常一下就開始 */
   const begin = (f: Fight, wilds: Wild) => {
@@ -105,7 +110,7 @@ export function useBattle({ world, stage, book, zone, at, wild, arrive, moveTo, 
     if (absent('dragon', progress)) { tell('小龍還躺著，不能陪你喚名。先回晚梨村看看牠。'); wild.current?.finish('left'); return; }
     if (f.curse === REGALIA && regaliaState(progress) !== 'ready') return;
     // 開戰前先存檔，寫不進去也不擋住孩子，照常會再試
-    flush(); clearTools();
+    halt(); flush(); clearTools();
     if (f.wild) return begin(f, f.wild);
     // 開場的幫助在這裡定下來；戰鬥中途關掉不會用掉餘燼
     const start = startOf(f, foe, book.current!.save, helper.current);
@@ -154,7 +159,7 @@ export function useBattle({ world, stage, book, zone, at, wild, arrive, moveTo, 
     if (!rite(f) && !f.wild) tell('先退開了。準備好再來，東西一樣都沒少');
   };
   /** 離開營火：從戰鬥前重來、回鎮上（解咒與試煉回到原處），或在野外接著走。野外再試一次的是同一隻，接著走才算打完；回城的等城鎮備好（retreat） */
-  const depart = (f: Fight, how: 'retry' | 'rest' | 'on') => { if (f.wild && how === 'on') wild.current?.finish('lost'); go(f, how); if (how === 'on') weary(); };
+  const depart = (f: Fight, how: 'retry' | 'rest' | 'on') => { if (how === 'on') halt(); if (f.wild && how === 'on') wild.current?.finish('lost'); go(f, how); if (how === 'on') weary(); };
   /** 今天練得多了，經驗開始變少：等這一場打完、離開營火，希爾薇說一次。回城的有回城的話，留到下一場打完再說 */
   const tired = useRef(false);
   const weary = (now = false) => {
