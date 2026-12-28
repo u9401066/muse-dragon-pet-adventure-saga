@@ -1,9 +1,10 @@
+import { sun } from '../../../assets/map/daylight/sun.ts';
 import { approaches, type Bed } from '../../../assets/map/banks054/channel.ts';
 import { spans } from '../../../assets/map/kingdom048/segments.ts';
 import { nativeSpan } from '../../../assets/maps/turns/roadside.ts';
 import { habitatElevation } from '../../engine/landform/ecology.ts';
 import { tributaries } from '../../engine/landform/tributaries.ts';
-import { vegetationAt } from './vegetation.ts';
+import { vegetationAt, snowCover } from './vegetation.ts';
 import { channels, creekHalf, feeders, inCreek } from '../../engine/landform/streams.ts';
 import { HALF, SCALE as S, sample, type Realm } from '../../engine/realm.ts';
 import type { Art, Growth } from './land.ts';
@@ -62,7 +63,7 @@ export function riparian(r: Realm, X: number, Y: number, tile: number, halo: num
             const bed=habitatElevation(px/S,py/S);
             const rise=habitatElevation(px/S-dy*side*3,py/S+dx*side*3)-bed;
             const shelf=rise>42 && t<Math.min(.68,rise/150);
-            const key = shelf ? (bed>=2700?'snow-rock':t<.24?'crag':'basalt') : creek && t < .32 ? (t < .16 ? 'rock-a' : 'rock-b') :
+            const key = shelf ? (snowCover(px/S,py/S,bed,sun.term)>.5?'snow-rock':t<.24?'crag':'basalt') : creek && t < .32 ? (t < .16 ? 'rock-a' : 'rock-b') :
               lake && options.includes('reed') && t < .36 ? 'reed' :
               options[Math.floor(sample(n,id,441)*options.length)]!;
             const img = art[key];

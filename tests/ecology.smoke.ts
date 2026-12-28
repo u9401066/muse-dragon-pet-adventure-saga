@@ -18,8 +18,10 @@ import { groundCover, vegetation } from '../src/ui/world/vegetation.ts';
 
 const r = realm();
 const sites:Record<Habitat['id'],Pt> = {
-  sea:[610,1262], shore:[590,1116], meadow:[600,800], stream:[868,950], ravine:[587,337],
-  grove:[440,775], dry:[450,520], pasture:[880,600], cloud:[512,542], fir:[560,300], frost:[768,378],
+  sea:[610,1262], shore:[590,1116], meadow:[600,800], stream:[868,935], ravine:[587,337],
+  grove:[440,775], dry:[450,520], pasture:[880,600], cloud:[512,542], fir:[560,300], frost:[465,375],
+  marsh:[264.9,1180.04], mudflat:[1000,1052], silt:[868,950], badland:[950.51,1189.58],
+  dune:[563,1134], scrub:[500,330], alpine:[505,350],
 };
 
 test('手札與散景共用王國棲地，低地、背風谷、高原、霧林及雪岩都能找到',()=>{
@@ -29,6 +31,10 @@ test('手札與散景共用王國棲地，低地、背風谷、高原、霧林�
     expect(mix.reduce((a,b)=>a+b,0)).toBeCloseTo(1);
     if (id==='frost') expect(mix[0]).toBe(1);
     if (id==='shore') expect(mix[0]).toBe(0);
+    if(id==='scrub' || id==='alpine') {
+      expect(groundCover(r,...p,'summer')[0]).toBe(0);
+      expect(groundCover(r,...p,'winter')[0]).toBeGreaterThan(.7);
+    }
   }
   expect(Object.keys(vegetation).sort()).toEqual(Object.keys(habitats).sort());
   for (const v of Object.values(vegetation)) {

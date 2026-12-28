@@ -257,7 +257,7 @@ export class KingdomScene extends Phaser.Scene {
 
   /** 水面的短波與空中的飛絮：以世界座標取樣，鏡頭移動時不會跟著跑 */
   private breathe(time: number): void {
-    const view = this.cameras.main.worldView, { realm, still } = this.d, t = still ? 0 : time / 1000;
+    const view = this.cameras.main.worldView, { realm, still } = this.d, t = still || sun.weather==='still' ? 0 : time / 1000;
     // 減少動態時只在巡查圖塊時補上靜態水色，不讓浪、雨絲或飛絮移動。
     if (time-this.lastRipple >= (still ? 140 : 1000/24)) {
       this.lastRipple = time;
@@ -268,9 +268,11 @@ export class KingdomScene extends Phaser.Scene {
       }, this.river.crest, this.river);
       if (!still && sun.weather!=='still') spray(g,realm,view,t);
     }
-    if (still) return;
     const a = this.air.clear();
+    if(sun.weather==='still')return;
+    // 減少動態時 t 固定為零。保留靜止雨絲與天色，仍看得出劇情正在下雨。
     if (this.river.rain > .01) return shower(a,view,t,this.river.rain);
+    if (still) return;
     const [color, wind, fall, size] = AIR[this.biome]!, W = view.width + 20, H = view.height + 20, wrap = (v: number, from: number, len: number) => v - Math.floor((v - from) / len) * len;
     for (let i = 0; i < 26; i++) {
       const p = sample(i, 3, 9) * 100, deep = 0.6 + sample(i, 3, 11) * 0.7, x = wrap(sample(i, 3, 41) * 4423 + deep * t * wind + Math.sin(t + p) * 10, view.x - 10, W), y = wrap(sample(i, 3, 72) * 3523 + deep * t * fall + Math.cos(p + t * 0.7) * 6, view.y - 10, H);

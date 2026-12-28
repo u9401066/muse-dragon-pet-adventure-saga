@@ -1,3 +1,5 @@
+import { sedimentTile } from './substrate.ts';
+import { habitatElevation } from '../../engine/landform/ecology.ts';
 import { traces } from './old-shores.ts';
 import { giants, guideStones, fieldAt } from './exploration.ts';
 import cairn from '../../../assets/map/prop-cairn.webp';
@@ -127,6 +129,7 @@ export class Country {
   private sight: Sight;
   private ground: Ground;
   private term=sun.term;
+  private winterTrees = new Set<string>();
   private stale = new Set<string>();
   private bare = new Map<string,Set<string>>();
   private sparse = new Map<string,Set<string>>();
@@ -412,6 +415,7 @@ export class Country {
     if (!trees) return;
     trees.images.forEach(g => g.destroy());
     for (const leave of trees.release) leave();
+    this.winterTrees.delete(key);
     this.groves.delete(key);
     this.sparse.delete(key);
   }
@@ -424,14 +428,24 @@ export class Country {
   }
   /** 鏡頭看得到的先畫；外圈一次只補一塊，走路才不會頓 */
   stream(x: number, y: number, w: number, h: number): void {
-    // 主線跨季時只重畫有作物的地磚。先留舊畫面，等分幀完成後再換上新的一張。
+    // 換季只重畫農地、高山和低地沉積帶。先留舊畫面，等分幀完成後再換上新的一張。
     if(this.term!==sun.term) {
       this.term=sun.term;
       this.draft.keep([]);
       this.ground.finishEntry();
+      this.layout.clear();
+      // 舊樹保留到新圖就緒，沿用每幀的林地預算。
+      const mountain=(key:string)=>{
+        const [i,j]=key.split('/').map(Number) as [number,number];
+        for(let y=-2;y<=TILE/S+4;y+=4)for(let x=-2;x<=TILE/S+4;x+=4)
+          if(habitatElevation(i*TILE/S+x,j*TILE/S+y)>1650)return true;
+        return false;
+      };
+      for(const key of this.groves.keys()) if(mountain(key)) this.winterTrees.add(key);
       for (const key of this.tiles.keys()) {
         const [i,j]=key.split('/').map(Number) as [number,number];
-        if (seasonalTile(this.realm,i*TILE,j*TILE,TILE)) this.stale.add(key);
+        if (mountain(key) || seasonalTile(this.realm,i*TILE,j*TILE,TILE) ||
+          sedimentTile(i*TILE,j*TILE,TILE)) this.stale.add(key);
       }
     }
     const next = district(x/S,y/S);
@@ -455,7 +469,7 @@ export class Country {
     this.lastView = { x, y };
     for(const k of this.stale) if(plan.keep(k)) plan.queue.push(k);
     this.edge.plan(
-      canopy(box, this.span, TILE, 96).filter(k => !this.groves.has(k) || landArt.recovered(this.sparse.get(k))),
+      canopy(box, this.span, TILE, 96).filter(k => !this.groves.has(k) || this.winterTrees.has(k) || landArt.recovered(this.sparse.get(k))),
       this.draft.keep(plan.queue, plan.buffer),
     );
     for (const k of this.tiles.keys()) if (!plan.keep(k)) this.drop(k);
