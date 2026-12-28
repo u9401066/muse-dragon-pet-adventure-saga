@@ -159,7 +159,7 @@
       "id": "tr-swallow-dye-1",
       "from": "stage:2",
       "kind": "prop",
-      "sprite": "trace-swallow-nest|detail-basket",
+      "sprite": "trace-swallow-dye-1|detail-basket",
       "name": "染坊屋簷的燕子窩",
       "at": [
         7,
@@ -175,7 +175,7 @@
       "id": "tr-swallow-dye-2",
       "from": "stage:3",
       "kind": "swap",
-      "sprite": "trace-swallow-chicks|detail-basket",
+      "sprite": "trace-swallow-dye-2|detail-basket",
       "name": "五隻小燕子",
       "replaces": "tr-swallow-dye-1",
       "talk": [

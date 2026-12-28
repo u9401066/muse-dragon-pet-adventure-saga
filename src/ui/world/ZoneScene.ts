@@ -1,5 +1,5 @@
 import { stairDX } from '../../../assets/map/quarters090/a/sheet.ts';
-import { towerLit } from '../../../assets/map/quarters090/sheet.ts';
+import { pearDoorOpen, towerLit } from '../../../assets/map/quarters090/sheet.ts';
 import { townBridge } from '../../engine/bridges.ts';
 import { stance } from '../../../assets/map/aisles/stance.ts';
 import { lettered, mapFont } from './lettering.ts';
@@ -448,7 +448,9 @@ export class ZoneScene extends Phaser.Scene {
 
   /** 街上這棟房子用哪張圖 */
   private shell(zone: Zone, o: ZoneObject): string {
-    const face = towns[zone.id]?.houses[o.id], facade = face === 'tideTower' && towerLit(this.d?.completed ?? []) ? 'tide-awake' : face;
+    const face = towns[zone.id]?.houses[o.id], done = this.d?.completed ?? [];
+    const facade = face === 'tideTower' && towerLit(done) ? 'tide-awake'
+      : face === 'qf-pears' && pearDoorOpen(done) ? 'qf-pears-open' : face;
     return facade && this.textures.exists('town-' + facade) ? 'town-' + facade : detailOf(o, this.d?.completed) ?? spriteOf(o);
   }
   private place(o: ZoneObject, lights: Lights): void {

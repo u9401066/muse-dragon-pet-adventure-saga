@@ -29,6 +29,7 @@ test('新街景的原畫全部能從指定區域取得，建物與線索分開�
       const detail=streetDetail(o,done);
       if(detail)use(detail);
     }
+    if(z.id==='late-pear')use('town-qf-pears-open');
     if(z.id==='chime-watch')use('town-qa-wind-wing');
     if(z.id==='tide-tower'){use('town-tideTower');use('town-tide-awake')}
     if(z.id==='millstone')expect([...keys].filter(k=>SHEETS[k]?.url.includes('/quarters090/'))).toEqual(['town-qf-mill-side']);

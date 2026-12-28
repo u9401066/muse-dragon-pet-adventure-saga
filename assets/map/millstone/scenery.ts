@@ -256,6 +256,7 @@ export const edgesOf = (zone: Pick<Zone, 'id' | 'ground'>): Art[] => { const all
 function placeKeys(id: string): string[] {
   const t = towns[id];
   const keys = t ? [...new Set([...Object.values(t.houses), ...t.trees, ...t.edges, ...(t.ledges ?? []), ...(t.extras ?? []), ...(t.rock ? [t.rock] : [])])].map(k => 'town-' + k) : [];
+  if (id==='late-pear') keys.push('town-qf-pears-open');
   if (id==='chime-watch') keys.push('town-qa-wind-wing');
   if (id==='tide-tower') keys.push('town-tide-awake','town-qc-great-dark','town-qc-great-lit');
   if (courts[id]) keys.push('stone-wall');

@@ -593,8 +593,8 @@
 | `map/roads074/posts/school-relay.webp` | 校場外的驛站與馬場 | 512×328 WebP，透明背景 | 52552 | `119f6be118418d4560d27f8bfde8cdf08e70be0be5c8d1e8fd001d62a386c91e` | ImageGen、ImageMagick，原創寫實微縮 |
 | `map/roads074/posts/sluice.webp` | 百塘田間路的水門 | 352×348 WebP，透明背景 | 38594 | `5968dae30b85af7129dc8cd3ac18099df60974dc48cb6e86ac06f64e9d9a6924` | ImageGen、ImageMagick，原創寫實微縮 |
 | `map/roads074/posts/tea-stop.webp` | 岔路奉茶棚 | 352×352 WebP，透明背景 | 59204 | `47f7cc4e640940afb594e90134b7bd60fdb7ae9dd097d307e890711759a5b76a` | ImageGen、ImageMagick，原創寫實微縮 |
-| `map/roads074/posts/north-watch.webp` | 環形谷北哨與石像鬼吐水口 | 560×560 WebP，透明背景 | 76454 | `73d12d233049a25d6b940380a4d4e1ebcf94a33ead67b6670f54b3e6422bdcbd` | ImageGen、ImageMagick，原創寫實微縮 |
-| `map/roads074/posts/south-watch.webp` | 環形谷南哨與水尺、警鐘 | 558×560 WebP，透明背景 | 92750 | `d0468c66c8cbae91433d67be6e8ab38d3904cddd10209e390327517198b39d5f` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/roads074/posts/north-watch.webp` | 環形谷北哨，綠旗與素石券拱 | 560×560 WebP，透明背景 | 82580 | `fe431610d3a4f6c4978288d653005ff56e3d043d4d55863c490898942f750748` | 本作原創，ImageGen、ImageMagick |
+| `map/roads074/posts/south-watch.webp` | 環形谷南哨，吐水石像鬼、警鐘、水尺與浮雕 | 558×560 WebP，透明背景 | 107332 | `b44be48e137e307ea33d6c3a119d3cae5618059318fabdcea4f6ec48411821bd` | 本作原創，ImageGen、ImageMagick |
 | `map/relief080/snow.webp` | 高山刃脊與積雪 | 1088×182 WebP，透明背景 | 67154 | `5f713e929f1dd19c4760451ab7d665d1c653d0b4adfd09c12b7b963512064ba2` | ImageGen、ImageMagick，原創寫實微縮 |
 | `map/relief080/slate.webp` | 板岩山壁 | 1088×175 WebP，透明背景 | 57560 | `1820c063299787e04500be0f0f193a32af009b8a2b04bb70e307be99205ad5d3` | ImageGen、ImageMagick，原創寫實微縮 |
 | `map/relief080/ochre.webp` | 背風坡砂岩 | 1088×180 WebP，透明背景 | 78108 | `8e48057324018acd071104afc2fc6b270da6108c33b9e7342642574c11c50d2a` | ImageGen、ImageMagick，原創寫實微縮 |
@@ -7054,7 +7054,7 @@ OpenAI ImageGen 原創，Sharp 分切與編碼。六件鎧甲依序為正面、�
 | `map/quarters090/f/rope.webp` | 封路架紅繩交叉，圖寬收在通道旁 | 140×120 WebP | 10872 | `67afb0f4aed68ea5ca2a77b3ff5882b7dc4f440d8e28309dbbc7b03e2825584e` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
 | `map/quarters090/f/socks.webp` | 康拉家按初遇留六襪與空夾，隔天變化仍待接入 | 336×336 WebP | 42188 | `de2e750b6c6cf8cf556c666377965fbac3f387d42373505bb3a1e050e4629684` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
 | `map/quarters090/f/soup.webp` | 湯棚開放屋簷下可見三口鍋 | 336×265 WebP | 49332 | `556b5b97cea991a0c98c0ae7b368dc6089a53a1d851afa46cd1dc7d89f19fed0` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
-| `map/quarters090/f/steps.webp` | 村口門外以磨舊短階取代單顆石頭 | 144×141 WebP | 6742 | `66ef06971b0b6effdfe972372b332e588da7ab93fd37d536782e5a3a732952b2` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/f/steps.webp` | 晚梨村門階與前庭鋪石 | 150×141 WebP，透明背景 | 10966 | `12a212e8f18a7fda9ea8ff542fac32516c531bd64d5d4b70758d22b9b6e8c21e` | 本作原創，ImageGen、ImageMagick |
 | `map/quarters090/f/trough.webp` | 低矮長木槽有水面，與馬廄木桶區分 | 144×67 WebP | 5564 | `c77653971174edb5178453a6b1bcf1c22eb232f97149bd459176820884c2ad9e` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
 | `map/quarters090/f/weigh.webp` | 秤臺吊盤和秤臂落在棚下 | 336×252 WebP | 50198 | `fcd49db7e3a7d29c37da3835d20048271ba27f4a7c7446c13de87751ebe3572a` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
 | `map/quarters090/f/wool.webp` | 白羊毛裝進編竹籃，避開牧舍支路 | 232×190 WebP | 23578 | `c554254e66e7c421a6254971ce622593f9411323203f38b4541cb297d57a00d5` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
@@ -7069,3 +7069,7 @@ OpenAI ImageGen 原創，Sharp 分切與編碼。六件鎧甲依序為正面、�
 | `map/quarters090/g/stool.webp` | 矮凳木面磨亮，與高背椅有別 | 130×123 WebP | 11120 | `0b8f98bc0be20d4a09b45df9f1490ccda19a6c8d9084bf35e9817d72bb6423cc` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
 | `map/quarters090/g/window.webp` | 狹縫可見深藍天色，窗臺另疊八石 | 163×218 WebP | 23454 | `7fdcbd0a56767bcd4025c1c49192beaeebfc4c202fd6e5775ee7f77ff10c9cb8` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
 | `map/traces/glove-flower.webp` | 塔前廣場窗內的銀色舊盔甲，左手插白花 | 168×224 WebP | 22956 | `0e7752719d07ef63bb5b06031140222b82ad953431aeeaeeff1cc2eca43bc04d` | 本專案原創，OpenAI ImageGen |
+| `items/item-queue-helm.webp` | 排隊人的圓盔，盔內露出六十八號紙角 | 512×512 WebP，透明背景 | 45270 | `a3427526e8de47595a4244531d1c3819e590a794db9326d0c1bdcc77ab91f7ac` | 本作原創，ImageGen、ImageMagick |
+| `map/quarters090/f/pears-open.webp` | 晚梨村敲門後，木門向內開 | 336×303 WebP，透明背景 | 51342 | `0c89e3db0ffd9c3ced47f9d5678fbd59d34ee3b077deb0e4544ddd53f05d1c16` | 本作原創，ImageGen、ImageMagick |
+| `map/traces/swallow-dye-1.webp` | 東門染坊簷下靛線泥巢 | 210×196 WebP，透明背景 | 22376 | `c4abf0f89155239c18325756aaeb936350ae76338a59c3c6a53e20c8889cd06d` | 本作原創，ImageGen、ImageMagick |
+| `map/traces/swallow-dye-2.webp` | 東門染坊簷下五隻雛燕 | 210×196 WebP，透明背景 | 24388 | `8736c6c7a2e1290ad6f801795c5f247303a561f63e127d0cf4b1282afa4a81a8` | 本作原創，ImageGen、ImageMagick |

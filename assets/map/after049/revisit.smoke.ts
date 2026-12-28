@@ -65,3 +65,30 @@ test('塔前廣場的盔甲跟著布蘭的故事出現在石窗，別的任務�
   expect(w).toMatchObject({key: 'trace-glove-flower', x: 596, y: 174, width: 35});
   expect(windowOf(viewOf(z, JSON.parse(JSON.stringify(p))))).toEqual(w);
 });
+
+import { traceFiles } from '../../../src/ui/content.ts';
+import { activeTraces, leaveTraces } from '../../../src/engine/trace.ts';
+import { appearance } from '../continuity/set.ts';
+import { pearDoorOpen } from '../quarters090/sheet.ts';
+
+test('東門染坊靛線空巢和五張嘴同一屋簷，未築巢時留空', () => {
+  const z = zones.find(z => z.id === 'everlight-eastgate')!;
+  const file = traceFiles.find(t => t.zone === z.id)!;
+  const nest = (stage: number) => windowOf(leaveTraces(z, activeTraces(file, defaultSave().progress, stage)));
+  expect(nest(1)).toBeUndefined();
+  const empty = nest(2)!;
+  expect(empty.key).toBe('trace-swallow-dye-1');
+  expect(nest(3)).toEqual({ ...empty, key: 'trace-swallow-dye-2' });
+  const yard = z.objects.find(o => o.id === 'dye-yard')!;
+  expect(empty.x + empty.width / 2).toBeLessThan((yard.at[0] + yard.size![0]) * TILE);
+  expect(empty.y).toBeLessThan((yard.at[1] + yard.size![1]) * TILE);
+});
+
+test('晚梨村敲門前後沿用原互動格，原地交件同樣重畫門板', () => {
+  const z = zones.find(z => z.id === 'late-pear')!;
+  const house = z.objects.find(o => o.id === 'opal-house')!;
+  expect(pearDoorOpen([])).toBe(false);
+  expect(pearDoorOpen([z.story])).toBe(true);
+  expect(appearance(house, [], [])).not.toBe(appearance(house, [z.story], []));
+  expect(z.objects.find(o => o.id === 'opal-door')?.at).toEqual([6, 14]);
+});
