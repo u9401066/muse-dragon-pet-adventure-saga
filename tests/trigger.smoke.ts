@@ -11,6 +11,7 @@ import { tabsOf } from '../src/ui/panels.ts';
 import { aimsOf, boardOf, gateHint, viewOf } from '../src/ui/aims.ts';
 import { content, quests, scriptOf, zones } from '../src/ui/content.ts';
 import '../src/ui/packs-all.ts';
+import { plainCopies } from './kit/plain.ts';
 
 const NOW = new Date('2026-12-26T04:00:00Z');
 let save: SaveData, foes: string[] = [];
@@ -61,7 +62,7 @@ function touch(zone: (typeof zones)[number], object: string, want: string): void
 }
 
 describe('整部作品走一遍', () => {
-  test('「帶路」帶去的地方，按下去就是上面寫的那件事；每一段只演一次，主線和委託都是', () => {
+  test('「帶路」帶去的地方，按下去就是上面寫的那件事；每一段只演一次，主線和委託都是', () => plainCopies(() => {
     save = defaultSave('測', 3, NOW);
     let zone = zones.find((z) => z.home)!, mains = 0;
     for (let i = 0; i < 1200; i++) {
@@ -83,7 +84,7 @@ describe('整部作品走一遍', () => {
     let sides = 0;
     for (const z of zones) for (let m; (m = momentsOf(quests, z, save.progress, zones).find((x) => !['m7-last-shift'].includes(x.script))) && sides < 3000; sides++) touch(z, m.object, m.script);
     expect(sides).toBeGreaterThan(500);
-  }, 60_000);
+  }), 60_000);
 });
 
 test('跟著委託時，「帶路」和按下去的是同一件；同一個人身上有主線也不會搶走', () => {
