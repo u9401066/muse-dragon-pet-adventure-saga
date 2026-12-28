@@ -19,7 +19,8 @@ test('未變更不重審。改台詞只重查該頁，人物有改則整組重�
     expect(initial).toHaveLength(4);
     save('marks.json',JSON.stringify(initial.map(r=>({...r,status:'pass',note:'測試'}))));
     expect(run(...verify).exitCode).toBe(0);
-    save('assets/ref/art-review070/records/test.jsonl',readFileSync(join(dir,'out/verified.jsonl'),'utf8'));
+    expect(run(...verify,'--apply').exitCode).toBe(0);
+    expect(run(...verify,'--apply').exitCode).not.toBe(0);
     expect(run().exitCode).toBe(0);expect(rows('queue')).toEqual([]);
     story('晴天');expect(run(...verify).exitCode).not.toBe(0);
     expect(rows('changes').map(r=>[r.file,r.state])).toEqual([[page,'context-changed']]);
@@ -52,3 +53,38 @@ test('網頁檔名可變，內容換過不能算同一張，未審的圖不列�
     expect(csv).not.toContain('skip.webp');
   }finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+test('初篩與原畫、步態分開，退件不可被初篩覆蓋，換播放程式只重驗動作',()=>{
+  const dir=mkdtempSync(join(tmpdir(),'motion-'));
+  const save=(p:string,s:string|Buffer)=>{const f=join(dir,p);mkdirSync(dirname(f),{recursive:true});writeFileSync(f,s);};
+  const run=(...args:string[])=>Bun.spawnSync([process.execPath,join(import.meta.dir,'review.ts'),'--out','out',...args],{cwd:dir}).exitCode;
+  const rows=(name:string)=>readFileSync(join(dir,'out',name+'.jsonl'),'utf8').split('\n').filter(Boolean).map(s=>JSON.parse(s));
+  const apply=(mode:string)=>run(mode,'batch.json','--reviewer','test','--apply');
+  const mark=(batch:unknown[])=>save('batch.json',JSON.stringify(batch));
+  const npc='assets/map/folk066/anno.webp';
+  try {
+    save(npc,readFileSync(join(import.meta.dir,'../../map/folk066/anno.webp')));
+    expect(run('--motion-board')).toBe(0);
+    const pic=rows('queue')[0], step=rows('motion-queue')[0];
+    mark([{...pic,status:'screened',note:'看過剪影'}]);
+    expect(apply('--decisions')).toBe(0);
+    expect(run()).toBe(0);expect(rows('screen-queue')).toEqual([]);
+    expect(rows('queue')[0].state).toBe('screened');
+    mark([{...pic,status:'review',note:'腕部待查'}]);
+    expect(apply('--decisions')).toBe(0);
+    mark([{...pic,status:'screened',note:'看過剪影'}]);
+    expect(apply('--decisions')).not.toBe(0);
+    mark([{...pic,status:'pass',note:'放大確認袖口正常'}]);
+    expect(apply('--decisions')).toBe(0);
+    expect(run()).toBe(0);expect(rows('motion-queue')).toHaveLength(1);
+    mark([{...step,status:'pass',note:'只看剪影'}]);
+    expect(apply('--motion-decisions')).not.toBe(0);
+    mark([{...step,status:'pass',note:'落腳對齊，轉向連續，循環無跳動'}]);
+    expect(apply('--motion-decisions')).toBe(0);
+    expect(run()).toBe(0);expect(rows('motion-queue')).toEqual([]);
+    save('src/ui/world/gait.ts','改了步幅');
+    expect(apply('--motion-decisions')).not.toBe(0);
+    expect(rows('motion-queue')[0].state).toBe('context-changed');
+    expect(rows('queue')).toEqual([]);
+  } finally {rmSync(dir,{recursive:true,force:true});}
+},30000);

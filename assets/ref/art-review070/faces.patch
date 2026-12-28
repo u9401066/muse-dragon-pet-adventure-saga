@@ -1,0 +1,43 @@
+--- a/src/ui/art.ts
++++ b/src/ui/art.ts
+@@ -83,7 +83,7 @@
+   雪莉: 'shelly', 雪莉的外婆: 'shelly-grandma', 戴貝殼的男孩: 'sea-kid', 雷尼的阿姨: 'renny-aunt', 妮塔: 'nita', 烤麵包的爸爸: 'bread-dad', 種菜的媽媽: 'garden-mom',
+   船工的大兒子: 'dock-son', 戴草帽的男孩: 'village-boy', 抱南瓜的女孩: 'village-girl', 船燈蛾: 'lamp-moth-restored', 沒有軍隊的戰旗: 'torn-banner-restored',
+   布蘭: 'bran', 茉莉: 'molly', 老師: 'teacher', 皮普: 'pip', 希爾薇: 'sylvie',
+-  歐珀: 'opal', 雅各: 'jacob', 芙洛阿嬤: 'flo', 羅比: 'robby', 蘇晴老師: 'sunny', 達奇: 'dutch', 奧利: 'ollie-boy', 葛洛: 'gelo', 蘇拉: 'sura', 喝茶的人: 'waiting-man', 灰頭巾的太太: 'joyi-mother', 哈莫: 'miner-hammo', 艾佛: 'ivor', 諾爾: 'noel', 葛萊: 'gray', 小貴: 'guy', 席格: 'sig', 要當第一名的弟弟: 'first-boy', 剪羊毛的阿姨: 'shearer', 裁縫: 'tailor', 等路的人: 'waiting-man', 奧托: 'otto', 迪爾克: 'dirk', 喬依: 'joyi', 伊索德: 'isolde', 皮亞: 'pia', 米雅: 'mia', 羅瑞: 'rory', 迪迪: 'didi', 蓋文: 'gavin', 安妮: 'annie', 安琪: 'angie', 莎莉: 'sally', 迷路的人: 'payne', 諾恩: 'noen', 瑪琪: 'maggie', 裴兒: 'perle', 朵絲: 'doss', 葛斯: 'gus', 碧琪: 'bitsy', 大鬍子: 'gib', 露西: 'bell-rider', 洛倫: 'lorin', 沃特: 'walt', 貝娜: 'bena', 賀曼阿公: 'herman', 蜜娜: 'mina', 佩里: 'copy-boy', 莉亞: 'lia', 路克: 'luke', 波莉: 'polly', 藍迪: 'randy', 奧斯卡: 'oscar', 傑普: 'jep', 培恩: 'payne', 吉博: 'gib', 鋪路的大鬍子: 'gib', 餵雞的小貴: 'guy', 康拉的媽媽: 'conrad-mother',
++  歐珀: 'opal', 雅各: 'jacob', 芙洛阿嬤: 'flo', 羅比: 'robby', 蘇晴老師: 'teacher-suqing', 達奇: 'dutch', 奧利: 'ollie-boy', 葛洛: 'gelo', 蘇拉: 'sura', 喝茶的人: 'waiting-man', 灰頭巾的太太: 'joyi-mother', 哈莫: 'miner-hammo', 艾佛: 'ivor', 諾爾: 'noel', 葛萊: 'gray', 小貴: 'guy', 席格: 'sig', 要當第一名的弟弟: 'first-boy', 剪羊毛的阿姨: 'shearer', 裁縫: 'tailor', 等路的人: 'waiting-man', 奧托: 'otto', 迪爾克: 'dierk', 喬依: 'joyi', 伊索德: 'isolde', 皮亞: 'pia', 米雅: 'mia', 羅瑞: 'rory', 迪迪: 'didi', 蓋文: 'gavin', 安妮: 'annie', 安琪: 'angie', 莎莉: 'sally', 迷路的人: 'payne', 諾恩: 'noen', 瑪琪: 'maggie', 裴兒: 'perle', 朵絲: 'doss', 葛斯: 'gus', 碧琪: 'bitsy', 大鬍子: 'gib', 露西: 'bell-rider', 洛倫: 'lorin', 沃特: 'walt', 貝娜: 'bena', 賀曼阿公: 'herman', 蜜娜: 'mina', 佩里: 'copy-boy', 莉亞: 'lia', 路克: 'luke', 波莉: 'polly', 藍迪: 'randy', 奧斯卡: 'oscar', 傑普: 'jep', 培恩: 'payne', 吉博: 'gib', 鋪路的大鬍子: 'gib', 餵雞的小貴: 'guy', 康拉的媽媽: 'conrad-mother',
+   伯恩: 'burn', 海瑟: 'hather', 培登: 'pole-father', 埃德的新幫手: 'pole-father', 拉斯: 'las', 提默: 'young-carpenter', 蕾雅: 'ribbon-woman', 歐森: 'olsen', 培力: 'pelle', 歐利: 'orly', 米米: 'mimi', 皮恩: 'pien',
+   // 國一支線：長明塔、塔前廣場與頁邊（docs/npc-list.md）；同一個人的不同叫法指到同一張圖
+   奧拉夫: 'olaf', 蘿塔: 'lotta', 柯林: 'wynn', 賣馬鞍的: 'saddler', 奈達: 'wash-nelda', 養鵝的阿公: 'goose-keeper', 潔西: 'jessie', 班吉: 'benji', 哈維船長: 'captain', 來排隊的鵝: 'queue-goose',
+--- a/tests/faces.smoke.ts
++++ b/tests/faces.smoke.ts
+@@ -135,3 +135,10 @@
+   s.progress.flags.push(volumeFlag(6));
+   expect(lulu()).toEqual(['npc-lulu-grown']);
+ });
++
++test('老師與珊妮、種麥的迪爾克與礦工達克各自用本人的立繪代號', () => {
++  expect(faceOf('sunny', { sunny: '珊妮' })).toBe('sunny');
++  expect(faceOf('sunny', { sunny: '蘇晴老師' })).toBe('teacher-suqing');
++  expect(faceOf('dirk', { dirk: '達克' })).toBe('dirk');
++  expect(faceOf('dierk', { dierk: '迪爾克' })).toBe('dierk');
++});
+--- a/docs/npc-list.md
++++ b/docs/npc-list.md
+@@ -5162,7 +5162,7 @@
+ - 衣著：藍裙子，木底鞋；兩隻手很大，指頭上有燙過的小疤
+ - 外觀：`a strong young woman of eighteen with thick eyebrows, a long brown braid tucked into her collar, blue skirt, wooden-soled shoes, large hands with small burn scars`
+
+-### 迪爾克 `dirk`
++### 迪爾克 `dierk`
+ 〈搬小凳子去問人家〉。停石村種麥子的，走了兩天來問黑點。三十九歲，男，1.76 公尺。只有說話，沒有站在地圖上。
+ - 臉與髮：晒得很黑，沙色短髮，臉一急就紅
+ - 衣著：沾滿泥的褲腳，鞋底磨穿，懷裡一條手帕
+@@ -7631,3 +7631,7 @@
+ - 立繪：neutral、surprised、smile
+ - 地圖：要
+ - 外觀：`a shy medieval boy of seven, round face, chestnut hair over his ears, oversized grey knitted sweater, oversized boots, holding his own elbows against the cold`
++
++### 蘇晴老師 `teacher-suqing`
++
++〈羅比今年幾歲大家吵翻天〉和〈三顆蛋欠了十五年〉中，在學堂裡帶孩子查牆上的年分。依 q7-robbie-age 和 q7-three-eggs 的老師形象另繪平常表情。劇本內的 sunny 由說話者姓名區分，原有 sunny 立繪留給抱母雞的珊妮。

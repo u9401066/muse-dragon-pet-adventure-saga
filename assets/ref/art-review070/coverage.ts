@@ -22,7 +22,7 @@ export function coverage(web:string, out:string, entries:Entry[], missing:string
     const bundle=paths.length?(sourceOnly?'參考圖入包':'已入包'):(sourceOnly?'只供參考':'未找到相同圖檔');
     return {...e,bundle,paths};
   });
-  const states:Record<string,string>={pass:'通過',review:'待複查','image-changed':'原圖已改','context-changed':'設定已改'};
+  const states:Record<string,string>={pass:'通過',screened:'縮圖初篩',review:'待複查','image-changed':'原圖已改','context-changed':'設定已改'};
   const csv=[
     ['群組','圖檔','審查結果','網頁建置','審查意見','審查者','圖檔來源','SHA-256','網頁路徑'],
     ...rows.map(r=>[r.group,r.file,states[r.state]??r.state,r.bundle,r.note??'',r.reviewer!,r.source,r.sha,r.paths.join('、')]),
