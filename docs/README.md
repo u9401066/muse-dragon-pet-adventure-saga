@@ -122,7 +122,7 @@
 | [practice.md](practice.md) | 學科練習 |
 | [sand.md](sand.md) | 沙盤〈水往哪裡流〉：怎麼算、哪些是簡化的、五個挑戰、怎麼接真的地形 |
 | [ebook.md](ebook.md) | 電子小說：整個故事排成一本書 |
-| [parents.md](parents.md) 🔒 | 給家長的說明頁：寫什麼、不寫什麼；書裡會難過的段落（離世、大雪、洪水、離別） |
+| [parents.md](parents.md) 🔒 | 給家長的說明頁：寫什麼、不寫什麼；書裡會難過的段落（離世、受傷、大雪、洪水、離別） |
 | [english-voice.md](english-voice.md) | 英文配音與聽寫 |
 
 ## 戰鬥與成長
