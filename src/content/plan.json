@@ -4,11 +4,11 @@
    "grade": 3,
    "acts": 43,
    "main": {
-    "chars": 261420,
+    "chars": 261434,
     "fights": 21,
     "questions": 362
    },
-   "told": 228628,
+   "told": 228642,
    "hours": [
     18,
     25
@@ -95,7 +95,7 @@
     {
      "term": "寒假",
      "acts": 11,
-     "chars": 67218,
+     "chars": 67232,
      "skills": [
       {
        "subject": "國語",

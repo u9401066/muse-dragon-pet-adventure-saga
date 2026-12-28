@@ -1073,8 +1073,8 @@
     },
     "d18a": {
       "type": "narration",
-      "text": "她帶大家爬上港口西北邊的小山丘，飛龍叼著紙條，也跟來了。舊石座上架著一支好大的鏡筒。蒂莉湊上去看，裡面白白的。她用袖子擦了三次，還是白白的。小龍指著鏡筒說：「它也掉了一個字，跟飛龍一樣，忘了自己的名字！」",
-      "en": "You go up the hill. There is a big, long glass. Tilly looks in. It is all white! It forgot its name, too.",
+      "text": "她帶大家爬上港口西北邊的小山丘。飛龍叼著紙條，也跟來了。牠說，站高一點，先看好哪裡沒有浪。舊石座上架著一支好大的鏡筒。蒂莉湊上去看，裡面白白的。她用袖子擦了三次，還是白白的。小龍指著鏡筒說：「它也掉了一個字，跟飛龍一樣，忘了自己的名字！」",
+      "en": "You go up the hill. The paper dragon comes, too. It looks for calm water. There is a big, long glass. Tilly looks in. It is all white! It forgot its name, too.",
       "next": "d18b"
     },
     "d18b": {

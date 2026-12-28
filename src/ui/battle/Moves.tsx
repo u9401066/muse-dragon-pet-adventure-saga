@@ -33,7 +33,7 @@ function skillRow({ round, moves: { enhanced, spells, use, forward } }: Bout) {
   return <div data-enhanced={enhanced} className={picked === null ? 'skills' : 'skills next'}>
     {SKILLS.map(({ id, name }) => {
       const book = id === 'breath' && several;
-      return <button key={id} type="button" className={`skill ${id}`} disabled={playing || !canUse(duel, id)} aria-expanded={book ? casting : undefined}
+      return <button key={id} type="button" className={`skill ${id}`} disabled={playing || !canUse(duel, id, rules)} aria-expanded={book ? casting : undefined}
         onClick={() => (book ? setCasting(!casting) : use(id))}>{casting && id === 'breath' ? '收起' : name}<small>{priceText(duel, id, rules, several)}</small>
         {enhanced && !casting && id !== 'guard' && <em>最多加 {CHAIN[id]}</em>}</button>;
     })}
@@ -61,9 +61,9 @@ function bottomRow(bout: Bout) {
 }
 
 export function Moves({ bout }: { bout: Bout }) {
-  const { duel, playing, casting, setCasting } = bout.round;
+  const { duel, rules, playing, casting, setCasting } = bout.round;
   return <>
-    {casting && canUse(duel, 'breath') && !playing && <SpellBook bout={bout} choose={(air) => bout.moves.use('breath', air)} close={() => setCasting(false)} />}
+    {casting && canUse(duel, 'breath', rules) && !playing && <SpellBook bout={bout} choose={(air) => bout.moves.use('breath', air)} close={() => setCasting(false)} />}
     {bottomRow(bout)}
   </>;
 }

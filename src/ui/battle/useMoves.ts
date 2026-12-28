@@ -20,7 +20,7 @@ export function useMoves({ foe, command, growth: { name: pet } }: BattleProps, r
   // 夥伴出招演到一半也能接手，演完時要看當下是誰在指揮
   const auto = useRef(assisted); auto.current = assisted;
   /** 三題連對，下一招加強 */
-  const enhanced = charged(duel), ready = SKILLS.some((k) => canUse(duel, k.id));
+  const enhanced = charged(duel), ready = SKILLS.some((k) => canUse(duel, k.id, rules));
   const lacks = breathOf(foe.kind), spells = spellsOf(team, lacks);
 
   /** 放一招。夥伴放的，演完就直接換題；念完一句時停下來，讓孩子看清楚，再自己按下一題 */
@@ -43,7 +43,7 @@ export function useMoves({ foe, command, growth: { name: pet } }: BattleProps, r
     switch (skill) {
       case 'guard':
         scene.guard(enhanced); show(r.next);
-        round.setNote((team.solo ? `你舉起鍋蓋，擋在${pet}前面，能擋下一次攻擊。` : '希爾薇舉盾護住龍，能擋下一次攻擊。') + (enhanced ? '這次沒有用掉星星。' : ''));
+        round.setNote((team.solo ? `你舉起鍋蓋，擋在${pet}前面，能擋下一次攻擊。` : '希爾薇舉盾護住龍，能擋下一次攻擊。') + (!enhanced ? '' : r.next.stars < duel.stars ? `這次只用掉 ${duel.stars - r.next.stars} 顆星。` : '這次沒有用掉星星。'));
         break;
       case 'breath': {
         const preview = forecast(duel, rules, air);

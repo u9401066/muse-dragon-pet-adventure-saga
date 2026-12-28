@@ -16,7 +16,7 @@ function three(team: Team) {
   let d = newDuel(999, team), first = 0;
   for (let i = 1; i <= 3; i++) {
     d = answer(d, true, d, opponent, speedBonus(15, 30)).next;
-    if (!first && canUse(d, 'breath')) first = i;
+    if (!first && canUse(d, 'breath', opponent)) first = i;
   }
   return { slash: 999 - d.foeHp, first };
 }

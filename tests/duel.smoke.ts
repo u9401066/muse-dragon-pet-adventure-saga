@@ -14,7 +14,7 @@ import { describe, expect, test } from 'bun:test';
 import { existsSync, readFileSync } from 'node:fs';
 import { KIDS, measure, table, TEAMS } from '../scripts/balance.ts';
 import { foeFileSchema, itemFileSchema, kingdomSchema, questionFileSchema } from '../src/content/schema.ts';
-import { answer, CHAIN, type Duel, MAX_STARS, heal, equippedTime, hintChoice, callName, steady, canCall, tilesOf, canUse, cast, clueOf, opening, draw, mixedDraw, inscriptionOf, intentOf, NEW_TEAM, newDuel, stopsOf, verseDone, shuffleChoices, spellPower, spellsOf, type Team, timeout } from '../src/engine/duel.ts';
+import { answer, CHAIN, type Duel, MAX_STARS, heal, equippedTime, FRESH, hintChoice, callName, steady, canCall, tilesOf, canUse, cast, clueOf, costOf, opening, draw, mixedDraw, inscriptionOf, intentOf, NEW_TEAM, newDuel, stopsOf, verseDone, shuffleChoices, spellPower, spellsOf, type Team, timeout } from '../src/engine/duel.ts';
 import { surveyQuestion } from '../src/engine/survey.ts';
 import { bladeClip, ACTOR_ART, HEIGHT, FOES, foeSkin, FOE_FRAMES, battleBackdrop, battleScale, foeMeasure, bodyPiece, suitOf, suitPoses, lookTextures, dragonArt, mountOf, outfitFromPerks, wardrobe, wornItems } from '../src/ui/battle-art.ts';
 import { NO_PERKS, perksOf } from '../src/engine/gear.ts';
@@ -44,7 +44,7 @@ describe('smoke：喚名戰', () => {
         const q = draw(pool, used, win.difficulty, Math.random);
         expect(used.has(q.id)).toBe(false);
         used.add(q.id);
-        if (canUse(win, 'combo')) win = cast(win, 'combo', foe).next;
+        if (canUse(win, 'combo', foe)) win = cast(win, 'combo', foe).next;
         if (win.foeHp > 0) win = answer(win, true, q, foe, 0.2).next;
       }
       expect([foe.id, win.foeHp]).toEqual([foe.id, 0]);
@@ -64,7 +64,7 @@ describe('smoke：喚名戰', () => {
     expect(two).toMatchObject({ taken: 0, next: { stars: 0, streak: 0 } });
     expect(answer(two.next, true, { difficulty: 1 }, foe, 0).taken).toBe(15);
     const safe = cast({ ...two.next, stars: 2 }, 'guard').next;
-    expect(canUse({ ...safe, stars: 5 }, 'guard')).toBe(false);
+    expect(canUse({ ...safe, stars: 5 }, 'guard', foe)).toBe(false);
     expect(answer(safe, true, { difficulty: 1 }, foe, 0)).toMatchObject({ taken: 0, blocked: true, next: { shield: false } });
   });
 
@@ -579,15 +579,15 @@ test('技能樹：一格一格往上學，點數不夠或前一格沒學都不�
 
 test('技能樹學到的本事，戰鬥裡真的有用', () => {
   const foe = { period: 3, power: 10 }, team = (...arts: string[]) => ({ ...NEW_TEAM, arts }), q = { difficulty: 1 as const };
-  const combo = (arts: string[]) => canUse({ ...newDuel(500, team(...arts)), stars: 4 }, 'combo');
+  const combo = (arts: string[]) => canUse({ ...newDuel(500, team(...arts)), stars: 4 }, 'combo', foe);
   expect([combo([]), combo(['full-moon'])]).toEqual([false, true]);
   const guard = { ...newDuel(500, team('shield-wall')), shield: true };
   expect([timeout(guard, foe).next.stars, callName(guard, '錯', '對', foe).next.stars]).toEqual([1, 0]);
-  // 立盾只要一顆星：一顆也沒有還答錯，擋下來也不會剩一顆。不然一直答錯、一直立盾，永遠不會受傷
+  // 紅牌子時立盾只要一顆星：一顆也沒有還答錯，擋下來也不會剩一顆。不然一直答錯、一直立盾，永遠不會受傷
   expect([0, 1, 2, 5].map((stars) => { const r = answer({ ...guard, stars }, false, q, foe, 0); return [r.blocked, r.next.stars]; })).toEqual([[true, 0], [true, 1], [true, 2], [true, 5]]);
   // 牠這一題已經出過手，就等答完再立；蓄力那一題沒有出手，沙漏漏完還是可以立
   const late = timeout({ ...guard, stars: 2 }, foe).next, waiting = timeout({ ...guard, shield: false, turn: 1, stars: 2 }, foe).next;
-  expect([canUse(late, 'guard'), canUse(answer(late, true, q, foe, 0).next, 'guard'), canUse(waiting, 'guard')]).toEqual([false, true, true]);
+  expect([canUse(late, 'guard', foe), canUse(answer(late, true, q, foe, 0).next, 'guard', foe), canUse(waiting, 'guard', foe)]).toEqual([false, true, true]);
   const slip = (arts: string[]) => { const d = answer({ ...newDuel(500, team(...arts)), streak: 4, answered: 4, correct: 4 }, false, q, foe, 0).next; return [d.streak, answer({ ...d, turn: 0 }, false, q, foe, 0).next.streak]; };
   expect([slip([]), slip(['try-again'])]).toEqual([[0, 0], [4, 0]]);
   const gift = (kind: Foe['kind'], ...arts: string[]) => cast({ ...newDuel(500, team(...arts)), hp: 50, stars: 3 }, 'breath', { period: 3, kind });
@@ -599,6 +599,16 @@ test('技能樹學到的本事，戰鬥裡真的有用', () => {
   expect(gateOf({ ...defaultSave('小米', 3), dragon: { ...defaultSave('小米', 3).dragon, xp: xpAt(40), arts: ['fire-1', 'fire-2'], essence: { fire: 299 } } }, 'dragon', 'fire-3')).toBe('breath');
 });
 
+test('立盾平常兩顆星，牠頭上掛著紅牌子時一顆；連對三題都還一顆', () => {
+  const foe = { period: 4, power: 10 }, left = (more: Partial<Duel>) => { const d = { ...newDuel(500), stars: 3, ...more }, { next } = cast(d, 'guard', foe); return next === d ? '不能立' : next.stars; };
+  expect([0, 1, 2, 3, 4].map((turn) => left({ turn }))).toEqual([1, 1, 2, 2, 1]);
+  expect([0, 3].map((turn) => left({ turn, chain: CHAIN.need }))).toEqual([2, 3]);
+  // 只有一顆星：平常立不起來，加強也不能先欠著；紅牌子時可以
+  expect([left({ stars: 1 }), left({ stars: 1, chain: CHAIN.need }), left({ stars: 1, turn: 2 }), left({ stars: 1, turn: 3 }), left({ stars: 0, turn: 3 })]).toEqual(['不能立', '不能立', 0, 0, '不能立']);
+  // 念完一句，牠從蓄力重來，牌子跟著變紅
+  const done = answer({ ...newDuel(20, NEW_TEAM, { ...FRESH, verses: 2 }), stars: 3 }, true, { difficulty: 3 }, foe, 0).next;
+  expect([done.foeHp, costOf(done, 'guard', foe)]).toEqual([10, 1]);
+});
 test('一題都沒答對，再怎麼立盾，體力最後都會歸零', () => {
   const foe = { period: 3, power: 10 }, q = { difficulty: 1 as const }, raise = (d: Duel) => cast(d, 'guard', foe).next;
   const wait = (d: Duel) => raise(timeout(raise(d), foe).next), wrong = (d: Duel) => answer(d, false, q, foe, 0).next, shout = (d: Duel) => callName(raise(d), '錯', '對', foe).next;

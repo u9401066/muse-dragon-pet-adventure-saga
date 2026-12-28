@@ -36,8 +36,10 @@ test('三種技能都不推進回合、不多挨打。加強只扣一次，剩�
     const r = cast(ready, skill, foe);
     expect(r.next).toMatchObject({ turn: ready.turn, answered: 3, correct: 3, hp: ready.hp, acted: false, chain: 0, difficulty: ready.difficulty });
     expect(r.dealt - plain.dealt).toBe(skill === 'guard' ? 0 : skill === 'breath' ? 4 : 12);
-    expect(r.next.stars).toBe(skill === 'guard' ? 5 : skill === 'breath' ? 2 : 0);
+    expect(r.next.stars).toBe(skill === 'guard' ? 4 : skill === 'breath' ? 2 : 0);
   }
+  // 紅牌子時一顆，還一顆，等於不用星星
+  expect([1, 2].map((turn) => cast({ ...ready, turn }, 'guard', foe).next.stars)).toEqual([5, 5]);
   const guard = cast(ready, 'guard').next;
   expect(cast(guard, 'breath', foe).dealt).toBe(18);
   expect(forecast(ready, foe, 'fire').dealt).toBe(22);
@@ -61,7 +63,7 @@ test('無效出招不扣加強。夥伴等到答題後才行動，優先收尾�
   for (const stars of [0,1,2,3,4,5]) for (const hp of [0,1,50,100]) for (const turn of [1,2,3]) {
     const d = { ...ready, stars, hp, turn };
     const plan = partner(d, foe);
-    if (plan) expect(canUse(d, plan.skill)).toBe(true);
+    if (plan) expect(canUse(d, plan.skill, foe)).toBe(true);
   }
 });
 

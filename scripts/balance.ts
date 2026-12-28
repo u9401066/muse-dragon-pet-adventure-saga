@@ -27,14 +27,14 @@ export const TARGET = { '還在學': [0.2, 0.75], 普通: [0.7, 0.97], 熟練: [
 export const seeded = (s: number) => () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 
 /** 星星夠就出招：合擊先，再來是龍息 */
-const strike = (d: Duel, foe: Foe): Duel => (canUse(d, 'combo') ? cast(d, 'combo', foe).next : canUse(d, 'breath') ? cast(d, 'breath', foe).next : d);
+const strike = (d: Duel, foe: Foe): Duel => (canUse(d, 'combo', foe) ? cast(d, 'combo', foe).next : canUse(d, 'breath', foe) ? cast(d, 'breath', foe).next : d);
 /**
  * 不看預告的孩子有星星就出招。會看預告的孩子也一樣，只有大招那一題多想一步：這一招能打完、或能念完一句讓牠重新蓄力，就出招；不能就先立盾。
  * 0.7.0 以前的寫法是把星星存到四、五顆才出招，比完全不看預告還容易輸，量出來的難度偏高。
  */
 function skills(d: Duel, foe: Foe, plans: boolean): Duel {
   const hit = strike(d, foe);
-  if (!plans || intentOf(d.turn, foe.period) !== 'heavy' || !canUse(d, 'guard') || hit.foeHp <= 0 || intentOf(hit.turn, foe.period) !== 'heavy') return hit;
+  if (!plans || intentOf(d.turn, foe.period) !== 'heavy' || !canUse(d, 'guard', foe) || hit.foeHp <= 0 || intentOf(hit.turn, foe.period) !== 'heavy') return hit;
   return strike(cast(d, 'guard', foe).next, foe);
 }
 export function fight(foe: Foe, team: Team, kid: Fighter, rnd: () => number, /** 只出這些難度的題（心石試煉） */ levels?: readonly Difficulty[], /** 每答一題說一聲 */ heard?: (right: boolean, difficulty: Difficulty) => void, /** 真名分幾句 */ verses = 1): { won: boolean; asked: number } {

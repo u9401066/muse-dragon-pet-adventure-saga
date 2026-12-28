@@ -69,7 +69,7 @@ const RULES: Rule[] = [
   { pattern: /^(assets\/runtime\/capacity|scripts\/art-packs|src\/ui\/(Lineage|useBattle|world\/index))/, label: '圖包與戰鬥貼圖', tests: ['./assets/runtime/capacity/capacity.smoke.ts', './tests/packs.smoke.ts'] },
   { pattern: /^(src\/engine\/retell|src\/ui\/(Novel|Retelling|StoryPanel|Telling|sprites|useTravel)|src\/content\/(story|quests|roads|schema)|scripts\/(stretches|volume)|tests\/(retell|faces))/, label: '連讀頁與往回看', tests: ['./tests/retell.smoke.ts', './tests/faces.smoke.ts'] },
   { pattern: /^(src\/engine\/(retell|quest)|src\/content\/(schema|quests\/m7-(beds-and-boats|before-daybreak|open-granary|last-shift))|tests\/relive)/, label: '重演灰渡那一夜', tests: ['./tests/relive.smoke.ts'] },
-  // 立盾要幾顆星、按鈕叫什麼，寫在這三個檔的句子裡；測試讀檔比對
+  // 立盾平常幾顆星、紅牌子時幾顆，寫在這三個檔的句子裡；測試讀檔比對
   { pattern: /^src\/ui\/(first-tips|Campfire|Guide)/, label: '說到立盾的句子', tests: ['./tests/battle-words.smoke.ts'] },
   { pattern: /^(src\/(content\/quests\/m3-ship-that-waits|engine\/retell|ui\/(Retelling|LookoutCall|LookoutSlip|StoryPanel|Coda|knight))|tests\/coda)/, label: '填回名字與望海鏡', tests: ['./tests/coda.smoke.ts'] },
   // 新對手要先登記替身；出題、插圖與戰鬥畫面變動時，也要確認安心顯示照樣能用

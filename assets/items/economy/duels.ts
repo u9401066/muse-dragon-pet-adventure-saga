@@ -38,9 +38,9 @@ export function duel(save: SaveData, sample: typeof cases[number], soup = false,
     const hit = answer(d, pattern[d.answered % pattern.length] === '1', d, foe, .25);
     if (hit.taken > 0) hits++;
     d = hit.next;
-    if (defend && intentOf(d.turn, foe.period) === 'heavy' && canUse(d, 'guard')) {
+    if (defend && intentOf(d.turn, foe.period) === 'heavy' && canUse(d, 'guard', foe)) {
       d = cast(d, 'guard', foe).next;
-    } else if (canUse(d, 'breath')) {
+    } else if (canUse(d, 'breath', foe)) {
       if (!firstBreath) firstBreath = d.answered;
       d = cast(d, 'breath', foe).next;
     }

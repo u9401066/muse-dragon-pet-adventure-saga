@@ -61,13 +61,16 @@ export function adviceText({ ended, ordered, playing, move, waits, finishing, en
   return waits ?? '這回先存星星';
 }
 
-/** 技能按鈕上的小字：要幾顆星、打幾點。several 是有好幾種龍息可以挑，還說不準。加強的守護還一顆星，等於不用錢 */
+/** 技能按鈕上的小字：要幾顆星、打幾點。several 是有好幾種龍息可以挑，還說不準。守護平常 2 顆，紅牌子時 1 顆；連對三題的加強還一顆，所以寫真正花掉幾顆 */
 export function priceText(duel: Duel, skill: Skill, rules: Rules, several: boolean): string {
   if (skill === 'guard' && duel.shield) return '盾已立好';
   if (skill === 'guard' && duel.acted) return '答完再立';
-  if (skill === 'guard' && charged(duel) && canUse(duel, skill)) return '這次不用星星';
-  const cost = '★' + costOf(duel.team, skill);
-  if (!canUse(duel, skill) || skill === 'guard' || (skill === 'breath' && several)) return cost;
+  if (skill === 'guard' && charged(duel) && canUse(duel, skill, rules)) {
+    const spent = duel.stars - cast(duel, skill, rules).next.stars;
+    return spent ? `這次只花 ${spent} 顆` : '這次不用星星';
+  }
+  const cost = '★' + costOf(duel, skill, rules);
+  if (!canUse(duel, skill, rules) || skill === 'guard' || (skill === 'breath' && several)) return cost;
   return `${cost} · ${cast(duel, skill, rules).dealt}點`;
 }
 
