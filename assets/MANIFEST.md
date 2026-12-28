@@ -5848,9 +5848,9 @@
 | `map/party/frames/road-3/road-3-front.webp` | 希爾薇・雨盔旅衣逐格步態，正面八格 | 1024×512 WebP，透明背景 | 107724 | `e37083aa566721515207b73693ed85690d5559cc1e7d8a5f0ab2efbfd4866c0a` | 本作專用。繪製工具未知：提交 65343a55（2026-12-26）與 `map/party/README.md` 只寫「逐格重製」，沒有寫用什麼畫的 |
 | `map/party/frames/road-3/road-3-side.webp` | 希爾薇・雨盔旅衣逐格步態，右側八格 | 1024×512 WebP，透明背景 | 111254 | `61c38d064d5242ee79dadcce697023d1fd7a18ebc319c0214f70c06e14fe257b` | 本作專用。繪製工具未知：提交 65343a55（2026-12-26）與 `map/party/README.md` 只寫「逐格重製」，沒有寫用什麼畫的 |
 | `map/party/frames/road-3/road-3-back.webp` | 希爾薇・雨盔旅衣逐格步態，背面八格 | 1024×512 WebP，透明背景 | 97570 | `adbbbdb377e787e03170174170a3552943862657ecd2acb1d3044e8bd9d6efa5` | 本作專用。繪製工具未知：提交 65343a55（2026-12-26）與 `map/party/README.md` 只寫「逐格重製」，沒有寫用什麼畫的 |
-| `map/party/frames/road-3-coat/road-3-coat-front.webp` | 希爾薇・旅衣逐格步態，正面八格 | 1024×512 WebP，透明背景 | 106456 | `0b9e67d95e51eeeee2e63c9ad42e0ffdac8e53c3afdd0a6981f22e410e2b48b9` | 本作專用。繪製工具未知：提交 65343a55（2026-12-26）與 `map/party/README.md` 只寫「逐格重製」，沒有寫用什麼畫的 |
+| `map/party/frames/road-3-coat/road-3-coat-front.webp` | 希爾薇・旅衣逐格步態，正面八格，紅帶在畫面左側 | 1024×512 WebP，透明背景 | 94706 | `1441b82a98606f51de3d927408728800cd743daf99f469c3549e50314b038369` | 本作專用。繪製工具未知：提交 65343a55（2026-12-26）與 `map/party/README.md` 只寫「逐格重製」，沒有寫用什麼畫的。此次由 Codex 沿用頭部畫格重新配準髮飾 |
 | `map/party/frames/road-3-coat/road-3-coat-side.webp` | 希爾薇・旅衣逐格步態，右側八格 | 1024×512 WebP，透明背景 | 113862 | `8d7ccf04e96e772c985fc99afb5bebe1b7cedfb225f2f4ce7b7e5ed2b304eb40` | 本作專用。繪製工具未知：提交 65343a55（2026-12-26）與 `map/party/README.md` 只寫「逐格重製」，沒有寫用什麼畫的 |
-| `map/party/frames/road-3-coat/road-3-coat-back.webp` | 希爾薇・旅衣逐格步態，背面八格 | 1024×512 WebP，透明背景 | 98858 | `2ed405922845bde8e7263b645fe56cb1b70b5d37de60dad88275837ec342b667` | 本作專用。繪製工具未知：提交 65343a55（2026-12-26）與 `map/party/README.md` 只寫「逐格重製」，沒有寫用什麼畫的 |
+| `map/party/frames/road-3-coat/road-3-coat-back.webp` | 希爾薇・旅衣逐格步態，背面八格，紅帶在畫面右側 | 1024×512 WebP，透明背景 | 86486 | `288565557a34c239a937864ba75aba7b65e1cf66d6e8e9140ba93c7132f05a22` | 本作專用。繪製工具未知：提交 65343a55（2026-12-26）與 `map/party/README.md` 只寫「逐格重製」，沒有寫用什麼畫的。此次由 Codex 沿用頭部畫格重新配準髮飾 |
 | `map/party/frames/road-3-helm/road-3-helm-front.webp` | 希爾薇・雨盔禮甲逐格步態，正面八格 | 1024×512 WebP，透明背景 | 121324 | `5b8060a890ac9513844c0c6fb773c41be8031b6c455833f87bef87f0f089d7a2` | 本作專用。繪製工具未知：提交 65343a55（2026-12-26）與 `map/party/README.md` 只寫「逐格重製」，沒有寫用什麼畫的 |
 | `map/party/frames/road-3-helm/road-3-helm-side.webp` | 希爾薇・雨盔禮甲逐格步態，右側八格 | 1024×512 WebP，透明背景 | 135996 | `4e756106020ddd4dd0e7d51531f0d1738049bf0897548b9a19a12c19dbaef134` | 本作專用。繪製工具未知：提交 65343a55（2026-12-26）與 `map/party/README.md` 只寫「逐格重製」，沒有寫用什麼畫的 |
 | `map/party/frames/road-3-helm/road-3-helm-back.webp` | 希爾薇・雨盔禮甲逐格步態，背面八格 | 1024×512 WebP，透明背景 | 109776 | `ac069052352886f1c771a9d998009efe9daac3ac42a9277deef67a1c23979490` | 本作專用。繪製工具未知：提交 65343a55（2026-12-26）與 `map/party/README.md` 只寫「逐格重製」，沒有寫用什麼畫的 |
@@ -6595,7 +6595,7 @@
 | `map/folk066/anno.webp` | 鎮民巡路三向各六格 | 1068×720 WebP | 138422 | `8aa9998a8689a195fbb5a31340e0299ba2e8e297dc72703c379c8ee386578e12` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
 | `map/folk066/apron.webp` | 鎮民巡路三向各六格 | 1008×648 WebP | 114780 | `a933ba646bf38df7ccb9329ef0552bd8e6727a34808fc118e4218ff7856f095a` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
 | `map/folk066/bess.webp` | 鎮民巡路三向各六格 | 1008×660 WebP | 149112 | `3bdba63141193506d50bd5e4976b96c66107950f3d8bd7426257c234c4e4c598` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
-| `map/folk066/bill.webp` | 鎮民巡路三向各六格 | 840×576 WebP | 99530 | `99aa8332769505475d73f566984df76670af181041cbc83fd5ab1d885a244c93` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `map/folk066/bill.webp` | 比爾巡路三向各六格，清除髮梢與鞋旁雜線，校正換腳 | 840×576 WebP，透明背景 | 101930 | `6954b16f84b8816e48eaf3d3e01f97115685ceaf19adc9f3311342bd1f856b33` | OpenAI ImageGen 原創，沿用原圖分格與腳點，由 Codex 重排、轉檔 |
 | `map/folk066/braid-girl.webp` | 鎮民巡路三向各六格 | 816×540 WebP | 95028 | `77bb2910eeadb8c33326e950d725ae30754fe2f5cd05c9b163d46e8e95176dc2` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
 | `map/folk066/bram.webp` | 鎮民巡路三向各六格 | 744×528 WebP | 157498 | `ee7d3677d5aad9d292780fd908e3786d47ee6165aa425f1c3cd7227c72673b7b` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
 | `map/folk066/bruno.webp` | 鎮民巡路三向各六格 | 1104×720 WebP | 166604 | `bcd31922877b2915d5a4571fac5d7ce1452b82d0eb384106e5bd07397cbf0737` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
@@ -6603,14 +6603,14 @@
 | `map/folk066/conrad.webp` | 鎮民巡路三向各六格 | 1056×672 WebP | 118464 | `f6c0fcebb9e33204cf102c9da7f7a1f316de7a33fe09d76d077d7f9d68da0328` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
 | `map/folk066/dorn.webp` | 鎮民巡路三向各六格 | 1140×732 WebP | 167210 | `bd5e30886a62847c2e7f24a6c17bd972253143d996d34a97cdc5e3c7543f482d` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
 | `map/folk066/dorrie.webp` | 鎮民巡路三向各六格 | 804×516 WebP | 92896 | `7bcf87d3a65a6143470b9590d4362b7917b92d96206aa8d8827a37424986944f` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
-| `map/folk066/dugan.webp` | 鎮民巡路三向各六格 | 1164×744 WebP | 172152 | `92e35aab9bedb0c9558ca4c553e5b5177afa3f8cf3875ac73db9bba8eb683287` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `map/folk066/dugan.webp` | 杜根巡路三向各六格，保留右腰馬蹄鐵，校正圍裙下的步伐 | 1164×744 WebP，透明背景 | 176344 | `bff339356a8f7a2d88d2631fd32a41b5924b07394234cdfd8ab799dff0270d64` | OpenAI ImageGen 原創，沿用原圖分格與腳點，由 Codex 重排、轉檔 |
 | `map/folk066/ewan.webp` | 鎮民巡路三向各六格 | 1080×696 WebP | 159042 | `744bf3f36ef544def9a0f6aafb6e264730e395bfb3691f9a0cceb68813a907b7` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
 | `map/folk066/ferryman.webp` | 鎮民巡路三向各六格 | 1140×696 WebP | 165552 | `69e348c09fb1f1ebbb2f80e49e4fdec3edb4bee9211502e2983fa4e50dda75d0` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
 | `map/folk066/flax.webp` | 鎮民巡路三向各六格 | 1032×684 WebP | 121104 | `883a969a78caae90d06d3290b65ddf321e157e4dcc86c11f7ee75d702e54117e` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
 | `map/folk066/glenn.webp` | 鎮民巡路三向各六格 | 1128×720 WebP | 236320 | `64206b9c24b04f86a7e03f29cc9326f3117229c2c24b827b8a56acf168e32f4c` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
 | `map/folk066/indigo.webp` | 鎮民巡路三向各六格 | 1020×660 WebP | 126108 | `6eabbd4695d7615c3d197751db5784e2162f90241ad8affd4fc16a3fa0beea94` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
 | `map/folk066/marin.webp` | 鎮民巡路三向各六格 | 1044×672 WebP | 162404 | `ad5fbf603ea1a5644478ab1a83011302c1286f5dd6dcb6540a7b6a2cec0c7e4c` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
-| `map/folk066/mira.webp` | 鎮民巡路三向各六格 | 864×564 WebP | 107750 | `f433cb9a6184e62d8800bdf528b7a3126f5a6386a4000cefd0a30ab6a54c53a2` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `map/folk066/mira.webp` | 米菈巡路三向各六格，提燈時雙腳輪流前伸 | 864×564 WebP，透明背景 | 110042 | `e88181dae3293cd0492366fdbe127278b9cccd00cb0180c7b43c33cbe00ad635` | OpenAI ImageGen 原創，沿用原圖分格與腳點，由 Codex 重排、轉檔 |
 | `map/folk066/molly.webp` | 鎮民巡路三向各六格 | 1044×660 WebP | 145764 | `077b0e7d0f64b0dc0ed77844da6fda88f20393e8b465f4bdee6db92fef8292ba` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
 | `map/folk066/nisha.webp` | 鎮民巡路三向各六格 | 864×564 WebP | 91518 | `1ccf740f6303715cd3dff160bdc7b75169b5de9656267dbfe033d759cc73b956` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
 | `map/folk066/ochre.webp` | 鎮民巡路三向各六格 | 816×528 WebP | 78976 | `fbbe3417c281413d3ae22f3fc8bc0de391ed5f03e36448afcee856d817990dfa` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
@@ -6618,7 +6618,7 @@
 | `map/folk066/rose.webp` | 鎮民巡路三向各六格 | 984×660 WebP | 227090 | `c0b0c242b08fc02cffebe2bb2d1ba466fbbb98e0f1b0378d7358e61c68fa4821` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
 | `map/folk066/ruben.webp` | 鎮民巡路三向各六格 | 1116×696 WebP | 136726 | `2376c2296ed695cd6a28c8fbd654ba058458aefeb5c5c560c8c89e643352698e` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
 | `map/folk066/shepherd.webp` | 鎮民巡路三向各六格 | 984×660 WebP | 160360 | `7659ff49d80008b20136ae7fe740ff9b498cea97278b7f3b9e82adf37b497f2f` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
-| `map/folk066/shipwright.webp` | 鎮民巡路三向各六格 | 1176×672 WebP | 158636 | `a15e9c7d53a0ab118a03e6e676521068237d40c84bf16ae0db4f4cb782babf15` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `map/folk066/shipwright.webp` | 船匠巡路三向各六格，右手舉鐵釘，左手隨步伐擺動 | 1176×672 WebP，透明背景 | 206844 | `01bfc54fa8d7a264ad20d97c0b15335170beac3a4c3f0d275f09595d21f9c5a3` | OpenAI ImageGen 原創，依原角色補繪右手持釘側身，沿用原圖分格與腳點，由 Codex 重排、轉檔 |
 | `map/wheel055/loose.webp` | 石磨鎮水車初訪，裂板拍水 | 640×320 WebP | 76612 | `8df27d4543cab86eeec2c6188f654df501f1eafb0e4d64afe59e773864323845` | Codex 以 ImageGen 原創，依遊戲劇情繪製並轉為 WebP |
 | `map/wheel055/mended.webp` | 石磨鎮水車回訪，換上淺色新木板 | 640×320 WebP | 75540 | `e9b458fb3e05c07d4d84ece53d7d6e59b92f3b89603e2b2ece19daa3109b16f8` | Codex 以 ImageGen 原創，依遊戲劇情繪製並轉為 WebP |
 | `map/streets/common/folk-01.webp` | 街坊閒聊 | 192×111 WebP | 8080 | `ba09138fca440340e5fdc16eb09551edd3c4eb282e46621ccd7338c12162f332` | OpenAI ImageGen 原創，提示詞見 [街景 folk](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
