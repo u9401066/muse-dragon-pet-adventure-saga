@@ -9,6 +9,7 @@ import { EchoBook } from '../../assets/map/memory/Book.tsx';
 import { MendList } from './Mend.tsx';
 import { Changes } from './Changes.tsx';
 import { FoeBook, metFoes } from './FoeBook.tsx';
+import type { Seek } from './FoeHome.tsx';
 import { CropShelf } from './Plot.tsx';
 import { StoneShelf } from './Stones.tsx';
 import { WaysideBook } from './Wayside.tsx';
@@ -42,7 +43,7 @@ import { type Note, NotePage, NoteShelf, notesOf } from './Notes.tsx';
 const GENRE: Record<Text['genre'], string> = { tale: '傳說', letter: '書信', record: '紀錄', guide: '須知', notice: '告示', ballad: '歌謠', bestiary: '生靈志', debate: '爭論' };
 
 /** 手札的前兩頁：任務、見聞。第三頁「練習」在 Practice.tsx，寫錯的題接在它下面 */
-export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDictate, onTable, onAgain }: { /** 面板的分頁列 */ head: ReactNode; tab: 'tasks' | 'finds'; here: string; onGo: (id: string) => void; onLead: Lead; save: SaveData; onAnswer: (id: string, choice: number) => void; onDictate: (script: string) => void; onTable: () => void; /** 把做完的事再走一次 */ onAgain: (id: string) => void }) {
+export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDictate, onTable, onAgain, onSeek }: { /** 面板的分頁列 */ head: ReactNode; tab: 'tasks' | 'finds'; here: string; onGo: (id: string) => void; onLead: Lead; save: SaveData; onAnswer: (id: string, choice: number) => void; onDictate: (script: string) => void; onTable: () => void; /** 把做完的事再走一次 */ onAgain: (id: string) => void; /** 帶路去找住下來的失名者 */ onSeek?: Seek }) {
   const [proof, setProof] = useState<ReturnType<typeof evidenceOf>[number] | null>(null);
   const [open, setOpen] = useState<Text | null>(null);
   const [slip, setSlip] = useState<Note | null>(null);
@@ -95,7 +96,7 @@ export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDicta
       {proofs.map((n) => <button key={n.title} type="button" className="found" onClick={() => setProof(n)}><span><b>{n.title}</b></span><span>{n.text.replaceAll('\n', ' ').slice(0, 34)}……</span></button>)}
       <PonderShelf list={thinks} onOpen={setThink} />
       <h3 id="to-foes">失名者圖鑑{metFoes(progress).length > 0 && <small>　{metFoes(progress).length} 種</small>}</h3>
-      <FoeBook progress={progress} />
+      <FoeBook progress={progress} {...(onSeek && { onSeek })} />
       <h3 id="to-road">走過的地方</h3>
       <MendList mended={progress.mended} />
       <Changes progress={progress} here={here} onGo={onGo} />

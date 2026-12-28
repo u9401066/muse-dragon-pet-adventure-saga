@@ -58,7 +58,7 @@ export async function inkOnMap(textures: Phaser.Textures.TextureManager, id: str
 
 /** 交給瀏覽器非同步解碼原畫，避免用小畫布找透明邊時才同步解整張戰鬥圖。
  * 封包圖與舊裝置沿用原本的讀法。若瀏覽器不支援此格式，共用同一份下載。 */
-async function thumbnail(url: string) {
+export async function thumbnail(url: string): Promise<HTMLCanvasElement> {
   if (typeof createImageBitmap !== 'function') return shrink(await loadImage(url));
   const src = await urlOf(url);
   if (/^(data|blob):/.test(src)) return shrink(await loadImage(src));

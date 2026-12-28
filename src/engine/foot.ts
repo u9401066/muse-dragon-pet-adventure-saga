@@ -1,0 +1,114 @@
+/** 去不在路上的地方，或從那裡回到路上：中間沿著大道走，兩頭穿過原野。原本的「沿路走」只到得了路邊（realm.ts 的 route） */
+import { paceOf, type Pt, type Realm } from './realm.ts';
+
+const { ceil, floor, hypot, max, min } = Math;
+/** 一格幾單位；離終點多近就算到了（練習要走到 2 單位以內）；離得這麼近就先試著直接走過去 */
+const STEP = 0.6, NEAR = 1.1, CLOSE = 24;
+/** 最多找幾格。直接走過去的那一次少找一點，找不到就早點改走大道 */
+const MOST = 25000, SHORT = 3000;
+/** 看幾格停一下，讓畫面先動（KingdomScene.ts 每一格畫面接著算一點） */
+const BREATH = 24;
+/** 離路多遠才要另外找路。路面和城鎮照原本的走法 */
+export const offRoad = (r: Realm, [x, y]: Pt): boolean => r.verge(x, y, 2) > 0.6 && !r.stops.some((s) => hypot(s.at[0] - x, s.at[1] - y) < 5);
+
+type Spot = { c: number; d: number; g: number; f: number; back: Spot | null };
+const key = (c: number, d: number): number => (c + 4096) * 8192 + d + 4096;
+/** 從 from 往 aim 的方向一格一格找，走到 there 說可以的地方；回傳轉彎的地方。wet 是要不要走航線 */
+function* seek(r: Realm, from: Pt, aim: Pt, wet: boolean, most: number, there: (x: number, y: number) => boolean): Generator<void, Pt[] | null> {
+  const pace = (x: number, y: number): number => { const g = r.ground(x, y); return g === 'b' && !wet ? 0 : paceOf(g); };
+  const at = (c: number, d: number): Pt => [from[0] + c * STEP, from[1] + d * STEP], paces = new Map<number, number>(), done = new Set<number>();
+  const free = (c: number, d: number): number => { const k = key(c, d); let p = paces.get(k); if (p === undefined) paces.set(k, p = pace(...at(c, d))); return p; };
+  // 貼著水邊和山壁走容易卡住，算遠一點
+  const cost = (c: number, d: number): number => { const p = free(c, d); return !p ? 0 : free(c + 1, d) && free(c - 1, d) && free(c, d + 1) && free(c, d - 1) ? 1 / p : 3 / p; };
+  /** 小溪比一格還窄：兩格中間也要踩得到地 */
+  const dry = (a: Spot, b: Spot) => { const [x, y] = at(a.c, a.d), [p, q] = at(b.c, b.d); return [0.5, 0.25, 0.75].every((k) => pace(x + (p - x) * k, y + (q - y) * k) > 0); };
+  // 小根堆積：格子多的時候才不會越找越慢
+  const heap: Spot[] = [];
+  const push = (s: Spot) => { let i = heap.push(s) - 1; while (i) { const up = (i - 1) >> 1; if (heap[up]!.f <= s.f) break; heap[i] = heap[up]!; i = up; } heap[i] = s; };
+  const pop = (): Spot => {
+    const out = heap[0]!, last = heap.pop()!;
+    if (heap.length) { let i = 0; for (;;) { let k = i * 2 + 1; if (k >= heap.length) break; if (k + 1 < heap.length && heap[k + 1]!.f < heap[k]!.f) k++; if (heap[k]!.f >= last.f) break; heap[i] = heap[k]!; i = k; } heap[i] = last; }
+    return out;
+  };
+  push({ c: 0, d: 0, g: 0, f: 0, back: null });
+  for (let n = 0, turn = 1; heap.length && n < most; turn++) {
+    if (turn % BREATH === 0) yield;
+    const s = pop(), { c, d, g } = s, k = key(c, d);
+    // 兩格中間踩不踩得到地，輪到這一格才查：大半的格子查一次就夠
+    if (done.has(k) || (s.back && !dry(s.back, s))) continue;
+    done.add(k);
+    if (there(...at(c, d))) return yield* straighten(s, at, pace);
+    n++;
+    for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) {
+      const u = c + a, v = d + b;
+      if (done.has(key(u, v))) continue;
+      const w = cost(u, v);
+      // 斜走時兩邊都要過得去，不擦過水角
+      if (!w || (a && b && (!free(u, d) || !free(c, v)))) continue;
+      const next = g + hypot(a, b) * STEP * w, [x, y] = at(u, v);
+      push({ c: u, d: v, g: next, f: next + hypot(aim[0] - x, aim[1] - y), back: s });
+    }
+  }
+  return null;
+}
+/** 一次最多拉直幾格長，太遠的多半看不過去 */
+const AHEAD = 80;
+type Pace = (x: number, y: number) => number;
+/** 從 a 直直走到 b，左右各讓一點，中間都踩得到地嗎 */
+function clear(pace: Pace, a: Pt, b: Pt): boolean {
+  const [dx, dy] = [b[0] - a[0], b[1] - a[1]], d = hypot(dx, dy) || 1, [px, py] = [(-dy / d) * 0.3, (dx / d) * 0.3];
+  const walk = (gap: number, sides: readonly number[]) => { const n = max(1, ceil(d / gap)); for (let i = 0; i <= n; i++) { const x = a[0] + (dx * i) / n, y = a[1] + (dy * i) / n; if (!sides.every((k) => pace(x + px * k, y + py * k))) return false; } return true; };
+  // 先大步看過去，看得到再一小步一小步查
+  return walk(1.5, [0]) && walk(0.12, [0, 1, -1]);
+}
+/** 一格一格的鋸齒拉直：看得過去就直走 */
+function* straighten(end: Spot, at: (c: number, d: number) => Pt, pace: Pace): Generator<void, Pt[]> {
+  const pts: Pt[] = [];
+  for (let s: Spot | null = end; s; s = s.back) pts.push(at(s.c, s.d));
+  pts.reverse();
+  const out: Pt[] = [pts[0]!];
+  // 看不過去就縮短三成再看，不必一格一格試
+  for (let i = 0; i < pts.length - 1;) { let j = min(i + AHEAD, pts.length - 1); while (j > i + 1 && !clear(pace, pts[i]!, pts[j]!)) { yield; j = i + max(1, floor((j - i) * 0.7)); } yield; out.push(pts[j]!); i = j; }
+  return out;
+}
+/** 走到牠旁邊就好，不必踩到牠身上 */
+function beside(way: Pt[], to: Pt): Pt[] {
+  const last = way.at(-2);
+  if (!last) return way;
+  const [dx, dy] = [to[0] - last[0], to[1] - last[1]], d = hypot(dx, dy);
+  return d <= NEAR ? way.slice(0, -1) : [...way.slice(0, -1), [to[0] - (dx / d) * NEAR, to[1] - (dy / d) * NEAR]];
+}
+
+export interface Way { path: Pt[]; whole: boolean }
+/**
+ * 起點或終點不在路上時怎麼走。離得近就直接穿過去；遠的先走到路上，沿著大道到離那裡最近的路口，再走進去。
+ * whole 是 false 表示四周隔著水或山壁，只能帶到最近的路邊；連路都到不了就是空的。
+ * 手機一口氣算完會停住一兩秒，所以算一點就停一下，叫的人一格畫面接著算一點
+ */
+export function* wayfinding(r: Realm, from: Pt, to: Pt): Generator<void, Way> {
+  const wet = r.ground(...to) === 'b', away = offRoad(r, to), near = away && hypot(to[0] - from[0], to[1] - from[1]) < CLOSE && r.verge(...from, 1) > 0.3, onRoad = (x: number, y: number) => r.verge(x, y, 1) < 0.3;
+  const straight = near ? yield* seek(r, from, to, wet, SHORT, (x, y) => hypot(x - to[0], y - to[1]) <= NEAR) : null;
+  if (straight) return { path: straight, whole: true };
+  let road = r.route(from, to), start = from, lead: Pt[] = [];
+  const along = (way: Pt[]) => way.filter((_, i) => i % 2 === 0 || i === way.length - 1);
+  if (!road.length) return { path: [], whole: false };
+  yield;
+  // 站在原野上，直直走向最近的路會被小溪擋住：先繞到路上。繞不過去就不帶，免得一直撞著水邊走
+  const foot = (x: number, y: number) => paceOf(r.ground(x, y));
+  if (offRoad(r, from) && foot(...from) && !clear(foot, from, road[0]!)) {
+    const back = yield* seek(r, from, road[0]!, r.ground(...road[0]!) === 'b', MOST, onRoad);
+    if (!back) return { path: [], whole: false };
+    lead = back; start = back.at(-1)!; road = r.route(start, to); yield;
+  }
+  if (!away) return { path: [...lead, ...along(road), to], whole: true };
+  const out = yield* seek(r, to, road.at(-1)!, wet, MOST, onRoad), stop = { path: [...lead, ...along(road)], whole: false };
+  if (!out) return stop;
+  yield;
+  const gate = out.at(-1)!, way = r.route(start, gate);
+  return way.length ? { path: [...lead, ...along(way), ...beside(out.reverse(), to)], whole: true } : stop;
+}
+/** 一口氣算完：測試和不急著畫的地方用 */
+export function wayfoot(r: Realm, from: Pt, to: Pt): Way {
+  const work = wayfinding(r, from, to);
+  for (;;) { const step = work.next(); if (step.done) return step.value; }
+}

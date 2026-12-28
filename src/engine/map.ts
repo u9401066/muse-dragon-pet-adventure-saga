@@ -84,9 +84,14 @@ export function approach(zone: Zone, g: Gate): { tile: [number, number]; end: [n
   return { tile: [Math.floor(end[0] / TILE), Math.floor(end[1] / TILE)], end };
 }
 
-/** 站在這裡，按鈕該給誰。at 給會走動的人目前的位置；skip 是看不到或已安撫的物件 */
-export function nearest(objects: readonly ZoneObject[], gates: readonly Gate[], x: number, y: number, targets: ReadonlySet<string>, skip: (o: ZoneObject) => boolean = () => false, at: (o: ZoneObject) => { x: number; y: number } | undefined = () => undefined): ZoneObject | Gate | null {
-  let best: ZoneObject | Gate | null = null, bestD = 54, goal: ZoneObject | null = null, goalD = 60, door: Gate | null = null, doorD = 0;
+/** 幾像素以內算手邊 */
+const REACH = 54;
+/**
+ * 站在這裡，按鈕該給誰。at 給會走動的人目前的位置；skip 是看不到或已安撫的物件；
+ * seen 是剛剛站在這裡看過的，排到手邊還沒看過的後面；都看過了就照原本的遠近。只排先後，不改每件東西幾步內碰得到；門和任務目標不受影響。
+ */
+export function nearest(objects: readonly ZoneObject[], gates: readonly Gate[], x: number, y: number, targets: ReadonlySet<string>, skip: (o: ZoneObject) => boolean = () => false, at: (o: ZoneObject) => { x: number; y: number } | undefined = () => undefined, seen: (o: ZoneObject) => boolean = () => false): ZoneObject | Gate | null {
+  let best: ZoneObject | Gate | null = null, bestD = Infinity, goal: ZoneObject | null = null, goalD = 60, door: Gate | null = null, doorD = 0;
   for (const g of gates) if (atGate(g, x, y)) { door = g; doorD = Math.hypot(x - g.x, y - g.y); best = g; bestD = g.edge ? 0 : doorD - 20; }
   for (const o of objects) {
     if (skip(o)) continue;
@@ -98,6 +103,8 @@ export function nearest(objects: readonly ZoneObject[], gates: readonly Gate[], 
     if (o.kind === 'npc') d -= 18; // 人站在桌邊時，先和人說話
     // 目標在手邊就先給目標，不會被旁邊的桌椅搶走
     if (targets.has(o.id) && d < goalD) { goal = o; goalD = d; }
+    if (d >= REACH) continue;
+    if (seen(o)) d += REACH;
     if (d < bestD) { best = o; bestD = d; }
   }
   // 門與目標都在手邊：目標就是這扇門，先演劇情；否則看誰近，免得擋住進出

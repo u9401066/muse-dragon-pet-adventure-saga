@@ -5,6 +5,8 @@ type Command = 'in' | 'out' | 'home' | 'fit';
 const bound = (value: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, value));
 const offset = (n: number, sheet: number, frame: number) => sheet <= frame ? (frame - sheet) / 2 : bound(n, frame - sheet, 0);
 const span = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
+/** 地圖縮小時，手指離兩個圖示的距離只差這麼多像素，就分不出想點哪一個 */
+const CLOSE = 4;
 
 /** 同一張圖。地標仍用百分比定位，只有紙張變大，觸控區和字不跟著放大。 */
 export function ZoomSheet({ children, me, size, kmPerUnit, onRead, focus }: {
@@ -94,22 +96,29 @@ export function ZoomSheet({ children, me, size, kmPerUnit, onRead, focus }: {
       // 全圖上的按鈕仍保持 44 像素。兩個按鈕重疊時，選手指最靠近的地點。
       const tapped = (e.target as Element).closest('button.stop');
       if (!tapped) return;
-      // 手機可能把圈外的觸點吸到城鎮。讀圖時用原本落指的位置，保留圈內 44 像素。
-      const original=read.current && (e as PointerEvent).pointerType==='touch';
+      // 手機會把觸點吸到最上面那顆按鈕的中心，擠在一起時就選到別的。一律用手指真正落下的位置，保留圈內 44 像素。
+      const original=(e as PointerEvent).pointerType==='touch';
       const frame=box.getBoundingClientRect();
       const px=original ? frame.left+start.x : e.clientX, py=original ? frame.top+start.y : e.clientY;
-      let nearest = tapped, best = Infinity;
+      let nearest = tapped, best = Infinity, rival: Element | null = null, second = Infinity;
       for (const option of Array.from(page.querySelectorAll<HTMLButtonElement>('button.stop'))) {
         const r = option.getBoundingClientRect();
         if (px < r.left || px > r.right || py < r.top || py > r.bottom) continue;
         const d = Math.hypot(px - r.left - r.width / 2, py - r.top - r.height / 2);
-        if (d < best) { best = d; nearest = option; }
+        if (d < best) { rival = nearest; second = best; best = d; nearest = option; } else if (d < second) { rival = option; second = d; }
       }
-      if(original && best===Infinity) {
+      if(read.current && original && best===Infinity) {
         e.stopPropagation();
         const r=page.getBoundingClientRect();
         if(px>=r.left && px<=r.right && py>=r.top && py<=r.bottom)
           read.current?.((px-r.left)*w/r.width,(py-r.top)*h/r.height);
+        return;
+      }
+      // 矮的手機看整張圖時，小圖會疊在一起。分不出是哪一隻，就先在手指這裡放大，再點一次
+      const roomy = limit(800 / w);
+      if (zoom < roomy - .01 && second - best < CLOSE && [nearest, rival!].some(o => o.matches('.foe-pin'))) {
+        e.stopPropagation();
+        change(roomy / zoom, { x: px - frame.left, y: py - frame.top });
         return;
       }
       if (nearest !== tapped) { e.stopPropagation(); (nearest as HTMLButtonElement).click(); }

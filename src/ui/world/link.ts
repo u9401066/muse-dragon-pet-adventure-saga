@@ -26,6 +26,8 @@ export interface LinkEvents {
   sighting: (key: string, x: number, y: number) => void;
   ferry: (offer: Passage) => void;
   guiding: (active: boolean) => void;
+  /** 大地圖上沿著路走到底了；半路停下來的不算 */
+  came: () => void;
   near: (o: Near | null) => void;
   /** 走進一個地方：地名與題辭 */
   arrive: (p: { name: string; line: string }) => void;
@@ -88,7 +90,7 @@ export const boots = { pace: 0, sight: 0 };
 /** 希爾薇身上的行裝：立牌的名字（world/props.ts）；圖還沒到時畫面沿用平常的盔甲 */
 export const attire = { suit: 'sylvie', /** 希爾薇這段路不在身邊（src/engine/company.ts） */ away: false, /** 小龍這段路留在別的地方休息 */ resting: false };
 
-const handlers: { [K in keyof LinkEvents]: Set<LinkEvents[K]> } = { sighting: new Set(), ferry: new Set(), guiding: new Set(), near: new Set(), arrive: new Set(), tread: new Set(), place: new Set(), spot: new Set(), mark: new Set(), travel: new Set(), blocked: new Set(), fps: new Set(), lost: new Set(), step: new Set(), hint: new Set(), toll: new Set(), meet: new Set(), chase: new Set(), friend: new Set(), cue: new Set() };
+const handlers: { [K in keyof LinkEvents]: Set<LinkEvents[K]> } = { sighting: new Set(), ferry: new Set(), guiding: new Set(), came: new Set(), near: new Set(), arrive: new Set(), tread: new Set(), place: new Set(), spot: new Set(), mark: new Set(), travel: new Set(), blocked: new Set(), fps: new Set(), lost: new Set(), step: new Set(), hint: new Set(), toll: new Set(), meet: new Set(), chase: new Set(), friend: new Set(), cue: new Set() };
 
 export function on<K extends keyof LinkEvents>(key: K, fn: LinkEvents[K]): () => void {
   handlers[key].add(fn);
