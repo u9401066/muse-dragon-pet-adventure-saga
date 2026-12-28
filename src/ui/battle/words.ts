@@ -1,7 +1,7 @@
 /** 戰鬥裡不碰畫面的判斷：規則借用、這一題的秒數、預告與夥伴說的話。純函式，由 tests/battle-words.smoke.ts 守住 */
 import { gentleName } from '../../../assets/gentle/display.ts';
 import type { Foe, Question } from '../../content/schema.ts';
-import { canUse, cast, costOf, equippedTime, PLAYER_HP, verseDone, type Duel, type Intent, type opening, type Skill } from '../../engine/duel.ts';
+import { canUse, cast, charged, costOf, equippedTime, PLAYER_HP, verseDone, type Duel, type Intent, type opening, type Skill } from '../../engine/duel.ts';
 import { HAND } from '../../engine/duel-hand.ts';
 import { timeLimit } from '../../engine/foe.ts';
 import type { Hand } from '../../engine/hands-core.ts';
@@ -61,9 +61,11 @@ export function adviceText({ ended, ordered, playing, move, waits, finishing, en
   return waits ?? '這回先存星星';
 }
 
-/** 技能按鈕上的小字：要幾顆星、打幾點。several 是有好幾種龍息可以挑，還說不準 */
+/** 技能按鈕上的小字：要幾顆星、打幾點。several 是有好幾種龍息可以挑，還說不準。加強的守護還一顆星，等於不用錢 */
 export function priceText(duel: Duel, skill: Skill, rules: Rules, several: boolean): string {
   if (skill === 'guard' && duel.shield) return '盾已立好';
+  if (skill === 'guard' && duel.acted) return '答完再立';
+  if (skill === 'guard' && charged(duel) && canUse(duel, skill)) return '這次不用星星';
   const cost = '★' + costOf(duel.team, skill);
   if (!canUse(duel, skill) || skill === 'guard' || (skill === 'breath' && several)) return cost;
   return `${cost} · ${cast(duel, skill, rules).dealt}點`;

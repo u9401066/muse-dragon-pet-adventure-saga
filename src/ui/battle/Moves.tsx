@@ -35,7 +35,7 @@ function skillRow({ round, moves: { enhanced, spells, use, forward } }: Bout) {
       const book = id === 'breath' && several;
       return <button key={id} type="button" className={`skill ${id}`} disabled={playing || !canUse(duel, id)} aria-expanded={book ? casting : undefined}
         onClick={() => (book ? setCasting(!casting) : use(id))}>{casting && id === 'breath' ? '收起' : name}<small>{priceText(duel, id, rules, several)}</small>
-        {enhanced && !casting && !(id === 'guard' && duel.shield) && <em>{id === 'guard' ? '還 1 星' : '最多加 ' + CHAIN[id]}</em>}</button>;
+        {enhanced && !casting && id !== 'guard' && <em>最多加 {CHAIN[id]}</em>}</button>;
     })}
     {picked !== null && <button type="button" className="go" disabled={playing} onClick={forward}>{ended ? '繼續' : '下一題'}</button>}
   </div>;

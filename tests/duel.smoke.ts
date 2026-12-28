@@ -14,7 +14,7 @@ import { describe, expect, test } from 'bun:test';
 import { existsSync, readFileSync } from 'node:fs';
 import { KIDS, measure, table, TEAMS } from '../scripts/balance.ts';
 import { foeFileSchema, itemFileSchema, kingdomSchema, questionFileSchema } from '../src/content/schema.ts';
-import { answer, heal, equippedTime, hintChoice, callName, steady, canCall, tilesOf, canUse, cast, clueOf, opening, draw, mixedDraw, inscriptionOf, intentOf, NEW_TEAM, newDuel, stopsOf, verseDone, shuffleChoices, spellPower, spellsOf, type Team, timeout } from '../src/engine/duel.ts';
+import { answer, CHAIN, type Duel, MAX_STARS, heal, equippedTime, hintChoice, callName, steady, canCall, tilesOf, canUse, cast, clueOf, opening, draw, mixedDraw, inscriptionOf, intentOf, NEW_TEAM, newDuel, stopsOf, verseDone, shuffleChoices, spellPower, spellsOf, type Team, timeout } from '../src/engine/duel.ts';
 import { surveyQuestion } from '../src/engine/survey.ts';
 import { bladeClip, ACTOR_ART, HEIGHT, FOES, foeSkin, FOE_FRAMES, battleBackdrop, battleScale, foeMeasure, bodyPiece, suitOf, suitPoses, lookTextures, dragonArt, mountOf, outfitFromPerks, wardrobe, wornItems } from '../src/ui/battle-art.ts';
 import { NO_PERKS, perksOf } from '../src/engine/gear.ts';
@@ -582,9 +582,12 @@ test('技能樹學到的本事，戰鬥裡真的有用', () => {
   const combo = (arts: string[]) => canUse({ ...newDuel(500, team(...arts)), stars: 4 }, 'combo');
   expect([combo([]), combo(['full-moon'])]).toEqual([false, true]);
   const guard = { ...newDuel(500, team('shield-wall')), shield: true };
-  expect([timeout(guard, foe).next.stars, callName(guard, '錯', '對', foe).next.stars]).toEqual([1, 1]);
+  expect([timeout(guard, foe).next.stars, callName(guard, '錯', '對', foe).next.stars]).toEqual([1, 0]);
   // 立盾只要一顆星：一顆也沒有還答錯，擋下來也不會剩一顆。不然一直答錯、一直立盾，永遠不會受傷
   expect([0, 1, 2, 5].map((stars) => { const r = answer({ ...guard, stars }, false, q, foe, 0); return [r.blocked, r.next.stars]; })).toEqual([[true, 0], [true, 1], [true, 2], [true, 5]]);
+  // 牠這一題已經出過手，就等答完再立；蓄力那一題沒有出手，沙漏漏完還是可以立
+  const late = timeout({ ...guard, stars: 2 }, foe).next, waiting = timeout({ ...guard, shield: false, turn: 1, stars: 2 }, foe).next;
+  expect([canUse(late, 'guard'), canUse(answer(late, true, q, foe, 0).next, 'guard'), canUse(waiting, 'guard')]).toEqual([false, true, true]);
   const slip = (arts: string[]) => { const d = answer({ ...newDuel(500, team(...arts)), streak: 4, answered: 4, correct: 4 }, false, q, foe, 0).next; return [d.streak, answer({ ...d, turn: 0 }, false, q, foe, 0).next.streak]; };
   expect([slip([]), slip(['try-again'])]).toEqual([[0, 0], [4, 0]]);
   const gift = (kind: Foe['kind'], ...arts: string[]) => cast({ ...newDuel(500, team(...arts)), hp: 50, stars: 3 }, 'breath', { period: 3, kind });
@@ -594,6 +597,17 @@ test('技能樹學到的本事，戰鬥裡真的有用', () => {
   expect(timeout(gift('sea', 'ice-1', 'ice-2').next, foe).taken).toBe(5);
   expect(answer(gift('stone', 'fire-1', 'fire-2').next, true, q, foe, 0).burnt).toBe(9);
   expect(gateOf({ ...defaultSave('小米', 3), dragon: { ...defaultSave('小米', 3).dragon, xp: xpAt(40), arts: ['fire-1', 'fire-2'], essence: { fire: 299 } } }, 'dragon', 'fire-3')).toBe('breath');
+});
+
+test('一題都沒答對，再怎麼立盾，體力最後都會歸零', () => {
+  const foe = { period: 3, power: 10 }, q = { difficulty: 1 as const }, raise = (d: Duel) => cast(d, 'guard', foe).next;
+  const wait = (d: Duel) => raise(timeout(raise(d), foe).next), wrong = (d: Duel) => answer(d, false, q, foe, 0).next, shout = (d: Duel) => callName(raise(d), '錯', '對', foe).next;
+  const ways: Record<string, (d: Duel) => Duel> = { 先立盾再答錯: (d) => wrong(raise(d)), 等沙漏漏完再答錯: (d) => wrong(wait(d)), 一直喊錯名字: shout, 等沙漏漏完再喊錯: (d) => shout(wait(d)), 全部混著來: (d) => wrong(shout(wait(d))) };
+  for (const [name, way] of Object.entries(ways)) for (const stars of [0, 1, MAX_STARS]) for (const chain of [0, CHAIN.need]) {
+    let d: Duel = { ...newDuel(500, { ...NEW_TEAM, arts: ['shield-wall'] }), stars, chain }, n = 0;
+    while (d.hp > 0 && n < 60) { d = way(d); n++; }
+    expect([name, stars, chain, d.hp]).toEqual([name, stars, chain, 0]);
+  }
 });
 
 describe('龍的法術', () => {

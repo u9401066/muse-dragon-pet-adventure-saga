@@ -230,7 +230,8 @@ export function timeout(d: Duel, foe: Rules): Outcome {
   return { dealt: 0, ...foeActs(d, foe, opening(d, foe)) };
 }
 
-export const canUse = (d: Duel, skill: Skill): boolean => d.foeHp > 0 && d.hp > 0 && d.stars >= costOf(d.team, skill) && !(skill === 'guard' && d.shield);
+/** 盾還立著，或沙漏漏完、牠這一題已經出過手，就不能立盾；答完就可以。不然同一題一擋再擋，永遠不會受傷 */
+export const canUse = (d: Duel, skill: Skill): boolean => d.foeHp > 0 && d.hp > 0 && d.stars >= costOf(d.team, skill) && !(skill === 'guard' && (d.shield || d.acted));
 
 /** 對手缺的那種氣息，龍天生就吐得出來；學會法術以後，別的氣息也能用 */
 export const spellsOf = (team: Pick<Team, 'arts'>, lacks: Breath): Breath[] => [lacks, ...BREATHS.filter((b) => b !== lacks && rankOf(team.arts, b) > 0)];
@@ -322,10 +323,10 @@ export function tilesOf(text: string, foeHp: number, max: number, others: readon
   const extra = Array.from({ length: Math.min(DECOYS, spare.length) }, () => spare.splice(Math.floor(rnd() * spare.length), 1)[0]!);
   return [...missing, ...extra].map((c) => [rnd(), c] as const).sort((a, b) => a[0] - b[0]).map(([, c]) => c);
 }
-/** 全部喊對，牠立刻想起自己是誰；錯一個字就直接挨一擊，只有立好的護盾擋得住 */
+/** 全部喊對，牠立刻想起自己是誰；錯一個字就直接挨一擊，只有立好的護盾擋得住。這樣擋下的不還星，不然可以一直亂猜 */
 export function callName(d: Duel, said: string, text: string, foe: Pick<Rules, 'power'>): Outcome & { right: boolean } {
   if (said === text) return { right: true, next: { ...d, foeHp: 0 }, dealt: d.foeHp, taken: 0, blocked: false };
-  if (d.shield) return { right: false, next: blocked(d), dealt: 0, taken: 0, blocked: true };
+  if (d.shield) return { right: false, next: { ...d, shield: false }, dealt: 0, taken: 0, blocked: true };
   return { right: false, ...hurt(d, foe.power * cold(d)), dealt: 0, blocked: false };
 }
 

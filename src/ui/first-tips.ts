@@ -6,7 +6,7 @@ import { intentOf } from '../engine/duel.ts';
 export interface Tip { id: 'warn' | 'name' | 'star'; who: 'sylvie' | 'dragon'; text: string }
 /** 紅色預告過了就看不到，所以排最前面 */
 export const TIPS: readonly Tip[] = [
-  { id: 'warn', who: 'sylvie', text: '紅字是牠要用力了。有一顆星，我就能擋住。' },
+  { id: 'warn', who: 'sylvie', text: '紅牌子是牠要用力了。留一顆星用「守護」，我就能擋住。' },
   { id: 'name', who: 'sylvie', text: '看，牠的名字亮了。答對越多，亮越多字。' },
   { id: 'star', who: 'dragon', text: '答對就有星星！三顆，我就能噴一大口氣。' },
 ];

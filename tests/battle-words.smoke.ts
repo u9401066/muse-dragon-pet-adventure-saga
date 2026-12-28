@@ -65,6 +65,8 @@ test('技能的小字：星星夠了才寫幾點，龍息有得挑就先不寫',
   expect(priceText(full, 'breath', wyvern, true)).toBe('★3');
   expect(priceText(full, 'combo', wyvern, true)).toMatch(/^★5 · \d+點$/);
   expect([priceText(full, 'guard', wyvern, false), priceText({ ...full, shield: true }, 'guard', wyvern, false)]).toEqual(['★1', '盾已立好']);
+  // 牠這一題出過手了，要等答完；連對三題的加強會還一顆，等於不用錢，可是一顆也沒有的時候還是按不下去
+  expect([{ acted: true }, { chain: 3 }, { chain: 3, stars: 0 }].map((more) => priceText({ ...full, ...more }, 'guard', wyvern, false))).toEqual(['答完再立', '這次不用星星', '★1']);
 });
 test('一場得到的東西一直加上去，升到幾級以最後一次為準', () => {
   const one = addGains(NOTHING, { xp: 5, berries: 1, coins: 2, level: null, items: ['a'] } as never), two = addGains(one, { xp: 3, berries: 0, coins: 4, level: 7, items: ['b'] } as never);
@@ -84,5 +86,5 @@ test('故事裡的真名一句一句念；輸過就少一句，練習與分段�
 
 test('說到立盾要幾顆星的句子，跟真正扣的一樣多', () => {
   const read = (f: string) => readFileSync(`${import.meta.dir}/../src/ui/${f}`, 'utf8'), n = ' 一兩三四五'[COST.guard]!;
-  for (const [file, line] of [['first-tips.ts', `有${n}顆星，我就能擋住`], ['Campfire.tsx', `留${n}顆星，先擋一次`], ['Campfire.tsx', `下次留${n}顆星，先立盾`], ['Guide.tsx', `${COST.guard} 顆星立盾`]] as const) expect([file, read(file).includes(line)]).toEqual([file, true]);
+  for (const [file, line] of [['first-tips.ts', `留${n}顆星用「守護」，我就能擋住`], ['Campfire.tsx', `留${n}顆星，先擋一次`], ['Campfire.tsx', `下次留${n}顆星，先立盾`], ['Guide.tsx', `${COST.guard} 顆星用「守護」立盾`]] as const) expect([file, read(file).includes(line)]).toEqual([file, true]);
 });

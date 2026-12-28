@@ -12,6 +12,7 @@ import '../src/ui/packs-all.ts';
 import { objectsOf } from '../src/engine/map.ts';
 import { viewOf } from '../src/ui/aims.ts';
 import { Retelling } from '../src/ui/Retelling.tsx';
+import { StoryPanel } from '../src/ui/StoryPanel.tsx';
 import { BACK, BLANK, forgottenIn, her, memory, SHUT, veil } from '../src/ui/knight.ts';
 
 const end = { type: 'ending', endingId: 'e1', title: '完', entry: '字'.repeat(50) };
@@ -71,6 +72,13 @@ test('望海鏡：先喚名才看得見塔；舊存檔停在哪一格，都走�
   const walk = on('d18'), call = nodes.d18b!;
   expect([call.type, 'show' in call && call.show, 'answer' in call && call.answer]).toEqual(['recall', 'lookout', '望海鏡']);
   expect(walk.indexOf('d18b')).toBeLessThan(walk.indexOf('d19'));
+});
+test('望海鏡：走到喚名那一格，先看見起霧的鏡片，還看不到名字', () => {
+  const story = scriptOf('m3-ship-that-waits'), none = () => undefined;
+  const page = renderToStaticMarkup(h(StoryPanel, { story, at: 'd18b', hear: false, finder: '', holds: () => false, told: () => [{ id: 'd18a' }] as never, onLeave: none, onAt: none, onAnswer: none, onBattle: none, onFlag: none, onGrade: none, onStop: none, onShut: none, onEnding: none }));
+  expect(page).toContain('小山丘上的大鏡筒');
+  expect(page.match(/>喚名</g)).toHaveLength(1);
+  expect(page).not.toContain('望海鏡');
 });
 test('名字還沒填完，往回看不會先印出答案；填完以後照樣看得到', () => {
   const story = scriptOf('m3-ship-that-waits');

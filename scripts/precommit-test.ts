@@ -69,6 +69,9 @@ const RULES: Rule[] = [
   { pattern: /^(assets\/runtime\/capacity|scripts\/art-packs|src\/ui\/(Lineage|useBattle|world\/index))/, label: '圖包與戰鬥貼圖', tests: ['./assets/runtime/capacity/capacity.smoke.ts', './tests/packs.smoke.ts'] },
   { pattern: /^(src\/engine\/retell|src\/ui\/(Novel|Retelling|StoryPanel|Telling|sprites|useTravel)|src\/content\/(story|quests|roads|schema)|scripts\/(stretches|volume)|tests\/(retell|faces))/, label: '連讀頁與往回看', tests: ['./tests/retell.smoke.ts', './tests/faces.smoke.ts'] },
   { pattern: /^(src\/engine\/(retell|quest)|src\/content\/(schema|quests\/m7-(beds-and-boats|before-daybreak|open-granary|last-shift))|tests\/relive)/, label: '重演灰渡那一夜', tests: ['./tests/relive.smoke.ts'] },
+  // 立盾要幾顆星、按鈕叫什麼，寫在這三個檔的句子裡；測試讀檔比對
+  { pattern: /^src\/ui\/(first-tips|Campfire|Guide)/, label: '說到立盾的句子', tests: ['./tests/battle-words.smoke.ts'] },
+  { pattern: /^(src\/(content\/quests\/m3-ship-that-waits|engine\/retell|ui\/(Retelling|LookoutCall|LookoutSlip|StoryPanel|Coda|knight))|tests\/coda)/, label: '填回名字與望海鏡', tests: ['./tests/coda.smoke.ts'] },
   // 新對手要先登記替身；出題、插圖與戰鬥畫面變動時，也要確認安心顯示照樣能用
   { pattern: /^(assets\/(gentle\/|foes\/gentle-|scenes\/|battle\/masters\/|runtime\/capacity\/battle)|src\/content\/(foes|story\/|quests\/|roads\/)|src\/engine\/(duel\.ts|hearts|regalia)|src\/ui\/(art|avatars|battle-art|battle\/|BattlePanel|content\.ts|world\/(foe-map|ZoneScene|BattleScene)))/, label: '安心顯示', tests: ['gentle', 'review', 'trials', 'world'].map((n) => `./assets/gentle/${n}.smoke.ts`) },
   { pattern: /^(assets\/(map\/(atlas|kingdom048|route-depth|town048|folk066)|maps\/station-fit|runtime\/paintPause)|src\/ui\/world|src\/content\/maps)[/.]/, label: '分段鋪地與鎮民巡路', tests: ['./assets/map/atlas/fogUpload.smoke.ts', './assets/map/atlas/mist-start.smoke.ts', './assets/map/kingdom048/ripples.smoke.ts', './assets/map/kingdom048/segments.smoke.ts', './assets/map/route-depth/steps.smoke.ts', './assets/map/town048/floor.smoke.ts', './assets/maps/station-fit/frame.smoke.ts', './assets/map/folk066/patrol.smoke.ts', './assets/map/town-life/layout.smoke.ts', './assets/items/checks/exploration.smoke.ts'] },
@@ -108,7 +111,7 @@ const RULES: Rule[] = [
 ];
 
 /** 還沒登記在哪條規則裡、只有改到測試本身才會跑的。只可以變少：登記好就從這裡拿掉 */
-const LOOSE = new Set(`bank chart check-quests closing coda company crest curriculum docs ferry-motion finds folk gait hearts layout notes
+const LOOSE = new Set(`bank chart check-quests closing company crest curriculum docs ferry-motion finds folk gait hearts layout notes
   plots reach react road sky study trigger voice`.split(/\s+/));
 /** tests/ 裡沒有登記的測試：沒有登記，改壞了也沒有人知道 */
 const listed = new Set(RULES.flatMap((r) => r.tests));

@@ -43,7 +43,7 @@ export function useMoves({ foe, command, growth: { name: pet } }: BattleProps, r
     switch (skill) {
       case 'guard':
         scene.guard(enhanced); show(r.next);
-        round.setNote((team.solo ? `你舉起鍋蓋，擋在${pet}前面，能擋下一次攻擊。` : '希爾薇舉盾護住龍，能擋下一次攻擊。') + (enhanced ? '拿回 1 顆星。' : ''));
+        round.setNote((team.solo ? `你舉起鍋蓋，擋在${pet}前面，能擋下一次攻擊。` : '希爾薇舉盾護住龍，能擋下一次攻擊。') + (enhanced ? '這次沒有用掉星星。' : ''));
         break;
       case 'breath': {
         const preview = forecast(duel, rules, air);
