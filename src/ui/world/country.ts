@@ -1,3 +1,4 @@
+import { trackKingdom } from '../../../assets/runtime/monitor.ts';
 import { outlook } from './ridgeline.ts';
 import { decks } from '../../../assets/map/crossings070/deck.ts';
 import { inkedCanvas, lettered, mapFont } from './lettering.ts';
@@ -105,7 +106,7 @@ export class Country {
   private area?: number;
   private lastView?: { x: number; y: number };
   private resumeTile = () => this.draft.resume();
-  private groves = new Map<string, Image[]>();
+  private groves = new Map<string, { images:Image[]; release:(()=>void)[] }>();
   private span = 0;
   private wanted = new Set<Fixture>();
   readonly paths: TownPaths;
@@ -124,18 +125,17 @@ export class Country {
     }, fixture ? src.width * src.height * 4 : 0);
   }
 
-  constructor(private scene: Phaser.Scene, private realm: Realm, art: Art, tales: () => readonly Tale[], marks: readonly Mark[], private still: boolean, private density: number, party: ConstructorParameters<typeof Sight>[1], private shadows: Shadows, first?: Ground) {
+  constructor(private scene: Phaser.Scene, private realm: Realm, private art: Art, tales: () => readonly Tale[], marks: readonly Mark[], private still: boolean, private density: number, party: ConstructorParameters<typeof Sight>[1], private shadows: Shadows, first?: Ground) {
     this.relief = new Relief(realm, TILE, reliefWeight);
     this.sight = new Sight(scene, party);
     this.paths = new TownPaths(realm);
     this.ground = first ?? new Ground(realm, art);
-    // 地面與岸線由 Ground 直接取原圖烘製，不必再放一份到 Phaser。
-    for (const [k, img] of Object.entries(art)) {
-      const id = 'land-' + k;
-      if (/^(range-|ground-)/.test(k) || scene.textures.exists(id)) continue;
-      scene.textures.addImage(id, img);
-      this.own(id);
-    }
+    // 地面烘焙只用原圖，樹石也等真正出現在視野附近才上傳。
+    const untrack = trackKingdom(()=>({
+      ...this.local.snapshot(), soilTiles:this.tiles.size, groves:this.groves.size,
+      pending:this.pending.size, rawRGBA:Object.values(art).reduce((sum,img)=>sum+img.naturalWidth*img.naturalHeight*4,0),
+    }));
+    if (untrack) scene.events.once('shutdown', untrack);
     for (const key of new Set([...LOOK.flatMap(l => l.trees), 'fir-snow','crag','snow-rock','cypress','basalt'])) {
       const tree = art[key];
       if (tree?.height) this.span = Math.max(this.span, 122 * tree.width / tree.height + 8);
@@ -284,6 +284,7 @@ export class Country {
   private plant = (key: string): void => {
     const [i, j] = key.split('/').map(Number) as [number, number], { scene } = this;
     const shades:Image[] = [];
+    const used = new Set<string>(), release:(()=>void)[]=[];
     const growth = this.layout.get(key, () => {
       const nearby = this.fixtures.filter(f => Math.abs(f.x-(i+.5)*TILE) < TILE/2 + 540 && Math.abs(f.y-(j+.5)*TILE) < TILE/2 + 330);
       return this.ground.scatter(i, j).filter(g => {
@@ -303,14 +304,27 @@ export class Country {
         this.animals.set(animal,watchAnimal(animal,shade,g,this.still,()=>this.inhabit(animal,g,url)));
         return animal;
       }
-      const tree = scene.add.image(g.x, y, `land-${g.key}`).setOrigin(0.5, 0.97).setDepth(g.y).setFlipX(g.flip).setDisplaySize(g.w, g.h);
+      const id = `land-${g.key}`;
+      // 以一片林地為單位借圖。同種樹只記一次，跨磚共用直到最後一塊退場。
+      if (!used.has(id)) {
+        if (!scene.textures.exists(id)) {
+          const img = this.art[g.key];
+          if (!img?.naturalWidth) return;
+          scene.textures.addImage(id,img);
+          this.own(id,true);
+        }
+        const leave = this.local.use(id);
+        if (leave) release.push(leave);
+        used.add(id);
+      }
+      const tree = scene.add.image(g.x, y, id).setOrigin(0.5, 0.97).setDepth(g.y).setFlipX(g.flip).setDisplaySize(g.w, g.h);
       if (lowPlant(g.key)) return tree.setDepth(-6);
       shades.push(footShade(scene,g.w*.8).setPosition(g.x,y-2).setDepth(-5).setAlpha(.8));
       tree.setData('sway', /camphor|cypress|fern|rain|taiwania|fir/.test(g.key) ? sample(Math.round(g.x), Math.round(g.y), 3) * 6 : null);
       if (g.h > 52 && reliefWeight(this.realm, g.x, g.y) > .1) this.shadows.track(tree, 'tree');
       return tree;
     });
-    this.groves.set(key, growth.concat(shades));
+    this.groves.set(key, {images:growth.filter((g):g is Image=>!!g).concat(shades),release});
   };
   private drop(key: string): void {
     const t = this.tiles.get(key); if (!t) return;
@@ -330,11 +344,15 @@ export class Country {
     for (const k of canopy(box, this.span, TILE)) if (!this.groves.has(k)) this.plant(k);
     const roots = new Set(canopy(box, this.span, TILE, 256));
     for (const [key, trees] of this.groves) if (!roots.has(key)) {
-      trees.forEach(g => g.destroy()); this.groves.delete(key);
+      trees.images.forEach(g => g.destroy());
+      for (const leave of trees.release) leave();
+      this.groves.delete(key);
     }
     for (const k of groundKeys(x, y, w, h, 80, TILE)) if (!this.tiles.has(k)) this.draft.finish(k);
     // 每次查視野時，地磚和一整排樹可能同時要補。保留必畫範圍，外圍改分幀準備。
-    const plan = groundPlan(x, y, w, h, TILE, this.tiles, this.lastView);
+    // 小視窗只保留一磚的折返餘裕，仍涵蓋 330 預繪帶和另外 96 像素的轉彎緩衝。
+    const keep = Math.min(w,h) <= 620 ? TILE : 800;
+    const plan = groundPlan(x, y, w, h, TILE, this.tiles, this.lastView, keep);
     this.lastView = { x, y };
     this.edge.plan(
       canopy(box, this.span, TILE, 96).filter(k => !this.groves.has(k)),
@@ -402,7 +420,7 @@ export class Country {
         const gate = id === 'relief-castle' ? outside : undefined;
         if (gate) outside = undefined;
         warm = !!gate?.image;
-        const img = gate?.image ?? ((gate && await gate.pending) || await loadImage(f.url));
+        const img = gate?.image ?? this.art[f.key] ?? ((gate && await gate.pending) || await loadImage(f.url));
         if (this.gone || !this.wanted.has(f)) return;
         if (!scene.textures.exists(id)) {
           if (f.way?.tall === null) fixedCanvas(scene.textures, id, boardOf(img));
@@ -469,7 +487,7 @@ export class Country {
     const veil=outlook(view.centerX/S,view.centerY/S).weight;
     const sky=Math.min(.365*view.height,310);
     const dt = Math.min(100,this.scene.game.loop.delta);
-    for (const trees of this.groves.values()) for (const g of trees) {
+    for (const trees of this.groves.values()) for (const g of trees.images) {
       if(g.depth===-6)continue;
       const distance=sky>0?(g.y-view.y)/sky:1;
       const alpha=veil && distance<1 ? 1-veil*smooth((1-distance)/.44) : 1;

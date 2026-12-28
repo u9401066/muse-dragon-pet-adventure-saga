@@ -125,3 +125,15 @@ test('向北走先畫上緣，轉南先畫下緣，兩邊的預備與保留範�
     expect(groundKeys(x,y,w,h,1400,512).filter(plan.keep)).toEqual(groundKeys(x,y,w,h,800,512));
   }
 });
+
+test('手機折返帶涵蓋整個轉彎緩衝，遠處舊地磚可以提早釋放',()=>{
+  const loaded=new Map<string,boolean>();
+  for (const x of [0,230,516,-478]) {
+    const plan=groundPlan(x,40,390,844,512,loaded,undefined,512);
+    const large=groundPlan(x,40,390,844,512,loaded);
+    const keys=groundKeys(x,40,390,844,900,512);
+    expect(keys.filter(plan.buffer).every(plan.keep)).toBeTrue();
+    expect(keys.filter(plan.keep).length).toBeLessThan(keys.filter(large.keep).length);
+    expect(plan.queue).toEqual(large.queue);
+  }
+});
