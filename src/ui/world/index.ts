@@ -44,7 +44,7 @@ export class World {
   private readonly battleImages = new BattleImages();
   /** 戰鬥前所在的場景，結束後回到原地 */
   private place: 'kingdom' | 'zone' | null = 'kingdom';
-  private basics: Promise<unknown> = Promise.resolve();
+  private basics?: Promise<unknown>;
   private readonly nap: Nap;
   /** 地圖畫好的時候是哪一種；和現在的設定不同就要重畫 */
   private drew = still();
@@ -58,7 +58,6 @@ export class World {
       // 安心顯示的替身隨時可能換上，先備著；其他失名者走進那一區才載
       [gentleBody(''), ink(gentleBody(''))!],
     ];
-    const drawn = [...['pin-main', 'pin-quest'].map((k) => [`icon-${k}`, ICON[k]] as const), ...Object.entries(LIFE).map(([k, url]) => [`life-${k}`, url] as const)];
     const images = await Promise.all(art.map(async ([key, svg]) => [key, await loadImage(dataUri(svg)).catch(() => null)] as const));
     const game = new Phaser.Game({
       type: Phaser.AUTO, parent, backgroundColor: '#ecdcb4', banner: false,
@@ -84,10 +83,16 @@ export class World {
       clearTimeout(gone); wait();
     });
     game.canvas.addEventListener('webglcontextrestored', () => { clearTimeout(gone); world.stir(); });
-    // 圖還在路上也先讓孩子翻開書；走進地區以前（prepare）再等它們到齊
-    world.basics = Promise.all([world.sheets(partySheets()),
-      ...drawn.map(async ([key, url]) => { const img = url ? await loadImage(url).catch(() => null) : null; if (img && !game.textures.exists(key)) game.textures.addImage(key, img); })]);
     return world;
+  }
+  /** 翻開存檔才需要隊伍、動物與任務圖示。讀小說和看封面不佔用這批貼圖。 */
+  private prepareParty() {
+    if (this.basics) return this.basics;
+    const game = this.game;
+    const drawn = [...['pin-main', 'pin-quest'].map((k) => [`icon-${k}`, ICON[k]] as const), ...Object.entries(LIFE).map(([k, url]) => [`life-${k}`, url] as const)];
+    return (this.basics = Promise.all([this.sheets(partySheets()),
+      ...drawn.map(async ([key, url]) => { const img = url ? await loadImage(url).catch(() => null) : null; if (img && !game.textures.exists(key)) game.textures.addImage(key, img); })])
+      .catch((e: unknown) => { delete this.basics; throw e; }));
   }
   /** 有沒有東西蓋著地圖。戰鬥和路旁的影子不算 */
   cover(on: boolean): void { this.nap.cover(on); }
@@ -138,7 +143,7 @@ export class World {
     const tiles = this.sheets(keys.filter(k => k.startsWith('ground-')), true);
     const base = this.zoneScene.prepareFloor(zone, tiles);
     const thumbs = this.thumbs(sprites, zone);
-    await Promise.all([this.basics, this.inks(lost), tiles, base, this.sheets(keys.filter(k => !k.startsWith('ground-')), true)]);
+    await Promise.all([this.prepareParty(), this.inks(lost), tiles, base, this.sheets(keys.filter(k => !k.startsWith('ground-')), true)]);
     // 差一點點就再等一下；網路慢就先進場，用墨線圖墊著
     await Promise.race([thumbs, new Promise((ok) => setTimeout(ok, 400))]);
   }
