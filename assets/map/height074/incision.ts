@@ -1,3 +1,4 @@
+import { drainage } from './runoff.ts';
 import { alphabet, incision } from '../../../src/engine/landform/incision.ts';
 import { realm } from '../../../src/ui/realm.ts';
 import { heights } from '../../../src/engine/landform/index.ts';
@@ -66,6 +67,13 @@ for(let j=0;j<640;j++){
     depths[p]=Math.round(depth/3)*3;
   }
 }
+function reduceDepth(p:number,w:number){
+  const center=Math.floor(p/(2*w))*cols+Math.floor(p%w/2);
+  for(let j=-1;j<=2;j++)for(let i=-1;i<=2;i++){
+    const k=center+j*cols+i;
+    depths[k]=Math.floor(depths[k]!*.22)*3;
+  }
+}
 // 每格 250 公尺及其錯開半格的格點各驗一次。溝尾若成了新的窪地，
 // 在附近四個內插格的範圍內縮短切深，再檢查上游是否仍有出口。
 for(const offset of [.5,0]){
@@ -91,16 +99,39 @@ for(const offset of [.5,0]){
       if(surface[p]===initial[p])continue;
       if(neighbours.some(d=>surface[p+d]!<surface[p]!-.1))continue;
       count++;
-      const center=Math.floor(p/2400)*cols+Math.floor(p%1200/2);
-      for(let dj=-1;dj<=2;dj++)for(let di=-1;di<=2;di++){
-        const k=center+dj*cols+di;
-        depths[k]=Math.floor(depths[k]!*.22)*3;
-      }
+      reduceDepth(p,1200);
     }
     if(!count)break;
     if(pass===29)throw Error('尚有未排出的沖溝 '+count);
   }
 }
+// 坡腳接到既有窪地時，低鄰格未必能排走水。保留原來的溢流高度，
+// 只讓有一條連續下坡到海、湖或既有水道的格子下切。
+drainage(1,({levels,w})=>{
+  const active:number[]=[],start=new Float64Array(levels.length);
+  for(let p=0;p<levels.length;p++){
+    const x=p%w+.5,y=Math.floor(p/w)+.5;
+    if(!incision(x,y,depths))continue;
+    start[p]=height(x,y);active.push(p);
+  }
+  const surface=levels.slice(), offsets=[1,-1,w-1,w,w+1,-w+1,-w,-w-1];
+  for(let pass=0;pass<40;pass++){
+    let count=0;
+    for(const p of active){
+      const h=start[p]!,cut=incision(p%w+.5,Math.floor(p/w)+.5,depths)*ease((h-180)/220)*ease((4100-h)/300);
+      surface[p]=cut ? Math.round(10*(h-cut)) : levels[p]!;
+    }
+    for(const p of active){
+      if(surface[p]!>=levels[p]!)continue;
+      const lower=offsets.some(d=>surface[p+d]!<surface[p]!);
+      if(lower && Math.round(start[p]!*10)===levels[p])continue;
+      count++;
+      reduceDepth(p,w);
+    }
+    if(!count)break;
+    if(pass===39)throw Error('未能維持原溢流高度');
+  }
+},0,'beforeSpurs');
 const rows:[number,number,string][]=[];
 for(let j=0;j<640;j++){
   let first=0,line='';

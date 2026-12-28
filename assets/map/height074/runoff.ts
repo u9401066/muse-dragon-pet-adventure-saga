@@ -30,7 +30,7 @@ export function toCoast(line: readonly Pt[]) {
   }
   return [...line.slice(0,i),land];
 }
-export function drainage(step = 1, inspect?:(grid:FlowGrid)=>void,saddleDrop=0,surface:"final"|"beforeBrooks"="final") {
+export function drainage(step = 1, inspect?:(grid:FlowGrid)=>void,saddleDrop=0,surface:"final"|"beforeBrooks"|"beforeSpurs"="final") {
   const world=realm(), field=heights(undefined,surface), {elevation}=field;
   const [w,h] = kingdom.size.map(s => s / step) as [number,number];
   const size = w*h, area = (step*unit)**2;

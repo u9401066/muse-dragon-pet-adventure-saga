@@ -1,3 +1,4 @@
+import { incision } from '../../../src/engine/landform/incision.ts';
 import { sixSites } from './six-sites.ts';
 import { heights } from '../../../src/engine/landform/index.ts';
 import { test, expect } from 'bun:test';
@@ -25,6 +26,13 @@ test('全境重算的水路可還原，流域包含直接入湖與入海，舊�
       depth=Math.max(depth,g.levels[y*g.w+x]!/10-field.elevation(x+.5,y+.5));
     }
     expect(depth).toBeLessThan(.1);
+    // 低一格不代表有出口。核對所有新下切處回填到溢流水位時的高度差。
+    let pool=0;
+    for(let p=0;p<g.levels.length;p++){
+      const x=p%g.w+.5,y=Math.floor(p/g.w)+.5;
+      if(incision(x,y)>.11)pool=Math.max(pool,g.levels[p]!/10-field.elevation(x,y));
+    }
+    expect(pool).toBeLessThanOrEqual(.11);
     const data=traceGrid(g);
     expect(data.rows).toEqual(grid);
     expect(data.bySink.every(n=>n>0)).toBe(true);
