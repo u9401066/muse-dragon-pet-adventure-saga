@@ -98,12 +98,15 @@ export function heights(shape:Shape = geography as unknown as Shape):Field {
     const u=(shifted?.[0]??x)/cell-.5,v=(shifted?.[1]??y)/cell-.5,i=Math.floor(u),j=Math.floor(v);
     const row=(k:number)=>cubic(at(i-1,k),at(i,k),at(i+1,k),at(i+2,k),u-i);
     const z=Math.max(0,cubic(row(j-1),row(j),row(j+1),row(j+2),v-j));
-    const base=towerHeight(x,y,impact(x,y,z));
+    // 路塔與海岸山列相鄰，先形成山麓，最後才在內陸留出塔院。
+    const inner=x>944&&y>1204&&x<1026&&y<1286;
+    const raw=impact(x,y,z),base=inner?raw:towerHeight(x,y,raw);
     const ridges=divide(x,y,northernRanges(x,y,base));
     const ground=carve(x,y,gullies(x,y,gorge(x,y,ridges)));
     const shelf=settlementHeight(x,y,outletHeight(x,y,ground));
     const banks=townwater(x,y,basins(x,y,shelf));
-    return cape(x,y,cleft(x,y,cirque(x,y,passes(x,y,easternBed(x,y,banks)))));
+    const rim=cape(x,y,cleft(x,y,cirque(x,y,passes(x,y,easternBed(x,y,banks)))));
+    return inner?towerHeight(x,y,rim):rim;
   }
   const elevation=brookBeds(plain,shape);
   function slope(x:number,y:number) {

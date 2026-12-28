@@ -175,7 +175,9 @@ export class Realm {
       for (let fork = 0; fork < 10; fork++) {
         // 十個路口平均分在四站之間；第 0、3、6、9 個貼近站口，所以各往前挪一點
         const f = (fork + 0.62) / 10.3, leg = min(2, floor(f * 3)), s = region === 4 ? f * total * 0.9 + 6 : marks[leg]! + (marks[leg + 1]! - marks[leg]!) * (f * 3 - leg);
-        const { mouth, end } = this.offshoot(along, s, (region + fork) % 2 ? 1 : -1, region * 73 + fork * 49, spots, region === 0 ? fork : -1);
+        // 〈橋是誰的錯〉從南岸走到支流旁，不能隨大道加長退到乾燥的山腳。
+        const bank=region===3&&fork===9?along.find(([x,y])=>Math.abs(x-984)<.4&&Math.abs(y-1167)<.6):null;
+        const { mouth, end } = bank ? {mouth:bank,end:[991.5,1164.5] as Pt} : this.offshoot(along, s, (region + fork) % 2 ? 1 : -1, region * 73 + fork * 49, spots, region === 0 ? fork : -1);
         spots.push({ region, fork, mouth, at: end });
         trails.push(wind([mouth, [(mouth[0] + end[0]) / 2, (mouth[1] + end[1]) / 2], end], region + fork, 0.12, [mouth, end]));
       }

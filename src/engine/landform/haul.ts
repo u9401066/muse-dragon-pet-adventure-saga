@@ -47,8 +47,15 @@ export function lakeside(base:Pt[]):Pt[]{
 
 // 東橋北面靠舊河原西岸辨向。從原線緩緩彎出，在遺址之前接回，不移動橋頭。
 export function westBank(base:Pt[]):Pt[]{
-  return base.map(([x,y])=>{
+  const road=base.map(([x,y]):Pt=>{
     if(y<=1057||y>=1077||x<870||x>885)return [x,y];
     return [x-1.85*Math.sin(Math.PI*(y-1057)/20)**2,y];
   });
+  // 從牛磨糖坊沿北岸走到窄口，再沿南岸回月牙荒地。兩端保留原有的小站與痕跡。
+  const start=road.findIndex(([x,y])=>x>910&&y>=1131),end=road.findIndex(([x,y])=>x>947&&y>=1189);
+  if(start<0||end<=start)return road;
+  const bend=sample([road[start]!,[918,1134],[924,1135],[940,1134],[962,1127],[982,1123],
+    [995,1124],[1001,1127],[1005,1133],[1006,1140],[1002,1149],[994,1158],
+    [979,1172],[965,1181],[956,1185],road[end]!]);
+  return [...road.slice(0,start),...bend,...road.slice(end+1)];
 }

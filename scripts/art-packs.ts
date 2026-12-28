@@ -1,3 +1,4 @@
+import { borderPosts } from '../src/ui/border-posts.ts';
 import { visits } from '../assets/maps/ways070/visits.ts';
 import { catalog } from '../assets/map/rooms069/catalog.ts';
 import { groupChapters } from '../assets/runtime/capacity/chapters.ts';
@@ -122,6 +123,7 @@ export function artPacks(): Record<string, string[]> {
     if (file) put(suffix === '-stamp' ? 'wood-stamps' : 'stations-' + s.region, resolve(file));
   }
   // 觀察牌：十張不大，跟著同一區的大道走，不必下載整區小站
+  for (const post of borderPosts) put('visits-' + post.region, resolve(post.url));
   for (const v of visits) put('visits-' + v.region, resolve(v.url));
   for (const w of waysides) put('wayside-' + w.region, resolve(WAYSIDE[w.id]!));
   for (const w of past) put('wayside-past', resolve(WAYSIDE[w.id]!));

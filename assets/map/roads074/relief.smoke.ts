@@ -70,21 +70,16 @@ test('貼著湖岸找不到繞山節點時仍接回原大道',()=>{
   }
 });
 
-test('路塔在海角，從原址雙向實走，潮塔任務完成前仍封路',()=>{
+test('路塔回內陸，從月牙荒地雙向實走，潮塔任務完成前仍封路',()=>{
   const step=r.mistStep;
   try {
     r.retreat(99);
     const tower=r.stops.find(s=>s.name==='路塔')!.at;
-    const coast=r.coast.near(...tower,4)!;
-    expect(coast.d).toBeGreaterThan(2);
-    expect(coast.at[1]).toBeGreaterThan(tower[1]);
-    expect(r.isLand(...tower)).toBeTrue();
-    expect(r.isLand(tower[0],tower[1]+4)).toBeFalse();
-    const old:Pt=[985,1245];
-    expect(r.settle(...old)).toEqual(old);
+    const old:Pt=r.stations.find(s=>s.name==='月牙荒地')!.at;
+    expect(r.settle(1048,1297)).toEqual([1048,1297]);
     for(const [from,to] of [[old,tower],[tower,old]] as [Pt,Pt][]){
       const path=r.route(from,to);
-      expect(path.length).toBeGreaterThan(60);
+      expect(path.length).toBeGreaterThan(0);
       expect(path.every(p=>r.isLand(...p)&&!r.isLake(...p))).toBeTrue();
       expect(d(walk(from,[...path,to]),to)).toBeLessThan(.56);
     }

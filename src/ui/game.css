@@ -420,6 +420,8 @@ details.done { margin-top: 14px; } details.done summary { cursor: pointer; min-h
 .survey .atlas-body { position: relative; display: flex; flex-direction: column; flex: 1; min-height: 0; gap: 7px; }
 .survey .geo-book ~ * { visibility: hidden; }
 .survey .geo-book { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 8px 12px; font: 17px/1.65 var(--kai); color: #482c19; }
+.border-sketch { height: clamp(136px, 26dvh, 230px); margin: 10px auto; }
+.border-sketch .plate { display:block; object-fit:contain; width:100%; height:100%; margin:0; background:none; border:0; box-shadow:none; }
 .geo-book h2 { text-align: center; margin: 3px auto; font-size: 24px; letter-spacing: .16em; }
 .geo-book h3 { font-size: 19px; color: #79341a; border-top: 1px solid #90673380; padding-top: 9px; margin: 14px 0 4px; }
 .geo-book p { margin: 6px 0; }

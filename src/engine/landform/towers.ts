@@ -9,7 +9,7 @@ const relief:Record<string,Site> = {
   '書塔':[535,[173,869],33,46,25,1.84], // 林間大道，西南長尾稜
   '風鈴哨塔':[915,[726,719],46,55,34,1.96], // 高原西南入口
   '星塔':[2480,[1014,463],39,47,28,1.7], // 高原北緣，南側低鞍
-  '路塔':[425,[1019,1272],31,40,24,1.91], // 海角西北來路，海崖由 cape.ts 收坡
+  '路塔':[425,[966,1209],31,40,24,1.91], // 舊河原西北來路
   '潮塔':[245,[614,1477],23,32,17,1.78], // 面向西北航道的岬角
   '長明塔':[435,[590,745],35,30,29,1.81], // 多路交會的都城台地
 };
@@ -23,7 +23,6 @@ export const towerHills=Object.entries(relief).map(([name,[peak,watch,front,back
 /** 塔址在稜端。前坡往下逐漸放緩，讓山腳大道和塔互相看得見。兩翼留次稜。 */
 export function towerHeight(x:number,y:number,base:number) {
   for(const t of towerHills){
-    if(t.name==='路塔')continue;
     const dx=x-t.at[0],dy=y-t.at[1];
     const extent=Math.max(t.back,t.front,t.width);
     if(Math.abs(dx)>extent || Math.abs(dy)>extent) continue;

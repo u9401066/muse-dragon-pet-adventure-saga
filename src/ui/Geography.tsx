@@ -1,3 +1,4 @@
+import { BorderNotes } from './BorderNotes.tsx';
 import { easternPath } from '../engine/landform/eastern-bed.ts';
 import { ConfluenceSlip } from './ConfluenceSlip.tsx';
 import { bankSurvey } from './bank-survey.ts';
@@ -78,6 +79,7 @@ export function Geography({at,name,locate,summit,peaks}:{peaks:boolean;at:Pt;nam
     <h2>洛恩地理誌</h2>
     <MountainSlip valleys/>
     <Geology/>
+    <BorderNotes locate={locate}/>
     <p className="soft">在等高線圖或水文圖點一處，再翻開地理誌。雨量、氣溫和河寬都是依王國地形推估的。</p>
     <details open={peaks} className="peak-list"><summary>找山群與鞍部　›</summary>
       <MountainBook at={at} locate={summit}/>

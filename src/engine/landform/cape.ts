@@ -1,7 +1,8 @@
 import type { Pt } from '../realm.ts';
-import { towerHills } from './towers.ts';
 
-const tower=towerHills.find(t=>t.name==='路塔')!;
+
+// 海角獨立於內陸路塔。旗臺立在岬頂東南側，俯看近礁。
+export const headland:Pt=[1048,1297];
 const ease=(x:number)=>x<=0?0:x>=1?1:x*x*(3-2*x);
 const bell=(t:number)=>Math.max(0,1-t*t)**2;
 type Section=[number,number,number,number]; // 沿稜距離、橫向偏移、稜高、半寬
@@ -25,7 +26,7 @@ const main:Section[]=[[969,1241,0,9],[998,1237,110,17],[1016,1231,310,21],
 const east:Section[]=[[1221,1044,0,10],[1237,1053,205,13],[1252,1059,118,13],
   [1264,1062,154,12],[1289,1072,0,8]];
 // 以岬頂為起點，沿山肩往西北量。末段進入舊河原前降回原坡。
-const arm:Section[]=[[-16,0,0,12],[0,0,425,12],[6,0,375,13],[16,0,339,13],[36,2,250,15],
+const arm:Section[]=[[-16,0,0,12],[0,0,421,12],[6,0,375,13],[16,0,339,13],[36,2,250,15],
   [56,0,294,16],[70,-2,233,15],[82,0,253,18],[110,0,0,10]];
 
 /** 用實際岸線控制海崖。只索引這段岸，遠離海角不做距離運算。 */
@@ -38,7 +39,7 @@ export function promontory(coast:Pt[]){
   });
   return (x:number,y:number,base:number)=>{
     if(x<944||x>1100||y<1190||y>1320)return base;
-    const dx=tower.at[0]-x,dy=tower.at[1]-y;
+    const dx=headland[0]-x,dy=headland[1]-y;
     const u=.8*dx+.6*dy,v=.8*dy-.6*dx;
     const spur=ridge(u,v,arm);
     const summit=ridge(x,y,main), wing=ridge(y,x,east);
@@ -62,6 +63,6 @@ export function promontory(coast:Pt[]){
     const foot=Math.max(apron,slope)+Math.min(1,hill/16)*Math.max(0,16-Math.abs(apron-slope))**2/64;
     const head=base+Math.max(foot-base,spur-base)*ease(Math.sqrt(dist)/2.3);
     const crown=ease((2-Math.hypot(dx,dy))/1.5);
-    return head+(tower.peak-head)*crown;
+    return head+(421-head)*crown;
   };
 }

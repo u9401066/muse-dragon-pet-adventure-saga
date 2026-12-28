@@ -1,3 +1,4 @@
+import { villageCreek } from './cape-journey.ts';
 import { townStreams } from './townwater.ts';
 import { easternPath } from './eastern-bed.ts';
 import { spill } from './alpine.ts';
@@ -36,6 +37,7 @@ export const surveyStreams=[
   {name:'北倉出海谷',path:northValley},
   {name:'南嶺東谷',path:lakeValley},
   {name:'冰斗湖出水口',path:spill},
+  {name:'第二村溪',path:villageCreek},
 ];
 
 /** 河線從上游排到下游。白霧中斷後另起一筆，不在尚未露出的地方連線。 */

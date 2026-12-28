@@ -1,22 +1,37 @@
 import type { Pt } from '../realm.ts';
 
-// 六年級手札的讀圖用線。沿用王國座標，不覆寫任務的走路圖或八座橋。
-export const capeTower: Pt = [1048,1297];
-export const thirdVillage: Pt = [1029,1254];
-export const stoneBridge: Pt = [1018.45,1259.18];
-export const pier: Pt = [1082.3,1190.98];
+// 里程尺以塔院為零點。第二村的量河處在村東南方，河寬取自愛爾莎的量河簿。
+export const roadTower: Pt = [985,1245];
+export const villages: readonly Pt[] = [roadTower,[1005,1245],[1033,1245],[1081,1245]];
+export const smallArch: Pt = [989.8,1245];
+export const raft: Pt = [1008.5,1246.5];
 
-export const straight: readonly Pt[] = [capeTower,stoneBridge];
-const villageRoad: readonly Pt[] = [thirdVillage,[1028.45,1261],[1036,1274],[1042,1285],capeTower];
-export const throughVillage: readonly Pt[] = [...villageRoad.slice().reverse(),[1024.27,1255],stoneBridge];
+// 試算用。R=12 km 的舊路與第三村半徑 3 km 的圓相交，南側解較低。
+// 還要核對現地溝線，不能把里程交點當成已經架好的橋。
+export const stoneBridge: Pt = [1031.5,1245+Math.sqrt(12**2-1.5**2)];
+export const straight = [roadTower,stoneBridge];
+export const throughVillage = [roadTower,villages[2]!,stoneBridge];
 
-// 岔口的順序依〈羅德問是誰下的令〉。第二個路口起比較兩種過溪方式。
-export const posts = [[1045,1164],[991,1131],[973,1112],[934,1091]] as const;
-const bank: Pt[] = [pier,[1061,1180],posts[0],[1025,1154],[1014,1136],posts[1]];
-const pass: Pt[] = [[975,1168],[997,1192],[1005,1214],[1013,1234],...villageRoad];
-export const detour: readonly Pt[] = [...bank,posts[2],[965,1098],posts[3],[932,1109],[946,1143],...pass];
-export const unsealed: readonly Pt[] = [...bank,[951.65,1131],...pass];
-
-// 以一日約十四公里試排。每日收腳里程可不同，第八天到塔。
+// 六年級手札的兩種走法。碼頭在海灣東岸，最後一段接回月牙荒地的現行大道。
+export const pier: Pt = [701.5,1170];
+export const posts = [[739,1145],[770,1100],[810,1060],[856,1070]] as const;
 export const halts = [14,29,41,55,69,82,96] as const;
-export const firstView: Pt = [1012.44444,1232.61111];
+export function coastWalks(road:readonly Pt[]){
+  const land:Pt[]=[pier,[713,1160],posts[0]];
+  const join=road.findIndex(([x,y])=>x>=950&&y>=1189);
+  if(join<0)throw Error('找不到月牙荒地的登塔路');
+  const pass:Pt[]=[[950,1189],...road.slice(join)];
+  const detour:Pt[]=[...land,[747,1120],posts[1],[780,1077],posts[2],[835,1057],
+    posts[3],[880,1098],[914,1131],[938,1166],...pass];
+  const unsealed:Pt[]=[...land,[763,1162],[795,1187],[838,1192],[882,1170],[928,1176],...pass];
+  return {detour,unsealed};
+}
+
+// 塔下山溝、第二村寬灘、海岸山列南麓。沿格心測線取樣，補齊兩段中間的出水口。
+// 流向採用實際地面，未將劇情中八月單日的河寬套用到全溪。
+export const villageCreek:Pt[]=[
+  [988,1243],smallArch,[993,1246],[1005,1246.5],raft,[1011.5,1249.5],[1014.5,1250.5],
+  [1017.5,1249.5],[1020.5,1247.5],[1023.5,1246.5],[1033.5,1246.5],[1034.5,1247.5],
+  [1044.5,1248.5],[1047.5,1249.5],[1050.5,1247.5],[1054.5,1249.5],[1061.5,1252.5],
+  [1066.5,1255.5],[1080.5,1255.5],
+];

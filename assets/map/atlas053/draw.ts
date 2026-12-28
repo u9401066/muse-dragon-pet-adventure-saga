@@ -1,4 +1,4 @@
-import { reefs } from '../../../src/engine/landform/reefs.ts';
+import { reefs, lookout } from '../../../src/engine/landform/reefs.ts';
 import { outletPath } from '../../../src/engine/landform/outlet.ts';
 import { lakeIsland, islandContours, islandPeak } from '../../../src/engine/landform/island.ts';
 import { tarnBank } from '../../../src/engine/landform/alpine.ts';
@@ -161,6 +161,10 @@ for(const {at:[x,y],width:rx,front:ry} of towerHills){
     ridges+=image('maps/stamps/mountain-6',x+sign*rx*.54,y+w*.16,w,w*.5);
   }
 }
+// 近礁旗臺的圖例不套用城鎮圓點，也不列入碼頭與航線。
+if(!topo)towns+=image('map/roads074/posts/flag',...lookout,23,22);
+else towns+='<path d="M1049.3 1297.6v-13l9 3-9 3" stroke="#562a16" fill="#b34221" stroke-width="1.4"/>';
+labels+=text(1032,1324,'旗臺',15);
 const symbols=layout.places as Record<string,(number|string)[]>;
 const places=r.stops.map(({name,at:[x,y]})=>{
   const [id,wide]=symbols[name]??['stores',51];

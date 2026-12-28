@@ -1,5 +1,5 @@
 /** 離線複算。bun assets/map/roads074/cape-survey.ts */
-import { capeTower, detour, straight, throughVillage, unsealed, stoneBridge } from '../../../src/engine/landform/cape-journey.ts';
+import { roadTower, coastWalks, straight, throughVillage, stoneBridge } from '../../../src/engine/landform/cape-journey.ts';
 import { length, type Pt } from '../../../src/engine/realm.ts';
 import { drainage } from '../height074/runoff.ts';
 import { world, z, unit, distance } from './audit/routes.ts';
@@ -18,10 +18,10 @@ export function* walk(path:readonly Pt[], metres=25) {
 
 // 由路塔往回驗。先試較遠的格點，找得到障礙就不必逐格掃。
 function seesTower(p:Pt) {
-  const m=distance(capeTower,p)*unit*1000,n=Math.ceil(m/25);
-  const top=z(...capeTower)+15,eye=z(...p)+1.6;
+  const m=distance(roadTower,p)*unit*1000,n=Math.ceil(m/25);
+  const top=z(...roadTower)+15,eye=z(...p)+1.6;
   const blocked=(i:number)=>{
-    const u=i/n,x=capeTower[0]+(p[0]-capeTower[0])*u,y=capeTower[1]+(p[1]-capeTower[1])*u;
+    const u=i/n,x=roadTower[0]+(p[0]-roadTower[0])*u,y=roadTower[1]+(p[1]-roadTower[1])*u;
     return z(x,y)+m*m*u*(1-u)/12742000 >= top+(eye-top)*u;
   };
   for(let i=10;i<n;i+=10)if(blocked(i))return false;
@@ -52,6 +52,7 @@ export function survey(path:readonly Pt[]){
 }
 
 if(import.meta.main){
+  const {detour,unsealed}=coastWalks(world.ways[3]!.pts);
   for(const path of [detour,unsealed,straight,throughVillage])console.log(survey(path));
   console.log('視線轉折',sightChanges(detour));
   drainage(1,({w,count,runoff,area})=>{

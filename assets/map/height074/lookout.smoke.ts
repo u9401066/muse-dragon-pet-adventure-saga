@@ -1,3 +1,4 @@
+import { headland } from '../../../src/engine/landform/cape.ts';
 import { reefs, isReef, lookout } from '../../../src/engine/landform/reefs.ts';
 import { expect, test } from 'bun:test';
 import { heights } from '../../../src/engine/landform/index.ts';
@@ -127,8 +128,8 @@ test('望海谷轉角兩側的地面連續',()=>{
   }
 });
 
-test('海角主塔看山路，旗臺看近礁，兩處能相互通報',()=>{
-  const top=towerHills.find(s=>s.name==='路塔')!.at;
+test('海岬遮住近礁，旗臺只看近礁，與內陸路塔分開',()=>{
+  const top=headland;
   const reefsAt=reefs.flat();
   const visible=(a:Pt,b:Pt,eye:number,target=2)=>{
     const length=Math.hypot(a[0]-b[0],a[1]-b[1])*250;
@@ -139,7 +140,7 @@ test('海角主塔看山路，旗臺看近礁，兩處能相互通報',()=>{
     }
     return true;
   };
-  expect(visible(top,lookout,15,8)).toBeTrue();
+  expect(world.isLand(...lookout)).toBeTrue();
   for(const [x,y] of reefsAt){
     expect(world.isLand(x,y)).toBeFalse();
     expect(world.roads.near(x,y,4)).toBeNull();
@@ -147,8 +148,4 @@ test('海角主塔看山路，旗臺看近礁，兩處能相互通報',()=>{
     expect(visible(lookout,[x,y],8)).toBeTrue();
   }
   expect(reefs[0].every(([x,y])=>!visible(top,[x,y],15))).toBeTrue();
-  const road=world.ways[3]!.pts.filter(p=>Math.hypot(top[0]-p[0],top[1]-p[1])<48);
-  expect(road.length).toBeGreaterThan(40);
-  expect(road.every(p=>visible(top,p,15))).toBeTrue();
-  expect(road.filter(p=>visible(lookout,p,15)).length).toBeLessThan(road.length/4);
 });

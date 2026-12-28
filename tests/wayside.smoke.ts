@@ -1,3 +1,4 @@
+import { borderPosts } from '../src/ui/border-posts.ts';
 /** 大道旁的觀察牌：讀得到、不擋路、不和小站與故事搶位置（docs/world-map.md） */
 import { expect, test } from 'bun:test';
 import '../src/ui/packs-all.ts';
@@ -55,7 +56,12 @@ test('68 處見聞共用地圖和手札的圖。蜂車與招潮蟹沿用原紀�
   expect(roadPages.length).toBe(pageAt.size);
   expect(originalPages.length).toBe(waysides.length + 66);
   expect(bankSurvey).toHaveLength(3);
-  expect(pageAt.size).toBe(originalPages.length + observations.length + bankSurvey.length);
+  expect(pageAt.size).toBe(originalPages.length + observations.length + bankSurvey.length + borderPosts.length);
+  expect(borderPosts).toHaveLength(4);
+  for (const post of borderPosts) {
+    expect(pageAt.get(post.id)).toBe(post);
+    expect(packs['visits-' + post.region]).toContain(post.url);
+  }
   for (const mark of bankSurvey) expect(pageAt.get(mark.id)).toBe(mark);
   for (const v of visits) {
     const w = pageAt.get(v.id)!;

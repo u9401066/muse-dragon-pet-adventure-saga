@@ -110,12 +110,6 @@ const rivers = [ink, newRiver, castleRiver, lakeStream];
 const at = (o: { at: number[] }) => o.at as unknown as P;
 const roads = K.regions.map((g) => {
   const pts: P[] = [at(K.center), ...g.stops.map(at)];
-  // 保留舊河原原有的彎和橋位。從舊址走山肩到海角，不用整段重拉曲線。
-  if (g.id === 'old-riverbed') {
-    const tower = pts.pop()!;
-    pts.push([985, 1245]);
-    return { id: g.id, pts: curve(rough(pts, 16, 1)).concat([[995,1254],[1007,1262],[1019,1272],[1031,1283],[1040,1290],tower]) };
-  }
   return { id: g.id, pts: curve(rough(pts, 16, 1)) };
 });
 const lanes = [

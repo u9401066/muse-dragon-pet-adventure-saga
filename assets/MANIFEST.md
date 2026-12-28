@@ -398,8 +398,8 @@
 | `maps/wayside/estuary-sketch.webp` | 五境行旅，河口圖亭 | 768×640 WebP，透明背景 | 117664 | `8b76f612eaefe8078e49adf6f179b1882d8fdf3e5f6a84ac53525613ff2aff72` | ImageGen 原創，ImageMagick 切圖轉檔，洛恩地景與觀察小圖 |
 | `maps/wayside/white-claw.webp` | 五境行旅，白鉗潮坪 | 768×640 WebP，透明背景 | 93590 | `a5e130d6c7129ac16006a64de923f0f1c3c420092fc432f9ae33bcf2acfbca9c` | ImageGen 原創，ImageMagick 切圖轉檔，洛恩地景與觀察小圖 |
 | `maps/wayside/turtle-lookout.webp` | 五境行旅，龜背望台 | 768×640 WebP，透明背景 | 97750 | `575fb254981a4e0855ad1b2ad90bb851aab406b7407fd3f7011398cc148f7e4b` | ImageGen 原創，ImageMagick 切圖轉檔，洛恩地景與觀察小圖 |
-| `maps/kingdom.webp` | 洛恩王國全圖，山影、河湖、道路與五十條小徑 | 2400×3360 WebP | 480924 | `7547eff97811720b49e105922b0d8d0c00b98abf78ff7aad7d993fd6ef0095f4` | [Codex 原創製圖](map/atlas053/README.md) |
-| `maps/kingdom-height.webp` | 洛恩等高線圖，低地五十公尺、二百公尺起每二百公尺至六千公尺 | 2400×3360 WebP | 482966 | `f19445a96f23e00ea034e5f0e78daaa6b3c4bd8c28f4c75bb65c4aad590407cd` | [Codex 原創製圖](map/atlas053/README.md) |
+| `maps/kingdom.webp` | 洛恩王國全圖，山影、河湖、道路與五十條小徑 | 2400×3360 WebP | 486480 | `8bfe0ef620fc007aec0805a9339fac186b6942b257e96285913a319786a37c09` | [Codex 原創製圖](map/atlas053/README.md) |
+| `maps/kingdom-height.webp` | 洛恩等高線圖，低地五十公尺、二百公尺起每二百公尺至六千公尺 | 2400×3360 WebP | 483294 | `07bf034752844bce03de4a642c7187063c389073f5580b60eb455caab133f1f1` | [Codex 原創製圖](map/atlas053/README.md) |
 | `nature074/plates/muntjac.webp` | 生態圖鑑・山羌 示意圖 | 362×362 WebP | 45548 | `8ec8e66252db53b089e30b6fef7a7ef1a53bef7b3da1e4acfad357ad7b7b85b1` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
 | `nature074/plates/paper-mulberry.webp` | 生態圖鑑・構樹 示意圖 | 362×362 WebP | 35778 | `d4367ba40a8f2b0ecbb8c2ce31e2800241cba2f671dd53fe6f9c95428e25cc64` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
 | `nature074/plates/civet.webp` | 生態圖鑑・白鼻心 示意圖 | 362×362 WebP | 44522 | `912d2c06fb687743b47d87357eac2b2f6604e6b917ce9e2de471ce9388708f8f` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
@@ -570,7 +570,11 @@
 | `maps/depth/book-tower.webp` | 王國行走圖，書塔 | 348×386 WebP，透明背景 | 63808 | `37fb7f5678a84cc6a91cfcbceedcfafd56ba9a8f3d82578cea23ceb2cc79b6e6` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，書塔 |
 | `maps/depth/scale-tower.webp` | 王國行走圖，衡塔 | 362×386 WebP，透明背景 | 43724 | `c6a25dd3df48383db185edd633aef701fc285e9ded166bd83f03aeb9047fe7bf` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，衡塔 |
 | `maps/depth/star-tower.webp` | 王國行走圖，星塔 | 330×386 WebP，透明背景 | 37034 | `43bdc8ef5aefc093a3e48177631c947c2199a617c59d87d8a3e6599aa377a173` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，星塔 |
-| `maps/depth/road-tower.webp` | 王國行走圖，路塔 | 316×386 WebP，透明背景 | 40494 | `c6c8cb2f5dfdb858adabb8bb0c9e7a27cc38b28beae79ad00756c3d540226669` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，路塔 |
+| `map/roads074/posts/guard.webp` | 邊關小註，紅繩哨屋 | 368×366 WebP，透明背景 | 47456 | `12ddb5201b021d8a0a93837007ffa28f07f61207ce0466c26818a85a471fae77` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/roads074/posts/flag.webp` | 邊關小註，海角旗臺 | 368×357 WebP，透明背景 | 42534 | `78404777783fc5535db1463f7eacfe91c5ba4c6ac4804bfef776e4a187a25a8a` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/roads074/posts/arch.webp` | 邊關小註，三步石橋 | 362×368 WebP，透明背景 | 41180 | `374423764ae92bd582160c61b1df6e73e28b4356a799a637f8218d811f95e25c` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/roads074/posts/raft.webp` | 邊關小註，第二村竹筏 | 368×368 WebP，透明背景 | 42942 | `936b507ba367dae5146c5926ff77cdb18357c0027e800c0274835fb6e76f1585` | ImageGen、ImageMagick，原創寫實微縮 |
+| `maps/depth/road-tower.webp` | 王國行走圖，路塔與塔院 | 512×640 WebP，透明背景 | 80918 | `1689cab68f2f3068d5c0c7eb84ffd25a4a0f6caef37350eb07030110547e4a06` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，路塔 |
 | `maps/stations/free-tea-a.webp` | 王國小站，奉茶亭，大陶壺與杯架 | 304×272 WebP，透明背景 | 27082 | `503330129e90cd848b81ce81275e670b5e9e843e7fb36544371cc0e427f7874f` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |
 | `maps/stations/free-tea-b.webp` | 王國小站，奉茶亭，倒茶圖案木牌 | 265×400 WebP，透明背景 | 39750 | `d9f1d5e8da0cabf303fa509e4158073ac45f1a15167da22a9d1076b33dc880cc` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |
 | `maps/stations/lantern-market-a.webp` | 王國小站，提燈夜市，串烤小車 | 304×322 WebP，透明背景 | 37436 | `455411af9a8339f852b477ca88ea07cc8f81da0f567da7dbcac528c009a98bba` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |

@@ -1,3 +1,4 @@
+import { villageCreek, raft } from '../../engine/landform/cape-journey.ts';
 import { reefs } from '../../engine/landform/reefs.ts';
 import { paintIsland } from './island.ts';
 import { onIsland } from '../../engine/landform/island.ts';
@@ -362,6 +363,15 @@ export class Ground {
     if (creek) for(const sea of [false,true]) {
       const [u,v]=sea ? outletPath.at(-1)! : outletPath[0]!;
       if (abs(u-cx)<9 && abs(v-cy)<9) mouth(g,outletPath,outletHalf,sea);
+    }
+    // 村旁淺灘沿用水文圖的測線。只在附近地磚畫，不改八座橋的喚名與碰撞。
+    if(cx>978 && cx<1091 && cy>1233 && cy<1266){
+      const p=new Path2D();
+      for(const [x,y] of villageCreek)p.lineTo(x*S,y*S);
+      line(p,'#654a3266',19); line(p,'#d4be91',15); line(p,'#6eaaa2',10); line(p,'#316e7680',5);
+      const [x,y]=raft;
+      wash(x*S,y*S,68,25,'#508e94',.82);
+      wash(x*S,y*S,49,16,'#316977',.54);
     }
     paintIsland(g,X,Y,TILE,this.art);
 
