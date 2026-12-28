@@ -653,7 +653,7 @@
 | `maps/kingdom/31.webp` | 可行走全圖第 4 列第 2 欄 | 1200×1680 WebP | 62034 | `0c5a21f4e5ce959ea54fb3a7ad44487adcbb04c5121c137068c2454a451ccedd` | 同上 |
 | `maps/kingdom/32.webp` | 可行走全圖第 4 列第 3 欄 | 1200×1680 WebP | 66080 | `7d6ea340adad0e1114a5375d01a88a053fe367f78051195bd9c15a7be282869f` | 同上 |
 | `maps/kingdom/33.webp` | 可行走全圖第 4 列第 4 欄 | 1200×1680 WebP | 55524 | `68e2d3fc845218e4b71d62f0a4304ef0a4cd0b9bd0c6aa62498d70c48036a42d` | 同上 |
-| `portraits/sylvie-neutral.webp` | 希爾薇・平靜 | 780×1024 WebP，透明背景 | 248034 | `9b536ccdce50c28860275114382e02b9056c1f473c4b588eae7c6de80bbe3935` | ImageGen、ImageMagick，以 sylvie-ref.jpg 為參考，銀髮藍眼、銀甲緋紅披風，保留透明輪廓重新壓製 WebP |
+| `portraits/sylvie-neutral.webp` | 希爾薇・平靜 | 780x1024 WebP | 287498 | `b9b19b48ec0914d45ee6703e90765e5e1253389fcbc4c97cc64071aefcdaa5f1` | ImageGen、ImageMagick，以 sylvie-ref.jpg 為參考，銀髮藍眼、銀甲緋紅披風、正面半身、透明背景 |
 | `foes/gate-lion-blank.webp` | 石磨鎮戰鬥對手 | 1024x932 WebP | 197070 | `616b440e4bdea674008ff842fa24c5d9f3ef996ffeada7b708f0a239e35e7a01` | ImageGen、ImageMagick，石牛失名與復名、門獅與紙鳶，石雕與舊紙墨線交錯、透明背景 |
 | `foes/paper-kite-blank.webp` | 石磨鎮戰鬥對手 | 1024x1002 WebP | 170064 | `dae826f462c46653b29728bd8788859ab3777a7d9e71c8db2b4c0d7b3d520357` | ImageGen、ImageMagick，石牛失名與復名、門獅與紙鳶，石雕與舊紙墨線交錯、透明背景 |
 | `foes/beam-giant-blank.webp` | 梁柱石巨人失名 | 1024×840 WebP，透明背景 | 100304 | `85e102644d7ddfa5c458a6b228945720797d4c0ab82a0e4af646dcc1bb25c0d2` | ImageGen 原創、ImageMagick 製版。臺灣山區板岩層、礦燈、煤粉與斷梁，復名時肩上的礦燈重亮。 |

@@ -1,0 +1,30 @@
+--- a/src/ui/game.css
++++ b/src/ui/game.css
+@@ -121,6 +121,15 @@
+ .aids { display: flex; flex-wrap: wrap; gap: 6px; } .aids:empty { display: none; } .aids .quiet { flex: 1 0 auto; width: auto; margin: 0; padding: 4px 10px; } .phone .aids .quiet.on { background: var(--ink); color: #fbf4dc; }
+
+ /* 配音、對證、排序、聽寫 */
++/* 只淡化正文畫幅的外緣。保留原框寬與排版，不處理疊字、圖鑑及物件。 */
++@supports (mask-composite: intersect) {
++  img.plate.story-paper {
++    border-color: transparent;
++    mask-image: linear-gradient(to right, transparent, #000 1.5%, #000 98.5%, transparent),
++                linear-gradient(to bottom, transparent, #000 2.25%, #000 97.75%, transparent);
++    mask-composite: intersect;
++  }
++}
+ .plate.wait { aspect-ratio: 3 / 2; background: #d9c79a; }
+ .talk { position: absolute; left: 12px; right: 12px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 4; } .talk .bubble { position: relative; left: 0; right: 0; bottom: 0; width: 100%; }
+ .quiet.small { min-height: 44px; padding: 4px 14px; margin-top: 6px; font-size: 15px; } fieldset.wrap { flex-wrap: wrap; } fieldset.wrap label { flex: 1 1 45%; }
+--- a/src/ui/Plate.tsx
++++ b/src/ui/Plate.tsx
+@@ -21,7 +21,8 @@
+   // 直接網址版也先排好插圖高度。小物、圖鑑和安心遠景仍依各自比例排版。
+   const webScene = !src.startsWith('data:') && src.includes('/scenes/');
+   const plate = inscription(src);
+-  const image = <img className="plate" decoding="async" loading={webScene ? 'lazy' : 'eager'} src={url}
++  const paper = !plate && (webScene || src.startsWith('pack:scene-'));
++  const image = <img className={paper ? 'plate story-paper' : 'plate'} decoding="async" loading={webScene ? 'lazy' : 'eager'} src={url}
+     onError={() => setGone(true)} alt={plate?.alt ?? ''}
+     style={{ aspectRatio: webScene || src.startsWith('pack:scene-') ? '3 / 2' : undefined, marginBottom: plate ? 0 : undefined }} />;
+   // 只在指定圖面落字，跟圖一起縮放。安心模式換成遠景時不疊字。
