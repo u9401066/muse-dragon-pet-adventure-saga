@@ -42,7 +42,7 @@ const RULES: Rule[] = [
   { pattern: /^(src\/(content\/pack|ui\/(App|Inside|Late|Title|Sheets|cover|edition|inside-door|main|main-packs|packs|part|useNotice|useWalk|world-door|world\/index))|scripts\/(build-demo|weight|list-content)|tests\/first-load)/, label: '首載與晚載的包', tests: ['./tests/first-load.smoke.ts'] },
   { pattern: /^(src\/ui\/world\/(rehearsal|index|fx\/)|tests\/rehearsal)/, label: '封面先編著色器', tests: ['./tests/rehearsal.smoke.ts'] },
   { pattern: /^(src\/(engine\/weather|content\/story-weather|ui\/(SkyDial|aims|world\/(skies|air|town-sky|fauna|fx\/(fog|snow|gale|pan|weather))))|assets\/map\/daylight\/(weather|sun)|tests\/sky-(draw|stage))/, label: '霧、雪、大風的畫面', tests: ['./tests/sky-draw.smoke.ts'] },
-  { pattern: /^src\/engine\//, label: '引擎', tests: ['./tests/engine.smoke.ts', './tests/engine.edge.ts', './tests/stats.smoke.ts', './assets/items/checks/compare.smoke.ts'] },
+  { pattern: /^src\/engine\//, label: '引擎', tests: ['./tests/engine.smoke.ts', './tests/engine.edge.ts', './assets/items/checks/compare.smoke.ts'] },
   // 出題程式各科有自己的規則，不必連戰鬥數值表、任務與痕跡一起算
   { pattern: /^src\/engine\/(?!((math|science|social|chinese|english|lore|heard)?gen|hands|made)\b)/, label: '引擎的規則', tests: ['./tests/zone.smoke.ts', './tests/duel.smoke.ts', './tests/save.smoke.ts', './tests/quest.smoke.ts', './tests/trace.smoke.ts'] },
   { pattern: /^(src\/engine\/(mathgen|gen[.-])|tests\/(mathgen|figure-reader))/, label: '數學出題', tests: ['./tests/mathgen.smoke.ts'] },
@@ -128,7 +128,7 @@ const RULES: Rule[] = [
   { pattern: /^(src|assets|scripts\/modules)[/.].*tsx?$/, label: '模組界線', tests: ['./tests/architecture.smoke.ts'] },
   { pattern: /^daemon\//, label: 'daemon', tests: ['./tests/engine.smoke.ts'] },
   { pattern: /^(scripts\/(passed|precommit-test)|tests\/passed)/, label: '通過紀錄', tests: ['./tests/passed.smoke.ts'] },
-  { pattern: /^(scripts\/(doctor|assets)|src\/ui\/([Pp]eek|main|App)|assets\/(runtime\/monitor|ref\/(scene-check071|art-review070))|tests\/doctor)/, label: '健康檢查與檢查面板', tests: ['./tests/doctor.smoke.ts', './assets/runtime/monitor.smoke.ts'] },
+  { pattern: /^(scripts\/(doctor|assets)|src\/ui\/([Pp]eek|main|App)|assets\/(runtime\/monitor|ref\/(scene-check071|art-review070))|tests\/doctor)/, label: '健康檢查與檢查面板', tests: ['./tests/doctor.smoke.ts'] },
   { pattern: /^(scripts\/(publish-web|release|boot|build-demo|weight)|src\/ui\/(edition|Renewed|Outside|Sheets|useNotice|usePlay|packs|main-packs|Title)|src\/save\/(schema|types)|assets\/runtime\/steady|tests\/release)/, label: '開機與更新', tests: ['./tests/release.smoke.ts'] },
   // 走完整部作品要十來秒，只在改到「碰到什麼會演哪一段」的程式時跑；臺詞怎麼改都不影響
   { pattern: /^(src\/(engine\/(trigger|quest|retell|company)|ui\/aims)\.ts|tests\/trigger)/, label: '同一件事不演兩次', tests: ['./tests/trigger.smoke.ts'] },

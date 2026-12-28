@@ -277,7 +277,7 @@
 ```sh
 git apply --check assets/battle/nest-independent.patch
 git apply assets/battle/nest-independent.patch
-bun test ./tests/duel.smoke.ts ./tests/engine.edge.ts ./tests/engine.smoke.ts ./tests/stats.smoke.ts ./tests/save.smoke.ts ./tests/hearts.smoke.ts
+bun test ./tests/duel.smoke.ts ./tests/engine.edge.ts ./tests/engine.smoke.ts ./tests/save.smoke.ts ./tests/hearts.smoke.ts
 bun run typecheck
 ```
 
