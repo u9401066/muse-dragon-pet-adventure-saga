@@ -118,6 +118,8 @@ describe('smoke：商品', () => {
     for (const f of readdirSync('src/content/maps').filter((x) => x.endsWith('.json'))) for (const o of (load(`maps/${f.slice(0, -5)}`) as { objects?: { loot?: { items?: string[] } }[] }).objects ?? []) for (const id of o.loot?.items ?? []) expect(ids).toContain(id);
     for (const f of readdirSync('src/content/story').filter((x) => x.endsWith('.json'))) for (const n of Object.values(storyChapterSchema.parse(load(`story/${f.slice(0, -5)}`)).nodes)) if (n.type === 'ending') for (const r of n.rewards ?? []) if (r.kind === 'item') expect(ids).toContain(r.id);
     haggleFileSchema.parse(load('haggles'));
+    // 議價的題目和按鈕都寫著芬恩，別人的攤子不能議價；看店的人要有中文名字
+    for (const s of shopFileSchema.parse(load('shops')).shops) { expect([s.id, s.haggle]).toEqual([s.id, s.who === '芬恩']); expect(s.who).toMatch(/^[\u4e00-\u9fff]+$/); }
     expect(items.filter((i) => i.art && !existsSync(`assets/${i.art}`)).map((i) => i.id)).toEqual([]);
   });
 });

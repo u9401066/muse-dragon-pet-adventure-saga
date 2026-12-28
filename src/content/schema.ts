@@ -892,8 +892,8 @@ export type Gear = Extract<Item, { kind: 'gear' }>;
 
 export const shopFileSchema = z.object({
   shops: z.array(z.object({
-    id: z.string().min(1), name: z.string().min(1), keeper: z.string().min(1), greeting: z.string().min(1), thanks: z.string().min(1),
-    /** 賣海語的攤子可以議價 */
+    id: z.string().min(1), name: z.string().min(1), keeper: z.string().min(1), /** 看店的人叫什麼：沒有頭像時顯示第一個字，也念給聽的人 */ who: z.string().min(1), greeting: z.string().min(1), thanks: z.string().min(1),
+    /** 可以議價的只有芬恩：題目問的就是他說了什麼 */
     haggle: z.boolean(), stock: z.array(z.string()).min(1),
     /** 走到那個地區才買得到的當地貨 */
     local: z.record(z.string(), z.array(z.string()).min(1)).optional(),

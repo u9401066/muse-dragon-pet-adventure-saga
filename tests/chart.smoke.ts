@@ -1,4 +1,6 @@
 import { expect, test } from 'bun:test';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { beenAway, charted, landmarks, lastRead, lastWords, rideTo, spotOn, trace, visited } from '../src/engine/chart.ts';
 import { approach, atGate, isBlocked, reachable, routeTo, gatesOf, standTiles, TILE } from '../src/engine/map.ts';
 import { retell } from '../src/engine/retell.ts';
@@ -8,6 +10,8 @@ import { defaultSave } from '../src/save/types.ts';
 import '../src/ui/packs-all.ts';
 import { content, places, quests, scriptOf, zones } from '../src/ui/content.ts';
 import { realm } from '../src/ui/realm.ts';
+import { Recap } from '../src/ui/Recap.tsx';
+import { lastTale, recapDue } from '../src/ui/welcome.ts';
 
 const now = new Date('2026-12-25T04:00:00Z');
 /** 走遍全鎮的足跡 */
@@ -89,6 +93,12 @@ test('上次說到：先說讀到一半的，再說最近寫完的；每份劇�
   expect(lastRead(quests, p)).toBe(x.id);
   p.story[x.id]!.at = null; p.story[x.id]!.beat = 1;
   expect(lastRead(quests, p)).toBe(y.id);
+  // 從新版退回來的存檔，帶著這一版沒有的故事：跳過它，前情提要照樣畫得出來
+  p.story['q9-not-in-this-book'] = { beat: 1, at: 'a01', ending: null, turns: [] };
+  save.sync.updatedAt = '2026-12-24T01:00:00Z';
+  expect([lastTale(p), recapDue(save, now)]).toEqual([y.id, true]);
+  expect(renderToStaticMarkup(createElement(Recap, { save, here: null, place: '路上', next: '四處走走', onClose: () => {} }))).toContain(y.title);
+  delete p.story['q9-not-in-this-book'];
   for (const s of scripts) {
     const words = lastWords(retell(s, { beat: 1, at: null, ending: null, turns: [] }));
     if (words) expect(words.text.length, s.id).toBeLessThan(130);

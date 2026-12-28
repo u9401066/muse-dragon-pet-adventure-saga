@@ -8,6 +8,7 @@ import { sound } from './audio.ts';
 import { stones } from './content.ts';
 import liFont from './fonts/moe-li.ttf';
 import { Leave } from './Leave.tsx';
+import { type Ready, useOldFont } from './old-font.ts';
 import { AskReal } from './truth/doors.tsx';
 import { voice } from './voice.ts';
 import shards from '../../assets/ui/stone-shards.webp';
@@ -16,16 +17,17 @@ const rock = { '--rock': 'url(' + shards + ')' } as React.CSSProperties;
 /** 教育部隸書不能縮小，整套有 5 MB，看到東方的石頭才下載 */
 let li: Promise<boolean> | undefined;
 const loadLi = () => (li ??= new FontFace('Moe Li', `url(${JSON.stringify(liFont)})`).load().then((f) => { document.fonts.add(f); return true; }, () => { li = undefined; return false; }));
-type Ready = 'wait' | 'ok' | 'none';
 function useLi(east: boolean): Ready {
   const [ready, set] = useState<Ready>(east ? 'wait' : 'ok');
   useEffect(() => { let on = true; if (east) void loadLi().then((ok) => { if (on) set(ok ? 'ok' : 'none'); }); return () => { on = false; }; }, [east]);
   return ready;
 }
-/** 一片石頭上的字。隸書還沒載好時先空著，載不到就只看說明 */
+/** 最早的那一片：東方是篆書，西方是盧恩 */
+const FIRST = { east: 'Seal Game', sea: 'Rune Game' } as const;
+/** 一片石頭上的字。篆書、隸書、盧恩還沒載好時先空著，載不到就只看說明 */
 const Carved = ({ stone, at, li: ready }: { stone: Stone; at: number; li: Ready }) => {
-  const late = stone.line === 'east' && at === 1 && ready !== 'ok';
-  return <span className={`carved ${stone.line}${at}`} aria-hidden="true">{late ? (ready === 'wait' ? '…' : '？') : stone.forms[at]}</span>;
+  const first = useOldFont(at === 0 ? FIRST[stone.line] : null, stone.forms[at]!), state = at === 0 ? first : stone.line === 'east' && at === 1 ? ready : 'ok';
+  return <span className={`carved ${stone.line}${at}`} aria-hidden="true">{state === 'ok' ? stone.forms[at] : state === 'wait' ? '…' : '？'}</span>;
 };
 /** 排好的一整排 */
 function Row({ stone, li: ready }: { stone: Stone; li: Ready }) {
@@ -38,7 +40,7 @@ const Told = ({ stone }: { stone: Stone }) => <>{stone.text.split('\n\n').map((p
 export function StoneSheet({ stone, save, act, onClose }: { stone: Stone; save: SaveData; act: (a: GameAction) => unknown; onClose: () => void }) {
   const [known] = useState(save.progress.flags.includes(pieced(stone.id))), [placed, setPlaced] = useState<number[]>([]), [misses, setMisses] = useState(0), [say, setSay] = useState('');
   const [step, setStep] = useState<'sort' | 'ask' | 'done'>(known ? 'done' : 'sort'), [struck, strike] = useState<number[]>([]);
-  const ready = useLi(stone.line === 'east'), looks = STYLES[stone.line], order = scattered(stone.id), done = step === 'done';
+  const ready = useLi(stone.line === 'east'), first = useOldFont(FIRST[stone.line], stone.forms[0]!), looks = STYLES[stone.line], order = scattered(stone.id), done = step === 'done';
   const finish = () => { if (!known) act({ type: 'flag', flag: pieced(stone.id) }); sound.play('right'); setSay(''); setStep('done'); };
   const sorted = () => { if (!stone.ask) return finish(); sound.play('right'); setSay(''); setStep('ask'); };
   const check = () => {
@@ -62,7 +64,7 @@ export function StoneSheet({ stone, save, act, onClose }: { stone: Stone; save: 
           {p === undefined ? <i>{i === 0 ? '最早' : i === 3 ? '最晚' : i + 1}</i> : <Carved stone={stone} at={p} li={ready} />}</button>; })}</div>
         <div className="shards" style={rock}>{order.map((p) => <button key={p} type="button" className="shard" disabled={placed.includes(p)} onClick={() => { sound.play('tap'); setPlaced([...placed, p]); }}>
           <Carved stone={stone} at={p} li={ready} /><small>{looks[p]![1]}</small></button>)}</div>
-        {ready === 'none' && <p className="soft">有一片的字沒有載下來。看下面的說明，一樣排得出來。</p>}</>}
+        {(ready === 'none' || first === 'none') && <p className="soft">有一片的字沒有載下來。看下面的說明，一樣排得出來。</p>}</>}
       {step === 'ask' && <><Row stone={stone} li={ready} /><p className="ask-text">{stone.ask!.prompt}</p>
         {stone.ask!.table && <p className="runes" role="group" aria-label="對照表">{stone.ask!.table.map(([r, l]) => <span key={r}><b>{r}</b>{l}</span>)}</p>}
         <div className="choices">{choicesOf(stone).map((i) => { const o = stone.ask!.options[i]!; return <button key={o} type="button" className="choice" disabled={struck.includes(i)} onClick={() => pick(i)}>{o}</button>; })}</div></>}

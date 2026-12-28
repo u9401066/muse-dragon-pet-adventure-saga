@@ -8,10 +8,12 @@ import { answeredOf, growthOf, RIPE } from '../engine/plots.ts';
 import { departure, unmet } from '../engine/quest.ts';
 import { taipeiDate } from '../save/actions.ts';
 import type { SaveData } from '../save/types.ts';
-import { cropIn, heartOf, homeZone, plots, quests, zoneById, zones } from './content.ts';
+import { cropIn, hasScript, heartOf, homeZone, plots, quests, zoneById, zones } from './content.ts';
 
+/** 前情提要要說的那一篇；這一版沒有的劇本不算 */
+export const lastTale = (p: SaveData['progress']): string | undefined => lastRead(quests, p, hasScript);
 /** 讀過任何一頁，隔六小時以上再打開，就先接上故事 */
-export const recapDue = (save: SaveData, now: Date): boolean => beenAway(save.sync.updatedAt, now) && lastRead(quests, save.progress) !== undefined;
+export const recapDue = (save: SaveData, now: Date): boolean => beenAway(save.sync.updatedAt, now) && lastTale(save.progress) !== undefined;
 
 export const HELLOS: readonly ((name: string) => string)[] = [
   (n) => `${n}從那頭跑過來，鼻子先碰到你的手，尾巴才跟上。`,

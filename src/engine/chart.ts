@@ -54,9 +54,9 @@ export const AWAY_HOURS = 6;
 export const beenAway = (updatedAt: string, now: Date): boolean => now.getTime() - Date.parse(updatedAt) >= AWAY_HOURS * 3_600_000;
 
 const latest = <T,>(list: readonly T[], ok: (x: T) => boolean): T | undefined => [...list].reverse().find(ok);
-/** 最近在讀的是哪一份劇本：讀到一半的、正在跟著的，最後才是最近寫完的 */
-export function lastRead(quests: readonly Quest[], p: SaveData['progress']): string | undefined {
-  const ids = Object.keys(p.story), begun = (id: string) => { const s = p.story[id]!; return !s.ending && (s.beat > 0 || !!s.at); };
+/** 最近在讀的是哪一份劇本：讀到一半的、正在跟著的，最後才是最近寫完的。known：這一版有沒有那份劇本。從新版退回來的存檔會帶著不認得的，要跳過 */
+export function lastRead(quests: readonly Quest[], p: SaveData['progress'], known: (id: string) => boolean = () => true): string | undefined {
+  const ids = Object.keys(p.story).filter(known), begun = (id: string) => { const s = p.story[id]!; return !s.ending && (s.beat > 0 || !!s.at); };
   return latest(ids, (id) => begun(id) && !!p.story[id]!.at) ?? trackedOf(quests, p)?.questId ?? latest(ids, (id) => !!p.story[id]!.ending) ?? latest(ids, begun);
 }
 /** 最後聽到的一句話。太長的旁白只取前兩句 */

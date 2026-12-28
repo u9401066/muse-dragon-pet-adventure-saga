@@ -81,6 +81,8 @@ const toScript = (id: string): Script | undefined => {
 };
 const byId = new Map<string, Script>();
 export const scriptOf = (id: string): Script => { let s = byId.get(id); if (!s) byId.set(id, (s = need(toScript(id), `劇本 ${id}`))); return s; };
+/** 這一版有沒有這份劇本，下載好了沒有 */
+export const hasScript = (id: string): boolean => byId.has(id) || !!toScript(id);
 /** 故事開始的地方 */
 export const homeZone: Zone = need(zones.find((z) => z.home), '起點');
 export const zoneById = (id: string): Zone => need(zones.find((z) => z.id === id), `地區 ${id}`);

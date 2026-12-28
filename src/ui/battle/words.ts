@@ -26,8 +26,8 @@ export const handQuestion = (h: Hand): Question => ({
   id: h.id, unitId: h.unitId, type: 'choice', difficulty: h.difficulty, prompt: h.prompt, choices: [], answer: -1, explanation: h.explanation, status: 'published',
 }) as Question;
 
-/** 念完一句、還有下一句時說的話，寫在對手的預告上面；沒有念完就是空字串。heavy：牠本來正要放大招 */
-export const verseText = (was: Duel, next: Duel, heavy: boolean): string => (!verseDone(was, next) ? '' : heavy ? '這一句念完了！牠的大招停住了，重新蓄力。' : '這一句念完了！牠愣了一下，重新蓄力。');
+/** 念完一句、還有下一句時說的話，寫在對手的預告上面；沒有念完就是空字串。heavy：這一回合是大招。沙漏漏完、牠已經出過手的，大招就不是停住；那時出招念完，回合沒有動，牠也不會重新蓄力 */
+export const verseText = (was: Duel, next: Duel, heavy: boolean): string => (!verseDone(was, next) ? '' : was.acted && next.turn === was.turn ? '這一句念完了！' : heavy && !was.acted ? '這一句念完了！牠的大招停住了，重新蓄力。' : '這一句念完了！牠愣了一下，重新蓄力。');
 
 /** 趁這一回合的破綻能多得到什麼 */
 export function bonusText(chance: ReturnType<typeof opening>, hp: number): string | undefined {

@@ -151,8 +151,8 @@
     },
     "a04": {
       "type": "narration",
-      "text": "你戴好罩子，站在白線外面。沒有小龍戴得下的罩子，牠就躲在你背後，用聽的。尤金掄一鎚，奧拉夫敲一下。尤金又掄一鎚，奧拉夫想要翻面，大鎚卻又下來了。咚，叮，咚咚，叮。聽起來像有人從樓梯上滾下來。",
-      "en": "You put on your goggles and stood behind the white line. There were none to fit the dragon, so it hid behind you and listened. Eugene swung the big hammer. Olaf wanted to turn the iron, but the hammer came down again. It sounded like someone falling down the stairs.",
+      "text": "你戴好罩子，站在白線外面。沒有小龍戴得下的罩子，牠就退到你後面，把眼睛閉起來，用聽的。尤金掄一鎚，奧拉夫敲一下。尤金又掄一鎚，奧拉夫想要翻面，大鎚卻又下來了。咚，叮，咚咚，叮。聽起來像有人從樓梯上滾下來。",
+      "en": "You put on your goggles and stood behind the white line. There were none to fit the dragon, so it stayed behind you, closed its eyes, and listened. Eugene swung the big hammer. Olaf wanted to turn the iron, but the hammer came down again. It sounded like someone falling down the stairs.",
       "next": "a05"
     },
     "a05": {

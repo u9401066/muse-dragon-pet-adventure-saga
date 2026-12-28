@@ -6,7 +6,7 @@ import { arrival, atGate, gatesOf, isBlocked, reachable, routeTo, TILE } from '.
 import { closedTo, unmet } from '../src/engine/quest.ts';
 import { defaultSave } from '../src/save/types.ts';
 import '../src/ui/packs-all.ts';
-import { aimsOf, boardOf, viewOf } from '../src/ui/aims.ts';
+import { aimsOf, boardOf, townOf, viewOf } from '../src/ui/aims.ts';
 import { sagaOf } from '../src/ui/events.ts';
 import { hostOf, journey, quests, towns, zoneById, zones } from '../src/ui/content.ts';
 import { stopOf } from '../src/ui/flow.ts';
@@ -88,6 +88,14 @@ test('去過城裡不算去過城區；委託在城區時，路標指得到那�
       expect([aims.heading?.id, aims.guide]).toEqual([w.id, `exit-${viewOf(host, mine.progress).exits!.findIndex((e) => e.to === w.id)}`]);
     }
     expect(() => boardOf(save, host.id)).not.toThrow();
+  }
+});
+
+test('三燈港的兩個城區：每做完一件事就換一階，起霧那件事做完就不再說霧好濃', () => {
+  for (const w of of(port)) {
+    const p = fresh().progress, seen = [townOf(w, p)!.stage];
+    for (const id of [w.story, ...quests.filter((q) => q.zone === w.id).map((q) => q.questId)]) { p.story[id] = { ...done }; seen.push(townOf(w, p)!.stage); }
+    expect([w.id, seen]).toEqual([w.id, [0, 1, 2, 3]]);
   }
 });
 

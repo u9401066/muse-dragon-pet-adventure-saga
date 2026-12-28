@@ -25,6 +25,7 @@ interface Rule {
 }
 
 const RULES: Rule[] = [
+  { pattern: /^(src\/ui\/(fetched|old-font|ForParents|Stones|truth\/doors|battle\/(Old|script))|assets\/runtime\/steady|tests\/(late|page))/, label: '晚到的畫面與古字', tests: ['./tests/late.smoke.ts'] },
   { pattern: /^(src\/(engine\/(first|chart|dragon|plots|hearts)|content\/first-fight|save\/(actions|server)|ui\/(welcome|Guide|Recap|cover|first-tips|FirstTips|walk-tip|Stick|gauge|Settings|Safe|Status|pages|content|Fights))|data\/questions\/|assets\/battle\/encounters\/|tests\/first-hour)/, label: '第一個小時', tests: ['./tests/first-hour.smoke.ts'] },
   { pattern: /^(assets\/(battle\/worn|map\/party|ref\/atelier)\/|src\/(ui\/(battle-art|world\/BattleScene)|content\/(gear|goods\/))|tests\/headwear)/, label: '頭盔穿戴', tests: ['./tests/headwear.smoke.ts'] },
   { pattern: /^(src\/(engine\/streets|content\/(maps|quests|traces)|ui\/world\/(board|backdrop|passers|ZoneScene))|assets\/map\/(streets|horizon)\/|scripts\/streets|tests\/streets)/, label: '街景的房屋與路人', tests: ['./tests/streets.smoke.ts'] },

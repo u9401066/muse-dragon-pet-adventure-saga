@@ -28,7 +28,7 @@ const content: Content = {
   foe: (id) => (id === 'ox' ? { level: 3, kind: 'stone' } : id === 'crab' ? { level: 3, kind: 'sea' } : undefined),
   ending: (_, e) => (e === 'good' ? { coins: 30, items: ['blade'] } : undefined),
   item: (id) => ITEMS.find((i) => i.id === id),
-  shop: (id) => (id === 'finn' ? { id, name: '攤子', keeper: 'finn', greeting: '嗨', thanks: '謝謝', haggle: true, stock: ['star-berry', 'blade', 'nest-a', 'relic'] } : undefined),
+  shop: (id) => (id === 'finn' ? { id, name: '攤子', keeper: 'finn', who: '芬恩', greeting: '嗨', thanks: '謝謝', haggle: true, stock: ['star-berry', 'blade', 'nest-a', 'relic'] } : undefined),
   chest: (zone, o) => (zone === 'z' && o === 'box' ? { coins: 15, items: ['star-berry'] } : undefined),
   haggle: () => ({ id: 'h', band: 'low', says: 'Hi', prompt: '？', choices: ['a', 'b', 'c'], answer: 2, explanation: '。' }),
 };

@@ -91,6 +91,9 @@ test('故事裡的真名一句一句念；輸過就少一句，練習與分段�
   expect([versesIn({ ...fight, script: null }, ox, at7({ restored: [ox.id] })), versesIn({ ...fight, tune: { share: 0.5 } }, ox, at7())]).toEqual([1, 1]);
   const two = at({ gates: [50] });
   expect([verseText(two, at({ foeHp: 50 }), false).includes('愣了一下'), verseText(two, at({ foeHp: 50 }), true).includes('大招停住了'), verseText(two, at({ foeHp: 60 }), true), verseText(two, at({ foeHp: 0 }), true)]).toEqual([true, true, '', '']);
+  // 沙漏漏完已經挨過大招：不能說大招停住了。答題念完會重新蓄力，出招念完回合沒有動
+  const late = at({ gates: [50], acted: true, turn: 3 });
+  expect([verseText(late, at({ foeHp: 50, turn: 6 }), true), verseText(late, at({ foeHp: 50, turn: 3 }), true)]).toEqual(['這一句念完了！牠愣了一下，重新蓄力。', '這一句念完了！']);
 });
 
 test('說到立盾要幾顆星的句子，跟真正扣的一樣多', () => {

@@ -79,8 +79,8 @@ export const EMBER_STARS = 2;
 
 /** 分三句的大戰，念完一句，下一句開頭的一兩個字也跟著亮（十六個字缺十個，一個字是十分之一）。不然一場要答到十六題 */
 export const SPARK = { from: 3, share: 0.15 };
-/** 每一句念完時還剩幾點 */
-const gatesOf = (hp: number, verses = 1): number[] => Array.from({ length: verses - 1 }, (_, i) => Math.round(hp * (verses - 1 - i) / verses));
+/** 每一句念完時還剩幾點。除不盡就往下取，那一句的最後一個字才亮得起來 */
+const gatesOf = (hp: number, verses = 1): number[] => Array.from({ length: verses - 1 }, (_, i) => Math.floor(hp * (verses - 1 - i) / verses));
 export const newDuel = (foeHp: number, team: Team = NEW_TEAM, start: Start = FRESH): Duel => ({
   gates: gatesOf(foeHp, start.verses), spark: (start.verses ?? 1) >= SPARK.from ? Math.ceil(foeHp * SPARK.share) : 0, team, foeHp: Math.max(1, Math.round(foeHp * (1 - start.kept))), hp: PLAYER_HP, turn: 0, acted: false, shield: start.ally !== null, chill: 0, burn: 0, stars: Math.min(MAX_STARS, team.perks.stars + (start.ember ? EMBER_STARS : 0)), chain: 0, streak: 0, wrongStreak: 0, difficulty: 1, answered: 0, correct: 0,
 });

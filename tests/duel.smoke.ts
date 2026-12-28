@@ -877,4 +877,10 @@ test('真名一句一句念：一招最多念完一句，念完牠重新蓄力�
   expect([...stopsOf('一二三四五六七八', open(2).gates, foe.hp)]).toEqual([3]);
   expect([...stopsOf('一二三四五六七八九十甲乙丙丁戊己', open(2).gates, foe.hp)]).toEqual([7]);
   for (const [g, small, big] of [[3, 1, 2], [4, 2, 2], [5, 2, 2], [6, 2, 3], [7, 2, 3]] as const) expect([versesOf(g, false), versesOf(g, true)]).toEqual([small, big]);
+  // 體力除不盡時，念完的那一句也要亮到最後一個字；分兩句的，這時就能喊真名
+  for (const name of ['一二三四五六七八', '一二三四五六七八九十甲乙丙丁戊己']) for (const verses of [2, 3]) for (let hp = 60; hp < 260; hp++) {
+    const { gates = [] } = newDuel(hp, team, start(verses)), ends = [...stopsOf(name, gates, hp)];
+    gates.forEach((at, i) => expect([hp, inscriptionOf(name, at, hp).slice(0, ends[i]! + 1).every((c) => c.known)]).toEqual([hp, true]));
+    if (verses === 2) { expect([hp, canCall({ ...newDuel(hp, team, start(2)), foeHp: gates[0]! }, hp)]).toEqual([hp, true]); if (name.length === 16) expect([hp, ends]).toEqual([hp, [7]]); }
+  }
 });
