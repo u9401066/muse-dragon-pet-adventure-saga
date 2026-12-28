@@ -20,6 +20,9 @@ export const QUIET: ReadonlySet<string> = new Set(['chime-1', 'chime-7', 'chime-
   'lamp-one', 'lamp-two', 'tower-window', 'back-lamp', 'ice-basin', 'quiet-hearth']);
 /** 時間停住的地方，走到第幾階（docs/traces.md）才醒過來；以前什麼都不會動，也沒有聲音 */
 export const WAKES: Readonly<Record<string, number>> = { 'late-pear': 1, greyford: 3 };
+/** 整個鎮停在同一刻的地方，讀完哪一幕時間才再走。灰渡〈麵包還是熱的〉：每一支煙囪都有煙，煙沒有在動；天亮那一幕煙才往上飄 */
+const HALTED: Readonly<Record<string, string>> = { greyford: 'm7-before-daybreak' };
+export const halted = (zone: string, completed: readonly string[] = []): boolean => zone in HALTED && !completed.includes(HALTED[zone]!);
 
 /** 照順序找，先中先贏 */
 const RULES: readonly (readonly [(o: Thing) => boolean, Reaction])[] = [

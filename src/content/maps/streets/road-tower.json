@@ -1,0 +1,16 @@
+{
+  "zone": "road-tower",
+  "houses": [
+    {"art":"river/side-a","at":[5,-1]},
+    {"art":"river/front-d","at":[18,0]},
+    {"art":"river/front-b","at":[9,25]},
+    {"art":"river/front-c","at":[16,25]}
+  ],
+  "folk": [
+    {"look":"flax","at":[17,9],"path":[[17,14],[13,9]]},
+    {"look":"apron","at":[27,13],"path":[[29,13]]}
+  ],
+  "groups": [
+    {"art":"common/folk-09","at":[16,19],"flip":true}
+  ]
+}

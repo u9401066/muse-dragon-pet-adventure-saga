@@ -26,6 +26,8 @@ export function frameAir(textures: Phaser.Textures.TextureManager): void {
 
 const LEAVES = 9, PUFFS = 4, BIRDS = 3, DUST = 12, TURN = { south: 0, west: 90, north: 180, east: 270 };
 interface Mote { img: Phaser.GameObjects.Image; seed: number; x: number; y: number }
+/** 停住的一團煙：下面細、上面胖，歪向左邊。[左右, 往上, 大小, 濃淡] */
+const PLUME = [[-1, 7, 0.17, 0.85], [-5, 19, 0.27, 0.8], [-12, 33, 0.4, 0.75], [-22, 47, 0.5, 0.6]] as const;
 export interface Lights { windows: [number, number, number][]; fires: [number, number, number][]; chimneys: [number, number, number][] }
 
 export class Air {
@@ -37,16 +39,18 @@ export class Air {
   private arrows: { img: Phaser.GameObjects.Image; g: Gate }[] = [];
   private flock = 0;
 
-  constructor(private scene: Phaser.Scene, private still: boolean, private warm: boolean, indoors: boolean, lights: Lights, gates: readonly Gate[], w: number, h: number) {
+  constructor(private scene: Phaser.Scene, private still: boolean, private warm: boolean, indoors: boolean, lights: Lights, gates: readonly Gate[], w: number, h: number, halted = false) {
     const add = (f: Frame, x: number, y: number, scale: number, depth: number, alpha = 1) => scene.add.image(x, y, KEY, f).setScale(scale).setDepth(depth).setAlpha(alpha);
     for (const [x, y, d] of lights.windows) this.lights.push({ img: add('glow', x, y, 0.95, d, 0.6), base: 0.6, seed: x });
     for (const [x, y, r] of lights.fires) this.lights.push({ img: add('glow', x, y, r / (indoors ? 150 : 100), indoors ? 92000 : 91000, 0.62).setBlendMode(Phaser.BlendModes.ADD), base: 0.62, seed: x });
     for (const g of gates) if (g.edge) this.arrows.push({ g, img: add('arrow', g.x, g.y, 0.5, 91500, 0.9).setAngle(TURN[g.dir]) });
     const mote = (list: Mote[], n: number, make: (i: number) => Phaser.GameObjects.Image) => { for (let i = 0; i < n; i++) { const img = make(i); list.push({ img, seed: i * 1.7 + 0.3, x: img.x, y: img.y }); } };
+    // 時間停住的鎮：每一支煙囪上面都有煙，可是不動
+    if (halted && !indoors) for (const [x, y, d] of lights.chimneys) for (const [dx, up, size, alpha] of PLUME) add('puff', x + dx, y - up, size, d, alpha);
     if (!still && indoors) mote(this.dust, DUST, (i) => add('dust', 60 + ((i * 97) % Math.max(1, w - 120)), 100 + ((i * 61) % Math.max(1, h - 150)), 0.5, 92500, 0.5));
     if (!still && !indoors) {
       mote(this.leaves, LEAVES, (i) => add(i % 2 ? 'leaf' : 'leaf2', (i * 173) % w, (i * 271) % h, 0.42, 94000, 0.9));
-      for (const [x, y, d] of lights.chimneys.slice(0, 3)) mote(this.puffs, PUFFS, () => add('puff', x, y, 0.2, d, 0));
+      if (!halted) for (const [x, y, d] of lights.chimneys.slice(0, 3)) mote(this.puffs, PUFFS, () => add('puff', x, y, 0.2, d, 0));
       mote(this.birds, BIRDS, () => add('up', -200, -200, 0.4, 94500, 0.8));
     }
     if (still) for (const a of this.arrows) this.bob(a, 0);

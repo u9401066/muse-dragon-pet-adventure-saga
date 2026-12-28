@@ -3,6 +3,8 @@ import '../../assets/map/atlas/field.css';
 /** 城鎮地圖：右上角的羊皮紙小圖，點開看全鎮（docs/small-map.md）。只畫走過的地方 */
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Zone } from '../content/schema.ts';
+import { cleared, streetOf } from '../../assets/map/streets/index.ts';
+import { kindOf } from '../engine/streets.ts';
 import { landmarks, spotOn, trace, SIGHT, type Landmark } from '../engine/chart.ts';
 import { groundAt, tileAt, TILE, type Ground } from '../engine/map.ts';
 import { folkName } from './content.ts';
@@ -15,7 +17,9 @@ const WASH: Record<Ground, string> = { grass: '#e6d8a8', dirt: '#cfae78', cobble
 const DOT = { main: '#8f2d1b', taken: '#2f5d7c', open: '#2f5d7c' } as const, SIGN = { main: '！', taken: '！', open: '？' } as const;
 
 /** 把整張圖畫成墨線羊皮紙，再依足跡擦出看得見的部分。k 是一格幾個像素 */
-function ink(zone: Zone, k: number): HTMLCanvasElement {
+function ink(town: Zone, k: number): HTMLCanvasElement {
+  // 蓋了背景房屋的格子當成草地，才不會畫成一排樹
+  const zone = cleared(town);
   const W = zone.rows[0]!.length, H = zone.rows.length, el = document.createElement('canvas');
   el.width = W * k; el.height = H * k;
   const g = el.getContext('2d')!, line = Math.max(1, k * 0.09);
@@ -38,6 +42,13 @@ function ink(zone: Zone, k: number): HTMLCanvasElement {
   }
   g.globalAlpha = 1;
   for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) if (tileAt(zone, c, r) === 'T') path([[c + 0.5, r + 0.05], [c + 0.88, r + 0.72], [c + 0.12, r + 0.72]], '#a9ad72');
+  // 進不去的房子只畫淡淡的屋頂，不畫門
+  g.globalAlpha = 0.5;
+  for (const { art, at: [x, y] } of streetOf(zone.id).houses) {
+    const { size: [w, d], homes } = kindOf(art), foot = y + d;
+    if (homes && foot > 0.5 && y < H) path([[x + 0.15, foot - 0.1], [x + 0.15, foot - 0.9], [x + 0.6, foot - 1.5], [x + w - 0.6, foot - 1.5], [x + w - 0.15, foot - 0.9], [x + w - 0.15, foot - 0.1]], '#d8c79c');
+  }
+  g.globalAlpha = 1;
   for (const o of zone.objects) {
     if (o.kind !== 'building' || !o.size) continue;
     const [x, y] = o.at, [w, h] = o.size, eave = y + h * 0.55;

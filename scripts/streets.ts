@@ -3,6 +3,7 @@
  * 自動排街景：背景房屋與路人（docs/world-scale.md、docs/small-map.md）。離線執行，每次結果相同。
  *   bun scripts/streets.ts millstone everlight   只排這幾張
  *   bun scripts/streets.ts all                   全部地區
+ *   bun scripts/streets.ts all --view            只量現在的資料：一個手機畫面看得到幾間
  * 結果寫進 src/content/maps/streets/<地區>.json，之後可以手動微調。
  * 已經微調過的檔案不會被蓋掉；真的要重排，加 --again。
  */
@@ -11,11 +12,12 @@ import { resolve } from 'node:path';
 import '../src/ui/packs-all.ts';
 import { heaps } from '../assets/map/route-depth/banks.ts';
 import { faceOf, hasArt } from '../assets/map/streets/catalog.ts';
+import { streetOf } from '../assets/map/streets/index.ts';
 import { stones } from '../src/content/stones.json';
 import type { Street, Zone, ZoneObject } from '../src/content/schema.ts';
-import { reachable } from '../src/engine/map.ts';
+import { reachable, routeTo, standTiles, TILE } from '../src/engine/map.ts';
 import { plotObject } from '../src/engine/plots.ts';
-import { cellsOf, COMPANIES, faults, hides, homesIn, homesSeen, KINDS, kindOf, mayBuild, mostFolk, peopleIn, PLANS, porchOf, SIDE, SKYLINE, SOUTH, touching, type Cell, type House } from '../src/engine/streets.ts';
+import { before, cellsOf, COMPANIES, doorsteps, faults, hides, homesIn, homesSeen, inView, KINDS, kindOf, mayBuild, mostFolk, peopleIn, PLANS, porchOf, settled, SIDE, SKYLINE, SOUTH, spareOf, touching, yardFaults, type Cell, type House } from '../src/engine/streets.ts';
 import { mends, plotAt, quests, traceFiles, zones } from '../src/ui/content.ts';
 
 const between = ([a, b]: Cell, [c, d]: Cell): Cell[] => { const n = Math.max(Math.abs(c - a), Math.abs(d - b), 1); return Array.from({ length: n + 1 }, (_, i) => [Math.round(a + (c - a) * i / n), Math.round(b + (d - b) * i / n)]); };
@@ -38,8 +40,36 @@ export function keepOf(zone: Zone): Cell[] {
   for (const m of mends) if (m.zone === zone.id) keep.push(...[m, ...m.extras].map((o): Cell => [o.at[0], o.at[1]]));
   for (const h of heaps[zone.id] ?? []) keep.push(...h.cells);
   for (const s of stones) if (s.zone === zone.id) keep.push([s.at[0]!, s.at[1]!]);
+  keep.push(...spareOf(zone.id));
   return keep;
 }
+/**
+ * 蓋在草地上的房子還要多讓開的：對手徘徊的九格、每一條腳印、每一件東西的四周、鎮民走的路旁邊。
+ * 這些地方本來走得到，被房子圍住就會找不到。
+ */
+export function yardKeep(zone: Zone): Set<string> {
+  const out = new Set(keepOf(zone).map((c) => c.join())), wide = ([c, r]: Cell) => { for (let y = -1; y <= 1; y++) for (let x = -1; x <= 1; x++) out.add(`${c + x},${r + y}`); };
+  for (const o of onStreet(zone)) {
+    if (o.kind === 'foe' || o.kind === 'npc') wide(o.at);
+    if (o.kind !== 'building') for (const c of standTiles(o)) out.add(c.join());
+    for (const t of o.left ?? []) if (t.at) out.add(t.at.join());
+  }
+  for (const f of traceFiles) if (f.zone === zone.id) for (const { room, at, size } of f.traces) if (!room && at) for (let y = 0; y < (size?.[1] ?? 1); y++) for (let x = 0; x < (size?.[0] ?? 1); x++) out.add(`${at[0] + x},${at[1] + y}`);
+  for (const { trail } of [...zone.beats, ...quests.filter((q) => q.zone === zone.id).flatMap((q) => q.beats)]) for (const way of trail ? [trail.way, ...(trail.others ?? []).map((o) => o.way)] : []) way.forEach((p, i) => { if (i) for (const c of between(way[i - 1]!, p)) out.add(c.join()); });
+  return out;
+}
+/** 從起點和每一個出口，走到每一件東西旁邊要幾格。蓋了房子以後，沒有一段可以多走超過一成 */
+export function strides(zone: Zone, keep: readonly Cell[] = keepOf(zone)): Map<string, number> {
+  const out = new Map<string, number>(), ends = new Map(keep.map((c) => [c.join(), c]));
+  for (const from of [zone.spawn, ...(zone.exits ?? []).map((e) => e.at)]) for (const [key, at] of ends) {
+    const goals = [at, ...standTiles({ at: [...at] } as unknown as ZoneObject)] as [number, number][], n = routeTo(zone, (from[0] + 0.5) * TILE, (from[1] + 0.5) * TILE, goals).length;
+    if (n) out.set(`${from.join()} → ${key}`, n - 1);
+  }
+  return out;
+}
+/** 蓋了以後多走太遠、或走不到的地方 */
+export const detours = (old: ReadonlyMap<string, number>, now: ReadonlyMap<string, number>): string[] => [...old].filter(([k, n]) => (now.get(k) ?? Infinity) > n * 1.1).map(([k, n]) => `${k}：${n} 格變成 ${now.get(k) ?? '走不到'}`);
+
 /** 路面也不讓房子蓋住，走在街上才看得到自己 */
 const lanes = (zone: Zone): Cell[] => zone.rows.flatMap((row, r) => [...row].flatMap((t, c): Cell[] => (/[=:B]/.test(t) ? [[c, r]] : [])));
 
@@ -49,20 +79,26 @@ const wide = (h: House) => kindOf(h.art).size[0];
 const across = (a: House, b: House) => Math.min(a.at[0] + wide(a), b.at[0] + wide(b)) - Math.max(a.at[0], b.at[0]);
 
 function houses(zone: Zone): House[] {
-  const plan = PLANS[zone.id]!, keep = keepOf(zone), clear = [...keep, ...lanes(zone)], seen = reachable(zone);
+  const plan = PLANS[zone.id]!;
+  if (plan.set) return [...plan.set];
+  const keep = keepOf(zone), clear = [...keep, ...lanes(zone)], seen = reachable(zone);
   const cols = zone.rows[0]!.length, rows = zone.rows.length, here = [...seen].map((k) => k.split(',').map(Number) as [number, number]);
   const own = zone.objects.filter((o) => o.kind === 'building').map((o) => ({ x: o.at[0] + (o.size?.[0] ?? 1) / 2, y: o.at[1] + (o.size?.[1] ?? 1), n: 1 }));
-  const goal = Math.max(0, (plan.goal ?? own.length + (plan.more ?? 0)) - homesSeen(zone, []));
-  const variants = (kind: string): string[] => ['-a', '-b', '-c', '-d', ''].map((v) => `${plan.region}/${kind}${v}`).flatMap((c) => (plan.snow && hasArt(`ridge/${c.split('/')[1]}-snow`) ? [`ridge/${c.split('/')[1]}-snow`] : hasArt(c) ? [c] : []));
-  const out: House[] = [], used = new Map<string, number>(), taken = new Set<string>();
+  const goal = Math.max(0, (plan.goal ?? own.length + (plan.more ?? 0)) - homesSeen(zone, []) - (plan.yard?.length ?? 0));
+  const variants = (kind: string): string[] => ['-a', '-b', '-c', '-d', ''].map((v) => `${plan.region}/${kind}${v}`).flatMap((c) => { const art = plan.snow ? `ridge/${c.split('/')[1]}-snow` : c; return hasArt(art) ? [art] : []; }); // 雪地只用積雪的圖，綠藤和稻田不可以出現
+  const out: House[] = [], used = new Map<string, number>(), taken = new Set<string>(), spare = new Set(spareOf(zone.id).map((c) => c.join()));
 
+  /** 一個畫面裡已經有幾間一模一樣的 */
+  const alike = (h: House) => out.filter((o) => o !== h && faceOf(o.art) === faceOf(h.art) && Math.abs(o.at[0] - h.at[0]) < 8 && Math.abs(o.at[1] - h.at[1]) < 9).length;
   /** 同一種裡挑一張：不和鄰居一樣，而且用得最少的 */
   const pick = (kind: string, at: [number, number]): House | null => {
     const list = variants(kind).map((art) => ({ art, at })).filter((h) => !out.some((o) => faceOf(o.art) === faceOf(h.art) && touching(o, h)));
-    list.sort((a, b) => (used.get(a.art) ?? 0) - (used.get(b.art) ?? 0) || hash(...at, a.art.length, a.art.charCodeAt(a.art.length - 1)) - hash(...at, b.art.length, b.art.charCodeAt(b.art.length - 1)));
+    // 小地方房子少，一眼看得完：附近有同一款的也排後面
+    const twins = plan.line ? new Map(list.map((h) => [h.art, alike(h)])) : null;
+    list.sort((a, b) => (twins ? twins.get(a.art)! - twins.get(b.art)! : 0) || (used.get(a.art) ?? 0) - (used.get(b.art) ?? 0) || hash(...at, a.art.length, a.art.charCodeAt(a.art.length - 1)) - hash(...at, b.art.length, b.art.charCodeAt(b.art.length - 1)));
     return list[0] ?? null;
   };
-  const put = (h: House) => { out.push(hash(...h.at, 5) < 0.45 ? { ...h, flip: true } : h); used.set(h.art, (used.get(h.art) ?? 0) + 1); for (const c of cellsOf(h)) taken.add(c.join()); };
+  const put = (h: House) => { out.push(hash(...h.at, 5) < 0.45 ? { ...h, flip: true } : h); used.set(h.art, (used.get(h.art) ?? 0) + 1); for (const c of cellsOf(h)) taken.add(c.join()); for (const b of views(h)) b.n += kindOf(h.art).homes; };
 
   /** 每一種可以放的位置先算好，離人走得到的地方有多遠也先量 */
   const sites = (['front', 'side', 'row', 'back', 'shed', 'wall', 'alley', 'field'] as const).flatMap((kind) => {
@@ -71,7 +107,7 @@ function houses(zone: Zone): House[] {
     const [w, d] = KINDS[kind]!.size, list: { h: House; cells: string[]; kind: typeof kind; at: [number, number]; far: number; faces: number }[] = [];
     for (let r = -SKYLINE; r + d <= rows + SOUTH; r++) for (let c = -SIDE; c + w <= cols + SIDE; c++) {
       const h: House = { art, at: [c, r] };
-      if (![...cellsOf(h)].every(([x, y]) => mayBuild(zone, x, y)) || clear.some(([x, y]) => hides(h, x, y))) continue;
+      if (![...cellsOf(h)].every(([x, y]) => mayBuild(zone, x, y) && !spare.has(`${x},${y}`)) || clear.some(([x, y]) => hides(h, x, y))) continue;
       const far = Math.min(...here.map(([x, y]) => Math.max(c - x, x - (c + w - 1), 0) + Math.max(r - y, y - (r + d - 1), 0) * 0.8));
       const faces = Array.from({ length: w }, (_, i) => seen.has(`${c + i},${r + d}`)).filter(Boolean).length / w;
       list.push({ h, cells: [...cellsOf(h)].map((x) => x.join()), kind, at: [c, r], far, faces });
@@ -81,8 +117,13 @@ function houses(zone: Zone): House[] {
   /** 一個畫面（8 × 17 格）裡已經有幾間 */
   const crowd = (x: number, y: number) => [...own, ...out.map((h) => ({ x: h.at[0] + wide(h) / 2, y: footOf(h), n: kindOf(h.art).homes }))].reduce((n, o) => n + (Math.abs(o.x - x) < 4.5 && Math.abs(o.y - y) < 8 ? o.n : 0), 0);
   const want = plan.region === 'city' ? 6 : 5;
-  /** 往左右數，連在一起的有幾格寬 */
-  const run = (h: House): number => { let width = 0; const queue = [h], met = new Set<House>(); while (queue.length) { const a = queue.pop()!; width += wide(a); for (const o of out) if (!met.has(o) && o !== a && footOf(o) === footOf(a) && (o.at[0] === a.at[0] + wide(a) || a.at[0] === o.at[0] + wide(o))) { met.add(o); queue.push(o); } } return width; };
+  /** 寫了 line 的地方房子要分散：站在哪裡都看得到幾間。回傳蓋在這裡以後，有多少原本空空的位置會看到它 */
+  const bare = here.map(([x, y]) => ({ x: Math.max(0, Math.min(cols - 1, x)) + 0.5, y: y + 0.5, n: own.filter((o) => Math.abs(o.x - x - 0.5) < 4.5 && Math.abs(o.y - 1.5 - y) < 8).length }));
+  const views = (h: House) => { const x = h.at[0] + wide(h) / 2, y = footOf(h) - 1; return bare.filter((b) => Math.abs(b.x - x) < 4.5 && Math.abs(b.y - y) < 8); };
+  const fills = (h: House) => (plan.line ? Math.min(1, views(h).reduce((n, b) => n + Math.max(0, 1 - b.n / 2), 0) / 50) * 7 : 0);
+  /** 往左右數，連在一起的有幾格寬。寫了 line 的地方，只隔一棵樹也算連在一起 */
+  const slack = plan.line ? 1 : 0;
+  const run = (h: House): number => { let width = 0; const queue = [h], met = new Set<House>(); while (queue.length) { const a = queue.pop()!; width += wide(a); for (const o of out) if (!met.has(o) && o !== a && footOf(o) === footOf(a) && ((o.at[0] >= a.at[0] + wide(a) && o.at[0] <= a.at[0] + wide(a) + slack) || (a.at[0] >= o.at[0] + wide(o) && a.at[0] <= o.at[0] + wide(o) + slack))) { met.add(o); queue.push(o); } } return width; };
 
   const place = (kinds: readonly string[], enough: () => boolean, rows = Infinity) => {
     while (!enough()) {
@@ -104,8 +145,8 @@ function houses(zone: Zone): House[] {
         if (s.kind === 'alley' && !(next(h.at[0], 0) && next(h.at[0] + wide(h), 1))) continue;
         if (s.kind === 'wall' && !out.some((o) => footOf(o) === foot && across(o, h) === 0)) continue;
         const beside = out.some((o) => footOf(o) === foot && across(o, h) === 0), line = run(h), x = h.at[0] + wide(h) / 2;
-        const score = 20 - s.far * 1.5 + s.faces * 4 + (beside ? 3 : 0) - Math.max(0, line - 9) * 0.9 - Math.max(0, crowd(x, foot) + n - want) * 1.4
-          + (s.kind === 'row' ? 0.6 : s.kind === 'back' ? 3 : 0) + hash(...h.at, wide(h)) * 1.6;
+        const score = 20 - s.far * 1.5 + s.faces * 4 + (beside ? 3 : 0) - Math.max(0, line - (plan.line ?? 9)) * (plan.line ? 2.4 : 0.9) - Math.max(0, crowd(x, foot) + n - want) * 1.4
+          + (s.kind === 'row' ? 0.6 : s.kind === 'back' ? 3 : 0) + hash(...h.at, wide(h)) * 1.6 + fills(h) + (s.kind === 'front' && plan.empty >= 0.4 ? 3 : 0); // 只有正面那種寬度畫了空屋，空屋特別多的地方要多放幾間
         // 挑圖最花時間，分數夠高才挑
         if (score > top) { const picked = pick(s.kind, s.at); if (picked) { top = score; best = picked; } }
       }
@@ -120,16 +161,48 @@ function houses(zone: Zone): House[] {
   place(['alley'], () => false);
   place(['field'], () => out.filter((h) => !kindOf(h.art).tall).length >= Math.ceil(goal / 18));
   place(['shed', 'wall'], () => out.length >= extra + Math.floor(goal / 5));
-  // 一部分是空屋：關著窗、門口長草，散在各處
-  const singles = out.filter((h) => /\/front-/.test(h.art)).length, count = Math.min(Math.round(goal * plan.empty), Math.ceil(singles * 0.6)), order = out.map((h, i) => ({ h, i })).filter(({ h }) => /\/front-/.test(h.art)).sort((a, b) => hash(...a.h.at, 71) - hash(...b.h.at, 71));
+  // 一部分是空屋：關著窗、門口長草，散在各處。空屋特別多的地方集中在原有的空屋旁邊，走到那裡才看得出來整條街沒有人住
+  const ghost = plan.empty >= 0.4 ? zone.objects.find((o) => o.kind === 'building' && o.id.startsWith('empty')) : undefined;
+  const singles = out.filter((h) => /\/front-/.test(h.art)).length, count = Math.min(Math.round(goal * plan.empty), Math.ceil(singles * Math.max(0.6, plan.empty * 2))), order = out.map((h, i) => ({ h, i })).filter(({ h }) => /\/front-/.test(h.art)).sort((a, b) => (ghost ? Math.hypot(a.h.at[0] - ghost.at[0], a.h.at[1] - ghost.at[1]) - Math.hypot(b.h.at[0] - ghost.at[0], b.h.at[1] - ghost.at[1]) : hash(...a.h.at, 71) - hash(...b.h.at, 71)));
   let done = 0;
   for (const { h, i } of order) {
     if (done >= count) break;
-    const art = variants('empty').filter((v) => !out.some((o) => o !== h && faceOf(o.art) === faceOf(v) && touching(o, h))).sort((a, b) => (used.get(a) ?? 0) - (used.get(b) ?? 0))[0];
+    const art = variants('empty').filter((v) => !out.some((o) => o !== h && faceOf(o.art) === faceOf(v) && touching(o, h)) && !(plan.line && !ghost && alike({ ...h, art: v }) - (faceOf(h.art) === faceOf(v) ? 1 : 0) > 1)).sort((a, b) => (used.get(a) ?? 0) - (used.get(b) ?? 0))[0];
     if (!art) continue;
     out[i] = { ...h, art }; used.set(art, (used.get(art) ?? 0) + 1); done++;
   }
+  yards(zone, out, pick);
   return out.sort((a, b) => footOf(a) - footOf(b) || a.at[0] - b.at[0]);
+}
+
+/** 蓋在空草地上：一間一間挑，先補一間都看不到的地方。門前最好就是路，同一排不連著放 */
+function yards(zone: Zone, out: House[], pick: (kind: string, at: [number, number]) => House | null): void {
+  const { yard = [] } = PLANS[zone.id]!, free = reachable(zone), keep = yardKeep(zone), clear = [...keepOf(zone), ...lanes(zone)], old = strides(zone), mine: House[] = [];
+  const here = [...free].map((k) => k.split(',').map(Number) as [number, number]);
+  const sees = (h: House, [c, r]: Cell) => { const [w, d] = kindOf(h.art).size; return Math.abs(h.at[0] + w / 2 - c - 0.5) <= 4 && Math.abs(h.at[1] + d / 2 - r - 0.5) <= 8.5; };
+  const flat = [...zone.objects.filter((o) => o.kind === 'building').map((o): House => ({ art: 'x/front', at: [o.at[0], o.at[1] + (o.size?.[1] ?? 1) - 2] })), ...out];
+  const crowd = here.map((c) => flat.reduce((n, h) => n + (sees(h, c) ? kindOf(h.art).homes : 0), 0));
+  for (const kind of yard) {
+    const [w, d] = KINDS[kind]!.size, list: { at: [number, number]; score: number }[] = [];
+    for (let r = 1; r + d < zone.rows.length; r++) for (let c = 1; c + w < zone.rows[0]!.length; c++) {
+      const h: House = { art: `x/${kind}`, at: [c, r] };
+      if (yardFaults(zone, [h], [...out, h], free, keep).length || clear.some(([x, y]) => hides(h, x, y))) continue;
+      const gain = here.reduce((n, p, i) => n + (sees(h, p) ? 1 / (1 + crowd[i]!) : 0), 0) / here.length;
+      const lane = [1, 2, 3].find((n) => Array.from({ length: w }, (_, i) => zone.rows[r + d - 1 + n]?.[c + i] ?? '#').some((t) => /[=:]/.test(t))) ?? 5;
+      const line = mine.filter((o) => footOf(o) === r + d && Math.abs(o.at[0] - c) < 9).length;
+      list.push({ at: [c, r], score: gain * 40 - lane * 0.5 - line * 1.5 + hash(c, r, w) * 0.8 });
+    }
+    for (const { at } of list.sort((a, b) => b.score - a.score)) {
+      const h = pick(kind, at);
+      if (!h) continue;
+      const lots = [...mine, h].flatMap((x) => [...cellsOf(x)]).filter(([x, y]) => zone.rows[y]![x] === '.'), now = settled(zone, lots);
+      if (reachable(now).size !== free.size - lots.length || detours(old, strides(now)).length) continue;
+      const put = hash(...at, 5) < 0.45 ? { ...h, flip: true as const } : h;
+      mine.push(put); out.push(put);
+      here.forEach((p, i) => { if (sees(put, p)) crowd[i]!++; });
+      break;
+    }
+  }
 }
 
 /** 站著的人大約佔一半。站在路邊、屋前或空地：不站在路上、不靠近任務與門口、不被房子擋住 */
@@ -161,15 +234,16 @@ function groups(zone: Zone, blocks: readonly House[]): Street['groups'] {
   return out;
 }
 
-/** 路人走在路上：起點彼此離得越遠越好，不經過任務、門口和出口的格子 */
+/** 路人走在路上：起點彼此離得越遠越好，不經過任務、門口和出口的格子，也不停在房子正前方 */
 function folk(zone: Zone, total: number, standing: Street['groups'], blocks: readonly House[]): Street['folk'] {
   const busy = new Set([...keepOf(zone), ...standing.flatMap(({ at: [c, r] }): Cell[] => [[c, r], [c + 1, r]])].map((c) => c.join())), seen = reachable(zone);
   for (const { at: [c, r] } of zone.exits ?? []) for (let y = -2; y <= 2; y++) for (let x = -2; x <= 2; x++) busy.add(`${c + x},${r + y}`);
   const free = ([c, r]: Cell) => /[=:]/.test(zone.rows[r]?.[c] ?? '') && seen.has(`${c},${r}`) && !busy.has(`${c},${r}`);
-  const porch = new Set(blocks.flatMap(porchOf).map((c) => c.join())), spots = lanes(zone).filter((c) => free(c) && !porch.has(c.join())), out: Street['folk'] = [], used = new Set<string>();
+  const porch = new Set([...blocks.flatMap(porchOf), ...doorsteps(zone)].map((c) => c.join())), stay = (c: Cell) => free(c) && !porch.has(c.join()), spots = lanes(zone).filter(stay), out: Street['folk'] = [], used = new Set<string>();
   const LOOKS = ['flax', 'apron', 'indigo', 'apron', 'ochre', 'flax', 'indigo'] as const;
   const stroll = ([c, r]: Cell): [number, number][] => {
-    const runs = ([[1, 0], [-1, 0], [0, 1], [0, -1]] as const).map(([dx, dy]) => { let n = 0; while (n < 7 && free([c + dx * (n + 1), r + dy * (n + 1)]) && !used.has(`${c + dx * (n + 1)},${r + dy * (n + 1)}`)) n++; return { n, to: [c + dx * n, r + dy * n] as [number, number], dy }; }).filter((e) => e.n >= 2).sort((a, b) => b.n - a.n || hash(c, r, a.dy) - hash(c, r, b.dy));
+    const runs = ([[1, 0], [-1, 0], [0, 1], [0, -1]] as const).map(([dx, dy]) => { let n = 0; while (n < 7 && free([c + dx * (n + 1), r + dy * (n + 1)]) && !used.has(`${c + dx * (n + 1)},${r + dy * (n + 1)}`)) n++; while (n && !stay([c + dx * n, r + dy * n])) n--; return { // 門前走得過去，只是不在那裡停下來
+      n, to: [c + dx * n, r + dy * n] as [number, number], dy }; }).filter((e) => e.n >= 2).sort((a, b) => b.n - a.n || hash(c, r, a.dy) - hash(c, r, b.dy));
     return runs.slice(0, 2).map((e) => e.to);
   };
   while (out.length < total) {
@@ -181,14 +255,16 @@ function folk(zone: Zone, total: number, standing: Street['groups'], blocks: rea
   return out;
 }
 
-export function arrange(zone: Zone): Street {
-  if (!PLANS[zone.id]) return { zone: zone.id, houses: [], folk: [], groups: [] };
-  const blocks = houses(zone), standing = groups(zone, blocks);
-  return { zone: zone.id, houses: blocks, folk: folk(zone, mostFolk(zone) - peopleIn({ folk: [], groups: standing }), standing, blocks), groups: standing };
+export function arrange(built: Zone): Street {
+  if (!PLANS[built.id]) return { zone: built.id, houses: [], folk: [], groups: [] };
+  // 先把上次蓋在草地上的拆掉，再重新排，才會每次結果相同
+  const bare = before(built, streetOf(built.id).lots), twin = PLANS[bare.id]!.twin, blocks = houses(twin ? zones.find((z) => z.id === twin)! : bare);
+  const lots = blocks.flatMap((h) => [...cellsOf(h)]).filter(([c, r]) => bare.rows[r]?.[c] === '.').map(([c, r]): [number, number] => [c, r]), zone = settled(bare, lots), standing = groups(zone, blocks);
+  return { zone: zone.id, ...(lots.length ? { lots } : {}), houses: blocks, folk: folk(zone, mostFolk(zone) - peopleIn({ folk: [], groups: standing }), standing, blocks), groups: standing };
 }
 /** 一筆一行，手動微調時才看得清楚 */
 const lines = (name: string, list: readonly object[]) => `  "${name}": [${list.length ? `\n${list.map((h) => `    ${JSON.stringify(h)}`).join(',\n')}\n  ` : ''}]`;
-export const written = (s: Street): string => `{\n  "zone": ${JSON.stringify(s.zone)},\n${lines('houses', s.houses)},\n${lines('folk', s.folk)},\n${lines('groups', s.groups)}\n}\n`;
+export const written = (s: Street): string => `{\n  "zone": ${JSON.stringify(s.zone)},\n${s.lots ? `  "lots": ${JSON.stringify(s.lots)},\n` : ''}${lines('houses', s.houses)},\n${lines('folk', s.folk)},\n${lines('groups', s.groups)}\n}\n`;
 
 if (import.meta.main) {
   const args = process.argv.slice(2), again = args.includes('--again'), names = args.includes('all') ? Object.keys(PLANS) : args.filter((a) => !a.startsWith('--'));
@@ -196,14 +272,24 @@ if (import.meta.main) {
   for (const id of names) {
     const zone = zones.find((z) => z.id === id);
     if (!zone) { console.log(`沒有 ${id} 這張地圖`); continue; }
-    const street = arrange(zone), text = written(street), file = resolve(import.meta.dir, `../src/content/maps/streets/${id}.json`), plan = PLANS[id];
-    const bad = faults(zone, street.houses, keepOf(zone));
+    if (args.includes('--view')) {
+      const stands = [...reachable(zone)].map((k) => k.split(',').map(Number) as [number, number]), now = streetOf(id).houses, bare = before(zone, streetOf(id).lots), [was, is] = [inView(bare, [], [...reachable(bare)].map((k) => k.split(',').map(Number) as [number, number])), inView(zone, now, stands)];
+      console.log(`${zone.name}｜${homesSeen(zone, now)} 間｜一個畫面 ${was.mean.toFixed(1)} → ${is.mean.toFixed(1)} 間｜一間都看不到 ${Math.round(was.none * 100)}% → ${Math.round(is.none * 100)}%｜傍晚路人 ${peopleIn(streetOf(id))}`);
+      continue;
+    }
+    const street = arrange(zone), built = settled(before(zone, streetOf(id).lots), street.lots), seen = inView(built, street.houses, [...reachable(built)].map((k) => k.split(',').map(Number) as [number, number])), text = written(street), file = resolve(import.meta.dir, `../src/content/maps/streets/${id}.json`), plan = PLANS[id];
+    const bad = faults(built, street.houses, keepOf(zone));
     for (const b of bad) console.log(`  ✗ ${b}`);
-    const line = `${zone.name}：看得到 ${homesSeen(zone, street.houses)} 間${plan?.goal ? `（目標 ${plan.goal}）` : ''}，背景 ${street.houses.length} 筆，路人最多 ${peopleIn(street)} 人（走動 ${street.folk.length} 人、站著 ${street.groups.length} 組）`;
+    const line = `${zone.name}：看得到 ${homesSeen(zone, street.houses)} 間${plan?.goal ? `（目標 ${plan.goal}）` : ''}，一個畫面 ${seen.mean.toFixed(2)} 間${plan?.each ? `（至少 ${plan.each}）` : ''}，${Math.round(seen.none * 100)}% 的地方看不到，背景 ${street.houses.length} 筆，路人最多 ${peopleIn(street)} 人（走動 ${street.folk.length} 人、站著 ${street.groups.length} 組）`;
     if (args.includes('--dry')) { console.log(line); continue; }
     if (existsSync(file) && !again && readFileSync(file, 'utf-8') !== text) { console.log(`${line}\n  檔案和這次排的不一樣，可能手動微調過，沒有動它；要重排請加 --again`); continue; }
     writeFileSync(file, text);
+    // 草地上的房子要擋路：把地圖那幾格改成 T，只換 rows，其他一個字都不動
+    const map = resolve(import.meta.dir, `../src/content/maps/${id}.json`), old = readFileSync(map, 'utf-8');
+    let r = 0;
+    const next = old.replace(/"rows":\s*\[[^\]]*\]/, (all) => all.replace(/"([^"]+)"(?=\s*[,\]])/g, () => `"${built.rows[r++]}"`));
+    if (next !== old) writeFileSync(map, next);
     console.log(line);
   }
-  console.log('排好後執行 bun run content，再跑 bun test ./tests/streets.smoke.ts');
+  if (!args.includes('--view')) console.log('排好後執行 bun run content，再跑 bun test ./tests/streets.smoke.ts');
 }

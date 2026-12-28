@@ -1,0 +1,41 @@
+{
+  "zone": "three-lamps-harbor",
+  "houses": [
+    {"art":"bay/front-c","at":[0,-3],"flip":true},
+    {"art":"bay/front-a","at":[3,-3]},
+    {"art":"bay/side-a","at":[12,-2]},
+    {"art":"bay/front-b","at":[-1,0]},
+    {"art":"bay/front-d","at":[2,0]},
+    {"art":"bay/shed","at":[10,0],"flip":true},
+    {"art":"bay/side-b","at":[15,-1]},
+    {"art":"bay/side-a","at":[17,-1],"flip":true},
+    {"art":"bay/front-d","at":[19,0]},
+    {"art":"bay/shed","at":[19,2]},
+    {"art":"bay/wall-b","at":[21,3]},
+    {"art":"bay/front-a","at":[-5,3],"flip":true},
+    {"art":"bay/empty-a","at":[-2,3]},
+    {"art":"bay/row-b","at":[19,5]},
+    {"art":"bay/side-a","at":[-3,5],"flip":true},
+    {"art":"bay/side-b","at":[-1,5]},
+    {"art":"bay/wall-a","at":[-5,13],"flip":true},
+    {"art":"bay/empty-a","at":[-2,12]},
+    {"art":"bay/row-a","at":[19,13]},
+    {"art":"bay/side-a","at":[-4,14]},
+    {"art":"bay/empty-a","at":[-2,15]},
+    {"art":"bay/side-b","at":[19,16]},
+    {"art":"bay/side-a","at":[21,16]}
+  ],
+  "folk": [
+    {"look":"flax","at":[9,5],"path":[[9,12],[9,3]]},
+    {"look":"apron","at":[9,14],"path":[[9,7],[11,14]]},
+    {"look":"indigo","at":[3,10],"path":[[10,10]]},
+    {"look":"apron","at":[15,10],"path":[[8,10]]},
+    {"look":"ochre","at":[15,17],"path":[[13,17]]},
+    {"look":"flax","at":[4,15],"path":[[8,15]]}
+  ],
+  "groups": [
+    {"art":"common/folk-09","at":[4,11],"flip":true},
+    {"art":"common/folk-10","at":[14,11]},
+    {"art":"common/folk-12","at":[10,3],"flip":true}
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "zone": "book-tower",
+  "houses": [
+    {"art":"wood/empty-a","at":[5,0]},
+    {"art":"wood/row-a","at":[5,25]},
+    {"art":"wood/shed","at":[16,25]},
+    {"art":"wood/front-c","at":[18,25]}
+  ],
+  "folk": [
+    {"look":"flax","at":[7,7],"path":[[7,14],[12,7]]},
+    {"look":"apron","at":[17,13],"path":[[13,13],[20,13]]},
+    {"look":"indigo","at":[9,18],"path":[[11,18]]},
+    {"look":"apron","at":[14,5],"path":[[12,5]]}
+  ],
+  "groups": [
+    {"art":"common/folk-09","at":[9,16]}
+  ]
+}

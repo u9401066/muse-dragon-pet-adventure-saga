@@ -1,7 +1,7 @@
 import { townBridge } from '../../engine/bridges.ts';
 import { stance } from '../../../assets/map/aisles/stance.ts';
 import { lettered, mapFont } from './lettering.ts';
-import { asleep, type Move } from '../../engine/react.ts';
+import { asleep, halted, type Move } from '../../engine/react.ts';
 import { nudge } from './react.ts';
 import { StreetLight } from '../../../assets/map/living049/light.ts';
 import { finishRoom } from '../../../assets/map/rooms069/floor.ts';
@@ -107,6 +107,8 @@ export class ZoneScene extends Phaser.Scene {
   private clearAfter: (() => void) | undefined;
   private clearAir: (() => void) | undefined;
   private lighting = '';
+  /** 背景房屋的煙囪口 */
+  private flues: Lights['chimneys'] = [];
   private daylight: Outdoors | null = null;
   private localLight?: StreetLight;
   private motion: StreetMotion | null = null;
@@ -202,7 +204,7 @@ export class ZoneScene extends Phaser.Scene {
     if (!room) {
       this.tinted.push(...mountHarbor(this, map, data.still, data.restored, lights.windows));
       this.wilds();
-      raise(this, map, props, (key, x, y, scale, foot, flat) => { if (!flat) return this.stand(key, x, y, scale, foot, 8); const img = this.add.image(x, y, key).setOrigin(0.5, foot).setScale(scale); this.tinted.push(img); return img; });
+      this.flues = raise(this, map, props, (key, x, y, scale, foot, flat) => { if (!flat) return this.stand(key, x, y, scale, foot, 8); const img = this.add.image(x, y, key).setOrigin(0.5, foot).setScale(scale); this.tinted.push(img); return img; });
       // 城區不立燈柱：三盞燈都在老碼頭
       if (!map.ward) this.light(data.zone.lamp, lights);
     }
@@ -569,12 +571,12 @@ export class ZoneScene extends Phaser.Scene {
   }
 
   private streetAir(lights: Lights, w: number, h: number) {
-    const key = JSON.stringify([lights, this.gates.filter(g => g.edge)]);
+    const stop = !this.d.room && halted(this.d.zone.id, this.d.completed), key = JSON.stringify([lights, stop, this.gates.filter(g => g.edge)]);
     if (this.clearAir && key === this.lighting) return;
     this.clearAir?.();
     this.lighting = key;
     this.clearAir = collect(this, () => {
-      this.air = new Air(this, this.d.still, this.d.restored, !!this.d.room, lights, this.gates, w, h);
+      this.air = new Air(this, this.d.still, this.d.restored, !!this.d.room, stop ? { ...lights, chimneys: [...lights.chimneys, ...this.flues] } : lights, this.gates, w, h, stop);
     });
   }
 

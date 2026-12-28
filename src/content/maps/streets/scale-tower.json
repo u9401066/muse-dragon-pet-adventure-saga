@@ -1,0 +1,19 @@
+{
+  "zone": "scale-tower",
+  "houses": [
+    {"art":"ridge/row-b","at":[5,-1]},
+    {"art":"ridge/empty-a","at":[14,-1]},
+    {"art":"ridge/front-a","at":[21,24]},
+    {"art":"ridge/field-a","at":[3,24]},
+    {"art":"ridge/side-b","at":[7,24]}
+  ],
+  "folk": [
+    {"look":"flax","at":[16,6],"path":[[16,13],[21,6]]},
+    {"look":"apron","at":[7,7],"path":[[14,7],[7,13]]},
+    {"look":"indigo","at":[14,16],"path":[[14,12],[14,19]]},
+    {"look":"apron","at":[6,17],"path":[[11,17]]}
+  ],
+  "groups": [
+    {"art":"common/folk-12","at":[17,9],"flip":true}
+  ]
+}
