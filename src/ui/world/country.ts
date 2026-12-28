@@ -1,3 +1,4 @@
+import { traces } from './old-shores.ts';
 import { giants, guideStones, fieldAt } from './exploration.ts';
 import cairn from '../../../assets/map/prop-cairn.webp';
 import { sun } from '../../../assets/map/daylight/sun.ts';
@@ -203,6 +204,9 @@ export class Country {
         this.fixtures.push({key:'fern',url:roadFile('fern'),x:x*S+dx,y:y*S+dy,width:h,
           way:{tall:h/PER_METER,foot:.97,inset:1,shade:.73,flatten:true}});
     }
+    for(const {id,at:[x,y],width,aspect,url} of traces)if(!realm.fade(x,y))
+      this.fixtures.push({key:id,url,x:x*S,y:y*S,width,
+        way:{tall:width/aspect/PER_METER,foot:.96,inset:1,shade:.78,flatten:true}});
     for (const {at:[x,y],key} of guideStones(realm)) this.fixtures.push({key:'forest-cairn-'+key,url:cairn,x:x*S,y:y*S,
       width:35, way:{tall:.95,foot:.96,inset:2,shade:.85,flatten:true}});
     for (const m of marks) if (m.view) this.fixtures.push({ key: `way-${m.id}`, url: m.view.url, x: m.view.at[0] * S, y: m.view.at[1] * S, way: waysideGround(m.id, m.view.tall) });

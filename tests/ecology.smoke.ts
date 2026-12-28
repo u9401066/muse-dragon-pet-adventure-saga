@@ -381,3 +381,28 @@ test('潮池只在退潮與低潮露出，固定天色不請孩子等浪，每�
     expect(fieldNote(r,'field-beach-rising')?.note).toContain('石頭');
   } finally {sun.mode=prev;}
 });
+
+import { traces } from '../src/ui/world/old-shores.ts';
+test('四處古地景都可由路肩走近，沒有搶走原本的任務，調查後能在手札重讀',()=>{
+  const before=r.mistStep;
+  try{
+    r.retreat(4);
+    const marks=travelMarks(r,roadTraces,()=>'-'),places=[...r.stops,...r.stations];
+    const html=renderToStaticMarkup(createElement(WaysideBook,{flags:traces.map(t=>lookedAt(t.id))}));
+    expect(html).toContain('古地景');
+    for(const {at:[x,y],name,id,url,width} of traces){
+      const road=r.roads.near(x,y,4)!;
+      expect(road.d*SCALE).toBeGreaterThan(width/2);
+      for(let i=0;i<=32;i++){
+        const a=x+(road.at[0]-x)*i/32,b=y+(road.at[1]-y)*i/32;
+        expect(r.ground(a,b),id).toMatch(/^[.t=]$/);
+      }
+      expect(nearestMark(marks,x,y)).toBeFalsy();
+      expect(nearestSpot(r.spots,x,y)).toBeLessThan(0);
+      expect(nearestPlace(places,x,y)).toBeFalsy();
+      expect(fieldAt(r,x,y,[])).toBe(id);
+      expect(fieldNote(r,id)?.url).toBe(url);
+      expect(html).toContain(name);
+    }
+  }finally{r.retreat(before);}
+});

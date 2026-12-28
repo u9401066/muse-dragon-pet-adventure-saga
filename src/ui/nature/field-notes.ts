@@ -1,3 +1,4 @@
+import { traces } from '../world/old-shores.ts';
 import { seasons, type Term } from '../../../assets/map/daylight/calendar.ts';
 import { sun } from '../../../assets/map/daylight/sun.ts';
 import gravel from '../../../assets/map/relief080/gravel.webp';
@@ -17,7 +18,7 @@ import { giants } from '../world/exploration.ts';
 import { farmPlaces, farmReading, farmNames, type Crop } from '../world/hinterland.ts';
 import { pictures } from './pictures.ts';
 
-export const topics=['田裡','海邊','河邊','大樹'] as const;
+export const topics=['田裡','海邊','河邊','大樹','古地景'] as const;
 export type Note = {id:string; kind:typeof topics[number]; group:string; action:string; name:string; url?:string|undefined; look:string; inspect:string; note:string; remark?:{title:string;text:string}|undefined};
 
 // 只在田裡看得到這樣東西的時候配圖。剛插秧的田不能先拿出一大捆成熟的稻穗。
@@ -97,6 +98,10 @@ export function fieldNote(_r:Realm,id:string):Note|undefined {
 function readField(id:string,flowing?:boolean):Note|undefined {
   if (!id.startsWith('field-')) return;
   const [,kind,tag]=id.split('-');
+  if(kind==='past'){
+    const site=traces.find(t=>t.id===id);
+    return site?{...site,kind:'古地景',group:id}:undefined;
+  }
   if(kind==='farm')return farmPage(id);
   if((kind==='rock' || kind==='beach') && tag && Object.hasOwn(water,tag)) {
     const row=water[tag as keyof typeof water], rock=kind==='rock';
@@ -140,6 +145,6 @@ function readField(id:string,flowing?:boolean):Note|undefined {
 export function fieldWords() {
   const ids=[...Object.keys(oldFields).flatMap(key=>Object.keys(seasons).map(term=>'field-farm-'+key+'-'+term)),
     ...Object.keys(water).flatMap(tag=>['field-beach-'+tag,'field-rock-'+tag]),
-    'field-silt','field-gravel',...giants.flatMap(g=>['field-tree-'+g.id,'field-trail-'+g.id])];
+    'field-silt','field-gravel',...traces.map(t=>t.id),...giants.flatMap(g=>['field-tree-'+g.id,'field-trail-'+g.id])];
   return ids.flatMap(id=>[readField(id,true),readField(id,false)]);
 }

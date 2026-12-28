@@ -125,3 +125,15 @@ test('尋找撞月樹，地理誌先記林口，抵達後才開放樹根位置�
   expect(pine()?.profile?.slice(0,2)).toEqual([[503.2,557.4],[512,542]]);
   expect(profileOf(pine()!)?.points).toHaveLength(65);
 });
+
+test('先在灰河路旁調查，地圖才標出斷土坡',()=>{
+  const r=realm(), before=r.mistStep, {progress}=defaultSave('旅人',5);
+  try{
+    r.retreat(4);
+    const find=()=>placeIndex(progress,[]).find(p=>p.id==='field-past-ferry');
+    expect(find()).toBeUndefined();
+    progress.flags.push(lookedAt('field-past-ferry'));
+    expect(find()?.at).toEqual([876,970]);
+    expect(find()?.image).toBeTruthy();
+  }finally{r.retreat(before);}
+});

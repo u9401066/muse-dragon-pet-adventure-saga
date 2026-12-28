@@ -1,3 +1,4 @@
+import { traces } from './old-shores.ts';
 import { sun } from '../../../assets/map/daylight/sun.ts';
 import { type Pt, type Realm, SCALE as S } from '../../engine/realm.ts';
 import { farmAt } from './hinterland.ts';
@@ -34,10 +35,12 @@ export function forestClue(x:number,y:number) {
 
 // 只在兩條林徑附近算間距，大樹背後四格與左右各三格保留樹冠，前面也留出視線。
 export function trailClearing(X:number,Y:number,size:number) {
-  return giants.some(({root:[u,v]})=>Math.abs(u*S-X-size/2)<size/2+32*S && Math.abs(v*S-Y-size/2)<size/2+32*S);
+  return traces.some(({at:[u,v]})=>Math.abs(u*S-X-size/2)<size/2+8*S && Math.abs(v*S-Y-size/2)<size/2+8*S) ||
+    giants.some(({root:[u,v]})=>Math.abs(u*S-X-size/2)<size/2+32*S && Math.abs(v*S-Y-size/2)<size/2+32*S);
 }
 export function clearOfTrees(x:number,y:number,h:number,key:string) {
   const u=x/S,v=y/S;
+  if(h>=20 && traces.some(({at:[a,b]})=>Math.abs(u-a)<2 && v>b-1 && v<b+Math.max(1,h/S)))return false;
   if (h>=52 && giants.some(({root:[a,b]})=>Math.abs(u-a)<3 && v>b-4 && v<b+Math.max(3,h/S))) return false;
   return !(/rock|basalt|crag/.test(key) || h>=52) || !stones.some(({at:[a,b]})=>Math.hypot(u-a,v-b)<1.5);
 }
@@ -58,6 +61,7 @@ export function nearbyTide(strips:ReturnType<typeof tidalStrips>, x:number,y:num
 export function fieldAt(r:Realm,x:number,y:number,strips:ReturnType<typeof tidalStrips>) {
   const g=r.ground(x,y);
   if (g!=='.' && g!=='t' && g!=='=') return;
+  for(const {id,at:[a,b]} of traces)if(Math.hypot(a-x,b-y)<2.25 && !r.fade(a,b))return id;
   const clue=forestClue(x,y);
   if(clue)return clue;
   if(g==='=')return;
