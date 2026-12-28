@@ -2,16 +2,14 @@
 import { useEffect, useRef } from 'react';
 import { flushSync } from 'react-dom';
 import { journeyHome } from '../../assets/items/checks/consumables.ts';
-import { remember } from '../../assets/map/memory/echoes.ts';
 import { canWarm } from '../../assets/runtime/media.ts';
 import type { Zone } from '../content/schema.ts';
 import type { SaveData } from '../save/types.ts';
 import { objectsOf } from '../engine/map.ts';
 import { departure, unmet } from '../engine/quest.ts';
-import { calmedIn } from '../engine/trigger.ts';
 import { aheadOf } from './ahead.ts';
 import { Crossing, unmoved, type Live, type Stand } from './crossing.ts';
-import { completedOf, freshIn, gateHint, viewOf, type Aims } from './aims.ts';
+import { completedOf, freshIn, gateHint, lookOf, type Aims } from './aims.ts';
 import { FAR, foes, kingdom, mistOf, zones } from './content.ts';
 import { metNoOne } from './met.ts';
 import { gateOf, home, START, type Overlay } from './flow.ts';
@@ -32,9 +30,6 @@ import { bodyOf } from './world/props.ts';
 
 /** 大道旁的觀察牌：圖擺在路外，走在路上就讀得到 */
 const views: Mark[] = roadPages.map((w) => ({ id: w.id, at: w.at, reach: w.reach, view: { url: w.url, at: w.art, tall: w.tall } }));
-
-/** 照這個進度走進去，那裡看起來是什麼樣子：地面和人物先照它備好 */
-export const lookOf = (z: Zone, progress: SaveData['progress']) => { const map = remember(viewOf(z, progress), progress); return { map, calmed: calmedIn(objectsOf(map), progress) }; };
 
 /** 小龍小一點，長大以後大一點 */
 const bigOf = (save: SaveData) => (save.dragon.stage === 'hatchling' ? 1 : 1.4);

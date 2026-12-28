@@ -80,7 +80,8 @@ export async function chosen(from: string): Promise<{ files: string[]; found: Fi
 async function tested(all: readonly string[]): Promise<Finding[]> {
   const files = all.filter((f) => f !== WALK);
   if (!files.length) return [];
-  const { text, ok } = await run(['bun', 'test', '--timeout', '120000', ...files.map((f) => `./${f}`)]), found = failures(text);
+  // 一支測試一個乾淨的環境：擠在同一個程序裡，前一支留下的替身會讓後一支誤判
+  const { text, ok } = await run(['bun', 'test', '--parallel=3', '--timeout', '120000', ...files.map((f) => `./${f}`)]), found = failures(text);
   return ok || found.length ? found : [{ must: true, what: '檢查自己跑不起來，多半是有檔案不見了或寫壞了', at: plain(text).split('\n').filter((l) => /error|Cannot find/i.test(l)).slice(0, 5), fix: '先執行 bun run typecheck' }];
 }
 /** 走路、擺放、觸發：scripts/check-quests.ts 已經會說人話，也會建議搬到哪裡 */

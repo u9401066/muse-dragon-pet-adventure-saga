@@ -4,6 +4,7 @@ import { sun } from '../../assets/map/daylight/sun.ts';
 import { RoadWatch } from '../../assets/battle/encounters/road.ts';
 import { tended } from '../save/actions.ts';
 import { defaultSave, type SaveData } from '../save/types.ts';
+import { lookOf } from './aims.ts';
 import { sound } from './audio.ts';
 import { homeZone, zones } from './content.ts';
 import { gateOf, START, type Overlay } from './flow.ts';
@@ -13,7 +14,7 @@ import { fontsBehind, fontsReady, wholeFonts } from './typeface.ts';
 import type { Notice } from './useNotice.ts';
 import type { Shelf } from './useShelf.ts';
 import type { Story } from './useStory.ts';
-import { lookOf, type Travel } from './useTravel.ts';
+import type { Travel } from './useTravel.ts';
 import type { Walk } from './useWalk.ts';
 import { helloFrom, recapDue } from './welcome.ts';
 
