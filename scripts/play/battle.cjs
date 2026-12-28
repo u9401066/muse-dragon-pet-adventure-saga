@@ -94,7 +94,12 @@ async function play(browser, id) {
     await p.reload(); await p.locator('.book .go').first().click(); await k.wait(2500);
   };
   /** 走到開場；路上影子的開場是「迎戰」那一張 */
-  const enter = async () => { await kind.enter(k); await (kind.road ? k.b('迎戰') : k.open()).waitFor(); };
+  const enter = async () => {
+    // 動手題隨機排在第 2、3、5 題；檢查時固定排在第 2 題，才不會沒遇到就打完
+    if (kind.hands) await p.evaluate(() => { window.realRandom ??= Math.random; Math.random = () => 0.0001; });
+    await kind.enter(k); await (kind.road ? k.b('迎戰') : k.open()).waitFor(); await k.wait(300);
+    if (kind.hands) await p.evaluate(() => { Math.random = window.realRandom; });
+  };
   const begin = async () => { await (kind.road ? k.b('迎戰') : k.open()).click(); await p.locator('.battle .prompt').waitFor(); await k.wait(400); };
   const fighting = async () => !!await p.locator('.battle').count();
   /** 現場出的題不在題庫裡：從畫面元件讀這一題的答案，只給試玩用 */
