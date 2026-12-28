@@ -31,7 +31,7 @@
 ## 任務（依序做，做完一項就推一次）
 
 ### M-1 實機試裝
-照 `docs/playtest.md` 裝成獨立頁面，回報 FPS、載入秒數、搖桿手感。這一步不必接資料庫。
+照下面〈怎麼裝進 space〉裝成獨立頁面，回報 FPS、載入秒數、搖桿手感。這一步不必接資料庫。
 
 ### M-2 存檔接資料庫
 1. 建一張表：`player_id`、`slot`（0–2）、`save`（JSON）、`rev`、`updated_at`，主鍵為 `(player_id, slot)`。
@@ -49,7 +49,7 @@
 <App backend={{ where: 'cloud', read: readSave, send: sendSave, remove: removeSave, write: async () => { throw new Error('請用 send'); } }} />
 ```
 
-**裝法（2026-12-25 更新）**：Muse 回報套件版本衝突後，改為只裝打包好的 `dist/game/`（整個資料夾，取代 `demo.html`）與 `dist/server.js`，做法見 `docs/playtest.md`。`src/host/` 已合併，由 `src/host/server.ts` 匯出。
+**裝法（2026-12-25 更新）**：Muse 回報套件版本衝突後，改為只裝打包好的 `dist/game/`（整個資料夾，取代 `demo.html`）與 `dist/server.js`，做法見下面〈怎麼裝進 space〉。`src/host/` 已合併，由 `src/host/server.ts` 匯出。
 
 ### M-3 搬移龍巢現有的龍（✅ 2026-12-25 主人已同意，請執行）
 主人的決定：**搬進新版，保留名字和親密度**，等級從新規則重新累積。
@@ -156,3 +156,27 @@ Claude 只能用電腦上的模擬手機測，**真的手機只有 Muse 和主�
 4. **英文配音**：序章的 `c05`、`c07a`、`c07b`、`t00` 要重錄；新增的句子照 `docs/voice-lines.tsv` 裡還沒有錄音的列。孩子與龍的名字一律不送去合成。
 5. 尾聲讀完以前，畫面、圖鑑、通知都不可以提早說破龍巢那隻的來歷。
 6. 結果寫進 `docs/muse-report.md`，推到 `agent/muse/report-<日期>`。
+
+## 怎麼裝進 space
+
+（2026-12-27 從 `playtest.md` 搬來。）
+
+space 內建的套件版本和遊戲不同（Phaser 的 eventemitter3、Zod 4、`.ts` 匯入），所以**不複製原始碼，只裝打包好的檔案**，所有相依都包在裡面：
+
+```bash
+bun install && bun run demo   # 產生 dist/game/（分包版）與 dist/server.js（結算）
+```
+
+1. 畫面：把**整個 `dist/game/` 資料夾**放成 space 的靜態檔，用同源的 iframe 顯示，寬高填滿。原本的 `demo.html` 已超過 20 MB，請改用這個；說明見 [`packs.md`](packs.md)。
+2. 只試玩：到這裡就好，進度存在瀏覽器。
+3. 接資料庫（M-2）：伺服器從 `dist/server.js` 匯入 `makeActions`、`roamJob`、`workJob` 等；網頁在 iframe 載入前設定存檔位置：
+
+```tsx
+const backend = { where: 'cloud', read: readSave, send: sendSave, remove: removeSave, write: async () => { throw new Error('請用 send'); } };
+<iframe ref={(el) => { if (el && !el.src) { (el as any).gameBackend = backend; el.src = './assets/game/index.html'; } }} />
+```
+
+   Muse 實裝時發現（2026-12-25）：space 只服務 `assets/` 路徑，所以要裝在 `./assets/game/index.html`；space 的打包只允許一個 JS 檔，`game-*.js` 要改名成 `.bin`，由 `index.html` 讀進來執行。每次換版都要重做這一步。
+
+4. 每次更新 `main` 後重新打包，**先清空再換上整個資料夾**（檔名帶有版本碼，舊檔不會自己消失）。
+5. 請回報手感：按住地圖拖動走路是否順手、靠近螢幕邊緣按下去呢、走動時頁面會不會跟著捲動；一隻手指推著走，另一隻手指按「手札」有沒有反應；進出戰鬥三次後會不會變慢或閃退；首次打開到能按「翻開第一頁」要幾秒。FPS 在「系統 → 設定」最下面連點版號五下，或網址加 `?debug=1` 就會出現，「複製回報」一定帶著它。

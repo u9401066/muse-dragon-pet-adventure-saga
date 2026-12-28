@@ -1,5 +1,7 @@
 import { expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import findJson from '../src/content/finds.json';
 import shopJson from '../src/content/shops.json';
 import { findFileSchema, itemFileSchema, shopFileSchema } from '../src/content/schema.ts';
@@ -8,6 +10,7 @@ import { apply, countOf, priceFor, stockOf } from '../src/save/actions.ts';
 import { defaultSave } from '../src/save/types.ts';
 import '../src/ui/packs-all.ts';
 import { content, foes, itemById, quests, tales, zones } from '../src/ui/content.ts';
+import { Shop } from '../src/ui/Shop.tsx';
 
 const finds = findFileSchema.parse(findJson), { shops } = shopFileSchema.parse(shopJson), now = new Date('2026-12-25T04:00:00Z');
 
@@ -46,6 +49,20 @@ test('仔細看、復名、結局與買東西，都真的放進行囊，而且�
   save.player.coins = price;
   save = apply(save, { type: 'buy', shop: 'finn', item: 'lobster-shield' }, now, content).save;
   expect([countOf(save, 'lobster-shield'), save.player.coins]).toEqual([1, 0]);
+});
+
+test('說明會說破後面的貨，走完那一幕才擺，也才買得到', () => {
+  const waiting = shops.flatMap((s) => stockOf(s).flatMap((id) => { const after = itemById(id)?.after; return after ? [{ shop: s.id, id, story: after.slice('done:'.length) }] : []; }));
+  expect(waiting.map((w) => w.id)).toContain('reed-leaf-rice');
+  for (const { shop, id, story } of waiting) {
+    const early = defaultSave('測試'), page = (s: typeof early) => renderToStaticMarkup(createElement(Shop, { shop: shops.find((x) => x.id === shop)!, zone: 'greyford', save: s, act: () => { throw new Error('不會按'); }, onClose: () => {} }));
+    early.player.coins = 999;
+    const late = structuredClone(early);
+    late.progress.story[story] = { beat: 1, at: null, ending: '走完', turns: [] };
+    expect([...zones.map((z) => z.story), ...quests.map((q) => q.questId)]).toContain(story);
+    expect([apply(early, { type: 'buy', shop, item: id }, now, content).refused, page(early).includes(itemById(id)!.name)]).toEqual(['unknown', false]);
+    expect([apply(late, { type: 'buy', shop, item: id }, now, content).refused, page(late).includes(itemById(id)!.name)]).toEqual([null, true]);
+  }
 });
 
 test('31 篇小站故事，每個結局都送一件當地裝備，31 件各不相同，重讀不會再拿一次', () => {

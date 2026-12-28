@@ -670,7 +670,7 @@
     "x01": {
       "type": "narration",
       "text": "回到廣場，炘妮正在數碗。從冬天起，灰渡的人不管到哪裡，吃飯的時候都要數一次，看看有沒有哪一碗沒有人拿。今天剩下一碗，已經不燙了。",
-      "en": "Back in the square, Shinny is counting bowls. Since the winter, the people of Greyford do this at every meal. Today, one bowl is still there. It is not hot anymore.",
+      "en": "Back in the square, Shinny is counting bowls. Since the winter, the people of Greyferry do this at every meal. Today, one bowl is still there. It is not hot anymore.",
       "next": "x02"
     },
     "x02": {
@@ -1003,7 +1003,7 @@
     "d02": {
       "type": "narration",
       "text": "左邊是她的養母伊索德，右邊是汀娜，她在灰渡的阿嬤。她今天去北坡陪兩個人吃了晚餐，吃完，把門帶上，把她們接過來。",
-      "en": "One is Isolde, who raised her. The other is Tina, her grandmother from Greyford. Sylvie had dinner with them, closed the door, and brought them here.",
+      "en": "One is Isolde, who raised her. The other is Tina, her grandmother from Greyferry. Sylvie had dinner with them, closed the door, and brought them here.",
       "next": "d03"
     },
     "d03": {

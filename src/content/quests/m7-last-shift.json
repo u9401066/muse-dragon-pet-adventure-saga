@@ -468,7 +468,7 @@
     "c01": {
       "type": "narration",
       "text": "冬天來了。長明塔的五張椅子全部空著，門口掛著一塊牌子：「去灰渡住五天。有急事，請先問隔壁。」",
-      "en": "Winter comes. All five chairs in the tower are empty. There is a sign on the door. “We are in Greyford for five days. If you need help, please ask your neighbor first.”",
+      "en": "Winter comes. All five chairs in the tower are empty. There is a sign on the door. “We are in Greyferry for five days. If you need help, please ask your neighbor first.”",
       "next": "c02"
     },
     "c02": {

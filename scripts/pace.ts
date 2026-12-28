@@ -23,7 +23,7 @@ import { doorstep, objectsOf, present, roomZone, routeTo, standTiles, TILE } fro
 import { choreReady } from '../src/engine/folk.ts';
 import { nextOf, paidOf } from '../src/engine/mends.ts';
 import { answeredOf, cropItem, growthOf, RIPE } from '../src/engine/plots.ts';
-import { has } from '../src/engine/quest.ts';
+import { has, onShelf } from '../src/engine/quest.ts';
 import { levelAt, shares } from '../src/engine/reach.ts';
 import { paceOf, SCALE, STROLL, type Pt } from '../src/engine/realm.ts';
 import { retell } from '../src/engine/retell.ts';
@@ -402,7 +402,7 @@ export function walkBook(play: Play, kid: Kid, stops: readonly Stop[], tweak: Tw
 
   // ── 買東西 ──
   const shops = () => [...new Set(visitedZones)].flatMap((id) => objectsOf(zoneById(id)).flatMap((o) => (o.shop ? [{ shop: o.shop, zone: id }] : [])));
-  const onSale = (): { shop: string; item: Item }[] => { const seen = new Set<string>(); return shops().flatMap(({ shop, zone }) => stockOf(lib.shop(shop)!, zone).flatMap((id) => (seen.has(id) || !item(id)?.price ? [] : (seen.add(id), [{ shop, item: item(id)! }])))); };
+  const onSale = (): { shop: string; item: Item }[] => { const seen = new Set<string>(); return shops().flatMap(({ shop, zone }) => stockOf(lib.shop(shop)!, zone).flatMap((id) => (seen.has(id) || !item(id)?.price || !onShelf(item(id)!, save.progress) ? [] : (seen.add(id), [{ shop, item: item(id)! }])))); };
   const total = (equipment: SaveData['equipment'], tempered = save.progress.tempered) => { const p = perksOf(equipment, (id) => forged(item(id), tempered), save.progress.lifted, content.sets, save.sylvie); return (Object.keys(WORTH) as Gear['perk']['kind'][]).reduce((n, k) => n + p[k] * WORTH[k], 0); };
   /** 材料和錢都夠打到底的時候，拿打好以後的樣子來比，不然新的永遠輸給打過的 */
   const ahead = (g: Gear): number => { let bits = save.inventory.reduce((n, i) => n + (item(i.item)?.kind === 'material' ? i.count : 0), 0), coins = save.player.coins - 30, n = 0; for (const f of FORGE.slice(save.progress.tempered[g.id] ?? 0, forgeMax(g))) { if ((bits -= f.materials) < 0 || (coins -= f.coins) < 0) break; n++; } return (save.progress.tempered[g.id] ?? 0) + n; };

@@ -208,7 +208,9 @@ pre-commit 的增量 edge case test 與 smoke test，速度優先、抓大放小
 - 顯示環境：手機 WebView 為主，觸控操作、橫滑導覽；
   尊重 `prefers-reduced-motion`。
 - 資產大小上限：角色立繪 ≤300KB、場景圖 ≤500KB、
-  戰鬥/首屏載入 ≤2MB；超過在 pre-commit 擋下。
+  交件時自己量，提交時沒有自動擋。首屏的程式、樣式與字型合計
+  不可超過 `scripts/weight.ts` 的上限（現在 3950 KB），打包後由
+  `bun run doctor` 檢查，超過不能出版。
 - 身分：主人/訪客身分由 host 提供，訪客無主人權限；
   權限判斷一律在 server action 端做，不信任前端傳入的身分。
 

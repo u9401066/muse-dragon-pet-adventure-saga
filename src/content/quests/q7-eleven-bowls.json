@@ -529,7 +529,7 @@
   "d04": {
    "type": "narration",
    "text": "寫到第十個，隊伍停住了。最後面吵了起來，一個是灰渡的大叔，一個是北倉鎮的太太，兩個人都捲著袖子。他們從昨天下午就在吵了，吵到晚上，各自回去睡覺，今天早上一看到對方，又接著昨天那一句吵下去。",
-   "en": "At the tenth word, there's a noise at the back. A man from Greyford and a woman from the North Store have been arguing since yesterday.",
+   "en": "At the tenth word, there's a noise at the back. A man from Greyferry and a woman from the North Store have been arguing since yesterday.",
    "listen": "arguing",
    "next": "d05"
   },
@@ -940,7 +940,7 @@
   "f15": {
    "type": "narration",
    "text": "你們就分頭去請。葛萊來了，邊走邊繫鞋帶。老礦工來了。兩個吵過架的人一起來的，大叔手上端著兩碗湯，一碗是她的。最後一個來的是山上的阿嬤，走得很慢，她說她昨天來看過，看到手窩寫得跟碗一樣大。",
-   "en": "So you go and fetch them. Gray comes, and the miner comes. The man from Greyford brings two bowls of soup, and one of them is for the flour woman. The old granny comes last.",
+   "en": "So you go and fetch them. Gray comes, and the miner comes. The man from Greyferry brings two bowls of soup, and one of them is for the flour woman. The old granny comes last.",
    "listen": "fetch",
    "next": "f16"
   },

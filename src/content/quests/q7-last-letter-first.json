@@ -149,7 +149,7 @@
     "a01": {
       "type": "narration",
       "text": "二月二十二日，你又回到灰渡了。這一次是給人拉來的。瑪莎的馬車經過長明城，停在你家門口，她說她要去罵一個人，路上需要一個幫她拿東西的。東西一共四包，三包是襪子。",
-      "en": "It is February twenty-second, and you are back in Greyford. This time somebody brought you. Martha stopped her wagon at your door. \"I am going to scold someone,\" she said, \"and I need help with my bags.\" There were four bags. Three were full of socks.",
+      "en": "It is February twenty-second, and you are back in Greyferry. This time somebody brought you. Martha stopped her wagon at your door. \"I am going to scold someone,\" she said, \"and I need help with my bags.\" There were four bags. Three were full of socks.",
       "listen": "socks",
       "next": "a02"
     },

@@ -1,7 +1,6 @@
 {
   "id": "ferry-name",
-  "say": "不見的那個地方叫灰渡。五年級念出來沒有抄，馬上又白掉；六年級末才真的找回來。",
-  "todo": "灰渡的英文有兩種拼法：Greyferry 16 句，Greyford 19 句。docs/english-voice.md 的對照表定的是 Greyferry，第一次說出地名的 m6-i-do-not-agree/c05 也是。國一有 11 幕寫成 Greyford，統一成 Greyferry 以後，記得執行 bun run voice",
+  "say": "不見的那個地方叫灰渡。五年級念出來沒有抄，馬上又白掉；六年級末才真的找回來。英文一律寫 Greyferry。",
   "cites": [
     ["ch-g5-silent-granary/r04", "灰渡來函，請求撥糧"],
     ["m6-i-do-not-agree/c05", "灰渡"],
@@ -10,8 +9,7 @@
   ],
   "hide": [
     {"word":"灰渡", "until":"m6-i-do-not-agree/c05", "but":[["ch-g5-silent-granary/r04", "念完就白掉，孩子也跟著忘了，五年級唯一的一次"]]},
-    {"word":"Greyferry", "until":"m6-i-do-not-agree/c05", "but":[["ch-g5-silent-granary/r04", "同一句的英文"]]},
-    {"word":"Greyford", "until":"m6-i-do-not-agree/c05"}
+    {"word":"Greyferry", "until":"m6-i-do-not-agree/c05", "but":[["ch-g5-silent-granary/r04", "同一句的英文"]]}
   ],
-  "seen": {"mark":"3d1b260c","day":"2026-12-27","by":"Claude","saw":"r04 對 c05：中間沒有別處寫出這兩個字，搜過全部劇本"}
+  "seen": {"mark":"821c338c","day":"2026-12-28","by":"Claude","saw":"國一十一節只換英文拼字，全部劇本再搜一次，沒有舊拼法；r04 對 c05"}
 }

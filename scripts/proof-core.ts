@@ -181,11 +181,14 @@ export function textAt(t: Tree, at: string): string | undefined {
   if (id !== undefined && kind === '旁白') { const a = aroundOf(t).acts.get(id); return a && Object.values(a).join('\n'); }
   if (id !== undefined && kind === '線索') { const c = threadsOf(t).find((x) => x.id === id); return c && [c.title, c.ask, ...c.pieces.map((p) => p.text), c.answer?.text ?? ''].join('\n'); }
   if (/\.(md|json|ts|tsx|tsv)$/.test(at)) return t.read(at);
+  // 一個檔裡的某一筆：src/content/goods/g7-2.json#last-jar-button
+  const [, file] = /^(.+\.json)#/.exec(at) ?? [];
+  if (file) { const hit = [...rows(parse<unknown>(t, file), file)].filter((r) => r.at === at); return hit.length ? hit.map((r) => r.text).join('\n') : undefined; }
   const cutAt = at.indexOf('/'), s = sectionOf(t, at.slice(0, cutAt)), cell = s?.cells.get(at.slice(cutAt + 1));
   return cell === undefined ? undefined : wordsIn(cell).map(([, w]) => w).join('\n');
 }
 /** 登記的位置在哪個檔案 */
-const fileOf = (at: string): RegExp => at.startsWith('旁白:') ? /^src\/content\/narration\// : at.startsWith('線索:') ? /^src\/content\/clues\// : /\.(md|json|ts|tsx|tsv)$/.test(at) ? new RegExp(`^${at.replace(/[.]/g, '\\.')}$`) : new RegExp(`^src/content/(story|quests|roads)/${at.split('/')[0]!}\\.json$`);
+const fileOf = (place: string, at = place.replace(/^(.+\.json)#.*/, '$1')): RegExp => at.startsWith('旁白:') ? /^src\/content\/narration\// : at.startsWith('線索:') ? /^src\/content\/clues\// : /\.(md|json|ts|tsx|tsv)$/.test(at) ? new RegExp(`^${at.replace(/[.]/g, '\\.')}$`) : new RegExp(`^src/content/(story|quests|roads)/${at.split('/')[0]!}\\.json$`);
 
 /** 孩子讀到的每一句話，和它的先後。旁白的前情算在那一幕之前，摘要與線索算在走完之後 */
 function* spokenIn(t: Tree, sections: ReadonlyMap<string, Section>, notes: boolean): Generator<{ at: string; act: string; node?: string; early: boolean; text: string }> {
@@ -257,7 +260,7 @@ export function tooEarlyOutside(t: Tree, facts: readonly Fact[], files: readonly
   t.warm(files);
   for (const file of files) for (const r of rows(parse<unknown>(t, file), file.replace('src/content/', ''))) {
     for (const f of facts) for (const [word, at] of f.only ?? []) if (r.text.includes(word)) bad.push(`${r.at} 出現「${word}」，這個詞整本書只准印在 ${at}（設定 ${f.id}）`);
-    for (const h of hides) if (r.text.includes(h.word) && !h.but?.some(([b]) => b === file)) {
+    for (const h of hides) if (r.text.includes(h.word) && !h.but?.some(([b]) => b === file || b === `src/content/${r.at}`)) {
       const act = h.until.split('/')[0]!, limit = readingOrder().get(act)?.at, late = gradeOf(act), here = openedAt(t, file, r.up);
       if (limit === undefined || late === undefined || (here.at === undefined ? here.grade !== undefined && here.grade > late : here.at > limit * 2)) continue;
       if (here.grade !== undefined && here.grade < late) bad.push(`${r.at} 太早說出「${h.word}」，要到 ${h.until} 才可以（設定 ${h.id}）。真的要例外，在 data/canon/${h.id}.json 的 but 寫 ${file} 和理由`);

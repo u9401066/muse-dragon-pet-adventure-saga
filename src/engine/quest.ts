@@ -13,6 +13,9 @@ export function has(p: Pick<Progress, 'flags' | 'story'>, flag: string): boolean
   return !!got && (!ending || got === ending);
 }
 
+/** 店裡擺出來了沒有：貨的說明會說破後面的事時，走完那一幕才擺 */
+export const onShelf = (item: { after?: string | undefined }, p: Pick<Progress, 'flags' | 'story'>): boolean => !item.after || has(p, item.after);
+
 /** 小站上輪到哪一則：還沒聽完、條件也到了的第一則。都聽完了是 null，就在這裡歇腳 */
 export const nextTale = <T extends { id: string; needs?: readonly string[] | undefined }>(list: readonly T[], p: Pick<Progress, 'flags' | 'story'>): T | null =>
   apart(p) ? null : list.find((t) => !p.story[t.id]?.ending && (t.needs ?? []).every((f) => has(p, f))) ?? null;

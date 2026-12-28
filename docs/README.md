@@ -122,7 +122,7 @@
 | [practice.md](practice.md) | 學科練習 |
 | [sand.md](sand.md) | 沙盤〈水往哪裡流〉：怎麼算、哪些是簡化的、五個挑戰、怎麼接真的地形 |
 | [ebook.md](ebook.md) | 電子小說：整個故事排成一本書 |
-| [parents.md](parents.md) | 給家長的說明頁：寫什麼、不寫什麼 |
+| [parents.md](parents.md) 🔒 | 給家長的說明頁：寫什麼、不寫什麼；書裡會難過的段落（離世、受傷、大雪、洪水、離別） |
 | [english-voice.md](english-voice.md) | 英文配音與聽寫 |
 
 ## 戰鬥與成長
@@ -197,20 +197,22 @@
 
 | 文件 | 內容 |
 |---|---|
-| [playtest.md](playtest.md) | 試玩版怎麼執行、怎麼裝進 space |
+| [playtest.md](playtest.md) | 給大人用的試玩觀察單：看孩子玩 20 分鐘，再檢查這支手機 |
 | [platform.md](platform.md) | 平臺、備用入口與容量 |
 | [access.md](access.md) | 用鍵盤或讀屏玩：焦點放哪裡、Esc 關什麼、答完怎麼念 |
 | [packs.md](packs.md) | 走到哪一區才下載哪一區、換版時怎麼辦、打開要下載多少 |
+| [rating-notes.md](rating-notes.md) 🔒 | 遊戲分級：規定寫了什麼、我們的戰鬥與難過的段落怎麼呈現、給主管機關的詢問信草稿（還沒寄，也還沒分級） |
 | [rollback.md](rollback.md) | 新版出錯時怎麼退，出版前會自動擋下什麼 |
 | [standalone-plan.md](standalone-plan.md) | 能不能變成單機版：離線網頁、電腦版、手機 App 的比較與順序 |
 | [save-vault.md](save-vault.md) | 存檔放在哪裡、留幾份舊的、怎麼搬到別的裝置；寫不進去、讀不出來、地圖出錯時怎麼辦；各版樣本存檔 |
 | [audit-structure.md](audit-structure.md) | 模組與疊床架屋檢查：現況、重複的地方、目標結構、給 Codex 的交件規則 |
 | [audit-assets.md](audit-assets.md) | 素材管理、健康檢查 `bun run doctor`，以及看到怪的地方怎麼回報 |
-| [muse-tasks.md](muse-tasks.md) | 給 Muse 的任務單 |
+| [muse-tasks.md](muse-tasks.md) | 給 Muse 的任務單，和怎麼裝進 space |
 | [muse-report.md](muse-report.md) | Muse 的實機回報 |
 | [release-0.5.md](release-0.5.md) | 0.5.0 檢查表 |
 | [release-0.6.md](release-0.6.md) | 0.6.0 檢查表：和世界互動 |
-| [release-0.7.md](release-0.7.md) | 0.7.0 檢查表：平衡 |
+| [release-0.7.md](release-0.7.md) | 0.7.0 檢查表：平衡，和出版前還差什麼 |
+| [release-0.8.md](release-0.8.md) 🔒 | 0.8.0 工作單：地形、新路、近路和路邊的東西，還有試併過一次的經驗 |
 | [release-0.4.md](release-0.4.md) | 0.4.0 檢查表 |
 | [release-0.3.md](release-0.3.md) | 0.3.0 檢查表 |
 | [release-0.2.md](release-0.2.md) | 0.2.0 檢查表與版本編號規則 |

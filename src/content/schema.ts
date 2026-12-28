@@ -834,6 +834,8 @@ const itemBase = {
   name: z.string().min(1).max(8),
   /** null 為非賣品，只能從旅途取得 */
   price: z.number().int().positive().nullable(),
+  /** 說明會說破後面的事：走完這一幕，店裡才擺出來 */
+  after: z.string().regex(/^done:[a-z0-9-]+$/).optional(),
   /** 看到物品時的一兩句話，寫來歷，不寫廣告 */
   text: z.string().min(1).max(60),
   /** assets/ 底下的圖檔路徑；還沒有圖就不寫，畫面會用墨線圖示代替 */

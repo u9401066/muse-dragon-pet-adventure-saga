@@ -10,8 +10,8 @@
   ],
   "hide": [
     {"word":"艾薇", "until":"m6-fold-corner/a10"},
-    {"word":"蕾雅", "until":"ch-g7-bread-still-hot/f08"},
+    {"word":"蕾雅", "until":"ch-g7-bread-still-hot/f08", "but":[["src/content/goods/g7-2.json#last-jar-button", "走完 q7-call-me-raya 才拿得到；那一篇要先走完 m7-before-daybreak，比 f08 晚"]]},
     {"word":"緘默", "until":"m7-dragon-recites/p1"}
   ],
-  "seen": {"mark":"f9b75ce8","day":"2026-12-27","by":"Claude","saw":"a10、f09、p1 對全部劇本：這三個詞沒有更早出現"}
+  "seen": {"mark":"f9b75ce8","day":"2026-12-28","by":"Claude","saw":"蘆葉裹飯改成走完 ch-g7-bread-still-hot 才擺；最後一顆扣要走完 q7-call-me-raya（在 m7-before-daybreak 之後）；a10、f09、p1 沒有改"}
 }

@@ -256,7 +256,7 @@ export interface SaveData {
   };
   /** 對應 DB saves 列，寫入帶 baseRev 裁決（SPEC §2.17） */
   /** batches：最近結算過的動作批號，重送時用來避免重複給獎勵 */
-  /** book：這本書自己的代號，隨機產生。只存在這臺裝置的東西靠它認書；舊存檔打開時補上 */
+  /** book：這本書自己的代號，隨機產生。只存在這臺裝置的東西靠它認書；舊存檔打開時補上（code.ts） */
   /** app：最後由哪一版遊戲寫的（edition.ts）；0.6.18 以前沒有記，是空字串 */
   sync: { rev: number; updatedAt: string; deviceId: string; batches: string[]; book: string; app: string };
 }
