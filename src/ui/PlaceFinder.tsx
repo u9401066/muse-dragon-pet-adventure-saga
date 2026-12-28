@@ -61,14 +61,14 @@ export function PlaceFinder({progress,shown,at,name,initial,jump}:{
       <p>{place.note}</p>
       {place.id.startsWith('field:') && place.profile && <details>
         <summary>從大道爬到樹下</summary>
-        <p>圖從左邊的大道開始，經過中間的撞月樹，再往山裡量一樣遠。哪一段比較陡？</p>
+        <p>圖從左邊的大道開始。過了大樹，再往前量一樣遠。哪一段比較陡？</p>
         <AtlasProfile place={place}/>
       </details>}
       {place.answer && <details><summary>沿著水溝走</summary><p>{place.answer}</p></details>}
       {place.id==='town:騎士校場' && <details>
         <summary>隕石坑裡可以做什麼？</summary>
         <p>小行星高速撞上地面，岩石碎裂、向外拋，地上留下大坑，邊緣隆起。這樣的坑叫「撞擊坑」，也常叫「隕石坑」。光看形狀還不夠，地質學家還得找岩石受過猛烈撞擊的痕跡。</p>
-        <p>王國的環形谷直徑約 15 公里。雨水年年沖下泥沙，漸漸填平谷底。水有了出口，土裡的草籽也發了芽。很久以後，騎士才在老石拱旁立起草靶。</p>
+        <p>王國的環形谷直徑約 15 公里。雨水年年沖下泥沙，漸漸填平谷底。南邊的坑緣被水沖出一道缺口。很久以後，騎士沿著水溝西岸修了路，才把一車車的草靶運進谷裡。</p>
         <AtlasProfile place={place}/>
         <p>剖面圖連坑外的山腳也畫進去了。找找兩邊的山頂，猜猜看，量坑的寬度要從哪裡量到哪裡？</p>
         <h4>地球上的兩座隕石坑</h4>

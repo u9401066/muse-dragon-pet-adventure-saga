@@ -1,5 +1,5 @@
 import { Sun } from '../daylight/sun.ts';
-import type { Water } from './runoff.ts';
+import { catchment, type Water } from './runoff.ts';
 import { test, expect } from 'bun:test';
 import { Realm, sample, SCALE, type Shape } from '../../../src/engine/realm.ts';
 import { channels, inCreek } from '../../../src/engine/landform/streams.ts';

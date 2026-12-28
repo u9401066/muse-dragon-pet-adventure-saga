@@ -1,3 +1,5 @@
+import { sun } from '../../../assets/map/daylight/sun.ts';
+import { snowCover } from './vegetation.ts';
 // 高程格只負責遠近、日照與岩色。山腳實際可走到哪裡仍以 Realm 的岩面為準。
 import { habitatElevation as metres, annualRain } from '../../engine/landform/ecology.ts';
 import { sample, SCALE as S, type Realm } from '../../engine/realm.ts';
@@ -11,7 +13,7 @@ type Brush=CanvasRenderingContext2D;
 
 export function strata(x:number,y:number) {
   const z=metres(x,y);
-  if(z>=2700)return ledges[0];
+  if(snowCover(x,y,z,sun.term)>.5)return ledges[0];
   if(z>=1900)return ledges[2];
   const rain=annualRain(x,y);
   if(rain>=1250)return ledges[1];

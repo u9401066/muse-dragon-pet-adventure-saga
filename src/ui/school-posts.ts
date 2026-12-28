@@ -1,22 +1,22 @@
 import relay from '../../assets/map/roads074/posts/school-relay.webp';
 import north from '../../assets/map/roads074/posts/north-watch.webp';
 import south from '../../assets/map/roads074/posts/south-watch.webp';
-import { schoolGate, southGate } from '../engine/landform/school.ts';
+import { northLookout, schoolGate } from '../engine/landform/school.ts';
 import type { RoadPage } from './realm.ts';
 
 export const schoolPosts: RoadPage[] = [{
-  id:'school-relay',region:'school',at:[766.59,1087.4],art:[763.85,1088.45],url:relay,reach:1.6,tall:3.35,
-  name:'校場外的驛站',action:'看看馬槽旁的蹄印',topic:'雨水往哪裡流？',
-  look:'馬槽邊有一串小蹄印。淺溝裡漂著幾根稻草，慢慢往校場那頭打轉。',
-  note:'沿著水溝往南走，會經過草靶和一排斷了的石拱。下回雨停了，看看操場哪一側的水溝還有水在流。',
+  id:'school-relay',region:'school',at:[738.048,1128.512],art:[740.5,1126.9],url:relay,reach:1.6,tall:3.35,
+  name:'校場外的驛站',action:'看看馬槽旁的蹄印',topic:'怎麼繞這麼大一圈？',
+  look:'馬槽邊有一串小蹄印。車伕拍拍小馬的脖子。「頭一回來，我到了北邊山腳就下車牽牠走。誰知道還有這麼遠！」',
+  note:'從驛站沿路往東南走，繞過山腳再往北，就能從南門進谷。翻開等高線圖，找找看，馬車為什麼得繞過西邊那道山壁？',
 },{
-  id:'school-north',region:'school',at:[...schoolGate],art:[763.45,1070.5],url:north,reach:1.7,tall:4.8,
-  name:'環形谷北哨',action:'看看哨塔下的石獸',topic:'隕石坑的缺口',
-  look:'石獸張著嘴，嘴裡還有一小撮草。守哨的騎士說：「下大雨的時候，牠的口水可以噴到那塊石頭！」',
-  note:'屋頂的雨水從石獸嘴裡排出來。抬頭看看，兩邊的岩壁在這裡斷開，馬車正好能從北邊進谷。',
+  id:'school-north',region:'school',at:[...northLookout],art:[northLookout[0]-2.2,northLookout[1]-.5],url:north,reach:1.7,tall:4.8,
+  name:'環形谷北哨',action:'看看哨樓上的石像鬼',topic:'北哨望得見哪裡？',
+  look:'石像鬼蹲在屋簷下，嘴裡還有一小撮草。守哨的騎士從樓上探出頭來。「下大雨的時候，牠的口水可以噴到那塊石頭！」',
+  note:'屋頂的雨水從石像鬼嘴裡排出來。北哨背後是整面岩壁。站在樓上往南看，馬車剛進谷，守哨的騎士就能看見。',
 },{
-  id:'school-south',region:'school',at:[...southGate],art:[772.3,1130],url:south,reach:1.7,tall:4.6,
-  name:'環形谷南哨',action:'比一比石柱上的水痕',topic:'隕石坑的排水口',
+  id:'school-south',region:'school',at:[...schoolGate],art:[schoolGate[0]+2.55,schoolGate[1]],url:south,reach:1.7,tall:4.6,
+  name:'環形谷南門',action:'比一比石柱上的水痕',topic:'南哨的警鐘',
   look:'石柱上有一條泥印，比你的膝蓋還高。守哨的人說：「上回水漲到這裡，我就敲鐘，叫他們把馬牽到高處去。」',
-  note:'從草場流下來的水穿過南口，一路往海邊去。你會把馬廄蓋在溝底，還是旁邊的高地？',
+  note:'南門是馬車進出環形谷唯一的路。路在西邊，水溝在東邊。從草場流下來的雨水穿過南口，往海邊去。你會把馬廄蓋在哪裡？',
 }];

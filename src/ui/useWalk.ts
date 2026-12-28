@@ -66,6 +66,14 @@ export function useWalk({ book, tell }: { book: RefObject<Book | null>; tell: (t
   const at = useRef<[number, number]>(START), walked = useRef<[number, number][]>([]);
   /** 大地圖上走得到的城鎮與小站；白霧退了會多幾座 */
   const stops = useRef<PlaceMark[]>(TOWNS);
+  // 和旅伴對話共用空檔。先入手札，等任務、對話和遇敵提示都結束才合併提醒。
+  const discoveries=useRef<string[]>([]);
+  const reportSightings=()=>{
+    if (!discoveries.current.length || spot.current!=='kingdom' || hold.on || chasing || document.hidden) return false;
+    const found=discoveries.current.splice(0);
+    tell('看見了'+found.join('、')+'！翻開自然圖鑑，看看生態觀察手札。');
+    return true;
+  };
   const spot = useRef<Where>('title');
   spot.current = where;
   const inside = useRef(zone);
@@ -101,10 +109,10 @@ export function useWalk({ book, tell }: { book: RefObject<Book | null>; tell: (t
       }),
       on('step', (g) => sound.play(`step-${g}`)), on('toll', (v) => sound.play('bell', 0, v)),
       on('hint', (text) => tell(text)),
-      on('sighting', (key, x, y) => {
+      on('sighting', (key, x, y, highlight) => {
         if (spot.current !== 'kingdom' || hold.on || document.hidden || !book.current) return;
         const name = firstSight(book.current, key, x, y);
-        if (name) tell(`看見了${name}！翻開自然圖鑑，看看生態觀察手札。`);
+        if (name) { highlight?.(); discoveries.current.push(name); }
       }),
       on('blocked', (g) => tell(WALLED[g] ?? WALLED['^']!)),
       on('travel', step),
@@ -113,10 +121,10 @@ export function useWalk({ book, tell }: { book: RefObject<Book | null>; tell: (t
   }, []);
 
   return {
-    stage, world, failed, /** 再抓一次遊戲世界 */ retry: () => { setTries(tries + 1); setFailed(null); void raise(); }, tries, lost, where, setWhere, zone, setZone, guiding, near, place, setPlace, meter, get travel() { return meter.read().travel; }, get fps() { return meter.read().fps; }, beside, wayside, wild, chasing, friend, arrive, reset,
+    reportSightings, stage, world, failed, /** 再抓一次遊戲世界 */ retry: () => { setTries(tries + 1); setFailed(null); void raise(); }, tries, lost, where, setWhere, zone, setZone, guiding, near, place, setPlace, meter, get travel() { return meter.read().travel; }, get fps() { return meter.read().fps; }, beside, wayside, wild, chasing, friend, arrive, reset,
     at, walked, stops, spot, inside,
     /** 換到大地圖：手邊的東西都先放下 */
-    clear: () => { setNear(null); setBeside(null); setWayside(null); setPlace(null); },
+    clear: () => { discoveries.current=[]; setNear(null); setBeside(null); setWayside(null); setPlace(null); },
   };
 }
 export type Walk = ReturnType<typeof useWalk>;

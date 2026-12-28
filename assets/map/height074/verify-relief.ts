@@ -1,3 +1,4 @@
+import { sixSites } from './six-sites.ts';
 // 獨立的離線抽驗。把南鞍再削低十公尺，與正常的分水結果對照。
 import { heights } from '../../../src/engine/landform/index.ts';
 import { realm } from '../../../src/ui/realm.ts';
@@ -60,6 +61,7 @@ if(import.meta.main){
   for(const step of [1,.5])for(const drop of [0,10]){
     drainage(step,g=>{
       const result=checkDrainage(g,step);
+      if (!drop) console.log("六區追流",sixSites(g,step));
       console.log('格距',250*step,'削低',drop,result);
       if(result.sea[1]>=200 || result.bridge>=3 || result.port>=1 || result.fill.some(d=>d>0))
         throw Error('水文驗收未通過');

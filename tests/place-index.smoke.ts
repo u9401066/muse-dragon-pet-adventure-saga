@@ -106,7 +106,7 @@ test('新存檔不顯示未讀見聞與橋名，退霧後的索引不能帶回�
     expect(ring.keyword).toContain('隕石坑');
     const section=profileOf(ring)!;
     expect(section.km).toBe(22);
-    expect(section.marked.z).toBeCloseTo(98);
+    expect(section.marked.z).toBeCloseTo(101.07,2);
     for(const side of [-1,1]) expect(section.points.some(p=>p.z>500 && (p.at[0]-school[0])*side>0)).toBeTrue();
     expect(html).not.toContain('火山');
     expect(html.match(/<img /g)).toHaveLength(1);
@@ -118,10 +118,22 @@ test('尋找撞月樹，地理誌先記林口，抵達後才開放樹根位置�
   const pine=()=>placeIndex(progress,[]).find(p=>p.id==='field:mist');
   expect(pine()).toBeUndefined();
   progress.flags.push(lookedAt('field-trail-mist'));
-  expect(pine()?.at).toEqual([504.69,558.3]);
+  expect(pine()?.at).toEqual([503.2,557.4]);
   expect(pine()?.profile).toBeUndefined();
   progress.flags.push(lookedAt('field-tree-mist'));
-  expect(pine()?.at).toEqual([511,548]);
-  expect(pine()?.profile?.slice(0,2)).toEqual([[504.69,558.3],[511,548]]);
+  expect(pine()?.at).toEqual([512,542]);
+  expect(pine()?.profile?.slice(0,2)).toEqual([[503.2,557.4],[512,542]]);
   expect(profileOf(pine()!)?.points).toHaveLength(65);
+});
+
+test('先在灰河路旁調查，地圖才標出斷土坡',()=>{
+  const r=realm(), before=r.mistStep, {progress}=defaultSave('旅人',5);
+  try{
+    r.retreat(4);
+    const find=()=>placeIndex(progress,[]).find(p=>p.id==='field-past-ferry');
+    expect(find()).toBeUndefined();
+    progress.flags.push(lookedAt('field-past-ferry'));
+    expect(find()?.at).toEqual([876,970]);
+    expect(find()?.image).toBeTruthy();
+  }finally{r.retreat(before);}
 });

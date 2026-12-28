@@ -32,7 +32,6 @@ export function coverOf({ shelf, notice, walk, trip, resume, show }: Desk) {
     const data = tended(book);
     shelf.open(slot, data);
     walk.reset();
-    sun.open(data.settings.reducedMotion);
     walk.walked.current = data.progress.walked.map((p) => [...p]);
     const pos = data.player.mapPos, road = placeOf(pos), stay = zones.find((z) => z.id === pos?.zone);
     if (pos?.zone === 'kingdom') at.current = pos.at;
@@ -40,6 +39,7 @@ export function coverOf({ shelf, notice, walk, trip, resume, show }: Desk) {
     else if (stay) at.current = gateOf(stay);
     else at.current = START;
     if (fresh) act({ type: 'time', mode: data.settings.time }); else notice.cheer(act({ type: 'tick' }).gains);
+    sun.open(data.settings.reducedMotion,shelf.book?.current?.save.daily.date ?? data.daily.date);
     if (sound.chosen !== null && sound.chosen !== data.settings.sound) act({ type: 'sound', on: sound.chosen });
     if (pos && stay) trip.goZone(stay, pos.at);
     else if (fresh) { trip.goZone(homeZone); show(resume(homeZone.story)); }

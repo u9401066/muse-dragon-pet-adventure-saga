@@ -385,8 +385,8 @@ test('勘地：同一個大區沿用同一份，換了大區就重來；圖後�
 
 test('巨木、導引石堆、校場和借景都在勘地裡；樹石不留在顯示卡', () => plot(({ survey, nursery, tallOf, giants, r }) => {
   const plan = survey(r, {}, 3), S = 48;
-  expect(plan.fixtures.filter((f) => f.key === 'taiwania').map(tallOf)).toEqual(giants.map((g) => expect.closeTo(g.size, 5)) as never);
-  expect(plan.fixtures.some((f) => f.key === 'forest-cairn')).toBe(true);
+  expect(plan.fixtures.filter((f) => giants.some(g => f.key === g.key && f.x === g.root[0]*S && f.y === g.root[1]*S)).map(tallOf)).toEqual(giants.map((g) => expect.closeTo(g.size, 5)) as never);
+  expect(plan.fixtures.some((f) => f.key.startsWith('forest-cairn-'))).toBe(true);
   const field = plan.fixtures.find((f) => f.key === 'relief-knights')!;
   expect(field.gate).toBeUndefined(); expect(plan.walls.some(([g]) => g.x === field.x && g.y === field.y)).toBe(false);
   // 走到巨木底下，鏡頭往上移，看得見樹冠

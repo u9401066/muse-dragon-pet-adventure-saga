@@ -1,3 +1,5 @@
+import type { Pin } from "../../engine/weather.ts";
+import { traces } from './old-shores.ts';
 /** 大地圖的勘地：城鎮、小站、橋和路邊故事蓋在哪裡、樹種在哪裡、鏡頭怎麼擺。只跟地形和白霧退到哪裡有關，
  * 出城再進城都用同一份，不必每次重算。進場以前先備好的地磚和地標圖也放在這裡（Stock）。 */
 import type Phaser from 'phaser';
@@ -84,15 +86,18 @@ export class Survey {
       this.fixtures.push({ spot: { region: s.region, fork: s.fork }, key, url: roadFile(key), x: site.x, y: site.y, ...(/^r\d-/.test(key) ? { width: site.width } : {}) });
     }
     this.pitch();
-    // 與附近杉木共用一張原圖。王國圖上以樹冠高度表達相對量級，樹根跟地面起伏。
-    for(const {root:[x,y],size} of giants) if(!realm.fade(x,y)) {
-      this.fixtures.push({key:'taiwania', url:roadFile('taiwania'), x:x*S, y:y*S, width:size*.58,
+    // 與附近樹木共用一張原圖。王國圖上以樹冠高度表達相對量級，樹根跟地面起伏。
+    for(const {root:[x,y],size,key,aspect} of giants) if(!realm.fade(x,y)) {
+      this.fixtures.push({key, url:roadFile(key), x:x*S, y:y*S, width:size*aspect,
         way:{tall:size/PER_METER,foot:.97,inset:3,shade:.65,flatten:true}});
       for(const [dx,dy,h] of [[-81,7,34],[-61,11,19],[56,7,20],[86,2,38],[40,16,13]] as const)
         this.fixtures.push({key:'fern',url:roadFile('fern'),x:x*S+dx,y:y*S+dy,width:h,
           way:{tall:h/PER_METER,foot:.97,inset:1,shade:.73,flatten:true}});
     }
-    for (const [x,y] of guideStones(realm)) this.fixtures.push({key:'forest-cairn',url:cairn,x:x*S,y:y*S,
+    for(const {id,at:[x,y],width,aspect,url} of traces)if(!realm.fade(x,y))
+      this.fixtures.push({key:id,url,x:x*S,y:y*S,width,
+        way:{tall:width/aspect/PER_METER,foot:.96,inset:1,shade:.78,flatten:true}});
+    for (const {at:[x,y],key} of guideStones(realm)) this.fixtures.push({key:'forest-cairn-'+key,url:cairn,x:x*S,y:y*S,
       width:35, way:{tall:.95,foot:.96,inset:2,shade:.85,flatten:true}});
   }
   /** 樹冠最寬多少。樹石的圖全部到了才問 */
@@ -176,11 +181,11 @@ export class Survey {
     if (gate && gate.at.x === this.realm.k.center.at[0]*S && gate.at.y === this.realm.k.center.at[1]*S)
       return atGate(x - gate.at.x, y - gate.at.y, w, h);
     // 借用地標取景，只改鏡頭，不設門或阻擋隊伍。到樹下時上移到看得見樹冠。
-    if (!gate) for (const {root:[a,b],size} of giants) {
+    if (!gate) for (const {root:[a,b],size,aspect} of giants) {
       const u=a*S, v=b*S;
       if (Math.abs(x-u)<440 && Math.hypot(x-u,y-v)<440) {
         const foot=v-this.relief.lift(u,v);
-        return framing(x,y,w,h,{at:{x:u,y:v},x:u,y:foot,width:size*.59,height:size});
+        return framing(x,y,w,h,{at:{x:u,y:v},x:u,y:foot,width:size*aspect,height:size});
       }
     }
     const frame = framing(x, y, w, h, gate);
@@ -192,6 +197,7 @@ export class Survey {
     return frame;
   }
   /** 這一塊種哪些樹石，會被擋住的不種。路旁的東西擺得不一樣，或是圖又多到了幾張（要圖的長寬才排得了），就重排 */
+  resetPlants(){this.layout.clear();}
   sow(key: string, fixtures: readonly Fixture[]): Growth[] {
     const known = [...fixtures.slice(this.fixtures.length).map((f) => `${f.key}@${f.x},${f.y}`), ...Object.keys(this.art).filter((k) => k === 'range-snow' || !/^(ground|range)-/.test(k)).sort()].join();
     if (known !== this.known) { this.known = known; this.layout.clear(); }
@@ -230,8 +236,30 @@ export function wayside(marks: readonly Mark[]): Fixture[] {
 }
 /** 地標在貼圖庫裡的名字 */
 export const idOf = (f: Fixture): string => (f.key.startsWith('relief-') ? f.key : `land-${f.key}`);
+// 無雪苔石上疊一截指路枝。兩種枝形各烘一張小圖，五處石堆共用。
+function branchStone(pic:HTMLImageElement, needles:boolean) {
+  const canvas=document.createElement('canvas');
+  canvas.width=80; canvas.height=96;
+  const g=canvas.getContext('2d')!;
+  g.drawImage(pic,10,13,60,82);
+  g.translate(24,25); g.rotate(-.35);
+  g.strokeStyle='#563c25'; g.lineWidth=3;
+  g.beginPath(); g.moveTo(0,0); g.lineTo(42,0); g.stroke();
+  for(let i=0;i<(needles ? 11 : 5);i++) {
+    const side=i%2?1:-1;
+    g.save(); g.translate(5+i*(needles?3.1:7),0); g.rotate(side*(i<4?.92:.61));
+    g.beginPath(); g.ellipse(8,0,needles?10:9,needles?2.3:5,0,0,2*Math.PI);
+    g.fillStyle=side>0?'#538238':'#8ab849'; g.fill();
+    g.strokeStyle='#28411e'; g.lineWidth=1.5; g.stroke();
+    if(!needles) {g.beginPath();g.moveTo(0,0);g.lineTo(14,0);g.strokeStyle='#c7d566';g.stroke();}
+    g.restore();
+  }
+  return canvas;
+}
 export function hangPicture(textures: Textures, f: Fixture, img: HTMLImageElement): void {
-  if (f.way?.tall === null) fixedCanvas(textures, idOf(f), boardOf(img)); else mount(textures, idOf(f), img);
+  if (f.way?.tall === null) fixedCanvas(textures, idOf(f), boardOf(img));
+  else if(f.key.startsWith('forest-cairn-')) fixedCanvas(textures,idOf(f),branchStone(img,f.key.endsWith('taiwania')));
+  else mount(textures, idOf(f), img);
 }
 
 /** 立牌大約多高。進場以前要知道哪些看得到 */
@@ -254,6 +282,7 @@ export class Stock {
   plan: Survey | null = null;
   /** 地磚照哪一季畫的 */
   term: Term | undefined;
+  story?: readonly Pin[];
   readonly soil = new Map<string, Tile>();
   readonly art = new Map<string, HTMLImageElement>();
   /** 已經搬進顯示卡的貼圖名字 */

@@ -77,7 +77,7 @@ test('手札、存檔、設定和讀取存檔：遇見以前不寫旅伴，也�
   expect([journal(after).includes('希爾薇都替你夾在這裡'), record(after).includes('旅伴'), carry(after).includes(farOf(after)), farOf(after)]).toEqual([true, true, true, `${STAGE_NAME.hatchling} 1 級`]);
 });
 test('手札的自然圖鑑：小龍陪著猜動物，所以遇見以後才翻得到', () => {
-  expect(said(h(AnimalTracks, { round: start(0), change: none }))).toMatch(NAMES);
+  expect(said(h(AnimalTracks, { round: start(0), change: none, companion: after }))).toMatch(NAMES);
   for (const early of [true, false]) for (const town of [true, false]) {
     for (const p of Object.keys(PANELS) as PanelId[]) for (const [id, name] of tabsOf(p, { alone: true, early, town })) { expect(id).not.toBe('nature'); expect(name).not.toMatch(NAMES); }
     expect(tabsOf('notes', { alone: false, early, town }).map(([id]) => id)).toContain('nature');

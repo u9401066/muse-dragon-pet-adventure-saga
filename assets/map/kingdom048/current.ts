@@ -84,7 +84,8 @@ export class Current {
         }
         const stage=freshet && marks.read(freshet.clock);
         // 只累加這一幀的位移。若把新流速乘上開場以來的秒數，退水時浪花會倒流。
-        if (stage && !freshet?.still) {
+        const still=freshet?.still;
+        if (stage && !still) {
           const speed=.62+.76*stage.level+.85*stage.flood;
           marks.elapsed+=min(.15,Math.max(0,t-marks.last))*speed;
           marks.last=t;
@@ -93,7 +94,7 @@ export class Current {
           const pad=row.length/2+row.half;
           if (row.x<view.x-pad || row.x>view.right+pad || row.y<view.y-pad || row.y>view.bottom+pad) continue;
           if (freshet && stage) freshet.paint(row,stage);
-          if (freshet?.still) {
+          if (still) {
             if (--budget===0) return;
             continue;
           }

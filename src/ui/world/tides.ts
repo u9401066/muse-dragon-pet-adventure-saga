@@ -4,15 +4,15 @@ import { stopped } from '../../../assets/map/daylight/weather.ts';
 import { spans } from '../../../assets/map/kingdom048/segments.ts';
 import { moonPhase } from '../../engine/heavens.ts';
 import { sample, SCALE as S, type Realm } from '../../engine/realm.ts';
-import { shoreAt } from './foreshore.ts';
+import { coastalWater, shoreAt } from './foreshore.ts';
 import { hold } from './link.ts';
 
 const { PI, sin, cos, min, max, abs }=Math;
 
 /** 與小天空共用遊戲時辰和真實月相。月、日兩個半日潮疊加，朔望相加、上下弦相消。
- * 高度是洛恩的相對水位，延遲一個半鐘頭是演出設定，不能當成現實潮汐表。 */
+ * 依五年級〈退潮〉的潮汐牌，朔望正午大退潮，傍晚六點滿潮。這是洛恩的相對水位，不能當成現實潮汐表。 */
 export function tideAt(hour=sun.now,phase=moonPhase(new Date())) {
-  const solar=(hour-1.5)*PI/6, lunar=solar-4*PI*phase;
+  const solar=(hour-6)*PI/6, lunar=solar-4*PI*phase;
   const level=.5+.36*cos(lunar)+.14*cos(solar);
   const rising=.36*sin(lunar)+.14*sin(solar)<0;
   const stage=level<=.32?'low':level>=.68?'high':rising?'rising':'falling';
@@ -47,7 +47,7 @@ export function tidalStrips(r:Realm,v:View) {
       const angle=Math.atan2(w-b,u-a), edge=shoreAt(r,x,y,angle);
       if(!edge)return;
       const dx=-sin(angle)*edge.sea,dy=cos(angle)*edge.sea;
-      if(r.ground(x+dx*.08,y+dy*.08)!=='~' || r.ground(x+dx*1.85,y+dy*1.85)!=='~')return;
+      if(![.08,1.85].every(d=>coastalWater(r,x+dx*d,y+dy*d,edge.bay)))return;
       return {x:x*S,y:y*S,dx,dy,shelf:edge.shelf,seed:sample(i,block.line,864)};
     };
     let a=point(block.first-1);
@@ -60,24 +60,36 @@ export function tidalStrips(r:Realm,v:View) {
   return strips;
 }
 
+function fadeTip(g:Ink,p:Point,x:number,y:number,u:number,v:number) {
+  const dx=p.x+91*p.dx-x,dy=p.y+91*p.dy-y;
+  g.fillLinearGradient(x,y,x+u,y+v,[
+    {color:0x489d9b,alpha:.84},{color:0x489d9b,alpha:0},
+  ]).beginPath().moveTo(x,y).lineTo(x+u+dx*.3,y+v+dy*.3)
+    .lineTo(x+u+dx*.68,y+v+dy*.68).lineTo(x+dx,y+dy).closePath().fillPath();
+}
+
 function wash(g:Ink, strips:Strip[], level:number) {
   // 水色分成 25 階，WebGL 能重用同一批漸層色帶；白沫的位置仍連續移動。
   const strength=Math.round(24*min(1,max(0,(level-.12)/.56)))/24;
   const ramp=[
-    {color:0x8ecfbb,alpha:.91*strength},
-    {color:0x459b9b,alpha:.97*strength,offset:.28},
-    {color:0x38878d,alpha:.86*strength,offset:.54},
-    {color:0x26798b,alpha:0},
+    {color:0x8ecfbb,alpha:.9},
+    {color:0x459b9b,alpha:.97,offset:.28},
+    {color:0x38878d,alpha:.95,offset:.72},
+    {color:0x26798b,alpha:.1*strength},
   ];
-  for(const {a,b} of strips) {
+  for(const [i,{a,b}] of strips.entries()) {
     const da=waterline(level,a.shelf)+2*a.seed,db=waterline(level,b.shelf)+2*b.seed;
     const x=a.x+da*a.dx,y=a.y+da*a.dy,u=b.x+db*b.dx,v=b.y+db*b.dy;
-    const endX=a.x+83*a.dx,endY=a.y+83*a.dy,farX=b.x+83*b.dx,farY=b.y+83*b.dy;
-    // 相鄰水色在岸線方向各留四分之一像素，避免 Canvas 反鋸齒露出下層的黑色礁縫。
-    const pad=.25/max(1,Math.hypot(u-x,v-y)),dx=(u-x)*pad,dy=(v-y)*pad;
+    const endX=a.x+97*a.dx,endY=a.y+97*a.dy,farX=b.x+97*b.dx,farY=b.y+97*b.dy;
+    // 相鄰水色在岸線方向各留半像素，避免 Canvas 反鋸齒露出下層的黑色礁縫。
+    const pad=.5/max(1,Math.hypot(u-x,v-y)),dx=(u-x)*pad,dy=(v-y)*pad;
     g.fillLinearGradient((x+u)/2,(y+v)/2,(endX+farX)/2,(endY+farY)/2,ramp)
       .beginPath().moveTo(x-dx,y-dy).lineTo(u+dx,v+dy)
       .lineTo(farX+dx,farY+dy).lineTo(endX-dx,endY-dy).closePath().fillPath();
+    // 在碼頭和河口前收住浪頭，水色沿岸淡去，避免水線留下筆直的截面。
+    const prev=strips[i-1]?.b,next=strips[i+1]?.a;
+    if(prev?.x!==a.x || prev.y!==a.y) fadeTip(g,a,x,y,-dx*72,-dy*72);
+    if(next?.x!==b.x || next.y!==b.y) fadeTip(g,b,u,v,dx*72,dy*72);
   }
   // 每段近浪兩頭接在潮線，細白沫隨波峰分開。只在推進遊戲時間時改畫。
   for(const {a,b} of strips) {
@@ -91,11 +103,16 @@ function wash(g:Ink, strips:Strip[], level:number) {
       g.lineTo(x+(u-x)*f+dx*k,y+(v-y)*f+dy*k);
     }
     g.strokePath();
-    g.lineStyle(1.4,0xf8fff5,.75).beginPath();
-    for(let i=1;i<=4;i++) {
-      const f=i*.2,k=sin(f*PI)*hump+3+(i*b.seed*9)%6;
+    // 白沫聚成不等長的細弧，跟著世界座標取樣。站著看潮水時，浪頭不會隨幀跳動。
+    g.lineStyle(.8+1.2*a.seed,0xf8fff5,.42+.5*b.seed).beginPath();
+    const count=1+Math.floor(4*b.seed);
+    for(let i=0;i<count;i++) {
+      const roll=(j:number)=>sample(a.x,a.y,i*13+j);
+      const f=(i+.6*roll(1))/count, len=(.11+.23*roll(2))/count;
+      const k=sin(f*PI)*hump+2+8*roll(3);
       const px=x+(u-x)*f+dx*k,py=y+(v-y)*f+dy*k;
-      g.moveTo(px,py).lineTo(px+(u-x)*.07,py+(v-y)*.07);
+      const ex=(u-x)*len, ey=(v-y)*len;
+      g.moveTo(px,py).lineTo(px+ex*.4-dx*.48,py+ey*.4-dy*.48).lineTo(px+ex,py+ey);
     }
     g.strokePath();
   }

@@ -21,11 +21,11 @@ function Illustration({ said }: { said: Said }) {
   return <div className="field-picture" role="img" aria-label={said.spot+'插圖'}><Plate src={fieldArt[key]} /></div>;
 }
 
-export function Overheard({ zone, open, indoors, save, act }: { /** 野外用 kingdom，封面用 null */ zone: string | null; /** 沒有別的事要看，可以說話 */ open: boolean; indoors: () => boolean; save: SaveData; act: (a: GameAction) => unknown }) {
+export function Overheard({ zone, open, indoors, save, act, reportSightings }: { reportSightings?:()=>boolean; /** 野外用 kingdom，封面用 null */ zone: string | null; /** 沒有別的事要看，可以說話 */ open: boolean; indoors: () => boolean; save: SaveData; act: (a: GameAction) => unknown }) {
   /** shown：排出來幾句；兩句都說完以後 fading，記進手札 */
   const [talk, setTalk] = useState<{ said: Said; shown: 1 | 2; fading: boolean } | null>(null);
-  const live = useRef({ zone, open, indoors, save, act });
-  live.current = { zone, open, indoors, save, act };
+  const live = useRef({ zone, open, indoors, save, act, reportSightings });
+  live.current = { zone, open, indoors, save, act, reportSightings };
   const now = useRef({ talk, left: TALK.settle as number, until: 0, at: null as [number, number] | null, moved: 0 });
   useEffect(() => {
     const s = now.current, show = (t: typeof talk, ms = 0) => { s.talk = t; s.until = performance.now() + ms; setTalk(t); };
@@ -45,7 +45,7 @@ export function Overheard({ zone, open, indoors, save, act }: { /** 野外用 ki
     ];
     let last = performance.now();
     const beat = setInterval(() => {
-      const { zone, open, indoors, save, act } = live.current, t = performance.now(), dt = Math.min(1000, t - last), mode = save.settings.talk;
+      const { zone, open, indoors, save, act, reportSightings } = live.current, t = performance.now(), dt = Math.min(1000, t - last), mode = save.settings.talk;
       last = t;
       const may = open && zone !== null && !document.hidden && (zone==='kingdom' || !indoors());
       // 被別的事打斷就收起來，沒說完的不記
@@ -59,6 +59,7 @@ export function Overheard({ zone, open, indoors, save, act }: { /** 野外用 ki
         if (mode !== 'off') s.left = TALK.gap[mode];
         return show({ said, shown, fading: true }, FADE);
       }
+      if (may && zone==='kingdom' && reportSightings?.()) return;
       if (mode === 'off' || !may) return;
       s.left = quietLeft(s.left, dt, true, mode);
       if (s.left > 0 || !s.at || t - s.moved > 500) return;

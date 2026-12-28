@@ -1,3 +1,4 @@
+import { traces } from './world/old-shores.ts';
 import { giants } from './world/exploration.ts';
 import { fieldNote } from './nature/field-notes.ts';
 import { spans } from '../engine/bridges.ts';
@@ -63,7 +64,7 @@ function riverNote(name:string){
   if(b)return name+'流進'+courseNames[b.r]+'。雨落在上游約 '+Math.round(b.area)+' 平方公里的土地上，水往這條溪集中。溪口平均每秒約有 '+b.flow.toFixed(1)+' 立方公尺的水流過。';
   return riverReadings[name]!;
 }
-export const ringNote='老一輩說，這裡掉過一顆星。斷了的石拱下，馬正低著頭吃草。騎士把草靶排成一列，背後就是環形谷的岩壁。北哨有馬車進來，南哨掛著一口鐘。下大雨時，哪一邊要當心水漲上來？';
+export const ringNote='老一輩說，這裡掉過一顆星。斷了的石拱下，馬正低著頭吃草。騎士把草靶排成一列，背後就是環形谷的岩壁。北哨的騎士朝南望，剛好看見一輛馬車駛過南門。下大雨時，哪一邊要當心水漲上來？';
 
 // 城鎮沿用全圖的可見名單，故事和圖鑑只收親自讀過的。村子有些只有地標，沒有獨立場景。
 export function placeIndex(progress:SaveData['progress'], shown:readonly string[]):Place[] {
@@ -83,8 +84,8 @@ export function placeIndex(progress:SaveData['progress'], shown:readonly string[
     if(zone && !shown.includes(name)) continue;
     const id=builtIn[name]??zone;
     add({kind:'城鎮',id:'town:'+name,name,at,image:id==='greyford'?roadFile('quayinn'):id && (textures[id]??BACKDROP[id]),
-      ...(id==='knights'?{note:ringNote,keyword:'環形谷 隕石坑 撞擊坑 遺跡',profile:[[at[0]-44,at[1]],at,[at[0]+44,at[1]]] as Pt[],
-        answer:'南哨。草場看起來很平，往南走一公里，地面大約低了一公尺。雨水順著淺溝，從南口流出去。'}:{note:mapHint(at)})});
+      ...(id==='knights'?{note:ringNote,keyword:'環形谷 隕石坑 撞擊坑 遺跡 北哨 南門 南哨',profile:[[at[0]-44,at[1]],at,[at[0]+44,at[1]]] as Pt[],
+        answer:'南門。草場看起來很平，從場中央往南走一公里，地面大約低了一公尺半。雨水順著淺溝，從南口流出去。'}:{note:mapHint(at)})});
     const gate=zone && towns[zone];
     if(gate) bridge(gate,at,name,true);
   }
@@ -102,6 +103,8 @@ export function placeIndex(progress:SaveData['progress'], shown:readonly string[
       at:[pier.x/SCALE,pier.y/SCALE],image:roadFile('boat-side'),note:'找到木棧板，沿著它走到水邊。船離岸後，回頭看看海岸往哪邊彎。'});
   }
   const seen=(id:string)=>flags.has(lookedAt(id));
+  for(const {at,id,name,note,url} of traces)if(seen(id) && visible(at))
+    add({kind:'自然觀察',id,at,name,note,image:url,keyword:'古地景'});
   // 先看到林口的指路石，走到樹下才在圖上記下巨木與坡面剖線。
   for(const tree of giants) {
     const found=seen('field-tree-'+tree.id);
@@ -109,7 +112,7 @@ export function placeIndex(progress:SaveData['progress'], shown:readonly string[
     if(!seen(id))continue;
     const note=fieldNote(r,id)!;
     add({kind:found?'自然觀察':'沿途見聞',id:'field:'+tree.id,at:found?tree.root:tree.start,
-      image:note.url,name:note.name,note:note.note,keyword:'巨木 台灣杉 臺灣杉 撞月樹 石堆',
+      image:note.url,name:note.name,note:note.note,keyword:tree.id==='mist'?'巨木 台灣杉 臺灣杉 撞月樹 石堆':'巨木 老樟樹 石堆',
       ...(found?{profile:[tree.start,tree.root,[2*tree.root[0]-tree.start[0],2*tree.root[1]-tree.start[1]] as Pt]}:{})});
   }
   for(const p of roadPages){
@@ -121,8 +124,13 @@ export function placeIndex(progress:SaveData['progress'], shown:readonly string[
     if(tale && progress.story[tale.id]?.ending)add({kind:'沿途見聞',id:'tale:'+tale.id,name:tale.title,at:spot.at,note:tale.note,
       image:roadFile(landmarkOf(spot.region,spot.fork))});
   }
-  for(const group of ranges)for(const p of group.peaks){
-    add({kind:'山群',id:'peak:'+p.at.join(),name:group.name+'・'+p.label,at:p.at,note:group.note,keyword:group.range,chart:'peaks'});
+  for(const group of ranges)for(const [i,p] of group.peaks.entries()){
+    const [,,name,former,hint,alias]=group.points[i]!;
+    // 以座標辨認同一座山。舊圖的完整標題和方位簡稱都能查，不重複列出一座峰。
+    const title=group.name+'・'+name;
+    const keyword=former ? [group.range,title,group.name+'・'+former,group.name+former,alias].join(' ') : group.range;
+    const note=former ? group.range+'・'+group.name+'（'+former+'）。'+hint : group.note;
+    add({kind:'山群',id:'peak:'+p.at.join(),name:former?name:title,at:p.at,note,keyword,chart:'peaks'});
   }
   for(const d of defiles)add({kind:'溪谷湖泊',id:'pass:'+d.name,name:d.name,at:d.at,note:d.note,profile:[d.ends[0],d.at,d.ends[1]]});
   const lines=courses(r);

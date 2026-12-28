@@ -1,3 +1,7 @@
+import winterCrown from '../../../assets/map/millstone/rain-tree-winter.webp';
+import banyan from '../../../assets/map/millstone/banyan.webp';
+import cedar from '../../../assets/map/millstone/red-cypress.webp';
+import juniper from '../../../assets/map/millstone/juniper.webp';
 import bar from '../../../assets/map/relief080/point-bar.webp';
 import cut from '../../../assets/map/relief080/cut-bank.webp';
 import rangespring from '../../../assets/map/relief080/spring.webp';
@@ -84,10 +88,11 @@ import tea from '../../../assets/map/millstone/tea.webp';
 import tideline from '../../../assets/map/millstone/tideline.webp';
 
 const FILES: Readonly<Record<string, string>> = {
+  banyan, 'red-cypress':cedar, juniper,
   'range-bar':bar, 'range-cut':cut,
   'range-spring':rangespring, 'range-wall':rangewall, 'range-cascade':rangecascade, 'range-gravel':rangegravel, 'range-silt':rangesilt,
   'range-snow':rangesnow, 'range-slate':rangeslate, 'range-forest':rangeforest, 'range-ochre':rangeochre,
-  footbridge, basalt, fir, 'stone-bridge': stoneBridge, 'rope-bridge': ropeBridge, 'boat-side': boatSide, whale, 'ground-cobble': groundCobble, 'ground-grass': groundGrass, 'ground-snow': groundSnow, 'ground-dirt': groundDirt, 'rock-a': rockA, 'rock-b': rockB, 'bld-old-beacon': bldOldBeacon, 'bld-stable': bldStable, 'prop-cart': propCart, 'prop-dorn-cart': propDornCart, 'prop-fishrack': propFishrack, 'prop-lamp-lit': propLampLit, 'prop-signpost': propSignpost, 'prop-haystack': propHaystack, 'prop-sheep-gray': propSheepGray, 'prop-stone-wall': propStoneWall, 'prop-driftwood': propDriftwood, 'prop-crate': propCrate, 'prop-anchor': propAnchor, 'prop-net': propNet, 'prop-bell': propBell, 'prop-big-scale': propBigScale, 'prop-dead-tree': propDeadTree, 'prop-well': propWell, 'prop-milestone': propMilestone, 'prop-boat-hull': propBoatHull, 'prop-letter-bag': propLetterBag, academy, 'bank-a': bankA, 'bank-b': bankB, beacon, binder, camphor, crag, cypress, dome, fern, 'fern-tree': fernTree, 'fir-snow': firSnow, fisher, grain, ivyinn, 'leopard-cat': leopardCat, lily, logs, mill, 'night-heron': nightHeron, otter, pots, quayinn, 'rain-tree': rainTree, reed, roots, rope, shipyard, 'snow-rock': snowRock, stores, taiwania, tea, tideline,
+  footbridge, basalt, fir, 'stone-bridge': stoneBridge, 'rope-bridge': ropeBridge, 'boat-side': boatSide, whale, 'ground-cobble': groundCobble, 'ground-grass': groundGrass, 'ground-snow': groundSnow, 'ground-dirt': groundDirt, 'rock-a': rockA, 'rock-b': rockB, 'bld-old-beacon': bldOldBeacon, 'bld-stable': bldStable, 'prop-cart': propCart, 'prop-dorn-cart': propDornCart, 'prop-fishrack': propFishrack, 'prop-lamp-lit': propLampLit, 'prop-signpost': propSignpost, 'prop-haystack': propHaystack, 'prop-sheep-gray': propSheepGray, 'prop-stone-wall': propStoneWall, 'prop-driftwood': propDriftwood, 'prop-crate': propCrate, 'prop-anchor': propAnchor, 'prop-net': propNet, 'prop-bell': propBell, 'prop-big-scale': propBigScale, 'prop-dead-tree': propDeadTree, 'prop-well': propWell, 'prop-milestone': propMilestone, 'prop-boat-hull': propBoatHull, 'prop-letter-bag': propLetterBag, academy, 'bank-a': bankA, 'bank-b': bankB, beacon, binder, camphor, crag, cypress, dome, fern, 'fern-tree': fernTree, 'fir-snow': firSnow, fisher, grain, ivyinn, 'leopard-cat': leopardCat, lily, logs, mill, 'night-heron': nightHeron, otter, pots, quayinn, 'rain-tree': rainTree, 'rain-tree-winter': winterCrown, reed, roots, rope, shipyard, 'snow-rock': snowRock, stores, taiwania, tea, tideline,
   ...ROAD, ...LANDMARK,
 };
 /** 每一區的樹石、花草、橋與水邊的生物，和 terrain.ts 的地貌一致 */

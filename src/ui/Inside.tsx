@@ -104,7 +104,7 @@ export default function Inside({ play, save }: { play: Play; save: SaveData }) {
     {free && <button type="button" className="cog" aria-label="系統：存檔、設定、說明" onClick={() => pages.openPanel('system')} />}
     <Stick hidden={!free} tip={!tipped && !(quiet && teaching(save, scene.alone, heed, panel === 'mates'))}
       onPush={() => { if (free && book.current && !book.current.save.progress.flags.includes(TIP)) act({ type: 'flag', flag: TIP }); }} />
-    {world && <Overheard zone={where === 'zone' ? zone.id : where === 'kingdom' ? 'kingdom' : null} open={!hush} indoors={() => world.zoneScene.indoors} save={save} act={act} />}
+    {world && <Overheard reportSightings={walk.reportSightings} zone={where === 'zone' ? zone.id : where === 'kingdom' ? 'kingdom' : null} open={!hush} indoors={() => world.zoneScene.indoors} save={save} act={act} />}
     {free && <Nearby play={play} save={save} />}
     <Toast notice={notice} overlay={o} free={free} />
     <Telling play={play} save={save} />

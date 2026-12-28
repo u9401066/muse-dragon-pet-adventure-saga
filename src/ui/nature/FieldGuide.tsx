@@ -10,14 +10,15 @@ import { comparisons } from './comparisons.ts';
 import { pictures } from './pictures.ts';
 import { sightings } from './sightings.ts';
 import { WildJournal } from './WildJournal.tsx';
-import { AnimalTracks, start } from './AnimalTracks.tsx';
+import { AnimalTracks, start, type Companion } from './AnimalTracks.tsx';
 import roads from '../../content/maps/kingdom-crossroads.json';
 
 const all = [...entries,...more];
 const regionOf = (e:Entry) => pageAt.get(e.page)!.region;
 const labels = new Map(kingdom.regions.map(r=>[r.id,r.name]));
 const groups = ['全部','動物','植物','特有','看過','對照'] as const;
-const found = (e:Entry, flags:readonly string[]) => flags.includes(lookedAt(e.page)) || flags.includes(lookedAt(natureId(e.id)));
+const found = (e:Entry, flags:readonly string[]) => flags.includes(lookedAt(e.page)) || flags.includes(lookedAt(natureId(e.id))) ||
+  (e.id==='taiwania' && flags.includes(lookedAt('field-tree-mist')));
 
 function Page({e, flags, pairs}:{e:Entry; flags:readonly string[]; pairs:ReturnType<typeof comparisons>}) {
   const pair=pairs.get(e.id);
@@ -38,6 +39,7 @@ function Page({e, flags, pairs}:{e:Entry; flags:readonly string[]; pairs:ReturnT
       <p className="ask-field">{pair.prompt}</p>
     </>}
     <h3>回到洛恩王國</h3>
+    {e.id==='taiwania' && flags.includes(lookedAt('field-tree-mist')) && <p>你在七井東坡看過撞月樹。</p>}
     <p>{labels.get(w.region)}・{w.name}　{flags.includes(lookedAt(w.id))?'已看過':'還沒看過'}</p>
     <p className="soft">線索地點海拔約 {height} 公尺。這是遊戲地形，臺灣的分布請查下方資料。</p>
     {extra && road && <p>{road.name}也有觀察牌。{flags.includes(lookedAt(extra.id)) ? '你讀過這面牌子。' : '走過時留意路旁的木牌。'}</p>}
@@ -48,7 +50,7 @@ function Page({e, flags, pairs}:{e:Entry; flags:readonly string[]; pairs:ReturnT
   </div>;
 }
 
-export function FieldGuide({head,flags}:{head:ReactNode;flags:readonly string[]}) {
+export function FieldGuide({head,flags,companion}:{head:ReactNode;flags:readonly string[];companion?:Companion|undefined}) {
   const [part, setPart] = useState<'index' | 'journal' | 'tracks'>('index');
   const [round, change] = useState(() => start(0));
   const records = sightings(flags);
@@ -71,9 +73,9 @@ export function FieldGuide({head,flags}:{head:ReactNode;flags:readonly string[]}
         <button type="button" aria-pressed={part==='tracks'} onClick={()=>setPart('tracks')}>猜動物</button>
         <button type="button" aria-pressed={part==='journal'} onClick={()=>setPart('journal')}>生態觀察手札〔{records.length}〕</button>
       </div>
-      {part==='journal' ? <WildJournal records={records} /> : part==='tracks' ? <AnimalTracks round={round} change={change}/> : <>
+      {part==='journal' ? <WildJournal records={records} /> : part==='tracks' ? <AnimalTracks round={round} change={change} companion={companion}/> : <>
       <div className="field-search">
-        <input type="search" aria-label="找動植物或棲地" placeholder="找動植物或棲地" value={query} onChange={ev=>setQuery(ev.target.value)}/>
+        <input type="search" aria-label="找動植物或棲地" placeholder="找名稱或棲地" value={query} onChange={ev=>setQuery(ev.target.value)}/>
         <select aria-label="王國地區" value={area} onChange={ev=>setArea(ev.target.value)}>
           <option value="">五境</option>
           {kingdom.regions.map(r=><option key={r.id} value={r.id}>{r.name}</option>)}

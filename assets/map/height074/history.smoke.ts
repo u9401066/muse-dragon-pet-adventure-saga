@@ -1,3 +1,4 @@
+import { greySection } from "./grey-section.ts";
 import { expect, test } from 'bun:test';
 import shape from '../../../src/content/maps/kingdom-shape.json';
 import { paceOf, type Pt } from '../../../src/engine/realm.ts';
@@ -90,4 +91,12 @@ test('舊渡口先量乾河床，再讀兩張歷史草稿。未讀完時不揭�
   expect(riverHint(hidden,p)).toBeUndefined();
   delete p.story[boat];
   expect(riverHint(ferry,p)).not.toContain('60 公尺');
+});
+
+test('灰河新舊槽剖面以固定槽底回算年均流量',()=>{
+  const {check,reach,atSill,atThree,rise}=greySection();
+  expect(check).toBeCloseTo(reach.flow,5);
+  expect(rise).toBeGreaterThan(reach.depth);
+  expect(atSill).toBeGreaterThan(check);
+  expect(atThree).toBeGreaterThan(atSill);
 });

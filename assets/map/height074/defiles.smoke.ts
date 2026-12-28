@@ -9,7 +9,7 @@ import { realm } from '../../../src/ui/realm.ts';
 const world=realm(), {elevation}=heights(), unit=world.k.geo.kmPerUnit*1000;
 const creeks=new Lines(townStreams.map(t=>t.path));
 
-test('天險兩側有岩壁，中間留出通道，剖面遠離道路和白霧',()=>{
+test('天險兩側有岩壁，中間留出通道，南口西岸有車道，岩壁與白霧不擋路',()=>{
   for(const {name,kind,at:[x,y],ends} of defiles){
     if(kind!=='天險') continue;
     let gap=0;
@@ -19,13 +19,17 @@ test('天險兩側有岩壁，中間留出通道，剖面遠離道路和白霧',
       expect(world.ground(a,b),name).toBe('^');
       expect(elevation(a,b)-bottom,name).toBeGreaterThan(x===770 ? 500 : 130);
       const length=Math.hypot(a-x,b-y);
-      let wall=false;
+      let wall=false,road=false;
       for(let d=0;d<length;d+=.02){
         const u=x+(a-x)*d/length,v=y+(b-y)*d/length;
-        expect(world.verge(u,v),name).toBeGreaterThan(3);
+        if(x===770 && a<x){
+          if(world.verge(u,v)<.02)road=true;
+          if(world.verge(u,v)<1)expect(paceOf(world.ground(u,v)),name).toBeGreaterThan(0);
+        }else expect(world.verge(u,v),name).toBeGreaterThan(x===770 ? 2 : 3);
         expect(world.fade(u,v),name).toBe(0);
         if(!wall && world.ground(u,v)==='^'){ gap+=d*unit; wall=true; }
       }
+      expect(road,name).toBe(x===770 && a<x);
       expect(wall,name).toBe(true);
     }
     expect(gap,name).toBeCloseTo(x===770 ? 3400 : 1750,-2);

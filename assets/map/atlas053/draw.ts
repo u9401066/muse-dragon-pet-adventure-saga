@@ -1,4 +1,4 @@
-import { schoolGate, southGate } from '../../../src/engine/landform/school.ts';
+import { northLookout, schoolGate } from '../../../src/engine/landform/school.ts';
 import { reefs, lookout } from '../../../src/engine/landform/reefs.ts';
 import { outletPath } from '../../../src/engine/landform/outlet.ts';
 import { lakeIsland, islandContours, islandPeak } from '../../../src/engine/landform/island.ts';
@@ -166,8 +166,10 @@ for(const {at:[x,y],width:rx,front:ry} of towerHills){
 if(!topo)towns+=image('map/roads074/posts/flag',...lookout,23,22);
 else towns+='<path d="M1049.3 1297.6v-13l9 3-9 3" stroke="#562a16" fill="#b34221" stroke-width="1.4"/>';
 labels+=text(1032,1324,'旗臺',15);
-for(const [u,v,id] of [[...schoolGate,'north-watch'],[...southGate,'south-watch']] as const){
-  if(!topo) towns+=image('map/roads074/posts/'+id,u+4,v+3,14,14);
+// 北哨是內坡上的瞭望塔。圖記向西退，南門的警鐘靠東，留出西岸的進場路。
+for(const [u,v,id,side,label] of [[...northLookout,'north-watch',-1,'北哨'],[...schoolGate,'south-watch',1,'南門']] as const){
+  labels+=text(u+(side<0?20:26),v+side,label,11,ink,0);
+  if(!topo) towns+=image('map/roads074/posts/'+id,u+side*7,v+3,14,14);
   else towns+='<path d="M'+u+' '+v+'v-8l6 2-6 2" stroke="#522812" fill="#96341a" stroke-width="1.2"/>';
 }
 const symbols=layout.places as Record<string,(number|string)[]>;
@@ -187,7 +189,7 @@ for(const {name,x,y,file,w,h} of places){
   towns+=`<circle cx="${x}" cy="${y}" r="${small?1.6:3.6}" fill="#fdf0be" stroke="#582a1c" stroke-width="${small?1:1.8}"/>`;
   if(name==='長明城')labels+=text(600,850,name,34,red,6);
   else if(name==='北倉鎮')labels+=text(638,345,name,18);
-  else if(name==='騎士校場')labels+=text(692,1106,name,18);
+  else if(name==='騎士校場')labels+=text(681,1106,name,18);
   else if(name==='路塔')labels+=text(x-21,y+31,name,21);
   else if(name==='星塔')labels+=text(topo?973:950,437,name,20);
   else if(topo && name==='舊渡口')labels+=text(816,971,name,21);
@@ -228,7 +230,7 @@ function ridge(points:Pt[], width:number) {
 for(const chain of spurs) ridge(chain.slice(1,-1).map(([x,y])=>[x,y]),30);
 ridge(southRidge.slice(0,3),26);
 ridge(southRidge.slice(3),26);
-// 環形谷依實測稜頂兩側的落差下筆。南北兩口不連線，西北瘦羊縫上方仍有岩牆。
+// 環形谷依實測稜頂兩側的落差下筆。只在南側缺口斷開，北壁與西北瘦羊縫上方的岩牆連在一起。
 if(!topo){
   const [cx,cy]=crater.center, field=heights();
   const polar=(a:number,d:number):Pt=>[cx+d*Math.cos(a),cy+d*Math.sin(a)];
@@ -253,14 +255,14 @@ if(!topo){
   }
 }
 labels+=text(178,530,'西支稜',17)+text(351,904,'湖東山地',17,ink,2,-66)+text(978,819,'東支稜',17,ink,2,48)
-  +text(437,1060,'湖東盆地',16)+text(765,1166,'環形谷',17)+text(366,1151,'南嶺',21,red,4,-29);
+  +text(437,1060,'湖東盆地',16)+text(765,1170,'環形谷',17)+text(366,1151,'南嶺',21,red,4,-29);
 const [sx,sy]=saddle;
 labels+=stroke(`M${sx-6} ${sy-7}l12 14`,paper,6)+stroke(`M${sx-6} ${sy-7}l12 14`,ink,2.2,1,'2 3');
 if(topo){
   const field=heights();
   for(const {name,at:[x,y]} of towerHills) {
     const height=String(Math.round(field.elevation(x,y)));
-    labels+=name==='路塔'?text(x+28,y-22,height,15,ink,0):name==='星塔'?text(x+26,y-16,height,16,ink,0):text(x+24,y-9,height,15,ink,0);
+    labels+=name==='路塔'?text(x+28,y-22,height,15,ink,0):name==='星塔'?text(x+29,y+12,height,16,ink,0):text(x+24,y-9,height,15,ink,0);
   }
   const [ix,iy]=beacon;
   labels+=`<circle cx="${ix}" cy="${iy}" r="3.1" fill="${ink}" stroke="${paper}"/>`+text(ix+17,iy-3,'84',14);

@@ -16,7 +16,7 @@ export function MountainChart({at,level}:{at:Pt;level:number}){
       const same=root && above(peak,level)===root;
       const [x,y]=peak.at;
       return <path key={peak.at.join()} transform={`translate(${x} ${y})`} d="M0 -7 L-6 4 H6Z"
-        fill={peak===picked?'#a22b0f':same?'#034d53':'#f8ebca'} stroke={same?'#fff2c5':'#72401f'} strokeWidth={1.6}/>;
+        fill={peak===picked?'#a22b0f':same?'#034d53':'#f8ebca'} stroke={same?'#fff2c5':'#72401f'} strokeWidth={1.6}><title>{g.name+'・'+peak.label}</title></path>;
     }))}
     {picked?.saddle && visible(picked.saddle) && !reliefOf(picked).lake &&
       <circle cx={picked.saddle[0]} cy={picked.saddle[1]} r={4} fill="#fff3cf" stroke="#1e4041" strokeWidth={2}/>}

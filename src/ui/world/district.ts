@@ -1,3 +1,4 @@
+import { lowestSnow } from './vegetation.ts';
 import { yardArt, yardArtNear } from './hinterland.ts';
 import { cascadeAt, ledgeIndex } from '../../engine/landform/channel.ts';
 import { annualRain, habitatElevation } from '../../engine/landform/ecology.ts';
@@ -13,6 +14,7 @@ import type { Art } from './land.ts';
 // 網站逐張取，舊分包版也不可為了取平地順便解開所有山水。
 export function landPack(key: string) {
   if (yardArt.includes(key)) return 'farmsteads';
+  if (key === 'rain-tree-winter') return 'winter-crown';
   if (key === 'ground-snow') return 'snowfield';
   if (key === 'range-snow') return 'snow-ridges';
   if (/^range-(forest|ochre|slate)$/.test(key)) return 'ridges';
@@ -20,6 +22,7 @@ export function landPack(key: string) {
   return key.startsWith('range-') ? 'riverbanks' : 'land';
 }
 const common = LAND_ART.filter(k => landPack(k) === 'land');
+// 橋與水獺有替代畫法。只讓地面和共用的樹石擋住首次出城。
 const cell = 12;
 export function district(x:number,y:number) {
   return Math.floor(x/cell)*4096 + Math.floor(y/cell);
@@ -31,12 +34,12 @@ export function localArt(r:Realm, u:number, v:number) {
   const x = Math.floor(u/cell)*cell+cell/2, y = Math.floor(v/cell)*cell+cell/2;
   const reach = 50, water = !!r.rivers.near(x,y,reach);
   let peak = 0;
-  for(let j=y-46;j<=y+46 && peak<900;j+=4) for(let i=x-46;i<=x+46;i+=4) {
+  for(let j=y-46;j<=y+46 && peak<lowestSnow;j+=4) for(let i=x-46;i<=x+46;i+=4) {
     peak = Math.max(peak, habitatElevation(i,j));
   }
   const near = (p?:Pt) => p && Math.hypot(p[0]-x,p[1]-y)<reach;
   const groups = new Set(yardArtNear(r,x,y));
-  if (peak >= 900) groups.add('snowfield');
+  if (peak >= lowestSnow) groups.add('snowfield');
   // 遠山會取更北的稜線。低於遠景高度的路肩只需所在地的岩色。
   if (peak >= 720) {
     groups.add('snow-ridges');
@@ -80,7 +83,39 @@ const canWait = (key: string, at: Pt) => STANDING.has(key) && !BAKED.some(([spot
 export interface LandLoad { art: Art; floor: Promise<unknown>; all: Promise<unknown> }
 
 export class LandImages {
-  readonly art: Art = {};
+  // 只記這一筆實際缺的圖。每次畫布交還主執行緒前解除，避免把別塊地的讀取算進來。
+  private missing?: Set<string> | undefined;
+  readonly art:Art = new Proxy<Art>({}, {
+    get:(images,key:string) => {
+      const image=images[key];
+      if (!image && this.missing && LAND_ART.includes(key)) this.missing.add(key);
+      return image;
+    },
+  });
+
+  capture<T>(missing:Set<string>, draw:()=>T) {
+    const before=this.missing;
+    this.missing=missing;
+    try { return draw(); }
+    finally { this.missing=before; }
+  }
+
+  *layers(missing:Set<string>, draw:Generator<void,HTMLCanvasElement>) {
+    for (;;) {
+      const step=this.capture(missing,()=>draw.next());
+      if (step.done) return step.value;
+      yield;
+    }
+  }
+
+  recovered(missing?:ReadonlySet<string>) {
+    if (missing) for (const key of missing) if (this.art[key]) return true;
+    return false;
+  }
+
+  complete(r:Realm, at:Pt) {
+    return common.every(k=>this.art[k]) && localArt(r,...at).every(k=>this.art[k]);
+  }
   private pending = new Map<string,Promise<void>>();
   constructor(private read:(key:string)=>Promise<HTMLImageElement>) {}
 
@@ -100,8 +135,10 @@ export class LandImages {
   }
 
   private keep(key:string) {
-    return common.includes(key) || this.here.has(key) || this.last.has(key);
+    return key==='rain-tree-winter' || common.includes(key) || this.here.has(key) || this.last.has(key);
   }
+
+  winterTree() { void this.load('rain-tree-winter'); }
 
   private load = (key:string) => {
     if (this.art[key]) return;
@@ -131,6 +168,7 @@ export class LandImages {
   }
 
   warm(r:Realm,x:number,y:number) {
+    for(const k of common) void this.load(k);
     for(const k of this.select(r,x,y)) void this.load(k);
   }
 }

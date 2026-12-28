@@ -1,16 +1,60 @@
-import { villageCreek } from './cape-journey.ts';
 import { townStreams } from './townwater.ts';
 import { easternPath } from './eastern-bed.ts';
-import { spill } from './alpine.ts';
+import type { Pt } from '../realm.ts';
 import { northValley } from './north.ts';
 import { lakeValley } from './basins.ts';
+import { villageCreek, smallArch, raft } from './cape-journey.ts';
+import { spill } from './alpine.ts';
+
+// 谷軸決定刻槽與谷底坡度。溪心另依 125 公尺格的集水路線、橫坡和支流匯口取點。
+// 折點兩度切角，兩端、出城點、量河處及過橋的直段固定，供行走與讀圖共用。
+function rounded(p:Pt[]){
+  for(let n=0;n<2;n++){
+    const out:Pt[]=[p[0]!];
+    for(let j=1;j<p.length;j++){
+      const [x,y]=p[j-1]!, [u,v]=p[j]!;
+      for(const t of [.25,.75])out.push([x+t*(u-x),y+t*(v-y)]);
+    }
+    out.push(p.at(-1)!);
+    p=out;
+  }
+  return p;
+}
+
+// 平底寬約一公里。末段依 125 公尺格追流，從谷底東側入海。
+const northStream:Pt[]=[northValley[0]!,...rounded([[584.5,337.5],[581,338],[577,339],[570,342.75],[563,344],
+  [558.5,343.5],[554.5,339.25],[551.5,333.5],[545.7,327],[540.75,319.75],
+  [538.5,314.75],[536.9,309],[534.8,302.75],[529.5,296.75],[526.75,290.75],
+  [524.4,284.75],[523,278.75],[522.5,272.75],[520.5,266.75],[517.4,260.75],
+  [516,254.75],[515.25,248.75],[514,242.75],[511,236.75],[508,230.75],
+  [507.25,224.75],[507.75,218.75],[506,212.75],[503,206.75],[502.65,201.5],
+  [502.6,196.75],[502.95,192.25],[502.75,186.75]])];
+
+// 山腳橋下保留直段，沿集水線接到鏡湖岸邊，避免把谷軸末端畫入湖中。
+const lakeStream=rounded([lakeValley[0]!,[470.25,1019.25],[466.25,1024.25],[462.25,1028.75],
+  [456.75,1035.75],[452.25,1040],[447.25,1041.75],[442.25,1046.25],[436.75,1049.75],
+  [431.25,1052.75],[425.25,1055.75],[419.25,1059.25],[414.25,1063.75],[410.25,1068.75],
+  [405.75,1075.8],[400.25,1075.25],[394.25,1074.5],[388.25,1072.75],[382.25,1070.75],
+  [376.25,1067.75],[370.25,1062.5],[364.75,1058.75],lakeValley[6]!,
+  [351.5,1051],[348.25,1050.25],[345.25,1049.25],[344.25,1048.75],[343.25,1047.75]]);
+
+// 谷軸首點的水流向東北灣，從分水線南側起畫，固定第二村拱橋、竹筏量河處及海口。
+const capeStream:Pt[]=[[988.8,1244.25],...rounded([smallArch,[991,1245.5],[993,1245.6],
+  [996,1244.8],[998,1244.75],[1001,1246.25],[1003,1246.5],[1006,1246.125],raft]),
+  ...rounded([raft,[1009.6,1246.95],[1011.25,1248.75],[1014.5,1250.25],[1017.25,1249.25],[1020,1247.5],
+  [1023.25,1246.5],[1029.25,1247.5],[1035.25,1247.25],[1041.25,1247.75],[1047.25,1249.25],
+  [1050.25,1247.6],[1053.25,1248.75],[1059.25,1251.35],[1065.25,1254.75],[1067.25,1255.6],[1071.25,1256.1],
+  [1077.25,1255.3],villageCreek.at(-1)!]).slice(1)];
+
+// 冰斗湖的水先過西側岩檻，降到西北側低坡。下游追流的起點不動。
+const iceStream=rounded([spill[0]!,[761,378],[759.25,378.25],[756.5,377.5],[754,377.45],spill.at(-1)!]);
 export const surveyStreams=[
   ...townStreams,
   {name:'風切河',path:easternPath},
-  {name:'北倉出海谷',path:northValley},
-  {name:'南嶺東谷',path:lakeValley},
-  {name:'冰斗湖出水口',path:spill},
-  {name:'第二村溪',path:villageCreek},
+  {name:'北倉出海谷',path:northStream},
+  {name:'南嶺東谷',path:lakeStream},
+  {name:'冰斗湖出水口',path:iceStream},
+  {name:'第二村溪',path:capeStream},
 ];
 
 // 視覺半寬採地圖格，給地磚、橋墩與腳下判定共用，不代表現地河寬。
@@ -21,6 +65,6 @@ const widths: Record<string,number>={
 export const tributaries=surveyStreams.flatMap(({name,path})=>{
   const half=widths[name];
   if (!half) return [];
-  if (name==='北倉出海谷') return [{name,half,path:[[584.5,337.5] as const,...path.slice(1)]}];
+  if (name==='北倉出海谷') return [{name,half,path:path.slice(1)}];
   return [{name,half,path}];
 });

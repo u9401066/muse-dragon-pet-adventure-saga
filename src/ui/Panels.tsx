@@ -63,7 +63,7 @@ function AtlasPage({play,save,head,o:{tab}}:Sheet){
     };
   },[]);
   return <Suspense fallback={<Leaf head={head}><p>正在翻到這一頁…</p></Leaf>}>
-    {tab==='nature'?<FieldGuide head={head} flags={save.progress.flags}/>:
+    {tab==='nature'?<FieldGuide head={head} flags={save.progress.flags} companion={play.pages.scene.alone ? undefined : save}/>:
       <RealmMap head={head} save={save} at={walk.at.current} zone={where==='zone'?zone:null} target={aims?.heading} onRide={trip.ride}
         onWalk={where==='kingdom'?(z)=>{trip.bound.current=stopOf(z).at;show(null);}:undefined}/>}
   </Suspense>;

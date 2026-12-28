@@ -40,6 +40,38 @@ export function watercourses(shape:Shape) {
       if(d<gap){ gap=d; join=p; }
     }
     if(gap>0) branch.unshift(join);
+    // 入湖分流要朝下游漸次分開。第一格不能先橫過河岸再直角向南。
+    if(gap>0 && branch.length>=6){
+      const [a,b]=join,[u,v]=branch[4]!,[c,d]=branch[1]!;
+      for(let j=1;j<4;j++){
+        const t=j/4,s=1-t;
+        const q=(x:number,y:number,z:number)=>x*s*s+y*t*t+2*z*s*t;
+        branch[j]=[q(a,u,c),q(b,v,d)];
+      }
+    }
   }
+  // 四段近直河谷各試 120 條候選，比較刻槽前坡面與近直長度。
+  // 坐標鎖定試算時的上下游，若底圖改線不將舊偏移量套到別處。
+  const reaches=[
+    [254.194,812.182,229.054,836.506,.9],
+    [1020.340,1048.638,1046.245,1043.476,.9],
+    [667.478,567.369,679.606,596.779,.9],
+    [329.437,865.312,325.632,891.885,-.9],
+  ] as const;
+  reaches.forEach(([ax,ay,bx,by,shift],n)=>{
+    const line=rivers[n];
+    if(!line)return;
+    const at=(x:number,y:number)=>line.findIndex(([u,v])=>hypot(x-u,y-v)<.01);
+    const a=at(ax,ay),b=at(bx,by);
+    if(a<1 || b<=a+1 || b+1>=line.length)return;
+    const old=line.slice();
+    for(let i=a+1;i<b;i++){
+      const [x,y]=old[i]!,[u,v]=old[i-2]!,[w,t]=old[i+2]!;
+      const len=hypot(w-u,t-v);
+      if(!len)continue;
+      const f=(i-a)/(b-a), k=shift*16*f*f*(1-f)*(1-f)/len;
+      line[i]=[x+(t-v)*k,y-(w-u)*k];
+    }
+  });
   return {lake,rivers};
 }

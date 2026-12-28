@@ -1,3 +1,4 @@
+import { bankOpening } from './riverbed.ts';
 import type Phaser from 'phaser';
 import { sample, SCALE as S, type Realm } from '../../engine/realm.ts';
 import { ledgeIndex, riverStage } from '../../engine/landform/channel.ts';
@@ -70,12 +71,13 @@ export function riverEdge(g:Paint,r:Realm,art:Art,wash:Wash,x:number,y:number,n:
     const rise=habitatElevation(x/S+dx*d*4,y/S+dy*d*4)-z;
     const wall=min(1,max(0,(rise-12)/65)+min(.7,max(0,(row.slope-.009)*25)));
     const u=x+dx*d*48,v=y+dy*d*48;
+    if(bankOpening(r,u,v,29,r.rivers,k))continue;
     if(wall>.12){
       wash(u-6*dx*d,v-6*dy*d,32,30,'#092636',.48*wall);
       // 石壁沿著水流轉彎。相鄰兩排錯開，石腳收在河床外緣，峽谷中間留出水道。
       if((n+2*d)%10===0 && wall>.22 && !near && j>=2 && j+2<line.length){
         const cliff=art['range-wall'];
-        if(cliff?.naturalWidth){
+        if(cliff?.naturalWidth && !bankOpening(r,u,v,158,r.rivers,k)){
           const w=25+wall*(28+14*t(2)),h=224+40*t(1);
           const off=w*.36+3;
           const yaw=Math.atan2(next[1]-prev[1],next[0]-prev[0])-PI/2;
@@ -101,7 +103,7 @@ export function riverEdge(g:Paint,r:Realm,art:Art,wash:Wash,x:number,y:number,n:
     }
     if(stone || d!==inner || n%8 || t(8)>.67 || j<3 || j+4>=line.length)continue;
     const bar=art[low?'range-silt':'range-gravel'];
-    if(!bar?.naturalWidth)continue;
+    if(!bar?.naturalWidth || bankOpening(r,u,v,84,r.rivers,k))continue;
     const w=81+t(10)*53,h=w*(low?.34:.29);
     g.save();g.translate(u-dx*d*7,v-dy*d*7);g.rotate(a);
     g.scale(1,d);

@@ -1,7 +1,11 @@
 import { fieldAt } from './exploration.ts';
+import { lowestSnow } from './vegetation.ts';
+import { seasonalCrown } from './rain-tree.ts';
+import { sedimentTile } from './substrate.ts';
+import { habitatElevation } from '../../engine/landform/ecology.ts';
 import { sun } from '../../../assets/map/daylight/sun.ts';
 import { seasonalTile } from './hinterland.ts';
-import { hold } from './link.ts';
+import { hold, visibleWildlife } from './link.ts';
 import { Tides } from './tides.ts';
 import { trackKingdom } from '../../../assets/runtime/monitor.ts';
 import { outlook } from './ridgeline.ts';
@@ -9,7 +13,7 @@ import { lettered, mapFont } from './lettering.ts';
 import { prepareTerrace, takeTerrace, terrace } from '../../../assets/map/watch050/terrace.ts';
 import { sheet as watchSheet } from '../../../assets/map/watch050/layout.ts';
 import { TileDraft, groundKeys, groundPlan, nextFrame } from '../../../assets/map/kingdom048/draft.ts';
-import { EdgeWork } from '../../../assets/map/kingdom048/edge.ts';
+import { fixedCanvas, EdgeWork } from '../../../assets/map/kingdom048/edge.ts';
 import { MapTextures } from '../../../assets/map/kingdom048/residency.ts';
 import { lowPlant } from '../../../assets/maps/turns/roadside.ts';
 import { canopy, caption, nearby, smooth, sweep } from '../../../assets/maps/turns/window.ts';
@@ -72,15 +76,20 @@ export class Country {
   private sight: Sight;
   private ground: Ground;
   private term=sun.term;
+  private story=sun.story;
+  private debug=sun.weather;
+  private seasonalTrees = new Set<string>();
   private stale = new Set<string>();
+  private bare = new Map<string,Set<string>>();
+  private sparse = new Map<string,Set<string>>();
   private tiles = new Map<string, Image>();
   private readonly edge = new EdgeWork();
   private readonly draft = new TileDraft((key, background) => this.lay(key, background));
   private area?: number;
   private lastView?: { x: number; y: number };
   private resumeTile = () => this.draft.resume();
-  private groves = new Map<string, { images:Image[]; release:(()=>void)[] }>();
-  private readonly span: number;
+  private groves = new Map<string, { rainTree:boolean; images:Image[]; release:(()=>void)[] }>();
+  private span = 0;
   private wanted = new Set<Fixture>();
   readonly paths: TownPaths;
   private fixtures: Fixture[] = [];
@@ -102,7 +111,7 @@ export class Country {
     this.plan = plan;
     const art = this.art = plan.art;
     // 白霧又退了一步、換了大區或換了季節，先畫好的就不算數
-    if (stock.plan !== plan || stock.term !== sun.term) stock.clear(scene.textures);
+    if (stock.plan !== plan || stock.term !== sun.term || (stock.story!==sun.story && [...(stock.story??[]),...sun.story].some(p=>p.lying||p.water))) stock.clear(scene.textures);
     this.relief = plan.relief; this.ground = plan.ground; this.span = plan.span;
     this.sight = new Sight(scene, party);
     this.paths = new TownPaths(realm);
@@ -141,13 +150,15 @@ export class Country {
     if (this.stale.has(key) || !scene.textures.exists(id)) {
       // 換了季節要重畫的，不能拿先備好的那一塊
       let kept = this.stale.has(key) ? undefined : this.stock.soil.get(key);
+      const missing = new Set<string>();
       if (!kept) {
-        const soil = yield* this.ground.layers(i, j, background);
+        const soil = yield* landArt.layers(missing, this.ground.layers(i, j, background));
         yield;
         kept = { soil, sheet: this.relief.project(soil, i, j) };
         yield nextFrame;
       }
       if(this.stale.has(key)) this.drop(key);
+      if(missing.size)this.bare.set(key,missing);
       this.plan.hang(scene.textures, key, kept);
     }
     const img = scene.add.image(i * TILE + TILE / 2, j * TILE + TILE / 2, id).setDepth(-10);
@@ -183,53 +194,103 @@ export class Country {
     const { scene } = this;
     const shades:Image[] = [];
     const used = new Set<string>(), release:(()=>void)[]=[];
-    const growth = this.plan.sow(key, this.fixtures).map((g) => {
-      const url = animalArt[g.key], y = g.y - this.relief.lift(g.x,g.y);
-      if (url) {
-        const animal = scene.add.image(g.x,y,'__WHITE').setDepth(g.y).setVisible(false);
-        const shade = footShade(scene,g.w*.75).setPosition(g.x,y).setDepth(-5).setAlpha(.8).setVisible(false);
-        // 腳影隨動物一同進出，避免一般樹影的霧帶覆蓋跳躍與晝夜的淡出。
-        animal.once('destroy',()=>shade.destroy());
-        this.animals.set(animal,watchAnimal(animal,shade,g,this.still,()=>this.inhabit(animal,g,url)));
-        return animal;
+    const missing = new Set<string>();
+    const texture = (sprite:string) => {
+      const season=sprite==="rain-tree" && sun.term && sun.term!=="first" ? sun.term : undefined;
+      if(season==='winter' && !this.art['rain-tree-winter']) {
+        missing.add('rain-tree-winter');
+        landArt.winterTree();
       }
-      const id = `land-${g.key}`;
+      const winter=season==='winter' && this.art['rain-tree-winter'];
+      const id = `land-${sprite}`+(season && (season!=="winter" || winter)?"-"+season:"");
       // 以一片林地為單位借圖。同種樹只記一次，跨磚共用直到最後一塊退場。
       if (!used.has(id)) {
         if (!scene.textures.exists(id)) {
-          const img = this.art[g.key];
-          if (!img?.naturalWidth) return;
-          mount(scene.textures,id,img);
+          const img = winter || this.art[sprite];
+          if (!img?.naturalWidth) { missing.add(sprite); return; }
+          if(season && season!=="winter")fixedCanvas(scene.textures,id,seasonalCrown(img,season));
+          else mount(scene.textures,id,img);
           this.own(id,true);
         }
         const leave = this.local.use(id);
         if (leave) release.push(leave);
         used.add(id);
       }
+      return id;
+    };
+    const growth = this.plan.sow(key, this.fixtures).map((g) => {
+      const url = animalArt[g.key], y = g.y - this.relief.lift(g.x,g.y);
+      if (url) {
+        // 鳥落在站石上。共用既有岸石圖與分區回收，缺圖時鳥仍能站在乾岸。
+        const perch=(g.key==='dipper'||g.key==='kingfisher') && texture('rock-a');
+        if (perch) shades.push(scene.add.image(g.x,y,perch).setOrigin(.5,.97).setDisplaySize(29,12).setDepth(g.y-.2));
+        const feet=perch?y-8:y;
+        const animal = scene.add.image(g.x,feet,'__WHITE').setDepth(g.y).setVisible(false);
+        const shade = footShade(scene,g.w*.75).setPosition(g.x,feet).setDepth(perch?g.y-.1:-5).setAlpha(.8).setVisible(false);
+        animal.once('destroy',()=>{ shade.destroy(); visibleWildlife.delete(animal); });
+        const highlight = () => {
+          const size = Math.max(g.w,g.h)+13;
+          const ring = scene.add.ellipse(animal.x,animal.y-g.h*.43,size,size).setDepth(g.y+.1).setStrokeStyle(2,0xffea8e,.95);
+          const clear=()=>ring.destroy();
+          animal.once('destroy',clear);
+          const done = () => { animal.off('destroy',clear); clear(); };
+          if (this.still) scene.time.delayedCall(1500,done);
+          else scene.tweens.add({targets:ring,alpha:0,scale:1.24,duration:1500,ease:'Quad.easeIn',onComplete:done});
+        };
+        this.animals.set(animal,watchAnimal(animal,shade,g,this.still,()=>this.inhabit(animal,g,url),highlight));
+        return animal;
+      }
+      const id = texture(g.key);
+      if (!id) return;
       const tree = scene.add.image(g.x, y, id).setOrigin(0.5, 0.97).setDepth(g.y).setFlipX(g.flip).setDisplaySize(g.w, g.h);
       if (lowPlant(g.key)) return tree.setDepth(-6);
       shades.push(footShade(scene,g.w*.8).setPosition(g.x,y-2).setDepth(-5).setAlpha(.8));
-      tree.setData('sway', /camphor|cypress|fern|rain|taiwania|fir/.test(g.key) ? sample(Math.round(g.x), Math.round(g.y), 3) * 6 : null);
+      tree.setData('sway', /banyan|camphor|cypress|fern|rain|taiwania|fir/.test(g.key) ? sample(Math.round(g.x), Math.round(g.y), 3) * 6 : null);
       if (g.h > 52 && reliefWeight(this.realm, g.x, g.y) > .1) this.shadows.track(tree, 'tree');
       return tree;
     });
-    this.groves.set(key, {images:growth.filter((g):g is Image=>!!g).concat(shades),release});
+    this.uproot(key);
+    if(missing.size) this.sparse.set(key,missing);
+    this.groves.set(key, {rainTree:[...used].some(id=>id.startsWith("land-rain-tree")),images:growth.filter((g):g is Image=>!!g).concat(shades),release});
   };
+  private uproot(key:string) {
+    const trees=this.groves.get(key);
+    if (!trees) return;
+    trees.images.forEach(g => g.destroy());
+    for (const leave of trees.release) leave();
+    this.seasonalTrees.delete(key);
+    this.groves.delete(key);
+    this.sparse.delete(key);
+  }
   private drop(key: string): void {
     const t = this.tiles.get(key); if (!t) return;
     this.stale.delete(key);
+    this.bare.delete(key);
     t.destroy(); this.tiles.delete(key);
     if (this.scene.textures.exists(`soil-${key}`)) this.scene.textures.remove(`soil-${key}`);
   }
   /** 鏡頭看得到的先畫；外圈一次只補一塊，走路才不會頓 */
   stream(x: number, y: number, w: number, h: number): void {
-    // 主線跨季時只重畫有作物的地磚。先留舊畫面，等分幀完成後再換上新的一張。
-    if(this.term!==sun.term) {
+    // 換季只重畫農地、高山和低地沉積帶。先留舊畫面，等分幀完成後再換上新的一張。
+    const change=this.story!==sun.story || this.debug!==sun.weather;
+    const terrainChanged=change && [...this.story,...sun.story].some(pin=>pin.lying || pin.water);
+    this.story=sun.story;this.debug=sun.weather;
+    if(terrainChanged || this.term!==sun.term) {
       this.term=sun.term;
       this.draft.keep([]);
+      this.plan.resetPlants();
+      // 舊樹保留到新圖就緒，沿用每幀的林地預算。
+      const mountain=(key:string)=>{
+        const [i,j]=key.split('/').map(Number) as [number,number];
+        for(let y=-2;y<=TILE/S+4;y+=4)for(let x=-2;x<=TILE/S+4;x+=4)
+          if(habitatElevation(i*TILE/S+x,j*TILE/S+y)>=lowestSnow)return true;
+        return false;
+      };
+      for(const [key,grove] of this.groves) if(terrainChanged || grove.rainTree || mountain(key)) this.seasonalTrees.add(key);
       for (const key of this.tiles.keys()) {
         const [i,j]=key.split('/').map(Number) as [number,number];
-        if (seasonalTile(this.realm,i*TILE,j*TILE,TILE)) this.stale.add(key);
+        if (terrainChanged || mountain(key) || seasonalTile(this.realm,i*TILE,j*TILE,TILE) ||
+          sedimentTile(i*TILE,j*TILE,TILE)) this.stale.add(key);
       }
     }
     const next = district(x/S,y/S);
@@ -242,11 +303,9 @@ export class Country {
     w = box.right - box.left; h = box.bottom - box.top;
     for (const k of canopy(box, this.span, TILE)) if (!this.groves.has(k)) this.plant(k);
     const roots = new Set(canopy(box, this.span, TILE, 256));
-    for (const [key, trees] of this.groves) if (!roots.has(key)) {
-      trees.images.forEach(g => g.destroy());
-      for (const leave of trees.release) leave();
-      this.groves.delete(key);
-    }
+    for (const key of this.groves.keys()) if (!roots.has(key)) this.uproot(key);
+    // 原圖遲到時只補實際缺圖的那幾塊。站著不動也會查，跨幀途中抵達也不會漏掉。
+    for (const [key,missing] of this.bare) if (landArt.recovered(missing)) this.stale.add(key);
     for (const k of groundKeys(x, y, w, h, 80, TILE)) if (!this.tiles.has(k)) this.draft.finish(k);
     // 每次查視野時，地磚和一整排樹可能同時要補。保留必畫範圍，外圍改分幀準備。
     // 小視窗只保留一磚的折返餘裕，仍涵蓋 330 預繪帶和另外 96 像素的轉彎緩衝。
@@ -255,7 +314,7 @@ export class Country {
     this.lastView = { x, y };
     for(const k of this.stale) if(plan.keep(k)) plan.queue.push(k);
     this.edge.plan(
-      canopy(box, this.span, TILE, 96).filter(k => !this.groves.has(k)),
+      canopy(box, this.span, TILE, 96).filter(k => !this.groves.has(k) || this.seasonalTrees.has(k) || landArt.recovered(this.sparse.get(k))),
       this.draft.keep(plan.queue, plan.buffer),
     );
     for (const k of this.tiles.keys()) if (!plan.keep(k)) this.drop(k);
@@ -366,7 +425,7 @@ export class Country {
         if (way?.flatten) item.shade.displayHeight = width * .22;
         parts.push(item.shade);
       }
-      if (f.key==='taiwania') this.shadows.track(img,'tree');
+      if (f.key==='taiwania' || f.key==='camphor' && way?.tall) this.shadows.track(img,'tree');
       else if (!field && reliefWeight(this.realm, f.x, f.y) > .1 && !way?.tall)
         this.shadows.track(img, f.resident ? 'folk' : img.displayHeight > 112 ? 'house' : 'verge');
       this.write(f, item);
@@ -407,7 +466,7 @@ export class Country {
     for (const trees of this.groves.values()) for (const g of trees.images) {
       if(g.depth===-6)continue;
       const distance=sky>0?(g.y-view.y)/sky:1;
-      const alpha=veil && distance<1 ? 1-veil*smooth((1-distance)/.44) : 1;
+      const alpha=veil && distance<1 ? 1-veil*smooth((1-distance)/.31) : 1;
       if(g.depth===-5){g.alpha=.8*alpha;continue;}
       if (g.depth < 0) continue;
       const animal = this.animals.get(g);

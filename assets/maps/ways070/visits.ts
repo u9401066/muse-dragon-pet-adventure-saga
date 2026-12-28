@@ -211,9 +211,9 @@ export const visits: readonly Visit[] = [
     action: '看量距繩', look: '兩根木樁中間拉了一條繩子，上面打了好多小結，每個結都隔得一樣遠。學徒用它量路。綁紅線的那一頭，要自己先站好，不可以偷偷往前走。' },
   { id: 'roadside-56', region: 'school', url: pic56, at: [731.149, 983.365], reach: 1.5, art: [732.649,983.384], tall: 1.73,
     action: '問回程的馬伕', look: '「我的馬每次走到這裡就要停下來。以前這裡有一個賣紅蘿蔔的攤子，三年前就搬走了，牠還記得。所以我現在都自己帶一根。」' },
-  { id: 'roadside-57', region: 'school', url: pic57, at: [743.998, 1014.262], reach: 1.5, art: [745.598,1014.348], tall: 1.62,
+  { id: 'roadside-57', region: 'school', url: pic57, at: [748.509, 1030.77], reach: 1.5, art: [750.299,1030.58], tall: 1.62,
     action: '看草靶上的補丁', look: '草靶的正中間補了一塊新布，邊邊卻有一個小洞。那不是箭射的。一隻麻雀正從裡面拉出一根稻草，要拿回去蓋房子。' },
-  { id: 'roadside-58', region: 'school', url: pic58, at: [756.018, 1059.927], reach: 1.5, art: [757.418,1059.646], tall: 1.73,
+  { id: 'roadside-58', region: 'school', url: pic58, at: [730.37, 1078.37], reach: 1.5, art: [728.609,1077.995], tall: 1.73,
     action: '問擦盾牌的見習騎士', look: '「盾牌擦得很亮，就看得到後面的人。我剛才就是這樣抓到偷吃我點心的人。是我們隊長。」' },
   // 三燈港沿岸
   { id: 'roadside-59', region: 'three-lamps', url: pic59, at: [552.787, 1115.83], reach: 1.5, art: [552.487,1114.679], tall: 0.83,

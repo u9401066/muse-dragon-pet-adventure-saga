@@ -1,4 +1,5 @@
-import {southGate} from '../../../src/engine/landform/school.ts';
+import { schoolFork } from '../../../src/engine/landform/school-road.ts';
+import { school } from '../../../src/engine/landform/school.ts';
 /** 離線複算。bun assets/map/roads074/cape-survey.ts */
 import { roadTower, coastWalks, straight, throughVillage, stoneBridge } from '../../../src/engine/landform/cape-journey.ts';
 import { length, type Pt } from '../../../src/engine/realm.ts';
@@ -54,14 +55,17 @@ export function survey(path:readonly Pt[]){
 
 // 獨立比較回程。不把近路填進去程路網，避免在封路解除前抄近路。
 export function homeward(){
-  const road=world.ways[3]!.pts,castle:Pt=[600,800],school:Pt=[770,1100];
+  const road=world.ways[3]!.pts,castle:Pt=[600,800];
   const join=road.findIndex(([x,y])=>x>=950&&y>=1189);
   if(join<0)throw Error('月牙荒地附近路線有變，請重新量回程');
-  const branch:Pt[]=[school,southGate,[770,1149],[795,1187],[838,1192],[882,1170],[928,1176],[950,1189],...road.slice(join)];
   const trunk=world.route(castle,school);
-  if(distance(trunk.at(-1)!,school)>.1)throw Error('校場未接回城內');
-  const candidate=[...branch.slice(1).reverse(),...trunk.slice().reverse()];
-  return {candidate,branch:branch.slice().reverse(),current:world.route(roadTower,castle)};
+  const fork=trunk.findIndex(p=>distance(p,schoolFork)<.01);
+  if(fork<0 || distance(trunk.at(-1)!,school)>.1)throw Error('校場南口未接回城內');
+  // 進校場才沿溪岸往北。回城在南口外轉西，免得把進出山谷的里程多算兩遍。
+  const link:Pt[]=[schoolFork,[766,1145],[777,1146],[795,1187],[838,1192],[882,1170],[928,1176],[950,1189],...road.slice(join)];
+  const inbound=link.reverse();
+  const candidate=[...inbound,...trunk.slice(0,fork).reverse()];
+  return {candidate,branch:[...inbound,...trunk.slice(fork+1)],current:world.route(roadTower,castle)};
 }
 
 if(import.meta.main){
@@ -69,7 +73,7 @@ if(import.meta.main){
   for(const path of [detour,unsealed,straight,throughVillage])console.log(survey(path));
   console.log('視線轉折',sightChanges(detour));
   const {candidate,branch,current}=homeward();
-  console.log('現行導航、校場方案各幾公里',length(current)*unit,length(candidate)*unit);
+  console.log('現行導航、南口外岔路直接回城各幾公里',length(current)*unit,length(candidate)*unit);
   console.log('路塔到校場',survey(branch));
   drainage(1,({w,count,runoff,area})=>{
     const index=([x,y]:Pt)=>Math.floor(y)*w+Math.floor(x);

@@ -1,9 +1,10 @@
 import { HALF, sample, SCALE, type Realm } from '../../../src/engine/realm.ts';
 import type { Term } from '../../map/daylight/calendar.ts';
+import { wheatBed } from '../../../src/ui/world/crops.ts';
 import { route } from './route.ts';
 
 type Brush = CanvasRenderingContext2D;
-interface Plot { x: number; y: number; rx: number; ry: number; seed: number; kind: 'coast' | 'rice' | 'tea'; upland?: boolean }
+interface Plot { x: number; y: number; rx: number; ry: number; seed: number; kind: 'coast' | 'rice' | 'tea' | 'wheat'; upland?: boolean; place?: string }
 const { abs, min, max, hypot, floor, sin } = Math;
 const plots = new WeakMap<Realm, Plot[]>();
 
@@ -30,7 +31,7 @@ function farmland(realm: Realm): Plot[] {
         if (realm.stops.some(q => hypot(a - q.at[0], b - q.at[1]) < margin + 7)
           || realm.stations.some(q => hypot(a - q.at[0], b - q.at[1]) < margin + 5)
           || realm.spots.some(q => hypot(a - q.at[0], b - q.at[1]) < margin + 3)) continue;
-        const kind = b > city + 192 ? 'coast' : b < city - 63 || t(6) < .27 ? 'tea' : 'rice';
+        const kind = b > city + 192 ? 'coast' : b < city - 63 || t(6) < .27 ? 'tea' : 'wheat';
         // 手機在路心時看得見第一排田埂。試著往路肩靠，彎道或支路太近就退回原來的位置。
         let center = a;
         for (let gap = 1.48 + t(8) * .45; gap < abs(a - u) - rx / SCALE; gap += .48) {
@@ -44,7 +45,7 @@ function farmland(realm: Realm): Plot[] {
             if (realm.verge(c, b + dy / SCALE, 6) <= (rx + 20) / SCALE) clear = false;
           if (clear) { center = c; break; }
         }
-        all.push({ x: center * SCALE, y: b * SCALE, rx, ry, seed: seed * s, kind });
+        all.push({ x: center * SCALE, y: b * SCALE, rx, ry, seed: seed * s, kind, place: branch===0?'castle-north':'castle-south' });
       }
     }
   }
@@ -155,6 +156,11 @@ export function terraces(ground: Brush, layer: HTMLCanvasElement, fields: Plot[]
   g.clearRect(0, 0, layer.width, layer.height);
   g.lineJoin = g.lineCap = 'round';
   for (const { x, y, rx, ry, seed, kind, upland } of fields) {
+    if (kind === 'wheat') {
+      ground.save();ground.translate(x,y);
+      wheatBed(ground,seed,rx,ry,term,art.grain);
+      ground.restore();continue;
+    }
     const tide = kind === 'coast', rice = kind === 'rice';
     const t = (k: number, n = 0) => sample(seed, k, n + 391);
     const rows = tide ? 2 + floor(t(17) * 2) : 3 + floor(t(19) * 2), depth = ry * 1.82 / rows;
@@ -165,10 +171,11 @@ export function terraces(ground: Brush, layer: HTMLCanvasElement, fields: Plot[]
     g.scale(rx + 26, ry + 25);
     const shade = g.createRadialGradient(0, 0, .36, 0, 0, 1);
     shade.addColorStop(0, '#241c0f89'); shade.addColorStop(1, '#31220d00');
-    g.fillStyle = shade; g.fillRect(-1, -1, 2, 2); g.restore();
+    if (!rice) { g.fillStyle = shade; g.fillRect(-1, -1, 2, 2); }
+    g.restore();
     for (let i = 0; i < rows; i++) {
       const dx = (t(i, 50) - .5) * rx * .27, dy = depth * (i + 1 - rows / 2);
-      const w = rx * (.96 + t(i, 51) * .15);
+      const w = rx * ((rice ? .79 : .96) + t(i, 51) * .15);
       const edge = (a: number) => dy + a * lean + 8 * sin(a / 38 + seed + i * .38) - 9 * (a / w) ** 2 + 2 * sin(a / 16 + i + seed);
       const path = new Path2D();
       path.moveTo(-w, edge(-w));
@@ -181,6 +188,10 @@ export function terraces(ground: Brush, layer: HTMLCanvasElement, fields: Plot[]
       const height = tide ? 11 + 6 * t(i, 73) : 7 + 4 * t(i, 22);
       g.save(); g.translate(4, height + 4); g.fillStyle = '#2316095d'; g.fill(path); g.restore();
       g.save(); g.translate(0, height); g.fillStyle = tide ? '#514739c9' : '#453723cd'; g.fill(path); g.restore();
+      if (rice) {
+        g.lineWidth=8; g.strokeStyle='#544727'; g.stroke(path);
+        g.lineWidth=5; g.strokeStyle='#ac9e4a'; g.stroke(path);
+      }
       const shelf = g.createLinearGradient(0, dy - depth - 4, 0, dy + 3);
       const colours = rice ? riceColours[term] : teaColours[term];
       shelf.addColorStop(0, tide ? '#80684ee6' : colours[0]+'ef');
@@ -270,12 +281,14 @@ export function terraces(ground: Brush, layer: HTMLCanvasElement, fields: Plot[]
       }
     }
     g.save();
+    if (!rice) {
     g.scale(rx, ry + 12);
     g.globalCompositeOperation = 'destination-in';
     const veil = g.createRadialGradient(0, 0, .3, 0, 0, 1);
     veil.addColorStop(0, '#000'); veil.addColorStop(.7, '#000000f5'); veil.addColorStop(1, '#0000');
     g.fillStyle = veil;
     g.fillRect(-2.4, -2.6, 4.8, 5.2);
+    }
     g.restore();
     g.restore();
     ground.drawImage(layer, 0, 0, 448, 300, floor(x) - 224, floor(y) - 150, 448, 300);

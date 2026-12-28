@@ -33,9 +33,11 @@ export function spaced(all: Growth[], x: number, y: number, size: number) {
 /** 同一張大地圖走回頭路時只重建畫面。保留最近的配置資料，絕不留場景物件或貼圖。 */
 export class PlantLayout {
   private tiles = new Map<string, Growth[]>();
-  get(key: string, plan: () => Growth[]) {
+  get(key: string, plan: () => Growth[], missing?:ReadonlySet<string>) {
     const layout = this.tiles.get(key) ?? plan();
     this.tiles.delete(key);
+    // 缺圖時的空林地只能暫時顯示，不留給回頭路。
+    if (missing?.size) return layout;
     this.tiles.set(key, layout);
     if (this.tiles.size > 64) this.tiles.delete(this.tiles.keys().next().value!);
     return layout;

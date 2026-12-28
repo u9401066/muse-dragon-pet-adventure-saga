@@ -91,6 +91,7 @@ export class KingdomScene extends Phaser.Scene {
   async floor(data: KingdomInit): Promise<void> {
     this.forget();
     const { stock, textures, turn } = this, plan = stock.plan = planOf(data), term = stock.term = 'term' in data ? data.term : sun.term, [x, y, w, h] = this.frame(data, plan);
+    stock.story=sun.story;
     const fixtures = [...plan.fixtures, ...wayside(data.marks)], box = sweep(x, y, w, h);
     const { open } = this;
     const fetch = async (id: string, url: string, cast: number) => { if (!open && textures.exists(id)) return; const img = await loadSheet(url, cast).catch(() => null); if (img && turn === this.turn) stock.art.set(id, img); };
@@ -110,6 +111,7 @@ export class KingdomScene extends Phaser.Scene {
   async ahead(data: KingdomInit): Promise<void> {
     const { textures, stock, open } = this, { plan } = stock;
     if (!plan) return;
+    stock.story=sun.story;
     const fixtures = [...plan.fixtures, ...wayside(data.marks)], box = sweep(...this.frame(data, plan));
     const lend = (key: string) => { const id = 'land-' + key, img = data.art[key]; if (img?.naturalWidth && (open || !textures.exists(id))) stock.art.set(id, img); };
     await this.steadily((function* () {
@@ -313,7 +315,7 @@ export class KingdomScene extends Phaser.Scene {
     this.halted += sky.still ? past : -1.3 * gust * past;
     this.clock = time;
     // 時間停住的地方，風聲水聲都沒有
-    this.terrainAudio.update(time,realm,p.x,p.y,hold.on || document.hidden || sky.still,this.river.water,sky.rain,gust);
+    this.terrainAudio.update(time,realm,p.x,p.y,hold.on || document.hidden,this.river.water,sky.rain,gust,sky.still);
     const went = Math.hypot(p.x - x, p.y - y);
     if (!assist && !this.path.length) this.feel(dt, went, v * Math.hypot(go.x, go.y), x, y);
     else this.stuck = 0;
@@ -398,8 +400,8 @@ export class KingdomScene extends Phaser.Scene {
       }, this.river.crest, this.river);
       if (!still && !this.sky.still) spray(g,realm,view,t);
     }
-    if (still) return;
     const a = this.air.clear();
+    if (still) return;
     if (this.sky.rain > .01 || this.sky.snow > .01) return;
     const fly = t - this.halted / 1000;
     const [color, wind, fall, size] = AIR[this.biome]!, W = view.width + 20, H = view.height + 20, wrap = (v: number, from: number, len: number) => v - Math.floor((v - from) / len) * len;

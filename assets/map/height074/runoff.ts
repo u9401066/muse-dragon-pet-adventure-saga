@@ -1,3 +1,4 @@
+import { joinParallel } from './parallel.ts';
 import { brooks } from '../../../src/engine/landform/brooks.ts';
 import { alpineLake } from '../../../src/engine/landform/alpine.ts';
 // 離線分水。從海、湖與已知河道回填窪地，再往八鄰格中最陡的下坡排水。
@@ -29,8 +30,8 @@ export function toCoast(line: readonly Pt[]) {
   }
   return [...line.slice(0,i),land];
 }
-export function drainage(step = 1, inspect?:(grid:FlowGrid)=>void,saddleDrop=0) {
-  const world = realm(), { elevation } = heights();
+export function drainage(step = 1, inspect?:(grid:FlowGrid)=>void,saddleDrop=0,surface:"final"|"beforeBrooks"|"beforeSpurs"="final") {
+  const world=realm(), field=heights(undefined,surface), {elevation}=field;
   const [w,h] = kingdom.size.map(s => s / step) as [number,number];
   const size = w*h, area = (step*unit)**2;
   const lines = world.rivers.lines.slice(0,4).map(toCoast), fork = lines[0]!.indexOf(lines[3]![0]!);
@@ -51,7 +52,7 @@ export function drainage(step = 1, inspect?:(grid:FlowGrid)=>void,saddleDrop=0) 
   // 以既有八溪的河心格為排水邊界，流進溪裡的水只在對應匯流口加一次。
   // 主河已占有的格優先。溪流量獨立統計，不能再把近旁的推估溪流量相加。
   const branch=new Int8Array(size).fill(-1);
-  const gauges=brooks.map(({name,r,path},id)=>{
+  const gauges=(surface==="beforeBrooks"?[]:brooks).map(({name,r,path},id)=>{
     const [x,y]=path.at(-1)!;
     const mouth=lines[r]!.findIndex(([u,v])=>x===u && y===v);
     if(mouth<0)throw Error(name+'未接回主河');
@@ -83,14 +84,14 @@ export function drainage(step = 1, inspect?:(grid:FlowGrid)=>void,saddleDrop=0) 
     const x=(p%w+.5)*step, y=(Math.floor(p/w)+.5)*step;
     const lake=world.isMirrorLake(x,y);
     const dry=world.isLand(x,y) && !lake;
-    if(lake) { lakeArea+=area; lakeRain+=climate(heights(),x,y).rain*area; }
+    if(lake) { lakeArea+=area; lakeRain+=climate(field,x,y).rain*area; }
     if (dry) {
       count[p]=1; land+=area;
       // 一公里氣候格。地形格保持較細，水量以千立方公尺計。
       const i=Math.floor(x*unit), j=Math.floor(y*unit), id=j*kingdom.size[0]+i;
-      if(!rain.has(id)) rain.set(id,climate(heights(),(i+.5)/unit,(j+.5)/unit).runoff);
+      if(!rain.has(id)) rain.set(id,climate(field,(i+.5)/unit,(j+.5)/unit).runoff);
       // 高山湖的融雪已在集水坡面計入，湖上只加淨降水，隨地形越過西岸岩檻。
-      totalWater+=runoff[p]=(alpineLake(x,y) ? Math.max(0,climate(heights(),x,y).rain-500) : rain.get(id)!)*area;
+      totalWater+=runoff[p]=(alpineLake(x,y) ? Math.max(0,climate(field,x,y).rain-500) : rain.get(id)!)*area;
     }
     else owner[p]=-1;
     const cut=saddleDrop ? saddleDrop*Math.max(0,1-((x-683)**2+(y-418)**2)/49)**2 : 0;
@@ -139,7 +140,9 @@ export function drainage(step = 1, inspect?:(grid:FlowGrid)=>void,saddleDrop=0) 
     if(old<0 || runoff[old]!<runoff[p]!) strongest[down]=p;
   }
 
-  inspect?.({order,w,area,owner,parent,runoff,count,offsets,levels});
+  const grid={order,w,area,owner,parent,runoff,count,offsets,levels};
+  const joins=joinParallel(grid,step,elevation,strongest);
+  inspect?.(grid);
 
   // 從每個匯流口逆追流量最大的來水，標記填窪深度。需挖穿山脊的線留待人工審查。
   const tributaries=gauges.filter(g=>g.area>=100).map(g=>({
@@ -193,7 +196,7 @@ export function drainage(step = 1, inspect?:(grid:FlowGrid)=>void,saddleDrop=0) 
     }
     return rows;
   });
-  return { gauges, stations, land, direct, fork, diverted, transferred, totalWater, directWater, lakeLand, lakeWater, lakeRain, lakeArea, outletVolume, outletLand, tributaries };
+  return { joins, gauges, stations, land, direct, fork, diverted, transferred, totalWater, directWater, lakeLand, lakeWater, lakeRain, lakeArea, outletVolume, outletLand, tributaries };
 }
 
 export function table(rows:ReturnType<typeof drainage>['stations']) {

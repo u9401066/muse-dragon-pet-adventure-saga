@@ -1,10 +1,12 @@
-import { school, northPass } from './school.ts';
+import { school } from './school.ts';
 import type { Pt } from '../realm.ts';
 
 /** 走向由西南至東北。製圖和高程使用同一組地標，座標單位為 250 公尺。 */
 export const southRidge:Pt[]=[[325,1195],[355,1175],[385,1165],[425,1135],[465,1105],[485,1095]];
 export const saddle:Pt=[405,1150];
 export const southBasin:Pt=[405,1075];
+// 盆底在南嶺東谷水路上，地理誌把人帶到西岸。
+export const basinBank:Pt=[404,1075];
 export const crater={center:school, radius:30};
 
 // 中段山勢最厚。南側的山腳落在海岸大道內側，西北側谷地向鏡湖敞開。
@@ -40,5 +42,5 @@ export function impact(x:number,y:number,z:number){
   const base=floor+(z-floor)*t*t*(3-2*t);
   const notch=dy>0 ? cap(dx/11) : 0;
   const height=554+40*Math.cos(3*a)+55*Math.sin(2*a);
-  return base+height*cap((r-rim)/(r>rim?10:17))*(1-notch)*northPass(dx,dy);
+  return base+height*cap((r-rim)/(r>rim?10:17))*(1-notch);
 }

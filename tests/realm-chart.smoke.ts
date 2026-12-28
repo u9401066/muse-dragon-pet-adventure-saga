@@ -72,7 +72,8 @@ test('水文圖畫出石磨溪下游與風切河，北海谷只沿推估溪段�
     expect(readWater(path.at(-12)!)?.note).toContain(name);
   }
   expect(paths.filter(s=>s.minor&&!s.survey)).toHaveLength(brooks.length);
-  expect(readWater([610.5,378.5])?.note).toContain('北海谷　推估流向海洋');
+  for(const p of [[680.5,413.5],[655.5,410.5],[610.5,378.5]] as const)
+    expect(readWater(p)?.note).toContain('北海谷　推估流向海洋');
 });
 
 test('推估溪與測線重合時只畫一條，匯流點沿地表順降，隔著分水嶺的支流仍可讀',()=>{
@@ -109,11 +110,14 @@ test('推估溪與測線重合時只畫一條，匯流點沿地表順降，隔�
   expect(joins).toBeGreaterThan(200);
   expect(rows.length-visible.length).toBeGreaterThan(150);
   const at=(x:number,y:number)=>paths[rows.findIndex(r=>r.path[0]![0]===x&&r.path[0]![1]===y)]!;
-  // 分水格重算會使首格偏移，按流域及實際河段去找，不把首格當成溪名。
-  const lower=rows.findIndex(r=>r.sink===2 && r.path.some(([x,y])=>Math.hypot(x-731.5,y-649.5)<3)
-    && Math.hypot(r.path.at(-1)![0]-670,r.path.at(-1)![1]-700)<5);
-  expect(lower).toBeGreaterThanOrEqual(0);
-  expect(paths[lower]).toHaveLength(0);
+  // 下游每逢支流交會就另起一段，分別核對風切河下游和入王城河的末段。
+  const network=new Lines(rows.map(row=>row.path));
+  for(const [u,v] of [[731.5,649.5],[671.5,696.5]] as const){
+    const reach=network.near(u,v,3);
+    expect(reach).toBeTruthy();
+    expect(rows[reach!.line]!.sink).toBe(2);
+    expect(paths[reach!.line]).toHaveLength(0);
+  }
   expect(at(967.5,516.5).at(-1)).toEqual([959.5,516.5]);
   expect(readWater([960.5,516.5])?.note).toContain('推估流向王城河');
   // 灰渡灣與灰河相鄰，這股水仍要進灰河。
@@ -127,4 +131,24 @@ test('讀圖小註的兩處匯流口會同時標出支流和幹流',()=>{
   expect(readWater(brook)?.note).toBe('風切山溪在這裡流進王城河。');
   expect(readWater(river)?.note).toBe('風切河在這裡流進王城河。');
   expect(Math.hypot(brook[0]-river[0],brook[1]-river[1])*.25).toBeCloseTo(1,1);
+});
+
+test('水文圖各河段箭頭兩端都在同一條河心上，箭頭指向下游',()=>{
+  const r=realm(), previous=r.mistStep;
+  try{
+    r.retreat(4);
+    const field=heights(), sections=[...courses(r),...brooks.map(s=>s.path),...surveyStreams.map(s=>s.path)];
+    for(const [i,{marks}] of waterPaths(r).entries()){
+      const river=new Lines([sections[i]!]);
+      const arrows=marks.split('Z').filter(Boolean);
+      expect(arrows.length).toBeGreaterThan(0);
+      for(const arrow of arrows){
+        const [a,b,x,y,c,d]=arrow.slice(1).split(/[L ]/).map(Number);
+        const tail=river.near((a!+c!)/2,(b!+d!)/2,.01), tip=river.near(x!,y!,.01);
+        expect(tail).toBeTruthy();
+        expect(tip).toBeTruthy();
+        expect(field.elevation(...tip!.at)).toBeLessThanOrEqual(field.elevation(...tail!.at)+.00001);
+      }
+    }
+  } finally {r.retreat(previous);}
 });

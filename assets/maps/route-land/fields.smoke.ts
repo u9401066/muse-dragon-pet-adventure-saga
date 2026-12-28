@@ -22,8 +22,10 @@ test('示範段依照北城門繞路、田野與港道的實際路心，不延�
   expect(fade).toEqual([...fade].sort((a, b) => b - a));
 });
 
-test('稻田、茶園和岩棚的完整占地避開道路、河道、海面、站口與城鎮，跨圖塊共用同一片田', () => {
-  expect(new Set(fields.map(f => f.kind))).toEqual(new Set(['tea','rice','coast']));
+test('麥田、茶園和岩棚的完整占地避開道路、河道、海面、站口與城鎮，跨圖塊共用同一片田', () => {
+  expect(new Set(fields.map(f => f.kind))).toEqual(new Set(['tea','wheat','coast']));
+  expect(fields.filter(p=>p.kind==='wheat')).toHaveLength(29);
+  expect(fields.filter(p=>p.kind==='tea')).toHaveLength(21);
   for (const p of fields) {
     const { x, y, rx, ry } = p;
     expect(routeWeight(world, x, y)).toBeGreaterThan(0);

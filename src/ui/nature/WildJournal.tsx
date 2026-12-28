@@ -9,14 +9,26 @@ import { realm } from '../realm.ts';
 import { Plate } from '../Plate.tsx';
 import { notes } from './wild-notes.ts';
 import { riddleById } from './clues.ts';
-import { animals, type Animal, type Sighting } from './sightings.ts';
+import { animalName, animals, type Animal, type Sighting } from './sightings.ts';
 
 const waters: Record<Term, string> = {
   first: '秋水漸退，看看河心露出了幾塊石頭。',
   winter: '冬天水淺，橋下的石灘露得更寬了。',
   second: '春天溪水回升，留意橋墩上的水痕。',
-  summer: '夏天水量豐沛，山雨停了，溪水還可能繼續漲。',
+  summer: '夏天山雨停了，溪水還可能繼續漲。在臺灣的溪邊玩，看見上游天黑、溪水變濁，就馬上離開水邊。',
 };
+
+const hints:Record<Animal,string>={
+  muntjac:'清早的山路邊，找找會汪汪叫的小鹿。',
+  mikado:'到山上起霧的林子邊找長尾巴的大鳥。',
+  magpie:'白天到樹林邊，看長尾巴的鳥一隻跟著一隻跳。',
+  egret:'沿著大河往下游走，淺灘上有沒有白色的長腿鳥？',
+  dipper:'山溪的橋邊，有隻褐色小鳥在石頭上一蹲一站。',
+  kingfisher:'過小溪時，留意石頭上有沒有一抹亮藍色。',
+  'night-heron':'白天到樹蔭下，找找站得像木頭一樣的鳥。',
+  'leopard-cat':'到山腳下的田邊，把天色調成夜晚，就能找牠。',
+};
+const kinds=Object.keys(animals) as Animal[];
 
 function location(at: Sighting['at']) {
   const distance = (p: typeof places[number]) => Math.hypot(at[0] - p.at[0], at[1] - p.at[1]);
@@ -28,27 +40,28 @@ function location(at: Sighting['at']) {
 export function WildJournal({ records }: { records: Sighting[] }) {
   const [selected, select] = useState<Animal | undefined>(records[0]?.key);
   const term = sun.term;
+  const missing=kinds.filter(k=>!records.some(r=>r.key===k));
   return <section className="wild-journal" aria-label="生態觀察手札">
-    <p className="soft" role="status">洛恩王國・已目擊 {records.length}／{Object.keys(animals).length} 種</p>
+    <p className="soft" role="status">看過 {records.length} 種，還有 {missing.length} 種</p>
     {!records.length && <>
       <h3>第一筆要記下誰呢？</h3>
       <p>白天沿著林緣走，留意枝間的長尾巴。走到溪邊，找找石頭上有沒有鳥影。</p>
-      <p className="ask-field">在王國大地圖上遇見鳥獸，手札會自動記下初見的時節和地點。讀觀察牌另算走訪線索。</p>
+      <p className="ask-field">手札會記下你頭一次遇到牠的時節和地點。讀木牌不算看見動物，要自己遇到才會記下來。</p>
     </>}
     {records.map(({ key, season, part, at }) => {
       const open = selected === key, note = notes[key], clue = riddleById.get(key);
       return <article key={key}>
         <button className="field-index" type="button" aria-expanded={open} onClick={() => select(open ? undefined : key)}>
           <span className="wild-picture"><Plate src={note.image} /></span>
-          <span className="wild-entry"><b>{animals[key]}</b>
+          <span className="wild-entry"><b>{animalName(key)}</b>
             <small>初見・{seasons[season].name}{PART_NAME[part]}</small>
             <small>{location(at)}</small>
           </span>
           <span aria-hidden="true">{open ? '－' : '＋'}</span>
         </button>
         {open && <div>
-          <p className="soft">王國地形・{habitatAt(realm(), ...at).name}，海拔約 {Math.max(0, Math.round(habitatElevation(...at) / 10) * 10)} 公尺</p>
-          <h3>臺灣野外觀察・{animals[key]}</h3>
+          <p className="soft">這裡是{habitatAt(realm(), ...at).name}，比海面高 {Math.max(0, Math.round(habitatElevation(...at) / 10) * 10)} 公尺左右。</p>
+          <h3>在臺灣，牠叫{animals[key]}</h3>
           <p>{note.fact}</p>
           {clue && <details><summary>辨認線索・{clue.trace}</summary>
             <p>{clue.first}{clue.more}</p><p>{clue.mark}</p>
@@ -57,6 +70,10 @@ export function WildJournal({ records }: { records: Sighting[] }) {
         </div>}
       </article>;
     })}
+    {!!missing.length && <details>
+      <summary>還能去哪裡找？</summary>
+      {missing.map(k=><p key={k}><b>{animalName(k)}</b>　{hints[k]}</p>)}
+    </details>}
     {term && <><h3>王國四季・{seasons[term].name}</h3><p>{waters[term]}</p></>}
     <p className="soft">在臺灣觀察野生動物時，留在步道上，遠遠看，不追逐、不餵食。</p>
   </section>;

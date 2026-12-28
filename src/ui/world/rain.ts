@@ -1,6 +1,6 @@
 import type Phaser from 'phaser';
 import type { Freshet, PaintCurrent } from '../../../assets/map/kingdom048/current.ts';
-import type { Water, Weather } from '../../../assets/map/kingdom048/runoff.ts';
+import { type Water, type Weather } from '../../../assets/map/kingdom048/runoff.ts';
 import { sample, SCALE } from '../../engine/realm.ts';
 
 type Ink = Phaser.GameObjects.Graphics;
@@ -34,7 +34,17 @@ export class RiverLayer implements Freshet {
         .lineTo(c+u,e+v).lineTo(a+u,b+v).closePath().fillPath();
     };
     ribbon(0x0c505e,.13+.16*level);
-    if (flood>.01) ribbon(0xb2814e,.74*flood);
+    if (flood>.01) {
+      // 濁水帶灰綠，兩側留一線反光，中間按河段的流向拉出長紋。
+      ribbon(0x536d60,.73*flood);
+      g.lineStyle(1.5,0xc7e3d5,.48*flood).beginPath();
+      for (const side of [-.92,.92]) {
+        g.moveTo(a+u*side,b+v*side).lineTo(c+u*side,e+v*side);
+      }
+      const shift=.6*(n-.5);
+      g.moveTo(x-dx*l*.74+u*shift,y-dy*l*.74+v*shift)
+       .lineTo(x+dx*l*.66+u*(shift+.08),y+dy*l*.66+v*(shift+.08)).strokePath();
+    }
     // 枯水時靠岸的碎礫露出水面，位置固定，隨水漲逐漸隱沒。
     if (level<.63) {
       const side=n>.5?1:-1, fade=(.63-level)*1.9;

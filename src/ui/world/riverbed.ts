@@ -1,7 +1,9 @@
 export { paintTarn } from './tarn.ts';
+import { channels, creekHalf, feeders } from '../../engine/landform/streams.ts';
+import { tributaries } from '../../engine/landform/tributaries.ts';
 import { habitatElevation } from '../../engine/landform/ecology.ts';
 import type { Art } from './land.ts';
-import { HALF, sample, SCALE as S, type Realm } from '../../engine/realm.ts';
+import { HALF, Lines, sample, SCALE as S, type Realm } from '../../engine/realm.ts';
 
 type Paint=CanvasRenderingContext2D;
 type Wash=(x:number,y:number,a:number,b:number,color:string,alpha:number)=>void;
@@ -68,8 +70,33 @@ function riffle(g:Paint,n:number,half:number,current:number) {
   g.restore();
 }
 
+// 分汊處兩條水道平行時，最近的線可能正是自己，仍要看另一側的河床。
+const forks=new WeakMap<Realm,Map<number,Lines>>();
+function otherRiver(r:Realm,index:number) {
+  let lines=forks.get(r);
+  if (!lines) forks.set(r,lines=new Map());
+  let remaining=lines.get(index);
+  if (!remaining) {
+    remaining=new Lines(r.rivers.lines.filter((_,i)=>i!==index));
+    lines.set(index,remaining);
+  }
+  return remaining;
+}
+
+// 只讓朝向另一條水道的岸讓開。用圖塊外緣檢查，避免長岩壁跨過窄支流。
+// 水面沿原本的河心線及半寬，通行與橋位都不跟著改。
+export function bankOpening(r:Realm,x:number,y:number,pad:number,own?:Realm['rivers'],index?:number) {
+  const u=x/S,v=y/S, d=pad/S;
+  const main=own===r.rivers && index!==undefined ? otherRiver(r,index) : r.rivers;
+  if (main.near(u,v,HALF.river+d)) return true;
+  const brook=channels.near(u,v,1+d);
+  if (brook && (own!==channels || brook.line!==index) && brook.d<creekHalf[brook.line]!+d) return true;
+  const arm=feeders.near(u,v,1+d);
+  return !!arm && (own!==feeders || arm.line!==index) && arm.d<tributaries[arm.line]!.half+d;
+}
+
 /** 依河心弧長取樣。世界座標決定砂洲、淺灘和明暗，分塊畫時不能在接縫換亂數。 */
-export function shallows(g:Paint,r:Realm,wash:Wash,x:number,y:number,n:number,a:number,half:number,lake=false,slope?:number) {
+export function shallows(g:Paint,r:Realm,wash:Wash,x:number,y:number,n:number,a:number,half:number,lake=false,slope?:number,own?:Realm['rivers'],index?:number) {
   const dx=-sin(a),dy=cos(a),small=half<32;
   const current=lake?0:slope===undefined?flowAt(x/S,y/S,a):Math.max(0,Math.min(1,(slope-.012)/.042));
   const elevation=habitatElevation(x/S,y/S);
@@ -80,6 +107,15 @@ export function shallows(g:Paint,r:Realm,wash:Wash,x:number,y:number,n:number,a:
     const edge=half+sin(n*.38+sign)*2+3*t(2)-1.5;
     const u=x+sign*dx*edge,v=y+sign*dy*edge;
     if(lake && r.isLake(u/S,v/S))continue;
+    if(own && bankOpening(r,u,v,small?14:23,own,index)) {
+      // 支流與主槽交會，抹開兩種水色。圓弧筆端收在水內；對岸只留淺灘。
+      const wet=r.rivers.near(u/S,v/S,HALF.river-.08);
+      if(wet || bankOpening(r,u,v,0,own,index)) {
+        wash(u,v,small?20:29,small?20:29,'#41898b',.76);
+        continue;
+      }
+      if (bankOpening(r,u,v,12,own,index)) continue;
+    }
     if(r.verge(u/S,v/S,1.6)<.4)continue;
     const rise=habitatElevation(x/S+sign*dx*3,y/S+sign*dy*3)-elevation;
     const ledge=Math.min(1,Math.max(0,(rise-14)/84));
