@@ -1,3 +1,4 @@
+import { coastalRelief } from './coastal-valleys.ts';
 import { promontory } from './cape.ts';
 import { easternBed } from './eastern-bed.ts';
 import { brookBeds } from './brook-beds.ts';
@@ -104,7 +105,7 @@ export function heights(shape:Shape = geography as unknown as Shape):Field {
     const ridges=divide(x,y,northernRanges(x,y,base));
     const ground=carve(x,y,gullies(x,y,gorge(x,y,ridges)));
     const shelf=settlementHeight(x,y,outletHeight(x,y,ground));
-    const banks=townwater(x,y,basins(x,y,shelf));
+    const banks=townwater(x,y,basins(x,y,coastalRelief(x,y,shelf)));
     const rim=cape(x,y,cleft(x,y,cirque(x,y,passes(x,y,easternBed(x,y,banks)))));
     return inner?towerHeight(x,y,rim):rim;
   }

@@ -1,3 +1,4 @@
+import { sixSites } from './six-sites.ts';
 import { heights } from '../../../src/engine/landform/index.ts';
 import { test, expect } from 'bun:test';
 import { inferredStreams } from '../../../src/engine/landform/network.ts';
@@ -15,6 +16,7 @@ import { drainage } from './runoff.ts';
 test('全境重算的水路可還原，流域包含直接入湖與入海，舊河道不算出湖河',()=>{
   const world=realm();
   drainage(1,g=>{
+    expect(sixSites(g,1).fill).toBeLessThanOrEqual(.1);
     // 路塔東北方的低地須能向海排水，不能被新增支稜封住。溢流水位以分米儲存。
     const field=heights();
     let depth=0;
