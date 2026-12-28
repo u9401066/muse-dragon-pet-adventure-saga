@@ -30,7 +30,7 @@ export function usePlay(given: Backend | undefined) {
   /** 蓋在地圖上的那一張 */
   const [overlay, show] = useState<Overlay | null>(null);
   const notice = useNotice(), { tell, ready } = notice;
-  const walk = useWalk({ book, tell }), { world, stage, zone, at, road } = walk;
+  const walk = useWalk({ book, tell }), { world, stage, zone, at } = walk;
   // 走路時靠近物件、顯示提示不會改變任務。分包內容是原陣列追加，不能只比陣列本身。
   const aims = useMemo(() => save ? aimsOf(save, zone) : null, [save, zone, quests.length, scripts.length, folkFiles.length, traceFiles.length]);
   const term = save ? storyTerm(zones, save.progress, aims?.mainStop) : undefined;
@@ -38,9 +38,9 @@ export function usePlay(given: Backend | undefined) {
     sun.term = term;
     return () => { sun.term = undefined; };
   }, [term]);
-  const trip = useTravel({ walk, shelf, notice, aims, overlay, show }), { mark, goZone, fetchZone } = trip;
+  const trip = useTravel({ walk, shelf, notice, aims, overlay, show }), { mark, goZone, fetchZone, moveTo } = trip;
   const story = useStory({ shelf, notice, aims, free: trip.free, place: walk.place?.name, show }), { stand, resume } = story;
-  const battle = useBattle({ world, stage, book, zone, at, road, act, tell, mark, show, goZone, fetchZone, ready, stand, resume });
+  const battle = useBattle({ world, stage, book, zone, at, act, tell, mark, show, goZone, fetchZone, moveTo, ready, stand, resume });
   useLayoutEffect(() => {
     let pending = false;
     // 橋頭問一次橋名，喚回來以後永遠雙向通行。還沒贏過第一場的孩子先放行，不讓守橋人搶在教學戰前面；

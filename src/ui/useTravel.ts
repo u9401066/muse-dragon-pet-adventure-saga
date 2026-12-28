@@ -145,13 +145,13 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
   };
   const fetchZone = async (z: Zone) => { await needPacks(zonePacks(z.id)); await world!.prepare(spritesOf(z), z); void aheadOf(z.id); };
   const enter = (z: Zone, from: [number, number] | null = null) => ready(() => fetchZone(z), () => goZone(z, from));
+  /** 換到這座城的城門外。要等內容備好、馬上要換畫面時才叫：還在下載的時候大地圖仍然每一格回報位置，會把人寫回原地 */
+  const moveTo = (z: Zone) => { at.current = gateOf(z); road.current?.arrive(at.current); };
   /** 搭驛馬到去過的地方 */
   const ride = (z: Zone) => {
     if (blocked()) return;
     marker.current();
-    at.current = gateOf(z);
-    road.current?.arrive(at.current);
-    ready(() => fetchZone(z), () => { goZone(z); tell(`驛馬把你們送到了${z.name}`); });
+    ready(() => fetchZone(z), () => { moveTo(z); goZone(z); tell(`驛馬把你們送到了${z.name}`); });
   };
 
   const homeNearby = where === 'zone' ? !!zone.home : walk.place?.name === home.name || Math.hypot(at.current[0] - START[0], at.current[1] - START[1]) < .5;
@@ -186,7 +186,7 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
 
   return {
     /** 沒有蓋著任何東西，可以走路 */ free, pins, explored, errand, bound, homeNearby, returnHome,
-    mark: () => marker.current(), later, view, redress, goKingdom, goZone, fetchZone, fetchLand, spritesOf, enter, ride, walkTo,
+    mark: () => marker.current(), later, view, redress, goKingdom, goZone, fetchZone, fetchLand, spritesOf, enter, ride, walkTo, moveTo,
   };
 }
 export type Travel = ReturnType<typeof useTravel>;
