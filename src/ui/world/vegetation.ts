@@ -1,7 +1,9 @@
 import type { Term } from '../../../assets/map/daylight/calendar.ts';
 import { habitatAt, habitatElevation, type Habitat } from '../../engine/landform/ecology.ts';
 import { lowestSnow, snowCover } from '../../engine/landform/snow.ts';
-import type { Realm } from '../../engine/realm.ts';
+import { SCALE, type Realm } from '../../engine/realm.ts';
+import { sun } from '../../../assets/map/daylight/sun.ts';
+import { snowOn } from '../../../assets/map/daylight/weather.ts';
 
 // 只取 LAND_ART 裡已解碼的立牌。重複的樹種代表權重，空地以密度控制。
 function stand(dense:number, lush:number, trees:string[], low:string[], wildlife:string[] = []) {
@@ -32,6 +34,11 @@ export const vegetation = {
 export function vegetationAt(r:Realm, x:number, y:number) {
   return vegetation[habitatAt(r,x,y).id];
 }
+
+/** 冬天積雪過半就看不到的：百合、蕨、茶樹、樹蕨。乾芒草和石頭留在雪地上，和城鎮一樣 */
+const TENDER: ReadonlySet<string> = new Set(['lily','fern','tea','fern-tree']);
+/** x、y 是世界像素 */
+export const buried = (key:string, x:number, y:number) => TENDER.has(key) && snowOn(sun,x/SCALE,y/SCALE,habitatElevation(x/SCALE,y/SCALE))>=.5;
 
 // 積雪的規則在 engine，天氣和畫面問同一份。
 export { lowestSnow, snowCover };

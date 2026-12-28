@@ -8,7 +8,7 @@ import { Remark } from './Notes.tsx';
 
 const Leaf = ({ of: w, open, short }: { of: Pick<RoadPage, 'id' | 'name' | 'look' | 'note' | 'topic' | 'url'>; open: boolean; /** 翻開小註時把圖縮小，字才放得下 */ short?: boolean }) => <>
   <div className={open && short ? 'looking short' : 'looking'}><Plate src={w.url} /></div>
-  <p className="sample">{w.look}</p>
+  {w.look.split('\n').map((p) => <p className="sample" key={p}>{p}</p>)}
   {open && cleftWalls[w.id] && <div className="looking short"><Plate src={cleftWalls[w.id]!} /></div>}
   {open && w.note && <Remark of={{ title: w.topic ?? w.name, text: w.note }} />}
 </>;

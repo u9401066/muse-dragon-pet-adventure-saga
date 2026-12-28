@@ -10,6 +10,7 @@ export const traces: {
   id:string; at:Pt; url:string; width:number; aspect:number;
   name:string; action:string; look:string; inspect:string; note:string;
   remark:{title:string;text:string};
+  /** 小龍不在身邊時改說這兩句 */ alone?:{look:string;note:string};
 }[]=[
   {id:'field-past-lake',at:[293,1092],url:gravel,width:126,aspect:330/90,
     name:'鏡湖岸上的圓石',action:'看看草裡的石頭',inspect:'沿著石頭排成的線看',
@@ -25,6 +26,7 @@ export const traces: {
     name:'北哨旁的亮石板',action:'看看發亮的岩面',inspect:'比一比刮痕的間隔',
     look:'小龍踩上石板。牠抬起左腳，低頭看了好久。',
     note:'石板上有三道長長的刮痕。小龍把腳趾張到最開，整隻腳還是塞得進兩道痕中間。',
+    alone:{look:'石板亮亮的，照得出天上的雲。你蹲下來，手指摸到一道淺淺的溝。',note:'石板上有三道長長的刮痕。你把手掌張到最開，還是塞得進兩道痕中間。'},
     remark:{title:'誰在這裡停過？',text:'拖過岩面的石塊也能留下長痕。要是有什麼東西曾在這裡落腳，另一隻腳會踩在哪裡？'}},
   {id:'field-past-valley',at:[638,406],url:boulders,width:119,aspect:1088/180,
     name:'北倉山路上的石坎',action:'朝對面山谷看',inspect:'找找兩道谷底',

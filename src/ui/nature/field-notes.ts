@@ -95,12 +95,16 @@ export function fieldNote(_r:Realm,id:string):Note|undefined {
   return readField(id);
 }
 
+/** 小龍不在身邊時看的，識別碼多這一截，手札回讀時才不會寫牠在旁邊 */
+const ALONE='-alone';
+export const fieldId=(id:string,dragon:boolean)=>!dragon && traces.some(t=>t.id===id && t.alone)?id+ALONE:id;
+
 function readField(id:string,flowing?:boolean):Note|undefined {
   if (!id.startsWith('field-')) return;
   const [,kind,tag]=id.split('-');
   if(kind==='past'){
-    const site=traces.find(t=>t.id===id);
-    return site?{...site,kind:'古地景',group:id}:undefined;
+    const alone=id.endsWith(ALONE), site=traces.find(t=>t.id===(alone?id.slice(0,-ALONE.length):id));
+    return site?{...site,...(alone?site.alone:{}),kind:'古地景',group:site.id}:undefined;
   }
   if(kind==='farm')return farmPage(id);
   if((kind==='rock' || kind==='beach') && tag && Object.hasOwn(water,tag)) {
@@ -145,6 +149,6 @@ function readField(id:string,flowing?:boolean):Note|undefined {
 export function fieldWords() {
   const ids=[...Object.keys(oldFields).flatMap(key=>Object.keys(seasons).map(term=>'field-farm-'+key+'-'+term)),
     ...Object.keys(water).flatMap(tag=>['field-beach-'+tag,'field-rock-'+tag]),
-    'field-silt','field-gravel',...traces.map(t=>t.id),...giants.flatMap(g=>['field-tree-'+g.id,'field-trail-'+g.id])];
+    'field-silt','field-gravel',...traces.flatMap(t=>t.alone?[t.id,t.id+ALONE]:[t.id]),...giants.flatMap(g=>['field-tree-'+g.id,'field-trail-'+g.id])];
   return ids.flatMap(id=>[readField(id,true),readField(id,false)]);
 }

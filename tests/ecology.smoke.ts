@@ -194,7 +194,7 @@ test('城郊、梯田及百塘支渠換季時田界固定，只有走到農田�
 import { nearestMark, nearestPlace, nearestSpot } from '../src/engine/road-interactions.ts';
 import { travelMarks } from '../src/ui/realm.ts';
 import { fieldAt, giants, guideStones, forestClue } from '../src/ui/world/exploration.ts';
-import { fieldNote } from '../src/ui/nature/field-notes.ts';
+import { fieldId, fieldNote } from '../src/ui/nature/field-notes.ts';
 import { paddies } from '../src/ui/world/field-corner.ts';
 import { paceOf } from '../src/engine/realm.ts';
 import { shoals } from '../src/ui/world/shoals.ts';
@@ -414,6 +414,10 @@ test('四處古地景都可由路肩走近，沒有搶走原本的任務，調�
       expect(nearestPlace(places,x,y)).toBeFalsy();
       expect(fieldAt(r,x,y,[])).toBe(id);
       expect(fieldNote(r,id)?.url).toBe(url);
+      // 小龍不在身邊時，哪一處都不寫牠
+      const seen=fieldNote(r,fieldId(id,false))!;
+      expect(seen.look+seen.note).not.toContain('小龍');
+      expect(seen.group).toBe(id);
       expect(html).toContain(name);
     }
   }finally{r.retreat(before);}

@@ -6,6 +6,8 @@ import { crossSection } from '../../engine/landform/river.ts';
 
 type Paint = CanvasRenderingContext2D;
 type Art = Record<string, HTMLImageElement>;
+/** 積雪過半，這種草長不出來（vegetation.ts） */
+type Buried = (key:string,x:number,y:number)=>boolean;
 type Bridge = ReturnType<typeof spans>[number];
 const { abs, cos, sin, PI } = Math;
 const tau=PI*2;
@@ -24,7 +26,7 @@ function stamp(g:Paint,img:HTMLImageElement|undefined,x:number,y:number,w:number
 }
 
 // 不同河段的護腳石依原本的路肩收邊。凸岸散成砂礫，水側壓低並染上濕色。
-function buttress(g:Paint,r:Realm,b:Bridge,end:number,side:number,art?:Art){
+function buttress(g:Paint,r:Realm,b:Bridge,end:number,side:number,art?:Art,buried?:Buried){
   const stone=b.gate.material==='stone';
   const foot=b.span*.5+4;
   const noise=(k:number)=>sample(b.x|0,b.y|0,k+end*7+side*13);
@@ -53,7 +55,7 @@ function buttress(g:Paint,r:Realm,b:Bridge,end:number,side:number,art?:Art){
       oval(g,x-w*.1,y-h*.42,w*.29,h*.16,'#e3cf9b9f');
     }
     if(wet) oval(g,x,y,w*.43,h*.16,'#25413f8c');
-    else if(w>12 && t<.29) stamp(g,art?.[t<.2?'fern':'reed'],x-4,y+3,w*.85,w*.63);
+    else if(w>12 && t<.29) stamp(g,art?.[t<.2 && !buried?.('fern',x,y)?'fern':'reed'],x-4,y+3,w*.85,w*.63);
   }
 }
 
@@ -84,7 +86,7 @@ function wash(g:Paint,x:number,y:number,angle:number,speed:number,stone:boolean)
 }
 
 /** 世界像素，畫在道路遮罩結束後、橋板與近側欄杆之前。只隨靜態地磚重建。 */
-export function paintBridgeBanks(g:Paint,realm:Realm,X:number,Y:number,art?:Art){
+export function paintBridgeBanks(g:Paint,realm:Realm,X:number,Y:number,art?:Art,buried?:Buried){
   for(const b of spans(realm)){
     const pad=b.span*.5+100;
     if(b.x<X-pad || b.x>X+g.canvas.width+pad || b.y<Y-pad || b.y>Y+g.canvas.height+pad)continue;
@@ -92,7 +94,7 @@ export function paintBridgeBanks(g:Paint,realm:Realm,X:number,Y:number,art?:Art)
     const hit=creek ?? realm.rivers.near(b.x/SCALE,b.y/SCALE,2);
     if(!hit)continue;
     g.save();
-    for(const end of [-1,1])for(const side of [-1,1])buttress(g,realm,b,end,side,art);
+    for(const end of [-1,1])for(const side of [-1,1])buttress(g,realm,b,end,side,art,buried);
     if(creek){
       // 小橋橫跨淺溪，岸上落墩。橋口兩側只留水花，窄溪不再立水中樁。
       const half=tributaries[creek.line]!.half*SCALE;

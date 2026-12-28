@@ -20,7 +20,7 @@ import { lookedAt } from '../src/ui/realm.ts';
 import { DeskContext, type Desk } from '../src/ui/desk.ts';
 
 test('對照沿用七處見聞和臺灣圖版，只顯示已讀的地景，不替原有物種簽到',()=>{
-  const flags=['cleft-inside','cleft-pen','school-north','pond-board','tea-bowls','border-heron','border-flag'].map(lookedAt);
+  const flags=['cleft-inside','cleft-pen','school-south','pond-board','tea-bowls','border-heron','border-flag'].map(lookedAt);
   const all=[...entries,...more];
   expect(comparisons([]).size).toBe(0);
   const pairs=comparisons(flags);

@@ -5,7 +5,7 @@ import { nativeSpan } from '../../../assets/maps/turns/roadside.ts';
 import { habitatElevation } from '../../engine/landform/ecology.ts';
 import { tributaries } from '../../engine/landform/tributaries.ts';
 import { snowOn } from '../../../assets/map/daylight/weather.ts';
-import { vegetationAt } from './vegetation.ts';
+import { buried, vegetationAt } from './vegetation.ts';
 import { channels, creekHalf, feeders, inCreek } from '../../engine/landform/streams.ts';
 import { HALF, SCALE as S, sample, type Realm } from '../../engine/realm.ts';
 import type { Art, Growth } from './land.ts';
@@ -67,6 +67,7 @@ export function riparian(r: Realm, X: number, Y: number, tile: number, halo: num
             const key = shelf ? (snowOn(sun,px/S,py/S,bed)>.5?'snow-rock':t<.24?'crag':'basalt') : creek && t < .32 ? (t < .16 ? 'rock-a' : 'rock-b') :
               lake && options.includes('reed') && t < .36 ? 'reed' :
               options[Math.floor(sample(n,id,441)*options.length)]!;
+            if (buried(key,px,py)) continue;
             const img = art[key];
             if (!img?.naturalWidth || !img.naturalHeight) continue;
             const h = nativeSpan(shelf?42+sample(n,id,442)*37:height(key,sample(n,id,442)),img.naturalHeight);

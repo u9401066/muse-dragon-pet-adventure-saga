@@ -15,7 +15,7 @@ import { cleftEnds, northLookout, school, schoolGate } from '../../engine/landfo
 import { byDitch, fieldCorner } from './field-corner.ts';
 import { habitatElevation, sedimentAt } from '../../engine/landform/ecology.ts';
 import { snowTerm } from '../../engine/weather.ts';
-import { canopy, crownHeight, groundCover, snowCover, vegetationAt } from './vegetation.ts';
+import { buried, canopy, crownHeight, groundCover, snowCover, vegetationAt } from './vegetation.ts';
 import { raft } from '../../engine/landform/cape-journey.ts';
 import { reefs } from '../../engine/landform/reefs.ts';
 import { paintIsland } from './island.ts';
@@ -96,6 +96,8 @@ export class Ground {
   /** 腳印在這一塊裡的樹、岩與動物。會遮住人，所以不畫進地面 */
   scatter(i: number, j: number): Growth[] {
     const X = i * TILE, Y = j * TILE, out: Growth[] = [], put = (key: string, x: number, y: number, h: number, flip: boolean) => { const img = this.art[key]; if (img?.naturalWidth) {
+      // 積雪過半，嫩的花草就不長了（docs/sky.md「積雪」）
+      if (buried(key,x,y)) return;
       // 校場內保留平地，北壁內的哨樓和南門旁的水尺都要看得見。
       if (h > 50 && x/S > school[0]-16 && x/S < school[0]+8) {
         const u=x/S,v=y/S;
@@ -268,7 +270,7 @@ export class Ground {
       g.save(); g.translate(x, y); g.scale(a, b); g.fillStyle = v; g.fillRect(-1, -1, 2, 2); g.restore();
     };
     const stamp = (key: string, x: number, y: number, w: number, h: number, flip: boolean) => {
-      const img = this.art[key]; if (!img?.naturalWidth || x + w < x0 || x - w > x0 + full || y < y0 || y - h > y0 + full) return;
+      const img = this.art[key]; if (!img?.naturalWidth || x + w < x0 || x - w > x0 + full || y < y0 || y - h > y0 + full || buried(key,x,y)) return;
       g.save(); g.translate(x, y); if (flip) g.scale(-1, 1); g.drawImage(img, -w / 2, -h, w, h); g.restore();
     };
     const line = (p: Path2D, color: string | CanvasPattern, width: number) => { g.lineWidth = width; g.strokeStyle = color; g.stroke(p); };
@@ -616,7 +618,7 @@ export class Ground {
       g.restore();
     }
     yield;
-    paintBridgeBanks(g, realm, X, Y, this.art);
+    paintBridgeBanks(g, realm, X, Y, this.art, buried);
     for (const entry of this.entries) if (abs(entry.x / S - cx) < 24 && abs(entry.y / S - cy) < 24) {
       court(g, entry, realm);
       stopGround(g, entry, realm);

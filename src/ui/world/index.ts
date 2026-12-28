@@ -23,6 +23,7 @@ import { BattleImages } from '../../../assets/runtime/capacity/battle.ts';
 import { KingdomScene, type KingdomInit } from './KingdomScene.ts';
 import { attire, emit } from './link.ts';
 import { REHEARSAL, Rehearsal, strikeRehearsal } from './rehearsal.ts';
+import { skyPack } from './skies.ts';
 import { partySheets, SHEETS, suitSheets, zoneSheets } from './props.ts';
 import { ZoneScene, type ZoneInit } from './ZoneScene.ts';
 
@@ -101,12 +102,12 @@ export class World {
     game.canvas.addEventListener('webglcontextrestored', () => { clearTimeout(gone); world.stir(); });
     return world;
   }
-  /** 封面閒著時叫一次。沒有先編好也沒關係，第一次畫大地圖時會現場編 */
-  rehearse(): void {
+  /** 封面閒著時叫一次。fetching：現在可不可以下載天氣那一小包。沒有先編好也沒關係，第一次畫大地圖時會現場編 */
+  rehearse(fetching: boolean): void {
     const { scene } = this.game;
     if (this.rehearsed || ['kingdom', 'zone', 'battle'].some((k) => scene.isActive(k))) return;
     this.rehearsed = true;
-    scene.add(REHEARSAL, new Rehearsal(() => this.curtain()), true);
+    scene.add(REHEARSAL, new Rehearsal(() => this.curtain(), fetching ? skyPack() : undefined), true);
   }
   /** 先編著色器的場景收掉：編完了，或世界馬上要用 */
   private curtain(): void { strikeRehearsal(this.game.scene); }

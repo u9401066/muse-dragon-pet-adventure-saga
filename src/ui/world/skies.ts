@@ -16,9 +16,11 @@ export interface Look { eye: { x: number; y: number }; spots: () => readonly Spo
 /** 風有多強，平常的風是 0。樹、葉子、煙、雨絲都看這個。沒有故事時，山坡上的風最大是 .877（weather.ts 的 breeze），故事的大風是 .95 */
 export const gustOf = ({ wind, still }: Pick<Weather, 'wind' | 'still'>): number => (still ? 0 : Math.max(0, Math.min(1, (wind.force - .88) / .07)));
 
-type Pack = typeof import('./fx/weather.ts');
+export type Pack = typeof import('./fx/weather.ts');
 let pack: Pack | null = null;
-const fetchPack = () => again(() => import('./fx/weather.ts')).then((m) => { pack = m; });
+const fetchPack = () => again(() => import('./fx/weather.ts')).then((m) => (pack = m));
+/** 封面底下先編霧和雲海的著色器（rehearsal.ts），和地圖用同一包 */
+export const skyPack = (): Promise<Pack> => (pack ? Promise.resolve(pack) : fetchPack());
 
 export class Skies {
   private fx: WeatherFx | null = null;

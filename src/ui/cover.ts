@@ -65,7 +65,7 @@ export function coverOf({ shelf, notice, walk, trip, resume, show }: Desk) {
   return {
     openBook,
     /**
-     * 封面好了，照一定用得到的順序：封面的字換好以後備著色器和混音臺，它們不必下載；同時抓整套字型，再來是翻開書以後的畫面、隊伍和地圖圖示，翻開哪一本都用得到。
+     * 封面好了，照一定用得到的順序：封面的字換好以後備著色器和混音臺，只有天氣那一小包要下載；同時抓整套字型，再來是翻開書以後的畫面、隊伍和地圖圖示，翻開哪一本都用得到。
      * 斷線或切到背景就等回來再抓，省流量就等按下去再抓。
      * last：最近那一本，「繼續」指的就是它。網路夠快才先抓它要的題庫和劇本；翻開別本時那些就白抓了
      */
@@ -73,7 +73,7 @@ export function coverOf({ shelf, notice, walk, trip, resume, show }: Desk) {
       const mine = ++visit, idle = () => mine === visit;
       const whole = fontsBehind();
       await smallFonts;
-      walk.world?.rehearse();
+      walk.world?.rehearse(mayFetch());
       // 最近那一本關了聲音，按下去也不會響，就不必備
       if (sound.chosen ?? last?.settings.sound ?? true) setTimeout(() => sound.prepare(), 700);
       await whole;

@@ -1,6 +1,6 @@
 import { traces } from './world/old-shores.ts';
 import { giants } from './world/exploration.ts';
-import { fieldNote } from './nature/field-notes.ts';
+import { fieldId, fieldNote } from './nature/field-notes.ts';
 import { spans } from '../engine/bridges.ts';
 import stone from '../../assets/maps/depth/stone-bridge.webp';
 import plank from '../../assets/maps/depth/plank-bridge.webp';
@@ -103,8 +103,11 @@ export function placeIndex(progress:SaveData['progress'], shown:readonly string[
       at:[pier.x/SCALE,pier.y/SCALE],image:roadFile('boat-side'),note:'找到木棧板，沿著它走到水邊。船離岸後，回頭看看海岸往哪邊彎。'});
   }
   const seen=(id:string)=>flags.has(lookedAt(id));
-  for(const {at,id,name,note,url} of traces)if(seen(id) && visible(at))
-    add({kind:'自然觀察',id,at,name,note,image:url,keyword:'古地景'});
+  for(const {at,id,name,url} of traces){
+    // 小龍在不在身邊各有一種寫法，看過哪一種就寫哪一種
+    const read=[fieldId(id,true),fieldId(id,false)].find(seen);
+    if(read && visible(at))add({kind:'自然觀察',id,at,name,note:fieldNote(r,read)!.note,image:url,keyword:'古地景'});
+  }
   // 先看到林口的指路石，走到樹下才在圖上記下巨木與坡面剖線。
   for(const tree of giants) {
     const found=seen('field-tree-'+tree.id);
