@@ -70,7 +70,7 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 
 - **要讓孩子一眼看出**：後山有礦坑，鎮上有爐子，從前天天有車，現在很安靜。為什麼這樣定，看 [`canon-v5.md`](canon-v5.md)〈存糧為什麼在北方〉。人口 500 不加，靠畫面看起來大。
 - 分支 `agent/codex/north-store-070`，圖放 `assets/map/streets/landmark/`，資料寫進同一夾的 `sheet.ts`。規格同 [`street-art-list.md`](street-art-list.md)：透明底 WebP、一格 96 像素、左上來光、門窗關著、腳底平、陰影不畫進圖裡。屋頂和地面有薄雪，筆觸和銀脊的房子一致。
-- 先交 `mine-mouth` 和 `granary-row` 兩張看風格。圖放在哪一格由 Claude 決定，請不要改 `src/content/maps/north-store.json`。
+- 先交 `mine-mouth` 和 `granary-row` 兩張看風格。圖放在哪一格由 Claude 決定，請不要改 `src/content/maps/north-store.json`。街景已經替 `granary-row`（左上角 14,21，佔 8×3）和 `empty-stable`（左上角 0,22，佔 6×3）留好空地，在進鎮的路兩邊。
 
 | 代號 | 佔地（格） | 畫什麼 | 不可以畫 |
 |---|---|---|---|
