@@ -10,7 +10,10 @@ test('室內外景蓋到鏡頭四邊，門外石階對準每間屋的門', () =>
     const kind = courtyard(map, room.id);
     seen.add(kind);
     if (room.id.includes('cellar')) expect(kind).toBe('vault');
-    if (zone.water === 'sea') expect(kind).toBe('port');
+    if (zone.water === 'sea') {
+      const ship = ['evening-bell/galley','turnback-reef/cabin'].includes(zone.id+'/'+room.id);
+      expect(kind).toBe(ship ? 'deck' : 'port');
+    }
     for (const [width, height] of [[320, 568], [390, 844], [480, 940], [480, 1180], [480, 375], [480, 320]] as const) {
       const b = roomEdges(map, width, height, 74, 230);
       const margin = Math.max(0, (width - b.w) / 2);
@@ -26,5 +29,5 @@ test('室內外景蓋到鏡頭四邊，門外石階對準每間屋的門', () =>
       expect(map.rows.at(-1)![Math.floor(b.door / TILE)]).toBe('D');
     }
   }
-  expect(seen.size).toBe(4);
+  expect(seen.size).toBe(5);
 });

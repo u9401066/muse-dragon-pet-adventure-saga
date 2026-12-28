@@ -1,3 +1,4 @@
+import { borrowFire, indoorProps } from './interior/sheet.ts';
 import { props as districtProps, streetDetail } from './quarters090/sheet.ts';
 import carvedPier from './crossings070/pier.webp';
 import { props055 } from './props055/sheets.ts';
@@ -222,7 +223,7 @@ export const details: Readonly<Record<string, Sheet>> = {
   'detail-empty-bunks': { url: artDouMat },
   'detail-roll-beds': { url: artDouMat },
   'detail-soldier-blanket': { url: artDouMat },
-  'detail-sleep-straw': { url: artDouMat },
+  ...indoorProps,
   'detail-straw': { url: stack, scale:.16 },
   'detail-two-papers': { url: artNoteStack },
   'detail-withdraw-order': { url: artFirstWordLetter },
@@ -325,6 +326,7 @@ export const details: Readonly<Record<string, Sheet>> = {
   'detail-harbor-sign': { url: artHarborSign },
   'detail-hen-cage': { url: artHenCage },
   'detail-home-shelf': { url: artHomeShelf },
+  'detail-quiet-shelf-after': { url: artHomeShelf },
   'detail-ice-basin': { url: artIceBasin },
   'detail-jar-notes': { url: artJarNotes },
   'detail-ladle-board': { url: artLadleBoard },
@@ -433,6 +435,7 @@ export const details: Readonly<Record<string, Sheet>> = {
 
 // 同一物件取物前後或任務前後的造型都放在同一區，切換時不發新請求。
 const after: Record<string, readonly [string, string]> = {
+  'quiet-shelf': [borrowFire, 'after'],
   'qb-cage': ['q4-quiet-bird', 'singing'],
   'qb-vent': ['q4-quiet-bird', 'clear'],
   post: ['m3-sign-gone', 'hung'],
@@ -448,7 +451,7 @@ const after: Record<string, readonly [string, string]> = {
   'old-millstone': ['q3-not-flour', 'cross'],
 };
 export const normalKey = (key: string): string => key
-  .replace(/^detail-(qb-cage|qb-vent|mill-scale|toll-sign|tiny-ox|old-millstone|goose-cache|post|straw-stones|straw-pile|boot-armor|roof-mound|glow-grass|lm-cover)-(singing|clear|fixed|hat|cross|open|hung|after|missing)$/, 'detail-$1')
+  .replace(/^detail-(quiet-shelf|qb-cage|qb-vent|mill-scale|toll-sign|tiny-ox|old-millstone|goose-cache|post|straw-stones|straw-pile|boot-armor|roof-mound|glow-grass|lm-cover)-(singing|clear|fixed|hat|cross|open|hung|after|missing)$/, 'detail-$1')
   .replace(/^detail-(watch-tower|bridge-inn)-(free|soft|turned)$/, 'detail-$1');
 
 export function detailOf(o: ZoneObject, done: readonly string[] = []): string | undefined {
@@ -458,6 +461,9 @@ export function detailOf(o: ZoneObject, done: readonly string[] = []): string | 
   if (o.kind === 'foe') return;
   if (o.kind === 'npc' && o.id !== 'duck-treant' && o.id !== 'duck-treant-awake') return;
   const key = o.id === 'big-scale' ? 'detail-mill-scale' : 'detail-' + o.id;
+  // 同一座爐子借到火才恢復原圖與火光。換過的任務圖（如解開的風鈴）優先。
+  if ((key === 'detail-quiet-hearth' || key === 'detail-quiet-bed') && done.includes(borrowFire)) return o.sprite;
+  if (indoorProps[key] && o.sprite.includes('|')) return;
   if (!details[key]) {
     if (o.kind === 'clue') {
       if (o.sprite === 'anvil') return 'detail-road-anvil';

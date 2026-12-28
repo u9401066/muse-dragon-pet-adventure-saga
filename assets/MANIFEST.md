@@ -1011,7 +1011,7 @@
 | `map/traces/plot-peanut-2.webp` | 菜圃・花生・長大 | 192×184 WebP，透明背景 | 16258 | `63328bdb5cf2ef3e4a37b81493d3d06a5b877f6a48271811982baeaa28d155c8` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
 | `map/traces/plot-peanut-3.webp` | 菜圃・花生・可收成 | 192×184 WebP，透明背景 | 17566 | `17d540ab386505d8f9b4e34662fae32713dbb342455adb8c0043df0bdf48274f` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
 | `map/traces/plot-millet-1.webp` | 菜圃・小米・冒芽 | 192×184 WebP，透明背景 | 13878 | `602b79347283ca785caf2fc1c348710e809fc7da7814b32caa1d3dc967b50449` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
-| `map/traces/plot-millet-2.webp` | 菜圃・小米・長大 | 192×184 WebP，透明背景 | 15748 | `6ad54df19e069296609f2624395ac1c0fd05e3685216a0a08b73d720cf04e84d` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/plot-millet-2.webp` | 東哨第二期小米，未熟綠穗 | 192×184 WebP，透明背景 | 20502 | `04666fc3bb8d5ccb91f1852af2b588526896197b17affe02fc4782fcf9850956` | 本作原創，ImageGen、ImageMagick |
 | `map/traces/plot-millet-3.webp` | 菜圃・小米・可收成 | 192×184 WebP，透明背景 | 19404 | `d68a263d62f9aa4b413aa3e86aa399f5d14f081f498dbbf2e5e6db9a07f41378` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
 | `map/traces/plot-mint-1.webp` | 菜圃・薄荷・冒芽 | 192×184 WebP，透明背景 | 13186 | `a5469cddeaba1964d473e9467ef01fbacb7d75d0915c77d67cb692d69ef5ba94` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
 | `map/traces/plot-mint-2.webp` | 菜圃・薄荷・長大 | 192×184 WebP，透明背景 | 14490 | `3b4688c4bfd2eba5525ceb93262ac5beb8a3787aee1c42acb48c382fb4b375c3` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
@@ -1071,11 +1071,11 @@
 | `map/traces/barrow.webp` | 衡塔・洗好的獨輪車 | 168×164 WebP，透明背景 | 9700 | `59e866fa303b25daca81f7ef9dfda600d2ee891c32abadfe83815c471e498ddd` | ImageGen 原創、ImageMagick 分切與轉檔 |
 | `map/traces/wheat-seed.webp` | 衡塔・車輪印裡的麥粒 | 168×151 WebP，透明背景 | 9926 | `58b7f9a9c0cb1c5e6314ed13b057776d09dd0c7cceea3414f60426c82766e274` | ImageGen 原創、ImageMagick 分切與轉檔 |
 | `map/traces/wheat-short.webp` | 衡塔・車輪印裡的麥苗 | 168×161 WebP，透明背景 | 10770 | `37492484cfd6df87af77c05c409fc3e4395483f898fb92ef96fff622642b10a0` | ImageGen 原創、ImageMagick 分切與轉檔 |
-| `map/traces/wheat-ankle.webp` | 衡塔・結霜的麥苗 | 168×171 WebP，透明背景 | 15520 | `45c8e9f8ad3c36ca71adbccbff3fb0f095c52ab1bd74a2a64de62336735736c6` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/wheat-ankle.webp` | 衡塔，結霜的四十一棵麥苗 | 384×384 WebP，透明背景 | 66592 | `2af3c4ce61f635ec9d7205ca24d0e2d9a0933ef05dd55a865eb48c0d6a2518ae` | 本作原創，ImageGen、ImageMagick |
 | `map/traces/board-beans.webp` | 衡塔・豆子棋 | 168×133 WebP，透明背景 | 10538 | `7bc48bdbdafc7123f77d53078117df76edb41f087d7da31791a40ee3af506bbc` | ImageGen 原創、ImageMagick 分切與轉檔 |
 | `map/traces/yellow-dog.webp` | 衡塔・排隊的黃狗 | 168×206 WebP，透明背景 | 10738 | `f7eda4f6d0d92fc059374120697c69f2f5a63a17b9866938c88999a149aa8a15` | ImageGen 原創、ImageMagick 分切與轉檔 |
 | `map/traces/onion-strings.webp` | 衡塔・梁上的洋蔥 | 168×167 WebP，透明背景 | 16408 | `c72a6853b73eb458ede91bbb390c408dfb04da58a9624200dc58ed6b90df1f86` | ImageGen 原創、ImageMagick 分切與轉檔 |
-| `map/traces/potato-cup.webp` | 七井礦場・冒芽的番薯 | 168×246 WebP，透明背景 | 15328 | `e1816b5b9b1018568cd2a397c653fecd2e44af776e7c6ddb2226a29e319a7b50` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/potato-cup.webp` | 七井廚房破杯，番薯三片心形葉 | 168×246 WebP，透明背景 | 11330 | `24d6486a03bd60b67ca092d9774ec080ed4b63c8756921bdbc07732ee8e5ae02` | 本作原創，ImageGen、ImageMagick |
 | `map/traces/blanket-loom-1.webp` | 雲上牧場・剛起頭的毯子 | 168×192 WebP，透明背景 | 18740 | `eafc99c4fbac5f7ed1d5070f6f87d7a7fbc99c2231601b603b9e984c2f6a5baa` | ImageGen 原創、ImageMagick 分切與轉檔 |
 | `map/traces/blanket-loom-2.webp` | 雲上牧場・織到一半的毯子 | 168×192 WebP，透明背景 | 16878 | `95fa4c55f2ca0b020f5c3104f2493c0809ee18512e78e5e88987715d1cf541d3` | ImageGen 原創、ImageMagick 分切與轉檔 |
 | `map/traces/blanket-loom-3.webp` | 雲上牧場・七戶的毯子 | 168×197 WebP，透明背景 | 19818 | `3ca2b9bda7bd915a858f531449ef6aec84532186d164e15734746bd44a7ded43` | ImageGen 原創、ImageMagick 分切與轉檔 |
@@ -1136,7 +1136,7 @@
 | `map/traces/dyed-yarn.webp` | 晚梨村・梨葉染的毛線 | 168×160 WebP，透明背景 | 16550 | `623b4227e22441829a30a8f9ea2d69deda91281b566fdfabf8fd7c4803789340` | ImageGen 原創、ImageMagick 分切與轉檔 |
 | `map/traces/pear-strings.webp` | 晚梨村・屋簷下的梨乾 | 168×214 WebP，透明背景 | 20956 | `65704781cc8bfa879a72fc73e04fb0cb370620f1059abfa11ae2f107f00dab0b` | ImageGen 原創、ImageMagick 分切與轉檔 |
 | `map/traces/smoke-stool.webp` | 石磨鎮・看煙的凳子 | 168×171 WebP，透明背景 | 14766 | `9952b3ec5ef6a44e13b894f62414071ab35ae3735e9d9423d3d708ca5a6cac1d` | ImageGen 原創、ImageMagick 分切與轉檔 |
-| `map/traces/whose-turn.webp` | 石磨鎮・今天輪到誰家 | 168×104 WebP，透明背景 | 12706 | `80a24f03d7a2024c96b85aec8d46b46b39851644efe1ed3cbe7bb14436f1f44a` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/whose-turn.webp` | 石磨鎮，輪流開伙的五面木牌 | 168×104 WebP，透明背景 | 8746 | `e7c90ef13e380d9b3ece022b352cf942815b0ab001f681ecc45254cf5d5138a1` | 本作原創，ImageGen、ImageMagick |
 | `map/traces/snow-bricks.webp` | 北倉鎮・排好的雪磚 | 168×126 WebP，透明背景 | 8492 | `2abcfb7c39bb19413ebff08936544964a9d21b2980225c5209f7e2bec0bc8c0c` | ImageGen 原創、ImageMagick 分切與轉檔 |
 | `map/traces/snow-ring.webp` | 北倉鎮・圍起來的雪牆 | 168×138 WebP，透明背景 | 11974 | `e0038c6ec1bb65a2e44fe7bee4662c3a791ab17dba745733f7bd90658321092f` | ImageGen 原創、ImageMagick 分切與轉檔 |
 | `map/traces/snow-house.webp` | 北倉鎮・蓋好的雪屋 | 168×164 WebP，透明背景 | 12644 | `b53699269441e037a14ec0d187e958e77970e45d7f23072cbb8ee8cc352bbbc6` | ImageGen 原創、ImageMagick 分切與轉檔 |
@@ -1151,7 +1151,7 @@
 | `map/traces/ear-cap.webp` | 羊皮紙坊・羊耳朵帽 | 168×174 WebP，透明背景 | 10700 | `03fd365f045d027fc5803da9637da111f4475deb5fa64e8dbc5c6423730676db` | ImageGen 原創、ImageMagick 分切與轉檔 |
 | `map/traces/paper-wyverns.webp` | 羊皮紙坊・邊角摺的小飛龍 | 168×143 WebP，透明背景 | 16126 | `313886c59ba9f48fdb5d192a25a53921737f1820654b8da93337a452546b9c16` | ImageGen 原創、ImageMagick 分切與轉檔 |
 | `map/traces/stone-chime.webp` | 七井礦場・石頭琴 | 168×106 WebP，透明背景 | 9872 | `ad474ce352708dfba4e3ed5b8bfbed0b0feb7d59d2a999bcb98d0c7b7b216843` | ImageGen 原創、ImageMagick 分切與轉檔 |
-| `map/traces/potato-vine.webp` | 七井礦場・爬上窗框的番薯藤 | 168×272 WebP，透明背景 | 21494 | `670e282dd1b659e0a4a8dd7bd28a38c3d230596a38f1fe3b34433c7de70cb362` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/potato-vine.webp` | 七井廚房，八結麻繩與心形葉 | 168×272 WebP，透明背景 | 19968 | `2215d5f9e4ff0955a958007067e26ef86962c879d09b8e2d51bd4a26579b0b14` | 本作原創，ImageGen、ImageMagick |
 | `map/traces/potato-cuttings.webp` | 七井礦場・分出去的番薯枝 | 168×85 WebP，透明背景 | 9678 | `16a083722924e4c38a3db7f8ee0050b412995dd2f2a56e315455648ab869410c` | ImageGen 原創、ImageMagick 分切與轉檔 |
 | `map/traces/snow-well.webp` | 七井礦場・雪堆的井 | 168×162 WebP，透明背景 | 10436 | `bdd629fce0a463c577b3d6622901f07cb7ee2955021604774400ff248b3d2bfa` | ImageGen 原創、ImageMagick 分切與轉檔 |
 | `map/traces/stone-sun.webp` | 七井礦場・畫在石壁上的太陽 | 168×150 WebP，透明背景 | 12908 | `c79f01919ca6657ca1445527be6e97b3d6243b40198ab2fe3030316b5cc98d34` | ImageGen 原創、ImageMagick 分切與轉檔 |
@@ -1164,7 +1164,7 @@
 | `map/traces/boot-bed.webp` | 七井礦場・娃娃的靴子床 | 168×167 WebP，透明背景 | 11780 | `214f02b4fff09a6ea6707307b4780051347eb6407712f8e87e8d52186749ea5f` | ImageGen 原創、ImageMagick 分切與轉檔 |
 | `map/traces/iron-face.webp` | 七井礦場・會長鬍子的臉 | 168×166 WebP，透明背景 | 13358 | `d208d383d9417ec2d7c3e404dae490f6c3f7bc62a6554bb5ab1a0b0ace844b71` | ImageGen 原創、ImageMagick 分切與轉檔 |
 | `map/traces/cup-stack.webp` | 星塔・疊起來的杯子 | 168×264 WebP，透明背景 | 19216 | `d2d7cc83a7415049d18079d3e123a504966cdad06b0586803c3509b2da3c8da9` | ImageGen 原創、ImageMagick 分切與轉檔 |
-| `map/traces/bent-nails.webp` | 星塔・一罐彎釘子 | 168×168 WebP，透明背景 | 10988 | `a48a8116ede0831bdf85bcd864be5d2a454f117beb662101bae5e50f47e13b9f` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/bent-nails.webp` | 星塔，一罐屋頂彎釘和扁石 | 168×168 WebP，透明背景 | 9428 | `b08c0a522ffe3a229954c28d1b39e730d7359cd13e500caba2b21ccd1357dc56` | 本作原創，ImageGen、ImageMagick |
 | `map/traces/brass-tube.webp` | 星塔・窗邊的銅筒子 | 168×146 WebP，透明背景 | 9910 | `ab9f60762d2a913cb39ef66d266c927472663edf71e0b94af80f90425fed4be0` | ImageGen 原創、ImageMagick 分切與轉檔 |
 | `map/traces/snowdrop-tip.webp` | 星塔・雪裡的綠尖尖 | 168×137 WebP，透明背景 | 9922 | `416982ab3ed39cc51948732a441d8c21174bd34cd312784a4f415ae42d4935b9` | ImageGen 原創、ImageMagick 分切與轉檔 |
 | `map/traces/snowdrop-bud.webp` | 星塔・低頭的花苞 | 168×154 WebP，透明背景 | 11108 | `02d86966b3865cc7a1750e6474531c3823346bc295d455ef27b6a870aeb75755` | ImageGen 原創、ImageMagick 分切與轉檔 |
@@ -6314,7 +6314,7 @@
 | `map/traces/circle-prints.webp` | 世界的痕跡・圈裡的腳印 | 168×158 WebP，透明背景 | 17354 | `3ba742e40518769005b0f8013aa7e381827b17e474ef7411f9f5202774c4b6ea` | ImageGen 原創，SVG 補繪粉筆爪印 |
 | `map/traces/stone-ring-lock.webp` | 世界的痕跡・有鐵環的石頭 | 168×169 WebP，透明背景 | 16080 | `90798715b7583c4dd8806937cd3fbbe537ebe3c5bbb5ed13995846fd37800e78` | ImageGen 原創，ImageMagick 分切與轉檔 |
 | `map/traces/oar-rest.webp` | 世界的痕跡・放假的船槳 | 74×201 WebP，透明背景 | 6710 | `f922c22424158eb9e47a1c0e41947f3b11630ca10fdd06f4237b7e953c0ac2ef` | ImageGen 原創，ImageMagick 分切與轉檔 |
-| `map/traces/wyvern-asleep.webp` | 世界的痕跡・睡著的羊皮飛龍 | 258×230 WebP，透明背景 | 36166 | `839387fe678e5ea6b25b13929a9ee088b783e7a3843b2aed7fa8e6d981c1250b` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/wyvern-asleep.webp` | 東哨，豆架下睡著的羊皮紙飛龍 | 258×230 WebP，透明背景 | 38336 | `356df46b0b6f6d57acbadbf7ba6833c81bbe7392047e73fc743c38d7ff911b77` | 本作原創，ImageGen、ImageMagick |
 | `map/traces/green-thread.webp` | 世界的痕跡・最上面的綠線 | 168×170 WebP，透明背景 | 16624 | `aa446f633cda9563f36d58cd56bcbb2ddd87e160c410125aeb1063386c24a0a0` | ImageGen 原創，ImageMagick 分切與轉檔 |
 | `map/traces/well-new-rope.webp` | 世界的痕跡・換了新繩的井 | 168×162 WebP，透明背景 | 16324 | `ff4dfd9332c77fdf6ec020e991058de44c8a4bf6b0d2ed9e823e5143f119e1fb` | ImageGen 原創，ImageMagick 分切與轉檔 |
 | `map/traces/paw-card.webp` | 世界的痕跡・大爪印借書證 | 168×170 WebP，透明背景 | 15034 | `617a429e860d9d285b6c84581eef1ba9bac7faba55e220b1a90cd32e3c59347f` | ImageGen 原創，ImageMagick 分切與轉檔 |
@@ -6893,9 +6893,9 @@
 | `items/item-ice-tapping-blade.webp` | 敲冰短劍 | 512×512 WebP | 32256 | `8b3cfaecf8985a1f214179851a7f73248d1d42890409af9fcbb7a1f27b76a17b` | 短劍，劍尖磨得較鈍，劍身有霜花反光，握把纏深藍繩子，旁邊的劍鞘比劍長一截 |
 | `items/item-six-point-star.webp` | 六角木星星 | 512×512 WebP | 35608 | `2c463d55883707761b6dacc5aede31b44e4ef541233b00c0aae5a22a2c88023a` | 木頭刻的六角星，刀痕明顯，其中一角比較短，頂端穿一條帆布繩 |
 | `items/item-lamp-glass-crest.webp` | 燈玻璃額飾 | 512×512 WebP | 31496 | `f0d53a22bc8069993876a63551e61a03ca90f11bdf07cb6324a6b18c8aa84983` | 指甲狀的弧形厚玻璃，透著暖黃的光，鑲在細銅框和深藍額帶上 |
-| `items/item-goat-ten-bell.webp` | 十號羊的鈴 | 512×512 WebP | 47304 | `b9551e1422249bb7a390cf3917fa1554df2026b1b83024f78d330fab5e5364b7` | 特大號銅鈴，掛在灰色皮項圈上，鈴身有十道刻線，黏著一撮灰羊毛 |
+| `items/item-goat-ten-bell.webp` | 灰羊頸鈴，十道橫刻 | 512×512 WebP，透明背景 | 50184 | `f3416cd84f3b8f93f22dcb9d0d2ac3f6f704bbd39a4dc144be9317a83a9a5059` | 本作原創，ImageGen、ImageMagick |
 | `items/item-drying-frame-shield.webp` | 晾架皮盾 | 512×512 WebP | 64394 | `57ac216471ab258cf9b0d0831feee5101d83fb9e16f8f83c4b414a93f0cb6b3f` | 方形木框繃著米白色生皮的盾，四邊用細繩拉緊，中央有兩個淡淡的小手印 |
-| `items/item-folded-wing-cape.webp` | 摺紙翅披風 | 512×512 WebP | 45184 | `39c86ee7e321a4c4a2fc63085369391e04608bc37bedfe4c8ccc1d568deefddf` | 羊皮紙色小披風，像摺扇一樣十二道摺痕，半開，邊緣有淡淡舊字跡 |
+| `items/item-folded-wing-cape.webp` | 摺紙翅披風，羊皮紙的扇摺與舊字 | 512×512 WebP，透明背景 | 56624 | `c50abe0b9a7a8fc09536058d1d7dddca2bfb945352dff8fdc189c8da9a6bd7c5` | 本作原創，ImageGen、ImageMagick |
 | `items/item-night-watch-lens.webp` | 守夜人的鏡片 | 512×512 WebP | 53790 | `15d1cbb07f19a80879b8e70b3fd3a4fc78d7c3b8876b5ffc6b6340d380b2dd19` | 圓形水晶鏡片，鑲黃銅框，掛深藍繩，框上刻一口小鐘，背後襯著一角舊紙 |
 | `items/item-wooden-lamb-horns.webp` | 小羊的木頭角 | 512×512 WebP | 44650 | `6583ab47c26ef10db77a810fbc2fbd5af6d5963963bd931fe5cd3de794ee32cc` | 兩支木刻的小彎羊角，固定在紅帶子上，角上有年輪紋 |
 | `items/item-blocks-all-shield.webp` | 什麼都要擋的盾 | 512×512 WebP | 48124 | `929573c57887950f5162edff0afeb9740bef7b115ec07948303fd0b76b98c788` | 小型方木盾斜斜擋在一枝羽毛筆前面，盾面有乾墨點，背後伸出兩隻黑墨小手 |
@@ -6936,7 +6936,7 @@ OpenAI ImageGen 原創，Sharp 分切與編碼。六件鎧甲依序為正面、�
 | `battle/worn/detail-las-pot-helm.webp` | 拉斯的鍋子盔 | 512×512 WebP | 45210 | `00194176f7074c976bd645da3fb61386d666fb9740698b8e7f751877500622e7` |
 | `battle/worn/detail-map-scholar-cap.webp` | 學士量圖帽 | 512×512 WebP | 29636 | `578b847e91763d319e0220d021e10e0f1edba4650c0aef283373ae62aec6f155` |
 | `battle/worn/detail-ring-collar-cape.webp` | 領口有環的披風 | 512×512 WebP | 34896 | `0a0e77bbb0b82675d6a64dc12d47b253c4198aa8522a15b2b668321879ba14a2` |
-| `battle/worn/detail-folded-wing-cape.webp` | 摺紙翅披風 | 512×512 WebP | 44928 | `7cfa036a72a92076048ff68ec65c5be9b8a9c7ad997da2da3cb988319a7dd880` |
+| `battle/worn/detail-folded-wing-cape.webp` | 摺紙翅披風，小龍穿戴側面 | 512×512 WebP，透明背景 | 69390 | `1076e76c9cbafea786534c205dfbde2fbc50bc01aa8e7145cade4cfcf29dc71b` | 本作原創，ImageGen、ImageMagick |
 | `battle/worn/detail-fog-net-cape.webp` | 接霧的小披風 | 512×512 WebP | 50934 | `84807c2b40b346efcd2fe09a3f93933f93b4d04a4b911e22489ebdd488ab16af` |
 | `battle/worn/detail-soup-tent-cape.webp` | 湯棚布披風 | 512×512 WebP | 50730 | `85df9d0de90b9e613bb17a1072ab1b1c7249a1bf6fa2bbc1c12f5de30f9cf088` |
 | `battle/worn/detail-snowman-half-felt.webp` | 跟雪人分的氈子 | 512×512 WebP | 46044 | `85105d95058c40ecf1e86d2d662b07108847c3f37f735030cd15ad80ae7843bf` |
@@ -7099,3 +7099,26 @@ OpenAI ImageGen 原創，Sharp 分切與編碼。六件鎧甲依序為正面、�
 | `map/traces/swallow-dye-2.webp` | 東門染坊簷下五隻雛燕 | 210×196 WebP，透明背景 | 24388 | `8736c6c7a2e1290ad6f801795c5f247303a561f63e127d0cf4b1282afa4a81a8` | 本作原創，ImageGen、ImageMagick |
 | `battle/worn/detail-queue-helm.webp` | 排隊人的圓盔，穿戴側面 | 512×512 WebP，透明背景 | 40650 | `a7d75ced13bc26594446bf08b60ca7ee8ae6c92fae0396e30e441b72d11466f5` | 本作原創，ImageGen、ImageMagick |
 | `map/party/caps/queue-helm.webp` | 排隊人的圓盔，行走正面與背面 | 192×96 WebP，透明背景 | 4958 | `42b0a6ffa9e94481b2ab48292baef0cd42922298502874fa2668bf3182a982c9` | 本作原創，ImageGen、ImageMagick |
+| `map/interior/bedroll.webp` | 教室通鋪的靛藍格織毯 | 164×166 WebP | 12440 | `7452738c7e7bb42615985a98fbfc6b13426f33d4c78c14a9c874f443b9ecdd50` | 本專案原創，OpenAI ImageGen 圖集 |
+| `map/interior/blanket.webp` | 教室的磚紅織毯與小布枕 | 164×167 WebP | 12518 | `368a14ff4e5bc5cd58604c76b0a44f79035b91438149952a5950a126e8ceac28` | 本專案原創，OpenAI ImageGen 圖集 |
+| `map/interior/boats.webp` | 島倉木架上的紙船 | 189×158 WebP | 11300 | `db25ef92b737924040b4ed3eab5379432b40e6de77942f6f06c96c6fd9df583a` | 本專案原創，OpenAI ImageGen 圖集 |
+| `map/interior/bound-chime.webp` | 風鈴哨塔第十一個銅鈴 | 81×184 WebP | 5828 | `2b487e10de9576a34eedd815bbd0c49422dac3856d6e69e4c806c3f7de998501` | 本專案原創，OpenAI ImageGen 圖集 |
+| `map/interior/bunk.webp` | 兩處船艙的窄木床 | 216×268 WebP | 21554 | `7734e8cf015f576cf05d20db0ff563e198dd0c5453d96330e59f1d9a6abe70fe` | 本專案原創，OpenAI ImageGen 圖集 |
+| `map/interior/cargo.webp` | 島倉兩處橡木貨箱 | 292×263 WebP | 33430 | `ae383e9deac752db05d01b6d39ce25c54f810f7f19504763f94510be00baba09` | 本專案原創，OpenAI ImageGen 圖集 |
+| `map/interior/empty-shelf.webp` | 城根的空木架 | 168×183 WebP | 9816 | `49f9e28befc7649a11a75fa6289056e9bb8172edc2580dc9a274d6ac9182d063` | 本專案原創，OpenAI ImageGen 圖集 |
+| `map/interior/galley-stove.webp` | 晚鐘號固定湯爐 | 252×346 WebP | 30082 | `8b0604b4d75837f3934447114c25bf199ed2a8623399837d2628ec90ab10a3bc` | 本專案原創，OpenAI ImageGen 圖集 |
+| `map/interior/hearth-cold.webp` | 石磨與城根的冷爐 | 356×381 WebP | 40378 | `dcb9dbb4acef942cf151bf221f35b4e86f23d56bfc9e7da7f225746b92f9e736` | 本專案原創，OpenAI ImageGen 圖集 |
+| `map/interior/heavy-chime.webp` | 塔頂重銅鈴 | 240×242 WebP | 25544 | `a12a1c9d119c0ebf5caeb49079ce0414fcf132f716c02c62fa130eaca7e28acb` | 本專案原創，OpenAI ImageGen 圖集 |
+| `map/interior/hook.webp` | 回頭礁空燈鉤 | 146×265 WebP | 9308 | `3efe77bec1750e88471e9e90ef6b6e3c0257b72d35662c87e91adfe32d4915db` | 本專案原創，OpenAI ImageGen 圖集 |
+| `map/interior/iron.webp` | 東境熨斗爐 | 204×252 WebP | 17136 | `9e0bf25f2a1ae336c93277c0b8e2ce7094dcf267381263d304800e5db6d4aa87` | 本專案原創，OpenAI ImageGen 圖集 |
+| `map/interior/laundry-tub.webp` | 東境洗衣盆 | 192×155 WebP | 14708 | `513fd07e39db2c99eacf4d5e9279926974bec195879517c08a7b05258757945e` | 本專案原創，OpenAI ImageGen 圖集 |
+| `map/interior/mugs.webp` | 回頭礁杯架 | 206×138 WebP | 10872 | `bd48a1739022cc61b466b233787d08c95bf7d197dd8abda7551aece07fa03437` | 本專案原創，OpenAI ImageGen 圖集 |
+| `map/interior/pear.webp` | 晚梨村毯角露出的布縫梨 | 51×73 WebP | 2066 | `bbaf55d00240071e0ba1fee3c20e5fed152b41459f86b9e34f435b081ce84fde` | 本專案原創，OpenAI ImageGen 圖集 |
+| `map/interior/pennant.webp` | 哨塔測風旗 | 223×280 WebP | 11664 | `6cde3dabdc9929fd4d40ac4a5c23930514ee7fe7b9cdb0170907fea69e2c8f52` | 本專案原創，OpenAI ImageGen 圖集 |
+| `map/interior/reading-desk.webp` | 封印書庫的木質閱覽桌 | 244×209 WebP | 19726 | `dd8226da7aae06aa577dea4fb48f3cd2c217773af8f731e54c1464ea330dd52b` | 本專案原創，OpenAI ImageGen 圖集 |
+| `map/interior/robes.webp` | 東境待補的靛藍罩袍 | 252×263 WebP | 29370 | `a770bab8c37bd1be8c038336c529de59b332026926bb6ec0f560f1837c5d345b` | 本專案原創，OpenAI ImageGen 圖集 |
+| `map/interior/rolled.webp` | 城根尚未入住的床 | 201×218 WebP | 12956 | `4c35b54a26f0a997590cf94112109a16ae2f73c2ad6974a65bd7de5706bc178a` | 本專案原創，OpenAI ImageGen 圖集 |
+| `map/interior/signs.webp` | 島倉掉落的三塊木牌 | 244×239 WebP | 23212 | `fa668808b0bc751c2b18ffadba9a5f1f5c372bb757922c33803ad04c136e0f63` | 本專案原創，OpenAI ImageGen 圖集 |
+| `map/interior/tea-table.webp` | 塔頂石桌 | 184×198 WebP | 14086 | `41c01fbce7d5d7ded2ac8eff21c8a71b4737dcbc5abe82e86dcb2428e0845900` | 本專案原創，OpenAI ImageGen 圖集 |
+| `map/interior/tubs.webp` | 回頭礁三個封口桶 | 232×227 WebP | 20574 | `0de27ab954234c9e4edeca9c979b9846c3350754b10269cdd959518088eafece` | 本專案原創，OpenAI ImageGen 圖集 |
+| `map/verge/deck.webp` | 兩間船艙的門外甲板 | 1024×1024 WebP | 314122 | `8ebfd8d6b460e379d2a2ed191d1dbc69bfc121292839e74fbff6f56cf15cd3b4` | 本專案原創，OpenAI ImageGen |

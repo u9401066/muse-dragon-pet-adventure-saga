@@ -1,3 +1,5 @@
+import { TRACE } from './art-list.ts';
+import { useArt } from './Opening.tsx';
 import { gentleName, gentleText } from '../../assets/gentle/display.ts';
 import { available } from '../../assets/gentle/quiz.ts';
 /** 正在讀的東西：一段故事、聽寫、一句對話、重讀。讀到哪裡由 useStory.ts 記 */
@@ -88,7 +90,7 @@ function Talk({ play, save, o }: Page<'talk'>) {
   const lines = [...(o.hello ? [o.hello] : []), ...(o.o.tended ?? []), ...(o.o.tended && !o.o.changed ? [] : words(o.o)), ...(o.o.left ?? []).flatMap((t) => t.talk ?? []), ...(echo ? [echo.text] : [])];
   const sign = folkAt(zone.id)?.signs.find((s) => s.on === o.o.id);
   // 說到一半離開，不算聽過；再按一次就從頭說
-  return <><Bubble key={o.line} below={sign && o.line === 0 && save.settings.sea !== 'off' ? <Sign sign={sign} /> : undefined} who={folkName(o.o.name)} face={o.o.kind === 'npc' ? PEOPLE[o.o.name] ?? '' : undefined} text={gentleText(lines[o.line]!)}
+  return <><Bubble key={o.line} below={sign && o.line === 0 && save.settings.sea !== 'off' ? <Sign sign={sign} /> : <CloseUp sprite={o.o.sprite} name={o.o.name} />} who={folkName(o.o.name)} face={o.o.kind === 'npc' ? PEOPLE[o.o.name] ?? '' : undefined} text={gentleText(lines[o.line]!)}
     onNext={() => {
       if (o.line + 1 < lines.length) return show({ ...o, line: o.line + 1 });
       if (echo) act({ type: 'flag', flag: echo.flag });
@@ -109,4 +111,20 @@ export function Telling({ play, save }: { play: Play; save: SaveData }) {
       done="走回小路" onClose={() => show(null)} />;
     default: return null;
   }
+}
+
+/** 數量是線索的東西，只有玩家看它時才用同一張透明圖放大。換階段不沿用上一張。 */
+function CloseUp({ sprite, name }: { sprite: string; name: string }) {
+  const key = sprite.split('|')[0];
+  const src = key === 'trace-wheat-ankle' || key === 'trace-potato-vine' || key === 'trace-potato-cup'
+    ? TRACE[key.slice(6)] : undefined;
+  return src ? <Plate key={src} src={src} name={name} /> : null;
+}
+
+function Plate({ src, name }: { src: string; name: string }) {
+  const url = useArt(src);
+  return url ? <img src={url} alt={name} style={{
+    display: 'block', height: 'min(34vh, 300px)', maxWidth: '96%', objectFit: 'contain',
+    margin: '0 auto 8px', pointerEvents: 'none', filter: 'drop-shadow(0 3px 5px #24130980)',
+  }} /> : null;
 }

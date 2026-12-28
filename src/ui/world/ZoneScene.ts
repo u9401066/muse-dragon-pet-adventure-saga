@@ -1,3 +1,5 @@
+import { rooms } from '../../../assets/map/rooms069/rooms.ts';
+import { borrowFire, indoorOffsets } from '../../../assets/map/interior/sheet.ts';
 import { stairDX } from '../../../assets/map/quarters090/a/sheet.ts';
 import { pearDoorOpen, towerLit } from '../../../assets/map/quarters090/sheet.ts';
 import { townBridge } from '../../engine/bridges.ts';
@@ -264,8 +266,11 @@ export class ZoneScene extends Phaser.Scene {
     const lights: Lights = { windows: [], fires: [], chimneys: [] };
     // 戶外延伸四面地景，地面與迷霧共用原點。
     const north = room ? 0 : NORTH, side = room ? 0 : SIDE;
-    if (room) this.add.image(0, 0, props.make(`${data.zone.id}-${room}`, () => {
-      const el = finishFloor(drawRoom(map, 2, props.tile), map, room, 0, this.textures, 0, 2);
+    const design = room ? rooms[map.id+'/'+room] : undefined;
+    const shut = !!design?.shuttered && !data.completed?.includes(borrowFire);
+    const roomArt = shut ? room+'-shut' : room;
+    if (room) this.add.image(0, 0, props.make(`${data.zone.id}-${roomArt}`, () => {
+      const el = finishFloor(drawRoom(map, 2, props.tile, design?.heel, shut), map, room, 0, this.textures, 0, 2);
       finishRoom(el, map, room, 2);
       return el;
     })).setOrigin(0).setScale(.5).setDepth(-10);
@@ -287,7 +292,11 @@ export class ZoneScene extends Phaser.Scene {
     }
     this.glints.clear();
     this.street = new StreetSet();
-    if (room) for (const o of map.objects) { this.place(o, lights); this.lay(o); }
+    if (room) for (const o of map.objects) {
+      this.place(o, lights);
+      if (design?.heel && o.kind === 'clue') this.bodies.get(o.id)?.setRotation(design.heel);
+      this.lay(o);
+    }
     else this.streetObjects(lights);
     if (room) dressWorkshop(this, map, data.zone.id, room);
     if (room) this.clearAfter = dressAfter(this, map, room, data.completed, this.tinted);
@@ -312,12 +321,13 @@ export class ZoneScene extends Phaser.Scene {
       for (const body of [this.party.hero, this.party.dragon, this.party.guide]) this.sunShadows.track(body, 'team');
     }
     if (room) this.party.ringStrength = .40;
-    this.localLight = new StreetLight(this, map, !!room, data.still, [this.party.hero, this.party.guide, this.party.dragon], lights);
+    const panes = shut ? 'shut' : design?.heel !== undefined ? 'round' : undefined;
+    this.localLight = new StreetLight(this, map, !!room, data.still, [this.party.hero, this.party.guide, this.party.dragon], lights, panes);
     this.passers = room ? null : new Passers(this, map, data.still);
     for (const img of this.passers?.images ?? []) this.sunShadows?.track(img, 'folk');
     this.party.look(room ? -1 : 1);
     this.party.dragon.setVisible(!data.alone && !attire.resting); this.party.together = !data.alone; this.party.apart = map.objects.some((o) => o.name === '希爾薇'); this.party.guide.setVisible(!data.alone && !attire.away && !this.party.apart);
-    if (room) this.dusk(room, W, H, lights);
+    if (roomArt) this.dusk(roomArt, W, H, lights);
     else {
       const resume = this.textures.exists(blankKey);
       this.blank = new Blank(this, blankKey, W + side * TILE * 2, H + (SOUTH+north) * TILE, 8, data.restored ? 0 : 0.48, true);
@@ -472,8 +482,9 @@ export class ZoneScene extends Phaser.Scene {
     const big = o.kind === 'building', cold = big && !this.d.room && this.map.ground === 'snow', key = o.kind === 'chest' && this.d.opened.includes(o.id) ? openedKey(o.id) : big && !this.d.room ? this.shell(this.map, o) : detailOf(o, this.d.completed) ?? spriteOf(o);
     const look = this.props.look(key.startsWith('detail-') && !this.textures.exists(key) ? o.sprite : key, o.wall, cold);
     // 磨坊的側門格是人站的位置，門框貼在左側牆上。保留門前落腳和選取圈。
-    const wallX = key === 'town-qf-mill-side' ? x - 34 : x;
-    const img = this.stand(look.key, wallX, y + (big ? 2 : -3), look.scale, look.foot, big ? 8 : 0), { windows, chimney, fire } = look.spots;
+    const [dx, dy] = (this.d.room && indoorOffsets[o.id]) || [0,0];
+    const wallX = key === 'town-qf-mill-side' ? x - 34 : x + dx;
+    const img = this.stand(look.key, wallX, y + dy + (big ? 2 : -3), look.scale, look.foot, big ? 8 : 0), { windows, chimney, fire } = look.spots;
     if (key === 'town-qa-wind-stair' && this.textures.exists('town-qa-wind-wing')) {
       const wing = this.props.look('town-qa-wind-wing', undefined, cold);
       this.stand(wing.key, x + stairDX, y + 2, wing.scale, wing.foot, 8);

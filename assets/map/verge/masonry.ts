@@ -3,7 +3,7 @@ import type { Zone } from '../../../src/content/schema.ts';
 import { TILE } from '../../../src/engine/map.ts';
 
 /** 地板原圖在兩側與門檻留下深色空間。只補 W 格的牆體，保留原圖內圈的石邊。 */
-export function masonry(g: CanvasRenderingContext2D, zone: Zone, textures: Phaser.Textures.TextureManager) {
+export function masonry(g: CanvasRenderingContext2D, zone: Zone, textures: Phaser.Textures.TextureManager, ship=false) {
   const rows = zone.rows, h = rows.length * TILE, w = rows[0]!.length * TILE;
   const pattern = (key: string, base: string, scale: number) => {
     if (!textures.exists(key)) return base;
@@ -37,7 +37,7 @@ export function masonry(g: CanvasRenderingContext2D, zone: Zone, textures: Phase
     g.rect(door+TILE+5,wall,w-door-TILE-5,h-wall);
   }
   g.clip();
-  g.fillStyle = stone; g.fillRect(0,0,w,h);
+  g.fillStyle = ship ? oak : stone; g.fillRect(0,0,w,h);
   g.fillStyle = '#180f0ab8'; g.fillRect(0,0,w,h);
   for (const edge of [TILE-22,w-TILE+13]) rim(edge,0,9,h);
   for (let y = 0; y < wall; y += 94) for (const x of [0,w-36]) rim(x,y,36,9);

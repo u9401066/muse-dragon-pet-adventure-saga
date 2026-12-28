@@ -1,3 +1,4 @@
+import { boundBell } from '../interior/sheet.ts';
 import { roomArt } from '../roomart069/art.ts';
 import type { Zone, ZoneObject } from '../../../src/content/schema.ts';
 import { reachable, roomZone, standTiles, TILE } from '../../../src/engine/map.ts';
@@ -8,7 +9,7 @@ import { rooms, sizes, type Art } from './rooms.ts';
 type Cell = [number, number];
 export interface Furnishing {
   id: Art; x: number; y: number; w: number; h: number;
-  layer: 'wall' | 'floor' | 'prop'; solid: Cell[];
+  layer: 'wall' | 'floor' | 'prop' | 'attached'; solid: Cell[];
 }
 
 const aspect: Record<Exclude<Art, keyof typeof roomArt>, number> = {
@@ -103,7 +104,7 @@ export function furnishings(zone: Zone, room: string): Furnishing[] {
       }
     }
     // 手機只看得到隊伍左右各約四格。寬廳把兩組低矮物件收在入口的兩翼。
-    if (!custom && right-l >= 9 && h < TILE && (i === 1 || i === 2 || id === 'bench')) {
+    if (!custom && right-l >= 9 && (h < TILE || id === 'cargo') && (i === 1 || i === 2 || id === 'bench')) {
       const col = i === 1 ? map.spawn[0]+2 : map.spawn[0]-1-span;
       slots.push([col,bottom-1], [col,bottom]);
     }
@@ -138,6 +139,22 @@ export function furnishings(zone: Zone, room: string): Furnishing[] {
       for (const cell of solid) protect(cell);
       break;
     }
+  }
+  // 通鋪是貼地的，鋪在兩側剩下的空格，保留當前角色、任務物件和入口。
+  if (design.dormitory) {
+    const mat = objects.find(o => o.id === 'sleep-straw');
+    if (mat) result.push({id:'pear', x:(mat.at[0]+.5)*TILE+15, y:(mat.at[1]+1)*TILE+2,
+      w:sizes.pear, h:sizes.pear/roomArt.pear.aspect, layer:'attached', solid:[]});
+    for (let r=top+1;r<bottom;r+=2) for (let c=l+1;c<right-1;c++) {
+      if (!allowed(c,r)) continue;
+      const id = (c+(r-1)/2)%3 === 0 ? 'blanket' : 'bedroll', w = sizes[id];
+      result.push({id, x:(c+.5)*TILE, y:(r+1)*TILE-3, w, h:w/roomArt[id].aspect, layer:'floor', solid:[]});
+    }
+  }
+  if (design.chimes) {
+    const bell = objects.find(o => o.id === boundBell), w = sizes.frame;
+    if (bell) result.push({id:'frame', x:(bell.at[0]+.5)*TILE, y:(bell.at[1]+1)*TILE-4,
+      w, h:w/roomArt.frame.aspect, layer:'attached', solid:[]});
   }
   return result;
 }

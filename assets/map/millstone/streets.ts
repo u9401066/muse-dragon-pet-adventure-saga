@@ -1,3 +1,5 @@
+import { rooms } from '../rooms069/rooms.ts';
+import { indoorOffsets, indoorProps } from '../interior/sheet.ts';
 import { paintDistrict } from './district.ts';
 import { dryBed } from '../paths049/dry-bed.ts';
 import { drawCourts } from './footings.ts';
@@ -87,11 +89,12 @@ export function finishFloor<S extends Sheetlike>(el: S, zone: Zone, room: string
       g.restore();
       return el;
     }
-    masonry(g, zone, textures);
+    const ship = rooms[zone.id+'/'+room]?.heel !== undefined;
+    masonry(g, zone, textures, ship);
     const [sx,sy] = zone.spawn, x = (sx + .5)*T;
     const dye = ({millstone:'#8c4224', everlight:'#813022', 'three-lamps-harbor':'#245666',
       'thunder-cliff':'#904433', 'sealed-library':'#3e5147'} as Record<string,string>)[zone.id] ?? '#74512c';
-    for (let r=sy; r>=Math.max(0,sy-2) && at(sx,r)==='_'; r--) {
+    for (let r=sy; !ship && r>=Math.max(0,sy-2) && at(sx,r)==='_'; r--) {
       const y = r*T;
       g.fillStyle=dye+'c9'; g.fillRect(x-22,y,44,T);
       for (const d of [-19,-16,15,18]) { g.fillStyle='#efc680a4'; g.fillRect(x+d,y,1,T); }
@@ -101,9 +104,11 @@ export function finishFloor<S extends Sheetlike>(el: S, zone: Zone, room: string
       }
     }
     for (const o of zone.objects) {
-      const cx=(o.at[0]+.5)*T, cy=(o.at[1]+1)*T;
+      if (indoorOffsets[o.id]?.[1]) continue;
+      const prop = indoorProps['detail-'+o.id];
+      const cx=(o.at[0]+(prop ? o.size?.[0]??1 : 1)/2)*T, cy=(o.at[1]+1)*T;
       wash(cx+3,cy-4,29,9,'#22130ec7');
-      if (o.sprite==='candles' || o.sprite==='hearth') wash(cx,cy,79,35,'#ffba5266');
+      if (o.sprite==='candles' || (o.sprite==='hearth' && !prop)) wash(cx,cy,79,35,'#ffba5266');
     }
     g.restore(); return el;
   }
