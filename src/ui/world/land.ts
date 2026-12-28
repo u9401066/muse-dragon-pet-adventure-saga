@@ -1,3 +1,4 @@
+import { paintBends } from './meander.ts';
 import { outfall } from '../../engine/landform/channel.ts';
 import { cascades, riverEdge } from './gorge.ts';
 import { animalAt } from './fauna.ts';
@@ -156,7 +157,7 @@ export class Ground {
       if (onIsland(u,v) || onBank(u, v, 1.4)) return;
       if (g === '^') {
         // 連續山壁已烘在地表，只在山腳保留零星落石或樹木。
-        if (t(9) > .23 && this.art['range-slate']?.naturalWidth) return;
+        if (t(9) > .23) return;
         const look = vegetationAt(this.realm,u,v);
         const key = t(3) < .2 && look.trees.length ? look.trees[floor(t(7)*look.trees.length)]! :
           habitatElevation(u,v) >= 2900 ? 'snow-rock' : t(4) < .4 ? 'basalt' : 'crag';
@@ -167,7 +168,7 @@ export class Ground {
       if (!look.trees.length) return;
       const tree = look.trees[floor(t(8) * look.trees.length)]!;
       const key = tree === 'fir' && habitatElevation(u,v)>2550 && t(7)<.7 ? 'fir-snow' : tree, stone = /rock|basalt|crag/.test(key), tall = stone ? 56 + t(9) * 74 : 132 + t(9) * 112;
-      if (stone && this.art['range-slate']?.naturalWidth && (uphill(this.realm,u,v) || t(12)<.54)) return;
+      if (stone && (uphill(this.realm,u,v) || t(12)<.54)) return;
       if (verge < 0.45 + (tall / S) * 0.22 || t(3) > look.dense * (0.36 + this.belt(x, y)) || !this.realm.dryLand(u, v, 0.55)) return;
       put(key, x, y, tall, t(6) > 0.5);
     });
@@ -441,6 +442,7 @@ export class Ground {
       this.along(realm.rivers,X,Y,20,(x,y,n,a,k,j)=>shallows(g,realm,wash,x,y,n,a,w/2,k===4,reachAt(k,j)?.slope));
       yield;
       this.along(realm.rivers,X,Y,20,(x,y,n,a,k,j)=>riverEdge(g,realm,this.art,wash,x,y,n,a,k,j));
+      paintBends(g,realm,this.art,X,Y,TILE);
       sourceBanks(g,realm,X,Y,TILE,this.art);
       cascades(g,realm,X,Y,TILE,this.art,wash);
       if(tarn)this.ripples(g,X,Y,true);
@@ -552,7 +554,7 @@ export class Ground {
 
   /** 沿著附近的折線每隔幾像素走一步；n 是全線的編號，換一塊也不會變 */
   private along(lines: Lines, X: number, Y: number, gap: number, draw: (x: number, y: number, n: number, angle: number, key: number, segment: number) => void): void {
-    const pad = lines === this.realm.rivers ? 176 : lines === this.realm.roads ? 104 : 108;
+    const pad = lines === this.realm.rivers ? 192 : lines === this.realm.roads ? 104 : 108;
     // 多留一像素容納浮點誤差，入選後仍逐段用原條件判定。
     for (const block of spans(lines, gap)) {
       if (block.right < X - pad - 1 || block.left > X + TILE + pad + 1 || block.bottom < Y - pad - 1 || block.top > Y + TILE + pad + 1) continue;

@@ -18,6 +18,7 @@ import { crops, folkAt, plotAt, traceFiles, itemById, kingdom, quests, zones } f
 import { SKILL_ART, STATION, WAYSIDE } from '../src/ui/art-list.ts';
 import { markObject, past, roadTraces, stations, traceSheets, waysides } from '../src/ui/realm.ts';
 import { roadFile, roadKeys } from '../src/ui/road/art.ts';
+import { landPack } from '../src/ui/world/district.ts';
 import { LAND_ART } from '../src/ui/world/land-art.ts';
 import { COMPANIONS } from '../src/ui/avatars.ts';
 import { plotSprites } from '../src/engine/plots.ts';
@@ -33,8 +34,8 @@ export function artPacks(): Record<string, string[]> {
   // 也當對話頭像的圖要留成單獨的檔案，<img> 才能直接用
   const alone = new Set(Object.values(COMPANIONS).map((f) => resolve(f)));
   const out: Record<string, string[]> = {}, put = (name: string, file: string) => { if (!alone.has(file)) (out[name] ??= []).push(file); };
-  // 王國的地面與樹石：一走出城就要用，自成一包
-  for (const file of LAND_FILES) put('land', file);
+  // 平地與樹石共用，河岸、源頭和雪地隨地形另外載入。
+  LAND_FILES.forEach((file,i) => put(landPack(LAND_ART[i]!), file));
   for (const file of Object.values(SKILL_ART)) put('skills', resolve(file));
   for (const file of readdirSync(root + '/battle/spells').sort()) {
     if (file.endsWith('.webp')) put('spells', root + '/battle/spells/' + file);

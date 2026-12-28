@@ -21,6 +21,7 @@ import { TOWNS, type Walk } from './useWalk.ts';
 import { prepareMist } from '../../assets/map/atlas/Mist.ts';
 import { SCALE, type Pt } from '../engine/realm.ts';
 import { Ground, type Art } from './world/land.ts';
+import { localArt } from './world/district.ts';
 import { landArt } from './world/country.ts';
 import { hold, on } from './world/link.ts';
 import { bodyOf, settle } from './world/props.ts';
@@ -54,7 +55,7 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
   const first = useRef<Ground | undefined>(undefined);
   const fetchLand = async (start: Pt = at.current) => {
     let floor: Ground | undefined;
-    const artReady = landArt(async art => {
+    const artReady = landArt.enter(realm(), start, async art => {
       floor = new Ground(realm(), art);
       await floor.prime(start);
     });
@@ -107,9 +108,15 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
     if (gate.locked) tell(gateHint(gate.next));
     return gate.locked;
   };
+  const hasLand = (at:Pt) => land.current && localArt(realm(), ...at).every(k=>land.current![k]);
   const goKingdom = () => {
     if (blocked()) return;
-    if (!land.current) return ready(fetchLand, goKingdom);
+    // 驛馬及換書可以跨過整區。到達前補齊目的地，選配圖失敗時也只等一次。
+    if (!hasLand(at.current) && !first.current) return ready(fetchLand, arriveKingdom);
+    arriveKingdom();
+  };
+  const arriveKingdom = () => {
+    if (!land.current) return;
     if (spot.current === 'zone') marker.current();
     road.current?.arrive(at.current);
     const { progress } = book.current!.save, step = mistOf(progress);
@@ -166,7 +173,7 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
     const current = book.current;
     journeyHome(
       () => !!current && current === book.current && !homeNearby && overlay?.kind === 'bag' && overlay === openBag.current,
-      (arrive) => (land.current ? arrive() : ready(fetchLand, arrive)),
+      (arrive) => (hasLand(START) ? arrive() : ready(() => fetchLand(START), arrive)),
       () => { marker.current(); return !act({ type: 'use', item }).refused; },
       () => {
         openBag.current = null;

@@ -594,6 +594,8 @@
 | `map/relief080/silt.webp` | 河川下游沙洲與漂流木 | 330×73 WebP，透明背景 | 7702 | `2ffc72ace98d14df5184b32ed35d42770f1ab6d2f94550afe4c55e1a37b0cbb2` | ImageGen、ImageMagick，原創寫實微縮 |
 | `map/relief080/wall.webp` | 山溪峽谷兩側的片岩和崩積石 | 238×714 WebP，透明背景 | 49454 | `89af04ff76b4cd07839f3abd52a716a1f2f8638ff509d37a7255eaee0c679511` | ImageGen、ImageMagick，原創寫實微縮 |
 | `map/relief080/spring.webp` | 源頭松樹、岩隙與細流 | 384×288 WebP，透明背景 | 52964 | `8fe141a48360304447b961e4f33e85783620cbb795a0c9a88eb6432f94297fa8` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/relief080/point-bar.webp` | 河彎內岸的礫石灘與芒草 | 416×115 WebP，透明背景 | 10580 | `c8df3ba5dbd31d5fab20404cbea3e1d8ab651235fad20eaa56541aa00f025858` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/relief080/cut-bank.webp` | 河彎外岸的淘刷面、蕨類與裸樹根 | 416×114 WebP，透明背景 | 13668 | `2074b4fb59358fc7676036a1771c0fd5eb1f8a207aa06ce29202108b476a3778` | ImageGen、ImageMagick，原創寫實微縮 |
 | `maps/depth/road-tower.webp` | 王國行走圖，路塔與塔院 | 512×640 WebP，透明背景 | 80918 | `1689cab68f2f3068d5c0c7eb84ffd25a4a0f6caef37350eb07030110547e4a06` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，路塔 |
 | `maps/stations/free-tea-a.webp` | 王國小站，奉茶亭，大陶壺與杯架 | 304×272 WebP，透明背景 | 27082 | `503330129e90cd848b81ce81275e670b5e9e843e7fb36544371cc0e427f7874f` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |
 | `maps/stations/free-tea-b.webp` | 王國小站，奉茶亭，倒茶圖案木牌 | 265×400 WebP，透明背景 | 39750 | `d9f1d5e8da0cabf303fa509e4158073ac45f1a15167da22a9d1076b33dc880cc` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |

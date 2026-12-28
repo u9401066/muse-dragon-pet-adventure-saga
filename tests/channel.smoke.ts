@@ -51,3 +51,67 @@ test('三河的河岸都在海岸線收束，延伸到外海的測線不再觸�
   }
   expect(outfall(r,r.rivers.lines[3]!)).toBeUndefined();
 });
+
+import { district, LandImages, landPack, localArt } from '../src/ui/world/district.ts';
+import { curve, meanders } from '../src/ui/world/meander.ts';
+
+test('內岸隨水流轉向，反走岸別互換，河彎成對避開渡口與支流',()=>{
+  expect(curve([0,0],[10,0],[10,1]).side).toBe(1);
+  expect(curve([10,1],[10,0],[0,0]).side).toBe(-1);
+  expect(curve([0,0],[1,0],[7,0]).turn).toBe(0);
+  const r=realm(), bends=meanders(r);
+  expect(bends.length).toBeGreaterThan(12);
+  expect(meanders(r)).toBe(bends);
+  for(const b of bends) {
+    expect(r.verge(b.x,b.y,6)).toBeGreaterThanOrEqual(4.5);
+    expect(r.bridges.every(({at})=>Math.hypot(at[0]-b.x,at[1]-b.y)>4)).toBe(true);
+    expect(bends.every(a=>a===b || Math.hypot(a.x-b.x,a.y-b.y)>=9)).toBe(true);
+    for(const dx of [-24,0,24]){
+      const local=localArt(r,b.x+dx,b.y);
+      expect(local).toContain('range-bar');
+      expect(local).toContain('range-cut');
+    }
+  }
+});
+
+test('王畿不先抓河谷和雪景，換區讀檔或連續跨界時共用進行中的請求',async()=>{
+  const r=realm(), city=[601.6,805.05] as const;
+  const source=cascadeAt(r,0)!;
+  expect(district(...city)).toBe(district(600,804));
+  expect(district(...city)).not.toBe(district(599,804));
+  const sent:string[]=[];
+  const cache=new LandImages(async k=>{sent.push(k);return {naturalWidth:1} as HTMLImageElement;});
+  const art=await cache.enter(r,city,async images=>{
+    expect(images['ground-grass']).toBeDefined();
+    expect(images['ground-dirt']).toBeDefined();
+  });
+  for(const name of ['range-snow','range-cascade','range-spring','range-wall','ground-snow','range-bar','range-cut']){
+    expect(sent).not.toContain(name);
+    expect(landPack(name)).not.toBe('land');
+  }
+  cache.warm(r,...source);
+  cache.warm(r,...source);
+  expect(await cache.enter(r,source,async images=>{expect(images['ground-snow']).toBeDefined();})).toBe(art);
+  expect(new Set(sent).size).toBe(sent.length);
+  for(const name of ['range-spring','range-cascade','range-wall','ground-snow'])expect(art[name]).toBeDefined();
+  for(const [k] of ledgeIndex.entries()){
+    const [x,y]=cascadeAt(r,k)!;
+    for(const d of [-28,28])expect(localArt(r,x,y+d)).toContain('range-cascade');
+  }
+});
+
+test('山壁斷線重試只補失敗圖，必要地面失敗則不允許進場',async()=>{
+  const r=realm(), source=cascadeAt(r,0)!;
+  const sent:string[]=[];
+  const cache=new LandImages(async k=>{
+    const first=!sent.includes(k);
+    sent.push(k);
+    if (first && ['range-cascade','ground-dirt'].includes(k))throw Error('離線');
+    return {naturalWidth:1} as HTMLImageElement;
+  });
+  const visit=()=>cache.enter(r,source,async()=>{});
+  await expect(visit()).rejects.toThrow('地面沒有下載完整');
+  expect((await visit())['range-cascade']).toBeDefined();
+  expect(sent.filter(k=>k==='ground-grass')).toHaveLength(1);
+  expect(sent.filter(k=>k==='ground-dirt')).toHaveLength(2);
+});

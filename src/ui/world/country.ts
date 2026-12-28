@@ -34,7 +34,7 @@ import { landmarkOf, roadFile } from '../road/art.ts';
 import { loadImage } from './figures.ts';
 import { Ground, TILE, type Art, type Growth } from './land.ts';
 import { animalArt, watchAnimal } from './fauna.ts';
-import { LAND_ART } from './land-art.ts';
+import { district, LandImages } from './district.ts';
 import { type Sheet, SHEETS } from './props.ts';
 import { footShade } from './walker.ts';
 
@@ -58,18 +58,7 @@ export function cityGate(home: boolean) {
   void pending.then(image => { if (image && outside?.pending === pending) outside.image = image; });
 }
 
-let held: Art | null = null;
-/** 地面、樹石與橋：第一次走進王國時載入，之後一直留著 */
-export async function landArt(prime?: (art: Art) => Promise<void>): Promise<Art> {
-  if (held) return held;
-  const art: Art = {};
-  const load = async (k: string) => { const img = await loadImage(roadFile(k)).catch(() => null); if (img) art[k] = img; };
-  const base = new Set(['ground-grass', 'ground-snow', 'ground-dirt']);
-  const ground = Promise.all([...base].map(load)).then(() => prime?.(art));
-  await Promise.all([ground, ...LAND_ART.filter(k => !base.has(k)).map(load)]);
-  if (!art['ground-grass'] || !art['ground-dirt']) throw new Error('王國的地面沒有下載完整');
-  return (held = art);
-}
+export const landArt = new LandImages(k=>loadImage(roadFile(k)));
 
 /** 沒有街景可用的地方，直接用全圖上的那座建築 */
 const LANDMARKS: Readonly<Record<string, readonly [key: string, width: number]>> = { 石磨鎮: ['millstone', 362], 長明城: ['castle', 620], 學徒庭: ['practice', 380], 玻璃匠村: ['glass-lake', 372], 騎士校場: ['knights', 380], 燭匠街: ['lantern-street', 352], 晚鐘號: ['evening-bell', 348], 回頭礁: ['turnback-reef', 390], 東橋遺址: ['east-bridge', 372], 雷痕崖: ['thunder-cliff', 430] };
@@ -113,6 +102,7 @@ export class Country {
   private readonly edge = new EdgeWork();
   private readonly draft = new TileDraft((key, background) => this.lay(key, background));
   private readonly layout = new PlantLayout();
+  private area?: number;
   private lastView?: { x: number; y: number };
   private resumeTile = () => this.draft.resume();
   private groves = new Map<string, Image[]>();
@@ -142,7 +132,7 @@ export class Country {
     // 地面與岸線由 Ground 直接取原圖烘製，不必再放一份到 Phaser。
     for (const [k, img] of Object.entries(art)) {
       const id = 'land-' + k;
-      if (/^(range-|ground-|bank-|tideline$)/.test(k) || scene.textures.exists(id)) continue;
+      if (/^(range-|ground-)/.test(k) || scene.textures.exists(id)) continue;
       scene.textures.addImage(id, img);
       this.own(id);
     }
@@ -329,6 +319,11 @@ export class Country {
   }
   /** 鏡頭看得到的先畫；外圈一次只補一塊，走路才不會頓 */
   stream(x: number, y: number, w: number, h: number): void {
+    const next = district(x/S,y/S);
+    if (next !== this.area) {
+      this.area = next;
+      landArt.warm(this.realm,x/S,y/S);
+    }
     const box = sweep(x, y, w, h, this.scene.cameras.main.worldView);
     x = (box.left + box.right) / 2; y = (box.top + box.bottom) / 2;
     w = box.right - box.left; h = box.bottom - box.top;

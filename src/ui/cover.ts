@@ -4,10 +4,10 @@ import { RoadWatch } from '../../assets/battle/encounters/road.ts';
 import { tended } from '../save/actions.ts';
 import { defaultSave, type SaveData } from '../save/types.ts';
 import { sound } from './audio.ts';
-import { homeZone, zones } from './content.ts';
+import { homeZone, mistOf, zones } from './content.ts';
 import { gateOf, START, type Overlay } from './flow.ts';
 import { needPacks, savePacks, zonePacks } from './packs.ts';
-import { placeOf } from './realm.ts';
+import { placeOf, realm } from './realm.ts';
 import type { Notice } from './useNotice.ts';
 import type { Shelf } from './useShelf.ts';
 import type { Story } from './useStory.ts';
@@ -43,7 +43,12 @@ export function coverOf({ shelf, notice, walk, trip, resume, show }: Desk) {
     const z = fresh ? homeZone : zones.find((e) => e.id === data.player.mapPos?.zone);
     if (fresh) await needPacks(zonePacks(homeZone.id));
     if (z) await walk.world!.prepare(trip.spritesOf(z), z);
-    else await trip.fetchLand(data.player.mapPos?.zone === 'kingdom' ? data.player.mapPos.at : START);
+    else {
+      // 和進場一樣先退霧、找可走的岸。舊長路存檔可能離實際落腳點很遠。
+      const pos = data.player.mapPos;
+      const at = pos?.zone === 'kingdom' ? pos.at : placeOf(pos) ?? START;
+      await trip.fetchLand(realm().retreat(mistOf(data.progress)).settle(...at));
+    }
   }, () => open(slot, data, fresh));
   return {
     openBook,

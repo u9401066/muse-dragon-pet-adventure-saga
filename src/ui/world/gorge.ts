@@ -8,7 +8,7 @@ import type { Art } from './land.ts';
 type Paint=CanvasRenderingContext2D;
 type Wash=(x:number,y:number,a:number,b:number,color:string,alpha:number)=>void;
 const {sin,cos,PI,abs,min,max}=Math;
-export const riverArt=['range-spring','range-wall','range-cascade','range-gravel','range-silt'];
+export const riverArt=['range-bar','range-cut','range-spring','range-wall','range-cascade','range-gravel','range-silt'];
 
 // 高程解析度只夠找落差較大的谷段。將局部落差的一部分分配給石階，不把整段坡降畫成垂直瀑高。
 // 向南流的三處岩檻，圖和水霧共用中心、方向與比例。
@@ -73,15 +73,15 @@ export function riverEdge(g:Paint,r:Realm,art:Art,wash:Wash,x:number,y:number,n:
     if(wall>.12){
       wash(u-6*dx*d,v-6*dy*d,32,30,'#092636',.48*wall);
       // 石壁沿著水流轉彎。相鄰兩排錯開，石腳收在河床外緣，峽谷中間留出水道。
-      if((n+2*d)%7===0 && wall>.22 && !near && j>=2 && j+2<line.length){
+      if((n+2*d)%10===0 && wall>.22 && !near && j>=2 && j+2<line.length){
         const cliff=art['range-wall'];
         if(cliff?.naturalWidth){
-          const w=23+wall*48,h=171+35*t(1);
+          const w=25+wall*(28+14*t(2)),h=224+40*t(1);
           const off=w*.36+3;
           const yaw=Math.atan2(next[1]-prev[1],next[0]-prev[0])-PI/2;
           g.save();g.translate(u+d*dx*off,v+d*dy*off);
-          g.rotate(yaw);
-          g.globalAlpha=min(1,wall*2.6);
+          g.rotate(yaw);g.scale(1,t(5)<.5?1:-1);
+          g.globalAlpha=min(.93,wall*2.6);
           const sw=cliff.naturalWidth*.34;
           g.drawImage(cliff,d===1?0:cliff.naturalWidth-sw,0,sw,cliff.naturalHeight,-w/2,-h/2,w,h);
           g.restore();

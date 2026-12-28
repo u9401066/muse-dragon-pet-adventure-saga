@@ -1,0 +1,90 @@
+import { cascadeAt, ledgeIndex } from '../../engine/landform/channel.ts';
+import { annualRain, habitatElevation } from '../../engine/landform/ecology.ts';
+import { meanders } from './meander.ts';
+import type { Pt, Realm } from '../../engine/realm.ts';
+import { LAND_ART } from './land-art.ts';
+import type { Art } from './land.ts';
+
+// 地磚烘焙用的圖可以延後，會交給 Phaser 建立牌的樹石保留在共用包。
+// 網站逐張取，舊分包版也不可為了取平地順便解開所有山水。
+export function landPack(key: string) {
+  if (key === 'ground-snow') return 'snowfield';
+  if (key === 'range-snow') return 'snow-ridges';
+  if (/^range-(forest|ochre|slate)$/.test(key)) return 'ridges';
+  if (/^range-(spring|cascade)$/.test(key)) return 'headwaters';
+  return key.startsWith('range-') ? 'riverbanks' : 'land';
+}
+const common = LAND_ART.filter(k => landPack(k) === 'land');
+const cell = 12;
+export function district(x:number,y:number) {
+  return Math.floor(x/cell)*4096 + Math.floor(y/cell);
+}
+
+// 以十二格為一區，往外預看四十格。移動時只在跨區後查一次，遠大於手機半個畫面及外圈預繪地磚。
+// 高程格是四格雙線性內插，對齊格點求區內最高處，連稜線轉角也算進來。
+export function localArt(r:Realm, u:number, v:number) {
+  const x = Math.floor(u/cell)*cell+cell/2, y = Math.floor(v/cell)*cell+cell/2;
+  const reach = 50, water = !!r.rivers.near(x,y,reach);
+  let peak = 0;
+  for(let j=y-46;j<=y+46 && peak<900;j+=4) for(let i=x-46;i<=x+46;i+=4) {
+    peak = Math.max(peak, habitatElevation(i,j));
+  }
+  const near = (p?:Pt) => p && Math.hypot(p[0]-x,p[1]-y)<reach;
+  const groups = new Set<string>();
+  if (peak >= 900) groups.add('snowfield');
+  // 遠山會取更北的稜線。低於遠景高度的路肩只需所在地的岩色。
+  if (peak >= 720) {
+    groups.add('snow-ridges');
+    groups.add('ridges');
+  } else {
+    let wet = 0, dry = Infinity;
+    for(let j=Math.floor((y-48)/16)*16;j<y+64;j+=16) for(let i=Math.floor((x-48)/16)*16;i<x+64;i+=16) {
+      const mm = annualRain(i,j);
+      wet = Math.max(wet, mm);
+      dry = Math.min(dry, mm);
+    }
+    if (wet >= 1250) groups.add('range-forest');
+    if (dry < 1250 && wet >= 940) groups.add('range-slate');
+    if (dry < 940 || (dry < 1250 && x+48>800 && y-48<870)) groups.add('range-ochre');
+  }
+  if (water) groups.add('riverbanks');
+  const turn = water && meanders(r).some(b=>Math.hypot(b.x-x,b.y-y)<reach);
+  const spring = water && ledgeIndex.some((_,k)=>near(r.rivers.lines[k]?.[0]));
+  const falls = water && ledgeIndex.some((_,k)=>near(cascadeAt(r,k)));
+  return LAND_ART.filter(k=>{
+    if (k==='range-spring') return spring;
+    if (k==='range-cascade') return falls;
+    if (k==='range-cut' || k==='range-bar') return turn;
+    return groups.has(k) || groups.has(landPack(k));
+  });
+}
+
+export class LandImages {
+  readonly art: Art = {};
+  private pending = new Map<string,Promise<void>>();
+  constructor(private read:(key:string)=>Promise<HTMLImageElement>) {}
+
+  private load = (key:string) => {
+    if (this.art[key]) return;
+    let job = this.pending.get(key);
+    if (!job) {
+      // 裝飾圖抓不到仍可步行。不可記成成功，下回跨區或回城再試。
+      job = this.read(key).then(img=>{ this.art[key]=img; },()=>{}).finally(()=>this.pending.delete(key));
+      this.pending.set(key,job);
+    }
+    return job;
+  };
+
+  async enter(r:Realm, at:Pt, prime:(art:Art)=>Promise<void>) {
+    const keys = [...common,...localArt(r,...at)];
+    const ground = keys.filter(k=>/^ground-(grass|snow|dirt)$/.test(k));
+    const first = Promise.all(ground.map(this.load)).then(()=>prime(this.art));
+    await Promise.all([first,...keys.filter(k=>!ground.includes(k)).map(this.load)]);
+    if (!this.art['ground-grass'] || !this.art['ground-dirt']) throw new Error('王國的地面沒有下載完整');
+    return this.art;
+  }
+
+  warm(r:Realm,x:number,y:number) {
+    for(const k of localArt(r,x,y)) void this.load(k);
+  }
+}

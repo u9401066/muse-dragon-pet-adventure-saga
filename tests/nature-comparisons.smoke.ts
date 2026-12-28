@@ -60,7 +60,7 @@ test('野外初見經過伺服器存讀，與路牌進度分開，重逢不重�
     await book.flush();
     expect(stored.progress.flags.length).toBe(before.progress.flags.length + 2);
     const html = page();
-    expect(html).toContain('臺灣的石虎');
+    expect(html).toContain('臺灣野外觀察・石虎');
     expect(html).toContain('初見・冬天夜晚');
     expect(html).toContain('初見・秋天白天');
     expect(html).toContain('長明城往西約 6 公里');

@@ -94,7 +94,7 @@ export function WildJournal({ records }: { records: Sighting[] }) {
         </button>
         {open && <div>
           <p className="soft">王國地形・{habitatAt(realm(), ...at).name}，海拔約 {Math.max(0, Math.round(habitatElevation(...at) / 10) * 10)} 公尺</p>
-          <h3>臺灣的{animals[key]}</h3>
+          <h3>臺灣野外觀察・{animals[key]}</h3>
           <p>{note.fact}</p>
           <p className="ask-field">{note.ask}</p>
         </div>}
