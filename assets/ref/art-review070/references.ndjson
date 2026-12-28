@@ -294,6 +294,9 @@
 {"file":"assets/ref/wayside.jpg","sha":"152b009fa41a1ae9eafb38f9393ca2e4aa0026d40b928ada234e07be6d7511e2","use":"開發參考","note":"地圖互動點多格圖，對話框和路面相疊"}
 {"file":"assets/ref/wild070/batch.jpg","sha":"24caee789ff128bc8fb9138fc5eecbec0eca6296f90f40117156bac945e85f14","use":"開發參考","note":"石拱、田埂、石板、樹果與井的環境物"}
 {"file":"assets/ref/world-memory.jpg","sha":"a180fb14b467e1f90626e94997aa000f431e21375f48b48bf4cba762447cae4e","use":"開發參考","note":"選單及穀倉任務前後，夜間門廊仍亮"}
+{"file":"assets/ref/terrain074/channels375.jpg","sha":"e516440b28647c2984ca7c027261b1eca17be9f0d8417aa205f534d33d1021a8","use":"開發參考","note":"河道今昔舊版手機截圖。灰河實線與舊河床紅虛線在舊渡口附近分離，保留當時東側遮霧與視窗裁切。"}
+{"file":"assets/ref/terrain074/detail375.jpg","sha":"12075caab52fd99346ba97498e90e311cffce3b3991e792c4fdf0ec398d30d1a","use":"開發參考","note":"自然圖鑑舊版手機捲動截圖。山羌全身、山林背景與說明可讀，上端分頁和下方提問只露出一部分。"}
+{"file":"assets/ref/terrain074/levels375.jpg","sha":"7d8c7374ef5a6e656b3ed9813f86f36edea600687bc4faa5e1842c03b34c0667","use":"開發參考","note":"舊版等高線操作截圖。長明城與石磨鎮間有藍色測點，下方列海拔約二百零四公尺和等高距。"}
 {"file":"docs/images/battle.webp","sha":"aecdb3215f63698f0650c4e4a69a47dbd0bbb2e557f0fcdc3cd2b7b1567408a8","use":"文件截圖","note":"文件戰鬥截圖採灰階，勿誤當常態色票"}
 {"file":"docs/images/kingdom.webp","sha":"ea93e233d74c1c3f727d50cc4420a1160ff88bfb5aa20b9038d4725b22c7d06f","use":"文件截圖","note":"文件王國全圖有舊地名及線路，請依版本更新"}
 {"file":"docs/images/quests.webp","sha":"2a45315909aa55753a58db633720aca1d3a40db2683a2658a790afd762e053d3","use":"文件截圖","note":"文件委託清單，米色底與紅標題"}
