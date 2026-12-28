@@ -465,7 +465,7 @@
 | `maps/ways070/19.webp` | 路旁見聞，問趕羊人 | 167×284 WebP | 15958 | `3b0139df2a98115d3b250af71ed0b1c9c34c229f9a696673173c920ce643dd83` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
 | `maps/ways070/20.webp` | 路旁見聞，看霧裡的集水網 | 300×278 WebP | 53892 | `007f0689df961f1eeb97f7e6e4ec83251fdb93ab0114eed84a81e06b56ab2dff` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
 | `maps/ways070/21.webp` | 路旁見聞，聽竹管裡的風 | 222×300 WebP | 28184 | `c73c76b8036c792836512079e7287d582f6c2984b583328e99059acd90da419a` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
-| `maps/ways070/22.webp` | 路旁見聞，問修鈴師傅 | 153×284 WebP | 14386 | `f45c1c6f4dadc9b4089555aa956f08cd27ea88423b226a0389e7d35cfdab2373` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/22.webp` | 路旁見聞，問修鈴師傅 | 153×284 WebP | 12380 | `255925da9d82c350bafbf047d503d586817c4ba32f67a57f3758d712b69dd2cc` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
 | `maps/ways070/23.webp` | 路旁見聞，看追花的蜂車 | 300×278 WebP | 45860 | `9b31354f1b836780b8b12be503c7351ddff8fce1b7471f5a97be09f9b1e0f1e9` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
 | `maps/ways070/24.webp` | 路旁見聞，看斷崖邊的箭頭 | 300×263 WebP | 41228 | `ebb8cc289bbe686af3a775bd9a0695572db9e4750ebf97084e583edd94009291` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
 | `maps/ways070/25.webp` | 路旁見聞，問守夜的牧人 | 161×284 WebP | 13546 | `038e34bb58a5fdaf3b8484ef2d4c08a613e287fbe5ec6f4a473e7bad9c698e72` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
