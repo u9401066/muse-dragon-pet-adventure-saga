@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { dimensions } from '../assets/ref/art-review070/dimensions.ts';
-import { habitats, habitatAt, habitatElevation, annualRain, type Habitat } from '../src/engine/landform/ecology.ts';
+import { habitats, habitatAt, habitatElevation, annualRain, weatherTerrain, type Habitat } from '../src/engine/landform/ecology.ts';
 import { heights } from '../src/engine/landform/index.ts';
 import { climate } from '../src/engine/landform/climate.ts';
 import { inCreek } from '../src/engine/landform/streams.ts';
@@ -44,7 +44,12 @@ test('生態查表與地形、季風同源，格點取整誤差不超過半個�
   for (const [x,y] of Object.values(sites)) {
     const a = Math.round(x/16)*16, b = Math.round(y/16)*16;
     expect(Math.abs(habitatElevation(a,b)-field.elevation(a,b))).toBeLessThanOrEqual(35);
-    expect(Math.abs(annualRain(a,b)-climate(field,a,b).rain)).toBeLessThanOrEqual(17.5);
+    const measured=climate(field,a,b), sampled=weatherTerrain(a,b);
+    expect(Math.abs(annualRain(a,b)-measured.rain)).toBeLessThanOrEqual(17.5);
+    for (const k of ['west','sea'] as const)
+      expect(Math.abs(sampled[k]-measured[k])).toBeLessThanOrEqual(.015001);
+    expect(sampled.basin).toBeWithin(0,1);
+    expect(sampled.inlandKm).toBeGreaterThanOrEqual(0);
   }
 });
 

@@ -57,7 +57,7 @@ test('野外初見經過伺服器存讀，與路牌進度分開，重逢不重�
     expect(page()).toContain('看過 0 種，還有 8 種');
     sun.term = 'first';
     sun.now = 12;
-    expect(firstSight(book, 'magpie', 575.963, 798.081)).toBe('長尾巴的藍鳥');
+    expect(firstSight(book, 'magpie', 575.963, 798.081)).toBe('長尾一家');
     sun.term = 'winter';
     sun.now = 21;
     expect(firstSight(book, 'magpie', 612, 799)).toBeUndefined();

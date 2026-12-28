@@ -17,6 +17,14 @@ function read(layer: typeof grid.height, x: number, y: number) {
 export const habitatElevation = (x:number, y:number) => read(grid.height,x,y);
 export const annualRain = (x:number, y:number) => read(grid.rain,x,y);
 
+// west、sea 是西風與東南風的降水倍率。盆地遮蔽度由 0 到 1，距海以公里計。
+export function weatherTerrain(x:number,y:number) {
+  return {
+    west:read(grid.west,x,y), sea:read(grid.sea,x,y),
+    inlandKm:read(grid.inlandKm,x,y), basin:read(grid.basin,x,y),
+  };
+}
+
 // 王國俗名，對照 assets/map/millstone/art.tsv。林線、雨量界線是洛恩的設計值。
 function zone<T extends string>(id:T, name:string, plants:readonly string[], animals:readonly string[], note:string) {
   return {id,name,plants,animals,note};
