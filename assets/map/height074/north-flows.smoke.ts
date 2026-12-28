@@ -45,3 +45,14 @@ test('風切河、北海谷逐格集水且各有出口，選線表不包含主�
     if(key==='east')expect(fill).toBeLessThanOrEqual(.051);
   }
 });
+
+import { realm } from '../../../src/ui/realm.ts';
+
+test('風切河與灰河源頭之間保有分水嶺，橫剖面與審查圖一致',()=>{
+  const b=realm().rivers.lines[1]![0]!,h=heights().elevation;
+  const dist=([x,y]:[number,number])=>Math.hypot(x-b[0],y-b[1]);
+  const a=easternPath.reduce((p,q)=>dist(p)<dist(q)?p:q);
+  const z=Array.from({length:101},(_,i)=>h(a[0]+(b[0]-a[0])*i/100,a[1]+(b[1]-a[1])*i/100));
+  expect(dist(a)*.25).toBeCloseTo(11.75,2);
+  expect([z[0]!,Math.max(...z),z[100]!].map(Math.round)).toEqual([465,676,665]);
+});
