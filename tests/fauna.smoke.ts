@@ -1,13 +1,15 @@
 import { expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { dimensions } from '../assets/ref/art-review070/dimensions.ts';
+import { sun } from '../assets/map/daylight/sun.ts';
 import { riverNear } from '../src/engine/landform/channel.ts';
 import { habitatAt } from '../src/engine/landform/ecology.ts';
 import { inCreek } from '../src/engine/landform/streams.ts';
 import { SCALE } from '../src/engine/realm.ts';
 import { realm } from '../src/ui/realm.ts';
 import { roadFile } from '../src/ui/road/art.ts';
-import { animalArt } from '../src/ui/world/fauna.ts';
+import { animalArt, watchAnimal } from '../src/ui/world/fauna.ts';
+import { hold, on } from '../src/ui/world/link.ts';
 import { Ground, TILE } from '../src/ui/world/land.ts';
 import { LAND_ART } from '../src/ui/world/land-art.ts';
 
@@ -22,6 +24,7 @@ test('河段與森林各有訪客，跨磚折返仍在原處，落腳與小跳�
     ['source','dipper',803.2,669.81], ['middle','kingfisher',348.48,686.8],
     ['lower','egret',864.39,935.25], ['meadow','magpie',591.84,923.61],
     ['cloud','muntjac',593.88,469.8], ['fir','mikado',626.85,233.25],
+    ['meadow','leopard-cat',576.30,798.446], ['meadow','night-heron',601.578,805.054],
   ] as const;
   for (const [habitat,key,x,y] of sites) {
     const visit = () => ground.scatter(Math.floor(x*SCALE/TILE),Math.floor(y*SCALE/TILE));
@@ -37,5 +40,58 @@ test('河段與森林各有訪客，跨磚折返仍在原處，落腳與小跳�
     expect(inCreek(u,v,reach)).toBeFalse();
     const [width,height] = dimensions(readFileSync(animalArt[key]!))!;
     expect(Math.abs(width!/height! - a.w/a.h)).toBeLessThan(.1);
+  }
+});
+
+test('原地入夜，鳥影淡去、石虎現身；畫外、霧中、暫停時不記，減少動態仍可觀察',async()=>{
+  const hour = sun.now, paused = hold.on;
+  const party = {x:575*SCALE,y:798.4*SCALE};
+  const view = {x:party.x-120,y:party.y-120,right:party.x+120,bottom:party.y+120};
+  const loads:string[] = [], sightings:string[] = [];
+  const off = on('sighting',(key,x,y)=>sightings.push(`${key} ${Math.floor(x)} ${Math.floor(y)}`));
+  function actor(key:string, u:number, v:number, still:boolean) {
+    const g = {key,x:u*SCALE,y:v*SCALE,w:25,h:20,flip:false};
+    const image = () => ({x:g.x,y:g.y,visible:false,alpha:0,rotation:0,flipX:false});
+    const img = image(), shade = image();
+    const update = watchAnimal(img,shade,g,still,async()=>{ loads.push(key); return true; });
+    return {img,shade,update};
+  }
+  const bird = actor('magpie',575.963,798.081,false), cat = actor('leopard-cat',576.300,798.446,true);
+  let time = 0;
+  async function walk(frames:number, fog=1) {
+    for (let i=0;i<frames;i++) {
+      time+=50;
+      for (const a of [bird,cat]) a.update(time,50,fog,view,party);
+      await Promise.resolve();
+    }
+  }
+  try {
+    sun.now = 12;
+    hold.on = false;
+    view.x -= 250; view.right -= 250;
+    await walk(4);
+    expect(loads).toEqual([]);
+    view.x += 250; view.right += 250;
+    await walk(20,.3);
+    expect(loads).toEqual(['magpie']);
+    expect(sightings).toEqual([]);
+    await walk(10);
+    expect(sightings).toEqual(['magpie 575 798']);
+    sun.now = 23;
+    hold.on = true;
+    await walk(5);
+    expect(bird.img.alpha).toBeGreaterThan(0);
+    expect(bird.img.alpha).toBeLessThan(1);
+    await walk(10);
+    expect(bird.img.visible || bird.shade.visible).toBeFalse();
+    expect(cat.img.visible && cat.shade.visible).toBeTrue();
+    expect(cat.img.rotation).toBe(0);
+    expect(sightings).toHaveLength(1);
+    hold.on = false;
+    await walk(20);
+    expect(sightings).toEqual(['magpie 575 798','leopard-cat 576 798']);
+    expect(loads).toEqual(['magpie','leopard-cat']);
+  } finally {
+    off(); sun.now = hour; hold.on = paused;
   }
 });

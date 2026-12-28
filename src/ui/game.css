@@ -417,6 +417,15 @@ details.done { margin-top: 14px; } details.done summary { cursor: pointer; min-h
 .nature .ask-field { border-left:3px solid #566843; padding:5px 11px; margin:12px 0; color:#374b2f; background:#d6ddb14d; }
 .nature :is(a, summary) { display:block; min-height:44px; padding:9px 0; color:#564221; cursor:pointer; }
 .nature summary { display:list-item; }
+.nature .field-sections { margin:10px 0; }
+.nature .field-sections button:last-child { flex:2; }
+.nature .wild-journal p { margin:6px 0 12px; }
+.nature .wild-journal .field-index { gap:10px; }
+.nature .wild-picture { flex:none; width:min(28%,96px); }
+.nature .wild-picture .plate { height:88px; border:0; object-fit:contain; }
+.nature .wild-entry { flex:1; color:var(--soft); }
+.nature .wild-entry b { color:#405435; }
+.nature .wild-journal h3 { margin-top:10px; }
 .survey .atlas-body { position: relative; display: flex; flex-direction: column; flex: 1; min-height: 0; gap: 7px; }
 .survey .geo-book ~ * { visibility: hidden; }
 .survey .geo-book { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 8px 12px; font: 17px/1.65 var(--kai); color: #482c19; }

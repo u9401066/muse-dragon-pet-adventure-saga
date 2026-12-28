@@ -1,3 +1,10 @@
+import { sun } from '../assets/map/daylight/sun.ts';
+import { content } from '../src/ui/content.ts';
+import { defaultSave } from '../src/save/types.ts';
+import { Book } from '../src/save/book.ts';
+import { settleBatch } from '../src/save/server.ts';
+import { animals, firstSight, sightings } from '../src/ui/nature/sightings.ts';
+import { WildJournal } from '../src/ui/nature/WildJournal.tsx';
 import { expect, test } from 'bun:test';
 import { existsSync } from 'node:fs';
 import { createElement } from 'react';
@@ -28,4 +35,54 @@ test('對照沿用七處見聞和臺灣圖版，只顯示已讀的地景，不�
   expect(later).toContain('走訪線索 0／'+all.length);
   for(const {place} of pairs.values())expect(later).toContain('對照・'+place.name);
   expect(later).not.toContain('<img');
+});
+
+test('野外初見經過伺服器存讀，與路牌進度分開，重逢不重寫時間地點', async () => {
+  const now = new Date('2026-11-11T06:00:00Z');
+  const before = defaultSave('測試旅人', 3, now);
+  before.progress.flags.push(lookedAt('nature-muntjac'));
+  let stored = before;
+  const book = new Book({
+    where: 'cloud', read: async () => stored, aside: null, remove: async () => {}, write: async () => {},
+    send: async (_, batch) => (stored = settleBatch(stored, batch, now, content).save),
+  }, 0, before, content, () => {}, () => now);
+  const oldTerm = sun.term, oldTime = sun.now;
+  try {
+    const page = () => renderToStaticMarkup(createElement(WildJournal, { records: sightings(stored.progress.flags) }));
+    expect(page()).toContain('已目擊 0／8 種');
+    sun.term = 'first';
+    sun.now = 12;
+    expect(firstSight(book, 'magpie', 575.963, 798.081)).toBe('臺灣藍鵲');
+    sun.term = 'winter';
+    sun.now = 21;
+    expect(firstSight(book, 'magpie', 612, 799)).toBeUndefined();
+    expect(firstSight(book, 'leopard-cat', 576.300, 798.446)).toBe('石虎');
+    await book.flush();
+    expect(stored.progress.flags.length).toBe(before.progress.flags.length + 2);
+    const html = page();
+    expect(html).toContain('臺灣的石虎');
+    expect(html).toContain('初見・冬天夜晚');
+    expect(html).toContain('初見・秋天白天');
+    expect(html).toContain('長明城往西約 6 公里');
+    expect(html).toContain('<img');
+    const index = renderToStaticMarkup(createElement(FieldGuide, { head: null, flags: stored.progress.flags }));
+    expect(index).toContain('走訪線索 1／');
+    expect(index).toContain('生態觀察手札〔2〕');
+    expect(index).not.toContain('<img');
+    for (const key of Object.keys(animals)) firstSight(book, key, 601.578, 805.054);
+    await book.flush();
+    expect(page()).toContain('已目擊 8／8 種');
+    expect(stored.progress.flags.length).toBe(before.progress.flags.length + 8);
+  } finally {
+    sun.term = oldTerm;
+    sun.now = oldTime;
+    book.close();
+  }
+});
+
+test('舊存檔不補登目擊，忽略無效或重複紀錄', () => {
+  const records = sightings([lookedAt('nature-muntjac'), 'wild:unknown:first:day:20.000:20.000',
+    'wild:muntjac:constructor:day:20.000:20.000', 'wild:muntjac:first:day:1200.000:35.000',
+    'wild:muntjac:first:dawn:582.555:805.420', 'wild:muntjac:summer:dusk:580.500:808.100']);
+  expect(records).toEqual([{ key: 'muntjac', season: 'first', part: 'dawn', at: [582.555, 805.420] }]);
 });

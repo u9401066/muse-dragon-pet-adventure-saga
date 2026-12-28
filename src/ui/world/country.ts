@@ -271,14 +271,15 @@ export class Country {
     this.tiles.set(key, img);
   }
   private wildlife = new Map<string,Promise<HTMLImageElement>>();
-  private async inhabit(img:Image,shade:Image,g:Growth,url:string) {
+  private animals = new WeakMap<Image,ReturnType<typeof watchAnimal>>();
+  private async inhabit(img:Image,g:Growth,url:string) {
     const {scene,wildlife} = this, id = 'land-' + g.key;
     if (!scene.textures.exists(id)) {
       const job = wildlife.get(id) ?? loadImage(url);
       wildlife.set(id,job);
       const art = await job.catch(()=>null);
       wildlife.delete(id);
-      if (!art || this.gone || !img.active) return;
+      if (!art || this.gone || !img.active) return false;
       if (!scene.textures.exists(id)) {
         scene.textures.addImage(id,art);
         this.own(id,true);
@@ -286,10 +287,9 @@ export class Country {
     }
     const release = this.local.use(id);
     img.setTexture(id).setOrigin(.5,g.key==='magpie' ? .67 : .97)
-      .setFlipX(g.flip).setDisplaySize(g.w,g.h).setVisible(true);
-    shade.setVisible(true);
+      .setFlipX(g.flip).setDisplaySize(g.w,g.h);
     if (release) img.once('destroy',release);
-    if (!this.still) img.setData('sway',watchAnimal(img,shade,g.key));
+    return true;
   }
   private plant = (key: string): void => {
     const [i, j] = key.split('/').map(Number) as [number, number], { scene } = this;
@@ -308,8 +308,9 @@ export class Country {
       if (url) {
         const animal = scene.add.image(g.x,y,'__WHITE').setDepth(g.y).setVisible(false);
         const shade = footShade(scene,g.w*.75).setPosition(g.x,y).setDepth(-5).setAlpha(.8).setVisible(false);
-        shades.push(shade);
-        void this.inhabit(animal,shade,g,url);
+        // 腳影隨動物一同進出，避免一般樹影的霧帶覆蓋跳躍與晝夜的淡出。
+        animal.once('destroy',()=>shade.destroy());
+        this.animals.set(animal,watchAnimal(animal,shade,g,this.still,()=>this.inhabit(animal,g,url)));
         return animal;
       }
       const tree = scene.add.image(g.x, y, `land-${g.key}`).setOrigin(0.5, 0.97).setDepth(g.y).setFlipX(g.flip).setDisplaySize(g.w, g.h);
@@ -472,18 +473,24 @@ export class Country {
     // 與遠景共用同一條霧帶。樹根進入天際時，樹石、鳥獸、腳影和投影一同退到山後。
     const veil=outlook(view.centerX/S,view.centerY/S).weight;
     const sky=Math.min(.365*view.height,310);
+    const dt = Math.min(100,this.scene.game.loop.delta);
     for (const trees of this.groves.values()) for (const g of trees) {
       if(g.depth===-6)continue;
       const distance=sky>0?(g.y-view.y)/sky:1;
       const alpha=veil && distance<1 ? 1-veil*smooth((1-distance)/.44) : 1;
       if(g.depth===-5){g.alpha=.8*alpha;continue;}
       if (g.depth < 0) continue;
+      const animal = this.animals.get(g);
+      if (animal) {
+        animal(time,dt,alpha,view,party);
+        this.sight.check(g);
+        continue;
+      }
       if(g.alpha!==alpha)g.setAlpha(alpha);
       this.sight.check(g);
       if (this.still || !g.visible) continue;
       const sway = g.getData('sway');
-      if (typeof sway === 'function') sway(time);
-      else if (typeof sway === 'number') g.setRotation(Math.sin(time / 1300 + sway) * 0.011);
+      if (typeof sway === 'number') g.setRotation(Math.sin(time / 1300 + sway) * 0.011);
     }
     for (const { img } of this.built.values()) if (img.depth>=0) this.sight.check(img);
     this.sight.paint();

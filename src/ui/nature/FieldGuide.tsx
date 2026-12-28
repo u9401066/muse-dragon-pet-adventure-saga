@@ -8,6 +8,8 @@ import { entries, type Entry } from './entries.ts';
 import { more } from './more.ts';
 import { comparisons } from './comparisons.ts';
 import { pictures } from './pictures.ts';
+import { sightings } from './sightings.ts';
+import { WildJournal } from './WildJournal.tsx';
 import roads from '../../content/maps/kingdom-crossroads.json';
 
 const all = [...entries,...more];
@@ -46,6 +48,8 @@ function Page({e, flags, pairs}:{e:Entry; flags:readonly string[]; pairs:ReturnT
 }
 
 export function FieldGuide({head,flags}:{head:ReactNode;flags:readonly string[]}) {
+  const [journal, setJournal] = useState(false);
+  const records = sightings(flags);
   const [area,setArea]=useState(''), [filter,setFilter]=useState<typeof groups[number]>('全部');
   const [selected,select]=useState(''), [query,setQuery]=useState('');
   const seen=all.filter(e=>found(e,flags)).length;
@@ -60,6 +64,11 @@ export function FieldGuide({head,flags}:{head:ReactNode;flags:readonly string[]}
   return <section className="sheet nature">{head}
     <div className="scroll">
       <div className="field-title"><h2>自然圖鑑</h2><span>走訪線索 {seen}／{all.length}</span></div>
+      <div className="field-groups field-sections" role="group" aria-label="自然圖鑑分頁">
+        <button type="button" aria-pressed={!journal} onClick={()=>setJournal(false)}>動植物</button>
+        <button type="button" aria-pressed={journal} onClick={()=>setJournal(true)}>生態觀察手札〔{records.length}〕</button>
+      </div>
+      {journal ? <WildJournal records={records} /> : <>
       <div className="field-search">
         <input type="search" aria-label="找動植物或棲地" placeholder="找動植物或棲地" value={query} onChange={ev=>setQuery(ev.target.value)}/>
         <select aria-label="王國地區" value={area} onChange={ev=>setArea(ev.target.value)}>
@@ -84,6 +93,7 @@ export function FieldGuide({head,flags}:{head:ReactNode;flags:readonly string[]}
         </button>
         {selected===e.id && <Page e={e} flags={flags} pairs={pairs}/>}
       </article>)}
+      </>}
     </div>
   </section>;
 }

@@ -38,7 +38,7 @@ export const borderPosts: RoadPage[] = [
   },
 ];
 
-// 這隻鳥已跟著 land 包進場。舊河原草坡不會隨機放同一隻鳥，讓牠單獨站在岔口南側。
+// 固定觀察點走近才載入。舊河原草坡不會隨機放同一隻鳥，讓牠單獨站在岔口南側。
 // 查證見 docs/taiwan-notes.md A15，臺灣物種名錄 https://taicol.tw/zh-hant/taxon/t0064796 。
 export const borderWildlife: RoadPage[] = [{
   id:'border-heron',region:'old-riverbed',at:[1005.375,1135.625],art:[1007.85,1135.75],url:heron,reach:1.5,tall:.78,

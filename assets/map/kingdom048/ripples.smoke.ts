@@ -1,3 +1,5 @@
+import { Sun } from '../daylight/sun.ts';
+import type { Water } from './runoff.ts';
 import { test, expect } from 'bun:test';
 import { Realm, sample, SCALE, type Shape } from '../../../src/engine/realm.ts';
 import { channels, inCreek } from '../../../src/engine/landform/streams.ts';
@@ -77,4 +79,45 @@ test('墨水河上游比入海前的河段多白沫，水面不重疊舊橫波�
   expect(watch(1,gray)).toBe(0);
   world.retreat(4);
   expect(watch(1,gray)).toBeGreaterThan(0);
+});
+
+test('銀脊南溪從午後陣雨到退水，洪峰晚到下游；不同流域、隔天和換季各有變化',()=>{
+  const world=new Realm(kingdom,shape as unknown as Shape,terrain,[],()=>inCreek);
+  const clock=new Sun(), ripples=new Ripples();
+  clock.term='first';
+  function watch(now:number,line=0,index=12,still=false) {
+    const [u,v]=channels.lines[line]![index]!, x=u*SCALE, y=v*SCALE;
+    const view={x:x-195,y:y-360,right:x+195,bottom:y+360};
+    let nearest=Infinity, local:Water|undefined, count=0;
+    clock.now=now;
+    ripples.draw(world,view,now,()=>count++,()=>count++,{clock,still,paint:(bed,w)=>{
+      const d=Math.hypot(x-bed.x,y-bed.y);
+      if (d<nearest) {nearest=d;local=w;}
+    }});
+    if (still) expect(count).toBe(0); else expect(count).toBeLessThanOrEqual(56);
+    expect(nearest).toBeLessThan(SCALE);
+    return local!;
+  }
+  const clear=watch(13), rain=watch(14), peak=watch(14.5), falling=watch(15), late=watch(15.5);
+  expect(rain.rain).toBeGreaterThan(.5);
+  expect(rain.flood).toBe(0);
+  expect(peak.rain).toBe(0);
+  expect(peak.level).toBeGreaterThan(falling.level);
+  expect(falling.level).toBeGreaterThan(late.level);
+  expect(late.level).toBeGreaterThan(clear.level);
+  expect(watch(16)).toEqual(clear);
+  expect(watch(14.5,0,210).flood).toBe(0);
+  expect(watch(15.5,0,210).flood).toBeGreaterThan(late.flood);
+  expect(watch(14,2)).toEqual(clear);
+  for(let i=0;i<3000;i++)clock.step(100,false,true);
+  expect(watch(14)).toEqual(rain);
+  for(let i=0;i<3000;i++)clock.step(100,false,false);
+  expect(watch(14)).toEqual(clear);
+  clock.open(true);
+  expect(watch(clock.step(100,true,false),0,12,true)).toEqual(clear);
+  clock.term='winter';
+  const winter=watch(14);
+  clock.term='summer';
+  expect(watch(12).level).toBeGreaterThan(clear.level);
+  expect(winter.level).toBeLessThan(clear.level);
 });

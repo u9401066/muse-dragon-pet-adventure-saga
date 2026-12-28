@@ -8,6 +8,7 @@ import { inCreek } from '../src/engine/landform/streams.ts';
 import { SCALE, type Pt } from '../src/engine/realm.ts';
 import { realm } from '../src/ui/realm.ts';
 import { roadFile } from '../src/ui/road/art.ts';
+import { animalArt } from '../src/ui/world/fauna.ts';
 import { Ground, TILE } from '../src/ui/world/land.ts';
 import { LAND_ART } from '../src/ui/world/land-art.ts';
 import { groundCover, vegetation } from '../src/ui/world/vegetation.ts';
@@ -27,8 +28,12 @@ test('手札與散景共用王國棲地，低地、背風谷、高原、霧林�
     if (id==='shore') expect(mix[0]).toBe(0);
   }
   expect(Object.keys(vegetation).sort()).toEqual(Object.keys(habitats).sort());
-  for (const v of Object.values(vegetation)) for(const key of [...v.trees,...v.low,...v.wildlife])
-    expect(LAND_ART).toContain(key);
+  for (const v of Object.values(vegetation)) {
+    for (const key of [...v.trees,...v.low]) expect(LAND_ART).toContain(key);
+    for (const key of v.wildlife)
+      if (animalArt[key]) expect(LAND_ART).not.toContain(key);
+      else expect(LAND_ART).toContain(key);
+  }
 });
 
 test('生態查表與地形、季風同源，格點取整誤差不超過半個刻度',()=>{

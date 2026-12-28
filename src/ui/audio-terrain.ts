@@ -1,4 +1,5 @@
 /** 王國野外的風、水與葉聲。只跟著走路更新，沒有另一個計時器。 */
+import type { Water } from '../../assets/map/kingdom048/runoff.ts';
 import type { Realm } from '../engine/realm.ts';
 import { riverNear } from '../engine/landform/channel.ts';
 import { habitatAt, habitatElevation } from '../engine/landform/ecology.ts';
@@ -85,7 +86,7 @@ export class TerrainAudio {
     this.next = 0;
   };
 
-  update(time: number, r: Realm, x: number, y: number, held: boolean) {
+  update(time: number, r: Realm, x: number, y: number, held: boolean, stage?: Water, rain=0) {
     if (time < this.next && !held) return;
     const d = held ? null : this.desk();
     if (!d) { if (this.wind) this.stop(); return; }
@@ -107,10 +108,13 @@ export class TerrainAudio {
     const leaves = forest ? .017 * gust : 0;
     const water = surf ? .036 * wave * (river ? near : 1) : lake ? .016 * wave :
       near * (fine ? .011 : .034 + .012 * rush);
-    this.wash.set(leaves + water + .042 * falls,
+    // 雨歇後急流聲仍在，水退才漸弱。重用水聲的濾波器和音源。
+    const flood=stage?.flood ?? 0;
+    const volume=stage && near && !surf ? .54+stage.level+.7*flood : 1;
+    this.wash.set(leaves + (water + .042 * falls)*volume + .023*rain,
       surf || lake ? 580 * wave : falls > 0 ? 1500 : fine || forest ? 2600 : 830 + 420 * rush);
     const drops = near * (fine ? .11 : surf ? 0 : .04) * (1 - falls);
     if (drops) this.brook ??= layer(d, bubbles(d), 0, .94);
-    this.brook?.set(drops);
+    this.brook?.set(drops*(1-flood));
   }
 }

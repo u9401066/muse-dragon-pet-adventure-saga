@@ -8,6 +8,7 @@ import { sound } from './audio.ts';
 import { foes, places, zones } from './content.ts';
 import { START } from './flow.ts';
 import { gauge } from './gauge.ts';
+import { firstSight } from './nature/sightings.ts';
 import { realm } from './realm.ts';
 import { World } from './world/index.ts';
 import { attire, hold, on, type Near, type PlaceMark, type SpotMark, type Travel } from './world/link.ts';
@@ -98,6 +99,11 @@ export function useWalk({ book, tell }: { book: RefObject<Book | null>; tell: (t
       }),
       on('step', (g) => sound.play(`step-${g}`)), on('toll', (v) => sound.play('bell', 0, v)),
       on('hint', (text) => tell(text)),
+      on('sighting', (key, x, y) => {
+        if (spot.current !== 'kingdom' || hold.on || document.hidden || !book.current) return;
+        const name = firstSight(book.current, key, x, y);
+        if (name) tell(`看見了${name}！翻開自然圖鑑，看看生態觀察手札。`);
+      }),
       on('blocked', (g) => tell(WALLED[g] ?? WALLED['^']!)),
       on('travel', step),
     ];

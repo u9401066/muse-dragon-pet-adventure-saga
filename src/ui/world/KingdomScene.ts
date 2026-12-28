@@ -1,3 +1,5 @@
+import { RiverLayer, shower } from './rain.ts';
+import { sun } from '../../../assets/map/daylight/sun.ts';
 import { spray } from './gorge.ts';
 import { TerrainAudio } from '../audio-terrain.ts';
 import { ridgeline } from './ridgeline.ts';
@@ -43,6 +45,7 @@ export class KingdomScene extends Phaser.Scene {
   private ferry!: Ferry;
   private blank!: Blank;
   private lastRipple = -Infinity;
+  private river!: RiverLayer;
   private ripples = new Ripples();
   private terrainAudio = new TerrainAudio();
   private shimmer!: Phaser.GameObjects.Graphics;
@@ -99,6 +102,7 @@ export class KingdomScene extends Phaser.Scene {
     this.party.interest = () => this.country.interest(this.party.dragon);
     this.lastRipple = -Infinity;
     this.shimmer = this.add.graphics().setDepth(-8);
+    this.river = new RiverLayer(this.shimmer,sun,this.party,still);
     this.air = this.add.graphics().setDepth(89980).setScrollFactor(1);
     this.ridges = ridgeline(this,realm,data.art,still);
     this.clouds = still ? null : Clouds.make(this, 89985);
@@ -192,7 +196,7 @@ export class KingdomScene extends Phaser.Scene {
         p.x=next.x/S; p.y=next.y/S;
       }
     }
-    this.terrainAudio.update(time,realm,p.x,p.y,hold.on);
+    this.terrainAudio.update(time,realm,p.x,p.y,hold.on || document.hidden,this.river.water,this.river.rain);
     const offer = !hold.on && this.boarding.step(realm, x, y, p, pushed, this.path.at(-1));
     const went = Math.hypot(p.x - x, p.y - y);
     if (!assist && !this.path.length) this.feel(dt, went, v * Math.hypot(go.x, go.y), x, y);
@@ -231,7 +235,7 @@ export class KingdomScene extends Phaser.Scene {
     }
     this.country.update(time, this.party);
     this.blank.wipe(this.party.x, this.party.y, 11 * S * (1 + boots.sight));
-    if (!still && !hold.on) this.breathe(time);
+    if (!hold.on && !document.hidden) this.breathe(time);
     if ((this.tick += dt) < 140) return;
     this.tick = 0;
     const cam = this.cameras.main;
@@ -253,25 +257,20 @@ export class KingdomScene extends Phaser.Scene {
 
   /** 水面的短波與空中的飛絮：以世界座標取樣，鏡頭移動時不會跟著跑 */
   private breathe(time: number): void {
-    const view = this.cameras.main.worldView, { realm } = this.d, t = time / 1000, a = this.air.clear();
-    // 水光以世界座標停在河床上，鏡頭平移時仍跟著地面。沿用晝夜色層，最多每秒更新 24 次。
-    if (time-this.lastRipple >= 1000/24) {
+    const view = this.cameras.main.worldView, { realm, still } = this.d, t = still ? 0 : time / 1000;
+    // 減少動態時只在巡查圖塊時補上靜態水色，不讓浪、雨絲或飛絮移動。
+    if (time-this.lastRipple >= (still ? 140 : 1000/24)) {
       this.lastRipple = time;
       const g = this.shimmer.clear();
+      this.river.reset();
       this.ripples.draw(realm, view, t, (x, y, w, wave) => {
         g.lineStyle(1.6, 0xeafffb, 0.44 * wave).beginPath().arc(x, y, w, Math.PI * 1.27, Math.PI * 1.73).strokePath();
-      }, ({dx,dy,radius,foam},x,y,light) => {
-        const w = radius*(.75+.25*light), u = -dy*w, v = dx*w;
-        const a = x-dx*2, b = y-dy*2;
-        // 浪背帶一筆水色，浪尖在急流處分成兩道白沫。
-        g.lineStyle(2.8,0x12394c,.19*light).beginPath().moveTo(a-u,b-v).lineTo(a+u,b+v).strokePath();
-        g.lineStyle(1.3+.6*foam,0xe6fff9,(.38+.28*foam)*light).beginPath()
-          .moveTo(a-u,b-v).lineTo(x,y).lineTo(a+.63*u,b+.63*v);
-        if (foam>.4) g.moveTo(x-5*dx,y-5*dy).lineTo(x+.86*u-7*dx,y+.86*v-7*dy);
-        g.strokePath();
-      });
-      spray(g,realm,view,t);
+      }, this.river.crest, this.river);
+      if (!still) spray(g,realm,view,t);
     }
+    if (still) return;
+    const a = this.air.clear();
+    if (this.river.rain > .01) return shower(a,view,t,this.river.rain);
     const [color, wind, fall, size] = AIR[this.biome]!, W = view.width + 20, H = view.height + 20, wrap = (v: number, from: number, len: number) => v - Math.floor((v - from) / len) * len;
     for (let i = 0; i < 26; i++) {
       const p = sample(i, 3, 9) * 100, deep = 0.6 + sample(i, 3, 11) * 0.7, x = wrap(sample(i, 3, 41) * 4423 + deep * t * wind + Math.sin(t + p) * 10, view.x - 10, W), y = wrap(sample(i, 3, 72) * 3523 + deep * t * fall + Math.cos(p + t * 0.7) * 6, view.y - 10, H);

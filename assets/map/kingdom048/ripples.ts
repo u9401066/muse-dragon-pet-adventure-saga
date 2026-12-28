@@ -1,4 +1,4 @@
-import { Current, type PaintCurrent } from './current.ts';
+import { Current, type Freshet, type PaintCurrent } from './current.ts';
 import { inCreek } from '../../../src/engine/landform/streams.ts';
 import { streams } from '../../../src/engine/landform/river.ts';
 import { HALF, sample, SCALE, type Realm } from '../../../src/engine/realm.ts';
@@ -17,7 +17,7 @@ export class Ripples {
   private world: Pick<Realm, 'ground' | 'stops'> | undefined;
 
   draw(realm: Realm | Pick<Realm, 'ground' | 'stops'>, view: View, t: number,
-       paint: (x: number, y: number, w: number, wave: number) => void, current?: PaintCurrent) {
+       paint: (x: number, y: number, w: number, wave: number) => void, current?: PaintCurrent, freshet?: Freshet) {
     const river = current && 'rivers' in realm ? realm : undefined;
     // 白蝕退去時，Realm 會重建可抵達的城鎮清單，岸邊的可見水面也要重算。
     if (this.world !== realm || this.stops !== realm.stops || this.moving !== !!river) {
@@ -27,7 +27,8 @@ export class Ripples {
       this.world = realm;
       this.stops = realm.stops;
     }
-    if (river && current) this.flow.draw(river,view,t,current);
+    if (river && current) this.flow.draw(river,view,t,current,freshet);
+    if (freshet?.still) return;
     const left = Math.floor(view.x / STEP);
     for (let j = Math.floor(view.y / STEP); j * STEP < view.bottom; j++) {
       for (let i = left; i * STEP < view.right; i++) {

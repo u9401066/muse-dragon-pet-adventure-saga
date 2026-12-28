@@ -66,7 +66,8 @@ test('68 處見聞共用地圖和手札的圖。蜂車與招潮蟹沿用原紀�
   expect(borderPosts).toHaveLength(4);
   for (const post of borderWildlife) {
     expect(pageAt.get(post.id)).toBe(post);
-    expect(packs.land).toContain(post.url);
+    expect(packs.wildlife).toContain(post.url);
+    expect(packs.land).not.toContain(post.url);
     expect(packs['visits-' + post.region]).not.toContain(post.url);
   }
   for (const post of [...borderPosts,...schoolPosts,...cleftPosts,...junctionPosts]) {
