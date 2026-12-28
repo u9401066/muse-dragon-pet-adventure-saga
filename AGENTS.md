@@ -179,6 +179,7 @@ pre-commit 的增量 edge case test 與 smoke test，速度優先、抓大放小
   - 上面三條，常見的寫法由 `tests/habits.smoke.ts` 自動擋；它看的是語法，不是每一種繞法都認得，照規矩寫還是自己的責任。
     舊的例外列在 `tests/habits.tsv`，只能變少。
   - 任務寫了「第幾天」，就在 `data/quest-days.tsv` 補一行，寫故事哪一頁、哪一句說是那一天。
+    「下了九天、十一年前」這種多久的，故事裡有寫一樣久就不必補；沒有才補。
 - Hook 壞掉或誤擋：先修 hook（屬不用問範圍），不要繞過；
   修不好就在 issue 回報並標記主人。
 
