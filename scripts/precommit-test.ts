@@ -24,8 +24,9 @@ interface Rule {
 }
 
 const RULES: Rule[] = [
-  { pattern: /^(assets\/map\/(relief080|route-depth)|src\/ui\/world\/(land\.|range|ridgeline|country|KingdomScene|riverbed|tarn))/, label: '山谷投影', tests: ['./assets/map/relief080/range.smoke.ts','./assets/map/route-depth/depth.smoke.ts'] },
+  { pattern: /^(assets\/map\/(relief080|route-depth)|src\/ui\/world\/(land\.|range|ridgeline|gorge|country|KingdomScene|riverbed|tarn))/, label: '山谷投影', tests: ['./assets/map/relief080/range.smoke.ts','./assets/map/route-depth/depth.smoke.ts'] },
   { pattern: /^(src\/ui\/(nature\/|cleft-posts|realm\.)|tests\/nature-comparisons)/, label: '沿途對照', tests: ['./tests/nature-comparisons.smoke.ts'] },
+  { pattern: /^(src\/(engine\/landform\/(channel|river)|ui\/world\/(land\.|gorge|fauna|country|riverbed))|assets\/map\/(fauna083|relief080)|tests\/(fauna|channel))/, label: '河段與野生動物', tests: ['./tests/fauna.smoke.ts','./tests/channel.smoke.ts'] },
   { pattern: /^(scripts\/ecology-grid|src\/(engine\/landform\/(ecology|streams|tributaries)|ui\/world\/(land\.|vegetation|riparian))|assets\/map\/road051|tests\/ecology)/, label: '沿路棲地', tests: ['./tests/ecology.smoke.ts','./assets/map/road051/road.smoke.ts'] },
   { pattern: /^(src\/(ui\/(RealmMap|Geography|AtlasProfile|PlaceFinder|place-index|ConfluenceSlip|WaterChart|pages|terrain-notes)|engine\/(realm|landform\/(hydrograph|network)))|assets\/(map\/atlas053|maps\/kingdom(-height)?\.webp)|tests\/realm-chart)/, label: '王國全圖', tests: ['./tests/place-index.smoke.ts','./tests/realm-chart.smoke.ts','./assets/map/atlas053/atlas.smoke.ts'] },
   { pattern: /^(src\/(engine\/(road-interactions|realm|landform\/haul)|ui\/realm|content\/maps\/kingdom)|assets\/(maps\/ways070|map\/roads074\/haul)|tests\/road-interactions)/, label: '沿路互動', tests: ['./tests/road-interactions.smoke.ts','./assets/map/roads074/haul.smoke.ts'] },

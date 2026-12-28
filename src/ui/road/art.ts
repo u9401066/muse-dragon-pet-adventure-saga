@@ -1,3 +1,8 @@
+import rangespring from '../../../assets/map/relief080/spring.webp';
+import rangewall from '../../../assets/map/relief080/wall.webp';
+import rangesilt from '../../../assets/map/relief080/silt.webp';
+import rangegravel from '../../../assets/map/relief080/gravel.webp';
+import rangecascade from '../../../assets/map/relief080/cascade.webp';
 import rangesnow from '../../../assets/map/relief080/snow.webp';
 import rangeslate from '../../../assets/map/relief080/slate.webp';
 import rangeforest from '../../../assets/map/relief080/forest.webp';
@@ -77,6 +82,7 @@ import tea from '../../../assets/map/millstone/tea.webp';
 import tideline from '../../../assets/map/millstone/tideline.webp';
 
 const FILES: Readonly<Record<string, string>> = {
+  'range-spring':rangespring, 'range-wall':rangewall, 'range-cascade':rangecascade, 'range-gravel':rangegravel, 'range-silt':rangesilt,
   'range-snow':rangesnow, 'range-slate':rangeslate, 'range-forest':rangeforest, 'range-ochre':rangeochre,
   footbridge, basalt, fir, 'stone-bridge': stoneBridge, 'rope-bridge': ropeBridge, 'boat-side': boatSide, whale, 'ground-cobble': groundCobble, 'ground-grass': groundGrass, 'ground-snow': groundSnow, 'ground-dirt': groundDirt, 'rock-a': rockA, 'rock-b': rockB, 'bld-old-beacon': bldOldBeacon, 'bld-stable': bldStable, 'prop-cart': propCart, 'prop-dorn-cart': propDornCart, 'prop-fishrack': propFishrack, 'prop-lamp-lit': propLampLit, 'prop-signpost': propSignpost, 'prop-haystack': propHaystack, 'prop-sheep-gray': propSheepGray, 'prop-stone-wall': propStoneWall, 'prop-driftwood': propDriftwood, 'prop-crate': propCrate, 'prop-anchor': propAnchor, 'prop-net': propNet, 'prop-bell': propBell, 'prop-big-scale': propBigScale, 'prop-dead-tree': propDeadTree, 'prop-well': propWell, 'prop-milestone': propMilestone, 'prop-boat-hull': propBoatHull, 'prop-letter-bag': propLetterBag, academy, 'bank-a': bankA, 'bank-b': bankB, beacon, binder, camphor, crag, cypress, dome, fern, 'fern-tree': fernTree, 'fir-snow': firSnow, fisher, grain, ivyinn, 'leopard-cat': leopardCat, lily, logs, mill, 'night-heron': nightHeron, otter, pots, quayinn, 'rain-tree': rainTree, reed, roots, rope, shipyard, 'snow-rock': snowRock, stores, taiwania, tea, tideline,
   ...ROAD, ...LANDMARK,

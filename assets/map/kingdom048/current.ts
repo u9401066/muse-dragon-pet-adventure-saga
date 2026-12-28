@@ -1,3 +1,4 @@
+import { ledgeIndex } from '../../../src/engine/landform/channel.ts';
 import { channels, creekHalf, outletChannel } from '../../../src/engine/landform/streams.ts';
 import { reachAt, streams } from '../../../src/engine/landform/river.ts';
 import { HALF, SCALE, sample, type Realm } from '../../../src/engine/realm.ts';
@@ -22,7 +23,7 @@ function sweep(world: Realm, block: Block, creek: boolean) {
   for (let i=first; i<end; i++) {
     const [a,b] = path[i-1]!, [u,v] = path[i]!;
     const len = hypot(u-a,v-b);
-    if (!len) continue;
+    if (!len || (!creek && Math.abs(i-.5-(ledgeIndex[line]??-9))<1.5)) continue;
     const x = (a+u)/2, y = (b+v)/2;
     // 退讓距離涵蓋浪頭的橫移、浪寬和沿流向走的全程。
     const pad = len/2 + half/SCALE;
@@ -36,10 +37,12 @@ function sweep(world: Realm, block: Block, creek: boolean) {
     const speed = section?.speed ?? (half/20);
     const foam = section ? min(1,section.slope*72) : .5;
     const run = min(44, len*SCALE*.9);
+    // 有碎石和沙洲時只在主槽起浪，浪尖不穿過兩岸或瀑布石階。
+    const core=section && !creek ? min(half*.74, 13+section.width*.34) : half;
     for (let k=0;k<(creek ? 1 : 2);k++) {
       const seed = sample(i,line,k+9);
-      const offset = half*(creek ? .42*(seed-.5) : (k ? 1 : -1)*(.07+.48*seed));
-      const radius = half*(.12+.2*sample(i,line,k+14));
+      const offset = core*(creek ? .42*(seed-.5) : (k ? 1 : -1)*(.07+.48*seed));
+      const radius = core*(.12+.2*sample(i,line,k+14));
       waves.push({x:x*SCALE-dy*offset, y:y*SCALE+dx*offset, dx,dy,radius,run,
         rate:min(1.6,(8+speed*11+foam*6)/run),phase:sample(i,line,k+18),foam});
     }

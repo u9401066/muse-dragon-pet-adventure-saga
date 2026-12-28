@@ -1,3 +1,6 @@
+import { outfall } from '../../engine/landform/channel.ts';
+import { cascades, riverEdge } from './gorge.ts';
+import { animalAt } from './fauna.ts';
 import { hillshade, escarpment, uphill, shelf, cleftRim } from './range.ts';
 import { cleftEnds, school, schoolGate, southGate } from '../../engine/landform/school.ts';
 import { byDitch, fieldCorner } from './field-corner.ts';
@@ -122,6 +125,8 @@ export class Ground {
       }
       if(h>50 && x/S>737 && x/S<759 && y/S>1069 && y/S<1090 &&
          cleftEnds.some(([u,v])=>abs(u-x/S)<3 && abs(y/S-v-.3)<3.6)) return;
+      // 雪線上的孤峰圖有平底，改由地磚連續岩脊和風積雪呈現。
+      if (/^(snow-rock|crag|basalt)$/.test(key) && habitatElevation(x/S,y/S)>2800 && this.art['range-snow']?.naturalWidth)return;
       h = nativeSpan(h,img.height);
       out.push({ key, x, y, h, w: (h * img.width) / img.height, flip });
     } };
@@ -166,15 +171,13 @@ export class Ground {
       if (verge < 0.45 + (tall / S) * 0.22 || t(3) > look.dense * (0.36 + this.belt(x, y)) || !this.realm.dryLand(u, v, 0.55)) return;
       put(key, x, y, tall, t(6) > 0.5);
     });
-    this.grid(X, Y, 330, halo, (x, y, t) => {
-      if (!mine(x, y) || t(3) > 0.4 || cultivated(fields, x, y)) return;
+    this.grid(X, Y, 238, halo, (x, y, t) => {
+      if (!mine(x, y) || t(3) > .65 || cultivated(fields, x, y)) return;
       const u = x / S, v = y / S, g = this.realm.ground(u, v);
       if ((g !== '.' && g !== 't') || this.realm.verge(u, v, 2) < 0.6 || !this.open(u, v, 0.5)) return;
-      const {wildlife} = vegetationAt(this.realm,u,v);
-      if (!wildlife.length || inCreek(u,v,.45) || !this.realm.dryLand(u,v,.45)) return;
-      const animal = wildlife[floor(t(4)*wildlife.length)]!;
-      if (animal === 'leopard-cat' && t(3) > .095) return;
-      put(animal, x, y, animal === 'night-heron' ? 32 : 36, t(5) > .5);
+      if(inCreek(u,v,.6) || !this.realm.dryLand(u,v,.6))return;
+      const a=animalAt(this.realm,u,v,t(4));
+      if(a)out.push({...a,x,y,flip:t(5)>.5});
     });
     // 百合從原圖單獨繪製，避免先縮進土面、坡度投影再縮放。每一塊最多幾叢。
     this.grid(X, Y, 106, halo, (x,y,t) => {
@@ -295,6 +298,29 @@ export class Ground {
     fieldCorner(g, this.layer, this.art, X, Y, TILE);
 
     yield;
+    // 積雪映出坡面的細紋，掩住零星崩積石的底緣。雪線附近按實際高程漸變。
+    if(near.some(w=>w[0]!>.76)){
+      const h=this.layer.getContext('2d')!;
+      h.save();h.resetTransform();h.clearRect(0,0,full,full);h.translate(PAD-X,PAD-Y);
+      spread((_,k)=>[0,0,0,min(1,max(0,(habitatElevation((X+(k%N-.5)*step)/S,(Y+(floor(k/N)-.5)*step)/S)-2600)/400))]);
+      h.globalCompositeOperation='source-over';place(h);
+      h.globalCompositeOperation='source-in';
+      h.fillStyle=texture('ground-snow','#e1e6ed');h.fillRect(x0,y0,full,full);h.restore();
+      g.save();g.globalAlpha=.68;g.drawImage(this.layer,x0,y0);g.restore();
+    }
+    if(near.some(w=>w[0]!>.76)) this.grid(X,Y,54,100,(x,y,t)=>{
+      const u=x/S,v=y/S, z=habitatElevation(u,v);
+      if(z<2640)return;
+      const strength=min(1,(z-2640)/300);
+      const w=18+30*t(5);
+      wash(x,y+2,w,16,'#667890',.22*strength);
+      wash(x,y-3,w,15,'#fafbfe',.42*strength);
+      if(t(4)<.22 && realm.verge(u,v,2)>.6){
+        const span=18+t(7)*29;
+        stamp('rock-b',x,y,span,.43*span,t(1)>.5);
+        wash(x-3,y-6,span,.25*span,'#f4fcff',.85*strength);
+      }
+    });
     if(hillshade(g,this.mask,realm,X,Y,TILE)) escarpment(g,this.mask,this.layer,this.art,X,Y,TILE);
     yield;
     this.grid(X,Y,116,150,(x,y,t)=>{
@@ -370,6 +396,12 @@ export class Ground {
       }
       this.along(channels,X,Y,17,(x,y,n,a,k)=>shallows(g,realm,wash,x,y,n,a,creekHalf[k]!*S));
     };
+    // 在岸邊裁掉伸入海中的河床，保留濁水散入海中的顏色。畫布隨這塊地磚獨立保存。
+    if(wet) {
+      g.save();
+      if(coast)g.clip(this.shore!,'evenodd');
+      else {g.beginPath();g.rect(0,0,0,0);g.clip();}
+    }
     // 支流水面先畫，接著讓主河覆蓋河口的岸線；保留長測線跨地磚的連續性。
     if (feeders.near(cx,cy,10)) {
       for(const [i,{half}] of tributaries.entries()){
@@ -388,10 +420,11 @@ export class Ground {
       // 深水用同寬的河段一起描，分塊繪製時只處理碰到畫面的線。
       const runs=new Map<number,Path2D>();
       for(const block of spans(realm.rivers,22)) {
+        if(block.line>=4)continue;
         if(block.right<X-90 || block.left>X+TILE+90 || block.bottom<Y-90 || block.top>Y+TILE+90) continue;
         const points=realm.rivers.lines[block.line]!;
         for(let j=block.first;j<block.end;j++) {
-          const a=points[j-1]!, b=points[j]!, section=block.line<4 ? reachAt(block.line,j-1) : undefined;
+          const a=points[j-1]!, b=points[j]!, section=reachAt(block.line,j-1);
           const width=section ? Math.min(104,Math.round((25+8*Math.sqrt(section.width))/4)*4) : 104;
           if(!runs.has(width)) runs.set(width,new Path2D());
           const path=runs.get(width)!;
@@ -399,15 +432,33 @@ export class Ground {
         }
       }
       for(const [width,path] of runs) {
-        line(path,'#16546933',width); line(path,'#155c7221',width*.74);
+        // 河槽窄時露出冷色深潭，寬緩段混入泥沙的橄欖色，湖面不套河道色。
+        const deep=width<64?'#12445996':width<84?'#13627579':'#415f5a48';
+        line(path,deep,width);line(path,'#155c7245',width*.67);
       }
       this.along(realm.rivers, X, Y, 22, (x, y, n) => { wash(x, y, 52, 38, sample(n, 6, 9) > 0.5 ? '#20617e' : '#a0d1b3', 0.24); });
       yield;
       this.along(realm.rivers,X,Y,20,(x,y,n,a,k,j)=>shallows(g,realm,wash,x,y,n,a,w/2,k===4,reachAt(k,j)?.slope));
+      yield;
+      this.along(realm.rivers,X,Y,20,(x,y,n,a,k,j)=>riverEdge(g,realm,this.art,wash,x,y,n,a,k,j));
       sourceBanks(g,realm,X,Y,TILE,this.art);
+      cascades(g,realm,X,Y,TILE,this.art,wash);
       if(tarn)this.ripples(g,X,Y,true);
     } else if (creek) { feeder(); }
     else if (realm.isMirrorLake(cx, cy) || onIsland(cx,cy)) { g.fillStyle = water; rect(); lakeGrain(); this.ripples(g, X, Y); }
+    if(wet) {
+      g.restore();
+      if(coast) {
+        for(const path of realm.rivers.lines.slice(0,3)){
+          const flow=outfall(realm,path);
+          if(flow && abs(flow[1][0]-cx)<11 && abs(flow[1][1]-cy)<11)mouth(g,flow,HALF.river,true);
+        }
+        for(const [k,path] of feeders.lines.entries()){
+          const flow=outfall(realm,path);
+          if(flow && abs(flow[1][0]-cx)<9 && abs(flow[1][1]-cy)<9)mouth(g,flow,tributaries[k]!.half,true);
+        }
+      }
+    }
     // 夜泳客的原畫帶著水紋，僅在低地大河水面露頭。留出橋面與渡船航線。
     if (realm.rivers.near(cx,cy,12)) this.grid(X,Y,150,64,(x,y,t)=>{
       if (t(3) > .32) return;
@@ -501,7 +552,7 @@ export class Ground {
 
   /** 沿著附近的折線每隔幾像素走一步；n 是全線的編號，換一塊也不會變 */
   private along(lines: Lines, X: number, Y: number, gap: number, draw: (x: number, y: number, n: number, angle: number, key: number, segment: number) => void): void {
-    const pad = lines === this.realm.roads ? 104 : 108;
+    const pad = lines === this.realm.rivers ? 176 : lines === this.realm.roads ? 104 : 108;
     // 多留一像素容納浮點誤差，入選後仍逐段用原條件判定。
     for (const block of spans(lines, gap)) {
       if (block.right < X - pad - 1 || block.left > X + TILE + pad + 1 || block.bottom < Y - pad - 1 || block.top > Y + TILE + pad + 1) continue;

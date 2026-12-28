@@ -589,6 +589,11 @@
 | `map/roads074/posts/cleft-pen.webp` | 環形谷瘦羊縫，谷裡的羊圈 | 620×359 WebP，透明背景 | 85452 | `ca489d92be0221f6c77fced6290c7160c0431d33ac5ce74625c22f69e5467580` | ImageGen、ImageMagick，原創寫實微縮 |
 | `map/roads074/posts/cleft-wall.webp` | 環形谷瘦羊縫，外口白色礦脈 | 1024×336 WebP | 46742 | `cefb914f229ffb9ecb280f6b327fde37ad4ab2cf17c3f9209567997bb414f261` | ImageGen、ImageMagick，原創寫實微縮 |
 | `map/roads074/posts/cleft-chisel.webp` | 環形谷瘦羊縫，內口岩鑿痕跡 | 1024×336 WebP | 48986 | `d1792ed7339745a534902b8ec9fcc8489e0c4c0c00498c473735d1d09890dcc4` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/relief080/cascade.webp` | 板岩岩檻、山蕨與跌水潭 | 512×341 WebP，透明背景 | 75638 | `f39a8451c6e1250d5edd8b17ca70c3b16f452e0195cb788c4e409ea0b21b4044` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/relief080/gravel.webp` | 溪流中游礫灘 | 330×90 WebP，透明背景 | 12860 | `ea8d76f300443e77a429e99a15be1c530b408c00da8c03b8afacd6a015452a5a` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/relief080/silt.webp` | 河川下游沙洲與漂流木 | 330×73 WebP，透明背景 | 7702 | `2ffc72ace98d14df5184b32ed35d42770f1ab6d2f94550afe4c55e1a37b0cbb2` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/relief080/wall.webp` | 山溪峽谷兩側的片岩和崩積石 | 238×714 WebP，透明背景 | 49454 | `89af04ff76b4cd07839f3abd52a716a1f2f8638ff509d37a7255eaee0c679511` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/relief080/spring.webp` | 源頭松樹、岩隙與細流 | 384×288 WebP，透明背景 | 52964 | `8fe141a48360304447b961e4f33e85783620cbb795a0c9a88eb6432f94297fa8` | ImageGen、ImageMagick，原創寫實微縮 |
 | `maps/depth/road-tower.webp` | 王國行走圖，路塔與塔院 | 512×640 WebP，透明背景 | 80918 | `1689cab68f2f3068d5c0c7eb84ffd25a4a0f6caef37350eb07030110547e4a06` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，路塔 |
 | `maps/stations/free-tea-a.webp` | 王國小站，奉茶亭，大陶壺與杯架 | 304×272 WebP，透明背景 | 27082 | `503330129e90cd848b81ce81275e670b5e9e843e7fb36544371cc0e427f7874f` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |
 | `maps/stations/free-tea-b.webp` | 王國小站，奉茶亭，倒茶圖案木牌 | 265×400 WebP，透明背景 | 39750 | `d9f1d5e8da0cabf303fa509e4158073ac45f1a15167da22a9d1076b33dc880cc` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |
@@ -6906,3 +6911,9 @@ OpenAI ImageGen 原創，Sharp 分切與編碼。六件鎧甲依序為正面、�
 | `map/party/caps/snowpass-helm.webp` | 晒麥草帽（正面、背面） | 192×96 WebP | 4904 | `fb36ad77f7205c9d05c07308c09afbf75be9c91cab36648cfa5c3be1e786f9c4` |
 | `map/party/caps/threshing-hat.webp` | 晒麥草帽（正面、背面） | 192×96 WebP | 6062 | `a8570411abc94649c9631170a4436d8034b8ef023bf9f3a2b76a8892065a35b0` |
 | `map/party/caps/tunnel-leather-helm.webp` | 坑道硬皮盔（正面、背面） | 192×96 WebP | 4626 | `b04b55d2f959f47b7111429db94f9e853166e800bcb7c56feb1354b18d74cec2` |
+| `map/fauna083/dipper.webp` | 王國野外 河烏 | 104×87 WebP，透明背景 | 4100 | `d14331b1be1333e2d1b8b7b3d7bf742cd10b7a096ff87474f2bf4a78222a698b` | OpenAI ImageGen 原創，ImageMagick 分切轉檔 |
+| `map/fauna083/egret.webp` | 王國野外 小白鷺 | 82×104 WebP，透明背景 | 4308 | `e8247364925c782ff469ac6836b158d203878085aa1b4099362f2f77ccc0891c` | OpenAI ImageGen 原創，ImageMagick 分切轉檔 |
+| `map/fauna083/kingfisher.webp` | 王國野外 翠鳥 | 104×85 WebP，透明背景 | 4842 | `a9973a3a99becf3f2d556c5195f0c315d92fac0deef127b316fe1ebe628d8ac9` | OpenAI ImageGen 原創，ImageMagick 分切轉檔 |
+| `map/fauna083/magpie.webp` | 王國野外 臺灣藍鵲 | 104×103 WebP，透明背景 | 4470 | `44bcb44237c33347d1607c85ac3389c1ac9e7c6e2a393c298d32bcc7e4b788fc` | OpenAI ImageGen 原創，ImageMagick 分切轉檔 |
+| `map/fauna083/mikado.webp` | 王國野外 帝雉 | 104×70 WebP，透明背景 | 3350 | `19359a9f3ea87ba816a6d19b7a632aee02e8d59b5da57da86f6a8a979eff7334` | OpenAI ImageGen 原創，ImageMagick 分切轉檔 |
+| `map/fauna083/muntjac.webp` | 王國野外 山羌 | 104×102 WebP，透明背景 | 5712 | `ca7dcbde052ff259fe026b5e9e64eaa00eb934ac240992dfd239ecc19f8e0d4d` | OpenAI ImageGen 原創，ImageMagick 分切轉檔 |

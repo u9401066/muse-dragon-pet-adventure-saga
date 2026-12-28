@@ -1,3 +1,4 @@
+import { outlook } from './ridgeline.ts';
 import { decks } from '../../../assets/map/crossings070/deck.ts';
 import { inkedCanvas, lettered, mapFont } from './lettering.ts';
 import { TownPaths } from '../../../assets/map/footpaths/paths.ts';
@@ -31,7 +32,8 @@ import scaleTable from '../../../assets/maps/stations/prop-widths.ts';
 import { NPC, STATION } from '../art-list.ts';
 import { landmarkOf, roadFile } from '../road/art.ts';
 import { loadImage } from './figures.ts';
-import { Ground, TILE, type Art } from './land.ts';
+import { Ground, TILE, type Art, type Growth } from './land.ts';
+import { animalArt, watchAnimal } from './fauna.ts';
 import { LAND_ART } from './land-art.ts';
 import { type Sheet, SHEETS } from './props.ts';
 import { footShade } from './walker.ts';
@@ -268,8 +270,30 @@ export class Country {
     const img = scene.add.image(i * TILE + TILE / 2, j * TILE + TILE / 2, id).setDepth(-10);
     this.tiles.set(key, img);
   }
+  private wildlife = new Map<string,Promise<HTMLImageElement>>();
+  private async inhabit(img:Image,shade:Image,g:Growth,url:string) {
+    const {scene,wildlife} = this, id = 'land-' + g.key;
+    if (!scene.textures.exists(id)) {
+      const job = wildlife.get(id) ?? loadImage(url);
+      wildlife.set(id,job);
+      const art = await job.catch(()=>null);
+      wildlife.delete(id);
+      if (!art || this.gone || !img.active) return;
+      if (!scene.textures.exists(id)) {
+        scene.textures.addImage(id,art);
+        this.own(id,true);
+      }
+    }
+    const release = this.local.use(id);
+    img.setTexture(id).setOrigin(.5,g.key==='magpie' ? .67 : .97)
+      .setFlipX(g.flip).setDisplaySize(g.w,g.h).setVisible(true);
+    shade.setVisible(true);
+    if (release) img.once('destroy',release);
+    if (!this.still) img.setData('sway',watchAnimal(img,shade,g.key));
+  }
   private plant = (key: string): void => {
     const [i, j] = key.split('/').map(Number) as [number, number], { scene } = this;
+    const shades:Image[] = [];
     const growth = this.layout.get(key, () => {
       const nearby = this.fixtures.filter(f => Math.abs(f.x-(i+.5)*TILE) < TILE/2 + 540 && Math.abs(f.y-(j+.5)*TILE) < TILE/2 + 330);
       return this.ground.scatter(i, j).filter(g => {
@@ -280,15 +304,22 @@ export class Country {
         return lowPlant(g.key) || roomyWithoutRoad(this.realm, g.x, g.y, g.w * .86, g.h * .92);
       });
     }).map((g) => {
-      const tree = scene.add.image(g.x, g.y - this.relief.lift(g.x, g.y), `land-${g.key}`).setOrigin(0.5, 0.97).setDepth(g.y).setFlipX(g.flip).setDisplaySize(g.w, g.h);
+      const url = animalArt[g.key], y = g.y - this.relief.lift(g.x,g.y);
+      if (url) {
+        const animal = scene.add.image(g.x,y,'__WHITE').setDepth(g.y).setVisible(false);
+        const shade = footShade(scene,g.w*.75).setPosition(g.x,y).setDepth(-5).setAlpha(.8).setVisible(false);
+        shades.push(shade);
+        void this.inhabit(animal,shade,g,url);
+        return animal;
+      }
+      const tree = scene.add.image(g.x, y, `land-${g.key}`).setOrigin(0.5, 0.97).setDepth(g.y).setFlipX(g.flip).setDisplaySize(g.w, g.h);
       if (lowPlant(g.key)) return tree.setDepth(-6);
+      shades.push(footShade(scene,g.w*.8).setPosition(g.x,y-2).setDepth(-5).setAlpha(.8));
       tree.setData('sway', /camphor|cypress|fern|rain|taiwania|fir/.test(g.key) ? sample(Math.round(g.x), Math.round(g.y), 3) * 6 : null);
       if (g.h > 52 && reliefWeight(this.realm, g.x, g.y) > .1) this.shadows.track(tree, 'tree');
       return tree;
     });
-    // 樹根的影子貼在地上
-    for (const t of [...growth]) if (t.depth >= 0) growth.push(footShade(scene, t.displayWidth * 0.8).setPosition(t.x, t.y - 2).setDepth(-5).setAlpha(0.8));
-    this.groves.set(key, growth);
+    this.groves.set(key, growth.concat(shades));
   };
   private drop(key: string): void {
     const t = this.tiles.get(key); if (!t) return;
@@ -438,10 +469,21 @@ export class Country {
       const home = f.key === 'relief-castle' ? f.y - 164 : nameTop(f, img);
       name.y = !covers(party, name, home, name.y === home ? 0 : 6) ? home : f.gate ? home - 96 : f.y - img.displayHeight - name.displayHeight;
     }
+    // 與遠景共用同一條霧帶。樹根進入天際時，樹石、鳥獸、腳影和投影一同退到山後。
+    const veil=outlook(view.centerX/S,view.centerY/S).weight;
+    const sky=Math.min(.365*view.height,310);
     for (const trees of this.groves.values()) for (const g of trees) {
+      if(g.depth===-6)continue;
+      const distance=sky>0?(g.y-view.y)/sky:1;
+      const alpha=veil && distance<1 ? 1-veil*smooth((1-distance)/.44) : 1;
+      if(g.depth===-5){g.alpha=.8*alpha;continue;}
       if (g.depth < 0) continue;
-      this.sight.check(g); const sway = g.getData('sway') as number | null;
-      if (!this.still && sway !== null) g.setRotation(Math.sin(time / 1300 + sway) * 0.011);
+      if(g.alpha!==alpha)g.setAlpha(alpha);
+      this.sight.check(g);
+      if (this.still || !g.visible) continue;
+      const sway = g.getData('sway');
+      if (typeof sway === 'function') sway(time);
+      else if (typeof sway === 'number') g.setRotation(Math.sin(time / 1300 + sway) * 0.011);
     }
     for (const { img } of this.built.values()) if (img.depth>=0) this.sight.check(img);
     this.sight.paint();

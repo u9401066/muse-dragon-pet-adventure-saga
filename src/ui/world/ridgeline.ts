@@ -43,8 +43,8 @@ export function ridgeline(scene:Phaser.Scene, r:Realm, art:Art, still:boolean) {
     tick=0;
     if(!tex){
       tex=scene.textures.createCanvas(key,512,192)!;
-      // 在地面和橋之間，人物、樹、路標、建物與晝夜色層永遠在前。
-      view=scene.add.image(0,0,key).setOrigin(0).setScrollFactor(0).setDepth(-9);
+      // 讓遠方碎石與芒草隱入霧裡，人物、樹、路標、建物與晝夜色層永遠在前。
+      view=scene.add.image(0,0,key).setOrigin(0).setScrollFactor(0).setDepth(-5.5);
     }
     const left=X-w/2, top=Y-H/2;
     view.setVisible(true).setPosition((cam.width-w)/2,(cam.height-H)/2).setDisplaySize(w,h).setAlpha(weight*.94);
@@ -57,11 +57,11 @@ export function ridgeline(scene:Phaser.Scene, r:Realm, art:Art, still:boolean) {
 
     // 越遠的稜線，同一段路在畫面上移動得越短。兩個相鄰緯帶交疊，換岩色時不跳格。
     for(let layer=0;layer<3;layer++){
-      const scale=[.13,.29,.54][layer]!, shift=quiet?0:X*scale;
+      const scale=[.13,.29,.54][layer]!, shift=still?0:X*scale;
       const step=145+layer*56, north=y-[48,25,11][layer]!;
       for(let i=Math.floor((shift-w/2)/step)-1;i<=Math.ceil((shift+w/2)/step)+1;i++){
         const u=(i*step+(sample(i,layer,401)-.5)*step*.55);
-        const a=quiet?x+u/S/scale:u/S/scale;
+        const a=still?x+u/S/scale:u/S/scale;
         const rise=Math.tanh((metres(a,north)-z)/930);
         const size=h*(.34+.067*layer+.15*rise+.14*sample(i,layer,411));
         const foot=h*(.58+.22*layer+.055*sample(i,layer,412));
@@ -81,7 +81,7 @@ export function ridgeline(scene:Phaser.Scene, r:Realm, art:Art, still:boolean) {
         g.fillStyle=layer?'#91b4be50':'#acc8d699';
         g.fillRect(0,0,w,h);
       }
-      const drift=(quiet?0:clock*(5+layer*2))-shift;
+      const drift=clock*(5+layer*2)-shift;
       for(let i=Math.floor(-drift/67)-3;i<(w-drift)/67+3;i++){
         g.save();
         g.translate(i*67+drift,h*(.49+layer*.18+.1*sample(i,layer,28)));

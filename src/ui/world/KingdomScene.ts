@@ -1,3 +1,4 @@
+import { spray } from './gorge.ts';
 import { TerrainAudio } from '../audio-terrain.ts';
 import { ridgeline } from './ridgeline.ts';
 import { nearestMark, nearestPlace, nearestSpot } from '../../engine/road-interactions.ts';
@@ -269,6 +270,7 @@ export class KingdomScene extends Phaser.Scene {
         if (foam>.4) g.moveTo(x-5*dx,y-5*dy).lineTo(x+.86*u-7*dx,y+.86*v-7*dy);
         g.strokePath();
       });
+      spray(g,realm,view,t);
     }
     const [color, wind, fall, size] = AIR[this.biome]!, W = view.width + 20, H = view.height + 20, wrap = (v: number, from: number, len: number) => v - Math.floor((v - from) / len) * len;
     for (let i = 0; i < 26; i++) {

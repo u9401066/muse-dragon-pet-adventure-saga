@@ -145,7 +145,7 @@ export function mouth(g:CanvasRenderingContext2D, path:readonly (readonly [numbe
 // 主河線只從能辨識出河槽的地方畫起。把圓形筆端藏進岩腳，讓上游水從礫石間露出。
 // 第四條是分汊，第五條是湖岸。兩者沿用原來的匯流與岸線。
 export function sourceBanks(g:Paint,r:Realm,X:number,Y:number,tile:number,art:Art){
-  const radius=HALF.river*S, pad=radius+100;
+  const radius=HALF.river*S, pad=radius+116;
   for(let k=0;k<3;k++){
     const channel=r.rivers.lines[k];
     if(!channel?.[1])continue;
@@ -154,6 +154,15 @@ export function sourceBanks(g:Paint,r:Realm,X:number,Y:number,tile:number,art:Ar
     if(x<X-pad||x>X+tile+pad||y<Y-pad||y>Y+tile+pad)continue;
     if(r.verge(u,v,5)<pad/S||r.bridges.some(({at})=>Math.hypot(at[0]-u,at[1]-v)<5))continue;
     const upstream=Math.atan2(v-b,u-a);
+    const spring=art['range-spring'];
+    if(spring?.naturalWidth) {
+      const w=k===0?204:k===1?174:188;
+      g.save();g.translate(x,y);g.rotate((Math.atan2(b-v,a-u)-PI/2)*.45);
+      g.scale(k===2?-1:1,1);
+      g.drawImage(spring,-w*.5,-w*.56,w,w*.75);
+      g.restore();
+      continue;
+    }
     g.save();g.translate(x,y);
     const stones:{px:number;py:number;w:number;key:string}[]=[];
     for(let i=-12;i<=12;i++){
