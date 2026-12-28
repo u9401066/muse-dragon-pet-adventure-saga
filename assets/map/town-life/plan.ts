@@ -7,6 +7,7 @@ import { plotObject } from '../../../src/engine/plots.ts';
 import { sites } from './clearance.ts';
 import { plan, positions } from '../after049/plan.ts';
 import { pieces } from '../route-depth/banks.ts';
+import { plotsOf } from '../streets/index.ts';
 import type { Setting, Trade } from './atlas.ts';
 
 // 先找有關聯的店面，再退往相鄰的院子。數字是為地圖中不同區位保留的第二選擇。
@@ -74,6 +75,8 @@ export function choose(zone:Zone) {
   }));
   const returns = positions(zone,null,(plan[zone.id]??[]).map(a=>a.after??zone.story));
   const keep = [...halos,...returns.map(o=>({...o,height:o.width+6}))];
+  // 背景房屋的門前也要空著，不堆東西
+  const porch = plotsOf(zone.id);
   const chosen: Setting[] = [], memo = new Map<number,ReturnType<typeof sites>>();
   for (const part of briefs[zone.id]!.split(' ')) {
     const [kind, home] = part.split(':') as [Trade,string];
@@ -91,6 +94,7 @@ export function choose(zone:Zone) {
         if (old.some(([u,v,n])=>gap(u,v,n)<36) ||
             gates.some(g=>gap(g.x,g.y,0)<56) ||
             chosen.some(([k,u,v,n])=>gap(u,v,n)<(kind===k?210:60))) continue;
+        if ([-size/2,0,size/2].some(dx=>porch.has(`${Math.floor((x+dx)/TILE)},${Math.floor((y-2)/TILE)}`))) continue;
         const d = Math.hypot(x-mx, y-my);
         // 太遠就捨棄。讓晒網架留在漁戶附近，別搬到城的另一頭。
         if (d>365) continue;

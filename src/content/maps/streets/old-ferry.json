@@ -1,12 +1,25 @@
 {
   "zone": "old-ferry",
+  "lots": [[15,4],[16,4],[14,5],[15,5],[16,5],[25,4],[27,4],[25,5],[26,5],[27,5],[28,13],[29,13],[30,13],[28,14],[29,14],[30,14],[3,14],[3,15],[4,15],[3,16],[4,16],[7,14],[8,14],[7,15],[8,15],[7,16],[8,16],[25,25],[26,25],[27,25],[25,26],[26,26],[27,26]],
   "houses": [
-    {"art":"river/side-b","at":[13,-2],"flip":true},
-    {"art":"river/empty-a","at":[16,0]},
-    {"art":"river/side-b","at":[22,-1],"flip":true},
-    {"art":"river/side-a","at":[27,-1]},
-    {"art":"river/shed","at":[23,30]},
-    {"art":"river/empty-b","at":[14,31]}
+    {"art":"river/empty-a","at":[13,-1],"flip":true},
+    {"art":"river/front-b","at":[25,-1]},
+    {"art":"river/empty-a","at":[5,0]},
+    {"art":"river/front-d","at":[18,0]},
+    {"art":"river/empty-b","at":[21,0]},
+    {"art":"river/barn-a","at":[14,4]},
+    {"art":"river/empty-a","at":[25,4]},
+    {"art":"river/ruin-b","at":[28,13]},
+    {"art":"river/shed","at":[0,15],"flip":true},
+    {"art":"river/side-a","at":[3,14]},
+    {"art":"river/side-b","at":[7,14]},
+    {"art":"river/empty-b","at":[-1,21]},
+    {"art":"river/empty-b","at":[25,25]},
+    {"art":"river/empty-a","at":[17,30],"flip":true},
+    {"art":"river/shed","at":[25,30]},
+    {"art":"river/front-c","at":[8,31]},
+    {"art":"river/front-a","at":[14,31]},
+    {"art":"river/front-d","at":[27,31]}
   ],
   "folk": [],
   "groups": []

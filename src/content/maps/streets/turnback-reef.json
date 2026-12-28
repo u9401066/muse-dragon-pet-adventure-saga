@@ -1,11 +1,20 @@
 {
   "zone": "turnback-reef",
+  "lots": [[5,4],[6,4],[7,4],[5,5],[6,5],[7,5]],
   "houses": [
+    {"art":"bay/side-b","at":[11,-2],"flip":true},
     {"art":"bay/side-a","at":[18,-2]},
+    {"art":"bay/side-b","at":[20,-2],"flip":true},
     {"art":"bay/empty-a","at":[3,0]},
     {"art":"bay/side-b","at":[6,-1],"flip":true},
-    {"art":"bay/shed","at":[25,0]},
+    {"art":"bay/side-a","at":[8,-1]},
+    {"art":"bay/side-b","at":[23,-1]},
+    {"art":"bay/side-a","at":[25,-1]},
     {"art":"bay/side-b","at":[27,-1]},
+    {"art":"bay/side-a","at":[29,0]},
+    {"art":"bay/shed","at":[0,2],"flip":true},
+    {"art":"bay/barn-b","at":[5,4]},
+    {"art":"bay/shed","at":[-1,10]},
     {"art":"bay/front-a","at":[28,11]},
     {"art":"bay/side-a","at":[31,10]}
   ],

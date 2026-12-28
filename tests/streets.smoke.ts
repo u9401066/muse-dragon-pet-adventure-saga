@@ -1,16 +1,16 @@
 import { expect, test } from 'bun:test';
 import { drawn, faceOf, hasArt, sourcesOf } from '../assets/map/streets/catalog.ts';
-import { cleared, streetKeys } from '../assets/map/streets/index.ts';
+import { cleared, streetKeys, streetOf } from '../assets/map/streets/index.ts';
 import { sceneryKeys } from '../assets/map/millstone/scenery.ts';
 import { readFileSync } from 'node:fs';
 import { touched } from '../scripts/scope.ts';
-import { arrange, keepOf, written } from '../scripts/streets.ts';
+import { arrange, detours, keepOf, strides, written, yardKeep } from '../scripts/streets.ts';
 import { dimensions } from '../scripts/webp.ts';
 import { files as streetFiles } from '../src/content/maps/streets/index.ts';
 import { files as mapFiles } from '../src/content/maps/index.ts';
 import { streetSchema, zoneSchema } from '../src/content/schema.ts';
-import { isBlocked, TILE } from '../src/engine/map.ts';
-import { about, cellsOf, COMPANIES, CROWD, faults, homesSeen, inside, kindOf, mayBuild, peopleIn, PLANS, porchOf, spareOf, touching } from '../src/engine/streets.ts';
+import { isBlocked, reachable, safePosition, TILE } from '../src/engine/map.ts';
+import { about, before, cellsOf, COMPANIES, CROWD, faults, homesSeen, inside, inView, kindOf, mayBuild, peopleIn, PLANS, porchOf, spareOf, touching, yardFaults, type Cell } from '../src/engine/streets.ts';
 import { cut } from '../src/ui/world/board.ts';
 
 const zones = new Map(mapFiles.map((f) => zoneSchema.parse(f)).map((z) => [z.id, z]));
@@ -31,9 +31,54 @@ test('間數照 docs/world-scale.md 與 docs/town-renewal.md 的表', () => {
   const count = Object.fromEntries(streets.map((s) => [s.zone, homesSeen(zones.get(s.zone)!, s.houses)]));
   expect(count).toEqual({
     millstone: 37, everlight: 60, 'everlight-market': 32, 'everlight-eastgate': 32, 'everlight-oldwall': 26, 'lamp-harbor-quay': 36, 'lamp-harbor-hill': 29,
-    'three-lamps-harbor': 20, 'north-store': 40, greyford: 40, 'seven-wells': 30, 'crossroads-inn': 10, 'cloud-pasture': 9, 'east-post': 9, 'old-ferry': 8, 'late-pear': 14, 'parchment-mill': 11, 'sealed-library': 6, 'silent-granary': 9, 'turnback-reef': 11,
+    'three-lamps-harbor': 27, 'north-store': 40, greyford: 40, 'seven-wells': 35, 'crossroads-inn': 12, 'cloud-pasture': 15, 'east-post': 9, 'old-ferry': 19, 'late-pear': 16, 'parchment-mill': 17, 'sealed-library': 6, 'silent-granary': 9, 'turnback-reef': 18,
     'tide-tower': 12, 'road-tower': 8, 'book-tower': 9, 'scale-tower': 10, 'star-tower': 14, 'everlight-tower': 12, 'tower-square': 12,
+    'east-bridge': 7, 'thunder-cliff': 6, 'pear-pass': 5, 'chime-watch': 6,
   });
+  // 雲上牧場是七戶人家：看起來有人住的不可以超過七間，其他都是羊舍和柴草棚
+  const pasture = zones.get('cloud-pasture')!, homes = (art: string) => !/\/(barn|ruin|empty)-/.test(art);
+  expect(pasture.objects.filter((o) => o.kind === 'building' && o.id !== 'barn').length + streetOf('cloud-pasture').houses.filter((h) => homes(h.art)).length).toBe(7);
+  // 從前有人的荒野只有空屋和破屋
+  for (const id of ['east-bridge', 'thunder-cliff', 'pear-pass', 'chime-watch']) expect(streetOf(id).houses.filter((h) => homes(h.art))).toEqual([]);
+  expect(streets.some((s) => s.zone === 'evening-bell')).toBe(false);
+});
+
+const stands = (id: string): Cell[] => [...reachable(zones.get(id)!)].map((k) => k.split(',').map(Number) as [number, number]);
+
+test('一個手機畫面平均看得到的間數到達目標', () => {
+  for (const [id, { each }] of Object.entries(PLANS)) if (each) expect(inView(zones.get(id)!, streetOf(id).houses, stands(id)).mean, id).toBeGreaterThanOrEqual(each);
+  // 回頭礁南半張是退潮才走得到的礁石，不能蓋房子；只算村子那一半
+  const reef = stands('turnback-reef').filter(([, r]) => r < 18);
+  expect(inView(zones.get('turnback-reef')!, streetOf('turnback-reef').houses, reef).mean).toBeGreaterThanOrEqual(2);
+});
+
+test('蓋在草地上的房子留著走道，任務都走得到，也不會多繞遠路', () => {
+  let yards = 0;
+  for (const { zone: id, houses, lots = [] } of streets) {
+    const zone = zones.get(id)!, bare = before(zone, lots), cut = new Set(lots.map((c) => c.join())), mine = houses.filter((h) => [...cellsOf(h)].some((c) => cut.has(c.join())));
+    yards += mine.length;
+    // 地圖和街景兩份資料要對得起來：記下的每一格都是擋路的 T，也都有房子
+    expect(lots.filter(([c, r]) => zone.rows[r]?.[c] !== 'T')).toEqual([]);
+    expect(lots.length).toBe(mine.flatMap((h) => [...cellsOf(h)]).filter((c) => cut.has(c.join())).length);
+    if (!mine.length) continue;
+    const free = reachable(bare);
+    expect(yardFaults(bare, mine, houses, free, yardKeep(bare)), id).toEqual([]);
+    expect(reachable(zone).size, id).toBe(free.size - lots.length);
+    expect(detours(strides(bare), strides(zone)), id).toEqual([]);
+  }
+  expect(yards).toBeGreaterThan(20);
+});
+
+test('舊存檔停在後來蓋了房子的格子上，會移到旁邊走得到的地方', () => {
+  for (const { zone: id, lots = [] } of streets) {
+    const zone = zones.get(id)!, here = reachable(zone);
+    for (const [c, r] of lots) for (const [dx, dy] of [[0.5, 0.5], [0.1, 0.9], [0.9, 0.1]] as const) {
+      const [x, y] = safePosition(zone, [(c + dx) * TILE, (r + dy) * TILE]);
+      expect(here.has(`${Math.floor(x / TILE)},${Math.floor(y / TILE)}`), `${id} ${c},${r}`).toBe(true);
+      expect(isBlocked(zone, Math.floor(x / TILE), Math.floor(y / TILE))).toBe(false);
+      expect(Math.hypot(x / TILE - c - dx, y / TILE - r - dy), `${id} ${c},${r}`).toBeLessThan(2.6);
+    }
+  }
 });
 
 test('同一塊地在不同年級是兩張地圖，房子要一模一樣', () => {
@@ -95,7 +140,7 @@ test('路人不擋路、不佔任務位置，同一組只出現一次，早晚�
     expect([out(22).stalls, out(12, true).stalls]).toEqual([0, 0]);
   }
   // 白掉的塔、沒醒的村子、沒有人住的地方，街上不可以多出人來
-  for (const id of ['everlight-tower', 'tower-square', 'late-pear', 'greyford', 'silent-granary', 'old-ferry', 'sealed-library', 'turnback-reef']) expect(peopleIn(streets.find((s) => s.zone === id)!)).toBe(0);
+  for (const id of ['everlight-tower', 'tower-square', 'late-pear', 'greyford', 'silent-granary', 'old-ferry', 'sealed-library', 'turnback-reef', 'east-bridge', 'thunder-cliff', 'pear-pass', 'chime-watch']) expect(peopleIn(streets.find((s) => s.zone === id)!)).toBe(0);
 });
 
 test('每個地區都排得出來，結果每次相同，不蓋在水上、路上或出城的路旁', () => {
@@ -105,6 +150,8 @@ test('每個地區都排得出來，結果每次相同，不蓋在水上、路�
     expect(streetSchema.parse(JSON.parse(written(once)))).toEqual(once);
     expect(faults(zone, once.houses, keepOf(zone))).toEqual([]);
     expect([...once.houses, ...once.groups].filter((h) => !hasArt(h.art))).toEqual([]);
+    // 重排一次，草地要還原成同樣的格子
+    expect(once.lots ?? []).toEqual(streetOf(id).lots ?? []);
     const goal = PLANS[id]!.goal;
     if (goal) expect(homesSeen(zone, once.houses)).toBe(goal);
   }

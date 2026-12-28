@@ -10,6 +10,8 @@ import { city } from './city/sheet.ts';
 import { common } from './common/sheet.ts';
 import { ridge } from './ridge/sheet.ts';
 import houseA from '../house-a.webp';
+import ruinA from './ruin/a.webp';
+import ruinB from './ruin/b.webp';
 import type { Sheet } from '../../../src/ui/world/props.ts';
 
 /** sheet.ts 的一筆：佔幾格、腳底在圖高的比例、縮放。門窗已經關著、顏色已經淡一點，直接貼上去 */
@@ -40,11 +42,15 @@ const region = (id: string, front: readonly [string, string, string, string], si
     [name('wall-a')]: one(walls[0], { k: 1.5 }), [name('wall-b')]: one(walls[1], { k: 1.45 }),
   };
 };
+/** 不住人的房子：羊舍、船屋、柴草棚；破屋是現有的圖改的（scripts/art/ruins.py）。各區共用 */
+const wild = (id: string, barn: Piece[], shed = 'street-ridge/shed'): Record<string, Piece[]> => ({ [`${id}/barn-a`]: barn, [`${id}/barn-b`]: one(shed, { k: 1.35 }), [`${id}/ruin-a`]: one('street-ruin-a'), [`${id}/ruin-b`]: one('street-ruin-b') });
+const byre = one(stable, { k: 0.9 });
 export const borrowed: Readonly<Record<string, readonly Piece[]>> = {
   ...region('wood', [binder, ivy, scribe, slate], [vacant, home], [vacant, long], stable),
   ...region('wind', [thatch, vacant, long, slate], [thatch, vacant], [vacant, slate], store),
-  ...region('river', [thatch, rose, long, slate], [rose, thatch], [vacant, slate], stable),
+  ...region('river', [thatch, rose, long, slate], [rose, thatch], [vacant, 'street-ridge/empty-b'], stable),
   ...region('bay', [quay, fisher, long, slate], [fisher, quay], [vacant, fisher], stable),
+  ...wild('ridge', byre), ...wild('wood', byre, 'street-city/shed'), ...wild('wind', byre), ...wild('river', byre), ...wild('bay', one('town-shipyard', { k: 0.85 })),
   // 銀脊山脈的雪天版還沒有圖。借積雪的石屋、穀倉和圓頂屋
   'ridge/front-a-snow': one(cottage), 'ridge/front-b-snow': one(barn), 'ridge/front-c-snow': one(dome), 'ridge/front-d-snow': one(cottage, { flip: true }),
   'ridge/side-a-snow': one(cottage, { k: 0.8 }), 'ridge/side-b-snow': one(dome, { k: 0.8, flip: true }), 'ridge/empty-a-snow': one(barn), 'ridge/empty-b-snow': one(barn, { flip: true }),
@@ -59,5 +65,6 @@ export const sourcesOf = (codes: Iterable<string>): string[] => [...new Set([...
 /** 登記成地圖立牌，跟著地區的圖包走 */
 export const streetSheets: Record<string, Sheet> = {
   [long]: { url: houseA, scale: 0.157, foot: 0.985 },
+  'street-ruin-a': { url: ruinA, scale: 0.5 }, 'street-ruin-b': { url: ruinB, scale: 0.5 },
   ...Object.fromEntries(Object.entries(drawn).map(([code, { url, foot, scale }]) => [`street-${code}`, { url, foot, scale }])),
 };

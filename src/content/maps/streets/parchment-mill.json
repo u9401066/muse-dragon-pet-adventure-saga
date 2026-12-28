@@ -1,9 +1,17 @@
 {
   "zone": "parchment-mill",
+  "lots": [[23,9],[24,9],[23,10],[24,10],[23,11],[24,11],[4,24],[5,24],[6,24],[4,25],[5,25],[6,25]],
   "houses": [
+    {"art":"wood/side-a","at":[4,-1],"flip":true},
+    {"art":"wood/side-b","at":[6,-1],"flip":true},
+    {"art":"wood/side-b","at":[10,-1]},
+    {"art":"wood/front-a","at":[12,0]},
     {"art":"wood/side-b","at":[18,0]},
+    {"art":"wood/side-a","at":[23,9]},
     {"art":"wood/empty-a","at":[0,18],"flip":true},
     {"art":"wood/shed","at":[29,18]},
+    {"art":"wood/front-b","at":[4,24]},
+    {"art":"wood/wall-b","at":[9,29]},
     {"art":"wood/front-c","at":[12,28]},
     {"art":"wood/side-a","at":[18,27]},
     {"art":"wood/front-d","at":[25,28]},
@@ -13,10 +21,10 @@
     {"look":"flax","at":[16,6],"path":[[16,13],[16,3]]},
     {"look":"apron","at":[7,9],"path":[[11,9]]},
     {"look":"indigo","at":[15,15],"path":[[15,8],[21,15]]},
-    {"look":"apron","at":[24,12],"path":[[22,12]]}
+    {"look":"apron","at":[21,22],"path":[[15,22]]}
   ],
   "groups": [
-    {"art":"common/folk-09","at":[22,11],"flip":true},
-    {"art":"common/folk-10","at":[7,12]}
+    {"art":"common/folk-09","at":[21,21],"flip":true},
+    {"art":"common/folk-10","at":[17,7],"flip":true}
   ]
 }

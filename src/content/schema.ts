@@ -762,6 +762,8 @@ export type RoadTrace = z.infer<typeof roadTraceSchema>;
 const spot = z.tuple([z.number().int(), z.number().int()]);
 export const streetSchema = z.object({
   zone: z.string().min(1),
+  /** 蓋在空草地上的房子佔的格子。地圖上已經改成 T；重排時照這裡還原成草地 */
+  lots: z.array(spot).optional(),
   houses: z.array(z.object({
     /** 要在文件或回報裡指名某一間時才寫 */
     id: z.string().regex(/^[a-z0-9-]+$/).optional(),

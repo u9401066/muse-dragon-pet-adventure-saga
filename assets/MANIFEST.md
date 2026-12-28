@@ -6589,6 +6589,8 @@
 | `map/streets/ridge/field-b.webp` | 銀脊山脈郊外 | 384×288 WebP | 63146 | `c203beeececbb250184103f53caf24f8e75e2d4438520ccc9e12187a8b3611e6` | OpenAI ImageGen 原創，提示詞見 [街景 ridge-land](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
 | `map/streets/ridge/field-c.webp` | 銀脊山脈郊外 | 384×288 WebP | 68012 | `e1c0b7b5ba207b5d17e2fe7b39d42c6c53bd4b8bdcee8737e54623f6b5520d36` | OpenAI ImageGen 原創，提示詞見 [街景 ridge-land](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
 | `map/streets/ridge/far.webp` | 銀脊山脈村落遠景 | 1152×206 WebP | 107126 | `8b7d1b1a8ff0545ad9974e93110b4dfd5a3fd61bcef66e61ecfff08c216c9371` | OpenAI ImageGen 原創，提示詞見 [街景 ridge-land](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/ruin/a.webp` | 破屋：塌了二樓的石屋（暫用） | 288×157 WebP，透明背景 | 23164 | `64ae4573df1bd956b5bd40ebfd3fc2132d742ca5987c8e88116a09dbdbc1d9b3` | 自製，由 `map/streets/ridge/empty-a.webp` 去掉屋頂和二樓，加上 `map/millstone/fern.webp`，做法見 `scripts/art/ruins.py`。Codex 的正式圖到了就換掉 |
+| `map/streets/ruin/b.webp` | 破屋：只剩一角的石牆（暫用） | 283×214 WebP，透明背景 | 25522 | `ee9fd7a5a09e4757f6a3f61156e816d3a55e7db5b68e89eda3c56ab27302c08c` | 自製，由 `map/old-city/ruin-wall.webp` 去掉搬石車，留下左邊那一段，做法見 `scripts/art/ruins.py`。Codex 的正式圖到了就換掉 |
 | `map/wheel055/rain0.webp` | 街道一邊是乾的，另一邊的石板上還積著水。 | 640×320 WebP | 54352 | `a4e60c94902293ae89c0e60da04155f85de1daeb243d90f5fb5dd4a7c71c82a5` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
 | `map/wheel055/rain1.webp` | 屋簷下的靴子一雙挨著一雙，鞋尖都朝著街。 | 640×320 WebP | 45296 | `108801a96ca3964c6b984f63ac3c5e94a8812806b2c760566494c3ca25cabd19` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
 | `map/wheel055/blue0.webp` | 三隻長尾藍鵲排成一列，飛過溪谷。 | 640×320 WebP | 51570 | `e6fc80a3dae8a43c69f4bca38e48f48e11d45316ee6496d80c935cec71da838f` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |

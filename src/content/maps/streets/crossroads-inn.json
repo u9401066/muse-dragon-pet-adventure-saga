@@ -5,6 +5,8 @@
     {"art":"wood/side-b","at":[14,-2]},
     {"art":"wood/side-b","at":[1,-1]},
     {"art":"wood/empty-a","at":[7,0]},
+    {"art":"wood/front-b","at":[20,0],"flip":true},
+    {"art":"wood/front-b","at":[-2,17]},
     {"art":"wood/shed","at":[8,22]},
     {"art":"wood/front-c","at":[12,22]},
     {"art":"wood/side-a","at":[15,21]}

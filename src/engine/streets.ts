@@ -18,6 +18,8 @@ export const KINDS: Readonly<Record<string, Kind>> = {
   row: { size: [6, 2], homes: 3, tall: 4 }, back: { size: [8, 2], homes: 3, tall: 4 },
   empty: { size: [3, 2], homes: 1, tall: 4 }, shed: { size: [2, 2], homes: 0, tall: 2 },
   alley: { size: [2, 2], homes: 0, tall: 3 }, wall: { size: [3, 1], homes: 0, tall: 1 },
+  // 不住人的房子：羊舍、倉房、空哨所；ruin 是屋頂塌掉的舊屋。都算看得到的一間
+  barn: { size: [3, 2], homes: 1, tall: 4 }, ruin: { size: [3, 2], homes: 1, tall: 3 },
   field: { size: [4, 3], homes: 0, tall: 0 }, far: { size: [12, 3], homes: 0, tall: 3 },
 };
 /** 排一張街景要問上千萬次，同一個代號只拆一次 */
@@ -64,6 +66,41 @@ export function mayBuild(zone: Zone, c: number, r: number): boolean {
       : (dir === 'east') === (c >= w) && (c < 0 || c >= w) && Math.abs(r - y) <= 1);
 }
 
+// ── 蓋在草地上的房子 ─────────────────────────────────
+// 地圖上那幾格直接改成 T（擋路），街景資料的 lots 記住是哪幾格，重排時才還原得回來。通行、帶路、存檔的安全落點因此都不必另外處理。
+
+const paint = (zone: Zone, lots: readonly Cell[], tile: string): Zone => {
+  const cut = new Set(lots.map((c) => c.join()));
+  return cut.size ? { ...zone, rows: zone.rows.map((row, r) => [...row].map((t, c) => (cut.has(`${c},${r}`) ? tile : t)).join('')) } : zone;
+};
+/** 還沒蓋房子以前的地圖 */
+export const before = (zone: Zone, lots: readonly Cell[] = []): Zone => paint(zone, lots, '.');
+/** 蓋好以後的地圖 */
+export const settled = (zone: Zone, lots: readonly Cell[] = []): Zone => paint(zone, lots, 'T');
+/** 四周那一圈：要空著，走得過去 */
+export function ringOf(h: House): Cell[] {
+  const [w, d] = kindOf(h.art).size, out: Cell[] = [];
+  for (let r = -1; r <= d; r++) for (let c = -1; c <= w; c++) if (r < 0 || c < 0 || r === d || c === w) out.push([h.at[0] + c, h.at[1] + r]);
+  return out;
+}
+/**
+ * 草地上的房子有沒有守規矩。zone 是還沒蓋以前的地圖，free 是那時候走得到的格子，keep 是不可以佔的格子。
+ * 門前一排一定空著；另外三邊留一格走道，或是靠著原本的樹林、山壁和水邊，不可以靠著另一間房子。
+ * 前後的房子至少差四列，門面才看得到，也才像街巷，不像一道牆。
+ */
+export function yardFaults(zone: Zone, yard: readonly House[], houses: readonly House[], free: ReadonlySet<string>, keep: ReadonlySet<string>): string[] {
+  const out: string[] = [], built = houses.flatMap((h) => [...cellsOf(h)].map((c) => [c.join(), h] as const));
+  const all = [...houses.map((h) => ({ h, x: h.at[0], w: kindOf(h.art).size[0], foot: h.at[1] + kindOf(h.art).size[1], tall: kindOf(h.art).tall })),
+    ...zone.objects.filter((o) => o.kind === 'building').map(({ at: [x, y], size: [w, d] = [1, 1] }) => ({ h: null, x, w, foot: y + d, tall: 4 }))];
+  for (const h of yard) {
+    const name = `${h.art} ${h.at.join(',')}`, [w, d] = kindOf(h.art).size, foot = h.at[1] + d;
+    for (const [c, r] of cellsOf(h)) if (!inside(zone, c, r) || !(zone.rows[r]![c] === '.' ? free.has(`${c},${r}`) : mayBuild(zone, c, r)) || keep.has(`${c},${r}`)) out.push(`${name}：${c},${r} 不是空草地`);
+    for (const [c, r] of ringOf(h)) if (!(free.has(`${c},${r}`) || (r < foot && /[#T~]/.test(edgeTile(zone, c, r)))) || built.some(([k, o]) => o !== h && k === `${c},${r}`)) out.push(`${name}：${c},${r} 沒有留走道`);
+    for (const o of all) if (o.h !== h && o.tall && Math.min(o.x + o.w, h.at[0] + w) > Math.max(o.x, h.at[0]) && Math.abs(o.foot - foot) < 4) out.push(`${name}：和前後的房子靠太近（${o.x},${o.foot}）`);
+  }
+  return out;
+}
+
 /** 房子立起來以後，圖會蓋住哪些格子（腳底以內往上算） */
 export function hides(h: House, c: number, r: number): boolean {
   const { size: [w, d], tall } = kindOf(h.art), foot = h.at[1] + d;
@@ -97,7 +134,7 @@ export function faults(zone: Zone, houses: readonly House[], keep: readonly Cell
 }
 
 /** 每個地方蓋成什麼樣子：哪一區的圖、一共要看得到幾間（docs/world-scale.md 第五節）、每個畫面多幾個路人 */
-export interface Plan { region: 'city' | 'ridge' | 'wood' | 'wind' | 'river' | 'bay'; snow?: true; /** 連原有的建築一共幾間 */ goal?: number; /** 或在原有的建築以外再加幾間 */ more?: number; /** 空屋佔幾成 */ empty: number; /** 一個畫面多幾個路人 */ folk: number; /** 一排房子最寬連幾格，再寬就斷開。不寫是 9 */ line?: number; /** 房子照抄另一張地圖：同一塊地在不同年級是兩張地圖 */ twin?: string; /** 留給還沒畫好的大圖：左上角、寬、深 */ spare?: readonly (readonly [number, number, number, number])[] }
+export interface Plan { region: 'city' | 'ridge' | 'wood' | 'wind' | 'river' | 'bay'; snow?: true; /** 連原有的建築一共幾間 */ goal?: number; /** 或在原有的建築以外再加幾間 */ more?: number; /** 空屋佔幾成 */ empty: number; /** 一個畫面多幾個路人 */ folk: number; /** 一排房子最寬連幾格，再寬就斷開。不寫是 9 */ line?: number; /** 一個畫面平均至少要看到幾間 */ each?: number; /** 蓋在空草地上的幾間，照順序找位置。間數算在 goal 裡面 */ yard?: readonly ('front' | 'side' | 'empty' | 'barn' | 'ruin')[]; /** 故事指定的房子，不自動排。有寫就只有這幾間 */ set?: readonly House[]; /** 房子照抄另一張地圖：同一塊地在不同年級是兩張地圖 */ twin?: string; /** 留給還沒畫好的大圖：左上角、寬、深 */ spare?: readonly (readonly [number, number, number, number])[] }
 export const PLANS: Readonly<Record<string, Plan>> = {
   everlight: { region: 'city', goal: 60, empty: 0.3, folk: 5 },
   // 長明城的三個城區
@@ -106,23 +143,36 @@ export const PLANS: Readonly<Record<string, Plan>> = {
   'everlight-tower': { region: 'city', more: 6, empty: 0.3, folk: 0, twin: 'tower-square' }, 'tower-square': { region: 'city', more: 6, empty: 0.3, folk: 0, line: 6 },
   millstone: { region: 'ridge', goal: 37, empty: 0.12, folk: 2.5 },
   // 從前一百多戶，現在四十八戶：房子多、關著的多、街上的人少。舊坑口右邊留給廢石堆
-  'seven-wells': { region: 'ridge', goal: 30, empty: 0.4, folk: 1.6, line: 7, spare: [[9, 2, 3, 2]] },
+  'seven-wells': { region: 'ridge', goal: 35, each: 3, empty: 0.4, folk: 1.6, line: 7, spare: [[9, 2, 3, 2]] },
   // 進鎮的路兩邊留給一排糧倉和空馬廄
   'north-store': { region: 'ridge', snow: true, goal: 40, empty: 0.2, folk: 2, line: 8, spare: [[14, 21, 8, 3], [0, 22, 6, 3]] },
   // 四十戶都在，街上沒有不認識的人
   greyford: { region: 'ridge', snow: true, goal: 40, empty: 0.3, folk: 0, line: 7 },
   'scale-tower': { region: 'ridge', more: 6, empty: 0.12, folk: 1, line: 6 }, 'silent-granary': { region: 'ridge', snow: true, more: 3, empty: 0.3, folk: 0, line: 6 },
-  'star-tower': { region: 'wind', snow: true, goal: 14, empty: 0.12, folk: 1, line: 6 }, 'cloud-pasture': { region: 'wind', more: 4, empty: 0.12, folk: 0.5, line: 5 },
-  'crossroads-inn': { region: 'wood', goal: 10, empty: 0.12, folk: 1.5, line: 6 }, 'parchment-mill': { region: 'wood', goal: 11, empty: 0.12, folk: 1, line: 6 },
+  'star-tower': { region: 'wind', snow: true, goal: 14, empty: 0.12, folk: 1, line: 6 }, 
+  // 七戶人家不可以多：原有四間，背景只補三間住家，草地上的都是羊舍和柴草棚
+  'cloud-pasture': { region: 'wind', goal: 15, each: 2, empty: 0, folk: 0.5, line: 5, yard: ['barn', 'barn', 'barn', 'barn', 'barn', 'barn', 'barn'] },
+  'crossroads-inn': { region: 'wood', goal: 12, each: 2, empty: 0.12, folk: 1.5, line: 6 }, 'parchment-mill': { region: 'wood', goal: 17, each: 2, empty: 0.12, folk: 1, line: 6, yard: ['front', 'side'] },
   'book-tower': { region: 'wood', goal: 9, empty: 0.12, folk: 1, line: 6 }, 'sealed-library': { region: 'wood', more: 2, empty: 0.3, folk: 0, line: 4 },
   // 還沒醒的人不可以站在街上
-  'late-pear': { region: 'river', goal: 14, empty: 0.3, folk: 0, line: 5 }, 'road-tower': { region: 'river', more: 4, empty: 0.12, folk: 0.6, line: 5 },
-  'east-post': { region: 'river', goal: 9, empty: 0.12, folk: 0.4, line: 5 }, 'old-ferry': { region: 'river', goal: 8, empty: 0.3, folk: 0, line: 4 },
-  'three-lamps-harbor': { region: 'bay', goal: 20, empty: 0.12, folk: 2.5, line: 7 }, 'tide-tower': { region: 'bay', goal: 12, empty: 0.12, folk: 1, line: 6 },
+  'late-pear': { region: 'river', goal: 16, each: 2, empty: 0.3, folk: 0, line: 5, yard: ['empty'] }, 'road-tower': { region: 'river', more: 4, empty: 0.12, folk: 0.6, line: 5 },
+  'east-post': { region: 'river', goal: 9, empty: 0.12, folk: 0.4, line: 5 }, 
+  // 河改了道，船不來了：草地上的多半是空屋和塌掉的屋子
+  'old-ferry': { region: 'river', goal: 19, each: 2, empty: 0.5, folk: 0, line: 4, yard: ['empty', 'side', 'ruin', 'barn', 'side', 'empty'] },
+  'three-lamps-harbor': { region: 'bay', goal: 27, each: 3, empty: 0.12, folk: 2.5, line: 7 }, 'tide-tower': { region: 'bay', goal: 12, empty: 0.12, folk: 1, line: 6 },
   // 三燈港的兩個城區
   'lamp-harbor-quay': { region: 'bay', goal: 36, empty: 0.12, folk: 4 }, 'lamp-harbor-hill': { region: 'bay', goal: 29, empty: 0.12, folk: 2 },
-  'turnback-reef': { region: 'bay', goal: 11, empty: 0.12, folk: 0, line: 5 },
-  // 東橋遺址、雷痕崖、梨坡關、風鈴哨塔、晚鐘號只補外框，要保持空
+  'turnback-reef': { region: 'bay', goal: 18, empty: 0.12, folk: 0, line: 5, yard: ['barn'] },
+  // 從前有人的荒野：每一間都指定位置，都沒有人住，不放路人
+  // 東橋：從前這條路上三間客棧，搬走的兩間還在；對岸塌了一間
+  'east-bridge': { region: 'ridge', empty: 1, folk: 0, set: [{ art: 'ridge/empty-b', at: [4, 3] }, { art: 'ridge/empty-a', at: [9, 4] }, { art: 'ridge/ruin-b', at: [29, 20], flip: true }] },
+  // 雷痕崖：守鈴老人留下的空屋，和兩間塌掉的牧人小屋
+  'thunder-cliff': { region: 'ridge', empty: 1, folk: 0, set: [{ art: 'ridge/empty-a-snow', at: [4, -2] }, { art: 'ridge/ruin-b', at: [-1, 6], flip: true }, { art: 'ridge/ruin-b', at: [-1, 22] }] },
+  // 梨坡關：從前守關的人住的兩間哨所，和南邊塌掉的馬房
+  'pear-pass': { region: 'ridge', empty: 1, folk: 0, set: [{ art: 'ridge/empty-a', at: [9, 5] }, { art: 'ridge/empty-b', at: [16, 21], flip: true }, { art: 'ridge/ruin-a', at: [4, 23] }] },
+  // 風鈴哨塔：從前不只奧登一個人守，兩間守夜的小屋和一間塌掉的
+  'chime-watch': { region: 'ridge', empty: 1, folk: 0, set: [{ art: 'ridge/empty-a', at: [19, 1], flip: true }, { art: 'ridge/empty-b', at: [4, 16] }, { art: 'ridge/ruin-a', at: [6, 2] }] },
+  // 晚鐘號是船，不蓋房子，只補外框
 };
 
 /** 留給還沒畫好的大圖的格子：不蓋房子，也不可以被前面的房子遮住 */
@@ -132,6 +182,16 @@ export const spareOf = (zone: string): Cell[] => (PLANS[zone]?.spare ?? []).flat
 export const CROWD = 24;
 /** 一個手機畫面看得到 8 × 17 格 */
 const SCREEN = 8 * 17;
+/**
+ * 站在每一個走得到的位置，手機一個畫面（8 × 17 格）看得到幾間。**文件上的數字都用這一個算法**：
+ * 房子佔地的正中央在畫面裡才算一間，只露出一角的不算；三間連排的，三間各算各的。
+ */
+export function inView(zone: Zone, houses: readonly House[], stands: readonly Cell[]): { mean: number; none: number } {
+  const homes = [...zone.objects.filter((o) => o.kind === 'building').map(({ at: [c, r], size: [w, h] = [1, 1] }): Cell => [c + w / 2, r + h / 2]),
+    ...houses.flatMap((h): Cell[] => { const { size: [w, d], homes: n } = kindOf(h.art); return Array.from({ length: n }, (_, i): Cell => [h.at[0] + w * (i + 0.5) / n, h.at[1] + d / 2]); })];
+  const seen = stands.map(([c, r]) => homes.filter(([x, y]) => Math.abs(x - c - 0.5) <= 4 && Math.abs(y - r - 0.5) <= 8.5).length);
+  return { mean: seen.reduce((a, b) => a + b, 0) / seen.length, none: seen.filter((n) => !n).length / seen.length };
+}
 /** 早上是白天的七成，傍晚一點二倍，晚上兩成 */
 const busy = (hour: number): number => (hour < 5 || hour >= 19 ? 0.2 : hour < 9 ? 0.7 : hour >= 16.5 ? 1.2 : 1);
 /** 白天街上有幾個路人；傍晚再乘一點二倍也不超過上限 */
