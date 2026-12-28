@@ -2,10 +2,14 @@ import { afterEach, describe, expect, test } from 'bun:test';
 import { createElement as h } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import midgame from '../dev-saves/midgame.json';
+import { Book, type Backend } from '../src/save/book.ts';
 import { packSave, unpackSave } from '../src/save/carry.ts';
+import { codeOf, settleIn } from '../src/save/code.ts';
 import { parseSave } from '../src/save/schema.ts';
 import { Carry } from '../src/ui/Carry.tsx';
+import { content } from '../src/ui/content.ts';
 import { filed } from '../src/ui/storage.ts';
+import { saveBook } from '../src/ui/Take.tsx';
 
 const save = parseSave(midgame);
 describe('搬存檔', () => {
@@ -48,5 +52,27 @@ describe('上次存成檔案的日期', () => {
     expect([Object.keys(JSON.parse(rows.get('dragon-filed')!) as object).length, filed.day('a')]).toEqual([12, null]);
     for (const bad of ['{', '[]', 'null', '{"a":"不是日期"}', '{"a":7}']) { rows.set('dragon-filed', bad); expect(() => filed.day('a')).not.toThrow(); }
     plug(true); expect(() => filed.note('a')).not.toThrow(); expect(filed.day('a')).toBe(null);
+  });
+  test('還沒有代號的舊書、搬進來的第二本，按下存成檔案就看得到日期；翻開以後日期還在', async () => {
+    plug();
+    const d = globalThis as unknown as { document?: unknown }, had = d.document;
+    d.document = { createElement: () => ({ click() {}, remove() {} }), body: { append() {} } };
+    try {
+      const old = book(''), none: Backend = { where: 'device', read: async () => null, write: async () => {}, remove: async () => {}, aside: null };
+      await saveBook(0, old.save);
+      expect(page(old)).toContain('上次存成檔案');
+      // 另一格剛好也是沒有代號的書，不可以跟著有日期
+      expect(page(null, old)).not.toContain('上次存成檔案');
+      const opened = new Book(none, 0, old.save, content, () => {}); opened.close();
+      expect(page({ save: opened.save })).toContain('上次存成檔案');
+      // 原書還在，把它的檔案讀進來：是新的一本，還沒有存過；按下去以後各有各的
+      const first = book('a'), second = { save: settleIn(await unpackSave(await packSave(first.save)), ['a']) };
+      expect([second.save.sync.book === 'a', page(first, second).match(/還沒有存成檔案/g)?.length]).toEqual([false, 2]);
+      await saveBook(1, second.save);
+      expect(page(first, second)).toMatch(/還沒有存成檔案.*上次存成檔案/);
+      // 沒有代號的檔案也拿到自己的代號；架上沒有同一本，就照原來的
+      expect(settleIn(old.save, [codeOf(0, old.save)]).sync.book).toMatch(/^[0-9a-f]{24}$/);
+      expect(settleIn(first.save, ['b'])).toBe(first.save);
+    } finally { d.document = had; }
   });
 });

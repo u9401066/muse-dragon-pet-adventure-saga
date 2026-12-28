@@ -84,7 +84,6 @@ export const filed = {
     return Number.isNaN(at.getTime()) ? null : at.toLocaleDateString('zh-TW', { ...(at.getFullYear() === now.getFullYear() ? {} : { year: 'numeric' }), month: 'long', day: 'numeric' });
   },
   note: (book: string, now = new Date()): void => {
-    if (!book) return;
     const { [book]: _, ...rest } = filedAll();
     try { localStorage.setItem(FILED, JSON.stringify(Object.fromEntries([...Object.entries(rest), [book, now.toISOString()]].slice(-MOST)))); } catch { /* 沒地方記，檔案照樣存 */ }
   },

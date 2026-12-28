@@ -1,5 +1,6 @@
 /** 一本打開的存檔：立刻套用動作、排隊寫入、偵測別台裝置的新進度（SPEC §2.17） */
 import { apply, type Content, type GameAction, type Result } from './actions.ts';
+import { codeOf, newCode } from './code.ts';
 import { EDITION, newer } from './edition.ts';
 import { flawsOf, parseSave, tagOf } from './schema.ts';
 import type { Batch } from './server.ts';
@@ -20,9 +21,6 @@ export interface Backend {
 export type BookState = 'saved' | 'saving' | 'failed' | 'conflict' | 'newer';
 /** 連續幾次存不進去，就要讓孩子知道 */
 const STUCK = 3;
-
-/** 新書的代號。randomUUID 在沒有加密的網址上不能用 */
-const fresh = (): string => [...crypto.getRandomValues(new Uint8Array(12))].map((b) => b.toString(16).padStart(2, '0')).join('');
 
 export class Book {
   state: BookState = 'saved';
@@ -56,8 +54,8 @@ export class Book {
     private changed: () => void, private clock: () => Date = () => new Date(), private wait = 500) {
     this.rev = save.sync.rev; this.savedAt = save.sync.updatedAt;
     if (!backend.send && newer(save.sync.app)) this.state = 'newer';
-    // 由伺服器結算的存檔，代號也由伺服器給（server.ts）
-    if (!save.sync.book && !backend.send) this.save = { ...save, sync: { ...save.sync, book: fresh() } };
+    // 還沒存過的新書拿新的代號，以前的存檔補上算得出來的那一個。由伺服器結算的存檔，代號也由伺服器給（server.ts）
+    if (!save.sync.book && !backend.send) this.save = { ...save, sync: { ...save.sync, book: save.sync.rev ? codeOf(slot, save) : newCode() } };
   }
 
   act(action: GameAction): Result {
