@@ -124,15 +124,21 @@ import { shoreAt } from '../src/ui/world/foreshore.ts';
 
 test('中下游沙洲與礫灘避開河彎、匯流和橋面，洲身兩側各有一道順流，不會露出可走的陸地',()=>{
   const r=realm().retreat(4), {sites}=shoals(r), ripples=new Ripples();
+  expect(sites.filter(s=>s.bridge!==undefined)).toHaveLength(3);
   expect(sites.filter(s=>s.sand).length).toBeGreaterThan(10);
   expect(sites.filter(s=>!s.sand).length).toBeGreaterThan(10);
   for(const b of sites){
     const {x,y,length,angle,breadth}=b, dx=Math.cos(angle),dy=Math.sin(angle);
-    expect(r.verge(x,y,6)).toBeGreaterThanOrEqual(5);
+    expect(r.verge(x,y,6)).toBeGreaterThanOrEqual(b.bridge===undefined?5:2.25);
+    if(b.bridge!==undefined){
+      const at=r.bridges[b.bridge]!.at;
+      expect(r.ground(...at)).toBe('=');
+      expect(fieldAt(r,...at,[])).toBe(b.sand?'field-silt':'field-gravel');
+    }
     expect(inCreek(x,y,5)).toBeFalse();
     expect(r.isLake(x,y)).toBeFalse();
     expect(meanders(r).every(p=>Math.hypot(x-p.x,y-p.y)>=8)).toBeTrue();
-    expect(r.bridges.every(p=>Math.hypot(x-p.at[0],y-p.at[1])>=6)).toBeTrue();
+    expect(r.bridges.every((p,i)=>Math.hypot(x-p.at[0],y-p.at[1])>=(i===b.bridge?3.25:6))).toBeTrue();
     for(const side of [-1,0,1]){
       const a=side*length*.5/SCALE;
       expect(r.ground(x+dx*a,y+dy*a)).toBe('~');

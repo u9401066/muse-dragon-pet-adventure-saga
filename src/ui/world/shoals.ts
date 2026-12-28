@@ -5,7 +5,7 @@ import { sample, SCALE as S, type Realm } from '../../engine/realm.ts';
 import type { Art } from './land.ts';
 import { curve, meanders } from './meander.ts';
 
-type Shoal = { x:number; y:number; angle:number; line:number; index:number; length:number; breadth:number; sand:boolean };
+type Shoal = { bridge:number|undefined; x:number; y:number; angle:number; line:number; index:number; length:number; breadth:number; sand:boolean };
 const cache = new WeakMap<Realm,{sites:Shoal[]; split:Set<number>[] }>();
 
 /** 用中下游平直而較寬的河段。洲長是地圖像素，兩側永遠留有水道，腳下仍是原來的水面。 */
@@ -15,22 +15,40 @@ export function shoals(r:Realm) {
   const sites:Shoal[]=[], split=streams.map(()=>new Set<number>()), bends=meanders(r);
   for (let k=0;k<streams.length;k++) {
     const path=r.rivers.lines[k]!;
-    for(let j=10;j<path.length-10;j+=5) {
+    // 先選橋下游的觀察點。只取過橋後三到四格、兩槽放得下的小洲。
+    // 其餘候選照舊，維持既有河洲與道路的距離。
+    const watches = new Map<number,number>();
+    r.bridges.forEach(({at:[a,b]},bridge)=>{
+      if(![0,4,7].includes(bridge))return;
+      const center=r.rivers.near(a,b,1);
+      if(center?.line!==k)return;
+      const first=path.findIndex(([x,y])=>Math.hypot(x-a,y-b)<1);
+      if(first<0)return;
+      for(let i=first+1;i<Math.min(first+10,path.length-3);i++){
+        const [x,y]=path[i]!,d=Math.hypot(x-a,y-b);
+        if(d>=3.25&&d<=4.1){watches.set(i,bridge);break;}
+      }
+    });
+    const candidates=[...watches.keys()];
+    for(let i=10;i<path.length-10;i+=5)if(!watches.has(i))candidates.push(i);
+    for(const j of candidates) {
+      const bridge=watches.get(j);
+      const watch=bridge!==undefined;
       const row=reachAt(k,j);
       if(!row || row.width<26 || row.slope>.009 || Math.abs(j-(ledgeIndex[k]??-20))<9) continue;
       const [x,y]=path[j]!, {angle,turn}=curve(path[j-3]!,path[j]!,path[j+3]!);
-      if(turn>.07 || sample(j,k,801)<.45 || !r.isLand(x,y) || r.isLake(x,y)) continue;
+      if(turn>.07 || (!watch && sample(j,k,801)<.45) || !r.isLand(x,y) || r.isLake(x,y)) continue;
       if(sites.some(p=>(x-p.x)**2+(y-p.y)**2<196) || bends.some(p=>(x-p.x)**2+(y-p.y)**2<64)) continue;
-      if(r.verge(x,y,6)<5 || inCreek(x,y,5) || r.coast.near(x,y,7) ||
-        r.bridges.some(({at})=>Math.hypot(x-at[0],y-at[1])<6)) continue;
+      if(r.verge(x,y,6)<(watch?2.25:5) || inCreek(x,y,5) || r.coast.near(x,y,7) ||
+        r.bridges.some(({at})=>Math.hypot(x-at[0],y-at[1])<(watch?3.25:6))) continue;
       // 河彎的兩臂也可能平行。檢查整個洲身的橫向偏移，讓兩側的動態水紋留在深槽。
       const dx=Math.cos(angle),dy=Math.sin(angle);
       const across=path.slice(j-3,j+4).some(([u,v])=>Math.abs((u-x)*dy-(v-y)*dx)>.115);
       if (across) continue;
       const sand=riverStage(row)==='lower' && row.slope<.002;
-      const length=(sand?127:105)+sample(j,k,802)*44;
+      const length=watch?90:(sand?127:105)+sample(j,k,802)*44;
       const breadth=Math.min(38,length*(sand?.22:.27));
-      sites.push({x,y,angle,line:k,index:j,length,breadth,sand});
+      sites.push({bridge,x,y,angle,line:k,index:j,length,breadth,sand});
       // 河段索引採下游端點編號。由淡入的洲頭到洲尾共用兩股水流。
       for(let i=j-3;i<=j+4;i++) {
         const [a,b]=path[i-1]!, [c,d]=path[i]!;
