@@ -27,3 +27,7 @@ bun assets/ref/art-review070/complete.ts /tmp/art-final
 bun assets/ref/art-review070/review.ts --out /tmp/art-board --motion-board
 bun test ./assets/ref/art-review070/review.smoke.ts
 ```
+
+## 依 Claude 最新交班追加
+
+已還原希爾薇平靜立繪與清單為原始檔，並排複看同組五張。不要為了容量門檻再壓縮。依 [首批清單](first.csv) 先核 40 張，包含礦村井邊、維吉爾與凱特、磁石和湯匙、麵粉分區。m7-read-the-road 結尾可改引用修正後的 t02。其餘 914 張暫緩，仍含尚待排優先順序的物證。0.9.0 選定留用的幕次後才繼續，不先重畫。紙邊補丁仍待測。
