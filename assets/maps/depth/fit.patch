@@ -1,0 +1,15 @@
+--- a/src/ui/world/KingdomScene.ts
++++ b/src/ui/world/KingdomScene.ts
+@@ -81,5 +81,6 @@
+   private stream(): void {
+-    this.landmarks.stream(this.party.x, this.party.y);
++    const [cx, cy] = this.landmarks.center(this.party.x, this.party.y, TILE_W * 4, TILE_H * 4);
++    this.landmarks.stream(cx, cy);
+     const cam = this.cameras.main, w = cam.width / cam.zoom, h = cam.height / cam.zoom, pad = 260;
+-    const [l, t] = [this.party.x - w / 2 - pad, this.party.y - h / 2 - pad];
++    const [l, t] = [cx - w / 2 - pad, cy - h / 2 - pad];
+     const want = new Set<string>();
+@@ -132,2 +133,3 @@
+     this.blank.wipe(this.party.x, this.party.y, 300 * (1 + boots.sight));
++    this.landmarks.board(this.party, this.boat);
+     if ((this.tick += dt) < 140) return;
