@@ -58,5 +58,10 @@ test('看開場時先抓長明城，再一包一包抓題庫；網路慢、斷�
     expect([asked, most]).toEqual([['everlight', 'notes', 'grade-3', 'grade-4'], 1]);
     for (const nav of [{ connection: { effectiveType: '3g' } }, { connection: { saveData: true } }, { onLine: false }]) { asked = []; on(nav); from(); await cover.ahead(); expect(asked).toEqual([]); }
     asked = []; on({ onLine: true }); from('everlight'); await cover.ahead(); expect(asked).toEqual(['everlight']);
+    // 劇本和題庫都到了，才輪到長明城的圖；切到背景、斷線就停
+    let town: (() => boolean) | null = null;
+    const ready = { walk: { world: { fetchTown: async (_: unknown, __: unknown, go: () => boolean) => { expect(asked).toHaveLength(4); town = go; } } }, trip: { spritesOf: () => [] } };
+    asked = []; from(); await coverOf({ shelf: {}, ...ready } as unknown as Parameters<typeof coverOf>[0]).ahead();
+    expect(town!()).toBe(true); on({ onLine: false }); expect(town!()).toBe(false);
   } finally { packsFrom(null); if (was) Object.defineProperty(globalThis, 'navigator', was); }
 });

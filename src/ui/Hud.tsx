@@ -14,13 +14,14 @@ import { brow, jotting, type Travel } from './world/link.ts';
 
 const SAVING = { saving: '存檔中…', failed: '還沒存好，會自動再試', conflict: '另一份有新的進度', newer: '遊戲更新了，請重新整理' } as const;
 const degree = (v: number) => { const m = Math.round(Math.abs(v) * 60); return `${Math.floor(m / 60)}°${String(m % 60).padStart(2, '0')}′`; };
-/** 從腳下到下一站：方向與公里數 */
-const wayFrom = (travel: Travel | null, aims: Aims | null) => (travel ? bearing(kingdom.geo, travel.at, stopOf(aims?.heading ?? zones[0]!).at) : null);
+/** 從腳下到那裡：方向與公里數 */
+const wayTowards = (travel: Travel | null, at: readonly [number, number]) => (travel ? bearing(kingdom.geo, travel.at, at) : null);
+const wayFrom = (travel: Travel | null, aims: Aims | null) => wayTowards(travel, stopOf(aims?.heading ?? zones[0]!).at);
 /** 大地圖上的下一步 */
 export const routeOf = (travel: Travel | null, aims: Aims | null) => (aims ? wayTo(aims, wayFrom(travel, aims)?.dir) : undefined);
 
 export function Hud({ play: { shelf, notice, walk, trip, pages, aims } }: { play: Play }) {
-  const { book, save, refresh } = shelf, { world, where, zone, near, place, guiding, meter } = walk, { explored, pins } = trip, { turn } = pages;
+  const { book, save, refresh } = shelf, { world, where, zone, near, place, guiding, meter } = walk, { explored, pins, quarry, seek } = trip, { turn } = pages;
   const gauged = useGauge(), { travel, fps } = useSyncExternalStore(meter.subscribe, meter.read, meter.read);
   const bar = useRef<HTMLElement>(null);
   // 野外的失名者躲在這一列後面時不算看得到，所以要知道它多高
@@ -31,7 +32,9 @@ export function Hud({ play: { shelf, notice, walk, trip, pages, aims } }: { play
   }, []);
   const { aim, guide, heading, about } = aims ?? {}, way = wayFrom(travel, aims);
   const town = <>{about && <i className={about.side ? 'tag side' : 'tag'}>{about.side ? '委託' : '主線'}</i>}{gentleText(aim?.objective ?? aims?.onward ?? '')}</>;
-  const open = <>
+  /** 去找住下來的失名者 */
+  const chase = quarry && wayTowards(travel, quarry.at);
+  const open = quarry ? <>{chase && `往${chase.dir}方走，`}去找{quarry.name}{chase && chase.km > 0 && <small> 約 {chase.km} 公里</small>}</> : <>
     {routeOf(travel, aims) ?? (aims?.ended ? `第${aims.ended.id === 'one' ? '一' : '二'}部走完了，後面的故事還在寫` : '這一帶的墨線都長回來了')}
     {heading && way && <small> 約 {way.km} 公里</small>}</>;
   return (
@@ -39,11 +42,11 @@ export function Hud({ play: { shelf, notice, walk, trip, pages, aims } }: { play
       <div className="objective">
         <button type="button" className="aim" aria-label="打開任務" onClick={() => turn('tasks')}><span>{where === 'zone' ? town : open}</span></button>
         {where === 'kingdom'
-          ? heading && (guiding || place?.name !== heading.name) && <button type="button" className="guide-walk"
-              onClick={() => (guiding ? world!.kingdomScene.halt() : trip.walkTo(stopOf(heading).at))}>{guiding ? '停下' : '沿路走'}</button>
+          ? (quarry || (heading && (guiding || place?.name !== heading.name))) && <button type="button" className="guide-walk"
+              onClick={() => { if (guiding) { world!.kingdomScene.halt(); seek(null); } else trip.walkTo(quarry?.at ?? stopOf(heading!).at); }}>{guiding ? '停下' : '沿路走'}</button>
           : (guiding || (guide && near?.id !== guide)) &&
             <button type="button" className="guide-walk"
-              onClick={() => (guiding ? world?.zoneScene.stopWalk() : world?.zoneScene.guideTo(guide!, guide!.startsWith('exit-')))}>{guiding ? '停下' : '帶路'}</button>}
+              onClick={() => { if (guiding) world?.zoneScene.stopWalk(); else { seek(null); world?.zoneScene.guideTo(guide!, guide!.startsWith('exit-')); } }}>{guiding ? '停下' : '帶路'}</button>}
       </div>
       {save && where === 'zone' && <MiniMap zone={trip.view(zone)} points={explored.current} pins={pins}
         onTrace={(p) => { explored.current = p; refresh(); }} onOpen={() => turn('town')} />}

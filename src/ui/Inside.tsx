@@ -9,6 +9,7 @@ import type { SaveData } from '../save/types.ts';
 import { useEffect, useRef } from 'react';
 import { content, homeZone, journey, quests, stoneAt, zones } from './content.ts';
 import { Dock } from './Dock.tsx';
+import { Dodge } from './Dodge.tsx';
 import { Fights } from './Fights.tsx';
 import { Forge } from './Forge.tsx';
 import { Hearts } from './Hearts.tsx';
@@ -105,6 +106,7 @@ export default function Inside({ play, save }: { play: Play; save: SaveData }) {
     <Stick hidden={!free} tip={!tipped && !(quiet && teaching(save, scene.alone, heed, panel === 'mates'))}
       onPush={() => { if (free && book.current && !book.current.save.progress.flags.includes(TIP)) act({ type: 'flag', flag: TIP }); }} />
     {world && <Overheard reportSightings={walk.reportSightings} zone={where === 'zone' ? zone.id : where === 'kingdom' ? 'kingdom' : null} open={!hush} indoors={() => world.zoneScene.indoors} save={save} act={act} />}
+    {where === 'kingdom' && <Dodge open={free && !wait} crowded={!!toast} met={o?.kind === 'meet' || o?.kind === 'battle'} save={save} act={act} />}
     {free && <Nearby play={play} save={save} />}
     <Toast notice={notice} overlay={o} free={free} />
     <Telling play={play} save={save} />

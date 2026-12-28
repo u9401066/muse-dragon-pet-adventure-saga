@@ -4,9 +4,11 @@ import { again } from '../../assets/runtime/steady.ts';
 import { TABLE, tableAt } from '../engine/closing.ts';
 import type { GameAction } from '../save/actions.ts';
 import type { SaveData } from '../save/types.ts';
+import { doorTo } from './aims.ts';
 import { Bag } from './Bag.tsx';
 import { foes, zoneById } from './content.ts';
 import { stopOf, type Overlay } from './flow.ts';
+import type { Seek } from './FoeHome.tsx';
 import { Companions, Guide } from './Guide.tsx';
 import { Drill, Journal } from './Journal.tsx';
 import { Lineage } from './Lineage.tsx';
@@ -36,15 +38,26 @@ function Home({ play, save, o, head }: Sheet) {
     }} />;
 }
 
+/** 帶路去找住下來的失名者。人在城裡，就等走上大道再出發 */
+const seeker = ({ walk: { where }, trip: { seek }, notice: { tell }, show }: Play): Seek => ({ id, name, at }) => {
+  seek({ id, name, at }); show(null);
+  tell(where === 'kingdom' ? `帶你去找${name}` : `按「離開」走上大道，就帶你去找${name}`);
+};
+
 function Notes({ play, save, tab, head }: Sheet & { tab: 'tasks' | 'finds' }) {
-  const { shelf: { act }, notice: { tell, cheer }, walk: { where, zone }, trip: { errand, bound }, story, show } = play;
+  const { shelf: { act }, notice: { tell, cheer }, walk: { where, zone }, trip: { errand, bound, seek }, story, show } = play;
   return <Speech.Provider value={{ on: save.settings.voice, subtitle: save.settings.subtitle, sea: save.settings.sea }}>
     <Journal head={head} tab={tab} save={save} here={where === 'zone' ? zone.id : ''} onAgain={story.rerun}
-      onTable={() => show({ kind: 'story', script: TABLE.quest, at: tableAt(save.progress) })} onGo={(id) => { errand.current = id; show(null); }}
+      onTable={() => show({ kind: 'story', script: TABLE.quest, at: tableAt(save.progress) })} onGo={(id) => { seek(null); errand.current = id; show(null); }}
+      onSeek={seeker(play)}
       onLead={(t, quest) => {
+        seek(null);
         act({ type: 'track', quest });
+        // 在同一座城的另一區：和上方說的一樣，帶到那扇門
+        const door = where === 'zone' ? doorTo(zone, zoneById(t.zone), save.progress) : -1;
         if (where === 'kingdom') bound.current = stopOf(zoneById(t.zone)).at;
         else if (t.zone === zone.id) errand.current = t.object ?? null;
+        else if (door >= 0) errand.current = `exit-${door}`;
         else tell(`按「離開」走上大道，往${t.place}走`);
         show(null);
       }}
@@ -65,7 +78,7 @@ function AtlasPage({play,save,head,o:{tab}}:Sheet){
   return <Suspense fallback={<Leaf head={head}><p>正在翻到這一頁…</p></Leaf>}>
     {tab==='nature'?<FieldGuide head={head} flags={save.progress.flags} companion={play.pages.scene.alone ? undefined : save}/>:
       <RealmMap head={head} save={save} at={walk.at.current} zone={where==='zone'?zone:null} target={aims?.heading} onRide={trip.ride}
-        onWalk={where==='kingdom'?(z)=>{trip.bound.current=stopOf(z).at;show(null);}:undefined}/>}
+        onWalk={where==='kingdom'?(z)=>{trip.seek(null);trip.bound.current=stopOf(z).at;show(null);}:undefined} onSeek={seeker(play)}/>}
   </Suspense>;
 }
 
@@ -83,7 +96,7 @@ function Page(sheet: Sheet) {
     case 'drill': return <Speech.Provider value={{ on: save.settings.voice, subtitle: save.settings.subtitle, sea: save.settings.sea }}><Drill head={head} save={save}
       onAnswer={(id, given, strike) => act(typeof given === 'string' ? { type: 'hand', id, text: given } : { type: 'answer', id, choice: given, drill: true, ...(strike && { strike }) })} /></Speech.Provider>;
     case 'town': return world && <TownMap head={head} zone={trip.view(zone)} points={trip.explored.current} pins={trip.pins} here={world.zoneScene.where}
-      onGo={(id) => { trip.errand.current = id; show(null); }} />;
+      onGo={(id) => { trip.seek(null); trip.errand.current = id; show(null); }} />;
     case 'record': return <Leaf head={head}><Record save={save} keep={{
       where: shelf.backend!.where, slot: book.current!.slot, state: book.current!.state, flawed: book.current!.flaws.length > 0, savedAt: book.current!.savedAt,
       onSave: () => { trip.mark(); return book.current!.saveNow(); }, onLeave: cover.backToTitle,

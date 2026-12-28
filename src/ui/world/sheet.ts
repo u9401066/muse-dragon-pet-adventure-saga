@@ -13,6 +13,9 @@ let sure: Promise<boolean> = Promise.resolve(false);
 /** 解好、還沒搬進顯示卡的點陣圖。跟著原圖一起回收 */
 const waiting = new WeakMap<HTMLImageElement, ImageBitmap>();
 
+/** 只把圖檔抓到瀏覽器裡，不解開。和下面真的要用時走同一條路，才拿得到同一份 */
+export const keepFile = async (url: string): Promise<void> => { const src = await urlOf(url); if (!/^(data|blob):/.test(src)) await steady(src, { priority: 'low' }); };
+
 /** 兩種搬法各搬一次，讀回來逐點比。測試圖四個角顏色不同，也有半透明 */
 async function probe(renderer: Phaser.Renderer.WebGL.WebGLRenderer): Promise<boolean> {
   const { gl } = renderer, el = document.createElement('canvas'); el.width = el.height = 4;

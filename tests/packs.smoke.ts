@@ -80,7 +80,7 @@ describe('圖包與聲音包', () => {
     } finally { globalThis.fetch = real; patience.tries = tries; }
   });
   test('斷線或一直沒有回應會自己重試；找不到檔案就不再試；慢但有進度不會被中斷', async () => {
-    const real = globalThis.fetch, was = { ...patience }; Object.assign(patience, { stall: 40, wait: 1 });
+    const real = globalThis.fetch, was = { ...patience }; Object.assign(patience, { stall: 400, wait: 1 });
     const serve = (f: (n: number, signal: AbortSignal) => Promise<Response>) => { let n = 0; globalThis.fetch = ((_: string, o: { signal: AbortSignal }) => f(++n, o.signal)) as unknown as typeof fetch; return () => n; };
     try {
       let n = serve(async (i) => { if (i < 3) throw new Error('斷線'); return Response.json({ ok: i }); });
@@ -89,8 +89,9 @@ describe('圖包與聲音包', () => {
       expect(await steadyJson('b')).toEqual({ ok: 2 });
       n = serve(async () => new Response('', { status: 404 }));
       expect(steadyJson('c')).rejects.toThrow('404'); await Bun.sleep(10); expect(n()).toBe(1);
-      n = serve(async () => new Response(new ReadableStream({ async start(c) { for (const s of ['{"a"', ':1', '}']) { await Bun.sleep(25); c.enqueue(new TextEncoder().encode(s)); } c.close(); } })));
-      expect(await steadyJson('d')).toEqual({ a: 1 }); expect(n()).toBe(1);
+      // 一塊一塊慢慢來，加起來比 stall 久，每一塊都比 stall 快很多，機器忙也不會誤判
+      n = serve(async () => new Response(new ReadableStream({ async start(c) { for (const s of [...'{"a": 123}']) { await Bun.sleep(50); c.enqueue(new TextEncoder().encode(s)); } c.close(); } })));
+      expect(await steadyJson('d')).toEqual({ a: 123 }); expect(n()).toBe(1);
       n = serve(async () => { throw new Error('一直斷'); });
       await expect(steadyJson('e')).rejects.toThrow('一直斷'); expect(n()).toBe(patience.tries);
     } finally { globalThis.fetch = real; Object.assign(patience, was); }

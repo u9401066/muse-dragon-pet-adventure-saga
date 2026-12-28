@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 
 from fontTools import subset
+from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
 
 SRC, OUT = Path(sys.argv[1]), Path('src/ui/fonts')
@@ -35,7 +36,9 @@ def pick(value, keys):
 
 
 data = [json.loads(p.read_text(encoding='utf-8')) for p in sorted(Path('src/content').rglob('*.json'))]
-code = ''.join(p.read_text(encoding='utf-8') for p in sorted([*Path('src/ui').rglob('*.ts*'), *Path('src/engine').rglob('*.ts')]))
+# 已經定稿、還沒接進遊戲的失名者：名字和真名的字先備好
+data += [json.loads(p.read_text(encoding='utf-8'))['foes'] for p in sorted(Path('docs').glob('foe-new*.json'))]
+code = ''.join(p.read_text(encoding='utf-8') for p in sorted([*Path('src/ui').rglob('*.ts*'), *Path('src/engine').rglob('*.ts'), Path('src/content/peak-groups.ts'), Path('src/content/crossings.ts')]))
 han = lambda s: set(re.findall(r'[\u3000-\u303f\u3400-\u9fff\uff00-\uffef]', s))
 latin = {chr(c) for c in range(32, 127)}
 every = set(Path('src/ui/fonts/chars.txt').read_text(encoding='utf-8'))
@@ -44,7 +47,9 @@ names = {c for d in data for s in pick(d, NAMES) for c in s} & every
 regalia = han(Path('src/engine/regalia.ts').read_text(encoding='utf-8'))
 ui = han(code)
 # 粉圓的「真」和用到它的字是舊字形，跟課本不同，換成昭源環方的（game.css 用 unicode-range 接起來）
-OLD_FORMS = set('真鎮填慎顛嗔滇縝巔癲')
+ROUND_FIX = set('真鎮填慎顛嗔滇縝巔癲')
+# 粉圓本來就沒有的字（部首「氵、艹」和少見的字）也用昭源環方補，免得同一句話混進手機的字型
+ROUND_FIX |= {c for c in every - set(map(chr, TTFont(SRC / 'Huninn.ttf', lazy=True).getBestCmap())) if '\u2e80' <= c <= '\u9fff'}
 grade = lambda p: int(m[1]) if (m := re.search(r'(?:ch-g|/[a-z])(\d)', str(p))) else 0
 pages, letters = set(), set()
 for p in sorted(Path('src/content').rglob('*.json')):
@@ -62,10 +67,11 @@ for p in sorted(Path('src/content').rglob('*.json')):
             for x in v:
                 walk(x)
     walk(json.loads(p.read_text(encoding='utf-8')))
+pages |= han(''.join(p.read_text(encoding='utf-8') for p in Path('assets/gentle').glob('*.ts')))  # 安心顯示會把書頁上的幾個詞換掉
 names |= regalia | han(Path('src/content/crossings.ts').read_text(encoding='utf-8'))  # 過橋喚名也用毛筆字
 FACES = {
-    'round-game': ('Huninn.ttf', (every | latin) - OLD_FORMS, None),
-    'round-fix': ('GoRound.ttf', OLD_FORMS, {'wght': 470}),
+    'round-game': ('Huninn.ttf', (every | latin) - ROUND_FIX, None),
+    'round-fix': ('GoRound.ttf', ROUND_FIX, {'wght': 470}),
     'song-game': ('Song.ttf', titles | names | ui | latin, {'wght': 900}),
     'song-text': ('Song.ttf', (pages & every) | latin | set('‘’“”—…'), {'wght': 500}),
     'sign-game': ('ChenYu.ttf', (letters & every) | latin, None),
@@ -95,6 +101,8 @@ for name, (file, chars, axis) in FACES.items():
     if name == 'seal-game':
         # 篆書字不齊，程式照這份清單決定哪幾個字有篆書可以看
         (OUT / 'seal.txt').write_text(''.join(sorted(have & every)) + '\n', encoding='utf-8')
+    if name == 'round-fix':
+        print('game.css 那一行的 unicode-range 要寫：' + ', '.join(f'U+{ord(c):X}' for c in sorted(have & chars)))
     lost = sorted(c for c in chars - have if not c.isspace())
     print(f'{name} {len(have)} 字 {out.stat().st_size // 1024} KB' + (f'，缺 {len(lost)}：{"".join(lost[:40])}' if lost else ''))
 # 給 tests/font.smoke.ts 核對真名與標題有沒有漏字

@@ -1,7 +1,7 @@
 /** Smoke：故事裡下雨，城鎮裡也在下（docs/sky.md「城鎮」）。故事表裡發生在城鎮的，一筆一筆走到那一刻去看 */
 import { afterAll, expect, test } from 'bun:test';
-import { sun } from '../assets/map/daylight/sun.ts';
-import { skyAt } from '../assets/map/daylight/weather.ts';
+import { Sun, sun, TURN } from '../assets/map/daylight/sun.ts';
+import { skyAt, sourceOn } from '../assets/map/daylight/weather.ts';
 import { stopsOf } from '../scripts/pace.ts';
 import { storyWeather } from '../scripts/story-weather.ts';
 import type { StoryWeather, Zone } from '../src/content/schema.ts';
@@ -12,7 +12,8 @@ import type { SaveData } from '../src/save/types.ts';
 import type { Desk } from '../src/ui/audio.ts';
 import { TerrainAudio } from '../src/ui/audio-terrain.ts';
 import { quests, towns, zones } from '../src/ui/content.ts';
-import { gateOf, stopOf } from '../src/ui/flow.ts';
+import { gateOf, stopOf, type Overlay } from '../src/ui/flow.ts';
+import { leadOf } from '../src/ui/useWeather.ts';
 import { town } from './sky-stage.ts';
 
 const { term, now, story } = sun;
@@ -66,7 +67,8 @@ test('主線：發生在城鎮的每一筆，走到那一刻，城裡的天氣�
   const lit = new Set<string>(), bad: string[] = [], cuts: string[] = [];
   let before: string[] = [];
   for (const { at, p } of walk()) {
-    const pins = sun.story = pinsOf(p, quests, zones), now = pins.map((x) => x.id);
+    // 正在讀的就是這一幕
+    const pins = sun.story = pinsOf(p, quests, zones, undefined, at.split(' ')[0]!), now = pins.map((x) => x.id);
     if (now.join() !== before.join()) {
       for (const pin of pins) for (const z of townsOf(pin)) { if (kindOf.get(pin.id) !== 'main') continue; lit.add(pin.id); const what = wrong(pin, z); if (what) bad.push(`${at}：${pin.id}：${what}`); }
       // 下雨的那一筆結束了，同一座城接著是別的天氣，或是放晴
@@ -105,8 +107,9 @@ test('有些城鎮本來就會有陣雨：故事說雨停了，就要寫到那�
 
 const KEYS = ['rain', 'snow', 'fog', 'wind', 'water', 'still', 'lying'] as const;
 
-test('支線：沒有主線在說的時候照支線；主線在同一座城說了別的，照主線', () => {
+test('支線：正在讀那一段、或走在路上跟著它的時候照支線，主線在同一座城說了別的也一樣；沒跟著就照主線；停住永遠優先', () => {
   const side = inTown.filter((r) => r.kind === 'side'), told = new Set<string>(), tried = new Set<string>(), clash = new Map<string, Set<string>>(), bad: string[] = [];
+  let halted = 0;
   for (const { at, p } of walk()) {
     const main = pinsOf(p, quests, zones).filter((x) => kindOf.get(x.id) === 'main');
     for (const r of side) {
@@ -117,21 +120,67 @@ test('支線：沒有主線在說的時候照支線；主線在同一座城說�
       delete before.story[q.questId];
       if (stateOf(q, before) !== 'open') continue;
       tried.add(key);
-      sun.story = pinsOf(mine, quests, zones);
-      // 真的看到的：支線先鋪底，主線說了什麼就蓋過去
-      const real: Partial<Pin> = Object.assign({}, r, ...over.map((x) => Object.fromEntries(KEYS.filter((k) => x[k] !== undefined).map((k) => [k, x[k]]))));
-      const what = wrong(real, z);
-      if (what) bad.push(`${at}：${r.id}：${what}`);
-      told.add(r.id);
-      const lost = KEYS.filter((k) => r[k] !== undefined && real[k] !== r[k]);
-      if (lost.length) { const text = `${over.map((x) => x.id)}（${lost.map((k) => `${k} ${r[k]}→${real[k]}`).join('、')}）`; clash.set(r.id, (clash.get(r.id) ?? new Set()).add(text)); }
+      const still = over.some((x) => x.still), under: Partial<Pin> = Object.assign({}, r, ...over.map((x) => Object.fromEntries(KEYS.filter((k) => x[k] !== undefined).map((k) => [k, x[k]]))));
+      // 讀的是它：照它。沒有跟著它，在路上走：主線說了什麼就蓋過去
+      for (const [lead, real] of [[q.questId, r], [null, under]] as const) {
+        sun.story = pinsOf(mine, quests, zones, undefined, lead);
+        const what = wrong((still ? { still: true } : { ...real, still: false }) as Parameters<typeof wrong>[0], z);
+        if (what) bad.push(`${at}：${lead ? '正在讀' : '沒跟著'} ${r.id}：${what}`);
+      }
+      told.add(r.id); if (still) halted++;
+      const lost = KEYS.filter((k) => r[k] !== undefined && under[k] !== r[k]);
+      if (lost.length) { const text = `${over.map((x) => x.id)}（${lost.map((k) => `${k} ${under[k]}→${r[k]}`).join('、')}）`; clash.set(r.id, (clash.get(r.id) ?? new Set()).add(text)); }
     }
   }
   sun.story = [];
   expect(bad).toEqual([]);
   expect(side.filter((r) => !told.has(r.id)).map((r) => r.id)).toEqual([]);
-  console.log(`支線 ${side.length} 筆，其中 ${clash.size} 筆會和主線撞在一起，都照主線：\n${[...clash].map(([id, by]) => `  ${id} ← ${[...by].join('；')}`).join('\n')}`);
-}, 40_000);
+  // 從前正在讀也沒有雨的四條
+  const wet = side.filter((r) => r.rain && r.rain !== 'none' && [...clash.get(r.id) ?? []].some((t) => t.includes('rain none→'))).map((r) => r.id);
+  console.log(`支線 ${side.length} 筆，其中 ${clash.size} 筆和主線說的不一樣，正在讀時都照支線（${wet.length} 筆是主線放晴、支線下雨：${wet.join('、')}；${halted} 次碰到停住）：\n${[...clash].map(([id, by]) => `  ${id} ← ${[...by].join('；')}`).join('\n')}`);
+}, 60_000);
+
+test('該照誰的：讀故事照那一份；戰鬥、面板、重讀先不換；放下以後照跟著的那件事，沒有就照主線', () => {
+  const story = (more = {}) => leadOf({ kind: 'story', script: 'a', at: 'x', ...more } as Overlay, 'b');
+  expect([story(), story({ again: true }), leadOf({ kind: 'camp' } as Overlay, 'b'), leadOf({ kind: 'bag' }, null), leadOf(null, 'b'), leadOf(null, null)]).toEqual(['a', undefined, undefined, undefined, 'b', null]);
+  // 沒有天氣的那一份不會蓋過主線
+  const p = { flags: ['volume-7'], story: { 'q3-black-grain': line({ at: 'x' }) } } as unknown as P;
+  expect(pinsOf(p, quests, zones, undefined, 'q3-rope-toll').map((x) => x.id)).toEqual(pinsOf(p, quests, zones).map((x) => x.id));
+  // 停住的地方，讀哪一條都是停住
+  const [greyford] = zones.filter((z) => z.id === 'greyford'), where = [{ name: '灰渡', at: [...stopOf(greyford!).at] as [number, number], r: 10 }];
+  const rows: StoryWeather[] = [{ id: '停', kind: 'main', from: [['open:a:0']], where, rain: 'none', still: true }, { id: '雨', kind: 'side', from: [['open:b:0']], where, rain: 'heavy' }];
+  const both = pinsOf({ flags: [], story: { a: line({ at: 'x' }), b: line({ at: 'x' }) } } as unknown as P, [], [], rows, 'b');
+  expect(both.map((x) => x.id)).toEqual(['停', '雨']);
+  expect(weatherAt({ hour: 9, day: 0, mode: 'auto' }, ...where[0]!.at, both)).toMatchObject({ still: true, rain: 0 });
+});
+
+test('換天氣：三秒慢慢換，每一格都不跳；換到一半改回來也不跳；雨絲、小天空、大地圖和河水問到同一份；一說停住就停', () => {
+  const s = new Sun(), z = zones.find((x) => x.id === 'millstone')!, at = gateOf(z), where = [{ name: '這裡', at: [...stopOf(z).at] as [number, number], r: 40 }];
+  const pin = (id: string, more: Partial<Pin>): Pin => ({ id, where, snow: false, fog: 'none', ...more }), sunny = [pin('晴', { rain: 'none' })], pour = [pin('雨', { rain: 'heavy' })];
+  Object.assign(s, { term: 'summer', now: 9 });
+  let clock = 0;
+  const look = () => { const layers = s.mix(clock); return skyAt({ ...s, term: s.term, now: s.now, day: 0, mode: 'auto', story: s.story, layers }, ...at); }, seen: number[] = [];
+  const run = (ms: number) => { for (let t = 0; t < ms; t += 16) { clock += 16; seen.push(look().rain); } };
+  // 剛打開書：直接是那個樣子
+  s.tell(sunny, clock); expect(look().rain).toBe(0);
+  s.tell(pour, clock); run(1500); expect(seen.at(-1)).toBeGreaterThan(.3); expect(seen.at(-1)).toBeLessThan(.7);
+  s.tell(sunny, clock); run(800); s.tell(pour, clock); run(TURN + 32); expect(seen.at(-1)).toBe(.95); expect(s.mix(clock)).toBeNull();
+  // 讀一句存一次，每次都是新的陣列；同一份就不重換
+  s.tell([...pour], clock); expect(s.mix(clock)).toBeNull();
+  s.tell(sunny, clock); run(TURN + 32); expect(seen.at(-1)).toBe(0);
+  expect(Math.max(...seen.map((n, i) => (i ? Math.abs(n - seen[i - 1]!) : 0)))).toBeLessThan(.02);
+  s.tell([pin('停', { rain: 'none', still: true })], clock); expect(look().still).toBe(true); expect(look().wind.force).toBe(0);
+  // 換到一半，城裡的雨、小天空和河水是同一份
+  s.hush(); sun.hush(); sun.term = 'summer'; sun.now = 9;
+  sun.tell(sunny, 0); sun.tell(pour, performance.now() - TURN / 2);
+  const { seen: drawn, sky } = town(at), now = sky.update(1000, true).now;
+  expect(now.rain).toBeGreaterThan(.4); expect(now.rain).toBeLessThan(.7); expect(drawn.shown).toBe(true);
+  const path = [stopOf(z).at, [stopOf(z).at[0] + 1, stopOf(z).at[1] + 1]] as unknown as readonly Pt[];
+  expect(Math.abs(sourceOn(sun, path, 0).rain - now.rain)).toBeLessThan(.05);
+  // 讀故事時雨絲不動，但是會跟著換大小
+  const n = drawn.drawn; sun.tell(pour, 0); sun.hush(); sun.tell(pour); sky.update(1016, true); expect(drawn.drawn).toBe(n + 1); sky.update(1032, true); expect(drawn.drawn).toBe(n + 1);
+  sun.hush();
+});
 
 test('沒有故事的時候，城裡和大地圖同一點、同一刻一模一樣：城門口在下，走進去也在下', () => {
   sun.term = 'summer'; sun.story = [];

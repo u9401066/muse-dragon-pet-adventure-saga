@@ -20,6 +20,11 @@ export const TUNE = {
   sense: 9, late: 0.6,
   /** 抬頭看幾秒才動身。要等孩子看得到牠 glance 秒才走過來；等了 patience 秒還沒看到，牠就自己回去 */
   notice: 1, glance: 0.6, patience: 4,
+  /**
+   * 整本書第一次：旅伴正在說怎麼躲。孩子看得到牠 glance 秒才動身，patience 也跟著多等這麼久；
+   * 那句話出來滿 read 秒才算說過（src/ui/Dodge.tsx）。看得到牠 touch 秒才碰得到，走近了先停在 hold 外，所以開打時一定說過了
+   */
+  lesson: { glance: 2.5, read: 4, touch: 4.3 },
   /** 碰到的距離；還沒看夠就停在 hold 外 */
   touch: 0.8, hold: 1.6,
   /** 抬頭以後，至少看得到牠幾秒才准碰到（等的那 glance 秒也算）。船走得快，牠進畫面沒多久就碰上，所以多給一點 */
@@ -39,7 +44,7 @@ export const TUNE = {
 
   /** 多少走路秒沒有下一隻。新的和還沒數完的取長的 */
   quiet: {
-    /** 打完、躲掉、先離開 */ after: { rare: 60, normal: 25, often: 8 } as Often,
+    /** 打完、躲掉、先離開 */ after: { rare: 70, normal: 30, often: 10 } as Often,
     /** 剛打完，連自己走過去的也不開打 */ grace: 3,
     /** 讀檔、出城、下驛馬、回到這個分頁 */ arrive: 20,
     /** 今天上一場是輸的，重開遊戲 */ sore: 60,

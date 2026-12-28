@@ -1,7 +1,7 @@
 /* 芫荽（Kai Game）和粉圓（Round Game）先用 fonts/cover.css 的小字型，整套由 typeface.ts 在背後抓 */
 /* 介面、章名、喚名與古字：誰用哪一種見 docs/fonts.md，由 scripts/fonts/faces.py 產生。用到才下載；古字沒到以前先空著（block），不拿別的字代替 */
-/* 粉圓的「真」是舊字形，這幾個字用昭源環方 */
-@font-face { font-family: 'Round Game'; src: url('./fonts/round-fix.woff2') format('woff2'); font-display: swap; unicode-range: U+5861, U+55D4, U+5DD4, U+614E, U+6EC7, U+771F, U+7672, U+7E1D, U+93AE, U+985B; }
+/* 粉圓的「真」是舊字形，部首「氵、艹」和幾個少見的字粉圓沒有，都用昭源環方。範圍由 faces.py 印出來 */
+@font-face { font-family: 'Round Game'; src: url('./fonts/round-fix.woff2') format('woff2'); font-display: swap; unicode-range: U+2EAE, U+4EBB, U+5202, U+54D0, U+5568, U+55D4, U+5654, U+586B, U+5DD4, U+5FC4, U+614E, U+624C, U+6287, U+6C35, U+6EC7, U+706C, U+7255, U+72AD, U+7592, U+7672, U+771F, U+793B, U+7B6F, U+7E1D, U+8279, U+8864, U+8F25, U+8FB6, U+915E, U+93AE, U+93AF, U+985B, U+9A0C; }
 @font-face { font-family: 'Song Text'; src: url('./fonts/song-text.woff2') format('woff2'); font-weight: 500; font-display: swap; }
 @font-face { font-family: 'Sign Game'; src: url('./fonts/sign-game.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Vibes Game'; src: url('./fonts/vibes-game.woff2') format('woff2'); font-display: swap; }

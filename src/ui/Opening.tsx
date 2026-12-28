@@ -88,17 +88,19 @@ const vars = (s: Shot): CSSProperties => {
 /** 只多準備下一格。圖包晚到時，已掛好的圖層沿用當下運鏡進度。 */
 async function prepareLayer(src: string) {
   const image = new Image();
+  // 這時背後也在抓第一頁要用的東西，下一幕的圖排它們前面
+  image.fetchPriority = 'high';
   image.src = await urlOf(src);
   await image.decode?.();
 }
 
-/** onDone：看完或略過；onLoaded：最後一幕的圖也到了，網路空出來了 */
+/** onDone：看完或略過；onLoaded：下一幕的圖第一次備好，網路空出來了（減少動態時不多抓，要等最後一幕） */
 export function Opening({ onDone, onLoaded }: { onDone: () => void; onLoaded?: () => void }) {
   const [still] = useState(reduced), calm = gentle();
   const [at, setAt] = useState(0), title = at >= SHOTS.length, shot = SHOTS[at];
   const [started, start] = useState({ at: -1, fallback: false }), waiting = !!shot && started.at !== at;
   const [hidden, hide] = useState(() => document.hidden);
-  const root = useRef<HTMLElement>(null);
+  const root = useRef<HTMLElement>(null), spare = useRef(false);
   useEffect(() => {
     const visibility = () => hide(document.hidden);
     document.addEventListener('visibilitychange', visibility);
@@ -132,8 +134,8 @@ export function Opening({ onDone, onLoaded }: { onDone: () => void; onLoaded?: (
     if (shot.id === 'egg' && still && !calm) sound.play('evolve');
     else if (at > 0) sound.play('page');
     // 只多準備下一幕；減少動態時不多抓，等最後一幕自己到
-    const last = SHOTS.at(-1), soon = still ? (shot === last ? shot : undefined) : SHOTS[at + 1];
-    if (soon && canWarm()) void Promise.all([prepareLayer(soon.image), prepareLayer(soon.front)]).then(() => { if (soon === last) onLoaded?.(); }, () => { /* 圖沒到就不搶，播到那一幕會自己再要 */ });
+    const soon = still ? (at === SHOTS.length - 1 ? shot : undefined) : SHOTS[at + 1];
+    if (soon && canWarm()) void Promise.all([prepareLayer(soon.image), prepareLayer(soon.front)]).then(() => { if (!spare.current) { spare.current = true; onLoaded?.(); } }, () => { /* 圖沒到就不搶，播到那一幕會自己再要 */ });
   }, [at, shot, still, calm, waiting]);
   return <section ref={root} className="opening" data-calm={calm || undefined} data-shot={shot?.id ?? 'title'}
     data-paused={hidden || waiting || undefined} role="dialog" aria-modal="true" aria-label="開場" data-back="hold">

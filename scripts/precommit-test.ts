@@ -40,8 +40,8 @@ const RULES: Rule[] = [
   { pattern: /^(src\/(engine\/streets|content\/(maps|quests|traces)|ui\/world\/(board|backdrop|passers|ZoneScene))|assets\/map\/(streets|horizon)\/|scripts\/streets|tests\/streets)/, label: '街景的房屋與路人', tests: ['./tests/streets.smoke.ts'] },
   { pattern: /^(assets\/map\/aisles\/|scripts\/check-quests|src\/ui\/world\/ZoneScene|src\/engine\/map\.ts)/, label: '互動通道', tests: ['./assets/map/aisles/aisles.smoke.ts'] },
   { pattern: /^(src\/ui\/([Oo]pening|cover|packs|game\.)|assets\/opening\/|tests\/opening)/, label: '開場動畫', tests: ['./tests/opening.smoke.ts'] },
-  { pattern: /^(src\/(engine\/(weather|quest|landform\/(snow|ecology))|content\/(story|quests|roads|maps|narration|traces|schema)|ui\/(SkyDial|usePlay|world\/(KingdomScene|rain|tides)))|assets\/map\/(daylight\/(weather|sun)|kingdom048)|scripts\/story-weather|tests\/weather)/, label: '天氣', tests: ['./tests/weather.smoke.ts', './assets/map/kingdom048/ripples.smoke.ts'] },
-  { pattern: /^(src\/(engine\/weather|content\/(story-weather|maps\/kingdom)|ui\/(audio-terrain|flow|world\/(town-sky|rain)))|assets\/map\/daylight\/(weather|sun)|tests\/town-rain)/, label: '城鎮裡的天氣', tests: ['./tests/town-rain.smoke.ts'] },
+  { pattern: /^(src\/(engine\/(weather|quest|landform\/(snow|ecology))|content\/(story|quests|roads|maps|narration|traces|schema)|ui\/(SkyDial|usePlay|useWeather|world\/(KingdomScene|rain|tides)))|assets\/map\/(daylight\/(weather|sun)|kingdom048)|scripts\/story-weather|tests\/weather)/, label: '天氣', tests: ['./tests/weather.smoke.ts', './assets/map/kingdom048/ripples.smoke.ts'] },
+  { pattern: /^(src\/(engine\/weather|content\/(story-weather|maps\/kingdom)|ui\/(audio-terrain|flow|useWeather|world\/(town-sky|rain)))|assets\/map\/daylight\/(weather|sun)|tests\/town-rain)/, label: '城鎮裡的天氣', tests: ['./tests/town-rain.smoke.ts'] },
   { pattern: /^(src\/(content\/pack|ui\/(App|Inside|Late|Title|Sheets|cover|edition|inside-door|main|main-packs|packs|part|useNotice|useWalk|world-door|world\/index))|scripts\/(build-demo|weight|list-content)|tests\/first-load)/, label: '首載與晚載的包', tests: ['./tests/first-load.smoke.ts'] },
   { pattern: /^(src\/ui\/world\/(rehearsal|index|fx\/)|tests\/rehearsal)/, label: '封面先編著色器', tests: ['./tests/rehearsal.smoke.ts'] },
   { pattern: /^(src\/(engine\/(weather|landform\/snow)|content\/story-weather|ui\/(SkyDial|aims|world\/(skies|air|town-sky|fauna|country|fx\/(fog|snow|gale|pan|motes|weather|sea|clouds|night))))|assets\/map\/(daylight\/(weather|sun)|verge\/frost|millstone\/scenery)|tests\/sky-(draw|stage))/, label: '霧、雪、大風的畫面', tests: ['./tests/sky-draw.smoke.ts'] },
@@ -56,7 +56,7 @@ const RULES: Rule[] = [
   { pattern: /^(src\/engine\/(heardgen|mathgen-core)|src\/content\/(heard|story|quests|roads|schema)|src\/ui\/content\.ts|scripts\/list-content|tests\/heardgen)/, label: '聽過的海語', tests: ['./tests/heardgen.smoke.ts'] },
   { pattern: /^(src\/engine\/(loregen|gen[.-])|tests\/loregen|src\/content\/knowledge|data\/knowledge\/)/, label: '知識卡出題', tests: ['./tests/loregen.smoke.ts'] },
   { pattern: /^(src\/(content\/|ui\/(Parents|ForParents|Title|Report))|scripts\/(pace|plan|novel|volume)\.ts|data\/curriculum)/, label: '給家長的說明', tests: ['./tests/parents.smoke.ts'] },
-  { pattern: /^(src\/(content|engine)|data\/(questions|knowledge)|scripts\/fonts|src\/ui\/fonts)\//, label: '字型', tests: ['./tests/font.smoke.ts'] },
+  { pattern: /^((src\/(content|engine|ui)|data\/(questions|knowledge)|scripts\/fonts)\/|docs\/foe-new|tests\/font\.)/, label: '字型', tests: ['./tests/font.smoke.ts'] },
   // 封面、提示、設定和開頭那幾頁的字，小字型都要有（scripts/fonts/cover-text.ts 的 SCREENS）
   { pattern: /^(src\/(ui\/|save\/carry|engine\/growth|content\/(maps\/|story\/ch-g0-))|assets\/(gentle\/Control|map\/daylight\/SkyChoice|runtime\/(steady|media))|scripts\/(boot|weight|fonts\/)|tests\/cover-font)/, label: '封面的小字型', tests: ['./tests/cover-font.smoke.ts'] },
   // 動手題沿用各科的句型與字詞表，戰鬥抽題也要確認沒有混進來
@@ -101,7 +101,7 @@ const RULES: Rule[] = [
   { pattern: /^src\/ui\//, label: '畫面', tests: ['./tests/engine.smoke.ts', './tests/leave.smoke.ts'] },
   { pattern: /^(src\/ui\/(Wayside|cleft-posts|realm|world\/(country|survey|KingdomScene))|src\/engine\/(realm|kingdom-walk|walls|bridges|creeks|ferry|landform\/(streams|tributaries))|src\/content\/(crossings|maps\/kingdom)|assets\/maps\/(wayside|ways070)\/|tests\/(wayside|kingdom-walk|walls|creeks))/, label: '王國大道', tests: ['./tests/wayside.smoke.ts', './tests/realm.smoke.ts', './tests/kingdom-walk.smoke.ts', './tests/walls.smoke.ts', './tests/creeks.smoke.ts', './assets/ref/bridge-audit070/gates.smoke.ts'] },
   { pattern: /^(src\/engine\/(roam\/|realm)|tests\/roam\.)/, label: '野外的失名者', tests: ['./tests/roam.smoke.ts'] },
-  { pattern: /^(src\/(engine\/roam\/|save\/(actions|schema)|ui\/(roaming|useWild|wild|flow|useBattle|useWalk|useTravel|usePlay|Fights|Campfire|Nearby|Hud|world\/(herd|link|KingdomScene|detour)))|tests\/roaming)/, label: '野外的失名者接上大地圖', tests: ['./tests/roaming.smoke.ts'] },
+  { pattern: /^(src\/(engine\/roam\/|save\/(actions|schema)|ui\/(roaming|[Dd]odge|useWild|wild|flow|useBattle|useWalk|useTravel|usePlay|Fights|Campfire|Nearby|Hud|world\/(herd|link|KingdomScene|detour)))|tests\/roaming)/, label: '野外的失名者接上大地圖', tests: ['./tests/roaming.smoke.ts'] },
   { pattern: /^(src\/(content\/(haunts|foe-notes|foes|sites)|engine\/(roam\/|landform\/ecology)|save\/(actions|schema|server|types)|ui\/(wild|FoeOrigin|FoeBook|flow|Fights|packs))|dev-saves\/|tests\/wild)/, label: '野外的失名者：資料、存檔和獎勵', tests: ['./tests/wild.smoke.ts'] },
   { pattern: /^(src\/engine\/(spot|tries|mathgen-lost)|src\/ui\/(focus|back|Quiz|Practice|StoryPanel|Journal|Panels|content)|src\/content\/(story|quests|roads|readings)|tests\/reply)/, label: '答題以後', tests: ['./tests/reply.smoke.ts'] },
   // 哪一張畫面都可能多一顆關閉鈕、多聽一次 Esc，所以整個 src/ui/ 都看
@@ -120,6 +120,8 @@ const RULES: Rule[] = [
   // 圖有沒有登記。地圖、任務與痕跡的測試只引用圖的檔名，不看內容；圖刪了、改名了還有人引用，由 dangling 擋
   { pattern: /^assets\//, label: '素材', tests: ['./tests/content.smoke.ts', './tests/objects.smoke.ts', './tests/reading.smoke.ts'], validateJson: true },
   { pattern: /^assets\/.*\.tsx?$/, label: '素材的程式', tests: ['./tests/font.smoke.ts', './tests/zone.smoke.ts', './tests/quest.smoke.ts', './tests/trace.smoke.ts'] },
+  { pattern: /^(src\/(engine\/map|content\/(maps\/|plots|traces\/)|ui\/(aims|Nearby|world\/ZoneScene))|assets\/(maps\/turns\/step|map\/aisles\/stance)|tests\/at-hand)/, label: '手邊的東西都按得到', tests: ['./tests/at-hand.smoke.ts'] },
+  { pattern: /^(src\/(engine\/(foot|realm|creeks|roam\/)|content\/(haunts|maps\/kingdom)|ui\/(homes|FoeHome|FoeFace|FoeBook|RealmMap|wild|roaming|realm))|tests\/homes)/, label: '住下來的失名者在哪裡', tests: ['./tests/homes.smoke.ts'] },
   { pattern: /^(src\/(engine\/(quest|map)|content\/maps\/(everlight|lamp-harbor|three-lamps-harbor)|ui\/(aims|content|events|packs|RealmMap)|save\/actions)|assets\/map\/harbor070\/|tests\/ward)/, label: '城區', tests: ['./tests/ward.smoke.ts'] },
   { pattern: /^(src\/(engine\/mends|content\/(mends|maps\/|traces\/)|save\/(actions|schema|server|types)|ui\/(Mend|aims|sprites|useTravel))|scripts\/art-packs|tests\/mends)/, label: '一起蓋', tests: ['./tests/mends.smoke.ts'] },
   { pattern: /^(src\/content\/(story|quests|roads|clues|narration|novel)|scripts\/novel|src\/engine\/novel|src\/ui\/clues)/, label: '小說、線索與人名', tests: ['./tests/novel.smoke.ts', './tests/clues.smoke.ts', './tests/names.smoke.ts'] },

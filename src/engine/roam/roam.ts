@@ -20,6 +20,7 @@ export interface Now {
   /** 小龍是蛋、在休養、還沒打過故事裡的第一場：看得到，不過來，也不開打 */ peace?: boolean;
   /** 孩子選了「先別讓牠們過來」：不過來，自己走過去還是能打 */ truce?: boolean;
   /** 剛關掉觀察卡，手指可能還在按：牠停在一步外，走過去也先不開打 */ wait?: boolean;
+  /** 整本書第一次有一隻走過來，旅伴正在說怎麼躲：牠多等一下，讓孩子讀完 */ lesson?: boolean;
   /** 正在帶路。left 是再幾秒會到 */ guided?: boolean; left?: number;
   rain?: boolean; wind?: boolean;
   /** 手機變慢 */ slow?: boolean;
@@ -154,7 +155,7 @@ export class Roam {
     for (const b of this.bodies.values()) {
       const path = (x: number, y: number) => pathOf(b, land, refuge, x, y), chasing = this.chaser === b, was = b.push, seen = shown(b);
       const gone = !this.sees(now.view, b.x, b.y, TUNE.unseen) && !this.sees(now.view, b.nest.home[0], b.nest.home[1], TUNE.unseen);
-      const step = move(b, kid, dt, seen, foot, calm || !!now.truce, path, { wait: now.wait, shy: this.mild, gone });
+      const step = move(b, kid, dt, seen, foot, calm || !!now.truce, path, { wait: now.wait, shy: this.mild, gone, lesson: now.lesson });
       if (step === 'quit') { this.giveUp(b, now.rate); if (b.told) tell('quit', b); continue; }
       if (chasing && !b.told && shown(b)) { b.told = true; tell('notice', b); }
       if (step === 'touch') { this.begin(b, false); tell('touch', b); return out!; }
@@ -181,7 +182,7 @@ export class Roam {
       if (foot.wet !== b.nest.wet && b.kind.gait !== 'swim') continue;
       if (b.y < kid.y - 1 && land.backdrop?.(kid.x, kid.y)) continue;
       const d = hypot(b.x - kid.x, b.y - kid.y);
-      if (d < bestAt && due(b, kid, comeSpeed(path(b.x, b.y), foot.pace))) { best = b; bestAt = d; }
+      if (d < bestAt && due(b, kid, comeSpeed(path(b.x, b.y), foot.pace), now.lesson)) { best = b; bestAt = d; }
     }
     // 有一隻正在面對面等題目，就不再叫別隻
     if (best && !this.chaser && ![...this.bodies.values()].some((b) => b.mood === 'face')) {

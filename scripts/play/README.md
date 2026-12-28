@@ -8,7 +8,7 @@
    - 整趟旅程：`GAME=http://localhost:4180/ node <repo>/scripts/play/journey.cjs <年級>`
    - 長路的路邊故事（可一次給好幾則）：`GAME=http://localhost:4180/ node <repo>/scripts/play/tale.cjs <故事 id>…`
    - 五種戰鬥的進出：`GAME=http://localhost:4180/ node <repo>/scripts/play/battle.cjs [map story road curse heart hand]`，不寫種類就全部都走，約八分鐘。`hand` 是同一個地圖失名者換成五年級的存檔，每一場都有動手題。前面加 `PART=1`（先離開）、`2`（輸）、`3`（贏）就只走那一段
-   - 野外的失名者：`GAME=http://localhost:4180/ node <repo>/scripts/play/roam.cjs [dodge win bye lose camp friend]`，一種走法約半分鐘。真的走在大道上：看牠抬頭、走過來，躲開一次、碰到一次，贏（第一次的住下來、之後的走掉）、輸（離城近、離城遠）、和住下來的練習
+   - 野外的失名者：`GAME=http://localhost:4180/ node <repo>/scripts/play/roam.cjs [dodge win bye lose camp friend first dragon cut]`（後三種看第一次有失名者走過來時，旅伴說怎麼躲；`cut` 是說到一半牠就不來了），一種走法約半分鐘。真的走在大道上：看牠抬頭、走過來，躲開一次、碰到一次，贏（第一次的住下來、之後的走掉）、輸（離城近、離城遠）、和住下來的練習
    - 搭驛馬：`GAME=http://localhost:4180/ node <repo>/scripts/play/ride.cjs`，從大道上、從城裡各叫一次，出城要站在新到的城外。大道上另外走一趟，把大地圖回報位置的時機固定在換場那一刻（`wild.cjs` 的 `pin`），不必碰運氣。`roam.cjs lose` 落敗回城以後也用同一招查一次
 
 `layout.cjs` 是版型檢查：字超出格子、跑到手機外面、格線切到字、捲動的字蓋到框、主要按鈕藏在底下、按鈕太小或被蓋住。單獨執行會打開封面、地圖和每個面板，換幾種手機尺寸看一遍；另外四支腳本每走一步也會查一次，出現 `跑版` 就是有問題。

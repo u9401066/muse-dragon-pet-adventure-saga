@@ -1,7 +1,6 @@
 import { habitatElevation } from '../../../src/engine/landform/ecology.ts';
 import { type Pt } from '../../../src/engine/realm.ts';
-import { sourceAt } from '../../../src/engine/weather.ts';
-import { pinsOn, timeOf, type Clock } from '../daylight/weather.ts';
+import { sourceOn, type Clock } from '../daylight/weather.ts';
 
 export type Weather = Clock;
 export type Water = { level: number; rain: number; flood: number };
@@ -23,7 +22,7 @@ export function catchment(path: readonly Pt[]) {
   const relief=clamp((habitatElevation(x,y)-habitatElevation(...end))/1100);
   return (clock:Weather, downstream:number):Water => {
     const level=seasons[clock.term ?? 'first'];
-    const {rain,age,strength}=sourceAt(timeOf(clock),path,downstream,pinsOn(clock));
+    const {rain,age,strength}=sourceOn(clock,path,downstream);
     if (!strength) return {level,rain,flood:0};
     // 山雨先落，短陡河谷快速集水。洪峰往下游走時變平，退水比漲水慢。
     const since=age-.45-.8*downstream;

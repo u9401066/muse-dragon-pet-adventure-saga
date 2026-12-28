@@ -284,6 +284,19 @@ test('牠抬頭了、孩子還沒看到：留在原地等，不會走過來；�
   late.stand(DT * 3, all); expect(late.b.mood).toBe('come');
 });
 
+test('整本書第一次：旅伴在說怎麼躲，牠多等到孩子讀得完才走過來；之後照平常', () => {
+  const { roam, b, stand } = waiting(), all = { clear: eye(b.x, b.y), lesson: true };
+  // 還沒看到的時候也多等一下，不會話才說到一半就回去
+  expect(stand(TUNE.patience, { lesson: true })).toEqual([]); expect(b.mood).toBe('notice');
+  expect(stand(TUNE.lesson.glance - DT * 2, all)).toEqual(['notice']); expect(b.mood).toBe('notice');
+  stand(DT * 3, all); expect(b.mood).toBe('come');
+  // 孩子就站在牠身邊：話還沒讀完，牠先停在一步外，讀完了才碰得到
+  const near = (secs: number) => { const got: string[] = []; for (let t = 0; t < secs && !got.length; t += DT) got.push(...roam.step(DT, at(b.x + .5, b.y, 0, 0, { rate: 'often', lesson: true })).map((e) => e.type)); return got; };
+  expect(near(TUNE.lesson.touch - b.seen - DT * 2)).toEqual([]); expect(b.seen).toBeGreaterThan(TUNE.lesson.read);
+  expect(near(1)).toEqual(['touch']);
+  const next = waiting(); next.stand(2, { clear: eye(next.b.x, next.b.y) }); expect(next.b.mood).toBe('come');
+});
+
 test('等到一半什麼都可能發生：每一種都放得開，後面照樣有別隻過來', () => {
   const calm: Partial<Now>[] = [{ peace: true }, { truce: true }, { rate: 'off' }];
   const patient: Partial<Now>[] = [{ ready: () => false }, { wait: true }, { slow: true }, { night: true }, { guided: true, left: 5 }, { rain: true, wind: true }];

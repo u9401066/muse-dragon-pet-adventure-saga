@@ -55,6 +55,7 @@ import { overlaps, sheltered } from '../../../assets/map/sightline/view.ts';
 import { detailOf, openedKey } from '../../../assets/map/details.ts';
 import { bodyOf, isDrawn, Props, settle, SHEETS, spriteOf } from './props.ts';
 import { artOf } from '../../engine/trace.ts';
+import { foeOf } from './foe-map.ts';
 import { gestureFrame } from '../../../assets/map/gestures/index.ts';
 import { CYCLE as VISIT_CYCLE, errand, turnTo, type Turn } from '../../../assets/map/gestures/revisits.ts';
 import { Resident, type Traffic } from '../../../assets/map/folk066/travel.ts';
@@ -62,7 +63,6 @@ import { restPose } from '../../../assets/map/folk066/routine.ts';
 import { sun } from '../../../assets/map/daylight/sun.ts';
 import { requestWalk, standingView } from '../../../assets/map/folk066/originals.ts';
 import { loadImage } from './figures.ts';
-import { foeOf } from './foe-map.ts';
 import { pace } from './fx/level.ts';
 import { TownWater } from './fx/water.ts';
 import type { Spot } from './skies.ts';
@@ -246,7 +246,7 @@ export class ZoneScene extends Phaser.Scene {
 
   create(data: ZoneInit): void {
     const room = data.room ?? null;
-    this.inspection.clear();
+    this.inspection.clear(); this.seen.clear();
     this.d = data; this.map = room ? roomZone(data.zone, room) : data.zone;
     this.residents = []; this.actors = []; this.covers = []; this.tinted = []; this.wintry = []; this.chests.clear(); this.bodies.clear(); this.near = null; this.marks = []; this.halos = []; this.sills = []; this.blank = null; this.lamp = null; this.torch = null; this.busy = false; this.passing = false; this.tick = 0; this.scent = null; this.sniff = null;
     this.sight.length = 0;
@@ -759,6 +759,11 @@ export class ZoneScene extends Phaser.Scene {
     this.smell(this.party.x, this.party.y);
   }
 
+  /** 剛看過、人還在旁邊的東西。走開幾步就忘記，回頭可以再看 */
+  private seen = new Set<string>();
+  /** 看過了：旁邊擠著還沒看過的，按鈕就輪到它。大桌子、站著的人才不會一直佔著 */
+  looked(id: string): void { this.seen.add(id); }
+
   /** 碰一下：牠跳起來、鐘晃了晃。關掉動畫時不動，聲音與說明文字照常 */
   touch(id: string, move: Move): void {
     const img = this.bodies.get(id) ?? this.actors.find((a) => a.o.id === id)?.img;
@@ -1022,9 +1027,15 @@ export class ZoneScene extends Phaser.Scene {
   /** 手邊最近、可以互動的東西；站在門口時門優先。安撫過的失名者平常不必理，但任務要找牠時仍要能互動 */
   private closest(x: number, y: number): Near | null {
     const priority = this.inspection.size ? this.inspection : this.targets;
+    const at = (o: ZoneObject) => { const a = this.actors.find((e) => e.o === o); return a && { x: a.img.x, y: a.img.y - 20 }; };
+    for (const o of this.seen.size ? this.map.objects : []) {
+      const p = at(o) ?? { x: (o.at[0] + (o.size?.[0] ?? 1) / 2) * TILE, y: (o.at[1] + (o.size?.[1] ?? 1) / 2) * TILE };
+      if (Math.hypot(p.x - x, p.y - y) > TILE * (2.5 + Math.max(...(o.size ?? [1, 1])) / 2)) this.seen.delete(o.id);
+    }
     const best = nearest(this.map.objects, this.gates, x, y, priority,
       (o) => (o.kind === 'foe' && this.d.calmed.includes(o.id) && !this.targets.has(o.id)) || (this.underground(o) && o !== this.scent?.o) || asleep(o, this.d.unmet),
-      (o) => { const a = this.actors.find((e) => e.o === o); return a && { x: a.img.x, y: a.img.y - 20 }; });
+      // 還在讀的時候先不換，讀完再輪
+      at, (o) => !hold.on && this.seen.has(o.id));
     return besideChest(best, this.map, x, y, priority, this.d.opened);
   }
 }

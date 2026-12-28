@@ -1,5 +1,5 @@
 /** 進出地區與大地圖、帶路、記下走到哪裡。走路時的狀態在 useWalk.ts */
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { journeyHome } from '../../assets/items/checks/consumables.ts';
 import { canWarm } from '../../assets/runtime/media.ts';
@@ -14,6 +14,7 @@ import { aheadOf } from './ahead.ts';
 import { Crossing, unmoved, type Live, type Stand } from './crossing.ts';
 import { aimsOf, completedOf, freshIn, gateHint, lookOf, type Aims } from './aims.ts';
 import { FAR, foes, kingdom, mistOf, quests, zones } from './content.ts';
+import type { Lodge } from './homes.ts';
 import { metNoOne } from './met.ts';
 import { gateOf, home, START, type Overlay } from './flow.ts';
 import { spritesOf } from './sprites.ts';
@@ -51,6 +52,10 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
   const errand = useRef<string | null>(null);
   /** 在全圖上點的地方：地圖收起來就沿路走過去 */
   const bound = useRef<readonly [number, number] | null>(null);
+  /** 正在找哪一隻住下來的失名者：路上停下來時，上方還是寫牠，「沿路走」也接著去找牠 */
+  const [quarry, setQuarry] = useState<Pick<Lodge, 'id' | 'name' | 'at'> | null>(null);
+  /** 去找牠；人在城裡，就等走上大道再出發。給 null 就是改做別的事了 */
+  const seek = (home: typeof quarry) => { setQuarry(home); bound.current = home && home.at; };
   /** 王國的地面與樹石；第一次走出城時下載。裡面的圖跟著大區增減，有這個不代表那一帶的圖都在 */
   const land = useRef<Art | null>(null);
   /** 那一帶的山水、農舍都抓好了沒有 */
@@ -171,6 +176,8 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
     world!.zoneScene.refresh({ zone: v, completed: completed(), fresh: freshIn(v, book.current!.save.progress), calmed: calmed(inside.current) });
   };
   const goZone = (z: Zone, from: [number, number] | null = null) => {
+    // 從這一區走到另一區，就是在忙城裡的事了
+    if (spot.current === 'zone' && inside.current.id !== z.id) seek(null);
     const { progress, player } = book.current!.save, solved = !!progress.story[z.story]?.ending;
     const opened = objectsOf(view(z)).flatMap((o) => (progress.opened.includes(`${z.id}/${o.id}`) ? [o.id] : []));
     shown.current = looks(z);
@@ -195,6 +202,7 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
   /** 搭驛馬到去過的地方 */
   const ride = (z: Zone) => {
     if (blocked()) return;
+    seek(null);
     marker.current();
     cross(`驛馬 ${z.id}`, (live) => fetchZone(z, live), () => { moveTo(z); goZone(z); tell(`驛馬把你們送到了${z.name}`); });
   };
@@ -210,7 +218,7 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
       () => {
         went = true;
         openBag.current = null;
-        bound.current = null;
+        seek(null);
         at.current = [...START];
         spot.current = 'kingdom';
         // 圖已經在這一趟備好了，直接走上去；再叫 goKingdom 會又開一趟
@@ -225,6 +233,10 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
   useEffect(() => { if (world && where === 'zone') world.zoneScene.point(pins); }, [world, where, zone, JSON.stringify(pins)]);
   useEffect(() => { if (world && where === 'zone') world.zoneScene.follow(trail); }, [world, where, zone, trail]);
   useEffect(() => () => world?.zoneScene.stopWalk(), [world, where, aims?.guide, overlay]);
+  // 走到了，或自己走到牠旁邊了，就不必再找。在城裡讀起故事，或闔上了書，也是
+  useEffect(() => on('came', () => setQuarry(null)), []);
+  useEffect(() => { if (quarry && !walk.guiding && walk.friend === quarry.id) setQuarry(null); }, [quarry, walk.guiding, walk.friend]);
+  useEffect(() => { if (where === 'title' || (where === 'zone' && overlay?.kind === 'story')) seek(null); }, [where, overlay]);
   /** 沿著大道自動走過去；搖桿一推就停 */
   const walkTo = (to: readonly [number, number]) => { if (!world!.kingdomScene.walkTo(to)) tell('這裡沒有路通往那邊'); };
   // 在設定裡改了「減少動態」：關掉面板以後，地圖照新的設定重畫。要排在出發前面，重畫會清掉路線
@@ -233,7 +245,7 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
   useEffect(() => { const id = errand.current; if (free && id) { errand.current = null; world!.zoneScene.guideTo(id, true); } }, [free]);
 
   return {
-    /** 沒有蓋著任何東西，可以走路 */ free, pins, explored, errand, bound, homeNearby, returnHome,
+    /** 沒有蓋著任何東西，可以走路 */ free, pins, explored, errand, bound, quarry, seek, homeNearby, returnHome,
     mark: () => marker.current(), later, view, redress, goKingdom, goZone, cross, halt, fetchZone, fetchLand, spritesOf, enter, ride, walkTo, moveTo,
   };
 }

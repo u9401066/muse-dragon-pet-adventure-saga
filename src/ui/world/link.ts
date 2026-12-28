@@ -26,6 +26,8 @@ export interface LinkEvents {
   sighting: (key: string, x: number, y: number, highlight?:()=>void) => void;
   ferry: (offer: Passage) => void;
   guiding: (active: boolean) => void;
+  /** 大地圖上沿著路走到底了；半路停下來的不算 */
+  came: () => void;
   near: (o: Near | null) => void;
   /** 走進一個地方：地名與題辭 */
   arrive: (p: { name: string; line: string }) => void;
@@ -43,6 +45,8 @@ export interface LinkEvents {
   meet: (m: Meeting) => void;
   /** 有一隻看到孩子、正要走過來；走開或打起來就是 false */
   chase: (on: boolean) => void;
+  /** 整本書第一次有一隻走過來：旅伴說怎麼躲。給牠在畫面上的位置，話不要蓋住牠 */
+  dodge: (at: { left: number; top: number }) => void;
   /** 走到住下來的那一隻旁邊；離開是 null */
   friend: (id: string | null) => void;
   /** 牠抬頭的短音，和走近住下來那一隻的輕鈴 */
@@ -96,7 +100,7 @@ export const attire = { suit: 'sylvie', /** 希爾薇這段路不在身邊（src
 /** 當下在鏡頭中、能看清楚的鳥獸，供沿路對話取用。退場或休息就撤下。 */
 export const visibleWildlife = new Map<object,string>();
 
-const handlers: { [K in keyof LinkEvents]: Set<LinkEvents[K]> } = { sighting: new Set(), ferry: new Set(), guiding: new Set(), near: new Set(), arrive: new Set(), tread: new Set(), place: new Set(), spot: new Set(), mark: new Set(), travel: new Set(), blocked: new Set(), fps: new Set(), lost: new Set(), step: new Set(), hint: new Set(), toll: new Set(), meet: new Set(), chase: new Set(), friend: new Set(), cue: new Set() };
+const handlers: { [K in keyof LinkEvents]: Set<LinkEvents[K]> } = { sighting: new Set(), ferry: new Set(), guiding: new Set(), came: new Set(), near: new Set(), arrive: new Set(), tread: new Set(), place: new Set(), spot: new Set(), mark: new Set(), travel: new Set(), blocked: new Set(), fps: new Set(), lost: new Set(), step: new Set(), hint: new Set(), toll: new Set(), meet: new Set(), chase: new Set(), dodge: new Set(), friend: new Set(), cue: new Set() };
 
 export function on<K extends keyof LinkEvents>(key: K, fn: LinkEvents[K]): () => void {
   handlers[key].add(fn);

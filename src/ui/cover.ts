@@ -90,13 +90,19 @@ export function coverOf({ shelf, notice, walk, trip, resume, show }: Desk) {
     },
     /** 所有人都從第一卷讀起；題目的深淺另外照各科程度 */
     begin: (slot: number) => openBook(slot, defaultSave(), true),
-    /** 孩子還在看開場，先把長明城的劇本和前幾場要用的題庫抓回來。一次一包，網路慢或切到背景就停；沒抓到也不說，按下去時會再抓 */
+    /**
+     * 孩子還在看開場，先把第一頁要用的抓回來：翻開書以後的畫面、長明城的劇本、題庫，再來是整套字型和長明城的圖。
+     * 略過開場的孩子只讓出一兩秒，所以排在前面的是後面都要等它的那幾樣。題庫一次一包，網路慢或切到背景就停；沒抓到也不說，按下去時會再抓
+     */
     ahead: async (): Promise<void> => {
-      if (canWarm()) await openInside().catch(() => undefined);
+      const mine = visit, go = () => mine === visit && canWarm(), pages = canWarm() ? openInside().catch(() => undefined) : undefined;
       for (const id of [...zonePacks(homeZone.id), ...savePacks(defaultSave())]) {
         if (!canWarm()) return;
         try { await needPacks([id]); } catch { return; }
       }
+      await pages;
+      if (go()) await wholeFonts();
+      if (go()) await walk.world?.fetchTown(trip.spritesOf(homeZone), homeZone.ground, go);
     },
     backToTitle: () => { trip.halt(); shelf.close(); show(null); walk.setWhere('title'); },
   };

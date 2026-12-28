@@ -13,6 +13,7 @@ import { paceOf, SCALE, type Pt } from '../engine/realm.ts';
 import type { Weather } from '../engine/weather.ts';
 import { settledIn, taipeiDate } from '../save/actions.ts';
 import type { SaveData } from '../save/types.ts';
+import { dodgeTeller } from './dodge.ts';
 import { FOES, foeSkin, SCENES } from './battle-art.ts';
 import { urlOf } from './bundle.ts';
 import { foeById, zoneById } from './content.ts';
@@ -137,12 +138,14 @@ export class Wilds {
     const out = this.roam.step(dt, {
       kid: { x, y, vx, vy }, view, clear, hidden, rate, held, guided, left, slow, night: daylight(sun.now).night > 0.5,
       peace: alone(save) || !fought(save), truce: today && save.daily.wild.calm,
-      wait: now < this.until, rain: sky.rain > 0.15, wind: sky.wind.force > GALE, ready: this.ready,
+      wait: now < this.until, rain: sky.rain > 0.15, wind: sky.wind.force > GALE, ready: this.ready, lesson: this.lesson,
     });
     if (!held && rate !== 'off') for (const id of this.roam.wanted(this.ready)) this.fetch(id, save, now);
     for (const e of out) if (e.type === 'notice' || e.type === 'face') this.warm(e.body.kind.id);
     return out;
   }
+  /** 還沒有人教過這個孩子怎麼躲，而且有旅伴可以說 */
+  get lesson(): boolean { const save = this.save(); return !!save && dodgeTeller(save) !== null; }
   /** 正在過來、孩子也看得到的那一隻；面對面等題目的也算 */
   get chaser(): Body | null {
     const b = this.roam.coming;

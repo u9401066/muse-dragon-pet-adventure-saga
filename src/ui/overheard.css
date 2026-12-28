@@ -38,3 +38,9 @@
   .overheard[data-field] { display:block; }
   .overheard .field-picture { display:none; }
 }
+
+/* 第一次有失名者走過來：只有一句話，沒有圖。牠在左上角，或那裡已經有提示時，放到下面 */
+.overheard[data-dodge] { background: #2a1505e0; }
+.phone:has(> .hud) > .overheard[data-dodge=low] { visibility: visible; top: auto; bottom: calc(var(--dock) + 14px); }
+/* 走到有行動按鈕的地方，跟按鈕排在一起、放在最上面，按鈕多高都不會蓋住字（walk.css 的走路排版） */
+.phone:has(> .hud:not(.long)) > .overheard[data-dodge=low] { position: relative; inset: auto; order: -1; grid-column: 1 / -1; }

@@ -25,6 +25,8 @@ export class Skies {
   private rain: Phaser.GameObjects.Graphics;
   private framed = new Framed();
   private wet = false;
+  /** 上一次畫的雨有多大。讀故事時換了天氣，雨絲停著也要跟著變多變少 */
+  private drawn = 0;
   private squall: Squall | null = null;
   /** 雲海現在畫出幾成。沒有 WebGL、還沒下載到都是 0 */
   get sea(): number { return Math.max(0, this.fx?.sea?.k ?? 0); }
@@ -39,10 +41,11 @@ export class Skies {
   update(now: Weather, time: number, ms: number, held: boolean, look: Look): void {
     const cam = this.scene.cameras.main, view = cam.worldView, gust = gustOf(now), moved = this.framed.moved(view);
     // 減少動態時雨絲不落下，只畫一次
-    const wet = now.rain > .01, stop = held || this.still, redraw = !stop || moved || !this.wet;
+    const wet = now.rain > .01, stop = held || this.still, redraw = !stop || moved || !this.wet || Math.abs(now.rain - this.drawn) > .04;
     if (!stop) this.fell = time;
     if (this.wet && (!wet || redraw)) this.rain.clear();
     if (wet && redraw) {
+      this.drawn = now.rain;
       // 照沒有拉遠的大小畫，再整片縮放。雨絲的位置照範圍的寬高算，寬高每格都在變就會亂跳
       const frame = look.zoom ? { x: 0, y: 0, width: cam.width / look.zoom, height: cam.height / look.zoom } : { x: 0, y: 0, width: view.width, height: view.height };
       this.rain.setPosition(view.x, view.y).setScale(view.width / frame.width);
