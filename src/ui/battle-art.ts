@@ -230,6 +230,24 @@ export const FOES: Record<string, { blank: string; charge: string; restored: str
  * magick assets/foes/<代號>-*.webp -alpha extract -threshold 15% -format '%f %wx%h %@\n' info:
  */
 type Frame = readonly [foot: number, height: number, tallest: number, radius: number, widest: number];
+export const ROAM_BLANK_FRAMES: Readonly<Record<string, Frame>> = {
+  // 野外失名樣張。蓄力與復名完成時再量三姿共同外框。
+  'decoy-duck': [980, 805, 805, 455, 455],
+  'weathercock': [980, 909, 909, 376, 376],
+  'boundary-stone': [979, 909, 909, 447, 447],
+  'curl-fern': [980, 910, 910, 290, 290],
+  'sled-deer': [980, 574, 574, 455, 455],
+  'snow-gauge': [980, 910, 910, 252, 252],
+  'lost-punt': [980, 794, 794, 455, 455],
+  'bell-wether': [979, 909, 909, 418, 418],
+  'stray-chart': [980, 666, 666, 455, 455],
+  'lone-plough': [979, 716, 716, 455, 455],
+  'cape-watcher': [980, 910, 910, 408, 408],
+  'blank-signpost': [979, 909, 909, 341, 341],
+  'still-well': [979, 908, 908, 392, 392],
+  'loose-paver': [979, 715, 715, 455, 455],
+};
+
 export const FOE_FRAMES: Readonly<Record<string, Frame>> = {
   'beam-giant': [828, 772, 804, 318, 366],
   'lamp-moth': [828, 567, 567, 274, 404],
