@@ -5,13 +5,16 @@ import { TILE } from '../../../src/engine/map.ts';
 type Paint = CanvasRenderingContext2D;
 
 // 工寮門前的腳印沿著山腳往中路匯，兩側都在第 23 列，北避礦車、南避井和晒衣架。
-function trail(g: Paint, c: number, end: number) {
+// 淡淡的暖色疊在草地上是泥土，疊在雪上變成粉紅，所以雪天換成和大路一樣的深泥色。
+const trod = [[40,'#a87c4821'], [33,'#b3815545'], [25,'#cb9b6c69'], [17,'#dfa97744']] as const;
+const thawed = [[40,'#4e4b5421'], [33,'#8f765566'], [25,'#8f7555b0'], [17,'#8a6f4f99']] as const;
+function trail(g: Paint, c: number, end: number, snow: boolean) {
   const x = c * TILE, y = 23 * TILE;
   const path = new Path2D();
   path.moveTo(x, y);
   path.bezierCurveTo(x, y+48, (c+end)*TILE/2, y+16, end*TILE, y+26);
   g.lineCap = 'round';
-  for (const [width, color] of [[40,'#a87c4821'], [33,'#b3815545'], [25,'#cb9b6c69'], [17,'#dfa97744']] as const) {
+  for (const [width, color] of snow ? thawed : trod) {
     g.lineWidth = width; g.strokeStyle = color; g.stroke(path);
   }
   const count = Math.ceil(Math.abs(end-c)*4);
@@ -49,7 +52,7 @@ function east(g: Paint) {
 
 export function paint(g: Paint, z: Zone) {
   g.save();
-  if(z.id==='seven-wells'){trail(g,5.5,15.16);trail(g,25.5,16.84)}
+  if(z.id==='seven-wells'){const snow=z.ground==='snow';trail(g,5.5,15.16,snow);trail(g,25.5,16.84,snow)}
   if(z.id==='pear-pass') pass(g);
   if(z.id==='everlight-eastgate') east(g);
   g.restore();

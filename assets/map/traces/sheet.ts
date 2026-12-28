@@ -9,4 +9,9 @@ export const fits = {
   'old-cart-track': { scale: .5, foot: 68 / 70 },
   'empty-lodge': { scale: .5, foot: 221 / 226 },
   'spoil-heap': { scale: .5, foot: 145 / 147 },
+  // 坐的東西照人的比例：人約 54 px 高，凳面到膝蓋。照一般立牌會比人還高
+  stool: { scale: .13, foot: .97 },
+  'stool-blanket': { scale: .15, foot: .97 },
+  'stool-bowl': { scale: .14, foot: .97 },
+  'stools-teapot': { scale: .15, foot: .97 },
 };
