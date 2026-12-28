@@ -32,6 +32,13 @@ test('河段與森林各有訪客，跨磚折返仍在原處，落腳與小跳�
     expect(visit()).toEqual(group);
     const a = group.find(g=>g.key === key && Math.hypot(g.x-x*SCALE,g.y-y*SCALE)<1)!;
     expect(a).toBeDefined();
+    // 最前方的樹可能從隔壁那一磚伸過來，連腳影和鳥的小跳都要看得見。
+    const left=Math.floor(a.x/TILE), top=Math.floor(a.y/TILE);
+    for (let i=left-1;i<=left+1;i++) for(let j=top;j<=top+1;j++) {
+      const cover=ground.scatter(i,j).filter(t=>t.h>=42 && t.y>=a.y && t.y-a.y<t.h &&
+        Math.abs(t.x-a.x)<(t.w+a.w)*.5+6);
+      expect(cover).toEqual([]);
+    }
     const u = a.x/SCALE, v = a.y/SCALE;
     expect(riverNear(r,u,v,3.8)?.stage ?? habitatAt(r,u,v).id).toBe(habitat);
     const reach = (a.w/2+6)/SCALE;

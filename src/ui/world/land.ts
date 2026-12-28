@@ -1,7 +1,7 @@
 import { paintBends } from './meander.ts';
 import { outfall } from '../../engine/landform/channel.ts';
 import { cascades, riverEdge } from './gorge.ts';
-import { animalAt } from './fauna.ts';
+import { animalArt, animalAt } from './fauna.ts';
 import { hillshade, escarpment, uphill, shelf, cleftRim } from './range.ts';
 import { cleftEnds, school, schoolGate, southGate } from '../../engine/landform/school.ts';
 import { byDitch, fieldCorner } from './field-corner.ts';
@@ -172,13 +172,20 @@ export class Ground {
       if (verge < 0.45 + (tall / S) * 0.22 || t(3) > look.dense * (0.36 + this.belt(x, y)) || !this.realm.dryLand(u, v, 0.55)) return;
       put(key, x, y, tall, t(6) > 0.5);
     });
-    this.grid(X, Y, 238, halo, (x, y, t) => {
-      if (!mine(x, y) || t(3) > .65 || cultivated(fields, x, y)) return;
+    // 林地的樹根可能在下一塊地磚，樹冠卻在鳥獸正前方。只多看一圈稀疏的動物候選點。
+    // 晝夜共用林間空隙，入夜換動物時不用抽掉大樹。
+    const clearing: Growth[] = [];
+    this.grid(X, Y, 238, 280, (x, y, t) => {
+      if (t(3) > .65 || y < Y-280 || y > Y+TILE+halo || x < X-280 || x > X+TILE+280 ||
+          byDitch(x,y) || cultivated(fields, x, y)) return;
       const u = x / S, v = y / S, g = this.realm.ground(u, v);
       if ((g !== '.' && g !== 't') || this.realm.verge(u, v, 2) < 0.6 || !this.open(u, v, 0.5)) return;
       if(inCreek(u,v,.6) || !this.realm.dryLand(u,v,.6))return;
       const a=animalAt(this.realm,u,v,t(4));
-      if(a)out.push({...a,x,y,flip:t(5)>.5});
+      if(!a)return;
+      const host={...a,x,y,flip:t(5)>.5};
+      if (animalArt[a.key]) clearing.push(host);
+      if (mine(x,y)) out.push(host);
     });
     // 百合從原圖單獨繪製，避免先縮進土面、坡度投影再縮放。每一塊最多幾叢。
     this.grid(X, Y, 106, halo, (x,y,t) => {
@@ -218,7 +225,10 @@ export class Ground {
       if (plant && this.open(x/S, y/S, .2)) put(plant.key, x, y, plant.size, plant.flip);
     });
     out.push(...riparian(this.realm,X,Y,TILE,halo,this.art,(x,y,h)=>this.open(x/S,y/S,h/S) && !cultivated(fields,x,y)));
-    return spaced(out,X,Y,TILE);
+    const plants=spaced(out,X,Y,TILE);
+    if (!clearing.length) return plants;
+    return plants.filter(tree=>tree.h<42 || !clearing.some(a=>
+      tree.y>=a.y && tree.y-a.y<tree.h+12 && abs(tree.x-a.x)<(tree.w+a.w)*.5+7));
   }
 
   /** 畫一塊地面，邊緣多畫 PAD 像素，拼起來沒有縫 */
