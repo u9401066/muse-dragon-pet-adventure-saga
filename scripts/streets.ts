@@ -3,6 +3,7 @@
  * 自動排街景：背景房屋與路人（docs/world-scale.md、docs/small-map.md）。離線執行，每次結果相同。
  *   bun scripts/streets.ts millstone everlight   只排這幾張
  *   bun scripts/streets.ts all                   全部地區
+ *   bun scripts/streets.ts all --view            只量現在的資料：一個手機畫面看得到幾間
  * 結果寫進 src/content/maps/streets/<地區>.json，之後可以手動微調。
  * 已經微調過的檔案不會被蓋掉；真的要重排，加 --again。
  */
@@ -10,11 +11,12 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import '../src/ui/packs-all.ts';
 import { faceOf, hasArt } from '../assets/map/streets/catalog.ts';
+import { streetOf } from '../assets/map/streets/index.ts';
 import { stones } from '../src/content/stones.json';
 import type { Street, Zone, ZoneObject } from '../src/content/schema.ts';
 import { reachable } from '../src/engine/map.ts';
 import { plotObject } from '../src/engine/plots.ts';
-import { cellsOf, COMPANIES, doorsteps, faults, hides, homesIn, homesSeen, KINDS, kindOf, mayBuild, mostFolk, peopleIn, PLANS, porchOf, SIDE, SKYLINE, SOUTH, spareOf, touching, type Cell, type House } from '../src/engine/streets.ts';
+import { cellsOf, COMPANIES, doorsteps, faults, hides, homesIn, homesSeen, inView, KINDS, kindOf, mayBuild, mostFolk, peopleIn, PLANS, porchOf, SIDE, SKYLINE, SOUTH, spareOf, touching, type Cell, type House } from '../src/engine/streets.ts';
 import { mends, plotAt, quests, traceFiles, zones } from '../src/ui/content.ts';
 
 const between = ([a, b]: Cell, [c, d]: Cell): Cell[] => { const n = Math.max(Math.abs(c - a), Math.abs(d - b), 1); return Array.from({ length: n + 1 }, (_, i) => [Math.round(a + (c - a) * i / n), Math.round(b + (d - b) * i / n)]); };
@@ -206,6 +208,11 @@ if (import.meta.main) {
   for (const id of names) {
     const zone = zones.find((z) => z.id === id);
     if (!zone) { console.log(`沒有 ${id} 這張地圖`); continue; }
+    if (args.includes('--view')) {
+      const stands = [...reachable(zone)].map((k) => k.split(',').map(Number) as [number, number]), now = streetOf(id).houses, [was, is] = [inView(zone, [], stands), inView(zone, now, stands)];
+      console.log(`${zone.name}｜${homesSeen(zone, now)} 間｜一個畫面 ${was.mean.toFixed(1)} → ${is.mean.toFixed(1)} 間｜一間都看不到 ${Math.round(was.none * 100)}% → ${Math.round(is.none * 100)}%｜傍晚路人 ${peopleIn(streetOf(id))}`);
+      continue;
+    }
     const street = arrange(zone), text = written(street), file = resolve(import.meta.dir, `../src/content/maps/streets/${id}.json`), plan = PLANS[id];
     const bad = faults(zone, street.houses, keepOf(zone));
     for (const b of bad) console.log(`  ✗ ${b}`);
@@ -215,5 +222,5 @@ if (import.meta.main) {
     writeFileSync(file, text);
     console.log(line);
   }
-  console.log('排好後執行 bun run content，再跑 bun test ./tests/streets.smoke.ts');
+  if (!args.includes('--view')) console.log('排好後執行 bun run content，再跑 bun test ./tests/streets.smoke.ts');
 }

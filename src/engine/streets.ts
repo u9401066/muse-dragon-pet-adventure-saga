@@ -135,6 +135,16 @@ export const spareOf = (zone: string): Cell[] => (PLANS[zone]?.spare ?? []).flat
 export const CROWD = 24;
 /** 一個手機畫面看得到 8 × 17 格 */
 const SCREEN = 8 * 17;
+/**
+ * 站在每一個走得到的位置，手機一個畫面（8 × 17 格）看得到幾間。**文件上的數字都用這一個算法**：
+ * 房子佔地的正中央在畫面裡才算一間，只露出一角的不算；三間連排的，三間各算各的。
+ */
+export function inView(zone: Zone, houses: readonly House[], stands: readonly Cell[]): { mean: number; none: number } {
+  const homes = [...zone.objects.filter((o) => o.kind === 'building').map(({ at: [c, r], size: [w, h] = [1, 1] }): Cell => [c + w / 2, r + h / 2]),
+    ...houses.flatMap((h): Cell[] => { const { size: [w, d], homes: n } = kindOf(h.art); return Array.from({ length: n }, (_, i): Cell => [h.at[0] + w * (i + 0.5) / n, h.at[1] + d / 2]); })];
+  const seen = stands.map(([c, r]) => homes.filter(([x, y]) => Math.abs(x - c - 0.5) <= 4 && Math.abs(y - r - 0.5) <= 8.5).length);
+  return { mean: seen.reduce((a, b) => a + b, 0) / seen.length, none: seen.filter((n) => !n).length / seen.length };
+}
 /** 早上是白天的七成，傍晚一點二倍，晚上兩成 */
 const busy = (hour: number): number => (hour < 5 || hour >= 19 ? 0.2 : hour < 9 ? 0.7 : hour >= 16.5 ? 1.2 : 1);
 /** 白天街上有幾個路人；傍晚再乘一點二倍也不超過上限 */

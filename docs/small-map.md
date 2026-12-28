@@ -141,6 +141,7 @@ export const SHEETS = { 'house-2': { url: houseA, chimney: [52, 184] } };
 bun scripts/streets.ts millstone everlight   # 還沒有檔案的才寫
 bun scripts/streets.ts millstone --again     # 整張重排，手動改過的會蓋掉
 bun scripts/streets.ts all --dry             # 每一區都試排，只看間數
+bun scripts/streets.ts all --view            # 不排，只量現在的資料：一個手機畫面看得到幾間
 bun run content                              # 多了新檔案時，更新清單
 bun test ./tests/streets.smoke.ts            # 改完一定要跑
 ```
