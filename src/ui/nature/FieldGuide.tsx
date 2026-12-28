@@ -10,7 +10,7 @@ import { comparisons } from './comparisons.ts';
 import { pictures } from './pictures.ts';
 import { sightings } from './sightings.ts';
 import { WildJournal } from './WildJournal.tsx';
-import { AnimalTracks, start } from './AnimalTracks.tsx';
+import { AnimalTracks, start, type Companion } from './AnimalTracks.tsx';
 import roads from '../../content/maps/kingdom-crossroads.json';
 
 const all = [...entries,...more];
@@ -48,7 +48,7 @@ function Page({e, flags, pairs}:{e:Entry; flags:readonly string[]; pairs:ReturnT
   </div>;
 }
 
-export function FieldGuide({head,flags}:{head:ReactNode;flags:readonly string[]}) {
+export function FieldGuide({head,flags,companion}:{head:ReactNode;flags:readonly string[];companion?:Companion|undefined}) {
   const [part, setPart] = useState<'index' | 'journal' | 'tracks'>('index');
   const [round, change] = useState(() => start(0));
   const records = sightings(flags);
@@ -71,9 +71,9 @@ export function FieldGuide({head,flags}:{head:ReactNode;flags:readonly string[]}
         <button type="button" aria-pressed={part==='tracks'} onClick={()=>setPart('tracks')}>猜動物</button>
         <button type="button" aria-pressed={part==='journal'} onClick={()=>setPart('journal')}>生態觀察手札〔{records.length}〕</button>
       </div>
-      {part==='journal' ? <WildJournal records={records} /> : part==='tracks' ? <AnimalTracks round={round} change={change}/> : <>
+      {part==='journal' ? <WildJournal records={records} /> : part==='tracks' ? <AnimalTracks round={round} change={change} companion={companion}/> : <>
       <div className="field-search">
-        <input type="search" aria-label="找動植物或棲地" placeholder="找動植物或棲地" value={query} onChange={ev=>setQuery(ev.target.value)}/>
+        <input type="search" aria-label="找動植物或棲地" placeholder="找名稱或棲地" value={query} onChange={ev=>setQuery(ev.target.value)}/>
         <select aria-label="王國地區" value={area} onChange={ev=>setArea(ev.target.value)}>
           <option value="">五境</option>
           {kingdom.regions.map(r=><option key={r.id} value={r.id}>{r.name}</option>)}

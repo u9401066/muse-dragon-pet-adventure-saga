@@ -136,20 +136,29 @@ test('野外只說當地見聞，北哨、南哨、草場、山口各有配圖�
   const fieldSites = [
     ['north', [761.16, 1067.12]], ['south', [770, 1126]], ['school', [770, 1094]], ['pass', [405, 1144]],
     ['cleft', [744.4, 1068.4]], ['frost', [500, 330]], ['ravine', [550, 330]], ['meadow', [764, 1094]],
-    ['stream', [575.5, 709.5]], ['cloud', [411, 1151]], ['grove', [399, 1144]], ['pasture', [614.5, 462.8]],
+    ['stream', [399, 1144]], ['cloud', [411, 1151]], ['grove', [399, 1144]], ['pasture', [614.5, 462.8]],
     ['fir', [566.03, 306.94]], ['shore', [590.07, 1115.98]], ['sea', [592.15, 1123.35]], ['dry', [483.04, 545.83]],
   ] as const;
   expect(new Set(fieldSites.map(([key])=>key)).size).toBe(fieldIds.size);
   for (const [key, spot] of fieldSites) {
-    const said = nextInField(file, r, saved.progress, [...spot])!;
+    const visible = {stream:['magpie'],cloud:['mikado'],ravine:['dipper'],meadow:['leopard-cat']} as Record<string,string[]>;
+    const said = nextInField(file, r, saved.progress, [...spot],visible[key]??[])!;
     expect(said.id).toBe('wild/' + key + '/0');
     expect(heardInField(saved.progress)).toEqual([]);
     const res = settleBatch(saved, { id:'b1', actions:['','other'].map(version=>({type:'overheard',id:said.id,version})) }, NOW, content);
     expect(res.refused).toEqual([null, 'unknown']);
     const p = parseSave(res.save).progress;
     expect(heardInField(p)).toEqual([said]);
-    expect(nextInField(file, r, p, [...spot])).toBeNull();
+    expect(nextInField(file, r, p, [...spot],visible[key]??[])).toBeNull();
   }
+});
+
+test('動物要實際入鏡才會說話，沿溪不數藍鵲，夜裡等林邊貓出現才說耳朵的白斑',()=>{
+  const r=realm(),p=defaultSave().progress;
+  expect(nextInField(file,r,p,[575.5,709.5],['magpie'])).toBeNull();
+  expect(nextInField(file,r,p,[764,1094],[])).toBeNull();
+  expect(nextInField(file,r,p,[764,1094],['leopard-cat'])?.id).toBe('wild/meadow/0');
+  expect(nextInField(file,r,p,[550,330],[])).toBeNull();
 });
 
 test('霧裡與同伴離隊時不插話', () => {

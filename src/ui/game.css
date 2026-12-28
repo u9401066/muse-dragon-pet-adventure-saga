@@ -397,39 +397,44 @@ details.done { margin-top: 14px; } details.done summary { cursor: pointer; min-h
 .survey .reading { min-height: 4.2em; font: 700 15px/1.4 var(--kai); color: #573c1e; margin: 0; }
 .survey .probe { position: absolute; pointer-events: none; width: 20px; height: 20px; border-radius: 50%; border: 3px solid #153d50; box-shadow: 0 0 0 2px #fffbe7; transform: translate(-50%,-50%) scale(var(--pin)); }
 
+.nature .scroll { font-size:calc(17px * var(--t)); overflow-wrap:anywhere; }
+.nature h2 { font-size:calc(24px * var(--t)); }
+.nature h3 { font-size:calc(18px * var(--t)); }
+.nature .soft { font-size:calc(15px * var(--t)); }
 .nature .field-title,.nature .field-search,.nature .field-groups,.nature .field-index { display:flex; align-items:center; justify-content:space-between; gap:5px; }
-.nature .field-title { color:#6f301b; font:700 15px var(--kai); flex-wrap:wrap; }
+.nature .field-title { color:#6f301b; font:700 calc(15px * var(--t)) var(--kai); flex-wrap:wrap; }
 .nature .field-search { margin-block:10px 7px; }
-.nature :is(input,select,.field-groups button) { border:1px solid #916638; background:#fff8e7; color:var(--ink); font:700 16px var(--kai); min-width:0; min-height:44px; padding:4px; border-radius:6px; }
+.nature :is(input,select,.field-groups button) { border:1px solid #916638; background:#fff8e7; color:var(--ink); font:700 max(16px, calc(16px * var(--t))) var(--kai); min-width:0; min-height:44px; padding:4px; border-radius:6px; }
 .nature input { flex:1; }
 .nature select { max-width:45%; }
-.nature .field-groups button { flex:1; }
+.nature .field-groups { flex-wrap:wrap; }
+.nature .field-groups button { flex:1 1 2.65em; }
 .nature .field-groups [aria-pressed=true] { color:#fffae5; background:#405435; }
 .nature .scroll > .soft { margin:10px 0; }
 .nature article { padding:0; }
-.nature .field-index { text-align:left; width:100%; padding:12px 3px; background:none; border:0; color:#78532e; font:700 15px/1.5 var(--kai); }
-.nature .field-index b { font-size:21px; color:var(--ink); }
-.nature small { display:block; font-size:15px; font-weight:400; }
+.nature .field-index { text-align:left; width:100%; padding:12px 3px; background:none; border:0; color:#78532e; font:700 calc(15px * var(--t))/1.5 var(--kai); }
+.nature .field-index b { font-size:calc(21px * var(--t)); color:var(--ink); }
+.nature small { display:block; font-size:calc(15px * var(--t)); font-weight:400; }
 .nature .field-index span:last-child { flex:none; color:#5a5127; }
 .nature .specimen { padding-bottom:16px; }
-.nature figure { margin:0 auto 10px; max-width:276px; text-align:center; color:#6b4a2a; font:15px/1.6 var(--kai); }
+.nature figure { margin:0 auto 10px; max-width:276px; text-align:center; color:#6b4a2a; font:calc(15px * var(--t))/1.6 var(--kai); }
 .nature .plate { width:100%; height:auto; margin:0; }
 .nature .ask-field { border-left:3px solid #566843; padding:5px 11px; margin:12px 0; color:#374b2f; background:#d6ddb14d; }
 .nature :is(a, summary) { display:block; min-height:44px; padding:9px 0; color:#564221; cursor:pointer; }
 .nature summary { display:list-item; }
 .nature .field-sections { margin:10px 0; }
-.nature .field-sections button { flex:1 1 auto; padding-inline:1px; font-size:15px; }
+.nature .field-sections button { flex:1 1 auto; padding-inline:1px; font-size:calc(15px * var(--t)); }
 .nature .tracks { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; }
 .nature .track-turn,.nature .track-pages,.nature .track-choices { display:flex; gap:6px; align-items:stretch; }
 .nature .track-turn { align-items:center; }
 .nature .track-turn select { flex:1; max-width:none; }
-.nature .track-dialogue { display:flex; align-items:flex-start; gap:10px; padding:12px 10px; background:#ecdfbf; border-block:1px solid #b79b67; font:18px/1.55 var(--kai); }
+.nature .track-dialogue { display:flex; align-items:flex-start; gap:10px; padding:12px 10px; background:#ecdfbf; border-block:1px solid #b79b67; font:calc(18px * var(--t))/1.55 var(--kai); }
 .nature .track-dialogue b { color:#70421e; }
 .nature .track-dialogue p+p { padding-top:6px; margin-top:6px; border-top:1px dashed #b79b67; }
 .nature .track-dialogue .face { width:54px; height:60px; }
-.nature .track-choices button,.nature .track-help { min-height:44px; padding:5px 3px; color:#374b2f; background:#f9f3df; border:1px solid #68734a; border-radius:5px; font:700 17px/1.4 var(--kai); }
+.nature .track-choices button,.nature .track-help { min-height:44px; padding:5px 3px; color:#374b2f; background:#f9f3df; border:1px solid #68734a; border-radius:5px; font:700 calc(17px * var(--t))/1.4 var(--kai); }
 .nature .track-help { background:#d6ddb14d; }
-.nature .track-choices button,.nature .track-pages button { flex:1; }
+.nature .track-choices button,.nature .track-pages button { flex:1; min-width:0; }
 .nature .track-choices [aria-pressed=true] { background:#ecdfbf; border:2px solid #78532e; }
 .nature .tracks :is(h3, .ask-field) { margin:0; }
 .nature .track-found figure { float:right; width:min(40%,148px); margin:0 0 6px 10px; }
@@ -443,6 +448,17 @@ details.done { margin-top: 14px; } details.done summary { cursor: pointer; min-h
 .nature .wild-entry { flex:1; color:var(--soft); }
 .nature .wild-entry b { color:#405435; }
 .nature .wild-journal h3 { margin-top:10px; }
+@media(max-width:365px) {
+  .nature .field-groups:not(.field-sections) button { flex-basis:30%; }
+  .nature .track-dialogue { display:flow-root; }
+  .nature .track-dialogue .face { float:left; margin:0 8px 4px 0; }
+  .nature .track-pages button { padding-inline:6px; }
+  .nature .track-turn { flex-wrap:wrap; }
+  .nature .track-turn select { flex-basis:100%; }
+  .nature .track-choices { flex-direction:column; }
+  .nature .track-found figure { float:none; width:100%; margin-inline:auto; }
+  .nature .field-index { flex-wrap:wrap; }
+}
 .survey .atlas-body { position: relative; display: flex; flex-direction: column; flex: 1; min-height: 0; gap: 7px; }
 .survey .geo-book ~ * { visibility: hidden; }
 .survey .geo-book { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 8px 12px; font: 17px/1.65 var(--kai); color: #482c19; }

@@ -1,5 +1,5 @@
 import { Sun } from '../daylight/sun.ts';
-import type { Water } from './runoff.ts';
+import { catchment, type Water } from './runoff.ts';
 import { test, expect } from 'bun:test';
 import { Realm, sample, SCALE, type Shape } from '../../../src/engine/realm.ts';
 import { channels, inCreek } from '../../../src/engine/landform/streams.ts';
@@ -94,21 +94,44 @@ test('銀脊南溪從午後陣雨到退水，洪峰晚到下游；不同流域�
       const d=Math.hypot(x-bed.x,y-bed.y);
       if (d<nearest) {nearest=d;local=w;}
     }});
-    if (still) expect(count).toBe(0); else expect(count).toBeLessThanOrEqual(56);
+    if (still || clock.weather==='still') expect(count).toBe(0); else expect(count).toBeLessThanOrEqual(56);
     expect(nearest).toBeLessThan(SCALE);
     return local!;
   }
-  const clear=watch(13), rain=watch(14), peak=watch(14.5), falling=watch(15), late=watch(15.5);
-  expect(rain.rain).toBeGreaterThan(.5);
-  expect(rain.flood).toBe(0);
-  expect(peak.rain).toBe(0);
+  const clear=watch(13), rain=watch(14), peak=watch(15), falling=watch(17), late=watch(19);
+  expect(rain.rain).toBeGreaterThan(.4);
+  expect(rain.flood).toBeLessThan(.1);
+  expect(peak.rain).toBeGreaterThan(rain.rain);
   expect(peak.level).toBeGreaterThan(falling.level);
   expect(falling.level).toBeGreaterThan(late.level);
   expect(late.level).toBeGreaterThan(clear.level);
-  expect(watch(16)).toEqual(clear);
+  expect(late.rain).toBe(0);
+  expect(watch(21)).toEqual(clear);
   expect(watch(14.5,0,210).flood).toBe(0);
-  expect(watch(15.5,0,210).flood).toBeGreaterThan(late.flood);
+  expect(watch(15.5,0,210).flood).toBeGreaterThan(watch(15,0,210).flood);
   expect(watch(14,2)).toEqual(clear);
+  // 同一旅程走過一個下午，能看見雨漸強、河水漲起和雨後尚未退去的水。
+  const source=catchment(channels.lines[0]!);
+  let wet=0, after=0;
+  for(let i=0;i<1880;i++){
+    clock.step(100,false,false);
+    const w=source(clock,.06);
+    if(w.rain>.01) wet++;
+    else if(w.flood>.01)after++;
+  }
+  expect(wet).toBeGreaterThanOrEqual(400);
+  expect(after).toBeGreaterThan(0);
+  clock.open(false);
+  clock.weather='dry';
+  expect(watch(15)).toEqual(clear);
+  clock.weather='still';
+  expect(watch(15)).toEqual(clear);
+  clock.term='winter';
+  clock.weather='rain';
+  expect(watch(9).rain).toBeGreaterThan(0);
+  clock.open(false);
+  clock.term='first';
+  expect(watch(14)).toEqual(rain);
   for(let i=0;i<3000;i++)clock.step(100,false,true);
   expect(watch(14)).toEqual(rain);
   for(let i=0;i<3000;i++)clock.step(100,false,false);

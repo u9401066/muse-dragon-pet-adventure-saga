@@ -35,3 +35,20 @@ test('減少動態時可手選四種天色，選回隨旅程時仍為白天', ()
     expect(clock.step(100, !reduced, false)).toBe(12);
   }
 });
+
+test('開書沿用存檔日期，遊戲過午夜換日，暫停與重讀同一天不改日序',()=>{
+  const clock=new Sun();
+  clock.open(false,'2026-02-28');
+  const start=clock.day;
+  expect(start).toBeGreaterThan(0);
+  for(let i=0;i<3000;i++) clock.step(100,false,true);
+  expect(clock.day).toBe(start);
+  for(let i=0;i<3000;i++) clock.step(100,false,false);
+  expect(clock.day).toBe(start+1);
+  clock.open(false,'2026-03-01');
+  expect(clock.day).toBe(start+1);
+  clock.open(false,'2026-02-28');
+  expect(clock.day).toBe(start);
+  clock.open(false,'');
+  expect(clock.day).toBe(0);
+});

@@ -21,7 +21,6 @@ import { TOWNS, type Walk } from './useWalk.ts';
 import { prepareMist } from '../../assets/map/atlas/Mist.ts';
 import { SCALE, type Pt } from '../engine/realm.ts';
 import { Ground, type Art } from './world/land.ts';
-import { localArt } from './world/district.ts';
 import { landArt } from './world/country.ts';
 import { hold, on } from './world/link.ts';
 import { bodyOf, settle } from './world/props.ts';
@@ -52,7 +51,7 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
   /** 王國的地面與樹石；第一次走出城時下載 */
   const land = useRef<Art | null>(null);
   /** 走上大地圖以前：地面樹石，還有走在路上的三個夥伴 */
-  const first = useRef<Ground | undefined>(undefined);
+  const first = useRef<{ at:Pt; floor:Ground | undefined } | undefined>(undefined);
   const fetchLand = async (start: Pt = at.current) => {
     let floor: Ground | undefined;
     const artReady = landArt.enter(realm(), start, async art => {
@@ -60,7 +59,7 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
       await floor.prime(start);
     });
     const [art] = await Promise.all([artReady, world!.prepare([]), prepareMist(kingdom.size, SCALE)]);
-    first.current = floor;
+    first.current = {at:[...start], floor};
     land.current = art;
   };
   useEffect(() => on('ferry', offer => show({ kind: 'ferry', offer })), [show]);
@@ -108,11 +107,13 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
     if (gate.locked) tell(gateHint(gate.next));
     return gate.locked;
   };
-  const hasLand = (at:Pt) => land.current && localArt(realm(), ...at).every(k=>land.current![k]);
+  const hasLand = (at:Pt) => land.current && landArt.complete(realm(), at);
   const goKingdom = () => {
     if (blocked()) return;
-    // 驛馬及換書可以跨過整區。到達前補齊目的地，選配圖失敗時也只等一次。
-    if (!hasLand(at.current) && !first.current) return ready(fetchLand, arriveKingdom);
+    // 比對實際落腳點。舊檔可能要挪到岸上，取消回城後也不能借用城門的預繪。
+    const start = realm().retreat(mistOf(book.current!.save.progress)).settle(...at.current);
+    if (first.current && first.current.at.some((v,i)=>v!==start[i])) first.current=undefined;
+    if (!first.current && !hasLand(start)) return ready(()=>fetchLand(start), arriveKingdom);
     arriveKingdom();
   };
   const arriveKingdom = () => {
@@ -122,7 +123,7 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
     const { progress } = book.current!.save, step = mistOf(progress);
     stops.current = [...TOWNS, ...FAR.filter((f) => f.step <= step)];
     world!.kingdom({
-      realm: realm().retreat(step), art: land.current, first: first.current, at: at.current, walked: walked.current, places: stops.current,
+      realm: realm().retreat(step), art: land.current, first: first.current?.floor, at: at.current, walked: walked.current, places: stops.current,
       tales: () => talesIn(book.current!.save.progress),
       marks: travelMarks(realm(), marksIn(progress), bodyOf), big: big(),
     });

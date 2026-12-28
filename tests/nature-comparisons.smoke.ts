@@ -51,18 +51,18 @@ test('野外初見經過伺服器存讀，與路牌進度分開，重逢不重�
   const oldTerm = sun.term, oldTime = sun.now;
   try {
     const page = () => renderToStaticMarkup(createElement(WildJournal, { records: sightings(stored.progress.flags) }));
-    expect(page()).toContain('已目擊 0／8 種');
+    expect(page()).toContain('看過 0 種，還有 8 種');
     sun.term = 'first';
     sun.now = 12;
-    expect(firstSight(book, 'magpie', 575.963, 798.081)).toBe('臺灣藍鵲');
+    expect(firstSight(book, 'magpie', 575.963, 798.081)).toBe('長尾巴的藍鳥');
     sun.term = 'winter';
     sun.now = 21;
     expect(firstSight(book, 'magpie', 612, 799)).toBeUndefined();
-    expect(firstSight(book, 'leopard-cat', 576.300, 798.446)).toBe('石虎');
+    expect(firstSight(book, 'leopard-cat', 576.300, 798.446)).toBe('林邊貓');
     await book.flush();
     expect(stored.progress.flags.length).toBe(before.progress.flags.length + 2);
     const html = page();
-    expect(html).toContain('臺灣野外觀察・石虎');
+    expect(html).toContain('在臺灣，牠叫石虎');
     expect(html).toContain('辨認線索・田埂上的腳印');
     expect(html).toContain('初見・冬天夜晚');
     expect(html).toContain('初見・秋天白天');
@@ -74,7 +74,7 @@ test('野外初見經過伺服器存讀，與路牌進度分開，重逢不重�
     expect(index).not.toContain('<img');
     for (const key of Object.keys(animals)) firstSight(book, key, 601.578, 805.054);
     await book.flush();
-    expect(page()).toContain('已目擊 8／8 種');
+    expect(page()).toContain('看過 8 種，還有 0 種');
     expect(stored.progress.flags.length).toBe(before.progress.flags.length + 8);
   } finally {
     sun.term = oldTerm;
@@ -90,6 +90,32 @@ test('舊存檔不補登目擊，忽略無效或重複紀錄', () => {
   expect(records).toEqual([{ key: 'muntjac', season: 'first', part: 'dawn', at: [582.555, 805.420] }]);
 });
 
+test('小龍在身旁才幫忙找線索，序章、晚梨村和尾聲都能自己猜', () => {
+  const save = defaultSave('測試旅人',3);
+  save.dragon.name='豆花';
+  const show=(alone=false)=>renderToStaticMarkup(createElement(AnimalTracks,{
+    round:start(0), change:()=>{}, companion:alone?undefined:save,
+  }));
+  const quiet=(html:string)=>{
+    expect(html).not.toContain('豆花');
+    expect(html).not.toContain('class="face"');
+    expect(html).toContain('這是誰留下的？');
+    expect(html).toContain('再看一條線索');
+  };
+  quiet(show(true));
+  expect(show()).toContain('豆花發現了什麼？');
+  expect(show()).toContain('請豆花幫忙');
+  const done={beat:1, at:null, turns:[], ending:'end'};
+  save.progress.story['m7-fog-bell-silent']=done;
+  quiet(show());
+  save.progress.story['m7-read-the-road']=done;
+  expect(show()).toContain('aria-label="豆花"');
+  save.progress.story['m7-pick-up-the-pen']={...done,ending:null};
+  quiet(show());
+  save.progress.story['m7-pick-up-the-pen']=done;
+  expect(show()).toContain('請豆花幫忙');
+});
+
 test('六種棲地的推理都能尋求提示、比對其他可能、翻圖查證，不預載答案圖', () => {
   const render = (round: Round) => renderToStaticMarkup(createElement(AnimalTracks, { round, change: () => {} }));
   const records = [...entries, ...more].filter(e => e.kind === '動物');
@@ -100,6 +126,8 @@ test('六種棲地的推理都能尋求提示、比對其他可能、翻圖查�
   for (const key of Object.keys(animals)) expect(riddleById.has(key)).toBe(true);
   for (const [index, r] of riddles.entries()) {
     expect(new Set([...r.others, r.id]).size).toBe(3);
+    expect([r.trace,r.first,r.more,r.mark].join('')).not.toMatch(/臺灣|彰化|八卦山|嘉義|墾丁|臺南|保育員|照片|平屋頂|斑馬線/);
+    if (['dwarf-crow','farmland-frog','milkfish'].includes(r.id)) expect(r.first).not.toMatch(/蝴蝶|蛙|魚/);
     const before = render(start(index));
     expect(before).toContain(r.first);
     expect(before).not.toContain(r.more);
@@ -112,13 +140,14 @@ test('六種棲地的推理都能尋求提示、比對其他可能、翻圖查�
     for (const guess of r.others) {
       const retry = render({ index, hints: 1, guess });
       expect(retry).toContain(riddleById.get(guess)!.mark);
-      expect(retry).toContain('再找一條線索');
+      expect(retry).toContain('再看一條線索');
+      expect(retry).toContain('把這個特徵跟上面的線索比一比');
       expect(retry).not.toContain('class="plate"');
     }
     const solved = render({ index, hints: 0, guess: r.id });
     expect(solved).toContain(r.mark);
     expect(solved).toContain('class="plate"');
-    expect(solved).not.toContain('請幼龍幫忙');
+    expect(solved).not.toContain('再看一條線索');
     const name = solved.match(/<h3>([^<]+)<small>臺灣・/)![1]!;
     expect(names.delete(name)).toBe(true);
   }

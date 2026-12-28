@@ -1,5 +1,5 @@
 import { fieldIds, fieldTalks, type FieldTopic } from '../content/field-talks.ts';
-import { habitatAt, type Habitat } from '../engine/landform/ecology.ts';
+import { habitatAt } from '../engine/landform/ecology.ts';
 import { saddle } from '../engine/landform/south.ts';
 import { cleftEnds, school, schoolGate, southGate } from '../engine/landform/school.ts';
 import { paceOf, type Pt, type Realm } from '../engine/realm.ts';
@@ -14,16 +14,17 @@ import south from '../../assets/map/roads074/posts/south-watch.webp';
 import arena from '../../assets/maps/depth/knights.webp';
 import high from '../../assets/battle/cloud-pasture.webp';
 import bare from '../../assets/battle/thunder-cliff.webp';
-import gap from '../../assets/battle/old-ferry.webp';
-import tree from '../../assets/maps/wayside/snow-marker.webp';
-import blue from '../../assets/map/wheel055/blue0.webp';
+import gap from '../../assets/map/relief080/saddle.webp';
+import tree from '../../assets/map/relief080/frost.webp';
+import dipper from '../../assets/map/fauna083/dipper.webp';
+import { visibleWildlife } from './world/link.ts';
 import salt from '../../assets/map/wheel055/salt1.webp';
 import cleft from '../../assets/map/roads074/posts/cleft-sign.webp';
 
 export const fieldArt: Record<FieldTopic, string> = {
-  north, south, school:arena, pass:gap, frost:tree, stream:blue, shore:salt, pasture:high, dry:bare, cleft,
+  north, south, school:arena, pass:gap, frost:tree, stream:pictures['blue-magpie']!, shore:salt, pasture:high, dry:bare, cleft,
   sea:pictures['humpback-dolphin']!, grove:pictures['tree-fern']!, cloud:pictures.mikado!,
-  ravine:pictures['fish-owl']!, fir:pictures.fir!, meadow:pictures['leopard-cat']!,
+  ravine:dipper, fir:pictures.fir!, meadow:pictures['leopard-cat']!,
 };
 type Progress = Pick<SaveData['progress'], 'talks'|'flags'|'story'>;
 function words(key:FieldTopic): Said {
@@ -39,10 +40,25 @@ export function heardInField(p: Progress): Said[] {
 const sites: readonly [FieldTopic,Pt,number][] = [
   ['north',schoolGate,4], ['south',southGate,4], ['school',school,6], ['pass',saddle,6], ['cleft',cleftEnds[0],6],
 ];
-export function nextInField(file:Overheard,r:Realm,p:Progress,at:Pt):Said|null {
+export function nextInField(file:Overheard,r:Realm,p:Progress,at:Pt, wildlife:Iterable<string>=visibleWildlife.values()):Said|null {
   const [x,y]=at;
   if(apart(p) || has(p,file.hush.from)&&!has(p,file.hush.until) || r.fade(x,y)>0 || !paceOf(r.ground(x,y)))return null;
   const site=sites.find(([,pos,d])=>Math.hypot(x-pos[0],y-pos[1])<=d && !r.fade(...pos));
-  const key:FieldTopic|Habitat['id']=site?.[0] ?? habitatAt(r,x,y).id;
+  // 動物入鏡、醒著，而且沒被遠景霧遮住，才能說「看見了」。保留舊手札的代號。
+  let key=site?.[0];
+  if(!key) {
+    const ground=habitatAt(r,x,y).id;
+    for(const animal of wildlife) {
+      if(animal==='leopard-cat') key='meadow';
+      if(animal==='dipper') key='ravine';
+      if(animal==='mikado') key='cloud';
+      if(animal==='magpie' && ground==='grove') key='stream';
+      if(key) break;
+    }
+    if(!key) {
+      if(ground==='meadow'||ground==='stream'||ground==='ravine'||ground==='cloud') return null;
+      key=ground;
+    }
+  }
   return 'wild/'+key+'/0' in p.talks ? null : words(key);
 }

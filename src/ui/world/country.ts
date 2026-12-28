@@ -2,7 +2,7 @@ import { giants, guideStones, fieldAt } from './exploration.ts';
 import cairn from '../../../assets/map/prop-slip-cairn.webp';
 import { sun } from '../../../assets/map/daylight/sun.ts';
 import { seasonalTile } from './hinterland.ts';
-import { hold } from './link.ts';
+import { hold, visibleWildlife } from './link.ts';
 import { Tides } from './tides.ts';
 import { trackKingdom } from '../../../assets/runtime/monitor.ts';
 import { outlook } from './ridgeline.ts';
@@ -107,6 +107,8 @@ export class Country {
   private ground: Ground;
   private term=sun.term;
   private stale = new Set<string>();
+  private bare = new Map<string,Set<string>>();
+  private sparse = new Map<string,Set<string>>();
   private tiles = new Map<string, Image>();
   private readonly edge = new EdgeWork();
   private readonly draft = new TileDraft((key, background) => this.lay(key, background));
@@ -278,11 +280,13 @@ export class Country {
   private *lay(key: string, background: boolean): Generator<void | typeof nextFrame, void> {
     const [i, j] = key.split('/').map(Number) as [number, number], id = `soil-${key}`, { scene } = this;
     if (this.stale.has(key) || !scene.textures.exists(id)) {
-      const soil = yield* this.ground.layers(i, j, background);
+      const missing = new Set<string>();
+      const soil = yield* landArt.layers(missing,this.ground.layers(i, j, background));
       yield;
       const projected = this.relief.project(soil, i, j);
       yield nextFrame;
       if(this.stale.has(key)) this.drop(key);
+      if(missing.size) this.bare.set(key,missing);
       inkedCanvas(scene.textures, id, projected, () => this.relief.project(this.ground.tile(i, j), i, j), soil);
     }
     const img = scene.add.image(i * TILE + TILE / 2, j * TILE + TILE / 2, id).setDepth(-10);
@@ -318,7 +322,24 @@ export class Country {
     const [i, j] = key.split('/').map(Number) as [number, number], { scene } = this;
     const shades:Image[] = [];
     const used = new Set<string>(), release:(()=>void)[]=[];
-    const growth = this.layout.get(key, () => {
+    const missing = new Set<string>();
+    const texture = (sprite:string) => {
+      const id = `land-${sprite}`;
+      // 以一片林地為單位借圖。同種樹只記一次，跨磚共用直到最後一塊退場。
+      if (!used.has(id)) {
+        if (!scene.textures.exists(id)) {
+          const img = this.art[sprite];
+          if (!img?.naturalWidth) { missing.add(sprite); return; }
+          scene.textures.addImage(id,img);
+          this.own(id,true);
+        }
+        const leave = this.local.use(id);
+        if (leave) release.push(leave);
+        used.add(id);
+      }
+      return id;
+    };
+    const growth = this.layout.get(key, () => landArt.capture(missing, () => {
       const nearby = this.fixtures.filter(f => Math.abs(f.x-(i+.5)*TILE) < TILE/2 + 540 && Math.abs(f.y-(j+.5)*TILE) < TILE/2 + 330);
       return this.ground.scatter(i, j).filter(g => {
         if (nearby.some(f => obscures(g,f))) return false;
@@ -327,41 +348,53 @@ export class Country {
         // 路肩小草在配置時即已檢查整株淨空。
         return lowPlant(g.key) || roomyWithoutRoad(this.realm, g.x, g.y, g.w * .86, g.h * .92);
       });
-    }).map((g) => {
+    }),missing).map((g) => {
       const url = animalArt[g.key], y = g.y - this.relief.lift(g.x,g.y);
       if (url) {
-        const animal = scene.add.image(g.x,y,'__WHITE').setDepth(g.y).setVisible(false);
-        const shade = footShade(scene,g.w*.75).setPosition(g.x,y).setDepth(-5).setAlpha(.8).setVisible(false);
-        // 腳影隨動物一同進出，避免一般樹影的霧帶覆蓋跳躍與晝夜的淡出。
-        animal.once('destroy',()=>shade.destroy());
-        this.animals.set(animal,watchAnimal(animal,shade,g,this.still,()=>this.inhabit(animal,g,url)));
+        // 鳥落在站石上。共用既有岸石圖與分區回收，缺圖時鳥仍能站在乾岸。
+        const perch=(g.key==='dipper'||g.key==='kingfisher') && texture('rock-a');
+        if (perch) shades.push(scene.add.image(g.x,y,perch).setOrigin(.5,.97).setDisplaySize(29,12).setDepth(g.y-.2));
+        const feet=perch?y-8:y;
+        const animal = scene.add.image(g.x,feet,'__WHITE').setDepth(g.y).setVisible(false);
+        const shade = footShade(scene,g.w*.75).setPosition(g.x,feet).setDepth(perch?g.y-.1:-5).setAlpha(.8).setVisible(false);
+        animal.once('destroy',()=>{ shade.destroy(); visibleWildlife.delete(animal); });
+        const highlight = () => {
+          const size = Math.max(g.w,g.h)+13;
+          const ring = scene.add.ellipse(animal.x,animal.y-g.h*.43,size,size).setDepth(g.y+.1).setStrokeStyle(2,0xffea8e,.95);
+          const clear=()=>ring.destroy();
+          animal.once('destroy',clear);
+          const done = () => { animal.off('destroy',clear); clear(); };
+          if (this.still) scene.time.delayedCall(1500,done);
+          else scene.tweens.add({targets:ring,alpha:0,scale:1.24,duration:1500,ease:'Quad.easeIn',onComplete:done});
+        };
+        this.animals.set(animal,watchAnimal(animal,shade,g,this.still,()=>this.inhabit(animal,g,url),highlight));
         return animal;
       }
-      const id = `land-${g.key}`;
-      // 以一片林地為單位借圖。同種樹只記一次，跨磚共用直到最後一塊退場。
-      if (!used.has(id)) {
-        if (!scene.textures.exists(id)) {
-          const img = this.art[g.key];
-          if (!img?.naturalWidth) return;
-          scene.textures.addImage(id,img);
-          this.own(id,true);
-        }
-        const leave = this.local.use(id);
-        if (leave) release.push(leave);
-        used.add(id);
-      }
+      const id = texture(g.key);
+      if (!id) return;
       const tree = scene.add.image(g.x, y, id).setOrigin(0.5, 0.97).setDepth(g.y).setFlipX(g.flip).setDisplaySize(g.w, g.h);
       if (lowPlant(g.key)) return tree.setDepth(-6);
       shades.push(footShade(scene,g.w*.8).setPosition(g.x,y-2).setDepth(-5).setAlpha(.8));
-      tree.setData('sway', /camphor|cypress|fern|rain|taiwania|fir/.test(g.key) ? sample(Math.round(g.x), Math.round(g.y), 3) * 6 : null);
+      tree.setData('sway', /banyan|camphor|cypress|fern|rain|taiwania|fir/.test(g.key) ? sample(Math.round(g.x), Math.round(g.y), 3) * 6 : null);
       if (g.h > 52 && reliefWeight(this.realm, g.x, g.y) > .1) this.shadows.track(tree, 'tree');
       return tree;
     });
+    this.uproot(key);
+    if(missing.size) this.sparse.set(key,missing);
     this.groves.set(key, {images:growth.filter((g):g is Image=>!!g).concat(shades),release});
   };
+  private uproot(key:string) {
+    const trees=this.groves.get(key);
+    if (!trees) return;
+    trees.images.forEach(g => g.destroy());
+    for (const leave of trees.release) leave();
+    this.groves.delete(key);
+    this.sparse.delete(key);
+  }
   private drop(key: string): void {
     const t = this.tiles.get(key); if (!t) return;
     this.stale.delete(key);
+    this.bare.delete(key);
     t.destroy(); this.tiles.delete(key);
     if (this.scene.textures.exists(`soil-${key}`)) this.scene.textures.remove(`soil-${key}`);
   }
@@ -387,11 +420,9 @@ export class Country {
     w = box.right - box.left; h = box.bottom - box.top;
     for (const k of canopy(box, this.span, TILE)) if (!this.groves.has(k)) this.plant(k);
     const roots = new Set(canopy(box, this.span, TILE, 256));
-    for (const [key, trees] of this.groves) if (!roots.has(key)) {
-      trees.images.forEach(g => g.destroy());
-      for (const leave of trees.release) leave();
-      this.groves.delete(key);
-    }
+    for (const key of this.groves.keys()) if (!roots.has(key)) this.uproot(key);
+    // 原圖遲到時只補實際缺圖的那幾塊。站著不動也會查，跨幀途中抵達也不會漏掉。
+    for (const [key,missing] of this.bare) if (landArt.recovered(missing)) this.stale.add(key);
     for (const k of groundKeys(x, y, w, h, 80, TILE)) if (!this.tiles.has(k)) this.draft.finish(k);
     // 每次查視野時，地磚和一整排樹可能同時要補。保留必畫範圍，外圍改分幀準備。
     // 小視窗只保留一磚的折返餘裕，仍涵蓋 330 預繪帶和另外 96 像素的轉彎緩衝。
@@ -400,7 +431,7 @@ export class Country {
     this.lastView = { x, y };
     for(const k of this.stale) if(plan.keep(k)) plan.queue.push(k);
     this.edge.plan(
-      canopy(box, this.span, TILE, 96).filter(k => !this.groves.has(k)),
+      canopy(box, this.span, TILE, 96).filter(k => !this.groves.has(k) || landArt.recovered(this.sparse.get(k))),
       this.draft.keep(plan.queue, plan.buffer),
     );
     for (const k of this.tiles.keys()) if (!plan.keep(k)) this.drop(k);
@@ -538,7 +569,7 @@ export class Country {
     for (const trees of this.groves.values()) for (const g of trees.images) {
       if(g.depth===-6)continue;
       const distance=sky>0?(g.y-view.y)/sky:1;
-      const alpha=veil && distance<1 ? 1-veil*smooth((1-distance)/.44) : 1;
+      const alpha=veil && distance<1 ? 1-veil*smooth((1-distance)/.31) : 1;
       if(g.depth===-5){g.alpha=.8*alpha;continue;}
       if (g.depth < 0) continue;
       const animal = this.animals.get(g);

@@ -3,12 +3,12 @@ import { readFileSync } from 'node:fs';
 import { dimensions } from '../assets/ref/art-review070/dimensions.ts';
 import { sun } from '../assets/map/daylight/sun.ts';
 import { riverNear } from '../src/engine/landform/channel.ts';
-import { habitatAt } from '../src/engine/landform/ecology.ts';
+import { habitatAt, habitatElevation } from '../src/engine/landform/ecology.ts';
 import { inCreek } from '../src/engine/landform/streams.ts';
 import { SCALE } from '../src/engine/realm.ts';
 import { realm } from '../src/ui/realm.ts';
 import { roadFile } from '../src/ui/road/art.ts';
-import { animalArt, watchAnimal } from '../src/ui/world/fauna.ts';
+import { animalArt, watchAnimal, lookouts } from '../src/ui/world/fauna.ts';
 import { hold, on } from '../src/ui/world/link.ts';
 import { Ground, TILE, type Growth } from '../src/ui/world/land.ts';
 import { LAND_ART } from '../src/ui/world/land-art.ts';
@@ -27,8 +27,8 @@ test('河段與森林各有訪客，跨磚折返仍在原處，落腳與小跳�
   const {r,ground} = woodland();
   const sites = [
     ['source','dipper',803.2,669.81], ['middle','kingfisher',348.48,686.8],
-    ['lower','egret',864.39,935.25], ['meadow','magpie',591.84,923.61],
-    ['cloud','muntjac',593.88,469.8], ['fir','mikado',626.85,233.25],
+    ['lower','egret',864.39,935.25], ['meadow','magpie',575.963,798.081],
+    ['cloud','muntjac',593.719,469.327], ['fir','mikado',626.85,233.25],
     ['meadow','leopard-cat',576.30,798.446], ['meadow','night-heron',601.578,805.054],
   ] as const;
   for (const [habitat,key,x,y] of sites) {
@@ -52,6 +52,27 @@ test('河段與森林各有訪客，跨磚折返仍在原處，落腳與小跳�
     expect(inCreek(u,v,reach)).toBeFalse();
     const [width,height] = dimensions(readFileSync(animalArt[key]!))!;
     expect(Math.abs(width!/height! - a.w/a.h)).toBeLessThan(.1);
+  }
+});
+
+test('沿路走可以從大道中央看到五種動物，各有三個落腳點，不踩路、不下水、不擠進農田',()=>{
+  const {r,ground}=woodland();
+  for(const [key,points] of Object.entries(lookouts)) {
+    expect(points.length).toBeGreaterThanOrEqual(3);
+    for(const [x,y] of points) {
+      const road=r.roads.near(x,y,3)!;
+      expect(road?.d).toBeLessThan(2.65);
+      expect(r.ground(...road.at)).toBe('=');
+      expect(r.verge(x,y)).toBeGreaterThan(1);
+      expect(r.dryLand(x,y,.6)).toBeTrue();
+      expect(inCreek(x,y,.6)).toBeFalse();
+      const z=habitatElevation(x,y);
+      if(key==='dipper')expect(z).toBeGreaterThanOrEqual(500);
+      if(key==='mikado')expect(z).toBeGreaterThanOrEqual(1800);
+      if(['dipper','kingfisher','egret'].includes(key))expect(!!riverNear(r,x,y,3.8)||inCreek(x,y,2.2)).toBeTrue();
+      const group=ground.scatter(Math.floor(x*SCALE/TILE),Math.floor(y*SCALE/TILE));
+      expect(group.some(a=>a.key===key&&Math.hypot(a.x-x*SCALE,a.y-y*SCALE)<1),key+' '+x+','+y).toBeTrue();
+    }
   }
 });
 
@@ -82,7 +103,7 @@ test('跨磚的藍鵲先後跟跳、小白鷺沿乾岸錯開探食，晚載入�
         expect(r.dryLand(p,q,reach)).toBeTrue();
         expect(inCreek(p,q,reach)).toBeFalse();
         if (key==='egret') expect(riverNear(r,p,q,3.8)?.stage).toBe('lower');
-        else expect(['grove','meadow']).toContain(habitatAt(r,p,q).id);
+        else { expect(['grove','meadow']).toContain(habitatAt(r,p,q).id); expect(habitatElevation(p,q)).toBeGreaterThanOrEqual(150); }
       }
       const actors = birds.map(b=>actor(b,false));
       const fixed = actor(birds[0]!,true);

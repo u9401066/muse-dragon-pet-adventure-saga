@@ -86,14 +86,14 @@ export class TerrainAudio {
     this.next = 0;
   };
 
-  update(time: number, r: Realm, x: number, y: number, held: boolean, stage?: Water, rain=0) {
+  update(time: number, r: Realm, x: number, y: number, held: boolean, stage?: Water, rain=0, stillWater=false) {
     if (time < this.next && !held) return;
     const d = held ? null : this.desk();
     if (!d) { if (this.wind) this.stop(); return; }
     this.next = time + 250;
     const habitat = habitatAt(r,x,y).id, high = Math.min(1, habitatElevation(x,y) / 3000);
     const forest = habitat === 'grove' || habitat === 'cloud' || habitat === 'fir';
-    const river = riverNear(r,x,y), falls = river?.cascade ?? 0;
+    const river = riverNear(r,x,y), falls = stillWater ? 0 : river?.cascade ?? 0;
     const fine = river ? river.stage === 'source' : inCreek(x,y,2.2);
     const surf = river ? river.stage === 'lower' : habitat === 'sea' || habitat === 'shore';
     const lake = !river && !fine && (habitat === 'stream' || habitat === 'ravine');
@@ -106,14 +106,14 @@ export class TerrainAudio {
     this.wash ??= layer(d, noiseOf(d), 900, 1);
     this.wind.set((.026 + high * .058 + .05 * falls) * gust, (210 + high * 250) * gust);
     const leaves = forest ? .017 * gust : 0;
-    const water = surf ? .036 * wave * (river ? near : 1) : lake ? .016 * wave :
+    const water = stillWater ? 0 : surf ? .036 * wave * (river ? near : 1) : lake ? .016 * wave :
       near * (fine ? .011 : .034 + .012 * rush);
     // 雨歇後急流聲仍在，水退才漸弱。重用水聲的濾波器和音源。
     const flood=stage?.flood ?? 0;
     const volume=stage && near && !surf ? .54+stage.level+.7*flood : 1;
     this.wash.set(leaves + (water + .042 * falls)*volume + .023*rain,
       surf || lake ? 580 * wave : falls > 0 ? 1500 : fine || forest ? 2600 : 830 + 420 * rush);
-    const drops = near * (fine ? .11 : surf ? 0 : .04) * (1 - falls);
+    const drops = stillWater ? 0 : near * (fine ? .11 : surf ? 0 : .04) * (1 - falls);
     if (drops) this.brook ??= layer(d, bubbles(d), 0, .94);
     this.brook?.set(drops*(1-flood));
   }

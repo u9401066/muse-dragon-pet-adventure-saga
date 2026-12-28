@@ -113,6 +113,11 @@ export class Tides {
   update(time:number,v:View) {
     if(time<this.next || hold.on || document.hidden)return;
     this.next=time+(this.still?300:125);
+    if (sun.weather==='still') {
+      // 劇情停水時撤下潮線和潮池觀察，下次恢復再按此刻的月相取樣。
+      if(this.box) { delete this.box; this.strips=[]; this.ink?.clear(); }
+      return;
+    }
     const box=this.box;
     if(!box || this.stops!==this.realm.stops || abs(box.x-v.x)>80 || abs(box.y-v.y)>80 ||
         abs(box.right-v.right)>80 || abs(box.bottom-v.bottom)>80) {

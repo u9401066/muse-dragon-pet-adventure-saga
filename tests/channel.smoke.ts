@@ -116,7 +116,7 @@ test('山壁斷線重試只補失敗圖，必要地面失敗則不允許進場',
   expect(sent.filter(k=>k==='ground-dirt')).toHaveLength(2);
 });
 
-import { SCALE } from '../src/engine/realm.ts';
+import { SCALE, Lines } from '../src/engine/realm.ts';
 import { inCreek } from '../src/engine/landform/streams.ts';
 import { Ripples } from '../assets/map/kingdom048/ripples.ts';
 import { shoals } from '../src/ui/world/shoals.ts';
@@ -250,5 +250,99 @@ test('手機視野下潮水漫過岩池、退回溼沙，陡岸進退較短，�
       expect(r.isLand(x,y)).toBeFalse();
       expect(r.ground(x,y)).toBe('~');
     }
+  }
+});
+
+import { PlantLayout } from '../assets/maps/turns/planting.ts';
+
+test('雪地與瀑布圖沒有回應，三秒內仍可出城，同區再進不重等，遲到的圖只補缺的地磚',async()=>{
+  const r=realm(), at=cascadeAt(r,0)!;
+  let finish!:()=>void;
+  const later=new Promise<void>(ok=>{finish=ok;});
+  const sent:string[]=[];
+  const cache=new LandImages(async key=>{
+    sent.push(key);
+    if (key==='range-cascade' || key==='ground-snow') await later;
+    return {naturalWidth:1} as HTMLImageElement;
+  });
+  const start=performance.now();
+  const visit=()=>cache.enter(r,at,async()=>{});
+  const art=await visit();
+  expect(art['ground-grass']).toBeDefined();
+  expect(art['ground-snow']).toBeUndefined();
+  expect(cache.complete(r,at)).toBeFalse();
+  await visit();
+  expect(performance.now()-start).toBeLessThan(3000);
+  expect(sent.filter(k=>k==='ground-snow')).toHaveLength(1);
+  const gaps=new Set<string>(), dry=new Set<string>();
+  const tile=cache.layers(gaps,(function*(){
+    void art['ground-snow'];
+    yield;
+    void art['range-cascade'];
+    return {} as HTMLCanvasElement;
+  })());
+  tile.next();
+  cache.capture(dry,()=>art['ground-grass']);
+  tile.next();
+  expect(cache.recovered(gaps)).toBeFalse();
+  expect([...gaps]).toEqual(['ground-snow','range-cascade']);
+  finish();
+  await later;
+  await Promise.resolve();
+  expect(cache.complete(r,at)).toBeTrue();
+  expect(cache.recovered(gaps)).toBeTrue();
+  expect(cache.recovered(dry)).toBeFalse();
+});
+
+test('樟樹下載斷線的空地不留在林地快取，補抓後原地和折返都能看見樹',async()=>{
+  const r=realm(), town=[601.6,805.05] as const;
+  let tries=0;
+  const cache=new LandImages(async key=>{
+    if (key==='camphor' && ++tries===1) throw Error('離線');
+    return {naturalWidth:1} as HTMLImageElement;
+  });
+  await cache.enter(r,town,async()=>{});
+  expect(cache.complete(r,town)).toBeFalse();
+  const layout=new PlantLayout(), gaps=new Set<string>();
+  const plant=(id:string)=>layout.get(id,()=>cache.capture(gaps,()=>cache.art.camphor
+    ? [{key:'camphor',x:1,y:1,w:12,h:15,flip:false}] : []),gaps);
+  expect(plant('1/1')).toBeEmpty();
+  expect(plant('1/2')).toBeEmpty();
+  expect(cache.recovered(gaps)).toBeFalse();
+  cache.warm(r,...town);
+  await Promise.resolve();
+  expect(cache.complete(r,town)).toBeTrue();
+  expect(cache.recovered(gaps)).toBeTrue();
+  gaps.clear();
+  expect(plant('1/1')).toHaveLength(1);
+  expect(plant('1/2')).toHaveLength(1);
+  expect(gaps.size).toBe(0);
+});
+
+import { bankOpening } from '../src/ui/world/riverbed.ts';
+import { feeders } from '../src/engine/landform/streams.ts';
+
+test('墨水河分汊和石磨溪、風切河的匯流處，水面穿得過礫灘和岩壁',()=>{
+  const r=realm().retreat(4);
+  for(const [own, index, path] of [
+    [r.rivers,0,r.rivers.lines[3]!.slice(0,5)],
+    [r.rivers,2,feeders.lines[0]!.slice(-5).reverse()],
+    [r.rivers,2,feeders.lines[3]!.slice(-12).reverse()],
+  ] as const) {
+    const [x,y]=path[0]!;
+    const trunk=new Lines([own.lines[index]!]);
+    expect(bankOpening(r,x*SCALE,y*SCALE,0,own,index)).toBeTrue();
+    let count=0;
+    for(let k=1;k<path.length;k++){
+      const [a,b]=path[k-1]!, [c,d]=path[k]!;
+      for(let j=0;j<40;j++) {
+        const u=a+(c-a)*j/40, v=b+(d-b)*j/40;
+        const p=trunk.near(u,v,1.35);
+        if(!p || p.d<.99)continue;
+        count++;
+        expect(bankOpening(r,u*SCALE,v*SCALE,23,own,index)).toBeTrue();
+      }
+    }
+    expect(count).toBeGreaterThan(0);
   }
 });

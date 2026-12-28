@@ -28,7 +28,7 @@ export class Ripples {
       this.stops = realm.stops;
     }
     if (river && current) this.flow.draw(river,view,t,current,freshet);
-    if (freshet?.still) return;
+    if (freshet?.still || freshet?.clock.weather==='still') return;
     const left = Math.floor(view.x / STEP);
     for (let j = Math.floor(view.y / STEP); j * STEP < view.bottom; j++) {
       for (let i = left; i * STEP < view.right; i++) {
@@ -42,7 +42,8 @@ export class Ripples {
           let width = c === '~' || c === 'b' ? 7 + 11 * sample(i, j, 7) : 0;
           // 海、湖和支線水池保留原來的橫波。流動河段只畫順流的碎浪。
           if (width && river) {
-            if (river.fade(u,v)>0) width=0;
+            // 退潮最遠露出 61 像素，加上橫移、弧半徑與筆寬。只在落點入快取時查一次。
+            if (river.fade(u,v)>0 || river.coast.near(u,v,(61+16+width)/SCALE)) width=0;
             else if (c==='~' && river.isLand(u,v) && !river.isLake(u,v)) {
               const hit=river.rivers.near(u,v,HALF.river);
               if ((hit && hit.line<streams.length) || inCreek(u,v)) width=0;

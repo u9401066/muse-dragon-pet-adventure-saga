@@ -17,13 +17,24 @@ export class Sun {
   /** 最近一次算出的鐘點，右上角的小天空照這個畫 */
   now: number = hours.dawn;
   private elapsed = 0;
-  /** 旅程從第零日清晨出發，過午夜才換日。 */
+  /** 由劇情指定當地天候。離開範圍恢復原有流域設定。 */
+  weather?: 'rain' | 'dry' | 'still';
+  private startDay = 0;
+  /** 從開書當天的存檔日期起算，過一次遊戲午夜才換日。 */
   get day() {
     return this.mode === 'real' ? Math.floor((Date.now() - new Date().getTimezoneOffset()*60_000)/86_400_000)
-      : Math.floor((hours.dawn + this.elapsed / hourMs) / 24);
+      : this.startDay + Math.floor((hours.dawn + this.elapsed / hourMs) / 24);
   }
   private reduced = false;
-  open(reduced: boolean) { this.elapsed = 0; this.reduced = reduced; this.step(0, false, true); }
+  open(reduced: boolean, date?:string) {
+    // daily.date 是臺北日曆的年月日。只轉日序，避免瀏覽器所在時區偏移一天。
+    const start=date ? Date.parse(date+'T00:00:00Z') : NaN;
+    this.startDay=Number.isFinite(start)?Math.floor(start/86_400_000):0;
+    delete this.weather;
+    this.elapsed=0;
+    this.reduced=reduced;
+    this.step(0,false,true);
+  }
   /** 戶外前景每五分鐘走完一晝夜。切頁、停格都不補算。 */
   step(ms: number, still: boolean, paused: boolean): number { return (this.now = this.hour(ms, still, paused)); }
   private hour(ms: number, still: boolean, paused: boolean): number {

@@ -146,7 +146,7 @@ export function App({ backend, onPlay }: { backend?: Backend | undefined; /** æª
       <Stick hidden={!free} tip={!!save && !tipped && !(quiet && teaching(save, scene.alone, heed, panel === 'mates'))}
         onPush={() => { if (free && book.current && !book.current.save.progress.flags.includes(TIP)) act({ type: 'flag', flag: TIP }); }} />
       <Arrive show={where === 'zone' && o?.kind !== 'battle'} />
-      {save && world && <Overheard zone={where === 'zone' ? zone.id : where === 'kingdom' ? 'kingdom' : null} open={!hush} indoors={() => world.zoneScene.indoors} save={save} act={act} />}
+      {save && world && <Overheard reportSightings={walk.reportSightings} zone={where === 'zone' ? zone.id : where === 'kingdom' ? 'kingdom' : null} open={!hush} indoors={() => world.zoneScene.indoors} save={save} act={act} />}
       {free && save && <Nearby play={play} save={save} />}
       {toast && o?.kind !== 'battle' && o?.kind !== 'road' && (toast.quest
         ? <div key={toast.id} className="sealed"><QuestBanner state={toast.quest} title={gentleText(toast.text)} /></div>

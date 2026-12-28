@@ -4,7 +4,7 @@ import { riverNear } from '../../engine/landform/channel.ts';
 import { inCreek } from '../../engine/landform/streams.ts';
 import { habitatElevation } from '../../engine/landform/ecology.ts';
 import { vegetation, vegetationAt } from './vegetation.ts';
-import { emit, hold } from './link.ts';
+import { emit, hold, visibleWildlife } from './link.ts';
 import type { Growth } from './land.ts';
 import { smooth } from '../../../assets/maps/turns/window.ts';
 import { sun } from '../../../assets/map/daylight/sun.ts';
@@ -21,7 +21,32 @@ export const animalArt: Record<string,string> = {
   muntjac,mikado,magpie,egret,dipper,kingfisher,'leopard-cat':leopardCat,'night-heron':nightHeron,
 };
 
-// 圖幅按每公尺 32 像素估算；只在散景候選點查河段，舊有水獺仍由水面繪製。
+// 短小的溪鳥要能在手機上認出輪廓。站石另繪，不改腳底落點。
+const size = {
+  dipper:[18,14],kingfisher:[16,14],egret:[19,23],mikado:[28,19],muntjac:[28,27],
+} as const;
+function animal(key:keyof typeof size) {
+  const [w,h]=size[key];
+  return {key,w,h};
+}
+
+// 走在大道中心就能遇到。八座橋只有灰河上游同時具備急流和五百公尺高度，
+// 河烏沿那座橋兩岸分布，另兩種水鳥分散到中下游。高原在有林蔭處選帝雉。
+export const lookouts = {
+  dipper:[[797.56,667.58],[801.83,669.96],[801.02,665.14]],
+  kingfisher:[[343.11,694.51],[576.95,686.32],[538.2,877.58]],
+  egret:[[185.77,851.65],[690.53,813.69],[671.41,860.82]],
+  mikado:[[564.43,308.5],[871.08,608.27],[975.6,601.24]],
+  muntjac:[[486.42,551.53],[505.65,502.99],[822.34,655.99]],
+} as const;
+
+const sites = (Object.keys(lookouts) as (keyof typeof lookouts)[]).flatMap(key=>
+  lookouts[key].map(([u,v])=>({...animal(key),x:u*SCALE,y:v*SCALE,flip:sample(Math.round(u),Math.round(v),117)>.5})));
+export function roadsideAnimals(x:number,y:number,tile:number) {
+  return sites.filter(g=>g.x>x-350 && g.x<x+tile+350 && g.y>y-350 && g.y<y+tile+350);
+}
+
+
 export function animalAt(r: Realm, x:number, y:number, t:number) {
   const site = vegetationAt(r,x,y);
   const river = riverNear(r,x,y,3.8);
@@ -29,19 +54,19 @@ export function animalAt(r: Realm, x:number, y:number, t:number) {
   const shape = (key:string,w:number,h:number) => ({key,w,h});
   const z = habitatElevation(x,y);
   if (river && t < .84) {
-    if (river.stage === 'source' || river.cascade > .4) return shape('dipper',9,7);
-    if (river.stage === 'middle' || t < .17) return shape('kingfisher',8,7);
-    return shape('egret',19,23);
+    if (river.stage === 'source' || river.cascade > .4) return animal(z>=500?'dipper':'kingfisher');
+    if (river.stage === 'middle' || t < .17) return animal('kingfisher');
+    return animal('egret');
   }
-  if (site === vegetation.ravine && t < .5) return shape('dipper',9,7);
+  if (site === vegetation.ravine && t < .5) return animal(z>=500?'dipper':'kingfisher');
   if (site === vegetation.cloud || site === vegetation.fir) {
-    if (z >= 1600 && t < .36) return shape('mikado',28,19);
-    if (t < .53) return shape('muntjac',28,27);
+    if (z >= 1800 && t < .36) return animal('mikado');
+    if (t < .53) return animal('muntjac');
     return;
   }
-  if (site === vegetation.grove && t < .24 || site === vegetation.meadow && t < .09)
+  if (z >= 150 && (site === vegetation.grove && t < .24 || site === vegetation.meadow && t < .09))
     return shape('magpie',18,18);
-  if (site === vegetation.grove && t < .35) return shape('muntjac',28,27);
+  if (site === vegetation.grove && t < .35) return animal('muntjac');
   const key = site.wildlife[Math.floor(t*site.wildlife.length)];
   // 黑冠麻鷺也會到林緣草地找蚯蚓。石虎只留在低海拔田野與淺山。
   if (site === vegetation.meadow && t < .18) return shape('night-heron',15,20);
@@ -71,10 +96,10 @@ export function animalBand(r:Realm, host:Growth, clear:(x:number,y:number)=>bool
     const u = x/SCALE, v = y/SCALE;
     if (group.some(a=>Math.hypot(x-a.x,y-a.y)<36) || !clear(x,y)) continue;
     const g = r.ground(u,v);
-    if ((g !== '.' && g !== 't') || r.verge(u,v,2)<.6 || !r.dryLand(u,v,.6) || inCreek(u,v,.6)) continue;
+    if ((g !== '.' && g !== 't') || r.verge(u,v,2)<1.1 || !r.dryLand(u,v,.6) || inCreek(u,v,.6)) continue;
     if (magpie) {
       const site = vegetationAt(r,u,v);
-      if (site !== vegetation.grove && site !== vegetation.meadow) continue;
+      if (habitatElevation(u,v)<150 || site !== vegetation.grove && site !== vegetation.meadow) continue;
     } else {
       const bank = riverNear(r,u,v,3.8);
       if (bank?.stage !== 'lower' || bank.cascade>.4) continue;
@@ -104,7 +129,7 @@ type View = Pick<Phaser.Geom.Rectangle,'x'|'y'|'right'|'bottom'>;
 const sightMs = 280;
 
 /** 不可見的候選點先不取圖。手札只記下近處、已顯影的動物。 */
-export function watchAnimal(img:Image, shade:Image, g:Member, still:boolean, load:()=>Promise<boolean>) {
+export function watchAnimal(img:Image, shade:Image, g:Member, still:boolean, load:()=>Promise<boolean>, highlight?:()=>void) {
   const {x,y} = img;
   const {key,flip:flipX} = g;
   const seed = g.flock?.seed ?? sample(Math.round(g.x), Math.round(g.y), 41);
@@ -112,7 +137,7 @@ export function watchAnimal(img:Image, shade:Image, g:Member, still:boolean, loa
   const hops = key === 'magpie' || key === 'dipper';
   const dir = flipX ? 1 : -1;
   const speed = key === 'dipper' ? 6 : key === 'leopard-cat' ? .85 : key === 'night-heron' ? .6 : 1.9;
-  let ready = false, retry = 0, fade = 0, t = phase, seen = 0, shadow = .8;
+  let ready = false, observed=false, retry = 0, fade = 0, t = phase, seen = 0, shadow = .8;
   return (time:number, dt:number, fog:number, view:View, party:{x:number;y:number}, clock?:number) => {
     const awake = active(key,sun.now,seed);
     if (!ready) {
@@ -126,12 +151,17 @@ export function watchAnimal(img:Image, shade:Image, g:Member, still:boolean, loa
     img.visible = shade.visible = fade > 0;
     img.alpha = fog*smooth(fade);
     shade.alpha = shadow*img.alpha;
-    if (seen < sightMs) {
-      const visible = awake && !hold.on && img.alpha >= .8 &&
+    const visible = awake && !hold.on && img.alpha >= .8 &&
         img.x-g.w/2 >= view.x && img.x+g.w/2 <= view.right && img.y-g.h >= view.y && img.y <= view.bottom &&
         Math.hypot(x-party.x,g.y-party.y) <= 3*SCALE;
+    if (highlight && visible!==observed) {
+      observed=visible;
+      if (visible) visibleWildlife.set(img,key);
+      else visibleWildlife.delete(img);
+    }
+    if (seen < sightMs) {
       seen = visible ? seen + dt : 0;
-      if (seen >= sightMs) emit('sighting',key,x/SCALE,g.y/SCALE);
+      if (seen >= sightMs) emit('sighting',key,x/SCALE,g.y/SCALE,highlight);
     }
     if (still || hold.on || !img.alpha) return;
     // 共用扣掉暫停的時間，即使同伴在鄰磚、稍晚才取得圖片，仍依序跟進。

@@ -91,6 +91,10 @@ test('野外聲音：從林地走到溪邊，進入戰鬥、開面板與離場�
   for (const event of ['shutdown', 'destroy']) {
     audio.bind(events);
     expect(walk(97, 691)).toBe(2);
+    // 河水停住時不開溪流氣泡音源，復流後用同一場景恢復。
+    ctx.currentTime+=.3;
+    audio.update(ctx.currentTime*1000,r,325.5,526.5,false,undefined,0,true);
+    expect(d.live.size).toBe(2);
     expect(walk(325.5, 526.5)).toBe(3);
     for (const [x,y] of r.rivers.lines[0]!.filter((_,i) => i % 30 === 0)) expect(walk(x,y)).toBe(3);
     events.emit('sleep');

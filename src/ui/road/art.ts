@@ -1,3 +1,6 @@
+import banyan from '../../../assets/map/millstone/banyan.webp';
+import cedar from '../../../assets/map/millstone/red-cypress.webp';
+import juniper from '../../../assets/map/millstone/juniper.webp';
 import bar from '../../../assets/map/relief080/point-bar.webp';
 import cut from '../../../assets/map/relief080/cut-bank.webp';
 import rangespring from '../../../assets/map/relief080/spring.webp';
@@ -84,6 +87,7 @@ import tea from '../../../assets/map/millstone/tea.webp';
 import tideline from '../../../assets/map/millstone/tideline.webp';
 
 const FILES: Readonly<Record<string, string>> = {
+  banyan, 'red-cypress':cedar, juniper,
   'range-bar':bar, 'range-cut':cut,
   'range-spring':rangespring, 'range-wall':rangewall, 'range-cascade':rangecascade, 'range-gravel':rangegravel, 'range-silt':rangesilt,
   'range-snow':rangesnow, 'range-slate':rangeslate, 'range-forest':rangeforest, 'range-ochre':rangeochre,

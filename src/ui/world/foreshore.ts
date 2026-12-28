@@ -83,7 +83,12 @@ export function foreshore(g:Ink,r:Realm,x:number,y:number,n:number,angle:number)
   }
   g.globalAlpha=1;
   // 外海的碎浪留在底圖。靠岸的白沫交給潮汐層，隨著潮位移動。
-  const l=28+seed(16)*24,d=reach+21*shelf+24+11*seed(19);
+  const l=28+seed(16)*24,d=Math.max(73,reach+21*shelf+24+11*seed(19));
+  // 海灣兩側有時彼此逼近，浪弧的頭尾都要留在最低潮水線以外。
+  for(const u of [-l,0,l]) {
+    const a=x+u*cos(angle)-sea*d*sin(angle), b=y+u*sin(angle)+sea*d*cos(angle);
+    if(r.isLand(a/S,b/S) || r.coast.near(a/S,b/S,70/S)) {g.restore();return coast;}
+  }
   g.beginPath();
   for(let i=0;i<=22;i++) {
     const f=i/11-1, u=l*f, v=d+(f*f-.5)*12+sin(f*6+n)*2+seed(30+i)*2;

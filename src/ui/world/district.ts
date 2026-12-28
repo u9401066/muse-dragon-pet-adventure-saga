@@ -17,6 +17,8 @@ export function landPack(key: string) {
   return key.startsWith('range-') ? 'riverbanks' : 'land';
 }
 const common = LAND_ART.filter(k => landPack(k) === 'land');
+// 橋與水獺有替代畫法。只讓地面和共用的樹石擋住首次出城。
+const optional = new Set(['ground-cobble','footbridge','stone-bridge','otter']);
 const cell = 12;
 export function district(x:number,y:number) {
   return Math.floor(x/cell)*4096 + Math.floor(y/cell);
@@ -62,7 +64,39 @@ export function localArt(r:Realm, u:number, v:number) {
 }
 
 export class LandImages {
-  readonly art: Art = {};
+  // 只記這一筆實際缺的圖。每次畫布交還主執行緒前解除，避免把別塊地的讀取算進來。
+  private missing?: Set<string> | undefined;
+  readonly art:Art = new Proxy<Art>({}, {
+    get:(images,key:string) => {
+      const image=images[key];
+      if (!image && this.missing && LAND_ART.includes(key)) this.missing.add(key);
+      return image;
+    },
+  });
+
+  capture<T>(missing:Set<string>, draw:()=>T) {
+    const before=this.missing;
+    this.missing=missing;
+    try { return draw(); }
+    finally { this.missing=before; }
+  }
+
+  *layers(missing:Set<string>, draw:Generator<void,HTMLCanvasElement>) {
+    for (;;) {
+      const step=this.capture(missing,()=>draw.next());
+      if (step.done) return step.value;
+      yield;
+    }
+  }
+
+  recovered(missing?:ReadonlySet<string>) {
+    if (missing) for (const key of missing) if (this.art[key]) return true;
+    return false;
+  }
+
+  complete(r:Realm, at:Pt) {
+    return common.every(k=>this.art[k]) && localArt(r,...at).every(k=>this.art[k]);
+  }
   private pending = new Map<string,Promise<void>>();
   constructor(private read:(key:string)=>Promise<HTMLImageElement>) {}
 
@@ -102,14 +136,30 @@ export class LandImages {
 
   async enter(r:Realm, at:Pt, prime:(art:Art)=>Promise<void>) {
     const keys = [...common,...this.select(r,...at)];
-    const ground = keys.filter(k=>/^ground-(grass|snow|dirt)$/.test(k));
-    const first = Promise.all(ground.map(this.load)).then(()=>prime(this.art));
-    await Promise.all([first,...keys.filter(k=>!ground.includes(k)).map(this.load)]);
-    if (!this.art['ground-grass'] || !this.art['ground-dirt']) throw new Error('王國的地面沒有下載完整');
+    const basics = ['ground-grass','ground-dirt'];
+    const ground = Promise.all(basics.map(this.load));
+    const trees = common.filter(k=>!optional.has(k) && !basics.includes(k)).map(this.load);
+    // 保留原請求讓遲到的圖補上。出城再回頭，不為同一個未完成的請求重等一次。
+    const decor = keys.filter(k=>(optional.has(k)||!common.includes(k)) && !this.pending.has(k));
+    let timer:ReturnType<typeof setTimeout> | undefined;
+    const deadline = new Promise<void>(ok=>{ timer=setTimeout(ok,2700); });
+    const wait = Promise.race([Promise.all(decor.map(this.load)),deadline]);
+    // 預繪只用草地、泥土和雪。若雪圖仍沒到，交給進場的地磚記錄缺圖，避免留下舊底色。
+    const first = ground.then(async()=>{
+      if (!this.art['ground-grass'] || !this.art['ground-dirt']) throw new Error('王國的地面沒有下載完整');
+      if (keys.includes('ground-snow') && !this.art['ground-snow']) {
+        await Promise.race([this.pending.get('ground-snow'),wait]);
+        if (!this.art['ground-snow']) return;
+      }
+      await prime(this.art);
+    });
+    try { await Promise.all([first,wait,...trees]); }
+    finally { clearTimeout(timer); }
     return this.art;
   }
 
   warm(r:Realm,x:number,y:number) {
+    for(const k of common) void this.load(k);
     for(const k of this.select(r,x,y)) void this.load(k);
   }
 }

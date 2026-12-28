@@ -107,7 +107,7 @@ export function ridgeline(scene:Phaser.Scene, r:Realm, art:Art, still:boolean) {
       const image=pen.createImageData(cols,rows);
       for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
         const a=(ox+i)*cell,b=(oy+j)*cell;
-        const fade=clamp((.94+.044*Math.sin(a/52)-(b-top)/h)/.37);
+        const fade=clamp((.815+.067*Math.sin(a/52)+.037*Math.sin(a/21)-(b-top)/h)/.30);
         image.data[(j*cols+i)*4+3]=255*fade*opening(r,a/S,b/S);
       }
       pen.putImageData(image,0,0);

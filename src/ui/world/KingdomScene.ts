@@ -196,7 +196,7 @@ export class KingdomScene extends Phaser.Scene {
         p.x=next.x/S; p.y=next.y/S;
       }
     }
-    this.terrainAudio.update(time,realm,p.x,p.y,hold.on || document.hidden,this.river.water,this.river.rain);
+    this.terrainAudio.update(time,realm,p.x,p.y,hold.on || document.hidden,this.river.water,this.river.rain,sun.weather==='still');
     const offer = !hold.on && this.boarding.step(realm, x, y, p, pushed, this.path.at(-1));
     const went = Math.hypot(p.x - x, p.y - y);
     if (!assist && !this.path.length) this.feel(dt, went, v * Math.hypot(go.x, go.y), x, y);
@@ -266,7 +266,7 @@ export class KingdomScene extends Phaser.Scene {
       this.ripples.draw(realm, view, t, (x, y, w, wave) => {
         g.lineStyle(1.6, 0xeafffb, 0.44 * wave).beginPath().arc(x, y, w, Math.PI * 1.27, Math.PI * 1.73).strokePath();
       }, this.river.crest, this.river);
-      if (!still) spray(g,realm,view,t);
+      if (!still && sun.weather!=='still') spray(g,realm,view,t);
     }
     if (still) return;
     const a = this.air.clear();

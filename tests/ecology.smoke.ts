@@ -258,3 +258,24 @@ test('潮池與沙灘只讀畫面上會漲退的潮段，離岸不會誤觸',()=
     expect(fieldAt(r,x,y,[])).toBeUndefined();
   }
 });
+
+test('從城外到林線，榕樹、紅檜、冷杉和圓柏落在能走的坡面，折返不換樹',()=>{
+  const {ground}=scatterer();
+  const stands:[string,number,number,number,number][]=[
+    ['banyan',609.73,795.72,0,800],['red-cypress',592.1,469.22,1200,2400],
+    ['fir',563.11,306.87,1800,2800],['juniper',769.21,421.28,2660,3480],
+  ];
+  for(const [key,x,y,low,high] of stands) {
+    const tile=()=>ground.scatter(Math.floor(x*SCALE/TILE),Math.floor(y*SCALE/TILE));
+    const trees=tile().filter(g=>g.key===key);
+    expect(trees.length).toBeGreaterThan(0);
+    expect(tile().filter(g=>g.key===key)).toEqual(trees);
+    for(const t of trees){
+      const u=t.x/SCALE,v=t.y/SCALE,z=habitatElevation(u,v);
+      expect(r.ground(u,v)).not.toBe('^');
+      expect(z).toBeGreaterThanOrEqual(low);
+      expect(z).toBeLessThanOrEqual(high);
+      if(key==='juniper')expect(t.h).toBeLessThan(80);
+    }
+  }
+});
