@@ -43,7 +43,7 @@ test('重新分水，分流只算一次，三條主河與出湖河連同海岸�
   expect(spill().level).toBeCloseTo(spill(2).level,0);
   expect(d.transferred).toBeCloseTo(upstream[3]*share,2);
   expect(reaches[3]![0]![3]).toBeGreaterThanOrEqual(d.transferred);
-},30000);
+});
 
 test('河寬、水深、平均流速與梯形斷面流量一致，八橋都找得到所在河段',()=>{
   for(const rows of reaches) for(const [,area,fall,v] of rows) {

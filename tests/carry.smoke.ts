@@ -10,6 +10,7 @@ import { Carry } from '../src/ui/Carry.tsx';
 import { content } from '../src/ui/content.ts';
 import { filed } from '../src/ui/storage.ts';
 import { saveBook } from '../src/ui/Take.tsx';
+import { drawer, giveBack, lend } from './kit/borrow.ts';
 
 const save = parseSave(midgame);
 describe('搬存檔', () => {
@@ -32,9 +33,8 @@ describe('搬存檔', () => {
 });
 
 describe('上次存成檔案的日期', () => {
-  const g = globalThis as unknown as { localStorage?: unknown }, was = g.localStorage;
-  const plug = (full = false) => { const rows = new Map<string, string>(); g.localStorage = { getItem: (k: string) => rows.get(k) ?? null, setItem: (k: string, v: string) => { if (full) throw new Error('滿了'); rows.set(k, v); }, removeItem: (k: string) => { rows.delete(k); } }; return rows; };
-  afterEach(() => { g.localStorage = was; });
+  const plug = (full = false) => { const rows = new Map<string, string>(); lend('localStorage', drawer(rows, full)); return rows; };
+  afterEach(giveBack);
   const book = (id: string) => ({ save: { ...save, sync: { ...save.sync, book: id } } }), page = (...slots: (ReturnType<typeof book> | null)[]) => renderToStaticMarkup(h(Carry, { slots, onTake: null, onBack: () => {} }));
   test('每一本各記各的，不寫進存檔；同一格換了新的一本，不會接到舊日期', async () => {
     const rows = plug(), now = new Date(), before = await packSave(book('a').save);
@@ -55,24 +55,21 @@ describe('上次存成檔案的日期', () => {
   });
   test('還沒有代號的舊書、搬進來的第二本，按下存成檔案就看得到日期；翻開以後日期還在', async () => {
     plug();
-    const d = globalThis as unknown as { document?: unknown }, had = d.document;
-    d.document = { createElement: () => ({ click() {}, remove() {} }), body: { append() {} } };
-    try {
-      const old = book(''), none: Backend = { where: 'device', read: async () => null, write: async () => {}, remove: async () => {}, aside: null };
-      await saveBook(0, old.save);
-      expect(page(old)).toContain('上次存成檔案');
-      // 另一格剛好也是沒有代號的書，不可以跟著有日期
-      expect(page(null, old)).not.toContain('上次存成檔案');
-      const opened = new Book(none, 0, old.save, content, () => {}); opened.close();
-      expect(page({ save: opened.save })).toContain('上次存成檔案');
-      // 原書還在，把它的檔案讀進來：是新的一本，還沒有存過；按下去以後各有各的
-      const first = book('a'), second = { save: settleIn(await unpackSave(await packSave(first.save)), ['a']) };
-      expect([second.save.sync.book === 'a', page(first, second).match(/還沒有存成檔案/g)?.length]).toEqual([false, 2]);
-      await saveBook(1, second.save);
-      expect(page(first, second)).toMatch(/還沒有存成檔案.*上次存成檔案/);
-      // 沒有代號的檔案也拿到自己的代號；架上沒有同一本，就照原來的
-      expect(settleIn(old.save, [codeOf(0, old.save)]).sync.book).toMatch(/^[0-9a-f]{24}$/);
-      expect(settleIn(first.save, ['b'])).toBe(first.save);
-    } finally { d.document = had; }
+    lend('document', { createElement: () => ({ click() {}, remove() {} }), body: { append() {} } });
+    const old = book(''), none: Backend = { where: 'device', read: async () => null, write: async () => {}, remove: async () => {}, aside: null };
+    await saveBook(0, old.save);
+    expect(page(old)).toContain('上次存成檔案');
+    // 另一格剛好也是沒有代號的書，不可以跟著有日期
+    expect(page(null, old)).not.toContain('上次存成檔案');
+    const opened = new Book(none, 0, old.save, content, () => {}); opened.close();
+    expect(page({ save: opened.save })).toContain('上次存成檔案');
+    // 原書還在，把它的檔案讀進來：是新的一本，還沒有存過；按下去以後各有各的
+    const first = book('a'), second = { save: settleIn(await unpackSave(await packSave(first.save)), ['a']) };
+    expect([second.save.sync.book === 'a', page(first, second).match(/還沒有存成檔案/g)?.length]).toEqual([false, 2]);
+    await saveBook(1, second.save);
+    expect(page(first, second)).toMatch(/還沒有存成檔案.*上次存成檔案/);
+    // 沒有代號的檔案也拿到自己的代號；架上沒有同一本，就照原來的
+    expect(settleIn(old.save, [codeOf(0, old.save)]).sync.book).toMatch(/^[0-9a-f]{24}$/);
+    expect(settleIn(first.save, ['b'])).toBe(first.save);
   });
 });

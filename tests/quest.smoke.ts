@@ -211,7 +211,7 @@ test('同一個地方最多四條支線、一人一件事；出現過的不會�
     finish(q.questId); look(q.questId);
   }
   expect(side.map((q) => q.questId).filter((id) => !seen.has(id))).toEqual([]);
-}, 30_000);
+});
 
 test('城區的任務也是走到才下載：加進同一個陣列以後，城區的支線照樣看得到', () => {
   const late = quests.find((q) => q.thread !== 'main' && zones.find((z) => z.id === q.zone)?.ward)!, had = quests.filter((q) => q.zone !== late.zone), p = defaultSave().progress;

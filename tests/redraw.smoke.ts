@@ -1,12 +1,12 @@
 /** 在設定裡改了減少動態或華麗效果以後，地圖照新的樣子畫，人留在原地，要去的地方也還在 */
-import { afterEach, expect, mock, test } from 'bun:test';
+import './kit/phaser.ts';
+import { afterEach, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import type Phaser from 'phaser';
 import { glide, setStill } from '../src/ui/motion.ts';
+import { giveBack, lend } from './kit/borrow.ts';
 
-// 只用場景的規則，不開畫布
-mock.module('phaser', () => ({ default: { Scene: class {}, Display: { Color: { ValueToColor: () => ({}) } } } }));
-afterEach(() => { setStill(false); });
+afterEach(() => { giveBack(); setStill(false); });
 
 async function room(more: object = {}) {
   const { ZoneScene } = await import('../src/ui/world/ZoneScene.ts'), asked: Record<string, unknown>[] = [];
@@ -73,12 +73,10 @@ test('夜裡站著不動，華麗和省電互換時，身邊的光馬上重畫',
     tint: image, torch: image, rich: { image, get on() { return on; }, cast() {}, update() {}, hide() {} },
   }) as InstanceType<typeof Outdoors>;
   const look = () => { drawn.length = 0; sky.update(16, { x: 195, y: 422 }, true); return [...drawn]; };
-  globalThis.document = { hidden: false } as Document;
-  try {
-    look();
-    expect(look()).toEqual([]);
-    on = false; expect(look()).toEqual(['天色', '光']);
-    expect(look()).toEqual([]);
-    on = true; expect(look()).toEqual(['天色']);
-  } finally { delete (globalThis as { document?: Document }).document; }
+  lend('document', { hidden: false });
+  look();
+  expect(look()).toEqual([]);
+  on = false; expect(look()).toEqual(['天色', '光']);
+  expect(look()).toEqual([]);
+  on = true; expect(look()).toEqual(['天色']);
 });

@@ -71,7 +71,7 @@ describe('smoke：一起蓋', () => {
       lost.push(...sheets.filter((s) => !packs.some(([name, files]) => name !== 'map-rest' && (name === `map-${m.zone}` || !towns.has(name)) && files.includes(resolve(SHEETS[s]!.url)))).map((s) => `${m.zone} 的 ${s} 放錯圖包`));
     }
     expect(lost).toEqual([]);
-  }, 60_000);
+  });
   test('走到旁邊真的選得到它：四邊至少兩邊，不會被地、石頭或旁邊的人搶走', () => {
     for (const m of mends) for (const paid of [0, 3]) {
       const z = zoneById(m.zone), near = [plotAt(z.id), stoneAt(z.id)].filter((e) => !!e).map((e, i) => ({ id: 'near' + i, kind: 'clue' as const, name: '旁邊', sprite: 'x', at: e.at as [number, number], talk: ['…'] })), here = { ...z, objects: [...z.objects, ...near, ...mendObjects(m, paid)] };

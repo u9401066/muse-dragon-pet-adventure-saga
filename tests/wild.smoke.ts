@@ -79,7 +79,7 @@ describe('住哪裡', () => {
       }
       for (const [id, at] of Object.entries(want)) { expect([id, [...seen.get(id) ?? []].sort()]).toEqual([id, [...at]]); for (const h of at) expect(HAUNTS[h].on as readonly string[]).toContain(id); }
     } finally { r.retreat(step); }
-  }, 20_000);
+  });
   test('第一次見面留給故事：剛開始只有開局種，故事裡見過的才加進來', () => {
     const at = (grade: SaveData['player']['grade'], more: Partial<SaveData['progress']> = {}) => { const s = kid(grade); return castFor({ ...s, progress: { ...s.progress, ...more } }).kinds.filter((k) => !born(k.id)).map((k) => k.id).sort(); };
     expect(at(3)).toEqual(['old-treant', 'parchment-wyvern']);

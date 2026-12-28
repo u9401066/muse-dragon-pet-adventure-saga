@@ -12,7 +12,7 @@ describe('所有任務一起跑', () => {
     // 全部都查的時候至少一百種，才看得出漏走了大半
     expect(scenes).toBeGreaterThan(process.env.PRECOMMIT_ZONES === undefined ? 100 : world.zones.some((z) => touched(z.id)) ? 1 : -1);
     expect([...checkFlow(world), ...checkCurriculum(), ...problems]).toEqual([]);
-  }, 120_000); // 六百多份劇本、七千種場面，單獨跑約 17 秒
+  }); // 六百多份劇本、七千種場面，單獨跑約 17 秒
   test('進度表是最新的', () => expect(readFileSync('docs/quest-progress.md', 'utf-8') === progress(), '進度表過期了，執行 bun run progress').toBe(true));
   test('edge：抓得到擋門、互相等待、走不出去的劇情', () => {
     const world = loadWorld(), q = world.quests.find((e) => e.questId === 'q5-three-ladles')!, table = q.adds!.find((a) => a.id === 'soup-table')!;

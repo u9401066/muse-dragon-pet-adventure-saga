@@ -34,7 +34,7 @@ test('各鎮與室內解謎前後，沿內側擦牆兩像素也能轉彎，沒�
   }
   expect(trials).toBeGreaterThan(10000);
   expect(stuck).toBe(0);
-}, 30000);
+});
 
 test('直推牆壁維持原本碰撞，門前與橋頭不隨機長草', () => {
   for (const town of zones) {

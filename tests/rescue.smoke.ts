@@ -1,5 +1,5 @@
 /** 出錯以後：地圖跳過壞掉的一格、出錯頁先存再說話、原文收得好、錯誤只留在這臺裝置（docs/save-vault.md） */
-import { afterEach, describe, expect, spyOn, test } from 'bun:test';
+import { afterEach, beforeEach, describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { createElement as h } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -16,13 +16,11 @@ import { refreshing, settled } from '../src/ui/stale-page.ts';
 import { Load } from '../src/ui/Title.tsx';
 import { dropBook } from '../src/ui/useShelf.ts';
 import { asides, dropAsides, setAside } from '../src/ui/vault.ts';
+import { drawer, giveBack, hush, lend } from './kit/borrow.ts';
 
-const g = globalThis as unknown as { localStorage?: unknown }, was = g.localStorage;
-let rows = new Map<string, string>();
-const plug = (full = false) => { rows = new Map(); g.localStorage = { getItem: (k: string) => rows.get(k) ?? null, setItem: (k: string, v: string) => { if (full) throw new Error('滿了'); rows.set(k, v); }, removeItem: (k: string) => { rows.delete(k); } }; };
-const mute = [spyOn(console, 'warn'), spyOn(console, 'error')];
-afterEach(() => { g.localStorage = was; held.book = null; });
-for (const m of mute) m.mockImplementation(() => {});
+const plug = (full = false) => lend('localStorage', drawer(undefined, full));
+beforeEach(() => { hush(); });
+afterEach(() => { giveBack(); held.book = null; });
 
 const shelf = (how: 'ok' | 'full' | 'hang', where: Backend['where'] = 'device') => {
   const wrote: SaveData[] = [];
@@ -111,17 +109,14 @@ describe('短紙條', () => {
 });
 
 test('重新整理過還是同一版，才給「先用這一版」；換了版或書正常打開過，就從頭算', () => {
-  const g2 = globalThis as unknown as { sessionStorage?: unknown }, had = g2.sessionStorage, box = new Map<string, string>();
-  g2.sessionStorage = { getItem: (k: string) => box.get(k) ?? null, setItem: (k: string, v: string) => { box.set(k, v); }, removeItem: (k: string) => { box.delete(k); } };
+  const box = new Map<string, string>(); lend('sessionStorage', drawer(box));
   const goOn = () => renderToStaticMarkup(h(Newer, { onGoOn: () => {} })).includes('先用這一版');
-  try {
-    expect(goOn()).toBe(false);
-    refreshing(); expect(goOn()).toBe(true);
-    // 同一個分頁第二次遇到更新
-    settled(); expect(goOn()).toBe(false);
-    refreshing(); for (const k of box.keys()) box.set(k, '版本 0.0.1（別的一版）');
-    expect(goOn()).toBe(false);
-  } finally { g2.sessionStorage = had; }
+  expect(goOn()).toBe(false);
+  refreshing(); expect(goOn()).toBe(true);
+  // 同一個分頁第二次遇到更新
+  settled(); expect(goOn()).toBe(false);
+  refreshing(); for (const k of box.keys()) box.set(k, '版本 0.0.1（別的一版）');
+  expect(goOn()).toBe(false);
 });
 
 describe('原文', () => {

@@ -25,7 +25,7 @@ test('用全境高程重建每個峰頂與關鍵鞍部，地理誌每點列一�
     }
   }
   for(const p of [...towerHills.map(t=>t.at),beacon]) expect(at(p).at).toEqual(p);
-},30000);
+});
 
 test('銀脊雙峰與南嶺在不同高度分合；環形谷、湖心島和遠燈島各自辨認',()=>{
   const west=at([465,375]), east=at([685,295]), south=at([425,1135]), bend=at([525,1025]);

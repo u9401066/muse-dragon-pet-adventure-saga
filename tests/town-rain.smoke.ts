@@ -23,7 +23,9 @@ type P = SaveData['progress'];
 const line = (over: object) => ({ beat: 0, at: null, ending: null, turns: [], ...over });
 const table = storyWeather(), kindOf = new Map(table.map((r) => [r.id, r.kind]));
 /** 一筆天氣落在哪幾座城；城區和塔跟著同一個點 */
-const townsOf = (r: Pick<StoryWeather, 'where'>): Zone[] => zones.filter((z) => r.where.some((w) => w.place && w.at.join() === stopOf(z).at.join()));
+const cities = new Map<string, Zone[]>(), questOf = new Map(quests.map((q) => [q.questId, q]));
+for (const z of zones) { const at = stopOf(z).at.join(); cities.set(at, [...(cities.get(at) ?? []), z]); }
+const townsOf = (r: Pick<StoryWeather, 'where'>): Zone[] => { const at = new Set(r.where.filter((w) => w.place).flatMap((w) => cities.get(w.at.join()) ?? [])); return at.size > 1 ? zones.filter((z) => at.has(z)) : [...at]; };
 /** 走得進城的地方：城門口，和城的四周 */
 const doors = (z: Zone): Pt[] => { const [x, y] = stopOf(z).at; return [gateOf(z), [x, y], [x - 3.6, y], [x + 3.6, y], [x, y - 3.6]]; };
 const RAIN = { none: [0, 0], light: [.3, .5], some: [.7, .8], heavy: [.9, 1] } as const;
@@ -87,12 +89,12 @@ test('主線：發生在城鎮的每一筆，走到那一刻，城裡的天氣�
   // 〈雨停了〉的幾幕，讀完下雨的那一段馬上停
   for (const id of ['g3-mill-two-days-rain', 'g3-harbor-storm', 'g3-inn-small-rain', 'g3-chime-storm', 'g5-library-nine-days-rain']) expect(cuts).toContain(id);
   console.log(`故事表 ${table.length} 筆，在城鎮的 ${inTown.length} 筆（主線 ${main.length}、支線 ${inTown.filter((r) => r.kind === 'side').length}、路邊 ${inTown.filter((r) => r.kind === 'road').length}、每天 ${inTown.filter((r) => r.kind === 'daily').length}）`);
-}, 40_000);
+});
 
 /** 走到支線那一筆開始的地方。它要先做完的支線也一起做完 */
 function taking(r: StoryWeather, p: P): P {
   const story = { ...p.story }, put = (id: string, s: object) => { delete story[id]; story[id] = line(s); };
-  const need = (id: string) => { for (const f of quests.find((q) => q.questId === id)?.needs ?? []) if (f.startsWith('done:')) { const n = f.split(':')[1]!; if (!story[n]?.ending && quests.some((q) => q.questId === n && q.thread !== 'main')) { need(n); put(n, { beat: 9, ending: f.split(':')[2] ?? 'a' }); } } };
+  const need = (id: string) => { for (const f of questOf.get(id)?.needs ?? []) if (f.startsWith('done:')) { const n = f.split(':')[1]!; if (!story[n]?.ending && quests.some((q) => q.questId === n && q.thread !== 'main')) { need(n); put(n, { beat: 9, ending: f.split(':')[2] ?? 'a' }); } } };
   const [kind, id, n] = r.from![0]![0]!.split(':') as [string, string, string];
   need(id); put(id, kind === 'done' ? { ending: 'a' } : { beat: Number(n), at: kind === 'open' ? 'x' : null });
   return { ...p, story };
@@ -109,12 +111,13 @@ const KEYS = ['rain', 'snow', 'fog', 'wind', 'water', 'still', 'lying'] as const
 
 test('支線：正在讀那一段、或走在路上跟著它的時候照支線，主線在同一座城說了別的也一樣；沒跟著就照主線；停住永遠優先', () => {
   const side = inTown.filter((r) => r.kind === 'side'), told = new Set<string>(), tried = new Set<string>(), clash = new Map<string, Set<string>>(), bad: string[] = [];
+  // 每一筆在哪座城、是哪一條支線，先查一次；下面每走一步都要問
+  const known = side.map((r) => { const [z] = townsOf(r) as [Zone]; return { r, z, city: stopOf(z).at, q: questOf.get(r.from![0]![0]!.split(':')[1]!)! }; });
   let halted = 0;
   for (const { at, p } of walk()) {
     const main = pinsOf(p, quests, zones).filter((x) => kindOf.get(x.id) === 'main');
-    for (const r of side) {
-      const [z] = townsOf(r) as [Zone], q = quests.find((x) => x.questId === r.from![0]![0]!.split(':')[1])!;
-      const over = main.filter((x) => x.where.some((w) => Math.hypot(w.at[0] - stopOf(z).at[0], w.at[1] - stopOf(z).at[1]) < w.r)), key = `${r.id}/${over.map((x) => x.id)}`;
+    for (const { r, z, city, q } of known) {
+      const over = main.filter((x) => x.where.some((w) => Math.hypot(w.at[0] - city[0], w.at[1] - city[1]) < w.r)), key = `${r.id}/${over.map((x) => x.id)}`;
       if (tried.has(key) || closedTo(z, p)) continue;
       const mine = taking(r, p), before = { ...mine, story: { ...mine.story } };
       delete before.story[q.questId];
@@ -138,7 +141,7 @@ test('支線：正在讀那一段、或走在路上跟著它的時候照支線�
   // 從前正在讀也沒有雨的四條
   const wet = side.filter((r) => r.rain && r.rain !== 'none' && [...clash.get(r.id) ?? []].some((t) => t.includes('rain none→'))).map((r) => r.id);
   console.log(`支線 ${side.length} 筆，其中 ${clash.size} 筆和主線說的不一樣，正在讀時都照支線（${wet.length} 筆是主線放晴、支線下雨：${wet.join('、')}；${halted} 次碰到停住）：\n${[...clash].map(([id, by]) => `  ${id} ← ${[...by].join('；')}`).join('\n')}`);
-}, 60_000);
+});
 
 test('該照誰的：讀故事照那一份；戰鬥、面板、重讀先不換；放下以後照跟著的那件事，沒有就照主線', () => {
   const story = (more = {}) => leadOf({ kind: 'story', script: 'a', at: 'x', ...more } as Overlay, 'b');

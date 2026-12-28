@@ -1,5 +1,5 @@
 /** 存檔安全：寫錯一格不會毀掉整本、舊頁面不蓋過新存檔、存不進去要說、各版本的舊存檔都讀得進來（docs/save-vault.md） */
-import { afterEach, describe, expect, spyOn, test } from 'bun:test';
+import { afterEach, describe, expect, test } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { createElement as h } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -18,6 +18,7 @@ import { Recap } from '../src/ui/Recap.tsx';
 import { Conflict } from '../src/ui/Sheets.tsx';
 import { helloFrom, passingBy, recapDue } from '../src/ui/welcome.ts';
 import '../src/ui/packs-all.ts';
+import { giveBack, hush } from './kit/borrow.ts';
 
 const none: Content = { question: () => undefined, foe: () => undefined, ending: () => undefined, item: () => undefined, shop: () => undefined, chest: () => undefined, haggle: () => ({ id: 'h', band: 'low', says: 'Hi', prompt: '？', choices: ['a', 'b'], answer: 1, explanation: '。' }) };
 const T0 = Date.UTC(2026, 11, 24, 12);
@@ -52,9 +53,7 @@ function shelf(start: unknown = null, keepsAside = true) {
   const open = (s: SaveData) => new Book(backend, 0, s, none, () => {}, () => new Date(T0 + 1000 * tick++), 60_000);
   return { box, open };
 }
-let quiet = spyOn(console, 'warn');
-afterEach(() => { quiet.mockRestore(); });
-const hush = () => { quiet = spyOn(console, 'warn').mockImplementation(() => {}); return quiet; };
+afterEach(giveBack);
 
 /** 每一格的位置與現在的值；清單和對照表看第一項就代表全部 */
 const leaves = (v: unknown, path: (string | number)[] = []): (string | number)[][] =>

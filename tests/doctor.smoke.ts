@@ -13,7 +13,7 @@ test('檢查的輸出翻成白話：哪裡壞、檔名、怎麼修；超時不�
   expect(print(found)).toContain('怎麼修：');
   expect(print([])).toBe('');
   // 美術夾的測試要寫出整個路徑，照著打得開
-  expect(failures('assets/map/rooms069/rooms.smoke.ts:\n(fail) 家具 [1ms]')[0]).toMatchObject({ must: true, at: ['assets/map/rooms069/rooms.smoke.ts'], fix: '執行 bun test ./assets/map/rooms069/rooms.smoke.ts 看細節' });
+  expect(failures('assets/map/rooms069/rooms.smoke.ts:\n(fail) 家具 [1ms]')[0]).toMatchObject({ must: true, at: ['assets/map/rooms069/rooms.smoke.ts'], fix: '執行 bun run t ./assets/map/rooms069/rooms.smoke.ts 看細節' });
 });
 test('出版只跑改到的測試：讀得出上次出版的提交；查不到就說出來，查成品的照樣跑', async () => {
   expect(sourceOf('網站版：0.7.1（來自 8352b3aa）')).toBe('8352b3aa');

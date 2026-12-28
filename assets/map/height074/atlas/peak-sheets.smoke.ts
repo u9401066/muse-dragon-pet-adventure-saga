@@ -30,7 +30,7 @@ test('各山群框住所有編號，各峰圖心和原測點一致，隱藏處�
     const fog=sample(overview(ranges.find(g=>g.name==='東支稜與東岸丘陵')!));
     expect(fog.mask.includes(2)).toBeTrue();
   }finally{world.retreat(mist);}
-},30000);
+});
 test('四組臺灣和王國對照使用同圖幅、格距和預設等高距',()=>{
   for(const [i] of examples.entries()){
     const a=sample(exampleSheet(i,false)),b=sample(exampleSheet(i,true));

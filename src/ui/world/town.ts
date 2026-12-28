@@ -1,6 +1,6 @@
 /** 戶外立牌：房屋、糧倉、磨坊、樹、山壁與小物件。全部用程式畫一次後重複使用；有正式圖時由 props.ts 換掉 */
 import { mapInk } from './lettering.ts';
-import { canvas, Ink, INK, PAPER, RED, WASH, type Pt } from './ink.ts';
+import { canvas, Ink, INK, PAPER, RED, rounded, WASH, type Pt } from './ink.ts';
 
 const pick = <V,>(ink: Ink, list: readonly V[]): V => list[Math.min(list.length - 1, Math.floor(ink.rnd(0, list.length)))]!;
 const clip = (ink: Ink, pts: readonly Pt[], draw: () => void) => { const g = ink.g; g.save(); g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.clip(); draw(); g.restore(); };
@@ -13,7 +13,7 @@ export function masonry(ink: Ink, x: number, y: number, w: number, h: number, to
     const g = ink.g; g.fillStyle = '#5f5646'; g.fillRect(x, y, w, h);
     for (let b = y, k = 0; b < y + h; b += course, k++) for (let a = x - (k % 2) * 9 - 3; a < x + w;) {
       const wide = ink.rnd(course * 1.3, course * 2.4);
-      g.fillStyle = pick(ink, tones); g.beginPath(); g.roundRect(a + 0.7, b + 0.7, wide - 1.4, course - 1.4, 2.2); g.fill();
+      g.fillStyle = pick(ink, tones); g.beginPath(); rounded(g, a + 0.7, b + 0.7, wide - 1.4, course - 1.4, 2.2); g.fill();
       g.strokeStyle = '#fff4d4'; g.globalAlpha = 0.35; g.lineWidth = 0.9; g.beginPath(); g.moveTo(a + 3, b + 1.6); g.lineTo(a + wide - 4, b + 1.6); g.stroke(); g.globalAlpha = 1;
       a += wide;
     }

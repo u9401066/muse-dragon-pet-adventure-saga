@@ -7,9 +7,10 @@ import { Journal } from '../src/ui/Journal.tsx';
 import { always, setStill, still } from '../src/ui/motion.ts';
 import { Nap } from '../src/ui/world/nap.ts';
 import { foeReady } from '../src/ui/world/foe-map.ts';
+import { pass, settle, start, stop } from './kit/clock.ts';
 import { onPage } from './page.ts';
 
-afterEach(() => { setStill(false); });
+afterEach(() => { start(); setStill(false); });
 
 test('減少動態預設跟著手機，選了一律減少就算手機沒開也減少', () => {
   setStill(false);
@@ -21,18 +22,21 @@ test('減少動態預設跟著手機，選了一律減少就算手機沒開也�
 test.each([[true, '等一下就看得到結果'], [false, '盤子裡有水']] as const)('從手札打開沙盤：一律減少是 %p，就照著做', async (on, words) => {
   setStill(on);
   const none = () => undefined, page = h(Journal, { head: null, tab: 'finds', here: '', save: defaultSave(), onGo: none, onLead: none, onAnswer: none, onDictate: none, onTable: none, onAgain: none } as never);
+  await import('../src/ui/sand/SandTable.tsx'); // 沙盤另外下載，先拿到手
   await onPage(page, async (doc, step) => {
     await step(() => [...doc.querySelectorAll<HTMLElement>('button')].find((b) => b.textContent!.includes('水往哪裡流'))!.click());
-    for (const late = Date.now() + 4000; Date.now() < late && !doc.querySelector('.sand-meter');) await step(() => Bun.sleep(5)); // 沙盤另外下載，電腦忙時會晚到，照時間等
+    for (let i = 0; i < 50 && !doc.querySelector('.sand-meter'); i++) await step(settle);
     expect(doc.querySelector('.sand-meter')!.textContent).toContain(words);
   });
 });
 
+/** 停下來、醒過來都照時鐘，時間由測試自己撥 */
 function stage(busy = false) {
+  stop();
   const log: string[] = [], loop = { running: true, sleep() { this.running = false; log.push('停'); }, wake() { this.running = true; log.push('走'); }, resetDelta() { log.push('歸零'); } };
   return { log, loop, nap: new Nap(loop, () => busy, 5) };
 }
-const later = () => new Promise((ok) => setTimeout(ok, 25));
+const later = () => pass(25);
 
 test('面板蓋住先站定再停，拿開立刻接上，停的時間不補算', async () => {
   const { log, loop, nap } = stage();
@@ -57,7 +61,7 @@ test('翻開故事時換天氣：地圖動到換完才停，中間別的事叫�
   const { log, nap } = stage();
   nap.stir(80); nap.cover(true); nap.stir(); await later();
   expect(log).toEqual([]);
-  await Bun.sleep(90); expect(log).toEqual(['停']);
+  await pass(90); expect(log).toEqual(['停']);
 });
 
 test('很快關掉就不停；戰鬥中蓋上任何東西都不停', async () => {

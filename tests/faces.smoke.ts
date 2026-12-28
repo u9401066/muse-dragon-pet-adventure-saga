@@ -90,7 +90,7 @@ test('每一位鎮民在地圖上都畫得出來，不會變成黑色方框', ()
     return !(key === 'sylvie' || key in FIGURES || SHEETS[key] || isDrawn(key) || foes.some((f) => f.id === foe));
   }).map((o) => `${o.name}：${bodyOf(o)}`);
   expect(blank).toEqual([]);
-}, 30_000);
+});
 
 test('做完事才出現的人和東西，擺出來要用的立牌都先備好了，不會變成黑色方塊', () => {
   const missing = traces.map((f) => traceFileSchema.parse(f)).flatMap((f) => f.traces.filter((t) => t.kind !== 'swap' && t.kind !== 'move' && !t.on).flatMap((t) => {

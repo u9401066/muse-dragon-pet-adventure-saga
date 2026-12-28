@@ -53,6 +53,13 @@ export class Ink {
   }
 }
 
+/** 圓角方塊的外框。Safari 16 以前（停在 iOS 15 的 iPhone）沒有 roundRect，改用弧線接成一樣的形狀。直接叫會出錯，梨坡關的地面和幾種石牆就畫不出來 */
+export function rounded(g: CanvasPath, x: number, y: number, w: number, h: number, r: number): void {
+  if (typeof g.roundRect === 'function') return g.roundRect(x, y, w, h, r);
+  const c = Math.min(r, w / 2, h / 2);
+  g.moveTo(x + c, y); g.arcTo(x + w, y, x + w, y + h, c); g.arcTo(x + w, y + h, x, y + h, c); g.arcTo(x, y + h, x, y, c); g.arcTo(x, y, x + w, y, c); g.closePath();
+}
+
 /** 建立高解析畫布；draw 使用邏輯座標 */
 export function canvas(w: number, h: number, scale: number, draw: (ink: Ink) => void, seed = 7): HTMLCanvasElement {
   const el = document.createElement('canvas');

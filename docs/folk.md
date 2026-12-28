@@ -25,4 +25,4 @@
 5. **牌子**：兩到四塊。短的公共標示用大寫（`PUSH HARD`），句子用一般寫法。放在本來就有字或門的東西上。
 6. 用語照 [`style.md`](style.md)、[`tw-usage.md`](tw-usage.md)。不說「希望」「一切會好起來」這種話，讓孩子自己感覺到。
 
-檢查：`bun run content`、`bun run scripts/validate-content.ts src/content/folk/<地方>.json`、`bun test ./tests/folk.smoke.ts ./tests/wording.smoke.ts`。範本是 `millstone.json`。
+檢查：`bun run content`、`bun run scripts/validate-content.ts src/content/folk/<地方>.json`、`bun run t ./tests/folk.smoke.ts ./tests/wording.smoke.ts`。範本是 `millstone.json`。

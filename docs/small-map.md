@@ -144,7 +144,7 @@ bun scripts/streets.ts millstone --again     # 整張重排，手動改過的會
 bun scripts/streets.ts all --dry             # 每一區都試排，只看間數
 bun scripts/streets.ts all --view            # 不排，只量現在的資料：一個手機畫面看得到幾間
 bun run content                              # 多了新檔案時，更新清單
-bun test ./tests/streets.smoke.ts            # 改完一定要跑
+bun run t ./tests/streets.smoke.ts            # 改完一定要跑
 ```
 
 同樣的地圖每次排出來都一樣。每個地點要幾間、空屋幾成、路人多密，在 `src/engine/streets.ts` 的 `PLANS`。另外幾個選填的：

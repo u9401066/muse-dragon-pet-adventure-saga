@@ -37,7 +37,7 @@
 - `id` 進了 `main` 就不能改，存檔會用到。`price: null` 表示非賣品。
 - `text` 60 字以內，三年級看得懂，寫來歷，不寫廣告詞。
 - 圖：`assets/items/item-<id>.webp`，512×512、透明背景、≤80KB，風格與光源比照 `item-star-berry.webp`，縮到 40px 仍認得出來。登記在 `assets/MANIFEST.md`。
-- 交件前執行 `bun run scripts/validate-content.ts src/content/items.json` 與 `bun test ./tests/content.smoke.ts`。
+- 交件前執行 `bun run scripts/validate-content.ts src/content/items.json` 與 `bun run t ./tests/content.smoke.ts`。
 
 ## 旅店櫃檯與路砧
 

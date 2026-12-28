@@ -396,8 +396,13 @@ src/content/
 
 - **無 CI**：不設 GitHub Actions；品質把關在本機 pre-commit。
 - **Pre-commit**：`simple-git-hooks` 或 `husky` 寫入 `package.json`，
-  `bun install` 自動安裝。Hook 三步：增量 typecheck、lint staged 檔、
-  增量 smoke + edge test；總時長目標 < 30 秒，不准 `--no-verify` 繞過。
+  `bun install` 自動安裝。Hook 做增量 typecheck 與增量 smoke + edge test
+  （lint 還沒有接上）；總時長目標 < 30 秒，不准 `--no-verify` 繞過。
+- **兩條線**：型別與測試照上次的 CPU 秒數平均分成兩份，一條線一個行程
+  （`scripts/lanes.ts`，秒數記在 `.git/precommit-seconds.json`）。
+- **排隊**：同一臺電腦的工作樹同時最多兩個人在跑（`scripts/queue.ts`，
+  用系統檔案鎖，程式當掉自己放開）；整次最多 15 分鐘，轉不完的直接停掉。
+  不管怎麼結束，測試和它再開的小程式都一起停。
 - **增量判定**：`scripts/precommit-test.ts` 依 staged 路徑對照模組邊界
   （engine/dragon/questions/save/ui/content），只跑受影響模組的測試；
   共用型別/schema 變更才擴大到相依模組，文件變更不跑測試。
@@ -408,8 +413,11 @@ src/content/
 - **測試種類**：只有 smoke test（關鍵路徑跑通：開局、答題、存檔讀寫、
   龍巢 action、題庫載入）與 edge case test（存檔損毀/遷移、需求值
   0/100 邊界、題庫格式錯誤、訪客越權、位置查詢失敗、離線）。
-  不寫逐函數 unit test；測試檔放模組旁 `*.smoke.ts` / `*.edge.ts`，
+  不寫逐函數 unit test；`*.smoke.ts` / `*.edge.ts` 放 `tests/`，美術的放圖旁邊，
   用 Bun 內建 test runner 跑，不引入額外框架。
+- **測試共用工具**：`tests/kit/`（自己撥的時鐘、借用全域、Phaser 替身、
+  快速複製存檔）與 `tests/page.ts`（假網頁）。`tests/play.smoke.ts` 用它們把
+  真的 App、存檔和地圖接起來玩一小段，只有 Phaser 是假的。
 - 題庫 schema 驗證併入 pre-commit，只驗變更的題庫檔。
 
 ## Muse 執行環境限制（摘要）

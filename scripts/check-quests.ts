@@ -16,7 +16,7 @@ import mends from '../src/content/mends.json';
 import plots from '../src/content/plots.json';
 import stones from '../src/content/stones.json';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { mendFileSchema, plotFileSchema, stoneFileSchema, questSchema, storyChapterSchema, traceFileSchema, zoneSchema, type TraceFile, type Quest, type StoryNode, type Zone, type ZoneObject } from '../src/content/schema.ts';
+import { mendFileSchema, plotFileSchema, stoneFileSchema, questSchema, storyChapterSchema, traceFileSchema, zoneSchema, type Trace, type TraceFile, type Quest, type StoryNode, type Zone, type ZoneObject } from '../src/content/schema.ts';
 import { gatesOf, nearest, objectsOf, present, reachable, roomZone, standTiles, tileAt, TILE } from '../src/engine/map.ts';
 import { printsAlong } from '../src/engine/trail.ts';
 import { codeOf, entries, idOf, outlines, scripts as written } from './quest-progress.ts';
@@ -130,7 +130,10 @@ function sceneOf(zone: Zone, quests: readonly Quest[], done: ReadonlySet<string>
   if (!file) return { zone: town, active, missing: [] };
   const wanted = activeTraces(file, p, stageOf(file, shareOf(zone, quests, p))), after = leaveTraces(town, wanted, new Set(active.flatMap((q) => q.beats.map((b) => b.object))));
   const there = new Set(objectsOf(after).flatMap((o) => [o.id, ...(o.left ?? []).map((t) => t.id)]));
-  return { zone: after, active, missing: wanted.filter((t) => !there.has(t.kind === 'swap' || t.kind === 'move' ? t.replaces! : t.id)).map((t) => t.id) };
+  // 疊著的那一件被換掉，換上去的有自己的代號：要看到新的那一件，舊的就算有擺過
+  const eave = new Set(wanted.flatMap((t) => (t.on ? t.id : []))), next = new Map(wanted.flatMap((t) => (t.kind === 'swap' && eave.has(t.replaces!) ? [[t.replaces!, t.id] as const] : [])));
+  const seen = (t: Trace): boolean => there.has((t.kind === 'swap' || t.kind === 'move') && !eave.has(t.replaces!) ? t.replaces! : next.get(t.id) ?? t.id);
+  return { zone: after, active, missing: wanted.filter((t) => !seen(t)).map((t) => t.id) };
 }
 
 /** 同一次總檢裡看過的場面：東西擺得一模一樣、要找的也一樣，結果就一樣，不必再走一遍。只差說的話不算不同 */

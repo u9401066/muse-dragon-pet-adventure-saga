@@ -1,10 +1,11 @@
 /** Smoke：整套字型還沒到以前會看到的畫面，字都要在封面小字型裡；少一個就要重跑 scripts/fonts/cover-text.ts 和 cover.py（docs/packs.md） */
-import { afterAll, beforeEach, expect, test } from 'bun:test';
+import { afterAll, afterEach, beforeEach, expect, test } from 'bun:test';
 import { createElement as h, type ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { coverChars, screens } from '../scripts/fonts/cover-text.ts';
 import { SAY } from '../scripts/boot.ts';
 import { mayFetch } from '../assets/runtime/media.ts';
+import { patience } from '../assets/runtime/steady.ts';
 import { defaultSave } from '../src/save/types.ts';
 import { zones } from '../src/ui/content.ts';
 import { Opening } from '../src/ui/Opening.tsx';
@@ -77,16 +78,18 @@ const put = (name: string, value: unknown) => Object.defineProperty(globalThis, 
 const back = (name: Exclude<keyof typeof real, 'fetch'>) => { const was = real[name]; if (was) Object.defineProperty(globalThis, name, was); else Reflect.deleteProperty(globalThis, name); };
 let data: { fonts?: string } = {}, added: string[] = [], asked: string[] = [], n = 0;
 beforeEach(() => { data = {}; added = []; asked = []; });
+// 每一項做完就還：忘了還，同一批後面的測試會以為遊戲只等 1 毫秒
+const calm = { ...patience }; afterEach(() => { Object.assign(patience, calm); });
 afterAll(() => { globalThis.fetch = real.fetch; back('document'); back('window'); back('getComputedStyle'); back('FontFace'); });
 async function stage(answer: () => Promise<Response>, small: 'here' | 'gone' | 'no-fix' = 'here') {
-  const { patience } = await import('../assets/runtime/steady.ts'), wait = patience.wait; patience.wait = 1;
+  patience.wait = 1;
   // 粉圓的「真」在另一個檔：no-fix 是那一檔還在路上
   const doc = Object.assign(new EventTarget(), { hidden: false }), win = new EventTarget(); put('window', win);
   const small_ = (font: string, text = '') => (small === 'gone' && /Game'/.test(font) ? Promise.resolve([]) : small === 'no-fix' && /Round/.test(font) && text.includes('真') ? new Promise<never>(() => undefined) : Promise.resolve([font]));
   put('document', Object.assign(doc, { documentElement: { dataset: data }, fonts: { load: small_, check: () => true, add: (f: { family: string }) => added.push(f.family) } }));
   put('FontFace', class { constructor(readonly family: string) {} async load() { return this; } });
   globalThis.fetch = (async (url: string) => { asked.push(url); return answer(); }) as unknown as typeof fetch;
-  return { ...await import(`../src/ui/typeface.ts?${++n}`) as typeof import('../src/ui/typeface.ts'), restore: () => { patience.wait = wait; }, /** 切到背景或回來 */ away: (hidden: boolean) => { doc.hidden = hidden; doc.dispatchEvent(new Event('visibilitychange')); }, online: () => win.dispatchEvent(new Event('online')) };
+  return { ...await import(`../src/ui/typeface.ts?${++n}`) as typeof import('../src/ui/typeface.ts'), /** 切到背景或回來 */ away: (hidden: boolean) => { doc.hidden = hidden; doc.dispatchEvent(new Event('visibilitychange')); }, online: () => win.dispatchEvent(new Event('online')) };
 }
 test('一打開先用手機的字型，小字型到了才換，不會自己抓整套；抓到兩套才換成平常的樣子，只抓一次', async () => {
   const f = await stage(async () => new Response('字'));
@@ -94,31 +97,26 @@ test('一打開先用手機的字型，小字型到了才換，不會自己抓�
   await Bun.sleep(1); expect([data.fonts, asked]).toEqual(['wait', []]);
   expect(await Promise.all([f.wholeFonts(), f.wholeFonts()])).toEqual([true, true]); await f.fontsReady();
   expect([data.fonts, added.sort(), asked.length]).toEqual([undefined, ['Kai Game', 'Round Game'], 2]);
-  f.restore();
 });
 test('抓不到就整頁用手機的字型，照樣讓人進去；下一次再抓，抓到就換回來', async () => {
   let up = false;
   const f = await stage(async () => { if (!up) throw new Error('斷線'); return new Response('字'); });
   f.watchFonts(); await f.fontsReady(); expect(data.fonts).toBe('phone');
   up = true; await f.fontsReady(); expect(data.fonts).toBeUndefined();
-  f.restore();
 });
 test('很慢的時候不讓孩子一直等：先用手機的字型進去，後來到了再一起換', async () => {
   let send = () => undefined as void; const gate = new Promise<void>((ok) => { send = ok; });
   const f = await stage(async () => { await gate; return new Response('字'); });
   f.watchFonts(); await f.fontsReady(5); expect(data.fonts).toBe('phone');
   send(); await f.wholeFonts(); expect(data.fonts).toBeUndefined();
-  f.restore();
 });
 test('小字型也沒到時，不會整頁都空著', async () => {
   const f = await stage(async () => new Response('字'), 'gone');
   f.watchFonts(); await Bun.sleep(1); expect(data.fonts).toBe('phone');
-  f.restore();
 });
 test('粉圓的「真」還沒到時，也留在手機的字型：不然一句話裡會有兩種字', async () => {
   const f = await stage(async () => new Response('字'), 'no-fix');
   f.watchFonts(); await Bun.sleep(5); expect(data.fonts).toBe('phone');
-  f.restore();
 });
 test('在背後抓不到，封面留在小字型；網路回來或分頁又打開就自己再抓，在背景時不抓', async () => {
   let up = false, there = false;
@@ -132,16 +130,15 @@ test('在背後抓不到，封面留在小字型；網路回來或分頁又打�
   f.away(false); await Bun.sleep(5); expect([data.fonts, there, added.length]).toEqual([undefined, true, 2]);
   // 到了以後就不再抓
   const after = asked.length; f.online(); await Bun.sleep(5); expect(asked.length).toBe(after);
-  f.restore();
 });
 test('封面好的時候剛好在背景，回來再抓；翻開書時沒抓到，進了遊戲網路一回來也再抓', async () => {
   const f = await stage(async () => new Response('字')); f.watchFonts(); f.away(true);
   void f.fontsBehind(); await Bun.sleep(5); expect(asked).toEqual([]);
-  f.away(false); await Bun.sleep(5); expect(data.fonts).toBeUndefined(); f.restore();
+  f.away(false); await Bun.sleep(5); expect(data.fonts).toBeUndefined();
   data = {}; let up = false;
   const g = await stage(async () => { if (!up) throw new Error('斷線'); return new Response('字'); });
   g.watchFonts(); await g.fontsReady(); expect(data.fonts).toBe('phone');
-  up = true; g.online(); await Bun.sleep(5); expect(data.fonts).toBeUndefined(); g.restore();
+  up = true; g.online(); await Bun.sleep(5); expect(data.fonts).toBeUndefined();
 });
 test('製作群和給家長的說明：整套沒到以前不翻頁，翻過去時已經換成手機的字型，不會一格一格空著', async () => {
   const f = await stage(() => new Promise<never>(() => undefined)), nop = () => undefined;
@@ -156,14 +153,12 @@ test('製作群和給家長的說明：整套沒到以前不翻頁，翻過去�
     await step(async () => { put('document', mine.document); await go; put('document', doc); }); await step(() => Bun.sleep(20));
     expect([name, leaf(), data.fonts]).toEqual([name, true, 'phone']);
   });
-  f.restore();
 });
 test('一套抓到、一套沒抓到：再試時只補少的那一套，兩套齊了才一起換', async () => {
   let up = false;
   const f = await stage(async () => { if (!up && asked.at(-1)!.includes('round')) throw new Error('斷線'); return new Response('字'); }), kai = () => asked.filter((u) => u.includes('kai')).length;
   f.watchFonts(); expect(await f.wholeFonts()).toBe(false); expect([kai(), added]).toEqual([1, []]);
   up = true; expect(await f.wholeFonts()).toBe(true); expect([kai(), added.length, data.fonts]).toEqual([1, 2, undefined]);
-  f.restore();
 });
 test('地圖上的字：整套沒到時先用手機的字型寫，到了自己重畫一次；已經拿掉的不畫', async () => {
   let up = false; await stage(async () => { if (!up) throw new Error('斷線'); return new Response('字'); });

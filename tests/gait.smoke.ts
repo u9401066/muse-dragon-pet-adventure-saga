@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test';
 import { count, prepare, size } from '../assets/map/party/frames/play.ts';
 import { FRAMES, buildOf, canStride, frameAt, pose, readyStride } from '../src/ui/world/gait.ts';
+import { giveBack, lend } from './kit/borrow.ts';
 
 test('走一輪：依走過的距離一格一格推進，兩條腿反向擺動、最多抬起一隻腳，走完回到第一格', () => {
   const walked = Array.from({ length: 63 }, (_, d) => frameAt(d, 62));
@@ -35,9 +36,9 @@ test('趁閒抓旅伴的步伐圖：一次只抓一張，省流量時一張也�
   } as unknown as Parameters<typeof readyStride>[0];
   // 和地圖上一樣：每一輪照順序問，有事在做就停
   const round = () => keys.find((k) => readyStride(textures, k));
-  const nav = navigator as { connection?: unknown }, doc = globalThis.document, brush = new Proxy({}, { get: () => () => {}, set: () => true });
+  const nav = navigator as { connection?: unknown }, brush = new Proxy({}, { get: () => () => {}, set: () => true });
   Object.defineProperty(nav, 'connection', { value: { saveData: true }, configurable: true });
-  globalThis.document = { createElement: () => ({ getContext: () => brush }) } as unknown as Document;
+  lend('document', { createElement: () => ({ getContext: () => brush }) });
   try {
     for (let i = 0; i < 9; i++) round();
     expect(asked.length).toBe(0);
@@ -51,5 +52,5 @@ test('趁閒抓旅伴的步伐圖：一次只抓一張，省流量時一張也�
     round();
     expect(made.size).toBe(3);
     expect(round()).toBeUndefined();
-  } finally { delete nav.connection; globalThis.document = doc; }
+  } finally { delete nav.connection; giveBack(); }
 });

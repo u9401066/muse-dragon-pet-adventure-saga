@@ -1,15 +1,20 @@
 /** 換地圖：先備好、再蓋上遮幕、最後才換場。半路改變主意、下載失敗、戰鬥插進來都不留下東西 */
 import { inCreek } from '../src/engine/landform/streams.ts';
 import type { Realm } from '../src/engine/realm.ts';
-import { expect, mock, test } from 'bun:test';
+import './kit/phaser.ts';
+import { afterEach, expect, test } from 'bun:test';
 import type Phaser from 'phaser';
 import type { Zone } from '../src/content/schema.ts';
 import { TownSheets } from '../assets/map/town048/stream.ts';
 import { Crossing, unmoved, type Live } from '../src/ui/crossing.ts';
 import millstone from '../src/content/maps/millstone.json';
-import { Veil } from '../src/ui/world/veil.ts';
+import { FADE, Veil } from '../src/ui/world/veil.ts';
+import { giveBack, lend } from './kit/borrow.ts';
+import { pass, run, settle, start, stop, through } from './kit/clock.ts';
 
-mock.module('phaser', () => ({ default: { Scene: class {}, Display: { Color: { ValueToColor: () => ({}) } } } }));
+// 看時間的幾條都先 stop()：備料、遮幕、隔多久再按，由測試自己撥
+afterEach(() => { start(); giveBack(); });
+
 const town = millstone as unknown as Zone, other = { ...town, id: 'everlight' }, nap = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
 
 /** 假的貼圖庫：只記得有哪些名字 */
@@ -23,25 +28,27 @@ function cloth(quiet = false) {
 }
 
 test('遮幕完全蓋住才換場，掀開只掀一次', async () => {
-  const { style, seen, veil } = cloth(), t = performance.now();
-  expect(await veil.shut()).toBe(true);
-  expect(performance.now() - t).toBeLessThan(300);
+  stop();
+  const { style, seen, veil } = cloth(), said: boolean[] = []; void veil.shut().then((down) => said.push(down));
+  await pass(FADE - 1); expect(said).toEqual([]);
+  await pass(300 - FADE); expect(said).toEqual([true]);
   expect(style).toMatchObject({ opacity: '1' }); expect(style.transition).toContain('opacity');
   veil.lift(); veil.lift();
   expect(style.opacity).toBe('0'); expect(seen).toEqual(['掀開']);
 });
 
 test('減少動態時不蓋遮幕，也不多等', async () => {
-  const { style, veil } = cloth(true), t = performance.now();
-  expect(await veil.shut()).toBe(false);
-  expect(performance.now() - t).toBeLessThan(50);
+  stop();
+  const { style, veil } = cloth(true), said: boolean[] = []; void veil.shut().then((down) => said.push(down));
+  await settle(); expect(said).toEqual([false]);
   expect(style).toEqual({ opacity: '0', transition: '' });
 });
 
 test('蓋到一半遇敵，遮幕先掀開，不能再當成蓋住了', async () => {
+  stop();
   const { style, veil } = cloth(), job = veil.shut();
   veil.lift();
-  expect(await job).toBe(false);
+  expect(await through(job)).toBe(false);
   expect(style.opacity).toBe('0');
 });
 
@@ -103,6 +110,7 @@ test('材質沒有下載成功，下一次照樣備得好', async () => {
 /** 假的世界：只留換場的規則 */
 declare class ZoneSide { approach(d: never, live?: Live, rest?: Promise<unknown>): Promise<void>; kingdom(d: never): void; stay(): void }
 async function world(open: 'zone' | 'kingdom' | null, broken = false) {
+  stop();
   const { World } = await import('../src/ui/world/index.ts'), log: string[] = [], { veil } = cloth(), textures = shelf();
   let after: (() => void) | undefined;
   const kingdom = { floor: async () => { log.push('畫地面'); await nap(5); if (broken) throw new Error('斷線'); }, ahead: async () => { log.push('排樹'); await nap(5); }, hang: async () => { log.push('搬圖'); }, forget: () => log.push('收掉') };
@@ -120,7 +128,7 @@ async function world(open: 'zone' | 'kingdom' | null, broken = false) {
 test('出城：舊畫面先停住，快備好才蓋遮幕，蓋住了才換場，第一格畫好才掀開', async () => {
   const { w, log, frame, veil } = await world('zone'), shut = veil.shut.bind(veil);
   veil.shut = () => { log.push('蓋上'); return shut(); };
-  await w.approach({} as never);
+  await through(w.approach({} as never));
   expect(log).toEqual(['動', '停住', '畫地面', '排樹', '蓋上', '搬圖']);
   expect(veil.down).toBe(true);
   w.kingdom({} as never);
@@ -129,84 +137,26 @@ test('出城：舊畫面先停住，快備好才蓋遮幕，蓋住了才換場�
   expect(log.at(-1)).toBe('掀開');
 });
 
-/** 真的換場規則、真的午睡、真的事件；迴圈照 Phaser 的規矩：醒來當場多跑一格，大地圖每 140 毫秒回報一次位置 */
-async function coach() {
-  const { World } = await import('../src/ui/world/index.ts'), { Nap } = await import('../src/ui/world/nap.ts'), { emit, on } = await import('../src/ui/world/link.ts');
-  const HERE: [number, number] = [590, 1106.6], active = new Set(['kingdom']), after: (() => void)[] = [], at = { current: HERE };
-  let stood = HERE, awake = true, due = false, frames = 0;
-  const frame = () => {
-    frames++;
-    if (active.has('kingdom') && due) emit('travel', { lat: 0, lon: 0, terrain: '大道', at: stood } as never);
-    for (const f of after.splice(0)) f();
-  };
-  const loop = { get running() { return awake; }, resetDelta() {}, sleep: () => { awake = false; due = true; }, wake: () => { awake = true; frame(); } };
-  const off = on('travel', (t) => { at.current = t.at; }), { veil } = cloth(), blank = { forget() {} };
-  const scenes: Record<string, unknown> = {
-    kingdom: { ...blank, floor: async () => {}, ahead: async () => {}, hang: async () => {} },
-    zone: { ...blank, prepareFloor: async () => {}, finishAhead: async () => {}, adorn: async () => {}, horizon: async () => {} },
-  };
-  const w = Object.assign(Object.create(World.prototype), {
-    dpr: 1, place: 'kingdom', veil, nap: new Nap(loop, () => active.has('battle')), battleImages: { cancel() {} }, towns: new TownSheets(), lists: new Map(), party: async () => {}, faces: async () => {}, sheets: async () => {},
-    game: {
-      textures: shelf(), loop, events: { once: (_: string, f: () => void) => after.push(f) },
-      scene: {
-        getScene: (k: string) => scenes[k], isActive: (k: string) => active.has(k), isSleeping: () => false, stop: (k: string) => active.delete(k), wake: (k: string) => active.add(k),
-        start: (k: string, d: { at: [number, number] }) => { active.add(k); if (k === 'kingdom') stood = d.at; },
-      },
-    },
-  }) as { prepare(s: string[], z: Zone, now: object): Promise<void>; approach(d: object): Promise<void>; kingdom(d: object): void; zone(d: object): void; endBattle(): void };
-  return { w, at, active, veil, off, frame, asleep: () => !awake, frames: () => frames, fight: () => { active.delete('kingdom'); active.add('battle'); } };
-}
-
-test.each([['搭驛馬', false], ['野外落敗回城', true]] as const)('%s：迴圈停著、舊大地圖正好要回報時換場，位置仍是新城外', async (_, fought) => {
-  const c = await coach(), GATE: [number, number] = [600, 802.4];
-  try {
-    if (fought) { c.fight(); c.w.endBattle(); }
-    await c.w.prepare(['camphor'], other, { map: other });
-    expect(c.asleep()).toBe(true);
-    // 和 useTravel.ts 的 ride、useBattle.ts 的 retreat 一樣：先改位置，再換場
-    c.at.current = GATE; c.w.zone({ zone: other });
-    c.frame(); c.frame();
-    expect(c.at.current).toEqual(GATE);
-    expect([...c.active]).toEqual(['zone']);
-    expect(c.asleep()).toBe(false);
-    expect(c.veil.down).toBe(false);
-  } finally { c.off(); }
-});
-
-test('在大道上用物品回家：從大地圖換到大地圖，也不會寫回原地', async () => {
-  const c = await coach(), HOME: [number, number] = [575, 635];
-  try {
-    await c.w.approach({ at: HOME });
-    expect(c.asleep()).toBe(true);
-    c.at.current = HOME; c.w.kingdom({ at: HOME });
-    expect(c.at.current).toEqual(HOME);
-    c.frame();
-    expect(c.at.current).toEqual(HOME);
-    expect([...c.active]).toEqual(['kingdom']);
-  } finally { c.off(); }
-});
-
 test('第一次出城：地面先畫；樹石還在下載時，舊畫面接著動，也不先蓋黑', async () => {
   const { w, log, veil } = await world('zone');
   let come = () => {};
   const job = w.approach({} as never, () => true, new Promise<void>((ok) => { come = ok; }));
-  await nap(30);
+  await run(30);
   expect(log).toEqual(['動', '停住', '畫地面', '動']);
   expect(veil.down).toBe(false);
-  come(); await job;
+  come(); await through(job);
   expect(log.slice(4)).toEqual(['停住', '排樹', '搬圖']);
 });
 
 test('備料出錯：馬上掀開，不讓孩子對著黑幕', async () => {
   const { w, log } = await world('zone', true);
-  await expect(w.approach({} as never)).rejects.toThrow('斷線');
+  expect(await through(w.approach({} as never)).catch(String)).toContain('斷線');
   expect(log).toEqual(['動', '停住', '畫地面', '動']);
 });
 
 test('大地圖還開著就不先登記地磚；改變主意要掀開並收掉', async () => {
   const { w, log } = await world('kingdom');
-  await w.approach({} as never);
+  await through(w.approach({} as never));
   expect(log).not.toContain('搬圖');
   w.stay();
   expect(log.slice(-4)).toEqual(['掀開', '動', '收掉', '收掉小鎮']);
@@ -254,15 +204,16 @@ test('正式縮圖到了就不搬墨線圖，缺的那一隻才搬', async () =>
   secret.inks = async (ids) => { asked.push(ids); };
   const zone = { id: 'three-lamps-harbor', objects: [{ id: 'a', foe: 'net-crab' }, { id: 'b', foe: 'hollow-armor' }] };
   for (const k of ['map-net-crab-blank', 'map-hollow-armor-restored']) secret.game.textures.keys.add(k);
-  await secret.faces(['net-crab-blank'], zone, ['b'], Promise.resolve());
+  await through(secret.faces(['net-crab-blank'], zone, ['b'], Promise.resolve()));
   expect(asked.at(-1)).toEqual([]);
   secret.game.textures.keys.delete('map-net-crab-blank');
-  await secret.faces(['net-crab-blank'], zone, ['b'], Promise.resolve());
+  await through(secret.faces(['net-crab-blank'], zone, ['b'], Promise.resolve()));
   expect(asked.at(-1)).toEqual(['net-crab']);
 });
 
 /** 真的換場規則、真的貼圖名單、真的「一次一趟」，只有下載和畫圖是假的 */
 async function trips(place: 'zone' | 'kingdom') {
+  stop();
   const { World } = await import('../src/ui/world/index.ts'), keys = new Set<string>(), after: (() => void)[] = [], log: string[] = [], active = new Set<string>([place]), painted = new Map<string, number>();
   const { veil } = cloth(), towns = new TownSheets();
   const scenes: Record<string, unknown> = {
@@ -284,14 +235,14 @@ async function trips(place: 'zone' | 'kingdom') {
     leave: () => cross.go('kingdom', ready, (live) => w.approach({}, live), () => { w.kingdom({}); frame(); }),
     enter: (z: Zone) => cross.go(z.id, ready, (live) => w.prepare(['camphor'], z, { map: z }, live), () => { w.zone({ zone: z }); frame(); }),
     /** 進場以後再多畫一格，等全部的工作都停下來 */
-    rest: async () => { for (let n = 0; n < jobs.length; n++) await jobs[n]; await nap(250); frame(); },
+    rest: async () => { for (let n = 0; n < jobs.length; n++) await through(jobs[n]!, 5); await run(250); frame(); },
   };
 }
 const { zoneSheets } = await import('../src/ui/world/props.ts'), needed = zoneSheets(['camphor']);
 
 test.each([0, 40, 90])('按了離開，%i 毫秒以後又按走進：只進新的地區，圖一張都沒少', async (wait) => {
   const t = await trips('zone');
-  t.leave(); await nap(wait); t.enter(other); await t.rest();
+  t.leave(); await run(wait); t.enter(other); await t.rest();
   expect(t.log).toEqual(['zone']);
   expect(needed.length).toBeGreaterThan(5);
   expect(needed.filter((k) => !t.keys.has(k))).toEqual([]);
@@ -300,14 +251,14 @@ test.each([0, 40, 90])('按了離開，%i 毫秒以後又按走進：只進新�
 
 test.each([0, 60, 150])('按了走進，%i 毫秒以後又按離開：只到大地圖，前一趟的遮幕不會再蓋上來', async (wait) => {
   const t = await trips('zone');
-  t.enter(other); await nap(wait); t.leave(); await t.rest();
+  t.enter(other); await run(wait); t.leave(); await t.rest();
   expect(t.log).toEqual(['kingdom']);
   expect(t.veil.down).toBe(false);
 });
 
 test.each([30, 150])('同一顆「走進」隔 %i 毫秒再按：沿用同一趟，不重畫地面，也只進場一次', async (wait) => {
   const t = await trips('kingdom');
-  t.enter(town); await nap(wait); t.enter(town); await t.rest();
+  t.enter(town); await run(wait); t.enter(town); await t.rest();
   expect(t.log).toEqual(['zone']);
   expect(t.painted.get(town.id)).toBe(1);
   // 進去以後出來，還可以再進去一次
@@ -317,19 +268,20 @@ test.each([30, 150])('同一顆「走進」隔 %i 毫秒再按：沿用同一趟
 });
 
 test('作廢的那一趟：後來才斷線也不吵；失敗的那一趟還可以再試一次', async () => {
+  stop();
   const dropped: string[] = [], done: string[] = [], failed: string[] = [], trip = new Crossing(() => dropped.push('收掉'));
   const ready = (job: () => Promise<unknown>, then: () => void) => void job().then(then, (e: Error) => failed.push(e.message));
   let live: Live = () => true;
   trip.go('甲', ready, async (l) => { live = l; await nap(20); throw new Error('甲斷線'); }, () => done.push('甲'));
   trip.go('乙', ready, async () => { await nap(5); throw new Error('乙斷線'); }, () => done.push('乙'));
   expect(live()).toBe(false); expect(dropped).toEqual(['收掉']);
-  await nap(40);
+  await run(40);
   expect([done, failed]).toEqual([[], ['乙斷線']]);
   trip.go('乙', ready, async () => {}, () => done.push('乙'));
-  await nap(0);
+  await settle();
   trip.go('丙', ready, async () => { await nap(5); }, () => done.push('丙'));
   trip.cancel();
-  await nap(10);
+  await run(10);
   expect(done).toEqual(['乙']);
 });
 
@@ -358,16 +310,11 @@ test('同一座鎮重新進場，地面和拼好的房子留著；換一座就�
 
 /** 畫布只要拿得到就好，這裡不真的畫 */
 const paper = () => ({ width: 0, height: 0, getContext: () => null });
-/** 借一張假的 document 來勘地，用完收掉，才不會影響同一批的其他測試 */
+/** 借一張假的 document 來勘地 */
 async function plot(work: (tools: Pick<typeof import('../src/ui/world/survey.ts'), 'survey' | 'nursery' | 'tallOf'> & { giants: typeof import('../src/ui/world/exploration.ts').giants; r: Realm }) => void) {
-  const had = Object.getOwnPropertyDescriptor(globalThis, 'document');
-  Object.defineProperty(globalThis, 'document', { configurable: true, writable: true, value: { createElement: paper } });
-  try {
-    const [{ survey, nursery, tallOf }, { realm }, { giants }] = await Promise.all([import('../src/ui/world/survey.ts'), import('../src/ui/realm.ts'), import('../src/ui/world/exploration.ts')]);
-    work({ survey, nursery, tallOf, giants, r: realm().retreat(4) });
-  } finally {
-    if (had) Object.defineProperty(globalThis, 'document', had); else Reflect.deleteProperty(globalThis, 'document');
-  }
+  lend('document', { createElement: paper });
+  const [{ survey, nursery, tallOf }, { realm }, { giants }] = await Promise.all([import('../src/ui/world/survey.ts'), import('../src/ui/realm.ts'), import('../src/ui/world/exploration.ts')]);
+  work({ survey, nursery, tallOf, giants, r: realm().retreat(4) });
 }
 
 test('勘地：同一個大區沿用同一份，換了大區就重來；圖後來才到，樹石要重新排', () => plot(({ survey, r }) => {

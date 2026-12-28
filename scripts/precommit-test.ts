@@ -3,16 +3,19 @@
  * Pre-commit 增量測試判定（草稿版，依 AGENTS.md「測試原則」）
  *
  * 不跑 CI、不跑全量、不寫 unit test：依 staged 路徑對照模組邊界，
- * 只跑受影響的 smoke + edge test 與題庫 schema 驗證，目標 < 30 秒。最多同時兩個行程。
+ * 只跑受影響的 smoke + edge test 與題庫 schema 驗證，目標 < 30 秒。同時兩條線，一條線一個行程。
  * 量時間不必真的提交：`bun run precommit <檔名…>`，最後一行印出實際秒數與 CPU 秒數（電腦忙的時候看後者）。
  * 新增模組時同步更新下方對照表（先做後報標記）。
  */
 import { execSync, spawnSync } from 'node:child_process';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { basename, dirname, extname, join } from 'node:path';
+import { existsSync, mkdtempSync, readdirSync, readFileSync } from 'node:fs';
+import { availableParallelism, loadavg, tmpdir } from 'node:os';
+import { basename, dirname, extname, join, resolve } from 'node:path';
+import { learn, slower, spentIn, split, typesOf, waitedIn } from './lanes.ts';
 import { check, treeOf } from './proof-core.ts';
 import { graph, reach } from './modules.ts';
 import { otherSide, remember, stagedAgainst, unproven, unsaved } from './passed.ts';
+import { curfew, LIMIT, seat } from './queue.ts';
 import { LIST, onlyVersion, zonesOf } from './scope.ts';
 
 interface Rule {
@@ -84,7 +87,7 @@ const RULES: Rule[] = [
   { pattern: /^(src\/(content|engine|ui)\/([Oo]verheard|knight|field-talks)|src\/engine\/company|src\/save\/(actions|schema|server|types)|src\/content\/maps\/(everlight|millstone|silent-granary|three-lamps-harbor)|tests\/overheard)/, label: '路上聽見的話', tests: ['./tests/overheard.smoke.ts'] },
   { pattern: /^(src\/(engine\/gear|ui\/(Forge|Bag|Shop|Reward|(game|pack)\.css))|assets\/(ui\/(craft|kit)|items\/checks\/compare)|tests\/forge)/, label: '路砧與行囊說的話', tests: ['./tests/forge.smoke.ts'] },
   // 哪一張畫面都可能換上新的按鈕、多擺一張希爾薇的圖，所以整個 src/ui/ 都看
-  { pattern: /^(src\/ui\/|tests\/(steady-tap|page))/, label: '連點', tests: ['./tests/steady-tap.smoke.ts'] },
+  { pattern: /^(src\/ui\/|tests\/(steady-tap|page|kit\/clock))/, label: '連點', tests: ['./tests/steady-tap.smoke.ts'] },
   { pattern: /^(src\/(ui\/|engine\/(quest|react|map)|content\/(shops|maps\/everlight|mends|plots))|tests\/met)/, label: '還沒遇見旅伴以前', tests: ['./tests/met.smoke.ts'] },
   { pattern: /^(src\/(engine\/breath|save\/actions|ui\/Nest)|tests\/breath)/, label: '五種氣息與龍巢', tests: ['./tests/breath.smoke.ts'] },
   { pattern: /^(src\/ui\/(FoeBook|StoryPanel)|src\/content\/(story|quests|roads|foes)|tests\/foebook)/, label: '證詞關與圖鑑', tests: ['./tests/foebook.smoke.ts'] },
@@ -102,6 +105,8 @@ const RULES: Rule[] = [
   { pattern: /^(src\/ui\/(Wayside|cleft-posts|realm|world\/(country|survey|KingdomScene))|src\/engine\/(realm|kingdom-walk|walls|bridges|creeks|ferry|landform\/(streams|tributaries))|src\/content\/(crossings|maps\/kingdom)|assets\/maps\/(wayside|ways070)\/|tests\/(wayside|kingdom-walk|walls|creeks))/, label: '王國大道', tests: ['./tests/wayside.smoke.ts', './tests/realm.smoke.ts', './tests/kingdom-walk.smoke.ts', './tests/walls.smoke.ts', './tests/creeks.smoke.ts', './assets/ref/bridge-audit070/gates.smoke.ts'] },
   { pattern: /^(src\/engine\/(roam\/|realm)|tests\/roam\.)/, label: '野外的失名者', tests: ['./tests/roam.smoke.ts'] },
   { pattern: /^(src\/(engine\/roam\/|save\/(actions|schema)|ui\/(roaming|[Dd]odge|useWild|wild|flow|useBattle|useWalk|useTravel|usePlay|Fights|Campfire|Nearby|Hud|world\/(herd|link|KingdomScene|detour)))|tests\/roaming)/, label: '野外的失名者接上大地圖', tests: ['./tests/roaming.smoke.ts'] },
+  // 這兩支讀的是 foes.json 的數值：血量、力道和週期改了，打不打得贏、打贏賺多少都會變
+  { pattern: /^src\/content\/foes\.json$/, label: '戰鬥數值表', tests: ['./tests/duel.smoke.ts', './assets/items/economy/economy.smoke.ts'] },
   { pattern: /^(src\/(content\/(haunts|foe-notes|foes|sites)|engine\/(roam\/|landform\/ecology)|save\/(actions|schema|server|types)|ui\/(wild|FoeOrigin|FoeBook|flow|Fights|packs))|dev-saves\/|tests\/wild)/, label: '野外的失名者：資料、存檔和獎勵', tests: ['./tests/wild.smoke.ts'] },
   { pattern: /^(src\/engine\/(spot|tries|mathgen-lost)|src\/ui\/(focus|back|Quiz|Practice|StoryPanel|Journal|Panels|content)|src\/content\/(story|quests|roads|readings)|tests\/reply)/, label: '答題以後', tests: ['./tests/reply.smoke.ts'] },
   // 哪一張畫面都可能多一顆關閉鈕、多聽一次 Esc，所以整個 src/ui/ 都看
@@ -132,7 +137,8 @@ const RULES: Rule[] = [
   { pattern: /^src\/content\/(readings\/|schema)/, label: '書庫', tests: ['./tests/reading.smoke.ts'] },
   { pattern: /^(src|assets|scripts\/modules)[/.].*tsx?$/, label: '模組界線', tests: ['./tests/architecture.smoke.ts'] },
   { pattern: /^daemon\//, label: 'daemon', tests: ['./tests/engine.smoke.ts'] },
-  { pattern: /^(scripts\/(passed|precommit-test)|tests\/passed)/, label: '通過紀錄', tests: ['./tests/passed.smoke.ts'] },
+  { pattern: /^tests\/(kit|page)/, label: '測試共用的工具', tests: ['./tests/kit.smoke.ts'] },
+  { pattern: /^(scripts\/(passed|precommit-test|lanes|queue|typecheck|scope)|tests\/(passed|precommit))/, label: '提交檢查自己', tests: ['./tests/passed.smoke.ts', './tests/precommit.smoke.ts'] },
   { pattern: /^(scripts\/(doctor|assets)|src\/ui\/([Pp]eek|main|App)|assets\/(runtime\/monitor|ref\/(scene-check071|art-review070))|tests\/doctor)/, label: '健康檢查與檢查面板', tests: ['./tests/doctor.smoke.ts'] },
   { pattern: /^(scripts\/(publish-web|release|boot|build-demo|weight)|src\/ui\/(edition|Renewed|Outside|Sheets|useNotice|usePlay|packs|main-packs|Title)|src\/save\/(schema|types)|assets\/runtime\/steady|tests\/release)/, label: '開機與更新', tests: ['./tests/release.smoke.ts'] },
   // 走完整部作品要十來秒，只在改到「碰到什麼會演哪一段」的程式時跑；臺詞怎麼改都不影響
@@ -141,7 +147,7 @@ const RULES: Rule[] = [
   // 每一張受影響的地圖走一遍：小田、名字石、一起蓋的東西和任務都擺上去，擋不擋路只在這裡查
   { pattern: /^(src\/(engine\/(map|quest|trace|trail|plots|stones|mends|company|retell|reach)\.ts|content\/(maps\/(?!streets|kingdom)|quests\/|story\/|traces\/|roads\/|plots|stones|mends|schema)|save\/types)|data\/curriculum-map|scripts\/(check-quests|quest-progress)|assets\/map\/aisles\/|tests\/check-quests)/, label: '任務總檢查', tests: ['./tests/check-quests.smoke.ts'] },
   { pattern: /^(assets\/notes\/|src\/(ui\/Notes|content\/(story|quests|roads|readings)\/)|tests\/notes)/, label: '手札小註', tests: ['./tests/notes.smoke.ts'] },
-  { pattern: /^(assets\/voice\/|src\/content\/story\/ch-g3-millstone-wall|tests\/voice)/, label: '錄音', tests: ['./tests/voice.smoke.ts'] },
+  { pattern: /^(assets\/voice\/|docs\/voice-lines|scripts\/list-voice|src\/content\/(schema|story\/ch-g3-millstone-wall)|tests\/voice)/, label: '錄音', tests: ['./tests/voice.smoke.ts'] },
   { pattern: /^((src|assets)\/.*\.css$|src\/ui\/StoryPanel|tests\/layout)/, label: '版型', tests: ['./tests/layout.smoke.ts'] },
   { pattern: /^(src\/(engine\/plots|content\/(plots|maps\/))|scripts\/check-quests|tests\/plots)/, label: '種一塊地', tests: ['./tests/plots.smoke.ts'] },
   { pattern: /^(src\/(engine\/(chart|closing|retell)|save\/(actions|schema|server|types)|ui\/(aims|content|realm)|content\/(schema|story\/ch-g0-|quests\/m7-(nine-oclock|last-shift|pick-up-the-pen)))|tests\/(chart|closing))/, label: '地圖任務與闔書', tests: ['./tests/chart.smoke.ts', './tests/closing.smoke.ts'] },
@@ -153,12 +159,16 @@ const RULES: Rule[] = [
   { pattern: /^(src\/ui\/world\/(ferry|walker|link)|tests\/ferry-motion)/, label: '搭船的動作', tests: ['./tests/ferry-motion.smoke.ts'] },
   { pattern: /^(src\/content\/(questions\/|banks|schema)|data\/(questions\/|curriculum)|tests\/(bank|curriculum))/, label: '題庫數量與課綱', tests: ['./tests/bank.smoke.ts', './tests/curriculum.smoke.ts'] },
   { pattern: /^(src\/(content\/(roads\/|maps\/kingdom|schema)|ui\/(road\/|realm)|engine\/quest)|assets\/maps\/expedition\/|tests\/road)/, label: '走長路', tests: ['./tests/road.smoke.ts'] },
+  // 把遊戲接起來玩一小段：搭驛馬、落敗回城、用東西回家再出城，地圖放棄，存檔寫不進去
+  { pattern: /^(src\/(ui\/(use(Travel|Battle|Walk|Play|Shelf|Notice)|crossing|App|Safe|Hud|Sheets|loop-guard|storage|edition|flow|cover|inside-door|world-door|world\/(index|veil|nap|link))|save\/(book|actions|types)|engine\/kingdom-walk)|assets\/items\/checks\/consumables|tests\/play)/, label: '接起來玩一小段', tests: ['./tests/play.smoke.ts'] },
+  { pattern: /^((src|assets)\/.*\.tsx?$|tests\/old-phone)/, label: '舊手機沒有的寫法', tests: ['./tests/old-phone.smoke.ts'] },
+  { pattern: /^(src\/(content\/(maps|quests|traces)\/|engine\/(trace|quest)\.ts|ui\/(sprites|realm|battle-art|content|bundle|world\/(ZoneScene|foe-map|props|figures|survey))\b)|assets\/(gentle\/|map\/(details|traces|town048|ratio048|gestures|folk066|harbor070))|tests\/left-art)/, label: '留下的東西找得到圖', tests: ['./tests/left-art.smoke.ts'] },
+  { pattern: /^(src\/content\/(quests|maps|story)\/|data\/quest-days|tests\/quest-days)/, label: '任務寫的第幾天', tests: ['./tests/quest-days.smoke.ts'] },
+  { pattern: /^tests\/|\.(smoke|edge)\.tsx?$/, label: '測試的壞習慣', tests: ['./tests/habits.smoke.ts'] },
   // 共用型別/schema 變更：受影響模組全部（仍不跑無關模組）
   { pattern: /^(package\.json|tsconfig\.json)$/, label: '共用設定', tests: ['./tests/engine.smoke.ts', './tests/save.smoke.ts'] },
 ];
 
-/** 最久的幾支：型別查完以後，接在那一條線上跑，另一條線不必等它們 */
-const LONG = ['trigger', 'check-quests', 'streets', 'mathgen', 'pace'].map((n) => `./tests/${n}.smoke.ts`);
 /** 還沒登記在哪條規則裡、只有改到測試本身才會跑的。只可以變少：登記好就從這裡拿掉。docs 查的是文件，文件不跑測試 */
 const LOOSE = new Set(['docs']);
 /** tests/ 裡沒有登記的測試：沒有登記，改壞了也沒有人知道 */
@@ -235,6 +245,8 @@ function due(from: string): string[] {
   const now = unsaved(), late = owing([...unproven(from, 'HEAD'), [now]]);
   return [...pick([...new Set([...stagedAgainst(from), ...now])])].filter((t) => late.has(t)).sort();
 }
+// 只印出改到這些檔要跑哪幾支，不真的跑：bun run precommit --pick 檔名…
+if (process.argv[2] === '--pick') { console.log([...pick(process.argv.slice(3))].sort().join('\n')); process.exit(0); }
 if (process.argv[2] === '--due') { console.log(due(process.argv[3]!).join('\n')); process.exit(0); }
 
 const began = performance.now(), seconds = (from = began): string => ((performance.now() - from) / 1000).toFixed(1);
@@ -305,35 +317,57 @@ if (other && process.env.PRECOMMIT_SKIP_PROVEN) {
 
 console.log(`[precommit] 變更模組：${[...labels].join('、') || '（未對照，僅 typecheck）'}`);
 
-/** 跑一個子行程；quiet 的等做完再一次印出來，才不會和另一個的輸出混在一起 */
+// 後面開始吃電腦：同時最多兩個人，沒有位子就在這裡等（scripts/queue.ts）。前面那些很快，不必排
+const lined = performance.now(), leave = await seat(join(resolve(execSync('git rev-parse --git-common-dir', { encoding: 'utf-8' }).trim()), 'precommit-line'), basename(process.cwd()), (text) => console.log(`[precommit] ${text}`)), waited = (performance.now() - lined) / 1000;
+/** 還沒做完的，各在跑什麼 */
+const busy = new Map<string, string>();
+/** 這一次暫存的東西都放這裡，測試自己開的暫存資料夾也是；不管怎麼結束都會清掉 */
+const notes = mkdtempSync(join(tmpdir(), 'precommit-'));
+/** 整次的總時限，從輪到自己開始算。停掉以後直接結束，不等任何東西，位子才真的空得出來 */
+const clock = curfew(() => { console.error(`[precommit] 沒過：跑了 ${LIMIT / 60_000} 分鐘還沒完，全部停掉，不讓後面的人一直等。多半是有測試轉不完，還在跑的是\n${[...busy].map(([label, what]) => `  ${label}：${what}`).join('\n')}`); process.exit(1); }, LIMIT, notes);
+
+/** 跑一個子行程，回傳用了幾 CPU 秒；quiet 的等做完再一次印出來，才不會和另一個的輸出混在一起 */
 let cpu = 0;
 const failed: string[] = [], spent: string[] = [];
-async function run(label: string, cmd: string[], quiet = false, env: Record<string, string | undefined> = {}): Promise<void> {
-  const from = performance.now(), child = Bun.spawn(cmd, { env: { ...process.env, ...env }, stdin: 'ignore', stdout: quiet ? 'pipe' : 'inherit', stderr: quiet ? 'pipe' : 'inherit' });
+async function run(label: string, cmd: string[], quiet = false, env: Record<string, string | undefined> = {}): Promise<number> {
+  const from = performance.now(), child = Bun.spawn(cmd, { detached: true, env: { ...process.env, TMPDIR: notes, ...env }, stdin: 'ignore', stdout: quiet ? 'pipe' : 'inherit', stderr: quiet ? 'pipe' : 'inherit' });
+  clock.watch(child); busy.set(label, cmd.filter((c) => c.startsWith('./')).join(' ') || cmd.join(' '));
   const said = quiet ? await Promise.all([new Response(child.stdout as ReadableStream).text(), new Response(child.stderr as ReadableStream).text()]) : [];
   if (await child.exited) failed.push(label);
+  busy.delete(label);
   if (said.join('').trim()) console.error(said.join('').trim());
-  cpu += Number(child.resourceUsage()?.cpuTime.total ?? 0) / 1e6;
-  spent.push(`${label} ${seconds(from)}`);
+  const used = Number(child.resourceUsage()?.cpuTime.total ?? 0) / 1e6;
+  cpu += used; spent.push(`${label} ${seconds(from)}`);
+  return used;
 }
 
 // 1) 題庫/內容 JSON schema 驗證（只驗變更檔）。格式不對，後面的測試一定也壞，先停下來
 if (contentJson.size > 0) await run('格式', ['bun', 'run', 'scripts/validate-content.ts', ...contentJson]);
 if (failed.length) process.exit(1);
 
-// 2) 兩件事同時做，最多兩個行程：
+// 2) 兩條線同時做，一條線一個行程，照上次的秒數分成差不多久（scripts/lanes.ts）：
 //    增量 typecheck：上次的結果留在 precommit.tsbuildinfo（不進 git），只重查有變的檔和受牽連的檔；
-//    增量 smoke + edge test：跟地區走的檢查只看受影響的地區。不必查型別時，測試檔分成兩份跑。
-const zones = zonesOf(files);
+//    增量 smoke + edge test：跟地區走的檢查只看受影響的地區。
+const zones = zonesOf(files), some = !!zones;
 if (zones?.length) console.log(`[precommit] 跟地區走的檢查只看：${zones.join('、')}`);
-const long = types ? LONG.filter((t) => tests.delete(t)) : [], env = { PRECOMMIT_ZONES: zones?.join(',') };
+const kind = types ? typesOf(files) : null, [after, beside] = split([...tests], kind, some), took: Record<string, number> = {}, waits: Record<string, number> = {};
+/** 每支給 120 秒：好幾個人同時用一臺電腦時，走遍全書的檢查會超過預設的 5 秒；放寬等候，檢查的內容不變 */
+async function lane(label: string, list: readonly string[], quiet: boolean): Promise<void> {
+  if (!list.length) return;
+  const note = join(notes, `${label}.xml`), used = await run(label, ['bun', 'test', '--timeout', '120000', '--reporter=junit', `--reporter-outfile=${note}`, ...list], quiet, { PRECOMMIT_ZONES: zones?.join(',') });
+  if (existsSync(note)) { const text = readFileSync(note, 'utf-8'); Object.assign(took, spentIn(text, used, some)); Object.assign(waits, waitedIn(text, some)); }
+}
 await Promise.all([
-  types ? run('型別', ['bun', 'scripts/typecheck.ts'], true).then(() => (long.length ? run('較久的測試', ['bun', 'test', '--timeout', '120000', ...long], true, env) : undefined)) : null,
-  // 好幾個人同時用一臺電腦時，走遍全書的檢查會超過預設的 5 秒；放寬等候，檢查的內容不變
-  tests.size > 0 ? run('測試', ['bun', 'test', '--timeout', '120000', ...(types || tests.size < 4 ? [] : ['--parallel=2', '--no-isolate']), ...tests], false, env) : null,
+  (async () => { if (kind) took[kind] = await run('型別', ['bun', 'scripts/typecheck.ts'], true); await lane(kind ? '型別後面的測試' : '另一半測試', after, true); })(),
+  lane('測試', beside, false),
 ]);
+const slow = slower(waits, loadavg()[0]! / availableParallelism());
+if (slow.length) console.log(`[precommit] 比上次慢很多，要看一下是不是遊戲變慢了（不擋）：\n${slow.map(([name, was, now]) => `  ${name}：上次 ${was.toFixed(1)} 秒，這次 ${now.toFixed(1)} 秒`).join('\n')}`);
+// 變慢的先不當成新的標準，不然再跑一次就看不到了；真的提交過了才算
+if (named.length || failed.length) for (const [name] of slow) delete took[name];
+learn(took); clock.done(); leave();
 
-const own = process.cpuUsage(), total = `${seconds()} 秒（${spent.join('、')}；CPU ${(cpu + (own.user + own.system) / 1e6).toFixed(1)} 秒）`;
+const own = process.cpuUsage(), total = `${seconds(began + waited * 1000)} 秒（${waited >= 1 ? `不算排隊 ${waited.toFixed(0)} 秒；` : ''}${spent.join('、')}；CPU ${(cpu + (own.user + own.system) / 1e6).toFixed(1)} 秒）`;
 if (failed.length) { console.error(`[precommit] 沒過：${failed.join('、')}。${total}`); process.exit(1); }
 if (!named.length) remember(other);
 console.log(`[precommit] 通過，${total}`);

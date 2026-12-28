@@ -1,5 +1,6 @@
 /** 測試用的小小網頁：只夠讓 React 把畫面真的排出來、按得下去。要量大小、看樣子，還是得開瀏覽器 */
 import { act, createElement, type ReactElement, type ReactNode } from 'react';
+import { settle } from './kit/clock.ts';
 import { useSteadyTaps } from '../src/ui/steady-tap.ts';
 
 type Hear = (e: Ev) => void;
@@ -24,6 +25,7 @@ class El {
   get dataset() { return Object.fromEntries([...this.attrs].flatMap(([k, v]) => (k.startsWith('data-') ? [[k.slice(5), v]] : []))); }
   insertBefore(kid: El, next: El | null) { kid.parentNode?.removeChild(kid); this.kids.splice(next ? this.kids.indexOf(next) : this.kids.length, 0, kid); kid.parentNode = this; return kid; }
   appendChild(kid: El) { return this.insertBefore(kid, null); }
+  append(...kids: El[]) { for (const kid of kids) this.appendChild(kid); }
   removeChild(kid: El) { this.kids = this.kids.filter((k) => k !== kid); kid.parentNode = null; return kid; }
   setAttribute(k: string, v: unknown) { this.attrs.set(k, String(v)); }
   getAttribute(k: string) { return this.attrs.get(k) ?? null; }
@@ -71,7 +73,7 @@ export async function onPage(page: ReactElement, walk: (doc: Document, step: (f:
   const win = { document: doc, addEventListener() {}, removeEventListener() {}, navigator, HTMLIFrameElement: class {}, getSelection: () => null, event: undefined, matchMedia: () => ({ matches: false }), innerHeight: 844 };
   doc.defaultView = win;
   for (const [n, v] of Object.entries({ window: win, document: doc, HTMLIFrameElement: win.HTMLIFrameElement, CSS: { escape: (s: string) => s }, IS_REACT_ACT_ENVIRONMENT: true, ResizeObserver: class { observe() {} disconnect() {} }, Path2D: class {}, requestAnimationFrame: (): number => 0, cancelAnimationFrame: (): void => undefined, getComputedStyle: () => ({}), Image: class {} })) Object.defineProperty(all, n, { value: v, configurable: true, writable: true });
-  const { createRoot } = await import('react-dom/client'), root = createRoot(doc.body.appendChild(doc.createElement('main')) as never), step = async (f: () => unknown) => { await act(async () => { await f(); await Bun.sleep(0); }); };
+  const { createRoot } = await import('react-dom/client'), root = createRoot(doc.body.appendChild(doc.createElement('main')) as never), step = async (f: () => unknown) => { await act(async () => { await f(); await settle(); }); };
   try { await step(() => root.render(page)); await walk(doc as unknown as Document, step); await step(() => root.unmount()); } finally { names.forEach((n, i) => { if (was[i]) Object.defineProperty(all, n, was[i]!); else delete all[n]; }); }
 }
 

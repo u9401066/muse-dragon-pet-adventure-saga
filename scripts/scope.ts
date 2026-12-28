@@ -5,6 +5,7 @@
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { basename } from 'node:path';
 import { graph, reach } from './modules.ts';
 
 const picked = process.env.PRECOMMIT_ZONES;
@@ -48,6 +49,13 @@ export function onlyVersion(file: string): boolean {
   try { return plain(readFileSync(file, 'utf-8')) === plain(shown(file)); } catch { return false; }
 }
 
+/** 刪掉的程式：上一版沒有別的檔寫到它的檔名（一起刪掉的不算），就不可能影響擺設。測試檔也照這條 */
+function orphan(file: string, files: readonly string[]): boolean {
+  if (!/\.tsx?$/.test(file)) return false;
+  try { return execFileSync('git', ['grep', '-lF', '-e', basename(file), 'HEAD', '--', '*.ts', '*.tsx', '*.json', ':!scripts/precommit-test.ts'], { encoding: 'utf-8' }).split('\n').filter(Boolean).map((l) => l.slice(5)).every((f) => f === file || (files.includes(f) && !existsSync(f))); }
+  catch (e) { return (e as { status?: number }).status === 1; } // 一個都沒有
+}
+
 type Script = { questId?: string; chapterId?: string; zone?: string; id?: string; story?: string; needs?: string[]; nodes?: Record<string, { type: string; endingId?: string }> };
 const parse = (text: string): Script | null => { try { return JSON.parse(text) as Script; } catch { return null; } };
 const shown = (file: string): string => execFileSync('git', ['show', `HEAD:${file}`], { encoding: 'utf-8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 });
@@ -63,12 +71,13 @@ const nameOf = (s: Script | null): string => s?.questId ?? s?.chapterId ?? '';
 const outside = (s: Script | null): string => (s ? JSON.stringify([nameOf(s), s.zone, s.needs, Object.values(s.nodes ?? {}).flatMap((n) => (n.type === 'ending' ? [n.endingId] : []))]) : '');
 const flagsOf = (s: Script | null): string => (s?.needs ?? []).filter((f) => !f.startsWith('done:')).sort().join();
 
-/** 這些檔改了，哪些地區要重查；回傳 null 是全部（改到擺設用的程式、共用資料，或刪了檔） */
+/** 這些檔改了，哪些地區要重查；回傳 null 是全部（改到擺設用的程式、共用資料，或刪了還有人用的檔） */
 export function zonesOf(files: readonly string[]): string[] | null {
   const out = new Set<string>(), told = new Set<string>(), names = new Set<string>();
   for (const file of files) {
     const placed = PLACED.test(file), listed = LISTED.test(file);
     if ((!placed && !listed && APART.test(file)) || idle(file) || onlyVersion(file)) continue;
+    if (!existsSync(file) && orphan(file, files)) continue;
     if ((!placed && !listed) || !existsSync(file)) return null;
     const now = parse(readFileSync(file, 'utf-8')), was = before(file), isMap = /^src\/content\/maps\/[^/]+$/.test(file);
     if (listed) {

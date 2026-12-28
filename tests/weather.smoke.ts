@@ -138,7 +138,7 @@ test('主線 201 幕走一遍：每一筆都亮過、都會結束，同一個地
   expect(last.filter((r) => kindOf.get(r.id) !== 'daily').map((r) => r.id)).toEqual([]);
   // 支線和路邊故事沒有接，就不改天氣
   expect([...lit].filter((id) => ['side', 'road'].includes(kindOf.get(id)!))).toEqual([]);
-}, 30_000);
+});
 
 /** 高山：銀脊兩千八百公尺、秋天沒有雪的地方 */
 const PEAK: Pt = [497, 357], hillsWhite = (term: Term, pins: readonly Pin[]) => snowCover(...PEAK, 2800, snowTerm(term, pins)) > .5;
@@ -207,7 +207,7 @@ test('自然的霧和風：山腰下午起霧，盆地清早起霧，春天海�
   const clear = table.filter((r) => r.rain === 'none' && !r.snow && (r.fog ?? 'none') === 'none' && !r.still);
   expect(clear.length).toBeGreaterThan(20);
   for (const r of clear) for (const w of r.where) for (const term of TERMS) for (const hour of [5, 16]) for (const story of [pin(r.id), { ...pin(r.id), fog: undefined }]) expect([r.id, term, hour, most(w.at, hour, term, [story as Pin])]).toEqual([r.id, term, hour, 0]);
-}, 20_000);
+});
 
 test('支線和路邊故事接了才有，讀完就沒有；主線在同一個地方說的優先', () => {
   for (const r of table.filter((x) => x.kind === 'side' || x.kind === 'road')) {
@@ -251,7 +251,7 @@ test('舊存檔補看後來才補的一幕，和「再走一次」，都不改�
   expect(checked).toBeGreaterThan(100);
   const again = { ...all, story: Object.fromEntries(Object.entries(all.story).map(([k, s]) => [k, { ...s, again: { beat: 0, at: 'x', turns: [], flags: [] } }])) };
   expect(pinsOf(again, quests, zones).map((x) => x.id)).toEqual(pinsOf(all, quests, zones).map((x) => x.id));
-}, 30_000);
+});
 
 test('孩子走在乾河床的時候，任何一天、任何鐘點，上游都不下雨、水都不漲', () => {
   const low = table.filter((r) => r.water === 'low'), grey = rivers[1]!;

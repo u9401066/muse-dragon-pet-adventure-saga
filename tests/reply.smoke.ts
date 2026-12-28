@@ -16,6 +16,7 @@ import { useNext, useSheetFocus } from '../src/ui/focus.ts';
 import { Missed } from '../src/ui/Journal.tsx';
 import { Choices } from '../src/ui/Quiz.tsx';
 import { Page } from '../src/ui/StoryPanel.tsx';
+import { giveBack, lend } from './kit/borrow.ts';
 
 const none = () => undefined;
 const asked = [...scripts.flatMap((s) => Object.values(s.nodes)).flatMap((n) => (n.type === 'passage' ? n.questions.map((q) => ({ text: n.text, q })) : [])), ...readings.flatMap((r) => r.questions.map((q) => ({ text: r.text, q })))];
@@ -85,8 +86,7 @@ function hooked<T>(hook: () => T): { got: T; run: () => void } {
   try { return { got: hook(), run: () => jobs.forEach((job) => { job(); }) }; } finally { inner.H = was; }
 }
 describe('焦點與 Esc', () => {
-  const g = globalThis as { document?: unknown; window?: unknown }, was = { document: g.document, window: g.window };
-  afterEach(() => { Object.assign(g, was); });
+  afterEach(giveBack);
   test('答完把焦點移到「下一題」；還沒答完不動；按住 Enter 不放不會連著按', () => {
     let on = 0; const button = { focus: () => { on++; } } as HTMLButtonElement;
     const go = (ready: boolean) => { const { got, run } = hooked(() => useNext(ready)); got.ref.current = button; run(); return got; };
@@ -99,8 +99,8 @@ describe('焦點與 Esc', () => {
     const clicks: string[] = [], heard: ((e: object) => void)[] = [], quiet = { addEventListener: () => undefined, removeEventListener: () => undefined };
     const keys = () => layers.map((id) => ({ dataset: { back: 'true' }, closest: () => null, click: () => { clicks.push(id); layers = layers.filter((x) => x !== id); } }));
     const hear = (what: string, f: (e: object) => void) => { if (what === 'keydown') heard.push(f); };
-    g.document = { ...quiet, addEventListener: hear, body: null, activeElement: null, querySelector: () => null, querySelectorAll: (s: string) => (/data-(back|esc)/.test(s) ? keys() : []) };
-    g.window = { ...quiet, addEventListener: hear, history: { state: null, length: 1, go: () => undefined, pushState: () => undefined } };
+    lend('document', { ...quiet, addEventListener: hear, body: null, activeElement: null, querySelector: () => null, querySelectorAll: (s: string) => (/data-(back|esc)/.test(s) ? keys() : []) });
+    lend('window', { ...quiet, addEventListener: hear, history: { state: null, length: 1, go: () => undefined, pushState: () => undefined } });
     hooked(() => { useSheetFocus({ kind: 'bag' }); useBack(true, () => clicks.push('再按一次就離開')); }).run();
     return { clicks, press: (key: string, target: object = { matches: () => false }) => heard.forEach((f) => f({ key, target, preventDefault: () => undefined })) };
   };
