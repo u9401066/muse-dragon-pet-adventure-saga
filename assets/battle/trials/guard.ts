@@ -5,7 +5,7 @@
 import { KIDS, seeded } from '../../../scripts/balance.ts';
 import { ASSUME, PLAYS, runAll, stopsOf } from '../../../scripts/pace.ts';
 import type { Foe } from '../../../src/content/schema.ts';
-import { answer, canUse, cast, costOf, FRESH, intentOf, newDuel, timeout, type Duel, type Team } from '../../../src/engine/duel.ts';
+import { answer, canUse, cast, costOf, FRESH, intentOf, newDuel, redSign, timeout, type Duel, type Team } from '../../../src/engine/duel.ts';
 import { versesOf } from '../../../src/engine/growth.ts';
 import { teamFor } from '../../../src/ui/useBattle.ts';
 import { partner } from './partner.ts';
@@ -21,6 +21,8 @@ const heavy = (d: Duel, foe: Foe): boolean => d.foeHp > 0 && intentOf(d.turn, fo
 const WAYS: Record<string, Way> = {
   不立盾: strike,
   看預告再立: (d, foe, guard) => { const hit = strike(d, foe); return heavy(d, foe) && heavy(hit, foe) ? strike(guard(d), foe) : hit; },
+  // 遊戲教孩子的打法：蓄力和要用力都掛紅牌子，看到就先立（盾還在就不會再立）
+  紅牌子就立: (d, foe, guard) => strike(redSign(d, foe) ? guard(d) : d, foe),
   每題都立: (d, foe, guard) => strike(guard(d), foe),
   交給夥伴: (d, foe, guard) => { const plan = partner(d, foe); return !plan ? d : plan.skill === 'guard' ? guard(d) : cast(d, plan.skill, foe, plan.skill === 'breath' ? plan.air : undefined).next; },
 };

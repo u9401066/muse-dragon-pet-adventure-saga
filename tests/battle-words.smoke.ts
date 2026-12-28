@@ -95,5 +95,5 @@ test('故事裡的真名一句一句念；輸過就少一句，練習與分段�
 
 test('說到立盾要幾顆星的句子，跟真正扣的一樣多', () => {
   const read = (f: string) => readFileSync(`${import.meta.dir}/../src/ui/${f}`, 'utf8'), n = ' 一兩三四五'[RED_GUARD]!;
-  for (const [file, line] of [['first-tips.ts', `紅牌子是牠要用力了。這時用${n}顆星「守護」，我就能擋住`], ['Campfire.tsx', `留${n}顆星，看到紅牌子就先擋`], ['Campfire.tsx', `下次留${n}顆星，看到紅牌子就立盾`], ['Guide.tsx', `用「守護」立盾要 ${COST.guard} 顆星，牠頭上掛著紅牌子時只要 ${RED_GUARD} 顆`]] as const) expect([file, read(file).includes(line)]).toEqual([file, true]);
+  for (const [file, line] of [['first-tips.ts', `紅牌子是牠要用力了。這時「守護」只要${n}顆星，我就能擋住`], ['Campfire.tsx', `留${n}顆星，看到紅牌子就先擋`], ['Campfire.tsx', `下次留${n}顆星，看到紅牌子就立盾`], ['Guide.tsx', `用「守護」立盾要 ${COST.guard} 顆星，牠頭上掛著紅牌子時只要 ${RED_GUARD} 顆`]] as const) expect([file, read(file).includes(line)]).toEqual([file, true]);
 });
