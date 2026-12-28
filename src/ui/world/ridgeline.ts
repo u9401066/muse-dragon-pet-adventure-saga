@@ -1,3 +1,4 @@
+import { giants } from './exploration.ts';
 import type Phaser from 'phaser';
 import { annualRain, habitatElevation as metres } from '../../engine/landform/ecology.ts';
 import { sample, SCALE as S, type Realm } from '../../engine/realm.ts';
@@ -18,6 +19,10 @@ export function outlook(x:number,y:number) {
 export function opening(r:Realm,x:number,y:number){
   const d = r.verge(x,y,3);
   if (d <= 1.5) return 0;
+  for (const {root:[a,b]} of giants) {
+    if(Math.abs(a-x)<4 && Math.abs(b-y)<3)
+      return clamp((Math.hypot(a-x,(b-y)*1.5)-1.25)/2.75)*clamp((d-1.5)/1.45);
+  }
   const g = r.ground(x,y);
   return g==='.' || g==='t' || g==='^' ? clamp((d-1.5)/1.45) : 0;
 }

@@ -112,3 +112,16 @@ test('新存檔不顯示未讀見聞與橋名，退霧後的索引不能帶回�
     expect(html.match(/<img /g)).toHaveLength(1);
   }finally{r.retreat(before);}
 });
+
+test('尋找撞月樹，地理誌先記林口，抵達後才開放樹根位置和剖線',()=>{
+  const {progress}=defaultSave('旅人',5);
+  const pine=()=>placeIndex(progress,[]).find(p=>p.id==='field:mist');
+  expect(pine()).toBeUndefined();
+  progress.flags.push(lookedAt('field-trail-mist'));
+  expect(pine()?.at).toEqual([504.69,558.3]);
+  expect(pine()?.profile).toBeUndefined();
+  progress.flags.push(lookedAt('field-tree-mist'));
+  expect(pine()?.at).toEqual([511,548]);
+  expect(pine()?.profile?.slice(0,2)).toEqual([[504.69,558.3],[511,548]]);
+  expect(profileOf(pine()!)?.points).toHaveLength(65);
+});

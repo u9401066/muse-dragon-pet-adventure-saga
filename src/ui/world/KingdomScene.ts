@@ -248,7 +248,7 @@ export class KingdomScene extends Phaser.Scene {
     // 靠近支線本身就讓出按鈕，避免鐘架的見聞擋住奧拉的故事。
     const fork = realm.spots[spot];
     const hit = found ? undefined : nearestMark(this.d.marks, p.x, p.y, this.path.length ? undefined : fork?.at);
-    const mark = hit?.id ?? null, art = hit?.view?.at;
+    const mark = hit?.id ?? (found || fork || sea ? null : this.country.fieldEvent(p.x,p.y) ?? null), art = hit?.view?.at;
     this.roadside.update((art?.[0] ?? 0) * S, (art?.[1] ?? 0) * S, (art?.[1] ?? 0) * S - 40, true, !!art, time);
     if (mark !== this.mark) emit('mark', (this.mark = mark));
     emit('travel', { ...latLon(realm.k, [p.x, p.y]), terrain: NAMES[ground] ?? '岸邊', at: [p.x, p.y] });

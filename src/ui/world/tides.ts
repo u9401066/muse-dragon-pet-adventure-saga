@@ -106,6 +106,7 @@ export class Tides {
   private box?:View;
   private stops?:Realm['stops'];
   private strips:Strip[]=[];
+  get visible() { return this.strips; }
   private ink?:Ink;
   constructor(private scene:Phaser.Scene,private realm:Realm,private still:boolean) {}
 

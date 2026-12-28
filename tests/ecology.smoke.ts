@@ -155,3 +155,83 @@ test('城郊、梯田及百塘支渠換季時田界固定，只有走到農田�
   expect(farmAt(r,874,609,'summer')?.name).toBe('牧草地');
   expect(farmAt(r,589,795,'first')?.name).toBe('番薯田');
 });
+
+import { nearestMark, nearestPlace, nearestSpot } from '../src/engine/road-interactions.ts';
+import { travelMarks } from '../src/ui/realm.ts';
+import { fieldAt, giants, guideStones } from '../src/ui/world/exploration.ts';
+import { fieldNote } from '../src/ui/nature/field-notes.ts';
+import { paddy } from '../src/ui/world/field-corner.ts';
+import { paceOf } from '../src/engine/realm.ts';
+import { shoals } from '../src/ui/world/shoals.ts';
+import { tidalStrips } from '../src/ui/world/tides.ts';
+import { sun } from '../assets/map/daylight/sun.ts';
+
+test('兩段巨木山徑全程可行，石堆避開大道，撞月樹留在溼潤霧林',()=>{
+  expect(guideStones(r)).toHaveLength(10);
+  for(const p of guideStones(r))expect(r.verge(...p)).toBeGreaterThan(.6);
+  for(const tree of giants) {
+    const {root,start}=tree;
+    expect(habitatAt(r,...root).id).toBe('cloud');
+    expect(habitatElevation(...root)).toBeGreaterThan(950);
+    const field=heights(), weather=climate(field,...root);
+    expect(Math.round(field.elevation(...root))).toBe(tree.metres);
+    expect(Math.round(weather.rain)).toBe(tree.rain);
+    expect(weather.mean).toBeGreaterThan(4);
+    expect(habitatElevation(...root)).toBeLessThan(2500);
+    expect(annualRain(...root)).toBeGreaterThan(1400);
+    expect(fieldAt(r,...start,[])).toBe('field-trail-'+tree.id);
+    expect(fieldAt(r,...root,[])).toBe('field-tree-'+tree.id);
+    for(let i=0;i<=360;i++) {
+      const x=start[0]+(root[0]-start[0])*i/360, y=start[1]+(root[1]-start[1])*i/360;
+      expect(paceOf(r.ground(x,y))).toBeGreaterThan(0);
+      expect(fieldAt(r,x,y,[])).toMatch(/^field-(tree|trail)-/);
+    }
+  }
+});
+
+test('逐一找農地與河洲觀察位置，舊任務或居民優先時依然有可站的觀察點',()=>{
+  const before=r.mistStep, old=sun.term;
+  try {
+    r.retreat(4);
+    const marks=travelMarks(r,roadTraces,()=>'-'), places=[...r.stops,...r.stations];
+    const free=(x:number,y:number)=>!nearestMark(marks,x,y)&&nearestSpot(r.spots,x,y)<0&&!nearestPlace(places,x,y);
+    const span=Math.max(...r.k.size)*SCALE;
+    let count=0;
+    for (const p of [...plotsAt(r,0,0,span),...hinterland(r,0,0,span),paddy]) {
+      const x=p.x/SCALE,y=p.y/SCALE;
+      if(!farmAt(r,x,y))continue;
+      let point:Pt|undefined;
+      for(let u=x-2;u<=x+2&&!point;u+=.5)for(let v=y-1.7;v<y+2;v+=.5) {
+        if(free(u,v)&&fieldAt(r,u,v,[])?.startsWith('field-farm-')&&farmAt(r,u,v)?.at[0]===x){point=[u,v];break;}
+      }
+      expect(point).toBeDefined();
+      const notes=['first','winter','second','summer'].map(term=>{
+        sun.term=term as NonNullable<typeof sun.term>;
+        return fieldAt(r,...point!,[])!;
+      });
+      expect(new Set(notes).size).toBe(4);
+      expect(fieldNote(r,notes[0]!)!.name).toContain('秋天');
+      expect(new Set(notes.map(id=>fieldNote(r,id)?.group)).size).toBe(1);
+      count++;
+    }
+    expect(count).toBeGreaterThanOrEqual(78);
+    for(const b of shoals(r).sites){
+      let found=false;
+      for(const k of [-1,1])for(let d=1;d<4.5;d+=.25) {
+        const x=b.x-Math.sin(b.angle)*d*k, y=b.y+Math.cos(b.angle)*d*k;
+        if(free(x,y)&&fieldAt(r,x,y,[])===(b.sand?'field-silt':'field-gravel'))found=true;
+      }
+      expect(found).toBeTrue();
+    }
+  } finally { r.retreat(before); sun.term=old; }
+});
+
+test('潮池與沙灘只讀畫面上會漲退的潮段，離岸不會誤觸',()=>{
+  for(const [x,y,type] of [[870.83,1231.77,'beach'],[1065.08,390.63,'rock']] as const){
+    const coast=tidalStrips(r,{x:x*SCALE-200,y:y*SCALE-400,right:x*SCALE+200,bottom:y*SCALE+400});
+    const id=fieldAt(r,x,y,coast)!;
+    expect(id).toStartWith('field-'+type+'-');
+    expect(fieldNote(r,id)?.url).toBeTruthy();
+    expect(fieldAt(r,x,y,[])).toBeUndefined();
+  }
+});

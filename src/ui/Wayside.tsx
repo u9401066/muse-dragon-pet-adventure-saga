@@ -1,8 +1,9 @@
+import { fieldNote, type Note } from './nature/field-notes.ts';
 /** 大道旁的觀察牌：走近讀一兩句，再翻手札小註；看過的收在手札「沿路看見的」 */
 import { useState } from 'react';
 import { cleftWalls } from './cleft-posts.ts';
 import { Plate } from './Plate.tsx';
-import { lookedAt, pageAt, pastPages, roadPages, type RoadPage } from './realm.ts';
+import { lookedAt, pageAt, pastPages, realm, roadPages, type RoadPage } from './realm.ts';
 import { Remark } from './Notes.tsx';
 
 const Leaf = ({ of: w, open, short }: { of: Pick<RoadPage, 'id' | 'name' | 'look' | 'note' | 'topic' | 'url'>; open: boolean; /** 翻開小註時把圖縮小，字才放得下 */ short?: boolean }) => <>
@@ -12,8 +13,33 @@ const Leaf = ({ of: w, open, short }: { of: Pick<RoadPage, 'id' | 'name' | 'look
   {open && w.note && <Remark of={{ title: w.topic ?? w.name, text: w.note }} />}
 </>;
 
-export function Lookout({ id, onClose }: { id: string; onClose: () => void }) {
+const prefix=lookedAt('field-');
+function observations(flags:readonly string[]) {
+  return flags.filter(f=>f.startsWith(prefix)).map(f=>fieldNote(realm(),f.slice(lookedAt('').length)))
+    .filter((n):n is Note=>!!n);
+}
+
+function FieldVisit({entry,flags,onClose,onSkip}:{entry:Note;flags:readonly string[];onClose:()=>void;onSkip:()=>void}) {
+  const [open,setOpen]=useState(false);
+  const prior=observations(flags).filter(n=>n.group===entry.group && n.id!==entry.id);
+  return <section className="sheet low">
+    <h2>{entry.name}</h2>
+    <div className="scroll" key={String(open)}>
+      <div className="looking short"><Plate src={entry.url}/></div>
+      <p className="sample">{open?entry.note:entry.look}</p>
+      {open && prior.map(old=><details key={old.id}><summary>上回看到的　{old.name}</summary><p>{old.note}</p></details>)}
+    </div>
+    <div className="row">
+      {!open && <button type="button" className="quiet" onClick={()=>setOpen(true)}>{entry.inspect}</button>}
+      <button type="button" data-back className="go" onClick={open?onClose:onSkip}>{open?'記進手札':'先離開'}</button>
+    </div>
+  </section>;
+}
+
+export function Lookout({ id, onClose, onSkip=onClose, flags=[] }: { id: string; onClose: () => void; onSkip?:()=>void; flags?:readonly string[] }) {
   const [open, setOpen] = useState(false), w = pageAt.get(id)!;
+  const field=id.startsWith('field-') && fieldNote(realm(),id);
+  if(field) return <FieldVisit entry={field} flags={flags} onClose={onClose} onSkip={onSkip}/>;
   return <section className="sheet low">
     <h2>{w.name}</h2>
     <div className="scroll"><Leaf of={w} open={open} short />
@@ -25,10 +51,15 @@ export function Lookout({ id, onClose }: { id: string; onClose: () => void }) {
 
 export function WaysideBook({ flags }: { flags: readonly string[] }) {
   const [open, setOpen] = useState(''), seen = (w: { id: string }) => flags.includes(lookedAt(w.id)), old = pastPages.filter(seen), found = [...roadPages.filter(seen), ...old];
-  if (!found.length) return null;
-  return <><h3>沿路看見的</h3>
+  const fields=observations(flags);
+  if (!found.length && !fields.length) return null;
+  return <>{fields.length>0 && <><h3>田野觀察</h3>
+    {fields.map(w=><article key={w.id}>
+      <button type="button" className="found" aria-expanded={open === w.id} onClick={()=>setOpen(open===w.id?'':w.id)}><span><b>{w.name}</b><small>{open===w.id?'收起':'翻開'}</small></span></button>
+      {open===w.id && <Leaf of={w} open short/>}</article>)}</>}
+    {found.length>0 && <><h3>沿路看見的</h3>
     {found.map((w) => <article key={w.id}>
       <button type="button" className="found" aria-expanded={open === w.id} onClick={() => setOpen(open === w.id ? '' : w.id)}><span><b>{w.name}</b><small>{open === w.id ? '收起' : '翻開'}</small></span></button>
       {open === w.id && <Leaf of={w} open />}</article>)}
-    <p className="soft">看過 {found.length} 處。沿途一共有 {roadPages.length + old.length} 處。</p></>;
+    <p className="soft">看過 {found.length} 處。沿途一共有 {roadPages.length + old.length} 處。</p></>}</>;
 }

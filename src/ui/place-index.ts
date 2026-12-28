@@ -1,3 +1,5 @@
+import { giants } from './world/exploration.ts';
+import { fieldNote } from './nature/field-notes.ts';
 import { spans } from '../../assets/map/crossings070/bridges.ts';
 import stone from '../../assets/maps/depth/stone-bridge.webp';
 import plank from '../../assets/maps/depth/plank-bridge.webp';
@@ -100,6 +102,16 @@ export function placeIndex(progress:SaveData['progress'], shown:readonly string[
       at:[pier.x/SCALE,pier.y/SCALE],image:roadFile('boat-side'),note:'找到木棧板，沿著它走到水邊。船離岸後，回頭看看海岸往哪邊彎。'});
   }
   const seen=(id:string)=>flags.has(lookedAt(id));
+  // 先看到林口的指路石，走到樹下才在圖上記下巨木與坡面剖線。
+  for(const tree of giants) {
+    const found=seen('field-tree-'+tree.id);
+    const id=(found?'field-tree-':'field-trail-')+tree.id;
+    if(!seen(id))continue;
+    const note=fieldNote(r,id)!;
+    add({kind:found?'自然觀察':'沿途見聞',id:'field:'+tree.id,at:found?tree.root:tree.start,
+      image:note.url,name:note.name,note:note.note,keyword:'巨木 台灣杉 臺灣杉 撞月樹 石堆',
+      ...(found?{profile:[tree.start,tree.root,[2*tree.root[0]-tree.start[0],2*tree.root[1]-tree.start[1]] as Pt]}:{})});
+  }
   for(const p of roadPages){
     if(seen(p.id)&&visible(p.art))add({kind:'沿途見聞',id:'page:'+p.id,name:p.name,at:p.at,image:p.url,
       note:p.look+(p.note?' '+p.note:''),keyword:p.topic??''});

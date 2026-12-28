@@ -1,3 +1,4 @@
+import { giants } from './exploration.ts';
 import { sun } from '../../../assets/map/daylight/sun.ts';
 import { foreshore, strand } from './foreshore.ts';
 import { clearsYard, drawHinterland, hinterland, workYards } from './hinterland.ts';
@@ -353,6 +354,18 @@ export class Ground {
       shelf(g,this.art,x,y,bank.width,bank.height,bank.angle,t(3)<.5);
     });
     cleftRim(g,this.art,X,Y,TILE);
+    // 樹下的暗色腐植土與落葉跟地形一起投影，跨磚仍在同一處。
+    for(const {root:[a,b]} of giants) {
+      const x=a*S,y=b*S;
+      if(x<X-163 || x>X+TILE+163 || y<Y-90 || y>Y+TILE+90)continue;
+      wash(x,y-4,156,70,'#565237',.83);
+      wash(x,y,119,28,'#211b0e',.84);
+      for(let n=0;n<31;n++) {
+        const d=sample(a,n,608)*2-1, u=x+122*d, v=y+sample(a,n,609)*43-21;
+        wash(u,v,19,10,n%4?'#646135':'#473423',.67);
+        if(n%3===0)stamp('rock-a',u,v,15+11*sample(a,n,610),12,d>0);
+      }
+    }
     // ── 水 ──
     const cx = (X + TILE / 2) / S, cy = (Y + TILE / 2) / S, coast = realm.coast.near(cx, cy, 14), wet = coast || !realm.isLand(cx, cy), water = here.water;
     const deep = LOOK[4]!.water;

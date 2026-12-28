@@ -59,6 +59,11 @@ export function PlaceFinder({progress,shown,at,name,initial,jump}:{
       {place.image ? <div className="place-art" role="img" aria-label={place.name+'示意圖'}><Plate src={place.image}/></div> : <AtlasProfile place={place}/>}
       {place.id==="tarn" && <TarnPlate/>}
       <p>{place.note}</p>
+      {place.id.startsWith('field:') && place.profile && <details>
+        <summary>從大道爬到樹下</summary>
+        <p>圖從左邊的大道開始，經過中間的撞月樹，再往山裡量一樣遠。哪一段比較陡？</p>
+        <AtlasProfile place={place}/>
+      </details>}
       {place.answer && <details><summary>沿著水溝走</summary><p>{place.answer}</p></details>}
       {place.id==='town:騎士校場' && <details>
         <summary>隕石坑裡可以做什麼？</summary>

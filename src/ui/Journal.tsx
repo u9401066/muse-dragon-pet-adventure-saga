@@ -101,7 +101,7 @@ export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDicta
       <WaysideBook flags={progress.flags} />
       {people.length > 0 && <h3>想起來的人</h3>}
       {people.map((p) => <article key={p.name}><p><b>{p.name}</b></p><p>{p.note}</p></article>)}
-      {stamps.length + roads.length + people.length === 0 && ![...roadPages, ...pastPages].some((w) => progress.flags.includes(lookedAt(w.id))) && <p className="soft">走過的大道、收到的旅行木章和想起來的人，都會記在這裡。</p>}
+      {stamps.length + roads.length + people.length === 0 && !progress.flags.some(f=>f.startsWith(lookedAt('field-'))) && ![...roadPages, ...pastPages].some((w) => progress.flags.includes(lookedAt(w.id))) && <p className="soft">走過的大道、收到的旅行木章和想起來的人，都會記在這裡。</p>}
     </div>
   </section>;
 }
