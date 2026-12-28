@@ -4,7 +4,8 @@ import { TILE } from '../../../src/engine/map.ts';
 
 // 只取實景量過、塔身窄於地籍的地點。留出中間的門和兩側可走的地磚。
 export const courts: Readonly<Record<string, Record<string, number>>> = {
-  everlight: { tower:117 }, 'everlight-tower': { 'ever-tower':117 }, 'tower-square': { 'last-tower':117 },
+  'book-tower': { 'stair-tower':98 },
+  everlight: { tower:117, palace:327 }, 'everlight-tower': { 'ever-tower':117, 'palace-7':327 }, 'tower-square': { 'last-tower':117, 'palace-7':327 },
   'chime-watch': { 'watch-tower':170 }, 'north-store': { 'scale-tower':173 },
   'scale-tower': { 'tower-door':173 }, 'pear-pass': { 'gate-tower':180 },
   greyford: { 'bell-tower7':180, 'lamp-tower':180 }, 'turnback-reef': { lighthouse:180 },

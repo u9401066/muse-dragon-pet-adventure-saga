@@ -11,7 +11,7 @@ window.world=world;
 window.show=async (id,room,at=null,restored=false)=>{
  const z=present(zones.find(a=>a.id===id),restored);
  await world.prepare([...sceneryKeys(id),...(z.ground?['ground-'+z.ground]:[]),...objectsOf(z).map(o=>bodyOf(o))],z);
- world.zone({zone:z,foes,childGrade:4,restored,still:true,alone:false,calmed:[],opened:[],at,big:1,room,quiet:true});
+ world.zone({zone:z,completed:restored&&id==='tide-tower'?['m6-first-hello']:[],foes,childGrade:4,restored,still:true,alone:false,calmed:[],opened:[],at,big:1,room,quiet:true});
 }
 import {present,TILE,routeTo,gatesOf,approach,reachable} from '../../../src/engine/map.ts';
 import {streetOf} from '../../map/streets/index.ts';

@@ -52,6 +52,6 @@ for(const solved of [false,true]){
       assert.equal(besideChest(pick,z,u,v,priority,[])?.id,item);
     }
   }
-  assert.equal(wings,10);
-  console.log(solved?'任務後':'任務前',locations.size,'區',count,'處出入口',wings,'座塔院',streets,'組街景含田地');
+  assert.equal(wings,14);
+  console.log(solved?'任務後':'任務前',locations.size,'區',count,'處出入口',wings,'座石砌院落',streets,'組街景含田地');
 }

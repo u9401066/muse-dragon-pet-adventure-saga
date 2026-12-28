@@ -16,7 +16,7 @@ index fbc44adc..970841c6 100644
      "T..HHH.::::::HHHHH:HHH.....T",
      "T..HHH.::::::HHHHH:HHH.....T",
 diff --git a/src/content/maps/crossroads-inn.json b/src/content/maps/crossroads-inn.json
-index 4f5c20d3..901c48c5 100644
+index 4f5c20d3..8a7a7d06 100644
 --- a/src/content/maps/crossroads-inn.json
 +++ b/src/content/maps/crossroads-inn.json
 @@ -19,12 +19,12 @@
@@ -37,6 +37,15 @@ index 4f5c20d3..901c48c5 100644
      "T.........==....T....T",
      "TT.~~~~...==..T.TT..TT",
      "T..~~~~~..==..TT....TT",
+@@ -448,7 +448,7 @@
+       "sprite": "chest",
+       "name": "樹叢後面的木箱",
+       "at": [
+-        3,
++        2,
+         2
+       ],
+       "loot": {
 diff --git a/src/content/maps/east-post.json b/src/content/maps/east-post.json
 index a8eb8c04..ff7e8205 100644
 --- a/src/content/maps/east-post.json
@@ -50,6 +59,32 @@ index a8eb8c04..ff7e8205 100644
      "T..#####............=.....~~~~",
      "T...####...T.............~~~~~",
      "TT........T.............~~~~~~",
+diff --git a/src/content/maps/evening-bell.json b/src/content/maps/evening-bell.json
+index 68cffbc4..fa6bb5b4 100644
+--- a/src/content/maps/evening-bell.json
++++ b/src/content/maps/evening-bell.json
+@@ -64,7 +64,7 @@
+     {"id": "small-boat", "kind": "clue", "sprite": "boat-hull", "name": "船邊的小船", "at": [5, 20], "size": [3, 1], "talk": ["船邊畫著一道白線，擦得很亮。水離那條線還有一個手掌。"]},
+     {"id": "figurehead", "kind": "clue", "sprite": "prow-siren-blank", "name": "舊木頭船首像", "at": [8, 23], "talk": ["船頭的木頭像，是從一條壞掉的舊船拆下來的。她張著嘴，好像話說到一半。"]},
+     {"id": "weigh-board", "kind": "clue", "sprite": "noticeboard", "name": "排船的木板", "at": [12, 15], "talk": ["木板上掛著很多小木牌，一個人一塊，貨物也有。要上小船以前，先在這裡排排看。"]},
+-    {"id": "sea-fence", "kind": "clue", "sprite": "fence", "name": "船邊的欄杆", "at": [9, 12], "size": [2, 1], "talk": ["欄杆上綁著一截短繩子，繩子的另一頭是空的。小水手說那是貓的位子。"]},
++    {"id": "sea-fence", "kind": "clue", "sprite": "fence", "name": "船邊的欄杆", "at": [9, 11], "size": [2, 1], "talk": ["欄杆上綁著一截短繩子，繩子的另一頭是空的。小水手說那是貓的位子。"]},
+     {"id": "deck-barrel", "kind": "clue", "sprite": "barrel", "name": "接雨水的桶子", "at": [5, 14], "talk": ["海水不能喝，下雨的時候，大家把所有鍋子都搬到甲板上。桶子外面寫著 Rain。"]},
+     {"id": "reef-stone", "kind": "clue", "sprite": "stone", "name": "畫白圈的礁石", "at": [21, 10], "talk": ["石頭上畫了一個白圈，漲潮的時候，圈圈會不見。看不到圈圈，就不要往下走。"]},
+     {"id": "islet-cairn", "kind": "clue", "sprite": "cairn", "name": "疊起來的石頭", "at": [25, 15], "talk": ["每一個冬天來過的人，都在這裡放一顆石頭。最上面那一顆是新的，還沒有長青苔。"]},
+diff --git a/src/content/maps/everlight-tower.json b/src/content/maps/everlight-tower.json
+index b346040a..a2d88a42 100644
+--- a/src/content/maps/everlight-tower.json
++++ b/src/content/maps/everlight-tower.json
+@@ -54,7 +54,7 @@
+     {"id": "tower-steps", "kind": "clue", "sprite": "noticeboard", "name": "塔門口的木板", "at": [9, 7], "talk": ["木板上寫著：「問塔日。什麼都可以問。答不出來，我們會說不知道。」底下簽了五個名字，第五個的墨還是溼的。"], "later": ["問的人排到大街上。最後一張紙摺了很多年才打開：「你們會不會累？」"]},
+     {"id": "bran-chair", "kind": "clue", "sprite": "desk", "name": "布蘭的椅子", "at": [14, 7], "talk": ["一張舊椅子，扶手上掛著盾牌。講好坐一個月，椅腳下的石板已經磨出四個小坑。"]},
+     {"id": "east-lookout", "kind": "clue", "sprite": "ladder", "name": "看城牆外面的梯子", "at": [22, 18], "talk": ["爬上去就看得見東邊的田。田埂的那一頭，草的顏色比昨天淡了一點。"], "later": ["爬上去就看得見東邊的田。第三道田埂外面有一小塊白白的，四周圍著木樁，拉了繩子。"]},
+-    {"id": "east-gate7", "kind": "clue", "sprite": "fence", "name": "東門", "at": [22, 22], "size": [2, 1], "talk": ["門開著，守門的人換了。寇爾貼了一張表，每個人守多久、誰來接，都寫得清清楚楚。"]},
++    {"id": "east-gate7", "kind": "clue", "sprite": "fence", "name": "東門", "at": [22, 23], "size": [2, 1], "talk": ["門開著，守門的人換了。寇爾貼了一張表，每個人守多久、誰來接，都寫得清清楚楚。"]},
+     {"id": "square-well7", "kind": "clue", "sprite": "well", "name": "廣場的水井", "at": [8, 15], "talk": ["從前大家來這裡打水，順便說今天的事。現在大家打完水，先排隊去問問題。"]},
+     {"id": "ask-line", "kind": "clue", "sprite": "stall", "name": "問事的棚子", "at": [16, 13], "size": [2, 1], "talk": ["賣菜的棚子，冬天沒有人用。竹竿上掛著一塊牌子，牌子上還沒有寫字。"]},
+     {"id": "road-anvil-tower", "kind": "clue", "sprite": "anvil", "name": "路砧", "at": [17, 16], "talk": ["廣場的鐵砧。布蘭說，最近來修的都是鍋子和水壺，沒有人來修劍了。"], "forge": true},
 diff --git a/src/content/maps/everlight.json b/src/content/maps/everlight.json
 index 31a3b77a..e230f1fa 100644
 --- a/src/content/maps/everlight.json
@@ -120,6 +155,19 @@ index 98b4274c..b474f530 100644
        ],
        "talk": [
          "草底下有一行刻字：「一月六日，兄弟各疊一半。」這就是魯本和艾克分家的那一天。"
+diff --git a/src/content/maps/tower-square.json b/src/content/maps/tower-square.json
+index 2045d8ef..48a055eb 100644
+--- a/src/content/maps/tower-square.json
++++ b/src/content/maps/tower-square.json
+@@ -57,7 +57,7 @@
+     {"id": "stone-measure", "kind": "clue", "sprite": "bin", "name": "量麥粥的石斗", "at": [11, 12], "talk": ["石斗自己站在桌邊，量一勺，刮平，再量一勺。牠量了三天，沒有打翻一滴。"]},
+     {"id": "sleep-tents", "kind": "clue", "sprite": "stall", "name": "東邊來的人的棚子", "at": [17, 11], "size": [2, 1], "talk": ["棚子一頂接一頂。每一頂的門口都用粉筆寫著一家人的名字，走過去的人會順便念一遍。"]},
+     {"id": "lamp-pole", "kind": "clue", "sprite": "lamp-lit", "name": "爸爸的街燈", "at": [18, 17], "talk": ["爸爸把街燈一條街一條街往塔門這邊移。這一盞本來在你家門口。"]},
+-    {"id": "last-east-gate", "kind": "clue", "sprite": "fence", "name": "東門", "at": [22, 22], "size": [2, 1], "talk": ["寇爾舉著燈站在門邊，牆上貼著換班的表。他的名字後面，寫著一個你認識的名字。"]},
++    {"id": "last-east-gate", "kind": "clue", "sprite": "fence", "name": "東門", "at": [22, 23], "size": [2, 1], "talk": ["寇爾舉著燈站在門邊，牆上貼著換班的表。他的名字後面，寫著一個你認識的名字。"]},
+     {"id": "last-well", "kind": "clue", "sprite": "well", "name": "廣場的水井", "at": [8, 15], "talk": ["繩子換了新的。排隊的人一個拉、一個接、一個倒，像從前灰渡碼頭上那樣。"]},
+     {"id": "road-anvil-last", "kind": "clue", "sprite": "anvil", "name": "路砧", "at": [17, 14], "talk": ["鐵匠把所有的鍋子都補好了，正在磨一把裁紙刀。他說是喝茶的那個人拿來的。"], "forge": true},
+     {"id": "mother7", "kind": "npc", "sprite": "woman", "name": "媽媽", "at": [19, 16], "talk": ["「衣服領子裡都有名字，我昨天又檢查了一遍。你的，露露的，你爸爸的。我自己的，你幫我縫。」"]},
 diff --git a/src/content/maps/turnback-reef.json b/src/content/maps/turnback-reef.json
 index 1f11db3d..43cd19f4 100644
 --- a/src/content/maps/turnback-reef.json
@@ -154,3 +202,30 @@ index ba4573e2..acaa7429 100644
  }
 
  /** 地區與所有房間裡的物件 */
+diff --git a/src/ui/world/ZoneScene.ts b/src/ui/world/ZoneScene.ts
+index 2e2080d4..cc24ea5c 100644
+--- a/src/ui/world/ZoneScene.ts
++++ b/src/ui/world/ZoneScene.ts
+@@ -1,3 +1,5 @@
++import { stairDX } from '../../../assets/map/quarters090/a/sheet.ts';
++import { towerLit } from '../../../assets/map/quarters090/sheet.ts';
+ import { townBridge } from '../../engine/bridges.ts';
+ import { stance } from '../../../assets/map/aisles/stance.ts';
+ import { lettered, mapFont } from './lettering.ts';
+@@ -436,10 +438,15 @@ export class ZoneScene extends Phaser.Scene {
+       mapFigure(img, foe.id, this.d.zone.id, o.height ?? foe.height, pose);
+       return;
+     }
+-    const facade = !this.d.room && o.kind === 'building' && towns[this.map.id]?.houses[o.id];
++    const streetFace = !this.d.room && o.kind === 'building' && towns[this.map.id]?.houses[o.id];
++    const facade = streetFace === 'tideTower' && towerLit(this.d.completed ?? []) ? 'tide-awake' : streetFace;
+     const key = facade && this.textures.exists('town-'+facade) ? 'town-'+facade : o.kind === 'chest' && this.d.opened.includes(o.id) ? openedKey(o.id) : detailOf(o, this.d.completed) ?? spriteOf(o);
+     const look = this.props.look(key.startsWith('detail-') && !this.textures.exists(key) ? o.sprite : key, o.wall), big = o.kind === 'building';
+     const img = this.stand(look.key, x, y + (big ? 2 : -3), look.scale, look.foot, big ? 8 : 0), { windows, chimney, fire } = look.spots;
++    if (key === 'town-qa-wind-stair' && this.textures.exists('town-qa-wind-wing')) {
++      const wing = this.props.look('town-qa-wind-wing');
++      this.stand(wing.key, x + stairDX, y + 2, wing.scale, wing.foot, 8);
++    }
+     const shed = big && !this.d.room ? raiseRoof(this, img) : undefined;
+     if (shed) {
+       this.tinted.push(shed.roof);

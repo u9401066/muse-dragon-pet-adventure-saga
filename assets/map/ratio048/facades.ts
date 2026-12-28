@@ -6,6 +6,7 @@ import { PER_METER, SHEET_SCALE } from '../scale.ts';
  * 船艙要低頭、磨坊側門是指路牌、水車沿用原本轉軸，都不在此表。
  */
 export const openings: Readonly<Record<string, number>> = {
+  'town-qb-paper-mill':44,
   'house-1': 52, 'house-2': 52, inn: 50, smithy: 50, tower: 50,
   'town-smithy': 50, 'town-ivyinn': 39, 'town-quayinn': 35, 'town-binder': 47,
   'town-academy': 49, 'town-candles': 48, 'town-dome': 47, 'town-cottage': 46,
