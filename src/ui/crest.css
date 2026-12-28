@@ -8,8 +8,8 @@
 /* 長大的那一刻，和新的樣子一起亮出來 */
 .shift .crest { animation: fade-new 2.6s ease-out; }
 @keyframes crest { from { opacity: 0; } }
-/* 望海鏡（LookoutCall.tsx）。喚名前後兩頁用自己的話；剛除霧的那一頁先收起對準和放大。霧怎麼散的已經看過了，後面再湊上去看，還沒轉鏡筒就不重講；「示意圖」那行小字留給手札 */
-.lookout { margin-bottom: 14px; } .lookout.first section > div { display: none !important; } .lookout.told section > p, .lookout section:has(> div > button + button) > p, .lookout small { display: none; }
+/* 望海鏡（LookoutCall.tsx）。喚名前後兩頁用自己的話；剛除霧的那一頁先收起對準和放大。霧怎麼散的已經看過了，後面再湊上去看，還沒轉鏡筒就不重講；「示意圖」那行小字留給手札。鏡筒矮一點，390×844 一打開就看得到整段字 */
+.lookout { margin-bottom: 14px; } .lookout svg[role] { height: 180px; } .lookout.first section > div { display: none !important; } .lookout.told section > p, .lookout section:has(> div > button + button) > p, .lookout small { display: none; }
 .lookout button { color: var(--ink); background: #fffaea; border: 1.5px solid #a47237; border-radius: 6px; }
 .recall .scroll > .plate { width: auto; max-width: 100%; height: 170px; margin-inline: auto; border: 0; box-shadow: none; }
 @media (prefers-reduced-motion: reduce) { .dragon-now.big .crest, .shift .crest { animation: none; } }

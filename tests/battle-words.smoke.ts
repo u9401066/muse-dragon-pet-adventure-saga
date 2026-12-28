@@ -3,7 +3,7 @@ import { expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import '../src/ui/packs-all.ts'; // 插上出題程式，才出得了動手題
 import type { Question } from '../src/content/schema.ts';
-import { COST, MAX_STARS, newDuel, opening, type Duel } from '../src/engine/duel.ts';
+import { COST, MAX_STARS, newDuel, opening, RED_GUARD, redSign, type Duel } from '../src/engine/duel.ts';
 import { handFor } from '../src/engine/duel-hand.ts';
 import { judge } from '../src/engine/hands-core.ts';
 import { defaultSave } from '../src/save/types.ts';
@@ -64,7 +64,18 @@ test('技能的小字：星星夠了才寫幾點，龍息有得挑就先不寫',
   expect(priceText(full, 'breath', wyvern, false)).toMatch(/^★3 · \d+點$/);
   expect(priceText(full, 'breath', wyvern, true)).toBe('★3');
   expect(priceText(full, 'combo', wyvern, true)).toMatch(/^★5 · \d+點$/);
-  expect([priceText(full, 'guard', wyvern, false), priceText({ ...full, shield: true }, 'guard', wyvern, false)]).toEqual(['★1', '盾已立好']);
+  const guard = (more: Partial<Duel>) => priceText({ ...full, ...more }, 'guard', wyvern, false);
+  // 平常兩顆；牠蓄力、要用力時掛紅牌子，只要一顆
+  expect([0, 1, 2, 3].map((n) => guard({ turn: wyvern.period - 3 + n }))).toEqual(['★2', '★1', '★1', '★2']);
+  // 牠這一題出過手了，要等答完；連對三題的加強會還一顆，寫真正花掉幾顆。星星不夠、按不下去的時候照寫要幾顆
+  expect([{ shield: true }, { acted: true }, { chain: 3 }, { chain: 3, stars: 1 }].map(guard)).toEqual(['盾已立好', '答完再立', '這次只花 1 顆', '★2']);
+  expect([{ chain: 3 }, { chain: 3, stars: 1 }, { chain: 3, stars: 0 }].map((more) => guard({ ...more, turn: wyvern.period - 1 }))).toEqual(['這次不用星星', '這次不用星星', '★1']);
+});
+test('紅牌子只有一份規則：畫面上的顏色跟立盾的價錢看同一個地方', () => {
+  for (const f of ['battle/Bars.tsx', 'first-tips.ts']) expect([f, readFileSync(`${import.meta.dir}/../src/ui/${f}`, 'utf8').includes('redSign(')]).toEqual([f, true]);
+  expect([0, 1, 2, 3].map((turn) => redSign({ turn, acted: false }, { period: 3 }))).toEqual([false, true, true, false]);
+  // 牠出過手，牌子就收起來
+  expect(redSign({ turn: 2, acted: true }, { period: 3 })).toBe(false);
 });
 test('一場得到的東西一直加上去，升到幾級以最後一次為準', () => {
   const one = addGains(NOTHING, { xp: 5, berries: 1, coins: 2, level: null, items: ['a'] } as never), two = addGains(one, { xp: 3, berries: 0, coins: 4, level: 7, items: ['b'] } as never);
@@ -83,6 +94,6 @@ test('故事裡的真名一句一句念；輸過就少一句，練習與分段�
 });
 
 test('說到立盾要幾顆星的句子，跟真正扣的一樣多', () => {
-  const read = (f: string) => readFileSync(`${import.meta.dir}/../src/ui/${f}`, 'utf8'), n = ' 一兩三四五'[COST.guard]!;
-  for (const [file, line] of [['first-tips.ts', `有${n}顆星，我就能擋住`], ['Campfire.tsx', `留${n}顆星，先擋一次`], ['Campfire.tsx', `下次留${n}顆星，先立盾`], ['Guide.tsx', `${COST.guard} 顆星立盾`]] as const) expect([file, read(file).includes(line)]).toEqual([file, true]);
+  const read = (f: string) => readFileSync(`${import.meta.dir}/../src/ui/${f}`, 'utf8'), n = ' 一兩三四五'[RED_GUARD]!;
+  for (const [file, line] of [['first-tips.ts', `紅牌子是牠要用力了。這時用${n}顆星「守護」，我就能擋住`], ['Campfire.tsx', `留${n}顆星，看到紅牌子就先擋`], ['Campfire.tsx', `下次留${n}顆星，看到紅牌子就立盾`], ['Guide.tsx', `用「守護」立盾要 ${COST.guard} 顆星，牠頭上掛著紅牌子時只要 ${RED_GUARD} 顆`]] as const) expect([file, read(file).includes(line)]).toEqual([file, true]);
 });

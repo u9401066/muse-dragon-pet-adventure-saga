@@ -21,14 +21,18 @@ export function difficultyRange(pool: readonly Question[]): string {
 }
 
 export const MAX_STARS = 5;
-/** 技能需要的星星。改守護要連畫面上的字一起改：first-tips.ts、Campfire.tsx、Guide.tsx */
-export const COST = { guard: 1, breath: 3, combo: 5 } as const;
+/** 技能需要的星星。守護平常 2 顆，牠頭上掛著紅牌子時只要 1 顆（redSign）。改守護要連畫面上的字一起改：first-tips.ts、Campfire.tsx、Guide.tsx */
+export const COST = { guard: 2, breath: 3, combo: 5 } as const;
+export const RED_GUARD = 1;
 export type Skill = keyof typeof COST;
 /** 三題都要親自答對。守護還星，其餘增加命中點數。 */
 export const CHAIN = { need: 3, guard: 1, breath: 4, combo: 12 } as const;
 export const charged = (d: Duel) => d.chain === CHAIN.need;
-/** 學會「滿月」以後，合擊少用一顆星 */
-export const costOf = (team: Pick<Team, 'arts'>, skill: Skill): number => COST[skill] - (skill === 'combo' && team.arts?.includes('full-moon') ? 1 : 0);
+/** 現在這一招要幾顆星，按鈕、夥伴、結算都問這裡。學會「滿月」以後，合擊少用一顆；不知道對手是誰，守護就照平常算 */
+export function costOf(d: Pick<Duel, 'team' | 'turn' | 'acted'>, skill: Skill, foe: Pick<Rules, 'period'> | undefined): number {
+  if (skill === 'guard') return foe && redSign(d, foe) ? RED_GUARD : COST.guard;
+  return COST[skill] - (skill === 'combo' && d.team.arts?.includes('full-moon') ? 1 : 0);
+}
 export type Intent = 'attack' | 'charge' | 'heavy';
 type Rules = Pick<Foe, 'power' | 'period'> & Partial<Pick<Foe, 'id' | 'kind'>>;
 
@@ -86,6 +90,9 @@ export function intentOf(turn: number, period: number): Intent {
   const step = turn % period;
   return step === period - 1 ? 'heavy' : step === period - 2 ? 'charge' : 'attack';
 }
+
+/** 牠頭上掛的是不是紅牌子：正在蓄力，或馬上要用力。這一題已經出過手就收起來。畫面的顏色和立盾的價錢都看這裡 */
+export const redSign = (d: Pick<Duel, 'turn' | 'acted'>, foe: Pick<Rules, 'period'>): boolean => !d.acted && intentOf(d.turn, foe.period) !== 'attack';
 
 /** 這一句念完時還剩幾點 */
 const gateOf = (d: Duel): number => d.gates?.find((at) => at < d.foeHp) ?? 0;
@@ -230,7 +237,8 @@ export function timeout(d: Duel, foe: Rules): Outcome {
   return { dealt: 0, ...foeActs(d, foe, opening(d, foe)) };
 }
 
-export const canUse = (d: Duel, skill: Skill): boolean => d.foeHp > 0 && d.hp > 0 && d.stars >= costOf(d.team, skill) && !(skill === 'guard' && d.shield);
+/** 盾還立著，或沙漏漏完、牠這一題已經出過手，就不能立盾；答完就可以。不然同一題一擋再擋，永遠不會受傷 */
+export const canUse = (d: Duel, skill: Skill, foe: Pick<Rules, 'period'> | undefined): boolean => d.foeHp > 0 && d.hp > 0 && d.stars >= costOf(d, skill, foe) && !(skill === 'guard' && (d.shield || d.acted));
 
 /** 對手缺的那種氣息，龍天生就吐得出來；學會法術以後，別的氣息也能用 */
 export const spellsOf = (team: Pick<Team, 'arts'>, lacks: Breath): Breath[] => [lacks, ...BREATHS.filter((b) => b !== lacks && rankOf(team.arts, b) > 0)];
@@ -252,9 +260,9 @@ export function spellPower(team: Team, air: Breath, lacks: Breath | undefined): 
 /** 放技能：不佔回合、不必作答。air 是選的法術，沒選就吐出對手缺的氣息 */
 export function cast(d: Duel, skill: Skill, foe?: Pick<Rules, 'id' | 'period' | 'kind'>, air?: Breath): { next: Duel; dealt: number } {
   const lacks = foe?.kind && breathOf(foe.kind);
-  if (!canUse(d, skill) || (air && lacks && !spellsOf(d.team, lacks).includes(air))) return { next: d, dealt: 0 };
+  if (!canUse(d, skill, foe) || (air && lacks && !spellsOf(d.team, lacks).includes(air))) return { next: d, dealt: 0 };
   const boost = charged(d) ? CHAIN[skill] : 0;
-  const paid = { ...d, chain: charged(d) ? 0 : d.chain, stars: d.stars - costOf(d.team, skill) };
+  const paid = { ...d, chain: charged(d) ? 0 : d.chain, stars: d.stars - costOf(d, skill, foe) };
   if (skill === 'guard') return { next: { ...paid, shield: true, stars: paid.stars + boost }, dealt: 0 };
   const breath = air ?? lacks, chance = foe && opening(d, foe);
   // 合擊帶著龍的本命氣息：有幾種，就一起發動幾種
@@ -322,10 +330,10 @@ export function tilesOf(text: string, foeHp: number, max: number, others: readon
   const extra = Array.from({ length: Math.min(DECOYS, spare.length) }, () => spare.splice(Math.floor(rnd() * spare.length), 1)[0]!);
   return [...missing, ...extra].map((c) => [rnd(), c] as const).sort((a, b) => a[0] - b[0]).map(([, c]) => c);
 }
-/** 全部喊對，牠立刻想起自己是誰；錯一個字就直接挨一擊，只有立好的護盾擋得住 */
+/** 全部喊對，牠立刻想起自己是誰；錯一個字就直接挨一擊，只有立好的護盾擋得住。這樣擋下的不還星，不然可以一直亂猜 */
 export function callName(d: Duel, said: string, text: string, foe: Pick<Rules, 'power'>): Outcome & { right: boolean } {
   if (said === text) return { right: true, next: { ...d, foeHp: 0 }, dealt: d.foeHp, taken: 0, blocked: false };
-  if (d.shield) return { right: false, next: blocked(d), dealt: 0, taken: 0, blocked: true };
+  if (d.shield) return { right: false, next: { ...d, shield: false }, dealt: 0, taken: 0, blocked: true };
   return { right: false, ...hurt(d, foe.power * cold(d)), dealt: 0, blocked: false };
 }
 

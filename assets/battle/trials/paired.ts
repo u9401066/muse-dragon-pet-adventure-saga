@@ -51,10 +51,10 @@ function run({ foe, turns, stage }: Pair, p: Plan) {
     if (p.soup && !used && d.hp <= 60) { d = heal(d); used = true; }
     if (p.previous) d = { ...d, chain: 0 };
     const plan = p.tactic === 'partner' ? (p.policy ?? partner)(d, foe) : undefined;
-    const skill = p.tactic === 'partner' ? plan?.skill : p.tactic === 'mixed' && intentOf(d.turn, foe.period) === 'heavy' && canUse(d, 'guard') ? 'guard'
+    const skill = p.tactic === 'partner' ? plan?.skill : p.tactic === 'mixed' && intentOf(d.turn, foe.period) === 'heavy' && canUse(d, 'guard', foe) ? 'guard'
       : p.tactic === 'guard' ? (intentOf(d.turn, foe.period) === 'heavy' ? 'guard' : null)
       : p.tactic === 'combo' ? 'combo' : p.tactic === 'wait' ? null : 'breath';
-    if (skill && canUse(d, skill)) {
+    if (skill && canUse(d, skill, foe)) {
       // 有機會直接復名就用共鳴。否則依目前體力或對手預告決定是否改用另一種氣息。
       const air = plan?.skill === 'breath' ? plan.air : p.spell, normal = cast(d, skill, foe);
       const useOther = !p.situational || (normal.next.foeHp > 0 && (

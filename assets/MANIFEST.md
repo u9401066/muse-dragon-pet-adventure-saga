@@ -713,7 +713,7 @@
 | `items/item-blue-quill.webp` | 藍羽鵝毛筆 | 512×512 WebP，透明背景 | 19672 | `00776bae7381678799b2d6c1a040227cdbb2625647c9edb0c4d66fb14d7e5b2c` | ImageGen、ImageMagick，中古歐洲寫實靜物，藍羽鵝毛筆，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
 | `items/item-old-compass.webp` | 舊黃銅羅盤 | 512×512 WebP，透明背景 | 34482 | `623f6c501fec3b3a24645a24faad579d4fc49c15cd946459a86f6b5d4491f8ab` | ImageGen、ImageMagick，中古歐洲寫實靜物，舊黃銅羅盤，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
 | `items/item-road-map.webp` | 羊皮旅路圖 | 512×512 WebP，透明背景 | 27756 | `376eb2a01131a0a05b4237b4ec51ad49d7b9fa86b639b4521eb3c477249ad5e7` | ImageGen、ImageMagick，中古歐洲寫實靜物，羊皮旅路圖，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
-| `items/item-lookout-glass.webp` | 望海銅鏡筒 | 512×512 WebP，透明背景 | 15348 | `01d5d96be40b82bf5fe0340531359f45aab2bd59b646cbd0f826b7d68c2203c7` | ImageGen、ImageMagick，中古歐洲寫實靜物，望海銅鏡筒，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
+| `items/item-lookout-glass.webp` | 黃銅小鏡筒 | 512×512 WebP，透明背景 | 15348 | `01d5d96be40b82bf5fe0340531359f45aab2bd59b646cbd0f826b7d68c2203c7` | ImageGen、ImageMagick，中古歐洲寫實靜物，黃銅小鏡筒，實物比例與手工材質、自然磨損、左上窗光與冷灰暗部，單件去背 |
 | `battle/actors/sylvie-windup.webp` | 希爾薇舉劍 | 1200×1024 WebP，透明背景 | 92298 | `39a167af6e8052c3ac6a6f7458f95af07e4dbdec9c72d32d9fc41ac8fc677223` | ImageGen、ImageMagick，參照等身待機圖，希爾薇舉劍、向右、晨光自左上，腳底中心 (480, 992) |
 | `battle/actors/sylvie-attack.webp` | 希爾薇跨步揮劍 | 1200×1024 WebP，透明背景 | 89510 | `547c2ae493b6b10a565c8fb481455c4a4237e2a5d2ecc8e48a4b5d9cbe70804e` | ImageGen、ImageMagick，參照等身待機圖，希爾薇跨步揮劍、向右、晨光自左上，腳底中心 (480, 992) |
 | `battle/actors/sylvie-guard.webp` | 希爾薇橫劍格擋 | 1200×1024 WebP，透明背景 | 90360 | `a7ea9f638faaec57e55facff852e97987493dde97e418581c041ac9d45b9afb1` | ImageGen、ImageMagick，參照等身待機圖，希爾薇橫劍格擋、向右、晨光自左上，腳底中心 (480, 992) |
@@ -6889,6 +6889,6 @@ OpenAI ImageGen 原創，Sharp 分切與編碼。六件鎧甲依序為正面、�
 | `map/party/caps/snowpass-helm.webp` | 晒麥草帽（正面、背面） | 192×96 WebP | 4904 | `fb36ad77f7205c9d05c07308c09afbf75be9c91cab36648cfa5c3be1e786f9c4` |
 | `map/party/caps/threshing-hat.webp` | 晒麥草帽（正面、背面） | 192×96 WebP | 6062 | `a8570411abc94649c9631170a4436d8034b8ef023bf9f3a2b76a8892065a35b0` |
 | `map/party/caps/tunnel-leather-helm.webp` | 坑道硬皮盔（正面、背面） | 192×96 WebP | 4626 | `b04b55d2f959f47b7111429db94f9e853166e800bcb7c56feb1354b18d74cec2` |
-| `map/height074/optic/hill.webp` | 三燈港西北山丘上的望海鏡，〈不靠岸的船〉d18a 與透鏡小註共用 | 1080×720 WebP，不透明 | 185184 | `301b594208891d3d5ed9d61c42dd207a29b599cd52777caf43f535172e9aeec9` | OpenAI ImageGen 原創，ImageMagick 轉檔 |
+| `map/height074/optic/hill.webp` | 三燈港西北山丘上的望海鏡，〈不靠岸的船〉d18a | 1080×720 WebP，不透明 | 185184 | `301b594208891d3d5ed9d61c42dd207a29b599cd52777caf43f535172e9aeec9` | OpenAI ImageGen 原創，ImageMagick 轉檔 |
 | `map/height074/optic/instrument.webp` | 望海鏡與石座，喚名那一頁 | 640×427 WebP，透明背景 | 56592 | `0ad0a4ff4a8f7c4bc4f8e3bd624105f60b3929870a64a9692b9c42f655d7035f` | OpenAI ImageGen 原創，ImageMagick 轉檔 |
-| `map/height074/optic/lenses.webp` | 透鏡小註的手稿 | 960×640 WebP | 40920 | `9093cadb04c38ed6f54dbcbf66cd1ed1ae55e01a09ffa4776434b27a8ff5b058` | OpenAI ImageGen 原創，ImageMagick 轉檔 |
+| `map/height074/optic/lenses.webp` | 透鏡小註的手稿，還沒有接上畫面 | 960×640 WebP | 40920 | `9093cadb04c38ed6f54dbcbf66cd1ed1ae55e01a09ffa4776434b27a8ff5b058` | OpenAI ImageGen 原創，ImageMagick 轉檔 |

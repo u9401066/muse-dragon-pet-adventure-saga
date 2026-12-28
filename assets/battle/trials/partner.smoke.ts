@@ -19,6 +19,15 @@ test('一擊會倒下時先保護，能復名就不必挨打，也不重疊護�
   expect(partner({ ...heavy, stars: 5, team: { ...NEW_TEAM, attuned: ['earth'] } }, foe)).toEqual({ skill: 'combo' });
 });
 
+test('立盾看價錢：平常要兩顆，只有這一擊就會倒下才立；星星不夠就先存，不會卡住', () => {
+  for (const hp of [21, 50, 100]) for (const stars of [0, 1, 2]) for (const turn of [0, 1]) expect(partner({ ...d, hp, stars, turn }, foe)).toBeUndefined();
+  expect([0, 1, 2].map((stars) => partner({ ...d, hp: 20, stars }, foe))).toEqual([undefined, undefined, { skill: 'guard' }]);
+  // 連對三題的加強會還一顆，可是要先付得出兩顆
+  expect(partner({ ...d, hp: 20, stars: 1, chain: 3 }, foe)).toBeUndefined();
+  // 紅牌子時一顆就立得起來
+  expect([0, 1].map((stars) => partner({ ...heavy, stars }, foe))).toEqual([undefined, { skill: 'guard' }]);
+});
+
 test('蓄力時吐完龍息，答對一題就來得及立盾。只剩一星又半血，就先立盾', () => {
   expect(partner(charge, foe)).toEqual({ skill: 'breath', air: 'fire' });
   const ready = answer(cast(charge, 'breath', foe).next, true, { difficulty: 1 }, foe, 0).next;
@@ -51,7 +60,7 @@ test('所有回合只用已學招式。兩次預告相同，沒有重複結算�
     expect(partner(before, foe)).toEqual(plan);
     expect(before).toEqual(old);
     if (!plan) continue;
-    expect(canUse(before, plan.skill)).toBe(true);
+    expect(canUse(before, plan.skill, foe)).toBe(true);
     const { next } = cast(before, plan.skill, foe, plan.skill === 'breath' ? plan.air : undefined);
     expect(next).not.toBe(before);
     expect([next.turn, next.answered]).toEqual([turn, before.answered]);

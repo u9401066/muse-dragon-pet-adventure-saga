@@ -5,7 +5,7 @@ import instrument from '../../assets/map/height074/optic/instrument.webp';
 import { Plate } from './Plate.tsx';
 
 // 手札重演不授予進度。任務可另外傳入真正的喚名結果，只有成功才讓鏡面回暖。
-export function LookoutGlass({ named, onCall }: { named: boolean; onCall: () => void }) {
+export function LookoutGlass({ named, onCall }: { named: boolean; /** 沒給就不畫「喚名」，由外面放 */ onCall?: () => void }) {
   const [centered, center] = useState(false);
   const [zoom, magnify] = useState(false), round = useId();
   const near = named && zoom;
@@ -14,7 +14,7 @@ export function LookoutGlass({ named, onCall }: { named: boolean; onCall: () => 
     : !lamp ? '怎麼只剩下海？把銅環轉回去，先找塔。'
     : near ? '海霧散開了一會兒。燈沒亮。燈旁站著一個人，一動也不動。'
     : centered ? '塔在正中間了。再轉一格試試看。'
-    : '銅環暖了。鏡片上的霧自己散了，海上的霧還在。右邊有座塔！';
+    : '銅環暖了，鏡片清楚了。很遠很遠的海上，還飄著一點霧。右邊有座塔！';
   const button = { minHeight: 44, padding: '6px 12px', font: 'inherit', flex: '1 1 auto' };
   return <section>
     <svg viewBox="0 0 300 176" role="img" aria-label={message} style={{width:'100%',display:'block'}}>
@@ -23,14 +23,16 @@ export function LookoutGlass({ named, onCall }: { named: boolean; onCall: () => 
       <clipPath id={round}><circle r="78"/></clipPath>
       <svg x="72" y="10" width="156" height="156" viewBox="-78 -78 156 156"><g clipPath={`url(#${round})`}>
         <rect x="-78" y="-78" width="156" height="156" fill="#c9dedb"/>
-        <rect x="-78" y="11" width="156" height="70" fill="#517981"/>
-        <path d="M-74 26h29m68 30h23m-60-12h47m-80 0h10m73-18h50" stroke="#c0d9d4"/>
-        {lamp && <g transform={`translate(${centered ? 0 : 46} 0) scale(${near ? 4 : 1})`}>
-          <path d="M-8 16L-5-6H5L8 16" fill="#a28160"/>
-          <path d="M-5-6V-12H5V-6Z" fill="#f9ecd1"/>
-          <path d="M-7-12L0-16L7-12ZM-7-6H7" fill="#734637" stroke="#614429"/>
-          <circle cy="-9" r="1.8" fill="#616e6c"/>
-          <g fill="#2a3634"><circle cx="3.2" cy="-10" r=".55"/><path d="M2.8-9.45H3.6L4.1-7.5H3.72L3.8-6H3.34L3.2-7.3L3.06-6H2.6L2.68-7.5H2.3Z"/></g>
+        {/* 放大到 64 倍，鏡筒裡只裝得下塔頂，看不到海面 */}
+        {!(near && lamp) && <><rect x="-78" y="11" width="156" height="70" fill="#517981"/>
+          <path d="M-74 26h29m68 30h23m-60-12h47m-80 0h10m73-18h50" stroke="#c0d9d4"/></>}
+        {/* 塔又高又細，像一根針（d19 蒂莉說的） */}
+        {lamp && <g transform={near ? 'translate(0 156) scale(4)' : `translate(${centered ? 0 : 46} 0)`}>
+          <path d="M-3.4 16L-2.8-38H2.8L3.4 16" fill="#a28160"/>
+          <path d="M-4-38V-44.5H4V-38Z" fill="#f9ecd1"/>
+          <path d="M-5-44.5L0-50L5-44.5ZM-5-38H5" fill="#734637" stroke="#614429" strokeWidth=".6"/>
+          <circle cx="-1.2" cy="-40.9" r="1.7" fill="#616e6c"/><path d="M-1.2-39.2V-38" stroke="#614429" strokeWidth=".6"/>
+          <g fill="#2a3634" transform="translate(-.8 -32.1)"><circle cx="3.2" cy="-10" r=".55"/><path d="M2.8-9.45H3.6L4.1-7.5H3.72L3.8-6H3.34L3.2-7.3L3.06-6H2.6L2.68-7.5H2.3Z"/></g>
         </g>}
         <path d="M-80 8Q-35-8-2 9T80 6V24Q30 28 10 19T-80 22Z" fill="#e1eee8" opacity=".74"/>
         <rect key={named?"clear":"mist"} x="-78" y="-78" width="156" height="156" fill="#eff1e4" opacity={named?0:.94}
@@ -41,7 +43,7 @@ export function LookoutGlass({ named, onCall }: { named: boolean; onCall: () => 
     </svg>
     <p aria-live="polite">{message}</p>
     <div style={{display:'flex',gap:8,flexWrap:'wrap'}}>
-      {!named ? <button type="button" style={button} onClick={()=>{center(false);magnify(false);onCall();}}>喚名</button>
+      {!named ? onCall && <button type="button" style={button} onClick={()=>{center(false);magnify(false);onCall();}}>喚名</button>
       : <>
         {!zoom && !centered && <button type="button" style={button} onClick={()=>center(true)}>對準塔</button>}
         <button type="button" style={button} onClick={()=>magnify(!zoom)}>{zoom?'轉回 16 倍':'轉到 64 倍'}</button>

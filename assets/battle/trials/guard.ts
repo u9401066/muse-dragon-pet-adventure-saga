@@ -5,7 +5,7 @@
 import { KIDS, seeded } from '../../../scripts/balance.ts';
 import { ASSUME, PLAYS, runAll, stopsOf } from '../../../scripts/pace.ts';
 import type { Foe } from '../../../src/content/schema.ts';
-import { answer, canUse, cast, COST, FRESH, intentOf, newDuel, timeout, type Duel, type Team } from '../../../src/engine/duel.ts';
+import { answer, canUse, cast, costOf, FRESH, intentOf, newDuel, timeout, type Duel, type Team } from '../../../src/engine/duel.ts';
 import { versesOf } from '../../../src/engine/growth.ts';
 import { teamFor } from '../../../src/ui/useBattle.ts';
 import { partner } from './partner.ts';
@@ -14,9 +14,9 @@ const ROUNDS = 120;
 interface Case { foe: Foe; team: Team; verses: number; grade: number }
 type Price = (d: Duel, foe: Foe) => number;
 type Way = (d: Duel, foe: Foe, guard: (d: Duel) => Duel) => Duel;
-/** 立盾的價錢：從前、現在，和一個還沒採用的建議 */
-const PRICES: Record<string, Price> = { '2 顆': () => 2, '1 顆': () => 1, '看到預告 1 顆，平常 2 顆': (d, foe) => (intentOf(d.turn, foe.period) === 'attack' ? 2 : 1) };
-const strike = (d: Duel, foe: Foe): Duel => (canUse(d, 'combo') ? cast(d, 'combo', foe).next : canUse(d, 'breath') ? cast(d, 'breath', foe).next : d);
+/** 立盾的價錢：0.6.18 以前、一律 1 顆的那一版，和現在的（引擎真正收的，紅牌子 1 顆、平常 2 顆） */
+const NOW = '平常 2 顆，紅牌子 1 顆', PRICES: Record<string, Price> = { '2 顆': () => 2, '1 顆': () => 1, [NOW]: (d, foe) => costOf(d, 'guard', foe) };
+const strike = (d: Duel, foe: Foe): Duel => (canUse(d, 'combo', foe) ? cast(d, 'combo', foe).next : canUse(d, 'breath', foe) ? cast(d, 'breath', foe).next : d);
 const heavy = (d: Duel, foe: Foe): boolean => d.foeHp > 0 && intentOf(d.turn, foe.period) === 'heavy';
 const WAYS: Record<string, Way> = {
   不立盾: strike,
@@ -24,8 +24,8 @@ const WAYS: Record<string, Way> = {
   每題都立: (d, foe, guard) => strike(guard(d), foe),
   交給夥伴: (d, foe, guard) => { const plan = partner(d, foe); return !plan ? d : plan.skill === 'guard' ? guard(d) : cast(d, plan.skill, foe, plan.skill === 'breath' ? plan.air : undefined).next; },
 };
-/** COST 是 1 顆；要更貴的，先看夠不夠，立好再補扣 */
-const guardAt = (price: Price, foe: Foe) => (d: Duel): Duel => { const more = price(d, foe) - COST.guard; if (d.stars < COST.guard + more) return d; const next = cast(d, 'guard', foe).next; return next === d ? d : { ...next, stars: Math.max(0, next.stars - more) }; };
+/** 換個價錢立盾：先看夠不夠，再把差額補進去，讓引擎照現在的價錢扣，剩下的就跟那個價錢一樣 */
+const guardAt = (price: Price, foe: Foe) => (d: Duel): Duel => { const cost = price(d, foe); if (d.stars < cost) return d; const lent = { ...d, stars: d.stars - cost + costOf(d, 'guard', foe) }, { next } = cast(lent, 'guard', foe); return next === lent ? d : next; };
 
 function fight({ foe, team, verses }: Case, kid: { right: readonly number[]; late: number }, way: Way, price: Price, rnd: () => number): [won: boolean, asked: number] {
   const guard = guardAt(price, foe);
@@ -56,6 +56,8 @@ for (const play of [PLAYS[0], PLAYS[2]]) for (const kid of KIDS) {
   console.log(`\n### ${play.name}・${kid.name}\n\n| 立盾 | 打法 | ${[3, 4, 5, 6, 7].map((g) => (g === 7 ? '國一' : `${g} 年級`)).join(' | ')} |\n|---|---|---:|---:|---:|---:|---:|`);
   for (const [cost, price] of Object.entries(PRICES)) for (const [name, way] of Object.entries(WAYS)) {
     if (name === '不立盾' && cost !== '1 顆') continue;
+    // 夥伴看引擎真正收的價錢才決定要不要立盾，換成別的價錢量不準
+    if (name === '交給夥伴' && price !== PRICES[NOW]) continue;
     const by = new Map<number, [boolean, number][]>([3, 4, 5, 6, 7].map((g) => [g, []]));
     cases.forEach((c, i) => { const rnd = seeded(i * 7919 + 1), log = by.get(c.grade)!; for (let n = 0; n < ROUNDS; n++) log.push(fight(c, kid, way, price, rnd)); });
     console.log(`| ${name === '不立盾' ? '—' : cost} | ${name} | ${[...by].map(([, r]) => `${(mean(r.map(([won]) => (won ? 100 : 0)))).toFixed(1)}%・${mean(r.map(([, n]) => n)).toFixed(1)} 題`).join(' | ')} |`);
