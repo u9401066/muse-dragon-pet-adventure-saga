@@ -43,6 +43,9 @@ export function leaveTraces(zone: Zone, traces: readonly Trace[], busy: Readonly
     for (const t of mine) {
       if (t.on) { const host = out.find((o) => o.id === t.on); if (host) host.left = [...(host.left ?? []), t]; continue; }
       const old = t.replaces ? out.find((o) => o.id === t.replaces) : undefined;
+      // 換掉的是疊在別的東西上的那一件（屋簷下的燕子窩）：留在原來的位置，換成新的
+      const host = t.kind === 'swap' && !old ? out.find((o) => o.left?.some((l) => l.id === t.replaces)) : undefined;
+      if (host) { host.left = host.left!.map((l) => (l.id === t.replaces ? { ...l, id: t.id, sprite: t.sprite ?? l.sprite, art: t.art, name: t.name ?? l.name, talk: t.talk ?? l.talk } : l)); continue; }
       if (t.kind === 'swap') { if (old) Object.assign(old, { ...(t.sprite ? { sprite: artOf(t) } : {}), ...(t.name ? { name: t.name } : {}), ...(t.wall ? { wall: t.wall } : {}), ...(t.talk && !busy.has(old.id) ? { talk: t.talk, later: undefined, changed: true } : {}) }); continue; }
       if (t.kind === 'move' && (!old || busy.has(old.id))) continue;
       const at = t.at!, cells = cellsOf({ at, size: t.size }), taken = new Set(out.filter((o) => o !== old && solid(o)).flatMap(cellsOf));

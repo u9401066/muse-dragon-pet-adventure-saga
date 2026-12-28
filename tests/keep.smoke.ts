@@ -29,11 +29,3 @@ test('臨時出的錯題滿了先放掉最舊的，題庫的題都留著', () =>
   expect(book[1]).toBe('math-g3-gen-add-1-20');
   expect(book.at(-1)).toBe(`math-g3-gen-add-1-${MADE_WRONG + 19}`);
 });
-test('遊戲程式不用舊 iPhone 看不懂的寫法（Safari 16.4 以前沒有往回看的比對）', async () => {
-  const bad: string[] = [];
-  for (const dir of ['src', 'assets']) for await (const f of new Bun.Glob('**/*.{ts,tsx}').scan(dir)) {
-    if (/smoke|(^|\/)ref\/|check|audit/.test(f)) continue;
-    if (/\(\?<[=!]/.test(await Bun.file(`${dir}/${f}`).text())) bad.push(`${dir}/${f}`);
-  }
-  expect(bad).toEqual([]);
-});

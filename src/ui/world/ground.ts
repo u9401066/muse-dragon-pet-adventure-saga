@@ -6,7 +6,7 @@ import { coping, recess, threshold, wallShade } from '../../../assets/map/terrai
 import { deck, interior } from '../../../assets/map/terrain048/wood.ts';
 import { TILE, tileAt } from '../../engine/map.ts';
 import type { Sheetlike } from './board.ts';
-import { canvas, Ink, INK } from './ink.ts';
+import { canvas, Ink, INK, rounded } from './ink.ts';
 
 import { abutment, dirtRoad, gravel } from '../../../assets/map/paths049/soil.ts';
 
@@ -30,9 +30,9 @@ export const drawMaterial = (kind: Material) => canvas(128, 128, 2, (ink) => {
     for (let r = 0; r < rows; r++) for (let c = 0; c < n; c++) {
       const x = c * w + (r % 2) * w * 0.5 + ink.rnd(-1, 1), y = r * h + ink.rnd(-0.8, 0.8), tone = tones[Math.floor(ink.rnd(0, tones.length))]!, k = ink.rnd(0, w * 0.12), hi = ink.rnd(0.25, 0.5);
       wrap(x, y, w + 4, (a, b) => {
-        g.fillStyle = tone; g.beginPath(); g.roundRect(a + 1, b + 1, w - 2 - k, h - 2, round); g.fill();
+        g.fillStyle = tone; g.beginPath(); rounded(g, a + 1, b + 1, w - 2 - k, h - 2, round); g.fill();
         g.strokeStyle = '#fff6da'; g.globalAlpha = hi; g.lineWidth = 1; g.beginPath(); g.moveTo(a + round, b + 2); g.lineTo(a + w - k - round - 1, b + 2); g.stroke();
-        g.strokeStyle = INK; g.globalAlpha = 0.45; g.lineWidth = 0.9; g.beginPath(); g.roundRect(a + 1, b + 1, w - 2 - k, h - 2, round); g.stroke(); g.globalAlpha = 1;
+        g.strokeStyle = INK; g.globalAlpha = 0.45; g.lineWidth = 0.9; g.beginPath(); rounded(g, a + 1, b + 1, w - 2 - k, h - 2, round); g.stroke(); g.globalAlpha = 1;
       });
     }
   };

@@ -159,6 +159,8 @@ const RULES: Rule[] = [
   { pattern: /^(src\/ui\/world\/(ferry|walker|link)|tests\/ferry-motion)/, label: '搭船的動作', tests: ['./tests/ferry-motion.smoke.ts'] },
   { pattern: /^(src\/content\/(questions\/|banks|schema)|data\/(questions\/|curriculum)|tests\/(bank|curriculum))/, label: '題庫數量與課綱', tests: ['./tests/bank.smoke.ts', './tests/curriculum.smoke.ts'] },
   { pattern: /^(src\/(content\/(roads\/|maps\/kingdom|schema)|ui\/(road\/|realm)|engine\/quest)|assets\/maps\/expedition\/|tests\/road)/, label: '走長路', tests: ['./tests/road.smoke.ts'] },
+  { pattern: /^((src|assets)\/.*\.tsx?$|tests\/old-phone)/, label: '舊手機沒有的寫法', tests: ['./tests/old-phone.smoke.ts'] },
+  { pattern: /^(src\/(content\/(maps|quests|traces)\/|engine\/(trace|quest)\.ts|ui\/(sprites|realm|battle-art|content|bundle|world\/(ZoneScene|foe-map|props|figures|survey))\b)|assets\/(gentle\/|map\/(details|traces|town048|ratio048|gestures|folk066|harbor070))|tests\/left-art)/, label: '留下的東西找得到圖', tests: ['./tests/left-art.smoke.ts'] },
   // 共用型別/schema 變更：受影響模組全部（仍不跑無關模組）
   { pattern: /^(package\.json|tsconfig\.json)$/, label: '共用設定', tests: ['./tests/engine.smoke.ts', './tests/save.smoke.ts'] },
 ];

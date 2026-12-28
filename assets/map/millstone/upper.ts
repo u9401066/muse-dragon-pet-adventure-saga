@@ -1,3 +1,4 @@
+import { rounded } from '../../../src/ui/world/ink.ts';
 import type { Zone } from '../../../src/content/schema.ts';
 import { TILE } from '../../../src/engine/map.ts';
 
@@ -39,7 +40,7 @@ function pass(g: Paint) {
     g.fillStyle='#2d1e134d'; g.beginPath();g.ellipse(u+3,v+2,10,4,.2,0,2*Math.PI);g.fill();
     const stone=g.createLinearGradient(u-6,v-6,u+6,v+4);
     stone.addColorStop(0,'#e9d0a3'); stone.addColorStop(.4,'#a5947c'); stone.addColorStop(1,'#554638');
-    g.fillStyle=stone;g.beginPath();g.roundRect(u-6,v-9,12,11,3);g.fill();
+    g.fillStyle=stone;g.beginPath();rounded(g,u-6,v-9,12,11,3);g.fill();
     g.fillStyle='#e4d6b4';g.fillRect(u-5,v-8,9,2);
   }
 }
