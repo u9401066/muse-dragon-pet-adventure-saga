@@ -58,19 +58,22 @@ export function useArt(src: string): string | undefined {
   }, [src]);
   return url;
 }
-function Art({ src, layer }: { src: string; layer: string }) {
+function Art({ src, layer, onLoad }: { src: string; layer: string; onLoad?: (() => void) | undefined }) {
   const url = useArt(src), [again, setAgain] = useState(0);
-  return url ? <img key={again} className={layer} src={url} alt="" onError={() => { if (again < 5) setTimeout(() => setAgain(again + 1), 1500 * (again + 1)); }} /> : null;
+  return url ? <img key={again} className={layer} src={url} alt="" onLoad={onLoad} onError={() => { if (again < 5) setTimeout(() => setAgain(again + 1), 1500 * (again + 1)); }} /> : null;
 }
 
 const reduced = still;
-export function Cover() {
+/** onDrawn：封面的每一層圖都到了，網路空出來了 */
+export function Cover({ onDrawn }: { onDrawn?: () => void }) {
+  const drawn = useRef(new Set<string>());
   const [still] = useState(() => reduced() || !window.CSS?.supports('animation-name', 'cover-push'));
-  const there = useArt(still ? flat : sky);
+  const there = useArt(still ? flat : sky), layers = still ? 1 : Object.keys(COVER).length;
+  const came = (layer: string) => { if (drawn.current.has(layer)) return; if (drawn.current.add(layer).size === layers) onDrawn?.(); };
   return <div className="jacket" aria-hidden="true">
     {!there && <p className="on-the-way">封面的圖還在路上……</p>}
-    {still ? <Art src={flat} layer="flat" /> : <>
-      {Object.entries(COVER).map(([layer, src]) => <Art key={layer} src={src} layer={layer} />)}
+    {still ? <Art src={flat} layer="flat" onLoad={() => came('flat')} /> : <>
+      {Object.entries(COVER).map(([layer, src]) => <Art key={layer} src={src} layer={layer} onLoad={() => came(layer)} />)}
       {[12, 59, 83].map((x, i) => <i key={x} style={{ left: `${x}%`, animationDelay: `-${i * 4}s` }} />)}
     </>}
   </div>;

@@ -4,11 +4,11 @@ import { readFileSync, statSync } from 'node:fs';
 export const WEIGHT_FILE = 'dist/weight.json';
 const KB = 1024;
 /**
- * 不可再變大的上限：首頁＋主程式＋樣式＋封面用到的兩種字型，照實際送出去的大小（程式和樣式會壓縮）。封面的圖約 1.2 MB 不算在內。
- * 2026-12-28 小字型移出樣式檔以後量到 3760 KB。
+ * 不可再變大的上限：首頁＋主程式＋樣式＋封面用到的小字型，照實際送出去的大小（程式和樣式會壓縮）。封面的圖約 1.2 MB 不算在內。
+ * 2026-12-28 封面改用小字型，整套等封面好了才在背後抓：從 3760 KB 降到 2047 KB。
  * 超過時先看最大的幾塊，能走到才下載的就拆出去；真的非變大不可，改這個數字並在提交訊息寫原因。不可以拿圖片畫質來換。
  */
-export const CEILING = 3950 * KB;
+export const CEILING = 2200 * KB;
 
 export interface Weight { /** 首頁＋主程式＋樣式＋封面字型，實際送出去的位元組 */ first: number; parts: Record<string, number>; /** 主程式裡最大的幾塊，壓縮前 */ biggest: [name: string, bytes: number][]; lines: string[] }
 /** 檔案歸到哪一塊：套件看名字，內容看檔名，其他看資料夾 */
@@ -16,7 +16,7 @@ export const blockOf = (file: string): string => /node_modules\/((?:@[^/]+\/)?[^
 interface Meta { outputs: Record<string, { inputs: Record<string, { bytesInOutput: number }> }> }
 
 export function weigh(dir: string, js: string, css: string, meta: unknown): Weight {
-  const zipped = (f: string) => Bun.gzipSync(readFileSync(`${dir}/${f}`)).length, parts = { 'index.html': zipped('index.html'), 主程式: zipped(js), 樣式: zipped(css), 字型: [...new Bun.Glob('img/{kai,round}-game-*.woff2').scanSync(dir)].reduce((n, f) => n + statSync(`${dir}/${f}`).size, 0) };
+  const zipped = (f: string) => Bun.gzipSync(readFileSync(`${dir}/${f}`)).length, parts = { 'index.html': zipped('index.html'), 主程式: zipped(js), 樣式: zipped(css), 字型: [...new Bun.Glob('img/{kai-cover,round-cover,round-fix,blank-game}-*.woff2').scanSync(dir)].reduce((n, f) => n + statSync(`${dir}/${f}`).size, 0) };
   const first = Object.values(parts).reduce((n, b) => n + b, 0), blocks = new Map<string, number>();
   const { outputs } = (typeof meta === 'string' ? JSON.parse(meta) : meta) as Meta;
   const main = Object.entries(outputs).find(([f]) => f.endsWith(js))?.[1].inputs ?? {};

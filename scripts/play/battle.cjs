@@ -95,8 +95,8 @@ async function play(browser, id) {
   };
   /** 走到開場；路上影子的開場是「迎戰」那一張 */
   const enter = async () => {
-    // 動手題隨機排在第 2、3、5 題；檢查時固定排在第 2 題，才不會沒遇到就打完
-    if (kind.hands) await p.evaluate(() => { window.realRandom ??= Math.random; Math.random = () => 0.0001; });
+    // 動手題隨機排在第 2、3、5 題；檢查時讓它一定排在前面，才不會沒遇到就打完。不可以固定成同一個數：引擎的圖檔編號也用亂數，會撞在一起
+    if (kind.hands) await p.evaluate(() => { window.realRandom ??= Math.random; Math.random = () => window.realRandom() * 0.33; });
     await kind.enter(k); await (kind.road ? k.b('迎戰') : k.open()).waitFor(); await k.wait(300);
     if (kind.hands) await p.evaluate(() => { Math.random = window.realRandom; });
   };
@@ -131,7 +131,7 @@ async function play(browser, id) {
       else if (await onward.count()) await next(); else await k.wait(300);
     }
   };
-  const quit = async name => { await k.b('離開・重來').click(); await k.b(name).click(); await k.wait(900); };
+  const quit = async name => { await k.b('離開・重來').click(); await k.b(name).click(); await k.wait(900); /* 失名者會飄來飄去，等按鈕回來 */ for (let i = 0; i < 12 && !await fighting() && !await kind.back(k).catch(() => false); i++) await k.wait(500); };
   const clean = s => s.progress.ember && same(s.progress.losses, {}) && s.inventory.find(i => i.item === 'proof-slip')?.count === 2;
 
   console.log(kind.name);

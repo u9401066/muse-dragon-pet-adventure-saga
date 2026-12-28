@@ -32,7 +32,7 @@
     {"art":"ridge/empty-b","at":[6,30],"flip":true},
     {"art":"ridge/front-a","at":[9,30]},
     {"art":"ridge/field-c","at":[25,29]},
-    {"art":"ridge/field-b","at":[29,29]}
+    {"art":"ridge/field-a","at":[29,29]}
   ],
   "folk": [
     {"look":"flax","at":[22,8],"path":[[25,8]]},

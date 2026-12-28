@@ -60,6 +60,7 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 | 8 | 北倉鎮：先交 `mine-mouth` 和 `granary-row` 兩張看風格 | 下面〈0.7.0 北倉鎮〉 | |
 | 9 | 國一插圖 `m7-old-pen--b01` 修改 | [`scene-list.md`](scene-list.md) | 人物、城牆、麥田都很好，請保留。只改遠方：現在的白一直鋪到天邊，看起來像海。文字是第三道田埂外面有**兩間屋子大的一塊**平平的白，四周釘了木樁、拉了繩子，再遠還是綠色的田 |
 | 10 | 〈0.6.14 物品圖〉國一 104 件、〈0.6.13 國一支線〉 | 下面兩段 | 有空的 subagent 可以先做，不必等前面 |
+| 11 | **一張沒有積水的旱田**：`ridge/field-d` | [`street-art-list.md`](street-art-list.md)「每區 20 張」的 `field` | 給七井用，那裡很缺水，種不了水稻。照 `field-a` 的大小和石頭駁坎，土是乾的，土溝裡不要有水、不要反光，也不要秧苗和稻捆。現在先借 `field-a`，它的土溝裡有積水 |
 
 第 4 項的 13 張：`q3-forty-baskets--t01`、`q3-stone-says-thanks--t01`、`q4-crooked-boat-eyes--t01`、`q4-one-step-more--t01`（還有 `t02`、`k02`、`r02`）、`q3-hole-in-the-roof--t01`、`q3-board-in-the-wall--t01`、`q4-borrowed-embers--t01`、`q5-numbers-on-the-post--t01`、`q6-hammer-clapping--t01`、`q6-what-stones-did--t01`。
 

@@ -41,6 +41,8 @@ const RULES: Rule[] = [
   { pattern: /^(src\/engine\/(loregen|gen[.-])|tests\/loregen|src\/content\/knowledge|data\/knowledge\/)/, label: '知識卡出題', tests: ['./tests/loregen.smoke.ts'] },
   { pattern: /^(src\/(content\/|ui\/(Parents|ForParents|Title|Report))|scripts\/(pace|plan|novel|volume)\.ts|data\/curriculum)/, label: '給家長的說明', tests: ['./tests/parents.smoke.ts'] },
   { pattern: /^(src\/(content|engine)|data\/(questions|knowledge)|scripts\/fonts|src\/ui\/fonts)\//, label: '字型', tests: ['./tests/font.smoke.ts'] },
+  // 封面、提示、設定和開頭那幾頁的字，小字型都要有（scripts/fonts/cover-text.ts 的 SCREENS）
+  { pattern: /^(src\/(ui\/|save\/carry|engine\/growth|content\/(maps\/|story\/ch-g0-))|assets\/(gentle\/Control|map\/daylight\/SkyChoice|runtime\/(steady|media))|scripts\/(boot|weight|fonts\/)|tests\/cover-font)/, label: '封面的小字型', tests: ['./tests/cover-font.smoke.ts'] },
   // 動手題沿用各科的句型與字詞表，戰鬥抽題也要確認沒有混進來
   { pattern: /^(src\/engine\/(hands|gen\.ts|made|mathgen|chinesegen-(words|lines)|englishgen-(core|words))|src\/save\/(actions|server)|src\/ui\/(Hands|Practice|content)|data\/knowledge\/|tests\/hands)/, label: '動手題', tests: ['./tests/hands.smoke.ts'] },
   { pattern: /^(src\/content\/(foes|gear|items|shops|finds|sets|hearts|plots|mends|crossings|goods\/|quests\/|story\/|roads\/|maps\/kingdom)|src\/engine\/(battle|breath|bridges|duel|foe|gear|growth|hearts|mends|reach|realm|skilltree)\.ts|src\/save\/actions|src\/ui\/flow|assets\/battle\/encounters\/road|assets\/maps\/ways070\/visits|docs\/(pace\.md|quests-g7)|scripts\/(pace|balance|novel|volume)|tests\/pace)/, label: '全書步調', tests: ['./tests/pace.smoke.ts'] },

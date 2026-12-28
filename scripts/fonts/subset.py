@@ -1,4 +1,4 @@
-"""把芫荽縮成遊戲用得到的字（劇本、地圖、介面、題庫、出題程式與知識卡）。新增劇本後要重跑。
+"""把芫荽縮成遊戲用得到的字（劇本、地圖、介面、題庫、出題程式與知識卡）。新增劇本後要重跑，接著重跑封面小字型（cover.py）。
 
 用法：uv run --no-project --with fonttools --with brotli python scripts/fonts/subset.py <Iansui-Regular.ttf>
 芫荽的字形貼近教育部標準字體，孩子看到的「為、真」和課本一致；不要換回舊字形的字型。

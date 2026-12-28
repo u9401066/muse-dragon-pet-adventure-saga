@@ -6,6 +6,7 @@ GoRound.ttf（昭源環方，可變字重）、ChenYu.ttf（辰宇落雁體）�
 下載：Google Fonts 的 huninn、chirongoroundtc、notoseriftc、notosansrunic、uncialantiqua、unifrakturmaguntia、greatvibes、quintessential
 （https://github.com/google/fonts/tree/main/ofl ），正風毛筆 https://github.com/max32002/masafont ，
 霞鶩篆書 https://github.com/lxgw/LxgwSeal ，辰宇落雁體 https://github.com/Chenyu-otf/chenyuluoyan_thin 。來源與授權見 CREDITS.md，授權全文在 src/ui/fonts/licenses/。新增標題或真名以後要重跑；漏掉的字會退回芫荽。
+重做粉圓（round-game、round-fix）以後，要接著重跑封面小字型（cover.py）。
 """
 import json
 import re

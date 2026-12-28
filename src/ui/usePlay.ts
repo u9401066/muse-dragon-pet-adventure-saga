@@ -17,6 +17,7 @@ import { useAmbience } from './useAmbience.ts';
 import { useBattle } from './useBattle.ts';
 import { changeover } from './edition.ts';
 import { useRenewed } from './Renewed.tsx';
+import { fontsReady } from './typeface.ts';
 import { useNotice } from './useNotice.ts';
 import { useShelf } from './useShelf.ts';
 import { useStory } from './useStory.ts';
@@ -58,14 +59,16 @@ export function usePlay(given: Backend | undefined) {
   useAmbience({ walk, save, overlay, stand });
   const cover = coverOf({ shelf, notice, walk, trip, resume, show }), pages = pagesOf({ shelf, walk, trip, overlay, show });
   /** 翻開電子小說。閱讀器另外一包，按了才下載 */
-  const novel = (back?: Tab) => ready(openNovel, () => show({ kind: 'novel', ...(back && { back }) }));
-  const truth = (who: Reader, back?: Tab) => ready(openTruth, () => show({ kind: 'truth', who, ...(back && { back }) }));
+  const novel = (back?: Tab) => ready(() => Promise.all([openNovel(), fontsReady()]), () => show({ kind: 'novel', ...(back && { back }) }));
+  const truth = (who: Reader, back?: Tab) => ready(() => Promise.all([openTruth(), fontsReady()]), () => show({ kind: 'truth', who, ...(back && { back }) }));
+  /** 封面上字比較多的頁（學科練習、製作群、給家長的說明）：等整套字型再翻 */
+  const lettered = (then: () => void) => ready(fontsReady, then);
   /** 書只放在記憶體裡，重新打開就會不見。還沒開書、書架也是空的，就沒有東西會不見 */
   const risky = shelf.backend?.where === 'none' && (!!book.current || !!shelf.slots?.some(Boolean));
   const seen = useRenewed(walk.where === 'title' ? 'title' : walk.where === 'zone' && trip.free ? zone.id : '');
   /** 換上新的一版：先把站的地方和進度存好 */
   const renew = () => { trip.mark(); return changeover(risky, book.current && (() => book.current!.saveNow())); };
   const edition = { fresh: seen.fresh && !risky, later: seen.later, risky, renew };
-  return { edition, shelf, notice, walk, trip, story, battle, cover, pages, aims, novel, truth, overlay, show };
+  return { edition, shelf, notice, walk, trip, story, battle, cover, pages, aims, novel, truth, lettered, overlay, show };
 }
 export type Play = ReturnType<typeof usePlay>;

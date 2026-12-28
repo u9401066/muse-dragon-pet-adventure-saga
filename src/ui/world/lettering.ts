@@ -1,5 +1,6 @@
 import type Phaser from 'phaser';
 import { fixedCanvas } from '../../../assets/map/kingdom048/edge.ts';
+import { redoLater } from '../typeface.ts';
 
 /** Canvas 不會跟著 CSS 的字型載入重畫。地名用芫荽，小標籤跟介面。 */
 const fallback = { kai: "'Kai Game', 'BiauKai', 'DFKai-SB', serif", sans: "'Round Game', system-ui, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" };
@@ -12,6 +13,9 @@ export function mapFont(role: keyof typeof fallback) {
 export function lettered<T extends Phaser.GameObjects.Text>(label: T): T {
   if (typeof document === 'undefined' || !document.fonts) return label;
   const { fontStyle, fontSize, fontFamily } = label.style;
+  // 整套字型還沒到，先用手機的字型寫；到了再換成該有的那一種
+  const role = fontFamily === mapFont('sans') ? 'sans' : 'kai';
+  if (redoLater(() => label.active, () => label.setFontFamily(mapFont(role)))) return label;
   const font = `${fontStyle} ${fontSize} ${fontFamily}`.trim();
   if (!document.fonts.check(font, label.text)) {
     void document.fonts.load(font, label.text).then(() => {
@@ -25,7 +29,8 @@ export function lettered<T extends Phaser.GameObjects.Text>(label: T): T {
 const missing = new WeakMap<HTMLCanvasElement, string>();
 export function mapInk(g: CanvasRenderingContext2D, size: number, text: string) {
   g.font = `700 ${size}px ${mapFont('kai')}`;
-  if (typeof document !== 'undefined' && document.fonts && !document.fonts.check(g.font, text)) {
+  // data-fonts：整套字型還沒到，寫的是手機的字型。瀏覽器會說「已經有了」，所以自己記
+  if (typeof document !== 'undefined' && document.fonts && (document.documentElement.dataset.fonts || !document.fonts.check(g.font, text))) {
     missing.set(g.canvas, (missing.get(g.canvas) ?? '') + text);
   }
 }
@@ -37,8 +42,9 @@ export function inkedCanvas(textures: Phaser.Textures.TextureManager, key: strin
   const text = missing.get(original);
   if (!text) return;
   const texture = textures.get(key);
-  void document.fonts.load(`700 16px ${mapFont('kai')}`, text).then(() => {
-    if (!textures.exists(key) || textures.get(key) !== texture) return;
+  const alive = () => textures.exists(key) && textures.get(key) === texture;
+  const repaint = () => {
+    if (!alive()) return;
     const g = canvas.getContext('2d')!;
     g.save();
     g.resetTransform();
@@ -46,5 +52,6 @@ export function inkedCanvas(textures: Phaser.Textures.TextureManager, key: strin
     g.drawImage(redraw(), 0, 0);
     g.restore();
     texture.source[0]!.update();
-  }, () => { /* 離線保留原圖 */ });
+  };
+  if (!redoLater(alive, repaint)) void document.fonts.load(`700 16px ${mapFont('kai')}`, text).then(repaint, () => { /* 離線保留原圖 */ });
 }

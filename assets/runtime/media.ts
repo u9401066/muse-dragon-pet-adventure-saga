@@ -9,11 +9,15 @@ type Device = { deviceMemory?: number; connection?: Network; onLine?: boolean };
 const device = (): Device => typeof navigator === 'undefined' ? {} : navigator as Device;
 const ticker = () => performance.now();
 
+/** 一定會用到的東西，網路慢也先抓；只有省流量、斷線和切到背景時不抓。 */
+export const mayFetch = (d: Device = device()): boolean =>
+  d.onLine !== false && !d.connection?.saveData && (typeof document === 'undefined' || !document.hidden);
+
 /** 只預取實際走進去的岔路，避免省流量模式、背景分頁和網路不佳時搶走頻寬。 */
 export function canWarm(d: Device = device()) {
   const c = d.connection;
-  return d.onLine !== false && !c?.saveData && !['slow-2g', '2g', '3g'].includes(c?.effectiveType ?? '')
-    && (c?.downlink ?? Infinity) >= 2 && (typeof document === 'undefined' || !document.hidden);
+  return mayFetch(d) && !['slow-2g', '2g', '3g'].includes(c?.effectiveType ?? '')
+    && (c?.downlink ?? Infinity) >= 2;
 }
 
 class Shelf {
