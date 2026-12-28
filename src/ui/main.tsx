@@ -5,6 +5,7 @@ import { App } from './App.tsx';
 import { watchMishaps } from './mishaps.ts';
 import { Safe } from './Safe.tsx';
 import { watchFonts } from './typeface.ts';
+import { lane, openWorld } from './world-door.ts';
 import type { Play } from './usePlay.ts';
 import { trial } from './world/link.ts';
 import '../../assets/ui/controls.ts';
@@ -31,7 +32,9 @@ function hostBackend(): Backend | undefined {
 
 trackViewport(window);
 watchMishaps();
-watchFonts();
+// 封面一畫出來就抓遊戲世界，小字型排在它後面；抓不到由 useWalk.ts 說
+void openWorld().catch(() => undefined);
+watchFonts(lane());
 const root = createRoot(document.getElementById('root')!);
 const start = () => root.render(<Safe><App backend={hostBackend()} /></Safe>);
 // 檢查面板另外一包，網址加上 ?debug=1 才下載；平常的網址完全沒有它

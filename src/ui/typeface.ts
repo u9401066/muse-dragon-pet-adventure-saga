@@ -22,6 +22,9 @@ const page = () => (typeof document !== 'undefined' && document.fonts && typeof 
 let job: Promise<boolean> | null = null, here = false, bare = true, tired = false, wanted = false;
 let arrive = (): void => undefined;
 const arrived = new Promise<void>((ok) => { arrive = ok; });
+let dressed = (): void => undefined;
+/** 封面小字型的事了結了：到了，或確定抓不到。會佔住畫面的備料等它，封面的字才不會晚換 */
+export const smallFonts = new Promise<void>((ok) => { dressed = ok; });
 const show = (): void => {
   const root = page()?.documentElement;
   if (!root) return;
@@ -30,14 +33,14 @@ const show = (): void => {
 /** 網路回來、分頁又打開時，還沒拿到就再抓。省流量、斷線或切到背景時不抓 */
 const resume = (): void => { if (wanted && !here && mayFetch()) void wholeFonts(); };
 
-/** 遊戲畫出來以前叫一次 */
-export function watchFonts(): void {
+/** 遊戲畫出來以前叫一次。turn：等它好了才抓小字型，先把網路讓給遊戲世界（world-door.ts）。等的時候整頁用手機的字型 */
+export function watchFonts(turn: Promise<void> = Promise.resolve()): void {
   const doc = page();
-  if (!doc) return;
+  if (!doc) return dressed();
   show();
   window.addEventListener('online', resume); doc.addEventListener('visibilitychange', resume);
-  void Promise.all(SMALL.map(async ([name, text]) => { if (!(await doc.fonts.load(`16px '${name}'`, text)).length) throw new Error(`沒有 ${name} 的小字型`); }))
-    .then(() => { bare = false; show(); }, (e: unknown) => console.warn('封面的字型沒有到', e));
+  void turn.then(() => Promise.all(SMALL.map(async ([name, text]) => { if (!(await doc.fonts.load(`16px '${name}'`, text)).length) throw new Error(`沒有 ${name} 的小字型`); })))
+    .then(() => { bare = false; show(); }, (e: unknown) => console.warn('封面的字型沒有到', e)).then(dressed);
 }
 
 /** 地圖上等著換字的標籤和貼圖 */

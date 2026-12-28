@@ -2,8 +2,8 @@
 import { expect, test } from 'bun:test';
 import '../src/ui/packs-all.ts';
 import { chapters } from '../src/content/catalog.ts';
-import { quests } from '../src/ui/content.ts';
-import { actTitle, acts, told } from '../src/ui/saga.ts';
+import { acts, quests } from '../src/ui/content.ts';
+import { actTitle, told } from '../src/ui/saga.ts';
 import { defaultSave } from '../src/save/types.ts';
 
 const main = [...chapters.map((c) => c.id), ...quests.filter((q) => q.thread === 'main').map((q) => q.questId)];

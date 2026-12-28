@@ -2,10 +2,11 @@
  * 首頁的 <body>：遊戲程式還沒到之前，先看得到一句話；太慢、抓不到或跑不動，都說得出來（docs/packs.md「一打開」）。
  * START 要讓很舊的瀏覽器也跑得動：只用最早就有的寫法，不用 =>、let、const 和樣板字串。
  */
+import { patience } from '../assets/runtime/steady.ts';
 import { SLOTS } from '../src/ui/storage.ts';
 
 /** 幾毫秒後說「還在下載」；再等這麼久還沒好，就多給一顆「再試一次」 */
-export const SLOW = 10_000, LONG = 60_000;
+export const SLOW = 10_000, LONG = patience.long;
 export const SAY = {
   open: '翻開書頁……',
   slow: '還在下載，網路比較慢。請再等一下。',

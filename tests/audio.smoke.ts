@@ -67,6 +67,24 @@ describe('edge：沒有聲音裝置', () => {
   });
 });
 
+test('混音臺在封面先備好：沒點過畫面以前不出聲，點下去那一刻就叫醒；關了聲音的不備', async () => {
+  const g = globalThis as Record<string, unknown>, was = { AudioContext: g.AudioContext, document: g.document }, calls: string[] = [];
+  /** 什麼都接得住的假音源 */
+  const any = (more: object = {}): object => new Proxy(Object.assign(() => undefined, more), { get: (o, k) => (k in more ? (more as Record<PropertyKey, unknown>)[k] : k === 'then' ? undefined : k === Symbol.toPrimitive ? () => 0 : any()), set: () => true, apply: () => any({ getChannelData: () => new Float32Array(8) }) });
+  let made = 0;
+  g.AudioContext = function () { made++; const ctx = { state: 'suspended', currentTime: 0, sampleRate: 100, suspend: async () => { calls.push('停'); }, resume: async () => { calls.push('醒'); ctx.state = 'running'; } }; return any(ctx); };
+  g.document = { hidden: false, addEventListener() {} };
+  try {
+    const Sound = sound.constructor as new () => typeof sound, one = new Sound(), off = new Sound();
+    off.on = false; off.prepare(); expect(made).toBe(0);
+    one.music('road'); one.prepare(); one.prepare();
+    expect([made, one.voices, ...calls]).toEqual([1, 0, '停']);
+    one.unlock(); expect(calls).toEqual(['停', '醒']); // 同一拍就叫醒，晚了手機不准
+    expect(made).toBe(1); one.enable(false); await new Promise((ok) => setTimeout(ok, 5));
+    expect(one.voices).toBe(0);
+  } finally { for (const [k, v] of Object.entries(was)) if (v === undefined) delete g[k]; else g[k] = v; }
+});
+
 test('野外聲音：從林地走到溪邊，進入戰鬥、開面板與離場都收回音源', () => {
   const r = new Realm(kingdom, shape as unknown as Shape, terrain);
   const events = new EventEmitter();

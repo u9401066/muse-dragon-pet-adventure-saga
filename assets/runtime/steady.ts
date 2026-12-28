@@ -2,11 +2,18 @@
  * 不怕斷線的下載：一段時間完全沒有新資料就放棄這一次，隔一下再試。
  * 只要資料還在進來，慢也不會被中斷；找不到檔案（404）再試也沒有用，直接回報。
  */
-export const patience = { tries: 4, stall: 12_000, wait: 500 };
+export const patience = { tries: 4, stall: 12_000, wait: 500, /** 有的下載停住了不會自己放棄（src/ui/part.ts），等這麼久就讓人自己選 */ long: 60_000 };
 /** 檔案不在網站上，再試也沒有用 */
 export class Gone extends Error {}
 /** 收到了，內容卻讀不懂：不是連不上 */
 export class Unread extends Error {}
+/** 停在半路，沒有成功也沒有失敗 */
+export class Stalled extends Error {}
+/** 最多等這麼久。下載本身不會停，之後到了還是有用 */
+export async function within<T>(job: Promise<T>, ms: number, say = '太久沒有回應'): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try { return await Promise.race([job, new Promise<never>((_, no) => { timer = setTimeout(() => no(new Stalled(say)), ms); })]); } finally { clearTimeout(timer); }
+}
 const rest = (ms: number) => new Promise<void>((ok) => setTimeout(ok, ms));
 
 async function once(url: string, how?: RequestInit): Promise<Blob> {

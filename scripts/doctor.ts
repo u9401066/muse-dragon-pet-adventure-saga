@@ -120,7 +120,7 @@ export function built(dir = 'dist/web'): Finding[] {
 export function heavy(file = `${root}/${WEIGHT_FILE}`): { found: Finding[]; lines: string[] } {
   if (!existsSync(file)) return { found: [], lines: [] };
   const w = JSON.parse(readFileSync(file, 'utf-8')) as Weight, lines = said(w);
-  return { lines, found: w.first > CEILING ? [{ must: true, what: '打開網頁要下載的東西變大了，超過上限', at: lines, fix: '看最大的幾塊，走到才用得到的就拆出去；真的非變大不可，改 scripts/weight.ts 的 CEILING，並在提交訊息寫原因。不可以降低圖片畫質' }] : [] };
+  return { lines, found: [...(w.stray?.length ? [{ must: true, what: '封面用不到的東西混進主程式了，第一次打開會慢好幾秒', at: w.stray, fix: '有檔案直接引用了它們。改成從 src/ui/world-door.ts、src/ui/inside-door.tsx 拿，只要型別就寫 import type' }] : []), ...(w.first > CEILING ? [{ must: true, what: '打開網頁要下載的東西變大了，超過上限', at: lines, fix: '看最大的幾塊，走到才用得到的就拆出去；真的非變大不可，改 scripts/weight.ts 的 CEILING，並在提交訊息寫原因。不可以降低圖片畫質' }] : [])] };
 }
 
 const LIMIT = { ask: 800 * MB, stop: 900 * MB };

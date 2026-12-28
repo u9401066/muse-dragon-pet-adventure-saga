@@ -81,7 +81,7 @@ export function look(play: Play | null): Line[] {
     }
     if (walk.near && !o) out.push(['手邊', walk.near.id]);
     if (notice.wait) out.push(['正在等', notice.wait.why ? plain(notice.wait.why) : '下載中']);
-    if (walk.failed || walk.lost) out.push(['地圖引擎', walk.failed ? '沒有啟動' : '繪圖資源被收走']);
+    if (walk.failed || walk.lost) out.push(['地圖引擎', walk.failed === 'boot' ? '沒有啟動' : walk.failed ? '那一包沒有送到' : '繪圖資源被收走']);
   }
   const m = media.snapshot(), f = (window as Window & { museFrameStats?: () => ReturnType<typeof frameSummary> }).museFrameStats?.();
   out.push(['圖包', m.downloads ? `下載 ${m.downloads}、失敗 ${m.failures}、包裡少圖 ${m.missing}、還在等 ${m.pending}` : '網站版，圖一張一張下載']);

@@ -22,6 +22,7 @@ import { ICON, LIFE } from '../art-list.ts';
 import { BattleImages } from '../../../assets/runtime/capacity/battle.ts';
 import { KingdomScene, type KingdomInit } from './KingdomScene.ts';
 import { attire, emit } from './link.ts';
+import { REHEARSAL, Rehearsal, strikeRehearsal } from './rehearsal.ts';
 import { partySheets, SHEETS, suitSheets, zoneSheets } from './props.ts';
 import { ZoneScene, type ZoneInit } from './ZoneScene.ts';
 
@@ -33,15 +34,6 @@ const casters = new Set(Object.values(towns).flatMap(t =>
 
 /** 進鎮時會拿來畫地面、遠景與影子的圖 */
 const DRAWN = /^(ground-|town-|street-|trace-|vista-|ridge-)/;
-
-/** 封面底下畫一格最小的圖和圖形，讓顯示卡先把著色器編好。封面蓋著，看不到 */
-class Rehearsal extends Phaser.Scene {
-  constructor() { super('rehearsal'); }
-  create(): void {
-    this.add.image(1, 1, '__WHITE').setDisplaySize(1, 1);
-    this.add.graphics().fillStyle(0xffffff, 1).fillCircle(1, 1, 1).lineStyle(1, 0xffffff, 1).strokeCircle(1, 1, 1);
-  }
-}
 
 export class World {
   /** 一個鎮約兩百張圖。一次只抓六張要排三十幾輪，進鎮會從三秒變成六秒 */
@@ -66,7 +58,7 @@ export class World {
   }
   private readonly veil: Veil;
   /** 舊地圖停在這一格，時間全拿去備料，不會因為分段而多等；掀開或換場時自己會醒。減少動態時沒有遮幕，舊畫面照常動到換場為止 */
-  private freeze(): void { if (!still()) this.game.loop.sleep(); }
+  private freeze(): void { this.curtain(); if (!still()) this.game.loop.sleep(); }
   /** 備料出錯就馬上掀開、接著動，不讓孩子對著停住的畫面。已經作廢的那一趟不能去動別趟的遮幕 */
   private async lit(live: Live, work: () => Promise<unknown>): Promise<void> {
     try { await work(); } catch (e) { if (live()) { this.veil.lift(); this.stir(); } throw e; }
@@ -92,6 +84,8 @@ export class World {
     guardLoop(game.loop as unknown as Loop, () => emit('lost'));
     await new Promise<void>((ok) => { if (game.isBooted && game.textures.exists('__WHITE')) ok(); else game.events.once('ready', () => ok()); });
     for (const [key, img] of images) if (img) game.textures.addImage(key, img);
+    // 一批只用一張貼圖，和引擎在手機上的做法一樣。電腦上原本一批最多 16 張，用幾張就是不同的著色器，走到哪裡都可能現編一種
+    if ('renderNodes' in game.renderer) (game.renderer as Phaser.Renderer.WebGL.WebGLRenderer).renderNodes.setMaxParallelTextureUnits(1);
     game.scene.add('kingdom', KingdomScene); game.scene.add('zone', ZoneScene); game.scene.add('battle', BattleScene);
     const world = new World(game, dpr, parent);
     ready(game);
@@ -109,12 +103,13 @@ export class World {
   }
   /** 封面閒著時叫一次。沒有先編好也沒關係，第一次畫大地圖時會現場編 */
   rehearse(): void {
-    const { scene, events } = this.game;
+    const { scene } = this.game;
     if (this.rehearsed || ['kingdom', 'zone', 'battle'].some((k) => scene.isActive(k))) return;
     this.rehearsed = true;
-    scene.add('rehearsal', Rehearsal, true);
-    events.once('postrender', () => scene.remove('rehearsal'));
+    scene.add(REHEARSAL, new Rehearsal(() => this.curtain()), true);
   }
+  /** 先編著色器的場景收掉：編完了，或世界馬上要用 */
+  private curtain(): void { strikeRehearsal(this.game.scene); }
   private rehearsed = false;
   /** 隊伍、動物和地圖圖示。封面用不到，封面好了才在背後先抓；走進地區以前（prepare）再等它們到齊 */
   party(): Promise<unknown> {
@@ -235,7 +230,7 @@ export class World {
    * 先收掉舊場景，才叫醒停住的迴圈。Phaser 一醒來就當場多跑一格：舊的大地圖要是還開著，會把人的位置報回原地，
    * 搭驛馬、落敗回城剛改好的位置就被蓋掉了。這一格沒有場景，在同一段工作裡就會換上新的，看不到空白。
    */
-  private strike(): void { for (const k of ['kingdom', 'zone', 'battle']) this.game.scene.stop(k); this.stir(); }
+  private strike(): void { this.curtain(); for (const k of ['kingdom', 'zone', 'battle']) this.game.scene.stop(k); this.stir(); }
   private only(key: 'kingdom' | 'zone', data: object): void {
     this.strike(); this.drew = still();
     this.battleImages.cancel();

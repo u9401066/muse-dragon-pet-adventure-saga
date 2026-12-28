@@ -43,16 +43,23 @@ test('規則與存檔不碰瀏覽器，Phaser 只出現在 ui/world', () => {
   expect(files.filter((f) => /from ['"]phaser['"]/.test(source.get(f)!) && !f.startsWith('src/ui/world/'))).toEqual([]);
 });
 
+/** 從一個檔順著直接引用走到底；寫成 import() 的不算 */
+const reached = (from: string): string[] => { const seen = new Set<string>(), walk = (f: string): void => { if (seen.has(f) || !source.has(f)) return; seen.add(f); for (const g of uses(f, false)) walk(g); }; walk(from); return [...seen]; };
 test('封面不必等出題程式：主程式碰不到句型與知識卡，只有整包的檔案會帶進來', () => {
-  const seen = new Set<string>(), walk = (f: string): void => { if (seen.has(f) || !source.has(f)) return; seen.add(f); for (const g of uses(f, false)) walk(g); };
-  walk('src/ui/main-packs.ts');
-  expect([...seen].filter((f) => /engine\/(made|hands|loregen|\w+gen-g\d\w*|makers-all)\.ts$|content\/knowledge\.ts$/.test(f))).toEqual([]);
+  // main-packs.ts 只用 import './main.tsx' 帶進整個畫面，要另外從那裡走
+  const seen = ['src/ui/main-packs.ts', 'src/ui/main.tsx'].flatMap(reached);
+  expect(seen).toContain('src/ui/App.tsx');
+  expect(seen.filter((f) => /engine\/(made|hands|loregen|\w+gen-g\d\w*|makers-all)\.ts$|content\/knowledge\.ts$/.test(f))).toEqual([]);
 });
-
-test('沙盤打開才下載：主程式只碰得到它的門', () => {
-  const seen = new Set<string>(), walk = (f: string): void => { if (seen.has(f) || !source.has(f)) return; seen.add(f); for (const g of uses(f, false)) walk(g); };
-  walk('src/ui/App.tsx');
-  expect([...seen].filter((f) => /^src\/(ui|engine)\/sand\/.*tsx?$/.test(f))).toEqual(['src/ui/sand/Door.tsx']);
+test('封面只載封面用得到的：遊戲世界、翻開書以後的畫面、來龍去脈與線索都另外一包，只碰得到門口', () => {
+  const main = reached('src/ui/main.tsx');
+  expect(main).toContain('src/ui/world-door.ts'); expect(main).toContain('src/ui/inside-door.tsx');
+  // 引擎本身有沒有被帶進來，打包以後才看得準（scripts/weight.ts 的 stray）
+  expect(main.filter((f) => /ui\/world\/(index|KingdomScene|ZoneScene|BattleScene|rehearsal)\.ts$/.test(f))).toEqual([]);
+  expect(main.filter((f) => /ui\/(Inside|Telling|Fights|Panels|Hud|Nearby|Status|Shop|Forge|Nest|BattlePanel)\.tsx$|content\/(narration|clues|ponder)\/index\.ts$/.test(f))).toEqual([]);
+});
+test('沙盤打開才下載：翻開書以後的那一包只碰得到它的門', () => {
+  expect(reached('src/ui/Inside.tsx').filter((f) => /^src\/(ui|engine)\/sand\/.*tsx?$/.test(f))).toEqual(['src/ui/sand/Door.tsx']);
 });
 
 // 遊戲用到的 assets/ 程式。分工見 docs/audit-structure.md，全貌用 bun run modules 看

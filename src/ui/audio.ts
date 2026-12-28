@@ -320,23 +320,33 @@ class Sound {
     try { const v = localStorage.getItem(KEY); if (v) this.on = this.chosen = v === 'on'; } catch { /* 讀不到就當作沒選過 */ }
   }
 
+  /** 混音臺要算十分之一秒左右的波形和殘響。封面閒著時先備好，停著不出聲，孩子按「繼續」那一下才不會沒有反應。關了聲音就不備 */
+  prepare(): void { if (this.on && !this.tapped) this.build(); }
+  /** 點過畫面沒有。沒點過以前，混音臺備好了也不出聲 */
+  private tapped = false;
+  private build(): boolean {
+    if (this.desk) return true;
+    if (typeof AudioContext === 'undefined') return false;
+    try { this.desk = openDesk(new AudioContext()) as Desk & { ctx: AudioContext }; } catch (e) { console.warn('這臺裝置放不出聲音', e); return false; }
+    if (this.quiet) this.hush(true);
+    document.addEventListener('visibilitychange', () => this.wake());
+    this.wake();
+    return true;
+  }
   /** 每次點按都要呼叫：第一次會啟動聲音，之後用來把被系統中斷的聲音叫回來 */
   unlock(): void {
     if (!this.on) return;
-    if (!this.desk) {
-      if (typeof AudioContext === 'undefined') return;
-      try { this.desk = openDesk(new AudioContext()) as Desk & { ctx: AudioContext }; } catch (e) { console.warn('這臺裝置放不出聲音', e); return; }
-      if (this.quiet) this.hush(true);
-      document.addEventListener('visibilitychange', () => this.wake());
-    }
+    this.tapped = true;
+    if (!this.build()) return;
+    // 叫醒一定要在點按的當下，手機才准出聲；排音符晚一拍，按鈕先有反應
     this.wake();
-    this.start();
+    setTimeout(() => this.start());
   }
   private wake(): void {
     const ctx = this.desk?.ctx;
     if (!ctx) return;
     // 沒有使用者手勢或裝置忙碌時會被拒絕，下次點按再試
-    if (document.hidden || !this.on) void ctx.suspend().catch(() => undefined);
+    if (document.hidden || !this.on || !this.tapped) void ctx.suspend().catch(() => undefined);
     else if (ctx.state !== 'running') void ctx.resume().catch(() => undefined);
   }
 
@@ -383,7 +393,7 @@ class Sound {
   }
   private start(): void {
     const d = this.desk;
-    if (!d || !this.on || this.now?.name === (this.want ?? undefined)) return;
+    if (!d || !this.on || !this.tapped || this.now?.name === (this.want ?? undefined)) return;
     this.drop(FADE);
     if (!this.want) return;
     const name = this.want, s = SCORES[name], bus = d.ctx.createGain();

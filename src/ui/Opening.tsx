@@ -22,6 +22,7 @@ import group from '../../assets/opening/s5-front.webp';
 import { sound } from './audio.ts';
 import { canWarm } from '../../assets/runtime/media.ts';
 import { urlNow, urlOf } from './bundle.ts';
+import { lane, laneClear } from './world-door.ts';
 import { GAME } from './game.ts';
 import { still } from './motion.ts';
 
@@ -46,14 +47,14 @@ export function BookName() {
   return <Lettering name={GAME.name} src={useArt(gold)} />;
 }
 
-/** 圖包到了才有網址；沒送到就只剩底色，字照樣看得到 */
+/** 圖包到了才有網址；沒送到就只剩底色，字照樣看得到。剛打開時讓遊戲世界先下載，按鈕才早一點能按 */
 export function useArt(src: string): string | undefined {
-  const [url, setUrl] = useState(() => urlNow(src));
+  const [url, setUrl] = useState(() => (laneClear() ? urlNow(src) : undefined));
   useEffect(() => {
     let live = true, later: ReturnType<typeof setTimeout> | undefined;
     // 封面是孩子看到的第一張圖：網路一時斷了，過幾秒自己再要一次
     const ask = () => { urlOf(src).then((u) => { if (live) setUrl(u); }, () => { if (live) later = setTimeout(ask, 6000); }); };
-    ask();
+    if (laneClear()) ask(); else void lane().then(() => { if (live) ask(); });
     return () => { live = false; clearTimeout(later); };
   }, [src]);
   return url;

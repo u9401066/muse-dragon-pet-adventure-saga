@@ -18,7 +18,7 @@ export const COVER_TEXT = 'src/ui/fonts/cover.txt';
 export const SCREENS = {
   封面: ['src/ui/Title.tsx', 'src/ui/Opening.tsx', 'src/ui/Outside.tsx', 'src/ui/version.ts', 'src/ui/met.ts', 'src/engine/growth.ts', 'assets/gentle/Control.tsx'],
   搬存檔: ['src/ui/Carry.tsx', 'src/ui/Take.tsx', 'src/save/carry.ts'],
-  載入與更新: ['src/ui/Renewed.tsx', 'src/ui/edition.ts', 'src/ui/useNotice.ts', 'src/ui/Sheets.tsx', 'src/ui/fetched.tsx'],
+  載入與更新: ['src/ui/Renewed.tsx', 'src/ui/Late.tsx', 'src/ui/world-door.ts', 'src/ui/inside-door.tsx', 'src/ui/part.ts', 'src/ui/edition.ts', 'src/ui/useNotice.ts', 'src/ui/Sheets.tsx', 'src/ui/fetched.tsx'],
   // 「還沒送到」的紙條會把原因照印出來，所以丟出原因的檔也要算
   出錯: ['src/ui/Safe.tsx', 'src/ui/mishaps.ts', 'src/ui/packs.ts', 'assets/runtime/steady.ts', 'assets/runtime/media.ts'],
   設定第一層: ['src/ui/panels.ts', 'src/ui/Settings.tsx', 'src/ui/desk.ts', 'src/ui/StillChoice.tsx', 'assets/map/daylight/SkyChoice.tsx', 'src/ui/world/fx/RichChoice.tsx'],

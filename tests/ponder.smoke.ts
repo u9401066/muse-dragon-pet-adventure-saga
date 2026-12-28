@@ -11,9 +11,9 @@ import { Book, type Backend } from '../src/save/book.ts';
 import { parseSave } from '../src/save/schema.ts';
 import { settleBatch } from '../src/save/server.ts';
 import { defaultSave } from '../src/save/types.ts';
-import { content, quests, scriptOf } from '../src/ui/content.ts';
+import { content, ponders, quests, scriptOf } from '../src/ui/content.ts';
 import { Journal } from '../src/ui/Journal.tsx';
-import { PonderPage, ponders } from '../src/ui/Ponder.tsx';
+import { PonderPage } from '../src/ui/Ponder.tsx';
 import { thoughts } from '../src/ui/thoughts.ts';
 
 const ended = { beat: 9, at: null, ending: 'x', turns: [] };

@@ -78,7 +78,12 @@ async function split(web = false) {
     entrypoints: ['src/ui/main-packs.ts'], target: 'browser', minify: true, define: { ...define, __AHEAD__: String(web), __PACKS__: JSON.stringify(named) }, outdir: dir, publicPath: '',
     loader: { '.ttf': 'file', '.webp': 'file', '.mp3': 'file' }, splitting: true, naming: { entry: 'game-[hash].[ext]', chunk: 'part-[hash].[ext]', asset: 'img/[name]-[hash].[ext]' },
   }));
-  const name = (ext: string) => out.outputs.find((o) => o.path.endsWith(ext) && o.kind !== 'chunk')!.path.split('/').at(-1)!;
+  // 晚載的包引用的樣式，Bun 會另外寫一份 part-*.css，可是沒有人會去載；能用是因為主樣式裡也有同一份。哪天不是這樣了，要在這裡知道
+  const css = out.outputs.filter((o) => o.path.endsWith('.css')), rules = async (o: (typeof css)[number]) => (await o.text()).split('}').map((r) => r.trim());
+  const whole = new Set((await Promise.all(css.filter((o) => basename(o.path).startsWith('game-')).map(rules))).flat());
+  const lost = (await Promise.all(css.filter((o) => !basename(o.path).startsWith('game-')).map(rules))).flat().filter((r) => !whole.has(r));
+  if (lost.length) { console.error(`有 ${lost.length} 條樣式不在主樣式裡，那幾頁會沒有樣子。請在門口檔（像 src/ui/inside-door.tsx）也引用一次：\n${lost.slice(0, 5).join('\n')}`); process.exit(1); }
+  const name = (ext: string) => out.outputs.find((o) => o.path.endsWith(ext) && basename(o.path).startsWith('game-'))!.path.split('/').at(-1)!;
   mkdirSync(`${dir}/packs`); licences(dir);
   for (const [id, s] of Object.entries(packs)) writeFileSync(`${dir}/packs/${named[id]!}.json`, s);
   if (web) {

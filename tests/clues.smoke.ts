@@ -2,8 +2,8 @@
 import { expect, test } from 'bun:test';
 import '../src/ui/packs-all.ts';
 import { chapters } from '../src/content/catalog.ts';
-import { quests } from '../src/ui/content.ts';
-import { cluesFrom, cluesOf, threads } from '../src/ui/clues.ts';
+import { quests, threads } from '../src/ui/content.ts';
+import { cluesFrom, cluesOf } from '../src/ui/clues.ts';
 
 const ids = new Set([...chapters.map((c) => c.id), ...quests.map((q) => q.questId)]);
 const done = (...list: string[]) => ({ story: Object.fromEntries(list.map((id) => [id, { beat: 9, at: null, ending: 'x', turns: [] }])) });

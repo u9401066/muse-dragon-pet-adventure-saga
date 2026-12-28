@@ -51,8 +51,8 @@ test('小字型和空白字型是從現在這一份整套字型拆出來的；�
 test('真的畫出來的封面、讀取存檔、開場、等候和出錯頁，也都沒有漏字', () => {
   const nop = () => undefined, never = async () => false, save = defaultSave(), text = (e: ReactElement) => renderToStaticMarkup(e).replace(/<[^>]*>/g, '').replace(/&\w+;/g, '');
   const slots: Slot[] = [{ save }, { broken: true, raw: '', later: false }, { broken: true, raw: '', later: true }];
-  const front = (s: Slot[] | null, more: object = {}) => h(Title, { slots: s, where: 'device', ready: true, failed: false, error: false, onOpen: nop, onNew: nop, onDrawn: nop, onAhead: nop, onLettered: nop, onPractice: nop, onNovel: nop, onTruth: nop, onRemove: never, onRetry: nop, onTake: null, ...more });
-  const shown = [front(null), front([null, null, null]), front(slots, { fresh: true }), front(slots, { ready: false }), front([], { error: true }), front([], { failed: true }), front(slots, { where: 'none' }),
+  const front = (s: Slot[] | null, more: object = {}) => h(Title, { slots: s, where: 'device', ready: true, failed: null, onAgain: nop, error: false, onOpen: nop, onNew: nop, onDrawn: nop, onAhead: nop, onLettered: nop, onPractice: nop, onNovel: nop, onTruth: nop, onRemove: never, onRetry: nop, onTake: null, ...more });
+  const shown = [front(null), front([null, null, null]), front(slots, { fresh: true }), front(slots, { ready: false }), front([], { error: true }), front([], { failed: 'boot' }), ...(['net', 'gone', 'unread', 'renewed'] as const).map((failed) => front(slots, { ready: false, failed, tries: 1 })), front(slots, { where: 'none' }),
     h(Load, { slots, where: 'device', ready: true, onOpen: nop, onRemove: never, onCarry: nop, onBack: nop }), h(Outside, { used: true, agent: 'Line/14' }), h(Renewed, { onLater: nop }), h(Opening, { onDone: nop }), h(Broken),
     h(Waiting, { wait: { retry: null }, onLater: nop }), ...(['renewed', 'gone', 'unread', 'net'] as Fault[]).map((fault) => h(Waiting, { wait: { retry: nop, fault }, onLater: nop }))];
   // 這幾張畫面會問瀏覽器：網址、減少動態、是不是切到背景
@@ -147,7 +147,7 @@ test('製作群和給家長的說明：整套沒到以前不翻頁，翻過去�
   const f = await stage(() => new Promise<never>(() => undefined)), nop = () => undefined;
   f.watchFonts(); await Bun.sleep(1); expect(data.fonts).toBe('wait');
   const mine = { document, window, FontFace }; let go: Promise<void> = Promise.resolve();
-  const title = h(Title, { slots: [null, null, null], where: 'device', ready: true, failed: false, error: false, onOpen: nop, onNew: nop, onDrawn: nop, onAhead: nop, onPractice: nop, onNovel: nop, onTruth: nop, onRemove: async () => false, onRetry: nop, onTake: null,
+  const title = h(Title, { slots: [null, null, null], where: 'device', ready: true, failed: null, onAgain: nop, error: false, onOpen: nop, onNew: nop, onDrawn: nop, onAhead: nop, onPractice: nop, onNovel: nop, onTruth: nop, onRemove: async () => false, onRetry: nop, onTake: null,
     onLettered: (then) => { const its = document; put('document', mine.document); go = f.fontsReady(20).then(then); put('document', its); } });
   for (const [name, css] of [['製作群與致謝', '.credits'], ['給家長的說明', '.parents']] as const) await onPage(title, async (doc, step) => {
     const press = (t: string) => step(() => [...doc.querySelectorAll<HTMLElement>('button')].find((b) => b.textContent === t)!.click()), leaf = () => !!doc.querySelector(`.binding${css}`);

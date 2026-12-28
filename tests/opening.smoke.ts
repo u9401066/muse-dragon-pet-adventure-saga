@@ -55,7 +55,7 @@ test('看開場時先抓長明城，再一包一包抓題庫；網路慢、斷�
   const from = (bad = '') => packsFrom(async (id) => { asked.push(id); most = Math.max(most, ++busy); await Bun.sleep(1); busy--; if (id === bad) throw new Error('斷線'); return all[id]!; });
   try {
     on({ onLine: true }); from(); await cover.ahead();
-    expect([asked, most]).toEqual([['everlight', 'grade-3', 'grade-4'], 1]);
+    expect([asked, most]).toEqual([['everlight', 'notes', 'grade-3', 'grade-4'], 1]);
     for (const nav of [{ connection: { effectiveType: '3g' } }, { connection: { saveData: true } }, { onLine: false }]) { asked = []; on(nav); from(); await cover.ahead(); expect(asked).toEqual([]); }
     asked = []; on({ onLine: true }); from('everlight'); await cover.ahead(); expect(asked).toEqual(['everlight']);
   } finally { packsFrom(null); if (was) Object.defineProperty(globalThis, 'navigator', was); }

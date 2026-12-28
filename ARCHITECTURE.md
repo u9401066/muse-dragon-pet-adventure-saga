@@ -46,7 +46,7 @@ tests/          # 規則與內容測試
 
 **長路與路邊故事：** 故事檔在 `content/roads/`，格式是 `roadTaleSchema`；路線、霧、比例尺與地形沿用 Codex 的 `assets/maps/expedition/`。位置代號是 `road/<大區>`，存在 `progress.roads`；故事進度和支線一樣存在 `progress.story`。細節見 [`docs/long-roads.md`](docs/long-roads.md)。
 
-**主畫面的分工：** `App.tsx` 只決定現在顯示哪個畫面，`usePlay.ts` 把下面幾塊接起來，畫面用 `play.trip`、`play.story` 這樣拿自己要的那一塊。
+**主畫面的分工：** `App.tsx` 只管封面和最外層，翻開書以後的畫面在 `Inside.tsx`（另外一包，見 `docs/packs.md`），`usePlay.ts` 把下面幾塊接起來，畫面用 `play.trip`、`play.story` 這樣拿自己要的那一塊。
 
 | 責任 | 規則與狀態 | 畫面 |
 |---|---|---|

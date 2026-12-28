@@ -61,6 +61,8 @@ export const packsOf = (): Record<string, Pack> => {
     const lines = h.lines.filter((l) => held.get(l.at.split('/')[0]!) === id);
     if (lines.length) p.heard.push({ grade: h.grade, lines });
   }
+  // 主線的來龍去脈、線索、想一想：每一本都要，自己一包。檔案照年級排好，第幾卷就看順序
+  at('notes').notes = { acts: jsons('src/content/narration'), clues: jsons('src/content/clues'), ponders: jsons('src/content/ponder') };
   return packs;
 };
 /** 圖放進資料夾就會自動登記：物品 item-<id>、立繪 <人物>-<表情>、頭像 avatars/<人物>、戰鬥背景 battle/<地圖編號>、劇情插圖 scenes/<章節編號>--<節點>、地圖立牌 map/npc-<代號>[-side|-back]、龍的外觀 battle/looks/<外觀>-<姿勢>、任務留下的東西 map/traces/<代號> */

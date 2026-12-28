@@ -20,7 +20,7 @@ import kingdomJson from '../content/maps/kingdom.json';
 import terrainJson from '../content/maps/kingdom-terrain.json';
 import { files as zoneFiles } from '../content/maps/index.ts';
 import type { Pack } from '../content/pack.ts';
-import { firstFightSchema, type FolkFile, folkFileSchema, findFileSchema, habitFileSchema, foeFileSchema, haggleFileSchema, heardFileSchema, heartFileSchema, isSea, itemFileSchema, kingdomSchema, mendFileSchema, type Mend, plotFileSchema, stoneFileSchema, questionFileSchema, questSchema, readingSchema, ROAD_STOPS, roadTaleSchema, setFileSchema, shopFileSchema, storyChapterSchema, traceFileSchema, terrainSchema, zoneSchema, type Crop, type Plot, type Stone, type Foe, type HeardLine, type Heart, type Item, type Quest, type Question, type QuestionFile, type Reading, type ReadingLevel, type Remark, type RoadTale, type StoryChapter, type StoryNode, type TraceFile, type Zone } from '../content/schema.ts';
+import { clueFileSchema, type ClueThread, type ActNote, narrationFileSchema, type Ponder, ponderFileSchema, firstFightSchema, type FolkFile, folkFileSchema, findFileSchema, habitFileSchema, foeFileSchema, haggleFileSchema, heardFileSchema, heartFileSchema, isSea, itemFileSchema, kingdomSchema, mendFileSchema, type Mend, plotFileSchema, stoneFileSchema, questionFileSchema, questSchema, readingSchema, ROAD_STOPS, roadTaleSchema, setFileSchema, shopFileSchema, storyChapterSchema, traceFileSchema, terrainSchema, zoneSchema, type Crop, type Plot, type Stone, type Foe, type HeardLine, type Heart, type Item, type Quest, type Question, type QuestionFile, type Reading, type ReadingLevel, type Remark, type RoadTale, type StoryChapter, type StoryNode, type TraceFile, type Zone } from '../content/schema.ts';
 import mendJson from '../content/mends.json';
 import plotJson from '../content/plots.json';
 import stoneJson from '../content/stones.json';
@@ -67,6 +67,10 @@ export const traceFiles: TraceFile[] = [];
 /** 認得你的人、順手幫忙、雙語牌子；跟著地區包下載 */
 export const folkFiles: FolkFile[] = [];
 export const folkAt = (zone: string): FolkFile | undefined => folkFiles.find((f) => f.zone === zone);
+/** 主線的來龍去脈（saga.ts），依遊玩順序排好；volume 是第幾卷。線索（clues.ts）、想一想（Ponder.tsx）。翻開存檔時才下載，封面上是空的 */
+export const acts: (ActNote & { id: string; volume: number })[] = [];
+export const threads: ClueThread[] = [];
+export const ponders: Ponder[] = [];
 /** 一條長路的十個路口：第幾個路口是哪個故事，還沒寫的是 undefined */
 /** 小站的故事。一站可以有好幾則：第一則隨時聽得到，回訪的寫 needs，接在前一則後面 */
 export const talesAt = (station: string) => roadTales.filter((t) => t.station === station);
@@ -308,9 +312,12 @@ export function addPack(raw: Pack): void {
   const b = raw.banks.map((e) => questionFileSchema.parse(e)).filter((e) => !banks.some((o) => o.grade === e.grade && o.subject === e.subject && o.questions[0]?.id === e.questions[0]?.id)).map((e) => ({ ...e, questions: e.questions.filter((x) => x.status === 'published') }));
   const r = raw.readings.map((e) => readingSchema.parse(e)).filter((e) => e.status === 'verified' && !readings.some((o) => o.readingId === e.readingId));
   const w = raw.tales.map((e) => roadTaleSchema.parse(e)).filter((e) => e.status === 'published' && !tales.some((o) => o.taleId === e.taleId));
+  // 這一包只有一份，全部年級都在裡面；第幾卷照檔案的順序算
+  const notes = raw.notes && !acts.length ? { acts: raw.notes.acts.flatMap((f, i) => Object.entries(narrationFileSchema.parse(f).acts).map(([id, a]) => ({ id, volume: i + 3, ...a }))), clues: raw.notes.clues.flatMap((f) => clueFileSchema.parse(f).threads), ponders: raw.notes.ponders.flatMap((f) => ponderFileSchema.parse(f).ponders) } : null;
   for (const h of raw.heard.map((e) => heardFileSchema.parse(e))) heardLists.set(h.grade, [...new Map([...(heardLists.get(h.grade) ?? []), ...h.lines].map((l) => [l.n, l])).values()].sort((a, b) => a.n - b.n));
   const m = raw.traces.map((e) => traceFileSchema.parse(e)).filter((e) => !traceFiles.some((o) => o.zone === e.zone));
   folkFiles.push(...raw.folk.map((e) => folkFileSchema.parse(e)).filter((e) => !folkAt(e.zone)));
+  if (notes) { acts.push(...notes.acts); threads.push(...notes.clues); ponders.push(...notes.ponders); }
   traceFiles.push(...m); stories.push(...s); quests.push(...q); tales.push(...w); scripts.push(...s, ...q, ...w); banks.push(...b); readings.push(...r);
   b.forEach(indexBank); r.forEach(indexReading);
   for (const e of [...s, ...q, ...w]) { indexScript(e); indexHeard(e); }

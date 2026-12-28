@@ -10,7 +10,9 @@ import { gauge } from './gauge.ts';
 import { firstSight } from './nature/sightings.ts';
 import { realm } from './realm.ts';
 import { useWild } from './useWild.ts';
-import { World } from './world/index.ts';
+import type { World } from './world/index.ts';
+import { seekWorld } from './world-door.ts';
+import type { Fault } from './edition.ts';
 import { hold, on, type Near, type PlaceMark, type SpotMark, type Travel } from './world/link.ts';
 
 const WALLED: Record<string, string> = {
@@ -45,7 +47,9 @@ function instruments() {
 export function useWalk({ book, tell }: { book: RefObject<Book | null>; tell: (text: string) => void }) {
   const stage = useRef<HTMLDivElement>(null);
   const [world, setWorld] = useState<World | null>(null);
-  const [failed, setFailed] = useState(false), [lost, setLost] = useState(false);
+  /** boot：這臺裝置開不起來；其他的是那一包沒有送到，還可以再試（Late.tsx） */
+  const [failed, setFailed] = useState<Fault | 'boot' | null>(null), [lost, setLost] = useState(false), [tries, setTries] = useState(0);
+  const here = useRef(true);
   const [where, setWhere] = useState<Where>('title');
   /** 目前（或最近一次）走進的地區 */
   const [zone, setZone] = useState<Zone>(zones[0]!);
@@ -73,9 +77,18 @@ export function useWalk({ book, tell }: { book: RefObject<Book | null>; tell: (t
     if (last && Math.hypot(last[0] - t.at[0], last[1] - t.at[1]) <= 12) return;
     if (!walked.current.some((p) => Math.hypot(p[0] - t.at[0], p[1] - t.at[1]) < 9)) walked.current.push([Math.round(t.at[0]), Math.round(t.at[1])]);
   };
+  /** 拿到遊戲世界那一包，把它開起來。沒送到就說原因，等人再按，或等網路回來 */
+  const [raise] = useState(() => seekWorld((why) => { if (here.current) setFailed(why); }, (kit) => {
+    if (!here.current) return;
+    setFailed(null);
+    kit.World.boot(stage.current!).then((w) => { if (here.current) setWorld(w); }, (e: unknown) => { console.error('世界啟動失敗', e); setFailed('boot'); });
+  }));
   useEffect(() => {
-    let alive = true;
-    World.boot(stage.current!).then((w) => { if (alive) setWorld(w); }, (e: unknown) => { console.error('世界啟動失敗', e); setFailed(true); });
+    here.current = true;
+    void raise();
+    // raise 失敗過才會真的再抓：還在抓或已經抓到時，叫了也沒有動作
+    const back = () => { if (navigator.onLine !== false && !document.hidden) void raise(); };
+    window.addEventListener('online', back); document.addEventListener('visibilitychange', back);
     const stopFrames = watchFrames();
     let stopStats = watchMedia(0);
     const off = [
@@ -96,11 +109,11 @@ export function useWalk({ book, tell }: { book: RefObject<Book | null>; tell: (t
       on('blocked', (g) => tell(WALLED[g] ?? WALLED['^']!)),
       on('travel', step),
     ];
-    return () => { alive = false; stopFrames?.(); stopStats?.(); off.forEach((f) => f()); };
+    return () => { here.current = false; window.removeEventListener('online', back); document.removeEventListener('visibilitychange', back); stopFrames?.(); stopStats?.(); off.forEach((f) => f()); };
   }, []);
 
   return {
-    stage, world, failed, lost, where, setWhere, zone, setZone, guiding, near, place, setPlace, meter, get travel() { return meter.read().travel; }, get fps() { return meter.read().fps; }, beside, wayside, wild, chasing, friend, arrive, reset,
+    stage, world, failed, /** 再抓一次遊戲世界 */ retry: () => { setTries(tries + 1); setFailed(null); void raise(); }, tries, lost, where, setWhere, zone, setZone, guiding, near, place, setPlace, meter, get travel() { return meter.read().travel; }, get fps() { return meter.read().fps; }, beside, wayside, wild, chasing, friend, arrive, reset,
     at, walked, stops, spot, inside,
     /** 換到大地圖：手邊的東西都先放下 */
     clear: () => { setNear(null); setBeside(null); setWayside(null); setPlace(null); },

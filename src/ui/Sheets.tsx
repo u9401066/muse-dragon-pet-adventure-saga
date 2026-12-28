@@ -7,7 +7,7 @@ import type { SaveData } from '../save/types.ts';
 import type { Overlay } from './flow.ts';
 import { Leave } from './Leave.tsx';
 import { Choices } from './Quiz.tsx';
-import { UNKEPT, type Fault } from './edition.ts';
+import { reopens, UNKEPT, type Fault } from './edition.ts';
 import { useReopen } from './Renewed.tsx';
 import { refreshing, tried as triedOnce } from './stale-page.ts';
 import { Take } from './Take.tsx';
@@ -38,17 +38,18 @@ const FAULT: Record<Fault, readonly [title: string, say: string]> = {
   renewed: ['書有新的一版', '重新打開就會換上。也可以先再試一次。'],
   gone: ['這一頁還沒送到', '不是網路的問題，是遊戲少了一份檔案。請把這一頁拍下來，拿給大人看。'],
   unread: ['這一頁讀不懂', '不是網路的問題，是裡面的字亂掉了。先重新打開一次；還是這樣，就把這一頁拍下來，拿給大人看。'],
+  slow: ['這一頁還在路上', '網路很慢，或是停住了。可以再等一次，也可以重新打開。'],
   net: ['這一頁還沒送到', '網路好像斷了。'],
 };
 /** 存不起來的地方不能叫孩子重新打開 */
-const STUCK: Partial<Record<Fault, string>> = { renewed: '先再試一次。', unread: '不是網路的問題，是裡面的字亂掉了。先再試一次；還是這樣，就把這一頁拍下來，拿給大人看。' };
-export function Waiting({ wait: { retry, fault = 'net', why }, onLater }: { /** 下載失敗了才有 retry */ wait: Wait; onLater: () => void }) {
+const STUCK: Partial<Record<Fault, string>> = { renewed: '先再試一次。', slow: '網路很慢，或是停住了。先再試一次。', unread: '不是網路的問題，是裡面的字亂掉了。先再試一次；還是這樣，就把這一頁拍下來，拿給大人看。' };
+export function Waiting({ wait: { retry, fault = 'net', why, tries = 0 }, onLater }: { /** 下載失敗了才有 retry */ wait: Wait; onLater: () => void }) {
   const { risky, said, press } = useReopen();
   if (!retry) return <section className="sheet low top" role="status" data-back="hold"><p>翻到下一頁……</p></section>;
-  const newer = fault === 'renewed', open = !risky && (newer || fault === 'unread');
+  const newer = fault === 'renewed', unread = fault === 'unread', open = !risky && (unread || reopens(fault, tries));
   return <section className="sheet low top" role="status" data-back="hold"><h2>{FAULT[fault][0]}</h2>
     <p>{(risky && STUCK[fault]) || FAULT[fault][1]}{risky ? UNKEPT : '你的進度都還在。'}</p>{said && <p><b>{said}</b></p>}{why && !newer && <small className="serial">{why}</small>}
-    <div className="row"><button type="button" data-back className="quiet" onClick={onLater}>等一下再說</button>{(!open || newer) && <button type="button" className={open ? 'quiet' : 'go'} onClick={retry}>再試一次</button>}</div>
+    <div className="row"><button type="button" data-back className="quiet" onClick={onLater}>等一下再說</button>{!(open && unread) && <button type="button" className={open ? 'quiet' : 'go'} onClick={retry}>再試一次</button>}</div>
     {open && <div className="row"><button type="button" className="go" onClick={press}>重新打開</button></div>}</section>;
 }
 

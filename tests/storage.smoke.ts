@@ -57,7 +57,7 @@ describe('裝置滿到連幾個字都寫不進去', () => {
     const save = defaultSave('測試', 3), local = full({ 'dragon-book-1': save }), before = local.get('dragon-book-1'), b = await openBackend();
     expect(b.where).toBe('device');
     const slots = await Promise.all([0, 1, 2].map(async (i) => { const raw = await b.read(i); return raw ? { save: parseSave(raw) } : null; }));
-    const page = renderToStaticMarkup(createElement(Title, { slots, where: b.where, ready: true, failed: false, error: false, onOpen: none, onNew: none, onDrawn: none, onAhead: none, onLettered: none, onPractice: none, onNovel: none, onTruth: none, onRemove: async () => true, onRetry: none, onTake: null }));
+    const page = renderToStaticMarkup(createElement(Title, { slots, where: b.where, ready: true, failed: null, onAgain: none, error: false, onOpen: none, onNew: none, onDrawn: none, onAhead: none, onLettered: none, onPractice: none, onNovel: none, onTruth: none, onRemove: async () => true, onRetry: none, onTake: null }));
     expect(page).toContain('繼續'); expect(page).toContain('讀取存檔'); expect(page).not.toContain('這裡無法保存進度');
     const said = spyOn(console, 'warn').mockImplementation(() => {}), book = new Book(b, 0, slots[0]!.save, content, none, undefined, 60_000);
     for (let i = 0; i < 3; i++) await book.saveNow();

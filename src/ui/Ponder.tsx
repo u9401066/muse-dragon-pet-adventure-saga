@@ -1,13 +1,9 @@
 /** 手札「想一想」：讀完故事以後，想看才打開。寫不寫都可以，不評分、不算進度（docs/reflect.md） */
 import { useState } from 'react';
-import { files } from '../content/ponder/index.ts';
-import { ponderFileSchema, type Ponder } from '../content/schema.ts';
 import type { Pondering } from '../engine/ponder.ts';
 import { plateOf } from './content.ts';
 import { Face } from './Face.tsx';
 import { LONGEST, thoughts } from './thoughts.ts';
-
-export const ponders: readonly Ponder[] = files.flatMap((f) => ponderFileSchema.parse(f).ponders);
 
 /** 還沒讀到對應的故事時整段不出現；也不寫還有幾則 */
 export function PonderShelf({ list, onOpen }: { list: readonly Pondering[]; onOpen: (p: Pondering) => void }) {

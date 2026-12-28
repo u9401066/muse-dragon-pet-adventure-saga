@@ -1,23 +1,30 @@
 /** 封面：打開一本、開新的一本、回到封面 */
 import { canWarm, mayFetch } from '../../assets/runtime/media.ts';
+import { prepareMist } from '../../assets/map/atlas/Mist.ts';
 import { sun } from '../../assets/map/daylight/sun.ts';
+import { SCALE } from '../engine/realm.ts';
 import { tended } from '../save/actions.ts';
 import { defaultSave, type SaveData } from '../save/types.ts';
 import { lookOf } from './aims.ts';
 import { sound } from './audio.ts';
-import { homeZone, mistOf, zones } from './content.ts';
+import { homeZone, kingdom, mistOf, zones } from './content.ts';
 import { gateOf, START, type Overlay } from './flow.ts';
+import { openInside } from './inside-door.tsx';
 import { needPacks, savePacks, zonePacks } from './packs.ts';
 import { placeOf, realm } from './realm.ts';
-import { fontsBehind, fontsReady, wholeFonts } from './typeface.ts';
+import { fontsBehind, fontsReady, smallFonts, wholeFonts } from './typeface.ts';
 import type { Notice } from './useNotice.ts';
 import type { Shelf } from './useShelf.ts';
 import type { Story } from './useStory.ts';
 import type { Travel } from './useTravel.ts';
 import type { Walk } from './useWalk.ts';
 import { helloFrom, recapDue } from './welcome.ts';
+import { landArt } from './world/country.ts';
 
 type Desk = { shelf: Shelf; notice: Notice; walk: Walk; trip: Travel; resume: Story['resume']; show: (o: Overlay | null) => void };
+
+/** 第幾次停在封面。翻開書就換一號，封面閒著時的備料看到換了就停手，不跟翻書搶網路，也不動地圖正在用的圖 */
+let visit = 0;
 
 export function coverOf({ shelf, notice, walk, trip, resume, show }: Desk) {
   const { act } = shelf, { at } = walk;
@@ -41,8 +48,9 @@ export function coverOf({ shelf, notice, walk, trip, resume, show }: Desk) {
     if (!fresh && recapDue(data, now)) { const hello = helloFrom(data, now); show({ kind: 'recap', ...(hello && { hello }) }); }
   };
   const openBook = (slot: number, data: SaveData, fresh = false) => trip.cross(`第 ${slot} 本`, async (live) => {
+    visit++;
     void wholeFonts();
-    await needPacks([...(fresh ? zonePacks(homeZone.id) : []), ...savePacks(data)]);
+    await Promise.all([openInside(), needPacks([...(fresh ? zonePacks(homeZone.id) : []), ...savePacks(data)])]);
     const z = fresh ? homeZone : zones.find((e) => e.id === data.player.mapPos?.zone);
     if (!live()) return;
     if (z) await walk.world!.prepare(trip.spritesOf(z), z, lookOf(z, data.progress), live);
@@ -56,16 +64,35 @@ export function coverOf({ shelf, notice, walk, trip, resume, show }: Desk) {
   }, () => open(slot, data, fresh));
   return {
     openBook,
-    /** 封面好了：先抓整套字型，再抓隊伍和地圖圖示，翻開哪一本都用得到。斷線或切到背景就等回來再抓，省流量就等按下去再抓 */
-    settle: async (): Promise<void> => {
-      await fontsBehind();
+    /**
+     * 封面好了，照一定用得到的順序：封面的字換好以後備著色器和混音臺，它們不必下載；同時抓整套字型，再來是翻開書以後的畫面、隊伍和地圖圖示，翻開哪一本都用得到。
+     * 斷線或切到背景就等回來再抓，省流量就等按下去再抓。
+     * last：最近那一本，「繼續」指的就是它。網路夠快才先抓它要的題庫和劇本；翻開別本時那些就白抓了
+     */
+    settle: async (last?: SaveData): Promise<void> => {
+      const mine = ++visit, idle = () => mine === visit;
+      const whole = fontsBehind();
+      await smallFonts;
       walk.world?.rehearse();
-      if (mayFetch()) await walk.world?.party();
+      // 最近那一本關了聲音，按下去也不會響，就不必備
+      if (sound.chosen ?? last?.settings.sound ?? true) setTimeout(() => sound.prepare(), 700);
+      await whole;
+      if (!idle()) return;
+      // 抓不到都不說，按下去時會再抓
+      try {
+        if (mayFetch()) await openInside();
+        if (mayFetch()) await walk.world?.party();
+        if (!last) return;
+        for (const id of savePacks(last)) { if (!idle() || !canWarm()) return; await needPacks([id]); }
+        const pos = last.player.mapPos;
+        if (pos?.zone === 'kingdom' && idle() && canWarm()) { landArt.enter(realm(), pos.at); await prepareMist(kingdom.size, SCALE); }
+      } catch (e) { console.warn('封面閒著時沒有先備好', e); }
     },
     /** 所有人都從第一卷讀起；題目的深淺另外照各科程度 */
     begin: (slot: number) => openBook(slot, defaultSave(), true),
     /** 孩子還在看開場，先把長明城的劇本和前幾場要用的題庫抓回來。一次一包，網路慢或切到背景就停；沒抓到也不說，按下去時會再抓 */
     ahead: async (): Promise<void> => {
+      if (canWarm()) await openInside().catch(() => undefined);
       for (const id of [...zonePacks(homeZone.id), ...savePacks(defaultSave())]) {
         if (!canWarm()) return;
         try { await needPacks([id]); } catch { return; }
