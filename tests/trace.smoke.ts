@@ -10,6 +10,7 @@ import '../src/ui/packs-all.ts';
 import { scripts } from '../src/ui/content.ts';
 import { markObject, marksIn, realm, roadTraces } from '../src/ui/realm.ts';
 import { bodyOf, SHEETS } from '../src/ui/world/props.ts';
+import { foeOf } from '../src/ui/world/foe-map.ts';
 import { checkPlaces, loadWorld } from '../scripts/check-quests.ts';
 
 const file = (traces: object[]): TraceFile => traceFileSchema.parse({ zone: 'town', stages: [0, 0.34, 0.67, 1].map((share) => ({ share, text: '一句話', see: ['一件事'] })), traces });
@@ -71,6 +72,11 @@ describe('世界的痕跡', () => {
   test('鎮上多出來的小物件（detail-）都有圖，不會變成黑色方框', () => {
     const blank = traceFiles.flatMap((f) => f.traces).filter((t) => t.kind === 'prop' || t.kind === 'swap').map((t) => ({ id: t.id, key: t.sprite ?? '' })).filter((t) => t.key.startsWith('detail-') && !SHEETS[t.key]);
     expect(blank).toEqual([]);
+  });
+  test('以失名者模樣留在鎮上的（糧倉門邊的稻草騎士），認得出是哪一隻，才不會變成缺圖的方塊', () => {
+    const left = traceFiles.flatMap((f) => f.traces).filter((t) => /-(blank|restored)$/.test(t.sprite ?? ''));
+    expect(left.map((t) => t.id)).toContain('tr-straw-knight');
+    expect(left.filter((t) => !foeOf(t.sprite!)).map((t) => t.id)).toEqual([]);
   });
   test('大道旁的痕跡：故事真的存在、圖拿得到、擺在走得到的地方，做完才出現', () => {
     const boats = new Set(['tr-r-both-wave', 'tr-r-slow-boats', 'tr-r-either-end']); // 停在水上的船
