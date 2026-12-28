@@ -16,7 +16,7 @@ export function sedimentTile(x:number,y:number,size:number) {
 }
 
 // 格點由 Ground 的世界座標提供。只在鋪地磚時畫，先鋪泥沙和草澤，路面、耕地、水線在上。
-export function soilBrush(g:CanvasRenderingContext2D,r:Realm,term:Term|undefined,wash:Wash,stamp:Stamp) {
+export function soilBrush(g:CanvasRenderingContext2D,r:Realm,term:Term|undefined,wash:Wash,stamp:Stamp,waterAt?:(u:number,v:number)=>string|undefined) {
   const wet=term==='summer'?1:term==='second'?.65:term==='winter'?.12:.4;
   return (x:number,y:number,t:Roll)=>{
     const u=x/SCALE,v=y/SCALE,z=habitatElevation(u,v);
@@ -61,7 +61,16 @@ export function soilBrush(g:CanvasRenderingContext2D,r:Realm,term:Term|undefined
       if(clay && t(10)<wet*.65)wash(x,y,span,8,shadow,.65);
       return;
     }
-    const water=bank?.55+.37*wet:kind==='silt'?.1+wet*.53:.49;
+    // 故道只在故事明定無水時蓋過季節，保留岸邊草澤。
+    const state=kind==='silt'?waterAt?.(u,v):undefined;
+    if(state==='low') {
+      g.save();g.translate(x,y);g.rotate(t(7)*Math.PI);
+      g.beginPath();g.moveTo(-15,3);g.lineTo(-6,-2);g.lineTo(0,2);g.lineTo(9,0);g.lineTo(14,5);
+      g.moveTo(0,2);g.lineTo(2,7);g.lineTo(-3,12);
+      g.strokeStyle='#49382b78';g.lineWidth=1.2;g.stroke();g.restore();
+      return;
+    }
+    const water=state==='bed'?.82:bank?.55+.37*wet:kind==='silt'?.1+wet*.53:.49;
     const pool=1+.45*Math.sin(x/89+y/74)+.27*Math.sin(y/59-x/112);
     if(t(6)<water*pool) {
       wash(x,y+3,w*.87,h*.54,shadow,.88);

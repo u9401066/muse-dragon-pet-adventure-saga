@@ -41,7 +41,7 @@ import { halo, spaced } from '../../../assets/maps/turns/planting.ts';
 import { cultivated, plotsAt, terraces } from '../../../assets/maps/route-land/fields.ts';
 import { slopes, footing } from '../../../assets/maps/grounding/soil.ts';
 import { court, jetty, type Entrance } from '../../../assets/maps/station-fit/court.ts';
-import { HALF, sample, SCALE, type Lines, type Pt, type Realm } from '../../engine/realm.ts';
+import { HALF, sample, SCALE, Lines, type Pt, type Realm } from '../../engine/realm.ts';
 
 import { LOOK, type Look } from './land-art.ts';
 
@@ -472,8 +472,13 @@ export class Ground {
       });
     }
     yield;
-    const dry = strokes(realm.dry, X, Y, 160);
-    line(dry, '#6a4f2a38', 190); line(dry, '#d8c08a66', 168); line(dry, '#a58a5a5c', 104); line(dry, '#7f673f30', 46);
+    // 沿故道疊柔邊沙洲，使用全線步數取樣，接縫兩側長出同一片泥灘。
+    if(realm.dry.near(cx,cy,12))this.along(realm.dry,X,Y,22,(x,y,n,angle)=>{
+      const phase=Math.sin(n*.19),w=69+19*phase+9*Math.cos(n*.07);
+      const offset=21*Math.sin(n*.29);
+      wash(x,y,w,w,'#c4a470',.38);
+      wash(x-Math.sin(angle)*offset,y+Math.cos(angle)*offset,w*.53,w*.49,'#725137',.43);
+    });
     const lakeGrain = () => this.grid(X, Y, 91, 175, (x, y, t) => wash(x, y, 107 + t(3) * 65, 47, t(4) > 0.45 ? '#15384e' : '#8fd0c0', 0.3));
     // 水面外緣含淺灘，保留橋台、河岸和碰撞範圍。主槽依河段的估計寬度調整。
     const creek=channels.near(cx,cy,10);
@@ -614,9 +619,9 @@ export class Ground {
         mask.addPath(deck,new DOMMatrix().translate(b.x,b.y).rotate(b.angle*180/PI));
         g.clip(mask,'evenodd');
       }
-      const road = strokes(realm.roads, X, Y, 110), trail = strokes(realm.trails, X, Y, 110), wide = HALF.road * S * 2, thin = HALF.trail * S * 2, soil = texture('ground-dirt', '#c39a6d'), lanes = [[road, wide], [trail, thin]] as const;
+      const lane = this.roadInk(), road = strokes(lane, X, Y, 150), trail = strokes(realm.trails, X, Y, 110), wide = HALF.road * S * 2, thin = HALF.trail * S * 2, soil = texture('ground-dirt', '#c39a6d'), lanes = [[road, wide], [trail, thin]] as const;
       const verge = shoulders(g, realm, lookAt, soil, wash);
-      this.along(realm.roads, X, Y, 10, verge.collect);
+      this.along(lane, X, Y, 10, verge.collect);
       verge.lay();
       for (const extra of [24, 14, 6]) line(trail, here.edge + '1c', thin + extra);
       for (const [p, w] of lanes) line(p, soil, w);
@@ -651,7 +656,7 @@ export class Ground {
       this.grid(X, Y, 26, 42, (x, y, t) => {
         const l = lookAt(x, y, t(9)); if (t(3) > 0.62 * l.lush || !clear(x, y)) return;
         const u=x/S,v=y/S,z=habitatElevation(u,v);
-        if(z>=4000 || (z>1950 && snowCover(u,v,z,term)>t(11)))return;
+        if(z>=4000 || (snowCover(u,v,z,term)>t(11)))return;
         if(z>3150 && t(12)<.65)return;
         if(mud && z<280){
           const soil=sedimentAt(realm,u,v,z);
@@ -673,6 +678,24 @@ export class Ground {
     // 白蝕：地面慢慢退成沒有畫過的紙
     this.grid(X, Y, 40, 90, (x, y, t) => { const f = realm.fade(x / S, y / S); if (f > 0.02) wash(x, y, 70 + t(3) * 24, 58 + t(4) * 18, '#fdf8e8', min(0.96, f * 0.95)); });
     return el;
+  }
+
+  private ink?:Lines;
+  private roadInk() {
+    // 泥岩坡折角只修路面和車轍。圓弧留在原路寬內，兩端與實際行走線相切。
+    if(!this.ink)this.ink=new Lines(this.realm.roads.lines.map(path=>{
+      const i=path.findIndex(([x,y])=>abs(x-950.509)<.01 && abs(y-1189.584)<.01);
+      if(i<2 || i+2>=path.length)return path;
+      const [c,d]=path[i]!, [x0,y0]=path[i-2]!, [x1,y1]=path[i+2]!;
+      const a=c+.8*(x0-c), b=d+.8*(y0-d), e=c+.8*(x1-c), f=d+.8*(y1-d);
+      const bend:Pt[]=[];
+      for(let k=1;k<10;k++){
+        const t=k/10,u=1-t;
+        bend.push([a*u*u+2*c*u*t+e*t*t,b*u*u+2*d*u*t+f*t*t]);
+      }
+      return [...path.slice(0,i-1),...bend,...path.slice(i+2)];
+    }));
+    return this.ink;
   }
 
   /** 沿著附近的折線每隔幾像素走一步；n 是全線的編號，換一塊也不會變 */

@@ -33,19 +33,21 @@ export function vegetationAt(r:Realm, x:number, y:number) {
 }
 
 // 林線按山稜遮蔽與水分決定。積雪另依季節和坡向漸變，夏天允許高山裸岩露出。
-export function snowCover(x:number,y:number,z:number,term:Term='first'){
-  if(z<1950)return 0;
+export const lowestSnow = 800;
+export function snowCover(x:number,y:number,z:number,term:Term='first',lying=0){
+  const story=Math.max(0,Math.min(1,lying));
+  if(story===1 || z<(term==='winter'?lowestSnow:2950))return story;
   const north=habitatElevation(x,y+3)-habitatElevation(x,y-3);
-  const lower={winter:2150,second:3150,summer:4500,first:3750}[term];
+  const lower={winter:1000,second:3150,summer:4500,first:3750}[term];
   const start=lower-Math.max(-200,Math.min(200,north*.6));
-  const t=Math.max(0,Math.min(1,(z-start)/850));
-  return t*t*(3-2*t);
+  const t=Math.max(0,Math.min(1,(z-start)/(term==='winter'?480:850)));
+  return Math.max(story,t*t*(3-2*t));
 }
 
-export function groundCover(r:Realm, x:number, y:number,term?:Term) {
+export function groundCover(r:Realm, x:number, y:number,term?:Term,lying=0) {
   const mix = r.biomes(x,y);
   const z = habitatElevation(x,y);
-  const snow = snowCover(x,y,z,term);
+  const snow = snowCover(x,y,z,term,lying);
   if (snow < mix[0]!) mix[5]! += mix[0]! - snow;
   else if (snow > mix[0]!) {
     const scale = (1-snow)/(1-mix[0]!);

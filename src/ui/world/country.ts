@@ -1,3 +1,4 @@
+import { lowestSnow } from './vegetation.ts';
 import { seasonalCrown } from './rain-tree.ts';
 import { sedimentTile } from './substrate.ts';
 import { habitatElevation } from '../../engine/landform/ecology.ts';
@@ -353,13 +354,18 @@ export class Country {
     const missing = new Set<string>();
     const texture = (sprite:string) => {
       const season=sprite==="rain-tree" && sun.term && sun.term!=="first" ? sun.term : undefined;
-      const id = `land-${sprite}`+(season?"-"+season:"");
+      if(season==='winter' && !this.art['rain-tree-winter']) {
+        missing.add('rain-tree-winter');
+        landArt.winterTree();
+      }
+      const winter=season==='winter' && this.art['rain-tree-winter'];
+      const id = `land-${sprite}`+(season && (season!=="winter" || winter)?"-"+season:"");
       // 以一片林地為單位借圖。同種樹只記一次，跨磚共用直到最後一塊退場。
       if (!used.has(id)) {
         if (!scene.textures.exists(id)) {
-          const img = this.art[sprite];
+          const img = winter || this.art[sprite];
           if (!img?.naturalWidth) { missing.add(sprite); return; }
-          if(season)fixedCanvas(scene.textures,id,seasonalCrown(img,season));
+          if(season && season!=="winter")fixedCanvas(scene.textures,id,seasonalCrown(img,season));
           else scene.textures.addImage(id,img);
           this.own(id,true);
         }
@@ -441,7 +447,7 @@ export class Country {
       const mountain=(key:string)=>{
         const [i,j]=key.split('/').map(Number) as [number,number];
         for(let y=-2;y<=TILE/S+4;y+=4)for(let x=-2;x<=TILE/S+4;x+=4)
-          if(habitatElevation(i*TILE/S+x,j*TILE/S+y)>1650)return true;
+          if(habitatElevation(i*TILE/S+x,j*TILE/S+y)>=lowestSnow)return true;
         return false;
       };
       for(const [key,grove] of this.groves) if(grove.rainTree || mountain(key)) this.seasonalTrees.add(key);

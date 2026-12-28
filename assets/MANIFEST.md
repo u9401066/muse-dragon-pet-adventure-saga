@@ -6926,3 +6926,4 @@ OpenAI ImageGen 原創，Sharp 分切與編碼。六件鎧甲依序為正面、�
 | `map/fauna083/magpie.webp` | 王國野外 臺灣藍鵲 | 104×103 WebP，透明背景 | 4470 | `44bcb44237c33347d1607c85ac3389c1ac9e7c6e2a393c298d32bcc7e4b788fc` | OpenAI ImageGen 原創，ImageMagick 分切轉檔 |
 | `map/fauna083/mikado.webp` | 王國野外 帝雉 | 104×70 WebP，透明背景 | 3350 | `19359a9f3ea87ba816a6d19b7a632aee02e8d59b5da57da86f6a8a979eff7334` | OpenAI ImageGen 原創，ImageMagick 分切轉檔 |
 | `map/fauna083/muntjac.webp` | 王國野外 山羌 | 104×102 WebP，透明背景 | 5712 | `ca7dcbde052ff259fe026b5e9e64eaa00eb934ac240992dfd239ecc19f8e0d4d` | OpenAI ImageGen 原創，ImageMagick 分切轉檔 |
+| `map/millstone/rain-tree-winter.webp` | 野外臺灣欒樹冬姿 | 324×320 WebP，透明背景 | 61528 | `3564b5b58fc641492dbcf371a2a61a05dc8f8b69a91fa8c8e8f4af1f0fbdabb8` | OpenAI ImageGen 原創，參考本作欒樹，枝幹留幾串乾蒴果與枯葉、無雪無地影，ImageMagick 縮圖轉檔 |

@@ -28,7 +28,7 @@ export class Ripples {
       this.stops = realm.stops;
     }
     if (river && current) this.flow.draw(river,view,t,current,freshet);
-    if (freshet?.still || freshet?.clock.weather==='still') return;
+    if (freshet?.still) return;
     const left = Math.floor(view.x / STEP);
     for (let j = Math.floor(view.y / STEP); j * STEP < view.bottom; j++) {
       for (let i = left; i * STEP < view.right; i++) {

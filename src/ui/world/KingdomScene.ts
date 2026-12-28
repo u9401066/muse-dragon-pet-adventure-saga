@@ -196,7 +196,7 @@ export class KingdomScene extends Phaser.Scene {
         p.x=next.x/S; p.y=next.y/S;
       }
     }
-    this.terrainAudio.update(time,realm,p.x,p.y,hold.on || document.hidden,this.river.water,this.river.rain,sun.weather==='still');
+    this.terrainAudio.update(time,realm,p.x,p.y,hold.on || document.hidden,this.river.water,this.river.rain,false);
     const offer = !hold.on && this.boarding.step(realm, x, y, p, pushed, this.path.at(-1));
     const went = Math.hypot(p.x - x, p.y - y);
     if (!assist && !this.path.length) this.feel(dt, went, v * Math.hypot(go.x, go.y), x, y);
@@ -257,7 +257,7 @@ export class KingdomScene extends Phaser.Scene {
 
   /** 水面的短波與空中的飛絮：以世界座標取樣，鏡頭移動時不會跟著跑 */
   private breathe(time: number): void {
-    const view = this.cameras.main.worldView, { realm, still } = this.d, t = still || sun.weather==='still' ? 0 : time / 1000;
+    const view = this.cameras.main.worldView, { realm, still } = this.d, t = still ? 0 : time / 1000;
     // 減少動態時只在巡查圖塊時補上靜態水色，不讓浪、雨絲或飛絮移動。
     if (time-this.lastRipple >= (still ? 140 : 1000/24)) {
       this.lastRipple = time;
@@ -266,10 +266,9 @@ export class KingdomScene extends Phaser.Scene {
       this.ripples.draw(realm, view, t, (x, y, w, wave) => {
         g.lineStyle(1.6, 0xeafffb, 0.44 * wave).beginPath().arc(x, y, w, Math.PI * 1.27, Math.PI * 1.73).strokePath();
       }, this.river.crest, this.river);
-      if (!still && sun.weather!=='still') spray(g,realm,view,t);
+      if (!still) spray(g,realm,view,t);
     }
     const a = this.air.clear();
-    if(sun.weather==='still')return;
     // 減少動態時 t 固定為零。保留靜止雨絲與天色，仍看得出劇情正在下雨。
     if (this.river.rain > .01) return shower(a,view,t,this.river.rain);
     if (still) return;

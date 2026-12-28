@@ -14,7 +14,7 @@ import { landPack, localArt } from '../src/ui/world/district.ts';
 import { plotsAt } from '../assets/maps/route-land/fields.ts';
 import { Ground, TILE, type Art } from '../src/ui/world/land.ts';
 import { LAND_ART } from '../src/ui/world/land-art.ts';
-import { groundCover, vegetation } from '../src/ui/world/vegetation.ts';
+import { groundCover, vegetation, snowCover } from '../src/ui/world/vegetation.ts';
 
 const r = realm();
 const sites:Record<Habitat['id'],Pt> = {
@@ -416,4 +416,17 @@ test('四處古地景都可由路肩走近，沒有搶走原本的任務，調�
       expect(html).toContain(name);
     }
   }finally{r.retreat(before);}
+});
+
+test('冬季山路有積雪，夏天低地只在故事指定範圍內覆雪',()=>{
+  for(const z of [1680,2030]){
+    expect(snowCover(575,425,z,'winter')).toBe(1);
+    expect(snowCover(575,425,z,'summer')).toBe(0);
+  }
+  expect(snowCover(575,425,799,'winter')).toBe(0);
+  for(const w of [0,.3,1]){
+    const mix=groundCover(r,600,800,'summer',w);
+    expect(mix[0]).toBeCloseTo(w);
+    expect(mix.reduce((a,b)=>a+b,0)).toBeCloseTo(1);
+  }
 });

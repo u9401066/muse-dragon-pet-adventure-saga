@@ -1,3 +1,4 @@
+import { lowestSnow } from './vegetation.ts';
 import { yardArt, yardArtNear } from './hinterland.ts';
 import { cascadeAt, ledgeIndex } from '../../engine/landform/channel.ts';
 import { annualRain, habitatElevation } from '../../engine/landform/ecology.ts';
@@ -10,6 +11,7 @@ import type { Art } from './land.ts';
 // 網站逐張取，舊分包版也不可為了取平地順便解開所有山水。
 export function landPack(key: string) {
   if (yardArt.includes(key)) return 'farmsteads';
+  if (key === 'rain-tree-winter') return 'winter-crown';
   if (key === 'ground-snow') return 'snowfield';
   if (key === 'range-snow') return 'snow-ridges';
   if (/^range-(forest|ochre|slate)$/.test(key)) return 'ridges';
@@ -30,12 +32,12 @@ export function localArt(r:Realm, u:number, v:number) {
   const x = Math.floor(u/cell)*cell+cell/2, y = Math.floor(v/cell)*cell+cell/2;
   const reach = 50, water = !!r.rivers.near(x,y,reach);
   let peak = 0;
-  for(let j=y-46;j<=y+46 && peak<900;j+=4) for(let i=x-46;i<=x+46;i+=4) {
+  for(let j=y-46;j<=y+46 && peak<lowestSnow;j+=4) for(let i=x-46;i<=x+46;i+=4) {
     peak = Math.max(peak, habitatElevation(i,j));
   }
   const near = (p?:Pt) => p && Math.hypot(p[0]-x,p[1]-y)<reach;
   const groups = new Set(yardArtNear(r,x,y));
-  if (peak >= 900) groups.add('snowfield');
+  if (peak >= lowestSnow) groups.add('snowfield');
   // 遠山會取更北的稜線。低於遠景高度的路肩只需所在地的岩色。
   if (peak >= 720) {
     groups.add('snow-ridges');
@@ -116,8 +118,10 @@ export class LandImages {
   }
 
   private keep(key:string) {
-    return common.includes(key) || this.here.has(key) || this.last.has(key);
+    return key==='rain-tree-winter' || common.includes(key) || this.here.has(key) || this.last.has(key);
   }
+
+  winterTree() { void this.load('rain-tree-winter'); }
 
   private load = (key:string) => {
     if (this.art[key]) return;
