@@ -16,14 +16,13 @@ import { Opening } from '../src/ui/Opening.tsx';
 import { Shop } from '../src/ui/Shop.tsx';
 import { Bubble, Mend } from '../src/ui/StoryPanel.tsx';
 import { HOLD, LINGER, PAGE_HOLD, steadyTaps, WATCH, type Seen, type Tap } from '../src/ui/steady-tap.ts';
+import { pass, start, stop } from './kit/clock.ts';
 import { fire, key, lay, onPage, Phone } from './page.ts';
 
 const named = (doc: Document, name: string | RegExp) => [...doc.querySelectorAll<HTMLElement>('button')].find((b) => { const t = b.getAttribute('aria-label') ?? b.textContent ?? ''; return typeof name === 'string' ? t === name : name.test(t); })!;
 /** 過了這麼久：等它看清楚底下換了什麼，再把時鐘撥快，不必真的坐著等 */
-let ahead = 0;
-const now = performance.now.bind(performance), rest = async (ms: number) => { await Bun.sleep(60); ahead += ms; };
-beforeAll(() => { performance.now = () => now() + ahead; });
-afterAll(() => { performance.now = now; });
+const rest = (ms: number) => pass(60 + ms);
+beforeAll(stop); afterAll(start);
 /** 一本可以拿來按的書 */
 const Play = ({ save: first, page }: { save: SaveData; page: (save: SaveData, act: (a: GameAction) => ReturnType<typeof apply>) => React.ReactElement }) => {
   const [save, set] = useState(first);
@@ -75,10 +74,10 @@ test('拼碎紙：點碎紙、捲一下、馬上點格子，放得進去；程�
     // 格子排在上面，碎紙排在下面，每個高 100；捲了多少，全部跟著移多少
     const place = () => [...slots(), ...scraps()].forEach((b, i) => Object.assign(b, { getBoundingClientRect: () => ({ left: 0, top: i * 100 + pushed - box.scrollTop }) }));
     place(); box.scrollTop = 300; const first = slots()[0]!; let under = scraps()[0]!;
-    lay(doc, () => under); await step(() => under.click()); expect(doc.querySelectorAll('.held').length).toBe(1); await Bun.sleep(60);
+    lay(doc, () => under); await step(() => under.click()); expect(doc.querySelectorAll('.held').length).toBe(1); await pass(60);
     if (how !== 'program') await step(() => fire(box, { type: how === 'wheel' ? 'wheel' : 'pointercancel' }));
     if (how === 'pushed') pushed = 40;
-    box.scrollTop = pushed; under = first; await Bun.sleep(60); await step(() => first.click());
+    box.scrollTop = pushed; under = first; await pass(60); await step(() => first.click());
     const filled = how === 'finger' || how === 'wheel';
     expect([how, first.getAttribute('aria-label') !== '第 1 個位置，空的']).toEqual([how, filled]);
     if (!filled) { await rest(HOLD + 60); await step(() => first.click()); expect(first.getAttribute('aria-label')).not.toBe('第 1 個位置，空的'); }
@@ -88,7 +87,7 @@ test('拼碎紙：點碎紙、捲一下、馬上點格子，放得進去；程�
 test('捲一下也騙不過去：剛打開的卡片、剛換上來的按鈕，還是要等', async () => {
   const log: string[] = [];
   await onPage(h(Swap, { log }), async (doc, step) => {
-    lay(doc, () => doc.querySelector('button')); await step(() => named(doc, '甲').click()); await Bun.sleep(60);
+    lay(doc, () => doc.querySelector('button')); await step(() => named(doc, '甲').click()); await pass(60);
     const up = doc.querySelector('button')!.parentElement!; await step(() => fire(up, { type: 'pointercancel' }));
     up.scrollTop = 30; Object.assign(named(doc, '乙'), { getBoundingClientRect: () => ({ left: 0, top: -30 }) });
     await step(() => named(doc, '乙').click()); expect(log).toEqual(['甲']);
@@ -166,15 +165,15 @@ test('整段展開：連點「往下看」只捲一次，還在捲也不算；�
   let rolled = 0, turned = 0;
   await onPage(h(DeskContext.Provider, { value: desk }, h(Phone, null, h(Novel, { story, lines: ids.slice(0, 1), rest: ids.slice(1), onReach: () => undefined, onNext: () => turned++ }))), async (doc, step) => {
     const box = doc.querySelector('.scroll')!, go = () => doc.querySelector<HTMLElement>('.go')!, size = { scrollHeight: 1000, clientHeight: 400, scrollTop: 0, scrollBy: () => rolled++ };
-    Object.assign(box, size); lay(doc, go); await step(() => fire(box, { type: 'scroll', bubbles: false })); await step(() => Bun.sleep(150));
+    Object.assign(box, size); lay(doc, go); await step(() => fire(box, { type: 'scroll', bubbles: false })); await step(() => pass(150));
     expect(go().textContent).toBe('往下看');
     await step(() => go().click()); await step(() => go().click()); expect(rolled).toBe(1);
     // 捲得久一點：過了 0.25 秒還在動
-    for (let i = 0; i < 5; i++) { await Bun.sleep(60); await step(() => fire(box, { type: 'scroll', bubbles: false })); }
+    for (let i = 0; i < 5; i++) { await pass(60); await step(() => fire(box, { type: 'scroll', bubbles: false })); }
     await step(() => go().click()); expect(rolled).toBe(1);
-    await step(() => Bun.sleep(PAGE_HOLD)); await step(() => go().click()); expect(rolled).toBe(2);
+    await step(() => pass(PAGE_HOLD)); await step(() => go().click()); expect(rolled).toBe(2);
     // 捲到底，剛變成「讀完了」，也不會一起翻過去
-    Object.assign(box, { scrollTop: 600 }); await step(() => Bun.sleep(200)); await step(() => go().click());
+    Object.assign(box, { scrollTop: 600 }); await step(() => pass(200)); await step(() => go().click());
     expect(go().textContent).toBe('讀完了');
   });
   expect(turned).toBe(0);
@@ -202,7 +201,7 @@ test('鍵盤：Tab 到旁邊馬上按 Enter 算數；按鈕換掉、焦點移到
   await onPage(h(Swap, { log }), async (doc, step) => {
     named(doc, '甲').focus(); await step(() => key(doc, 'Enter')); expect(log).toEqual(['甲']);
     // 慢的手機：焦點過了一會兒才換到新的一顆，從那時候算起
-    await rest(HOLD + 200); named(doc, '乙').focus(); await Bun.sleep(60); await step(() => key(doc, 'Enter')); expect(log).toEqual(['甲']);
+    await rest(HOLD + 200); named(doc, '乙').focus(); await pass(60); await step(() => key(doc, 'Enter')); expect(log).toEqual(['甲']);
     await step(() => key(doc, 'Tab')); named(doc, '旁邊').focus(); await step(() => key(doc, 'Enter')); expect(log).toEqual(['甲', '旁邊']);
   });
 });

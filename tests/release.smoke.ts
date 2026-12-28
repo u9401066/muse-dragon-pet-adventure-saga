@@ -20,6 +20,8 @@ import { openBackend } from '../src/ui/storage.ts';
 import { Book } from '../src/save/book.ts';
 import { content } from '../src/ui/content.ts';
 import type { ZodTypeAny } from 'zod';
+import { giveBack, lend } from './kit/borrow.ts';
+import { start, stop, through } from './kit/clock.ts';
 
 const root = `${import.meta.dir}/..`;
 
@@ -68,7 +70,7 @@ describe('一打開', () => {
 });
 
 describe('換版', () => {
-  afterEach(() => { editionFrom(null); packsFrom(null); });
+  afterEach(() => { start(); editionFrom(null); packsFrom(null); });
   test('版本不同才算；一分鐘看一次；看不到不亂說', async () => {
     let looks = 0, build: unknown = '開發中';
     editionFrom(async () => { looks++; return { build }; });
@@ -85,17 +87,17 @@ describe('換版', () => {
     expect(await faultOf(new Error('Failed to fetch'))).toBe('net'); expect(await renewed()).toBe(true);
     on = true; expect(await faultOf(new Error('404'))).toBe('renewed');
     // 紙條沒有人在等，手機忙的時候慢一點回來也算數
-    editionFrom(() => new Promise((ok) => setTimeout(() => ok({ build: '新的' }), 4300))); expect(await renewed()).toBe(true);
+    stop(); editionFrom(() => new Promise((ok) => setTimeout(() => ok({ build: '新的' }), 4300))); expect(await through(renewed())).toBe(true);
   }, 30_000);
   test('拿不到新的首頁就不重新整理', async () => {
-    const real = { fetch: globalThis.fetch, location: globalThis.location }; let reloads = 0;
-    const with_ = async (f: () => Promise<Response>) => { globalThis.fetch = f as unknown as typeof fetch; return reopen(); };
-    (globalThis as { location: unknown }).location = { pathname: '/', search: '', reload: () => { reloads++; } };
+    let reloads = 0;
+    const with_ = async (f: () => Promise<Response>) => { lend('fetch', f); return reopen(); };
+    lend('location', { pathname: '/', search: '', reload: () => { reloads++; } });
     try {
       expect(await with_(async () => { throw new TypeError('Failed to fetch'); })).toBe(false);
       expect(await with_(async () => new Response('', { status: 503 }))).toBe(false); expect(reloads).toBe(0);
       expect(await with_(async () => new Response('<!doctype html>'))).toBe(true); expect(reloads).toBe(1);
-    } finally { Object.assign(globalThis, real); }
+    } finally { giveBack(); }
   });
   test('先存檔再重新打開；存不進去、連不上都留在原地', async () => {
     let opened = 0; const open = (ok: boolean) => async () => { opened++; return ok; };
@@ -104,9 +106,8 @@ describe('換版', () => {
     expect(await changeover(false, null, open(true))).toBeNull(); expect(opened).toBe(2);
   });
   test('瀏覽器不能存檔時，書只在記憶體裡：寫入說成功，也不可以重新打開', async () => {
-    const g = globalThis as { window?: unknown; localStorage?: unknown }, was = { window: g.window, localStorage: Object.getOwnPropertyDescriptor(g, 'localStorage') };
-    g.window = {}; Object.defineProperty(g, 'localStorage', { configurable: true, get() { throw new Error('SecurityError'); } });
-    const backend = await openBackend().finally(() => { g.window = was.window; if (was.localStorage) Object.defineProperty(g, 'localStorage', was.localStorage); else delete g.localStorage; });
+    lend('window', {}); lend('localStorage', null); Object.defineProperty(globalThis, 'localStorage', { configurable: true, get() { throw new Error('SecurityError'); } });
+    const backend = await openBackend().finally(giveBack);
     expect(backend.where).toBe('none');
     const book = new Book(backend, 0, defaultSave('小騎士', 3), content, () => undefined); let opened = 0;
     expect(await book.saveNow()).toBe(true); book.close();

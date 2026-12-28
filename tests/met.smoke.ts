@@ -1,6 +1,7 @@
 /** 還沒遇見希爾薇和小龍以前，哪一個畫面都不能先畫出她們、提到她們；遇見以後照舊（src/ui/met.ts） */
+import './kit/phaser.ts';
 import { readFileSync } from 'node:fs';
-import { expect, mock, test } from 'bun:test';
+import { expect, test } from 'bun:test';
 import { createElement as h, type ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { STAGE_NAME } from '../src/engine/growth.ts';
@@ -25,9 +26,6 @@ import { Shop } from '../src/ui/Shop.tsx';
 import { Load } from '../src/ui/Title.tsx';
 import '../src/ui/packs-all.ts';
 import { onPage } from './page.ts';
-
-// 只用場景的規則，不開畫布
-mock.module('phaser', () => ({ default: { Scene: class {}, Display: { Color: { ValueToColor: () => ({}) } } } }));
 
 const none = () => undefined, act = (() => { throw Error('只是看'); }) as never;
 const MEETING = homeZone.beats.findIndex((b) => b.object === 'sylvie');

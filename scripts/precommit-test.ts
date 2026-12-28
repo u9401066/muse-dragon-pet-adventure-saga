@@ -86,7 +86,7 @@ const RULES: Rule[] = [
   { pattern: /^(src\/(content|engine|ui)\/([Oo]verheard|knight|field-talks)|src\/engine\/company|src\/save\/(actions|schema|server|types)|src\/content\/maps\/(everlight|millstone|silent-granary|three-lamps-harbor)|tests\/overheard)/, label: '路上聽見的話', tests: ['./tests/overheard.smoke.ts'] },
   { pattern: /^(src\/(engine\/gear|ui\/(Forge|Bag|Shop|Reward|(game|pack)\.css))|assets\/(ui\/(craft|kit)|items\/checks\/compare)|tests\/forge)/, label: '路砧與行囊說的話', tests: ['./tests/forge.smoke.ts'] },
   // 哪一張畫面都可能換上新的按鈕、多擺一張希爾薇的圖，所以整個 src/ui/ 都看
-  { pattern: /^(src\/ui\/|tests\/(steady-tap|page))/, label: '連點', tests: ['./tests/steady-tap.smoke.ts'] },
+  { pattern: /^(src\/ui\/|tests\/(steady-tap|page|kit\/clock))/, label: '連點', tests: ['./tests/steady-tap.smoke.ts'] },
   { pattern: /^(src\/(ui\/|engine\/(quest|react|map)|content\/(shops|maps\/everlight|mends|plots))|tests\/met)/, label: '還沒遇見旅伴以前', tests: ['./tests/met.smoke.ts'] },
   { pattern: /^(src\/(engine\/breath|save\/actions|ui\/Nest)|tests\/breath)/, label: '五種氣息與龍巢', tests: ['./tests/breath.smoke.ts'] },
   { pattern: /^(src\/ui\/(FoeBook|StoryPanel)|src\/content\/(story|quests|roads|foes)|tests\/foebook)/, label: '證詞關與圖鑑', tests: ['./tests/foebook.smoke.ts'] },
@@ -136,6 +136,7 @@ const RULES: Rule[] = [
   { pattern: /^src\/content\/(readings\/|schema)/, label: '書庫', tests: ['./tests/reading.smoke.ts'] },
   { pattern: /^(src|assets|scripts\/modules)[/.].*tsx?$/, label: '模組界線', tests: ['./tests/architecture.smoke.ts'] },
   { pattern: /^daemon\//, label: 'daemon', tests: ['./tests/engine.smoke.ts'] },
+  { pattern: /^tests\/(kit|page)/, label: '測試共用的工具', tests: ['./tests/kit.smoke.ts'] },
   { pattern: /^(scripts\/(passed|precommit-test|lanes|typecheck|scope)|tests\/(passed|precommit))/, label: '提交檢查自己', tests: ['./tests/passed.smoke.ts', './tests/precommit.smoke.ts'] },
   { pattern: /^(scripts\/(doctor|assets)|src\/ui\/([Pp]eek|main|App)|assets\/(runtime\/monitor|ref\/(scene-check071|art-review070))|tests\/doctor)/, label: '健康檢查與檢查面板', tests: ['./tests/doctor.smoke.ts'] },
   { pattern: /^(scripts\/(publish-web|release|boot|build-demo|weight)|src\/ui\/(edition|Renewed|Outside|Sheets|useNotice|usePlay|packs|main-packs|Title)|src\/save\/(schema|types)|assets\/runtime\/steady|tests\/release)/, label: '開機與更新', tests: ['./tests/release.smoke.ts'] },

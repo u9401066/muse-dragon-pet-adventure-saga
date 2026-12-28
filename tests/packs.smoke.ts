@@ -1,6 +1,6 @@
 /** Smoke：分包下載的內容要和全部一起載入時一樣 */
 import { patience, steadyJson } from '../assets/runtime/steady.ts';
-import { describe, expect, test } from 'bun:test';
+import { afterEach, describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { catalogIndex, packsOf } from '../scripts/list-content.ts';
@@ -12,6 +12,10 @@ import { COMPANIONS } from '../src/ui/avatars.ts';
 import { urlNow, urlOf } from '../src/ui/bundle.ts';
 import { needPacks, packsFrom, savePacks, zonePacks } from '../src/ui/packs.ts';
 import { questZones, roadTales } from '../src/content/catalog.ts';
+import { giveBack, lend } from './kit/borrow.ts';
+import { start, stop, through } from './kit/clock.ts';
+
+afterEach(() => { start(); giveBack(); });
 
 const packs = packsOf();
 describe('分包下載', () => {
@@ -44,8 +48,7 @@ describe('分包下載', () => {
   test('同一包只下載一次；失敗後可以再試，重複加入不會變兩份', async () => {
     let calls = 0; const before = scripts.length;
     packsFrom(async (id) => { if (++calls === 1) throw new Error('斷線'); return packs[id]!; });
-    expect(needPacks(['millstone'])).rejects.toThrow('斷線');
-    await Bun.sleep(1);
+    await expect(needPacks(['millstone'])).rejects.toThrow('斷線');
     await Promise.all([needPacks(['millstone']), needPacks(['millstone', 'grade-3'])]);
     expect(calls).toBe(3); expect(scripts.length).toBe(before); expect(lookup('math-g3-cc1-01') ?? lookup('math-g3-hub-001')).toBeDefined();
     packsFrom(null);
@@ -68,32 +71,30 @@ describe('圖包與聲音包', () => {
   });
   test('普通網址原樣使用；包裡的圖只下載一次，失敗後可以再試', async () => {
     expect(await urlOf('./a.webp')).toBe('./a.webp');
-    const real = globalThis.fetch; let calls = 0; const tries = patience.tries; patience.tries = 1;
-    globalThis.fetch = (async () => { if (++calls === 1) throw new Error('斷線'); return Response.json({ 'a.webp': 'QQ==', 'b.mp3': 'Qg==' }); }) as unknown as typeof fetch;
+    let calls = 0; const tries = patience.tries; patience.tries = 1;
+    lend('fetch', async () => { if (++calls === 1) throw new Error('斷線'); return Response.json({ 'a.webp': 'QQ==', 'b.mp3': 'Qg==' }); });
     try {
       expect(urlNow('pack:t/a.webp')).toBeUndefined();
-      expect(urlOf('pack:t/a.webp')).rejects.toThrow('斷線');
-      await Bun.sleep(1);
+      await expect(urlOf('pack:t/a.webp')).rejects.toThrow('斷線');
       expect(await Promise.all([urlOf('pack:t/a.webp'), urlOf('pack:t/b.mp3')])).toEqual(['data:image/webp;base64,QQ==', 'data:audio/mpeg;base64,Qg==']);
       expect(calls).toBe(2); expect(urlNow('pack:t/a.webp')).toStartWith('data:');
-      expect(urlOf('pack:t/c.webp')).rejects.toThrow('沒有 c.webp');
-    } finally { globalThis.fetch = real; patience.tries = tries; }
+      await expect(urlOf('pack:t/c.webp')).rejects.toThrow('沒有 c.webp');
+    } finally { patience.tries = tries; }
   });
   test('斷線或一直沒有回應會自己重試；找不到檔案就不再試；慢但有進度不會被中斷', async () => {
-    const real = globalThis.fetch, was = { ...patience }; Object.assign(patience, { stall: 400, wait: 1 });
-    const serve = (f: (n: number, signal: AbortSignal) => Promise<Response>) => { let n = 0; globalThis.fetch = ((_: string, o: { signal: AbortSignal }) => f(++n, o.signal)) as unknown as typeof fetch; return () => n; };
-    try {
-      let n = serve(async (i) => { if (i < 3) throw new Error('斷線'); return Response.json({ ok: i }); });
-      expect(await steadyJson('a')).toEqual({ ok: 3 }); expect(n()).toBe(3);
-      n = serve((i) => (i === 1 ? new Promise<Response>(() => undefined) : Promise.resolve(Response.json({ ok: i }))));
-      expect(await steadyJson('b')).toEqual({ ok: 2 });
-      n = serve(async () => new Response('', { status: 404 }));
-      expect(steadyJson('c')).rejects.toThrow('404'); await Bun.sleep(10); expect(n()).toBe(1);
-      // 一塊一塊慢慢來，加起來比 stall 久，每一塊都比 stall 快很多，機器忙也不會誤判
-      n = serve(async () => new Response(new ReadableStream({ async start(c) { for (const s of [...'{"a": 123}']) { await Bun.sleep(50); c.enqueue(new TextEncoder().encode(s)); } c.close(); } })));
-      expect(await steadyJson('d')).toEqual({ a: 123 }); expect(n()).toBe(1);
-      n = serve(async () => { throw new Error('一直斷'); });
-      await expect(steadyJson('e')).rejects.toThrow('一直斷'); expect(n()).toBe(patience.tries);
-    } finally { globalThis.fetch = real; Object.assign(patience, was); }
+    const serve = (f: (n: number, signal: AbortSignal) => Promise<Response>) => { let n = 0; lend('fetch', (_: string, o: { signal: AbortSignal }) => f(++n, o.signal)); return () => n; };
+    // 要等多久都照遊戲真的設定，時間由測試自己撥
+    stop(); const get = (url: string) => through(steadyJson(url), 100);
+    let n = serve(async (i) => { if (i < 3) throw new Error('斷線'); return Response.json({ ok: i }); });
+    expect(await get('a')).toEqual({ ok: 3 }); expect(n()).toBe(3);
+    const from = Date.now(); n = serve((i) => (i === 1 ? new Promise<Response>(() => undefined) : Promise.resolve(Response.json({ ok: i }))));
+    expect(await get('b')).toEqual({ ok: 2 }); expect(Date.now() - from).toBeWithin(patience.stall, patience.stall + 2 * patience.wait);
+    n = serve(async () => new Response('', { status: 404 }));
+    expect(await get('c').catch(String)).toContain('404'); expect(n()).toBe(1);
+    // 一塊一塊慢慢來，加起來比 stall 久很多，每一塊都比 stall 快一點
+    n = serve(async () => new Response(new ReadableStream({ async start(c) { for (const s of [...'{"a": 123}']) { await new Promise((ok) => setTimeout(ok, patience.stall - 1000)); c.enqueue(new TextEncoder().encode(s)); } c.close(); } })));
+    expect(await get('d')).toEqual({ a: 123 }); expect(n()).toBe(1);
+    n = serve(async () => { throw new Error('一直斷'); });
+    expect(await get('e').catch(String)).toContain('一直斷'); expect(n()).toBe(patience.tries);
   });
 });

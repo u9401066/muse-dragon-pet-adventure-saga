@@ -1,7 +1,7 @@
 /** Smoke：蛋裡聽見的名字、孩子替龍取的名字、沿途的稱呼、牠認定的真名（issue #33 第十、十一題 C） */
-import { expect, test } from 'bun:test';
+import { afterEach, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
-import { act, createElement as h, useState, type ReactElement } from 'react';
+import { createElement as h, useState, type ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { voiceLines } from '../scripts/list-voice.ts';
 import { silent, type StoryNode } from '../src/content/schema.ts';
@@ -28,9 +28,11 @@ import { shotsOf } from '../src/ui/shots.ts';
 import { Status } from '../src/ui/Status.tsx';
 import { HOLD } from '../src/ui/steady-tap.ts';
 import { Telling } from '../src/ui/Telling.tsx';
+import { pass, start, stop } from './kit/clock.ts';
 import { lay, onPage, Phone } from './page.ts';
 import '../src/ui/packs-all.ts';
 
+afterEach(start);
 const NOW = new Date('2026-12-26T03:00:00Z'), GO = 'ch-g0-last-line', TEN = 'm3-ten-steps', SHIFT = 'm7-last-shift';
 const run = (save: SaveData, ...actions: GameAction[]) => actions.reduce((s, a) => apply(s, a, NOW, content).save, save);
 const names = (s: SaveData) => [s.player.name, s.dragon.name];
@@ -122,16 +124,16 @@ test('取名卡片：連點的第二下不算「先不要」；按返回是先�
   // 先按「查看」，卡片蓋上來，「先不要」剛好在手指底下
   const Look = () => { const [on, open] = useState(false); return h(Phone, null, on ? page : h('button', { onClick: () => open(true) }, '查看')); };
   // 時間由測試自己撥：機器再忙，連著按的兩下也不會變成隔很久
-  const now = performance.now; let clock = now.call(performance); performance.now = () => clock;
-  try { await onPage(h(Look), async (doc, step) => {
+  stop();
+  await onPage(h(Look), async (doc, step) => {
     const skip = () => [...doc.querySelectorAll<HTMLElement>('button')].find((b) => b.textContent === '先不要')!;
     lay(doc, skip);
     await step(() => doc.querySelector<HTMLElement>('button')!.click());
     await step(() => skip().click()); expect(did).toEqual([]);
     await step(() => { expect(stepBack(doc, true)).toBe(true); }); expect(did).toEqual([null]);
-    clock += HOLD + 60;
+    await pass(HOLD + 60);
     await step(() => skip().click()); expect(did).toEqual([null, { type: 'flag', flag: ASKED }]);
-  }); } finally { performance.now = now; }
+  });
 });
 test('每一張會印牠名字的畫面，都印孩子取的那個；還沒取的都寫「小龍」', () => {
   const line = Object.entries(scriptOf('q7-robbie-age').nodes).find(([, n]) => n.type === 'line' && n.speaker === 'dragon')![0], resting = quests.flatMap((q) => q.adds ?? []).find((o) => o.id === 'dragon-resting')!;
@@ -150,9 +152,10 @@ test('每一張會印牠名字的畫面，都印孩子取的那個；還沒取�
 test('第一場戰鬥的提示：前兩句說過了，答對一題就輪到牠開口，名牌是孩子取的名字', async () => {
   const save = run(defaultSave(), { type: 'callDragon', name: '栗子' }); save.progress.flags.push(flagOfTip('warn'), flagOfTip('name'));
   const Tips = () => { const { answered, view } = useFirstTips(save, { period: 4 }, 1, none); return h('div', null, h('button', { onClick: () => answered({ answer: 0 } as never, 0) }), view); };
+  stop();
   await onPage(h(Tips), async (doc, step) => {
     await step(() => doc.querySelector<HTMLElement>('button')!.click());
-    await act(() => Bun.sleep(TIP_WAIT + 50));
+    await step(() => pass(TIP_WAIT + 50));
     expect(doc.querySelector('.first-tip [role="img"]')?.getAttribute('aria-label')).toBe('栗子');
   });
 });

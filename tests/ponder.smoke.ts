@@ -15,16 +15,16 @@ import { content, ponders, quests, scriptOf } from '../src/ui/content.ts';
 import { Journal } from '../src/ui/Journal.tsx';
 import { PonderPage } from '../src/ui/Ponder.tsx';
 import { thoughts } from '../src/ui/thoughts.ts';
+import { drawer, giveBack, lend } from './kit/borrow.ts';
 
 const ended = { beat: 9, at: null, ending: 'x', turns: [] };
 const read = (ids: string[], flags: string[] = []) => ({ story: Object.fromEntries(ids.map((id) => [id, ended])), flags });
 const pages = (ids: string[], flags: string[] = []) => ponderings(ponders, read(ids, flags)).map((p) => p.page);
 const COAL = 'm5-count-together', SONG = ['q3-three-lines', 'ch-g3-harbor-bowl'];
 
-const g = globalThis as unknown as { localStorage?: unknown }, before = g.localStorage;
 let disk = new Map<string, string>();
-beforeEach(() => { disk = new Map(); g.localStorage = { getItem: (k: string) => disk.get(k) ?? null, setItem: (k: string, v: string) => disk.set(k, v), removeItem: (k: string) => disk.delete(k) }; });
-afterEach(() => { g.localStorage = before; });
+beforeEach(() => { disk = new Map(); lend('localStorage', drawer(disk)); });
+afterEach(giveBack);
 
 test('每一則都接在已出版的劇本上，分岔的旗標劇本裡真的會立，說話的人都在那一篇裡', () => {
   const ids = new Set([...chapters.map((c) => c.id), ...quests.map((q) => q.questId)]);
@@ -107,7 +107,7 @@ describe('孩子寫的字', () => {
   });
   test('裝置存不下來時會說，不假裝存好；還沒有代號的書不寫', () => {
     expect(thoughts.keep('', 'x', SECRET)).toBe(false);
-    g.localStorage = { getItem: () => null, setItem: () => { throw new Error('滿了'); }, removeItem: () => {} };
+    lend('localStorage', drawer(undefined, true));
     expect(thoughts.keep('a', 'x', SECRET)).toBe(false);
   });
   test('存檔裡沒有，同一格刪掉重開的書也看不到', async () => {

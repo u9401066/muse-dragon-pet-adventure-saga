@@ -1,5 +1,6 @@
 /** Smoke：封面底下先編著色器的那個場景，收掉以後不留貼圖；留著的話，大地圖第一次畫出來的雲影就不會動（docs/audit-engine.md 四之三） */
-import { afterEach, expect, mock, test } from 'bun:test';
+import './kit/phaser.ts';
+import { afterEach, expect, test } from 'bun:test';
 import { createRequire } from 'node:module';
 import type Phaser from 'phaser';
 import { Clouds } from '../src/ui/world/fx/clouds.ts';
@@ -8,7 +9,6 @@ import type { Pack } from '../src/ui/world/skies.ts';
 
 // 引擎要有瀏覽器才跑得起來，這裡只借它管場景的那兩個檔：停掉、拿掉時各發什麼，以它為準
 const from = createRequire(import.meta.url), SceneManager = from('../node_modules/phaser/src/scene/SceneManager.js'), Systems = from('../node_modules/phaser/src/scene/Systems.js'), EventEmitter = from('../node_modules/phaser/src/events/EventEmitter.js');
-mock.module('phaser', () => ({ default: { Scene: class { constructor(key: string) { return Object.assign(this, { sys: new Systems(this, { key }) }); } } } }));
 afterEach(() => { setRich('auto'); });
 
 const BASE = ['__WHITE', 'fx-noise'];
@@ -19,9 +19,8 @@ async function set(pack: Promise<Pack> | undefined = import('../src/ui/world/fx/
   const shader = () => thing({ width: 0, height: 0, setRenderToTexture(key: string) { if (kept.has(key)) clash.push(key); kept.add(key); } });
   const put = () => {
     const scene = new Rehearsal(() => strikeRehearsal(scenes), pack) as unknown as Phaser.Scene & { sys: { settings: { status: number }; renderer: object } }, events = new EventEmitter(), main = { worldView: { x: 0, y: 0, right: 390, bottom: 844, width: 390, height: 844 }, width: 390, height: 844, zoom: 1, setBackgroundColor() {} };
-    // 同一批的別支測試可能先換過 Phaser.Scene，那時身上沒有 sys
-    scene.sys ??= new Systems(scene, { key: REHEARSAL });
-    Object.assign(scene.sys, { events, renderer: { gl: {}, on() {}, off() {} }, scenePlugin: { _target: null } });
+    // 替身的場景沒有 sys，這裡裝上真的那一個
+    Object.assign(scene.sys = new Systems(scene, { key: REHEARSAL }), { events, renderer: { gl: {}, on() {}, off() {} }, scenePlugin: { _target: null } });
     Object.assign(scene, { events, textures, cameras: { main }, time: { now: 0 }, add: { image: () => thing(), graphics: () => thing() }, make: { shader } });
     scenes.scenes.push(scene); scenes.keys[REHEARSAL] = scene; scene.sys.settings.status = 5;
     return scene;
