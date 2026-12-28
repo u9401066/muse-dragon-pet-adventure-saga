@@ -22,6 +22,8 @@ import { Title, type Slot } from '../src/ui/Title.tsx';
 import { lane, laneClear, openWorld, seekWorld } from '../src/ui/world-door.ts';
 
 const nop = (): void => undefined, was = { ...patience };
+/** 假的遊戲世界：叫得起來，只是一直還在開。抓到的世界會留到下一條測試，空的一包會讓 App 開到一半壞掉 */
+const KIT = { World: { boot: () => new Promise(nop) } } as unknown as Awaited<ReturnType<typeof openWorld>>;
 afterEach(() => { Object.assign(patience, was); editionFrom(null); });
 /** 封面只問瀏覽器支不支援動畫 */
 const show = (page: Parameters<typeof renderToStaticMarkup>[0]): string => { const g = globalThis as { window?: unknown }, old = g.window; g.window = {}; try { return renderToStaticMarkup(page); } finally { if (old === undefined) delete g.window; else g.window = old; } };
@@ -67,7 +69,7 @@ test('還在封面時，場景就先發出地名：翻開以後看得到', async
 });
 test('遊戲世界停在半路：一分鐘後說一聲，還是繼續等，到了照樣開', async () => {
   Object.assign(patience, { tries: 1, long: 20 });
-  const kit = {} as Awaited<ReturnType<typeof openWorld>>, said: Fault[] = [], got: unknown[] = []; let come = (_: typeof kit): void => undefined, asked = 0;
+  const kit = KIT, said: Fault[] = [], got: unknown[] = []; let come = (_: typeof kit): void => undefined, asked = 0;
   const raise = seekWorld((why) => said.push(why), (k) => got.push(k), () => { asked++; return new Promise((ok) => { come = ok; }); });
   const first = raise(); await Bun.sleep(40); await raise();
   expect([said, got, asked]).toEqual([['slow'], [], 1]);
@@ -75,7 +77,7 @@ test('遊戲世界停在半路：一分鐘後說一聲，還是繼續等，到�
 });
 test('正在問是不是換了版，網路剛好回來：馬上再抓一趟，不會停在「網路好像斷了」', async () => {
   Object.assign(patience, { tries: 1 });
-  const kit = {} as Awaited<ReturnType<typeof openWorld>>, said: Fault[] = [], got: unknown[] = []; let down = true, answer = (_: { build?: unknown }): void => undefined;
+  const kit = KIT, said: Fault[] = [], got: unknown[] = []; let down = true, answer = (_: { build?: unknown }): void => undefined;
   editionFrom(() => new Promise((ok) => { answer = ok; }));
   const raise = seekWorld((why) => said.push(why), (k) => got.push(k), async () => { if (down) throw new TypeError('Failed to fetch'); return kit; });
   const first = raise(); await Bun.sleep(5); down = false; await raise();
@@ -96,7 +98,7 @@ test('程式包停住會說停住了，不說斷線；再等是等同一次，�
 });
 test('抓不到會自己再試；都失敗也不留著，下次重抓。封面的字型和圖只等第一次，不陪著斷線', async () => {
   Object.assign(patience, { tries: 2, wait: 20 });
-  let asked = 0; const kit = {} as Awaited<ReturnType<typeof openWorld>>;
+  let asked = 0; const kit = KIT;
   expect(laneClear()).toBe(true);
   const lost = openWorld(async () => { asked++; throw new TypeError('Failed to fetch'); }).then(() => null, (e: unknown) => e);
   expect(laneClear()).toBe(false); await lane(); expect([laneClear(), asked]).toEqual([true, 1]);

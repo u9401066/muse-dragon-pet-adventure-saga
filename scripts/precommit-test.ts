@@ -3,13 +3,15 @@
  * Pre-commit 增量測試判定（草稿版，依 AGENTS.md「測試原則」）
  *
  * 不跑 CI、不跑全量、不寫 unit test：依 staged 路徑對照模組邊界，
- * 只跑受影響的 smoke + edge test 與題庫 schema 驗證，目標 < 30 秒。最多同時兩個行程。
+ * 只跑受影響的 smoke + edge test 與題庫 schema 驗證，目標 < 30 秒。同時兩條線，一條線一個行程。
  * 量時間不必真的提交：`bun run precommit <檔名…>`，最後一行印出實際秒數與 CPU 秒數（電腦忙的時候看後者）。
  * 新增模組時同步更新下方對照表（先做後報標記）。
  */
 import { execSync, spawnSync } from 'node:child_process';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { basename, dirname, extname, join } from 'node:path';
+import { learn, spentIn, split, typesOf } from './lanes.ts';
 import { check, treeOf } from './proof-core.ts';
 import { graph, reach } from './modules.ts';
 import { otherSide, remember, stagedAgainst, unproven, unsaved } from './passed.ts';
@@ -134,7 +136,7 @@ const RULES: Rule[] = [
   { pattern: /^src\/content\/(readings\/|schema)/, label: '書庫', tests: ['./tests/reading.smoke.ts'] },
   { pattern: /^(src|assets|scripts\/modules)[/.].*tsx?$/, label: '模組界線', tests: ['./tests/architecture.smoke.ts'] },
   { pattern: /^daemon\//, label: 'daemon', tests: ['./tests/engine.smoke.ts'] },
-  { pattern: /^(scripts\/(passed|precommit-test)|tests\/(passed|precommit))/, label: '提交檢查自己', tests: ['./tests/passed.smoke.ts', './tests/precommit.smoke.ts'] },
+  { pattern: /^(scripts\/(passed|precommit-test|lanes|typecheck)|tests\/(passed|precommit))/, label: '提交檢查自己', tests: ['./tests/passed.smoke.ts', './tests/precommit.smoke.ts'] },
   { pattern: /^(scripts\/(doctor|assets)|src\/ui\/([Pp]eek|main|App)|assets\/(runtime\/monitor|ref\/(scene-check071|art-review070))|tests\/doctor)/, label: '健康檢查與檢查面板', tests: ['./tests/doctor.smoke.ts'] },
   { pattern: /^(scripts\/(publish-web|release|boot|build-demo|weight)|src\/ui\/(edition|Renewed|Outside|Sheets|useNotice|usePlay|packs|main-packs|Title)|src\/save\/(schema|types)|assets\/runtime\/steady|tests\/release)/, label: '開機與更新', tests: ['./tests/release.smoke.ts'] },
   // 走完整部作品要十來秒，只在改到「碰到什麼會演哪一段」的程式時跑；臺詞怎麼改都不影響
@@ -159,8 +161,6 @@ const RULES: Rule[] = [
   { pattern: /^(package\.json|tsconfig\.json)$/, label: '共用設定', tests: ['./tests/engine.smoke.ts', './tests/save.smoke.ts'] },
 ];
 
-/** 最久的幾支：型別查完以後，接在那一條線上跑，另一條線不必等它們 */
-const LONG = ['trigger', 'check-quests', 'streets', 'mathgen', 'pace'].map((n) => `./tests/${n}.smoke.ts`);
 /** 還沒登記在哪條規則裡、只有改到測試本身才會跑的。只可以變少：登記好就從這裡拿掉。docs 查的是文件，文件不跑測試 */
 const LOOSE = new Set(['docs']);
 /** tests/ 裡沒有登記的測試：沒有登記，改壞了也沒有人知道 */
@@ -309,33 +309,41 @@ if (other && process.env.PRECOMMIT_SKIP_PROVEN) {
 
 console.log(`[precommit] 變更模組：${[...labels].join('、') || '（未對照，僅 typecheck）'}`);
 
-/** 跑一個子行程；quiet 的等做完再一次印出來，才不會和另一個的輸出混在一起 */
+/** 跑一個子行程，回傳用了幾 CPU 秒；quiet 的等做完再一次印出來，才不會和另一個的輸出混在一起 */
 let cpu = 0;
 const failed: string[] = [], spent: string[] = [];
-async function run(label: string, cmd: string[], quiet = false, env: Record<string, string | undefined> = {}): Promise<void> {
+async function run(label: string, cmd: string[], quiet = false, env: Record<string, string | undefined> = {}): Promise<number> {
   const from = performance.now(), child = Bun.spawn(cmd, { env: { ...process.env, ...env }, stdin: 'ignore', stdout: quiet ? 'pipe' : 'inherit', stderr: quiet ? 'pipe' : 'inherit' });
   const said = quiet ? await Promise.all([new Response(child.stdout as ReadableStream).text(), new Response(child.stderr as ReadableStream).text()]) : [];
   if (await child.exited) failed.push(label);
   if (said.join('').trim()) console.error(said.join('').trim());
-  cpu += Number(child.resourceUsage()?.cpuTime.total ?? 0) / 1e6;
-  spent.push(`${label} ${seconds(from)}`);
+  const used = Number(child.resourceUsage()?.cpuTime.total ?? 0) / 1e6;
+  cpu += used; spent.push(`${label} ${seconds(from)}`);
+  return used;
 }
 
 // 1) 題庫/內容 JSON schema 驗證（只驗變更檔）。格式不對，後面的測試一定也壞，先停下來
 if (contentJson.size > 0) await run('格式', ['bun', 'run', 'scripts/validate-content.ts', ...contentJson]);
 if (failed.length) process.exit(1);
 
-// 2) 兩件事同時做，最多兩個行程：
+// 2) 兩條線同時做，一條線一個行程，照上次的秒數分成差不多久（scripts/lanes.ts）：
 //    增量 typecheck：上次的結果留在 precommit.tsbuildinfo（不進 git），只重查有變的檔和受牽連的檔；
-//    增量 smoke + edge test：跟地區走的檢查只看受影響的地區。不必查型別時，測試檔分成兩份跑。
-const zones = zonesOf(files);
+//    增量 smoke + edge test：跟地區走的檢查只看受影響的地區。
+const zones = zonesOf(files), some = !!zones;
 if (zones?.length) console.log(`[precommit] 跟地區走的檢查只看：${zones.join('、')}`);
-const long = types ? LONG.filter((t) => tests.delete(t)) : [], env = { PRECOMMIT_ZONES: zones?.join(',') };
+const kind = types ? typesOf(files) : null, [after, beside] = split([...tests], kind, some), notes = mkdtempSync(join(tmpdir(), 'precommit-')), took: Record<string, number> = {};
+/** 每支給 120 秒：好幾個人同時用一臺電腦時，走遍全書的檢查會超過預設的 5 秒；放寬等候，檢查的內容不變 */
+async function lane(label: string, list: readonly string[], quiet: boolean): Promise<void> {
+  if (!list.length) return;
+  const note = join(notes, `${label}.xml`), used = await run(label, ['bun', 'test', '--timeout', '120000', '--reporter=junit', `--reporter-outfile=${note}`, ...list], quiet, { PRECOMMIT_ZONES: zones?.join(',') });
+  if (existsSync(note)) Object.assign(took, spentIn(readFileSync(note, 'utf-8'), used, some));
+}
 await Promise.all([
-  types ? run('型別', ['bun', 'scripts/typecheck.ts'], true).then(() => (long.length ? run('較久的測試', ['bun', 'test', '--timeout', '120000', ...long], true, env) : undefined)) : null,
-  // 好幾個人同時用一臺電腦時，走遍全書的檢查會超過預設的 5 秒；放寬等候，檢查的內容不變
-  tests.size > 0 ? run('測試', ['bun', 'test', '--timeout', '120000', ...(types || tests.size < 4 ? [] : ['--parallel=2', '--no-isolate']), ...tests], false, env) : null,
+  (async () => { if (kind) took[kind] = await run('型別', ['bun', 'scripts/typecheck.ts'], true); await lane(kind ? '型別後面的測試' : '另一半測試', after, true); })(),
+  lane('測試', beside, false),
 ]);
+rmSync(notes, { recursive: true, force: true });
+learn(took);
 
 const own = process.cpuUsage(), total = `${seconds()} 秒（${spent.join('、')}；CPU ${(cpu + (own.user + own.system) / 1e6).toFixed(1)} 秒）`;
 if (failed.length) { console.error(`[precommit] 沒過：${failed.join('、')}。${total}`); process.exit(1); }
