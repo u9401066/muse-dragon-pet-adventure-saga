@@ -1,5 +1,10 @@
+import { Sun } from '../daylight/sun.ts';
+import type { Water } from './runoff.ts';
 import { test, expect } from 'bun:test';
-import { sample, SCALE } from '../../../src/engine/realm.ts';
+import { Realm, sample, SCALE, type Shape } from '../../../src/engine/realm.ts';
+import { channels, inCreek } from '../../../src/engine/landform/streams.ts';
+import shape from '../../../src/content/maps/kingdom-shape.json';
+import { kingdom, terrain } from '../../../src/ui/content.ts';
 import { Ripples } from './ripples.ts';
 
 test('河岸折返、跨負座標、縮放和白蝕退去，逐筆水光與每幀重查地形一致', () => {
@@ -24,4 +29,95 @@ test('河岸折返、跨負座標、縮放和白蝕退去，逐筆水光與每�
     expect(actual).toEqual(expected);
   }
   expect(calls).toBeLessThan(old / 4);
+});
+
+test('含出湖河的各條水道都有順流浪花，退霧前後均不爬上橋面、河岸或白蝕', () => {
+  const world = new Realm(kingdom,shape as unknown as Shape,terrain,[],()=>inCreek);
+  const ripples = new Ripples();
+  const paths = [...world.rivers.lines.slice(0,4),...channels.lines];
+  expect(paths).toHaveLength(13);
+  for (const mist of [0,4]) {
+    world.retreat(mist);
+    for (const [index,path] of paths.entries()) {
+      let count = 0;
+      for (let i=0;i<path.length;i+=8) {
+        const x=path[i]![0]*SCALE, y=path[i]![1]*SCALE;
+        const view = { x:x-320, y:y-380, right:x+320, bottom:y+380 };
+        let budget = 0;
+        ripples.draw(world,view,i*.121,()=>{},(m,a,b)=>{
+          budget++;
+          for (const side of [-1,0,1]) {
+            const u = (a-side*m.dy*m.radius)/SCALE, v = (b+side*m.dx*m.radius)/SCALE;
+            if (world.ground(u,v)!=='~' || world.fade(u,v)>0) throw Error(`浪頭離開水面 ${u},${v}`);
+          }
+          const hit = (index<4 ? world.rivers : channels).near(a/SCALE,b/SCALE,1.15);
+          if (!hit || hit.line!==(index<4 ? index : index-4)) return;
+          if (m.dx*Math.cos(hit.angle)+m.dy*Math.sin(hit.angle)>.95 && m.rate>0) count++;
+        });
+        expect(budget).toBeLessThanOrEqual(56);
+      }
+      expect(count,`水系 ${index}，白蝕進度 ${mist}`).toBeGreaterThan(0);
+    }
+  }
+});
+
+test('墨水河上游比入海前的河段多白沫，水面不重疊舊橫波，退霧後露出灰河', () => {
+  const world = new Realm(kingdom,shape as unknown as Shape,terrain,[],()=>inCreek);
+  const waves = new Ripples();
+  function watch(line: number, index: number) {
+    const [x,y] = world.rivers.lines[line]![index]!;
+    const view={x:x*SCALE-130,y:y*SCALE-160,right:x*SCALE+130,bottom:y*SCALE+160};
+    let old = 0, foam = 0, count = 0;
+    for (const t of [0,1,2,3]) {
+      waves.draw(world,view,t,()=>old++,m=>{count++;foam+=m.foam;});
+    }
+    expect(old).toBe(0);
+    return count ? foam/count : 0;
+  }
+  expect(watch(0,20)).toBeGreaterThan(watch(0,510));
+  const gray = world.rivers.lines[1]!.findIndex(([u,v])=>world.fade(u,v)===1)+30;
+  expect(watch(1,gray)).toBe(0);
+  world.retreat(4);
+  expect(watch(1,gray)).toBeGreaterThan(0);
+});
+
+test('銀脊南溪從午後陣雨到退水，洪峰晚到下游；不同流域、隔天和換季各有變化',()=>{
+  const world=new Realm(kingdom,shape as unknown as Shape,terrain,[],()=>inCreek);
+  const clock=new Sun(), ripples=new Ripples();
+  clock.term='first';
+  function watch(now:number,line=0,index=12,still=false) {
+    const [u,v]=channels.lines[line]![index]!, x=u*SCALE, y=v*SCALE;
+    const view={x:x-195,y:y-360,right:x+195,bottom:y+360};
+    let nearest=Infinity, local:Water|undefined, count=0;
+    clock.now=now;
+    ripples.draw(world,view,now,()=>count++,()=>count++,{clock,still,paint:(bed,w)=>{
+      const d=Math.hypot(x-bed.x,y-bed.y);
+      if (d<nearest) {nearest=d;local=w;}
+    }});
+    if (still) expect(count).toBe(0); else expect(count).toBeLessThanOrEqual(56);
+    expect(nearest).toBeLessThan(SCALE);
+    return local!;
+  }
+  const clear=watch(13), rain=watch(14), peak=watch(14.5), falling=watch(15), late=watch(15.5);
+  expect(rain.rain).toBeGreaterThan(.5);
+  expect(rain.flood).toBe(0);
+  expect(peak.rain).toBe(0);
+  expect(peak.level).toBeGreaterThan(falling.level);
+  expect(falling.level).toBeGreaterThan(late.level);
+  expect(late.level).toBeGreaterThan(clear.level);
+  expect(watch(16)).toEqual(clear);
+  expect(watch(14.5,0,210).flood).toBe(0);
+  expect(watch(15.5,0,210).flood).toBeGreaterThan(late.flood);
+  expect(watch(14,2)).toEqual(clear);
+  for(let i=0;i<3000;i++)clock.step(100,false,true);
+  expect(watch(14)).toEqual(rain);
+  for(let i=0;i<3000;i++)clock.step(100,false,false);
+  expect(watch(14)).toEqual(clear);
+  clock.open(true);
+  expect(watch(clock.step(100,true,false),0,12,true)).toEqual(clear);
+  clock.term='winter';
+  const winter=watch(14);
+  clock.term='summer';
+  expect(watch(12).level).toBeGreaterThan(clear.level);
+  expect(winter.level).toBeLessThan(clear.level);
 });

@@ -1,11 +1,19 @@
 import { media } from './media.ts';
 import { roadImages } from './road.ts';
 
+// 不將場景或材質存進歷史紀錄；只在開啟資源統計時掛上當前畫面的讀取函式。
+let kingdom: (() => unknown) | undefined;
+export function trackKingdom(read: () => unknown) {
+  if (typeof window === 'undefined' || !new URLSearchParams(window.location.search).has('assetStats')) return;
+  kingdom = read;
+  return () => { if (kingdom === read) kingdom = undefined; };
+}
+
 /** 只有驗收用網址才打開統計，留在裝置上，不上傳也不碰存檔。 */
 export function watchMedia(fps: number) {
   if (typeof window === 'undefined' || !new URLSearchParams(window.location.search).has('assetStats')) return;
   const monitor = window as Window & { museAssetStats?: () => unknown };
-  monitor.museAssetStats = () => ({ fps, ...media.snapshot(), lastRoad: roadImages.snapshot() });
+  monitor.museAssetStats = () => ({ fps, ...media.snapshot(), lastRoad: roadImages.snapshot(), kingdom: kingdom?.() });
   return () => { delete monitor.museAssetStats; };
 }
 
@@ -14,7 +22,10 @@ export function frameSummary(values: Float64Array) {
   const a = values.filter(ms => ms > 0).sort();
   const at = (q: number) => Math.round((a[Math.ceil(q * a.length) - 1] ?? 0) * 10) / 10;
   return { samples: a.length, p95ms: at(.95), p99ms: at(.99), worstMs: at(1),
-    over50ms: a.reduce((n, ms) => n + Number(ms > 50.5), 0) };
+    // 留半毫秒給瀏覽器時間戳的量化誤差，正常兩幀 (33.33 ms) 不算超時。
+    over33ms: a.reduce((n, ms) => n + Number(ms > 33.5), 0),
+    over50ms: a.reduce((n, ms) => n + Number(ms > 50.5), 0),
+    over100ms: a.reduce((n, ms) => n + Number(ms > 100.5), 0) };
 }
 
 export function watchFrames() {

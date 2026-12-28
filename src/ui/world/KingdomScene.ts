@@ -1,8 +1,13 @@
-import { nearestMark } from '../../../assets/maps/ways070/near.ts';
+import { RiverLayer, shower } from './rain.ts';
+import { sun } from '../../../assets/map/daylight/sun.ts';
+import { spray } from './gorge.ts';
+import { TerrainAudio } from '../audio-terrain.ts';
+import { ridgeline } from './ridgeline.ts';
+import { nearestMark, nearestPlace, nearestSpot } from '../../engine/road-interactions.ts';
 import { Ripples } from '../../../assets/map/kingdom048/ripples.ts';
 import { FOG } from '../../../assets/map/atlas/Mist.ts';
 import { Shadows } from '../../../assets/map/route-depth/shadows.ts';
-import { routeWeight } from '../../../assets/maps/route-land/route.ts';
+import { reliefWeight } from '../../../assets/map/route-depth/relief.ts';
 /** 王國：五個大區、海岸與王畿連成一片，每區從這頭走到那頭約五分鐘（docs/world-map.md） */
 import { Ferry } from './ferry.ts';
 import { Halo } from './halo.ts';
@@ -39,9 +44,13 @@ export class KingdomScene extends Phaser.Scene {
   private pace = new Pace();
   private ferry!: Ferry;
   private blank!: Blank;
+  private lastRipple = -Infinity;
+  private river!: RiverLayer;
   private ripples = new Ripples();
+  private terrainAudio = new TerrainAudio();
   private shimmer!: Phaser.GameObjects.Graphics;
   private air!: Phaser.GameObjects.Graphics;
+  private ridges!: ReturnType<typeof ridgeline>;
   private clouds: Clouds | null = null;
   private biome = 5;
   private near: PlaceMark | null = null;
@@ -62,6 +71,7 @@ export class KingdomScene extends Phaser.Scene {
   constructor() { super('kingdom'); }
 
   create(data: KingdomInit): void {
+    this.terrainAudio.bind(this.events);
     this.boarding = new Boarding(text=>emit('hint',text));
     this.d = data; this.near = null; this.spot = -1; this.mark = null; this.path = []; this.greeted.clear(); this.stuck = 0; this.tick = 999;
     const { realm, still } = data, [W, H] = realm.k.size, cam = this.cameras.main;
@@ -85,14 +95,17 @@ export class KingdomScene extends Phaser.Scene {
     this.party.lift = this.country.relief.lift;
     if (this.groundTrail) this.groundTrail.lift = this.party.lift;
     this.party.interest = () => this.country.interest(this.party.dragon);
+    this.lastRipple = -Infinity;
     this.shimmer = this.add.graphics().setDepth(-8);
+    this.river = new RiverLayer(this.shimmer,sun,this.party,still);
     this.air = this.add.graphics().setDepth(89980).setScrollFactor(1);
+    this.ridges = ridgeline(this,realm,data.art,still);
     this.clouds = still ? null : Clouds.make(this, 89985);
     this.ferry = new Ferry(this, this.party, still, realm);
-    // 新增的見聞共用一圈提示，走到附近才亮。每幀不再逐一更新 68 圈。
+    // 所有見聞共用一圈提示，走到附近才在圖的腳點亮起。
     this.roadside = new Halo(this, 'folk', 48, still);
     this.roadside.update(0, 0, 0, false, false, 0);
-    this.halos = [...data.places.flatMap((q) => [q.at, ...(q.isle ? [q.isle] : [])].map((at) => ({ at, wide: 92, kind: 'door' as const }))), ...realm.spots.map((s) => ({ at: s.at, wide: 64, kind: 'folk' as const })), ...data.marks.filter(m => !m.reach).map((m) => ({ at: m.at, wide: 56, kind: 'folk' as const }))].map(({ at, wide, kind }) => ({ at, state: -1, halo: new Halo(this, kind, wide, still) }));
+    this.halos = [...data.places.flatMap((q) => [q.at, ...(q.isle ? [q.isle] : [])].map((at) => ({ at, wide: 92, kind: 'door' as const }))), ...realm.spots.map((s) => ({ at: s.at, wide: 64, kind: 'folk' as const })), ...data.marks.filter(m => !m.view).map((m) => ({ at: m.at, wide: 56, kind: 'folk' as const }))].map(({ at, wide, kind }) => ({ at, state: -1, halo: new Halo(this, kind, wide, still) }));
     this.blank = new Blank(this, 'kingdom-blank', W * S, H * S, FOG, 0.62);
     this.blank.image.setDepth(89990);
     // 舊存檔的足跡隔得比較開，讀檔時擦大一點，走過的路才連得起來
@@ -171,6 +184,7 @@ export class KingdomScene extends Phaser.Scene {
     const p = walk(realm, paths, this.party, go.x * v, go.y * v, mayPass, hold.on ? undefined : { boarding: this.boarding, pushing: pushed, goal: this.path.at(-1) }), { offer } = p;
     if (p.barred) { this.halt(); this.pace.stop(); paths.release(); }
     if (p.entered) emit('hint', p.entered.gate.name);
+    this.terrainAudio.update(time,realm,p.x,p.y,hold.on || document.hidden,this.river.water,this.river.rain);
     const went = Math.hypot(p.x - x, p.y - y);
     if (!assist && !this.path.length) this.feel(dt, went, v * Math.hypot(go.x, go.y), x, y);
     else this.stuck = 0;
@@ -186,12 +200,13 @@ export class KingdomScene extends Phaser.Scene {
     if (!hold.on && (this.path.length || assist) && (go.x || go.y) && went < v * 0.05) {
       if ((this.stalled += dt) > 900) { this.stalled = 0; this.halt(); paths.release(); }
     } else this.stalled = 0;
-    this.shadows.strength = routeWeight(realm, p.x * S, p.y * S);
+    this.shadows.strength = reliefWeight(realm, p.x * S, p.y * S);
     this.party.ringStrength = 1 - .62 * this.shadows.strength;
     const ground = realm.ground(p.x, p.y), sea = ground === 'b';
     this.ferry.moveTo(p.x * S, p.y * S, dt, hold.on, sea, time);
     this.compose(false);
     this.daylight.update(delta, this.party, hold.on);
+    this.ridges(dt,hold.on);
     this.clouds?.update(dt, hold.on, this.daylight.light);
     this.groundTrail?.update(this.party.x, this.party.y, ground, dt);
     if (!sea && (this.stepped += went * S) > CYCLE.hero / 2) { this.stepped %= CYCLE.hero / 2; emit('step', onBridge(realm,p.x*S,p.y*S)?.gate.material ?? (ground === '=' ? 'stone' : 'grass')); }
@@ -207,21 +222,20 @@ export class KingdomScene extends Phaser.Scene {
     }
     this.country.update(time, this.party);
     this.blank.wipe(this.party.x, this.party.y, 11 * S * (1 + boots.sight));
-    if (!still && !hold.on) this.breathe(time);
+    if (!hold.on && !document.hidden) this.breathe(time);
     if ((this.tick += dt) < 140) return;
     this.tick = 0;
     const cam = this.cameras.main;
     this.country.stream(this.party.x - cam.followOffset.x, this.party.y - cam.followOffset.y, cam.width / cam.zoom, cam.height / cam.zoom);
     this.biome = realm.biomeAt(p.x, p.y, 0.5);
-    let found: PlaceMark | null = null, best = 3.6;
-    for (const q of this.d.places) { const d = Math.min(this.country.paths.approach(q.at, p.x, p.y), Math.hypot(q.at[0] - p.x, q.at[1] - p.y), q.isle ? Math.hypot(q.isle[0] - p.x, q.isle[1] - p.y) : 99); if (d < best) { best = d; found = q; } }
+    const found = nearestPlace(this.d.places, p.x, p.y, this.country.paths);
     if (found !== this.near) emit('place', (this.near = found));
-    const spot = realm.spots.findIndex((s) => Math.hypot(s.at[0] - p.x, s.at[1] - p.y) < 2);
+    const spot = nearestSpot(realm.spots, p.x, p.y);
     if (spot !== this.spot) { this.spot = spot; const s = realm.spots[spot]; emit('spot', s ? ({ region: s.region, fork: s.fork } satisfies SpotMark) : null); }
     // 靠近支線本身就讓出按鈕，避免鐘架的見聞擋住奧拉的故事。
     const fork = realm.spots[spot];
-    const hit = nearestMark(this.d.marks, p.x, p.y, this.path.length ? undefined : fork?.at);
-    const mark = hit?.id ?? null, art = hit?.reach && hit.view ? hit.view.at : null;
+    const hit = found ? undefined : nearestMark(this.d.marks, p.x, p.y, this.path.length ? undefined : fork?.at);
+    const mark = hit?.id ?? (found || fork || sea ? null : this.country.fieldEvent(p.x,p.y) ?? null), art = hit?.view?.at;
     this.roadside.update((art?.[0] ?? 0) * S, (art?.[1] ?? 0) * S, (art?.[1] ?? 0) * S - 40, true, !!art, time);
     if (mark !== this.mark) emit('mark', (this.mark = mark));
     emit('travel', { ...latLon(realm.k, [p.x, p.y]), terrain: NAMES[ground] ?? '岸邊', at: [p.x, p.y] });
@@ -230,10 +244,20 @@ export class KingdomScene extends Phaser.Scene {
 
   /** 水面的短波與空中的飛絮：以世界座標取樣，鏡頭移動時不會跟著跑 */
   private breathe(time: number): void {
-    const view = this.cameras.main.worldView, { realm } = this.d, t = time / 1000, g = this.shimmer.clear(), a = this.air.clear();
-    this.ripples.draw(realm, view, t, (x, y, w, wave) => {
-      g.lineStyle(1.6, 0xeafffb, 0.44 * wave).beginPath().arc(x, y, w, Math.PI * 1.27, Math.PI * 1.73).strokePath();
-    });
+    const view = this.cameras.main.worldView, { realm, still } = this.d, t = still ? 0 : time / 1000;
+    // 減少動態時只在巡查圖塊時補上靜態水色，不讓浪、雨絲或飛絮移動。
+    if (time-this.lastRipple >= (still ? 140 : 1000/24)) {
+      this.lastRipple = time;
+      const g = this.shimmer.clear();
+      this.river.reset();
+      this.ripples.draw(realm, view, t, (x, y, w, wave) => {
+        g.lineStyle(1.6, 0xeafffb, 0.44 * wave).beginPath().arc(x, y, w, Math.PI * 1.27, Math.PI * 1.73).strokePath();
+      }, this.river.crest, this.river);
+      if (!still) spray(g,realm,view,t);
+    }
+    if (still) return;
+    const a = this.air.clear();
+    if (this.river.rain > .01) return shower(a,view,t,this.river.rain);
     const [color, wind, fall, size] = AIR[this.biome]!, W = view.width + 20, H = view.height + 20, wrap = (v: number, from: number, len: number) => v - Math.floor((v - from) / len) * len;
     for (let i = 0; i < 26; i++) {
       const p = sample(i, 3, 9) * 100, deep = 0.6 + sample(i, 3, 11) * 0.7, x = wrap(sample(i, 3, 41) * 4423 + deep * t * wind + Math.sin(t + p) * 10, view.x - 10, W), y = wrap(sample(i, 3, 72) * 3523 + deep * t * fall + Math.cos(p + t * 0.7) * 6, view.y - 10, H);

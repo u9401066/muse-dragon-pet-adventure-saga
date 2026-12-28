@@ -49,7 +49,8 @@ export function ontoDeck(realm: Realm, p: Point): void {
 export function follow(realm: Realm, walls: TownPaths, leader: Readonly<Point>): (p: Point) => void {
   const wet = waterAt(realm), dry = (x: number, y: number) => !wet(x / S, y / S) && realm.dryGround(x / S, y / S) && paceOf(realm.ground(x / S, y / S)) > 0;
   const dodge = (p: Point): void => {
-    if (!wet(p.x / S, p.y / S)) return;
+    // 玩家與夥伴站在橋面時，水在橋下，交給最後的 ontoDeck 靠回橋面
+    if (!wet(p.x / S, p.y / S) || realm.verge(p.x / S, p.y / S, .2) < .12) return;
     const dx = p.x - leader.x, dy = p.y - leader.y;
     for (const a of [PI / 4, -PI / 4, PI / 2, -PI / 2, PI]) {
       const x = leader.x + dx * cos(a) - dy * sin(a), y = leader.y + dx * sin(a) + dy * cos(a);

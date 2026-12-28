@@ -390,3 +390,94 @@ details.done { margin-top: 14px; } details.done summary { cursor: pointer; min-h
 .battle .after .c17-item img { width: 40px; aspect-ratio: 1; } .battle .after .c17-item > :not(img) { margin: 0; white-space: nowrap; }
 /* 龍巢：今天推薦的那一位 */
 .nest .friends .pick { width: fit-content; margin: 2px auto 0; padding: 0 8px; border-radius: 3px; color: #fff4d2; background: #822f16; font-weight: 700; }
+
+/* 共用同一捲軸與座標。切換底圖不重設縮放或選取的位置。 */
+.sheet.map.survey { gap: 7px; overflow-y: auto; overflow-x: hidden; }
+@media (max-width: 355px) {
+  .survey .atlas-tools { gap: 2px; }
+  .survey .atlas-tools button { padding-inline: 2px; font-size: 14px; }
+}
+.survey .river-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; font-family: var(--kai); }
+.survey .charts button { flex: 1 0 auto; min-height: 44px; padding-inline: 3px; }
+.survey .charts b { font: inherit; }
+@media (max-width: 410px) { .survey .charts b { display: none; } }
+.survey .charts button[aria-pressed=true] { color: #fff4cf; background: #78311c; }
+.survey .reading { min-height: 4.2em; font: 700 15px/1.4 var(--kai); color: #573c1e; margin: 0; }
+.survey .probe { position: absolute; pointer-events: none; width: 20px; height: 20px; border-radius: 50%; border: 3px solid #153d50; box-shadow: 0 0 0 2px #fffbe7; transform: translate(-50%,-50%) scale(var(--pin)); }
+
+.nature .field-title,.nature .field-search,.nature .field-groups,.nature .field-index { display:flex; align-items:center; justify-content:space-between; gap:5px; }
+.nature .field-title { color:#6f301b; font:700 15px var(--kai); flex-wrap:wrap; }
+.nature .field-search { margin-block:10px 7px; }
+.nature :is(input,select,.field-groups button) { border:1px solid #916638; background:#fff8e7; color:var(--ink); font:700 16px var(--kai); min-width:0; min-height:44px; padding:4px; border-radius:6px; }
+.nature input { flex:1; }
+.nature select { max-width:45%; }
+.nature .field-groups button { flex:1; }
+.nature .field-groups [aria-pressed=true] { color:#fffae5; background:#405435; }
+.nature .scroll > .soft { margin:10px 0; }
+.nature article { padding:0; }
+.nature .field-index { text-align:left; width:100%; padding:12px 3px; background:none; border:0; color:#78532e; font:700 15px/1.5 var(--kai); }
+.nature .field-index b { font-size:21px; color:var(--ink); }
+.nature small { display:block; font-size:15px; font-weight:400; }
+.nature .field-index span:last-child { flex:none; color:#5a5127; }
+.nature .specimen { padding-bottom:16px; }
+.nature figure { margin:0 auto 10px; max-width:276px; text-align:center; color:#6b4a2a; font:15px/1.6 var(--kai); }
+.nature .plate { width:100%; height:auto; margin:0; }
+.nature .ask-field { border-left:3px solid #566843; padding:5px 11px; margin:12px 0; color:#374b2f; background:#d6ddb14d; }
+.nature :is(a, summary) { display:block; min-height:44px; padding:9px 0; color:#564221; cursor:pointer; }
+.nature summary { display:list-item; }
+.nature .field-sections { margin:10px 0; }
+.nature .field-sections button { flex:1 1 auto; padding-inline:1px; font-size:15px; }
+.nature .tracks { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; }
+.nature .track-turn,.nature .track-pages,.nature .track-choices { display:flex; gap:6px; align-items:stretch; }
+.nature .track-turn { align-items:center; }
+.nature .track-turn select { flex:1; max-width:none; }
+.nature .track-dialogue { display:flex; align-items:flex-start; gap:10px; padding:12px 10px; background:#ecdfbf; border-block:1px solid #b79b67; font:18px/1.55 var(--kai); }
+.nature .track-dialogue b { color:#70421e; }
+.nature .track-dialogue p+p { padding-top:6px; margin-top:6px; border-top:1px dashed #b79b67; }
+.nature .track-dialogue .face { width:54px; height:60px; }
+.nature .track-choices button,.nature .track-help { min-height:44px; padding:5px 3px; color:#374b2f; background:#f9f3df; border:1px solid #68734a; border-radius:5px; font:700 17px/1.4 var(--kai); }
+.nature .track-help { background:#d6ddb14d; }
+.nature .track-choices button,.nature .track-pages button { flex:1; }
+.nature .track-choices [aria-pressed=true] { background:#ecdfbf; border:2px solid #78532e; }
+.nature .tracks :is(h3, .ask-field) { margin:0; }
+.nature .track-found figure { float:right; width:min(40%,148px); margin:0 0 6px 10px; }
+.nature .track-found .plate { object-fit:contain; height:112px; border:0; }
+.nature .track-found p { margin-top:5px; }
+.nature .tracks :focus-visible { outline-offset:-3px; }
+.nature .wild-journal p { margin:6px 0 12px; }
+.nature .wild-journal .field-index { gap:10px; }
+.nature .wild-picture { flex:none; width:min(28%,96px); }
+.nature .wild-picture .plate { height:88px; border:0; object-fit:contain; }
+.nature .wild-entry { flex:1; color:var(--soft); }
+.nature .wild-entry b { color:#405435; }
+.nature .wild-journal h3 { margin-top:10px; }
+.survey .atlas-body { position: relative; display: flex; flex-direction: column; flex: 1; min-height: 0; gap: 7px; }
+.survey .geo-book ~ * { visibility: hidden; }
+.survey .geo-book { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 8px 12px; font: 17px/1.65 var(--kai); color: #482c19; }
+.border-sketch { height: clamp(136px, 26dvh, 230px); margin: 10px auto; }
+.border-sketch .plate { display:block; object-fit:contain; width:100%; height:100%; margin:0; background:none; border:0; box-shadow:none; }
+.geo-book h2 { text-align: center; margin: 3px auto; font-size: 24px; letter-spacing: .16em; }
+.geo-book h3 { font-size: 19px; color: #79341a; border-top: 1px solid #90673380; padding-top: 9px; margin: 14px 0 4px; }
+.geo-book p { margin: 6px 0; }
+.geo-book figure { margin: 10px 0; padding: 8px 12px; background: #dfbe7433; border-block: 1px solid #ab7d3a77; font-size: 15px; }
+.geo-book .rain-bar { display: grid; grid-template-columns: 1.3em 1fr 4.5em; gap: 6px; align-items: center; text-align: right; }
+.rain-bar span { height: 11px; background: linear-gradient(90deg,#32686b,#5b9090); border-radius: 0 5px 5px 0; }
+.geo-book summary, .geo-book button { min-height: 44px; padding: 8px 0; font: 700 16px/1.5 var(--kai); border-bottom: 1px solid #8c592749; cursor: pointer; color: #254e4d; }
+.geo-book button { display: flex; align-items: center; justify-content: space-between; width: 100%; background: none; border-width: 0 0 1px; box-shadow: none; border-radius: 0; }
+.geo-book button span { font-weight: 400; font-size: 15px; }
+@media (max-width: 390px) { .survey .charts button { padding-inline: 2px; font-size: 14px; } }
+@media (max-height: 620px) {
+  .survey .atlas-body > p.soft { display: none; }
+}
+.survey .ridge-controls { display:flex; align-items:center; gap:10px; }
+.survey .ridge-controls label { flex:1; font:700 15px var(--kai); text-align:center; }
+.survey .ridge-controls input { width:100%; height:36px; display:block; margin:0; accent-color:#85412a; }
+.survey .ridge-controls button { min-height:44px; }
+.geo-book .peak-list summary { color:#73351b; }
+
+/* 地理誌的地名索引。長地名交給手機原生選單，圖只讀目前這一張。 */
+.geo-book .place-finder > div:first-child { display:grid; grid-template-columns:minmax(0,1fr) minmax(7em,37%); gap:6px; margin:8px 0 6px; }
+.place-finder input, .place-finder select { display:block; width:100%; min-width:0; box-sizing:border-box; min-height:44px; padding:5px; font:16px var(--kai); color:#392919; background:#fff9e8; border:1px solid #97683d; border-radius:5px; }
+.place-finder .place-art .plate { display:block; width:100%; height:clamp(120px,27vh,220px); object-fit:contain; margin:10px 0; }
+.place-finder .habitat { margin:8px 0; padding:8px 10px; color:#284638; border-left:3px solid #617847; background:#819b621c; }
+.place-finder .habitat p { margin:3px 0; }

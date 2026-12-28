@@ -1,3 +1,4 @@
+import { fieldNote } from './nature/field-notes.ts';
 import { departure } from '../engine/quest.ts';
 import { gentleName, gentleText } from '../../assets/gentle/display.ts';
 /** 走路時底下的行動按鈕：腳邊有什麼就做什麼。鎮上看手邊的物件，大地圖上依序是影子、路旁的東西、小站、城鎮、小路 */
@@ -19,7 +20,7 @@ import { sound } from './audio.ts';
 import { folkAt, folkName, foundAt, kingdom, quests, talesAt, zoneById, zoneNamed, zones } from './content.ts';
 import { home } from './flow.ts';
 import { needPacks, roadPacks } from './packs.ts';
-import { markObject, roadTraces, stampOf, stations, taleAt, pageAt } from './realm.ts';
+import { markObject, roadTraces, stampOf, stations, taleAt, pageAt, realm } from './realm.ts';
 import { metNoOne } from './met.ts';
 import type { Play } from './usePlay.ts';
 import { attire, type Near } from './world/link.ts';
@@ -94,7 +95,7 @@ function InTown({ play, near, save }: { play: Play; near: Near; save: SaveData }
 
 /** 路旁的觀察牌，或做過的事留下的痕跡 */
 function Roadside({ id, show }: { id: string; show: Play['show'] }) {
-  const sign = pageAt.get(id);
+  const sign = pageAt.get(id) ?? (id.startsWith('field-') && fieldNote(realm(),id));
   if (sign) return <Act onClick={() => { sound.play('page'); show({ kind: 'wayside', id: sign.id }); }}>{sign.action}</Act>;
   const t = roadTraces.find((e) => e.id === id)!;
   return <Act onClick={() => { sound.play('page'); show({ kind: 'talk', o: markObject(t), line: 0 }); }}>
@@ -121,7 +122,7 @@ function OnRoad({ play, save }: { play: Play; save: SaveData }) {
   const { notice: { ready }, walk, trip, story: { resume }, show } = play, { guiding, wayside, place, beside, shadow } = walk;
   const camp = place && stations.find((s) => s.name === place.name), here = zoneNamed(place?.name);
   // 沿路走時也能主動停下來看。經過城門與小站時，入口優先。
-  const readable = wayside && !place && (!guiding || pageAt.has(wayside));
+  const readable = wayside && !place;
   const tale = !readable && !place && !guiding && beside ? taleAt(beside) : undefined, told = tale && save.progress.story[tale.id];
   // 旅伴不在身邊的時候，還沒讀完的路邊故事先不開口
   const hush = !told?.ending && apart(save.progress);

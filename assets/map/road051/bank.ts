@@ -1,3 +1,5 @@
+import { vegetationAt } from '../../../src/ui/world/vegetation.ts';
+import { inCreek } from '../../../src/engine/landform/streams.ts';
 import { SCALE, sample, type Realm } from '../../../src/engine/realm.ts';
 import { route, routeWeight } from '../../maps/route-land/route.ts';
 import type { Look } from '../../../src/ui/world/land-art.ts';
@@ -23,13 +25,13 @@ export function hill(realm: Realm, x: number, y: number, look: Look, wash: Wash)
   wash(x - 9, y - 24, rx * .6, ry * .45, look.dust, .21 * w);
 }
 
-export function cluster(realm: Realm, x: number, y: number, looks: readonly Look[], aspect: (key: string) => number) {
+export function cluster(realm: Realm, x: number, y: number, aspect: (key: string) => number) {
   const u = x / SCALE, v = y / SCALE;
   const t = (k: number) => sample(Math.floor(x), Math.floor(y), k);
   const margin = realm.verge(u, v, 3.3);
   if (margin < .86 || margin > 3.2) return;
-  const look = looks[realm.biomeAt(u, v, .5)]!;
-  if (t(1) >= routeWeight(realm, x, y) * look.lush) return;
+  const look = vegetationAt(realm,u,v);
+  if (t(1) >= look.lush || inCreek(u,v,.75)) return;
   const ground = realm.ground(u, v);
   if ((ground !== '.' && ground !== 't') || !realm.dryLand(u, v, .75)) return;
   const seed = sample(Math.floor(x / 182), Math.floor(y / 182), 511);

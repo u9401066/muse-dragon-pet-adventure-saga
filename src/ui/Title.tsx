@@ -17,7 +17,7 @@ import { Renewed } from './Renewed.tsx';
 import { saveFile } from './Take.tsx';
 import { textOf } from './vault.ts';
 import { STAMP } from './version.ts';
-import { BookName, COVER, Cover, Opening, SHOTS, useArt } from './Opening.tsx';
+import { BookName, Cover, Opening, SHOTS, useArt } from './Opening.tsx';
 
 /** broken：讀不懂的存檔，原檔保留；later：是更新的遊戲寫的 */
 export type Slot = { save: SaveData } | { broken: true; raw: unknown; later: boolean } | null;
@@ -35,7 +35,7 @@ export function SoundChoice({ on, onChange }: { on: boolean; onChange: (on: bool
     <label key={t}><input type="radio" name="sound" checked={on === v} onChange={() => onChange(v)} />{t}</label>))}</fieldset>;
 }
 
-/** 封面到了以後，才先拿開場的圖，不跟封面搶網路 */
+/** 選新遊戲才預取開場，繼續舊進度不取 */
 function Ahead({ src }: { src: string }) { useArt(src); return null; }
 
 /** 首頁翻到哪一頁。front 是一打開看到的，其他都從那裡進去 */
@@ -89,7 +89,7 @@ export function Title({ slots, where, ready, failed, error, onOpen, onNew, onAhe
   /** 開場播完要做什麼：watch 回到選單，new 開新的一本 */
   const [opening, setOpening] = useState<'watch' | 'new' | null>(null);
   const [leaf, turn] = useState<Leaf>('front'), [loud, setLoud] = useState(sound.on);
-  const jacket = useArt(COVER.sky);
+
   const empty = slots?.findIndex((s) => s === null) ?? -1, used = slots?.some((s) => s !== null) ?? false, last = latest(slots), read = keptIn(slots).some(({ save }) => readAll(save.progress));
   if (opening) return <Opening {...(opening === 'new' && { onLoaded: onAhead })} onDone={() => { const next = opening; setOpening(null); if (next === 'new') onNew(empty); }} />;
   const back = (to: Leaf = 'front') => <button type="button" data-back className="quiet" onClick={() => turn(to)}>返回</button>;
@@ -102,7 +102,7 @@ export function Title({ slots, where, ready, failed, error, onOpen, onNew, onAhe
       : <>
         {where === 'none' && <p className="note">{KEPT.none}</p>}
         {last && <div className="book"><button type="button" className="go" data-muted={quiet(last.save)} disabled={!ready} onClick={() => onOpen(last.slot)}>
-          <b>{ready ? '繼續' : '準備中…'}</b><span>第 {last.slot + 1} 本　{placeOf(last.save)}　{day(last.save.sync.updatedAt)}</span></button></div>}
+          <b>{ready ? '繼續' : '準備中…'}</b><span>第 {last.slot + 1} 本 {placeOf(last.save)} {day(last.save.sync.updatedAt)}</span></button></div>}
         {read && <button type="button" className="quiet" onClick={onNovel}>讀《{GAME.name}》全書</button>}
         {!last && <button type="button" className="go" onClick={() => turn('new')}>新遊戲</button>}
       </>,
@@ -131,7 +131,7 @@ export function Title({ slots, where, ready, failed, error, onOpen, onNew, onAhe
   return (
     <section className="title">
       <Cover />
-      {jacket && <Ahead src={SHOTS[0]!.image} />}
+      {leaf === 'new' && <Ahead src={SHOTS[0]!.image} />}
       <h1 className="book-name"><span><BookName /><small>{GAME.tagline}</small></span></h1>
       <div key={leaf} className={`binding ${leaf}`}>
         {pages[leaf]()}

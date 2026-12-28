@@ -79,7 +79,7 @@ function Overlays({ play, save }: { play: Play; save: SaveData }) {
       <div className="row"><button type="button" data-back className="quiet" onClick={close}>先回岸上</button>
         <button type="button" className="go" onClick={() => battle.fight({ bridge:o.bridge, foe:'bridge-colossus', object:null, next:null, script:null })}>替橋喚名</button></div>
     </section>;
-    case 'wayside': return <Lookout key={o.id} id={o.id} onClose={() => { act({ type: 'flag', flag: lookedAt(o.id) }); close(); }} />;
+    case 'wayside': return <Lookout key={o.id} id={o.id} flags={save.progress.flags} onSkip={close} onClose={() => { act({ type: 'flag', flag: lookedAt(o.id) }); close(); }} />;
     case 'mend': return <MendSheet zone={zone} save={save} act={(a) => { const r = act(a); cheer(r.gains); trip.redress(); return !r.refused; }} onClose={close} />;
     case 'plot': return <PlotSheet zone={trip.view(zone)} save={save} act={(a) => { const r = act(a); if (a.type !== 'plant') cheer(r.gains); trip.redress(); return !r.refused; }} onClose={close} />;
     case 'stone': return <StoneSheet stone={stoneAt(zone.id)!} save={save} act={act} onClose={close} />;
@@ -134,8 +134,9 @@ export function App({ backend, onPlay }: { backend?: Backend | undefined; /** �
   useEffect(() => { if (where === 'title') rides.current = 0; }, [where]);
   // 帶路走過幾次，也算會走了
   useEffect(() => { if (guiding && save && !tipped && ++rides.current >= RIDES) act({ type: 'flag', flag: TIP }); }, [guiding]);
-  // 有提示、帶路、對手或任務就在手邊時，路上的話都讓開
-  const hush = !free || !!book.current?.stuck || wait || guiding || toast || scene.alone || scene.early || near?.kind === 'foe' || (near && near.id === aims?.guide) || !tipped;
+  // 野外沿路走仍能聽見旅伴說話。城鎮帶路、任務、提示與遇敵優先。
+  const hush = !free || !!book.current?.stuck || wait || toast || scene.alone || scene.early || !tipped ||
+    (where === 'kingdom' ? !!(walk.shadow || walk.place || walk.beside) : guiding || near?.kind === 'foe' || (near && near.id === aims?.guide));
 
   return (<DeskContext.Provider value={desk}><EditionContext.Provider value={play.edition}>
     <main className="phone" data-text={desk.size} {...steady} onClick={click}>
@@ -150,7 +151,7 @@ export function App({ backend, onPlay }: { backend?: Backend | undefined; /** �
       <Stick hidden={!free} tip={!!save && !tipped && !(quiet && teaching(save, scene.alone, heed, panel === 'mates'))}
         onPush={() => { if (free && book.current && !book.current.save.progress.flags.includes(TIP)) act({ type: 'flag', flag: TIP }); }} />
       <Arrive show={where === 'zone' && o?.kind !== 'battle'} />
-      {save && world && <Overheard zone={where === 'zone' ? zone.id : null} open={!hush} indoors={() => world.zoneScene.indoors} save={save} act={act} />}
+      {save && world && <Overheard zone={where === 'zone' ? zone.id : where === 'kingdom' ? 'kingdom' : null} open={!hush} indoors={() => world.zoneScene.indoors} save={save} act={act} />}
       {free && save && <Nearby play={play} save={save} />}
       {toast && o?.kind !== 'battle' && o?.kind !== 'road' && (toast.quest
         ? <div key={toast.id} className="sealed"><QuestBanner state={toast.quest} title={gentleText(toast.text)} /></div>

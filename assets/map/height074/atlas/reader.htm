@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-Hant-TW"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>洛恩王國環境誌｜銀脊的糧與火</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#142f32;color:#f9f1db;font:16px/1.45 system-ui;display:flex;height:100dvh;flex-direction:column}
+header,footer{padding:9px max(10px,calc((100vw - 1050px)/2));display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+header b{flex:1;font:600 21px serif;white-space:nowrap}nav{display:flex;gap:5px;flex:1;justify-content:flex-end}
+select,button{font:inherit;border-radius:6px;border:1px solid #978564;min-height:42px;min-width:43px;color:inherit;background:#264244;cursor:pointer;padding:5px}
+select{max-width:260px;flex:1}option{font:inherit}button:hover{background:#466166}
+main{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:#0c2225}
+canvas{display:block;margin:auto;cursor:crosshair}output{font-size:15px}
+@media(max-width:680px){header{padding:6px 9px;gap:4px}header b{font-size:16px}nav{flex-basis:100%}select{max-width:none;min-width:0;width:130px}footer{padding:7px 10px}}
+</style><body>
+<header><b>洛恩王國環境誌</b><nav><select aria-label="選圖"></select><button id="less" aria-label="縮小">−</button><button id="more" aria-label="放大">＋</button><button id="fit">全頁</button></nav></header>
+<main><canvas width="2370" height="2160" aria-label="等比例環境圖與圖說"></canvas></main>
+<footer><output aria-live="polite">點地圖讀取資料，按＋放大。氣候為一公里格網推估。</output></footer>
+<!--資料-->

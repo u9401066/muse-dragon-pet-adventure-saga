@@ -1,6 +1,11 @@
 /** Smoke／edge：六首曲子的樂譜資料，以及沒有聲音裝置時不丟錯（docs/audio.md） */
 import { describe, expect, test } from 'bun:test';
-import { sound, SFX_NAMES } from '../src/ui/audio.ts';
+import { sound, SFX_NAMES, type Desk } from '../src/ui/audio.ts';
+import { EventEmitter } from 'node:events';
+import { TerrainAudio } from '../src/ui/audio-terrain.ts';
+import { Realm, type Shape } from '../src/engine/realm.ts';
+import { kingdom, terrain } from '../src/ui/content.ts';
+import shape from '../src/content/maps/kingdom-shape.json';
 import { barsOf, compile, pitchOf, SCORES, songBeats, spread, type SongName, type Voice } from '../src/ui/audio-songs.ts';
 
 const RANGE: Record<Exclude<Voice, 'drum'>, [string, string]> = { lute: ['G2', 'A5'], harp: ['G2', 'C6'], flute: ['G4', 'C6'], organ: ['G2', 'E4'], strings: ['G2', 'C6'], reed: ['G3', 'C6'], brass: ['G2', 'C6'],
@@ -60,4 +65,42 @@ describe('edge：沒有聲音裝置', () => {
     sound.enable(true); sound.unlock();
     expect([sound.on, sound.voices]).toEqual([true, 0]);
   });
+});
+
+test('野外聲音：從林地走到溪邊，進入戰鬥、開面板與離場都收回音源', () => {
+  const r = new Realm(kingdom, shape as unknown as Shape, terrain);
+  const events = new EventEmitter();
+  const target = (n: number) => expect(Number.isFinite(n) && n >= 0).toBe(true);
+  // Bun 沒有 Web Audio。用同一條地圖路徑跑過靜音和已解鎖兩種情況。
+  const node = { connect() {}, disconnect() {} };
+  const ctx = {
+    state: 'running', currentTime: 0,
+    createBuffer: (_: number, n: number) => ({ getChannelData: () => new Float32Array(n) }),
+    createBufferSource: () => ({ ...node, playbackRate: {}, start() {}, onended() {}, stop() { this.onended(); } }),
+    createGain: () => ({ ...node, gain: { setTargetAtTime: target } }),
+    createBiquadFilter: () => ({ ...node, frequency: { setTargetAtTime: target } }),
+  };
+  const d = { ctx, live: new Set(), cache: new Map() } as unknown as Desk;
+  const audio = new TerrainAudio(() => sound.on ? d : null);
+  const walk = (x: number, y: number, held = false) => {
+    ctx.currentTime += .3;
+    audio.update(ctx.currentTime * 1000, r, x, y, held);
+    return d.live.size;
+  };
+  new TerrainAudio().update(0, r, 97, 691, false);
+  for (const event of ['shutdown', 'destroy']) {
+    audio.bind(events);
+    expect(walk(97, 691)).toBe(2);
+    expect(walk(325.5, 526.5)).toBe(3);
+    for (const [x,y] of r.rivers.lines[0]!.filter((_,i) => i % 30 === 0)) expect(walk(x,y)).toBe(3);
+    events.emit('sleep');
+    expect(d.live.size).toBe(0);
+    expect(walk(287, 402)).toBe(2);
+    expect(walk(287, 402, true)).toBe(0);
+    expect(walk(97, 674)).toBe(2);
+    events.emit(event);
+    expect(events.eventNames()).toHaveLength(0);
+    expect(d.live.size).toBe(0);
+  }
+  expect(d.cache.size).toBe(2);
 });

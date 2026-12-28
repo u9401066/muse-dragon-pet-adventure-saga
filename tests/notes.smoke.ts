@@ -1,3 +1,4 @@
+import { fieldNotes } from '../src/ui/Geology.tsx';
 import { describe, expect, test } from 'bun:test';
 import { readdirSync } from 'node:fs';
 import marks from '../assets/notes/marks.json';
@@ -30,4 +31,12 @@ describe('手札小註', () => {
     }
     for (const [id, at] of Object.entries(marks as Record<string, number[][]>)) for (const [x, y] of at) expect(`${id} ${x! >= 6 && x! <= 94 && y! >= 4 && y! <= 96}`).toBe(`${id} true`);
   });
+});
+
+test('地質誌每幅剖面都能從一則已存在的手札小註讀到',()=>{
+  expect(new Set(fieldNotes.map(row=>row[0])).size).toBe(fieldNotes.length);
+  for(const [id,title,description,question,hint] of fieldNotes){
+    expect(byId.has(id)).toBeTrue();
+    expect([title,description,question,hint].every(t=>t.trim().length>0)).toBeTrue();
+  }
 });

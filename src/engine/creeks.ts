@@ -1,4 +1,5 @@
 /** 路邊故事旁的溪、池與海灣：在哪裡、多寬、哪裡會踩到水。畫岸和走路讀同一份 */
+import { inCreek } from './landform/streams.ts';
 import { SCALE as S, sample, type Realm, type Spot } from './realm.ts';
 
 type Kind = 'bridge' | 'stream' | 'pond' | 'shore' | 'dry' | 'sea';
@@ -24,7 +25,7 @@ function locate(r: Realm, s: Spot) {
   const x = s.at[0] * S, y = s.at[1] * S;
   const dry = r.dryGround(...s.at,.15);
   const width = dry ? 168 : 112;
-  const offsets = [0,-24,24,-48,48,-72,72,-96,96,-112,112,-128,128,-144,144,-160,160];
+  const offsets = [0,-24,24,-48,48,-72,72,-96,96,-112,112,-128,128,-144,144];
   for (const dy of [-56,-72,-88,-40,-24,0,16,32,-104]) for (const dx of offsets) {
     const u = x + dx, v = y + dy;
     if (dry && ![-66,0,66].every(a => r.dryGround((u+a)/S,v/S,.05))) continue;
@@ -124,7 +125,7 @@ export function waterAt(r:Realm) {
   const wet = (x:number,y:number) => {
     const points=cells.get(Math.floor(x*S/cell)*65536+Math.floor(y*S/cell));
     if (points) for (const b of points) if ((b.x-x*S)**2+(b.y-y*S)**2 < b.radius**2) return true;
-    return false;
+    return inCreek(x,y);
   };
   queries.set(r,wet);
   return wet;

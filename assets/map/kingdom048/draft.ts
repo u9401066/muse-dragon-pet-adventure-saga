@@ -58,7 +58,7 @@ export function groundKeys(x: number, y: number, w: number, h: number, pad: numb
 /** 預備磚以離視窗邊緣的距離排序，直立手機也能優先照顧前進方向的上下緣。
  * 必畫與留存的方形範圍沿用原值。保留區只需四個邊界，不逐格建陣列再排序。 */
 export function groundPlan(x: number, y: number, w: number, h: number, tile: number,
-  loaded: ReadonlyMap<string, unknown>, prev?: { x: number; y: number }) {
+  loaded: ReadonlyMap<string, unknown>, prev?: { x: number; y: number }, retention = 800) {
   const left = x - w / 2, right = x + w / 2, top = y - h / 2, bottom = y + h / 2;
   const near = (key: string, pad: number) => {
     const slash = key.indexOf('/');
@@ -84,6 +84,6 @@ export function groundPlan(x: number, y: number, w: number, h: number, tile: num
   return {
     queue: queue.sort((a, b) => a[1] - b[1]).map(([key]) => key),
     buffer: (key: string) => near(key, 330 + 96),
-    keep: (key: string) => near(key, 800),
+    keep: (key: string) => near(key, Math.max(426, retention)),
   };
 }

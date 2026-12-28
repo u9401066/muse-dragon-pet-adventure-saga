@@ -32,3 +32,16 @@ test('單張地標超過折返預算仍可顯示，走遠才卸下', () => {
   leave();
   expect(unloaded).toBe(true);
 });
+
+test('相鄰林地共用樹冠，重複卸下一側不能把另一側還在用的圖交回',()=>{
+  const removed:string[]=[];
+  const textures=new MapTextures(1024);
+  textures.add('樟樹',()=>removed.push('樟樹'),2048);
+  const a=textures.use('樟樹')!, b=textures.use('樟樹')!;
+  a(); a();
+  expect(textures.snapshot()).toMatchObject({idleRGBA:0,evictableRGBA:2048});
+  expect(removed).toEqual([]);
+  b();
+  expect(removed).toEqual(['樟樹']);
+  expect(textures.snapshot().evictableRGBA).toBe(0);
+});

@@ -1,0 +1,171 @@
+import { expect, test } from 'bun:test';
+import { readFileSync } from 'node:fs';
+import { dimensions } from '../scripts/webp.ts';
+import { sun } from '../assets/map/daylight/sun.ts';
+import { riverNear } from '../src/engine/landform/channel.ts';
+import { habitatAt } from '../src/engine/landform/ecology.ts';
+import { inCreek } from '../src/engine/landform/streams.ts';
+import { SCALE } from '../src/engine/realm.ts';
+import { realm } from '../src/ui/realm.ts';
+import { roadFile } from '../src/ui/road/art.ts';
+import { animalArt, watchAnimal } from '../src/ui/world/fauna.ts';
+import { hold, on } from '../src/ui/world/link.ts';
+import { Ground, TILE, type Growth } from '../src/ui/world/land.ts';
+import { LAND_ART } from '../src/ui/world/land-art.ts';
+
+function woodland() {
+  const r = realm();
+  const art = Object.fromEntries(LAND_ART.map(key=>{
+    const [width,height] = dimensions(readFileSync(roadFile(key)))!;
+    return [key,{width,height,naturalWidth:width,naturalHeight:height}];
+  }));
+  const ground:Ground = Object.assign(Object.create(Ground.prototype),{realm:r,art,entries:[]});
+  return {r,ground};
+}
+
+test('河段與森林各有訪客，跨磚折返仍在原處，落腳與小跳都留在路外乾岸',()=>{
+  const {r,ground} = woodland();
+  const sites = [
+    ['source','dipper',803.2,669.81], ['middle','kingfisher',348.48,686.8],
+    ['lower','egret',864.39,935.25], ['meadow','magpie',591.84,923.61],
+    ['cloud','muntjac',593.88,469.8], ['fir','mikado',626.85,233.25],
+    ['meadow','leopard-cat',576.30,798.446], ['meadow','night-heron',601.578,805.054],
+  ] as const;
+  for (const [habitat,key,x,y] of sites) {
+    const visit = () => ground.scatter(Math.floor(x*SCALE/TILE),Math.floor(y*SCALE/TILE));
+    const group = visit();
+    expect(visit()).toEqual(group);
+    const a = group.find(g=>g.key === key && Math.hypot(g.x-x*SCALE,g.y-y*SCALE)<1)!;
+    expect(a).toBeDefined();
+    // 最前方的樹可能從隔壁那一磚伸過來，連腳影和鳥的小跳都要看得見。
+    const left=Math.floor(a.x/TILE), top=Math.floor(a.y/TILE);
+    for (let i=left-1;i<=left+1;i++) for(let j=top;j<=top+1;j++) {
+      const cover=ground.scatter(i,j).filter(t=>t.h>=42 && t.y>=a.y && t.y-a.y<t.h &&
+        Math.abs(t.x-a.x)<(t.w+a.w)*.5+6);
+      expect(cover).toEqual([]);
+    }
+    const u = a.x/SCALE, v = a.y/SCALE;
+    expect(riverNear(r,u,v,3.8)?.stage ?? habitatAt(r,u,v).id).toBe(habitat);
+    const reach = (a.w/2+6)/SCALE;
+    expect(r.verge(u,v)).toBeGreaterThan(reach);
+    expect(r.dryLand(u,v,reach)).toBeTrue();
+    expect(inCreek(u,v,reach)).toBeFalse();
+    const [width,height] = dimensions(readFileSync(animalArt[key]!))!;
+    expect(Math.abs(width!/height! - a.w/a.h)).toBeLessThan(.1);
+  }
+});
+
+test('跨磚的藍鵲先後跟跳、小白鷺沿乾岸錯開探食，晚載入與暫停不打亂動作',async()=>{
+  const {r,ground} = woodland();
+  const hour = sun.now, paused = hold.on;
+  function actor(g:Growth,still:boolean) {
+    const image = () => ({x:g.x,y:g.y,visible:false,alpha:0,rotation:0,flipX:g.flip});
+    const img = image(), shade = image();
+    return {g,img,shade,update:watchAnimal(img,shade,g,still,async()=>true)};
+  }
+  try {
+    sun.now = 12;
+    hold.on = false;
+    for (const [key,u,v,count] of [['magpie',576,798,3],['egret',864.2,935.8,2]] as const) {
+      const x = u*SCALE, y = v*SCALE;
+      const view = {x:x-140,y:y-140,right:x+140,bottom:y+140};
+      const party = {x:x+180,y};
+      const birds:Growth[] = [];
+      const row = Math.floor(y/TILE), col = Math.floor(x/TILE);
+      for (let i=col-1;i<=col+1;i++) for (let j=row-1;j<=row+1;j++)
+        birds.push(...ground.scatter(i,j).filter(a=>a.key===key && Math.hypot(a.x-x,a.y-y)<90));
+      expect(birds).toHaveLength(count);
+      if (key==='magpie') expect(new Set(birds.map(b=>Math.floor(b.x/TILE))).size).toBe(2);
+      for (const a of birds) {
+        const p = a.x/SCALE, q = a.y/SCALE, reach = (a.w/2+6)/SCALE;
+        expect(r.verge(p,q)).toBeGreaterThan(reach);
+        expect(r.dryLand(p,q,reach)).toBeTrue();
+        expect(inCreek(p,q,reach)).toBeFalse();
+        if (key==='egret') expect(riverNear(r,p,q,3.8)?.stage).toBe('lower');
+        else expect(['grove','meadow']).toContain(habitatAt(r,p,q).id);
+      }
+      const actors = birds.map(b=>actor(b,false));
+      const fixed = actor(birds[0]!,true);
+      const moved = new Set<Growth>();
+      for (let time=0;time<=12_000;time+=40) {
+        fixed.update(time,40,1,view,party,time);
+        const active:Growth[] = [];
+        for (const [i,{g,img,shade,update}] of actors.entries()) {
+          if (time < i*240) continue;
+          update(time,40,1,view,party,time);
+          expect(Math.abs(img.x-g.x)).toBeLessThanOrEqual(6);
+          expect(shade.x).toBe(img.x);
+          expect(shade.y).toBe(g.y);
+          if (time<1200 || (key==='magpie' ? img.y===g.y : Math.abs(img.rotation)<.06)) continue;
+          active.push(g);
+          moved.add(g);
+          hold.on = true;
+          const pose = {...img}, shadow = {...shade};
+          update(time+40,40,1,view,party,time+40);
+          expect(img).toEqual(pose);
+          expect(shade).toEqual(shadow);
+          hold.on = false;
+        }
+        expect(active.length).toBeLessThanOrEqual(1);
+        await Promise.resolve();
+      }
+      expect(moved.size).toBe(count);
+      expect(fixed.img).toMatchObject({x:fixed.g.x,y:fixed.g.y,rotation:0,visible:true});
+    }
+  } finally {
+    sun.now = hour; hold.on = paused;
+  }
+});
+
+test('原地入夜，鳥影淡去、石虎現身；畫外、霧中、暫停時不記，減少動態仍可觀察',async()=>{
+  const hour = sun.now, paused = hold.on;
+  const party = {x:575*SCALE,y:798.4*SCALE};
+  const view = {x:party.x-120,y:party.y-120,right:party.x+120,bottom:party.y+120};
+  const loads:string[] = [], sightings:string[] = [];
+  const off = on('sighting',(key,x,y)=>sightings.push(`${key} ${Math.floor(x)} ${Math.floor(y)}`));
+  function actor(key:string, u:number, v:number, still:boolean) {
+    const g = {key,x:u*SCALE,y:v*SCALE,w:25,h:20,flip:false};
+    const image = () => ({x:g.x,y:g.y,visible:false,alpha:0,rotation:0,flipX:false});
+    const img = image(), shade = image();
+    const update = watchAnimal(img,shade,g,still,async()=>{ loads.push(key); return true; });
+    return {img,shade,update};
+  }
+  const bird = actor('magpie',575.963,798.081,false), cat = actor('leopard-cat',576.300,798.446,true);
+  let time = 0;
+  async function walk(frames:number, fog=1) {
+    for (let i=0;i<frames;i++) {
+      time+=50;
+      for (const a of [bird,cat]) a.update(time,50,fog,view,party);
+      await Promise.resolve();
+    }
+  }
+  try {
+    sun.now = 12;
+    hold.on = false;
+    view.x -= 250; view.right -= 250;
+    await walk(4);
+    expect(loads).toEqual([]);
+    view.x += 250; view.right += 250;
+    await walk(20,.3);
+    expect(loads).toEqual(['magpie']);
+    expect(sightings).toEqual([]);
+    await walk(10);
+    expect(sightings).toEqual(['magpie 575 798']);
+    sun.now = 23;
+    hold.on = true;
+    await walk(5);
+    expect(bird.img.alpha).toBeGreaterThan(0);
+    expect(bird.img.alpha).toBeLessThan(1);
+    await walk(10);
+    expect(bird.img.visible || bird.shade.visible).toBeFalse();
+    expect(cat.img.visible && cat.shade.visible).toBeTrue();
+    expect(cat.img.rotation).toBe(0);
+    expect(sightings).toHaveLength(1);
+    hold.on = false;
+    await walk(20);
+    expect(sightings).toEqual(['magpie 575 798','leopard-cat 576 798']);
+    expect(loads).toEqual(['magpie','leopard-cat']);
+  } finally {
+    off(); sun.now = hour; hold.on = paused;
+  }
+});

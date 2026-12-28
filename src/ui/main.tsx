@@ -7,6 +7,7 @@ import { Safe } from './Safe.tsx';
 import type { Play } from './usePlay.ts';
 import '../../assets/ui/controls.ts';
 import './game.css';
+import './fonts/cover.css';
 import './pack.css';
 import './opening.css';
 import './battle.css';

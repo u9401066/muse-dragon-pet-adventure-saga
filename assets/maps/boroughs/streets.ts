@@ -4,7 +4,7 @@ import type { Block } from './index.ts';
 export const blocks: readonly Block[] = [
   {"id": "practice", "name": "學徒庭", "pack": "everlight", "door": [653, 817, 270], "lights": [[486, 543], [658, 607]], "clearance": 2.22},
   {"id": "glass-lake", "name": "玻璃匠村", "pack": "realm-2", "door": [599, 730, 256], "lights": [[701, 464], [255, 602], [622, 559], [439, 560], [770, 565], [119, 547], [114, 335], [1028, 286], [523, 170], [601, 316]], "clearance": 2.22},
-  {"id": "knights", "name": "騎士校場", "pack": "everlight", "door": [688, 882, 273], "lights": [[881, 636]], "clearance": 2.18},
+  {"id": "knights", "name": "騎士校場", "pack": "everlight", "door": [768, 535, 180], "lights": [[190, 409]], "clearance": 2.06},
   {"id": "lantern-street", "name": "燭匠街", "pack": "realm-2", "door": [651, 808, 262], "lights": [[658, 447], [102, 564], [1232, 550], [680, 525], [981, 579], [718, 610], [1051, 603], [1115, 632], [190, 365], [1114, 348]], "clearance": 2.17},
   {"id": "seven-wells", "name": "七井礦場", "pack": "millstone", "door": [714, 890, 298], "lights": [[399, 727], [672, 666], [717, 727], [1186, 801], [1283, 433]], "clearance": 2.18},
   {"id": "silent-granary", "name": "無聲穀窖", "pack": "rest", "door": [762, 920, 373], "lights": [[510, 625], [1272, 705], [1388, 705]], "clearance": 2.55},

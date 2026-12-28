@@ -7,7 +7,15 @@ const browser=await chromium.launch({executablePath:process.env.CHROME_BIN??'/us
 try {
   const p=await browser.newPage({viewport:{width:2700,height:3780}});
   p.on('console',(msg: { type(): string; text(): string })=>{if(msg.type()==='error')console.error(msg.text().slice(0,180))});
-  await p.setContent('<!DOCTYPE html><meta charset=utf-8><style>body{margin:0}@font-face{font-family:Kai;src:url(data:font/woff2;base64,'+font+')}</style>'+svg,{timeout:90000});
-  await p.evaluate(async()=>{await document.fonts.ready;});
-  await p.screenshot({path:process.argv[3]??'dist/atlas.png'});
+  // 內嵌字型後整幅轉點陣圖，避免截圖分塊反覆描繪全境的等高線與圖章。
+  const png=await p.evaluate(async (code:string)=>{
+    const img=new Image();
+    img.src=URL.createObjectURL(new Blob([code],{type:'image/svg+xml'}));
+    await img.decode();
+    const canvas=document.createElement('canvas');
+    canvas.width=img.width;canvas.height=img.height;
+    canvas.getContext('2d',{willReadFrequently:true})!.drawImage(img,0,0);
+    return canvas.toDataURL().slice('data:image/png;base64,'.length);
+  },svg.replace('<defs>','<defs><style>@font-face{font-family:Kai;src:url(data:font/woff2;base64,'+font+')}</style>'));
+  await Bun.write(process.argv[3]??'dist/atlas.png',Buffer.from(png,'base64'));
 } finally {await browser.close()}

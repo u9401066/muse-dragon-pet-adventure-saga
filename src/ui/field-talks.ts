@@ -1,0 +1,48 @@
+import { fieldIds, fieldTalks, type FieldTopic } from '../content/field-talks.ts';
+import { habitatAt, type Habitat } from '../engine/landform/ecology.ts';
+import { saddle } from '../engine/landform/south.ts';
+import { cleftEnds, school, schoolGate, southGate } from '../engine/landform/school.ts';
+import { paceOf, type Pt, type Realm } from '../engine/realm.ts';
+import { apart } from '../engine/company.ts';
+import { has } from '../engine/quest.ts';
+import type { Overheard } from '../content/overheard.ts';
+import type { Said } from '../engine/overheard.ts';
+import type { SaveData } from '../save/types.ts';
+import { pictures } from './nature/pictures.ts';
+import north from '../../assets/map/roads074/posts/north-watch.webp';
+import south from '../../assets/map/roads074/posts/south-watch.webp';
+import arena from '../../assets/maps/depth/knights.webp';
+import high from '../../assets/battle/cloud-pasture.webp';
+import bare from '../../assets/battle/thunder-cliff.webp';
+import gap from '../../assets/battle/old-ferry.webp';
+import tree from '../../assets/maps/wayside/snow-marker.webp';
+import blue from '../../assets/map/wheel055/blue0.webp';
+import salt from '../../assets/map/wheel055/salt1.webp';
+import cleft from '../../assets/map/roads074/posts/cleft-sign.webp';
+
+export const fieldArt: Record<FieldTopic, string> = {
+  north, south, school:arena, pass:gap, frost:tree, stream:blue, shore:salt, pasture:high, dry:bare, cleft,
+  sea:pictures['humpback-dolphin']!, grove:pictures['tree-fern']!, cloud:pictures.mikado!,
+  ravine:pictures['fish-owl']!, fir:pictures.fir!, meadow:pictures['leopard-cat']!,
+};
+type Progress = Pick<SaveData['progress'], 'talks'|'flags'|'story'>;
+function words(key:FieldTopic): Said {
+  const [spot,first,second,note]=fieldTalks[key];
+  return {id:'wild/'+key+'/0',zone:'kingdom',spot,version:'',note,
+    lines:[{who:'dragon',text:first},{who:'sylvie',text:second}]};
+}
+export function heardInField(p: Progress): Said[] {
+  return Array.from(fieldIds, ([id,key])=>p.talks[id]==='' ? [words(key)] : []).flat();
+}
+
+// 優先說腳邊可辨認的地標。沒有地標才用植被查詢，與沿路散布共用低解析高程格網。
+const sites: readonly [FieldTopic,Pt,number][] = [
+  ['north',schoolGate,4], ['south',southGate,4], ['school',school,6], ['pass',saddle,6], ['cleft',cleftEnds[0],6],
+];
+export function nextInField(file:Overheard,r:Realm,p:Progress,at:Pt):Said|null {
+  const [x,y]=at;
+  if(apart(p) || has(p,file.hush.from)&&!has(p,file.hush.until) || r.fade(x,y)>0 || !paceOf(r.ground(x,y)))return null;
+  const site=sites.find(([,pos,d])=>Math.hypot(x-pos[0],y-pos[1])<=d && !r.fade(...pos));
+  const key:FieldTopic|Habitat['id']=site?.[0] ?? habitatAt(r,x,y).id;
+  return 'wild/'+key+'/0' in p.talks ? null : words(key);
+}

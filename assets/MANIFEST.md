@@ -413,7 +413,53 @@
 | `maps/wayside/empty-nest.webp` | 舊河原，空空的鳥窩 | 480×400 WebP，透明背景 | 36984 | `122779849d5ca823a4b08c203871ef2fc04fc089fa92ae18d6e5e2af7319fe2d` | 取自 `map/traces/bird-nest.webp`（ImageGen 原創，ImageMagick 分切與轉檔），放大置中 |
 | `maps/wayside/last-dandelion.webp` | 三燈灣，等風的蒲公英 | 480×400 WebP，透明背景 | 34268 | `e197f3ddc3a970a93577cbeefd301f2922b77bd3ba1352f01fe060daba6dd81d` | 取自 `map/traces/dandelion.webp`（ImageGen 原創，ImageMagick 分切與轉檔），放大置中 |
 | `maps/wayside/hat-tree.webp` | 三燈灣，留住帽子的樹 | 480×400 WebP，透明背景 | 46584 | `89aa58f4e4097cf5282092277950dd0a67e281b37b715b21acaeaa4e0acaa538` | 取自 `map/traces/hat-on-thorn.webp`（ImageGen 原創，ImageMagick 分切與轉檔），放大置中 |
-| `maps/kingdom.webp` | 洛恩王國全圖，校正過河處 | 2400×3360 WebP | 498718 | `fc1f8344633f00fc481afd45f637fa44e1a47aa193dc46405a0d13068a9db3c5` | [Codex 原創製圖](ref/bridge-audit070/README.md) |
+| `maps/kingdom.webp` | 洛恩王國全圖，山影、河湖、道路與五十條小徑 | 2400×3360 WebP | 478414 | `0d415e0e586dc885f083872997c276fb09fb3d123455722757451b4c37304ab1` | [Codex 原創製圖](map/atlas053/README.md) |
+| `maps/kingdom-height.webp` | 洛恩等高線圖，低地五十公尺、二百公尺起每二百公尺至六千公尺 | 2400×3360 WebP | 485704 | `04af1848b6bee34b24b31653427969a2cdaaefaf322715b3960416e77e68774b` | [Codex 原創製圖](map/atlas053/README.md) |
+| `nature074/plates/muntjac.webp` | 生態圖鑑・山羌 示意圖 | 362×362 WebP | 45548 | `8ec8e66252db53b089e30b6fef7a7ef1a53bef7b3da1e4acfad357ad7b7b85b1` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
+| `nature074/plates/paper-mulberry.webp` | 生態圖鑑・構樹 示意圖 | 362×362 WebP | 35778 | `d4367ba40a8f2b0ecbb8c2ce31e2800241cba2f671dd53fe6f9c95428e25cc64` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
+| `nature074/plates/civet.webp` | 生態圖鑑・白鼻心 示意圖 | 362×362 WebP | 44522 | `912d2c06fb687743b47d87357eac2b2f6604e6b917ce9e2de471ce9388708f8f` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
+| `nature074/plates/tree-fern.webp` | 生態圖鑑・筆筒樹 示意圖 | 362×362 WebP | 48008 | `3c321d4aaed014a99f577023f25bd9cc8e6c02376404d7092418ce335fe77607` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
+| `nature074/plates/swallow.webp` | 生態圖鑑・家燕 示意圖 | 362×362 WebP | 18500 | `9b28cd338a810320243df2cc0d8198a4a4fc42a7ee028c6cf11c093b2927e26f` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
+| `nature074/plates/sorrel.webp` | 生態圖鑑・酢漿草 示意圖 | 362×362 WebP | 39568 | `a323fa059a63a2eb19dc34d9192bbf0bfc75b24fcdfe3dfb69e91f47c552c72b` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
+| `nature074/plates/banyan.webp` | 生態圖鑑・榕樹 示意圖 | 362×362 WebP | 57604 | `fdfe394503a3a0be7d2b760f16ee39c662051d07d67be9aa2407bec262720540` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
+| `nature074/plates/rain-tree.webp` | 生態圖鑑・臺灣欒樹 示意圖 | 362×362 WebP | 37256 | `b668262722ec1425f2eec5a59fa0dff0ca11b391ab0f7b18d0697a233f5f706e` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
+| `nature074/plates/black-winged-firefly.webp` | 生態圖鑑・黑翅螢 示意圖 | 362×362 WebP | 28348 | `9e1ec1420464f57f425bb1538c3360dd67286706d188a3c66e714c9ce0e9ac47` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
+| `nature074/plates/aquatic-firefly.webp` | 生態圖鑑・黃緣螢 示意圖 | 362×362 WebP | 26912 | `ecf94e627fad8fc02e5e33d04b4d0f5b231462c4cca5e963ad33311878385fcd` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
+| `nature074/plates/fish-owl.webp` | 生態圖鑑・黃魚鴞 示意圖 | 362×362 WebP | 46454 | `be009156551c67323bd12093ae27add535a810bd2c232e52359324a8a273761d` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
+| `nature074/plates/crow-butterflies.webp` | 生態圖鑑・紫斑蝶 示意圖 | 362×362 WebP | 23260 | `8215cf2ab02091d33a92304955d0cedbb261520ee23ccd28a8576e9e207bffca` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
+| `nature074/plates/aiyu.webp` | 生態圖鑑・愛玉子 示意圖 | 312×312 WebP | 29744 | `58c8cc87b05e20297ae8130d0fe4574625a1e9c1365efe2b60377bf32dba65d9` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
+| `nature074/plates/salamander.webp` | 生態圖鑑・臺灣山椒魚 示意圖 | 312×312 WebP | 38482 | `b41563b556be7256f1858c8c80d44daa043462644dfa5519aef4f2b9435886e8` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
+| `nature074/plates/mikado.webp` | 生態圖鑑・帝雉 示意圖 | 312×312 WebP | 32150 | `dafb890f90c5f53870f70b6a26d15c7fddb8e67c736becd2b807e2afe288e148` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
+| `nature074/plates/fir.webp` | 生態圖鑑・臺灣冷杉 示意圖 | 312×312 WebP | 33236 | `1e3842d50d54c3fe65c1df8059dc3deb2a2580c125ff98e5744675e48b688d21` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
+| `nature074/plates/grey-faced-buzzard.webp` | 生態圖鑑・灰面鵟鷹 示意圖 | 312×312 WebP | 26822 | `93488e559a86b01e7e7b5637fae144e2dc2889d0d1ac191614d4433e872153d1` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
+| `nature074/plates/black-bear.webp` | 生態圖鑑・臺灣黑熊 示意圖 | 312×312 WebP | 37222 | `f232400af845927bd056a91b80e1072751cb37e8d1188f4aa86c9d8dd0f4993e` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
+| `nature074/plates/prickly-ash.webp` | 生態圖鑑・刺蔥 示意圖 | 312×312 WebP | 28968 | `01065f7cc483649e3333403c81c71b7492f301bade76f14e6f8a99c5d9e2c0b0` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
+| `nature074/plates/quillwort.webp` | 生態圖鑑・臺灣水韭 示意圖 | 312×312 WebP | 36192 | `19182d8bc9094f76b1128e03b707916526dc67a6d07e1f70b3a3a50e0f6e6154` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
+| `nature074/plates/nightjar.webp` | 生態圖鑑・南亞夜鷹 示意圖 | 312×312 WebP | 31304 | `9daa76410823c9d029cef7bd6c5f54e0bd8a64743e4779314d6f93858751e9c6` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
+| `nature074/plates/leopard-cat.webp` | 生態圖鑑・石虎 示意圖 | 312×312 WebP | 41002 | `d933bdd060e490eb00abdf87502d1645d8fa0a261f7e813b79daa45acaa9eba4` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
+| `nature074/plates/mangrove.webp` | 生態圖鑑・水筆仔 示意圖 | 312×312 WebP | 32260 | `e1c52ce86140daac56fd8050b0ba90fe5cea3d9d104195a7c7250ca67b55f0a9` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
+| `nature074/plates/spike-rush.webp` | 生態圖鑑・針藺 示意圖 | 312×312 WebP | 35950 | `eb90419c84dcda8b4f70fffc6159ec4e4fbc523f5732f4c15c65825233a223e4` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
+| `nature074/plates/screw-pine.webp` | 生態圖鑑・林投 示意圖 | 312×312 WebP | 41110 | `71d0537eeefaf3db763294fd37129bfe24cecb4cd60a8d6324319f75f94964b9` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
+| `nature074/plates/fiddler.webp` | 生態圖鑑・臺灣旱招潮 示意圖 | 312×312 WebP | 30952 | `958ec8112867b543bb15be00ce4841070e7c9055e5f500da0083f426864be057` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
+| `nature074/plates/oyster.webp` | 生態圖鑑・牡蠣 示意圖 | 312×312 WebP | 33950 | `cdabf68fd168bace96d67788909f594821fa4549870ed5a352696ce147108282` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
+| `nature074/plates/spoonbill.webp` | 生態圖鑑・黑面琵鷺 示意圖 | 312×312 WebP | 24984 | `cc399fe553a243a2dd286dbae9f65fa8ec4f195289cab7476eea5e8303a5a10f` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
+| `nature074/plates/anemones.webp` | 生態圖鑑・海葵 示意圖 | 312×312 WebP | 38436 | `69fa1a7fd81cc3561edfd4a102f16bf63932e4519f3b3b1f9d3eee5c2c753f42` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
+| `nature074/plates/green-turtle.webp` | 生態圖鑑・綠蠵龜 示意圖 | 312×312 WebP | 35264 | `fbbbc88349cb734775af4dfa72a72dda94fc7b8df898b70dc68c572d6cf663b2` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
+| `nature074/plates/millet.webp` | 生態圖鑑・小米 示意圖 | 280×280 WebP | 28934 | `cf528751859a6954b2203ab8c3c42b026d77ab65ba53acfa2a1c64bfae665f7c` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
+| `nature074/plates/sika.webp` | 生態圖鑑・臺灣梅花鹿 示意圖 | 280×280 WebP | 32958 | `c8837e9319f7ef2373a4437e3621ada47b3d5717f95a0ea33db3d99252a5ee89` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
+| `nature074/plates/taiwania.webp` | 生態圖鑑・臺灣杉 示意圖 | 280×280 WebP | 30242 | `18625a15c28591dfc978e0577883dacc924682f9447b77fc5b54d3c0767634f3` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
+| `nature074/plates/farmland-frog.webp` | 生態圖鑑・諸羅樹蛙 示意圖 | 280×280 WebP | 19186 | `7fe33ac4c9850a1481c9d895fa87a3d86efce9d7143211d241dc5e5c72c44cc5` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
+| `nature074/plates/dwarf-crow.webp` | 生態圖鑑・小紫斑蝶 示意圖 | 280×280 WebP | 15368 | `1920afde7698fd68c552582b88e30ce8b675df3149904c9489cb922998e6badc` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
+| `nature074/plates/indigo.webp` | 生態圖鑑・大菁 示意圖 | 280×280 WebP | 28234 | `d9c84421693703224682b39d0e823cb1eb103dcb237e7699ab32b0452945b9c5` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
+| `nature074/plates/tea-leafhopper.webp` | 生態圖鑑・小綠葉蟬 示意圖 | 280×280 WebP | 15434 | `fca03dd2f91abd17c9ac2bbb274fa12557dcac95b3e2e3125fdb45cb8bcf10fd` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
+| `nature074/plates/arrow-bamboo.webp` | 生態圖鑑・玉山箭竹 示意圖 | 280×280 WebP | 36916 | `ec526958ccd594a9a4e14aeda77dad43d8f8d0266bc0a40378d0b828dfb239ca` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
+| `nature074/plates/daylily.webp` | 生態圖鑑・萱草 示意圖 | 280×280 WebP | 23166 | `71b1e01dd1afcfac44d9e016b83af879677b2c425afae8dac28236bc0941c3ce` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
+| `nature074/plates/watermelon.webp` | 生態圖鑑・西瓜 示意圖 | 280×280 WebP | 32414 | `afd1db7e20e9bec44609ffdc1bbc633e236b543a735cde713c7d328130aa4f69` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
+| `nature074/plates/blue-magpie.webp` | 生態圖鑑・臺灣藍鵲 示意圖 | 280×280 WebP | 28816 | `1a8084012e91158363993361947936ce56d3e8a381b414571b334d2f2e40bc07` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
+| `nature074/plates/honeybees.webp` | 生態圖鑑・蜜蜂 示意圖 | 280×280 WebP | 19432 | `86d72f811bccf98db5fd2fd78ebbc7eb820fbba8ea1998ec39c1d51f97c883c0` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
+| `nature074/plates/humpback-dolphin.webp` | 生態圖鑑・臺灣白海豚 示意圖 | 280×280 WebP | 23716 | `fddf99a4dfe10d904383817c6d1ff68f53368d80fd10e43e513e9230cd259194` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
+| `nature074/plates/hermit-crabs.webp` | 生態圖鑑・寄居蟹 示意圖 | 280×280 WebP | 29374 | `2f02871a8b561064b1407228cfa1742cf3d2c26b253d3d54d5c032488c57de54` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
+| `nature074/plates/milkfish.webp` | 生態圖鑑・虱目魚 示意圖 | 280×280 WebP | 9958 | `1810ca1b31809aa577bba2f060b86ba6d6c404b699f2b7fba047084a0b0fbd20` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
 | `maps/depth/watch-hill.webp` | 長明城外山稜、屋群、守衛、柑橘攤、八芒旗與入口鋪面 | 1024×688 WebP，透明背景 | 200890 | `ef55660443b706ff66cb599f248de79635a4030c7814f32604a55be36fe846dd` | Codex 使用 OpenAI 影像生成工具繪製，ImageMagick 分切組圖 |
 | `map/watch050/exit.jpg` | 長明城出城前後、城側與夜間比較 | 864×464 JPEG | 104554 | `d4300bf76eed384c18e447cd68f4658ec8246d0cab8930057132ab6228d83f7f` | Codex 擷取本專案 Phaser 實景，僅供驗收 |
 | `map/road051/road.jpg` | 王國大道轉角和直路更新前後對照 | 864×464 JPEG | 73119 | `84beac37c5b145c6c63a678d0a05f1960e832535c0be7982f30d87e1bd426163` | Codex 擷取本專案 Phaser 實景，僅供驗收 |
@@ -535,11 +581,37 @@
 | `maps/depth/old-ferry.webp` | 王國行走圖，舊渡口 | 1320×827 WebP，透明背景 | 401638 | `a8ef81606cde4e4e52e09c7dfa3b1d695098a52f142eb4032190eb952b58d48f` | ImageGen 原創，WebP 透明街廓。舊渡口，門檻、入口與燈位見 maps/boroughs/streets.ts。 |
 | `maps/depth/east-bridge.webp` | 王國行走圖，東橋遺址 | 356×312 WebP，透明背景 | 48566 | `97009de5550267f9b9924994a394d692cb009782b2d269bfb546f701835ffe1d` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，東橋遺址 |
 | `maps/depth/glass-lake.webp` | 王國行走圖，玻璃匠村 | 1200×768 WebP，透明背景 | 405246 | `08fd6a518cc56c2686247798f6338fd2ebf43dc2eb738b153f9f3352a35dab0b` | ImageGen 原創，WebP 透明街廓。玻璃匠村，門檻、入口與燈位見 maps/boroughs/streets.ts。 |
-| `maps/depth/knights.webp` | 王國行走圖，騎士校場 | 1376×902 WebP，透明背景 | 434072 | `e22811b63fe9f715eeedf2351b0d7d1c628f465e5be9a86542f7f18ae889b989` | ImageGen 原創，WebP 透明街廓。騎士校場，門檻、入口與燈位見 maps/boroughs/streets.ts。 |
+| `maps/depth/knights.webp` | 環形谷，騎士校場、古石拱與馬廄 | 1536×1024 WebP，透明背景 | 495830 | `ea9ef7982f98ea2bf29eb71f1a4ed1c47ec7437270650f080680c4e264010d76` | ImageGen 原創，WebP 透明街廓。騎士校場，門檻、入口與燈位見 maps/boroughs/streets.ts。 |
 | `maps/depth/book-tower.webp` | 王國行走圖，書塔 | 348×386 WebP，透明背景 | 63808 | `37fb7f5678a84cc6a91cfcbceedcfafd56ba9a8f3d82578cea23ceb2cc79b6e6` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，書塔 |
 | `maps/depth/scale-tower.webp` | 王國行走圖，衡塔 | 362×386 WebP，透明背景 | 43724 | `c6a25dd3df48383db185edd633aef701fc285e9ded166bd83f03aeb9047fe7bf` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，衡塔 |
 | `maps/depth/star-tower.webp` | 王國行走圖，星塔 | 330×386 WebP，透明背景 | 37034 | `43bdc8ef5aefc093a3e48177631c947c2199a617c59d87d8a3e6599aa377a173` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，星塔 |
-| `maps/depth/road-tower.webp` | 王國行走圖，路塔 | 316×386 WebP，透明背景 | 40494 | `c6c8cb2f5dfdb858adabb8bb0c9e7a27cc38b28beae79ad00756c3d540226669` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，路塔 |
+| `map/roads074/posts/guard.webp` | 邊關小註，紅繩哨屋 | 368×366 WebP，透明背景 | 47456 | `12ddb5201b021d8a0a93837007ffa28f07f61207ce0466c26818a85a471fae77` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/roads074/posts/flag.webp` | 邊關小註，海角旗臺 | 368×357 WebP，透明背景 | 42534 | `78404777783fc5535db1463f7eacfe91c5ba4c6ac4804bfef776e4a187a25a8a` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/roads074/posts/arch.webp` | 邊關小註，三步石橋 | 362×368 WebP，透明背景 | 41180 | `374423764ae92bd582160c61b1df6e73e28b4356a799a637f8218d811f95e25c` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/roads074/posts/raft.webp` | 邊關小註，第二村竹筏 | 368×368 WebP，透明背景 | 42942 | `936b507ba367dae5146c5926ff77cdb18357c0027e800c0274835fb6e76f1585` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/roads074/posts/school-relay.webp` | 校場外的驛站與馬場 | 512×328 WebP，透明背景 | 52552 | `119f6be118418d4560d27f8bfde8cdf08e70be0be5c8d1e8fd001d62a386c91e` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/roads074/posts/sluice.webp` | 百塘田間路的水門 | 352×348 WebP，透明背景 | 38594 | `5968dae30b85af7129dc8cd3ac18099df60974dc48cb6e86ac06f64e9d9a6924` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/roads074/posts/tea-stop.webp` | 岔路奉茶棚 | 352×352 WebP，透明背景 | 59204 | `47f7cc4e640940afb594e90134b7bd60fdb7ae9dd097d307e890711759a5b76a` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/roads074/posts/north-watch.webp` | 環形谷北哨與石獸吐水口 | 560×560 WebP，透明背景 | 76454 | `73d12d233049a25d6b940380a4d4e1ebcf94a33ead67b6670f54b3e6422bdcbd` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/roads074/posts/south-watch.webp` | 環形谷南哨與水尺、警鐘 | 558×560 WebP，透明背景 | 92750 | `d0468c66c8cbae91433d67be6e8ab38d3904cddd10209e390327517198b39d5f` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/relief080/snow.webp` | 高山刃脊與積雪 | 1088×182 WebP，透明背景 | 67154 | `5f713e929f1dd19c4760451ab7d665d1c653d0b4adfd09c12b7b963512064ba2` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/relief080/slate.webp` | 板岩山壁 | 1088×175 WebP，透明背景 | 57560 | `1820c063299787e04500be0f0f193a32af009b8a2b04bb70e307be99205ad5d3` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/relief080/ochre.webp` | 背風坡砂岩 | 1088×180 WebP，透明背景 | 78108 | `8e48057324018acd071104afc2fc6b270da6108c33b9e7342642574c11c50d2a` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/relief080/forest.webp` | 山麓蕨類與苔岩 | 1088×187 WebP，透明背景 | 67646 | `1069c5bf3417984c21a9f69d9629bf0d8c84bbdf6f440c7c8bdd051ab9f1498c` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/roads074/posts/cleft-outside.webp` | 環形谷瘦羊縫，外口石臺 | 634×562 WebP，透明背景 | 115720 | `08cab238e5244c19611dad2017d808659b4752a22912e53b6e2676e31986267d` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/roads074/posts/cleft-inside.webp` | 環形谷瘦羊縫，內口石臺 | 634×547 WebP，透明背景 | 121106 | `97d27dd0ff8f8617b39532eb6ea1a7c318189526f4944f22db380c0a480c997e` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/roads074/posts/cleft-sign.webp` | 環形谷瘦羊縫，趕羊人的木牌 | 291×412 WebP，透明背景 | 40168 | `ffbc166c8be6f5af6517845eef74b504ef9701e894595b1e8c3ad729fa4f194a` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/roads074/posts/cleft-pen.webp` | 環形谷瘦羊縫，谷裡的羊圈 | 620×359 WebP，透明背景 | 85452 | `ca489d92be0221f6c77fced6290c7160c0431d33ac5ce74625c22f69e5467580` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/roads074/posts/cleft-wall.webp` | 環形谷瘦羊縫，外口白色礦脈 | 1024×336 WebP | 46742 | `cefb914f229ffb9ecb280f6b327fde37ad4ab2cf17c3f9209567997bb414f261` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/roads074/posts/cleft-chisel.webp` | 環形谷瘦羊縫，內口岩鑿痕跡 | 1024×336 WebP | 48986 | `d1792ed7339745a534902b8ec9fcc8489e0c4c0c00498c473735d1d09890dcc4` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/relief080/cascade.webp` | 板岩岩檻、山蕨與跌水潭 | 512×341 WebP，透明背景 | 75638 | `f39a8451c6e1250d5edd8b17ca70c3b16f452e0195cb788c4e409ea0b21b4044` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/relief080/gravel.webp` | 溪流中游礫灘 | 330×90 WebP，透明背景 | 12860 | `ea8d76f300443e77a429e99a15be1c530b408c00da8c03b8afacd6a015452a5a` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/relief080/silt.webp` | 河川下游沙洲與漂流木 | 330×73 WebP，透明背景 | 7702 | `2ffc72ace98d14df5184b32ed35d42770f1ab6d2f94550afe4c55e1a37b0cbb2` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/relief080/wall.webp` | 山溪峽谷兩側的片岩和崩積石 | 238×714 WebP，透明背景 | 49454 | `89af04ff76b4cd07839f3abd52a716a1f2f8638ff509d37a7255eaee0c679511` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/relief080/spring.webp` | 源頭松樹、岩隙與細流 | 384×288 WebP，透明背景 | 52964 | `8fe141a48360304447b961e4f33e85783620cbb795a0c9a88eb6432f94297fa8` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/relief080/point-bar.webp` | 河彎內岸的礫石灘與芒草 | 416×115 WebP，透明背景 | 10580 | `c8df3ba5dbd31d5fab20404cbea3e1d8ab651235fad20eaa56541aa00f025858` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/relief080/cut-bank.webp` | 河彎外岸的淘刷面、蕨類與裸樹根 | 416×114 WebP，透明背景 | 13668 | `2074b4fb59358fc7676036a1771c0fd5eb1f8a207aa06ce29202108b476a3778` | ImageGen、ImageMagick，原創寫實微縮 |
+| `maps/depth/road-tower.webp` | 王國行走圖，路塔與塔院 | 512×640 WebP，透明背景 | 80918 | `1689cab68f2f3068d5c0c7eb84ffd25a4a0f6caef37350eb07030110547e4a06` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，路塔 |
 | `maps/stations/free-tea-a.webp` | 王國小站，奉茶亭，大陶壺與杯架 | 304×272 WebP，透明背景 | 27082 | `503330129e90cd848b81ce81275e670b5e9e843e7fb36544371cc0e427f7874f` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |
 | `maps/stations/free-tea-b.webp` | 王國小站，奉茶亭，倒茶圖案木牌 | 265×400 WebP，透明背景 | 39750 | `d9f1d5e8da0cabf303fa509e4158073ac45f1a15167da22a9d1076b33dc880cc` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |
 | `maps/stations/lantern-market-a.webp` | 王國小站，提燈夜市，串烤小車 | 304×322 WebP，透明背景 | 37436 | `455411af9a8339f852b477ca88ea07cc8f81da0f567da7dbcac528c009a98bba` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |
@@ -6897,4 +6969,10 @@ OpenAI ImageGen 原創，Sharp 分切與編碼。六件鎧甲依序為正面、�
 | `map/party/caps/tunnel-leather-helm.webp` | 坑道硬皮盔（正面、背面） | 192×96 WebP | 4626 | `b04b55d2f959f47b7111429db94f9e853166e800bcb7c56feb1354b18d74cec2` |
 | `map/height074/optic/hill.webp` | 三燈港西北山丘上的望海鏡，〈不靠岸的船〉d18a | 1080×720 WebP，不透明 | 185184 | `301b594208891d3d5ed9d61c42dd207a29b599cd52777caf43f535172e9aeec9` | OpenAI ImageGen 原創，ImageMagick 轉檔 |
 | `map/height074/optic/instrument.webp` | 望海鏡與石座，喚名那一頁 | 640×427 WebP，透明背景 | 56592 | `0ad0a4ff4a8f7c4bc4f8e3bd624105f60b3929870a64a9692b9c42f655d7035f` | OpenAI ImageGen 原創，ImageMagick 轉檔 |
-| `map/height074/optic/lenses.webp` | 透鏡小註的手稿，還沒有接上畫面 | 960×640 WebP | 40920 | `9093cadb04c38ed6f54dbcbf66cd1ed1ae55e01a09ffa4776434b27a8ff5b058` | OpenAI ImageGen 原創，ImageMagick 轉檔 |
+| `map/height074/optic/lenses.webp` | 透鏡小註的手稿，〈不靠岸的船〉的手札小註 | 960×640 WebP | 40920 | `9093cadb04c38ed6f54dbcbf66cd1ed1ae55e01a09ffa4776434b27a8ff5b058` | OpenAI ImageGen 原創，ImageMagick 轉檔 |
+| `map/fauna083/dipper.webp` | 王國野外 河烏 | 104×87 WebP，透明背景 | 4100 | `d14331b1be1333e2d1b8b7b3d7bf742cd10b7a096ff87474f2bf4a78222a698b` | OpenAI ImageGen 原創，ImageMagick 分切轉檔 |
+| `map/fauna083/egret.webp` | 王國野外 小白鷺 | 82×104 WebP，透明背景 | 4308 | `e8247364925c782ff469ac6836b158d203878085aa1b4099362f2f77ccc0891c` | OpenAI ImageGen 原創，ImageMagick 分切轉檔 |
+| `map/fauna083/kingfisher.webp` | 王國野外 翠鳥 | 104×85 WebP，透明背景 | 4842 | `a9973a3a99becf3f2d556c5195f0c315d92fac0deef127b316fe1ebe628d8ac9` | OpenAI ImageGen 原創，ImageMagick 分切轉檔 |
+| `map/fauna083/magpie.webp` | 王國野外 臺灣藍鵲 | 104×103 WebP，透明背景 | 4470 | `44bcb44237c33347d1607c85ac3389c1ac9e7c6e2a393c298d32bcc7e4b788fc` | OpenAI ImageGen 原創，ImageMagick 分切轉檔 |
+| `map/fauna083/mikado.webp` | 王國野外 帝雉 | 104×70 WebP，透明背景 | 3350 | `19359a9f3ea87ba816a6d19b7a632aee02e8d59b5da57da86f6a8a979eff7334` | OpenAI ImageGen 原創，ImageMagick 分切轉檔 |
+| `map/fauna083/muntjac.webp` | 王國野外 山羌 | 104×102 WebP，透明背景 | 5712 | `ca7dcbde052ff259fe026b5e9e64eaa00eb934ac240992dfd239ecc19f8e0d4d` | OpenAI ImageGen 原創，ImageMagick 分切轉檔 |

@@ -1,5 +1,16 @@
+import { routeWeight } from '../../maps/route-land/route.ts';
+import { habitatElevation } from '../../../src/engine/landform/ecology.ts';
+import { inCreek } from '../../../src/engine/landform/streams.ts';
 import { SCALE, type Realm } from '../../../src/engine/realm.ts';
 
+// 示範路段保留原投影，其餘地區依兩公里內的地勢高差增加起伏。
+// 以分段格點快取，避免在每幀處理完整高程模型。
+export function reliefWeight(r:Realm,x:number,y:number){
+  const u=x/SCALE, v=y/SCALE;
+  const dx=habitatElevation(u+4,v)-habitatElevation(u-4,v);
+  const dy=habitatElevation(u,v+4)-habitatElevation(u,v-4);
+  return Math.max(routeWeight(r,x,y), Math.min(1,(Math.hypot(dx,dy)-40)/130));
+}
 const step = 64;
 const smooth = (x: number) => x * x * (3 - 2 * x);
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -19,7 +30,7 @@ export class Relief {
     const r = this.realm, a = x / SCALE, b = y / SCALE;
     let factor = this.weight(r, x, y);
     // 水岸、聚落和地標的腳底必須和互動點齊平。
-    if (factor && (!r.dryLand(a, b, 2) ||
+    if (factor && (!r.dryLand(a, b, 2) || inCreek(a,b,1.8) ||
         r.stops.some(s => Math.abs(a - s.at[0]) < 10 && Math.abs(b - s.at[1]) < 8) ||
         r.stations.some(s => Math.abs(a - s.at[0]) < 7 && Math.abs(b - s.at[1]) < 6) ||
         r.spots.some(s => Math.abs(a - s.at[0]) < 4 && Math.abs(b - s.at[1]) < 4))) factor = 0;
@@ -28,7 +39,9 @@ export class Relief {
     const verge = factor ? r.verge(a, b, 6) : 0;
     const bank = verge > 0 && verge < 6
       ? Math.sin(verge * Math.PI / 6) ** 2 * (1 + 5 * Math.sin(x / 112 - y / 171)) : 0;
-    const h = factor * ridge * Math.min(21, 13 + 5 * Math.sin(x / 154 + y / 227) + 3 * Math.cos(x / 101 - y / 198) + bank);
+    const rise = factor ? habitatElevation(a,b) - .25 * (habitatElevation(a-4,b) + habitatElevation(a+4,b)
+      + habitatElevation(a,b-4) + habitatElevation(a,b+4)) : 0;
+    const h = factor * ridge * Math.max(0,Math.min(21, 12 + 5 * Math.tanh(rise/50) + 3 * Math.cos(x / 101 - y / 198) + bank));
     if (this.samples.size >= 4096) this.samples.clear();
     this.samples.set(key, h);
     return h;

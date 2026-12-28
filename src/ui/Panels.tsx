@@ -1,3 +1,5 @@
+import { lazy, Suspense, useMemo } from 'react';
+import { again } from '../../assets/runtime/steady.ts';
 /** 打開的面板：行囊，或四組分頁中的一頁。翻頁的規則在 pages.ts */
 import { TABLE, tableAt } from '../engine/closing.ts';
 import type { GameAction } from '../save/actions.ts';
@@ -10,7 +12,6 @@ import { Drill, Journal } from './Journal.tsx';
 import { Lineage } from './Lineage.tsx';
 import { Nest, swallowed } from './Nest.tsx';
 import { PANELS, tabsOf } from './panels.ts';
-import { RealmMap } from './RealmMap.tsx';
 import { Record } from './Record.tsx';
 import { Report } from './Report.tsx';
 import { Leaf, Ribbon } from './Ribbon.tsx';
@@ -50,9 +51,27 @@ function Notes({ play, save, tab, head }: Sheet & { tab: 'tasks' | 'finds' }) {
       onAnswer={(id, choice) => cheer(act({ type: 'answer', id, choice }).gains)} onDictate={(script) => show({ kind: 'dictation', script, back: 'tasks' })} /></Speech.Provider>;
 }
 
+// 第一次翻到地圖或自然圖鑑才下載測量資料。斷線仍可切頁或關閉，重新開頁會再試。
+function AtlasPage({play,save,head,o:{tab}}:Sheet){
+  const { walk, trip, aims, show }=play;
+  const { where, zone }=walk;
+  const {RealmMap,FieldGuide}=useMemo(()=>{
+    const failed=()=>({default:()=> <Leaf head={head}><p>暫時拿不到這一頁。等連線恢復，再打開一次。</p></Leaf>});
+    return {
+      RealmMap:lazy<typeof import('./RealmMap.tsx').RealmMap>(()=>again(()=>import('./RealmMap.tsx')).then(m=>({default:m.RealmMap}),failed)),
+      FieldGuide:lazy<typeof import('./nature/FieldGuide.tsx').FieldGuide>(()=>again(()=>import('./nature/FieldGuide.tsx')).then(m=>({default:m.FieldGuide}),failed)),
+    };
+  },[]);
+  return <Suspense fallback={<Leaf head={head}><p>正在翻到這一頁…</p></Leaf>}>
+    {tab==='nature'?<FieldGuide head={head} flags={save.progress.flags}/>:
+      <RealmMap head={head} save={save} at={walk.at.current} zone={where==='zone'?zone:null} target={aims?.heading} onRide={trip.ride}
+        onWalk={where==='kingdom'?(z)=>{trip.bound.current=stopOf(z).at;show(null);}:undefined}/>}
+  </Suspense>;
+}
+
 function Page(sheet: Sheet) {
   const { play, save, o: { tab }, head } = sheet;
-  const { shelf, walk, trip, cover, pages, aims, show } = play, { act, book } = shelf, { world, where, zone } = walk;
+  const { shelf, walk, trip, cover, pages, show } = play, { act, book } = shelf, { world, zone } = walk;
   switch (tab) {
     case 'party': return <Leaf head={head}><Companions save={save} alone={pages.scene.alone} /></Leaf>;
     case 'nest': return <Home {...sheet} />;
@@ -60,10 +79,9 @@ function Page(sheet: Sheet) {
     case 'lineage': return <Leaf head={head}><Lineage save={save} onLook={(look) => act({ type: 'look', look })}
       onReshape={(look, hearts) => { act({ type: 'reshape', look, hearts }); pages.turn('nest', swallowed(hearts[0]!, save.dragon.stage)); }} /></Leaf>;
     case 'tasks': case 'finds': return <Notes {...sheet} tab={tab} />;
+    case 'nature': case 'map': return <AtlasPage {...sheet}/>;
     case 'drill': return <Speech.Provider value={{ on: save.settings.voice, subtitle: save.settings.subtitle, sea: save.settings.sea }}><Drill head={head} save={save}
       onAnswer={(id, given, strike) => act(typeof given === 'string' ? { type: 'hand', id, text: given } : { type: 'answer', id, choice: given, drill: true, ...(strike && { strike }) })} /></Speech.Provider>;
-    case 'map': return <RealmMap head={head} save={save} at={walk.at.current} zone={where === 'zone' ? zone : null} target={aims?.heading} onRide={trip.ride}
-      onWalk={where === 'kingdom' ? (z) => { trip.bound.current = stopOf(z).at; show(null); } : undefined} />;
     case 'town': return world && <TownMap head={head} zone={trip.view(zone)} points={trip.explored.current} pins={trip.pins} here={world.zoneScene.where}
       onGo={(id) => { trip.errand.current = id; show(null); }} />;
     case 'record': return <Leaf head={head}><Record save={save} keep={{

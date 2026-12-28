@@ -1,3 +1,7 @@
+import { cleftPosts, cleftWalls } from '../src/ui/cleft-posts.ts';
+import { junctionPosts } from '../src/ui/junction-posts.ts';
+import { schoolPosts } from '../src/ui/school-posts.ts';
+import { borderPosts } from '../src/ui/border-posts.ts';
 import { visits } from '../assets/maps/ways070/visits.ts';
 import { catalog } from '../assets/map/rooms069/catalog.ts';
 import { groupChapters } from '../assets/runtime/capacity/chapters.ts';
@@ -14,6 +18,7 @@ import { folkAt, mendAt, traceFiles, itemById, kingdom, quests, zones } from '..
 import { SKILL_ART, STATION, WAYSIDE } from '../src/ui/art-list.ts';
 import { markObject, past, roadTraces, stations, traceSheets, waysides } from '../src/ui/realm.ts';
 import { roadFile, roadKeys } from '../src/ui/road/art.ts';
+import { landPack } from '../src/ui/world/district.ts';
 import { LAND_ART } from '../src/ui/world/land-art.ts';
 import { COMPANIONS } from '../src/ui/avatars.ts';
 import { mendSprites } from '../src/engine/mends.ts';
@@ -28,8 +33,8 @@ export function artPacks(): Record<string, string[]> {
   // 也當對話頭像的圖要留成單獨的檔案，<img> 才能直接用
   const alone = new Set(Object.values(COMPANIONS).map((f) => resolve(f)));
   const out: Record<string, string[]> = {}, put = (name: string, file: string) => { if (!alone.has(file)) (out[name] ??= []).push(file); };
-  // 王國的地面與樹石：一走出城就要用，自成一包
-  for (const file of LAND_FILES) put('land', file);
+  // 平地與樹石共用，河岸、源頭和雪地隨地形另外載入。
+  LAND_FILES.forEach((file,i) => put(landPack(LAND_ART[i]!), file));
   for (const file of Object.values(SKILL_ART)) put('skills', resolve(file));
   for (const file of readdirSync(root + '/battle/spells').sort()) {
     if (file.endsWith('.webp')) put('spells', root + '/battle/spells/' + file);
@@ -57,7 +62,7 @@ export function artPacks(): Record<string, string[]> {
     const file = resolve(url);
     pack.set(file, pack.has(file) ? 'map-common' : 'interiors');
   }
-  for (const [file, name] of pack) if (!LAND_FILES.includes(file)) put(name, file);
+  for (const [file, name] of pack) if (!LAND_FILES.includes(file)) put(/\/(night-heron|leopard-cat)\.webp$/.test(file) ? 'wildlife' : name, file);
   // 人物按地區分小包。希爾薇與小龍還會直接放進龍巢與手札的 img，保留獨立檔。
   const faces = new Map<string, { part: number; bytes: number }>();
   for (const folder of ['avatars', 'portraits']) {
@@ -124,6 +129,8 @@ export function artPacks(): Record<string, string[]> {
     if (file) put(suffix === '-stamp' ? 'wood-stamps' : 'stations-' + s.region, resolve(file));
   }
   // 觀察牌：十張不大，跟著同一區的大道走，不必下載整區小站
+  for (const post of [...borderPosts,...schoolPosts,...cleftPosts,...junctionPosts]) put('visits-' + post.region, resolve(post.url));
+  for (const wall of Object.values(cleftWalls)) if(wall) put('visits-cleft-walls', resolve(wall));
   for (const v of visits) put('visits-' + v.region, resolve(v.url));
   for (const w of waysides) put('wayside-' + w.region, resolve(WAYSIDE[w.id]!));
   for (const w of past) put('wayside-past', resolve(WAYSIDE[w.id]!));

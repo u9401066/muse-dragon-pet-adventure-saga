@@ -16,6 +16,8 @@ import { Carry } from '../src/ui/Carry.tsx';
 import { content, folkAt, homeZone, itemById, zoneById, zones } from '../src/ui/content.ts';
 import { Journal } from '../src/ui/Journal.tsx';
 import { farOf, metNoOne } from '../src/ui/met.ts';
+import { AnimalTracks, start } from '../src/ui/nature/AnimalTracks.tsx';
+import { PANELS, tabsOf, type PanelId } from '../src/ui/panels.ts';
 import { helloFrom, trick } from '../src/ui/Nearby.tsx';
 import { Record as Pages } from '../src/ui/Record.tsx';
 import { Settings } from '../src/ui/Settings.tsx';
@@ -73,6 +75,13 @@ test('手札、存檔、設定和讀取存檔：遇見以前不寫旅伴，也�
   const load = (save: SaveData) => said(h(Load, { slots: [{ save } as never, null, null], where: 'device', ready: true, onOpen: none, onRemove: async () => true, onCarry: none, onBack: none })), settings = (save: SaveData) => said(h(Settings, { head: null, save, act: none, onNovel: none, onTruth: none })), carry = (save: SaveData) => said(h(Carry, { slots: [{ save } as never, null, null], onTake: null, onBack: none }));
   for (const s of before) for (const [where, html] of Object.entries({ 手札: journal(s), 存檔: record(s), 讀取: load(s), 搬存檔: carry(s), 設定: settings(s) })) expect([where, html.match(NAMES)?.[0]]).toEqual([where, undefined]);
   expect([journal(after).includes('希爾薇都替你夾在這裡'), record(after).includes('旅伴'), carry(after).includes(farOf(after)), farOf(after)]).toEqual([true, true, true, `${STAGE_NAME.hatchling} 1 級`]);
+});
+test('手札的自然圖鑑：小龍陪著猜動物，所以遇見以後才翻得到', () => {
+  expect(said(h(AnimalTracks, { round: start(0), change: none }))).toMatch(NAMES);
+  for (const early of [true, false]) for (const town of [true, false]) {
+    for (const p of Object.keys(PANELS) as PanelId[]) for (const [id, name] of tabsOf(p, { alone: true, early, town })) { expect(id).not.toBe('nature'); expect(name).not.toMatch(NAMES); }
+    expect(tabsOf('notes', { alone: false, early, town }).map(([id]) => id)).toContain('nature');
+  }
 });
 /** 地圖的畫面：走到 id 旁邊，哪一件按得到、哪幾件有光環 */
 async function onMap(zone: typeof homeZone, d: { alone: boolean; unmet: boolean }) {

@@ -34,6 +34,29 @@ describe('腳程與可達性', () => {
     for (let i = 0; i < 4000; i++) { const a = i / 90, p = r.step(x, y, Math.cos(a) * 0.4, Math.sin(a * 1.7) * 0.4); expect(can(p.x, p.y)).toBe(true); x = p.x; y = p.y; }
   });
   test('舊存檔停在水裡或山裡，會挪到能站的地方', () => { for (const at of [[60, 60], [300, 1060], [700, 520], [1000, 1010]] as const) { const p = r.settle(at[0], at[1]); expect(can(p[0], p[1]), `${at}`).toBe(true); } });
+  test('讀檔以後不會困在走不出去的地方：全圖每 4 單位取一點，挪好位置都走得回長明城', () => {
+    // 海上的小島和群山裡的凹地，0.7.0 就走不進去，也不會有人在那裡存檔
+    const never = [[94, 1274, 150, 1326], [398, 1438, 442, 1474], [758, 1394, 822, 1438], [282, 462, 298, 478], [310, 394, 370, 418], [314, 442, 326, 450], [350, 474, 358, 486], [402, 362, 418, 370], [710, 282, 718, 286], [754, 314, 758, 318]];
+    const [W, H] = kingdom.size as [number, number], [hx, hy] = kingdom.center.at as [number, number], was = r.mistStep;
+    try {
+      r.retreat(4);
+      const home = new Uint8Array(W * H), next = [hx + hy * W]; home[next[0]!] = 1;
+      while (next.length) { const i = next.pop()!, x = i % W, y = (i - x) / W; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) { const u = x + a, v = y + b, k = u + v * W; if (u < 0 || v < 0 || u >= W || v >= H || home[k]) continue; home[k] = can(u, v) ? 1 : 2; if (home[k] === 1) next.push(k); } }
+      const back = (x: number, y: number) => { for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) if (home[Math.round(x) + a + (Math.round(y) + b) * W] === 1) return true; return false; };
+      const lost: string[] = [];
+      for (let x = 2; x < W; x += 4) for (let y = 2; y < H; y += 4) {
+        if (!r.isLand(x, y) || never.some(([a, b, c, d]) => x > a! - 3 && x < c! + 3 && y > b! - 3 && y < d! + 3)) continue;
+        const p = r.settle(x, y); if (!back(p[0], p[1])) lost.push(`${x},${y}→${p}`);
+      }
+      expect(lost).toEqual([]);
+      // 灰渡東邊那一塊回到城門，從城門走得回長明城；在城這一岸的不動
+      for (const at of [[1010, 1005], [1033, 1021], [1062, 1030]] as const) expect(r.settle(at[0], at[1])).toEqual([1000, 1010]);
+      expect(r.route([1000, 1010], [hx, hy]).length).toBeGreaterThan(20);
+      expect(r.settle(990, 1000)).toEqual([990, 1000]);
+      // 白霧還蓋著灰渡的時候也不會留在那裡
+      const [x, y] = r.retreat(2).settle(1069, 1035); expect([can(x, y), Math.hypot(x - 1069, y - 1035) > 60]).toEqual([true, true]);
+    } finally { r.retreat(was); }
+  }, 20_000);
 });
 
 describe('小站', () => {

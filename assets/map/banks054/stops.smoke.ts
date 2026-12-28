@@ -1,3 +1,4 @@
+import { punts } from './stops.ts';
 import { noticeAt } from './wharf.ts';
 import { expect, test } from 'bun:test';
 import { realm } from '../../../src/ui/realm.ts';
@@ -18,9 +19,9 @@ test('各退霧階段，陸站仍接大道，航站仍在海面', () => {
   }
 });
 
-test('八處跨河橋頭與橋心皆能通行', () => {
+test('十五處跨河橋頭與橋心皆能通行', () => {
   const r = realm().retreat(4), bridges = bridgeSites(r);
-  expect(bridges.length).toBeGreaterThanOrEqual(8);
+  expect(bridges.length).toBe(15);
   for (const b of bridges) for (let n=-10; n<=10; n++) {
     const u = (b.x + n*b.span/20*Math.cos(b.angle))/S;
     const v = (b.y + n*b.span/20*Math.sin(b.angle))/S;
@@ -41,6 +42,12 @@ test('三燈港與潮塔從岸上銜接航線，玻璃匠村兩船之間仍是�
     expect(Math.abs(sign.x-dock.x)+54).toBeLessThan(170);
   }
   expect(r.ground(330,1075)).toBe('=');
-  expect(r.ground(330,1079)).toBe('~');
+  expect(r.dryLand(330,1079,.24)).toBe(true);
+  for(const [x,y,a] of punts) {
+    expect(r.isLake(x,y)).toBe(true);
+    for(const t of [-1,0,1]) expect(r.ground(x+t*Math.cos(a),y+t*Math.sin(a))).toBe('~');
+    expect(r.verge(x,y)).toBeLessThan(1);
+  }
+  expect(r.ground((punts[0][0]+punts[1][0])/2,(punts[0][1]+punts[1][1])/2)).toBe('~');
   expect(r.dryLand(330+60/S,1075+448/S,.24)).toBe(true);
 });

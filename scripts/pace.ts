@@ -8,7 +8,6 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { RoadWatch } from '../assets/battle/encounters/road.ts';
 import { flagOf, type Crossing } from '../src/content/crossings.ts';
 import { onBridge, townBridge } from '../src/engine/bridges.ts';
-import { visits } from '../assets/maps/ways070/visits.ts';
 import { englishWords, type Foe, type Gear, type Item, type ReadingLevel, type Shop, type Zone, type ZoneObject } from '../src/content/schema.ts';
 import type { Difficulty } from '../src/engine/battle.ts';
 import { awakened, BREATH, BREATHS, mateOf, type Breath } from '../src/engine/breath.ts';
@@ -33,7 +32,7 @@ import { defaultSave, SLOTS, type DragonStage, type SaveData, type Slot, type Su
 import '../src/ui/packs-all.ts';
 import { content, cropById, FAR, folkAt, foes, heartFoe, heartOf, itemById, kingdom, lookup, mendAt, mistOf, places, plotAt, questionsFor, quests, scriptOf, talesOn, towns, zoneById } from '../src/ui/content.ts';
 import { gateOf, rival, stopOf, versesIn, type Tune } from '../src/ui/flow.ts';
-import { marksIn, realm, stations, waysides } from '../src/ui/realm.ts';
+import { marksIn, realm, roadPages, stations } from '../src/ui/realm.ts';
 import { perksIn, teamFor } from '../src/ui/useBattle.ts';
 import { fight, KIDS, measure, seeded } from './balance.ts';
 import { novel, type Stop } from './novel.ts';
@@ -197,9 +196,9 @@ export function pathOf(from: Pt, to: Pt, mist: number): Pace[] {
 const lasts = (p: readonly Pace[]) => p.reduce((n, x) => n + x.seconds, 0);
 /** 走在路上看得到的東西：城鎮、小站、觀察牌、路旁見聞、路邊故事的路口，還有做完的事留下的痕跡 */
 const sightsOf = (save: SaveData): Pt[] => [
-  ...realm().stops.map((s) => s.at), ...stations.map((s) => s.at), ...waysides.map((w) => w.at as Pt),
-  // 還在霧裡的見聞看不到
-  ...visits.filter((v) => realm().retreat(mistOf(save.progress)).fade(...v.at) < 0.55).map((v) => v.at as Pt),
+  ...realm().stops.map((s) => s.at), ...stations.map((s) => s.at),
+  // 遊戲裡擺在路邊的見聞全部都算，和畫面用同一份清單；還在霧裡的看不到
+  ...roadPages.filter((v) => realm().retreat(mistOf(save.progress)).fade(...v.at) < 0.55).map((v) => v.at as Pt),
   ...realm().spots.filter((s) => !apart(save.progress) && talesOn(kingdom.regions[s.region]!.id)[s.fork]).map((s) => s.mouth), ...marksIn(save.progress).map((t) => t.at as Pt),
 ];
 /** 這段路上看得到幾件東西，以及最久有幾秒什麼都沒有 */
@@ -565,14 +564,16 @@ export function runAll(plays: readonly Play[] = PLAYS, kids: readonly Kid[] = KI
 const FILE = new URL('../docs/pace.md', import.meta.url);
 /** 會改到結果的數值與規則。劇本只看有哪幾篇、各有幾場戰鬥幾道題，改字不必重跑 */
 const RULE_FILES = [
-  ...['foes', 'gear', 'items', 'mends', 'shops', 'finds', 'sets', 'hearts', 'plots', 'maps/kingdom', 'maps/kingdom-stations', 'maps/kingdom-waysides'].map((f) => `src/content/${f}.json`),
+  ...['foes', 'gear', 'items', 'mends', 'shops', 'finds', 'sets', 'hearts', 'plots', 'maps/kingdom', 'maps/kingdom-stations', 'maps/kingdom-crossroads'].map((f) => `src/content/${f}.json`),
   ...['battle', 'breath', 'duel', 'foe', 'gear', 'growth', 'hearts', 'mends', 'reach', 'realm', 'skilltree'].map((f) => `src/engine/${f}.ts`),
-  'src/save/actions.ts', 'src/ui/flow.ts', 'assets/battle/encounters/road.ts', 'src/engine/bridges.ts', 'src/content/crossings.ts', 'assets/maps/ways070/visits.ts', 'docs/quests-g7.md', 'scripts/pace.ts', 'scripts/pace-report.ts', 'scripts/balance.ts',
+  'src/engine/landform/haul.ts', 'src/save/actions.ts', 'src/ui/flow.ts', 'assets/battle/encounters/road.ts', 'src/engine/bridges.ts', 'src/content/crossings.ts', 'docs/quests-g7.md', 'scripts/pace.ts', 'scripts/pace-report.ts', 'scripts/balance.ts',
 ];
 /** 這份報告是用哪一版的規則與劇本算的 */
 export function stamp(stops: readonly Stop[]): string {
   const root = `${import.meta.dir}/..`, goods = readdirSync(`${root}/src/content/goods`).filter((f) => f.endsWith('.json')).sort().map((f) => `src/content/goods/${f}`), hash = new Bun.CryptoHasher('sha256');
   for (const f of [...RULE_FILES, ...goods]) hash.update(readFileSync(`${root}/${f}`, 'utf8').replaceAll('\r', ''));
+  // 路邊的見聞只看擺在哪裡，改字不必重跑
+  hash.update(roadPages.map((p) => `${p.id} ${p.at}`).join());
   for (const s of stops) hash.update(`${s.kind} ${s.chapter} ${s.leaf.id} ${scenesOf(s).map((e) => (e.t === 'ask' ? `ask${e.ids.length}` : e.t === 'fight' ? e.foe : e.t === 'read' ? '' : e.t)).join()}`);
   return hash.digest('hex').slice(0, 16);
 }

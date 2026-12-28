@@ -1,7 +1,6 @@
 import { expect, test } from 'bun:test';
 import { HALF, SCALE } from '../../../src/engine/realm.ts';
 import { realm } from '../../../src/ui/realm.ts';
-import { LOOK } from '../../../src/ui/world/land-art.ts';
 import { route } from '../../maps/route-land/route.ts';
 import { cluster, nearRoute } from './bank.ts';
 import { edge } from './shoulder.ts';
@@ -38,12 +37,12 @@ test('石磨鎮與三燈港兩線的草叢留在乾地，跨圖塊的候選位�
   for (const line of route(world).lines) for (const [u,v] of line) {
     for (let k = -3; k <= 3; k++) {
       const x = (u+k)*SCALE, y = v*SCALE;
-      const plant = cluster(world, x, y, LOOK, aspect);
+      const plant = cluster(world, x, y, aspect);
       if (!plant) continue;
       plants++;
       const X = Math.floor(x/512) * 512, Y = Math.floor(y/512) * 512;
       expect(nearRoute(world,X,Y,512,116)).toBeTrue();
-      expect(cluster(world, x, y, LOOK, aspect)).toEqual(plant);
+      expect(cluster(world, x, y, aspect)).toEqual(plant);
       expect(world.dryLand(x/SCALE, y/SCALE, .75)).toBeTrue();
       expect(world.verge(x/SCALE, y/SCALE)*SCALE).toBeGreaterThanOrEqual(16 + Math.hypot(plant.size, plant.size * .8));
     }

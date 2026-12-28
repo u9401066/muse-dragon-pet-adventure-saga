@@ -60,7 +60,7 @@ function string(d: Desk, voice: 'lute' | 'harp', pitch: number): AudioBuffer {
     normalize(data, 0.8);
   });
 }
-const noiseOf = (d: Desk): AudioBuffer => sample(d, 'noise', 1.5, (data) => { for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1; });
+export const noiseOf = (d: Desk): AudioBuffer => sample(d, 'noise', 1.5, (data) => { for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1; });
 const drumOf = (d: Desk): AudioBuffer => sample(d, 'drum', 0.45, (data) => {
   let phase = 0, soft = 0;
   for (let i = 0; i < data.length; i++) {
@@ -417,6 +417,8 @@ class Sound {
     this.fade(p.bus.gain, 0, secs);
     setTimeout(() => p.bus.disconnect(), (secs + 0.2) * 1000);
   }
+  /** 只有玩家已開啟聲音且裝置正在播放時，野外環境音才借用混音臺。 */
+  get outdoors(): Desk | null { return this.on && this.desk?.ctx.state === 'running' ? this.desk : null; }
   /** 正在發聲的音源數，檢查有沒有累積用 */
   get voices(): number { return this.desk?.live.size ?? 0; }
 }

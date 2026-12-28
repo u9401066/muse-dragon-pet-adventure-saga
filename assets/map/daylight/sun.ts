@@ -17,6 +17,11 @@ export class Sun {
   /** 最近一次算出的鐘點，右上角的小天空照這個畫 */
   now: number = hours.dawn;
   private elapsed = 0;
+  /** 旅程從第零日清晨出發，過午夜才換日。 */
+  get day() {
+    return this.mode === 'real' ? Math.floor((Date.now() - new Date().getTimezoneOffset()*60_000)/86_400_000)
+      : Math.floor((hours.dawn + this.elapsed / hourMs) / 24);
+  }
   private reduced = false;
   open(reduced: boolean) { this.elapsed = 0; this.reduced = reduced; this.step(0, false, true); }
   /** 戶外前景每五分鐘走完一晝夜。切頁、停格都不補算。 */
@@ -25,7 +30,7 @@ export class Sun {
     if (this.mode === 'real') { const d = new Date(); return d.getHours() + d.getMinutes() / 60; }
     if (this.mode !== 'auto') return hours[this.mode];
     if (still || this.reduced) return hours.day;
-    if (!paused && ms > 0) this.elapsed = (this.elapsed + Math.min(100, ms)) % (24 * hourMs);
+    if (!paused && ms > 0) this.elapsed += Math.min(100, ms);
     const hour = (hours.dawn + this.elapsed / hourMs) % 24;
     return this.term ? lightHour(hour, this.term) : hour;
   }

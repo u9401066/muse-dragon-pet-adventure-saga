@@ -78,12 +78,12 @@ export interface Visit {
 /** 追花的蜂車（honey-wagon）與白夾子的螃蟹（white-claw）的小註在 src/content/maps/kingdom-waysides.json */
 export const visits: readonly Visit[] = [
   // 銀脊山脈
-  { id: 'roadside-01', region: 'silver-ridge', url: pic01, at: [596.311, 776.164], reach: 1.5, art: [597.411,775.194], tall: 1.1,
+  { id: 'roadside-01', region: 'silver-ridge', url: pic01, at: [610, 763], reach: 1.5, art: [611.7, 763], tall: 1.1,
     action: '看分水木', look: '木頭上鋸了三道水溝。兩邊的水流進田裡，中間最窄的那一道流去磨坊。磨坊的人每天都來看一眼，怕有人把他的水堵住。',
     topic: '分水的木頭', note: '像這樣把河水帶進田裡的水溝，叫做「圳」。彰化的八堡圳三百多年前就開始挖，把濁水溪的水帶到平原上灌溉。沿著水看看，哪一道流進田裡？', source: 'https://www.ia.gov.tw/zh-TW/media/StoryContent?a=109&id=449&p=1&listid=109' },
-  { id: 'roadside-02', region: 'silver-ridge', url: pic02, at: [589.147, 726.796], reach: 1.5, art: [590.547,726.915], tall: 1.73,
+  { id: 'roadside-02', region: 'silver-ridge', url: pic02, at: [588.7, 722.9], reach: 1.5, art: [589.75, 721.45], tall: 1.73,
     action: '問背穀袋的腳夫', look: '「我們村的穀袋都長得一樣，我閉著眼睛也摸得出我家的。袋角有一朵花，是我女兒縫的，每次都害我手上勾到線頭。」' },
-  { id: 'roadside-03', region: 'silver-ridge', url: pic03, at: [581.289, 678.581], reach: 1.5, art: [582.689,678.785], tall: 0.68,
+  { id: 'roadside-03', region: 'silver-ridge', url: pic03, at: [580.95, 679], reach: 1.5, art: [582.55, 679.3], tall: 0.68,
     action: '看換下來的木齒', look: '三根木齒排在石頭上，是磨坊剛換下來的。兩根磨得發亮，第三根斷了一半，裂縫裡還夾著麥殼。' },
   { id: 'roadside-04', region: 'silver-ridge', url: pic04, at: [558.056, 607.289], reach: 3.6, art: [559.456,606.768], tall: 0.93,
     action: '看圳邊的竹筒', look: '竹筒裡裝著半筒水。做竹筒的人教你蹲下來，讓眼睛和水面一樣高。咦，遠處的田埂怎麼是歪的？',
@@ -97,10 +97,10 @@ export const visits: readonly Visit[] = [
     topic: '走散了怎麼辦', note: '迷路的時候，先停下來，找一個不會動的東西記住，像是一座橋或一棵大樹。在城裡和爸媽走散了也一樣：待在原地，找穿制服的店員或警察幫忙，不要自己越走越遠。', source: 'https://www.tgschool.co.uk/children/keeping-safe/getting-lost' },
   { id: 'roadside-08', region: 'silver-ridge', url: pic08, at: [589.091, 473.308], reach: 1.5, art: [588.391,472.174], tall: 1.22,
     action: '看羊圈的門閂', look: '圍欄裡的草長到膝蓋那麼高，外面的草卻被吃得短短的。門閂上還卡著一小撮褐色的毛。牧羊人每天都把門關好，原來羊自己會開門！' },
-  { id: 'roadside-09', region: 'silver-ridge', url: pic09, at: [642.836, 409.648], reach: 1.5, art: [644.136,409.167], tall: 1.73,
+  { id: 'roadside-09', region: 'silver-ridge', url: pic09, at: [643.16, 409.51], reach: 1.5, art: [644.7, 408.5], tall: 1.73,
     action: '問守山人', look: '「我第一次聽到這種叫聲，以為是我家的狗跑丟了。我揹著半袋麵粉滿山找，找到天亮，草叢裡跑出來的是一隻小鹿。」',
     topic: '叫聲像狗的小鹿', note: '臺灣的山上真的有這種小鹿，叫做山羌，是臺灣最小的鹿。牠受到驚嚇的時候，叫聲很像狗。遇見牠就站在原地看，不要追，也不要餵。', source: 'https://zoo.kcg.gov.tw/zh-tw/animal/37/' },
-  { id: 'roadside-10', region: 'silver-ridge', url: pic10, at: [607.368, 365.899], reach: 1.5, art: [608.668,364.985], tall: 1.62,
+  { id: 'roadside-10', region: 'silver-ridge', url: pic10, at: [618.22, 370.22], reach: 1.5, art: [618.5, 372.7], tall: 1.62,
     action: '看屋簷下的冰柱', look: '屋頂的一邊正在滴水，另一邊的冰柱還有手指那麼長。看山屋的人說，早上太陽先晒到哪一邊，看冰柱就知道。' },
   // 低語林
   { id: 'roadside-11', region: 'whisperwood', url: pic11, at: [555.234, 786.52], reach: 1.5, art: [556.034,785.418], tall: 1.66,
@@ -155,7 +155,7 @@ export const visits: readonly Visit[] = [
     action: '看鐘架上的繩結', look: '敲鐘的繩子綁起來了，旁邊掛了一塊木板和一支小木槌。隔壁的寶寶這幾天剛學會睡整晚，全村說好了，先改敲木板。' },
   { id: 'roadside-31', region: 'old-riverbed', url: pic31, at: [895.094, 1109.171], reach: 1.5, art: [896.594,1108.89], tall: 1.73,
     action: '問榨糖的師傅', look: '「我煮糖的時候，孩子都守在鍋子旁邊。等我把糖倒完，他們就拿竹片來刮鍋底。我每次都故意留一點點。」' },
-  { id: 'roadside-32', region: 'old-riverbed', url: pic32, at: [937.081, 1170.262], reach: 1.5, art: [937.956,1168.746], tall: 1.46,
+  { id: 'roadside-32', region: 'old-riverbed', url: pic32, at: [991.933, 1159.929], reach: 1.5, art: [993.134,1161.214], tall: 1.46,
     action: '看翻過來的門牌', look: '門牌的正面只有一個數字，背面卻刻得滿滿的：一棵樹、兩間屋子，還有一條通到水井的小路。屋主怕寄信的人找不到，乾脆把地圖刻在後面。' },
   { id: 'roadside-33', region: 'old-riverbed', url: pic33, at: [969.594, 1219.942], reach: 1.5, art: [970.994,1219.761], tall: 1.73,
     action: '問修路的石匠', look: '「這塊石頭要翻過來鋪。你看，底下刻著人家的姓。朝上放，大家天天踩，過幾年就磨不見了。」' },

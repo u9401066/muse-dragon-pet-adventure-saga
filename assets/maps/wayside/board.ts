@@ -12,7 +12,8 @@ export function boardOf(pic: HTMLImageElement): HTMLCanvasElement {
   for (const x of [11, 50]) { box('#3f291d', x, 11, 6, 47); box('#966234', x + 1, 12, 3, 45); }
   box('#442516', 2, 3, 62, 48); box('#a57240', 3, 4, 60, 45); box('#ecd4a1', 6, 6, 54, 41);
   g.imageSmoothingQuality = 'high';
-  g.drawImage(pic, 8, 6, 50, 50 * pic.naturalHeight / pic.naturalWidth);
+  const width = Math.min(50, 41 * pic.naturalWidth / pic.naturalHeight);
+  g.drawImage(pic, (W - width) / 2, 6, width, width * pic.naturalHeight / pic.naturalWidth);
   box('#452c19', 0, 0, 66, 5); box('#ca9b5a', 1, 0, 64, 2);
   return el;
 }

@@ -60,14 +60,16 @@ function ruler() {
 
 function legend() {
   return `<g transform="translate(972 117)" stroke="${ink}" stroke-width="1.25">
-    <path d="M-105-51H105q0 11 12 11V40q-12 0-12 11H-105q0-11-12-11V-40q12 0 12-11Z" fill="url(#chBrass)" stroke-width="2"/>
-    <path d="M-101-46H101q0 9 11 10V36q-11 1-11 10H-101q0-9-11-10V-36q11-1 11-10Z" fill="url(#chPaper)"/>
+    <path d="M-105-51H105q0 11 12 11V78q-12 0-12 11H-105q0-11-12-11V-40q12 0 12-11Z" fill="url(#chBrass)" stroke-width="2"/>
+    <path d="M-101-46H101q0 9 11 10V74q-11 1-11 10H-101q0-9-11-10V-36q11-1 11-10Z" fill="url(#chPaper)"/>
     <path d="M-97 0H97" stroke-width=".65" stroke="#a67946"/>
     <path d="M-93-20H-21" stroke="#67412a" stroke-width="10"/>
     <path d="M-93-20H-21" stroke="#ffe5aa" stroke-width="6"/>
     <rect x="-98" y="9" width="82" height="23" rx="4" fill="#457a7b"/>
     <path d="M-92 20H-21" stroke-width="3" stroke="#fff6cf" stroke-dasharray="7 6"/>
-    ${text(45,-12,'王國大道',22)}${text(45,28,'海上航線',22)}
+    <path d="M-97 40H97" stroke-width=".65" stroke="#a67946"/>
+    <path d="M-93 60H-21" stroke="#874127" stroke-width="4"/>
+    ${text(45,68,'聯絡道',22)}${text(45,-12,'王國大道',22)}${text(45,28,'海上航線',22)}
   </g>`;
 }
 
@@ -113,7 +115,7 @@ export function chart(): string {
   return defs + `<g stroke-linejoin="round" stroke-linecap="round">
     ${dolphin(253,1385,1.07)}${spray(173,1411,1.24)}
     ${dolphin(353,1417,.66)}${spray(302,1434,.83)}
-    ${fish(981,239,1.08)}${fish(890,215,.65)}${spray(878,275,.89)}${spray(976,292,.65)}
+    ${fish(981,239,1.08)}${fish(870,235,.65)}${spray(878,275,.89)}${spray(976,292,.65)}
     ${spray(134,251,.74)}${spray(183,270,.49)}${spray(916,1371,.66)}
     ${legend()}${ruler()}${compass()}
   </g>`;

@@ -1,8 +1,9 @@
 import { HALF, sample, SCALE, type Realm } from '../../../src/engine/realm.ts';
+import type { Term } from '../../map/daylight/calendar.ts';
 import { route } from './route.ts';
 
 type Brush = CanvasRenderingContext2D;
-interface Plot { x: number; y: number; rx: number; ry: number; seed: number; kind: 'coast' | 'rice' | 'tea' }
+interface Plot { x: number; y: number; rx: number; ry: number; seed: number; kind: 'coast' | 'rice' | 'tea'; upland?: boolean }
 const { abs, min, max, hypot, floor, sin } = Math;
 const plots = new WeakMap<Realm, Plot[]>();
 
@@ -59,8 +60,93 @@ export function cultivated(fields: Plot[], x: number, y: number) {
   return fields.some(p => abs(p.x - x) <= p.rx && abs(p.y - y) <= p.ry + 7);
 }
 
+// 洛恩以四段故事表現一輪農事。分開水面、稻葉和穗，插秧時看得到田水，割完剩短稈。
+const riceColours = {
+  second: ['#405f54', '#a1c8be', '#2d682e', '#b8ce52'],
+  summer: ['#40532d', '#809b3b', '#315514', '#afc75b'],
+  first: ['#88642b', '#d4aa4f', '#936217', '#ffda68'],
+  winter: ['#493a29', '#95714e', '#563719', '#d8b37b'],
+} as const;
+const teaColours = {
+  second: ['#3f5724', '#8baf49', '#b3cd54'],
+  summer: ['#223719', '#53843c', '#82ae44'],
+  first: ['#35481d', '#7e9239', '#adc059'],
+  winter: ['#293528', '#626d41', '#799155'],
+} as const;
+
+function riceRow(g: Brush, term: Term, w: number, depth: number, edge: (a:number)=>number,
+  noise: (n:number)=>number) {
+  const [, , dark, light] = riceColours[term];
+  const shadow = new Path2D(), stalks = new Path2D(), tips = new Path2D(), glints = new Path2D();
+  if (term==='summer' || term==='first') {
+    // 稻葉長密後，前後叢交疊。風過的地方幾叢一起傾斜，垂穗頂端只留細碎的反光。
+    // 每片田以固定種子取樣，跨磚時同一株的筆觸仍會接上。
+    const ripe=term==='first', phase=noise(-1)*6.28, shade=new Path2D();
+    const rows=max(3,Math.round(depth/9));
+    let n=0;
+    const pick=()=>noise(n++);
+    for (let row=0;row<rows;row++) {
+      for (let x=-w+pick()*6;x<w;x+=3.5+pick()*5.5) {
+        const y=edge(x)-(row+pick()*.85)*depth/rows;
+        const gust=sin(x/21+phase+row*.43);
+        const lean=gust*3.3+pick()*4-1.6, high=7+pick()*6+gust;
+        shadow.moveTo(x-2,y);shadow.lineTo(x+3+pick()*2,y-2);
+        const count=2+floor(pick()*3);
+        for (let j=0;j<count;j++) {
+          const sway=lean+pick()*8-4, a=x+sway, b=y-high*(.54+pick()*.65);
+          const bend=pick()>.5 ? 1 : -1, base=x+pick()*4-2;
+          const leaf=j===0 ? shade : stalks;
+          leaf.moveTo(base,y);
+          leaf.quadraticCurveTo(base+bend*1.8,(b+y)*.5,a,b);
+          if (ripe) {
+            const dir=sway>0 ? 1 : -1, length=dir*(1.6+pick()*3.3);
+            const droop=1+pick()*3.2;
+            const ear=pick()>.22 ? tips : shade;
+            ear.moveTo(a,b); ear.quadraticCurveTo(a+length*.76,b-1.5,a+length,b+droop);
+            if (pick()>.48) {
+              glints.moveTo(a+.35*length,b-.45);
+              glints.lineTo(a+.7*length,b+droop*.18);
+            }
+          } else {
+            const blade=pick()>.76 ? glints : tips;
+            blade.moveTo(a,b); blade.lineTo(a-sway*.35,b+1.4+pick()*3.4);
+          }
+        }
+      }
+    }
+    for(const [path,width,ink] of [
+      [shadow,3.6,'#37251044'],[shade,1.9,ripe?'#79511d9e':'#29451cb5'],
+      [stalks,1.65,ripe?'#c2842aba':'#658b28c7'],[tips,ripe?1.8:1.35,ripe?'#edbe54d9':'#98b43ecf'],
+      [glints,1.15,ripe?'#ffe698e6':'#cfdd74db'],
+    ] as const) {
+      g.lineWidth=width; g.strokeStyle=ink; g.stroke(path);
+    }
+    return;
+  }
+  const spring=term==='second', gap=spring ? 12 : 10;
+  // 插秧與割後留下的短稈，仍看得出原來的行距。
+  for (let row = 0, k = 0; row < 3; row++) {
+    for (let a = -w + row * 2; a < w; a += gap, k++) {
+      const t = noise(k), x = a + 3*t, y = edge(x) - depth * (.08 + row/3) + 3*t;
+      const h = spring ? 4 + t*3 : 2 + t*2;
+      shadow.moveTo(x-2,y); shadow.lineTo(x+4,y+2);
+      stalks.moveTo(x-3,y-h*.74); stalks.lineTo(x,y); stalks.lineTo(x+2,y-h);
+      tips.moveTo(x,y-1); tips.lineTo(x-1,y-h);
+      if (spring) {
+        glints.moveTo(x-5,y+1); glints.lineTo(x-2,y+1);
+      }
+    }
+  }
+  g.lineWidth=2.7; g.strokeStyle='#2617094d'; g.stroke(shadow);
+  g.lineWidth=1.4; g.strokeStyle=dark; g.stroke(stalks);
+  g.lineWidth=spring ? 1.45 : 1; g.strokeStyle=light; g.stroke(tips);
+  if (spring) {
+    g.lineWidth=1; g.strokeStyle='#f3fbe2b5'; g.stroke(glints);
+  }
+}
+
 /** 參照石砌梯田。田埂上緣朝光，背面有石縫和投影。港外換成迎風的草坡與海蝕岩棚。 */
-export function terraces(ground: Brush, layer: HTMLCanvasElement, fields: Plot[], art: Record<string, HTMLImageElement>) {
+export function terraces(ground: Brush, layer: HTMLCanvasElement, fields: Plot[], art: Record<string, HTMLImageElement>, term:Term='first') {
   if (!fields.length) return;
   // 沿用原有地貌畫布，將田邊逐漸融入山坡。每片都從相同的世界座標裁切。
   const g = layer.getContext('2d')!;
@@ -68,7 +154,7 @@ export function terraces(ground: Brush, layer: HTMLCanvasElement, fields: Plot[]
   g.setTransform(1, 0, 0, 1, 0, 0);
   g.clearRect(0, 0, layer.width, layer.height);
   g.lineJoin = g.lineCap = 'round';
-  for (const { x, y, rx, ry, seed, kind } of fields) {
+  for (const { x, y, rx, ry, seed, kind, upland } of fields) {
     const tide = kind === 'coast', rice = kind === 'rice';
     const t = (k: number, n = 0) => sample(seed, k, n + 391);
     const rows = tide ? 2 + floor(t(17) * 2) : 3 + floor(t(19) * 2), depth = ry * 1.82 / rows;
@@ -96,8 +182,9 @@ export function terraces(ground: Brush, layer: HTMLCanvasElement, fields: Plot[]
       g.save(); g.translate(4, height + 4); g.fillStyle = '#2316095d'; g.fill(path); g.restore();
       g.save(); g.translate(0, height); g.fillStyle = tide ? '#514739c9' : '#453723cd'; g.fill(path); g.restore();
       const shelf = g.createLinearGradient(0, dy - depth - 4, 0, dy + 3);
-      shelf.addColorStop(0, tide ? '#80684ee6' : rice ? '#445b3ce6' : '#39441dde');
-      shelf.addColorStop(1, tide ? '#ccb986b3' : rice ? '#92ab87da' : '#94a444c8');
+      const colours = rice ? riceColours[term] : teaColours[term];
+      shelf.addColorStop(0, tide ? '#80684ee6' : colours[0]+'ef');
+      shelf.addColorStop(1, tide ? '#ccb986b3' : colours[1]+'ea');
       g.fillStyle = shelf; g.fill(path);
       g.lineWidth = 1.5; g.strokeStyle = tide ? '#d6be8f65' : '#d4bd6864'; g.stroke(path);
       g.save(); g.clip(path);
@@ -109,20 +196,38 @@ export function terraces(ground: Brush, layer: HTMLCanvasElement, fields: Plot[]
         g.lineWidth = tide ? 1.7 : rice ? 2.5 : 7;
         g.stroke(band);
         g.save(); g.translate(0, -2.5);
-        g.lineWidth = 1.4; g.strokeStyle = tide ? '#ead7a420' : rice ? '#dfedcf7c' : '#b4bd5b69'; g.stroke(band); g.restore();
+        g.lineWidth = 1.4; g.strokeStyle = tide ? '#ead7a420' : rice ? (term==='second'?'#dfedcf7c':'#f4cf863e') : '#b4bd5b69'; g.stroke(band); g.restore();
       }
+      if (rice) riceRow(g,term,w,depth,edge,k=>t(k,1100+i));
       // 用短筆觸打散邊界，保留底圖的紙紋。
-      for (let k = 0; k < 145; k++) {
+      for (let k = 0; k < (rice ? 38 : 145); k++) {
         const a = (2 * t(k, 100 + i) - 1) * w, b = edge(a) - 2 - depth * t(k, 200 + i);
         const light = t(k, 300 + i) > .46;
-        g.strokeStyle = light ? (tide ? '#fff1cb70' : rice ? '#edda7499' : '#d0ca639c') : '#292e1575';
+        g.strokeStyle = light ? (tide ? '#fff1cb70' : rice ? riceColours[term][3]+'70' : teaColours[term][2]+'ad') : '#292e1575';
         g.lineWidth = tide ? 1.2 : 1.65;
         g.beginPath(); g.moveTo(a, b);
         g.lineTo(a + (tide ? 6 : 4 * t(k, 1011 + i) - 2), b - (tide ? 2 * t(k, 389 + i) : 2 + 4 * t(k, 400 + i))); g.stroke();
         if (!rice && k % 4 === 0) {
           const plant = art[tide ? (t(k, 814) > .4 ? 'rock-b' : 'rock-a') : 'tea'];
-          const width = (tide ? 9 : 16) + 9 * t(k, 810);
-          if (plant?.naturalWidth) g.drawImage(plant, a - width / 2, b - width * .51, width, width * .65);
+          const width = (tide ? 9 : term==='winter' ? 12 : 17) + 9 * t(k, 810);
+          const h=width*(tide ? .65 : term==='winter' ? .48 : .68);
+          if (plant?.naturalWidth) g.drawImage(plant, a - width / 2, b - h*.78, width, h);
+          if (!tide) {
+            // 茶樹常綠；春梢較嫩，高坡發芽較慢，秋日葉間有白花。
+            const bud = term==='second' && (!upland || t(k,910)>.55);
+            g.strokeStyle=bud?'#d5ed7be0':teaColours[term][2]+'ab';
+            g.lineWidth=bud ? 1.9 : 1.2;
+            g.beginPath();
+            for (let j=0;j<3;j++) {
+              const u=a+(j-1)*width*.18, v=b-h*(j===1?.5:.38);
+              g.moveTo(u-2,v-2);g.lineTo(u,v);g.lineTo(u+1,v-(bud?4:2));
+            }
+            g.stroke();
+            if (term==='first' && t(k,915)>.62) {
+              g.fillStyle='#fff6cf';g.beginPath();g.arc(a,b-h*.31,1.8,0,Math.PI*2);g.fill();
+              g.fillStyle='#dfac34';g.fillRect(a-.8,b-h*.31-.8,1.6,1.6);
+            }
+          }
         }
       }
       g.restore();

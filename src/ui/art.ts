@@ -154,7 +154,7 @@ const shared: Record<string, string> = {
   'w5-both-shorter--g04': 'w5-both-shorter--f03',
   'w5-three-names-one-peak--g03': 'w5-three-names-one-peak--f02',
 };
-/** 爬上小山丘看見望海鏡的那一格。圖放在地形那一夾；透鏡小註（LookoutSlip）還沒接上 */
+/** 爬上小山丘看見望海鏡的那一格。圖放在地形那一夾；透鏡小註（LookoutSlip）夾在同一篇的手札小註裡 */
 const LOOKOUT = 'm3-ship-that-waits--d18a';
 export const taleArt = (chapter: string, node: string): string | undefined => {
   const key = `${chapter}--${node}`, other = shared[key];

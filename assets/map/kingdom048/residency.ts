@@ -7,7 +7,7 @@ export class MapTextures {
   private bytes = 0;
   constructor(private limit = 6 * 1024 * 1024) {}
 
-  /** 沒有傳入尺寸的是整段旅程共用的樹石與橋梁，等離開大地圖才釋放。 */
+  /** 沒有傳入尺寸的是整段旅程共用的橋梁，等離開大地圖才釋放。 */
   add(id: string, drop: () => void, bytes = 0) {
     this.owned.set(id, { drop, bytes, users: 0 });
   }
@@ -17,7 +17,10 @@ export class MapTextures {
     if (!entry?.bytes) return;
     if (this.idle.delete(id)) this.bytes -= entry.bytes;
     entry.users++;
+    let released = false;
     return () => {
+      if (released) return;
+      released = true;
       if (this.owned.get(id) !== entry || --entry.users > 0) return;
       this.idle.set(id, entry);
       this.bytes += entry.bytes;
@@ -29,6 +32,13 @@ export class MapTextures {
         old.drop();
       }
     };
+  }
+
+  /** 除常駐橋面與地磚之外，可回收貼圖按原圖像素估算，僅供驗收面板查詢。 */
+  snapshot() {
+    let rgba = 0;
+    for (const entry of this.owned.values()) rgba += entry.bytes;
+    return { textures: this.owned.size, evictableRGBA: rgba, idleRGBA: this.bytes };
   }
 
   clear() {

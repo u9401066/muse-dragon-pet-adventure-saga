@@ -7,11 +7,16 @@ const offset = (n: number, sheet: number, frame: number) => sheet <= frame ? (fr
 const span = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
 
 /** 同一張圖。地標仍用百分比定位，只有紙張變大，觸控區和字不跟著放大。 */
-export function ZoomSheet({ children, me, size, kmPerUnit }: {
+export function ZoomSheet({ children, me, size, kmPerUnit, onRead, focus }: {
+  focus?: readonly [number,number] | undefined;
+  onRead?: ((x:number,y:number)=>void) | undefined;
   children: ReactNode; me: readonly [number, number]; size: readonly [number, number]; kmPerUnit: number;
 }) {
+  const read=useRef(onRead);
+  useLayoutEffect(()=>{read.current=onRead;},[onRead]);
   const frame = useRef<HTMLDivElement>(null), paper = useRef<HTMLDivElement>(null), scale = useRef<HTMLSpanElement>(null);
   const act = useRef<(command: Command) => void>(() => {});
+  const centerView = useRef<(x:number,y:number)=>void>(()=>{});
   const [w, h] = size, [mx, my] = me;
   useLayoutEffect(() => {
     const box = frame.current!, page = paper.current!, ruler = scale.current!;
@@ -31,6 +36,10 @@ export function ZoomSheet({ children, me, size, kmPerUnit }: {
     const locate = () => {
       zoom = limit(Math.max(zoom, 800 / w));
       x = width / 2 - mx * zoom; y = height / 2 - my * zoom; paint();
+    };
+    centerView.current = (a,b) => {
+      zoom=limit(Math.max(.68,Math.min(width/280,height/400)));
+      x=width/2-a*zoom; y=height/2-b*zoom; paint();
     };
     const resize = () => {
       const cx = (width / 2 - x) / zoom, cy = (height / 2 - y) / zoom, fitted = zoom === fit, first = !width;
@@ -85,12 +94,23 @@ export function ZoomSheet({ children, me, size, kmPerUnit }: {
       // 全圖上的按鈕仍保持 44 像素。兩個按鈕重疊時，選手指最靠近的地點。
       const tapped = (e.target as Element).closest('button.stop');
       if (!tapped) return;
+      // 手機可能把圈外的觸點吸到城鎮。讀圖時用原本落指的位置，保留圈內 44 像素。
+      const original=read.current && (e as PointerEvent).pointerType==='touch';
+      const frame=box.getBoundingClientRect();
+      const px=original ? frame.left+start.x : e.clientX, py=original ? frame.top+start.y : e.clientY;
       let nearest = tapped, best = Infinity;
       for (const option of Array.from(page.querySelectorAll<HTMLButtonElement>('button.stop'))) {
         const r = option.getBoundingClientRect();
-        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) continue;
-        const d = Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2);
+        if (px < r.left || px > r.right || py < r.top || py > r.bottom) continue;
+        const d = Math.hypot(px - r.left - r.width / 2, py - r.top - r.height / 2);
         if (d < best) { best = d; nearest = option; }
+      }
+      if(original && best===Infinity) {
+        e.stopPropagation();
+        const r=page.getBoundingClientRect();
+        if(px>=r.left && px<=r.right && py>=r.top && py<=r.bottom)
+          read.current?.((px-r.left)*w/r.width,(py-r.top)*h/r.height);
+        return;
       }
       if (nearest !== tapped) { e.stopPropagation(); (nearest as HTMLButtonElement).click(); }
     }, { signal, capture: true });
@@ -109,9 +129,14 @@ export function ZoomSheet({ children, me, size, kmPerUnit }: {
     const observer = new ResizeObserver(resize); observer.observe(box);
     return () => { observer.disconnect(); controller.abort(); };
   }, [mx,my,w,h,kmPerUnit]);
+  useLayoutEffect(()=>{ if(focus)centerView.current(...focus); },[focus]);
   return <>
     <div className="atlas-window" ref={frame}>
-      <div className="sheetmap" style={{ aspectRatio: w + '/' + h }} ref={paper}>{children}</div>
+      <div className="sheetmap" style={{ aspectRatio: w + '/' + h }} ref={paper} onClick={e=>{
+        if (!onRead || (e.target as Element).closest('button')) return;
+        const r=e.currentTarget.getBoundingClientRect();
+        onRead((e.clientX-r.left)*w/r.width,(e.clientY-r.top)*h/r.height);
+      }}>{children}</div>
     </div>
     <div role="group" aria-label="地圖大小與位置" className="atlas-tools">
       <button type="button" aria-label="縮小地圖" onClick={() => act.current('out')}>−</button>

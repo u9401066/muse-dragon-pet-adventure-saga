@@ -41,6 +41,8 @@ describe('smoke：全書步調', () => {
     }
     // 對手少長一半，從「只走主線的孩子讀完那一年級」的等級算起。升級變快變慢時，那張表要跟著改
     for (const [grade, par] of Object.entries(RIVAL.par)) { const end = chapters.filter((c) => c.grade === Number(grade)).at(-1)!.dragon; expect([grade, end, Math.abs(end - par!) <= 2]).toEqual([grade, end, true]); }
+    // 走在路上，連續 40 秒以上一定看得到東西
+    expect(chapters.flatMap((c) => c.legs.filter((l) => Math.round(l.blank) > 40).map((l) => `${l.from}→${l.to} ${Math.round(l.blank)} 秒`))).toEqual([]);
     // 換種子平均用的那幾個數字，和一章一章加起來的一樣
     expect(lucky(run!)).toMatchObject({ loss: chapters.reduce((n, c) => n + c.loss, 0), coins, same: 0 });
   }, 60_000);

@@ -151,6 +151,8 @@
 |---|---|
 | [world-map.md](world-map.md) | 大地圖設計 |
 | [road-contract.md](road-contract.md) 🔒 | 重新鋪路要守的事：公里數、天數、方向、橋與水、路邊故事的地形、要跟著搬的檔 |
+| [鏡湖與湖心島](../assets/map/height074/island.md) 🔒 | 高度、面積與水下遺跡預留位置 |
+| [全境水系](../assets/map/height074/README.md) | [候選支流](../assets/map/height074/tributaries.md)、[道路與溪流交點](../assets/map/height074/crossing-plan.md) |
 | [world-scale.md](world-scale.md) | 世界多大、各地多少人、城鎮地圖要多大、街景怎麼擺才夠密 |
 | [town-renewal.md](town-renewal.md) | 全部城鎮翻新表：27 張地圖與 30 個小站各該多大，長明城與三燈港怎麼加城區 |
 | [street-art-list.md](street-art-list.md) | 給 Codex 的街景素材單：154 張不能進去的房子、圍牆、田地與人群 |
@@ -212,7 +214,7 @@
 | [release-0.5.md](release-0.5.md) | 0.5.0 檢查表 |
 | [release-0.6.md](release-0.6.md) | 0.6.0 檢查表：和世界互動 |
 | [release-0.7.md](release-0.7.md) | 0.7.0 檢查表：平衡，和出版前還差什麼 |
-| [release-0.8.md](release-0.8.md) 🔒 | 0.8.0 工作單：地形、新路、近路和路邊的東西，還有試併過一次的經驗 |
+| [release-0.8.md](release-0.8.md) 🔒 | 0.8.0 工作單：地形、新路、近路和路邊的東西，試併的經驗，等人決定的事，還有里程與天數的差距表（`bun scripts/road-gaps.ts` 重量） |
 | [release-0.4.md](release-0.4.md) | 0.4.0 檢查表 |
 | [release-0.3.md](release-0.3.md) | 0.3.0 檢查表 |
 | [release-0.2.md](release-0.2.md) | 0.2.0 檢查表與版本編號規則 |

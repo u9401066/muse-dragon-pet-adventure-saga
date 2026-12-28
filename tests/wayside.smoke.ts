@@ -1,8 +1,15 @@
+import { cleftPosts, cleftWalls } from '../src/ui/cleft-posts.ts';
+import { junctionPosts } from '../src/ui/junction-posts.ts';
+import { schoolPosts } from '../src/ui/school-posts.ts';
+import { borderPosts, borderWildlife } from '../src/ui/border-posts.ts';
 /** 大道旁的觀察牌：讀得到、不擋路、不和小站與故事搶位置（docs/world-map.md） */
 import { expect, test } from 'bun:test';
 import '../src/ui/packs-all.ts';
 import { existsSync } from 'node:fs';
 import { artPacks } from '../scripts/art-packs.ts';
+import { nearestMark as nearestInteraction } from '../src/engine/road-interactions.ts';
+import { cleftEnds } from '../src/engine/landform/school.ts';
+import { rockFace } from '../src/engine/landform/relief.ts';
 import { paceOf } from '../src/engine/realm.ts';
 import { WAYSIDE } from '../src/ui/art-list.ts';
 import { kingdom } from '../src/ui/content.ts';
@@ -45,13 +52,29 @@ test('牌子上不寫臺灣的真實地名，留給手札小註', () => {
 
 import { visits } from '../assets/maps/ways070/visits.ts';
 import { nearestMark } from '../assets/maps/ways070/near.ts';
-import { lookedAt, pageAt, past, pastPages, roadPages } from '../src/ui/realm.ts';
+import { bankSurvey } from '../src/ui/bank-survey.ts';
+import { observations } from '../src/ui/nature/marks.ts';
+import { lookedAt, pageAt, originalPages, past, pastPages, roadPages } from '../src/ui/realm.ts';
 
 test('68 處見聞共用地圖和手札的圖。蜂車與招潮蟹沿用原紀錄，沒有第二個按鈕', () => {
   const packs = artPacks();
   expect(visits).toHaveLength(68);
   expect(roadPages.length).toBe(pageAt.size);
-  expect(pageAt.size).toBe(waysides.length + 66);
+  expect(originalPages.length).toBe(waysides.length + 66);
+  expect(bankSurvey).toHaveLength(3);
+  expect(pageAt.size).toBe(originalPages.length + observations.length + bankSurvey.length + borderPosts.length + borderWildlife.length + schoolPosts.length + cleftPosts.length + junctionPosts.length);
+  expect(borderPosts).toHaveLength(4);
+  for (const post of borderWildlife) {
+    expect(pageAt.get(post.id)).toBe(post);
+    expect(packs.wildlife).toContain(post.url);
+    expect(packs.land).not.toContain(post.url);
+    expect(packs['visits-' + post.region]).not.toContain(post.url);
+  }
+  for (const post of [...borderPosts,...schoolPosts,...cleftPosts,...junctionPosts]) {
+    expect(pageAt.get(post.id)).toBe(post);
+    expect(packs['visits-' + post.region]).toContain(post.url);
+  }
+  for (const mark of bankSurvey) expect(pageAt.get(mark.id)).toBe(mark);
   for (const v of visits) {
     const w = pageAt.get(v.id)!;
     expect(w.url).toBe(v.url);
@@ -111,4 +134,60 @@ test('路旁見聞依實體底緣落地，木牌用牌腳，已裁邊的新圖�
     }
   }
   expect(anchored).toBe(bottom.size);
+});
+
+test('草裡的木樁從舊河原大道讀得到，圖不壓路口故事，也不碰任務痕跡',()=>{
+  const bird = pageAt.get('border-heron')!;
+  const marks = [...roadPages.map(w=>({...w,view:{at:w.art}})),...roadTraces];
+  expect(r.ground(...bird.at)).toBe('=');
+  expect(r.dryLand(...bird.art,.6)).toBeTrue();
+  expect(r.verge(...bird.art)).toBeGreaterThan(1);
+  for(const p of [bird.at,bird.art]) {
+    expect(nearestMark(marks,...p)?.id).toBe(bird.id);
+    for(const s of r.spots) {
+      expect(far(p,s.at)).toBeGreaterThan(5);
+      expect(far(p,s.mouth)).toBeGreaterThan(4);
+    }
+    for(const trace of roadTraces) expect(far(p,trace.at)).toBeGreaterThan(5);
+  }
+});
+
+import { SCALE } from '../src/engine/realm.ts';
+import { paddy, sluiceAt } from '../src/ui/world/field-corner.ts';
+
+test('百塘水門對準支渠，岔路圖、稻田與溝岸都留在路肩外',()=>{
+  expect(pageAt.get('pond-board')!.art).toEqual([...sluiceAt]);
+  for(const p of junctionPosts){
+    expect(r.verge(...p.at)).toBeLessThan(0);
+    expect(r.verge(...p.art)).toBeGreaterThan(1);
+  }
+  for(let x=-66;x<150;x+=7)for(let y=-20;y<=paddy.ry+78;y+=7){
+    const u=sluiceAt[0]+x/SCALE,v=sluiceAt[1]+y/SCALE;
+    expect(r.verge(u,v)).toBeGreaterThan(0);
+    expect(r.dryLand(u,v)).toBeTrue();
+  }
+});
+
+test('瘦羊縫兩口對準岩臺，四處見聞可沿地表靠近，手札的岩壁圖另包取用',()=>{
+  const packs=artPacks();
+  const walls=packs['visits-cleft-walls']!;
+  const marks=roadPages.map(p=>({id:p.id,at:p.at,view:{at:p.art},reach:p.reach}));
+  expect(walls).toHaveLength(2);
+  expect(cleftPosts.filter(p=>cleftWalls[p.id]).map(p=>p.art)).toEqual(cleftEnds.map(p=>[...p]));
+  for(const post of cleftPosts){
+    const close=cleftWalls[post.id];
+    if(close){
+      expect(walls).toContain(close);
+      expect(packs['visits-cleft']).not.toContain(close);
+    }
+    // 從提示點到圖的落腳處都走得到，且沿途不會有互動斷點。
+    const [a,b]=post.at,[u,v]=post.art;
+    expect(far(post.at,post.art)).toBeLessThan((post.reach??1.5)+1.5);
+    for(let n=0;n<=24;n++){
+      const x=a+(u-a)*n/24,y=b+(v-b)*n/24;
+      expect(nearestInteraction(marks,x,y)?.id).toBe(post.id);
+      expect(rockFace(x,y)).toBeLessThan(.5);
+      expect(paceOf(r.ground(x,y))).toBeGreaterThan(0);
+    }
+  }
 });

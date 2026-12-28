@@ -52,7 +52,7 @@ export function Settings({ head, save, act, onNovel, onTruth }: { /** 面板的�
         <p className="soft">在大地圖上走一段路，可能會遇見失名者的影子。想練習就點一下；不想理牠就繼續走，走遠了牠會自己不見。</p>
         <fieldset className="wrap"><legend>路上的話</legend>{TALKS.map(([v, t]) => (
           <label key={v}><input type="radio" name="talk" checked={settings.talk === v} onChange={() => act({ type: 'talk', mode: v })} />{t}</label>))}</fieldset>
-        <p className="soft">在城鎮裡走路的時候，偶爾會聽見一兩句話，不用停下來。聽過的都收在手札的「見聞」裡。</p>
+        <p className="soft">在野外或城鎮裡走路的時候，偶爾會聽見一兩句話，不用停下來。聽過的都收在手札的「見聞」裡。</p>
         <fieldset className="wrap"><legend>海語字卡</legend>{SEA.map(([v, t]) => (
           <label key={v}><input type="radio" name="sea" checked={settings.sea === v} onChange={() => act({ type: 'sea', step: v })} />{t}</label>))}</fieldset>
         <p className="soft">讀對話的時候，底下偶爾多一個英文字和它的意思。三、四年級的故事一次一個字，五年級起是一整句。看不懂也不影響故事。</p>

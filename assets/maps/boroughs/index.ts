@@ -17,10 +17,11 @@ export function layout(block: Block) {
   const key = 'relief-' + block.id, [w, h] = sizes[key]!, [x, y, high] = block.door;
   const scale = block.clearance * PER_METER / high;
   // Country 的所有建築共用 (0.5, 0.97) 腳點。取景、路徑、燈與畫面只換算一次。
-  const width = w * scale, height = h * scale;
+  // 校場是可走進去的地表，東西向採環壁的地圖尺度，門高仍按人物換算。
+  const width = block.id === 'knights' ? 558 : w * scale, height = h * scale;
   return {
     width, height, key, id: block.id,
-    dx: (x - .5 * w) * scale, dy: (y - .97 * h) * scale,
+    dx: (x / w - .5) * width, dy: (y - .97 * h) * scale,
     lamps: block.lights.map(([u, v]): [number, number] => [u / w - .5, .97 - v / h]),
   };
 }

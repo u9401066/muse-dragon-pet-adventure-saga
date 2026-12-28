@@ -14,19 +14,18 @@ import { gateOf, home, START, type Overlay } from './flow.ts';
 import { spritesOf } from './sprites.ts';
 import { still } from './motion.ts';
 import { needPacks, zonePacks } from './packs.ts';
-import { markObject, marksIn, realm, roadsAt, talesIn, roadPages } from './realm.ts';
+import { marksIn, realm, roadsAt, talesIn, travelMarks } from './realm.ts';
 import type { Notice } from './useNotice.ts';
 import type { Shelf } from './useShelf.ts';
 import { TOWNS, type Walk } from './useWalk.ts';
 import { prepareMist } from '../../assets/map/atlas/Mist.ts';
 import { SCALE, type Pt } from '../engine/realm.ts';
 import { Ground, type Art } from './world/land.ts';
-import { landArt, type Mark } from './world/country.ts';
+import { localArt } from './world/district.ts';
+import { landArt } from './world/country.ts';
 import { hold, on } from './world/link.ts';
 import { bodyOf } from './world/props.ts';
 
-/** 大道旁的觀察牌：圖擺在路外，走在路上就讀得到 */
-const views: Mark[] = roadPages.map((w) => ({ id: w.id, at: w.at, reach: w.reach, view: { url: w.url, at: w.art, tall: w.tall } }));
 
 type Trip = { walk: Walk; shelf: Shelf; notice: Notice; aims: Aims | null; overlay: Overlay | null; show: (o: Overlay | null) => void };
 
@@ -47,7 +46,7 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
   const first = useRef<Ground | undefined>(undefined);
   const fetchLand = async (start: Pt = at.current) => {
     let floor: Ground | undefined;
-    const artReady = landArt(async art => {
+    const artReady = landArt.enter(realm(), start, async art => {
       floor = new Ground(realm(), art);
       await floor.prime(start);
     });
@@ -100,9 +99,15 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
     if (gate.locked) tell(gateHint(gate.next));
     return gate.locked;
   };
+  const hasLand = (at:Pt) => land.current && localArt(realm(), ...at).every(k=>land.current![k]);
   const goKingdom = () => {
     if (blocked()) return;
-    if (!land.current) return ready(fetchLand, goKingdom);
+    // 驛馬及換書可以跨過整區。到達前補齊目的地，選配圖失敗時也只等一次。
+    if (!hasLand(at.current) && !first.current) return ready(fetchLand, arriveKingdom);
+    arriveKingdom();
+  };
+  const arriveKingdom = () => {
+    if (!land.current) return;
     if (spot.current === 'zone') marker.current();
     road.current?.arrive(at.current);
     const { progress } = book.current!.save, step = mistOf(progress);
@@ -110,7 +115,7 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
     world!.kingdom({
       realm: realm().retreat(step), art: land.current, first: first.current, at: at.current, walked: walked.current, places: stops.current,
       tales: () => talesIn(book.current!.save.progress),
-      marks: [...marksIn(progress).map((t) => ({ id: t.id, at: t.at, sprite: bodyOf(markObject(t)) })), ...views.filter(m => realm().fade(...m.at) < .55 && realm().fade(...m.view!.at) < .55)], big: big(),
+      marks: travelMarks(realm(), marksIn(progress), bodyOf), big: big(),
     });
     first.current = undefined;
     walk.clear(); show(null); walk.setWhere('kingdom');
@@ -159,7 +164,7 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
     const current = book.current;
     journeyHome(
       () => !!current && current === book.current && !homeNearby && overlay?.kind === 'bag' && overlay === openBag.current,
-      (arrive) => (land.current ? arrive() : ready(fetchLand, arrive)),
+      (arrive) => (hasLand(START) ? arrive() : ready(() => fetchLand(START), arrive)),
       () => { marker.current(); return !act({ type: 'use', item }).refused; },
       () => {
         openBag.current = null;

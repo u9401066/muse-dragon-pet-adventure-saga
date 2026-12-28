@@ -1,7 +1,8 @@
 /** 手札小註：讀完故事夾進來的一張紙，用現在的話說這件事在真實世界是什麼（docs/notes.md）。有手稿圖就畫在上面，標示的字由程式疊上去 */
-import { useState } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import { gentleText } from '../../assets/gentle/display.ts';
 import marksJson from '../../assets/notes/marks.json';
+import { again } from '../../assets/runtime/steady.ts';
 import type { Remark as Slip } from '../content/schema.ts';
 import { finished } from '../engine/library.ts';
 import type { SaveData } from '../save/types.ts';
@@ -24,8 +25,13 @@ function Sketch({ id, labels }: { id: string; labels: readonly string[] }) {
     {!pinned && <figcaption>{labels.map(gentleText).join('、')}</figcaption>}</figure>;
 }
 
+/** 小註附的讀圖頁資料很多，翻開小註才下載。沒送到就不放，小註照樣能讀；下次翻開會再試 */
+function SlipsOf({ id }: { id: string }) {
+  const Slips = useMemo(() => lazy<typeof import('./slips.tsx').Slips>(() => again(() => import('./slips.tsx')).then((m) => ({ default: m.Slips }), () => ({ default: () => <></> }))), []);
+  return <Suspense fallback={null}><Slips id={id} /></Suspense>;
+}
 export const Remark = ({ id, of }: { /** 故事代號，用來找手稿圖 */ id?: string; of: Pick<Slip, 'title' | 'text' | 'sketch'> & Partial<Pick<Slip, 'sources'>> }) => <aside className="remark"><small>手札小註</small><b>{of.title}</b>
-  {id && of.sketch && <Sketch id={id} labels={of.sketch} />}<p>{gentleText(of.text)}</p>{of.sources && <AskReal urls={of.sources} />}</aside>;
+  {id && of.sketch && <Sketch id={id} labels={of.sketch} />}<p>{gentleText(of.text)}</p>{of.sources && <AskReal urls={of.sources} />}{id && <SlipsOf id={id} />}</aside>;
 
 export interface Note { id: string; from: string; of: Slip }
 /** 收到的小註：故事走完、短篇讀完才會夾進來 */

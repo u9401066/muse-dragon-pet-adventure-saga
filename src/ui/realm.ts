@@ -1,3 +1,10 @@
+import { cleftPosts } from './cleft-posts.ts';
+import { junctionPosts } from './junction-posts.ts';
+import { schoolPosts } from './school-posts.ts';
+import { borderPosts, borderWildlife } from './border-posts.ts';
+import { bankSurvey } from './bank-survey.ts';
+import { pictures } from './nature/pictures.ts';
+import { onTheRoad } from './nature/trail.ts';
 import { visits } from '../../assets/maps/ways070/visits.ts';
 import { WAYSIDE } from './art-list.ts';
 /** 走在王國裡需要的東西：地形、路邊故事，以及舊存檔的位置換算 */
@@ -15,7 +22,8 @@ import { kingdom, talesOn, terrain } from './content.ts';
 import { endOf, regionOf, trekOn } from './road/walk.ts';
 import { WIDTH } from '../../assets/maps/expedition/route.ts';
 import { bodyOf, settle } from './world/props.ts';
-import type { Tale } from './world/country.ts';
+import { traceApproach } from '../engine/road-interactions.ts';
+import type { Mark, Tale } from './world/country.ts';
 import type { SpotMark } from './world/link.ts';
 
 export const stations = stationFileSchema.parse(stationsJson).stations;
@@ -23,19 +31,20 @@ export const stations = stationFileSchema.parse(stationsJson).stations;
 export const { waysides, past } = waysideFileSchema.parse(waysidesJson);
 // 追花的蜂車與白夾子的螃蟹沿用舊的手札旗標與小註，地圖各只擺一張圖。
 export interface RoadPage {
-  id: string; name: string; action: string; look: string; topic?: string; note: string; url: string;
+  id: string; region: string; name: string; action: string; look: string; topic?: string; note: string; url: string;
   at: [number, number]; art: [number, number]; tall: number | null; reach?: number;
 }
 const originals = new Map(waysides.map(w => [w.id, w]));
 const visitsById = new Map(visits.map(v => [v.id, v]));
-export const roadPages: RoadPage[] = [
+export const originalPages: RoadPage[] = [
   ...waysides.filter(w => !visitsById.has(w.id)).map(w => ({ ...w, action: '看看' + w.name, url: WAYSIDE[w.id]! })),
   ...visits.map(v => {
     const old = originals.get(v.id);
     return { ...v, name: v.action.slice(1), look: old?.look ?? v.look, note: old?.note ?? v.note ?? '' };
   }),
 ];
-/** 從路上撤下的舊牌子：只給手札用 */
+export const roadPages = [...originalPages, ...onTheRoad(pictures), ...bankSurvey, ...borderPosts, ...borderWildlife, ...schoolPosts, ...cleftPosts, ...junctionPosts];
+/** 從路上撤下的舊牌子，只給手札用。 */
 export const pastPages = past.map((w) => ({ ...w, url: WAYSIDE[w.id]! }));
 export const pageAt = new Map(roadPages.map(w => [w.id, w]));
 export const lookedAt = (id: string) => `saw:way-${id}`;
@@ -50,6 +59,17 @@ export const marksIn = (p: SaveData['progress']): RoadTrace[] => activeTraces({ 
 export const markObject = (t: RoadTrace | Trace): ZoneObject => ({ id: t.id, kind: t.kind === 'npc' ? 'npc' : 'clue', sprite: artOf(t), name: t.name ?? '', at: [0, 0], talk: t.talk });
 /** 一個地方的痕跡要先備好的圖。人的立牌照名字找，只備 sprite 會變成黑色方塊 */
 export const traceSheets = (traces: readonly Trace[]): string[] => traces.flatMap((t) => (t.sprite ? [settle(artOf(t)), bodyOf(markObject(t))] : []));
+
+const views = roadPages.map(w => ({ id: w.id, at: w.at, reach: w.reach, view: { url: w.url, at: w.art, tall: w.tall } }));
+/** 同一份落點供遊戲與道路重播使用。先篩掉未解鎖的痕跡，再依當下白霧範圍決定是否顯示。 */
+export function travelMarks(r: Realm, traces: readonly RoadTrace[], sprite: (o: ZoneObject) => string): Mark[] {
+  return [
+    ...traces.filter(t => r.fade(...t.at) < .55).map(t => ({
+      id: t.id, at: t.at, sprite: sprite(markObject(t)), roadside: traceApproach(r,t.at),
+    })),
+    ...views.filter(m => r.fade(...m.at) < .55 && r.fade(...m.view.at) < .55),
+  ];
+}
 
 /** 收下的旅行木章，記在旗標裡 */
 export const stampOf = (id: string) => `stamp:${id}`;

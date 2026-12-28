@@ -7,13 +7,13 @@ import { apply } from '../../../src/save/actions.ts';
 import { realm } from '../../../src/ui/realm.ts';
 import { against, billOf, nextOf, prizeOf, rival, type Fight } from '../../../src/ui/flow.ts';
 import { bridgeFlags, flagOf, towns } from '../../../src/content/crossings.ts';
-import { spans, townBridge, walking } from '../../../src/engine/bridges.ts';
+import { align, spans, townBridge, walking } from '../../../src/engine/bridges.ts';
 import { surface } from '../../map/atlas/surface.ts';
-import { SCALE } from '../../../src/engine/realm.ts';
+import { paceOf, SCALE } from '../../../src/engine/realm.ts';
 
 const r=realm().retreat(3);
-test('八座跨河橋，兩端擋第一次進入，喚名後雙向通行，橋上不揚塵',()=>{
-  expect(spans(r)).toHaveLength(8);
+test('十五座跨河橋，兩端擋第一次進入，喚名後雙向通行，橋上不揚塵',()=>{
+  expect(spans(r)).toHaveLength(15);
   for(const b of spans(r)){
     const pt=(u:number,v=0)=>({x:b.x+b.c*u-b.s*v,y:b.y+b.s*u+b.c*v});
     for(const sign of [-1,1]){
@@ -42,7 +42,7 @@ test('鎮內只在三座跨水橋喚名，碼頭、船和棧道除外',()=>{
 });
 test('每座單獨存檔。戰敗、退出不開橋，成功後讀檔與重試不會開另一座或結算劇情',()=>{
   const all=[...spans(r).map(b=>b.gate),...Object.values(towns)];
-  expect(bridgeFlags.size).toBe(11);
+  expect(bridgeFlags.size).toBe(18);
   const now=new Date();
   for(const bridge of all){
     const f:Fight={bridge:bridge!,foe:'bridge-colossus',script:null,object:null,next:null};
@@ -82,4 +82,43 @@ test('橋頭沿用成長與重試緩和，短戰有上限，輸過的主線對�
   expect(rival(fight,save).hp).toBeLessThanOrEqual(90);
   const story:Fight={foe:fight.foe,script:'m6-four-villages',object:null,next:null};
   expect(billOf(story,false,{restored:[story.foe],ember:false,back:.1})[0]).toMatchObject({type:'lose',foe:story.foe});
+});
+
+test('斜橋側邊接到乾岸也不能越過護欄，舊渡與繫鐘不再從岸邊直接吸到橋心',()=>{
+  const drySides=new Set<string>();
+  for(const b of spans(r)){
+    const pt=(u:number,v:number)=>({x:b.x+b.c*u-b.s*v,y:b.y+b.s*u+b.c*v});
+    for(const side of [-1,1]){
+      for(const u of [-12,-.5,0,.5,12]){
+        const p=pt(u,side*72.5),q=pt(u,side*71.5);
+        expect(walking(r,p,q,()=>false),b.gate.name).toBe(false);
+        expect(walking(r,p,q,()=>true),b.gate.name).toBe(false);
+        expect(q).toEqual(pt(u,side*71.5));
+      }
+      // 重播玩家從岸上朝橋側橫移一步。只測兩腳原先都能站的岸地。
+      const p=pt(.5,side*72.5);
+      if(!paceOf(r.ground(p.x/SCALE,p.y/SCALE)))continue;
+      const next=r.step(p.x/SCALE,p.y/SCALE,b.s*side/SCALE,-b.c*side/SCALE);
+      const q={x:next.x*SCALE,y:next.y*SCALE};
+      if(Math.hypot(q.x-p.x,q.y-p.y)<.99)continue;
+      drySides.add(b.gate.id);
+      expect(walking(r,p,q,()=>false),b.gate.name).toBe(false);
+    }
+  }
+  expect(drySides.has('ferry')).toBe(true);
+  expect(drySides.has('bell')).toBe(true);
+});
+
+test('十五座橋逐像素驗算兩側腳點，橋頭留接路的寬度，隊友與讀檔不會被推到水裡',()=>{
+  for(const b of spans(r)){
+    expect(b.hi-b.lo,b.gate.name).toBeGreaterThan(48);
+    for(let u=-b.span/2;u<=b.span/2;u+=1)for(const side of [-1,1]){
+      const q={x:b.x+b.c*u-b.s*side*68,y:b.y+b.s*u+b.c*side*68};
+      align(b,q);
+      expect(paceOf(r.ground(q.x/SCALE,q.y/SCALE)),b.gate.name).toBeGreaterThan(0);
+      const lateral=Math.abs((q.y-b.y)*b.c-(q.x-b.x)*b.s);
+      if(Math.abs(u)>b.span/2-1)expect(lateral,b.gate.name).toBeGreaterThan(30);
+      if(Math.abs(u)<b.span/2-24)expect(lateral,b.gate.name).toBeLessThanOrEqual(29.001);
+    }
+  }
 });
