@@ -7,15 +7,16 @@ import shape from '../content/maps/kingdom-shape.json';
 import kingdom from '../content/maps/kingdom.json';
 import table from '../content/story-weather.json';
 import type { SaveData } from '../save/types.ts';
-import { annualRain, habitatElevation } from './landform/ecology.ts';
+import { annualRain, habitatElevation, weatherTerrain } from './landform/ecology.ts';
 import { streams } from './landform/river.ts';
+import { snowCover } from './landform/snow.ts';
 import { channels, feeders } from './landform/streams.ts';
 import { watercourses } from './landform/wind.ts';
 import { latLon } from './map.ts';
 import { passed } from './quest.ts';
 import { sample, type Pt, type Shape } from './realm.ts';
 
-const { abs, cos, floor, hypot, max, min, PI, sin } = Math;
+const { cos, floor, hypot, max, min, PI, sin } = Math;
 const clamp = (v: number) => max(0, min(1, v));
 const smooth = (v: number) => { const x = clamp(v); return x * x * (3 - 2 * x); };
 
@@ -50,7 +51,7 @@ const EDGE = 3;
 /** 離河多遠還淋得到雨：FULL 以內一樣大，到 REACH 就沒有了（1 單位是 0.25 公里） */
 const REACH = 9, FULL = 5;
 interface Basin { x: number; y: number; /** 年雨量換算的潮溼程度 */ wet: number; path: readonly Pt[] }
-interface Bed { x: number; y: number; basin: Basin; /** 0 河源、1 河口 */ down: number }
+interface Bed { x: number; y: number; basin: Basin; /** 0 河源、1 河口 */ down: number; /** 四條大河。早上會冒水氣，小溪不夠 */ big: boolean }
 const cellOf = (x: number, y: number) => floor(x / REACH) * 4096 + floor(y / REACH);
 
 /** 河源決定整條河的雨勢；一條河下雨，沿岸都在下。第一次問的時候整理一次 */
@@ -58,14 +59,14 @@ let land: { beds: Map<number, Bed[]>; basins: Map<string, Basin>; paths: (readon
 function lay() {
   const beds = new Map<number, Bed[]>(), basins = new Map<string, Basin>();
   const paths: (readonly Pt[])[] = [...watercourses(shape as unknown as Shape).rivers.slice(0, streams.length), ...channels.lines, ...feeders.lines];
-  for (const path of paths) {
+  for (const [n, path] of paths.entries()) {
     const basin = sourceOf(path);
     basins.set(path[0]!.join(), basin);
     for (let i = 1; i < path.length; i++) {
       const a = path[i - 1]!, b = path[i]!, x = (a[0] + b[0]) / 2, y = (a[1] + b[1]) / 2, key = cellOf(x, y);
       // 雨勢沿著河分段變小，段落和畫河面的 32 點一段相同（assets/map/kingdom048/segments.ts）
       const first = 1 + 32 * floor((i - 1) / 32), end = min(path.length, first + 32);
-      const list = beds.get(key), bed = { x, y, basin, down: (first + end - 2) / 2 / (path.length - 1) };
+      const list = beds.get(key), bed = { x, y, basin, down: (first + end - 2) / 2 / (path.length - 1), big: n < streams.length };
       if (list) list.push(bed); else beds.set(key, [bed]);
     }
   }
@@ -92,10 +93,11 @@ function headwaters(paths: readonly (readonly Pt[])[], mouth: Pt): Set<readonly 
   return out;
 }
 
-function bedNear(x: number, y: number): (Bed & { d: number }) | null {
+function bedNear(x: number, y: number, bigOnly = false): (Bed & { d: number }) | null {
   const { beds } = (land ??= lay());
   let best: Bed | null = null, d = REACH;
   for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const bed of beds.get(cellOf(x + i * REACH, y + j * REACH)) ?? []) {
+    if (bigOnly && !bed.big) continue;
     const e = hypot(bed.x - x, bed.y - y);
     if (e < d) { d = e; best = bed; }
   }
@@ -122,49 +124,76 @@ const falling = (s: { age: number; strength: number } | null, down: number) => (
 /** 年均溫。和 landform/climate.ts 同一條式子，海拔改查一公里一格的表 */
 const warmth = (x: number, y: number, z: number) => 13 - (latLon({ geo: kingdom.geo, center: { ...kingdom.center, at: kingdom.center.at as [number, number] } }, [x, y]).lat - 42) * .75 - z * .006;
 
-/** 四周圍了幾面（16 面）：往外 2 到 8 公里，有沒有高出 100 公尺的地 */
-const bowls = new Map<number, number>();
-function bowl(x: number, y: number): number {
-  const u = floor(x / 4), v = floor(y / 4), key = u * 4096 + v, old = bowls.get(key);
-  if (old !== undefined) return old;
-  const a = u * 4 + 2, b = v * 4 + 2, z = habitatElevation(a, b);
-  let n = 0;
-  if (abs(habitatElevation(a + 4, b) - z) < 40 && abs(habitatElevation(a, b + 4) - z) < 40)
-    for (let i = 0; i < 16; i++) for (let r = 8; r <= 32; r += 8) if (habitatElevation(a + r * cos(i * PI / 8), b + r * sin(i * PI / 8)) > z + 100) { n++; break; }
-  if (bowls.size > 512) bowls.clear();
-  bowls.set(key, n);
-  return n;
+/**
+ * 地形怎麼變成天氣，數字都在這裡，說明在 docs/sky.md「自然的霧和風」。都是洛恩的設計值，不是實測。
+ * 風力停在 .7 以下，紙做的失名者才不會因為海風躲起來（engine/roam）。
+ */
+const NATURE = {
+  /** 山腰霧：下午，不太冷也不太熱的高度，而且迎風。lift 是迎風到幾倍開始起霧，winds 是西風、東南風各占幾成 */
+  slope: { fog: .7, hours: [14, 18], warm: [1, 9.5], lift: 1.05, winds: { first: [.6, .4], winter: [1, 0], second: [.8, .2], summer: [.3, .7] } },
+  /** 盆地晨霧：四周要圍得住（basin），不能在山口和山脊上（比兩公里內平均高 perch 公尺就沒有），還要有水氣（年雨量夠，或旁邊有大河） */
+  basin: { fog: .75, until: 9.5, shut: .55, perch: 60, rain: 700 },
+  /** 海霧：春天夜裡到早上，暖溼的空氣吹過冷的海面。還沒有海水溫度，先抽日子；秋冬的海霧由故事指定 */
+  sea: { fog: .6, term: 'second', until: 10, chance: .3, km: 6, high: 80 },
+  /** 海陸風：離海幾公里內有。白天吹向陸地，夜裡吹向海 */
+  shore: { force: .35, km: 15, cap: .68 },
+} as const;
+
+/** 比兩公里內的平均高多少公尺。谷底是負的，山口和山脊是正的 */
+function perch(x: number, y: number, z: number): number {
+  let sum = 0;
+  for (let i = 0; i < 8; i++) sum += habitatElevation(x + 8 * cos(i * PI / 4), y + 8 * sin(i * PI / 4));
+  return z - sum / 8;
 }
 
-/** 白天往山上吹，晚上往山下吹，早晚各停一下；再加上長年的西風 */
-function breeze(t: When, x: number, y: number): Weather['wind'] {
-  const up = moves(t) ? sin((t.hour - 7) * PI / 12) : 0, e = 6;
+/** 白天往山上、往陸地吹，晚上往山下、往海上吹，早晚各停一下；再加上長年的西風 */
+function breeze(t: When, x: number, y: number, inlandKm: number): Weather['wind'] {
+  const up = moves(t) ? sin((t.hour - 7) * PI / 12) : 0, e = 6, { shore } = NATURE;
   const slope = (d: number) => max(-1, min(1, d / 600));
-  const dx = .22 + .5 * up * slope(habitatElevation(x + e, y) - habitatElevation(x - e, y)), dy = .5 * up * slope(habitatElevation(x, y + e) - habitatElevation(x, y - e));
-  const force = hypot(dx, dy);
+  let dx = .22 + .5 * up * slope(habitatElevation(x + e, y) - habitatElevation(x - e, y)), dy = .5 * up * slope(habitatElevation(x, y + e) - habitatElevation(x, y - e));
+  let force = hypot(dx, dy);
+  if (up && inlandKm < shore.km) {
+    // 往哪邊離海越來越遠，那邊就是陸地。分不出方向的（海中央）就不加
+    const km = (u: number, v: number) => weatherTerrain(u, v).inlandKm, a = km(x + 16, y) - km(x - 16, y), b = km(x, y + 16) - km(x, y - 16), far = hypot(a, b);
+    if (far >= 1) {
+      const k = shore.force * up * smooth((shore.km - inlandKm) / 10) / far, most = max(force, shore.cap);
+      dx += k * a; dy += k * b; force = hypot(dx, dy);
+      if (force > most) { dx *= most / force; dy *= most / force; force = most; }
+    }
+  }
   return force < .02 ? { dx: 0, dy: 0, force: 0 } : { dx: dx / force, dy: dy / force, force: min(1, force) };
 }
 
-/** 沒有故事的時候。迎風的程度用年雨量代替，離海遠近還沒有資料，所以海霧和海陸風先不算 */
-function nature(t: When, x: number, y: number, bed: ReturnType<typeof bedNear>): Weather {
+/** 自然的霧：山腰、盆地、海上三種，取最濃的 */
+function mist(t: When, x: number, y: number, z: number, warm: number, bed: ReturnType<typeof bedNear>, { west, sea, inlandKm, basin }: ReturnType<typeof weatherTerrain>): number {
+  const { slope, basin: bowl, sea: ocean } = NATURE, term = t.term ?? 'first';
+  let fog = 0;
+  if (t.hour > slope.hours[0] && t.hour < slope.hours[1]) {
+    const [w, s] = slope.winds[term], [cold, hot] = slope.warm;
+    fog = slope.fog * smooth((t.hour - slope.hours[0]) / 1.2) * smooth((slope.hours[1] - t.hour) / 1.2) * smooth((warm - cold) / 1.5) * smooth((hot - warm) / 1.5) * smooth((west * w + sea * s - slope.lift) / .15);
+  }
+  // 昨天下過雨，盆地就不起霧
+  if (t.hour < bowl.until && term !== 'summer' && basin > bowl.shut && (annualRain(x, y) > bowl.rain || bedNear(x, y, true)) && !(bed && shower({ ...t, hour: 19, day: t.day - 1 }, bed.basin)))
+    fog = max(fog, bowl.fog * smooth(t.hour / 4) * smooth((bowl.until - t.hour) / 2.5) * smooth((basin - bowl.shut) / .2) * smooth((bowl.perch - perch(x, y, z)) / 80));
+  if (term === ocean.term && t.hour < ocean.until && inlandKm < ocean.km && sample(t.day, 9, 852) < ocean.chance)
+    fog = max(fog, ocean.fog * smooth(t.hour / 3) * smooth((ocean.until - t.hour) / 2.5) * smooth((ocean.km - inlandKm) / 3) * smooth((ocean.high - z) / 60));
+  return fog;
+}
+
+/** 沒有故事的時候 */
+function nature(t: When, x: number, y: number, z: number, bed: ReturnType<typeof bedNear>): Weather {
   const near = bed ? min(1, (REACH - bed.d) / (REACH - FULL)) : 0, today = bed && shower(t, bed.basin), rain = bed ? falling(today, bed.down) * near : 0;
-  const z = habitatElevation(x, y), warm = warmth(x, y, z), wet = annualRain(x, y), winter = t.term === 'winter';
+  const land = weatherTerrain(x, y), warm = warmth(x, y, z);
   let snow = 0, fog = 0, why = rain > 0 ? 'shower' : '';
   if (moves(t)) {
     // 雪：冬天，而且夠冷才下。全國同一天一起冷
-    if (winter && warm < 9 && sample(t.day, 7, 851) < .4) { snow = (.35 + .5 * sample(t.day, 8, 851)) * smooth((9 - warm) / 3); why ||= 'snow'; }
-    // 山腰的雲霧：下午兩點到六點，迎風的山坡
-    fog = .7 * smooth((t.hour - 14) / 1.2) * smooth((18 - t.hour) / 1.2) * smooth((warm - 1) / 1.5) * smooth((9.5 - warm) / 1.5) * smooth((wet / 1180 - 1.1) / .15);
-    // 盆地的晨霧：昨天沒下雨、有水氣，天亮前後最濃，九點半散
-    if (t.hour < 9.5 && t.term !== 'summer' && (wet > 700 || bed)) {
-      const last = bed && shower({ ...t, hour: 19, day: t.day - 1 }, bed.basin);
-      if (!last) fog = max(fog, .75 * smooth(t.hour / 4) * smooth((9.5 - t.hour) / 2.5) * smooth((bowl(x, y) - 10) / 3));
-    }
+    if (t.term === 'winter' && warm < 9 && sample(t.day, 7, 851) < .4) { snow = (.35 + .5 * sample(t.day, 8, 851)) * smooth((9 - warm) / 3); why ||= 'snow'; }
+    fog = mist(t, x, y, z, warm, bed, land);
     if (fog > .05) why ||= 'mist';
   }
   return {
-    rain, snow, fog, cloud: clamp(max(rain * 1.5, snow > 0 ? .8 : 0, fog * .5)), wind: breeze(t, x, y), still: false, why: why || 'clear',
-    ground: winter && warm < 7 ? 'snow' : near > 0 && today && today.age > .05 && today.age < 2 ? 'wet' : 'dry',
+    rain, snow, fog, cloud: clamp(max(rain * 1.5, snow > 0 ? .8 : 0, fog * .5)), wind: breeze(t, x, y, land.inlandKm), still: false, why: why || 'clear',
+    ground: near > 0 && today && today.age > .05 && today.age < 2 ? 'wet' : 'dry',
   };
 }
 
@@ -186,8 +215,13 @@ export const stillAt = (story: readonly Pin[], x: number, y: number): boolean =>
 /** 故事說地上有雪：範圍裡是 1，往外慢慢變成 0 */
 export const lyingAt = (story: readonly Pin[], x: number, y: number): number => { let w = 0; for (const p of story) if (p.lying) w = max(w, cover(p, x, y)); return w; };
 
+/** 山上照哪一季的雪線：故事下過今年第一場雪，就照冬天的（pinsOf 的 WHITE） */
+export const snowTerm = (term: Term | undefined, story: readonly Pin[]): Term => (story.some((p) => p.id === WHITE) ? 'winter' : term ?? 'first');
+
 export function weatherAt(t: When, x: number, y: number, story: readonly Pin[]): Weather {
-  const bed = bedNear(x, y), w = nature(t, x, y, bed);
+  const bed = bedNear(x, y), z = habitatElevation(x, y), w = nature(t, x, y, z, bed);
+  // 故事寫了好天氣，沒提到霧，地形就不可以自己起霧
+  for (const p of story) if (p.rain === 'none' && !p.snow && !p.fog) w.fog *= 1 - cover(p, x, y);
   for (const p of story) {
     const c = cover(p, x, y);
     // 故事說乾河床不來水：上游整條河都不下雨，水才真的不會來
@@ -207,8 +241,8 @@ export function weatherAt(t: When, x: number, y: number, story: readonly Pin[]):
     if (p.water && c >= .5) w.water = p.water;
     if (c >= .5) w.why = p.id;
   }
-  // 故事說地上有雪，下一場雨也還在
-  if (lyingAt(story, x, y) >= .5) w.ground = 'snow';
+  // 積了雪的地方，下一場雨也還在。和大地圖畫的同一份規則
+  if (snowCover(x, y, z, snowTerm(t.term, story), lyingAt(story, x, y)) >= .5) w.ground = 'snow';
   w.still = stillAt(story, x, y);
   if (w.still) { w.rain = w.snow = w.fog = 0; w.wind = { ...w.wind, force: 0 }; }
   return w;
@@ -251,13 +285,34 @@ function late(row: StoryWeather, p: Progress, quests: readonly Quest[], zones: r
   return ids.some((id) => !p.story[id]?.ending && (quests.some((q) => q.questId === id && q.thread === 'main') || zones.some((z) => z.story === id && !z.ward)) && passed(id, quests, zones, p));
 }
 
+/** 不是一種天氣，是一個記號：今年的第一場雪下過了，高山白到春天 */
+const WHITE = 'white-hills';
+/**
+ * 故事在秋天就下雪，那一刻起整座王國的高山都用冬天的雪線，直到真的冬天接手，中間不會又變綠。
+ * 春夏只有主線正在下雪時才算（〈輪值表上空一格〉已經跳到冬天）；那時候補走的支線，只白故事寫的那一圈。
+ */
+function whitened(p: Progress, quests: readonly Quest[], zones: readonly Zone[], rows: readonly StoryWeather[]): boolean {
+  const snowy = rows.filter((r) => (r.snow || r.lying) && r.from && met(r.from, p) && !late(r, p, quests, zones));
+  if (!snowy.length) return false;
+  if (snowy.some((r) => r.kind === 'main' && !(r.until && met(r.until, p)))) return true;
+  // 走到哪一年、是不是還在秋天。和 assets/map/daylight/calendar.ts 的 storyTerm 看同樣的東西
+  const read = p.flags.map((f) => /^(volume|part-(?:one|two|three)-read)-(\d)$/.exec(f)).filter((m) => !!m).map((m) => ({ grade: Number(m[2]), autumn: m[1] === 'volume' }));
+  const been = [...read, ...zones.filter((z) => !z.home && p.story[z.story]).map((z) => ({ grade: z.grade, autumn: z.term === 'first' }))], year = max(3, ...been.map((b) => b.grade));
+  if (been.some((b) => b.grade === year && !b.autumn)) return false;
+  const told = Object.keys(p.story), gradeOf = (id: string) => quests.find((q) => q.questId === id)?.grade ?? zones.find((z) => z.story === id)?.grade;
+  // 路邊故事沒有年級：排在去年的主線後面讀的，才算今年
+  const last = max(-1, ...told.map((id, i) => (quests.some((q) => q.questId === id && q.thread === 'main' && q.grade < year) || zones.some((z) => z.story === id && !z.home && z.grade < year) ? i : -1)));
+  return snowy.some((r) => r.from!.flat().filter((k) => !k.startsWith('flag:')).some((k) => { const id = k.split(':')[1]!, own = gradeOf(id); return own ? own === year : told.indexOf(id) > last; }));
+}
+
 /** 進度變了才重算。由弱到強：每天的霧、路邊故事、支線、主線；同一級的，後開始的比較強 */
 export function pinsOf(p: Progress, quests: readonly Quest[], zones: readonly Zone[], rows: readonly StoryWeather[] = table.pins as unknown as StoryWeather[]): Pin[] {
   const order = new Map(Object.keys(p.story).map((id, i) => [id, i + 1]));
   // 開始的先後：先看是哪一幕（story 照開始和讀完的順序排），再看第幾段
   const since = ({ from = [] }: StoryWeather) => max(0, ...from.flat().map((k) => { const [kind, id, n] = k.split(':'); return (order.get(id!) ?? 0) + (kind === 'done' ? .99 : (Number(n ?? 0) + (kind === 'open' ? .5 : 0)) / 100); }));
-  return rows.filter((row) => (!row.from || met(row.from, p)) && !(row.until && met(row.until, p)) && (row.kind === 'daily' || !late(row, p, quests, zones)))
+  const sky: Pin[] = rows.filter((row) => (!row.from || met(row.from, p)) && !(row.until && met(row.until, p)) && (row.kind === 'daily' || !late(row, p, quests, zones)))
     .map((row, i) => ({ row, i, since: since(row) }))
     .sort((a, b) => KIND[a.row.kind] - KIND[b.row.kind] || a.since - b.since || a.i - b.i)
     .map(({ row: { from: _, until: __, kind: ___, ...pin } }) => pin);
+  return whitened(p, quests, zones, rows) ? [{ id: WHITE, where: [] }, ...sky] : sky;
 }

@@ -1,4 +1,5 @@
 /** 換地圖：先備好、再蓋上遮幕、最後才換場。半路改變主意、下載失敗、戰鬥插進來都不留下東西 */
+import { inCreek } from '../src/engine/landform/streams.ts';
 import type { Realm } from '../src/engine/realm.ts';
 import { expect, mock, test } from 'bun:test';
 import type Phaser from 'phaser';
@@ -381,6 +382,14 @@ test('勘地：同一個大區沿用同一份，換了大區就重來；圖後�
   expect(all()).not.toContain('logs');
   art.logs = pic;
   expect(all()).toContain('logs');
+}));
+
+test('城門口和小站旁擺的東西都在岸上：灰渡的木桶、纜繩不能泡在河裡', () => plot(({ survey, r }) => {
+  const before = r.faded; r.retreat(4);
+  try {
+    const wet = survey(r, {}, 4).fixtures.filter((f) => r.isLand(f.x / 48, f.y / 48) && [-.4, 0, .4].some((d) => { const u = (f.x + d * (f.width ?? 100)) / 48, v = f.y / 48; return inCreek(u, v) || !r.dryGround(u, v); }));
+    expect(wet.map((f) => f.key)).toEqual([]);
+  } finally { r.retreat(before); }
 }));
 
 test('巨木、導引石堆、校場和借景都在勘地裡；樹石不留在顯示卡', () => plot(({ survey, nursery, tallOf, giants, r }) => {

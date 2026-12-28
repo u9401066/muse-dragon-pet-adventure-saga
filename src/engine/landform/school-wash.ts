@@ -10,3 +10,5 @@ export const schoolRuns=[
   decodeSteps(769.5,1122.5,'gdAgNAf1AfVAflAf1Af1Af1Af9Af9AglAgtAg9A'),
   decodeSteps(770.5,1136.5,'eVAetAfFAf1AgdAhVAidAjtAiFAglAfdAetAeVAeFA'),
 ];
+// 兩段水之間留白的地方，雨水從礫石底下過。溝底照樣連著畫，孩子才不會看到水忽然斷掉。
+export const schoolBeds=([[1,2],[3,4],[4,5]] as const).map(([a,b])=>[schoolRuns[a]!.at(-1)!,schoolRuns[b]![0]!] as const);

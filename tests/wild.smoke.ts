@@ -13,6 +13,7 @@ import sitesJson from '../src/content/sites.json';
 import { NAME_ROW } from '../src/engine/duel.ts';
 import { AIR_XP } from '../src/engine/growth.ts';
 import { fitted, fresh, TUNE } from '../src/engine/roam/index.ts';
+import { habitatAt } from '../src/engine/landform/ecology.ts';
 import { HAUNT_IDS, HAUNTS, hauntAt } from '../src/engine/roam/habitat.ts';
 import { siteOf, tails } from '../src/engine/truth.ts';
 import { apply, countOf, type Content, type GameAction } from '../src/save/actions.ts';
@@ -65,6 +66,20 @@ describe('住哪裡', () => {
     // 每個地方都有人住
     expect(PLACES.filter((p) => !roamers.some((k) => k.haunts[p]))).toEqual([]);
   });
+  test('高山碎石、草澤、泥灘、沙丘、河道淤沙和雨溝都有自己的失名者，不會掉回丘陵或平原', () => {
+    const r = realm(), step = r.faded, want = { alpine: ['2'], scrub: ['2'], marsh: ['10'], mudflat: ['10', '11'], silt: ['9c'], badland: ['9c'], dune: ['8c'] } as const;
+    const seen = new Map<string, Set<string>>(), over = new Set(['9b', '13', '14', '16']);
+    try {
+      r.retreat(4);
+      for (let x = 3; x < 1200; x += 3) for (let y = 3; y < 1680; y += 3) {
+        if (!r.isLand(x, y)) continue;
+        const id = habitatAt(r, x, y).id; if (!(id in want)) continue;
+        const haunt = hauntAt(r, x, y); if (over.has(haunt)) continue;
+        seen.set(id, (seen.get(id) ?? new Set()).add(haunt));
+      }
+      for (const [id, at] of Object.entries(want)) { expect([id, [...seen.get(id) ?? []].sort()]).toEqual([id, [...at]]); for (const h of at) expect(HAUNTS[h].on as readonly string[]).toContain(id); }
+    } finally { r.retreat(step); }
+  }, 20_000);
   test('第一次見面留給故事：剛開始只有開局種，故事裡見過的才加進來', () => {
     const at = (grade: SaveData['player']['grade'], more: Partial<SaveData['progress']> = {}) => { const s = kid(grade); return castFor({ ...s, progress: { ...s.progress, ...more } }).kinds.filter((k) => !born(k.id)).map((k) => k.id).sort(); };
     expect(at(3)).toEqual(['old-treant', 'parchment-wyvern']);

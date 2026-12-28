@@ -71,8 +71,8 @@ test('主線：發生在城鎮的每一筆，走到那一刻，城裡的天氣�
       for (const pin of pins) for (const z of townsOf(pin)) { if (kindOf.get(pin.id) !== 'main') continue; lit.add(pin.id); const what = wrong(pin, z); if (what) bad.push(`${at}：${pin.id}：${what}`); }
       // 下雨的那一筆結束了，同一座城接著是別的天氣，或是放晴
       for (const id of before.filter((x) => !now.includes(x))) {
-        const old = table.find((r) => r.id === id)!;
-        if (old.kind !== 'main' || !townsOf(old).length || !old.rain || old.rain === 'none') continue;
+        const old = table.find((r) => r.id === id);
+        if (old?.kind !== 'main' || !townsOf(old).length || !old.rain || old.rain === 'none') continue;
         if (weatherAt({ hour: 9, day: 0, term: 'summer', mode: 'auto' }, ...gateOf(townsOf(old)[0]!), pins).rain === 0) cuts.push(id);
       }
     }

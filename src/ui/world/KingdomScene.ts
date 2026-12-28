@@ -315,7 +315,7 @@ export class KingdomScene extends Phaser.Scene {
     this.halted += sky.still ? past : -1.3 * gust * past;
     this.clock = time;
     // 時間停住的地方，風聲水聲都沒有
-    this.terrainAudio.update(time,realm,p.x,p.y,hold.on || document.hidden,this.river.water,sky.rain,gust,sky.still);
+    this.terrainAudio.update(time,realm,p.x,p.y,hold.on || document.hidden || sky.still,this.river.water,sky.rain,gust);
     const went = Math.hypot(p.x - x, p.y - y);
     if (!assist && !this.path.length) this.feel(dt, went, v * Math.hypot(go.x, go.y), x, y);
     else this.stuck = 0;

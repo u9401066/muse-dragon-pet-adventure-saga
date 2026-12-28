@@ -1,17 +1,19 @@
 /** Smoke：全遊戲共用的天氣（docs/sky.md「天氣」）。故事寫的照故事，沒寫的和原來一樣 */
 import { describe, expect, test } from 'bun:test';
+import { storyTerm } from '../assets/map/daylight/calendar.ts';
 import { Sun } from '../assets/map/daylight/sun.ts';
-import { skyAt, stopped } from '../assets/map/daylight/weather.ts';
+import { laidOn, skyAt, stopped } from '../assets/map/daylight/weather.ts';
 import { Current } from '../assets/map/kingdom048/current.ts';
 import { catchment } from '../assets/map/kingdom048/runoff.ts';
 import { stopsOf } from '../scripts/pace.ts';
 import { storyWeather, weatherFaults } from '../scripts/story-weather.ts';
 import type { StoryWeather } from '../src/content/schema.ts';
 import { annualRain, habitatElevation } from '../src/engine/landform/ecology.ts';
+import { snowCover } from '../src/engine/landform/snow.ts';
 import { streams } from '../src/engine/landform/river.ts';
 import { channels, feeders } from '../src/engine/landform/streams.ts';
 import { sample, SCALE, type Pt } from '../src/engine/realm.ts';
-import { holds, pinsOf, weatherAt, type Pin, type Term, type When } from '../src/engine/weather.ts';
+import { holds, pinsOf, snowTerm, weatherAt, type Pin, type Term, type When } from '../src/engine/weather.ts';
 import type { SaveData } from '../src/save/types.ts';
 import { kingdom, quests, towns, zones } from '../src/ui/content.ts';
 import { passed } from '../src/engine/quest.ts';
@@ -137,6 +139,75 @@ test('主線 201 幕走一遍：每一筆都亮過、都會結束，同一個地
   // 支線和路邊故事沒有接，就不改天氣
   expect([...lit].filter((id) => ['side', 'road'].includes(kindOf.get(id)!))).toEqual([]);
 }, 30_000);
+
+/** 高山：銀脊兩千八百公尺、秋天沒有雪的地方 */
+const PEAK: Pt = [497, 357], hillsWhite = (term: Term, pins: readonly Pin[]) => snowCover(...PEAK, 2800, snowTerm(term, pins)) > .5;
+const placeOf = (name: string): Pt => { const [x, y] = [kingdom.center, ...kingdom.villages, ...kingdom.regions.flatMap((r) => r.stops), kingdom.finale].find((s) => s.name === name)!.at; return [x!, y!]; };
+
+test('山上的雪跟著故事：第一場雪以後一路白到春天，一年只白一次；下雪的那座城，遠處的高山也是白的', () => {
+  const p: Progress = { flags: [], story: {} }, years = new Map<number, string[]>(), wrong: string[] = [];
+  for (const { leaf: { id } } of stopsOf().filter((s) => s.kind === 'main')) {
+    const own = quests.find((q) => q.questId === id) ?? [...towns, ...zones].find((z) => z.story === id)!;
+    if (own.grade > 3 && !p.flags.includes(`volume-${own.grade}`)) p.flags.push(`volume-${own.grade}`);
+    for (let beat = 0; beat <= own.beats.length; beat++) for (const at of beat < own.beats.length ? [null, 'x'] : [null]) {
+      if (beat || at) { delete p.story[id]; p.story[id] = line({ beat, at, ending: beat === own.beats.length ? 'a' : null }); }
+      const term = storyTerm(zones, p), pins = pinsOf(p, quests, zones), white = hillsWhite(term, pins), year = years.get(own.grade) ?? [];
+      if (year.at(-1) !== `${term} ${white}`) years.set(own.grade, [...year, `${term} ${white}`]);
+      // 故事寫下雪、積雪的那一刻：腳下是雪地，高山也白
+      for (const r of pins) if (r.snow || r.lying) {
+        if (!white) wrong.push(`${id} 第 ${beat + 1} 段：${r.id} 下雪，高山是綠的`);
+        if (r.lying && r.where.some((w) => weatherAt(when(10, 0, term), ...w.at, pins).ground !== 'snow')) wrong.push(`${id} 第 ${beat + 1} 段：${r.id} 腳下不是雪地`);
+      }
+    }
+  }
+  expect(wrong).toEqual([]);
+  const usual = ['first false', 'first true', 'winter true', 'second false', 'summer false'];
+  for (const grade of [3, 4, 5, 6]) expect([grade, years.get(grade)]).toEqual([grade, usual]);
+  // 國一：灰渡的雪留到春天才融；最後一幕跳到冬天，再跳過六十九年
+  expect(years.get(7)).toEqual(['first false', 'first true', 'winter true', 'second true', 'second false', 'summer false', 'summer true', 'summer false']);
+});
+
+test('支線和路邊的雪：秋天讀到，山就先白；春天、夏天才補走，只白那一圈', () => {
+  const snowy = table.filter((r) => (r.kind === 'side' || r.kind === 'road') && (r.snow || r.lying));
+  expect(snowy.length).toBeGreaterThan(3);
+  for (const r of snowy) {
+    const [kind, id, n] = r.from![0]![0]!.split(':') as [string, string, string], grade = quests.find((q) => q.questId === id)?.grade ?? 3;
+    const at = (flag: string[]): Pin[] => pinsOf({ flags: grade > 3 ? [`volume-${grade}`, ...flag] : flag, story: { [id]: line(kind === 'done' ? { ending: 'a' } : { beat: Number(n), at: kind === 'open' ? 'x' : null }) } }, quests, zones);
+    expect([r.id, hillsWhite('first', at([]))]).toEqual([r.id, true]);
+    const spring = at([`part-one-read-${grade}`]);
+    expect([r.id, hillsWhite('second', spring)]).toEqual([r.id, false]);
+    if (r.lying) expect([r.id, weatherAt(when(10, 0, 'second'), ...r.where[0]!.at, spring).ground]).toEqual([r.id, 'snow']);
+  }
+});
+
+test('冬天的雪地和故事一致：高的五座城是雪地，低的四座不是；沒有故事的春夏秋都不是', () => {
+  const ground = (name: string, term: Term) => weatherAt(when(10, 0, term), ...placeOf(name), []).ground;
+  for (const name of ['無聲穀窖', '衡塔', '雷痕崖', '星塔', '北倉鎮']) expect([name, ...TERMS.map((t) => ground(name, t) === 'snow')]).toEqual([name, false, true, false, false]);
+  for (const name of ['長明城', '石磨鎮', '三燈港', '灰渡']) expect([name, ground(name, 'winter')]).toEqual([name, 'dry']);
+  // 讀了別的幾句、積雪沒有變，大地圖就不重畫
+  const snow = pin('g3-mill-snow-ground'), clock = (story: Pin[], term: Term = 'winter') => laidOn({ term, story });
+  expect(clock([snow])).toBe(clock([{ ...snow }, pin('g3-harbor-storm')])); expect(clock([snow])).not.toBe(clock([]));
+});
+
+test('自然的霧和風：山腰下午起霧，盆地清早起霧，春天海邊清早起霧；海風白天往陸地、夜裡往海；故事寫好天氣就沒有霧', () => {
+  const most = (at: Pt, hour: number, term: Term, story: readonly Pin[] = []) => Math.max(...Array.from({ length: 30 }, (_, day) => weatherAt(when(hour, day, term), ...at, story).fog));
+  const bell = placeOf('風鈴哨塔'), harbor = placeOf('三燈港'), bridge: Pt = realm().stations.find((s) => s.name === '搖橋村')!.at;
+  expect(most(bell, 16, 'first')).toBeGreaterThan(.6); expect(most(bell, 10, 'first')).toBe(0);
+  expect(most(bridge, 5, 'first')).toBeGreaterThan(.6); expect(most(bridge, 5, 'summer')).toBe(0); expect(most(bridge, 13, 'first')).toBe(0);
+  expect(most(harbor, 5, 'second')).toBeGreaterThan(.3); expect([most(harbor, 5, 'first'), most(harbor, 14, 'second')]).toEqual([0, 0]);
+  // 常下霧的不是雨最少的北倉，也不是山口上的雲海小屋
+  for (const at of [placeOf('北倉鎮'), realm().stations.find((s) => s.name === '雲海小屋')!.at]) expect(TERMS.map((t) => most(at, 5, t))).toEqual([0, 0, 0, 0]);
+  const [day, night] = [13, 1].map((h) => weatherAt(when(h, 0, 'first'), ...harbor, []).wind);
+  expect(day!.dy).toBeLessThan(-.8); expect(night!.dy).toBeGreaterThan(.4);
+  // 海風再大，也不會吹得紙做的失名者躲起來（.7），更不會變成畫面上的大風（.88）
+  let blown = 0;
+  for (let x = 4; x < 1200; x += 12) for (let y = 4; y < 1680; y += 12) { const h = (x + y) % 24; const w = weatherAt(when(h, 0, 'first'), x, y, []).wind.force; if (w > .7 && Math.abs(habitatElevation(x + 6, y) - habitatElevation(x - 6, y)) + Math.abs(habitatElevation(x, y + 6) - habitatElevation(x, y - 6)) < 300) blown++; }
+  expect(blown).toBe(0);
+  // 表裡的好天氣，霧寫了沒有、有沒有漏寫，都一樣
+  const clear = table.filter((r) => r.rain === 'none' && !r.snow && (r.fog ?? 'none') === 'none' && !r.still);
+  expect(clear.length).toBeGreaterThan(20);
+  for (const r of clear) for (const w of r.where) for (const term of TERMS) for (const hour of [5, 16]) for (const story of [pin(r.id), { ...pin(r.id), fog: undefined }]) expect([r.id, term, hour, most(w.at, hour, term, [story as Pin])]).toEqual([r.id, term, hour, 0]);
+}, 20_000);
 
 test('支線和路邊故事接了才有，讀完就沒有；主線在同一個地方說的優先', () => {
   for (const r of table.filter((x) => x.kind === 'side' || x.kind === 'road')) {

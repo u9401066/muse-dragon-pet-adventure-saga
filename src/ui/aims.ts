@@ -15,7 +15,11 @@ import { answeredOf, growthOf, plotObject } from '../engine/plots.ts';
 import { mendObjects, paidOf } from '../engine/mends.ts';
 import { stoneObject } from '../engine/stones.ts';
 import { tend } from '../engine/folk.ts';
-import { lyingAt, pinsOf } from '../engine/weather.ts';
+import { lyingAt, pinsOf, snowTerm } from '../engine/weather.ts';
+import { habitatElevation } from '../engine/landform/ecology.ts';
+import { snowCover } from '../engine/landform/snow.ts';
+import { storyTerm } from '../../assets/map/daylight/calendar.ts';
+import { sun } from '../../assets/map/daylight/sun.ts';
 import { chapterTitle, cropIn, folkAt, hostOf, mendAt, plotAt, stoneAt, towns, inCastle, inMist, journey, quests, traceFiles, zoneById, zones } from './content.ts';
 import { gateOf } from './flow.ts';
 import { metNoOne } from './met.ts';
@@ -167,7 +171,11 @@ export function boardOf(save: SaveData, here: string) {
   };
 }
 
-/** 故事說這座鎮積了雪（story-weather.json 的 lying）：地面換成雪地。走進來的那一刻決定，在鎮上時不換 */
-const snowed = (z: Zone, p: Progress): Zone => (z.ground || lyingAt(pinsOf(p, quests, zones), ...gateOf(z)) < .5 ? z : { ...z, ground: 'snow' });
+/** 城門外積了雪（季節到了，或故事說的），鎮上也是雪地，和大地圖同一份規則。走進來的那一刻決定，在鎮上時不換 */
+function snowed(z: Zone, p: Progress): Zone {
+  if (z.ground) return z;
+  const story = pinsOf(p, quests, zones), [x, y] = gateOf(z);
+  return snowCover(x, y, habitatElevation(x, y), snowTerm(sun.term ?? storyTerm(zones, p), story), lyingAt(story, x, y)) < .5 ? z : { ...z, ground: 'snow' };
+}
 /** 照這個進度走進去，那裡看起來是什麼樣子：地面和人物先照它備好 */
 export const lookOf = (z: Zone, progress: SaveData['progress']) => { const map = snowed(remember(viewOf(z, progress), progress), progress); return { map, calmed: calmedIn(objectsOf(map), progress) }; };

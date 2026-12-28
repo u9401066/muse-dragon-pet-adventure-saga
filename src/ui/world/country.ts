@@ -4,6 +4,7 @@ import { seasonalCrown } from './rain-tree.ts';
 import { sedimentTile } from './substrate.ts';
 import { habitatElevation } from '../../engine/landform/ecology.ts';
 import { sun } from '../../../assets/map/daylight/sun.ts';
+import { laidOn } from '../../../assets/map/daylight/weather.ts';
 import { seasonalTile } from './hinterland.ts';
 import { hold, visibleWildlife } from './link.ts';
 import { Tides } from './tides.ts';
@@ -76,8 +77,7 @@ export class Country {
   private sight: Sight;
   private ground: Ground;
   private term=sun.term;
-  private story=sun.story;
-  private debug=sun.weather;
+  private laid=laidOn(sun);
   private seasonalTrees = new Set<string>();
   private stale = new Set<string>();
   private bare = new Map<string,Set<string>>();
@@ -111,7 +111,7 @@ export class Country {
     this.plan = plan;
     const art = this.art = plan.art;
     // 白霧又退了一步、換了大區或換了季節，先畫好的就不算數
-    if (stock.plan !== plan || stock.term !== sun.term || (stock.story!==sun.story && [...(stock.story??[]),...sun.story].some(p=>p.lying||p.water))) stock.clear(scene.textures);
+    if (stock.plan !== plan || stock.term !== sun.term || laidOn({term:sun.term,story:stock.story??[]})!==laidOn(sun)) stock.clear(scene.textures);
     this.relief = plan.relief; this.ground = plan.ground; this.span = plan.span;
     this.sight = new Sight(scene, party);
     this.paths = new TownPaths(realm);
@@ -272,9 +272,9 @@ export class Country {
   /** 鏡頭看得到的先畫；外圈一次只補一塊，走路才不會頓 */
   stream(x: number, y: number, w: number, h: number): void {
     // 換季只重畫農地、高山和低地沉積帶。先留舊畫面，等分幀完成後再換上新的一張。
-    const change=this.story!==sun.story || this.debug!==sun.weather;
-    const terrainChanged=change && [...this.story,...sun.story].some(pin=>pin.lying || pin.water);
-    this.story=sun.story;this.debug=sun.weather;
+    // 每次存檔故事天氣都是一份新的，要比地面真的有沒有變。
+    const laid=laidOn(sun), terrainChanged=laid!==this.laid;
+    this.laid=laid;
     if(terrainChanged || this.term!==sun.term) {
       this.term=sun.term;
       this.draft.keep([]);

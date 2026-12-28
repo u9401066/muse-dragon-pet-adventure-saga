@@ -24,6 +24,7 @@ import { smooth } from '../../../assets/maps/turns/window.ts';
 import { boardOf } from '../../../assets/maps/wayside/board.ts';
 import { waysideGround } from '../../../assets/maps/wayside/ground.ts';
 import { storySite } from '../../engine/creeks.ts';
+import { inCreek } from '../../engine/landform/streams.ts';
 import { SCALE, type Realm } from '../../engine/realm.ts';
 import type { Gate } from '../../engine/walls.ts';
 import { NPC, STATION } from '../art-list.ts';
@@ -142,7 +143,7 @@ export class Survey {
         const choices = [[178,-34],[190,66],[-150,78],[250,-70],[0,110],[232,88],[-232,88],[-244,-62]];
         const seats = choices.map(([a,b]) => [a!*side,b!] as const).filter(([a,b]) =>
           (Math.abs(x+a-mx) > width/2 + 48 || y+b > my+80) &&
-          roomy(x+a,y+b,42) > 0 && realm.dryLand((x+a)/S,(y+b)/S,.3) && roomyWithoutRoad(realm,x+a,y+b,84,78));
+          roomy(x+a,y+b,42) > 0 && realm.dryLand((x+a)/S,(y+b)/S,.3) && [-42,0,42].every(d=>!inCreek((x+a+d)/S,(y+b)/S,.4)) && roomyWithoutRoad(realm,x+a,y+b,84,78));
         if (!seats.length) continue;
         const [px,py] = spot(seats,42);
         this.fixtures.push({ key, url: roadFile(key), x: px, y: py });
@@ -162,7 +163,7 @@ export class Survey {
       this.fixtures.push({ key, url, x: px, y: py, ...(STATION[s.id] ? { width } : {}), label: () => s.name, main: true, gate });
       const items = [s.id + '-a', s.id + '-b'], spans = items.map(id => (widths[id] ?? 1) * PER_METER);
       const seats = arrange(gate.at, gate, width, [26, ...spans], (a, b) =>
-        this.realm.dryLand(a / S, b / S, .14) && this.realm.verge(a / S, b / S, 2) > .13);
+        this.realm.dryLand(a / S, b / S, .14) && !inCreek(a / S, b / S, .3) && this.realm.verge(a / S, b / S, 2) > .13);
       const person = NPC['st-' + s.id];
       if (person && s.id !== 'free-tea') this.fixtures.push({ key: 'npc-st-' + s.id, url: person, ...seats[0]!, resident: true });
       items.forEach((id, i) => {

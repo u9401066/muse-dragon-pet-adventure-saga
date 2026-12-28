@@ -82,7 +82,8 @@ test('還原後的溪線沿坡下行，校場中央留空，沒有五公里的�
   expect(clearance*.25).toBeGreaterThan(2);
 });
 
-import { schoolRuns } from '../../../src/engine/landform/school-wash.ts';
+import { schoolBeds, schoolRuns } from '../../../src/engine/landform/school-wash.ts';
+import { schoolPosts } from '../../../src/ui/school-posts.ts';
 
 test('校場淺溝沿用逆坡篩選後的水文線，西溝穿過路基，南門前水在路東',()=>{
   const lines=inferredStreams();
@@ -96,4 +97,11 @@ test('校場淺溝沿用逆坡篩選後的水文線，西溝穿過路基，南�
     }
   }
   expect(world.ground(766.923,1110.575)).toBe('=');
+  // 每一段的尾巴都接得到下一段，畫面上不會看到水忽然斷掉；南哨的樓不壓在溝上
+  for(const [n,run] of schoolRuns.slice(0,-1).entries()){
+    const [x,y]=run.at(-1)!,next=[...schoolRuns.filter((_,i)=>i!==n).flat(),...schoolBeds.map(([a])=>a)];
+    expect(Math.min(...next.map(([a,b])=>Math.hypot(a-x,b-y)))).toBeLessThan(.3);
+  }
+  const [px,py]=schoolPosts.find(p=>p.id==='school-south')!.art!;
+  expect(Math.min(...schoolRuns.flat().filter(([,y])=>Math.abs(y-py)<1).map(([x])=>px-x))).toBeGreaterThan(1);
 });

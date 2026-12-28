@@ -1,5 +1,5 @@
 import { sun } from '../../../assets/map/daylight/sun.ts';
-import { snowCover } from './vegetation.ts';
+import { snowOn } from '../../../assets/map/daylight/weather.ts';
 // 高程格只負責遠近、日照與岩色。山腳實際可走到哪裡仍以 Realm 的岩面為準。
 import { habitatElevation as metres, annualRain } from '../../engine/landform/ecology.ts';
 import { sample, SCALE as S, type Realm } from '../../engine/realm.ts';
@@ -13,7 +13,7 @@ type Brush=CanvasRenderingContext2D;
 
 export function strata(x:number,y:number) {
   const z=metres(x,y);
-  if(snowCover(x,y,z,sun.term)>.5)return ledges[0];
+  if(snowOn(sun,x,y,z)>.5)return ledges[0];
   if(z>=1900)return ledges[2];
   const rain=annualRain(x,y);
   if(rain>=1250)return ledges[1];
@@ -26,7 +26,6 @@ export function hillshade(g:Brush,mask:HTMLCanvasElement,r:Realm,X:number,Y:numb
   const n=size/step+3;
   mask.width=mask.height=n;
   const pen=mask.getContext('2d')!, patch=pen.createImageData(n,n), rgba=patch.data;
-  const cliffs=r.cliffs.near((X+size/2)/S,(Y+size/2)/S,10);
   const solid=new Uint8Array(n*n);
   let count=0;
   for(let j=0,k=0;j<n;j++)for(let i=0;i<n;i++,k++){
@@ -36,7 +35,8 @@ export function hillshade(g:Brush,mask:HTMLCanvasElement,r:Realm,X:number,Y:numb
     const hollow=(w+e+a+s)*.25-z;
     const shade=clamp((metres(x-4,y-5)-z-66)/230);
     const relief=r.massif(x,y);
-    const wall=(relief>.5 || cliffs && r.cliffs.near(x,y,.81)) && r.ground(x,y)==='^';
+    // 山壁只畫在走不上去的地方；緩坡的高山走得上去，只有陰影和岩色
+    const wall=r.crag(x,y) && r.ground(x,y)==='^';
     if(wall){solid[k]=255;count++;}
     const light=Math.tanh(rise/124)*.26-Math.tanh(hollow/36)*.15-shade*.2-relief*.14;
     const p=k*4;

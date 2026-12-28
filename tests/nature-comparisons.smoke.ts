@@ -6,7 +6,7 @@ import { defaultSave } from '../src/save/types.ts';
 import { Book } from '../src/save/book.ts';
 import { settleBatch } from '../src/save/server.ts';
 import { animals, firstSight, sightings } from '../src/ui/nature/sightings.ts';
-import { WildJournal } from '../src/ui/nature/WildJournal.tsx';
+import { aboveSea, WildJournal } from '../src/ui/nature/WildJournal.tsx';
 import { expect, test } from 'bun:test';
 import { existsSync } from 'node:fs';
 import { createElement } from 'react';
@@ -72,6 +72,8 @@ test('野外初見經過伺服器存讀，與路牌進度分開，重逢不重�
     expect(html).toContain('初見・秋天白天');
     expect(html).toContain('長明城往西約 6 公里');
     expect(html).toContain('<img');
+    // 海邊的三座城，翻開來也看得到高過海面多少，不是零
+    expect(([[590, 1105], [1000, 1010], [880, 1078]] as const).map((at) => aboveSea([...at]))).toEqual(['比海面高 9 公尺左右。', '比海面高 13 公尺左右。', '比海面高 30 公尺左右。']);
     const index = renderToStaticMarkup(createElement(FieldGuide, { head: null, flags: stored.progress.flags }));
     expect(index).toContain('走訪線索 1／');
     expect(index).toContain('生態觀察手札〔2〕');

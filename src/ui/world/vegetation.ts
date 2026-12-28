@@ -1,5 +1,6 @@
 import type { Term } from '../../../assets/map/daylight/calendar.ts';
 import { habitatAt, habitatElevation, type Habitat } from '../../engine/landform/ecology.ts';
+import { lowestSnow, snowCover } from '../../engine/landform/snow.ts';
 import type { Realm } from '../../engine/realm.ts';
 
 // 只取 LAND_ART 裡已解碼的立牌。重複的樹種代表權重，空地以密度控制。
@@ -32,17 +33,8 @@ export function vegetationAt(r:Realm, x:number, y:number) {
   return vegetation[habitatAt(r,x,y).id];
 }
 
-// 林線按山稜遮蔽與水分決定。積雪另依季節和坡向漸變，夏天允許高山裸岩露出。
-export const lowestSnow = 800;
-export function snowCover(x:number,y:number,z:number,term:Term='first',lying=0){
-  const story=Math.max(0,Math.min(1,lying));
-  if(story===1 || z<(term==='winter'?lowestSnow:2950))return story;
-  const north=habitatElevation(x,y+3)-habitatElevation(x,y-3);
-  const lower={winter:1000,second:3150,summer:4500,first:3750}[term];
-  const start=lower-Math.max(-200,Math.min(200,north*.6));
-  const t=Math.max(0,Math.min(1,(z-start)/(term==='winter'?480:850)));
-  return Math.max(story,t*t*(3-2*t));
-}
+// 積雪的規則在 engine，天氣和畫面問同一份。
+export { lowestSnow, snowCover };
 
 export function groundCover(r:Realm, x:number, y:number,term?:Term,lying=0) {
   const mix = r.biomes(x,y);

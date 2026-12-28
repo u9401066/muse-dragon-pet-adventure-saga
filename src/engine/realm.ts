@@ -4,7 +4,8 @@ import { grainRoad, lakeside, westBank } from './landform/haul.ts';
 import { alpineLake } from './landform/alpine.ts';
 import { onIsland } from './landform/island.ts';
 import { wind, watercourses } from './landform/wind.ts';
-import { rockFace, nearbyFoot, shoreEntry, approachByPass } from './landform/relief.ts';
+import { steepRock } from './landform/crag.ts';
+import { rockFace, shoreEntry, approachByPass } from './landform/relief.ts';
 import connectors from '../content/maps/kingdom-crossroads.json';
 import { expandRoad, type Corridor, type Crossroad } from './crossroads.ts';
 import { aroundGate } from './avenue.ts';
@@ -246,7 +247,9 @@ export class Realm {
   get faded(): number { return this.mist; }
   /** 白霧退到第幾步；露出來的城鎮才走得到。只在走上大地圖以前叫 */
   retreat(step: number): this { this.mist = clamp(step, 0, MIST.length - 1); this.stops = [...this.near, ...this.far.filter((s) => this.fade(s.at[0], s.at[1]) < 0.02)]; return this; }
-  /** 山有多深，0–1；從全圖的地形格內插，邊界才不會一格一格 */
+  /** 走不上去的岩壁：高程算出來的陡坡，加上南嶺和環形谷的岩面 */
+  crag(x: number, y: number): boolean { return steepRock(x, y) || rockFace(x, y) > 0.5; }
+  /** 山有多深，0–1，只給畫面和地貌用，不管能不能走；從全圖的地形格內插，邊界才不會一格一格 */
   massif(x: number, y: number): number {
     const c = this.grid.cell, u = x / c - 0.5, v = y / c - 0.5, i = floor(u), j = floor(v), at = (a: number, b: number) => (this.grid.terrain[b]?.[a] === '^' ? 1 : 0), s = u - i, t = v - j;
     const m = (at(i, j) * (1 - s) + at(i + 1, j) * s) * (1 - t) + (at(i, j + 1) * (1 - s) + at(i + 1, j + 1) * s) * t;
@@ -276,7 +279,7 @@ export class Realm {
     if (onIsland(x, y)) return '^';
     if (this.isLake(x,y) || this.rivers.near(x, y, HALF.river) || this.creek?.(x, y)) return '~';
     if (this.stops.some((s) => within(s.at[0] - x, s.at[1] - y, 5)) || this.stations.some((s) => !s.isle && within(s.at[0] - x, s.at[1] - y, 2.6))) return '=';
-    if (v > 2.4 && (this.massif(x, y) > 0.5 || this.cliffs.near(x, y, 0.8))) return '^';
+    if (v > 2.4 && this.crag(x, y)) return '^';
     return this.woods.has(x, y) ? 't' : '.';
   }
   /** 依腳下地形走一步；貼著山崖或岸邊時能滑行 */
@@ -294,16 +297,19 @@ export class Realm {
     if (lost && paceOf(this.ground(gate[0]!, gate[1]!))) return [gate[0]!, gate[1]!];
     if (!lost && paceOf(this.ground(x, y))) return [x, y];
     // 新增水道後，舊存檔先在最近的岸邊找落腳點，避免隔著半片原野跳回大道。
-    if (!lost && this.isLand(x,y) && !this.fade(x,y) && (this.creek?.(x,y) || this.rivers.near(x,y, HALF.river) || this.isLake(x,y))) {
+    if (!lost && this.isLand(x,y) && !this.fade(x,y) && (this.creek?.(x,y) || this.rivers.near(x,y, HALF.river) || this.isLake(x,y) || onIsland(x,y))) {
       // 寬湖中央也先找可站的岸。離岸較遠時放大步長，增加方向數。
-      const reach=this.isLake(x,y)?120:12;
+      const reach=this.isLake(x,y) || onIsland(x,y)?120:12;
       for (let d=.25;d<=reach;d+=d<12?.25:1) for(let j=0;j<(d<=12?32:64);j++) {
         const a=j*Math.PI/(d<=12?16:32), u=x+Math.cos(a)*d, v=y+sin(a)*d;
         if (this.isLand(u,v) && paceOf(this.ground(u,v)) && !this.creek?.(u,v) && !cutOff(u,v)) return [u,v];
       }
     }
-    const foot=nearbyFoot(x,y);
-    if (foot && paceOf(this.ground(...foot))) return foot;
+    // 停在現在的岩壁裡：就近找山腳，不要跨幾十公里移回大道
+    if (this.isLand(x,y) && this.ground(x,y)==='^') for (let d=.25;d<=20;d+=.25) for (let j=0;j<32;j++) {
+      const a=j*Math.PI/16, u=x+Math.cos(a)*d, v=y+sin(a)*d;
+      if (this.isLand(u,v) && paceOf(this.ground(u,v)) && !cutOff(u,v)) return [u,v];
+    }
     let best: Pt = this.stops[0]!.at, d = Infinity;
     for (const l of this.roads.lines) for (const p of l) { const e = hypot(p[0] - x, p[1] - y); if (e < d && paceOf(this.ground(p[0], p[1]))) { d = e; best = p; } }
     return [best[0], best[1]];

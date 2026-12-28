@@ -1,6 +1,6 @@
-import { lyingOn, skyAt } from '../../../assets/map/daylight/weather.ts';
+import { lyingOn, pinsOn, skyAt, snowOn } from '../../../assets/map/daylight/weather.ts';
 import { sedimentTile, soilBrush } from './substrate.ts';
-import { schoolRuns } from '../../engine/landform/school-wash.ts';
+import { schoolBeds, schoolRuns } from '../../engine/landform/school-wash.ts';
 import { giants, trailClearing, clearOfTrees } from './exploration.ts';
 import { sun } from '../../../assets/map/daylight/sun.ts';
 import { foreshore, strand } from './foreshore.ts';
@@ -14,6 +14,7 @@ import { hillshade, escarpment, uphill, shelf, cleftRim } from './range.ts';
 import { cleftEnds, northLookout, school, schoolGate } from '../../engine/landform/school.ts';
 import { byDitch, fieldCorner } from './field-corner.ts';
 import { habitatElevation, sedimentAt } from '../../engine/landform/ecology.ts';
+import { snowTerm } from '../../engine/weather.ts';
 import { canopy, crownHeight, groundCover, snowCover, vegetationAt } from './vegetation.ts';
 import { raft } from '../../engine/landform/cape-journey.ts';
 import { reefs } from '../../engine/landform/reefs.ts';
@@ -125,7 +126,7 @@ export class Ground {
         const look = vegetationAt(this.realm,x/S,y/S);
         if (!look.trees.length || inCreek(x/S,y/S,1.2)) continue;
         if (this.realm.ground(x/S,y/S)==='^') continue;
-        const z=habitatElevation(x/S,y/S), key=canopy(look,z,t(3),t(7),snowCover(x/S,y/S,z,sun.term));
+        const z=habitatElevation(x/S,y/S), key=canopy(look,z,t(3),t(7),snowOn(sun,x/S,y/S,z));
         put(key, x, y, /rock|basalt|crag/.test(key) ? 72 + t(4) * 64 : crownHeight(key,z,110+t(4)*115), side < 0);
       }
     }
@@ -147,7 +148,7 @@ export class Ground {
       if ((g !== '.' && g !== 't') || !this.open(u, v, 0.8)) return;
       const verge = this.realm.verge(u, v, 3), look = vegetationAt(this.realm,u,v);
       if (!look.trees.length) return;
-      const z=habitatElevation(u,v),key=canopy(look,z,t(8),t(7),snowCover(u,v,z,sun.term)),stone=/rock|basalt|crag/.test(key);
+      const z=habitatElevation(u,v),key=canopy(look,z,t(8),t(7),snowOn(sun,u,v,z)),stone=/rock|basalt|crag/.test(key);
       const tall=stone?56+t(9)*74:crownHeight(key,z,132+t(9)*112);
       if (stone && (uphill(this.realm,u,v) || t(12)<.54)) return;
       if (verge < 0.45 + (tall / S) * 0.22 || t(3) > look.dense * (0.36 + this.belt(x, y)) || !this.realm.dryLand(u, v, 0.55)) return;
@@ -273,7 +274,8 @@ export class Ground {
     const line = (p: Path2D, color: string | CanvasPattern, width: number) => { g.lineWidth = width; g.strokeStyle = color; g.stroke(p); };
 
     // ── 地面：先抓一張 64 像素一格的地貌分布，放大後當作柔邊的遮罩 ──
-    const cover=(u:number,v:number)=>groundCover(realm,u,v,term,lyingOn(sun,u,v));
+    // 田跟著季節走，雪線跟著故事走：秋天就下雪的那一年，山上先白
+    const white=snowTerm(term,pinsOn(sun)), cover=(u:number,v:number)=>groundCover(realm,u,v,white,lyingOn(sun,u,v));
     const N = 10, step = TILE / 8, near: number[][] = [];
     for (let b = 0; b < N; b++) for (let a = 0; a < N; a++) near.push(cover((X + (a - 0.5) * step) / S, (Y + (b - 0.5) * step) / S));
     const spread = (paint: (w: number[], k: number) => readonly [number, number, number, number]) => {
@@ -340,7 +342,9 @@ export class Ground {
 
     yield;
     // 積雪映出坡面的細紋，掩住零星崩積石的底緣。雪線附近按實際高程漸變。
-    if(near.some(w=>w[0]!>.76)){
+    // 有一點雪就鋪，濃淡全看遮罩。設門檻的話，剛好過門檻的那一塊地磚旁邊會有一條直直的接縫
+    const snowy=near.some(w=>w[0]!>.02);
+    if(snowy){
       const h=this.layer.getContext('2d')!;
       h.save();h.resetTransform();h.clearRect(0,0,full,full);h.translate(PAD-X,PAD-Y);
       spread(w=>[0,0,0,w[0]!]);
@@ -349,14 +353,14 @@ export class Ground {
       h.fillStyle=texture('ground-snow','#e1e6ed');h.fillRect(x0,y0,full,full);h.restore();
       g.save();g.globalAlpha=.68;g.drawImage(this.layer,x0,y0);g.restore();
     }
-    if(near.some(w=>w[0]!>.76)) this.grid(X,Y,54,100,(x,y,t)=>{
+    if(snowy) this.grid(X,Y,54,100,(x,y,t)=>{
       const u=x/S,v=y/S, z=habitatElevation(u,v);
-      const strength=snowCover(u,v,z,term,lyingOn(sun,u,v));
+      const strength=snowCover(u,v,z,white,lyingOn(sun,u,v));
       if(!strength)return;
       const w=18+30*t(5);
       wash(x,y+2,w,16,'#667890',.22*strength);
       wash(x,y-3,w,15,'#fafbfe',.42*strength);
-      if(t(4)<.22 && realm.verge(u,v,2)>.6){
+      if(t(4)<.22*strength && realm.verge(u,v,2)>.6){
         const span=18+t(7)*29;
         stamp('rock-b',x,y,span,.43*span,t(1)>.5);
         wash(x-3,y-6,span,.25*span,'#f4fcff',.85*strength);
@@ -554,19 +558,26 @@ export class Ground {
     if(abs(cx-school[0])<18 && cy>1084 && cy<1158){
       g.save();
       g.lineJoin=g.lineCap='round';
-      for(const [i,points] of schoolRuns.entries()){
+      const ditches=[...schoolBeds.map(points=>({points,size:16,dry:true})),...schoolRuns.map((points,i)=>({points,size:i<3?9:16,dry:false}))].map(({points,size,dry})=>{
         const path=new Path2D();
         for(const [j,[x,y]] of points.entries()){
           if(j)path.lineTo(x*S,y*S);else path.moveTo(x*S,y*S);
         }
-        const size=i<3?9:16;
-        line(path,'#47322230',size+10);
-        line(path,'#b6a07a',size+5);
-        line(path,'#57594c',size+1);
-        line(path,'#608b81',size*(term==='winter'?.37:term==='summer'?.95:.71));
-        g.setLineDash([5,14,9,27]);
-        line(path,'#e8efcf8c',1.5);
-        g.setLineDash([]);
+        return {path,size,dry};
+      });
+      // 先把每一段的溝底鋪完再上水，接頭才不會有一圈一圈的邊。
+      for(const [color,more] of [['#47322230',10],['#b6a07a',5],['#57594c',1]] as const)for(const {path,size} of ditches)line(path,color,size+more);
+      for(const {path,size,dry} of ditches)line(path,dry?'#608b8166':'#608b81',size*(term==='winter'?.37:term==='summer'?.95:.71));
+      g.setLineDash([4,31,7,46]);
+      for(const {path,dry} of ditches)if(!dry)line(path,'#e8efcf52',1.2);
+      g.setLineDash([]);
+      // 出了南門，水慢慢滲進礫石地
+      const [ex,ey]=schoolRuns.at(-1)!.at(-1)!;
+      for(let n=0;n<5;n++){
+        const t=sample(n,7,561);
+        wash(ex*S+(t-.5)*16,ey*S+n*13,25-n*2,17,'#8d7c59',.62-n*.11);
+        const w=11+t*9;
+        stamp(t<.5?'rock-a':'rock-b',ex*S+(n%2?1:-1)*(9+t*7),ey*S+n*11+4,w,w*.59,t>.7);
       }
       g.restore();
     }
@@ -625,7 +636,7 @@ export class Ground {
       this.grid(X, Y, 26, 42, (x, y, t) => {
         const l = lookAt(x, y, t(9)); if (t(3) > 0.62 * l.lush || !clear(x, y)) return;
         const u=x/S,v=y/S,z=habitatElevation(u,v);
-        if(z>=4000 || (snowCover(u,v,z,term,lyingOn(sun,u,v))>t(11)))return;
+        if(z>=4000 || (snowCover(u,v,z,white,lyingOn(sun,u,v))>t(11)))return;
         if(z>3150 && t(12)<.65)return;
         if(mud && z<280){
           const soil=sedimentAt(realm,u,v,z);

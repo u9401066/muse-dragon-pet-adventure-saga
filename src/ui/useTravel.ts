@@ -7,12 +7,13 @@ import type { Zone } from '../content/schema.ts';
 import type { SaveData } from '../save/types.ts';
 import { objectsOf } from '../engine/map.ts';
 import { departure, unmet } from '../engine/quest.ts';
+import { pinsOf } from '../engine/weather.ts';
 import { storyTerm } from '../../assets/map/daylight/calendar.ts';
 import { sun } from '../../assets/map/daylight/sun.ts';
 import { aheadOf } from './ahead.ts';
 import { Crossing, unmoved, type Live, type Stand } from './crossing.ts';
 import { aimsOf, completedOf, freshIn, gateHint, lookOf, type Aims } from './aims.ts';
-import { FAR, foes, kingdom, mistOf, zones } from './content.ts';
+import { FAR, foes, kingdom, mistOf, quests, zones } from './content.ts';
 import { metNoOne } from './met.ts';
 import { gateOf, home, START, type Overlay } from './flow.ts';
 import { spritesOf } from './sprites.ts';
@@ -67,6 +68,8 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
   /** 走上大地圖以前：地面樹石，還有走在路上的三個夥伴；第一眼看得到的地方先畫好。
    * 第一次去，或是搭驛馬、回家跨過大區時，畫地面的圖一到就動筆，不等樹石和房子。選配圖失敗時只等這一次。 */
   const fetchLand = async (live: Live, start: Pt = at.current, save: SaveData = book.current!.save) => {
+    // 還在封面時，usePlay 還沒把故事天氣換上。先照這份存檔設好，不然進場先看到綠地，過幾秒才變成雪地
+    if (spot.current === 'title') sun.story = pinsOf(save.progress, quests, zones);
     const whole = hasLand(start), { art, floor, all } = landArt.enter(realm(), start);
     if (whole) return world!.approach(outside(save, start, art), live);
     const rest = Promise.all([all, world!.party(), prepareMist(kingdom.size, SCALE)]);

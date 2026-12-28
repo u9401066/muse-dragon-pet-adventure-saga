@@ -184,6 +184,7 @@ test('誰在誰上面：人物和白蝕、霧、失名者的光圈、雨雪、�
 test('故事說積了雪的鎮，走進去是雪地；融了就不是。大地圖問得到有多少', () => {
   const lying = table.filter((r) => r.lying), wild = lying.flatMap((r) => zones.filter((z) => !z.ground && r.where.some((w) => Math.hypot(w.at[0] - gateOf(z)[0], w.at[1] - gateOf(z)[1]) < w.r)).map((z) => [r, z] as const));
   expect(new Set(wild.map(([, z]) => z.id)).size).toBeGreaterThan(3);
+  sun.term = undefined;
   for (const [r, z] of wild) {
     const p = reach(r); expect([r.id, z.id, lookOf(z, p).map.ground]).toEqual([r.id, z.id, 'snow']);
     expect(lookOf(z, defaultSave().progress).map.ground).toBeUndefined();

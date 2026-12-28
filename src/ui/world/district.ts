@@ -24,6 +24,8 @@ export function landPack(key: string) {
 const common = LAND_ART.filter(k => landPack(k) === 'land');
 // 橋與水獺有替代畫法。只讓地面和共用的樹石擋住首次出城。
 const cell = 12;
+/** 這麼高以上，北邊看得到遠山。比積雪的下限高 */
+const ridgeSeen = 720;
 export function district(x:number,y:number) {
   return Math.floor(x/cell)*4096 + Math.floor(y/cell);
 }
@@ -34,14 +36,14 @@ export function localArt(r:Realm, u:number, v:number) {
   const x = Math.floor(u/cell)*cell+cell/2, y = Math.floor(v/cell)*cell+cell/2;
   const reach = 50, water = !!r.rivers.near(x,y,reach);
   let peak = 0;
-  for(let j=y-46;j<=y+46 && peak<lowestSnow;j+=4) for(let i=x-46;i<=x+46;i+=4) {
+  for(let j=y-46;j<=y+46 && peak<ridgeSeen;j+=4) for(let i=x-46;i<=x+46;i+=4) {
     peak = Math.max(peak, habitatElevation(i,j));
   }
   const near = (p?:Pt) => p && Math.hypot(p[0]-x,p[1]-y)<reach;
   const groups = new Set(yardArtNear(r,x,y));
   if (peak >= lowestSnow) groups.add('snowfield');
   // 遠山會取更北的稜線。低於遠景高度的路肩只需所在地的岩色。
-  if (peak >= 720) {
+  if (peak >= ridgeSeen) {
     groups.add('snow-ridges');
     groups.add('ridges');
   } else {

@@ -6,6 +6,7 @@ import { heights } from '../src/engine/landform/index.ts';
 import { climate } from '../src/engine/landform/climate.ts';
 import { inCreek } from '../src/engine/landform/streams.ts';
 import { SCALE, type Pt } from '../src/engine/realm.ts';
+import { kingdom } from '../src/ui/content.ts';
 import { realm, roadPages, roadTraces } from '../src/ui/realm.ts';
 import { roadFile } from '../src/ui/road/art.ts';
 import { animalArt } from '../src/ui/world/fauna.ts';
@@ -423,7 +424,10 @@ test('冬季山路有積雪，夏天低地只在故事指定範圍內覆雪',()=
     expect(snowCover(575,425,z,'winter')).toBe(1);
     expect(snowCover(575,425,z,'summer')).toBe(0);
   }
-  expect(snowCover(575,425,799,'winter')).toBe(0);
+  // 長明城、石磨鎮這些低地冬天不積雪，北倉和更高的站都是雪地（故事天氣表）
+  const white=(name:string)=>{const [x,y]=[...r.stops,kingdom.finale].find(p=>p.name===name)!.at;return snowCover(x,y,habitatElevation(x,y),'winter');};
+  expect(['長明城','石磨鎮','三燈港','灰渡'].map(white)).toEqual([0,0,0,0]);
+  for(const name of ['北倉鎮','無聲穀窖','衡塔','雷痕崖','星塔'])expect([name,white(name)>=.5]).toEqual([name,true]);
   for(const w of [0,.3,1]){
     const mix=groundCover(r,600,800,'summer',w);
     expect(mix[0]).toBeCloseTo(w);

@@ -56,6 +56,13 @@ export function foreshore(g:Ink,r:Realm,x:number,y:number,n:number,angle:number)
   const coast=shoreAt(r,x/S,y/S,angle);
   if(!coast)return;
   const {sea,shelf}=coast;
+  // 潮水在碼頭和河口前收住，潮坪也要先淡掉，退潮時才不會剩一塊尖角的沙浮在水上。
+  const wet=(d:number)=>{
+    const at=r.coast.near((x+d*cos(angle))/S,(y+d*sin(angle))/S,2);
+    return !!at && !!shoreAt(r,...at.at,at.angle);
+  };
+  const show=!wet(-70)||!wet(70)?0:!wet(-125)||!wet(125)?.5:1;
+  if(!show)return {...coast, details:()=>{}};
   g.save();g.translate(x,y);g.rotate(angle);g.scale(1,sea);
   // 靜態潮坪比最低水線多留幾個像素。海水覆蓋外緣，漲潮時從外向內淹回來。
   const reach=61-13*shelf;
@@ -66,11 +73,11 @@ export function foreshore(g:Ink,r:Realm,x:number,y:number,n:number,angle:number)
     g.fillStyle=fill;g.fillRect(-1,-1,2,2);g.restore();
   };
   if(shelf<1) {
-    g.globalAlpha=1-shelf;
+    g.globalAlpha=(1-shelf)*show;
     flat('#daba82','#b89b6e');
   }
   if (shelf>0) {
-    g.globalAlpha=shelf;
+    g.globalAlpha=shelf*show;
     flat('#5c5644','#434f45');
   }
   g.restore();

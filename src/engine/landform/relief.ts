@@ -35,16 +35,6 @@ export function rockFace(x:number,y:number){
   return mouth*Math.max(0,1-Math.abs(r-rim)/7);
 }
 
-/** 舊存檔的腳點若落在新岩面，先就近找山腳，避免跨幾十公里移回大道。 */
-export function nearbyFoot(x:number,y:number):[number,number]|null {
-  if(rockFace(x,y)<=.5) return null;
-  for(let r=.5;r<=8;r+=.5) for(let n=0;n<16;n++){
-    const u=x+r*Math.cos(n*Math.PI/8),v=y+r*Math.sin(n*Math.PI/8);
-    if(rockFace(u,v)<.32) return [u,v];
-  }
-  return null;
-}
-
 // 第一段接回大路時才用。中繼點不是遊戲中的新路，不能算作驛馬或任務進度。
 const valley:Pt[]=[crater.center,[cx,cy+18],southGate,[cx,cy+43],
   schoolGate,northLookout,[764,1080],

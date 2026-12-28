@@ -3,7 +3,8 @@ import { seasons, type Term } from '../../../assets/map/daylight/calendar.ts';
 import { sun } from '../../../assets/map/daylight/sun.ts';
 import { PART_NAME } from '../../engine/heavens.ts';
 import { bearing } from '../../engine/map.ts';
-import { habitatAt, habitatElevation } from '../../engine/landform/ecology.ts';
+import { habitatAt } from '../../engine/landform/ecology.ts';
+import { heights } from '../../engine/landform/index.ts';
 import { kingdom, places } from '../content.ts';
 import { realm } from '../realm.ts';
 import { Plate } from '../Plate.tsx';
@@ -37,6 +38,12 @@ function location(at: Sighting['at']) {
   return nearest.name + (km ? `往${dir}約 ${km} 公里` : '附近');
 }
 
+/** 比海面高多少。平常認棲地用的底圖一公里一格，海邊會變成零；這裡翻開才算準的 */
+export function aboveSea(at: Sighting['at']) {
+  const z = heights().elevation(...at);
+  return z <= 0 ? '這裡是海面。' : `比海面高 ${z < 20 ? Math.max(1, Math.round(z)) : Math.round(z / 10) * 10} 公尺左右。`;
+}
+
 export function WildJournal({ records }: { records: Sighting[] }) {
   const [selected, select] = useState<Animal | undefined>(records[0]?.key);
   const term = sun.term;
@@ -60,7 +67,7 @@ export function WildJournal({ records }: { records: Sighting[] }) {
           <span aria-hidden="true">{open ? '－' : '＋'}</span>
         </button>
         {open && <div>
-          <p className="soft">這裡是{habitatAt(realm(), ...at).name}，比海面高 {Math.max(0, Math.round(habitatElevation(...at) / 10) * 10)} 公尺左右。</p>
+          <p className="soft">這裡是{habitatAt(realm(), ...at).name}，{aboveSea(at)}</p>
           <h3>在臺灣，牠叫{animals[key]}</h3>
           <p>{note.fact}</p>
           {clue && <details><summary>辨認線索・{clue.trace}</summary>
