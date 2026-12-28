@@ -1,3 +1,5 @@
+import { AnimalTracks, start, type Round } from '../src/ui/nature/AnimalTracks.tsx';
+import { trails, riddles, riddleById } from '../src/ui/nature/clues.ts';
 import { sun } from '../assets/map/daylight/sun.ts';
 import { content } from '../src/ui/content.ts';
 import { defaultSave } from '../src/save/types.ts';
@@ -61,6 +63,7 @@ test('野外初見經過伺服器存讀，與路牌進度分開，重逢不重�
     expect(stored.progress.flags.length).toBe(before.progress.flags.length + 2);
     const html = page();
     expect(html).toContain('臺灣野外觀察・石虎');
+    expect(html).toContain('辨認線索・田埂上的腳印');
     expect(html).toContain('初見・冬天夜晚');
     expect(html).toContain('初見・秋天白天');
     expect(html).toContain('長明城往西約 6 公里');
@@ -85,4 +88,39 @@ test('舊存檔不補登目擊，忽略無效或重複紀錄', () => {
     'wild:muntjac:constructor:day:20.000:20.000', 'wild:muntjac:first:day:1200.000:35.000',
     'wild:muntjac:first:dawn:582.555:805.420', 'wild:muntjac:summer:dusk:580.500:808.100']);
   expect(records).toEqual([{ key: 'muntjac', season: 'first', part: 'dawn', at: [582.555, 805.420] }]);
+});
+
+test('六種棲地的推理都能尋求提示、比對其他可能、翻圖查證，不預載答案圖', () => {
+  const render = (round: Round) => renderToStaticMarkup(createElement(AnimalTracks, { round, change: () => {} }));
+  const records = [...entries, ...more].filter(e => e.kind === '動物');
+  const names = new Set([...records.map(e => e.name), ...Object.values(animals)]);
+  expect(trails).toHaveLength(6);
+  expect(riddles).toHaveLength(31);
+  expect(riddleById.size).toBe(names.size);
+  for (const key of Object.keys(animals)) expect(riddleById.has(key)).toBe(true);
+  for (const [index, r] of riddles.entries()) {
+    expect(new Set([...r.others, r.id]).size).toBe(3);
+    const before = render(start(index));
+    expect(before).toContain(r.first);
+    expect(before).not.toContain(r.more);
+    expect(before).not.toContain(r.mark);
+    expect(before).not.toContain('class="plate"');
+    const ask = render({ index, hints: 1 });
+    expect(ask).toContain(r.more);
+    expect(ask).not.toContain(r.mark);
+    expect(render({ index, hints: 2 })).toContain(r.mark);
+    for (const guess of r.others) {
+      const retry = render({ index, hints: 1, guess });
+      expect(retry).toContain(riddleById.get(guess)!.mark);
+      expect(retry).toContain('再找一條線索');
+      expect(retry).not.toContain('class="plate"');
+    }
+    const solved = render({ index, hints: 0, guess: r.id });
+    expect(solved).toContain(r.mark);
+    expect(solved).toContain('class="plate"');
+    expect(solved).not.toContain('請幼龍幫忙');
+    const name = solved.match(/<h3>([^<]+)<small>臺灣・/)![1]!;
+    expect(names.delete(name)).toBe(true);
+  }
+  expect(names.size).toBe(0);
 });
