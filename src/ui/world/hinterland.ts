@@ -63,27 +63,27 @@ export function hinterland(r:Realm,x:number,y:number,span:number):Yard[] {
   return plan(r).filter(p=>abs(p.x-x-span/2)<=span/2+p.rx+32 && abs(p.y-y-span/2)<=span/2+p.ry+48);
 }
 
-const farmNames = { wheat:'麥田', radish:'蘿蔔田', rice:'稻田', tea:'茶園', roots:'番薯田', pasture:'牧草地' } as const;
-type Crop = keyof typeof farmNames;
+export const farmNames = { wheat:'麥田', radish:'蘿蔔田', rice:'稻田', tea:'茶園', roots:'番薯田', pasture:'牧草地' } as const;
+export type Crop = keyof typeof farmNames;
 const grows = (kind: string): kind is Crop => Object.hasOwn(farmNames,kind);
 
 // 世界曆用四段主線呈現農事。這是王國的示範田，並非全臺各地都在同一季播種收成。
-const calendar:Record<Crop,Record<Term,[string,string]>> = {
+export const calendar:Record<Crop,Record<Term,[string,string]>> = {
   wheat: {
-    second:['麥苗冒出來了','沿著一行綠苗望過去。苗還矮，兩行中間的土看得一清二楚。'],
-    summer:['抽穗','麥穗從葉子中間探出頭來，慢慢變黃了。仔細看，穗上還有一根根細細的芒。'],
-    first:['收麥子','割下來的麥子紮成一捆捆。摸摸土裡留下的短麥稈，還有點扎手呢。'],
-    winter:['翻土','地上一道深、一道淺。犁把底下的土翻上來，也把一些麥茬翻進土裡。'],
+    second:['麥苗冒出來了','一排一排的麥苗冒出來了，又短又綠。沿著一行望過去，中間還看得到土。'],
+    summer:['抽出麥穗','麥稈頂端抽出麥穗，慢慢變黃了。仔細看，穗上有一根一根細細的毛，那叫麥芒。'],
+    first:['收麥子','割下來的麥子，一捆一捆站在田裡。地上留著短短的麥稈，摸起來有點扎手。'],
+    winter:['翻土','麥子收完了，田裡空空的。犁把底下的土翻上來，把短短的麥稈埋進去，等著下一次播種。'],
   },
   radish: {
     second:['出苗','一排小苗擠在一起。農人拔掉幾棵，讓剩下的有地方長大。'],
     summer:['長葉','葉子越長越大，沿著葉子往下找，哪幾片葉子是從同一棵蘿蔔長出來的？'],
-    first:['拔蘿蔔','土裡露出一截白白的蘿蔔。怎麼知道有多長？得拔起來才曉得。'],
+    first:['拔蘿蔔','土裡露出一截白白的蘿蔔。怎麼知道有多長？要拔起來才知道。'],
     winter:['整地','這塊田剛鋤過，土又細又鬆。摸摸看，還有沒有硬土塊？'],
   },
   rice: {
     second:['插秧','一叢叢秧苗之間映著天光。田埂能留住淺水，讓剛插下去的秧苗生根。'],
-    summer:['分蘗','一株稻從基部冒出好幾支新莖，叫作分蘗。葉子越長越密，還看得到多少水面？'],
+    summer:['長出新莖','一棵稻子從底下冒出好幾枝新莖，越長越密。水面快要看不見了。'],
     first:['稻穗成熟','穀粒長得飽滿，稻穗被壓彎了。找一找，哪一枝垂得最低？'],
     winter:['收割後','田裡剩下一截截短稻稈。看看田埂旁的水圳，猜猜春天的水會從哪裡進田？'],
   },
@@ -94,10 +94,10 @@ const calendar:Record<Crop,Record<Term,[string,string]>> = {
     winter:['修枝','修過的樹冠變矮了，茶樹仍留著綠葉。成排的矮茶樹也方便人伸手採茶。'],
   },
   roots: {
-    second:['插藤','把一段番薯藤斜插進高起的土畦。藤上的節能長出新根，畦溝能排走多餘的水。'],
-    summer:['藤蔓伸展','番薯藤沿著土畦往外爬，心形的葉子蓋住泥土。泥土底下，有些根正在變粗。'],
-    first:['掘番薯','翻開土畦，露出紅皮的番薯。吃的是膨大的根，跟馬鈴薯的地下莖不同。'],
-    winter:['整畦','收成後重新堆高土畦。畦溝裡落了一層乾草，底下的泥土還有點溼。'],
+    second:['插藤','把一段番薯藤斜插進土堆。藤上的節能長出新根，土堆旁的溝能排走多餘的水。'],
+    summer:['藤蔓伸展','番薯藤沿著土堆往外爬，心形的葉子蓋住泥土。泥土底下，有些根正在變粗。'],
+    first:['挖番薯','翻開土，露出紅皮的番薯。番薯是變胖的根，馬鈴薯是變胖的莖，兩種不一樣。'],
+    winter:['整地','收成後重新把土堆高。溝裡落了一層乾草，底下的泥土還有點溼。'],
   },
   pasture: {
     second:['新草','枯草間露出短短的新芽。山上比平地冷，春草長得也慢。'],
@@ -113,14 +113,30 @@ export function seasonalTile(r:Realm,X:number,Y:number,span:number) {
     || plotsAt(r,X,Y,span).some(p=>grows(p.kind));
 }
 
-type Farm = { crop:Crop; x:number; y:number; rx:number; ry:number };
+// 手札用固定的聚落、小站或大道段落代號。田界會隨道路移動，舊紀錄仍照原地名和作物讀。
+export const farmPlaces:Record<string,string>={
+  'castle-north':'長明城北邊大路旁','castle-south':'長明城南邊大路旁',
+  'hundred-ponds':'百塘田','thousand-steps':'千階田',
+  everlight:'長明城',practice:'學徒庭','glass-lake':'玻璃匠村','lantern-street':'燭匠街',millstone:'石磨鎮',
+  'seven-wells':'七井礦場','crossroads-inn':'岔路旅店','parchment-mill':'羊皮紙坊','sealed-library':'封印書庫',
+  'book-tower':'書塔','chime-watch':'風鈴哨塔','cloud-pasture':'雲上牧場','thunder-cliff':'雷痕崖',
+  'east-post':'東境哨站','old-ferry':'舊渡口','east-bridge':'東橋遺址','three-lamps-harbor':'三燈港',
+};
+const placeOfTown=new Map(Object.entries(farmPlaces).map(([key,name])=>[name,key]));
+export function farmReading(place:string,crop:Crop,term:Term) {
+  const [stage,detail]=calendar[crop][term];
+  const note=crop==='roots' && term==='winter' && place==='seven-wells'
+    ? '這一帶雨量較少。農人把乾草鋪在土堆上，讓水分蒸發得慢一點。' : detail;
+  return { id:'field-farm-'+place+'-'+crop+'-'+term, name:farmNames[crop],stage,note };
+}
+type Farm = { place:string; crop:Crop; x:number; y:number; rx:number; ry:number };
 const farms = new WeakMap<Realm,Farm[]>();
 function cultivatedSites(r:Realm) {
   const old=farms.get(r);
   if(old)return old;
   const list:Farm[]=paddies.map(p=>({...p,crop:'rice'}));
-  for (const p of plan(r)) if(grows(p.work)) list.push({...p,crop:p.work});
-  for (const p of plotsAt(r,0,0,Math.max(...r.k.size)*SCALE)) if(grows(p.kind)) list.push({...p,crop:p.kind});
+  for (const p of plan(r)) if(grows(p.work)) list.push({...p,crop:p.work,place:placeOfTown.get(p.town)!});
+  for (const p of plotsAt(r,0,0,Math.max(...r.k.size)*SCALE)) if(grows(p.kind)) list.push({...p,crop:p.kind,place:p.place!});
   farms.set(r,list);
   return list;
 }
@@ -137,13 +153,7 @@ export function farmAt(r:Realm,x:number,y:number,term:Term='first') {
   }
   if (!best) return;
   const {crop}=best, at:[number,number]=[best.x/SCALE,best.y/SCALE];
-  const [stage,detail]=calendar[crop][term];
-  let note=detail;
-  if (crop==='tea' && term==='second' && habitatElevation(...at)>=550)
-    note='這片茶園在較高的坡地，天氣涼，嫩芽比低地的晚冒出來。找找枝頭淺綠色的芽。';
-  if (crop==='roots' && term==='winter' && annualRain(...at)<1100)
-    note='這一帶雨量較少。農人把乾草鋪在土畦上，讓水分蒸發得慢一點。';
-  return { name:farmNames[crop], stage, note, at };
+  return { ...farmReading(best.place,crop,term), at };
 }
 
 // 圖幅高度（公尺）、腳點（像素），取和鎮上人物相同的尺。正的橫移指靠路的一側。

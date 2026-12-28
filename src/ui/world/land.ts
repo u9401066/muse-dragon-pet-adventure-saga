@@ -1,4 +1,4 @@
-import { giants } from './exploration.ts';
+import { giants, trailClearing, clearOfTrees } from './exploration.ts';
 import { sun } from '../../../assets/map/daylight/sun.ts';
 import { foreshore, strand } from './foreshore.ts';
 import { clearsYard, drawHinterland, hinterland, workYards } from './hinterland.ts';
@@ -6,7 +6,7 @@ import { paintShoals, shoals } from './shoals.ts';
 import { paintBends } from './meander.ts';
 import { outfall } from '../../engine/landform/channel.ts';
 import { cascades, riverEdge } from './gorge.ts';
-import { animalArt, animalAt, animalBand, roadsideAnimals } from './fauna.ts';
+import { animalArt, animalAt, animalBand, roadsideAnimals, nearMarker } from './fauna.ts';
 import { hillshade, escarpment, uphill, shelf, cleftRim } from './range.ts';
 import { cleftEnds, school, schoolGate, southGate } from '../../engine/landform/school.ts';
 import { byDitch, fieldCorner } from './field-corner.ts';
@@ -207,7 +207,7 @@ export class Ground {
       if ((g !== '.' && g !== 't') || !this.open(u, v, 0.5)) return;
       if(inCreek(u,v,.6) || !this.realm.dryLand(u,v,.6))return;
       const a=animalAt(this.realm,u,v,t(4));
-      if(!a)return;
+      if(!a || nearMarker(u,v))return;
       if(a.key==='magpie' && !out.some(p=>p.h>75 && !/rock|basalt|crag/.test(p.key) && hypot(p.x-x,p.y-y)<116))return;
       const host={...a,x,y,flip:t(5)>.5};
       for (const bird of animalBand(this.realm,host,(a,b)=>!byDitch(a,b) && !cultivated(fields,a,b) && this.open(a/S,b/S,.5))) {
@@ -254,7 +254,9 @@ export class Ground {
     });
     out.push(...riparian(this.realm,X,Y,TILE,halo,this.art,(x,y,h)=>this.open(x/S,y/S,h/S) && !cultivated(fields,x,y)));
     out.push(...workYards(yards,this.art));
-    const plants=spaced(yards.length ? out.filter(tree=>clearsYard(yards,tree)) : out,X,Y,TILE);
+    const trail=trailClearing(X,Y,TILE);
+    const plants=spaced(trail || yards.length ? out.filter(tree=>
+      (!trail || clearOfTrees(tree.x,tree.y,tree.h,tree.key)) && (!yards.length || clearsYard(yards,tree))) : out,X,Y,TILE);
     if (!clearing.length) return plants;
     return plants.filter(tree=>tree.h<42 || !clearing.some(a=>
       tree.y>=a.y && tree.y-a.y<tree.h+12 && abs(tree.x-a.x)<(tree.w+a.w)*.5+7));
@@ -416,6 +418,8 @@ export class Ground {
       this.ripples(g, X, Y);
       const edges=new Map<number,ReturnType<typeof foreshore>>();
       if (coast) this.along(realm.coast,X,Y,78,(x,y,n,a)=>edges.set(n,foreshore(g,realm,x,y,n,a)));
+      // 潮坪先鋪滿，再畫潮池和水溝，避免上一塊礁盤被下一筆蓋去一半。
+      for (const edge of edges.values()) edge?.details();
       // 只在海角附近的地磚畫。礁群按王國座標固定，相鄰地磚共享浪線和陰影。
       if(cx>1038&&cx<1125&&cy>1204&&cy<1319){
         for(const row of reefs)for(const [u,v,k] of row){

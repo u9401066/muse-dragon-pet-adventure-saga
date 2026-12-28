@@ -1,4 +1,4 @@
-import { fieldNote, type Note } from './nature/field-notes.ts';
+import { fieldNote, topics, type Note } from './nature/field-notes.ts';
 /** 大道旁的觀察牌：走近讀一兩句，再翻手札小註；看過的收在手札「沿路看見的」 */
 import { useState } from 'react';
 import { cleftWalls } from './cleft-posts.ts';
@@ -15,8 +15,20 @@ const Leaf = ({ of: w, open, short }: { of: Pick<RoadPage, 'id' | 'name' | 'look
 
 const prefix=lookedAt('field-');
 function observations(flags:readonly string[]) {
-  return flags.filter(f=>f.startsWith(prefix)).map(f=>fieldNote(realm(),f.slice(lookedAt('').length)))
-    .filter((n):n is Note=>!!n);
+  const found=new Map<string,Note>();
+  for(const flag of flags)if(flag.startsWith(prefix)){
+    const note=fieldNote(realm(),flag.slice(lookedAt('').length));
+    if(note)found.set(note.id,note);
+  }
+  return [...found.values()];
+}
+
+function FieldText({entry,open}:{entry:Note;open:boolean}) {
+  return <>
+    {entry.url && <div className="looking short"><Plate src={entry.url}/></div>}
+    <p className="sample">{open?entry.note:entry.look}</p>
+    {open && entry.remark && <Remark of={entry.remark}/>}
+  </>;
 }
 
 function FieldVisit({entry,flags,onClose,onSkip}:{entry:Note;flags:readonly string[];onClose:()=>void;onSkip:()=>void}) {
@@ -25,8 +37,7 @@ function FieldVisit({entry,flags,onClose,onSkip}:{entry:Note;flags:readonly stri
   return <section className="sheet low">
     <h2>{entry.name}</h2>
     <div className="scroll" key={String(open)}>
-      <div className="looking short"><Plate src={entry.url}/></div>
-      <p className="sample">{open?entry.note:entry.look}</p>
+      <FieldText entry={entry} open={open}/>
       {open && prior.map(old=><details key={old.id}><summary>上回看到的　{old.name}</summary><p>{old.note}</p></details>)}
     </div>
     <div className="row">
@@ -53,10 +64,16 @@ export function WaysideBook({ flags }: { flags: readonly string[] }) {
   const [open, setOpen] = useState(''), seen = (w: { id: string }) => flags.includes(lookedAt(w.id)), old = pastPages.filter(seen), found = [...roadPages.filter(seen), ...old];
   const fields=observations(flags);
   if (!found.length && !fields.length) return null;
-  return <>{fields.length>0 && <><h3>田野觀察</h3>
-    {fields.map(w=><article key={w.id}>
-      <button type="button" className="found" aria-expanded={open === w.id} onClick={()=>setOpen(open===w.id?'':w.id)}><span><b>{w.name}</b><small>{open===w.id?'收起':'翻開'}</small></span></button>
-      {open===w.id && <Leaf of={w} open short/>}</article>)}</>}
+  return <>{topics.map(kind=>{
+    const pages=fields.filter(w=>w.kind===kind);
+    return pages.length>0 && <section key={kind}>
+      <h3>{kind}</h3>
+      {pages.map(w=><article key={w.id}>
+        <button type="button" className="found" aria-expanded={open===w.id} onClick={()=>setOpen(open===w.id?'':w.id)}><span><b>{w.name}</b><small>{open===w.id?'收起':'翻開'}</small></span></button>
+        {open===w.id && <FieldText entry={w} open/>}
+      </article>)}
+    </section>;
+  })}
     {found.length>0 && <><h3>沿路看見的</h3>
     {found.map((w) => <article key={w.id}>
       <button type="button" className="found" aria-expanded={open === w.id} onClick={() => setOpen(open === w.id ? '' : w.id)}><span><b>{w.name}</b><small>{open === w.id ? '收起' : '翻開'}</small></span></button>

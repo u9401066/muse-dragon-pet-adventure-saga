@@ -17,7 +17,8 @@ const all = [...entries,...more];
 const regionOf = (e:Entry) => pageAt.get(e.page)!.region;
 const labels = new Map(kingdom.regions.map(r=>[r.id,r.name]));
 const groups = ['全部','動物','植物','特有','看過','對照'] as const;
-const found = (e:Entry, flags:readonly string[]) => flags.includes(lookedAt(e.page)) || flags.includes(lookedAt(natureId(e.id)));
+const found = (e:Entry, flags:readonly string[]) => flags.includes(lookedAt(e.page)) || flags.includes(lookedAt(natureId(e.id))) ||
+  (e.id==='taiwania' && flags.includes(lookedAt('field-tree-mist')));
 
 function Page({e, flags, pairs}:{e:Entry; flags:readonly string[]; pairs:ReturnType<typeof comparisons>}) {
   const pair=pairs.get(e.id);
@@ -38,6 +39,7 @@ function Page({e, flags, pairs}:{e:Entry; flags:readonly string[]; pairs:ReturnT
       <p className="ask-field">{pair.prompt}</p>
     </>}
     <h3>回到洛恩王國</h3>
+    {e.id==='taiwania' && flags.includes(lookedAt('field-tree-mist')) && <p>你在七井東坡看過撞月樹。</p>}
     <p>{labels.get(w.region)}・{w.name}　{flags.includes(lookedAt(w.id))?'已看過':'還沒看過'}</p>
     <p className="soft">線索地點海拔約 {height} 公尺。這是遊戲地形，臺灣的分布請查下方資料。</p>
     {extra && road && <p>{road.name}也有觀察牌。{flags.includes(lookedAt(extra.id)) ? '你讀過這面牌子。' : '走過時留意路旁的木牌。'}</p>}

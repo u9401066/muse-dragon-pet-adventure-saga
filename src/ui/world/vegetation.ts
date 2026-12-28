@@ -13,7 +13,7 @@ export const vegetation = {
   ravine: stand(.34,.6,['cypress','crag'],['fern','reed',...rock]),
   frost: stand(.30,0,['snow-rock','snow-rock','crag'],rock),
   fir: stand(.57,.35,['fir','fir','fir','crag'],[...rock,'reed']),
-  cloud: stand(.85,.95,['taiwania','cypress','taiwania'],['tea','fern','fern','rock-a']),
+  cloud: stand(.85,.95,['camphor','cypress','fern-tree'],['tea','fern','fern','rock-a']),
   pasture: stand(.18,.87,['cypress','basalt','crag'],['reed','lily','reed','reed','rock-a'],['prop-sheep-gray']),
   dry: stand(.22,.32,['cypress','crag','crag'],['reed',...rock]),
   grove: stand(.91,1,['camphor','fern-tree','fern-tree','rain-tree'],['fern','fern','tea','rock-a'],['night-heron','leopard-cat']),
@@ -56,6 +56,8 @@ export function canopy(stand:ReturnType<typeof vegetationAt>, z:number, roll:num
     if(level<970 && roll<.45)return 'camphor';
     if(level>=2190 && roll<.78)return 'fir';
     if(level>=1380 && roll<.37)return 'red-cypress';
+    // 〈哪條路比較近〉的高度題以一千五百公尺為界。混生亂數不能把撞月樹帶下山。
+    if(z>=1500)return base==='cypress'?'cypress':'taiwania';
   }
   if(stand===vegetation.frost || stand===vegetation.fir) {
     if(level>3300)return 'snow-rock';

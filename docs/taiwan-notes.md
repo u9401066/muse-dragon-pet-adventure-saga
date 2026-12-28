@@ -254,7 +254,7 @@
 - **放法**：一，俗名「撞月樹」，雲上牧場或雷痕崖。
 - **適合**：三、五年級｜自 INa-II-3、INe-III-1；國 Bc-II-3
 - **注意**：84.1 公尺是「目前已知」，會被新紀錄取代。「撞到月亮的樹」在小註裡要寫明是魯凱族的說法。
-- **來源**：[公視（報導）](https://news.pts.org.tw/article/620440)、[公視：桃山神木（報導）](https://news.pts.org.tw/article/448417)、[TaiCOL](https://taicol.tw/zh-hant/taxon/t0055549)
+- **來源**：[公視：大安溪上游 84.1 公尺的臺灣杉](https://news.pts.org.tw/article/620440)、[中央社：魯凱族「撞到月亮的樹」的說法](https://www.cna.com.tw/news/firstnews/201712020042.aspx)、[公視：桃山神木（報導）](https://news.pts.org.tw/article/448417)、[TaiCOL](https://taicol.tw/zh-hant/taxon/t0055549)
 - **補充**：年輪一深一淺算一年。NASA 與 NOAA 都說，暖而多雨的年份多半長得寬，冷或乾旱的年份多半窄；也有的樹主要受溫度影響，蟲害和旁邊的樹也會改變寬窄，所以不能只看一棵就下定論。數年輪用倒木的圓盤，不鋸活樹。小站「杉王驛」用這一點。來源：[NASA Climate Kids](https://climatekids.nasa.gov/tree-rings)、[NOAA](https://www.ncei.noaa.gov/news/how-can-tree-rings-teach-us-about-climate)。
 
 #### B07 食茱萸（刺蔥、鳥不踏）〔原生種〕

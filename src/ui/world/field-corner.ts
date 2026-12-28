@@ -5,9 +5,9 @@ import { terraces } from '../../../assets/maps/route-land/fields.ts';
 // 百塘的支渠是田間小景，沿著同一條田埂進水，不增加一條會阻擋行走的河。
 export const sluiceAt:Pt=[838.25,902.8];
 const x=sluiceAt[0]*SCALE, y=sluiceAt[1]*SCALE;
-export const paddy={x:x+52,y:y+78,rx:93,ry:51,kind:'rice' as const,seed:817};
+export const paddy={x:x+52,y:y+78,rx:93,ry:51,kind:'rice' as const,seed:817,place:'hundred-ponds'};
 // 千階田西南坡的小塊梯田，避開站口、指路石和接駁小徑。
-const steps={x:537*SCALE,y:589*SCALE,rx:93,ry:51,kind:'rice' as const,seed:1861};
+const steps={x:537*SCALE,y:589*SCALE,rx:93,ry:51,kind:'rice' as const,seed:1861,place:'thousand-steps'};
 export const paddies=[paddy,steps];
 export function byDitch(a:number,b:number){
   return (Math.abs(a-steps.x)<120 && Math.abs(b-steps.y)<90) || a>x-74 && a<x+169 && b>y-39 && b<y+138;

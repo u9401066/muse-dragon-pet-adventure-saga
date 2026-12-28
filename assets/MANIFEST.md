@@ -401,6 +401,7 @@
 | `maps/kingdom.webp` | 洛恩王國全圖，山影、河湖、道路與五十條小徑 | 2400×3360 WebP | 490156 | `6abeab6e09cb065fcf9544427cb72aca51cb48c04d98534e0ab9e8c8cb2ad14c` | [Codex 原創製圖](map/atlas053/README.md) |
 | `maps/kingdom-height.webp` | 洛恩等高線圖，低地五十公尺、二百公尺起每二百公尺至六千公尺 | 2400×3360 WebP | 489946 | `78698c27593a002f8fe56532111bb2ae1d4148e18f2e1bdc30744250f9d03f1a` | [Codex 原創製圖](map/atlas053/README.md) |
 | `nature074/plates/muntjac.webp` | 生態圖鑑・山羌 示意圖 | 362×362 WebP | 45548 | `8ec8e66252db53b089e30b6fef7a7ef1a53bef7b3da1e4acfad357ad7b7b85b1` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
+| `nature074/plates/tide-sand.webp` | 田野觀察・沙灘退潮的水線 | 360×360 WebP | 14712 | `56280d66c95f583b7fb257cff448ed59a2489ac1d2f5aa29a49bdc2d296ac0a6` | 王國實景，Chromium 以 Ground、Tides 與 Canvas 筆刷取景 |
 | `nature074/plates/paper-mulberry.webp` | 生態圖鑑・構樹 示意圖 | 362×362 WebP | 35778 | `d4367ba40a8f2b0ecbb8c2ce31e2800241cba2f671dd53fe6f9c95428e25cc64` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
 | `nature074/plates/civet.webp` | 生態圖鑑・白鼻心 示意圖 | 362×362 WebP | 44522 | `912d2c06fb687743b47d87357eac2b2f6604e6b917ce9e2de471ce9388708f8f` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
 | `nature074/plates/tree-fern.webp` | 生態圖鑑・筆筒樹 示意圖 | 362×362 WebP | 48008 | `3c321d4aaed014a99f577023f25bd9cc8e6c02376404d7092418ce335fe77607` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |

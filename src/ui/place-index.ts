@@ -109,7 +109,7 @@ export function placeIndex(progress:SaveData['progress'], shown:readonly string[
     if(!seen(id))continue;
     const note=fieldNote(r,id)!;
     add({kind:found?'自然觀察':'沿途見聞',id:'field:'+tree.id,at:found?tree.root:tree.start,
-      image:note.url,name:note.name,note:note.note,keyword:'巨木 台灣杉 臺灣杉 撞月樹 石堆',
+      image:note.url,name:note.name,note:note.note,keyword:tree.id==='mist'?'巨木 台灣杉 臺灣杉 撞月樹 石堆':'巨木 老樟樹 石堆',
       ...(found?{profile:[tree.start,tree.root,[2*tree.root[0]-tree.start[0],2*tree.root[1]-tree.start[1]] as Pt]}:{})});
   }
   for(const p of roadPages){

@@ -118,10 +118,10 @@ test('尋找撞月樹，地理誌先記林口，抵達後才開放樹根位置�
   const pine=()=>placeIndex(progress,[]).find(p=>p.id==='field:mist');
   expect(pine()).toBeUndefined();
   progress.flags.push(lookedAt('field-trail-mist'));
-  expect(pine()?.at).toEqual([504.69,558.3]);
+  expect(pine()?.at).toEqual([503.2,557.4]);
   expect(pine()?.profile).toBeUndefined();
   progress.flags.push(lookedAt('field-tree-mist'));
-  expect(pine()?.at).toEqual([511,548]);
-  expect(pine()?.profile?.slice(0,2)).toEqual([[504.69,558.3],[511,548]]);
+  expect(pine()?.at).toEqual([512,542]);
+  expect(pine()?.profile?.slice(0,2)).toEqual([[503.2,557.4],[512,542]]);
   expect(profileOf(pine()!)?.points).toHaveLength(65);
 });

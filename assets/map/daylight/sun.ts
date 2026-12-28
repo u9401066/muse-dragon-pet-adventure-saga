@@ -35,12 +35,16 @@ export class Sun {
     this.reduced=reduced;
     this.step(0,false,true);
   }
+  /** 固定天色與減少動態的旅程鐘不走，真實時間仍照裝置時鐘。 */
+  advances(still:boolean) {
+    return this.mode==='real' || (this.mode==='auto' && !still && !this.reduced);
+  }
   /** 戶外前景每五分鐘走完一晝夜。切頁、停格都不補算。 */
   step(ms: number, still: boolean, paused: boolean): number { return (this.now = this.hour(ms, still, paused)); }
   private hour(ms: number, still: boolean, paused: boolean): number {
     if (this.mode === 'real') { const d = new Date(); return d.getHours() + d.getMinutes() / 60; }
     if (this.mode !== 'auto') return hours[this.mode];
-    if (still || this.reduced) return hours.day;
+    if (!this.advances(still)) return hours.day;
     if (!paused && ms > 0) this.elapsed += Math.min(100, ms);
     const hour = (hours.dawn + this.elapsed / hourMs) % 24;
     return this.term ? lightHour(hour, this.term) : hour;

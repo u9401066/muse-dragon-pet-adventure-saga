@@ -1,5 +1,5 @@
 import { giants, guideStones, fieldAt } from './exploration.ts';
-import cairn from '../../../assets/map/prop-slip-cairn.webp';
+import cairn from '../../../assets/map/prop-cairn.webp';
 import { sun } from '../../../assets/map/daylight/sun.ts';
 import { seasonalTile } from './hinterland.ts';
 import { hold, visibleWildlife } from './link.ts';
@@ -46,6 +46,26 @@ import { type Sheet, SHEETS } from './props.ts';
 import { footShade } from './walker.ts';
 
 type Image = Phaser.GameObjects.Image;
+// 無雪苔石上疊一截指路枝。兩種枝形各烘一張小圖，五處石堆共用。
+function branchStone(pic:HTMLImageElement, needles:boolean) {
+  const canvas=document.createElement('canvas');
+  canvas.width=80; canvas.height=96;
+  const g=canvas.getContext('2d')!;
+  g.drawImage(pic,10,13,60,82);
+  g.translate(24,25); g.rotate(-.35);
+  g.strokeStyle='#563c25'; g.lineWidth=3;
+  g.beginPath(); g.moveTo(0,0); g.lineTo(42,0); g.stroke();
+  for(let i=0;i<(needles ? 11 : 5);i++) {
+    const side=i%2?1:-1;
+    g.save(); g.translate(5+i*(needles?3.1:7),0); g.rotate(side*(i<4?.92:.61));
+    g.beginPath(); g.ellipse(8,0,needles?10:9,needles?2.3:5,0,0,2*Math.PI);
+    g.fillStyle=side>0?'#538238':'#8ab849'; g.fill();
+    g.strokeStyle='#28411e'; g.lineWidth=1.5; g.stroke();
+    if(!needles) {g.beginPath();g.moveTo(0,0);g.lineTo(14,0);g.strokeStyle='#c7d566';g.stroke();}
+    g.restore();
+  }
+  return canvas;
+}
 const S = SCALE, widths: Readonly<Record<string, number>> = scaleTable;
 /** 路邊故事的牌子 */
 export interface Tale { region: number; fork: number; title: string; done: boolean }
@@ -175,15 +195,15 @@ export class Country {
       this.fixtures.push({ key, url: roadFile(key), x: site.x, y: site.y, ...(/^r\d-/.test(key) ? { width: site.width } : {}), label: () => { const t = tale(); return t ? `${t.done ? '✓ ' : ''}${t.title}` : ''; } });
     }
     this.pitch();
-    // 與附近杉木共用一張原圖。王國圖上以樹冠高度表達相對量級，樹根跟地面起伏。
-    for(const {root:[x,y],size} of giants) if(!realm.fade(x,y)) {
-      this.fixtures.push({key:'taiwania', url:roadFile('taiwania'), x:x*S, y:y*S, width:size*.58,
+    // 與附近樹木共用一張原圖。王國圖上以樹冠高度表達相對量級，樹根跟地面起伏。
+    for(const {root:[x,y],size,key,aspect} of giants) if(!realm.fade(x,y)) {
+      this.fixtures.push({key, url:roadFile(key), x:x*S, y:y*S, width:size*aspect,
         way:{tall:size/PER_METER,foot:.97,inset:3,shade:.65,flatten:true}});
       for(const [dx,dy,h] of [[-81,7,34],[-61,11,19],[56,7,20],[86,2,38],[40,16,13]] as const)
         this.fixtures.push({key:'fern',url:roadFile('fern'),x:x*S+dx,y:y*S+dy,width:h,
           way:{tall:h/PER_METER,foot:.97,inset:1,shade:.73,flatten:true}});
     }
-    for (const [x,y] of guideStones(realm)) this.fixtures.push({key:'forest-cairn',url:cairn,x:x*S,y:y*S,
+    for (const {at:[x,y],key} of guideStones(realm)) this.fixtures.push({key:'forest-cairn-'+key,url:cairn,x:x*S,y:y*S,
       width:35, way:{tall:.95,foot:.96,inset:2,shade:.85,flatten:true}});
     for (const m of marks) if (m.view) this.fixtures.push({ key: `way-${m.id}`, url: m.view.url, x: m.view.at[0] * S, y: m.view.at[1] * S, way: waysideGround(m.id, m.view.tall) });
     for (const m of marks) { const sheet = m.sprite && SHEETS[m.sprite]; if (sheet) this.fixtures.push({ key: `mark-${m.sprite}`, url: sheet.url, x: m.at[0] * S, y: m.at[1] * S, sheet }); }
@@ -262,11 +282,11 @@ export class Country {
     if (gate && gate.at.x === this.realm.k.center.at[0]*S && gate.at.y === this.realm.k.center.at[1]*S)
       return atGate(x - gate.at.x, y - gate.at.y, w, h);
     // 借用地標取景，只改鏡頭，不設門或阻擋隊伍。到樹下時上移到看得見樹冠。
-    if (!gate) for (const {root:[a,b],size} of giants) {
+    if (!gate) for (const {root:[a,b],size,aspect} of giants) {
       const u=a*S, v=b*S;
       if (Math.abs(x-u)<440 && Math.hypot(x-u,y-v)<440) {
         const foot=v-this.relief.lift(u,v);
-        return framing(x,y,w,h,{at:{x:u,y:v},x:u,y:foot,width:size*.59,height:size});
+        return framing(x,y,w,h,{at:{x:u,y:v},x:u,y:foot,width:size*aspect,height:size});
       }
     }
     const frame = framing(x, y, w, h, gate);
@@ -500,6 +520,7 @@ export class Country {
         if (this.gone || !this.wanted.has(f)) return;
         if (!scene.textures.exists(id)) {
           if (f.way?.tall === null) fixedCanvas(scene.textures, id, boardOf(img));
+          else if (f.key.startsWith('forest-cairn-')) fixedCanvas(scene.textures,id,branchStone(img,f.key.endsWith('taiwania')));
           else scene.textures.addImage(id, img);
           this.own(id, true);
         }
@@ -531,7 +552,7 @@ export class Country {
         if (way?.flatten) item.shade.displayHeight = width * .22;
         parts.push(item.shade);
       }
-      if (f.key==='taiwania') this.shadows.track(img,'tree');
+      if (f.key==='taiwania' || f.key==='camphor' && way?.tall) this.shadows.track(img,'tree');
       else if (!field && reliefWeight(this.realm, f.x, f.y) > .1 && !way?.tall)
         this.shadows.track(img, f.resident ? 'folk' : img.displayHeight > 112 ? 'house' : 'verge');
       this.write(f, item);

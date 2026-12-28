@@ -33,6 +33,9 @@ test('對照沿用七處見聞和臺灣圖版，只顯示已讀的地景，不�
   }
   const render=(flags:string[])=>renderToStaticMarkup(createElement(FieldGuide,{head:null,flags}));
   const start=render([]), later=render(flags);
+  expect(render([lookedAt('field-trail-mist'),lookedAt('field-tree-pass')])).toContain('走訪線索 0／'+all.length);
+  expect(render([lookedAt('field-tree-mist')])).toContain('走訪線索 1／'+all.length);
+  expect(render([lookedAt('field-tree-mist'),lookedAt('roadside-10')])).toContain('走訪線索 1／'+all.length);
   expect(start).not.toContain('對照・');
   expect(later).toContain('走訪線索 0／'+all.length);
   for(const {place} of pairs.values())expect(later).toContain('對照・'+place.name);

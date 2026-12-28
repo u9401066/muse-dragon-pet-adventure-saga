@@ -1,5 +1,6 @@
 import type Phaser from 'phaser';
-import { sample, SCALE, type Realm } from '../../engine/realm.ts';
+import { roadPages, roadTraces } from '../realm.ts';
+import { Lines, sample, SCALE, type Realm } from '../../engine/realm.ts';
 import { riverNear } from '../../engine/landform/channel.ts';
 import { inCreek } from '../../engine/landform/streams.ts';
 import { habitatElevation } from '../../engine/landform/ecology.ts';
@@ -74,6 +75,13 @@ export function animalAt(r: Realm, x:number, y:number, t:number) {
   if (key && t < .68) return key === 'night-heron' ? shape(key,15,20) : shape(key,26,30);
 }
 
+// 以見聞原圖和痕跡實際位置留白。只在配地磚時查附近格子，包含後來才揭露的痕跡。
+let markers: Lines | undefined;
+export function nearMarker(x:number,y:number) {
+  markers??=new Lines([...roadPages.map(p=>p.art),...roadTraces.map(t=>t.at)].map(p=>[p,p]));
+  return !!markers.near(x,y,1.2);
+}
+
 type Member = Growth & { flock?: { seed:number; delay:number } };
 
 // 藍鵲在林緣結伴，小白鷺沿下游岸線分開覓食。以原落點取樣，讓隔磚也能排出同一群。
@@ -94,7 +102,7 @@ export function animalBand(r:Realm, host:Growth, clear:(x:number,y:number)=>bool
     const d = (magpie ? 40 : 52) + roll(130+i)*(magpie ? 24 : 12);
     const x = host.x + Math.cos(angle)*d, y = host.y + Math.sin(angle)*d;
     const u = x/SCALE, v = y/SCALE;
-    if (group.some(a=>Math.hypot(x-a.x,y-a.y)<36) || !clear(x,y)) continue;
+    if (group.some(a=>Math.hypot(x-a.x,y-a.y)<36) || !clear(x,y) || nearMarker(u,v)) continue;
     const g = r.ground(u,v);
     if ((g !== '.' && g !== 't') || r.verge(u,v,2)<1.1 || !r.dryLand(u,v,.6) || inCreek(u,v,.6)) continue;
     if (magpie) {

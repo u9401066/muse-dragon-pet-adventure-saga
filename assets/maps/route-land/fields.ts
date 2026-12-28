@@ -4,7 +4,7 @@ import { wheatBed } from '../../../src/ui/world/crops.ts';
 import { route } from './route.ts';
 
 type Brush = CanvasRenderingContext2D;
-interface Plot { x: number; y: number; rx: number; ry: number; seed: number; kind: 'coast' | 'rice' | 'tea' | 'wheat'; upland?: boolean }
+interface Plot { x: number; y: number; rx: number; ry: number; seed: number; kind: 'coast' | 'rice' | 'tea' | 'wheat'; upland?: boolean; place?: string }
 const { abs, min, max, hypot, floor, sin } = Math;
 const plots = new WeakMap<Realm, Plot[]>();
 
@@ -45,7 +45,7 @@ function farmland(realm: Realm): Plot[] {
             if (realm.verge(c, b + dy / SCALE, 6) <= (rx + 20) / SCALE) clear = false;
           if (clear) { center = c; break; }
         }
-        all.push({ x: center * SCALE, y: b * SCALE, rx, ry, seed: seed * s, kind });
+        all.push({ x: center * SCALE, y: b * SCALE, rx, ry, seed: seed * s, kind, place: branch===0?'castle-north':'castle-south' });
       }
     }
   }

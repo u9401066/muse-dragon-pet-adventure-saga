@@ -161,8 +161,8 @@ test('從本島走到離島，潮池與溼沙只留在海側，航線、海港�
     if(!spot) {routes++;continue;}
     const u=-Math.sin(angle)*spot.sea, v=Math.cos(angle)*spot.sea;
     expect(r.isLand(x-u*.55,y-v*.55)).toBeTrue();
-    expect(r.ground(x+u*1.4,y+v*1.4)).toBe('~');
-    expect(r.verge(x,y,5)).toBeGreaterThanOrEqual(4);
+    expect(spot.bay?['~','b']:['~']).toContain(r.ground(x+u*1.4,y+v*1.4));
+    expect(r.verge(x,y,5)).toBeGreaterThanOrEqual(spot.bay?1.4:4);
     expect(r.rivers.near(x,y,5)).toBeNull();
     expect(inCreek(x,y,4)).toBeFalse();
     if(spot.shelf===0)sand++;
@@ -234,7 +234,7 @@ test('手機視野下潮水漫過岩池、退回溼沙，陡岸進退較短，�
   });
   const sand=shore(870.83,1231.77),rock=shore(1065.08,390.63);
   expect(shore(601.6,805.05)).toHaveLength(0);
-  const dry=tideAt(7.5,0),wet=tideAt(13.5,0);
+  const dry=tideAt(12,0),wet=tideAt(18,0);
   expect(dry.stage).toBe('low');expect(wet.stage).toBe('high');
   const width=(slope:number)=>waterline(dry.level,slope)-waterline(wet.level,slope);
   expect(sand.some(s=>s.a.shelf===0)).toBeTrue();
@@ -248,8 +248,49 @@ test('手機視野下潮水漫過岩池、退回溼沙，陡岸進退較短，�
       const d=waterline(level,p.shelf)+2*p.seed;
       const x=(p.x+p.dx*d)/SCALE,y=(p.y+p.dy*d)/SCALE;
       expect(r.isLand(x,y)).toBeFalse();
-      expect(r.ground(x,y)).toBe('~');
+      if (r.ground(x,y)==='b') {
+        expect(p.x/SCALE).toBeGreaterThan(593.4);
+        expect(p.x/SCALE).toBeLessThan(597.8);
+        expect(p.y/SCALE).toBeGreaterThan(1115.2);
+        expect(p.y/SCALE).toBeLessThan(1119.9);
+      } else expect(r.ground(x,y)).toBe('~');
     }
+  }
+});
+
+import { fieldAt } from '../src/ui/world/exploration.ts';
+import { seaStops } from '../src/engine/ferry.ts';
+
+test('五年級退潮牌寫朔望正午最低。固定天色時不催人等潮水',()=>{
+  for(const phase of [0,.5]) {
+    expect(tideAt(12,phase).level).toBeCloseTo(0,6);
+    expect(tideAt(18,phase).level).toBeCloseTo(1,6);
+  }
+  const clock=new Sun();
+  clock.open(false);
+  expect(clock.advances(false)).toBeTrue();
+  expect(clock.advances(true)).toBeFalse();
+  clock.open(true);
+  expect(clock.advances(false)).toBeFalse();
+  clock.mode='real';
+  expect(clock.advances(true)).toBeTrue();
+  clock.mode='dusk';
+  expect(clock.advances(false)).toBeFalse();
+});
+
+test('三年級從三燈港南邊大道走到觀潮灣，潮線不碰碼頭與登船範圍',()=>{
+  const r=realm().retreat(0),x=590*SCALE,y=1116*SCALE;
+  const strips=tidalStrips(r,{x:x-195,y:y-422,right:x+195,bottom:y+422});
+  expect(fieldAt(r,590,1116,strips)).toBeUndefined();
+  for(let i=0;i<=10;i++) expect(['.','=']).toContain(r.ground(590+i*.2,1116+i*.14));
+  expect(fieldAt(r,592,1117.4,strips)).toMatch(/^field-beach-/);
+  const pier=seaStops(r)[0]!;
+  for(const {a,b} of strips)for(const p of [a,b])for(const level of [0,.5,1]) {
+    const d=waterline(level,p.shelf)+2*p.seed;
+    const u=p.x+p.dx*d,v=p.y+p.dy*d;
+    expect(r.isLand(u/SCALE,v/SCALE)).toBeFalse();
+    expect(Math.abs((u-pier.x)*Math.sin(pier.angle)-(v-pier.y)*Math.cos(pier.angle))).toBeGreaterThan(44);
+    expect(r.verge(u/SCALE,v/SCALE,3)).toBeGreaterThan(1);
   }
 });
 

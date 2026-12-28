@@ -1,5 +1,7 @@
 import { expect, test } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
+import { calendar } from '../src/ui/world/hinterland.ts';
+import { fieldWords } from '../src/ui/nature/field-notes.ts';
 import { visits } from '../assets/maps/ways070/visits.ts';
 
 /** 給台灣小學生讀的文字：不可以有簡體字、非台灣用語，異體字照教育部標準字（docs/style.md） */
@@ -32,7 +34,8 @@ test('遊戲文字與題庫都是臺灣的繁體中文', () => {
   const bad: string[] = [];
   // 路旁見聞的文字寫在程式檔裡，一樣要查
   const pages = files.map((f): [string, unknown] => [f, JSON.parse(readFileSync(`${root}/${f}`, 'utf8'))]);
-  for (const [f, page] of [...pages, ['src/content/路旁見聞', visits] as const]) {
+  for (const [f, page] of [...pages, ['src/content/路旁見聞', visits] as const,
+    ['src/content/四季農作', calendar] as const, ['src/content/田野觀察',fieldWords()] as const]) {
     // 出處欄會引古籍原字，孩子看不到，不檢查
     const text = JSON.stringify(page, (k, v: unknown) => (k === 'source' ? undefined : v));
     const near = (i: number) => text.slice(Math.max(0, i - 8), i + 10).replaceAll('\n', ' ');

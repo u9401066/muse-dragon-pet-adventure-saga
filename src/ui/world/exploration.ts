@@ -6,19 +6,40 @@ import { tideAt, type tidalStrips } from './tides.ts';
 
 // 路口取大道上的最近點。林道只留指引，不把這兩段野地加進驛馬或運糧路網。
 // 溫度及降雨由地形模型逐點複算，見 ecology.smoke.ts。野外不必載入整套高程運算。
-export const giants:readonly {id:string;name:string;root:Pt;start:Pt;toward:string;size:number;metres:number;rain:number}[] = [
-  { id:'mist', name:'七井東坡', root:[511,548], start:[504.69,558.3], toward:'東北', size:328, metres:1326, rain:1482 },
-  { id:'pass', name:'南嶺霧林', root:[310,1198], start:[291.09,1218.82], toward:'東北', size:360, metres:1016, rain:1785 },
-] as const;
+export const giants: readonly {
+  id:'mist'|'pass'; name:string; root:Pt; start:Pt; toward:string; key:'taiwania'|'camphor';
+  size:number; aspect:number; metres:number; rain:number;
+}[] = [
+  { id:'mist', name:'七井東坡', root:[512,542], start:[503.2,557.4], toward:'東北', key:'taiwania', size:328, aspect:249/424, metres:1555, rain:1567 },
+  { id:'pass', name:'南嶺霧林', root:[310,1198], start:[291.09,1218.82], toward:'東北', key:'camphor', size:304, aspect:324/316, metres:1016, rain:1785 },
+];
+
+// 同一份座標供立牌、散景留白與互動使用。林口第一堆退到路肩外，最後一堆不壓樹根。
+const stones=giants.flatMap(({id,key,root:[a,b],start:[u,v]})=>{
+  const d=Math.hypot(a-u,b-v);
+  return Array.from({length:5},(_,j)=>{
+    const t=(3+j*(d-6.6)/4)/d;
+    return {id,key,at:[u+t*(a-u),v+t*(b-v)] as Pt};
+  });
+});
 
 export function forestClue(x:number,y:number) {
-  for (const {id,root:[a,b],start:[u,v]} of giants) {
+  for (const {id,root:[a,b]} of giants) {
     if (Math.abs(a-x)>32 || Math.abs(b-y)>32) continue;
-    if (Math.hypot(x-a,y-b)<3.1) return 'field-tree-'+id;
-    const dx=a-u,dy=b-v;
-    const t=Math.min(1,Math.max(0,((x-u)*dx+(y-v)*dy)/(dx*dx+dy*dy)));
-    if (Math.hypot(x-u-dx*t,y-v-dy*t)<3.4) return 'field-trail-'+id;
+    if (Math.hypot(x-a,y-b)<2.05) return 'field-tree-'+id;
+    for(const stone of stones)
+      if(stone.id===id && Math.hypot(x-stone.at[0],y-stone.at[1])<1.2) return 'field-trail-'+id;
   }
+}
+
+// 只在兩條林徑附近算間距，大樹背後四格與左右各三格保留樹冠，前面也留出視線。
+export function trailClearing(X:number,Y:number,size:number) {
+  return giants.some(({root:[u,v]})=>Math.abs(u*S-X-size/2)<size/2+32*S && Math.abs(v*S-Y-size/2)<size/2+32*S);
+}
+export function clearOfTrees(x:number,y:number,h:number,key:string) {
+  const u=x/S,v=y/S;
+  if (h>=52 && giants.some(({root:[a,b]})=>Math.abs(u-a)<3 && v>b-4 && v<b+Math.max(3,h/S))) return false;
+  return !(/rock|basalt|crag/.test(key) || h>=52) || !stones.some(({at:[a,b]})=>Math.hypot(u-a,v-b)<1.5);
 }
 
 // 取腳下最近的那一段實際潮線。港口、碼頭與沒有潮動畫的海岸不出現提示。
@@ -41,7 +62,7 @@ export function fieldAt(r:Realm,x:number,y:number,strips:ReturnType<typeof tidal
   if(clue)return clue;
   if(g==='=')return;
   const farm=farmAt(r,x,y,sun.term);
-  if (farm) return 'field-farm-'+farm.at.map(n=>Math.round(n*100)).join('-')+'-'+(sun.term??'first');
+  if (farm) return farm.id;
   if (strips.length) {
     const tide=nearbyTide(strips,x,y);
     if(tide)return tide;
@@ -52,15 +73,6 @@ export function fieldAt(r:Realm,x:number,y:number,strips:ReturnType<typeof tidal
   }
 }
 
-// 每段路的石堆相距約一個手機畫面，最後一堆停在老樹根前。依地面座標繪製，沒有碰撞。
 export function guideStones(r:Realm) {
-  const stones:Pt[]=[];
-  for(const {root:[a,b],start:[u,v]} of giants) {
-    const first=3/Math.hypot(a-u,b-v);
-    for(let j=0;j<5;j++) {
-      const t=first+j*(.84-first)/4, x=u+t*(a-u),y=v+t*(b-v);
-      if(r.verge(x,y,3)>.6 && r.dryLand(x,y,.5))stones.push([x,y]);
-    }
-  }
-  return stones;
+  return stones.filter(({at:[x,y]})=>r.verge(x,y,3)>.6 && r.dryLand(x,y,.5));
 }

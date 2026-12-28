@@ -61,7 +61,7 @@ export function PlaceFinder({progress,shown,at,name,initial,jump}:{
       <p>{place.note}</p>
       {place.id.startsWith('field:') && place.profile && <details>
         <summary>從大道爬到樹下</summary>
-        <p>圖從左邊的大道開始，經過中間的撞月樹，再往山裡量一樣遠。哪一段比較陡？</p>
+        <p>圖從左邊的大道開始。過了大樹，再往前量一樣遠。哪一段比較陡？</p>
         <AtlasProfile place={place}/>
       </details>}
       {place.answer && <details><summary>沿著水溝走</summary><p>{place.answer}</p></details>}
