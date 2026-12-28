@@ -231,14 +231,18 @@ export class World {
   get kingdomScene(): KingdomScene { return this.game.scene.getScene('kingdom') as KingdomScene; }
   get battleScene(): BattleScene { return this.game.scene.getScene('battle') as BattleScene; }
 
+  /**
+   * 先收掉舊場景，才叫醒停住的迴圈。Phaser 一醒來就當場多跑一格：舊的大地圖要是還開著，會把人的位置報回原地，
+   * 搭驛馬、落敗回城剛改好的位置就被蓋掉了。這一格沒有場景，在同一段工作裡就會換上新的，看不到空白。
+   */
+  private strike(): void { for (const k of ['kingdom', 'zone', 'battle']) this.game.scene.stop(k); this.stir(); }
   private only(key: 'kingdom' | 'zone', data: object): void {
-    this.stir(); this.drew = still();
+    this.strike(); this.drew = still();
     this.battleImages.cancel();
     if (key === 'kingdom') this.zoneScene.forget(); else this.kingdomScene.forget();
     this.place = key;
     if (key === 'kingdom') this.towns.plan([]);
     this.releasePrevious();
-    for (const k of ['kingdom', 'zone', 'battle']) if (k !== key) this.game.scene.stop(k);
     this.game.scene.start(key, { ...data, dpr: this.dpr, still: this.drew });
     // 第一格畫好才掀開。介面在換場的同一刻就換好了（useTravel.ts 的 cross）
     this.game.events.once('postrender', () => this.veil.lift());
@@ -253,7 +257,7 @@ export class World {
     this.only('zone', data);
   }
   /** 走長路時地圖收起來；長路有自己的畫布（src/ui/road/） */
-  rest(): void { this.stir(); this.veil.lift(); this.battleImages.cancel(); this.zoneScene.forget(); this.kingdomScene.forget(); this.place = null; this.towns.plan([]); this.releasePrevious(); for (const k of ['kingdom', 'zone', 'battle']) this.game.scene.stop(k); }
+  rest(): void { this.strike(); this.veil.lift(); this.battleImages.cancel(); this.zoneScene.forget(); this.kingdomScene.forget(); this.place = null; this.towns.plan([]); this.releasePrevious(); }
   /** 戰鬥時地圖只是睡著，結束後回到原地 */
   async battle(data: Rest<BattleInit>): Promise<boolean> {
     const ready = await this.battleImages.prepare(data, {

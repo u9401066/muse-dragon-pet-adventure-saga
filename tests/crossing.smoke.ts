@@ -127,6 +127,64 @@ test('出城：舊畫面先停住，快備好才蓋遮幕，蓋住了才換場�
   expect(log.at(-1)).toBe('掀開');
 });
 
+/** 真的換場規則、真的午睡、真的事件；迴圈照 Phaser 的規矩：醒來當場多跑一格，大地圖每 140 毫秒回報一次位置 */
+async function coach() {
+  const { World } = await import('../src/ui/world/index.ts'), { Nap } = await import('../src/ui/world/nap.ts'), { emit, on } = await import('../src/ui/world/link.ts');
+  const HERE: [number, number] = [590, 1106.6], active = new Set(['kingdom']), after: (() => void)[] = [], at = { current: HERE };
+  let stood = HERE, awake = true, due = false, frames = 0;
+  const frame = () => {
+    frames++;
+    if (active.has('kingdom') && due) emit('travel', { lat: 0, lon: 0, terrain: '大道', at: stood } as never);
+    for (const f of after.splice(0)) f();
+  };
+  const loop = { get running() { return awake; }, resetDelta() {}, sleep: () => { awake = false; due = true; }, wake: () => { awake = true; frame(); } };
+  const off = on('travel', (t) => { at.current = t.at; }), { veil } = cloth(), blank = { forget() {} };
+  const scenes: Record<string, unknown> = {
+    kingdom: { ...blank, floor: async () => {}, ahead: async () => {}, hang: async () => {} },
+    zone: { ...blank, prepareFloor: async () => {}, finishAhead: async () => {}, adorn: async () => {}, horizon: async () => {} },
+  };
+  const w = Object.assign(Object.create(World.prototype), {
+    dpr: 1, place: 'kingdom', veil, nap: new Nap(loop, () => active.has('battle')), battleImages: { cancel() {} }, towns: new TownSheets(), lists: new Map(), party: async () => {}, faces: async () => {}, sheets: async () => {},
+    game: {
+      textures: shelf(), loop, events: { once: (_: string, f: () => void) => after.push(f) },
+      scene: {
+        getScene: (k: string) => scenes[k], isActive: (k: string) => active.has(k), isSleeping: () => false, stop: (k: string) => active.delete(k), wake: (k: string) => active.add(k),
+        start: (k: string, d: { at: [number, number] }) => { active.add(k); if (k === 'kingdom') stood = d.at; },
+      },
+    },
+  }) as { prepare(s: string[], z: Zone, now: object): Promise<void>; approach(d: object): Promise<void>; kingdom(d: object): void; zone(d: object): void; endBattle(): void };
+  return { w, at, active, veil, off, frame, asleep: () => !awake, frames: () => frames, fight: () => { active.delete('kingdom'); active.add('battle'); } };
+}
+
+test.each([['搭驛馬', false], ['野外落敗回城', true]] as const)('%s：迴圈停著、舊大地圖正好要回報時換場，位置仍是新城外', async (_, fought) => {
+  const c = await coach(), GATE: [number, number] = [600, 802.4];
+  try {
+    if (fought) { c.fight(); c.w.endBattle(); }
+    await c.w.prepare(['camphor'], other, { map: other });
+    expect(c.asleep()).toBe(true);
+    // 和 useTravel.ts 的 ride、useBattle.ts 的 retreat 一樣：先改位置，再換場
+    c.at.current = GATE; c.w.zone({ zone: other });
+    c.frame(); c.frame();
+    expect(c.at.current).toEqual(GATE);
+    expect([...c.active]).toEqual(['zone']);
+    expect(c.asleep()).toBe(false);
+    expect(c.veil.down).toBe(false);
+  } finally { c.off(); }
+});
+
+test('在大道上用物品回家：從大地圖換到大地圖，也不會寫回原地', async () => {
+  const c = await coach(), HOME: [number, number] = [575, 635];
+  try {
+    await c.w.approach({ at: HOME });
+    expect(c.asleep()).toBe(true);
+    c.at.current = HOME; c.w.kingdom({ at: HOME });
+    expect(c.at.current).toEqual(HOME);
+    c.frame();
+    expect(c.at.current).toEqual(HOME);
+    expect([...c.active]).toEqual(['kingdom']);
+  } finally { c.off(); }
+});
+
 test('第一次出城：地面先畫；樹石還在下載時，舊畫面接著動，也不先蓋黑', async () => {
   const { w, log, veil } = await world('zone');
   let come = () => {};
