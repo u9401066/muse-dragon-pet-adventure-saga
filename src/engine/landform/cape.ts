@@ -72,6 +72,12 @@ export function promontory(coast:Pt[]){
 // 會把路塔大道旁的淺窪地封住。沿低地留一道緩降的洩水槽，接到原有海岸坡。
 // 只削低，兩側以半公尺寬的高差圓順接回原坡，不移道路、不強制指定排水終點。
 function lowland(x:number,y:number,z:number) {
+  // 西南側支谷經過原有的沿路見聞，往東與主槽相接。先讓水有自然出口，維持見聞的位置。
+  if(x>966 && x<1009 && y>1136 && y<1184) {
+    const v=x-991.5, slope=y-1164.5+.11*v+.022*v*v;
+    const branch=z-(21.84-.105*v+.13*slope*slope);
+    if(branch>-.5)z-=(branch>=.5?branch:(branch+.5)**2/2)*ease((x-966)/10)*ease((1009-x)/6)*ease((12-Math.abs(slope))/4);
+  }
   if(x<=975 || x>=1084 || y<1120 || y>1214) return z;
   const u=x-995;
   const axis=1156+.52*u+1.6*Math.sin(u/7);
