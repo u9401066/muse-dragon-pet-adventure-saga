@@ -1,10 +1,10 @@
 {
- "version": "0.7.4",
- "commit": "23715af4fbd6cd421ca848270924eed673bea5c2",
+ "version": "0.7.5",
+ "commit": "44c43d89b062ddeb24199a9bbb577aa6adc752b1",
  "dirty": false,
  "files": [
   "game-6swvtjtd.css",
-  "game-81haa3ba.js",
+  "game-xxvx1wwq.js",
   "img/black-game-2j0yqe9.woff2",
   "img/blank-game-2psfce1.woff2",
   "img/brush-game-3oz76gw.woff2",
@@ -66,15 +66,15 @@
   "packs/tide-tower-303bc50.json",
   "packs/tower-square-2h1nir9.json",
   "packs/turnback-reef-5o26xei.json",
-  "part-8bmjygrm.js",
-  "part-bkwh63p9.js",
-  "part-bs141k59.js",
-  "part-fzxnxecz.js",
-  "part-gk20sg04.js",
-  "part-gnnm4hdk.js",
-  "part-gwq7g4f5.js",
-  "part-mn59be25.js",
-  "part-pad42sbv.js",
-  "part-ppha37a1.js"
+  "part-4pvs9mrg.js",
+  "part-5bm38pst.js",
+  "part-9z5z6nw8.js",
+  "part-c0twhh0p.js",
+  "part-pt0r6wkt.js",
+  "part-pvjby83z.js",
+  "part-pzc28zm6.js",
+  "part-w5xx4rng.js",
+  "part-w8wsd833.js",
+  "part-wnzj1985.js"
  ]
 }
