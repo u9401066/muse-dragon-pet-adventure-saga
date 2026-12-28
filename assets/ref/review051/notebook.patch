@@ -1,0 +1,15 @@
+diff --git a/src/content/story/ch-g0-last-line.json b/src/content/story/ch-g0-last-line.json
+index 41841c75..acf1f931 100644
+--- a/src/content/story/ch-g0-last-line.json
++++ b/src/content/story/ch-g0-last-line.json
+@@ -371,8 +371,8 @@
+     },
+     "b12": {
+       "type": "narration",
+-      "text": "希爾薇從自己的披風剪下一角，縫成一件小斗篷，給小龍披上。她又送你一本空白的《旅人手札》，讓你把路上的事記下來。第一頁上已經有人寫了一句話：「錯了，就寫下來。」",
+-      "en": "She cuts a piece from her cape and makes a small one for the dragon. Then she gives you a notebook.",
++      "text": "希爾薇剪下披風的一角，縫了件小斗篷，給小龍披上。她遞給你一本《旅人手札》，讓你記下路上的事。\n\n你翻開第一頁，上面只有一句話。\n\n「錯了，就寫下來。」\n\n「下」字的那一點拖著一條長長的尾巴，差點勾到旁邊的「來」。\n\n你指著那條小尾巴問：「這是誰寫的？」\n\n希爾薇把手札湊近了些。「哪裡有字？」",
++      "en": "Sylvie makes the little dragon a cape from a corner of her own. She gives you a journal for your trip. On the first page, someone has written, “If you make a mistake, write it down.” One dot has a long tail. It almost touches the next word. You point to it. “Who wrote this?” Sylvie takes a closer look. “Where do you see writing?”",
+       "next": "b13"
+     },
+     "b13": {
