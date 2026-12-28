@@ -1356,93 +1356,93 @@
 | `ref/npc-st-thousand-steps.webp` | 王國小站，千階田，插秧的老農設定圖 | 1600×1000 WebP | 291608 | `1dbda4b0e837f17eb3fe97707dffc4dd0613bc1b911caf0776fa0a4d24a5ae59` | ImageGen 原創、Sharp 排版，1.67 公尺，附希爾薇一點六公尺等比剪影、隨身物與色票 |
 | `portraits/st-thousand-steps-neutral.webp` | 王國小站，千階田，插秧的老農平常半身立繪 | 614×1024 WebP，透明背景 | 193896 | `a59cfaf274db127409e6e81e6c798fbb5b7c684fab91602255372dc21de5ce84` | ImageGen 原創、Sharp 排版，1.67 公尺，與正面立牌同一份原稿 |
 | `map/npc-st-thousand-steps.webp` | 王國小站，千階田，插秧的老農地圖正面立牌 | 512×768 WebP，透明背景 | 14604 | `80a9a5bcb337d9f8640178f12a88dd88d000508ef5b98ab06641de25ba3d6ade` | ImageGen 原創、Sharp 排版，1.67 公尺，腳底 722 像素，每公尺 128 像素 |
-| `ref/npc-st-switchback.webp` | 王國小站，之字坡，礦車駕車人設定圖 | 1600×1000 WebP | 281654 | `32a009e959e93e9fb458709c5c785301c3885f7006e27db8810e2c16f5baeb47` | ImageGen 原創、Sharp 排版，1.71 公尺，附希爾薇一點六公尺等比剪影、隨身物與色票 |
-| `portraits/st-switchback-neutral.webp` | 王國小站，之字坡，礦車駕車人平常半身立繪 | 765×1024 WebP，透明背景 | 182924 | `c1679159de773cfc1e290f4194335bfc3312ad65498adcc20e3e5e114a23d7ac` | ImageGen 原創、Sharp 排版，1.71 公尺，與正面立牌同一份原稿 |
-| `map/npc-st-switchback.webp` | 王國小站，之字坡，礦車駕車人地圖正面立牌 | 512×768 WebP，透明背景 | 15292 | `5690bf326995412fe21c21cfe5355cea1b844719711a93ec3c5680bc0b734eb7` | ImageGen 原創、Sharp 排版，1.71 公尺，腳底 722 像素，每公尺 128 像素 |
+| `ref/npc-st-switchback.webp` | 小站的亨利，全身與半身對照 | 1600×1000 WebP | 127768 | `b5197103b09bed4945f69591fd42fb054100eecb8d56647ba46458b2b66d05a5` | 本作原創，ImageGen、ImageMagick |
+| `portraits/st-switchback-neutral.webp` | 小站的亨利，對話半身像 | 765×1024 WebP，透明背景 | 199608 | `dac88ba237f633709318c3ceb6e1d5b56856071df4fde16037454a4e1886d841` | 本作原創，ImageGen、ImageMagick |
+| `map/npc-st-switchback.webp` | 小站的亨利，正向立牌 | 512×768 WebP，透明背景 | 12502 | `0c49bb83f1590329c12992d3e1093b313db66f99e2784c3e31c41fe1fd2ffe15` | 本作原創，ImageGen、ImageMagick |
 | `ref/npc-st-smoking-vale.webp` | 王國小站，冒煙谷，採硫礦工設定圖 | 1600×1000 WebP | 301894 | `993602f17548bf4c44ee2be588c6cfaa223b2392a057272b9b138cdb2f58c443` | ImageGen 原創、Sharp 排版，1.77 公尺，附希爾薇一點六公尺等比剪影、隨身物與色票 |
 | `portraits/st-smoking-vale-neutral.webp` | 王國小站，冒煙谷，採硫礦工平常半身立繪 | 722×1024 WebP，透明背景 | 198388 | `11a1cdbc96ffb32d4106e32620cd91db5c32cc5c5d9a6c2ed4e7d8e421c597d7` | ImageGen 原創、Sharp 排版，1.77 公尺，與正面立牌同一份原稿 |
 | `map/npc-st-smoking-vale.webp` | 王國小站，冒煙谷，採硫礦工地圖正面立牌 | 512×768 WebP，透明背景 | 16498 | `84fd810014b3a186042c3534291432ba899af11ae32bd5b24f6861a9a3cac7ae` | ImageGen 原創、Sharp 排版，1.77 公尺，腳底 722 像素，每公尺 128 像素 |
-| `ref/npc-st-swaying-bridge.webp` | 王國小站，搖橋村，過橋計步的孩子設定圖 | 1600×1000 WebP | 269854 | `c7c1cb221063d11d8062137c6e317415d95213f682d632e1eb681ad2e78ad70c` | ImageGen 原創、Sharp 排版，1.43 公尺，附希爾薇一點六公尺等比剪影、隨身物與色票 |
-| `portraits/st-swaying-bridge-neutral.webp` | 王國小站，搖橋村，過橋計步的孩子平常半身立繪 | 676×1024 WebP，透明背景 | 163826 | `033f2578b448845ad0ebaed363fd6ba0addf3763539b5f7f3c4360034fa40592` | ImageGen 原創、Sharp 排版，1.43 公尺，與正面立牌同一份原稿 |
-| `map/npc-st-swaying-bridge.webp` | 王國小站，搖橋村，過橋計步的孩子地圖正面立牌 | 512×768 WebP，透明背景 | 11134 | `8ff67604a088d265d734353bcf4cae5eaeb26a1f1392ddc927c26f65f09012ee` | ImageGen 原創、Sharp 排版，1.43 公尺，腳底 722 像素，每公尺 128 像素 |
+| `ref/npc-st-swaying-bridge.webp` | 小站的佐伊，全身與半身對照 | 1600×1000 WebP | 126434 | `6f9337f9c639e2d60ea95c428d01cafc653f1e9cd319cc43d18b6e8bbefa225d` | 本作原創，ImageGen、ImageMagick |
+| `portraits/st-swaying-bridge-neutral.webp` | 小站的佐伊，對話半身像 | 676×1024 WebP，透明背景 | 178510 | `f95d7859eda5b2c22867b8b28ce2cc07dd926670870b654e600e39d5b9adc012` | 本作原創，ImageGen、ImageMagick |
+| `map/npc-st-swaying-bridge.webp` | 小站的佐伊，正向立牌 | 512×768 WebP，透明背景 | 8798 | `ec63a594385a00b8030a2e64e6f3336cbd0569a2f9318fc5d06afaed8aa28bc2` | 本作原創，ImageGen、ImageMagick |
 | `ref/npc-st-seashell-pass.webp` | 王國小站，貝殼山口，貝殼石匠設定圖 | 1600×1000 WebP | 293962 | `e9063b728ae66dfab5e44117b992e33519ab2658a4f3b108880a5507031dd5b4` | ImageGen 原創、Sharp 排版，1.75 公尺，附希爾薇一點六公尺等比剪影、隨身物與色票 |
 | `portraits/st-seashell-pass-neutral.webp` | 王國小站，貝殼山口，貝殼石匠平常半身立繪 | 742×1024 WebP，透明背景 | 192780 | `19dec6329c341f902b49dde8aaabb835c2d15117dec8fc48b45ac7dc446f7349` | ImageGen 原創、Sharp 排版，1.75 公尺，與正面立牌同一份原稿 |
 | `map/npc-st-seashell-pass.webp` | 王國小站，貝殼山口，貝殼石匠地圖正面立牌 | 512×768 WebP，透明背景 | 16294 | `7919ea63b05a3006c64b81e40c2eb32827aafaeb0e951ba25ac7dc4f63c0ec1d` | ImageGen 原創、Sharp 排版，1.75 公尺，腳底 722 像素，每公尺 128 像素 |
-| `ref/npc-st-cloud-sea-hut.webp` | 王國小站，雲海小屋，山屋看守人設定圖 | 1600×1000 WebP | 287808 | `f1bc8ae46e93c978c90b2c159abbfcb113e61945cfb1589d1dd5b18be3b8d57b` | ImageGen 原創、Sharp 排版，1.69 公尺，附希爾薇一點六公尺等比剪影、隨身物與色票 |
-| `portraits/st-cloud-sea-hut-neutral.webp` | 王國小站，雲海小屋，山屋看守人平常半身立繪 | 735×1024 WebP，透明背景 | 193780 | `348a8266063fe275200c33f3fb49a23fcf1faa3dd82b454f7da0633b1e0d2103` | ImageGen 原創、Sharp 排版，1.69 公尺，與正面立牌同一份原稿 |
-| `map/npc-st-cloud-sea-hut.webp` | 王國小站，雲海小屋，山屋看守人地圖正面立牌 | 512×768 WebP，透明背景 | 14554 | `b537d1772de8cd91d4e44871dfcb13001ce79cd5a6e57526449fb3242ca29ef4` | ImageGen 原創、Sharp 排版，1.69 公尺，腳底 722 像素，每公尺 128 像素 |
+| `ref/npc-st-cloud-sea-hut.webp` | 小站的艾伯特，全身與半身對照 | 1600×1000 WebP | 124884 | `e276ba7e9a767149f39993fc1ba5925cfc636f3f83ecb0712322a739903178eb` | 本作原創，ImageGen、ImageMagick |
+| `portraits/st-cloud-sea-hut-neutral.webp` | 小站的艾伯特，對話半身像 | 735×1024 WebP，透明背景 | 165614 | `3b028caed4c336a159c853f2d6627626cf051bbb6e766656663818182e2ea476` | 本作原創，ImageGen、ImageMagick |
+| `map/npc-st-cloud-sea-hut.webp` | 小站的艾伯特，正向立牌 | 512×768 WebP，透明背景 | 11398 | `dbf8df1b3a67b7c024812c71ff83fe1ffe35742f9e9fb3caf426423d28c93382` | 本作原創，ImageGen、ImageMagick |
 | `ref/npc-st-flower-carts.webp` | 王國小站，花車營地，養蜂人設定圖 | 1600×1000 WebP | 319474 | `a7c90b4e8ff9b68040959bf34f7fdd3a20b3156d1bd36c658af39139a41c2cab` | ImageGen 原創、Sharp 排版，1.72 公尺，附希爾薇一點六公尺等比剪影、隨身物與色票 |
 | `portraits/st-flower-carts-neutral.webp` | 王國小站，花車營地，養蜂人平常半身立繪 | 689×1024 WebP，透明背景 | 227386 | `ce98b903fc4803c9605fdbd0a14de5093c9c6e21589140f93974e6b639932780` | ImageGen 原創、Sharp 排版，1.72 公尺，與正面立牌同一份原稿 |
 | `map/npc-st-flower-carts.webp` | 王國小站，花車營地，養蜂人地圖正面立牌 | 512×768 WebP，透明背景 | 15548 | `f92cf4fca5085a8d6971d7339b9168c0ef3b0b0c45336fd72f3e966f42eebce3` | ImageGen 原創、Sharp 排版，1.72 公尺，腳底 722 像素，每公尺 128 像素 |
 | `ref/npc-st-jelly-well.webp` | 王國小站，涼凍井，搓籽的老婆婆設定圖 | 1600×1000 WebP | 292686 | `6349484f66e0e3cc13fcdc951cb2ccc37cc428ca904c67ee0751614ac413a66b` | ImageGen 原創、Sharp 排版，1.51 公尺，附希爾薇一點六公尺等比剪影、隨身物與色票 |
 | `portraits/st-jelly-well-neutral.webp` | 王國小站，涼凍井，搓籽的老婆婆平常半身立繪 | 599×1024 WebP，透明背景 | 181340 | `d24372977c633f125c530442b179012a2371d6bedb4707ef692cc14e9c0649ce` | ImageGen 原創、Sharp 排版，1.51 公尺，與正面立牌同一份原稿 |
 | `map/npc-st-jelly-well.webp` | 王國小站，涼凍井，搓籽的老婆婆地圖正面立牌 | 512×768 WebP，透明背景 | 12358 | `52df5f5b6a12f9fb36458a1aadedf9da38d7fdb222f5c0c673b23e718833354a` | ImageGen 原創、Sharp 排版，1.51 公尺，腳底 722 像素，每公尺 128 像素 |
-| `ref/npc-st-green-bamboo.webp` | 王國小站，青竹渡，竹編匠設定圖 | 1600×1000 WebP | 285056 | `bf3af2116563a41c9022ddb4d565371dfb1509aaeeb8504a211e9b4824a2d33d` | ImageGen 原創、Sharp 排版，1.74 公尺，附希爾薇一點六公尺等比剪影、隨身物與色票 |
-| `portraits/st-green-bamboo-neutral.webp` | 王國小站，青竹渡，竹編匠平常半身立繪 | 706×1024 WebP，透明背景 | 166030 | `db27543afe28ab3427f5f67ecc952debfb43f215845e217f1e2ccfab4e713966` | ImageGen 原創、Sharp 排版，1.74 公尺，與正面立牌同一份原稿 |
-| `map/npc-st-green-bamboo.webp` | 王國小站，青竹渡，竹編匠地圖正面立牌 | 512×768 WebP，透明背景 | 14508 | `7888e71573b3be4798895c15216f29dd49ce5d1675793d2552ea11352dad49f6` | ImageGen 原創、Sharp 排版，1.74 公尺，腳底 722 像素，每公尺 128 像素 |
-| `ref/npc-st-oldest-tree.webp` | 王國小站，杉王驛，守林人設定圖 | 1600×1000 WebP | 284414 | `2f11e9bda4da4863c76f9997b30d71efa4631f2174e820a700eb457a9b12d57c` | ImageGen 原創、Sharp 排版，1.81 公尺，附希爾薇一點六公尺等比剪影、隨身物與色票 |
-| `portraits/st-oldest-tree-neutral.webp` | 王國小站，杉王驛，守林人平常半身立繪 | 716×1024 WebP，透明背景 | 163770 | `1ddae310779410f37d86773576eac7634d58fb3bbd979c9cab712e24c2e82ee6` | ImageGen 原創、Sharp 排版，1.81 公尺，與正面立牌同一份原稿 |
-| `map/npc-st-oldest-tree.webp` | 王國小站，杉王驛，守林人地圖正面立牌 | 512×768 WebP，透明背景 | 16170 | `e07708cc1d4f1fe45098433f54cd9223128a74fee0d649217c9adba2de213be0` | ImageGen 原創、Sharp 排版，1.81 公尺，腳底 722 像素，每公尺 128 像素 |
-| `ref/npc-st-covered-walk.webp` | 王國小站，雨廊街，信差設定圖 | 1600×1000 WebP | 277946 | `0fe8b68243fb49262718292541a978b51001b4a2cb43ccd4b9b59295ed83543e` | ImageGen 原創、Sharp 排版，1.64 公尺，附希爾薇一點六公尺等比剪影、隨身物與色票 |
-| `portraits/st-covered-walk-neutral.webp` | 王國小站，雨廊街，信差平常半身立繪 | 783×1024 WebP，透明背景 | 171586 | `08a8746eda1a9efe7097fe3ebb84069c8b89da6e7c7c737ade756a5ce2e87427` | ImageGen 原創、Sharp 排版，1.64 公尺，與正面立牌同一份原稿 |
-| `map/npc-st-covered-walk.webp` | 王國小站，雨廊街，信差地圖正面立牌 | 512×768 WebP，透明背景 | 14214 | `5dab0e736071ead87d4ae2b934f097c7885cbf6e003b852df03bf2cf7c2f6da3` | ImageGen 原創、Sharp 排版，1.64 公尺，腳底 722 像素，每公尺 128 像素 |
+| `ref/npc-st-green-bamboo.webp` | 小站的威瑪，全身與半身對照 | 1600×1000 WebP | 133456 | `1639e9fbc3aae1d93424384f09ff8557b9c9ddae5fa87e8176f0dd3cabe755cc` | 本作原創，ImageGen、ImageMagick |
+| `portraits/st-green-bamboo-neutral.webp` | 小站的威瑪，對話半身像 | 706×1024 WebP，透明背景 | 184886 | `910f15774e39957bf828005c889056b13fd7b90293ca92721a830d963ec44541` | 本作原創，ImageGen、ImageMagick |
+| `map/npc-st-green-bamboo.webp` | 小站的威瑪，正向立牌 | 512×768 WebP，透明背景 | 12394 | `e4d0e0bb90d04770cae089425984cea8fdd79de3e7adcc5417acec9ce00f1e11` | 本作原創，ImageGen、ImageMagick |
+| `ref/npc-st-oldest-tree.webp` | 小站的凱特，全身與半身對照 | 1600×1000 WebP | 135966 | `4510a8f28b74634cdb7065578677325496129ccf85f848c5614d48fdfd44c976` | 本作原創，ImageGen、ImageMagick |
+| `portraits/st-oldest-tree-neutral.webp` | 小站的凱特，對話半身像 | 716×1024 WebP，透明背景 | 183648 | `cea81f0d667df9d3e40035a1af48cd4fb736a19fab32ad799f6d6d1801804763` | 本作原創，ImageGen、ImageMagick |
+| `map/npc-st-oldest-tree.webp` | 小站的凱特，正向立牌 | 512×768 WebP，透明背景 | 12380 | `3d2ad853bb9f1f6ff12e4c21b07dac68f416b03248999b336a0450744de0eb23` | 本作原創，ImageGen、ImageMagick |
+| `ref/npc-st-covered-walk.webp` | 小站的裘德，全身與半身對照 | 1600×1000 WebP | 111222 | `478aa94a26a3ecef5de8122eb09b318c33362258fcafc68565aa661d51b2ea84` | 本作原創，ImageGen、ImageMagick |
+| `portraits/st-covered-walk-neutral.webp` | 小站的裘德，對話半身像 | 783×1024 WebP，透明背景 | 148984 | `5d81a86a606225f2b9f35bee94e3b8dd4177c76f1b70904c3d9938bc4d341307` | 本作原創，ImageGen、ImageMagick |
+| `map/npc-st-covered-walk.webp` | 小站的裘德，正向立牌 | 512×768 WebP，透明背景 | 9818 | `e5f52488d22eba53653279477b7bce227ed83f608e963320b3a55efb5b500bf6` | 本作原創，ImageGen、ImageMagick |
 | `ref/npc-st-persimmon-racks.webp` | 王國小站，曬柿場，曬柿人家設定圖 | 1600×1000 WebP | 288908 | `2d9c81ec8cf7cbb5a47ef4b28624a2b120d621f1d4f2d3e5ffbe089cc7033245` | ImageGen 原創、Sharp 排版，1.72 公尺，附希爾薇一點六公尺等比剪影、隨身物與色票 |
 | `portraits/st-persimmon-racks-neutral.webp` | 王國小站，曬柿場，曬柿人家平常半身立繪 | 709×1024 WebP，透明背景 | 174296 | `eb18d596b58500270027081110a3ba9980464a0de23a8fda7dc288872dae4981` | ImageGen 原創、Sharp 排版，1.72 公尺，與正面立牌同一份原稿 |
 | `map/npc-st-persimmon-racks.webp` | 王國小站，曬柿場，曬柿人家地圖正面立牌 | 512×768 WebP，透明背景 | 14854 | `d84a06a3d8bcac99b1c8b57ad7afb9a87fa9fd1313afabc2499ad21a197aeda3` | ImageGen 原創、Sharp 排版，1.72 公尺，腳底 722 像素，每公尺 128 像素 |
-| `ref/npc-st-walled-garden.webp` | 王國小站，牆裡的菜園，種菜人設定圖 | 1600×1000 WebP | 284094 | `136c7d335615cebb070164bf3a3eb1c5cedc861c627cea163c6bfbf74c181b48` | ImageGen 原創、Sharp 排版，1.68 公尺，附希爾薇一點六公尺等比剪影、隨身物與色票 |
-| `portraits/st-walled-garden-neutral.webp` | 王國小站，牆裡的菜園，種菜人平常半身立繪 | 683×1024 WebP，透明背景 | 169126 | `9d89140a8a82be0471d6f9f77bc4bd2bc0ed8da8848007006d4bd94ca1dfacb9` | ImageGen 原創、Sharp 排版，1.68 公尺，與正面立牌同一份原稿 |
-| `map/npc-st-walled-garden.webp` | 王國小站，牆裡的菜園，種菜人地圖正面立牌 | 512×768 WebP，透明背景 | 14400 | `9f381fc7a1b3662ff6dfeb6e2422fd7fe03002786e2fe82ae630b79852c1b849` | ImageGen 原創、Sharp 排版，1.68 公尺，腳底 722 像素，每公尺 128 像素 |
-| `ref/npc-st-gold-lily-slope.webp` | 王國小站，金針坡，採金針花的姊妹設定圖 | 1600×1000 WebP | 285946 | `095229a899a4381f851e6e1c63aeea6c12a8ea0d4aa84fecaa379b182be6c850` | ImageGen 原創、Sharp 排版，1.61 公尺，附希爾薇一點六公尺等比剪影、隨身物與色票 |
-| `portraits/st-gold-lily-slope-neutral.webp` | 王國小站，金針坡，採金針花的姊妹平常半身立繪 | 677×1024 WebP，透明背景 | 158350 | `a59b1d302bb786169612681e6bc2abce024019d860d60ae89e902685d5419284` | ImageGen 原創、Sharp 排版，1.61 公尺，與正面立牌同一份原稿 |
-| `map/npc-st-gold-lily-slope.webp` | 王國小站，金針坡，採金針花的姊妹地圖正面立牌 | 512×768 WebP，透明背景 | 13064 | `5eb561e2ce8d6a97b0d7b12c2941787756f06e86dbbc159068af4b825e193c23` | ImageGen 原創、Sharp 排版，1.61 公尺，腳底 722 像素，每公尺 128 像素 |
-| `ref/npc-st-marble-gorge.webp` | 王國小站，白紋峽，刻字匠設定圖 | 1600×1000 WebP | 279318 | `b7c55323a017abf1e56b7f79cf0f19e0fa94132fa9adce2c2c614b4b42fcc7f1` | ImageGen 原創、Sharp 排版，1.78 公尺，附希爾薇一點六公尺等比剪影、隨身物與色票 |
-| `portraits/st-marble-gorge-neutral.webp` | 王國小站，白紋峽，刻字匠平常半身立繪 | 673×1024 WebP，透明背景 | 169466 | `4278956c75f9d4c28250bed7df3b4b777162d3d120ecc0c932d97e7bb84d02fe` | ImageGen 原創、Sharp 排版，1.78 公尺，與正面立牌同一份原稿 |
-| `map/npc-st-marble-gorge.webp` | 王國小站，白紋峽，刻字匠地圖正面立牌 | 512×768 WebP，透明背景 | 15212 | `c58c540cdee7113b1dd632be324f5c069898c7d31e825886fc5027c6c4ecf14c` | ImageGen 原創、Sharp 排版，1.78 公尺，腳底 722 像素，每公尺 128 像素 |
-| `ref/npc-st-lights-out-hill.webp` | 王國小站，熄燈坡，守夜人設定圖 | 1600×1000 WebP | 299614 | `b53bdc3fcfee6ec83d0c10d9f22a55ab075136c8edb9522a66e8d40181d71ecb` | ImageGen 原創、Sharp 排版，1.69 公尺，附希爾薇一點六公尺等比剪影、隨身物與色票 |
-| `portraits/st-lights-out-hill-neutral.webp` | 王國小站，熄燈坡，守夜人平常半身立繪 | 608×1024 WebP，透明背景 | 189724 | `78937d7cb789d8aad375c1429266323bc10b9dc6ca3620d4243e95a639ffec95` | ImageGen 原創、Sharp 排版，1.69 公尺，與正面立牌同一份原稿 |
-| `map/npc-st-lights-out-hill.webp` | 王國小站，熄燈坡，守夜人地圖正面立牌 | 512×768 WebP，透明背景 | 14632 | `0e05a8bb70ec279fc87308b2eb246629b8a639c98b0c12005617a3d976c4b3bf` | ImageGen 原創、Sharp 排版，1.69 公尺，腳底 722 像素，每公尺 128 像素 |
+| `ref/npc-st-walled-garden.webp` | 小站的達芙，全身與半身對照 | 1600×1000 WebP | 148728 | `74020ae45da88dc3fec533c14d35d27ccbcbf4d228b460c04b35ddfa9aa50b93` | 本作原創，ImageGen、ImageMagick |
+| `portraits/st-walled-garden-neutral.webp` | 小站的達芙，對話半身像 | 683×1024 WebP，透明背景 | 177284 | `e078280f28f2c8e7dfe390d4aed8a690d7925452e1dca94110710edfb1e48df3` | 本作原創，ImageGen、ImageMagick |
+| `map/npc-st-walled-garden.webp` | 小站的達芙，正向立牌 | 512×768 WebP，透明背景 | 11426 | `e833d684934165949787e34394f905fbd3ad1726bb58048a55b8cadb680fdbbf` | 本作原創，ImageGen、ImageMagick |
+| `ref/npc-st-gold-lily-slope.webp` | 小站的瑪歌，全身與半身對照 | 1600×1000 WebP | 129990 | `342e9e012ae21295b3348bb03d91a6ba953a5bf25e6cef1e5d49bc74cbde3f2e` | 本作原創，ImageGen、ImageMagick |
+| `portraits/st-gold-lily-slope-neutral.webp` | 小站的瑪歌，對話半身像 | 677×1024 WebP，透明背景 | 180676 | `ab3dbba8df9eaf70b72dc2a6ab48d43d5071f0338d13254dd13209782dcaa665` | 本作原創，ImageGen、ImageMagick |
+| `map/npc-st-gold-lily-slope.webp` | 小站的瑪歌，正向立牌 | 512×768 WebP，透明背景 | 9852 | `16153178fb1cd217824912e017cd760da5b2a3a4cec2ec6b080936c62fb19561` | 本作原創，ImageGen、ImageMagick |
+| `ref/npc-st-marble-gorge.webp` | 小站的魯道，全身與半身對照 | 1600×1000 WebP | 129540 | `a5db1d4dae954befaa0c9d39d0dc7aa9c3ba26c43337476db53316efe2b90b47` | 本作原創，ImageGen、ImageMagick |
+| `portraits/st-marble-gorge-neutral.webp` | 小站的魯道，對話半身像 | 673×1024 WebP，透明背景 | 162980 | `537d37d92f67c4b6ed9cba090aca943dce10bfee39d8a707f786a66d934ecba0` | 本作原創，ImageGen、ImageMagick |
+| `map/npc-st-marble-gorge.webp` | 小站的魯道，正向立牌 | 512×768 WebP，透明背景 | 10986 | `f19b6211037ba41ef5c08b26c63cacab54c140b95c4339946d530376f2fca0ef` | 本作原創，ImageGen、ImageMagick |
+| `ref/npc-st-lights-out-hill.webp` | 小站的歐嘉，全身與半身對照 | 1600×1000 WebP | 142870 | `ef781dc074e00f7728a124383b56014813f2575302e1fdd87c460de610166843` | 本作原創，ImageGen、ImageMagick |
+| `portraits/st-lights-out-hill-neutral.webp` | 小站的歐嘉，對話半身像 | 608×1024 WebP，透明背景 | 181576 | `ea17f24cdc3041c10b7db59b13d7226613bc1a1702f085643d67db1934828a47` | 本作原創，ImageGen、ImageMagick |
+| `map/npc-st-lights-out-hill.webp` | 小站的歐嘉，正向立牌 | 512×768 WebP，透明背景 | 10988 | `83540223de3e2fc546e1b1ecc0c49caa853e085ace1b6544fcc166b7850117ba` | 本作原創，ImageGen、ImageMagick |
 | `ref/npc-st-banyan-market.webp` | 王國小站，大榕集市，下棋老人設定圖 | 1600×1000 WebP | 294602 | `6e86da9bf5beba8ac1130ded793a0e1852a1ba5a46885fa5ad0ebedd18f3c336` | ImageGen 原創、Sharp 排版，1.64 公尺，附希爾薇一點六公尺等比剪影、隨身物與色票 |
 | `portraits/st-banyan-market-neutral.webp` | 王國小站，大榕集市，下棋老人平常半身立繪 | 745×1024 WebP，透明背景 | 201258 | `6959a50a657a9aac4d486e59dc563295219da70041e10266d7118cb930fe096a` | ImageGen 原創、Sharp 排版，1.64 公尺，與正面立牌同一份原稿 |
 | `map/npc-st-banyan-market.webp` | 王國小站，大榕集市，下棋老人地圖正面立牌 | 512×768 WebP，透明背景 | 14706 | `15f17bda78c86552cc0293461672f925065211fa04bf55c2c579c3a2a6673a3b` | ImageGen 原創、Sharp 排版，1.64 公尺，腳底 722 像素，每公尺 128 像素 |
 | `ref/npc-st-hundred-ponds.webp` | 王國小站，百塘田，閘長設定圖 | 1600×1000 WebP | 273624 | `4d24fc10269a62c0c4effb2247141b6446f7f9b44ee06dfda3580ea213131861` | ImageGen 原創、Sharp 排版，1.83 公尺，附希爾薇一點六公尺等比剪影、隨身物與色票 |
 | `portraits/st-hundred-ponds-neutral.webp` | 王國小站，百塘田，閘長平常半身立繪 | 621×1024 WebP，透明背景 | 156054 | `f630092cd5fdb2c3997fd7b90e1f11217ae0f45b8fc4074d3eb17a3cbc7b4490` | ImageGen 原創、Sharp 排版，1.83 公尺，與正面立牌同一份原稿 |
 | `map/npc-st-hundred-ponds.webp` | 王國小站，百塘田，閘長地圖正面立牌 | 512×768 WebP，透明背景 | 15558 | `ba6c26c30107537719d03381170cdb592d8b54a7af3995e4cb8dfddeceacf6f2` | ImageGen 原創、Sharp 排版，1.83 公尺，腳底 722 像素，每公尺 128 像素 |
-| `ref/npc-st-melon-sandbar.webp` | 王國小站，沙洲瓜田，瓜農設定圖 | 1600×1000 WebP | 300798 | `80e50965f6ffa9d6b7207846f0db07ddc73255ced1d21f7927cc64344a237bb1` | ImageGen 原創、Sharp 排版，1.72 公尺，附希爾薇一點六公尺等比剪影、隨身物與色票 |
-| `portraits/st-melon-sandbar-neutral.webp` | 王國小站，沙洲瓜田，瓜農平常半身立繪 | 624×1024 WebP，透明背景 | 184600 | `e42693067d9afba6f806cb15b1952c44ef8559076f9716adafd02888385710b3` | ImageGen 原創、Sharp 排版，1.72 公尺，與正面立牌同一份原稿 |
-| `map/npc-st-melon-sandbar.webp` | 王國小站，沙洲瓜田，瓜農地圖正面立牌 | 512×768 WebP，透明背景 | 14430 | `0f4c644ad76903ddb5d5fcd30b435562edeca6fd50835fd27bb7b87624a09be7` | ImageGen 原創、Sharp 排版，1.72 公尺，腳底 722 像素，每公尺 128 像素 |
-| `ref/npc-st-ox-sugar-mill.webp` | 王國小站，牛磨糖坊，熬糖師傅設定圖 | 1600×1000 WebP | 299444 | `04208aa9b81e4e98ae6cee3f81798ecab74d0f61b0b2cee445668549298f4828` | ImageGen 原創、Sharp 排版，1.65 公尺，附希爾薇一點六公尺等比剪影、隨身物與色票 |
-| `portraits/st-ox-sugar-mill-neutral.webp` | 王國小站，牛磨糖坊，熬糖師傅平常半身立繪 | 766×1024 WebP，透明背景 | 216188 | `e1a8f4e2fc74c01dadc5390e41bebfaee1e220a60651d7cc22a56757697f60ec` | ImageGen 原創、Sharp 排版，1.65 公尺，與正面立牌同一份原稿 |
-| `map/npc-st-ox-sugar-mill.webp` | 王國小站，牛磨糖坊，熬糖師傅地圖正面立牌 | 512×768 WebP，透明背景 | 15352 | `c7b73caac5f1e339033328906e88db1735eda96dbbad1ce03c9640c789105d69` | ImageGen 原創、Sharp 排版，1.65 公尺，腳底 722 像素，每公尺 128 像素 |
-| `ref/npc-st-moon-gullies.webp` | 王國小站，月牙荒地，牧羊人設定圖 | 1600×1000 WebP | 286660 | `bcaacbde1cefcadcef69d6fa6e1ef23cd4f0dbab7c4efed73fe398a178942b03` | ImageGen 原創、Sharp 排版，1.58 公尺，附希爾薇一點六公尺等比剪影、隨身物與色票 |
-| `portraits/st-moon-gullies-neutral.webp` | 王國小站，月牙荒地，牧羊人平常半身立繪 | 678×1024 WebP，透明背景 | 201182 | `10d146a6e0a5bf73d326c06e32e97b8d7f7600bde228e812e23c2f66a8191476` | ImageGen 原創、Sharp 排版，1.58 公尺，與正面立牌同一份原稿 |
-| `map/npc-st-moon-gullies.webp` | 王國小站，月牙荒地，牧羊人地圖正面立牌 | 512×768 WebP，透明背景 | 14434 | `088dc86fc7696bf96a9d0999de907d2d2d867927b79cb2f365f11147aa950f46` | ImageGen 原創、Sharp 排版，1.58 公尺，腳底 722 像素，每公尺 128 像素 |
-| `ref/npc-st-long-net-beach.webp` | 王國小站，長繩灘，拉網人家設定圖 | 1600×1000 WebP | 296046 | `b819a2b0215e8f4c5461d8e9caebd0d11ad85ab0f59fb2f7cb87c286c35385f0` | ImageGen 原創、Sharp 排版，1.81 公尺，附希爾薇一點六公尺等比剪影、隨身物與色票 |
-| `portraits/st-long-net-beach-neutral.webp` | 王國小站，長繩灘，拉網人家平常半身立繪 | 681×1024 WebP，透明背景 | 183606 | `065ec1c9835945950e64ae4336ead0df329958c7391e21e682132b8771626d06` | ImageGen 原創、Sharp 排版，1.81 公尺，與正面立牌同一份原稿 |
-| `map/npc-st-long-net-beach.webp` | 王國小站，長繩灘，拉網人家地圖正面立牌 | 512×768 WebP，透明背景 | 15826 | `ad959b2e88cce5e08eeef6b88e5a476ceef16827b1efdaba9520743d6b4dd135` | ImageGen 原創、Sharp 排版，1.81 公尺，腳底 722 像素，每公尺 128 像素 |
+| `ref/npc-st-melon-sandbar.webp` | 小站的朗納，全身與半身對照 | 1600×1000 WebP | 134450 | `7875bddaff9778cb8400722fb9453955f68a38a35ce23c8dca6c82a4725d6f1f` | 本作原創，ImageGen、ImageMagick |
+| `portraits/st-melon-sandbar-neutral.webp` | 小站的朗納，對話半身像 | 624×1024 WebP，透明背景 | 190192 | `29dc1a97c327f25f57c4f43cb3e1e93bbe0048f802ce937d8fb2bad9af81b1ad` | 本作原創，ImageGen、ImageMagick |
+| `map/npc-st-melon-sandbar.webp` | 小站的朗納，正向立牌 | 512×768 WebP，透明背景 | 11610 | `a3b93a2ada342e31cbef7960ef4fc2b4dd8f42382efa546efd953eb3d15d3a0e` | 本作原創，ImageGen、ImageMagick |
+| `ref/npc-st-ox-sugar-mill.webp` | 小站的寶拉，全身與半身對照 | 1600×1000 WebP | 119428 | `319bf6ae4ee696e60474b1ce488998866007b9035535c443b311dee3b52bd532` | 本作原創，ImageGen、ImageMagick |
+| `portraits/st-ox-sugar-mill-neutral.webp` | 小站的寶拉，對話半身像 | 766×1024 WebP，透明背景 | 152436 | `70bea750ee33523e056440d79a8fcf8a127695cc59aecc2314a43cbc6fba7529` | 本作原創，ImageGen、ImageMagick |
+| `map/npc-st-ox-sugar-mill.webp` | 小站的寶拉，正向立牌 | 512×768 WebP，透明背景 | 10522 | `6c0ecdbe61b4410e401617e87ad0b67c86587e58dfee5241224b96f261acc833` | 本作原創，ImageGen、ImageMagick |
+| `ref/npc-st-moon-gullies.webp` | 小站的喬治，全身與半身對照 | 1600×1000 WebP | 142124 | `b0abad54a63b6168aaf9e479f12250a2d8103766fc2edbd7f283999c4ef2377c` | 本作原創，ImageGen、ImageMagick |
+| `portraits/st-moon-gullies-neutral.webp` | 小站的喬治，對話半身像 | 678×1024 WebP，透明背景 | 205872 | `4b0a7f9e035af22c33a079ab97da6a32b8e41ea1d779d6570e4db87a981700fd` | 本作原創，ImageGen、ImageMagick |
+| `map/npc-st-moon-gullies.webp` | 小站的喬治，正向立牌 | 512×768 WebP，透明背景 | 10980 | `d7b09626a305058341bd0be520be9215b9a7af94ae0077dccda9fadf6596ad1a` | 本作原創，ImageGen、ImageMagick |
+| `ref/npc-st-long-net-beach.webp` | 小站的莫伊拉，全身與半身對照 | 1600×1000 WebP | 119438 | `bfa2d6c6bb2821d09e14cb97d8d297259c16d7530ee2e3cbc5bc084f70a5933d` | 本作原創，ImageGen、ImageMagick |
+| `portraits/st-long-net-beach-neutral.webp` | 小站的莫伊拉，對話半身像 | 681×1024 WebP，透明背景 | 171344 | `95cf6624795be153bcf839ca7be2bd7e893ea94534a8ba1a48a26ad7acb9e191` | 本作原創，ImageGen、ImageMagick |
+| `map/npc-st-long-net-beach.webp` | 小站的莫伊拉，正向立牌 | 512×768 WebP，透明背景 | 12378 | `3239c8e828abf27068052bfd1b7f4f663eed0c20de0d3a5f1a6d9776bc06bb5b` | 本作原創，ImageGen、ImageMagick |
 | `ref/npc-st-oyster-racks.webp` | 王國小站，蚵棚村，剝蚵的婆婆設定圖 | 1600×1000 WebP | 287982 | `be1fa8ffd2d00a77728b041138115e74678dde863b51dfd70ebfffa781323978` | ImageGen 原創、Sharp 排版，1.55 公尺，附希爾薇一點六公尺等比剪影、隨身物與色票 |
 | `portraits/st-oyster-racks-neutral.webp` | 王國小站，蚵棚村，剝蚵的婆婆平常半身立繪 | 751×1024 WebP，透明背景 | 197912 | `f2f2fbdf5c6f7fb0a7a9a09dd8cfe53e1ad5ab8cdf26ac0246b5efd7fbb95e6d` | ImageGen 原創、Sharp 排版，1.55 公尺，與正面立牌同一份原稿 |
 | `map/npc-st-oyster-racks.webp` | 王國小站，蚵棚村，剝蚵的婆婆地圖正面立牌 | 512×768 WebP，透明背景 | 13086 | `62780572d4ad1037ae1bb56d890977b4bdceb8229efadd38ad12385c92bbee56` | ImageGen 原創、Sharp 排版，1.55 公尺，腳底 722 像素，每公尺 128 像素 |
-| `ref/npc-st-hanging-pencils.webp` | 王國小站，懸筆林，看灘人設定圖 | 1600×1000 WebP | 272390 | `3db93fc9d11f581a94b5095c8b296235cc3ab99f051d6187473d658c46bcdabf` | ImageGen 原創、Sharp 排版，1.69 公尺，附希爾薇一點六公尺等比剪影、隨身物與色票 |
-| `portraits/st-hanging-pencils-neutral.webp` | 王國小站，懸筆林，看灘人平常半身立繪 | 650×1024 WebP，透明背景 | 162446 | `95b788412714f8e7a9572a35198a131836b256036157c082ff8472ac7115fb54` | ImageGen 原創、Sharp 排版，1.69 公尺，與正面立牌同一份原稿 |
-| `map/npc-st-hanging-pencils.webp` | 王國小站，懸筆林，看灘人地圖正面立牌 | 512×768 WebP，透明背景 | 13950 | `315d4b555946d6d3a724745863b2d81677eac98b40a3a1249b6d40fdd4a0cf47` | ImageGen 原創、Sharp 排版，1.69 公尺，腳底 722 像素，每公尺 128 像素 |
+| `ref/npc-st-hanging-pencils.webp` | 小站的溫斯頓，全身與半身對照 | 1600×1000 WebP | 120166 | `c566bc550bc4b4bedc42b0eee7b28fa727b298996d6f1ba5afaa43dc29d2f1f1` | 本作原創，ImageGen、ImageMagick |
+| `portraits/st-hanging-pencils-neutral.webp` | 小站的溫斯頓，對話半身像 | 650×1024 WebP，透明背景 | 168106 | `9314526936734e79bbef137f8bf36ea67829f57d85e886685c21f68bcf395ded` | 本作原創，ImageGen、ImageMagick |
+| `map/npc-st-hanging-pencils.webp` | 小站的溫斯頓，正向立牌 | 512×768 WebP，透明背景 | 10300 | `ed30115d7cbba192aeafa40d1e79d991a703b08ae64f66e0ea74947ac62ac368` | 本作原創，ImageGen、ImageMagick |
 | `ref/npc-st-dark-beach.webp` | 王國小站，不點燈的沙灘，守灘人設定圖 | 1600×1000 WebP | 278992 | `ea445de4bbe1bffa537930ee8be81501744c8388bdf92754d15977c118a1a6aa` | ImageGen 原創、Sharp 排版，1.62 公尺，附希爾薇一點六公尺等比剪影、隨身物與色票 |
 | `portraits/st-dark-beach-neutral.webp` | 王國小站，不點燈的沙灘，守灘人平常半身立繪 | 645×1024 WebP，透明背景 | 161760 | `dd3ae2ef5cd021fec30d0d02833b38b5662cd9b08bb3f39400a9c073d110b3a1` | ImageGen 原創、Sharp 排版，1.62 公尺，與正面立牌同一份原稿 |
 | `map/npc-st-dark-beach.webp` | 王國小站，不點燈的沙灘，守灘人地圖正面立牌 | 512×768 WebP，透明背景 | 12864 | `428e328b507afa1b290dbf5789816e91fb76db0eb3de1d36b4c8ca28a6e1f205` | ImageGen 原創、Sharp 排版，1.62 公尺，腳底 722 像素，每公尺 128 像素 |
-| `ref/npc-st-spoonbill-marsh.webp` | 王國小站，湯匙鳥澤，數鳥人設定圖 | 1600×1000 WebP | 297216 | `2244598f3fc25f969e0546dbd8461528fbd2176bca29e2da4f8227cbbcec1198` | ImageGen 原創、Sharp 排版，1.67 公尺，附希爾薇一點六公尺等比剪影、隨身物與色票 |
-| `portraits/st-spoonbill-marsh-neutral.webp` | 王國小站，湯匙鳥澤，數鳥人平常半身立繪 | 704×1024 WebP，透明背景 | 196826 | `ecfccc75bb7e819a11159f6e4ba1d055c7872213f66dee42cfa4917c85a69405` | ImageGen 原創、Sharp 排版，1.67 公尺，與正面立牌同一份原稿 |
-| `map/npc-st-spoonbill-marsh.webp` | 王國小站，湯匙鳥澤，數鳥人地圖正面立牌 | 512×768 WebP，透明背景 | 14684 | `d07985c627e578ed1d052c46177b0201a9aefdff8a86969128bf74d13a1a379c` | ImageGen 原創、Sharp 排版，1.67 公尺，腳底 722 像素，每公尺 128 像素 |
+| `ref/npc-st-spoonbill-marsh.webp` | 小站的費南，全身與半身對照 | 1600×1000 WebP | 105316 | `ae95d627952389936aedc0c1806bd9b16296d984669d62758775064b36b86b21` | 本作原創，ImageGen、ImageMagick |
+| `portraits/st-spoonbill-marsh-neutral.webp` | 小站的費南，對話半身像 | 704×1024 WebP，透明背景 | 136960 | `8750d258acb0472fdaad4884aa29a07960c440f40e9e47237e154ed14bbbd281` | 本作原創，ImageGen、ImageMagick |
+| `map/npc-st-spoonbill-marsh.webp` | 小站的費南，正向立牌 | 512×768 WebP，透明背景 | 12080 | `e607c739324105881772e26d82deb3f2421360e4d3a1a579e4e7b4cbf8851ff7` | 本作原創，ImageGen、ImageMagick |
 | `ref/npc-st-turtle-back-isle.webp` | 王國小站，龜背島，渡船人設定圖 | 1600×1000 WebP | 292528 | `2f4f73c12ee6a28328b938b7bf28802dd9946e4dac7c18d2c116a1f4887e4e0a` | ImageGen 原創、Sharp 排版，1.77 公尺，附希爾薇一點六公尺等比剪影、隨身物與色票 |
 | `portraits/st-turtle-back-isle-neutral.webp` | 王國小站，龜背島，渡船人平常半身立繪 | 700×1024 WebP，透明背景 | 182672 | `39dabe127e06d148b7108516b098cfe9d5bcf416e6b0309a1be8cdbe7e74b492` | ImageGen 原創、Sharp 排版，1.77 公尺，與正面立牌同一份原稿 |
 | `map/npc-st-turtle-back-isle.webp` | 王國小站，龜背島，渡船人地圖正面立牌 | 512×768 WebP，透明背景 | 15706 | `991e59dc0437857abee47e2f70b9d0431f2a03f0269439eff2caa020e89f8bc8` | ImageGen 原創、Sharp 排版，1.77 公尺，腳底 722 像素，每公尺 128 像素 |
-| `ref/npc-st-seven-storey-light.webp` | 王國小站，七層石塔，添油人設定圖 | 1600×1000 WebP | 286664 | `eba607967c167ac6a0d6136cf15d352c011d116f22b203b96f84990366fd52cd` | ImageGen 原創、Sharp 排版，1.76 公尺，附希爾薇一點六公尺等比剪影、隨身物與色票 |
-| `portraits/st-seven-storey-light-neutral.webp` | 王國小站，七層石塔，添油人平常半身立繪 | 673×1024 WebP，透明背景 | 174834 | `c53833645bf77774e851b6584a46b716f0fcf7464e0ff01165d90bb28a296269` | ImageGen 原創、Sharp 排版，1.76 公尺，與正面立牌同一份原稿 |
-| `map/npc-st-seven-storey-light.webp` | 王國小站，七層石塔，添油人地圖正面立牌 | 512×768 WebP，透明背景 | 14878 | `3d5787bf050b03f834820e27b42a69a1fcdd59d8ae78723404225b489e4b38f9` | ImageGen 原創、Sharp 排版，1.76 公尺，腳底 722 像素，每公尺 128 像素 |
-| `ref/npc-st-free-tea.webp` | 王國小站，奉茶亭，燒水人設定圖 | 1600×1000 WebP | 289890 | `9a40d9de9b181683433fdfc55cffea0b87d4493229e7c28ec97acb066206f148` | ImageGen 原創、Sharp 排版，1.63 公尺，附希爾薇一點六公尺等比剪影、隨身物與色票 |
-| `portraits/st-free-tea-neutral.webp` | 王國小站，奉茶亭，燒水人平常半身立繪 | 750×1024 WebP，透明背景 | 190052 | `daad422ead54f73f670c06acf509088964555b69c66195c7e45a5cb466becc50` | ImageGen 原創、Sharp 排版，1.63 公尺，與正面立牌同一份原稿 |
-| `map/npc-st-free-tea.webp` | 王國小站，奉茶亭，燒水人地圖正面立牌 | 512×768 WebP，透明背景 | 14080 | `6869f309d1425c25bdda9fc5729ee0dec3765b5f823878f884e9080e9fa29f3f` | ImageGen 原創、Sharp 排版，1.63 公尺，腳底 722 像素，每公尺 128 像素 |
-| `ref/npc-st-lantern-market.webp` | 王國小站，提燈夜市，夜市攤主設定圖 | 1600×1000 WebP | 288714 | `303b129db321e08b95c214d81e1e2965874ebb4bec0764056d2bbfa073a69dba` | ImageGen 原創、Sharp 排版，1.67 公尺，附希爾薇一點六公尺等比剪影、隨身物與色票 |
-| `portraits/st-lantern-market-neutral.webp` | 王國小站，提燈夜市，夜市攤主平常半身立繪 | 662×1024 WebP，透明背景 | 174900 | `41a068b3f0e83ecbb9d5d1fe09a9363ae6d0a49f20c6f04e24057025044d9fc3` | ImageGen 原創、Sharp 排版，1.67 公尺，與正面立牌同一份原稿 |
-| `map/npc-st-lantern-market.webp` | 王國小站，提燈夜市，夜市攤主地圖正面立牌 | 512×768 WebP，透明背景 | 14012 | `c4a5463603cdac93984207b94f6135b5300a40502c455e32c01a951c2aa43e4c` | ImageGen 原創、Sharp 排版，1.67 公尺，腳底 722 像素，每公尺 128 像素 |
+| `ref/npc-st-seven-storey-light.webp` | 小站的維吉爾，全身與半身對照 | 1600×1000 WebP | 109708 | `2a7deb25dbf326b0f4ce9a8ecfe305d945fc92ad0cf863a3ca3ca1d8518a31a9` | 本作原創，ImageGen、ImageMagick |
+| `portraits/st-seven-storey-light-neutral.webp` | 小站的維吉爾，對話半身像 | 673×1024 WebP，透明背景 | 149758 | `06ba109204c440de269d441b1fa474cae771dd2e7626d8d380929fceb99dfb37` | 本作原創，ImageGen、ImageMagick |
+| `map/npc-st-seven-storey-light.webp` | 小站的維吉爾，正向立牌 | 512×768 WebP，透明背景 | 9588 | `cb0cee8fc5a485960b5eaad8330a274ddd51145511309dc11ce0a9da9a457196` | 本作原創，ImageGen、ImageMagick |
+| `ref/npc-st-free-tea.webp` | 小站的傑克，全身與半身對照 | 1600×1000 WebP | 110714 | `6dd05f1e841856d67c9ae1191ec33c05f0b158608bd3166c86fc316b44c1dba2` | 本作原創，ImageGen、ImageMagick |
+| `portraits/st-free-tea-neutral.webp` | 小站的傑克，對話半身像 | 750×1024 WebP，透明背景 | 150280 | `87b8428e86b64459f01718cb019a39cd3d9dbca0f4a13a31e29a74d15fda0636` | 本作原創，ImageGen、ImageMagick |
+| `map/npc-st-free-tea.webp` | 小站的傑克，正向立牌 | 512×768 WebP，透明背景 | 10448 | `ae0ed9e0aed736bcae85f5417a816141649643b10076d1fe03ef620adee7ed04` | 本作原創，ImageGen、ImageMagick |
+| `ref/npc-st-lantern-market.webp` | 小站的烤串阿嬤，全身與半身對照 | 1600×1000 WebP | 137746 | `85d7f63d6327e0f36292e226b611cf1007a5723b5e2054612d0588931f0c9c2c` | 本作原創，ImageGen、ImageMagick |
+| `portraits/st-lantern-market-neutral.webp` | 小站的烤串阿嬤，對話半身像 | 662×1024 WebP，透明背景 | 179944 | `06707bcd2e47b8541cdb0ff6244780b405d57f1c756eb88f75ddabece4e3a562` | 本作原創，ImageGen、ImageMagick |
+| `map/npc-st-lantern-market.webp` | 小站的烤串阿嬤，正向立牌 | 512×768 WebP，透明背景 | 11354 | `b99cd8ac18e67ec0c2ee37a7fca5335defb39dc527bf2f73889061ae68f58074` | 本作原創，ImageGen、ImageMagick |
 | `ref/npc-cian.webp` | 席恩人物設定圖 | 1600×1000 WebP | 130368 | `d4f7ab091b878f1d1a26ced534b9fc1cbec01772aaf3e314c9613cbd9f20c467` | ImageGen、ImageMagick、SVG，1.79 公尺，亞麻色束髮、沾泥深藍長袍、厚簿子與舊紙條，附希爾薇等比例剪影與色票 |
 | `ref/npc-cian-boy.webp` | 少年席恩人物設定圖 | 1600×1000 WebP | 134798 | `3ba821d8efc96acbb18dd47297aeee52fbb12b538137f41f90bc04d0e6b54d31` | ImageGen、ImageMagick、SVG，1.58 公尺，十四歲短髮，袖口捲三摺，攜銅鈴舌布袋與結霜手套，附希爾薇等比例剪影與色票 |
 | `ref/npc-elaine.webp` | 伊蓮人物設定圖 | 1600×1000 WebP | 161570 | `3d27b679b1d26112a4b28143f8db8c4ad2194987f9554599c50d38ee0824487a` | ImageGen、ImageMagick、SVG，1.72 公尺，深色亂髮、褪色星圖刺繡長袍與黃銅星盤，附希爾薇等比例剪影與色票 |
