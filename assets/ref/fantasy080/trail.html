@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雨把腳印叫醒了｜洛恩王國</title>
+<style>
+*{box-sizing:border-box}body{background:#172a29;color:#332415;margin:0;padding:clamp(8px,4vw,48px);font-family:"Noto Serif TC","Songti TC",serif}
+main{max-width:670px;margin:auto;background:linear-gradient(110deg,#f8efdb,#ecddbd);padding:clamp(20px,6vw,62px);border:5px double #987942;box-shadow:0 12px 36px #0005}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:8px;font:14px/1.6 system-ui;color:#775436}
+h1{font-size:clamp(26px,6vw,38px);margin:.6em 0;border-bottom:1px solid #af8b53;padding-bottom:.48em;color:#612c1d}
+p{white-space:pre-line;font-size:clamp(19px,3.8vw,22px);line-height:1.85;letter-spacing:.025em}
+button{color:#fef4d9;background:#21514b;display:block;border:1px solid #b99963;padding:13px 16px;width:100%;text-align:left;cursor:pointer;font:600 18px/1.55 system-ui;margin:9px auto;border-radius:5px}
+button:hover,button:focus-visible{background:#76341f}button:focus-visible{outline:3px solid #a76f21}
+footer{margin-top:22px;border-top:1px solid #b89a63;padding-top:12px}footer button{background:transparent;color:#68351d;width:auto;font-size:15px;text-align:center;padding:8px 12px;margin:0}
+footer button:hover,footer button:focus-visible{color:white}small{display:block;color:#d6c4a2;text-align:center;padding:14px;font:14px/1.6 system-ui}
+</style>
+<main><header><span>洛恩王國　／　尋古之旅</span><span id="tag"></span></header>
+<section aria-live="polite"><h1 id="name" tabindex="-1"></h1><p id="story"></p></section>
+<nav aria-label="下一步" id="actions"></nav><footer><button id="home">回到岔路</button><span>離線試讀　不讀寫遊戲存檔</span><button id="reset">重讀</button></footer></main>
+<small>0.9.0　編劇試作　・　地點可自由選讀，未定稿</small>
+<script>
+const pages={
+start:['路邊','雨把腳印叫醒了','「我想找到第一隻龍。」\n\n小龍說得好大聲，走在前面的希爾薇都回過頭來。\n\n「找到了，你要問牠什麼？」\n\n「這個嘛……等我找到再說。」',
+['貝殼山口　｜　石頭裡的扇子','shell'],['灰河東岸　｜　磨平的山','tooth'],['七井山路　｜　獵人的屋頂','bone'],['環形谷外　｜　雨把腳印叫醒了','track']],
+shell:['貝殼山口','石頭裡的扇子','修古道的石匠把一塊舊石板翻過來。背面有一把小扇子。\n\n小龍拿鼻子聞了聞。「你們有沒有聞到海的味道？」\n\n石匠笑了，從斗篷裡拿出半條鹹魚。',['沿著岩壁找找看','shell2']],
+shell2:['貝殼山口','石匠沒搬來的那一面','你爬上路旁的矮坡。山壁裡也有一排扇子，扇骨一根一根，連著突起的殼頂。有幾個只剩下凹進去的印子。\n\n「石板是我搬來的。」石匠說，「這座山可不是。」',['記在手札','shell3']],
+shell3:['野外手札','貝殼留在哪裡','一塊鋪路石可以從遠處運來。山壁上連著好幾步的貝殼層，倒能告訴我們，這一帶的岩層形成時，這裡可能有海。\n\n要知道山後來怎麼升高，還要看更多地方。'],
+tooth:['灰河東岸','磨平的山','河岸邊有個牧羊人，正把一件東西畫在帽子裡。\n\n「沒帶紙。」他說。\n\n帽子裡有好多座山，一座接一座，山頂全是平的。',['站在岸上，順著杖尖看','tooth2']],
+tooth2:['野外手札','畫在帽子裡的牙','舊河岸露出一截大牙，上面有一排磨平的稜。小龍偷偷拿舌頭摸了摸自己的牙。\n\n「我吃完晚餐再借你看。」\n\n有些古代大象的臼齒有一排排的齒板，可以磨碎植物。河水會搬動骨頭和牙齒，單看這一截，還認不出是哪種動物。你畫下河岸的樣子，約好回去找學舍的老師。'],
+bone:['七井山路','獵人的屋頂','獵人說，他祖父小時候下大雨，都到龍肚子底下避雨。\n\n他指給你看。山壁攔腰凹進去，頂上露出幾道彎彎的白骨頭。最長的一根，比希爾薇的劍還長。',['在路邊畫下白骨的弧度','bone2']],
+bone2:['野外手札','屋頂還少了什麼','小龍盯著你畫的那幾道弧線。\n\n「你在找翅膀嗎？」\n\n「我在找頭。要是找到了，我想看看牠的角跟我像不像。」\n\n光看幾根像肋骨的東西，還不能替牠取名字。你在圖旁寫下「獵人的祖父在這裡躲過雨」。'],
+track:['環形谷外','一隻腳有三根趾頭','雨下大了。北哨外，兩個見習騎士拿斗篷遮著一條瘦狗。狗的後腿卡在古道邊的石縫裡。\n\n希爾薇把劍鞘伸進去一撬。石板底下傳來一聲低吼，整排鋪路石往前挪了一步。\n\n狗叫了起來。\n\n「誰在底下？」一個見習騎士趴下去聽。\n\n小龍往後退。「牠剛才踩到我了。」',['看石板上的水窪','pools'],['把劍鞘再往下壓','pry']],
+pry:['環形谷外','又走了一步','希爾薇才一使力，第二塊石板就抬了起來。她趕快鬆手。狗縮起尾巴，石縫比剛才更窄了。\n\n「把我的劍拿遠一點。」她把劍遞給見習騎士，跪到狗旁邊。',['看看哪一塊石板動了','pools']],
+pools:['環形谷外','雨把腳印叫醒了','雨水積在凹處，映出一小塊一小塊的天。你這才看清楚，水窪都有三根趾頭。左一步，右一步，左一步。\n\n第四個腳印呢？\n\n「在這裡！」見習騎士指著狗腳邊。\n\n那三根趾頭，偏偏朝著你。',['請小龍對著腳印吼回去','roar'],['看石板的側面','edge']],
+roar:['環形谷外','小聲一點','小龍吸飽了氣。\n\n「汪！」\n\n狗搶先叫了。小龍嚇得打了一個嗝。\n\n遠處又傳來一聲低吼。這回你聽清楚了。聲音從第一塊石板走到第二塊、第三塊，一到第四塊就往回走。',['看第四塊石板的側面','edge']],
+edge:['環形谷外','修路人的鑿子','石板側邊有兩個鐵夾留下的方洞。石匠把整塊帶腳印的岩石鑿下來，拿來鋪路了。第四塊鋪反了。\n\n雨水流進腳印，石頭就想照著從前的步子走。這隻腳往回踩，那隻腳還在往前。\n\n「等我把狗抱起來。」希爾薇脫下披風，包住狗的肚子。「你想個辦法，讓牠們別再互相踩了。」',['用斗篷遮雨，把第四個腳印的水吸乾','dry'],['請小龍從路旁接著走出下一步','walk']],
+dry:['環形谷外','少了一步','見習騎士撐開斗篷。你用袖子把第四個腳印裡的水吸乾。\n\n咚。咚。咚。\n\n這一次，第四塊石板沒有迎面撞回來。希爾薇抱起狗，往後一坐。\n\n兩個見習騎士拆了破盾上的皮帶，把斗篷撐在石板上。哨裡的石匠來以前，總要有人留著倒水。\n\n小龍坐了下來。「我守第一班。你去找條乾袖子。」',['隔天再來','dryback']],
+walk:['環形谷外','石頭跟著誰走','小龍踩在第三個腳印旁邊，抬起一隻腳。\n\n「這一隻？」',['第三步是左腳，這一步換右腳','right'],['跟第三步一樣，抬左腳','left']],
+left:['環形谷外','試著走走看','你自己走了一遍。左腳才踩下去，又要抬左腳，只好往前跳。\n\n「我不想讓這條路跳起來。」小龍說。',['換右腳','right']],
+right:['環形谷外','第四聲','小龍往前踩下右腳。泥裡立刻多了一個小腳印，雨水從牠的爪尖滴進去。\n\n咚。咚。咚。\n\n噗。\n\n第四聲輕得像有人在拍枕頭。第三塊石板朝小龍那邊挪了一步。希爾薇一把抱起狗。\n\n那排大腳印跟著小腳印走進草裡。小龍一直走到哨兵的馬槽旁邊，才敢停下來。',['隔天再來','back']],
+dryback:['隔天','哨兵交班','石匠把第四塊板轉回來了。守夜的見習騎士趴在盾牌上睡著了，狗守在他旁邊。\n\n你的袖口多了一圈白白的泥印。小龍拿自己的右腳比了一下。還差得遠呢。',['翻開手札','book']],
+back:['隔天','馬槽旁的泥','石匠把第四塊板轉回來了。一路到馬槽，泥裡一大一小兩排腳印。小的那一排，在最後滑了一跤。\n\n小龍趁你沒看，拿尾巴把那一小段掃平了。',['翻開手札','book']],
+book:['野外手札','三趾足跡','有的恐龍走過泥地，留下三趾足跡。泥上的腳印被埋起來，過了很久，才有機會保存成化石。鳥也會留下三趾足跡。這一排是誰的，還得看大小、步距和岩層。\n\n雨一落，路就會走。這一行，你寫在「王國的怪事」那一頁。']
+}
+const el=id=>document.getElementById(id)
+let seen=new Set()
+function show(id){
+const [tag,name,body,...actions]=pages[id]
+el('tag').textContent=tag;el('name').textContent=name;el('story').textContent=body
+el('actions').replaceChildren()
+if(!actions.length)seen.add(tag==='野外手札'&&id==='book'?'track':id.replace(/[23]$/,''))
+for(const [label,next] of actions.length?actions:[['回到岔路','start']]){
+const b=document.createElement('button');b.textContent=(id==='start'&&seen.has(next)?'✓　':'')+label;b.onclick=()=>show(next);el('actions').append(b)}
+el('name').focus({preventScroll:true});window.scrollTo(0,0)
+}
+el('home').onclick=()=>show('start');el('reset').onclick=()=>{seen.clear();show('start')};show('start')
+</script></html>

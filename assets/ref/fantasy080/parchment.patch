@@ -1,0 +1,10 @@
+--- a/src/content/quests/m4-unscraped-sheet.json
++++ b/src/content/quests/m4-unscraped-sheet.json
+@@ -13,6 +13,7 @@
+   "zone": "parchment-mill",
+   "giver": "希爾薇",
+   "note": "諾拉走了快半個月，晾架還是空的。希爾薇在溪邊擦劍，擦了一遍又一遍。該把事情告訴她了。",
++  "remark": {"title":"新羊皮紙也要刮嗎？","kind":"why","text":"師傅送你一張「沒刮過」的羊皮紙。可是做這張紙的時候，他手裡也拿著刮刀呢！\n\n從前的工匠把羊皮上的毛去掉，趁皮還溼，繃在木框上，用彎刀一點一點刮薄。皮慢慢乾了，工匠就調一調繩子，讓它一直繃得緊緊的。\n\n等到紙上寫滿了字，有人捨不得丟，又拿起刀，把舊字刮淡，寫上新的。這樣的書叫作「重寫本」。\n\n師傅說的「沒刮過」，是說從來沒有人把這張紙上的舊字刮掉。你寫下的那個「不」，是它有過的第一個字。","sources":["https://www.getty.edu/art/exhibitions/making/","https://archimedespalimpsest.org/about/"]},
+   "needs": [
+     "done:m4-empty-racks"
+   ],

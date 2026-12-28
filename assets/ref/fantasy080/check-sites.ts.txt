@@ -1,0 +1,51 @@
+// 在 8f1dbd63 的專案根目錄以 Bun 執行測試。只在測試期間暫掛觀察點。
+import { test, expect } from 'bun:test'
+import { readFileSync } from 'node:fs'
+import { SCALE as s, type Pt } from './src/engine/realm.ts'
+import { realm, roadTraces, travelMarks } from './src/ui/realm.ts'
+import { nearestMark, nearestPlace, nearestSpot } from './src/engine/road-interactions.ts'
+import { fieldAt } from './src/ui/world/exploration.ts'
+import { traces } from './src/ui/world/old-shores.ts'
+import { Ground,TILE } from './src/ui/world/land.ts'
+import { LAND_ART } from './src/ui/world/land-art.ts'
+import { roadFile } from './src/ui/road/art.ts'
+import { dimensions } from './scripts/webp.ts'
+import { plotsAt } from './assets/maps/route-land/fields.ts'
+import { hinterland } from './src/ui/world/hinterland.ts'
+
+const art=Object.fromEntries(LAND_ART.map(k=>{
+ const [width,height]=dimensions(readFileSync(roadFile(k)))!
+ return [k,{width,height,naturalWidth:width,naturalHeight:height}]
+}))
+const choices:Pt[]=[[602,466],[871,1012],[738,1063],[470,510]]
+test('四處路旁候選地都能走近，互動不蓋掉原來的地點',()=>{
+ const r=realm(),before=r.mistStep,count=traces.length
+ try{
+  r.retreat(4)
+  const marks=travelMarks(r,roadTraces,()=>'-'),places=[...r.stops,...r.stations,...r.far]
+  const free=(x:number,y:number)=>!nearestMark(marks,x,y)&&nearestSpot(r.spots,x,y)<0&&!nearestPlace(places,x,y)&&!fieldAt(r,x,y,[])
+  for(const [x,y] of choices){
+   const road=r.roads.near(x,y,4)!
+   expect(road.d*s).toBeGreaterThan(60)
+   expect(r.verge(x,y)*s).toBeGreaterThan(60)
+   for(let i=0;i<=32;i++){
+    const u=x+(road.at[0]-x)*i/32,v=y+(road.at[1]-y)*i/32
+    expect(r.ground(u,v)).toMatch(/^[.t=]$/)
+    expect(free(u,v)).toBeTrue()
+   }
+   for(let n=0;n<16;n++)for(const radius of [1,2.249])
+    expect(free(x+radius*Math.cos(n*Math.PI/8),y+radius*Math.sin(n*Math.PI/8))).toBeTrue()
+   traces.push({...traces[0]!,id:'field-past-test-'+x,at:[x,y],width:120,aspect:120/72})
+  }
+  const g=Object.assign(Object.create(Ground.prototype),{realm:r,art,entries:[]})
+  for(const [x,y] of choices){
+   expect(fieldAt(r,x,y,[])).toBe('field-past-test-'+x)
+   const X=x*s,Y=y*s
+   for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)
+    for(const t of g.scatter(Math.floor(X/TILE)+i,Math.floor(Y/TILE)+j))
+     expect(Math.abs(t.x-X)<60+t.w/2&&t.y>=Y-72&&t.y<Y+t.h).toBeFalse()
+   for(const t of [...plotsAt(r,X-512,Y-512,1024),...hinterland(r,X-512,Y-512,1024)])
+    expect(Math.abs(t.x-X)<t.rx+100&&Math.abs(t.y-Y)<t.ry+100).toBeFalse()
+  }
+ }finally{traces.length=count;r.retreat(before)}
+})

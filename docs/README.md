@@ -99,6 +99,7 @@
 | [novel-style.md](novel-style.md) | 小說寫作與審稿規格 |
 | [notes.md](notes.md) | 手札小註怎麼寫、手稿圖怎麼畫 |
 | [truth.md](truth.md) | 🔒 「真的有這種事」：哪些是真的、哪些是編的，來源怎麼加、怎麼檢查 |
+| [尋古之旅編劇試驗](../assets/ref/fantasy080/README.md) 🔒 | 0.9.0 還在討論：201 幕回讀表，哪幾幕的奇幻抽掉也成立，四處遺跡的試稿和離線試玩頁。都沒有接進遊戲，羊皮紙的改字等主人先看 |
 | [links.md](links.md) | 來源網址還打不打得開（自動產生，`bun run links`） |
 | [story-format.md](story-format.md) | 劇本格式：主線、支線、地圖 |
 | [taigi.md](taigi.md) | 臺語怎麼出現在故事裡 |
