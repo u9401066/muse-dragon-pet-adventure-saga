@@ -1,3 +1,6 @@
+import { foreshore, strand } from './foreshore.ts';
+import { clearsYard, drawHinterland, hinterland, workYards } from './hinterland.ts';
+import { paintShoals, shoals } from './shoals.ts';
 import { paintBends } from './meander.ts';
 import { outfall } from '../../engine/landform/channel.ts';
 import { cascades, riverEdge } from './gorge.ts';
@@ -132,6 +135,8 @@ export class Ground {
       out.push({ key, x, y, h, w: (h * img.width) / img.height, flip });
     } };
     const fields = plotsAt(this.realm, X-halo, Y-halo, TILE + halo*2);
+    const yards=hinterland(this.realm,X-280,Y-280,TILE+560);
+    fields.push(...yards);
     const mine = (x: number, y: number) => !byDitch(x,y) && x >= X-halo && x < X + TILE + halo && y >= Y-halo && y < Y + TILE + halo;
     // 屋後的防風林或岩坡用當地樹種。樹腳必須在屋後，樹冠仍交給道路淨空檢查。
     for (const { base } of this.entries) {
@@ -225,7 +230,8 @@ export class Ground {
       if (plant && this.open(x/S, y/S, .2)) put(plant.key, x, y, plant.size, plant.flip);
     });
     out.push(...riparian(this.realm,X,Y,TILE,halo,this.art,(x,y,h)=>this.open(x/S,y/S,h/S) && !cultivated(fields,x,y)));
-    const plants=spaced(out,X,Y,TILE);
+    out.push(...workYards(yards,this.art));
+    const plants=spaced(yards.length ? out.filter(tree=>clearsYard(yards,tree)) : out,X,Y,TILE);
     if (!clearing.length) return plants;
     return plants.filter(tree=>tree.h<42 || !clearing.some(a=>
       tree.y>=a.y && tree.y-a.y<tree.h+12 && abs(tree.x-a.x)<(tree.w+a.w)*.5+7));
@@ -307,6 +313,9 @@ export class Ground {
     const fields = plotsAt(realm, X, Y, TILE);
     terraces(g, this.layer, fields, this.art);
     fieldCorner(g, this.layer, this.art, X, Y, TILE);
+    const yards=hinterland(realm,X,Y,TILE);
+    drawHinterland(g,this.layer,yards,this.art);
+    fields.push(...yards);
 
     yield;
     // 積雪映出坡面的細紋，掩住零星崩積石的底緣。雪線附近按實際高程漸變。
@@ -347,16 +356,18 @@ export class Ground {
       const rim = strokes(realm.coast, X, Y, 190, true);
       g.save();
       if (coast) {
-        line(rim, '#60461f4a', 40); line(rim, '#efe2b7ad', 22);
+        line(rim, '#6f563218', 50); line(rim, '#d7be8836', 31);
         this.shore ??= outline(realm.coast);
         const sea = new Path2D(); sea.rect(x0 - 40, y0 - 40, full + 80, full + 80); sea.addPath(this.shore); g.clip(sea, 'evenodd');
       }
       g.fillStyle = deep; rect();
       for (let width = 300; coast && width > 20; width -= 28) line(rim, '#98d7c316', width);
       this.grid(X, Y, 91, 175, (x, y, t) => wash(x, y, 107 + t(3) * 65, 47, t(4) > 0.45 ? '#10384b' : '#6dbfbc', coast ? 0.3 : 0.4));
-      if (coast) { line(rim, '#b1dacdaa', 34); line(rim, '#fffae88c', 8); }
+      if (coast) { line(rim, '#b1dacd72', 34); line(rim, '#fffae84c', 8); }
       yield;
       this.ripples(g, X, Y);
+      const edges=new Map<number,ReturnType<typeof foreshore>>();
+      if (coast) this.along(realm.coast,X,Y,78,(x,y,n,a)=>edges.set(n,foreshore(g,realm,x,y,n,a)));
       // 只在海角附近的地磚畫。礁群按王國座標固定，相鄰地磚共享浪線和陰影。
       if(cx>1038&&cx<1125&&cy>1204&&cy<1319){
         for(const row of reefs)for(const [u,v,k] of row){
@@ -380,6 +391,8 @@ export class Ground {
       g.restore();
       // 礁石沿岸線成簇散開，石頭本身維持直立。以整條岸線的編號取樣，換磚仍接得上。
       if (coast) this.along(realm.coast, X, Y, 78, (x, y, n, angle) => {
+        const edge=edges.get(n);
+        if(edge) strand(g,x,y,n,angle,edge);
         const t = (seed: number) => sample(n, 77, seed);
         if (t(5) > .52 || realm.roads.near(x/S,y/S,2.6)) return;
         const size = 13 + t(6)*24, count = 2 + floor(t(7)*4), drift = (t(8)-.5)*30;
@@ -453,6 +466,7 @@ export class Ground {
       yield;
       this.along(realm.rivers,X,Y,20,(x,y,n,a,k,j)=>riverEdge(g,realm,this.art,wash,x,y,n,a,k,j));
       paintBends(g,realm,this.art,X,Y,TILE);
+      paintShoals(g,realm,this.art,X,Y,TILE);
       sourceBanks(g,realm,X,Y,TILE,this.art);
       cascades(g,realm,X,Y,TILE,this.art,wash);
       if(tarn)this.ripples(g,X,Y,true);
@@ -477,6 +491,7 @@ export class Ground {
       const u=x/S, v=y/S;
       if (!realm.rivers.near(u,v,.34) || habitatElevation(u,v) >= 900 || !realm.isLand(u,v) ||
           realm.verge(u,v,3)<2 || realm.ground(u,v) !== '~' || !this.open(u,v,.6)) return;
+      if (shoals(realm).sites.some(b=>(u-b.x)**2+(v-b.y)**2<6.25)) return;
       const img=this.art.otter;
       if (img?.naturalWidth) stamp('otter',x,y+8,42,42*img.height/img.width,t(4)>.5);
     });

@@ -1,3 +1,4 @@
+import { yardArt, yardArtNear } from './hinterland.ts';
 import { cascadeAt, ledgeIndex } from '../../engine/landform/channel.ts';
 import { annualRain, habitatElevation } from '../../engine/landform/ecology.ts';
 import { meanders } from './meander.ts';
@@ -8,6 +9,7 @@ import type { Art } from './land.ts';
 // 地磚烘焙用的圖可以延後，會交給 Phaser 建立牌的樹石保留在共用包。
 // 網站逐張取，舊分包版也不可為了取平地順便解開所有山水。
 export function landPack(key: string) {
+  if (yardArt.includes(key)) return 'farmsteads';
   if (key === 'ground-snow') return 'snowfield';
   if (key === 'range-snow') return 'snow-ridges';
   if (/^range-(forest|ochre|slate)$/.test(key)) return 'ridges';
@@ -20,7 +22,7 @@ export function district(x:number,y:number) {
   return Math.floor(x/cell)*4096 + Math.floor(y/cell);
 }
 
-// 以十二格為一區，往外預看四十格。移動時只在跨區後查一次，遠大於手機半個畫面及外圈預繪地磚。
+// 以十二格為一區，往外預看五十格。移動時只在跨區後查一次，遠大於手機半個畫面及外圈預繪地磚。
 // 高程格是四格雙線性內插，對齊格點求區內最高處，連稜線轉角也算進來。
 export function localArt(r:Realm, u:number, v:number) {
   const x = Math.floor(u/cell)*cell+cell/2, y = Math.floor(v/cell)*cell+cell/2;
@@ -30,7 +32,7 @@ export function localArt(r:Realm, u:number, v:number) {
     peak = Math.max(peak, habitatElevation(i,j));
   }
   const near = (p?:Pt) => p && Math.hypot(p[0]-x,p[1]-y)<reach;
-  const groups = new Set<string>();
+  const groups = new Set(yardArtNear(r,x,y));
   if (peak >= 900) groups.add('snowfield');
   // 遠山會取更北的稜線。低於遠景高度的路肩只需所在地的岩色。
   if (peak >= 720) {
@@ -64,19 +66,42 @@ export class LandImages {
   private pending = new Map<string,Promise<void>>();
   constructor(private read:(key:string)=>Promise<HTMLImageElement>) {}
 
+  // 保留前一區，沿區界來回不重抓。卸下原圖參照時，畫面內的立牌另有 Phaser 負責。
+  private area?:number;
+  private here = new Set<string>();
+  private last = new Set<string>();
+  private select(r:Realm,x:number,y:number) {
+    const next=district(x,y);
+    if(next!==this.area) {
+      this.area=next;
+      this.last=this.here;
+      this.here=new Set(localArt(r,x,y));
+      for(const key of Object.keys(this.art)) if(!this.keep(key)) delete this.art[key];
+    }
+    return this.here;
+  }
+
+  private keep(key:string) {
+    return common.includes(key) || this.here.has(key) || this.last.has(key);
+  }
+
   private load = (key:string) => {
     if (this.art[key]) return;
     let job = this.pending.get(key);
     if (!job) {
       // 裝飾圖抓不到仍可步行。不可記成成功，下回跨區或回城再試。
-      job = this.read(key).then(img=>{ this.art[key]=img; },()=>{}).finally(()=>this.pending.delete(key));
+      // 丟棄遲到的圖與撤下請求須在同一回呼，立刻折返時才不會等到已丟棄的結果。
+      job = this.read(key).then(img=>{
+        this.pending.delete(key);
+        if(this.keep(key)) this.art[key]=img;
+      },()=>{ this.pending.delete(key); });
       this.pending.set(key,job);
     }
     return job;
   };
 
   async enter(r:Realm, at:Pt, prime:(art:Art)=>Promise<void>) {
-    const keys = [...common,...localArt(r,...at)];
+    const keys = [...common,...this.select(r,...at)];
     const ground = keys.filter(k=>/^ground-(grass|snow|dirt)$/.test(k));
     const first = Promise.all(ground.map(this.load)).then(()=>prime(this.art));
     await Promise.all([first,...keys.filter(k=>!ground.includes(k)).map(this.load)]);
@@ -85,6 +110,6 @@ export class LandImages {
   }
 
   warm(r:Realm,x:number,y:number) {
-    for(const k of localArt(r,x,y)) void this.load(k);
+    for(const k of this.select(r,x,y)) void this.load(k);
   }
 }

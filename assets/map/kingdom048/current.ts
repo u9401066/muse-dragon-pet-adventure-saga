@@ -1,3 +1,4 @@
+import { shoals } from '../../../src/ui/world/shoals.ts';
 import { ledgeIndex } from '../../../src/engine/landform/channel.ts';
 import { tributaries } from '../../../src/engine/landform/tributaries.ts';
 import { channels, creekHalf, feeders, outletChannel } from '../../../src/engine/landform/streams.ts';
@@ -22,6 +23,7 @@ const { hypot, min, sin, PI } = Math;
 function sweep(world: Realm, block: Block, lines: Lines) {
   const { first, end, line } = block;
   const creek=lines!==world.rivers;
+  const split=creek ? undefined : shoals(world).split[line];
   const path = lines.lines[line]!;
   const half = (lines===feeders ? tributaries[line]!.half : creek ? creekHalf[line]! : HALF.river) * SCALE;
   const rows: (Bed & { waves:Crest[] })[] = [];
@@ -44,14 +46,17 @@ function sweep(world: Realm, block: Block, lines: Lines) {
     const run = min(44, len*SCALE*.9);
     // 有碎石和沙洲時只在主槽起浪，浪尖不穿過兩岸或瀑布石階。
     const core=section && !creek ? min(half*.74, 13+section.width*.34) : half;
-    const waves:Crest[]=[];
-    rows.push({x:x*SCALE,y:y*SCALE,dx,dy,length:len*SCALE,half,waves});
+    // 建立河段快取時就把洲頭和洲尾的水色及浪尖分到兩槽，保留原有的兩道浪。
+    const divided=split?.has(i), waves:Crest[]=[];
+    if(!divided) rows.push({x:x*SCALE,y:y*SCALE,dx,dy,length:len*SCALE,half,waves});
     for (let k=0;k<(creek ? 1 : 2);k++) {
       const seed = sample(i,line,k+9);
-      const offset = core*(creek ? .42*(seed-.5) : (k ? 1 : -1)*(.07+.48*seed));
-      const radius = core*(.12+.2*sample(i,line,k+14));
-      waves.push({x:x*SCALE-dy*offset, y:y*SCALE+dx*offset, dx,dy,radius,run,
-        rate:min(1.6,(8+speed*11+foam*6)/run),phase:sample(i,line,k+18),foam});
+      const offset = divided ? (k?1:-1)*36 : core*(creek ? .42*(seed-.5) : (k ? 1 : -1)*(.07+.48*seed));
+      const radius = (divided?17:core)*(.12+.2*sample(i,line,k+14));
+      const crest={x:x*SCALE-dy*offset, y:y*SCALE+dx*offset, dx,dy,radius,run,
+        rate:min(1.6,(8+speed*11+foam*6)/run),phase:sample(i,line,k+18),foam};
+      if (divided) rows.push({x:crest.x,y:crest.y,dx,dy,length:len*SCALE,half:15,waves:[crest]});
+      else waves.push(crest);
     }
   }
   const read=catchment(path);

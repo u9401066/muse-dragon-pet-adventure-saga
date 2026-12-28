@@ -115,3 +115,93 @@ test('山壁斷線重試只補失敗圖，必要地面失敗則不允許進場',
   expect(sent.filter(k=>k==='ground-grass')).toHaveLength(1);
   expect(sent.filter(k=>k==='ground-dirt')).toHaveLength(2);
 });
+
+import { SCALE } from '../src/engine/realm.ts';
+import { inCreek } from '../src/engine/landform/streams.ts';
+import { Ripples } from '../assets/map/kingdom048/ripples.ts';
+import { shoals } from '../src/ui/world/shoals.ts';
+import { shoreAt } from '../src/ui/world/foreshore.ts';
+
+test('中下游沙洲與礫灘避開河彎、匯流和橋面，洲身兩側各有一道順流，不會露出可走的陸地',()=>{
+  const r=realm().retreat(4), {sites}=shoals(r), ripples=new Ripples();
+  expect(sites.filter(s=>s.sand).length).toBeGreaterThan(10);
+  expect(sites.filter(s=>!s.sand).length).toBeGreaterThan(10);
+  for(const b of sites){
+    const {x,y,length,angle,breadth}=b, dx=Math.cos(angle),dy=Math.sin(angle);
+    expect(r.verge(x,y,6)).toBeGreaterThanOrEqual(5);
+    expect(inCreek(x,y,5)).toBeFalse();
+    expect(r.isLake(x,y)).toBeFalse();
+    expect(meanders(r).every(p=>Math.hypot(x-p.x,y-p.y)>=8)).toBeTrue();
+    expect(r.bridges.every(p=>Math.hypot(x-p.at[0],y-p.at[1])>=6)).toBeTrue();
+    for(const side of [-1,0,1]){
+      const a=side*length*.5/SCALE;
+      expect(r.ground(x+dx*a,y+dy*a)).toBe('~');
+    }
+    const u=x*SCALE,v=y*SCALE, view={x:u-195,y:v-390,right:u+195,bottom:v+390};
+    const banks=new Set<number>();
+    for(const t of [0,.4,.9,1.4]) ripples.draw(r,view,t,()=>{},(m,a,c)=>{
+      if(Math.abs((a-u)*dx+(c-v)*dy)>length*.5)return;
+      const across=(c-v)*dx-(a-u)*dy;
+      expect(Math.abs(across)-m.radius).toBeGreaterThan(breadth*.5);
+      expect(m.dx*dx+m.dy*dy).toBeGreaterThan(.93);
+      banks.add(Math.sign(across));
+    });
+    expect(banks.size).toBe(2);
+    const key=b.sand?'range-silt':'range-gravel';
+    expect(localArt(r,x,y)).toContain(key);
+  }
+});
+
+test('從本島走到離島，潮池與溼沙只留在海側，航線、海港和入海口都留白',()=>{
+  const r=realm().retreat(4);
+  let sand=0, pools=0, routes=0;
+  for(const path of r.coast.lines)for(let i=0;i<path.length-1;i+=13) {
+    const [x,y]=path[i]!, [a,b]=path[i+1]!, angle=Math.atan2(b-y,a-x);
+    const spot=shoreAt(r,x,y,angle);
+    if(!spot) {routes++;continue;}
+    const u=-Math.sin(angle)*spot.sea, v=Math.cos(angle)*spot.sea;
+    expect(r.isLand(x-u*.55,y-v*.55)).toBeTrue();
+    expect(r.ground(x+u*1.4,y+v*1.4)).toBe('~');
+    expect(r.verge(x,y,5)).toBeGreaterThanOrEqual(4);
+    expect(r.rivers.near(x,y,5)).toBeNull();
+    expect(inCreek(x,y,4)).toBeFalse();
+    if(spot.shelf===0)sand++;
+    if(spot.shelf===1)pools++;
+  }
+  expect(Math.min(sand,pools,routes)).toBeGreaterThan(5);
+});
+
+test('腹地按區選圖，折返不重抓，跨兩區後不把遲到的山水原圖留在記憶體',async()=>{
+  const r=realm(), town=[601.6,805.05] as const, port=[594,1113] as const, peak=[455,442] as const;
+  const sent:string[]=[];
+  let finish!:()=>void;
+  const slow=new Promise<void>(ok=>{finish=ok;});
+  const cache=new LandImages(async k=>{
+    sent.push(k);
+    if(k==='range-cascade') await slow;
+    return {naturalWidth:1} as HTMLImageElement;
+  });
+  const enter=(at:typeof town | typeof port | typeof peak)=>cache.enter(r,at,async()=>{});
+  await enter(town);
+  expect(cache.art.grain).toBeDefined();
+  expect(sent).not.toContain('prop-fishrack');
+  await enter(port);
+  expect(cache.art['prop-fishrack']).toBeDefined();
+  await enter(town);
+  expect(sent.filter(k=>k==='grain')).toHaveLength(1);
+  cache.warm(r,...peak);
+  expect(sent).toContain('range-cascade');
+  expect(cache.art['prop-fishrack']).toBeUndefined();
+  await enter(port);
+  expect(cache.art.grain).toBeUndefined();
+  await enter(town);
+  finish();
+  await slow;
+  await Promise.resolve();
+  expect(cache.art['range-cascade']).toBeUndefined();
+  expect(cache.art['ground-snow']).toBeUndefined();
+  expect(cache.art.grain).toBeDefined();
+  expect(sent.filter(k=>k==='ground-dirt')).toHaveLength(1);
+  await enter(peak);
+  expect(cache.art['range-cascade']).toBeDefined();
+});
