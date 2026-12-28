@@ -27,7 +27,7 @@ bun assets/ref/art-review070/review.ts --out /tmp/qa --include-open --branch=ori
 - all 列路徑、圖檔 SHA-256、群組、設定雜湊、狀態與來源。檔案不變且設定相符才沿用通過紀錄。整體風格規範有改會要求重看。人物組含同一人的裝扮與表情，裝備組含同代號的小圖和穿戴圖，這兩組改一張要全組看。劇情圖比對該節點與畫單，前後文、同章其他節點或跨篇改動仍須人工判讀。
 - queue 包含尚無紀錄的 new，不能把它當成缺圖。changes 只列出已審後換圖、設定改動與待修的檔案。missing 是有紀錄卻沒找到圖。duplicates 是位元完全相同的組別，不能據此刪圖，例如〈八戶人家〉t01 和 t02 指定共用。不同壓縮、換構圖或僅畫風相近需要人眼判讀。
 - spec 先檢查 WebP 檔頭、一般插圖及物品的尺寸和容量。舊版結局圖、收成圖可能另有規格。這些提醒和安心顯示的逐圖審查分開處理。
-- 審圖時在有原圖的工作樹執行下列指令。從 queue 挑本批物件組成 JSON 陣列，逐張保留 file、sha、context，填入 status（pass 或 review）和 note。第二次執行會核對目前圖檔與設定，拒收過期或重複的意見。將 verified.jsonl 按 file 更新到 records 對應檔案，未審部分須保留。同一路徑只留一列，舊版由 Git 保存。
+- 審圖時在有原圖的工作樹執行下列指令。從 queue 挑本批物件組成 JSON 陣列，逐張保留 file、sha、context，填入 status（pass 或 review）和 note。第二次執行會核對目前圖檔與設定，拒收過期或重複的意見。確認 verified.jsonl 後，用同一條指令加上 --apply，原紀錄會留在原分冊，新圖按目錄分冊。同一路徑只留一列，舊版由 Git 保存。
 
 ```sh
 bun assets/ref/art-review070/review.ts --out /tmp/qa
@@ -71,3 +71,21 @@ coverage.csv 會將已審紀錄、舊紀錄缺原圖、目前的審查狀態與�
 - 實際替換鐵匠鋪、石斗復原圖，以及穀倉的木梯、麻袋、方斗、矮桌。路邊兩圖修正隨 #192 交付。城鎮其餘 37 張先看紀錄中的原因及遊戲掛點，舊圖或備用圖不必一律重繪。六件地標僅驗樣板，仍需複查正式街區。
 - 請 Claude 確認 scale-sentinel-restored。圖和 monster-list 是兩隻麻雀分停兩盤，foes.json 寫一隻鳥與落地的秤。建議改成「兩隻麻雀飛下來，一邊的秤盤停一隻。衛士連手指都沒動。」定稿後再核對圖文。
 - 雁歸驛已有 stele-turtle、lost-goose、ink-carp、paper-kite、gate-lion 各三姿，共 15 張。請更新 production-list 和 east-letters 的待畫標記，先用現圖對照石碑、屋脊、五格空框、孩子與收信房，再接戰鬥與安心模式。六張 assets/battle/gear 原型先保留，避免刪到開發用途。
+
+## 0.8.0 接續審圖
+
+先跑一次全圖掃描。開啟輸出目錄中的 index.html，可按處理階段、目錄、角色、圖名或審查人查詢。畫風、動作和遊戲內的擺位各自簽核。報表只留在開發機。
+
+```sh
+bun assets/ref/scene-check071/scan.ts /tmp/qa
+bun assets/ref/art-review070/review.ts --out /tmp/qa --board screen --motion-board
+bun assets/ref/art-review070/review.ts --out /tmp/qa --decisions /tmp/marks.json --reviewer reviewer-name --apply
+bun assets/ref/art-review070/review.ts --out /tmp/qa --motion-decisions /tmp/motion-marks.json --reviewer reviewer-name --apply
+bun assets/ref/scene-check071/scan.ts /tmp/qa
+```
+
+- 本批由一位整合者逐批回填。每人從同一版領不同的完整角色、章節或器物組。原圖或對照設定已變，整批會被擋下，先核對再交。若要重開已通過的紀錄，另加 `--reopen`，交代改判原因。不要同時寫同一棵工作樹。報表反映執行前的狀態，回填後再掃一次。
+- `screen-queue.jsonl`、`--board screen` 只找未看及已變更的圖。縮圖只判明顯畫風落差，填 `screened`。進入 `queue.jsonl`、`--board pending` 續查比例、身分、材質、數量和當幕台詞，核定才填 `pass`。有疑點填 `review`，在 `changes.jsonl` 追蹤。勿把縮圖初篩當通過，或把新人領件清單當全部待修。
+- `motion.html` 逐組看行走圖的三面、縮小剪影及腳線，可暫停、逐格、變速及匯出。只看接觸表填 `screened`。播放通過的意見需逐項說明「落腳」「轉向」「循環」。腳線比對支撐腳，尾巴和長杖可能越過腳線。動作由各方向圖與播放器相關檔案共同識別，任一方向有改便重驗該組。播放程式或共同步態改動會要求相關組別重驗。這批涵蓋 party/frames、folk066，尚不含戰鬥合成、過場和程式特效。
+- `scenes.csv` 與 `placements.csv` 追蹤實景。依 [場景驗收](../scene-check071/README.md) 留截圖、核對前後狀態和角色比例。路徑可達不能替代畫面驗收。未合併分支只用來交叉比對，不在合併預覽上簽核。
+- 統一基準為中古奇幻寫實比例、自然光、可辨的石木布革與符合海拔的臺灣物種。立繪跨表情核對肩帶、髮飾、工具慣用手。插圖與前後頁並看衣色、季節及紙本筆觸。小圖在 40 像素仍要讀得出動作。手札墨線、地圖符號與安心版有各自用途，按同用途比對。換稿優先處理誤導解題、人物換臉、物證缺漏，再處理筆觸和色溫。

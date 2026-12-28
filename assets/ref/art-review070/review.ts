@@ -1,5 +1,7 @@
+import { indexPage } from './index-page.ts';
 import { dimensions } from '../../../scripts/webp.ts';
-/** 從專案根目錄執行。只寫報表，不會把機器檢查自動升為人眼通過。 */
+import { motions, motionBoard } from './motion.ts';
+import { apply, section, verify, type Mark } from './record.ts';
 import { coverage } from './coverage.ts';
 import { board } from './board.ts';
 import { createHash } from 'node:crypto';
@@ -42,13 +44,14 @@ for(const folder of ['quests','roads','story']){
     scripts.set(basename(path,'.json'),story.nodes||{});
   }
 }
-type Mark={file:string,sha:string,status:'pass'|'review',note:string,context:string,reviewer:string};
+const origin=new Map<string,string>(),snapshots=new Map<string,string>();
 const known=new Map<string,Mark>();
 for(const p of list(base+'/*.jsonl')){
-  for(const line of read(p).trim().split('\n').filter(Boolean)){
+  snapshots.set(p,read(p));
+  for(const line of snapshots.get(p)!.trim().split('\n').filter(Boolean)){
     const mark:Mark=JSON.parse(line);
     if(known.has(mark.file))throw Error('重複紀錄 '+mark.file);
-    known.set(mark.file,mark);
+    known.set(mark.file,mark);origin.set(mark.file,p);
   }
 }
 function identity(file:string) {
@@ -87,7 +90,7 @@ for(const ref of new Set(args.filter(a=>a.startsWith('--branch=')).map(a=>a.slic
 const overlays=new Map<string,Buffer>();
 const include=(f:string)=>!f.startsWith('assets/ref/')||f.startsWith('assets/ref/cast070/');
 if(args.includes('--include-open')){
-  if(option('--decisions')) throw Error('簽核請到實際圖檔所在的工作樹執行');
+  if(option('--decisions') || option('--motion-decisions') || args.includes('--apply')) throw Error('簽核請到實際圖檔所在的工作樹執行');
   const local=new Set([...git('diff','--name-only','origin/main','--','assets'),...git('ls-files','--others','--exclude-standard','--','assets')]);
   const chosen=[...owners].filter(([file,refs])=>refs.length===1&&include(file)&&!local.has(file));
   for(let start=0;start<chosen.length;start+=32){
@@ -143,18 +146,32 @@ report('queue',entries.filter(e=>e.state!=='pass').map(e=>({...e,branches:owners
 report('claimed',[...owners].sort().map(([file,refs])=>({file,refs,collision:refs.length>1,inWorkspace:existsSync(file)})));
 console.log('張數',entries.length,'舊紀錄缺圖',missing.length,'同內容組數',[...bySha.values()].filter(v=>v.length>1).length,'分支領件',owners.size);
 console.log(Object.fromEntries([...new Set(entries.map(e=>e.state))].map(k=>[k,entries.filter(e=>e.state===k).length])));
-const input=option('--decisions');
-if(input){
-  const reviewer=option('--reviewer');
-  if(!reviewer)throw Error('請指定 --reviewer');
-  const seen=new Set<string>();
-  const marks:Mark[]=JSON.parse(read(input));
-  for(const m of marks){
-    const e=current.get(m.file);
-    if(!e||e.sha!==m.sha||e.context!==m.context||!['pass','review'].includes(m.status)||!m.note?.trim()||seen.has(m.file))throw Error('缺圖、版本變更、未填判斷或重複 '+m.file);
-    seen.add(m.file);
+const motionFile='assets/ref/art-review070/motion.jsonl', motionKnown=new Map<string,Mark>();
+snapshots.set(motionFile,read(motionFile));
+for(const line of snapshots.get(motionFile)!.split('\n').filter(Boolean)){
+  const mark:Mark=JSON.parse(line);
+  if(motionKnown.has(mark.file))throw Error('重複動態紀錄 '+mark.file);
+  motionKnown.set(mark.file,mark);
+}
+const anim=motions(entries,motionKnown);
+report('motion',anim);
+writeFileSync(join(out,'index.html'),indexPage(entries,anim.length,anim.filter(e=>e.state==='pass').length));
+report('motion-queue',anim.filter(e=>e.state!=='pass'));
+report('motion-missing',[...motionKnown.keys()].filter(file=>!anim.some(e=>e.file===file)));
+report('screen-queue',entries.filter(e=>!['pass','review','screened'].includes(e.state)));
+console.log('行走組數',anim.length,'播放已審',anim.filter(e=>e.state==='pass').length);
+if(args.includes('--motion-board'))writeFileSync(join(out,'motion.html'),motionBoard(anim,overlays));
+const input=option('--decisions'), play=option('--motion-decisions');
+if(input&&play)throw Error('原圖及播放請分開登錄');
+if(args.includes('--apply')&&!input&&!play)throw Error('請先提供本批審查清單');
+if(input||play){
+  const marks=verify(read(input||play),option('--reviewer'),play?anim:entries,!!play,args.includes('--reopen'));
+  if(play&&marks.some(m=>m.status==='pass'&&anim.some(e=>e.file===m.file&&e.alert)))throw Error('分格錯誤不能通過');
+  report(play?'motion-verified':'verified',marks);
+  if(args.includes('--apply')){
+    apply(marks,file=>play?motionFile:origin.get(file)??join(base,section(file)+'.jsonl'),snapshots);
+    console.log('已登錄',marks.length,'筆。請再執行一次以更新報表。');
   }
-  report('verified',marks.sort((a,b)=>a.file.localeCompare(b.file)).map(({file,sha,context,status,note})=>({file,sha,context,status,note,reviewer})));
 }
 if(option('--board'))board(out,option('--board'),entries,overlays,Number(option('--page')||1));
 if(option('--web'))coverage(option('--web'),out,entries,missing);
