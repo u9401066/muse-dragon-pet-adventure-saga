@@ -34,12 +34,11 @@
     {"art":"ridge/side-b","at":[3,26]}
   ],
   "folk": [
-    {"look":"flax","at":[5,5],"path":[[8,5]]},
-    {"look":"apron","at":[5,20],"path":[[5,18]]},
+    {"look":"flax","at":[5,20],"path":[[5,18]]},
+    {"look":"apron","at":[8,9],"path":[[8,6]]},
     {"look":"indigo","at":[8,16],"path":[[8,18]]},
-    {"look":"apron","at":[8,9],"path":[[8,5]]},
-    {"look":"ochre","at":[8,6],"path":[[8,8]]},
-    {"look":"flax","at":[7,18],"path":[[7,16],[5,18]]}
+    {"look":"apron","at":[8,6],"path":[[8,8]]},
+    {"look":"ochre","at":[7,18],"path":[[7,16],[5,18]]}
   ],
   "groups": [
     {"art":"common/folk-10","at":[9,18]}

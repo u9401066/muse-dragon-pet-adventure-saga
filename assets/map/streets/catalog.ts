@@ -56,11 +56,17 @@ export const borrowed: Readonly<Record<string, readonly Piece[]>> = {
   'ridge/row-a-snow': row(cottage, lodge, hut), 'ridge/row-b-snow': row(lodge, hut, lodge), 'ridge/back-a-snow': back(cottage, lodge, hut), 'ridge/back-b-snow': back(lodge, cottage, lodge),
 };
 
+/** 空屋：正式圖前面多長一叢一叢的芒草和蕨，蓋住門口，顏色也暗一點。遠遠看得出很久沒有人進出 */
+export const overgrown: Readonly<Record<string, readonly Piece[]>> = Object.fromEntries((['a', 'b'] as const).map((v) => {
+  const side = v === 'a' ? 1 : -1, tuft = (src: string, x: number, k: number, lift: number, flip = false): Piece => ({ src, x: x * side, k, lift, ...(flip ? { flip: true as const } : {}) });
+  return [`ridge/empty-${v}`, [{ src: `street-ridge/empty-${v}` }, tuft('town-reed', -52, 1, 4), tuft('town-fern', 46, 1, 2), tuft('town-reed', 2, 0.9, -2, true), tuft('town-fern', -22, 0.7, -6)]];
+}));
+
 export const hasArt = (code: string): boolean => code in drawn || code in borrowed;
 /** 單間的房子借了哪一張圖。暫借期間兩個代號可能是同一間，相鄰時也要錯開 */
 export const faceOf = (code: string): string => { const p = borrowed[code]; return code in drawn || p?.length !== 1 ? code : p[0]!.src; };
 /** 畫這些代號要先載入哪些圖 */
-export const sourcesOf = (codes: Iterable<string>): string[] => [...new Set([...codes].flatMap((c) => (c in drawn ? [`street-${c}`] : (borrowed[c] ?? []).map((p) => p.src))))];
+export const sourcesOf = (codes: Iterable<string>): string[] => [...new Set([...codes].flatMap((c) => (overgrown[c] ?? (c in drawn ? [{ src: `street-${c}` }] : borrowed[c] ?? [])).map((p) => p.src)))];
 /** 登記成地圖立牌，跟著地區的圖包走 */
 export const streetSheets: Record<string, Sheet> = {
   [long]: { url: houseA, scale: 0.157, foot: 0.985 },

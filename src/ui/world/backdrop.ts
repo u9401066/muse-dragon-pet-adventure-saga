@@ -5,7 +5,7 @@
 import type Phaser from 'phaser';
 import type { Zone } from '../../content/schema.ts';
 import { kindOf } from '../../engine/streets.ts';
-import { borrowed, drawn } from '../../../assets/map/streets/catalog.ts';
+import { borrowed, drawn, overgrown } from '../../../assets/map/streets/catalog.ts';
 import { streetOf } from '../../../assets/map/streets/index.ts';
 import { lentKeys } from '../../../assets/map/millstone/scenery.ts';
 import { objectsOf, TILE } from '../../engine/map.ts';
@@ -33,10 +33,10 @@ function snuff(g: CanvasRenderingContext2D, w: number, h: number): void {
   g.putImageData(paper, 0, 0);
 }
 
-/** 把暫借的一到三間房子拼成一張，熄燈、降飽和度 */
+/** 把暫借的一到三間房子、或空屋和它門前的草拼成一張，熄燈、降飽和度 */
 function bake(scene: Scene, props: Props, code: string): { key: string; foot: number } {
   if (scene.textures.exists(shut(code)) && feet.has(code)) return { key: shut(code), foot: feet.get(code)! };
-  const parts = borrowed[code]!.map((p) => {
+  const parts = (overgrown[code] ?? borrowed[code]!).map((p) => {
     const look = props.look(p.src), img = scene.textures.get(look.key).getSourceImage() as HTMLImageElement, k = look.scale * (p.k ?? 1);
     return { p, img, w: img.width * k, h: img.height * k, foot: look.foot, flue: look.spots.chimney?.map((v) => v * (p.k ?? 1)) };
   });
@@ -53,14 +53,16 @@ function bake(scene: Scene, props: Props, code: string): { key: string; foot: nu
       if (p.flip) g.scale(-1, 1);
       g.drawImage(one, -one.width / 2, 0); g.restore();
       one.width = 0;
-    };
-    for (const part of parts) put(part);
+    }, wild = !!overgrown[code];
+    // 空屋只有房子褪色，門前的草還是活的
+    for (const part of wild ? parts.slice(0, 1) : parts) put(part);
     // 淡一點、灰一點，孩子才不會一間一間試著開門
     const veil = document.createElement('canvas'); veil.width = el.width; veil.height = el.height;
     const v = veil.getContext('2d')!; v.drawImage(el, 0, 0); v.globalCompositeOperation = 'source-in'; v.fillStyle = '#6e6962'; v.fillRect(0, 0, el.width, el.height);
     g.globalCompositeOperation = 'saturation'; g.globalAlpha = 0.42; g.drawImage(veil, 0, 0);
-    g.globalCompositeOperation = 'source-atop'; g.globalAlpha = 0.14; g.drawImage(veil, 0, 0);
+    g.globalCompositeOperation = 'source-atop'; g.globalAlpha = wild ? 0.3 : 0.14; g.drawImage(veil, 0, 0);
     veil.width = 0;
+    if (wild) { g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; for (const part of parts.slice(1)) put(part); }
     return el;
   });
   feet.set(code, rise / (rise + dip));
@@ -75,8 +77,8 @@ const depthOf = (y: number): number => (y > 8 ? y - 8 : -3 + y / 1000);
 export function raise(scene: Scene, zone: Zone, props: Props, stand: (key: string, x: number, y: number, scale: number, foot: number, flat: boolean) => Phaser.GameObjects.Image): [number, number, number][] {
   const { houses } = streetOf(zone.id), smoke: [number, number, number][] = [];
   for (const { art, at: [c, r], flip } of houses) {
-    const own = drawn[art];
-    if (!own && !borrowed[art]?.every((p) => scene.textures.exists(p.src) || scene.textures.exists(shut(art)))) continue;
+    const own = overgrown[art] ? undefined : drawn[art];
+    if (!own && !(overgrown[art] ?? borrowed[art])?.every((p) => scene.textures.exists(p.src) || scene.textures.exists(shut(art)))) continue;
     const { key, foot } = own ? { key: `street-${art}`, foot: own.foot } : bake(scene, props, art), { size: [w, d], tall } = kindOf(art), y = (r + d) * TILE;
     stand(key, (c + w / 2) * TILE, y, own?.scale ?? 1 / FINE, foot, !tall).setFlipX(!!flip).setDepth(tall ? depthOf(y) : -3.5);
     for (const [dx, up] of own ? [] : flues.get(art) ?? []) smoke.push([(c + w / 2) * TILE + (flip ? -dx : dx), y - up, depthOf(y)]);
@@ -88,5 +90,5 @@ export function giveBack(scene: Scene, zone: Zone): void {
   const lent = lentKeys(zone.id);
   if (!lent.length) return;
   const mine = new Set([...objectsOf(zone), ...quests.filter((q) => q.zone === zone.id).flatMap((q) => q.adds ?? [])].flatMap((o) => [o.sprite, spriteOf(o), bodyOf(o)]));
-  for (const key of lent) if (!mine.has(key) && !drawn[key.slice(7)]) for (const k of [key, `${key}~entry`]) if (scene.textures.exists(k)) scene.textures.remove(k);
+  for (const key of lent) if (!mine.has(key) && (!drawn[key.slice(7)] || overgrown[key.slice(7)])) for (const k of [key, `${key}~entry`]) if (scene.textures.exists(k)) scene.textures.remove(k);
 }

@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { drawn, faceOf, hasArt, sourcesOf } from '../assets/map/streets/catalog.ts';
+import { drawn, faceOf, hasArt, overgrown, sourcesOf } from '../assets/map/streets/catalog.ts';
 import { cleared, streetKeys } from '../assets/map/streets/index.ts';
 import { sceneryKeys } from '../assets/map/millstone/scenery.ts';
 import { readFileSync } from 'node:fs';
@@ -10,7 +10,7 @@ import { files as streetFiles } from '../src/content/maps/streets/index.ts';
 import { files as mapFiles } from '../src/content/maps/index.ts';
 import { streetSchema, zoneSchema } from '../src/content/schema.ts';
 import { isBlocked, TILE } from '../src/engine/map.ts';
-import { about, cellsOf, COMPANIES, CROWD, faults, homesSeen, inside, kindOf, mayBuild, peopleIn, PLANS, porchOf, spareOf, touching } from '../src/engine/streets.ts';
+import { about, cellsOf, COMPANIES, CROWD, doorsteps, faults, homesSeen, inside, kindOf, mayBuild, peopleIn, PLANS, porchOf, spareOf, touching } from '../src/engine/streets.ts';
 import { cut } from '../src/ui/world/board.ts';
 
 const zones = new Map(mapFiles.map((f) => zoneSchema.parse(f)).map((z) => [z.id, z]));
@@ -55,6 +55,16 @@ test('雪地只用積雪的房子，還沒畫好的大圖留著空地', () => {
   }
 });
 
+test('七井看得出從前人多：空屋門前長了草，集中在一起；街上的人比別的鎮少', () => {
+  const wells = streets.find((s) => s.zone === 'seven-wells')!, empty = wells.houses.filter((h) => h.art.includes('/empty-'));
+  expect(empty.length).toBeGreaterThanOrEqual(8);
+  for (const h of empty) expect(overgrown[h.art]?.some((p) => p.src === 'town-reed'), h.art).toBe(true);
+  // 每一間空屋附近都還有另一間
+  for (const a of empty) expect(empty.some((b) => a !== b && Math.hypot(a.at[0] - b.at[0], a.at[1] - b.at[1]) <= 8), a.at.join()).toBe(true);
+  expect(peopleIn(wells)).toBeLessThanOrEqual(8);
+  for (const id of ['three-lamps-harbor', 'north-store']) expect(peopleIn(wells)).toBeLessThan(peopleIn(streets.find((s) => s.zone === id)!));
+});
+
 test('每個代號都有圖，進那張地圖以前就會載入', () => {
   for (const s of streets) {
     const codes = [...s.houses, ...s.groups].map((x) => x.art), keys = new Set(sceneryKeys(s.zone));
@@ -77,7 +87,7 @@ test('每個代號都有圖，進那張地圖以前就會載入', () => {
 
 test('路人不擋路、不佔任務位置，同一組只出現一次，早晚人數不同', () => {
   for (const s of streets) {
-    const zone = zones.get(s.zone)!, keep = new Set(keepOf(zone).map((c) => c.join())), porch = new Set(s.houses.flatMap(porchOf).map((c) => c.join())), stood = new Set<string>();
+    const zone = zones.get(s.zone)!, keep = new Set(keepOf(zone).map((c) => c.join())), porch = new Set(s.houses.flatMap(porchOf).map((c) => c.join())), stood = new Set<string>(), steps = new Set(doorsteps(zone).map((c) => c.join()));
     expect(peopleIn(s)).toBeLessThanOrEqual(CROWD);
     expect(new Set(s.groups.map((g) => g.art)).size).toBe(s.groups.length);
     for (const { at: [c, r] } of s.groups) for (const x of [c, c + 1]) {
@@ -90,6 +100,8 @@ test('路人不擋路、不佔任務位置，同一組只出現一次，早晚�
     for (const f of s.folk) for (const [c, r] of [f.at, ...f.path]) {
       expect(isBlocked(zone, c, r)).toBe(false);
       expect(keep.has(`${c},${r}`) || stood.has(`${c},${r}`)).toBe(false);
+      // 走得過門前，但是不停在那裡
+      expect(porch.has(`${c},${r}`) || steps.has(`${c},${r}`), `${s.zone} ${c},${r}`).toBe(false);
     }
     const out = (hour: number, wet = false) => { const now = about(s, hour, wet); return { all: peopleIn({ folk: s.folk.filter((_, i) => now.folk[i]), groups: s.groups.filter((_, i) => now.groups[i]) }), stalls: s.groups.filter((g, i) => now.groups[i] && COMPANIES[g.art]!.open).length }; };
     const day = peopleIn(s) / 1.2;

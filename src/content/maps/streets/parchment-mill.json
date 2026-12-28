@@ -11,9 +11,9 @@
   ],
   "folk": [
     {"look":"flax","at":[16,6],"path":[[16,13],[16,3]]},
-    {"look":"apron","at":[7,9],"path":[[11,9]]},
-    {"look":"indigo","at":[15,15],"path":[[15,8],[21,15]]},
-    {"look":"apron","at":[24,12],"path":[[22,12]]}
+    {"look":"apron","at":[9,13],"path":[[12,13]]},
+    {"look":"indigo","at":[24,12],"path":[[22,12]]},
+    {"look":"apron","at":[15,20],"path":[[15,13]]}
   ],
   "groups": [
     {"art":"common/folk-09","at":[22,11],"flip":true},

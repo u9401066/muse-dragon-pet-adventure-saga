@@ -14,7 +14,7 @@ import { stones } from '../src/content/stones.json';
 import type { Street, Zone, ZoneObject } from '../src/content/schema.ts';
 import { reachable } from '../src/engine/map.ts';
 import { plotObject } from '../src/engine/plots.ts';
-import { cellsOf, COMPANIES, faults, hides, homesIn, homesSeen, KINDS, kindOf, mayBuild, mostFolk, peopleIn, PLANS, porchOf, SIDE, SKYLINE, SOUTH, spareOf, touching, type Cell, type House } from '../src/engine/streets.ts';
+import { cellsOf, COMPANIES, doorsteps, faults, hides, homesIn, homesSeen, KINDS, kindOf, mayBuild, mostFolk, peopleIn, PLANS, porchOf, SIDE, SKYLINE, SOUTH, spareOf, touching, type Cell, type House } from '../src/engine/streets.ts';
 import { mends, plotAt, quests, traceFiles, zones } from '../src/ui/content.ts';
 
 const between = ([a, b]: Cell, [c, d]: Cell): Cell[] => { const n = Math.max(Math.abs(c - a), Math.abs(d - b), 1); return Array.from({ length: n + 1 }, (_, i) => [Math.round(a + (c - a) * i / n), Math.round(b + (d - b) * i / n)]); };
@@ -128,12 +128,13 @@ function houses(zone: Zone): House[] {
   place(['alley'], () => false);
   place(['field'], () => out.filter((h) => !kindOf(h.art).tall).length >= Math.ceil(goal / 18));
   place(['shed', 'wall'], () => out.length >= extra + Math.floor(goal / 5));
-  // 一部分是空屋：關著窗、門口長草，散在各處
-  const singles = out.filter((h) => /\/front-/.test(h.art)).length, count = Math.min(Math.round(goal * plan.empty), Math.ceil(singles * Math.max(0.6, plan.empty * 2))), order = out.map((h, i) => ({ h, i })).filter(({ h }) => /\/front-/.test(h.art)).sort((a, b) => hash(...a.h.at, 71) - hash(...b.h.at, 71));
+  // 一部分是空屋：關著窗、門口長草，散在各處。空屋特別多的地方集中在原有的空屋旁邊，走到那裡才看得出來整條街沒有人住
+  const ghost = plan.empty >= 0.4 ? zone.objects.find((o) => o.kind === 'building' && o.id.startsWith('empty')) : undefined;
+  const singles = out.filter((h) => /\/front-/.test(h.art)).length, count = Math.min(Math.round(goal * plan.empty), Math.ceil(singles * Math.max(0.6, plan.empty * 2))), order = out.map((h, i) => ({ h, i })).filter(({ h }) => /\/front-/.test(h.art)).sort((a, b) => (ghost ? Math.hypot(a.h.at[0] - ghost.at[0], a.h.at[1] - ghost.at[1]) - Math.hypot(b.h.at[0] - ghost.at[0], b.h.at[1] - ghost.at[1]) : hash(...a.h.at, 71) - hash(...b.h.at, 71)));
   let done = 0;
   for (const { h, i } of order) {
     if (done >= count) break;
-    const art = variants('empty').filter((v) => !out.some((o) => o !== h && faceOf(o.art) === faceOf(v) && touching(o, h)) && !(plan.line && alike({ ...h, art: v }) - (faceOf(h.art) === faceOf(v) ? 1 : 0) > 1)).sort((a, b) => (used.get(a) ?? 0) - (used.get(b) ?? 0))[0];
+    const art = variants('empty').filter((v) => !out.some((o) => o !== h && faceOf(o.art) === faceOf(v) && touching(o, h)) && !(plan.line && !ghost && alike({ ...h, art: v }) - (faceOf(h.art) === faceOf(v) ? 1 : 0) > 1)).sort((a, b) => (used.get(a) ?? 0) - (used.get(b) ?? 0))[0];
     if (!art) continue;
     out[i] = { ...h, art }; used.set(art, (used.get(art) ?? 0) + 1); done++;
   }
@@ -169,15 +170,16 @@ function groups(zone: Zone, blocks: readonly House[]): Street['groups'] {
   return out;
 }
 
-/** 路人走在路上：起點彼此離得越遠越好，不經過任務、門口和出口的格子 */
+/** 路人走在路上：起點彼此離得越遠越好，不經過任務、門口和出口的格子，也不停在房子正前方 */
 function folk(zone: Zone, total: number, standing: Street['groups'], blocks: readonly House[]): Street['folk'] {
   const busy = new Set([...keepOf(zone), ...standing.flatMap(({ at: [c, r] }): Cell[] => [[c, r], [c + 1, r]])].map((c) => c.join())), seen = reachable(zone);
   for (const { at: [c, r] } of zone.exits ?? []) for (let y = -2; y <= 2; y++) for (let x = -2; x <= 2; x++) busy.add(`${c + x},${r + y}`);
   const free = ([c, r]: Cell) => /[=:]/.test(zone.rows[r]?.[c] ?? '') && seen.has(`${c},${r}`) && !busy.has(`${c},${r}`);
-  const porch = new Set(blocks.flatMap(porchOf).map((c) => c.join())), spots = lanes(zone).filter((c) => free(c) && !porch.has(c.join())), out: Street['folk'] = [], used = new Set<string>();
+  const porch = new Set([...blocks.flatMap(porchOf), ...doorsteps(zone)].map((c) => c.join())), stay = (c: Cell) => free(c) && !porch.has(c.join()), spots = lanes(zone).filter(stay), out: Street['folk'] = [], used = new Set<string>();
   const LOOKS = ['flax', 'apron', 'indigo', 'apron', 'ochre', 'flax', 'indigo'] as const;
   const stroll = ([c, r]: Cell): [number, number][] => {
-    const runs = ([[1, 0], [-1, 0], [0, 1], [0, -1]] as const).map(([dx, dy]) => { let n = 0; while (n < 7 && free([c + dx * (n + 1), r + dy * (n + 1)]) && !used.has(`${c + dx * (n + 1)},${r + dy * (n + 1)}`)) n++; return { n, to: [c + dx * n, r + dy * n] as [number, number], dy }; }).filter((e) => e.n >= 2).sort((a, b) => b.n - a.n || hash(c, r, a.dy) - hash(c, r, b.dy));
+    const runs = ([[1, 0], [-1, 0], [0, 1], [0, -1]] as const).map(([dx, dy]) => { let n = 0; while (n < 7 && free([c + dx * (n + 1), r + dy * (n + 1)]) && !used.has(`${c + dx * (n + 1)},${r + dy * (n + 1)}`)) n++; while (n && !stay([c + dx * n, r + dy * n])) n--; return { // 門前走得過去，只是不在那裡停下來
+      n, to: [c + dx * n, r + dy * n] as [number, number], dy }; }).filter((e) => e.n >= 2).sort((a, b) => b.n - a.n || hash(c, r, a.dy) - hash(c, r, b.dy));
     return runs.slice(0, 2).map((e) => e.to);
   };
   while (out.length < total) {
