@@ -17,8 +17,8 @@ export class Sun {
   term: Term | undefined;
   /** 照存檔，現在生效的故事天氣（src/engine/weather.ts「pinsOf」）。由 src/ui/usePlay.ts 換上 */
   story: readonly Pin[] = [];
-  /** 除錯用：網址加 ?debug=1&weather=rain（或 dry、still），整張地圖固定成一種。平常不設定 */
-  weather?: 'rain' | 'dry' | 'still';
+  /** 除錯用：網址加 ?debug=1&weather=rain（或 dry、still、fog、snow、wind），整張地圖固定成一種。平常不設定 */
+  weather?: 'rain' | 'dry' | 'still' | 'fog' | 'snow' | 'wind';
   /** 最近一次算出的鐘點，右上角的小天空照這個畫 */
   now: number = hours.dawn;
   private elapsed = 0;

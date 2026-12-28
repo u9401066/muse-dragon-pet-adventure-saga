@@ -30,6 +30,19 @@ test('在屋裡改了減少動態，重畫以後還在同一間、同一個位�
   expect(asked.length).toBe(1);
 });
 
+test('人在鎮上時雪開始積或融了，進出房子、落敗回來，地面都不換；換了一座鎮才照那裡的樣子', async () => {
+  const mill = { id: 'millstone' }, white = { ...mill, ground: 'snow' }, news = { completed: [], fresh: [], calmed: [] };
+  for (const [first, later] of [[mill, white], [white, mill]] as const) {
+    const { s, asked } = await room({ d: { zone: first, room: 'mill', still: true } });
+    s.refresh({ zone: later, ...news } as never);
+    expect((asked[0]!.zone as { ground?: string }).ground).toBe((first as { ground?: string }).ground);
+    const back = await room({ d: { zone: first, room: null, still: true } });
+    expect(back.s.again(later as never).ground as string | undefined).toBe((first as { ground?: string }).ground);
+  }
+  const { s } = await room();
+  expect(s.again({ id: 'seven-wells', ground: 'snow' } as never).ground).toBe('snow');
+});
+
 test('門開到一半不搶著重畫，開好了自然是新的樣子', async () => {
   const { s, asked } = await room({ busy: true });
   s.redraw(false);

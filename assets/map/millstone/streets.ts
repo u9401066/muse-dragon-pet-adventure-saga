@@ -11,7 +11,7 @@ import type { Sheetlike } from '../../../src/ui/world/board.ts';
 import { kindOf } from '../../../src/engine/streets.ts';
 import { streetOf } from '../streets/index.ts';
 import { TILE as T } from '../../../src/engine/map.ts';
-import { towns } from './scenery.ts';
+import { edgesOf, towns } from './scenery.ts';
 import { masonry } from '../verge/masonry.ts';
 import { buildingShade } from '../verge/shade.ts';
 import { fringe } from '../verge/fringe.ts';
@@ -125,7 +125,7 @@ export function finishFloor<S extends Sheetlike>(el: S, zone: Zone, room: string
   fringe(g, zone, north, Math.round(el.height / (scale*T)) - north - h, wash, stamp, side);
 
   // 巷道底色隨地景變化。碎石與淺溝已沿泥路外緣繪製。
-  const snow=zone.ground==='snow', sea=zone.water==='sea';
+  const snow=zone.ground==='snow', sea=zone.water==='sea', low=edgesOf(zone);
   const limit = vergeOf(zone);
   const blocked = new Set(zone.objects.map(o=>o.at.join(',')));
   for (let r=0;r<h;r++) for(let c=0;c<w;c++) {
@@ -137,7 +137,7 @@ export function finishFloor<S extends Sheetlike>(el: S, zone: Zone, room: string
     if (tile==='.' && !blocked.has(c+','+r)) {
       const rim=[at(c-1,r),at(c+1,r),at(c,r-1),at(c,r+1)].some(t=>['T','H','#','=','~',':'].includes(t));
       if (rand() < (snow ? .065 : rim ? .32 : .08)) {
-        const id = art.edges[Math.floor(rand()*art.edges.length)]!;
+        const id = low[Math.floor(rand()*low.length)]!;
         const px=x+14+rand()*20, py=y+22+rand()*23;
         const size=Math.min(limit(c,r),(snow?12:18)+rand()*(rim?19:10)), flip=rand()<.5;
         if (size) stamp(id,px,py,size,.94,flip);
@@ -160,6 +160,17 @@ export function finishFloor<S extends Sheetlike>(el: S, zone: Zone, room: string
   }
   paintWaterBed(g, zone, side, Math.round(el.height / (scale*T)) - north);
   softenJoins(g, zone);
+  // 屋基和泥路的交界是直的。草地上看不出來，雪地上會露出直線和直角，堆一點雪蓋過去。門開在南面，南面不堆
+  if (snow) for (let r=0;r<h;r++) for (let c=0;c<w;c++) {
+    if (at(c,r)!=='H') continue;
+    for (const [dx,dy] of [[1,0],[-1,0],[0,-1]] as const) {
+      if (!'=:'.includes(at(c+dx,r+dy)||' ')) continue;
+      for (let i=0;i<4;i++) {
+        const along=(i+.5)*T/4+rand()*8-4, off=rand()*7-3;
+        wash((c+.5)*T+dx*(T/2+off)+(dy?along-T/2:0),(r+.5)*T+dy*(T/2+off)+(dx?along-T/2:0),15+rand()*13,12+rand()*9,'#dfe5ecd8');
+      }
+    }
+  }
   buildingShade(g, zone, textures);
   canopyShade(g, zone, textures);
   for (const o of zone.objects) {
@@ -169,7 +180,7 @@ export function finishFloor<S extends Sheetlike>(el: S, zone: Zone, room: string
     if (!snow) for (const edge of [-1,1]) stamp(art.edges[0]!,x+edge*(a*T*.48),y+5,22,.95,edge===1);
   }
   // 背景房屋的地基：屋前踩實的泥土，牆腳壓一道短影，牆角長草。
-  const yard = art.edges.find(id => id !== 'lily');
+  const yard = low.find(id => id !== 'lily');
   for (const { art: code, at: [c,r] } of streetOf(zone.id).houses) {
     const { size: [a,b], tall } = kindOf(code), x=(c+a/2)*T, y=(r+b)*T;
     if (!tall) continue;

@@ -1,6 +1,6 @@
 import { TILE } from '../../../src/engine/map.ts';
 import type { Zone } from '../../../src/content/schema.ts';
-import { towns } from '../millstone/scenery.ts';
+import { edgesOf, towns } from '../millstone/scenery.ts';
 
 import { cut } from '../../../src/ui/world/board.ts';
 import { BED, SIDE, SOUTH } from './bounds.ts';
@@ -75,7 +75,7 @@ export function outcrop(zone: Zone, c: number, r: number) {
   const previous = c > 0 && /[#T]/.test(row[c-1]!) ? formation(zone,c-1,r) : undefined;
   const uphill = behind === 'T' || behind === '#' ? formation(zone,c,r-1) : undefined;
   const patch = (c * 31 + r * 53 + zone.id.length * 7) % 17;
-  const grass = art.edges.find(id => id !== 'lily') ?? art.edges[0]!;
+  const edges = edgesOf(zone), grass = edges.find(id => id !== 'lily') ?? edges[0]!;
   // 相鄰兩格的大樹與岩壁若取到同一輪廓，改成當地的林下層或小岩脊，保留高低落差。
   const sameRow = previous?.id === shape.id && previous.width >= 70;
   const sameSlope = uphill?.id === shape.id && uphill.width >= 70;

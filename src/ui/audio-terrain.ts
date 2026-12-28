@@ -61,6 +61,10 @@ function layer(d: Desk, buffer: AudioBuffer, hz: number, rate: number) {
 }
 
 type Layer = ReturnType<typeof layer>;
+/** 風一陣一陣的 */
+const flurry = (t: number) => 1 + .24 * Math.sin(t * 1.7) + .15 * Math.sin(t * 3.17);
+/** 故事裡的強風有多大聲：和高山上的風差不多 */
+const HOWL = .085;
 export class TerrainAudio {
   private wind?: Layer;
   private wash?: Layer;
@@ -86,17 +90,20 @@ export class TerrainAudio {
     this.next = 0;
   };
 
-  /** 城鎮裡只聽雨：和大地圖同一層聲音、一樣大聲，沒有野外的風和河 */
-  shower(time: number, held: boolean, rain: number) {
+  /** 城鎮裡只聽雨和強風：和大地圖同一層聲音、一樣大聲，沒有平常的風和河。gust 是強風，0 到 1 */
+  shower(time: number, held: boolean, rain: number, gust = 0) {
     if (time < this.next && !held) return;
-    const d = held || rain <= .01 ? null : this.desk();
-    if (!d) { if (this.wash) this.stop(); return; }
+    const d = held || (rain <= .01 && gust <= 0) ? null : this.desk();
+    if (!d) { if (this.wash || this.wind) this.stop(); return; }
     this.next = time + 250;
-    this.wash ??= layer(d, noiseOf(d), 2600, 1);
-    this.wash.set(.023*rain);
+    if (rain > .01) this.wash ??= layer(d, noiseOf(d), 2600, 1);
+    this.wash?.set(.023*rain);
+    if (gust > 0) this.wind ??= layer(d, noiseOf(d), 300, .72);
+    const flutter = flurry(d.ctx.currentTime);
+    this.wind?.set(HOWL * gust * flutter, 380 * flutter);
   }
 
-  update(time: number, r: Realm, x: number, y: number, held: boolean, stage?: Water, rain=0) {
+  update(time: number, r: Realm, x: number, y: number, held: boolean, stage?: Water, rain=0, strong=0) {
     if (time < this.next && !held) return;
     const d = held ? null : this.desk();
     if (!d) { if (this.wind) this.stop(); return; }
@@ -109,12 +116,12 @@ export class TerrainAudio {
     const lake = !river && !fine && (habitat === 'stream' || habitat === 'ravine');
     const near = river ? Math.min(1, (6 - river.d) / 4) : fine ? .8 : 0;
     const rush = Math.min(1, (river?.speed ?? 0) / 4);
-    const t = d.ctx.currentTime, gust = 1 + .24 * Math.sin(t * 1.7) + .15 * Math.sin(t * 3.17);
+    const t = d.ctx.currentTime, gust = flurry(t);
     const wave = 1 + .54 * Math.sin(t * 1.2 + Math.sin(t * .83));
     // 同一組風與水聲跟著地勢漸變。水霧蓋過細水聲，河口只剩緩慢拍岸的浪。
     this.wind ??= layer(d, noiseOf(d), 300, .72);
     this.wash ??= layer(d, noiseOf(d), 900, 1);
-    this.wind.set((.026 + high * .058 + .05 * falls) * gust, (210 + high * 250) * gust);
+    this.wind.set((.026 + high * .058 + .05 * falls + (HOWL - .026) * strong) * gust, (210 + high * 250 + 170 * strong * (1 - high)) * gust);
     const leaves = forest ? .017 * gust : 0;
     const water = surf ? .036 * wave * (river ? near : 1) : lake ? .016 * wave :
       near * (fine ? .011 : .034 + .012 * rush);

@@ -3,7 +3,7 @@ import type { Zone } from '../../../src/content/schema.ts';
 import { TILE } from '../../../src/engine/map.ts';
 import { partKey, swatch } from '../../../src/ui/world/board.ts';
 import { outcrop, outskirts } from './terrain.ts';
-import { towns } from '../millstone/scenery.ts';
+import { edgesOf, towns } from '../millstone/scenery.ts';
 import { cleared } from '../streets/index.ts';
 import { BED, SIDE, SKYLINE } from './bounds.ts';
 
@@ -196,7 +196,7 @@ export function headland(textures: Phaser.Textures.TextureManager, zone: Zone, c
   };
   const art = towns[zone.id]!, harbour = zone.id === 'three-lamps-harbor';
   const rock = art.ledges?.[0] ?? art.rock ?? art.trees[0]!;
-  const bank = art.edges.find(k => k !== 'lily')!;
+  const bank = edgesOf(zone).find(k => k !== 'lily')!;
   const bend = harbour || centre < width / 2 ? 1 : -1;
   if (harbour) {
     stamp('basalt', -42, -14, 103);

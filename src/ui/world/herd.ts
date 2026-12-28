@@ -14,6 +14,7 @@ import { foeOnMap, PER_METER, scaleOf } from './foe-map.ts';
 import { Halo } from './halo.ts';
 import { lettered, mapFont } from './lettering.ts';
 import { ABOVE_DECK, brow, covers, deck, emit } from './link.ts';
+import { LAYER, type Spot } from './skies.ts';
 import { footShade } from './walker.ts';
 
 type Pose = 'blank' | 'restored';
@@ -51,6 +52,7 @@ export class Herd {
   private chasing = false; private friend: string | null = null; private hailed: string | null = null; private hailedAt = -Infinity;
   /** 不會開打的那幾隻，上一次點頭的時間 */
   private greeted = new Map<string, number>();
+  private foggy = false;
   private slow = false; private lag = 0; private clock = 0;
   private off: () => void;
 
@@ -61,12 +63,14 @@ export class Herd {
     this.off = onGentle(() => this.clear());
     stage.scene.events.once('shutdown', () => this.close());
   }
+  /** 畫面上的每一隻。霧要讓開，牠一定看得到 */
+  spots(): Spot[] { return [...this.actors.values()].filter((a) => a.img.visible).map((a) => [a.img.x, a.img.y - a.tall * .45, Math.max(58, a.tall * .95), .84] as const); }
   /** 有一隻正在過來。帶路時推搖桿只是暫時換手 */
   get chased(): boolean { return this.chasing; }
 
   update({ x, y, dt, held, guided, left, sky }: Scout): void {
     const { wild, stage: { scene, dpr, lift } } = this, secs = Math.min(dt, 50) / 1000, was = this.last ?? { x, y }, jump = Math.hypot(x - was.x, y - was.y) > 3;
-    this.last = { x, y }; this.clock += secs;
+    this.last = { x, y }; this.clock += secs; this.foggy = sky.fog > .01;
     this.strain(secs, held);
     const { left: l, right: r, top: t, bottom: b, width } = scene.cameras.main.worldView;
     if (!width) return;
@@ -180,7 +184,7 @@ export class Herd {
     else a.ring?.update(px, py, look.y * S - 2, false, false, 0);
     if (look.name) {
       a.tag ??= lettered(this.stage.scene.add.text(0, 0, gentleName(id, info.name), { fontFamily: mapFont('kai'), fontStyle: '700', fontSize: '15px', color: '#fff8e4', stroke: '#3a2412', strokeThickness: 4, resolution: 2 }).setOrigin(0.5, 1));
-      a.tag.setPosition(px, py - a.tall - 6).setDepth(look.y * S + 1).setVisible(true).setAlpha(a.shown);
+      a.tag.setPosition(px, py - a.tall - 6).setDepth(90000).setVisible(true).setAlpha(a.shown);
     } else a.tag?.setVisible(false);
   }
   private gaitOf(id: string): keyof typeof GAIT { return this.wild.gait(id); }
@@ -201,7 +205,8 @@ export class Herd {
   private ring(b: Body): void {
     const g = this.stage.scene.add.graphics(), x = b.x * S, y = b.y * S;
     this.rings.push({ g, x, y: y - this.stage.lift(x, y), kind: this.wild.kind(b.kind.id).kind, age: 0 });
-    g.setDepth(y - 1);
+    // 有霧時畫在霧的上面，濃霧裡也知道牠看見你了
+    g.setDepth(this.foggy ? LAYER.kingdom.over : y - 1);
   }
   private ripple(dt: number): void {
     const { still } = this.stage;

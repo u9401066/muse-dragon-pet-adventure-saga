@@ -4,7 +4,9 @@ import { CAST } from '../../../assets/map/route-depth/thin.ts';
 import { sheet as watchSheet } from '../../../assets/map/watch050/layout.ts';
 import { terraceUrl } from '../../../assets/map/watch050/terrace.ts';
 import { canopy, sweep } from '../../../assets/maps/turns/window.ts';
-import { Framed, RiverLayer, shower } from './rain.ts';
+import { Framed, RiverLayer } from './rain.ts';
+import { gustOf, LAYER, Skies, type Spot } from './skies.ts';
+import { hillAt } from './town-sky.ts';
 import { sun } from '../../../assets/map/daylight/sun.ts';
 import { skyAt } from '../../../assets/map/daylight/weather.ts';
 import type { Term } from '../../../assets/map/daylight/calendar.ts';
@@ -29,6 +31,7 @@ import { lens } from '../../../assets/maps/expedition/scale.ts';
 import { onBridge } from '../../engine/bridges.ts';
 import { Boarding } from '../../engine/ferry.ts';
 import { follow, ontoDeck, walk } from '../../engine/kingdom-walk.ts';
+import { habitatElevation } from '../../engine/landform/ecology.ts';
 import { latLon } from '../../engine/map.ts';
 import { paceOf, sample, SCALE, STROLL, type Pt, type Realm } from '../../engine/realm.ts';
 import { Country, type Mark, type Tale } from './country.ts';
@@ -45,6 +48,7 @@ import type { Wilds } from '../roaming.ts';
 import type { Herd } from './herd.ts';
 
 const S = SCALE;
+const HEIGHT = { at: habitatElevation, unit: S };
 const NAMES: Record<string, string> = { '=': '王國大道', b: '航線', '.': '原野', t: '森林' };
 /** 五區與王畿的風：雪、林間的光點、草屑、落葉、海風、花瓣。[顏色, 橫風, 落速, 大小] */
 const AIR: readonly (readonly [number, number, number, number])[] = [[0xffffff, 14, 30, 1.7], [0xf3f28e, 8, -3, 1.4], [0xffebbf, 90, 9, 1.6], [0xdfa346, 40, 13, 1.8], [0xf8f4df, 26, 10, 1.3], [0xfbe3b4, 22, 11, 1.5]];
@@ -131,7 +135,10 @@ export class KingdomScene extends Phaser.Scene {
   private ferry!: Ferry;
   private blank!: Blank;
   private lastRipple = -Infinity;
-  /** 雨絲和飛絮上次畫到哪一刻、哪一塊 */
+  private skies!: Skies;
+  /** 走近城門時鏡頭會拉遠；這是沒有拉遠時的縮放 */
+  private wide = 1;
+  /** 飛絮上次畫到哪一刻、哪一塊 */
   private aired = 0;
   private framed = new Framed();
   private river!: RiverLayer;
@@ -177,7 +184,7 @@ export class KingdomScene extends Phaser.Scene {
     const { realm, still } = data, [W, H] = realm.k.size, cam = this.cameras.main;
     let [x, y] = realm.settle(...data.at);
     cam.setBackgroundColor('#22748a').setBounds(0, 0, W * S, H * S);
-    const fit = () => cam.setZoom(data.dpr * lens(cam.width / data.dpr, cam.height / data.dpr)); fit();
+    const fit = () => cam.setZoom(this.wide = data.dpr * lens(cam.width / data.dpr, cam.height / data.dpr)); fit();
     this.scale.on('resize', fit); this.events.once('shutdown', () => { this.scale.off('resize', fit); this.path = []; this.detour.drop(); emit('guiding', false); });
     this.party = new Party(this, x * S, y * S, 64, still, data.big);
     this.daylight = new Outdoors(this, still, this.party);
@@ -200,6 +207,7 @@ export class KingdomScene extends Phaser.Scene {
     this.shimmer = this.add.graphics().setDepth(-8);
     this.river = new RiverLayer(this.shimmer,sun,this.party,still);
     this.air = this.add.graphics().setDepth(89980).setScrollFactor(1);
+    this.skies = new Skies(this, still, LAYER.kingdom);
     this.ridges = ridgeline(this,realm,data.art,still);
     this.clouds = still ? null : Clouds.make(this, 89985);
     this.ferry = new Ferry(this, this.party, still, realm);
@@ -300,10 +308,12 @@ export class KingdomScene extends Phaser.Scene {
     if (p.barred) { this.halt(); this.pace.stop(); paths.release(); }
     if (p.entered) emit('hint', p.entered.gate.name);
     const sky = this.sky = skyAt(sun, p.x, p.y);
-    if (sky.still) this.halted += time - this.clock;
+    const gust = gustOf(sky), past = this.clock ? time - this.clock : 0;
+    // 停住時不走；強風時樹和飛絮走得快一點
+    this.halted += sky.still ? past : -1.3 * gust * past;
     this.clock = time;
     // 時間停住的地方，風聲水聲都沒有
-    this.terrainAudio.update(time,realm,p.x,p.y,hold.on || document.hidden || sky.still,this.river.water,sky.rain);
+    this.terrainAudio.update(time,realm,p.x,p.y,hold.on || document.hidden || sky.still,this.river.water,sky.rain,gust);
     const went = Math.hypot(p.x - x, p.y - y);
     if (!assist && !this.path.length) this.feel(dt, went, v * Math.hypot(go.x, go.y), x, y);
     else this.stuck = 0;
@@ -341,7 +351,8 @@ export class KingdomScene extends Phaser.Scene {
       marker.state = state;
       marker.halo.update(a * S, b * S, b * S - 40, state === 2, state > 0, time);
     }
-    this.country.update(time, this.party, this.halted);
+    this.country.update(time, this.party, this.halted, gust, sky.snow > .05 || gust > 0);
+    this.skies.update(sky, time, past, hold.on || document.hidden, { eye: { x: this.party.x, y: this.party.y - this.country.relief.lift(this.party.x, this.party.y) }, spots: this.clearings, hill: hillAt(p.x, p.y), height: HEIGHT, leafy: !sea, paper: this.blank.image, zoom: this.wide });
     this.blank.wipe(this.party.x, this.party.y, 11 * S * (1 + boots.sight));
     // 讀故事時停在原來那一刻；手機轉向了，照新的範圍補畫
     const moved = this.framed.moved(this.cameras.main.worldView);
@@ -367,6 +378,13 @@ export class KingdomScene extends Phaser.Scene {
     emit('fps', this.game.loop.actualFps); pace(this.game.loop.actualFps);
   }
 
+  /** 霧要讓開的地方：失名者、眼前的門口和見聞 */
+  private clearings = (): Spot[] => {
+    const out: Spot[] = this.herd?.spots() ?? [];
+    for (const { at: [x, y], state } of this.halos) if (state) out.push([x * S, y * S - 14, 70, .7]);
+    return out;
+  };
+
   /** 水面的短波與空中的飛絮：以世界座標取樣，鏡頭移動時不會跟著跑 */
   private breathe(time: number): void {
     const view = this.cameras.main.worldView, { realm, still } = this.d, t = still ? 0 : time / 1000;
@@ -382,7 +400,7 @@ export class KingdomScene extends Phaser.Scene {
     }
     if (still) return;
     const a = this.air.clear();
-    if (this.sky.rain > .01) return shower(a,view,t,this.sky.rain);
+    if (this.sky.rain > .01 || this.sky.snow > .01) return;
     const fly = t - this.halted / 1000;
     const [color, wind, fall, size] = AIR[this.biome]!, W = view.width + 20, H = view.height + 20, wrap = (v: number, from: number, len: number) => v - Math.floor((v - from) / len) * len;
     for (let i = 0; i < 26; i++) {

@@ -39,6 +39,7 @@ const RULES: Rule[] = [
   { pattern: /^(src\/ui\/([Oo]pening|cover|packs|game\.)|assets\/opening\/|tests\/opening)/, label: '開場動畫', tests: ['./tests/opening.smoke.ts'] },
   { pattern: /^(src\/(engine\/(weather|quest)|content\/(story|quests|roads|maps|narration|traces|schema)|ui\/(SkyDial|usePlay|world\/(KingdomScene|rain|tides)))|assets\/map\/(daylight\/(weather|sun)|kingdom048)|scripts\/story-weather|tests\/weather)/, label: '天氣', tests: ['./tests/weather.smoke.ts', './assets/map/kingdom048/ripples.smoke.ts'] },
   { pattern: /^(src\/(engine\/weather|content\/(story-weather|maps\/kingdom)|ui\/(audio-terrain|flow|world\/(town-sky|rain)))|assets\/map\/daylight\/(weather|sun)|tests\/town-rain)/, label: '城鎮裡的天氣', tests: ['./tests/town-rain.smoke.ts'] },
+  { pattern: /^(src\/(engine\/weather|content\/story-weather|ui\/(SkyDial|aims|world\/(skies|air|town-sky|fauna|fx\/(fog|snow|gale|pan|weather))))|assets\/map\/daylight\/(weather|sun)|tests\/sky-(draw|stage))/, label: '霧、雪、大風的畫面', tests: ['./tests/sky-draw.smoke.ts'] },
   { pattern: /^src\/engine\//, label: '引擎', tests: ['./tests/engine.smoke.ts', './tests/engine.edge.ts', './tests/stats.smoke.ts', './assets/items/checks/compare.smoke.ts'] },
   // 出題程式各科有自己的規則，不必連戰鬥數值表、任務與痕跡一起算
   { pattern: /^src\/engine\/(?!((math|science|social|chinese|english|lore|heard)?gen|hands|made)\b)/, label: '引擎的規則', tests: ['./tests/zone.smoke.ts', './tests/duel.smoke.ts', './tests/save.smoke.ts', './tests/quest.smoke.ts', './tests/trace.smoke.ts'] },

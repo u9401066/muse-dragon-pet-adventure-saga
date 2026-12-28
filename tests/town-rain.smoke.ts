@@ -13,7 +13,7 @@ import type { Desk } from '../src/ui/audio.ts';
 import { TerrainAudio } from '../src/ui/audio-terrain.ts';
 import { quests, towns, zones } from '../src/ui/content.ts';
 import { gateOf, stopOf } from '../src/ui/flow.ts';
-import { TownSky } from '../src/ui/world/town-sky.ts';
+import { town } from './sky-stage.ts';
 
 const { term, now, story } = sun;
 afterAll(() => { Object.assign(sun, { term, now, story }); });
@@ -27,20 +27,13 @@ const townsOf = (r: Pick<StoryWeather, 'where'>): Zone[] => zones.filter((z) => 
 const doors = (z: Zone): Pt[] => { const [x, y] = stopOf(z).at; return [gateOf(z), [x, y], [x - 3.6, y], [x + 3.6, y], [x, y - 3.6]]; };
 const RAIN = { none: [0, 0], light: [.3, .5], some: [.7, .8], heavy: [.9, 1] } as const;
 
-/** 只有畫筆和鏡頭的場景。雨絲畫了幾次、清了幾次都數得到 */
-function stage(at: Pt, still = false) {
-  const seen = { drawn: 0, shown: false, wide: 0 }, view = { x: 100, y: 200, width: 390, height: 780 };
-  const g: Record<string, unknown> = new Proxy({}, { get: (_, key) => (...a: unknown[]) => { if (key === 'fillRect') seen.wide = a[2] as number; if (key === 'strokePath') { seen.drawn++; seen.shown = true; } if (key === 'clear') seen.shown = false; return g; } });
-  const scene = { add: { graphics: () => g }, cameras: { main: { worldView: view } }, events: { on() {}, once() {}, off() {} } };
-  return { seen, view, sky: new TownSky(scene as never, at, still, new TerrainAudio(() => null)) };
-}
 /** 四季的中午到傍晚，本來會有陣雨的時候 */
 function* hours() { for (const term of ['first', 'winter', 'summer'] as const) for (const now of [7, 13.4, 14.6]) yield { term, now }; }
 /** 這一刻走進這座城，畫面對不對。說不出毛病就是空的 */
 function wrong(r: Pick<StoryWeather, 'rain' | 'snow' | 'still' | 'fog' | 'wind' | 'lying' | 'water' | 'fogHours'>, z: Zone): string {
   for (const at of doors(z)) for (const { term, now } of hours()) {
     sun.term = term; sun.now = now;
-    const { seen, sky } = stage(at), { now: w } = sky.update(1000, false), say = (what: string) => `${z.name} ${at} ${term} ${now} 點：${what}（${w.why}）`;
+    const { seen, sky } = town(at), { now: w } = sky.update(1000, false), say = (what: string) => `${z.name} ${at} ${term} ${now} 點：${what}（${w.why}）`;
     if (r.rain) { const [low, high] = RAIN[r.rain]; if (w.rain < low || w.rain > high) return say(`要 ${r.rain}，雨是 ${w.rain}`); }
     if (seen.shown !== w.rain > .01) return say('雨絲和天氣不一樣');
     if (r.still !== undefined && w.still !== r.still) return say('停住不對');
@@ -145,22 +138,22 @@ test('沒有故事的時候，城裡和大地圖同一點、同一刻一模一�
   let wet = 0;
   for (const z of towns) for (const at of doors(z)) for (let hour = 12; hour < 18; hour += .1) {
     sun.now = hour;
-    const { seen, sky } = stage(at), { now } = sky.update(1000, false);
+    const { seen, sky } = town(at), { now } = sky.update(1000, false);
     expect(now).toEqual(skyAt(sun, ...at)); expect(seen.shown).toBe(now.rain > .01);
     if (seen.shown) wet++;
   }
   expect(wet).toBeGreaterThan(20);
 });
 
-test('讀故事時雨停在原地，轉向了照新的範圍補畫；故事說雨停了，不必等走動就擦掉。減少動態沒有雨絲。停住的時候時間不走，讀完接著走', () => {
-  const at = stopOf(zones.find((z) => z.id === 'three-lamps-harbor')!).at as Pt, { seen, view, sky } = stage(at);
+test('讀故事時雨停在原地，轉向了照新的範圍補畫；故事說雨停了，不必等走動就擦掉。減少動態時雨絲畫一次就不動。停住的時候時間不走，讀完接著走', () => {
+  const at = stopOf(zones.find((z) => z.id === 'three-lamps-harbor')!).at as Pt, { seen, view, sky } = town(at);
   sun.weather = 'rain'; sky.update(1000, false); sky.update(1016, false); expect(seen).toEqual({ drawn: 2, shown: true, wide: 390 });
   sky.update(1032, true); expect(seen.drawn).toBe(2);
   // 讀到一半手機轉向：照新的範圍補畫一次，不會有一塊沒有雨
   view.width = 480; view.height = 390; sky.update(1036, true); sky.update(1040, true); expect(seen).toEqual({ drawn: 3, shown: true, wide: 480 });
   sun.weather = 'dry'; sky.update(1048, true); expect(seen.shown).toBe(false);
   sun.weather = 'rain'; sky.update(1064, true); expect(seen.shown).toBe(true);
-  const quiet = stage(at, true); expect(quiet.sky.update(1000, false).now.rain).toBe(.75); expect(quiet.seen.drawn).toBe(0);
+  const quiet = town(at, true); expect(quiet.sky.update(1000, false).now.rain).toBe(.75); quiet.sky.update(1016, false); quiet.sky.update(1032, false); expect(quiet.seen).toEqual({ drawn: 1, shown: true, wide: 390 });
   sun.weather = 'dry'; const t = sky.update(2000, false).time;
   sun.weather = 'still'; expect([2500, 3000].map((n) => sky.update(n, false).time)).toEqual([t, t]); expect(seen.shown).toBe(false);
   sun.weather = 'dry'; expect(sky.update(3016, false).time).toBe(t + 16);

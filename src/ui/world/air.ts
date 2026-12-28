@@ -3,6 +3,7 @@ import Phaser from 'phaser';
 import type { Gate } from '../../engine/map.ts';
 import type { Weather } from '../../engine/weather.ts';
 import { canvas, INK } from './ink.ts';
+import { gustOf } from './skies.ts';
 
 const KEY = 'air';
 const FRAMES = { glow: [0, 0, 64, 64], puff: [64, 0, 48, 48], leaf: [0, 64, 14, 12], leaf2: [16, 64, 14, 12], up: [32, 64, 26, 16], flat: [60, 64, 26, 16], arrow: [88, 64, 24, 24], dust: [116, 64, 6, 6] } as const;
@@ -73,27 +74,29 @@ export class Air {
     }
     if (this.still) return;
     for (const a of this.arrows) this.bob(a, Math.sin(t * 3) * 3);
-    // 下雨時雨絲取代落葉，鳥也不飛；時間停住時葉子停在半空中
-    const dry = !sky || sky.rain <= .01, calm = !sky?.still;
+    // 下雨下雪時不飄落葉，鳥也不飛（強風也是）；時間停住時葉子停在半空中
+    const dry = !sky || (sky.rain <= .01 && sky.snow <= .01), calm = !sky?.still;
     if (!calm) dt = 0;
+    // 強風：葉子跟著風橫著跑，煙壓得低低的
+    const gust = sky ? gustOf(sky) : 0, blow = gust * (sky && sky.wind.dx < 0 ? -1 : 1);
     for (const m of this.leaves) {
       m.img.setVisible(dry);
       if (!dry) continue;
-      m.x -= dt * 0.013 * (1 + Math.sin(m.seed)); m.y += dt * 0.021;
+      m.x += dt * (0.2 * blow * (1 + .3 * Math.sin(m.seed)) - 0.013 * (1 - gust) * (1 + Math.sin(m.seed))); m.y += dt * 0.021;
       // 飄出畫面就從另一側進來，永遠只有這幾片
       const x = Phaser.Math.Wrap(m.x - view.x, -30, view.width + 30), y = Phaser.Math.Wrap(m.y - view.y, -30, view.height + 30);
       m.img.setPosition(view.x + x + Math.sin(t * 1.4 + m.seed) * 16, view.y + y).setRotation(Math.sin(t * 1.9 + m.seed) * 1.3);
     }
     this.puffs.forEach((m, i) => {
       const k = (t * 0.16 + (i % PUFFS) / PUFFS) % 1;
-      m.img.setPosition(m.x + k * 26 + Math.sin(t + m.seed) * 3, m.y - k * 74).setScale(0.2 + k * 0.55).setAlpha(Math.min(1, k * 6) * (1 - k) * (this.warm ? 0.95 : 0.4));
+      m.img.setPosition(m.x + k * (26 * (1 - gust) + 78 * blow) + Math.sin(t + m.seed) * 3, m.y - k * 74 * (1 - .5 * gust)).setScale(0.2 + k * 0.55).setAlpha(Math.min(1, k * 6) * (1 - k) * (this.warm ? 0.95 : 0.4));
     });
     // 每隔一陣子有一小群鳥橫過天空
     this.flock += dt;
     if (this.flock > 17000) this.flock = 0;
     const k = this.flock / 8000;
     this.birds.forEach((m, i) => {
-      if (k > 1 || !dry || !calm) { m.img.setVisible(false); return; }
+      if (k > 1 || !dry || !calm || gust > 0) { m.img.setVisible(false); return; }
       m.img.setVisible(true).setFrame(Math.sin(t * 9 + i) > 0 ? 'up' : 'flat').setPosition(view.x - 60 + k * (view.width + 160) - i * 24, view.y + view.height * (0.42 - k * 0.2) + (i % 2) * 18 + Math.sin(t * 2 + i) * 4);
     });
     for (const m of this.dust) m.img.setPosition(m.x + Math.sin(t * 0.3 + m.seed) * 22, m.y + Math.cos(t * 0.23 + m.seed * 2) * 16).setAlpha(0.3 + 0.3 * Math.sin(t * 0.8 + m.seed));

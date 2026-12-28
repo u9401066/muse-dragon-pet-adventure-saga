@@ -377,8 +377,8 @@ export class Country {
   /** 站到樹或屋子後面，輪廓也要看得見的，除了隊伍還有誰 */
   watch = (body: Phaser.GameObjects.Image, reach: number): (() => void) => this.sight.watch(body, reach);
   /** 樹梢隨風輕擺；遮擋只淡化在人物輪廓內 */
-  /** halted：在時間停住的地方待了多久。樹從停住的那一刻接著晃 */
-  update(time: number, party: Party, halted = 0): void {
+  /** halted：在時間停住的地方待了多久。樹從停住的那一刻接著晃。gust：強風，0 到 1，樹晃得大。rough：下雪或大風，鳥躲起來 */
+  update(time: number, party: Party, halted = 0, gust = 0, rough = false): void {
     this.edge.step(this.plant, this.draft.start, this.resumeTile);
     const cam = this.scene.cameras.main, view = cam.worldView;
     this.tides.update(time,view);
@@ -412,7 +412,7 @@ export class Country {
       if (g.depth < 0) continue;
       const animal = this.animals.get(g);
       if (animal) {
-        animal(time,dt,alpha,view,party,this.animalTime);
+        animal(time,dt,alpha,view,party,this.animalTime,rough);
         this.sight.check(g);
         continue;
       }
@@ -420,7 +420,7 @@ export class Country {
       this.sight.check(g);
       if (this.still || !g.visible) continue;
       const sway = g.getData('sway');
-      if (typeof sway === 'number') g.setRotation(Math.sin((time - halted) / 1300 + sway) * 0.011);
+      if (typeof sway === 'number') g.setRotation(Math.sin((time - halted) / 1300 + sway) * 0.011 * (1 + 1.6 * gust));
     }
     for (const { img } of this.built.values()) if (img.depth>=0) this.sight.check(img);
     this.sight.paint();

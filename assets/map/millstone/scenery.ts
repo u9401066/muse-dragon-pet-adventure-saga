@@ -68,6 +68,7 @@ import leopardCat from './leopard-cat.webp';
 import nightHeron from './night-heron.webp';
 import otter from './otter.webp';
 import roots from './roots.webp';
+import type { Zone } from '../../../src/content/schema.ts';
 import type { Sheet } from '../../../src/ui/world/props.ts';
 import { landmark } from '../streets/landmark/sheet.ts';
 
@@ -236,6 +237,9 @@ export const towns: Record<string, Town> = {
     edges: ['fern', 'tea', 'reed'], extras: [...banks, 'logs'],
   },
 };
+
+/** 路邊長什麼矮草。積了雪就只剩乾掉的芒草 */
+export const edgesOf = (zone: Pick<Zone, 'id' | 'ground'>): Art[] => { const all = towns[zone.id]!.edges; return zone.ground === 'snow' && all.includes('reed') ? ['reed'] : all; };
 
 /** 這個地區原有的房子、樹石與陳設 */
 function placeKeys(id: string): string[] {
