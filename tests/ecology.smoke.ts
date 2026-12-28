@@ -95,12 +95,14 @@ test('城外田界留在乾岸，讓開大道、小徑、舊田、見聞牌與�
       expect(['.','t']).toContain(r.ground(u,v));
     }
     if(p.work==='fish') expect(r.coast.near(x,y,6)).toBeTruthy();
-    if(p.work==='pasture') expect(habitatElevation(x,y)).toBeGreaterThan(1600);
-    if(p.work==='rice') expect(annualRain(x,y)).toBeGreaterThanOrEqual(1100);
+    if(p.work==='pasture'&&p.town!=='風鈴哨塔') expect(habitatElevation(x,y)).toBeGreaterThan(1600);
+    if(p.town==='風鈴哨塔') expect(p.work).toBe('pasture');
+    if(p.town==='無聲穀窖') expect(p.work).toBe('empty');
+    if(x===578&&y===334) expect(p.work).toBe('mine');
   }
 });
 
-test('跨磚造景保留農具、麥捆與晒魚架，長明城不先抓港口立牌',()=>{
+test('跨磚造景保留農具、空車與晒魚架，長明城不先抓港口立牌',()=>{
   const {ground,art}=scatterer(), seen=new Set<string>();
   const yards=hinterland(r,0,0,Math.max(...r.k.size)*SCALE);
   for(const key of yardArt) {
@@ -119,16 +121,33 @@ test('跨磚造景保留農具、麥捆與晒魚架，長明城不先抓港口�
     }
   }
   expect(seen.has('長明城/prop-cart')).toBeTrue();
-  expect(seen.has('石磨鎮/grain')).toBeTrue();
+  expect(seen.has('石磨鎮/prop-cart')).toBeTrue();
+  expect(seen.has('無聲穀窖/prop-dorn-cart')).toBeTrue();
+  expect(seen.has('石磨鎮/grain')).toBeFalse();
   expect(seen.has('三燈港/prop-fishrack')).toBeTrue();
   expect(localArt(r,...r.k.center.at)).not.toContain('prop-fishrack');
+});
+
+test('千階田和百塘田的水田避開道路與舊站口，站名收進手札',()=>{
+  for(const p of paddies){
+    const x=p.x/SCALE,y=p.y/SCALE;
+    const id='field-farm-'+Math.round(x*100)+'-'+Math.round(y*100)+'-second';
+    expect(fieldNote(r,id)?.name).toContain(p.seed===817?'百塘田':'千階田');
+    for(let a=-112;a<=112;a+=7)for(let b=-80;b<=80;b+=8){
+      const u=x+a/SCALE,v=y+b/SCALE;
+      expect(r.verge(u,v)).toBeGreaterThan(0);
+      expect(r.dryLand(u,v)).toBeTrue();
+      expect(inCreek(u,v)).toBeFalse();
+      expect(nearestSpot(r.spots,u,v)).toBeLessThan(0);
+    }
+  }
 });
 
 test('城郊、梯田及百塘支渠換季時田界固定，只有走到農田旁才讀得到當季作物',()=>{
   const span=Math.max(...r.k.size)*SCALE;
   const yards=hinterland(r,0,0,span), fields=plotsAt(r,0,0,span);
-  const farmland=[...yards.filter(y=>['rice','tea','roots','pasture'].includes(y.work)),
-    ...fields.filter(f=>f.kind!=='coast')];
+  const farmland=[...yards.filter(y=>['wheat','radish','tea','roots','pasture'].includes(y.work)),
+    ...fields.filter(f=>f.kind!=='coast'),...paddies];
   const seasons=['second','summer','first','winter'] as const;
   for (const p of farmland) {
     const x=p.x/SCALE,y=p.y/SCALE;
@@ -143,14 +162,18 @@ test('城郊、梯田及百塘支渠換季時田界固定，只有走到農田�
   for (const p of [...yards.filter(y=>['wood','grain','fish'].includes(y.work)),...fields.filter(f=>f.kind==='coast')])
     expect(farmAt(r,p.x/SCALE,p.y/SCALE)).toBeUndefined();
   expect(farmAt(r,600,800)).toBeUndefined();
-  expect(farmAt(r,604,809,'second')?.stage).toBe('插秧');
-  expect(farmAt(r,604,809,'first')?.stage).toBe('稻穗成熟');
-  expect(farmAt(r,604,809+82/SCALE+.74)?.name).toBe('稻田');
+  expect(farmAt(r,604,809,'second')?.stage).toBe('麥苗冒出來了');
+  expect(farmAt(r,604,809,'first')?.stage).toBe('收麥子');
+  expect(farmAt(r,809,837)?.name).toBe('蘿蔔田');
+  expect(farmAt(r,867,965)?.name).toBe('番薯田');
+  expect(farmAt(r,537,589,'first')?.stage).toBe('稻穗成熟');
+  expect(fieldNote(r,'field-farm-60400-80900-first')?.name).toBe('長明城附近的麥田・秋天');
+  expect(farmAt(r,604,809+82/SCALE+.74)?.name).toBe('麥田');
   expect(farmAt(r,604,809+82/SCALE+.76)).toBeUndefined();
   expect(farmAt(r,838.25,902.8,'winter')?.name).toBe('稻田');
   expect(seasonalTile(r,838*SCALE,902*SCALE,TILE)).toBeTrue();
   expect(seasonalTile(r,0,0,TILE)).toBeFalse();
-  expect(farmAt(r,774,679,'second')?.note).toContain('高的坡地');
+  expect(farmAt(r,774,679,'second')?.name).toBe('牧草地');
   expect(farmAt(r,448,530,'winter')?.note).toContain('雨量較少');
   expect(farmAt(r,874,609,'summer')?.name).toBe('牧草地');
   expect(farmAt(r,589,795,'first')?.name).toBe('番薯田');
@@ -160,7 +183,7 @@ import { nearestMark, nearestPlace, nearestSpot } from '../src/engine/road-inter
 import { travelMarks } from '../src/ui/realm.ts';
 import { fieldAt, giants, guideStones } from '../src/ui/world/exploration.ts';
 import { fieldNote } from '../src/ui/nature/field-notes.ts';
-import { paddy } from '../src/ui/world/field-corner.ts';
+import { paddies } from '../src/ui/world/field-corner.ts';
 import { paceOf } from '../src/engine/realm.ts';
 import { shoals } from '../src/ui/world/shoals.ts';
 import { tidalStrips } from '../src/ui/world/tides.ts';
@@ -197,7 +220,7 @@ test('逐一找農地與河洲觀察位置，舊任務或居民優先時依然�
     const free=(x:number,y:number)=>!nearestMark(marks,x,y)&&nearestSpot(r.spots,x,y)<0&&!nearestPlace(places,x,y);
     const span=Math.max(...r.k.size)*SCALE;
     let count=0;
-    for (const p of [...plotsAt(r,0,0,span),...hinterland(r,0,0,span),paddy]) {
+    for (const p of [...plotsAt(r,0,0,span),...hinterland(r,0,0,span),...paddies]) {
       const x=p.x/SCALE,y=p.y/SCALE;
       if(!farmAt(r,x,y))continue;
       let point:Pt|undefined;
@@ -214,7 +237,7 @@ test('逐一找農地與河洲觀察位置，舊任務或居民優先時依然�
       expect(new Set(notes.map(id=>fieldNote(r,id)?.group)).size).toBe(1);
       count++;
     }
-    expect(count).toBeGreaterThanOrEqual(78);
+    expect(count).toBe(79);
     for(const b of shoals(r).sites){
       let found=false;
       for(const k of [-1,1])for(let d=1;d<4.5;d+=.25) {

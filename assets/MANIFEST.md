@@ -577,7 +577,7 @@
 | `map/roads074/posts/school-relay.webp` | 校場外的驛站與馬場 | 512×328 WebP，透明背景 | 52552 | `119f6be118418d4560d27f8bfde8cdf08e70be0be5c8d1e8fd001d62a386c91e` | ImageGen、ImageMagick，原創寫實微縮 |
 | `map/roads074/posts/sluice.webp` | 百塘田間路的水門 | 352×348 WebP，透明背景 | 38594 | `5968dae30b85af7129dc8cd3ac18099df60974dc48cb6e86ac06f64e9d9a6924` | ImageGen、ImageMagick，原創寫實微縮 |
 | `map/roads074/posts/tea-stop.webp` | 岔路奉茶棚 | 352×352 WebP，透明背景 | 59204 | `47f7cc4e640940afb594e90134b7bd60fdb7ae9dd097d307e890711759a5b76a` | ImageGen、ImageMagick，原創寫實微縮 |
-| `map/roads074/posts/north-watch.webp` | 環形谷北哨與石獸吐水口 | 560×560 WebP，透明背景 | 76454 | `73d12d233049a25d6b940380a4d4e1ebcf94a33ead67b6670f54b3e6422bdcbd` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/roads074/posts/north-watch.webp` | 環形谷北哨與石像鬼吐水口 | 560×560 WebP，透明背景 | 76454 | `73d12d233049a25d6b940380a4d4e1ebcf94a33ead67b6670f54b3e6422bdcbd` | ImageGen、ImageMagick，原創寫實微縮 |
 | `map/roads074/posts/south-watch.webp` | 環形谷南哨與水尺、警鐘 | 558×560 WebP，透明背景 | 92750 | `d0468c66c8cbae91433d67be6e8ab38d3904cddd10209e390327517198b39d5f` | ImageGen、ImageMagick，原創寫實微縮 |
 | `map/relief080/snow.webp` | 高山刃脊與積雪 | 1088×182 WebP，透明背景 | 67154 | `5f713e929f1dd19c4760451ab7d665d1c653d0b4adfd09c12b7b963512064ba2` | ImageGen、ImageMagick，原創寫實微縮 |
 | `map/relief080/slate.webp` | 板岩山壁 | 1088×175 WebP，透明背景 | 57560 | `1820c063299787e04500be0f0f193a32af009b8a2b04bb70e307be99205ad5d3` | ImageGen、ImageMagick，原創寫實微縮 |
@@ -2783,7 +2783,13 @@
 | `map/millstone/fern.webp` | 蕨草 | 170×129 WebP | 15388 | `090f52d7fb457df7c43c2e209fab6422aea80fc3eab37aed0426ecae8cd6a307` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，溼潤坡地蕨草 |
 | `map/millstone/fir-snow.webp` | 雪杉 | 260×324 WebP | 38502 | `17e0a8f039be43aabd4cbaa4ae803fcd140cbbe722cc6ec372c5f38cc4845314` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，雪覆山林 |
 | `map/millstone/fisher.webp` | 補網人家 | 327×307 WebP | 35024 | `a110510f005d491fef3036c2be289fe15f5b53210672860476b93c1c7f41e292` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，灰藍木板與曬網 |
-| `map/millstone/grain.webp` | 麥捆 | 151×170 WebP | 16336 | `f6cb802cafe793010eebb9772f781754ede644befd0fd7a7161289ff4f110b45` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，收穫的穀物 |
+| `map/millstone/rice.webp` | 垂穗稻捆，水田手札 | 151×170 WebP | 16336 | `f6cb802cafe793010eebb9772f781754ede644befd0fd7a7161289ff4f110b45` | ImageGen 原創、ImageMagick 製版 |
+| `map/millstone/banyan.webp` | 低地榕樹與氣根 | 312×271 WebP | 46882 | `cace6ac3f8aa0db3e35753c5bf0dbc1153ebb1c7d4a4b84d68f4c558b6e8e01a` | ImageGen 原創、ImageMagick 製版 |
+| `map/millstone/red-cypress.webp` | 山地紅檜 | 260×294 WebP | 42106 | `b897a9527da178ce564fb9ab13d67a9ce0536d9984229b9b2f1062fb775154c7` | ImageGen 原創、ImageMagick 製版 |
+| `map/millstone/juniper.webp` | 高山圓柏 | 219×159 WebP | 20418 | `bd96b900c52bd919eb1678305b292a20477f956045bf9d88f60d4b7516ddbe5b` | ImageGen 原創、ImageMagick 製版 |
+| `map/relief080/frost.webp` | 林線以上的雪岩 | 750×373 WebP | 73996 | `254ba1dffcaed35f4edc114b7a49a4a0f6ba8ef601e25a34db63b188cf3f713b` | ImageGen 原創、ImageMagick 製版 |
+| `map/relief080/saddle.webp` | 雙峰間的鞍部 | 750×373 WebP | 73192 | `0f813e2b43aed73698995d3d627d401c065762cb232f8bffdf7d88822ad3a93d` | ImageGen 原創、ImageMagick 製版 |
+| `map/millstone/grain.webp` | 直立有芒的麥捆 | 151×170 WebP | 11354 | `031742c0e16eacb12b27f5c65695455ec28278319b01c293fac3ba430fb9ab3d` | ImageGen 原創、ImageMagick 製版 |
 | `map/millstone/granary.webp` | 石磨鎮糧倉 | 1152×576 WebP | 137774 | `4307ab148b4a1e7ca4dff1dfaa721e9e332103391b01fb9e334ca2f7b0cbdcf9` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，赤瓦糧倉，刻字處留白 |
 | `map/millstone/herbs.webp` | 藥草鋪 | 336×302 WebP | 38304 | `96ee40908fd51356bd037d5a4ff3685a1d3d472a0680330f18548eea48441a29` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，鼠尾草綠屋瓦與藥草盆栽 |
 | `map/millstone/ivyinn.webp` | 岔路旅店 | 338×321 WebP | 42812 | `4ed3ab7358cb1afa4a38f094fa07081d2ba18d79c359612415f1d7de0c12988a` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，赤瓦、檐燈、垂藤 |

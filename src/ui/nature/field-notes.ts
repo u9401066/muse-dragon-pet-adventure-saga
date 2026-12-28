@@ -2,6 +2,8 @@ import { seasons, type Term } from '../../../assets/map/daylight/calendar.ts';
 import gravel from '../../../assets/map/relief080/gravel.webp';
 import silt from '../../../assets/map/relief080/silt.webp';
 import cairn from '../../../assets/map/prop-slip-cairn.webp';
+import rice from '../../../assets/map/millstone/rice.webp';
+import radish from '../../../assets/items/item-grown-radish.webp';
 import grain from '../../../assets/map/millstone/grain.webp';
 import tea from '../../../assets/map/millstone/tea.webp';
 import sheep from '../../../assets/map/prop-sheep-gray.webp';
@@ -12,8 +14,10 @@ import { farmAt } from '../world/hinterland.ts';
 import { pictures } from './pictures.ts';
 
 export type Note = {id:string; group:string; action:string; name:string; url:string; look:string; inspect:string; note:string};
-const cropArt={ 稻田:grain, 茶園:tea, 牧草地:sheep, 番薯田:roots };
+const cropArt={ 麥田:grain, 蘿蔔田:radish, 稻田:rice, 茶園:tea, 牧草地:sheep, 番薯田:roots };
 const cropClue={
+  麥田:'草帶旁有一把彎彎的鐮刀。你從田邊望過去，想看看這時候的麥田長什麼樣子。',
+  蘿蔔田:'哨站後面有一排排土堆。你沿著土堆中間的溝，走到田邊。',
   稻田:'田埂上有兩排小腳印。一排沿著田埂走，另一排走了幾步就拐進田裡。你也跟著低頭看。',
   茶園:'一排排茶樹橫著繞過山坡。你站到田頭，順著最靠近腳邊的那一排望過去。',
   番薯田:'土堆一壟接一壟。兩道土壟中間，有一條窄窄的溝，一直通到田邊。',
@@ -34,7 +38,8 @@ export function fieldNote(r:Realm,id:string):Note|undefined {
   if(kind==='farm' && tag && n && term && Object.hasOwn(seasons,term)) {
     const f=farmAt(r,Number(tag)/100,Number(n)/100,term as Term);
     if(!f)return;
-    const nearest=r.stops.reduce((a,b)=>Math.hypot(a.at[0]-f.at[0],a.at[1]-f.at[1]) < Math.hypot(b.at[0]-f.at[0],b.at[1]-f.at[1])?a:b);
+    const places=f.name==='稻田'?r.stations:r.stops;
+    const nearest=places.reduce((a,b)=>Math.hypot(a.at[0]-f.at[0],a.at[1]-f.at[1]) < Math.hypot(b.at[0]-f.at[0],b.at[1]-f.at[1])?a:b);
     return {id,group:'farm-'+tag+'-'+n,name:nearest.name+'附近的'+f.name+'・'+seasons[term as Term].name,
       url:cropArt[f.name],action:'看看'+f.name,look:cropClue[f.name],inspect:'走到田邊看',note:f.stage+'。'+f.note};
   }

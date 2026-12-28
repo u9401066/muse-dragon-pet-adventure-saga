@@ -43,6 +43,6 @@ export const borderPosts: RoadPage[] = [
 export const borderWildlife: RoadPage[] = [{
   id:'border-heron',region:'old-riverbed',at:[1005.375,1135.625],art:[1007.85,1135.75],url:heron,reach:1.5,tall:.78,
   name:'會眨眼的木樁',action:'看看草裡的木樁',topic:'黑冠麻鷺在等什麼？',
-  look:'「那根木樁剛才眨了一下眼睛。」幼龍小聲說。你們站在路邊等了好久。木樁忽然一低頭，從草裡拉出一條蚯蚓。',
+  look:'「那根木樁剛才眨了一下眼睛。」小龍小聲說。你們站在路邊等了好久。木樁忽然一低頭，從草裡拉出一條蚯蚓。',
   note:'在臺灣，公園的草地上也有這樣的「木樁」。黑冠麻鷺頭頂黑黑的，會站在草地上等獵物。下回碰見牠，隔遠一點看，牠的眼睛盯著哪裡？',
 }];

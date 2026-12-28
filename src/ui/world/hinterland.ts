@@ -4,12 +4,12 @@ import { inCreek } from '../../engine/landform/streams.ts';
 import { plotsAt, terraces } from '../../../assets/maps/route-land/fields.ts';
 import { PER_METER } from '../../../assets/map/scale.ts';
 import type { Term } from '../../../assets/map/daylight/calendar.ts';
-import { paddy, paddyOnTile } from './field-corner.ts';
+import { paddies, paddyOnTile } from './field-corner.ts';
 import { rootsBed, meadow } from './crops.ts';
 import type { Art, Growth } from './land.ts';
 
-export const yardArt = ['grain','prop-cart','logs','roots','prop-fishrack','rope'];
-type Work = 'rice'|'tea'|'roots'|'grain'|'fish'|'pasture'|'wood';
+export const yardArt = ['grain','prop-dorn-cart','prop-cart','logs','roots','prop-fishrack','rope'];
+type Work = 'wheat'|'radish'|'mine'|'empty'|'tea'|'roots'|'grain'|'fish'|'pasture'|'wood';
 type Yard = ReturnType<typeof plotsAt>[number] & { town:string; work:Work; side:number };
 type Paint = CanvasRenderingContext2D;
 const { abs, hypot, round, sin } = Math;
@@ -21,12 +21,12 @@ const sites:Record<string, readonly [east:number,south:number,work?:Work][]> = {
   石磨鎮:[[-8,-5,'grain'],[1,-9],[-5,18,'grain'],[-7,-18,'roots'],[11,16]],
   三燈港:[[4,8,'fish'],[-5,10,'wood'],[-3,17,'fish'],[3,-8],[-9,-1,'roots']],
   學徒庭:[[-2,-9],[-9,-2,'roots']], 玻璃匠村:[[-3,9,'wood'],[6,-9]],
-  燭匠街:[[2,-10],[9,-4,'wood']], 北倉鎮:[[-1,-9,'grain'],[-9,-3,'wood']],
-  七井礦場:[[1,-9,'wood'],[-2,10]], 無聲穀窖:[[2,-9,'grain']],
+  燭匠街:[[2,-10],[9,-4,'wood']], 北倉鎮:[[-1,-9,'grain'],[-9,-3,'mine']],
+  七井礦場:[[1,-9,'wood'],[-2,10]], 無聲穀窖:[[2,-9,'empty']],
   岔路旅店:[[-18,1,'roots'],[15,-8]], 羊皮紙坊:[[-8,6,'wood'],[9,12]],
-  封印書庫:[[-4,9]], 書塔:[[4,-9]], 風鈴哨塔:[[9,-11],[-15,5]],
+  封印書庫:[[-4,9]], 書塔:[[4,-9]], 風鈴哨塔:[[9,-11,'pasture'],[-15,5,'pasture']],
   雲上牧場:[[-6,9],[-9,0,'wood'],[8,-5]], 雷痕崖:[[-1,-10]],
-  東境哨站:[[9,-1],[-14,-11,'grain']], 舊渡口:[[-1,15],[-9,-6,'wood']],
+  東境哨站:[[9,-1,'radish'],[-14,-11,'grain']], 舊渡口:[[-1,15,'roots'],[-9,-6,'wood']],
   東橋遺址:[[1,-17],[10,10]], 路塔:[[-1,-10,'grain']],
 };
 
@@ -35,7 +35,7 @@ function crop(r:Realm,u:number,v:number):Work {
   if (z >= 1600) return 'pasture';
   if (rain < 1100) return 'roots';
   if (z > 520 || r.isWoods(u,v)) return 'tea';
-  return 'rice';
+  return 'wheat';
 }
 
 const cache = new WeakMap<Realm,Yard[]>();
@@ -53,7 +53,7 @@ function plan(r:Realm) {
     const seed = round(u*4096+v);
     // 曬架與車在靠路的一側，田隴退到後面。田界也供原有散景的 cultivated 判定。
     all.push({town:name,work,x:u*SCALE,y:v*SCALE,rx:134,ry:82,seed,
-      kind:work==='tea'?'tea':work==='rice'?'rice':'coast', side:road.at[0] < u ? -1 : 1});
+      kind:work==='tea'?'tea':work==='wheat'?'wheat':'coast', side:road.at[0] < u ? -1 : 1});
   }
   cache.set(r,all);
   return all;
@@ -63,16 +63,28 @@ export function hinterland(r:Realm,x:number,y:number,span:number):Yard[] {
   return plan(r).filter(p=>abs(p.x-x-span/2)<=span/2+p.rx+32 && abs(p.y-y-span/2)<=span/2+p.ry+48);
 }
 
-const farmNames = { rice:'稻田', tea:'茶園', roots:'番薯田', pasture:'牧草地' } as const;
+const farmNames = { wheat:'麥田', radish:'蘿蔔田', rice:'稻田', tea:'茶園', roots:'番薯田', pasture:'牧草地' } as const;
 type Crop = keyof typeof farmNames;
 const grows = (kind: string): kind is Crop => Object.hasOwn(farmNames,kind);
 
 // 世界曆用四段主線呈現農事。這是王國的示範田，並非全臺各地都在同一季播種收成。
 const calendar:Record<Crop,Record<Term,[string,string]>> = {
+  wheat: {
+    second:['麥苗冒出來了','沿著一行綠苗望過去。苗還矮，兩行中間的土看得一清二楚。'],
+    summer:['抽穗','麥穗從葉子中間探出頭來，慢慢變黃了。仔細看，穗上還有一根根細細的芒。'],
+    first:['收麥子','割下來的麥子紮成一捆捆。摸摸土裡留下的短麥稈，還有點扎手呢。'],
+    winter:['翻土','地上一道深、一道淺。犁把底下的土翻上來，也把一些麥茬翻進土裡。'],
+  },
+  radish: {
+    second:['出苗','一排小苗擠在一起。農人拔掉幾棵，讓剩下的有地方長大。'],
+    summer:['長葉','葉子越長越大，沿著葉子往下找，哪幾片葉子是從同一棵蘿蔔長出來的？'],
+    first:['拔蘿蔔','土裡露出一截白白的蘿蔔。怎麼知道有多長？得拔起來才曉得。'],
+    winter:['整地','這塊田剛鋤過，土又細又鬆。摸摸看，還有沒有硬土塊？'],
+  },
   rice: {
     second:['插秧','一叢叢秧苗之間映著天光。田埂能留住淺水，讓剛插下去的秧苗生根。'],
     summer:['分蘗','一株稻從基部冒出好幾支新莖，叫作分蘗。葉子越長越密，還看得到多少水面？'],
-    first:['稻穗成熟','穀粒長得飽滿，稻穗被壓彎了。臺灣有些稻田一年可以收兩次稻。'],
+    first:['稻穗成熟','穀粒長得飽滿，稻穗被壓彎了。找一找，哪一枝垂得最低？'],
     winter:['收割後','田裡剩下一截截短稻稈。看看田埂旁的水圳，猜猜春天的水會從哪裡進田？'],
   },
   tea: {
@@ -85,7 +97,7 @@ const calendar:Record<Crop,Record<Term,[string,string]>> = {
     second:['插藤','把一段番薯藤斜插進高起的土畦。藤上的節能長出新根，畦溝能排走多餘的水。'],
     summer:['藤蔓伸展','番薯藤沿著土畦往外爬，心形的葉子蓋住泥土。泥土底下，有些根正在變粗。'],
     first:['掘番薯','翻開土畦，露出紅皮的番薯。吃的是膨大的根，跟馬鈴薯的地下莖不同。'],
-    winter:['整畦','收成後重新堆高土畦。臺灣各地的番薯採收時間會隨氣候和種植時間而變。'],
+    winter:['整畦','收成後重新堆高土畦。畦溝裡落了一層乾草，底下的泥土還有點溼。'],
   },
   pasture: {
     second:['新草','枯草間露出短短的新芽。山上比平地冷，春草長得也慢。'],
@@ -97,7 +109,7 @@ const calendar:Record<Crop,Record<Term,[string,string]>> = {
 
 /** 只在換季時查已鋪過的地磚。像素範圍與繪圖相同，連跨磚的田埂也要更新。 */
 export function seasonalTile(r:Realm,X:number,Y:number,span:number) {
-  return paddyOnTile(X,Y,span) || hinterland(r,X,Y,span).some(p=>grows(p.work))
+  return paddyOnTile(X,Y,span) || hinterland(r,X,Y,span).some(p=>grows(p.work)||p.work==='grain')
     || plotsAt(r,X,Y,span).some(p=>grows(p.kind));
 }
 
@@ -106,7 +118,7 @@ const farms = new WeakMap<Realm,Farm[]>();
 function cultivatedSites(r:Realm) {
   const old=farms.get(r);
   if(old)return old;
-  const list:Farm[]=[{...paddy,crop:'rice'}];
+  const list:Farm[]=paddies.map(p=>({...p,crop:'rice'}));
   for (const p of plan(r)) if(grows(p.work)) list.push({...p,crop:p.work});
   for (const p of plotsAt(r,0,0,Math.max(...r.k.size)*SCALE)) if(grows(p.kind)) list.push({...p,crop:p.kind});
   farms.set(r,list);
@@ -137,7 +149,10 @@ export function farmAt(r:Realm,x:number,y:number,term:Term='first') {
 // 圖幅高度（公尺）、腳點（像素），取和鎮上人物相同的尺。正的橫移指靠路的一側。
 const props:Record<Work,readonly [key:string,meters:number,x:number,y:number][]> = {
   grain:[['prop-cart',1.65,82,12],['grain',1.16,-90,26],['grain',.96,-60,40],['grain',1.13,-50,7]],
-  rice:[['prop-cart',1.6,92,39],['grain',1.05,44,58]],
+  wheat:[['prop-cart',1.6,92,39],['grain',1.05,44,58]],
+  mine:[['prop-dorn-cart',1.6,74,20],['rock-a',1.1,-65,5],['rock-b',.81,-40,32]],
+  empty:[['prop-dorn-cart',1.6,42,21],['snow-rock',.72,-34,21]],
+  radish:[],
   tea:[['tea',.94,61,23],['tea',.92,98,53],['logs',.68,100,-12]],
   roots:[['roots',.65,85,33],['roots',.5,61,44],['roots',.57,64,18]],
   pasture:[['prop-sheep-gray',1,53,19],['prop-sheep-gray',.89,-36,-4],['prop-sheep-gray',.76,-66,31]],
@@ -147,6 +162,7 @@ const props:Record<Work,readonly [key:string,meters:number,x:number,y:number][]>
 
 export function yardArtNear(r:Realm,x:number,y:number):string[] {
   const needed = new Set<string>();
+  if (plotsAt(r,(x-50)*SCALE,(y-50)*SCALE,100*SCALE).some(p=>p.kind==='wheat')) needed.add('grain');
   for (const p of plan(r)) if (hypot(p.x/SCALE-x,p.y/SCALE-y)<50)
     for (const [key] of props[p.work]) if (yardArt.includes(key)) needed.add(key);
   return [...needed];
@@ -156,7 +172,7 @@ export function workYards(yards:Yard[],art:Art):Growth[] {
   const out:Growth[] = [];
   for (const p of yards) for (const [key,meters,a,b] of props[p.work]) {
     // 收穫物跟著地面換季，不重排樹叢、牲畜和車輛。
-    if (p.work==='roots' || (p.work==='rice' && key==='grain')) continue;
+    if (p.work==='roots' || key==='grain') continue;
     const img = art[key];
     if (!img?.naturalWidth) continue;
     const h = meters * PER_METER;
@@ -181,7 +197,20 @@ function patch(g:Paint,x:number,y:number,w:number,h:number,color:string) {
   g.restore();
 }
 
-function drying(g:Paint,fish:boolean,seed:number) {
+function drying(g:Paint,fish:boolean,seed:number,term:Term) {
+  if (!fish && term!=='first') {
+    // 收起竹蓆，留出一整片空場。
+    g.save();
+    g.translate(-62,-23);g.rotate(-.13);
+    for(let i=0;i<4;i++) {
+      g.translate(i%2?4:-3,-4);
+      g.fillStyle='#614125';g.fillRect(-23,-4,46,12);
+      g.fillStyle='#bb8e52';g.fillRect(-23,-6,46,11);
+      g.fillStyle='#e0ba78';
+      for(let x=-22;x<23;x+=3)g.fillRect(x,-6,1,10);
+    }
+    g.restore();return;
+  }
   // 斜放的竹蓆與收攏了一角的補網。繩結和穀粒留在地面，魚架、麥捆另外立起來。
   g.save();
   g.translate(fish ? -15 : 4,fish ? 19 : 5);
@@ -220,20 +249,37 @@ export function drawHinterland(g:Paint,layer:HTMLCanvasElement,yards:Yard[],art:
     const {x,y,side,work,seed} = p;
     g.save();
     g.translate(x,y);g.scale(side,1);
-    if (work==='tea'||work==='rice') {
+    if (work==='tea'||work==='wheat') {
       terraces(g,layer,[{...p,x:-19,y:0,rx:107,ry:64,upland:habitatElevation(x/SCALE,y/SCALE)>=550}],art,term);
     } else {
-      const soil=work==='pasture'?{first:'#a8823c',winter:'#937555',second:'#799346',summer:'#537633'}[term]:work==='roots'?'#765234':work==='fish'?'#d1b479':'#b3884a';
-      patch(g,0,0,134,78,soil);
+      const soil=work==='pasture'?{first:'#a8823c',winter:'#937555',second:'#799346',summer:'#537633'}[term]:work==='empty'?'#dddfe0':work==='roots'||work==='radish'?'#8e673a':work==='fish'?'#d1b479':'#b3884a';
+      if (work!=='roots'&&work!=='radish') patch(g,0,0,134,78,soil);
       for (let n=0;n<12;n++) {
         const a=sample(seed,n,3)*176-88, b=sample(seed,n,4)*90-45;
-        patch(g,a,b,32,20,n%3?soil:'#695636');
+        patch(g,a,b,22,11,soil);
       }
-      if (work==='fish'||work==='grain') drying(g,work==='fish',seed);
-      if (work==='roots') rootsBed(g,seed,term,annualRain(x/SCALE,y/SCALE)<1100);
+      if (work==='fish'||work==='grain') drying(g,work==='fish',seed,term);
+      if (work==='roots'||work==='radish') rootsBed(g,seed,term,annualRain(x/SCALE,y/SCALE)<1100,work==='radish');
+      if (work==='mine') {
+        // 北倉的木炭由七井運來，簍口露出有稜角的炭塊。
+        for (const [a,b] of [[0,-26],[19,-10]] as const) {
+          patch(g,a,b,22,6,'#301d0b');
+          g.fillStyle='#734419';g.fillRect(a-12,b-16,24,16);
+          for(let j=0;j<4;j++) {
+            g.fillStyle='#c18748';g.fillRect(a-12,b-j*4-2,24,2);
+            g.fillStyle='#eac783';g.fillRect(a+j*6-10,b-15,1,15);
+          }
+          g.fillStyle='#2f221b';g.beginPath();g.ellipse(a,b-16,13,6,0,0,Math.PI*2);g.fill();
+          for(let k=0;k<9;k++) {
+            const u=a-9+sample(seed,k,b)*14,v=b-22+sample(seed,k,a)*6;
+            g.fillStyle='#181618';g.fillRect(u,v,5,5);
+            g.fillStyle='#5a5251';g.fillRect(u,v,3,1.5);
+          }
+        }
+      }
       if (work==='pasture') meadow(g,seed,term);
     }
-    if (term==='first' && (work==='roots'||work==='rice')) {
+    if (term==='first' && (work==='roots'||work==='grain')) {
       for (const [key,meters,a,b] of props[work]) {
         const img=art[key];
         if (key==='prop-cart'||!img?.naturalWidth) continue;
@@ -243,9 +289,9 @@ export function drawHinterland(g:Paint,layer:HTMLCanvasElement,yards:Yard[],art:
       }
     }
     // 田邊擋土的小石與雜草。貼圖缺張時仍保留地面及可走範圍。
-    for (let k=0;k<21;k++) {
+    for (let k=0;k<6+Math.floor(10*sample(seed,0,31));k++) {
       const a=-108+sample(seed,k,32)*216;
-      const b=(k%2?1:-1)*(49+8*sin(seed+a/46)+sample(seed,k,33)*6);
+      const b=(sample(seed,k,39)>.5?1:-1)*(49+9*sin(seed+a/46)+sample(seed,k,33)*12);
       const img = art[k%3 ? k%2?'rock-a':'rock-b' : 'reed'];
       const w = 7+sample(seed,k,34)*13;
       if (img?.naturalWidth) g.drawImage(img,a-w/2,b-w*.6,w,w*img.height/img.width);
