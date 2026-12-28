@@ -53,6 +53,13 @@ test('蓋著的時候換了樣子會醒來畫一下，再停', async () => {
   expect(log).toEqual(['停', '歸零', '走', '停']);
 });
 
+test('翻開故事時換天氣：地圖動到換完才停，中間別的事叫醒它也不會提早停', async () => {
+  const { log, nap } = stage();
+  nap.stir(80); nap.cover(true); nap.stir(); await later();
+  expect(log).toEqual([]);
+  await Bun.sleep(90); expect(log).toEqual(['停']);
+});
+
 test('很快關掉就不停；戰鬥中蓋上任何東西都不停', async () => {
   const quick = stage();
   quick.nap.cover(true); quick.nap.cover(false); await later();

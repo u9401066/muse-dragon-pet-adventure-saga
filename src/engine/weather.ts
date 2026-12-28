@@ -214,6 +214,19 @@ export function weatherAt(t: When, x: number, y: number, story: readonly Pin[]):
   return w;
 }
 
+/** 換天氣的途中，一份故事天氣占幾成。最後一份是要換成的那一份，加起來是 1 */
+export interface Layer { story: readonly Pin[]; w: number }
+/** 換天氣的途中：舊的慢慢退、新的慢慢來。停住不等，新的一說停就停 */
+export function weatherMix(t: When, x: number, y: number, layers: readonly Layer[]): Weather {
+  const now = weatherAt(t, x, y, layers.at(-1)!.story);
+  if (layers.length < 2 || now.still) return now;
+  const all = layers.map(({ story, w }) => ({ w, is: weatherAt(t, x, y, story) })), sum = (of: (is: Weather) => number) => all.reduce((n, { w, is }) => n + w * of(is), 0);
+  // 地上的水和溼不能只有一半，照占得最多的那一份
+  const main = all.reduce((a, b) => (b.w >= a.w ? b : a)).is, dx = sum((is) => is.wind.dx * is.wind.force), dy = sum((is) => is.wind.dy * is.wind.force), d = hypot(dx, dy);
+  return { ...main, rain: sum((is) => is.rain), snow: sum((is) => is.snow), fog: sum((is) => is.fog), cloud: sum((is) => is.cloud), still: false,
+    wind: { ...(d > .02 ? { dx: dx / d, dy: dy / d } : { dx: main.wind.dx, dy: main.wind.dy }), force: sum((is) => is.wind.force) } };
+}
+
 const heads = new WeakMap<readonly Pt[], Basin>();
 /** 河源現在的樣子，給河水用：雨多大，還有這場陣雨下了多久、算多大。故事蓋住河源，自然的洪峰就跟著消失 */
 export function sourceAt(t: When, path: readonly Pt[], down: number, story: readonly Pin[]): { rain: number; age: number; strength: number } {
@@ -251,13 +264,18 @@ function late(row: StoryWeather, p: Progress, quests: readonly Quest[], zones: r
   return ids.some((id) => !p.story[id]?.ending && (quests.some((q) => q.questId === id && q.thread === 'main') || zones.some((z) => z.story === id && !z.ward)) && passed(id, quests, zones, p));
 }
 
-/** 進度變了才重算。由弱到強：每天的霧、路邊故事、支線、主線；同一級的，後開始的比較強 */
-export function pinsOf(p: Progress, quests: readonly Quest[], zones: readonly Zone[], rows: readonly StoryWeather[] = table.pins as unknown as StoryWeather[]): Pin[] {
+/** 這一筆是不是這份劇本演到一半的天氣。整幕讀完以後才開始的，不算在讀它 */
+const during = ({ from = [] }: StoryWeather, id: string) => from.flat().some((k) => { const [kind, whose] = k.split(':'); return whose === id && kind !== 'done'; });
+/**
+ * 進度變了才重算。由弱到強：每天的霧、路邊故事、支線、主線，最後是 lead；同一級的，後開始的比較強。
+ * lead 是正在讀的，或走在路上時跟著的那份劇本（src/ui/useWeather.ts）：它現在有天氣，就蓋過主線；沒有就照原本的順序
+ */
+export function pinsOf(p: Progress, quests: readonly Quest[], zones: readonly Zone[], rows: readonly StoryWeather[] = table.pins as unknown as StoryWeather[], lead: string | null = null): Pin[] {
   const order = new Map(Object.keys(p.story).map((id, i) => [id, i + 1]));
   // 開始的先後：先看是哪一幕（story 照開始和讀完的順序排），再看第幾段
   const since = ({ from = [] }: StoryWeather) => max(0, ...from.flat().map((k) => { const [kind, id, n] = k.split(':'); return (order.get(id!) ?? 0) + (kind === 'done' ? .99 : (Number(n ?? 0) + (kind === 'open' ? .5 : 0)) / 100); }));
   return rows.filter((row) => (!row.from || met(row.from, p)) && !(row.until && met(row.until, p)) && (row.kind === 'daily' || !late(row, p, quests, zones)))
-    .map((row, i) => ({ row, i, since: since(row) }))
-    .sort((a, b) => KIND[a.row.kind] - KIND[b.row.kind] || a.since - b.since || a.i - b.i)
+    .map((row, i) => ({ row, i, since: since(row), rank: lead && during(row, lead) ? 4 : KIND[row.kind] }))
+    .sort((a, b) => a.rank - b.rank || a.since - b.since || a.i - b.i)
     .map(({ row: { from: _, until: __, kind: ___, ...pin } }) => pin);
 }

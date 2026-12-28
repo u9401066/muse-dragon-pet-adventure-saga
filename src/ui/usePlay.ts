@@ -5,7 +5,6 @@ import { flagOf } from '../content/crossings.ts';
 import { folkFiles, quests, scripts, traceFiles, zones } from './content.ts';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { absent } from '../engine/company.ts';
-import { pinsOf } from '../engine/weather.ts';
 import type { Backend } from '../save/book.ts';
 import { aimsOf } from './aims.ts';
 import { coverOf } from './cover.ts';
@@ -24,6 +23,7 @@ import { useShelf } from './useShelf.ts';
 import { useStory } from './useStory.ts';
 import { useTravel } from './useTravel.ts';
 import { useWalk } from './useWalk.ts';
+import { useWeather } from './useWeather.ts';
 import { on, passage } from './world/link.ts';
 
 /** given：由外層提供存檔位置（Muse space）；沒有就自動選帳號或瀏覽器 */
@@ -40,12 +40,7 @@ export function usePlay(given: Backend | undefined) {
     sun.term = term;
     return () => { sun.term = undefined; };
   }, [term]);
-  // 故事寫死的天氣。讀故事時大地圖蓋著，讀完或先離開就換好，不在孩子眼前變
-  const told = save?.progress.story, flags = save?.progress.flags;
-  useLayoutEffect(() => {
-    sun.story = told && flags ? pinsOf({ story: told, flags }, quests, zones) : [];
-    return () => { sun.story = []; };
-  }, [told, flags, quests.length]);
+  useWeather(world, save, overlay, aims?.following?.questId ?? null);
   const trip = useTravel({ walk, shelf, notice, aims, overlay, show }), { mark, goZone, fetchZone, cross, halt, moveTo } = trip;
   const story = useStory({ shelf, notice, aims, free: trip.free, place: walk.place?.name, show }), { stand, resume } = story;
   const battle = useBattle({ world, stage, book, zone, at, wild, arrive: walk.arrive, moveTo, act, tell, mark, show, goZone, fetchZone, cross, halt, ready, stand, resume });

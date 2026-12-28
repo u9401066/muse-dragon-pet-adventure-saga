@@ -21,8 +21,8 @@ export interface Body {
 }
 export interface Walker { x: number; y: number; /** 每秒幾單位 */ vx: number; vy: number }
 export type Step = 'touch' | 'quit' | null;
-/** 走一格時少見的幾種情形。wait：先停在一步外，還不能碰；shy：現在不會開打，孩子靠近就讓開；gone：牠和牠的家都在畫面外 */
-export interface Mind { wait?: boolean | undefined; shy?: boolean; gone?: boolean }
+/** 走一格時少見的幾種情形。wait：先停在一步外，還不能碰；shy：現在不會開打，孩子靠近就讓開；gone：牠和牠的家都在畫面外；lesson：旅伴正在說怎麼躲，多等一下 */
+export interface Mind { wait?: boolean | undefined; shy?: boolean; gone?: boolean; lesson?: boolean | undefined }
 
 const { cos, hypot, max, min, sin } = Math;
 
@@ -36,11 +36,11 @@ export function pathOf(b: Pick<Body, 'nest' | 'kind'>, land: Land, refuge: (x: n
 export const comeSpeed = (mine: number, kid: number): number => TUNE.speed.come * min(mine, kid);
 
 /** 該抬頭了嗎：牠走到孩子路上要的時間，和孩子走到牠旁邊要的時間差不多。孩子走過頭了就不追 */
-export function due(b: Body, kid: Walker, speed: number): boolean {
+export function due(b: Body, kid: Walker, speed: number, lesson = false): boolean {
   const dx = b.x - kid.x, dy = b.y - kid.y, d = hypot(dx, dy), v = hypot(kid.vx, kid.vy);
   if (d > TUNE.sense || !speed || !v) return false;
   const eta = (dx * kid.vx + dy * kid.vy) / (v * v), off = Math.abs(dx * kid.vy - dy * kid.vx) / v;
-  return eta > 0.3 && eta <= TUNE.notice + off / speed + TUNE.late;
+  return eta > 0.3 && eta <= (lesson ? TUNE.lesson.glance : TUNE.notice) + off / speed + TUNE.late;
 }
 
 export function turn(b: Body, mood: Mood): void { b.mood = mood; b.age = 0; }
@@ -57,7 +57,7 @@ function go(b: Mover, x: number, y: number, speed: number, dt: number, path: (x:
 }
 
 /** 走一格。under 是孩子腳下；safe 是孩子在保護範圍裡（或現在不准追） */
-export function move(b: Body, kid: Walker, dt: number, visible: boolean, under: Footing, safe: boolean, path: (x: number, y: number) => number, { wait = false, shy = false, gone = !visible }: Mind = {}): Step {
+export function move(b: Body, kid: Walker, dt: number, visible: boolean, under: Footing, safe: boolean, path: (x: number, y: number) => number, { wait = false, shy = false, gone = !visible, lesson = false }: Mind = {}): Step {
   const { home } = b.nest, d = hypot(b.x - kid.x, b.y - kid.y), mine = path(b.x, b.y) || 1;
   b.age += dt; b.dx = b.dy = 0;
   if (d > TUNE.again.away) b.parted = true;
@@ -79,11 +79,11 @@ export function move(b: Body, kid: Walker, dt: number, visible: boolean, under: 
     case 'notice':
       if (visible) b.seen += dt;
       // 孩子看到牠抬頭了才動身；一直沒進畫面就算了，不會從看不到的地方走過來
-      if (safe) quit(); else if (b.age >= TUNE.notice && b.seen >= TUNE.glance - 1e-9) turn(b, 'come'); else if (b.age >= TUNE.patience) quit();
+      if (safe) quit(); else if (b.age >= TUNE.notice && b.seen >= (lesson ? TUNE.lesson.glance : TUNE.glance) - 1e-9) turn(b, 'come'); else if (b.age >= TUNE.patience + (lesson ? TUNE.lesson.glance : 0)) quit();
       break;
     case 'come': {
       if (visible) b.seen += dt;
-      const { secs, leash, lose, settle } = TUNE.chase, enough = !wait && b.seen >= (under.wet ? TUNE.fair.sea : TUNE.fair.land);
+      const { secs, leash, lose, settle } = TUNE.chase, enough = !wait && b.seen >= (lesson ? TUNE.lesson.touch : under.wet ? TUNE.fair.sea : TUNE.fair.land);
       if (safe) quit();
       else if (d <= TUNE.touch && enough) step = 'touch';
       else if (b.age > secs || (d > lose && b.age > settle && b.seen > 0) || hypot(b.x - home[0], b.y - home[1]) > leash) quit();

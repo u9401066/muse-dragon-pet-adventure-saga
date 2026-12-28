@@ -1,5 +1,5 @@
 // 野外的失名者：真的走在大道上，看牠抬頭、走過來，躲開一次、碰到一次，贏一場、輸一場，再找住下來的那一隻練習
-// node roam.cjs [走法…]，走法是 dodge win bye lose camp friend；不寫就全部都走，一種開一次瀏覽器
+// node roam.cjs [走法…]，走法是 dodge win bye lose camp friend first dragon cut；不寫就全部都走，一種開一次瀏覽器
 // GAME 要指到打包好的遊戲。這支會自己加上 ?debug=1&roam=soon：不等安靜的時間，並讀得到牠在哪裡
 const {chromium} = require('playwright'), fs = require('fs'), path = require('path'), {BRIDGES, TOWN, trial, pin, pinned, scout} = require('./wild.cjs'), {squeeze} = require('./layout.cjs');
 const R = path.resolve(__dirname, '../..') + '/', KEY = 'dragon-book-1', PHONE = {width: 390, height: 844};
@@ -8,7 +8,7 @@ function seed(edit = () => {}) {
   const d = JSON.parse(fs.readFileSync(R + 'dev-saves/newbie.json'));
   Object.assign(d.settings, {encounters: true, encounterRate: 'often', time: 'standard', talk: 'off'});
   Object.assign(d.progress.story, {'ch-g0-last-line': told, 'ch-g3-millstone-wall': told});
-  d.progress.flags.push('tip-walk', 'tip-learn'); d.progress.restored = ['stone-ox'];
+  d.progress.flags.push('tip-walk', 'tip-learn', 'tip-dodge'); d.progress.restored = ['stone-ox'];
   d.progress.explored = {...d.progress.explored, millstone: [[1, 1]]}; d.player.mapPos = {zone: 'kingdom', at: [575, 645]};
   d.sync.updatedAt = d.dragon.lastTick = new Date().toISOString();
   d.progress.flags.push(...BRIDGES); edit(d); return d;
@@ -61,7 +61,37 @@ const narrow = (k, main) => squeeze(k.p, '野外的營火', async (w, h) => {
   k.check(`${w}×${h}：「${main}」在畫面裡`, !!go && go.y >= 0 && go.y + go.height <= h);
   k.check(`${w}×${h}：幫忙的選項看得到，或寫著往下滑`, !help || help.y + 24 <= way.y + way.height || await k.p.locator('.camp .more').count() === 1);
 });
+/** 整本書第一次有一隻抬頭：旅伴說一句怎麼躲，遊戲不停，那一隻多等一下；說過就記住 */
+const first = who => async k => {
+  // 牠什麼時候抬頭、什麼時候動身，在網頁裡記；截圖很慢，在外面量不準
+  await k.p.evaluate(() => { const log = window.moods = []; setInterval(() => { const w = window.wilds, m = w?.roam.fighting ? 'fight' : w?.chaser?.told ? w.chaser.mood : ''; if (m !== log.at(-1)?.[0]) log.push([m, performance.now()]); }, 30); });
+  const line = k.p.locator('.overheard[data-dodge]'), s = await k.meet(true), at = (await k.look()).me; k.check(`${s?.chaser?.id ?? '沒有一隻'} 抬頭`, !!s);
+  await line.waitFor({timeout: 2000}); await k.wait(600); await k.shot('line'); const said = await line.textContent();
+  k.check(`${who}說「${said}」`, said === who + '牠過來了。想躲就往旁邊走，牠追不快。');
+  const now = await k.look(); k.check('說的時候照樣在走，帶路沒有停', Math.hypot(now.me[0] - at[0], now.me[1] - at[1]) > .3 && await k.b('停下').count() === 1);
+  k.check('手指點得過去', await line.evaluate(el => { const r = el.getBoundingClientRect(); return !el.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)); }));
+  // 站著等牠。再往前走，可能走進小站或橋邊，牠就回去了，話也跟著收掉
+  await k.b('停下').click();
+  const came = await k.until(10, () => k.p.evaluate(() => { const i = window.moods.findIndex(m => m[0] === 'come'); return i > 0 && (window.moods[i][1] - window.moods[i - 1][1]) / 1000; })); await k.shot('come');
+  k.check(`多等一下才走過來（${came ? came.toFixed(1) : '沒有'} 秒）`, came > 2); if (!came) console.log('   ', JSON.stringify(await k.p.evaluate(() => window.moods))); k.check('記進存檔', !!await k.until(5, async () => (await k.save()).progress.flags.includes('tip-dodge')));
+  k.check('說完自己收掉', !!await k.until(8, async () => !await line.count()));
+  // 走到身邊也先停一步，話讀滿四秒才碰得到
+  const hit = await k.until(10, () => k.p.evaluate(() => { const i = window.moods.findIndex(m => m[0] === 'fight'); return i > 0 && (window.moods[i][1] - window.moods.find(m => m[0] === 'notice')[1]) / 1000; }));
+  k.check(`開打的時候話已經讀夠久（${hit ? hit.toFixed(1) + ' 秒' : '這一次沒有碰到'}）`, !hit || hit >= 4);
+};
+const fresh = d => { d.progress.flags = d.progress.flags.filter(f => f !== 'tip-dodge'); };
 const WAYS = {
+  // dragon 先看過所有動物，不會跳出提示，話就在平常的左上角
+  first: [fresh, [14, 60], first('希爾薇')],
+  dragon: [d => { fresh(d); d.progress.story['m6-fold-corner'] = told; d.settings.reducedMotion = true; d.progress.flags.push(...['muntjac', 'mikado', 'magpie', 'egret', 'dipper', 'kingfisher', 'night-heron', 'leopard-cat'].map(k => `wild:${k}:first:day:600.000:900.000`)); }, [14, 60], first('小龍')],
+  // 話說到一半，牠就不來了：收掉，不算說過，下一隻再說
+  cut: [fresh, [36, 140], async k => {
+    const line = k.p.locator('.overheard[data-dodge]'), told = async () => (await k.save()).progress.flags.includes('tip-dodge');
+    const rate = async n => { await k.p.locator('.cog').click(); await k.p.getByRole('tab', {name: '設定'}).click(); await k.p.locator('input[name=encounters]').nth(n).evaluate(e => e.click()); await k.wait(300); await k.p.keyboard.press('Escape'); await k.wait(700); };
+    await k.meet(true); await line.waitFor({timeout: 2000}); await rate(3); await k.shot('off');
+    k.check('設定關掉，牠不見了，話也收掉', !(await k.look()).all.length && !await line.count()); k.check('沒讀完，不算說過', !await told());
+    await rate(2); k.check('再打開，下一隻抬頭', !!(await k.meet(true) || await k.meet(true))); await line.waitFor({timeout: 2000}).catch(() => {}); await k.shot('again'); k.check('再說一次', await line.count() === 1);
+  }],
   dodge: [() => {}, [14, 60], async k => {
     const s = await k.meet(true); await k.shot('notice'); k.check(`沿路走時，${s?.chaser?.id ?? '沒有一隻'} 抬頭看見孩子`, !!s);
     const came = await k.until(10, s => s?.chaser?.mood === 'come' && Math.hypot(s.chaser.x - s.me[0], s.chaser.y - s.me[1]) < 4 && s); await k.shot('come'); k.check('牠自己走過來', !!came);
@@ -77,9 +107,9 @@ const WAYS = {
     k.check('躲的時候帶路沒有取消，放手後接回去', !!await k.until(6, async () => await k.b('停下').count()));
   }],
   win: [() => {}, [14, 60], async k => {
-    await k.meet(); await k.stop(); k.check('碰到就開打，沒有先問', !!await k.touched()); await k.stop(); await k.shot('battle');
-    // 一換成題目就點到選項：手指還在躲，不算作答
-    const first = k.p.locator('.choice').first(); await first.tap({timeout: 1500}).catch(() => {}); await k.wait(100); await first.tap({timeout: 1500}).catch(() => {});
+    // 一換成題目就點到選項：手指還在躲，不算作答。遊戲只擋剛換上來的 0.6 秒，截圖或電腦忙一下就過了，所以在網頁裡等它一出來就點兩下
+    await k.p.evaluate(() => { const eye = new MutationObserver(() => { const c = document.querySelector('.battle .choice'); if (!c) return; eye.disconnect(); window.rushed = 1; c.click(); setTimeout(() => { window.rushed = 2; c.click(); }, 150); }); eye.observe(document.body, {childList: true, subtree: true}); });
+    await k.meet(); await k.stop(); k.check('碰到就開打，沒有先問', !!await k.touched()); await k.stop(); k.check('兩下都點到了', !!await k.until(3, () => k.p.evaluate(() => window.rushed === 2))); await k.shot('battle');
     k.check('剛換成題目就點到選項，不算作答', await k.p.locator('.choice:enabled').count() === 4 && await k.p.locator('.battle .why').count() === 0);
     const clock = () => k.p.locator('.clock em').textContent().catch(() => ''), a = await clock(); await k.wait(1600);
     k.check('還沒點畫面，沙漏不走', a === await clock() && /點一下畫面/.test(await k.p.locator('.battle .note').first().textContent().catch(() => '')));
@@ -96,11 +126,12 @@ const WAYS = {
     k.check('道謝以後自己走掉，不是一下就不見', await k.p.evaluate(() => window.wilds.thanks.length) === 1);
     k.check('走出畫面才收掉，沒有多住一隻', !!await k.until(20, () => k.p.evaluate(() => !window.wilds.thanks.length)) && Math.abs((await k.look()).homes.find(h => h.id === bout.id).at[1] - me[1]) > 50); await k.shot('gone');
   }],
-  lose: [d => { d.settings.time = 'off'; }, [14, 29], async k => {
+  // 離鎮超過 30 單位，營火就不說要回城。牠和起點都要近一點，打輸的地方才一定在裡面
+  lose: [d => { d.settings.time = 'off'; }, [14, 28, 28], async k => {
     await k.meet(); await k.touched(); await k.stop(); await k.fight(false); await k.shot('lost'); await k.p.locator('.battle .desk > .go').click(); await k.wait(700); await k.shot('camp');
     k.check('離城鎮近：主要的按鈕是回城', await k.p.locator('.camp .go', {hasText: '回石磨鎮'}).count() === 1 && await k.b('再試一次').count() === 1);
     const {me} = await k.look(); await pin(k.p);
-    await k.b('回石磨鎮').click(); await k.wait(4500); const s = await k.save(); await k.shot('town');
+    await k.b('回石磨鎮').click(); await k.until(30, async () => (await k.save()).player.mapPos.zone === 'millstone'); await k.wait(1500); const s = await k.save(); await k.shot('town');
     k.check('回到鎮上，不寫進故事的落敗紀錄', s.player.mapPos.zone === 'millstone' && !Object.keys(s.progress.losses).length && s.daily.wild.lost === 1);
     // 出城要站在石磨鎮外，不是站回打輸的地方
     await k.p.getByRole('button', {name: '離開', exact: true}).tap(); await k.until(20, async () => (await k.save()).player.mapPos.zone === 'kingdom'); await k.wait(6500);

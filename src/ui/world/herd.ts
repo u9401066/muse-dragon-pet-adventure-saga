@@ -85,6 +85,7 @@ export class Herd {
     const news = wild.step(secs, { x, y, vx: secs && !jump ? (x - was.x) / secs : 0, vy: secs && !jump ? (y - was.y) / secs : 0, view, clear, hidden, held, guided, left, sky, slow: this.slow });
     for (const e of news) {
       if (e.type === 'notice' || e.type === 'face') { this.ring(e.body); emit('cue', 'notice'); }
+      if (e.type === 'notice' && wild.lesson) emit('dodge', { left: (e.body.x * S - l) / px, top: (e.body.y * S - lift(e.body.x * S, e.body.y * S) - t) / px });
       if (e.type === 'touch') { this.ring(e.body); emit('meet', { id: e.body.kind.id, at: [e.body.nest.home[0], e.body.nest.home[1]], wet: e.body.nest.wet }); }
     }
     const chaser = wild.chaser;

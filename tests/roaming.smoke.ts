@@ -1,11 +1,13 @@
 /** 野外的失名者接上大地圖：走過來、碰到、打完怎麼收，和存檔、戰鬥怎麼接（src/ui/roaming.ts、flow.ts） */
 import { afterEach, expect, test } from 'bun:test';
 import type { Pt } from '../src/engine/realm.ts';
+import { TUNE } from '../src/engine/roam/index.ts';
 import { apply, taipeiDate } from '../src/save/actions.ts';
 import { parseSave } from '../src/save/schema.ts';
 import { defaultSave, type SaveData } from '../src/save/types.ts';
 import { content } from '../src/ui/content.ts';
 import { billOf, nextOf, practising, prizeOf, rival, startOf, type Fight } from '../src/ui/flow.ts';
+import { DODGE, dodgeTeller } from '../src/ui/dodge.ts';
 import { rateOf, Wilds } from '../src/ui/roaming.ts';
 import { BACK, Detour, type Hold } from '../src/ui/world/detour.ts';
 import { attire, trial } from '../src/ui/world/link.ts';
@@ -133,4 +135,23 @@ test('帶路時躲開：有一隻過來才是換手，放手一秒半接回去�
   expect(asked).toEqual([to]);
   const lost = make([false, false]); lost.go(16, { pushed: true, chased: true });
   expect([lost.go(BACK, away), lost.d.on, lost.go(10, away), lost.go(BACK, away), lost.d.on, lost.go(BACK, away)]).toEqual(['again', true, null, 'lost', false, null]);
+});
+
+test('怎麼躲只說一次：希爾薇在就她說，離隊時小龍說，都不在或已經遇過就不說；說過以後第二隻不再多等', () => {
+  const end = { beat: 9, at: null, ending: 'a', turns: [] }, gone = (...ids: string[]) => book((d) => { for (const id of ids) d.progress.story[id] = end; });
+  const met = book((d) => { d.progress.story['ch-g3-millstone-wall'] = end; });
+  expect(dodgeTeller(met)).toBe('sylvie');
+  expect(dodgeTeller(gone('ch-g3-millstone-wall', 'm6-fold-corner'))).toBe('dragon');
+  expect(dodgeTeller(gone('ch-g3-millstone-wall', 'm7-fog-bell-silent'))).toBe('sylvie');
+  expect(dodgeTeller(gone('ch-g3-millstone-wall', 'm6-fold-corner', 'm7-fog-bell-silent'))).toBe(null);
+  // 還沒遇見任何人
+  expect(dodgeTeller(defaultSave('新', 3))).toBe(null);
+  // 舊存檔：有一隻住下來，或今天在野外打過
+  expect(dodgeTeller({ ...met, progress: { ...met.progress, settled: { 'stone-ox': { at: [577, 648], on: '2026-12-01', wet: false } } } })).toBe(null);
+  expect(dodgeTeller({ ...met, daily: { ...met.daily, wild: { ...met.daily.wild, lost: 1 } } })).toBe(null);
+  // 說過就記在存檔，存了再讀還在
+  const told = parseSave(JSON.parse(JSON.stringify(apply(met, { type: 'flag', flag: DODGE }, new Date(), content).save)));
+  expect(dodgeTeller(told)).toBe(null);
+  const wait = (now: SaveData) => { const { w, go } = stroll({ now }, 0); for (let k = 0; k < 900 && !w.chaser; k++) go(1 / 60); const b = w.chaser!; expect(w.lesson).toBe(now === met); let n = 0; while (b.mood === 'notice' && n++ < 400) go(1 / 60); expect(b.mood).toBe('come'); return b.seen; };
+  expect(wait(met)).toBeCloseTo(TUNE.lesson.glance, 0); expect(wait(told)).toBeLessThan(1.5);
 });

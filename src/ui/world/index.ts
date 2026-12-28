@@ -10,7 +10,7 @@ import { BattleScene, type BattleInit } from './BattleScene.ts';
 import { dataUri, FIGURES, loadImage } from './figures.ts';
 import { Nap } from './nap.ts';
 import { Veil } from './veil.ts';
-import { loadDrawn, loadSheet, mount, ready } from './sheet.ts';
+import { keepFile, loadDrawn, loadSheet, mount, ready } from './sheet.ts';
 import { foeSkin } from '../battle-art.ts';
 import { guardLoop, type Loop } from '../loop-guard.ts';
 import type { Live } from '../crossing.ts';
@@ -123,7 +123,7 @@ export class World {
   /** 有沒有東西蓋著地圖。戰鬥不算 */
   cover(on: boolean): void { this.nap.cover(on); }
   /** 地圖蓋著也要換樣子時叫一下 */
-  stir(): void { this.nap.stir(); }
+  stir(ms?: number): void { this.nap.stir(ms); }
   /** 「減少動態」改過了，地圖還是舊的樣子 */
   get stale(): boolean { return this.drew !== still(); }
   /** 讀不到正式圖的失名者改用墨線圖，不會閃一下空白或替身 */
@@ -158,6 +158,12 @@ export class World {
       else mount(textures, key, body);
       if (local) this.towns.added(key);
     }));
+  }
+  /** 開場還在播：先把一個地區的圖檔抓到瀏覽器裡，不解圖也不畫，免得開場一頓一頓。走進去時（prepare）再畫。go 說不行就停 */
+  async fetchTown(sprites: readonly string[], ground: string | undefined, go: () => boolean): Promise<void> {
+    const urls = [...new Set([...partySheets(), ...zoneSheets(ground ? [...sprites, `ground-${ground}`] : sprites)].map((k) => SHEETS[k]!.url))];
+    const lane = async () => { for (let url = urls.shift(); url && go(); url = urls.shift()) await keepFile(url).catch(() => undefined); };
+    await Promise.all([lane(), lane(), lane(), lane()]);
   }
   /** 希爾薇換裝：圖到了，地圖上的她才換 */
   async dress(suit: string): Promise<void> { attire.suit = suit; if (suit !== 'sylvie') await this.sheets(suitSheets(suit)); }
