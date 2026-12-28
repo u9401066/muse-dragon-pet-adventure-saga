@@ -1,3 +1,4 @@
+import { vessel } from './hull.ts';
 import { TILE as T } from '../../../src/engine/map.ts';
 import type { Zone } from '../../../src/content/schema.ts';
 import type { Tile } from '../../../src/ui/world/ground.ts';
@@ -13,6 +14,7 @@ export function deckEdges(c:number, r:number, cell:Cells) {
 /** 臺灣溪谷的潮溼木棧和沿海曬白的船板。全橋共用木紋原點，樑下留一截陰面。 */
 export function deck(g: Paint, zone: Zone, rows: number, cell: Cells, wood: Tile) {
   const sea=zone.water==='sea', snow=zone.ground==='snow', ship=zone.id==='evening-bell';
+  if (ship && vessel(g,zone,wood)) return;
   const quay=zone.id==='three-lamps-harbor'||zone.id==='millstone';
   const floor=new Path2D(), posts=new Set<number>(), cols=zone.rows[0]!.length;
   const spans=[];

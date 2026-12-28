@@ -9,10 +9,32 @@ import { landmarks } from './sheets.ts';
 export const harborKeys = (id: string): string[] => [...new Set([...(walls[id] || steps[id] ? ['quay-wall'] : []), ...(flights[id] ? ['stair-street'] : []), ...(moored[id] ?? []).map((s) => s.art)])];
 
 /** 走得進去的棚子：柱子和地板畫在人後面，屋頂裁下來放在人前面。cut 是屋頂佔圖高的比例，rows 是棚子有幾格深 */
+/** 南門兩側的塔身固定。拱楣沿門洞兩邊的石縫切，三段共用原材質。 */
+export function splitArch(scene: Phaser.Scene, img: Phaser.GameObjects.Image) {
+  const side = Math.round(img.width * 11 / 32);
+  const tower = (start:number) => scene.add.image(img.x, img.y, img.texture.key)
+    .setOrigin(img.originX, img.originY).setScale(img.scaleX, img.scaleY)
+    .setDepth(img.depth).setCrop(start, 0, side, img.height);
+  img.setCrop(side, 0, img.width - 2 * side, img.height);
+  return { sides: [tower(0),tower(img.width-side)], half:(img.width/2-side)*img.scaleX };
+}
+
 const sheds: Partial<Record<string, { cut: number; rows: number }>> = { 'fish-hall': { cut: .5, rows: 4 } };
 /** 把棚子拆成前後兩層，回傳前面那一層屋頂；不是棚子就不動 */
 export function raiseRoof(scene: Phaser.Scene, img: Phaser.GameObjects.Image): { roof: Phaser.GameObjects.Image; edge: number } | undefined {
-  const shed = sheds[img.texture.key];
+  // 住家的後街緊貼屋脊。門與窗仍在牆上，隊伍經過時只淡出上層。
+  // 兩部分共用同張材質、同一整數裁線，不把牆面重畫在屋頂下。
+  const name = img.texture.key.replace('~frost', '');
+  if (name === 'town-home') {
+    const cut = Math.round(img.height * img.originY - 62 / img.scaleY);
+    if (cut <= 0 || cut >= img.height) return;
+    const roof = scene.add.image(img.x, img.y, img.texture.key)
+      .setOrigin(img.originX, img.originY).setScale(img.scaleX, img.scaleY)
+      .setDepth(img.depth).setCrop(0, 0, img.width, cut);
+    img.setCrop(0, cut, img.width, img.height - cut);
+    return { roof, edge: img.y - (img.height * img.originY - cut) * img.scaleY };
+  }
+  const shed = sheds[name];
   if (!shed) return;
   const front = img.depth, roof = scene.add.image(img.x, img.y, img.texture.key).setOrigin(img.originX, img.originY).setScale(img.scaleX, img.scaleY).setDepth(front).setCrop(0, 0, img.width, img.height * shed.cut);
   img.setDepth(front - shed.rows * TILE);

@@ -64,7 +64,7 @@
     {"id": "small-boat", "kind": "clue", "sprite": "boat-hull", "name": "船邊的小船", "at": [5, 20], "size": [3, 1], "talk": ["船邊畫著一道白線，擦得很亮。水離那條線還有一個手掌。"]},
     {"id": "figurehead", "kind": "clue", "sprite": "prow-siren-blank", "name": "舊木頭船首像", "at": [8, 23], "talk": ["船頭的木頭像，是從一條壞掉的舊船拆下來的。她張著嘴，好像話說到一半。"]},
     {"id": "weigh-board", "kind": "clue", "sprite": "noticeboard", "name": "排船的木板", "at": [12, 15], "talk": ["木板上掛著很多小木牌，一個人一塊，貨物也有。要上小船以前，先在這裡排排看。"]},
-    {"id": "sea-fence", "kind": "clue", "sprite": "fence", "name": "船邊的欄杆", "at": [9, 12], "size": [2, 1], "talk": ["欄杆上綁著一截短繩子，繩子的另一頭是空的。小水手說那是貓的位子。"]},
+    {"id": "sea-fence", "kind": "clue", "sprite": "fence", "name": "船邊的欄杆", "at": [9, 11], "size": [2, 1], "talk": ["欄杆上綁著一截短繩子，繩子的另一頭是空的。小水手說那是貓的位子。"]},
     {"id": "deck-barrel", "kind": "clue", "sprite": "barrel", "name": "接雨水的桶子", "at": [5, 14], "talk": ["海水不能喝，下雨的時候，大家把所有鍋子都搬到甲板上。桶子外面寫著 Rain。"]},
     {"id": "reef-stone", "kind": "clue", "sprite": "stone", "name": "畫白圈的礁石", "at": [21, 10], "talk": ["石頭上畫了一個白圈，漲潮的時候，圈圈會不見。看不到圈圈，就不要往下走。"]},
     {"id": "islet-cairn", "kind": "clue", "sprite": "cairn", "name": "疊起來的石頭", "at": [25, 15], "talk": ["每一個冬天來過的人，都在這裡放一顆石頭。最上面那一顆是新的，還沒有長青苔。"]},

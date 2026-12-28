@@ -38,13 +38,14 @@ export function contours(cols:number, rows:number, road:Has, cell:Cell): Corner[
       if(key===-1) throw new Error('未閉合的泥路輪廓');
     } while(key!==start);
     // 岩壁、木橋、河岸及石階保持直線。每個轉折最多移動約四分之一格，路中心仍可辨認。
-    let points=ring.map((p,i)=>({...p,soft:ring.length>4 && p.soft && ring[(i+ring.length-1)%ring.length]!.soft}));
+    let points=ring.map((p,i)=>({...p,soft:(ring.length>4 || ring.every(q=>q.soft)) && p.soft && ring[(i+ring.length-1)%ring.length]!.soft}));
     for(let pass=0;pass<4;pass++) {
       points=points.map((p,i)=>{
         if(!p.soft) return p;
         const prev=points[(i+points.length-1)%points.length]!, next=points[(i+1)%points.length]!;
         const base=ring[i]!;
-        const limit=(v:number)=>Math.max(-11,Math.min(11,v));
+        const max=ring.length===4?3:11;
+        const limit=(v:number)=>Math.max(-max,Math.min(max,v));
         return {
           x:base.x+limit(.25*(prev.x+next.x+2*p.x)-base.x),
           y:base.y+limit(.25*(prev.y+next.y+2*p.y)-base.y),soft:true,

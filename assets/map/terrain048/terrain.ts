@@ -99,14 +99,15 @@ export function cover(g: Paint, cols: number, rows: number, has: Has, style: str
 export function vergeLight(g: Paint, zone: Zone, is: (...kinds: Ground[]) => Has) {
   const green = is('grass'), stone = is('flag','cobble'), dirt = is('dirt');
   const snow = zone.ground === 'snow';
+  // 雪地上的石階邊用淡藍的影子，黑影會變成一圈黑帶
   const dirtShade = snow ? '#49342672' : '#48362168';
   const edge = (x: number,y: number,dx: number,dy: number,cut: boolean) => {
     const dark = dx+dy>0, angle = dx ? dx*Math.PI/2 : dy>0 ? Math.PI : 0;
     g.save(); g.translate(x,y); g.rotate(angle);
     g.scale(T*.77,cut?9:12);
     const band=g.createRadialGradient(0,0,0,0,0,1);
-    band.addColorStop(0,cut ? (dark ? '#342517ce' : '#fff4c49c') : dirtShade);
-    band.addColorStop(.4,cut && dark ? '#2d201872' : '#48362121');
+    band.addColorStop(0,cut ? (dark ? (snow ? '#5a6d9073' : '#342517ce') : '#fff4c49c') : dirtShade);
+    band.addColorStop(.4,cut && dark ? (snow ? '#5a6d9038' : '#2d201872') : '#48362121');
     band.addColorStop(1,'#48362100');
     g.fillStyle=band; g.fillRect(-1,-1,2,2);
     g.restore();

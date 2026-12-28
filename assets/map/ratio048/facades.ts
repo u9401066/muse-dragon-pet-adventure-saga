@@ -1,3 +1,4 @@
+import { evidence } from './evidence.ts';
 /** 鎮上的量尺以正面門洞為準。地面尺寸、樹冠、屋脊和煙囪本身維持原比例。 */
 import type { Sheet, Look } from '../../../src/ui/world/props.ts';
 import { PER_METER, SHEET_SCALE } from '../scale.ts';
@@ -6,6 +7,7 @@ import { PER_METER, SHEET_SCALE } from '../scale.ts';
  * 船艙要低頭、磨坊側門是指路牌、水車沿用原本轉軸，都不在此表。
  */
 export const openings: Readonly<Record<string, number>> = {
+  'town-qb-paper-mill':44,
   'house-1': 52, 'house-2': 52, inn: 50, smithy: 50, tower: 50,
   'town-smithy': 50, 'town-ivyinn': 39, 'town-quayinn': 35, 'town-binder': 47,
   'town-academy': 49, 'town-candles': 48, 'town-dome': 47, 'town-cottage': 46,
@@ -64,6 +66,7 @@ export function facadeSize(name: string, sheet: Sheet, image: Pick<Image,'width'
 }
 
 export function facade(name: string, key: string, sheet: Sheet, image: Image, make: Make): Look {
+  if(name.startsWith("detail-street-")) key=evidence(key,image,make);
   const {opening,original,scale,anchor,ground,lift,w,h,outScale,foot:origin} = facadeSize(name,sheet,image);
   if (!opening && anchor === ground && scale === original) return {key,scale,foot:anchor,spots:sheet};
   const ratio = scale/original, gap = (ground-anchor)*image.height*scale;

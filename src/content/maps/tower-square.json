@@ -57,7 +57,7 @@
     {"id": "stone-measure", "kind": "clue", "sprite": "bin", "name": "量麥粥的石斗", "at": [11, 12], "talk": ["石斗自己站在桌邊，量一勺，刮平，再量一勺。牠量了三天，沒有打翻一滴。"]},
     {"id": "sleep-tents", "kind": "clue", "sprite": "stall", "name": "東邊來的人的棚子", "at": [17, 11], "size": [2, 1], "talk": ["棚子一頂接一頂。每一頂的門口都用粉筆寫著一家人的名字，走過去的人會順便念一遍。"]},
     {"id": "lamp-pole", "kind": "clue", "sprite": "lamp-lit", "name": "爸爸的街燈", "at": [18, 17], "talk": ["爸爸把街燈一條街一條街往塔門這邊移。這一盞本來在你家門口。"]},
-    {"id": "last-east-gate", "kind": "clue", "sprite": "fence", "name": "東門", "at": [22, 22], "size": [2, 1], "talk": ["寇爾舉著燈站在門邊，牆上貼著換班的表。他的名字後面，寫著一個你認識的名字。"]},
+    {"id": "last-east-gate", "kind": "clue", "sprite": "fence", "name": "東門", "at": [22, 23], "size": [2, 1], "talk": ["寇爾舉著燈站在門邊，牆上貼著換班的表。他的名字後面，寫著一個你認識的名字。"]},
     {"id": "last-well", "kind": "clue", "sprite": "well", "name": "廣場的水井", "at": [8, 15], "talk": ["繩子換了新的。排隊的人一個拉、一個接、一個倒，像從前灰渡碼頭上那樣。"]},
     {"id": "road-anvil-last", "kind": "clue", "sprite": "anvil", "name": "路砧", "at": [17, 14], "talk": ["鐵匠把所有的鍋子都補好了，正在磨一把裁紙刀。他說是喝茶的那個人拿來的。"], "forge": true},
     {"id": "mother7", "kind": "npc", "sprite": "woman", "name": "媽媽", "at": [19, 16], "talk": ["「衣服領子裡都有名字，我昨天又檢查了一遍。你的，露露的，你爸爸的。我自己的，你幫我縫。」"]},

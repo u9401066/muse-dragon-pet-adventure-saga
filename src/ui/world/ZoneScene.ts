@@ -1,3 +1,5 @@
+import { stairDX } from '../../../assets/map/quarters090/a/sheet.ts';
+import { towerLit } from '../../../assets/map/quarters090/sheet.ts';
 import { townBridge } from '../../engine/bridges.ts';
 import { stance } from '../../../assets/map/aisles/stance.ts';
 import { lettered, mapFont } from './lettering.ts';
@@ -7,7 +9,7 @@ import { StreetLight } from '../../../assets/map/living049/light.ts';
 import { finishRoom } from '../../../assets/map/rooms069/floor.ts';
 import { dressRoom } from '../../../assets/map/rooms069/mount.ts';
 import { dressWorkshop } from '../../../assets/map/craft049/workshop.ts';
-import { mountHarbor, raiseRoof } from '../../../assets/map/harbor070/index.ts';
+import { mountHarbor, raiseRoof, splitArch } from '../../../assets/map/harbor070/index.ts';
 import { dressAfter } from '../../../assets/map/after049/scene.ts';
 import { neighbourScale } from '../../../assets/map/town048/people.ts';
 import { contact } from '../../../assets/map/town048/contact.ts';
@@ -206,7 +208,7 @@ export class ZoneScene extends Phaser.Scene {
     const { scale } = outskirts(zone);
     // 半路停下來的不能接著用，會疊上兩層
     slabs.done = '畫到一半';
-    yield* powder(zone, this.textures, zone.objects.flatMap((o) => (o.kind === 'building' ? this.shell(zone, o).replace(/-lit$/, '') : [])));
+    yield* powder(zone, this.textures, ['town-qa-wind-wing', ...zone.objects.flatMap((o) => (o.kind === 'building' ? this.shell(zone, o).replace(/-lit$/, '') : []))]);
     for (const [i, board] of slabs.boards.entries()) {
       finishFloor(board, zone, null, BED, this.textures, SIDE, scale); yield;
       flush(board.sheets[0]!); yield;
@@ -446,7 +448,7 @@ export class ZoneScene extends Phaser.Scene {
 
   /** 街上這棟房子用哪張圖 */
   private shell(zone: Zone, o: ZoneObject): string {
-    const facade = towns[zone.id]?.houses[o.id];
+    const face = towns[zone.id]?.houses[o.id], facade = face === 'tideTower' && towerLit(this.d?.completed ?? []) ? 'tide-awake' : face;
     return facade && this.textures.exists('town-' + facade) ? 'town-' + facade : detailOf(o, this.d?.completed) ?? spriteOf(o);
   }
   private place(o: ZoneObject, lights: Lights): void {
@@ -465,9 +467,20 @@ export class ZoneScene extends Phaser.Scene {
       mapFigure(img, foe.id, this.d.zone.id, o.height ?? foe.height, pose);
       return;
     }
-    const big = o.kind === 'building', key = o.kind === 'chest' && this.d.opened.includes(o.id) ? openedKey(o.id) : big && !this.d.room ? this.shell(this.map, o) : detailOf(o, this.d.completed) ?? spriteOf(o);
-    const look = this.props.look(key.startsWith('detail-') && !this.textures.exists(key) ? o.sprite : key, o.wall, big && !this.d.room && this.map.ground === 'snow');
-    const img = this.stand(look.key, x, y + (big ? 2 : -3), look.scale, look.foot, big ? 8 : 0), { windows, chimney, fire } = look.spots;
+    const big = o.kind === 'building', cold = big && !this.d.room && this.map.ground === 'snow', key = o.kind === 'chest' && this.d.opened.includes(o.id) ? openedKey(o.id) : big && !this.d.room ? this.shell(this.map, o) : detailOf(o, this.d.completed) ?? spriteOf(o);
+    const look = this.props.look(key.startsWith('detail-') && !this.textures.exists(key) ? o.sprite : key, o.wall, cold);
+    // 磨坊的側門格是人站的位置，門框貼在左側牆上。保留門前落腳和選取圈。
+    const wallX = key === 'town-qf-mill-side' ? x - 34 : x;
+    const img = this.stand(look.key, wallX, y + (big ? 2 : -3), look.scale, look.foot, big ? 8 : 0), { windows, chimney, fire } = look.spots;
+    if (key === 'town-qa-wind-stair' && this.textures.exists('town-qa-wind-wing')) {
+      const wing = this.props.look('town-qa-wind-wing', undefined, cold);
+      this.stand(wing.key, x + stairDX, y + 2, wing.scale, wing.foot, 8);
+    }
+    if (key === 'town-great-gate') {
+      const arch = splitArch(this, img), cover = this.covers.find((c) => c.img === img);
+      this.tinted.push(...arch.sides);
+      if (cover) { cover.l = x - arch.half; cover.r = x + arch.half; }
+    }
     const shed = big && !this.d.room ? raiseRoof(this, img) : undefined;
     if (shed) {
       this.tinted.push(shed.roof);

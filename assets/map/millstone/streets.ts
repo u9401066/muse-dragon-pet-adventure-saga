@@ -1,3 +1,6 @@
+import { paintDistrict } from './district.ts';
+import { dryBed } from '../paths049/dry-bed.ts';
+import { drawCourts } from './footings.ts';
 import { craft } from '../town-life/craft.ts';
 import { layout } from '../town-life/layout.ts';
 import { sheet } from '../town-life/atlas.ts';
@@ -67,7 +70,7 @@ export function finishFloor<S extends Sheetlike>(el: S, zone: Zone, room: string
   const stamp = (key: string, x: number, y: number, width: number, foot=.95, flip=false) => {
     const id = 'town-' + key;
     if (!textures.exists(id)) return;
-    const plain = textures.get(id).getSourceImage() as HTMLImageElement, img = snow && frosty(zone.id, key) ? frosted(plain) : plain;
+    const plain = textures.get(id).getSourceImage() as HTMLImageElement, img = !snow ? plain : frosty(zone.id, key) ? frosted(plain) : key.startsWith('bank-') ? frosted(plain, 'plot') : plain;
     const height = width * img.height / img.width;
     if (!here(x-width, y-foot*height-width, width*2, height+width*2)) return;
     g.save(); g.translate(x,y); if (flip) g.scale(-1,1);
@@ -162,6 +165,7 @@ export function finishFloor<S extends Sheetlike>(el: S, zone: Zone, room: string
     }
   }
   paintWaterBed(g, zone, side, Math.round(el.height / (scale*T)) - north);
+  dryBed(g,zone);
   softenJoins(g, zone);
   // 屋基和泥路的交界是直的。草地上看不出來，雪地上會露出直線和直角，堆一點雪蓋過去。門開在南面，南面不堆
   if (snow) for (let r=0;r<h;r++) for (let c=0;c<w;c++) {
@@ -174,6 +178,9 @@ export function finishFloor<S extends Sheetlike>(el: S, zone: Zone, room: string
       }
     }
   }
+  // 塔院的矮牆、水槽和木廊壓在雪堆上面，雪只留在牆外
+  drawCourts(g, zone, textures);
+  paintDistrict(g,zone);
   buildingShade(g, zone, textures);
   canopyShade(g, zone, textures);
   for (const o of zone.objects) {

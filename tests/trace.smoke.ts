@@ -24,8 +24,7 @@ describe('世界的痕跡', () => {
     expect(all.length).toBeGreaterThan(50);
     // 換了樣子的人（swap）和人一樣，用鎮民的立牌
     const person = (t: (typeof all)[number]) => t.kind === 'npc' || t.kind === 'swap', drawn = (t: (typeof all)[number]) => { const name = settle(artOf(t)); return has(name) || !!foeOf(name) || (person(t) && has(bodyOf({ ...markObject(t as Trace), kind: 'npc' }))); };
-    // 窗裡的盔甲還沒有圖（docs/trace-art-list.md 的 glove-flower）。疊在塔上的東西沒有圖就先不擺，畫好以後從這裡刪掉
-    expect(all.filter((t) => !drawn(t)).map((t) => t.id)).toEqual(['tr-glove-flower']);
+    expect(all.filter((t) => !drawn(t)).map((t) => t.id)).toEqual([]);
     expect(all.filter((t) => 'on' in t && t.on && foeOf(t.sprite!)).map((t) => t.id)).toContain('tr-straw-knight');
     // 直接拿名字去找立牌的圖，會變成一塊綠框黑底
     const zone = await Bun.file(new URL('../src/ui/world/ZoneScene.ts', import.meta.url)).text(), lay = zone.slice(zone.indexOf('private lay('), zone.indexOf('private glints'));

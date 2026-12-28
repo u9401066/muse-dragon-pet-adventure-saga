@@ -6984,3 +6984,88 @@ OpenAI ImageGen 原創，Sharp 分切與編碼。六件鎧甲依序為正面、�
 | `map/fauna083/mikado.webp` | 王國野外 帝雉 | 104×70 WebP，透明背景 | 3350 | `19359a9f3ea87ba816a6d19b7a632aee02e8d59b5da57da86f6a8a979eff7334` | OpenAI ImageGen 原創，ImageMagick 分切轉檔 |
 | `map/fauna083/muntjac.webp` | 王國野外 山羌 | 104×102 WebP，透明背景 | 5712 | `ca7dcbde052ff259fe026b5e9e64eaa00eb934ac240992dfd239ecc19f8e0d4d` | OpenAI ImageGen 原創，ImageMagick 分切轉檔 |
 | `map/millstone/rain-tree-winter.webp` | 野外臺灣欒樹冬姿 | 324×320 WebP，透明背景 | 61528 | `3564b5b58fc641492dbcf371a2a61a05dc8f8b69a91fa8c8e8f4af1f0fbdabb8` | OpenAI ImageGen 原創，參考本作欒樹，枝幹留幾串乾蒴果與枯葉、無雪無地影，ImageMagick 縮圖轉檔 |
+| `map/quarters090/a/qa-book-stair.webp` | 石造旋梯窗沿塔身上升，和書塔的樹冠能分辨 | 192×466 WebP | 48332 | `48839fc8839668d693acbb650229361fd6ce2fa6d361d1126fadc8d64169c1b8` | 本專案原創，含既有場景素材改繪 |
+| `map/quarters090/a/qa-candles.webp` | 燭臺、紅瓦和低屋頂可辨，後街從屋脊上方通過 | 420×288 WebP | 69312 | `9e0f88c80223afed26e7f5b1fba7c82b20bf24689a8488d9c2473deb86da3bb3` | 本專案原創，含既有場景素材改繪 |
+| `map/quarters090/a/qa-east-gate.webp` | 雙垛石門與院牆底色一致 | 264×271 WebP | 40586 | `140477a50adcd35df32b30896cd05d30a7f2e1fab47085dc7b18e63e4a8b8dd4` | 本專案原創，含既有場景素材改繪 |
+| `map/quarters090/a/qa-field-tent.webp` | 張開帳口、木桿落地清楚 | 240×179 WebP | 19408 | `a2b91aec39538c774dd5c1fc944402cf3bbab6895a187c25e2a2f875b7386fa2` | 本專案原創，含既有場景素材改繪 |
+| `map/quarters090/a/qa-folded-tent.webp` | 斜倒帆布和張開的軍帳有別 | 240×158 WebP | 16196 | `dfeae575bd9f19f2301bf88460811f99efece01f182764665a220df96cf1f7f7` | 本專案原創，含既有場景素材改繪 |
+| `map/quarters090/a/qa-outpost.webp` | 木構瞭望臺頂層欄杆與底架相接 | 136×287 WebP | 29550 | `abaae6fdcfee8970ff7671ab9a49382f50aa31eec88377a02cd2874ea91486e2` | 本專案原創，含既有場景素材改繪 |
+| `map/quarters090/a/qa-scribe-stall.webp` | 棚布下可見桌面與文具，位置避開通道 | 192×208 WebP | 26540 | `6d731083c4ec63b173381623b292f597252442f164392f66bb6ec36de5d1109d` | 本專案原創，含既有場景素材改繪 |
+| `map/quarters090/a/qa-wall-ladder.webp` | 木梯貼石牆，梯腳同基線 | 159×230 WebP | 26332 | `6b8eb224b9807a784c9f02c2666bc38149d8304a1087d903cdfc9231b1d39cea` | 本專案原創，含既有場景素材改繪 |
+| `map/quarters090/a/qa-wind-stair.webp` | 石階由入口向左上延伸，與外梯共用基線 | 127×199 WebP | 12106 | `b21552c7d04c8b75d3cd3a4408426a9db102049304ef17ea951ee89b8897c738` | 本專案原創，含既有場景素材改繪 |
+| `map/quarters090/a/qa-wind-wing.webp` | 左段貼塔身，石欄與右段連續 | 137×199 WebP | 38066 | `dd5329dbc3335ad438c9c8064a947ff442c5db7e6d0c16385e2757cc8128ebe5` | 本專案原創，含既有場景素材改繪 |
+| `map/quarters090/b/balance.webp` | 方塔立面與天秤紋章清楚，底部是拱門 | 328×414 WebP | 67948 | `e5581e4482cb7baf047083c75c88bddbe6a35d0f9d69cffa3b0373a4364c48cc` | 本專案原創，含既有場景素材改繪 |
+| `map/quarters090/b/beacon.webp` | 火光只在燈臺上層，門檻與碼頭街面對齊 | 356×357 WebP | 52942 | `f8115c63e020d4c184edcb6a197f02eda84f9d116725dbb056f4ed122f85a826` | 本專案原創，含既有場景素材改繪 |
+| `map/quarters090/b/belfry.webp` | 上層木架下留空，輪廓和有火的燈臺有別 | 395×417 WebP | 77960 | `99b5de077b4b10cf03b71663a3fb7395f9e1028b5523e0081b3a70f438899979` | 本專案原創，含既有場景素材改繪 |
+| `map/quarters090/b/blue.webp` | 藍門可從雪地辨認，煙囪在屋側 | 344×342 WebP | 57336 | `94cd8547e7cf9aa9c30fc68d11536fc8504d24a29a0b4953370c3b2a44ae8917` | 本專案原創，含既有場景素材改繪 |
+| `map/quarters090/b/carter.webp` | 車輪與繩索標示趕車人的歇腳處 | 323×283 WebP | 46744 | `af7b19aa7649d45bbfceaa252a6318aa87e196c11055c654bbf9337d293ea7cf` | 本專案原創，含既有場景素材改繪 |
+| `map/quarters090/b/cellar.webp` | 斜向下的地窖門板連到梯子，開口朝玩家 | 128×120 WebP | 9622 | `c3fa3685242ef6fa1db63b9a4ca075feeb33326921911a3cd5ad78fd70cb05a1` | 本專案原創，含既有場景素材改繪 |
+| `map/quarters090/b/hide.webp` | 整張獸皮繫在木架四邊，可與紙張分辨 | 202×217 WebP | 26888 | `f2b942125b4e995a0ca529a666e3bb58a080c697a13cad90987717a0cefdc35b` | 本專案原創，含既有場景素材改繪 |
+| `map/quarters090/b/paper-mill.webp` | 水輪、紅瓦和水槽銜接，門面不壓過路肩 | 500×211 WebP | 43816 | `665bba415655fe23e22601f5fb779efa92d46e6731527aa4873539d2cf18c103` | 本專案原創，含既有場景素材改繪 |
+| `map/quarters090/b/paper.webp` | 分開的白紙垂掛在架上，與晾皮架有別 | 222×169 WebP | 20916 | `3c3f768ba4e209976d16e1a9b897158b76807cc4f1bb73176b946df51b09439c` | 本專案原創，含既有場景素材改繪 |
+| `map/quarters090/b/window.webp` | 地面石框裡看得到亮窗和直欄 | 128×89 WebP | 7782 | `e4f3c229423aecf8eda6cbfb0a1c90e9d6b0fe38bc2928fad8e84163b1d88cb1` | 本專案原創，含既有場景素材改繪 |
+| `map/quarters090/b/winter-mill.webp` | 灰瓦覆雪，側邊輪槽貼磨坊外牆 | 500×245 WebP | 55236 | `27e3bbf77ce520f419460162891763411b9d57040d195dd0f59cec4731d71bfe` | 本專案原創，含既有場景素材改繪 |
+| `map/quarters090/c/boat.webp` | 小艇底緣沒入水面，船舷與桅杆比例一致 | 300×249 WebP | 30174 | `198c934d9ae5203720133e9ec677eb24e0555d02ed781692f8cf7228a919a51b` | 本專案原創，含既有場景素材改繪 |
+| `map/quarters090/c/bunk.webp` | 覆雪低屋與雙扇側門，門檻落在院內 | 362×277 WebP | 47318 | `ea81f52d6d7422363429ecba985f25395dd1f8531a4d8cf65c4339b62fcd8cbf` | 本專案原創，含既有場景素材改繪 |
+| `map/quarters090/c/cellar.webp` | 雪檐下的階梯通往窖內，門外沒有直梯 | 362×277 WebP | 54124 | `4c7ccdc3cda99eb567dad9571c28c9c7bd1e84c26746b3272004a493d87c76aa` | 本專案原創，含既有場景素材改繪 |
+| `map/quarters090/c/cooper.webp` | 屋外木桶與覆雪山牆辨識度足夠 | 448×469 WebP | 85416 | `d6de6ff5d90254b2afce1ca41ac2c656e9c22c087723dc42f7b83dfdb6337bbf` | 本專案原創，含既有場景素材改繪 |
+| `map/quarters090/c/count.webp` | 稻穀標記與門側木板能與空倉區分 | 362×273 WebP | 49132 | `1e7ae2a93f3984fa4cb3ad94f00feabf639f96084926603ab07e68d256d6cc42` | 本專案原創，含既有場景素材改繪 |
+| `map/quarters090/c/firewood.webp` | 窗下柴堆與斜屋頂連成一體 | 410×453 WebP | 91470 | `d7272b743d6a922eaedc8bc3692d7af5dd7d3a31bac5a2b87f58c540d8dbb962` | 本專案原創，含既有場景素材改繪 |
+| `map/quarters090/c/great-dark.webp` | 銅燈未點亮，玻璃和底座輪廓完整 | 144×313 WebP | 22020 | `4b4a30c1c1266e46664f8c5c237177eee32bdecb9ed456e7aaee938d22b4d641` | 本專案原創，含既有場景素材改繪 |
+| `map/quarters090/c/great-lit.webp` | 火芯有暖光，底座與未亮版對齊 | 144×313 WebP | 21760 | `c2621ea1950cf37f937a87e4f8128dc19457ddf2b02ccb0b6409f9b7ede91057` | 本專案原創，含既有場景素材改繪 |
+| `map/quarters090/c/market.webp` | 雪檐下攤位朝街，低於後方塔身 | 420×438 WebP | 92722 | `a2006e94ca7e764419844f84f4fc7f717a52fd4aa0cff0f4eb8f27a1670aee22` | 本專案原創，含既有場景素材改繪 |
+| `map/quarters090/c/prints.webp` | 開門庫房的足跡標記和木門可見 | 362×275 WebP | 51034 | `0c4878c69a2d3b9d1bc8c93b862749208cf0d860024c45d41f78e0a5d3793963` | 本專案原創，含既有場景素材改繪 |
+| `map/quarters090/c/tower.webp` | 未喚名時塔頂沒有火焰，塔腳與亮燈版共用門格 | 308×623 WebP | 82486 | `806a88528197332d9280f0e003e5b0d1826345c5b64535fe5e65cdae6fb6f772` | 本專案原創，含既有場景素材改繪 |
+| `map/quarters090/d/cottages.webp` | 城根西側矮屋連排，煙囪與屋牆共用底線 | 724×380 WebP | 137326 | `3b227be48f3397707662f82f1ee43b9c9c6fa912810713657b1d0ced393582e7` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/d/family.webp` | 七井家屋的門邊留兩種礦用器具，與長屋區分 | 342×393 WebP | 68070 | `62d79456af8bba8755fc22fdc78aa58bc203a0f20fcf8d0bb46d8b81101561a4` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/d/ladder.webp` | 木梯向石牆斜靠，兩端梯腳落地 | 194×236 WebP | 25868 | `f44cc77079804bdd09dc016e7b511bd73608d98e7eddcddffaec1516a149e46a` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/d/library.webp` | 三層書庫的兩道門與原有入口對齊 | 768×411 WebP | 153434 | `fb2e61460d855ec329d0f535e182a8db50a7318cd0c3fe2d328a4ed02cdc986f` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/d/miners.webp` | 連棟工寮的紅瓦、木門與礦用設備易辨 | 344×350 WebP | 59496 | `f7779f3f1e594967454045cd68ecabf4029a7064fd4653934e14add47fcc4f6c` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/d/pass.webp` | 梨坡關的寬石牆與東窗、水痕取代尖塔 | 500×216 WebP | 62578 | `396c1cdc86fd29c0aa003867c30f49018d1824ac495b14265a3eb8a66aa4204a` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/d/repair.webp` | 城根東牆保留補石、藤葉和牆面缺口 | 715×370 WebP | 125010 | `4217344739dc4696d9fd714ef6650c1f984f4ea00c5340f5317db7374b980bab` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/d/scribe.webp` | 抄寫室的門朝街面，兩側窗光可見 | 354×323 WebP | 56814 | `4d13536bed241a92c19c4ad4e8c65e1255c1aef29ed0b8f6f1a2775bc5ec5235` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/d/shaft.webp` | 礦坑木架嵌入岩壁，坑口北側保留岩層 | 355×504 WebP | 87016 | `e47d0548179415e9c5d3f6f35629e642126805ecf55c9b71220c4ae96ada8ee5` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/d/stacked.webp` | 四層屋的小平臺與外梯可辨，木構與東門屋瓦相合 | 290×617 WebP | 80446 | `97b7bf87d24f706ed9391e6aa9a8dff55f6c57349d0002dba4cab69217c5d633` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/e/captain.webp` | 回頭礁船長家的舵輪、木階與救生圈在門邊 | 360×364 WebP | 60694 | `7f3b0bc27104c80134318e831e571a97b744ac4655aa246903541a0fc42dcdd5` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/e/crane.webp` | 碼頭大輪與吊貨木架同向，纜繩垂直 | 376×609 WebP | 92676 | `afd394b274c871d263d6cbf3cc6209bd18f6bac4f5f5a8850f475e22bb74b2cb` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/e/fisher.webp` | 北岸魚乾掛在簷下，魚尾與門分開 | 360×336 WebP | 64416 | `f8b3af01ca55fee34c14b0caeaee380da521307eae0c2054003de36553640731` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/e/hella.webp` | 屋前兩側留軟木背心，與船長家的舵輪分開 | 360×320 WebP | 66496 | `ab98eadf6d107c0c389227611a89b020ba5424844aa6abb494777de27ed560d0` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/e/lookout.webp` | 歇腳亭的開敞石椅與木柱落地 | 506×398 WebP | 81882 | `f4e48f23680ce7bdc723f749cb5be5490e38e13216f73f1a9ea27608f593b7f0` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/e/nets.webp` | 補網人家的網線與浮球沿牆收好 | 360×283 WebP | 58488 | `82288570cb194bec5a0cd771f29941bc45a38dbc06e7ded9dc97ae5723ff8443` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/e/pool.webp` | 岩池邊緣凹凸有潮間帶生物，水色可辨 | 166×115 WebP | 15332 | `96e1405c00af3b613bff1f9080682829a5835b4506e287e242c45129ba0795fb` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/e/rock.webp` | 蕈狀石上寬下窄，表面呈現風化凹穴 | 156×147 WebP | 13216 | `7a23ef0028519aa64a91b98ea4c5a6c1d11a531ee1bdea6eab7bc9e444065aac` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/e/ship.webp` | 小漁船帶漁網與船眼，和貨船區分 | 500×284 WebP | 62402 | `3b01814dca63d42ed696c865bf146d3ea8eb0fd77163b5440ff35c3148b83233` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/e/stand.webp` | 看船高臺的梯腳與斜撐落在基座內 | 352×696 WebP | 124642 | `b4a9c2024337e084d5040d9685d6aad38cfe9fe2dc16590a207a9a7940d1cacb` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/e/steps.webp` | 舊渡口階首的缺字與裂縫符合現稿，未填入答案 | 192×135 WebP | 6258 | `444bbd127aedd88d13ac7be1896443aa07f98143053d2b7107fe4401d9eb640a` | 本專案自製，含海語殘字 |
+| `map/quarters090/e/tofu.webp` | 海蝕砂岩沿兩向裂成方塊並有自然磨圓 | 288×145 WebP | 30872 | `3a64c04691f132bb33111eaeb1f17735287265c6f960ba083fc236c50a11d28f` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/e/vacant.webp` | 擺渡屋旁空屋的斜簷降低，與隔壁屋頂分開 | 354×254 WebP | 47210 | `97a938413424f4aa8ee5c15721fda9ccaa07ee91adc3d5401d1ed5d47ff1bed6` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/e/white.webp` | 磨白末階與灰色階首有明度差，中央有凹痕 | 288×188 WebP | 31988 | `a55108e27a87c116a285c95999916a89ca99ad741b408e68cce8e850ba5c7dea` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/f/barrels.webp` | 晚梨村木桶匠的大小桶靠外牆 | 336×300 WebP | 40880 | `c47e295fe5759b6ac66fc8df61d1c70f5c973b21efbc9e8d87bd359362f024f2` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/f/boots.webp` | 牧場靴子置於門旁，地面補繪另計 | 336×304 WebP | 45646 | `26de9120b1447fdd962a40fb9f6f03c9587a49007cc973e35b21874bedbb2c94` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/f/bowls.webp` | 大小陶碗排在窗下，未占路面 | 336×277 WebP | 43800 | `94b9ba2ee2539bd70b65eb031a83815a48aa126d63d147a2492af604c9456fa6` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/f/chairs.webp` | 牆前五把木椅區分織布戶 | 336×275 WebP | 43090 | `f2f2c20949242a2a1acb9a6ca1db53a4ca35d785c5036bb50bd5f5aecf6b91ff` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/f/cheese.webp` | 起司層架沿窗下排列，與巴肯家有別 | 336×277 WebP | 41624 | `c6ab63f46825a794023dc8d6df4a48b0acaeaa9d9af812b88f02581a89c3208c` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/f/cobbler.webp` | 路塔補靴店門旁陳列鞋靴 | 357×321 WebP | 47354 | `f6143f9990f221ef534243f7ebfceb38d86f44a7712a52012fbe13009d1a08f7` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/f/cords.webp` | 牆邊成捲紅繩清楚 | 336×270 WebP | 44382 | `1e4c098d9aa2be9936338d366308b37917296a161c8b579b6cdf9f69ac5e092c` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/f/counter.webp` | 衡塔帳房的屋頂與新連廊相接 | 336×392 WebP | 55284 | `88b41f80267c8c0a2e84df387b65add8641487c686c4ac8915a494a2ed0b316b` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/f/crook.webp` | 巴肯家門邊留牧杖，門朝原路 | 336×312 WebP | 41176 | `06005a432d9dc67decaf16e52c93895f27541c40263e51d74181866a22e16bd5` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/f/mill-side.webp` | 側門木框下接石階，搭配原磨坊牆角 | 128×259 WebP | 17368 | `3e7b250eb02745a5e7b647310247a8b66e8c7a7e47668358a62f2b1949fce56f` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/f/pears.webp` | 梨筐疊放在窗下，村口土牆有風化色 | 336×303 WebP | 44382 | `057a958d385b5c498a012fa265d4c4ba30e0af283314eabc1622851e0b4c5a2f` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/f/rope.webp` | 封路架紅繩交叉，圖寬收在通道旁 | 140×120 WebP | 10872 | `67afb0f4aed68ea5ca2a77b3ff5882b7dc4f440d8e28309dbbc7b03e2825584e` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/f/socks.webp` | 康拉家按初遇留六襪與空夾，隔天變化仍待接入 | 336×336 WebP | 42188 | `de2e750b6c6cf8cf556c666377965fbac3f387d42373505bb3a1e050e4629684` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/f/soup.webp` | 湯棚開放屋簷下可見三口鍋 | 336×265 WebP | 49332 | `556b5b97cea991a0c98c0ae7b368dc6089a53a1d851afa46cd1dc7d89f19fed0` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/f/steps.webp` | 村口門外以磨舊短階取代單顆石頭 | 144×141 WebP | 6742 | `66ef06971b0b6effdfe972372b332e588da7ab93fd37d536782e5a3a732952b2` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/f/trough.webp` | 低矮長木槽有水面，與馬廄木桶區分 | 144×67 WebP | 5564 | `c77653971174edb5178453a6b1bcf1c22eb232f97149bd459176820884c2ad9e` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/f/weigh.webp` | 秤臺吊盤和秤臂落在棚下 | 336×252 WebP | 50198 | `fcd49db7e3a7d29c37da3835d20048271ba27f4a7c7446c13de87751ebe3572a` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/f/wool.webp` | 白羊毛裝進編竹籃，避開牧舍支路 | 232×190 WebP | 23578 | `c554254e66e7c421a6254971ce622593f9411323203f38b4541cb297d57a00d5` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/f/yarn.webp` | 紡紗戶線團顏色和編織架清楚 | 336×303 WebP | 43954 | `43283881c09d7a049fddc17a5fce6194bd8b822c83eebedecdce7d46ea6860c7` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/g/beam.webp` | 七井的石梁橫跨兩石柱，梁面磨亮 | 285×192 WebP | 30942 | `5b09d64edf34f1eb6d4d6cbf0359d9e1d99269caa787ed29375d34c4d73d329c` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/g/chart.webp` | 路塔矮桌展開地圖，紅線與封路繩由引擎補上 | 264×189 WebP | 34354 | `32b8dacf63c46e79c5ec511fb49c3eaeb686ab09dce25a9e8178694afc02f595` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/g/cover.webp` | 大櫃子披灰布，未提前露出物件細節 | 190×288 WebP | 30562 | `c8e7179c42de45a2a900b290931d6848334bad7de9952b78cdad2357c73aa8bf` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/g/indigo.webp` | 南門矮木架上掛藍染碎布和布卷 | 278×207 WebP | 44182 | `2005e70ee0a05e7721853ab5bb0c516173be454b7599a17e854081473004a992` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/g/ladder.webp` | 坑內木梯向下，入口另疊安全繩 | 186×175 WebP | 19464 | `ceb474b5c7eef2209c654e9058772439421b3babb73a49548a0d1954b952f4aa` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/g/pair.webp` | 兩靴為一雙，路塔依前十後四排列 | 94×121 WebP | 10174 | `36595466d0e99e587256078c2ac21821af00e6aaf04b81f9013e9ff45ab4ccaa` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/g/round.webp` | 圓桌五張大椅與中央淺色書痕，另接互動小凳 | 343×294 WebP | 56574 | `04ed9694db3f5b8e4ab4b4d1a04c57339a4107559d17f87915a38e4c6bb1be66` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/g/stool.webp` | 矮凳木面磨亮，與高背椅有別 | 130×123 WebP | 11120 | `0b8f98bc0be20d4a09b45df9f1490ccda19a6c8d9084bf35e9817d72bb6423cc` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/quarters090/g/window.webp` | 狹縫可見深藍天色，窗臺另疊八石 | 163×218 WebP | 23454 | `7fdcbd0a56767bcd4025c1c49192beaeebfc4c202fd6e5775ee7f77ff10c9cb8` | 本專案原創，OpenAI ImageGen 圖集及自製配件 |
+| `map/traces/glove-flower.webp` | 塔前廣場窗內的銀色舊盔甲，左手插白花 | 168×224 WebP | 22956 | `0e7752719d07ef63bb5b06031140222b82ad953431aeeaeeff1cc2eca43bc04d` | 本專案原創，OpenAI ImageGen |

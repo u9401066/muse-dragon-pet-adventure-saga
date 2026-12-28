@@ -22,7 +22,15 @@ export function isBlocked(zone: Zone, col: number, row: number): boolean {
 /** 依故事是否解開，只留下這時候在場的物件（室內也一樣） */
 export function present(zone: Zone, solved: boolean): Zone {
   const keep = (list: ZoneObject[]) => list.filter((o) => !o.when || (o.when === 'after') === solved);
-  return { ...zone, objects: keep(zone.objects), rooms: zone.rooms?.map((r) => ({ ...r, objects: keep(r.objects) })) };
+  const objects = keep(zone.objects);
+  // 換馬亭重現後，樹林與草地由實牆接手。只封住房子本身，門前仍可走。
+  const relay = objects.find(o => o.id === 'relay-house' && o.kind === 'building');
+  let rows = zone.rows;
+  if (relay?.size) {
+    const [x,y] = relay.at, [w,h] = relay.size;
+    rows = rows.map((row,r) => r < y || r >= y+h ? row : row.slice(0,x)+'H'.repeat(w)+row.slice(x+w));
+  }
+  return { ...zone, rows, objects, rooms: zone.rooms?.map((r) => ({ ...r, objects: keep(r.objects) })) };
 }
 
 /** 地區與所有房間裡的物件 */

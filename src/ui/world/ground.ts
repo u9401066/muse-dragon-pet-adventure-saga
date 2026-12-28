@@ -102,8 +102,8 @@ export function* groundLayers<S extends Sheetlike>(zone: Zone, rows: number, sca
     if (kinds.has('dirt') || kinds.has('cobble')) {
       dirtRoad(g,cols,rows,cell,is('dirt','cobble'),is('dirt'),texture(g,tiles('dirt'),1.37,1.12),snowy);
     }
-    if (kinds.has('cobble')) cover(g,cols,rows,is('cobble'),texture(g,tiles('cobble'),1,.84),-2,9,'#4a3a22cc',3);
-    if (kinds.has('flag')) cover(g,cols,rows,is('flag'),texture(g,tiles('flag'),1,.84),4,3,'#2b2015cc',6);
+    if (kinds.has('cobble')) cover(g,cols,rows,is('cobble'),texture(g,tiles('cobble'),1,.84),-2,9,snowy ? '#6d7f9c99' : '#4a3a22cc',3);
+    if (kinds.has('flag')) cover(g,cols,rows,is('flag'),texture(g,tiles('flag'),1,.84),4,3,snowy ? '#6d7f9c99' : '#2b2015cc',6);
     // 泥路的陰影已沿連續輪廓畫好，只保留石階的逐格迎光。
     vergeLight(g,zone,(...allowed)=>is(...allowed.filter(kind=>kind!=='dirt')));
     // 水岸：北岸看得到土壁；河邊有蘆葦與睡蓮，海面只有細浪，崖外是一團團雲霧

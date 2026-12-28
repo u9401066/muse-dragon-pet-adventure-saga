@@ -1,3 +1,4 @@
+import { props as districtProps, streetDetail } from './quarters090/sheet.ts';
 import carvedPier from './crossings070/pier.webp';
 import { props055 } from './props055/sheets.ts';
 import { landmarks } from './harbor070/sheets.ts';
@@ -209,7 +210,7 @@ export const details: Readonly<Record<string, Sheet>> = {
   'detail-scraped-sheep-run': { url: fleeceTurn },
   'detail-scraped-sheep-stay': { url: fleeceRest },
   'detail-galley-house': { url: galleyHouse, foot: .95, windows: [[-32, 42], [32,42]], chimney: [-45,102] },
-  ...scenerySheets,
+  ...scenerySheets, ...districtProps,
   ...errandSheets,
   ...props055,
   // 多地仍共用早期線稿代號，依場景中的用途借用相應物件，保留原始調查點。
@@ -451,6 +452,9 @@ export const normalKey = (key: string): string => key
   .replace(/^detail-(watch-tower|bridge-inn)-(free|soft|turned)$/, 'detail-$1');
 
 export function detailOf(o: ZoneObject, done: readonly string[] = []): string | undefined {
+  const district=streetDetail(o,done);
+  if(district)return district;
+  if (o.kind === 'clue' && o.id === 'stone-measure' && o.sprite === 'bin') return 'measure-box';
   if (o.kind === 'foe') return;
   if (o.kind === 'npc' && o.id !== 'duck-treant' && o.id !== 'duck-treant-awake') return;
   const key = o.id === 'big-scale' ? 'detail-mill-scale' : 'detail-' + o.id;
