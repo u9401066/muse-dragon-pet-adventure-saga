@@ -56,7 +56,7 @@ test('全境重算的水路可還原，流域包含直接入湖與入海，舊�
   const out=courses(world)[4]!;
   expect(channelAt(world,out[25]!)?.name).toBe('鏡湖出湖河');
   expect(channelAt(world,out[25]!)!.section!.flow).toBeGreaterThan(100);
-},30000);
+});
 
 test('還原後的溪線沿坡下行，校場中央留空，沒有五公里的格網直尺線',()=>{
   const h=heights().elevation;

@@ -193,4 +193,4 @@ test('細查全境車道，溪彎兩側換河段時也沒有短距離陡坎',()=
     }
     expect(steep,'道路 '+id+' 在 '+at).toBeLessThanOrEqual(.10);
   }
-},30000);
+});

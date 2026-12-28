@@ -84,7 +84,7 @@ describe('整部作品走一遍', () => {
     let sides = 0;
     for (const z of zones) for (let m; (m = momentsOf(quests, z, save.progress, zones).find((x) => !['m7-last-shift'].includes(x.script))) && sides < 3000; sides++) touch(z, m.object, m.script);
     expect(sides).toBeGreaterThan(500);
-  }), 60_000);
+  }));
 });
 
 test('跟著委託時，「帶路」和按下去的是同一件；同一個人身上有主線也不會搶走', () => {

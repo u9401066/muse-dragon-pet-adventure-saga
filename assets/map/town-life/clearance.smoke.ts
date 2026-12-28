@@ -62,4 +62,4 @@ test('全鎮預留支線場景，解謎前後從可走的地方看得到小景�
     }
     expect(JSON.stringify(zone)).toBe(before);
   }
-}, 30000);
+});

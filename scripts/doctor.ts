@@ -46,10 +46,10 @@ export function failures(text: string): Finding[] {
     const got = /^\+\s+(.*[^\s[\]{},].*)$/.exec(line)?.[1] ?? /^(?:error: (?!expect\()|Received: )(.*)$/.exec(line)?.[1];
     if (got && !/^(\d+|Received\s+\+.*)$/.test(got)) notes.push(got.trim().replace(/,$/, ''));
     // 超時寫在失敗的下一行：是電腦忙，不是遊戲壞
-    if (/timed out after/.test(line) && out.length) out.push({ must: false, what: '電腦太忙，這一項沒有檢查完', at: [/（(.*)）$/.exec(out.pop()!.what)?.[1] ?? file], fix: `等一下執行 bun test ./${path}` });
+    if (/timed out after/.test(line) && out.length) out.push({ must: false, what: '電腦太忙，這一項沒有檢查完', at: [/（(.*)）$/.exec(out.pop()!.what)?.[1] ?? file], fix: `等一下執行 bun run t ./${path}` });
     const failed = /^\(fail\) (.*?)(?: \[[\d.]+ms\])?$/.exec(line);
     if (!failed) continue;
-    const [what, fix] = (path.startsWith('assets/') ? undefined : CHECKS[file]) ?? ['檢查沒有通過', `執行 bun test ./${path} 看細節`];
+    const [what, fix] = (path.startsWith('assets/') ? undefined : CHECKS[file]) ?? ['檢查沒有通過', `執行 bun run t ./${path} 看細節`];
     out.push({ must: true, what: `${what}（${failed[1]}）`, at: notes.length ? notes : [path], fix });
     notes = [];
   }

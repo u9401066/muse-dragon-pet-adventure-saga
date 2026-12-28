@@ -42,7 +42,7 @@
 2. 找不到可靠的根據，就標 `made`，老實說是編的。不可以湊來源。
 3. 新的網站要在 `sites.json` 補名字。名字照遊戲的寫法，用「臺」和「溼」。
 4. 遊戲裡還沒有寫的事不要列。「改編的」「編的」提到的人，要在 `after` 那一篇裡出現過，測試會檢查。
-5. 跑 `bun scripts/validate-content.ts src/content/truth.json src/content/sites.json` 和 `bun test ./tests/truth.smoke.ts`。
+5. 跑 `bun scripts/validate-content.ts src/content/truth.json src/content/sites.json` 和 `bun run t ./tests/truth.smoke.ts`。
 
 字型裡沒有的字，先換一個說法。真的換不掉才重做字型，因為字型是一打開遊戲就要下載的。
 

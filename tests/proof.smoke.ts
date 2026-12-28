@@ -18,7 +18,7 @@ const quest = (id: string) => `src/content/quests/${id}.json`, story = (id: stri
 test('現在登記的設定，每一處原句都在，沒有太早說破', () => {
   expect(check()!.bad).toEqual([]);
   expect(facts.length).toBeGreaterThanOrEqual(20);
-}, 20_000);
+});
 test('劇本裡孩子讀得到的字，每一句都算進某一格；以後加新欄位也不會漏', () => {
   const lost: string[] = [], han = /\p{Script=Han}/u;
   for (const s of sectionsOf(real).values()) {
@@ -27,7 +27,7 @@ test('劇本裡孩子讀得到的字，每一句都算進某一格；以後加�
     look(JSON.parse(real.read(s.file)!), '');
   }
   expect(lost.slice(0, 5)).toEqual([]);
-}, 20_000);
+});
 test('證物、想起來的人太早說破，也會擋；改證物不會說成字沒有改', () => {
   const rule = [fact('ferry-name')], file = story('ch-g3-never-out'), t = edited(file, '"quote": "天剛黑，有個女人披著灰斗篷，從大門走出去', '"quote": "天剛黑，有個女人披著灰斗篷，從灰渡走出去');
   expect(tooEarly(t, rule, only(t, 'ch-g3-never-out'), false).join()).toContain('ch-g3-never-out/b08 太早說出「灰渡」');
@@ -54,7 +54,7 @@ test('地圖、問候、遺跡、想一想、閒聊、商品：低年級出現�
   expect(put('goods/g3-1.json', '"text": "', '"text": "灰渡').bad).toContain('灰渡');
   expect(put('goods/g3-1.json', '"text": "', '"text": "{name}').bad).toContain('只准印在 m7-last-shift/d25');
   expect(put('maps/greyford.json', '"name"', '"name"')).toEqual({ bad: '', look: '' }); // 走到灰渡以後
-}, 20_000);
+});
 test('劇本以外的內容檔，有中文的字也都查得到', () => {
   const lost = new Set<string>();
   for (const f of othersOf(real)) {
@@ -63,7 +63,7 @@ test('劇本以外的內容檔，有中文的字也都查得到', () => {
     look(x, '');
   }
   expect([...lost]).toEqual([]);
-}, 20_000);
+});
 test('提交時看的是準備提交的那一份：資料夾裡改回來了也會擋；改地圖會連主線那一章的目標一起查', () => {
   const dir = mkdtempSync(`${tmpdir()}/proof-`), had = { ...process.env }, objects = git(['rev-parse', '--path-format=absolute', '--git-path', 'objects']).trim();
   const run = (args: string[], input?: string) => { const r = spawnSync('git', args, { cwd: root, input, env: process.env, encoding: 'utf-8' }); expect(r.status, r.stderr).toBe(0); return r.stdout.trim(); };
@@ -79,7 +79,7 @@ test('提交時看的是準備提交的那一份：資料夾裡改回來了也�
     for (const k of ['GIT_INDEX_FILE', 'GIT_OBJECT_DIRECTORY', 'GIT_ALTERNATE_OBJECT_DIRECTORIES']) if (had[k] === undefined) delete process.env[k]; else process.env[k] = had[k];
     rmSync(dir, { recursive: true, force: true });
   }
-}, 20_000);
+});
 test('改掉登記過的七十六天，會擋，而且列出同一件事的其他格子', () => {
   const file = story('ch-g3-millstone-wall'), t = edited(file, '原來答案是七十六天', '原來答案是七十五天'), out = factFaults(t, facts, new Set([file])).join('\n');
   expect(out).toContain('ch-g3-millstone-wall/n12 找不到');
@@ -175,7 +175,7 @@ test('只差一兩個字、不是改數目，就不猜哪裡在說同一件事',
 test('改到以前校閱時對照過的格子，會提醒是哪一節', async () => {
   const id = 'ch-g4-eighth-well', was = sectionOf(real, id)!, after = change(was, 'a05', (n) => ({ ...n, text: '換了一句' })), now: Tree = { ...treeOf(null), list: (d) => (d === 'data/proof' ? ['data/proof/m3-rider-north.tsv'] : real.list(d)), read: (f) => (f === 'data/proof/m3-rider-north.tsv' ? '# 讀\t2026-12-27\t甲\t乙\t讀過前後\tf12 對 ch-g4-eighth-well/a05\n' : real.read(f)) };
   expect(await impact(real, now, [{ id, was, now: after, cells: changedCells(was, after) }], [])).toContain('以前校閱時對照過：m3-rider-north/f12（甲，2026-12-27）');
-}, 20_000);
+});
 test('提交和合併都會自動查：package.json 的兩個掛鉤都在', async () => {
   const hooks = (await Bun.file(`${root}/package.json`).json())['simple-git-hooks'];
   expect(hooks['pre-commit']).toContain('scripts/precommit-test.ts');

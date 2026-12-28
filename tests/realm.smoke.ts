@@ -56,7 +56,7 @@ describe('腳程與可達性', () => {
       // 白霧還蓋著灰渡的時候也不會留在那裡
       const [x, y] = r.retreat(2).settle(1069, 1035); expect([can(x, y), Math.hypot(x - 1069, y - 1035) > 60]).toEqual([true, true]);
     } finally { r.retreat(was); }
-  }, 20_000);
+  });
 });
 
 describe('小站', () => {
@@ -135,7 +135,7 @@ test('edge：把往東的路念出來以前，地圖、下一站和手札都不�
   realm().retreat(0);
   // 隨機出的題目不看進度，所以題庫裡一個字也不能寫
   for (const f of new Bun.Glob('*gen*.ts').scanSync('src/engine')) expect(await Bun.file(`src/engine/${f}`).text(), f).not.toContain('灰渡');
-}, 20_000);
+});
 
 test('兩岸手動出海先停下，拒絕後能退回，選搭船才離岸，海上讀檔可直接靠岸', () => {
   const piers = seaStops(r);

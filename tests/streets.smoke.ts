@@ -191,7 +191,7 @@ test('每個地區都排得出來，結果每次相同，不蓋在水上、路�
   }
   const harbour = zones.get('three-lamps-harbor')!;
   for (let r = 0; r < harbour.rows.length; r++) for (let c = 0; c < harbour.rows[0]!.length; c++) if (harbour.rows[r]![c] === '~') expect(mayBuild(harbour, c, r)).toBe(false);
-}, 120_000);
+});
 
 test('地面切塊蓋滿整張，相鄰兩塊只重疊幾個像素', () => {
   for (const [cols, rows, cell] of [[26, 38, 96], [44, 54, 85], [10, 10, 96]] as const) {

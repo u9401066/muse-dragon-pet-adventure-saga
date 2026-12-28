@@ -79,7 +79,7 @@ describe('世界的痕跡', () => {
     expect(checkPlaces({ ...world, quests: [...world.quests] }, 'millstone').problems).toEqual([]);
     for (const f of traceFiles) expect(townOf(zones.find((z) => z.id === f.zone)!, defaultSave().progress)?.stage).toBe(0);
     expect(quests.length).toBeGreaterThan(0);
-  }, 30_000);
+  });
   test('鎮上多出來的小物件（detail-）都有圖，不會變成黑色方框', () => {
     const blank = traceFiles.flatMap((f) => f.traces).filter((t) => t.kind === 'prop' || t.kind === 'swap').map((t) => ({ id: t.id, key: t.sprite ?? '' })).filter((t) => t.key.startsWith('detail-') && !SHEETS[t.key]);
     expect(blank).toEqual([]);

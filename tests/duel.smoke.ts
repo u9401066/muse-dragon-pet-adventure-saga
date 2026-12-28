@@ -473,7 +473,7 @@ test('數值表是最新的，而且每種對手普通孩子都打得贏', () =>
   const wins = [...now.matchAll(/^\| .+<br>`([\w-]+)` \|(?: [^|]+ \|){4} \d+%／(\d+)%／\d+% \|/gm)];
   expect(wins.map(([, id]) => id).sort()).toEqual(foes.map((f) => f.id).sort());
   expect(wins.filter(([, , win]) => Number(win) <= 60).map(([, id]) => id)).toEqual([]);
-}, 30_000);
+});
 
 test('喚名戰：每個登場對手和製作總表上的可交戰對手都有主材與伴隨物', () => {
   const { foes } = foeFileSchema.parse(json('src/content/foes.json'));

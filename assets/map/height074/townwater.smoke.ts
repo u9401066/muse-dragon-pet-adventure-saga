@@ -12,7 +12,7 @@ test('三種格距由聚落中心試淹，都能在原高度接觸海岸或湖�
   for(const step of [2,1,.5]) for(const {name,fill,saddle} of survey(step)){
     expect(fill,`${name}，格距 ${step}，溢流點 ${saddle}`).toBeLessThan(.00001);
   }
-},30000);
+});
 
 test('石磨溪與南溪順降到王城河，灰渡河口灣通海，沿線道路仍可走',()=>{
   for(const {name,path} of townStreams){

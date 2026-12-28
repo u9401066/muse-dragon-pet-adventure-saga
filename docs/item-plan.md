@@ -74,7 +74,7 @@
 - `id` 用英文小寫與連字號，進了 `main` 就不能改。
 - 詛咒物品另外要有 `curse`，照 `src/content/gear.json` 的 `clinging-ring`、`debt-sword`。
 - 圖：`assets/items/item-<id>.webp`，透明背景，有圖才填 `art`。劍、盾、披風、鈴、飾品 512×512、≤80 KB（戰鬥換裝會用到）；其餘 256×256、≤25 KB。放進資料夾後執行 `bun run content` 就會自動登記。
-- 交件前：`bun run content`、`bun run typecheck`、`bun test ./tests/content.smoke.ts ./tests/reading.smoke.ts`。
+- 交件前：`bun run content`、`bun run typecheck`、`bun run t ./tests/content.smoke.ts ./tests/reading.smoke.ts`。
 
 ## 順序
 

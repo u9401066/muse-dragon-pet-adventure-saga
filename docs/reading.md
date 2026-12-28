@@ -8,7 +8,7 @@
 每篇一頁讀得完，讀完有 4–5 題，全部在世界觀之內。孩子讀的時候是在認識這個世界，不是在做考卷。
 
 - 一篇一檔：`src/content/readings/r<年級>-<三位流水號>.json`，格式見 `src/content/schema.ts` 的 `readingSchema`。
-- 檢查：`bun run scripts/validate-content.ts <檔>` 與 `bun test ./tests/reading.smoke.ts`。
+- 檢查：`bun run scripts/validate-content.ts <檔>` 與 `bun run t ./tests/reading.smoke.ts`。
 - 新稿一律 `draft`。**由另一位沒參與寫作的 agent 不看答案重新作答**，全部一致、沒有歧義，才改成 `verified`，也才會進遊戲。
 
 ## 海語讀物（編號 `s`）

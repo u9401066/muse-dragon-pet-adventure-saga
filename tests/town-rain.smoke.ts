@@ -89,7 +89,7 @@ test('主線：發生在城鎮的每一筆，走到那一刻，城裡的天氣�
   // 〈雨停了〉的幾幕，讀完下雨的那一段馬上停
   for (const id of ['g3-mill-two-days-rain', 'g3-harbor-storm', 'g3-inn-small-rain', 'g3-chime-storm', 'g5-library-nine-days-rain']) expect(cuts).toContain(id);
   console.log(`故事表 ${table.length} 筆，在城鎮的 ${inTown.length} 筆（主線 ${main.length}、支線 ${inTown.filter((r) => r.kind === 'side').length}、路邊 ${inTown.filter((r) => r.kind === 'road').length}、每天 ${inTown.filter((r) => r.kind === 'daily').length}）`);
-}, 40_000);
+});
 
 /** 走到支線那一筆開始的地方。它要先做完的支線也一起做完 */
 function taking(r: StoryWeather, p: P): P {
@@ -141,7 +141,7 @@ test('支線：正在讀那一段、或走在路上跟著它的時候照支線�
   // 從前正在讀也沒有雨的四條
   const wet = side.filter((r) => r.rain && r.rain !== 'none' && [...clash.get(r.id) ?? []].some((t) => t.includes('rain none→'))).map((r) => r.id);
   console.log(`支線 ${side.length} 筆，其中 ${clash.size} 筆和主線說的不一樣，正在讀時都照支線（${wet.length} 筆是主線放晴、支線下雨：${wet.join('、')}；${halted} 次碰到停住）：\n${[...clash].map(([id, by]) => `  ${id} ← ${[...by].join('；')}`).join('\n')}`);
-}, 60_000);
+});
 
 test('該照誰的：讀故事照那一份；戰鬥、面板、重讀先不換；放下以後照跟著的那件事，沒有就照主線', () => {
   const story = (more = {}) => leadOf({ kind: 'story', script: 'a', at: 'x', ...more } as Overlay, 'b');

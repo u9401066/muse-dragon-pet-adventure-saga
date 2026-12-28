@@ -328,5 +328,5 @@ if (import.meta.main) {
     if (next !== old) writeFileSync(map, next);
     console.log(line);
   }
-  if (!args.includes('--view')) console.log('排好後執行 bun run content，再跑 bun test ./tests/streets.smoke.ts');
+  if (!args.includes('--view')) console.log('排好後執行 bun run content，再跑 bun run t ./tests/streets.smoke.ts');
 }

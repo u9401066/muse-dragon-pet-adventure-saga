@@ -37,7 +37,7 @@ test('舊版走得到的地方，新版也走得到：全國的陸地，不管�
     }
     expect([stuck, far]).toEqual([[], []]); expect(isle).toBeGreaterThan(100); if (mist === 4) expect(sent).toBeGreaterThan(100);
   }
-}, 30_000);
+});
 
 test('灰渡東南那一塊走不到，所以沒有城、小站、故事、觀察牌和痕跡', () => {
   r.retreat(4);

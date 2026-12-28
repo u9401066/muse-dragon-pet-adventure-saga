@@ -45,7 +45,7 @@ describe('smoke：全書步調', () => {
     expect(chapters.flatMap((c) => c.legs.filter((l) => Math.round(l.blank) > 40).map((l) => `${l.from}→${l.to} ${Math.round(l.blank)} 秒`))).toEqual([]);
     // 換種子平均用的那幾個數字，和一章一章加起來的一樣
     expect(lucky(run!)).toMatchObject({ loss: chapters.reduce((n, c) => n + c.loss, 0), coins, same: 0 });
-  }, 60_000);
+  });
 
   // ── docs/release-0.7.md 的門檻。改劇本、支線的前置、商品或對手時，改壞了會在這裡擋下 ──
   test('主線愈往上的年級，全卷和每一幕的故事文字都愈長；四年級連題目有二十萬六千字', async () => {

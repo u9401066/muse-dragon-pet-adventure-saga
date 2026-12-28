@@ -148,7 +148,7 @@ test('不躲的孩子：三檔的間隔照規則，看得到牠過來才開打�
   expect(gap(rare)).toBeWithin(150, 230); expect(gap(normal)).toBeWithin(85, 145); expect(gap(often)).toBeWithin(50, 100);
   const { seen } = often!;
   expect(seen[Math.floor(seen.length * 0.1)]!).toBeGreaterThanOrEqual(1.5);
-}, 20_000);
+});
 
 test('想躲就躲得掉：還在學的孩子每一隻都有看到的話，陸上和船上碰到的都不超過一成', () => {
   // 橫放的上下只看得到三個半單位，最難躲。LAND 是扣掉任務列以後的真手機
@@ -157,12 +157,12 @@ test('想躲就躲得掉：還在學的孩子每一隻都有看到的話，陸�
     expect(r.wrong).toBe(0); expect(r.came).toBeGreaterThan(150);
     expect(r.caught / r.came).toBeLessThanOrEqual(0.1);
   }
-}, 20_000);
+});
 
 test('自己走過去可以一直打，還是一次一隻', () => {
   const r = many('hunt', 'rare', 4);
   expect(r.wrong).toBe(0); expect(r.sought).toBeGreaterThan(20);
-}, 20_000);
+});
 
 test('旁邊擠滿了也只有一隻過來，別隻照樣閒晃', () => {
   const { gap, rest, spread } = TUNE.nest, most = TUNE.most, { often } = TUNE.quiet.after;

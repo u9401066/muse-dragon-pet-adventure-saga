@@ -214,7 +214,7 @@
 
 1. 音效已接上（`docs/audio.md`），音量待實機確認。
 
-**交件前：** `bun run typecheck`、`bun test ./tests/duel.smoke.ts ./tests/save.smoke.ts`，再用 `bun run demo` 產生 `dist/game/`，用靜態伺服器打開，實際打完六位對手各一場。
+**交件前：** `bun run typecheck`、`bun run t ./tests/duel.smoke.ts ./tests/save.smoke.ts`，再用 `bun run demo` 產生 `dist/game/`，用靜態伺服器打開，實際打完六位對手各一場。
 
 ## 裝備與用品的接點（2026-12-25）
 
@@ -277,7 +277,7 @@
 ```sh
 git apply --check assets/battle/nest-independent.patch
 git apply assets/battle/nest-independent.patch
-bun test ./tests/duel.smoke.ts ./tests/engine.edge.ts ./tests/engine.smoke.ts ./tests/save.smoke.ts ./tests/hearts.smoke.ts
+bun run t ./tests/duel.smoke.ts ./tests/engine.edge.ts ./tests/engine.smoke.ts ./tests/save.smoke.ts ./tests/hearts.smoke.ts
 bun run typecheck
 ```
 
@@ -290,7 +290,7 @@ bun run typecheck
 - 38 名可交戰的失名者各用自己的失名、蓄力、復名圖。量尺在 `FOE_FRAMES`，三個姿勢共用錨點，手機窄畫面按最寬、最高的姿勢留空間。
 - 15 位新對手的蓄力紋章放在 `assets/battle/foes-040-g{4,6,7}.ts`。重擊沿用 140 毫秒命中點，每招共用一個時鐘，至多五片。格擋以盾緣為界，減少動態保留預告和換姿勢。
 - 七井礦場的老馬用獨立圖片快取，其他地點保留原馬。圖鑑、戰鬥規則與存檔仍共用信使馬代號。Claude 整合時請 `git apply assets/battle/seven-wells-horse.patch`，讓小地圖線索與戰鬥顯示同一匹馬，再執行 `bun run content` 和 `bun run objects`。
-- 驗收可跑 `bun test ./tests/duel.smoke.ts ./assets/battle/signature.smoke.ts ./assets/runtime/capacity/capacity.smoke.ts`。
+- 驗收可跑 `bun run t ./tests/duel.smoke.ts ./assets/battle/signature.smoke.ts ./assets/runtime/capacity/capacity.smoke.ts`。
 
 ### 戰前換裝與走路圖核對（2026-12-27）
 
@@ -303,6 +303,6 @@ bun run typecheck
 
 - 依物品圖繪製四面，透明 WebP 一件一檔。從左到右是正、斜、側、背，每格 192 × 244，四邊各留 2 像素。背面以長髮下方能看見的布料與下襬辨識。旅人厚布甲作為基底，讀圖失敗時保留底衣和原有材質。
 - 在 `assets/battle/worn/armor/atlas.ts` 登記物品代號、寬度、衣長及肩甲覆蓋比例。共用姿勢的領口、下襬與手臂遮罩在 `cut.ts`。只有身形或動作改變時才需重測這些點。新甲另登記 `thread.ts` 的備用色與美術清冊。
-- 核對行囊、五種戰鬥姿勢及三面站姿和步態。戴雨盔及不戴都要測，尤其留意舉劍時腋下、格擋時劍刃、受擊時前膝與背面長髮。快速換裝後卸下，晚到的圖片不能蓋回原裝。可先跑 `bun test ./assets/battle/worn/fit.smoke.ts` 檢查圖檔。
+- 核對行囊、五種戰鬥姿勢及三面站姿和步態。戴雨盔及不戴都要測，尤其留意舉劍時腋下、格擋時劍刃、受擊時前膝與背面長髮。快速換裝後卸下，晚到的圖片不能蓋回原裝。可先跑 `bun run t ./assets/battle/worn/fit.smoke.ts` 檢查圖檔。
 
 製作時可用 [希爾薇的試衣間](../assets/ref/atelier/README.md) 拖曳領口、肩線和下襬，檢查戴盔與未戴盔的 64 格，另存單件校正檔。工具與遊戲共用裁片，玩家端只需載入鎧甲圖片和校正資料。

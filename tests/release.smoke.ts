@@ -88,7 +88,7 @@ describe('換版', () => {
     on = true; expect(await faultOf(new Error('404'))).toBe('renewed');
     // 紙條沒有人在等，手機忙的時候慢一點回來也算數
     stop(); editionFrom(() => new Promise((ok) => setTimeout(() => ok({ build: '新的' }), 4300))); expect(await through(renewed())).toBe(true);
-  }, 30_000);
+  });
   test('拿不到新的首頁就不重新整理', async () => {
     let reloads = 0;
     const with_ = async (f: () => Promise<Response>) => { lend('fetch', f); return reopen(); };
@@ -259,7 +259,7 @@ describe('出版與退版演練', () => {
     // 再往前退到沒有 version.json 的那一版：也要讓開著的網頁知道換了
     expect(publish('rollback', first).ok).toBe(true); expect(live('index.html')).toContain('v1'); expect(live('version.json')).toContain('退回');
     rmSync(dir, { recursive: true, force: true });
-  }, 60_000);
+  });
   test('腳本不強制推送，也不自動加標籤', () => {
     const text = readFileSync(`${root}/scripts/publish-web.sh`, 'utf-8');
     expect(text).not.toMatch(/push[^\n]*(--force|-f\b|\+)|git tag/);
