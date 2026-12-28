@@ -46,4 +46,11 @@ node assets/ref/town-depth090/compare.cjs /tmp/town-old /tmp/town-new /tmp/zones
 
 interiors.csv 依區域及房間代號記錄 79 張實景，含觀察、缺圖數和本次截圖的 SHA-256。截圖由 752 × 704 的 Chromium 視窗取得，燈火和人物會動，重拍不會有相同指紋。這一輪特別調整了長明塔圓桌、路塔靴子與路線、七井礦坑和星塔觀星石。九間另記「可再改善」，包含晚鐘號及斜船艙的船肋、塔頂陳設重複等。晚梨村康拉家的襪子依初見繪製，隔天改掛四雙仍待另外接任務狀態。
 
-未窮舉全部支線結局和世界痕跡。跟主線版本核對時，請保留 0.7.6 找不到疊圖時略過的保護。手套裡的花另列補圖。
+未窮舉全部支線結局和世界痕跡。跟主線版本核對時，請保留 0.7.6 找不到疊圖時略過的保護。塔前廣場「手套裡的花」另補 1 張 22,956 位元組的透明圖。沿用原來的任務觸發與互動格。after049 將掛在塔上的盔甲移到門上方的石窗，不再落地。
+
+整合 0.7.6 時，請 Claude 把 tests/trace.smoke.ts 裡 tr-glove-flower 唯一缺圖的預期改成空陣列，移除該段舊註解，保留找不到圖就略過的保護。已在本機用 5e2021a7 的場景和測試，套用上述調整及完整街景補丁，實測喚出公用讀圖流程與進度判斷。重現方式為開啟前述 site.mjs 後執行下列指令。
+
+```sh
+node assets/ref/town-depth090/window.cjs /tmp/town-window
+bun test ./assets/map/after049/revisit.smoke.ts ./tests/trace.smoke.ts
+```

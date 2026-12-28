@@ -1,17 +1,23 @@
 import {files} from '../../../src/content/maps/index.ts';import {zoneSchema} from '../../../src/content/schema.ts';const zones=files.map(f=>zoneSchema.parse(f));
 import '../../../src/ui/packs-all.ts';
 import {World} from '../../../src/ui/world/index.ts';
-import {foes} from '../../../src/ui/content.ts';
+import {activeTraces,leaveTraces} from '../../../src/engine/trace.ts';
+import {spritesOf} from '../../../src/ui/sprites.ts';
+import {foes,traceFiles} from '../../../src/ui/content.ts';
 import {bodyOf} from '../../../src/ui/world/props.ts';
 import {objectsOf} from '../../../src/engine/map.ts';
 import {sceneryKeys} from '../../../assets/map/millstone/scenery.ts';
 const world=await World.boot(document.querySelector('.stage'));
 window.zones=zones.map(z=>[z.id,z.rooms?.map(r=>r.id)]);
 window.world=world;
-window.show=async (id,room,at=null,restored=false)=>{
- const z=present(zones.find(a=>a.id===id),restored);
- await world.prepare([...sceneryKeys(id),...(z.ground?['ground-'+z.ground]:[]),...objectsOf(z).map(o=>bodyOf(o))],z);
- world.zone({zone:z,completed:restored&&id==='tide-tower'?['m6-first-hello']:[],foes,childGrade:4,restored,still:true,alone:false,calmed:[],opened:[],at,big:1,room,quiet:true});
+window.show=async (id,room,at=null,restored=false,finished=null)=>{
+ const base=present(zones.find(a=>a.id===id),restored);
+ const completed=finished??(restored&&id==='tide-tower'?['m6-first-hello']:[]);
+ const file=traceFiles.find(t=>t.zone===id);
+ const story=Object.fromEntries(completed.map(q=>[q,{beat:1,at:null,ending:'end',turns:[]}]));
+ const z=finished&&file?leaveTraces(base,activeTraces(file,{story,flags:{}},0)):base;
+ await world.prepare(finished?spritesOf(base):[...sceneryKeys(id),...(z.ground?['ground-'+z.ground]:[]),...objectsOf(z).map(o=>bodyOf(o))],z);
+ world.zone({zone:z,completed,foes,childGrade:4,restored,still:true,alone:false,calmed:[],opened:[],at,big:1,room,quiet:true});
 }
 import {present,TILE,routeTo,gatesOf,approach,reachable} from '../../../src/engine/map.ts';
 import {streetOf} from '../../map/streets/index.ts';

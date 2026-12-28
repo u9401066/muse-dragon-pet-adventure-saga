@@ -1,4 +1,5 @@
 import type { Zone, ZoneObject } from '../../../src/content/schema.ts';
+import { artOf } from '../../../src/engine/trace.ts';
 import { TILE } from '../../../src/engine/map.ts';
 
 // 戶外在門兩側靠牆放，屋裡只放在指定桌面。長度採地圖像素，一公尺 32 像素。
@@ -152,4 +153,17 @@ export function positions(map: Zone, room: string | null, done: readonly string[
     if (o.left?.some(t => t.sprite && (room || Math.abs(((t.at?.[0] ?? o.at[0]) + .5) * TILE - x) < a.width/2 + 22))) return [];
     return [{ key: 'trace-' + a.art, host: a.host, x, y: foot - (a.up ?? 0), depth: foot - (room ? 2 : 4), width: a.width }];
   });
+}
+
+// 已掛在建築上的故事物件，按建築中線和窗臺離地高度校正。沿用原圖和原本的互動格。
+const windows: Record<string, { host: string; key: string; dx: number; up: number; width: number }> = {
+  'tower-square': { host: 'last-tower', key: 'trace-glove-flower', dx: -4, up: 114, width: 35 },
+};
+
+export function windowOf(map: Zone) {
+  const w = windows[map.id];
+  if (!w) return;
+  const o: ZoneObject | undefined = map.objects.find(item => item.id === w.host);
+  if (!o?.size || o.buried || !o.left?.some(t => artOf(t).split('|')[0] === w.key)) return;
+  return { key: w.key, x: (o.at[0] + o.size[0] / 2) * TILE + w.dx, y: (o.at[1] + o.size[1]) * TILE - w.up, width: w.width };
 }

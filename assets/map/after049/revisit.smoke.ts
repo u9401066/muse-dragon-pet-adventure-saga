@@ -6,7 +6,7 @@ import { roomZone, TILE } from '../../../src/engine/map.ts';
 import { defaultSave } from '../../../src/save/types.ts';
 import { zoneSheets } from '../../../src/ui/world/props.ts';
 import { sceneryKeys } from '../millstone/scenery.ts';
-import { afterKeys, plan, positions } from './plan.ts';
+import { afterKeys, plan, positions, windowOf } from './plan.ts';
 
 test('各地原地交件、進屋與讀回存檔的擺設一致，無須先看過痕跡', () => {
   expect(Object.keys(plan).sort()).toEqual(zones.filter(z => !z.ward).map(z => z.id).sort());
@@ -54,4 +54,14 @@ test('正式任務掛件先放，屋內桌子已有派或筆記時不再放杯�
   expect(inside().length).toBe(1);
   p.story['m3-ship-that-waits'] = { beat: 1, at: null, ending: 'end', turns: [] };
   expect(inside()).toEqual([]);
+});
+
+test('塔前廣場的盔甲跟著布蘭的故事出現在石窗，別的任務不會觸發', () => {
+  const z = zones.find(z => z.id === 'tower-square')!, p = defaultSave().progress;
+  p.story['q7-eleven-bowls'] = { beat: 1, at: null, ending: 'end', turns: [] };
+  expect(windowOf(viewOf(z, p))).toBeUndefined();
+  p.story['q7-bran-armor'] = { beat: 1, at: null, ending: 'cloth-in-hand', turns: [] };
+  const w = windowOf(viewOf(z, p));
+  expect(w).toMatchObject({key: 'trace-glove-flower', x: 596, y: 174, width: 35});
+  expect(windowOf(viewOf(z, JSON.parse(JSON.stringify(p))))).toEqual(w);
 });
