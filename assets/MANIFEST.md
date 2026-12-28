@@ -653,7 +653,7 @@
 | `maps/kingdom/31.webp` | 可行走全圖第 4 列第 2 欄 | 1200×1680 WebP | 62034 | `0c5a21f4e5ce959ea54fb3a7ad44487adcbb04c5121c137068c2454a451ccedd` | 同上 |
 | `maps/kingdom/32.webp` | 可行走全圖第 4 列第 3 欄 | 1200×1680 WebP | 66080 | `7d6ea340adad0e1114a5375d01a88a053fe367f78051195bd9c15a7be282869f` | 同上 |
 | `maps/kingdom/33.webp` | 可行走全圖第 4 列第 4 欄 | 1200×1680 WebP | 55524 | `68e2d3fc845218e4b71d62f0a4304ef0a4cd0b9bd0c6aa62498d70c48036a42d` | 同上 |
-| `portraits/sylvie-neutral.webp` | 希爾薇・平靜 | 780x1024 WebP | 287498 | `b9b19b48ec0914d45ee6703e90765e5e1253389fcbc4c97cc64071aefcdaa5f1` | ImageGen、ImageMagick，以 sylvie-ref.jpg 為參考，銀髮藍眼、銀甲緋紅披風、正面半身、透明背景 |
+| `portraits/sylvie-neutral.webp` | 希爾薇・平靜 | 780×1024 WebP，透明背景 | 248034 | `9b536ccdce50c28860275114382e02b9056c1f473c4b588eae7c6de80bbe3935` | ImageGen、ImageMagick，以 sylvie-ref.jpg 為參考，銀髮藍眼、銀甲緋紅披風，保留透明輪廓重新壓製 WebP |
 | `foes/gate-lion-blank.webp` | 石磨鎮戰鬥對手 | 1024x932 WebP | 197070 | `616b440e4bdea674008ff842fa24c5d9f3ef996ffeada7b708f0a239e35e7a01` | ImageGen、ImageMagick，石牛失名與復名、門獅與紙鳶，石雕與舊紙墨線交錯、透明背景 |
 | `foes/paper-kite-blank.webp` | 石磨鎮戰鬥對手 | 1024x1002 WebP | 170064 | `dae826f462c46653b29728bd8788859ab3777a7d9e71c8db2b4c0d7b3d520357` | ImageGen、ImageMagick，石牛失名與復名、門獅與紙鳶，石雕與舊紙墨線交錯、透明背景 |
 | `foes/beam-giant-blank.webp` | 梁柱石巨人失名 | 1024×840 WebP，透明背景 | 100304 | `85e102644d7ddfa5c458a6b228945720797d4c0ab82a0e4af646dcc1bb25c0d2` | ImageGen 原創、ImageMagick 製版。臺灣山區板岩層、礦燈、煤粉與斷梁，復名時肩上的礦燈重亮。 |
@@ -1171,9 +1171,9 @@
 | `map/tree-pine.webp` | 松樹 | 408×568 WebP，透明背景 | 29666 | `bfe6ad2809dc1f6ef169cdfc1157693b3442d7e1ed782fd9ec04e91284b6d61b` | ImageGen、ImageMagick，中古歐洲奇幻，森林綠松樹，錐形樹冠與層疊枝葉，大色塊明暗、深色輪廓，光從左上來，無地面投影 |
 | `map/tree-birch.webp` | 白樺 | 380×556 WebP，透明背景 | 42900 | `739e23fa5e85492d5f40f357dcee040260a63799e0747b6fc8083b9283213c1c` | ImageGen、ImageMagick，中古歐洲奇幻，白色斑紋樹幹，嫩綠樹葉下垂，大色塊明暗、深色輪廓，光從左上來，無地面投影 |
 | `map/bush.webp` | 灌木 | 208×172 WebP，透明背景 | 9874 | `b6d7995bf269b7c7c5c9c79f8f4890e377983325ac981d3d4e9c331900ce4dc8` | ImageGen、ImageMagick，中古歐洲奇幻，夏綠野薔薇灌木與紅色果實，大色塊明暗、深色輪廓，光從左上來，無地面投影 |
-| `map/rock-a.webp` | 岩石甲 | 276×208 WebP，透明背景 | 9884 | `c1c8bf429eb42a956e7e7acab4cabdf1c52d520069aa3bf26e1aa1860356b426` | ImageGen、ImageMagick，中古歐洲奇幻，粗圓岩石，邊緣覆苔，大色塊明暗、深色輪廓，光從左上來，無地面投影 |
-| `map/rock-b.webp` | 岩石乙 | 280×232 WebP，透明背景 | 9676 | `91496e6aab09cfa5e2d0b76975e12bbb4a3629ede8ea594cf3ee18ce3efbba41` | ImageGen、ImageMagick，中古歐洲奇幻，稜角岩塊與一線白色石英，大色塊明暗、深色輪廓，光從左上來，無地面投影 |
-| `map/cliff.webp` | 山壁 | 316×268 WebP，透明背景 | 15584 | `3253ee3287011b7f7a98d10e3e7e9f11fbdda73c0bef8e758e55264267e647b6` | ImageGen、ImageMagick，中古歐洲奇幻，直立陡峭灰色岩層，崖頂草皮，大色塊明暗、深色輪廓，光從左上來，無地面投影 |
+| `map/rock-a.webp` | 岩石甲 | 276×208 WebP，透明背景 | 15156 | `8b59e345239411a1efb9150e12f63cbbcd2e1ef6d3f9a5ae0349d13b98eb328c` | ImageGen、ImageMagick，寫實砂岩、風化層理與薄苔，保留岩腳位置 |
+| `map/rock-b.webp` | 岩石乙 | 280×232 WebP，透明背景 | 15118 | `8643d4e2b9bbdba56108aa280f6ffd6a1e2e556558de20f6c264113cf08c684b` | ImageGen、ImageMagick，寫實深灰裂岩與斜向石英脈，苔生在裂隙與岩腳 |
+| `map/cliff.webp` | 山壁 | 316×268 WebP，透明背景 | 24644 | `de0e55e0b5d363ce8c82b493831faa43e34bf2d5bebec40d267d8caa0b627974` | ImageGen、ImageMagick，寫實直立岩層、風化節理與崖頂薄草，保留原圖尺寸 |
 | `battle/three-lamps-harbor.webp` | 三燈港戰鬥背景 | 1600×900 WebP | 279148 | `391003984a840c3a2c58451f77500a07bc381387432c4ec3f72a42f194de8d85` | ImageGen、ImageMagick，霧中的黃昏石棧橋，兩燈亮、一燈熄，漁網與木箱置於邊緣，中央留空 |
 | `battle/seven-wells.webp` | 七井礦場，雪中井架與層層山城 | 1600×900 WebP | 315214 | `1068482d42b4d3bde4619f043625a6b0c9be49283305349a9897ef198287ccf9` | ImageGen 原創、ImageMagick 製版，四年級戰鬥背景。 |
 | `battle/evening-bell.webp` | 晚鐘號，夜海藍光和甲板信號燈 | 1600×900 WebP | 306018 | `4a9ffbab790714710d253ebcbd94cb292a4dd041247bd466ee83476f3e425c8a` | ImageGen 原創、ImageMagick 製版，四年級戰鬥背景。 |
@@ -5911,7 +5911,7 @@
 | `portraits/holly-determined.webp` | 荷莉對話立繪，determined | 818×1024 WebP | 131542 | `53bb232f1ca0f0fcc2d12ee499ab3130fc9e2f65f3449919ac0ad59a2a3a49a0` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md holly 的年齡外貌、服飾及比例，寫實中古奇幻，荷莉對話立繪，determined，透明去背 |
 | `portraits/holly-neutral.webp` | 荷莉對話立繪 | 831×1024 WebP | 134090 | `0fcf11bc3666ab46489c4f9f5f710bb3dd2c7caa780fd0894c0651a827b329ec` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md holly 的年齡外貌、服飾及比例，寫實中古奇幻，荷莉對話立繪，透明去背 |
 | `portraits/holly-sad.webp` | 荷莉對話立繪，sad | 828×1024 WebP | 138364 | `a85fd9267dcb9ec5d3931a664424d91022a55fee846cdbcea1af762445dd6ce7` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md holly 的年齡外貌、服飾及比例，寫實中古奇幻，荷莉對話立繪，sad，透明去背 |
-| `portraits/holly-smile.webp` | 荷莉對話立繪，smile | 960×1024 WebP | 158240 | `1e7200b9e470f3a973b772181d90457bc256420e74853b091b9ae76acf86f360` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md holly 的年齡外貌、服飾及比例，寫實中古奇幻，荷莉對話立繪，smile，透明去背 |
+| `portraits/holly-smile.webp` | 荷莉對話立繪，smile | 819×1024 WebP，透明背景 | 162426 | `192c68654aca64d90960f445731fc72b3dc648792628d6269e11f8e08ecf0e3c` | ImageGen、ImageMagick，依荷莉平常表情修正髮筆、藍領巾與背帶，保留笑容及手中的紙和繪板 |
 | `portraits/holly-surprised.webp` | 荷莉對話立繪，surprised | 815×1024 WebP | 132072 | `337d804a2ce2aeeff2ccaf2918a2ec852d928b9a98eea0e7f26373c14491f9cb` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md holly 的年齡外貌、服飾及比例，寫實中古奇幻，荷莉對話立繪，surprised，透明去背 |
 | `portraits/horst-determined.webp` | 霍斯對話立繪，determined | 882×1024 WebP | 142398 | `d260ebc45ca5cac52b87ba4449b16470dbb83d574078c6af8846961bd4617d3b` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md horst 的年齡外貌、服飾及比例，寫實中古奇幻，霍斯對話立繪，determined，透明去背 |
 | `portraits/horst-neutral.webp` | 霍斯對話立繪 | 882×1024 WebP | 142424 | `84f50b29bd02b90d94f65e5c91e999a28ff86138a2b111f6b71ee2e4db4e08d1` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md horst 的年齡外貌、服飾及比例，寫實中古奇幻，霍斯對話立繪，透明去背 |
