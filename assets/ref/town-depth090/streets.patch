@@ -1,0 +1,156 @@
+diff --git a/src/content/maps/book-tower.json b/src/content/maps/book-tower.json
+index fbc44adc..970841c6 100644
+--- a/src/content/maps/book-tower.json
++++ b/src/content/maps/book-tower.json
+@@ -12,9 +12,9 @@
+     "TTTTTTTTT...==....TTTTTTTTTT",
+     "TTTTT.......==.......TTTTTTT",
+     "TTT.........==.......HHHTTTT",
+-    "TT..........==.......HHHTTTT",
+-    "TT..........===..........TTT",
+-    "T............===..........TT",
++    "TT.........===.......HHHTTTT",
++    "TT.........==............TTT",
++    "T..........==.............TT",
+     "T......::::::HHHHH:::.....TT",
+     "T..HHH.::::::HHHHH:HHH.....T",
+     "T..HHH.::::::HHHHH:HHH.....T",
+diff --git a/src/content/maps/crossroads-inn.json b/src/content/maps/crossroads-inn.json
+index 4f5c20d3..901c48c5 100644
+--- a/src/content/maps/crossroads-inn.json
++++ b/src/content/maps/crossroads-inn.json
+@@ -19,12 +19,12 @@
+     "T..T...==::::===.....T",
+     "========:::::=========",
+     "========:::::=========",
+-    "T........::::.=......T",
+-    "TT.......:==:..=...T.T",
+-    "T..HHH....==.T..=....T",
+-    "T..HHH....==..T..=T..T",
++    "T........::::.==.....T",
++    "TT.......:==:..==..T.T",
++    "T..HHH....==.T..==...T",
++    "T..HHH....==..T..==..T",
+     "T...=.....==..TT..=.TT",
+-    "T...========...TT..=.T",
++    "T...========...TT.==.T",
+     "T.........==....T....T",
+     "TT.~~~~...==..T.TT..TT",
+     "T..~~~~~..==..TT....TT",
+diff --git a/src/content/maps/east-post.json b/src/content/maps/east-post.json
+index a8eb8c04..ff7e8205 100644
+--- a/src/content/maps/east-post.json
++++ b/src/content/maps/east-post.json
+@@ -36,7 +36,7 @@
+     "T..............==.......==...T",
+     "T.T......T......==.....==....T",
+     "T................==...==.....T",
+-    "TT..###..T........====.....~~~",
++    "TT..###..T........=====....~~~",
+     "T..#####............=.....~~~~",
+     "T...####...T.............~~~~~",
+     "TT........T.............~~~~~~",
+diff --git a/src/content/maps/everlight.json b/src/content/maps/everlight.json
+index 31a3b77a..e230f1fa 100644
+--- a/src/content/maps/everlight.json
++++ b/src/content/maps/everlight.json
+@@ -22,10 +22,10 @@
+     "#.=====::::::::::::::::::======.#",
+     "#T..===::::::::::::::::::====..T#",
+     "#.............:::::.............#",
+-    "#.............:::::.............#",
+-    "T.============:::::============.T",
++    "#.............:::::======.......#",
+     "T.============:::::============.T",
+-    "TT...T.===....:::::....===.T...TT",
++    "T.============:::::=...========.T",
++    "TT...T.===....:::::.HHH===.T...TT",
+     "T......===...:::::::HHH===......T",
+     "THHHHH.===..:::::::::::===.HHHHHT",
+     "THHHHH.===HHH:::::::HHH===.HHHHHT",
+diff --git a/src/content/maps/greyford.json b/src/content/maps/greyford.json
+index 2430a009..ad657e74 100644
+--- a/src/content/maps/greyford.json
++++ b/src/content/maps/greyford.json
+@@ -19,7 +19,7 @@
+     "T...T......HHHH==.......T....T...T",
+     "T..........HHHH==................T",
+     "T......T...HHHH==................T",
+-    "T..T........=====................T",
++    "T...........=====................T",
+     "T..............==.............T..T",
+     "T...HHH..HHH...==.HHH..HHH..T....T",
+     "T...HHH..HHH...==.HHH..HHH.......T",
+diff --git a/src/content/maps/silent-granary.json b/src/content/maps/silent-granary.json
+index eace42aa..9ed46781 100644
+--- a/src/content/maps/silent-granary.json
++++ b/src/content/maps/silent-granary.json
+@@ -20,7 +20,7 @@
+     "##=HHH====HHH=##",
+     "##=HHH====HHH=##",
+     "##============##",
+-    "#####======#####",
++    "###========#####",
+     "#######==#######",
+     "####...==...####",
+     "##.....==.....##",
+diff --git a/src/content/maps/star-tower.json b/src/content/maps/star-tower.json
+index 1660712e..ed971a16 100644
+--- a/src/content/maps/star-tower.json
++++ b/src/content/maps/star-tower.json
+@@ -35,7 +35,7 @@
+     "#...........==...........#",
+     "##..........=====.......##",
+     "###.........==..====...###",
+-    "####........==......=.####",
++    "####........==.....==.####",
+     "##TTT.......==.......TT###",
+     "####TTTTTTT.==.TTTTT######"
+   ],
+diff --git a/src/content/maps/thunder-cliff.json b/src/content/maps/thunder-cliff.json
+index 98b4274c..b474f530 100644
+--- a/src/content/maps/thunder-cliff.json
++++ b/src/content/maps/thunder-cliff.json
+@@ -553,7 +553,7 @@
+       "name": "牆角的石頭",
+       "at": [
+         18,
+-        20
++        19
+       ],
+       "talk": [
+         "草底下有一行刻字：「一月六日，兄弟各疊一半。」這就是魯本和艾克分家的那一天。"
+diff --git a/src/content/maps/turnback-reef.json b/src/content/maps/turnback-reef.json
+index 1f11db3d..43cd19f4 100644
+--- a/src/content/maps/turnback-reef.json
++++ b/src/content/maps/turnback-reef.json
+@@ -81,7 +81,7 @@
+     {"id": "tofu-rock", "kind": "clue", "sprite": "stone-wall", "name": "豆腐石", "at": [20, 20], "size": [2, 1], "talk": ["石頭裂成一格一格，又直又整齊，像一板剛切好的豆腐。這不是人切的，是石頭先裂了縫，海水再順著縫慢慢磨開的。"]},
+     {"id": "tide-pool", "kind": "clue", "sprite": "stone", "name": "潮池", "at": [10, 19], "talk": ["退潮以後，這裡還留著一小池海水。裡面有海葵，還有透明的小蝦。一隻寄居蟹停下來看看你，又背著殼走了。", "小動物都在這裡等潮水回來。看就好，不要伸手去抓。"]},
+     {"id": "half-stone", "kind": "clue", "sprite": "cairn", "name": "走到一半的石頭", "at": [14, 25], "talk": ["平臺中間有一堆石頭，上面印著深深的鐵靴印，一層疊著一層，全都朝著岸上。有人走過這裡很多次。", "奇怪，再往岸邊走，就一個腳印也沒有了。他每次都只走到這裡嗎？"], "later": ["鐵靴印還是朝著岸上。以前只到石頭堆這裡，現在石頭堆的另一邊也有了：藤壺騎士走回岸上了！"]},
+-    {"id": "loose-anchor", "kind": "clue", "sprite": "anchor", "name": "斷了鍊子的船錨", "at": [23, 29], "talk": ["船錨比你還高，倒在沉船旁邊。船錨本來要把船拉住，可是鍊子斷了。斷掉的地方都被海水磨圓了。"]},
++    {"id": "loose-anchor", "kind": "clue", "sprite": "anchor", "name": "斷了鍊子的船錨", "at": [23, 30], "talk": ["船錨比你還高，倒在沉船旁邊。船錨本來要把船拉住，可是鍊子斷了。斷掉的地方都被海水磨圓了。"]},
+     {"id": "reef-ladder", "kind": "clue", "sprite": "ladder", "name": "靠在船邊的繩梯", "at": [19, 30], "talk": ["木條很舊，繩子卻是新的。船壞了十幾年，一直有人來換繩子，是誰呢？"]},
+     {"id": "wet-armor", "kind": "clue", "sprite": "barnacle-knight-blank", "name": "長滿藤壺的盔甲", "at": [24, 29], "when": "before", "talk": ["一副空盔甲，半跪在潮溝邊，從頭盔到鐵靴都長滿了藤壺。頭盔裡面沒有人，只有一點海水晃來晃去。"]},
+     {"id": "dry-armor", "kind": "clue", "sprite": "barnacle-knight-restored", "name": "晒太陽的盔甲", "at": [20, 16], "when": "after", "talk": ["藤壺騎士坐在木箱上晒太陽，海水一滴一滴，從鐵靴的縫裡流出來。胸甲裡面縫著一截細細的線，結滿了鹽，看不清楚縫的是字還是花。", "（你跟牠說「潮退了」，牠的手指動了一下，朝著東邊。）"]},
+diff --git a/src/engine/map.ts b/src/engine/map.ts
+index ba4573e2..acaa7429 100644
+--- a/src/engine/map.ts
++++ b/src/engine/map.ts
+@@ -22,7 +22,15 @@ export function isBlocked(zone: Zone, col: number, row: number): boolean {
+ /** 依故事是否解開，只留下這時候在場的物件（室內也一樣） */
+ export function present(zone: Zone, solved: boolean): Zone {
+   const keep = (list: ZoneObject[]) => list.filter((o) => !o.when || (o.when === 'after') === solved);
+-  return { ...zone, objects: keep(zone.objects), rooms: zone.rooms?.map((r) => ({ ...r, objects: keep(r.objects) })) };
++  const objects = keep(zone.objects);
++  // 換馬亭重現後，樹林與草地由實牆接手。只封住房子本身，門前仍可走。
++  const relay = objects.find(o => o.id === 'relay-house' && o.kind === 'building');
++  let rows = zone.rows;
++  if (relay?.size) {
++    const [x,y] = relay.at, [w,h] = relay.size;
++    rows = rows.map((row,r) => r < y || r >= y+h ? row : row.slice(0,x)+'H'.repeat(w)+row.slice(x+w));
++  }
++  return { ...zone, rows, objects, rooms: zone.rooms?.map((r) => ({ ...r, objects: keep(r.objects) })) };
+ }
+
+ /** 地區與所有房間裡的物件 */

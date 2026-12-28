@@ -1,3 +1,4 @@
+import { drawCourts } from './footings.ts';
 import { craft } from '../town-life/craft.ts';
 import { layout } from '../town-life/layout.ts';
 import { sheet } from '../town-life/atlas.ts';
@@ -160,6 +161,7 @@ export function finishFloor<S extends Sheetlike>(el: S, zone: Zone, room: string
   }
   paintWaterBed(g, zone, side, Math.round(el.height / (scale*T)) - north);
   softenJoins(g, zone);
+  drawCourts(g, zone, textures);
   buildingShade(g, zone, textures);
   canopyShade(g, zone, textures);
   for (const o of zone.objects) {

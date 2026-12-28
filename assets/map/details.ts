@@ -451,6 +451,7 @@ export const normalKey = (key: string): string => key
   .replace(/^detail-(watch-tower|bridge-inn)-(free|soft|turned)$/, 'detail-$1');
 
 export function detailOf(o: ZoneObject, done: readonly string[] = []): string | undefined {
+  if (o.kind === 'clue' && o.id === 'stone-measure' && o.sprite === 'bin') return 'measure-box';
   if (o.kind === 'foe') return;
   if (o.kind === 'npc' && o.id !== 'duck-treant' && o.id !== 'duck-treant-awake') return;
   const key = o.id === 'big-scale' ? 'detail-mill-scale' : 'detail-' + o.id;
