@@ -12,13 +12,14 @@ import { defaultSave, type SaveData } from '../../../src/save/types.ts';
 import { parseSave } from '../../../src/save/schema.ts';
 import { content, itemById } from '../../../src/ui/content.ts';
 import { START } from '../../../src/ui/flow.ts';
+import { shelved } from '../economy/ledger.ts';
 import { journeyHome, meal } from './consumables.ts';
 
 const now = new Date('2026-12-25T04:00:00Z');
 const all = [base, gear, ...files].flatMap(f => itemFileSchema.parse(f).items);
 const act = (s: SaveData, a: GameAction) => apply(s, a, now, content);
 const buy = (id: string) => {
-  const s = defaultSave('旅人', 3, now);
+  const s = shelved(defaultSave('旅人', 3, now), itemById(id)!);
   s.player.coins = 1000;
   s.inventory = [];
   const shop = shopFileSchema.parse(shops).shops.find(t => stockOf(t).includes(id))!;
