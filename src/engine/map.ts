@@ -12,7 +12,7 @@ const covers = (o: ZoneObject, col: number, row: number): boolean => {
 };
 
 /** 站著的人、擺著的東西會擋路；對手可以靠近，會走動的鎮民由場景處理 */
-const solid = (o: ZoneObject): boolean => o.kind === 'clue' || (o.kind === 'chest' && !o.buried) || (o.kind === 'npc' && !o.path);
+export const solid = (o: ZoneObject): boolean => o.kind === 'clue' || (o.kind === 'chest' && !o.buried) || (o.kind === 'npc' && !o.path);
 /** 站著人或擺著東西的格子也不能穿過 */
 export function isBlocked(zone: Zone, col: number, row: number): boolean {
   if (BLOCKED.has(tileAt(zone, col, row))) return true;

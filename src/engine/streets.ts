@@ -161,16 +161,16 @@ export const PLANS: Readonly<Record<string, Plan>> = {
   'late-pear': { region: 'river', goal: 16, each: 2, empty: 0.3, folk: 0, line: 5, yard: ['empty'] }, 'road-tower': { region: 'river', more: 4, empty: 0.12, folk: 0.6, line: 5 },
   'east-post': { region: 'river', goal: 9, empty: 0.12, folk: 0.4, line: 5 }, 
   // 河改了道，船不來了：草地上的多半是空屋和塌掉的屋子
-  'old-ferry': { region: 'river', goal: 19, each: 2, empty: 0.5, folk: 0, line: 4, yard: ['empty', 'side', 'ruin', 'barn', 'side', 'empty'] },
+  'old-ferry': { region: 'river', goal: 19, each: 2, empty: 0.5, folk: 0, line: 4, yard: ['side', 'empty', 'barn', 'ruin', 'empty', 'side'] },
   'three-lamps-harbor': { region: 'bay', goal: 27, each: 3, empty: 0.12, folk: 2.5, line: 7 }, 'tide-tower': { region: 'bay', goal: 12, empty: 0.12, folk: 1, line: 6 },
   // 三燈港的兩個城區
   'lamp-harbor-quay': { region: 'bay', goal: 36, empty: 0.12, folk: 4 }, 'lamp-harbor-hill': { region: 'bay', goal: 29, empty: 0.12, folk: 2 },
   'turnback-reef': { region: 'bay', goal: 18, empty: 0.12, folk: 0, line: 5, yard: ['barn'] },
   // 從前有人的荒野：每一間都指定位置，都沒有人住，不放路人
   // 東橋：從前這條路上三間客棧，搬走的兩間還在；對岸塌了一間
-  'east-bridge': { region: 'ridge', empty: 1, folk: 0, set: [{ art: 'ridge/empty-b', at: [4, 3] }, { art: 'ridge/empty-a', at: [9, 4] }, { art: 'ridge/ruin-b', at: [29, 20], flip: true }] },
-  // 雷痕崖：守鈴老人留下的空屋，和兩間塌掉的牧人小屋
-  'thunder-cliff': { region: 'ridge', empty: 1, folk: 0, set: [{ art: 'ridge/empty-a-snow', at: [4, -2] }, { art: 'ridge/ruin-b', at: [-1, 6], flip: true }, { art: 'ridge/ruin-b', at: [-1, 22] }] },
+  'east-bridge': { region: 'ridge', empty: 1, folk: 0, set: [{ art: 'ridge/empty-b', at: [4, 3] }, { art: 'ridge/empty-a', at: [8, 4] }, { art: 'ridge/ruin-b', at: [29, 20], flip: true }] },
+  // 雷痕崖：守鈴老人的房子在坡下，西邊下山的路口；坡頂和西邊各塌了一間牧人小屋
+  'thunder-cliff': { region: 'ridge', empty: 1, folk: 0, set: [{ art: 'ridge/empty-a-snow', at: [-1, 22] }, { art: 'ridge/ruin-b-snow', at: [-1, 6], flip: true }, { art: 'ridge/ruin-b-snow', at: [4, -2] }] },
   // 梨坡關：從前守關的人住的兩間哨所，和南邊塌掉的馬房
   'pear-pass': { region: 'ridge', empty: 1, folk: 0, set: [{ art: 'ridge/empty-a', at: [9, 5] }, { art: 'ridge/empty-b', at: [16, 21], flip: true }, { art: 'ridge/ruin-a', at: [4, 23] }] },
   // 風鈴哨塔：從前不只奧登一個人守，兩間守夜的小屋和一間塌掉的
