@@ -15,13 +15,14 @@ import { spans } from '../../../src/engine/bridges.ts';
 import { SCALE } from '../../../src/engine/realm.ts';
 /** 離線製圖。以 Realm 走得到的地點與道路為準，不重新產生地形或改動存檔。 */
 import {readFileSync} from 'node:fs';
-import {realm} from '../../../src/ui/realm.ts';
+import {openings, realm} from '../../../src/ui/realm.ts';
 import type {Pt} from '../../../src/engine/realm.ts';
 import layout from '../../maps/depth/layout.ts';
 import {landscape} from './landscape.ts';
 import {chart} from './chart.ts';
 
-const r = realm(), k = r.k;
+// 要等故事打開的路不印在底圖上，開了以後由全圖另外描（RealmMap.tsx）
+const r = realm().without(new Set(Object.keys(openings))), k = r.k;
 const f = (n:number) => n.toFixed(1);
 const route = (a:readonly Pt[]) => 'M'+a.map(([x,y])=>f(x)+' '+f(y)).join('L');
 const coast = r.coast.lines.map(l=>route(l)+'Z').join('');
@@ -90,10 +91,12 @@ for(const l of r.cliffs.lines){
 }
 // 只列入王國公開道路。霧內三地保留事件解鎖，圖中不預印地名與支路。
 for(const trail of r.trails.lines){
+  if(!trail.length)continue;
   const d=route(trail);
   roads+=stroke(d,'#593415',3,.75)+stroke(d,'#fde5ab',1.65);
 }
 for(const [i,l] of r.roads.lines.slice(0,r.shore+1).entries()){
+  if(!l.length)continue;
   const d=route(l),w=i<5?5.5:3.6;
   roads+=`<g clip-path="url(#land)">`+stroke(d,'#563313',w+4,.38)+stroke(d,'#744625',w+1.9)+stroke(d,'#eed69b',w)+stroke(d,'#fff4ca',w/2,.84)+'</g>';
   if(i===4)roads+=`<g clip-path="url(#water)">`+stroke(d,'#284451',4.7,.46)+stroke(d,'#fff2c6',2.6,1,'5 6')+'</g>';

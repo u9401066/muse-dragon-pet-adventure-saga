@@ -124,7 +124,7 @@ export type Essence = Partial<Record<Breath, number>>;
 export interface Trial { layer: number; won: number; last: string }
 export interface SaveData {
   version: 3;
-  player: { name: string; grade: Grade; coins: number; /** 離開時的位置；座標單位依地圖而定 */ mapPos: { zone: string; at: [number, number] } | null };
+  player: { name: string; grade: Grade; coins: number; /** 離開時的位置；座標單位依地圖而定 */ mapPos: { zone: string; at: [number, number]; /** 大地圖的位置是照哪一份路網存的（engine/resettle.ts）；沒有就是路重鋪以前 */ net?: string | undefined } | null };
   dragon: {
     name: string;
     /** 孩子替牠取過名字。沒有這一格的舊存檔，名字不是預設的就算取過 */

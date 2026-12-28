@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import { watchFrames, watchMedia } from '../../assets/runtime/monitor.ts';
 import type { Zone } from '../content/schema.ts';
+import type { Realm } from '../engine/realm.ts';
 import type { Book } from '../save/book.ts';
 import { sound } from './audio.ts';
 import { places, zones } from './content.ts';
@@ -22,6 +23,8 @@ const WALLED: Record<string, string> = {
 };
 /** 走到旁邊會停下來的地方：城鎮、村子與小站 */
 export const TOWNS: PlaceMark[] = [...places, ...realm().stations.map((s) => ({ name: s.name, at: s.at, grade: s.grade, isle: s.isle }))];
+/** 這時候走得到的那些；路還沒打開的小站不算。沿用同一個物件，站在旁邊時才認得出是同一處 */
+export const townsOn = (r: Realm): PlaceMark[] => TOWNS.filter((t) => r.stations.some((s) => s.name === t.name) || !r.whole.stations.some((s) => s.name === t.name));
 
 export type Where = 'title' | 'kingdom' | 'zone';
 

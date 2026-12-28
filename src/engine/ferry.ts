@@ -25,6 +25,8 @@ export function seaStops(realm: Realm) {
     piers.push({ x: shore[0] * SCALE, y: shore[1] * SCALE, angle, destination: stops[onLand ? 1 : 2]!.name });
     onLand = next;
   }
+  // 航線還沒打開，就還沒有碼頭
+  if (realm.closed) piers.splice(0, piers.length, ...piers.filter((p) => realm.roads.near(p.x / SCALE, p.y / SCALE, 1)));
   cached.set(realm, piers);
   return piers;
 }
@@ -73,7 +75,9 @@ export class Boarding {
     const target = goal && [...bay.stops, ...realm.stations].find(s => s.at[0] === goal[0] && s.at[1] === goal[1]);
     const island = realm.stations.find(s => s.isle && Math.hypot(x - s.isle[0], y - s.isle[1]) < 9);
     const distance = (p: Pier) => Math.hypot(x * SCALE - p.x, y * SCALE - p.y);
-    const pier = seaStops(realm).reduce((a, b) => distance(a) < distance(b) ? a : b);
+    const piers = seaStops(realm);
+    if (!piers.length) return;
+    const pier = piers.reduce((a, b) => distance(a) < distance(b) ? a : b);
     // 航線的寬度留給掌舵。人站在兩港旁的沙灘上時，仍要先走到棧板。
     // 島上沒有棧板，留原路讓人返回航線。自動帶路沿原有航跡進出。
     if (!island && !goal && distance(pier) < 22*SCALE) {

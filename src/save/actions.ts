@@ -56,7 +56,7 @@ export type GameAction =
   /** 跟著哪一條支線走；null 回到主線 */
   | { type: 'track'; quest: string | null }
   | { type: 'ending'; chapter: string; ending: string }
-  | { type: 'move'; zone: string; at: [number, number]; /** 在野外輸了，從營火邊回城。剛選的「先別讓牠們過來」要留著 */ rest?: true; walked?: [number, number][]; /** 這個地區走過的格子 */ explored?: [number, number][]; /** 走在長路上：走過最遠處與各條岔路的深度 */ road?: { region: string; x: number; max: number; depths: number[] } | undefined }
+  | { type: 'move'; zone: string; at: [number, number]; /** 大地圖的位置是照哪一份路網走的 */ net?: string | undefined; /** 在野外輸了，從營火邊回城。剛選的「先別讓牠們過來」要留著 */ rest?: true; walked?: [number, number][]; /** 這個地區走過的格子 */ explored?: [number, number][]; /** 走在長路上：走過最遠處與各條岔路的深度 */ road?: { region: string; x: number; max: number; depths: number[] } | undefined }
   /** item 省略時餵星莓 */
   | { type: 'feed'; item?: string | undefined } | { type: 'pet' } | { type: 'play' } | { type: 'train' } | { type: 'sleep' } | { type: 'wake' }
   /** 通過心石試煉的一層；第三層得到一顆心石 */
@@ -368,7 +368,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
     case 'move':
       // 自己從大地圖走進城鎮才算到了下一座；在城裡走動、輸了從營火邊回城都不算，剛選好的還在
       if (!action.rest && save.player.mapPos?.zone === 'kingdom' && action.zone !== 'kingdom') save.daily.wild = inTown(save.daily.wild);
-      save.player.mapPos = { zone: action.zone, at: action.at };
+      save.player.mapPos = { zone: action.zone, at: action.at, ...(action.net && { net: action.net }) };
       if (action.walked) progress.walked = action.walked;
       if (action.explored) progress.explored[action.zone] = action.explored;
       if (action.road) {

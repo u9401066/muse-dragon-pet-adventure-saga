@@ -37,7 +37,8 @@ function locate(r: Realm, s: Spot) {
   return { x, y:y-56, width, dock:false };
 }
 
-export function storySite(r: Realm, s: Spot) {
+export function storySite(world: Realm, s: Spot) {
+  const r = world.whole;
   let sites = positions.get(r);
   if (!sites) positions.set(r,sites=new Map());
   let site = sites.get(s);
@@ -99,11 +100,13 @@ function siteAt(r:Realm, s:Spot) {
     path.push({x:u+(endX-u)*p-side*curve*(bridge ? 16 : 6), y:v+(endY-v)*p+curve*(bridge ? 22 : 8),
       radius:23-t*9+1.6*cos(t*8+id)});
   }
-  return {id,site,terrain,bed,path,ditch,side,inlet};
+  return {id,spot:s,site,terrain,bed,path,ditch,side,inlet};
 }
 export type Approach = ReturnType<typeof siteAt>;
 const cache = new WeakMap<Realm,Approach[]>();
-export function approaches(r:Realm) {
+/** 水面是地形，路還沒打開也在；要不要畫小徑，看 Realm.spots 有沒有這一處 */
+export function approaches(world:Realm) {
+  const r=world.whole;
   let list=cache.get(r);
   if (!list) { list=r.spots.map(s=>siteAt(r,s)); cache.set(r,list); }
   return list;
@@ -111,7 +114,8 @@ export function approaches(r:Realm) {
 
 /** 每格只收錄碰到它的水面。未完工的木橋仍不可過，以原光圈接故事。乾圳可走。 */
 const queries = new WeakMap<Realm,(x:number,y:number)=>boolean>();
-export function waterAt(r:Realm) {
+export function waterAt(world:Realm) {
+  const r=world.whole;
   const cached=queries.get(r);
   if (cached) return cached;
   const cells=new Map<number,Bed[]>(), cell=96;

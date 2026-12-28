@@ -9,7 +9,8 @@ type Shoal = { bridge:number|undefined; x:number; y:number; angle:number; line:n
 const cache = new WeakMap<Realm,{sites:Shoal[]; split:Set<number>[] }>();
 
 /** 用中下游平直而較寬的河段。洲長是地圖像素，兩側永遠留有水道，腳下仍是原來的水面。 */
-export function shoals(r:Realm) {
+export function shoals(world:Realm) {
+  const r=world.whole; // 河洲是地形，不跟著路開關搬家
   const known=cache.get(r);
   if (known) return known;
   const sites:Shoal[]=[], split=streams.map(()=>new Set<number>()), bends=meanders(r);

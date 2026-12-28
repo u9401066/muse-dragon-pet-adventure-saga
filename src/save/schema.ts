@@ -21,7 +21,7 @@ const grade = z.union([z.literal(2), z.literal(3), z.literal(4), z.literal(5), z
 
 export const saveSchema: z.ZodType<SaveData, z.ZodTypeDef, unknown> = z.object({
   version: z.literal(3),
-  player: z.object({ name: z.string().min(1), grade, coins: count, mapPos: z.object({ zone: z.string(), at: point }).nullable() }),
+  player: z.object({ name: z.string().min(1), grade, coins: count, mapPos: z.object({ zone: z.string(), at: point, /** 後來才加的：沒有就是路重鋪以前存的 */ net: z.string().optional() }).nullable() }),
   dragon: z.object({
     name: z.string().min(1), named: z.boolean().default(false),
     stage: z.enum(['egg', 'hatchling', 'juvenile', 'young', 'adult', 'ancient']),

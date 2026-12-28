@@ -1,12 +1,13 @@
 #!/usr/bin/env bun
 /**
- * 故事裡綁死的公里數和天數，和現在的路差多少：bun scripts/road-gaps.ts。約一秒，印出一張 Markdown 表，只量不改。
+ * 故事裡綁死的公里數和天數，和現在的路差多少：bun scripts/road-gaps.ts。後面加 3 到 7，只算讀完那一卷時已經打開的路。約一秒，印出一張 Markdown 表，只量不改。
  * 要守的事在 docs/road-contract.md；地形或路改了就重跑，把表貼回 docs/release-0.8.md〈里程與天數的差距〉，再改 road-contract.md「現在的路」那一欄。
  */
 import '../src/ui/packs-all.ts';
 import { channels, feeders } from '../src/engine/landform/streams.ts';
 import { length, type Pt } from '../src/engine/realm.ts';
-import { realm } from '../src/ui/realm.ts';
+import { shutAfter } from '../src/engine/openings.ts';
+import { openings, realm } from '../src/ui/realm.ts';
 
 /** 從、到、故事要的最短與最長（沒寫最長就只看直線）、0.7.0 量到幾公里、為什麼 */
 export const ROWS: readonly (readonly [from: string, to: string, low: number, high: number | null, was: number, why: string])[] = [
@@ -22,8 +23,9 @@ export const ROWS: readonly (readonly [from: string, to: string, low: number, hi
 ];
 
 export interface Gap { from: string; to: string; low: number; high: number | null; line: number; was: number; now: number; gap: number; why: string }
-export function gaps(): Gap[] {
-  const r = realm().retreat(4), at = new Map(r.stops.map((s) => [s.name, s.at]));
+/** volume：讀完第幾卷時的路網；不給就是所有的路都打開 */
+export function gaps(volume = 7): Gap[] {
+  const r = realm().without(shutAfter(openings, volume)).retreat(4), at = new Map(r.stops.map((s) => [s.name, s.at]));
   return ROWS.map(([from, to, low, high, was, why]) => {
     const a = at.get(from)!, b = at.get(to)!, now = length([a, ...r.route(a, b)]) / 4;
     return { from, to, low, high, line: Math.hypot(a[0] - b[0], a[1] - b[1]) / 4, was, now, gap: high === null ? 0 : now < low - 0.05 ? now - low : now > high + 0.05 ? now - high : 0, why };
@@ -44,7 +46,8 @@ export function riverside(): number {
 }
 
 if (import.meta.main) {
-  const n = (v: number) => v.toFixed(1), rows = gaps();
+  const n = (v: number) => v.toFixed(1), volume = Number(process.argv[2] ?? 7), rows = gaps(volume);
+  if (volume < 7) console.log(`只算讀完第 ${volume} 卷時開了的路。`);
   console.log('| 從 | 到 | 故事 | 要幾公里 | 直線 | 0.7.0 | 現在 | 差多少 |\n|---|---|---|---|---:|---:|---:|---|');
   for (const g of rows) console.log(`| ${g.from} | ${g.to} | ${g.why} | ${g.high === null ? '只看直線' : `${g.low}–${g.high}`} | ${n(g.line)} | ${n(g.was)} | ${n(g.now)} | ${g.gap ? `**${g.gap > 0 ? '長' : '短'} ${n(Math.abs(g.gap))}**` : '合'} |`);
   console.log(`\n${rows.length} 段裡 ${rows.filter((g) => g.gap).length} 段不合。長明城到石磨鎮，路離水 2 公里以內的占 ${Math.round(riverside() * 100)}%。`);

@@ -13,12 +13,16 @@ import stationsJson from '../content/maps/kingdom-stations.json';
 import marksJson from '../content/maps/kingdom-traces.json';
 import { type RoadTrace, roadTraceSchema, type Trace, stationFileSchema, waysideFileSchema, type ZoneObject } from '../content/schema.ts';
 import waysidesJson from '../content/maps/kingdom-waysides.json';
+import openingsJson from '../content/maps/kingdom-openings.json';
+import movesJson from '../content/maps/kingdom-moves.json';
 import { apart } from '../engine/company.ts';
 import { waterAt } from '../engine/creeks.ts';
+import { shutIn, type Openings } from '../engine/openings.ts';
 import { Realm, type Pt, type Shape } from '../engine/realm.ts';
+import { netOf, resettle, type Relaying } from '../engine/resettle.ts';
 import { activeTraces, artOf } from '../engine/trace.ts';
 import type { RoadMark, SaveData } from '../save/types.ts';
-import { kingdom, talesOn, terrain } from './content.ts';
+import { kingdom, mistOf, talesOn, terrain } from './content.ts';
 import { endOf, regionOf, trekOn } from './road/walk.ts';
 import { WIDTH } from '../../assets/maps/expedition/route.ts';
 import { bodyOf, settle } from './world/props.ts';
@@ -49,8 +53,26 @@ export const pastPages = past.map((w) => ({ ...w, url: WAYSIDE[w.id]! }));
 export const pageAt = new Map(roadPages.map(w => [w.id, w]));
 export const lookedAt = (id: string) => `saw:way-${id}`;
 let built: Realm | null = null;
-/** 第一次用到時才算，之後共用 */
+/** 現在這一本存檔的王國。第一次用到時才算，之後共用；換一本或故事往前了，用 realmFor 換 */
 export const realm = (): Realm => (built ??= new Realm(kingdom, shape as unknown as Shape, terrain, stations, waterAt));
+/** 哪些路要等故事打開（content/maps/kingdom-openings.json） */
+export const openings: Openings = openingsJson as Openings;
+/** 路重鋪過幾次、舊存檔怎麼搬（content/maps/kingdom-moves.json） */
+const moves = movesJson as unknown as Relaying[];
+/** 現在這份路網的代號，和大地圖的位置一起存 */
+export const net = netOf(moves);
+const viewOf = (p: SaveData['progress'], list: Openings): Realm => realm().without(shutIn(list, p));
+/** 照這一本存檔退霧、開路。看大地圖、全圖或量路以前都從這裡拿，不要自己退霧。list 只給測試換 */
+export const realmFor = (p: SaveData['progress'], list: Openings = openings): Realm => { const r = (built = viewOf(p, list)), step = mistOf(p); return r.mistStep === step ? r : r.retreat(step); };
+/** 故事剛打開了一條路，畫面上的地圖還是舊的 */
+export const roadsOpened = (p: SaveData['progress'], drawn: Realm): boolean => viewOf(p, openings) !== drawn;
+/** 後來才打開的路，已經開了的。底圖只印一開始就有的路，這幾條另外描上去 */
+export const lateRoads = (r: Realm, list: Openings = openings): readonly (readonly Pt[])[] => r.roads.lines.filter((l, i) => l.length > 0 && r.roadIds[i]! in list);
+/** 翻開存檔時人站在大地圖的哪裡：站不住的挪到旁邊；路重鋪過就搬到新的路上，net 是要記下來的路網代號 */
+export function standing(save: SaveData, at: Pt, list: readonly Relaying[] = moves): { at: [number, number]; net?: string } {
+  const r = realmFor(save.progress), pos = save.player.mapPos;
+  return (pos?.zone === 'kingdom' && resettle(list, r, pos)) || { at: r.settle(...at) };
+}
 
 /** 大道旁的痕跡：做完的事，走在路上也看得到（docs/traces.md） */
 export const roadTraces: RoadTrace[] = marksJson.traces.map((t) => roadTraceSchema.parse(t));
@@ -64,10 +86,10 @@ const views = roadPages.map(w => ({ id: w.id, at: w.at, reach: w.reach, view: { 
 /** 同一份落點供遊戲與道路重播使用。先篩掉未解鎖的痕跡，再依當下白霧範圍決定是否顯示。 */
 export function travelMarks(r: Realm, traces: readonly RoadTrace[], sprite: (o: ZoneObject) => string): Mark[] {
   return [
-    ...traces.filter(t => r.fade(...t.at) < .55).map(t => ({
+    ...traces.filter(t => r.fade(...t.at) < .55 && r.served(...t.at)).map(t => ({
       id: t.id, at: t.at, sprite: sprite(markObject(t)), roadside: traceApproach(r,t.at),
     })),
-    ...views.filter(m => r.fade(...m.at) < .55 && r.fade(...m.view.at) < .55),
+    ...views.filter(m => r.fade(...m.at) < .55 && r.fade(...m.view.at) < .55 && r.served(...m.at)),
   ];
 }
 

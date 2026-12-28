@@ -85,7 +85,8 @@ export function storyGround(g:Paint,r:Realm,X:number,Y:number,tile:number,soil:I
     if (bed.length) {
       if (bed.some(p=>visible(p,215))) channel(g,q,stamp,visible);
     }
-    if (!visible(site,245)) continue;
+    // 通到這裡的路還沒打開：水留著，沙岸、小徑和工徑先不畫
+    if (!visible(site,245) || !r.spots.includes(q.spot)) continue;
     if (terrain==='shore') {
       for(let i=0;i<28;i++) {
         const x=site.x+(sample(id,i,8)-.5)*177, y=site.y-18+73*(sample(id,i,4)-.5);

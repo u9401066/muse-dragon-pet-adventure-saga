@@ -110,6 +110,15 @@ export class Realm {
   /** 白霧退到第幾步，見 MIST */
   private mist = 0;
   get mistStep(): number { return this.mist; }
+  /** 全部的路都算進去的那一份。河灘、溪岸這些地形問它，路開了也不會變 */
+  readonly whole: Realm = this;
+  /** 還沒打開的路，代號用逗號接起來；全部都開著是空字串 */
+  readonly closed: string = '';
+  /** 關過的幾種樣子。同一種只收拾一次 */
+  private readonly views = new Map<string, Realm>();
+  /** 每一條路的代號，順序和 roads.lines 相同。路依故事打開（openings.ts）時靠它認路 */
+  readonly roadIds: readonly string[];
+  /** 看得到、走得到的路。還沒打開的那幾條是空的，後面的序號不會跟著變 */
   readonly roads: Lines;
   readonly crossroads: readonly Crossroad[];
   readonly rivers: Lines;
@@ -148,14 +157,15 @@ export class Realm {
     if(east>=0)lines[east]=westBank(lines[east]!);
     lines[this.shore]=lakeside(lines[this.shore]!);
     // 離大道有一段的地方（學徒庭），補一條岔路過去
-    const trunk = new Lines(lines);
-    for (const p of still) { if (trunk.near(p[0], p[1], 3)) continue; const hit = trunk.near(p[0], p[1], 60); if (hit) lines.push(wind([hit.at, p], 7, 0.5, [hit.at, p])); }
+    const trunk = new Lines(lines), ids = [...shape.roads.map((r) => r.id), ...shape.lanes.map((_, i) => `lane-${i}`), 'shore'];
+    for (const p of still) { if (trunk.near(p[0], p[1], 3)) continue; const hit = trunk.near(p[0], p[1], 60); if (hit) { ids.push(`spur-${lines.length}`); lines.push(wind([hit.at, p], 7, 0.5, [hit.at, p])); } }
     // 往灰渡的路一直都在，只是蓋在白霧底下
     const gate = trunk.near(this.far[0]!.at[0], this.far[0]!.at[1], 60);
-    if (gate) lines.push(wind([gate.at, ...this.far.slice(gate.d < 3 ? 1 : 0).map((s) => s.at)], 11, 0.9, [gate.at, ...this.far.map((s) => s.at)]));
+    if (gate) ids.push('mist-road'), lines.push(wind([gate.at, ...this.far.slice(gate.d < 3 ? 1 : 0).map((s) => s.at)], 11, 0.9, [gate.at, ...this.far.map((s) => s.at)]));
     // 聯絡道列在所有舊路之後，保留五區大道、海岸線及橋的序號。只建一次完整的格狀索引。
     this.crossroads = routes.map(expandRoad);
     this.roads = new Lines([...lines, ...this.crossroads.map(r=>r.pts)]);
+    this.roadIds = [...ids, ...this.crossroads.map((r) => r.id)];
     const shores = [shape.land, ...shape.isles].map((p) => wind(p, 3.3, 0.5, [], true)), main = new Area(shores);
     this.stations = stations.map((s) => { const hit = this.roads.near(s.at[0], s.at[1], 12), at: Pt = hit ? hit.at : [s.at[0], s.at[1]]; return { ...s, at: [at[0], at[1]] as [number, number], isle: main.has(at[0], at[1]) ? null : [at[0], at[1] - 8.4] as Pt }; });
     const isles = this.stations.flatMap((s, i) => (s.isle ? [Array.from({ length: 34 }, (_, n) => { const a = (n / 34) * Math.PI * 2, r = 6.6 + 0.7 * sin(a * 3 + i) + 0.4 * sin(a * 5 + i * 2); return [s.isle![0] + Math.cos(a) * r, s.isle![1] + sin(a) * r * 0.72] as Pt; })] : []));
@@ -189,6 +199,36 @@ export class Realm {
     this.spots = spots; this.trails = new Lines(trails);
     this.bridges = this.crossings();
     this.creek = waterAt?.(this);
+  }
+
+  /**
+   * 關著 shut 這幾條路的王國。路面、路邊故事、小站和橋一起收起來，沿路走、驛馬、失名者的巢都問同一份。
+   * 山水仍是原來那一份，不重算；依 Realm 記住的結果（橋面、農地、地磚）各記各的，不會混在一起。
+   */
+  without(shut: ReadonlySet<string>): Realm {
+    const all = this.whole, ids = all.roadIds.filter((id) => shut.has(id));
+    if (!ids.length) return all;
+    const known = all.views.get(ids.join());
+    if (known) return known;
+    const off = new Set(ids), r = Object.create(all) as Realm;
+    const roads = new Lines(all.roads.lines.map((l, i) => (off.has(all.roadIds[i]!) ? [] : l)));
+    // 接在岔口上的，只要有一條路開著就算到得了
+    const joined = all.spots.map((s) => !!roads.near(s.mouth[0], s.mouth[1], HALF.road));
+    // graph 是沿路走的路網，記在原來那一份上，這裡要自己重算
+    Object.assign(r, {
+      closed: ids.join(), roads, crossroads: all.crossroads.filter((c) => !off.has(c.id)), graph: undefined,
+      spots: all.spots.filter((_, i) => joined[i]), trails: new Lines(all.trails.lines.map((l, i) => (joined[i] ? l : []))),
+      bridges: all.bridges.filter((b) => !off.has(all.roadIds[b.line]!)),
+    });
+    Object.assign(r, { stations: all.stations.filter((s) => r.served(s.at[0], s.at[1])) });
+    all.views.set(r.closed, r);
+    return r.retreat(all.mistStep);
+  }
+  /** 路邊的東西看不看得到：旁邊那條路還沒打開、附近也沒有別條路，就先不擺出來。離路很遠的本來就不靠路，照舊 */
+  served(x: number, y: number): boolean {
+    if (!this.closed) return true;
+    const all = this.whole.roads.near(x, y, 12), now = this.roads.near(x, y, 12);
+    return !all || (!!now && (now.d <= all.d + 0.01 || now.d <= 3));
   }
 
   /** 在路旁找一塊放得下故事的乾地：先試 Codex 訂的那一側，不行再換邊或換長度 */
@@ -331,6 +371,7 @@ export class Realm {
 
   /** 在大區道路上走到哪裡，0–1；不在這條路上回傳 null */
   progress(region: number, x: number, y: number): number | null {
+    if (this.closed && !this.roads.near(x, y, 3)) return null;
     const { pts, marks } = this.ways[region]!; let g = 0, best = -1, d = 3;
     for (let i = 0; i < pts.length; i++) { if (i) g += hypot(pts[i]![0] - pts[i - 1]![0], pts[i]![1] - pts[i - 1]![1]); const e = hypot(pts[i]![0] - x, pts[i]![1] - y); if (e < d) { d = e; best = g; } }
     if (best < 0) return null;
@@ -342,7 +383,7 @@ export class Realm {
   route(from: Pt, to: Pt): Pt[] {
     if (!this.graph) {
       const pts: Pt[] = [], links: number[][] = [], ends: number[] = [];
-      for (const l of [...this.roads.lines, ...this.trails.lines]) { const base = pts.length; l.forEach((p, i) => { pts.push(p); links.push([]); if (i) { links[base + i]!.push(base + i - 1); links[base + i - 1]!.push(base + i); } }); ends.push(base, pts.length - 1); }
+      for (const l of [...this.roads.lines, ...this.trails.lines]) { if (!l.length) continue; const base = pts.length; l.forEach((p, i) => { pts.push(p); links.push([]); if (i) { links[base + i]!.push(base + i - 1); links[base + i - 1]!.push(base + i); } }); ends.push(base, pts.length - 1); }
       // 端點只接 1.6 單位內的路。首次按「沿路走」時暫借格網找鄰點，
       // 同距離仍選原始序號最小的點，建完圖不再保留這份索引。
       const cells = new Map<number, number[]>(), size = Lines.CELL;
