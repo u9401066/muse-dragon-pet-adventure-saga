@@ -120,11 +120,15 @@ pre-commit 的增量 edge case test 與 smoke test，速度優先、抓大放小
 - Hook 內容固定三步，皆增量：
   1. `tsc --noEmit`（只查 staged 的 TS 檔及其相依，工具支援時；
      不支援則查受影響模組）
-  2. lint staged 檔案
+  2. lint staged 檔案（目前還沒有接 lint 工具，這一步是空的）
   3. 增量 smoke + edge test（見下）
+- 先做很快的：文字合約、刪掉的檔還有沒有人引用、新測試有沒有登記，沒過就停。後面兩條線同時做，照上次的秒數平均分。
+- **同一臺電腦同時最多兩個人在跑**，其他人會看到在等誰，輪到就自己開始，不要另外手動跑一份。
+  從輪到開始算，整次最多 15 分鐘，超過就停掉。
 - 題庫 JSON 變更時，額外跑該檔的 schema 驗證（只驗變更的題庫檔）。
 - Hook 總時長目標 < 30 秒；超過就縮小增量範圍，不加機器硬撐。
-  量法：`bun run precommit <檔名…>` 不必真的提交，最後一行印出秒數與 CPU 秒數（電腦忙的時候看後者）。
+  量法：`bun run precommit <檔名…>` 不必真的提交，最後一行印出秒數與 CPU 秒數（電腦忙的時候看後者；排隊的時間另外寫）。
+  只想知道會跑哪幾支：`bun run precommit --pick <檔名…>`。
   各種改動要幾秒、怎麼縮的，見 `docs/audit-structure.md`「提交檢查要多久」。
 - 合併提交（2026-12-28 提出，**待主人確認，先不啟用**，要加 `PRECOMMIT_SKIP_PROVEN=1` 才會照做）：看的檔和對方一模一樣、
   對方提交時也通過了的測試，不重跑。衝突解過的檔、兩邊都改到的、對方查不到通過紀錄的，照跑（`scripts/passed.ts`）。
@@ -146,6 +150,7 @@ pre-commit 的增量 edge case test 與 smoke test，速度優先、抓大放小
 | `src/ui/**` | 畫面 smoke（主要頁面能渲染） |
 | `src/content/**` | 資料載入 smoke；跟地區走的只看受影響的地區 |
 | `assets/**` | 圖有沒有登記 + 離它最近的測試 |
+| `tests/kit/**`、`tests/page.ts` | 共用工具的 smoke + 直接用到它的測試 |
 | 測試自己寫著引用到的檔 | 那一支測試，不必登記（內容、格式、存檔樣子這四個共用檔除外） |
 | 共用型別/schema 變更 | 上述受影響模組全部（仍不跑無關模組） |
 | `scripts/proof*`、`data/canon/**`、`data/proof/**` | 文字合約 smoke |
@@ -164,8 +169,12 @@ pre-commit 的增量 edge case test 與 smoke test，速度優先、抓大放小
   不是提交前要先跑一次的步驟。
 - 不得為了「保險」私自加 CI、加 unit test 或跑全量——違反本原則，
   主人可要求移除。覺得增量範圍不足，先在 PR 標記建議，不自行擴大。
-- 新增功能時同步補對應的 smoke/edge test（放模組旁 `*.smoke.ts` /
-  `*.edge.ts`），沒有測試的新模組不進 PR。
+- 新增功能時同步補對應的 smoke/edge test（`*.smoke.ts` / `*.edge.ts`），沒有測試的新模組不進 PR。
+  放在 `tests/`，並登記到 `scripts/precommit-test.ts` 的一條規則；美術夾的放在圖旁邊，不必登記。
+- 寫測試時：
+  - 不自己寫時限。單獨跑用 `bun run t ./tests/<檔名>`，和提交檢查一樣每項給 120 秒。
+  - 不真的坐著等，也不拿真的時鐘比大小。用 `tests/kit/clock.ts` 自己撥，機器忙的時候才不會誤報。
+  - 借用 `window`、`localStorage`、`console` 這些全域的東西，用 `tests/kit/borrow.ts`，用完一定還。
 - Hook 壞掉或誤擋：先修 hook（屬不用問範圍），不要繞過；
   修不好就在 issue 回報並標記主人。
 

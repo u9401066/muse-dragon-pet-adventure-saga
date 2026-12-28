@@ -1,9 +1,10 @@
 /** 提交檢查自己（scripts/precommit-test.ts）：該跑的有沒有挑到，分成兩條線以後一支都不能少 */
 import { expect, test } from 'bun:test';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname } from 'node:path';
 import { spentIn, split } from '../scripts/lanes.ts';
+import { curfew } from '../scripts/queue.ts';
 
 const pick = (...files: string[]): string[] => Bun.spawnSync([process.execPath, 'scripts/precommit-test.ts', '--pick', ...files], { cwd: `${import.meta.dir}/..` }).stdout.toString().trim().split('\n');
 
@@ -42,4 +43,26 @@ test('刪掉沒有人用的程式，不必重走每張地圖；還有人用的�
     expect([zones('assets/map/changed.ts'), zones('tests/old.smoke.ts', 'assets/old/plan.ts')]).toEqual([[], []]);
     expect([zones('src/engine/map.ts'), zones('assets/old/plan.ts'), zones('src/content/quests/q1.json')]).toEqual([null, null, null]);
   } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('排隊：同時最多兩個人，第三個印出在等誰；坐著的人當掉，位子馬上空出來', async () => {
+  const dir = mkdtempSync(`${tmpdir()}/line-`), kids: ReturnType<typeof come>[] = [];
+  const come = (who: string) => Bun.spawn([process.execPath, '-e', `import { seat } from '${import.meta.dir}/../scripts/queue.ts'; await seat('${dir}/隊', '${who}', console.log); console.log('輪到${who}'); await new Promise(() => setInterval(() => {}, 1000));`], { stdout: 'pipe', stderr: 'inherit' });
+  /** 等它說出這句話：不看過了多久，說了才往下 */
+  const hears = (kid: ReturnType<typeof come>) => { const from = kid.stdout.getReader(), read = new TextDecoder(); let said = ''; return async (word: string) => { while (!said.includes(word)) { const { done, value } = await from.read(); if (done) throw new Error(`結束了還沒說「${word}」：${said}`); said += read.decode(value); } return said; }; };
+  try {
+    for (const who of ['甲', '乙']) { const kid = come(who); kids.push(kid); await hears(kid)(`輪到${who}`); }
+    const third = come('丙'), says = hears(third); kids.push(third);
+    const said = await says('排隊中'); expect(said).toMatch(/甲、乙|乙、甲/); expect(said).not.toContain('輪到丙');
+    kids[0]!.kill('SIGKILL'); await kids[0]!.exited;
+    expect(existsSync(`${dir}/隊/1`)).toBe(true); // 檔案還在，鎖已經放開
+    await says('輪到丙');
+  } finally { for (const kid of kids) kid.kill('SIGKILL'); await Promise.all(kids.map((k) => k.exited)); rmSync(dir, { recursive: true, force: true }); }
+});
+test('edge：轉不完的測試，時間到了停得掉，再說是誰；做完了就不會響', async () => {
+  let late = 0;
+  const spin = () => Bun.spawn([process.execPath, '-e', "process.on('SIGTERM', () => {}); for (;;) {}"]), stuck = spin(), clock = curfew(() => { late++; }, 200);
+  clock.watch(stuck); await stuck.exited;
+  expect([late, stuck.signalCode]).toEqual([1, 'SIGKILL']);
+  const quick = curfew(() => { late++; }, 1); quick.done(); await Bun.sleep(5); expect(late).toBe(1);
 });

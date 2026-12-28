@@ -10,11 +10,12 @@
 import { execSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { basename, dirname, extname, join } from 'node:path';
+import { basename, dirname, extname, join, resolve } from 'node:path';
 import { learn, spentIn, split, typesOf } from './lanes.ts';
 import { check, treeOf } from './proof-core.ts';
 import { graph, reach } from './modules.ts';
 import { otherSide, remember, stagedAgainst, unproven, unsaved } from './passed.ts';
+import { curfew, LIMIT, seat } from './queue.ts';
 import { LIST, onlyVersion, zonesOf } from './scope.ts';
 
 interface Rule {
@@ -137,7 +138,7 @@ const RULES: Rule[] = [
   { pattern: /^(src|assets|scripts\/modules)[/.].*tsx?$/, label: '模組界線', tests: ['./tests/architecture.smoke.ts'] },
   { pattern: /^daemon\//, label: 'daemon', tests: ['./tests/engine.smoke.ts'] },
   { pattern: /^tests\/(kit|page)/, label: '測試共用的工具', tests: ['./tests/kit.smoke.ts'] },
-  { pattern: /^(scripts\/(passed|precommit-test|lanes|typecheck|scope)|tests\/(passed|precommit))/, label: '提交檢查自己', tests: ['./tests/passed.smoke.ts', './tests/precommit.smoke.ts'] },
+  { pattern: /^(scripts\/(passed|precommit-test|lanes|queue|typecheck|scope)|tests\/(passed|precommit))/, label: '提交檢查自己', tests: ['./tests/passed.smoke.ts', './tests/precommit.smoke.ts'] },
   { pattern: /^(scripts\/(doctor|assets)|src\/ui\/([Pp]eek|main|App)|assets\/(runtime\/monitor|ref\/(scene-check071|art-review070))|tests\/doctor)/, label: '健康檢查與檢查面板', tests: ['./tests/doctor.smoke.ts'] },
   { pattern: /^(scripts\/(publish-web|release|boot|build-demo|weight)|src\/ui\/(edition|Renewed|Outside|Sheets|useNotice|usePlay|packs|main-packs|Title)|src\/save\/(schema|types)|assets\/runtime\/steady|tests\/release)/, label: '開機與更新', tests: ['./tests/release.smoke.ts'] },
   // 走完整部作品要十來秒，只在改到「碰到什麼會演哪一段」的程式時跑；臺詞怎麼改都不影響
@@ -310,13 +311,22 @@ if (other && process.env.PRECOMMIT_SKIP_PROVEN) {
 
 console.log(`[precommit] 變更模組：${[...labels].join('、') || '（未對照，僅 typecheck）'}`);
 
+// 後面開始吃電腦：同時最多兩個人，沒有位子就在這裡等（scripts/queue.ts）。前面那些很快，不必排
+const lined = performance.now(), leave = await seat(join(resolve(execSync('git rev-parse --git-common-dir', { encoding: 'utf-8' }).trim()), 'precommit-line'), basename(process.cwd()), (text) => console.log(`[precommit] ${text}`)), waited = (performance.now() - lined) / 1000;
+/** 還沒做完的，各在跑什麼 */
+const busy = new Map<string, string>();
+/** 整次的總時限，從輪到自己開始算。停掉以後直接結束，不等任何東西，位子才真的空得出來 */
+const clock = curfew(() => { console.error(`[precommit] 沒過：跑了 ${LIMIT / 60_000} 分鐘還沒完，全部停掉，不讓後面的人一直等。多半是有測試轉不完，還在跑的是\n${[...busy].map(([label, what]) => `  ${label}：${what}`).join('\n')}`); process.exit(1); });
+
 /** 跑一個子行程，回傳用了幾 CPU 秒；quiet 的等做完再一次印出來，才不會和另一個的輸出混在一起 */
 let cpu = 0;
 const failed: string[] = [], spent: string[] = [];
 async function run(label: string, cmd: string[], quiet = false, env: Record<string, string | undefined> = {}): Promise<number> {
   const from = performance.now(), child = Bun.spawn(cmd, { env: { ...process.env, ...env }, stdin: 'ignore', stdout: quiet ? 'pipe' : 'inherit', stderr: quiet ? 'pipe' : 'inherit' });
+  clock.watch(child); busy.set(label, cmd.filter((c) => c.startsWith('./')).join(' ') || cmd.join(' '));
   const said = quiet ? await Promise.all([new Response(child.stdout as ReadableStream).text(), new Response(child.stderr as ReadableStream).text()]) : [];
   if (await child.exited) failed.push(label);
+  busy.delete(label);
   if (said.join('').trim()) console.error(said.join('').trim());
   const used = Number(child.resourceUsage()?.cpuTime.total ?? 0) / 1e6;
   cpu += used; spent.push(`${label} ${seconds(from)}`);
@@ -344,9 +354,9 @@ await Promise.all([
   lane('測試', beside, false),
 ]);
 rmSync(notes, { recursive: true, force: true });
-learn(took);
+learn(took); clock.done(); leave();
 
-const own = process.cpuUsage(), total = `${seconds()} 秒（${spent.join('、')}；CPU ${(cpu + (own.user + own.system) / 1e6).toFixed(1)} 秒）`;
+const own = process.cpuUsage(), total = `${seconds(began + waited * 1000)} 秒（${waited >= 1 ? `不算排隊 ${waited.toFixed(0)} 秒；` : ''}${spent.join('、')}；CPU ${(cpu + (own.user + own.system) / 1e6).toFixed(1)} 秒）`;
 if (failed.length) { console.error(`[precommit] 沒過：${failed.join('、')}。${total}`); process.exit(1); }
 if (!named.length) remember(other);
 console.log(`[precommit] 通過，${total}`);
