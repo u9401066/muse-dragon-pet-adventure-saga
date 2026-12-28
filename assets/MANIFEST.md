@@ -330,6 +330,11 @@
 | `map/npc-queue-goose-back.webp` | 國一支線 來排隊的鵝 背面立牌 | 512×768 WebP，透明背景 | 2774 | `9c8f2fe5d6f3baac6ff83e93c70093591e98babac5419db627e07deaafe7cd13` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `map/daylight/river-life.webp` | 溪魚、鳳蝶與臺灣藍鵲 | 640×336 WebP | 47142 | `5783a93a8120cdde547bddb55b7e414f9ff9e69abed0f2bb3aeea4329dfedcf9` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
 | `map/traces/word-stone.webp` | 名字石立牌 | 244×118 WebP | 11932 | `f65b7dcfb93abff9330eb6f1961b2b7cdf67522ad605f0e68576570299caf987` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `map/traces/old-shaft.webp` | 七井礦場・釘上直木板的舊坑口，右側平石留白，岩縫長蕨 | 192×178 WebP，透明背景 | 24466 | `ee89cc8d5e7777836c05241f91a23db83d5855feafae0f6d302f7490da468651` | ImageGen 依專案礦坑原畫繪製，ImageMagick 裁切與轉檔 |
+| `map/traces/old-hoist.webp` | 七井礦場・倒在草裡的木架，橫木留有繩溝，右側為柱洞 | 192×64 WebP，透明背景 | 11094 | `b5f069f49a01227886515159bca91094a27c902b38f5d6ce344be23ac4689ea5` | ImageGen 依專案礦坑原畫繪製，ImageMagick 裁切與轉檔 |
+| `map/traces/empty-lodge.webp` | 七井礦場・礦工留下的工寮，門邊掛著一把鑰匙 | 288×226 WebP，透明背景 | 38130 | `b6b96266759de43fa46d81e183eac811c3f85c592de30a0c0a551186881e8898` | ImageGen 依專案七井礦場設定原創，ImageMagick 裁切與轉檔 |
+| `map/traces/old-cart-track.webp` | 七井礦場・兩道深車轍，草從陷住的木輪輻間長出來 | 168×70 WebP，透明背景 | 8766 | `9b53f320d04d3ee23f1595599c4eca0b36b36b1b7cfa8a4aa45f9c585ab66906` | ImageGen 依專案七井礦場設定原創，ImageMagick 裁切與轉檔 |
+| `map/traces/spoil-heap.webp` | 七井礦場・長出小樹的廢石堆，灰石與暗紅礦石間長滿蕨草 | 288×147 WebP，透明背景 | 22486 | `7e4c2e96e873ef6aacf0329b828d00fc0a1fea6f3fa95cf535a7623fb9dcc9e9` | ImageGen 依專案七井礦場設定原創，ImageMagick 裁切與轉檔 |
 | `ui/stone-shards.webp` | 名字石碎片四面 | 1280×220 WebP | 103368 | `ea2b588d3a9c845c0dac860d18b9c166a74c14630072fbb91dcd1c789c00d513` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
 | `maps/stations/thousand-steps-stamp.webp` | 千階田旅行木章 | 256×256 WebP，單色透明背景 | 25820 | `a60a19fa802da803c2a9be360d2aecad8b887b4a82a61b731e8654cdd896ccca` | 原創向量刻紋，Inkscape 與 ImageMagick 轉檔 |
 | `maps/stations/switchback-stamp.webp` | 之字坡旅行木章 | 256×256 WebP，單色透明背景 | 25866 | `794180635a5d12bb85902da8f124ff78f17163f5642b5653373a42793924f230` | 原創向量刻紋，Inkscape 與 ImageMagick 轉檔 |
@@ -460,7 +465,7 @@
 | `maps/ways070/19.webp` | 路旁見聞，問趕羊人 | 167×284 WebP | 15958 | `3b0139df2a98115d3b250af71ed0b1c9c34c229f9a696673173c920ce643dd83` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
 | `maps/ways070/20.webp` | 路旁見聞，看霧裡的集水網 | 300×278 WebP | 53892 | `007f0689df961f1eeb97f7e6e4ec83251fdb93ab0114eed84a81e06b56ab2dff` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
 | `maps/ways070/21.webp` | 路旁見聞，聽竹管裡的風 | 222×300 WebP | 28184 | `c73c76b8036c792836512079e7287d582f6c2984b583328e99059acd90da419a` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
-| `maps/ways070/22.webp` | 路旁見聞，問修鈴師傅 | 153×284 WebP | 14386 | `f45c1c6f4dadc9b4089555aa956f08cd27ea88423b226a0389e7d35cfdab2373` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/22.webp` | 路旁見聞，問修鈴師傅 | 153×284 WebP | 12380 | `255925da9d82c350bafbf047d503d586817c4ba32f67a57f3758d712b69dd2cc` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
 | `maps/ways070/23.webp` | 路旁見聞，看追花的蜂車 | 300×278 WebP | 45860 | `9b31354f1b836780b8b12be503c7351ddff8fce1b7471f5a97be09f9b1e0f1e9` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
 | `maps/ways070/24.webp` | 路旁見聞，看斷崖邊的箭頭 | 300×263 WebP | 41228 | `ebb8cc289bbe686af3a775bd9a0695572db9e4750ebf97084e583edd94009291` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
 | `maps/ways070/25.webp` | 路旁見聞，問守夜的牧人 | 161×284 WebP | 13546 | `038e34bb58a5fdaf3b8484ef2d4c08a613e287fbe5ec6f4a473e7bad9c698e72` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |

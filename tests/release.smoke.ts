@@ -216,8 +216,8 @@ describe('出版與退版演練', () => {
   const write = (f: string, text: string) => writeFileSync(`${repo}/${f}`, text);
   /** 打包第 n 版 */
   const pack = (n: number, manifest = true) => {
-    rmSync(`${repo}/dist/web`, { recursive: true, force: true }); mkdirSync(`${repo}/dist/web/packs`, { recursive: true });
-    const own = manifest ? [`game-v${n}.js`, `part-v${n}.js`, `packs/mill-v${n}.json`, 'packs/same-v1.json'] : [`game-v${n}.js`, `part-v${n}.js`, 'packs/mill.json', 'packs/same.json'];
+    rmSync(`${repo}/dist/web`, { recursive: true, force: true }); for (const d of ['packs', 'img']) mkdirSync(`${repo}/dist/web/${d}`, { recursive: true });
+    const own = manifest ? [`game-v${n}.js`, `part-v${n}.js`, `img/song-v${n}.woff2`, `packs/mill-v${n}.json`, 'packs/same-v1.json'] : [`game-v${n}.js`, `part-v${n}.js`, `img/song-v${n}.woff2`, 'packs/mill.json', 'packs/same.json'];
     for (const f of own) write(`dist/web/${f}`, f.startsWith('game') ? `import("./part-v${n}.js")` : `${f} 第${n}版`);
     write('dist/web/index.html', `<script src="game-v${n}.js">`);
     if (manifest) { write('dist/web/version.json', `{"build":"v${n}"}`); write('dist/web/release.json', JSON.stringify({ commit: git('rev-parse', 'HEAD'), dirty: false, files: own }, null, 1)); }
@@ -235,9 +235,11 @@ describe('出版與退版演練', () => {
     bump(2); pack(2); bump(3); // 打包以後又有新的提交
     const stale = publish(); expect(stale.ok).toBe(false); expect(stale.out).toContain('先執行 bun run web'); expect(live('index.html')).toContain('v1');
     pack(3); const good = publish(); expect(good.out).toContain('多留'); expect(good.ok).toBe(true);
-    expect(live('index.html')).toContain('v3'); expect(live('packs/mill.json')).toContain('第1版'); expect(live('part-v1.js')).not.toBeNull();
+    expect(live('index.html')).toContain('v3'); expect(live('packs/mill.json')).toContain('第1版'); expect(live('part-v1.js')).not.toBeNull(); expect(live('img/song-v1.woff2')).not.toBeNull();
     bump(4); pack(4); expect(publish().ok).toBe(true);
     expect(live('packs/mill-v3.json')).not.toBeNull(); expect(live('packs/mill.json')).toBeNull(); expect(live('part-v1.js')).toBeNull();
+    // 字型用到才下載：開著舊頁面的人，換版以後才走到的章名、署名也要拿得到
+    expect(live('img/song-v3.woff2')).not.toBeNull(); expect(live('img/song-v1.woff2')).toBeNull();
 
     write('unread', ''); const no = publish('rollback'); expect(no.ok).toBe(false); expect(no.out).toContain('沒有退'); expect(live('index.html')).toContain('v4');
     rmSync(`${repo}/unread`); const tip = sh(['git', '-C', far, 'rev-parse', 'gh-pages']).out.trim();

@@ -82,16 +82,16 @@ export function Load({ slots, where, ready, onOpen, onRemove, onCarry, onBack }:
 /** 存檔關了聲音，按下去就不要先響一聲 */
 const quiet = (save: SaveData) => !(sound.chosen ?? save.settings.sound) || undefined;
 
-export function Title({ slots, where, ready, failed, error, onOpen, onNew, onPractice, onNovel, onTruth, onRemove, onRetry, onTake, fresh = false }: {
+export function Title({ slots, where, ready, failed, error, onOpen, onNew, onAhead, onPractice, onNovel, onTruth, onRemove, onRetry, onTake, fresh = false }: {
   slots: Slot[] | null; where: Backend['where']; ready: boolean; failed: boolean; error: boolean;
-  onOpen: (slot: number) => void; onNew: (slot: number) => void; onPractice: () => void; /** 翻開電子小說 */ onNovel: () => void; /** 真的有這種事 */ onTruth: (who: Who) => void; onRemove: (slot: number, sure?: boolean) => Promise<boolean>; onRetry: () => void; onTake: ((slot: number, save: SaveData) => Promise<boolean>) | null; /** 有新的一版 */ fresh?: boolean;
+  onOpen: (slot: number) => void; onNew: (slot: number) => void; /** 看開場時，在背後先準備第一章 */ onAhead: () => void; onPractice: () => void; /** 翻開電子小說 */ onNovel: () => void; /** 真的有這種事 */ onTruth: (who: Who) => void; onRemove: (slot: number, sure?: boolean) => Promise<boolean>; onRetry: () => void; onTake: ((slot: number, save: SaveData) => Promise<boolean>) | null; /** 有新的一版 */ fresh?: boolean;
 }) {
   /** 開場播完要做什麼：watch 回到選單，new 開新的一本 */
   const [opening, setOpening] = useState<'watch' | 'new' | null>(null);
   const [leaf, turn] = useState<Leaf>('front'), [loud, setLoud] = useState(sound.on);
   const jacket = useArt(COVER.sky);
   const empty = slots?.findIndex((s) => s === null) ?? -1, used = slots?.some((s) => s !== null) ?? false, last = latest(slots), read = keptIn(slots).some(({ save }) => readAll(save.progress));
-  if (opening) return <Opening onDone={() => { const next = opening; setOpening(null); if (next === 'new') onNew(empty); }} />;
+  if (opening) return <Opening {...(opening === 'new' && { onLoaded: onAhead })} onDone={() => { const next = opening; setOpening(null); if (next === 'new') onNew(empty); }} />;
   const back = (to: Leaf = 'front') => <button type="button" data-back className="quiet" onClick={() => turn(to)}>返回</button>;
   const noise = <SoundChoice on={loud} onChange={(on) => { sound.enable(on); setLoud(on); }} />;
 

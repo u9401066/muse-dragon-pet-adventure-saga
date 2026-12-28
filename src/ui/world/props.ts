@@ -84,6 +84,7 @@ import { PERSON_FOOT, SHEET_SCALE } from '../../../assets/map/scale.ts';
 import { GROWN, PEOPLE } from '../art.ts';
 import { includeGestures } from '../../../assets/map/gestures/index.ts';
 import { NPC, TRACE } from '../art-list.ts';
+import { fits } from '../../../assets/map/traces/sheet.ts';
 import { drawMaterial, type Material, type Tile, type Tiles } from './ground.ts';
 import { INDOORS } from './indoors.ts';
 import { OLD_CITY } from './oldcity.ts';
@@ -93,7 +94,7 @@ import { drawBin, drawGranary, drawHouse, drawMill, drawProp, drawRock, drawTree
 /** 立牌的附加點，單位為地圖像素；以腳底中央為原點，往上為正 */
 interface Spots { windows?: readonly (readonly [number, number])[]; chimney?: readonly [number, number]; /** 火光的位置與半徑 */ fire?: readonly [number, number, number] }
 /** 正式圖。scale 預設 0.25（1 公尺＝圖上 128 px＝地圖 32 px）；foot 為腳底在圖高的比例 */
-export interface Sheet extends Spots { url: string; scale?: number; foot?: number; /** 牆上的字，單位為原圖像素 */ words?: { text: string; x: number; y: number; size: number } }
+export interface Sheet extends Spots { url: string; scale?: number; foot?: number; /** 牆上的字，單位為原圖像素；有 down 就直排，每個字往下隔幾像素，y 是第一個字的中心 */ words?: { text: string; x: number; y: number; size: number; down?: number } }
 
 const person = (url: string): Sheet => ({ url, foot: PERSON_FOOT });
 const HOUSE_1 = { url: houseC, foot: 0.963 }, HOUSE_2 = { url: houseB, foot: 0.963 };
@@ -134,7 +135,7 @@ export const SHEETS: Partial<Record<string, Sheet>> = {
 };
 
 /** 任務留下的東西：圖放進 assets/map/traces/<代號>.webp 就會自動登記 */
-for (const [k, url] of Object.entries(TRACE)) SHEETS[`trace-${k}`] = { url };
+for (const [k, url] of Object.entries(TRACE)) SHEETS[`trace-${k}`] = { url, ...fits[k as keyof typeof fits] };
 /** 「trace-<代號>|<代用圖>」：新圖交件了用新圖，還沒有就用代用圖 */
 export const settle = (sprite: string): string => { const [mine, spare] = sprite.split('|'); return spare === undefined || SHEETS[mine!] ? mine! : spare; };
 
@@ -225,6 +226,7 @@ export class Props {
       const el = document.createElement('canvas'); el.width = img.width; el.height = img.height;
       const g = el.getContext('2d')!; g.drawImage(img, 0, 0);
       const put = (text: string, y: number, size: number, ink: string) => { mapInk(g, size, text); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = ink; g.fillText(text, w.x, y); };
+      if (w.down) { [...w.text].forEach((one, i) => put(one, w.y + i * w.down!, w.size, '#1f140a')); return el; }
       if (!anew) { put(w.text, w.y, w.size, '#1f140a'); return el; }
       // 舊字往上挪一點，騰出位置給新寫的
       const old = w.size * 0.8, y = w.y - w.size * 0.55;

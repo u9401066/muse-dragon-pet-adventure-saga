@@ -173,7 +173,7 @@
 | `assets/ref/art-review070/review.ts` | 原圖：指紋、尺寸、重複、誰審過 | 審圖 |
 | `assets/ref/scene-check071/scan.ts` | 先跑 `review.ts`，再加上每張圖擺在哪些場景、錨點與實景簽核 | 領圖、審場景 |
 | `assets/runtime/capacity/audit.ts` | 清單裡還缺哪些圖；舊試玩頁的 480 檔預算 | 查缺圖 |
-| `bun run doctor` | 不自己重算：跑上面的工具與 12 份既有測試，翻成白話；只補「有沒有接上」 | 出版前、看到怪事時 |
+| `bun run doctor` | 不自己重算：跑上面的工具、12 份既有測試和美術夾（`assets/`，不含 `ref`）的一百多支測試，翻成白話；只補「有沒有接上」 | 出版前、看到怪事時 |
 
 重疊與合併：
 

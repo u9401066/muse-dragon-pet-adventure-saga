@@ -9,6 +9,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import '../src/ui/packs-all.ts';
+import { heaps } from '../assets/map/route-depth/banks.ts';
 import { faceOf, hasArt } from '../assets/map/streets/catalog.ts';
 import { stones } from '../src/content/stones.json';
 import type { Street, Zone, ZoneObject } from '../src/content/schema.ts';
@@ -35,6 +36,7 @@ export function keepOf(zone: Zone): Cell[] {
   }
   for (const t of traceFiles.filter((f) => f.zone === zone.id).flatMap((f) => f.traces)) if (!t.room && t.at) keep.push(t.at);
   for (const m of mends) if (m.zone === zone.id) keep.push(...[m, ...m.extras].map((o): Cell => [o.at[0], o.at[1]]));
+  for (const h of heaps[zone.id] ?? []) keep.push(...h.cells);
   for (const s of stones) if (s.zone === zone.id) keep.push([s.at[0]!, s.at[1]!]);
   return keep;
 }

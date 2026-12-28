@@ -12,6 +12,7 @@ import { dressAfter } from '../../../assets/map/after049/scene.ts';
 import { neighbourScale } from '../../../assets/map/town048/people.ts';
 import { contact } from '../../../assets/map/town048/contact.ts';
 import { besideChest, cornerStep } from '../../../assets/maps/turns/step.ts';
+import { heaps } from '../../../assets/map/route-depth/banks.ts';
 import { dressBanks, pieces } from '../../../assets/map/route-depth/dress.ts';
 import { Shadows } from '../../../assets/map/route-depth/shadows.ts';
 /** 地區地圖與室內：小鎮、礦場、森林、推門走進的房間。內容全由 src/content/maps/<地區>.json 決定 */
@@ -306,13 +307,15 @@ export class ZoneScene extends Phaser.Scene {
   /** 場外林帶已畫進地面，只為場內會遮擋角色的山壁與樹建立立牌 */
   private wilds(): void {
     const map = cleared(this.map), { rows } = map, cols = rows[0]!.length;
+    // 靠著山壁的東西（封起來的坑口、廢石堆）要站在同一格的岩石前面
+    const front = new Set([...map.objects.flatMap((o) => { const [w, d] = o.size ?? [1, 1]; return Array.from({ length: w * d }, (_, i) => `${o.at[0] + i % w},${o.at[1] + Math.floor(i / w)}`); }), ...(heaps[map.id] ?? []).flatMap((h) => h.cells.map((at) => at.join()))]);
     for (let r = 0; r < rows.length; r++) for (let c = 0; c < cols; c++) {
       const t = rows[r]![c], h = c * 7 + r * 13 + 210, n = (h % 3) + 1;
       if (t !== '#' && t !== 'T') continue;
       const shape = outcrop(map, c, r);
       if (shape && this.textures.exists('town-' + shape.id)) {
         const key = 'town-' + shape.id, source = this.textures.get(key).getSourceImage();
-        this.stand(key, shape.x, shape.y, shape.width/source.width, .96, 6, true).setFlipX(shape.flip);
+        this.stand(key, shape.x, shape.y, shape.width/source.width, .96, front.has(`${c},${r}`) ? Math.max(6, shape.y - (r + 1) * TILE + 14) : 6, true).setFlipX(shape.flip);
         continue;
       }
       const look = this.props.look(t === '#' ? `rock-${n}` : `tree-${TREES[(c * 5 + r * 3) % 7]}-${n}`);

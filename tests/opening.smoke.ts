@@ -1,6 +1,10 @@
 /** Smoke：開場動畫的分鏡（docs/opening.md） */
 import { expect, test } from 'bun:test';
+import { packsOf } from '../scripts/list-content.ts';
+import type { Pack } from '../src/content/pack.ts';
+import { coverOf } from '../src/ui/cover.ts';
 import { COVER, SHOTS } from '../src/ui/Opening.tsx';
+import { packsFrom } from '../src/ui/packs.ts';
 
 test('封面五層，五幕各有遠近景，二十四秒內完成旁白與浮字', () => {
   const total = SHOTS.reduce((n, s) => n + s.secs, 0);
@@ -41,4 +45,18 @@ test('開場的封面、標語、旁白與書頁用楷體，街景浮字用宋�
     for (const word of shot.words ?? []) check(word.text, shot.gone ? song : kai);
   }
   expect([...missing]).toEqual([]);
+});
+
+test('看開場時先抓長明城，再一包一包抓題庫；網路慢、斷線都不搶', async () => {
+  const all = packsOf() as unknown as Record<string, Pack>, was = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+  const on = (nav: object) => Object.defineProperty(globalThis, 'navigator', { configurable: true, value: nav });
+  const cover = coverOf({ shelf: {}, walk: {} } as Parameters<typeof coverOf>[0]);
+  let asked: string[] = [], busy = 0, most = 0;
+  const from = (bad = '') => packsFrom(async (id) => { asked.push(id); most = Math.max(most, ++busy); await Bun.sleep(1); busy--; if (id === bad) throw new Error('斷線'); return all[id]!; });
+  try {
+    on({ onLine: true }); from(); await cover.ahead();
+    expect([asked, most]).toEqual([['everlight', 'grade-3', 'grade-4'], 1]);
+    for (const nav of [{ connection: { effectiveType: '3g' } }, { connection: { saveData: true } }, { onLine: false }]) { asked = []; on(nav); from(); await cover.ahead(); expect(asked).toEqual([]); }
+    asked = []; on({ onLine: true }); from('everlight'); await cover.ahead(); expect(asked).toEqual(['everlight']);
+  } finally { packsFrom(null); if (was) Object.defineProperty(globalThis, 'navigator', was); }
 });

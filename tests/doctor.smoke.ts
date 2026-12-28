@@ -1,7 +1,7 @@
 /** 健康檢查（scripts/doctor.ts）與檢查面板（src/ui/peek.ts）：找得到錯、說得清楚，也不洩漏孩子的名字 */
 import { expect, test } from 'bun:test';
 import { faultOf, registered, wiring } from '../scripts/assets.ts';
-import { failures, print, stale } from '../scripts/doctor.ts';
+import { artTests, failures, print, stale } from '../scripts/doctor.ts';
 import { hide, plain, reportOf, wordsOf } from '../src/ui/peek.ts';
 
 test('檢查的輸出翻成白話：哪裡壞、檔名、怎麼修；超時不算遊戲壞', () => {
@@ -12,6 +12,9 @@ test('檢查的輸出翻成白話：哪裡壞、檔名、怎麼修；超時不�
   expect(found[1]).toMatchObject({ must: false, at: ['太久'] });
   expect(print(found)).toContain('怎麼修：');
   expect(print([])).toBe('');
+  // 美術夾的測試要寫出整個路徑，照著打得開
+  expect(failures('assets/map/rooms069/rooms.smoke.ts:\n(fail) 家具 [1ms]')[0]).toMatchObject({ must: true, at: ['assets/map/rooms069/rooms.smoke.ts'], fix: '執行 bun test ./assets/map/rooms069/rooms.smoke.ts 看細節' });
+  expect(artTests().length).toBeGreaterThan(90);
 });
 test('程式用到的檔案都在，自動清單和資料夾一致', () => {
   const { used, broken } = wiring();

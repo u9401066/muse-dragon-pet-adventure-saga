@@ -88,8 +88,8 @@ async function prepareLayer(src: string) {
   await image.decode?.();
 }
 
-/** onDone：看完或略過 */
-export function Opening({ onDone }: { onDone: () => void }) {
+/** onDone：看完或略過；onLoaded：最後一幕的圖也到了，網路空出來了 */
+export function Opening({ onDone, onLoaded }: { onDone: () => void; onLoaded?: () => void }) {
   const [still] = useState(reduced), calm = gentle();
   const [at, setAt] = useState(0), title = at >= SHOTS.length, shot = SHOTS[at];
   const [started, start] = useState({ at: -1, fallback: false }), waiting = !!shot && started.at !== at;
@@ -127,8 +127,9 @@ export function Opening({ onDone }: { onDone: () => void }) {
     if (!shot) { sound.play('naming'); return; }
     if (shot.id === 'egg' && still && !calm) sound.play('evolve');
     else if (at > 0) sound.play('page');
-    const next = SHOTS[at + 1];
-    if (next && !still && canWarm()) void Promise.allSettled([prepareLayer(next.image), prepareLayer(next.front)]);
+    // 只多準備下一幕；減少動態時不多抓，等最後一幕自己到
+    const last = SHOTS.at(-1), soon = still ? (shot === last ? shot : undefined) : SHOTS[at + 1];
+    if (soon && canWarm()) void Promise.all([prepareLayer(soon.image), prepareLayer(soon.front)]).then(() => { if (soon === last) onLoaded?.(); }, () => { /* 圖沒到就不搶，播到那一幕會自己再要 */ });
   }, [at, shot, still, calm, waiting]);
   return <section ref={root} className="opening" data-calm={calm || undefined} data-shot={shot?.id ?? 'title'}
     data-paused={hidden || waiting || undefined} role="dialog" aria-modal="true" aria-label="開場" data-back="hold">

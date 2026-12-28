@@ -3,7 +3,8 @@ import type Phaser from 'phaser';
 import type { Zone } from '../../../src/content/schema.ts';
 import { TILE } from '../../../src/engine/map.ts';
 
-import { atlas, ids, pieces as banks } from './banks.ts';
+import { fits } from '../traces/sheet.ts';
+import { atlas, heaps, ids, pieces as banks } from './banks.ts';
 import { sheet, keys, frame, foot } from '../town-life/atlas.ts';
 import { layout as pieces } from '../town-life/layout.ts';
 
@@ -27,6 +28,10 @@ function verge(scene: Phaser.Scene, zone: Zone) {
 
 export function dressBanks(scene: Phaser.Scene, zone: Zone) {
   const images = verge(scene, zone);
+  for (const { art, at: [x, y] } of heaps[zone.id] ?? []) {
+    const { scale, foot } = fits[art];
+    if (scene.textures.exists('trace-' + art)) images.push(scene.add.image(x * TILE, y * TILE, 'trace-' + art).setOrigin(.5, foot).setScale(scale).setDepth(y * TILE + 1));
+  }
   const settings = pieces[zone.id];
   if (!settings || !scene.textures.exists(sheet)) return images;
   const tex = scene.textures.get(sheet);

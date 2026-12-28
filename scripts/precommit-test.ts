@@ -29,7 +29,7 @@ const RULES: Rule[] = [
   { pattern: /^(assets\/(battle\/worn|map\/party|ref\/atelier)\/|src\/(ui\/(battle-art|world\/BattleScene)|content\/(gear|goods\/))|tests\/headwear)/, label: '頭盔穿戴', tests: ['./tests/headwear.smoke.ts'] },
   { pattern: /^(src\/(engine\/streets|content\/(maps|quests|traces)|ui\/world\/(board|backdrop|passers|ZoneScene))|assets\/map\/(streets|horizon)\/|scripts\/streets|tests\/streets)/, label: '街景的房屋與路人', tests: ['./tests/streets.smoke.ts'] },
   { pattern: /^(assets\/map\/aisles\/|scripts\/check-quests|src\/ui\/world\/ZoneScene|src\/engine\/map\.ts)/, label: '互動通道', tests: ['./assets/map/aisles/aisles.smoke.ts'] },
-  { pattern: /^(src\/ui\/[Oo]pening|assets\/opening\/|tests\/opening)/, label: '開場動畫', tests: ['./tests/opening.smoke.ts'] },
+  { pattern: /^(src\/ui\/([Oo]pening|cover|packs)|assets\/opening\/|tests\/opening)/, label: '開場動畫', tests: ['./tests/opening.smoke.ts'] },
   { pattern: /^src\/engine\//, label: '引擎', tests: ['./tests/engine.smoke.ts', './tests/engine.edge.ts', './tests/stats.smoke.ts', './tests/zone.smoke.ts', './tests/duel.smoke.ts', './tests/save.smoke.ts', './tests/quest.smoke.ts', './tests/trace.smoke.ts'] },
   { pattern: /^(src\/engine\/(mathgen|gen[.-])|tests\/(mathgen|figure-reader))/, label: '數學出題', tests: ['./tests/mathgen.smoke.ts'] },
   { pattern: /^(src\/engine\/(sciencegen|gen[.-])|tests\/(sciencegen|figure-reader))/, label: '自然出題', tests: ['./tests/sciencegen.smoke.ts'] },
@@ -71,7 +71,7 @@ const RULES: Rule[] = [
   { pattern: /^(src\/engine\/(retell|quest)|src\/content\/(schema|quests\/m7-(beds-and-boats|before-daybreak|open-granary|last-shift))|tests\/relive)/, label: '重演灰渡那一夜', tests: ['./tests/relive.smoke.ts'] },
   // 立盾平常幾顆星、紅牌子時幾顆，寫在這三個檔的句子裡；測試讀檔比對
   { pattern: /^src\/ui\/(first-tips|Campfire|Guide)/, label: '說到立盾的句子', tests: ['./tests/battle-words.smoke.ts'] },
-  { pattern: /^(src\/(content\/quests\/m3-ship-that-waits|engine\/retell|ui\/(Retelling|LookoutCall|LookoutSlip|StoryPanel|Coda|knight))|tests\/coda)/, label: '填回名字與望海鏡', tests: ['./tests/coda.smoke.ts'] },
+  { pattern: /^(src\/(engine\/(chart|closing|retell)|save\/(actions|schema|server|types)|ui\/(aims|content|realm|Retelling|LookoutCall|LookoutSlip|StoryPanel|Coda|knight)|content\/(schema|story\/ch-g0-|quests\/(m3-ship-that-waits|m7-(nine-oclock|last-shift|pick-up-the-pen))))|tests\/coda)/, label: '填回名字、望海鏡與尾聲', tests: ['./tests/coda.smoke.ts'] },
   // 新對手要先登記替身；出題、插圖與戰鬥畫面變動時，也要確認安心顯示照樣能用
   { pattern: /^(assets\/(gentle\/|foes\/gentle-|scenes\/|battle\/masters\/|runtime\/capacity\/battle)|src\/content\/(foes|story\/|quests\/|roads\/)|src\/engine\/(duel\.ts|hearts|regalia)|src\/ui\/(art|avatars|battle-art|battle\/|BattlePanel|content\.ts|world\/(foe-map|ZoneScene|BattleScene)))/, label: '安心顯示', tests: ['gentle', 'review', 'trials', 'world'].map((n) => `./assets/gentle/${n}.smoke.ts`) },
   { pattern: /^(assets\/(map\/(atlas|kingdom048|route-depth|town048|folk066)|maps\/station-fit|runtime\/paintPause)|src\/ui\/world|src\/content\/maps)[/.]/, label: '分段鋪地與鎮民巡路', tests: ['./assets/map/atlas/fogUpload.smoke.ts', './assets/map/atlas/mist-start.smoke.ts', './assets/map/kingdom048/ripples.smoke.ts', './assets/map/kingdom048/segments.smoke.ts', './assets/map/route-depth/steps.smoke.ts', './assets/map/town048/floor.smoke.ts', './assets/maps/station-fit/frame.smoke.ts', './assets/map/folk066/patrol.smoke.ts', './assets/map/town-life/layout.smoke.ts', './assets/items/checks/exploration.smoke.ts'] },
@@ -106,13 +106,21 @@ const RULES: Rule[] = [
   { pattern: /^daemon\//, label: 'daemon', tests: ['./tests/engine.smoke.ts'] },
   { pattern: /^(scripts\/(doctor|assets)|src\/ui\/([Pp]eek|main|App)|assets\/(runtime\/monitor|ref\/(scene-check071|art-review070))|tests\/doctor)/, label: '健康檢查與檢查面板', tests: ['./tests/doctor.smoke.ts', './assets/runtime/monitor.smoke.ts'] },
   { pattern: /^(scripts\/(publish-web|release|boot|build-demo|weight)|src\/ui\/(edition|Renewed|Outside|Sheets|useNotice|usePlay|packs|main-packs|Title)|src\/save\/(schema|types)|assets\/runtime\/steady|tests\/release)/, label: '開機與更新', tests: ['./tests/release.smoke.ts'] },
+  // 走完整部作品要十來秒，只在改到「碰到什麼會演哪一段」的程式時跑；臺詞怎麼改都不影響
+  { pattern: /^(src\/(engine\/(trigger|quest|retell|company)|ui\/aims)\.ts|tests\/trigger)/, label: '同一件事不演兩次', tests: ['./tests/trigger.smoke.ts'] },
+  { pattern: /^(src\/ui\/world\/(gait|walker)|assets\/map\/(party|folk066)\/|tests\/gait)/, label: '走路的步伐', tests: ['./tests/gait.smoke.ts'] },
+  { pattern: /^(src\/(engine\/plots|content\/(plots|maps\/))|scripts\/check-quests|tests\/plots)/, label: '種一塊地', tests: ['./tests/plots.smoke.ts'] },
+  { pattern: /^(src\/(engine\/(chart|closing|retell)|save\/(actions|schema|server|types)|ui\/(aims|content|realm)|content\/(schema|story\/ch-g0-|quests\/m7-(nine-oclock|last-shift|pick-up-the-pen)))|tests\/(chart|closing))/, label: '地圖任務與闔書', tests: ['./tests/chart.smoke.ts', './tests/closing.smoke.ts'] },
+  { pattern: /^(src\/(engine\/(hearts|breath|growth|reach|study|made|foe)|save\/(actions|schema|server|types)|ui\/content|content\/(hearts|catalog|foes))|dev-saves\/midgame|tests\/(hearts|study|reach))/, label: '星星、複習與各科程度', tests: ['./tests/hearts.smoke.ts', './tests/study.smoke.ts', './tests/reach.smoke.ts'] },
+  { pattern: /^(src\/(engine\/(folk|hands-core|map)|save\/(actions|types)|ui\/(aims|content)|content\/(folk\/|finds|shops|maps\/|schema))|tests\/(folk|finds))/, label: '順手幫忙與地上撿到的東西', tests: ['./tests/folk.smoke.ts', './tests/finds.smoke.ts'] },
   // 共用型別/schema 變更：受影響模組全部（仍不跑無關模組）
   { pattern: /^(package\.json|tsconfig\.json)$/, label: '共用設定', tests: ['./tests/engine.smoke.ts', './tests/save.smoke.ts'] },
 ];
 
+/** 最久的一支：型別查完以後，接在那一條線上跑，另一條線不必等它 */
+const LONG = './tests/trigger.smoke.ts';
 /** 還沒登記在哪條規則裡、只有改到測試本身才會跑的。只可以變少：登記好就從這裡拿掉 */
-const LOOSE = new Set(`bank chart check-quests closing company crest curriculum docs ferry-motion finds folk gait hearts layout notes
-  plots reach react road sky study trigger voice`.split(/\s+/));
+const LOOSE = new Set(`bank check-quests company crest curriculum docs ferry-motion layout notes react road sky voice`.split(/\s+/));
 /** tests/ 裡沒有登記的測試：沒有登記，改壞了也沒有人知道 */
 const listed = new Set(RULES.flatMap((r) => r.tests));
 const stray = readdirSync('tests').filter((f) => /\.(smoke|edge)\.ts$/.test(f) && LOOSE.has(f.split('.')[0]!) === listed.has(`./tests/${f}`));
@@ -239,10 +247,11 @@ if (failed.length) process.exit(1);
 //    增量 smoke + edge test：跟地區走的檢查只看受影響的地區。不必查型別時，測試檔分成兩份跑。
 const zones = zonesOf(files), types = files.some(typed);
 if (zones?.length) console.log(`[precommit] 跟地區走的檢查只看：${zones.join('、')}`);
+const long = types ? [LONG].filter((t) => tests.delete(t)) : [], env = { PRECOMMIT_ZONES: zones?.join(',') };
 await Promise.all([
-  types ? run('型別', ['bun', 'scripts/typecheck.ts'], true) : null,
+  types ? run('型別', ['bun', 'scripts/typecheck.ts'], true).then(() => (long.length ? run('走完全書', ['bun', 'test', '--timeout', '120000', ...long], true, env) : undefined)) : null,
   // 好幾個人同時用一臺電腦時，走遍全書的檢查會超過預設的 5 秒；放寬等候，檢查的內容不變
-  tests.size > 0 ? run('測試', ['bun', 'test', '--timeout', '120000', ...(types || tests.size < 4 ? [] : ['--parallel=2', '--no-isolate']), ...tests], false, { PRECOMMIT_ZONES: zones?.join(',') }) : null,
+  tests.size > 0 ? run('測試', ['bun', 'test', '--timeout', '120000', ...(types || tests.size < 4 ? [] : ['--parallel=2', '--no-isolate']), ...tests], false, env) : null,
 ]);
 
 // 3) 只重跑這次有改地圖、任務或痕跡的地區，不寫回資料。

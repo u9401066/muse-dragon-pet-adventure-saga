@@ -1,3 +1,5 @@
+import type { fits } from '../traces/sheet.ts';
+
 export const atlas = 'town-route-banks';
 export const ids = ['stone', 'fern', 'sheaf', 'fence', 'post', 'trap'] as const;
 // 以格為單位標腳底，寬度沿用 32 px/m。順著牆腳或岸邊，避開門前、寶箱和橋面。
@@ -32,4 +34,9 @@ export const pieces: Record<string, SetPiece[]> = {
     ['post', 11.36, 17.96, 27, true], ['trap', 16.39, 17.94, 32],
     ['post', 15.81, 17.96, 27],
   ],
+};
+/** 只看得見、不能調查的大東西，用 traces 的圖。at 是腳底中央，單位是格；cells 是圖蓋住的格子，要整片都是走不進去的山壁 */
+export const heaps: Record<string, { art: keyof typeof fits; at: readonly [number, number]; cells: readonly (readonly [number, number])[] }[]> = {
+  // 更早的廢石倒在封起來的舊坑口旁邊。坡腳那一堆是後來的，不在這裡（docs/canon-v5.md）
+  'seven-wells': [{ art: 'spoil-heap', at: [10.92, 3.96], cells: [[10, 3], [11, 3]] }],
 };

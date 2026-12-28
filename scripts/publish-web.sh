@@ -19,21 +19,23 @@ fi
 source_of() { git log -1 --format=%s "$1" | sed -n 's/.*來自 \([0-9a-f]*\).*/\1/p'; }
 
 index=$(mktemp -u); export GIT_INDEX_FILE="$index"; trap 'rm -f "$index"' EXIT
-# 某一版自己的程式與內容多留著：網頁還開著的人，才拿得到還沒下載的那一半。檔名都帶指紋，內容沒變的不佔空間
+# 某一版自己的程式、字型與內容多留著：網頁還開著的人，才拿得到還沒下載的那一半。檔名都帶指紋，內容沒變的不佔空間
 keep_from() {
   local files
-  files=$(git show "$1:release.json" 2>/dev/null | grep -oE '"(packs/)?[a-z0-9-]+\.(js|css|json)"' | tr -d '"' || true)
+  files=$(git show "$1:release.json" 2>/dev/null | grep -oE '"(packs/|img/)?[a-z0-9-]+\.(js|css|json|woff2|ttf)"' | tr -d '"' || true)
   # 0.6.17 以前沒有 release.json：程式從首頁找起，內容整個 packs 留著
   if [ -z "$files" ]; then
     files=$(git show "$1:index.html" | grep -oE '(game|part)-[a-z0-9]+\.(js|css)' || true)
     files="$files $(git show "$1:$(echo "$files" | grep -m1 '\.js$')" 2>/dev/null | grep -oE 'part-[a-z0-9]+\.js' | sort -u || true) $(git ls-tree --name-only "$1" packs/)"
   fi
+  # 0.7.0 以前的 release.json 沒有寫字型：整組留著，舊頁面走到才下載的章名、署名才不會變成別的字
+  echo "$files" | grep -q woff2 || files="$files $(git ls-tree --name-only "$1" img/ | grep -E '\.(woff2|ttf)$' || true)"
   local n=0 f blob
   for f in $files; do
     git ls-files --error-unmatch "$f" >/dev/null 2>&1 && continue
     blob=$(git rev-parse -q --verify "$1:$f") && git update-index --add --cacheinfo "100644,$blob,$f" && n=$((n + $(git cat-file -s "$blob"))) || true
   done
-  echo "多留 $1 的程式與內容，整站因此多 $((n / 1048576)) MB"
+  echo "多留 $1 的程式、字型與內容，整站因此多 $((n / 1048576)) MB"
 }
 # 主人 2026-12-27 定：整站大小上限 900 MB～1 GB，接近時先告訴主人，由主人決定怎麼處理
 send() {

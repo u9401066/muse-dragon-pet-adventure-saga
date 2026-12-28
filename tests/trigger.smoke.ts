@@ -48,12 +48,14 @@ function touch(zone: (typeof zones)[number], object: string, want: string): void
   const again = scriptAt(quests, zone, object, save.progress, zones);
   if (again === want) expect(save.progress.story[want]!.beat, `${key} 還在原地`).toBe(beat + 1);
   // 晚到的第二次「走完了」：進度不動
-  const before = save.progress.story[want]!, late = apply(save, { type: 'story', chapter: want, beat: beat + 1, at: null }, NOW, content);
+  // 只看這一份劇本的紀錄，不必每次把整本存檔都抄一遍
+  const before = save.progress.story[want]!, own: SaveData = { ...save, progress: { ...save.progress, story: { [want]: before } } }, late = apply(own, { type: 'story', chapter: want, beat: beat + 1, at: null }, NOW, content);
   if (!before.ending) expect(late.save.progress.story[want]!.beat).toBe(before.beat);
-  expect(apply(save, { type: 'story', chapter: want, beat, at: null }, NOW, content).refused, `${key} 倒退`).toBe('unknown');
+  expect(apply(own, { type: 'story', chapter: want, beat, at: null }, NOW, content).refused, `${key} 倒退`).toBe('unknown');
   // 結尾頁連點兩下：第二下不算數，經驗和銅幣也不會再給
-  if (before.ending) expect(apply(save, { type: 'ending', chapter: want, ending: before.ending }, NOW, content).refused, `${key} 完成兩次`).toBe('unknown');
+  if (before.ending) expect(apply(own, { type: 'ending', chapter: want, ending: before.ending }, NOW, content).refused, `${key} 完成兩次`).toBe('unknown');
   // 故事裡喚回名字的對手，鎮上那一隻也要跟著變
+  if (!foes.length) return;
   const objects = objectsOf(viewOf(zone, save.progress)), calm = calmedIn(objects, save.progress);
   for (const o of objects) if (o.foe && foes.includes(o.foe)) expect(calm, `${key} 的 ${o.id}`).toContain(o.id);
 }
