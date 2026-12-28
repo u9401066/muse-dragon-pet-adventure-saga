@@ -1,7 +1,7 @@
 import { fieldAt } from './exploration.ts';
 import { sun } from '../../../assets/map/daylight/sun.ts';
 import { seasonalTile } from './hinterland.ts';
-import { hold } from './link.ts';
+import { brow, covers as panels, hold, jots } from './link.ts';
 import { Tides } from './tides.ts';
 import { trackKingdom } from '../../../assets/runtime/monitor.ts';
 import { outlook } from './ridgeline.ts';
@@ -39,7 +39,7 @@ import { footShade } from './walker.ts';
 type Image = Phaser.GameObjects.Image;
 const S = SCALE;
 export type { Mark, Tale } from './survey.ts';
-interface Landmark { court?: ReturnType<typeof terrace>; parts: Phaser.GameObjects.GameObject[]; img: Image; shade?: Image; name?: Phaser.GameObjects.Text; rise: number }
+interface Landmark { court?: ReturnType<typeof terrace>; parts: Phaser.GameObjects.GameObject[]; img: Image; shade?: Image; name?: Phaser.GameObjects.Text; rise: number; /** 地名為了讓開孩子移了多少、讓開了沒有 */ shift?: number; aside?: boolean; /** 地名最高可以寫到畫面的哪裡 */ floor?: number | undefined }
 
 // 在長明城先解碼城門。首次使用或換鎮即放手，沿用地標原有的貼圖回收。
 let outside: { image?: HTMLImageElement; pending: Promise<HTMLImageElement | null> } | undefined;
@@ -63,6 +63,18 @@ function covers({ hero, guide, dragon }: Party, name: Phaser.GameObjects.Text, t
   const hit = (who: Phaser.GameObjects.Image, [half, tall]: readonly [number, number]) => who.visible && who.alpha > 0.1 && Math.abs(name.x - who.x) < name.displayWidth / 2 + half + margin
     && who.y + 3 + margin > top && who.y - tall - margin < top + name.displayHeight;
   return hit(hero, BODY.hero) || hit(guide, BODY.guide) || hit(dragon, dragon.texture.key.startsWith('juvenile') ? BODY.juvenile : BODY.dragon);
+}
+
+/** 地名最高可以寫到畫面的哪裡：任務牌、座標和小天空的下面。left、right 是這個地名在畫面上占的左右，都從左上角算幾像素。
+ * 還差二十幾像素就開始往下讓，碰到時已經讓開；左右走的時候才不會忽然跳下去 */
+export function ceiling(left: number, right: number, top: number, boxes: Iterable<{ left: number; right: number; top: number; bottom: number }>): number {
+  let y = top;
+  for (const b of boxes) {
+    const over = (Math.min(right - b.left, b.right - left) + 24) / 28;
+    // 只看掛在最上面那一帶的。畫面下面的提示和按鈕不算
+    if (over > 0 && b.top < top + 48 && b.bottom > top) y = Math.max(y, top + (b.bottom - top) * smooth(Math.min(1, over)));
+  }
+  return y;
 }
 
 export class Country {
@@ -376,12 +388,15 @@ export class Country {
   }
   /** 站到樹或屋子後面，輪廓也要看得見的，除了隊伍還有誰 */
   watch = (body: Phaser.GameObjects.Image, reach: number): (() => void) => this.sight.watch(body, reach);
+  /** 眼前立著的樹和岩石 */
+  feet = (): Image[] => { const v = this.scene.cameras.main.worldView; return [...this.groves.values()].flatMap((g) => g.images.filter((i) => i.depth > 0 && i.visible && i.displayWidth > 34 && Math.abs(i.x - v.centerX) < v.width / 2 + 60 && i.y > v.y && i.y < v.bottom + 40)); };
   /** 樹梢隨風輕擺；遮擋只淡化在人物輪廓內 */
   /** halted：在時間停住的地方待了多久。樹從停住的那一刻接著晃。gust：強風，0 到 1，樹晃得大。rough：下雪或大風，鳥躲起來 */
   update(time: number, party: Party, halted = 0, gust = 0, rough = false): void {
     this.edge.step(this.plant, this.draft.start, this.resumeTile);
     const cam = this.scene.cameras.main, view = cam.worldView;
     this.tides.update(time,view);
+    const px = cam.zoom / this.density, boxes = [...jots.values(), ...panels.values()], ease = Math.min(1, this.scene.game.loop.delta / 160);
     for (const [f, item] of this.built) {
       const { img, name } = item;
       if (item.rise < 1) {
@@ -396,8 +411,17 @@ export class Country {
         name.x = pos.x; name.setAlpha(pos.alpha * img.alpha);
       } else name.setAlpha(img.alpha);
       // 城牆延伸到畫外時仍可讀出地名，標在門楣上方，不貼著螢幕滑動。
-      const home = f.key === 'relief-castle' ? f.y - 164 : nameTop(f, img);
-      name.y = !covers(party, name, home, name.y === home ? 0 : 6) ? home : f.gate ? home - 96 : f.y - img.displayHeight - name.displayHeight;
+      const home = f.key === 'relief-castle' ? f.y - 164 : nameTop(f, img), tall = name.displayHeight;
+      item.aside = covers(party, name, home, item.aside ? 6 : 0);
+      const to = !item.aside ? 0 : f.gate ? -96 : f.y - img.displayHeight - tall - home;
+      item.shift = item.shift === undefined || this.still ? to : item.shift + (to - item.shift) * ease;
+      // 屋頂走到任務牌、座標、小天空後面時，地名停在它們下面，等屋子也走過去了再淡掉
+      const at = (name.x - view.x) * px, half = name.displayWidth * px / 2, floor = ceiling(at - half, at + half, brow.height, boxes);
+      // 剛進地圖的頭幾格，鏡頭還沒移到孩子身上，鎮還在畫面外，量到的不算；進了畫面直接到位，之後才慢慢移
+      item.floor = Math.abs(f.x - view.centerX) > (view.width + img.displayWidth) / 2 ? undefined : item.floor === undefined ? floor : item.floor + (floor - item.floor) * ease;
+      const y = home + item.shift, push = view.y + ((item.floor ?? floor) + 3) / px - y;
+      name.y = y + Math.max(0, push);
+      if (push > 0) name.setAlpha(name.alpha * (1 - smooth(Math.max(0, Math.min(1, (push - Math.max(16, f.y - 58 - tall - home)) / 44)))));
     }
     // 與遠景共用同一條霧帶。樹根進入天際時，樹石、鳥獸、腳影和投影一同退到山後。
     const veil=outlook(view.centerX/S,view.centerY/S).weight;

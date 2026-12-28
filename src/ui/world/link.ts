@@ -65,16 +65,21 @@ export const deck = { height: 66 };
 /** 上面任務列的底邊離畫面頂多遠（含手機上緣的安全區）；躲在它後面的不算看得到 */
 export const brow = { height: 72 };
 /** 浮在地圖上的小東西（小天空、提示字）蓋住哪一塊，從畫面左上角算幾像素；躲在它後面的也不算看得到 */
-export const covers = new Map<Element, { left: number; right: number; top: number; bottom: number }>();
+export interface Patch { left: number; right: number; top: number; bottom: number }
+export const covers = new Map<Element, Patch>();
+/** 直接印在地圖上的字（座標、已存檔）。沒有底色，擋不住人，只有地名要讓開 */
+export const jots = new Map<Element, Patch>();
 /** 放在那個東西的 ref 上：量好、跟著變大變小，拿掉就忘掉 */
-export function covering(el: HTMLElement | null): (() => void) | undefined {
+export const covering = (el: HTMLElement | null) => gauge(el, covers);
+export const jotting = (el: HTMLElement | null) => gauge(el, jots);
+function gauge(el: HTMLElement | null, into: Map<Element, Patch>): (() => void) | undefined {
   const phone = el?.closest('.phone');
   if (!el || !phone) return;
-  const tell = () => { const { left, right, top, bottom } = el.getBoundingClientRect(), o = phone.getBoundingClientRect(); covers.set(el, { left: left - o.left, right: right - o.left, top: top - o.top, bottom: bottom - o.top }); };
+  const tell = () => { const { left, right, top, bottom } = el.getBoundingClientRect(), o = phone.getBoundingClientRect(); into.set(el, { left: left - o.left, right: right - o.left, top: top - o.top, bottom: bottom - o.top }); };
   const watch = new ResizeObserver(tell);
   // 掛在哪裡，那裡變高變寬就會跟著移動
   tell(); for (const at of [el, el.offsetParent]) if (at) watch.observe(at);
-  return () => { watch.disconnect(); covers.delete(el); };
+  return () => { watch.disconnect(); into.delete(el); };
 }
 /** 行動按鈕、它和底部列的空隙，再加上主角腳下的光環 */
 export const ABOVE_DECK = 84;

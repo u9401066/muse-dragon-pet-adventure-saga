@@ -33,8 +33,9 @@ void main () {
   }
   dark = mix(1.0, max(dark, 0.1), uNight);
   glow = glow / (1.0 + 0.55 * glow) * uNight;
+  // 燈光只加亮。透明度是 0 的點會被引擎丟掉，留一點點，光暈的邊才不會變成方塊（clouds.ts 同一個道理）
   float grain = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
-  gl_FragColor = vec4(sky.rgb * dark + vec3(0.27, 0.135, 0.035) * glow + grain / 255.0, sky.a * dark);
+  gl_FragColor = vec4(sky.rgb * dark + vec3(0.27, 0.135, 0.035) * glow + grain / 255.0, max(sky.a * dark, min(glow, 0.012)));
 }`;
 
 export class NightLight {

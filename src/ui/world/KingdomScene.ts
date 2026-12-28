@@ -5,7 +5,7 @@ import { sheet as watchSheet } from '../../../assets/map/watch050/layout.ts';
 import { terraceUrl } from '../../../assets/map/watch050/terrace.ts';
 import { canopy, sweep } from '../../../assets/maps/turns/window.ts';
 import { Framed, RiverLayer } from './rain.ts';
-import { gustOf, LAYER, Skies, type Spot } from './skies.ts';
+import { gustOf, LAYER, Skies, type Look, type Spot } from './skies.ts';
 import { hillAt } from './town-sky.ts';
 import { sun } from '../../../assets/map/daylight/sun.ts';
 import { skyAt } from '../../../assets/map/daylight/weather.ts';
@@ -24,6 +24,7 @@ import { Ferry } from './ferry.ts';
 import { Halo } from './halo.ts';
 import { Clouds } from './fx/clouds.ts';
 import { pace } from './fx/level.ts';
+import { Motes } from './fx/motes.ts';
 import Phaser from 'phaser';
 import { Trail as GroundTrail } from '../../../assets/map/atlas/Trail.ts';
 import { Outdoors } from '../../../assets/map/daylight/outdoors.ts';
@@ -141,6 +142,7 @@ export class KingdomScene extends Phaser.Scene {
   /** 飛絮上次畫到哪一刻、哪一塊 */
   private aired = 0;
   private framed = new Framed();
+  private motes = new Motes();
   private river!: RiverLayer;
   private ripples = new Ripples();
   private terrainAudio = new TerrainAudio();
@@ -336,9 +338,12 @@ export class KingdomScene extends Phaser.Scene {
     const ground = realm.ground(p.x, p.y), sea = ground === 'b';
     this.ferry.moveTo(p.x * S, p.y * S, dt, hold.on, sea, time);
     this.compose(false);
+    const shore = this.shoreAt(p.x, p.y), { sea: clouds } = this.skies;
+    // 雲海真的畫出來了才調淡
+    this.daylight.veil = 1 - .9 * clouds * (1 - Math.max(0, Math.min(1, (this.daylight.light.night - .45) / .5)));
     this.daylight.update(delta, this.party, hold.on);
     this.ridges(dt,hold.on);
-    this.clouds?.update(dt, hold.on || sky.still, this.daylight.light);
+    this.clouds?.update(dt, hold.on || sky.still, this.daylight.light, Math.min(1, sky.fog * 1.25), clouds);
     this.groundTrail?.update(this.party.x, this.party.y, ground, dt);
     if (!sea && (this.stepped += went * S) > CYCLE.hero / 2) { this.stepped %= CYCLE.hero / 2; emit('step', onBridge(realm,p.x*S,p.y*S)?.gate.material ?? (ground === '=' ? 'stone' : 'grass')); }
     if (sea) this.stepped = 0;
@@ -352,7 +357,7 @@ export class KingdomScene extends Phaser.Scene {
       marker.halo.update(a * S, b * S, b * S - 40, state === 2, state > 0, time);
     }
     this.country.update(time, this.party, this.halted, gust, sky.snow > .05 || gust > 0);
-    this.skies.update(sky, time, past, hold.on || document.hidden, { eye: { x: this.party.x, y: this.party.y - this.country.relief.lift(this.party.x, this.party.y) }, spots: this.clearings, hill: hillAt(p.x, p.y), height: HEIGHT, leafy: !sea, paper: this.blank.image, zoom: this.wide });
+    this.skies.update(sky, time, past, hold.on || document.hidden, { eye: { x: this.party.x, y: this.party.y - this.country.relief.lift(this.party.x, this.party.y) }, spots: this.clearings, hill: hillAt(p.x, p.y), height: HEIGHT, shore, leafy: !sea, paper: this.blank.image, zoom: this.wide });
     this.blank.wipe(this.party.x, this.party.y, 11 * S * (1 + boots.sight));
     // 讀故事時停在原來那一刻；手機轉向了，照新的範圍補畫
     const moved = this.framed.moved(this.cameras.main.worldView);
@@ -378,6 +383,19 @@ export class KingdomScene extends Phaser.Scene {
     emit('fps', this.game.loop.actualFps); pace(this.game.loop.actualFps);
   }
 
+  /** 雲海小屋一帶起霧時，看到的是腳下的雲。路和屋前露出雲面 */
+  private shoreAt(x: number, y: number): Look['shore'] {
+    const { realm } = this.d, hut = realm.stations.find((s) => s.id === 'cloud-sea-hut'), k = hut ? Math.max(0, Math.min(1, (13 - Math.hypot(hut.at[0] - x, hut.at[1] - y)) / 3)) : 0;
+    return k ? { k, unit: S, at: this.dry, feet: this.country.feet } : undefined;
+  }
+  private dry = (x: number, y: number): number => {
+    let wet = Math.max(0, Math.min(1, (this.d.realm.verge(x, y, 3) - .2) / 1.7));
+    for (const f of this.country.plan.fixtures) {
+      const wide = f.gate?.width ?? f.width ?? 0;
+      if (wide > 120) wet = Math.min(wet, Math.max(0, Math.hypot((x * S - f.x) / (wide * .5), (y * S - f.y - 8) / 58) - .75));
+    }
+    return 1 - wet;
+  };
   /** 霧要讓開的地方：失名者、眼前的門口和見聞 */
   private clearings = (): Spot[] => {
     const out: Spot[] = this.herd?.spots() ?? [];
@@ -385,7 +403,7 @@ export class KingdomScene extends Phaser.Scene {
     return out;
   };
 
-  /** 水面的短波與空中的飛絮：以世界座標取樣，鏡頭移動時不會跟著跑 */
+  /** 水面的短波與空中的飛絮。短波以世界座標取樣，飛絮扣掉鏡頭走的，都留在地上，不會跟著鏡頭跑 */
   private breathe(time: number): void {
     const view = this.cameras.main.worldView, { realm, still } = this.d, t = still ? 0 : time / 1000;
     // 減少動態時只在巡查圖塊時補上靜態水色，不讓浪、雨絲或飛絮移動。
@@ -399,13 +417,6 @@ export class KingdomScene extends Phaser.Scene {
       if (!still && !this.sky.still) spray(g,realm,view,t);
     }
     if (still) return;
-    const a = this.air.clear();
-    if (this.sky.rain > .01 || this.sky.snow > .01) return;
-    const fly = t - this.halted / 1000;
-    const [color, wind, fall, size] = AIR[this.biome]!, W = view.width + 20, H = view.height + 20, wrap = (v: number, from: number, len: number) => v - Math.floor((v - from) / len) * len;
-    for (let i = 0; i < 26; i++) {
-      const p = sample(i, 3, 9) * 100, deep = 0.6 + sample(i, 3, 11) * 0.7, x = wrap(sample(i, 3, 41) * 4423 + deep * fly * wind + Math.sin(fly + p) * 10, view.x - 10, W), y = wrap(sample(i, 3, 72) * 3523 + deep * fly * fall + Math.cos(p + fly * 0.7) * 6, view.y - 10, H);
-      a.fillStyle(color, 0.5 + 0.3 * Math.sin(p + fly * 1.8)).fillCircle(x, y, size * deep);
-    }
+    this.motes.draw(this.air.clear(), view, t - this.halted / 1000, AIR[this.biome]!, this.sky.rain <= .01 && this.sky.snow <= .01);
   }
 }

@@ -27,6 +27,7 @@ import { StreetMotion } from '../../../assets/map/millstone/motion.ts';
 import { BED, NORTH, SIDE, SOUTH, outskirts, outcrop } from '../../../assets/map/horizon/terrain.ts';
 import { mountVista, paintVista } from '../../../assets/map/horizon/vista.ts';
 import { Outdoors } from '../../../assets/map/daylight/outdoors.ts';
+import { frosted, frosty, powder } from '../../../assets/map/verge/frost.ts';
 import { mountRoom } from '../../../assets/map/verge/room.ts';
 import { stepPin } from '../../../assets/map/verge/sizing.ts';
 import { SIGHT } from '../../engine/chart.ts';
@@ -61,6 +62,7 @@ import { restPose } from '../../../assets/map/folk066/routine.ts';
 import { sun } from '../../../assets/map/daylight/sun.ts';
 import { requestWalk, standingView } from '../../../assets/map/folk066/originals.ts';
 import { loadImage } from './figures.ts';
+import { foeOf } from './foe-map.ts';
 import { pace } from './fx/level.ts';
 import { TownWater } from './fx/water.ts';
 import type { Spot } from './skies.ts';
@@ -96,6 +98,8 @@ const TREES = ['oak', 'oak', 'pine', 'oak', 'birch', 'oak', 'pine'] as const;
 /** 上方提示列佔去的高度，與下方底部列加行動按鈕佔去的高度 */
 const HUD_TOP = 74, below = () => deck.height + ABOVE_DECK;
 const COOL = Phaser.Display.Color.ValueToColor(0xc3cddd), WARM = Phaser.Display.Color.ValueToColor(0xffefd2);
+/** 積了雪的城，暖色染在雪上會像沙地。雪和樹石染淡藍，房子和人只留一點暖 */
+const CLEAR = Phaser.Display.Color.ValueToColor(0xe4edff), MILD = Phaser.Display.Color.ValueToColor(0xfff7ea);
 
 export class ZoneScene extends Phaser.Scene {
   private d!: ZoneInit;
@@ -127,6 +131,8 @@ export class ZoneScene extends Phaser.Scene {
   private sight: Phaser.GameObjects.Image[] = [];
   private gates: Gate[] = [];
   private tinted: (Phaser.GameObjects.Image)[] = [];
+  /** 地面、樹和岩石。積了雪時和房子、人染不同的顏色 */
+  private wintry: Phaser.GameObjects.Image[] = [];
   private chests = new Map<string, Phaser.GameObjects.Image>();
   /** 每個物件的立牌，碰到時才找得到是哪一張 */
   private bodies = new Map<string, Phaser.GameObjects.Image>();
@@ -200,6 +206,7 @@ export class ZoneScene extends Phaser.Scene {
     const { scale } = outskirts(zone);
     // 半路停下來的不能接著用，會疊上兩層
     slabs.done = '畫到一半';
+    yield* powder(zone, this.textures, zone.objects.flatMap((o) => (o.kind === 'building' ? this.shell(zone, o).replace(/-lit$/, '') : [])));
     for (const [i, board] of slabs.boards.entries()) {
       finishFloor(board, zone, null, BED, this.textures, SIDE, scale); yield;
       flush(board.sheets[0]!); yield;
@@ -234,14 +241,14 @@ export class ZoneScene extends Phaser.Scene {
       if (!slabs.done) for (const _ of this.finish(slabs, map)) { /* 沒有先備好，只好現在一次做完 */ }
       keys.forEach((k, i) => this.props.make(k, () => slabs.boards[i]!.sheets[0]!));
     }
-    parts.forEach((p, i) => this.tinted.push(this.add.image(p.x / scale - SIDE * TILE, p.y / scale - BED * TILE, keys[i]!).setOrigin(0).setScale(1 / scale).setDepth(-10)));
+    parts.forEach((p, i) => this.wintry.push(this.add.image(p.x / scale - SIDE * TILE, p.y / scale - BED * TILE, keys[i]!).setOrigin(0).setScale(1 / scale).setDepth(-10)));
   }
 
   create(data: ZoneInit): void {
     const room = data.room ?? null;
     this.inspection.clear();
     this.d = data; this.map = room ? roomZone(data.zone, room) : data.zone;
-    this.residents = []; this.actors = []; this.covers = []; this.tinted = []; this.chests.clear(); this.bodies.clear(); this.near = null; this.marks = []; this.halos = []; this.sills = []; this.blank = null; this.lamp = null; this.torch = null; this.busy = false; this.passing = false; this.tick = 0; this.scent = null; this.sniff = null;
+    this.residents = []; this.actors = []; this.covers = []; this.tinted = []; this.wintry = []; this.chests.clear(); this.bodies.clear(); this.near = null; this.marks = []; this.halos = []; this.sills = []; this.blank = null; this.lamp = null; this.torch = null; this.busy = false; this.passing = false; this.tick = 0; this.scent = null; this.sniff = null;
     this.sight.length = 0;
     this.props ??= new Props(this.textures);
     // 先備好的那一份只給這一次用。備好以後鎮上又變了（剛交了任務），就整份重做
@@ -263,7 +270,7 @@ export class ZoneScene extends Phaser.Scene {
     else this.lawn(map);
     this.motion = room || data.still ? null : new StreetMotion(this, map);
     this.water = room || data.still ? null : TownWater.make(this, map);
-    this.sky = room ? null : new TownSky(this, data.gate, data.still, map.id !== 'evening-bell');
+    this.sky = room ? null : new TownSky(this, data.gate, data.still, map.id !== 'evening-bell', map.ground === 'snow');
     this.sunShadows = !room && pieces[map.id] ? new Shadows(this, () => this.daylight!.light) : null;
     if (this.sunShadows) for (const item of dressBanks(this, map)) {
       this.tinted.push(item);
@@ -272,7 +279,7 @@ export class ZoneScene extends Phaser.Scene {
     if (!room) {
       this.tinted.push(...mountHarbor(this, map, data.still, data.restored, lights.windows));
       this.wilds();
-      this.flues = raise(this, map, props, (key, x, y, scale, foot, flat) => { if (!flat) return this.stand(key, x, y, scale, foot, 8); const img = this.add.image(x, y, key).setOrigin(0.5, foot).setScale(scale); this.tinted.push(img); return img; });
+      this.flues = raise(this, map, props, (key, x, y, scale, foot, flat) => { if (!flat) return this.stand(key, x, y, scale, foot, 8); const img = this.add.image(x, y, key).setOrigin(0.5, foot).setScale(scale); this.wintry.push(img); return img; });
       // 城區不立燈柱：三盞燈都在老碼頭
       if (!map.ward) this.light(data.zone.lamp, lights);
     }
@@ -384,7 +391,9 @@ export class ZoneScene extends Phaser.Scene {
       if (t !== '#' && t !== 'T') continue;
       const shape = outcrop(map, c, r);
       if (shape && this.textures.exists('town-' + shape.id)) {
-        const key = 'town-' + shape.id, source = this.textures.get(key).getSourceImage();
+        const plain = 'town-' + shape.id, source = this.textures.get(plain).getSourceImage() as HTMLImageElement;
+        // 積了雪的城，樹石也積著雪
+        const key = map.ground === 'snow' && frosty(map.id, shape.id) ? this.props.make(plain + '~frost', () => frosted(source)) : plain;
         this.stand(key, shape.x, shape.y, shape.width/source.width, .96, front.has(`${c},${r}`) ? Math.max(6, shape.y - (r + 1) * TILE + 14) : 6, true).setFlipX(shape.flip);
         continue;
       }
@@ -397,7 +406,7 @@ export class ZoneScene extends Phaser.Scene {
     const img = this.add.image(x, y, key).setOrigin(0.5, foot).setScale(scale).setDepth(y - under), w = img.displayWidth, h = img.displayHeight;
     if (!wild && h >= 38) this.sunShadows?.track(img, under === 8 ? 'house' : h > 80 ? 'tree' : 'verge');
     if (h > 90 || wild || (!this.d.room && under > 0 && h > 48)) this.covers.push({ img, l: x - w / 2 + 14, r: x + w / 2 - 14, t: y - h * foot + 16, b: y - under, hide: false, faded: wild ? .18 : .38 });
-    this.tinted.push(img);
+    (wild ? this.wintry : this.tinted).push(img);
     return img;
   }
   /** 任務留下的小東西疊在這個物件上；還沒看過的閃著光 */
@@ -405,7 +414,17 @@ export class ZoneScene extends Phaser.Scene {
     const [w, h] = o.size ?? [1, 1], bottom = (o.at[1] + h) * TILE, big = o.kind === 'building';
     for (const t of o.left ?? []) {
       if (!t.sprite) continue;
-      const look = this.props.look(settle(artOf(t))), x = ((t.at?.[0] ?? o.at[0]) + 0.5) * TILE, y = big ? bottom + 2 : bottom - 18;
+      const x = ((t.at?.[0] ?? o.at[0]) + 0.5) * TILE, y = big ? bottom + 2 : bottom - 18, was = foeOf(t.sprite);
+      // 失名者沒有登記成立牌的圖，和自己站一格時一樣，照牠真正的身高縮小
+      if (was) {
+        const img = this.add.image(x, y, mapBody(this.textures, was.foe.id, was.pose)).setOrigin(.5, .95).setScale(.13).setDepth(bottom + (big ? 1 : .2));
+        mapFigure(img, was.foe.id, this.d.zone.id, was.foe.height, was.pose);
+        this.tinted.push(img);
+        continue;
+      }
+      const look = this.props.look(settle(artOf(t)));
+      // 圖還沒畫好就先不擺，不然會是一塊綠框黑底；走過去一樣讀得到字
+      if (!this.textures.exists(look.key)) continue;
       // 靠牆擺在建築前面；疊在桌上、櫃上的縮小一點，才看得見底下的東西
       const img = this.add.image(x, y, look.key).setOrigin(0.5, look.foot).setScale(look.scale).setDepth(bottom + (big ? 1 : 0.2)), room = TILE * (big ? 1 : 0.72);
       if (img.displayWidth > room) img.setScale(look.scale * room / img.displayWidth);
@@ -425,6 +444,11 @@ export class ZoneScene extends Phaser.Scene {
     if (this.d.restored && lit.spots.fire) { const [dx, up, rad] = lit.spots.fire; lights.fires.push([x + dx, y - up, rad]); }
   }
 
+  /** 街上這棟房子用哪張圖 */
+  private shell(zone: Zone, o: ZoneObject): string {
+    const facade = towns[zone.id]?.houses[o.id];
+    return facade && this.textures.exists('town-' + facade) ? 'town-' + facade : detailOf(o, this.d?.completed) ?? spriteOf(o);
+  }
   private place(o: ZoneObject, lights: Lights): void {
     const [w, h] = o.size ?? [1, 1], x = (o.at[0] + w / 2) * TILE, y = (o.at[1] + h) * TILE;
     const stand = stands[o.id], behind = 'detail-' + o.id;
@@ -434,16 +458,15 @@ export class ZoneScene extends Phaser.Scene {
     }
     if (o.kind === 'foe' || o.kind === 'npc') { this.cast(o, x, y); return; }
     // 站在路邊當線索的失名者（守彎道的石像鬼）：用戰鬥原圖，照牠真正的身高縮小
-    const was = /^(.+)-(?:blank|restored)$/.exec(o.sprite), foe = was && foes.find((f) => f.id === was[1]);
+    const was = foeOf(o.sprite), foe = was?.foe;
     if (foe && !this.textures.exists(detailOf(o, this.d.completed) ?? '')) {
-      const pose = o.sprite.endsWith('blank') ? 'blank' : 'restored';
+      const { pose } = was;
       const img = this.stand(mapBody(this.textures, foe.id, pose), x, y - 3, 0.13, 0.95, 0);
       mapFigure(img, foe.id, this.d.zone.id, o.height ?? foe.height, pose);
       return;
     }
-    const facade = !this.d.room && o.kind === 'building' && towns[this.map.id]?.houses[o.id];
-    const key = facade && this.textures.exists('town-'+facade) ? 'town-'+facade : o.kind === 'chest' && this.d.opened.includes(o.id) ? openedKey(o.id) : detailOf(o, this.d.completed) ?? spriteOf(o);
-    const look = this.props.look(key.startsWith('detail-') && !this.textures.exists(key) ? o.sprite : key, o.wall), big = o.kind === 'building';
+    const big = o.kind === 'building', key = o.kind === 'chest' && this.d.opened.includes(o.id) ? openedKey(o.id) : big && !this.d.room ? this.shell(this.map, o) : detailOf(o, this.d.completed) ?? spriteOf(o);
+    const look = this.props.look(key.startsWith('detail-') && !this.textures.exists(key) ? o.sprite : key, o.wall, big && !this.d.room && this.map.ground === 'snow');
     const img = this.stand(look.key, x, y + (big ? 2 : -3), look.scale, look.foot, big ? 8 : 0), { windows, chimney, fire } = look.spots;
     const shed = big && !this.d.room ? raiseRoof(this, img) : undefined;
     if (shed) {
@@ -451,7 +474,7 @@ export class ZoneScene extends Phaser.Scene {
       const cover = this.covers.find((c) => c.img === img);
       if (cover) { cover.img = shed.roof; cover.b = shed.edge + TILE * 0.8; }
     }
-    if (foe) mapFigure(img, foe.id, this.d.zone.id, o.height ?? foe.height, o.sprite.endsWith('blank') ? 'blank' : 'restored', true);
+    if (foe) mapFigure(img, foe.id, this.d.zone.id, o.height ?? foe.height, was!.pose, true);
     if (!big && !this.d.room) this.sight.push(img);
     if (!o.buried && !foe) contact(img,big,!!this.d.room);
     if (key === 'town-mill') this.motion?.mill(this, this.props, img);
@@ -536,8 +559,9 @@ export class ZoneScene extends Phaser.Scene {
 
   /** 晨昏色調：0 清冷，1 溫暖。直接染在圖上，不多蓋一層 */
   private tone(k: number): void {
-    const c = Phaser.Display.Color.Interpolate.ColorWithColor(COOL, WARM, 100, k * 100), tint = Phaser.Display.Color.GetColor(c.r, c.g, c.b);
+    const snow = this.map.ground === 'snow', mix = (to: Phaser.Display.Color) => { const c = Phaser.Display.Color.Interpolate.ColorWithColor(COOL, to, 100, k * 100); return Phaser.Display.Color.GetColor(c.r, c.g, c.b); }, tint = mix(snow ? MILD : WARM), cold = snow ? mix(CLEAR) : tint;
     for (const i of this.tinted) i.setTint(tint);
+    for (const i of this.wintry) i.setTint(cold);
     this.localLight?.tone(tint);
     this.passers?.tone(tint);
   }
@@ -647,7 +671,7 @@ export class ZoneScene extends Phaser.Scene {
     this.clearAir?.();
     this.lighting = key;
     this.clearAir = collect(this, () => {
-      this.air = new Air(this, this.d.still, this.d.restored, !!this.d.room, stop ? { ...lights, chimneys: [...lights.chimneys, ...this.flues] } : lights, this.gates, w, h, stop);
+      this.air = new Air(this, this.d.still, this.d.restored, !!this.d.room, stop ? { ...lights, chimneys: [...lights.chimneys, ...this.flues] } : lights, this.gates, w, h, stop, this.map.ground === 'snow');
     });
   }
 

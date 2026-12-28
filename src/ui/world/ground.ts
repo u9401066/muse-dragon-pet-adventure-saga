@@ -88,7 +88,8 @@ export function* groundLayers<S extends Sheetlike>(zone: Zone, rows: number, sca
     g.fillStyle = texture(g,tiles(snowy ? 'snow' : 'grass'),1.76,1.36);
     g.fillRect(0,0,W,H);
     for (let i=0;i<60;i++) ink.blot(ink.rnd(0,W),ink.rnd(0,H),ink.rnd(65,160),snowy ? '#9fb0c4' : i%2 ? '#647339' : '#cdbf7f',ink.rnd(.08,.2));
-    if (kinds.has('rock')) cover(g,cols,rows,is('rock'),'#85795f',4,9,'#3a2817aa',7);
+    // 雪蓋住岩石格，不另外鋪色，不然格子邊會有一條直的色差線
+    if (kinds.has('rock') && !snowy) cover(g,cols,rows,is('rock'),'#85795f',4,9,'#3a2817aa',7);
     if (kinds.has('water')) {
       const wet = is('water');
       if (zone.water==='mist') cover(g,cols,rows,wet,'#d1dce5',1,7,'#75899bb8',6);
@@ -121,7 +122,7 @@ export function* groundLayers<S extends Sheetlike>(zone: Zone, rows: number, sca
       deck(g,zone,rows,cell,tiles('plank'));
     }
     // 建築與樹在地上的影子：光從左上來
-    const shadow = (x: number, y: number, rx: number, ry: number, a: number) => { g.save(); g.translate(x, y); g.scale(1, ry / rx); ink.blot(0, 0, rx, '#2a2410', a); g.restore(); };
+    const shadow = (x: number, y: number, rx: number, ry: number, a: number) => { g.save(); g.translate(x, y); g.scale(1, ry / rx); ink.blot(0, 0, rx, snowy ? '#4d6188' : '#2a2410', snowy ? a * .38 : a); g.restore(); };
     for (const o of zone.objects) if (o.kind === 'building') { const [w, h] = o.size ?? [1, 1]; shadow((o.at[0] + w / 2) * T + 14, (o.at[1] + h) * T - 4, w * T * 0.66, 34, 0.5); shadow((o.at[0] + w) * T + 8, (o.at[1] + h) * T - 18, 40, 42, 0.32); }
     each((c, r) => cell(c, r) === 'T', (x, y) => shadow(x + T / 2 + 9, y + T - 5, 46, 17, 0.5));
     // 草叢蓋過路緣，花草只長在草地

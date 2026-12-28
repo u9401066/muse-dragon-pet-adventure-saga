@@ -81,6 +81,7 @@ import juvenileSide from '../../../assets/map/juvenile-side.webp';
 import juvenileBack from '../../../assets/map/juvenile-back.webp';
 import type { ZoneObject } from '../../content/schema.ts';
 import { PERSON_FOOT, SHEET_SCALE } from '../../../assets/map/scale.ts';
+import { frosted } from '../../../assets/map/verge/frost.ts';
 import { GROWN, PEOPLE } from '../art.ts';
 import { includeGestures } from '../../../assets/map/gestures/index.ts';
 import { NPC, TRACE } from '../art-list.ts';
@@ -208,11 +209,12 @@ export interface Look { key: string; scale: number; foot: number; spots: Spots }
 export class Props {
   private made = new Set<string>();
   constructor(private textures: Phaser.Textures.TextureManager) {}
-  /** 找不到同名的點燈版正式圖時，退回一般版 */
-  look(name: string, anew?: ZoneObject['wall']): Look {
+  /** 找不到同名的點燈版正式圖時，退回一般版。snow：積了雪的城，房子屋腳的蕨撒上雪 */
+  look(name: string, anew?: ZoneObject['wall'], snow = false): Look {
     const key = SHEETS[name] ? name : SHEETS[name.replace(/-lit$/, '')] ? name.replace(/-lit$/, '') : name, sheet = SHEETS[key];
     if (sheet && this.textures.exists(key)) {
-      const source = sheet.words ? this.write(key, sheet.words, anew) : key;
+      const plain = this.textures.get(key).getSourceImage() as HTMLImageElement, white = snow ? '~frost' : '', img = snow ? frosted(plain, 'foot') : plain;
+      const source = sheet.words ? this.write(key + white, img, sheet.words, anew) : snow ? this.make(key + white, () => frosted(plain, 'foot')) : key;
       return facade(key, source, sheet, this.textures.get(source).getSourceImage() as HTMLImageElement, (id,draw) => this.make(id,draw));
     }
     const drawn = DRAWN[name];
@@ -220,8 +222,7 @@ export class Props {
     return { key: this.make(name, drawn.make), scale: 0.5, foot: 1, spots: drawn };
   }
   /** 把劇情要的字寫在空白的牆上；字用字型畫，不請繪圖模型寫 */
-  private write(key: string, w: NonNullable<Sheet['words']>, anew?: ZoneObject['wall']): string {
-    const img = this.textures.get(key).getSourceImage() as HTMLImageElement;
+  private write(key: string, img: HTMLImageElement | HTMLCanvasElement, w: NonNullable<Sheet['words']>, anew?: ZoneObject['wall']): string {
     return this.make(`${key}-${w.text}${anew ? `-${anew.text}` : ''}`, () => {
       const el = document.createElement('canvas'); el.width = img.width; el.height = img.height;
       const g = el.getContext('2d')!; g.drawImage(img, 0, 0);

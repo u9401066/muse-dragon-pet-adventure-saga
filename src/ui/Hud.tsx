@@ -10,7 +10,7 @@ import { useGauge } from './gauge.ts';
 import { SkyDial } from './SkyDial.tsx';
 import { MiniMap } from './TownMap.tsx';
 import type { Play } from './usePlay.ts';
-import { brow, type Travel } from './world/link.ts';
+import { brow, jotting, type Travel } from './world/link.ts';
 
 const SAVING = { saving: '存檔中…', failed: '還沒存好，會自動再試', conflict: '另一份有新的進度', newer: '遊戲更新了，請重新整理' } as const;
 const degree = (v: number) => { const m = Math.round(Math.abs(v) * 60); return `${Math.floor(m / 60)}°${String(m % 60).padStart(2, '0')}′`; };
@@ -49,7 +49,7 @@ export function Hud({ play: { shelf, notice, walk, trip, pages, aims } }: { play
         onTrace={(p) => { explored.current = p; refresh(); }} onOpen={() => turn('town')} />}
       {/* 進出城鎮時位置不一樣，換一個重新量 */}
       <SkyDial key={where} onTell={notice.tell} at={walk.at} inside={() => where === 'zone' && !!world?.zoneScene.indoors} />
-      <div className="whisper">
+      <div className="whisper" ref={jotting}>
         {where === 'kingdom' && travel &&
           <small>北緯 {degree(travel.lat)}　{travel.lon < 0 ? '西' : '東'}經 {degree(travel.lon)}　{travel.terrain}</small>}
         <output className="fps">

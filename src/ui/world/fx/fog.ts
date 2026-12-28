@@ -31,6 +31,7 @@ uniform vec3 uShade;
 uniform float uFog;
 uniform float uHill;
 uniform float uDeep;
+uniform float uSnow;
 uniform vec4 uSpot[${SPOTS}];
 varying vec2 outTexCoord;
 void main () {
@@ -49,11 +50,13 @@ void main () {
   // 三層：遠處的霧牆、中間一條一條的、從眼前飄過的薄紗
   float far = 1.0 - smoothstep(0.02, 0.62, down);
   float wall = smoothstep(0.30, 0.66, bank + far * 0.34 + low) * mix(0.74, 1.0, max(far, low * 3.0));
+  // 雪地本來就白，淡淡一層看不出來：整片先鋪一層底，再一道一道加濃
+  wall = mix(wall, mix(0.50, 1.0, max(smoothstep(0.30, 0.58, bank + far * 0.30), far)), uSnow);
   float veil = smoothstep(0.46, 0.80, c.b * 0.84 + d.b * 0.16) * 0.42;
   // 孩子身邊一圈讓開，邊緣跟著霧的形狀走，看不出是一個圓
   vec2 e = p - uEye.xy;
   float r = length(e * vec2(1.0, 0.94)) + (b.b - 0.5) * 120.0;
-  float open = smoothstep(uEye.z * 0.45, uEye.z * 1.55, r);
+  float open = smoothstep(uEye.z * mix(0.45, 0.2, uSnow), uEye.z * mix(1.55, 1.05, uSnow), r);
   float fog = max(wall * open, veil * smoothstep(50.0, 230.0, r));
   for (int i = 0; i < ${SPOTS}; i++) {
     vec2 d = (p - uSpot[i].xy) / max(uSpot[i].z, 1.0);
@@ -64,7 +67,7 @@ void main () {
   float paper = uInk * texture2D(uPaper, vec2(s.x, 1.0 - s.y)).a;
   fog *= uFog * (1.0 - 0.8 * paper);
   // 五格以內，紙和霧疊起來也只到三成多，那裡的東西一定認得出來
-  float cap = mix(0.32, 0.90, smoothstep(uEye.z, uEye.z * 1.7, length(e)));
+  float cap = mix(0.32, 0.90, smoothstep(uEye.z, uEye.z * mix(1.7, 1.35, uSnow), length(e)));
   fog = min(fog, max(0.0, 1.0 - (1.0 - cap) / (1.0 - paper)));
   // 迎光的那一面亮，凹下去的地方帶一點影子，看起來才有厚度
   float lift = clamp(0.60 + max(low, 0.0) * 0.9 + (bank - 0.5) * 1.0 + (0.5 - (a.g * 0.35 + b.g * 0.35 + d.g * 0.30)) * uDeep, 0.0, 1.0);
@@ -76,6 +79,7 @@ type Tone = readonly [number, number, number];
 const mix = (a: Tone, b: Tone, k: number): Tone => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
 /** 亮面和影子。帶青的藍灰，和白蝕暖黃的紙一眼就分得出來。清晨和黃昏的天色本來就偏暖，會再蓋在霧上面，所以亮面要更藍，暖色只留一點在影子裡 */
 const LIT = { day: [.965, .99, 1], dawn: [.80, .95, 1], dusk: [.72, .90, 1], night: [.84, .92, 1] } as const, SHADE = { day: [.62, .74, .81], dawn: [.50, .60, .78], dusk: [.52, .54, .76], night: [.50, .62, .78] } as const;
+const DIM: Tone = [.42, .52, .66];
 const toned = (t: Record<'day' | 'dawn' | 'dusk' | 'night', Tone>, l: Light): Tone => mix(mix(mix(t.day, t.dawn, l.dawn * .85), t.dusk, l.dusk * .85), t.night, l.night);
 
 export class Fog {
@@ -88,7 +92,7 @@ export class Fog {
   private eye = [0, 0, CLEAR];
   private data = new Array<number>(SPOTS * 4).fill(0);
   private lit: Tone = LIT.day; private shade: Tone = SHADE.day;
-  private hill = 0;
+  private hill = 0; private snow = 0;
   private land: Land | null = null;
   /** 白蝕的紙鋪在哪裡；霧的亮面和影子差多少 */
   private sheet = [0, 0, 1, 1]; private deep = 1.15;
@@ -101,7 +105,7 @@ export class Fog {
       this.shader = paint(scene, 'Fog', FRAG, ['uNoise', 'uLand', 'uPaper'], [noise(scene), (this.land = new Land(scene, key + '-land')).key, paper?.texture.key ?? key + '-land'], (set) => {
         set('uView', this.view); set('uDrift', this.drift); set('uEye', this.eye); set('uLit', this.lit); set('uShade', this.shade);
         set('uFog', this.k); set('uHill', this.hill); set('uSpot[0]', this.data); set('uGrid', this.land!.grid); set('uFrom', this.land!.from);
-        set('uSheet', this.sheet); set('uInk', this.paper?.alpha ?? 0); set('uDeep', this.deep);
+        set('uSheet', this.sheet); set('uInk', this.paper?.alpha ?? 0); set('uDeep', this.deep); set('uSnow', this.snow);
       }, 78, 169);
       this.shader.setRenderToTexture(key);
       // 手機收走繪圖資源再還回來時，那張圖是空的，要重算一次
@@ -114,7 +118,7 @@ export class Fog {
     }
     this.image = scene.add.image(0, 0, key).setDepth(depth).setScrollFactor(0);
   }
-  update(ms: number, held: boolean, fog: number, wind: { dx: number; dy: number; force: number }, { hill, eye, spots, height }: Look, light: Light): void {
+  update(ms: number, held: boolean, fog: number, wind: { dx: number; dy: number; force: number }, { hill, eye, spots, height, snowy }: Look, light: Light): void {
     this.k = this.k < 0 || this.still ? fog : this.k + (fog - this.k) * Math.min(1, ms / 900);
     if (Math.abs(fog - this.k) < .004) this.k = fog;
     const on = this.k > .01, { image, shader, data } = this;
@@ -129,7 +133,10 @@ export class Fog {
     }
     this.view = [v.x, v.y, w, h]; this.eye = [eye.x - v.x, eye.y - 24 - v.y, CLEAR]; this.hill = hill;
     this.lit = toned(LIT, light); this.shade = toned(SHADE, light);
-    this.deep = 1.15 + .55 * Math.max(light.dawn, light.dusk) * (1 - light.night);
+    // 雪和霧一樣白。霧的影子調深，才看得出一團一團的
+    this.snow = snowy ? 1 : 0;
+    if (snowy) this.shade = mix(this.shade, DIM, .8);
+    this.deep = (snowy ? 2.1 : 1.15) + .55 * Math.max(light.dawn, light.dusk) * (1 - light.night);
     if (this.paper) this.sheet = [this.paper.x, this.paper.y, this.paper.displayWidth, this.paper.displayHeight];
     if (height) this.land?.look(height, eye, v, ms);
     let near = '', n = 0;

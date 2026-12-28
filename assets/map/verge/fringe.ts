@@ -33,7 +33,7 @@ export function fringe(g: CanvasRenderingContext2D, zone: Zone, north: number, s
       continue;
     }
     if (t === '#' || t === 'T' || t === 'H') {
-      wash(x+31,y+20,86,45,snowy?'#27395a43':'#1d291b4c');
+      wash(x+31,y+20,86,45,snowy?'#7f93b52e':'#1d291b4c');
       // 樹石之間露出矮蕨與岩層，地面遮色留薄，避免山腳形成整條暗帶。
       if (r >= 0 && r < h && !road(at(c,r-1)) && at(c,r-1) !== '.' && (c*3+r*5)%7 < 4) {
         const bed = snowy ? art.ledges?.at(-1) : edges[(c+r)%edges.length];
@@ -52,7 +52,7 @@ export function fringe(g: CanvasRenderingContext2D, zone: Zone, north: number, s
     if (!rock && edge >= 4 && !shoulder) continue;
     if (rnd() > (edge < 1 ? .88 : rock ? .62 : .29)) continue;
     const px = x + shoulder*7 + rnd()*10-5, py = y+9+rnd()*10;
-    wash(px,py,38,18,snowy?'#4a598c47':'#2b3b19a6');
+    wash(px,py,38,18,snowy?'#6c80a836':'#2b3b19a6');
     if (edges.length) stamp(pick(edges),px,py,Math.min(cap,17+rnd()*(snowy?8:19)),.94,rnd()<.5);
     if (cap > 17 && !snowy && rock && edges.length) stamp(pick(edges),px+15,py+5,14+rnd()*10,.94,rnd()<.5);
     for (let i=0; i<20; i++) {
@@ -68,7 +68,8 @@ export function fringe(g: CanvasRenderingContext2D, zone: Zone, north: number, s
   const plots = plotsOf(zone.id), yards = yardsOf(zone.id);
   // 以原圖的出入口、河道和崖線往外續畫。錯開林層，讓樹梢跨過原本的硬邊。
   const cold = zone.water === 'mist';
-  const dark = snowy ? '#233553' : harbour ? '#0b3441' : '#122615';
+  // 雪地走進樹林，影子是淡淡的藍，不是黑的
+  const dark = snowy ? '#8296b6' : harbour ? '#0b3441' : '#122615';
   for (let r=-north; r<h+south+2; r++) for (let c=-side; c<w+side; c++) {
     const flank = c<0 || c>=w;
     if (!flank && r>=0 && r<h) continue;
@@ -93,7 +94,7 @@ export function fringe(g: CanvasRenderingContext2D, zone: Zone, north: number, s
     const near = (flank && (c===-1 || c===w)) || r===h || r===h+1;
     const px=x+(rnd()-.5)*23, py=y+8+rnd()*24;
     if (t==='.' && shoulder) continue;
-    wash(px,py,73,59,snowy?'#45547688':'#152c17cf');
+    wash(px,py,73,59,snowy?(r+c&1?'#e6edf57a':'#8fa3c23a'):'#152c17cf');
     const stone = t==='#' && art.rock && rnd()<.46;
     const key = stone ? (art.ledges && rnd()<.75 ? pick(art.ledges) : art.rock!) : pick(art.trees);
     // 高樹錯開，樹下穿插蕨類和矮石。維持原本抽樣順序，不挪動其他路肩植栽。
@@ -113,7 +114,7 @@ export function fringe(g: CanvasRenderingContext2D, zone: Zone, north: number, s
   const left=-side*T, right=(w+side)*T, top=-north*T, bottom=(h+south)*T;
   for (const [x,y,u,v] of [[left-24,0,46,0],[right+24,0,w*T-46,0],[0,top,0,32],[0,bottom,0,h*T-26]] as const) {
     const grad = g.createLinearGradient(x,y,u,v);
-    grad.addColorStop(0,dark+'9c'); grad.addColorStop(1,dark+'00');
+    grad.addColorStop(0,dark+(snowy?'7a':'9c')); grad.addColorStop(1,dark+'00');
     g.fillStyle=grad; g.fillRect(left,top,right-left,bottom-top);
   }
 }

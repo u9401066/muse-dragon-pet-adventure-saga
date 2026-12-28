@@ -40,6 +40,8 @@ export class Outdoors {
   bodies: readonly Image[] = [];
   /** 時間停住了：城裡的魚、蝴蝶和鳥跟著停 */
   halted = false;
+  /** 天色蓋得多濃。站在雲海上面時空氣乾淨，淡一點 */
+  veil = 1;
 
   constructor(private scene: Phaser.Scene, private still: boolean, party: Position, lights?: Lights, zone?: string, town?: Zone) {
     const key = lights ? 'zone-sky' : 'kingdom-sky';
@@ -115,6 +117,8 @@ export class Outdoors {
     const rich = this.rich?.on ? this.rich : null, dim = night + dawn + dusk > 0;
     const swapped = !!rich !== this.wasRich;
     this.wasRich = !!rich;
+    this.tint.setAlpha(this.veil);
+    this.rich?.image.setAlpha(this.veil);
     this.tint.setVisible(dim && !rich).setPosition(cam.width / 2, cam.height / 2)
       .setDisplaySize(cam.width / cam.zoom + 2, cam.height / cam.zoom + 2);
     this.torch.setPosition(party.x, party.y - 19).setAlpha(night * (rich ? .12 : .25));

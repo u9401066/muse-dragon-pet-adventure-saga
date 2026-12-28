@@ -11,7 +11,7 @@ export const LAYER = { kingdom: { fog: 89991, over: 89992, fall: 89993 }, town: 
 /** 霧要讓開的地方：[x, y, 多大, 讓開幾成] */
 export type Spot = readonly [x: number, y: number, r: number, k: number];
 export interface Height { at: (x: number, y: number) => number; /** 一格地圖是幾點 */ unit: number }
-export interface Look { eye: { x: number; y: number }; spots: () => readonly Spot[]; /** 像不像山裡的霧，0 到 1 */ hill: number; /** 大地圖：從哪個高度看出去，低的地方霧比較厚 */ height?: Height; /** 有沒有葉子可以吹 */ leafy: boolean; /** 沒走過的地方蓋著的白蝕紙。紙蓋著的地方霧要薄一點 */ paper?: Phaser.GameObjects.Image | null | undefined; /** 大地圖走近城門時鏡頭會拉遠。這是還沒拉遠的縮放 */ zoom?: number }
+export interface Look { eye: { x: number; y: number }; spots: () => readonly Spot[]; /** 像不像山裡的霧，0 到 1 */ hill: number; /** 大地圖：從哪個高度看出去，低的地方霧比較厚 */ height?: Height; /** 大地圖上看得到雲海的地方。k 是幾成；at 問一格地圖有多乾，1 是露出雲面的路和屋前 */ shore?: { k: number; at: (x: number, y: number) => number; unit: number; /** 樹和岩石的腳在哪裡，前面要補一小朵雲 */ feet: () => readonly Phaser.GameObjects.Image[] } | undefined; /** 有沒有葉子可以吹 */ leafy: boolean; /** 地上積著雪。雪和霧一樣白，霧要暗一點才看得出來 */ snowy?: boolean; /** 沒走過的地方蓋著的白蝕紙。紙蓋著的地方霧要薄一點 */ paper?: Phaser.GameObjects.Image | null | undefined; /** 大地圖走近城門時鏡頭會拉遠。這是還沒拉遠的縮放 */ zoom?: number }
 
 /** 風有多強，平常的風是 0。樹、葉子、煙、雨絲都看這個。沒有故事時，山坡上的風最大是 .877（weather.ts 的 breeze），故事的大風是 .95 */
 export const gustOf = ({ wind, still }: Pick<Weather, 'wind' | 'still'>): number => (still ? 0 : Math.max(0, Math.min(1, (wind.force - .88) / .07)));
@@ -26,6 +26,8 @@ export class Skies {
   private framed = new Framed();
   private wet = false;
   private squall: Squall | null = null;
+  /** 雲海現在畫出幾成。沒有 WebGL、還沒下載到都是 0 */
+  get sea(): number { return Math.max(0, this.fx?.sea?.k ?? 0); }
   /** 雨絲落到哪裡。讀故事時停在這一刻 */
   private fell = 0;
   constructor(private scene: Phaser.Scene, private still: boolean, private layer: { fog: number; fall: number }) {
