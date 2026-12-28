@@ -28,7 +28,7 @@ for(let k=0;k<400;k++){
   else if(st.letter)await p.locator('.sheet .go').click();
   else if(kind==='testify'){const ts=Object.values(nodes).filter(x=>x.type==='testify');const cl=ts.flatMap(x=>x.claims.map(c=>({...c,of:x}))).filter(x=>x.evidence);
    const o=p.locator('.claims .choice:enabled');const bare=x=>x.replace(/[「」]/g,''),all=(await o.allTextContents()).map(bare);const hit=cl.find(q=>all.includes(bare(q.text)));
-   if(hit){await o.nth(all.indexOf(bare(hit.text))).click();await p.waitForTimeout(150);const e=hit.of.evidence.find(x=>x.id===hit.evidence);await p.locator('.record',{hasText:e.quote}).filter({hasText:e.title}).first().click();await p.waitForTimeout(150);await s()}
+   if(hit){await o.nth(all.indexOf(bare(hit.text))).click();await p.waitForTimeout(900);/* 等捲動停下來，太快會被防連點擋住 */const e=hit.of.evidence.find(x=>x.id===hit.evidence);await p.locator('.record',{hasText:e.quote}).filter({hasText:e.title}).first().click();await p.waitForTimeout(150);await s()}
    else await p.locator('.sheet .go').click()}
   // 望海鏡：先按「喚名」才填字（src/ui/LookoutCall.tsx）
   else if(await p.locator('.sheet .lookout:not(.first)').count()&&await p.getByRole('button',{name:'喚名',exact:true}).count())await p.getByRole('button',{name:'喚名',exact:true}).click();
@@ -37,7 +37,7 @@ for(let k=0;k<400;k++){
   else if(kind==='mend'){if(st.go==='拼好了'){await s();await p.locator('.sheet .go').click()}else{const o=Object.values(nodes).find(x=>x.type==='mend'&&x.prompt===st.ask);const n0=o.pieces.length;const put=async(i,j)=>{await p.locator('.loose').getByRole('button',{name:o.pieces[i],exact:true}).first().click();await p.locator('.slot').nth(j).click()};if(!globalThis.wrong){globalThis.wrong=1;for(let i=0;i<n0;i++)await put(i,i<2?1-i:i);await s();await p.locator('.sheet .go').click();await p.waitForTimeout(100);await s();for(let i=0;i<2;i++)await put(i,i);await p.locator('.sheet .go').click()}else{for(let i=0;i<n0;i++)await put(i,i);await p.locator('.sheet .go').click()}}}
   else if(kind==='order'){if(st.go==='就是這樣'){await s();await p.locator('.sheet .go').click()}else{const o=Object.values(nodes).find(x=>x.type==='order'&&x.prompt===st.ask);for(const x of o.items)await p.locator('.ranked',{hasText:x}).first().click();await p.locator('.sheet .go').click()}}
   else if(kind==='quiz'){const w=qs[st.ask];if(!w){console.log('題目對不到',st.ask);bad++;break}if(!st.go)await p.locator('.choice').nth((await p.locator('.choice').evaluateAll(e=>e.map(x=>x.childNodes[0].textContent))).indexOf(w)).click();else await p.locator('.sheet .go').click()}
-  else if(await p.locator('.choice:enabled').count()){const o=p.locator('.choice:enabled');const w=st.any.slice(0,120),g=(globalThis.turn??={}),m=await o.count();g[w]=(g[w]??-1)+1;await o.nth((Math.min(pick,m-1)+g[w])%m).click({timeout:3000}).catch(()=>{})}
+  else if(await p.locator('.choice:enabled').count()){const o=p.locator('.choice:enabled');const w=st.any.slice(0,120),g=(globalThis.turn??={}),m=await o.count();g[w]=(g[w]??-1)+1;await p.waitForTimeout(500);/* 剛換上來的選項，0.4 秒內按到不算（防連點） */await o.nth((Math.min(pick,m-1)+g[w])%m).click({timeout:3000}).catch(()=>{})}
   else if(await p.locator('.go:enabled').count())await p.locator('.go:enabled').first().click({timeout:2500}).catch(()=>{});
   await p.waitForTimeout(90);
 }
