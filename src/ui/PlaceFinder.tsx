@@ -1,3 +1,4 @@
+import { AtlasProfile } from './AtlasProfile.tsx';
 import { useMemo, useState } from 'react';
 import type { Pt } from '../engine/realm.ts';
 import { latLon } from '../engine/map.ts';
@@ -54,7 +55,7 @@ export function PlaceFinder({progress,shown,at,name,initial,jump}:{
       <h3>{place.name}</h3>
       <Position at={place.at}/>
       <button type="button" onClick={()=>jump(place)}>在{place.chart==='water'?'水文圖':place.chart==='peaks'?'山群圖':'等高線圖'}上找　›</button>
-      {place.image && <div className="place-art" role="img" aria-label={place.name+'示意圖'}><Plate src={place.image}/></div>}
+      {place.image ? <div className="place-art" role="img" aria-label={place.name+'示意圖'}><Plate src={place.image}/></div> : <AtlasProfile place={place}/>}
       <p>{place.note}</p>
       {place.answer && <details><summary>沿著水溝走</summary><p>{place.answer}</p></details>}
       <Habitat at={place.at}/>

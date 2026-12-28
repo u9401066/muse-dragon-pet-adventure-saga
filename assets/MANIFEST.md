@@ -575,6 +575,8 @@
 | `map/roads074/posts/arch.webp` | 邊關小註，三步石橋 | 362×368 WebP，透明背景 | 41180 | `374423764ae92bd582160c61b1df6e73e28b4356a799a637f8218d811f95e25c` | ImageGen、ImageMagick，原創寫實微縮 |
 | `map/roads074/posts/raft.webp` | 邊關小註，第二村竹筏 | 368×368 WebP，透明背景 | 42942 | `936b507ba367dae5146c5926ff77cdb18357c0027e800c0274835fb6e76f1585` | ImageGen、ImageMagick，原創寫實微縮 |
 | `map/roads074/posts/school-relay.webp` | 校場外的驛站與馬場 | 512×328 WebP，透明背景 | 52552 | `119f6be118418d4560d27f8bfde8cdf08e70be0be5c8d1e8fd001d62a386c91e` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/roads074/posts/sluice.webp` | 百塘田間路的水門 | 352×348 WebP，透明背景 | 38594 | `5968dae30b85af7129dc8cd3ac18099df60974dc48cb6e86ac06f64e9d9a6924` | ImageGen、ImageMagick，原創寫實微縮 |
+| `map/roads074/posts/tea-stop.webp` | 岔路奉茶棚 | 352×352 WebP，透明背景 | 59204 | `47f7cc4e640940afb594e90134b7bd60fdb7ae9dd097d307e890711759a5b76a` | ImageGen、ImageMagick，原創寫實微縮 |
 | `maps/depth/road-tower.webp` | 王國行走圖，路塔與塔院 | 512×640 WebP，透明背景 | 80918 | `1689cab68f2f3068d5c0c7eb84ffd25a4a0f6caef37350eb07030110547e4a06` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，路塔 |
 | `maps/stations/free-tea-a.webp` | 王國小站，奉茶亭，大陶壺與杯架 | 304×272 WebP，透明背景 | 27082 | `503330129e90cd848b81ce81275e670b5e9e843e7fb36544371cc0e427f7874f` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |
 | `maps/stations/free-tea-b.webp` | 王國小站，奉茶亭，倒茶圖案木牌 | 265×400 WebP，透明背景 | 39750 | `d9f1d5e8da0cabf303fa509e4158073ac45f1a15167da22a9d1076b33dc880cc` | ImageGen、ImageMagick，中古寫實微縮景，正面微俯視、左上光 |

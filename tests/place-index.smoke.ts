@@ -10,6 +10,9 @@ import { defaultSave } from '../src/save/types.ts';
 import { entries } from '../src/ui/nature/entries.ts';
 import { more } from '../src/ui/nature/more.ts';
 import { placeIndex } from '../src/ui/place-index.ts';
+import { AtlasProfile, profileOf } from '../src/ui/AtlasProfile.tsx';
+import { landmarkOf, roadFile } from '../src/ui/road/art.ts';
+import { heights } from '../src/engine/landform/index.ts';
 import { PlaceFinder } from '../src/ui/PlaceFinder.tsx';
 import { lookedAt, realm, roadPages, stampOf, taleAt } from '../src/ui/realm.ts';
 
@@ -26,12 +29,38 @@ test('地理誌同一份索引顯示已解鎖的城鎮、木章、見聞、生�
     const byId=new Map(list.map(p=>[p.id,p]));
     expect(byId.size).toBe(list.length);
     for(const p of list){expect(p.note).toBeTruthy();expect(r.fade(...p.at)).toBe(0);}
+    // 沒有物件圖的地點要有可讀的實測剖面。只驗選取時才會產生的資料。
+    const rivers=new Set<string>();
+    for(const place of list){
+      if(place.image)continue;
+      expect(['山群','溪谷湖泊']).toContain(place.kind);
+      const data=profileOf(place)!;
+      expect(data.marked.at).toEqual(place.at);
+      expect(data.marked.z).toBeCloseTo(heights().elevation(...place.at),4);
+      expect(data.points.length).toBeLessThanOrEqual(65);
+      expect(data.km).toBeGreaterThan(0);
+      expect(data.points.every(p=>isFinite(p.u+p.v)&&!r.fade(...p.at))).toBe(true);
+      if(data.river){
+        expect(rivers.has(place.note)).toBe(false);
+        rivers.add(place.note);
+        expect(data.points[0]!.z).toBeGreaterThanOrEqual(data.points.at(-1)!.z);
+      }
+    }
+    const rock=byId.get('pass:風切東岸岩鼻')!;
+    const picture=renderToStaticMarkup(createElement(AtlasProfile,{place:rock}));
+    expect(picture).toContain('61 公尺');
+    expect(picture).toContain('西北');
+    expect(picture).toContain('東南');
     for(const s of r.stops)expect(byId.get('town:'+s.name)?.at).toEqual(s.at);
     for(const s of r.stations)expect(byId.get('station:'+s.id)?.at).toEqual(s.isle??s.at);
     for(const p of roadPages)expect(byId.get('page:'+p.id)?.at).toEqual(p.at);
     for(const spot of r.spots){
       const tale=taleAt(spot);
-      if(tale)expect(byId.get('tale:'+tale.id)?.at).toEqual(spot.at);
+      if(tale){
+        const p=byId.get('tale:'+tale.id)!;
+        expect(p.at).toEqual(spot.at);
+        expect(p.image).toBe(roadFile(landmarkOf(spot.region,spot.fork)));
+      }
     }
     for(const e of [...entries,...more])expect(byId.get('nature:'+e.id)?.image).toBeTruthy();
     for(const p of summits)expect(byId.get('peak:'+p.at.join())?.at).toEqual([p.at[0]!,p.at[1]!]);
@@ -61,6 +90,11 @@ test('新存檔不顯示未讀見聞與橋名，退霧後的索引不能帶回�
     for(const [,,gate] of sites)expect(bridges.some(p=>p.name.includes(gate.name)||p.note.includes(gate.verse))).toBe(false);
     const render=(initial:typeof far)=>renderToStaticMarkup(createElement(PlaceFinder,
       {at:initial.at,initial,name:initial.name,progress,shown:[],jump:()=>{}}));
+    expect(profileOf(far)).toBeUndefined();
+    const near={...far,at:[far.at[0]-160,far.at[1]] as const};
+    const profile=profileOf({...near,profile:[[near.at[0]-2,near.at[1]],near.at,far.at]})!;
+    expect(profile.masked).toBe(true);
+    expect(profile.points.every(p=>!r.fade(...p.at))).toBe(true);
     expect(render(far)).not.toContain('灰渡');
     const ring=list.find(p=>p.name==='騎士校場')!;
     expect(ring.at).toEqual(school);

@@ -1,3 +1,4 @@
+import { byDitch, fieldCorner } from './field-corner.ts';
 import { habitatElevation } from '../../engine/landform/ecology.ts';
 import { groundCover, vegetationAt } from './vegetation.ts';
 import { raft } from '../../engine/landform/cape-journey.ts';
@@ -115,7 +116,7 @@ export class Ground {
       out.push({ key, x, y, h, w: (h * img.width) / img.height, flip });
     } };
     const fields = plotsAt(this.realm, X-halo, Y-halo, TILE + halo*2);
-    const mine = (x: number, y: number) => x >= X-halo && x < X + TILE + halo && y >= Y-halo && y < Y + TILE + halo;
+    const mine = (x: number, y: number) => !byDitch(x,y) && x >= X-halo && x < X + TILE + halo && y >= Y-halo && y < Y + TILE + halo;
     // 屋後的防風林或岩坡用當地樹種。樹腳必須在屋後，樹冠仍交給道路淨空檢查。
     for (const { base } of this.entries) {
       if (!base || Math.abs(base.x - X - TILE / 2) > TILE / 2 + base.width + 60 + halo || Math.abs(base.y - Y - TILE / 2) > TILE / 2 + 220 + halo) continue;
@@ -159,6 +160,7 @@ export class Ground {
       const {wildlife} = vegetationAt(this.realm,u,v);
       if (!wildlife.length || inCreek(u,v,.45) || !this.realm.dryLand(u,v,.45)) return;
       const animal = wildlife[floor(t(4)*wildlife.length)]!;
+      if (animal === 'leopard-cat' && t(3) > .095) return;
       put(animal, x, y, animal === 'night-heron' ? 32 : 36, t(5) > .5);
     });
     // 百合從原圖單獨繪製，避免先縮進土面、坡度投影再縮放。每一塊最多幾叢。
@@ -277,6 +279,7 @@ export class Ground {
     if (nearRoute(realm, X, Y, TILE, 164)) this.grid(X, Y, 134, 164, (x, y) => hill(realm, x, y, lookAt(x, y, .5), wash));
     const fields = plotsAt(realm, X, Y, TILE);
     terraces(g, this.layer, fields, this.art);
+    fieldCorner(g, this.layer, this.art, X, Y, TILE);
 
     yield;
     // ── 水 ──

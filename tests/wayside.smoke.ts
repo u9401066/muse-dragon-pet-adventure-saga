@@ -1,3 +1,4 @@
+import { junctionPosts } from '../src/ui/junction-posts.ts';
 import { schoolPosts } from '../src/ui/school-posts.ts';
 import { borderPosts, borderWildlife } from '../src/ui/border-posts.ts';
 /** 大道旁的觀察牌：讀得到、不擋路、不和小站與故事搶位置（docs/world-map.md） */
@@ -57,14 +58,14 @@ test('68 處見聞共用地圖和手札的圖。蜂車與招潮蟹沿用原紀�
   expect(roadPages.length).toBe(pageAt.size);
   expect(originalPages.length).toBe(waysides.length + 66);
   expect(bankSurvey).toHaveLength(3);
-  expect(pageAt.size).toBe(originalPages.length + observations.length + bankSurvey.length + borderPosts.length + borderWildlife.length + schoolPosts.length);
+  expect(pageAt.size).toBe(originalPages.length + observations.length + bankSurvey.length + borderPosts.length + borderWildlife.length + schoolPosts.length + junctionPosts.length);
   expect(borderPosts).toHaveLength(4);
   for (const post of borderWildlife) {
     expect(pageAt.get(post.id)).toBe(post);
     expect(packs.land).toContain(post.url);
     expect(packs['visits-' + post.region]).not.toContain(post.url);
   }
-  for (const post of borderPosts) {
+  for (const post of [...borderPosts,...schoolPosts,...junctionPosts]) {
     expect(pageAt.get(post.id)).toBe(post);
     expect(packs['visits-' + post.region]).toContain(post.url);
   }
@@ -143,5 +144,21 @@ test('草裡的木樁從舊河原大道讀得到，圖不壓路口故事，也�
       expect(far(p,s.mouth)).toBeGreaterThan(4);
     }
     for(const trace of roadTraces) expect(far(p,trace.at)).toBeGreaterThan(5);
+  }
+});
+
+import { SCALE } from '../src/engine/realm.ts';
+import { paddy, sluiceAt } from '../src/ui/world/field-corner.ts';
+
+test('百塘水門對準支渠，岔路圖、稻田與溝岸都留在路肩外',()=>{
+  expect(pageAt.get('pond-board')!.art).toEqual([...sluiceAt]);
+  for(const p of junctionPosts){
+    expect(r.verge(...p.at)).toBeLessThan(0);
+    expect(r.verge(...p.art)).toBeGreaterThan(1);
+  }
+  for(let x=-66;x<150;x+=7)for(let y=-20;y<=paddy.ry+78;y+=7){
+    const u=sluiceAt[0]+x/SCALE,v=sluiceAt[1]+y/SCALE;
+    expect(r.verge(u,v)).toBeGreaterThan(0);
+    expect(r.dryLand(u,v)).toBeTrue();
   }
 });

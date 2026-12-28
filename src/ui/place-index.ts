@@ -22,6 +22,7 @@ import { more } from './nature/more.ts';
 import { pictures } from './nature/pictures.ts';
 import { natureId } from './nature/trail.ts';
 import { lookedAt, pageAt, realm, roadPages, stampOf, taleAt } from './realm.ts';
+import { landmarkOf, roadFile } from './road/art.ts';
 import { mapHint } from './terrain-notes.ts';
 
 export interface Place {
@@ -34,11 +35,32 @@ export interface Place {
   chart?:'water'|'peaks';
   keyword?:string;
   answer?:string;
+  profile?:readonly Pt[];
 }
 
 const builtIn:Record<string,string>={長明城:'castle',學徒庭:'practice',玻璃匠村:'glass-lake',騎士校場:'knights',燭匠街:'lantern-street'};
 const placesByName=new Map(zones.map(z=>[z.name,z.id]));
 const streams=[...brooks,...surveyStreams];
+const riverReadings:Record<string,string>={
+  墨水河:'從銀脊南坡順水往下走，到了紙坊附近，河水分往兩邊。找找哪一股往西入海，哪一股流進湖裡。',
+  灰河:'河水從風切高原往南流，流經舊渡口。換到「河道今昔」，看看哪一段離舊河道最遠。',
+  王城河:'從無聲穀窖以南往下游看。石磨溪從西邊流進來，風切河從哪一邊來？',
+  墨水河入湖分流:'在鏡湖北岸找到入湖口，沿著藍線往回走。哪裡能接回墨水河？',
+  鏡湖出湖河:'從鏡湖西岸走到海邊，湖面只比海面高 28 公尺。水流過的這段路，有沒有比你想像的長？',
+  石磨溪:'溪水經過水車，轉向東邊，最後流進王城河。把磨坊附近和溪口的坡度比一比，哪裡的水推得動水車？',
+  南溪:'從岔路旅店附近出發，沿著南溪往東南找。溪水從長明城的哪一側繞過去？',
+  灰渡河口灣:'從灰河分出來的這股水，先往北流過碼頭。沿著河灣找找看，它在哪裡又往東轉？',
+  風切河:'這條河和風切山溪都往王城河去。兩條水路一長一短，河口卻很近。哪一條從高原更東邊流下來？',
+  北倉出海谷:'北倉鎮四面都有山。從鎮上沿谷地往北找，哪兩道山脊之間留了一條水路？',
+  南嶺東谷:'從南嶺東側的低地往西走，谷地先往南彎，又折向西北。沿著谷底走，最後會到哪座湖？',
+  冰斗湖出水口:'冰斗西邊的岩檻比東邊低。水漫過岩檻後，這一小段朝哪邊流？再往下的水路還沒量完。',
+  第二村溪:'沿著溪水從路塔往海邊找。量一量村子附近和海邊的高度，送信的人回程得爬多高？',
+};
+function riverNote(name:string){
+  const b=brooks.find(p=>p.name===name);
+  if(b)return name+'流進'+courseNames[b.r]+'。雨落在上游約 '+Math.round(b.area)+' 平方公里的土地上，水往這條溪集中。溪口平均每秒約有 '+b.flow.toFixed(1)+' 立方公尺的水流過。';
+  return riverReadings[name]!;
+}
 export const ringNote='老一輩說，這裡掉過一顆星。騎士在圈裡練馬、擲矛。四周的土坡擋風，馬也不容易跑遠。雨一大，草地上就多了幾道淺淺的水溝。順著水溝走，能找到出口嗎？';
 
 // 城鎮沿用全圖的可見名單，故事和圖鑑只收親自讀過的。村子有些只有地標，沒有獨立場景。
@@ -58,7 +80,7 @@ export function placeIndex(progress:SaveData['progress'], shown:readonly string[
     const zone=placesByName.get(name);
     if(zone && !shown.includes(name)) continue;
     const id=builtIn[name]??zone;
-    add({kind:'城鎮',id:'town:'+name,name,at,image:id && (textures[id]??BACKDROP[id]),
+    add({kind:'城鎮',id:'town:'+name,name,at,image:id==='greyford'?roadFile('quayinn'):id && (textures[id]??BACKDROP[id]),
       ...(id==='knights'?{note:ringNote,answer:'草地往北微微傾斜。水順著坡往下流，從北偏西的缺口排出去。'}:{note:mapHint(at)})});
     const gate=zone && towns[zone];
     if(gate) bridge(gate,at,name,true);
@@ -74,7 +96,7 @@ export function placeIndex(progress:SaveData['progress'], shown:readonly string[
   }
   for(const pier of seaStops(r)){
     if(shown.includes(pier.destination))add({kind:'橋渡',id:'pier:'+pier.destination,name:'往'+pier.destination+'的碼頭',
-      at:[pier.x/SCALE,pier.y/SCALE],note:'找到木棧板，沿著它走到水邊。船離岸後，回頭看看海岸往哪邊彎。'});
+      at:[pier.x/SCALE,pier.y/SCALE],image:roadFile('boat-side'),note:'找到木棧板，沿著它走到水邊。船離岸後，回頭看看海岸往哪邊彎。'});
   }
   const seen=(id:string)=>flags.has(lookedAt(id));
   for(const p of roadPages){
@@ -83,19 +105,20 @@ export function placeIndex(progress:SaveData['progress'], shown:readonly string[
   }
   for(const spot of r.spots){
     const tale=taleAt(spot);
-    if(tale && progress.story[tale.id]?.ending)add({kind:'沿途見聞',id:'tale:'+tale.id,name:tale.title,at:spot.at,note:tale.note});
+    if(tale && progress.story[tale.id]?.ending)add({kind:'沿途見聞',id:'tale:'+tale.id,name:tale.title,at:spot.at,note:tale.note,
+      image:roadFile(landmarkOf(spot.region,spot.fork))});
   }
   for(const group of ranges)for(const p of group.peaks){
     add({kind:'山群',id:'peak:'+p.at.join(),name:group.name+'・'+p.label,at:p.at,note:group.note,keyword:group.range,chart:'peaks'});
   }
-  for(const d of defiles)add({kind:'溪谷湖泊',id:'pass:'+d.name,name:d.name,at:d.at,note:d.note});
+  for(const d of defiles)add({kind:'溪谷湖泊',id:'pass:'+d.name,name:d.name,at:d.at,note:d.note,profile:[d.ends[0],d.at,d.ends[1]]});
   const lines=courses(r);
   const rivers=[...courseNames.map((name,i)=>({name,path:lines[i]!})),...streams];
   for(const {name,path} of rivers){
     // 不把霧中的河口名稱漏給上游。
     if(!visible(path.at(-1)!))continue;
     const at=path[Math.floor(path.length/2)]!;
-    add({kind:'溪谷湖泊',id:'river:'+name,name,at,chart:'water',note:'跟著箭頭往下游找。沿途有別條溪流進來嗎？'});
+    add({kind:'溪谷湖泊',id:'river:'+name,name,at,chart:'water',note:riverNote(name),profile:path});
   }
   add({kind:'溪谷湖泊',id:'lake',name:'鏡湖',at:[298,1050],chart:'water',note:'看看西岸。山坡之間有一道缺口，湖水從那裡流出去。'});
   add({kind:'溪谷湖泊',id:'island',name:'湖心島',at:islandPeak,chart:'water',note:'島頂海拔 68 公尺，湖面海拔 28 公尺。站在島頂，往下看湖面，相差多少公尺？'});
