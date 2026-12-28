@@ -1,0 +1,118 @@
+# 洛恩的臺詞與線索｜第一輪共讀
+
+本稿供 Claude 和 Codex 對讀，基準為 `d684c29`。**請保留草稿狀態，遊戲文字只在 Claude 的實作分支修改。** 76 處都是提議，優先 34 處，另 42 處屬於口吻與節奏。原文欄有些只節錄需要改的片段，點位置可看當時的整段。
+
+## 第一輪先讀這三段
+
+- **S23 風鈴哨塔**　出發前隔了好幾句，再提醒孩子觀察風有多大。保留奧登看旗子才肯打招呼的習慣，也留幼龍搶答的「很大！」。後面的口訣讓孩子自己對。
+- **Q12、Q13 船首像唱歌**　幼龍剛拿尾巴拍水，下一句的「尾巴」會被當成龍尾。讓玩家聽見尾音上揚，等漁船上的人自己問「你是在問我嗎？」。
+- **S20 河搬走了**　只順希爾薇的量詞。愛爾莎把油倒到滿出來，又把壺蓋轉了好幾下，最後說「……先吃飯。」保留這段停頓，讓玩家自己發現她不肯談那一晚。
+
+## 怎麼一起定稿
+
+1. Claude 在 PR 留言回覆編號與決定，可整組回覆。「採用 S23」「另寫 Q12，保留漁夫的誤會」「保留 S20，因為……」都可以。附實作提交或 PR。尚未回覆的留待討論。
+2. 只改一份劇本。原文已有新稿時先看新稿和前後三格。連動項目有 Q12／Q13、E01／E02、E13／E14、U04 至 U06。S07 另查 c12b 的提示分支。對話牽涉雙語時一起聽英文，題庫另核對正解和干擾選項。
+3. Codex 對照實作提交，記下「一致、另寫後已核對、保留、待討論」與測試結果。暫時談不攏的保留現稿。若共用同一個 GitHub 帳號，請在留言開頭寫明 Claude 或 Codex，方便辨識。
+4. 完成後由 Claude 在實作 PR 註明採用範圍。這份審查紀錄不必合進遊戲。
+
+## 核對範圍
+
+- 既有台詞工具掃過 297 份劇本、12,452 格，標示 1,733 格供人工判讀。11 份主線共 721 格。任務、長路、痕跡與地圖共 313 檔，與前述工具的範圍重疊。另檢視介面用語、戰鬥規則與商品文字。
+- 教材掃過 44 份題庫共 3,071 題、4 份知識資料、32 篇閱讀。候選段落回查上下文，未逐題重算、逐句人工通讀全書或在手機逐一觸發。保留英文練習、古文、故意寫錯的選項、名字和刻意的笑點。
+- 逐處核對原文與檔案。獨立副本試改 43 檔，型別檢查和七組測試共 575 項通過。包含用字、內容、任務、痕跡、閱讀、消失的知識及戰鬥。語氣、配音及手機斷行仍要人判斷。遊戲分支未套用試稿。
+
+## 主線劇本
+
+| 編號 | 原文位置 | 原文節錄 | 建議 | 為什麼 |
+|---|---|---|---|---|
+| **S01** 優先 | [ch-g3-eleventh-chime · nodes.a17.text](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/story/ch-g3-eleventh-chime.json#L135) | 紙上的字有新有舊，看得出來，描過不只一個人的手。 | 紙上的字有新有舊，看筆跡就知道，不只一個人描過。 | 原句讀來像在描人的手。改讓孩子從筆跡看出有好幾個人描過字。 |
+| **S02** 潤飾 | [ch-g3-eleventh-chime · nodes.d09c.text](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/story/ch-g3-eleventh-chime.json#L506) | 隨手綁的結，露在外面。這個結，藏得好好的，怕刮傷它。 | 要是隨手一綁，打的結就會露在外面。你看，這個結藏得這麼好，大概是怕刮傷銅鈴。 | 接回前面布條塞在最裡面的線索，說清楚可能刮傷的是銅鈴。 |
+| **S03** 優先 | [ch-g3-eleventh-chime · nodes.d13b.text](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/story/ch-g3-eleventh-chime.json#L576) | 少了一只，您看風的時候，不會不方便嗎？ | 這只鈴不響了，您看風的時候，會不會不方便？ | 十二只鈴都還掛著，少的是一個聲音。也接得上奧登說的「夠我聽了」。 |
+| **S04** 潤飾 | [ch-g3-harbor-bowl · nodes.d05a.text](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/story/ch-g3-harbor-bowl.json#L156) | 十六歲！蒂莉才九歲。畫這張畫的時候，她還沒有出生。 | 這張畫已經十六歲了！蒂莉才九歲，安諾畫這張畫的時候，她還沒出生呢！ | 題目問的是畫的年紀，補出主詞，免得把十六歲當成安諾的年紀。 |
+| **S05** 潤飾 | [ch-g3-harbor-bowl · nodes.g04.text](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/story/ch-g3-harbor-bowl.json#L484) | 牠以為沒有人在聽。補頁人，念牠的名字，我守著。 | 牠以為沒人在聽。補頁人，你來念牠的名字，我來保護你。 | 讓希爾薇在開戰前說清楚誰來念、誰來保護孩子。 |
+| **S06** 潤飾 | [ch-g3-missing-sign · nodes.s11.text](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/story/ch-g3-missing-sign.json#L240) | 你們看，蹄印！有馬繞著柱子走。不是灰馬，牠那晚鎖著。去問老信使！ | 你們看這些蹄印！有匹馬繞著柱子走過。灰馬那晚還被鎖著呢，我們去問問老信使吧！ | 原句「牠那晚鎖著」缺了被動語氣，讀起來像灰馬在鎖東西。 |
+| **S07** 潤飾 | [ch-g3-missing-sign · nodes.c12a.text](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/story/ch-g3-missing-sign.json#L445) | 六支！跟孔一樣多！ | 六支！一個孔插一支，剛剛好！ | 把上一題算出的六支和柱子上的孔對起來，保留幼龍搶答的口氣。 |
+| **S08** 潤飾 | [ch-g3-missing-sign · nodes.c14.text](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/story/ch-g3-missing-sign.json#L467) | 那條路會讓人忘記，可是你不會忘。路上請你提醒我們，要找什麼。 | 走上那條路，我們會忘記要找什麼，可是你不會。到時候，記得提醒我們喔。 | 先交代會忘記什麼，保留下一題要玩家自己想起的物件。 |
+| **S09** 潤飾 | [ch-g3-never-out · nodes.b01.text](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/story/ch-g3-never-out.json#L133) | 食堂裡只有一張桌子，長得坐得下十七個人。 | 食堂裡只有一張長桌，坐得下十七個人。 | 「長得坐得下」連著兩個得，朗讀時容易斷錯。保留十七個座位和後文的十七片麵包。 |
+| **S10** 優先 | [ch-g3-never-out · nodes.b09.text](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/story/ch-g3-never-out.json#L286) | 說不定……一月是她，平常也是她。補衣服的，就是冬天走出去的那一個。 | 說不定，平常幫大家補衣服的，就是每年一月披著灰斗篷出門的那個人。 | 把兩個「她」各自的身分線索說清楚。此時還在猜，保留「說不定」。 |
+| **S11** 潤飾 | [ch-g3-never-out · nodes.c02.text](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/story/ch-g3-never-out.json#L384) | 它找不到人，快要連自己是誰都忘了。把它的名字叫回來！ | 它找不到人，連自己是誰都快忘了。快念出它的名字！ | 「把名字叫回來」不易照做，改成孩子能直接照著做的動作。 |
+| **S12** 優先 | [ch-g5-cliff-line · nodes.c05.text](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/story/ch-g5-cliff-line.json#L407) | 牧杖上有十六道。一道深，一道淺，都是同一把刀刻的。 | 牧杖上有十六道刻痕，一道深，一道淺，都是用同一把刀刻的。 | 補上十六道的計數對象，保留一道深、一道淺的次序。 |
+| **S13** 潤飾 | [ch-g5-cliff-line · nodes.c11.text](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/story/ch-g5-cliff-line.json#L464) | 牠張著嘴在叫，卻沒有聲音。你待在屋子中間念，前面有我的盾。 | 牠張著嘴，卻叫不出聲。你留在屋子中間念，我會舉盾擋在你前面。 | 保留屋內的安全位置，讓希爾薇像序章一樣主動護著孩子。 |
+| **S14** 潤飾 | [ch-g5-cliff-line · nodes.c15.text](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/story/ch-g5-cliff-line.json#L504) | 我說了嗎？我以為是我心裡想的。……我沒有住過河邊。 | 我說出來了嗎？我還以為我只是在心裡想……可是我沒在河邊住過呀。 | 讓她先對自己說出聲感到驚訝，再遲疑地否認住過河邊，維持記憶伏筆。 |
+| **S15** 潤飾 | [ch-g5-low-tide · nodes.a11.text](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/story/ch-g5-low-tide.json#L104) | 這兩個字的中間，空得很開。 | 你看，這兩個字中間空了好大一段。 | 讓孩子跟著看牌子上的空隙，「空得很開」較像逐字翻譯。 |
+| **S16** 潤飾 | [ch-g5-low-tide · nodes.d12a.text](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/story/ch-g5-low-tide.json#L553) | 寫字的人，手好像很急。那個 Help，筆尖把紙劃破了。 | 你看，寫到 Help 的時候，筆尖都把紙劃破了。寫的人好像很著急。 | 讓幼龍先看到紙上的破口，再猜寫字的人很著急，保留 Help。 |
+| **S17** 優先 | [ch-g5-low-tide · nodes.d15.text](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/story/ch-g5-low-tide.json#L577) | 我們有開頭，也有結尾。中間還沒有。 | 開頭和結尾都看得清楚，中間那一段還得等紙乾了才能看。 | 接續水漬裡的黑點，說清楚還缺哪一段、為什麼要等，沒有先猜字數。 |
+| **S18** 優先 | [ch-g5-missing-word · nodes.a07a.text](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/story/ch-g5-missing-word.json#L88) | 是寇爾！巴特的湯還替他熱著。他往哪裡走了？ | 是寇爾！巴特還幫他熱著湯呢！他往哪裡走了？ | 把正在熱湯的巴特放回主詞位置，免得聽起來像湯在照顧寇爾。 |
+| **S19** 潤飾 | [ch-g5-missing-word · nodes.c09.text](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/story/ch-g5-missing-word.json#L377) | 先別打開。拿到底下的大書桌去，那裡燈亮，手也穩。 | 先別打開。我們拿到樓下的大書桌上再看，那裡燈亮，手也放得穩。 | 說清楚要移到樓下，避開「底下」可能指桌底的歧義。 |
+| **S20** 優先 | [ch-g5-river-moved · nodes.a11.text](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/story/ch-g5-river-moved.json#L92) | 我們在找一個岸。十六年前，有人在那裡亮過燈。 | 我們在找一段河岸。十六年前，有人在那裡點過燈。 | 改用台灣常說的「一段河岸」和「點燈」，保留時間和地點線索。 |
+| **S21** 潤飾 | [ch-g5-river-moved · nodes.b13.text](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/story/ch-g5-river-moved.json#L290) | 明天我們去找找看。圖上的渡口，到底在不在。 | 明天我們去找找看，圖上畫的渡口到底在不在。 | 把一句邀約接完整，讓孩子聽得出隔天要查證什麼。 |
+| **S22** 優先 | [ch-g5-silent-granary · nodes.n03.text](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/story/ch-g5-silent-granary.json#L325) | 可是燈是溫的。他每天都打開。 | 可是燈還是溫的耶！他每天都會翻開這本帳本吧？ | 補出打開的是帳本。燈還溫只能推測有人來過，每天重算要等翻開帳本才能證實。 |
+| **S23** 優先 | [ch-g3-eleventh-chime · nodes.a20.text](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/story/ch-g3-eleventh-chime.json#L221) | 羽毛在桿子上，旗子在塔頂，樹在坡上。去看，看完來告訴我。 | 去看看桿子上的羽毛、塔頂的旗子，還有坡上的樹。看風怎麼吹動它們，再來告訴我風有多大。 | 隔了好幾格才出發。接回奧登剛才問的風有多大，讓孩子自己對口訣，留下猜風的樂趣。 |
+
+## 任務、長路和場景
+
+| 編號 | 原文位置 | 原文節錄 | 建議 | 為什麼 |
+|---|---|---|---|---|
+| **Q01** 潤飾 | [m3-sixteen-years-late · nodes.p02.title](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/quests/m3-sixteen-years-late.json#L703) | 沒有寄的短信 | 沒寄出去的那封信 | 補上「封」和「寄出去」，讓孩子知道這是紙上的信。 |
+| **Q02** 潤飾 | [m3-eleventh-ring · nodes.c08.text](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/quests/m3-eleventh-ring.json#L497) | 第九條！床單上的洞是剪刀剪的！老奶奶！ | 老奶奶，妳看第九條！床單上的洞是用剪刀剪的！ | 幼龍指著布條喊人，先叫奶奶再說發現，比三個驚嘆句好跟。 |
+| **Q03** 潤飾 | [m3-blank-column · nodes.e16.text](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/quests/m3-blank-column.json#L1017) | 同一個鞋匠。同一個地方。 | 靴子是同一個鞋匠做的！那兩雙都從同一個地方來嗎？ | 讓幼龍從兩雙靴子的記號追問來處，接住老信使下一句的疑問。 |
+| **Q04** 優先 | [m5-count-together · nodes.b11.text](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/quests/m5-count-together.json#L338) | 頭疼的，想吐的，腿沒有力氣的，舉手。不要逞強。 | 有人頭痛、想吐，或是腿沒力嗎？請舉手，別逞強。 | 希爾薇在清點身體不舒服的人，說清楚只要有一種症狀就舉手。 |
+| **Q05** 潤飾 | [m5-count-together · nodes.b12.text](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/quests/m5-count-together.json#L344) | 舉起來十一隻手。 | 有十一個人舉手。 | 原文倒裝，孩子得先數手再猜人數。 |
+| **Q06** 潤飾 | [m5-count-together · nodes.b23.text](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/quests/m5-count-together.json#L522) | 頭疼不疼？跟我說實話。……好。那你走我旁邊，薇拉走後面。 | 你會頭痛嗎？跟我說實話。……好。那你走我旁邊，薇拉走後面。 | 和剛才清點症狀時用同一個說法，保留希爾薇等你回答的停頓。 |
+| **Q07** 潤飾 | [m5-eight-bells · nodes.c07.text](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/quests/m5-eight-bells.json#L669) | 壞了！我說什麼來著！今天壞一只，明天壞兩只！ | 壞了！你看，我早就說了吧！今天壞一只，明天壞兩只！ | 換掉「我說什麼來著」，留下他急著證明自己猜對的口氣。 |
+| **Q08** 潤飾 | [m5-snowbound · nodes.d10.text](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/quests/m5-snowbound.json#L847) | 屋裡有人倒吸了一口氣。貝琪的眼睛從那六個人身上一個一個數過去，數完了，轉頭去看牆邊的木板。 | 屋裡有人倒吸了一口氣。貝琪看著那六個人，一個一個數過去，數完才轉頭去看牆邊的木板。 | 原句變成眼睛在數人。讓貝琪做動作，保留她先數人再看木板的順序。 |
+| **Q09** 潤飾 | [q3-always-east · nodes.a02.text](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/quests/q3-always-east.json#L99) | 湯都快涼了。先生，你為什麼每次都要轉椅子？ | 湯都快涼了。您怎麼每次都得先轉一下椅子？ | 旅店主人招呼老客人，用敬語即可，也避開設定裡不作稱呼的「先生」。 |
+| **Q10** 潤飾 | [q3-half-boat · adds.3.talk.2](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/quests/q3-half-boat.json#L97) | 第五家的老爺爺，每次都說他早就醒了。……他叫什麼來著？我再想想。 | 第五家的老爺爺，每次都說他早就醒了。……他叫什麼名字啊？我再想想。 | 換掉「什麼來著」，讓葛蕾塔像在自言自語。 |
+| **Q11** 優先 | [q3-who-goes-first · nodes.a05.text](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/quests/q3-who-goes-first.json#L219) | 誰曉得光是「誰先下哨」，就能讓上三天。 | 誰曉得光是為了「誰先下哨」，他們兩個就你讓我、我讓你，讓了三天。 | 「讓上三天」容易讀成讓人上哨三天。接回兩人互相推讓的笑點。 |
+| **Q12** 優先 | [q5-tie-your-shoe · nodes.b06.text](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/quests/q5-tie-your-shoe.json#L182) | 她唱到 “home again”，尾巴總是輕輕往上翹。 | 船首像一唱到 “home again”，最後一個音總會輕輕往上揚。 | 上一段幼龍正用尾巴打水窪。「尾巴」會讓人以為在看龍，這裡要聽歌聲。 |
+| **Q13** 優先 | [q5-tie-your-shoe · nodes.b08b.text](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/quests/q5-tie-your-shoe.json#L219) | 四下只拍了三下，里歐的靴子抬在那裡，不曉得該不該放下來。 | 原本一句要拍四下，這回只拍了三下。里歐抬著腳，不曉得該不該踩下去。 | 分清楚該有的四拍和實際的三拍，接回里歐用靴子踩石頭的動作。 |
+| **Q14** 優先 | [s3-seat-of-the-river · nodes.b05.text](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/roads/s3-seat-of-the-river.json#L188) | 走。上岸。現在。 | 快上岸！大家快上岸！ | 山洪就要衝到腳邊，直接喊清楚誰要往哪裡跑。「現在」擺在句尾像英語直譯。 |
+| **Q15** 優先 | [s3-stolen-weight · nodes.p01.questions.3.explanation](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/roads/s3-stolen-weight.json#L122) | 柿子一顆也沒有少，只有風吹的日子才會變輕。拿走重量的不是人，跟乾風有關係。 | 一百顆柿子都還在。你看，沒風的那兩天，秤出來都是十四公斤。後來起了風，就連風小的那兩天，柿子也變輕了。難怪小孫子說風是「小偷」！ | 引孩子看表裡有風和無風的差別，免得以為柿子一定要有風才會變輕。先不說破下一段才發現的水分。 |
+| **Q16** 優先 | [s3-three-wet-steps · note](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/roads/s3-three-wet-steps.json#L13) | 十年不帶傘的信差，今天把全街的信都滴溼了。他走的路，明明和昨天一樣。 | 信差送了十年的信，從沒帶過傘。今天他走的路跟昨天一樣，怎麼全街的信都溼了？ | 「把信都滴溼」讀起來像信差往信上滴水。改用淋雨的說法，留下雨廊街的疑點。 |
+| **Q17** 優先 | [s5-what-a-coincidence · nodes.b05.text](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/roads/s5-what-a-coincidence.json#L159) | 今晚先別開。明天起，重新排一張。 | 今晚先別開閘。明天起，我們得把放水的日子重新排過。 | 兩邊的水閘同時放水會淹到人家。「別開」和「排一張」少了受詞。 |
+| **Q18** 潤飾 | [w3-river-that-carries · nodes.b02.text](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/roads/w3-river-that-carries.json#L115) | 今天的。昨天的。很久的。 | 這桶是今天的，這桶是昨天的。最後這桶啊，放很久了。 | 摩頓正揭開布給人看三個桶子。「很久的」改成放了多久，留給孩子看下一段桶裡有什麼。 |
+| **Q19** 優先 | [chime-watch · objects.18.talk.1](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/maps/chime-watch.json#L384) | 朝東南的那一面沒有字，只有風磨過的痕跡。你摸了摸，不像是風磨的。 | 朝東南的那一面沒有字，看起來像是被風磨平了。你伸手一摸，又覺得不太像。 | 先看再摸有兩種判斷。先寫成猜測，才不會前一句就斷定是風吹的。 |
+| **Q20** 優先 | [chime-watch · traces.1.talk.0](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/traces/chime-watch.json#L11) | 短信用杯子壓著，露出一個小小的角。風把紙角翻起來，又放下去。 | 杯子底下壓著一封信，只露出一角。風把紙角掀起來，又輕輕放下。 | 「短信用杯子」不容易斷詞。先看見杯子和紙，保留風翻動信紙的動作。 |
+| **Q21** 潤飾 | [chime-watch · traces.11.talk.0](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/traces/chime-watch.json#L21) | 小凳子上放著一條摺好的毯子。今天沒有人在這裡站崗，只有人在這裡坐。 | 小凳子上放著一條摺好的毯子。今天不用站崗，可以坐著看羊了。 | 讓玩家知道凳子和看羊的關係，呼應物件名「坐著看羊的凳子」。 |
+| **Q22** 潤飾 | [everlight · rooms.0.objects.1.talk.0](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/maps/everlight.json#L362) | 桌角刻著一條小魚。不是你刻的，是很久以前坐在這裡的人刻的。 | 桌角刻著一條小魚。很久以前，有人就坐在你這個位子上，刻下了這條魚。 | 書桌的重點是很久以前坐在同一處的人，省去多餘的否定。 |
+| **Q23** 潤飾 | [three-lamps-harbor · rooms.0.objects.1.talk.2](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/maps/three-lamps-harbor.json#L641) | 靠門那個位子我坐過一次。不是不好坐，是覺得坐到別人的。 | 靠門那個位子我坐過一次。才坐下，就覺得好像占了別人的位子。 | 蒂莉九歲，用坐下那一刻的感覺，保留她還沒說位子該留給誰的懸念。 |
+| **Q24** 潤飾 | [thunder-cliff · objects.5.talk.1](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/maps/thunder-cliff.json#L204) | 抄書最難的不是寫，是看見寫錯的地方，手還要照著錯的寫。 | 抄書最難的地方啊，就是明明看出哪個字寫錯了，還得照著抄。 | 讓抄書的席恩說明難在哪裡，省去「最難的不是寫」和連續三個「寫」。 |
+
+## 教材和閱讀
+
+| 編號 | 原文位置 | 原文節錄 | 建議 | 為什麼 |
+|---|---|---|---|---|
+| **E01** 優先 | [science-g3 · lost.cards[11].signs[0].text](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/data/knowledge/science-g3.json#L82) | 豆子泡了十天的水，還是圓圓的豆子 | 豆子放在溼棉花上，四周溫暖又通風，過了十天還是沒動靜 | 泡水十天也可能因缺氧而沒有發芽。改用溼棉花，排除這個干擾，又避開了題目要猜的字。 |
+| **E02** 優先 | [science-g3 · lost.cards[11].why](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/data/knowledge/science-g3.json#L81) | 豆子和果核得到水以後，會冒出小小的新植物 | 大多數的種子有了水分、空氣和合適的溫度，才會長出小根，接著冒出嫩芽 | 原句讓人以為只要澆水就會發芽。和三年級自然題庫的種子實驗對齊。 |
+| **E03** 潤飾 | [science-g3 · lost.cards[6].why](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/data/knowledge/science-g3.json#L48) | 東西抖動時發出來的，傳到耳朵，我們才聽得見 | 東西振動就會發出聲音，聲音傳到耳朵，我們才聽得見 | 原句「東西抖動時發出來的」缺主詞。點出振動、發聲、聽見的先後。 |
+| **E04** 優先 | [science-g5 · lost.cards[0].why](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/data/knowledge/science-g5.json#L8) | 兩個東西貼著移動時，會有一股力把它們拖慢 | 兩個物體互相接觸時，摩擦力會阻礙它們沿著接觸面滑動 | 腳踩地、繩結不鬆靠的也是摩擦力，原句只說移動中把兩者拖慢，解釋不了這兩個線索。 |
+| **E05** 優先 | [science-g5 · lost.cards[10].why](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/data/knowledge/science-g5.json#L75) | 光從空氣走進水或玻璃時會轉彎 | 光從空氣斜射進水或玻璃時，前進的方向會改變 | 補上斜射條件。垂直射入時，光的前進方向不會改變。 |
+| **E06** 潤飾 | [science-g5 · lost.cards[12].why](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/data/knowledge/science-g5.json#L88) | 綠色的葉子會用陽光、水和空氣做出養分 | 綠葉利用陽光，把水和空氣中的二氧化碳變成養分 | 五年級已經要分辨氧氣和二氧化碳，只說空氣容易混淆。 |
+| **E07** 潤飾 | [science-g5 · lost.cards[7].why](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/data/knowledge/science-g5.json#L55) | 酵母和一些很小的生物，會把食物變成新的味道 | 酵母菌、乳酸菌等微生物會分解糖，酵母菌產生的氣體能讓麵糰膨脹，乳酸菌則能讓牛奶變酸 | 原句只說「新的味道」，無法說明麵糰為何沒有變大。用兩個題內例子分別說明。 |
+| **E08** 潤飾 | [social-g3 · lost.cards[11].why](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/data/knowledge/social-g3.json#L74) | 大家用同一份日子表，約定才不會弄錯 | 翻開日曆，就能查到某月某日是星期幾，方便跟人約時間 | 「同一份日子表」生硬，改成孩子會做的查日期動作。 |
+| **E09** 優先 | [social-g5 · lost.cards[1].why](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/data/knowledge/social-g5.json#L14) | 把雙方答應的事寫清楚、簽上名字，以後才有依據 | 雙方說好要做哪些事，彼此就有了約定，把內容寫下來，日後有爭議時就能拿出來核對 | 口頭約定也可能成立契約，原句容易讓孩子以為一定要寫下來、簽名才算。 |
+| **E10** 潤飾 | [social-g5 · lost.cards[15].why](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/data/knowledge/social-g5.json#L98) | 寫明圖上的一公分，等於真正的多少距離 | 比例尺告訴我們，地圖上的一公分代表實際有多遠 | 「真正的多少距離」不合口語。改用「代表」表達圖上長度和實際距離的關係。 |
+| **E11** 優先 | [social-g5 · lost.cards[15].signs[0].text](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/data/knowledge/social-g5.json#L99) | 地圖上兩座城隔一根手指，沒人知道要走多久 | 地圖上兩座城相隔一指寬，卻沒人算得出兩地相距幾公里 | 走多久還取決於速度，改問實際距離，讓比例尺成為判斷的關鍵。 |
+| **E12** 潤飾 | [social-g5 · lost.cards[16].back](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/data/knowledge/social-g5.json#L104) | 看一眼地圖，就知道哪條山路比較輕鬆 | 攤開登山地圖，又看得出哪一段山路比較陡了 | 路線長短和路況都會影響走起來累不累。讓結尾直接回到孩子能從圖上讀出的坡度。 |
+| **E13** 優先 | [science-grade3-own · questions[91].prompt](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/data/questions/science-grade3-own.json#L2050) | 用一個磁鐵的兩極分別靠近三塊東西：甲兩次都被吸，乙一次被吸、一次被推開，丙兩次都沒反應。哪一個說法正確？ | 甲、乙、丙三樣東西裡，有一塊鐵、一塊小磁鐵和一塊木頭。拿另一塊磁鐵的兩極輪流靠近每樣東西的同一端。甲兩次都被吸引，乙一次被吸引、一次被推開，丙兩次都沒反應。哪一個說法正確？ | 光靠吸引無法確認材料含鐵。先交代三種候選物，才有足夠線索推出原來的正解。須連同解析一起調整。 |
+| **E14** 優先 | [science-grade3-own · questions[91].explanation](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/data/questions/science-grade3-own.json#L2058) | 會被推開的一定是磁鐵，所以乙是磁鐵。甲兩次都被吸，沒有同極相斥，是含鐵的東西；丙沒有反應，不含鐵。 | 三樣東西裡，只有小磁鐵會被另一塊磁鐵的同極推開，所以乙是小磁鐵。甲兩次都被吸引，是鐵塊。丙兩次都沒反應，是木塊。 | 配合本題新增的三種材料，避免推論所有沒被磁鐵吸引的東西都不含鐵。 |
+| **E15** 優先 | [social-grade5-own · questions[51].explanation](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/data/questions/social-grade5-own.json#L1160) | 地勢越高，氣溫越低，大約每上升一千公尺下降六度。山上不會更遠離太陽，反而稍微近一點，所以和距離無關。 | 一般來說，海拔每升高一千公尺，氣溫就下降約六度。從海邊到三千公尺高的山上，可能差了十八度，難怪夏天也要帶外套。 | 原句把海拔高說成一定離太陽較近。改用題目給的三千公尺估算，讓孩子理解溫差。 |
+| **E16** 潤飾 | [science-grade5-hub · questions[92].explanation](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/data/questions/science-grade5-hub.json#L2048) | 每一秒走的距離分別是5、15、25公分，同樣是1秒卻走得越來越遠，所以小車越來越快。要比較的是每秒增加多少，不是總距離。 | 第一秒滑了5公分。第二秒從5公分滑到20公分，滑了15公分。第三秒又滑了45－20＝25公分。每一秒滑的距離越來越長，表示小車越滑越快。 | 補出從累計距離換算每秒距離的過程，避免把20、45公分當成各秒滑行的距離。 |
+| **E17** 潤飾 | [science-grade5-own · questions[121].explanation](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/data/questions/science-grade5-own.json#L2720) | 距離相同時，花的時間越少，跑得越快，10秒最少，所以是乙。15秒的數字最大，卻是最慢的。 | 同樣跑60公尺，誰花的時間最短，誰就跑得最快。乙只花10秒，跑得最快。丙花了15秒，比其他三人都久，跑得最慢。 | 「15秒的數字最大，卻是最慢的」把數字當成跑者，改由乙、丙直接對照。 |
+| **E18** 潤飾 | [social-grade5-own · questions[117].prompt](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/data/questions/social-grade5-own.json#L2645) | 地圖上一公分代表實際五百公尺。甲、乙兩村在圖上的直線距離是四公分，但是開車要走六公里。為什麼開車的路比較長？ | 地圖上一公分代表實際五百公尺。甲、乙兩村在圖上的直線距離是四公分，開車卻要走六公里。下列哪一項最可能是原因？ | 題幹沒有交代地形，只能判斷彎曲山路是可能的原因，不能斷定當地有山。 |
+| **E19** 潤飾 | [r3-005 · questions[3].explanation](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/readings/r3-005.json#L84) | 漏水的桶子沒有人想偷，要緊的是木桶離不開它。 | 上回水桶一藏起來，那隻叫「木桶」的鵝就叫了一整夜。牠少不了這只水桶。 | 沒人想偷是文外猜測。回扣鵝叫整夜的證據，也分清楚「木桶」和水桶。 |
+| **E20** 優先 | [r3-009 · questions[3].explanation](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/content/readings/r3-009.json#L88) | 前一句說，哨站有十二個士兵，「還有一個孩子」。沒有人和他一樣高，就是沒有別的孩子。所以那個有雀斑的小騎士，他才會「看了很久」。 | 故事開頭說哨站有十二個士兵，「還有一個孩子」，就是尤安。哨站裡陪著他的都是大人，難怪他看到那個有雀斑的小騎士，會看那麼久。 | 身高不同不能推出沒有其他孩子。由開頭列出的人數判讀，再說明尤安的反應。 |
+
+## 介面和戰鬥指引
+
+| 編號 | 原文位置 | 原文節錄 | 建議 | 為什麼 |
+|---|---|---|---|---|
+| **U01** 優先 | [Guide · 喚名](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/ui/Guide.tsx#L71) | 答對得到星星，連續答對得更多。 | 答對一題得 1 顆星。從連續答對第 3 題起，每題得 2 顆，最多存 5 顆。 | 對照 duel.ts 的連對規則，孩子才算得出離合擊還差幾題。 |
+| **U02** 潤飾 | [Guide · 大道與小站](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/ui/Guide.tsx#L70) | 故事最後的「手札小註」，寫的是臺灣真的有的東西。 | 讀完故事，翻到「手札小註」，就能看看故事裡的事跟臺灣有什麼關係。 | 讓玩家知道讀完後可以接著找什麼。 |
+| **U03** 潤飾 | [Guide · 找任務](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/ui/Guide.tsx#L69) | 同一時間只跟著一件：上方寫的、「帶路」走的，都是這一件。 | 一次只能跟著一件任務。按「帶路」，就會往畫面上方那件任務的地點走。 | 說清楚按下按鈕後會去哪裡。 |
+| **U04** 優先 | [Guide · 輸了怎麼辦](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/ui/Guide.tsx#L72) | 看懂了會得到餘燼，下一場開場帶 2 顆星。 | 看懂這一題，就能拿到餘燼。下一場開始時，餘燼會幫你加 2 顆星，最多 5 顆。 | 裝備也能加星，合計有上限。請和營火、戰前提示一起看。 |
+| **U05** 優先 | [Campfire · 營火夜談](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/ui/Campfire.tsx#L47) | 得到餘燼：下一場開場就帶 2 顆星。 | 拿到餘燼了！下一場開始時加 2 顆星，最多 5 顆。 | 與手札同步。開場星數還要算裝備，見 duel.ts。 |
+| **U06** 優先 | [BattlePanel · 戰前](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/ui/BattlePanel.tsx#L225) | 掌心的餘燼還溫著。開場就帶 2 顆星。 | 掌心的餘燼還溫著。開場加 2 顆星，最多 5 顆。 | 保留餘溫的描寫，分清加成和總數。只在手札、營火同步改時採用。 |
+| **U07** 優先 | [Practice · 練習](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/ui/Practice.tsx#L37) | 答錯的會記進手札，不給經驗和金幣。 | 練習不會拿到經驗值或金幣。答錯的題目會記在手札裡。 | 原句容易讓人以為答對就有獎勵。 |
+| **U08** 潤飾 | [Practice · 練習](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/ui/Practice.tsx#L45) | 這一科這個年級，還沒有這種題目。換一種試試看。 | 這個年級的這一科還沒有這種題目。換一種試試看。 | 讀起來較順，保留下個動作。 |
+| **U09** 潤飾 | [Guide · 喚名](https://github.com/u9401066/muse-dragon-pet-adventure-saga/blob/d684c292107e1f1162a2510acf64d81afb2164cc/src/ui/Guide.tsx#L71) | 沙漏流完，牠會先動手；題目還在，可以慢慢想。 | 沙漏流完，對手會先行動一次。原來那題還能答，你可以慢慢想。 | 對手可能只蓄力，延續原題的規則要講明白。 |
