@@ -76,7 +76,7 @@ KINDS.hand = {...KINDS.map, name: '五年級的動手題', hands: true, edit: d 
 const marks = {ok: 0, bad: 0};
 async function play(browser, id) {
   const kind = KINDS[id], c = await browser.newContext({viewport: {width: 390, height: 844}, hasTouch: true, isMobile: true}), p = await c.newPage();
-  p.setDefaultTimeout(9000);
+  p.setDefaultTimeout(+(process.env.WAIT||9000));
   p.on('pageerror', e => { marks.bad++; console.log('ERR', e.stack.slice(0, 400)); });
   let shots = 0;
   const k = {
@@ -139,7 +139,7 @@ async function play(browser, id) {
     if (kind.road) await check('影子不拿用品出來用', !await k.b('劃掉一個').count());
     else { await k.b('劃掉一個').click(); await k.wait(200); await check('用木籤劃掉一個選項', await p.locator('.choice.struck').count() === 1); }
     const start = await state();
-    await k.b('改成手動').click(); await k.wait(150); await k.shot('manual');
+    await k.b('改成手動').click(); await k.wait(500) /* 同一個位置換了字，0.4 秒內再按不算 */; await k.shot('manual');
     // 有星星時先停下來選招，回到題目才看得到「交給夥伴」
     if (!kind.road) { await check('切成手動，馬上可以選招', await p.locator('.skills .skill:enabled').count() > 0); await k.b('回到題目').click(); }
     await k.b('交給夥伴').click(); await k.wait(150);
