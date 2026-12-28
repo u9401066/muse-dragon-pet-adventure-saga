@@ -1,3 +1,4 @@
+import { clearTown, snowyTown } from './sheet.ts';
 import { art as districtArt, houses as districtHouses } from '../quarters090/sheet.ts';
 import coldRoom from '../bld-old-beacon.webp';
 import { courts } from './footings.ts';
@@ -310,3 +311,10 @@ for (const [id, [url]] of Object.entries(vistas)) scenerySheets['town-sky-' + id
 Object.assign(scenerySheets,districtArt);
 scenerySheets['town-tide-awake']=scenerySheets['town-tideTower']!;
 scenerySheets['town-tideTower']=districtArt['town-qc-tide-dark']!;
+
+/** 冬景和無雪景各有貼圖名。下一鎮預載時不會蓋掉眼前的同一棟屋。 */
+export const townKey = (key: string, snow: boolean) =>
+  (snow ? snowyTown : clearTown)[key] ? key + (snow ? '~snow' : '~bare') : key;
+for (const [snow, entries] of [[false, clearTown], [true, snowyTown]] as const)
+  for (const [key, url] of Object.entries(entries))
+    scenerySheets[townKey(key, snow)] = { ...scenerySheets[key]!, url };

@@ -303,3 +303,10 @@
 {"file":"docs/images/reading.webp","sha":"b75347e9b46b84dc6fb991f3faec5bb3f245a4516e5b52dd30f0098d0311435f","use":"文件截圖","note":"文件閱讀模式，長段文字和底部讀完按鈕"}
 {"file":"docs/images/title.webp","sha":"3109796cfd0834d65402a865aa98acd28347d1a2a935797afe105be92d9fbf74","use":"文件截圖","note":"文件封面朝向日出與塔，按鈕文字需核對當前版本"}
 {"file":"assets/items/src/item-star-berry.svg","sha":"6bb93fdb614abc69d8e109bfc0beeff7cdf56f6ab13bed65ef3632bd10bb4ad8","use":"開發參考","note":"六顆藍果配星紋，粗外框和高光偏卡通。僅供舊版向量來源比對，勿覆蓋遊戲載入的 WebP。"}
+{"file":"assets/ref/roads080/before-after.jpg","sha":"d4b9460b1e80a244190f2ffbd624d03b1b36f099f3124b9d166a39c01dd3dde1","use":"開發參考","note":"舊網與定案網並排比對，里程與分岔為設計資料，未當作遊戲路面。"}
+{"file":"assets/ref/roads080/kingdom.jpg","sha":"95e991648a5d6ed61fa0c7ad4abd0072aaa9dbdee953be31bc6ba6be5057d4dd","use":"開發參考","note":"洛恩全境的路網與渡河點，依 c12a5235 版取代 75 段舊方案。"}
+{"file":"assets/ref/roads080/east.jpg","sha":"210f2a9f561bd8e46aeb0043f98db55217d8c671faa27eafb8f80987c1ebd13a","use":"開發參考","note":"東側路網分區，核對渡口、邊境與路塔方向。"}
+{"file":"assets/ref/roads080/north.jpg","sha":"466a171a4c63d71e3e863dd7877d39e760dd253ed10c7cf5b01a32c0e2ef60f6","use":"開發參考","note":"北方路網分區，山地運糧線與封閉舊路分色。"}
+{"file":"assets/ref/roads080/south.jpg","sha":"c30890d1d1778516ab5a333b29470d13e0f50c5dd485cfca6d2e0a8eb5ffb486","use":"開發參考","note":"南部路網分區，海岸線、水路和陸路另列。"}
+{"file":"assets/ref/roads080/west.jpg","sha":"d71421adcd33e4bdd3ca31adfd373f88a44df44e832b1011b08628ecda91a4ae","use":"開發參考","note":"西側路網分區，確認鏡湖周圍的分歧與接岸位置。"}
+{"file":"assets/ref/ruins090/map.jpg","sha":"2d89b560851715a436b655b10ce986b9f6b6e60c561e944d85783ad55d839e3e","use":"開發參考","note":"十九處遺跡位置與分區的討論圖，內容另見 13761e44 的審查意見，非正式場景美術。"}

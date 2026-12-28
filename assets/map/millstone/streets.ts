@@ -16,7 +16,7 @@ import type { Sheetlike } from '../../../src/ui/world/board.ts';
 import { kindOf } from '../../../src/engine/streets.ts';
 import { streetOf } from '../streets/index.ts';
 import { TILE as T } from '../../../src/engine/map.ts';
-import { edgesOf, towns } from './scenery.ts';
+import { edgesOf, townKey, towns } from './scenery.ts';
 import { masonry } from '../verge/masonry.ts';
 import { buildingShade } from '../verge/shade.ts';
 import { fringe } from '../verge/fringe.ts';
@@ -71,7 +71,7 @@ export function finishFloor<S extends Sheetlike>(el: S, zone: Zone, room: string
     if (here(x-a, y-b, a*2, b*2)) dab(x,y,a,b,color);
   };
   const stamp = (key: string, x: number, y: number, width: number, foot=.95, flip=false) => {
-    const id = 'town-' + key;
+    const id = townKey('town-' + key, snow);
     if (!textures.exists(id)) return;
     const plain = textures.get(id).getSourceImage() as HTMLImageElement, img = !snow ? plain : frosty(zone.id, key) ? frosted(plain) : key.startsWith('bank-') ? frosted(plain, 'plot') : plain;
     const height = width * img.height / img.width;

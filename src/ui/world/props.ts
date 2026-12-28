@@ -1,3 +1,4 @@
+import { townKey } from '../../../assets/map/millstone/scenery.ts';
 import { inkedCanvas, mapInk } from './lettering.ts';
 import { neighbour, neighbours } from '../../../assets/map/town048/people.ts';
 /**
@@ -180,6 +181,10 @@ export function zoneSheets(sprites: readonly string[]): string[] {
   return Object.entries(SHEETS).flatMap(([k, s]) => (s && !PARTY.includes(base(k)) && !(base(k) in suits) && ((s.foot !== PERSON_FOOT && !RARE.includes(k) && !details[k]) && !k.startsWith('trace-') || here.has(base(normalKey(k)))) ? [k] : []));
 }
 
+/** 預抓和真正進鎮要用同一份圖。是否有雪依進鎮時的地面決定，含故事指定的積雪。 */
+export const townSheets = (sprites: readonly string[], ground?: string) =>
+  zoneSheets(ground ? [...sprites, `ground-${ground}`] : sprites).map(key => townKey(key, ground === 'snow'));
+
 export const isDrawn = (name: string): boolean => name in DRAWN;
 export const DRAWN_NAMES: readonly string[] = [...new Set([...Object.keys(DRAWN), ...Object.keys(SHEETS)])];
 /** 鎮民的立牌：依名字找正式圖，還沒有圖的先用劇本指定的墨線小人 */
@@ -215,7 +220,7 @@ export class Props {
     if (sheet && this.textures.exists(key)) {
       const plain = this.textures.get(key).getSourceImage() as HTMLImageElement, white = snow ? '~frost' : '', img = snow ? frosted(plain, 'foot') : plain;
       const source = sheet.words ? this.write(key + white, img, sheet.words, anew) : snow ? this.make(key + white, () => frosted(plain, 'foot')) : key;
-      return facade(key, source, sheet, this.textures.get(source).getSourceImage() as HTMLImageElement, (id,draw) => this.make(id,draw));
+      return facade(key.split('~')[0]!, source, sheet, this.textures.get(source).getSourceImage() as HTMLImageElement, (id,draw) => this.make(id,draw));
     }
     const drawn = DRAWN[name];
     if (!drawn) return { key: name, scale: 0.5, foot: 1, spots: {} };

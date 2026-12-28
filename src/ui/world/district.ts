@@ -7,14 +7,14 @@ import { tarnCenter } from '../../engine/landform/alpine.ts';
 import { islandArt } from './island.ts';
 import { meanders } from './meander.ts';
 import type { Pt, Realm } from '../../engine/realm.ts';
-import { LAND_ART, LOOK } from './land-art.ts';
+import { LAND_ART, LOOK, winterCrowns } from './land-art.ts';
 import type { Art } from './land.ts';
 
 // 地磚烘焙用的圖可以延後，會交給 Phaser 建立牌的樹石保留在共用包。
 // 網站逐張取，舊分包版也不可為了取平地順便解開所有山水。
 export function landPack(key: string) {
   if (yardArt.includes(key)) return 'farmsteads';
-  if (key === 'rain-tree-winter') return 'winter-crown';
+  if (winterCrowns.includes(key)) return 'winter-crown';
   if (key === 'ground-snow') return 'snowfield';
   if (key === 'range-snow') return 'snow-ridges';
   if (/^range-(forest|ochre|slate)$/.test(key)) return 'ridges';
@@ -137,10 +137,10 @@ export class LandImages {
   }
 
   private keep(key:string) {
-    return key==='rain-tree-winter' || common.includes(key) || this.here.has(key) || this.last.has(key);
+    return winterCrowns.includes(key) || common.includes(key) || this.here.has(key) || this.last.has(key);
   }
 
-  winterTree() { void this.load('rain-tree-winter'); }
+  winterTree(key: string) { return this.load(key); }
 
   private load = (key:string) => {
     if (this.art[key]) return;

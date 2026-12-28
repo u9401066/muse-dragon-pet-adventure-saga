@@ -25,7 +25,7 @@ import { Trail as GroundTrail } from '../../../assets/map/atlas/Trail.ts';
 import { StreetSet, collect, emptyLights } from '../../../assets/map/continuity/set.ts';
 import { mountTraces } from '../../../assets/map/memory/props.ts';
 import { stands } from '../../../assets/map/errands/stands.ts';
-import { towns } from '../../../assets/map/millstone/scenery.ts';
+import { townKey, towns } from '../../../assets/map/millstone/scenery.ts';
 import { finishFloor } from '../../../assets/map/millstone/streets.ts';
 import { StreetMotion } from '../../../assets/map/millstone/motion.ts';
 import { BED, NORTH, SIDE, SOUTH, outskirts, outcrop } from '../../../assets/map/horizon/terrain.ts';
@@ -186,7 +186,8 @@ export class ZoneScene extends Phaser.Scene {
     return this.settled(zone);
   }
   /** 積不積雪，走進城的那一刻就定了。人在鎮上時雪開始積或融了，地面不換；只換樹石會變成半雪半草 */
-  private settled(zone: Zone): Zone {
+  settled(zone: Zone): Zone {
+    if (!this.ready || this.d.zone.id !== zone.id) return zone;
     const { ground: _, ...rest } = zone, { ground } = this.d.zone;
     return ground ? { ...rest, ground } : rest;
   }
@@ -402,8 +403,9 @@ export class ZoneScene extends Phaser.Scene {
       const t = rows[r]![c], h = c * 7 + r * 13 + 210, n = (h % 3) + 1;
       if (t !== '#' && t !== 'T') continue;
       const shape = outcrop(map, c, r);
-      if (shape && this.textures.exists('town-' + shape.id)) {
-        const plain = 'town-' + shape.id, source = this.textures.get(plain).getSourceImage() as HTMLImageElement;
+      const plain = shape && townKey('town-' + shape.id, map.ground === 'snow');
+      if (shape && plain && this.textures.exists(plain)) {
+        const source = this.textures.get(plain).getSourceImage() as HTMLImageElement;
         // 積了雪的城，樹石也積著雪
         const key = map.ground === 'snow' && frosty(map.id, shape.id) ? this.props.make(plain + '~frost', () => frosted(source)) : plain;
         this.stand(key, shape.x, shape.y, shape.width/source.width, .96, front.has(`${c},${r}`) ? Math.max(6, shape.y - (r + 1) * TILE + 14) : 6, true).setFlipX(shape.flip);
@@ -461,7 +463,8 @@ export class ZoneScene extends Phaser.Scene {
     const face = towns[zone.id]?.houses[o.id], done = this.d?.completed ?? [];
     const facade = face === 'tideTower' && towerLit(done) ? 'tide-awake'
       : face === 'qf-pears' && pearDoorOpen(done) ? 'qf-pears-open' : face;
-    return facade && this.textures.exists('town-' + facade) ? 'town-' + facade : detailOf(o, this.d?.completed) ?? spriteOf(o);
+    const key = facade && townKey('town-' + facade, zone.ground === 'snow');
+    return key && this.textures.exists(key) ? key : detailOf(o, this.d?.completed) ?? spriteOf(o);
   }
   private place(o: ZoneObject, lights: Lights): void {
     const [w, h] = o.size ?? [1, 1], x = (o.at[0] + w / 2) * TILE, y = (o.at[1] + h) * TILE;

@@ -8,7 +8,7 @@ type Picture = HTMLImageElement | HTMLCanvasElement;
 type How = 'all' | 'plot' | 'foot';
 const done = new WeakMap<Picture, HTMLCanvasElement>();
 /** 原畫裡已經有雪的 */
-const WHITE = new Set(['fir-snow', 'snow-rock']);
+const WHITE = new Set(['fir-snow', 'snow-rock', 'camphor']);
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
 /** 這座城的哪些圖要撒雪：樹和岩石。草叢太小，撒了只剩一團白 */
