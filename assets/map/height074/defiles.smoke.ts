@@ -17,7 +17,7 @@ test('天險兩側有岩壁，中間留出通道，剖面遠離道路和白霧',
     expect(paceOf(world.ground(x,y)),name).toBeGreaterThan(0);
     for(const [a,b] of ends){
       expect(world.ground(a,b),name).toBe('^');
-      expect(elevation(a,b)-bottom,name).toBeGreaterThan(x===818 ? 500 : 130);
+      expect(elevation(a,b)-bottom,name).toBeGreaterThan(x===770 ? 500 : 130);
       const length=Math.hypot(a-x,b-y);
       let wall=false;
       for(let d=0;d<length;d+=.02){
@@ -28,7 +28,7 @@ test('天險兩側有岩壁，中間留出通道，剖面遠離道路和白霧',
       }
       expect(wall,name).toBe(true);
     }
-    expect(gap,name).toBeCloseTo(x===818 ? 3400 : 1750,-2);
+    expect(gap,name).toBeCloseTo(x===770 ? 3400 : 1750,-2);
     // 取剖面的法線，往兩側各走 2.5 公里，通過缺口時不必撞牆。
     const [a,b]=ends[0],r=Math.hypot(a-x,b-y);
     for(let d=-10;d<=10;d+=.1){

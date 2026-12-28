@@ -1,4 +1,4 @@
-import {schoolGate} from '../../../src/engine/landform/school.ts';
+import {southGate} from '../../../src/engine/landform/school.ts';
 /** 離線複算。bun assets/map/roads074/cape-survey.ts */
 import { roadTower, coastWalks, straight, throughVillage, stoneBridge } from '../../../src/engine/landform/cape-journey.ts';
 import { length, type Pt } from '../../../src/engine/realm.ts';
@@ -57,8 +57,7 @@ export function homeward(){
   const road=world.ways[3]!.pts,castle:Pt=[600,800],school:Pt=[770,1100];
   const join=road.findIndex(([x,y])=>x>=950&&y>=1189);
   if(join<0)throw Error('月牙荒地附近路線有變，請重新量回程');
-  const branch:Pt[]=[school,schoolGate,[769,1092],[785,1082],[810,1070],[835,1069],[856,1079],
-    [880,1098],[914,1131],[938,1166],[950,1189],...road.slice(join)];
+  const branch:Pt[]=[school,southGate,[770,1149],[795,1187],[838,1192],[882,1170],[928,1176],[950,1189],...road.slice(join)];
   const trunk=world.route(castle,school);
   if(distance(trunk.at(-1)!,school)>.1)throw Error('校場未接回城內');
   const candidate=[...branch.slice(1).reverse(),...trunk.slice().reverse()];

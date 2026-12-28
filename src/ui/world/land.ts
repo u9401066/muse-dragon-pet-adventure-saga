@@ -1,3 +1,4 @@
+import { school, schoolGate, southGate } from '../../engine/landform/school.ts';
 import { byDitch, fieldCorner } from './field-corner.ts';
 import { habitatElevation } from '../../engine/landform/ecology.ts';
 import { groundCover, vegetationAt } from './vegetation.ts';
@@ -110,8 +111,14 @@ export class Ground {
   /** 腳印在這一塊裡的樹、岩與動物。會遮住人，所以不畫進地面 */
   scatter(i: number, j: number): Growth[] {
     const X = i * TILE, Y = j * TILE, out: Growth[] = [], put = (key: string, x: number, y: number, h: number, flip: boolean) => { const img = this.art[key]; if (img?.naturalWidth) {
-      // 校場內保留平地，岩壁與唯一入口交給專屬地貌處理。
-      if (h > 50 && hypot(x/S-770,y/S-1100) < 5.6) return;
+      // 校場內保留平地，岩壁與兩端入口交給專屬地貌處理。
+      if (h > 50 && x/S > school[0]-16 && x/S < school[0]+8) {
+        const u=x/S,v=y/S;
+        if (hypot(u-school[0],v-school[1]) < 5.6) return;
+        // 哨塔前的足跡和樹冠都要讓開，留出看得見隊伍的通道。
+        if (abs(u-southGate[0])<3.6 && abs(v-southGate[1]-1)<5) return;
+        if (abs(u-schoolGate[0]-2)<2.4 && abs(v-schoolGate[1])<4) return;
+      }
       h = nativeSpan(h,img.height);
       out.push({ key, x, y, h, w: (h * img.width) / img.height, flip });
     } };

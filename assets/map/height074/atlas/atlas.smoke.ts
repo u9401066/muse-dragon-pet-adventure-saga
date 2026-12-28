@@ -21,11 +21,11 @@ test('七井各勘查點位於陸地，沖刷方向避開井區和鎮心，爐�
       expect(Math.hypot(x-a,y-b)*250).toBeGreaterThan(1000);
     }
   }
-  expect(haul.map(a=>a.km.toFixed(2))).toEqual(['5.32','6.96']);
+  expect(haul.map(a=>a.km.toFixed(2))).toEqual(['5.28','6.96']);
   expect(routes.every(r=>r.grade<=10)).toBeTrue();
   // 改經東門及十二彎後，按遊戲的實際接道點逐段查，避免里程互相抵銷。
-  expect(routes.map(r=>r.km.toFixed(3))).toEqual(['49.197','43.479','56.319','48.351','11.540']);
-  expect(routes.reduce((d,r)=>d+r.km,0)).toBeCloseTo(208.884,3);
+  expect(routes.map(r=>r.km.toFixed(3))).toEqual(['49.197','43.355','56.319','48.351','11.540']);
+  expect(routes.reduce((d,r)=>d+r.km,0)).toBeCloseTo(208.760,3);
 });
 test('情境邊界涵蓋限水、輪伐面積不足及不同年份的糧額',()=>{
   expect(waterDay(10,1)).toMatchObject({people:580,extra:170,washCap:295});

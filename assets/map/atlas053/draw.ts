@@ -1,3 +1,4 @@
+import { schoolGate, southGate } from '../../../src/engine/landform/school.ts';
 import { reefs, lookout } from '../../../src/engine/landform/reefs.ts';
 import { outletPath } from '../../../src/engine/landform/outlet.ts';
 import { lakeIsland, islandContours, islandPeak } from '../../../src/engine/landform/island.ts';
@@ -165,23 +166,28 @@ for(const {at:[x,y],width:rx,front:ry} of towerHills){
 if(!topo)towns+=image('map/roads074/posts/flag',...lookout,23,22);
 else towns+='<path d="M1049.3 1297.6v-13l9 3-9 3" stroke="#562a16" fill="#b34221" stroke-width="1.4"/>';
 labels+=text(1032,1324,'旗臺',15);
+for(const [u,v,id] of [[...schoolGate,'north-watch'],[...southGate,'south-watch']] as const){
+  if(!topo) towns+=image('map/roads074/posts/'+id,u+4,v+3,14,14);
+  else towns+='<path d="M'+u+' '+v+'v-8l6 2-6 2" stroke="#522812" fill="#96341a" stroke-width="1.2"/>';
+}
 const symbols=layout.places as Record<string,(number|string)[]>;
 const places=r.stops.map(({name,at:[x,y]})=>{
   const [id,wide]=symbols[name]??['stores',51];
   const file=id==='stores'?'map/millstone/stores':'maps/depth/'+id;
   const size=String(Bun.spawnSync(['magick','identify','-format','%w %h','assets/'+file+'.webp']).stdout).split(' ').map(Number);
-  const w=Number(wide)*.88,h=w*size[1]!/size[0]!;
+  const w=name==='騎士校場'?34:Number(wide)*.88,h=w*size[1]!/size[0]!;
   if(!h)throw new Error(name);
   return {name,x,y,file,w,h};
 });
 for(const {name,x,y,file,w,h} of places){
-  if(!topo) towns+=shade(x+1,y-2,w*.76,13,'glow')+shade(x+3,y-2,w*.63,10)+image(file,x,y,w,h);
+  if(!topo && name==='騎士校場') towns+=image(file,x,y+h/2,w,h);
+  else if(!topo) towns+=shade(x+1,y-2,w*.76,13,'glow')+shade(x+3,y-2,w*.63,10)+image(file,x,y,w,h);
   // 星塔周圍的 2,400 公尺閉合線很小，入口圓點縮在圈內。
   const small=topo&&name==='星塔';
   towns+=`<circle cx="${x}" cy="${y}" r="${small?1.6:3.6}" fill="#fdf0be" stroke="#582a1c" stroke-width="${small?1:1.8}"/>`;
   if(name==='長明城')labels+=text(600,850,name,34,red,6);
   else if(name==='北倉鎮')labels+=text(638,345,name,18);
-  else if(name==='騎士校場')labels+=text(723,1123,name,21);
+  else if(name==='騎士校場')labels+=text(692,1106,name,18);
   else if(name==='路塔')labels+=text(x-21,y+31,name,21);
   else if(name==='星塔')labels+=text(topo?973:950,437,name,20);
   else if(topo && name==='舊渡口')labels+=text(816,971,name,21);
@@ -222,7 +228,7 @@ function ridge(points:Pt[], width:number) {
 for(const chain of spurs) ridge(chain.slice(1,-1).map(([x,y])=>[x,y]),30);
 ridge(southRidge.slice(0,3),26);
 ridge(southRidge.slice(3),26);
-// 環形谷依實測稜頂兩側的落差下筆。南口不連線，西北瘦羊縫上方仍有岩牆。
+// 環形谷依實測稜頂兩側的落差下筆。南北兩口不連線，西北瘦羊縫上方仍有岩牆。
 if(!topo){
   const [cx,cy]=crater.center, field=heights();
   const polar=(a:number,d:number):Pt=>[cx+d*Math.cos(a),cy+d*Math.sin(a)];
@@ -242,12 +248,12 @@ if(!topo){
       ridges+='<path d="'+face+'Z" fill="'+(light?'#ffe4a1':'#58341f')+'" opacity="'+(.13+rnd()*.17)+'"/>';
       if(!light||rnd()<.5) ridges+=stroke(route([polar(a,edge),polar(a+lean*.5,edge+side*length*.38),toe]),light?'#fff1be':'#4a311d',.7,.28);
     }
-    if(rnd()>.19) ridges+=stroke(route([top,polar(b,rimRadius(b))]),sun>0?'#ffe3a7':'#795435',1.1,.46);
+    if(z>250 && rnd()>.19) ridges+=stroke(route([top,polar(b,rimRadius(b))]),sun>0?'#ffe3a7':'#795435',1.1,.46);
     a=b;
   }
 }
 labels+=text(178,530,'西支稜',17)+text(351,904,'湖東山地',17,ink,2,-66)+text(978,819,'東支稜',17,ink,2,48)
-  +text(437,1060,'湖東盆地',16)+text(819,1200,'環形谷',17)+text(366,1151,'南嶺',21,red,4,-29);
+  +text(437,1060,'湖東盆地',16)+text(765,1166,'環形谷',17)+text(366,1151,'南嶺',21,red,4,-29);
 const [sx,sy]=saddle;
 labels+=stroke(`M${sx-6} ${sy-7}l12 14`,paper,6)+stroke(`M${sx-6} ${sy-7}l12 14`,ink,2.2,1,'2 3');
 if(topo){

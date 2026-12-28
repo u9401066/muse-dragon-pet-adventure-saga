@@ -1,4 +1,4 @@
-import { schoolFace, school, schoolGate } from './school.ts';
+import { northPass, schoolGate, southGate } from './school.ts';
 import type { Pt } from '../realm.ts';
 import { crater, saddle as pass, southRidge, rimRadius } from './south.ts';
 import { outletPath } from './outlet.ts';
@@ -15,8 +15,7 @@ const walls=[
 
 /** 同時給地色、峭壁物件及腳點。0.3 起有岩地，超過 0.5 為岩壁。 */
 export function rockFace(x:number,y:number){
-  if(x>762 && x<778 && y>1092 && y<1108) return schoolFace(x,y);
-  if(y<1087 || y>1203) return 0;
+  if(y<1060 || y>1203) return 0;
   if(x>=317 && x<=493){
     let best=64;
     for(const s of walls){
@@ -33,7 +32,7 @@ export function rockFace(x:number,y:number){
   if(r<20 || r>40) return 0;
   const rim=rimRadius(Math.atan2(dy,dx));
   const mouth=dy>0 ? Math.min(1,Math.max(0,(Math.abs(dx)-4)/5)) : 1;
-  return mouth*Math.max(0,1-Math.abs(r-rim)/7);
+  return northPass(dx,dy)*mouth*Math.max(0,1-Math.abs(r-rim)/7);
 }
 
 /** 舊存檔的腳點若落在新岩面，先就近找山腳，避免跨幾十公里移回大道。 */
@@ -47,10 +46,9 @@ export function nearbyFoot(x:number,y:number):[number,number]|null {
 }
 
 // 第一段接回大路時才用。中繼點不是遊戲中的新路，不能算作驛馬或任務進度。
-const valley:Pt[]=[crater.center,[cx,cy+18],[cx,cy+43],
-  ...Array.from({length:8},(_,i):Pt=>[cx+45*Math.cos(i*Math.PI/4),cy+45*Math.sin(i*Math.PI/4)])];
-const schoolTurns:Pt[]=[school,schoolGate,[769,1092],[769.6,1097.5],
-  ...Array.from({length:12},(_,i):Pt=>[school[0]+8*Math.cos(i*Math.PI/6),school[1]+8*Math.sin(i*Math.PI/6)])];
+const valley:Pt[]=[crater.center,[cx,cy+18],southGate,[cx,cy+43],
+  schoolGate,[756,1060],[764,1080],
+  ...Array.from({length:16},(_,i):Pt=>[cx+42*Math.cos(i*Math.PI/8),cy+42*Math.sin(i*Math.PI/8)])];
 const ridgeTurns:Pt[]=[[374,1066],[340,1095],[308,1104],pass,[390,1130],[420,1170],[316,1194],[339,1164],[341,1197],
   [379,1153],[390,1178],[450,1136],[434,1111],[485,1080],[500,1100]];
 
@@ -107,9 +105,8 @@ export function approachByPass(from:Pt,road:Pt[],water:Water):Pt[]{
   if(!road.length) return road;
   const first=road[0]!;
   const bank=westBank(from), plain=southPlain(...from);
-  const campus=Math.hypot(from[0]-school[0],from[1]-school[1])<34 || Math.hypot(first[0]-school[0],first[1]-school[1])<9;
-  if(!campus && ((!plain && !bank && (from[1]<1020 || from[1]>1260)) || Math.hypot(from[0]-first[0],from[1]-first[1])<3)) return road;
-  const via=campus ? [...schoolTurns,...valley] : plain ? plainTurns : bank ? westTurns[bank] : from[0]<580 ? ridgeTurns : valley;
+  if((!plain && !bank && (from[1]<1020 || from[1]>1260)) || Math.hypot(from[0]-first[0],from[1]-first[1])<3) return road;
+  const via=plain ? plainTurns : bank ? westTurns[bank] : from[0]<580 ? ridgeTurns : valley;
   if(open(from,first,water)) return road;
   const nodes=[from,first,...via],dist=nodes.map(()=>Infinity),prev=nodes.map(()=>-1);
   const pending=new Set(nodes.keys());

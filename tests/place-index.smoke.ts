@@ -100,7 +100,14 @@ test('新存檔不顯示未讀見聞與橋名，退霧後的索引不能帶回�
     expect(ring.at).toEqual(school);
     const html=render(ring);
     expect(html).toContain('掉過一顆星');
-    expect(html).toContain('北偏西');
+    expect(html).toContain('從南口流出去');
+    expect(html).toContain('里斯隕石坑');
+    expect(html).toContain('巴林傑隕石坑');
+    expect(ring.keyword).toContain('隕石坑');
+    const section=profileOf(ring)!;
+    expect(section.km).toBe(22);
+    expect(section.marked.z).toBeCloseTo(98);
+    for(const side of [-1,1]) expect(section.points.some(p=>p.z>500 && (p.at[0]-school[0])*side>0)).toBeTrue();
     expect(html).not.toContain('火山');
     expect(html.match(/<img /g)).toHaveLength(1);
   }finally{r.retreat(before);}

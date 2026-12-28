@@ -58,6 +58,17 @@ export function PlaceFinder({progress,shown,at,name,initial,jump}:{
       {place.image ? <div className="place-art" role="img" aria-label={place.name+'示意圖'}><Plate src={place.image}/></div> : <AtlasProfile place={place}/>}
       <p>{place.note}</p>
       {place.answer && <details><summary>沿著水溝走</summary><p>{place.answer}</p></details>}
+      {place.id==='town:騎士校場' && <details>
+        <summary>隕石坑裡可以做什麼？</summary>
+        <p>小行星高速撞上地面，岩石碎裂、向外拋，地上留下大坑，邊緣隆起。這樣的坑叫「撞擊坑」，也常叫「隕石坑」。光看形狀還不夠，地質學家還得找岩石受過猛烈撞擊的痕跡。</p>
+        <p>王國的環形谷直徑約 15 公里。雨水年年沖下泥沙，漸漸填平谷底。水有了出口，土裡的草籽也發了芽。很久以後，騎士才在老石拱旁立起草靶。</p>
+        <AtlasProfile place={place}/>
+        <p>剖面圖連坑外的山腳也畫進去了。找找兩邊的山頂，猜猜看，量坑的寬度要從哪裡量到哪裡？</p>
+        <h4>地球上的兩座隕石坑</h4>
+        <p>德國的里斯隕石坑曾經有座湖。如今坑裡有大片農田，坑緣還有乾草地。</p>
+        <p>美國亞利桑那州的巴林傑隕石坑也當過訓練場。阿波羅計畫的太空人登月前，曾到這裡練習觀察撞擊留下的地形。</p>
+        <small>資料出處　里斯地質公園〈自然與景觀〉、巴林傑太空博物館〈阿波羅 11 號〉。騎士校場是王國的故事。</small>
+      </details>}
       <Habitat at={place.at}/>
     </article>:<>
       <p className="soft">沿路看過的見聞、蓋過章的小站，都能在這裡找。喚回橋名後，還能查到橋上的詩句。</p>

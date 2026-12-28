@@ -1,3 +1,4 @@
+import { cleftEnds } from '../../../../src/engine/landform/school.ts';
 import { Lines, type Pt } from '../../../../src/engine/realm.ts';
 import { heights } from '../../../../src/engine/landform/index.ts';
 import { climate } from '../../../../src/engine/landform/climate.ts';
@@ -13,7 +14,7 @@ const brooks=inferredStreams(), inferred=new Lines(brooks.map(b=>b.path));
 const study=new Lines(surveyStreams.map(s=>s.path));
 export const markers:Record<string,Pt>={
   '銀脊主峰':[465,375],'冰斗湖':[768,378],'七井南分水點':[395,631],
-  '瘦羊縫':[792.4,1118.4],'風磨勘查點':[753,701],
+  '瘦羊縫':cleftEnds[0],'風磨勘查點':[753,701],
   '上坡井區勘查':[449,516],'礦露頭勘查':[458.5,518.5],
   '洗礦回水勘查':[452,525],'爐場勘查':[459,532],'炭林勘查中心':[481,548],
   '北倉坑口勘查':[565,305],'北倉爐場勘查':[596,342],

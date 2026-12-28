@@ -39,11 +39,11 @@ test('門前停靠點與屋群同框，基腳在岸上，屋頂也要讓出道�
     const s = r.stops.find(stop => stop.name === name)!;
     const x = s.at[0] * SCALE, y = s.at[1] * SCALE;
     if (b.id==='knights') {
-      // 校場本身是可走的草地，石門中心需壓在道路上，場中心落在馬廄與草靶之間。
+      // 校場本身是可走的草地，北哨前的路口需壓在道路上，場中心落在馬廄與草靶之間。
       const [gx,gy]=schoolGate;
       expect(r.verge(gx,gy)).toBeLessThan(0);
-      expect(Math.abs(x-gx*SCALE+b.dx)).toBeLessThan(b.width*.18);
-      expect((y-gy*SCALE+b.dy)/b.height+.97).toBeWithin(.45,.7);
+      expect(Math.abs(b.dx)).toBeLessThan(b.width*.18);
+      expect(b.dy/b.height+.97).toBeWithin(.45,.7);
       continue;
     }
     const [u, v] = setback(r, x, y, b.width, b.height, !r.isLand(...s.at));

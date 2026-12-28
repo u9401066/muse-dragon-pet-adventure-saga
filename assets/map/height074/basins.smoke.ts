@@ -51,8 +51,8 @@ test('兩版灰河故道在堆積前一路降至海面，今日僅西岸天然�
 test('南嶺低地通往鏡湖，環形谷南口通海',()=>{
   expect(descend(lakeValley)).toBeCloseTo(lakeLevel,5);
   expect(world.isLake(...lakeValley.at(-1)!)).toBe(true);
-  expect(descend([[818,1144],[818,1200]])).toBeCloseTo(0,5);
-  expect(world.isLand(818,1200)).toBe(false);
+  expect(descend([[770,1100],[770,1224]])).toBeCloseTo(0,5);
+  expect(world.isLand(770,1224)).toBe(false);
 });
 
 test('鏡湖一般岸段往陸上每公里抬升約三公尺，入湖口和出湖口保留通水空間',()=>{

@@ -42,7 +42,7 @@ test('南嶺埡口和環形谷南口雙向可走，兩側岩面阻擋，舊存�
 });
 
 test('同一組山腳輪廓決定岩地、石壁及碰撞，舊路、故事、觀察牌及航道仍在山外',()=>{
-  for(const [a,b] of [[405,1150],[818,1144]] as Pt[]){
+  for(const [a,b] of [[405,1150],crater.center] as Pt[]){
     for(let u=a-32;u<=a+32;u++) for(let v=b-32;v<=b+32;v++)
       if((r.massif(u,v)>.5)!==(r.ground(u,v)==='^')) throw Error(`岩地與腳點不符 ${u},${v}`);
   }
@@ -91,46 +91,39 @@ test('路塔回內陸，從月牙荒地雙向實走，潮塔任務完成前仍�
   }finally{r.retreat(step);}
 });
 
-import { school, schoolGate, schoolFace } from '../../../src/engine/landform/school.ts';
+import { school, schoolGate } from '../../../src/engine/landform/school.ts';
 import { heights } from '../../../src/engine/landform/index.ts';
 
-test('騎士校場石門是唯一入口，舊落點與場外十二方均能繞去門口',()=>{
+test('騎士校場環壁僅有南北兩口，舊落點與場外十二方均能繞去門口',()=>{
   const openings:boolean[]=[];
   for(let i=0;i<360;i++){
     const a=i*Math.PI/180;
-    const p:Pt=[school[0]+5*Math.cos(a),school[1]+5*Math.sin(a)];
+    const p:Pt=[school[0]+30*Math.cos(a),school[1]+30*Math.sin(a)];
     openings.push(paceOf(r.ground(...p))>0);
-    if(schoolFace(...p)>.5){
+    if(rockFace(...p)>.5){
       const safe=r.settle(...p);
       expect(paceOf(r.ground(...safe))).toBeGreaterThan(0);
-      expect(d(safe,p)).toBeLessThan(3);
+      expect(d(safe,p)).toBeLessThan(8);
     }
   }
-  expect(openings.filter((v,i)=>v && !openings[(i+359)%360])).toHaveLength(1);
+  expect(openings.filter((v,i)=>v && !openings[(i+359)%360])).toHaveLength(2);
   expect(r.verge(...schoolGate)).toBeLessThan(0);
   for(let i=0;i<12;i++){
     const a=i*Math.PI/6;
-    const from:Pt=[school[0]+9*Math.cos(a),school[1]+9*Math.sin(a)];
+    const from:Pt=[school[0]+42*Math.cos(a),school[1]+42*Math.sin(a)];
     const way=r.route(from,school).filter((_,j)=>j%2===0);
     expect(d(walk(from,[...way,school]),school)).toBeLessThan(.56);
   }
-  expect(d(walk(school,[schoolGate,[769,1092]]),[769,1092])).toBeLessThan(.56);
+  expect(d(walk(school,[schoolGate,[756,1060]]),[756,1060])).toBeLessThan(.56);
+  expect(rockFace(818,1144)).toBe(0);
 });
 
-test('校場內側雨水由石門流出，250 和 125 公尺兩種格網都沒有封閉窪地',()=>{
+test('校場的雨水向南排入海，250 和 125 公尺格網均可通水',()=>{
   const z=heights().elevation;
-  for (const step of [1,.5]) {
-    const drained=new Set<string>(),queue:Pt[]=[[769,1092]];
-    for (let i=0;i<queue.length;i++) {
-      const p=queue[i]!;
-      for(const u of [-step,0,step]) for(const v of [-step,0,step]){
-        const q:Pt=[p[0]+u,p[1]+v];
-        if(d(q,school)>9 || drained.has(String(q)) || z(...q)<z(...p)) continue;
-        drained.add(String(q));
-        queue.push(q);
-      }
+  for(const step of [1,.5]){
+    for(let dx=-8;dx<=8;dx+=step)for(let dy=-8;dy<8;dy+=step){
+      expect(z(x+dx,y+dy)-z(x+dx,y+dy+step)).toBeWithin(.15*step,.5*step);
     }
-    for(let dx=-3;dx<=3;dx+=step) for(let dy=-3;dy<=3;dy+=step)
-      if(Math.hypot(dx,dy)<=3)expect(drained.has(String([770+dx,1100+dy]))).toBeTrue();
+    for(let v=y;v<1224;v+=step) expect(z(x,v)).toBeGreaterThanOrEqual(z(x,v+step));
   }
 });

@@ -4,8 +4,8 @@ import { bands, greyBed } from './valleys.ts';
 import { watercourses, wind } from './wind.ts';
 
 // 環形谷從谷底切過南側缺口，讓侵蝕溝抵達海灘。
-const crater = bands(9, 1.3);
-crater.add([[818,1144],[818,1168],[818,1184],[818,1199]], t => 47 - 47 * t);
+const crater = bands(8, 1.3);
+crater.add([[770,1112],[770,1130],[770,1170],[770,1224]], t => 95*(1-t));
 
 // 南嶺與東支之間的低地。西南鞍部往湖東台地逐漸降低。
 export const lakeValley: Pt[] = [[475,1015],[464,1029],[443,1047],[419,1061],[405,1076],[384,1073],[361,1057],[342,1045]];
@@ -40,7 +40,7 @@ export function basins(x: number, y: number, z: number) {
   if (x > 850 && x < 925 && y > 885 && y < 1275) {
     const w = old.carve(x,y,0);
     if (w) z = Math.max(floor.carve(x,y,0), z + w * (1-modern.carve(x,y,0)) * (oldBed(y)-z));
-  } else if (x > 808 && x < 828 && y > 1134 && y < 1210) {
+  } else if (x > 761 && x < 779 && y > 1104 && y < 1233) {
     z = Math.min(z, crater.carve(x,y,z));
   } else if (x > 326 && x < 491 && y > 999 && y < 1092) {
     z = Math.min(z, valley.carve(x,y,z));

@@ -1,4 +1,3 @@
-import { schoolGate } from '../../engine/landform/school.ts';
 import { decks } from '../../../assets/map/crossings070/deck.ts';
 import { inkedCanvas, lettered, mapFont } from './lettering.ts';
 import { TownPaths } from '../../../assets/map/footpaths/paths.ts';
@@ -187,10 +186,10 @@ export class Country {
       const roomy = (px: number, py: number, half: number) => Math.min(...[-half, 0, half].map((d) => realm.verge((px + d) / S, py / S, 5))) - (taken.some(([a, b, h]) => Math.abs(a - px) < h + half && Math.abs(b - py) < 52) ? 9 : 0);
       const spot = (list: readonly (readonly [number, number])[], half: number): [number, number] => { const best = list.map(([dx, dy], i) => ({ dx, dy, v: Math.min(1.1, roomy(x + dx, y + dy, half)) - i * 0.05 })).sort((a, b) => b.v - a.v)[0]!; taken.push([x + best.dx, y + best.dy, half]); return [x + best.dx, y + best.dy]; };
       const key = block?.key ?? (big ? `relief-${big[0]}` : town![0]);
-      // 校場整圈是可行走的地景。以北門對準岔路，不套用民房退縮、引道、投影或遮擋。
+      // 校場整圈是可行走的地景。以草場中心對準道路終點，不套用民房退縮、引道、投影或遮擋。
       if (block?.id === 'knights') {
-        this.fixtures.push({key, url: RELIEF[block.id]!, x: schoolGate[0]*S-block.dx,
-          y: schoolGate[1]*S-block.dy, width:block.width, label:()=>s.name, main:true});
+        this.fixtures.push({key, url: RELIEF[block.id]!, x: x-block.dx,
+          y: y-block.dy, width:block.width, label:()=>s.name, main:true});
         continue;
       }
       const [w, h] = sizes[key] ?? [250, 250], width = block?.width ?? big?.[1] ?? w * objectScale(key, h);

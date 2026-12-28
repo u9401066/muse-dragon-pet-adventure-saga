@@ -1,10 +1,11 @@
+import { school, northPass } from './school.ts';
 import type { Pt } from '../realm.ts';
 
 /** 走向由西南至東北。製圖和高程使用同一組地標，座標單位為 250 公尺。 */
 export const southRidge:Pt[]=[[325,1195],[355,1175],[385,1165],[425,1135],[465,1105],[485,1095]];
 export const saddle:Pt=[405,1150];
 export const southBasin:Pt=[405,1075];
-export const crater={center:[818,1144] as Pt, radius:30};
+export const crater={center:school, radius:30};
 
 // 中段山勢最厚。南側的山腳落在海岸大道內側，西北側谷地向鏡湖敞開。
 const prominence=[800,940,1110,1380,1070,710];
@@ -33,7 +34,11 @@ export function impact(x:number,y:number,z:number){
   if(Math.abs(dx)>50 || Math.abs(dy)>50) return z;
   const r=Math.hypot(dx,dy), a=Math.atan2(dy,dx);
   const rim=rimRadius(a);
-  const notch=cap(dx/12)*cap((dy-crater.radius)/19);
+  // 老谷底由沖積物填平。中心方圓約 3 公里，向南留千分之一排水坡。
+  const t=Math.max(0,Math.min(1,(r-12)/16));
+  const floor=98-.25*dy+.009*dx*dx;
+  const base=floor+(z-floor)*t*t*(3-2*t);
+  const notch=dy>0 ? cap(dx/11) : 0;
   const height=554+40*Math.cos(3*a)+55*Math.sin(2*a);
-  return z+(48-z)*cap(r/crater.radius)+height*cap((r-rim)/17)*(1-.92*notch);
+  return base+height*cap((r-rim)/(r>rim?10:17))*(1-notch)*northPass(dx,dy);
 }

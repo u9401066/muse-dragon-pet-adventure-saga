@@ -1,5 +1,4 @@
 import { backFromCart } from './landform/wind-bank.ts';
-import { schoolFace } from './landform/school.ts';
 import { grainRoad, lakeside, westBank } from './landform/haul.ts';
 import { alpineLake } from './landform/alpine.ts';
 import { onIsland } from './landform/island.ts';
@@ -268,7 +267,6 @@ export class Realm {
       const r = this.roads.near(x, y, 7); return r ? 'b' : '~';
     }
     // 這裡只判斷是否小於 0.12 或大於 2.4，截到 2.5 仍能分辨所有邊界。
-    if (schoolFace(x,y) > .5) return "^";
     const v = this.verge(x, y, 2.5);
     if (v < 0.12) return '=';
     if (onIsland(x, y)) return '^';

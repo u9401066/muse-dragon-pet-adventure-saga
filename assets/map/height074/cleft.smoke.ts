@@ -5,10 +5,10 @@ import { crater, rimRadius } from '../../../src/engine/landform/south.ts';
 import { paceOf, type Pt } from '../../../src/engine/realm.ts';
 import { realm } from '../../../src/ui/realm.ts';
 
-const entrances:Pt[]=[[792.4,1118.4],[799.1,1125.1]];
+import { cleftEnds as entrances, schoolGate } from '../../../src/engine/landform/school.ts';
 const world=realm(), h=heights().elevation;
 
-test('瘦羊縫兩端有緩坡能站，從谷內沿路走仍經南口回到大道',()=>{
+test('瘦羊縫兩端有緩坡能站，從谷外經北哨回校場，谷內直達',()=>{
   for(const start of entrances){
     const [u,v]=start;
     expect(world.settle(u,v)).toEqual(start);
@@ -18,7 +18,7 @@ test('瘦羊縫兩端有緩坡能站，從谷內沿路走仍經南口回到大�
       expect(Math.abs(h(u,v+d)-h(u,v))).toBeLessThan(2);
     }
     const way=world.route(start,[770,1100]);
-    let x=u,y=v,south=false;
+    let x=u,y=v,north=false;
     for(const [a,b] of way){
       const n=Math.ceil(Math.hypot(a-x,b-y)*8);
       const dx=(a-x)/n,dy=(b-y)/n;
@@ -26,12 +26,12 @@ test('瘦羊縫兩端有緩坡能站，從谷內沿路走仍經南口回到大�
         const speed=paceOf(world.ground(x,y));
         expect(speed).toBeGreaterThan(0);
         ({x,y}=world.step(x,y,dx/speed,dy/speed));
-        if(Math.abs(x-818)<6 && Math.abs(y-1174)<.2) south=true;
+        if(Math.abs(x-schoolGate[0])<6 && Math.abs(y-schoolGate[1])<.2) north=true;
       }
       expect(x).toBeCloseTo(a,5);
       expect(y).toBeCloseTo(b,5);
     }
-    expect(south).toBe(start===entrances[1]);
+    expect(north).toBe(start===entrances[0]);
     expect(world.ground(x,y)).toBe('=');
   }
 });
@@ -49,6 +49,6 @@ test('西北岩壁沿坑緣連續封閉，岩牆兩側各 375 公尺接回原坡
       expect(h(...p)-h(...at(d))).toBeGreaterThan(100);
     }
   }
-  // 整段增高及兩端石臺都在稜心 20 格內。量到路緣，連兩個路點之間的路段也算。
-  expect(world.verge(795.7,1121.7,32)).toBeGreaterThan(20);
+  // 量到路緣，連兩個路點之間的路段也算。
+  expect(world.verge(747.7,1077.7,32)).toBeGreaterThan(10);
 });

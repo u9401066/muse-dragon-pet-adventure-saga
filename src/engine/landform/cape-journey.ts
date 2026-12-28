@@ -14,16 +14,16 @@ export const throughVillage = [roadTower,villages[2]!,stoneBridge];
 
 // 六年級手札的兩種走法。碼頭在海灣東岸，最後一段接回月牙荒地的現行大道。
 export const pier: Pt = [701.5,1170];
-export const posts = [[739,1145],[764,1088.3],[810,1060],[856,1070]] as const;
+export const posts = [[721,1122],[737,1076],[783,1061],[826,1085.5]] as const;
 export const halts = [14,29,41,55,69,82,96] as const;
 export function coastWalks(road:readonly Pt[]){
-  const land:Pt[]=[pier,[713,1160],posts[0]];
+  const land:Pt[]=[pier,[713,1160]];
   const join=road.findIndex(([x,y])=>x>=950&&y>=1189);
   if(join<0)throw Error('找不到月牙荒地的登塔路');
   const pass:Pt[]=[[950,1189],...road.slice(join)];
-  const detour:Pt[]=[...land,[747,1120],posts[1],[780,1077],posts[2],[835,1057],
-    posts[3],[880,1098],[914,1131],[938,1166],...pass];
-  const unsealed:Pt[]=[...land,[763,1162],[795,1187],[838,1192],[882,1170],[928,1176],...pass];
+  const detour:Pt[]=[pier,posts[0],[729,1100],[731,1087],posts[1],[746,1067],[757,1061],[770,1059],posts[2],[794,1067],
+    posts[3],[855,1102],[904,1147],...pass];
+  const unsealed:Pt[]=[...land,[739,1145],[763,1162],[795,1187],[838,1192],[882,1170],[928,1176],...pass];
   return {detour,unsealed};
 }
 

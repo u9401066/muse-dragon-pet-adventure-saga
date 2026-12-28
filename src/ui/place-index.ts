@@ -61,7 +61,7 @@ function riverNote(name:string){
   if(b)return name+'流進'+courseNames[b.r]+'。雨落在上游約 '+Math.round(b.area)+' 平方公里的土地上，水往這條溪集中。溪口平均每秒約有 '+b.flow.toFixed(1)+' 立方公尺的水流過。';
   return riverReadings[name]!;
 }
-export const ringNote='老一輩說，這裡掉過一顆星。騎士在圈裡練馬、擲矛。四周的土坡擋風，馬也不容易跑遠。雨一大，草地上就多了幾道淺淺的水溝。順著水溝走，能找到出口嗎？';
+export const ringNote='老一輩說，這裡掉過一顆星。斷了的石拱下，馬正低著頭吃草。騎士把草靶排成一列，背後就是環形谷的岩壁。北哨有馬車進來，南哨掛著一口鐘。下大雨時，哪一邊要當心水漲上來？';
 
 // 城鎮沿用全圖的可見名單，故事和圖鑑只收親自讀過的。村子有些只有地標，沒有獨立場景。
 export function placeIndex(progress:SaveData['progress'], shown:readonly string[]):Place[] {
@@ -81,7 +81,8 @@ export function placeIndex(progress:SaveData['progress'], shown:readonly string[
     if(zone && !shown.includes(name)) continue;
     const id=builtIn[name]??zone;
     add({kind:'城鎮',id:'town:'+name,name,at,image:id==='greyford'?roadFile('quayinn'):id && (textures[id]??BACKDROP[id]),
-      ...(id==='knights'?{note:ringNote,answer:'草地往北微微傾斜。水順著坡往下流，從北偏西的缺口排出去。'}:{note:mapHint(at)})});
+      ...(id==='knights'?{note:ringNote,keyword:'環形谷 隕石坑 撞擊坑 遺跡',profile:[[at[0]-44,at[1]],at,[at[0]+44,at[1]]] as Pt[],
+        answer:'南哨。草場看起來很平，往南走一公里，地面大約低了一公尺。雨水順著淺溝，從南口流出去。'}:{note:mapHint(at)})});
     const gate=zone && towns[zone];
     if(gate) bridge(gate,at,name,true);
   }
