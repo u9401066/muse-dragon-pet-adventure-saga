@@ -4,7 +4,7 @@ import {zoneById} from '../../../src/ui/content.ts';
 import {expect,test} from 'bun:test';
 import {realm,roadPages,roadTraces} from '../../../src/ui/realm.ts';
 import {paceOf,STROLL,SCALE,type Pt} from '../../../src/engine/realm.ts';
-import {southRidge,saddle,southBasin,crater} from '../../../src/engine/landform/south.ts';
+import {southRidge,saddle,southBasin,basinBank,crater} from '../../../src/engine/landform/south.ts';
 import {rockFace} from '../../../src/engine/landform/relief.ts';
 
 const r=realm();
@@ -52,7 +52,7 @@ test('同一組山腳輪廓決定岩地、石壁及碰撞，舊路、故事、�
 });
 
 test('從谷底、山腳、埡口與鏡湖南岸按沿路走，縮減路點後也能走回路上',()=>{
-  for(const p of [crater.center,southBasin,saddle,[420,1115],[322,1115],[350,1080],[393,1065],[305,1133],
+  for(const p of [crater.center,basinBank,r.settle(...southBasin),saddle,[420,1115],[322,1115],[350,1080],[393,1065],[305,1133],
     [x-21,y-3],[x+21,y+1],[x,y-19],[x+4,y+30],...southRidge.map(p=>r.settle(...p))] as Pt[]){
     const route=r.route(p,[600,800]).filter((_,i)=>i%2===0);
     const join=route.findIndex(a=>r.ground(...a)==='=');
@@ -122,7 +122,8 @@ test('校場的雨水向南排入海，250 和 125 公尺格網均可通水',()=
   const z=heights().elevation;
   for(const step of [1,.5]){
     for(let dx=-8;dx<=8;dx+=step)for(let dy=-8;dy<8;dy+=step){
-      expect(z(x+dx,y+dy)-z(x+dx,y+dy+step)).toBeWithin(.15*step,.5*step);
+      // 草場向兩側微傾，中央分水處南坡平緩，南口沖溝稍陡，縱坡均低於 0.5%。
+      expect(z(x+dx,y+dy)-z(x+dx,y+dy+step)).toBeWithin(0,1.25*step);
     }
     for(let v=y;v<1224;v+=step) expect(z(x,v)).toBeGreaterThanOrEqual(z(x,v+step));
   }

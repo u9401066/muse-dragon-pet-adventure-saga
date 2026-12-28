@@ -17,7 +17,7 @@ import { channelAt, courseNames, courses } from '../engine/landform/hydrograph.t
 import { islandPeak, onIsland } from '../engine/landform/island.ts';
 import { outletPath } from '../engine/landform/outlet.ts';
 import { crossSection } from '../engine/landform/river.ts';
-import { saddle, southRidge, southBasin } from '../engine/landform/south.ts';
+import { saddle, southRidge, basinBank } from '../engine/landform/south.ts';
 import { coastalSpur, easternSpur } from '../engine/landform/spurs.ts';
 import { length } from '../engine/realm.ts';
 import { latLon } from '../engine/map.ts';
@@ -122,7 +122,7 @@ export function Geography({at,name,locate,summit,peaks,progress,shown,initial,ju
     <p>運糧的車隊想過山，得先找兩座山頭之間的低處。這種地方叫埡口。</p>
     <button type="button" onClick={()=>locate(saddle)}>找南嶺的埡口　›</button>
     <button type="button" onClick={()=>locate(northTurn)}>沿東段往北找山脊　›</button>
-    <button type="button" onClick={()=>locate(southBasin)}>看看山腳的湖東盆地　›</button>
+    <button type="button" onClick={()=>locate(basinBank)}>看看山腳的湖東盆地　›</button>
     <h3>河水有多急？</h3>
     <p>一片葉子落在河面上，數到十，它能漂多遠？選一段河，看看水流有多快。</p>
     {courseNames.map((title,i)=>{

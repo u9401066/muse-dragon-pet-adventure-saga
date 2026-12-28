@@ -5,6 +5,8 @@ import type { Pt } from '../realm.ts';
 export const southRidge:Pt[]=[[325,1195],[355,1175],[385,1165],[425,1135],[465,1105],[485,1095]];
 export const saddle:Pt=[405,1150];
 export const southBasin:Pt=[405,1075];
+// 盆底在南嶺東谷水路上，地理誌把人帶到西岸。
+export const basinBank:Pt=[404,1075];
 export const crater={center:school, radius:30};
 
 // 中段山勢最厚。南側的山腳落在海岸大道內側，西北側谷地向鏡湖敞開。
