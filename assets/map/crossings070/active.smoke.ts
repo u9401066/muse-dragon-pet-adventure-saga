@@ -94,14 +94,21 @@ test('八條測線每五公尺驗坡，寬谷溪心在谷底內轉彎，山腳�
   for(const {name,path} of surveyStreams){
     const axis=axes[name], valley=axis && new Lines([axis]);
     if(axis){
-      expect(path[0]).toEqual(axis[0]);
-      expect(path.at(-1)).toEqual(axis.at(-1));
+      expect(path[0]).toEqual(name==='第二村溪'?[988.8,1244.25]:axis[0]);
+      const end=path.at(-1)!;
+      if(name==='北倉出海谷'){
+        expect(end).toEqual([502.75,186.75]);
+        expect(world.isLand(...end)).toBeFalse();
+      }else if(name==='南嶺東谷'){
+        expect(end).toEqual([343.25,1047.75]);
+        expect(world.isLake(...end)).toBeTrue();
+      }else expect(end).toEqual(axis.at(-1));
     }
     if(name==='第二村溪'){
       expect(path).toContain(smallArch);
       expect(path).toContain(raft);
     }
-    let z=h(...path[0]!),prior=0,run=0;
+    let z=h(...path[0]!),prior=0,run=0,submerged=0;
     for(let i=1;i<path.length;i++){
       const [x,y]=path[i-1]!,[u,v]=path[i]!,dx=u-x,dy=v-y,len=Math.hypot(dx,dy);
       const angle=Math.atan2(dy,dx), change=Math.cos(angle-prior);
@@ -116,10 +123,14 @@ test('八條測線每五公尺驗坡，寬谷溪心在谷底內轉彎，山腳�
       for(let j=1;j<=n;j++){
         const a=x+dx*j/n,b=y+dy*j/n,next=h(a,b);
         if(next>z+1e-5)throw Error(name+' 逆坡 '+[a,b]);
-        if(valley && !valley.near(a,b,2))throw Error(name+' 偏離原谷軸超過五百公尺 '+[a,b]);
+        if(name==='北倉出海谷' && b<202){
+          if(Math.abs(a-502.75)>.5)throw Error(name+' 偏離出海集水線超過一百二十五公尺 '+[a,b]);
+        }else if(valley && !valley.near(a,b,2))throw Error(name+' 偏離原谷軸超過五百公尺 '+[a,b]);
+        if((name==='南嶺東谷'&&world.isLake(a,b))||(name==='北倉出海谷'&&!world.isLand(a,b)))submerged+=len/n;
         z=next;
       }
     }
+    expect(submerged*.25,name+' 沒入湖海長度（公里）').toBeLessThan(.125);
   }
   const bridge=spans(world).find(b=>b.gate.id==='ridge-ford')!;
   expect(bridge.x/S).toBeCloseTo(355.750474,4);

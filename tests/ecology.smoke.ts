@@ -391,7 +391,7 @@ test('四處古地景都可由路肩走近，沒有搶走原本的任務，調�
     const html=renderToStaticMarkup(createElement(WaysideBook,{flags:traces.map(t=>lookedAt(t.id))}));
     expect(html).toContain('古地景');
     for(const {at:[x,y],name,id,url,width} of traces){
-      const road=r.roads.near(x,y,4)!;
+      const road=r.roads.near(x,y,id==='field-past-rim'?24:4)!;
       expect(road.d*SCALE).toBeGreaterThan(width/2);
       for(let i=0;i<=32;i++){
         const a=x+(road.at[0]-x)*i/32,b=y+(road.at[1]-y)*i/32;

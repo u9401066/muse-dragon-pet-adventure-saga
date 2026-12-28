@@ -8,7 +8,7 @@ import { realm } from '../../../src/ui/realm.ts';
 import { cleftEnds as entrances, schoolGate } from '../../../src/engine/landform/school.ts';
 const world=realm(), h=heights().elevation;
 
-test('瘦羊縫兩端有緩坡能站，從谷外經北哨回校場，谷內直達',()=>{
+test('瘦羊縫兩端有緩坡能站，從谷外經南門回校場，谷內直達',()=>{
   for(const start of entrances){
     const [u,v]=start;
     expect(world.settle(u,v)).toEqual(start);
@@ -18,7 +18,7 @@ test('瘦羊縫兩端有緩坡能站，從谷外經北哨回校場，谷內直�
       expect(Math.abs(h(u,v+d)-h(u,v))).toBeLessThan(2);
     }
     const way=world.route(start,[770,1100]);
-    let x=u,y=v,north=false;
+    let x=u,y=v,south=false;
     for(const [a,b] of way){
       const n=Math.ceil(Math.hypot(a-x,b-y)*8);
       const dx=(a-x)/n,dy=(b-y)/n;
@@ -26,12 +26,12 @@ test('瘦羊縫兩端有緩坡能站，從谷外經北哨回校場，谷內直�
         const speed=paceOf(world.ground(x,y));
         expect(speed).toBeGreaterThan(0);
         ({x,y}=world.step(x,y,dx/speed,dy/speed));
-        if(Math.abs(x-schoolGate[0])<6 && Math.abs(y-schoolGate[1])<.2) north=true;
+        if(Math.abs(x-schoolGate[0])<6 && Math.abs(y-schoolGate[1])<.2) south=true;
       }
       expect(x).toBeCloseTo(a,5);
       expect(y).toBeCloseTo(b,5);
     }
-    expect(north).toBe(start===entrances[0]);
+    expect(south).toBe(start===entrances[0]);
     expect(world.ground(x,y)).toBe('=');
   }
 });

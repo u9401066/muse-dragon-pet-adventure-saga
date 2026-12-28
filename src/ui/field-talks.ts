@@ -1,7 +1,7 @@
 import { fieldIds, fieldTalks, type FieldTopic } from '../content/field-talks.ts';
 import { habitatAt } from '../engine/landform/ecology.ts';
 import { saddle } from '../engine/landform/south.ts';
-import { cleftEnds, school, schoolGate, southGate } from '../engine/landform/school.ts';
+import { cleftEnds, northLookout, school, schoolGate } from '../engine/landform/school.ts';
 import { paceOf, type Pt, type Realm } from '../engine/realm.ts';
 import { apart } from '../engine/company.ts';
 import { has } from '../engine/quest.ts';
@@ -38,7 +38,7 @@ export function heardInField(p: Progress): Said[] {
 
 // 優先說腳邊可辨認的地標。沒有地標才用植被查詢，與沿路散布共用低解析高程格網。
 const sites: readonly [FieldTopic,Pt,number][] = [
-  ['north',schoolGate,4], ['south',southGate,4], ['school',school,6], ['pass',saddle,6], ['cleft',cleftEnds[0],6],
+  ['north',northLookout,4], ['south',schoolGate,4], ['school',school,6], ['pass',saddle,6], ['cleft',cleftEnds[0],6],
 ];
 export function nextInField(file:Overheard,r:Realm,p:Progress,at:Pt, wildlife:Iterable<string>=visibleWildlife.values()):Said|null {
   const [x,y]=at;

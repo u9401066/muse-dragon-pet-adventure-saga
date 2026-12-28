@@ -134,7 +134,7 @@ test('野外只說當地見聞，北哨、南哨、草場、山口各有配圖�
   for (const key of fieldIds.values()) expect(fieldArt[key], key).toBeTruthy();
   const saved = defaultSave();
   const fieldSites = [
-    ['north', [761.16, 1067.12]], ['south', [770, 1126]], ['school', [770, 1094]], ['pass', [405, 1144]],
+    ['north', [761, 1086]], ['south', [766.8, 1126]], ['school', [770, 1094]], ['pass', [405, 1144]],
     ['cleft', [744.4, 1068.4]], ['frost', [500, 330]], ['ravine', [550, 330]], ['meadow', [764, 1094]],
     ['stream', [399, 1144]], ['cloud', [411, 1151]], ['grove', [399, 1144]], ['pasture', [614.5, 462.8]],
     ['fir', [566.03, 306.94]], ['shore', [590.07, 1115.98]], ['sea', [592.15, 1123.35]], ['dry', [483.04, 545.83]],

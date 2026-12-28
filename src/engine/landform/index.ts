@@ -65,9 +65,9 @@ export interface Field {
 const cache = new WeakMap<Shape,Field>();
 
 /** 由既有王國的山格、河谷與岸線推演，與行走畫面的局部投影高度分開。 */
-export function heights(shape:Shape = geography as unknown as Shape):Field {
+export function heights(shape:Shape = geography as unknown as Shape, surface:"final"|"beforeBrooks"="final"):Field {
   const previous=cache.get(shape);
-  if(previous) return previous;
+  if(previous && surface==="final") return previous;
   const shores=[shape.land,...shape.isles].map(path=>wind(path,3.3,.5,[],true));
   const cape=promontory(shores[0]!);
   const land=inside(shores), lake=inside([watercourses(shape).lake]);
@@ -109,13 +109,13 @@ export function heights(shape:Shape = geography as unknown as Shape):Field {
     const rim=cape(x,y,cleft(x,y,cirque(x,y,passes(x,y,easternBed(x,y,banks)))));
     return inner?towerHeight(x,y,rim):rim;
   }
-  const elevation=brookBeds(plain,shape);
+  const elevation=surface==="beforeBrooks"?plain:brookBeds(plain,shape);
   function slope(x:number,y:number) {
     const s=cell/5;
     return Math.hypot(elevation(x+s,y)-elevation(x-s,y),elevation(x,y+s)-elevation(x,y-s))/(2*s*unit);
   }
   const field = {elevation,slope};
-  cache.set(shape,field);
+  if(surface==="final")cache.set(shape,field);
   return field;
 }
 export { contours, type Contour } from './contours.ts';

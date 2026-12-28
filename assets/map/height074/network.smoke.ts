@@ -73,3 +73,19 @@ test('還原後的溪線沿坡下行，校場中央留空，沒有五公里的�
   expect(longest*.25).toBeLessThan(5);
   expect(clearance*.25).toBeGreaterThan(2);
 });
+
+import { schoolRuns } from '../../../src/engine/landform/school-wash.ts';
+
+test('校場淺溝沿用逆坡篩選後的水文線，西溝穿過路基，南門前水在路東',()=>{
+  const lines=inferredStreams();
+  const world=realm();
+  for(const path of schoolRuns){
+    const [x,y]=path[0]!;
+    expect(lines.find(s=>s.path[0]![0]===x && s.path[0]![1]===y)?.path).toEqual(path);
+    for(const p of path)if(p[1]>=1116 && p[1]<=1136){
+      const road=world.roads.near(...p,6)!;
+      expect(p[0]-road.at[0]).toBeGreaterThan(2);
+    }
+  }
+  expect(world.ground(766.923,1110.575)).toBe('=');
+});

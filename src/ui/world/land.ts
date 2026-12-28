@@ -1,3 +1,4 @@
+import { schoolRuns } from '../../engine/landform/school-wash.ts';
 import { giants, trailClearing, clearOfTrees } from './exploration.ts';
 import { sun } from '../../../assets/map/daylight/sun.ts';
 import { foreshore, strand } from './foreshore.ts';
@@ -8,7 +9,7 @@ import { outfall } from '../../engine/landform/channel.ts';
 import { cascades, riverEdge } from './gorge.ts';
 import { animalArt, animalAt, animalBand, roadsideAnimals, nearMarker } from './fauna.ts';
 import { hillshade, escarpment, uphill, shelf, cleftRim } from './range.ts';
-import { cleftEnds, school, schoolGate, southGate } from '../../engine/landform/school.ts';
+import { cleftEnds, northLookout, school, schoolGate } from '../../engine/landform/school.ts';
 import { byDitch, fieldCorner } from './field-corner.ts';
 import { habitatElevation } from '../../engine/landform/ecology.ts';
 import { canopy, crownHeight, groundCover, vegetationAt } from './vegetation.ts';
@@ -121,13 +122,13 @@ export class Ground {
   /** 腳印在這一塊裡的樹、岩與動物。會遮住人，所以不畫進地面 */
   scatter(i: number, j: number): Growth[] {
     const X = i * TILE, Y = j * TILE, out: Growth[] = [], put = (key: string, x: number, y: number, h: number, flip: boolean) => { const img = this.art[key]; if (img?.naturalWidth) {
-      // 校場內保留平地，岩壁與兩端入口交給專屬地貌處理。
+      // 校場內保留平地，北壁內的哨樓和南門旁的水尺都要看得見。
       if (h > 50 && x/S > school[0]-16 && x/S < school[0]+8) {
         const u=x/S,v=y/S;
         if (hypot(u-school[0],v-school[1]) < 5.6) return;
         // 哨塔前的足跡和樹冠都要讓開，留出看得見隊伍的通道。
-        if (abs(u-southGate[0])<3.6 && abs(v-southGate[1]-1)<5) return;
-        if (abs(u-schoolGate[0]-2)<2.4 && abs(v-schoolGate[1])<4) return;
+        if (abs(u-schoolGate[0]-1.5)<4 && abs(v-schoolGate[1]-1)<5) return;
+        if (abs(u-northLookout[0])<5.5 && abs(v-northLookout[1])<4) return;
       }
       if(h>50 && x/S>737 && x/S<759 && y/S>1069 && y/S<1090 &&
          cleftEnds.some(([u,v])=>abs(u-x/S)<3 && abs(y/S-v-.3)<3.6)) return;
@@ -562,6 +563,26 @@ export class Ground {
     }
     paintTarn(g,X,Y,TILE,this.art);
     paintIsland(g,X,Y,TILE,this.art);
+    // 只在谷內地磚烘入淺溝。馬車走西岸，路基覆蓋石涵，淺灘不另設通行關卡。
+    if(abs(cx-school[0])<18 && cy>1084 && cy<1158){
+      g.save();
+      g.lineJoin=g.lineCap='round';
+      for(const [i,points] of schoolRuns.entries()){
+        const path=new Path2D();
+        for(const [j,[x,y]] of points.entries()){
+          if(j)path.lineTo(x*S,y*S);else path.moveTo(x*S,y*S);
+        }
+        const size=i<3?9:16;
+        line(path,'#47322230',size+10);
+        line(path,'#b6a07a',size+5);
+        line(path,'#57594c',size+1);
+        line(path,'#608b81',size*(term==='winter'?.37:term==='summer'?.95:.71));
+        g.setLineDash([5,14,9,27]);
+        line(path,'#e8efcf8c',1.5);
+        g.setLineDash([]);
+      }
+      g.restore();
+    }
 
     yield;
     // ── 路 ──

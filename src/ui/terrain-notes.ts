@@ -14,7 +14,7 @@ const views:Record<string,string> = {
   玻璃匠村:'村子在鏡湖東岸。湖水漲了，該往哪裡搬？',
   岔路旅店:'沿路數一數，從幾個方向來的客人會經過這裡？',
   燭匠街:'要把一車蠟燭送去市集，哪條路少爬坡？',
-  騎士校場:'老一輩說，這裡掉過一顆星。沿著校場外圍找一圈，哪裡有缺口？',
+  騎士校場:'老一輩說，這裡掉過一顆星。站在北哨往南看，馬車從哪裡進谷？',
   學徒庭:'找一塊蓋得下整排工坊，又方便運貨的地。',
   東境哨站:'站在這裡，往哪個方向看得到來往的車隊？',
   舊渡口:'船得靠水。等著裝船的貨放在哪裡比較安全？',
@@ -40,7 +40,7 @@ export function mapHint([x,y]:readonly [number,number]) {
   const town=terraces.find(t=>near(t.at,6));
   if(town)return views[town.name]!;
   if(near(beacon,4))return '七層石塔在島上，船停在南邊。兩地相差多高？';
-  if(near(crater.center,47)) return '這座古老的隕石坑寬約 15 公里。谷底的水從哪個缺口流出去？';
+  if(near(crater.center,47)) return '這座古老的隕石坑寬約 15 公里。沿著坑緣找一圈。馬車進谷的地方，雨水往哪裡流？';
   if(y>956 && y<=1070 && Math.abs(x-525)<28) return '這是南嶺東段。找一找山脊在哪裡轉向北方。';
   if(near(saddle,18)) return '這是埡口。沿山稜往兩旁量，哪邊更高？';
   if(near(southBasin,34)) return '這裡是盆地。往西北找找看，水能流到哪裡？';

@@ -94,7 +94,7 @@ test('路塔回內陸，從月牙荒地雙向實走，潮塔任務完成前仍�
 import { school, schoolGate } from '../../../src/engine/landform/school.ts';
 import { heights } from '../../../src/engine/landform/index.ts';
 
-test('騎士校場環壁僅有南北兩口，舊落點與場外十二方均能繞去門口',()=>{
+test('騎士校場環壁僅有南口，舊落點與場外十二方均能繞去門口',()=>{
   const openings:boolean[]=[];
   for(let i=0;i<360;i++){
     const a=i*Math.PI/180;
@@ -106,7 +106,7 @@ test('騎士校場環壁僅有南北兩口，舊落點與場外十二方均能�
       expect(d(safe,p)).toBeLessThan(8);
     }
   }
-  expect(openings.filter((v,i)=>v && !openings[(i+359)%360])).toHaveLength(2);
+  expect(openings.filter((v,i)=>v && !openings[(i+359)%360])).toHaveLength(1);
   expect(r.verge(...schoolGate)).toBeLessThan(0);
   for(let i=0;i<12;i++){
     const a=i*Math.PI/6;
@@ -114,7 +114,14 @@ test('騎士校場環壁僅有南北兩口，舊落點與場外十二方均能�
     const way=r.route(from,school).filter((_,j)=>j%2===0);
     expect(d(walk(from,[...way,school]),school)).toBeLessThan(.56);
   }
-  expect(d(walk(school,[schoolGate,[756,1060]]),[756,1060])).toBeLessThan(.56);
+  const old:Pt=[761.16,1071.12];
+  expect(r.ground(...old)).toBe("^");
+  expect(heights().elevation(...old)).toBeGreaterThan(500);
+  const foot=r.settle(...old);
+  expect(d(walk(foot,r.route(foot,school)),school)).toBeLessThan(.56);
+  const route=r.route(school,[600,800]);
+  expect(route.some(p=>d(p,schoolGate)<1)).toBeTrue();
+  expect(d(walk(school,route),[600,800])).toBeLessThan(.56);
   expect(rockFace(818,1144)).toBe(0);
 });
 

@@ -1,4 +1,4 @@
-import { school, northPass } from './school.ts';
+import { school } from './school.ts';
 import type { Pt } from '../realm.ts';
 
 /** 走向由西南至東北。製圖和高程使用同一組地標，座標單位為 250 公尺。 */
@@ -42,5 +42,5 @@ export function impact(x:number,y:number,z:number){
   const base=floor+(z-floor)*t*t*(3-2*t);
   const notch=dy>0 ? cap(dx/11) : 0;
   const height=554+40*Math.cos(3*a)+55*Math.sin(2*a);
-  return base+height*cap((r-rim)/(r>rim?10:17))*(1-notch)*northPass(dx,dy);
+  return base+height*cap((r-rim)/(r>rim?10:17))*(1-notch);
 }

@@ -1,4 +1,4 @@
-import { northPass, schoolGate, southGate } from './school.ts';
+import { northLookout, schoolGate, southGate } from './school.ts';
 import type { Pt } from '../realm.ts';
 import { crater, saddle as pass, southRidge, rimRadius } from './south.ts';
 import { outletPath } from './outlet.ts';
@@ -32,7 +32,7 @@ export function rockFace(x:number,y:number){
   if(r<20 || r>40) return 0;
   const rim=rimRadius(Math.atan2(dy,dx));
   const mouth=dy>0 ? Math.min(1,Math.max(0,(Math.abs(dx)-4)/5)) : 1;
-  return northPass(dx,dy)*mouth*Math.max(0,1-Math.abs(r-rim)/7);
+  return mouth*Math.max(0,1-Math.abs(r-rim)/7);
 }
 
 /** 舊存檔的腳點若落在新岩面，先就近找山腳，避免跨幾十公里移回大道。 */
@@ -47,7 +47,7 @@ export function nearbyFoot(x:number,y:number):[number,number]|null {
 
 // 第一段接回大路時才用。中繼點不是遊戲中的新路，不能算作驛馬或任務進度。
 const valley:Pt[]=[crater.center,[cx,cy+18],southGate,[cx,cy+43],
-  schoolGate,[756,1060],[764,1080],
+  schoolGate,northLookout,[764,1080],
   ...Array.from({length:16},(_,i):Pt=>[cx+42*Math.cos(i*Math.PI/8),cy+42*Math.sin(i*Math.PI/8)])];
 const ridgeTurns:Pt[]=[[374,1066],[340,1095],[308,1104],pass,[390,1130],[420,1170],[316,1194],[339,1164],[341,1197],
   [379,1153],[390,1178],[450,1136],[434,1111],[485,1080],[500,1100]];

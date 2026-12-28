@@ -33,8 +33,9 @@ test('銀脊雙峰與南嶺在不同高度分合；環形谷、湖心島和遠�
   expect(above(west,1750)).not.toBe(above(east,1750));
   expect(above(south,800)).toBe(above(bend,800));
   expect(above(south,1000)).not.toBe(above(bend,1000));
-  for(const h of [400,110]) expect(above(at([750,1075]),h)).not.toBe(above(at([799,1112]),h));
-  expect(above(at([750,1075]),100)).toBe(above(at([799,1112]),100));
+  // 連回北壁後，東緣和西北岩頂由 555 公尺左右的鞍部相連。
+  expect(above(at([750,1075]),560)).not.toBe(above(at([799,1112]),560));
+  expect(above(at([750,1075]),550)).toBe(above(at([799,1112]),550));
   expect(above(at(islandPeak),1)).not.toBe(above(west,1));
   expect(above(at(beacon),1)).not.toBe(above(at([645,1510]),1));
   expect(above(west,6500)).toBeUndefined();

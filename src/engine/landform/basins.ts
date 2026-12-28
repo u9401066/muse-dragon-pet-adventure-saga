@@ -52,7 +52,11 @@ export function basins(x: number, y: number, z: number) {
     const w = old.carve(x,y,0);
     if (w) z = Math.max(floor.carve(x,y,0), z + w * (1-modern.carve(x,y,0)) * (oldBed(y)-z));
   } else if (x > 761 && x < 779 && y > 1104 && y < 1233) {
-    z = Math.min(z, crater.carve(x,y,z)) - notch.carve(x,y,0);
+    // 南口西側留一級河階，溪心與東壁不動。舊沖積面順谷降至出口。
+    const t=Math.max(0,Math.min(1,(y-1110)/8,(1149-y)/9));
+    const shelf=t*t*(3-2*t)*Math.max(0,Math.min(1,(770-x)/3,(x-761)/3));
+    const bed=crater.carve(x+1.85*shelf,y,z);
+    z=Math.min(z,bed+2.5*shelf)-notch.carve(x,y,0);
   } else if (x > 326 && x < 491 && y > 999 && y < 1092) {
     z = Math.min(z, valley.carve(x,y,z));
   } else if (x > 372 && x < 423 && y > 617 && y < 647) {
