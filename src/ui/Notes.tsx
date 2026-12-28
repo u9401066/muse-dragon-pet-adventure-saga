@@ -1,8 +1,6 @@
-import { BorderNotes } from './BorderNotes.tsx';
-import { Geology } from './Geology.tsx';
 /** 手札小註：讀完故事夾進來的一張紙，用現在的話說這件事在真實世界是什麼（docs/notes.md）。有手稿圖就畫在上面，標示的字由程式疊上去 */
-import { useState } from 'react';
-import { MountainSlip, TerrainReference } from './MountainSlip.tsx';
+import { lazy, Suspense, useMemo, useState } from 'react';
+import { again } from '../../assets/runtime/steady.ts';
 import { gentleText } from '../../assets/gentle/display.ts';
 import marksJson from '../../assets/notes/marks.json';
 import type { Remark as Slip } from '../content/schema.ts';
@@ -26,13 +24,18 @@ function Sketch({ id, labels }: { id: string; labels: readonly string[] }) {
     {!pinned && <figcaption>{labels.map(gentleText).join('、')}</figcaption>}</figure>;
 }
 
+// 圖說下載失敗時仍可讀本文，重翻或按下重試就能重建載入請求。
+function Plates({id}:{id:string}) {
+  const [attempt,retry]=useState(0);
+  const Page=useMemo(()=>lazy(()=>again(()=>import('./NotePlates.tsx')).catch(()=>({
+    default:()=> <button type="button" className="quiet" onClick={()=>retry(n=>n+1)}>重新載入圖說</button>,
+  }))),[attempt]);
+  return <Suspense fallback={null}><Page id={id}/></Suspense>;
+}
+
 export const Remark = ({ id, of }: { /** 故事代號，用來找手稿圖 */ id?: string; of: Pick<Slip, 'title' | 'text' | 'sketch'> }) => <aside className="remark"><small>手札小註</small><b>{of.title}</b>
   {id && of.sketch && <Sketch id={id} labels={of.sketch} />}<p>{gentleText(of.text)}</p>
-  {id === 'w5-three-names-one-peak' && <MountainSlip start={1} />}
-  {id === 's5-no-stars-no-pay' && <MountainSlip start={2} />}
-  {id && <Geology id={id} />}
-  {id && <BorderNotes id={id} />}
-  {id && <TerrainReference id={id} />}</aside>;
+  {id && <Plates id={id} />}</aside>;
 
 export interface Note { id: string; from: string; of: Slip }
 /** 收到的小註：故事走完、短篇讀完才會夾進來 */
