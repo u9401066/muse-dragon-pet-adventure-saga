@@ -444,7 +444,7 @@
 | `maps/stations/thousand-steps.webp` | 王國小站，銀脊山脈，千階田主景 | 576×612 WebP，透明背景 | 88946 | `3726d6d1425bb49da65d937e8a17382a1153772dbd5e1851097c73060120dbab` | ImageGen 原創、ImageMagick 裁切轉檔，每公尺 64 像素 |
 | `maps/stations/switchback.webp` | 王國小站，銀脊山脈，之字坡主景 | 512×512 WebP，透明背景 | 88580 | `f4d9df68e47e252ebd7cf62dfe30a77251d946c825d1af532e9570fe06d24e0f` | ImageGen 原創、ImageMagick 轉檔，每公尺 64 像素。中古寫實，正面微俯視、左上光，苔岩山坡上三處折返軌、紅柄轉轍器、木車擋和轉轍小屋 |
 | `maps/stations/smoking-vale.webp` | 王國小站，冒煙谷主景 | 512×486 WebP，透明背景 | 88508 | `8cb2d525c42e4d9c1ef25f4c5451416ad72af97c719b1c16269e3fc68acfcaa7` | ImageGen 依本專案原圖改繪，Sharp 拆圖轉檔，繩欄隔開噴氣區與通風石棚，另以小火煮蛋 |
-| `maps/ways070/01.webp` | 路旁見聞，看分水木 | 320×203 WebP | 21742 | `660e1ae8a3e5b81fe7e28f25cfac4476283080c45613789e2108f213a890af44` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/01.webp` | 路旁見聞，看分水木 | 320×203 WebP | 25710 | `dcb8e7e0006451e3d123d0f2e969bb4b02769b1fc54f951362e2476dd7b5f775` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
 | `maps/ways070/02.webp` | 路旁見聞，問背穀袋的腳夫 | 171×320 WebP | 13720 | `10a84d4f60968259b6197d5aacaeb8d92b859ab02e2e7f916c6142ea7a0fcda7` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
 | `maps/ways070/03.webp` | 路旁見聞，看換下來的木齒 | 320×206 WebP | 15076 | `a3061e54c9f27a30a8f955a7767b93b4598c8f2b011f607668e758a0a504086b` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
 | `maps/ways070/04.webp` | 路旁見聞，看圳邊的竹筒 | 300×206 WebP | 29424 | `46d2be3179b0594d02849381a626ed33581daf4b57d8772a1be216c1f55c32eb` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
