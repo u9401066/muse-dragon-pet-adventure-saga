@@ -4,13 +4,13 @@ import { cleared, streetKeys, streetOf } from '../assets/map/streets/index.ts';
 import { sceneryKeys } from '../assets/map/millstone/scenery.ts';
 import { readFileSync } from 'node:fs';
 import { touched } from '../scripts/scope.ts';
-import { arrange, detours, keepOf, strides, written, yardKeep } from '../scripts/streets.ts';
+import { arrange, detours, keepOf, written, yardKeep } from '../scripts/streets.ts';
 import { dimensions } from '../scripts/webp.ts';
 import { files as streetFiles } from '../src/content/maps/streets/index.ts';
 import { files as mapFiles } from '../src/content/maps/index.ts';
 import { streetSchema, zoneSchema } from '../src/content/schema.ts';
 import { isBlocked, reachable, safePosition, TILE } from '../src/engine/map.ts';
-import { about, before, cellsOf, COMPANIES, CROWD, doorsteps, faults, homesSeen, inside, inView, kindOf, mayBuild, peopleIn, PLANS, porchOf, spareOf, touching, yardFaults, type Cell } from '../src/engine/streets.ts';
+import { about, before, cellsOf, COMPANIES, CROWD, doorsteps, faults, homesSeen, inside, inView, kindOf, mayBuild, peopleIn, PLANS, porchOf, settled, spareOf, touching, yardFaults, type Cell } from '../src/engine/streets.ts';
 import { cut } from '../src/ui/world/board.ts';
 
 const zones = new Map(mapFiles.map((f) => zoneSchema.parse(f)).map((z) => [z.id, z]));
@@ -64,9 +64,14 @@ test('蓋在草地上的房子留著走道，任務都走得到，也不會多�
     const free = reachable(bare);
     expect(yardFaults(bare, mine, houses, free, yardKeep(bare)), id).toEqual([]);
     expect(reachable(zone).size, id).toBe(free.size - lots.length);
-    expect(detours(strides(bare), strides(zone)), id).toEqual([]);
+    // 各種進度都量：支線擺出來的東西也會擋路，不可以多走超過一成，也不可以把草地圍起來
+    expect(detours(bare, zone), id).toEqual([]);
   }
   expect(yards).toBeGreaterThan(20);
+  // 兩條支線的東西同時擺著才會繞路的、把草地圍起來的，都要量得出來
+  const mill = before(zones.get('parchment-mill')!, streetOf('parchment-mill').lots), house = [23, 24].flatMap((c) => [9, 10, 11].map((r): Cell => [c, r]));
+  expect(detours(mill, settled(mill, house))).toEqual(['出口 31,12 → ox-pit：16 格變成 18']);
+  expect(detours(mill, settled(mill, [[2, 22], [3, 23], [2, 24], [1, 23]]))).toContain('2,23 被圍住了，走不到');
 });
 
 test('舊存檔停在後來蓋了房子的格子上，會移到旁邊走得到的地方', () => {
@@ -103,11 +108,21 @@ test('雪地只用積雪的房子，還沒畫好的大圖留著空地', () => {
 test('七井看得出從前人多：空屋門前長了草，集中在一起；街上的人比別的鎮少', () => {
   const wells = streets.find((s) => s.zone === 'seven-wells')!, empty = wells.houses.filter((h) => h.art.includes('/empty-'));
   expect(empty.length).toBeGreaterThanOrEqual(8);
-  for (const h of empty) expect(overgrown[h.art]?.some((p) => p.src === 'town-reed'), h.art).toBe(true);
   // 每一間空屋附近都還有另一間
   for (const a of empty) expect(empty.some((b) => a !== b && Math.hypot(a.at[0] - b.at[0], a.at[1] - b.at[1]) <= 8), a.at.join()).toBe(true);
+  // 領水表寫著「南邊十二戶」：進鎮那條路兩旁要看得到有人住的房子，空屋都在西邊
+  expect(wells.houses.filter((h) => h.at[1] > 26 && h.art.includes('/front-')).length).toBeGreaterThanOrEqual(4);
+  expect(empty.every((h) => h.at[0] < 9)).toBe(true);
   expect(peopleIn(wells)).toBeLessThanOrEqual(8);
   for (const id of ['three-lamps-harbor', 'north-store']) expect(peopleIn(wells)).toBeLessThan(peopleIn(streets.find((s) => s.zone === id)!));
+});
+
+test('空屋門前都長了草，看得出很久沒有人住；雷痕崖的破屋和空屋都積著雪', () => {
+  for (const s of streets) for (const { art } of s.houses) if (art.includes('/empty-') && !art.endsWith('-snow') && !(art in drawn && !art.startsWith('ridge/'))) expect(overgrown[art]?.some((p) => p.src === 'town-reed'), art).toBe(true);
+  const cliff = streetOf('thunder-cliff').houses;
+  expect(cliff.filter((h) => !h.art.endsWith('-snow'))).toEqual([]);
+  // 〈守鈴老人抱鈴回家〉說守鈴老人的房子在坡下：比下山的西邊路口還要低
+  expect(cliff.find((h) => h.art.includes('/empty-'))!.at[1]).toBeGreaterThan(zones.get('thunder-cliff')!.exits!.find((e) => e.dir === 'west')!.at[1]);
 });
 
 test('每個代號都有圖，進那張地圖以前就會載入', () => {

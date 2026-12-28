@@ -1,9 +1,9 @@
 {
   "zone": "thunder-cliff",
   "houses": [
-    {"art":"ridge/empty-a-snow","at":[4,-2]},
-    {"art":"ridge/ruin-b","at":[-1,6],"flip":true},
-    {"art":"ridge/ruin-b","at":[-1,22]}
+    {"art":"ridge/empty-a-snow","at":[-1,22]},
+    {"art":"ridge/ruin-b-snow","at":[-1,6],"flip":true},
+    {"art":"ridge/ruin-b-snow","at":[4,-2]}
   ],
   "folk": [],
   "groups": []

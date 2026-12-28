@@ -12,6 +12,7 @@ import { ridge } from './ridge/sheet.ts';
 import houseA from '../house-a.webp';
 import ruinA from './ruin/a.webp';
 import ruinB from './ruin/b.webp';
+import ruinSnow from './ruin/b-snow.webp';
 import snowCottage from './snow/cottage.webp';
 import snowHut from './snow/hut.webp';
 import snowLodge from './snow/lodge.webp';
@@ -59,14 +60,15 @@ export const borrowed: Readonly<Record<string, readonly Piece[]>> = {
   // 銀脊山脈的雪天版還沒有圖。住家只用三間雪屋；穀倉沒有窗戶，不算住家，只當棚子
   'ridge/front-a-snow': one(cottage), 'ridge/front-b-snow': one(lodge), 'ridge/front-c-snow': one(hut), 'ridge/front-d-snow': one(lodge, { flip: true }),
   'ridge/side-a-snow': one(cottage, { k: 0.8 }), 'ridge/side-b-snow': one(lodge, { k: 0.8, flip: true }), 'ridge/side-c-snow': one(hut, { k: 0.8 }), 'ridge/empty-a-snow': one(hut), 'ridge/empty-b-snow': one(lodge), 'ridge/shed-snow': one(barn, { k: 0.66 }),
+  'ridge/ruin-b-snow': one('street-ruin-b-snow'),
   'ridge/row-a-snow': row(cottage, lodge, hut), 'ridge/row-b-snow': row(lodge, hut, lodge), 'ridge/back-a-snow': back(cottage, lodge, hut), 'ridge/back-b-snow': back(lodge, cottage, lodge),
 };
 
-/** 空屋：正式圖前面多長一叢一叢的芒草和蕨，蓋住門口，顏色也暗一點。遠遠看得出很久沒有人進出 */
-export const overgrown: Readonly<Record<string, readonly Piece[]>> = Object.fromEntries((['a', 'b'] as const).map((v) => {
-  const side = v === 'a' ? 1 : -1, tuft = (src: string, x: number, k: number, lift: number, flip = false): Piece => ({ src, x: x * side, k, lift, ...(flip ? { flip: true as const } : {}) });
-  return [`ridge/empty-${v}`, [{ src: `street-ridge/empty-${v}` }, tuft('town-reed', -52, 1, 4), tuft('town-fern', 46, 1, 2), tuft('town-reed', 2, 0.9, -2, true), tuft('town-fern', -22, 0.7, -6)]];
-}));
+/** 空屋：圖前面多長一叢一叢的芒草和蕨，蓋住門口，顏色也暗一點。遠遠看得出很久沒有人進出。雪地不長草 */
+export const overgrown: Readonly<Record<string, readonly Piece[]>> = Object.fromEntries(['ridge', 'wood', 'wind', 'river', 'bay'].flatMap((region) => (['a', 'b'] as const).map((v) => {
+  const code = `${region}/empty-${v}`, side = v === 'a' ? 1 : -1, tuft = (src: string, x: number, k: number, lift: number, flip = false): Piece => ({ src, x: x * side, k, lift, ...(flip ? { flip: true as const } : {}) });
+  return [code, [...(code in drawn ? [{ src: `street-${code}` }] : borrowed[code]!), tuft('town-reed', -52, 1, 4), tuft('town-fern', 46, 1, 2), tuft('town-reed', 2, 0.9, -2, true), tuft('town-fern', -22, 0.7, -6)]];
+})));
 
 export const hasArt = (code: string): boolean => code in drawn || code in borrowed;
 /** 單間的房子借了哪一張圖。暫借期間兩個代號可能是同一間，相鄰時也要錯開 */
@@ -76,7 +78,7 @@ export const sourcesOf = (codes: Iterable<string>): string[] => [...new Set([...
 /** 登記成地圖立牌，跟著地區的圖包走 */
 export const streetSheets: Record<string, Sheet> = {
   [long]: { url: houseA, scale: 0.157, foot: 0.985 },
-  'street-ruin-a': { url: ruinA, scale: 0.5 }, 'street-ruin-b': { url: ruinB, scale: 0.5 },
+  'street-ruin-a': { url: ruinA, scale: 0.5 }, 'street-ruin-b': { url: ruinB, scale: 0.5 }, 'street-ruin-b-snow': { url: ruinSnow, scale: 0.5 },
   [cottage]: { url: snowCottage, scale: 0.46, chimney: [27, 125] }, [hut]: { url: snowHut, scale: 0.46 }, [lodge]: { url: snowLodge, scale: 0.45 },
   ...Object.fromEntries(Object.entries(drawn).map(([code, { url, foot, scale }]) => [`street-${code}`, { url, foot, scale }])),
 };
