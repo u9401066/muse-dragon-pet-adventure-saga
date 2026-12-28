@@ -2,37 +2,32 @@
 import type Phaser from 'phaser';
 import { sun } from '../../../assets/map/daylight/sun.ts';
 import { skyAt } from '../../../assets/map/daylight/weather.ts';
+import { habitatElevation } from '../../engine/landform/ecology.ts';
 import type { Weather } from '../../engine/weather.ts';
 import { TerrainAudio } from '../audio-terrain.ts';
-import { Framed, shower } from './rain.ts';
+import { gustOf, LAYER, Skies, type Spot } from './skies.ts';
 
-/** 雨畫在街景和人物上面。夜色、名牌、任務標記、出口的箭頭都在雨的上面，字和要去的地方不會被蓋住 */
-const DEPTH = 90001;
+/** 海拔多高，霧就像山裡的霧：海邊是 0，九百公尺以上是 1 */
+export const hillAt = (x: number, y: number): number => Math.max(0, Math.min(1, habitatElevation(x, y) / 900));
 
 export class TownSky {
   /** 停住了多久。落葉和水紋從停住的那一刻接著動 */
   private halted = 0;
   private clock = 0;
-  private wet = false;
-  /** 雨絲落到哪裡。讀故事時停在這一刻 */
-  private fell = 0;
-  private framed = new Framed();
-  private rain: Phaser.GameObjects.Graphics;
-  constructor(private scene: Phaser.Scene, private at: readonly [number, number], private still: boolean, private audio = new TerrainAudio()) {
-    this.rain = scene.add.graphics().setDepth(DEPTH);
+  private skies: Skies;
+  private hill: number;
+  constructor(scene: Phaser.Scene, private at: readonly [number, number], still: boolean, private leafy = true, private audio = new TerrainAudio()) {
+    this.skies = new Skies(scene, still, LAYER.town);
+    this.hill = hillAt(...at);
     audio.bind(scene.events);
   }
-  update(time: number, held: boolean): { now: Weather; /** 扣掉停住的時間 */ time: number } {
-    const now = skyAt(sun, ...this.at);
-    if (now.still && this.clock) this.halted += time - this.clock;
+  /** eye 是孩子，spots 是霧要讓開的地方，paper 是白蝕的紙 */
+  update(time: number, held: boolean, eye: { x: number; y: number }, spots: () => readonly Spot[], paper?: Phaser.GameObjects.Image | null): { now: Weather; /** 扣掉停住的時間 */ time: number } {
+    const now = skyAt(sun, ...this.at), ms = this.clock ? time - this.clock : 0;
+    if (now.still) this.halted += ms;
     this.clock = time;
-    this.audio.shower(time, held, now.rain);
-    // 減少動態時沒有雨絲，小天空照樣說在下雨
-    const wet = now.rain > .01 && !this.still, view = this.scene.cameras.main.worldView, moved = this.framed.moved(view), redraw = !held || moved || !this.wet;
-    if (!held) this.fell = time;
-    if (this.wet && (!wet || redraw)) this.rain.clear();
-    if (wet && redraw) shower(this.rain, view, this.fell / 1000, now.rain);
-    this.wet = wet;
+    this.audio.shower(time, held, now.rain, gustOf(now));
+    this.skies.update(now, time, ms, held, { eye, spots, hill: this.hill, leafy: this.leafy, paper });
     return { now, time: time - this.halted };
   }
 }

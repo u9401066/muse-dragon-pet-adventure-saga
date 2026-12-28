@@ -1,7 +1,7 @@
 import type { Zone } from '../../../src/content/schema.ts';
 import { TILE as T } from '../../../src/engine/map.ts';
 import { vergeOf } from '../../maps/turns/shoulder.ts';
-import { towns } from '../millstone/scenery.ts';
+import { edgesOf, towns } from '../millstone/scenery.ts';
 import { SKYLINE } from '../horizon/bounds.ts';
 import { plotsOf, yardsOf } from '../streets/index.ts';
 
@@ -16,7 +16,7 @@ export function fringe(g: CanvasRenderingContext2D, zone: Zone, north: number, s
   const snowy = zone.ground === 'snow', harbour = zone.water === 'sea';
   const at = (c: number, r: number) => rows[Math.max(0, Math.min(h-1, r))]![c] ?? '';
   const road = (t: string) => t === '=' || t === ':' || t === 'B';
-  const edges = art.edges.filter(k => k !== 'lily');
+  const edges = edgesOf(zone).filter(k => k !== 'lily');
   let seed = 183 + w * h;
   const rnd = () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296;
   const pick = (ids: string[]) => ids[Math.floor(rnd()*ids.length)]!;

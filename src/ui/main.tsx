@@ -23,6 +23,7 @@ import './report.css';
 import './stones.css';
 import '../../assets/ui/fit063.css';
 import { sun } from '../../assets/map/daylight/sun.ts';
+import { isForced } from '../../assets/map/daylight/weather.ts';
 import { trackViewport } from '../../assets/ui/usable.ts';
 
 /** 放在 iframe 裡時，外層網頁可先設定 iframe.gameBackend（Muse space，見 docs/playtest.md） */
@@ -40,7 +41,7 @@ const start = () => root.render(<Safe><App backend={hostBackend()} /></Safe>);
 // 檢查面板另外一包，網址加上 ?debug=1 才下載；平常的網址完全沒有它
 if (new URLSearchParams(location.search).has('debug')) {
   const sky = new URLSearchParams(location.search).get('weather');
-  if (sky === 'rain' || sky === 'dry' || sky === 'still') sun.weather = sky;
+  if (isForced(sky)) sun.weather = sky;
   if (new URLSearchParams(location.search).get('roam') === 'soon') { trial.soon = true; trial.watch = (wilds) => { Object.assign(window, { wilds }); }; }
   let now: Play | null = null;
   const read = () => now;

@@ -63,6 +63,7 @@ import { requestWalk, standingView } from '../../../assets/map/folk066/originals
 import { loadImage } from './figures.ts';
 import { pace } from './fx/level.ts';
 import { TownWater } from './fx/water.ts';
+import type { Spot } from './skies.ts';
 import { TownSky } from './town-sky.ts';
 import { Blank, CYCLE, face as turnFigure, footShade, Pace, Party, stature } from './walker.ts';
 
@@ -168,8 +169,17 @@ export class ZoneScene extends Phaser.Scene {
     if (this.early) this.props.clear();
     this.early = '';
   }
-  /** 同一座鎮馬上要重新進場：地面和拼好的房子留著，和進出房間一樣 */
-  again(zone: Zone): void { if (this.ready && this.d.zone.id === zone.id) this.passing = true; }
+  /** 同一座鎮馬上要重新進場：地面和拼好的房子留著，和進出房間一樣。交回來的是要用的樣子 */
+  again(zone: Zone): Zone {
+    if (!this.ready || this.d.zone.id !== zone.id) return zone;
+    this.passing = true;
+    return this.settled(zone);
+  }
+  /** 積不積雪，走進城的那一刻就定了。人在鎮上時雪開始積或融了，地面不換；只換樹石會變成半雪半草 */
+  private settled(zone: Zone): Zone {
+    const { ground: _, ...rest } = zone, { ground } = this.d.zone;
+    return ground ? { ...rest, ground } : rest;
+  }
   prepareFloor(zone: Zone | undefined, materials: Promise<void>) {
     this.forget();
     return this.draft.prepare(zone, materials, z => this.pave(z, new Props(this.textures).draftTile));
@@ -253,7 +263,7 @@ export class ZoneScene extends Phaser.Scene {
     else this.lawn(map);
     this.motion = room || data.still ? null : new StreetMotion(this, map);
     this.water = room || data.still ? null : TownWater.make(this, map);
-    this.sky = room ? null : new TownSky(this, data.gate, data.still);
+    this.sky = room ? null : new TownSky(this, data.gate, data.still, map.id !== 'evening-bell');
     this.sunShadows = !room && pieces[map.id] ? new Shadows(this, () => this.daylight!.light) : null;
     if (this.sunShadows) for (const item of dressBanks(this, map)) {
       this.tinted.push(item);
@@ -656,7 +666,7 @@ export class ZoneScene extends Phaser.Scene {
     if (now.zone.id !== this.d.zone.id) return;
     // 正在開門或換場：先記著，畫面好了再換，不能丟掉
     if (!this.ready || this.busy || this.passing) { this.owed = now; return; }
-    const { zone, completed, fresh, calmed } = now;
+    const { completed, fresh, calmed } = now, zone = this.settled(now.zone);
     if (this.d.room) {
       this.passing = true;
       this.scene.restart({ ...this.d, zone, completed, fresh, calmed: [...calmed], back: true, quiet: true, at: [this.party.x, this.party.y] } satisfies ZoneInit);
@@ -935,7 +945,7 @@ export class ZoneScene extends Phaser.Scene {
       const goal = c.hide ? c.faded : 1, now = c.img.alpha;
       if (now !== goal) c.img.setAlpha(this.d.still || Math.abs(goal - now) < 0.02 ? goal : now + (goal - now) * Math.min(1, dt * 0.009));
     }
-    const sky = this.sky?.update(time, held || document.hidden), halt = !!sky?.now.still;
+    const sky = this.sky?.update(time, held || document.hidden, party, this.clearings, this.blank?.image), halt = !!sky?.now.still;
     if (this.daylight) this.daylight.halted = halt;
     this.air.update(sky?.time ?? time, dt, this.daylight?.update(delta, party, held), sky?.now);
     this.localLight?.update(dt, held);
@@ -965,6 +975,15 @@ export class ZoneScene extends Phaser.Scene {
     if (best !== this.near) emit('near', (this.near = best));
     emit('fps', this.game.loop.actualFps); pace(this.game.loop.actualFps);
   }
+
+  /** 霧要讓開的地方：失名者、任務要找的、門口和出口 */
+  private clearings = (): Spot[] => {
+    const out: Spot[] = [];
+    for (const a of this.actors) if (a.o.kind === 'foe' && a.img.visible) out.push([a.img.x, a.img.y - 30, 84, .84]);
+    for (const { text } of this.marks) if (text.visible) out.push([text.x, text.y + 34, 78, .72]);
+    for (const g of this.gates) out.push([g.x, g.y - 12, 74, .7]);
+    return out;
+  };
 
   /** 腳下的聲音：木地板與橋是木頭，石板與卵石是石頭，其餘是草與泥 */
   private sole(x: number, y: number): Ground {

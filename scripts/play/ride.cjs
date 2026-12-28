@@ -1,5 +1,5 @@
 // 搭驛馬：從大道上叫、從城裡叫，到了長明城再出城，都要站在長明城外。大道上另外走一趟，把回報位置的時機固定在換場那一刻。GAME=<網址> node ride.cjs
-const {chromium} = require('playwright'), fs = require('fs'), path = require('path'), {trial, pin, pinned} = require('./wild.cjs');
+const {chromium} = require('playwright'), fs = require('fs'), path = require('path'), {trial, pin, pinned} = require('./pin.cjs');
 const R = path.resolve(__dirname, '../..'), J = f => JSON.parse(fs.readFileSync(path.join(R, f)));
 const K = J('src/content/maps/kingdom.json'), CITY = 'everlight', PORT = 'three-lamps-harbor';
 const port = J(`src/content/maps/${PORT}.json`);

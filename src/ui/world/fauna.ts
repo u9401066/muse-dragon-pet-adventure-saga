@@ -99,6 +99,7 @@ function active(key:string, hour:number, seed:number) {
   return fromNoon < 5.5 + seed;
 }
 
+const birds = new Set(['magpie','mikado','egret','dipper','kingfisher','night-heron']);
 type Image = Pick<Phaser.GameObjects.Image,'x'|'y'|'alpha'|'visible'|'rotation'|'flipX'>;
 type View = Pick<Phaser.Geom.Rectangle,'x'|'y'|'right'|'bottom'>;
 const sightMs = 280;
@@ -113,8 +114,9 @@ export function watchAnimal(img:Image, shade:Image, g:Member, still:boolean, loa
   const dir = flipX ? 1 : -1;
   const speed = key === 'dipper' ? 6 : key === 'leopard-cat' ? .85 : key === 'night-heron' ? .6 : 1.9;
   let ready = false, retry = 0, fade = 0, t = phase, seen = 0, shadow = .8;
-  return (time:number, dt:number, fog:number, view:View, party:{x:number;y:number}, clock?:number) => {
-    const awake = active(key,sun.now,seed);
+  return (time:number, dt:number, fog:number, view:View, party:{x:number;y:number}, clock?:number, rough=false) => {
+    // 下雪、大風時鳥都躲起來，和城裡一樣（docs/sky.md「畫面」）。山羌和石虎照常
+    const awake = active(key,sun.now,seed) && !(rough && birds.has(key));
     if (!ready) {
       if (awake && time >= retry && x > view.x-96 && x < view.right+96 && y > view.y-96 && y < view.bottom+96) {
         retry = Infinity;

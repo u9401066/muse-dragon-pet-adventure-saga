@@ -169,7 +169,8 @@ export class World {
   async prepare(sprites: readonly string[], zone?: ZoneInit['zone'], now: { map?: ZoneInit['zone']; calmed?: readonly string[] } = {}, live: Live = () => true): Promise<void> {
     const map = now.map ?? zone;
     this.stir();
-    const keys = sprites.length ? zoneSheets(sprites) : [];
+    // 故事說積了雪，雪地的圖也要備
+    const keys = sprites.length ? zoneSheets(map?.ground ? [...sprites, `ground-${map.ground}`] : sprites) : [];
     const lost = [...(zone?.objects ?? []).flatMap((o) => o.foe ?? []), ...sprites.flatMap((s) => /^(.+)-(?:blank|restored)$/.exec(s)?.[1] ?? [])];
     const list = [...keys, ...lost.flatMap((id) => [`${id}-blank`, `${id}-restored`])];
     if (zone) this.lists.set(zone.id, list);
@@ -248,8 +249,8 @@ export class World {
     const list = this.lists.get(data.zone.id);
     if (list) this.towns.plan(list);
     // 人本來就在這座鎮上（落敗回來、看完小龍長大）：地面留著，不必整片重畫
-    if (this.place === 'zone') this.zoneScene.again(data.zone);
-    this.only('zone', data);
+    const zone = this.place === 'zone' ? this.zoneScene.again(data.zone) : data.zone;
+    this.only('zone', { ...data, zone });
   }
   /** 走長路時地圖收起來；長路有自己的畫布（src/ui/road/） */
   rest(): void { this.strike(); this.veil.lift(); this.battleImages.cancel(); this.zoneScene.forget(); this.kingdomScene.forget(); this.place = null; this.towns.plan([]); this.releasePrevious(); }

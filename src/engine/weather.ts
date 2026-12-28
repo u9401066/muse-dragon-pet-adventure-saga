@@ -183,9 +183,11 @@ const falls = (p: Pin, x: number) => RAIN[p.rain!] * (p.eastOnly ? smooth((x - p
 /** 停住的地方。水面每一格都要問，所以只看這一欄 */
 export const stillAt = (story: readonly Pin[], x: number, y: number): boolean => { for (const p of story) if (p.still && cover(p, x, y) === 1) return true; return false; };
 
+/** 故事說地上有雪：範圍裡是 1，往外慢慢變成 0 */
+export const lyingAt = (story: readonly Pin[], x: number, y: number): number => { let w = 0; for (const p of story) if (p.lying) w = max(w, cover(p, x, y)); return w; };
+
 export function weatherAt(t: When, x: number, y: number, story: readonly Pin[]): Weather {
   const bed = bedNear(x, y), w = nature(t, x, y, bed);
-  let lying = false;
   for (const p of story) {
     const c = cover(p, x, y);
     // 故事說乾河床不來水：上游整條河都不下雨，水才真的不會來
@@ -197,7 +199,6 @@ export function weatherAt(t: When, x: number, y: number, story: readonly Pin[]):
       if (c >= .5) w.ground = rain > .05 ? 'wet' : w.ground === 'wet' ? 'dry' : w.ground;
     }
     if (p.snow !== undefined) { w.snow = mix(w.snow, p.snow ? .7 : 0, c); if (p.snow) w.cloud = mix(w.cloud, .8, c); }
-    if (p.lying && c >= .5) lying = true;
     if (p.fog) w.fog = mix(w.fog, FOG[p.fog] * (p.fogHours ? smooth((t.hour - p.fogHours[0]) / .8) * smooth((p.fogHours[1] - t.hour) / .8) : 1), c);
     if (p.wind || p.still) {
       const { dx, dy, force } = w.wind, [u, v] = p.blow ?? (force ? [dx, dy] : [1, 0]);
@@ -207,7 +208,7 @@ export function weatherAt(t: When, x: number, y: number, story: readonly Pin[]):
     if (c >= .5) w.why = p.id;
   }
   // 故事說地上有雪，下一場雨也還在
-  if (lying) w.ground = 'snow';
+  if (lyingAt(story, x, y) >= .5) w.ground = 'snow';
   w.still = stillAt(story, x, y);
   if (w.still) { w.rain = w.snow = w.fog = 0; w.wind = { ...w.wind, force: 0 }; }
   return w;
