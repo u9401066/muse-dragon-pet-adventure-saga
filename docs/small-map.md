@@ -141,6 +141,7 @@ export const SHEETS = { 'house-2': { url: houseA, chimney: [52, 184] } };
 bun scripts/streets.ts millstone everlight   # 還沒有檔案的才寫
 bun scripts/streets.ts millstone --again     # 整張重排，手動改過的會蓋掉
 bun scripts/streets.ts all --dry             # 每一區都試排，只看間數
+bun scripts/streets.ts all --view            # 不排，只量現在的資料：一個手機畫面看得到幾間
 bun run content                              # 多了新檔案時，更新清單
 bun test ./tests/streets.smoke.ts            # 改完一定要跑
 ```
@@ -175,7 +176,9 @@ bun test ./tests/streets.smoke.ts            # 改完一定要跑
   - 原本走得到的地方都還走得到；從起點和每一個出口到每一件東西，最短的路不多超過一成。
   - 舊存檔停在新房子的格子上，`safePosition` 會移到最近的空地。
 - 不能遮住任何任務、任何狀態的物件，也不能遮住門口、痕跡、小田和路面。相鄰的不用同一張圖。
-- 門前那一排淨空：不長樹石，也不站人。
+- 門前那一排淨空：不長樹石，也不站人。原有建築的正前方，路人走得過去，但是不停下來。
+- 空屋的門前會畫芒草和蕨，在 `catalog.ts` 的 `overgrown`。目前只有 `ridge` 的兩間有。
+- 煙不可以畫在圖裡。停住的灰渡由程式在煙囪上畫不會動的煙，見 `src/engine/react.ts` 的 `halted`。
 - 路人不擋路、不能說話、沒有光環。擺攤、補籃、修車的晚上收起來，帶小孩的晚上回家。遊戲還沒有雨；`about()` 的第三個參數留給雨天用。
 - 門窗一律不亮，孩子才分得出哪間能進去。`sheet.ts` 附的窗光座標先不用。
 

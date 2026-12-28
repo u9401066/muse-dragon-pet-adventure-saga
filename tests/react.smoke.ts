@@ -1,6 +1,6 @@
 /** 碰一下，世界會回應（docs/react.md） */
 import { describe, expect, test } from 'bun:test';
-import { QUIET, reactionOf, WAKES, type Call } from '../src/engine/react.ts';
+import { halted, QUIET, reactionOf, WAKES, type Call } from '../src/engine/react.ts';
 import { quests, traceFiles, zones } from '../src/ui/content.ts';
 import '../src/ui/packs-all.ts';
 import { SFX_NAMES } from '../src/ui/audio.ts';
@@ -22,6 +22,10 @@ describe('東西會回應', () => {
     for (const { o } of placed) if (QUIET.has(o.id)) expect(reactionOf(o)).toBeNull();
     const cold = placed.filter(({ z, o }) => reactionOf(o, z)?.call === 'crackle' && /冷掉|沒有點|罩起來/.test(o.name)).map(({ o }) => o.name);
     expect(cold).toEqual([]);
+  });
+  test('灰渡的煙停著不動，讀完天亮那一幕才往上飄；別的地方照常', () => {
+    expect([halted('greyford'), halted('greyford', ['ch-g7-bread-still-hot']), halted('greyford', ['m7-before-daybreak']), halted('late-pear'), halted('seven-wells')]).toEqual([true, true, false, false, false]);
+    expect(quests.some((q) => q.questId === 'm7-before-daybreak' && q.zone === 'greyford')).toBe(true);
   });
   test('時間停住的村子，醒來以前什麼都不動', () => {
     for (const [zone, at] of Object.entries(WAKES)) {

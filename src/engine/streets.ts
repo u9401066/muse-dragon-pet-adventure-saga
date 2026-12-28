@@ -45,6 +45,9 @@ export function porchOf(h: House): Cell[] {
   return homes && !h.art.includes('/back') ? Array.from({ length: w }, (_, i) => [h.at[0] + i, h.at[1] + d]) : [];
 }
 
+/** 原有建築正前方一排，加上正中間再往前一格：路人不可以停在這裡，看起來才不像站在門口等人 */
+export const doorsteps = (zone: Zone): Cell[] => zone.objects.filter((o) => o.kind === 'building').flatMap(({ at: [c, r], size: [w, h] = [1, 1] }): Cell[] => [...Array.from({ length: w }, (_, i): Cell => [c + i, r + h]), [c + Math.floor(w / 2), r + h + 1]]);
+
 /** 外框沿用最靠邊的那一格，道路、水面和樹林才會一路延伸出去 */
 export const edgeTile = (zone: Zone, c: number, r: number): string => {
   const rows = zone.rows, w = rows[0]!.length;
@@ -143,7 +146,7 @@ export const PLANS: Readonly<Record<string, Plan>> = {
   'everlight-tower': { region: 'city', more: 6, empty: 0.3, folk: 0, twin: 'tower-square' }, 'tower-square': { region: 'city', more: 6, empty: 0.3, folk: 0, line: 6 },
   millstone: { region: 'ridge', goal: 37, empty: 0.12, folk: 2.5 },
   // 從前一百多戶，現在四十八戶：房子多、關著的多、街上的人少。舊坑口右邊留給廢石堆
-  'seven-wells': { region: 'ridge', goal: 35, each: 3, empty: 0.4, folk: 1.6, line: 7, spare: [[9, 2, 3, 2]] },
+  'seven-wells': { region: 'ridge', goal: 35, each: 3, empty: 0.4, folk: 0.9, line: 7, spare: [[9, 2, 3, 2]] },
   // 進鎮的路兩邊留給一排糧倉和空馬廄
   'north-store': { region: 'ridge', snow: true, goal: 40, empty: 0.2, folk: 2, line: 8, spare: [[14, 21, 8, 3], [0, 22, 6, 3]] },
   // 四十戶都在，街上沒有不認識的人

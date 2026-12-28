@@ -46,17 +46,17 @@
   ],
   "folk": [
     {"look":"flax","at":[17,31],"path":[[17,24],[15,31]]},
-    {"look":"apron","at":[17,9],"path":[[17,16],[13,9]]},
-    {"look":"indigo","at":[7,9],"path":[[7,13],[11,9]]},
-    {"look":"apron","at":[26,12],"path":[[21,12],[30,12]]},
+    {"look":"apron","at":[17,9],"path":[[17,16]]},
+    {"look":"indigo","at":[7,9],"path":[[7,13]]},
+    {"look":"apron","at":[27,13],"path":[[20,13]]},
     {"look":"ochre","at":[16,18],"path":[[16,11],[18,18]]},
-    {"look":"flax","at":[25,21],"path":[[25,16],[23,21]]},
+    {"look":"flax","at":[25,22],"path":[[25,16],[23,22]]},
     {"look":"indigo","at":[7,23],"path":[[7,16],[9,23]]},
-    {"look":"flax","at":[25,29],"path":[[25,26]]},
-    {"look":"apron","at":[4,16],"path":[[11,16]]},
-    {"look":"indigo","at":[31,25],"path":[[26,25]]},
-    {"look":"apron","at":[8,30],"path":[[8,26]]},
-    {"look":"ochre","at":[19,24],"path":[[12,24],[21,24]]}
+    {"look":"flax","at":[4,16],"path":[[11,16]]},
+    {"look":"apron","at":[24,30],"path":[[24,26]]},
+    {"look":"indigo","at":[8,30],"path":[[8,26]]},
+    {"look":"apron","at":[31,25],"path":[[26,25]]},
+    {"look":"ochre","at":[12,13],"path":[[19,13]]}
   ],
   "groups": [
     {"art":"common/folk-03","at":[11,30],"flip":true},

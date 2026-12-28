@@ -8,9 +8,9 @@
   ],
   "folk": [
     {"look":"flax","at":[7,7],"path":[[7,14],[12,7]]},
-    {"look":"apron","at":[17,10],"path":[[17,15],[19,10]]},
+    {"look":"apron","at":[17,13],"path":[[13,13],[20,13]]},
     {"look":"indigo","at":[9,18],"path":[[11,18]]},
-    {"look":"apron","at":[13,3],"path":[[13,6]]}
+    {"look":"apron","at":[14,5],"path":[[12,5]]}
   ],
   "groups": [
     {"art":"common/folk-09","at":[9,16]}
