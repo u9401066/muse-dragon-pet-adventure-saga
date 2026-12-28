@@ -72,7 +72,7 @@ test('水文圖畫出石磨溪下游與風切河，北海谷只沿推估溪段�
     expect(readWater(path.at(-12)!)?.note).toContain(name);
   }
   expect(paths.filter(s=>s.minor&&!s.survey)).toHaveLength(brooks.length);
-  for(const p of [[680.5,413.5],[655.5,407.5],[610.5,378.5]] as const)
+  for(const p of [[680.5,413.5],[655.5,410.5],[610.5,378.5]] as const)
     expect(readWater(p)?.note).toContain('北海谷　推估流向海洋');
 });
 

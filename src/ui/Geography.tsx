@@ -1,3 +1,4 @@
+import { RiverBook } from "./RiverBook.tsx";
 import { PlaceFinder } from './PlaceFinder.tsx';
 import type { Place } from './place-index.ts';
 import type { SaveData } from '../save/types.ts';
@@ -81,6 +82,7 @@ export function Geography({at,name,locate,summit,peaks,progress,shown,initial,ju
   return <section className="geo-book" aria-label="洛恩地理誌">
     <h2>洛恩地理誌</h2>
     <PlaceFinder progress={progress} shown={shown} at={at} name={name} initial={initial} jump={jump}/>
+    <RiverBook locate={locate}/>
     <MountainSlip valleys/>
     <Geology/>
     <BorderNotes locate={locate}/>

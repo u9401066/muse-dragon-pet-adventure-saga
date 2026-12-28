@@ -1,4 +1,5 @@
 import { alpineLake, spill, tarnCenter } from '../engine/landform/alpine.ts';
+import { nameBasins, type RiverLabel } from "./river-names.ts";
 import { memo } from 'react';
 import { Lines, type Hit, type Pt } from '../engine/realm.ts';
 import { channelAt, courseNames, courses, surveyStreams, waterPaths } from '../engine/landform/hydrograph.ts';
@@ -132,29 +133,18 @@ export function tributaries(lines:ReturnType<typeof inferredStreams>){
   return result;
 }
 
-// 北海谷在 250 公尺格網上有一處淺窪。從測站和窪地出口分別沿已畫的溪段追流，
-// 不連接填窪段、不另外描線，也不把同一條溪的水量算兩次。
-function northSea(lines:ReturnType<typeof inferredStreams>,index:Lines,records:typeof lines) {
-  const sea=lines.filter(row=>row.sink===6);
-  const starts=new Map(sea.map(row=>[row.path[0]!.join(),row]));
-  const north=new Set<typeof lines[number]>();
-  // 格網遇逆坡會斷筆。沿北口、窪地出口和糧道旁三個測站找最近線段，
-  // 各自追到下一處中斷為止，不要求溪流的中間頂點正好在舊格心。
-  for(const [x,y] of [[680.5,413.5],[674.5,407.5],[633.5,407.5]] as const){
-    const hit=index.near(x,y,2);
-    let next=hit && records[hit.line];
-    while(next?.sink===6 && !north.has(next)){
-      north.add(next);
-      next=starts.get(next.path.at(-1)!.join());
-    }
-  }
-  return north;
-}
+// 北海谷的格網在數處淺窪斷筆。依 north-flows 的測站辨識同一谷地，
+// 只認集水已達 500 平方公里的河段；不連接填窪段，也不重複加總水量。
+const northStations=new Lines([[[680.5,413.5],[670.5,408.5],[656.5,411.5],[642.5,408.5],
+  [630.5,402.5],[619.5,388.5],[607.5,374.5]]]);
 
 // 只在看水文圖時展開格網。依流量分成三筆 SVG 路徑，避免為各段溪流建立獨立元件。
 function prepare() {
   const r=realm(), lines=inferredStreams();
   const paths=tributaries(lines);
+  const formal=[...courses(r).map((path,i)=>({name:courseNames[i]!,path})),...brooks,...surveyStreams];
+  const north=new Set(lines.filter(row=>row.sink===6 && row.area>=500 && northStations.near(...row.path.at(-1)!,4)));
+  const labels=nameBasins(lines,north,formal.map(s=>s.name));
   const visible:Pt[][]=[], records:typeof lines=[];
   const strokes=['','',''];
   for(const [i,row] of lines.entries()){
@@ -173,7 +163,7 @@ function prepare() {
     finish();
   }
   const index=new Lines(visible);
-  return {step:r.mistStep,strokes,records,north:northSea(lines,index,records),lines:index,courses:waterPaths(r)};
+  return {step:r.mistStep,strokes,records,formal,labels,lines:index,courses:waterPaths(r)};
 }
 
 // 只在白霧範圍改變時重建水文線。進出城鎮時可沿用同一份。
@@ -185,8 +175,8 @@ function chart(){
 
 // 匯流口兩條線都能命中。優先讀出水系關係，避免點支流時只念出幹流的名字。
 const mouths=[...brooks,...surveyStreams.filter(s=>outlets[s.name]===2).map(s=>({...s,r:2}))]
-  .map(s=>({at:s.path.at(-1)!,note:s.name+'在這裡流進'+courseNames[s.r]+'。'}));
-export function readWater(at:Pt):{at:Pt;note?:string}|undefined {
+  .map(s=>({at:s.path.at(-1)!,name:s.name,note:s.name+'在這裡流進'+courseNames[s.r]+'。'}));
+export function readWater(at:Pt):{at:Pt;note?:string;name?:string}|undefined {
   const r=realm();
   if(r.fade(...at))return;
   if(Math.hypot(at[0]-islandPeak[0],at[1]-islandPeak[1])<=3) return {at:islandPeak};
@@ -195,16 +185,19 @@ export function readWater(at:Pt):{at:Pt;note?:string}|undefined {
   const mouth=mouths.find(p=>Math.hypot(p.at[0]-at[0],p.at[1]-at[1])<.5);
   if(mouth && !r.fade(...mouth.at)) return mouth;
   const main=channelAt(r,at), near=local.near(...at,3);
-  const {lines,records,north}=chart(), test=lines.near(...at,3);
+  const {lines,records,labels}=chart(), test=lines.near(...at,3);
   // 測線畫在格網上方，落在筆畫內（半寬 1.3 格）時先讀測線，筆畫外仍能點鄰谷。
   if(near && !r.fade(...near.at) && (!test || near.d<=1.3 || near.d<=test.d+.6) && (!main || near.d<Math.hypot(main.at[0]-at[0],main.at[1]-at[1])))
-    return {at:near.at,note:surveyStreams[near.line]!.name+'　沿著箭頭找找水往哪裡流。'};
-  if(main && (!test || Math.hypot(main.at[0]-at[0],main.at[1]-at[1])<=test.d+.6))return {at:main.at};
+    return {at:near.at,name:surveyStreams[near.line]!.name,note:surveyStreams[near.line]!.name+'　沿著箭頭找找水往哪裡流。'};
+  if(main && (!test || Math.hypot(main.at[0]-at[0],main.at[1]-at[1])<=test.d+.6))return {at:main.at,name:main.name};
   if(!test)return;
   const row=records[test.line]!;
   const dest=courseNames[row.sink] ?? (row.sink===5 ? '鏡湖' : '海洋');
-  const note=(north.has(row)?'北海谷　':'')+'推估流向'+dest+'，這段末端集水約 '+Math.round(row.area)+' 平方公里，年平均流量每秒約 '+row.flow.toFixed(1)+' 立方公尺。';
-  return {at:test.at,note};
+  const label=labels.get(row)!;
+  const name=label.mouth && r.fade(...label.mouth)?undefined:label.name;
+  const title=name?name+(label.kind==="沿海暫名"?"（暫名）":"")+"　":"";
+  const note=title+'推估流向'+dest+'，這段末端集水約 '+Math.round(row.area)+' 平方公里，年平均流量每秒約 '+row.flow.toFixed(1)+' 立方公尺。';
+  return {at:test.at,note,...(name && {name})};
 }
 
 export const WaterChart=memo(function WaterChart(){
@@ -222,3 +215,30 @@ export const WaterChart=memo(function WaterChart(){
     </g>
   </svg>;
 });
+
+export type RiverEntry=RiverLabel & {at:Pt;destination?:string};
+// 名冊只收錄圖上能點到的河段。優先靠近下游、集水較大的河段，避開匯口共點。
+let directory:{step:number;rows:RiverEntry[]}|undefined;
+export function riverDirectory(){
+  if(directory?.step===realm().mistStep)return directory.rows;
+  const r=realm(), {formal,lines,records,labels}=chart();
+  const result=new Map<string,RiverEntry>();
+  function add(label:RiverLabel,path:readonly Pt[],destination?:string){
+    if(result.has(label.name)||r.fade(...(label.mouth??path.at(-1)!)))return;
+    for(let j=0;j<path.length;j++){
+      const at=path[Math.floor(path.length/2)+(j%2?-1:1)*Math.ceil(j/2)]!;
+      if(at && readWater(at)?.name===label.name){
+        result.set(label.name,{...label,at,...(destination && {destination})});
+        return;
+      }
+    }
+  }
+  for(const {name,path} of formal)add({name,kind:'已標河道'},path);
+  const order=records.map((_,i)=>i).sort((i,j)=>records[j]!.area-records[i]!.area);
+  for(const i of order){
+    const row=records[i]!;
+    add(labels.get(row)!,lines.lines[i]!,courseNames[row.sink]??(row.sink===5?'鏡湖':'海洋'));
+  }
+  directory={step:r.mistStep,rows:[...result.values()]};
+  return directory.rows;
+}

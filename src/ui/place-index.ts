@@ -124,8 +124,13 @@ export function placeIndex(progress:SaveData['progress'], shown:readonly string[
     if(tale && progress.story[tale.id]?.ending)add({kind:'沿途見聞',id:'tale:'+tale.id,name:tale.title,at:spot.at,note:tale.note,
       image:roadFile(landmarkOf(spot.region,spot.fork))});
   }
-  for(const group of ranges)for(const p of group.peaks){
-    add({kind:'山群',id:'peak:'+p.at.join(),name:group.name+'・'+p.label,at:p.at,note:group.note,keyword:group.range,chart:'peaks'});
+  for(const group of ranges)for(const [i,p] of group.peaks.entries()){
+    const [,,name,former,hint,alias]=group.points[i]!;
+    // 以座標辨認同一座山。舊圖的完整標題和方位簡稱都能查，不重複列出一座峰。
+    const title=group.name+'・'+name;
+    const keyword=former ? [group.range,title,group.name+'・'+former,group.name+former,alias].join(' ') : group.range;
+    const note=former ? group.range+'・'+group.name+'（'+former+'）。'+hint : group.note;
+    add({kind:'山群',id:'peak:'+p.at.join(),name:former?name:title,at:p.at,note,keyword,chart:'peaks'});
   }
   for(const d of defiles)add({kind:'溪谷湖泊',id:'pass:'+d.name,name:d.name,at:d.at,note:d.note,profile:[d.ends[0],d.at,d.ends[1]]});
   const lines=courses(r);

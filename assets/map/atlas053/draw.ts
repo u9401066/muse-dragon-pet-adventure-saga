@@ -262,7 +262,7 @@ if(topo){
   const field=heights();
   for(const {name,at:[x,y]} of towerHills) {
     const height=String(Math.round(field.elevation(x,y)));
-    labels+=name==='路塔'?text(x+28,y-22,height,15,ink,0):name==='星塔'?text(x+26,y-16,height,16,ink,0):text(x+24,y-9,height,15,ink,0);
+    labels+=name==='路塔'?text(x+28,y-22,height,15,ink,0):name==='星塔'?text(x+29,y+12,height,16,ink,0):text(x+24,y-9,height,15,ink,0);
   }
   const [ix,iy]=beacon;
   labels+=`<circle cx="${ix}" cy="${iy}" r="3.1" fill="${ink}" stroke="${paper}"/>`+text(ix+17,iy-3,'84',14);

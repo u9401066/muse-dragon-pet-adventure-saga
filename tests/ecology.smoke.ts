@@ -19,7 +19,7 @@ import { groundCover, vegetation } from '../src/ui/world/vegetation.ts';
 const r = realm();
 const sites:Record<Habitat['id'],Pt> = {
   sea:[610,1262], shore:[590,1116], meadow:[600,800], stream:[868,950], ravine:[587,337],
-  grove:[440,775], dry:[450,520], pasture:[880,600], cloud:[490,450], fir:[560,300], frost:[768,378],
+  grove:[440,775], dry:[450,520], pasture:[880,600], cloud:[512,542], fir:[560,300], frost:[768,378],
 };
 
 test('手札與散景共用王國棲地，低地、背風谷、高原、霧林及雪岩都能找到',()=>{

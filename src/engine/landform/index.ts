@@ -1,3 +1,4 @@
+import { incision } from "./incision.ts";
 import { coastalRelief } from './coastal-valleys.ts';
 import { promontory } from './cape.ts';
 import { easternBed } from './eastern-bed.ts';
@@ -65,7 +66,7 @@ export interface Field {
 const cache = new WeakMap<Shape,Field>();
 
 /** 由既有王國的山格、河谷與岸線推演，與行走畫面的局部投影高度分開。 */
-export function heights(shape:Shape = geography as unknown as Shape, surface:"final"|"beforeBrooks"="final"):Field {
+export function heights(shape:Shape = geography as unknown as Shape, surface:"final"|"beforeBrooks"|"beforeSpurs"="final"):Field {
   const previous=cache.get(shape);
   if(previous && surface==="final") return previous;
   const shores=[shape.land,...shape.isles].map(path=>wind(path,3.3,.5,[],true));
@@ -107,7 +108,8 @@ export function heights(shape:Shape = geography as unknown as Shape, surface:"fi
     const shelf=settlementHeight(x,y,outletHeight(x,y,ground));
     const banks=townwater(x,y,basins(x,y,coastalRelief(x,y,shelf)));
     const rim=cape(x,y,cleft(x,y,cirque(x,y,passes(x,y,easternBed(x,y,banks)))));
-    return inner?towerHeight(x,y,rim):rim;
+    const landform=inner?towerHeight(x,y,rim):rim;
+    return surface==="beforeSpurs" ? landform : landform-incision(x,y)*smooth((landform-180)/220)*smooth((4100-landform)/300);
   }
   const elevation=surface==="beforeBrooks"?plain:brookBeds(plain,shape);
   function slope(x:number,y:number) {

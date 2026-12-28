@@ -11,7 +11,7 @@ export const giants: readonly {
   id:'mist'|'pass'; name:string; root:Pt; start:Pt; toward:string; key:'taiwania'|'camphor';
   size:number; aspect:number; metres:number; rain:number;
 }[] = [
-  { id:'mist', name:'七井東坡', root:[512,542], start:[503.2,557.4], toward:'東北', key:'taiwania', size:328, aspect:249/424, metres:1555, rain:1567 },
+  { id:'mist', name:'七井東坡', root:[512,542], start:[503.2,557.4], toward:'東北', key:'taiwania', size:328, aspect:249/424, metres:1535, rain:1561 },
   { id:'pass', name:'南嶺霧林', root:[310,1198], start:[291.09,1218.82], toward:'東北', key:'camphor', size:304, aspect:324/316, metres:1016, rain:1785 },
 ];
 
