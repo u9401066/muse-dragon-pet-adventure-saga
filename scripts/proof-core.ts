@@ -232,8 +232,8 @@ export function* rows(x: unknown, at: string, up: readonly Json[] = []): Generat
   if (Array.isArray(x)) { for (const v of x) yield* rows(v, at, up); return; }
   if (!x || typeof x !== 'object') return;
   const own = x as Json, here = typeof own.id === 'string' ? `${at.split('#')[0]}#${own.id}` : at, all = [...up, own];
-  // from 多半是代號；〈真的有這種事〉的 from 是來源的名字，孩子讀得到
-  const said = Object.entries(own).flatMap(([k, v]) => wordsIn({ [k === 'from' ? 'source' : k]: strings(v) }).map(([, w]) => w)).filter((w) => /\p{Script=Han}|^["“]?[A-Z].*[a-z]/u.test(w));
+  // from 和 until 多半是代號；〈真的有這種事〉的 from 是來源的名字，天氣核對表的 until 寫到故事的哪裡為止，都有中文字
+  const said = Object.entries(own).flatMap(([k, v]) => wordsIn({ [k === 'from' || k === 'until' ? 'source' : k]: strings(v) }).map(([, w]) => w)).filter((w) => /\p{Script=Han}|^["“]?[A-Z].*[a-z]/u.test(w));
   if (said.length) yield { at: here, own, up: all, text: said.join('\n') };
   for (const v of Object.values(own)) if (v && typeof v === 'object') yield* rows(v, here, all);
 }

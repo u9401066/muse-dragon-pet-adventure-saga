@@ -1,4 +1,4 @@
-/** 第一場戰鬥時，希爾薇和小龍在旁邊說的話。不接手指、不用按掉，過幾秒自己收起來。由 Fights.tsx 與路上的影子接上，不必改戰鬥畫面 */
+/** 第一場戰鬥時，希爾薇和小龍在旁邊說的話。不接手指、不用按掉，過幾秒自己收起來。由 Fights.tsx 接上，不必改戰鬥畫面 */
 import { useEffect, useRef, useState } from 'react';
 import type { Foe, Question } from '../content/schema.ts';
 import { callOf } from '../engine/names.ts';

@@ -1,17 +1,17 @@
 /** 走在世界裡：把 Phaser 開起來，記住人在哪裡、腳邊有什麼。進出地區在 useTravel.ts */
 import { useEffect, useRef, useState, type RefObject } from 'react';
-import { type Encounter, RoadWatch } from '../../assets/battle/encounters/road.ts';
 import { watchFrames, watchMedia } from '../../assets/runtime/monitor.ts';
 import type { Zone } from '../content/schema.ts';
 import type { Book } from '../save/book.ts';
 import { sound } from './audio.ts';
-import { foes, places, zones } from './content.ts';
+import { places, zones } from './content.ts';
 import { START } from './flow.ts';
 import { gauge } from './gauge.ts';
 import { firstSight } from './nature/sightings.ts';
 import { realm } from './realm.ts';
+import { useWild } from './useWild.ts';
 import { World } from './world/index.ts';
-import { attire, hold, on, type Near, type PlaceMark, type SpotMark, type Travel } from './world/link.ts';
+import { hold, on, type Near, type PlaceMark, type SpotMark, type Travel } from './world/link.ts';
 
 const WALLED: Record<string, string> = {
   '^': '山壁太陡，翻不過去。沿著大道找路口吧。',
@@ -56,10 +56,10 @@ export function useWalk({ book, tell }: { book: RefObject<Book | null>; tell: (t
   /** 腳邊的路邊故事 */
   const [beside, setBeside] = useState<SpotMark | null>(null);
   const [wayside, setWayside] = useState<string | null>(null);
-  /** 路旁冒出來的影子，要按了才會開始喚名 */
-  const [shadow, setShadow] = useState<Encounter | null>(null), shadowAt = useRef<readonly [number, number] | null>(null);
-  /** 大地圖上的位置、走過的地方、路上的遭遇 */
-  const at = useRef<[number, number]>(START), walked = useRef<[number, number][]>([]), road = useRef<RoadWatch | null>(null);
+  /** 野外的失名者：走過來、碰到就開打 */
+  const { wild, chasing, friend, arrive, reset } = useWild(book);
+  /** 大地圖上的位置、走過的地方 */
+  const at = useRef<[number, number]>(START), walked = useRef<[number, number][]>([]);
   /** 大地圖上走得到的城鎮與小站；白霧退了會多幾座 */
   const stops = useRef<PlaceMark[]>(TOWNS);
   const spot = useRef<Where>('title');
@@ -67,19 +67,8 @@ export function useWalk({ book, tell }: { book: RefObject<Book | null>; tell: (t
   const inside = useRef(zone);
   inside.current = zone;
 
-  const enabled = book.current?.save.settings.encounters;
-  useEffect(() => {
-    road.current?.arrive(at.current);
-    if (!enabled) { shadowAt.current = null; setShadow(null); }
-  }, [enabled]);
   const step = (t: Travel) => {
     at.current = t.at; meter.travel(t);
-    if (spot.current === 'kingdom' && !hold.on && !document.hidden && book.current?.save.settings.encounters && !attire.resting) {
-      const encounter = road.current?.advance(t.at, realm().ground(...t.at), stops.current, book.current.save, foes, performance.now());
-      // 只在路旁冒出按鈕，不打斷走路；不理牠，再走一小段就不見了
-      if (encounter) { shadowAt.current = t.at; setShadow(encounter); tell(encounter.lead); }
-      else if (shadowAt.current && Math.hypot(t.at[0] - shadowAt.current[0], t.at[1] - shadowAt.current[1]) > 16) { shadowAt.current = null; setShadow(null); }
-    }
     const last = walked.current.at(-1);
     if (last && Math.hypot(last[0] - t.at[0], last[1] - t.at[1]) <= 12) return;
     if (!walked.current.some((p) => Math.hypot(p[0] - t.at[0], p[1] - t.at[1]) < 9)) walked.current.push([Math.round(t.at[0]), Math.round(t.at[1])]);
@@ -111,12 +100,10 @@ export function useWalk({ book, tell }: { book: RefObject<Book | null>; tell: (t
   }, []);
 
   return {
-    stage, world, failed, lost, where, setWhere, zone, setZone, guiding, near, place, setPlace, meter, get travel() { return meter.read().travel; }, get fps() { return meter.read().fps; }, beside, wayside, shadow,
-    at, walked, road, stops, spot, inside,
+    stage, world, failed, lost, where, setWhere, zone, setZone, guiding, near, place, setPlace, meter, get travel() { return meter.read().travel; }, get fps() { return meter.read().fps; }, beside, wayside, wild, chasing, friend, arrive, reset,
+    at, walked, stops, spot, inside,
     /** 換到大地圖：手邊的東西都先放下 */
-    clear: () => { setNear(null); setBeside(null); setWayside(null); setShadow(null); setPlace(null); },
-    /** 走近影子以後，路旁的按鈕收起來 */
-    meet: () => { shadowAt.current = null; setShadow(null); },
+    clear: () => { setNear(null); setBeside(null); setWayside(null); setPlace(null); },
   };
 }
 export type Walk = ReturnType<typeof useWalk>;

@@ -44,12 +44,13 @@ function Reply({ bout: { round, turn: { pick } } }: { bout: Bout }) {
 }
 
 export function Question({ bout }: { bout: Bout }) {
-  const { props: { story = {}, voice = false }, round, fit } = bout, { q, task, options, picked, note, live, ended, casting, choosing } = round;
+  const { props: { story = {}, voice = false }, round, fit } = bout, { q, task, options, picked, note, live, ended, casting, choosing, waiting } = round;
   const told = toldIn(q, story), done = picked !== null;
   return (
     <>
       <Status bout={bout} />
       <div className="scroll" ref={fit.sheet} inert={casting || choosing} onScroll={(e) => fit.scrolled(e.currentTarget.scrollTop)}>
+        {waiting && !note && <p className="note" role="status">{bout.clock.limit !== null ? '慢慢看。點一下畫面，沙漏才會開始。' : '慢慢看。看好了，點一下再選。'}</p>}
         {note && <p className="note" role="status">{note}</p>}
         <Kit bout={bout} />
         <div className="question-text"><span className="question-rank">{difficultyLabel[q.difficulty]}</span>

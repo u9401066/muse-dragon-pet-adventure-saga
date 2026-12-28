@@ -509,8 +509,11 @@ export class Country {
       if (f.key === 'relief-castle') void this.terraceFor(f,item).catch(e=>console.warn('外城沿用原景',e));
     } catch (e) { console.warn('地標稍後再畫', f.key, e); } finally { if (this.built.has(f) || !this.wanted.has(f)) this.pending.delete(f); else setTimeout(() => this.pending.delete(f), 5000); }
   }
+  /** 站到樹或屋子後面，輪廓也要看得見的，除了隊伍還有誰 */
+  watch = (body: Phaser.GameObjects.Image, reach: number): (() => void) => this.sight.watch(body, reach);
   /** 樹梢隨風輕擺；遮擋只淡化在人物輪廓內 */
-  update(time: number, party: Party): void {
+  /** halted：在時間停住的地方待了多久。樹從停住的那一刻接著晃 */
+  update(time: number, party: Party, halted = 0): void {
     this.edge.step(this.plant, this.draft.start, this.resumeTile);
     const cam = this.scene.cameras.main, view = cam.worldView;
     this.tides.update(time,view);
@@ -552,7 +555,7 @@ export class Country {
       this.sight.check(g);
       if (this.still || !g.visible) continue;
       const sway = g.getData('sway');
-      if (typeof sway === 'number') g.setRotation(Math.sin(time / 1300 + sway) * 0.011);
+      if (typeof sway === 'number') g.setRotation(Math.sin((time - halted) / 1300 + sway) * 0.011);
     }
     for (const { img } of this.built.values()) if (img.depth>=0) this.sight.check(img);
     this.sight.paint();

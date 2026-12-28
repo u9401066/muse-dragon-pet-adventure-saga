@@ -1,4 +1,4 @@
-/** 一場戰鬥從外面收到什麼、打完怎麼回報。一般戰鬥由 Fights.tsx 傳入，路上的影子由 RoadEncounter.tsx 傳入 */
+/** 一場戰鬥從外面收到什麼、打完怎麼回報。一般戰鬥由 Fights.tsx 傳入，野外碰到的也是 */
 import type { Foe, Question } from '../../content/schema.ts';
 import type { Start, Team } from '../../engine/duel.ts';
 import type { Reviews, Units } from '../../engine/study.ts';
@@ -13,8 +13,14 @@ export interface BattleProps {
   /** 小龍的名字與目前累計經驗 */
   growth: { name: string; xp: number };
 
-  /** 旅途上的殘影，只在本場練習 */
+  /** 野外碰到的：沒有開場那一頁，第一題等孩子點一下，沙漏才開始 */
   road?: boolean;
+  /** 喚回以後牠去哪裡：stay 是這一種的第一隻，會住下來；other 是同一種的別隻，這次要說一聲 */
+  guest?: 'stay' | 'other' | undefined;
+  /** 找住下來的那一隻練習，輸了也留在原地 */
+  mate?: boolean;
+  /** 題目最難到幾級。野外的照孩子的程度調 */
+  most?: 1 | 2 | 3 | undefined;
   /** 已經復名、只是來練習的夥伴 */
   friend: boolean;
   /** 解咒戰或心石試煉 */

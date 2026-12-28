@@ -30,7 +30,7 @@ import { bodyOf } from './world/props.ts';
 type Trip = { walk: Walk; shelf: Shelf; notice: Notice; aims: Aims | null; overlay: Overlay | null; show: (o: Overlay | null) => void };
 
 export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, wait }, aims, overlay, show }: Trip) {
-  const { world, where, zone, at, walked, road, stops, spot, inside } = walk;
+  const { world, where, zone, at, walked, stops, spot, inside } = walk;
   /** 回城物品只允許從原本打開的行囊扣除。 */
   const openBag = useRef(overlay);
   openBag.current = overlay;
@@ -57,8 +57,8 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
   useEffect(() => on('ferry', offer => show({ kind: 'ferry', offer })), [show]);
   useEffect(() => {
     hold.on = overlay !== null || wait !== null || where === 'title';
-    // 地圖被蓋住時停下來；戰鬥和路旁的影子照常，換地方的時候也要動
-    world?.cover(where !== 'title' && wait === null && overlay !== null && overlay.kind !== 'battle' && overlay.kind !== 'road');
+    // 地圖被蓋住時停下來；戰鬥和開打前那一下照常，換地方的時候也要動
+    world?.cover(where !== 'title' && wait === null && overlay !== null && overlay.kind !== 'battle' && overlay.kind !== 'meet');
   }, [world, overlay, wait, where]);
 
   /** 走動時每 6 秒記一次位置；離開頁面時立刻寫入 */
@@ -109,13 +109,13 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
   const arriveKingdom = () => {
     if (!land.current) return;
     if (spot.current === 'zone') marker.current();
-    road.current?.arrive(at.current);
+    walk.arrive('gate');
     const { progress } = book.current!.save, step = mistOf(progress);
     stops.current = [...TOWNS, ...FAR.filter((f) => f.step <= step)];
     world!.kingdom({
       realm: realm().retreat(step), art: land.current, first: first.current, at: at.current, walked: walked.current, places: stops.current,
       tales: () => talesIn(book.current!.save.progress),
-      marks: travelMarks(realm(), marksIn(progress), bodyOf), big: big(),
+      marks: travelMarks(realm(), marksIn(progress), bodyOf), wild: () => walk.wild.current, big: big(),
     });
     first.current = undefined;
     walk.clear(); show(null); walk.setWhere('kingdom');
@@ -150,13 +150,13 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
   };
   const fetchZone = async (z: Zone) => { await needPacks(zonePacks(z.id)); await world!.prepare(spritesOf(z), z); void aheadOf(z.id); };
   const enter = (z: Zone, from: [number, number] | null = null) => ready(() => fetchZone(z), () => goZone(z, from));
+  /** 換到這座城的城門外。要等內容備好、馬上要換畫面時才叫：還在下載的時候大地圖仍然每一格回報位置，會把人寫回原地 */
+  const moveTo = (z: Zone) => { at.current = gateOf(z); walk.arrive('coach'); };
   /** 搭驛馬到去過的地方 */
   const ride = (z: Zone) => {
     if (blocked()) return;
     marker.current();
-    at.current = gateOf(z);
-    road.current?.arrive(at.current);
-    ready(() => fetchZone(z), () => { goZone(z); tell(`驛馬把你們送到了${z.name}`); });
+    ready(() => fetchZone(z), () => { moveTo(z); goZone(z); tell(`驛馬把你們送到了${z.name}`); });
   };
 
   const homeNearby = where === 'zone' ? !!zone.home : walk.place?.name === home.name || Math.hypot(at.current[0] - START[0], at.current[1] - START[1]) < .5;
@@ -191,7 +191,7 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
 
   return {
     /** 沒有蓋著任何東西，可以走路 */ free, pins, explored, errand, bound, homeNearby, returnHome,
-    mark: () => marker.current(), later, view, redress, goKingdom, goZone, fetchZone, fetchLand, spritesOf, enter, ride, walkTo,
+    mark: () => marker.current(), later, view, redress, goKingdom, goZone, fetchZone, fetchLand, spritesOf, enter, ride, moveTo, walkTo,
   };
 }
 export type Travel = ReturnType<typeof useTravel>;

@@ -1,4 +1,4 @@
-/** 結算：贏了念出整句真名、寫下得到什麼；輸了回營火邊。路上的影子另有一頁短的 */
+/** 結算：贏了念出整句真名、寫下得到什麼；輸了回營火邊。野外碰到的另有一頁短的 */
 import { gentleText } from '../../../assets/gentle/display.ts';
 import { BERRY } from '../../save/actions.ts';
 import { rowsOf } from '../../engine/duel.ts';
@@ -9,26 +9,28 @@ import { companionOf } from './words.ts';
 
 const Whole = ({ name }: { name: string }) => <p className="whole">{rowsOf(name).map((r) => <span key={r}>{r}</span>)}</p>;
 
-/** 路上的影子：不掉東西，也不寫進圖鑑 */
-export function RoadEnding({ bout: { props: { foe, growth, onEnd }, round: { duel, over }, turn: { got, missed } } }: { bout: Bout }) {
+/** 野外碰到的：只給氣息，不掉東西 */
+export function RoadEnding({ bout: { props: { foe, growth, onEnd }, round: { duel, over, visitor }, turn: { got, missed } } }: { bout: Bout }) {
   const won = over === 'won', pet = growth.name;
+  const bye = visitor === 'stay' ? '牠向你們點點頭。牠想在這裡住下來，以後可以來找牠練習。'
+    : visitor === 'other' ? '這是另一隻。牠向你們點點頭，要回自己的家了。' : `牠向你們點點頭。${pet}拍了拍翅膀，等你跟上來。`;
   return (
     <>
-      <h2>{won ? '影子想起了名字' : '影子退回霧裡'}</h2>
+      <h2>{won ? '牠想起自己的名字了' : '牠退回霧裡了'}</h2>
       {won && <Whole name={foe.inscription} />}
-      <p>{won ? `路又亮了。${pet}拍了拍翅膀，等你跟上來。` : duel.team.solo ? `你拉著${pet}退開，喘了好幾口氣。下次再試一次。`
-        : '希爾薇收劍，帶著龍回到你身邊。「先喘口氣。下次遇到牠，我們再一起念。」'}</p>
+      <p>{won ? bye : duel.team.solo ? `你拉著${pet}退開，喘了好幾口氣。下次再試一次。`
+        : '希爾薇收劍，帶著龍回到你身邊。「先坐一下，東西都在。」'}</p>
       <p className="soft">練習 {duel.answered} 題，答對 {duel.correct} 題{got.xp > 0 && `　經驗 +${got.xp}`}{got.air && `　${airText(got.air)}`}</p>
-      <button type="button" className="go" onClick={() => onEnd(won, 0, missed.current)}>{won ? '繼續趕路' : '回城鎮休息'}</button>
+      <button type="button" className="go" onClick={() => onEnd(won, 0, missed.current)}>{won ? '繼續走' : '坐一下'}</button>
     </>
   );
 }
 
 export function Ending({ bout: { props, round: { duel, over, known }, turn: { got, missed, named } } }: { bout: Bout }) {
-  const { foe, team, growth, rite, regalia, part, onEnd } = props, won = over === 'won', pet = growth.name;
-  const title = !won ? '先回營火邊' : regalia ? '禮甲想起了自己的名字' : rite === 'heart' ? '這一層過關了' : rite ? '詛咒解開了'
+  const { foe, team, growth, rite, regalia, part, mate, onEnd } = props, won = over === 'won', pet = growth.name;
+  const title = !won ? (mate ? '今天先練到這裡' : '先回營火邊') : regalia ? '禮甲想起了自己的名字' : rite === 'heart' ? '這一層過關了' : rite ? '詛咒解開了'
     : known ? '練習完成' : part ? '只念回了一部分' : '牠想起自己的名字了';
-  const stays = rite === 'heart' ? '門還開著' : rite ? '那些字不會跑掉' : '牠的名字還在那裡';
+  const stays = mate ? '牠就住在這裡' : rite === 'heart' ? '門還開著' : rite ? '那些字不會跑掉' : '牠的名字還在那裡';
   return (
     <>
       <div className="after"><h2>{title}</h2>
@@ -42,7 +44,7 @@ export function Ending({ bout: { props, round: { duel, over, known }, turn: { go
         {got.level > 0 && <Grown name={pet} stage={team.stage} level={got.level} />}
         <DragonXP size="result" xp={growth.xp} before={growth.xp - got.xp} />
         <Loot items={[...Array.from({ length: got.berries }, () => BERRY), ...got.items]} /></div>
-      <button type="button" className="go" onClick={() => onEnd(won, 1 - duel.foeHp / foe.hp, missed.current)}>{won ? '繼續' : '在火邊坐下'}</button>
+      <button type="button" className="go" onClick={() => onEnd(won, 1 - duel.foeHp / foe.hp, missed.current)}>{won || mate ? '繼續' : '在火邊坐下'}</button>
     </>
   );
 }

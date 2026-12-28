@@ -10,6 +10,7 @@ import { files as traces } from '../content/traces/index.ts';
 import * as makers from '../engine/makers-all.ts';
 import { plugMakers } from '../engine/makers.ts';
 import { addPack } from './content.ts';
+import './wild.ts';
 
 plugMakers(makers);
 addPack({ stories: [...stories], quests: [...quests], banks: [...banks], readings: [...readings], tales: [...tales], traces: [...traces], folk: [...folk], heard: [...heard] });

@@ -18,7 +18,7 @@ export const CORE: readonly Subject[] = ['chinese', 'math', 'english', 'science'
 
 /** 替哪一種失名者找回名字，就練哪一種氣息；到第 1–5 級要的累計氣息經驗 */
 export const AIR_AT = [60, 150, 300, 500, 800] as const;
-/** 找回名字、當天第一次練習、之後再練、路上的影子、心石試煉每一層；真名兩排的大傢伙加倍 */
+/** 找回名字、當天第一次練習、之後再練、故事裡分段打的那一場、心石試煉每一層；真名兩排的大傢伙加倍。野外的照今天打了幾場，在 roam/tune.ts 的 air */
 export const AIR_XP = { first: 40, practice: 10, again: 5, road: 10, layer: 15 } as const;
 export const airLevel = (n: number): number => AIR_AT.filter((at) => n >= at).length;
 export const airOf = (e: Essence, b: Breath): number => airLevel(e[b] ?? 0);

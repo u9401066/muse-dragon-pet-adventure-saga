@@ -1,4 +1,5 @@
 import { Current, type Freshet, type PaintCurrent } from './current.ts';
+import { stopped } from '../daylight/weather.ts';
 import { inCreek } from '../../../src/engine/landform/streams.ts';
 import { streams } from '../../../src/engine/landform/river.ts';
 import { HALF, sample, SCALE, type Realm } from '../../../src/engine/realm.ts';
@@ -52,7 +53,7 @@ export class Ripples {
         }
         if (!point.width) continue;
         const wave = Math.sin(t * 1.3 + point.n * 40);
-        if (wave < .1) continue;
+        if (wave < .1 || (freshet && stopped(freshet.clock, point.x / SCALE, point.y / SCALE))) continue;
         paint(point.x + (t * 7 + point.n * 30) % 14, point.y + point.width * .5, point.width, wave);
       }
     }

@@ -57,7 +57,14 @@ const inspect = async (page, where = '') => {
   for (const x of fresh) { told.add(x.replace(/「.*?」|[\d.]+/g, '')); console.log(`跑版 ${where}：${x}`); }
   return fresh.length;
 };
-module.exports = { inspect, look };
+/** 同一個畫面換成橫放和最小的手機，各查一次。走到一次不容易的畫面（營火、結算）用這個，不必整趟重走 */
+const TIGHT = [[844, 390], [320, 568]];
+const squeeze = async (page, where, each = async () => {}) => {
+  const was = page.viewportSize(); let bad = 0;
+  for (const [width, height] of TIGHT) { await page.setViewportSize({ width, height }); await page.waitForTimeout(350); bad += await inspect(page, `${width}×${height} ${where}`); await each(width, height); }
+  await page.setViewportSize(was); return bad;
+};
+module.exports = { inspect, look, squeeze };
 
 if (require.main === module) {
   const { chromium } = require('playwright'), fs = require('fs'), root = __dirname + '/../../', game = process.env.GAME ?? 'http://localhost:4180/';

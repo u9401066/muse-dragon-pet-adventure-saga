@@ -1,0 +1,240 @@
+/**
+ * 大地圖上畫失名者：影子、腳邊的紅圈、面向哪一邊、抬頭時的光圈，住下來的那一隻，還有道謝離開。
+ * 走路圖還沒到，先用立牌：左右翻面，走動時上下輕晃。牠在哪裡、想做什麼都照 roaming.ts 給的，這裡不決定。
+ */
+import type Phaser from 'phaser';
+import { onGentle } from '../../../assets/gentle/mode.ts';
+import { gentleName } from '../../../assets/gentle/display.ts';
+import type { Body } from '../../engine/roam/index.ts';
+import { SCALE as S } from '../../engine/realm.ts';
+import type { Weather } from '../../engine/weather.ts';
+import { foeSkin } from '../battle-art.ts';
+import type { Thanks, Wilds } from '../roaming.ts';
+import { foeOnMap, PER_METER, scaleOf } from './foe-map.ts';
+import { Halo } from './halo.ts';
+import { lettered, mapFont } from './lettering.ts';
+import { ABOVE_DECK, brow, deck, emit } from './link.ts';
+import { footShade } from './walker.ts';
+
+type Pose = 'blank' | 'restored';
+/** 走路的樣子：每秒晃幾下、晃多高（像素）、平常離地多高、左右歪多少 */
+const GAIT = {
+  walk: { beat: 7, bob: 3, up: 0, lean: 0.02 }, hop: { beat: 6, bob: 13, up: 0, lean: 0.04 }, float: { beat: 2.4, bob: 4, up: 9, lean: 0.03 },
+  swim: { beat: 3, bob: 2, up: 0, lean: 0.05 }, heave: { beat: 3.2, bob: 2, up: 0, lean: 0.09 },
+} as const;
+const FADE = 0.3, RING = 0.8;
+/** 道謝：先點頭幾秒，再走幾秒就淡掉；每秒走幾單位 */
+const BOW = 1.1, LEAVE = 7, STEP = 1.25;
+/** 走回家最多幾秒。平常一下就到，這是走不到時的保險 */
+const HOMEWARD = 20;
+/** 名牌、輕鈴：走近幾單位 */
+const HAIL = 4;
+/** 從任務列下面露出幾單位，才算看得到牠：腳剛過任務列的時候，身體還在後面 */
+const BARE = 0.7;
+/** 不會開打的時候，孩子走到幾單位內牠點個頭 */
+const GREET = 2;
+/** 慢到每秒幾格算吃力、連續幾秒才算、順幾秒才恢復 */
+const SLOW = { fps: 24, after: 3, back: 20 };
+
+export interface Stage { scene: Phaser.Scene; still: boolean; /** 山坡把腳底抬高多少（像素） */ lift: (x: number, y: number) => number; dpr: number; /** 被大樹擋住時，輪廓也看得見（country.ts）。回傳的函式用來停掉 */ watch: (body: Phaser.GameObjects.Image, reach: number) => () => void }
+/** 這一格孩子在哪裡、在做什麼 */
+export interface Scout { x: number; y: number; dt: number; held: boolean; guided: boolean; left: number; sky: Weather }
+interface Actor { img: Phaser.GameObjects.Image; shade: Phaser.GameObjects.Image; ring: Halo | null; tag: Phaser.GameObjects.Text | null; id: string; pose: Pose; tall: number; shown: number; phase: number; live: boolean; /** 停掉「被樹擋住也看得見」 */ off: () => void }
+/** 畫一隻要知道的事 */
+interface Look { key: string; id: string; pose: Pose; x: number; y: number; /** 往右是正的；0 就維持原來的面向 */ face: number; moving: boolean; red: number; asleep?: boolean; nod?: number; alpha?: number; name?: boolean }
+
+export class Herd {
+  private actors = new Map<string, Actor>();
+  private rings: { g: Phaser.GameObjects.Graphics; x: number; y: number; kind: string; age: number }[] = [];
+  private leaving: (Thanks & { key: string; age: number; dx: number; dy: number; wet: boolean })[] = [];
+  private last: { x: number; y: number } | null = null;
+  private chasing = false; private friend: string | null = null; private hailed: string | null = null; private hailedAt = -Infinity;
+  /** 不會開打的那幾隻，上一次點頭的時間 */
+  private greeted = new Map<string, number>();
+  private slow = false; private lag = 0; private clock = 0;
+  private off: () => void;
+
+  constructor(private wild: Wilds, private stage: Stage) {
+    const { textures } = stage.scene;
+    wild.picture = (id) => foeOnMap(textures, foeSkin(id, 'kingdom'), 'blank');
+    // 安心顯示一切換就整批換圖
+    this.off = onGentle(() => this.clear());
+    stage.scene.events.once('shutdown', () => this.close());
+  }
+  /** 有一隻正在過來。帶路時推搖桿只是暫時換手 */
+  get chased(): boolean { return this.chasing; }
+
+  update({ x, y, dt, held, guided, left, sky }: Scout): void {
+    const { wild, stage: { scene, dpr } } = this, secs = Math.min(dt, 50) / 1000, was = this.last ?? { x, y }, jump = Math.hypot(x - was.x, y - was.y) > 3;
+    this.last = { x, y }; this.clock += secs;
+    this.strain(secs, held);
+    const { left: l, right: r, top: t, bottom: b, width } = scene.cameras.main.worldView;
+    if (!width) return;
+    const px = dpr / scene.cameras.main.zoom, view = { left: l / S, right: r / S, top: t / S, bottom: b / S };
+    const clear = { ...view, top: (t + brow.height * px) / S + BARE, bottom: (b - (deck.height + ABOVE_DECK / 2) * px) / S };
+    const news = wild.step(secs, { x, y, vx: secs && !jump ? (x - was.x) / secs : 0, vy: secs && !jump ? (y - was.y) / secs : 0, view, clear, held, guided, left, sky, slow: this.slow });
+    for (const e of news) {
+      if (e.type === 'notice' || e.type === 'face') { this.ring(e.body); emit('cue', 'notice'); }
+      if (e.type === 'touch') { this.ring(e.body); emit('meet', { id: e.body.kind.id, at: [e.body.nest.home[0], e.body.nest.home[1]], wet: e.body.nest.wet }); }
+    }
+    const chaser = wild.chaser;
+    if (!!chaser !== this.chasing) emit('chase', (this.chasing = !!chaser));
+
+    for (const a of this.actors.values()) a.live = false;
+    for (const body of wild.roam.bodies.values()) this.body(body, x, y, chaser);
+    this.residents(x, y, view, held);
+    this.farewell(secs, x, y, view, held);
+    for (const [key, a] of this.actors) if (!a.live) { this.drop(a); this.actors.delete(key); }
+    this.ripple(secs);
+  }
+
+  /** 醒著的那幾隻，和跟在旁邊看的 */
+  private body(b: Body, kid: number, down: number, chaser: Body | null): void {
+    const moving = b.dx !== 0 || b.dy !== 0, alert = b.mood === 'notice' || b.mood === 'come' || b.mood === 'face' || b === this.wild.roam.fighting;
+    const key = b.nest.key + b.kind.id, willing = this.wild.roam.willing(b), d = Math.hypot(b.x - kid, b.y - down), hi = !alert && !willing && b.mood === 'wander' && d < HAIL;
+    // 不會開打的：不畫紅圈，看著孩子點個頭，靠得更近會自己讓開（engine/roam）
+    if (!hi) this.greeted.delete(key); else if (d < GREET && !this.greeted.has(key)) this.greeted.set(key, this.clock);
+    this.show({ key, id: b.kind.id, pose: 'blank', x: b.x, y: b.y, face: alert || (hi && !moving) ? kid - b.x : Math.abs(b.dx) > 1e-4 ? b.dx : 0, moving, asleep: b.mood === 'asleep',
+      red: alert ? (b === chaser ? 1 : 0.8) : b.mood === 'wander' && willing ? 0.45 : 0, nod: this.clock - (this.greeted.get(key) ?? -Infinity) });
+    const m = b.mate;
+    if (m) this.show({ key: `${b.nest.key}+${m.kind.id}`, id: m.kind.id, pose: 'blank', x: m.x, y: m.y, face: Math.abs(m.dx) > 1e-4 ? m.dx : b.x - m.x, moving: m.dx !== 0 || m.dy !== 0, red: 0 });
+  }
+  /** 住下來的：顏色完整、沒有紅圈，走近有名牌、點個頭 */
+  private residents(x: number, y: number, v: { left: number; right: number; top: number; bottom: number }, held: boolean): void {
+    let close: string | null = null, best = HAIL;
+    for (const { id, at: [hx, hy] } of this.wild.homes) {
+      if (hx < v.left - 2 || hx > v.right + 2 || hy < v.top - 2 || hy > v.bottom + 5 || this.wild.walkingHome(id)) continue;
+      const d = Math.hypot(hx - x, hy - y);
+      if (d < best) { best = d; close = id; }
+      this.show({ key: 'home:' + id, id, pose: 'restored', x: hx, y: hy, face: d < HAIL ? x - hx : 0, moving: false, red: 0, name: d < HAIL, nod: this.hailed === id ? this.clock - this.hailedAt : Infinity });
+    }
+    if (held) return;
+    if (close !== this.hailed) {
+      // 在旁邊走來走去，不會一直響
+      if (close && this.clock - this.hailedAt > 6) { emit('cue', 'friend'); this.hailedAt = this.clock; }
+      this.hailed = close;
+    }
+    const by = this.chasing ? null : this.wild.near(x, y), id = by && !this.wild.walkingHome(by.id) ? by.id : null;
+    if (id !== this.friend) emit('friend', (this.friend = id));
+  }
+
+  /** 打贏了：點頭道謝，住下來的走回家，別隻走出畫面 */
+  private farewell(dt: number, x: number, y: number, v: { left: number; right: number; top: number; bottom: number }, held: boolean): void {
+    const { wild } = this;
+    for (const t of wild.thanks) if (!this.leaving.some((l) => l.key === this.keyOf(t))) {
+      const wet = !wild.walks(t.x, t.y, false), away = Math.atan2(t.y - y, t.x - x);
+      // 往孩子的另一邊走；那邊有水或山壁，就換個方向
+      const turns = [0, 0.5, -0.5, 1, -1, 1.6, -1.6, 2.4, -2.4, Math.PI], open = turns.find((a) => [1, 2.5, 4, 6].every((d) => wild.walks(t.x + Math.cos(away + a) * d, t.y + Math.sin(away + a) * d, wet))) ?? 0;
+      this.leaving.push({ ...t, key: this.keyOf(t), age: 0, dx: Math.cos(away + open), dy: Math.sin(away + open), wet });
+    }
+    this.leaving = this.leaving.filter((l) => {
+      if (!held) l.age += dt;
+      const walking = l.age > BOW, gone = l.home ? Math.hypot(l.home[0] - l.x, l.home[1] - l.y) < 0.1 : l.x < v.left - 2 || l.x > v.right + 2 || l.y < v.top - 3 || l.y > v.bottom + 3;
+      if (walking && (gone || (!l.home && l.age > BOW + LEAVE) || l.age > HOMEWARD)) {
+        if (l.home) this.homecoming(l.key, l.id);
+        wild.thanks.splice(wild.thanks.findIndex((t) => this.keyOf(t) === l.key), 1);
+        return false;
+      }
+      if (walking && !held) {
+        if (l.home) { const d = Math.hypot(l.home[0] - l.x, l.home[1] - l.y) || 1; l.dx = (l.home[0] - l.x) / d; l.dy = (l.home[1] - l.y) / d; }
+        const s = STEP * dt;
+        l.x += l.dx * s; l.y += l.dy * s;
+      }
+      this.show({ key: l.key, id: l.id, pose: 'restored', x: l.x, y: l.y, face: walking ? l.dx : x - l.x, moving: walking, red: 0, nod: l.age, alpha: l.home ? 1 : Math.min(1, BOW + LEAVE - l.age) });
+      return true;
+    });
+  }
+  /** 走到家了：同一張圖接著當住下來的那一隻，不會不見又冒出來；剛道謝過，不再點一次頭 */
+  private homecoming(key: string, id: string): void {
+    const a = this.actors.get(key), home = 'home:' + id;
+    if (!a || this.actors.has(home)) return;
+    this.actors.delete(key); this.actors.set(home, a);
+    a.live = true; this.hailed = id;
+  }
+  private keyOf(t: Thanks): string { return `thanks:${t.id}:${t.home ? 'home' : 'away'}`; }
+
+  private show(look: Look): void {
+    const { stage: { still, lift } } = this, { key, id, pose, moving, asleep, nod = Infinity } = look, info = this.wild.kind(id);
+    let a = this.actors.get(key);
+    if (!a) this.actors.set(key, (a = this.make(id, pose, look, info.height)));
+    a.live = true;
+    if (!a.img.active || a.img.texture.key === '__DEFAULT') return;
+    const gait = GAIT[this.gaitOf(id)], px = look.x * S, rise = lift(px, look.y * S), py = look.y * S - rise, { img, shade } = a;
+    a.shown = Math.min(1, a.shown + this.stage.scene.game.loop.delta / 1000 / FADE);
+    const t = this.clock * gait.beat + a.phase, step = still ? 0 : moving ? (this.gaitOf(id) === 'float' ? Math.sin(t) : Math.abs(Math.sin(t))) * gait.bob : this.gaitOf(id) === 'float' ? Math.sin(t * 0.6) * gait.bob * 0.6 : 0;
+    // 點頭：往前傾一下再站直
+    const bow = nod < 1 ? Math.sin(nod * Math.PI) * 0.14 : 0;
+    // 立牌面向左；往右走就翻過來
+    if (Math.abs(look.face) > 1e-4) img.setFlipX(look.face > 0);
+    img.setPosition(px, py - gait.up - step).setDepth(look.y * S)
+      .setRotation(asleep ? (img.flipX ? 0.1 : -0.1) : (img.flipX ? 1 : -1) * bow + (moving && !still ? Math.sin(t) * gait.lean : 0))
+      .setAlpha(a.shown * (look.alpha ?? 1) * (asleep ? 0.72 : 1)).setVisible(true);
+    shade.setPosition(px, py + 1).setDepth(look.y * S - 1.5).setAlpha(a.shown * (look.alpha ?? 1) * (look.red === 1 ? 1 : 0.75) * (1 - step / 40)).setVisible(true);
+    if (look.red) (a.ring ??= new Halo(this.stage.scene, 'foe', Math.max(46, Math.min(96, img.displayWidth * 0.95)), still)).update(px, py - 1, look.y * S - 2, look.red === 1, true, 0, a.shown * look.red);
+    else a.ring?.update(px, py, look.y * S - 2, false, false, 0);
+    if (look.name) {
+      a.tag ??= lettered(this.stage.scene.add.text(0, 0, gentleName(id, info.name), { fontFamily: mapFont('kai'), fontStyle: '700', fontSize: '15px', color: '#fff8e4', stroke: '#3a2412', strokeThickness: 4, resolution: 2 }).setOrigin(0.5, 1));
+      a.tag.setPosition(px, py - a.tall - 6).setDepth(look.y * S + 1).setVisible(true).setAlpha(a.shown);
+    } else a.tag?.setVisible(false);
+  }
+  private gaitOf(id: string): keyof typeof GAIT { return this.wild.gait(id); }
+  private make(id: string, pose: Pose, { x, y }: Look, meters: number): Actor {
+    const { scene } = this.stage, tall = meters * PER_METER;
+    const img = scene.add.image(x * S, y * S, '__DEFAULT').setVisible(false).setOrigin(0.5, 0.97), shade = footShade(scene, 40).setVisible(false);
+    const a: Actor = { img, shade, ring: null, tag: null, id, pose, tall, shown: 0, phase: (x * 7 + y * 3) % 6, live: true, off: () => undefined };
+    void foeOnMap(scene.textures, foeSkin(id, 'kingdom'), pose).then((key) => {
+      if (!key || !img.active || !scene.textures.exists(key)) return;
+      img.setTexture(key).setOrigin(0.5, 0.97).setScale(scaleOf(meters));
+      a.off = this.stage.watch(img, Math.min(35, img.displayWidth * 0.3));
+      shade.setDisplaySize(Math.max(30, img.displayWidth * 0.8), Math.max(30, img.displayWidth * 0.8) * 0.3);
+    });
+    return a;
+  }
+
+  /** 抬頭那一下，腳邊一圈往外散開。形狀跟著牠是什麼做的，分不出顏色也看得懂 */
+  private ring(b: Body): void {
+    const g = this.stage.scene.add.graphics(), x = b.x * S, y = b.y * S;
+    this.rings.push({ g, x, y: y - this.stage.lift(x, y), kind: this.wild.kind(b.kind.id).kind, age: 0 });
+    g.setDepth(y - 1);
+  }
+  private ripple(dt: number): void {
+    const { still } = this.stage;
+    this.rings = this.rings.filter((r) => {
+      r.age += dt;
+      if (r.age > RING) { r.g.destroy(); return false; }
+      const f = r.age / RING, size = still || this.slow ? 40 : 22 + 34 * (1 - (1 - f) ** 2), fade = still || this.slow ? 0.8 : 1 - f;
+      r.g.clear();
+      for (const [w, color] of [[6, 0x34220e], [3, 0xff9484]] as const) { r.g.lineStyle(w, color, fade * (w === 6 ? 0.4 : 0.95)); outline(r.g, r.kind, r.x, r.y, size); }
+      return true;
+    });
+  }
+
+  /** 手機吃力就少畫幾隻，順了再恢復 */
+  private strain(dt: number, held: boolean): void {
+    if (held) return;
+    const low = this.stage.scene.game.loop.actualFps < SLOW.fps;
+    if (low === this.slow) { this.lag = 0; return; }
+    if ((this.lag += dt) > (this.slow ? SLOW.back : SLOW.after)) { this.slow = low; this.lag = 0; }
+  }
+  private drop(a: Actor): void { a.off(); a.img.destroy(); a.shade.destroy(); a.ring?.destroy(); a.tag?.destroy(); }
+  private clear(): void { for (const a of this.actors.values()) this.drop(a); this.actors.clear(); }
+  private close(): void {
+    this.off(); this.clear(); for (const r of this.rings) r.g.destroy(); this.rings = [];
+    this.wild.thanks.length = 0; this.wild.picture = null;
+    if (this.chasing) emit('chase', false);
+    if (this.friend) emit('friend', null);
+  }
+}
+
+/** 石是方、紙是折角、海是波紋、野是葉、遺物是圓環；都壓扁成躺在地上的樣子 */
+function outline(g: Phaser.GameObjects.Graphics, kind: string, x: number, y: number, r: number): void {
+  const flat = 0.42, path = (pts: readonly (readonly [number, number])[]) => { g.beginPath(); pts.forEach(([a, b], i) => (i ? g.lineTo(x + a * r, y + b * r * flat) : g.moveTo(x + a * r, y + b * r * flat))); g.closePath(); g.strokePath(); };
+  const round = (f: (a: number) => readonly [number, number]) => path(Array.from({ length: 48 }, (_, i) => f((i / 48) * Math.PI * 2)));
+  switch (kind) {
+    case 'stone': return path([[-0.85, -0.85], [0.85, -0.85], [0.85, 0.85], [-0.85, 0.85]]);
+    case 'paper': return path([[-0.8, -0.95], [0.4, -0.95], [0.8, -0.5], [0.8, 0.95], [-0.8, 0.95]]);
+    case 'sea': return round((a) => { const w = 1 + 0.1 * Math.sin(a * 8); return [Math.cos(a) * w, Math.sin(a) * w]; });
+    case 'wild': return round((a) => [Math.cos(a) * 1.15, Math.sin(a) * Math.abs(Math.sin(a)) * 0.95]);
+    default: g.strokeEllipse(x, y, r * 2, r * 2 * flat); g.strokeEllipse(x, y, r * 1.5, r * 1.5 * flat);
+  }
+}

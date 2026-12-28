@@ -496,6 +496,32 @@ export const stationFileSchema = z.object({
 });
 export type Station = z.infer<typeof stationFileSchema>['stations'][number];
 
+// ── 故事寫死的天氣（src/content/story-weather.json，規則在 src/engine/weather.ts） ──
+
+/** done:<幕> 整幕讀完、past:<幕>:<n> 前 n 段讀完、open:<幕>:<n> 第 n 段（從 0 數）讀了第一句、flag:<旗標> */
+const weatherToken = z.string().regex(/^(done:[a-z0-9-]+|(past|open):[a-z0-9-]+:\d+|flag:[a-z0-9:-]+)$/);
+/** 外層有一個成立就算，內層要全部成立 */
+const weatherWhen = z.array(z.array(weatherToken).min(1)).min(1);
+export const storyWeatherSchema = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  /** 主線蓋過支線，支線蓋過路邊故事；daily 每天都有，最弱 */
+  kind: z.enum(['main', 'side', 'road', 'daily']),
+  from: weatherWhen.optional(), until: weatherWhen.optional(),
+  /** 王國地圖的位置和半徑。place 是城鎮、小站的代號，或「大區#第幾個路口」 */
+  where: z.array(z.object({ place: z.string().optional(), name: z.string().min(1), at: z.tuple([z.number(), z.number()]), r: z.number().positive() }).strict()).min(1),
+  // 下面每一欄沒寫就是故事沒指定，往下一筆找
+  rain: z.enum(['none', 'light', 'some', 'heavy']).optional(), /** 只下在路口東邊 */ eastOnly: z.literal(true).optional(),
+  /** 正在下雪 */ snow: z.boolean().optional(), /** 地上有雪 */ lying: z.literal(true).optional(),
+  fog: z.enum(['none', 'thin', 'thick']).optional(), /** 每天幾點到幾點起霧 */ fogHours: z.tuple([z.number(), z.number()]).optional(),
+  wind: z.enum(['strong', 'calm']).optional(), /** 往哪邊吹 */ blow: z.tuple([z.number(), z.number()]).optional(),
+  /** 漲、乾河床不來水、乾河床來水、上游來的洪水、潮位高 */ water: z.enum(['rise', 'low', 'bed', 'upstream', 'tide']).optional(),
+  /** 時間停住 */ still: z.literal(true).optional(),
+}).strict().refine((w) => w.kind === 'daily' ? !w.from && !w.until : !!w.from && !!w.until, '要寫什麼時候開始、什麼時候結束');
+export const storyWeatherFileSchema = z.object({ pins: z.array(storyWeatherSchema).min(1) }).strict();
+export type StoryWeather = z.infer<typeof storyWeatherSchema>;
+/** 每一筆的根據：劇本、哪一段、原句。只給檢查用，遊戲不載 */
+export const storyWeatherSaidSchema = z.record(z.object({ from: z.string(), until: z.string(), note: z.string().optional(), cites: z.array(z.tuple([z.string(), z.string(), z.string().min(3)])).min(1) }).strict());
+
 // ── 地區地圖與對手 ─────────────────────────────────────
 
 /** 失名者種類；對應的學科見 src/engine/foe.ts（WORLD §7.2.1） */

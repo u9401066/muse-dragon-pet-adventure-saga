@@ -37,9 +37,12 @@ const kinds: Kind[] = [
 const cast: Cast = { kinds: eligible(kinds, 3, () => true) };
 const make = (seed = 'a', c: Cast = cast) => { const r = new Roam(country, diceOf(seed), c); r.prepare(); return r; };
 /** 畫面左右、上下各看得到幾單位：直拿的手機、橫放 844×390 */
-type Screen = readonly [w: number, h: number];
+type Screen = readonly [w: number, h: number, /** 被任務列、按鈕列蓋住幾單位；露出半個身體才算看得到 */ top?: number, bottom?: number];
 const TALL: Screen = [3.55, 7.65], WIDE: Screen = [7.7, 3.55], DT = 0.05;
+/** 真的量出來的 844×390：遊戲框寬 480，一單位 32 像素，看得比較遠，但是上下各有一條被蓋住 */
+const LAND: Screen = [7.6, 6.15, 2.5, 3.9];
 const eye = (x: number, y: number, [w, h]: Screen = TALL) => ({ left: x - w, right: x + w, top: y - h, bottom: y + h });
+const bare = (x: number, y: number, [w, h, top = 0, bottom = 0]: Screen) => ({ left: x - w, right: x + w, top: y - h + top, bottom: y + h - bottom });
 const at = (x: number, y: number, vx = 0, vy = 0, more: Partial<Now> = {}): Now => ({ kid: { x, y, vx, vy }, view: eye(x, y), rate: 'rare', night: false, held: false, ready: () => true, ...more });
 
 type Mind = 'walk' | { react: number; think: number; shake: number; miss: number } | 'hunt';
@@ -63,7 +66,7 @@ function journey(roam: Roam, seed: string, road: Road, mind: Mind, rate: Rate, t
       while (i < pts.length && hypot(pts[i]![0] - x, pts[i]![1] - y) < 2.4) i++;
       const goal = pts[min(i, pts.length - 1)]!, foe = roam.coming;
       let tx = goal[0] - x, ty = goal[1] - y;
-      const [gx, gy] = [tx, ty], sees = (b: Body) => abs(b.x - x) < screen[0] && abs(b.y - y) < screen[1];
+      const [gx, gy] = [tx, ty], open = bare(x, y, screen), sees = (b: Body) => b.x > open.left && b.x < open.right && b.y > open.top && b.y < open.bottom;
       if (mind === 'hunt') {
         // 找八秒還碰不到（中間隔著山壁或水）就算了，繼續走
         const prey = [...roam.bodies.values()].filter((b) => sees(b) && b.mood !== 'asleep' && b.mood !== 'home' && b.wary === 0 && (tried.get(b.nest.key) ?? 0) < 8 && land.at(b.x, b.y).wet === land.at(x, y).wet).sort((a, b) => hypot(a.x - x, a.y - y) - hypot(b.x - x, b.y - y))[0];
@@ -95,8 +98,9 @@ function journey(roam: Roam, seed: string, road: Road, mind: Mind, rate: Rate, t
       if (land.at(x + vx * DT, y + vy * DT).pace) { x += vx * DT; y += vy * DT; stuck = 0; }
       else { vx = vy = 0; if ((stuck += DT) > 1.5) { [x, y] = goal; stuck = 0; } }
       clock += DT; n++;
-      const now = at(x, y, vx, vy, { rate, night, view: eye(x, y, screen) }), before = roam.quiet, had = roam.coming, events: readonly Happening[] = roam.step(DT, now), view = now.view;
+      const now = at(x, y, vx, vy, { rate, night, view: eye(x, y, screen), clear: bare(x, y, screen) }), before = roam.quiet, had = roam.coming, events: readonly Happening[] = roam.step(DT, now), view = now.view;
       const inView = (b: { x: number; y: number }, more = 0) => b.x > view.left - more && b.x < view.right + more && b.y > view.top - more && b.y < view.bottom + more;
+      const { clear } = now, shown = (b: { x: number; y: number }) => b.x > clear!.left && b.x < clear!.right && b.y > clear!.top && b.y < clear!.bottom;
       // 每一格都要守住的事
       if ([...roam.bodies.values()].filter((b) => b.mood === 'notice' || b.mood === 'come').length > 1) wrong++;
       const pace = land.at(x, y).pace;
@@ -110,7 +114,7 @@ function journey(roam: Roam, seed: string, road: Road, mind: Mind, rate: Rate, t
         const { key } = e.body.nest;
         log.push(`${n} ${e.type} ${key} ${e.body.kind.id}`);
         // 短音和光圈跟著 notice，所以牠要在畫面裡
-        if (e.type === 'notice') { came++; if (!inView(e.body)) wrong++; if (before > DT + 1e-9 || clock - freed < TUNE.quiet.after[rate as 'rare'] - DT * 2) wrong++; }
+        if (e.type === 'notice') { came++; if (!shown(e.body)) wrong++; if (before > DT + 1e-9 || clock - freed < TUNE.quiet.after[rate as 'rare'] - DT * 2) wrong++; }
         if (e.type === 'quit') { dodged++; freed = clock; left.set(key, clock); }
         if (e.type !== 'touch') continue;
         if (e.sought) sought++; else { caught++; seen.push(e.body.seen); if (e.body.seen < (land.at(x, y).wet ? TUNE.fair.sea : TUNE.fair.land) || !inView(e.body)) wrong++; }
@@ -142,8 +146,8 @@ test('不躲的孩子：三檔的間隔照規則，看得到牠過來才開打�
 }, 20_000);
 
 test('想躲就躲得掉：還在學的孩子每一隻都有看到的話，陸上和船上碰到的都不超過一成', () => {
-  // 橫放的上下只看得到三個半單位，最難躲
-  for (const [ways, days, screen] of [[roads.slice(0, 2), 10, TALL], [roads.slice(2), 24, TALL], [roads.slice(0, 2), 10, WIDE]] as const) {
+  // 橫放的上下只看得到三個半單位，最難躲。LAND 是扣掉任務列以後的真手機
+  for (const [ways, days, screen] of [[roads.slice(0, 2), 10, TALL], [roads.slice(2), 24, TALL], [roads.slice(0, 2), 10, WIDE], [roads.slice(0, 2), 10, LAND]] as const) {
     const r = many(LEARNER, 'often', days, [...ways], screen);
     expect(r.wrong).toBe(0); expect(r.came).toBeGreaterThan(150);
     expect(r.caught / r.came).toBeLessThanOrEqual(0.1);
@@ -253,6 +257,33 @@ test('切走分頁只是停住：回來還是同一隻、同樣的距離，照�
   for (let i = 0; i < 160 && !got.length; i++) got.push(...roam.step(DT, at(foe.nest.home[0], foe.nest.home[1] + 2.6, 0, 0, { rate: 'often' })).map((e) => e.type));
   expect(got).toEqual(['touch']);
   const calm = make(); calm.arrive('tab', 'often'); expect(calm.quiet).toBe(20);
+});
+
+test('任務列後面不算看得到：短音和光圈等牠走出來才放，從那時起才數夠不夠久；冒出來仍要在整個畫面外', () => {
+  const roam = make('追'), cover = (x: number, y: number) => ({ ...eye(x, y), top: y - 2 });
+  const { b } = meet(roam); let told = 0, touched = 0;
+  // 從上面來的那一隻：站到牠正下方五單位，朝牠走
+  const me = { x: b.x, y: b.y + 5 };
+  for (let i = 0; i < 400 && !touched; i++) {
+    const still = roam.coming ? 0 : -1.375;
+    me.y += still * DT;
+    for (const e of roam.step(DT, at(me.x, me.y, 0, still, { rate: 'often', clear: cover(me.x, me.y) }))) { if (e.type === 'notice') { expect(e.body.y).toBeGreaterThan(me.y - 2); told = i; } if (e.type === 'touch') { touched = i; expect(e.body.seen).toBeGreaterThanOrEqual(TUNE.fair.land); } }
+  }
+  expect(told).toBeGreaterThan(0); expect((touched - told) * DT).toBeGreaterThanOrEqual(TUNE.fair.land - DT);
+});
+
+test('還沒打過第一場、小龍在休養：說得出不會開打，孩子靠近就讓開，不會一路被趕走', () => {
+  const roam = make(), { b } = meet(roam), me = { x: b.x + 1.2, y: b.y };
+  expect(roam.willing(b)).toBe(true);
+  for (let i = 0; i < 200; i++) { me.x += (b.x - me.x) * 0.2; me.y += (b.y - me.y) * 0.2; expect(roam.step(DT, at(me.x, me.y, 0.5, 0, { peace: true }))).toEqual([]); }
+  expect(roam.willing(b)).toBe(false);
+  const away = hypot(b.x - b.nest.home[0], b.y - b.nest.home[1]);
+  expect(away).toBeWithin(0.8, TUNE.shy.leash + 0.01);
+});
+
+test('和夥伴練習完：先緩三秒，再安靜一段；設定關掉的不數', () => {
+  const roam = make(); roam.practised('often'); expect(roam.quiet).toBe(TUNE.quiet.story.often);
+  const off = make(), { push } = meet(off); off.practised('off'); expect(off.quiet).toBe(0); expect(push(2.5)).toEqual([]); expect(push(4)).toContain('touch');
 });
 
 test('面對面等題目的時候走開，題目載好也不開打', () => {

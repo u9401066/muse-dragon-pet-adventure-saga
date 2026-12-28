@@ -9,9 +9,9 @@ import type { BattleProps } from './props.ts';
 import type { Questions } from './useQuestions.ts';
 import { rulesOf } from './words.ts';
 
-export function useRound({ foe, team, road, friend, rite, start, world }: BattleProps, questions: Questions) {
-  // 勝利後 friend 會變，餘燼會用掉；本場都以開戰時為準
-  const known = useRef(friend).current, opened = useRef(start).current;
+export function useRound({ foe, team, road, friend, guest, rite, start, world }: BattleProps, questions: Questions) {
+  // 勝利後 friend、guest 會變，餘燼會用掉；本場都以開戰時為準
+  const known = useRef(friend).current, visitor = useRef(guest).current, opened = useRef(start).current;
   const scene = world.battleScene, rules = rulesOf(foe, rite);
 
   const [duel, setDuel] = useState<Duel>(() => newDuel(foe.hp, team, opened));
@@ -25,6 +25,8 @@ export function useRound({ foe, team, road, friend, rite, start, world }: Battle
   /** 剛念完一句時，寫在對手預告上面的話；換下一題就收起來 */
   const [told, setTold] = useState('');
   const [intro, setIntro] = useState(!road), [over, setOver] = useState<'won' | 'lost' | null>(null);
+  /** 野外碰到就開打，沒有開場那一頁：先看清楚，點一下才開始（first-tap.ts）。那一下不算作答 */
+  const [waiting, setWaiting] = useState(!!road);
   /** 正在挑要吐哪一種氣息；答題中停下來選招；這一回已經出過招 */
   const [casting, setCasting] = useState(false), [choosing, setChoosing] = useState(false), [ordered, setOrdered] = useState(false);
   /** 正在問要不要離開；正在想真名（可以挑的字）。沙漏都停著等 */
@@ -60,8 +62,8 @@ export function useRound({ foe, team, road, friend, rite, start, world }: Battle
   useEffect(() => { if (!intro && !over && !playing) scene.stance(duel.acted ? 'attack' : intent); }, [intro, over, live, intent, duel.acted, playing]);
 
   return {
-    scene, rules, known, opened, duel, setDuel, bars, setShown, playing, play, live, ended, intent, dressed,
-    q, setQ, options, task, setTask, draft, setDraft, picked, setPicked, struck, setStruck, note, setNote, told, setTold, intro, setIntro, over, setOver,
+    scene, rules, known, visitor, opened, duel, setDuel, bars, setShown, playing, play, live, ended, intent, dressed,
+    q, setQ, options, task, setTask, draft, setDraft, picked, setPicked, struck, setStruck, note, setNote, told, setTold, intro, setIntro, waiting, setWaiting, over, setOver,
     casting, setCasting, choosing, setChoosing, ordered, setOrdered, leaving, setLeaving, calling, setCalling,
   };
 }

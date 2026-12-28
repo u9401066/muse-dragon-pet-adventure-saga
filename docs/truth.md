@@ -22,6 +22,7 @@
 
 - `src/content/truth.json`：故事裡的事，一條一條寫。
 - `src/content/truth.ts`：兩份資料的格式，提交時會檢查。
+- `src/content/foe-notes.json`：圖鑑「牠像真的什麼」的文字和來源（`docs/notes.md`）。網址檢查也會查到。
 - `src/content/sites.json`：網站的中文名字。子網域沒有寫，就用上一層的。同一個網站有幾種語言，後面加路徑另外登記，例如 `hko.gov.hk/en`。
 - 小註的來源照舊寫在劇本和短篇的 `remark.sources`，不必再抄一份。
 

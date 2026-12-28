@@ -1,0 +1,1364 @@
+[
+ {
+  "id": "stone-ox",
+  "name": "停不下來的石牛魔像",
+  "prototype": "布拉格的泥人傳說（Golem，用泥土做成、會做工的人偶），再加上從前蒙著眼睛繞圈拉磨的牲口。",
+  "where": "捷克布拉格。故事裡的人物活在十六世紀，故事大多是後來才慢慢講成現在的樣子。拉磨的牲口，義大利龐貝的麵包坊在西元一世紀就有。",
+  "alike": "都是泥土或石頭做成的東西，身上帶著字，有人叫它停才會停。忘了讓它休息，它就一直做下去。",
+  "invented": "石牛的樣子、肩上的真名、在石磨鎮推磨，都是我們編的。傳說裡是泥人，不是牛。",
+  "note": "自己推磨的石牛是我們編的，可是做工停不下來的怪，捷克的布拉格真的有個老故事。一位猶太教的老師用河邊的泥土做了一個大泥人，每個星期五晚上，都要取下它嘴裡的字條，讓它休息。有一次他忘了，泥人就停不下來，到處亂撞。",
+  "sources": [
+   {
+    "from": "布拉格市旅遊局",
+    "url": "https://prague.eu/en/golem-of-prague/",
+    "lang": "en"
+   },
+   {
+    "from": "布拉格猶太博物館",
+    "url": "https://www.jewishmuseum.cz/novinka/the-golem-of-prague-the-legend-of-rabbi-loew-s-creation",
+    "lang": "en"
+   },
+   {
+    "from": "The History Blog（龐貝麵包坊）",
+    "url": "https://thehistoryblog.com/archives/date/2023/12/09",
+    "lang": "en"
+   }
+  ],
+  "sure": "高。泥人傳說有兩個來源對得上；細節各家講法不同，小註取布拉格市旅遊局的版本。",
+  "type": "傳說",
+  "links": [
+   {
+    "title": "石磨裡面刻了溝",
+    "id": "q3-not-flour",
+    "kind": "小註"
+   },
+   {
+    "title": "做糖用的蠣殼灰",
+    "id": "s5-ash-in-the-sugar",
+    "kind": "小註"
+   },
+   {
+    "title": "河水推的磨，和牲口推的磨",
+    "id": "water-mill",
+    "kind": "附註頁"
+   }
+  ]
+ },
+ {
+  "id": "parchment-wyvern",
+  "name": "遺落字句的羊皮飛龍",
+  "prototype": "歐洲徽章上的雙足飛龍（wyvern）。",
+  "where": "英國為主。兩隻腳的龍很早就有人畫，大約十六世紀起，英國徽章才把兩隻腳和四隻腳分成兩個名字。",
+  "alike": "遊戲裡這一隻也是兩隻腳、一對翅膀，看得出是 wyvern，不是四隻腳的 dragon。",
+  "invented": "用羊皮信紙摺成、會送信、拍一下掉一個字，都是我們編的。",
+  "note": "用信紙摺成的飛龍是我們編的，兩隻腳的飛龍卻很早就有人畫。英國人畫徽章，大約從五百年前開始分：四隻腳的叫 dragon，兩隻腳的叫 wyvern。歐洲別的地方常常不分，通通叫龍。下次看見畫裡的龍，先數牠有幾隻腳。羊皮飛龍有幾隻呢？",
+  "sources": [
+   {
+    "from": "維基百科 Wyvern",
+    "url": "https://en.wikipedia.org/wiki/Wyvern",
+    "lang": "en"
+   },
+   {
+    "from": "Mistholme 徽章圖典",
+    "url": "https://mistholme.com/?p=688",
+    "lang": "en"
+   }
+  ],
+  "sure": "高。兩個來源都寫到英國用腳的數目分名字，也都寫到兩隻腳的畫法更早。",
+  "type": "傳說",
+  "links": [
+   {
+    "title": "還沒有信封的時候",
+    "id": "q3-one-fat-letter",
+    "kind": "小註"
+   },
+   {
+    "title": "羊皮紙上的洞",
+    "id": "r3-012",
+    "kind": "小註"
+   }
+  ]
+ },
+ {
+  "id": "gate-gargoyle",
+  "name": "找不到城門的石像鬼",
+  "prototype": "歐洲教堂屋頂上的石頭怪獸。會排水的叫 gargoyle，只當裝飾的叫 grotesque。",
+  "where": "法國巴黎聖母院最有名。吐水獸中世紀就有；坐在高處看風景的那一群，是 1844 年開始的大整修才加上去的。",
+  "alike": "一樣是石頭做的，一樣蹲在高處好多年，看著下面的人走來走去。",
+  "invented": "會走動、守城門、認不得門，都是我們編的。真的石像鬼多半在教堂，不負責看門。",
+  "note": "會走路、守城門的石像鬼是我們編的，蹲在屋頂上的石頭怪獸是真的，多半在教堂。法國的巴黎聖母院，高處坐著好幾隻，看著下面的風景，很多人以為牠們從中世紀就在那裡。其實，那是一八四四年開始大整修，才加上去的。牠們不吐水，英文叫 grotesque，會吐水的才叫 gargoyle。",
+  "sources": [
+   {
+    "from": "My Modern Met",
+    "url": "https://mymodernmet.com/notre-dame-cathedral-grotesques/",
+    "lang": "en"
+   },
+   {
+    "from": "Mental Floss",
+    "url": "https://www.mentalfloss.com/culture/architecture/10-fearsome-facts-about-gargoyles",
+    "lang": "en"
+   }
+  ],
+  "sure": "中。兩種石像的分別有兩個來源；1844 年整修才加上去，只打開過一個來源。",
+  "type": "真東西",
+  "links": [
+   {
+    "title": "會吐水的石像鬼",
+    "id": "q3-wet-prints",
+    "kind": "小註"
+   }
+  ]
+ },
+ {
+  "id": "straw-guard",
+  "name": "不肯卸甲的稻草騎士",
+  "prototype": "田裡的稻草人，還有從前在田裡趕鳥的孩子。",
+  "where": "英國鄉下。孩子趕鳥的工作，十九世紀的調查報告還有寫到。",
+  "alike": "都是守在糧食旁邊，替大家看著，不讓別人來吃。",
+  "invented": "穿盔甲、拿長矛、當騎士、守糧倉，都是我們編的。",
+  "note": "穿盔甲的稻草騎士是我們編的，在麥田裡趕鳥的工作是真的，而且做的不只有稻草人，還有孩子。從前在英國，小鳥飛來吃麥子，孩子就敲木板、大聲喊，把鳥趕走。從天亮走到天黑，不能停下來，才賺一兩個便士。稻草人就輕鬆多了，它不會累，也不會餓，晚上也不用走路回家。",
+  "sources": [
+   {
+    "from": "愛爾蘭時報",
+    "url": "https://www.irishtimes.com/opinion/bird-scaring-as-a-job-1.221870",
+    "lang": "en"
+   },
+   {
+    "from": "Agecroft Hall 博物館",
+    "url": "https://www.agecrofthall.org/single-post/history-of-scarecrows",
+    "lang": "en"
+   },
+   {
+    "from": "Modern Farmer",
+    "url": "https://modernfarmer.com/2014/05/scarecrow-history-effigy/",
+    "lang": "en"
+   }
+  ],
+  "sure": "高。孩子趕鳥有三個來源。「瘟疫以後孩子少了才改用稻草人」只是學者的推測，小註沒有寫。",
+  "type": "真東西",
+  "links": [
+   {
+    "title": "草囷",
+    "id": "q5-straw-day-off",
+    "kind": "小註"
+   }
+  ]
+ },
+ {
+  "id": "cairn-hound",
+  "name": "守錯山頭的石堆犬",
+  "prototype": "山上指路的石堆（cairn），和名字就從石堆來的狗：凱恩㹴（Cairn Terrier）。",
+  "where": "蘇格蘭高地和斯凱島。狗很早就有，現在這個名字二十世紀初才定下來。",
+  "alike": "一樣是石堆，一樣是狗，連名字都連在一起。",
+  "invented": "石頭疊久了變成狗、跑錯山頭，都是我們編的。真的凱恩㹴不指路，工作是抓小動物。",
+  "note": "石頭疊久了變成狗，是我們編的，可是真的有一種狗，名字就叫石堆。蘇格蘭人把山上的石堆叫做 cairn，老鼠那一類的小動物，喜歡躲在石頭縫裡。有一種矮矮的小獵犬，專門把牠們趕出來，後來就叫凱恩㹴。牠不替人指路，工作是抓小動物。替人指路的，是石堆。",
+  "sources": [
+   {
+    "from": "維基百科 Cairn Terrier",
+    "url": "https://en.wikipedia.org/wiki/Cairn_Terrier",
+    "lang": "en"
+   },
+   {
+    "from": "法國皇家犬種介紹",
+    "url": "https://www.royalcanin.com/au/dogs/breeds/cairn-terrier",
+    "lang": "en"
+   }
+  ],
+  "sure": "高。兩個來源都寫到名字從石堆來。第二個是寵物公司的網頁，出版前可以再換一個。",
+  "type": "真東西",
+  "links": [
+   {
+    "title": "山路上的石堆",
+    "id": "q5-hound-finds-home",
+    "kind": "小註"
+   }
+  ]
+ },
+ {
+  "id": "grain-measure",
+  "name": "量不準的石製量麥斗",
+  "prototype": "市場裡公用的石頭量麥器：石頭挖成的盆，底下有小門。",
+  "where": "法國南部的老市場。Caylus 的可能是十四世紀，Chalencon 的大概十五世紀，Belpech 和 Mazères 的是十九世紀。",
+  "alike": "一樣是石頭做的，一樣給大家量麥子，量得準不準關係到每一家。",
+  "invented": "會走路、會生氣、裂了縫就亂撞，都是我們編的。",
+  "note": "會走路的量麥斗是我們編的，石頭挖成的量麥盆是真的。法國南部有些老市場，現在還留著，大的小的排在一起。麥子從上面倒進去，滿了，就打開底下的小門，讓麥子自己流出來。石頭那麼重，誰也沒辦法偷偷換一個小的。量得準不準，關係到每一家的麵包，所以大家都很在意。",
+  "sources": [
+   {
+    "from": "法國文化部文物資料庫（Belpech）",
+    "url": "https://pop.culture.gouv.fr/notice/palissy/PM11000642",
+    "lang": "fr"
+   },
+   {
+    "from": "法國文化部文物資料庫（Mazères）",
+    "url": "https://pop.culture.gouv.fr/notice/palissy/PM09003107",
+    "lang": "fr"
+   },
+   {
+    "from": "The History Girls",
+    "url": "https://the-history-girls.blogspot.com/search/label/sekomata",
+    "lang": "en"
+   }
+  ],
+  "sure": "高。樣子和用法有政府資料庫；中世紀的年代來自部落格，寫成「可能」。小註最後一句是我們的說法，不是史料。",
+  "type": "真東西",
+  "links": [
+   {
+    "title": "大概的「概」",
+    "id": "m3-stone-measure",
+    "kind": "小註"
+   },
+   {
+    "title": "市場裡的公秤",
+    "id": "q5-honest-measure",
+    "kind": "小註"
+   },
+   {
+    "title": "量米杯",
+    "id": "q5-three-ladles",
+    "kind": "小註"
+   }
+  ]
+ },
+ {
+  "id": "loose-page",
+  "name": "掙斷鎖鏈的魔導書頁",
+  "prototype": "手抄書的接頁字（catchword），幫裝訂的人排對順序。",
+  "where": "歐洲中世紀的手抄書。",
+  "alike": "書頁散了，最怕忘記自己排在哪裡。接頁字就是用來解決這件事的。",
+  "invented": "魔法書、會飛的書頁、掙斷鎖鏈，都是我們編的。",
+  "note": "會飛的魔導書頁是我們編的，書頁怕排錯順序是真的。中世紀的書要用手抄，一疊一疊抄好，再裝訂成一本。抄書的人想了一個辦法：一疊抄完，就在最後一頁的下面，先寫下一疊開頭的幾個字。裝訂的人拿起來對一對，字接得上，順序就對了。這幾個字，英文叫 catchword。",
+  "sources": [
+   {
+    "from": "諾丁漢大學手稿部",
+    "url": "https://www.nottingham.ac.uk/manuscriptsandspecialcollections/researchguidance/medievalbooks/binding.aspx",
+    "lang": "en"
+   },
+   {
+    "from": "萊頓大學手稿課名詞表",
+    "url": "https://digmanclass.universiteitleiden.nl/glossary/",
+    "lang": "en"
+   }
+  ],
+  "sure": "高。兩所大學的說法一樣。",
+  "type": "真東西",
+  "links": [
+   {
+    "title": "鎖鏈書",
+    "id": "q5-tome-goes-out",
+    "kind": "小註"
+   },
+   {
+    "title": "抄好以後，再請別人看三遍",
+    "id": "proofread",
+    "kind": "附註頁"
+   }
+  ]
+ },
+ {
+  "id": "fog-bell",
+  "name": "敲不響的霧鐘",
+  "prototype": "蘇格蘭「鐘礁」（Bell Rock，也叫 Inchcape）的警鐘傳說。",
+  "where": "蘇格蘭東邊的海上。傳說講的是十四世紀，燈塔 1811 年點亮。",
+  "alike": "都是替船示警的鐘，也都有一天不響了。",
+  "invented": "會自己搖、忘了怎麼響、起霧響三聲，都是我們編的。",
+  "note": "自己會搖的霧鐘是我們編的，在海上替船示警的鐘，蘇格蘭有個很老的傳說。那裡的海裡有一塊礁石，一天只露出水面幾個小時，好多船撞上去。傳說有位修道院的院長在上面裝了一口鐘，後來被海盜偷走了。現在那裡站著一座燈塔，大家還是叫它「鐘礁」。",
+  "sources": [
+   {
+    "from": "蘇格蘭國家檔案館",
+    "url": "https://nrscotland.gov.uk/learning-and-events/all-features-and-articles/a-ruddy-gem-of-changeful-light-the-bell-rock-lighthouse",
+    "lang": "en"
+   },
+   {
+    "from": "維基百科 Bell Rock Lighthouse",
+    "url": "https://en.wikipedia.org/wiki/Bell_Rock_Lighthouse",
+    "lang": "en"
+   }
+  ],
+  "sure": "高。礁石和燈塔是真的；院長和海盜是傳說，小註有寫「傳說」。",
+  "type": "傳說",
+  "links": [
+   {
+    "title": "起霧的時候，敲鐘給船聽",
+    "id": "fog-bell",
+    "kind": "附註頁"
+   },
+   {
+    "title": "看不見燈的時候，用聲音認地方",
+    "id": "fog-horn",
+    "kind": "附註頁"
+   },
+   {
+    "title": "富貴角燈塔",
+    "id": "w5-counting-in-the-fog",
+    "kind": "小註"
+   }
+  ]
+ },
+ {
+  "id": "chest-mimic",
+  "name": "忘了主人的寶箱怪",
+  "prototype": "歐洲的鐵製保險箱（後來俗稱 Armada chest），再加上現代桌上遊戲裡假裝成寶箱的怪物。",
+  "where": "德國南部的紐倫堡，十七世紀；英國的查塔姆箱是 1625 年訂做的。俗稱裡的「無敵艦隊」是後人誤會，和那支艦隊無關。會咬人的寶箱是 1977 年的桌上遊戲書才有的。",
+  "alike": "都是箱子，都想辦法不讓別人打開，都會騙人。",
+  "invented": "忘了主人、看見誰都咬，是我們編的。「會咬人的箱子」不是老傳說，是現代遊戲來的。",
+  "note": "會咬人的寶箱，是現代的遊戲想出來的，不是老傳說。可是會騙小偷的箱子，真的有。四百年前，德國做的大鐵箱，正面明明有一個鑰匙孔，卻是假的，插什麼鑰匙都沒有用。真的孔藏在箱蓋上。打開來看，蓋子背面滿滿的都是鎖。",
+  "sources": [
+   {
+    "from": "英國 V&A 博物館",
+    "url": "https://collections.vam.ac.uk/item/O380193/chest-unknown/",
+    "lang": "en"
+   },
+   {
+    "from": "英國格林威治皇家博物館",
+    "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-3284",
+    "lang": "en"
+   },
+   {
+    "from": "維基百科 Mimic",
+    "url": "https://en.wikipedia.org/wiki/Mimic_(Dungeons_%26_Dragons)",
+    "lang": "en"
+   }
+  ],
+  "sure": "高。假鑰匙孔有兩間博物館寫到。",
+  "type": "真東西",
+  "links": [
+   {
+    "title": "三把鎖的箱子",
+    "id": "m6-three-keys",
+    "kind": "小註"
+   },
+   {
+    "title": "鑰匙的鋸齒在做什麼",
+    "id": "q5-forty-one-keys",
+    "kind": "小註"
+   }
+  ]
+ },
+ {
+  "id": "old-treant",
+  "name": "忘了春天的老樹人",
+  "prototype": "會走路的樹：莎士比亞《馬克白》裡的樹林，和托爾金寫的樹人。",
+  "where": "英國。《馬克白》是十七世紀初的戲，托爾金的樹人是二十世紀寫的。",
+  "alike": "都是活得很久、會自己走的大樹。",
+  "invented": "忘了春天、不敢長葉子、怕人來砍柴，都是我們編的。",
+  "note": "忘了春天的老樹人是我們編的，會走路的樹林，英國的莎士比亞在戲裡寫過。有人預言，樹林會走到城堡前面，國王聽了不相信。後來樹林真的動了，走近一看，原來是士兵，每個人舉著一根樹枝擋住自己。遠遠看，就像整片樹林在走路。",
+  "sources": [
+   {
+    "from": "維基百科 莎士比亞對托爾金的影響",
+    "url": "https://en.wikipedia.org/wiki/Shakespeare%27s_influence_on_Tolkien",
+    "lang": "en"
+   },
+   {
+    "from": "Mental Floss",
+    "url": "https://www.mentalfloss.com/literature/books/how-shakespeare-inspired-tolkien-lord-of-rings",
+    "lang": "en"
+   }
+  ],
+  "sure": "高。兩個來源對得上。",
+  "type": "傳說",
+  "links": [
+   {
+    "title": "春天才換衣服的樹",
+    "id": "q6-leaves-in-spring",
+    "kind": "小註"
+   },
+   {
+    "title": "蘋果種子要先過冬",
+    "id": "q6-three-left",
+    "kind": "小註"
+   }
+  ]
+ },
+ {
+  "id": "prow-siren",
+  "name": "唱錯歌的船首塞壬像",
+  "prototype": "希臘傳說的塞壬，加上歐洲船頭的木頭人像。",
+  "where": "古希臘到中世紀歐洲。早期畫成鳥身，中世紀慢慢改畫成魚尾。",
+  "alike": "都會唱歌，船聽了歌都會走到別的地方去。",
+  "invented": "本來唱對的歌替船帶路，是我們反過來編的。傳說裡的塞壬是故意害船的。",
+  "note": "唱歌替船帶路的塞壬，是我們反過來編的，傳說裡的塞壬用歌聲害船。最早的塞壬也不是美人魚。古希臘人畫的塞壬，有女人的頭，鳥的身體。過了一千多年，歐洲人才慢慢替她換上魚尾巴。英國有一本七百年前的書，鳥的和魚的都畫了。看到有翅膀的，不要以為畫錯了。",
+  "sources": [
+   {
+    "from": "大英圖書館",
+    "url": "https://www.bl.uk/stories/blogs/posts/mermaids-sirens-and-alexander-the-great",
+    "lang": "en"
+   },
+   {
+    "from": "動物寓言集資料庫 Bestiary.ca",
+    "url": "https://bestiary.ca/beasts/beast246.htm",
+    "lang": "en"
+   }
+  ],
+  "sure": "高。塞壬兩個來源對得上。船頭人像的由來這次沒有查到能打開的來源，小註沒有寫。",
+  "type": "傳說",
+  "links": [
+   {
+    "title": "沒有龍頭的龍船",
+    "id": "q4-figurehead-song",
+    "kind": "小註"
+   }
+  ]
+ },
+ {
+  "id": "hollow-armor",
+  "name": "等不到主人的空盔甲",
+  "prototype": "照主人身材做的整套板甲。",
+  "where": "英國，十六世紀。亨利八世 1520 年的那一套，和他快五十歲時的盔甲，都還留著。",
+  "alike": "盔甲空了，還是看得出主人的樣子。",
+  "invented": "盔甲自己站在門口等人，是我們編的。",
+  "note": "站在門口等人的空盔甲是我們編的，盔甲記得主人的樣子，是真的。好的盔甲，要照著主人的身體做。英國國王亨利八世二十九歲時有一套，貼得像第二層皮膚。五百年後，研究的人量一量他留下來的盔甲，連他後來腰粗了多少都量得出來。盔甲空了，還是看得出誰穿過。",
+  "sources": [
+   {
+    "from": "英國皇家軍械博物館",
+    "url": "https://royalarmouries.org/objects-and-stories/stories/henry-viiis-foot-combat-armour",
+    "lang": "en"
+   },
+   {
+    "from": "History News Network",
+    "url": "https://www.historynewsnetwork.org/article/armour-shows-how-henry-viii-grew-into-an-absolute-",
+    "lang": "en"
+   }
+  ],
+  "sure": "高。量盔甲知道身材這件事沒有問題；腰圍的數字各篇報導不同，所以小註不寫數字。",
+  "type": "真東西",
+  "links": [
+   {
+    "title": "不分左右的鞋",
+    "id": "q3-left-boot-guest",
+    "kind": "小註"
+   }
+  ]
+ },
+ {
+  "id": "ink-wraith",
+  "name": "不成字的墨漬鬼影",
+  "prototype": "手抄書上的墨水漬。",
+  "where": "克羅埃西亞的杜布羅夫尼克，十五世紀的手抄本，2011 年被學者發現。",
+  "alike": "都是不小心弄上去的墨水，也都有人捨不得擦掉。",
+  "invented": "墨漬站起來、蓋住的是一個字，都是我們編的。",
+  "note": "站起來走路的墨漬是我們編的，捨不得擦掉的墨漬是真的。五百多年前，有隻貓踩到墨水，又從一本手抄書上走過去，紙上就多了幾個黑黑的腳印。二〇一一年，有位學者在克羅埃西亞翻到那一頁，把腳印拍了下來。那隻貓叫什麼名字，沒有人知道，可是牠現在比寫書的人還有名。",
+  "sources": [
+   {
+    "from": "國家地理",
+    "url": "https://www.nationalgeographic.com/history/article/130326-animals-medieval-manuscript-books-cats-history",
+    "lang": "en"
+   },
+   {
+    "from": "荷蘭萊頓大學",
+    "url": "https://www.universiteitleiden.nl/en/news/2017/10/medieval-cat-paw-manuscript",
+    "lang": "en"
+   }
+  ],
+  "sure": "高。兩個來源對得上。最後一句是說笑。",
+  "type": "真東西",
+  "links": [
+   {
+    "title": "越放越黑的墨水",
+    "id": "r5-006",
+    "kind": "小註"
+   },
+   {
+    "title": "用樹上的小圓球做墨水",
+    "id": "oak-ink",
+    "kind": "附註頁"
+   }
+  ]
+ },
+ {
+  "id": "half-thunderbird",
+  "name": "只剩一半的雷鳥",
+  "prototype": "北美洲許多原住民族傳說裡的雷鳥。",
+  "where": "北美洲。密西根北部有西元 600 到 1600 年的陶片，上面有牠的翅膀圖樣。",
+  "alike": "都是大鳥，都管打雷和閃電。",
+  "invented": "一隻翅膀管光、一隻翅膀管聲音，聲音那邊只剩墨線，都是我們編的，沒有照任何一族的故事。",
+  "note": "北美洲很多原住民族都有雷鳥的故事：牠拍拍翅膀，天上就打雷；眼睛一亮，就是閃電。每一族說的都不一樣，對他們來說，雷鳥很值得尊敬，到現在也是。遊戲裡這一隻，一邊翅膀管光，一邊翅膀管聲音，是我們自己編的，不是哪一族的故事。真正的雷鳥故事，要聽他們自己說。",
+  "sources": [
+   {
+    "from": "奧杜邦學會",
+    "url": "https://www.audubon.org/magazine/rulers-of-upper-realm-thunderbirds-are-powerful-native-spirits",
+    "lang": "en"
+   },
+   {
+    "from": "EBSCO 研究入門",
+    "url": "https://www.ebsco.com/research-starters/religion-and-philosophy/thunderbird-mythology",
+    "lang": "en"
+   },
+   {
+    "from": "Legends of America",
+    "url": "https://www.legendsofamerica.com/thunderbird-native-american/",
+    "lang": "en"
+   }
+  ],
+  "sure": "高。拍翅膀打雷三個來源都有；閃電從眼睛還是從嘴裡出來，各族說法不同。",
+  "type": "傳說",
+  "links": [
+   {
+    "title": "數雷聲",
+    "id": "q5-hiccup-thunder",
+    "kind": "小註"
+   }
+  ]
+ },
+ {
+  "id": "net-crab",
+  "name": "解不開結的補網蟹",
+  "prototype": "會把海藻掛在身上的裝飾蟹。",
+  "where": "很多海裡都有，不是哪個地方才有的。",
+  "alike": "都把東西一樣一樣弄到自己身上，弄到看不出是螃蟹。",
+  "invented": "會打結、替漁夫補漁網，是我們編的。",
+  "note": "會補漁網的螃蟹是我們編的，愛打扮的螃蟹是真的，叫裝飾蟹。牠的殼上長滿小彎鉤，像魔鬼氈，撿到海藻和海綿就往身上掛，敵人就看不出來。換新殼的時候，牠還會把喜歡的拆下來，搬到新殼上。",
+  "sources": [
+   {
+    "from": "Oceana",
+    "url": "https://oceana.org/marine-life/decorator-crab/",
+    "lang": "en"
+   },
+   {
+    "from": "國家地理",
+    "url": "https://www.nationalgeographic.com/animals/article/animals-crabs-behavior-camouflage-defense",
+    "lang": "en"
+   },
+   {
+    "from": "德州大學海洋科學研究所",
+    "url": "https://utmsi.utexas.edu/science-and-the-sea/print-article/exterior-decorator/",
+    "lang": "en"
+   }
+  ],
+  "sure": "高。三個來源對得上。",
+  "type": "真東西",
+  "links": [
+   {
+    "title": "正濱漁港的補網店",
+    "id": "q4-net-nest",
+    "kind": "小註"
+   },
+   {
+    "title": "不肯橫著走的螃蟹",
+    "id": "s5-007",
+    "kind": "小註"
+   }
+  ]
+ },
+ {
+  "id": "bookworm",
+  "name": "吃字的書蠹",
+  "prototype": "古英文謎語裡吃字的蟲。",
+  "where": "英國，《埃克塞特書》，大約西元 970 年抄成。",
+  "alike": "都把字吃進肚子，吃了也沒有讀懂。",
+  "invented": "本來吃灰塵、幫忙打掃書庫，是我們編的。真的蛀書蟲會咬壞書。",
+  "note": "幫忙打掃書庫的書蠹是我們編的，把字吃進肚子的蟲，一千多年前就有人寫過。那時候英國人抄了一本書，裡面有好多謎語。有一題說：有隻小蟲吃掉了人家寫的字，吃了那麼多，一點也沒有變聰明。猜猜看，牠是誰？答案就是蛀書的蟲。真的蛀書蟲只會把書咬壞，不會打掃。",
+  "sources": [
+   {
+    "from": "美國凱尼恩學院",
+    "url": "https://www2.kenyon.edu/AngloSaxonRiddles/willfeast/translation.htm",
+    "lang": "en"
+   },
+   {
+    "from": "牛津大學英文系",
+    "url": "https://english.web.ox.ac.uk/node/2974226",
+    "lang": "en"
+   },
+   {
+    "from": "埃克塞特大學",
+    "url": "https://theexeterbook.exeter.ac.uk/",
+    "lang": "en"
+   }
+  ],
+  "sure": "高。三所大學的網頁對得上。",
+  "type": "傳說",
+  "links": []
+ },
+ {
+  "id": "chained-tome",
+  "name": "不肯被讀的鎖鏈書",
+  "prototype": "歐洲用鐵鍊拴住的書，還有把讀的人鎖進小隔間的圖書館。",
+  "where": "愛爾蘭都柏林的馬許圖書館，十八世紀初蓋的；把讀者鎖進小隔間，是十八世紀中，發現丟了一千多本書以後；鎖鍊書從中世紀到十八世紀都有。",
+  "alike": "都是書怕被人弄丟、弄壞，才上了鎖。",
+  "invented": "書自己把自己鎖起來、會咬人，是我們編的。",
+  "note": "自己把自己鎖起來的書是我們編的，怕書不見，所以上鎖，是真的。愛爾蘭有一間三百多年的圖書館，不鎖書，改成鎖人。從前那裡丟了一千多本書，所以想看珍貴的書，就要坐進像籠子一樣的小隔間，讓人把門鎖上，看完才放你出來。那些籠子，現在還在。有人覺得像被關起來，也有人覺得：太好了，沒有人會來吵我。",
+  "sources": [
+   {
+    "from": "馬許圖書館",
+    "url": "https://marshlibrary.ie/about/history/",
+    "lang": "en"
+   },
+   {
+    "from": "美國國會圖書館",
+    "url": "https://blogs.loc.gov/law/2011/12/marshs-library-irelands-first-public-library-pic-of-the-week/",
+    "lang": "en"
+   }
+  ],
+  "sure": "高。兩個來源對得上，一個是圖書館自己寫的。",
+  "type": "真東西",
+  "links": [
+   {
+    "title": "鎖鏈書",
+    "id": "q5-tome-goes-out",
+    "kind": "小註"
+   }
+  ]
+ },
+ {
+  "id": "lost-courier-horse",
+  "name": "忘記路的信使馬",
+  "prototype": "歐洲一站一站換馬的驛馬。",
+  "where": "奧地利到荷蘭、比利時一帶，1490 年起。大約三十到三十八公里一站。",
+  "alike": "都是跑固定的路、替人送信的馬。",
+  "invented": "一匹馬自己認路跑三十年，是我們編的。真的驛馬跑一段就換另一匹。",
+  "note": "一匹馬自己認路跑三十年，是我們編的，真的驛馬是接力跑的。五百多年前，歐洲送信的人騎馬跑三十幾公里，就到一站，換一匹有力氣的馬，再往前跑。快到的時候先吹號角，連城門都會替他打開。",
+  "sources": [
+   {
+    "from": "紐倫堡通訊博物館（Google 藝術與文化）",
+    "url": "https://artsandculture.google.com/story/SQVhCfpcXU-gJw",
+    "lang": "en"
+   },
+   {
+    "from": "德國數位圖書館",
+    "url": "https://deutsche-digitale-bibliothek.de/content/blog/die-erfindung-der-post-von-speziellen-lieferungen-erbgeneraloberstpostmeistern-und-was-thurn-und-taxis-damit-zu-tun-hatte?lang=en",
+    "lang": "en"
+   },
+   {
+    "from": "維基百科 Kaiserliche Reichspost",
+    "url": "https://en.wikipedia.org/wiki/Kaiserliche_Reichspost",
+    "lang": "en"
+   }
+  ],
+  "sure": "高。三個來源對得上；一站多遠，寫三十公里和三十八公里的都有，小註寫「三十幾公里」。",
+  "type": "真東西",
+  "links": [
+   {
+    "title": "跑步送信的舖兵",
+    "id": "m3-eighteen-letters",
+    "kind": "小註"
+   }
+  ]
+ },
+ {
+  "id": "tankard-imp",
+  "name": "數不清帳的酒杯小妖",
+  "prototype": "裡面釘了一排小釘子的釘子杯（peg tankard）。",
+  "where": "北歐、波羅的海一帶用得很久，英國也有；V&A 博物館那一只是 1655 到 1657 年做的。",
+  "alike": "杯子裡面都有記號，看記號就知道喝了多少。",
+  "invented": "杯子疊成小人、替旅店記帳，是我們編的。",
+  "note": "會記帳的酒杯小妖是我們編的，會量每個人喝多少的杯子是真的。北歐和英國從前有一種杯子，裡面從上到下釘了一排小釘子。大家輪流喝同一杯，每個人喝到下一根釘子，就要傳給旁邊的人。有沒有偷喝，看釘子就知道了。",
+  "sources": [
+   {
+    "from": "英國 V&A 博物館",
+    "url": "https://collections.vam.ac.uk/item/O7764/peg-tankard-plummer-john",
+    "lang": "en"
+   }
+  ],
+  "sure": "中。只打開過一個來源，是博物館的館藏頁，很可靠；其他博物館的頁面這次打不開。",
+  "type": "真東西",
+  "links": [
+   {
+    "title": "數五個就寫一個正",
+    "id": "q3-imp-keeper",
+    "kind": "小註"
+   },
+   {
+    "title": "大家共用的一個杯子",
+    "id": "q6-twelve-cups",
+    "kind": "小註"
+   },
+   {
+    "title": "鹿港的錫師傅",
+    "id": "q4-leaky-kettles",
+    "kind": "小註"
+   }
+  ]
+ },
+ {
+  "id": "windless-griffin",
+  "name": "找不到風的獅鷲",
+  "prototype": "獅鷲，還有從前教堂收藏的「獅鷲爪子」。",
+  "where": "歐洲。英國杜倫那一支長七十一公分，1383 年的清單上寫過獅鷲爪；維也納也有一支十五世紀的。",
+  "alike": "遊戲裡就是傳說中的獅鷲，半鷹半獅。",
+  "invented": "要聽見風才敢飛、忘記自己會飛，是我們編的。",
+  "note": "獅鷲是傳說裡的動物，要聽見風才敢飛，是我們編的。從前歐洲的教堂，會把「獅鷲的爪子」當成寶貝收起來，又長又彎，好嚇人。英國杜倫那一支有七十一公分長，上面還刻了字。後來的人仔細一看：這不是爪子，是高山上野山羊的角啊！",
+  "sources": [
+   {
+    "from": "哥倫比亞大學 Treasures of Heaven",
+    "url": "https://projects.mcah.columbia.edu/treasuresofheaven/relics/Griffins-Claw-of-St-Cuthbert.php",
+    "lang": "en"
+   },
+   {
+    "from": "維也納藝術史博物館",
+    "url": "https://www.khm.at/en/artworks/drinking-horn-so-called-griffin-s-claw-86307",
+    "lang": "en"
+   }
+  ],
+  "sure": "高。兩個來源都寫到獸角被叫成獅鷲爪。留下來的這支是不是 1383 年清單上那一支，不確定，小註沒有寫。",
+  "type": "傳說",
+  "links": [
+   {
+    "title": "獅鷲是很老的傳說",
+    "id": "griffin",
+    "kind": "附註頁"
+   },
+   {
+    "title": "迎著風起飛，迎著風降落",
+    "id": "into-the-wind",
+    "kind": "附註頁"
+   },
+   {
+    "title": "飛機也要迎著風",
+    "id": "q3-griffin-landing",
+    "kind": "小註"
+   }
+  ]
+ },
+ {
+  "id": "torn-banner",
+  "name": "沒有軍隊的戰旗",
+  "prototype": "讓士兵認得自己旗子的軍旗儀式（Trooping the Colour）。",
+  "where": "英國，據說從十七世紀開始，現在每年還在辦。",
+  "alike": "都是大家靠旗子集合，人和旗要互相認得。",
+  "invented": "旗子自己升起來點名、抓路人來排隊，是我們編的。",
+  "note": "自己升起來點名的旗子是我們編的，靠旗子找自己人是真的。從前打仗又吵又亂，士兵找不到自己人，就抬頭找旗子。所以平常要先練習認旗：有人舉著旗，在排好的隊伍中間慢慢走，讓每個人都看清楚。英國到現在，每年還會辦這個儀式。",
+  "sources": [
+   {
+    "from": "英國皇家禁衛師",
+    "url": "https://www.householddivision.org.uk/trooping-the-colour-origins",
+    "lang": "en"
+   },
+   {
+    "from": "英國國家陸軍博物館",
+    "url": "https://www.nam.ac.uk/explore/save-colours",
+    "lang": "en"
+   }
+  ],
+  "sure": "高。兩個來源對得上；開始的年代是「據說」，小註沒有寫。",
+  "type": "真東西",
+  "links": []
+ },
+ {
+  "id": "barnacle-knight",
+  "name": "潮水裡的藤壺騎士",
+  "prototype": "藤壺雁傳說：從前有人相信，有一種雁是從海邊木頭上長出來的。",
+  "where": "威爾斯和愛爾蘭一帶，1188 年左右寫下來的。",
+  "alike": "都是藤壺，都有東西從海裡長出來、走出來。",
+  "invented": "海水裝在盔甲裡、大退潮走上岸，是我們編的，沒有這個傳說。",
+  "note": "從潮水裡走上岸的騎士是我們編的，不過藤壺真的騙過很多人。八百多年前，有個威爾斯人說，他在海邊看到一千多隻小鳥掛在木頭上，長大就會變成雁。其實那是鵝頸藤壺，樣子真的有點像鳥。大家會相信，是因為從來沒有看過那種雁下蛋。牠們是飛到很遠的北方去生的。",
+  "sources": [
+   {
+    "from": "福坦莫大學史料集",
+    "url": "https://sourcebooks.fordham.edu/source/1188geraldwales-barnacle.asp",
+    "lang": "en"
+   },
+   {
+    "from": "福爾傑莎士比亞圖書館",
+    "url": "https://www.folger.edu/blogs/shakespeare-and-beyond/birds-of-shakespeare-barnacle-goose/",
+    "lang": "en"
+   }
+  ],
+  "sure": "高。一個是當時的原文，一個是圖書館的說明。騎士是我們編的。",
+  "type": "傳說",
+  "links": [
+   {
+    "title": "藤壺",
+    "id": "q5-armor-goes-home",
+    "kind": "小註"
+   }
+  ]
+ },
+ {
+  "id": "bridge-colossus",
+  "name": "撐著斷橋的守橋石巨人",
+  "prototype": "石拱橋蓋到一半時，撐在底下的木頭拱架（centring）。",
+  "where": "歐洲從古羅馬到近代，蓋石拱橋都這樣做。",
+  "alike": "橋還不能自己站的時候，都要有東西在底下撐著，不能太早走開。",
+  "invented": "扛橋的石巨人是我們自己想的，沒有找到這個傳說。",
+  "note": "這一種是我們自己想的，沒有巨人撐橋的傳說。不過石頭拱橋蓋到一半，自己真的站不住。蓋橋的人要先用木頭搭一個彎彎的架子，把石頭一塊一塊排上去。等最上面那一塊也放好，石頭互相頂住，橋自己站好了，才可以慢慢拆掉架子。守橋石巨人做的，就是那個木架子的工作。",
+  "sources": [
+   {
+    "from": "維基百科 Centring",
+    "url": "https://en.wikipedia.org/wiki/Centring",
+    "lang": "en"
+   },
+   {
+    "from": "維基百科 Arch bridge",
+    "url": "https://en.wikipedia.org/wiki/Arch_bridge",
+    "lang": "en"
+   },
+   {
+    "from": "ScienceInsights",
+    "url": "https://scienceinsights.org/how-to-make-an-arch-bridge-step-by-step/",
+    "lang": "en"
+   }
+  ],
+  "sure": "中。蓋橋的方法很確定；「巨人撐橋」沒有根據，是我們把木架想成巨人。",
+  "type": "自己想的",
+  "links": [
+   {
+    "title": "橋墩怕腳下被挖空",
+    "id": "m5-still-holding",
+    "kind": "小註"
+   },
+   {
+    "title": "糯米橋",
+    "id": "q5-nobody-crosses",
+    "kind": "小註"
+   }
+  ]
+ },
+ {
+  "id": "beam-giant",
+  "name": "忘了自己是梁的石巨人",
+  "prototype": "希臘神廟裡舉手撐屋頂的巨人柱，還有礦坑裡故意留下不挖的石柱。",
+  "where": "義大利西西里島阿格里真托的宙斯神廟，西元前五世紀。礦坑到現在還會留下石柱撐住。",
+  "alike": "都是石頭巨人，都站在屋頂或山的下面舉著手。",
+  "invented": "石柱忘了自己是柱子、站起來走掉，是我們自己想的。",
+  "note": "這一種是我們自己想的，不過舉著手撐屋頂的石頭巨人是真的。義大利的西西里島，有一座兩千四百多年前的神廟，柱子中間站著三十幾個，每個都比兩層樓還高。可是有人發現，他們的腳踝太細了，說不定只是裝裝樣子。",
+  "sources": [
+   {
+    "from": "西西里世界遺產教育網",
+    "url": "https://smarteducationunescosicilia.it/en/approfondimenti/the-statues-of-the-telamons",
+    "lang": "en"
+   },
+   {
+    "from": "史密森尼雜誌",
+    "url": "https://www.smithsonianmag.com/smart-news/a-towering-statue-of-atlas-emerges-from-the-ruins-of-sicily-ancient-temple-of-zeus-180983876/",
+    "lang": "en"
+   },
+   {
+    "from": "賓州大學礦業課程（留柱）",
+    "url": "https://courses.ems.psu.edu/mng230/node/900",
+    "lang": "en"
+   }
+  ],
+  "sure": "高。巨人柱有兩個來源；和礦坑石柱連在一起是我們的聯想。",
+  "type": "自己想的",
+  "links": [
+   {
+    "title": "相思木撐起來的坑道",
+    "id": "m4-walking-beam",
+    "kind": "小註"
+   },
+   {
+    "title": "坑道裡彎彎的木頭",
+    "id": "mine-wood",
+    "kind": "附註頁"
+   }
+  ]
+ },
+ {
+  "id": "lamp-moth",
+  "name": "追著舊燈的船燈蛾",
+  "prototype": "每座燈塔自己的閃法（燈質），和繞著燈飛的蛾。",
+  "where": "各國海邊都用。舉的例子是美國加州的鴿點燈塔，十九世紀點亮。",
+  "alike": "都是一亮一暗，亮多久、暗多久都有意思。",
+  "invented": "翅膀會記燈語的蛾，是我們自己想的。",
+  "note": "這一種是我們自己想的，不過燈塔真的會用光報自己的名字：每一座閃的方法都不一樣。美國加州的鴿點燈塔，每十秒閃一次，閃了一百多年都沒有改。船長在黑黑的海上看見光，數一數隔幾秒，就知道自己到哪裡了。",
+  "sources": [
+   {
+    "from": "美國加州州立公園",
+    "url": "https://parks.ca.gov/?page_id=22010",
+    "lang": "en"
+   },
+   {
+    "from": "美國燈塔協會",
+    "url": "https://uslhs.org/gr/light_lists/glossary.php",
+    "lang": "en"
+   }
+  ],
+  "sure": "高。燈塔的閃法有兩個來源；蛾是我們加的。",
+  "type": "自己想的",
+  "links": [
+   {
+    "title": "蛾為什麼繞著燈飛",
+    "id": "m4-moth-lamp",
+    "kind": "小註"
+   },
+   {
+    "title": "用燈光說話，停下來也算話",
+    "id": "lamp-talk",
+    "kind": "附註頁"
+   },
+   {
+    "title": "摩斯電碼的停頓",
+    "id": "m5-how-long-dark",
+    "kind": "小註"
+   }
+  ]
+ },
+ {
+  "id": "scraped-sheep",
+  "name": "被刮乾淨的羊皮羊",
+  "prototype": "羊皮紙，特別是英國人寫契約用的綿羊皮。",
+  "where": "英國，十二世紀的書就提過，一直用到近代；2021 年有新的研究。",
+  "alike": "都是一刮就掉一層，刮過就留下痕跡。",
+  "invented": "羊皮縫成羊、刮一次忘一件事，是我們編的。",
+  "note": "會走路的羊皮羊是我們編的，刮一次就掉一層的羊皮是真的。從前英國的律師寫契約，特別喜歡用綿羊皮。綿羊皮是一層一層的，有人想偷偷刮掉字，表面就會跟著剝掉一層，一看就露餡。八百多年前，就有人把這個祕訣寫在書裡了。",
+  "sources": [
+   {
+    "from": "約克大學",
+    "url": "https://www.york.ac.uk/news-and-events/news/2021/research/sheepskin-anti-fraud-lawyers/",
+    "lang": "en"
+   },
+   {
+    "from": "ScienceDaily",
+    "url": "https://www.sciencedaily.com/releases/2021/03/210325084845.htm",
+    "lang": "en"
+   }
+  ],
+  "sure": "中。兩頁講的是同一份大學研究，不算完全分開的兩個來源。",
+  "type": "真東西",
+  "links": [
+   {
+    "title": "刮掉重寫的羊皮紙",
+    "id": "scraped-parchment",
+    "kind": "附註頁"
+   },
+   {
+    "title": "刮掉又讀回來的字",
+    "id": "ch-g4-clean-paper",
+    "kind": "小註"
+   },
+   {
+    "title": "羊皮紙上的洞",
+    "id": "r3-012",
+    "kind": "小註"
+   }
+  ]
+ },
+ {
+  "id": "river-serpent",
+  "name": "找不到河的水蛇",
+  "prototype": "彎彎的河像蛇；英文「彎來彎去」這個字，本來是一條河的名字。",
+  "where": "土耳其西南部的門德雷斯河，古希臘人叫它 Maiandros。",
+  "alike": "都是又長又彎，都離不開河道。",
+  "invented": "很有禮貌、會問路的水蛇，是我們自己想的，沒有對應的傳說。",
+  "note": "這一種是我們自己想的，不過真的有一條河，彎到大家都記得它的名字。英文說一條河彎來彎去，用的字是 meander，這個字本來就是一條河，在現在的土耳其。那條河現在還在流，改叫門德雷斯河。",
+  "sources": [
+   {
+    "from": "韋氏字典",
+    "url": "https://www.merriam-webster.com/dictionary/meander",
+    "lang": "en"
+   },
+   {
+    "from": "Dictionary.com",
+    "url": "https://www.dictionary.com/browse/meander",
+    "lang": "en"
+   }
+  ],
+  "sure": "高（字的由來，兩本字典一樣）。怪本身是我們想的。",
+  "type": "自己想的",
+  "links": [
+   {
+    "title": "河為什麼會搬家",
+    "id": "ch-g5-river-moved",
+    "kind": "小註"
+   },
+   {
+    "title": "藏在河床底下的水",
+    "id": "ch-g4-unseen-river",
+    "kind": "小註"
+   },
+   {
+    "title": "河會搬家",
+    "id": "river-moves",
+    "kind": "附註頁"
+   },
+   {
+    "title": "藏在河床底下的水",
+    "id": "hidden-river",
+    "kind": "附註頁"
+   }
+  ]
+ },
+ {
+  "id": "waiting-boots",
+  "name": "等人來穿的一雙靴子",
+  "prototype": "藏在老房子牆裡的舊鞋子（concealed shoes）。",
+  "where": "英國為主，多半是十七到十九世紀藏的。",
+  "alike": "都是有人特地留在家裡的鞋子，好像還在等誰。",
+  "invented": "門口多放一雙給走散的人、靴子自己出門，是我們自己想的，沒有找到這種習俗。",
+  "note": "這一種是我們自己想的，不過真的有人把鞋子一直留在家裡。英國有些老房子整修的時候，會從牆壁裡、煙囪裡、地板下找到舊鞋子，大人的、孩子的都有，一看就是故意藏的。為什麼要藏？沒有人確定，有人猜，是想保護住在裡面的一家人。",
+  "sources": [
+   {
+    "from": "威爾特郡與斯文頓歷史中心",
+    "url": "https://wshc.org.uk/concealed-shoes/",
+    "lang": "en"
+   },
+   {
+    "from": "金氏世界紀錄",
+    "url": "https://www.guinnessworldrecords.com/news/2026/10/the-ancient-protective-magic-of-hidden-shoes",
+    "lang": "en"
+   }
+  ],
+  "sure": "高（藏鞋是真的，兩個來源）。和遊戲裡的靴子只是相近，不是同一件事。",
+  "type": "自己想的",
+  "links": [
+   {
+    "title": "還能走路的舊鞋",
+    "id": "q6-boots-for-spring",
+    "kind": "小註"
+   }
+  ]
+ },
+ {
+  "id": "scale-sentinel",
+  "name": "兩邊都不肯放的天平衛士",
+  "prototype": "真的會量人的過磅房。",
+  "where": "荷蘭奧德瓦特，留著 1482 年的秤，最後一次替人量是 1729 年。當時的人以為女巫輕得可以騎掃帚飛。",
+  "alike": "都是平常量貨物的秤，有一天站上來的是一個人。",
+  "invented": "會走動的天平衛士、量全國的麥子，是我們編的。",
+  "note": "會走動的天平衛士是我們編的，量貨物的大秤拿來量人，是真的。荷蘭有個小鎮叫奧德瓦特，從前有人被冤枉是女巫，就走很遠的路來站上大秤。那時候有人以為，女巫輕得飛得起來。量完了，拿到一張證明，寫著他的體重很正常。在這裡，沒有一個人被說成女巫。當然，世界上根本沒有會飛的女巫。",
+  "sources": [
+   {
+    "from": "奧德瓦特過磅房博物館",
+    "url": "https://heksenwaag.nl/en/about-the-weigh-house/",
+    "lang": "en"
+   },
+   {
+    "from": "DutchNews",
+    "url": "https://www.dutchnews.nl/2020/10/halloween-hocus-pocus-find-out-if-you-are-a-witch-in-oudewaters-weigh-house",
+    "lang": "en"
+   }
+  ],
+  "sure": "高。兩個來源對得上。皇帝特別授權的那段故事，史家不確定，沒有寫。",
+  "type": "真東西",
+  "links": [
+   {
+    "title": "一支桿子怎麼秤重",
+    "id": "m4-one-spoon",
+    "kind": "小註"
+   },
+   {
+    "title": "市場裡的公秤",
+    "id": "q5-honest-measure",
+    "kind": "小註"
+   }
+  ]
+ },
+ {
+  "id": "star-hound",
+  "name": "走錯星座的星犬",
+  "prototype": "天上的獵犬座（Canes Venatici）。",
+  "where": "中世紀把阿拉伯文翻成拉丁文時翻錯；十七世紀末畫進星圖，成了正式的星座。",
+  "alike": "都是天上的獵犬，都在北邊的天空。",
+  "invented": "連線斷了、掉到地上，是我們編的。",
+  "note": "掉到地上的星犬是我們編的，天上的獵犬座是真的，而且跟一個翻錯的字有關。從前有人把阿拉伯文的星星書翻成拉丁文，把「鉤子」看成了「狗」，牧夫的旁邊就多了狗。三百多年前，有人把牠們畫進星圖，就一直留到現在。錯了一個字，天上就多了兩隻狗，到現在都沒有趕走。",
+  "sources": [
+   {
+    "from": "BBC Sky at Night 雜誌",
+    "url": "https://www.skyatnightmagazine.com/advice/canes-venatici-hunting-dogs-constellation",
+    "lang": "en"
+   },
+   {
+    "from": "維基百科 Canes Venatici",
+    "url": "https://en.wikipedia.org/wiki/Canes_Venatici",
+    "lang": "en"
+   }
+  ],
+  "sure": "高。翻錯的事兩個來源都有；星圖出版的年份一個寫 1690、一個寫 1687，小註寫「三百多年前」。",
+  "type": "真東西",
+  "links": [
+   {
+    "title": "冬天才看得到的獵人",
+    "id": "q6-star-shift",
+    "kind": "小註"
+   }
+  ]
+ },
+ {
+  "id": "quill-harpy",
+  "name": "只會抄寫的羽筆鷹女",
+  "prototype": "希臘傳說的哈比（鳥身女人），加上中世紀抄書人寫在頁邊的話。",
+  "where": "古希臘；中世紀歐洲的抄書房。",
+  "alike": "一樣是人和鳥合在一起；一樣整天抄別人的字，很少有機會寫自己的話。",
+  "invented": "羽毛是羽筆、只會重複別人的話，是我們編的。傳說裡的哈比會搶東西，不抄書。",
+  "note": "用羽毛抄書的鷹女是我們編的，傳說裡半人半鳥的哈比會搶東西，不抄書。真的抄書人，常常抄得很累。從前沒有印刷機，書要一個字一個字抄，有人就在頁邊偷偷寫：「新的羊皮，爛墨水，別的我不說了。」還有人寫：「這盞燈好暗。」有趣的是，有些抱怨後來也被別人抄來抄去。",
+  "sources": [
+   {
+    "from": "Medievalists.net",
+    "url": "https://www.medievalists.net/2024/02/humour-medieval-scribes/",
+    "lang": "en"
+   },
+   {
+    "from": "The Marginalian",
+    "url": "https://www.themarginalian.org/2012/03/21/monk-complaints-manuscripts/",
+    "lang": "en"
+   },
+   {
+    "from": "Theoi（哈比）",
+    "url": "https://www.theoi.com/Pontios/Harpyiai.html",
+    "lang": "en"
+   }
+  ],
+  "sure": "中。兩個來源都有這幾句，不過都是整理文章，沒有看到手抄本原件。",
+  "type": "傳說",
+  "links": [
+   {
+    "title": "頁邊的蝸牛騎士",
+    "id": "q5-snail-knight",
+    "kind": "小註"
+   },
+   {
+    "title": "抄好以後，再請別人看三遍",
+    "id": "proofread",
+    "kind": "附註頁"
+   }
+  ]
+ },
+ {
+  "id": "tide-choir",
+  "name": "錯一拍的潮聲合唱",
+  "prototype": "故意一個一個慢慢加進來的輪唱。",
+  "where": "英國雷丁修道院，十三世紀的歌〈夏天來了〉（Sumer is icumen in）。",
+  "alike": "都是幾個聲音唱同一首歌，有人晚一點才進來。",
+  "invented": "三個人影、歌聲叫來潮水，是我們自己想的，沒有對應的傳說。",
+  "note": "這一種是我們自己想的，不過唱歌慢一點進來，有時候真的是故意的。英國有一首歌叫〈夏天來了〉，七百多年前就寫在樂譜上：四組人唱一樣的歌，一組一組晚一點開始，再加兩組唱低音，六種聲音疊在一起，剛剛好，一點也不亂。所以慢一拍不一定是錯，要看大家有沒有約好。",
+  "sources": [
+   {
+    "from": "雷丁市政府",
+    "url": "https://media.reading.gov.uk/news/historic-medieval-music-manuscript-returns-to-reading-for-the-first-time-in-nearly-500-years",
+    "lang": "en"
+   },
+   {
+    "from": "多倫多大學圖書館",
+    "url": "https://spatial-humanities.library.utoronto.ca/exhibits/show/sumerisicumenin/sumersong",
+    "lang": "en"
+   }
+  ],
+  "sure": "高（歌是真的，兩個來源）。怪本身是我們想的。",
+  "type": "自己想的",
+  "links": [
+   {
+    "title": "唱一句，拉一把",
+    "id": "pull-song",
+    "kind": "附註頁"
+   },
+   {
+    "title": "拉繩子的工作歌",
+    "id": "q5-sleepy-joe",
+    "kind": "小註"
+   },
+   {
+    "title": "每天晚五十分鐘的潮水",
+    "id": "late-tide",
+    "kind": "附註頁"
+   }
+  ]
+ },
+ {
+  "id": "last-footprint",
+  "name": "沒有人的腳印",
+  "prototype": "羅馬軍營挖出來的舊鞋。",
+  "where": "英國北部的文德蘭達。博物館展出的鞋，大約是西元一百年到二世紀中，快兩千年前。",
+  "alike": "主人不在了，鞋子還留著走過路的痕跡。",
+  "invented": "靴子自己走路、差最後一步，是我們自己想的，沒有對應的傳說。",
+  "note": "這一種是我們自己想的，不過看鞋子就知道誰住過那裡，是真的。英國有一座快兩千年前的羅馬軍營，泥土裡挖出好幾千隻舊鞋。軍營裡住的都是士兵吧？可是挖出來的鞋子，有男人的、女人的，還有很小很小的孩子穿的。人走了快兩千年，鞋子還留著他們走過路的樣子。",
+  "sources": [
+   {
+    "from": "羅馬軍隊博物館",
+    "url": "https://romanarmymuseum.com/about/roman-shoes/",
+    "lang": "en"
+   },
+   {
+    "from": "考古學雜誌",
+    "url": "https://archaeology.org/news/2016/10/11/161011-england-vindolanda-shoes/",
+    "lang": "en"
+   },
+   {
+    "from": "加拿大巴塔鞋履博物館",
+    "url": "https://batashoemuseum.ca/exhibitions/vindolanda/",
+    "lang": "en"
+   }
+  ],
+  "sure": "高（鞋是真的，三個來源）。數量有寫五千也有寫七千多，小註寫「好幾千」。",
+  "type": "自己想的",
+  "links": [
+   {
+    "title": "沙子抓到了小偷",
+    "id": "q3-sixteen-soles",
+    "kind": "小註"
+   },
+   {
+    "title": "一英里是一千步",
+    "id": "m3-singing-road",
+    "kind": "小註"
+   }
+  ]
+ },
+ {
+  "id": "pass-latch",
+  "name": "不肯鬆手的門閂",
+  "prototype": "城堡大門後面的粗木門閂（drawbar），和牆裡收門閂的長洞。",
+  "where": "中世紀歐洲的城堡。",
+  "alike": "都是一根橫木頭，兩頭卡在牆上，把門頂住。",
+  "invented": "門閂聽人的話守到天亮、抓了十五年，是我們編的。",
+  "note": "抓著門不放的門閂是我們編的，擋住城門的大木頭是真的。古時候的城堡，大門後面會橫一根很粗的木頭。開門的時候，那根木頭要放哪裡呢？石牆裡早就留了一個又深又長的洞，把它推進去就好。木頭大多不見了，牆上的洞卻常常還在。看到老城堡的照片，可以在門邊找找看。",
+  "sources": [
+   {
+    "from": "維基百科 Drawbar",
+    "url": "https://en.wikipedia.org/wiki/Drawbar_(defense)",
+    "lang": "en"
+   },
+   {
+    "from": "美國公共電視 NOVA",
+    "url": "https://www.pbs.org/wgbh/nova/lostempires/trebuchet/gatehouse.html",
+    "lang": "en"
+   },
+   {
+    "from": "EngineerFix",
+    "url": "https://engineerfix.com/how-medieval-doors-were-built-for-strength-and-security/",
+    "lang": "en"
+   }
+  ],
+  "sure": "高。門後的木梁三個來源都有，牆裡的洞有兩個；洞常常還在，只有維基百科寫到。",
+  "type": "真東西",
+  "links": [
+   {
+    "title": "一扇門可以擋住火",
+    "id": "q4-sock-fire",
+    "kind": "小註"
+   }
+  ]
+ },
+ {
+  "id": "absent-slip",
+  "name": "寫滿從缺的單子",
+  "prototype": "大登記簿裡留給倫敦、一直沒有填的空白。",
+  "where": "英格蘭，1086 年的《末日審判書》（一次全國的土地大登記）。",
+  "alike": "都是有一格空著，明明有人住在那裡，紙上卻沒有。",
+  "invented": "到處蓋「從缺」的單子，是我們自己想的。",
+  "note": "這一種是我們自己想的，不過明明有人住，紙上卻空著，是真的發生過的事。九百多年前，英格蘭的國王派人到各地登記：這塊地是誰的，有多少牛和羊。可是最大的城市倫敦，只留了空白的位子，一直沒有寫上去。倫敦當然在，住了很多人，每天熱熱鬧鬧的，只是書裡沒有。",
+  "sources": [
+   {
+    "from": "維基百科 Domesday Book",
+    "url": "https://en.wikipedia.org/wiki/Domesday_Book",
+    "lang": "en"
+   },
+   {
+    "from": "EBSCO 研究入門",
+    "url": "https://www.ebsco.com/research-starters/history/domesday-survey",
+    "lang": "en"
+   },
+   {
+    "from": "Britain Express",
+    "url": "https://britainexpress.com/History/domesday-england.htm",
+    "lang": "en"
+   }
+  ],
+  "sure": "高。三個來源都寫到沒有倫敦；「留了空位」來自維基百科。",
+  "type": "自己想的",
+  "links": [
+   {
+    "title": "替空位子做的記號",
+    "id": "q3-lost-ring",
+    "kind": "小註"
+   },
+   {
+    "title": "印章",
+    "id": "q5-whose-seal",
+    "kind": "小註"
+   },
+   {
+    "title": "河水推的磨，和牲口推的磨",
+    "id": "water-mill",
+    "kind": "附註頁"
+   }
+  ]
+ },
+ {
+  "id": "door-keeper",
+  "name": "不知道自己守著誰的門",
+  "prototype": "杜倫大教堂的庇護門環。",
+  "where": "英國杜倫，十二世紀的門環；這條規矩 1624 年取消。",
+  "alike": "都是一扇會讓人進來、讓人平安的門。",
+  "invented": "房子不見只剩門、忘了家裡住著誰，是我們編的。",
+  "note": "房子不見、只剩下自己的門，是我們編的，抓住就會有人來開的門是真的。英國杜倫大教堂的門上，有一個獅子臉的大門環。從前逃來的人只要抓住它，守在上面的修士就會敲鐘、開門，白天晚上都一樣。進了門，可以安全地住三十七天，想想接下來怎麼辦。這條規矩，四百年前才取消。",
+  "sources": [
+   {
+    "from": "杜倫大教堂",
+    "url": "https://durhamcathedral.co.uk/explore/treasures-collections/our-most-famous-items/the-sanctuary-ring",
+    "lang": "en"
+   },
+   {
+    "from": "杜倫世界遺產",
+    "url": "https://www.durhamworldheritagesite.com/architecture/cathedral/intro/sanctuary-knocker",
+    "lang": "en"
+   }
+  ],
+  "sure": "高。兩個來源對得上；用抓的還是用敲的說法不同，照大教堂自己的說法寫「抓」。",
+  "type": "真東西",
+  "links": []
+ },
+ {
+  "id": "nodding-gavel",
+  "name": "只會點頭的木槌",
+  "prototype": "開會用的小槌。",
+  "where": "美國參議院的象牙小槌，1954 年敲破；英格蘭和威爾斯的法庭裡沒有木槌（司法機關原文：現在不用；「從來沒有用過」只講刑事法庭）。",
+  "alike": "都是開會時敲一下、要大家安靜的東西。",
+  "invented": "不讓人把話說完、什麼都說「通過」的木槌，是我們自己想的。",
+  "note": "這一種是我們自己想的，真的木槌不會自己敲。電視裡的法官常常敲木槌，可是英格蘭和威爾斯的法庭裡，根本沒有木槌。真的敲得很用力的，是美國的參議院。一九五四年，有一次吵到半夜，用了很久的小槌就這樣敲破了。那支小槌是象牙做的，沒有柄，要整個握在手裡敲。",
+  "sources": [
+   {
+    "from": "美國參議院（小槌）",
+    "url": "https://www.senate.gov/about/traditions-symbols/senate-gavel.htm",
+    "lang": "en"
+   },
+   {
+    "from": "美國參議院（館藏）",
+    "url": "https://www.senate.gov/art-artifacts/decorative-art/other/71_00002_000.htm",
+    "lang": "en"
+   },
+   {
+    "from": "英格蘭和威爾斯司法機關",
+    "url": "https://www.judiciary.uk/about-the-judiciary/history-of-the-judiciary-in-england-and-wales/court-traditions/",
+    "lang": "en"
+   }
+  ],
+  "sure": "高。兩件事都是政府機關自己寫的。",
+  "type": "自己想的",
+  "links": [
+   {
+    "title": "等他把話說完",
+    "id": "q4-evan-practices",
+    "kind": "小註"
+   },
+   {
+    "title": "聽完先念一遍",
+    "id": "q6-fifty-cups",
+    "kind": "小註"
+   }
+  ]
+ },
+ {
+  "id": "leaning-wall",
+  "name": "兩家中間那道牆",
+  "prototype": "兩家合蓋一道牆的老規定。",
+  "where": "英國倫敦，十四、十五世紀（1301 到 1431 年）的紀錄。",
+  "alike": "都是兩家中間的牆，兩邊說的都不一樣。",
+  "invented": "會聽人說話、往人身上倒的牆，是我們自己想的。",
+  "note": "這一種是我們自己想的，不過兩家為了中間的牆吵架，是真的。七百年前的倫敦，兩家要一起蓋石牆，規定寫得很清楚：兩邊各讓出大約四十五公分的地。真的吵起來，市長會帶人走到牆邊看。很多人吵的是：隔壁的廁所坑太靠近牆，髒水滲過來了。也有人吵：你家的窗戶看得到我家！",
+  "sources": [
+   {
+    "from": "英國歷史線上（倫敦鄰里糾紛紀錄）",
+    "url": "https://www.british-history.ac.uk/london-record-soc/vol10/ix-xxxiv",
+    "lang": "en"
+   }
+  ],
+  "sure": "中。只打開過一個來源，是學者整理的原始紀錄，很可靠。",
+  "type": "自己想的",
+  "links": [
+   {
+    "title": "幫人講和的委員會",
+    "id": "m7-ask-everything",
+    "kind": "小註"
+   },
+   {
+    "title": "厝邊",
+    "id": "m7-house-to-house",
+    "kind": "小註"
+   },
+   {
+    "title": "水井和廁所要離多遠",
+    "id": "well-and-toilet",
+    "kind": "附註頁"
+   }
+  ]
+ }
+]

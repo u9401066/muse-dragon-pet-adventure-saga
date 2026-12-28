@@ -3,8 +3,9 @@ import { storyTerm } from '../../assets/map/daylight/calendar.ts';
 import { sun } from '../../assets/map/daylight/sun.ts';
 import { flagOf } from '../content/crossings.ts';
 import { folkFiles, quests, scripts, traceFiles, zones } from './content.ts';
-import { useLayoutEffect, useMemo, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { absent } from '../engine/company.ts';
+import { pinsOf } from '../engine/weather.ts';
 import type { Backend } from '../save/book.ts';
 import { aimsOf } from './aims.ts';
 import { coverOf } from './cover.ts';
@@ -22,7 +23,7 @@ import { useShelf } from './useShelf.ts';
 import { useStory } from './useStory.ts';
 import { useTravel } from './useTravel.ts';
 import { useWalk } from './useWalk.ts';
-import { passage } from './world/link.ts';
+import { on, passage } from './world/link.ts';
 
 /** given：由外層提供存檔位置（Muse space）；沒有就自動選帳號或瀏覽器 */
 export function usePlay(given: Backend | undefined) {
@@ -30,7 +31,7 @@ export function usePlay(given: Backend | undefined) {
   /** 蓋在地圖上的那一張 */
   const [overlay, show] = useState<Overlay | null>(null);
   const notice = useNotice(), { tell, ready } = notice;
-  const walk = useWalk({ book, tell }), { world, stage, zone, at, road } = walk;
+  const walk = useWalk({ book, tell }), { world, stage, zone, at, wild } = walk;
   // 走路時靠近物件、顯示提示不會改變任務。分包內容是原陣列追加，不能只比陣列本身。
   const aims = useMemo(() => save ? aimsOf(save, zone) : null, [save, zone, quests.length, scripts.length, folkFiles.length, traceFiles.length]);
   const term = save ? storyTerm(zones, save.progress, aims?.mainStop) : undefined;
@@ -38,9 +39,26 @@ export function usePlay(given: Backend | undefined) {
     sun.term = term;
     return () => { sun.term = undefined; };
   }, [term]);
-  const trip = useTravel({ walk, shelf, notice, aims, overlay, show }), { mark, goZone, fetchZone } = trip;
+  // 故事寫死的天氣。讀故事時大地圖蓋著，讀完或先離開就換好，不在孩子眼前變
+  const told = save?.progress.story, flags = save?.progress.flags;
+  useLayoutEffect(() => {
+    sun.story = told && flags ? pinsOf({ story: told, flags }, quests, zones) : [];
+    return () => { sun.story = []; };
+  }, [told, flags, quests.length]);
+  const trip = useTravel({ walk, shelf, notice, aims, overlay, show }), { mark, goZone, fetchZone, moveTo } = trip;
   const story = useStory({ shelf, notice, aims, free: trip.free, place: walk.place?.name, show }), { stand, resume } = story;
-  const battle = useBattle({ world, stage, book, zone, at, road, act, tell, mark, show, goZone, fetchZone, ready, stand, resume });
+  const battle = useBattle({ world, stage, book, zone, at, wild, arrive: walk.arrive, moveTo, act, tell, mark, show, goZone, fetchZone, ready, stand, resume });
+  // 碰到了就開打。剛好有別的東西蓋上來，就當作躲過了
+  const meet = useRef(battle.meet), busy = useRef(false), was = useRef<Overlay | null>(null);
+  meet.current = battle.meet; busy.current = !trip.free || !!notice.wait;
+  useEffect(() => on('meet', (m) => (busy.current ? wild.current?.finish('left') : meet.current(m))), []);
+  useEffect(() => {
+    const last = was.current?.kind; was.current = overlay;
+    if (overlay || walk.where !== 'kingdom') return;
+    if (last === 'story') wild.current?.storied();
+    // 剛收起來的那一下，手指可能還在搖桿上
+    if (last === 'wayside' || last === 'talk') wild.current?.pause(2);
+  }, [overlay]);
   useLayoutEffect(() => {
     let pending = false;
     // 橋頭問一次橋名，喚回來以後永遠雙向通行。還沒贏過第一場的孩子先放行，不讓守橋人搶在教學戰前面；

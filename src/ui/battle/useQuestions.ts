@@ -11,24 +11,30 @@ import { levelAt } from '../../engine/reach.ts';
 import { lookup, owedQuestions, questionsFor, recalled } from '../content.ts';
 import type { BattleProps } from './props.ts';
 
-export function useQuestions({ foe, grade, reach, seen, wrong, story = {}, study, rite, deck, road }: BattleProps) {
+export function useQuestions({ foe, grade, reach, seen, wrong, story = {}, study, rite, deck, most }: BattleProps) {
+  const fits = (q: Question) => !most || q.difficulty <= most;
   const pool = useRef<Question[] | null>(null);
   pool.current ??= practiceSet(deck?.() ?? questionsFor(foe, seen, wrong, story, reach, study?.units));
+  if (most && !pool.current.every(fits)) {
+    const easy = pool.current.filter(fits);
+    // 只剩難題沒答過，就複習答過的
+    pool.current = easy.length >= 10 ? easy : practiceSet(questionsFor(foe, {}, [], {}, reach)).filter(fits);
+  }
   /** 補對過、隔了幾天該再遇到的題：不另外說，混在平常的題裡 */
   const owed = useRef<Question[] | null>(null);
-  owed.current ??= rite || deck || !study ? [] : practiceSet(owedQuestions(foe, study.review, seen, study.today));
+  owed.current ??= rite || deck || !study ? [] : practiceSet(owedQuestions(foe, study.review, seen, study.today)).filter(fits);
   const used = useRef(new Set<string>());
   const lostTurn = useRef(Math.floor(Math.random() * 3)).current;
   /** 讀過的路邊故事，或聽過的海語：大約兩場遇到一題，和消失題錯開 */
   const recallTurn = useRef(Math.random() < 0.5 ? 3 : -1).current, memory = useRef<Question[] | null>(null);
-  memory.current ??= rite || deck ? [] : practiceSet(recalled(foe, story));
+  memory.current ??= rite || deck ? [] : practiceSet(recalled(foe, story)).filter(fits);
   /** 和消失題、讀過的故事錯開 */
   const owedTurns = [lostTurn === 1 ? 2 : 1, 4];
   const mixed = useRef<ReturnType<typeof mixedDraw> | null>(null);
   if (rite === 'curse') mixed.current ??= mixedDraw(pool.current, (id) => lookup(id)?.subject);
   const depth = reach === undefined ? foe.level : levelAt(reach);
-  /** 五年級以上，一場一題動手題。解咒、試煉和路上的殘影不出 */
-  const handAt = useRef(rite || deck || road ? -1 : handTurn(Math.max(grade, depth), lostTurn, Math.random)).current;
+  /** 五年級以上，一場一題動手題。解咒和試煉不出 */
+  const handAt = useRef(rite || deck ? -1 : handTurn(Math.max(grade, depth), lostTurn, Math.random)).current;
 
   /** 照目前的難度抽下一題 */
   const next = (d: Duel): Question => {
@@ -46,7 +52,7 @@ export function useQuestions({ foe, grade, reach, seen, wrong, story = {}, study
     if (used.current.size !== handAt) return undefined;
     // 安心顯示會略過少數題目，略過就另外出一題
     for (let tries = 0; tries < 4; tries++) {
-      const h = handFor(KIND_SUBJECT[foe.kind], Math.max(5, depth), d.difficulty, Math.random);
+      const h = handFor(KIND_SUBJECT[foe.kind], Math.max(5, depth), most && most < d.difficulty ? most : d.difficulty, Math.random);
       if (!h) return undefined;
       if (available(h)) { used.current.add(h.id); return h; }
     }

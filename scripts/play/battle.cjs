@@ -1,6 +1,6 @@
 // 五種戰鬥的進出：開打、先不打、切手動、繼續打、從頭再打、離開、輸到營火、贏。另有一種是五年級，一定要遇到動手題
 // node battle.cjs [種類…]，種類是 map story road curse heart hand；不寫就全部都走
-const {chromium} = require('playwright'), fs = require('fs'), path = require('path'), hands = require('./hands.cjs'), {inspect} = require('./layout.cjs');
+const {chromium} = require('playwright'), fs = require('fs'), path = require('path'), hands = require('./hands.cjs'), {inspect} = require('./layout.cjs'), {BRIDGES, trial, scout} = require('./wild.cjs');
 const R = path.resolve(__dirname, '../..') + '/', KEY = 'dragon-book-1', OPEN = /^(開始喚名|開始試煉|開始解開詛咒)$/;
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const told = {beat: 9, at: null, ending: 'e1', turns: []};
@@ -30,18 +30,11 @@ const KINDS = {
     back: async k => /查看/.test(await k.act()), retry: async k => !!await k.p.locator('.bubble, .novel').count(),
     done: s => s.progress.story['q3-lost-ring'].at !== 'b08', after: async k => /原來的位子|放開磨盤/.test(await k.text('.bubble, .novel')),
   },
+  // 走過去碰到就開打：沒有開場那一頁，也沒有「先不打」。躲開、道謝、住下來在 roam.cjs
   road: {
-    name: '路上影子', road: true, edit: d => { d.settings.encounters = true; d.player.mapPos = {zone: 'everlight', at: [15 * 48, 20 * 48]}; },
-    enter: async k => {
-      if (!await k.p.locator('.hud .whisper small').count()) await k.b('離開').click();
-      await k.wait(2500); const walk = k.b('沿路走');
-      // 影子要走一段路才遇得到；這段時間讓機率一定成真
-      await k.p.evaluate(() => { window.realRandom ??= Math.random; Math.random = () => 0.0001; });
-      for (let i = 0; i < 180 && !await k.b('的影子').count(); i++) { if (await walk.count()) await walk.click({timeout: 800}).catch(() => {}); await k.wait(400); }
-      await k.p.evaluate(() => { Math.random = window.realRandom; });
-      await k.b('的影子').click();
-    },
-    back: async k => !!await k.p.locator('.hud .whisper small').count(), done: s => s.progress.restored.length === 0, after: async k => !!await k.p.locator('.hud .whisper small').count(),
+    name: '野外碰到的', road: true, near: [14, 29], edit: d => { d.settings.encounters = true; d.settings.encounterRate = 'often'; d.progress.explored = {...d.progress.explored, millstone: [[1, 1]]}; d.progress.flags.push(...BRIDGES); d.dragon.essence = {...d.dragon.essence, fire: 1}; d.player.mapPos = {zone: 'kingdom', at: [575, 645]}; },
+    enter: async k => { await k.wild.meet(); await k.wild.touched(); },
+    back: async k => !!await k.p.locator('.hud .whisper small').count(), done: s => s.progress.restored.length === 0 && Object.keys(s.progress.settled).length === 1, after: async k => !!await k.p.locator('.hud .whisper small').count(),
   },
   curse: {
     name: '解咒', foe: 'curse:clinging-ring', edit: d => { d.inventory.push({item: 'clinging-ring', count: 1}); d.equipment.ring = 'clinging-ring'; d.player.mapPos = at(7, 14); },
@@ -73,6 +66,8 @@ const KINDS = {
 /** 同一個對手，換成五年級的存檔：每一場都有一題動手題 */
 KINDS.hand = {...KINDS.map, name: '五年級的動手題', hands: true, edit: d => { KINDS.map.edit(d); d.player.grade = 5; }};
 
+/** PART=1 只走先離開，2 只走輸，3 只走贏。機器忙的時候分開跑，瀏覽器才不會開太久 */
+const PART = Number(process.env.PART) || 0, part = n => !PART || PART === n;
 const marks = {ok: 0, bad: 0};
 async function play(browser, id) {
   const kind = KINDS[id], c = await browser.newContext({viewport: {width: 390, height: 844}, hasTouch: true, isMobile: true}), p = await c.newPage();
@@ -84,18 +79,24 @@ async function play(browser, id) {
     text: async s => (await p.locator(s).allTextContents()).join('｜'), act: () => k.text('.act:not(.up)'),
     shot: async tag => { await inspect(p, `${id} ${tag}`); return p.screenshot({path: `battle-${id}-${String(++shots).padStart(2, '0')}-${tag}.png`}); },
   };
+  k.wild = scout(p);
   /** ok 可以是正在問的事：畫面慢一點就多等幾次，等到成立為止 */
   const check = async (what, ok) => { for (let i = 0; typeof ok === 'function' && i < 12; i++) { const now = await ok(); if (now || i === 11) ok = now; else await k.wait(300); } marks[ok ? 'ok' : 'bad']++; console.log(ok ? '  ✓' : '  ✗', kind.name, what); if (!ok) await k.shot('fail'); };
   /** 離開頁面時會立刻存檔，借它把還沒寫的寫完再讀 */
   const save = async () => { await k.wait(900); return p.evaluate(key => JSON.parse(localStorage.getItem(key)), KEY); };
   const load = async () => {
-    await p.goto('about:blank'); await p.goto(process.env.GAME || 'file://' + R + 'dist/demo.html');
-    await p.evaluate(([key, d]) => localStorage.setItem(key, JSON.stringify(d)), [KEY, seed(kind.edit)]);
-    await p.reload(); await p.locator('.book .go').first().click(); await k.wait(2500);
+    const game = process.env.GAME || 'file://' + R + 'dist/demo.html', open = async d => {
+      await p.goto('about:blank'); await p.goto(kind.road ? trial(game) : game);
+      await p.evaluate(([key, d]) => localStorage.setItem(key, JSON.stringify(d)), [KEY, d]);
+      await p.reload(); await p.locator('.book .go').first().click(); await k.wait(2500);
+      if (kind.road && await k.b('接著走').count()) await k.b('接著走').click();
+    };
+    const d = seed(kind.edit);
+    if (kind.road) await k.wild.settle(d, open, kind.near); else await open(d);
   };
-  /** 走到開場；路上影子的開場是「迎戰」那一張 */
-  const enter = async () => { await kind.enter(k); await (kind.road ? k.b('迎戰') : k.open()).waitFor(); };
-  const begin = async () => { await (kind.road ? k.b('迎戰') : k.open()).click(); await p.locator('.battle .prompt').waitFor(); await k.wait(400); };
+  /** 走到開場；野外碰到的沒有開場，直接是第一題 */
+  const enter = async () => { await kind.enter(k); await (kind.road ? p.locator('.battle .prompt') : k.open()).waitFor(); };
+  const begin = async () => { if (!kind.road) await k.open().click(); await p.locator('.battle .prompt').waitFor(); await k.wait(kind.road ? 800 : 400); if (kind.road) { await p.locator('.battle .prompt').tap(); await k.wait(500); } }; // 野外的第一下只用來開始，緊接著的第二下不算
   const fighting = async () => !!await p.locator('.battle').count();
   /** 現場出的題不在題庫裡：從畫面元件讀這一題的答案，只給試玩用 */
   const right = () => p.evaluate(() => {
@@ -131,17 +132,20 @@ async function play(browser, id) {
 
   console.log(kind.name);
   try {
+    let s;
+    if (part(1)) {
     await load(); await enter(); await k.shot('intro');
-    await k.b(kind.road ? '先繞開' : '先不打').click(); await k.wait(700);
-    await check('先不打，回到原處', async () => !await fighting() && await kind.back(k));
-
-    await enter(); await begin(); await k.shot('live');
-    if (kind.road) await check('影子不拿用品出來用', !await k.b('劃掉一個').count());
-    else { await k.b('劃掉一個').click(); await k.wait(200); await check('用木籤劃掉一個選項', await p.locator('.choice.struck').count() === 1); }
+    if (!kind.road) {
+      await k.b('先不打').click(); await k.wait(700);
+      await check('先不打，回到原處', async () => !await fighting() && await kind.back(k));
+      await enter();
+    }
+    await begin(); await k.shot('live');
+    await k.b('劃掉一個').click(); await k.wait(200); await check('用木籤劃掉一個選項', await p.locator('.choice.struck').count() === 1);
     const start = await state();
     await k.b('改成手動').click(); await k.wait(150); await k.shot('manual');
     // 有星星時先停下來選招，回到題目才看得到「交給夥伴」
-    if (!kind.road) { await check('切成手動，馬上可以選招', await p.locator('.skills .skill:enabled').count() > 0); await k.b('回到題目').click(); }
+    await check('切成手動，馬上可以選招', await p.locator('.skills .skill:enabled').count() > 0); await k.b('回到題目').click();
     await k.b('交給夥伴').click(); await k.wait(150);
     await check('交回給夥伴', await k.b('改成手動').count() === 1);
     const ask = await k.text('.prompt');
@@ -152,21 +156,28 @@ async function play(browser, id) {
     await answer(true);
 
     await quit('從頭再打');
-    if (kind.road) { await p.locator('.battle .prompt').waitFor(); await k.wait(400); } else { await check('從頭再打，回到開場', async () => await k.open().count() === 1); await begin(); }
+    if (kind.road) await begin(); else { await check('從頭再打，回到開場', async () => await k.open().count() === 1); await begin(); }
     await k.shot('again');
     await check('重來以後，真名和星星都和一開始一樣', start === await state());
     await quit('先離開'); await k.shot('left');
     await check('打到一半離開，回到原處', async () => !await fighting() && await kind.back(k));
-    let s = await save();
+    s = await save();
     await check('離開不算輸，餘燼和用品都還在', clean(s));
     if (kind.quest) await check('故事停在開戰前', s.progress.story[kind.quest].at === kind.stop);
 
-    // 遇過一次以後要走很遠才會再遇到，所以重新開書
-    if (kind.road) await load();
-    await enter(); await begin(); await finish(false, kind.road ? '回城鎮休息' : '在火邊坐下'); await k.shot('lost');
+    }
+    if (part(2)) {
+    // 先離開以後，同一隻有一陣子不會再來，所以重新開書
+    if (kind.road || PART) await load();
+    await enter(); await begin(); await finish(false, kind.road ? '坐一下' : '在火邊坐下'); await k.shot('lost');
     if (kind.road) {
-      await k.b('回城鎮休息').click(); await k.wait(3500); s = await save();
-      await check('輸給影子，回到城鎮，不記落敗', !await fighting() && s.player.mapPos.zone !== 'kingdom' && clean(s));
+      await k.b('坐一下').click(); await k.wait(500); s = await save(); await k.shot('camp');
+      await check('輸了先坐一下，記在今天、不寫進故事的落敗', /營火夜談/.test(await k.text('.camp')) && s.daily.wild.lost === 1 && same(s.progress.losses, {}) && !s.progress.ember);
+      await k.b('一起看看剛才那一題').click(); await answer(true); await k.b('我懂了').click(); await k.b('再試一次').click(); await p.locator('.battle .prompt').waitFor(); await k.wait(400);
+      await check('再試一次，直接從第一題打起', /星/.test(await state()));
+      // 輸了回城、就地接著走，在 roam.cjs 走過
+      await quit('先離開'); s = await save();
+      await check('再試的那一次先離開，留在路上，不多記一次輸', !await fighting() && s.player.mapPos.zone === 'kingdom' && s.daily.wild.lost === 1);
     } else {
       await k.b('在火邊坐下').click(); await k.wait(500); s = await save(); await k.shot('camp');
       await check('輸了坐到營火邊', /營火夜談/.test(await k.text('.camp')) && !await fighting());
@@ -181,15 +192,17 @@ async function play(browser, id) {
       await check(town ? '今天先休息，回到鎮上' : '今天先休息，回到原處', async () => town ? !!await p.locator('.hud').count() && s.player.mapPos.zone === 'millstone' : kind.back(k));
     }
 
-    await load(); await enter(); await begin(); if (!kind.road) await k.b('劃掉一個').click();
-    await finish(true, kind.road ? '繼續趕路' : '繼續'); await k.shot('won');
+    }
+    if (!part(3)) return;
+    await load(); await enter(); await begin(); await k.b('劃掉一個').click();
+    await finish(true, kind.road ? '繼續走' : '繼續'); await k.shot('won');
     await p.locator('.battle .desk > .go').click(); await k.wait(1200); s = await save(); await k.shot('after');
     await check('贏了，結果記下來', kind.done(s) && same(s.progress.losses, {}));
-    await check(kind.road ? '影子不扣用品和餘燼' : '贏了才扣掉用過的木籤和餘燼', kind.road ? clean(s) : !s.progress.ember && s.inventory.find(i => i.item === 'proof-slip')?.count === 1);
+    await check('贏了才扣掉用過的木籤和餘燼', !s.progress.ember && s.inventory.find(i => i.item === 'proof-slip')?.count === 1);
     await check('贏了以後接到該去的地方', async () => !await fighting() && await kind.after(k));
     if (kind.hands) await check(`答錯、答對都遇到動手題（${wrote.join('、')}）`, wrote.some(w => w[0] === '錯') && wrote.some(w => w[0] === '對'));
   } catch (e) { marks.bad++; console.log('  ✗', kind.name, '卡住', String(e).slice(0, 400)); await k.shot('stuck').catch(() => {}); }
-  await c.close();
+  finally { await c.close(); }
 }
 
 (async () => {

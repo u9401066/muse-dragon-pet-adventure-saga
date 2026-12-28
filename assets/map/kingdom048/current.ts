@@ -4,6 +4,7 @@ import { tributaries } from '../../../src/engine/landform/tributaries.ts';
 import { channels, creekHalf, feeders, outletChannel } from '../../../src/engine/landform/streams.ts';
 import { reachAt, streams } from '../../../src/engine/landform/river.ts';
 import { HALF, SCALE, sample, type Lines, type Realm } from '../../../src/engine/realm.ts';
+import { stopped } from '../daylight/weather.ts';
 import { catchment, type Water, type Weather } from './runoff.ts';
 import { spans } from './segments.ts';
 
@@ -96,6 +97,8 @@ export class Current {
             if (--budget===0) return;
             continue;
           }
+          // 時間停住的地方水色照畫，浪花不動；範圍外的同一條河照樣流
+          if (freshet && stopped(freshet.clock,row.x/SCALE,row.y/SCALE)) continue;
           for (const m of row.waves) {
             const p = (m.phase+(stage?marks.elapsed:t)*m.rate)%1, d = (p-.5)*m.run;
             const x = m.x+m.dx*d, y = m.y+m.dy*d;

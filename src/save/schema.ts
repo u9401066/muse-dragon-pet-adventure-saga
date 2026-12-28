@@ -15,6 +15,8 @@ const worn = z.string().nullable();
 const pct = z.number().min(0).max(100);
 const point = z.tuple([z.number(), z.number()]);
 const subject = z.object({ answered: count, correct: count, mastery: pct, /** 0：從前沒有記，讀進來時照成績換算 */ reach: z.number().min(0).max(7).default(0), unitsDone: z.array(z.string()) });
+/** 野外和練習的每日紀錄。每一格都有預設值，以後再多一格，舊存檔照樣讀得進來 */
+const wild = z.object({ right: count.default(0), wins: count.default(0), lost: count.default(0), easy: z.boolean().default(false), calm: z.boolean().default(false) });
 const grade = z.union([z.literal(2), z.literal(3), z.literal(4), z.literal(5), z.literal(6), z.literal(7)]);
 
 export const saveSchema: z.ZodType<SaveData, z.ZodTypeDef, unknown> = z.object({
@@ -56,14 +58,14 @@ export const saveSchema: z.ZodType<SaveData, z.ZodTypeDef, unknown> = z.object({
     talks: z.record(z.string()).default({}),
     opened: z.array(z.string()),
     plots: z.record(z.object({ crop: z.string(), from: count })).default({}), grown: z.record(count).default({}), helped: z.record(count).default({}), mended: z.record(count).default({}), chores: z.record(z.object({ times: count, from: count })).default({}),
-    lifted: z.array(z.string()).default([]), tempered: z.record(z.number().int().min(1).max(3)).default({}), losses: z.record(z.object({ times: count, kept: z.number().min(0).max(0.34) })).default({}), ember: z.boolean().default(false), tracked: z.string().nullable().default(null), trials: z.record(z.enum(BREATHS), z.object({ layer: z.number().int().min(0).max(2), won: count, last: z.string() })).default({}), breathed: z.record(z.enum(BREATHS), z.string()).default({}),
+    lifted: z.array(z.string()).default([]), tempered: z.record(z.number().int().min(1).max(3)).default({}), losses: z.record(z.object({ times: count, kept: z.number().min(0).max(0.34) })).default({}), settled: z.record(z.object({ at: point, on: z.string(), wet: z.boolean().default(false) })).default({}), ember: z.boolean().default(false), tracked: z.string().nullable().default(null), trials: z.record(z.enum(BREATHS), z.object({ layer: z.number().int().min(0).max(2), won: count, last: z.string() })).default({}), breathed: z.record(z.enum(BREATHS), z.string()).default({}),
   }),
   inventory: z.array(z.object({ item: z.string(), count })),
   equipment: z.object(Object.fromEntries(SLOTS.map((s) => [s, worn.default(null)]))),
   nest: z.array(z.string()),
   visitorLog: z.array(z.object({ nickname: z.string(), action: z.string(), at: z.string() })),
   workXpLog: z.array(z.object({ date: z.string(), source: z.string(), xp: z.number() })),
-  daily: z.object({ date: z.string(), careXp: count, careBond: count, workXp: count, found: count, practiced: z.array(z.string()), haggled: z.enum(['won', 'lost']).nullable(), rested: z.boolean().default(false) }),
+  daily: z.object({ date: z.string(), careXp: count, careBond: count, workXp: count, found: count, practiced: z.array(z.string()), haggled: z.enum(['won', 'lost']).nullable(), rested: z.boolean().default(false), wild: wild.default({}) }),
   settings: z.object({
     autoSkills: z.boolean().default(true),
     encounters: z.boolean().default(true), encounterRate: z.enum(ENCOUNTER_RATES).default('rare'), text: z.enum(TEXT_SIZES).default('medium'), pace: z.enum(PACES).default('line'), talk: z.enum(TALK_MODES).default('normal'),

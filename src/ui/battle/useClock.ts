@@ -9,14 +9,14 @@ import type { Round } from './useRound.ts';
 import { limitOf } from './words.ts';
 
 export function useClock({ grade, time, team }: BattleProps, round: Round) {
-  const { scene, rules, duel, q, task, live, intent, playing, casting, choosing, leaving, play } = round;
+  const { scene, rules, duel, q, task, live, intent, playing, casting, choosing, leaving, waiting, play } = round;
   const limit = limitOf(q, !!task, grade, time, team.perks.time);
   const [left, setLeft] = useState(limit ?? 0), late = limit !== null && left <= 0;
   const refill = () => setLeft(limit ?? 0);
 
   useEffect(refill, [q.id, limit]);
   useEffect(() => {
-    if (choosing || casting || leaving || playing || !live || limit === null || late) return;
+    if (waiting || choosing || casting || leaving || playing || !live || limit === null || late) return;
     let last = performance.now();
     const t = setInterval(() => {
       const now = performance.now();
@@ -24,7 +24,7 @@ export function useClock({ grade, time, team }: BattleProps, round: Round) {
       last = now;
     }, 100);
     return () => clearInterval(t);
-  }, [live, limit, late, q.id, playing, casting, choosing, leaving]);
+  }, [live, limit, late, q.id, playing, casting, choosing, leaving, waiting]);
   useEffect(() => {
     if (!late || !live) return;
     round.setCasting(false); round.setChoosing(false);

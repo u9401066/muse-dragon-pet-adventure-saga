@@ -136,7 +136,7 @@ export function App({ backend, onPlay }: { backend?: Backend | undefined; /** �
   useEffect(() => { if (guiding && save && !tipped && ++rides.current >= RIDES) act({ type: 'flag', flag: TIP }); }, [guiding]);
   // 野外沿路走仍能聽見旅伴說話。城鎮帶路、任務、提示與遇敵優先。
   const hush = !free || !!book.current?.stuck || wait || toast || scene.alone || scene.early || !tipped ||
-    (where === 'kingdom' ? !!(walk.shadow || walk.place || walk.beside) : guiding || near?.kind === 'foe' || (near && near.id === aims?.guide));
+    (where === 'kingdom' ? !!(walk.chasing || walk.friend || walk.place || walk.beside) : guiding || near?.kind === 'foe' || (near && near.id === aims?.guide));
 
   return (<DeskContext.Provider value={desk}><EditionContext.Provider value={play.edition}>
     <main className="phone" data-text={desk.size} {...steady} onClick={click}>
@@ -153,7 +153,7 @@ export function App({ backend, onPlay }: { backend?: Backend | undefined; /** �
       <Arrive show={where === 'zone' && o?.kind !== 'battle'} />
       {save && world && <Overheard zone={where === 'zone' ? zone.id : where === 'kingdom' ? 'kingdom' : null} open={!hush} indoors={() => world.zoneScene.indoors} save={save} act={act} />}
       {free && save && <Nearby play={play} save={save} />}
-      {toast && o?.kind !== 'battle' && o?.kind !== 'road' && (toast.quest
+      {toast && o?.kind !== 'battle' && o?.kind !== 'meet' && (toast.quest
         ? <div key={toast.id} className="sealed"><QuestBanner state={toast.quest} title={gentleText(toast.text)} /></div>
         : <p key={toast.id} className={free ? 'toast under' : 'toast'} role="status">{gentleText(toast.text)}</p>)}
 

@@ -7,7 +7,7 @@ export interface Wild {
   /** 野外贏的，加上練習第二次起，幾場 */ wins: number;
   /** 野外連輸幾場，贏一場歸零 */ lost: number;
   /** 選了「先找小一點的練」，到贏一場為止 */ easy: boolean;
-  /** 選了「今天先別讓牠們過來」，到下一座城鎮為止 */ calm: boolean;
+  /** 選了「先別讓牠們過來」，到自己走進下一座城鎮為止 */ calm: boolean;
 }
 export const fresh = (): Wild => ({ right: 0, wins: 0, lost: 0, easy: false, calm: false });
 
@@ -23,5 +23,5 @@ export function won(wild: Wild, from: 'road' | 'practice'): { wild: Wild; air: n
 }
 /** 野外輸一場。練習輸了不算 */
 export const lost = (wild: Wild): Wild => ({ ...wild, lost: wild.lost + 1 });
-/** 走進一座城鎮：「先別讓牠們過來」到這裡為止 */
+/** 自己走進一座城鎮：「先別讓牠們過來」到這裡為止 */
 export const inTown = (wild: Wild): Wild => (wild.calm ? { ...wild, calm: false } : wild);

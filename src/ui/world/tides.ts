@@ -1,5 +1,6 @@
 import type Phaser from 'phaser';
 import { sun } from '../../../assets/map/daylight/sun.ts';
+import { stopped } from '../../../assets/map/daylight/weather.ts';
 import { spans } from '../../../assets/map/kingdom048/segments.ts';
 import { moonPhase } from '../../engine/heavens.ts';
 import { sample, SCALE as S, type Realm } from '../../engine/realm.ts';
@@ -103,6 +104,8 @@ function wash(g:Ink, strips:Strip[], level:number) {
 export class Tides {
   private next=0;
   private last=Infinity;
+  /** 時間停住時的水位，走出範圍才放開 */
+  private held?:number|undefined;
   private box?:View;
   private stops?:Realm['stops'];
   private strips:Strip[]=[];
@@ -123,7 +126,9 @@ export class Tides {
       if(!this.strips.length)this.ink?.clear();
     }
     if(!this.strips.length)return;
-    const {level}=tideAt();
+    const halt=stopped(sun,(v.x+v.right)/(2*S),(v.y+v.bottom)/(2*S));
+    this.held=halt ? this.held??tideAt().level : undefined;
+    const level=this.held??tideAt().level;
     if(abs(level-this.last)<.002)return;
     this.last=level;
     this.ink??=this.scene.add.graphics().setDepth(-9);

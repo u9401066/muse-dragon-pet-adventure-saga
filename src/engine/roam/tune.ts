@@ -35,6 +35,8 @@ export const TUNE = {
   sought: { secs: 0.3, facing: Math.PI / 4, wait: 4 },
   /** 放棄、先離開、輸了以後，同一隻多少走路秒不能打；想打牠要先離開多遠再走回來 */
   again: { secs: 150, away: 4 },
+  /** 還沒打過第一場、小龍在休養：孩子走多近牠會讓開、最多讓到離家多遠 */
+  shy: { near: 1.5, leash: 3 },
   /** 帶路再幾秒就到了，就不開始追 */
   ahead: 20,
 

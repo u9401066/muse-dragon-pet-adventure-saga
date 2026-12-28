@@ -21,6 +21,8 @@ export interface Body {
 }
 export interface Walker { x: number; y: number; /** 每秒幾單位 */ vx: number; vy: number }
 export type Step = 'touch' | 'quit' | null;
+/** 走一格時少見的幾種情形。wait：先停在一步外，還不能碰；shy：現在不會開打，孩子靠近就讓開；gone：牠和牠的家都在畫面外 */
+export interface Mind { wait?: boolean | undefined; shy?: boolean; gone?: boolean }
 
 const { cos, hypot, max, min, sin } = Math;
 
@@ -55,7 +57,7 @@ function go(b: Mover, x: number, y: number, speed: number, dt: number, path: (x:
 }
 
 /** 走一格。under 是孩子腳下；safe 是孩子在保護範圍裡（或現在不准追） */
-export function move(b: Body, kid: Walker, dt: number, visible: boolean, under: Footing, safe: boolean, path: (x: number, y: number) => number): Step {
+export function move(b: Body, kid: Walker, dt: number, visible: boolean, under: Footing, safe: boolean, path: (x: number, y: number) => number, { wait = false, shy = false, gone = !visible }: Mind = {}): Step {
   const { home } = b.nest, d = hypot(b.x - kid.x, b.y - kid.y), mine = path(b.x, b.y) || 1;
   b.age += dt; b.dx = b.dy = 0;
   if (d > TUNE.again.away) b.parted = true;
@@ -65,6 +67,12 @@ export function move(b: Body, kid: Walker, dt: number, visible: boolean, under: 
     case 'asleep': case 'face': break;
     case 'wander': {
       const a = b.age * TUNE.speed.stroll, [w, h] = TUNE.sway;
+      // 不會開打的時候，孩子走到身邊就往另一頭讓開；讓太遠就站著，不會一路被趕走
+      if (shy && d < TUNE.shy.near) {
+        const k = 1 / (d || 1), x = d ? b.x + (b.x - kid.x) * k : b.x + 1, y = d ? b.y + (b.y - kid.y) * k : b.y;
+        if (hypot(x - home[0], y - home[1]) <= TUNE.shy.leash) go(b, x, y, TUNE.speed.come * mine, dt, path);
+        break;
+      }
       go(b, home[0] + sin(a) * w, home[1] + (1 - cos(a * 0.7)) * h, TUNE.speed.stroll * mine, dt, path);
       break;
     }
@@ -74,7 +82,7 @@ export function move(b: Body, kid: Walker, dt: number, visible: boolean, under: 
       break;
     case 'come': {
       if (visible) b.seen += dt;
-      const { secs, leash, lose, settle } = TUNE.chase, enough = b.seen >= (under.wet ? TUNE.fair.sea : TUNE.fair.land);
+      const { secs, leash, lose, settle } = TUNE.chase, enough = !wait && b.seen >= (under.wet ? TUNE.fair.sea : TUNE.fair.land);
       if (safe) quit();
       else if (d <= TUNE.touch && enough) step = 'touch';
       else if (b.age > secs || (d > lose && b.age > settle && b.seen > 0) || hypot(b.x - home[0], b.y - home[1]) > leash) quit();
@@ -84,7 +92,7 @@ export function move(b: Body, kid: Walker, dt: number, visible: boolean, under: 
     }
     case 'home':
       // 繞不回去的，等孩子看不到再放回家
-      if (go(b, home[0], home[1], TUNE.speed.home * mine, dt, path) || (b.age > 20 && !visible)) { b.x = home[0]; b.y = home[1]; b.seen = 0; turn(b, 'wander'); }
+      if (go(b, home[0], home[1], TUNE.speed.home * mine, dt, path) || (b.age > 20 && gone)) { b.x = home[0]; b.y = home[1]; b.seen = 0; turn(b, 'wander'); }
   }
   const m = b.mate;
   if (m) { m.dx = m.dy = 0; if (hypot(m.x - b.x, m.y - b.y) > TUNE.pair.trail) go(m, b.x, b.y, max(TUNE.speed.stroll * mine, hypot(b.dx, b.dy) / dt), dt, path); }

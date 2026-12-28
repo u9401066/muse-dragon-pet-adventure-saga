@@ -94,7 +94,7 @@ export class World {
       ...drawn.map(async ([key, url]) => { const img = url ? await loadImage(url).catch(() => null) : null; if (img && !game.textures.exists(key)) game.textures.addImage(key, img); })])
       .catch((e: unknown) => { delete this.basics; throw e; }));
   }
-  /** 有沒有東西蓋著地圖。戰鬥和路旁的影子不算 */
+  /** 有沒有東西蓋著地圖。戰鬥不算 */
   cover(on: boolean): void { this.nap.cover(on); }
   /** 地圖蓋著也要換樣子時叫一下 */
   stir(): void { this.nap.stir(); }

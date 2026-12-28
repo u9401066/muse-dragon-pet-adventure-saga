@@ -5,7 +5,6 @@
  * 走路用王國地圖真正的路線。只量測，不改任何數值。報告的版面在 scripts/pace-report.ts，建議手寫在 docs/pace-plan.md。
  */
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { RoadWatch } from '../assets/battle/encounters/road.ts';
 import { flagOf, type Crossing } from '../src/content/crossings.ts';
 import { onBridge, townBridge } from '../src/engine/bridges.ts';
 import { englishWords, type Foe, type Gear, type Item, type ReadingLevel, type Shop, type Zone, type ZoneObject } from '../src/content/schema.ts';
@@ -31,12 +30,13 @@ import { apply, BERRY, countOf, stockOf, taipeiDate, type Content, type GameActi
 import { defaultSave, SLOTS, type DragonStage, type SaveData, type Slot, type Subject } from '../src/save/types.ts';
 import '../src/ui/packs-all.ts';
 import { content, cropById, FAR, folkAt, foes, heartFoe, heartOf, itemById, kingdom, lookup, mendAt, mistOf, places, plotAt, questionsFor, quests, scriptOf, talesOn, towns, zoneById } from '../src/ui/content.ts';
-import { gateOf, rival, stopOf, versesIn, type Tune } from '../src/ui/flow.ts';
+import { gateOf, rival, stopOf, versesIn, type Tune, type Wild } from '../src/ui/flow.ts';
 import { marksIn, realm, roadPages, stations } from '../src/ui/realm.ts';
 import { perksIn, teamFor } from '../src/ui/useBattle.ts';
 import { fight, KIDS, measure, seeded } from './balance.ts';
 import { novel, type Stop } from './novel.ts';
 import { lucky, report } from './pace-report.ts';
+import { WildWalk } from './pace-wild.ts';
 import { zh } from './volume.ts';
 import { settledIn } from '../src/ui/aims.ts';
 
@@ -228,7 +228,7 @@ export interface Chapter {
   /** 這一章結束時還買得到、還想要的：更好的裝備與沒買過的擺設 */ wish: { gear: number; decor: number; cheapest: number | null; /** 這些東西全部買下來、身上的裝備在路砧打到底，一共要多少 */ cost: number };
   sylvie: number; dragon: number; stage: DragonStage; air: number; airs: number[]; learned: string[]; hearts: number; evolved: DragonStage[]; waiting: string[]; perks: Record<string, number>;
   got: Got[]; asks: { battle: Partial<Record<Subject, number>>; hand: number; story: Partial<Record<ReadingLevel, number>>; work: number; /** 普通孩子在故事戰鬥裡真的抽了幾題；同一章裡重複的；答錯以後刻意再出的；出自人工題庫的 */ drawn: number; repeat: number; back: number; bank: number };
-  legs: Leg[]; notices: number; loss: number; townWalk: number;
+  legs: Leg[]; /** 野外的：看得到牠抬頭過來、真的碰到 */ notices: number; touched: number; loss: number; townWalk: number; /** 走路最快加幾成 */ quick: number;
 }
 export interface Run { play: Play; kid: Kid; chapters: Chapter[]; save: SaveData; wore: Map<string, [number, number]> }
 export interface Tweak { /** 換一個亂數種子，看哪些數字只是運氣 */ luck?: number; /** 試算用：上場前改一改對手 */ foe?: (f: Foe, at: { where: Where; grade: number; save: SaveData }) => Foe; /** 試算用：多賣這些東西 */ goods?: readonly Item[]; /** 試算用：換掉貨架 */ shop?: (s: Shop) => Shop }
@@ -240,7 +240,7 @@ const FAKE = /^sim-gen-(\w+)-g([3-7])-([123])$/;
 const START = Date.parse('2027-01-01T08:00:00Z');
 
 export function walkBook(play: Play, kid: Kid, stops: readonly Stop[], tweak: Tweak = {}): Run {
-  const which = KIDS.indexOf(kid), rnd = seeded(31 * PLAYS.indexOf(play) + 7 * which + 11 + 1000 * (tweak.luck ?? 0)), real = kid.name === '普通', watch = new RoadWatch();
+  const which = KIDS.indexOf(kid), rnd = seeded(31 * PLAYS.indexOf(play) + 7 * which + 11 + 1000 * (tweak.luck ?? 0)), real = kid.name === '普通';
   const extra = new Map((tweak.goods ?? []).map((i) => [i.id, i])), item = (id: string) => extra.get(id) ?? itemById(id);
   const lib: Content = {
     ...content, item,
@@ -250,6 +250,7 @@ export function walkBook(play: Play, kid: Kid, stops: readonly Stop[], tweak: Tw
   };
   let save = defaultSave('旅人', 3, new Date(START)), now = START, spent = 0, act = -1, chapter: Chapter | undefined;
   const chapters: Chapter[] = [], wore: Run['wore'] = new Map(), turns = { side: 0, road: 0, chest: 0 }, streak = { use: 'read' as Use, sec: 0 };
+  const wilds = new WildWalk(() => save, 11 + which + 10 * PLAYS.indexOf(play) + 1000 * (tweak.luck ?? 0));
   const visitedZones: string[] = [], ch = () => chapter!, today = () => taipeiDate(new Date(now));
   /** 每隔幾個做一個 */
   const every = (what: keyof typeof turns, share: number) => share > 0 && turns[what]++ % Math.round(1 / share) === 0;
@@ -257,9 +258,9 @@ export function walkBook(play: Play, kid: Kid, stops: readonly Stop[], tweak: Tw
   const book = (coins: number, label: string) => { if (coins > 0) ch().coinsIn[label] = (ch().coinsIn[label] ?? 0) + coins; if (coins < 0) ch().coinsOut[label] = (ch().coinsOut[label] ?? 0) - coins; };
   const act_ = (a: GameAction, label = '其他'): Result => { const r = apply(save, a, new Date(now), lib); if (!r.refused) { save = r.save; book(r.gains.coins, label); } return r; };
   /** 作答只碰學習紀錄。先把很大的故事紀錄拿開，結算完再放回去，規則一樣，快很多 */
-  const answered = (id: string, right: boolean, label = '答題') => {
+  const answered = (id: string, right: boolean, label = '答題', daily: 'road' | 'practice' | null = null) => {
     const q = lib.question(id)!, p = save.progress, light: SaveData = { ...save, progress: { ...p, story: {}, endings: {}, flags: [], opened: [], seen: id in p.seen ? { [id]: p.seen[id]! } : {} } };
-    const r = apply(light, { type: 'answer', id, choice: right ? q.answer : q.answer + 1 }, new Date(now), lib);
+    const r = apply(light, { type: 'answer', id, choice: right ? q.answer : q.answer + 1, ...(daily && { [daily]: true }) }, new Date(now), lib);
     save = { ...r.save, progress: { ...r.save.progress, story: p.story, endings: p.endings, flags: p.flags, opened: p.opened, seen: Object.assign(p.seen, r.save.progress.seen) } };
     if (FAKE.test(id)) save.progress.wrongBook = save.progress.wrongBook.filter((x) => x !== id);
     book(r.gains.coins, label);
@@ -280,10 +281,10 @@ export function walkBook(play: Play, kid: Kid, stops: readonly Stop[], tweak: Tw
   /** 開打那一刻的對手。輸過以後會再算一次，因為長出來的部分會變少 */
   const known = (f: { foe: string; tune?: Tune }, script: string | null = null) => (s: SaveData): Foe => rival({ foe: f.foe, tune: f.tune, object: null, next: null, script }, s);
   /** 一場題目：普通孩子照遊戲真正的抽題，其他孩子只照比例抽科目與年級 */
-  const askAll = (foe: Foe, log: readonly [boolean, Difficulty][], rite: boolean, plain: boolean, /** 故事裡的戰鬥才真的抽題，免得跑太久 */ story: boolean) => {
+  const askAll = (foe: Foe, log: readonly [boolean, Difficulty][], rite: boolean, /** 算每日數字的：野外、練習 */ daily: 'road' | 'practice' | null, /** 故事裡的戰鬥才真的抽題，免得跑太久 */ story: boolean) => {
     const subject = KIND_SUBJECT[foe.kind], reach = save.progress.subjects[subject].reach, counts = ch().asks;
     counts.battle[subject] = (counts.battle[subject] ?? 0) + log.length;
-    const hand = rite || plain ? -1 : handTurn(Math.max(foe.level, levelAt(reach)), 1, rnd);
+    const hand = rite || daily === 'road' ? -1 : handTurn(Math.max(foe.level, levelAt(reach)), 1, rnd);
     if (hand >= 0 && hand < log.length) counts.hand++;
     const pool = real && story ? questionsFor(foe, save.progress.seen, save.progress.wrongBook, save.progress.story, reach, save.progress.units) : null, used = new Set<string>();
     for (const [i, [right, d]] of log.entries()) {
@@ -298,11 +299,12 @@ export function walkBook(play: Play, kid: Kid, stops: readonly Stop[], tweak: Tw
         for (const s of shares(reach)) { grade = s.grade; if ((t -= s.share) < 0) break; }
         id = `sim-gen-${subject}-g${grade}-${d}`;
       }
-      answered(id, right, plain ? '影子答題' : '答題');
+      answered(id, right, daily === 'road' ? '野外答題' : '答題', daily);
     }
   };
   const asked = new Set<string>();
-  const battle = (where: Where, meet: Foe | ((s: SaveData) => Foe), { script = null, tune, levels, breath, road = false, bridge }: { script?: string | null; tune?: Tune; levels?: readonly Difficulty[]; breath?: Breath; road?: boolean; bridge?: Crossing } = {}): boolean => {
+  const battle = (where: Where, meet: Foe | ((s: SaveData) => Foe), { script = null, tune, levels, breath, wild, bridge }: { script?: string | null; tune?: Tune; levels?: readonly Difficulty[]; breath?: Breath; wild?: Wild; bridge?: Crossing } = {}): boolean => {
+    const road = !!wild, practice = where === 'practice';
     const at = (s: SaveData) => typeof meet === 'function' ? meet(s) : meet, harder = (f: Foe) => tweak.foe?.(f, { where, grade: ch().grade, save }) ?? f, foe = at(save);
     const id = breath ? heartOf(breath).layers[trialOf(save, breath).layer]!.foe : foe.id, strong = harder(foe), big = foe.inscription.length === 16;
     const versesAt = (s: SaveData) => (road || breath || bridge ? 1 : versesIn({ foe: id, tune, object: null, next: null, script }, foe, s)), verses = versesAt(save);
@@ -320,18 +322,19 @@ export function walkBook(play: Play, kid: Kid, stops: readonly Stop[], tweak: Tw
       // 輸過的對手，上次念回的真名亮著一部分
       const tally = bridge ? flagOf(bridge) : id, kept = counted ? save.progress.losses[tally]?.kept ?? 0 : 0, now_ = bout.tries ? harder(at(save)) : strong, log: [boolean, Difficulty][] = [], r = fight(kept ? { ...now_, hp: Math.max(1, Math.round(now_.hp * (1 - kept))) } : now_, teamFor(save, id), kid, rnd, levels, (right, d) => log.push([right, d]), versesAt(save));
       bout.tries++;
-      askAll(foe, log, where === 'heart', road, counted);
+      askAll(foe, log, where === 'heart', road ? 'road' : practice ? 'practice' : null, counted);
       pass(ASSUME.bout + r.asked * ASSUME.question, where === 'heart' ? 'care' : 'fight');
       if (r.won) { bout.won = true; break; }
       ch().loss++;
-      if (where === 'heart' || where === 'practice' || road) return false;
+      if (road) act_({ type: 'lose', foe: id, back: 0, road: true });
+      if (where === 'heart' || practice || road) return false;
       act_({ type: 'lose', foe: tally, back: ASSUME.back });
       // 打不過時，買一罐熱湯帶著
       if (bout.tries > 1 && save.player.coins >= 12 && !act_({ type: 'buy', shop: 'finn', item: 'soup-jar' }, '補給').refused) act_({ type: 'use', item: 'soup-jar' });
       // 十次還打不過：記下來，讓故事走下去
       if (bout.tries >= 10) break;
     }
-    if (breath) act_({ type: 'layer', breath }); else if (bridge) act_({ type: 'flag', flag: flagOf(bridge) }); else act_({ type: 'win', foe: id, ...((road || tune?.part) && { road: true }) }, where === 'practice' ? '練習' : '打贏');
+    if (breath) act_({ type: 'layer', breath }); else if (bridge) act_({ type: 'flag', flag: flagOf(bridge) }); else act_({ type: 'win', foe: id, ...(wild ? { road: true as const, at: wild.at, ...(wild.wet && { wet: true as const }) } : tune?.part ? { road: true as const } : practice && { practice: true as const }) }, practice ? '練習' : '打贏');
     return true;
   };
 
@@ -394,7 +397,7 @@ export function walkBook(play: Play, kid: Kid, stops: readonly Stop[], tweak: Tw
       const left = save.progress.restored.filter((id) => !save.daily.practiced.includes(id)).map((id) => foes.find((f) => f.id === id)!);
       const least = left.sort((a, b) => (save.dragon.essence[BREATHS.find((x) => BREATH[x].subject === KIND_SUBJECT[a.kind])!] ?? 0) - (save.dragon.essence[BREATHS.find((x) => BREATH[x].subject === KIND_SUBJECT[b.kind])!] ?? 0) || a.level - b.level)[0];
       const pick = mateOf(save, save.progress.restored.map((id) => foes.find((f) => f.id === id)!), today()) ?? least;
-      if (pick) battle('practice', known({ foe: pick.id }));
+      if (pick) { battle('practice', known({ foe: pick.id })); wilds.practised(); }
     }
     learn(); trials();
   };
@@ -448,14 +451,15 @@ export function walkBook(play: Play, kid: Kid, stops: readonly Stop[], tweak: Tw
   let town: Spot = { zone: '', room: null, at: [0, 0], key: '' }, road: Pt | null = null;
   const stroll = (from: Pt, to: Pt) => {
     const path = pathOf(from, to, mistOf(save.progress)), fast = 1 + perksIn(save).pace;
-    watch.arrive(from);
+    ch().quick = Math.max(ch().quick, fast - 1);
+    wilds.arrive(from);
     for (const p of path) {
       pass(p.seconds / fast, 'walk');
       cross(onBridge(realm(), p.at[0] * SCALE, p.at[1] * SCALE)?.gate);
-      const e = watch.advance(p.at, p.ground, [...places, ...realm().stations, ...FAR.filter((f) => f.step <= mistOf(save.progress))], save, foes, now, rnd);
-      if (!e) continue;
-      ch().notices++;
-      if (!apart(save.progress) && every('road', play.road)) battle('road', e.foe, { levels: e.maxDifficulty === 2 ? [1, 2] : [1, 2, 3], road: true });
+      wilds.walk(p.at, p.seconds / fast, today(), apart(save.progress), ({ foe, wild, levels }) => {
+        ch().touched++;
+        return every('road', play.road) ? battle('road', foe, { levels, wild }) ? 'won' : 'lost' : 'left';
+      }, () => { ch().notices++; });
     }
   };
   /** 離目的地最近、去過的城鎮；搭驛馬過去再走 */
@@ -495,7 +499,7 @@ export function walkBook(play: Play, kid: Kid, stops: readonly Stop[], tweak: Tw
   };
   const open = (s: Stop) => {
     asked.clear();
-    chapter = { n: s.chapter, title: s.title, grade: s.volume, acts: 0, sides: 0, tales: 0, days: 0, bouts: [], seconds: { read: 0, fight: 0, walk: 0, care: 0 }, streak: { read: 0, fight: 0, walk: 0, care: 0 }, plain: 0, calm: [], coinsIn: {}, coinsOut: {}, coins: 0, hungry: 0, wish: { gear: 0, decor: 0, cheapest: null, cost: 0 }, sylvie: 1, dragon: 1, stage: 'hatchling', air: 0, airs: [], learned: [], hearts: 0, evolved: [], waiting: [], perks: {}, got: [], asks: { battle: {}, hand: 0, story: {}, work: 0, drawn: 0, repeat: 0, back: 0, bank: 0 }, legs: [], notices: 0, loss: 0, townWalk: 0 };
+    chapter = { n: s.chapter, title: s.title, grade: s.volume, acts: 0, sides: 0, tales: 0, days: 0, bouts: [], seconds: { read: 0, fight: 0, walk: 0, care: 0 }, streak: { read: 0, fight: 0, walk: 0, care: 0 }, plain: 0, calm: [], coinsIn: {}, coinsOut: {}, coins: 0, hungry: 0, wish: { gear: 0, decor: 0, cheapest: null, cost: 0 }, sylvie: 1, dragon: 1, stage: 'hatchling', air: 0, airs: [], learned: [], hearts: 0, evolved: [], waiting: [], perks: {}, got: [], asks: { battle: {}, hand: 0, story: {}, work: 0, drawn: 0, repeat: 0, back: 0, bank: 0 }, legs: [], notices: 0, touched: 0, quick: 0, loss: 0, townWalk: 0 };
     chapters.push(chapter);
     if (save.player.grade !== s.volume || !save.progress.flags.includes(`volume-${s.volume}`)) act_({ type: 'grade', grade: s.volume as 3 });
   };
@@ -512,7 +516,7 @@ export function walkBook(play: Play, kid: Kid, stops: readonly Stop[], tweak: Tw
     if (s.kind === 'tale') {
       const t = script.tale!, g = kingdom.regions.findIndex((r) => r.id === t.region), spot = t.station ? stations.find((x) => x.id === t.station)!.at as Pt : realm().spots.find((x) => x.region === g && x.fork === t.stop! - 1)!.at;
       const hub = gateOf(zoneById(nearest(spot)!)), mist = mistOf(save.progress), from = road && lasts(pathOf(road, spot, mist)) < lasts(pathOf(hub, spot, mist)) ? road : hub;
-      stroll(from, spot); road = spot;
+      stroll(from, spot); road = spot; wilds.storied();
     } else enter(q ? zoneById(q.zone) : towns.find((z) => z.story === id)!);
     still = 0; scene = s.leaf.title;
     for (const e of scenesOf(s)) { if (e.t !== 'read') still = 0; switch (e.t) {
@@ -566,7 +570,7 @@ const FILE = new URL('../docs/pace.md', import.meta.url);
 const RULE_FILES = [
   ...['foes', 'gear', 'items', 'mends', 'shops', 'finds', 'sets', 'hearts', 'plots', 'maps/kingdom', 'maps/kingdom-stations', 'maps/kingdom-crossroads'].map((f) => `src/content/${f}.json`),
   ...['battle', 'breath', 'duel', 'foe', 'gear', 'growth', 'hearts', 'mends', 'reach', 'realm', 'skilltree'].map((f) => `src/engine/${f}.ts`),
-  'src/engine/landform/haul.ts', 'src/save/actions.ts', 'src/ui/flow.ts', 'assets/battle/encounters/road.ts', 'src/engine/bridges.ts', 'src/content/crossings.ts', 'docs/quests-g7.md', 'scripts/pace.ts', 'scripts/pace-report.ts', 'scripts/balance.ts',
+  'src/engine/landform/haul.ts', 'src/save/actions.ts', 'src/ui/flow.ts', 'src/engine/bridges.ts', 'src/content/crossings.ts', 'docs/quests-g7.md', 'scripts/pace.ts', 'scripts/pace-report.ts', 'scripts/pace-wild.ts', 'src/content/haunts.json', 'src/ui/wild.ts', ...readdirSync(new URL('../src/engine/roam', import.meta.url)).filter((f) => f.endsWith('.ts')).sort().map((f) => `src/engine/roam/${f}`), 'scripts/balance.ts',
 ];
 /** 這份報告是用哪一版的規則與劇本算的 */
 export function stamp(stops: readonly Stop[]): string {

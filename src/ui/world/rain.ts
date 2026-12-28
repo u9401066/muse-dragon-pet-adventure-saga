@@ -18,7 +18,6 @@ export class RiverLayer implements Freshet {
   }
 
   get water() { return this.local; }
-  get rain() { return (this.local?.rain ?? 0)*Math.min(1,(9*SCALE-this.distance)/(4*SCALE)); }
 
   paint: Freshet['paint'] = ({x,y,dx,dy,length,half}, water) => {
     const d=Math.hypot(x-this.party.x,y-this.party.y);

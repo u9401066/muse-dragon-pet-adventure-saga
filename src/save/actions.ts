@@ -22,6 +22,10 @@ import { onShelf, volumeFlag } from '../engine/quest.ts';
 import { AIR_XP, airOf, levelOf, lightsOf, nextStage } from '../engine/growth.ts';
 import { gradeOf, reachAfter } from '../engine/reach.ts';
 import { owedBy, reviewed, schedule, unitAfter } from '../engine/study.ts';
+import { aids } from '../engine/roam/camp.ts';
+import { settles } from '../engine/roam/settle.ts';
+import { answered, fresh, inTown, lost, won } from '../engine/roam/spoils.ts';
+import type { Settled } from '../engine/roam/who.ts';
 import { applyAnswer, WORK_XP, workXpGain, type WorkEvent } from '../engine/mastery.ts';
 import { ROOMS, type DragonStage, type Pace, type RoomSlug, type SaveData, type SeaStep, type Subject, type Subtitle, type TalkMode, type EncounterRate, type TextSize, type TimeMode } from './types.ts';
 
@@ -29,14 +33,21 @@ export type GameAction =
   /** choice 為題庫原始的選項索引 */
   /** drill：學科練習，只記學習紀錄與錯題，不給經驗和銅幣 */
   /** strike：從「寫錯的題」翻回去，第二次才答對。只劃掉那一條，不再記一次 */
-  | { type: 'answer'; id: string; choice: number; drill?: true; strike?: true }
+  /** road、practice：在野外、和夥伴練習時答的，兩邊算同一個每日數字，愈多給愈少（engine/roam/spoils.ts） */
+  | { type: 'answer'; id: string; choice: number; drill?: true; strike?: true; road?: true | undefined; practice?: true | undefined }
   /** 聽寫：id 為「listen:<劇本>/<節點>」 */
   | { type: 'dictate'; id: string; text: string }
   /** 動手題（docs/practice.md）：text 是把作答寫成的文字。只有學科練習會送，一律不給經驗和銅幣 */
-  | { type: 'hand'; id: string; text: string; /** 在戰鬥裡作答，和平常的題目一樣有經驗 */ duel?: boolean | undefined }
-  | { type: 'win'; foe: string; /** 路上的影子：只長氣息，不算找回名字 */ road?: true | undefined }
-  /** 落敗；back 為這一場念回的真名比例，保留三分之一 */
-  | { type: 'lose'; foe: string; back: number }
+  | { type: 'hand'; id: string; text: string; /** 在戰鬥裡作答，和平常的題目一樣有經驗 */ duel?: boolean | undefined; road?: true | undefined; practice?: true | undefined }
+  /**
+   * road：只長氣息，不算找回名字。沒有 at 的是故事裡分段打的那一場；有 at 的是在野外，at 是牠的家、wet 是家在水面上，
+   * 每一種第一次贏的就住在那裡。practice：和復名過的或住下來的練習，不動圖鑑和落敗紀錄
+   */
+  | { type: 'win'; foe: string; road?: true | undefined; at?: [number, number] | undefined; wet?: true | undefined; practice?: true | undefined }
+  /** 落敗；back 為這一場念回的真名比例，保留三分之一。road：在野外輸的，只記今天連輸幾場 */
+  | { type: 'lose'; foe: string; back: number; road?: true | undefined }
+  /** 野外連輸以後，在營火邊選的：先找小一點的練、先別讓牠們過來 */
+  | { type: 'ease'; pick: 'small' | 'truce' }
   /** 在營火邊看懂了，得到餘燼；帶進下一場就用掉 */
   | { type: 'ember' } | { type: 'kindle' }
   | { type: 'survey'; place: string }
@@ -45,7 +56,7 @@ export type GameAction =
   /** 跟著哪一條支線走；null 回到主線 */
   | { type: 'track'; quest: string | null }
   | { type: 'ending'; chapter: string; ending: string }
-  | { type: 'move'; zone: string; at: [number, number]; walked?: [number, number][]; /** 這個地區走過的格子 */ explored?: [number, number][]; /** 走在長路上：走過最遠處與各條岔路的深度 */ road?: { region: string; x: number; max: number; depths: number[] } | undefined }
+  | { type: 'move'; zone: string; at: [number, number]; /** 在野外輸了，從營火邊回城。剛選的「先別讓牠們過來」要留著 */ rest?: true; walked?: [number, number][]; /** 這個地區走過的格子 */ explored?: [number, number][]; /** 走在長路上：走過最遠處與各條岔路的深度 */ road?: { region: string; x: number; max: number; depths: number[] } | undefined }
   /** item 省略時餵星莓 */
   | { type: 'feed'; item?: string | undefined } | { type: 'pet' } | { type: 'play' } | { type: 'train' } | { type: 'sleep' } | { type: 'wake' }
   /** 通過心石試煉的一層；第三層得到一顆心石 */
@@ -108,12 +119,19 @@ export type GameAction =
   | { type: 'sea'; step: SeaStep }
   | { type: 'tick' };
 
+/** 大地圖有多大 */
+const REALM = [1200, 1680] as const;
+/** 存檔裡住下來的，換成 engine/roam 用的樣子 */
+export const settledIn = (settled: SaveData['progress']['settled']): Settled[] => Object.entries(settled).map(([id, { at, wet }]) => ({ id, at, ...(wet && { wet }) }));
+
 export const SERVER_ONLY: readonly GameAction['type'][] = ['roam', 'work'];
 
 /** 結算需要查的內容；查不到就不給獎勵 */
 export interface Content {
   question(id: string): { subject: Subject; difficulty: Difficulty; answer: number; /** 所屬單元 */ unit?: string | undefined; /** 補對以後，隔幾天會再遇到 */ again?: boolean | undefined; /** 聽寫題的答案 */ word?: string | undefined; /** 動手題判定對錯 */ judge?: ((text: string) => boolean) | undefined } | undefined;
   foe(id: string): (Pick<Foe, 'level' | 'kind'> & Partial<Pick<Foe, 'inscription'>>) | undefined;
+  /** 住在野外的種類；born 是只在野外遇見、故事裡沒有的。還沒下載名單時沒有這一項 */
+  wild?(foe: string): { born: boolean } | undefined;
   /** 結局的獎勵；不存在的結局回傳 undefined */
   ending(chapter: string, ending: string): (Loot & { quest?: boolean }) | undefined;
   /** 這一篇的選擇會立下的旗標；別篇也會立的不算 */
@@ -139,7 +157,7 @@ export interface Content {
 }
 export interface Loot { coins: number; items: string[] }
 
-export interface Gains { /** 得到的心石 */ heart?: Breath | undefined; /** 練到的氣息；level 是剛升到的等級 */ air?: { breath: Breath; xp: number; level: number | null } | undefined; xp: number; berries: number; coins: number; items: string[]; level: number | null; stage: DragonStage | null }
+export interface Gains { /** 得到的心石 */ heart?: Breath | undefined; /** 練到的氣息；level 是剛升到的等級 */ air?: { breath: Breath; xp: number; level: number | null } | undefined; xp: number; berries: number; coins: number; items: string[]; level: number | null; stage: DragonStage | null; /** 今天在野外和練習答對很多題了，這一題起給得比較少；一天只有一次，希爾薇說一句 */ tired?: true | undefined }
 export type Refusal = 'no-berry' | 'full' | 'sleeping' | 'tired' | 'not-tired' | 'not-here' | 'not-ready' | 'poor' | 'owned' | 'full-nest' | 'cursed' | 'marked' | 'unknown';
 export interface Result { save: SaveData; gains: Gains; refused: Refusal | null }
 
@@ -194,7 +212,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
   const { dragon, progress } = save, today = taipeiDate(now);
   const gains: Gains = { xp: 0, berries: 0, coins: 0, items: [], level: null, stage: null };
   const refuse = (refused: Refusal): Result => ({ save: before, gains, refused });
-  if (save.daily.date !== today) save.daily = { date: today, careXp: 0, careBond: 0, workXp: 0, found: 0, practiced: [], haggled: null, rested: false };
+  if (save.daily.date !== today) save.daily = { date: today, careXp: 0, careBond: 0, workXp: 0, found: 0, practiced: [], haggled: null, rested: false, wild: fresh() };
   const add = (list: string[], v: string): boolean => (list.includes(v) ? false : (list.push(v), true));
 
   /** 替哪一種失名者喚名，就練到哪一種氣息 */
@@ -245,20 +263,36 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
         if (!action.id.includes('-gen-')) progress.seen[action.id] = times + 1;
         if (times === 0) { if (action.type === 'dictate') gains.berries = 1; else gains.coins = REWARD.answerCoins; }
         if (action.type === 'hand' && !action.duel || action.type === 'answer' && action.drill) { gains.xp = 0; gains.coins = 0; }
+        // 每日數字只管獎勵；程度、複習和寫錯的題照舊
+        if (action.type !== 'dictate' && (action.road || action.practice) && gains.xp > 0) {
+          const paid = answered(save.daily.wild, gains.xp);
+          save.daily.wild = paid.wild; gains.xp = paid.xp; gains.coins = Math.min(gains.coins, paid.coins);
+          if (paid.tired) gains.tired = true;
+        }
         if (missed >= 0) { progress.wrongBook.splice(missed, 1); if (q.again) progress.review = schedule(progress.review, action.id, today); }
       } else if (missed < 0) progress.wrongBook = noted(progress.wrongBook, action.id);
       break;
     }
     case 'win': {
       const foe = content.foe(action.foe);
-      if (!foe) return refuse('unknown');
+      if (!foe || (action.road && action.practice)) return refuse('unknown');
       const breath = breathOf(foe.kind), big = foe.inscription?.length === NAME_ROW * 2 ? 2 : 1;
-      if (action.road) { breathe(breath, AIR_XP.road); break; }
-      delete progress.losses[action.foe];
+      if (action.road && !action.at) { breathe(breath, AIR_XP.road); break; }
+      if (action.road && action.at) {
+        const kind = content.wild ? content.wild(action.foe) : { born: false }, [x, y] = action.at;
+        if (!kind || !(x >= 0 && x <= REALM[0] && y >= 0 && y <= REALM[1])) return refuse('unknown');
+        const next = won(save.daily.wild, 'road'), home = settles(settledIn(progress.settled), action.foe, { home: action.at, wet: !!action.wet });
+        save.daily.wild = next.wild;
+        if (home) progress.settled[action.foe] = { at: [home.at[0], home.at[1]], on: today, wet: !!home.wet };
+        // 只在野外遇見的那幾種，第一次照正式的復名；別種的第一次留給故事
+        if (!kind.born || progress.restored.includes(action.foe)) { breathe(breath, next.air); break; }
+      }
+      if (action.practice && !progress.restored.includes(action.foe) && !progress.settled[action.foe]) return refuse('unknown');
+      if (!action.practice) delete progress.losses[action.foe];
       // 和龍巢的推薦同一條規則。剛叫回名字的也算夥伴，但第一次喚名的時候還沒有夥伴，不算
       const friends = progress.restored.flatMap((id) => { const f = content.foe(id); return f ? [{ id, kind: f.kind }] : []; });
       const { level } = foe, rested = restedAirs(save, friends.length ? [...friends, { id: action.foe, kind: foe.kind }] : [], today).includes(breath);
-      if (add(progress.restored, action.foe)) {
+      if (!action.practice && add(progress.restored, action.foe)) {
         breathe(breath, AIR_XP.first * big);
         gains.xp = REWARD.winPerLevel * level;
         gains.berries = REWARD.winBerries;
@@ -266,6 +300,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
         save.sylvie.battleXp += gains.xp;
         save.sylvie.level = sylvieLevel(save.sylvie.knightXp, save.sylvie.battleXp);
       } else if (add(save.daily.practiced, action.foe)) { gains.berries = REWARD.practiceBerries; gains.coins = REWARD.practiceCoins; breathe(breath, AIR_XP.practice * big); }
+      else if (action.practice) { const next = won(save.daily.wild, 'practice'); save.daily.wild = next.wild; breathe(breath, next.air); }
       else breathe(breath, AIR_XP.again);
       // 第一次復名，以及每天第一次練習，都會留下一份材料
       if (gains.coins > 0) { const left = content.leaves?.(action.foe); if (left) loot({ coins: 0, items: [left] }); }
@@ -277,8 +312,16 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
     case 'lose': {
       const [, rite, id] = /^(?:(curse|heart):)?(.*)$/.exec(action.foe)!;
       if (!bridgeFlags.has(action.foe) && !(action.foe === `curse:${REGALIA}` ? regaliaState(progress) === 'ready' : rite === 'heart' ? BREATHS.includes(id as Breath) : rite ? content.item(id!) : content.foe(id!))) return refuse('unknown');
+      // 野外輸的不混進故事裡同一種對手的紀錄
+      if (action.road) { save.daily.wild = lost(save.daily.wild); break; }
       const old = progress.losses[action.foe];
       progress.losses[action.foe] = { times: (old?.times ?? 0) + 1, kept: Math.max(old?.kept ?? 0, Math.min(1, Math.max(0, action.back)) / 3) };
+      break;
+    }
+    case 'ease': {
+      const { wild } = save.daily;
+      if (!aids(wild.lost, false).includes(action.pick)) return refuse('not-ready');
+      save.daily.wild = { ...wild, ...(action.pick === 'small' ? { easy: true } : { calm: true }) };
       break;
     }
     case 'ember': progress.ember = true; break;
@@ -323,6 +366,8 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       break;
     }
     case 'move':
+      // 自己從大地圖走進城鎮才算到了下一座；在城裡走動、輸了從營火邊回城都不算，剛選好的還在
+      if (!action.rest && save.player.mapPos?.zone === 'kingdom' && action.zone !== 'kingdom') save.daily.wild = inTown(save.daily.wild);
       save.player.mapPos = { zone: action.zone, at: action.at };
       if (action.walked) progress.walked = action.walked;
       if (action.explored) progress.explored[action.zone] = action.explored;

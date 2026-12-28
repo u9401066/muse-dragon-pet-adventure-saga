@@ -6,6 +6,7 @@
  * version 遞增必附遷移函數與 smoke test，舊存檔不得遺失。
  */
 
+import { fresh, type Wild } from '../engine/roam/spoils.ts';
 import { UNNAMED } from '../engine/names.ts';
 import type { Review, UnitRecord } from '../engine/study.ts';
 import { reachFrom } from '../engine/reach.ts';
@@ -107,7 +108,7 @@ export type TextSize = (typeof TEXT_SIZES)[number];
 /** 讀對話的方式：一句一句接上來，或一次展開整段 */
 export const PACES = ['line', 'whole'] as const;
 export type Pace = (typeof PACES)[number];
-/** 路上的影子多久冒出來一次（assets/battle/encounters/road.ts 的 rates）；要關掉用 encounters */
+/** 野外多久有一隻失名者走過來（src/engine/roam/tune.ts 的 quiet）；要關掉用 encounters */
 export const ENCOUNTER_RATES = ['rare', 'normal', 'often'] as const;
 export type EncounterRate = (typeof ENCOUNTER_RATES)[number];
 /** 路上的話多久聽見一次（src/engine/overheard.ts 的 TALK） */
@@ -207,6 +208,8 @@ export interface SaveData {
     tempered: Record<string, number>;
     /** 還沒贏過的對手：輸過幾次、下次保留多少真名（0–0.34）。解咒戰的代號是「curse:物品」 */
     losses: Record<string, { times: number; kept: number }>;
+    /** 住下來的失名者：每一種第一次在野外喚回名字的那一隻，住在哪裡、哪一天、家在不在水上（src/engine/roam/settle.ts） */
+    settled: Record<string, { at: [number, number]; on: string; wet: boolean }>;
     /** 營火邊得到的餘燼：下一場開場帶 2 顆星 */
     ember: boolean;
     /** 正在跟著走的支線；null 是主線 */
@@ -224,7 +227,7 @@ export interface SaveData {
   visitorLog: { nickname: string; action: string; at: string }[];
   workXpLog: { date: string; source: string; xp: number }[];
   /** 每日封頂計數（Asia/Taipei 日期界） */
-  daily: { date: string; careXp: number; careBond: number; workXp: number; found: number; practiced: string[]; /** 今天和芬恩議價的結果 */ haggled: 'won' | 'lost' | null; /** 今天領過久別的氣息獎勵 */ rested: boolean };
+  daily: { date: string; careXp: number; careBond: number; workXp: number; found: number; practiced: string[]; /** 今天和芬恩議價的結果 */ haggled: 'won' | 'lost' | null; /** 今天領過久別的氣息獎勵 */ rested: boolean; /** 今天在野外和練習的紀錄 */ wild: Wild };
   settings: {
     sound: boolean;
     reducedMotion: boolean;
@@ -303,7 +306,7 @@ export function defaultSave(playerName: string = UNNAMED.player, grade: Grade = 
       explored: {}, marks: {}, talks: {},
       opened: [], plots: {}, grown: {}, helped: {}, chores: {}, mended: {},
       lifted: [], tempered: {},
-      losses: {},
+      losses: {}, settled: {},
       trials: {},
       ember: false,
       tracked: null,
@@ -314,7 +317,7 @@ export function defaultSave(playerName: string = UNNAMED.player, grade: Grade = 
     nest: [],
     visitorLog: [],
     workXpLog: [],
-    daily: { date: '', careXp: 0, careBond: 0, workXp: 0, found: 0, practiced: [], haggled: null, rested: false },
+    daily: { date: '', careXp: 0, careBond: 0, workXp: 0, found: 0, practiced: [], haggled: null, rested: false, wild: fresh() },
     settings: { sound: true, reducedMotion: false, zhuyin: grade <= 3, time: 'standard', voice: true, subtitle: 'zh', sea: 'few', encounters: true, encounterRate: 'rare', autoSkills: true, text: 'medium', pace: 'line', talk: 'normal' },
     sync: { rev: 0, updatedAt: now, deviceId: 'dev', batches: [], book: '', app: '' },
   };

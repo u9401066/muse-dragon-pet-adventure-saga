@@ -1,0 +1,612 @@
+[
+ {
+  "id": "stone-ox",
+  "name": "停不下來的石牛魔像",
+  "kind": "stone",
+  "level": 3,
+  "frm": 3,
+  "haunts": {
+   "8": 3,
+   "8b": 2,
+   "6": 2,
+   "16": 1
+  },
+  "time": "any",
+  "gait": "walk",
+  "new": false,
+  "lee": []
+ },
+ {
+  "id": "parchment-wyvern",
+  "name": "遺落字句的羊皮飛龍",
+  "kind": "paper",
+  "level": 3,
+  "frm": 3,
+  "haunts": {
+   "3": 1,
+   "7": 2,
+   "7b": 2,
+   "8": 1,
+   "8b": 2,
+   "6": 1,
+   "15": 1
+  },
+  "time": "day",
+  "gait": "float",
+  "new": false,
+  "lee": [
+   "3"
+  ]
+ },
+ {
+  "id": "gate-gargoyle",
+  "name": "找不到城門的石像鬼",
+  "kind": "stone",
+  "level": 5,
+  "frm": 4,
+  "haunts": {
+   "12": 3,
+   "6": 2,
+   "13": 2,
+   "9c": 2,
+   "14": 1
+  },
+  "time": "night",
+  "gait": "walk",
+  "new": false,
+  "lee": []
+ },
+ {
+  "id": "straw-guard",
+  "name": "不肯卸甲的稻草騎士",
+  "kind": "wild",
+  "level": 5,
+  "frm": 3,
+  "haunts": {
+   "8": 3,
+   "8b": 2,
+   "6": 1,
+   "13": 2
+  },
+  "time": "day",
+  "gait": "walk",
+  "new": false,
+  "lee": []
+ },
+ {
+  "id": "cairn-hound",
+  "name": "守錯山頭的石堆犬",
+  "kind": "stone",
+  "level": 5,
+  "frm": 3,
+  "haunts": {
+   "2": 3,
+   "3": 3,
+   "4": 3,
+   "5": 3,
+   "6": 1
+  },
+  "time": "any",
+  "gait": "walk",
+  "new": false,
+  "lee": []
+ },
+ {
+  "id": "grain-measure",
+  "name": "量不準的石製量麥斗",
+  "kind": "stone",
+  "level": 5,
+  "frm": 5,
+  "haunts": {
+   "8": 2,
+   "6": 3,
+   "14": 1
+  },
+  "time": "any",
+  "gait": "still",
+  "new": false,
+  "lee": []
+ },
+ {
+  "id": "loose-page",
+  "name": "掙斷鎖鏈的魔導書頁",
+  "kind": "paper",
+  "level": 5,
+  "frm": 5,
+  "haunts": {
+   "7": 3,
+   "4": 3,
+   "3": 1
+  },
+  "time": "any",
+  "gait": "float",
+  "new": false,
+  "lee": [
+   "3"
+  ]
+ },
+ {
+  "id": "fog-bell",
+  "name": "敲不響的霧鐘",
+  "kind": "sea",
+  "level": 3,
+  "frm": 3,
+  "haunts": {
+   "15": 3,
+   "11": 2,
+   "12": 3,
+   "10": 2,
+   "8c": 2
+  },
+  "time": "night",
+  "gait": "float",
+  "new": false,
+  "lee": []
+ },
+ {
+  "id": "chest-mimic",
+  "name": "忘了主人的寶箱怪",
+  "kind": "relic",
+  "level": 3,
+  "frm": 3,
+  "haunts": {
+   "14": 3,
+   "7": 2,
+   "8": 1,
+   "9": 2,
+   "7b": 1,
+   "16": 1
+  },
+  "time": "any",
+  "gait": "still",
+  "new": false,
+  "lee": []
+ },
+ {
+  "id": "old-treant",
+  "name": "忘了春天的老樹人",
+  "kind": "wild",
+  "level": 3,
+  "frm": 3,
+  "haunts": {
+   "7": 3,
+   "7b": 3,
+   "4": 3,
+   "9": 2,
+   "5": 1
+  },
+  "time": "any",
+  "gait": "walk",
+  "new": false,
+  "lee": []
+ },
+ {
+  "id": "prow-siren",
+  "name": "唱錯歌的船首塞壬像",
+  "kind": "sea",
+  "level": 5,
+  "frm": 4,
+  "haunts": {
+   "15": 3,
+   "11": 2,
+   "12": 2,
+   "9": 1
+  },
+  "time": "any",
+  "gait": "swim",
+  "new": false,
+  "lee": []
+ },
+ {
+  "id": "hollow-armor",
+  "name": "等不到主人的空盔甲",
+  "kind": "relic",
+  "level": 5,
+  "frm": 5,
+  "haunts": {
+   "13": 3,
+   "8b": 2,
+   "9c": 3,
+   "5": 2,
+   "16": 2
+  },
+  "time": "night",
+  "gait": "walk",
+  "new": false,
+  "lee": []
+ },
+ {
+  "id": "ink-wraith",
+  "name": "不成字的墨漬鬼影",
+  "kind": "paper",
+  "level": 5,
+  "frm": 4,
+  "haunts": {
+   "7": 2,
+   "16": 3,
+   "5": 2,
+   "14": 1
+  },
+  "time": "night",
+  "gait": "float",
+  "new": false,
+  "lee": []
+ },
+ {
+  "id": "net-crab",
+  "name": "解不開結的補網蟹",
+  "kind": "sea",
+  "level": 3,
+  "frm": 3,
+  "haunts": {
+   "11": 3,
+   "8c": 3,
+   "10": 3
+  },
+  "time": "any",
+  "gait": "walk",
+  "new": false,
+  "lee": []
+ },
+ {
+  "id": "bookworm",
+  "name": "吃字的書蠹",
+  "kind": "paper",
+  "level": 5,
+  "frm": 3,
+  "haunts": {
+   "14": 2,
+   "7": 2
+  },
+  "time": "any",
+  "gait": "walk",
+  "new": false,
+  "lee": []
+ },
+ {
+  "id": "lost-courier-horse",
+  "name": "忘記路的信使馬",
+  "kind": "relic",
+  "level": 3,
+  "frm": 3,
+  "haunts": {
+   "7b": 3,
+   "8b": 3,
+   "3": 2,
+   "9c": 2,
+   "5": 2,
+   "4": 2,
+   "16": 2
+  },
+  "time": "day",
+  "gait": "walk",
+  "new": false,
+  "lee": []
+ },
+ {
+  "id": "tankard-imp",
+  "name": "數不清帳的酒杯小妖",
+  "kind": "relic",
+  "level": 3,
+  "frm": 3,
+  "haunts": {
+   "14": 3,
+   "8": 1,
+   "8c": 1
+  },
+  "time": "any",
+  "gait": "walk",
+  "new": false,
+  "lee": []
+ },
+ {
+  "id": "windless-griffin",
+  "name": "找不到風的獅鷲",
+  "kind": "wild",
+  "level": 3,
+  "frm": 3,
+  "haunts": {
+   "3": 3,
+   "2": 2,
+   "12": 2
+  },
+  "time": "day",
+  "gait": "walk",
+  "new": false,
+  "lee": []
+ },
+ {
+  "id": "torn-banner",
+  "name": "沒有軍隊的戰旗",
+  "kind": "relic",
+  "level": 3,
+  "frm": 3,
+  "haunts": {
+   "13": 3,
+   "8b": 1,
+   "3": 1,
+   "16": 3,
+   "9c": 1
+  },
+  "time": "day",
+  "gait": "walk",
+  "new": false,
+  "lee": []
+ },
+ {
+  "id": "barnacle-knight",
+  "name": "潮水裡的藤壺騎士",
+  "kind": "sea",
+  "level": 5,
+  "frm": 5,
+  "haunts": {
+   "11": 3,
+   "12": 3,
+   "10": 2
+  },
+  "time": "night",
+  "gait": "walk",
+  "new": false,
+  "lee": []
+ },
+ {
+  "id": "lamp-moth",
+  "name": "追著舊燈的船燈蛾",
+  "kind": "sea",
+  "level": 4,
+  "frm": 4,
+  "haunts": {
+   "12": 2,
+   "8c": 3,
+   "15": 3
+  },
+  "time": "night",
+  "gait": "float",
+  "new": false,
+  "lee": []
+ },
+ {
+  "id": "decoy-duck",
+  "name": "跟錯隊伍的木頭鴨",
+  "kind": "sea",
+  "level": 3,
+  "frm": 3,
+  "haunts": {
+   "9": 3,
+   "9b": 3,
+   "10": 3,
+   "8": 3,
+   "8b": 2,
+   "7b": 3,
+   "7": 1
+  },
+  "time": "day",
+  "gait": "walk",
+  "new": true,
+  "lee": []
+ },
+ {
+  "id": "weathercock",
+  "name": "每次都指錯的風信雞",
+  "kind": "wild",
+  "level": 3,
+  "frm": 3,
+  "haunts": {
+   "3": 2,
+   "12": 3,
+   "8c": 3,
+   "8": 1,
+   "6": 3
+  },
+  "time": "day",
+  "gait": "walk",
+  "new": true,
+  "lee": []
+ },
+ {
+  "id": "sled-deer",
+  "name": "拉著空雪橇的馴鹿",
+  "kind": "wild",
+  "level": 4,
+  "frm": 4,
+  "haunts": {
+   "5": 3,
+   "6": 2,
+   "1": 3,
+   "2": 1
+  },
+  "time": "day",
+  "gait": "walk",
+  "new": true,
+  "lee": []
+ },
+ {
+  "id": "boundary-stone",
+  "name": "越走越遠的界石",
+  "kind": "stone",
+  "level": 4,
+  "frm": 4,
+  "haunts": {
+   "8b": 3,
+   "9c": 3,
+   "7b": 3,
+   "9": 1
+  },
+  "time": "any",
+  "gait": "walk",
+  "new": true,
+  "lee": []
+ },
+ {
+  "id": "snow-gauge",
+  "name": "被雪蓋過頭的標桿",
+  "kind": "relic",
+  "level": 5,
+  "frm": 5,
+  "haunts": {
+   "1": 3,
+   "2": 3,
+   "5": 2,
+   "6": 1,
+   "4": 2
+  },
+  "time": "any",
+  "gait": "walk",
+  "new": true,
+  "lee": []
+ },
+ {
+  "id": "curl-fern",
+  "name": "不肯展開的捲蕨",
+  "kind": "wild",
+  "level": 3,
+  "frm": 3,
+  "haunts": {
+   "4": 3,
+   "7": 2,
+   "9": 3
+  },
+  "time": "any",
+  "gait": "walk",
+  "new": true,
+  "lee": []
+ },
+ {
+  "id": "lost-punt",
+  "name": "白跑一趟的渡船",
+  "kind": "sea",
+  "level": 5,
+  "frm": 5,
+  "haunts": {
+   "9": 3,
+   "9b": 3,
+   "10": 2
+  },
+  "time": "any",
+  "gait": "swim",
+  "new": true,
+  "lee": []
+ },
+ {
+  "id": "bell-wether",
+  "name": "搖不出聲的繫鈴羊",
+  "kind": "wild",
+  "level": 6,
+  "frm": 6,
+  "haunts": {
+   "3": 3,
+   "2": 2,
+   "6": 1,
+   "8b": 1
+  },
+  "time": "day",
+  "gait": "walk",
+  "new": true,
+  "lee": []
+ },
+ {
+  "id": "stray-chart",
+  "name": "對不上海岸的舊海圖",
+  "kind": "paper",
+  "level": 6,
+  "frm": 6,
+  "haunts": {
+   "15": 3,
+   "8c": 1,
+   "10": 2,
+   "11": 1
+  },
+  "time": "day",
+  "gait": "float",
+  "new": true,
+  "lee": [
+   "8c",
+   "11",
+   "15"
+  ]
+ },
+ {
+  "id": "lone-plough",
+  "name": "不會轉彎的舊犁",
+  "kind": "relic",
+  "level": 6,
+  "frm": 6,
+  "haunts": {
+   "8": 3,
+   "8b": 3,
+   "9c": 1,
+   "7b": 1
+  },
+  "time": "day",
+  "gait": "walk",
+  "new": true,
+  "lee": []
+ },
+ {
+  "id": "cape-watcher",
+  "name": "少數一艘的望海石人",
+  "kind": "stone",
+  "level": 6,
+  "frm": 6,
+  "haunts": {
+   "12": 3,
+   "11": 2,
+   "8c": 2
+  },
+  "time": "any",
+  "gait": "walk",
+  "new": true,
+  "lee": []
+ },
+ {
+  "id": "blank-signpost",
+  "name": "指著空白的路牌",
+  "kind": "relic",
+  "level": 7,
+  "frm": 7,
+  "haunts": {
+   "16": 3,
+   "7b": 2,
+   "8b": 1,
+   "5": 1
+  },
+  "time": "any",
+  "gait": "walk",
+  "new": true,
+  "lee": []
+ },
+ {
+  "id": "still-well",
+  "name": "亂答名字的水井",
+  "kind": "sea",
+  "level": 7,
+  "frm": 7,
+  "haunts": {
+   "8b": 3,
+   "7b": 2,
+   "16": 2,
+   "6": 2
+  },
+  "time": "any",
+  "gait": "still",
+  "new": true,
+  "lee": []
+ },
+ {
+  "id": "loose-paver",
+  "name": "排不回去的鋪路石",
+  "kind": "stone",
+  "level": 7,
+  "frm": 7,
+  "haunts": {
+   "16": 3,
+   "8b": 1,
+   "7b": 2,
+   "9": 2
+  },
+  "time": "any",
+  "gait": "walk",
+  "new": true,
+  "lee": []
+ }
+]

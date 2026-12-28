@@ -3,6 +3,7 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { Pack } from '../src/content/pack.ts';
+import { weatherFaults } from './story-weather.ts';
 import { dimensions } from './webp.ts';
 
 const root = resolve(import.meta.dir, '..');
@@ -85,4 +86,7 @@ if (import.meta.main) {
   // 電子小說的目錄要照整個故事走一遍，最後才排
   writeFileSync(`${root}/src/content/novel.json`, (await import('./novel.ts')).novelIndex());
   writeFileSync(`${root}/src/content/plan.json`, await (await import('./plan.ts')).planText());
+  // 故事寫死的天氣要跟著劇本走：改了劇本、搬了地點，在這裡說
+  const bad = weatherFaults();
+  if (bad.length) { console.error(`故事的天氣對不上：\n${bad.join('\n')}`); process.exitCode = 1; }
 }

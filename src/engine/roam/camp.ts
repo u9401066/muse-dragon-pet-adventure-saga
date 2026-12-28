@@ -15,7 +15,7 @@ export function restAt(at: Pt, towns: readonly Haven[], atSea = false): Rest {
   }
   return best ? { to: 'town', id: best.id } : { to: 'camp', deck: atSea };
 }
-/** 看懂一題、餘燼、請夥伴擋第一擊、沙漏放慢、先找小一點的練、今天先別讓牠們過來 */
+/** 看懂一題、餘燼、請夥伴擋第一擊、沙漏放慢、先找小一點的練、先別讓牠們過來 */
 export type Aid = 'review' | 'ember' | 'ally' | 'slow' | 'small' | 'truce';
 /** 連輸幾場，營火旁多了什麼。都由孩子自己選，不偷偷變簡單。沒有答錯的題就沒有「看懂一題」 */
 export const aids = (streak: number, missed: boolean): Aid[] => [

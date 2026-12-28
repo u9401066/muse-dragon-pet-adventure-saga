@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from 'react';
+import { useLayoutEffect, useRef, useSyncExternalStore } from 'react';
 import { gentleText } from '../../assets/gentle/display.ts';
 /** 走路時上方那一列：現在該做的事、帶路、小地圖、存檔狀態 */
 import { SaveMark } from '../../assets/ui/kit.tsx';
@@ -10,7 +10,7 @@ import { useGauge } from './gauge.ts';
 import { SkyDial } from './SkyDial.tsx';
 import { MiniMap } from './TownMap.tsx';
 import type { Play } from './usePlay.ts';
-import type { Travel } from './world/link.ts';
+import { brow, type Travel } from './world/link.ts';
 
 const SAVING = { saving: '存檔中…', failed: '還沒存好，會自動再試', conflict: '另一份有新的進度', newer: '遊戲更新了，請重新整理' } as const;
 const degree = (v: number) => { const m = Math.round(Math.abs(v) * 60); return `${Math.floor(m / 60)}°${String(m % 60).padStart(2, '0')}′`; };
@@ -22,13 +22,20 @@ export const routeOf = (travel: Travel | null, aims: Aims | null) => (aims ? way
 export function Hud({ play: { shelf, notice, walk, trip, pages, aims } }: { play: Play }) {
   const { book, save, refresh } = shelf, { world, where, zone, near, place, guiding, meter } = walk, { explored, pins } = trip, { turn } = pages;
   const gauged = useGauge(), { travel, fps } = useSyncExternalStore(meter.subscribe, meter.read, meter.read);
+  const bar = useRef<HTMLElement>(null);
+  // 野外的失名者躲在這一列後面時不算看得到，所以要知道它多高
+  useLayoutEffect(() => {
+    const el = bar.current!, tell = () => { brow.height = el.offsetTop + el.offsetHeight; }, watch = new ResizeObserver(tell);
+    tell(); watch.observe(el);
+    return () => watch.disconnect();
+  }, []);
   const { aim, guide, heading, about } = aims ?? {}, way = wayFrom(travel, aims);
   const town = <>{about && <i className={about.side ? 'tag side' : 'tag'}>{about.side ? '委託' : '主線'}</i>}{gentleText(aim?.objective ?? aims?.onward ?? '')}</>;
   const open = <>
     {routeOf(travel, aims) ?? (aims?.ended ? `第${aims.ended.id === 'one' ? '一' : '二'}部走完了，後面的故事還在寫` : '這一帶的墨線都長回來了')}
     {heading && way && <small> 約 {way.km} 公里</small>}</>;
   return (
-    <header className="hud">
+    <header className="hud" ref={bar}>
       <div className="objective">
         <button type="button" className="aim" aria-label="打開任務" onClick={() => turn('tasks')}><span>{where === 'zone' ? town : open}</span></button>
         {where === 'kingdom'
@@ -40,7 +47,7 @@ export function Hud({ play: { shelf, notice, walk, trip, pages, aims } }: { play
       </div>
       {save && where === 'zone' && <MiniMap zone={trip.view(zone)} points={explored.current} pins={pins}
         onTrace={(p) => { explored.current = p; refresh(); }} onOpen={() => turn('town')} />}
-      <SkyDial onTell={notice.tell} />
+      <SkyDial onTell={notice.tell} at={where === 'kingdom' ? walk.at : undefined} />
       <div className="whisper">
         {where === 'kingdom' && travel &&
           <small>北緯 {degree(travel.lat)}　{travel.lon < 0 ? '西' : '東'}經 {degree(travel.lon)}　{travel.terrain}</small>}

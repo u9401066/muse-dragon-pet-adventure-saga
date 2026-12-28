@@ -23,10 +23,17 @@ export function overlaps(o: Edge, a: Pick<Image, 'x' | 'y' | 'depth'>, reach: nu
  */
 export class Sight {
   private actors: { body: Image; echo: Image; reach: number; covered: boolean }[];
-  constructor(scene: Phaser.Scene, party: { hero: Image; guide: Image; dragon: Image }) {
+  constructor(private scene: Phaser.Scene, party: { hero: Image; guide: Image; dragon: Image }) {
     this.actors = [party.hero, party.guide, party.dragon].map((body, i) => ({
       body, echo: scene.add.image(0, 0, body.texture).setVisible(false), reach: i === 2 ? 35 : 16, covered: false,
     }));
+  }
+
+  /** 野外走來走去的失名者也一樣，不會從大樹後面突然鑽出來。回傳的函式在收掉牠時叫 */
+  watch(body: Image, reach: number): () => void {
+    const actor = { body, echo: this.scene.add.image(0, 0, body.texture).setVisible(false), reach, covered: false };
+    this.actors.push(actor);
+    return () => { this.actors = this.actors.filter(a => a !== actor); actor.echo.destroy(); };
   }
 
   check(o: Image) {

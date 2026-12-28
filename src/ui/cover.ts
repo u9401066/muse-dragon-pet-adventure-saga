@@ -1,7 +1,6 @@
 /** 封面：打開一本、開新的一本、回到封面 */
 import { canWarm } from '../../assets/runtime/media.ts';
 import { sun } from '../../assets/map/daylight/sun.ts';
-import { RoadWatch } from '../../assets/battle/encounters/road.ts';
 import { tended } from '../save/actions.ts';
 import { defaultSave, type SaveData } from '../save/types.ts';
 import { sound } from './audio.ts';
@@ -23,7 +22,7 @@ export function coverOf({ shelf, notice, walk, trip, resume, show }: Desk) {
   const open = (slot: number, book: SaveData, fresh: boolean) => {
     const data = tended(book);
     shelf.open(slot, data);
-    walk.road.current = new RoadWatch();
+    walk.reset();
     sun.open(data.settings.reducedMotion);
     walk.walked.current = data.progress.walked.map((p) => [...p]);
     const pos = data.player.mapPos, road = placeOf(pos), stay = zones.find((z) => z.id === pos?.zone);

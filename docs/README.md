@@ -143,6 +143,10 @@
 | [forge.md](forge.md) | 用材料加強裝備 |
 | [item-plan.md](item-plan.md) | 裝備與物品的長期清單 |
 | [bestiary.md](bestiary.md) 🔒 | 失名者圖鑑 |
+| [foe-ecology.md](foe-ecology.md) 🔒 | 0.8.0 野外的失名者：住哪裡、怎麼走過來、怎麼躲、輸了怎樣、局部氣候 |
+| [foe-new14.md](foe-new14.md) 🔒 | 新的 14 種失名者的完整設計（資料：`foe-new14.json`） |
+| [foe-origins.md](foe-origins.md) 🔒 | 現有 38 種的原型、小註和來源（資料：`foe-origins.json`） |
+| [foe-order.md](foe-order.md) 🔒 | 給 Codex 的工作單：69 張圖、資料、開打和轉場 |
 | [play-ideas.md](play-ideas.md) | 玩法提案，以及失敗之後怎麼辦 |
 
 ## 地圖與介面
@@ -161,7 +165,7 @@
 | [map-growth.md](map-growth.md) | 地圖擴大對任務的影響 |
 | [scene-objects.md](scene-objects.md) | 每個場景的人物、物件與觸發（自動產生） |
 | [quest-board.md](quest-board.md) | 任務頁與支線管理 |
-| [sky.md](sky.md) | 日夜、月相與真正的時間 |
+| [sky.md](sky.md) | 日夜、月相、真正的時間與天氣 |
 | [leave.md](leave.md) | 每個出題畫面怎麼先離開；手機返回與 Esc 怎麼退一層 |
 | [trigger.md](trigger.md) | 同一件事只演一次 |
 | [ui-kit.md](ui-kit.md) | 介面元件清單 |

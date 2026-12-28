@@ -15,22 +15,23 @@ import { defaultSave, ENCOUNTER_RATES, PACES, ROOMS, SEA_STEPS, TALK_MODES, TEXT
 const text = z.string().min(1).max(80), point = z.tuple([z.number().finite(), z.number().finite()]);
 const bare = <T extends string>(type: T) => z.object({ type: z.literal(type) });
 /** 前端可以送的動作；roam、work 不在這裡，送來會整批退回 */
-const breath = z.enum(BREATHS);
+const breath = z.enum(BREATHS), yes = z.literal(true).optional();
 const actionSchema = z.discriminatedUnion('type', [
-  z.object({ type: z.literal('answer'), id: text, choice: z.number().int().min(0).max(9), drill: z.literal(true).optional(), strike: z.literal(true).optional() }),
+  z.object({ type: z.literal('answer'), id: text, choice: z.number().int().min(0).max(9), drill: z.literal(true).optional(), strike: z.literal(true).optional(), road: yes, practice: yes }),
   z.object({ type: z.literal('dictate'), id: text, text: z.string().max(80) }),
-  z.object({ type: z.literal('hand'), id: text, text: z.string().max(400), duel: z.boolean().optional() }),
+  z.object({ type: z.literal('hand'), id: text, text: z.string().max(400), duel: z.boolean().optional(), road: yes, practice: yes }),
   z.object({ type: z.literal('autoSkills'), on: z.boolean() }),
   z.object({ type: z.literal('voice'), on: z.boolean() }), z.object({ type: z.literal('encounters'), on: z.boolean(), rate: z.enum(ENCOUNTER_RATES).optional() }), z.object({ type: z.literal('text'), size: z.enum(TEXT_SIZES) }), z.object({ type: z.literal('pace'), pace: z.enum(PACES) }),
   z.object({ type: z.literal('talk'), mode: z.enum(TALK_MODES) }), z.object({ type: z.literal('sea'), step: z.enum(SEA_STEPS) }), z.object({ type: z.literal('overheard'), id: text, version: z.string().max(20) }),
   z.object({ type: z.literal('bookmark'), key: text, mark: z.object({ q: z.number().int().min(0).max(30), y: z.number().int().min(0).max(999) }).nullable() }), z.object({ type: z.literal('subtitle'), mode: z.enum(['zh', 'both', 'en', 'listen']) }),
-  z.object({ type: z.literal('win'), foe: text, road: z.literal(true).optional() }), z.object({ type: z.literal('look'), look: text }),
+  z.object({ type: z.literal('win'), foe: text, road: yes, at: point.optional(), wet: yes, practice: yes }), z.object({ type: z.literal('look'), look: text }),
+  z.object({ type: z.literal('lose'), foe: text, back: z.number().finite().min(0).max(1), road: yes }), z.object({ type: z.literal('ease'), pick: z.enum(['small', 'truce']) }), bare('ember'), bare('kindle'),
   z.object({ type: z.literal('survey'), place: text }),
   z.object({ type: z.literal('story'), chapter: text, beat: z.number().int().min(0).max(99), at: text.nullable(), turns: z.array(text).max(20).optional(), again: z.literal(true).optional() }),
   z.object({ type: z.literal('flag'), flag: text, chapter: text.optional() }),
   z.object({ type: z.literal('track'), quest: text.nullable() }),
   z.object({ type: z.literal('ending'), chapter: text, ending: text }),
-  z.object({ type: z.literal('move'), zone: text, at: point, walked: z.array(point).max(4000).optional(), explored: z.array(point).max(900).optional(), road: z.object({ region: text, x: z.number().finite(), max: z.number().finite().min(0), depths: z.array(z.number().finite().min(0)).length(10) }).optional() }),
+  z.object({ type: z.literal('move'), zone: text, at: point, rest: yes, walked: z.array(point).max(4000).optional(), explored: z.array(point).max(900).optional(), road: z.object({ region: text, x: z.number().finite(), max: z.number().finite().min(0), depths: z.array(z.number().finite().min(0)).length(10) }).optional() }),
   z.object({ type: z.literal('found'), room: z.enum(ROOMS as [RoomSlug, ...RoomSlug[]]) }),
   z.object({ type: z.literal('plant'), zone: text, crop: text }), z.object({ type: z.literal('chore'), zone: text, id: text }), z.object({ type: z.literal('mend'), zone: text, share: z.number().int().min(0).max(9) }), z.object({ type: z.literal('harvest'), zone: text }), z.object({ type: z.literal('give'), zone: text, item: text }),
   z.object({ type: z.literal('grade'), grade: z.union([z.literal(3), z.literal(4), z.literal(5), z.literal(6), z.literal(7)]) }),

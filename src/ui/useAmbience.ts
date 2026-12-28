@@ -21,7 +21,7 @@ export function useAmbience({ walk: { world, where }, save, overlay: o, stand }:
   const quiet = reading || o?.kind === 'dictation' || (o?.kind === 'panel' && o.tab === 'nest') || o?.kind === 'shop';
   // 名字刻成兩排的大對手，換一首更緊的曲子
   const big = o?.kind === 'battle' && [...foeById(o.fight.foe).inscription].length > 8;
-  const tune = big ? 'boss' : o?.kind === 'battle' || o?.kind === 'road' ? 'battle' : quiet ? 'quiet' : where === 'zone' ? 'town' : where === 'title' ? 'roadFull' : 'road';
+  const tune = big ? 'boss' : o?.kind === 'battle' || o?.kind === 'meet' ? 'battle' : quiet ? 'quiet' : where === 'zone' ? 'town' : where === 'title' ? 'roadFull' : 'road';
   useEffect(() => sound.music(tune), [tune]);
 
   const dress = save && where !== 'title' ? { stage: save.dragon.stage, look: save.dragon.look, gear: save.equipment } : null;

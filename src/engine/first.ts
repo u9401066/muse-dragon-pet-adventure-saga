@@ -2,7 +2,7 @@
 import type { SaveData } from '../save/types.ts';
 
 type Won = { progress: Pick<SaveData['progress'], 'restored'>; dragon: Pick<SaveData['dragon'], 'essence'> };
-/** 贏過一場了沒有。找回名字、贏過路上的影子（氣息會熟一點）都算 */
+/** 贏過一場了沒有。找回名字、在野外贏過（氣息會熟一點）都算 */
 export const wonOnce = ({ progress, dragon }: Won): boolean => progress.restored.length > 0 || Object.values(dragon.essence).some((n) => !!n);
 /** 這一場還算不算第一場 */
 export const firstFight = (save: Won): boolean => !wonOnce(save);

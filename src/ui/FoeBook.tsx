@@ -8,8 +8,10 @@ import { gentle } from '../../assets/gentle/mode.ts';
 import { gentleName, gentleText } from '../../assets/gentle/display.ts';
 import { FOES, gentleUrl } from './battle-art.ts';
 import { foes } from './content.ts';
+import { fetched } from './fetched.tsx';
 import { Plate } from './Plate.tsx';
 
+const Origin = fetched(() => import('./FoeOrigin.tsx').then((m) => m.FoeOrigin), '正在找小註…');
 export const metFoes = ({ restored, losses }: Pick<SaveData['progress'], 'restored' | 'losses'>) =>
   foes.flatMap((foe) => { const named = restored.includes(foe.id); return named || losses[foe.id] ? [{ foe, named }] : []; });
 
@@ -27,7 +29,7 @@ export function FoeBook({ progress }: { progress: SaveData['progress'] }) {
       {on && <>
         {(calm || FOES[foe.id]) && <div className="looking short"><Plate key={String(calm)} src={calm ? gentleUrl(foe.id) : FOES[foe.id]![named ? 'restored' : 'blank']} /></div>}
         <p>{text(foe.intro)}</p>
-        {named && <><div style={{display: 'flex', gap: 12, alignItems: 'center'}}><span style={{flexShrink: 0}}><NameSeal size={52} /></span><p>{text(foe.restored)}</p></div>{foe.inscription && <blockquote>{text(foe.inscription)}</blockquote>}</>}
+        {named && <><div style={{display: 'flex', gap: 12, alignItems: 'center'}}><span style={{flexShrink: 0}}><NameSeal size={52} /></span><p>{text(foe.restored)}</p></div>{foe.inscription && <blockquote>{text(foe.inscription)}</blockquote>}<Origin id={foe.id} /></>}
         <p className="soft">牠是{air.wakes}，缺少的是<b style={{ color: air.color }}>{air.name}</b>。</p>
         {clue && <p className="soft">交手時記下的：{text(clue)}</p>}
       </>}</article>; })}

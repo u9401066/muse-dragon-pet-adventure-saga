@@ -178,9 +178,9 @@ test('還沒遇見希爾薇和小龍：狀態頁不提裝備，也不能取名�
   expect([has(page(true)), has(page(false))]).toEqual([[false, false, false], [true, true, true]]);
 });
 test('旁邊有行動按鈕時，旅伴先不說「幫我選一招」', () => {
-  const walk = { where: 'zone', near: null, guiding: false, place: null, beside: null, wayside: null, shadow: null } as const, some = {} as never;
+  const walk = { where: 'zone', near: null, guiding: false, place: null, beside: null, wayside: null, chasing: false, friend: null } as const, some = {} as never;
   expect([handy(walk), handy({ ...walk, near: some }), handy({ ...walk, near: some, guiding: true })]).toEqual([false, true, false]);
-  expect([handy({ ...walk, where: 'kingdom' }), ...(['place', 'beside', 'wayside', 'shadow'] as const).map((k) => handy({ ...walk, where: 'kingdom', [k]: some }))]).toEqual([false, true, true, true, true]);
+  expect([handy({ ...walk, where: 'kingdom' }), ...(['place', 'beside', 'wayside', 'chasing', 'friend'] as const).map((k) => handy({ ...walk, where: 'kingdom', [k]: some }))]).toEqual([false, true, true, true, true, true]);
   const says = (quiet: boolean) => renderToStaticMarkup(h(Status, { save: fresh(), alone: false, heed: { sylvie: true, dragon: false, hungry: false, grow: false }, open: false, quiet, onOpen: () => {}, onTold: () => {} }));
   expect([says(true).includes('幫我選一招'), says(false).includes('幫我選一招')]).toEqual([true, false]);
 });
