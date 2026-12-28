@@ -39,9 +39,32 @@ function junction(p:Pt,hit:Hit,lines:Lines){
 // 格網已有整條測線的流量。只收起同一條谷地的末段，不改計量值或原始格網。
 export function tributaries(lines:ReturnType<typeof inferredStreams>){
   const mapped=new Lines([...courses(realm()),...brooks.map(b=>b.path)]);
+  const incoming=new Map<string,number[]>();
+  lines.forEach(({path},i)=>{
+    const end=path.at(-1)!.join();
+    if(!incoming.has(end))incoming.set(end,[]);
+    incoming.get(end)!.push(i);
+  });
+  const heads=new Set(lines.map(row=>row.path[0]!.join()));
   const reach=2.8; // 測線與格網兩筆的外緣，加上格心取整誤差。
   const distance=(a:Pt,b:Pt)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
-  return lines.map(({path,sink})=>{
+  // 幹流半寬 2.25 格，八溪半寬 1.3 格，再加最細推估線的半格。
+  function bank(path:Pt[],sink:number){
+    const main=mapped.near(...path.at(-1)!,2.25);
+    if(!main || (brooks[main.line-courseNames.length]?.r ?? main.line)!==sink)return path;
+    const margin=main.line<courseNames.length?2.25:1.8;
+    if(main.d>=margin)return path;
+    let i=path.length-1;
+    while(i && mapped.near(...path[i-1]!,margin)?.line===main.line)i--;
+    for(;i<path.length;i++){
+      const p=path[i]!, hit=mapped.near(...p,margin)!;
+      if(!hit.d)continue;
+      const join=junction(p,hit,mapped);
+      if(join)return [...path.slice(0,i+1),join];
+    }
+    return path;
+  }
+  const result=lines.map(({path,sink})=>{
     // 冰斗湖的測線只到岩檻外，格網從同一個出水格接著往下游走。
     if(sink===outlets.冰斗湖出水口 && distance(path[0]!,spill[0]!)<=Math.SQRT1_2){
       const lip=spill.at(-1)!;
@@ -65,27 +88,65 @@ export function tributaries(lines:ReturnType<typeof inferredStreams>){
         return run;
       }
     }
-    // 主河與八溪原先在距河心 1.2 格內收筆，補齊可順流到達的河口。
-    const main=mapped.near(...end,1.2);
-    if(main && main.d && (brooks[main.line-courseNames.length]?.r ?? main.line)===sink){
-      const join=junction(end,main,mapped);
-      if(join)return [...path,join];
-    }
-    return path;
+    return heads.has(end.join()) ? path : bank(path,sink);
   });
+  // 數條支流先在岸上交會，只剩最後一筆接進幹流。僅在每條來水都能各自順坡
+  // 進入同一條河時，才把交會處移到河面上，以免切斷相連的溪段。
+  for(const [i,path] of result.entries()){
+    const line=lines[i]!;
+    if(path.length!==2 || path.at(-1)===line.path.at(-1))continue;
+    const sources=incoming.get(path[0]!.join());
+    if(!sources || sources.some(j=>result[j]!==lines[j]!.path))continue;
+    if(!mapped.near(...path[1]!,.0001) || sources.some(j=>lines[j]!.sink!==line.sink))continue;
+    const joins=sources.map(j=>bank(lines[j]!.path,line.sink));
+    if(joins.some((p,k)=>p===result[sources[k]!]))continue;
+    sources.forEach((j,k)=>{result[j]=joins[k]!;});
+    result[i]=[];
+  }
+  // 兩筆同谷的線可能因格心取整而略微錯開。若上游已接進測線，
+  // 後段全程也在這條測線的筆幅和格心誤差內，就不再重複畫第二筆。
+  for(const [i,path] of result.entries()){
+    if(!path.length)continue;
+    const head=path[0]!, sources=incoming.get(head.join());
+    if(!sources || sources.some(j=>result[j]!.at(-1)===lines[j]!.path.at(-1)))continue;
+    const same=local.near(...head,reach);
+    if(same && outlets[surveyStreams[same.line]!.name]===lines[i]!.sink &&
+       path.every(p=>local.near(...p,reach+Math.SQRT1_2)?.line===same.line))result[i]=[];
+  }
+  // 裁掉重複水線後，如果原本相接的兩段只剩一邊，沿原來的溪線補回接點。
+  // 每輪只會還原格網河段，不會跨谷另接一條直線。
+  let changed=true;
+  while(changed){
+    changed=false;
+    for(const [i,row] of lines.entries()){
+      const head=row.path[0]!, sources=incoming.get(head.join());
+      if(!sources)continue;
+      const visible=result[i]![0]===head;
+      const connected=sources.some(j=>result[j]!.at(-1)===lines[j]!.path.at(-1));
+      if(visible===connected)continue;
+      if(connected)result[i]=row.path;
+      else for(const j of sources)result[j]=lines[j]!.path;
+      changed=true;
+    }
+  }
+  return result;
 }
 
 // 北海谷在 250 公尺格網上有一處淺窪。從測站和窪地出口分別沿已畫的溪段追流，
 // 不連接填窪段、不另外描線，也不把同一條溪的水量算兩次。
-function northSea(lines:ReturnType<typeof inferredStreams>) {
-  const starts=new Map(lines.map(row=>[row.path[0]!.join(),row]));
+function northSea(lines:ReturnType<typeof inferredStreams>,index:Lines,records:typeof lines) {
+  const sea=lines.filter(row=>row.sink===6);
+  const starts=new Map(sea.map(row=>[row.path[0]!.join(),row]));
   const north=new Set<typeof lines[number]>();
-  const above=lines.find(row=>row.path.some(([x,y])=>x===680.5 && y===413.5));
-  if(above)north.add(above);
-  let next=starts.get('674.5,407.5');
-  while(next && !north.has(next)){
-    north.add(next);
-    next=starts.get(next.path.at(-1)!.join());
+  // 格網遇逆坡會斷筆。沿北口、窪地出口和糧道旁三個測站找最近線段，
+  // 各自追到下一處中斷為止，不要求溪流的中間頂點正好在舊格心。
+  for(const [x,y] of [[680.5,413.5],[674.5,407.5],[633.5,407.5]] as const){
+    const hit=index.near(x,y,2);
+    let next=hit && records[hit.line];
+    while(next?.sink===6 && !north.has(next)){
+      north.add(next);
+      next=starts.get(next.path.at(-1)!.join());
+    }
   }
   return north;
 }
@@ -102,7 +163,7 @@ function prepare() {
     const finish=()=>{
       if(run.length>1){
         visible.push(run);records.push(row);
-        strokes[band]+='M'+run.map(([x,y])=>x+' '+y).join('L');
+        strokes[band]+='M'+run.map(([x,y])=>Math.round(x*100)/100+' '+Math.round(y*100)/100).join('L');
       }
       run=[];
     };
@@ -111,7 +172,8 @@ function prepare() {
     }
     finish();
   }
-  return {step:r.mistStep,strokes,records,north:northSea(lines),lines:new Lines(visible),courses:waterPaths(r)};
+  const index=new Lines(visible);
+  return {step:r.mistStep,strokes,records,north:northSea(lines,index,records),lines:index,courses:waterPaths(r)};
 }
 
 // 只在白霧範圍改變時重建水文線。進出城鎮時可沿用同一份。
@@ -152,12 +214,11 @@ export const WaterChart=memo(function WaterChart(){
     <text x="332" y="124" textAnchor="middle" fontSize="50" fontWeight="700" letterSpacing="10" fill="#422712">洛恩水文圖</text>
     <text x="332" y="150" textAnchor="middle" fontSize="18" fill="#422712">深藍為已標河道　淺藍為推估溪流</text>
     <g fill="none" strokeLinejoin="round" strokeLinecap="round">
+      {/* 先畫所有河岸，再畫水面和箭頭。支流匯入時，淺色岸線不會橫斷水口。 */}
+      {courses.map(({d,minor},i)=><path key={i} d={d} stroke="#fff2c7" strokeWidth={minor?4.4:7}/>)}
       {strokes.map((d,i)=><path key={i} d={d} stroke="#267caa" strokeWidth={[1,1.55,2.1][i]} opacity=".78"/>)}
-      {courses.map(({d,marks,minor,survey},i)=><g key={i}>
-        <path d={d} stroke="#fff2c7" strokeWidth={minor?4.4:7} />
-        <path d={d} stroke={survey?'#398cb3':'#005779'} strokeWidth={minor?2.6:4.5} />
-        <path d={marks} stroke="#ffefb2" strokeWidth="1.3" fill={survey?'#28769b':'#003457'}/>
-      </g>)}
+      {courses.map(({d,minor,survey},i)=><path key={i} d={d} stroke={survey?'#398cb3':'#005779'} strokeWidth={minor?2.6:4.5}/>)}
+      {courses.map(({marks,survey},i)=><path key={i} d={marks} stroke="#ffefb2" strokeWidth="1.3" fill={survey?'#28769b':'#003457'}/>)}
     </g>
   </svg>;
 });

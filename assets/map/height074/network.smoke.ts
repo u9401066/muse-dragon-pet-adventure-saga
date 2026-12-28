@@ -49,3 +49,27 @@ test('全境重算的水路可還原，流域包含直接入湖與入海，舊�
   expect(channelAt(world,out[25]!)?.name).toBe('鏡湖出湖河');
   expect(channelAt(world,out[25]!)!.section!.flow).toBeGreaterThan(100);
 },30000);
+
+test('還原後的溪線沿坡下行，校場中央留空，沒有五公里的格網直尺線',()=>{
+  const h=heights().elevation;
+  let rise=0,longest=0,clearance=Infinity;
+  for(const {path} of inferredStreams()){
+    let dx=0,dy=0,length=0;
+    for(let i=1;i<path.length;i++){
+      const [x,y]=path[i-1]!, [u,v]=path[i]!,a=u-x,b=v-y;
+      if(a*dy!==b*dx || a*dx+b*dy<=0)length=0;
+      length+=Math.hypot(a,b);
+      longest=Math.max(longest,length);
+      dx=a;dy=b;
+      let z=h(x,y);
+      for(let j=1;j<=16;j++){
+        const px=x+a*j/16,py=y+b*j/16,next=h(px,py);
+        rise=Math.max(rise,next-z); z=next;
+        clearance=Math.min(clearance,Math.hypot(px-770,py-1100));
+      }
+    }
+  }
+  expect(rise).toBeLessThanOrEqual(.00001);
+  expect(longest*.25).toBeLessThan(5);
+  expect(clearance*.25).toBeGreaterThan(2);
+});

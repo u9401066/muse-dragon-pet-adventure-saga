@@ -1,3 +1,4 @@
+import { townStreams } from '../../../src/engine/landform/townwater.ts';
 import { outletPath } from '../../../src/engine/landform/outlet.ts';
 import { test,expect } from 'bun:test';
 import { drainage, table, tributaryTable, share, lakeEvaporation } from './runoff.ts';
@@ -112,7 +113,9 @@ test('南嶺兩端向低丘延伸，東段留林坡，三燈港與山口仍可�
 test('奉茶橋量上游，石磨溪匯入後才把兩股水相加',()=>{
   const line=realm().rivers.lines[2]!;
   const bridge=crossSection(line,2,[679.36,753.13])!;
-  const downstream=crossSection(line,2,[679.78,754.09])!;
+  const mouth=townStreams.find(s=>s.name==='石磨溪')!.path.at(-1)!;
+  const downstream=crossSection(line,2,mouth)!;
+  expect(crossSection(line,2,[679.78,754.09])!.flow).toBeCloseTo(bridge.flow);
   expect(bridge.flow).toBeGreaterThan(140);
   expect(bridge.flow).toBeLessThan(150);
   expect(downstream.flow-bridge.flow).toBeGreaterThan(59);

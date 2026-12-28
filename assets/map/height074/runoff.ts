@@ -1,3 +1,4 @@
+import { joinParallel } from './parallel.ts';
 import { brooks } from '../../../src/engine/landform/brooks.ts';
 import { alpineLake } from '../../../src/engine/landform/alpine.ts';
 // 離線分水。從海、湖與已知河道回填窪地，再往八鄰格中最陡的下坡排水。
@@ -139,7 +140,9 @@ export function drainage(step = 1, inspect?:(grid:FlowGrid)=>void,saddleDrop=0) 
     if(old<0 || runoff[old]!<runoff[p]!) strongest[down]=p;
   }
 
-  inspect?.({order,w,area,owner,parent,runoff,count,offsets,levels});
+  const grid={order,w,area,owner,parent,runoff,count,offsets,levels};
+  const joins=joinParallel(grid,step,elevation,strongest);
+  inspect?.(grid);
 
   // 從每個匯流口逆追流量最大的來水，標記填窪深度。需挖穿山脊的線留待人工審查。
   const tributaries=gauges.filter(g=>g.area>=100).map(g=>({
@@ -193,7 +196,7 @@ export function drainage(step = 1, inspect?:(grid:FlowGrid)=>void,saddleDrop=0) 
     }
     return rows;
   });
-  return { gauges, stations, land, direct, fork, diverted, transferred, totalWater, directWater, lakeLand, lakeWater, lakeRain, lakeArea, outletVolume, outletLand, tributaries };
+  return { joins, gauges, stations, land, direct, fork, diverted, transferred, totalWater, directWater, lakeLand, lakeWater, lakeRain, lakeArea, outletVolume, outletLand, tributaries };
 }
 
 export function table(rows:ReturnType<typeof drainage>['stations']) {

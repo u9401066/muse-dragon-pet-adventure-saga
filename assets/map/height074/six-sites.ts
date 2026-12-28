@@ -1,3 +1,4 @@
+import { crater, rimRadius } from '../../../src/engine/landform/south.ts';
 // 六處標記使用 1200 × 1680 的王國座標。由格心追到首條已知河道或海岸。
 import { heights } from '../../../src/engine/landform/index.ts';
 import { coastalRelief } from '../../../src/engine/landform/coastal-valleys.ts';
@@ -37,5 +38,41 @@ export function sixSites(grid:FlowGrid,step:number) {
     }
   }
   if(fill>.1)throw Error('修形帶出現窪地 '+worst+' 回填 '+fill+' 公尺');
-  return {outlets,fill,worst};
+  return {outlets,fill,worst,school:schoolDrainage(grid,step)};
+}
+
+// 坑外集水沿外坡排走。坑內兩側的沖溝在南口匯合，操練草場不穿溪。
+// 峰頂格有機會落到稜線另一面，外圍取距坑緣 1.25 公里以上再驗。
+function schoolDrainage(g:FlowGrid,step:number) {
+  const {parent,w,count,area,levels}=g;
+  const [cx,cy]=crater.center;
+  const n=40/step, size=2*n;
+  const points=new Uint8Array(size*size);
+  const offset=(x:number,y:number)=>Math.floor(x/step)+n+size*(Math.floor(y/step)+n);
+  let closest=Infinity,west=false,east=false,exit=false;
+  const h=heights().elevation;
+  for(let j=-n;j<n;j++)for(let i=-n;i<n;i++){
+    const x=(i+.5)*step,y=(j+.5)*step,r=Math.hypot(x,y);
+    const k=(cy/step+j)*w+cx/step+i;
+    const d=r-rimRadius(Math.atan2(y,x));
+    points[offset(x,y)]=d<0?1:d>=5?2:0;
+    if(r<16 && levels[k]!/10-h(cx+x,cy+y)>.11)throw Error('校場內坡積水 '+[x,y]);
+    if(count[k]!*area<12)continue;
+    closest=Math.min(closest,r);
+    if(Math.abs(y)<1 && r<15){if(x<0)west=true;else east=true;}
+    if(y>29 && y<31 && Math.abs(x)<3)exit=true;
+  }
+  for(let j=-n;j<n;j++)for(let i=-n;i<n;i++){
+    if(points[i+n+size*(j+n)]!==2)continue;
+    let k=(cy/step+j)*w+cx/step+i;
+    for(let steps=0;steps<points.length;steps++){
+      if(k===parent[k])break;
+      k=parent[k]!;
+      const x=(k%w+.5)*step-cx,y=(Math.floor(k/w)+.5)*step-cy;
+      if(Math.max(Math.abs(x),Math.abs(y))>=40)break;
+      if(points[offset(x,y)]===1)throw Error('外側水路越過坑緣 '+[i,j]);
+    }
+  }
+  if(closest<8 || !west || !east || !exit)throw Error('校場排水路線改變');
+  return {clearanceKm:closest*Math.sqrt(area)/step,west,east,exit};
 }

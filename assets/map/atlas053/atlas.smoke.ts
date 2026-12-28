@@ -41,8 +41,8 @@ test('道路、橋、站點、河湖與高程抽樣仍與最近重繪的底圖�
   expect(hashes).toMatchInlineSnapshot(`
     {
       "road": "ba3e7fe66133c8e89e290de343ecd4ab52e863f2625a4f8879d9c1ad2f28f2b7",
-      "terrain": "5724730e6770dabb3efcd9e9327155a211a97e22b040c8f62d8d652598ddd694",
-      "water": "05b74011b28a19e31c380c647c96d896a34eff0bfdc6d75a9309f1c4cb184548",
+      "terrain": "8a5b3134961ea062fd96f7ca094880a96417c15eea93e56e74cced9472b65f7d",
+      "water": "90f6316061cdadf2aab33fb8a8435530ecf1cadfcf9eb06660ace9f077131ff3",
     }
   `);
 });

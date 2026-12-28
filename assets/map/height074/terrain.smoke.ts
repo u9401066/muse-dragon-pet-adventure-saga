@@ -91,7 +91,13 @@ test('南部山稜與三燈港之間留海岸平地，東南古坑有較低的�
   expect(elevation(590,1105)).toBeLessThan(100);
   const {center:[cx,cy],radius:r}=crater;
   expect(r*2*.25).toBeCloseTo(15);
-  expect(elevation(cx,cy)).toBeLessThan(100);
+  const field=elevation(cx,cy);
+  expect(field).toBeCloseTo(101.07,2);
+  for(const side of [-10,10]){
+    const rise=field-elevation(cx+side,cy);
+    expect(rise).toBeGreaterThan(1);
+    expect(rise).toBeLessThan(3);
+  }
   expect(elevation(cx,cy+r)).toBeLessThan(200);
   expect(elevation(cx,cy-r)).toBeGreaterThan(500);
   expect(elevation(cx+r,cy)).toBeGreaterThan(500);

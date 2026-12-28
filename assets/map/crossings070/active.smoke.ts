@@ -2,9 +2,14 @@
 import { expect, test } from 'bun:test';
 import { routes, world } from '../roads074/audit/routes.ts';
 import { waterIndex, scan } from '../roads074/audit/water.ts';
-import { SCALE as S, paceOf, type Pt } from '../../../src/engine/realm.ts';
+import { Lines, SCALE as S, paceOf, type Pt } from '../../../src/engine/realm.ts';
 import { sites } from '../../../src/content/crossings.ts';
-import { tributaries } from '../../../src/engine/landform/tributaries.ts';
+import { tributaries, surveyStreams } from '../../../src/engine/landform/tributaries.ts';
+import { heights } from '../../../src/engine/landform/index.ts';
+import { northValley } from '../../../src/engine/landform/north.ts';
+import { lakeValley } from '../../../src/engine/landform/basins.ts';
+import { villageCreek, smallArch, raft } from '../../../src/engine/landform/cape-journey.ts';
+import { spill } from '../../../src/engine/landform/alpine.ts';
 import { feeders, inCreek } from '../../../src/engine/landform/streams.ts';
 import { roadPages, roadTraces } from '../../../src/ui/realm.ts';
 import { onBridge, spans, walking } from './bridges.ts';
@@ -81,4 +86,42 @@ test('風切山溪空車旁按沿路走，繞過溪頭回到同岸大道',()=>{
     }
     expect(world.verge(x,y)).toBeLessThan(0);
   }
+});
+
+test('八條測線每五公尺驗坡，寬谷溪心在谷底內轉彎，山腳橋與量河點不移位',()=>{
+  const h=heights().elevation;
+  const axes:Record<string,Pt[]>={'北倉出海谷':northValley,'南嶺東谷':lakeValley,'第二村溪':villageCreek,'冰斗湖出水口':spill};
+  for(const {name,path} of surveyStreams){
+    const axis=axes[name], valley=axis && new Lines([axis]);
+    if(axis){
+      expect(path[0]).toEqual(axis[0]);
+      expect(path.at(-1)).toEqual(axis.at(-1));
+    }
+    if(name==='第二村溪'){
+      expect(path).toContain(smallArch);
+      expect(path).toContain(raft);
+    }
+    let z=h(...path[0]!),prior=0,run=0;
+    for(let i=1;i<path.length;i++){
+      const [x,y]=path[i-1]!,[u,v]=path[i]!,dx=u-x,dy=v-y,len=Math.hypot(dx,dy);
+      const angle=Math.atan2(dy,dx), change=Math.cos(angle-prior);
+      if(len===0)throw Error(name+' 有重複點');
+      if(valley){
+        if(i>1)expect(change).toBeGreaterThan(Math.cos(Math.PI/6));
+        run=(change>1-1e-10?run:0)+len;
+        expect(run*.25,name+' 共線長度（公里）').toBeLessThan(2.5);
+      }
+      prior=angle;
+      const n=Math.ceil(len*50);
+      for(let j=1;j<=n;j++){
+        const a=x+dx*j/n,b=y+dy*j/n,next=h(a,b);
+        if(next>z+1e-5)throw Error(name+' 逆坡 '+[a,b]);
+        if(valley && !valley.near(a,b,2))throw Error(name+' 偏離原谷軸超過五百公尺 '+[a,b]);
+        z=next;
+      }
+    }
+  }
+  const bridge=spans(world).find(b=>b.gate.id==='ridge-ford')!;
+  expect(bridge.x/S).toBeCloseTo(355.750474,4);
+  expect(bridge.y/S).toBeCloseTo(1053.700614,4);
 });

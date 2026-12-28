@@ -7,6 +7,12 @@ import { watercourses, wind } from './wind.ts';
 const crater = bands(8, 1.3);
 crater.add([[770,1112],[770,1130],[770,1170],[770,1224]], t => 95*(1-t));
 
+// 南口舊槽原有 650 公尺寬的平底。兩側崩積扇把溪心先推向西、再推回東岸，
+// 出谷後接西南自然低地。只下切谷底，進出缺口時收淺，不抬高校場與通道。
+const notch=bands(1.85,0);
+notch.add([[770,1112],[769.8,1119],[769.42,1126],[769.52,1132],[770.32,1140],
+  [770.56,1144],[770.22,1148],[769.54,1155],[768.5,1163]],t=>2.2*Math.min(1,t*5,(1-t)*5));
+
 // 南嶺與東支之間的低地。西南鞍部往湖東台地逐漸降低。
 export const lakeValley: Pt[] = [[475,1015],[464,1029],[443,1047],[419,1061],[405,1076],[384,1073],[361,1057],[342,1045]];
 const valley = bands(15, 1.4);
@@ -37,11 +43,16 @@ function oldBed(y: number) {
 }
 
 export function basins(x: number, y: number, z: number) {
+  // 沖積扇中段略高，讓匯水沿操練地兩側山腳走。以整地後的高度為準。
+  if (x>756 && x<784 && y>1079 && y<1119) {
+    const side=(x-770.3)/11, along=(y-1099)/17;
+    z+=3.1*Math.max(0,1-side*side-along*along)**2;
+  }
   if (x > 850 && x < 925 && y > 885 && y < 1275) {
     const w = old.carve(x,y,0);
     if (w) z = Math.max(floor.carve(x,y,0), z + w * (1-modern.carve(x,y,0)) * (oldBed(y)-z));
   } else if (x > 761 && x < 779 && y > 1104 && y < 1233) {
-    z = Math.min(z, crater.carve(x,y,z));
+    z = Math.min(z, crater.carve(x,y,z)) - notch.carve(x,y,0);
   } else if (x > 326 && x < 491 && y > 999 && y < 1092) {
     z = Math.min(z, valley.carve(x,y,z));
   } else if (x > 372 && x < 423 && y > 617 && y < 647) {

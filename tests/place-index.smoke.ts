@@ -106,7 +106,7 @@ test('新存檔不顯示未讀見聞與橋名，退霧後的索引不能帶回�
     expect(ring.keyword).toContain('隕石坑');
     const section=profileOf(ring)!;
     expect(section.km).toBe(22);
-    expect(section.marked.z).toBeCloseTo(98);
+    expect(section.marked.z).toBeCloseTo(101.07,2);
     for(const side of [-1,1]) expect(section.points.some(p=>p.z>500 && (p.at[0]-school[0])*side>0)).toBeTrue();
     expect(html).not.toContain('火山');
     expect(html.match(/<img /g)).toHaveLength(1);
