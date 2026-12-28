@@ -38,7 +38,7 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 
 **9. 每夾說明一段就好：** 這是什麼、誰在用、怎麼重做。
 
-**交件前跑：** `bun run content`、`bun test ./tests/architecture.smoke.ts`、`bun run precommit`。
+**交件前跑：** `bun run content`，然後提交。測試由提交檢查跑一次就好，不必先手動跑；沒有裝上提交檢查的環境才改跑 `bun run precommit`。
 
 架構檢查會自動擋下第一條與「遊戲引用 `assets/ref/`」。其餘靠收件時看。
 

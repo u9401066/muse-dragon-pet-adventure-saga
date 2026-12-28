@@ -27,8 +27,9 @@ test('換裝預覽不改存檔，提醒詛咒、套裝門檻和不限時', () =>
   expect(JSON.stringify(s)).toEqual(original);
 });
 
-test('旅伴頁的第一劍與實際出劍相同，合擊也計入劍技', () => {
+test('旅伴頁的第一劍、合擊與龍息，和戰鬥裡真的打出來的相同；等級進度不超出這一級', () => {
   const s = defaultSave('旅人', 3);
+  s.sylvie = { ...s.sylvie, battleXp: 80 * 9, level: 4 }; s.dragon.xp = 500; s.progress.subjects.math.mastery = 40;
   for (const g of wear) {
     if (g.perk.kind !== 'slash') continue;
     s.equipment[g.slot] = g.id;
@@ -39,6 +40,8 @@ test('旅伴頁的第一劍與實際出劍相同，合擊也計入劍技', () =>
       expect(answer(d, true, { difficulty }, { period: 3, power: 10 }, 0).dealt).toBe(stats.slash[difficulty].now);
     }
     expect(cast({ ...d, difficulty: 2, stars: 5 }, 'combo').dealt).toBe(stats.combo.now);
+    expect(cast({ ...newDuel(9999, team), stars: 5 }, 'breath').dealt).toBe(stats.breaths.find((b) => b.id === 'fire')!.power.now);
+    for (const x of [stats.sylvie, stats.dragon]) { expect(x.have).toBeGreaterThanOrEqual(0); expect(x.have).toBeLessThan(x.want); }
     s.equipment[g.slot] = null;
   }
 });

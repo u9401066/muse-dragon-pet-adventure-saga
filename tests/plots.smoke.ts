@@ -7,8 +7,6 @@ import { defaultSave, type SaveData } from '../src/save/types.ts';
 import { viewOf } from '../src/ui/aims.ts';
 import { content, crops, homeZone, itemById, plots, quests, traceFiles, zones } from '../src/ui/content.ts';
 import '../src/ui/packs-all.ts';
-import { checkPlaces, loadWorld } from '../scripts/check-quests.ts';
-import { touched } from '../scripts/scope.ts';
 
 const now = new Date('2026-12-27T04:00:00Z');
 const does = (s: SaveData, a: Parameters<typeof apply>[1]) => apply(s, a, now, content);
@@ -44,18 +42,16 @@ describe('種一塊地', () => {
     expect(crops.filter((c) => !plots.some((p) => p.crops.includes(c.id)) || itemById(cropItem(c.id))?.kind !== 'food')).toEqual([]);
     expect(new Set(plots.map((p) => p.zone)).size).toBe(plots.length);
   });
-  test('擺在每個地方都不擋路、不擋門，也不和任務或痕跡搶位子', () => {
-    const world = loadWorld(), met = defaultSave().progress;
+  // 擋不擋路、擋不擋門，任務總檢查（check-quests.smoke.ts）把小田一起擺上去走
+  test('不和任務或痕跡搶位子，而且真的擺得出來', () => {
+    const met = defaultSave().progress;
     // 自己家那塊地，遇見小龍以後才看得到
     met.story[homeZone.story] = { beat: homeZone.beats.length, at: null, ending: 'e', turns: [] };
     for (const p of plots) {
-      const z = world.zones.find((e) => e.id === p.zone)!, others = [...z.objects, ...quests.filter((q) => q.zone === z.id).flatMap((q) => q.adds ?? []), ...(traceFiles.find((t) => t.zone === z.id)?.traces ?? []).filter((t) => t.at)].filter((o) => !('room' in o && o.room));
+      const z = zones.find((e) => e.id === p.zone)!, others = [...z.objects, ...quests.filter((q) => q.zone === z.id).flatMap((q) => q.adds ?? []), ...(traceFiles.find((t) => t.zone === z.id)?.traces ?? []).filter((t) => t.at)].filter((o) => !('room' in o && o.room));
       expect([p.zone, others.filter((o) => { const [w, h] = o.size ?? [1, 1], [c, r] = o.at!; return p.at[0] >= c && p.at[0] < c + w && p.at[1] >= r && p.at[1] < r + h; }).map((o) => o.id)]).toEqual([p.zone, []]);
-      const mine = viewOf(zones.find((e) => e.id === p.zone)!, met).objects.find((o) => o.id === PLOT);
+      const mine = viewOf(z, met).objects.find((o) => o.id === PLOT);
       expect([p.zone, mine?.at]).toEqual([p.zone, p.at]);
-      z.objects.push(mine!);
     }
-    // 沒有地的地方由任務總檢查去看，這裡不重走
-    expect(checkPlaces(world, (id) => touched(id) && plots.some((p) => p.zone === id)).problems.map((p) => `${p.where}：${p.what}`)).toEqual([]);
-  }, 60_000);
+  });
 });

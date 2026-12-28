@@ -70,6 +70,8 @@ function stages(zone: Zone): { objects: ZoneObject[]; single: boolean }[] {
     return out;
   });
 }
+/** 還沒蓋以前的路程。排草地上的房子時，同一張地圖要比好幾十次 */
+const walks = new WeakMap<Zone, Map<string, Int32Array>>();
 /**
  * 蓋了房子以後多走太遠的地方：從起點和每個出口到每一件東西，還有同一個任務前後兩個目標之間，都不可以多走超過一成。
  * 本來走得到的草地也不可以被圍起來。每一種進度各量一次，支線擺出來的東西也會擋路。
@@ -84,11 +86,14 @@ export function detours(bare: Zone, built: Zone): string[] {
   };
   const ends = [['起點', [bare.spawn]] as [string, Cell[]], ...(bare.exits ?? []).map((e): [string, Cell[]] => [`出口 ${e.at.join()}`, [e.at]])];
   const hops = [bare.beats, ...quests.filter((q) => q.zone === bare.id).map((q) => q.beats)].flatMap((beats) => beats.slice(1).map((b, i) => [beats[i]!.object, b.object] as const));
-  for (const { objects, single } of stages(bare)) {
+  const past = walks.get(bare) ?? new Map<string, Int32Array>();
+  walks.set(bare, past);
+  for (const [stage, { objects, single }] of stages(bare).entries()) {
     const heavy = objects.filter(solid), [old, now] = walls.map((wall) => { const b = wall.slice(); for (const o of heavy) for (let y = 0; y < (o.size?.[1] ?? 1); y++) for (let x = 0; x < (o.size?.[0] ?? 1); x++) b[(o.at[1] + y) * w + o.at[0] + x] = 1; return b; }) as [Uint8Array, Uint8Array];
     const sides = new Map(objects.map((o) => [o.id, [o.at, ...standTiles(o)].filter(inBounds)])), near = (steps: Int32Array, to: readonly Cell[]) => Math.min(...to.map(([c, r]) => steps[r * w + c]!).filter((n) => n >= 0));
     const compare = (name: string, from: readonly Cell[], goals: Iterable<[string, readonly Cell[]]>) => {
-      const was = flood(old, from), is = flood(now, from);
+      const key = `${stage}|${name}`, was = past.get(key) ?? flood(old, from), is = flood(now, from);
+      past.set(key, was);
       for (const [id, to] of goals) { const a = near(was, to), b = near(is, to); if (b > a * 1.1) out.add(`${name} → ${id}：${a} 格變成 ${b === Infinity ? '走不到' : b}`); }
       return [was, is] as const;
     };

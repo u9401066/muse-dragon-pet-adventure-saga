@@ -401,6 +401,10 @@ src/content/
 - **增量判定**：`scripts/precommit-test.ts` 依 staged 路徑對照模組邊界
   （engine/dragon/questions/save/ui/content），只跑受影響模組的測試；
   共用型別/schema 變更才擴大到相依模組，文件變更不跑測試。
+- **通過紀錄**：提交檢查通過就在 `.git/precommit-passed` 記一行（`scripts/passed.ts`）。
+  合併與出版前靠它判斷哪些已經查過，不必重跑；沒有紀錄就照跑。
+- **出版前**：`scripts/doctor.ts` 每次都做成品檢查，測試只跑上次出版到現在改到、
+  又沒有通過紀錄的；`--all` 才跑全部，主人開口才用。
 - **測試種類**：只有 smoke test（關鍵路徑跑通：開局、答題、存檔讀寫、
   龍巢 action、題庫載入）與 edge case test（存檔損毀/遷移、需求值
   0/100 邊界、題庫格式錯誤、訪客越權、位置查詢失敗、離線）。

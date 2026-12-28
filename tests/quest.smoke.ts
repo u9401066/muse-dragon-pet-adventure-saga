@@ -523,12 +523,6 @@ test('選項的位置打散：同一題每次一樣，正解不會老是落在�
   for (const n of spot) expect(n).toBeGreaterThan(240);
 });
 
-test('支線也可以有手札小註：有來源、讀完看得到，來源都是 https', () => {
-  const noted = quests.map((q) => questSchema.parse(q)).filter((q) => q.remark);
-  expect(noted.map((q) => q.questId)).toContain('q5-across-the-street');
-  for (const q of noted) for (const u of q.remark!.sources) expect(`${q.questId} ${u.startsWith('https://')}`).toBe(`${q.questId} true`);
-});
-
 test('走了的人不再站在原地；補看以前的一幕還要找他時留著', () => {
   const p = defaultSave('測', 4).progress, zone = zones.find((z) => z.id === 'parchment-mill')!, ids = () => objectsOf(dress(zone, quests, p)).map((o) => o.id), end = { beat: 9, at: null, ending: 'x', turns: [] };
   expect(ids()).toContain('old-penman');

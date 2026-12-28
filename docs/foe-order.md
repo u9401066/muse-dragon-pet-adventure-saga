@@ -168,7 +168,7 @@
 
 照 `docs/codex-tasks.md` 的交件規則，另外：
 
-- 跑 `bun run content`、`bun test ./tests/architecture.smoke.ts`、`bun run precommit`。
+- 跑 `bun run content`，然後提交。測試由提交檢查跑一次就好，不必先手動跑；沒有裝上提交檢查的環境才改跑 `bun run precommit`。
 - 用 `bun run web` 量首載，寫明是網站版。這一包**不能讓首載變大**。
 - 附對照頁：三個姿勢疊在一起看腳底有沒有對齊；走路圖縮到 40 像素各一排。
 - 交班寫清楚動到哪些檔，有沒有動到存檔、地圖座標、路網。

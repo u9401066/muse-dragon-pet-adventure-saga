@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 把 dist/web 放上 gh-pages 分支（docs/packs.md「網站版」）。先執行 bun run web。
-#   bun run publish-web                        出版
+#   bun run publish-web                        出版（讀不出上次從哪個提交出版時會停；查清楚以後用 PUBLISHED=<提交> 告訴它）
 #   bun run publish-web rollback [gh-pages 的提交]   整站退回上一版，先讀 docs/rollback.md
 # 只在原來的紀錄後面加一筆，不改寫歷史，也不強制推送；圖檔與 main 相同，repo 不會跟著變大。
 # REMOTE 可以換成本機的假遠端，用來演練。
@@ -80,7 +80,13 @@ head=$(git rev-parse HEAD); packed=$(sed -n 's/.*"commit": "\([0-9a-f]*\)".*/\1/
 [ "$packed" = "$head" ] || stop "dist/web 是從 ${packed:0:8} 打包的，現在是 ${head:0:8}。先執行 bun run web"
 grep -q '"dirty": false' dist/web/release.json || stop 'dist/web 打包時還有沒提交的改動。先執行 bun run web'
 # 有一定要修的就不出版（docs/audit-assets.md）
-env -u GIT_INDEX_FILE bun run doctor || stop '先修好「一定要修」的，再出版'
+# 測試只跑上次出版到現在改到的，所以把上次的提交告訴它。空的只代表真的第一次出版；出版過卻讀不出來就停，不可以當成沒有要測的
+last=''
+if [ -n "$parent" ]; then
+  last=${PUBLISHED:-$(source_of "$parent")}
+  [ -n "$last" ] || stop "一定要修：讀不出上次是從哪個提交出版的，算不出要測哪些。上次的標題是「$(git log -1 --format=%s "$parent")」，應該要有「（來自 提交代號）」。查出是哪個提交，再執行 PUBLISHED=<提交> bun run publish-web"
+fi
+env -u GIT_INDEX_FILE PUBLISHED="$last" bun run doctor || stop '先修好「一定要修」的，再出版'
 if [ -n "$parent" ]; then
   # 和最近三次出版比：孩子的書可能停在任何一次裡
   past=$(for c in $(git rev-list -3 "$parent"); do source_of "$c"; done | awk 'NF && !seen[$0]++')
