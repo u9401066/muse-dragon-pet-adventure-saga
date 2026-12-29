@@ -76,288 +76,296 @@ import trace43 from '../../assets/map/traces/cloth-strips.webp';
 import trace44 from '../../assets/map/traces/coin-bowl.webp';
 import trace45 from '../../assets/map/traces/cork-line.webp';
 import trace46 from '../../assets/map/traces/cough-sheet.webp';
-import trace47 from '../../assets/map/traces/crate-bowl.webp';
-import trace48 from '../../assets/map/traces/crawl-crab.webp';
-import trace49 from '../../assets/map/traces/crumb-mouse.webp';
-import trace50 from '../../assets/map/traces/crumbs-sill.webp';
-import trace51 from '../../assets/map/traces/crust-dish.webp';
-import trace52 from '../../assets/map/traces/crutch.webp';
-import trace53 from '../../assets/map/traces/cup-flower.webp';
-import trace54 from '../../assets/map/traces/cup-stack.webp';
-import trace55 from '../../assets/map/traces/dandelion-bare.webp';
-import trace56 from '../../assets/map/traces/dandelion.webp';
-import trace57 from '../../assets/map/traces/deck-potato-1.webp';
-import trace58 from '../../assets/map/traces/deck-potato-2.webp';
-import trace59 from '../../assets/map/traces/deck-potato-3.webp';
-import trace60 from '../../assets/map/traces/dipped-candles.webp';
-import trace61 from '../../assets/map/traces/donkey-clinic.webp';
-import trace62 from '../../assets/map/traces/double-bow-boat.webp';
-import trace63 from '../../assets/map/traces/drag-marks.webp';
-import trace64 from '../../assets/map/traces/dragon-cushion.webp';
-import trace65 from '../../assets/map/traces/dragon-rolls.webp';
-import trace66 from '../../assets/map/traces/ducks-afloat.webp';
-import trace67 from '../../assets/map/traces/duty-box.webp';
-import trace68 from '../../assets/map/traces/dyed-yarn.webp';
-import trace69 from '../../assets/map/traces/ear-cap.webp';
-import trace70 from '../../assets/map/traces/edge-bell.webp';
-import trace71 from '../../assets/map/traces/egg-barrel.webp';
-import trace72 from '../../assets/map/traces/eggshell.webp';
-import trace73 from '../../assets/map/traces/empty-lodge.webp';
-import trace74 from '../../assets/map/traces/evening-bench.webp';
-import trace75 from '../../assets/map/traces/faceless-knight.webp';
-import trace76 from '../../assets/map/traces/feather-pole-hats.webp';
-import trace77 from '../../assets/map/traces/ferry-picture.webp';
-import trace78 from '../../assets/map/traces/filled-hole.webp';
-import trace79 from '../../assets/map/traces/fire-ring.webp';
-import trace80 from '../../assets/map/traces/flower-pots.webp';
-import trace81 from '../../assets/map/traces/flower-sill.webp';
-import trace82 from '../../assets/map/traces/fog-bottle.webp';
-import trace83 from '../../assets/map/traces/foot-prints-line.webp';
-import trace84 from '../../assets/map/traces/fourth-rule.webp';
-import trace85 from '../../assets/map/traces/framed-replies.webp';
-import trace86 from '../../assets/map/traces/glove-flower.webp';
-import trace87 from '../../assets/map/traces/gloves-nail-single.webp';
-import trace88 from '../../assets/map/traces/gloves-nail.webp';
-import trace89 from '../../assets/map/traces/goat-on-table.webp';
-import trace90 from '../../assets/map/traces/goose-ferry.webp';
-import trace91 from '../../assets/map/traces/green-cape.webp';
-import trace92 from '../../assets/map/traces/green-thread.webp';
-import trace93 from '../../assets/map/traces/gull-chicks.webp';
-import trace94 from '../../assets/map/traces/gull-eggs.webp';
-import trace95 from '../../assets/map/traces/gull-hop.webp';
-import trace96 from '../../assets/map/traces/half-door-horse.webp';
-import trace97 from '../../assets/map/traces/half-feather-hat.webp';
-import trace98 from '../../assets/map/traces/hanging-lantern-iron.webp';
-import trace99 from '../../assets/map/traces/happy-mackerel.webp';
-import trace100 from '../../assets/map/traces/hat-branch.webp';
-import trace101 from '../../assets/map/traces/hat-hooks.webp';
-import trace102 from '../../assets/map/traces/hat-on-thorn.webp';
-import trace103 from '../../assets/map/traces/hen-nest.webp';
-import trace104 from '../../assets/map/traces/hen-on-eggs.webp';
-import trace105 from '../../assets/map/traces/hoist-lamp.webp';
-import trace106 from '../../assets/map/traces/hoof-flowers.webp';
-import trace107 from '../../assets/map/traces/horn-spoons.webp';
-import trace108 from '../../assets/map/traces/ink-bottles.webp';
-import trace109 from '../../assets/map/traces/ink-flowers.webp';
-import trace110 from '../../assets/map/traces/inn-signs-blank.webp';
-import trace111 from '../../assets/map/traces/inn-signs.webp';
-import trace112 from '../../assets/map/traces/iron-face.webp';
-import trace113 from '../../assets/map/traces/iron-pot-drum.webp';
-import trace114 from '../../assets/map/traces/iron-pot.webp';
-import trace115 from '../../assets/map/traces/jar-open.webp';
-import trace116 from '../../assets/map/traces/jar-red-yarn.webp';
-import trace117 from '../../assets/map/traces/kettles-row.webp';
-import trace118 from '../../assets/map/traces/key-and-hat.webp';
-import trace119 from '../../assets/map/traces/key-board.webp';
-import trace120 from '../../assets/map/traces/kneel-board.webp';
-import trace121 from '../../assets/map/traces/knots-stone.webp';
-import trace122 from '../../assets/map/traces/ladder-step.webp';
-import trace123 from '../../assets/map/traces/lamp-height.webp';
-import trace124 from '../../assets/map/traces/lamp-rest.webp';
-import trace125 from '../../assets/map/traces/lamp-rings.webp';
-import trace126 from '../../assets/map/traces/laundry-line.webp';
-import trace127 from '../../assets/map/traces/letter-planks.webp';
-import trace128 from '../../assets/map/traces/little-moths.webp';
-import trace129 from '../../assets/map/traces/luffa-1.webp';
-import trace130 from '../../assets/map/traces/luffa-2.webp';
-import trace131 from '../../assets/map/traces/luffa-3.webp';
-import trace132 from '../../assets/map/traces/magpie-one.webp';
-import trace133 from '../../assets/map/traces/magpie-twigs.webp';
-import trace134 from '../../assets/map/traces/magpie-two.webp';
-import trace135 from '../../assets/map/traces/map-carved.webp';
-import trace136 from '../../assets/map/traces/map-chalk.webp';
-import trace137 from '../../assets/map/traces/map-on-chest.webp';
-import trace138 from '../../assets/map/traces/market-stall.webp';
-import trace139 from '../../assets/map/traces/melon-flower.webp';
-import trace140 from '../../assets/map/traces/melon-fruit.webp';
-import trace141 from '../../assets/map/traces/melon-seedling.webp';
-import trace142 from '../../assets/map/traces/milepost-gift.webp';
-import trace143 from '../../assets/map/traces/mill-post-notches.webp';
-import trace144 from '../../assets/map/traces/mittens-nail.webp';
-import trace145 from '../../assets/map/traces/name-roll.webp';
-import trace146 from '../../assets/map/traces/narrow-prints.webp';
-import trace147 from '../../assets/map/traces/net-hammock.webp';
-import trace148 from '../../assets/map/traces/nightcap.webp';
-import trace149 from '../../assets/map/traces/note-line.webp';
-import trace150 from '../../assets/map/traces/note-pouch.webp';
-import trace151 from '../../assets/map/traces/oar-rest.webp';
-import trace152 from '../../assets/map/traces/old-cart-track.webp';
-import trace153 from '../../assets/map/traces/old-hoist.webp';
-import trace154 from '../../assets/map/traces/old-shaft.webp';
-import trace155 from '../../assets/map/traces/onion-strings.webp';
-import trace156 from '../../assets/map/traces/open-doors.webp';
-import trace157 from '../../assets/map/traces/open-notebook.webp';
-import trace158 from '../../assets/map/traces/padded-pole.webp';
-import trace159 from '../../assets/map/traces/paper-pinned.webp';
-import trace160 from '../../assets/map/traces/paper-wings.webp';
-import trace161 from '../../assets/map/traces/paper-wyverns.webp';
-import trace162 from '../../assets/map/traces/patch-blanket.webp';
-import trace163 from '../../assets/map/traces/patch-curtain.webp';
-import trace164 from '../../assets/map/traces/patched-net.webp';
-import trace165 from '../../assets/map/traces/path-bent.webp';
-import trace166 from '../../assets/map/traces/path-narrow.webp';
-import trace167 from '../../assets/map/traces/path-wide.webp';
-import trace168 from '../../assets/map/traces/paw-card.webp';
-import trace169 from '../../assets/map/traces/pea-barrel-1.webp';
-import trace170 from '../../assets/map/traces/pea-barrel-2.webp';
-import trace171 from '../../assets/map/traces/pea-barrel-3.webp';
-import trace172 from '../../assets/map/traces/pear-blanket.webp';
-import trace173 from '../../assets/map/traces/pear-old.webp';
-import trace174 from '../../assets/map/traces/pear-peel.webp';
-import trace175 from '../../assets/map/traces/pear-sprout.webp';
-import trace176 from '../../assets/map/traces/pear-strings.webp';
-import trace177 from '../../assets/map/traces/pear-tub-quilt.webp';
-import trace178 from '../../assets/map/traces/pear-tub.webp';
-import trace179 from '../../assets/map/traces/pear-twig.webp';
-import trace180 from '../../assets/map/traces/pen-by-cover.webp';
-import trace181 from '../../assets/map/traces/pie-slice.webp';
-import trace182 from '../../assets/map/traces/pillows-rail.webp';
-import trace183 from '../../assets/map/traces/pinwheels.webp';
-import trace184 from '../../assets/map/traces/plank-table.webp';
-import trace185 from '../../assets/map/traces/plot-0.webp';
-import trace186 from '../../assets/map/traces/plot-1.webp';
-import trace187 from '../../assets/map/traces/plot-2.webp';
-import trace188 from '../../assets/map/traces/plot-3.webp';
-import trace189 from '../../assets/map/traces/plot-bean-sprout-1.webp';
-import trace190 from '../../assets/map/traces/plot-bean-sprout-2.webp';
-import trace191 from '../../assets/map/traces/plot-bean-sprout-3.webp';
-import trace192 from '../../assets/map/traces/plot-cabbage-1.webp';
-import trace193 from '../../assets/map/traces/plot-cabbage-2.webp';
-import trace194 from '../../assets/map/traces/plot-cabbage-3.webp';
-import trace195 from '../../assets/map/traces/plot-loofah-1.webp';
-import trace196 from '../../assets/map/traces/plot-loofah-2.webp';
-import trace197 from '../../assets/map/traces/plot-loofah-3.webp';
-import trace198 from '../../assets/map/traces/plot-millet-1.webp';
-import trace199 from '../../assets/map/traces/plot-millet-2.webp';
-import trace200 from '../../assets/map/traces/plot-millet-3.webp';
-import trace201 from '../../assets/map/traces/plot-mint-1.webp';
-import trace202 from '../../assets/map/traces/plot-mint-2.webp';
-import trace203 from '../../assets/map/traces/plot-mint-3.webp';
-import trace204 from '../../assets/map/traces/plot-peanut-1.webp';
-import trace205 from '../../assets/map/traces/plot-peanut-2.webp';
-import trace206 from '../../assets/map/traces/plot-peanut-3.webp';
-import trace207 from '../../assets/map/traces/plot-potato-1.webp';
-import trace208 from '../../assets/map/traces/plot-potato-2.webp';
-import trace209 from '../../assets/map/traces/plot-potato-3.webp';
-import trace210 from '../../assets/map/traces/plot-pumpkin-1.webp';
-import trace211 from '../../assets/map/traces/plot-pumpkin-2.webp';
-import trace212 from '../../assets/map/traces/plot-pumpkin-3.webp';
-import trace213 from '../../assets/map/traces/plot-radish-1.webp';
-import trace214 from '../../assets/map/traces/plot-radish-2.webp';
-import trace215 from '../../assets/map/traces/plot-radish-3.webp';
-import trace216 from '../../assets/map/traces/plot-scallion-1.webp';
-import trace217 from '../../assets/map/traces/plot-scallion-2.webp';
-import trace218 from '../../assets/map/traces/plot-scallion-3.webp';
-import trace219 from '../../assets/map/traces/plot-strawberry-1.webp';
-import trace220 from '../../assets/map/traces/plot-strawberry-2.webp';
-import trace221 from '../../assets/map/traces/plot-strawberry-3.webp';
-import trace222 from '../../assets/map/traces/plot-sunflower-1.webp';
-import trace223 from '../../assets/map/traces/plot-sunflower-2.webp';
-import trace224 from '../../assets/map/traces/plot-sunflower-3.webp';
-import trace225 from '../../assets/map/traces/plot-sweet-potato-1.webp';
-import trace226 from '../../assets/map/traces/plot-sweet-potato-2.webp';
-import trace227 from '../../assets/map/traces/plot-sweet-potato-3.webp';
-import trace228 from '../../assets/map/traces/plot-tomato-1.webp';
-import trace229 from '../../assets/map/traces/plot-tomato-2.webp';
-import trace230 from '../../assets/map/traces/plot-tomato-3.webp';
-import trace231 from '../../assets/map/traces/plot-water-spinach-1.webp';
-import trace232 from '../../assets/map/traces/plot-water-spinach-2.webp';
-import trace233 from '../../assets/map/traces/plot-water-spinach-3.webp';
-import trace234 from '../../assets/map/traces/plot-wheat-1.webp';
-import trace235 from '../../assets/map/traces/plot-wheat-2.webp';
-import trace236 from '../../assets/map/traces/plot-wheat-3.webp';
-import trace237 from '../../assets/map/traces/poem-box.webp';
-import trace238 from '../../assets/map/traces/post-stone-horse.webp';
-import trace239 from '../../assets/map/traces/potato-cup.webp';
-import trace240 from '../../assets/map/traces/potato-cuttings.webp';
-import trace241 from '../../assets/map/traces/potato-vine.webp';
-import trace242 from '../../assets/map/traces/price-pegs.webp';
-import trace243 from '../../assets/map/traces/puddle-prints.webp';
-import trace244 from '../../assets/map/traces/question-jar.webp';
-import trace245 from '../../assets/map/traces/queue-goose.webp';
-import trace246 from '../../assets/map/traces/quiet-sheet.webp';
-import trace247 from '../../assets/map/traces/rabbit-gate.webp';
-import trace248 from '../../assets/map/traces/red-buoys.webp';
-import trace249 from '../../assets/map/traces/rice-cake-wall.webp';
-import trace250 from '../../assets/map/traces/roasted-apples.webp';
-import trace251 from '../../assets/map/traces/robin-stake.webp';
-import trace252 from '../../assets/map/traces/rock-flower.webp';
-import trace253 from '../../assets/map/traces/rope-knot.webp';
-import trace254 from '../../assets/map/traces/rope-mat.webp';
-import trace255 from '../../assets/map/traces/rope-ring.webp';
-import trace256 from '../../assets/map/traces/scale-hung.webp';
-import trace257 from '../../assets/map/traces/shark-bread.webp';
-import trace258 from '../../assets/map/traces/sheets-in-frame.webp';
-import trace259 from '../../assets/map/traces/shell-game.webp';
-import trace260 from '../../assets/map/traces/shoe-rack.webp';
-import trace261 from '../../assets/map/traces/shoe-row.webp';
-import trace262 from '../../assets/map/traces/shout-line.webp';
-import trace263 from '../../assets/map/traces/six-stones.webp';
-import trace264 from '../../assets/map/traces/small-bell-board.webp';
-import trace265 from '../../assets/map/traces/small-broom-flowers.webp';
-import trace266 from '../../assets/map/traces/smithy-wooden-horse.webp';
-import trace267 from '../../assets/map/traces/smoke-stool.webp';
-import trace268 from '../../assets/map/traces/snow-bricks.webp';
-import trace269 from '../../assets/map/traces/snow-house.webp';
-import trace270 from '../../assets/map/traces/snow-ring.webp';
-import trace271 from '../../assets/map/traces/snow-well.webp';
-import trace272 from '../../assets/map/traces/snowdrop-bloom.webp';
-import trace273 from '../../assets/map/traces/snowdrop-bud.webp';
-import trace274 from '../../assets/map/traces/snowdrop-tip.webp';
-import trace275 from '../../assets/map/traces/snowmen-line.webp';
-import trace276 from '../../assets/map/traces/soup-mark.webp';
-import trace277 from '../../assets/map/traces/sour-apples.webp';
-import trace278 from '../../assets/map/traces/sparrow-bath.webp';
-import trace279 from '../../assets/map/traces/spoil-heap.webp';
-import trace280 from '../../assets/map/traces/sprout-cup.webp';
-import trace281 from '../../assets/map/traces/staff-rack.webp';
-import trace282 from '../../assets/map/traces/stake-row.webp';
-import trace283 from '../../assets/map/traces/step-board.webp';
-import trace284 from '../../assets/map/traces/stone-chime.webp';
-import trace285 from '../../assets/map/traces/stone-path.webp';
-import trace286 from '../../assets/map/traces/stone-ring-lock.webp';
-import trace287 from '../../assets/map/traces/stone-sun.webp';
-import trace288 from '../../assets/map/traces/stool-blanket.webp';
-import trace289 from '../../assets/map/traces/stool-bowl.webp';
-import trace290 from '../../assets/map/traces/stool.webp';
-import trace291 from '../../assets/map/traces/stools-teapot.webp';
-import trace292 from '../../assets/map/traces/stove-cat.webp';
-import trace293 from '../../assets/map/traces/straw-bales.webp';
-import trace294 from '../../assets/map/traces/strawberry-basket.webp';
-import trace295 from '../../assets/map/traces/swallow-chicks.webp';
-import trace296 from '../../assets/map/traces/swallow-dye-1.webp';
-import trace297 from '../../assets/map/traces/swallow-dye-2.webp';
-import trace298 from '../../assets/map/traces/swallow-mud.webp';
-import trace299 from '../../assets/map/traces/swallow-nest.webp';
-import trace300 from '../../assets/map/traces/swallow-row.webp';
-import trace301 from '../../assets/map/traces/sword-hung.webp';
-import trace302 from '../../assets/map/traces/tag-line.webp';
-import trace303 from '../../assets/map/traces/thread-tails.webp';
-import trace304 from '../../assets/map/traces/three-spoons.webp';
-import trace305 from '../../assets/map/traces/thunder-chick.webp';
-import trace306 from '../../assets/map/traces/tiny-boats.webp';
-import trace307 from '../../assets/map/traces/toy-dragon.webp';
-import trace308 from '../../assets/map/traces/trim-grass.webp';
-import trace309 from '../../assets/map/traces/two-cups.webp';
-import trace310 from '../../assets/map/traces/two-maps-window.webp';
-import trace311 from '../../assets/map/traces/two-pots.webp';
-import trace312 from '../../assets/map/traces/two-ribbons.webp';
-import trace313 from '../../assets/map/traces/two-sticks.webp';
-import trace314 from '../../assets/map/traces/two-way-sign.webp';
-import trace315 from '../../assets/map/traces/warm-bowl.webp';
-import trace316 from '../../assets/map/traces/waving-figure.webp';
-import trace317 from '../../assets/map/traces/well-new-rope.webp';
-import trace318 from '../../assets/map/traces/wheat-ankle.webp';
-import trace319 from '../../assets/map/traces/wheat-door.webp';
-import trace320 from '../../assets/map/traces/wheat-seed.webp';
-import trace321 from '../../assets/map/traces/wheat-short.webp';
-import trace322 from '../../assets/map/traces/wheat-six.webp';
-import trace323 from '../../assets/map/traces/white-sheet.webp';
-import trace324 from '../../assets/map/traces/whose-turn.webp';
-import trace325 from '../../assets/map/traces/window-hat.webp';
-import trace326 from '../../assets/map/traces/word-stone.webp';
-import trace327 from '../../assets/map/traces/wyvern-asleep.webp';
-import trace328 from '../../assets/map/traces/yellow-dog.webp';
+import trace47 from '../../assets/map/traces/covered-tea.webp';
+import trace48 from '../../assets/map/traces/crate-bowl.webp';
+import trace49 from '../../assets/map/traces/crawl-crab.webp';
+import trace50 from '../../assets/map/traces/crumb-mouse.webp';
+import trace51 from '../../assets/map/traces/crumbs-sill.webp';
+import trace52 from '../../assets/map/traces/crust-dish.webp';
+import trace53 from '../../assets/map/traces/crutch.webp';
+import trace54 from '../../assets/map/traces/cup-flower.webp';
+import trace55 from '../../assets/map/traces/cup-stack.webp';
+import trace56 from '../../assets/map/traces/dandelion-bare.webp';
+import trace57 from '../../assets/map/traces/dandelion.webp';
+import trace58 from '../../assets/map/traces/deck-potato-1.webp';
+import trace59 from '../../assets/map/traces/deck-potato-2.webp';
+import trace60 from '../../assets/map/traces/deck-potato-3.webp';
+import trace61 from '../../assets/map/traces/dipped-candles.webp';
+import trace62 from '../../assets/map/traces/donkey-clinic.webp';
+import trace63 from '../../assets/map/traces/double-bow-boat.webp';
+import trace64 from '../../assets/map/traces/drag-marks.webp';
+import trace65 from '../../assets/map/traces/dragon-cushion.webp';
+import trace66 from '../../assets/map/traces/dragon-rolls.webp';
+import trace67 from '../../assets/map/traces/ducks-afloat.webp';
+import trace68 from '../../assets/map/traces/duty-box.webp';
+import trace69 from '../../assets/map/traces/dyed-yarn.webp';
+import trace70 from '../../assets/map/traces/ear-cap.webp';
+import trace71 from '../../assets/map/traces/edge-bell.webp';
+import trace72 from '../../assets/map/traces/egg-barrel.webp';
+import trace73 from '../../assets/map/traces/eggshell.webp';
+import trace74 from '../../assets/map/traces/empty-lodge.webp';
+import trace75 from '../../assets/map/traces/evening-bench.webp';
+import trace76 from '../../assets/map/traces/faceless-knight.webp';
+import trace77 from '../../assets/map/traces/feather-pole-hats.webp';
+import trace78 from '../../assets/map/traces/ferry-picture.webp';
+import trace79 from '../../assets/map/traces/filled-hole.webp';
+import trace80 from '../../assets/map/traces/fire-ring.webp';
+import trace81 from '../../assets/map/traces/flower-pots.webp';
+import trace82 from '../../assets/map/traces/flower-sill.webp';
+import trace83 from '../../assets/map/traces/fog-bottle.webp';
+import trace84 from '../../assets/map/traces/foot-prints-line.webp';
+import trace85 from '../../assets/map/traces/four-seeds.webp';
+import trace86 from '../../assets/map/traces/fourth-rule.webp';
+import trace87 from '../../assets/map/traces/framed-replies.webp';
+import trace88 from '../../assets/map/traces/glove-flower.webp';
+import trace89 from '../../assets/map/traces/gloves-nail-single.webp';
+import trace90 from '../../assets/map/traces/gloves-nail.webp';
+import trace91 from '../../assets/map/traces/goat-on-table.webp';
+import trace92 from '../../assets/map/traces/goose-ferry.webp';
+import trace93 from '../../assets/map/traces/green-cape.webp';
+import trace94 from '../../assets/map/traces/green-thread.webp';
+import trace95 from '../../assets/map/traces/gull-chicks.webp';
+import trace96 from '../../assets/map/traces/gull-eggs.webp';
+import trace97 from '../../assets/map/traces/gull-hop.webp';
+import trace98 from '../../assets/map/traces/half-door-horse.webp';
+import trace99 from '../../assets/map/traces/half-feather-hat.webp';
+import trace100 from '../../assets/map/traces/hanging-lantern-iron.webp';
+import trace101 from '../../assets/map/traces/happy-mackerel.webp';
+import trace102 from '../../assets/map/traces/hat-branch.webp';
+import trace103 from '../../assets/map/traces/hat-hooks.webp';
+import trace104 from '../../assets/map/traces/hat-on-thorn.webp';
+import trace105 from '../../assets/map/traces/hen-nest.webp';
+import trace106 from '../../assets/map/traces/hen-on-eggs.webp';
+import trace107 from '../../assets/map/traces/hoist-lamp.webp';
+import trace108 from '../../assets/map/traces/hoof-flowers.webp';
+import trace109 from '../../assets/map/traces/horn-spoons.webp';
+import trace110 from '../../assets/map/traces/ink-bottles.webp';
+import trace111 from '../../assets/map/traces/ink-flowers.webp';
+import trace112 from '../../assets/map/traces/inn-signs-blank.webp';
+import trace113 from '../../assets/map/traces/inn-signs.webp';
+import trace114 from '../../assets/map/traces/iron-face.webp';
+import trace115 from '../../assets/map/traces/iron-pot-drum.webp';
+import trace116 from '../../assets/map/traces/iron-pot.webp';
+import trace117 from '../../assets/map/traces/jar-open.webp';
+import trace118 from '../../assets/map/traces/jar-red-yarn.webp';
+import trace119 from '../../assets/map/traces/joanna-sprout.webp';
+import trace120 from '../../assets/map/traces/kettles-row.webp';
+import trace121 from '../../assets/map/traces/key-and-hat.webp';
+import trace122 from '../../assets/map/traces/key-board.webp';
+import trace123 from '../../assets/map/traces/kneel-board.webp';
+import trace124 from '../../assets/map/traces/knots-stone.webp';
+import trace125 from '../../assets/map/traces/ladder-step.webp';
+import trace126 from '../../assets/map/traces/lamp-height.webp';
+import trace127 from '../../assets/map/traces/lamp-rest.webp';
+import trace128 from '../../assets/map/traces/lamp-rings.webp';
+import trace129 from '../../assets/map/traces/laundry-line.webp';
+import trace130 from '../../assets/map/traces/letter-planks.webp';
+import trace131 from '../../assets/map/traces/little-moths.webp';
+import trace132 from '../../assets/map/traces/luffa-1.webp';
+import trace133 from '../../assets/map/traces/luffa-2.webp';
+import trace134 from '../../assets/map/traces/luffa-3.webp';
+import trace135 from '../../assets/map/traces/luo-letter.webp';
+import trace136 from '../../assets/map/traces/magpie-one.webp';
+import trace137 from '../../assets/map/traces/magpie-twigs.webp';
+import trace138 from '../../assets/map/traces/magpie-two.webp';
+import trace139 from '../../assets/map/traces/map-carved.webp';
+import trace140 from '../../assets/map/traces/map-chalk.webp';
+import trace141 from '../../assets/map/traces/map-on-chest.webp';
+import trace142 from '../../assets/map/traces/market-stall.webp';
+import trace143 from '../../assets/map/traces/melon-flower.webp';
+import trace144 from '../../assets/map/traces/melon-fruit.webp';
+import trace145 from '../../assets/map/traces/melon-seedling.webp';
+import trace146 from '../../assets/map/traces/milepost-gift.webp';
+import trace147 from '../../assets/map/traces/mill-post-notches.webp';
+import trace148 from '../../assets/map/traces/mittens-nail.webp';
+import trace149 from '../../assets/map/traces/name-roll.webp';
+import trace150 from '../../assets/map/traces/narrow-prints.webp';
+import trace151 from '../../assets/map/traces/net-hammock.webp';
+import trace152 from '../../assets/map/traces/nightcap.webp';
+import trace153 from '../../assets/map/traces/note-line.webp';
+import trace154 from '../../assets/map/traces/note-pouch.webp';
+import trace155 from '../../assets/map/traces/oar-rest.webp';
+import trace156 from '../../assets/map/traces/old-cart-track.webp';
+import trace157 from '../../assets/map/traces/old-hoist.webp';
+import trace158 from '../../assets/map/traces/old-shaft.webp';
+import trace159 from '../../assets/map/traces/onion-strings.webp';
+import trace160 from '../../assets/map/traces/open-doors.webp';
+import trace161 from '../../assets/map/traces/open-notebook.webp';
+import trace162 from '../../assets/map/traces/padded-pole.webp';
+import trace163 from '../../assets/map/traces/paper-pinned.webp';
+import trace164 from '../../assets/map/traces/paper-wings.webp';
+import trace165 from '../../assets/map/traces/paper-wyverns.webp';
+import trace166 from '../../assets/map/traces/patch-blanket.webp';
+import trace167 from '../../assets/map/traces/patch-curtain.webp';
+import trace168 from '../../assets/map/traces/patched-net.webp';
+import trace169 from '../../assets/map/traces/path-bent.webp';
+import trace170 from '../../assets/map/traces/path-narrow.webp';
+import trace171 from '../../assets/map/traces/path-wide.webp';
+import trace172 from '../../assets/map/traces/paw-card.webp';
+import trace173 from '../../assets/map/traces/pea-barrel-1.webp';
+import trace174 from '../../assets/map/traces/pea-barrel-2.webp';
+import trace175 from '../../assets/map/traces/pea-barrel-3.webp';
+import trace176 from '../../assets/map/traces/pear-blanket.webp';
+import trace177 from '../../assets/map/traces/pear-old.webp';
+import trace178 from '../../assets/map/traces/pear-peel.webp';
+import trace179 from '../../assets/map/traces/pear-sprout.webp';
+import trace180 from '../../assets/map/traces/pear-strings.webp';
+import trace181 from '../../assets/map/traces/pear-tub-quilt.webp';
+import trace182 from '../../assets/map/traces/pear-tub.webp';
+import trace183 from '../../assets/map/traces/pear-twig.webp';
+import trace184 from '../../assets/map/traces/pen-by-cover.webp';
+import trace185 from '../../assets/map/traces/pie-slice.webp';
+import trace186 from '../../assets/map/traces/pillows-rail.webp';
+import trace187 from '../../assets/map/traces/pinwheels.webp';
+import trace188 from '../../assets/map/traces/plank-table.webp';
+import trace189 from '../../assets/map/traces/plot-0.webp';
+import trace190 from '../../assets/map/traces/plot-1.webp';
+import trace191 from '../../assets/map/traces/plot-2.webp';
+import trace192 from '../../assets/map/traces/plot-3.webp';
+import trace193 from '../../assets/map/traces/plot-bean-sprout-1.webp';
+import trace194 from '../../assets/map/traces/plot-bean-sprout-2.webp';
+import trace195 from '../../assets/map/traces/plot-bean-sprout-3.webp';
+import trace196 from '../../assets/map/traces/plot-cabbage-1.webp';
+import trace197 from '../../assets/map/traces/plot-cabbage-2.webp';
+import trace198 from '../../assets/map/traces/plot-cabbage-3.webp';
+import trace199 from '../../assets/map/traces/plot-loofah-1.webp';
+import trace200 from '../../assets/map/traces/plot-loofah-2.webp';
+import trace201 from '../../assets/map/traces/plot-loofah-3.webp';
+import trace202 from '../../assets/map/traces/plot-millet-1.webp';
+import trace203 from '../../assets/map/traces/plot-millet-2.webp';
+import trace204 from '../../assets/map/traces/plot-millet-3.webp';
+import trace205 from '../../assets/map/traces/plot-mint-1.webp';
+import trace206 from '../../assets/map/traces/plot-mint-2.webp';
+import trace207 from '../../assets/map/traces/plot-mint-3.webp';
+import trace208 from '../../assets/map/traces/plot-peanut-1.webp';
+import trace209 from '../../assets/map/traces/plot-peanut-2.webp';
+import trace210 from '../../assets/map/traces/plot-peanut-3.webp';
+import trace211 from '../../assets/map/traces/plot-potato-1.webp';
+import trace212 from '../../assets/map/traces/plot-potato-2.webp';
+import trace213 from '../../assets/map/traces/plot-potato-3.webp';
+import trace214 from '../../assets/map/traces/plot-pumpkin-1.webp';
+import trace215 from '../../assets/map/traces/plot-pumpkin-2.webp';
+import trace216 from '../../assets/map/traces/plot-pumpkin-3.webp';
+import trace217 from '../../assets/map/traces/plot-radish-1.webp';
+import trace218 from '../../assets/map/traces/plot-radish-2.webp';
+import trace219 from '../../assets/map/traces/plot-radish-3.webp';
+import trace220 from '../../assets/map/traces/plot-scallion-1.webp';
+import trace221 from '../../assets/map/traces/plot-scallion-2.webp';
+import trace222 from '../../assets/map/traces/plot-scallion-3.webp';
+import trace223 from '../../assets/map/traces/plot-strawberry-1.webp';
+import trace224 from '../../assets/map/traces/plot-strawberry-2.webp';
+import trace225 from '../../assets/map/traces/plot-strawberry-3.webp';
+import trace226 from '../../assets/map/traces/plot-sunflower-1.webp';
+import trace227 from '../../assets/map/traces/plot-sunflower-2.webp';
+import trace228 from '../../assets/map/traces/plot-sunflower-3.webp';
+import trace229 from '../../assets/map/traces/plot-sweet-potato-1.webp';
+import trace230 from '../../assets/map/traces/plot-sweet-potato-2.webp';
+import trace231 from '../../assets/map/traces/plot-sweet-potato-3.webp';
+import trace232 from '../../assets/map/traces/plot-tomato-1.webp';
+import trace233 from '../../assets/map/traces/plot-tomato-2.webp';
+import trace234 from '../../assets/map/traces/plot-tomato-3.webp';
+import trace235 from '../../assets/map/traces/plot-water-spinach-1.webp';
+import trace236 from '../../assets/map/traces/plot-water-spinach-2.webp';
+import trace237 from '../../assets/map/traces/plot-water-spinach-3.webp';
+import trace238 from '../../assets/map/traces/plot-wheat-1.webp';
+import trace239 from '../../assets/map/traces/plot-wheat-2.webp';
+import trace240 from '../../assets/map/traces/plot-wheat-3.webp';
+import trace241 from '../../assets/map/traces/poem-box.webp';
+import trace242 from '../../assets/map/traces/post-stone-horse.webp';
+import trace243 from '../../assets/map/traces/potato-cup.webp';
+import trace244 from '../../assets/map/traces/potato-cuttings.webp';
+import trace245 from '../../assets/map/traces/potato-vine.webp';
+import trace246 from '../../assets/map/traces/price-pegs.webp';
+import trace247 from '../../assets/map/traces/puddle-prints.webp';
+import trace248 from '../../assets/map/traces/question-jar.webp';
+import trace249 from '../../assets/map/traces/queue-goose.webp';
+import trace250 from '../../assets/map/traces/quiet-sheet.webp';
+import trace251 from '../../assets/map/traces/rabbit-gate.webp';
+import trace252 from '../../assets/map/traces/red-buoys.webp';
+import trace253 from '../../assets/map/traces/rice-cake-wall.webp';
+import trace254 from '../../assets/map/traces/roasted-apples.webp';
+import trace255 from '../../assets/map/traces/robin-stake.webp';
+import trace256 from '../../assets/map/traces/rock-flower.webp';
+import trace257 from '../../assets/map/traces/rope-knot.webp';
+import trace258 from '../../assets/map/traces/rope-mat.webp';
+import trace259 from '../../assets/map/traces/rope-ring.webp';
+import trace260 from '../../assets/map/traces/scale-hung.webp';
+import trace261 from '../../assets/map/traces/shark-bread.webp';
+import trace262 from '../../assets/map/traces/sheets-in-frame.webp';
+import trace263 from '../../assets/map/traces/shell-game.webp';
+import trace264 from '../../assets/map/traces/shoe-rack.webp';
+import trace265 from '../../assets/map/traces/shoe-rails.webp';
+import trace266 from '../../assets/map/traces/shoe-row.webp';
+import trace267 from '../../assets/map/traces/shout-line.webp';
+import trace268 from '../../assets/map/traces/six-stones.webp';
+import trace269 from '../../assets/map/traces/small-bell-board.webp';
+import trace270 from '../../assets/map/traces/small-broom-flowers.webp';
+import trace271 from '../../assets/map/traces/smithy-wooden-horse.webp';
+import trace272 from '../../assets/map/traces/smoke-stool.webp';
+import trace273 from '../../assets/map/traces/snow-bricks.webp';
+import trace274 from '../../assets/map/traces/snow-house.webp';
+import trace275 from '../../assets/map/traces/snow-ring.webp';
+import trace276 from '../../assets/map/traces/snow-well.webp';
+import trace277 from '../../assets/map/traces/snowdrop-bloom.webp';
+import trace278 from '../../assets/map/traces/snowdrop-bud.webp';
+import trace279 from '../../assets/map/traces/snowdrop-tip.webp';
+import trace280 from '../../assets/map/traces/snowmen-line.webp';
+import trace281 from '../../assets/map/traces/soup-mark.webp';
+import trace282 from '../../assets/map/traces/sour-apples.webp';
+import trace283 from '../../assets/map/traces/sparrow-bath.webp';
+import trace284 from '../../assets/map/traces/spoil-heap.webp';
+import trace285 from '../../assets/map/traces/sprout-cup.webp';
+import trace286 from '../../assets/map/traces/staff-rack.webp';
+import trace287 from '../../assets/map/traces/stake-row.webp';
+import trace288 from '../../assets/map/traces/step-board.webp';
+import trace289 from '../../assets/map/traces/stone-chime.webp';
+import trace290 from '../../assets/map/traces/stone-path.webp';
+import trace291 from '../../assets/map/traces/stone-ring-lock.webp';
+import trace292 from '../../assets/map/traces/stone-sun.webp';
+import trace293 from '../../assets/map/traces/stool-blanket.webp';
+import trace294 from '../../assets/map/traces/stool-bowl.webp';
+import trace295 from '../../assets/map/traces/stool.webp';
+import trace296 from '../../assets/map/traces/stools-teapot.webp';
+import trace297 from '../../assets/map/traces/stove-cat.webp';
+import trace298 from '../../assets/map/traces/straw-bales.webp';
+import trace299 from '../../assets/map/traces/strawberry-basket.webp';
+import trace300 from '../../assets/map/traces/swallow-chicks.webp';
+import trace301 from '../../assets/map/traces/swallow-dye-1.webp';
+import trace302 from '../../assets/map/traces/swallow-dye-2.webp';
+import trace303 from '../../assets/map/traces/swallow-mud.webp';
+import trace304 from '../../assets/map/traces/swallow-nest.webp';
+import trace305 from '../../assets/map/traces/swallow-row.webp';
+import trace306 from '../../assets/map/traces/sword-hung.webp';
+import trace307 from '../../assets/map/traces/tag-line.webp';
+import trace308 from '../../assets/map/traces/thread-tails.webp';
+import trace309 from '../../assets/map/traces/three-spoons.webp';
+import trace310 from '../../assets/map/traces/thunder-chick.webp';
+import trace311 from '../../assets/map/traces/tiny-boats.webp';
+import trace312 from '../../assets/map/traces/todays-milk.webp';
+import trace313 from '../../assets/map/traces/toy-dragon.webp';
+import trace314 from '../../assets/map/traces/trim-grass.webp';
+import trace315 from '../../assets/map/traces/two-cups.webp';
+import trace316 from '../../assets/map/traces/two-lids.webp';
+import trace317 from '../../assets/map/traces/two-maps-window.webp';
+import trace318 from '../../assets/map/traces/two-pots.webp';
+import trace319 from '../../assets/map/traces/two-ribbons.webp';
+import trace320 from '../../assets/map/traces/two-sticks.webp';
+import trace321 from '../../assets/map/traces/two-way-sign.webp';
+import trace322 from '../../assets/map/traces/waiting-bowl.webp';
+import trace323 from '../../assets/map/traces/warm-bowl.webp';
+import trace324 from '../../assets/map/traces/waving-figure.webp';
+import trace325 from '../../assets/map/traces/well-new-rope.webp';
+import trace326 from '../../assets/map/traces/wheat-ankle.webp';
+import trace327 from '../../assets/map/traces/wheat-door.webp';
+import trace328 from '../../assets/map/traces/wheat-seed.webp';
+import trace329 from '../../assets/map/traces/wheat-short.webp';
+import trace330 from '../../assets/map/traces/wheat-six.webp';
+import trace331 from '../../assets/map/traces/white-sheet.webp';
+import trace332 from '../../assets/map/traces/whose-turn.webp';
+import trace333 from '../../assets/map/traces/window-hat.webp';
+import trace334 from '../../assets/map/traces/word-stone.webp';
+import trace335 from '../../assets/map/traces/wyvern-asleep.webp';
+import trace336 from '../../assets/map/traces/yellow-dog.webp';
 import road0 from '../../assets/ref/expedition/mine.webp';
 import road1 from '../../assets/ref/expedition/r1-01.webp';
 import road2 from '../../assets/ref/expedition/r1-02.webp';
@@ -5248,728 +5256,753 @@ import npc74 from '../../assets/map/npc-bigg.webp';
 import npc75 from '../../assets/map/npc-bill-back.webp';
 import npc76 from '../../assets/map/npc-bill-side.webp';
 import npc77 from '../../assets/map/npc-bill.webp';
-import npc78 from '../../assets/map/npc-book-girl-back.webp';
-import npc79 from '../../assets/map/npc-book-girl-side.webp';
-import npc80 from '../../assets/map/npc-book-girl.webp';
-import npc81 from '../../assets/map/npc-boton-back.webp';
-import npc82 from '../../assets/map/npc-boton-side.webp';
-import npc83 from '../../assets/map/npc-boton.webp';
-import npc84 from '../../assets/map/npc-box-girl-back.webp';
-import npc85 from '../../assets/map/npc-box-girl-side.webp';
-import npc86 from '../../assets/map/npc-box-girl.webp';
-import npc87 from '../../assets/map/npc-box-man-back.webp';
-import npc88 from '../../assets/map/npc-box-man-side.webp';
-import npc89 from '../../assets/map/npc-box-man.webp';
-import npc90 from '../../assets/map/npc-boy-father-back.webp';
-import npc91 from '../../assets/map/npc-boy-father-side.webp';
-import npc92 from '../../assets/map/npc-boy-father.webp';
-import npc93 from '../../assets/map/npc-braid-girl-back.webp';
-import npc94 from '../../assets/map/npc-braid-girl-side.webp';
-import npc95 from '../../assets/map/npc-braid-girl.webp';
-import npc96 from '../../assets/map/npc-bram-back.webp';
-import npc97 from '../../assets/map/npc-bram-side.webp';
-import npc98 from '../../assets/map/npc-bram.webp';
-import npc99 from '../../assets/map/npc-bran-back.webp';
-import npc100 from '../../assets/map/npc-bran-side.webp';
-import npc101 from '../../assets/map/npc-bran.webp';
-import npc102 from '../../assets/map/npc-brie-back.webp';
-import npc103 from '../../assets/map/npc-brie-side.webp';
-import npc104 from '../../assets/map/npc-brie.webp';
-import npc105 from '../../assets/map/npc-brolo-back.webp';
-import npc106 from '../../assets/map/npc-brolo-side.webp';
-import npc107 from '../../assets/map/npc-brolo.webp';
-import npc108 from '../../assets/map/npc-bruno-back.webp';
-import npc109 from '../../assets/map/npc-bruno-side.webp';
-import npc110 from '../../assets/map/npc-bruno.webp';
-import npc111 from '../../assets/map/npc-burn-back.webp';
-import npc112 from '../../assets/map/npc-burn-side.webp';
-import npc113 from '../../assets/map/npc-burn.webp';
-import npc114 from '../../assets/map/npc-button-lulu-back.webp';
-import npc115 from '../../assets/map/npc-button-lulu-side.webp';
-import npc116 from '../../assets/map/npc-button-lulu.webp';
-import npc117 from '../../assets/map/npc-cairn-man-back.webp';
-import npc118 from '../../assets/map/npc-cairn-man-side.webp';
-import npc119 from '../../assets/map/npc-cairn-man.webp';
-import npc120 from '../../assets/map/npc-captain-back.webp';
-import npc121 from '../../assets/map/npc-captain-side.webp';
-import npc122 from '../../assets/map/npc-captain.webp';
-import npc123 from '../../assets/map/npc-chalk-aunt-back.webp';
-import npc124 from '../../assets/map/npc-chalk-aunt-side.webp';
-import npc125 from '../../assets/map/npc-chalk-aunt.webp';
-import npc126 from '../../assets/map/npc-chalk-boy-back.webp';
-import npc127 from '../../assets/map/npc-chalk-boy-side.webp';
-import npc128 from '../../assets/map/npc-chalk-boy.webp';
-import npc129 from '../../assets/map/npc-cheese-man-back.webp';
-import npc130 from '../../assets/map/npc-cheese-man-side.webp';
-import npc131 from '../../assets/map/npc-cheese-man.webp';
-import npc132 from '../../assets/map/npc-chip-back.webp';
-import npc133 from '../../assets/map/npc-chip-side.webp';
-import npc134 from '../../assets/map/npc-chip.webp';
-import npc135 from '../../assets/map/npc-cian-back.webp';
-import npc136 from '../../assets/map/npc-cian-side.webp';
-import npc137 from '../../assets/map/npc-cian.webp';
-import npc138 from '../../assets/map/npc-clerk-back.webp';
-import npc139 from '../../assets/map/npc-clerk-side.webp';
-import npc140 from '../../assets/map/npc-clerk.webp';
-import npc141 from '../../assets/map/npc-cobbler-back.webp';
-import npc142 from '../../assets/map/npc-cobbler-side.webp';
-import npc143 from '../../assets/map/npc-cobbler.webp';
-import npc144 from '../../assets/map/npc-colleen-back.webp';
-import npc145 from '../../assets/map/npc-colleen-side.webp';
-import npc146 from '../../assets/map/npc-colleen.webp';
-import npc147 from '../../assets/map/npc-conner-back.webp';
-import npc148 from '../../assets/map/npc-conner-side.webp';
-import npc149 from '../../assets/map/npc-conner.webp';
-import npc150 from '../../assets/map/npc-conrad-back.webp';
-import npc151 from '../../assets/map/npc-conrad-side.webp';
-import npc152 from '../../assets/map/npc-conrad.webp';
-import npc153 from '../../assets/map/npc-corly-back.webp';
-import npc154 from '../../assets/map/npc-corly-side.webp';
-import npc155 from '../../assets/map/npc-corly.webp';
-import npc156 from '../../assets/map/npc-cyrus-back.webp';
-import npc157 from '../../assets/map/npc-cyrus-side.webp';
-import npc158 from '../../assets/map/npc-cyrus.webp';
-import npc159 from '../../assets/map/npc-daisy-back.webp';
-import npc160 from '../../assets/map/npc-daisy-side.webp';
-import npc161 from '../../assets/map/npc-daisy.webp';
-import npc162 from '../../assets/map/npc-danny-back.webp';
-import npc163 from '../../assets/map/npc-danny-side.webp';
-import npc164 from '../../assets/map/npc-danny.webp';
-import npc165 from '../../assets/map/npc-dayan-back.webp';
-import npc166 from '../../assets/map/npc-dayan-side.webp';
-import npc167 from '../../assets/map/npc-dayan.webp';
-import npc168 from '../../assets/map/npc-didi-back.webp';
-import npc169 from '../../assets/map/npc-didi-side.webp';
-import npc170 from '../../assets/map/npc-didi.webp';
-import npc171 from '../../assets/map/npc-dirk-back.webp';
-import npc172 from '../../assets/map/npc-dirk-side.webp';
-import npc173 from '../../assets/map/npc-dirk.webp';
-import npc174 from '../../assets/map/npc-dolly-back.webp';
-import npc175 from '../../assets/map/npc-dolly-side.webp';
-import npc176 from '../../assets/map/npc-dolly.webp';
-import npc177 from '../../assets/map/npc-dora-back.webp';
-import npc178 from '../../assets/map/npc-dora-side.webp';
-import npc179 from '../../assets/map/npc-dora.webp';
-import npc180 from '../../assets/map/npc-doreen-back.webp';
-import npc181 from '../../assets/map/npc-doreen-side.webp';
-import npc182 from '../../assets/map/npc-doreen.webp';
-import npc183 from '../../assets/map/npc-dorn-back.webp';
-import npc184 from '../../assets/map/npc-dorn-side.webp';
-import npc185 from '../../assets/map/npc-dorn.webp';
-import npc186 from '../../assets/map/npc-dorrie-back.webp';
-import npc187 from '../../assets/map/npc-dorrie-side.webp';
-import npc188 from '../../assets/map/npc-dorrie.webp';
-import npc189 from '../../assets/map/npc-drill-boy-back.webp';
-import npc190 from '../../assets/map/npc-drill-boy-side.webp';
-import npc191 from '../../assets/map/npc-drill-boy.webp';
-import npc192 from '../../assets/map/npc-duen-back.webp';
-import npc193 from '../../assets/map/npc-duen-side.webp';
-import npc194 from '../../assets/map/npc-duen.webp';
-import npc195 from '../../assets/map/npc-dugan-back.webp';
-import npc196 from '../../assets/map/npc-dugan-side.webp';
-import npc197 from '../../assets/map/npc-dugan.webp';
-import npc198 from '../../assets/map/npc-dutch-back.webp';
-import npc199 from '../../assets/map/npc-dutch-side.webp';
-import npc200 from '../../assets/map/npc-dutch.webp';
-import npc201 from '../../assets/map/npc-duty-boy-back.webp';
-import npc202 from '../../assets/map/npc-duty-boy-side.webp';
-import npc203 from '../../assets/map/npc-duty-boy.webp';
-import npc204 from '../../assets/map/npc-edwin-back.webp';
-import npc205 from '../../assets/map/npc-edwin-side.webp';
-import npc206 from '../../assets/map/npc-edwin.webp';
-import npc207 from '../../assets/map/npc-elaine-back.webp';
-import npc208 from '../../assets/map/npc-elaine-side.webp';
-import npc209 from '../../assets/map/npc-elaine.webp';
-import npc210 from '../../assets/map/npc-emma-back.webp';
-import npc211 from '../../assets/map/npc-emma-side.webp';
-import npc212 from '../../assets/map/npc-emma.webp';
-import npc213 from '../../assets/map/npc-evan-carver-back.webp';
-import npc214 from '../../assets/map/npc-evan-carver-side.webp';
-import npc215 from '../../assets/map/npc-evan-carver.webp';
-import npc216 from '../../assets/map/npc-ewan-back.webp';
-import npc217 from '../../assets/map/npc-ewan-side.webp';
-import npc218 from '../../assets/map/npc-ewan.webp';
-import npc219 from '../../assets/map/npc-faro-back.webp';
-import npc220 from '../../assets/map/npc-faro-side.webp';
-import npc221 from '../../assets/map/npc-faro.webp';
-import npc222 from '../../assets/map/npc-ferryman-back.webp';
-import npc223 from '../../assets/map/npc-ferryman-side.webp';
-import npc224 from '../../assets/map/npc-ferryman.webp';
-import npc225 from '../../assets/map/npc-finn-back.webp';
-import npc226 from '../../assets/map/npc-finn-side.webp';
-import npc227 from '../../assets/map/npc-finn.webp';
-import npc228 from '../../assets/map/npc-first-boy-back.webp';
-import npc229 from '../../assets/map/npc-first-boy-side.webp';
-import npc230 from '../../assets/map/npc-first-boy.webp';
-import npc231 from '../../assets/map/npc-flo-back.webp';
-import npc232 from '../../assets/map/npc-flo-side.webp';
-import npc233 from '../../assets/map/npc-flo.webp';
-import npc234 from '../../assets/map/npc-flory-back.webp';
-import npc235 from '../../assets/map/npc-flory-side.webp';
-import npc236 from '../../assets/map/npc-flory.webp';
-import npc237 from '../../assets/map/npc-flour-aunt-back.webp';
-import npc238 from '../../assets/map/npc-flour-aunt-side.webp';
-import npc239 from '../../assets/map/npc-flour-aunt.webp';
-import npc240 from '../../assets/map/npc-fourth-hank-back.webp';
-import npc241 from '../../assets/map/npc-fourth-hank-side.webp';
-import npc242 from '../../assets/map/npc-fourth-hank.webp';
-import npc243 from '../../assets/map/npc-gant-back.webp';
-import npc244 from '../../assets/map/npc-gant-side.webp';
-import npc245 from '../../assets/map/npc-gant.webp';
-import npc246 from '../../assets/map/npc-garo-back.webp';
-import npc247 from '../../assets/map/npc-garo-side.webp';
-import npc248 from '../../assets/map/npc-garo.webp';
-import npc249 from '../../assets/map/npc-gavin-back.webp';
-import npc250 from '../../assets/map/npc-gavin-side.webp';
-import npc251 from '../../assets/map/npc-gavin.webp';
-import npc252 from '../../assets/map/npc-gib-back.webp';
-import npc253 from '../../assets/map/npc-gib-side.webp';
-import npc254 from '../../assets/map/npc-gib.webp';
-import npc255 from '../../assets/map/npc-glenn-back.webp';
-import npc256 from '../../assets/map/npc-glenn-side.webp';
-import npc257 from '../../assets/map/npc-glenn.webp';
-import npc258 from '../../assets/map/npc-goose-back.webp';
-import npc259 from '../../assets/map/npc-goose-keeper-back.webp';
-import npc260 from '../../assets/map/npc-goose-keeper-side.webp';
-import npc261 from '../../assets/map/npc-goose-keeper.webp';
-import npc262 from '../../assets/map/npc-goose-side.webp';
-import npc263 from '../../assets/map/npc-goose.webp';
-import npc264 from '../../assets/map/npc-granny-ink-back.webp';
-import npc265 from '../../assets/map/npc-granny-ink-side.webp';
-import npc266 from '../../assets/map/npc-granny-ink.webp';
-import npc267 from '../../assets/map/npc-granny-wa-back.webp';
-import npc268 from '../../assets/map/npc-granny-wa-side.webp';
-import npc269 from '../../assets/map/npc-granny-wa.webp';
-import npc270 from '../../assets/map/npc-gray-back.webp';
-import npc271 from '../../assets/map/npc-gray-side.webp';
-import npc272 from '../../assets/map/npc-gray.webp';
-import npc273 from '../../assets/map/npc-greta-back.webp';
-import npc274 from '../../assets/map/npc-greta-side.webp';
-import npc275 from '../../assets/map/npc-greta.webp';
-import npc276 from '../../assets/map/npc-grinder-grey-back.webp';
-import npc277 from '../../assets/map/npc-grinder-grey-side.webp';
-import npc278 from '../../assets/map/npc-grinder-grey.webp';
-import npc279 from '../../assets/map/npc-gunni-back.webp';
-import npc280 from '../../assets/map/npc-gunni-side.webp';
-import npc281 from '../../assets/map/npc-gunni.webp';
-import npc282 from '../../assets/map/npc-gus-back.webp';
-import npc283 from '../../assets/map/npc-gus-side.webp';
-import npc284 from '../../assets/map/npc-gus.webp';
-import npc285 from '../../assets/map/npc-guy-back.webp';
-import npc286 from '../../assets/map/npc-guy-side.webp';
-import npc287 from '../../assets/map/npc-guy.webp';
-import npc288 from '../../assets/map/npc-hagen-back.webp';
-import npc289 from '../../assets/map/npc-hagen-side.webp';
-import npc290 from '../../assets/map/npc-hagen.webp';
-import npc291 from '../../assets/map/npc-haida-back.webp';
-import npc292 from '../../assets/map/npc-haida-side.webp';
-import npc293 from '../../assets/map/npc-haida.webp';
-import npc294 from '../../assets/map/npc-hand-granny-back.webp';
-import npc295 from '../../assets/map/npc-hand-granny-side.webp';
-import npc296 from '../../assets/map/npc-hand-granny.webp';
-import npc297 from '../../assets/map/npc-hank-back.webp';
-import npc298 from '../../assets/map/npc-hank-side.webp';
-import npc299 from '../../assets/map/npc-hank.webp';
-import npc300 from '../../assets/map/npc-hannah-back.webp';
-import npc301 from '../../assets/map/npc-hannah-side.webp';
-import npc302 from '../../assets/map/npc-hannah.webp';
-import npc303 from '../../assets/map/npc-hawk-back.webp';
-import npc304 from '../../assets/map/npc-hawk-side.webp';
-import npc305 from '../../assets/map/npc-hawk.webp';
-import npc306 from '../../assets/map/npc-hella-back.webp';
-import npc307 from '../../assets/map/npc-hella-side.webp';
-import npc308 from '../../assets/map/npc-hella.webp';
-import npc309 from '../../assets/map/npc-herbert-back.webp';
-import npc310 from '../../assets/map/npc-herbert-side.webp';
-import npc311 from '../../assets/map/npc-herbert.webp';
-import npc312 from '../../assets/map/npc-herman-back.webp';
-import npc313 from '../../assets/map/npc-herman-side.webp';
-import npc314 from '../../assets/map/npc-herman.webp';
-import npc315 from '../../assets/map/npc-hilda-back.webp';
-import npc316 from '../../assets/map/npc-hilda-side.webp';
-import npc317 from '../../assets/map/npc-hilda.webp';
-import npc318 from '../../assets/map/npc-hoarse-man-back.webp';
-import npc319 from '../../assets/map/npc-hoarse-man-side.webp';
-import npc320 from '../../assets/map/npc-hoarse-man.webp';
-import npc321 from '../../assets/map/npc-hoop-smith-back.webp';
-import npc322 from '../../assets/map/npc-hoop-smith-side.webp';
-import npc323 from '../../assets/map/npc-hoop-smith.webp';
-import npc324 from '../../assets/map/npc-hugo-back.webp';
-import npc325 from '../../assets/map/npc-hugo-side.webp';
-import npc326 from '../../assets/map/npc-hugo.webp';
-import npc327 from '../../assets/map/npc-hunt-back.webp';
-import npc328 from '../../assets/map/npc-hunt-side.webp';
-import npc329 from '../../assets/map/npc-hunt.webp';
-import npc330 from '../../assets/map/npc-hunter-back.webp';
-import npc331 from '../../assets/map/npc-hunter-side.webp';
-import npc332 from '../../assets/map/npc-hunter.webp';
-import npc333 from '../../assets/map/npc-ida-back.webp';
-import npc334 from '../../assets/map/npc-ida-side.webp';
-import npc335 from '../../assets/map/npc-ida.webp';
-import npc336 from '../../assets/map/npc-ike-back.webp';
-import npc337 from '../../assets/map/npc-ike-side.webp';
-import npc338 from '../../assets/map/npc-ike.webp';
-import npc339 from '../../assets/map/npc-inn-girl-back.webp';
-import npc340 from '../../assets/map/npc-inn-girl-side.webp';
-import npc341 from '../../assets/map/npc-inn-girl.webp';
-import npc342 from '../../assets/map/npc-innkeeper-back.webp';
-import npc343 from '../../assets/map/npc-innkeeper-side.webp';
-import npc344 from '../../assets/map/npc-innkeeper.webp';
-import npc345 from '../../assets/map/npc-ivo-back.webp';
-import npc346 from '../../assets/map/npc-ivo-side.webp';
-import npc347 from '../../assets/map/npc-ivo.webp';
-import npc348 from '../../assets/map/npc-jamie-back.webp';
-import npc349 from '../../assets/map/npc-jamie-side.webp';
-import npc350 from '../../assets/map/npc-jamie.webp';
-import npc351 from '../../assets/map/npc-jarro-back.webp';
-import npc352 from '../../assets/map/npc-jarro-play.webp';
-import npc353 from '../../assets/map/npc-jarro-side.webp';
-import npc354 from '../../assets/map/npc-jarro.webp';
-import npc355 from '../../assets/map/npc-jep-back.webp';
-import npc356 from '../../assets/map/npc-jep-side.webp';
-import npc357 from '../../assets/map/npc-jep.webp';
-import npc358 from '../../assets/map/npc-jessie-back.webp';
-import npc359 from '../../assets/map/npc-jessie-side.webp';
-import npc360 from '../../assets/map/npc-jessie.webp';
-import npc361 from '../../assets/map/npc-joan-back.webp';
-import npc362 from '../../assets/map/npc-joan-side.webp';
-import npc363 from '../../assets/map/npc-joan.webp';
-import npc364 from '../../assets/map/npc-joseph-back.webp';
-import npc365 from '../../assets/map/npc-joseph-side.webp';
-import npc366 from '../../assets/map/npc-joseph.webp';
-import npc367 from '../../assets/map/npc-kettle-boy-back.webp';
-import npc368 from '../../assets/map/npc-kettle-boy-side.webp';
-import npc369 from '../../assets/map/npc-kettle-boy.webp';
-import npc370 from '../../assets/map/npc-king-dog-back.webp';
-import npc371 from '../../assets/map/npc-king-dog-rest.webp';
-import npc372 from '../../assets/map/npc-king-dog-side.webp';
-import npc373 from '../../assets/map/npc-king-dog.webp';
-import npc374 from '../../assets/map/npc-kober-back.webp';
-import npc375 from '../../assets/map/npc-kober-side.webp';
-import npc376 from '../../assets/map/npc-kober.webp';
-import npc377 from '../../assets/map/npc-kole-back.webp';
-import npc378 from '../../assets/map/npc-kole-side.webp';
-import npc379 from '../../assets/map/npc-kole.webp';
-import npc380 from '../../assets/map/npc-kuno-back.webp';
-import npc381 from '../../assets/map/npc-kuno-side.webp';
-import npc382 from '../../assets/map/npc-kuno.webp';
-import npc383 from '../../assets/map/npc-late-aunt-back.webp';
-import npc384 from '../../assets/map/npc-late-aunt-side.webp';
-import npc385 from '../../assets/map/npc-late-aunt.webp';
-import npc386 from '../../assets/map/npc-linnie-back.webp';
-import npc387 from '../../assets/map/npc-linnie-side.webp';
-import npc388 from '../../assets/map/npc-linnie.webp';
-import npc389 from '../../assets/map/npc-liv-back.webp';
-import npc390 from '../../assets/map/npc-liv-side.webp';
-import npc391 from '../../assets/map/npc-liv.webp';
-import npc392 from '../../assets/map/npc-locke-back.webp';
-import npc393 from '../../assets/map/npc-locke-side.webp';
-import npc394 from '../../assets/map/npc-locke.webp';
-import npc395 from '../../assets/map/npc-lost-boy-back.webp';
-import npc396 from '../../assets/map/npc-lost-boy-side.webp';
-import npc397 from '../../assets/map/npc-lost-boy.webp';
-import npc398 from '../../assets/map/npc-lotta-back.webp';
-import npc399 from '../../assets/map/npc-lotta-side.webp';
-import npc400 from '../../assets/map/npc-lotta.webp';
-import npc401 from '../../assets/map/npc-loud-man-back.webp';
-import npc402 from '../../assets/map/npc-loud-man-side.webp';
-import npc403 from '../../assets/map/npc-loud-man.webp';
-import npc404 from '../../assets/map/npc-luca-back.webp';
-import npc405 from '../../assets/map/npc-luca-side.webp';
-import npc406 from '../../assets/map/npc-luca.webp';
-import npc407 from '../../assets/map/npc-ludden-back.webp';
-import npc408 from '../../assets/map/npc-ludden-side.webp';
-import npc409 from '../../assets/map/npc-ludden.webp';
-import npc410 from '../../assets/map/npc-lulu-back.webp';
-import npc411 from '../../assets/map/npc-lulu-grown-back.webp';
-import npc412 from '../../assets/map/npc-lulu-grown-side.webp';
-import npc413 from '../../assets/map/npc-lulu-grown.webp';
-import npc414 from '../../assets/map/npc-lulu-side.webp';
-import npc415 from '../../assets/map/npc-lulu.webp';
-import npc416 from '../../assets/map/npc-luyi-back.webp';
-import npc417 from '../../assets/map/npc-luyi-side.webp';
-import npc418 from '../../assets/map/npc-luyi.webp';
-import npc419 from '../../assets/map/npc-maggie-back.webp';
-import npc420 from '../../assets/map/npc-maggie-side.webp';
-import npc421 from '../../assets/map/npc-maggie.webp';
-import npc422 from '../../assets/map/npc-malu-back.webp';
-import npc423 from '../../assets/map/npc-malu-side.webp';
-import npc424 from '../../assets/map/npc-malu.webp';
-import npc425 from '../../assets/map/npc-maree-back.webp';
-import npc426 from '../../assets/map/npc-maree-side.webp';
-import npc427 from '../../assets/map/npc-maree.webp';
-import npc428 from '../../assets/map/npc-marin-back.webp';
-import npc429 from '../../assets/map/npc-marin-side.webp';
-import npc430 from '../../assets/map/npc-marin.webp';
-import npc431 from '../../assets/map/npc-martha-back.webp';
-import npc432 from '../../assets/map/npc-martha-side.webp';
-import npc433 from '../../assets/map/npc-martha.webp';
-import npc434 from '../../assets/map/npc-martin-back.webp';
-import npc435 from '../../assets/map/npc-martin-side.webp';
-import npc436 from '../../assets/map/npc-martin.webp';
-import npc437 from '../../assets/map/npc-matty-back.webp';
-import npc438 from '../../assets/map/npc-matty-side.webp';
-import npc439 from '../../assets/map/npc-matty.webp';
-import npc440 from '../../assets/map/npc-maybel-back.webp';
-import npc441 from '../../assets/map/npc-maybel-side.webp';
-import npc442 from '../../assets/map/npc-maybel.webp';
-import npc443 from '../../assets/map/npc-mia-back.webp';
-import npc444 from '../../assets/map/npc-mia-side.webp';
-import npc445 from '../../assets/map/npc-mia.webp';
-import npc446 from '../../assets/map/npc-milo-back.webp';
-import npc447 from '../../assets/map/npc-milo-count.webp';
-import npc448 from '../../assets/map/npc-milo-look.webp';
-import npc449 from '../../assets/map/npc-milo-side.webp';
-import npc450 from '../../assets/map/npc-milo.webp';
-import npc451 from '../../assets/map/npc-mimi-back.webp';
-import npc452 from '../../assets/map/npc-mimi-side.webp';
-import npc453 from '../../assets/map/npc-mimi.webp';
-import npc454 from '../../assets/map/npc-mina-back.webp';
-import npc455 from '../../assets/map/npc-mina-side.webp';
-import npc456 from '../../assets/map/npc-mina.webp';
-import npc457 from '../../assets/map/npc-mindy-back.webp';
-import npc458 from '../../assets/map/npc-mindy-side.webp';
-import npc459 from '../../assets/map/npc-mindy.webp';
-import npc460 from '../../assets/map/npc-miner-back.webp';
-import npc461 from '../../assets/map/npc-miner-side.webp';
-import npc462 from '../../assets/map/npc-miner.webp';
-import npc463 from '../../assets/map/npc-mira-back.webp';
-import npc464 from '../../assets/map/npc-mira-side.webp';
-import npc465 from '../../assets/map/npc-mira.webp';
-import npc466 from '../../assets/map/npc-molly-back.webp';
-import npc467 from '../../assets/map/npc-molly-side.webp';
-import npc468 from '../../assets/map/npc-molly.webp';
-import npc469 from '../../assets/map/npc-mona-back.webp';
-import npc470 from '../../assets/map/npc-mona-side.webp';
-import npc471 from '../../assets/map/npc-mona.webp';
-import npc472 from '../../assets/map/npc-mori-back.webp';
-import npc473 from '../../assets/map/npc-mori-side.webp';
-import npc474 from '../../assets/map/npc-mori.webp';
-import npc475 from '../../assets/map/npc-ned-back.webp';
-import npc476 from '../../assets/map/npc-ned-side.webp';
-import npc477 from '../../assets/map/npc-ned.webp';
-import npc478 from '../../assets/map/npc-next-aunt-back.webp';
-import npc479 from '../../assets/map/npc-next-aunt-side.webp';
-import npc480 from '../../assets/map/npc-next-aunt.webp';
-import npc481 from '../../assets/map/npc-nida-back.webp';
-import npc482 from '../../assets/map/npc-nida-side.webp';
-import npc483 from '../../assets/map/npc-nida.webp';
-import npc484 from '../../assets/map/npc-nina-back.webp';
-import npc485 from '../../assets/map/npc-nina-side.webp';
-import npc486 from '../../assets/map/npc-nina.webp';
-import npc487 from '../../assets/map/npc-nisha-back.webp';
-import npc488 from '../../assets/map/npc-nisha-side.webp';
-import npc489 from '../../assets/map/npc-nisha.webp';
-import npc490 from '../../assets/map/npc-noah-back.webp';
-import npc491 from '../../assets/map/npc-noah-side.webp';
-import npc492 from '../../assets/map/npc-noah.webp';
-import npc493 from '../../assets/map/npc-noen-back.webp';
-import npc494 from '../../assets/map/npc-noen-side.webp';
-import npc495 from '../../assets/map/npc-noen.webp';
-import npc496 from '../../assets/map/npc-noodle-man-back.webp';
-import npc497 from '../../assets/map/npc-noodle-man-side.webp';
-import npc498 from '../../assets/map/npc-noodle-man.webp';
-import npc499 from '../../assets/map/npc-noodle-uncle-back.webp';
-import npc500 from '../../assets/map/npc-noodle-uncle-side.webp';
-import npc501 from '../../assets/map/npc-noodle-uncle.webp';
-import npc502 from '../../assets/map/npc-norm-back.webp';
-import npc503 from '../../assets/map/npc-norm-side.webp';
-import npc504 from '../../assets/map/npc-norm.webp';
-import npc505 from '../../assets/map/npc-norman-back.webp';
-import npc506 from '../../assets/map/npc-norman-side.webp';
-import npc507 from '../../assets/map/npc-norman.webp';
-import npc508 from '../../assets/map/npc-oddo-back.webp';
-import npc509 from '../../assets/map/npc-oddo-side.webp';
-import npc510 from '../../assets/map/npc-oddo.webp';
-import npc511 from '../../assets/map/npc-olaf-back.webp';
-import npc512 from '../../assets/map/npc-olaf-side.webp';
-import npc513 from '../../assets/map/npc-olaf.webp';
-import npc514 from '../../assets/map/npc-old-courier-back.webp';
-import npc515 from '../../assets/map/npc-old-courier-side.webp';
-import npc516 from '../../assets/map/npc-old-courier.webp';
-import npc517 from '../../assets/map/npc-old-fisher-back.webp';
-import npc518 from '../../assets/map/npc-old-fisher-side.webp';
-import npc519 from '../../assets/map/npc-old-fisher.webp';
-import npc520 from '../../assets/map/npc-ollie-boy-back.webp';
-import npc521 from '../../assets/map/npc-ollie-boy-side.webp';
-import npc522 from '../../assets/map/npc-ollie-boy.webp';
-import npc523 from '../../assets/map/npc-olsen-back.webp';
-import npc524 from '../../assets/map/npc-olsen-side.webp';
-import npc525 from '../../assets/map/npc-olsen.webp';
-import npc526 from '../../assets/map/npc-ona-back.webp';
-import npc527 from '../../assets/map/npc-ona-side.webp';
-import npc528 from '../../assets/map/npc-ona.webp';
-import npc529 from '../../assets/map/npc-orlo-back.webp';
-import npc530 from '../../assets/map/npc-orlo-side.webp';
-import npc531 from '../../assets/map/npc-orlo.webp';
-import npc532 from '../../assets/map/npc-orly-back.webp';
-import npc533 from '../../assets/map/npc-orly-side.webp';
-import npc534 from '../../assets/map/npc-orly.webp';
-import npc535 from '../../assets/map/npc-otis-back.webp';
-import npc536 from '../../assets/map/npc-otis-side.webp';
-import npc537 from '../../assets/map/npc-otis.webp';
-import npc538 from '../../assets/map/npc-pajama-man-back.webp';
-import npc539 from '../../assets/map/npc-pajama-man-side.webp';
-import npc540 from '../../assets/map/npc-pajama-man.webp';
-import npc541 from '../../assets/map/npc-parker-back.webp';
-import npc542 from '../../assets/map/npc-parker-side.webp';
-import npc543 from '../../assets/map/npc-parker-study.webp';
-import npc544 from '../../assets/map/npc-parker-yawn.webp';
-import npc545 from '../../assets/map/npc-parker.webp';
-import npc546 from '../../assets/map/npc-payne-back.webp';
-import npc547 from '../../assets/map/npc-payne-side.webp';
-import npc548 from '../../assets/map/npc-payne.webp';
-import npc549 from '../../assets/map/npc-pearl-back.webp';
-import npc550 from '../../assets/map/npc-pearl-side.webp';
-import npc551 from '../../assets/map/npc-pearl.webp';
-import npc552 from '../../assets/map/npc-peggy-back.webp';
-import npc553 from '../../assets/map/npc-peggy-side.webp';
-import npc554 from '../../assets/map/npc-peggy.webp';
-import npc555 from '../../assets/map/npc-pella-back.webp';
-import npc556 from '../../assets/map/npc-pella-side.webp';
-import npc557 from '../../assets/map/npc-pella.webp';
-import npc558 from '../../assets/map/npc-pelle-back.webp';
-import npc559 from '../../assets/map/npc-pelle-side.webp';
-import npc560 from '../../assets/map/npc-pelle.webp';
-import npc561 from '../../assets/map/npc-pena-back.webp';
-import npc562 from '../../assets/map/npc-pena-side.webp';
-import npc563 from '../../assets/map/npc-pena.webp';
-import npc564 from '../../assets/map/npc-penny-back.webp';
-import npc565 from '../../assets/map/npc-penny-side.webp';
-import npc566 from '../../assets/map/npc-penny.webp';
-import npc567 from '../../assets/map/npc-percy-back.webp';
-import npc568 from '../../assets/map/npc-percy-side.webp';
-import npc569 from '../../assets/map/npc-percy.webp';
-import npc570 from '../../assets/map/npc-perry-back.webp';
-import npc571 from '../../assets/map/npc-perry-side.webp';
-import npc572 from '../../assets/map/npc-perry.webp';
-import npc573 from '../../assets/map/npc-peter-back.webp';
-import npc574 from '../../assets/map/npc-peter-side.webp';
-import npc575 from '../../assets/map/npc-peter.webp';
-import npc576 from '../../assets/map/npc-phoebe-back.webp';
-import npc577 from '../../assets/map/npc-phoebe-side.webp';
-import npc578 from '../../assets/map/npc-phoebe.webp';
-import npc579 from '../../assets/map/npc-pien-back.webp';
-import npc580 from '../../assets/map/npc-pien-side.webp';
-import npc581 from '../../assets/map/npc-pien.webp';
-import npc582 from '../../assets/map/npc-pip-back.webp';
-import npc583 from '../../assets/map/npc-pip-side.webp';
-import npc584 from '../../assets/map/npc-pip.webp';
-import npc585 from '../../assets/map/npc-pole-father-back.webp';
-import npc586 from '../../assets/map/npc-pole-father-side.webp';
-import npc587 from '../../assets/map/npc-pole-father.webp';
-import npc588 from '../../assets/map/npc-pot-wife-back.webp';
-import npc589 from '../../assets/map/npc-pot-wife-side.webp';
-import npc590 from '../../assets/map/npc-pot-wife.webp';
-import npc591 from '../../assets/map/npc-queue-goose-back.webp';
-import npc592 from '../../assets/map/npc-queue-goose-side.webp';
-import npc593 from '../../assets/map/npc-queue-goose.webp';
-import npc594 from '../../assets/map/npc-quinn-back.webp';
-import npc595 from '../../assets/map/npc-quinn-side.webp';
-import npc596 from '../../assets/map/npc-quinn.webp';
-import npc597 from '../../assets/map/npc-randy-back.webp';
-import npc598 from '../../assets/map/npc-randy-side.webp';
-import npc599 from '../../assets/map/npc-randy.webp';
-import npc600 from '../../assets/map/npc-raymond-back.webp';
-import npc601 from '../../assets/map/npc-raymond-side.webp';
-import npc602 from '../../assets/map/npc-raymond.webp';
-import npc603 from '../../assets/map/npc-rhoda-back.webp';
-import npc604 from '../../assets/map/npc-rhoda-side.webp';
-import npc605 from '../../assets/map/npc-rhoda.webp';
-import npc606 from '../../assets/map/npc-rhodes-back.webp';
-import npc607 from '../../assets/map/npc-rhodes-side.webp';
-import npc608 from '../../assets/map/npc-rhodes.webp';
-import npc609 from '../../assets/map/npc-ribbon-woman-back.webp';
-import npc610 from '../../assets/map/npc-ribbon-woman-side.webp';
-import npc611 from '../../assets/map/npc-ribbon-woman.webp';
-import npc612 from '../../assets/map/npc-rita-back.webp';
-import npc613 from '../../assets/map/npc-rita-side.webp';
-import npc614 from '../../assets/map/npc-rita.webp';
-import npc615 from '../../assets/map/npc-roof-man-back.webp';
-import npc616 from '../../assets/map/npc-roof-man-side.webp';
-import npc617 from '../../assets/map/npc-roof-man.webp';
-import npc618 from '../../assets/map/npc-rope-saro-back.webp';
-import npc619 from '../../assets/map/npc-rope-saro-side.webp';
-import npc620 from '../../assets/map/npc-rope-saro.webp';
-import npc621 from '../../assets/map/npc-rory-back.webp';
-import npc622 from '../../assets/map/npc-rory-side.webp';
-import npc623 from '../../assets/map/npc-rory.webp';
-import npc624 from '../../assets/map/npc-rose-back.webp';
-import npc625 from '../../assets/map/npc-rose-side.webp';
-import npc626 from '../../assets/map/npc-rose.webp';
-import npc627 from '../../assets/map/npc-rowan-back.webp';
-import npc628 from '../../assets/map/npc-rowan-side.webp';
-import npc629 from '../../assets/map/npc-rowan.webp';
-import npc630 from '../../assets/map/npc-ruben-back.webp';
-import npc631 from '../../assets/map/npc-ruben-side.webp';
-import npc632 from '../../assets/map/npc-ruben.webp';
-import npc633 from '../../assets/map/npc-rupert-back.webp';
-import npc634 from '../../assets/map/npc-rupert-offer.webp';
-import npc635 from '../../assets/map/npc-rupert-side.webp';
-import npc636 from '../../assets/map/npc-rupert-wait.webp';
-import npc637 from '../../assets/map/npc-rupert.webp';
-import npc638 from '../../assets/map/npc-sabin-back.webp';
-import npc639 from '../../assets/map/npc-sabin-side.webp';
-import npc640 from '../../assets/map/npc-sabin.webp';
-import npc641 from '../../assets/map/npc-saddler-back.webp';
-import npc642 from '../../assets/map/npc-saddler-side.webp';
-import npc643 from '../../assets/map/npc-saddler.webp';
-import npc644 from '../../assets/map/npc-sally-back.webp';
-import npc645 from '../../assets/map/npc-sally-side.webp';
-import npc646 from '../../assets/map/npc-sally.webp';
-import npc647 from '../../assets/map/npc-salt-peddler-back.webp';
-import npc648 from '../../assets/map/npc-salt-peddler-side.webp';
-import npc649 from '../../assets/map/npc-salt-peddler.webp';
-import npc650 from '../../assets/map/npc-sam-back.webp';
-import npc651 from '../../assets/map/npc-sam-side.webp';
-import npc652 from '../../assets/map/npc-sam.webp';
-import npc653 from '../../assets/map/npc-scarf-lulu-back.webp';
-import npc654 from '../../assets/map/npc-scarf-lulu-side.webp';
-import npc655 from '../../assets/map/npc-scarf-lulu.webp';
-import npc656 from '../../assets/map/npc-sea-aunt-back.webp';
-import npc657 from '../../assets/map/npc-sea-aunt-side.webp';
-import npc658 from '../../assets/map/npc-sea-aunt.webp';
-import npc659 from '../../assets/map/npc-shadow-grandpa-back.webp';
-import npc660 from '../../assets/map/npc-shadow-grandpa-side.webp';
-import npc661 from '../../assets/map/npc-shadow-grandpa.webp';
-import npc662 from '../../assets/map/npc-shearer-back.webp';
-import npc663 from '../../assets/map/npc-shearer-side.webp';
-import npc664 from '../../assets/map/npc-shearer.webp';
-import npc665 from '../../assets/map/npc-shepherd-back.webp';
-import npc666 from '../../assets/map/npc-shepherd-side.webp';
-import npc667 from '../../assets/map/npc-shepherd.webp';
-import npc668 from '../../assets/map/npc-shipwright-back.webp';
-import npc669 from '../../assets/map/npc-shipwright-side.webp';
-import npc670 from '../../assets/map/npc-shipwright.webp';
-import npc671 from '../../assets/map/npc-simon-back.webp';
-import npc672 from '../../assets/map/npc-simon-hide.webp';
-import npc673 from '../../assets/map/npc-simon-read.webp';
-import npc674 from '../../assets/map/npc-simon-side.webp';
-import npc675 from '../../assets/map/npc-simon.webp';
-import npc676 from '../../assets/map/npc-small-kid-back.webp';
-import npc677 from '../../assets/map/npc-small-kid-side.webp';
-import npc678 from '../../assets/map/npc-small-kid.webp';
-import npc679 from '../../assets/map/npc-sophie-back.webp';
-import npc680 from '../../assets/map/npc-sophie-side.webp';
-import npc681 from '../../assets/map/npc-sophie.webp';
-import npc682 from '../../assets/map/npc-spoon-hank-back.webp';
-import npc683 from '../../assets/map/npc-spoon-hank-side.webp';
-import npc684 from '../../assets/map/npc-spoon-hank.webp';
-import npc685 from '../../assets/map/npc-st-banyan-market.webp';
-import npc686 from '../../assets/map/npc-st-cloud-sea-hut.webp';
-import npc687 from '../../assets/map/npc-st-covered-walk.webp';
-import npc688 from '../../assets/map/npc-st-dark-beach.webp';
-import npc689 from '../../assets/map/npc-st-flower-carts.webp';
-import npc690 from '../../assets/map/npc-st-free-tea.webp';
-import npc691 from '../../assets/map/npc-st-gold-lily-slope.webp';
-import npc692 from '../../assets/map/npc-st-green-bamboo.webp';
-import npc693 from '../../assets/map/npc-st-hanging-pencils.webp';
-import npc694 from '../../assets/map/npc-st-hundred-ponds.webp';
-import npc695 from '../../assets/map/npc-st-jelly-well.webp';
-import npc696 from '../../assets/map/npc-st-lantern-market.webp';
-import npc697 from '../../assets/map/npc-st-lights-out-hill.webp';
-import npc698 from '../../assets/map/npc-st-long-net-beach.webp';
-import npc699 from '../../assets/map/npc-st-marble-gorge.webp';
-import npc700 from '../../assets/map/npc-st-melon-sandbar.webp';
-import npc701 from '../../assets/map/npc-st-moon-gullies.webp';
-import npc702 from '../../assets/map/npc-st-oldest-tree.webp';
-import npc703 from '../../assets/map/npc-st-ox-sugar-mill.webp';
-import npc704 from '../../assets/map/npc-st-oyster-racks.webp';
-import npc705 from '../../assets/map/npc-st-persimmon-racks.webp';
-import npc706 from '../../assets/map/npc-st-seashell-pass.webp';
-import npc707 from '../../assets/map/npc-st-seven-storey-light.webp';
-import npc708 from '../../assets/map/npc-st-smoking-vale.webp';
-import npc709 from '../../assets/map/npc-st-spoonbill-marsh.webp';
-import npc710 from '../../assets/map/npc-st-swaying-bridge.webp';
-import npc711 from '../../assets/map/npc-st-switchback.webp';
-import npc712 from '../../assets/map/npc-st-thousand-steps.webp';
-import npc713 from '../../assets/map/npc-st-turtle-back-isle.webp';
-import npc714 from '../../assets/map/npc-st-walled-garden.webp';
-import npc715 from '../../assets/map/npc-suna-back.webp';
-import npc716 from '../../assets/map/npc-suna-side.webp';
-import npc717 from '../../assets/map/npc-suna.webp';
-import npc718 from '../../assets/map/npc-sunny-back.webp';
-import npc719 from '../../assets/map/npc-sunny-side.webp';
-import npc720 from '../../assets/map/npc-sunny.webp';
-import npc721 from '../../assets/map/npc-tabby-back.webp';
-import npc722 from '../../assets/map/npc-tabby-side.webp';
-import npc723 from '../../assets/map/npc-tabby.webp';
-import npc724 from '../../assets/map/npc-tailor-back.webp';
-import npc725 from '../../assets/map/npc-tailor-side.webp';
-import npc726 from '../../assets/map/npc-tailor.webp';
-import npc727 from '../../assets/map/npc-tasha-back.webp';
-import npc728 from '../../assets/map/npc-tasha-side.webp';
-import npc729 from '../../assets/map/npc-tasha.webp';
-import npc730 from '../../assets/map/npc-teacher-back.webp';
-import npc731 from '../../assets/map/npc-teacher-side.webp';
-import npc732 from '../../assets/map/npc-teacher.webp';
-import npc733 from '../../assets/map/npc-tent-aunt-back.webp';
-import npc734 from '../../assets/map/npc-tent-aunt-side.webp';
-import npc735 from '../../assets/map/npc-tent-aunt.webp';
-import npc736 from '../../assets/map/npc-tent-mother-back.webp';
-import npc737 from '../../assets/map/npc-tent-mother-side.webp';
-import npc738 from '../../assets/map/npc-tent-mother.webp';
-import npc739 from '../../assets/map/npc-theo-back.webp';
-import npc740 from '../../assets/map/npc-theo-side.webp';
-import npc741 from '../../assets/map/npc-theo.webp';
-import npc742 from '../../assets/map/npc-thomas-back.webp';
-import npc743 from '../../assets/map/npc-thomas-side.webp';
-import npc744 from '../../assets/map/npc-thomas.webp';
-import npc745 from '../../assets/map/npc-thorne-back.webp';
-import npc746 from '../../assets/map/npc-thorne-side.webp';
-import npc747 from '../../assets/map/npc-thorne.webp';
-import npc748 from '../../assets/map/npc-tilda-back.webp';
-import npc749 from '../../assets/map/npc-tilda-side.webp';
-import npc750 from '../../assets/map/npc-tilda.webp';
-import npc751 from '../../assets/map/npc-tilly-back.webp';
-import npc752 from '../../assets/map/npc-tilly-side.webp';
-import npc753 from '../../assets/map/npc-tilly.webp';
-import npc754 from '../../assets/map/npc-tir-back.webp';
-import npc755 from '../../assets/map/npc-tir-side.webp';
-import npc756 from '../../assets/map/npc-tir.webp';
-import npc757 from '../../assets/map/npc-toby-back.webp';
-import npc758 from '../../assets/map/npc-toby-side.webp';
-import npc759 from '../../assets/map/npc-toby.webp';
-import npc760 from '../../assets/map/npc-took-back.webp';
-import npc761 from '../../assets/map/npc-took-side.webp';
-import npc762 from '../../assets/map/npc-took.webp';
-import npc763 from '../../assets/map/npc-torben-back.webp';
-import npc764 from '../../assets/map/npc-torben-side.webp';
-import npc765 from '../../assets/map/npc-torben.webp';
-import npc766 from '../../assets/map/npc-tovi-back.webp';
-import npc767 from '../../assets/map/npc-tovi-side.webp';
-import npc768 from '../../assets/map/npc-tovi.webp';
-import npc769 from '../../assets/map/npc-vera-back.webp';
-import npc770 from '../../assets/map/npc-vera-side.webp';
-import npc771 from '../../assets/map/npc-vera.webp';
-import npc772 from '../../assets/map/npc-walter-back.webp';
-import npc773 from '../../assets/map/npc-walter-side.webp';
-import npc774 from '../../assets/map/npc-walter.webp';
-import npc775 from '../../assets/map/npc-wash-nelda-back.webp';
-import npc776 from '../../assets/map/npc-wash-nelda-side.webp';
-import npc777 from '../../assets/map/npc-wash-nelda.webp';
-import npc778 from '../../assets/map/npc-wendy-back.webp';
-import npc779 from '../../assets/map/npc-wendy-side.webp';
-import npc780 from '../../assets/map/npc-wendy.webp';
-import npc781 from '../../assets/map/npc-william-back.webp';
-import npc782 from '../../assets/map/npc-william-light.webp';
-import npc783 from '../../assets/map/npc-william-side.webp';
-import npc784 from '../../assets/map/npc-william.webp';
-import npc785 from '../../assets/map/npc-willy-back.webp';
-import npc786 from '../../assets/map/npc-willy-side.webp';
-import npc787 from '../../assets/map/npc-willy.webp';
-import npc788 from '../../assets/map/npc-wind-granny-back.webp';
-import npc789 from '../../assets/map/npc-wind-granny-side.webp';
-import npc790 from '../../assets/map/npc-wind-granny.webp';
-import npc791 from '../../assets/map/npc-window-boy-back.webp';
-import npc792 from '../../assets/map/npc-window-boy-side.webp';
-import npc793 from '../../assets/map/npc-window-boy.webp';
-import npc794 from '../../assets/map/npc-wynn-back.webp';
-import npc795 from '../../assets/map/npc-wynn-side.webp';
-import npc796 from '../../assets/map/npc-wynn.webp';
-import npc797 from '../../assets/map/npc-young-carpenter-back.webp';
-import npc798 from '../../assets/map/npc-young-carpenter-side.webp';
-import npc799 from '../../assets/map/npc-young-carpenter.webp';
+import npc78 from '../../assets/map/npc-black-goat-back.webp';
+import npc79 from '../../assets/map/npc-black-goat-side.webp';
+import npc80 from '../../assets/map/npc-black-goat.webp';
+import npc81 from '../../assets/map/npc-book-girl-back.webp';
+import npc82 from '../../assets/map/npc-book-girl-side.webp';
+import npc83 from '../../assets/map/npc-book-girl.webp';
+import npc84 from '../../assets/map/npc-boton-back.webp';
+import npc85 from '../../assets/map/npc-boton-side.webp';
+import npc86 from '../../assets/map/npc-boton.webp';
+import npc87 from '../../assets/map/npc-box-girl-back.webp';
+import npc88 from '../../assets/map/npc-box-girl-side.webp';
+import npc89 from '../../assets/map/npc-box-girl.webp';
+import npc90 from '../../assets/map/npc-box-man-back.webp';
+import npc91 from '../../assets/map/npc-box-man-side.webp';
+import npc92 from '../../assets/map/npc-box-man.webp';
+import npc93 from '../../assets/map/npc-boy-father-back.webp';
+import npc94 from '../../assets/map/npc-boy-father-side.webp';
+import npc95 from '../../assets/map/npc-boy-father.webp';
+import npc96 from '../../assets/map/npc-braid-girl-back.webp';
+import npc97 from '../../assets/map/npc-braid-girl-side.webp';
+import npc98 from '../../assets/map/npc-braid-girl.webp';
+import npc99 from '../../assets/map/npc-bram-back.webp';
+import npc100 from '../../assets/map/npc-bram-side.webp';
+import npc101 from '../../assets/map/npc-bram.webp';
+import npc102 from '../../assets/map/npc-bran-back.webp';
+import npc103 from '../../assets/map/npc-bran-side.webp';
+import npc104 from '../../assets/map/npc-bran.webp';
+import npc105 from '../../assets/map/npc-brie-back.webp';
+import npc106 from '../../assets/map/npc-brie-side.webp';
+import npc107 from '../../assets/map/npc-brie.webp';
+import npc108 from '../../assets/map/npc-brolo-back.webp';
+import npc109 from '../../assets/map/npc-brolo-side.webp';
+import npc110 from '../../assets/map/npc-brolo.webp';
+import npc111 from '../../assets/map/npc-bruno-back.webp';
+import npc112 from '../../assets/map/npc-bruno-side.webp';
+import npc113 from '../../assets/map/npc-bruno.webp';
+import npc114 from '../../assets/map/npc-burn-back.webp';
+import npc115 from '../../assets/map/npc-burn-side.webp';
+import npc116 from '../../assets/map/npc-burn.webp';
+import npc117 from '../../assets/map/npc-button-lulu-back.webp';
+import npc118 from '../../assets/map/npc-button-lulu-side.webp';
+import npc119 from '../../assets/map/npc-button-lulu.webp';
+import npc120 from '../../assets/map/npc-cairn-man-back.webp';
+import npc121 from '../../assets/map/npc-cairn-man-side.webp';
+import npc122 from '../../assets/map/npc-cairn-man.webp';
+import npc123 from '../../assets/map/npc-captain-back.webp';
+import npc124 from '../../assets/map/npc-captain-side.webp';
+import npc125 from '../../assets/map/npc-captain.webp';
+import npc126 from '../../assets/map/npc-chalk-aunt-back.webp';
+import npc127 from '../../assets/map/npc-chalk-aunt-side.webp';
+import npc128 from '../../assets/map/npc-chalk-aunt.webp';
+import npc129 from '../../assets/map/npc-chalk-boy-back.webp';
+import npc130 from '../../assets/map/npc-chalk-boy-side.webp';
+import npc131 from '../../assets/map/npc-chalk-boy.webp';
+import npc132 from '../../assets/map/npc-cheese-man-back.webp';
+import npc133 from '../../assets/map/npc-cheese-man-side.webp';
+import npc134 from '../../assets/map/npc-cheese-man.webp';
+import npc135 from '../../assets/map/npc-chip-back.webp';
+import npc136 from '../../assets/map/npc-chip-side.webp';
+import npc137 from '../../assets/map/npc-chip.webp';
+import npc138 from '../../assets/map/npc-cian-back.webp';
+import npc139 from '../../assets/map/npc-cian-side.webp';
+import npc140 from '../../assets/map/npc-cian.webp';
+import npc141 from '../../assets/map/npc-clerk-back.webp';
+import npc142 from '../../assets/map/npc-clerk-side.webp';
+import npc143 from '../../assets/map/npc-clerk.webp';
+import npc144 from '../../assets/map/npc-cobbler-back.webp';
+import npc145 from '../../assets/map/npc-cobbler-side.webp';
+import npc146 from '../../assets/map/npc-cobbler.webp';
+import npc147 from '../../assets/map/npc-colleen-back.webp';
+import npc148 from '../../assets/map/npc-colleen-side.webp';
+import npc149 from '../../assets/map/npc-colleen.webp';
+import npc150 from '../../assets/map/npc-conner-back.webp';
+import npc151 from '../../assets/map/npc-conner-side.webp';
+import npc152 from '../../assets/map/npc-conner.webp';
+import npc153 from '../../assets/map/npc-conrad-back.webp';
+import npc154 from '../../assets/map/npc-conrad-side.webp';
+import npc155 from '../../assets/map/npc-conrad.webp';
+import npc156 from '../../assets/map/npc-corly-back.webp';
+import npc157 from '../../assets/map/npc-corly-side.webp';
+import npc158 from '../../assets/map/npc-corly.webp';
+import npc159 from '../../assets/map/npc-cyrus-back.webp';
+import npc160 from '../../assets/map/npc-cyrus-side.webp';
+import npc161 from '../../assets/map/npc-cyrus.webp';
+import npc162 from '../../assets/map/npc-daisy-back.webp';
+import npc163 from '../../assets/map/npc-daisy-side.webp';
+import npc164 from '../../assets/map/npc-daisy.webp';
+import npc165 from '../../assets/map/npc-danny-back.webp';
+import npc166 from '../../assets/map/npc-danny-side.webp';
+import npc167 from '../../assets/map/npc-danny.webp';
+import npc168 from '../../assets/map/npc-dayan-back.webp';
+import npc169 from '../../assets/map/npc-dayan-side.webp';
+import npc170 from '../../assets/map/npc-dayan.webp';
+import npc171 from '../../assets/map/npc-didi-back.webp';
+import npc172 from '../../assets/map/npc-didi-side.webp';
+import npc173 from '../../assets/map/npc-didi.webp';
+import npc174 from '../../assets/map/npc-dirk-back.webp';
+import npc175 from '../../assets/map/npc-dirk-side.webp';
+import npc176 from '../../assets/map/npc-dirk.webp';
+import npc177 from '../../assets/map/npc-dolly-back.webp';
+import npc178 from '../../assets/map/npc-dolly-side.webp';
+import npc179 from '../../assets/map/npc-dolly.webp';
+import npc180 from '../../assets/map/npc-donkey-doctor-back.webp';
+import npc181 from '../../assets/map/npc-donkey-doctor-side.webp';
+import npc182 from '../../assets/map/npc-donkey-doctor.webp';
+import npc183 from '../../assets/map/npc-dora-back.webp';
+import npc184 from '../../assets/map/npc-dora-side.webp';
+import npc185 from '../../assets/map/npc-dora.webp';
+import npc186 from '../../assets/map/npc-doreen-back.webp';
+import npc187 from '../../assets/map/npc-doreen-side.webp';
+import npc188 from '../../assets/map/npc-doreen.webp';
+import npc189 from '../../assets/map/npc-dorn-back.webp';
+import npc190 from '../../assets/map/npc-dorn-side.webp';
+import npc191 from '../../assets/map/npc-dorn.webp';
+import npc192 from '../../assets/map/npc-dorrie-back.webp';
+import npc193 from '../../assets/map/npc-dorrie-side.webp';
+import npc194 from '../../assets/map/npc-dorrie.webp';
+import npc195 from '../../assets/map/npc-drill-boy-back.webp';
+import npc196 from '../../assets/map/npc-drill-boy-side.webp';
+import npc197 from '../../assets/map/npc-drill-boy.webp';
+import npc198 from '../../assets/map/npc-duen-back.webp';
+import npc199 from '../../assets/map/npc-duen-left.webp';
+import npc200 from '../../assets/map/npc-duen-side.webp';
+import npc201 from '../../assets/map/npc-duen.webp';
+import npc202 from '../../assets/map/npc-dugan-back.webp';
+import npc203 from '../../assets/map/npc-dugan-side.webp';
+import npc204 from '../../assets/map/npc-dugan.webp';
+import npc205 from '../../assets/map/npc-dutch-back.webp';
+import npc206 from '../../assets/map/npc-dutch-side.webp';
+import npc207 from '../../assets/map/npc-dutch.webp';
+import npc208 from '../../assets/map/npc-duty-boy-back.webp';
+import npc209 from '../../assets/map/npc-duty-boy-side.webp';
+import npc210 from '../../assets/map/npc-duty-boy.webp';
+import npc211 from '../../assets/map/npc-edwin-back.webp';
+import npc212 from '../../assets/map/npc-edwin-side.webp';
+import npc213 from '../../assets/map/npc-edwin.webp';
+import npc214 from '../../assets/map/npc-elaine-back.webp';
+import npc215 from '../../assets/map/npc-elaine-side.webp';
+import npc216 from '../../assets/map/npc-elaine.webp';
+import npc217 from '../../assets/map/npc-emma-back.webp';
+import npc218 from '../../assets/map/npc-emma-side.webp';
+import npc219 from '../../assets/map/npc-emma.webp';
+import npc220 from '../../assets/map/npc-evan-carver-back.webp';
+import npc221 from '../../assets/map/npc-evan-carver-side.webp';
+import npc222 from '../../assets/map/npc-evan-carver.webp';
+import npc223 from '../../assets/map/npc-ewan-back.webp';
+import npc224 from '../../assets/map/npc-ewan-side.webp';
+import npc225 from '../../assets/map/npc-ewan.webp';
+import npc226 from '../../assets/map/npc-faro-back.webp';
+import npc227 from '../../assets/map/npc-faro-side.webp';
+import npc228 from '../../assets/map/npc-faro.webp';
+import npc229 from '../../assets/map/npc-ferryman-back.webp';
+import npc230 from '../../assets/map/npc-ferryman-side.webp';
+import npc231 from '../../assets/map/npc-ferryman.webp';
+import npc232 from '../../assets/map/npc-finn-back.webp';
+import npc233 from '../../assets/map/npc-finn-side.webp';
+import npc234 from '../../assets/map/npc-finn.webp';
+import npc235 from '../../assets/map/npc-first-boy-back.webp';
+import npc236 from '../../assets/map/npc-first-boy-side.webp';
+import npc237 from '../../assets/map/npc-first-boy.webp';
+import npc238 from '../../assets/map/npc-flo-back.webp';
+import npc239 from '../../assets/map/npc-flo-side.webp';
+import npc240 from '../../assets/map/npc-flo.webp';
+import npc241 from '../../assets/map/npc-flory-back.webp';
+import npc242 from '../../assets/map/npc-flory-side.webp';
+import npc243 from '../../assets/map/npc-flory.webp';
+import npc244 from '../../assets/map/npc-flour-aunt-back.webp';
+import npc245 from '../../assets/map/npc-flour-aunt-side.webp';
+import npc246 from '../../assets/map/npc-flour-aunt.webp';
+import npc247 from '../../assets/map/npc-fourth-hank-back.webp';
+import npc248 from '../../assets/map/npc-fourth-hank-side.webp';
+import npc249 from '../../assets/map/npc-fourth-hank.webp';
+import npc250 from '../../assets/map/npc-gant-back.webp';
+import npc251 from '../../assets/map/npc-gant-left.webp';
+import npc252 from '../../assets/map/npc-gant-side.webp';
+import npc253 from '../../assets/map/npc-gant.webp';
+import npc254 from '../../assets/map/npc-garo-back.webp';
+import npc255 from '../../assets/map/npc-garo-side.webp';
+import npc256 from '../../assets/map/npc-garo.webp';
+import npc257 from '../../assets/map/npc-gavin-back.webp';
+import npc258 from '../../assets/map/npc-gavin-side.webp';
+import npc259 from '../../assets/map/npc-gavin.webp';
+import npc260 from '../../assets/map/npc-gib-back.webp';
+import npc261 from '../../assets/map/npc-gib-side.webp';
+import npc262 from '../../assets/map/npc-gib.webp';
+import npc263 from '../../assets/map/npc-glenn-back.webp';
+import npc264 from '../../assets/map/npc-glenn-side.webp';
+import npc265 from '../../assets/map/npc-glenn.webp';
+import npc266 from '../../assets/map/npc-goose-back.webp';
+import npc267 from '../../assets/map/npc-goose-keeper-back.webp';
+import npc268 from '../../assets/map/npc-goose-keeper-side.webp';
+import npc269 from '../../assets/map/npc-goose-keeper.webp';
+import npc270 from '../../assets/map/npc-goose-side.webp';
+import npc271 from '../../assets/map/npc-goose.webp';
+import npc272 from '../../assets/map/npc-granny-ink-back.webp';
+import npc273 from '../../assets/map/npc-granny-ink-side.webp';
+import npc274 from '../../assets/map/npc-granny-ink.webp';
+import npc275 from '../../assets/map/npc-granny-wa-back.webp';
+import npc276 from '../../assets/map/npc-granny-wa-side.webp';
+import npc277 from '../../assets/map/npc-granny-wa.webp';
+import npc278 from '../../assets/map/npc-gray-back.webp';
+import npc279 from '../../assets/map/npc-gray-side.webp';
+import npc280 from '../../assets/map/npc-gray.webp';
+import npc281 from '../../assets/map/npc-greta-back.webp';
+import npc282 from '../../assets/map/npc-greta-side.webp';
+import npc283 from '../../assets/map/npc-greta.webp';
+import npc284 from '../../assets/map/npc-grinder-grey-back.webp';
+import npc285 from '../../assets/map/npc-grinder-grey-side.webp';
+import npc286 from '../../assets/map/npc-grinder-grey.webp';
+import npc287 from '../../assets/map/npc-gunni-back.webp';
+import npc288 from '../../assets/map/npc-gunni-side.webp';
+import npc289 from '../../assets/map/npc-gunni.webp';
+import npc290 from '../../assets/map/npc-gus-back.webp';
+import npc291 from '../../assets/map/npc-gus-side.webp';
+import npc292 from '../../assets/map/npc-gus.webp';
+import npc293 from '../../assets/map/npc-guy-back.webp';
+import npc294 from '../../assets/map/npc-guy-side.webp';
+import npc295 from '../../assets/map/npc-guy.webp';
+import npc296 from '../../assets/map/npc-hagen-back.webp';
+import npc297 from '../../assets/map/npc-hagen-side.webp';
+import npc298 from '../../assets/map/npc-hagen.webp';
+import npc299 from '../../assets/map/npc-haida-back.webp';
+import npc300 from '../../assets/map/npc-haida-side.webp';
+import npc301 from '../../assets/map/npc-haida.webp';
+import npc302 from '../../assets/map/npc-hand-granny-back.webp';
+import npc303 from '../../assets/map/npc-hand-granny-side.webp';
+import npc304 from '../../assets/map/npc-hand-granny.webp';
+import npc305 from '../../assets/map/npc-hank-back.webp';
+import npc306 from '../../assets/map/npc-hank-side.webp';
+import npc307 from '../../assets/map/npc-hank.webp';
+import npc308 from '../../assets/map/npc-hannah-back.webp';
+import npc309 from '../../assets/map/npc-hannah-side.webp';
+import npc310 from '../../assets/map/npc-hannah.webp';
+import npc311 from '../../assets/map/npc-hawk-back.webp';
+import npc312 from '../../assets/map/npc-hawk-side.webp';
+import npc313 from '../../assets/map/npc-hawk.webp';
+import npc314 from '../../assets/map/npc-hella-back.webp';
+import npc315 from '../../assets/map/npc-hella-side.webp';
+import npc316 from '../../assets/map/npc-hella.webp';
+import npc317 from '../../assets/map/npc-herbert-back.webp';
+import npc318 from '../../assets/map/npc-herbert-side.webp';
+import npc319 from '../../assets/map/npc-herbert.webp';
+import npc320 from '../../assets/map/npc-herman-back.webp';
+import npc321 from '../../assets/map/npc-herman-side.webp';
+import npc322 from '../../assets/map/npc-herman.webp';
+import npc323 from '../../assets/map/npc-hilda-back.webp';
+import npc324 from '../../assets/map/npc-hilda-side.webp';
+import npc325 from '../../assets/map/npc-hilda.webp';
+import npc326 from '../../assets/map/npc-hoarse-man-back.webp';
+import npc327 from '../../assets/map/npc-hoarse-man-side.webp';
+import npc328 from '../../assets/map/npc-hoarse-man.webp';
+import npc329 from '../../assets/map/npc-hoop-smith-back.webp';
+import npc330 from '../../assets/map/npc-hoop-smith-side.webp';
+import npc331 from '../../assets/map/npc-hoop-smith.webp';
+import npc332 from '../../assets/map/npc-hugo-back.webp';
+import npc333 from '../../assets/map/npc-hugo-side.webp';
+import npc334 from '../../assets/map/npc-hugo.webp';
+import npc335 from '../../assets/map/npc-hunt-back.webp';
+import npc336 from '../../assets/map/npc-hunt-side.webp';
+import npc337 from '../../assets/map/npc-hunt.webp';
+import npc338 from '../../assets/map/npc-hunter-back.webp';
+import npc339 from '../../assets/map/npc-hunter-side.webp';
+import npc340 from '../../assets/map/npc-hunter.webp';
+import npc341 from '../../assets/map/npc-ida-back.webp';
+import npc342 from '../../assets/map/npc-ida-side.webp';
+import npc343 from '../../assets/map/npc-ida.webp';
+import npc344 from '../../assets/map/npc-ike-back.webp';
+import npc345 from '../../assets/map/npc-ike-side.webp';
+import npc346 from '../../assets/map/npc-ike.webp';
+import npc347 from '../../assets/map/npc-inn-girl-back.webp';
+import npc348 from '../../assets/map/npc-inn-girl-side.webp';
+import npc349 from '../../assets/map/npc-inn-girl.webp';
+import npc350 from '../../assets/map/npc-innkeeper-back.webp';
+import npc351 from '../../assets/map/npc-innkeeper-side.webp';
+import npc352 from '../../assets/map/npc-innkeeper.webp';
+import npc353 from '../../assets/map/npc-ivo-back.webp';
+import npc354 from '../../assets/map/npc-ivo-side.webp';
+import npc355 from '../../assets/map/npc-ivo.webp';
+import npc356 from '../../assets/map/npc-jamie-back.webp';
+import npc357 from '../../assets/map/npc-jamie-side.webp';
+import npc358 from '../../assets/map/npc-jamie.webp';
+import npc359 from '../../assets/map/npc-jarro-back.webp';
+import npc360 from '../../assets/map/npc-jarro-play.webp';
+import npc361 from '../../assets/map/npc-jarro-side.webp';
+import npc362 from '../../assets/map/npc-jarro.webp';
+import npc363 from '../../assets/map/npc-jep-back.webp';
+import npc364 from '../../assets/map/npc-jep-side.webp';
+import npc365 from '../../assets/map/npc-jep.webp';
+import npc366 from '../../assets/map/npc-jessie-back.webp';
+import npc367 from '../../assets/map/npc-jessie-side.webp';
+import npc368 from '../../assets/map/npc-jessie.webp';
+import npc369 from '../../assets/map/npc-joan-back.webp';
+import npc370 from '../../assets/map/npc-joan-side.webp';
+import npc371 from '../../assets/map/npc-joan.webp';
+import npc372 from '../../assets/map/npc-joseph-back.webp';
+import npc373 from '../../assets/map/npc-joseph-side.webp';
+import npc374 from '../../assets/map/npc-joseph.webp';
+import npc375 from '../../assets/map/npc-kettle-boy-back.webp';
+import npc376 from '../../assets/map/npc-kettle-boy-side.webp';
+import npc377 from '../../assets/map/npc-kettle-boy.webp';
+import npc378 from '../../assets/map/npc-king-dog-back.webp';
+import npc379 from '../../assets/map/npc-king-dog-rest.webp';
+import npc380 from '../../assets/map/npc-king-dog-side.webp';
+import npc381 from '../../assets/map/npc-king-dog.webp';
+import npc382 from '../../assets/map/npc-kober-back.webp';
+import npc383 from '../../assets/map/npc-kober-side.webp';
+import npc384 from '../../assets/map/npc-kober.webp';
+import npc385 from '../../assets/map/npc-kole-back.webp';
+import npc386 from '../../assets/map/npc-kole-side.webp';
+import npc387 from '../../assets/map/npc-kole.webp';
+import npc388 from '../../assets/map/npc-kuno-back.webp';
+import npc389 from '../../assets/map/npc-kuno-side.webp';
+import npc390 from '../../assets/map/npc-kuno.webp';
+import npc391 from '../../assets/map/npc-late-aunt-back.webp';
+import npc392 from '../../assets/map/npc-late-aunt-side.webp';
+import npc393 from '../../assets/map/npc-late-aunt.webp';
+import npc394 from '../../assets/map/npc-linnie-back.webp';
+import npc395 from '../../assets/map/npc-linnie-side.webp';
+import npc396 from '../../assets/map/npc-linnie.webp';
+import npc397 from '../../assets/map/npc-little-afternoon-back.webp';
+import npc398 from '../../assets/map/npc-little-afternoon-side.webp';
+import npc399 from '../../assets/map/npc-little-afternoon.webp';
+import npc400 from '../../assets/map/npc-liv-back.webp';
+import npc401 from '../../assets/map/npc-liv-side.webp';
+import npc402 from '../../assets/map/npc-liv.webp';
+import npc403 from '../../assets/map/npc-locke-back.webp';
+import npc404 from '../../assets/map/npc-locke-side.webp';
+import npc405 from '../../assets/map/npc-locke.webp';
+import npc406 from '../../assets/map/npc-lost-boy-back.webp';
+import npc407 from '../../assets/map/npc-lost-boy-side.webp';
+import npc408 from '../../assets/map/npc-lost-boy.webp';
+import npc409 from '../../assets/map/npc-lotta-back.webp';
+import npc410 from '../../assets/map/npc-lotta-side.webp';
+import npc411 from '../../assets/map/npc-lotta.webp';
+import npc412 from '../../assets/map/npc-loud-man-back.webp';
+import npc413 from '../../assets/map/npc-loud-man-side.webp';
+import npc414 from '../../assets/map/npc-loud-man.webp';
+import npc415 from '../../assets/map/npc-luca-back.webp';
+import npc416 from '../../assets/map/npc-luca-side.webp';
+import npc417 from '../../assets/map/npc-luca.webp';
+import npc418 from '../../assets/map/npc-ludden-back.webp';
+import npc419 from '../../assets/map/npc-ludden-side.webp';
+import npc420 from '../../assets/map/npc-ludden.webp';
+import npc421 from '../../assets/map/npc-lulu-back.webp';
+import npc422 from '../../assets/map/npc-lulu-grown-back.webp';
+import npc423 from '../../assets/map/npc-lulu-grown-side.webp';
+import npc424 from '../../assets/map/npc-lulu-grown.webp';
+import npc425 from '../../assets/map/npc-lulu-side.webp';
+import npc426 from '../../assets/map/npc-lulu.webp';
+import npc427 from '../../assets/map/npc-luyi-back.webp';
+import npc428 from '../../assets/map/npc-luyi-side.webp';
+import npc429 from '../../assets/map/npc-luyi.webp';
+import npc430 from '../../assets/map/npc-maggie-back.webp';
+import npc431 from '../../assets/map/npc-maggie-side.webp';
+import npc432 from '../../assets/map/npc-maggie.webp';
+import npc433 from '../../assets/map/npc-malu-back.webp';
+import npc434 from '../../assets/map/npc-malu-side.webp';
+import npc435 from '../../assets/map/npc-malu.webp';
+import npc436 from '../../assets/map/npc-maree-back.webp';
+import npc437 from '../../assets/map/npc-maree-side.webp';
+import npc438 from '../../assets/map/npc-maree.webp';
+import npc439 from '../../assets/map/npc-marin-back.webp';
+import npc440 from '../../assets/map/npc-marin-side.webp';
+import npc441 from '../../assets/map/npc-marin.webp';
+import npc442 from '../../assets/map/npc-martha-back.webp';
+import npc443 from '../../assets/map/npc-martha-side.webp';
+import npc444 from '../../assets/map/npc-martha.webp';
+import npc445 from '../../assets/map/npc-martin-back.webp';
+import npc446 from '../../assets/map/npc-martin-side.webp';
+import npc447 from '../../assets/map/npc-martin.webp';
+import npc448 from '../../assets/map/npc-matty-back.webp';
+import npc449 from '../../assets/map/npc-matty-side.webp';
+import npc450 from '../../assets/map/npc-matty.webp';
+import npc451 from '../../assets/map/npc-maybel-back.webp';
+import npc452 from '../../assets/map/npc-maybel-side.webp';
+import npc453 from '../../assets/map/npc-maybel.webp';
+import npc454 from '../../assets/map/npc-mia-back.webp';
+import npc455 from '../../assets/map/npc-mia-side.webp';
+import npc456 from '../../assets/map/npc-mia.webp';
+import npc457 from '../../assets/map/npc-milo-back.webp';
+import npc458 from '../../assets/map/npc-milo-count.webp';
+import npc459 from '../../assets/map/npc-milo-look.webp';
+import npc460 from '../../assets/map/npc-milo-side.webp';
+import npc461 from '../../assets/map/npc-milo.webp';
+import npc462 from '../../assets/map/npc-mimi-back.webp';
+import npc463 from '../../assets/map/npc-mimi-side.webp';
+import npc464 from '../../assets/map/npc-mimi.webp';
+import npc465 from '../../assets/map/npc-mina-back.webp';
+import npc466 from '../../assets/map/npc-mina-side.webp';
+import npc467 from '../../assets/map/npc-mina.webp';
+import npc468 from '../../assets/map/npc-mindy-back.webp';
+import npc469 from '../../assets/map/npc-mindy-side.webp';
+import npc470 from '../../assets/map/npc-mindy.webp';
+import npc471 from '../../assets/map/npc-miner-back.webp';
+import npc472 from '../../assets/map/npc-miner-side.webp';
+import npc473 from '../../assets/map/npc-miner.webp';
+import npc474 from '../../assets/map/npc-mira-back.webp';
+import npc475 from '../../assets/map/npc-mira-side.webp';
+import npc476 from '../../assets/map/npc-mira.webp';
+import npc477 from '../../assets/map/npc-molly-back.webp';
+import npc478 from '../../assets/map/npc-molly-side.webp';
+import npc479 from '../../assets/map/npc-molly.webp';
+import npc480 from '../../assets/map/npc-mona-back.webp';
+import npc481 from '../../assets/map/npc-mona-side.webp';
+import npc482 from '../../assets/map/npc-mona.webp';
+import npc483 from '../../assets/map/npc-mori-back.webp';
+import npc484 from '../../assets/map/npc-mori-side.webp';
+import npc485 from '../../assets/map/npc-mori.webp';
+import npc486 from '../../assets/map/npc-ned-back.webp';
+import npc487 from '../../assets/map/npc-ned-side.webp';
+import npc488 from '../../assets/map/npc-ned.webp';
+import npc489 from '../../assets/map/npc-next-aunt-back.webp';
+import npc490 from '../../assets/map/npc-next-aunt-side.webp';
+import npc491 from '../../assets/map/npc-next-aunt.webp';
+import npc492 from '../../assets/map/npc-nida-back.webp';
+import npc493 from '../../assets/map/npc-nida-side.webp';
+import npc494 from '../../assets/map/npc-nida.webp';
+import npc495 from '../../assets/map/npc-nina-back.webp';
+import npc496 from '../../assets/map/npc-nina-side.webp';
+import npc497 from '../../assets/map/npc-nina.webp';
+import npc498 from '../../assets/map/npc-nisha-back.webp';
+import npc499 from '../../assets/map/npc-nisha-side.webp';
+import npc500 from '../../assets/map/npc-nisha.webp';
+import npc501 from '../../assets/map/npc-noah-back.webp';
+import npc502 from '../../assets/map/npc-noah-side.webp';
+import npc503 from '../../assets/map/npc-noah.webp';
+import npc504 from '../../assets/map/npc-noen-back.webp';
+import npc505 from '../../assets/map/npc-noen-side.webp';
+import npc506 from '../../assets/map/npc-noen.webp';
+import npc507 from '../../assets/map/npc-noodle-man-back.webp';
+import npc508 from '../../assets/map/npc-noodle-man-side.webp';
+import npc509 from '../../assets/map/npc-noodle-man.webp';
+import npc510 from '../../assets/map/npc-noodle-uncle-back.webp';
+import npc511 from '../../assets/map/npc-noodle-uncle-side.webp';
+import npc512 from '../../assets/map/npc-noodle-uncle.webp';
+import npc513 from '../../assets/map/npc-norm-back.webp';
+import npc514 from '../../assets/map/npc-norm-side.webp';
+import npc515 from '../../assets/map/npc-norm.webp';
+import npc516 from '../../assets/map/npc-norman-back.webp';
+import npc517 from '../../assets/map/npc-norman-side.webp';
+import npc518 from '../../assets/map/npc-norman.webp';
+import npc519 from '../../assets/map/npc-oddo-back.webp';
+import npc520 from '../../assets/map/npc-oddo-side.webp';
+import npc521 from '../../assets/map/npc-oddo.webp';
+import npc522 from '../../assets/map/npc-olaf-back.webp';
+import npc523 from '../../assets/map/npc-olaf-side.webp';
+import npc524 from '../../assets/map/npc-olaf.webp';
+import npc525 from '../../assets/map/npc-old-courier-back.webp';
+import npc526 from '../../assets/map/npc-old-courier-side.webp';
+import npc527 from '../../assets/map/npc-old-courier.webp';
+import npc528 from '../../assets/map/npc-old-fisher-back.webp';
+import npc529 from '../../assets/map/npc-old-fisher-side.webp';
+import npc530 from '../../assets/map/npc-old-fisher.webp';
+import npc531 from '../../assets/map/npc-ollie-boy-back.webp';
+import npc532 from '../../assets/map/npc-ollie-boy-side.webp';
+import npc533 from '../../assets/map/npc-ollie-boy.webp';
+import npc534 from '../../assets/map/npc-olsen-back.webp';
+import npc535 from '../../assets/map/npc-olsen-side.webp';
+import npc536 from '../../assets/map/npc-olsen.webp';
+import npc537 from '../../assets/map/npc-ona-back.webp';
+import npc538 from '../../assets/map/npc-ona-side.webp';
+import npc539 from '../../assets/map/npc-ona.webp';
+import npc540 from '../../assets/map/npc-orlo-back.webp';
+import npc541 from '../../assets/map/npc-orlo-side.webp';
+import npc542 from '../../assets/map/npc-orlo.webp';
+import npc543 from '../../assets/map/npc-orly-back.webp';
+import npc544 from '../../assets/map/npc-orly-side.webp';
+import npc545 from '../../assets/map/npc-orly.webp';
+import npc546 from '../../assets/map/npc-otis-back.webp';
+import npc547 from '../../assets/map/npc-otis-side.webp';
+import npc548 from '../../assets/map/npc-otis.webp';
+import npc549 from '../../assets/map/npc-pajama-man-back.webp';
+import npc550 from '../../assets/map/npc-pajama-man-side.webp';
+import npc551 from '../../assets/map/npc-pajama-man.webp';
+import npc552 from '../../assets/map/npc-parker-back.webp';
+import npc553 from '../../assets/map/npc-parker-side.webp';
+import npc554 from '../../assets/map/npc-parker-study.webp';
+import npc555 from '../../assets/map/npc-parker-yawn.webp';
+import npc556 from '../../assets/map/npc-parker.webp';
+import npc557 from '../../assets/map/npc-payne-back.webp';
+import npc558 from '../../assets/map/npc-payne-side.webp';
+import npc559 from '../../assets/map/npc-payne.webp';
+import npc560 from '../../assets/map/npc-pearl-back.webp';
+import npc561 from '../../assets/map/npc-pearl-side.webp';
+import npc562 from '../../assets/map/npc-pearl.webp';
+import npc563 from '../../assets/map/npc-peggy-back.webp';
+import npc564 from '../../assets/map/npc-peggy-side.webp';
+import npc565 from '../../assets/map/npc-peggy.webp';
+import npc566 from '../../assets/map/npc-pella-back.webp';
+import npc567 from '../../assets/map/npc-pella-side.webp';
+import npc568 from '../../assets/map/npc-pella.webp';
+import npc569 from '../../assets/map/npc-pelle-back.webp';
+import npc570 from '../../assets/map/npc-pelle-side.webp';
+import npc571 from '../../assets/map/npc-pelle.webp';
+import npc572 from '../../assets/map/npc-pena-back.webp';
+import npc573 from '../../assets/map/npc-pena-left.webp';
+import npc574 from '../../assets/map/npc-pena-side.webp';
+import npc575 from '../../assets/map/npc-pena.webp';
+import npc576 from '../../assets/map/npc-penny-back.webp';
+import npc577 from '../../assets/map/npc-penny-side.webp';
+import npc578 from '../../assets/map/npc-penny.webp';
+import npc579 from '../../assets/map/npc-percy-back.webp';
+import npc580 from '../../assets/map/npc-percy-side.webp';
+import npc581 from '../../assets/map/npc-percy.webp';
+import npc582 from '../../assets/map/npc-perry-back.webp';
+import npc583 from '../../assets/map/npc-perry-side.webp';
+import npc584 from '../../assets/map/npc-perry.webp';
+import npc585 from '../../assets/map/npc-peter-back.webp';
+import npc586 from '../../assets/map/npc-peter-side.webp';
+import npc587 from '../../assets/map/npc-peter.webp';
+import npc588 from '../../assets/map/npc-phoebe-back.webp';
+import npc589 from '../../assets/map/npc-phoebe-side.webp';
+import npc590 from '../../assets/map/npc-phoebe.webp';
+import npc591 from '../../assets/map/npc-pien-back.webp';
+import npc592 from '../../assets/map/npc-pien-side.webp';
+import npc593 from '../../assets/map/npc-pien.webp';
+import npc594 from '../../assets/map/npc-pip-back.webp';
+import npc595 from '../../assets/map/npc-pip-side.webp';
+import npc596 from '../../assets/map/npc-pip.webp';
+import npc597 from '../../assets/map/npc-pole-father-back.webp';
+import npc598 from '../../assets/map/npc-pole-father-side.webp';
+import npc599 from '../../assets/map/npc-pole-father.webp';
+import npc600 from '../../assets/map/npc-pot-wife-back.webp';
+import npc601 from '../../assets/map/npc-pot-wife-side.webp';
+import npc602 from '../../assets/map/npc-pot-wife.webp';
+import npc603 from '../../assets/map/npc-qrc-wait-back.webp';
+import npc604 from '../../assets/map/npc-qrc-wait-side.webp';
+import npc605 from '../../assets/map/npc-qrc-wait.webp';
+import npc606 from '../../assets/map/npc-queue-goose-back.webp';
+import npc607 from '../../assets/map/npc-queue-goose-side.webp';
+import npc608 from '../../assets/map/npc-queue-goose.webp';
+import npc609 from '../../assets/map/npc-quinn-back.webp';
+import npc610 from '../../assets/map/npc-quinn-side.webp';
+import npc611 from '../../assets/map/npc-quinn.webp';
+import npc612 from '../../assets/map/npc-randy-back.webp';
+import npc613 from '../../assets/map/npc-randy-side.webp';
+import npc614 from '../../assets/map/npc-randy.webp';
+import npc615 from '../../assets/map/npc-raymond-back.webp';
+import npc616 from '../../assets/map/npc-raymond-side.webp';
+import npc617 from '../../assets/map/npc-raymond.webp';
+import npc618 from '../../assets/map/npc-rhoda-back.webp';
+import npc619 from '../../assets/map/npc-rhoda-side.webp';
+import npc620 from '../../assets/map/npc-rhoda.webp';
+import npc621 from '../../assets/map/npc-rhodes-back.webp';
+import npc622 from '../../assets/map/npc-rhodes-side.webp';
+import npc623 from '../../assets/map/npc-rhodes.webp';
+import npc624 from '../../assets/map/npc-ribbon-woman-back.webp';
+import npc625 from '../../assets/map/npc-ribbon-woman-side.webp';
+import npc626 from '../../assets/map/npc-ribbon-woman.webp';
+import npc627 from '../../assets/map/npc-rita-back.webp';
+import npc628 from '../../assets/map/npc-rita-side.webp';
+import npc629 from '../../assets/map/npc-rita.webp';
+import npc630 from '../../assets/map/npc-roof-man-back.webp';
+import npc631 from '../../assets/map/npc-roof-man-side.webp';
+import npc632 from '../../assets/map/npc-roof-man.webp';
+import npc633 from '../../assets/map/npc-rope-saro-back.webp';
+import npc634 from '../../assets/map/npc-rope-saro-side.webp';
+import npc635 from '../../assets/map/npc-rope-saro.webp';
+import npc636 from '../../assets/map/npc-rory-back.webp';
+import npc637 from '../../assets/map/npc-rory-side.webp';
+import npc638 from '../../assets/map/npc-rory.webp';
+import npc639 from '../../assets/map/npc-rose-back.webp';
+import npc640 from '../../assets/map/npc-rose-side.webp';
+import npc641 from '../../assets/map/npc-rose.webp';
+import npc642 from '../../assets/map/npc-rowan-back.webp';
+import npc643 from '../../assets/map/npc-rowan-side.webp';
+import npc644 from '../../assets/map/npc-rowan.webp';
+import npc645 from '../../assets/map/npc-ruben-back.webp';
+import npc646 from '../../assets/map/npc-ruben-side.webp';
+import npc647 from '../../assets/map/npc-ruben.webp';
+import npc648 from '../../assets/map/npc-rupert-back.webp';
+import npc649 from '../../assets/map/npc-rupert-offer.webp';
+import npc650 from '../../assets/map/npc-rupert-side.webp';
+import npc651 from '../../assets/map/npc-rupert-wait.webp';
+import npc652 from '../../assets/map/npc-rupert.webp';
+import npc653 from '../../assets/map/npc-sabin-back.webp';
+import npc654 from '../../assets/map/npc-sabin-left.webp';
+import npc655 from '../../assets/map/npc-sabin-side.webp';
+import npc656 from '../../assets/map/npc-sabin.webp';
+import npc657 from '../../assets/map/npc-saddler-back.webp';
+import npc658 from '../../assets/map/npc-saddler-side.webp';
+import npc659 from '../../assets/map/npc-saddler.webp';
+import npc660 from '../../assets/map/npc-sally-back.webp';
+import npc661 from '../../assets/map/npc-sally-side.webp';
+import npc662 from '../../assets/map/npc-sally.webp';
+import npc663 from '../../assets/map/npc-salt-peddler-back.webp';
+import npc664 from '../../assets/map/npc-salt-peddler-side.webp';
+import npc665 from '../../assets/map/npc-salt-peddler.webp';
+import npc666 from '../../assets/map/npc-sam-back.webp';
+import npc667 from '../../assets/map/npc-sam-side.webp';
+import npc668 from '../../assets/map/npc-sam.webp';
+import npc669 from '../../assets/map/npc-scarf-lulu-back.webp';
+import npc670 from '../../assets/map/npc-scarf-lulu-side.webp';
+import npc671 from '../../assets/map/npc-scarf-lulu.webp';
+import npc672 from '../../assets/map/npc-sea-aunt-back.webp';
+import npc673 from '../../assets/map/npc-sea-aunt-side.webp';
+import npc674 from '../../assets/map/npc-sea-aunt.webp';
+import npc675 from '../../assets/map/npc-shadow-grandpa-back.webp';
+import npc676 from '../../assets/map/npc-shadow-grandpa-side.webp';
+import npc677 from '../../assets/map/npc-shadow-grandpa.webp';
+import npc678 from '../../assets/map/npc-shearer-back.webp';
+import npc679 from '../../assets/map/npc-shearer-side.webp';
+import npc680 from '../../assets/map/npc-shearer.webp';
+import npc681 from '../../assets/map/npc-shepherd-back.webp';
+import npc682 from '../../assets/map/npc-shepherd-side.webp';
+import npc683 from '../../assets/map/npc-shepherd.webp';
+import npc684 from '../../assets/map/npc-shipwright-back.webp';
+import npc685 from '../../assets/map/npc-shipwright-side.webp';
+import npc686 from '../../assets/map/npc-shipwright.webp';
+import npc687 from '../../assets/map/npc-simon-back.webp';
+import npc688 from '../../assets/map/npc-simon-hide.webp';
+import npc689 from '../../assets/map/npc-simon-read.webp';
+import npc690 from '../../assets/map/npc-simon-side.webp';
+import npc691 from '../../assets/map/npc-simon.webp';
+import npc692 from '../../assets/map/npc-slip-hat-back.webp';
+import npc693 from '../../assets/map/npc-slip-hat-side.webp';
+import npc694 from '../../assets/map/npc-slip-hat.webp';
+import npc695 from '../../assets/map/npc-small-kid-back.webp';
+import npc696 from '../../assets/map/npc-small-kid-side.webp';
+import npc697 from '../../assets/map/npc-small-kid.webp';
+import npc698 from '../../assets/map/npc-sophie-back.webp';
+import npc699 from '../../assets/map/npc-sophie-side.webp';
+import npc700 from '../../assets/map/npc-sophie.webp';
+import npc701 from '../../assets/map/npc-spoon-hank-back.webp';
+import npc702 from '../../assets/map/npc-spoon-hank-side.webp';
+import npc703 from '../../assets/map/npc-spoon-hank.webp';
+import npc704 from '../../assets/map/npc-st-banyan-market.webp';
+import npc705 from '../../assets/map/npc-st-cloud-sea-hut.webp';
+import npc706 from '../../assets/map/npc-st-covered-walk.webp';
+import npc707 from '../../assets/map/npc-st-dark-beach.webp';
+import npc708 from '../../assets/map/npc-st-flower-carts.webp';
+import npc709 from '../../assets/map/npc-st-free-tea.webp';
+import npc710 from '../../assets/map/npc-st-gold-lily-slope.webp';
+import npc711 from '../../assets/map/npc-st-green-bamboo.webp';
+import npc712 from '../../assets/map/npc-st-hanging-pencils.webp';
+import npc713 from '../../assets/map/npc-st-hundred-ponds.webp';
+import npc714 from '../../assets/map/npc-st-jelly-well.webp';
+import npc715 from '../../assets/map/npc-st-lantern-market.webp';
+import npc716 from '../../assets/map/npc-st-lights-out-hill.webp';
+import npc717 from '../../assets/map/npc-st-long-net-beach.webp';
+import npc718 from '../../assets/map/npc-st-marble-gorge.webp';
+import npc719 from '../../assets/map/npc-st-melon-sandbar.webp';
+import npc720 from '../../assets/map/npc-st-moon-gullies.webp';
+import npc721 from '../../assets/map/npc-st-oldest-tree.webp';
+import npc722 from '../../assets/map/npc-st-ox-sugar-mill.webp';
+import npc723 from '../../assets/map/npc-st-oyster-racks.webp';
+import npc724 from '../../assets/map/npc-st-persimmon-racks.webp';
+import npc725 from '../../assets/map/npc-st-seashell-pass.webp';
+import npc726 from '../../assets/map/npc-st-seven-storey-light.webp';
+import npc727 from '../../assets/map/npc-st-smoking-vale.webp';
+import npc728 from '../../assets/map/npc-st-spoonbill-marsh.webp';
+import npc729 from '../../assets/map/npc-st-swaying-bridge.webp';
+import npc730 from '../../assets/map/npc-st-switchback.webp';
+import npc731 from '../../assets/map/npc-st-thousand-steps.webp';
+import npc732 from '../../assets/map/npc-st-turtle-back-isle.webp';
+import npc733 from '../../assets/map/npc-st-walled-garden.webp';
+import npc734 from '../../assets/map/npc-suna-back.webp';
+import npc735 from '../../assets/map/npc-suna-side.webp';
+import npc736 from '../../assets/map/npc-suna.webp';
+import npc737 from '../../assets/map/npc-sunny-back.webp';
+import npc738 from '../../assets/map/npc-sunny-side.webp';
+import npc739 from '../../assets/map/npc-sunny.webp';
+import npc740 from '../../assets/map/npc-tabby-back.webp';
+import npc741 from '../../assets/map/npc-tabby-side.webp';
+import npc742 from '../../assets/map/npc-tabby.webp';
+import npc743 from '../../assets/map/npc-tailor-back.webp';
+import npc744 from '../../assets/map/npc-tailor-side.webp';
+import npc745 from '../../assets/map/npc-tailor.webp';
+import npc746 from '../../assets/map/npc-tasha-back.webp';
+import npc747 from '../../assets/map/npc-tasha-side.webp';
+import npc748 from '../../assets/map/npc-tasha.webp';
+import npc749 from '../../assets/map/npc-teacher-back.webp';
+import npc750 from '../../assets/map/npc-teacher-side.webp';
+import npc751 from '../../assets/map/npc-teacher.webp';
+import npc752 from '../../assets/map/npc-tent-aunt-back.webp';
+import npc753 from '../../assets/map/npc-tent-aunt-side.webp';
+import npc754 from '../../assets/map/npc-tent-aunt.webp';
+import npc755 from '../../assets/map/npc-tent-mother-back.webp';
+import npc756 from '../../assets/map/npc-tent-mother-side.webp';
+import npc757 from '../../assets/map/npc-tent-mother.webp';
+import npc758 from '../../assets/map/npc-tenth-goat-back.webp';
+import npc759 from '../../assets/map/npc-tenth-goat-side.webp';
+import npc760 from '../../assets/map/npc-tenth-goat.webp';
+import npc761 from '../../assets/map/npc-theo-back.webp';
+import npc762 from '../../assets/map/npc-theo-side.webp';
+import npc763 from '../../assets/map/npc-theo.webp';
+import npc764 from '../../assets/map/npc-thomas-back.webp';
+import npc765 from '../../assets/map/npc-thomas-side.webp';
+import npc766 from '../../assets/map/npc-thomas.webp';
+import npc767 from '../../assets/map/npc-thorne-back.webp';
+import npc768 from '../../assets/map/npc-thorne-side.webp';
+import npc769 from '../../assets/map/npc-thorne.webp';
+import npc770 from '../../assets/map/npc-tilda-back.webp';
+import npc771 from '../../assets/map/npc-tilda-side.webp';
+import npc772 from '../../assets/map/npc-tilda.webp';
+import npc773 from '../../assets/map/npc-tilly-back.webp';
+import npc774 from '../../assets/map/npc-tilly-side.webp';
+import npc775 from '../../assets/map/npc-tilly.webp';
+import npc776 from '../../assets/map/npc-tir-back.webp';
+import npc777 from '../../assets/map/npc-tir-side.webp';
+import npc778 from '../../assets/map/npc-tir.webp';
+import npc779 from '../../assets/map/npc-toby-back.webp';
+import npc780 from '../../assets/map/npc-toby-side.webp';
+import npc781 from '../../assets/map/npc-toby.webp';
+import npc782 from '../../assets/map/npc-took-back.webp';
+import npc783 from '../../assets/map/npc-took-side.webp';
+import npc784 from '../../assets/map/npc-took.webp';
+import npc785 from '../../assets/map/npc-torben-back.webp';
+import npc786 from '../../assets/map/npc-torben-side.webp';
+import npc787 from '../../assets/map/npc-torben.webp';
+import npc788 from '../../assets/map/npc-tovi-back.webp';
+import npc789 from '../../assets/map/npc-tovi-side.webp';
+import npc790 from '../../assets/map/npc-tovi.webp';
+import npc791 from '../../assets/map/npc-tune-lamb-back.webp';
+import npc792 from '../../assets/map/npc-tune-lamb-side.webp';
+import npc793 from '../../assets/map/npc-tune-lamb.webp';
+import npc794 from '../../assets/map/npc-vera-back.webp';
+import npc795 from '../../assets/map/npc-vera-side.webp';
+import npc796 from '../../assets/map/npc-vera.webp';
+import npc797 from '../../assets/map/npc-walter-back.webp';
+import npc798 from '../../assets/map/npc-walter-side.webp';
+import npc799 from '../../assets/map/npc-walter.webp';
+import npc800 from '../../assets/map/npc-wash-nelda-back.webp';
+import npc801 from '../../assets/map/npc-wash-nelda-side.webp';
+import npc802 from '../../assets/map/npc-wash-nelda.webp';
+import npc803 from '../../assets/map/npc-wendy-back.webp';
+import npc804 from '../../assets/map/npc-wendy-side.webp';
+import npc805 from '../../assets/map/npc-wendy.webp';
+import npc806 from '../../assets/map/npc-william-back.webp';
+import npc807 from '../../assets/map/npc-william-light.webp';
+import npc808 from '../../assets/map/npc-william-side.webp';
+import npc809 from '../../assets/map/npc-william.webp';
+import npc810 from '../../assets/map/npc-willy-back.webp';
+import npc811 from '../../assets/map/npc-willy-side.webp';
+import npc812 from '../../assets/map/npc-willy.webp';
+import npc813 from '../../assets/map/npc-wind-granny-back.webp';
+import npc814 from '../../assets/map/npc-wind-granny-side.webp';
+import npc815 from '../../assets/map/npc-wind-granny.webp';
+import npc816 from '../../assets/map/npc-window-boy-back.webp';
+import npc817 from '../../assets/map/npc-window-boy-side.webp';
+import npc818 from '../../assets/map/npc-window-boy.webp';
+import npc819 from '../../assets/map/npc-wynn-back.webp';
+import npc820 from '../../assets/map/npc-wynn-side.webp';
+import npc821 from '../../assets/map/npc-wynn.webp';
+import npc822 from '../../assets/map/npc-young-carpenter-back.webp';
+import npc823 from '../../assets/map/npc-young-carpenter-side.webp';
+import npc824 from '../../assets/map/npc-young-carpenter.webp';
 import form0 from '../../assets/dragon/forms/aurora.webp';
 import form1 from '../../assets/dragon/forms/banyan.webp';
 import form2 from '../../assets/dragon/forms/blizzard.webp';
@@ -6181,288 +6214,296 @@ export const TRACE: Readonly<Record<string, string>> = {
   'coin-bowl': trace44,
   'cork-line': trace45,
   'cough-sheet': trace46,
-  'crate-bowl': trace47,
-  'crawl-crab': trace48,
-  'crumb-mouse': trace49,
-  'crumbs-sill': trace50,
-  'crust-dish': trace51,
-  'crutch': trace52,
-  'cup-flower': trace53,
-  'cup-stack': trace54,
-  'dandelion-bare': trace55,
-  'dandelion': trace56,
-  'deck-potato-1': trace57,
-  'deck-potato-2': trace58,
-  'deck-potato-3': trace59,
-  'dipped-candles': trace60,
-  'donkey-clinic': trace61,
-  'double-bow-boat': trace62,
-  'drag-marks': trace63,
-  'dragon-cushion': trace64,
-  'dragon-rolls': trace65,
-  'ducks-afloat': trace66,
-  'duty-box': trace67,
-  'dyed-yarn': trace68,
-  'ear-cap': trace69,
-  'edge-bell': trace70,
-  'egg-barrel': trace71,
-  'eggshell': trace72,
-  'empty-lodge': trace73,
-  'evening-bench': trace74,
-  'faceless-knight': trace75,
-  'feather-pole-hats': trace76,
-  'ferry-picture': trace77,
-  'filled-hole': trace78,
-  'fire-ring': trace79,
-  'flower-pots': trace80,
-  'flower-sill': trace81,
-  'fog-bottle': trace82,
-  'foot-prints-line': trace83,
-  'fourth-rule': trace84,
-  'framed-replies': trace85,
-  'glove-flower': trace86,
-  'gloves-nail-single': trace87,
-  'gloves-nail': trace88,
-  'goat-on-table': trace89,
-  'goose-ferry': trace90,
-  'green-cape': trace91,
-  'green-thread': trace92,
-  'gull-chicks': trace93,
-  'gull-eggs': trace94,
-  'gull-hop': trace95,
-  'half-door-horse': trace96,
-  'half-feather-hat': trace97,
-  'hanging-lantern-iron': trace98,
-  'happy-mackerel': trace99,
-  'hat-branch': trace100,
-  'hat-hooks': trace101,
-  'hat-on-thorn': trace102,
-  'hen-nest': trace103,
-  'hen-on-eggs': trace104,
-  'hoist-lamp': trace105,
-  'hoof-flowers': trace106,
-  'horn-spoons': trace107,
-  'ink-bottles': trace108,
-  'ink-flowers': trace109,
-  'inn-signs-blank': trace110,
-  'inn-signs': trace111,
-  'iron-face': trace112,
-  'iron-pot-drum': trace113,
-  'iron-pot': trace114,
-  'jar-open': trace115,
-  'jar-red-yarn': trace116,
-  'kettles-row': trace117,
-  'key-and-hat': trace118,
-  'key-board': trace119,
-  'kneel-board': trace120,
-  'knots-stone': trace121,
-  'ladder-step': trace122,
-  'lamp-height': trace123,
-  'lamp-rest': trace124,
-  'lamp-rings': trace125,
-  'laundry-line': trace126,
-  'letter-planks': trace127,
-  'little-moths': trace128,
-  'luffa-1': trace129,
-  'luffa-2': trace130,
-  'luffa-3': trace131,
-  'magpie-one': trace132,
-  'magpie-twigs': trace133,
-  'magpie-two': trace134,
-  'map-carved': trace135,
-  'map-chalk': trace136,
-  'map-on-chest': trace137,
-  'market-stall': trace138,
-  'melon-flower': trace139,
-  'melon-fruit': trace140,
-  'melon-seedling': trace141,
-  'milepost-gift': trace142,
-  'mill-post-notches': trace143,
-  'mittens-nail': trace144,
-  'name-roll': trace145,
-  'narrow-prints': trace146,
-  'net-hammock': trace147,
-  'nightcap': trace148,
-  'note-line': trace149,
-  'note-pouch': trace150,
-  'oar-rest': trace151,
-  'old-cart-track': trace152,
-  'old-hoist': trace153,
-  'old-shaft': trace154,
-  'onion-strings': trace155,
-  'open-doors': trace156,
-  'open-notebook': trace157,
-  'padded-pole': trace158,
-  'paper-pinned': trace159,
-  'paper-wings': trace160,
-  'paper-wyverns': trace161,
-  'patch-blanket': trace162,
-  'patch-curtain': trace163,
-  'patched-net': trace164,
-  'path-bent': trace165,
-  'path-narrow': trace166,
-  'path-wide': trace167,
-  'paw-card': trace168,
-  'pea-barrel-1': trace169,
-  'pea-barrel-2': trace170,
-  'pea-barrel-3': trace171,
-  'pear-blanket': trace172,
-  'pear-old': trace173,
-  'pear-peel': trace174,
-  'pear-sprout': trace175,
-  'pear-strings': trace176,
-  'pear-tub-quilt': trace177,
-  'pear-tub': trace178,
-  'pear-twig': trace179,
-  'pen-by-cover': trace180,
-  'pie-slice': trace181,
-  'pillows-rail': trace182,
-  'pinwheels': trace183,
-  'plank-table': trace184,
-  'plot-0': trace185,
-  'plot-1': trace186,
-  'plot-2': trace187,
-  'plot-3': trace188,
-  'plot-bean-sprout-1': trace189,
-  'plot-bean-sprout-2': trace190,
-  'plot-bean-sprout-3': trace191,
-  'plot-cabbage-1': trace192,
-  'plot-cabbage-2': trace193,
-  'plot-cabbage-3': trace194,
-  'plot-loofah-1': trace195,
-  'plot-loofah-2': trace196,
-  'plot-loofah-3': trace197,
-  'plot-millet-1': trace198,
-  'plot-millet-2': trace199,
-  'plot-millet-3': trace200,
-  'plot-mint-1': trace201,
-  'plot-mint-2': trace202,
-  'plot-mint-3': trace203,
-  'plot-peanut-1': trace204,
-  'plot-peanut-2': trace205,
-  'plot-peanut-3': trace206,
-  'plot-potato-1': trace207,
-  'plot-potato-2': trace208,
-  'plot-potato-3': trace209,
-  'plot-pumpkin-1': trace210,
-  'plot-pumpkin-2': trace211,
-  'plot-pumpkin-3': trace212,
-  'plot-radish-1': trace213,
-  'plot-radish-2': trace214,
-  'plot-radish-3': trace215,
-  'plot-scallion-1': trace216,
-  'plot-scallion-2': trace217,
-  'plot-scallion-3': trace218,
-  'plot-strawberry-1': trace219,
-  'plot-strawberry-2': trace220,
-  'plot-strawberry-3': trace221,
-  'plot-sunflower-1': trace222,
-  'plot-sunflower-2': trace223,
-  'plot-sunflower-3': trace224,
-  'plot-sweet-potato-1': trace225,
-  'plot-sweet-potato-2': trace226,
-  'plot-sweet-potato-3': trace227,
-  'plot-tomato-1': trace228,
-  'plot-tomato-2': trace229,
-  'plot-tomato-3': trace230,
-  'plot-water-spinach-1': trace231,
-  'plot-water-spinach-2': trace232,
-  'plot-water-spinach-3': trace233,
-  'plot-wheat-1': trace234,
-  'plot-wheat-2': trace235,
-  'plot-wheat-3': trace236,
-  'poem-box': trace237,
-  'post-stone-horse': trace238,
-  'potato-cup': trace239,
-  'potato-cuttings': trace240,
-  'potato-vine': trace241,
-  'price-pegs': trace242,
-  'puddle-prints': trace243,
-  'question-jar': trace244,
-  'queue-goose': trace245,
-  'quiet-sheet': trace246,
-  'rabbit-gate': trace247,
-  'red-buoys': trace248,
-  'rice-cake-wall': trace249,
-  'roasted-apples': trace250,
-  'robin-stake': trace251,
-  'rock-flower': trace252,
-  'rope-knot': trace253,
-  'rope-mat': trace254,
-  'rope-ring': trace255,
-  'scale-hung': trace256,
-  'shark-bread': trace257,
-  'sheets-in-frame': trace258,
-  'shell-game': trace259,
-  'shoe-rack': trace260,
-  'shoe-row': trace261,
-  'shout-line': trace262,
-  'six-stones': trace263,
-  'small-bell-board': trace264,
-  'small-broom-flowers': trace265,
-  'smithy-wooden-horse': trace266,
-  'smoke-stool': trace267,
-  'snow-bricks': trace268,
-  'snow-house': trace269,
-  'snow-ring': trace270,
-  'snow-well': trace271,
-  'snowdrop-bloom': trace272,
-  'snowdrop-bud': trace273,
-  'snowdrop-tip': trace274,
-  'snowmen-line': trace275,
-  'soup-mark': trace276,
-  'sour-apples': trace277,
-  'sparrow-bath': trace278,
-  'spoil-heap': trace279,
-  'sprout-cup': trace280,
-  'staff-rack': trace281,
-  'stake-row': trace282,
-  'step-board': trace283,
-  'stone-chime': trace284,
-  'stone-path': trace285,
-  'stone-ring-lock': trace286,
-  'stone-sun': trace287,
-  'stool-blanket': trace288,
-  'stool-bowl': trace289,
-  'stool': trace290,
-  'stools-teapot': trace291,
-  'stove-cat': trace292,
-  'straw-bales': trace293,
-  'strawberry-basket': trace294,
-  'swallow-chicks': trace295,
-  'swallow-dye-1': trace296,
-  'swallow-dye-2': trace297,
-  'swallow-mud': trace298,
-  'swallow-nest': trace299,
-  'swallow-row': trace300,
-  'sword-hung': trace301,
-  'tag-line': trace302,
-  'thread-tails': trace303,
-  'three-spoons': trace304,
-  'thunder-chick': trace305,
-  'tiny-boats': trace306,
-  'toy-dragon': trace307,
-  'trim-grass': trace308,
-  'two-cups': trace309,
-  'two-maps-window': trace310,
-  'two-pots': trace311,
-  'two-ribbons': trace312,
-  'two-sticks': trace313,
-  'two-way-sign': trace314,
-  'warm-bowl': trace315,
-  'waving-figure': trace316,
-  'well-new-rope': trace317,
-  'wheat-ankle': trace318,
-  'wheat-door': trace319,
-  'wheat-seed': trace320,
-  'wheat-short': trace321,
-  'wheat-six': trace322,
-  'white-sheet': trace323,
-  'whose-turn': trace324,
-  'window-hat': trace325,
-  'word-stone': trace326,
-  'wyvern-asleep': trace327,
-  'yellow-dog': trace328,
+  'covered-tea': trace47,
+  'crate-bowl': trace48,
+  'crawl-crab': trace49,
+  'crumb-mouse': trace50,
+  'crumbs-sill': trace51,
+  'crust-dish': trace52,
+  'crutch': trace53,
+  'cup-flower': trace54,
+  'cup-stack': trace55,
+  'dandelion-bare': trace56,
+  'dandelion': trace57,
+  'deck-potato-1': trace58,
+  'deck-potato-2': trace59,
+  'deck-potato-3': trace60,
+  'dipped-candles': trace61,
+  'donkey-clinic': trace62,
+  'double-bow-boat': trace63,
+  'drag-marks': trace64,
+  'dragon-cushion': trace65,
+  'dragon-rolls': trace66,
+  'ducks-afloat': trace67,
+  'duty-box': trace68,
+  'dyed-yarn': trace69,
+  'ear-cap': trace70,
+  'edge-bell': trace71,
+  'egg-barrel': trace72,
+  'eggshell': trace73,
+  'empty-lodge': trace74,
+  'evening-bench': trace75,
+  'faceless-knight': trace76,
+  'feather-pole-hats': trace77,
+  'ferry-picture': trace78,
+  'filled-hole': trace79,
+  'fire-ring': trace80,
+  'flower-pots': trace81,
+  'flower-sill': trace82,
+  'fog-bottle': trace83,
+  'foot-prints-line': trace84,
+  'four-seeds': trace85,
+  'fourth-rule': trace86,
+  'framed-replies': trace87,
+  'glove-flower': trace88,
+  'gloves-nail-single': trace89,
+  'gloves-nail': trace90,
+  'goat-on-table': trace91,
+  'goose-ferry': trace92,
+  'green-cape': trace93,
+  'green-thread': trace94,
+  'gull-chicks': trace95,
+  'gull-eggs': trace96,
+  'gull-hop': trace97,
+  'half-door-horse': trace98,
+  'half-feather-hat': trace99,
+  'hanging-lantern-iron': trace100,
+  'happy-mackerel': trace101,
+  'hat-branch': trace102,
+  'hat-hooks': trace103,
+  'hat-on-thorn': trace104,
+  'hen-nest': trace105,
+  'hen-on-eggs': trace106,
+  'hoist-lamp': trace107,
+  'hoof-flowers': trace108,
+  'horn-spoons': trace109,
+  'ink-bottles': trace110,
+  'ink-flowers': trace111,
+  'inn-signs-blank': trace112,
+  'inn-signs': trace113,
+  'iron-face': trace114,
+  'iron-pot-drum': trace115,
+  'iron-pot': trace116,
+  'jar-open': trace117,
+  'jar-red-yarn': trace118,
+  'joanna-sprout': trace119,
+  'kettles-row': trace120,
+  'key-and-hat': trace121,
+  'key-board': trace122,
+  'kneel-board': trace123,
+  'knots-stone': trace124,
+  'ladder-step': trace125,
+  'lamp-height': trace126,
+  'lamp-rest': trace127,
+  'lamp-rings': trace128,
+  'laundry-line': trace129,
+  'letter-planks': trace130,
+  'little-moths': trace131,
+  'luffa-1': trace132,
+  'luffa-2': trace133,
+  'luffa-3': trace134,
+  'luo-letter': trace135,
+  'magpie-one': trace136,
+  'magpie-twigs': trace137,
+  'magpie-two': trace138,
+  'map-carved': trace139,
+  'map-chalk': trace140,
+  'map-on-chest': trace141,
+  'market-stall': trace142,
+  'melon-flower': trace143,
+  'melon-fruit': trace144,
+  'melon-seedling': trace145,
+  'milepost-gift': trace146,
+  'mill-post-notches': trace147,
+  'mittens-nail': trace148,
+  'name-roll': trace149,
+  'narrow-prints': trace150,
+  'net-hammock': trace151,
+  'nightcap': trace152,
+  'note-line': trace153,
+  'note-pouch': trace154,
+  'oar-rest': trace155,
+  'old-cart-track': trace156,
+  'old-hoist': trace157,
+  'old-shaft': trace158,
+  'onion-strings': trace159,
+  'open-doors': trace160,
+  'open-notebook': trace161,
+  'padded-pole': trace162,
+  'paper-pinned': trace163,
+  'paper-wings': trace164,
+  'paper-wyverns': trace165,
+  'patch-blanket': trace166,
+  'patch-curtain': trace167,
+  'patched-net': trace168,
+  'path-bent': trace169,
+  'path-narrow': trace170,
+  'path-wide': trace171,
+  'paw-card': trace172,
+  'pea-barrel-1': trace173,
+  'pea-barrel-2': trace174,
+  'pea-barrel-3': trace175,
+  'pear-blanket': trace176,
+  'pear-old': trace177,
+  'pear-peel': trace178,
+  'pear-sprout': trace179,
+  'pear-strings': trace180,
+  'pear-tub-quilt': trace181,
+  'pear-tub': trace182,
+  'pear-twig': trace183,
+  'pen-by-cover': trace184,
+  'pie-slice': trace185,
+  'pillows-rail': trace186,
+  'pinwheels': trace187,
+  'plank-table': trace188,
+  'plot-0': trace189,
+  'plot-1': trace190,
+  'plot-2': trace191,
+  'plot-3': trace192,
+  'plot-bean-sprout-1': trace193,
+  'plot-bean-sprout-2': trace194,
+  'plot-bean-sprout-3': trace195,
+  'plot-cabbage-1': trace196,
+  'plot-cabbage-2': trace197,
+  'plot-cabbage-3': trace198,
+  'plot-loofah-1': trace199,
+  'plot-loofah-2': trace200,
+  'plot-loofah-3': trace201,
+  'plot-millet-1': trace202,
+  'plot-millet-2': trace203,
+  'plot-millet-3': trace204,
+  'plot-mint-1': trace205,
+  'plot-mint-2': trace206,
+  'plot-mint-3': trace207,
+  'plot-peanut-1': trace208,
+  'plot-peanut-2': trace209,
+  'plot-peanut-3': trace210,
+  'plot-potato-1': trace211,
+  'plot-potato-2': trace212,
+  'plot-potato-3': trace213,
+  'plot-pumpkin-1': trace214,
+  'plot-pumpkin-2': trace215,
+  'plot-pumpkin-3': trace216,
+  'plot-radish-1': trace217,
+  'plot-radish-2': trace218,
+  'plot-radish-3': trace219,
+  'plot-scallion-1': trace220,
+  'plot-scallion-2': trace221,
+  'plot-scallion-3': trace222,
+  'plot-strawberry-1': trace223,
+  'plot-strawberry-2': trace224,
+  'plot-strawberry-3': trace225,
+  'plot-sunflower-1': trace226,
+  'plot-sunflower-2': trace227,
+  'plot-sunflower-3': trace228,
+  'plot-sweet-potato-1': trace229,
+  'plot-sweet-potato-2': trace230,
+  'plot-sweet-potato-3': trace231,
+  'plot-tomato-1': trace232,
+  'plot-tomato-2': trace233,
+  'plot-tomato-3': trace234,
+  'plot-water-spinach-1': trace235,
+  'plot-water-spinach-2': trace236,
+  'plot-water-spinach-3': trace237,
+  'plot-wheat-1': trace238,
+  'plot-wheat-2': trace239,
+  'plot-wheat-3': trace240,
+  'poem-box': trace241,
+  'post-stone-horse': trace242,
+  'potato-cup': trace243,
+  'potato-cuttings': trace244,
+  'potato-vine': trace245,
+  'price-pegs': trace246,
+  'puddle-prints': trace247,
+  'question-jar': trace248,
+  'queue-goose': trace249,
+  'quiet-sheet': trace250,
+  'rabbit-gate': trace251,
+  'red-buoys': trace252,
+  'rice-cake-wall': trace253,
+  'roasted-apples': trace254,
+  'robin-stake': trace255,
+  'rock-flower': trace256,
+  'rope-knot': trace257,
+  'rope-mat': trace258,
+  'rope-ring': trace259,
+  'scale-hung': trace260,
+  'shark-bread': trace261,
+  'sheets-in-frame': trace262,
+  'shell-game': trace263,
+  'shoe-rack': trace264,
+  'shoe-rails': trace265,
+  'shoe-row': trace266,
+  'shout-line': trace267,
+  'six-stones': trace268,
+  'small-bell-board': trace269,
+  'small-broom-flowers': trace270,
+  'smithy-wooden-horse': trace271,
+  'smoke-stool': trace272,
+  'snow-bricks': trace273,
+  'snow-house': trace274,
+  'snow-ring': trace275,
+  'snow-well': trace276,
+  'snowdrop-bloom': trace277,
+  'snowdrop-bud': trace278,
+  'snowdrop-tip': trace279,
+  'snowmen-line': trace280,
+  'soup-mark': trace281,
+  'sour-apples': trace282,
+  'sparrow-bath': trace283,
+  'spoil-heap': trace284,
+  'sprout-cup': trace285,
+  'staff-rack': trace286,
+  'stake-row': trace287,
+  'step-board': trace288,
+  'stone-chime': trace289,
+  'stone-path': trace290,
+  'stone-ring-lock': trace291,
+  'stone-sun': trace292,
+  'stool-blanket': trace293,
+  'stool-bowl': trace294,
+  'stool': trace295,
+  'stools-teapot': trace296,
+  'stove-cat': trace297,
+  'straw-bales': trace298,
+  'strawberry-basket': trace299,
+  'swallow-chicks': trace300,
+  'swallow-dye-1': trace301,
+  'swallow-dye-2': trace302,
+  'swallow-mud': trace303,
+  'swallow-nest': trace304,
+  'swallow-row': trace305,
+  'sword-hung': trace306,
+  'tag-line': trace307,
+  'thread-tails': trace308,
+  'three-spoons': trace309,
+  'thunder-chick': trace310,
+  'tiny-boats': trace311,
+  'todays-milk': trace312,
+  'toy-dragon': trace313,
+  'trim-grass': trace314,
+  'two-cups': trace315,
+  'two-lids': trace316,
+  'two-maps-window': trace317,
+  'two-pots': trace318,
+  'two-ribbons': trace319,
+  'two-sticks': trace320,
+  'two-way-sign': trace321,
+  'waiting-bowl': trace322,
+  'warm-bowl': trace323,
+  'waving-figure': trace324,
+  'well-new-rope': trace325,
+  'wheat-ankle': trace326,
+  'wheat-door': trace327,
+  'wheat-seed': trace328,
+  'wheat-short': trace329,
+  'wheat-six': trace330,
+  'white-sheet': trace331,
+  'whose-turn': trace332,
+  'window-hat': trace333,
+  'word-stone': trace334,
+  'wyvern-asleep': trace335,
+  'yellow-dog': trace336,
 };
 export const ROAD: Readonly<Record<string, string>> = {
   'mine': road0,
@@ -11375,728 +11416,753 @@ export const NPC: Readonly<Record<string, string>> = {
   'bill-back': npc75,
   'bill-side': npc76,
   'bill': npc77,
-  'book-girl-back': npc78,
-  'book-girl-side': npc79,
-  'book-girl': npc80,
-  'boton-back': npc81,
-  'boton-side': npc82,
-  'boton': npc83,
-  'box-girl-back': npc84,
-  'box-girl-side': npc85,
-  'box-girl': npc86,
-  'box-man-back': npc87,
-  'box-man-side': npc88,
-  'box-man': npc89,
-  'boy-father-back': npc90,
-  'boy-father-side': npc91,
-  'boy-father': npc92,
-  'braid-girl-back': npc93,
-  'braid-girl-side': npc94,
-  'braid-girl': npc95,
-  'bram-back': npc96,
-  'bram-side': npc97,
-  'bram': npc98,
-  'bran-back': npc99,
-  'bran-side': npc100,
-  'bran': npc101,
-  'brie-back': npc102,
-  'brie-side': npc103,
-  'brie': npc104,
-  'brolo-back': npc105,
-  'brolo-side': npc106,
-  'brolo': npc107,
-  'bruno-back': npc108,
-  'bruno-side': npc109,
-  'bruno': npc110,
-  'burn-back': npc111,
-  'burn-side': npc112,
-  'burn': npc113,
-  'button-lulu-back': npc114,
-  'button-lulu-side': npc115,
-  'button-lulu': npc116,
-  'cairn-man-back': npc117,
-  'cairn-man-side': npc118,
-  'cairn-man': npc119,
-  'captain-back': npc120,
-  'captain-side': npc121,
-  'captain': npc122,
-  'chalk-aunt-back': npc123,
-  'chalk-aunt-side': npc124,
-  'chalk-aunt': npc125,
-  'chalk-boy-back': npc126,
-  'chalk-boy-side': npc127,
-  'chalk-boy': npc128,
-  'cheese-man-back': npc129,
-  'cheese-man-side': npc130,
-  'cheese-man': npc131,
-  'chip-back': npc132,
-  'chip-side': npc133,
-  'chip': npc134,
-  'cian-back': npc135,
-  'cian-side': npc136,
-  'cian': npc137,
-  'clerk-back': npc138,
-  'clerk-side': npc139,
-  'clerk': npc140,
-  'cobbler-back': npc141,
-  'cobbler-side': npc142,
-  'cobbler': npc143,
-  'colleen-back': npc144,
-  'colleen-side': npc145,
-  'colleen': npc146,
-  'conner-back': npc147,
-  'conner-side': npc148,
-  'conner': npc149,
-  'conrad-back': npc150,
-  'conrad-side': npc151,
-  'conrad': npc152,
-  'corly-back': npc153,
-  'corly-side': npc154,
-  'corly': npc155,
-  'cyrus-back': npc156,
-  'cyrus-side': npc157,
-  'cyrus': npc158,
-  'daisy-back': npc159,
-  'daisy-side': npc160,
-  'daisy': npc161,
-  'danny-back': npc162,
-  'danny-side': npc163,
-  'danny': npc164,
-  'dayan-back': npc165,
-  'dayan-side': npc166,
-  'dayan': npc167,
-  'didi-back': npc168,
-  'didi-side': npc169,
-  'didi': npc170,
-  'dirk-back': npc171,
-  'dirk-side': npc172,
-  'dirk': npc173,
-  'dolly-back': npc174,
-  'dolly-side': npc175,
-  'dolly': npc176,
-  'dora-back': npc177,
-  'dora-side': npc178,
-  'dora': npc179,
-  'doreen-back': npc180,
-  'doreen-side': npc181,
-  'doreen': npc182,
-  'dorn-back': npc183,
-  'dorn-side': npc184,
-  'dorn': npc185,
-  'dorrie-back': npc186,
-  'dorrie-side': npc187,
-  'dorrie': npc188,
-  'drill-boy-back': npc189,
-  'drill-boy-side': npc190,
-  'drill-boy': npc191,
-  'duen-back': npc192,
-  'duen-side': npc193,
-  'duen': npc194,
-  'dugan-back': npc195,
-  'dugan-side': npc196,
-  'dugan': npc197,
-  'dutch-back': npc198,
-  'dutch-side': npc199,
-  'dutch': npc200,
-  'duty-boy-back': npc201,
-  'duty-boy-side': npc202,
-  'duty-boy': npc203,
-  'edwin-back': npc204,
-  'edwin-side': npc205,
-  'edwin': npc206,
-  'elaine-back': npc207,
-  'elaine-side': npc208,
-  'elaine': npc209,
-  'emma-back': npc210,
-  'emma-side': npc211,
-  'emma': npc212,
-  'evan-carver-back': npc213,
-  'evan-carver-side': npc214,
-  'evan-carver': npc215,
-  'ewan-back': npc216,
-  'ewan-side': npc217,
-  'ewan': npc218,
-  'faro-back': npc219,
-  'faro-side': npc220,
-  'faro': npc221,
-  'ferryman-back': npc222,
-  'ferryman-side': npc223,
-  'ferryman': npc224,
-  'finn-back': npc225,
-  'finn-side': npc226,
-  'finn': npc227,
-  'first-boy-back': npc228,
-  'first-boy-side': npc229,
-  'first-boy': npc230,
-  'flo-back': npc231,
-  'flo-side': npc232,
-  'flo': npc233,
-  'flory-back': npc234,
-  'flory-side': npc235,
-  'flory': npc236,
-  'flour-aunt-back': npc237,
-  'flour-aunt-side': npc238,
-  'flour-aunt': npc239,
-  'fourth-hank-back': npc240,
-  'fourth-hank-side': npc241,
-  'fourth-hank': npc242,
-  'gant-back': npc243,
-  'gant-side': npc244,
-  'gant': npc245,
-  'garo-back': npc246,
-  'garo-side': npc247,
-  'garo': npc248,
-  'gavin-back': npc249,
-  'gavin-side': npc250,
-  'gavin': npc251,
-  'gib-back': npc252,
-  'gib-side': npc253,
-  'gib': npc254,
-  'glenn-back': npc255,
-  'glenn-side': npc256,
-  'glenn': npc257,
-  'goose-back': npc258,
-  'goose-keeper-back': npc259,
-  'goose-keeper-side': npc260,
-  'goose-keeper': npc261,
-  'goose-side': npc262,
-  'goose': npc263,
-  'granny-ink-back': npc264,
-  'granny-ink-side': npc265,
-  'granny-ink': npc266,
-  'granny-wa-back': npc267,
-  'granny-wa-side': npc268,
-  'granny-wa': npc269,
-  'gray-back': npc270,
-  'gray-side': npc271,
-  'gray': npc272,
-  'greta-back': npc273,
-  'greta-side': npc274,
-  'greta': npc275,
-  'grinder-grey-back': npc276,
-  'grinder-grey-side': npc277,
-  'grinder-grey': npc278,
-  'gunni-back': npc279,
-  'gunni-side': npc280,
-  'gunni': npc281,
-  'gus-back': npc282,
-  'gus-side': npc283,
-  'gus': npc284,
-  'guy-back': npc285,
-  'guy-side': npc286,
-  'guy': npc287,
-  'hagen-back': npc288,
-  'hagen-side': npc289,
-  'hagen': npc290,
-  'haida-back': npc291,
-  'haida-side': npc292,
-  'haida': npc293,
-  'hand-granny-back': npc294,
-  'hand-granny-side': npc295,
-  'hand-granny': npc296,
-  'hank-back': npc297,
-  'hank-side': npc298,
-  'hank': npc299,
-  'hannah-back': npc300,
-  'hannah-side': npc301,
-  'hannah': npc302,
-  'hawk-back': npc303,
-  'hawk-side': npc304,
-  'hawk': npc305,
-  'hella-back': npc306,
-  'hella-side': npc307,
-  'hella': npc308,
-  'herbert-back': npc309,
-  'herbert-side': npc310,
-  'herbert': npc311,
-  'herman-back': npc312,
-  'herman-side': npc313,
-  'herman': npc314,
-  'hilda-back': npc315,
-  'hilda-side': npc316,
-  'hilda': npc317,
-  'hoarse-man-back': npc318,
-  'hoarse-man-side': npc319,
-  'hoarse-man': npc320,
-  'hoop-smith-back': npc321,
-  'hoop-smith-side': npc322,
-  'hoop-smith': npc323,
-  'hugo-back': npc324,
-  'hugo-side': npc325,
-  'hugo': npc326,
-  'hunt-back': npc327,
-  'hunt-side': npc328,
-  'hunt': npc329,
-  'hunter-back': npc330,
-  'hunter-side': npc331,
-  'hunter': npc332,
-  'ida-back': npc333,
-  'ida-side': npc334,
-  'ida': npc335,
-  'ike-back': npc336,
-  'ike-side': npc337,
-  'ike': npc338,
-  'inn-girl-back': npc339,
-  'inn-girl-side': npc340,
-  'inn-girl': npc341,
-  'innkeeper-back': npc342,
-  'innkeeper-side': npc343,
-  'innkeeper': npc344,
-  'ivo-back': npc345,
-  'ivo-side': npc346,
-  'ivo': npc347,
-  'jamie-back': npc348,
-  'jamie-side': npc349,
-  'jamie': npc350,
-  'jarro-back': npc351,
-  'jarro-play': npc352,
-  'jarro-side': npc353,
-  'jarro': npc354,
-  'jep-back': npc355,
-  'jep-side': npc356,
-  'jep': npc357,
-  'jessie-back': npc358,
-  'jessie-side': npc359,
-  'jessie': npc360,
-  'joan-back': npc361,
-  'joan-side': npc362,
-  'joan': npc363,
-  'joseph-back': npc364,
-  'joseph-side': npc365,
-  'joseph': npc366,
-  'kettle-boy-back': npc367,
-  'kettle-boy-side': npc368,
-  'kettle-boy': npc369,
-  'king-dog-back': npc370,
-  'king-dog-rest': npc371,
-  'king-dog-side': npc372,
-  'king-dog': npc373,
-  'kober-back': npc374,
-  'kober-side': npc375,
-  'kober': npc376,
-  'kole-back': npc377,
-  'kole-side': npc378,
-  'kole': npc379,
-  'kuno-back': npc380,
-  'kuno-side': npc381,
-  'kuno': npc382,
-  'late-aunt-back': npc383,
-  'late-aunt-side': npc384,
-  'late-aunt': npc385,
-  'linnie-back': npc386,
-  'linnie-side': npc387,
-  'linnie': npc388,
-  'liv-back': npc389,
-  'liv-side': npc390,
-  'liv': npc391,
-  'locke-back': npc392,
-  'locke-side': npc393,
-  'locke': npc394,
-  'lost-boy-back': npc395,
-  'lost-boy-side': npc396,
-  'lost-boy': npc397,
-  'lotta-back': npc398,
-  'lotta-side': npc399,
-  'lotta': npc400,
-  'loud-man-back': npc401,
-  'loud-man-side': npc402,
-  'loud-man': npc403,
-  'luca-back': npc404,
-  'luca-side': npc405,
-  'luca': npc406,
-  'ludden-back': npc407,
-  'ludden-side': npc408,
-  'ludden': npc409,
-  'lulu-back': npc410,
-  'lulu-grown-back': npc411,
-  'lulu-grown-side': npc412,
-  'lulu-grown': npc413,
-  'lulu-side': npc414,
-  'lulu': npc415,
-  'luyi-back': npc416,
-  'luyi-side': npc417,
-  'luyi': npc418,
-  'maggie-back': npc419,
-  'maggie-side': npc420,
-  'maggie': npc421,
-  'malu-back': npc422,
-  'malu-side': npc423,
-  'malu': npc424,
-  'maree-back': npc425,
-  'maree-side': npc426,
-  'maree': npc427,
-  'marin-back': npc428,
-  'marin-side': npc429,
-  'marin': npc430,
-  'martha-back': npc431,
-  'martha-side': npc432,
-  'martha': npc433,
-  'martin-back': npc434,
-  'martin-side': npc435,
-  'martin': npc436,
-  'matty-back': npc437,
-  'matty-side': npc438,
-  'matty': npc439,
-  'maybel-back': npc440,
-  'maybel-side': npc441,
-  'maybel': npc442,
-  'mia-back': npc443,
-  'mia-side': npc444,
-  'mia': npc445,
-  'milo-back': npc446,
-  'milo-count': npc447,
-  'milo-look': npc448,
-  'milo-side': npc449,
-  'milo': npc450,
-  'mimi-back': npc451,
-  'mimi-side': npc452,
-  'mimi': npc453,
-  'mina-back': npc454,
-  'mina-side': npc455,
-  'mina': npc456,
-  'mindy-back': npc457,
-  'mindy-side': npc458,
-  'mindy': npc459,
-  'miner-back': npc460,
-  'miner-side': npc461,
-  'miner': npc462,
-  'mira-back': npc463,
-  'mira-side': npc464,
-  'mira': npc465,
-  'molly-back': npc466,
-  'molly-side': npc467,
-  'molly': npc468,
-  'mona-back': npc469,
-  'mona-side': npc470,
-  'mona': npc471,
-  'mori-back': npc472,
-  'mori-side': npc473,
-  'mori': npc474,
-  'ned-back': npc475,
-  'ned-side': npc476,
-  'ned': npc477,
-  'next-aunt-back': npc478,
-  'next-aunt-side': npc479,
-  'next-aunt': npc480,
-  'nida-back': npc481,
-  'nida-side': npc482,
-  'nida': npc483,
-  'nina-back': npc484,
-  'nina-side': npc485,
-  'nina': npc486,
-  'nisha-back': npc487,
-  'nisha-side': npc488,
-  'nisha': npc489,
-  'noah-back': npc490,
-  'noah-side': npc491,
-  'noah': npc492,
-  'noen-back': npc493,
-  'noen-side': npc494,
-  'noen': npc495,
-  'noodle-man-back': npc496,
-  'noodle-man-side': npc497,
-  'noodle-man': npc498,
-  'noodle-uncle-back': npc499,
-  'noodle-uncle-side': npc500,
-  'noodle-uncle': npc501,
-  'norm-back': npc502,
-  'norm-side': npc503,
-  'norm': npc504,
-  'norman-back': npc505,
-  'norman-side': npc506,
-  'norman': npc507,
-  'oddo-back': npc508,
-  'oddo-side': npc509,
-  'oddo': npc510,
-  'olaf-back': npc511,
-  'olaf-side': npc512,
-  'olaf': npc513,
-  'old-courier-back': npc514,
-  'old-courier-side': npc515,
-  'old-courier': npc516,
-  'old-fisher-back': npc517,
-  'old-fisher-side': npc518,
-  'old-fisher': npc519,
-  'ollie-boy-back': npc520,
-  'ollie-boy-side': npc521,
-  'ollie-boy': npc522,
-  'olsen-back': npc523,
-  'olsen-side': npc524,
-  'olsen': npc525,
-  'ona-back': npc526,
-  'ona-side': npc527,
-  'ona': npc528,
-  'orlo-back': npc529,
-  'orlo-side': npc530,
-  'orlo': npc531,
-  'orly-back': npc532,
-  'orly-side': npc533,
-  'orly': npc534,
-  'otis-back': npc535,
-  'otis-side': npc536,
-  'otis': npc537,
-  'pajama-man-back': npc538,
-  'pajama-man-side': npc539,
-  'pajama-man': npc540,
-  'parker-back': npc541,
-  'parker-side': npc542,
-  'parker-study': npc543,
-  'parker-yawn': npc544,
-  'parker': npc545,
-  'payne-back': npc546,
-  'payne-side': npc547,
-  'payne': npc548,
-  'pearl-back': npc549,
-  'pearl-side': npc550,
-  'pearl': npc551,
-  'peggy-back': npc552,
-  'peggy-side': npc553,
-  'peggy': npc554,
-  'pella-back': npc555,
-  'pella-side': npc556,
-  'pella': npc557,
-  'pelle-back': npc558,
-  'pelle-side': npc559,
-  'pelle': npc560,
-  'pena-back': npc561,
-  'pena-side': npc562,
-  'pena': npc563,
-  'penny-back': npc564,
-  'penny-side': npc565,
-  'penny': npc566,
-  'percy-back': npc567,
-  'percy-side': npc568,
-  'percy': npc569,
-  'perry-back': npc570,
-  'perry-side': npc571,
-  'perry': npc572,
-  'peter-back': npc573,
-  'peter-side': npc574,
-  'peter': npc575,
-  'phoebe-back': npc576,
-  'phoebe-side': npc577,
-  'phoebe': npc578,
-  'pien-back': npc579,
-  'pien-side': npc580,
-  'pien': npc581,
-  'pip-back': npc582,
-  'pip-side': npc583,
-  'pip': npc584,
-  'pole-father-back': npc585,
-  'pole-father-side': npc586,
-  'pole-father': npc587,
-  'pot-wife-back': npc588,
-  'pot-wife-side': npc589,
-  'pot-wife': npc590,
-  'queue-goose-back': npc591,
-  'queue-goose-side': npc592,
-  'queue-goose': npc593,
-  'quinn-back': npc594,
-  'quinn-side': npc595,
-  'quinn': npc596,
-  'randy-back': npc597,
-  'randy-side': npc598,
-  'randy': npc599,
-  'raymond-back': npc600,
-  'raymond-side': npc601,
-  'raymond': npc602,
-  'rhoda-back': npc603,
-  'rhoda-side': npc604,
-  'rhoda': npc605,
-  'rhodes-back': npc606,
-  'rhodes-side': npc607,
-  'rhodes': npc608,
-  'ribbon-woman-back': npc609,
-  'ribbon-woman-side': npc610,
-  'ribbon-woman': npc611,
-  'rita-back': npc612,
-  'rita-side': npc613,
-  'rita': npc614,
-  'roof-man-back': npc615,
-  'roof-man-side': npc616,
-  'roof-man': npc617,
-  'rope-saro-back': npc618,
-  'rope-saro-side': npc619,
-  'rope-saro': npc620,
-  'rory-back': npc621,
-  'rory-side': npc622,
-  'rory': npc623,
-  'rose-back': npc624,
-  'rose-side': npc625,
-  'rose': npc626,
-  'rowan-back': npc627,
-  'rowan-side': npc628,
-  'rowan': npc629,
-  'ruben-back': npc630,
-  'ruben-side': npc631,
-  'ruben': npc632,
-  'rupert-back': npc633,
-  'rupert-offer': npc634,
-  'rupert-side': npc635,
-  'rupert-wait': npc636,
-  'rupert': npc637,
-  'sabin-back': npc638,
-  'sabin-side': npc639,
-  'sabin': npc640,
-  'saddler-back': npc641,
-  'saddler-side': npc642,
-  'saddler': npc643,
-  'sally-back': npc644,
-  'sally-side': npc645,
-  'sally': npc646,
-  'salt-peddler-back': npc647,
-  'salt-peddler-side': npc648,
-  'salt-peddler': npc649,
-  'sam-back': npc650,
-  'sam-side': npc651,
-  'sam': npc652,
-  'scarf-lulu-back': npc653,
-  'scarf-lulu-side': npc654,
-  'scarf-lulu': npc655,
-  'sea-aunt-back': npc656,
-  'sea-aunt-side': npc657,
-  'sea-aunt': npc658,
-  'shadow-grandpa-back': npc659,
-  'shadow-grandpa-side': npc660,
-  'shadow-grandpa': npc661,
-  'shearer-back': npc662,
-  'shearer-side': npc663,
-  'shearer': npc664,
-  'shepherd-back': npc665,
-  'shepherd-side': npc666,
-  'shepherd': npc667,
-  'shipwright-back': npc668,
-  'shipwright-side': npc669,
-  'shipwright': npc670,
-  'simon-back': npc671,
-  'simon-hide': npc672,
-  'simon-read': npc673,
-  'simon-side': npc674,
-  'simon': npc675,
-  'small-kid-back': npc676,
-  'small-kid-side': npc677,
-  'small-kid': npc678,
-  'sophie-back': npc679,
-  'sophie-side': npc680,
-  'sophie': npc681,
-  'spoon-hank-back': npc682,
-  'spoon-hank-side': npc683,
-  'spoon-hank': npc684,
-  'st-banyan-market': npc685,
-  'st-cloud-sea-hut': npc686,
-  'st-covered-walk': npc687,
-  'st-dark-beach': npc688,
-  'st-flower-carts': npc689,
-  'st-free-tea': npc690,
-  'st-gold-lily-slope': npc691,
-  'st-green-bamboo': npc692,
-  'st-hanging-pencils': npc693,
-  'st-hundred-ponds': npc694,
-  'st-jelly-well': npc695,
-  'st-lantern-market': npc696,
-  'st-lights-out-hill': npc697,
-  'st-long-net-beach': npc698,
-  'st-marble-gorge': npc699,
-  'st-melon-sandbar': npc700,
-  'st-moon-gullies': npc701,
-  'st-oldest-tree': npc702,
-  'st-ox-sugar-mill': npc703,
-  'st-oyster-racks': npc704,
-  'st-persimmon-racks': npc705,
-  'st-seashell-pass': npc706,
-  'st-seven-storey-light': npc707,
-  'st-smoking-vale': npc708,
-  'st-spoonbill-marsh': npc709,
-  'st-swaying-bridge': npc710,
-  'st-switchback': npc711,
-  'st-thousand-steps': npc712,
-  'st-turtle-back-isle': npc713,
-  'st-walled-garden': npc714,
-  'suna-back': npc715,
-  'suna-side': npc716,
-  'suna': npc717,
-  'sunny-back': npc718,
-  'sunny-side': npc719,
-  'sunny': npc720,
-  'tabby-back': npc721,
-  'tabby-side': npc722,
-  'tabby': npc723,
-  'tailor-back': npc724,
-  'tailor-side': npc725,
-  'tailor': npc726,
-  'tasha-back': npc727,
-  'tasha-side': npc728,
-  'tasha': npc729,
-  'teacher-back': npc730,
-  'teacher-side': npc731,
-  'teacher': npc732,
-  'tent-aunt-back': npc733,
-  'tent-aunt-side': npc734,
-  'tent-aunt': npc735,
-  'tent-mother-back': npc736,
-  'tent-mother-side': npc737,
-  'tent-mother': npc738,
-  'theo-back': npc739,
-  'theo-side': npc740,
-  'theo': npc741,
-  'thomas-back': npc742,
-  'thomas-side': npc743,
-  'thomas': npc744,
-  'thorne-back': npc745,
-  'thorne-side': npc746,
-  'thorne': npc747,
-  'tilda-back': npc748,
-  'tilda-side': npc749,
-  'tilda': npc750,
-  'tilly-back': npc751,
-  'tilly-side': npc752,
-  'tilly': npc753,
-  'tir-back': npc754,
-  'tir-side': npc755,
-  'tir': npc756,
-  'toby-back': npc757,
-  'toby-side': npc758,
-  'toby': npc759,
-  'took-back': npc760,
-  'took-side': npc761,
-  'took': npc762,
-  'torben-back': npc763,
-  'torben-side': npc764,
-  'torben': npc765,
-  'tovi-back': npc766,
-  'tovi-side': npc767,
-  'tovi': npc768,
-  'vera-back': npc769,
-  'vera-side': npc770,
-  'vera': npc771,
-  'walter-back': npc772,
-  'walter-side': npc773,
-  'walter': npc774,
-  'wash-nelda-back': npc775,
-  'wash-nelda-side': npc776,
-  'wash-nelda': npc777,
-  'wendy-back': npc778,
-  'wendy-side': npc779,
-  'wendy': npc780,
-  'william-back': npc781,
-  'william-light': npc782,
-  'william-side': npc783,
-  'william': npc784,
-  'willy-back': npc785,
-  'willy-side': npc786,
-  'willy': npc787,
-  'wind-granny-back': npc788,
-  'wind-granny-side': npc789,
-  'wind-granny': npc790,
-  'window-boy-back': npc791,
-  'window-boy-side': npc792,
-  'window-boy': npc793,
-  'wynn-back': npc794,
-  'wynn-side': npc795,
-  'wynn': npc796,
-  'young-carpenter-back': npc797,
-  'young-carpenter-side': npc798,
-  'young-carpenter': npc799,
+  'black-goat-back': npc78,
+  'black-goat-side': npc79,
+  'black-goat': npc80,
+  'book-girl-back': npc81,
+  'book-girl-side': npc82,
+  'book-girl': npc83,
+  'boton-back': npc84,
+  'boton-side': npc85,
+  'boton': npc86,
+  'box-girl-back': npc87,
+  'box-girl-side': npc88,
+  'box-girl': npc89,
+  'box-man-back': npc90,
+  'box-man-side': npc91,
+  'box-man': npc92,
+  'boy-father-back': npc93,
+  'boy-father-side': npc94,
+  'boy-father': npc95,
+  'braid-girl-back': npc96,
+  'braid-girl-side': npc97,
+  'braid-girl': npc98,
+  'bram-back': npc99,
+  'bram-side': npc100,
+  'bram': npc101,
+  'bran-back': npc102,
+  'bran-side': npc103,
+  'bran': npc104,
+  'brie-back': npc105,
+  'brie-side': npc106,
+  'brie': npc107,
+  'brolo-back': npc108,
+  'brolo-side': npc109,
+  'brolo': npc110,
+  'bruno-back': npc111,
+  'bruno-side': npc112,
+  'bruno': npc113,
+  'burn-back': npc114,
+  'burn-side': npc115,
+  'burn': npc116,
+  'button-lulu-back': npc117,
+  'button-lulu-side': npc118,
+  'button-lulu': npc119,
+  'cairn-man-back': npc120,
+  'cairn-man-side': npc121,
+  'cairn-man': npc122,
+  'captain-back': npc123,
+  'captain-side': npc124,
+  'captain': npc125,
+  'chalk-aunt-back': npc126,
+  'chalk-aunt-side': npc127,
+  'chalk-aunt': npc128,
+  'chalk-boy-back': npc129,
+  'chalk-boy-side': npc130,
+  'chalk-boy': npc131,
+  'cheese-man-back': npc132,
+  'cheese-man-side': npc133,
+  'cheese-man': npc134,
+  'chip-back': npc135,
+  'chip-side': npc136,
+  'chip': npc137,
+  'cian-back': npc138,
+  'cian-side': npc139,
+  'cian': npc140,
+  'clerk-back': npc141,
+  'clerk-side': npc142,
+  'clerk': npc143,
+  'cobbler-back': npc144,
+  'cobbler-side': npc145,
+  'cobbler': npc146,
+  'colleen-back': npc147,
+  'colleen-side': npc148,
+  'colleen': npc149,
+  'conner-back': npc150,
+  'conner-side': npc151,
+  'conner': npc152,
+  'conrad-back': npc153,
+  'conrad-side': npc154,
+  'conrad': npc155,
+  'corly-back': npc156,
+  'corly-side': npc157,
+  'corly': npc158,
+  'cyrus-back': npc159,
+  'cyrus-side': npc160,
+  'cyrus': npc161,
+  'daisy-back': npc162,
+  'daisy-side': npc163,
+  'daisy': npc164,
+  'danny-back': npc165,
+  'danny-side': npc166,
+  'danny': npc167,
+  'dayan-back': npc168,
+  'dayan-side': npc169,
+  'dayan': npc170,
+  'didi-back': npc171,
+  'didi-side': npc172,
+  'didi': npc173,
+  'dirk-back': npc174,
+  'dirk-side': npc175,
+  'dirk': npc176,
+  'dolly-back': npc177,
+  'dolly-side': npc178,
+  'dolly': npc179,
+  'donkey-doctor-back': npc180,
+  'donkey-doctor-side': npc181,
+  'donkey-doctor': npc182,
+  'dora-back': npc183,
+  'dora-side': npc184,
+  'dora': npc185,
+  'doreen-back': npc186,
+  'doreen-side': npc187,
+  'doreen': npc188,
+  'dorn-back': npc189,
+  'dorn-side': npc190,
+  'dorn': npc191,
+  'dorrie-back': npc192,
+  'dorrie-side': npc193,
+  'dorrie': npc194,
+  'drill-boy-back': npc195,
+  'drill-boy-side': npc196,
+  'drill-boy': npc197,
+  'duen-back': npc198,
+  'duen-left': npc199,
+  'duen-side': npc200,
+  'duen': npc201,
+  'dugan-back': npc202,
+  'dugan-side': npc203,
+  'dugan': npc204,
+  'dutch-back': npc205,
+  'dutch-side': npc206,
+  'dutch': npc207,
+  'duty-boy-back': npc208,
+  'duty-boy-side': npc209,
+  'duty-boy': npc210,
+  'edwin-back': npc211,
+  'edwin-side': npc212,
+  'edwin': npc213,
+  'elaine-back': npc214,
+  'elaine-side': npc215,
+  'elaine': npc216,
+  'emma-back': npc217,
+  'emma-side': npc218,
+  'emma': npc219,
+  'evan-carver-back': npc220,
+  'evan-carver-side': npc221,
+  'evan-carver': npc222,
+  'ewan-back': npc223,
+  'ewan-side': npc224,
+  'ewan': npc225,
+  'faro-back': npc226,
+  'faro-side': npc227,
+  'faro': npc228,
+  'ferryman-back': npc229,
+  'ferryman-side': npc230,
+  'ferryman': npc231,
+  'finn-back': npc232,
+  'finn-side': npc233,
+  'finn': npc234,
+  'first-boy-back': npc235,
+  'first-boy-side': npc236,
+  'first-boy': npc237,
+  'flo-back': npc238,
+  'flo-side': npc239,
+  'flo': npc240,
+  'flory-back': npc241,
+  'flory-side': npc242,
+  'flory': npc243,
+  'flour-aunt-back': npc244,
+  'flour-aunt-side': npc245,
+  'flour-aunt': npc246,
+  'fourth-hank-back': npc247,
+  'fourth-hank-side': npc248,
+  'fourth-hank': npc249,
+  'gant-back': npc250,
+  'gant-left': npc251,
+  'gant-side': npc252,
+  'gant': npc253,
+  'garo-back': npc254,
+  'garo-side': npc255,
+  'garo': npc256,
+  'gavin-back': npc257,
+  'gavin-side': npc258,
+  'gavin': npc259,
+  'gib-back': npc260,
+  'gib-side': npc261,
+  'gib': npc262,
+  'glenn-back': npc263,
+  'glenn-side': npc264,
+  'glenn': npc265,
+  'goose-back': npc266,
+  'goose-keeper-back': npc267,
+  'goose-keeper-side': npc268,
+  'goose-keeper': npc269,
+  'goose-side': npc270,
+  'goose': npc271,
+  'granny-ink-back': npc272,
+  'granny-ink-side': npc273,
+  'granny-ink': npc274,
+  'granny-wa-back': npc275,
+  'granny-wa-side': npc276,
+  'granny-wa': npc277,
+  'gray-back': npc278,
+  'gray-side': npc279,
+  'gray': npc280,
+  'greta-back': npc281,
+  'greta-side': npc282,
+  'greta': npc283,
+  'grinder-grey-back': npc284,
+  'grinder-grey-side': npc285,
+  'grinder-grey': npc286,
+  'gunni-back': npc287,
+  'gunni-side': npc288,
+  'gunni': npc289,
+  'gus-back': npc290,
+  'gus-side': npc291,
+  'gus': npc292,
+  'guy-back': npc293,
+  'guy-side': npc294,
+  'guy': npc295,
+  'hagen-back': npc296,
+  'hagen-side': npc297,
+  'hagen': npc298,
+  'haida-back': npc299,
+  'haida-side': npc300,
+  'haida': npc301,
+  'hand-granny-back': npc302,
+  'hand-granny-side': npc303,
+  'hand-granny': npc304,
+  'hank-back': npc305,
+  'hank-side': npc306,
+  'hank': npc307,
+  'hannah-back': npc308,
+  'hannah-side': npc309,
+  'hannah': npc310,
+  'hawk-back': npc311,
+  'hawk-side': npc312,
+  'hawk': npc313,
+  'hella-back': npc314,
+  'hella-side': npc315,
+  'hella': npc316,
+  'herbert-back': npc317,
+  'herbert-side': npc318,
+  'herbert': npc319,
+  'herman-back': npc320,
+  'herman-side': npc321,
+  'herman': npc322,
+  'hilda-back': npc323,
+  'hilda-side': npc324,
+  'hilda': npc325,
+  'hoarse-man-back': npc326,
+  'hoarse-man-side': npc327,
+  'hoarse-man': npc328,
+  'hoop-smith-back': npc329,
+  'hoop-smith-side': npc330,
+  'hoop-smith': npc331,
+  'hugo-back': npc332,
+  'hugo-side': npc333,
+  'hugo': npc334,
+  'hunt-back': npc335,
+  'hunt-side': npc336,
+  'hunt': npc337,
+  'hunter-back': npc338,
+  'hunter-side': npc339,
+  'hunter': npc340,
+  'ida-back': npc341,
+  'ida-side': npc342,
+  'ida': npc343,
+  'ike-back': npc344,
+  'ike-side': npc345,
+  'ike': npc346,
+  'inn-girl-back': npc347,
+  'inn-girl-side': npc348,
+  'inn-girl': npc349,
+  'innkeeper-back': npc350,
+  'innkeeper-side': npc351,
+  'innkeeper': npc352,
+  'ivo-back': npc353,
+  'ivo-side': npc354,
+  'ivo': npc355,
+  'jamie-back': npc356,
+  'jamie-side': npc357,
+  'jamie': npc358,
+  'jarro-back': npc359,
+  'jarro-play': npc360,
+  'jarro-side': npc361,
+  'jarro': npc362,
+  'jep-back': npc363,
+  'jep-side': npc364,
+  'jep': npc365,
+  'jessie-back': npc366,
+  'jessie-side': npc367,
+  'jessie': npc368,
+  'joan-back': npc369,
+  'joan-side': npc370,
+  'joan': npc371,
+  'joseph-back': npc372,
+  'joseph-side': npc373,
+  'joseph': npc374,
+  'kettle-boy-back': npc375,
+  'kettle-boy-side': npc376,
+  'kettle-boy': npc377,
+  'king-dog-back': npc378,
+  'king-dog-rest': npc379,
+  'king-dog-side': npc380,
+  'king-dog': npc381,
+  'kober-back': npc382,
+  'kober-side': npc383,
+  'kober': npc384,
+  'kole-back': npc385,
+  'kole-side': npc386,
+  'kole': npc387,
+  'kuno-back': npc388,
+  'kuno-side': npc389,
+  'kuno': npc390,
+  'late-aunt-back': npc391,
+  'late-aunt-side': npc392,
+  'late-aunt': npc393,
+  'linnie-back': npc394,
+  'linnie-side': npc395,
+  'linnie': npc396,
+  'little-afternoon-back': npc397,
+  'little-afternoon-side': npc398,
+  'little-afternoon': npc399,
+  'liv-back': npc400,
+  'liv-side': npc401,
+  'liv': npc402,
+  'locke-back': npc403,
+  'locke-side': npc404,
+  'locke': npc405,
+  'lost-boy-back': npc406,
+  'lost-boy-side': npc407,
+  'lost-boy': npc408,
+  'lotta-back': npc409,
+  'lotta-side': npc410,
+  'lotta': npc411,
+  'loud-man-back': npc412,
+  'loud-man-side': npc413,
+  'loud-man': npc414,
+  'luca-back': npc415,
+  'luca-side': npc416,
+  'luca': npc417,
+  'ludden-back': npc418,
+  'ludden-side': npc419,
+  'ludden': npc420,
+  'lulu-back': npc421,
+  'lulu-grown-back': npc422,
+  'lulu-grown-side': npc423,
+  'lulu-grown': npc424,
+  'lulu-side': npc425,
+  'lulu': npc426,
+  'luyi-back': npc427,
+  'luyi-side': npc428,
+  'luyi': npc429,
+  'maggie-back': npc430,
+  'maggie-side': npc431,
+  'maggie': npc432,
+  'malu-back': npc433,
+  'malu-side': npc434,
+  'malu': npc435,
+  'maree-back': npc436,
+  'maree-side': npc437,
+  'maree': npc438,
+  'marin-back': npc439,
+  'marin-side': npc440,
+  'marin': npc441,
+  'martha-back': npc442,
+  'martha-side': npc443,
+  'martha': npc444,
+  'martin-back': npc445,
+  'martin-side': npc446,
+  'martin': npc447,
+  'matty-back': npc448,
+  'matty-side': npc449,
+  'matty': npc450,
+  'maybel-back': npc451,
+  'maybel-side': npc452,
+  'maybel': npc453,
+  'mia-back': npc454,
+  'mia-side': npc455,
+  'mia': npc456,
+  'milo-back': npc457,
+  'milo-count': npc458,
+  'milo-look': npc459,
+  'milo-side': npc460,
+  'milo': npc461,
+  'mimi-back': npc462,
+  'mimi-side': npc463,
+  'mimi': npc464,
+  'mina-back': npc465,
+  'mina-side': npc466,
+  'mina': npc467,
+  'mindy-back': npc468,
+  'mindy-side': npc469,
+  'mindy': npc470,
+  'miner-back': npc471,
+  'miner-side': npc472,
+  'miner': npc473,
+  'mira-back': npc474,
+  'mira-side': npc475,
+  'mira': npc476,
+  'molly-back': npc477,
+  'molly-side': npc478,
+  'molly': npc479,
+  'mona-back': npc480,
+  'mona-side': npc481,
+  'mona': npc482,
+  'mori-back': npc483,
+  'mori-side': npc484,
+  'mori': npc485,
+  'ned-back': npc486,
+  'ned-side': npc487,
+  'ned': npc488,
+  'next-aunt-back': npc489,
+  'next-aunt-side': npc490,
+  'next-aunt': npc491,
+  'nida-back': npc492,
+  'nida-side': npc493,
+  'nida': npc494,
+  'nina-back': npc495,
+  'nina-side': npc496,
+  'nina': npc497,
+  'nisha-back': npc498,
+  'nisha-side': npc499,
+  'nisha': npc500,
+  'noah-back': npc501,
+  'noah-side': npc502,
+  'noah': npc503,
+  'noen-back': npc504,
+  'noen-side': npc505,
+  'noen': npc506,
+  'noodle-man-back': npc507,
+  'noodle-man-side': npc508,
+  'noodle-man': npc509,
+  'noodle-uncle-back': npc510,
+  'noodle-uncle-side': npc511,
+  'noodle-uncle': npc512,
+  'norm-back': npc513,
+  'norm-side': npc514,
+  'norm': npc515,
+  'norman-back': npc516,
+  'norman-side': npc517,
+  'norman': npc518,
+  'oddo-back': npc519,
+  'oddo-side': npc520,
+  'oddo': npc521,
+  'olaf-back': npc522,
+  'olaf-side': npc523,
+  'olaf': npc524,
+  'old-courier-back': npc525,
+  'old-courier-side': npc526,
+  'old-courier': npc527,
+  'old-fisher-back': npc528,
+  'old-fisher-side': npc529,
+  'old-fisher': npc530,
+  'ollie-boy-back': npc531,
+  'ollie-boy-side': npc532,
+  'ollie-boy': npc533,
+  'olsen-back': npc534,
+  'olsen-side': npc535,
+  'olsen': npc536,
+  'ona-back': npc537,
+  'ona-side': npc538,
+  'ona': npc539,
+  'orlo-back': npc540,
+  'orlo-side': npc541,
+  'orlo': npc542,
+  'orly-back': npc543,
+  'orly-side': npc544,
+  'orly': npc545,
+  'otis-back': npc546,
+  'otis-side': npc547,
+  'otis': npc548,
+  'pajama-man-back': npc549,
+  'pajama-man-side': npc550,
+  'pajama-man': npc551,
+  'parker-back': npc552,
+  'parker-side': npc553,
+  'parker-study': npc554,
+  'parker-yawn': npc555,
+  'parker': npc556,
+  'payne-back': npc557,
+  'payne-side': npc558,
+  'payne': npc559,
+  'pearl-back': npc560,
+  'pearl-side': npc561,
+  'pearl': npc562,
+  'peggy-back': npc563,
+  'peggy-side': npc564,
+  'peggy': npc565,
+  'pella-back': npc566,
+  'pella-side': npc567,
+  'pella': npc568,
+  'pelle-back': npc569,
+  'pelle-side': npc570,
+  'pelle': npc571,
+  'pena-back': npc572,
+  'pena-left': npc573,
+  'pena-side': npc574,
+  'pena': npc575,
+  'penny-back': npc576,
+  'penny-side': npc577,
+  'penny': npc578,
+  'percy-back': npc579,
+  'percy-side': npc580,
+  'percy': npc581,
+  'perry-back': npc582,
+  'perry-side': npc583,
+  'perry': npc584,
+  'peter-back': npc585,
+  'peter-side': npc586,
+  'peter': npc587,
+  'phoebe-back': npc588,
+  'phoebe-side': npc589,
+  'phoebe': npc590,
+  'pien-back': npc591,
+  'pien-side': npc592,
+  'pien': npc593,
+  'pip-back': npc594,
+  'pip-side': npc595,
+  'pip': npc596,
+  'pole-father-back': npc597,
+  'pole-father-side': npc598,
+  'pole-father': npc599,
+  'pot-wife-back': npc600,
+  'pot-wife-side': npc601,
+  'pot-wife': npc602,
+  'qrc-wait-back': npc603,
+  'qrc-wait-side': npc604,
+  'qrc-wait': npc605,
+  'queue-goose-back': npc606,
+  'queue-goose-side': npc607,
+  'queue-goose': npc608,
+  'quinn-back': npc609,
+  'quinn-side': npc610,
+  'quinn': npc611,
+  'randy-back': npc612,
+  'randy-side': npc613,
+  'randy': npc614,
+  'raymond-back': npc615,
+  'raymond-side': npc616,
+  'raymond': npc617,
+  'rhoda-back': npc618,
+  'rhoda-side': npc619,
+  'rhoda': npc620,
+  'rhodes-back': npc621,
+  'rhodes-side': npc622,
+  'rhodes': npc623,
+  'ribbon-woman-back': npc624,
+  'ribbon-woman-side': npc625,
+  'ribbon-woman': npc626,
+  'rita-back': npc627,
+  'rita-side': npc628,
+  'rita': npc629,
+  'roof-man-back': npc630,
+  'roof-man-side': npc631,
+  'roof-man': npc632,
+  'rope-saro-back': npc633,
+  'rope-saro-side': npc634,
+  'rope-saro': npc635,
+  'rory-back': npc636,
+  'rory-side': npc637,
+  'rory': npc638,
+  'rose-back': npc639,
+  'rose-side': npc640,
+  'rose': npc641,
+  'rowan-back': npc642,
+  'rowan-side': npc643,
+  'rowan': npc644,
+  'ruben-back': npc645,
+  'ruben-side': npc646,
+  'ruben': npc647,
+  'rupert-back': npc648,
+  'rupert-offer': npc649,
+  'rupert-side': npc650,
+  'rupert-wait': npc651,
+  'rupert': npc652,
+  'sabin-back': npc653,
+  'sabin-left': npc654,
+  'sabin-side': npc655,
+  'sabin': npc656,
+  'saddler-back': npc657,
+  'saddler-side': npc658,
+  'saddler': npc659,
+  'sally-back': npc660,
+  'sally-side': npc661,
+  'sally': npc662,
+  'salt-peddler-back': npc663,
+  'salt-peddler-side': npc664,
+  'salt-peddler': npc665,
+  'sam-back': npc666,
+  'sam-side': npc667,
+  'sam': npc668,
+  'scarf-lulu-back': npc669,
+  'scarf-lulu-side': npc670,
+  'scarf-lulu': npc671,
+  'sea-aunt-back': npc672,
+  'sea-aunt-side': npc673,
+  'sea-aunt': npc674,
+  'shadow-grandpa-back': npc675,
+  'shadow-grandpa-side': npc676,
+  'shadow-grandpa': npc677,
+  'shearer-back': npc678,
+  'shearer-side': npc679,
+  'shearer': npc680,
+  'shepherd-back': npc681,
+  'shepherd-side': npc682,
+  'shepherd': npc683,
+  'shipwright-back': npc684,
+  'shipwright-side': npc685,
+  'shipwright': npc686,
+  'simon-back': npc687,
+  'simon-hide': npc688,
+  'simon-read': npc689,
+  'simon-side': npc690,
+  'simon': npc691,
+  'slip-hat-back': npc692,
+  'slip-hat-side': npc693,
+  'slip-hat': npc694,
+  'small-kid-back': npc695,
+  'small-kid-side': npc696,
+  'small-kid': npc697,
+  'sophie-back': npc698,
+  'sophie-side': npc699,
+  'sophie': npc700,
+  'spoon-hank-back': npc701,
+  'spoon-hank-side': npc702,
+  'spoon-hank': npc703,
+  'st-banyan-market': npc704,
+  'st-cloud-sea-hut': npc705,
+  'st-covered-walk': npc706,
+  'st-dark-beach': npc707,
+  'st-flower-carts': npc708,
+  'st-free-tea': npc709,
+  'st-gold-lily-slope': npc710,
+  'st-green-bamboo': npc711,
+  'st-hanging-pencils': npc712,
+  'st-hundred-ponds': npc713,
+  'st-jelly-well': npc714,
+  'st-lantern-market': npc715,
+  'st-lights-out-hill': npc716,
+  'st-long-net-beach': npc717,
+  'st-marble-gorge': npc718,
+  'st-melon-sandbar': npc719,
+  'st-moon-gullies': npc720,
+  'st-oldest-tree': npc721,
+  'st-ox-sugar-mill': npc722,
+  'st-oyster-racks': npc723,
+  'st-persimmon-racks': npc724,
+  'st-seashell-pass': npc725,
+  'st-seven-storey-light': npc726,
+  'st-smoking-vale': npc727,
+  'st-spoonbill-marsh': npc728,
+  'st-swaying-bridge': npc729,
+  'st-switchback': npc730,
+  'st-thousand-steps': npc731,
+  'st-turtle-back-isle': npc732,
+  'st-walled-garden': npc733,
+  'suna-back': npc734,
+  'suna-side': npc735,
+  'suna': npc736,
+  'sunny-back': npc737,
+  'sunny-side': npc738,
+  'sunny': npc739,
+  'tabby-back': npc740,
+  'tabby-side': npc741,
+  'tabby': npc742,
+  'tailor-back': npc743,
+  'tailor-side': npc744,
+  'tailor': npc745,
+  'tasha-back': npc746,
+  'tasha-side': npc747,
+  'tasha': npc748,
+  'teacher-back': npc749,
+  'teacher-side': npc750,
+  'teacher': npc751,
+  'tent-aunt-back': npc752,
+  'tent-aunt-side': npc753,
+  'tent-aunt': npc754,
+  'tent-mother-back': npc755,
+  'tent-mother-side': npc756,
+  'tent-mother': npc757,
+  'tenth-goat-back': npc758,
+  'tenth-goat-side': npc759,
+  'tenth-goat': npc760,
+  'theo-back': npc761,
+  'theo-side': npc762,
+  'theo': npc763,
+  'thomas-back': npc764,
+  'thomas-side': npc765,
+  'thomas': npc766,
+  'thorne-back': npc767,
+  'thorne-side': npc768,
+  'thorne': npc769,
+  'tilda-back': npc770,
+  'tilda-side': npc771,
+  'tilda': npc772,
+  'tilly-back': npc773,
+  'tilly-side': npc774,
+  'tilly': npc775,
+  'tir-back': npc776,
+  'tir-side': npc777,
+  'tir': npc778,
+  'toby-back': npc779,
+  'toby-side': npc780,
+  'toby': npc781,
+  'took-back': npc782,
+  'took-side': npc783,
+  'took': npc784,
+  'torben-back': npc785,
+  'torben-side': npc786,
+  'torben': npc787,
+  'tovi-back': npc788,
+  'tovi-side': npc789,
+  'tovi': npc790,
+  'tune-lamb-back': npc791,
+  'tune-lamb-side': npc792,
+  'tune-lamb': npc793,
+  'vera-back': npc794,
+  'vera-side': npc795,
+  'vera': npc796,
+  'walter-back': npc797,
+  'walter-side': npc798,
+  'walter': npc799,
+  'wash-nelda-back': npc800,
+  'wash-nelda-side': npc801,
+  'wash-nelda': npc802,
+  'wendy-back': npc803,
+  'wendy-side': npc804,
+  'wendy': npc805,
+  'william-back': npc806,
+  'william-light': npc807,
+  'william-side': npc808,
+  'william': npc809,
+  'willy-back': npc810,
+  'willy-side': npc811,
+  'willy': npc812,
+  'wind-granny-back': npc813,
+  'wind-granny-side': npc814,
+  'wind-granny': npc815,
+  'window-boy-back': npc816,
+  'window-boy-side': npc817,
+  'window-boy': npc818,
+  'wynn-back': npc819,
+  'wynn-side': npc820,
+  'wynn': npc821,
+  'young-carpenter-back': npc822,
+  'young-carpenter-side': npc823,
+  'young-carpenter': npc824,
 };
 export const FORM: Readonly<Record<string, string>> = {
   'aurora': form0,

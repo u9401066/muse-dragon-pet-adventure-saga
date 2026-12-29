@@ -15,14 +15,18 @@ import { Halo } from './halo.ts';
 import { attire } from './link.ts';
 import { SHEETS } from './props.ts';
 
-const VIEWS: Record<string, readonly [string, string, string]> = {};
+const VIEWS: Record<string, readonly [string, string, string, string]> = {};
 /** 依方向換成正面、側面或背面；沒有側面與背面圖的人只左右翻面 */
 export function face(img: Phaser.GameObjects.Image, who: string, dx: number, dy: number, /** 走路的第幾格；站著時不填 */ frame?: number, quiet = false): void {
-  const [side, back, front] = (VIEWS[who] ??= [`${who}-side`, `${who}-back`, who]), level = Math.abs(dx) > Math.abs(dy) * 0.9, want = level ? side : dy < 0 ? back : front;
+  const [side, back, front, left] = (VIEWS[who] ??= [who + '-side', who + '-back', who, who + '-left']);
+  const level = Math.abs(dx) > Math.abs(dy) * 0.9;
+  // 左臂的布巾、肩上的繩子要留在原側。只有獨立畫了左向的鎮民才改用左圖。
+  const mirror = level && dx < 0 && !(SHEETS[left] && img.scene.textures.exists(left));
+  const want = level ? (dx < 0 && !mirror ? left : side) : dy < 0 ? back : front;
   const key = img.scene.textures.exists(want) ? want : front;
   if (frame === undefined || !img.visible || img.alpha === 0 || !stepTo(img, key, frame, quiet)) { if (img.texture.key !== key) img.setTexture(key); }
   // 學徒正、背兩張原稿都把皮包畫在畫面左邊。背向時翻整張，讓皮包留在右腰。
-  img.setFlipX(key === 'player-back' || (level && dx < 0));
+  img.setFlipX(key === 'player-back' || mirror);
 }
 
 /** 起步與停步的緩衝：搖桿放開後再滑一小步，轉向時也不會瞬間折返 */

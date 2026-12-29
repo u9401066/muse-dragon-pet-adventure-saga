@@ -990,8 +990,8 @@
 | `map/prop-signpost.webp` | 木路標 | 240×240 WebP，透明背景 | 9636 | `e4fabcba0dc5a9f7ded5c7b3d07f8dc36b0dd00eebda3e1ae0856d64a5b931ea` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，向左的留白箭頭木牌與鐵箍木柱，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
 | `map/traces/plot-0.webp` | 菜圃・空地木框 | 192×184 WebP，透明背景 | 11994 | `85f29cda93de129fed25d7e2eb035185e4d69068fe68f57a46cc1e196c135e37` | 程式畫的暫代圖（`docs/plots.md`），提交 cb2c8f36（2026-12-27） |
 | `map/traces/plot-1.webp` | 菜圃・共用的冒芽 | 192×184 WebP，透明背景 | 12802 | `fd4bbc076d7abd7a2372e7a3f42ccc29375cbddaeb7b75fc18f1e62c5aa7e1d8` | 程式畫的暫代圖（`docs/plots.md`），提交 cb2c8f36（2026-12-27） |
-| `map/traces/plot-2.webp` | 菜圃・共用的長大 | 192×184 WebP，透明背景 | 15380 | `e3fe1c5c85e1fd560cbb62ae10fb5acbf22ab359aa602573d6a2675c7153ce2d` | 程式畫的暫代圖（`docs/plots.md`），提交 cb2c8f36（2026-12-27） |
-| `map/traces/plot-3.webp` | 菜圃・共用的可收成 | 192×184 WebP，透明背景 | 17194 | `c47126da816b43b60a96133d435a16b64948282503bb7e5dbd9544ca1381d3fa` | 程式畫的暫代圖（`docs/plots.md`），提交 cb2c8f36（2026-12-27） |
+| `map/traces/plot-2.webp` | 菜圃・共用的長大 | 192×184 WebP，透明背景 | 18516 | `1e3a1026c49e889129c469142743088a563912b5c1cd2c6a0eabbe13ea53656a` | ImageGen 原創、ImageMagick 製版。替代作物圖改為六叢還沒結球的矮葉，中間留出土面。各叢葉心仍然展開。 |
+| `map/traces/plot-3.webp` | 菜圃・共用的可收成 | 192×184 WebP，透明背景 | 19624 | `35efa8ffab30933c89f6504b01aa56178531cb0c866aed067258a471b1ae5912` | ImageGen 原創、ImageMagick 製版。成熟階段的替代圖以木畦中央的編織採收籃作記號，周圍幾叢綠葉沒有特定蔬菜的外形。 |
 | `map/traces/plot-radish-1.webp` | 菜圃・白蘿蔔・冒芽 | 192×184 WebP，透明背景 | 13696 | `2f0c7a4333f4a24cb0fb8dd437aa64abe3673d9fb1c91c520af1f79c6e06458d` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
 | `map/traces/plot-radish-2.webp` | 菜圃・白蘿蔔・長大 | 192×184 WebP，透明背景 | 15144 | `b7d3f3773693feb1e54ba9a62ec980167e3f2f8a3d9388a33c8b11dbd24f6b24` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
 | `map/traces/plot-radish-3.webp` | 菜圃・白蘿蔔・可收成 | 192×184 WebP，透明背景 | 18124 | `69a51a8c098413d3b9c4cb4f725981b46c453f756509fc444de07669b7771e40` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
@@ -1058,7 +1058,7 @@
 | `map/traces/shout-line.webp` | 梨坡關・比誰喊得遠 | 168×147 WebP，透明背景 | 14422 | `4d72619ca9c955b8f50c9d67aa4e10fa4a0cc2a6061b5c92b8dc4b7a90f947b9` | ImageGen 原創、ImageMagick 分切與轉檔 |
 | `map/traces/small-broom-flowers.webp` | 路塔・石頭堆前的小掃帚 | 168×152 WebP，透明背景 | 18686 | `c652a325079b80270045b6b349dedab3290fcf771630ec21586bca67e13c42a2` | ImageGen 原創、ImageMagick 分切與轉檔 |
 | `map/traces/staff-rack.webp` | 路塔・門邊的手杖 | 168×159 WebP，透明背景 | 20392 | `1412c2b3b4f072999301c59068054d6afc2c3ebbcc174b19825a7dde1fcdb574` | ImageGen 原創、ImageMagick 分切與轉檔 |
-| `map/traces/melon-seedling.webp` | 路塔・長了瓜苗的車 | 330×273 WebP，透明背景 | 34080 | `f64794042b1b5806177aca832fe35e87036134721ed51b259fe8fc343be7a5af` | ImageGen 原創、ImageMagick 分切與轉檔 |
+| `map/traces/melon-seedling.webp` | 路塔・長了瓜苗的車 | 330×273 WebP，透明背景 | 33474 | `467feeecb76851473e64c72f7adb846437f44d32fe75cb26a9b6fc25c97ff80b` | ImageGen 原創、ImageMagick 製版。路塔第一階段以拆輪車板和一對圓厚子葉呈現。第二階段另用瓜藤攀輪圖，兩階段的畫單分開核對。 |
 | `map/traces/melon-flower.webp` | 路塔・開黃花的車 | 330×273 WebP，透明背景 | 39986 | `5d1d13fa28d16a9ae39c589666cca9ecf545e0a72d98d169f162010ba655f26a` | ImageGen 原創、ImageMagick 分切與轉檔 |
 | `map/traces/melon-fruit.webp` | 路塔・結了瓜的車 | 330×274 WebP，透明背景 | 37454 | `dad0cf373a92dd4da3ceacacb4f24df167c839085fe641f6d878545b2e98fc6c` | ImageGen 原創、ImageMagick 分切與轉檔 |
 | `map/traces/sour-apples.webp` | 路塔・井邊的小蘋果 | 168×133 WebP，透明背景 | 12138 | `5923b4b29ad847716a2d2318a77953e0e4c8ed9fef7d7a604fe54180c9d7db94` | ImageGen 原創、ImageMagick 分切與轉檔 |
@@ -1238,12 +1238,12 @@
 | `map/prop-lamp-lit.webp` | 街燈點亮 | 112×336 WebP，透明背景 | 26990 | `14732c14f45bfaf8b09038a732ad2effd4be3463d3809913affa616c9cb3b49d` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，石座、木柱、尖頂銅燈，玻璃內的燭光 |
 | `map/prop-chest.webp` | 木寶箱 | 208×216 WebP，透明背景 | 12312 | `9b6901d4d6390a651b30ce8f283b5dec2ccc00e71bf39ba21dd9a4e875e57ec7` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，胡桃木箱、弧形箱蓋、鐵箍與黃銅鎖孔，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
 | `map/prop-chest-open.webp` | 木寶箱開啟 | 208×216 WebP，透明背景 | 14190 | `8a227a688bc00b43c2066bc3a825902fca31b9e66d618c4ecac7c747a96cd820` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，胡桃木箱、弧形箱蓋向上掀起、內裡空蕩、鐵箍與黃銅鎖孔，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
-| `map/tree-oak-1.webp` | 夏綠橡樹甲 | 388×548 WebP，透明背景 | 36654 | `ad75c1ca0a6ad969f16ff97e8c83dbf2f02cb2de4c260210ca5703093afa55ee` | ImageGen、ImageMagick，中古歐洲奇幻，挺立老橡樹與層疊嫩綠樹冠，大色塊明暗、深色輪廓，光從左上來，無地面投影 |
-| `map/tree-oak-2.webp` | 夏綠橡樹乙 | 524×460 WebP，透明背景 | 40076 | `e7f4be355929e3a77ef0f5d169220447c73e21282764ef0e7d950618432db7a5` | ImageGen、ImageMagick，中古歐洲奇幻，古橡樹雙幹向外分岔，明亮寬冠，大色塊明暗、深色輪廓，光從左上來，無地面投影 |
-| `map/tree-oak-3.webp` | 夏綠橡樹丙 | 652×432 WebP，透明背景 | 33602 | `67fb915939021cd6c683ceb89579092eb5055387853a5ecefa11d8498129d454` | ImageGen、ImageMagick，中古歐洲奇幻，迎風曲幹橡樹，深綠樹冠向右舒展，大色塊明暗、深色輪廓，光從左上來，無地面投影 |
-| `map/tree-pine.webp` | 松樹 | 408×568 WebP，透明背景 | 29666 | `bfe6ad2809dc1f6ef169cdfc1157693b3442d7e1ed782fd9ec04e91284b6d61b` | ImageGen、ImageMagick，中古歐洲奇幻，森林綠松樹，錐形樹冠與層疊枝葉，大色塊明暗、深色輪廓，光從左上來，無地面投影 |
-| `map/tree-birch.webp` | 白樺 | 380×556 WebP，透明背景 | 42900 | `739e23fa5e85492d5f40f357dcee040260a63799e0747b6fc8083b9283213c1c` | ImageGen、ImageMagick，中古歐洲奇幻，白色斑紋樹幹，嫩綠樹葉下垂，大色塊明暗、深色輪廓，光從左上來，無地面投影 |
-| `map/bush.webp` | 灌木 | 208×172 WebP，透明背景 | 9874 | `b6d7995bf269b7c7c5c9c79f8f4890e377983325ac981d3d4e9c331900ce4dc8` | ImageGen、ImageMagick，中古歐洲奇幻，夏綠野薔薇灌木與紅色果實，大色塊明暗、深色輪廓，光從左上來，無地面投影 |
+| `map/tree-oak-1.webp` | 夏綠橡樹甲 | 388×548 WebP，透明背景 | 97224 | `87134bf374127fbdfa5c195fb95016bc082b574a147caefdbe3c0976d7979cbc` | ImageGen 原創、ImageMagick 製版。橡樹樹皮、裸根改用灰棕明暗，冠內有枝杈和背光區。塔前老梨樹另有 pear-old 圖。 |
+| `map/tree-oak-2.webp` | 夏綠橡樹乙 | 524×460 WebP，透明背景 | 110624 | `016d1aa4e8894ed51463bf805c88dac5558f3aff530f738f6253ad80c6fa6ed6` | ImageGen 原創、ImageMagick 製版。雙幹相接形成拱洞，樹冠下緣透出細枝。兩幹和根系採同一灰褐色樹皮，沒有連續的金邊。 |
+| `map/tree-oak-3.webp` | 夏綠橡樹丙 | 652×432 WebP，透明背景 | 78852 | `fe947aa7f6acc7947cb7f732de0dfec35a9064dbcb0af18f69da7e1e837c9858` | ImageGen 原創、ImageMagick 製版。斜幹仍朝右上伸展，樹根與原圖落在相同位置。樹冠分成疏密不同的枝群，葉底留有背光面。 |
+| `map/tree-pine.webp` | 松樹 | 408×568 WebP，透明背景 | 96344 | `e0c5186f1c7abe77c1eea769a82922a59916623d31c0d741e9ea4eb3327988e7` | ImageGen 原創、ImageMagick 製版。松枝左右分層錯落，枝梢可見短針葉，樹皮粗裂。根腳沿用原圖地面基準。 |
+| `map/tree-birch.webp` | 白樺 | 380×556 WebP，透明背景 | 93362 | `dc64fcb12afa19ba655bbd96f5abcabb0d2805a45f24472c7c9b8ea7fb6cbec6` | ImageGen 原創、ImageMagick 製版。白樺幹上可見深斑，細分枝之間留出葉隙，樹冠沒有垂柳的長條枝葉。東橋另配垂柳。 |
+| `map/bush.webp` | 灌木 | 208×172 WebP，透明背景 | 21648 | `aecba0af6f4ab9cf10c8bd9c3e23a78720e658b05a6ff275b768f0e6257f3339` | ImageGen 原創、ImageMagick 製版。灌木的五枚野果大小、成熟度各異，葉脈和枝間空隙可辨。葉緣已去掉連續黑框。 |
 | `map/rock-a.webp` | 岩石甲 | 276×208 WebP，透明背景 | 15156 | `8b59e345239411a1efb9150e12f63cbbcd2e1ef6d3f9a5ae0349d13b98eb328c` | ImageGen、ImageMagick，寫實砂岩、風化層理與薄苔，保留岩腳位置 |
 | `map/rock-b.webp` | 岩石乙 | 280×232 WebP，透明背景 | 15118 | `8643d4e2b9bbdba56108aa280f6ffd6a1e2e556558de20f6c264113cf08c684b` | ImageGen、ImageMagick，寫實深灰裂岩與斜向石英脈，苔生在裂隙與岩腳 |
 | `map/cliff.webp` | 山壁 | 316×268 WebP，透明背景 | 24644 | `de0e55e0b5d363ce8c82b493831faa43e34bf2d5bebec40d267d8caa0b627974` | ImageGen、ImageMagick，寫實直立岩層、風化節理與崖頂薄草，保留原圖尺寸 |
@@ -1256,7 +1256,7 @@
 | `battle/thunder-cliff.webp` | 雷痕崖戰鬥背景 | 1600×900 WebP | 325792 | `5c6844bbadd852f4dfd1985e589a5632691cd85c483a98fb51b4260b44a7cec0` | ImageGen、ImageMagick，暴風前的高原，東歪的樹與石堆路標，遠方雲下閃過一道細光 |
 | `map/prop-bin.webp` | 穀窖的空倉格 | 576×516 WebP，透明背景 | 90208 | `adb3374bf7f283f3a0a5f7c063849155ad9528e4883830dbef79dd8949452489` | ImageGen、ImageMagick，小地圖戶外立牌，略俯視、左上光、無地面投影，圓木空倉與石檻，正中有鐵環活板，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
 | `map/prop-stone-wall.webp` | 兩兄弟的石牆 | 384×152 WebP，透明背景 | 27714 | `90201983d9b9e38f978fd72d007a80fbf4a14a4e9689af4a93d909c3edec87f1` | ImageGen、ImageMagick，小地圖戶外立牌，略俯視、左上光、無地面投影，交錯乾砌的石塊，頂端用扁石壓平，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
-| `map/prop-dead-tree.webp` | 雷劈過的枯樹 | 344×392 WebP，透明背景 | 26852 | `da0fa87701eedd1f9d857aa30fc2cb9f04574002b2398dee9eb1dca3213df810` | ImageGen、ImageMagick，小地圖戶外立牌，略俯視、左上光、無地面投影，灰白枯枝、斷木和貫穿樹皮的焦痕 |
+| `map/prop-dead-tree.webp` | 雷劈過的枯樹 | 344×392 WebP，透明背景 | 53760 | `c447f888c76f7db02e596ca6cff43bca7de2ad7020c6dbc3659b306c5eef51cd` | ImageGen 原創、ImageMagick 製版。枯樹仍有分岔的斷枝，主幹裂口露出焦黑炭層和剝開的木纖維，輪廓沒有整圈黑線。 |
 | `map/prop-boat-hull.webp` | 架在岸上的小船 | 480×420 WebP，透明背景 | 35152 | `45b82e7e5a81db233b522e8a8f3dbca08359b368b25b6236c9f632e6fc5ff176` | ImageGen、ImageMagick，小地圖戶外立牌，略俯視、左上光、無地面投影，木墩托起船底，船舷漆成海藍色，短桅桿還沒掛上帆 |
 | `map/prop-net.webp` | 港口的漁網 | 344×308 WebP，透明背景 | 60598 | `f1c4041316f64005aacdca5e0aa443db9f2bb2a9dd8b960630d5c511888c091a` | ImageGen、ImageMagick，小地圖戶外立牌，略俯視、左上光、無地面投影，紅藍線補過的漁網，三顆浮子與小木牌，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
 | `map/prop-fishrack.webp` | 曬魚架 | 360×284 WebP，透明背景 | 37660 | `6974852de6136a22492b90ee54f555e39e19deaab8ef1ad9eaa62d15c72761fb` | ImageGen、ImageMagick，小地圖戶外立牌，略俯視、左上光、無地面投影，一排銀魚中間留出少了一條魚的空位，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
@@ -1354,8 +1354,8 @@
 | `ref/npc-shepherd.webp` | 葛妲人物設定圖 | 1600×1000 WebP | 160348 | `59c59a46372d9c201d35dd3d4b1bc0bc77e9738c6c70b28142da17725fca85a7` | ImageGen、ImageMagick、SVG，1.60 公尺，歪帽、三結收邊與十六道刻痕的彎頭牧杖，附希爾薇等比例剪影與色票 |
 | `ref/npc-nisha.webp` | 妮莎人物設定圖 | 1600×1000 WebP | 157220 | `c4cead506eead186579f8859dd3295a213f0c0886f26cd85650697f0fd7c8401` | ImageGen、ImageMagick、SVG，1.35 公尺，承襲祖母的瞇眼笑，羊毛背心與綁髮的紅毛線，附希爾薇等比例剪影與色票 |
 | `ref/npc-st-thousand-steps.webp` | 王國小站，千階田，插秧的老農設定圖 | 1600×1000 WebP | 291608 | `1dbda4b0e837f17eb3fe97707dffc4dd0613bc1b911caf0776fa0a4d24a5ae59` | ImageGen 原創、Sharp 排版，1.67 公尺，附希爾薇一點六公尺等比剪影、隨身物與色票 |
-| `portraits/st-thousand-steps-neutral.webp` | 王國小站，千階田，插秧的老農平常半身立繪 | 614×1024 WebP，透明背景 | 193896 | `a59cfaf274db127409e6e81e6c798fbb5b7c684fab91602255372dc21de5ce84` | ImageGen 原創、Sharp 排版，1.67 公尺，與正面立牌同一份原稿 |
-| `map/npc-st-thousand-steps.webp` | 王國小站，千階田，插秧的老農地圖正面立牌 | 512×768 WebP，透明背景 | 14604 | `80a9a5bcb337d9f8640178f12a88dd88d000508ef5b98ab06641de25ba3d6ade` | ImageGen 原創、Sharp 排版，1.67 公尺，腳底 722 像素，每公尺 128 像素 |
+| `portraits/st-thousand-steps-neutral.webp` | 王國小站，千階田，插秧的老農平常半身立繪 | 614×1024 WebP，透明背景 | 180134 | `6a14bc9d78807566c5aacb1c066ea23eea8b5b4fe24f986e3c1ff8214a6100e4` | ImageGen 原創、ImageMagick 製版。〈會流汗的牆〉草帽、白眉、灰藍短衣、束秧、腰側竹籃在半身圖內。另核對全身立牌的褲管與赤腳。 |
+| `map/npc-st-thousand-steps.webp` | 王國小站，千階田，插秧的老農地圖正面立牌 | 512×768 WebP，透明背景 | 12230 | `85a1684e463c82d68df01b64d36547031b25756c8912b6fb808b433548479d3d` | ImageGen 原創、ImageMagick 製版。賈斯伯改穿灰藍麻布短衣，束秧露根，竹籃掛腰，褲管捲到膝下，沾泥的小腿與赤腳清楚。腳底 y=722。 |
 | `ref/npc-st-switchback.webp` | 小站的亨利，全身與半身對照 | 1600×1000 WebP | 127768 | `b5197103b09bed4945f69591fd42fb054100eecb8d56647ba46458b2b66d05a5` | 本作原創，ImageGen、ImageMagick |
 | `portraits/st-switchback-neutral.webp` | 小站的亨利，對話半身像 | 765×1024 WebP，透明背景 | 199608 | `dac88ba237f633709318c3ceb6e1d5b56856071df4fde16037454a4e1886d841` | 本作原創，ImageGen、ImageMagick |
 | `map/npc-st-switchback.webp` | 小站的亨利，正向立牌 | 512×768 WebP，透明背景 | 12502 | `0c49bb83f1590329c12992d3e1093b313db66f99e2784c3e31c41fe1fd2ffe15` | 本作原創，ImageGen、ImageMagick |
@@ -1366,14 +1366,14 @@
 | `portraits/st-swaying-bridge-neutral.webp` | 小站的佐伊，對話半身像 | 676×1024 WebP，透明背景 | 178510 | `f95d7859eda5b2c22867b8b28ce2cc07dd926670870b654e600e39d5b9adc012` | 本作原創，ImageGen、ImageMagick |
 | `map/npc-st-swaying-bridge.webp` | 小站的佐伊，正向立牌 | 512×768 WebP，透明背景 | 8798 | `ec63a594385a00b8030a2e64e6f3336cbd0569a2f9318fc5d06afaed8aa28bc2` | 本作原創，ImageGen、ImageMagick |
 | `ref/npc-st-seashell-pass.webp` | 王國小站，貝殼山口，貝殼石匠設定圖 | 1600×1000 WebP | 293962 | `e9063b728ae66dfab5e44117b992e33519ab2658a4f3b108880a5507031dd5b4` | ImageGen 原創、Sharp 排版，1.75 公尺，附希爾薇一點六公尺等比剪影、隨身物與色票 |
-| `portraits/st-seashell-pass-neutral.webp` | 王國小站，貝殼山口，貝殼石匠平常半身立繪 | 742×1024 WebP，透明背景 | 192780 | `19dec6329c341f902b49dde8aaabb835c2d15117dec8fc48b45ac7dc446f7349` | ImageGen 原創、Sharp 排版，1.75 公尺，與正面立牌同一份原稿 |
-| `map/npc-st-seashell-pass.webp` | 王國小站，貝殼山口，貝殼石匠地圖正面立牌 | 512×768 WebP，透明背景 | 16294 | `7919ea63b05a3006c64b81e40c2eb32827aafaeb0e951ba25ac7dc4f63c0ec1d` | ImageGen 原創、Sharp 排版，1.75 公尺，腳底 722 像素，每公尺 128 像素 |
+| `portraits/st-seashell-pass-neutral.webp` | 王國小站，貝殼山口，貝殼石匠平常半身立繪 | 742×1024 WebP，透明背景 | 165868 | `c04e4c540484af711f67d36756ec5ec7c02c1903159e2e32d97ad7a8b9ad5b85` | ImageGen 原創、ImageMagick 製版。〈太整齊的石錢〉瘦長臉、一眼瞇起、耳後夾炭筆。長鬚末端與手指沾墨，手邊有布包和拓紙，可對照石桌上的拓片。 |
+| `map/npc-st-seashell-pass.webp` | 王國小站，貝殼山口，貝殼石匠地圖正面立牌 | 512×768 WebP，透明背景 | 13676 | `6366b4a8c5379152088e9f82196ea81bce6096ab401be07ae25ab1978779ab39` | ImageGen 原創、ImageMagick 製版。史坦戴皮小帽，長鬍尾端染墨。右手托墨拓包，左手展示圓形拓印；地圖的藍灰長衣、工具袋和棕靴仍可見。 |
 | `ref/npc-st-cloud-sea-hut.webp` | 小站的艾伯特，全身與半身對照 | 1600×1000 WebP | 124884 | `e276ba7e9a767149f39993fc1ba5925cfc636f3f83ecb0712322a739903178eb` | 本作原創，ImageGen、ImageMagick |
 | `portraits/st-cloud-sea-hut-neutral.webp` | 小站的艾伯特，對話半身像 | 735×1024 WebP，透明背景 | 165614 | `3b028caed4c336a159c853f2d6627626cf051bbb6e766656663818182e2ea476` | 本作原創，ImageGen、ImageMagick |
 | `map/npc-st-cloud-sea-hut.webp` | 小站的艾伯特，正向立牌 | 512×768 WebP，透明背景 | 11398 | `dbf8df1b3a67b7c024812c71ff83fe1ffe35742f9e9fb3caf426423d28c93382` | 本作原創，ImageGen、ImageMagick |
 | `ref/npc-st-flower-carts.webp` | 王國小站，花車營地，養蜂人設定圖 | 1600×1000 WebP | 319474 | `a7c90b4e8ff9b68040959bf34f7fdd3a20b3156d1bd36c658af39139a41c2cab` | ImageGen 原創、Sharp 排版，1.72 公尺，附希爾薇一點六公尺等比剪影、隨身物與色票 |
-| `portraits/st-flower-carts-neutral.webp` | 王國小站，花車營地，養蜂人平常半身立繪 | 689×1024 WebP，透明背景 | 227386 | `ce98b903fc4803c9605fdbd0a14de5093c9c6e21589140f93974e6b639932780` | ImageGen 原創、Sharp 排版，1.72 公尺，與正面立牌同一份原稿 |
-| `map/npc-st-flower-carts.webp` | 王國小站，花車營地，養蜂人地圖正面立牌 | 512×768 WebP，透明背景 | 15548 | `f92cf4fca5085a8d6971d7339b9168c0ef3b0b0c45336fd72f3e966f42eebce3` | ImageGen 原創、Sharp 排版，1.72 公尺，腳底 722 像素，每公尺 128 像素 |
+| `portraits/st-flower-carts-neutral.webp` | 王國小站，花車營地，養蜂人平常半身立繪 | 689×1024 WebP，透明背景 | 194948 | `6f257759b1df25e0988874bb90a52a4ede446535a4329f4f37594e03f333680b` | ImageGen 原創、ImageMagick 製版。〈寄不到的信〉對照立牌，草帽下的捲髮改成蜂蜜色，鬍碴很淺，米白衣袖繫上細繩，褐背帶和蜂框完整。 |
+| `map/npc-st-flower-carts.webp` | 王國小站，花車營地，養蜂人地圖正面立牌 | 512×768 WebP，透明背景 | 13036 | `f3368d467d76998e0b423b163c7e807297a5f525b040ecd9e885b6b5bcfba945` | ImageGen 原創、ImageMagick 製版。梅爾文站姿可見掀向後方的面網、金色捲髮與微笑，下巴只留淺鬍碴。蜂框由雙手托起，鞋底落在 y=722。 |
 | `ref/npc-st-jelly-well.webp` | 王國小站，涼凍井，搓籽的老婆婆設定圖 | 1600×1000 WebP | 292686 | `6349484f66e0e3cc13fcdc951cb2ccc37cc428ca904c67ee0751614ac413a66b` | ImageGen 原創、Sharp 排版，1.51 公尺，附希爾薇一點六公尺等比剪影、隨身物與色票 |
 | `portraits/st-jelly-well-neutral.webp` | 王國小站，涼凍井，搓籽的老婆婆平常半身立繪 | 599×1024 WebP，透明背景 | 181340 | `d24372977c633f125c530442b179012a2371d6bedb4707ef692cc14e9c0649ce` | ImageGen 原創、Sharp 排版，1.51 公尺，與正面立牌同一份原稿 |
 | `map/npc-st-jelly-well.webp` | 王國小站，涼凍井，搓籽的老婆婆地圖正面立牌 | 512×768 WebP，透明背景 | 12358 | `52df5f5b6a12f9fb36458a1aadedf9da38d7fdb222f5c0c673b23e718833354a` | ImageGen 原創、Sharp 排版，1.51 公尺，腳底 722 像素，每公尺 128 像素 |
@@ -1387,8 +1387,8 @@
 | `portraits/st-covered-walk-neutral.webp` | 小站的裘德，對話半身像 | 783×1024 WebP，透明背景 | 148984 | `5d81a86a606225f2b9f35bee94e3b8dd4177c76f1b70904c3d9938bc4d341307` | 本作原創，ImageGen、ImageMagick |
 | `map/npc-st-covered-walk.webp` | 小站的裘德，正向立牌 | 512×768 WebP，透明背景 | 9818 | `e5f52488d22eba53653279477b7bce227ed83f608e963320b3a55efb5b500bf6` | 本作原創，ImageGen、ImageMagick |
 | `ref/npc-st-persimmon-racks.webp` | 王國小站，曬柿場，曬柿人家設定圖 | 1600×1000 WebP | 288908 | `2d9c81ec8cf7cbb5a47ef4b28624a2b120d621f1d4f2d3e5ffbe089cc7033245` | ImageGen 原創、Sharp 排版，1.72 公尺，附希爾薇一點六公尺等比剪影、隨身物與色票 |
-| `portraits/st-persimmon-racks-neutral.webp` | 王國小站，曬柿場，曬柿人家平常半身立繪 | 709×1024 WebP，透明背景 | 174296 | `eb18d596b58500270027081110a3ba9980464a0de23a8fda7dc288872dae4981` | ImageGen 原創、Sharp 排版，1.72 公尺，與正面立牌同一份原稿 |
-| `map/npc-st-persimmon-racks.webp` | 王國小站，曬柿場，曬柿人家地圖正面立牌 | 512×768 WebP，透明背景 | 14854 | `d84a06a3d8bcac99b1c8b57ad7afb9a87fa9fd1313afabc2499ad21a197aeda3` | ImageGen 原創、Sharp 排版，1.72 公尺，腳底 722 像素，每公尺 128 像素 |
+| `portraits/st-persimmon-racks-neutral.webp` | 王國小站，曬柿場，曬柿人家平常半身立繪 | 709×1024 WebP，透明背景 | 188450 | `b14550e30950f6efb64bd7d78817bdf0a4b987f53ebde43ea8357bcaf21d44dc` | ImageGen 原創、ImageMagick 製版。〈柿子變輕了〉保留阿嬤的笑眼和白髮，換成橘紅巾與暗橘披肩。右手削刀、左手柿子及下垂的一整圈果皮在圖內可辨。 |
+| `map/npc-st-persimmon-racks.webp` | 王國小站，曬柿場，曬柿人家地圖正面立牌 | 512×768 WebP，透明背景 | 14250 | `b2e93eb9cc2826e5f564578dfd33d92950f28b349f44d51434e2a2bff3ec98a7` | ImageGen 原創、ImageMagick 製版。芭芭拉阿嬤戴橘紅頭巾、披暗橘披肩，手上只留一顆柿子。削下的皮連成一條，覆在淺色圍裙前。站姿沿用地圖高度 220 px。 |
 | `ref/npc-st-walled-garden.webp` | 小站的達芙，全身與半身對照 | 1600×1000 WebP | 148728 | `74020ae45da88dc3fec533c14d35d27ccbcbf4d228b460c04b35ddfa9aa50b93` | 本作原創，ImageGen、ImageMagick |
 | `portraits/st-walled-garden-neutral.webp` | 小站的達芙，對話半身像 | 683×1024 WebP，透明背景 | 177284 | `e078280f28f2c8e7dfe390d4aed8a690d7925452e1dca94110710edfb1e48df3` | 本作原創，ImageGen、ImageMagick |
 | `map/npc-st-walled-garden.webp` | 小站的達芙，正向立牌 | 512×768 WebP，透明背景 | 11426 | `e833d684934165949787e34394f905fbd3ad1726bb58048a55b8cadb680fdbbf` | 本作原創，ImageGen、ImageMagick |
@@ -1432,8 +1432,8 @@
 | `portraits/st-spoonbill-marsh-neutral.webp` | 小站的費南，對話半身像 | 704×1024 WebP，透明背景 | 136960 | `8750d258acb0472fdaad4884aa29a07960c440f40e9e47237e154ed14bbbd281` | 本作原創，ImageGen、ImageMagick |
 | `map/npc-st-spoonbill-marsh.webp` | 小站的費南，正向立牌 | 512×768 WebP，透明背景 | 12080 | `e607c739324105881772e26d82deb3f2421360e4d3a1a579e4e7b4cbf8851ff7` | 本作原創，ImageGen、ImageMagick |
 | `ref/npc-st-turtle-back-isle.webp` | 王國小站，龜背島，渡船人設定圖 | 1600×1000 WebP | 292528 | `2f4f73c12ee6a28328b938b7bf28802dd9946e4dac7c18d2c116a1f4887e4e0a` | ImageGen 原創、Sharp 排版，1.77 公尺，附希爾薇一點六公尺等比剪影、隨身物與色票 |
-| `portraits/st-turtle-back-isle-neutral.webp` | 王國小站，龜背島，渡船人平常半身立繪 | 700×1024 WebP，透明背景 | 182672 | `39dabe127e06d148b7108516b098cfe9d5bcf416e6b0309a1be8cdbe7e74b492` | ImageGen 原創、Sharp 排版，1.77 公尺，與正面立牌同一份原稿 |
-| `map/npc-st-turtle-back-isle.webp` | 王國小站，龜背島，渡船人地圖正面立牌 | 512×768 WebP，透明背景 | 15706 | `991e59dc0437857abee47e2f70b9d0431f2a03f0269439eff2caa020e89f8bc8` | ImageGen 原創、Sharp 排版，1.77 公尺，腳底 722 像素，每公尺 128 像素 |
+| `portraits/st-turtle-back-isle-neutral.webp` | 王國小站，龜背島，渡船人平常半身立繪 | 700×1024 WebP，透明背景 | 175988 | `5d76bc3ab4beb9632249c79940a9e24d0910579f1d91163609ed252701d5af18` | ImageGen 原創、ImageMagick 製版。〈幫我挑一個謊話〉禿頂、灰色絡腮鬍和左耳銅環可見；厚白針織袖與深灰背心對應船夫立牌，兩手繼續扶槳。 |
+| `map/npc-st-turtle-back-isle.webp` | 王國小站，龜背島，渡船人地圖正面立牌 | 512×768 WebP，透明背景 | 13076 | `0fb22cf5ed4175c9b0dbaac049aaceccf8a6d99ffb2717c36c80ca4228be3ca6` | ImageGen 原創、ImageMagick 製版。麥斯移除帽子，光頭、灰鬍、白色粗針毛衣和炭灰背心清楚。槳尖與兩靴落在同一地面，立牌保留 227 px 高。 |
 | `ref/npc-st-seven-storey-light.webp` | 小站的維吉爾，全身與半身對照 | 1600×1000 WebP | 109708 | `2a7deb25dbf326b0f4ce9a8ecfe305d945fc92ad0cf863a3ca3ca1d8518a31a9` | 本作原創，ImageGen、ImageMagick |
 | `portraits/st-seven-storey-light-neutral.webp` | 小站的維吉爾，對話半身像 | 673×1024 WebP，透明背景 | 149758 | `06ba109204c440de269d441b1fa474cae771dd2e7626d8d380929fceb99dfb37` | 本作原創，ImageGen、ImageMagick |
 | `map/npc-st-seven-storey-light.webp` | 小站的維吉爾，正向立牌 | 512×768 WebP，透明背景 | 9588 | `cb0cee8fc5a485960b5eaad8330a274ddd51145511309dc11ce0a9da9a457196` | 本作原創，ImageGen、ImageMagick |
@@ -1733,7 +1733,7 @@
 | `map/npc-cyrus.webp` | C14 封印書庫正面立牌 | 512x768 WebP | 11044 | `d0e84bf74352d777c166e31c3d368938bbb6c17eae6b7281466ad8e41768a616` | ImageGen，依正式頭像與漢克比例，中古奇幻墨線淡彩，正面全身自然站姿，每公尺128像素，透明背景，諾拉抄本、賽勒斯銀繡袍、貝絲鑰匙、墨婆婆灰披肩、奧提斯工具籃、蓓卡紫指尖與柏恩灰藍袍，無字 |
 | `map/npc-bess.webp` | C14 封印書庫正面立牌 | 512x768 WebP | 10522 | `78ae9ba7cf8baae2285534eeac74092672a57685b0cc5f6d9c47455320e7e8ea` | ImageGen，依正式頭像與漢克比例，中古奇幻墨線淡彩，正面全身自然站姿，每公尺128像素，透明背景，諾拉抄本、賽勒斯銀繡袍、貝絲鑰匙、墨婆婆灰披肩、奧提斯工具籃、蓓卡紫指尖與柏恩灰藍袍，無字 |
 | `map/npc-granny-ink.webp` | C14 封印書庫正面立牌 | 512x768 WebP | 8120 | `1ca3fe29a19cec6314a42317a4de4549acf4d0d1462a814bf6800f1a03a8465a` | ImageGen，依正式頭像與漢克比例，中古奇幻墨線淡彩，正面全身自然站姿，每公尺128像素，透明背景，諾拉抄本、賽勒斯銀繡袍、貝絲鑰匙、墨婆婆灰披肩、奧提斯工具籃、蓓卡紫指尖與柏恩灰藍袍，無字 |
-| `map/npc-otis.webp` | C14 封印書庫正面立牌 | 512x768 WebP | 11952 | `a023a03aabf8c9f416a41ab7435669d90570b3719f918e2beff9de15dc61b1c7` | ImageGen，依正式頭像與漢克比例，中古奇幻墨線淡彩，正面全身自然站姿，每公尺128像素，透明背景，諾拉抄本、賽勒斯銀繡袍、貝絲鑰匙、墨婆婆灰披肩、奧提斯工具籃、蓓卡紫指尖與柏恩灰藍袍，無字 |
+| `map/npc-otis.webp` | C14 封印書庫正面立牌 | 512x768 WebP | 13914 | `124ee8cc10e163012a4f4a1afb0e407fe5cc1c6d94fb259bae564713ac8f4626` | ImageGen 原創、ImageMagick 製版。對照〈布邊上的字〉相關裝訂坊劇情與舊布籃痕跡，沒有常駐手提書本的要求。奧提斯的空籃、骨刀與粗針符合人物設定。 |
 | `map/npc-becca.webp` | C14 封印書庫正面立牌 | 512x768 WebP | 7396 | `b1a53fe8ea08dac4b01b0726a77f9951339acc62f547763543f43a5c7b6d32a7` | ImageGen，依正式頭像與漢克比例，中古奇幻墨線淡彩，正面全身自然站姿，每公尺128像素，透明背景，諾拉抄本、賽勒斯銀繡袍、貝絲鑰匙、墨婆婆灰披肩、奧提斯工具籃、蓓卡紫指尖與柏恩灰藍袍，無字 |
 | `map/npc-bern.webp` | C14 封印書庫正面立牌 | 512x768 WebP | 9468 | `39c1ed9a021ca8c75c56942bbf0ae6131dfcfad6d8d1aee813319d95b23c10e9` | ImageGen，依正式頭像與漢克比例，中古奇幻墨線淡彩，正面全身自然站姿，每公尺128像素，透明背景，諾拉抄本、賽勒斯銀繡袍、貝絲鑰匙、墨婆婆灰披肩、奧提斯工具籃、蓓卡紫指尖與柏恩灰藍袍，無字 |
 | `map/npc-dugan.webp` | C14 正面立牌・杜根 | 512x768 WebP | 12272 | `2d61142dddccd73a57802d97a5c438ff2a13d92f01a9a4d055c875345c1fdac2` | ImageGen，依人物設定與立繪製作中古奇幻寫實正面全身，深褐輪廓、自然站姿與隨身物，透明無影，每公尺 128 像素 |
@@ -2289,7 +2289,7 @@
 | `map/npc-torben-side.webp` | C14 揹籃子的男人地圖立牌，向右走 | 512×768 WebP，透明背景 | 13694 | `2141766eb70ff71b1fbb291176533d8175c03c754805e40a78e3e8e42534ab34` | ImageGen、ImageMagick，依 npc-torben 正面立牌繪製中古寫實奇幻全身人物，向右走，服裝與隨身物沿用角色設定，雙腳對齊原圖，無地面投影 |
 | `map/npc-shepherd-side.webp` | C14 葛妲地圖立牌，向右走 | 512×768 WebP，透明背景 | 13410 | `fdc225c94645a59ea85f0f4c7e5d7a951b0fd7c8b3afa0bedf52c910bcd08610` | ImageGen、ImageMagick，依 npc-shepherd 正面立牌繪製中古寫實奇幻全身人物，向右走，服裝與隨身物沿用角色設定，雙腳對齊原圖，無地面投影 |
 | `map/npc-nisha-side.webp` | C14 妮莎地圖立牌，向右走 | 512×768 WebP，透明背景 | 9418 | `9e46ec66f3f48eb0a99fa6e626e985fea9bd946a9484fbc257e2ade012102925` | ImageGen、ImageMagick，依 npc-nisha 正面立牌繪製中古寫實奇幻全身人物，向右走，服裝與隨身物沿用角色設定，雙腳對齊原圖，無地面投影 |
-| `map/npc-cian-side.webp` | C14 席恩地圖立牌，向右走 | 512×768 WebP，透明背景 | 13614 | `0b53ff4b7ff2029506498ef002e9414966daafec2a7283ae00ed6a663448a03b` | ImageGen、ImageMagick，依 npc-cian 正面立牌繪製中古寫實奇幻全身人物，向右走，服裝與隨身物沿用角色設定，雙腳對齊原圖，無地面投影 |
+| `map/npc-cian-side.webp` | C14 席恩地圖立牌，向右走 | 512×768 WebP，透明背景 | 13002 | `abce60c22052fdc0cae6660bf6cc0d6ea226f6924d8006bc199ce34cc2ef5f98` | ImageGen 原創、ImageMagick 製版。席恩側面髮尾以藍帶低束，露在兜帽外。厚簿子抱在胸前，跨步底緣 y=724。 |
 | `map/npc-benno-back.webp` | C14 老客人地圖立牌，背面站姿 | 512×768 WebP，透明背景 | 12382 | `fb7d7fe97e07177001f22e30e4978275c38180531fe15517fadad4aca65b560d` | ImageGen、ImageMagick，依 npc-benno 正面立牌繪製中古寫實奇幻全身人物，背面站姿，服裝與隨身物沿用角色設定，雙腳對齊原圖，無地面投影 |
 | `map/npc-old-courier-back.webp` | C14 老信使地圖立牌，背面站姿 | 512×768 WebP，透明背景 | 12922 | `8e9f56b6707daae0eff32f831887ea032b137ec05db0c96048edb9eeac96ba22` | ImageGen、ImageMagick，依 npc-old-courier 正面立牌繪製中古寫實奇幻全身人物，背面站姿，服裝與隨身物沿用角色設定，雙腳對齊原圖，無地面投影 |
 | `map/npc-jamie-back.webp` | C14 潔米地圖立牌，背面站姿 | 512×768 WebP，透明背景 | 9444 | `b9eec3124e7b83287c474f32ee45d18549601047ae3e8821837064c5bf9c09a8` | ImageGen、ImageMagick，依 npc-jamie 正面立牌繪製中古寫實奇幻全身人物，背面站姿，服裝與隨身物沿用角色設定，雙腳對齊原圖，無地面投影 |
@@ -2299,7 +2299,7 @@
 | `map/npc-torben-back.webp` | C14 揹籃子的男人地圖立牌，背面站姿 | 512×768 WebP，透明背景 | 11650 | `106d12ab736d90d1c5e30408825bff5e605f4bdaae4946c5abfbb381374c7419` | ImageGen、ImageMagick，依 npc-torben 正面立牌繪製中古寫實奇幻全身人物，背面站姿，服裝與隨身物沿用角色設定，雙腳對齊原圖，無地面投影 |
 | `map/npc-shepherd-back.webp` | C14 葛妲地圖立牌，背面站姿 | 512×768 WebP，透明背景 | 12094 | `7a21e811fc6bd086302f074e7b63bbde94d2f29ed02138e4c3b14b9def502768` | ImageGen、ImageMagick，依 npc-shepherd 正面立牌繪製中古寫實奇幻全身人物，背面站姿，服裝與隨身物沿用角色設定，雙腳對齊原圖，無地面投影 |
 | `map/npc-nisha-back.webp` | C14 妮莎地圖立牌，背面站姿 | 512×768 WebP，透明背景 | 8574 | `05ea3af2aeb62d724f785410a925693c15bfc067b435b41bfa65a0942d5eeeed` | ImageGen、ImageMagick，依 npc-nisha 正面立牌繪製中古寫實奇幻全身人物，背面站姿，服裝與隨身物沿用角色設定，雙腳對齊原圖，無地面投影 |
-| `map/npc-cian-back.webp` | C14 席恩地圖立牌，背面站姿 | 512×768 WebP，透明背景 | 11542 | `9f33b8e30e0b89f6e280e9536b4c80d9aee51b26eedd160f0a89b6d5addc8da1` | ImageGen、ImageMagick，依 npc-cian 正面立牌繪製中古寫實奇幻全身人物，背面站姿，服裝與隨身物沿用角色設定，雙腳對齊原圖，無地面投影 |
+| `map/npc-cian-back.webp` | C14 席恩地圖立牌，背面站姿 | 512×768 WebP，透明背景 | 11448 | `feccc12fbfe1b5e85c86c24862365cb6ec991a80b9976df863b676a7270b7cdf` | ImageGen 原創、ImageMagick 製版。席恩後頸可見藍帶低束的亞麻色髮尾，落在深藍兜帽上，袍底金紋與靴跟位置沿用原圖。 |
 | `map/npc-ruben-side.webp` | C14 魯本地圖立牌，向右走 | 512×768 WebP，透明背景 | 12870 | `b6604801fb76a93132229c808869e2eb240afba769591a2340ba20b271028225` | ImageGen、ImageMagick，依 npc-ruben 正面立牌繪製中古寫實奇幻全身人物，向右走，服裝與隨身物沿用角色設定，雙腳對齊原圖，無地面投影 |
 | `map/npc-ike-side.webp` | C14 艾克地圖立牌，向右走 | 512×768 WebP，透明背景 | 12432 | `220bf4c47b25854ae295566fdce7e7e209ad2bcfa4a01103b4d4932e6f3566f6` | ImageGen、ImageMagick，依 npc-ike 正面立牌繪製中古寫實奇幻全身人物，向右走，服裝與隨身物沿用角色設定，雙腳對齊原圖，無地面投影 |
 | `map/npc-cairn-man-side.webp` | C14 阿石地圖立牌，向右走 | 512×768 WebP，透明背景 | 12356 | `6c50c43bffd060d89ba726d9207ada2a34940c5da966fec7edf9071a503089e6` | ImageGen、ImageMagick，依 npc-cairn-man 正面立牌繪製中古寫實奇幻全身人物，向右走，服裝與隨身物沿用角色設定，雙腳對齊原圖，無地面投影 |
@@ -2309,7 +2309,7 @@
 | `map/npc-apprentice-side.webp` | C14 諾拉地圖立牌，向右走 | 512×768 WebP，透明背景 | 9846 | `463a92761fbbae45b7a801ee38fd56cead91f2b9b0fffbe82aa0b66790bb6eb3` | ImageGen、ImageMagick，依 npc-apprentice 正面立牌繪製中古寫實奇幻全身人物，向右走，服裝與隨身物沿用角色設定，雙腳對齊原圖，無地面投影 |
 | `map/npc-granny-ink-side.webp` | C14 墨婆婆地圖立牌，向右走 | 512×768 WebP，透明背景 | 9756 | `43f2b5ee4737c7843f15dac163848d444c56b3fa7038d99752f869c7e2abf956` | ImageGen、ImageMagick，依 npc-granny-ink 正面立牌繪製中古寫實奇幻全身人物，向右走，服裝與隨身物沿用角色設定，雙腳對齊原圖，無地面投影 |
 | `map/npc-bern-side.webp` | C14 柏恩地圖立牌，向右走 | 512×768 WebP，透明背景 | 12148 | `a6437428ff44a83a116115f38fc03bacad533857c3cea26c07ba4fc0f6c64b79` | ImageGen、ImageMagick，依 npc-bern 正面立牌繪製中古寫實奇幻全身人物，向右走，服裝與隨身物沿用角色設定，雙腳對齊原圖，無地面投影 |
-| `map/npc-otis-side.webp` | C14 奧提斯地圖立牌，向右走 | 512×768 WebP，透明背景 | 13886 | `d62d41cff5ab9725b20cfb98b241647ccc02e803212ef491a297d267700d8c19` | ImageGen、ImageMagick，依 npc-otis 正面立牌繪製中古寫實奇幻全身人物，向右走，服裝與隨身物沿用角色設定，雙腳對齊原圖，無地面投影 |
+| `map/npc-otis-side.webp` | C14 奧提斯地圖立牌，向右走 | 512×768 WebP，透明背景 | 13348 | `3994db39d416e800bad0377a1a152552e05cf2c67d43bd0999e5e4b80cba5430` | ImageGen 原創、ImageMagick 製版。奧提斯跨步時仍提空籃。籃內沒有冒出書脊，皮圍裙前袋保留骨刀與粗針。 |
 | `map/npc-ruben-back.webp` | C14 魯本地圖立牌，背面站姿 | 512×768 WebP，透明背景 | 11420 | `44ffd7af5e40c5f523dda7f7349269e56035fee5c00ce85c10785441fbfbb14c` | ImageGen、ImageMagick，依 npc-ruben 正面立牌繪製中古寫實奇幻全身人物，背面站姿，服裝與隨身物沿用角色設定，雙腳對齊原圖，無地面投影 |
 | `map/npc-ike-back.webp` | C14 艾克地圖立牌，背面站姿 | 512×768 WebP，透明背景 | 10874 | `4a5bfd9d082b4c29f6d815aa651ca380a04353e9c7f11c7cdd4bb87bc3d2f90b` | ImageGen、ImageMagick，依 npc-ike 正面立牌繪製中古寫實奇幻全身人物，背面站姿，服裝與隨身物沿用角色設定，雙腳對齊原圖，無地面投影 |
 | `map/npc-cairn-man-back.webp` | C14 阿石地圖立牌，背面站姿 | 512×768 WebP，透明背景 | 11328 | `d6b9c016cf335ad8c804a9941c9fd8f28ac0204cc6718881a7b42aaaf4cd8258` | ImageGen、ImageMagick，依 npc-cairn-man 正面立牌繪製中古寫實奇幻全身人物，背面站姿，服裝與隨身物沿用角色設定，雙腳對齊原圖，無地面投影 |
@@ -2319,7 +2319,7 @@
 | `map/npc-apprentice-back.webp` | C14 諾拉地圖立牌，背面站姿 | 512×768 WebP，透明背景 | 8402 | `d1ad08c69f8712722dfd907831d166e904e7d61465e58bdcf19946dcef39826d` | ImageGen、ImageMagick，依 npc-apprentice 正面立牌繪製中古寫實奇幻全身人物，背面站姿，服裝與隨身物沿用角色設定，雙腳對齊原圖，無地面投影 |
 | `map/npc-granny-ink-back.webp` | C14 墨婆婆地圖立牌，背面站姿 | 512×768 WebP，透明背景 | 8954 | `861fe92110febd57f29fd44883a009e033041eca6945187725326dcd202b78ef` | ImageGen、ImageMagick，依 npc-granny-ink 正面立牌繪製中古寫實奇幻全身人物，背面站姿，服裝與隨身物沿用角色設定，雙腳對齊原圖，無地面投影 |
 | `map/npc-bern-back.webp` | C14 柏恩地圖立牌，背面站姿 | 512×768 WebP，透明背景 | 10330 | `118782e25d366fc26ef4f0f8be9a150f6055bce45833e836da492ce5d9f90021` | ImageGen、ImageMagick，依 npc-bern 正面立牌繪製中古寫實奇幻全身人物，背面站姿，服裝與隨身物沿用角色設定，雙腳對齊原圖，無地面投影 |
-| `map/npc-otis-back.webp` | C14 奧提斯地圖立牌，背面站姿 | 512×768 WebP，透明背景 | 13500 | `f0875ed9570279747428237249184548b7f77fe370f906ae3958e32b81ca7035` | ImageGen、ImageMagick，依 npc-otis 正面立牌繪製中古寫實奇幻全身人物，背面站姿，服裝與隨身物沿用角色設定，雙腳對齊原圖，無地面投影 |
+| `map/npc-otis-back.webp` | C14 奧提斯地圖立牌，背面站姿 | 512×768 WebP，透明背景 | 13412 | `2625f0b33160b30ec85cf9e1c84e9f73c0d25e827a989cceeffb7ab9f78d9493` | ImageGen 原創、ImageMagick 製版。奧提斯轉背時可見左側空籃的內緣，腰後工具袋和皮圍裙交叉背帶保留。 |
 | `map/npc-boton-side.webp` | C14 石磨鎮・波頓・右側面 | 512×768 WebP，透明背景 | 10686 | `832698abbde741675930a667e8aad5c0d8d0cbf505e0868d57bb7f9e9cbd554f` | ImageGen 原創，依正面與劇本設定繪製，中古寫實全身立牌，每公尺 128 像素 |
 | `map/npc-garo-side.webp` | C14 石磨鎮・葛羅・右側面 | 512×768 WebP，透明背景 | 13084 | `270b08e46da505fbc9b009318257caed9d142054957e3c76cf3e25c13f6de0a2` | ImageGen 原創，依正面與劇本設定繪製，中古寫實全身立牌，每公尺 128 像素 |
 | `map/npc-dayan-side.webp` | C14 石磨鎮・黛恩・右側面 | 512×768 WebP，透明背景 | 10576 | `a33a9034014e6062786cb2f2a944b8fc825ebefa56459b68228106a9d2f517b0` | ImageGen 原創，依正面與劇本設定繪製，中古寫實全身立牌，每公尺 128 像素 |
@@ -2359,7 +2359,7 @@
 | `map/npc-norm-back.webp` | C14 無聲穀窖・諾姆・背面 | 512×768 WebP，透明背景 | 13166 | `6d3074d52504bd3676b3ba6fdb09f31f58f5df95fc45375b4f8dfca719816957` | ImageGen 原創，依正面與劇本設定繪製，中古寫實全身立牌，每公尺 128 像素 |
 | `map/npc-granny-wa-back.webp` | C14 無聲穀窖・瓦奶奶・背面 | 512×768 WebP，透明背景 | 10332 | `6a885df967f9b817c86098dd010073074056f43561fbc4b307c4be579e780eeb` | ImageGen 原創，依正面與劇本設定繪製，中古寫實全身立牌，每公尺 128 像素 |
 | `map/npc-sunny-back.webp` | C14 無聲穀窖・珊妮・背面 | 512×768 WebP，透明背景 | 6580 | `de8a381610dea96814653f33475a8480b83277ef7ee726d28201afdd0ca23f42` | ImageGen 原創，依正面與劇本設定繪製，中古寫實全身立牌，每公尺 128 像素 |
-| `map/npc-brie-side.webp` | C14 無聲穀窖・布莉・右側面 | 512×768 WebP，透明背景 | 11460 | `6e587cd78a7c044a90303c77ea6ced23d418c114192a4344150d997a5d6ec4f5` | ImageGen 原創，依正面與劇本設定繪製，中古寫實全身立牌，每公尺 128 像素 |
+| `map/npc-brie-side.webp` | C14 無聲穀窖・布莉・右側面 | 512×768 WebP，透明背景 | 10166 | `919f36c391f318916471e8758d947e4d9eab71b9c441446576ddc75259334839` | ImageGen 原創、ImageMagick 製版。布莉側面短辮收在耳後，沒有及肩的長髮束；行進時保留雙手數指的姿勢。 |
 | `map/npc-dora-side.webp` | C14 無聲穀窖・朵拉・右側面 | 512×768 WebP，透明背景 | 10198 | `5773739923c86adc14e6fb1a6d77caa9b2a68c03709a0a5fba288805172e0784` | ImageGen 原創，依正面與劇本設定繪製，中古寫實全身立牌，每公尺 128 像素 |
 | `map/npc-hunt-side.webp` | C14 無聲穀窖・杭特・右側面 | 512×768 WebP，透明背景 | 13612 | `4eb4a3ea0ed563d9edc0844109f5f37d6c9f4a133c0d5c5ad9bdf90cf07509a8` | ImageGen 原創，依正面與劇本設定繪製，中古寫實全身立牌，每公尺 128 像素 |
 | `map/npc-tir-side.webp` | C14 無聲穀窖・提爾・右側面 | 512×768 WebP，透明背景 | 13980 | `56215b98bbff6279a990c83c0229c0d6c021ecce06d98bd29a80c7df7a6f8f6e` | ImageGen 原創，依正面與劇本設定繪製，中古寫實全身立牌，每公尺 128 像素 |
@@ -2368,7 +2368,7 @@
 | `map/npc-tilda-side.webp` | C14 無聲穀窖・蒂爾達・右側面 | 512×768 WebP，透明背景 | 12378 | `1fa99e82aad95c88513f2125ca0594b569657c9b47bc59826bf72a7be19d259c` | ImageGen 原創，依正面與劇本設定繪製，中古寫實全身立牌，每公尺 128 像素 |
 | `map/npc-peggy-side.webp` | C14 無聲穀窖・佩姬・右側面 | 512×768 WebP，透明背景 | 10692 | `cf9e243229a20f0e8e53ae4af50cd8eb0df47357daa703c69f771fd4a4a6fab6` | ImageGen 原創，依正面與劇本設定繪製，中古寫實全身立牌，每公尺 128 像素 |
 | `map/npc-hugo-side.webp` | C14 無聲穀窖・胡戈・右側面 | 512×768 WebP，透明背景 | 13946 | `f5fa48f294ee65640f9f858155ecf1dee04e71fb71be80385fe33e40fab9f0ed` | ImageGen 原創，依正面與劇本設定繪製，中古寫實全身立牌，每公尺 128 像素 |
-| `map/npc-brie-back.webp` | C14 無聲穀窖・布莉・背面 | 512×768 WebP，透明背景 | 9966 | `21894b054976fe4bad8e40c4134930266638dd598f4ea35963c97053c4fb2c07` | ImageGen 原創，依正面與劇本設定繪製，中古寫實全身立牌，每公尺 128 像素 |
+| `map/npc-brie-back.webp` | C14 無聲穀窖・布莉・背面 | 512×768 WebP，透明背景 | 9540 | `c1b88de3ee5b9621f1900771767953a3f422c97692d0af3757eb0de504f02c25` | ImageGen 原創、ImageMagick 製版。布莉轉背只有兩側向外微翹的薑紅短辮，背中央露出綠衣與圍裙結，鞋底 y=722。 |
 | `map/npc-dora-back.webp` | C14 無聲穀窖・朵拉・背面 | 512×768 WebP，透明背景 | 9474 | `4cfa01eb24ecb088c703386ed6b7538cb8e45b52aee5c28f365a2978ad94e2ec` | ImageGen 原創，依正面與劇本設定繪製，中古寫實全身立牌，每公尺 128 像素 |
 | `map/npc-hunt-back.webp` | C14 無聲穀窖・杭特・背面 | 512×768 WebP，透明背景 | 12944 | `b11fb4e699066e2dbad34f883f24d3f6013414ac1c52a334e4eb27c99960cd31` | ImageGen 原創，依正面與劇本設定繪製，中古寫實全身立牌，每公尺 128 像素 |
 | `map/npc-tir-back.webp` | C14 無聲穀窖・提爾・背面 | 512×768 WebP，透明背景 | 13352 | `417c4cd6114a70d2e94804a3ad0d3c433e7c4101af7328e423d2d292b4b4306f` | ImageGen 原創，依正面與劇本設定繪製，中古寫實全身立牌，每公尺 128 像素 |
@@ -2622,8 +2622,8 @@
 | `map/npc-willy-side.webp` | C14 威利地圖立牌，朝右側面 | 512×768 WebP，透明背景 | 4852 | `96f331dea01aa5134a12c82fae2045db3212fb56c82504815bf0a67291c5e4f5` | ImageGen、ImageMagick，中古歐洲寫實奇幻，亞麻色亂髮、灰藍大毛衣捲袖、厚毛襪一隻滑落，朝右側面，左上光、透明底、無地面陰影 |
 | `map/npc-willy-back.webp` | C14 威利地圖立牌，背面 | 512×768 WebP，透明背景 | 5368 | `f457004f0bbf536a88e5c0b2c4e5f64899df6e838b447034bcfdac9a489c8678` | ImageGen、ImageMagick，中古歐洲寫實奇幻，亞麻色亂髮、灰藍大毛衣捲袖、厚毛襪一隻滑落，背面，左上光、透明底、無地面陰影 |
 | `map/npc-daisy.webp` | C14 黛絲地圖立牌，正面 | 512×768 WebP，透明背景 | 11654 | `cdf98718400be90f9da92d8b560f7435ea06ab8e45844ce4781a7f5d87919dab` | ImageGen、ImageMagick，中古歐洲寫實奇幻，氈帽下棕紅髮辮、芥末黃長裙、深藍短披肩、挽羊繩，正面，左上光、透明底、無地面陰影 |
-| `map/npc-daisy-side.webp` | C14 黛絲地圖立牌，朝右側面 | 512×768 WebP，透明背景 | 9716 | `e746e68d68cb5b066bf01fc982bc80631904d5e9962518a7bd77a7c6fcb72515` | ImageGen、ImageMagick，中古歐洲寫實奇幻，氈帽下棕紅髮辮、芥末黃長裙、深藍短披肩、挽羊繩，朝右側面，左上光、透明底、無地面陰影 |
-| `map/npc-daisy-back.webp` | C14 黛絲地圖立牌，背面 | 512×768 WebP，透明背景 | 10412 | `6a44398e9ff16a50ab5d390c8daf40dd5362f52937915aa7c3783eec6c7b5a15` | ImageGen、ImageMagick，中古歐洲寫實奇幻，氈帽下棕紅髮辮、芥末黃長裙、深藍短披肩、挽羊繩，背面，左上光、透明底、無地面陰影 |
+| `map/npc-daisy-side.webp` | C14 黛絲地圖立牌，朝右側面 | 512×768 WebP，透明背景 | 9702 | `dace4486b4bb9cdd66e0c6758850bb2be6e2e95949c4dbc42862d4609311f5f8` | ImageGen 原創、ImageMagick 製版。黛絲朝右側身時近手叉腰，粗辮置於右胸，繩圈僅在遠側前緣露出。對照正背兩面手勢一致。 |
+| `map/npc-daisy-back.webp` | C14 黛絲地圖立牌，背面 | 512×768 WebP，透明背景 | 10858 | `3f4adf6697d0c3e4f2c36e45b7848f20faa2659b3343e4b53ef5e3c611054950` | ImageGen 原創、ImageMagick 製版。黛絲的厚辮從帽下繞向右肩前，披肩中央不再垂髮；轉背的繩圈在畫面左側。 |
 | `map/npc-barlow.webp` | C14 巴洛地圖立牌，正面 | 512×768 WebP，透明背景 | 15458 | `7b6731017010982cc568595fd219e6e8ca3c0c97116001e5df33010ed4b965ea` | ImageGen、ImageMagick，中古歐洲寫實奇幻，寬肩、磚紅圍巾、舊皮圍裙，背架掛滿鍋子，正面，左上光、透明底、無地面陰影 |
 | `map/npc-barlow-side.webp` | C14 巴洛地圖立牌，朝右側面 | 512×768 WebP，透明背景 | 13274 | `f6840dbf131573a2981dadb397b42a61e5e364c48be62a385f276173bb68859e` | ImageGen、ImageMagick，中古歐洲寫實奇幻，寬肩、磚紅圍巾、舊皮圍裙，背架掛滿鍋子，朝右側面，左上光、透明底、無地面陰影 |
 | `map/npc-barlow-back.webp` | C14 巴洛地圖立牌，背面 | 512×768 WebP，透明背景 | 15184 | `b3f2ff03c2091282d3c86cda45fce889641919b8003bc46f8992534fe807057a` | ImageGen、ImageMagick，中古歐洲寫實奇幻，寬肩、磚紅圍巾、舊皮圍裙，背架掛滿鍋子，背面，左上光、透明底、無地面陰影 |
@@ -2736,8 +2736,8 @@
 | `map/npc-penny-back.webp` | 潘妮背面立牌 | 512×768 WebP | 8800 | `40598b10572bfbe95679950926546a0c07151b0b176a5fcfd06c05eeeedcb746` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md penny 的年齡外貌、服飾及比例，寫實中古奇幻，潘妮背面立牌，透明去背 |
 | `map/npc-penny-side.webp` | 潘妮右側立牌 | 512×768 WebP | 9260 | `cc981cfe9179c659ff559f25af6cd6e61c500722c9c042b8c62a46917bc0babf` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md penny 的年齡外貌、服飾及比例，寫實中古奇幻，潘妮右側立牌，透明去背 |
 | `map/npc-penny.webp` | 潘妮正面立牌 | 512×768 WebP | 9004 | `675f3389c53874a60e748cbfbed05d64c8014c504726f0598efa81bd43a7c3ed` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md penny 的年齡外貌、服飾及比例，寫實中古奇幻，潘妮正面立牌，透明去背 |
-| `map/npc-sabin-back.webp` | 莎賓背面立牌 | 512×768 WebP | 6914 | `97ef0e048183eea0f5d60074ce5288125f27c124ee2b3cc09a12fb5a56dcdf21` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md sabin 的年齡外貌、服飾及比例，寫實中古奇幻，莎賓背面立牌，透明去背 |
-| `map/npc-sabin-side.webp` | 莎賓右側立牌 | 512×768 WebP | 7070 | `27f1b7eb8556bbfe971045bb373853e932537f450c6ced861edc6ac8510effce` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md sabin 的年齡外貌、服飾及比例，寫實中古奇幻，莎賓右側立牌，透明去背 |
+| `map/npc-sabin-back.webp` | 莎賓背面立牌 | 512×768 WebP | 11184 | `b472dcb34e93ff3483958fa2a78f1321b5e535ff47659f0f5980be7aab08d820` | ImageGen 原創、ImageMagick 製版。莎賓轉背保留右手的木梭，左手拿著漁網；淺色網目沿靛藍裙外側垂過膝蓋。 |
+| `map/npc-sabin-side.webp` | 莎賓右側立牌 | 512×768 WebP | 12388 | `74cd68da79a20954f871a6d079cb1da782b3530baed360d647c9f92d48e79c4a` | ImageGen 原創、ImageMagick 製版。莎賓朝右行走，右手持木梭，遠側手上的整片漁網從裙前緣露出，網邊垂到小腿。 |
 | `map/npc-sabin.webp` | 莎賓正面立牌 | 512×768 WebP | 7938 | `e9a3990c38c7ce5e67c9ffc83b89affc1246f2f7cff70cc0e9dd28c013a91d81` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md sabin 的年齡外貌、服飾及比例，寫實中古奇幻，莎賓正面立牌，透明去背 |
 | `map/npc-suna-back.webp` | 蘇娜背面立牌 | 512×768 WebP | 8242 | `2e02fd05d751b8d7bff904972702d3d48df6af96724bbd93d455722f122ac030` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md suna 的年齡外貌、服飾及比例，寫實中古奇幻，蘇娜背面立牌，透明去背 |
 | `map/npc-suna-side.webp` | 蘇娜右側立牌 | 512×768 WebP | 8790 | `74770e49ac2ad7f21d9a10a608bc189ea915879ab77a62126e2ad1b13b47afbe` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md suna 的年齡外貌、服飾及比例，寫實中古奇幻，蘇娜右側立牌，透明去背 |
@@ -2758,8 +2758,8 @@
 | `map/prop-big-soup-bowl.webp` | 大湯碗，小木船架在木架上 | 196×92 WebP | 9186 | `eb71865e44eb6c4ca097d4961580f3dd27c61e759519da48e890d2d156524ea5` | ImageGen 原創、ImageMagick 製版。微俯視中古寫實，左上光，透明底，大湯碗，小木船架在木架上 |
 | `map/prop-q310-tilly.webp` | 蒂莉的六座圓頂沙城，各插海草 | 158×56 WebP | 6062 | `27339a0e8c8dc9ab31680956f18cbc24b86848ed255097440ee7955ab3d23489` | ImageGen 原創、ImageMagick 製版。微俯視中古寫實，左上光，透明底，蒂莉的六座圓頂沙城，各插海草 |
 | `map/prop-q310-sylvie.webp` | 希爾薇的兩座城門與方磚沙城 | 170×84 WebP | 8246 | `519aca827fcb35a2c6cbcd34723f5c6e335cbd1fbba348ab2651822400a1d9d1` | ImageGen 原創、ImageMagick 製版。微俯視中古寫實，左上光，透明底，希爾薇的兩座城門與方磚沙城 |
-| `map/harbor070/watch-stand.webp` | 坡上街看船高臺，暫時頂著 | 288×300 WebP | 20172 | `f152763c07d64f3cc615bee33aefe3dc974a67c8d837a81dd73e909216934c80` | 用遊戲裡原有的棧橋木板與舊梯子拼成（`assets/map` 既有原創圖），透明底 |
-| `map/harbor070/odd-step.webp` | 坡上街多出來的那一級矮石階 | 88×32 WebP | 1268 | `56f1aaab5af7f96a144b934291f17293fcf6261684e87e2397dd587be21304eb` | 由 `map/streets/landmark/quay-wall.webp` 的石階裁出一級（Codex 以 ImageGen 原創），透明底 |
+| `map/harbor070/watch-stand.webp` | 坡上街看船高臺，暫時頂著 | 288×300 WebP | 38166 | `523261e7c9080e78f5b2b0e173e72bf99f7144783e6ebac5fa8e42e884699c95` | ImageGen 原創、ImageMagick 製版。瞭望臺木梯與立柱同受左上方光照，橫檔有明暗圓面，梯腳與臺柱落在同一地面。 |
+| `map/harbor070/odd-step.webp` | 坡上街多出來的那一級矮石階 | 88×32 WebP | 2066 | `80f859bc2cc3701921ab58a194ee15e1ba6fbec4e62cb5b0bba0a708b273db60` | ImageGen 原創、ImageMagick 製版。坡上街多出的一階已縮至遊戲用的 44×16 px 複驗。上層木板、前緣厚度與深色石座都能分辨。 |
 | `map/streets/landmark/great-gate.webp` | 南門市集高低雙塔與門洞 | 768×631 WebP | 175546 | `b318fe9e1311cdf8a9495f331340c7e8e9c51619eef19546ee0cd617a59ae864` | Codex 以 ImageGen 原創，透明底 |
 | `map/streets/landmark/market-hall.webp` | 南門木柱長市場 | 864×296 WebP | 125252 | `f88696589e8c37dc07c479254a5e9905eddc90196dbc0070e4970e522da20483` | Codex 以 ImageGen 原創，透明底 |
 | `map/streets/landmark/quay-wall.webp` | 魚市岸壁與繫船鐵環 | 768×143 WebP | 63016 | `bf3e3016dae29c15627df2e54995863ed7a5a5d0cb920fe758d53c0f0acb9859` | Codex 以 ImageGen 原創，透明底 |
@@ -2966,7 +2966,7 @@
 | `map/npc-flory-back.webp` | 芙莉背面立牌 | 512×768 WebP | 9810 | `a51c68ad41443bc44516b3bb1650c33ac9eb1a18edc1365308cc1d6adc4dfd02` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md flory 的年齡外貌、服飾及比例，寫實中古奇幻，芙莉背面立牌，透明去背 |
 | `map/npc-flory-side.webp` | 芙莉右側立牌 | 512×768 WebP | 9210 | `cbc1095ab2212d2d80bdc4c3a9cd9766c389a1134b9a7e191faa0c499bfdb299` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md flory 的年齡外貌、服飾及比例，寫實中古奇幻，芙莉右側立牌，透明去背 |
 | `map/npc-flory.webp` | 芙莉正面立牌 | 512×768 WebP | 10324 | `de3408685479a95ceaf5f888777126505e2d5d1788b932514984ece37b9681cd` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md flory 的年齡外貌、服飾及比例，寫實中古奇幻，芙莉正面立牌，透明去背 |
-| `map/npc-linnie-back.webp` | 林妮背面立牌 | 512×768 WebP | 9974 | `7c504639783d622f90c584c18049e332cd1c59b0768d94fbd42f4b455deb8933` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md linnie 的年齡外貌、服飾及比例，寫實中古奇幻，林妮背面立牌，透明去背 |
+| `map/npc-linnie-back.webp` | 林妮背面立牌 | 512×768 WebP | 9626 | `b19ea4b91f4d51e2137ecef912706187e34d919ca920f61df7813426087bb4c7` | ImageGen 原創、ImageMagick 製版。林妮背後保留紙卷、皮帶和髮髻裡的鵝毛筆。五瓶墨水只在前腰，不再繞到背後。 |
 | `map/npc-linnie-side.webp` | 林妮右側立牌 | 512×768 WebP | 9644 | `0bb312387fb73aadd72048f04aae538c53f3b8bf86cbd0be2bd82a29ed7e7b77` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md linnie 的年齡外貌、服飾及比例，寫實中古奇幻，林妮右側立牌，透明去背 |
 | `map/npc-linnie.webp` | 林妮正面立牌 | 512×768 WebP | 10522 | `e9aab169d3b65cd82ce79ebd4ea8602d52ee4e58f9e1afa30b99a88680648c02` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md linnie 的年齡外貌、服飾及比例，寫實中古奇幻，林妮正面立牌，透明去背 |
 | `portraits/ansel-neutral.webp` | 安瑟對話立繪 | 819×1024 WebP | 95692 | `c2b4b6472547cc59c4952962a177c1996177f757b362527c18bdeb61a4ed4b1a` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md ansel 的年齡外貌、服飾及比例，寫實中古奇幻，安瑟對話立繪，透明去背 |
@@ -3145,7 +3145,7 @@
 | `map/npc-chip-back.webp` | 奇普背面立牌 | 512×768 WebP | 10946 | `b7d05ddc9524f362813cf9a496500f78d36e71694d3e8451cc528341f28005ec` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md chip 的年齡外貌、服飾及比例，寫實中古奇幻，奇普背面立牌，透明去背 |
 | `map/npc-chip-side.webp` | 奇普右側立牌 | 512×768 WebP | 9052 | `9824131d3285843365175dd416b81aeb33acd1d46e28824ec0c25178ec766491` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md chip 的年齡外貌、服飾及比例，寫實中古奇幻，奇普右側立牌，透明去背 |
 | `map/npc-chip.webp` | 奇普正面立牌 | 512×768 WebP | 11582 | `b39eeda496a750b1d0cc939cabec633afc308693bda2c2926814250811f890be` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md chip 的年齡外貌、服飾及比例，寫實中古奇幻，奇普正面立牌，透明去背 |
-| `map/npc-conner-back.webp` | 康納背面立牌 | 512×768 WebP | 8072 | `26d0ee2730e4158d213dd3c43356e06ea6f0dc2e9ab091cd2428c58c6430d5df` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md conner 的年齡外貌、服飾及比例，寫實中古奇幻，康納背面立牌，透明去背 |
+| `map/npc-conner-back.webp` | 康納背面立牌 | 512×768 WebP | 8664 | `9565b6d884cb47f2b059bbba1d703b7f923aca6321a03ecb26cfd855dfaaa3dc` | ImageGen 原創、ImageMagick 製版。康納的木印仍在前腰，轉背只見棕色皮帶和袖套。已連看正側背，後腰沒有多掛木印。 |
 | `map/npc-conner-side.webp` | 康納右側立牌 | 512×768 WebP | 7208 | `bb51acd3ce527b08faff531bd7d80eb87a031611ab7e6b61c27d64af9aa465d1` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md conner 的年齡外貌、服飾及比例，寫實中古奇幻，康納右側立牌，透明去背 |
 | `map/npc-conner.webp` | 康納正面立牌 | 512×768 WebP | 8662 | `838cd9062a4b718c22ed68d663fe7e73a83e9dfac0da504a8e27fca5725dee92` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md conner 的年齡外貌、服飾及比例，寫實中古奇幻，康納正面立牌，透明去背 |
 | `map/npc-conrad-back.webp` | 康拉背面立牌 | 512×768 WebP | 8640 | `41d326364d5e1ce1eb30072f66b86e3a5dcaabf448b4cb1a73016e6e2c425f5a` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md conrad 的年齡外貌、服飾及比例，寫實中古奇幻，康拉背面立牌，透明去背 |
@@ -3175,9 +3175,9 @@
 | `map/npc-rupert-back.webp` | 魯伯背面立牌 | 512×768 WebP | 12014 | `604e73c2233e7ce694974108076af2c036d64881667a3fcc48d063c1a207a8ab` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md rupert 的年齡外貌、服飾及比例，寫實中古奇幻，魯伯背面立牌，透明去背 |
 | `map/npc-rupert-side.webp` | 魯伯右側立牌 | 512×768 WebP | 9506 | `7529ecf4b12466ad45169ac95730222147370cb138c0aac52de1d8f05f497ef7` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md rupert 的年齡外貌、服飾及比例，寫實中古奇幻，魯伯右側立牌，透明去背 |
 | `map/npc-rupert.webp` | 魯伯正面立牌 | 512×768 WebP | 13020 | `f0bc537142ffaea1b9f8110b1369cb2b5b5682359d403f3747227e51f43d78f8` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md rupert 的年齡外貌、服飾及比例，寫實中古奇幻，魯伯正面立牌，透明去背 |
-| `map/npc-simon-back.webp` | 西蒙背面立牌 | 512×768 WebP | 7110 | `9a24a809cae10cf65228157ed9c18977a8e2364344f99dbe77ae3221386b24e5` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md simon 的年齡外貌、服飾及比例，寫實中古奇幻，西蒙背面立牌，透明去背 |
-| `map/npc-simon-side.webp` | 西蒙右側立牌 | 512×768 WebP | 6742 | `3a12e7fab3b260b0356afdc5c29a45cef4ab7f19a1bd8a4564800d2aaf4ca389` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md simon 的年齡外貌、服飾及比例，寫實中古奇幻，西蒙右側立牌，透明去背 |
-| `map/npc-simon.webp` | 西蒙正面立牌 | 512×768 WebP | 7180 | `9ceab36abca329bfd7b07f4c19be113dada2c296cfeee3bbd8f5ee42448f0b56` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md simon 的年齡外貌、服飾及比例，寫實中古奇幻，西蒙正面立牌，透明去背 |
+| `map/npc-simon-back.webp` | 西蒙背面立牌 | 512×768 WebP | 7906 | `137e6b5bbbb7835ffc664c43015d3ae2dfd478f6ff6345ff83c608efbb24fb7b` | ImageGen 原創、ImageMagick 製版。西蒙的綠披肩繞過後肩仍是一連串小圓弧。雙手背在身後，紙片沒有被長袖或腰帶蓋住。 |
+| `map/npc-simon-side.webp` | 西蒙右側立牌 | 512×768 WebP | 7252 | `b205a99f3e89575f06336ebeba81f07f2f75814b920fa9b041209e24c7323a76` | ImageGen 原創、ImageMagick 製版。西蒙側臉低頭，肩片留一排小圓弧，腰側可辨鵝毛筆、皮袋與背後的紙角。 |
+| `map/npc-simon.webp` | 西蒙正面立牌 | 512×768 WebP | 8024 | `074da22f3bbcf5851d6e7e1852131b5022917df7fea5afe71c62b7ed437d8c8c` | ImageGen 原創、ImageMagick 製版。〈諾拉桌上的白紙條〉西蒙正向保留交疊長袖與垂髮，兩側肩片下緣改為連續小圓弧，與立繪對齊。 |
 | `map/npc-thorne-back.webp` | 索恩背面立牌 | 512×768 WebP | 10876 | `a6ad774d423407eff6a129feb7c02914ca65d5d71e6b2d0adf4799c9740005f3` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md thorne 的年齡外貌、服飾及比例，寫實中古奇幻，索恩背面立牌，透明去背 |
 | `map/npc-thorne-side.webp` | 索恩右側立牌 | 512×768 WebP | 10282 | `360a848d20f63fd61f7f767be95f59c333080f4a4730bd00d86a475275212829` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md thorne 的年齡外貌、服飾及比例，寫實中古奇幻，索恩右側立牌，透明去背 |
 | `map/npc-thorne.webp` | 索恩正面立牌 | 512×768 WebP | 12264 | `89db985d84c7aa1386d3bb3363d43452a38d2c128e59aaa11ca319d2e09c7bbc` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md thorne 的年齡外貌、服飾及比例，寫實中古奇幻，索恩正面立牌，透明去背 |
@@ -3346,18 +3346,18 @@
 | `map/npc-brolo-back.webp` | 布洛背面立牌 | 512×768 WebP | 14034 | `b1e4e070941efa007bfe49e758707cabc658b9901d76e1fdb6b3cbdb8b34f129` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md brolo 的年齡外貌、服飾及比例，寫實中古奇幻，布洛背面立牌，透明去背 |
 | `map/npc-brolo-side.webp` | 布洛右側立牌 | 512×768 WebP | 13948 | `1c8c9ad4936654f40c71c6834843fb4e15956ba4103dd4382d367ffd884a0e02` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md brolo 的年齡外貌、服飾及比例，寫實中古奇幻，布洛右側立牌，透明去背 |
 | `map/npc-brolo.webp` | 布洛正面立牌 | 512×768 WebP | 14126 | `e08e2387295fa3340e67dbddf3cbbb28239991a9496d832c2be1525d1e5800c1` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md brolo 的年齡外貌、服飾及比例，寫實中古奇幻，布洛正面立牌，透明去背 |
-| `map/npc-gant-back.webp` | 甘特背面立牌 | 512×768 WebP | 11462 | `a6c36a0d367473e1e70bca7c224ccc6c102e7041248a441d71b40d4c49b32bf8` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md gant 的年齡外貌、服飾及比例，寫實中古奇幻，甘特背面立牌，透明去背 |
-| `map/npc-gant-side.webp` | 甘特右側立牌 | 512×768 WebP | 9296 | `684f661e17cde37779ddb1ae5dd3b5de5b65284b046c9a5d9bf101995591e207` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md gant 的年齡外貌、服飾及比例，寫實中古奇幻，甘特右側立牌，透明去背 |
-| `map/npc-gant.webp` | 甘特正面立牌 | 512×768 WebP | 12032 | `151dc7f58a15cc89acf35ed1b4449a0ca24352ce4abf3ade84c1b3fcd6f560b7` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md gant 的年齡外貌、服飾及比例，寫實中古奇幻，甘特正面立牌，透明去背 |
+| `map/npc-gant-back.webp` | 甘特背面立牌 | 512×768 WebP | 13422 | `9ab8cd970482746b618239f96d298ec768d027a04d53060845576a34fdaf6a25` | ImageGen 原創、ImageMagick 製版。甘特背向的繩圈沿畫面右肩垂下，背心後片完整露出，沒有斜跨身體的繩索。 |
+| `map/npc-gant-side.webp` | 甘特右側立牌 | 512×768 WebP | 10608 | `959a6e0a07aa41b0a8c86f616d5b90c4af5f77a6fbfed505e2530b551cdd763e` | ImageGen 原創、ImageMagick 製版。甘特朝右，近手握住右肩的直掛繩圈。深綠圍巾與腰帶清楚，繩索沒有再橫過胸口。 |
+| `map/npc-gant.webp` | 甘特正面立牌 | 512×768 WebP | 13960 | `278ad0e73ff1ef3d97aa8a7a1e04699a850b48276a7a52b4058ee6e7e17f7f3a` | ImageGen 原創、ImageMagick 製版。甘特正面改為右手扛同側繩圈、左手叉腰，對照岔路旅店立繪，圍巾與土黃厚背心都可辨。 |
 | `map/npc-maybel-back.webp` | 梅寶背面立牌 | 512×768 WebP | 9066 | `916ff42a30154a54653fba8a7a36cad1d360bf7fa4bf62b10ff0046b15672d31` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md maybel 的年齡外貌、服飾及比例，寫實中古奇幻，梅寶背面立牌，透明去背 |
 | `map/npc-maybel-side.webp` | 梅寶右側立牌 | 512×768 WebP | 8404 | `05892f86f70fd9295e0f2895fba8f277f42d20750563d4634d3407acd09f34f9` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md maybel 的年齡外貌、服飾及比例，寫實中古奇幻，梅寶右側立牌，透明去背 |
 | `map/npc-maybel.webp` | 梅寶正面立牌 | 512×768 WebP | 9344 | `3d1ead048c160664c4a528606a199aac5831e946bbb383935eacd53932cf074a` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md maybel 的年齡外貌、服飾及比例，寫實中古奇幻，梅寶正面立牌，透明去背 |
 | `map/npc-oddo-back.webp` | 歐德背面立牌 | 512×768 WebP | 12684 | `4e8c4e22281e8c15856537ae91e6feb1c096db6d864bbda29469eb5d7fe0e14b` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md oddo 的年齡外貌、服飾及比例，寫實中古奇幻，歐德背面立牌，透明去背 |
 | `map/npc-oddo-side.webp` | 歐德右側立牌 | 512×768 WebP | 9304 | `72485b09a77a85c1d9e9485614dbc95d46aaf0c12dd43ccc9f4d009635495f73` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md oddo 的年齡外貌、服飾及比例，寫實中古奇幻，歐德右側立牌，透明去背 |
 | `map/npc-oddo.webp` | 歐德正面立牌 | 512×768 WebP | 13258 | `56822ca5481269353018a040dbc16643860a15f3e1bd6d0fd6b45b10dc10ba25` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md oddo 的年齡外貌、服飾及比例，寫實中古奇幻，歐德正面立牌，透明去背 |
-| `map/npc-pena-back.webp` | 珮娜背面立牌 | 512×768 WebP | 10838 | `edea3c796fdf6eec87aac6f04fddf793b6c7d074d879741366c250cddb8e6798` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md pena 的年齡外貌、服飾及比例，寫實中古奇幻，珮娜背面立牌，透明去背 |
-| `map/npc-pena-side.webp` | 珮娜右側立牌 | 512×768 WebP | 9052 | `e8bbb908484fe6e9216f125a13201829faaa1e22c806a7eedf47d5526a229f6b` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md pena 的年齡外貌、服飾及比例，寫實中古奇幻，珮娜右側立牌，透明去背 |
-| `map/npc-pena.webp` | 珮娜正面立牌 | 512×768 WebP | 10988 | `79330f68fd395c202cba0e5da770b08ed18a29123284520f46889866fa5dc43e` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md pena 的年齡外貌、服飾及比例，寫實中古奇幻，珮娜正面立牌，透明去背 |
+| `map/npc-pena-back.webp` | 珮娜背面立牌 | 512×768 WebP | 11446 | `b1c17fc64ae2d4ad48f3d0720cb6c0b6e14a4cce0f2f207fcc2bb2ae688b7a8b` | ImageGen 原創、ImageMagick 製版。珮娜轉背的白巾搭本人左臂，另一手叉腰，圍裙蝴蝶結與木鞋跟都保留。 |
+| `map/npc-pena-side.webp` | 珮娜右側立牌 | 512×768 WebP | 10318 | `258ab76e5fa01b20c69338d36beb85b633c057c4cd9aa2212cc48ee62bb60b95` | ImageGen 原創、ImageMagick 製版。珮娜右向圖露出右袋的小簿子，白巾垂在遠側。另繪的左向圖白巾移到前景，簿子藏在遠側。兩圖都沿用原腳底位置。 |
+| `map/npc-pena.webp` | 珮娜正面立牌 | 512×768 WebP | 12048 | `b4bf772efc294ef576d316ef8805a8439c486b3f1d92570b8a37bfb95c6e5991` | ImageGen 原創、ImageMagick 製版。珮娜正面已核對左臂搭白巾、右袋露出簿角。圍裙下緣有水痕，對照背面同一條白巾與髮簪。 |
 | `map/npc-tabby-back.webp` | 塔比背面立牌 | 512×768 WebP | 8688 | `d01fe96f7ce11072a5a6f0e00a6a2eae12d0ff8125672a4c97c67b6ce658e6b4` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md tabby 的年齡外貌、服飾及比例，寫實中古奇幻，塔比背面立牌，透明去背 |
 | `map/npc-tabby-side.webp` | 塔比右側立牌 | 512×768 WebP | 8828 | `89965bd5a661f2fd967da0a3fc191c88b71e8ae601117cc6ec4bdfa4fb3f73a6` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md tabby 的年齡外貌、服飾及比例，寫實中古奇幻，塔比右側立牌，透明去背 |
 | `map/npc-tabby.webp` | 塔比正面立牌 | 512×768 WebP | 9880 | `2e28e2ff2d2e79b0661498a2278711617690986bf2fd0db4729f189bdb9332e8` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md tabby 的年齡外貌、服飾及比例，寫實中古奇幻，塔比正面立牌，透明去背 |
@@ -3371,8 +3371,8 @@
 | `map/npc-colleen-side.webp` | 柯琳右側立牌 | 512×768 WebP | 8134 | `d514539e263bd43ee196d903d5ca0d08b8e7df2965ba81173bd18c57dd6400da` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md colleen 的年齡外貌、服飾及比例，寫實中古奇幻，柯琳右側立牌，透明去背 |
 | `map/npc-colleen.webp` | 柯琳正面立牌 | 512×768 WebP | 8998 | `1b6bbde0aed665dc8865554b463cf89b9798484a741e45786a687537ecc6a4ea` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md colleen 的年齡外貌、服飾及比例，寫實中古奇幻，柯琳正面立牌，透明去背 |
 | `map/npc-duen-back.webp` | 杜恩背面立牌 | 512×768 WebP | 9432 | `d022cd786fd03f1c594ea6395d3b8889416b826cf41699a7ec30cf6a942d6e3d` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md duen 的年齡外貌、服飾及比例，寫實中古奇幻，杜恩背面立牌，透明去背 |
-| `map/npc-duen-side.webp` | 杜恩右側立牌 | 512×768 WebP | 7876 | `d015c6565ad5908aa7fbb78f60e64e3c00f3947dc8048d9cc13d7012185ff9aa` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md duen 的年齡外貌、服飾及比例，寫實中古奇幻，杜恩右側立牌，透明去背 |
-| `map/npc-duen.webp` | 杜恩正面立牌 | 512×768 WebP | 10232 | `e0bad4c850c011da08b2c03f358aacc4bfaf13d3a336ebc8d4356ea17e300a38` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md duen 的年齡外貌、服飾及比例，寫實中古奇幻，杜恩正面立牌，透明去背 |
+| `map/npc-duen-side.webp` | 杜恩右側立牌 | 512×768 WebP | 8012 | `3c33a9392f9511bf2e00479efdd65705f72e3d03525a5516a99a6271bbc3567d` | ImageGen 原創、ImageMagick 製版。杜恩朝右時近側手臂與腰帶上均無紅線和第二把鑰匙，左胸袋被身體遮住。氈帽與仰頭站姿保留。 |
+| `map/npc-duen.webp` | 杜恩正面立牌 | 512×768 WebP | 10230 | `da8e1b01d1395c7197351efa99985ecd3634e336ed158fd6c1cb9ea337b727e7` | ImageGen 原創、ImageMagick 製版。〈四十一把鑰匙〉的鐵匙柄和紅毛線只在杜恩左胸袋露出。腰帶留空，對照立繪的高領和雙撇鬚。 |
 | `map/npc-ewan-back.webp` | 尤恩背面立牌 | 512×768 WebP | 11446 | `3d11a029ca86ffec9e99b1c9be9d33917679ccdaea438f6b979b804e169913db` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md ewan 的年齡外貌、服飾及比例，寫實中古奇幻，尤恩背面立牌，透明去背 |
 | `map/npc-ewan-side.webp` | 尤恩右側立牌 | 512×768 WebP | 8644 | `e76df4a811c0e9f5f6e996c71e3c69eec0f5756068714ff99e9e96ba06bd8e56` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md ewan 的年齡外貌、服飾及比例，寫實中古奇幻，尤恩右側立牌，透明去背 |
 | `map/npc-ewan.webp` | 尤恩正面立牌 | 512×768 WebP | 12416 | `8a2014b32abf5ea32601d5abfca014497347fc4bd408fc0e81be62690a93c439` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md ewan 的年齡外貌、服飾及比例，寫實中古奇幻，尤恩正面立牌，透明去背 |
@@ -3391,8 +3391,8 @@
 | `map/npc-rhoda-back.webp` | 蘿達背面立牌 | 512×768 WebP | 10846 | `bf573c7a6d2d7233cdf5051b6cb3f6d84243207c5519f157999d51d637851a9a` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md rhoda 的年齡外貌、服飾及比例，寫實中古奇幻，蘿達背面立牌，透明去背 |
 | `map/npc-rhoda-side.webp` | 蘿達右側立牌 | 512×768 WebP | 8858 | `e7ef9d5eab39021b72aedfd6602977d0e1084f68c0e31c9174fbf21e1fceaa3e` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md rhoda 的年齡外貌、服飾及比例，寫實中古奇幻，蘿達右側立牌，透明去背 |
 | `map/npc-rhoda.webp` | 蘿達正面立牌 | 512×768 WebP | 11444 | `e87191a57ca227426a9e4759e9ecde468d9ef692caf6f701b19f72d58ef520b5` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md rhoda 的年齡外貌、服飾及比例，寫實中古奇幻，蘿達正面立牌，透明去背 |
-| `map/npc-rita-back.webp` | 芮塔背面立牌 | 512×768 WebP | 8564 | `6a3851398e83efdcb9d4c9027089835806ce14bf88ef28a641f9334e3fb007bb` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md rita 的年齡外貌、服飾及比例，寫實中古奇幻，芮塔背面立牌，透明去背 |
-| `map/npc-rita-side.webp` | 芮塔右側立牌 | 512×768 WebP | 8804 | `8e04ac5ef1cfab65e49a89be492f82ab01aa0afca7936137df2b0e111fa246cd` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md rita 的年齡外貌、服飾及比例，寫實中古奇幻，芮塔右側立牌，透明去背 |
+| `map/npc-rita-back.webp` | 芮塔背面立牌 | 512×768 WebP | 9086 | `683054d1e7c43cabc48a88192c15d80adbd7920705c4d51f763e3ebba950f212` | ImageGen 原創、ImageMagick 製版。芮塔背向時，白鵝挪到畫面左側，貼著她的左腳。木樁中心與原圖對齊，坐姿高度 143 px。 |
+| `map/npc-rita-side.webp` | 芮塔右側立牌 | 512×768 WebP | 8624 | `abbc2a8c2e7d777add719d37359fefc3ef1023b71a0b2e90fec3457eda37212b` | ImageGen 原創、ImageMagick 製版。芮塔側面坐在樹樁上，鵝身由遠側鞋和裙襬遮住，鵝頭垂到她左靴上，沒有站到前方。 |
 | `map/npc-rita.webp` | 芮塔正面立牌 | 512×768 WebP | 8322 | `adcfa94dce2cf5be3776f4f60c1c5ebc0f87b9990738b0ba5e95d618211e0c8b` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md rita 的年齡外貌、服飾及比例，寫實中古奇幻，芮塔正面立牌，透明去背 |
 | `portraits/colleen-neutral.webp` | 柯琳對話立繪 | 656×1024 WebP | 120462 | `021b37d4b88695c73f80705c2802b7742b162991ea5a9c1598998520b20aa763` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md colleen 的年齡外貌、服飾及比例，寫實中古奇幻，柯琳對話立繪，透明去背 |
 | `portraits/duen-neutral.webp` | 杜恩對話立繪 | 878×1024 WebP | 141004 | `af93c8e6cf54d84651bbc85ad9350b209680c20caed99ea0948bea87664a15d3` | ImageGen 原創、ImageMagick 製版。依 docs/npc-list.md duen 的年齡外貌、服飾及比例，寫實中古奇幻，杜恩對話立繪，透明去背 |
@@ -6282,7 +6282,7 @@
 | `map/traces/mittens-nail.webp` | 世界的痕跡・低釘上的小手套 | 168×195 WebP，透明背景 | 13236 | `e071c31aa041fb95400f8adc2570755b355fd1e0b3ec923758ff811e8404e09c` | ImageGen 原創，ImageMagick 分切與轉檔 |
 | `map/traces/hat-branch.webp` | 世界的痕跡・掛在枝上的帽子 | 168×149 WebP，透明背景 | 15086 | `4942a699b906765db6aa8a6769716722b4fce09e9dd940975493552139b0a0df` | ImageGen 原創，ImageMagick 分切與轉檔 |
 | `map/traces/wheat-door.webp` | 世界的痕跡・麥子色的窄門 | 130×201 WebP，透明背景 | 12044 | `572308149eda51c13a94e3091d37d43fedf46d5a5a39ffa28ed68c32005a6db6` | ImageGen 原創，ImageMagick 分切與轉檔，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
-| `map/traces/note-pouch.webp` | 世界的痕跡・飛龍的小布袋 | 168×164 WebP，透明背景 | 14372 | `50e8872e9aa19e78251729c3b9a69eede2a13d5a180e3b7edf1cc2a5806ad642` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/note-pouch.webp` | 世界的痕跡・飛龍的小布袋 | 168×164 WebP，透明背景 | 14394 | `5c1e68460d2f505486e9d3bd092afed5f769cbeb0c282a521c1a3a7bfccabd8a` | ImageGen 原創、ImageMagick 製版。石磨鎮窗外兩扇木板敞開，右側玻璃窗留有縫隙，布袋口露出兩張摺紙。七井的單封信另配窗夾圖。 |
 | `map/traces/knots-stone.webp` | 世界的痕跡・綁滿繩結的石頭 | 168×168 WebP，透明背景 | 16868 | `cd5f2aa6c8c934a5e11920141dc3dab65fe1a1d090772fba818d634de66d8162` | ImageGen 原創，ImageMagick 分切與轉檔 |
 | `map/traces/ferry-picture.webp` | 世界的痕跡・畫著船的木板 | 168×120 WebP，透明背景 | 14200 | `348bb48925c6eb2b55617a03bab343e3ae64b6a1c4d8282e4065b2111000d277` | ImageGen 原創，ImageMagick 分切與轉檔 |
 | `map/traces/boots-door.webp` | 世界的痕跡・門邊的靴子 | 168×171 WebP，透明背景 | 17672 | `dee227c258b5d9f4528c6238b2d8e4260b569fdeb228c5f1a10e680874d0e76c` | ImageGen 原創，ImageMagick 分切與轉檔 |
@@ -6325,14 +6325,14 @@
 | `map/traces/box-under-eaves.webp` | 世界的痕跡・屋簷下聽雨的箱子 | 168×167 WebP，透明背景 | 16642 | `95ec2a27934630a65484bcbc9d8f8bbdec30b4d52163fee02f12f0fcf33822c8` | ImageGen 原創，ImageMagick 分切與轉檔 |
 | `map/traces/filled-hole.webp` | 世界的痕跡・填平的樹坑 | 168×167 WebP，透明背景 | 17522 | `bd7633f7f99c6c1fb428b39e49b365326798a00f5b835fd662f417425261ad23` | ImageGen 原創，ImageMagick 分切與轉檔 |
 | `map/traces/jar-open.webp` | 世界的痕跡・沒有蓋子的陶罐 | 168×173 WebP，透明背景 | 12894 | `cbd272d7913b4e7e2069e3464baaa4c314f4a7f2d1e1c209c3c96db9d21c2e59` | ImageGen 原創，ImageMagick 分切與轉檔 |
-| `map/traces/sprout-cup.webp` | 世界的痕跡・杯子裡的麥苗 | 123×201 WebP，透明背景 | 10976 | `44e5a4e7947a8462f5bd9784915095809f59aa95a6ba59d894dc9b6fc6b9d25b` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/sprout-cup.webp` | 世界的痕跡・杯子裡的麥苗 | 123×201 WebP，透明背景 | 11150 | `1d6bc97a22059d9846d698cb114242220b5b3f9b5986bb5ccc79931cfdea713e` | ImageGen 原創、ImageMagick 製版。木杯中改為一片細綠葉，符合單芽和杯裡的小草。北倉鎮的七根麥芽與羊皮紙坊的缺角碗另繪。 |
 | `map/traces/hoist-lamp.webp` | 世界的痕跡・掛在絞盤旁的小燈 | 168×165 WebP，透明背景 | 14770 | `eb3b42e3d6c07984d713e88dd19d86a294ef2bb971cac55ad7d61722213ae53a` | ImageGen 原創，ImageMagick 分切與轉檔 |
 | `map/traces/thunder-chick.webp` | 世界的痕跡・小嗝 | 168×194 WebP，透明背景 | 14914 | `42c54fb5fcb93ac759089b332f46d503d5dfe2dc151f80d5b3296ba87f1c499a` | ImageGen 原創，ImageMagick 分切與轉檔 |
 | `map/traces/two-way-sign.webp` | 世界的痕跡・近路和快路 | 168×182 WebP，透明背景 | 11200 | `124756424c85d68e3b4fda3c1807ab7e0227ccb6c7bb6ef39af46ca97cc567cb` | ImageGen 原創，ImageMagick 分切與轉檔 |
 | `map/traces/belly-bag.webp` | 世界的痕跡・圓肚爵士 | 168×137 WebP，透明背景 | 14106 | `42aefe67786135aae338d4f567244d694e4afc151939ba22d99ab5c77e74e15d` | ImageGen 原創，ImageMagick 分切與轉檔 |
 | `map/traces/coin-bowl.webp` | 世界的痕跡・碗裡的銅幣 | 168×135 WebP，透明背景 | 12820 | `85232bba80edcb9cb7f14b9bd5736ef1813cae11e3ff9074e3b1c03662aefaed` | ImageGen 原創，ImageMagick 分切與轉檔 |
 | `map/traces/toy-dragon.webp` | 世界的痕跡・木頭小龍 | 136×201 WebP，透明背景 | 15920 | `3ffc4241c5871ff467fbb2128f2cdee5a7b81b9fc0f9b53bfb6c6fbf72573a39` | ImageGen 原創，ImageMagick 分切與轉檔 |
-| `map/traces/cork-line.webp` | 世界的痕跡・一串軟木 | 326×136 WebP，透明背景 | 22448 | `c073ec8db036f42fb75368f84467d8d4c795ecea9ed77eb791df140b04ca9779` | Codex 原創，逐件繪製 SVG 後轉 WebP |
+| `map/traces/cork-line.webp` | 世界的痕跡・一串軟木 | 326×136 WebP，透明背景 | 24112 | `fc1c44adc40f96c464c9ad03d5b1e36286abb5c14819a348435f70a805ac7b03` | ImageGen 原創、ImageMagick 製版。東橋的軟木塞沿麻繩垂成弧形。各枚木塞的刻痕、受光面和木欄紋理都可辨。 |
 | `map/traces/three-spoons.webp` | 世界的痕跡・欄杆上的湯匙 | 168×148 WebP，透明背景 | 12440 | `f4b6dd7b4fb01d24a0e58dd0961cbc2f438ed0559b3e51130b2b328b16513779` | ImageGen 原創，ImageMagick 分切與轉檔 |
 | `map/traces/double-bow-boat.webp` | 世界的痕跡・兩頭都是船頭 | 330×120 WebP，透明背景 | 14994 | `79116d1c2ae22d6b6ce349a6cf3b714030dbab2a4ae6596e671a2a9868ff65b0` | ImageGen 原創，ImageMagick 分切與轉檔 |
 | `map/traces/hat-on-thorn.webp` | 世界的痕跡・抄近路的帽子 | 168×161 WebP，透明背景 | 17162 | `e30e2cc296649aa329a434546fb4e83319fc2a3995a20683a5dc368f764ffa79` | ImageGen 原創，ImageMagick 分切與轉檔 |
@@ -7521,3 +7521,37 @@ OpenAI ImageGen 原創，Sharp 分切與編碼。六件鎧甲依序為正面、�
 | `avatars/tr-salt-woman.webp` | 對話頭像・梅瑞蒂 | 256×256 WebP | 28512 | `2d9b5e068460638e4bcf12d7f99767548058ecd70b27e663837e6a47f23dbc56` | Codex 以 ImageGen 依人物設定原創 |
 | `avatars/tr-net-boy.webp` | 對話頭像・安德斯 | 256×256 WebP | 31042 | `89991df721571e4b13b1eb81105ae6d50445a245344209226b5681a289274ecd` | Codex 以 ImageGen 依人物設定原創 |
 | `avatars/qrc-wait.webp` | 對話頭像・叫 Wait 的羊 | 256×256 WebP | 29336 | `cf477cf3f9fe5bca2602e4a241dacacbc885b32d314c2366f73434f64c18a26d` | Codex 以 ImageGen 依人物設定原創 |
+| `map/tree-willow.webp` | 東橋・垂柳 | 380×556 WebP，透明背景 | 126796 | `26bbbb8d6e13efb1f08c05563cb2df5ae99a6ee8b6b0221d09a268745b613afb` | ImageGen 原創、ImageMagick 製版。東橋的柳枝分簇垂向地面，長葉細窄，樹幹和根腳與白樺分開繪製。 |
+| `map/traces/shoe-rails.webp` | 世界的痕跡・晾鞋子的木條 | 189×127 WebP，透明背景 | 12324 | `9a7845ba1b4fffdbd427201012e44945cd74439dd029220542baff2cd095eb2e` | ImageGen 原創、ImageMagick 製版。三排晾鞋木條間只掛一雙繫帶皮鞋，一隻靠最左，一隻靠最右。 |
+| `map/traces/joanna-sprout.webp` | 世界的痕跡・窗臺的麥苗 | 123×201 WebP，透明背景 | 12208 | `96a6af380452339184a94b23df639e092a3c70af26561d05a7146203aa1d86f9` | ImageGen 原創、ImageMagick 製版。木杯中可逐一數出七根高低不同的嫩麥芽，兩側較短，沒有成熟麥穗。 |
+| `map/traces/four-seeds.webp` | 世界的痕跡・缺角碗裡的小苗 | 168×131 WebP，透明背景 | 13644 | `3e8d2ccd7cab6af617a5d20fdbe4d7910e65227b811d085a579f1c3ff69ca1dc` | ImageGen 原創、ImageMagick 製版。陶碗前緣缺一角，土面上是四株剛露出兩片子葉的小苗。 |
+| `map/traces/covered-tea.webp` | 世界的痕跡・蓋著盤子的茶 | 168×150 WebP，透明背景 | 10330 | `1247887c7e431b27b183a9d7b25d90b0fc735ad3661efea274f758940675e5ae` | ImageGen 原創、ImageMagick 製版。左邊陶杯露出喝空的內壁，右杯由倒扣的淺盤蓋住。 |
+| `map/traces/two-lids.webp` | 世界的痕跡・貼了紙的鍋蓋 | 168×146 WebP，透明背景 | 11190 | `0cfdfcf0f5fc2e36828c26da90b94c01bddbef8c0e52fbb3e4f3e0ade57d10cb` | ImageGen 原創、ImageMagick 製版。兩只小鐵鍋都蓋起來，鍋蓋各貼一張紙，沒有額外文字。 |
+| `map/traces/waiting-bowl.webp` | 世界的痕跡・爐邊那個碗 | 168×165 WebP，透明背景 | 11582 | `87ec9238114ce3ec48256a565b34896d6b0b998538ea7571e2855b14baf3f108` | ImageGen 原創、ImageMagick 製版。木碗內只見木紋，沒有湯、蒸氣或紙條，符合替寇爾留著的空碗。 |
+| `map/traces/luo-letter.webp` | 世界的痕跡・寫給媽媽的信 | 168×164 WebP，透明背景 | 15092 | `bbfa5246883bc777c637dafbbee5ab0a5fab19dc825fcc51748229bbf26e0f2e` | ImageGen 原創、ImageMagick 製版。小羅寫給媽媽的單封信由木夾固定在窗邊，和石磨鎮的兩張袋裝字條分開。 |
+| `map/traces/todays-milk.webp` | 世界的痕跡・還了又欠的碗 | 168×165 WebP，透明背景 | 8544 | `4d47b4de6ad133da884b3010d959a4c27b7b6b74118a74ea9e01e64c208f2e58` | ImageGen 原創、ImageMagick 製版。木碗裝著白色羊奶，碗緣有細沫，沒有湯料或旅店的字條。 |
+| `map/npc-pena-left.webp` | 珮娜・向左 | 512×768 WebP，透明背景 | 10458 | `af3448b16794538dbff2e7c51c6a56a1a8d7298dd382a3c591250950749e0a5a` | ImageGen 原創、ImageMagick 製版。珮娜向左面對觀者的一臂搭著白巾，簿子藏在遠側右袋，木屐和圍裙結保留。 |
+| `map/npc-sabin-left.webp` | 莎賓・向左 | 512×768 WebP，透明背景 | 11224 | `cf67830f9cadf9c06820479d44371a294165d631803aea14e61c701aab4b7cea` | ImageGen 原創、ImageMagick 製版。莎賓朝左跨步時左手的大片漁網在前景，右手的木梭從網前方露出，腳底與朝右跨步對齊。 |
+| `map/npc-gant-left.webp` | 甘特・向左 | 512×768 WebP，透明背景 | 10778 | `025002190b02f8ec98cf0f7ce26e154ec8e1877b6e2ac6c5fabaa79d3393feca` | ImageGen 原創、ImageMagick 製版。甘特朝左時左手叉腰，右手及肩上繩圈只在遠側露出一部分，近側肩膀留空。 |
+| `map/npc-duen-left.webp` | 杜恩・向左 | 512×768 WebP，透明背景 | 8756 | `25c0ef492d3b516dde1b0ed6a06f537e5c61d0a916191451aa863be631c248e3` | ImageGen 原創、ImageMagick 製版。杜恩朝左時左胸袋的匙柄和紅線都可辨，腰帶沒有第二把鑰匙，抬頭姿勢同朝右圖。 |
+| `map/npc-little-afternoon.webp` | 小下午・正面 | 512×768 WebP，透明背景 | 6426 | `c3f98500da350371a900443d22552e9bbcfdfd69e05d90e3ed015f91258c3ec9` | ImageGen 原創、ImageMagick 製版。小下午的白臉、捲額毛、低垂耳和銅鈴對應〈三隻羊〉。 |
+| `map/npc-little-afternoon-side.webp` | 小下午・側面 | 512×768 WebP，透明背景 | 8610 | `8d12316514863a6842a39033150759d80cbcd1e46ea77672e36d9eaf98026897` | ImageGen 原創、ImageMagick 製版。小下午朝右，耳緣可見缺口，銅鈴仍在頸前。 |
+| `map/npc-little-afternoon-back.webp` | 小下午・背面 | 512×768 WebP，透明背景 | 5948 | `45489e7b494fb3c7d3cc3f3f8c7b3676dc54f55f7ab45f26102351ef7036df5a` | ImageGen 原創、ImageMagick 製版。小下午背面可見兩耳缺口、頸後皮帶和灰白的長捲毛。 |
+| `map/npc-qrc-wait.webp` | 叫 Wait 的羊・正面 | 512×768 WebP，透明背景 | 6856 | `3c075d18a9d59003c58ad4d61d2cf7463830cd9d564831951e7000cf5034fa6c` | ImageGen 原創、ImageMagick 製版。Wait 的嘴邊露出半截鮮綠豆莢，戴著紅項圈，背上左右各一個貨袋。 |
+| `map/npc-qrc-wait-side.webp` | 叫 Wait 的羊・側面 | 512×768 WebP，透明背景 | 8662 | `f5e9ab05cd4b617d268f77c718d0aa8e06cbd10ed0553e99fb262d0f79c401a8` | ImageGen 原創、ImageMagick 製版。Wait 朝右，豆莢、皮帶和近側貨袋可辨，紅項圈沒有牽繩。 |
+| `map/npc-qrc-wait-back.webp` | 叫 Wait 的羊・背面 | 512×768 WebP，透明背景 | 6324 | `7204394bb0b5513bf8ef13786660b717563ac431149920636ae40c920cd3cc63` | ImageGen 原創、ImageMagick 製版。Wait 的兩個貨袋分居背部兩側，頸後仍露出紅項圈。 |
+| `map/npc-tune-lamb.webp` | 走音的小羊・正面 | 512×768 WebP，透明背景 | 4100 | `d44b3c7be7210820ca627d167a772ae6c36edb62c87819214ea3dc85cfe0074a` | ImageGen 原創、ImageMagick 製版。小羊白臉黑耳，抬頭張嘴唱到最後一聲。依設定高 0.6 公尺。 |
+| `map/npc-tune-lamb-side.webp` | 走音的小羊・側面 | 512×768 WebP，透明背景 | 5444 | `ddd40c2f3c4fe16e9b1e2f066f5405c0910572a6172132ea09d6030a3cf6c449` | ImageGen 原創、ImageMagick 製版。走音的小羊朝右仰起白臉，張嘴鳴叫，黑耳垂在頸側。 |
+| `map/npc-tune-lamb-back.webp` | 走音的小羊・背面 | 512×768 WebP，透明背景 | 3972 | `8e75ca260f94eb8dd96fe3420c8db3c6f06bfe3dccce75894b435d66c3047080` | ImageGen 原創、ImageMagick 製版。走音的小羊轉背仍有一對黑耳朵，小尾巴垂在白毛之間。 |
+| `map/npc-tenth-goat.webp` | 第十隻山羊・正面 | 512×768 WebP，透明背景 | 4550 | `aae533da39f5ccb7ec20e05a165e2fed19de07378303f2083856e91d206275c5` | ImageGen 原創、ImageMagick 製版。第十隻山羊的短角、小鬍子、灰白短毛與嘴邊的海帶都能辨認。依畫單高 0.7 公尺。 |
+| `map/npc-tenth-goat-side.webp` | 第十隻山羊・側面 | 512×768 WebP，透明背景 | 6270 | `9d925a30eaea4d90e8b6a86828c1e8d8649ce5077d8dd30aeb33e9bf58613903` | ImageGen 原創、ImageMagick 製版。第十隻山羊朝右嚼海帶，細皮繩和小木牌垂在胸前。 |
+| `map/npc-tenth-goat-back.webp` | 第十隻山羊・背面 | 512×768 WebP，透明背景 | 4082 | `96f36234e501133587c01632a661e4f2172bbbaa2a1c391f36bc5e40112dd2de` | ImageGen 原創、ImageMagick 製版。第十隻山羊的後頸留有細皮繩，短角向後彎曲，保留灰白腿和尾巴。 |
+| `map/npc-black-goat.webp` | 黑山羊・正面 | 512×768 WebP，透明背景 | 5670 | `f26d01b3e56f143d63d70ca16f39f84888c6b2b49600aedc0dac4bb2342f1b65` | ImageGen 原創、ImageMagick 製版。黑山羊咬著一小截淺色圍裙帶，兩側鼓起的肚子與量糧棚裡的母羊相符。 |
+| `map/npc-black-goat-side.webp` | 黑山羊・側面 | 512×768 WebP，透明背景 | 7250 | `a3e713a7a2d5ade5a0319b2731d885c6f7893ffda4c857a625e2db433d5ec19b` | ImageGen 原創、ImageMagick 製版。黑山羊側向露出圓腹、後彎短角和圍裙帶，短毛保留受光層次。 |
+| `map/npc-black-goat-back.webp` | 黑山羊・背面 | 512×768 WebP，透明背景 | 4984 | `28dac2013a5d53653262bd587b1879488f7f7053db67f1af868d872406f5e31c` | ImageGen 原創、ImageMagick 製版。黑山羊背面可見麻繩項圈、雙角和圓腹，尚未生出小羊。 |
+| `map/npc-slip-hat.webp` | 戴帽子的人・掩面 | 512×768 WebP，透明背景 | 11866 | `2aa935510db2d6b4920970d00722d1b3d0c60fbf59515e5a4d09a3e6f61d2df8` | ImageGen 原創、ImageMagick 製版。〈十七張天氣籤〉基底圖特意使用斜背影，寬簷帽下不露五官，舊棕色斗篷有補丁。 |
+| `map/npc-slip-hat-side.webp` | 戴帽子的人・側面 | 512×768 WebP，透明背景 | 10564 | `b4270861d766a16c52482fb71f7f0b4743a19116f5643c7dc7bd2a41b5b1c90f` | ImageGen 原創、ImageMagick 製版。旅人側向右方，帽簷壓低，五官皆隱藏，背包和毯卷仍在身後。 |
+| `map/npc-slip-hat-back.webp` | 戴帽子的人・背面 | 512×768 WebP，透明背景 | 12032 | `7ef1d94bdb23ec4e06be227879fca31229f2d377a05ffe77b836c693db0a22da` | ImageGen 原創、ImageMagick 製版。戴帽子的旅人轉背時可見棕色斗篷、背包和毯卷，三面均無正臉。 |
+| `map/npc-donkey-doctor.webp` | 騎驢子的醫生・正面 | 512×768 WebP，透明背景 | 10854 | `4e9f144f4aef76f477b655ff9f23c5a61555e974f7b7c8d75c579b42b8d83b80` | ImageGen 原創、ImageMagick 製版。醫生站在抄寫廳，灰短鬍、深棕大衣、藥箱與胸袋的單子都清楚。對話說驢子在室外等。 |
+| `map/npc-donkey-doctor-side.webp` | 騎驢子的醫生・側面 | 512×768 WebP，透明背景 | 8224 | `caf69df527047fcbe6a2ee86d5de146f03b7718aceb97dab0d4c1be78d4266ac` | ImageGen 原創、ImageMagick 製版。醫生朝右，近側右手提藥箱，灰短鬍、大衣銅釦與泥靴同正面。 |
+| `map/npc-donkey-doctor-back.webp` | 騎驢子的醫生・背面 | 512×768 WebP，透明背景 | 9990 | `7a0c8844664f21e66bebbea45b47de4a3e056e58121358460d996d37947ab8d4` | ImageGen 原創、ImageMagick 製版。醫生背後保留深棕長大衣與背部腰帶，皮藥箱提在畫面右側。 |

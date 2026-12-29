@@ -57,7 +57,7 @@ const measured = new Map<string, number>();
 for (const line of lines) {
   const match = /^(.*)\.webp 512 768 \d+x(\d+)\+\d+\+(\d+)$/.exec(line);
   if (!match) { errors.push(line); continue; }
-  const body = match[1]!.replace(/-(?:side|back)$/, ''), h = Number(match[2]), y = Number(match[3]), target = heights[body];
+  const body = match[1]!.replace(/-(?:side|back|left)$/, ''), h = Number(match[2]), y = Number(match[3]), target = heights[body];
   const scale = figureScale(body);
   if (body.startsWith('npc-')) {
     const [,w,,x] = /(\d+)x(\d+)\+(\d+)\+\d+$/.exec(line)!;
@@ -70,7 +70,7 @@ for (const line of lines) {
   measured.set(match[1]!, h * scale);
   if (target && Math.abs(h * scale - target * PER_METER) > 0.5) errors.push('身高不符 ' + line);
 }
-const bodies = new Set([...measured.keys()].map(id => id.replace(/-(?:side|back)$/, '')));
+const bodies = new Set([...measured.keys()].map(id => id.replace(/-(?:side|back|left)$/, '')));
 const missing = [...bodies].filter(id => !heights[id]).sort();
 for (const body of bodies) {
   const front = measured.get(body);
