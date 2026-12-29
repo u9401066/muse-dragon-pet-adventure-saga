@@ -25,6 +25,7 @@ import treeOak1 from '../../../assets/map/tree-oak-1.webp';
 import treeOak2 from '../../../assets/map/tree-oak-2.webp';
 import treeOak3 from '../../../assets/map/tree-oak-3.webp';
 import treePine from '../../../assets/map/tree-pine.webp';
+import treeWillow from '../../../assets/map/tree-willow.webp';
 import treeBirch from '../../../assets/map/tree-birch.webp';
 import rockA from '../../../assets/map/rock-a.webp';
 import rockB from '../../../assets/map/rock-b.webp';
@@ -110,6 +111,7 @@ export const SHEETS: Partial<Record<string, Sheet>> = {
   mill: { url: mill, foot: 0.963 }, granary: { url: granary, foot: 0.968, windows: [[105, 47]], words: { text: '一百二十日', x: 332, y: 346, size: 92 } },
   'tree-oak-1': { url: treeOak1 }, 'tree-oak-2': { url: treeOak2 }, 'tree-oak-3': { url: treeOak3 },
   'tree-pine-1': { url: treePine }, 'tree-pine-2': { url: treePine, scale: 0.22 }, 'tree-pine-3': { url: treePine, scale: 0.28 },
+  'tree-willow': { url: treeWillow, scale: .22 },
   'tree-birch-1': { url: treeBirch }, 'tree-birch-2': { url: treeBirch, scale: 0.22 }, 'tree-birch-3': { url: treeBirch, scale: 0.27 },
   'rock-1': { url: cliff, scale: 0.3 }, 'rock-2': { url: rockB, scale: 0.3 }, 'rock-3': { url: cliff, scale: 0.26 }, stone: { url: rockA, scale: 0.18 },
   barrel: { url: propBarrel }, well: { url: propWell }, sign: { url: propSignpost }, fence: { url: propFence }, chest: { url: propChest, scale: 0.16 }, 'chest-open': { url: propChestOpen, scale: 0.16 },
@@ -167,7 +169,7 @@ for (const [id, views] of Object.entries(neighbours)) {
   views.forEach((url, i) => { SHEETS['npc-' + id + ['', '-side', '-back'][i]!] = person(url); });
 }
 /** 去掉方向與狀態，取得立牌的本名 */
-const base = (key: string): string => key.replace(/-(side|back|open|lit)$/, '');
+const base = (key: string): string => key.replace(/-(side|back|left|open|lit)$/, '');
 /** 隊伍走到哪都要用的圖，一開場就載入 */
 const PARTY = ['player', 'sylvie', 'dragon', 'juvenile'];
 export const partySheets = (): string[] => Object.keys(SHEETS).filter((k) => PARTY.includes(base(k)));

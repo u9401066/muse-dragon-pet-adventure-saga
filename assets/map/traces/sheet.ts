@@ -3,6 +3,15 @@
  * 這裡的圖以每格 96 px 繪製，縮放是 .5（docs/codex-tasks.md〈七井礦場：搬走的人留下的地方〉）。
  */
 export const fits = {
+  // 晾鞋架留在一格內。杯碗和盆栽用一格內的桌面，窗框掛信要容得下木夾。
+  'shoe-rails': { scale: .23, foot: .97 },
+  'joanna-sprout': { scale: .19, foot: .97 },
+  'four-seeds': { scale: .17, foot: .97 },
+  'covered-tea': { scale: .2, foot: .97 },
+  'two-lids': { scale: .21, foot: .97 },
+  'waiting-bowl': { scale: .16, foot: .97 },
+  'luo-letter': { scale: .24, foot: .97 },
+  'todays-milk': { scale: .16, foot: .97 },
   // 四十一株麥苗沿用同一張原圖供對話放大，留在原本 42 像素的輪印內。
   'wheat-ankle': { scale: 42 / 384, foot: .97 },
   // 石頭上的字由程式直排，單位是原圖像素

@@ -1,5 +1,5 @@
 #!/usr/bin/env bun
-/** 立牌換圖後用 ImageMagick 重新量出腳點到頭頂的距離。固定採三向中的最大高度，轉身時名牌不跳。 */
+/** 立牌換圖後用 ImageMagick 重新量出腳點到頭頂的距離。固定採各方向中的最大高度，轉身時名牌不跳。 */
 import { execFileSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 import { SHEETS } from '../src/ui/world/props.ts';
@@ -18,7 +18,7 @@ for (let i = 0; i < sprites.length; i += 24) {
     if (!match) throw Error(id + ' 量不到頭頂');
     const pixels = Math.round(Number(match[1]) * (sheet!.foot ?? PERSON_FOOT)) - Number(match[2]);
     if (pixels <= 0) throw Error(id + ' 頭頂低於腳點');
-    const key = id.replace(/-(side|back)$/, '');
+    const key = id.replace(/-(side|back|left)$/, '');
     rise.set(key, Math.max(pixels, rise.get(key) ?? 0));
   });
 }

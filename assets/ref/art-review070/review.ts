@@ -64,7 +64,7 @@ for(const p of list(base+'/*.jsonl')){
 function identity(file:string) {
   const id=basename(file).replace(/\.[^.]+$/,'');
   if(file.includes('/portraits/')||file.includes('/map/npc-')){
-    const actor=file.includes('/portraits/')?id.replace(/-[^-]+$/,''):id.slice(4).replace(/-(side|back)$/,'');
+    const actor=file.includes('/portraits/')?id.replace(/-[^-]+$/,''):id.slice(4).replace(/-(side|back|left)$/,'');
     return {group:'cast/'+actor,ref:[scale,actors.get(actor==='ollie-boy'?'ollie':actor)]};
   }
   if(file.startsWith('assets/scenes/')){

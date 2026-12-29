@@ -39,7 +39,7 @@ test('石磨鎮循鞋印到山腳、東橋看柳樹，兩地都備好指名的�
     const zone = zones.find(z => z.id === place)!;
     const obj = viewOf(zone, p).objects.find(o => o.id === id)!;
     const key = spriteOf(obj);
-    expect(key).toBe('tree-birch-2');
+    expect(key).toBe(place === 'east-bridge' ? 'tree-willow' : 'tree-birch-2');
     for (const ground of [zone.ground, 'snow']) {
       const trees = townSheets(spritesOf(zone), ground).filter(k => k.startsWith('tree-'));
       expect(trees).toEqual([key]);
