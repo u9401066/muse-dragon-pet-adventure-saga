@@ -230,7 +230,8 @@ export class ZoneScene extends Phaser.Scene {
     if (this.early && this.early === finishedFor(zone)) await inSlices(work, () => turn === this.turn);
   }
   private *pave(zone: Zone, tiles: Tiles): Generator<void, Slabs> {
-    const { floor, scale, high, parts } = outskirts(zone), boards: Board[] = [];
+    // 街屋和門前已清掉的樹不能再投下圓影。只改繪地面的副本，碰撞用原圖。
+    const { floor, scale, high, parts } = outskirts(cleared(zone)), boards: Board[] = [];
     for (const i of parts.keys()) {
       const board = yield* groundLayers(floor, high, scale, tiles, spread(parts, i));
       yield;

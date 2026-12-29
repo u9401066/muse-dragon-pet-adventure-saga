@@ -70,9 +70,10 @@ test('走路中上船、轉向、頂岸停住，乘客與船沿共軸，直航�
   expect([hull.flipX, rider.flipX, rim.flipX]).toEqual([true, true, true]);
   move(106, 96);
   move(106, 96);
-  expect([hull.texture.key, rider.texture.key, rider.flipX]).toEqual(['life-boat-back', 'player-back', false]);
+  // 船保持船首朝上，背向乘客的皮包應在畫面右側。
+  expect([hull.texture.key, hull.flipX, rider.texture.key, rider.flipX]).toEqual(['life-boat-back', false, 'player-back', true]);
   move(106, 98);
-  expect([hull.texture.key, rider.texture.key]).toEqual(['life-boat-front', 'player']);
+  expect([hull.texture.key, rider.texture.key, rider.flipX]).toEqual(['life-boat-front', 'player', false]);
   move(106, 102, false);
   expect([hull.visible, rider.visible, rim.visible]).toEqual([false, false, false]);
   expect(party.hero.visible).toBe(true);

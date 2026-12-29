@@ -14,7 +14,7 @@ import type Phaser from 'phaser';
 import type { Zone } from '../../../src/content/schema.ts';
 import type { Sheetlike } from '../../../src/ui/world/board.ts';
 import { kindOf } from '../../../src/engine/streets.ts';
-import { streetOf } from '../streets/index.ts';
+import { plotsOf, streetOf } from '../streets/index.ts';
 import { TILE as T } from '../../../src/engine/map.ts';
 import { edgesOf, townKey, towns } from './scenery.ts';
 import { masonry } from '../verge/masonry.ts';
@@ -141,6 +141,8 @@ export function finishFloor<S extends Sheetlike>(el: S, zone: Zone, room: string
   const limit = vergeOf(zone);
   // 站在水裡的石頭，底下也是同一片水
   const wet = surface(zone,h).is('water');
+  // 跟畫立牌的 cleared 共用同一批屋基與門前格，保留原始水岸、草叢和亂數順序。
+  const clearedPlots = plotsOf(zone.id);
   const blocked = new Set(zone.objects.map(o=>o.at.join(',')));
   for (let r=0;r<h;r++) for(let c=0;c<w;c++) {
     const tile=at(c,r), x=c*T, y=r*T;
@@ -158,7 +160,7 @@ export function finishFloor<S extends Sheetlike>(el: S, zone: Zone, room: string
       }
     }
     if (tile==='#' && zone.water!=='mist' && wet(c,r)) wash(x+26,y+24,52,42,sea?'#15516a9e':'#2066658f');
-    if (tile==='T'||tile==='#') wash(x+33,y+42,48,22,snow?'#6f84a826':'#1e211e88');
+    if ((tile==='T'||tile==='#')&&!clearedPlots.has(c+','+r)) wash(x+33,y+42,48,22,snow?'#6f84a826':'#1e211e88');
     if (tile==='~' && zone.water!=='mist') {
       wash(x+26,y+24,52,42,sea?'#15516a9e':'#2066658f');
       for (let i=0;i<10;i++) {
