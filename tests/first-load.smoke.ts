@@ -4,11 +4,12 @@ import { createElement as h } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { packsOf } from '../scripts/list-content.ts';
 import { chunksFrom } from '../scripts/weight.ts';
-import { Gone, patience, Stalled, Unread } from '../assets/runtime/steady.ts';
+import { Broke, Cut, Gone, patience, Stalled, Unread } from '../assets/runtime/steady.ts';
 import type { Backend } from '../src/save/book.ts';
 import { defaultSave } from '../src/save/types.ts';
 import type { Play } from '../src/ui/usePlay.ts';
 import { editionFrom, faultOf, reopens, type Fault } from '../src/ui/edition.ts';
+import { BUILD } from '../src/ui/version.ts';
 import { App } from '../src/ui/App.tsx';
 import { parcel, whyLost } from '../src/ui/part.ts';
 import { Waiting } from '../src/ui/Sheets.tsx';
@@ -31,7 +32,7 @@ const show = (page: Parameters<typeof renderToStaticMarkup>[0]): string => { con
 const title = (more: object) => show(h(Title, { slots: [{ save: defaultSave('小騎士', 3) }, null, null] as Slot[], where: 'device', ready: false, failed: null, onAgain: nop, error: false, onOpen: nop, onNew: nop, onDrawn: nop, onAhead: nop, onLettered: nop, onPractice: nop, onNovel: nop, onTruth: nop, onRemove: async () => false, onRetry: nop, onTake: null, ...more }));
 
 test('遊戲世界沒送到：留在封面，可以再試；只有真的開不起來才說換瀏覽器', () => {
-  for (const failed of ['net', 'gone', 'unread', 'renewed'] satisfies Fault[]) {
+  for (const failed of ['net', 'gone', 'unread', 'cut', 'renewed'] satisfies Fault[]) {
     const page = title({ failed });
     expect(page).toContain('再試一次</button>'); expect(page).toContain('讀取存檔'); expect(page).not.toContain('換一個瀏覽器');
     // 不留一顆永遠按不下去的「準備中…」
@@ -39,11 +40,19 @@ test('遊戲世界沒送到：留在封面，可以再試；只有真的開不�
   }
   // 還在抓，按「再試一次」只會等到同一次：給「重新打開」
   const slow = title({ failed: 'slow' }); expect(slow).toContain('重新打開</button>'); expect(slow).not.toContain('再試一次'); expect(slow).not.toContain('斷了');
-  expect(title({ failed: 'boot' })).toContain('換一個瀏覽器');
+  // 啟動時出錯，也可能是遊戲自己的錯：先重新打開，還是不行才換瀏覽器
+  const boot = title({ failed: 'boot' }); expect(boot).toContain('重新打開</button>'); expect(boot).toContain('再換一個瀏覽器'); expect(boot).toContain('你的書都還在');
   expect(title({})).toContain('準備中…');
 });
+test('遊戲壞了或讀不懂：第一次就給「重新打開」，說書還在；架上一本也沒有的，不說書還在', () => {
+  for (const failed of ['broken', 'unread', 'boot'] as const) {
+    const has = title({ failed }), none = title({ failed, slots: [null, null, null] });
+    for (const page of [has, none]) { expect(page).toContain('重新打開</button>'); expect(page).not.toContain('斷了'); }
+    expect(has).toContain('你的書都還在'); expect(none).not.toContain('都還在');
+  }
+});
 test('再試過還是不行，多給一顆「重新打開」；存不起來的地方不給', () => {
-  const at = (risky: boolean, fault: Fault, tries: number) => renderToStaticMarkup(h(EditionContext.Provider, { value: { risky, renew: async () => null } }, h(Late, { fault, tries, onRetry: nop })));
+  const at = (risky: boolean, fault: Fault, tries: number) => renderToStaticMarkup(h(EditionContext.Provider, { value: { risky, renew: async () => null } }, h(Late, { fault, tries, kept: true, onRetry: nop })));
   expect(at(false, 'net', 0)).not.toContain('重新打開</button>');
   for (const [fault, tries] of [['net', 1], ['renewed', 0]] as const) { expect(at(false, fault, tries)).toContain('重新打開</button>'); expect(at(true, fault, tries)).not.toContain('重新打開</button>'); }
 });
@@ -89,12 +98,20 @@ test('程式包停住會說停住了，不說斷線；再等是等同一次，�
   let come = (_: string): void => undefined, asked = 0; const open = parcel('面板', () => { asked++; return new Promise<string>((ok) => { come = ok; }); });
   const e = await through(open().then(() => null, (x: unknown) => x), 1000); expect(e).toBeInstanceOf(Stalled); expect(await faultOf(e)).toBe('slow');
   const again = open(); come('到了'); expect(await again).toBe('到了'); expect(asked).toBe(1);
-  const real = globalThis.fetch, lost = new TypeError('Failed to fetch dynamically imported module: https://a.test/part-x.js'), at = (status: number) => { globalThis.fetch = (async () => new Response(null, { status })) as unknown as typeof fetch; };
+  const real = globalThis.fetch, lost = new TypeError('Failed to fetch dynamically imported module: https://a.test/part-x.js'), answer = (get: () => Promise<Response>) => { globalThis.fetch = get as unknown as typeof fetch; }, at = (status: number) => answer(async () => new Response(null, { status })), cut = () => answer(async () => { throw new TypeError('斷線'); });
   try {
     at(404); expect(await whyLost(lost, '面板')).toBeInstanceOf(Gone);
     at(200); expect(await faultOf(await whyLost(lost, '面板'))).toBe('net');
-    globalThis.fetch = (async () => { throw new TypeError('斷線'); }) as unknown as typeof fetch; expect(await faultOf(await whyLost(lost, '面板'))).toBe('net');
+    cut(); expect(await faultOf(await whyLost(lost, '面板'))).toBe('net');
     expect(await whyLost(new SyntaxError('x'), '面板')).toBeInstanceOf(Unread);
+    // 送到了、跑起來才出錯，也常常是 TypeError：不可以當成沒送到
+    for (const e of [new TypeError("Cannot read properties of undefined (reading 'nodes')"), new Error('boom')]) expect(await whyLost(e, '面板')).toBeInstanceOf(Broke);
+    // 版本檔問得到：伺服器回錯誤碼才說遊戲出錯；檔案連不上，或看得到卻一直送不完，不下定論
+    editionFrom(async () => ({ build: BUILD }));
+    at(503); expect(await faultOf(await whyLost(lost, '面板'))).toBe('broken');
+    at(200); expect(await faultOf(await whyLost(lost, '面板'))).toBe('cut');
+    cut();
+    for (const say of [lost.message, 'error loading dynamically imported module: https://a.test/part-x.js', 'Importing a module script failed.']) { const e = await whyLost(new TypeError(say), '面板'); expect(e).toBeInstanceOf(Cut); expect(await faultOf(e)).toBe('cut'); }
   } finally { globalThis.fetch = real; }
 });
 test('抓不到會自己再試；都失敗也不留著，下次重抓。封面的字型和圖只等第一次，不陪著斷線', async () => {

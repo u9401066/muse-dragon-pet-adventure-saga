@@ -296,6 +296,8 @@ test('逐一找農地與河洲觀察位置，舊任務或居民優先時依然�
       expect(new Set(notes.map(id=>fieldNote(r,id)?.group)).size).toBe(1);
       count++;
     }
+    // 三燈港北邊的菜圃挪過位置，挪以前寫下的還讀得到
+    expect(fieldNote(r,'field-farm-59300-109700-first')?.id).toBe('field-farm-three-lamps-harbor-roots-first');
     expect(count).toBe(79);
     expect(ids.size).toBe(28);
     for(const b of shoals(r).sites){

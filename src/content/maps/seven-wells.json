@@ -38,7 +38,7 @@
     "TTTTTTTTTTTTTTT==TTTTTTTTTTTTTTT"
   ],
   "spawn": [15, 27],
-  "lamp": [17, 16],
+  "lamp": [14, 19],
   "beats": [
     {"object": "dirk", "at": "a01", "until": "b01", "objective": "走了五天，到七井礦場了。先去跟礦工頭子達克打招呼"},
     {"object": "water-sheet", "at": "b01", "until": "c01", "objective": "達克說第八口井的水最甜。去伙房看領水單，找那口井在哪裡"},

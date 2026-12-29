@@ -172,8 +172,10 @@ export function finishFloor<S extends Sheetlike>(el: S, zone: Zone, room: string
   dryBed(g,zone);
   softenJoins(g, zone);
   // 屋基和泥路的交界是直的。草地上看不出來，雪地上會露出直線和直角，堆一點雪蓋過去。門開在南面，南面不堆
+  // 四周整片石板的房子，石板一直鋪到屋底下，沒有交界，堆了雪反而多一圈白邊
+  const paved = surface(zone,h).is('flag');
   if (snow) for (let r=0;r<h;r++) for (let c=0;c<w;c++) {
-    if (at(c,r)!=='H') continue;
+    if (at(c,r)!=='H' || paved(c,r)) continue;
     for (const [dx,dy] of [[1,0],[-1,0],[0,-1]] as const) {
       if (!'=:'.includes(at(c+dx,r+dy)||' ')) continue;
       for (let i=0;i<4;i++) {

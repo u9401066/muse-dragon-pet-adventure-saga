@@ -16,7 +16,7 @@ tests/cover-font.smoke.ts	坐著等	14	等背後換字型，每次 1 到 30 毫�
 tests/cover-font.smoke.ts	自己借	8	fetch、document 等五樣，afterAll 還了
 tests/crossing.smoke.ts	坐著等	1	大多由停住的時鐘撥；三條沒有停
 tests/crossing.smoke.ts	真時鐘	2	畫地面每一段忙 1 毫秒，要試得出中途停手
-tests/first-load.smoke.ts	自己借	5	window 和 fetch，finally 裡還了；假網頁自己的 window 補兩格
+tests/first-load.smoke.ts	自己借	4	window 和 fetch，finally 裡還了；假網頁自己的 window 補兩格
 tests/gait.smoke.ts	坐著等	1	讓一輪，不是等時間
 tests/opening.smoke.ts	坐著等	1	假裝下載要 1 毫秒，數同時有幾個
 tests/opening.smoke.ts	自己借	2	navigator，finally 裡還了

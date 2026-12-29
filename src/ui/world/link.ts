@@ -73,13 +73,16 @@ export interface Patch { left: number; right: number; top: number; bottom: numbe
 export const covers = new Map<Element, Patch>();
 /** 直接印在地圖上的字（座標、已存檔）。沒有底色，擋不住人，只有地名要讓開 */
 export const jots = new Map<Element, Patch>();
+/** 走路時底下的行動按鈕。下面接著就是底部列，所以往下都算蓋住 */
+export const buttons = new Map<Element, Patch>();
 /** 放在那個東西的 ref 上：量好、跟著變大變小，拿掉就忘掉 */
 export const covering = (el: HTMLElement | null) => gauge(el, covers);
 export const jotting = (el: HTMLElement | null) => gauge(el, jots);
-function gauge(el: HTMLElement | null, into: Map<Element, Patch>): (() => void) | undefined {
+export const pressing = (el: HTMLElement | null) => gauge(el, buttons, true);
+function gauge(el: HTMLElement | null, into: Map<Element, Patch>, down = false): (() => void) | undefined {
   const phone = el?.closest('.phone');
   if (!el || !phone) return;
-  const tell = () => { const { left, right, top, bottom } = el.getBoundingClientRect(), o = phone.getBoundingClientRect(); into.set(el, { left: left - o.left, right: right - o.left, top: top - o.top, bottom: bottom - o.top }); };
+  const tell = () => { const { left, right, top, bottom } = el.getBoundingClientRect(), o = phone.getBoundingClientRect(); into.set(el, { left: left - o.left, right: right - o.left, top: top - o.top, bottom: down ? Infinity : bottom - o.top }); };
   const watch = new ResizeObserver(tell);
   // 掛在哪裡，那裡變高變寬就會跟著移動
   tell(); for (const at of [el, el.offsetParent]) if (at) watch.observe(at);

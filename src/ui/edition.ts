@@ -1,5 +1,5 @@
 /** 換版：網站上是不是已經有新的一版、東西沒送到是為什麼（docs/packs.md「換版」） */
-import { Gone, Stalled, Unread, within } from '../../assets/runtime/steady.ts';
+import { Broke, Cut, Gone, Stalled, Unread, within } from '../../assets/runtime/steady.ts';
 import { BUILD } from './version.ts';
 
 type Look = () => Promise<{ build?: unknown }>;
@@ -20,12 +20,26 @@ export async function renewed(now = Date.now()): Promise<boolean> {
   return known;
 }
 
-/** renewed：網站換了新的一版；gone：網站少了檔案；unread：收到了卻讀不懂；slow：停在半路，沒有成功也沒有失敗；net：連不上 */
-export type Fault = 'renewed' | 'gone' | 'unread' | 'slow' | 'net';
-/** 這時「重新打開」幫得上忙：換了版；停住的那一包再抓只會等到同一次；有的瀏覽器會記住失敗的那一次，再試過（tries）也沒有用 */
-export const reopens = (fault: Fault, tries: number): boolean => fault === 'renewed' || fault === 'slow' || tries > 0;
-/** 東西剛抓不到，馬上再看一次，不拿以前看到的來猜：早就有新版，這一次也可能只是斷線 */
-export const faultOf = async (e: unknown): Promise<Fault> => (await within(see(Date.now()), PATIENCE).catch(() => null) ? 'renewed' : e instanceof Gone ? 'gone' : e instanceof Unread ? 'unread' : e instanceof Stalled ? 'slow' : 'net');
+/** renewed：網站換了新的一版；gone：網站少了檔案；unread：收到了卻讀不懂；slow：停在半路，沒有成功也沒有失敗；cut：這一份沒送到，別的送得到，說不準是誰的錯；broken：網路是通的，是遊戲自己出錯；net：連不上 */
+export type Fault = 'renewed' | 'gone' | 'unread' | 'slow' | 'cut' | 'broken' | 'net';
+/** 這時「重新打開」幫得上忙：換了版；停住的那一包再抓只會等到同一次；程式自己出錯或讀不懂，再試多半一樣；有的瀏覽器會記住失敗的那一次，再試過（tries）也沒有用 */
+export const reopens = (fault: Fault, tries: number): boolean => fault === 'renewed' || fault === 'slow' || fault === 'broken' || fault === 'unread' || tries > 0;
+/**
+ * 東西剛抓不到，馬上再看一次版本檔，不拿以前看到的來猜：早就有新版，這一次也可能只是斷線。
+ * 版本檔問不到或讀不懂，就是網路的問題：連上要先登入的無線網路，每一份檔案拿到的都是登入頁，看起來像內容亂掉。
+ * 版本檔問得到，也要看這一份是怎麼沒的：在路上斷掉（Cut）的不下定論，那麼小的檔案過得去，不表示大的也過得去。
+ * 沒有版本檔可問的（單機版），看不出原因就照舊說斷線。
+ */
+export async function faultOf(e: unknown): Promise<Fault> {
+  const asked = !!look, newer = await within(see(Date.now()), PATIENCE).catch(() => null);
+  if (newer) return 'renewed';
+  if (e instanceof Gone) return 'gone';
+  if (e instanceof Stalled) return 'slow';
+  if (asked && newer === null) return 'net';
+  if (e instanceof Unread) return 'unread';
+  if (e instanceof Broke) return 'broken';
+  return !asked ? 'net' : e instanceof Cut ? 'cut' : 'broken';
+}
 
 /** 重新打開。先把首頁拿一份新的，免得瀏覽器又端出留著的舊首頁；拿不到就不動，不然還能玩的遊戲會變成瀏覽器的錯誤頁 */
 export async function reopen(): Promise<boolean> {

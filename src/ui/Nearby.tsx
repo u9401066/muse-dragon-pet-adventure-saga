@@ -23,11 +23,11 @@ import { needPacks, roadPacks } from './packs.ts';
 import { markObject, roadTraces, stampOf, stations, taleAt, pageAt, realm } from './realm.ts';
 import { dragonBeside, metNoOne } from './met.ts';
 import type { Play } from './usePlay.ts';
-import { attire, type Near } from './world/link.ts';
+import { attire, pressing, type Near } from './world/link.ts';
 import { partNow } from './SkyDial.tsx';
 
 const Act = ({ up, story, onClick, children }: { /** 疊在另一顆的上面 */ up?: boolean; /** 按下去會讀的故事；沒有就只是聊天或看看 */ story?: string | undefined; onClick: () => void; children: React.ReactNode }) =>
-  <button type="button" className={up ? 'act up' : 'act'} data-story={story} onClick={onClick}>{children}</button>;
+  <button type="button" ref={pressing} className={up ? 'act up' : 'act'} data-story={story} onClick={onClick}>{children}</button>;
 
 /** 這次開著遊戲碰過幾下；不存檔 */
 const pats = new Map<string, number>();

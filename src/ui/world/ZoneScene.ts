@@ -52,7 +52,9 @@ import { Passers } from './passers.ts';
 import { cleared } from '../../../assets/map/streets/index.ts';
 import { drawRoom, groundLayers, type Tiles } from './ground.ts';
 import { INK } from './ink.ts';
-import { ABOVE_DECK, attire, boots, deck, emit, hold, mayPass, stick, type Near, type Ground } from './link.ts';
+import { PLOT } from '../../engine/plots.ts';
+import { perch } from './aloft.ts';
+import { ABOVE_DECK, attire, boots, buttons, deck, emit, hold, mayPass, stick, type Near, type Ground, type Patch } from './link.ts';
 import { overlaps, sheltered } from '../../../assets/map/sightline/view.ts';
 import { detailOf, openedKey } from '../../../assets/map/details.ts';
 import { bodyOf, isDrawn, Props, settle, SHEETS, spriteOf } from './props.ts';
@@ -90,7 +92,7 @@ export interface Pin { id: string; kind: 'main' | 'taken' | 'open'; /** 要自�
 /** 主線是火漆印，支線是藍灰信紙；還沒接下的支線多一個問號 */
 const PIN = { main: ['！', '#8f2d1b', 'icon-pin-main'], taken: ['！', '#2f5d7c', 'icon-pin-quest'], open: ['？', '#2f5d7c', 'icon-pin-quest'] } as const;
 /** 會動的角色：對手在原地徘徊，有 path 的鎮民在幾個點之間走動 */
-interface Actor { setPose?: ReturnType<typeof mapFigure>; visit?: Turn; shade?: Phaser.GameObjects.Image; o: ZoneObject; img: Phaser.GameObjects.Image; home: { x: number; y: number }; goal: { x: number; y: number }; resident?: Resident; tag?: Phaser.GameObjects.Text; /** 名牌離腳底的高度 */ rise?: number }
+interface Actor { setPose?: ReturnType<typeof mapFigure>; visit?: Turn; shade?: Phaser.GameObjects.Image; o: ZoneObject; img: Phaser.GameObjects.Image; home: { x: number; y: number }; goal: { x: number; y: number }; resident?: Resident; tag?: Phaser.GameObjects.Text; /** 名牌離腳底的高度 */ rise?: number; /** 名牌為了讓開「？」、菜圃和按鈕移了多少 */ lift?: number }
 // 借用失名者立牌的角色轉身時沿用當前貼圖，不能由走路畫格換回舊模樣。
 const face: typeof turnFigure = (img, who, dx, dy, frame, still) => turnFigure(img, mapFacing(img, who), dx, dy, frame, still);
 /** 人走到後面會變半透明的立牌 */
@@ -142,7 +144,7 @@ export class ZoneScene extends Phaser.Scene {
   private halos: { o: ZoneObject; a: Actor | undefined; halo: Halo }[] = [];
   /** 門口與出入口 */
   private sills: { g: Gate; halo: Halo }[] = [];
-  private marks: { pin: Pin; text: Phaser.GameObjects.Container }[] = [];
+  private marks: { pin: Pin; text: Phaser.GameObjects.Container; at?: [number, number] }[] = [];
   private pins: Pin[] = [];
   /** 目標物件：不走動，也比較容易碰到 */
   private targets = new Set<string>();
@@ -650,7 +652,26 @@ export class ZoneScene extends Phaser.Scene {
     return door ? [(door.at[0] + 0.5) * TILE, door.at[1] * TILE - 4] : null;
   }
   private pin(time: number): void {
-    for (const { pin, text } of this.marks) { const at = this.spotOf(pin.id); if (!at) continue; text.setPosition(at[0], at[1] - (this.d.still ? 0 : 4 + Math.sin(time / 200) * 4)); if (pin.shy) text.setVisible(!!this.d.room || Math.hypot(at[0] - this.party.x, at[1] - this.party.y) < TILE * 2.6); }
+    for (const m of this.marks) { const { pin, text } = m, at = this.spotOf(pin.id); if (!at) continue; m.at = at; text.setPosition(at[0], at[1] - (this.d.still ? 0 : 4 + Math.sin(time / 200) * 4)); if (pin.shy) text.setVisible(!!this.d.room || Math.hypot(at[0] - this.party.x, at[1] - this.party.y) < TILE * 2.6); }
+  }
+
+  /** 失名者的名牌寫在頭上。碰到「？」、菜圃或畫面下面的按鈕，就再往上一點；要移太遠的改成淡掉（aloft.ts 的 perch） */
+  private label(time: number, delta: number): void {
+    const { x: l, y: t } = this.cameras.main.worldView, ease = this.d.still ? 1 : Math.min(1, delta / 160), others: Patch[] = [];
+    // 記號上下晃八點，照晃到最高的時候算
+    for (const { at, text } of this.marks) if (at && text.visible) others.push({ left: at[0] - 19, right: at[0] + 19, top: at[1] - 46, bottom: at[1] });
+    const bed = this.bodies.get(PLOT);
+    if (bed?.active) { const { x, y, displayWidth: w, displayHeight: h } = bed; others.push({ left: x - w / 2, right: x + w / 2, top: y - h, bottom: y }); }
+    // 鎮上的鏡頭放大倍率就是螢幕密度，地圖上一點等於畫面一點
+    const under = [...buttons.values()].map((b) => ({ left: b.left + l, right: b.right + l, top: b.top + t, bottom: Infinity }));
+    for (const a of this.actors) {
+      const { tag, img } = a;
+      if (!tag) continue;
+      const y = img.y - (a.rise ?? 62), box = { left: img.x - tag.displayWidth / 2, right: img.x + tag.displayWidth / 2, top: y - tag.displayHeight, bottom: y };
+      const { lift, alpha } = perch(box, others, under), first = a.lift === undefined;
+      a.lift = first ? lift : a.lift! + (lift - a.lift!) * ease;
+      tag.setPosition(img.x, y - a.lift + (this.d.still ? 0 : Math.sin(time / 400) * 2)).setAlpha(first ? alpha : tag.alpha + (alpha - tag.alpha) * ease);
+    }
   }
 
   private streetObjects(lights: Lights) {
@@ -977,10 +998,9 @@ export class ZoneScene extends Phaser.Scene {
     for (const a of this.actors) {
       if (!held && !this.d.calmed.includes(a.o.id)) { if (a.o.kind === 'npc') this.stroll(a, dt, time, flow); else this.roam(a, dt); }
       a.shade?.setPosition(a.img.x, a.img.y).setDepth(a.img.depth - 1).setVisible(a.img.visible).setAlpha(a.img.alpha);
-      a.tag?.setPosition(a.img.x, a.img.y - (a.rise ?? 62) + (this.d.still ? 0 : Math.sin(time / 400) * 2));
     }
     this.passers?.update(dt, sun.now, held, flow, this.cameras.main.worldView);
-    this.pin(time); this.glow(time);
+    this.pin(time); this.label(time, delta); this.glow(time);
     this.clues.hear(p.x, p.y, dt, held);
     this.sniff?.setPosition(party.dragon.x, party.dragon.y - (this.d.big > 1 ? 55 : 30));
     for (const c of this.covers) {

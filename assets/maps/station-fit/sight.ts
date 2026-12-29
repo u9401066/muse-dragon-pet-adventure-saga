@@ -36,6 +36,9 @@ export class Sight {
     return () => { this.actors = this.actors.filter(a => a !== actor); actor.echo.destroy(); };
   }
 
+  /** 要看得見的人，第一個是孩子 */
+  get bodies(): Image[] { return this.actors.map((a) => a.body); }
+
   check(o: Image) {
     if (!o.visible || !o.alpha) return;
     for (const a of this.actors) if (!a.covered && overlaps(o, a.body, a.reach)) a.covered = true;

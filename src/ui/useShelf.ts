@@ -9,6 +9,7 @@ import { content } from './content.ts';
 import { held } from './held.ts';
 import { settled } from './stale-page.ts';
 import { openBackend, SLOTS } from './storage.ts';
+import { forgetMissed, tally } from './tally.ts';
 import type { Slot } from './Title.tsx';
 import { thoughts } from './thoughts.ts';
 import { setAside } from './vault.ts';
@@ -54,7 +55,7 @@ export function useShelf(given: Backend | undefined) {
     remove: async (slot: number, sure?: boolean): Promise<boolean> => {
       const s = slots?.[slot];
       try { if (!await dropBook(backend!, slot, s, sure)) return false; } catch (e) { console.warn('刪不掉', e); setError(true); return true; }
-      if (s && 'save' in s) thoughts.forget(s.save.sync.book);
+      if (s && 'save' in s) { thoughts.forget(s.save.sync.book); forgetMissed(s.save.sync.book); }
       void list(backend!);
       return true;
     },
@@ -64,7 +65,7 @@ export function useShelf(given: Backend | undefined) {
     } : null,
     open: (slot: number, data: SaveData) => { book.current?.close(); book.current = new Book(backend!, slot, data, content, refresh); held.book = book.current; },
     close: () => { book.current?.close(); book.current = null; held.book = null; void list(backend!); },
-    act: (a: GameAction): Result => { const r = book.current!.act(a); sound.cue(a.type, r); return r; },
+    act: (a: GameAction): Result => { const before = book.current!.save, r = book.current!.act(a); tally(before, a, r); sound.cue(a.type, r); return r; },
   };
 }
 export type Shelf = ReturnType<typeof useShelf>;

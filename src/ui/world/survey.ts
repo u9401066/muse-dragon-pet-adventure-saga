@@ -31,6 +31,7 @@ import { SCALE, type Realm } from '../../engine/realm.ts';
 import type { Gate } from '../../engine/walls.ts';
 import { NPC, STATION } from '../art-list.ts';
 import { landmarkOf, roadFile } from '../road/art.ts';
+import { schoolPosts } from '../school-posts.ts';
 import { Ground, TILE, type Art, type Growth } from './land.ts';
 import { LOOK } from './land-art.ts';
 import { inkedCanvas } from './lettering.ts';
@@ -39,6 +40,8 @@ import { mount } from './sheet.ts';
 
 const S = SCALE, widths: Readonly<Record<string, number>> = scaleTable;
 type Textures = Phaser.Textures.TextureManager;
+/** 哨樓的圖長寬一樣，所以取景時寬就用高 */
+const southPost = schoolPosts.find((p) => p.id === 'school-south')!;
 /** 路邊故事的牌子 */
 export interface Tale { region: number; fork: number; title: string; done: boolean }
 /** 大道旁走近就能讀的東西。痕跡用 sprite（立牌）；觀察牌用 view，圖擺在路外，at 仍是路上讀得到的位置 */
@@ -191,6 +194,10 @@ export class Survey {
         return framing(x,y,w,h,{at:{x:u,y:v},x:u,y:foot,width:size*aspect,height:size});
       }
     }
+    // 環形谷南門的哨樓立在水溝對岸，照平常取景有一大半在畫面外，按鈕卻已經出來了。走近時鏡頭往東讓，和大樹同一種做法
+    const { at: [u, v], art: [a, b], tall } = southPost;
+    if (!gate && Math.hypot(u * S - x, v * S - y) < 440 && this.realm.fade(a, b) < .55)
+      gate = { at: { x: u * S, y: v * S }, x: a * S, y: b * S, width: tall! * PER_METER, height: tall! * PER_METER };
     const frame = framing(x, y, w, h, gate);
     // 近看時避免低解析度入口放大過頭。離開外圈平順恢復，不改建物尺寸。
     if (gate && frame.zoom * gate.width > source) {

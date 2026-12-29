@@ -18,7 +18,7 @@
     {"id": "strawberry", "name": "草莓", "en": "strawberry", "steps": [10, 25, 45], "food": {"hunger": 18, "mood": 20}, "looks": ["一棵小苗，根上包著一團土。", "長出一片有三瓣的葉子。", "開了白花，花心鼓鼓的。", "葉子底下藏著三顆紅草莓。"], "fact": "草莓外面一粒一粒的，才是它真正的果實，種子就包在裡面。紅紅甜甜的部分，是花托長大的。", "line": "Red berries hide under the leaves."}
   ],
   "places": [
-    {"zone": "millstone", "name": "橋邊的一小塊地", "soil": "磨坊的水濺得到這裡，土一直是溼的。", "crops": ["radish", "pumpkin"], "give": [{"name": "蘿絲", "said": "我正缺這個！等一下切碎了，放進今天的麵包裡。"}, {"name": "小布", "said": "好重喔！我自己抱得動，你不要幫我。"}], "at": [11, 18]},
+    {"zone": "millstone", "name": "橋邊的一小塊地", "soil": "磨坊的水濺得到這裡，土一直是溼的。", "crops": ["radish", "pumpkin"], "give": [{"name": "蘿絲", "said": "我正缺這個！等一下切碎了，放進今天的麵包裡。"}, {"name": "小布", "said": "好重喔！我自己抱得動，你不要幫我。"}], "at": [11, 17]},
     {"zone": "three-lamps-harbor", "name": "沙地旁的菜圃", "soil": "這裡的土混著細沙，一捏就散。", "crops": ["sweet-potato", "scallion"], "give": [{"name": "漢克", "said": "晚上看燈，肚子最容易餓。這個放在爐邊烤，剛剛好。"}, {"name": "安諾", "said": "你種的？我拿兩條魚跟你換，不可以說不要。"}], "at": [17, 2]},
     {"zone": "crossroads-inn", "name": "旅店後門的菜圃", "soil": "土裡混了好多蛋殼，是廚房倒出來的。", "crops": ["tomato", "wheat"], "give": [{"name": "瑪琳", "said": "今天的湯本來沒有名字，現在有了。"}, {"name": "多恩", "said": "我記到帳上。收你一籃，欠你一頓飯。"}], "at": [2, 2]},
     {"zone": "chime-watch", "name": "擋風牆後面的菜圃", "soil": "牆外風好大，牆裡連葉子都不動。", "crops": ["cabbage", "strawberry"], "give": [{"name": "守塔的阿嬤", "said": "我煮一大鍋，你們每個人都要來吃完。"}, {"name": "妮妲", "said": "我先幫你嘗一口……再一口。好啦，剩下的給大家。"}], "at": [20, 25]},

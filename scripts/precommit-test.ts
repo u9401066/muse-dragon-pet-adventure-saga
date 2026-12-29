@@ -28,6 +28,7 @@ interface Rule {
 }
 
 const RULES: Rule[] = [
+  { pattern: /^(src\/ui\/world\/(glade|aloft|country|ZoneScene)\.|assets\/map\/sightline\/view|tests\/sightline-map)/, label: '擋住人的樹與名字讓位', tests: ['./tests/sightline-map.smoke.ts'] },
   { pattern: /^(assets\/map\/(relief080|route-depth)|src\/ui\/world\/(land\.|range|ridgeline|gorge|country|KingdomScene|riverbed|tarn))/, label: '山谷投影', tests: ['./assets/map/relief080/range.smoke.ts','./assets/map/route-depth/depth.smoke.ts'] },
   { pattern: /^(src\/ui\/(nature\/|cleft-posts|realm\.)|tests\/nature-comparisons)/, label: '沿途對照', tests: ['./tests/nature-comparisons.smoke.ts'] },
   { pattern: /^(src\/(engine\/landform\/(channel|river)|ui\/world\/(land\.|land-art|district|shoals|foreshore|tides|meander|gorge|fauna|country|riverbed))|assets\/map\/(fauna083|relief080)|tests\/(fauna|channel))/, label: '河段與野生動物', tests: ['./tests/fauna.smoke.ts','./tests/channel.smoke.ts'] },
@@ -151,13 +152,13 @@ const RULES: Rule[] = [
   { pattern: /^((src|assets)\/.*\.css$|src\/ui\/StoryPanel|tests\/layout)/, label: '版型', tests: ['./tests/layout.smoke.ts'] },
   { pattern: /^(src\/(engine\/plots|content\/(plots|maps\/))|scripts\/check-quests|tests\/plots)/, label: '種一塊地', tests: ['./tests/plots.smoke.ts'] },
   { pattern: /^(src\/(engine\/(chart|closing|retell)|save\/(actions|schema|server|types)|ui\/(aims|content|realm)|content\/(schema|story\/ch-g0-|quests\/m7-(nine-oclock|last-shift|pick-up-the-pen)))|tests\/(chart|closing))/, label: '地圖任務與闔書', tests: ['./tests/chart.smoke.ts', './tests/closing.smoke.ts'] },
-  { pattern: /^(src\/(engine\/(hearts|breath|growth|reach|study|made|foe)|save\/(actions|schema|server|types)|ui\/content|content\/(hearts|catalog|foes))|dev-saves\/midgame|tests\/(hearts|study|reach))/, label: '星星、複習與各科程度', tests: ['./tests/hearts.smoke.ts', './tests/study.smoke.ts', './tests/reach.smoke.ts'] },
+  { pattern: /^(src\/(engine\/(hearts|breath|growth|reach|study|made|foe)|save\/(actions|schema|server|types)|ui\/(content|tally|useShelf|Peek|peek)|content\/(hearts|catalog|foes))|dev-saves\/midgame|tests\/(hearts|study|reach))/, label: '星星、複習與各科程度', tests: ['./tests/hearts.smoke.ts', './tests/study.smoke.ts', './tests/reach.smoke.ts'] },
   { pattern: /^(src\/(engine\/(folk|hands-core|map)|save\/(actions|types)|ui\/(aims|content)|content\/(folk\/|finds|shops|maps\/|schema))|tests\/(folk|finds))/, label: '順手幫忙與地上撿到的東西', tests: ['./tests/folk.smoke.ts', './tests/finds.smoke.ts'] },
   { pattern: /^(src\/(engine\/heavens|ui\/SkyDial)|assets\/map\/daylight\/(sun|calendar)|tests\/sky)/, label: '小天空', tests: ['./tests/sky.smoke.ts'] },
   { pattern: /^(src\/(engine\/(company|crest|closing|growth)|save\/(actions|schema|server|types)|content\/story\/ch-g0-)|tests\/(company|crest))/, label: '離隊與龍巢的紋章', tests: ['./tests/company.smoke.ts', './tests/crest.smoke.ts'] },
   { pattern: /^(src\/(engine\/react|ui\/audio|content\/(maps\/|schema))|tests\/react)/, label: '東西會回應', tests: ['./tests/react.smoke.ts'] },
   { pattern: /^(src\/ui\/world\/(ferry|walker|link)|tests\/ferry-motion)/, label: '搭船的動作', tests: ['./tests/ferry-motion.smoke.ts'] },
-  { pattern: /^(src\/content\/(questions\/|banks|schema)|data\/(questions\/|curriculum)|tests\/(bank|curriculum))/, label: '題庫數量與課綱', tests: ['./tests/bank.smoke.ts', './tests/curriculum.smoke.ts'] },
+  { pattern: /^(src\/content\/(questions\/|banks|schema)|data\/(questions\/|curriculum|bank-seen)|scripts\/bank-doubts|tests\/(bank|curriculum))/, label: '題庫數量、課綱與答案', tests: ['./tests/bank.smoke.ts', './tests/curriculum.smoke.ts'] },
   { pattern: /^(src\/(content\/(roads\/|maps\/kingdom|schema)|ui\/(road\/|realm)|engine\/quest)|assets\/maps\/expedition\/|tests\/road)/, label: '走長路', tests: ['./tests/road.smoke.ts'] },
   // 把遊戲接起來玩一小段：搭驛馬、落敗回城、用東西回家再出城，地圖放棄，存檔寫不進去
   { pattern: /^(src\/(ui\/(use(Travel|Battle|Walk|Play|Shelf|Notice)|crossing|App|Safe|Hud|Sheets|loop-guard|storage|edition|flow|cover|inside-door|world-door|world\/(index|veil|nap|link))|save\/(book|actions|types)|engine\/kingdom-walk)|assets\/items\/checks\/consumables|tests\/play)/, label: '接起來玩一小段', tests: ['./tests/play.smoke.ts'] },
