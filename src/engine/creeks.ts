@@ -23,6 +23,10 @@ function kind(region: number, fork: number): Kind {
 const positions = new WeakMap<Realm, Map<Spot, ReturnType<typeof locate>>>();
 function locate(r: Realm, s: Spot) {
   const x = s.at[0] * S, y = s.at[1] * S;
+  if(s.art){
+    const [dx,dy,width]=s.art;
+    return {x:x+dx,y:y+dy,width,dock:false};
+  }
   const dry = r.dryGround(...s.at,.15);
   const width = dry ? 168 : 112;
   const offsets = [0,-24,24,-48,48,-72,72,-96,96,-112,112,-128,128,-144,144];
