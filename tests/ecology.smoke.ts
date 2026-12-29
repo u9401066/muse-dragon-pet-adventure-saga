@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { dimensions } from '../assets/ref/art-review070/dimensions.ts';
-import { habitats, habitatAt, habitatElevation, annualRain, type Habitat } from '../src/engine/landform/ecology.ts';
+import { habitats, habitatAt, habitatElevation, annualRain, weatherTerrain, type Habitat } from '../src/engine/landform/ecology.ts';
 import { heights } from '../src/engine/landform/index.ts';
 import { climate } from '../src/engine/landform/climate.ts';
 import { inCreek } from '../src/engine/landform/streams.ts';
@@ -14,12 +14,14 @@ import { landPack, localArt } from '../src/ui/world/district.ts';
 import { plotsAt } from '../assets/maps/route-land/fields.ts';
 import { Ground, TILE, type Art } from '../src/ui/world/land.ts';
 import { LAND_ART } from '../src/ui/world/land-art.ts';
-import { groundCover, vegetation } from '../src/ui/world/vegetation.ts';
+import { groundCover, vegetation, snowCover } from '../src/ui/world/vegetation.ts';
 
 const r = realm();
 const sites:Record<Habitat['id'],Pt> = {
-  sea:[610,1262], shore:[590,1116], meadow:[600,800], stream:[868,950], ravine:[587,337],
-  grove:[440,775], dry:[450,520], pasture:[880,600], cloud:[512,542], fir:[560,300], frost:[768,378],
+  sea:[610,1262], shore:[590,1116], meadow:[600,800], stream:[868,935], ravine:[587,337],
+  grove:[440,775], dry:[450,520], pasture:[880,600], cloud:[512,542], fir:[560,300], frost:[465,375],
+  marsh:[264.9,1180.04], mudflat:[1000,1052], silt:[868,950], badland:[950.51,1189.58],
+  dune:[563,1134], scrub:[500,330], alpine:[505,350],
 };
 
 test('手札與散景共用王國棲地，低地、背風谷、高原、霧林及雪岩都能找到',()=>{
@@ -29,6 +31,10 @@ test('手札與散景共用王國棲地，低地、背風谷、高原、霧林�
     expect(mix.reduce((a,b)=>a+b,0)).toBeCloseTo(1);
     if (id==='frost') expect(mix[0]).toBe(1);
     if (id==='shore') expect(mix[0]).toBe(0);
+    if(id==='scrub' || id==='alpine') {
+      expect(groundCover(r,...p,'summer')[0]).toBe(0);
+      expect(groundCover(r,...p,'winter')[0]).toBeGreaterThan(.7);
+    }
   }
   expect(Object.keys(vegetation).sort()).toEqual(Object.keys(habitats).sort());
   for (const v of Object.values(vegetation)) {
@@ -44,7 +50,12 @@ test('生態查表與地形、季風同源，格點取整誤差不超過半個�
   for (const [x,y] of Object.values(sites)) {
     const a = Math.round(x/16)*16, b = Math.round(y/16)*16;
     expect(Math.abs(habitatElevation(a,b)-field.elevation(a,b))).toBeLessThanOrEqual(35);
-    expect(Math.abs(annualRain(a,b)-climate(field,a,b).rain)).toBeLessThanOrEqual(17.5);
+    const measured=climate(field,a,b), sampled=weatherTerrain(a,b);
+    expect(Math.abs(annualRain(a,b)-measured.rain)).toBeLessThanOrEqual(17.5);
+    for (const k of ['west','sea'] as const)
+      expect(Math.abs(sampled[k]-measured[k])).toBeLessThanOrEqual(.015001);
+    expect(sampled.basin).toBeWithin(0,1);
+    expect(sampled.inlandKm).toBeGreaterThanOrEqual(0);
   }
 });
 
@@ -405,4 +416,17 @@ test('四處古地景都可由路肩走近，沒有搶走原本的任務，調�
       expect(html).toContain(name);
     }
   }finally{r.retreat(before);}
+});
+
+test('冬季山路有積雪，夏天低地只在故事指定範圍內覆雪',()=>{
+  for(const z of [1680,2030]){
+    expect(snowCover(575,425,z,'winter')).toBe(1);
+    expect(snowCover(575,425,z,'summer')).toBe(0);
+  }
+  expect(snowCover(575,425,799,'winter')).toBe(0);
+  for(const w of [0,.3,1]){
+    const mix=groundCover(r,600,800,'summer',w);
+    expect(mix[0]).toBeCloseTo(w);
+    expect(mix.reduce((a,b)=>a+b,0)).toBeCloseTo(1);
+  }
 });

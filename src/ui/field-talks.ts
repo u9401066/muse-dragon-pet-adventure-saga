@@ -1,3 +1,4 @@
+import wetSand from '../../assets/nature074/plates/tide-sand.webp';
 import { fieldIds, fieldTalks, type FieldTopic } from '../content/field-talks.ts';
 import { habitatAt } from '../engine/landform/ecology.ts';
 import { saddle } from '../engine/landform/south.ts';
@@ -22,6 +23,8 @@ import salt from '../../assets/map/wheel055/salt1.webp';
 import cleft from '../../assets/map/roads074/posts/cleft-sign.webp';
 
 export const fieldArt: Record<FieldTopic, string> = {
+  marsh:pictures['spike-rush']!, mudflat:pictures.fiddler!, silt:wetSand,
+  badland:bare, dune:pictures['screw-pine']!, scrub:tree, alpine:high,
   north, south, school:arena, pass:gap, frost:tree, stream:pictures['blue-magpie']!, shore:salt, pasture:high, dry:bare, cleft,
   sea:pictures['humpback-dolphin']!, grove:pictures['tree-fern']!, cloud:pictures.mikado!,
   ravine:dipper, fir:pictures.fir!, meadow:pictures['leopard-cat']!,

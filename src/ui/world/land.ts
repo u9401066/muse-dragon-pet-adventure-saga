@@ -1,3 +1,4 @@
+import { sedimentTile, soilBrush } from './substrate.ts';
 import { schoolRuns } from '../../engine/landform/school-wash.ts';
 import { giants, trailClearing, clearOfTrees } from './exploration.ts';
 import { sun } from '../../../assets/map/daylight/sun.ts';
@@ -11,8 +12,8 @@ import { animalArt, animalAt, animalBand, roadsideAnimals, nearMarker } from './
 import { hillshade, escarpment, uphill, shelf, cleftRim } from './range.ts';
 import { cleftEnds, northLookout, school, schoolGate } from '../../engine/landform/school.ts';
 import { byDitch, fieldCorner } from './field-corner.ts';
-import { habitatElevation } from '../../engine/landform/ecology.ts';
-import { canopy, crownHeight, groundCover, vegetationAt } from './vegetation.ts';
+import { habitatElevation, sedimentAt } from '../../engine/landform/ecology.ts';
+import { canopy, crownHeight, groundCover, snowCover, vegetationAt } from './vegetation.ts';
 import { raft } from '../../engine/landform/cape-journey.ts';
 import { reefs } from '../../engine/landform/reefs.ts';
 import { paintIsland } from './island.ts';
@@ -40,7 +41,7 @@ import { halo, spaced } from '../../../assets/maps/turns/planting.ts';
 import { cultivated, plotsAt, terraces } from '../../../assets/maps/route-land/fields.ts';
 import { slopes, footing } from '../../../assets/maps/grounding/soil.ts';
 import { court, jetty, type Entrance } from '../../../assets/maps/station-fit/court.ts';
-import { HALF, sample, SCALE, type Lines, type Pt, type Realm } from '../../engine/realm.ts';
+import { HALF, sample, SCALE, Lines, type Pt, type Realm } from '../../engine/realm.ts';
 
 import { LOOK, type Look } from './land-art.ts';
 
@@ -152,7 +153,7 @@ export class Ground {
         const look = vegetationAt(this.realm,x/S,y/S);
         if (!look.trees.length || inCreek(x/S,y/S,1.2)) continue;
         if (this.realm.ground(x/S,y/S)==='^') continue;
-        const z=habitatElevation(x/S,y/S), key=canopy(look,z,t(3),t(7));
+        const z=habitatElevation(x/S,y/S), key=canopy(look,z,t(3),t(7),snowCover(x/S,y/S,z,sun.term));
         put(key, x, y, /rock|basalt|crag/.test(key) ? 72 + t(4) * 64 : crownHeight(key,z,110+t(4)*115), side < 0);
       }
     }
@@ -174,7 +175,7 @@ export class Ground {
       if ((g !== '.' && g !== 't') || !this.open(u, v, 0.8)) return;
       const verge = this.realm.verge(u, v, 3), look = vegetationAt(this.realm,u,v);
       if (!look.trees.length) return;
-      const z=habitatElevation(u,v),key=canopy(look,z,t(8),t(7)),stone=/rock|basalt|crag/.test(key);
+      const z=habitatElevation(u,v),key=canopy(look,z,t(8),t(7),snowCover(u,v,z,sun.term)),stone=/rock|basalt|crag/.test(key);
       const tall=stone?56+t(9)*74:crownHeight(key,z,132+t(9)*112);
       if (stone && (uphill(this.realm,u,v) || t(12)<.54)) return;
       if (verge < 0.45 + (tall / S) * 0.22 || t(3) > look.dense * (0.36 + this.belt(x, y)) || !this.realm.dryLand(u, v, 0.55)) return;
@@ -304,8 +305,9 @@ export class Ground {
     const line = (p: Path2D, color: string | CanvasPattern, width: number) => { g.lineWidth = width; g.strokeStyle = color; g.stroke(p); };
 
     // ── 地面：先抓一張 64 像素一格的地貌分布，放大後當作柔邊的遮罩 ──
+    const term=sun.term;
     const N = 10, step = TILE / 8, near: number[][] = [];
-    for (let b = 0; b < N; b++) for (let a = 0; a < N; a++) near.push(groundCover(realm,(X + (a - 0.5) * step) / S, (Y + (b - 0.5) * step) / S));
+    for (let b = 0; b < N; b++) for (let a = 0; a < N; a++) near.push(groundCover(realm,(X + (a - 0.5) * step) / S, (Y + (b - 0.5) * step) / S,term));
     const spread = (paint: (w: number[], k: number) => readonly [number, number, number, number]) => {
       this.mask.width = this.mask.height = N; const m = this.mask.getContext('2d')!, d = m.createImageData(N, N);
       near.forEach((w, k) => { const c = paint(w, k); d.data.set([c[0], c[1], c[2], c[3] * 255], k * 4); }); m.putImageData(d, 0, 0);
@@ -321,6 +323,15 @@ export class Ground {
     }
     spread((w) => { const a = w.reduce((s, n, k) => s + n * LOOK[k]!.tint[3], 0), c = [0, 1, 2].map((q) => w.reduce((s, n, k) => s + n * LOOK[k]!.tint[q]! * LOOK[k]!.tint[3], 0) / (a || 1)); return [c[0]!, c[1]!, c[2]!, a]; });
     place(g);
+    // 去雪後露出的岩層與高山草坡，沿用同一張柔邊遮罩。
+    if(Y<650*S) {
+      spread((w,k)=>{
+        const z=habitatElevation((X+(k%N-.5)*step)/S,(Y+(floor(k/N)-.5)*step)/S);
+        const stone=min(1,max(0,(z-3250)/750));
+        return [166-32*stone,150-28*stone,88+30*stone,(1-w[0]!)*.78*min(1,max(0,(z-2950)/550))];
+      });
+      place(g);
+    }
     if (background) this.submit(el);
     yield;
     // 大片暈染的圓心可能在隔壁地磚。沿用同一格的地貌色，不能夾到這邊的邊界。
@@ -331,7 +342,7 @@ export class Ground {
       const key=b*64+a;
       let mix=outer.get(key);
       if(!mix) {
-        mix=groundCover(realm,(X+(a-.5)*step)/S,(Y+(b-.5)*step)/S);
+        mix=groundCover(realm,(X+(a-.5)*step)/S,(Y+(b-.5)*step)/S,term);
         outer.set(key,mix);
       }
       return mix;
@@ -349,7 +360,9 @@ export class Ground {
 
     if (nearRoute(realm, X, Y, TILE, 164)) this.grid(X, Y, 134, 164, (x, y) => hill(realm, x, y, lookAt(x, y, .5), wash));
     const fields = plotsAt(realm, X, Y, TILE);
-    const term=sun.term;
+    if(sedimentTile(X,Y,TILE)) {
+      this.grid(X,Y,47,110,soilBrush(g,realm,term,wash,stamp));
+    }
     terraces(g, this.layer, fields, this.art,term);
     fieldCorner(g, this.layer, this.art, X, Y, TILE,term);
     const yards=hinterland(realm,X,Y,TILE);
@@ -361,7 +374,7 @@ export class Ground {
     if(near.some(w=>w[0]!>.76)){
       const h=this.layer.getContext('2d')!;
       h.save();h.resetTransform();h.clearRect(0,0,full,full);h.translate(PAD-X,PAD-Y);
-      spread((_,k)=>[0,0,0,min(1,max(0,(habitatElevation((X+(k%N-.5)*step)/S,(Y+(floor(k/N)-.5)*step)/S)-2600)/400))]);
+      spread(w=>[0,0,0,w[0]!]);
       h.globalCompositeOperation='source-over';place(h);
       h.globalCompositeOperation='source-in';
       h.fillStyle=texture('ground-snow','#e1e6ed');h.fillRect(x0,y0,full,full);h.restore();
@@ -369,8 +382,8 @@ export class Ground {
     }
     if(near.some(w=>w[0]!>.76)) this.grid(X,Y,54,100,(x,y,t)=>{
       const u=x/S,v=y/S, z=habitatElevation(u,v);
-      if(z<2640)return;
-      const strength=min(1,(z-2640)/300);
+      const strength=snowCover(u,v,z,term);
+      if(!strength)return;
       const w=18+30*t(5);
       wash(x,y+2,w,16,'#667890',.22*strength);
       wash(x,y-3,w,15,'#fafbfe',.42*strength);
@@ -459,8 +472,13 @@ export class Ground {
       });
     }
     yield;
-    const dry = strokes(realm.dry, X, Y, 160);
-    line(dry, '#6a4f2a38', 190); line(dry, '#d8c08a66', 168); line(dry, '#a58a5a5c', 104); line(dry, '#7f673f30', 46);
+    // 沿故道疊柔邊沙洲，使用全線步數取樣，接縫兩側長出同一片泥灘。
+    if(realm.dry.near(cx,cy,12))this.along(realm.dry,X,Y,22,(x,y,n,angle)=>{
+      const phase=Math.sin(n*.19),w=69+19*phase+9*Math.cos(n*.07);
+      const offset=21*Math.sin(n*.29);
+      wash(x,y,w,w,'#c4a470',.38);
+      wash(x-Math.sin(angle)*offset,y+Math.cos(angle)*offset,w*.53,w*.49,'#725137',.43);
+    });
     const lakeGrain = () => this.grid(X, Y, 91, 175, (x, y, t) => wash(x, y, 107 + t(3) * 65, 47, t(4) > 0.45 ? '#15384e' : '#8fd0c0', 0.3));
     // 水面外緣含淺灘，保留橋台、河岸和碰撞範圍。主槽依河段的估計寬度調整。
     const creek=channels.near(cx,cy,10);
@@ -601,9 +619,9 @@ export class Ground {
         mask.addPath(deck,new DOMMatrix().translate(b.x,b.y).rotate(b.angle*180/PI));
         g.clip(mask,'evenodd');
       }
-      const road = strokes(realm.roads, X, Y, 110), trail = strokes(realm.trails, X, Y, 110), wide = HALF.road * S * 2, thin = HALF.trail * S * 2, soil = texture('ground-dirt', '#c39a6d'), lanes = [[road, wide], [trail, thin]] as const;
+      const lane = this.roadInk(), road = strokes(lane, X, Y, 150), trail = strokes(realm.trails, X, Y, 110), wide = HALF.road * S * 2, thin = HALF.trail * S * 2, soil = texture('ground-dirt', '#c39a6d'), lanes = [[road, wide], [trail, thin]] as const;
       const verge = shoulders(g, realm, lookAt, soil, wash);
-      this.along(realm.roads, X, Y, 10, verge.collect);
+      this.along(lane, X, Y, 10, verge.collect);
       verge.lay();
       for (const extra of [24, 14, 6]) line(trail, here.edge + '1c', thin + extra);
       for (const [p, w] of lanes) line(p, soil, w);
@@ -634,8 +652,16 @@ export class Ground {
     if (!wet || coast) {
       // ground 已排除離路緣不到 0.12 的點，草地所需的 0.1 不必再次搜尋整片道路。
       const clear = (x: number, y: number) => { if (cultivated(fields, x, y)) return false; const c = realm.ground(x / S, y / S); return (c === '.' || c === 't') && !(coast && realm.coast.near(x / S, y / S, 0.5)); };
+      const mud=sedimentTile(X,Y,TILE);
       this.grid(X, Y, 26, 42, (x, y, t) => {
-        const l = lookAt(x, y, t(9)); if (t(3) > 0.62 * l.lush || habitatElevation(x/S,y/S)>=3000 || !clear(x, y)) return;
+        const l = lookAt(x, y, t(9)); if (t(3) > 0.62 * l.lush || !clear(x, y)) return;
+        const u=x/S,v=y/S,z=habitatElevation(u,v);
+        if(z>=4000 || (snowCover(u,v,z,term)>t(11)))return;
+        if(z>3150 && t(12)<.65)return;
+        if(mud && z<280){
+          const soil=sedimentAt(realm,u,v,z);
+          if(soil && soil!=='marsh' && t(12)<.89)return;
+        }
         const a = t(4) * 8 + 3; g.strokeStyle = t(5) > 0.52 ? l.dust + '62' : l.edge + '4b'; g.lineWidth = 0.9; g.beginPath();
         for (let k = 0; k < 4; k++) { const u = x + k * 1.5, lean = (t(13) - .5) * 9 + (l === LOOK[2] ? 6 : 0);
           g.moveTo(u, y); g.quadraticCurveTo(u + lean * .24, y - a * .53, u + lean + k * 2 - 3, y - a * (.42 + .64*t(6 + k))); }
@@ -652,6 +678,24 @@ export class Ground {
     // 白蝕：地面慢慢退成沒有畫過的紙
     this.grid(X, Y, 40, 90, (x, y, t) => { const f = realm.fade(x / S, y / S); if (f > 0.02) wash(x, y, 70 + t(3) * 24, 58 + t(4) * 18, '#fdf8e8', min(0.96, f * 0.95)); });
     return el;
+  }
+
+  private ink?:Lines;
+  private roadInk() {
+    // 泥岩坡折角只修路面和車轍。圓弧留在原路寬內，兩端與實際行走線相切。
+    if(!this.ink)this.ink=new Lines(this.realm.roads.lines.map(path=>{
+      const i=path.findIndex(([x,y])=>abs(x-950.509)<.01 && abs(y-1189.584)<.01);
+      if(i<2 || i+2>=path.length)return path;
+      const [c,d]=path[i]!, [x0,y0]=path[i-2]!, [x1,y1]=path[i+2]!;
+      const a=c+.8*(x0-c), b=d+.8*(y0-d), e=c+.8*(x1-c), f=d+.8*(y1-d);
+      const bend:Pt[]=[];
+      for(let k=1;k<10;k++){
+        const t=k/10,u=1-t;
+        bend.push([a*u*u+2*c*u*t+e*t*t,b*u*u+2*d*u*t+f*t*t]);
+      }
+      return [...path.slice(0,i-1),...bend,...path.slice(i+2)];
+    }));
+    return this.ink;
   }
 
   /** 沿著附近的折線每隔幾像素走一步；n 是全線的編號，換一塊也不會變 */

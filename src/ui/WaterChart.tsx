@@ -1,5 +1,4 @@
 import { alpineLake, spill, tarnCenter } from '../engine/landform/alpine.ts';
-import { nameBasins, type RiverLabel } from "./river-names.ts";
 import { memo } from 'react';
 import { Lines, type Hit, type Pt } from '../engine/realm.ts';
 import { channelAt, courseNames, courses, surveyStreams, waterPaths } from '../engine/landform/hydrograph.ts';
@@ -143,8 +142,6 @@ function prepare() {
   const r=realm(), lines=inferredStreams();
   const paths=tributaries(lines);
   const formal=[...courses(r).map((path,i)=>({name:courseNames[i]!,path})),...brooks,...surveyStreams];
-  const north=new Set(lines.filter(row=>row.sink===6 && row.area>=500 && northStations.near(...row.path.at(-1)!,4)));
-  const labels=nameBasins(lines,north,formal.map(s=>s.name));
   const visible:Pt[][]=[], records:typeof lines=[];
   const strokes=['','',''];
   for(const [i,row] of lines.entries()){
@@ -163,7 +160,7 @@ function prepare() {
     finish();
   }
   const index=new Lines(visible);
-  return {step:r.mistStep,strokes,records,formal,labels,lines:index,courses:waterPaths(r)};
+  return {step:r.mistStep,strokes,records,formal,lines:index,courses:waterPaths(r)};
 }
 
 // 只在白霧範圍改變時重建水文線。進出城鎮時可沿用同一份。
@@ -185,7 +182,7 @@ export function readWater(at:Pt):{at:Pt;note?:string;name?:string}|undefined {
   const mouth=mouths.find(p=>Math.hypot(p.at[0]-at[0],p.at[1]-at[1])<.5);
   if(mouth && !r.fade(...mouth.at)) return mouth;
   const main=channelAt(r,at), near=local.near(...at,3);
-  const {lines,records,labels}=chart(), test=lines.near(...at,3);
+  const {lines,records}=chart(), test=lines.near(...at,3);
   // 測線畫在格網上方，落在筆畫內（半寬 1.3 格）時先讀測線，筆畫外仍能點鄰谷。
   if(near && !r.fade(...near.at) && (!test || near.d<=1.3 || near.d<=test.d+.6) && (!main || near.d<Math.hypot(main.at[0]-at[0],main.at[1]-at[1])))
     return {at:near.at,name:surveyStreams[near.line]!.name,note:surveyStreams[near.line]!.name+'　沿著箭頭找找水往哪裡流。'};
@@ -193,11 +190,8 @@ export function readWater(at:Pt):{at:Pt;note?:string;name?:string}|undefined {
   if(!test)return;
   const row=records[test.line]!;
   const dest=courseNames[row.sink] ?? (row.sink===5 ? '鏡湖' : '海洋');
-  const label=labels.get(row)!;
-  const name=label.mouth && r.fade(...label.mouth)?undefined:label.name;
-  const title=name?name+(label.kind==="沿海暫名"?"（暫名）":"")+"　":"";
-  const note=title+'推估流向'+dest+'，這段末端集水約 '+Math.round(row.area)+' 平方公里，年平均流量每秒約 '+row.flow.toFixed(1)+' 立方公尺。';
-  return {at:test.at,note,...(name && {name})};
+  const north=row.sink===6 && row.area>=500 && northStations.near(...row.path.at(-1)!,4);
+  return {at:test.at,note:(north?'北海谷　':'')+'推估流向'+dest+'。'};
 }
 
 export const WaterChart=memo(function WaterChart(){
@@ -216,29 +210,23 @@ export const WaterChart=memo(function WaterChart(){
   </svg>;
 });
 
-export type RiverEntry=RiverLabel & {at:Pt;destination?:string};
-// 名冊只收錄圖上能點到的河段。優先靠近下游、集水較大的河段，避開匯口共點。
+export type RiverEntry={name:string;at:Pt};
+// 只收正式河道，從中段往兩端找一個能點回同一條河的位置。
 let directory:{step:number;rows:RiverEntry[]}|undefined;
 export function riverDirectory(){
-  if(directory?.step===realm().mistStep)return directory.rows;
-  const r=realm(), {formal,lines,records,labels}=chart();
-  const result=new Map<string,RiverEntry>();
-  function add(label:RiverLabel,path:readonly Pt[],destination?:string){
-    if(result.has(label.name)||r.fade(...(label.mouth??path.at(-1)!)))return;
+  const r=realm();
+  if(directory?.step===r.mistStep)return directory.rows;
+  const rows:RiverEntry[]=[];
+  for(const {name,path} of chart().formal){
+    if(r.fade(...path.at(-1)!))continue;
     for(let j=0;j<path.length;j++){
       const at=path[Math.floor(path.length/2)+(j%2?-1:1)*Math.ceil(j/2)]!;
-      if(at && readWater(at)?.name===label.name){
-        result.set(label.name,{...label,at,...(destination && {destination})});
-        return;
+      if(at && readWater(at)?.name===name){
+        rows.push({name,at});
+        break;
       }
     }
   }
-  for(const {name,path} of formal)add({name,kind:'已標河道'},path);
-  const order=records.map((_,i)=>i).sort((i,j)=>records[j]!.area-records[i]!.area);
-  for(const i of order){
-    const row=records[i]!;
-    add(labels.get(row)!,lines.lines[i]!,courseNames[row.sink]??(row.sink===5?'鏡湖':'海洋'));
-  }
-  directory={step:r.mistStep,rows:[...result.values()]};
-  return directory.rows;
+  directory={step:r.mistStep,rows};
+  return rows;
 }

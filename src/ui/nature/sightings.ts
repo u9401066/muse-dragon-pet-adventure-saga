@@ -9,12 +9,12 @@ export const animals = {
   dipper: '河烏', kingfisher: '翠鳥', 'night-heron': '黑冠麻鷺', 'leopard-cat': '石虎',
 };
 export type Animal = keyof typeof animals;
-// 另四種鳥的王國俗名等劇本定稿，暫時用外觀稱呼。圖鑑正文再說明臺灣名稱。
-const local:Partial<Record<Animal,string>> = {
+// 初見與夥伴都用王國俗名，圖鑑內頁再對照臺灣名稱。
+const local:Record<Animal,string> = {
   muntjac:'小吠鹿', mikado:'霧王雉', 'leopard-cat':'林邊貓', 'night-heron':'木頭爵士',
+  magpie:'長尾一家', egret:'白鷺', dipper:'蹲蹲鳥', kingfisher:'藍箭鳥',
 };
-const sketch = {magpie:'長尾巴的藍鳥', egret:'白色的長腿鳥', dipper:'溪邊的褐色小鳥', kingfisher:'藍背橘肚的小鳥'};
-export const animalName = (key:Animal) => local[key] ?? (key in sketch ? sketch[key as keyof typeof sketch] : animals[key]);
+export const animalName = (key:Animal) => local[key];
 export type Sighting = { key: Animal; season: Term; part: Part; at: [number, number] };
 
 const known = (key: string): key is Animal => Object.hasOwn(animals, key);

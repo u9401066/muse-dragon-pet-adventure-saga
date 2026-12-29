@@ -17,8 +17,6 @@ export class Sun {
   /** 最近一次算出的鐘點，右上角的小天空照這個畫 */
   now: number = hours.dawn;
   private elapsed = 0;
-  /** 由劇情指定當地天候。離開範圍恢復原有流域設定。 */
-  weather?: 'rain' | 'dry' | 'still';
   private startDay = 0;
   /** 從開書當天的存檔日期起算，過一次遊戲午夜才換日。 */
   get day() {
@@ -30,7 +28,6 @@ export class Sun {
     // daily.date 是臺北日曆的年月日。只轉日序，避免瀏覽器所在時區偏移一天。
     const start=date ? Date.parse(date+'T00:00:00Z') : NaN;
     this.startDay=Number.isFinite(start)?Math.floor(start/86_400_000):0;
-    delete this.weather;
     this.elapsed=0;
     this.reduced=reduced;
     this.step(0,false,true);

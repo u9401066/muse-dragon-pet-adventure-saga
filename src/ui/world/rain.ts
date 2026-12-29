@@ -1,6 +1,6 @@
 import type Phaser from 'phaser';
 import type { Freshet, PaintCurrent } from '../../../assets/map/kingdom048/current.ts';
-import { storyRain, type Water, type Weather } from '../../../assets/map/kingdom048/runoff.ts';
+import { type Water, type Weather } from '../../../assets/map/kingdom048/runoff.ts';
 import { sample, SCALE } from '../../engine/realm.ts';
 
 type Ink = Phaser.GameObjects.Graphics;
@@ -19,7 +19,6 @@ export class RiverLayer implements Freshet {
 
   get water() { return this.local; }
   get rain() {
-    if(this.clock.weather) return this.clock.weather==='rain' ? storyRain : 0;
     return (this.local?.rain ?? 0)*Math.min(1,(9*SCALE-this.distance)/(4*SCALE));
   }
 

@@ -130,12 +130,15 @@ test('存檔：舊的打得開，預設適中；伺服器只收認得的片段',
 
 test('野外只說當地見聞，北哨、南哨、草場、山口各有配圖。聽完才進手札，讀檔不重播', () => {
   const r = realm();
-  expect(fieldIds.size).toBe(16);
+  const mist=r.mistStep;
+  r.retreat(4);
+  expect(fieldIds.size).toBe(23);
   for (const key of fieldIds.values()) expect(fieldArt[key], key).toBeTruthy();
   const saved = defaultSave();
   const fieldSites = [
     ['north', [761, 1086]], ['south', [766.8, 1126]], ['school', [770, 1094]], ['pass', [405, 1144]],
-    ['cleft', [744.4, 1068.4]], ['frost', [500, 330]], ['ravine', [550, 330]], ['meadow', [764, 1094]],
+    ['cleft', [744.4, 1068.4]], ['frost', [500, 350]], ['scrub',[500,330]], ['alpine',[505,350]],
+    ['marsh',[264.9,1180.04]], ['silt',[868,950]], ['mudflat',[1044,1040]], ['badland',[950,1190]], ['dune',[563,1134]], ['ravine', [550, 330]], ['meadow', [764, 1094]],
     ['stream', [399, 1144]], ['cloud', [411, 1151]], ['grove', [399, 1144]], ['pasture', [614.5, 462.8]],
     ['fir', [566.03, 306.94]], ['shore', [590.07, 1115.98]], ['sea', [592.15, 1123.35]], ['dry', [483.04, 545.83]],
   ] as const;
@@ -151,6 +154,7 @@ test('野外只說當地見聞，北哨、南哨、草場、山口各有配圖�
     expect(heardInField(p)).toEqual([said]);
     expect(nextInField(file, r, p, [...spot],visible[key]??[])).toBeNull();
   }
+  r.retreat(mist);
 });
 
 test('動物要實際入鏡才會說話，沿溪不數藍鵲，夜裡等林邊貓出現才說耳朵的白斑',()=>{

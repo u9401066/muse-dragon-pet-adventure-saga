@@ -1,3 +1,7 @@
+import { lowestSnow } from './vegetation.ts';
+import { seasonalCrown } from './rain-tree.ts';
+import { sedimentTile } from './substrate.ts';
+import { habitatElevation } from '../../engine/landform/ecology.ts';
 import { traces } from './old-shores.ts';
 import { giants, guideStones, fieldAt } from './exploration.ts';
 import cairn from '../../../assets/map/prop-cairn.webp';
@@ -127,6 +131,7 @@ export class Country {
   private sight: Sight;
   private ground: Ground;
   private term=sun.term;
+  private seasonalTrees = new Set<string>();
   private stale = new Set<string>();
   private bare = new Map<string,Set<string>>();
   private sparse = new Map<string,Set<string>>();
@@ -137,7 +142,7 @@ export class Country {
   private area?: number;
   private lastView?: { x: number; y: number };
   private resumeTile = () => this.draft.resume();
-  private groves = new Map<string, { images:Image[]; release:(()=>void)[] }>();
+  private groves = new Map<string, { rainTree:boolean; images:Image[]; release:(()=>void)[] }>();
   private span = 0;
   private wanted = new Set<Fixture>();
   readonly paths: TownPaths;
@@ -348,13 +353,20 @@ export class Country {
     const used = new Set<string>(), release:(()=>void)[]=[];
     const missing = new Set<string>();
     const texture = (sprite:string) => {
-      const id = `land-${sprite}`;
+      const season=sprite==="rain-tree" && sun.term && sun.term!=="first" ? sun.term : undefined;
+      if(season==='winter' && !this.art['rain-tree-winter']) {
+        missing.add('rain-tree-winter');
+        landArt.winterTree();
+      }
+      const winter=season==='winter' && this.art['rain-tree-winter'];
+      const id = `land-${sprite}`+(season && (season!=="winter" || winter)?"-"+season:"");
       // 以一片林地為單位借圖。同種樹只記一次，跨磚共用直到最後一塊退場。
       if (!used.has(id)) {
         if (!scene.textures.exists(id)) {
-          const img = this.art[sprite];
+          const img = winter || this.art[sprite];
           if (!img?.naturalWidth) { missing.add(sprite); return; }
-          scene.textures.addImage(id,img);
+          if(season && season!=="winter")fixedCanvas(scene.textures,id,seasonalCrown(img,season));
+          else scene.textures.addImage(id,img);
           this.own(id,true);
         }
         const leave = this.local.use(id);
@@ -405,13 +417,14 @@ export class Country {
     });
     this.uproot(key);
     if(missing.size) this.sparse.set(key,missing);
-    this.groves.set(key, {images:growth.filter((g):g is Image=>!!g).concat(shades),release});
+    this.groves.set(key, {rainTree:[...used].some(id=>id.startsWith("land-rain-tree")),images:growth.filter((g):g is Image=>!!g).concat(shades),release});
   };
   private uproot(key:string) {
     const trees=this.groves.get(key);
     if (!trees) return;
     trees.images.forEach(g => g.destroy());
     for (const leave of trees.release) leave();
+    this.seasonalTrees.delete(key);
     this.groves.delete(key);
     this.sparse.delete(key);
   }
@@ -424,14 +437,24 @@ export class Country {
   }
   /** 鏡頭看得到的先畫；外圈一次只補一塊，走路才不會頓 */
   stream(x: number, y: number, w: number, h: number): void {
-    // 主線跨季時只重畫有作物的地磚。先留舊畫面，等分幀完成後再換上新的一張。
+    // 換季只重畫農地、高山和低地沉積帶。先留舊畫面，等分幀完成後再換上新的一張。
     if(this.term!==sun.term) {
       this.term=sun.term;
       this.draft.keep([]);
       this.ground.finishEntry();
+      this.layout.clear();
+      // 舊樹保留到新圖就緒，沿用每幀的林地預算。
+      const mountain=(key:string)=>{
+        const [i,j]=key.split('/').map(Number) as [number,number];
+        for(let y=-2;y<=TILE/S+4;y+=4)for(let x=-2;x<=TILE/S+4;x+=4)
+          if(habitatElevation(i*TILE/S+x,j*TILE/S+y)>=lowestSnow)return true;
+        return false;
+      };
+      for(const [key,grove] of this.groves) if(grove.rainTree || mountain(key)) this.seasonalTrees.add(key);
       for (const key of this.tiles.keys()) {
         const [i,j]=key.split('/').map(Number) as [number,number];
-        if (seasonalTile(this.realm,i*TILE,j*TILE,TILE)) this.stale.add(key);
+        if (mountain(key) || seasonalTile(this.realm,i*TILE,j*TILE,TILE) ||
+          sedimentTile(i*TILE,j*TILE,TILE)) this.stale.add(key);
       }
     }
     const next = district(x/S,y/S);
@@ -455,7 +478,7 @@ export class Country {
     this.lastView = { x, y };
     for(const k of this.stale) if(plan.keep(k)) plan.queue.push(k);
     this.edge.plan(
-      canopy(box, this.span, TILE, 96).filter(k => !this.groves.has(k) || landArt.recovered(this.sparse.get(k))),
+      canopy(box, this.span, TILE, 96).filter(k => !this.groves.has(k) || this.seasonalTrees.has(k) || landArt.recovered(this.sparse.get(k))),
       this.draft.keep(plan.queue, plan.buffer),
     );
     for (const k of this.tiles.keys()) if (!plan.keep(k)) this.drop(k);

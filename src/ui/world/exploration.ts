@@ -64,7 +64,16 @@ export function fieldAt(r:Realm,x:number,y:number,strips:ReturnType<typeof tidal
   for(const {id,at:[a,b]} of traces)if(Math.hypot(a-x,b-y)<2.25 && !r.fade(a,b))return id;
   const clue=forestClue(x,y);
   if(clue)return clue;
-  if(g==='=')return;
+  if(g==='='){
+    // 走在橋面才從路上觀察，保留一般大道的任務與帶路按鈕。
+    if(!r.bridges.some(({at})=>Math.abs(at[0]-x)<1.5&&Math.abs(at[1]-y)<1.5))return;
+    for(const bar of shoals(r).sites)if(bar.bridge!==undefined){
+      const [a,b]=r.bridges[bar.bridge]!.at;
+      if(Math.hypot(x-a,y-b)<1.5 && Math.hypot(x-bar.x,y-bar.y)<4.5 && !r.fade(bar.x,bar.y))
+        return bar.sand?'field-silt':'field-gravel';
+    }
+    return;
+  }
   const farm=farmAt(r,x,y,sun.term);
   if (farm) return farm.id;
   if (strips.length) {

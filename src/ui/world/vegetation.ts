@@ -1,3 +1,4 @@
+import type { Term } from '../../../assets/map/daylight/calendar.ts';
 import { habitatAt, habitatElevation, type Habitat } from '../../engine/landform/ecology.ts';
 import type { Realm } from '../../engine/realm.ts';
 
@@ -11,6 +12,13 @@ export const vegetation = {
   shore: stand(.19,.43,['basalt','crag'],['reed','lily',...rock]),
   stream: stand(.39,1,['rain-tree'],['reed','fern','lily','reed','rock-a'],['night-heron']),
   ravine: stand(.34,.6,['cypress','crag'],['fern','reed',...rock]),
+  marsh: stand(.09,1,['rain-tree'],['reed','reed','reed','lily','fern'],['night-heron']),
+  silt: stand(0,.35,[],['reed','reed',...rock]),
+  mudflat: stand(0,.12,[],['reed','rock-b']),
+  badland: stand(.21,.08,['crag','rock-b'],rock),
+  dune: stand(0,.28,[],['reed','reed','rock-a']),
+  scrub: stand(.62,.47,['juniper','juniper','crag'],rock),
+  alpine: stand(.21,.18,['rock-a','rock-b','crag'],rock),
   frost: stand(.30,0,['snow-rock','snow-rock','crag'],rock),
   fir: stand(.57,.35,['fir','fir','fir','crag'],[...rock,'reed']),
   cloud: stand(.85,.95,['camphor','cypress','fern-tree'],['tea','fern','fern','rock-a']),
@@ -24,15 +32,22 @@ export function vegetationAt(r:Realm, x:number, y:number) {
   return vegetation[habitatAt(r,x,y).id];
 }
 
-// 原有雪嶺以城鎮距離混色，會把海邊染成白色，反而在高峰露出草地。
-// 保留冷地的積雪感，沿高度漸變。只調地表繪製，不改行走或任務的區域判定。
-export function groundCover(r:Realm, x:number, y:number) {
+// 林線按山稜遮蔽與水分決定。積雪另依季節和坡向漸變，夏天允許高山裸岩露出。
+export const lowestSnow = 800;
+export function snowCover(x:number,y:number,z:number,term:Term='first',lying=0){
+  const story=Math.max(0,Math.min(1,lying));
+  if(story===1 || z<(term==='winter'?lowestSnow:2950))return story;
+  const north=habitatElevation(x,y+3)-habitatElevation(x,y-3);
+  const lower={winter:1000,second:3150,summer:4500,first:3750}[term];
+  const start=lower-Math.max(-200,Math.min(200,north*.6));
+  const t=Math.max(0,Math.min(1,(z-start)/(term==='winter'?480:850)));
+  return Math.max(story,t*t*(3-2*t));
+}
+
+export function groundCover(r:Realm, x:number, y:number,term?:Term,lying=0) {
   const mix = r.biomes(x,y);
   const z = habitatElevation(x,y);
-  const snow = Math.max(
-    mix[0]! * Math.min(1, Math.max(0, (z-900)/850)),
-    Math.min(1, Math.max(0, (z-2500)/500)),
-  );
+  const snow = snowCover(x,y,z,term,lying);
   if (snow < mix[0]!) mix[5]! += mix[0]! - snow;
   else if (snow > mix[0]!) {
     const scale = (1-snow)/(1-mix[0]!);
@@ -42,9 +57,9 @@ export function groundCover(r:Realm, x:number, y:number) {
   return mix;
 }
 
-// 保留十一種棲地。林帶邊界隨固定的地點亂數錯開，過坡時兩種樹會混生。
+// 林帶邊界隨固定的地點亂數錯開，過坡時兩種樹會混生。
 // 只在配置地磚時選一次。水岸、草場和背風乾坡都保留原有的低密度。
-export function canopy(stand:ReturnType<typeof vegetationAt>, z:number, roll:number, mix:number) {
+export function canopy(stand:ReturnType<typeof vegetationAt>, z:number, roll:number, mix:number, snow=0) {
   const base=stand.trees[Math.floor(roll*stand.trees.length)]!;
   const level=z+(mix-.5)*340;
   if(stand===vegetation.grove || stand===vegetation.meadow) {
@@ -59,10 +74,15 @@ export function canopy(stand:ReturnType<typeof vegetationAt>, z:number, roll:num
     // 〈哪條路比較近〉的高度題以一千五百公尺為界。混生亂數不能把撞月樹帶下山。
     if(z>=1500)return base==='cypress'?'cypress':'taiwania';
   }
-  if(stand===vegetation.frost || stand===vegetation.fir) {
-    if(level>3300)return 'snow-rock';
-    if(level>=2840)return roll<.63?'juniper':'snow-rock';
-    if(base==='fir' && level>=2520)return 'fir-snow';
+  if(stand===vegetation.frost || stand===vegetation.alpine)
+    return snow>mix?'snow-rock':base==='snow-rock'?'crag':base;
+  if(stand===vegetation.scrub) {
+    if(level<3200 && roll<.14)return snow>mix?'fir-snow':'fir';
+    return base;
+  }
+  if(stand===vegetation.fir) {
+    if(level>=2980 && roll<.3)return 'juniper';
+    if(base==='fir' && snow>mix)return 'fir-snow';
   }
   return base;
 }

@@ -95,8 +95,8 @@ export class TerrainAudio {
     const forest = habitat === 'grove' || habitat === 'cloud' || habitat === 'fir';
     const river = riverNear(r,x,y), falls = stillWater ? 0 : river?.cascade ?? 0;
     const fine = river ? river.stage === 'source' : inCreek(x,y,2.2);
-    const surf = river ? river.stage === 'lower' : habitat === 'sea' || habitat === 'shore';
-    const lake = !river && !fine && (habitat === 'stream' || habitat === 'ravine');
+    const surf = river ? river.stage === 'lower' : habitat === 'sea' || habitat === 'shore' || habitat === 'dune';
+    const lake = !river && !fine && (habitat === 'stream' || habitat === 'ravine' || habitat === 'marsh' || habitat === 'mudflat');
     const near = river ? Math.min(1, (6 - river.d) / 4) : fine ? .8 : 0;
     const rush = Math.min(1, (river?.speed ?? 0) / 4);
     const t = d.ctx.currentTime, gust = 1 + .24 * Math.sin(t * 1.7) + .15 * Math.sin(t * 3.17);
