@@ -35,7 +35,7 @@ test('行囊：沒有話要說的時候，不留一條空格子', () => {
 const css = (f: string) => readFileSync(`${import.meta.dir}/../src/ui/${f}`, 'utf-8');
 /** 打開路砧，選一件，看看寫了什麼 */
 const pick = async (change: (s: SaveData) => void): Promise<{ near: string; page: string }> => {
-  const save = defaultSave(); save.progress.story['ch-g3-millstone'] = { beat: 1, at: null, ending: null, turns: [] }; change(save);
+  const save = defaultSave(); save.progress.story['ch-g3-millstone-wall'] = { beat: 1, at: null, ending: null, turns: [] }; change(save);
   let near = '', page = '';
   await onPage(h(Forge, { save, act: () => { throw Error('只是看'); }, onClose: () => undefined }), async (doc, step) => {
     await step(() => doc.querySelector<HTMLElement>('.item .do button')!.click());
@@ -60,7 +60,7 @@ test('路砧：被上限擋住時，寫的是全身真的會多多少', async ()
   expect(to! - from!).toBe(gain!); expect(gain!).toBeLessThan(written!);
 });
 test('行囊：「穿戴中」「已鑲邊」各自成一塊，窄的手機也不會從字中間折開', async () => {
-  const save = defaultSave(); save.progress.story['ch-g3-millstone'] = { beat: 1, at: null, ending: null, turns: [] };
+  const save = defaultSave(); save.progress.story['ch-g3-millstone-wall'] = { beat: 1, at: null, ending: null, turns: [] };
   save.inventory = [{ item: shield.id, count: 1 }]; save.equipment.shield = shield.id; save.progress.tempered = { [shield.id]: 3 };
   await onPage(h(Bag, { save, act: () => { throw Error('只是看'); }, onLift: () => undefined, onHome: () => undefined, onClose: () => undefined }), async (doc, step) => {
     await step(() => [...doc.querySelectorAll<HTMLElement>('.socket')].find((b) => b.getAttribute('aria-label')?.startsWith('盾，'))!.click());

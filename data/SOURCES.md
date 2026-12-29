@@ -94,7 +94,7 @@
 | 名稱 | 連結 | 內容 | 授權（查證結果） | 用途 |
 |---|---|---|---|---|
 | 縣市學生學習能力檢測（國立臺中教育大學） | https://saaassessment.ntcu.edu.tw/ExamReleases | 106、108–115 年題本，三、五年級共 49 份（國 18、數 18、英 9、自 4）；抽查 3 份為每份 25–30 題，PDF 題本＋xlsx 答案，免登入 | 頁面**未標示授權**，僅有 © 臺中教育大學。著作權法第 9 條第 1 項第 5 款排除「依法令舉行之各類考試試題」，但本檢測是否適用須向主辦單位確認 | 現在：難度與題型基準，不收錄原題。確認後：可考慮收錄 |
-| congcong-school（台灣版） | https://github.com/ismylofe/congcong-school | 台灣版只有三上數學 9 單元 124 題（JSON，四級難度）；三上國語尚未有內容 | **MIT**；README 自述題目全部原創 | **已匯入** `data/questions/math-grade3-congcong.json`：逐題讀過並以程式驗算；難度 4 併入 3；授權全文在 `data/licenses/`。**同 repo 其餘數百檔簡體題庫不可用**：對應大陸教科書，部分依課本 OCR 出題，MIT 不涵蓋教材權利，課綱也不同 |
+| congcong-school（台灣版） | https://github.com/ismylofe/congcong-school | 台灣版只有三上數學 9 單元 124 題（JSON，四級難度）；三上國語尚未有內容 | **MIT**；README 自述題目全部原創 | **已匯入** `data/questions/math-grade3-congcong.json`：逐題讀過並以程式驗算；難度 4 併入 3；授權全文在 `data/licenses/`，打包時收進網站的 `licenses.txt`。**同 repo 其餘數百檔簡體題庫不可用**：對應大陸教科書，部分依課本 OCR 出題，MIT 不涵蓋教材權利，課綱也不同 |
 | classroom-hub | https://github.com/chrisyeh891216-ui/classroom-hub | 1–6 年級國英數社自 2,617 題，JSON，附 108 課綱代碼，無解析 | **未標示**；程式註解自述「自原創」，提交紀錄為與 Claude 協作產生。五年級約 198 題出自「1F library」，原始來源不明且無法逐題辨識 | **主人 2026-12-24 指示使用**；**已匯入**三、五年級 891 題（`data/questions/*-hub.json`）：不看原答案重新解題，894 題答案全部一致，補寫解析後上架；二、四、六年級待輪到該區時匯入。作者若有異議即下架 |
 | taiwan-exam-bank | https://github.com/sancola1219-collab/taiwan-exam-bank | 國小三至六年級國英數社自 624 題、國一 7 科 216 題，JSON，**每題附詳解** | **未標示**；README 自述教師原創，規範明文禁止抄襲試題與課文 | **主人 2026-12-24 同意使用，已匯入** 526 題（`data/questions/*-teb.json`）：先不看答案獨立作答，528 題全部一致，再逐題校對解析；修訂 60 題，2 題保留未收 |
 | 國教院數學素養試題（第一期，2020） | https://www.naer.edu.tw/upload/1/10/doc/2687/數學-「素養導向試題研發人才培訓計畫（第一期）」數學科試題研發成果.pdf | 約 38 個生活情境題組，多數為五年級，附評分說明；PDF、多為非選擇題 | 文件內載明 **CC 姓名標示-非商業性-相同方式分享**（優先於官網的資料開放宣告） | 本遊戲免費時可改寫為五年級情境題；須獨立檔案、標示出處、同授權釋出 |
@@ -133,7 +133,7 @@
 | 字嗨注音 bpmfvs | https://github.com/ButTaiwan/bpmfvs | 注音字型，支援破音字 | 程式 Apache-2.0；字型 README 寫「OTF 1.1」，下載時以隨附授權檔為準 |
 | game-icons.net | https://game-icons.net/about.html | 技能、道具圖示 | CC BY 3.0（須標示作者） |
 | Kenney 音效包 | https://kenney.nl/assets | 介面、RPG 音效與短樂句 | 第三方頁面標 CC0；官網無法讀取，下載時以包內 License 檔為準 |
-| 教育部辭典公眾授權網 | https://language.moe.gov.tw/001/Upload/Files/site_content/M0001/respub/index.html | 成語典、簡編本、小字典 | CC BY-ND 3.0 TW（可商用、不可改作） |
+| 教育部辭典公眾授權網 | https://language.moe.gov.tw/001/Upload/Files/site_content/M0001/respub/index.html | 成語典、簡編本、小字典 | CC BY-ND 3.0 TW（可商用、不可改作）。使用說明整份原文與授權全文在 `data/licenses/`（`moe-*-terms.txt`、`cc-by-nd-3.0-tw.txt`） |
 
 ## 九、課綱與劇情對照表用到的官方來源（2026-12-25）
 

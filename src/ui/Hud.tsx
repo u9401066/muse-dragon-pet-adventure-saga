@@ -20,6 +20,10 @@ const wayFrom = (travel: Travel | null, aims: Aims | null) => wayTowards(travel,
 /** 大地圖上的下一步 */
 export const routeOf = (travel: Travel | null, aims: Aims | null) => (aims ? wayTo(aims, wayFrom(travel, aims)?.dir) : undefined);
 
+/** 主線沒有下一站的時候：全書讀完，或下一部還沒寫好 */
+const NTH = { one: '一', two: '二', three: '三' } as const;
+const upTo = (aims: Aims | null) => { const done = aims?.ended; return !done ? '這一帶的墨線都長回來了' : done.id === 'three' && done.grade === 7 ? '五本書都讀完了，想去哪裡都可以' : `第${NTH[done.id]}部走完了，後面的故事還在寫`; };
+
 export function Hud({ play: { shelf, notice, walk, trip, pages, aims } }: { play: Play }) {
   const { book, save, refresh } = shelf, { world, where, zone, near, place, guiding, meter } = walk, { explored, pins, quarry, seek } = trip, { turn } = pages;
   const gauged = useGauge(), { travel, fps } = useSyncExternalStore(meter.subscribe, meter.read, meter.read);
@@ -35,7 +39,7 @@ export function Hud({ play: { shelf, notice, walk, trip, pages, aims } }: { play
   /** 去找住下來的失名者 */
   const chase = quarry && wayTowards(travel, quarry.at);
   const open = quarry ? <>{chase && `往${chase.dir}方走，`}去找{quarry.name}{chase && chase.km > 0 && <small> 約 {chase.km} 公里</small>}</> : <>
-    {routeOf(travel, aims) ?? (aims?.ended ? `第${aims.ended.id === 'one' ? '一' : '二'}部走完了，後面的故事還在寫` : '這一帶的墨線都長回來了')}
+    {routeOf(travel, aims) ?? upTo(aims)}
     {heading && way && <small> 約 {way.km} 公里</small>}</>;
   return (
     <header className="hud" ref={bar}>

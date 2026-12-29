@@ -96,6 +96,14 @@ export default function Inside({ play, save }: { play: Play; save: SaveData }) {
   const rides = useRef(0), quiet = free && !toast && !wait && !handy(walk);
   // 帶路走過幾次，也算會走了
   useEffect(() => { if (guiding && !tipped && ++rides.current >= RIDES) act({ type: 'flag', flag: TIP }); }, [guiding]);
+  // 鎮上變了樣的那一句：書頁都闔上、前一句也說完了，才指給孩子看
+  const { aside, setAside, point } = notice, home = where === 'zone' ? zone.id : '';
+  useEffect(() => {
+    if (!aside || !free || toast) return;
+    if (aside.zone !== home) return setAside(null);
+    const soon = setTimeout(() => { setAside(null); point(aside.text); }, 900);
+    return () => clearTimeout(soon);
+  }, [aside, free, !toast, home]);
   // 野外沿路走仍能聽見旅伴說話。城鎮帶路、任務、提示與遇敵優先。
   const hush = !free || !!book.current?.stuck || wait || toast || scene.alone || scene.early || !tipped ||
     (where === 'kingdom' ? !!(walk.chasing || walk.friend || walk.place || walk.beside) : guiding || near?.kind === 'foe' || (near && near.id === aims?.guide));

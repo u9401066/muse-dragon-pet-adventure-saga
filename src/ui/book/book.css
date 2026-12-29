@@ -3,7 +3,7 @@
 .phone > .ebook[data-text=small] { --t: .9; } .phone > .ebook[data-text=large] { --t: 1.22; }
 .ebook header { flex: none; display: flex; align-items: center; gap: 10px; padding: 0 14px 8px; border-bottom: 1px solid #c9b183; }
 .ebook header .quiet { min-height: 44px; padding: 4px 14px; } .ebook header h2 { flex: 1; min-width: 0; margin: 0; padding: 0; border: 0; font: 700 17px/1.35 var(--kai); color: #6b4a22; background: none; }
-.ebook .scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 16px 20px 28px; }
+.ebook .scroll { flex: 1; min-height: 0; overflow: hidden auto; overflow-wrap: anywhere; padding: 16px 20px 28px; }
 .ebook footer { flex: none; padding: 8px 14px 0; border-top: 1px solid #c9b183; } .ebook footer .quiet { min-height: 46px; } .ebook footer .quiet:disabled { opacity: .4; }
 .ebook h1 { margin: 10px 0 22px; text-align: center; font: 900 calc(27px * var(--t))/1.4 var(--song); color: #5a2413; text-wrap: balance; }
 .ebook .scroll > p, .ebook .told p { margin: 0 0 .85em; font: calc(19px * var(--t))/1.95 var(--kai); text-indent: 2em; text-align: justify; }

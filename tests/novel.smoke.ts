@@ -5,6 +5,10 @@ import '../src/ui/packs-all.ts';
 import { novelIndex } from '../scripts/novel.ts';
 import type { Volume } from '../src/engine/novel.ts';
 import { lay, lead, LAST, quoted, readAll, route, words } from '../src/engine/novel.ts';
+import { nested } from '../src/engine/typeset.ts';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { paras } from '../src/ui/paras.tsx';
 import { retell } from '../src/engine/retell.ts';
 import { quests, scriptOf, scripts, tales, zones } from '../src/ui/content.ts';
 import { finishedOf } from '../src/ui/book/Novel.tsx';
@@ -58,8 +62,44 @@ describe('內文', () => {
     expect(lead('船停了。你要怎麼做？')).toBe('船停了。');
     expect(lead('你要怎麼做？')).toBe('');
     expect(lead('把五張紙排好。')).toBe('');
+    // 引號裡的問句是角色說的話；外面那一句才是問孩子的
+    expect(lead('他蹲下來。「外面有很多東西。你願意去嗎？」')).toBe('他蹲下來。「外面有很多東西。你願意去嗎？」');
+    expect(lead('「快一點，」他說，「太陽要掉下去了！」這次要掛哪裡？')).toBe('「快一點，」他說，「太陽要掉下去了！」');
+    expect(lead('要不要寫「夠了」？')).toBe('');
     expect(quoted('他說「好」。')).toBe('「他說『好』。」');
     expect(quoted('“Ahoy!”')).toBe('“Ahoy!”');
+    expect(quoted('第二題：「寫『可能』不就好了嗎？」')).toBe('「第二題：『寫「可能」不就好了嗎？』」');
+    expect(nested('「匙的前面是「一」。」')).toBe('「匙的前面是『一』。」');
+    expect(nested('「第一段。\n\n「第二段。」')).toBe('「第一段。\n\n「第二段。」');
+    expect(nested('（只寫了一個字）\n「下')).toBe('（只寫了一個字）\n「下');
+  });
+  test('燈語的長行可以折，用空格推到右邊的署名真的靠右', () => {
+    const page = renderToStaticMarkup(createElement('div', null, paras(`岸答：No●●●Help\n\n你們比我熟。\n${'　'.repeat(22)}漢克\n${'　'.repeat(15)}不可以。大船會撞破。`)));
+    expect(page).toContain('No●●●\u200bHelp');
+    expect(page).toContain('你們比我熟。<span class="by">漢克</span>');
+    // 對照表的下半句也空很多格，那不是署名
+    expect(page).not.toContain('不可以。大船會撞破。</span>');
+  });
+  test('整本書每一段的「」『』都成對，兩層不會一樣；一個人連說好幾段的，最後一段才關', () => {
+    // 故意寫到一半的字條：第七次只寫了一個「下」字
+    const half = new Set(['q4-leaky-kettles/p01']), wrong: string[] = [];
+    for (const l of leaves) {
+      const s = scriptOf(l.id);
+      for (const p of lay(retell(s, { beat: s.beats.length, at: null, ending: l.ending, turns: l.turns }))) {
+        if (half.has(`${l.id}/${p.id}`)) continue;
+        for (const t of p.kind === 'says' ? [quoted(p.text)] : 'text' in p ? [p.text] : p.kind === 'lines' ? p.lines : p.kind === 'name' ? [p.part ?? ''] : []) {
+          const open: string[] = [];
+          let ok = true;
+          for (const m of nested(t).matchAll(/(^|\n)?\s*([「『」』])/g)) {
+            const c = m[2]!, last = open.at(-1);
+            if (c === '「' || c === '『') { if (c !== last) open.push(c); else if (m[1] === undefined) ok = false; }
+            else if (open.pop() !== (c === '」' ? '「' : '『')) ok = false;
+          }
+          if (!ok || open.length) wrong.push(`${l.id}/${p.id}：${t.slice(0, 60)}`);
+        }
+      }
+    }
+    expect(wrong).toEqual([]);
   });
 });
 

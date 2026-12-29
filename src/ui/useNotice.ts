@@ -11,10 +11,13 @@ export type Seal = 'accepted' | 'progress' | 'completed';
 export type Wait = { retry: (() => void) | null; fault?: Fault; why?: string; tries?: number };
 
 export function useNotice() {
-  const [toast, setToast] = useState<{ text: string; id: number; quest?: Seal | undefined } | null>(null);
+  const [toast, setToast] = useState<{ text: string; id: number; quest?: Seal | undefined; /** 說的是鎮上看得到的事，翻開書頁就收起來 */ town?: boolean } | null>(null);
   /** 正在下載的內容；失敗時留下重試的動作 */
   const [wait, setWait] = useState<Wait | null>(null);
   const tell = (text: string, quest?: Seal) => setToast((t) => ({ text, quest, id: (t?.id ?? 0) + 1 }));
+  const point = (text: string) => setToast((t) => ({ text, town: true, id: (t?.id ?? 0) + 1 }));
+  /** 說的是鎮上看得到的事，要等手邊沒有書頁蓋著才說（Inside.tsx）。離開那座鎮就不說了 */
+  const [aside, setAside] = useState<{ text: string; zone: string } | null>(null);
   const cheer = (g: Gains) => { const text = gainText(g); if (text) tell(text); };
   useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(null), 2600); return () => clearTimeout(t); }, [toast]);
 
@@ -30,6 +33,6 @@ export function useNotice() {
       setWait({ fault, tries: failed.current++, why: e instanceof Error ? e.message : String(e), retry: () => { setWait({ retry: null }); ready(job, then); } });
     });
   };
-  return { toast, wait, tell, cheer, ready, hush: () => setToast(null), /** 網路斷了，等一下再說 */ later: () => setWait(null) };
+  return { toast, wait, tell, cheer, point, aside, setAside, ready, hush: () => setToast(null), /** 網路斷了，等一下再說 */ later: () => setWait(null) };
 }
 export type Notice = ReturnType<typeof useNotice>;

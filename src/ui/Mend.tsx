@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { gentleText } from '../../assets/gentle/display.ts';
 import type { Zone } from '../content/schema.ts';
 import { nextOf, paidOf } from '../engine/mends.ts';
+import { nested } from '../engine/typeset.ts';
 import type { GameAction } from '../save/actions.ts';
 import type { SaveData } from '../save/types.ts';
 import { sound } from './audio.ts';
@@ -25,8 +26,8 @@ export function MendSheet({ zone, save, act, onClose }: { zone: Zone; save: Save
       <div className="looking bed"><Plate src={pictureOf(look.sprite)} /></div>
       <Shares paid={paid} all={m.steps.length} />
       {lines.map((t) => <p key={t}>{gentleText(t)}</p>)}
-      {fresh ? <p className="sample" role="status"><b>{gentleText(m.by)}</b>：「{gentleText(look.thanks!)}」</p>
-        : next && <><p className="sample"><b>{gentleText(m.by)}</b>：「{gentleText(next.ask)}」</p>
+      {fresh ? <p className="sample" role="status"><b>{gentleText(m.by)}</b>：{nested(`「${gentleText(look.thanks!)}」`)}</p>
+        : next && <><p className="sample"><b>{gentleText(m.by)}</b>：{nested(`「${gentleText(next.ask)}」`)}</p>
           <p className="soft">{coins < next.coins ? `這一份要 ${next.coins} 枚，你有 ${coins} 枚。不急，等你哪天想出再來。` : `這一份要 ${next.coins} 枚，你有 ${coins} 枚。不出也沒關係。`}</p></>}
     </div>
     <div className="row">

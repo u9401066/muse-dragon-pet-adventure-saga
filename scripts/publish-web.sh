@@ -19,7 +19,7 @@ fi
 source_of() { git log -1 --format=%s "$1" | sed -n 's/.*來自 \([0-9a-f]*\).*/\1/p'; }
 
 index=$(mktemp -u); export GIT_INDEX_FILE="$index"; trap 'rm -f "$index"' EXIT
-# 某一版自己的程式、字型與內容多留著：網頁還開著的人，才拿得到還沒下載的那一半。檔名都帶指紋，內容沒變的不佔空間
+# 某一版自己的程式、字型、圖與內容多留著：網頁還開著的人，才拿得到還沒下載的那一半。檔名都帶指紋，內容沒變的不佔空間
 keep_from() {
   local files
   files=$(git show "$1:release.json" 2>/dev/null | grep -oE '"(packs/|img/)?[a-z0-9-]+\.(js|css|json|woff2|ttf)"' | tr -d '"' || true)
@@ -28,16 +28,18 @@ keep_from() {
     files=$(git show "$1:index.html" | grep -oE '(game|part)-[a-z0-9]+\.(js|css)' || true)
     files="$files $(git show "$1:$(echo "$files" | grep -m1 '\.js$')" 2>/dev/null | grep -oE 'part-[a-z0-9]+\.js' | sort -u || true) $(git ls-tree --name-only "$1" packs/)"
   fi
-  # 0.7.0 以前的 release.json 沒有寫字型：整組留著，舊頁面走到才下載的章名、署名才不會變成別的字
-  echo "$files" | grep -q woff2 || files="$files $(git ls-tree --name-only "$1" img/ | grep -E '\.(woff2|ttf)$' || true)"
-  # 全圖的底圖換名就會不見：舊頁面開著看地圖，底圖會空白，所以也留一版
-  files="$files $(git ls-tree --name-only "$1" img/ | grep -E '/kingdom-[a-z0-9]+\.webp$' || true)"
-  local n=0 f blob
+  # 圖和字型走到才下載，換了名字或拿掉就會空白：那一版自己有、這一版沒有的都留著。它替更早的版本留的寫在 kept.txt，不再往下傳
+  local g='git -c core.quotepath=off' before
+  before=$($g show "$1:kept.txt" 2>/dev/null || true)
+  files="$files $(LC_ALL=C comm -23 <($g ls-tree -r --name-only "$1" img/ | LC_ALL=C sort) <({ $g ls-files img/; echo "$before"; } | LC_ALL=C sort -u))"
+  local n=0 f blob kept=''
   for f in $files; do
     git ls-files --error-unmatch "$f" >/dev/null 2>&1 && continue
-    blob=$(git rev-parse -q --verify "$1:$f") && git update-index --add --cacheinfo "100644,$blob,$f" && n=$((n + $(git cat-file -s "$blob"))) || true
+    blob=$(git rev-parse -q --verify "$1:$f") && git update-index --add --cacheinfo "100644,$blob,$f" && n=$((n + $(git cat-file -s "$blob"))) && kept="$kept$f"$'\n' || true
   done
-  echo "多留 $1 的程式、字型與內容，整站因此多 $((n / 1048576)) MB"
+  # 退回去的那一版自己也有一張
+  blob=$({ git show ":kept.txt" 2>/dev/null || true; printf '%s' "$kept"; } | git hash-object -w --stdin); git update-index --add --cacheinfo "100644,$blob,kept.txt"
+  echo "多留 $1 的程式、字型、圖與內容，整站因此多 $((n / 1048576)) MB"
 }
 # 主人 2026-12-27 定：整站大小上限 900 MB～1 GB，接近時先告訴主人，由主人決定怎麼處理
 send() {

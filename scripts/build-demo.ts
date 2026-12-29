@@ -100,13 +100,15 @@ async function split(web = false) {
   const heavy = (parts: boolean) => out.outputs.filter((o) => /\.(js|css)$/.test(o.path) && (o.kind === 'chunk') === parts).reduce((n, o) => n + o.size, 0);
   return `${dir}/ 程式 ${mb(heavy(false))}，翻開存檔時再載 ${mb(heavy(true))}，另有圖片 ${out.outputs.filter((o) => o.path.endsWith('.webp')).length} 張、圖包與聲音包 ${Object.keys(art).length} 個\n  ${Object.entries(packs).map(([id, s]) => `${id} ${(Buffer.byteLength(s) / 1024).toFixed(0)} KB`).join('、')}\n  ${weight.lines.join('\n  ')}`;
 }
-/** 用到的程式與字型，授權全文要跟著一起散布 */
+/** 用到的程式、字型、題庫與查證用的辭典，授權全文要跟著一起散布 */
 function licences(dir: string) {
   const part = (title: string, file: string) => `${'='.repeat(60)}\n${title}\n${'='.repeat(60)}\n${readFileSync(file, 'utf8').trim()}\n`;
   const code = [['React', 'react/LICENSE'], ['React DOM', 'react-dom/LICENSE'], ['Scheduler', 'scheduler/LICENSE'], ['Phaser', 'phaser/LICENSE.md'], ['EventEmitter3', 'eventemitter3/LICENSE'], ['Zod', 'zod/LICENSE']] as const;
   const fonts = readdirSync('src/ui/fonts/licenses').sort();
-  writeFileSync(`${dir}/licenses.txt`, [`《${GAME.name}》用到的程式與字型，授權全文如下。其他來源見專案的 CREDITS.md。\n`,
-    ...code.map(([n, f]) => part(n, `node_modules/${f}`)), part('字型：芫荽 Iansui', 'src/ui/fonts/OFL.txt'), ...fonts.map((f) => part(`字型：${f.replace('.txt', '')}`, `src/ui/fonts/licenses/${f}`))].join('\n'));
+  /** 沒有標示授權的兩份題庫（classroom-hub、taiwan-exam-bank）沒有全文可以附，狀態寫在 CREDITS.md */
+  const data = [['題庫：congcong-school（三年級數學 121 題）', 'congcong-school'], ['查證用：教育部《國語辭典簡編本》使用說明', 'moe-concised-terms'], ['查證用：教育部《重編國語辭典修訂本》使用說明', 'moe-revised-terms'], ['查證用：教育部《國語小字典》使用說明', 'moe-mini-terms'], ['查證用：教育部《成語典》使用說明', 'moe-idioms-terms'], ['創用 CC 姓名標示－禁止改作 3.0 臺灣版', 'cc-by-nd-3.0-tw']] as const;
+  writeFileSync(`${dir}/licenses.txt`, [`《${GAME.name}》用到的程式、字型、題庫與辭典，授權全文如下。其他來源見專案的 CREDITS.md。\n`,
+    ...code.map(([n, f]) => part(n, `node_modules/${f}`)), part('字型：芫荽 Iansui', 'src/ui/fonts/OFL.txt'), ...fonts.map((f) => part(`字型：${f.replace('.txt', '')}`, `src/ui/fonts/licenses/${f}`)), ...data.map(([n, f]) => part(n, `data/licenses/${f}.txt`))].join('\n'));
 }
 async function server() {
   ok(await Bun.build({ entrypoints: ['src/host/server.ts'], target: 'node', outdir: 'dist', naming: 'server.js' }));

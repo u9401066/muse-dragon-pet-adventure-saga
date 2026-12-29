@@ -2,6 +2,7 @@ import { gentleText } from '../../assets/gentle/display.ts';
 import { gentle } from '../../assets/gentle/mode.ts';
 /** 劇情：旁白、對話、殘卷與閱讀題、選擇。逐節點走完一段劇本 */
 import { actNote, actTitle } from './saga.ts';
+import { dotted, nested } from '../engine/typeset.ts';
 import { spotOf, type Spot } from '../engine/spot.ts';
 import { steady } from '../engine/steady.ts';
 import { logged, tried } from '../engine/tries.ts';
@@ -53,8 +54,8 @@ export function Bubble({ who, face, text, onNext, below }: { who: string; /** �
   );
 }
 
-/** 有的證詞自己帶了引號，不再包一層 */
-const quoted = (s: string) => (s.startsWith('「') && s.endsWith('」') ? s : `「${s}」`);
+/** 有的證詞自己帶了引號，不再包一層；裡面還有引號的，換成雙引號 */
+const quoted = (s: string) => nested(s.startsWith('「') && s.endsWith('」') ? s : `「${s}」`);
 
 type Term = { word: string; meaning: string };
 
@@ -84,8 +85,6 @@ function ReadAloud({ id, text }: { id: string; text: string }) {
 }
 
 /** 書籤與字的大小。keep：記住讀到哪一段的代號；q：正在答第幾題；spot：答錯一次，翻到哪一段 */
-/** 燈語簿用小黑點隔開字，中間沒有空格。讓它在點和下一個字之間換行，字和點都不會從中間切開 */
-const dotted = (text: string) => text.replace(/●(?=[A-Za-z])/g, '●\u200b');
 
 export function Page({ node, grade = 3, ink, found, art, tale, sea, done, keep, q = 0, spot, esc, onDone }: { spot?: Spot | undefined; /** 自己就是一張的時候，返回和 Esc 等於按最下面的按鈕；有「先離開」的就不寫 */ esc?: boolean; /** 這一篇是寫給幾年級的 */ grade?: number; ink?: Ink | undefined; keep?: string | undefined; q?: number; found?: string | undefined; node: { title: string; text: string; glossary?: Term[] | undefined; hand?: Hand | undefined }; art?: string | undefined; tale?: boolean; sea?: Sea | undefined; done: string; onDone: () => void }) {
   const [beside, setBeside] = useState(!!sea?.open), zh = beside ? sea?.zh?.split('\n\n') : undefined;
@@ -114,7 +113,7 @@ export function Page({ node, grade = 3, ink, found, art, tale, sea, done, keep, 
       {sea && <div className="aids"><ReadAloud id={sea.key} text={gentleText(node.text)} />{sea.zh && <button type="button" className={beside ? 'quiet small on' : 'quiet small'} aria-pressed={beside} onClick={() => setBeside(!beside)}>中文對照</button>}</div>}
       <Veil ink={ink} text={gentleText(node.text)} art={plate} again={q > 0 || from > 0 || spot !== undefined}><div className="scroll" ref={box} onScroll={note} onLoadCapture={back} onPointerDown={() => { touched.current = true; }} onWheel={() => { touched.current = true; }}>
         {plate}
-        <Prose text={dotted(gentleText(node.text))} terms={(node.glossary ?? []).map(({word,meaning}) => ({word: gentleText(word), meaning: gentleText(meaning)}))} onWord={setWord} zh={zh} en={!!sea} letter={hand === 'letter'} grade={grade} />
+        <Prose text={dotted(nested(gentleText(node.text)))} terms={(node.glossary ?? []).map(({word,meaning}) => ({word: gentleText(word), meaning: gentleText(meaning)}))} onWord={setWord} zh={zh} en={!!sea} letter={hand === 'letter'} grade={grade} />
       </div></Veil>
       {word && <p className="gloss" role="status"><b>{word.word}</b>　{word.meaning}</p>}
       <button type="button" className="go" data-back={esc || undefined} onClick={onDone}>{done}</button>

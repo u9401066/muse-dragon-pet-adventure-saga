@@ -4,6 +4,7 @@ import { gentleText } from '../../assets/gentle/display.ts';
 import type { FolkFile, Zone } from '../content/schema.ts';
 import { choreAt, roundOf, taskOf, TIP } from '../engine/folk.ts';
 import { judge, type Hand } from '../engine/hands-core.ts';
+import { nested } from '../engine/typeset.ts';
 import type { GameAction } from '../save/actions.ts';
 import type { SaveData } from '../save/types.ts';
 import { sound } from './audio.ts';
@@ -22,12 +23,12 @@ export function ChoreSheet({ zone, on, save, act, onClose }: { zone: Zone; on: s
   return <>{begun && !done && <Leave onLeave={onClose} />}<section className="sheet low chore">
     <h2>{chore.name}</h2>
     <div className="scroll">
-      {!begun ? <p className="sample"><b>{gentleText(chore.by)}</b>：「{gentleText(chore.ask)}」</p> : <>
+      {!begun ? <p className="sample"><b>{gentleText(chore.by)}</b>：{nested(`「${gentleText(chore.ask)}」`)}</p> : <>
         <p className="ask-text">{gentleText(h.prompt)}</p>
         {done !== 'ours' && <Hands h={h} voiced={false} done={!!done} onChange={setText} />}
         {!done && misses > 0 && <p className="soft" role="status">{gentleText(round.hint)}</p>}
         {done && <div className="why" role="status">{done === 'ours' && <p className="made">{h.shown.split('\n').map((l) => <span key={l}>{l}</span>)}</p>}
-          <p><b>{gentleText(chore.by)}</b>：「{gentleText(round.thanks)}」</p><p className="soft">得到 {TIP} 枚銅幣。</p></div>}
+          <p><b>{gentleText(chore.by)}</b>：{nested(`「${gentleText(round.thanks)}」`)}</p><p className="soft">得到 {TIP} 枚銅幣。</p></div>}
       </>}
     </div>
     <div className="row">

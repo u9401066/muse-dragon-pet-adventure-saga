@@ -172,8 +172,12 @@ const base = (key: string): string => key.replace(/-(side|back|open|lit)$/, '');
 const PARTY = ['player', 'sylvie', 'dragon', 'juvenile'];
 export const partySheets = (): string[] => Object.keys(SHEETS).filter((k) => PARTY.includes(base(k)));
 export const suitSheets = (suit?: string): string[] => Object.keys(suits).filter((k) => !suit || k === suit).flatMap((k) => [k, `${k}-side`, `${k}-back`]);
-/** 地區林帶已用各地的樹種。舊樹只在劇情點名時載入，林帶缺圖時仍有 DRAWN。 */
-const RARE = ['old-dragon', 'ground-snow', 'tower', 'bell', 'school', 'brazier', 'cart', 'gravestone', 'haystack', 'noticeboard', 'stall', 'smithy', 'dead-tree'];
+/** 進這個地區要用的圖：地面、樹石、房屋共用；人物和這裡列的只在會出場時載入 */
+const RARE = ['old-dragon', 'ground-snow', 'tower', 'bell', 'school', 'brazier', 'cart', 'gravestone', 'haystack', 'noticeboard', 'stall', 'smithy',
+  // 地區林帶已用各地的樹種。舊樹只在劇情點名時載入，林帶缺圖時仍有 DRAWN
+  'dead-tree',
+  // 只有幾座鎮有：以前每座鎮都載，長明城白佔 8 MB
+  'inn', 'mill', 'granary', 'bin', 'boat-hull', 'fishrack'];
 export function zoneSheets(sprites: readonly string[]): string[] {
   const here = new Set(sprites.map((s) => base(settle(s))));
   includeGestures(here);

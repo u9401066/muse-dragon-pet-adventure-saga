@@ -251,6 +251,7 @@ describe('出版與退版演練', () => {
     rmSync(`${repo}/dist/web`, { recursive: true, force: true }); for (const d of ['packs', 'img']) mkdirSync(`${repo}/dist/web/${d}`, { recursive: true });
     const own = manifest ? [`game-v${n}.js`, `part-v${n}.js`, `img/song-v${n}.woff2`, `packs/mill-v${n}.json`, 'packs/same-v1.json'] : [`game-v${n}.js`, `part-v${n}.js`, `img/song-v${n}.woff2`, 'packs/mill.json', 'packs/same.json'];
     for (const f of own) write(`dist/web/${f}`, f.startsWith('game') ? `import("./part-v${n}.js")` : `${f} 第${n}版`);
+    mkdirSync(`${repo}/dist/web/img/map`, { recursive: true }); write('dist/web/img/map/town.webp', '每一版都有'); write(`dist/web/img/map/king-v${n}.webp`, `第${n}版的底圖`);
     write('dist/web/index.html', `<script src="game-v${n}.js">`);
     if (manifest) { write('dist/web/version.json', `{"build":"v${n}"}`); write('dist/web/release.json', JSON.stringify({ commit: git('rev-parse', 'HEAD'), dirty: false, files: own }, null, 1)); }
   };
@@ -272,6 +273,9 @@ describe('出版與退版演練', () => {
     expect(live('packs/mill-v3.json')).not.toBeNull(); expect(live('packs/mill.json')).toBeNull(); expect(live('part-v1.js')).toBeNull();
     // 字型用到才下載：開著舊頁面的人，換版以後才走到的章名、署名也要拿得到
     expect(live('img/song-v3.woff2')).not.toBeNull(); expect(live('img/song-v1.woff2')).toBeNull();
+
+    // 換了名字的圖也多留一版：舊頁面這時才打開全圖，底圖不會空白
+    expect(live('img/map/king-v3.webp')).not.toBeNull(); expect(live('img/map/king-v1.webp')).toBeNull(); expect(live('kept.txt')).toContain('img/map/king-v3.webp'); expect(live('kept.txt')).not.toContain('town.webp');
 
     // 出版過，標題卻讀不出是哪個提交：停下來；告訴它是哪一個才繼續
     const was = live('index.html'), odd = sh(['git', '-C', far, 'commit-tree', 'gh-pages^{tree}', '-p', 'gh-pages', '-m', '網站版：換了寫法'], { GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t' }).out.trim(), before = sh(['git', '-C', far, 'rev-parse', 'gh-pages']).out.trim();

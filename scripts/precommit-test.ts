@@ -134,7 +134,7 @@ const RULES: Rule[] = [
   { pattern: /^(src\/(engine\/(foot|realm|creeks|roam\/)|content\/(haunts|maps\/kingdom)|ui\/(homes|FoeHome|FoeFace|FoeBook|RealmMap|wild|roaming|realm))|tests\/homes)/, label: '住下來的失名者在哪裡', tests: ['./tests/homes.smoke.ts'] },
   { pattern: /^(src\/(engine\/(quest|map)|content\/maps\/(everlight|lamp-harbor|three-lamps-harbor)|ui\/(aims|content|events|packs|RealmMap)|save\/actions)|assets\/map\/harbor070\/|tests\/ward)/, label: '城區', tests: ['./tests/ward.smoke.ts'] },
   { pattern: /^(src\/(engine\/mends|content\/(mends|maps\/|traces\/)|save\/(actions|schema|server|types)|ui\/(Mend|aims|sprites|useTravel))|scripts\/art-packs|tests\/mends)/, label: '一起蓋', tests: ['./tests/mends.smoke.ts'] },
-  { pattern: /^(src\/content\/(story|quests|roads|clues|narration|novel)|scripts\/novel|src\/engine\/novel|src\/ui\/clues)/, label: '小說、線索與人名', tests: ['./tests/novel.smoke.ts', './tests/clues.smoke.ts', './tests/names.smoke.ts'] },
+  { pattern: /^(src\/content\/(story|quests|roads|clues|narration|novel)|scripts\/novel|src\/engine\/(novel|typeset)|src\/ui\/(clues|paras))/, label: '小說、線索與人名', tests: ['./tests/novel.smoke.ts', './tests/clues.smoke.ts', './tests/names.smoke.ts'] },
   { pattern: /./, label: '小龍的叫法', tests: ['./tests/dragon-word.smoke.ts'] },
   // 名字存在存檔裡，哪一張畫面都可能印到，所以整個 src/ui/ 都看
   { pattern: /^(src\/(save|engine|ui)\/|assets\/battle\/|scripts\/dragon-word|tests\/names)/, label: '名字與名牌', tests: ['./tests/names.smoke.ts'] },
