@@ -151,6 +151,11 @@ import { actorEntries, actorRegressions, checkActors } from '../scripts/check-ac
 test('從每次出場反查頭像與地圖。沿路故事不可退成首字，葛倫和葛蘭不共用臉', () => {
   const report = checkActors();
   expect(actorRegressions(report)).toEqual([]);
+  expect(report.uses.filter(u => !u.face)).toEqual([]);
+  expect(report.spots.filter(s => !s.face)).toEqual([]);
+  expect(report.spots.find(s => s.id === "tr-waiting-man")).toMatchObject({ sprite: "npc-old-courier", face: "tr-waiting-man.webp" });
+  expect(report.spots.find(s => s.id === "qrc-wait")?.face).toBe("qrc-wait.webp");
+  expect(report.spots.find(s => s.id === "ts-ewe")?.face).toBe("little-afternoon.webp");
   expect(actorRegressions({...report, mapPending:'鎮上\t戶外\t地圖\tnewcomer\tnew\n'})).toHaveLength(1);
   const road = report.uses.filter(u=>/^[ws][3-7]-/.test(u.source));
   expect(road.length).toBeGreaterThan(0);
