@@ -39,6 +39,23 @@ test('用公開連結進來、不能寫入的人改存在裝置上，而且真�
   await b.write(0, { hello: 1 } as never);
   expect(local.get('dragon-book-1')).toContain('hello');
 });
+test('本機舊快照不能刪掉或蓋掉另一頁的新進度，空位也只能被搬入一次', async () => {
+  visit(false);
+  const b = await openBackend(), s = defaultSave('小風', 3);
+  const next = { ...s, sync: { ...s.sync, rev: 2 } };
+  expect(await b.commit!(0, null, s)).toBe(true);
+  const snap = await b.read(0);
+  expect(await b.commit!(0, snap, next)).toBe(true);
+  expect(await b.commit!(0, null, s)).toBe(false);
+  expect(await b.commit!(0, snap, null)).toBe(false);
+  expect(await b.commit!(0, snap, s)).toBe(false);
+  expect(await b.read(0)).toEqual(next);
+  const old = new Book(b, 0, next, content, none);
+  expect(await b.commit!(0, next, null)).toBe(true);
+  expect(await old.saveNow()).toBe(false);
+  expect(await b.read(0)).toBeNull();
+  old.close();
+});
 test('平台說不準時先試寫一次；被拒絕就存在裝置上', async () => {
   visit(null, 'invalid_argument');
   expect((await openBackend()).where).toBe('device');

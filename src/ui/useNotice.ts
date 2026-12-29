@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Gains } from '../save/actions.ts';
 import { gainText } from './flow.ts';
-import { faultOf, type Fault } from './edition.ts';
+import { faultDuring, type Fault } from './edition.ts';
 
 /** 任務的蠟封橫幅 */
 export type Seal = 'accepted' | 'progress' | 'completed';
@@ -26,26 +26,36 @@ export function useNotice() {
   useEffect(() => () => current.current?.(), []);
   const later = () => { current.current?.(); setWait(null); };
   /** 先備好內容與圖再繼續。很快就好的時候不閃出等待畫面 */
-  const ready = (job: () => Promise<unknown>, then: () => void, abandon?: () => void) => {
+  const ready = (job: () => Promise<unknown>, then: () => void, abandon?: () => void, signal?: AbortSignal) => {
     // 下一趟已經開始時，前一趟的計時器、版本查詢和重試都不能再把舊畫面蓋回來。
-    current.current?.();
+    if (signal?.aborted) return;
+    if (current.current) later();
     const slow = setTimeout(() => { if (live()) setWait({ retry: null }); }, 180);
-    const cancel = () => { clearTimeout(slow); current.current = null; abandon?.(); };
+    const finish = () => {
+      clearTimeout(slow);
+      signal?.removeEventListener('abort', later);
+      current.current = null;
+    };
+    const cancel = () => { finish(); abandon?.(); };
     const live = () => current.current === cancel;
     current.current = cancel;
-    void job().then(() => {
+    signal?.addEventListener('abort', later);
+    // 立刻開始，讓同一步的移動事件知道已經有人在備料。
+    let work: Promise<unknown>;
+    try { work = job(); } catch (err) { work = Promise.reject(err); }
+    void work.then(() => {
       if (!live()) return;
-      clearTimeout(slow); current.current = null; failed.current = 0; setWait(null); then();
+      finish(); failed.current = 0; setWait(null); then();
     }, async (e: unknown) => {
       if (!live()) return;
       console.error('內容下載失敗', e);
-      const fault = await faultOf(e);
+      const fault = await faultDuring(e, live);
       if (!live()) return;
       clearTimeout(slow);
       setWait({ fault, tries: failed.current++, why: e instanceof Error ? e.message : String(e),
-        retry: () => { if (live()) { setWait({ retry: null }); ready(job, then, abandon); } } });
+        retry: () => { if (live()) { finish(); setWait({ retry: null }); ready(job, then, abandon, signal); } } });
     });
   };
-  return { toast, wait, tell, cheer, point, aside, setAside, ready, hush: () => setToast(null), /** 網路斷了，等一下再說 */ later };
+  return { toast, wait, tell, cheer, point, aside, setAside, ready, pending: () => current.current !== null, hush: () => setToast(null), /** 網路斷了，等一下再說 */ later };
 }
 export type Notice = ReturnType<typeof useNotice>;

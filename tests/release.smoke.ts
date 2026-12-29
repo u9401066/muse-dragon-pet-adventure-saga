@@ -301,3 +301,14 @@ describe('出版與退版演練', () => {
     expect(text).not.toMatch(/push[^\n]*(--force|-f\b|\+)|git tag/);
   });
 });
+
+test('較晚回來的舊版號不能蓋掉後一趟已確認的版號', async () => {
+  const old = Promise.withResolvers<{ build: string }>();
+  editionFrom(() => old.promise);
+  const first = renewed(1);
+  editionFrom(async () => ({ build: '另一版' }));
+  expect(await renewed(2)).toBe(true);
+  old.resolve({ build: BUILD });
+  await first;
+  expect(await renewed(3)).toBe(true);
+});
