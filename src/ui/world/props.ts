@@ -210,6 +210,8 @@ export function bodyOf(o: ZoneObject): string {
     if (SHEETS[original]) return original;
     const extra = neighbour(o);
     if (extra && SHEETS[extra]) return extra;
+    // 有獨立頭像的人，仍可沿用地圖指定的立牌（例如霍伯特的 old-courier）。
+    if (SHEETS['npc-' + original]) return 'npc-' + original;
   }
   return (o.changed ? undefined : detailOf(o)) ?? settle(o.sprite);
 }

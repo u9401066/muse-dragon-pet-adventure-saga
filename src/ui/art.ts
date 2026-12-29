@@ -7,6 +7,21 @@ import hill from '../../assets/map/height074/optic/hill.webp';
 
 /** 劇本用通用小人登場的人物（cast），在這裡對到他自己的立繪代號。清單見 docs/portrait-list.md */
 export const PEOPLE: Readonly<Record<string, string>> = {
+  // 旅途中留下的變化，人物按姓名辨識。兩地等湯的人物件代號相同，臉要分開。
+  米可: 'tr-kite-girl', 奧思: 'tr-listener', 蘿薇: 'tr-cloud-tea',
+  喬爾: 'tr-wool-buyer', 蘿敏: 'tr-cheese-learner', 蒂莎: 'tr-sort-rail',
+  葛林頓: 'tr-song-group', 佩金: 'tr-way-teller', 路卡斯: 'tr-dry-walker',
+  海寧: 'tr-walk-grandma', 畢夏: 'tr-flour-man', 桂妮: 'tr-soup-guest',
+  學打燈的女孩: 'tr-lamp-girl', 來修船的女人: 'tr-boat-fixer', 進城的人: 'tr-east-travellers',
+  外地的車夫: 'tr-far-carter', 東邊來的木匠: 'tr-east-family', 葛溫妮: 'tr-bread-queue',
+  喬斯林: 'tr-carter-jo', 休姆: 'tr-old-hume', 席妲: 'tr-new-family',
+  羅伊德: 'tr-soup-asker-old-ferry', 佩特拉: 'tr-boat-rider', 薇達: 'tr-salt-lady',
+  堤姆: 'tr-order-boy', 提摩: 'tr-turned-left', 貝亞特: 'tr-three-beans',
+  賈維: 'tr-slow-reader', 蘇珊娜: 'tr-queue-girl', 做陶的女人: 'tr-potter',
+  跟著數的小女孩: 'tr-count-kid', 馬洛: 'tr-new-porter', 希貝兒: 'tr-market-aunt',
+  哈伯特: 'tr-soup-asker-star-tower', 奧莉: 'tr-errand-girl', 霍伯特: 'tr-waiting-man',
+  薩賓娜: 'tr-salt-traveler', 帕可: 'tr-tub-captain', 萊姆: 'tr-door-reader',
+  梅瑞蒂: 'tr-salt-woman', 安德斯: 'tr-net-boy',
   // 小龍沒有跟著走的時候，就躺在鎮上
   小龍: 'dragon',
   伊蓮: 'elaine', 瑪芮: 'maree',
@@ -63,7 +78,7 @@ export const PEOPLE: Readonly<Record<string, string>> = {
   多格: 'doug', 奧拉: 'orla', 柏塔: 'berta', 娜雅: 'naya', 霍斯: 'horst',
   安格斯: 'angus', 艾德娜: 'edna', 蒙提: 'monty', 狄倫: 'dylan', 歐黛: 'odette',
   維克: 'vick', 露比: 'ruby', 桑德: 'sander', 愛琳: 'aileen', 伊迪絲: 'edith',
-  黛博: 'deb', 琪拉: 'kira', 看鍋婆婆: 'medi', 小下午: 'little-afternoon', '叫 Wait 的羊': 'little-afternoon',
+  黛博: 'deb', 琪拉: 'kira', 看鍋婆婆: 'medi', 小下午: 'little-afternoon', '叫 Wait 的羊': 'qrc-wait',
   頭上有床單的老樹: 'old-treant-blank', 打轉的信使馬: 'lost-courier-horse-blank', 哈根的杯子: 'tankard-imp-blank', 三疊杯: 'tankard-imp-restored', 湯匙上的墨點: 'ink-wraith-blank', 寶箱怪: 'chest-mimic-blank',
   莉茲: 'liz', 洛可: 'rocco', 卡洛: 'carlo', 萊諾: 'laino', 伊蒂: 'edie', 梅荻: 'medi', 杜克: 'duke', 培里: 'pelly', 歐拉: 'ola', 巴納比: 'barnaby', 黑衣: 'black-coat', 歐茲: 'ozzie', 葛列格: 'greg', 溫蒂: 'wendy', 山姆: 'sam',
   莎妲: 'sada', 蕾妮: 'laney', 德魯: 'drew', 伊娜: 'ina', 瑟芙: 'seve', 奧本: 'auburn',

@@ -58,7 +58,7 @@ export function report(): string {
   const cells = (r: Row[]) => [n(r, (x) => x.kind === '人物'), n(r, (x) => x.kind === '物件' || x.kind === '建築'), n(r, (x) => x.kind === '失名者'), n(r, (x) => x.kind === '可以打開'), n(r, (x) => x.triggers.length > 0), n(r, (x) => x.needText), n(r, (x) => x.needArt)];
   for (const { z, rows } of data) out += line([`${z.name}（${z.grade} 年級）`, ...cells(rows)]);
   out += line(['**合計**', ...cells(data.flatMap((d) => d.rows))]);
-  out += '\n同一位人物在不同支線出現會各算一次。四、六年級與國一的支線還沒有大綱，場景還沒排，見 [`chapters.md`](chapters.md)。\n';
+  out += '\n同一位人物在不同支線出現會各算一次。缺圖欄包含借用的物件和只有正面的立牌。發言頭像、巡路與劇情變化另由 `bun scripts/check-actors.ts` 逐筆查核。\n';
   const folk = new Map<string, { code: string; art: string; at: Set<string> }>();
   for (const { z, rows } of data) for (const r of rows) if (r.needArt && r.kind === '人物') { const e = folk.get(r.name) ?? { code: PEOPLE[r.name] ?? '—', art: r.art, at: new Set<string>() }; e.at.add(z.name); folk.set(r.name, e); }
   const talkers = quests.flatMap((q) => Object.values(q.nodes).flatMap((k) => (k.type === 'line' || k.type === 'testify') && q.cast?.[k.speaker] ? [q.cast[k.speaker]!] : []));
@@ -68,7 +68,7 @@ export function report(): string {
   const rank = (a: string) => (a.includes('正面') ? 0 : a.includes('頭像') ? 1 : 2);
   out += `\n## 要畫的人物（給 Codex，${folk.size} 位）\n\n檔名：立牌 \`assets/map/npc-<代號>.webp\`、\`-side\`、\`-back\`；立繪 \`assets/portraits/<代號>-neutral.webp\`。\n\n${head('人物', '代號', '缺什麼', '出現在')}`;
   for (const [name, e] of [...folk].sort((a, b) => rank(a[1].art) - rank(b[1].art))) out += line([name, `\`${e.code}\``, e.art, [...e.at].join('、')]);
-  out += `\n## 要畫的物件（給 Codex\n\n人物另見 \`map-figures.md\`。同名只列一次。\n\n${head('物件', '現在', '出現在')}`;
+  out += `\n## 要畫的物件（給 Codex）\n\n人物另見 \`map-figures.md\`。同名只列一次。\n\n${head('物件', '現在', '出現在')}`;
   const props = new Map<string, { art: string; at: Set<string> }>();
   for (const { z, rows } of data) for (const r of rows) if (r.needArt && r.kind !== '人物') { const e = props.get(r.name) ?? { art: r.art, at: new Set<string>() }; e.at.add(`${z.name}${r.quest}`); props.set(r.name, e); }
   for (const [name, e] of [...props].sort((a, b) => a[1].art.localeCompare(b[1].art))) out += line([name, e.art, [...e.at].join('、')]);
