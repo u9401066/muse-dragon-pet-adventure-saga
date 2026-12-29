@@ -1,0 +1,127 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>洛恩王國 ｜ 路途與水岸</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1190px;color:#233d39;background:#f5f2ea;font:15px/1.65 system-ui,sans-serif;padding:15px}header{color:#fff9ee;background:#163f3e;padding:22px 24px;border-radius:12px}
+h1,h2{font:600 30px/1.4 serif;margin:.2em 0}h2{font-size:21px}header small{color:#ecd290;letter-spacing:.18em}
+button,select,input{font:inherit;color:inherit;max-width:100%;border:1px solid #b2b9af;background:#fffdf6;padding:7px 10px;border-radius:7px}button{cursor:pointer}nav{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}button.on{background:#184845;color:white}#gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,245px),1fr));gap:18px}
+article,section{background:#fffcf5;border:1px solid #d4cebe;border-radius:10px;overflow:hidden}section{margin:18px 0;padding:14px}article img{width:100%;aspect-ratio:390/620;cursor:zoom-in;object-fit:cover}article div{padding:0 12px 12px}b,small{display:block}small{color:#847055}canvas{width:100%;height:230px;touch-action:pan-y}input[type=range]{width:100%;accent-color:#276862;margin:0}#sample{display:flex;gap:5px;flex-wrap:wrap;font-weight:600}#sample span{border-bottom:3px solid;padding:3px 6px}dialog{padding:6px;border:none;border-radius:8px;max-width:97vw}dialog img{max-height:85vh;max-width:90vw;display:block}dialog::backdrop{background:#092829db}
+</style>
+<header><small>洛恩王國　／　0.8.0　開發檢視</small><h1>一路從山裡走到水邊</h1>80 段陸路的高程與生態　 · 　209 處場景試接</header>
+<section><h2>沿路觀察</h2><select id="pick"></select> <strong id="dist"></strong>
+<nav id="strip"></nav>
+<canvas id="profile"></canvas>
+<input aria-label="路線里程" id="mile" type="range" min="0" value="0">
+<div id="sample"></div>
+<p id="surface"></p><p id="trees"></p><p id="low"></p>
+<small>拖動滑桿看沿途變化。上圖是路心海拔，下圖是各棲地的適性，可重疊。依起點往終點分左右，在路緣外一格取樣。路心取樣間隔至多 25 公尺，取整數百分比。樹木、低草與岩石依適性列出各組前三名，實際擺放仍受淨空、季節和素材載入限制。</small>
+<h2>沿路動物</h2><select id="wild" aria-label="動物落點"></select>
+<small>在目前試接路網下，列出離路心 176 像素內的野生動物落點。選一筆即可跳到附近里程。白天找鳥，晨昏留意山羌，入夜再找石虎。天候、遮蔽和探索進度都會影響能否看見。</small><br>
+<button id="local">只看這一段的景物</button></section>
+<h2>橋渡與路口</h2>以遊戲地磚、角色和新路網在瀏覽器試接，畫面為 390 × 620。渡船暫停靠岸。點圖放大。沿路觀察取橋位、路口或小站附近的路心樣點，封路與水路不列入陸路剖面。
+<nav id="bar"></nav>
+<nav><input id="query" placeholder="搜尋地點、道路或代號"><label><input id="bare" type="checkbox">涵洞只看地磚</label><strong id="num"></strong></nav>
+<div id="gallery"></div><dialog id="zoom"><img id="detail" alt="放大的遊戲場景"></dialog>
+<script>
+const {routes,pics,keys,stride}=/*PAYLOAD*/;
+const $=id=>document.getElementById(id), pick=$('pick'), mile=$('mile');
+const colors=['#397940','#84a543','#754677','#287fbb','#47989c','#31488a','#825684','#2b60bb',
+  '#136e5c','#b38434','#c07920','#934031','#905435','#b13b3b','#658cbb','#0c4550'];
+let group=-1, only='', strip=0, bands;
+routes.forEach((r,i)=>pick.add(new Option(r.a+' → '+r.b+' ／ '+r.name,i)));
+function select(index){
+  const r=routes[pick.value];
+  bands=r.data.map(s=>atob(s));
+  mile.max=r.pts.length-1;
+  mile.value=index??Math.floor(r.pts.length/2);
+  const wild=$('wild');
+  wild.replaceChildren(new Option(r.wild.length?'本段 '+r.wild.length+' 處，選一處查看':'這一段沒有近路的觀察點',''));
+  wild.disabled=!r.wild.length;
+  r.wild.forEach(v=>wild.add(new Option(v.km.toFixed(2)+' 公里　'+v.side+'・'+v.name+'　'+v.area,v.km)));
+  if(only){only=r.id;show()}
+  plot();
+}
+function plot(){
+  const r=routes[pick.value], p=r.pts, at=+mile.value, c=$('profile'), W=c.clientWidth, H=230;
+  c.width=2*W;c.height=2*H;
+  const g=c.getContext('2d');
+  g.scale(2,2);
+  const x=i=>10+(W-20)*p[i][0]/r.km;
+  const hi=Math.max(...p.map(q=>q[1])),lo=Math.min(...p.map(q=>q[1]));
+  const read=(i,k)=>bands[strip].charCodeAt(i*stride+k);
+  g.font='13px system-ui';g.fillStyle='#536860';
+  g.fillText('海拔 '+lo+'–'+hi+' m',10,16);
+  g.beginPath();g.moveTo(10,98);
+  p.forEach((q,i)=>g.lineTo(x(i),94-66*(q[1]-lo)/Math.max(1,hi-lo)));
+  g.lineTo(W-10,98);g.fillStyle='#aac1ab';g.fill();
+  g.strokeStyle='#d0ccbf';
+  for(const y of [120,170,220]){g.beginPath();g.moveTo(10,y);g.lineTo(W-10,y);g.stroke()}
+  $('sample').replaceChildren();
+  keys.forEach((name,k)=>{
+    if(!p.some((_,i)=>read(i,k)))return;
+    g.beginPath();p.forEach((_,i)=>g.lineTo(x(i),220-read(i,k)));
+    g.strokeStyle=colors[k];g.lineWidth=1.9;g.stroke();
+    const v=document.createElement('span');v.style.borderColor=colors[k];
+    v.textContent=name+' '+read(at,k)+'%';$('sample').append(v);
+  });
+  g.strokeStyle='#1d342d';g.lineWidth=1;g.beginPath();g.moveTo(x(at),21);g.lineTo(x(at),225);g.stroke();
+  $('dist').textContent=p[at][0].toFixed(2)+' / '+r.km.toFixed(2)+' 公里　海拔 '+p[at][1]+' 公尺';
+  const top=(start,list)=>list.split(' ').map((name,k)=>[name,read(at,start+k)])
+    .filter(a=>a[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3)
+    .map(([name,n])=>name+' '+n+'%').join('、')||'無';
+  $('surface').textContent='地表　'+top(16,'草 土 沙 礫 泥 雪');
+  $('trees').textContent='樹木　'+top(22,'榕樹 樟樹 臺灣欒樹 筆筒樹 扁柏 紅檜 臺灣杉 冷杉 積雪冷杉 圓柏');
+  $('low').textContent='低草與岩石　'+top(32,'蘆葦 蕨類 茶樹 百合 砂岩 灰岩 積雪岩塊');
+  [...$('strip').children].forEach((b,i)=>b.classList.toggle('on',strip===i));
+}
+pick.onchange=()=>select();
+mile.oninput=()=>{$('wild').value='';plot()};
+window.onresize=plot;
+$('profile').onpointerdown=e=>{
+  $('wild').value='';
+  seek((e.offsetX-10)/($('profile').clientWidth-20)*routes[pick.value].km);
+};
+$('wild').onchange=()=>{if($('wild').value)seek(+$('wild').value)};
+function seek(target){
+  const r=routes[pick.value];
+  let i=r.pts.findIndex(p=>p[0]>=target);
+  if(i<0)i=r.pts.length-1;
+  if(i>0&&r.pts[i][0]-target>target-r.pts[i-1][0])i--;
+  mile.value=i;plot();
+};
+function button(parent,text,click){
+  const b=document.createElement('button');b.textContent=text;b.onclick=click;parent.append(b);
+}
+['路心','左側','右側'].forEach((t,i)=>button($('strip'),t,()=>{strip=i;plot()}));
+const bar=$('bar');
+['全部','橋渡 54','涵洞 75','路口 50','小站 30'].forEach((t,i)=>
+  button(bar,t,()=>{only='';group=i-1;$('query').value='';show()}));
+function show(){
+  const gg=$('gallery');gg.replaceChildren();
+  [...bar.children].forEach((b,i)=>b.classList.toggle('on',!only&&i-1===group));
+  for(const p of pics){
+    if((only&&p.road!==only)||(group!==-1&&p.group!==group)||
+      ![p.id,p.title,p.road,p.roadName,p.note].join(' ').toLowerCase().includes($('query').value.toLowerCase()))continue;
+    const a=document.createElement('article'), i=document.createElement('img');
+    const d=document.createElement('div'),t=document.createElement('b'),s=document.createElement('small');
+    i.alt=t.textContent=p.title;i.loading='lazy';
+    i.src='data:image/jpeg;base64,'+($('bare').checked&&p.empty?p.empty:p.src);
+    i.onclick=()=>{$('detail').src=i.src;$('zoom').showModal()};
+    s.textContent=p.id+' · '+p.roadName;
+    d.append(t,s,p.changed?'截圖有變動，待複查。':'',p.note||'');
+    if(p.index!==undefined){
+      const k=routes.findIndex(r=>r.id===p.road);
+      const nav=document.createElement('nav');
+      button(nav,'看附近生態　'+routes[k].pts[p.index][0].toFixed(2)+' 公里',()=>{
+        pick.value=k;select(p.index);$('pick').scrollIntoView({block:'start'});
+      });
+      d.append(nav);
+    }
+    a.append(i,d);gg.append(a);
+  }
+  $('num').textContent=(only?'本段 ':'')+gg.childElementCount+' 處';
+}
+$('zoom').onclick=()=>$('zoom').close();
+$('local').onclick=()=>{only=routes[pick.value].id;group=-1;$('query').value='';show()};
+$('bare').onchange=$('query').oninput=show;
+pick.value=Math.max(0,routes.findIndex(r=>r.id==='mines'));select();show();
+</script></html>

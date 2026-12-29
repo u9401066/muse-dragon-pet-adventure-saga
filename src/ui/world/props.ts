@@ -172,13 +172,17 @@ const base = (key: string): string => key.replace(/-(side|back|open|lit)$/, '');
 const PARTY = ['player', 'sylvie', 'dragon', 'juvenile'];
 export const partySheets = (): string[] => Object.keys(SHEETS).filter((k) => PARTY.includes(base(k)));
 export const suitSheets = (suit?: string): string[] => Object.keys(suits).filter((k) => !suit || k === suit).flatMap((k) => [k, `${k}-side`, `${k}-back`]);
-/** 進這個地區要用的圖：地面、樹石、房屋共用；人物只載入會出場的 */
-const RARE = ['old-dragon', 'ground-snow', 'tower', 'bell', 'school', 'brazier', 'cart', 'gravestone', 'haystack', 'noticeboard', 'stall', 'smithy'];
+/** 地區林帶已用各地的樹種。舊樹只在劇情點名時載入，林帶缺圖時仍有 DRAWN。 */
+const RARE = ['old-dragon', 'ground-snow', 'tower', 'bell', 'school', 'brazier', 'cart', 'gravestone', 'haystack', 'noticeboard', 'stall', 'smithy', 'dead-tree'];
 export function zoneSheets(sprites: readonly string[]): string[] {
   const here = new Set(sprites.map((s) => base(settle(s))));
   includeGestures(here);
   if (here.has('npc-king-dog')) here.add('npc-king-dog-rest');
-  return Object.entries(SHEETS).flatMap(([k, s]) => (s && !PARTY.includes(base(k)) && !(base(k) in suits) && ((s.foot !== PERSON_FOOT && !RARE.includes(k) && !details[k]) && !k.startsWith('trace-') || here.has(base(normalKey(k)))) ? [k] : []));
+  return Object.entries(SHEETS).flatMap(([k, s]) => {
+    if (!s || PARTY.includes(base(k)) || base(k) in suits) return [];
+    const common = s.foot !== PERSON_FOOT && !RARE.includes(k) && !details[k] && !k.startsWith('trace-') && !k.startsWith('tree-');
+    return common || here.has(base(normalKey(k))) ? [k] : [];
+  });
 }
 
 /** 預抓和真正進鎮要用同一份圖。是否有雪依進鎮時的地面決定，含故事指定的積雪。 */

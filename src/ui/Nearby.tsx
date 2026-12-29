@@ -43,7 +43,7 @@ export const helloFrom = (zone: Zone, npc: string, p: SaveData['progress']): str
 export const trick = (thrice: string | undefined, times: number, p: SaveData['progress']): string | undefined => (times === 3 && !metNoOne(p) && dragonSpeaks(p) ? thrice : undefined);
 const lidded = (o: Near, zone: Zone, save: SaveData) => o.kind === 'chest' && !save.progress.opened.includes(`${zone.id}/${o.id}`);
 const nameOf = (near: Near, zone: Zone, save: SaveData) =>
-  near.kind === 'gate' ? near.to === 'kingdom' && departure(zone, save.progress).locked ? '出城前還要做什麼？' : near.label
+  near.kind === 'gate' ? near.to === 'kingdom' && departure(zone, save.progress, zones).locked ? '出城前還要做什麼？' : near.label
     : near.kind === 'npc' ? `和${folkName(near.name)}說話`
     : near.kind === 'foe' ? `靠近${gentleName(near.foe ?? near.id, near.name)}`
     : lidded(near, zone, save) ? near.buried ? '跟小龍一起挖' : '打開箱子' : `查看${gentleText(near.name)}`;

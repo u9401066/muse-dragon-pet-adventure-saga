@@ -131,7 +131,7 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
   /** 按城門、按離開和搭驛馬都在動身以前確認，讀取最新進度。 */
   const blocked = () => {
     if (spot.current !== 'zone' || !book.current) return false;
-    const gate = departure(inside.current, book.current.save.progress);
+    const gate = departure(inside.current, book.current.save.progress, zones);
     if (gate.locked) tell(gateHint(gate.next));
     return gate.locked;
   };
@@ -209,6 +209,7 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
 
   const homeNearby = where === 'zone' ? !!zone.home : walk.place?.name === home.name || Math.hypot(at.current[0] - START[0], at.current[1] - START[1]) < .5;
   const returnHome = (item: string) => {
+    if (blocked()) return;
     const current = book.current;
     let went = false;
     journeyHome(

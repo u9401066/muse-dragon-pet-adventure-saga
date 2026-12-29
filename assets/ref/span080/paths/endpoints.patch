@@ -1,0 +1,22 @@
+--- a/src/engine/realm.ts
++++ b/src/engine/realm.ts
+@@ -351,6 +351,7 @@
+         const cell = cells.get(key);
+         if (cell) cell.push(i); else cells.set(key, [i]);
+       }
++      const endpoints = new Set(ends);
+       for (const e of ends) {
+         const [x, y] = pts[e]!;
+         let b = -1, d = 1.6;
+@@ -359,8 +360,10 @@
+             const cell = cells.get(u * 4096 + v);
+             if (!cell) continue;
+             for (const i of cell) {
+-              if (abs(i - e) < 4) continue;
++              if (i === e) continue;
+               const p = pts[i]!, q = hypot(p[0] - x, p[1] - y);
++              // 排在一起的兩段路，前段終點與後段起點只差一號。同座標的端點仍要相接。
++              if (abs(i - e) < 4 && !(q === 0 && endpoints.has(i))) continue;
+               if (q < d || (q === d && i < b)) { d = q; b = i; }
+             }
+           }

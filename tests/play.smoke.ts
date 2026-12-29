@@ -3,13 +3,14 @@
  * 單獨看每一塊都對、接起來才錯的在這裡擋：人站在哪裡、出錯頁出不出得來、存檔狀態寫什麼。
  */
 import './kit/phaser.ts';
+import '../src/ui/packs-all.ts';
 import { afterEach, expect, test } from 'bun:test';
 import { createElement as h } from 'react';
 import type { Zone } from '../src/content/schema.ts';
 import type { Backend } from '../src/save/book.ts';
 import { defaultSave, type SaveData } from '../src/save/types.ts';
 import { App } from '../src/ui/App.tsx';
-import { towns } from '../src/ui/content.ts';
+import { homeZone, towns } from '../src/ui/content.ts';
 import { stopOf, type Fight } from '../src/ui/flow.ts';
 import { openInside } from '../src/ui/inside-door.tsx';
 import type { Play } from '../src/ui/usePlay.ts';
@@ -73,7 +74,7 @@ function book(at: Pt): SaveData {
 }
 type Desk = { page: () => string; play: () => Play; world: ReturnType<typeof engine>; step: (f: () => unknown) => Promise<void>; /** 撥時鐘，迴圈一路在跑 */ wait: (ms: number) => Promise<void> };
 /** 從封面翻開這本書，走到大地圖上，再交給 walk。backend 沒有給，就照遊戲自己的規則挑存檔的地方 */
-async function playing(save: SaveData, backend: Backend | undefined, walk: (d: Desk) => Promise<void>): Promise<void> {
+async function playing(save: SaveData, backend: Backend | undefined, walk: (d: Desk) => Promise<void>, startAt: 'zone' | 'kingdom' = 'kingdom', fresh = false): Promise<void> {
   hush(); await openInside(); const { World } = await import('../src/ui/world/index.ts'), world = engine(), seek = door.seekWorld;
   stop();
   lend('fetch', () => new Promise(nop));
@@ -91,8 +92,8 @@ async function playing(save: SaveData, backend: Backend | undefined, walk: (d: D
   await onPage(h(Room), async (doc, step) => {
     const wait = (ms: number) => step(async () => { for (let t = 0; t < ms; t += 50) { await run(50, 25); world.frame(); } }), play = () => now!;
     await wait(100);
-    await step(() => play().cover.openBook(0, save)); await wait(500);
-    expect([play().walk.where, [...world.active]]).toEqual(['kingdom', ['kingdom']]);
+    await step(() => play().cover.openBook(0, save, fresh)); await wait(500);
+    expect([play().walk.where, [...world.active]]).toEqual([startAt, [startAt]]);
     await step(() => play().show(null)); await wait(100);
     await walk({ page: () => doc.body.textContent!, play, world, step, wait });
   });
@@ -159,4 +160,35 @@ test('手機滿了，寫不進去：說還沒存好，試了幾次還是不行�
     expect(page()).toContain('還沒存好'); expect(page()).not.toContain('已存檔');
     await wait(20_000); expect(page()).toContain('書現在寫不進去'); expect(page()).not.toContain('已存檔');
   });
+});
+
+test('新書第一筆就有城內座標，城門、離開與驛馬都不能跳過空城堡', async () => {
+  let first: SaveData | undefined;
+  const backend = fine();
+  backend.write = async (_, data) => { first ??= structuredClone(data); };
+  await playing(defaultSave(), backend, async ({ play, step, wait }) => {
+    await wait(1000);
+    expect(first?.player.mapPos?.zone).toBe(homeZone.id);
+    expect(first?.progress.story[homeZone.story]?.beat).toBe(0);
+    for (const leave of [() => play().trip.goKingdom(), () => play().pages.press('leave'),
+      () => play().trip.ride(towns.find(z => z.id === 'millstone')!)]) {
+      await step(leave); await wait(700);
+      expect(play().walk.where).toBe('zone');
+      expect(play().walk.zone.id).toBe(homeZone.id);
+    }
+  }, 'zone', true);
+});
+
+test.each([null,'kingdom','road/silver-ridge','unknown','millstone','everlight-market'])('送行前從 %s 讀檔，回長明城接續主線', async zone => {
+  const save = defaultSave();
+  const beat = zone === 'millstone' || zone === 'kingdom' ? 4 : 1;
+  save.progress.story[homeZone.story] = { beat, at: null, turns: [], ending: null };
+  save.player.mapPos = zone ? { zone, at: [600,800] } : null;
+  await playing(save, fine(), async ({ play, step, wait }) => {
+    expect(play().walk.zone.id).toBe(homeZone.id);
+    expect(play().pages.scene.alone).toBe(beat === 1);
+    expect(play().shelf.save?.progress.story[homeZone.story]?.beat).toBe(beat);
+    await step(() => play().trip.goKingdom()); await wait(700);
+    expect(play().walk.where).toBe('zone');
+  }, 'zone');
 });

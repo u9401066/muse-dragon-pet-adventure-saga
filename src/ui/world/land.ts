@@ -1,3 +1,6 @@
+import { routeFlora } from '../../../assets/map/road051/flora.ts';
+import { habitatMix, pickPlant } from '../../../assets/map/road051/mix.ts';
+import { crossingLayers } from '../../../assets/map/crossings070/layer.ts';
 import { lyingOn, pinsOn, skyAt, snowOn } from '../../../assets/map/daylight/weather.ts';
 import { sedimentTile, soilBrush } from './substrate.ts';
 import { schoolBeds, schoolRuns } from '../../engine/landform/school-wash.ts';
@@ -58,9 +61,11 @@ function strokes(lines: Lines, X: number, Y: number, pad: number, closed = false
   const p = new Path2D(), [l, t, r, b] = [(X - pad) / S, (Y - pad) / S, (X + TILE + pad) / S, (Y + TILE + pad) / S], inside = (q: Pt) => q[0] > l && q[0] < r && q[1] > t && q[1] < b;
   for (const line of lines.lines) {
     if (only !== undefined && line !== lines.lines[only]) continue;
+    // 北徑一段可長過整塊地磚。兩端都在磚外也要畫穿過的線段。
+    const crosses = (a: Pt, d: Pt) => !(a[0]<l && d[0]<l || a[0]>r && d[0]>r || a[1]<t && d[1]<t || a[1]>b && d[1]>b);
     let pen = false;
     for (let i = 0; i < line.length + (closed ? 1 : 0); i++) {
-      const q = line[i % line.length]!, keep = inside(q) || (i > 0 && inside(line[i - 1]!)) || (i + 1 < line.length && inside(line[i + 1]!));
+      const q = line[i % line.length]!, keep = inside(q) || (i > 0 && crosses(q,line[i - 1]!)) || (i + 1 < line.length && crosses(q,line[i + 1]!));
       if (!keep) { pen = false; continue; }
       if (pen) p.lineTo(q[0] * S, q[1] * S); else p.moveTo(q[0] * S, q[1] * S);
       pen = true;
@@ -80,7 +85,7 @@ export class Ground {
   readonly crossings: ReturnType<typeof bridgeSites>;
   readonly entries: Entrance[] = [];
   readonly docks: { x:number; y:number }[] = [];
-  constructor(readonly realm: Realm, private art: Art) { this.crossings = bridgeSites(realm); this.layer.width = this.layer.height = TILE + PAD * 2; }
+  constructor(readonly realm: Realm, private art: Art) { this.crossings = crossingLayers.has(realm) ? [] : bridgeSites(realm); this.layer.width = this.layer.height = TILE + PAD * 2; }
 
   /** 林緣疏密：連續的起伏，樹才會成群而不是平均撒開 */
   private belt(x: number, y: number): number { return 0.54 + 0.22 * sin(x / 156 + y / 227) + 0.15 * cos(x / 81 - y / 62) + 0.1 * sin(x / 314 + y / 410); }
@@ -150,10 +155,23 @@ export class Ground {
       if ((g !== '.' && g !== 't') || !this.open(u, v, 0.8)) return;
       const verge = this.realm.verge(u, v, 3), look = vegetationAt(this.realm,u,v);
       if (!look.trees.length) return;
-      const z=habitatElevation(u,v),key=canopy(look,z,t(8),t(7),snowOn(sun,u,v,z)),stone=/rock|basalt|crag/.test(key);
+      const z=habitatElevation(u,v), snow=snowOn(sun,u,v,z);
+      let key=canopy(look,z,t(8),t(7),snow);
+      const stone=/rock|basalt|crag/.test(key);
+      // 保留榕樹、紅檜、撞月樹和林線針葉的原生樹叢。只混植次生林，再依新樹高檢查淨空。
+      let density=look.dense;
+      if (!stone && verge>.45 && verge<3 && (key==='camphor'||key==='rain-tree'||key==='fern-tree'||key==='cypress')) {
+        const mix=habitatMix(this.realm,u,v,snowTerm(sun.term,pinsOn(sun)),lyingOn(sun,u,v));
+        const weight=Math.min(.82,(3-verge)*.62);
+        density+=(mix.density-density)*weight;
+        if(t(15)<weight){
+          const choice=pickPlant(mix,'tree',t(16));
+          if(choice && this.art[choice]?.naturalWidth) key=choice;
+        }
+      }
       const tall=stone?56+t(9)*74:crownHeight(key,z,132+t(9)*112);
       if (stone && (uphill(this.realm,u,v) || t(12)<.54)) return;
-      if (verge < 0.45 + (tall / S) * 0.22 || t(3) > look.dense * (0.36 + this.belt(x, y)) || !this.realm.dryLand(u, v, 0.55)) return;
+      if (verge < 0.45 + (tall / S) * 0.22 || t(3) > density * (0.36 + this.belt(x, y)) || !this.realm.dryLand(u, v, 0.55)) return;
       put(key, x, y, tall, t(6) > 0.5);
     });
     // 林地的樹根可能在下一塊地磚，樹冠卻在鳥獸正前方。只多看一圈稀疏的動物候選點。
@@ -230,12 +248,15 @@ export class Ground {
       if (plant && this.open(x/S, y/S, .2)) put(plant.key, x, y, plant.size, plant.flip);
     });
     out.push(...riparian(this.realm,X,Y,TILE,halo,this.art,(x,y,h)=>this.open(x/S,y/S,h/S) && !cultivated(fields,x,y)));
-    out.push(...workYards(yards,this.art));
+    const props=workYards(yards,this.art);
+    out.push(...props);
     const trail=trailClearing(X,Y,TILE);
-    const plants=spaced(trail || yards.length ? out.filter(tree=>
-      (!trail || clearOfTrees(tree.x,tree.y,tree.h,tree.key)) && (!yards.length || clearsYard(yards,tree))) : out,X,Y,TILE);
-    if (!clearing.length) return plants;
-    return plants.filter(tree=>tree.h<42 || !clearing.some(a=>
+    const plants=routeFlora(this.realm,this.art,spaced(trail || yards.length ? out.filter(tree=>
+      (!trail || clearOfTrees(tree.x,tree.y,tree.h,tree.key)) && (!yards.length || clearsYard(yards,tree))) : out,X,Y,TILE),props);
+    const clear = crossingLayers.get(this.realm)?.clearance(X,Y,TILE);
+    const visible = clear ? plants.filter(clear) : plants;
+    if (!clearing.length) return visible;
+    return visible.filter(tree=>tree.h<42 || !clearing.some(a=>
       tree.y>=a.y && tree.y-a.y<tree.h+12 && abs(tree.x-a.x)<(tree.w+a.w)*.5+7));
   }
 
@@ -585,12 +606,15 @@ export class Ground {
     }
 
     yield;
+    const works = crossingLayers.get(realm);
+    works?.water(g, this.art, X, Y, TILE);
     // ── 路 ──
     const land = realm.roads.near(cx, cy, 10) || realm.trails.near(cx, cy, 9);
     if (land && !(wet && !coast)) {
       g.save();
       // 航線不是路：海面上不畫泥土
       if (coast && this.shore) g.clip(this.shore);
+      works?.mask(g, X, Y, TILE);
       // 橋板下留出水面，斜跨河流時不會在欄杆旁露出一條平行泥路。
       for (const b of this.crossings) {
         if (abs(b.x-X-TILE/2)>TILE/2+210 || abs(b.y-Y-TILE/2)>TILE/2+210) continue;
@@ -618,7 +642,7 @@ export class Ground {
       g.restore();
     }
     yield;
-    paintBridgeBanks(g, realm, X, Y, this.art, buried);
+    if (!works) paintBridgeBanks(g, realm, X, Y, this.art, buried);
     for (const entry of this.entries) if (abs(entry.x / S - cx) < 24 && abs(entry.y / S - cy) < 24) {
       court(g, entry, realm);
       stopGround(g, entry, realm);
@@ -657,6 +681,7 @@ export class Ground {
     for (const dock of this.docks) if (abs(dock.x-X-TILE/2)<TILE/2+110 && abs(dock.y-Y-TILE/2)<TILE/2+100) {
       for (let k=-6; k<=6; k++) jetty(g, dock.x+12*k, dock.y-21, k+6, 0);
     }
+    works?.finish(g, this.art, X, Y, TILE);
     // 白蝕：地面慢慢退成沒有畫過的紙
     this.grid(X, Y, 40, 90, (x, y, t) => { const f = realm.fade(x / S, y / S); if (f > 0.02) wash(x, y, 70 + t(3) * 24, 58 + t(4) * 18, '#fdf8e8', min(0.96, f * 0.95)); });
     return el;

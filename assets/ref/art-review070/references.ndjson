@@ -313,3 +313,7 @@
 {"file":"assets/ref/art-review070/proof080/clues.jpg","sha":"f8c7ae73bfbb5f559ec060870ff422ab376df74727e5c0e8234bf08d5f830c47","use":"開發參考","note":"七井番薯與衡塔麥苗的物證放大實景，下方為裝備與任務原圖對照。"}
 {"file":"assets/ref/art-review070/proof080/room.jpg","sha":"f6c062ccb95b28e4ddfcbbcb9948410438797fa79f36e2fe2f3a33945018e7b3","use":"開發參考","note":"洗衣房與晚鐘號艙內各一組前後對照，核對船肋、燈具與人物通路。"}
 {"file":"assets/ref/art-review070/proof080/street.jpg","sha":"68e1007f8ad22731a96e452136ad223af2c5f86aa2f1b037c46074cb88d82d23","use":"開發參考","note":"同一門階敲門前後，染坊藍線巢與五雛遷上屋簷，依序對照直式實景。"}
+{"file":"assets/ref/roads080/surface.jpg","sha":"9b7554407f06b3882c268854777a610232629bbb5eda4121f862bd40f6dc99cb","use":"開發參考","note":"三種路面在草地、雪地與溼地交界的試鋪對照。"}
+{"file":"assets/ref/roads080/fork-grass.jpg","sha":"86fc365335aa543a30f8c14d5e9d4810f823312f466b4fd70cb962ba6a53e2a2","use":"開發參考","note":"三岔口土色和車轍接邊，開發驗收用。"}
+{"file":"assets/ref/span080/proof.jpg","sha":"f145c51a1acac6d3028fb717aca4c6b6214190d5c2f53e5852d05d87cad71150","use":"開發參考","note":"定案路線試接地磚，實景對照橋渡、斷橋與渡頭。"}
+{"file":"assets/ref/span080/details.jpg","sha":"6e5ed84674361d1b0905ca9d7cf7be8064fd87b821fa72ad5343a2b2288cc6b2","use":"開發參考","note":"涵洞、溼地、石滬和路口故事實景，檢查通行與遮擋。"}

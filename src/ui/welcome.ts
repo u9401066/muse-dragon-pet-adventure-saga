@@ -38,7 +38,7 @@ export function passingBy(save: SaveData, here: string | null, now: Date): strin
   const ripe = plots.flatMap(({ zone }) => { const mine = progress.plots[zone], crop = cropIn(mine); return mine && crop && growthOf(crop, mine.from, answered) === RIPE ? [{ zone, crop }] : []; })
     .sort((a, b) => Number(b.zone === here) - Number(a.zone === here)).map(({ zone, crop }) => `${zoneById(zone).name}：你種的${crop.name}可以收了。`);
   // 還在走序章，龍巢去不了，先不提石門
-  const early = unmet(homeZone, progress, zones) || (here === homeZone.id && departure(homeZone, progress).locked);
+  const early = unmet(homeZone, progress, zones) || (here === homeZone.id && departure(homeZone, progress, zones).locked);
   const awake = early || absent('dragon', progress) ? [] : awakened(save).filter((b) => doorOf(save, b, taipeiDate(now)) === 'open');
   const doors = awake.length ? [`長明塔底：${awake.slice(0, 2).map((b) => heartOf(b).door).join('和')}今天醒著。`] : [];
   return [...ripe.slice(0, doors.length ? 1 : 2), ...doors];
