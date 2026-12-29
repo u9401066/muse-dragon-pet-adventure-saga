@@ -1,0 +1,126 @@
+import { Survey } from '../../../../src/ui/world/survey.ts';
+import { curvedPath } from '../../../map/road051/bends.ts';
+import { landing } from '../../../map/crossings070/landing.ts';
+import shape from '../../../../src/content/maps/kingdom-shape.json';
+import { TILE } from '../../../../src/ui/world/land.ts';
+import { SCALE as S } from '../../../../src/engine/realm.ts';
+import { realm } from '../../../../src/ui/realm.ts';
+import { roadFile } from '../../../../src/ui/road/art.ts';
+import { LandImages } from '../../../../src/ui/world/district.ts';
+import { reaches } from '../../../map/span080/sheet.ts';
+import { preview } from '../preview.ts';
+import { paths, walk, compare, directions, forks } from './plan.ts';
+
+const current=location.search.includes('current');
+const world=current?realm().retreat(99):preview();
+const lanes=paths(world,current), junctions=forks(lanes);
+const sailing='road-'+shape.roads.findIndex(s=>s.id==='three-lamps');
+
+const turns=lanes.flatMap(l=>{const path=curvedPath(l.pts,l.half/S);return path.slice(1,-1).map((p,i)=>directions(path[i]!,p,path[i+2]!))});
+const sharp=turns.filter(n=>n>=30).length, strongest=Math.max(...turns);
+const images=new LandImages(async key=>{
+  const img=new Image(); img.src=roadFile(key); await img.decode(); return img;
+});
+const survey=new Survey(world,world.faded,images.art,0);
+const ground=survey.ground;
+const {tiles,bends,roadTiles}=walk(lanes,ground.entries);
+const pad=2, full=TILE+pad*2;
+const {floor,round,abs,hypot}=Math;
+let ink:Uint8ClampedArray|undefined;
+// 將遊戲本身畫路用的 Path2D 重描到當下同一張已裁切的畫布，讀完立即還原。
+// 只在開發打包器注入這一個呼叫。不同於從路線資料畫一張必然會通過的理想圖。
+function readRoad(g:CanvasRenderingContext2D, lines:[Path2D,number][]){
+  const original=g.getImageData(0,0,full,full);
+  g.save(); g.strokeStyle='#ff00ff';
+  for(const [p,width] of lines){g.lineWidth=width;g.stroke(p)}
+  g.restore();
+  ink=g.getImageData(0,0,full,full).data;
+  g.putImageData(original,0,0);
+}
+const seen=new Map<string,Uint8Array>();
+function strip(pixels:Uint8ClampedArray,vertical:boolean,offset:number){
+  const row=new Uint8Array(3*TILE);
+  for(let a=0;a<TILE;a++){
+    const u=vertical?offset:a+pad,v=vertical?a+pad:offset;
+    const k=4*(v*full+u);
+    for(let n=0;n<3;n++)row[3*a+n]=pixels[k+n]!;
+  }
+  return row;
+}
+const seams:any[]=[], holes:any[]=[], failed:any[]=[];
+let water=0, dock=0, tested=0, masked=0, joins=0, checks=0, extra=0;
+const inside=(t:number)=>t>=0&&t<TILE;
+async function tile(t:number){
+  const {i,j,points}=tiles[t]!,X=i*TILE,Y=j*TILE;
+  const scene=images.enter(world,[(X+TILE/2)/S,(Y+TILE/2)/S]);
+  await scene.all;
+  ink=undefined;
+  const el=survey.relief.project(ground.tile(i,j),i,j);
+  const data=el.getContext('2d')!.getImageData(0,0,full,full).data;
+  let blank=true,black=0;
+  for(let k=0;k<data.length;k+=128){
+    if(data[k]!+data[k+1]!+data[k+2]!<6)black++;
+    if(data[k]!==data[0]||data[k+1]!==data[1]||data[k+2]!==data[2])blank=false;
+  }
+  if(blank || black>80)failed.push({i,j,blank,black});
+  for(const vertical of [true,false]){
+    const label=(a:number,b:number)=>a+'/'+b+'/'+vertical;
+    const k=label(i,j), last=seen.get(k);
+    if(last){
+      joins++;seen.delete(k);
+      const diff=compare(last,strip(data,vertical,pad));
+      if(diff.longest>=10 || diff.total>=45){
+        const x=X+(vertical?0:diff.index),y=Y+(vertical?diff.index:0);
+        const hit=[world.roads.near(x/S,y/S,30),world.trails.near(x/S,y/S,30)]
+          .map((a,n)=>a&&{d:a.d,line:a.line+(n?world.roads.lines.length:0)})
+          .filter(a=>!!a).sort((a,b)=>a.d-b.d)[0];
+        seams.push({x,y,vertical,...diff,id:hit?lanes[hit.line]!.id:'-',distance:hit?round(hit.d*S):-1});
+      }
+    }
+    seen.set(label(i+Number(vertical),j+Number(!vertical)),strip(data,vertical,pad+TILE));
+  }
+  const decks=current?ground.crossings.map(b=>({x:b.x,y:b.y,w:b.span*.5+95})):
+    reaches.filter(b=>b.drain===undefined).map(b=>({x:b.at[0]*S,y:b.at[1]*S,w:b.beam*.5+85}));
+  const nearby=decks.filter(b=>abs(b.x-X-256)<256+b.w&&abs(b.y-Y-256)<256+b.w);
+  for(const p of points){
+    if(inside(p.x-X)&&inside(p.y-Y))tested++;
+    for(const off of [-.8,-.4,0,.4,.8,-1.32,1.32]){
+      const x=floor(p.x+off*p.nx*p.half)-X,y=floor(p.y+off*p.ny*p.half)-Y;
+      if(!inside(x)||!inside(y))continue;
+      // 舊港口路線包含航線。只略過海上的樣點與海岸抗鋸齒的半個像素。
+      if(current && p.id===sailing){
+        const u=(x+X+.5)/S,v=(y+Y+.5)/S;
+        if(!world.isLand(u,v)||world.coast.near(u,v,.5/S)){water++;continue}
+      }
+      if(nearby.some(b=>hypot(p.x-b.x,p.y-b.y)<b.w)){masked++;continue}
+      const o=((y+pad)*full+x+pad)*4;
+      const colored=ink && ink[o]!>210&&ink[o+1]!<45&&ink[o+2]!>210;
+      checks++;
+      if(!current && p.id==="pier-lane" && !colored && abs(off)<1){
+        const u=x+X-landing.x,v=y+Y-landing.y,c=Math.cos(landing.angle),s=Math.sin(landing.angle);
+        if(abs(u*c+v*s+22)<68 && abs(-u*s+v*c+4)<30 && images.art["span-wood"]?.naturalWidth && data[o]!>data[o+2]!+22){dock++;continue}
+      }
+      if(abs(off)>1){
+        if(!colored||world.verge((x+X)/S,(y+Y)/S,2)*S<7)continue;
+        extra++;
+      }else if(colored)continue;
+      holes.push({id:p.id,km:p.km,x:x+X,y:y+Y,off});
+    }
+  }
+}
+async function batch(start:number,n:number){
+  for(let t=start;t<Math.min(tiles.length,start+n);t++){
+    try{await tile(t)}catch(err){failed.push({i:tiles[t]!.i,j:tiles[t]!.j,error:String(err)})}
+  }
+}
+function result(){return {junctions,roadTiles,doors:ground.entries.length,dock,water,sharp,strongest,tiles:tiles.length,lines:lanes.length,joins,tested,masked,checks,extra,failed,holes,seams,bends}}
+async function photo(x:number,y:number,w=390,h=390){
+  const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
+  const g=canvas.getContext('2d')!,ox=round(x-w/2),oy=round(y-h/2);
+  await images.enter(world,[x/S,y/S]).all;
+  for(let i=floor(ox/TILE);i*TILE<ox+w;i++)for(let j=floor(oy/TILE);j*TILE<oy+h;j++){
+    const el=survey.relief.project(ground.tile(i,j),i,j);g.drawImage(el,pad,pad,TILE,TILE,i*TILE-ox,j*TILE-oy,TILE,TILE);
+  }
+  return canvas.toDataURL('image/jpeg',.94).split(',')[1];
+}
+Object.assign(window,{readRoad,batch,result,photo});

@@ -5,6 +5,11 @@ type Paint = CanvasRenderingContext2D;
 
 // 村口已退到東岸。小船繫在環湖道北側的水灣，舊村口留給石板路。
 export const punts = [[313.15,1089.32,-.48],[310,1090.02,-.02]] as const;
+// 船繫在村口二十格外。用船身外框判斷相交，不能跟村口一起裁去另一磚的船尾。
+const lakeside=(e:Entrance)=>e.x===330*S && e.y===1075*S;
+export function showsPunt(entry:Entrance,X:number,Y:number,size:number) {
+  return lakeside(entry) && punts.some(([u,v])=>Math.abs(u*S-X-size/2)<=size/2+60 && Math.abs(v*S-Y-size/2)<=size/2+60);
+}
 function punt(g: Paint, x: number, y: number, turn: number) {
   g.save(); g.translate(x, y); g.rotate(turn);
   for (const [w, h, color] of [[51, 20, '#132e3980'], [47, 16, '#472e1b'], [45, 14, '#d2a96c'], [40, 11, '#55351f']] as const) {
@@ -22,7 +27,7 @@ function punt(g: Paint, x: number, y: number, turn: number) {
 /** 烘入地磚。兩處例外依王國座標判斷，其他城鎮沿用原本的石板路。 */
 export function stopGround(g: Paint, entry: Entrance, realm: Realm) {
   const {x,y,doorX,doorY} = entry;
-  if (x === 330*S && y === 1075*S) {
+  if (lakeside(entry)) {
     for(const [a,b,turn] of punts) if(realm.isLake(a,b)) punt(g,a*S,b*S,turn);
   } else if (x === 880*S && y === 1078*S) {
     // 東橋在改道後的舊河床。橋墩下的殘水到礫灘為止，留出西側道路與入口。

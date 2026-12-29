@@ -1,3 +1,6 @@
+import { curvedLines } from './bends.ts';
+import { Lines, type Pt } from '../../../src/engine/realm.ts';
+import { roads } from '../../../docs/roads080/routes.json';
 import { expect, test } from 'bun:test';
 import { HALF, SCALE } from '../../../src/engine/realm.ts';
 import { realm } from '../../../src/ui/realm.ts';
@@ -48,4 +51,27 @@ test('石磨鎮與三燈港兩線的草叢留在乾地，跨圖塊的候選位�
     }
   }
   expect(plants).toBeGreaterThan(100);
+});
+
+test('兩版實際路網的弧線折返不變，端點與岔口留在原地，彎心沒有離開行走帶',()=>{
+  const candidates=roads.filter(r=>r.openKey!=='NEVER'&&r.level!=='水路');
+  expect(candidates).toHaveLength(80);
+  for(const trail of [true,false]){
+    const half=trail?HALF.trail:HALF.road;
+    const planned=new Lines(candidates.filter(r=>(r.level==='小徑')===trail)
+      .flatMap(r=>(r.drawnParts??[r.pts]).map(line=>line.map(([x,y]):Pt=>[x!,y!]))));
+    for(const lines of [planned,trail?world.trails:world.roads]){
+      const curved=curvedLines(lines,half);
+      expect(curvedLines(lines,half)).toBe(curved);
+      let max=0;
+      lines.lines.forEach((route,i)=>{
+        const painted=curved.lines[i]!;
+        expect(painted[0]).toEqual(route[0]);
+        expect(painted.at(-1)).toEqual(route.at(-1));
+        for(const p of route)max=Math.max(max,curved.near(...p,half)?.d??Infinity);
+        for(const p of painted)max=Math.max(max,lines.near(...p,half)?.d??Infinity);
+      });
+      expect(max).toBeLessThan(half*.16);
+    }
+  }
 });
