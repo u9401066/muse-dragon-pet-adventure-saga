@@ -1,3 +1,4 @@
+import { recordOf } from '../../../assets/map/road051/observations.ts';
 import { useState, type ReactNode } from 'react';
 import { kingdom } from '../content.ts';
 import { lookedAt, pageAt } from '../realm.ts';
@@ -17,7 +18,9 @@ const all = [...entries,...more];
 const regionOf = (e:Entry) => pageAt.get(e.page)!.region;
 const labels = new Map(kingdom.regions.map(r=>[r.id,r.name]));
 const groups = ['全部','動物','植物','特有','看過','對照'] as const;
+const vergePrefix=lookedAt('field-verge-');
 const found = (e:Entry, flags:readonly string[]) => flags.includes(lookedAt(e.page)) || flags.includes(lookedAt(natureId(e.id))) ||
+  flags.some(f=>f.startsWith(vergePrefix) && recordOf(f.slice(lookedAt('').length))?.site.ref===e.id) ||
   (e.id==='taiwania' && flags.includes(lookedAt('field-tree-mist')));
 
 function Page({e, flags, pairs}:{e:Entry; flags:readonly string[]; pairs:ReturnType<typeof comparisons>}) {

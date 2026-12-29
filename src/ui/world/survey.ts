@@ -63,8 +63,13 @@ const STAND_IN: Readonly<Record<string, string>> = {
 
 /** 樹冠、路邊物件及路肩之間保留空隙。 */
 function roomyWithoutRoad(realm: Realm, x: number, y: number, w: number, h: number) {
-  for (const dx of [0, -.5, .5]) for (const dy of [0, -.5, -1]) {
-    if (realm.verge((x + dx * w) / S, (y + dy * h) / S, 2) < .21) return false;
+  // 寬樹冠裡可能穿過整條小徑。先用外接圓排除遠離路面的物件，再查近路的格點。
+  const reach = Math.hypot(w,h)/(2*S)+.21;
+  if (realm.verge(x/S,(y-h/2)/S,reach)>=reach) return true;
+  // 每格至多 40 像素，最遠角距 28.3 像素，小於小徑半寬加路肩。
+  const nx=2*Math.max(1,Math.ceil(w/80)), ny=2*Math.max(1,Math.ceil(h/80));
+  for (let i=0;i<=nx;i++) for(let j=0;j<=ny;j++) {
+    if (realm.verge((x + (i/nx-.5)*w)/S, (y - j/ny*h)/S, .22) < .21) return false;
   }
   return true;
 }

@@ -1,3 +1,5 @@
+import { siteIds } from '../../../assets/map/road051/observations.ts';
+import { vergeNote } from './verge-notes.ts';
 import { traces } from '../world/old-shores.ts';
 import { seasons, type Term } from '../../../assets/map/daylight/calendar.ts';
 import { sun } from '../../../assets/map/daylight/sun.ts';
@@ -18,8 +20,8 @@ import { giants } from '../world/exploration.ts';
 import { farmPlaces, farmReading, farmNames, type Crop } from '../world/hinterland.ts';
 import { pictures } from './pictures.ts';
 
-export const topics=['田裡','海邊','河邊','大樹','古地景'] as const;
-export type Note = {id:string; kind:typeof topics[number]; group:string; action:string; name:string; url?:string|undefined; look:string; inspect:string; note:string; remark?:{title:string;text:string}|undefined};
+export const topics=['田裡','海邊','河邊','大樹','古地景','沿路生態'] as const;
+export type Note = {id:string; kind:typeof topics[number]; group:string; action:string; name:string; url?:string|undefined; look:string; inspect:string; note:string; remark?:{title:string;text:string;sources?:string[]}|undefined};
 
 // 只在田裡看得到這樣東西的時候配圖。剛插秧的田不能先拿出一大捆成熟的稻穗。
 const cropArt:Record<Crop,Partial<Record<Term,string>>>={
@@ -102,6 +104,7 @@ export const fieldId=(id:string,dragon:boolean)=>!dragon && traces.some(t=>t.id=
 function readField(id:string,flowing?:boolean):Note|undefined {
   if (!id.startsWith('field-')) return;
   const [,kind,tag]=id.split('-');
+  if(kind==='verge')return vergeNote(id);
   if(kind==='past'){
     const alone=id.endsWith(ALONE), site=traces.find(t=>t.id===(alone?id.slice(0,-ALONE.length):id));
     return site?{...site,...(alone?site.alone:{}),kind:'古地景',group:site.id}:undefined;
@@ -147,7 +150,7 @@ function readField(id:string,flowing?:boolean):Note|undefined {
 
 /** 供用字檢查逐條讀取全部季節、潮況與靜止畫面的觀察詞句。 */
 export function fieldWords() {
-  const ids=[...Object.keys(oldFields).flatMap(key=>Object.keys(seasons).map(term=>'field-farm-'+key+'-'+term)),
+  const ids=[...siteIds,...Object.keys(oldFields).flatMap(key=>Object.keys(seasons).map(term=>'field-farm-'+key+'-'+term)),
     ...Object.keys(water).flatMap(tag=>['field-beach-'+tag,'field-rock-'+tag]),
     'field-silt','field-gravel',...traces.flatMap(t=>t.alone?[t.id,t.id+ALONE]:[t.id]),...giants.flatMap(g=>['field-tree-'+g.id,'field-trail-'+g.id])];
   return ids.flatMap(id=>[readField(id,true),readField(id,false)]);

@@ -1,3 +1,5 @@
+import { selectSites } from '../road051/observations.ts';
+import { landDeck, landing } from './landing.ts';
 import { SCALE, type Realm } from '../../../src/engine/realm.ts';
 import { reaches, type Reach } from '../span080/sheet.ts';
 import { bridgeKeys } from '../span080/bridge-art/sheet.ts';
@@ -11,6 +13,8 @@ export const keysFor=(b:Reach)=>b.drain===undefined?bridgeKeys(b):drainKeys(b.dr
 /** 在該次路網建好、開始預載區域前呼叫。roads 包括故事已開放的渡口段，封路只能顯示遺跡。
  * 這裡不決定開路、不碰通行或存檔。船正在行進時 caller 另掛船身，渡頭只保留繩索。 */
 export function installSpans(r:Realm,roads:ReadonlySet<string>,spots:ReadonlySet<string>, options:{movingFerry?:boolean;cartWidth?:number}={}) {
+  selectSites(r,roads);
+  const pier=roads.has('pier-lane');
   const active=reaches.filter(b=>roads.has(b.road));
   const ids=forks080.filter(s=>spots.has(s.id)&&s.backdrop).map(s=>s.id);
   // 限制樹冠和大型岩石的投影，保留矮草、護岸及前後景。只在建立地磚時篩一次。
@@ -49,6 +53,7 @@ export function installSpans(r:Realm,roads:ReadonlySet<string>,spots:ReadonlySet
     },
     nearby(x,y) {
       const keys=new Set<string>();
+      if(pier && Math.hypot(x-landing.x/SCALE,y-landing.y/SCALE)<50){keys.add('span-wood');keys.add('span-pile')}
       for(const b of active)if(Math.hypot(b.at[0]-x,b.at[1]-y)<50)
         for(const k of keysFor(b))keys.add(k);
       for(const s of forks080)if(ids.includes(s.id)&&Math.hypot(s.at[0]-x,s.at[1]-y)<50)
@@ -63,6 +68,7 @@ export function installSpans(r:Realm,roads:ReadonlySet<string>,spots:ReadonlySet
     },
     finish(g,a,x,y,size) {
       paintForks080(g,a,x,y,size,ids);
+      if(pier)landDeck(g,a,x,y,size);
       for(const b of tile(x,y,size)){
         if(b.drain===undefined)drawSpan(g,b,a,options.movingFerry?-1:0);
         else {

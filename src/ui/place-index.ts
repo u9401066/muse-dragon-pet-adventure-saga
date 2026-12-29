@@ -1,3 +1,4 @@
+import { sitesOf, phases, siteId } from '../../assets/map/road051/observations.ts';
 import { traces } from './world/old-shores.ts';
 import { giants } from './world/exploration.ts';
 import { fieldId, fieldNote } from './nature/field-notes.ts';
@@ -105,6 +106,14 @@ export function placeIndex(progress:SaveData['progress'], shown:readonly string[
       at:[pier.x/SCALE,pier.y/SCALE],image:roadFile('boat-side'),note:'找到木棧板，沿著它走到水邊。船離岸後，回頭看看海岸往哪邊彎。'});
   }
   const seen=(id:string)=>flags.has(lookedAt(id));
+  // 同一個觀察點的四季、四潮共用一枚地圖記號，完整記錄放在手札。
+  for(const site of sitesOf(r)){
+    const read=phases(site).map(t=>siteId(site,t)).find(seen);
+    if(!read || !visible(site.at))continue;
+    const page=fieldNote(r,read);
+    if(page?.url)add({kind:'自然觀察',id:'field-verge-'+site.road,at:site.at,name:page.name.split('・')[0]!,
+      image:page.url,note:page.note,keyword:page.remark?.title??'沿路生態'});
+  }
   for(const {at,id,name,url} of traces){
     // 小龍在不在身邊各有一種寫法，看過哪一種就寫哪一種
     const read=[fieldId(id,true),fieldId(id,false)].find(seen);
