@@ -241,7 +241,8 @@ describe('出版前檢查', () => {
 describe('出版與退版演練', () => {
   const dir = mkdtempSync(`${tmpdir()}/publish-`), repo = `${dir}/repo`, far = `${dir}/far.git`;
   // 提交時 git 會把真的倉庫寫在 GIT_DIR 等變數裡，一定要拿掉，不然會改到真的那一個
-  const clean = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith('GIT_'))) as Record<string, string>;
+  // 正式出版會把上一版的提交傳給 doctor。演練的假遠端有自己的歷史，只有明確指定時才傳入。
+  const clean = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith('GIT_') && k !== 'PUBLISHED')) as Record<string, string>;
   const sh = (cmd: string[], env: Record<string, string> = {}, cwd = repo) => { const p = Bun.spawnSync(cmd, { cwd, env: { ...clean, REMOTE: far, ...env } }); return { ok: p.exitCode === 0, out: `${p.stdout}${p.stderr}` }; };
   const git = (...a: string[]) => sh(['git', ...a]).out.trim(), live = (f: string) => { const p = sh(['git', '-C', far, 'show', `gh-pages:${f}`]); return p.ok ? p.out : null; };
   const publish = (...a: string[]) => sh(['bash', 'scripts/publish-web.sh', ...a]);
