@@ -58,7 +58,7 @@ export function cityGate(home: boolean) {
 }
 
 /** 地面、樹石與橋的原圖，隨大區增減。只畫進地面的用一般載法；會當立牌的在背景解好，搬進顯示卡那一刻才不必等 */
-export const landArt = new LandImages(k=>/^(ground|range)-|^(otter|footbridge|stone-bridge)$/.test(k) ? loadImage(roadFile(k)) : loadSheet(roadFile(k), CAST));
+export const landArt = new LandImages(k=>/^(ground|range|span|drain|fork080)-|^(otter|footbridge|stone-bridge)$/.test(k) ? loadImage(roadFile(k)) : loadSheet(roadFile(k), CAST));
 
 /** 名字的上緣：地標寫在屋頂上方，路口故事寫在圖的下緣 */
 const nameTop = (f: Fixture, img: Phaser.GameObjects.Image): number => f.y + (f.gate || f.key==='relief-knights' ? -img.displayHeight - 32 : 4);

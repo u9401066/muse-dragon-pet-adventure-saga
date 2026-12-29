@@ -1,3 +1,6 @@
+import { bridgeFiles } from '../../../assets/map/span080/bridge-art/sheet.ts';
+import { forkFiles080 } from '../../../assets/map/span080/forks/sheet.ts';
+import { drainFiles } from '../../../assets/map/span080/drain/sheet.ts';
 import { yardArt } from './hinterland.ts';
 import { riverArt } from './gorge.ts';
 import { ledges } from './range.ts';
@@ -13,5 +16,5 @@ export const LOOK: readonly Look[] = [
   { tint: [132, 153, 55, 0.22], shade: '#48501a', light: '#edd371', road: '#c79a5e', dust: '#fff0c0', edge: '#5c4426', water: '#4c8a90', trees: ['camphor', 'cypress', 'rain-tree', 'fir', 'camphor'], low: ['fern', 'tea', 'reed', 'lily', 'rock-b'], dense: 0.4, lush: 0.85 },
 ];
 export const winterCrowns = ['rain-tree-winter', 'camphor-winter'];
-export const LAND_ART = [...new Set([...ledges,...riverArt,...yardArt,...winterCrowns,'banyan','red-cypress','juniper','ground-grass', 'ground-snow', 'ground-dirt', 'ground-cobble', 'footbridge', 'stone-bridge', 'otter', 'prop-sheep-gray', ...LOOK.flatMap((l) => [...l.trees, ...l.low])])];
+export const LAND_ART = [...new Set([...Object.keys(bridgeFiles),...Object.keys(forkFiles080),...Object.keys(drainFiles),...ledges,...riverArt,...yardArt,...winterCrowns,'banyan','red-cypress','juniper','ground-grass', 'ground-snow', 'ground-dirt', 'ground-cobble', 'footbridge', 'stone-bridge', 'otter', 'prop-sheep-gray', ...LOOK.flatMap((l) => [...l.trees, ...l.low])])];
 
