@@ -366,8 +366,9 @@ export class KingdomScene extends Phaser.Scene {
       const remaining = this.path;
       this.halt(); this.pace.stop(); paths.release();
       emit('ferry', { ...offer, choose: board => {
-        offer.choose(board);
+        if (!offer.choose(board)) return false;
         if (board && remaining.length) { this.path = remaining; emit('guiding', true); }
+        return true;
       } });
     }
     // 沿路走時若被卡住，就停下來讓孩子自己走

@@ -4,7 +4,7 @@ import { sun } from '../../assets/map/daylight/sun.ts';
 import { WorldEvents, priority, companionState } from '../engine/world-events.ts';
 import { walks } from './walk-tip.ts';
 import { homeZone, folkFiles, quests, scripts, traceFiles, zones } from './content.ts';
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Backend } from '../save/book.ts';
 import { aimsOf } from './aims.ts';
 import { coverOf } from './cover.ts';
@@ -30,8 +30,17 @@ import { on, passage } from './world/link.ts';
 export function usePlay(given: Backend | undefined) {
   const shelf = useShelf(given), { book, save, act } = shelf;
   /** 蓋在地圖上的那一張 */
-  const [overlay, show] = useState<Overlay | null>(null);
-  const notice = useNotice(), { tell, ready } = notice;
+  const [overlay, setOverlay] = useState<Overlay | null>(null);
+  const requests = useNotice();
+  const [events] = useState(() => new WorldEvents(requests.pending));
+  // 換地圖和路邊故事各有自己的取消時機，其餘載入跟著發起的頁面一起收掉。
+  const ready: typeof requests.ready = (job, then, abandon, signal = events.signal) =>
+    requests.ready(job, then, abandon, signal);
+  const notice = { ...requests, ready }, { tell } = notice;
+  const show = useCallback((page: Overlay | null) => {
+    events.display(page);
+    setOverlay(page);
+  }, [events]);
   const walk = useWalk({ book, tell }), { world, stage, zone, at, wild } = walk;
   // 走路時靠近物件、顯示提示不會改變任務。分包內容是原陣列追加，不能只比陣列本身。
   const aims = useMemo(() => save ? aimsOf(save, zone) : null, [save, zone, quests.length, scripts.length, folkFiles.length, traceFiles.length]);
@@ -42,23 +51,24 @@ export function usePlay(given: Backend | undefined) {
   }, [term]);
   useWeather(world, save, overlay, aims?.following?.questId ?? null);
   const trip = useTravel({ walk, shelf, notice, aims, overlay, show }), { mark, goZone, fetchZone, cross, halt, moveTo } = trip;
-  const [events] = useState(() => new WorldEvents());
   const turn = priority(walk.where, !!overlay, !!notice.wait, !!aims?.unread, !!aims?.turn);
   useLayoutEffect(() => { events.sync(walk.where, turn); }, [events, walk.where, turn, overlay]);
+  useLayoutEffect(() => { events.moved(); }, [events, walk.place, walk.beside]);
   const story = useStory({ shelf, notice, aims, free: trip.free && !notice.wait, place: walk.place?.name, show }), { stand, resume } = story;
-  const battle = useBattle({ world, stage, book, zone, at, wild, arrive: walk.arrive, moveTo, act, tell, mark, show, goZone, fetchZone, cross, halt, ready, stand, resume });
+  const battle = useBattle({ events, world, stage, book, zone, at, wild, arrive: walk.arrive, moveTo, act, tell, mark, show, goZone, fetchZone, cross, halt, ready, stand, resume });
   // 碰到了就開打。剛好有別的東西蓋上來，就當作躲過了
   const meet = useRef(battle.meet), was = useRef<Overlay | null>(null);
   meet.current = battle.meet;
   useEffect(() => on('ferry', offer => {
-    if (events.ferry(offer.destination)) show({ kind: 'ferry', offer });
-    else offer.choose(false);
+    const page = { kind: 'ferry', offer } as const;
+    if (events.offer(offer, page)) setOverlay(page);
   }), [events]);
   useEffect(() => on('meet', (m) => {
+    if (!wild.current || !book.current) return;
     const next = events.meet(m.id);
     if (next === 'leave') wild.current?.finish('left');
     if (next === 'fight') meet.current(m);
-  }), [events]);
+  }), [events, book, wild]);
   useEffect(() => {
     const last = was.current?.kind; was.current = overlay;
     if (overlay || walk.where !== 'kingdom') return;
@@ -77,7 +87,7 @@ export function usePlay(given: Backend | undefined) {
       return next === 'pass';
     };
     return () => { delete passage.allow; };
-  }, [book, events]);
+  }, [book, events, show]);
   useAmbience({ walk, save, overlay, stand });
   const cover = coverOf({ shelf, notice, walk, trip, resume, show }), pages = pagesOf({ shelf, walk, trip, overlay, show });
   /** 翻開電子小說。閱讀器另外一包，按了才下載 */

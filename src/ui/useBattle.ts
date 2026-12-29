@@ -32,6 +32,7 @@ export const perksIn = (save: SaveData) => perksOf(save.equipment, (id) => forge
 export const teamFor = (save: SaveData, id: string): Team => ({ perks: perksIn(save), arts: [...skillsOf(save, 'sylvie'), ...skillsOf(save, 'dragon')].map((s) => s.id), equipment: save.equipment, stage: save.dragon.stage, sylvieLevel: save.sylvie.level, solo: absent('sylvie', save.progress), level: levelOf(save.dragon.xp), mastery: forceOf(save, breathOf(foeById(id).kind)), force: Object.fromEntries(BREATHS.map((b) => [b, forceOf(save, b)])), attuned: attuned(save) });
 
 type Trip = {
+  events: import('../engine/world-events.ts').WorldEvents;
   world: World | null; stage: RefObject<HTMLDivElement | null>; book: RefObject<Book | null>; zone: Zone;
   /** 大地圖上的位置、野外的失名者 */
   at: RefObject<[number, number]>; wild: RefObject<Wilds | null>; arrive: (why: Arrival) => void;
@@ -43,7 +44,7 @@ type Trip = {
   /** 正要換地圖就先不去了 */
   halt: () => void;
   /** 先備好內容與圖再繼續 */
-  ready: (job: () => Promise<unknown>, then: () => void) => void;
+  ready: import('./useNotice.ts').Notice['ready'];
   /** 劇本停在哪裡、從那裡接著走 */
   stand: (id: string) => { at: string | null }; resume: (id: string, at?: string) => Overlay | null;
 };
@@ -55,7 +56,7 @@ const PORT = 60;
 /** 野外輸了去哪裡：zone 是最近去過的城鎮，near 是近到可以直接回去 */
 export interface Shelter { zone: Zone; near: boolean; deck: boolean }
 
-export function useBattle({ world, stage, book, zone, at, wild, arrive, moveTo, act, tell, mark, show, goZone, fetchZone, cross, halt, ready, stand, resume }: Trip) {
+export function useBattle({ events, world, stage, book, zone, at, wild, arrive, moveTo, act, tell, mark, show, goZone, fetchZone, cross, halt, ready, stand, resume }: Trip) {
   /** 營火旁找來的幫手，只幫下一場 */
   const helper = useRef<string | null>(null);
   /** 這一場用掉的旅途用品：贏了才真的扣，輸了或中途關掉就和開戰前一樣 */
@@ -106,6 +107,7 @@ export function useBattle({ world, stage, book, zone, at, wild, arrive, moveTo, 
   /** 找住下來的那一隻練習 */
   const befriend = (id: string) => { if (wild.current) fight({ foe: id, object: null, next: null, script: null, wild: { at: [...at.current], mate: true, might: wild.current.might(id) } }); };
   const fight = (f: Fight) => {
+    if (!f.wild && events.waiting) return;
     const { progress, dragon } = book.current!.save, foe = rival(f, book.current!.save);
     if (absent('dragon', progress)) { tell('小龍還躺著，不能陪你喚名。先回晚梨村看看牠。'); wild.current?.finish('left'); return; }
     if (f.curse === REGALIA && regaliaState(progress) !== 'ready') return;
@@ -114,8 +116,20 @@ export function useBattle({ world, stage, book, zone, at, wild, arrive, moveTo, 
     if (f.wild) return begin(f, f.wild);
     // 開場的幫助在這裡定下來；戰鬥中途關掉不會用掉餘燼
     const start = startOf(f, foe, book.current!.save, helper.current);
-    ready(() => needPacks(gradesFor(foe, nearGrades(progress), book.current!.save).map(bankOf)), () => void world!.battle({ foe, scene: f.bridge ? 'east-bridge' : f.heart ? 'tower-deep' : zone.id, height: Math.round(stage.current!.clientHeight * 0.45), solo: absent('sylvie', book.current!.save.progress), stage: dragon.stage, crest: crestOf(book.current!.save), look: dragon.look, vigor: vigor(book.current!.save, breathOf(foe.kind)) })
-      .then(started => { if (started) show({ kind: 'battle', fight: f, foe, start, run: ++runs.current }); }));
+    const owner = book.current, { signal } = events;
+    let cancelled = false, started = false;
+    const live = () => !cancelled && !signal.aborted && owner === book.current;
+    ready(async () => {
+      await needPacks(gradesFor(foe, nearGrades(progress), owner!.save).map(bankOf));
+      if (!live()) return;
+      started = await world!.battle({
+        foe, scene: f.bridge ? 'east-bridge' : f.heart ? 'tower-deep' : zone.id,
+        height: Math.round(stage.current!.clientHeight * 0.45), solo: absent('sylvie', progress),
+        stage: dragon.stage, crest: crestOf(owner!.save), look: dragon.look, vigor: vigor(owner!.save, breathOf(foe.kind)),
+      }, live);
+    }, () => {
+      if (started && live()) show({ kind: 'battle', fight: f, foe, start, run: ++runs.current });
+    }, () => { cancelled = true; }, signal);
   };
   /** 走進心石試煉的下一層 */
   const descend = (b: Breath) => { const { layer, won } = trialOf(book.current!.save, b); fight({ foe: heartOf(b).layers[layer]!.foe, object: null, next: null, script: null, heart: { breath: b, layer, won } }); };

@@ -367,3 +367,18 @@ test('衡塔、內陸雷痕崖與巨樟依所在地掛雪，預載和到場用�
     expect(cold.url.endsWith('/' + snow + '.webp')).toBe(true);
   }
 }));
+
+test('取消喚名後才備好戰鬥圖，地圖不會被關掉', async () => {
+  const { World } = await import('../src/ui/world/index.ts');
+  const sheet = Promise.withResolvers<boolean>(), seen: string[] = [];
+  const w = Object.assign(Object.create(World.prototype), {
+    battleImages: { prepare: () => sheet.promise }, veil: { lift: () => seen.push('揭幕') },
+    game: { scene: { isActive: () => true, sleep: () => seen.push('地圖暫停'), start: () => seen.push('開戰') } },
+  });
+  const controller = new AbortController();
+  const starting = w.battle({}, () => !controller.signal.aborted);
+  controller.abort();
+  sheet.resolve(true);
+  expect(await starting).toBe(false);
+  expect(seen).toEqual([]);
+});
