@@ -14,6 +14,8 @@ article,section{background:#fffcf5;border:1px solid #d4cebe;border-radius:10px;o
 <div id="sample"></div>
 <p id="surface"></p><p id="trees"></p><p id="low"></p>
 <small>拖動滑桿看沿途變化。上圖是路心海拔，下圖是各棲地的適性，可重疊。依起點往終點分左右，在路緣外一格取樣。路心取樣間隔至多 25 公尺，取整數百分比。樹木、低草與岩石依適性列出各組前三名，實際擺放仍受淨空、季節和素材載入限制。</small>
+<h2>沿路動物</h2><select id="wild" aria-label="動物落點"></select>
+<small>在目前試接路網下，列出離路心 176 像素內的野生動物落點。選一筆即可跳到附近里程。白天找鳥，晨昏留意山羌，入夜再找石虎。天候、遮蔽和探索進度都會影響能否看見。</small><br>
 <button id="local">只看這一段的景物</button></section>
 <h2>橋渡與路口</h2>以遊戲地磚、角色和新路網在瀏覽器試接，畫面為 390 × 620。渡船暫停靠岸。點圖放大。沿路觀察取橋位、路口或小站附近的路心樣點，封路與水路不列入陸路剖面。
 <nav id="bar"></nav>
@@ -31,6 +33,10 @@ function select(index){
   bands=r.data.map(s=>atob(s));
   mile.max=r.pts.length-1;
   mile.value=index??Math.floor(r.pts.length/2);
+  const wild=$('wild');
+  wild.replaceChildren(new Option(r.wild.length?'本段 '+r.wild.length+' 處，選一處查看':'這一段沒有近路的觀察點',''));
+  wild.disabled=!r.wild.length;
+  r.wild.forEach(v=>wild.add(new Option(v.km.toFixed(2)+' 公里　'+v.side+'・'+v.name+'　'+v.area,v.km)));
   if(only){only=r.id;show()}
   plot();
 }
@@ -67,9 +73,16 @@ function plot(){
   $('low').textContent='低草與岩石　'+top(32,'蘆葦 蕨類 茶樹 百合 砂岩 灰岩 積雪岩塊');
   [...$('strip').children].forEach((b,i)=>b.classList.toggle('on',strip===i));
 }
-pick.onchange=()=>select();mile.oninput=window.onresize=plot;
+pick.onchange=()=>select();
+mile.oninput=()=>{$('wild').value='';plot()};
+window.onresize=plot;
 $('profile').onpointerdown=e=>{
-  const r=routes[pick.value], target=(e.offsetX-10)/($('profile').clientWidth-20)*r.km;
+  $('wild').value='';
+  seek((e.offsetX-10)/($('profile').clientWidth-20)*routes[pick.value].km);
+};
+$('wild').onchange=()=>{if($('wild').value)seek(+$('wild').value)};
+function seek(target){
+  const r=routes[pick.value];
   let i=r.pts.findIndex(p=>p[0]>=target);
   if(i<0)i=r.pts.length-1;
   if(i>0&&r.pts[i][0]-target>target-r.pts[i-1][0])i--;

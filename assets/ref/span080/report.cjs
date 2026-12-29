@@ -62,6 +62,12 @@ async function survey() {
       return Buffer.from(v).toString('base64');
     });
   }
+  for (const route of map.values()) route.wild=[];
+  for (const [id,km,key,name,side,gap,area] of rows('paths/visitors.csv')) {
+    const r=map.get(id);
+    assert(r && +km>=0 && +km<=r.km+.0001 && +gap<=176, id+' 動物落點超出範圍');
+    r.wild.push({km:+km,key,name,side,area});
+  }
   return map;
 }
 

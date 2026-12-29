@@ -3,6 +3,7 @@ import { roads } from '../../../docs/roads080/routes.json';
 import { sample } from '../../../src/engine/realm.ts';
 import { realm } from '../../../src/ui/realm.ts';
 import { habitatMix, pickPlant } from './mix.ts';
+import { edgeAffinity } from './visitors.ts';
 
 const world = realm();
 
@@ -63,4 +64,16 @@ test('各段路的起點、途中和終點地色合計為一，撞月樹不下�
     expect(Object.values(m.ground).reduce((a, b) => a + b)).toBeCloseTo(1, 8);
     if (m.elevation < 1500) expect(m.plants.taiwania).toBe(0);
   }
+});
+
+test('山羌在林緣逐漸出現，小白鷺守低地緩岸，兩者都不進高山雪坡',()=>{
+  const forest=habitatMix(world,532.96985,586.34515,'first');
+  const shore=habitatMix(world,472.78125,1240.87996,'first');
+  const weights=(z:number)=>edgeAffinity({...forest,elevation:z});
+  expect(edgeAffinity(forest).muntjac).toBeGreaterThan(0);
+  expect(edgeAffinity(shore).egret).toBeGreaterThan(0);
+  expect(weights(325).muntjac).toBe(0);
+  expect(weights(525).muntjac).toBeCloseTo(weights(700).muntjac/2);
+  expect(weights(3100)).toEqual({egret:0,muntjac:0});
+  expect(edgeAffinity({...shore,slope:.12}).egret).toBe(0);
 });
