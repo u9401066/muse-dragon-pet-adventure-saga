@@ -17,7 +17,7 @@
   ],
   "adds": [
     {"id": "scale-hole", "kind": "clue", "sprite": "detail-floor-marks", "name": "水窪旁邊的洞", "at": [10, 23], "talk": ["泥地上有一個拳頭大的洞，邊邊踩得亂七八糟。洞口插著一根樹枝，掛著一塊牌子：「這裡沒有東西。」"]},
-    {"id": "nest-lookout", "kind": "clue", "sprite": "stone-wall", "name": "枯樹前面的矮牆", "at": [5, 25], "talk": ["一段到膝蓋高的矮牆，蹲在後面，剛好看得見枯樹頂上。"]}
+    {"id": "nest-lookout", "kind": "clue", "sprite": "stone-wall", "name": "枯樹前面的矮牆", "at": [4, 25], "talk": ["一段到膝蓋高的矮牆，蹲在後面，剛好看得見枯樹頂上。"]}
   ],
   "changes": [
     {"object": "scale-hole", "ending": "found-poster", "talk": ["牌子換過了。上面寫：「這裡真的沒有東西了。東西在樹上。那是我的，可是現在是牠們的。」"]},

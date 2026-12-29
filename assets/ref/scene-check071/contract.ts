@@ -1,4 +1,6 @@
 /** 與引擎共用格距、身高尺、門檻校正和尋路。此模組只在開發機使用。 */
+import {readFileSync} from 'node:fs';
+import {indoorOffsets} from '../../map/interior/sheet.ts';
 import { createHash } from 'node:crypto';
 import { TILE, routeTo, approach, gatesOf, roomZone, standTiles } from '../../../src/engine/map.ts';
 import type { Zone, ZoneObject } from '../../../src/content/schema.ts';
@@ -36,7 +38,10 @@ export function inspect(z: Zone, room: string|null, images: Map<string,{sha:stri
   });
   const places=map.objects.map(o=>{
     const {key,sheet,file}=texture(o,z.id,!room), image=file?images.get(file):undefined;
-    const {x,base,y,depth}=anchor(o);
+    const a=anchor(o);
+    // 跟 ZoneScene.stand 共用牆邊的局部校正。碰撞格和門檻不跟著圖移動。
+    const [dx,dy]=room&&indoorOffsets[o.id]||[0,0];
+    const x=a.x+(key==='town-qf-mill-side'?-34:dx),base=a.base,y=a.y+dy,depth=a.depth===null?null:a.depth+dy;
     const route=path(standTiles(o));
     const [w,h]=image?.dim??[];
     let rect=null;
@@ -49,4 +54,10 @@ export function inspect(z: Zone, room: string|null, images: Map<string,{sha:stri
   });
   return {scene:z.id+'/'+(room??'@'),name:map.name,gates,places,
     signature:digest(JSON.stringify([ruler,map.rows,map.spawn,map.objects,places,gates]))};
+}
+
+export function engineSignature(){
+  return digest(['assets/map/scale.ts','assets/map/ratio048/facades.ts','src/ui/world/ZoneScene.ts',
+  'assets/map/rooms069/rooms.ts','assets/map/rooms069/floor.ts','assets/map/terrain048/wood.ts',
+  'assets/ref/scene-check071/contract.ts'].map(f=>digest(readFileSync(f))).join());
 }

@@ -76,7 +76,7 @@
       "sprite": "detail-wash-tub",
       "name": "洗魚的大木盆",
       "at": [
-        3,
+        2,
         15
       ],
       "when": "before",

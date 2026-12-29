@@ -70,3 +70,21 @@ node assets/ref/placing-kit/check.cjs /tmp/placement
 | [Ajv](https://github.com/ajv-validator/ajv) | MIT。多款遊戲交換 JSON 時可驗結構，不能代替通路驗算。 |
 | [Flatbush](https://github.com/mourner/flatbush) | ISC。靜態大圖查詢省空間，但要整批建立。本案先列為離線工具。 |
 | [pixelmatch](https://github.com/mapbox/pixelmatch) | ISC。批次比對兩版畫面時排除反鋸齒，光線與鏡頭要先固定。只評估離線使用。 |
+
+## 城鎮、房間與劇情換景
+
+保留原圖審核與擺放審核兩份紀錄。門口看得見的道具，在任務完成後可能擋住另一條路。先查場景版本，再帶角色實走。本機需要 Bun、ImageMagick 及現有的 Playwright 與 Chromium，這些工具不進遊戲包。
+
+```sh
+bun assets/ref/scene-check071/scan.ts /tmp/places
+bun assets/ref/placing-kit/towns.ts /tmp/places
+bun assets/ref/placing-kit/variants.ts /tmp/places
+node assets/ref/placing-kit/town-run.cjs /tmp/focus
+node assets/ref/placing-kit/town-run.cjs /tmp/entrances all
+```
+
+- `stands.csv` 逐一檢查物件和出入口，對照圖檔摘要、地圖與引擎版本。32 區、111 個室內外場景各查復原前後，合計 2,682 個物件位置與 438 個出入口。用遊戲的格距、站位、可達格和互動判定檢查。任務指定目標與一般格心分列，格心有其他目標時仍可能在同一格挪半步選到。
+- 把站位前方各層的透明度依深度疊合，量腳底到頭頂被蓋住的比例。原始擺圖超過一半時列為優先複核，室內偏移與磨坊側門依遊戲校正。未計入角色動作、植栽特效、拆屋頂與淡出。帶路會先挑看得見的站位，最多多繞六格。若沒有更好的站位就沿用原路，過橋喚名、出入門與手動走路照舊。
+- `witnesses.csv` 記錄每件任務物品或痕跡第一次驗到的進度。1,023 組進度去掉相同配置後，檢查 1,010 張配置。2,047 筆添置或變化都曾出現。分季看市集的籃子，北倉鎮做到一半也要看雪牆。這批測的是代表進度，沒有窮舉存檔的所有旗標組合。
+- `warnings.txt` 列出走不到、按不到和直路兩側都繞不過去的位置。岔路旅店的木桶移到井旁、灰渡的矮牆靠岸挪一格、三燈港的洗魚盆西移一格，保留三根燈柱的位置。重跑後沒有警示。
+- [實景試走](../assets/ref/placing-kit/town-stops.jpg) 使用 390 × 760 的 Chromium 視窗。預設走 15 趟，包含三個任務現場，以及東橋遺址、東境哨站、長明舊牆、石磨鎮的前後對照。石磨橋先驗未喚名會停步，再模擬喚名成功繼續走。程式核對最後選中的目標、視線與缺圖，將停步點寫入 `guide.json`。加 `all` 拍 222 張進場照。固定天候取樣點，沒有測每個季節或實體手機。縮圖和自動檢查不會替美術人員簽核。
