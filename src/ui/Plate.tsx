@@ -1,5 +1,8 @@
+import { hasScript, scriptOf } from './content.ts';
 /** 劇情插圖：分包版要等圖包下載，先留好位置，文字不會跳動 */
-import { useEffect, useState } from 'react';
+import { SCENE } from './art-list.ts';
+import { sceneInk } from './scene-ink.ts';
+import { useEffect, useMemo, useState } from 'react';
 import { urlNow, urlOf } from './bundle.ts';
 
 export function Plate({ src }: { src: string }) {
@@ -16,11 +19,16 @@ function PageImage({ src }: { src: string }) {
     urlOf(src).then((u) => { if (live) setUrl(u); }, () => { if (live) setGone(true); });
     return () => { live = false; };
   }, [src, url]);
+  // 單檔版只剩 data URL，依原圖找回節點。安心版的替代遠景不在此表內。
+  const plate = useMemo(() => {
+    if (!src.startsWith('data:')) return inscription(src);
+    const key = Object.keys(SCENE).find(k => SCENE[k] === src);
+    return key ? inscription(key + '.webp') : undefined;
+  }, [src]);
   if (gone) return null;
   if (!url) return <div className="plate wait" aria-hidden="true" />;
   // 直接網址版也先排好插圖高度。小物、圖鑑和安心遠景仍依各自比例排版。
   const webScene = !src.startsWith('data:') && src.includes('/scenes/');
-  const plate = inscription(src);
   const image = <img className="plate" decoding="async" loading={webScene ? 'lazy' : 'eager'} src={url}
     onError={() => setGone(true)} alt={plate?.alt ?? ''}
     style={{ aspectRatio: webScene || src.startsWith('pack:scene-') ? '3 / 2' : undefined, marginBottom: plate ? 0 : undefined }} />;
@@ -77,4 +85,8 @@ function inscription(src: string) {
       <path fill="#512c19" stroke="none" d="M598 280Q591 307 557 329Q525 349 484 335C504 362 553 354 577 325Q603 305 607 281Z" />
     </g>,
   };
+  return sceneInk(src, (id, at) => {
+    const node = hasScript(id) ? scriptOf(id).nodes[at] : undefined;
+    return node?.type === 'choice' ? node.prompt : undefined;
+  });
 }
