@@ -1,3 +1,5 @@
+import { termsIn, type Term } from '../engine/lexicon.ts';
+import { WordCard } from './Words.tsx';
 import { gentleText } from '../../assets/gentle/display.ts';
 import { gentle } from '../../assets/gentle/mode.ts';
 /** 劇情：旁白、對話、殘卷與閱讀題、選擇。逐節點走完一段劇本 */
@@ -10,7 +12,7 @@ import { DialogueImages, upcoming } from '../../assets/runtime/dialogue.ts';
 import { Plate } from './Plate.tsx';
 import { cluesFrom } from './clues.ts';
 import { Entry, Phrases } from './Entry.tsx';
-import { Fragment, type ReactNode, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, type ReactNode, useContext, useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { StoryNode } from '../content/schema.ts';
 import { faceOf, taleArt } from './art.ts';
 import { content, itemById, plateOf, type Script } from './content.ts';
@@ -57,19 +59,16 @@ export function Bubble({ who, face, text, onNext, below }: { who: string; /** �
 /** 有的證詞自己帶了引號，不再包一層；裡面還有引號的，換成雙引號 */
 const quoted = (s: string) => nested(s.startsWith('「') && s.endsWith('」') ? s : `「${s}」`);
 
-type Term = { word: string; meaning: string };
+
 
 /** 可點生難詞的長文 */
-function Prose({ text, terms, zh, en, letter, grade, onWord }: { text: string; /** 是信：署名另外排 */ letter: boolean; grade: number; terms: readonly Term[]; /** 海語讀物，和每一段底下的中文 */ en: boolean; zh?: readonly string[] | undefined; onWord: (t: Term) => void }) {
-  // 英文要整個字才算，大小寫不分；長的先比，give it back 才不會只比到 give
-  const words = terms.map((g) => (/^[\x00-\x7f]+$/.test(g.word) ? `\\b${g.word}\\b` : g.word)).sort((a, b) => b.length - a.length), split = words.length ? new RegExp(`(${words.join('|')})`, 'i') : null;
-  const plain = (p: string) => (split ? p.split(split).map((s, k) => {
-    const g = terms.find((t) => t.word.toLowerCase() === s.toLowerCase());
-    return g ? <button key={k} type="button" className="term" onClick={() => onWord(g)}>{s}</button> : s;
-  }) : p);
+function Prose({ text, terms, zh, en, letter, grade, active, card, onWord }: { text: string; /** 是信：署名另外排 */ letter: boolean; grade: number; terms: readonly Term[]; /** 海語讀物，和每一段底下的中文 */ en: boolean; zh?: readonly string[] | undefined; active: string | undefined; card: string; onWord: (t: Term, source: HTMLButtonElement) => void }) {
+  const split = termsIn(terms);
+  const plain = (p: string) => split(p).map(({ part, term }, k) => term ?
+    <button key={k} type="button" className="term" aria-expanded={active === term.word} aria-controls={active === term.word ? card : undefined} onClick={e => onWord(term, e.currentTarget)}>{part}</button> : part);
   const lines = letter ? flourish(text, grade) : undefined;
   return <>{text.split('\n\n').map((p, i) => (
-    <Fragment key={i}><p data-p={i} lang={en ? 'en' : undefined} className={p.includes('\n') ? 'verse' : undefined}>{lines?.[i]?.some((l) => l.style) ? lines[i].map((l, k, all) => <Fragment key={k}>{l.style ? <span className={l.style}>{l.text}</span> : plain(l.text)}{k < all.length - 1 && !l.style && !all[k + 1]!.style && '\n'}</Fragment>) : plain(p)}</p>{zh?.[i] && <p className="zh">{gentleText(zh[i])}</p>}</Fragment>
+    <Fragment key={i}><p data-p={i} lang={en ? 'en' : undefined} className={p.includes('\n') ? 'verse' : undefined}>{lines?.[i]?.some((l) => l.style) ? lines[i].map((l, k, all) => <Fragment key={k}>{l.style ? <span className={l.style}>{plain(l.text)}</span> : plain(l.text)}{k < all.length - 1 && !l.style && !all[k + 1]!.style && '\n'}</Fragment>) : plain(p)}</p>{zh?.[i] && <p className="zh">{gentleText(zh[i])}</p>}</Fragment>
   ))}</>;
 }
 
@@ -88,7 +87,12 @@ function ReadAloud({ id, text }: { id: string; text: string }) {
 
 export function Page({ node, grade = 3, ink, found, art, tale, sea, done, keep, q = 0, spot, esc, onDone }: { spot?: Spot | undefined; /** 自己就是一張的時候，返回和 Esc 等於按最下面的按鈕；有「先離開」的就不寫 */ esc?: boolean; /** 這一篇是寫給幾年級的 */ grade?: number; ink?: Ink | undefined; keep?: string | undefined; q?: number; found?: string | undefined; node: { title: string; text: string; glossary?: Term[] | undefined; hand?: Hand | undefined }; art?: string | undefined; tale?: boolean; sea?: Sea | undefined; done: string; onDone: () => void }) {
   const [beside, setBeside] = useState(!!sea?.open), zh = beside ? sea?.zh?.split('\n\n') : undefined;
-  const [word, setWord] = useState<Term | null>(null);
+  const [word, setWord] = useState<Term | null>(null), source = useRef<HTMLButtonElement | null>(null), card = useId();
+  const close = () => { setWord(null); source.current?.focus({ preventScroll: true }); };
+  const toggle = (t: Term, button: HTMLButtonElement) => {
+    source.current = button;
+    setWord(word?.word === t.word ? null : t);
+  };
   const desk = useContext(DeskContext), box = useRef<HTMLDivElement>(null), [from] = useState(() => (spot === undefined && keep && desk.markOf(keep)?.y) || 0), here = useHere<HTMLHeadingElement>();
   const paras = () => [...box.current!.querySelectorAll<HTMLElement>('p:not(.zh)')], touched = useRef(false), timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   /** 回到上次讀到的那一段；插圖晚到會把字往下推，所以載入後再對一次 */
@@ -113,10 +117,10 @@ export function Page({ node, grade = 3, ink, found, art, tale, sea, done, keep, 
       {sea && <div className="aids"><ReadAloud id={sea.key} text={gentleText(node.text)} />{sea.zh && <button type="button" className={beside ? 'quiet small on' : 'quiet small'} aria-pressed={beside} onClick={() => setBeside(!beside)}>中文對照</button>}</div>}
       <Veil ink={ink} text={gentleText(node.text)} art={plate} again={q > 0 || from > 0 || spot !== undefined}><div className="scroll" ref={box} onScroll={note} onLoadCapture={back} onPointerDown={() => { touched.current = true; }} onWheel={() => { touched.current = true; }}>
         {plate}
-        <Prose text={dotted(nested(gentleText(node.text)))} terms={(node.glossary ?? []).map(({word,meaning}) => ({word: gentleText(word), meaning: gentleText(meaning)}))} onWord={setWord} zh={zh} en={!!sea} letter={hand === 'letter'} grade={grade} />
+        <Prose text={dotted(nested(gentleText(node.text)))} terms={(node.glossary ?? []).map(({word,meaning}) => ({word: gentleText(word), meaning: gentleText(meaning)}))} onWord={toggle} card={card} active={word?.word} zh={zh} en={!!sea} letter={hand === 'letter'} grade={grade} />
       </div></Veil>
-      {word && <p className="gloss" role="status"><b>{word.word}</b>　{word.meaning}</p>}
-      <button type="button" className="go" data-back={esc || undefined} onClick={onDone}>{done}</button>
+      {word && <WordCard key={word.word} id={card} term={word} onClose={close} />}
+      <button type="button" className="go" data-back={esc && !word || undefined} onClick={onDone}>{done}</button>
     </section>
   );
 }

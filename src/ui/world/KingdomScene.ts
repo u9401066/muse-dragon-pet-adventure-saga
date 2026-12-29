@@ -180,7 +180,6 @@ export class KingdomScene extends Phaser.Scene {
   private stuck = 0;
   private stalled = 0;
   private corners = 0;
-  private stepped = 0;
   /** 沿路走：還沒走完的路點 */
   private path: Pt[] = [];
   /** 正在找的路：一格畫面算一點，算好才出發 */
@@ -386,9 +385,8 @@ export class KingdomScene extends Phaser.Scene {
     this.daylight.update(delta, this.party, hold.on);
     this.ridges(dt,hold.on);
     this.clouds?.update(dt, hold.on || sky.still, this.daylight.light, Math.min(1, sky.fog * 1.25), clouds);
-    this.groundTrail?.update(this.party.x, this.party.y, ground, dt);
-    if (!sea && (this.stepped += went * S) > CYCLE.hero / 2) { this.stepped %= CYCLE.hero / 2; emit('step', onBridge(realm,p.x*S,p.y*S)?.gate.material ?? (ground === '=' ? 'stone' : 'grass')); }
-    if (sea) this.stepped = 0;
+    this.groundTrail?.update(this.party.x, this.party.y, ground, dt, this.party.steps);
+    if (!sea && this.party.steps.landed) { emit('step', onBridge(realm,p.x*S,p.y*S)?.gate.material ?? (ground === '=' ? 'stone' : 'grass')); }
     // 王國光圈只有門口與居民兩種，沒有任務光圈的脈動。只在跨過距離門檻時更新。
     for (const marker of this.halos) {
       const [a, b] = marker.at, dx = a - p.x, dy = b - p.y;

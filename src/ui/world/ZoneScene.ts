@@ -160,8 +160,6 @@ export class ZoneScene extends Phaser.Scene {
   private lamp: Phaser.GameObjects.Image | null = null;
   private torch: Phaser.GameObjects.Image | null = null;
   private tick = 0;
-  /** 走了多遠，夠一步就出聲 */
-  private stride = 0;
   private pace = new Pace();
   /** 開門的暗場進行中 */
   private busy = false;
@@ -1016,10 +1014,9 @@ export class ZoneScene extends Phaser.Scene {
         else { p.x=party.x; p.y=party.y; this.stopWalk(); }
       }
     }
-    this.stride += Math.hypot(p.x - party.x, p.y - party.y);
-    if (this.stride > CYCLE.hero / 2) { this.stride %= CYCLE.hero / 2; emit('step', this.sole(p.x, p.y)); }
     party.moveTo(p.x, p.y, dt, held);
-    this.groundTrail?.update(p.x, p.y, '', dt);
+    if (party.steps.landed) emit('step', this.sole(p.x, p.y));
+    this.groundTrail?.update(p.x, p.y, '', dt, party.steps);
     this.torch?.setPosition(p.x, p.y - 26);
     if (this.blank?.image.alpha) this.blank.wipe(p.x, p.y, 230 * (1 + boots.sight));
     const flow: Traffic = { player: party, peers: this.residents, dx, dy };

@@ -41,6 +41,15 @@ const look = () => {
       if (top && !e.contains(top) && !top.contains(e) && !top.closest('.toast')) { const sheet = top.closest('.sheet,.cover,.veil,.novel,.talk,.panel'); if (!sheet || sheet.contains(e)) out.push(`按鈕被蓋住 ${name(e)} ← ${name(top)}`); }
     }
   }
+  // 展開說明必須有能按到的收起鈕。上層確認視窗出現時，它才是目前的返回目標。
+  if (!root.querySelector('[aria-modal="true"]')) {
+    for (const id of new Set([...root.querySelectorAll('.term[aria-expanded="true"]')].map(t => t.getAttribute('aria-controls')))) {
+      const b = id && document.getElementById(id)?.querySelector('[data-back="detail"]');
+      if (!b || !seen(b)) { out.push('詞義缺少收起鈕'); continue; }
+      const r = shown(b);
+      if (r.r - r.l < 43.9 || r.b - r.t < 43.9 || !b.contains(document.elementFromPoint((r.l + r.r) / 2, (r.t + r.b) / 2))) out.push('詞義收起鈕太小或被遮住');
+    }
+  }
   // 六、首頁的按鈕不可以蓋到封面的三個人：腳底在原圖 73% 高的地方，裁切方式照 opening.css（50% 72%）
   const art = root.querySelector('.title .jacket img'), front = root.querySelector('.title .binding.front');
   if (art && front && art.naturalWidth) {

@@ -1,3 +1,4 @@
+import { Words } from './Words.tsx';
 /** 遊戲主畫面：最外面這一層。翻開書以後才看得到的在 Inside.tsx，另外一包；接線在 usePlay.ts，進度由 src/save 結算與保存 */
 import { petName } from '../engine/names.ts';
 import type { Backend } from '../save/book.ts';
@@ -51,7 +52,7 @@ export function App({ backend, onPlay }: { backend?: Backend | undefined; /** �
 
   return (<DeskContext.Provider value={desk}><EditionContext.Provider value={play.edition}>
     <main className="phone" data-text={desk.size} {...steady} onClick={click}>
-      <div ref={walk.stage} className="stage" />
+      <Words page={o}><div ref={walk.stage} className="stage" />
       {where === 'title' && <Title slots={shelf.slots} where={shelf.backend?.where ?? 'none'} ready={!!world} failed={walk.failed} tries={walk.tries} onAgain={walk.retry} error={shelf.error}
         onOpen={(i) => { const s = shelf.slots![i]; if (s && 'save' in s) cover.openBook(i, s.save); }} onNew={cover.begin} onDrawn={(last) => void cover.settle(last)} onAhead={() => void cover.ahead()}
         onLettered={play.lettered} onPractice={() => play.lettered(() => show({ kind: 'practice' }))} onNovel={() => play.novel()} onTruth={(who) => play.truth(who)} onRetry={shelf.list} onRemove={shelf.remove} onTake={shelf.take} fresh={play.edition.fresh} />}
@@ -64,6 +65,7 @@ export function App({ backend, onPlay }: { backend?: Backend | undefined; /** �
       {o?.kind === 'practice' && <Practice save={null} onAnswer={() => { /* 從封面進來的不留紀錄 */ }} onClose={() => show(null)} />}
       {o?.kind === 'novel' && <Novel save={save ? (readAll(save.progress) ? save : null) : finishedOf(shelf.slots)} onClose={() => show(o.back ? { kind: 'panel', tab: o.back } : null)} />}
       {o?.kind === 'truth' && <Truth who={o.who} save={save ?? latest(shelf.slots)?.save ?? null} onClose={() => show(o.back ? { kind: 'panel', tab: o.back } : null)} />}
+      </Words>
       {wait && <Waiting wait={wait} onLater={notice.later} />}
       {where !== 'title' && book.current?.state === 'conflict' &&
         <Conflict book={book.current} here={where === 'zone' ? zone.name : '路上'} onOther={cover.backToTitle} />}

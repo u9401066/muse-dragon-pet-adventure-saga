@@ -1,4 +1,4 @@
-import { childFrame, stride as childStride } from '../../../assets/map/party/apprentice.ts';
+import { childFrame } from '../../../assets/map/party/apprentice.ts';
 import { foot } from '../../../assets/map/party/appearance.ts';
 import { groundOrigin } from '../../../assets/map/party/march.ts';
 import { FogUpload } from '../../../assets/map/atlas/fogUpload.ts';
@@ -10,6 +10,7 @@ import { Pause, type Attention } from '../../../assets/map/gestures/dragon/pause
 import { Poses } from '../../../assets/map/gestures/dragon/pose.ts';
 import { Skins } from '../../../assets/map/party/skins.ts';
 import { frameAt, readyStride, stepTo, forgetBounds } from './gait.ts';
+import { CYCLE, Footsteps, gait, response } from './gait-clock.ts';
 import { Halo } from './halo.ts';
 import { attire } from './link.ts';
 import { SHEETS } from './props.ts';
@@ -27,8 +28,9 @@ export function face(img: Phaser.GameObjects.Image, who: string, dx: number, dy:
 /** 起步與停步的緩衝：搖桿放開後再滑一小步，轉向時也不會瞬間折返 */
 export class Pace {
   x = 0; y = 0;
+  constructor(private readonly timing: { startMs: number; brakeMs: number } = response) {}
   toward(x: number, y: number, dt: number): this {
-    const k = 1 - Math.exp(-dt / (x || y ? 70 : 45));
+    const k = 1 - Math.exp(-dt / (x || y ? this.timing.startMs : this.timing.brakeMs));
     this.x += (x - this.x) * k; this.y += (y - this.y) * k;
     if (!x && !y && Math.hypot(this.x, this.y) < 0.06) this.x = this.y = 0;
     return this;
@@ -36,8 +38,7 @@ export class Pace {
   stop(): void { this.x = this.y = 0; }
 }
 
-/** 走完左右各一步的長度（畫面單位），小龍的步子比較碎 */
-export const CYCLE = { hero: childStride, guide: 50, dragon: 26, folk: 46 } as const;
+export { CYCLE };
 
 /** 正式立牌保留彼此的身高差；墨線小人一律同高 */
 export const stature = (img: Phaser.GameObjects.Image, who: string, size: number): number => (SHEETS[who] ? figureScale(who) * (size / 64) : size / img.height);
@@ -64,15 +65,15 @@ export class Party {
   /** 希爾薇：走在隊伍最後面，穿著目前的行裝 */
   readonly guide: Phaser.GameObjects.Image;
   private readonly guideSize: number;
-  private guideWent = 0;
+  private readonly guideSteps = new Footsteps(gait.guide);
   interest?: Attention;
   constrain?: (body: { x: number; y: number }) => void;
   private readonly pause = new Pause();
   private readonly poses: Poses;
   private readonly skins: Skins;
   private trail: { x: number; y: number }[] = [];
-  private went = 0;
-  private dragonWent = 0;
+  readonly steps = new Footsteps(gait.hero);
+  private readonly dragonSteps = new Footsteps(gait.dragon);
   /** 站著不動多久（毫秒） */
   private rest = 0;
   /** 離上一次趁閒畫步伐多久（毫秒） */
@@ -115,7 +116,8 @@ export class Party {
   sailTo(x: number, y: number): void {
     if (this.hero.visible) {
       this.trail.length = 0;
-      this.rest = this.went = this.dragonWent = this.guideWent = 0;
+      this.rest = 0;
+      this.steps.reset(); this.guideSteps.reset(); this.dragonSteps.reset();
       this.pause.reset();
       this.hero.setVisible(false);
       this.dragon.setAlpha(0).setOrigin(.5, this.dragon.originY);
@@ -139,31 +141,35 @@ export class Party {
     const extra = Math.round(Math.max(0, (shape?.mapScale ?? 1) - 1) * 5);
     const dx = x - this.x, dy = y - this.y, moved = Math.hypot(dx, dy);
     this.x = x; this.y = y;
+    this.steps.advance(moved > .05 ? moved : 0, dt, Math.abs(dx) <= Math.abs(dy) * .9);
     if (moved > 0.05) {
-      this.went += moved; this.rest = 0; this.toward = [dx, dy];
-      face(this.hero, 'player', dx, dy, this.still ? undefined : childFrame(this.went));
+      this.rest = 0; this.toward = [dx, dy];
+      face(this.hero, 'player', dx, dy, this.still ? undefined : childFrame(this.steps.distance));
       const last = this.trail.at(-1);
       if (!last || Math.hypot(last.x - x, last.y - y) > 4) this.trail.push({ x, y });
       if (this.trail.length > 17 + extra * 2) this.trail.shift();
-    } else if (this.rest < 60) {
+    } else if (this.rest < response.settleMs) {
       // 剛停下來：等一下才收腳，轉彎時不會一直閃回站姿
-      if ((this.rest += dt) >= 60) { this.went = 0; face(this.hero, 'player', ...this.toward); }
+      if ((this.rest += dt) >= response.settleMs) face(this.hero, 'player', ...this.toward);
     } else this.rest += dt;
     this.hero.setPosition(x, y).setDepth(y);
     // 站著時輕輕呼吸
     this.hero.scaleY = this.heroSize * (this.still || moved > 0.05 ? 1 : 1 + Math.sin(this.rest / 420) * 0.008);
     this.shades[0]!.setPosition(x, y + 1).setDepth(y - 1).setAlpha(this.hero.alpha).setVisible(this.hero.visible);
     const goal = this.lure ?? this.trail.at(-9 - extra) ?? this.trail[0] ?? { x: x - this.separation, y: y + 6 };
-    const far = Math.hypot(goal.x - this.dragon.x, goal.y - this.dragon.y), from = { x: this.dragon.x, y: this.dragon.y }, way = [goal.x - from.x, goal.y - from.y] as const;
-    let ran = 0;
+    const far = Math.hypot(goal.x - this.dragon.x, goal.y - this.dragon.y), from = { x: this.dragon.x, y: this.dragon.y };
     if (far > 3 && (this.lure || Math.hypot(x - this.dragon.x, y - this.dragon.y) > this.separation)) {
       const k = Math.min(1, dt * (this.lure ? 0.004 : 0.007));
       this.dragon.x += (goal.x - this.dragon.x) * k;
       this.dragon.y += (goal.y - this.dragon.y) * k;
-      ran = Math.hypot(this.dragon.x - from.x, this.dragon.y - from.y);
-      this.dragonWent += ran;
-      if (SHEETS[this.pet]) face(this.dragon, pet, ...way, ran > 0.015 && !this.still && stride ? frameAt(this.dragonWent * stride, CYCLE.dragon) : undefined);
-      else if (Math.abs(way[0]) > 1) this.dragon.setFlipX(way[0] > 0); // 墨線小龍原圖朝左
+    }
+    // 到橋邊、牆角會修正站位。用修正後的距離與方向，原地受阻時不踏步。
+    this.constrain?.(this.dragon);
+    const rx = this.dragon.x - from.x, ry = this.dragon.y - from.y, ran = Math.hypot(rx, ry);
+    this.dragonSteps.advance(ran, dt, Math.abs(rx) <= Math.abs(ry) * .9, stride);
+    if (ran > .015) {
+      if (SHEETS[this.pet]) face(this.dragon, pet, rx, ry, !this.still && stride ? frameAt(this.dragonSteps.distance, CYCLE.dragon) : undefined);
+      else if (Math.abs(rx) > 1) this.dragon.setFlipX(rx > 0); // 墨線小龍原圖朝左
     } else if (SHEETS[this.pet] && this.dragon.texture.key.endsWith('~walk')) face(this.dragon, pet, x - from.x, y - from.y);
     const { dragon, pause } = this;
     dragon.scaleX = shape ? this.guideSize * shape.mapScale : this.petSize;
@@ -187,7 +193,6 @@ export class Party {
     }
     // 到了就低頭刨土
     this.dragon.setRotation(this.lure && far < 12 && !this.still ? Math.sin(this.scene.time.now / 70) * 0.09 : 0);
-    this.constrain?.(this.dragon);
     this.dragon.setDepth(this.dragon.y - 0.5);
     this.shades[1]!.setPosition(this.dragon.x, this.dragon.y + 1).setDepth(this.dragon.y - 1.5).setAlpha(this.dragon.alpha).setVisible(this.dragon.visible);
     this.dragon.scaleY = this.dragon.scaleX * (this.still || held || ran ? 1 : 1 + Math.sin(this.scene.time.now / (pause.gesture === 'rest' ? 540 : 260)) * 0.02);
@@ -219,15 +224,16 @@ export class Party {
     const { guide } = this, who = this.skins.guide || (guide.scene.textures.exists(attire.suit) ? attire.suit : 'sylvie');
     const goal = this.trail[0] ?? { x: this.x + 26, y: this.y + 2 }, dx = goal.x - guide.x, dy = goal.y - guide.y;
     guide.setVisible(!attire.away && !this.apart && this.together);
-    let ran = 0;
+    const fromX = guide.x, fromY = guide.y;
     if (Math.hypot(dx, dy) > 3 && Math.hypot(this.x - guide.x, this.y - guide.y) > 40) {
       const k = Math.min(1, dt * 0.006);
-      guide.x += dx * k; guide.y += dy * k; ran = Math.hypot(dx, dy) * k;
+      guide.x += dx * k; guide.y += dy * k;
     }
-    this.guideWent += ran;
-    if (ran > 0.015) face(guide, who, dx, dy, this.still ? undefined : frameAt(this.guideWent, CYCLE.guide));
-    else if (guide.texture.key.endsWith('~walk') || guide.texture.key.replace(/-(side|back)$/, '') !== who) face(guide, who, this.x - guide.x, this.y - guide.y);
     this.constrain?.(guide);
+    const rx = guide.x - fromX, ry = guide.y - fromY, ran = Math.hypot(rx, ry);
+    this.guideSteps.advance(ran, dt, Math.abs(rx) <= Math.abs(ry) * .9);
+    if (ran > .015) face(guide, who, rx, ry, this.still ? undefined : frameAt(this.guideSteps.distance, CYCLE.guide));
+    else if (guide.texture.key.endsWith('~walk') || guide.texture.key.replace(/-(side|back)$/, '') !== who) face(guide, who, this.x - guide.x, this.y - guide.y);
     guide.setDepth(guide.y - 0.2);
     this.shades[2]!.setPosition(guide.x, guide.y + 1).setDepth(guide.y - 1.2).setAlpha(guide.alpha).setVisible(guide.visible);
   }

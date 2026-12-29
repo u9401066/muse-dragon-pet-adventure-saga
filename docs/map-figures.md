@@ -25,3 +25,9 @@
 
 1. 石磨鎮、無聲穀窖第二幕以後的新人物（`npc-list.md` 第 7 節）：先設定圖，再正面立牌。
 2. 其餘人物的側面與背面，一個地區一包，同一區的人一起畫才分得開。
+
+## 調整走路動作
+
+- 大地圖、城鎮、室內及長路共用 `src/ui/world/gait-clock.ts`。孩子、希爾薇和龍各有一份 `gait`。先量原畫左右腳各跨一步的距離 `cycle`，單位是地圖像素。慢走到快走的兩個速度用 `slowSpeed`、`fastSpeed` 設定，單位是像素／秒。慢走的步幅乘上 `short`，快走乘上 `long`，中間依速度漸變。正、背面再乘上 `depth`。同一速度下縮短步幅，步頻就會加快。
+- `response` 裡的 `startMs`、`brakeMs` 決定搖桿加速與減速的反應，`settleMs` 決定站定後過多久收腳。地圖速度仍由 `realm.ts` 的 `STROLL`、`ZoneScene.ts` 的城內速度與長路 `route.ts` 的 `SPEED` 控制，鞋子加成沿用原判定。鎮民另按 `assets/map/folk066` 的職分、作息與原圖腿長計步。
+- 每幀先處理碰撞與靠回橋面，再以實際位移推進步伐。腳步聲與地上的痕跡讀取同一個 `landed`。停住不累計，搭船清空，靠岸重新起步。改過步幅後跑 `bun run t ./tests/ferry-motion.smoke.ts ./tests/gait.smoke.ts`，檢查變速、轉向與靠岸。

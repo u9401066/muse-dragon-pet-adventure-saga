@@ -10,12 +10,13 @@ import { branches, roadY, WIDTH } from '../../../assets/maps/expedition/route.ts
 import { lens, objectScale, stops } from '../../../assets/maps/expedition/scale.ts';
 import { drawTerrain } from '../../../assets/maps/expedition/terrain.ts';
 import { kingdom } from '../content.ts';
+import { CYCLE, type Footsteps } from '../world/gait-clock.ts';
 import { attire } from '../world/link.ts';
 import { landmark, landmarkOf, type Art } from './art.ts';
 import { atEnd, SHOULDER, stationAt, type Facing, type Trek } from './walk.ts';
 
 type Paint = CanvasRenderingContext2D;
-export interface Look { face: Facing; flip: boolean; /** 走了多遠，決定步伐 */ gone: number; walking: boolean; pet: 'dragon' | 'juvenile'; /** 希爾薇的行裝 */ suit: string; still: boolean }
+export interface Look { face: Facing; flip: boolean; hero: Footsteps; guide: Footsteps; dragon: Footsteps; walking: boolean; pet: 'dragon' | 'juvenile'; /** 希爾薇的行裝 */ suit: string; still: boolean }
 /** 路口的牌子：故事題名與讀過了沒 */
 export interface Sign { title: string; done: boolean }
 const { abs, max, min, round, sin, sign } = Math, clamp = (n: number, a: number, b: number) => min(b, max(n, a));
@@ -102,16 +103,17 @@ export function paintRoad(g: Paint, t: Trek, art: Art, view: { labelFont: string
     const hero = !back, pet = who === look.pet, gap = look.flip ? back : -back;
     const u = x + (hero ? 0 : level ? gap : aside), v = y + (hero ? 0 : level ? roadY(r, x + gap) - roadY(r, x) : look.face === '-back' ? 24 : -20);
     const advance = look.walking && !look.still;
-    const step = advance ? sin(look.gone * .19 * (pet ? shape?.stride ?? 1 : 1) + back / 28) : 0;
+    const role = hero ? 'hero' : pet ? 'dragon' : 'guide', distance = look[role].distance;
+    const step = advance ? sin(distance * 2 * Math.PI / CYCLE[role] + back / 28) : 0;
     const geared = !hero && team, base = geared ? foot : PERSON_FOOT;
     const img = geared ? (pet ? geared.pet : geared.knight)[look.face] : art[who + look.face]!;
     const scale = SHEET_SCALE * (pet ? shape?.mapScale ?? 1 : 1);
     const glide = pet && advance && shape ? shape.flight * (9 + step * 4) : 0;
     shade(g, u, v, !pet ? 13 : look.pet === 'juvenile' ? 17 : 9);
     g.save(); g.translate(u, v - glide); g.scale(look.flip && level ? -1 : 1, 1);
-    if (advance && hero && apprenticeRoad(g, img, look.face, look.gone, scale)) { g.restore(); return; }
+    if (advance && hero && apprenticeRoad(g, img, look.face, distance, scale)) { g.restore(); return; }
     if (advance && geared && (!pet || shape?.stride) &&
-        drawRoadFrame(g,img,look.gone*(pet ? shape!.stride : 1),pet ? 26 : 50,scale)) {
+        drawRoadFrame(g, img, distance, CYCLE[role], scale)) {
       g.restore(); return;
     }
     g.translate(0, -abs(step)*(pet ? 4 : 2)); g.rotate(step * (pet ? 0.045 : 0.032));

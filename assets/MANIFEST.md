@@ -7178,3 +7178,9 @@ OpenAI ImageGen 原創，Sharp 分切與編碼。六件鎧甲依序為正面、�
 | `map/span080/forks/wheat.webp` | 麥穗成畦，金色田地圍住舊碼頭的木樁和繩索。圖內沒有水，支路依主人指定接到（640，1090）。 | 416×298 WebP，透明背景 | 40500 | `5101047096f02c9da1d5ddd19c5048ff78a4b01e21db2d6141859f6aeeb9e3b7` | 本專案原創，OpenAI ImageGen 圖集及透明分件 |
 | `map/span080/forks/wind-bank.webp` | 草根下露出赭色土層，坡頂芒草隨風斜伏。矮坡在村口東北方，西側風剪樹與小徑保持分離。 | 403×153 WebP，透明背景 | 24934 | `78ec63eb794ab93b697ea810292621f388745601c9b1263915694f4300cfe448` | 本專案原創，OpenAI ImageGen 圖集及透明分件 |
 | `map/span080/forks/windbreak.webp` | 木麻黃和黃槿在路的北邊成林，根旁有砂土和草叢。紅繩和抱卵蟹仍在前景，保留海岸路通道。 | 416×312 WebP，透明背景 | 46202 | `0aac00deaa2078e4219611515595ee45b81e5966ce5d680ea19e31394c6c9484` | 本專案原創，OpenAI ImageGen 圖集及透明分件 |
+| `notes/ch-g3-eleventh-chime.webp` | 手札小註「往旁邊長的大樹」 | 960x640 WebP | 50448 | `bb45085c2b17218a7285220270c9ca9dc0ef7106fec63460a46703dec348925b` | ImageGen 原創鋼筆淡彩手稿，ImageMagick 分圖及 WebP 封裝，標示由程式疊字 |
+| `notes/q3-crying-ribbon.webp` | 手札小註「杯子外面的水珠」 | 960x640 WebP | 28570 | `f5b24d142fcf38ad8fbf8fd0e1ade1f40b670583cc62dd7d940602117a48b29c` | ImageGen 原創鋼筆淡彩手稿，ImageMagick 分圖及 WebP 封裝，標示由程式疊字 |
+| `notes/q3-first-errand.webp` | 手札小註「馬的腳上一片大指甲」 | 960x640 WebP | 46698 | `87754a83ed63ba87d226e50ff29d7c8fbddb8c295a22a617dc64d71ee57d2f8a` | ImageGen 原創鋼筆淡彩手稿，ImageMagick 分圖及 WebP 封裝，標示由程式疊字 |
+| `notes/q3-first-loaf.webp` | 手札小註「會吹氣的小幫手」 | 960x640 WebP | 36056 | `1b56d0efbc5829a71ec847cac6c014d81f644da930e6f9092cac469ded30cbc7` | ImageGen 原創鋼筆淡彩手稿，ImageMagick 分圖及 WebP 封裝，標示由程式疊字 |
+| `notes/q3-honey-at-bottom.webp` | 手札小註「熱茶為什麼化得快」 | 960x640 WebP | 27734 | `44adfc898269f07fc71d254e73751f373d76b193e2efb5748fa4b868b556a43e` | ImageGen 原創鋼筆淡彩手稿，ImageMagick 分圖及 WebP 封裝，標示由程式疊字 |
+| `notes/w3-left-by-the-ice.webp` | 手札小註「山椒魚」 | 960x640 WebP | 50350 | `c45b2c2f1d4027d21e2121154071dc5fa8045223cc0f930ba8ac5bf6a327c0a7` | ImageGen 原創鋼筆淡彩手稿，ImageMagick 分圖及 WebP 封裝，標示由程式疊字 |

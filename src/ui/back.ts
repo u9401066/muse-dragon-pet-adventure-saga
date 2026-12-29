@@ -8,8 +8,16 @@ import { useEffect, useRef } from 'react';
 /** 戰鬥的畫面在 battle/ 裡，用原本的按鈕：離開・重來、繼續打、收起龍息、先不打 */
 const LAYERS = '[data-back], .battle .quit, .ask-quit .go, .spell-head button, .outfit-row .quiet:first-child';
 /** 按下最上面一層的關閉鈕。後畫的蓋在先畫的上面；open 是還有東西蓋著。回傳 false：已經退到最底了 */
+export function backTarget(page: ParentNode): HTMLElement | undefined {
+  const layers = [...page.querySelectorAll<HTMLElement>(LAYERS)].filter(e => !e.closest('[inert]'));
+  const top = layers.at(-1);
+  // 先離開排在文章前面。詢問視窗打開時，不能穿過它按到底下的詞義。
+  if (top?.dataset.back === 'detail') return [...layers].reverse().find(e => e.closest('[aria-modal="true"]')) ?? top;
+  return top;
+}
+
 export function stepBack(page: ParentNode, open: boolean): boolean {
-  const top = [...page.querySelectorAll<HTMLElement>(LAYERS)].filter((e) => !e.closest('[inert]')).at(-1);
+  const top = backTarget(page);
   if (!top) return open;
   if (top.dataset.back !== 'hold') top.click();
   return true;

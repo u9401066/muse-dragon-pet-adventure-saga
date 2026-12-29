@@ -121,7 +121,7 @@ export class Trail {
     m.image.setFrame(kind).setFlipY(flip).setVisible(true);
   }
 
-  update(x: number, y: number, ground: string, dt: number): void {
+  update(x: number, y: number, ground: string, dt: number, feet: { landed: number; overrun: number }): void {
     const dx = x - this.x, dy = y - this.y, distance = Math.hypot(dx, dy);
     this.x = x; this.y = y;
     if (distance > this.stride * 2) {
@@ -132,9 +132,9 @@ export class Trail {
     if (this.quiet > 0) this.quiet = Math.max(0, this.quiet - dt);
     const sea = ground === 'b';
     if (sea !== this.atSea) { this.atSea = sea; this.travel = 0; }
-    const gap = sea ? 10 : this.stride;
-    if (distance > .05 && (this.travel += distance) >= gap) {
-      this.travel %= gap;
+    // 船尾的浪按航程算，陸地的痕跡跟動畫、腳步聲用同一腳。
+    if (distance > .05 && (sea ? (this.travel += distance) >= 10 : feet.landed)) {
+      if (sea) this.travel %= 10;
       const u = dx/distance, v = dy/distance, a = Math.atan2(v, u);
       const base = surface(this.area, x, y, ground);
       if (base === 'sea') {
@@ -145,8 +145,9 @@ export class Trail {
             -side*v*19, side*u*19, a, 27, .88, 860, side === -1);
         }
       } else {
-        const side = this.step++ % 2 ? -1 : 1;
-        const fx = x - side*v*3, fy = y + side*u*3;
+        this.step++;
+        const side = feet.landed;
+        const fx = x - u*feet.overrun - side*v*3, fy = y - v*feet.overrun + side*u*3;
         // 鎮裡地上的鞋印是任務線索，自己的鞋只帶起粉塵。
         if (base === 'snow') {
           if (!('rows' in this.area)) this.put('print', fx, fy, 0, 0, a + side*.12, 14, .82, 3000);

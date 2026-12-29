@@ -1,3 +1,4 @@
+import { useLookup } from './Words.tsx';
 import { RubbingBook } from '../../assets/ui/legacy/Legacy.tsx';
 import { gentleText } from '../../assets/gentle/display.ts';
 import { available, practiceSet } from '../../assets/gentle/quiz.ts';
@@ -44,6 +45,7 @@ const GENRE: Record<Text['genre'], string> = { tale: '傳說', letter: '書信',
 
 /** 手札的前兩頁：任務、見聞。第三頁「練習」在 Practice.tsx，寫錯的題接在它下面 */
 export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDictate, onTable, onAgain, onSeek }: { /** 面板的分頁列 */ head: ReactNode; tab: 'tasks' | 'finds'; here: string; onGo: (id: string) => void; onLead: Lead; save: SaveData; onAnswer: (id: string, choice: number) => void; onDictate: (script: string) => void; onTable: () => void; /** 把做完的事再走一次 */ onAgain: (id: string) => void; /** 帶路去找住下來的失名者 */ onSeek?: Seek }) {
+  const lookup = useLookup();
   const [proof, setProof] = useState<ReturnType<typeof evidenceOf>[number] | null>(null);
   const [open, setOpen] = useState<Text | null>(null);
   const [slip, setSlip] = useState<Note | null>(null);
@@ -79,6 +81,7 @@ export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDicta
   return <section className="sheet">{head}
     <Jumps list={[['found', '紙頁', fresh.length + (sea?.fresh.length ?? 0)], ['note', '小註', notes.length], ['sea', '海語', 0], ['proof', '證物', proofs.length], ...(thinks.length ? [['think', '想一想', 0] as const] : []), ['foes', '失名者', 0], ['road', '足跡', 0]]} />
     <div className="scroll">
+      <button type="button" className="found" onClick={e => lookup({ word: '', meaning: '' }, e.currentTarget)}><span><b>隨身辭典</b><small>查字詞</small></span><span>輸入想查的字，或在文章裡按住一個詞。</span></button>
       <button type="button" className="found" onClick={() => setSand(true)}><span><b>水往哪裡流</b><small>沙盤</small></span><span>推高一座山，挖低一條溝，看水自己找路。</span></button>
       <h3 id="to-found">撿到的文字</h3>
       <p className="soft">{fresh.length > 0 ? memory.away || metNoOne(progress) ? '路上撿到的紙頁，都夾在這裡。讀完一張，又會翻出一張。' : '路上撿到的紙頁，希爾薇都替你夾在這裡。讀完一張，又會翻出一張。' : '夾著的紙頁都讀完了。再往前走，還會撿到新的。'}</p>

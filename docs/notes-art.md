@@ -2,11 +2,11 @@
 
 由 `scripts/notes/import.py` 產生，不要手改。畫法、尺寸、交件方式看 `docs/notes.md` 的〈手稿圖〉。
 
-共 408 張，已交 0 張。地方與從前 68、山海鳥獸 71、東西的道理 111、字與話 64、過日子 94。
+共 408 張，已交 6 張。地方與從前 68、山海鳥獸 71、東西的道理 111、字與話 64、過日子 94。
 
 ## 地方與從前
 
-### ⬜ `ch-g3-eleventh-chime`　往旁邊長的大樹
+### ✅ `ch-g3-eleventh-chime`　往旁邊長的大樹
 
 - 故事：〈第十一個風鈴〉
 - 標示：1. 風從這邊來、2. 樹枝往旁邊長、3. 氣根變柱子、4. 最老的樹幹
@@ -883,7 +883,7 @@
 - 畫面：三隻陸寄居蟹排成一排，從側面看。左邊的背著螺旋形貝殼；中間的把貝殼畫成剖開的樣子，看得見軟軟捲捲的肚子縮在裡面，前半身有硬殼；右邊的背著一個塑膠瓶蓋，瓶蓋太淺，肚子露出一點。瓶蓋上沒有圖案。
 - prompt: Three land hermit crabs in side view: one carrying a spiral shell; one with its shell cut away to show the soft curled abdomen inside; and one wearing a plain plastic bottle cap too shallow to cover it. One naturalist-notebook sketch, ink and pale watercolour on cream paper, no text.
 
-### ⬜ `w3-left-by-the-ice`　山椒魚
+### ✅ `w3-left-by-the-ice`　山椒魚
 
 - 故事：〈溪邊的小房客〉
 - 標示：1. 四隻短腳、2. 溼溼的皮膚、3. 大石頭、4. 冷冷的水
@@ -1116,7 +1116,7 @@
 - 畫面：把螢火蟲的一生排成一圈：一小堆圓圓的卵、扁扁的幼蟲、縮起來的蛹、有翅膀的成蟲，每一個身上發光的地方塗淡淡的黃綠色。背景是深色的草地。標示依序指到四個階段，最後一個指到成蟲肚子末端。
 - prompt: Naturalist-notebook ink and light watercolor sketch, life cycle of a firefly arranged in a circle: tiny round eggs, flat segmented larva, curled pupa and winged adult, each with a soft yellow-green glow at the light organ, dark grassy background, no people, no text in image
 
-### ⬜ `q3-crying-ribbon`　杯子外面的水珠
+### ✅ `q3-crying-ribbon`　杯子外面的水珠
 
 - 故事：〈每天早上都哭的布條〉
 - 標示：1. 冰水、2. 杯外的水珠、3. 看不見的水氣、4. 草葉上的露
@@ -1130,14 +1130,14 @@
 - 畫面：剖面圖三格：第一格，倒過來的玻璃杯直直壓在水盆裡，杯底塞著一團布，中間留白表示空氣；第二格，杯子歪一邊，冒出一串泡泡，水跑進去；第三格，一口倒扣的大鐘用鐵鍊吊在水裡，裡面有空氣。
 - prompt: Naturalist-notebook ink and light watercolor sketch, three cutaway panels: an upside-down glass pushed straight into a basin with dry cloth at its base and trapped air; the glass tilted releasing bubbles as water enters; a large diving bell hanging from a chain underwater holding air, no people, no text in image
 
-### ⬜ `q3-first-errand`　馬的腳上一片大指甲
+### ✅ `q3-first-errand`　馬的腳上一片大指甲
 
 - 故事：〈信使馬的第一趟差事〉
 - 標示：1. 蹄壁、2. 蹄鐵、3. 釘子、4. 蹄底
 - 畫面：拆解圖：馬腳的下半截側面，蹄壁像厚厚的指甲。下面依序畫出分開的 U 形蹄鐵和幾根釘子，用虛線接上去。右邊再畫一個蹄子翻過來的樣子，看得到蹄底和蹄鐵的位置。標示指到四個地方。
 - prompt: Naturalist-notebook ink and light watercolor sketch, exploded view of a horse hoof from the side with a U-shaped iron shoe and nails below joined by dotted lines, beside it the underside of the hoof showing sole and shoe position, no people, no text in image
 
-### ⬜ `q3-first-loaf`　會吹氣的小幫手
+### ✅ `q3-first-loaf`　會吹氣的小幫手
 
 - 故事：〈希爾薇的第一條麵包〉
 - 標示：1. 剛揉好、2. 睡一覺、3. 小氣泡、4. 烤好的洞
@@ -1179,7 +1179,7 @@
 - 畫面：兩個一樣的指北針並排。左邊旁邊擺著豆子、貝殼、銅釦子，針直直朝上。右邊旁邊擺著一根大鐵釘，針歪過去對著釘子，用虛線畫出原來的方向。盤面不寫字。標示指到針、左邊的方向、右邊的釘子、三樣小東西。
 - prompt: Naturalist-notebook ink and light watercolor sketch, two identical blank-faced compasses: left with a bean, a shell and a brass button nearby and needle pointing up, right with a large iron nail pulling the needle sideways, dashed line showing its original direction, no people, no text in image
 
-### ⬜ `q3-honey-at-bottom`　熱茶為什麼化得快
+### ✅ `q3-honey-at-bottom`　熱茶為什麼化得快
 
 - 故事：〈不甜的茶〉
 - 標示：1. 沉在底下的蜜、2. 冷茶、3. 熱茶、4. 散開的甜
@@ -2404,7 +2404,7 @@
 ### ⬜ `q3-three-sheep`　牛耳朵上的號碼
 
 - 故事：〈安塞替人看羊〉
-- 標示：1. 耳標、2. 空白號碼牌、3. 扣子、4. 牛耳朵
+- 標示：1. 耳標、2. 空白號碼牌、3. 釦子、4. 牛耳朵
 - 畫面：一頭黃牛的頭部側面，耳朵上夾著一塊黃色的空白耳標。旁邊把耳標拆開放大：前面一片牌子、後面一顆尖尖的扣子，用虛線表示怎麼合起來。標示指到耳標、牌子、扣子、耳朵。號碼的位置留白。
 - prompt: Naturalist-notebook ink and light watercolor sketch, side view of a yellow-brown cow's head with a blank yellow ear tag, beside it an exploded view of the tag showing front plate and rear button joined by a dotted line, no numbers, no people, no text in image
 

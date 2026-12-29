@@ -232,3 +232,46 @@ describe('每一層怎麼退', () => {
     expect(await read('Intro')).toMatch(/outfit-row">\s*<button type="button" className="quiet"[^\n]*>先不打</);
   });
 });
+
+import bowl from '../src/content/story/ch-g3-harbor-bowl.json';
+import { Leave } from '../src/ui/Leave.tsx';
+import { Words } from '../src/ui/Words.tsx';
+
+test('山坡上數到四十一，從茶亭查到教育部，逐層返回仍在同一頁', async () => {
+  let next = 0;
+  const read = h(Page, { node: bowl.nodes.t00, tale: true, done: '翻到下一頁', onDone: () => next++ });
+  const story = h('main', null, h(Leave, { say: '下次再讀', onLeave: () => next++ }), read);
+  await onPage(h(Words, { page: '茶亭', children: story }), async (doc, step) => {
+    const click = (t: string) => step(() => [...doc.querySelectorAll('button')].find(b => b.textContent === t)!.click());
+    const back = () => step(() => { expect(stepBack(doc, true)).toBe(true); });
+    await click('茶亭');
+    expect(doc.querySelector('.gloss')?.textContent).toContain('路邊讓人休息');
+    await click('茶亭'); expect(doc.querySelector('.gloss')).toBeNull();
+    await click('茶亭'); await click('燈罩');
+    expect(doc.querySelector('.gloss')?.textContent).toContain('擋風');
+    await click('收起'); expect(doc.activeElement?.textContent).toBe('燈罩');
+    await click('茶亭'); await click('先離開'); await back();
+    expect(doc.querySelector('.leave-ask')).toBeNull();
+    expect(doc.querySelector('.gloss')).toBeTruthy();
+    await click('查辭典');
+    for (let i = 0; i < 60 && !doc.querySelector('[data-url]'); i++) await step(() => undefined);
+    const source = doc.querySelector<HTMLElement>('[data-url]')!;
+    expect(source?.getAttribute('data-url')).toBe('https://dict.revised.moe.edu.tw/search.jsp?word=' + encodeURIComponent('茶亭'));
+    expect(doc.querySelector('.wordbook')!.textContent).toContain('賣茶水的亭子');
+    await step(() => source.click()); expect(doc.body.textContent).toContain('這會離開遊戲');
+    await back(); expect(doc.body.textContent).not.toContain('這會離開遊戲');
+    await back(); expect(doc.querySelector('.wordbook')).toBeNull();
+    await back(); expect(doc.querySelector('.gloss')).toBeNull();
+    expect(next).toBe(0); await click('翻到下一頁'); expect(next).toBe(1);
+  });
+});
+
+test('手札的獨立文章，返回一次只關詞義，第二次才夾回去', async () => {
+  let done = 0;
+  await onPage(h(Page, { node: bowl.nodes.t00, esc: true, done: '夾回去', onDone: () => done++ }), async (doc, step) => {
+    await step(() => doc.querySelector<HTMLElement>('.term')!.click());
+    await step(() => { stepBack(doc, true); });
+    expect(done).toBe(0); expect(doc.querySelector('.gloss')).toBeNull();
+    await step(() => { stepBack(doc, true); }); expect(done).toBe(1);
+  });
+});

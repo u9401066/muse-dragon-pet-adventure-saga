@@ -41,7 +41,9 @@ const cragSchema = z.object({ size: z.tuple([z.literal(1201), z.literal(1681)]),
 for (const path of process.argv.slice(2)) {
   const data: unknown = JSON.parse(readFileSync(path, 'utf-8'));
   const has = (key: string) => typeof data === 'object' && data !== null && key in data;
-  const schema = path.endsWith('maps/kingdom-crossroads.json') ? crossroadsSchema : path.endsWith('maps/kingdom-crags.json') ? cragSchema
+  const schema = path.endsWith('content/words-index.json') ? z.record(z.string().min(1), z.enum(['簡重','簡','重','英','']))
+    : path.endsWith('content/words-senses.json') ? z.record(z.string().min(1), z.object({ book: z.enum(['簡','重']), no: z.string().min(1), sense: z.string().min(1) }).strict())
+    : path.endsWith('maps/kingdom-crossroads.json') ? crossroadsSchema : path.endsWith('maps/kingdom-crags.json') ? cragSchema
     : path.endsWith('maps/kingdom-openings.json') ? openingsSchema : path.endsWith('maps/kingdom-moves.json') ? movesSchema : path.endsWith('maps/kingdom-laid.json') ? laidSchema
     : path.endsWith('content/story-weather.json') ? storyWeatherFileSchema : path.endsWith('content/story-weather-said.json') ? storyWeatherSaidSchema : path.endsWith('content/first-fight.json') ? firstFightSchema : path.endsWith('assets/notes/marks.json') ? markFileSchema : path.endsWith('content/novel.json') ? novelFileSchema : path.endsWith('content/plan.json') ? planFileSchema : has('roamers') ? hauntFileSchema : has('origins') ? originFileSchema : has('truths') ? truthFileSchema : has('sites') ? siteFileSchema : has('volumes') ? partFileSchema : has('mends') ? mendFileSchema : has('overheard') ? overheardFileSchema : has('crops') ? plotFileSchema : has('stones') ? stoneFileSchema : has('habits') ? habitFileSchema : has('threads') ? clueFileSchema : has('ponders') ? ponderFileSchema : has('acts') ? narrationFileSchema : has('lines') ? heardFileSchema : has('questId') ? questSchema : has('taleId') ? roadTaleSchema : has('chapterId') ? storyChapterSchema : has('readingId') ? readingSchema : has('regions') ? kingdomSchema
     : has('houses') ? streetSchema

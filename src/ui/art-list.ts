@@ -554,6 +554,12 @@ import wayside16 from '../../assets/maps/wayside/turtle-lookout.webp';
 import wayside17 from '../../assets/maps/wayside/which-way.webp';
 import wayside18 from '../../assets/maps/wayside/white-claw.webp';
 import wayside19 from '../../assets/maps/wayside/winter-wings.webp';
+import note0 from '../../assets/notes/ch-g3-eleventh-chime.webp';
+import note1 from '../../assets/notes/q3-crying-ribbon.webp';
+import note2 from '../../assets/notes/q3-first-errand.webp';
+import note3 from '../../assets/notes/q3-first-loaf.webp';
+import note4 from '../../assets/notes/q3-honey-at-bottom.webp';
+import note5 from '../../assets/notes/w3-left-by-the-ice.webp';
 import avatars0 from '../../assets/avatars/ada.webp';
 import avatars1 from '../../assets/avatars/anno.webp';
 import avatars2 from '../../assets/avatars/apprentice.webp';
@@ -6326,6 +6332,12 @@ export const WAYSIDE: Readonly<Record<string, string>> = {
   'winter-wings': wayside19,
 };
 export const NOTE: Readonly<Record<string, string>> = {
+  'ch-g3-eleventh-chime': note0,
+  'q3-crying-ribbon': note1,
+  'q3-first-errand': note2,
+  'q3-first-loaf': note3,
+  'q3-honey-at-bottom': note4,
+  'w3-left-by-the-ice': note5,
 };
 export const AVATARS: Readonly<Record<string, string>> = {
   'ada': avatars0,

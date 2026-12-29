@@ -2,6 +2,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { mapFont } from '../world/lettering.ts';
 import { SPEED, WIDTH, branches } from '../../../assets/maps/expedition/route.ts';
+import { travellers } from '../../../assets/map/party/appearance.ts';
+import { dragonProfile } from '../../../assets/dragon/growth.ts';
+import { Footsteps, gait } from '../world/gait-clock.ts';
 import { media } from '../../../assets/runtime/media.ts';
 import { taleArt } from '../art.ts';
 import { closedTo } from '../../engine/quest.ts';
@@ -36,9 +39,12 @@ export function LongRoad({ trek, art, save, free, hidden, onTown, onTale, onPost
     if (hidden) return;
     const el = canvas.current!, g = el.getContext('2d', { alpha: false })!, still = calm() || save.settings.reducedMotion;
     const light = new RoadLight();
-    const look: Look = { face: '-side', flip: false, gone: 0, walking: false, pet, suit, still };
+    const look: Look = {
+      face: '-side', flip: false, walking: false, pet, suit, still,
+      hero: new Footsteps(gait.hero), guide: new Footsteps(gait.guide), dragon: new Footsteps(gait.dragon),
+    };
     const view = { labelFont: `bold 16px ${mapFont('kai')}`, width: 0, height: 0, dpr: Math.min(2, window.devicePixelRatio || 1) };
-    let frame = 0, last = 0, step = 0, key = '', drawn = false, beat = 0, from = 0;
+    let frame = 0, last = 0, key = '', drawn = false, beat = 0, from = 0;
     const size = () => { view.width = el.clientWidth; view.height = el.clientHeight; el.width = Math.round(view.width * view.dpr); el.height = Math.round(view.height * view.dpr); drawn = false; };
     const watch = new ResizeObserver(size); watch.observe(el); size();
     const tick = (now: number) => {
@@ -52,9 +58,13 @@ export function LongRoad({ trek, art, save, free, hidden, onTown, onTale, onPost
         // 沿路走時，經過還沒聽過的故事會停一下，免得錯過
         const passing = ahead ? branches(trek.region).findIndex((p, i) => x0 < p.x && trek.x >= p.x && fresh.current[i]) : -1;
         if (passing >= 0) { trek.target = null; emit('hint', '小路那頭好像有人。要過去看看，還是繼續趕路？'); }
-        look.walking = got.dist > 0.01; look.gone += got.dist;
+        look.walking = got.dist > 0.01;
         if (got.face !== null) { look.face = got.face; if (got.face === '-side') look.flip = got.flip; }
-        if ((step += got.dist) > 30) { step = 0; emit('step', trek.region === 0 && trek.x > 5000 ? 'stone' : 'grass'); }
+        const vertical = look.face !== '-side', team = travellers.current;
+        look.hero.advance(got.dist, dt * 1000, vertical);
+        look.guide.advance(got.dist, dt * 1000, vertical);
+        look.dragon.advance(got.dist, dt * 1000, vertical, team ? dragonProfile(team.stage).stride : 1);
+        if (look.hero.landed) emit('step', trek.region === 0 && trek.x > 5000 ? 'stone' : 'grass');
       }
       light.step(dt * 1000, still, hold.on);
       if (view.width && view.height) { paintRoad(g, trek, art, view, look, latest.current, light, boots.sight); drawn = true; }

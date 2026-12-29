@@ -2,6 +2,7 @@
  * 檢查面板的資料：網址加上 ?debug=1 才會下載這一包（main.tsx）。
  * 只留在畫面上，不存檔、不上傳；孩子和小龍的名字會先換掉（docs/audit-assets.md）。
  */
+import { backTarget } from './back.ts';
 import { media } from '../../assets/runtime/media.ts';
 import type { frameSummary } from '../../assets/runtime/monitor.ts';
 import { roadTrigger } from './nature/observations.ts';
@@ -70,6 +71,8 @@ const names = (play: Play | null): string[] => namesIn([play?.shelf.save, ...(pl
 /** 目前人在哪裡、演到哪一格、圖下載得怎麼樣 */
 export function look(play: Play | null): Line[] {
   const out: Line[] = [['版本', STAMP], ['螢幕', `${innerWidth}×${innerHeight}（${devicePixelRatio} 倍）`]];
+  const target = backTarget(document);
+  out.push(['返回', !target ? '沒有登記' : target.dataset.back === 'hold' ? '暫停返回' : target.dataset.back === 'detail' ? '收起詞義' : target.closest('[aria-modal="true"]') ? '對話框' : '上一層']);
   if (play) {
     const { walk, overlay: o, shelf, aims, notice } = play, { where, zone, world } = walk, story = shelf.book.current?.save.progress.story ?? {};
     if (world) watchTextures(world.zoneScene.textures);
