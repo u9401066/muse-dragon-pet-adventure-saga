@@ -86,13 +86,24 @@ const oldFields:Record<string,string>={
   'castle-south-tea':'59090-83706 58806-86936 58834-90079 59494-92587 58262-93917 59448-98938',
 };
 
+/** 舊存檔按田塊座標記，新存檔按地區、作物和季節記。 */
+export function oldFarmIds() {
+  return Object.entries(oldFields).flatMap(([group,points])=>points.split(' ').flatMap(point=>
+    Object.keys(seasons).map(term=>({from:'field-farm-'+point+'-'+term,to:'field-farm-'+group+'-'+term}))));
+}
+
+const oldPlots = new Map(Object.entries(oldFields).flatMap(([key,points])=>points.split(' ').map(at=>[at,key] as const)));
+export function currentFarmId(id:string) {
+  const old = /^field-farm-([0-9]+-[0-9]+)-([a-z]+)$/.exec(id);
+  if (!old) return id;
+  const group = oldPlots.get(old[1]!);
+  return group ? 'field-farm-'+group+'-'+old[2] : id;
+}
+
 function farmPage(id:string):Note|undefined {
-  const match=/^field-farm-([a-z0-9-]+)-([a-z]+)$/.exec(id);
+  const match=/^field-farm-([a-z0-9-]+)-([a-z]+)$/.exec(currentFarmId(id));
   if(!match || !Object.hasOwn(seasons,match[2]!))return;
-  const term=match[2] as Term, key=match[1]!;
-  const group=/^\d+-\d+$/.test(key)
-    ? Object.keys(oldFields).find(k=>oldFields[k]!.split(' ').includes(key)) : key;
-  if(!group)return;
+  const term=match[2] as Term, group=match[1]!;
   const cut=group.lastIndexOf('-'), place=group.slice(0,cut), crop=group.slice(cut+1) as Crop;
   if(!Object.hasOwn(farmPlaces,place) || !Object.hasOwn(farmNames,crop))return;
   const f=farmReading(place,crop,term);
@@ -125,7 +136,7 @@ function readField(id:string,flowing?:boolean):Note|undefined {
   if(kind==='relic')return relicNote(id);
   if(kind==='past'){
     const alone=id.endsWith(ALONE), site=traces.find(t=>t.id===(alone?id.slice(0,-ALONE.length):id));
-    return site?{...site,...(alone?site.alone:{}),kind:'古地景',group:site.id}:undefined;
+    return site?{...site,...(alone?site.alone:{}),id,kind:'古地景',group:site.id}:undefined;
   }
   if(kind==='farm')return farmPage(id);
   if((kind==='rock' || kind==='beach') && tag && Object.hasOwn(water,tag)) {
@@ -166,10 +177,13 @@ function readField(id:string,flowing?:boolean):Note|undefined {
     note:'樹幹好粗，你們手牽手也圍不住。撿一片落葉揉一揉，有一股涼涼的香味。'};
 }
 
-/** 供用字檢查逐條讀取全部季節、潮況與靜止畫面的觀察詞句。 */
-export function fieldWords() {
-  const ids=[...Object.keys(lines),...siteIds,...watchIds(),...relicIds,...Object.keys(oldFields).flatMap(key=>Object.keys(seasons).map(term=>'field-farm-'+key+'-'+term)),
+export function fieldIds() {
+  return [...Object.keys(lines),...siteIds,...watchIds(),...relicIds,...Object.keys(oldFields).flatMap(key=>Object.keys(seasons).map(term=>'field-farm-'+key+'-'+term)),
     ...Object.keys(water).flatMap(tag=>['field-beach-'+tag,'field-rock-'+tag]),
     'field-silt','field-gravel',...traces.flatMap(t=>t.alone?[t.id,t.id+ALONE]:[t.id]),...giants.flatMap(g=>['field-tree-'+g.id,'field-trail-'+g.id])];
-  return ids.flatMap(id=>[readField(id,true),readField(id,false)]);
+}
+
+/** 供用字檢查逐條讀取全部季節、潮況與靜止畫面的觀察詞句。 */
+export function fieldWords() {
+  return fieldIds().flatMap(id=>[readField(id,true),readField(id,false)]);
 }

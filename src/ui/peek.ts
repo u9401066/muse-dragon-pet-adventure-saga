@@ -4,6 +4,9 @@
  */
 import { media } from '../../assets/runtime/media.ts';
 import type { frameSummary } from '../../assets/runtime/monitor.ts';
+import { roadTrigger } from './nature/observations.ts';
+import { momentsOf } from '../engine/trigger.ts';
+import { quests, zones } from './content.ts';
 import { TILE } from '../engine/map.ts';
 import { gauge } from './gauge.ts';
 import { hide, mishapLines, namesIn, plain, wordsOf } from './mishaps.ts';
@@ -76,6 +79,12 @@ export function look(play: Play | null): Line[] {
     const at = (script: string, from?: string) => `${script} 的 ${story[script]?.at ?? from ?? '開頭'}`;
     if (o) out.push(['畫面', o.kind === 'story' ? `劇情 ${at(o.script, o.at)}` : o.kind === 'talk' || o.kind === 'ask' ? `閒聊 ${o.o.id}` : o.kind === 'battle' ? `戰鬥 ${o.foe.id}` : o.kind === 'panel' ? `面板 ${o.tab}` : o.kind]);
     if (shelf.save && where !== 'title') {
+      const trigger = roadTrigger(walk, shelf.save);
+      if (trigger) out.push(['路旁觸發', trigger.id + '　' + trigger.reason + (trigger.kind === 'hidden' ? '（不提示）' : '（可互動）')]);
+      if (where === 'zone' && walk.near && !o) {
+        const scripts = momentsOf(quests, zone, shelf.save.progress, zones).filter(m => m.object === walk.near!.id);
+        out.push(['劇情觸發', walk.guiding ? '帶路中，暫不提示' : scripts.length ? scripts.map(m => at(m.script)).join(' → ') : '這個物件目前沒有待演的劇情']);
+      }
       const mine = aims?.following ? aims.following.questId : aims?.goal ? zone.story : '';
       out.push(['任務', mine ? `${at(mine)}（第 ${(story[mine]?.beat ?? 0) + 1} 段）${aims?.aim ? `，下一步 ${aims.aim.object}` : ''}` : `這裡沒有要做的事${aims?.heading ? `，下一站 ${aims.heading.id}` : ''}`]);
     }

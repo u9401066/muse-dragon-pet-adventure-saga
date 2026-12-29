@@ -20,7 +20,7 @@ import { Overheard } from './Overheard.tsx';
 import { needPacks, zonePacks } from './packs.ts';
 import { Panels } from './Panels.tsx';
 import { PartEnd } from './PartEnd.tsx';
-import { lookedAt } from './realm.ts';
+import { newMark, roadTrigger } from './nature/observations.ts';
 import { Recap } from './Recap.tsx';
 import { Closed, Survey } from './Sheets.tsx';
 import { Shop } from './Shop.tsx';
@@ -38,7 +38,7 @@ import { Toast } from './Toast.tsx';
 
 /** 其他蓋在地圖上的一張；故事在 Telling，戰鬥在 Fights，面板在 Panels */
 function Overlays({ play, save }: { play: Play; save: SaveData }) {
-  const { shelf: { act }, notice: { cheer, ready }, walk: { world, where, zone, travel }, trip, battle, pages: { turn }, aims, overlay: o, show } = play;
+  const { shelf: { act, book }, notice: { cheer, ready }, walk: { world, where, zone, travel }, trip, battle, pages: { turn }, aims, overlay: o, show } = play;
   const close = () => show(null);
   switch (o?.kind) {
     case 'bridge': return <section className="sheet low">
@@ -48,7 +48,11 @@ function Overlays({ play, save }: { play: Play; save: SaveData }) {
       <div className="row"><button type="button" data-back className="quiet" onClick={close}>先回岸上</button>
         <button type="button" className="go" onClick={() => battle.fight({ bridge:o.bridge, foe:'bridge-colossus', object:null, next:null, script:null })}>替橋喚名</button></div>
     </section>;
-    case 'wayside': return <Lookout key={o.id} id={o.id} flags={save.progress.flags} onSkip={close} onClose={(record=o.id) => { act({ type: 'flag', flag: lookedAt(record) }); close(); }} />;
+    case 'wayside': return <Lookout key={o.id} id={o.id} flags={save.progress.flags} onSkip={close} onClose={(record = o.id) => {
+      const flag = newMark(record, book.current?.save.progress.flags ?? save.progress.flags);
+      if (flag) act({ type: 'flag', flag });
+      close();
+    }} />;
     case 'mend': return <MendSheet zone={zone} save={save} act={(a) => { const r = act(a); cheer(r.gains); trip.redress(); return !r.refused; }} onClose={close} />;
     case 'plot': return <PlotSheet zone={trip.view(zone)} save={save} act={(a) => { const r = act(a); if (a.type !== 'plant') cheer(r.gains); trip.redress(); return !r.refused; }} onClose={close} />;
     case 'stone': return <StoneSheet stone={stoneAt(zone.id)!} save={save} act={act} onClose={close} />;
@@ -93,7 +97,8 @@ function Overlays({ play, save }: { play: Play; save: SaveData }) {
 export default function Inside({ play, save }: { play: Play; save: SaveData }) {
   const { shelf: { book, act }, notice, walk, trip, pages, aims, overlay: o } = play, { toast, wait } = notice, { free } = trip, { heed, scene, panel, missed } = pages;
   const { world, where, zone, near, guiding } = walk, tipped = walks(save.progress, homeZone.story);
-  const rides = useRef(0), quiet = free && !toast && !wait && !handy(walk);
+  const offer = free ? roadTrigger(walk, save) : null;
+  const rides = useRef(0), quiet = free && !toast && !wait && !handy(walk, offer);
   // 帶路走過幾次，也算會走了
   useEffect(() => { if (guiding && !tipped && ++rides.current >= RIDES) act({ type: 'flag', flag: TIP }); }, [guiding]);
   // 鎮上變了樣的那一句：書頁都闔上、前一句也說完了，才指給孩子看
@@ -115,7 +120,7 @@ export default function Inside({ play, save }: { play: Play; save: SaveData }) {
       onPush={() => { if (free && book.current && !book.current.save.progress.flags.includes(TIP)) act({ type: 'flag', flag: TIP }); }} />
     {world && <Overheard reportSightings={walk.reportSightings} zone={where === 'zone' ? zone.id : where === 'kingdom' ? 'kingdom' : null} open={!hush} indoors={() => world.zoneScene.indoors} save={save} act={act} />}
     {where === 'kingdom' && <Dodge open={free && !wait} crowded={!!toast} met={o?.kind === 'meet' || o?.kind === 'battle'} save={save} act={act} />}
-    {free && <Nearby play={play} save={save} />}
+    {free && <Nearby offer={offer} play={play} save={save} />}
     <Toast notice={notice} overlay={o} free={free} />
     <Telling play={play} save={save} />
     <Fights play={play} save={save} />
