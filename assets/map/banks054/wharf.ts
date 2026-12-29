@@ -1,3 +1,4 @@
+import { seatBank } from '../../../src/ui/world/bridge-contact.ts';
 import { mapInk } from '../../../src/ui/world/lettering.ts';
 import { seaStops } from '../../../src/engine/ferry.ts';
 import { sample, SCALE, type Realm } from '../../../src/engine/realm.ts';
@@ -66,6 +67,8 @@ export function ferryGround(g: Paint, realm: Realm, X: number, Y: number, tile: 
     if (Math.abs(x-X-tile/2)>tile/2+275 || Math.abs(y-Y-tile/2)>tile/2+275) continue;
     const c=cos(angle), s=sin(angle);
     const point=(u:number,v:number) => ({x:x+c*u-s*v, y:y+s*u+c*v});
+    // 棧板靠陸地的一端從第 -12 片板再往內 8 像素。
+    seatBank(g,realm,{...point(-152,.5),angle:angle+PI,width:85});
     // 岸線斜穿棧板，兩側的護岸石各自沿路肩找水邊。
     for (const side of [-1,1]) {
       let u=-96;

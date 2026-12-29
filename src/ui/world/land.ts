@@ -1,3 +1,5 @@
+import { paintContact } from '../../../assets/maps/grounding/contact.ts';
+import { rootOf } from '../../../assets/maps/grounding/forest.ts';
 import { fieldScenery, relicsOf, walkOf } from '../../../assets/map/road051/observations.ts';
 import { curvedLines } from '../../../assets/map/road051/bends.ts';
 import { routeFlora } from '../../../assets/map/road051/flora.ts';
@@ -436,16 +438,20 @@ export class Ground {
     });
     cleftRim(g,this.art,X,Y,TILE);
     // 樹下的暗色腐植土與落葉跟地形一起投影，跨磚仍在同一處。
-    for(const {root:[a,b]} of giants) {
+    for(const {root:[a,b],key,size,aspect} of giants) {
       const x=a*S,y=b*S;
       if(x<X-163 || x>X+TILE+163 || y<Y-90 || y>Y+TILE+90)continue;
       wash(x,y-4,156,70,'#565237',.83);
-      wash(x,y,119,28,'#211b0e',.84);
+      wash(x,y,119,28,'#211b0e',.36);
       for(let n=0;n<31;n++) {
         const d=sample(a,n,608)*2-1, u=x+122*d, v=y+sample(a,n,609)*43-21;
         wash(u,v,19,10,n%4?'#646135':'#473423',.67);
         if(n%3===0)stamp('rock-a',u,v,15+11*sample(a,n,610),12,d>0);
       }
+      const [, span, center, bottom] = rootOf(key);
+      // 巨木有單獨的腐植土。薄影只落在根盤，入水的部分由下一層岸線收掉。
+      paintContact(g, { x: x+(center-.5)*size*aspect, y: y+(bottom-.97)*size,
+        width: span*size*aspect, kind: 'tree', surface: 'grass', seed: a+b, strength: .69 });
     }
     // ── 水 ──
     const cx = (X + TILE / 2) / S, cy = (Y + TILE / 2) / S, coast = realm.coast.near(cx, cy, 14), wet = coast || !realm.isLand(cx, cy), water = here.water;

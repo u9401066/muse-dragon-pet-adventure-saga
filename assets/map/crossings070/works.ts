@@ -6,7 +6,8 @@ import { reaches, gullies, type Reach } from '../span080/sheet.ts';
 import { bridgeKeys } from '../span080/bridge-art/sheet.ts';
 import { forks080, forkKeys080, paintForks080 } from '../span080/forks/sheet.ts';
 import { drawDrain, drainKeys } from './drain.ts';
-import { cutDeck, drawSpan, frame, swale } from './span.ts';
+import { seatBank } from '../../../src/ui/world/bridge-contact.ts';
+import { bridgeEnd, cutDeck, drawSpan, frame, swale } from './span.ts';
 import { crossingLayers, type CrossingLayer } from './layer.ts';
 
 export const keysFor=(b:Reach)=>b.drain===undefined?bridgeKeys(b):drainKeys(b);
@@ -23,6 +24,8 @@ export function installSpans(r:Realm,roads:ReadonlySet<string>,spots:ReadonlySet
     const xs=g.path.map(p=>p[0]*SCALE),ys=g.path.map(p=>p[1]*SCALE),pad=g.half*SCALE+36;
     return {g,line:new Lines([g.path]),left:Math.min(...xs)-pad,right:Math.max(...xs)+pad,top:Math.min(...ys)-pad,bottom:Math.max(...ys)+pad};
   });
+  const inGully=(x:number,y:number)=>channels.some(t=>
+    x*SCALE>=t.left && x*SCALE<=t.right && y*SCALE>=t.top && y*SCALE<=t.bottom && !!t.line.near(x,y,t.g.half+2/SCALE));
   const sideExit=spots.has('w3-village-with-two-stories');
   const ids=forks080.filter(s=>spots.has(s.id)&&s.backdrop).map(s=>s.id);
   // 限制樹冠和大型岩石的投影，保留矮草、護岸及前後景。只在建立地磚時篩一次。
@@ -84,10 +87,12 @@ export function installSpans(r:Realm,roads:ReadonlySet<string>,spots:ReadonlySet
     },
     finish(g,a,x,y,size) {
       paintForks080(g,a,x,y,size,ids);
-      if(pier)landDeck(g,a,x,y,size);
+      if(pier)landDeck(g,a,x,y,size,r);
       for(const b of tile(x,y,size)){
-        if(b.drain===undefined)drawSpan(g,b,a,options.movingFerry?-1:0,sideExit&&b.id==='banyan');
-        else {
+        if(b.drain===undefined){
+          for(const sign of [-1,1])seatBank(g,r,bridgeEnd(b,sign),inGully,b.water==='');
+          drawSpan(g,b,a,options.movingFerry?-1:0,sideExit&&b.id==='banyan');
+        } else {
           g.save();frame(g,b);
           // 目前地磚把車路和大道都畫成 79 px，待三種路面接上再指定 63。
           const width=b.lane===63?(options.cartWidth??79):b.lane;

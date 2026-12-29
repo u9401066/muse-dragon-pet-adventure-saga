@@ -2,6 +2,8 @@ import { rooms } from '../rooms069/rooms.ts';
 import { indoorOffsets, indoorProps } from '../interior/sheet.ts';
 import { paintDistrict } from './district.ts';
 import { dryBed } from '../paths049/dry-bed.ts';
+import { paintContact } from '../../maps/grounding/contact.ts';
+import { fixedFoot, townFeet } from './contact.ts';
 import { drawCourts } from './footings.ts';
 import { craft } from '../town-life/craft.ts';
 import { layout } from '../town-life/layout.ts';
@@ -14,7 +16,7 @@ import type Phaser from 'phaser';
 import type { Zone } from '../../../src/content/schema.ts';
 import type { Sheetlike } from '../../../src/ui/world/board.ts';
 import { kindOf } from '../../../src/engine/streets.ts';
-import { plotsOf, streetOf } from '../streets/index.ts';
+import { streetOf } from '../streets/index.ts';
 import { TILE as T } from '../../../src/engine/map.ts';
 import { edgesOf, townKey, towns } from './scenery.ts';
 import { masonry } from '../verge/masonry.ts';
@@ -77,7 +79,12 @@ export function finishFloor<S extends Sheetlike>(el: S, zone: Zone, room: string
     const height = width * img.height / img.width;
     if (!here(x-width, y-foot*height-width, width*2, height+width*2)) return;
     g.save(); g.translate(x,y); if (flip) g.scale(-1,1);
-    if (foot > .8) dab(width*.08,0,width*.67,width*.14,snow?'#41527470':'#2c1e12ab');
+    if (foot > .8) {
+      const c = Math.floor(x/T), r = Math.floor(y/T);
+      const kind = /^(tea|fern|lily|reed|grass|shrub)/.test(key) ? 'grass' : 'prop';
+      if (!wet(c,r)) paintContact(g, { x: 0, y: 0, width: width * .74, kind,
+        surface: paved(c,r) ? 'stone' : snow ? 'snow' : 'grass', seed: Math.round(x+y), strength: .75 });
+    }
     g.drawImage(img,-width/2,-foot*height,width,height); g.restore();
   };
 
@@ -107,7 +114,7 @@ export function finishFloor<S extends Sheetlike>(el: S, zone: Zone, room: string
       if (indoorOffsets[o.id]?.[1]) continue;
       const prop = indoorProps['detail-'+o.id];
       const cx=(o.at[0]+(prop ? o.size?.[0]??1 : 1)/2)*T, cy=(o.at[1]+1)*T;
-      wash(cx+3,cy-4,29,9,'#22130ec7');
+      if (!fixedFoot(zone,o,true) && o.kind !== 'npc' && !o.buried) wash(cx+3,cy-4,29,9,'#22130ec7');
       if (o.sprite==='candles' || (o.sprite==='hearth' && !prop)) wash(cx,cy,79,35,'#ffba5266');
     }
     g.restore(); return el;
@@ -134,15 +141,14 @@ export function finishFloor<S extends Sheetlike>(el: S, zone: Zone, room: string
       g.restore();
     }
   }
+  // 外緣也會蓋上灌木，先備好每格的材質。
+  const land = surface(zone,h), wet = land.is('water'), paved = land.is('flag','cobble');
   fringe(g, zone, north, Math.round(el.height / (scale*T)) - north - h, wash, stamp, side);
 
   // 巷道底色隨地景變化。碎石與淺溝已沿泥路外緣繪製。
   const sea=zone.water==='sea', low=edgesOf(zone);
   const limit = vergeOf(zone);
   // 站在水裡的石頭，底下也是同一片水
-  const wet = surface(zone,h).is('water');
-  // 跟畫立牌的 cleared 共用同一批屋基與門前格，保留原始水岸、草叢和亂數順序。
-  const clearedPlots = plotsOf(zone.id);
   const blocked = new Set(zone.objects.map(o=>o.at.join(',')));
   for (let r=0;r<h;r++) for(let c=0;c<w;c++) {
     const tile=at(c,r), x=c*T, y=r*T;
@@ -160,7 +166,6 @@ export function finishFloor<S extends Sheetlike>(el: S, zone: Zone, room: string
       }
     }
     if (tile==='#' && zone.water!=='mist' && wet(c,r)) wash(x+26,y+24,52,42,sea?'#15516a9e':'#2066658f');
-    if ((tile==='T'||tile==='#')&&!clearedPlots.has(c+','+r)) wash(x+33,y+42,48,22,snow?'#6f84a826':'#1e211e88');
     if (tile==='~' && zone.water!=='mist') {
       wash(x+26,y+24,52,42,sea?'#15516a9e':'#2066658f');
       for (let i=0;i<10;i++) {
@@ -180,7 +185,6 @@ export function finishFloor<S extends Sheetlike>(el: S, zone: Zone, room: string
   softenJoins(g, zone);
   // 屋基和泥路的交界是直的。草地上看不出來，雪地上會露出直線和直角，堆一點雪蓋過去。門開在南面，南面不堆
   // 四周整片石板的房子，石板一直鋪到屋底下，沒有交界，堆了雪反而多一圈白邊
-  const paved = surface(zone,h).is('flag');
   if (snow) for (let r=0;r<h;r++) for (let c=0;c<w;c++) {
     if (at(c,r)!=='H' || paved(c,r)) continue;
     for (const [dx,dy] of [[1,0],[-1,0],[0,-1]] as const) {
@@ -196,10 +200,11 @@ export function finishFloor<S extends Sheetlike>(el: S, zone: Zone, room: string
   paintDistrict(g,zone);
   buildingShade(g, zone, textures);
   canopyShade(g, zone, textures);
+  const press = townFeet(g, zone, here, wet, paved);
   for (const o of zone.objects) {
     if (o.kind!=='building'||!o.size) continue;
     const [a,b]=o.size, x=(o.at[0]+a*.5)*T, y=(o.at[1]+b)*T;
-    wash(x+9,y,a*T*.63,19,snow?'#38435c8c':'#30221bc9');
+    if (!fixedFoot(zone,o,false)) wash(x+9,y,a*T*.63,19,snow?'#38435c8c':'#30221bc9');
     if (!snow) for (const edge of [-1,1]) stamp(art.edges[0]!,x+edge*(a*T*.48),y+5,22,.95,edge===1);
   }
   // 背景房屋的地基：屋前踩實的泥土，牆腳壓一道短影，牆角長草。
@@ -208,7 +213,7 @@ export function finishFloor<S extends Sheetlike>(el: S, zone: Zone, room: string
     const { size: [a,b], tall } = kindOf(code), x=(c+a/2)*T, y=(r+b)*T;
     if (!tall) continue;
     if (tall > 2) wash(x,y+10,a*T*.52,24,snow?'#6153473d':'#6b4c2c66');
-    wash(x+7,y-3,a*T*.58,tall > 2 ? 17 : 10,snow?'#38435c82':'#30221bc4');
+    press({x, y, width:a*T*.84, kind:'house', surface:paved(c,r+b-1)?'stone':snow?'snow':'grass', seed:c*31+r},r+b-1);
     if (!snow && yard) for (const edge of [-1,1]) stamp(yard,x+edge*a*T*.47,y+4,20+(c*5+r*3&7),.95,edge===1);
   }
   if (zone.id === 'millstone' || zone.id === 'everlight') {
@@ -266,7 +271,8 @@ export function finishFloor<S extends Sheetlike>(el: S, zone: Zone, room: string
   // 物件底下烘一層短影，夜裡收起長影時仍與地面接實。
   for (const [kind, col, row, width] of pieces[zone.id] ?? []) {
     const x = col * T, y = row * T;
-    wash(x, y, width * .59, width * .16, '#24170891');
+    press({x,y,width:width*.78,kind:kind==='fern'?'grass':kind==='stone'?'stone':'prop',
+      surface:snow?'snow':'grass',seed:x+17*y},Math.floor(y/T));
     if (kind === 'sheaf') {
       for (let i = 0; i < 9; i++) {
         g.save();

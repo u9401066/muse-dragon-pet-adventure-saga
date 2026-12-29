@@ -6,7 +6,7 @@ import type { SaveData } from '../../save/types.ts';
 import { kingdom, readings, scripts, stones, zones } from '../content.ts';
 import { bankOf, roadPack } from '../packs.ts';
 
-export interface Slip { id: string; from: string; title: string; text: string; sources: readonly string[] }
+export interface Slip { id: string; from: string; title: string; text: string; sources: readonly string[]; sketch?: readonly string[] | undefined }
 export interface Place { id: string; /** 城鎮才有 */ zone?: string; name: string; grade: number; /** 要先下載哪一包 */ pack: string }
 type Progress = SaveData['progress'];
 

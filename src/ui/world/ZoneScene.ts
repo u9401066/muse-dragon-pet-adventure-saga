@@ -8,6 +8,8 @@ import { lettered, mapFont } from './lettering.ts';
 import { asleep, halted, type Move } from '../../engine/react.ts';
 import { nudge } from './react.ts';
 import { StreetLight } from '../../../assets/map/living049/light.ts';
+import { furnishings } from '../../../assets/map/rooms069/plan.ts';
+import { fixedFoot, roomFeet } from '../../../assets/map/millstone/contact.ts';
 import { finishRoom } from '../../../assets/map/rooms069/floor.ts';
 import { dressRoom } from '../../../assets/map/rooms069/mount.ts';
 import { dressWorkshop } from '../../../assets/map/craft049/workshop.ts';
@@ -270,10 +272,12 @@ export class ZoneScene extends Phaser.Scene {
     const north = room ? 0 : NORTH, side = room ? 0 : SIDE;
     const design = room ? rooms[map.id+'/'+room] : undefined;
     const shut = !!design?.shuttered && !data.completed?.includes(borrowFire);
+    const items = room ? furnishings(map, room) : [];
     const roomArt = shut ? room+'-shut' : room;
     if (room) this.add.image(0, 0, props.make(`${data.zone.id}-${roomArt}`, () => {
       const el = finishFloor(drawRoom(map, 2, props.tile, design?.heel, shut), map, room, 0, this.textures, 0, 2);
       finishRoom(el, map, room, 2);
+      roomFeet(el, map, items, 2);
       return el;
     })).setOrigin(0).setScale(.5).setDepth(-10);
     else this.lawn(map);
@@ -307,7 +311,7 @@ export class ZoneScene extends Phaser.Scene {
     if (room) this.map = dressRoom(this, props, map, room, lights, img => {
       const { x, y, displayWidth: w, displayHeight: h } = img;
       this.covers.push({ img, l: x-w/2+5, r: x+w/2-5, t: y-h*img.originY+5, b: img.depth, hide: false, faded: .38 });
-    });
+    }, items);
     const at = safePosition(this.map, data.at);
     this.party = new Party(this, at[0], at[1], 64, data.still, data.big);
     this.groundTrail = room || data.still ? null : new GroundTrail(this, at[0], at[1], CYCLE.hero / 2, map);
@@ -508,7 +512,7 @@ export class ZoneScene extends Phaser.Scene {
     }
     if (foe) mapFigure(img, foe.id, this.d.zone.id, o.height ?? foe.height, was!.pose, true);
     if (!big && !this.d.room) this.sight.push(img);
-    if (!o.buried && !foe) contact(img,big,!!this.d.room);
+    if (!o.buried && !foe && !fixedFoot(this.map,o,!!this.d.room)) contact(img,big,!!this.d.room);
     if (key === 'town-mill') this.motion?.mill(this, this.props, img);
     if (o.kind === 'chest') this.chests.set(o.id, img.setVisible(!this.underground(o)));
     this.bodies.set(o.id, img);

@@ -18,7 +18,9 @@ const pictureOf = (crop: Crop | undefined, stage: number): string => (crop && st
 const pace = (n: number) => (n <= 20 ? '長得很快' : n <= 45 ? '要等一陣子' : '要等比較久');
 
 /** 收成時學到的一件真事，和一句海語 */
-const Learned = ({ crop }: { crop: Crop }) => <aside className="remark"><small>手札小註</small><b>{crop.name}</b><p>{crop.fact}</p>
+const Learned = ({ crop }: { crop: Crop }) => <aside className="remark"><small>手札小註</small><b>{crop.name}</b>
+  {TRACE[`plot-${crop.id}-3`] && <div className="looking short" role="img" aria-label={crop.name + '成熟的樣子'}><Plate src={TRACE[`plot-${crop.id}-3`]!} /></div>}
+  <p>{crop.fact}</p>
   <p><button type="button" className="seaword" onClick={() => voice.say({ key: '', en: crop.line, speaker: '' })}><span><b lang="en">{crop.en}</b>　{crop.name}</span><q lang="en">{crop.line}</q></button></p></aside>;
 
 export function PlotSheet({ zone, save, act, onClose }: { zone: Zone; save: SaveData; act: (a: GameAction) => boolean; onClose: () => void }) {

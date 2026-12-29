@@ -1,3 +1,4 @@
+import { seatBank } from './bridge-contact.ts';
 import { spans } from '../../engine/bridges.ts';
 import { HALF, SCALE, sample, type Realm } from '../../engine/realm.ts';
 import { feeders, inCreek } from '../../engine/landform/streams.ts';
@@ -94,7 +95,11 @@ export function paintBridgeBanks(g:Paint,realm:Realm,X:number,Y:number,art?:Art,
     const hit=creek ?? realm.rivers.near(b.x/SCALE,b.y/SCALE,2);
     if(!hit)continue;
     g.save();
-    for(const end of [-1,1])for(const side of [-1,1])buttress(g,realm,b,end,side,art,buried);
+    for(const end of [-1,1]){
+      const reach=end*b.span*.5;
+      seatBank(g,realm,{x:b.x+b.c*reach,y:b.y+b.s*reach,angle:b.angle+(end<0?PI:0),width:b.gate.material==='stone'?112:98});
+      for(const side of [-1,1])buttress(g,realm,b,end,side,art,buried);
+    }
     if(creek){
       // 小橋橫跨淺溪，岸上落墩。橋口兩側只留水花，窄溪不再立水中樁。
       const half=tributaries[creek.line]!.half*SCALE;

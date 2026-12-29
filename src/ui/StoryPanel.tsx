@@ -1,4 +1,5 @@
 import { termsIn, type Term } from '../engine/lexicon.ts';
+import { WordArt } from './WordArt.tsx';
 import { WordCard } from './Words.tsx';
 import { gentleText } from '../../assets/gentle/display.ts';
 import { gentle } from '../../assets/gentle/mode.ts';
@@ -119,7 +120,7 @@ export function Page({ node, grade = 3, ink, found, art, tale, sea, done, keep, 
         {plate}
         <Prose text={dotted(nested(gentleText(node.text)))} terms={(node.glossary ?? []).map(({word,meaning}) => ({word: gentleText(word), meaning: gentleText(meaning)}))} onWord={toggle} card={card} active={word?.word} zh={zh} en={!!sea} letter={hand === 'letter'} grade={grade} />
       </div></Veil>
-      {word && <WordCard key={word.word} id={card} term={word} onClose={close} />}
+      {word && <WordCard key={word.word} id={card} term={word} art={<WordArt word={word.word} small />} onClose={close} />}
       <button type="button" className="go" data-back={esc && !word || undefined} onClick={onDone}>{done}</button>
     </section>
   );

@@ -21,3 +21,6 @@ export function AskReal({ urls }: { urls: readonly string[] }) {
   return <div className="askreal" ref={box}><button type="button" className="quiet small" aria-expanded={on} onClick={() => set(!on)}>這是真的嗎？</button>
     {on && <List urls={urls} box={box} />}</div>;
 }
+
+/** 辭典與小註共用離站確認。打開完整查詢後才需要外站清單。 */
+export const References = fetched(() => import('./Sources.tsx').then(m => m.Sources), '正在找…');

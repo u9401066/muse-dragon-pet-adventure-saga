@@ -1,14 +1,18 @@
-import { SCALE } from '../../../src/engine/realm.ts';
+import { seatBank } from '../../../src/ui/world/bridge-contact.ts';
+import { SCALE, type Realm } from '../../../src/engine/realm.ts';
 import type { SpanArt } from './span.ts';
 
 // 東岸碼頭的小徑斜著貼岸。最後一塊木板跨過削掉的土路邊，棧面順海岸法線向西伸出。
 // 只畫陸路盡頭的靠岸設施，不改上下船、行走或海岸判斷。
 export const landing={x:701.5*SCALE,y:1170*SCALE,angle:-.2112};
-export function landDeck(g:CanvasRenderingContext2D,a:SpanArt,X:number,Y:number,size:number){
+export function landDeck(g:CanvasRenderingContext2D,a:SpanArt,X:number,Y:number,size:number,r:Realm){
   const {x,y,angle}=landing;
-  if(x+90<X||y+90<Y||x-115>X+size||y-90>Y+size)return;
+  if(x+120<X||y+120<Y||x-120>X+size||y-120>Y+size)return;
   const plank=a['span-wood'],tie=a['span-pile'];
   if(!plank?.naturalWidth||!tie?.naturalWidth)return;
+  // 棧板從 -97 到 50、寬 70，中心線在 -4。西端懸在水上。
+  const c=Math.cos(angle),s=Math.sin(angle);
+  seatBank(g,r,{x:x+50*c+4*s,y:y+50*s-4*c,angle,width:70});
   g.save();
   g.translate(x,y);
   g.rotate(angle);

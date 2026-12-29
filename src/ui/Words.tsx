@@ -7,10 +7,10 @@ const Results = fetched(() => import('./Dictionary.tsx').then(m => m.default), '
 const Lookup = createContext<(term: Term, button: HTMLElement) => void>(() => {});
 export const useLookup = () => useContext(Lookup);
 
-export function WordCard({ term, id, onClose }: { term: Term; id: string; onClose: () => void }) {
+export function WordCard({ term, id, art, onClose }: { term: Term; art: ReactNode; id: string; onClose: () => void }) {
   const open = useLookup();
   return <div className="gloss" id={id}>
-    <span role="status"><b>{term.word}</b>　{term.meaning}</span>
+    <span role="status">{art}<b>{term.word}</b>　{term.meaning}</span>
     <div><button type="button" className="quiet small" onClick={e => open(term, e.currentTarget)}>查辭典</button>
       <button type="button" className="quiet small" data-back="detail" aria-label="收起詞義" onClick={onClose}>收起</button></div>
   </div>;

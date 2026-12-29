@@ -1,10 +1,11 @@
+import { forestFoot, lowSize, mountForest, mountLow, rootOf, ROOTS, UNDER } from '../../../assets/maps/grounding/forest.ts';
 import { fieldAt } from './exploration.ts';
 import { lowestSnow, winterCrown } from './vegetation.ts';
 import { seasonalCrown } from './rain-tree.ts';
 import { sedimentTile } from './substrate.ts';
-import { habitatElevation } from '../../engine/landform/ecology.ts';
+import { habitatAt, habitatElevation } from '../../engine/landform/ecology.ts';
 import { sun } from '../../../assets/map/daylight/sun.ts';
-import { laidOn } from '../../../assets/map/daylight/weather.ts';
+import { laidOn, snowOn } from '../../../assets/map/daylight/weather.ts';
 import { seasonalTile } from './hinterland.ts';
 import { aloft, fading } from './aloft.ts';
 import { brow, buttons, covers as panels, hold, jots, visibleWildlife } from './link.ts';
@@ -60,7 +61,7 @@ export function cityGate(home: boolean) {
 }
 
 /** 地面、樹石與橋的原圖，隨大區增減。只畫進地面的用一般載法；會當立牌的在背景解好，搬進顯示卡那一刻才不必等 */
-export const landArt = new LandImages(k=>/^(ground|range|span|drain|fork080)-|^(otter|footbridge|stone-bridge)$/.test(k) ? loadImage(roadFile(k)) : loadSheet(roadFile(k), CAST));
+export const landArt = new LandImages(k=>lowPlant(k) || /^(ground|range|span|drain|fork080)-|^(otter|footbridge|stone-bridge)$/.test(k) ? loadImage(roadFile(k)) : loadSheet(roadFile(k), CAST));
 
 /** 名字的上緣：地標寫在屋頂上方，路口故事寫在圖的下緣 */
 const nameTop = (f: Fixture, img: Phaser.GameObjects.Image): number => f.y + (f.gate || f.key==='relief-knights' ? -img.displayHeight - 32 : 4);
@@ -145,7 +146,7 @@ export class Country {
     for (const _ of nursery(scene.textures, art, plan.ground)) { /* 一次做完 */ }
     // 兩張橋圖都沒抓到，用路面代替的橋不留著，下次出城再試
     if (!art.footbridge && !art['stone-bridge']) for (const id of ['arch-span','wood-span']) { this.own(id); this.own(id+'-rail'); }
-    for (const id of stock.hung) if (!id.startsWith('soil-')) this.own(id, true);
+    for (const id of stock.hung) if (!id.startsWith('soil-')) this.own(id, id !== ROOTS);
     if (stock.has('relief-castle')) cityGate(false);
     // 遠側與橋板壓在腳下，近側欄杆在隊伍前。長短沿河岸量，寬度保持固定。
     for (const {x,y,angle,span,gate} of this.ground.crossings) {
@@ -208,12 +209,31 @@ export class Country {
     if (release) img.once('destroy',release);
     return true;
   }
+  /** 林地排好才確定哪些樹石真的站得住。每次種下來只查一次，樹腳跟著立牌越過磚邊。 */
+  private root(key: string, x: number, y: number, groundY: number, w: number, h: number, flip: boolean, foot = .97, base?: number) {
+    if (!this.scene.textures.exists(ROOTS)) {
+      for (const _ of mountForest(this.scene.textures)) { /* 直接讀檔時沒有預備畫面 */ }
+      this.own(ROOTS);
+    }
+    const [kind, width, center, bottom] = rootOf(key), u = x/S, v = groundY/S;
+    const snow = snowOn(sun, u, v, habitatElevation(u,v)) >= .5;
+    const at = snow ? 'snow' : habitatAt(this.realm, u, v).id;
+    const surface = at === 'snow' ? 'snow' : at === 'shore' || at === 'dune' ? 'sand' :
+      at === 'stream' || at === 'ravine' || at === 'marsh' || at === 'mudflat' || at === 'sea' ? 'wet' :
+      at === 'alpine' || at === 'frost' || at === 'scrub' ? 'stone' :
+      at === 'badland' || at === 'dry' || at === 'silt' ? 'soil' : 'grass';
+    const px = x + (center-.5)*w*(flip ? -1 : 1);
+    // 有設定的路肩物件已量過落點，保留原有的腳點與底寬。
+    const measured = kind === 'prop' && base !== undefined;
+    return forestFoot(this.scene, px, y + (measured ? 0 : (bottom-foot)*h), w*(measured ? base : width), kind, surface, flip);
+  }
+
   private plant = (key: string): void => {
     const { scene } = this;
     const shades:Image[] = [];
     const used = new Set<string>(), release:(()=>void)[]=[];
     const missing = new Set<string>();
-    const texture = (sprite: string, x: number, y: number) => {
+    const texture = (sprite: string, x: number, y: number, low = false) => {
       const season = sprite === 'rain-tree' && sun.term && sun.term !== 'first' ? sun.term : undefined;
       const crown = winterCrown(sprite, x, y);
       if (crown && !this.art[crown]) {
@@ -221,13 +241,14 @@ export class Country {
         void landArt.winterTree(crown);
       }
       const winter = crown && this.art[crown];
-      const id = 'land-' + (winter ? crown : season && season !== 'winter' ? sprite + '-' + season : sprite);
+      const id = (low ? UNDER : 'land-') + (winter ? crown : season && season !== 'winter' ? sprite + '-' + season : sprite);
       // 以一片林地為單位借圖。同種樹只記一次，跨磚共用直到最後一塊退場。
       if (!used.has(id)) {
         if (!scene.textures.exists(id)) {
           const img = winter || this.art[sprite];
           if (!img?.naturalWidth) { missing.add(sprite); return; }
-          if(season && season!=="winter")fixedCanvas(scene.textures,id,seasonalCrown(img,season));
+          if (low) mountLow(scene.textures, id, img);
+          else if(season && season!=="winter")fixedCanvas(scene.textures,id,seasonalCrown(img,season));
           else mount(scene.textures,id,img);
           this.own(id,true);
         }
@@ -259,11 +280,11 @@ export class Country {
         this.animals.set(animal,watchAnimal(animal,shade,g,this.still,()=>this.inhabit(animal,g,url),highlight));
         return animal;
       }
-      const id = texture(g.key, g.x, g.y);
+      const low = lowPlant(g.key), id = texture(g.key, g.x, g.y, low);
       if (!id) return;
       const tree = scene.add.image(g.x, y, id).setOrigin(0.5, 0.97).setDepth(g.y).setFlipX(g.flip).setDisplaySize(g.w, g.h);
-      if (lowPlant(g.key)) return tree.setDepth(-6);
-      shades.push(footShade(scene,g.w*.8).setPosition(g.x,y-2).setDepth(-5).setAlpha(.8));
+      if (low) return lowSize(tree, g.h, this.art[g.key]!);
+      shades.push(this.root(g.key, g.x, y, g.y, g.w, g.h, g.flip).setAlpha(.8));
       tree.setData('sway', /banyan|camphor|cypress|fern|rain|taiwania|fir/.test(g.key) ? sample(Math.round(g.x), Math.round(g.y), 3) * 6 : null);
       if (g.h > 52 && reliefWeight(this.realm, g.x, g.y) > .1) this.shadows.track(tree, 'tree');
       return tree;
@@ -444,7 +465,11 @@ export class Country {
         f.y + 64 >= view.y && f.y - img.displayHeight - 64 <= view.bottom;
       const item: Landmark = { img, parts, rise: late ? 0 : 1 };
       img.setAlpha(item.rise);
-      if (!grounded) {
+      const giant = !!way && (f.key === 'taiwania' || f.key === 'camphor') && img.displayHeight >= 300;
+      if (!grounded && way && !f.resident && !giant) {
+        item.shade = this.root(f.key, f.x, y, f.y, img.displayWidth, img.displayHeight, false, foot, way.shade).setAlpha(item.rise);
+        parts.push(item.shade);
+      } else if (!grounded && !giant) {
         const width = f.resident ? 24 : img.displayWidth * (way?.shade ?? .94);
         item.shade = footShade(scene, width).setPosition(f.x, y - (way?.inset ?? 4)).setDepth(-5).setAlpha(item.rise);
         if (way?.flatten) item.shade.displayHeight = width * .22;

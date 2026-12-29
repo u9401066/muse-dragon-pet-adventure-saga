@@ -1,3 +1,4 @@
+import { mountForest, mountLow, ROOTS, UNDER } from '../../../assets/maps/grounding/forest.ts';
 import type { Pin } from "../../engine/weather.ts";
 import { traces } from './old-shores.ts';
 /** 大地圖的勘地：城鎮、小站、橋和路邊故事蓋在哪裡、樹種在哪裡、鏡頭怎麼擺。只跟地形和白霧退到哪裡有關，
@@ -327,11 +328,18 @@ export class Stock {
       if (textures.exists(id)) continue;
       this.plan!.hang(textures, key, tile); this.hung.add(id); yield;
     }
+    // 移交地磚時一格格備好樹腳，避免進入林地的第一幀同時繪製所有地表。
+    if (this.plan && typeof document !== 'undefined' && !textures.exists(ROOTS)) {
+      yield* mountForest(textures);
+      this.hung.add(ROOTS); yield;
+    }
     const byId = new Map(fixtures.map(f => [fixturePicture(f, this.term).id, f]));
     for (const [id, img] of this.art) {
       if (textures.exists(id)) continue;
       const f = byId.get(id);
-      if (f) hangPicture(textures, f, img, id); else mount(textures, id, img);
+      if (f) hangPicture(textures, f, img, id);
+      else if (id.startsWith(UNDER)) mountLow(textures, id, img);
+      else mount(textures, id, img);
       this.hung.add(id); yield;
     }
   }

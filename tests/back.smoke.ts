@@ -254,7 +254,9 @@ test('山坡上數到四十一，從茶亭查到教育部，逐層返回仍在�
     expect(doc.querySelector('.leave-ask')).toBeNull();
     expect(doc.querySelector('.gloss')).toBeTruthy();
     await click('查辭典');
-    for (let i = 0; i < 60 && !doc.querySelector('[data-url]'); i++) await step(() => undefined);
+    // 依實際顯示順序等辭典與書目兩個分包各自載入，讓 React 處理各次更新。
+    await step(() => import('../src/ui/Dictionary.tsx'));
+    await step(() => import('../src/ui/truth/Sources.tsx'));
     const source = doc.querySelector<HTMLElement>('[data-url]')!;
     expect(source?.getAttribute('data-url')).toBe('https://dict.revised.moe.edu.tw/search.jsp?word=' + encodeURIComponent('茶亭'));
     expect(doc.querySelector('.wordbook')!.textContent).toContain('賣茶水的亭子');

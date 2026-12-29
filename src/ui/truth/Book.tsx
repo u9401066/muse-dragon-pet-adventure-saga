@@ -5,6 +5,7 @@ import truthJson from '../../content/truth.json';
 import type { Truth } from '../../content/truth.ts';
 import { booksFor, shelf } from '../../engine/truth.ts';
 import type { SaveData } from '../../save/types.ts';
+import { Sketch } from '../Sketch.tsx';
 import { readings } from '../content.ts';
 import { bankOf, needPacks, savePacks } from '../packs.ts';
 import type { Reader } from './doors.tsx';
@@ -36,12 +37,18 @@ function World({ progress, every }: { progress: Progress | null; every: boolean 
 function PlaceSlips({ place, progress }: { place: Place; progress: Progress | null }) {
   const [state, set] = useState<'shut' | 'wait' | 'ok' | 'lost'>('shut');
   const load = () => { set('wait'); void needPacks([place.pack]).then(() => set('ok'), () => set('lost')); };
+  const [opened, show] = useState<Set<string>>(() => new Set());
   const list = state === 'ok' || progress ? slipsAt(place, progress) : [];
   return <details className="place" onToggle={(e) => { if (e.target === e.currentTarget && e.currentTarget.open && state === 'shut') load(); }}><summary><b>{place.name}</b>{list.length > 0 && <small>{list.length} 張</small>}</summary>
     {state === 'wait' && <p className="soft" role="status">正在找…</p>}
     {state === 'lost' && <div className="row"><p className="soft">現在拿不到。看一下網路，再試一次。</p><button type="button" className="quiet small" onClick={load}>再試一次</button></div>}
     {state === 'ok' && !list.length && <p className="soft">這裡沒有小註。</p>}
-    {list.map((n) => <details key={n.id} className="fact"><summary><b>{n.title}</b><small>{gentleText(n.from)}</small></summary>
+    {list.map((n) => <details key={n.id} className="fact" onToggle={e => {
+      if (e.target !== e.currentTarget || !n.sketch) return;
+      const on = e.currentTarget.open;
+      show(previous => { const next = new Set(previous); if (on) next.add(n.id); else next.delete(n.id); return next; });
+    }}><summary><b>{n.title}</b><small>{gentleText(n.from)}</small></summary>
+      {n.sketch && opened.has(n.id) && <Sketch id={n.id} labels={n.sketch} />}
       <p>{gentleText(n.text)}</p><h4>從哪裡查來的</h4><Sources list={n.sources.map((url) => ({ url }))} /></details>)}</details>;
 }
 

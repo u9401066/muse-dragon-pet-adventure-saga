@@ -12,6 +12,17 @@ export function ordinate(b:Reach, x:number) {
   const d=min(8,max(0,4+x*8/b.beam)),i=min(7,floor(d));
   return b.offsets[i]!*(i+1-d)+b.offsets[i+1]!*(d-i);
 }
+/** 以實際畫出的橋板、跳板或首尾踏石找落腳線。橋邊的欄繩與樁頭不算底寬。 */
+export function bridgeEnd(b:Reach, sign:number) {
+  const stepping = b.kind==='broken' || b.kind==='ford', ferry = b.kind==='ferry';
+  const n = max(3,ceil(b.beam/26)), gap = b.beam/n;
+  const u = sign * (b.beam/2 + (ferry ? 34 : stepping ? gap*.15 : 0));
+  const v = stepping ? ordinate(b,sign*(b.beam-gap)/2) + (sign>0 && n%2===0 ? 4 : -4) : ordinate(b,u);
+  const c = cos(b.angle), s = sin(b.angle);
+  return { x:b.at[0]*SCALE+c*u-s*v, y:b.at[1]*SCALE+s*u+c*v,
+    angle:b.angle+(sign<0?Math.PI:0), width:stepping?24:ferry?48:b.lane+14 };
+}
+
 export function frame(g:Paint,b:Reach) {
   g.translate(b.at[0]*SCALE,b.at[1]*SCALE);
   g.rotate(b.angle);

@@ -9,7 +9,8 @@ import { terrainTones } from '../road051/transition.ts';
 import { dressRoads, installSpans, keysFor, roadWater } from './works.ts';
 import { approaches, storySite } from '../../../src/engine/creeks.ts';
 import { crossingLayers } from './layer.ts';
-import { ordinate } from './span.ts';
+import { bridgeEnd, ordinate } from './span.ts';
+import { drySeat } from '../../../src/ui/world/bridge-contact.ts';
 
 test('路口主景先對齊圖稿，首批溪岸、帶路與顯示位置共用同一個落點',()=>{
   const fork=forks080.find(f=>f.id==='w3-uphill-water')!;
@@ -135,4 +136,27 @@ test('整合路網的路段代號跟著開路，關閉的橋不會先掛上場�
   const layer = crossingLayers.get(opened)!;
   for (const key of keysFor(reach)) expect(layer.nearby(...reach.at)).toContain(key);
   expect(crossingLayers.get(dressRoads(opened))).toBe(layer);
+});
+
+test('每個橋渡的兩端都落在乾岸，轉彎照著橋板，岸邊泥色不繼續鋪到水面',()=>{
+  const streams=gullies.map(g=>({line:new Lines([g.path]),half:g.half}));
+  const channel=(x:number,y:number)=>streams.some(t=>t.line.near(x,y,t.half+2/SCALE));
+  const sites=reaches.filter(b=>b.drain===undefined);
+  expect(sites).toHaveLength(57);
+  for(const b of sites)for(const end of [-1,1]){
+    const foot=bridgeEnd(b,end), seat=drySeat(world,foot,channel);
+    expect(seat,b.id).toBeDefined();
+    expect(Math.min(seat!.left,seat!.right),b.id).toBeGreaterThan(0);
+    expect(Math.cos(foot.angle-b.angle)).toBeCloseTo(end);
+    if(b.kind==='ferry')expect(foot.width).toBe(48);
+    if(b.kind==='ford'||b.kind==='broken')expect(foot.width).toBe(24);
+    if(b.kind==='wood'||b.kind==='stone'||b.kind==='pile'||b.kind==='causeway'){
+      const v=(foot.y-b.at[1]*SCALE)*Math.cos(b.angle)-(foot.x-b.at[0]*SCALE)*Math.sin(b.angle);
+      expect(v,b.id).toBeCloseTo(ordinate(b,end*b.beam/2));
+    }
+    for(const v of [-seat!.left,0,seat!.right]){
+      const x=(foot.x+Math.sin(foot.angle)*v)/SCALE, y=(foot.y-Math.cos(foot.angle)*v)/SCALE;
+      expect(world.dryGround(x,y)&&!channel(x,y),b.id).toBeTrue();
+    }
+  }
 });
