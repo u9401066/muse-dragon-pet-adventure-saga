@@ -21,7 +21,7 @@ async function once(url: string, how?: RequestInit): Promise<Blob> {
   let timer: ReturnType<typeof setTimeout> | undefined, quit: (e: Error) => void = () => undefined;
   const stalled = new Promise<never>((_, no) => { quit = no; });
   stalled.catch(() => undefined);
-  const alive = () => { clearTimeout(timer); timer = setTimeout(() => { quit(new Error(`下載 ${url} 太久沒有回應`)); stop.abort(); }, patience.stall); };
+  const alive = () => { clearTimeout(timer); timer = setTimeout(() => { quit(new Stalled(`下載 ${url} 太久沒有回應`)); stop.abort(); }, patience.stall); };
   alive();
   try {
     const res = await Promise.race([fetch(url, { ...how, signal: stop.signal }), stalled]);

@@ -36,10 +36,10 @@ export function useRenewed(place: string): { fresh: boolean; later: () => void }
 export function Unsent({ why, what, onRetry }: { why: unknown; what: string; onRetry: () => void }) {
   const [fault, setFault] = useState<Fault | null>(null);
   useEffect(() => { let live = true; void faultOf(why).then((f) => { if (live) setFault(f); }); return () => { live = false; }; }, [why]);
-  return <UnsentLine newer={fault === 'renewed'} what={what} onRetry={onRetry} />;
+  return <UnsentLine newer={fault === 'renewed'} broken={fault === 'broken'} what={what} onRetry={onRetry} />;
 }
-export function UnsentLine({ newer, what, onRetry }: { newer: boolean; what: string; onRetry: () => void }) {
+export function UnsentLine({ newer, broken = false, what, onRetry }: { newer: boolean; /** 網路是通的，是遊戲自己出錯 */ broken?: boolean; what: string; onRetry: () => void }) {
   const { risky, said, press } = useReopen();
-  return <p role="status">{what}{newer && (said || (risky ? `書有新的一版，可是${UNKEPT}` : NEWER))}<button type="button" className="quiet small" onClick={onRetry}>再試一次</button>
-    {newer && !risky && <button type="button" className="quiet small" onClick={press}>重新打開</button>}</p>;
+  return <p role="status">{what}{newer && (said || (risky ? `書有新的一版，可是${UNKEPT}` : NEWER))}{broken && (said || `網路是通的，是遊戲自己出了錯。${risky ? UNKEPT : '你的進度都還在。'}`)}<button type="button" className="quiet small" onClick={onRetry}>再試一次</button>
+    {(newer || broken) && !risky && <button type="button" className="quiet small" onClick={press}>重新打開</button>}</p>;
 }

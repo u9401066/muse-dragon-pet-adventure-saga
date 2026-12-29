@@ -13,10 +13,12 @@ import { parseSave, saveSchema } from '../src/save/schema.ts';
 import { defaultSave } from '../src/save/types.ts';
 import { AWAY, changeover, editionFrom, type Fault, faultOf, renewed, reopen, UNKEPT, UNSAVED } from '../src/ui/edition.ts';
 import { insideApp, Outside, outsideUrl } from '../src/ui/Outside.tsx';
+import { Late } from '../src/ui/Late.tsx';
 import { needPacks, packsFrom } from '../src/ui/packs.ts';
 import { EditionContext, NEWER, Renewed, UnsentLine } from '../src/ui/Renewed.tsx';
 import { Waiting } from '../src/ui/Sheets.tsx';
 import { openBackend } from '../src/ui/storage.ts';
+import { BUILD } from '../src/ui/version.ts';
 import { Book } from '../src/save/book.ts';
 import { content } from '../src/ui/content.ts';
 import type { ZodTypeAny } from 'zod';
@@ -140,6 +142,24 @@ describe('換版', () => {
     expect(say('renewed')).toContain('書有新的一版'); expect(say('renewed')).toContain('重新打開</button>');
     expect(say('renewed')).not.toContain('網路'); expect(say('unread')).toContain('不是網路的問題');
     expect(say('net')).toContain('網路好像斷了');
+  });
+  test('程式自己出錯：版本檔問得到就不怪網路，留「重新打開」和進度的說明；問不到才說斷線', async () => {
+    const oops = new TypeError("Cannot read properties of undefined (reading 'nodes')");
+    editionFrom(async () => ({ build: BUILD })); expect(await faultOf(oops)).toBe('broken');
+    // 網站版以外沒有版本檔、斷線、連上要先登入的無線網路：分不出來，不說網路是通的
+    editionFrom(null); expect(await faultOf(oops)).toBe('net');
+    editionFrom(async () => { throw new TypeError('Failed to fetch'); }); expect(await faultOf(oops)).toBe('net');
+    editionFrom(async () => JSON.parse('<html>請先登入</html>') as { build?: unknown }); expect(await faultOf(oops)).toBe('net');
+    const at = (risky: boolean, page: ReactElement) => renderToStaticMarkup(createElement(EditionContext.Provider, { value: { risky, renew: async () => null } }, page)), nop = () => undefined;
+    const pages = (risky: boolean) => [createElement(Waiting, { wait: { retry: nop, fault: 'broken' }, onLater: nop }), createElement(UnsentLine, { newer: false, broken: true, what: '沒送到。', onRetry: nop }), createElement(Late, { fault: 'broken', tries: 0, onRetry: nop })].map((p) => at(risky, p));
+    for (const html of [...pages(false), ...pages(true)]) { expect(html).toContain('網路是通的'); expect(html).not.toContain('斷了'); expect(html).toContain('再試一次</button>'); }
+    for (const html of pages(false)) { expect(html).toContain('重新打開</button>'); expect(html).toMatch(/都還在/); }
+    for (const html of pages(true)) { expect(html).not.toContain('重新打開</button>'); expect(html).not.toMatch(/都還在/); }
+  });
+  test('網路太慢、資料停住：就算版本檔問得到，也不說是遊戲出錯', async () => {
+    stop(); editionFrom(async () => ({ build: BUILD })); const was = { ...patience }; Object.assign(patience, { tries: 1 });
+    lend('fetch', () => new Promise<Response>(() => undefined));
+    try { expect(await faultOf(await through(steadyJson('x').then(() => null, (e: unknown) => e)))).toBe('slow'); } finally { giveBack(); Object.assign(patience, was); }
   });
   test('戰鬥、讀故事和大地圖都不看', () => {
     expect(readFileSync(`${root}/src/ui/usePlay.ts`, 'utf-8')).toContain("walk.where === 'zone' && trip.free ? zone.id : ''");

@@ -20,12 +20,19 @@ export async function renewed(now = Date.now()): Promise<boolean> {
   return known;
 }
 
-/** renewed：網站換了新的一版；gone：網站少了檔案；unread：收到了卻讀不懂；slow：停在半路，沒有成功也沒有失敗；net：連不上 */
-export type Fault = 'renewed' | 'gone' | 'unread' | 'slow' | 'net';
-/** 這時「重新打開」幫得上忙：換了版；停住的那一包再抓只會等到同一次；有的瀏覽器會記住失敗的那一次，再試過（tries）也沒有用 */
-export const reopens = (fault: Fault, tries: number): boolean => fault === 'renewed' || fault === 'slow' || tries > 0;
-/** 東西剛抓不到，馬上再看一次，不拿以前看到的來猜：早就有新版，這一次也可能只是斷線 */
-export const faultOf = async (e: unknown): Promise<Fault> => (await within(see(Date.now()), PATIENCE).catch(() => null) ? 'renewed' : e instanceof Gone ? 'gone' : e instanceof Unread ? 'unread' : e instanceof Stalled ? 'slow' : 'net');
+/** renewed：網站換了新的一版；gone：網站少了檔案；unread：收到了卻讀不懂；slow：停在半路，沒有成功也沒有失敗；broken：網路是通的，是遊戲自己出錯；net：連不上 */
+export type Fault = 'renewed' | 'gone' | 'unread' | 'slow' | 'broken' | 'net';
+/** 這時「重新打開」幫得上忙：換了版；停住的那一包再抓只會等到同一次；程式自己出錯，再試多半一樣；有的瀏覽器會記住失敗的那一次，再試過（tries）也沒有用 */
+export const reopens = (fault: Fault, tries: number): boolean => fault === 'renewed' || fault === 'slow' || fault === 'broken' || tries > 0;
+/** 東西剛抓不到，馬上再看一次，不拿以前看到的來猜：早就有新版，這一次也可能只是斷線。剛剛才問到版本檔，就是網路通，不可以怪網路；沒有版本檔可問的（單機版）分不出來，照舊說斷線 */
+export async function faultOf(e: unknown): Promise<Fault> {
+  const newer = await within(see(Date.now()), PATIENCE).catch(() => null);
+  if (newer) return 'renewed';
+  if (e instanceof Gone) return 'gone';
+  if (e instanceof Unread) return 'unread';
+  if (e instanceof Stalled) return 'slow';
+  return newer === false ? 'broken' : 'net';
+}
 
 /** 重新打開。先把首頁拿一份新的，免得瀏覽器又端出留著的舊首頁；拿不到就不動，不然還能玩的遊戲會變成瀏覽器的錯誤頁 */
 export async function reopen(): Promise<boolean> {
