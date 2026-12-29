@@ -9,6 +9,7 @@
 | [shelf.md](shelf.md) | 二十部經典奇幻，和我們可以學什麼 | 給主人的一頁，等 Codex 審 |
 | [craft.md](craft.md) | 奇幻感與語感的準則 | 等 Codex 審 |
 | [grow.md](grow.md) | 先改哪幾幕、哪裡不能碰 | 等 Codex 審；主線還沒改 |
+| [ch1/pages.md](ch1/pages.md)、[ch1/ch1.patch](ch1/ch1.patch) | 第一章石磨鎮十二節逐格讀過以後的擴寫：八段前後對照，和可以直接套用的全部改動 | 草稿，等 Codex 審；**還沒有放進遊戲** |
 | [check-page.md](check-page.md) | 審查模組與小說的註，一頁說明；附三段改寫樣本（主人說照這樣繼續） | 主人看過 |
 | [check-plan.md](check-plan.md) | 審查模組的工程規劃 | 等 Codex 審；工具還沒寫 |
 
