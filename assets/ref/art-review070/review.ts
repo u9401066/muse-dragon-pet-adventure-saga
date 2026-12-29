@@ -1,3 +1,5 @@
+import { renderToStaticMarkup } from 'react-dom/server';
+import { sceneInk } from '../../../src/ui/scene-ink.ts';
 import { indexPage } from './index-page.ts';
 import { dimensions } from '../../../scripts/webp.ts';
 import { motions, motionBoard } from './motion.ts';
@@ -67,7 +69,10 @@ function identity(file:string) {
   }
   if(file.startsWith('assets/scenes/')){
     const [chapter,node]=id.split('--');
-    return {group:'pages/'+chapter,ref:[scenes.get(id),scripts.get(chapter!)?.[node!]]};
+    // 題圖由底圖與對應的圖層組成。動到一題的數字或圖形，只重驗這張。
+    const ink=sceneInk(file,(id,at)=>(scripts.get(id)?.[at] as {prompt?:string}|undefined)?.prompt);
+    const layer=ink ? [ink.alt, renderToStaticMarkup(ink.ink)] : [];
+    return {group:'pages/'+chapter,ref:[scenes.get(id),scripts.get(chapter!)?.[node!],...layer]};
   }
   if(file.startsWith('assets/battle/worn/')){
     const gear=id.replace(/^detail-/,'');
