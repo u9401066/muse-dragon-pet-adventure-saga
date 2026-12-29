@@ -10,7 +10,7 @@ import { BattleScene, type BattleInit } from './BattleScene.ts';
 import { dataUri, FIGURES, loadImage } from './figures.ts';
 import { Nap } from './nap.ts';
 import { Veil } from './veil.ts';
-import { keepFile, loadDrawn, loadSheet, mount, ready } from './sheet.ts';
+import { loadDrawn, loadSheet, mount, ready, TownFiles, townOrder } from './sheet.ts';
 import { foeSkin } from '../battle-art.ts';
 import { guardLoop, type Loop } from '../loop-guard.ts';
 import type { Live } from '../crossing.ts';
@@ -37,9 +37,10 @@ const casters = new Set(Object.values(towns).flatMap(t =>
 const DRAWN = /^(ground-|town-|street-|trace-|vista-|ridge-)/;
 
 export class World {
+  private files?: TownFiles;
   /** 一個鎮約兩百張圖。一次只抓六張要排三十幾輪，進鎮會從三秒變成六秒 */
-  private readonly images = new ImageQueue<HTMLCanvasElement | HTMLImageElement>((url) => (this.drawn.has(url) ? loadDrawn(url, this.drawn.get(url)) : loadSheet(url)), 24);
-  private readonly shadows = new ImageQueue((url: string) => loadDrawn(url), 5);
+  private readonly images = new ImageQueue<HTMLCanvasElement | HTMLImageElement>((url) => (this.drawn.has(url) ? loadDrawn(url, this.drawn.get(url), this.files) : loadSheet(url, 0, this.files)), 24);
+  private readonly shadows = new ImageQueue((url: string) => loadDrawn(url, false, this.files), 5);
   /** 進鎮要拿來畫別張圖的（false）、要裁邊的鎮民（true） */
   private readonly drawn = new Map<string, boolean>();
   private readonly towns = new TownSheets();
@@ -149,7 +150,8 @@ export class World {
   /** 載入立牌；讀不到的改用墨線圖，不中斷遊戲 */
   private async sheets(keys: readonly string[], local = false): Promise<void> {
     const { textures } = this.game;
-    await Promise.all(keys.filter((k) => !textures.exists(k)).map(async (key) => {
+    const pending = townOrder(keys.filter((k) => !textures.exists(k)), k => SHEETS[k]!.url);
+    await Promise.all(pending.map(async (key) => {
       const { url } = SHEETS[key]!, queue = local && casters.has(key.split('~')[0]!) ? this.shadows : this.images;
       if (key.startsWith('npc-')) this.drawn.set(url, true); else if (DRAWN.test(key)) this.drawn.set(url, false);
       const line = FIGURES[key], img = await queue.get(url).catch(() => (line ? loadImage(dataUri(line)).catch(() => null) : null));
@@ -162,8 +164,10 @@ export class World {
   }
   /** 開場還在播：先把一個地區的圖檔抓到瀏覽器裡，不解圖也不畫，免得開場一頓一頓。走進去時（prepare）再畫。go 說不行就停 */
   async fetchTown(sprites: readonly string[], ground: string | undefined, go: () => boolean): Promise<void> {
-    const urls = [...new Set([...partySheets(), ...townSheets(sprites, ground)].map((k) => SHEETS[k]!.url))];
-    const lane = async () => { for (let url = urls.shift(); url && go(); url = urls.shift()) await keepFile(url).catch(() => undefined); };
+    const files = this.files ??= new TownFiles();
+    const keys = [...(this.basics ? [] : partySheets()), ...townSheets(sprites, ground)].filter((k) => !this.game.textures.exists(k));
+    const urls = townOrder([...new Set(keys.map((k) => SHEETS[k]!.url))], url => url);
+    const lane = async () => { for (let url = urls.shift(); url && go(); url = urls.shift()) await files.keep(url).catch(() => undefined); };
     await Promise.all([lane(), lane(), lane(), lane()]);
   }
   /** 希爾薇換裝：圖到了，地圖上的她才換 */
@@ -191,7 +195,7 @@ export class World {
     const faces = map && this.faces(sprites, map, now.calmed ?? [], sheets);
     // 圖沒有到齊時由 sheets 回報
     faces?.catch(() => {});
-    await sheets;
+    try { await sheets; } finally { this.files?.clear(); }
     if (!map || !live()) return;
     // 剩下的都在主執行緒畫：地面收尾、背景房屋、遠景。舊地圖先停在原來的樣子，快做完才蓋上遮幕，全黑只留給換場那一下。
     // 從一座鎮直接到另一座時，眼前這座留到真的換場才收：備料出錯或改變主意，孩子還站在原地
@@ -222,7 +226,7 @@ export class World {
     });
   }
   /** 改變主意，不走了：遮幕掀開，舊地圖接著動，先備好的收掉 */
-  stay(): void { this.veil.lift(); this.stir(); this.kingdomScene.forget(); this.zoneScene.forget(); }
+  stay(): void { this.files?.clear(); this.veil.lift(); this.stir(); this.kingdomScene.forget(); this.zoneScene.forget(); }
   private releasePrevious(): void {
     const {textures} = this.game;
     this.game.events.once('postrender', this.towns.afterSwitch(key => {

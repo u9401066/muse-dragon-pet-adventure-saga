@@ -1,4 +1,8 @@
 import { expect, test } from 'bun:test';
+import { resolve } from 'node:path';
+import { zones } from '../../src/ui/content.ts';
+import { spritesOf } from '../../src/ui/sprites.ts';
+import { partySheets, SHEETS, townSheets } from '../../src/ui/world/props.ts';
 import { artPacks } from '../../scripts/art-packs.ts';
 import { limits, MediaCache } from './media.ts';
 import { patience } from './steady.ts';
@@ -57,4 +61,21 @@ test('省流量、弱網與離線跳過預取，斷線與壞包不會永久卡�
     expect(await cache.urlOf(path)).toBe('data:image/webp;base64,QQ==');
     expect(cache.snapshot()).toMatchObject({ downloads: 4, failures: 3, pending: 0 });
   } finally { globalThis.fetch = previous; patience.tries = tries; }
+});
+
+test('首段三城的隊伍與街景能同時放進一般圖包快取，沒有帶入後段專用圖包', () => {
+  const packs = artPacks();
+  const home = new Map(Object.entries(packs).flatMap(([name, files]) => files.map(f => [f, name] as const)));
+  const tour = new Set<string>();
+  for (const id of ['everlight', 'millstone', 'three-lamps-harbor']) {
+    const zone = zones.find(z => z.id === id)!;
+    const keys = [...partySheets(), ...townSheets(spritesOf(zone), zone.ground)];
+    const names = new Set(keys.map(k => home.get(resolve(SHEETS[k]!.url))).filter((n): n is string => !!n));
+    expect(names.has('map-links-' + id), id).toBe(true);
+    expect(names.has('map-shared'), id).toBe(false);
+    for (const name of names) tour.add(name);
+  }
+  const bytes = [...tour].flatMap(name => packs[name]!).reduce((n, f) =>
+    n + Math.ceil(Bun.file(f).size / 3) * 4 + 'data:image/webp;base64,'.length, 0);
+  expect(bytes).toBeLessThanOrEqual(limits.image);
 });

@@ -22,8 +22,8 @@ import { landPack } from '../src/ui/world/district.ts';
 import { LAND_ART } from '../src/ui/world/land-art.ts';
 import { COMPANIONS } from '../src/ui/avatars.ts';
 import { mendSprites } from '../src/engine/mends.ts';
-import { plotKeys } from '../src/ui/sprites.ts';
-import { bodyOf, partySheets, settle, SHEETS, suitSheets, zoneSheets } from '../src/ui/world/props.ts';
+import { plotKeys, spritesOf } from '../src/ui/sprites.ts';
+import { bodyOf, partySheets, settle, SHEETS, suitSheets, townSheets, zoneSheets } from '../src/ui/world/props.ts';
 
 const root = resolve(import.meta.dir, '..', 'assets');
 const LAND_FILES = LAND_ART.map((k) => resolve(roadFile(k)));
@@ -154,5 +154,29 @@ export function artPacks(): Record<string, string[]> {
     const cut = /^((?:scene|face)-.+)-(\d+)$/.exec(name), into = cut ? `${cut[1]}-${Number(cut[2]) - 1}` : /^map-(?!common$|shared$)/.test(name) ? 'map-common' : '';
     if (into && out[into] && size(name) < (cut ? 1024 : 64) * 1024) { out[into].push(...out[name]!); delete out[name]; }
   }
+  splitTownArt(out);
   return out;
+}
+
+/** 先按實際入城清單分開旅程最早的三站。分包版一讀就是整包，
+ * 若把後期才見到的地景全塞進共用包，小手機連進城前的預抓都會被擠掉。
+ * 網站版仍逐張取圖，分組只影響分包版，不改任何圖片的路徑或名稱。 */
+function splitTownArt(out: Record<string, string[]>) {
+  const stops = [['everlight'], ['millstone'], ['three-lamps-harbor', 'lamp-harbor-hill']];
+  const visits = stops.map(ids => {
+    const files = new Set<string>();
+    for (const zone of zones) {
+      if (!ids.includes(zone.id)) continue;
+      for (const key of townSheets(spritesOf(zone), zone.ground)) files.add(resolve(SHEETS[key]!.url));
+    }
+    return { name: 'map-links-' + ids[0], files };
+  });
+  const files = [...out['map-common'] ?? [], ...out['map-shared'] ?? []];
+  delete out['map-common'];
+  delete out['map-shared'];
+  for (const file of files) {
+    const need = visits.filter(v => v.files.has(file));
+    const name = need.length === 0 ? 'map-shared' : need.length === 1 ? need[0]!.name : 'map-common';
+    (out[name] ??= []).push(file);
+  }
 }
