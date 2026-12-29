@@ -1,7 +1,9 @@
 /** 在真正的 Ground 地磚上檢查定案路線。只在開發環境注入待 Claude 接入的路線，不修改遊戲存檔。 */
 import { Lines, SCALE as S, type Pt } from '../../../src/engine/realm.ts';
 import { preview } from './preview.ts';
-import { Ground, TILE } from '../../../src/ui/world/land.ts';
+import { Survey, wayside } from '../../../src/ui/world/survey.ts';
+import { travelMarks, roadTraces } from '../../../src/ui/realm.ts';
+import { TILE } from '../../../src/ui/world/land.ts';
 import { LandImages, localArt } from '../../../src/ui/world/district.ts';
 import { roadFile } from '../../../src/ui/road/art.ts';
 import { STATION } from '../../../src/ui/art-list.ts';
@@ -21,7 +23,8 @@ async function load(url:string) {
 const r=preview();
 const seen=new Set<string>();
 const land=new LandImages(async k=>{const im=await load(roadFile(k));seen.add(k);return im});
-const ground=new Ground(r,land.art);
+const plan=new Survey(r,r.faded,land.art,0),ground=plan.ground;
+const fixtures=[...plan.fixtures,...wayside(travelMarks(r,roadTraces,()=>''))];
 const line=[...reaches,...forks080];
 const hull=load(boat);
 const cast=Promise.all([child,syl,pet].map(load));
@@ -44,12 +47,12 @@ async function shoot(id:string) {
   const extras=[]; const times=[];
   g.save();g.scale(z,z);g.translate(-x0,-y0);g.imageSmoothingQuality='high';
   for(let i=Math.floor(x0/TILE);i*TILE<x0+390/z;i++)for(let j=Math.floor(y0/TILE);j*TILE<y0+620/z;j++){
-    const start=performance.now(),tile=ground.tile(i,j);times.push(performance.now()-start);
+    const start=performance.now(),tile=plan.relief.project(ground.tile(i,j),i,j);times.push(performance.now()-start);
     g.drawImage(tile,2,2,TILE,TILE,i*TILE,j*TILE,TILE,TILE);
-    for(const item of ground.scatter(i,j)) {
+    for(const item of plan.sow(i+'/'+j,fixtures)) {
       const image=land.art[item.key];
       if(!image)continue;
-      extras.push({...item,image});
+      extras.push({...item,y:item.y-plan.relief.lift(item.x,item.y),image});
     }
   }
   if(staging){

@@ -1,3 +1,4 @@
+import { fieldScenery } from '../../../assets/map/road051/observations.ts';
 import { curvedLines } from '../../../assets/map/road051/bends.ts';
 import { routeFlora } from '../../../assets/map/road051/flora.ts';
 import { habitatMix, pickPlant } from '../../../assets/map/road051/mix.ts';
@@ -40,7 +41,7 @@ import { cluster, hill, nearRoute } from '../../../assets/map/road051/bank.ts';
 import { shoulders } from '../../../assets/map/road051/shoulder.ts';
 import { nativeSpan } from '../../../assets/maps/turns/roadside.ts';
 import { bridgeSites } from '../../engine/bridges.ts';
-import { halo, spaced } from '../../../assets/maps/turns/planting.ts';
+import { crowds, halo, spaced } from '../../../assets/maps/turns/planting.ts';
 /**
  * 王國的地面：依真實地形一塊一塊畫出來。筆法沿用 Codex 的長路（assets/maps/expedition/terrain.ts），
  * 五區的色調依位置慢慢交融，沒有接縫。只畫貼著地面的東西；會擋到人的樹石由 scatter 列出，交給場景依前後排好。
@@ -178,6 +179,20 @@ export class Ground {
     // 林地的樹根可能在下一塊地磚，樹冠卻在鳥獸正前方。只多看一圈稀疏的動物候選點。
     // 晝夜共用林間空隙，入夜換動物時不用抽掉大樹。
     const clearing: Growth[] = [];
+    const observed:Growth[]=[];
+    for (const a of fieldScenery(this.realm,X,Y,TILE)) {
+      const {key,x,y,w,h,flip}=a;
+      if(w){
+        const host={key,x,y,w,h,flip};
+        clearing.push(host);
+        if(mine(x,y))out.push(host);
+      }else if(mine(x,y)){
+        const count=out.length;
+        const winter=key==='rain-tree' && sun.term==='winter' && this.art['rain-tree-winter']?.naturalWidth;
+        put(winter?'rain-tree-winter':key,x,y,h,flip);
+        if(out.length>count)observed.push(out[count]!);
+      }
+    }
     for (const a of roadsideAnimals(X,Y,TILE)) {
       if (byDitch(a.x,a.y) || cultivated(fields,a.x,a.y) || !this.open(a.x/S,a.y/S,.5)) continue;
       clearing.push(a);
@@ -252,8 +267,11 @@ export class Ground {
     const props=workYards(yards,this.art);
     out.push(...props);
     const trail=trailClearing(X,Y,TILE);
-    const plants=routeFlora(this.realm,this.art,spaced(trail || yards.length ? out.filter(tree=>
-      (!trail || clearOfTrees(tree.x,tree.y,tree.h,tree.key)) && (!yards.length || clearsYard(yards,tree))) : out,X,Y,TILE),props);
+    // 手札提到的位置保留原景物。只避開一般散景，不移動屋舍、工作物或鳥獸。
+    const candidates=observed.length ? out.filter(p=>observed.includes(p)||animalArt[p.key]||props.includes(p)||
+      !observed.some(q=>crowds(p,q))) : out;
+    const plants=routeFlora(this.realm,this.art,spaced(trail || yards.length ? candidates.filter(tree=>
+      (!trail || clearOfTrees(tree.x,tree.y,tree.h,tree.key)) && (!yards.length || clearsYard(yards,tree))) : candidates,X,Y,TILE),observed.length ? props.concat(observed) : props);
     const clear = crossingLayers.get(this.realm)?.clearance(X,Y,TILE);
     const visible = clear ? plants.filter(clear) : plants;
     if (!clearing.length) return visible;

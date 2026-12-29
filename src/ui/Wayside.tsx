@@ -25,8 +25,8 @@ function observations(flags:readonly string[]) {
 
 function FieldText({entry,open}:{entry:Note;open:boolean}) {
   return <>
-    {entry.url && <div className="looking short"><Plate src={entry.url}/></div>}
-    <p className="sample">{open?entry.note:entry.look}</p>
+    {entry.url && (open || entry.kind!=='沿路生態') && <div className="looking short"><Plate src={entry.url}/></div>}
+    <p className="sample">{open ? (entry.kind==='沿路生態'?entry.look:'')+entry.note : entry.look}</p>
     {open && entry.remark && <Remark of={entry.remark}/>}
   </>;
 }
@@ -38,7 +38,7 @@ function FieldVisit({entry,flags,onClose,onSkip}:{entry:Note;flags:readonly stri
     <h2>{entry.name}</h2>
     <div className="scroll" key={String(open)}>
       <FieldText entry={entry} open={open}/>
-      {open && prior.map(old=><details key={old.id}><summary>上回看到的　{old.name}</summary><p>{old.note}</p></details>)}
+      {open && prior.map(old=><details key={old.id}><summary>上回看到的　{old.name}</summary><p>{old.kind==='沿路生態'?old.look:old.note}</p></details>)}
     </div>
     <div className="row">
       {!open && <button type="button" className="quiet" onClick={()=>setOpen(true)}>{entry.inspect}</button>}

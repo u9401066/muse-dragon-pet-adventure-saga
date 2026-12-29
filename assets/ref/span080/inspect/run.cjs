@@ -15,12 +15,13 @@ fs.mkdirSync(folder,{recursive:true});
   await p.goto(url);
   await p.waitForFunction(()=>!!window.result,null,{timeout:15000});
   const capture=async(v,name)=>{
-    const pic=await p.evaluate(({x,y,w,h})=>window.photo(x,y,w,h),v);
+    const pic=await p.evaluate(({x,y,w,h,field})=>window.photo(x,y,w,h,field),v);
     fs.writeFileSync(folder+'/'+name+'.jpg',Buffer.from(pic,'base64'));
   };
   if(photos){
-    const list=JSON.parse(fs.readFileSync(photos,'utf8'));
-    for(const [i,v] of list.entries())await capture(v,i);
+    const list=photos==='fields' ? await p.evaluate(()=>window.result().fields.map(field=>({field,h:536}))) : JSON.parse(fs.readFileSync(photos,'utf8'));
+    for(const [i,v] of list.entries())await capture(v,photos==='fields'?v.field:i);
+    if(photos==='fields')console.log('確認觀察位置與景物',list.length);
   }else {
     const size=await p.evaluate(()=>window.result().tiles);
     for(let i=0;i<size;i+=24){
@@ -31,7 +32,7 @@ fs.mkdirSync(folder,{recursive:true});
     const data=await p.evaluate(()=>window.result());
     // 相同破口附近往往會有數十個失敗樣點。報表完整保留，照片按位置去重。
     const review=[];
-    for(const v of [...data.seams,...data.holes,...data.junctions,...data.bends.filter(b=>b.turn>=30)]){
+    for(const v of [...data.seams,...data.holes,...data.blocked,...data.junctions,...data.bends.filter(b=>b.turn>=30)]){
       if(review.length>=64)break;
       if(!review.some(r=>Math.hypot(r.x-v.x,r.y-v.y)<115))review.push(v);
     }
@@ -39,9 +40,9 @@ fs.mkdirSync(folder,{recursive:true});
     data.errors=err;
     fs.writeFileSync(folder+'/'+mode+'.json',JSON.stringify(data));
     if(!err.length&&!data.failed.length)for(const [i,v] of review.entries())await capture(v,mode+'-'+i);
-    console.log(data.tiles,'塊，接縫疑點',data.seams.length,'缺漏或突出樣點',data.holes.length,'錯誤',data.failed.length);
+    console.log(data.tiles,'塊，接縫疑點',data.seams.length,'缺漏或突出樣點',data.holes.length,'前景擋路',data.blocked.length,'錯誤',data.failed.length);
     if(data.failed.length)throw Error(JSON.stringify(data.failed.slice(0,3)));
-    if(!data.tested||!data.checks||!data.joins||data.holes.length||data.seams.length||data.sharp)throw Error("地磚巡檢有待查點，請檢視輸出目錄內的 JSON");
+    if(!data.tested||!data.checks||!data.joins||data.holes.length||data.seams.length||data.sharp||data.blocked.length)throw Error("地磚巡檢有待查點，請檢視輸出目錄內的 JSON");
   }
   if(err.length)throw Error(err[0]);
  }finally{await b.close()}

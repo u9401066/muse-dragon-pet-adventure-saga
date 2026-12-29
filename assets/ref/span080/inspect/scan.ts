@@ -1,10 +1,14 @@
-import { Survey } from '../../../../src/ui/world/survey.ts';
+import { animalArt } from '../../../../src/ui/world/fauna.ts';
+import { sitesOf } from '../../../map/road051/observations.ts';
+import { TownPaths } from '../../../../src/engine/walls.ts';
+import { nearestPlace } from '../../../../src/engine/road-interactions.ts';
+import { Survey, wayside } from '../../../../src/ui/world/survey.ts';
 import { curvedPath } from '../../../map/road051/bends.ts';
 import { landing } from '../../../map/crossings070/landing.ts';
 import shape from '../../../../src/content/maps/kingdom-shape.json';
 import { TILE } from '../../../../src/ui/world/land.ts';
 import { SCALE as S } from '../../../../src/engine/realm.ts';
-import { realm } from '../../../../src/ui/realm.ts';
+import { realm, travelMarks, roadTraces } from '../../../../src/ui/realm.ts';
 import { roadFile } from '../../../../src/ui/road/art.ts';
 import { LandImages } from '../../../../src/ui/world/district.ts';
 import { reaches } from '../../../map/span080/sheet.ts';
@@ -23,6 +27,22 @@ const images=new LandImages(async key=>{
 });
 const survey=new Survey(world,world.faded,images.art,0);
 const ground=survey.ground;
+const fixtures=[...survey.fixtures,...wayside(travelMarks(world,roadTraces,()=>''))];
+const scatter=(i:number,j:number)=>survey.sow(i+'/'+j,fixtures);
+const blocked:{key:string;x:number;y:number;intrusion:number}[]=[];
+let scannedProps=0;
+function checkProps(i:number,j:number){
+  for(const g of scatter(i,j)){
+    if(g.h<42)continue;
+    scannedProps++;
+    // 從下緣到樹冠在實際通行帶檢查前景，保留自然垂到路肩的葉緣。
+    let gap=Infinity;
+    for(let v=0;v>=-.9;v-=.15)for(const u of [-.32,0,.32]){
+      gap=Math.min(gap,world.verge((g.x+u*g.w)/S,(g.y+v*g.h)/S,1));
+    }
+    if(gap<-.12)blocked.push({key:g.key,x:g.x,y:g.y,intrusion:-gap*S});
+  }
+}
 const {tiles,bends,roadTiles}=walk(lanes,ground.entries);
 const pad=2, full=TILE+pad*2;
 const {floor,round,abs,hypot}=Math;
@@ -54,6 +74,7 @@ async function tile(t:number){
   const {i,j,points}=tiles[t]!,X=i*TILE,Y=j*TILE;
   const scene=images.enter(world,[(X+TILE/2)/S,(Y+TILE/2)/S]);
   await scene.all;
+  checkProps(i,j);
   ink=undefined;
   const el=survey.relief.project(ground.tile(i,j),i,j);
   const data=el.getContext('2d')!.getImageData(0,0,full,full).data;
@@ -113,13 +134,36 @@ async function batch(start:number,n:number){
     try{await tile(t)}catch(err){failed.push({i:tiles[t]!.i,j:tiles[t]!.j,error:String(err)})}
   }
 }
-function result(){return {junctions,roadTiles,doors:ground.entries.length,dock,water,sharp,strongest,tiles:tiles.length,lines:lanes.length,joins,tested,masked,checks,extra,failed,holes,seams,bends}}
-async function photo(x:number,y:number,w=390,h=390){
+function result(){return {fields:sitesOf(world).map(s=>s.road),blocked,scannedProps,junctions,roadTiles,doors:ground.entries.length,dock,water,sharp,strongest,tiles:tiles.length,lines:lanes.length,joins,tested,masked,checks,extra,failed,holes,seams,bends}}
+async function photo(x:number,y:number,w=390,h=390,field?:string){
+  const site=field ? sitesOf(world).find(s=>s.road===field) : undefined;
+  if(field && !site)throw Error('沒有觀察位置 '+field);
+  if(site) {
+    x=site.at[0]*S;y=site.at[1]*S;
+    const paths=new TownPaths(world);
+    for(const [gate,dx] of survey.walls)paths.add(gate,dx);
+    if(nearestPlace([...world.stops,...world.stations],...site.at,paths))throw Error('城門擋住觀察 '+field);
+  }
+  const growth:ReturnType<typeof ground.scatter>=[];
   const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
   const g=canvas.getContext('2d')!,ox=round(x-w/2),oy=round(y-h/2);
   await images.enter(world,[x/S,y/S]).all;
   for(let i=floor(ox/TILE);i*TILE<ox+w;i++)for(let j=floor(oy/TILE);j*TILE<oy+h;j++){
+    growth.push(...scatter(i,j));
     const el=survey.relief.project(ground.tile(i,j),i,j);g.drawImage(el,pad,pad,TILE,TILE,i*TILE-ox,j*TILE-oy,TILE,TILE);
+  }
+  if(site) {
+    const item=growth.find(a=>a.key===site.key && hypot(a.x-site.mark[0]*S,a.y-site.mark[1]*S)<1);
+    if(!item)throw Error('未繪出路邊景物 '+field);
+  }
+  for(const a of growth.sort((a,b)=>a.y-b.y)){
+      let art=images.art[a.key];
+      if(animalArt[a.key]){art=new Image();art.src=animalArt[a.key]!;await art.decode()}
+      if(!art?.naturalWidth)throw Error('缺圖 '+a.key);
+      const Y=survey.relief.lift(a.x,a.y);
+      g.save();g.translate(a.x-ox,a.y-oy-Y);
+      if(a.flip)g.scale(-1,1);
+      g.drawImage(art,-a.w/2,-a.h*(a.key==='magpie'?.67:.97),a.w,a.h);g.restore();
   }
   return canvas.toDataURL('image/jpeg',.94).split(',')[1];
 }

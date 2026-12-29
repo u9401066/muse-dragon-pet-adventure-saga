@@ -1,3 +1,4 @@
+import { selectSites } from '../road051/observations.ts';
 import { landDeck, landing } from './landing.ts';
 import { SCALE, type Realm } from '../../../src/engine/realm.ts';
 import { reaches, type Reach } from '../span080/sheet.ts';
@@ -12,6 +13,7 @@ export const keysFor=(b:Reach)=>b.drain===undefined?bridgeKeys(b):drainKeys(b.dr
 /** 在該次路網建好、開始預載區域前呼叫。roads 包括故事已開放的渡口段，封路只能顯示遺跡。
  * 這裡不決定開路、不碰通行或存檔。船正在行進時 caller 另掛船身，渡頭只保留繩索。 */
 export function installSpans(r:Realm,roads:ReadonlySet<string>,spots:ReadonlySet<string>, options:{movingFerry?:boolean;cartWidth?:number}={}) {
+  selectSites(r,roads);
   const pier=roads.has('pier-lane');
   const active=reaches.filter(b=>roads.has(b.road));
   const ids=forks080.filter(s=>spots.has(s.id)&&s.backdrop).map(s=>s.id);

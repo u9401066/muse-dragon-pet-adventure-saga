@@ -1,3 +1,4 @@
+import { observationAt } from '../../../assets/map/road051/observations.ts';
 import { traces } from './old-shores.ts';
 import { sun } from '../../../assets/map/daylight/sun.ts';
 import { type Pt, type Realm, SCALE as S } from '../../engine/realm.ts';
@@ -64,9 +65,10 @@ export function fieldAt(r:Realm,x:number,y:number,strips:ReturnType<typeof tidal
   for(const {id,at:[a,b]} of traces)if(Math.hypot(a-x,b-y)<2.25 && !r.fade(a,b))return id;
   const clue=forestClue(x,y);
   if(clue)return clue;
+  const roadside=()=>observationAt(r,x,y,sun.term??'first',()=>tideAt().stage);
   if(g==='='){
-    // 走在橋面才從路上觀察，保留一般大道的任務與帶路按鈕。
-    if(!r.bridges.some(({at})=>Math.abs(at[0]-x)<1.5&&Math.abs(at[1]-y)<1.5))return;
+    // 橋面觀察優先。任務、村口和路牌的判斷留在 KingdomScene。
+    if(!r.bridges.some(({at})=>Math.abs(at[0]-x)<1.5&&Math.abs(at[1]-y)<1.5))return roadside();
     for(const bar of shoals(r).sites)if(bar.bridge!==undefined){
       const [a,b]=r.bridges[bar.bridge]!.at;
       if(Math.hypot(x-a,y-b)<1.5 && Math.hypot(x-bar.x,y-bar.y)<4.5 && !r.fade(bar.x,bar.y))
@@ -84,6 +86,7 @@ export function fieldAt(r:Realm,x:number,y:number,strips:ReturnType<typeof tidal
     const bar=shoals(r).sites.find(b=>Math.abs(x-b.x)<4.5 && Math.hypot(x-b.x,y-b.y)<4.5);
     if (bar) return bar.sand?'field-silt':'field-gravel';
   }
+  return roadside();
 }
 
 export function guideStones(r:Realm) {

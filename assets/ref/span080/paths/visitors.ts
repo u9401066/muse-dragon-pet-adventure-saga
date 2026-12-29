@@ -1,4 +1,4 @@
-// 使用與實景相同的路網和 Ground.scatter。只讀原圖尺寸，不載入瀏覽器或啟動動畫。
+// 使用與實景相同的路網和 Survey.sow，保留地磚、路面、城牆和見聞牌的淨空規則。只讀原圖尺寸，不載入瀏覽器或啟動動畫。
 import { strict as assert } from 'node:assert';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dimensions } from '../../../../scripts/webp.ts';
@@ -7,7 +7,9 @@ import { habitatAt } from '../../../../src/engine/landform/ecology.ts';
 import { roadFile } from '../../../../src/ui/road/art.ts';
 import { LAND_ART } from '../../../../src/ui/world/land-art.ts';
 import { animalArt } from '../../../../src/ui/world/fauna.ts';
-import { Ground, TILE, type Growth } from '../../../../src/ui/world/land.ts';
+import { Survey, wayside } from '../../../../src/ui/world/survey.ts';
+import { travelMarks, roadTraces } from '../../../../src/ui/realm.ts';
+import { TILE, type Growth } from '../../../../src/ui/world/land.ts';
 import { roads } from '../../../../docs/roads080/routes.json';
 import { animals as names } from '../../../../src/ui/nature/sightings.ts';
 import { preview } from '../preview.ts';
@@ -17,7 +19,14 @@ const art = Object.fromEntries(LAND_ART.map(key=>{
   const [width,height]=dimensions(readFileSync(roadFile(key)))!;
   return [key,{width,height,naturalWidth:width,naturalHeight:height}];
 }));
-const ground:Ground=Object.assign(Object.create(Ground.prototype),{realm:world,art,entries:[],crossings:[]});
+// 僅供 Bun 離線定位。Ground 建構時先配置兩張空畫布，實際繪圖由 Chromium 接手。
+const survey=(()=>{
+  const descriptor=Object.getOwnPropertyDescriptor(globalThis,'document');
+  if(!descriptor)Object.defineProperty(globalThis,'document',{configurable:true,value:{createElement:()=>({})}});
+  try{return new Survey(world,world.faded,art as unknown as import('../../../../src/ui/world/land.ts').Art,0)}
+  finally{if(!descriptor)Reflect.deleteProperty(globalThis,'document')}
+})();
+const fixtures=[...survey.fixtures,...wayside(travelMarks(world,roadTraces,()=>''))];
 const {floor,hypot,min,max,ceil}=Math;
 const blocks=new Map<string,Growth[]>();
 const range=176; // 390 像素寬、等倍、置中，留出身體的半寬。
@@ -25,7 +34,7 @@ function tile(i:number,j:number){
   const id=i+'/'+j;
   let row=blocks.get(id);
   if(!row){
-    row=ground.scatter(i,j).filter(g=>animalArt[g.key]);
+    row=survey.sow(id,fixtures).filter(g=>animalArt[g.key]);
     for(const a of row)assert(names[a.key as keyof typeof names] && floor(a.x/TILE)===i && floor(a.y/TILE)===j);
     blocks.set(id,row);
   }
