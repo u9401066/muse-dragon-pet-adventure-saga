@@ -15,6 +15,7 @@ import { dressRoom } from '../../../assets/map/rooms069/mount.ts';
 import { dressWorkshop } from '../../../assets/map/craft049/workshop.ts';
 import { mountHarbor, raiseRoof, splitArch } from '../../../assets/map/harbor070/index.ts';
 import { dressAfter } from '../../../assets/map/after049/scene.ts';
+import { crowns } from '../../../assets/map/town048/crowns.ts';
 import { neighbourScale } from '../../../assets/map/town048/people.ts';
 import { contact } from '../../../assets/map/town048/contact.ts';
 import { besideChest, cornerStep } from '../../../assets/maps/turns/step.ts';
@@ -57,6 +58,7 @@ import { cleared } from '../../../assets/map/streets/index.ts';
 import { drawRoom, groundLayers, type Tiles } from './ground.ts';
 import { INK } from './ink.ts';
 import { PLOT } from '../../engine/plots.ts';
+import { ResidentLabels } from './resident-labels.ts';
 import { perch, tagCenter } from './aloft.ts';
 import { ABOVE_DECK, attire, boots, buttons, deck, emit, hold, mayPass, stick, type Near, type Ground, type Patch } from './link.ts';
 import { overlaps, sheltered } from '../../../assets/map/sightline/view.ts';
@@ -144,6 +146,7 @@ export class ZoneScene extends Phaser.Scene {
   private chests = new Map<string, Phaser.GameObjects.Image>();
   /** 每個物件的立牌，碰到時才找得到是哪一張 */
   private bodies = new Map<string, Phaser.GameObjects.Image>();
+  private names!: ResidentLabels;
   private near: Near | null = null;
   private halos: { o: ZoneObject; a: Actor | undefined; halo: Halo }[] = [];
   /** 門口與出入口 */
@@ -255,6 +258,7 @@ export class ZoneScene extends Phaser.Scene {
   create(data: ZoneInit): void {
     const room = data.room ?? null;
     this.inspection.clear(); this.seen.clear();
+    this.names = new ResidentLabels(this, data.dpr);
     this.d = data; this.map = room ? roomZone(data.zone, room) : data.zone;
     this.residents = []; this.actors = []; this.covers = []; this.tinted = []; this.wintry = []; this.chests.clear(); this.bodies.clear(); this.near = null; this.marks = []; this.halos = []; this.sills = []; this.blank = null; this.lamp = null; this.torch = null; this.busy = false; this.passing = false; this.tick = 0; this.scent = null; this.sniff = null;
     this.sight.length = 0;
@@ -548,6 +552,9 @@ export class ZoneScene extends Phaser.Scene {
       img.setScale(neighbourScale(o, body) ?? drawn?.scale ?? stature(img, body, 64)); this.tinted.push(img);
       if (!(foe && gentle()) && !o.path && !this.d.still) this.tweens.add({ targets: img, scaleY: img.scaleY * 1.02, duration: 900 + x, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
       const actor: Actor = { o, img, home: foot, goal: foot };
+      // 每張立牌上方的透明留白不同，按腳點到頭頂的高度固定名牌，呼吸和轉身時不用重算。
+      const pixels = crowns[bodyOf(o)];
+      if (pixels) actor.rise = pixels * img.scaleY;
       if (o.path) {
         actor.resident = new Resident(o.id, body, foot, this.map, o.path);
         this.residents.push(actor.resident);
@@ -694,7 +701,10 @@ export class ZoneScene extends Phaser.Scene {
       const { lift, alpha } = perch(box, others, under), first = a.lift === undefined;
       a.lift = first ? lift : a.lift! + (lift - a.lift!) * ease;
       tag.setPosition(x, y - a.lift + (this.d.still ? 0 : Math.sin(time / 400) * 2)).setAlpha(first ? alpha : tag.alpha + (alpha - tag.alpha) * ease);
+      if (tag.alpha > .1) others.push({ ...box, top:tag.y-tag.displayHeight, bottom:tag.y });
     }
+    others.push(...under);
+    this.names.update(this.actors, this.near, this.marks, others, this.party);
   }
 
   private streetObjects(lights: Lights) {
@@ -1031,7 +1041,7 @@ export class ZoneScene extends Phaser.Scene {
       a.shade?.setPosition(a.img.x, a.img.y).setDepth(a.img.depth - 1).setVisible(a.img.visible).setAlpha(a.img.alpha);
     }
     this.passers?.update(dt, sun.now, held, flow, this.cameras.main.worldView);
-    this.pin(time); this.label(time, delta); this.glow(time);
+    this.pin(time); this.glow(time);
     this.clues.hear(p.x, p.y, dt, held);
     this.sniff?.setPosition(party.dragon.x, party.dragon.y - (this.d.big > 1 ? 55 : 30));
     for (const c of this.covers) {
@@ -1068,6 +1078,7 @@ export class ZoneScene extends Phaser.Scene {
     if (this.walk && best?.id === this.walk.target &&
         (this.walk.gate || !this.obstructed(p.x, p.y))) this.stopWalk();
     if (best !== this.near) emit('near', (this.near = best));
+    this.label(time, delta);
     emit('fps', this.game.loop.actualFps); pace(this.game.loop.actualFps);
   }
 

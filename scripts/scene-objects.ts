@@ -6,7 +6,7 @@ import '../src/ui/packs-all.ts';
 import findJson from '../src/content/finds.json';
 import { findFileSchema, type Quest, type Zone, type ZoneObject } from '../src/content/schema.ts';
 import { objectsOf } from '../src/engine/map.ts';
-import { avatarOf, PEOPLE, portraitOf } from '../src/ui/art.ts';
+import { actorCode, faceArt, PEOPLE } from '../src/ui/art.ts';
 import { foeById, itemById, quests, zones } from '../src/ui/content.ts';
 import { bodyOf, SHEETS } from '../src/ui/world/props.ts';
 
@@ -25,9 +25,9 @@ function artOf(o: ZoneObject): { art: string; need: boolean } {
   if (o.buried) return { art: '不用（埋著）', need: false };
   if (o.kind === 'foe' || /-(blank|restored)$/.test(o.sprite)) { const f = o.foe ?? o.sprite.replace(/-(blank|restored)$/, ''), ok = existsSync(`${root}/assets/foes/${f}-blank.webp`); return { art: ok ? '有' : '缺怪物圖', need: !ok }; }
   if (o.kind === 'npc') {
-    const key = bodyOf(o), code = PEOPLE[o.name] ?? '', gaps: string[] = [];
+    const key = bodyOf(o), code = actorCode(o), gaps: string[] = [];
     if (!SHEETS[key]) gaps.push('正面'); if (!SHEETS[`${key}-side`]) gaps.push('側面'); if (!SHEETS[`${key}-back`]) gaps.push('背面');
-    const face = portraitOf(code) || avatarOf(code);
+    const face = faceArt(code).src;
     return { art: `${gaps.length ? `立牌缺${gaps.join('、')}` : '立牌齊'}${face ? '' : '，缺頭像立繪'}`, need: gaps.length > 0 || !face };
   }
   const key = bodyOf(o);
@@ -64,7 +64,7 @@ export function report(): string {
   const talkers = quests.flatMap((q) => Object.values(q.nodes).flatMap((k) => (k.type === 'line' || k.type === 'testify') && q.cast?.[k.speaker] ? [q.cast[k.speaker]!] : []));
   // 會說話的失名者用自己的戰鬥圖，不必另外畫
   const recalled = new Set(quests.flatMap((s) => Object.entries(s.cast ?? {})).filter(([code]) => /-(blank|restored)$/.test(code)).map(([, name]) => name));
-  for (const name of new Set(talkers)) { const code = PEOPLE[name] ?? '—'; if (!folk.has(name) && !recalled.has(name) && !portraitOf(code) && !avatarOf(code)) folk.set(name, { code, art: '缺頭像立繪（地圖上不出現）', at: new Set(['只在對話裡']) }); }
+  for (const name of new Set(talkers)) { const code = PEOPLE[name] ?? '—'; if (!folk.has(name) && !recalled.has(name) && !faceArt(code).src) folk.set(name, { code, art: '缺頭像立繪（地圖上不出現）', at: new Set(['只在對話裡']) }); }
   const rank = (a: string) => (a.includes('正面') ? 0 : a.includes('頭像') ? 1 : 2);
   out += `\n## 要畫的人物（給 Codex，${folk.size} 位）\n\n檔名：立牌 \`assets/map/npc-<代號>.webp\`、\`-side\`、\`-back\`；立繪 \`assets/portraits/<代號>-neutral.webp\`。\n\n${head('人物', '代號', '缺什麼', '出現在')}`;
   for (const [name, e] of [...folk].sort((a, b) => rank(a[1].art) - rank(b[1].art))) out += line([name, `\`${e.code}\``, e.art, [...e.at].join('、')]);

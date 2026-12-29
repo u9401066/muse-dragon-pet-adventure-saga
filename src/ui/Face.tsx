@@ -1,13 +1,13 @@
 /** 同一個人共用同一張臉。劇情保留半身立繪，閒聊、旅伴和商店用小圖。 */
 import { useEffect, useState } from 'react';
 import { urlNow, urlOf } from './bundle.ts';
-import { avatarOf, portraitOf } from './art.ts';
+import { faceArt } from './art.ts';
 
 export function Face({ code, name, expr, large = false }: {
   code: string; name: string; expr?: string | undefined; large?: boolean;
 }) {
   const [failed, setFailed] = useState<string[]>([]);
-  const portrait = portraitOf(code, expr), avatar = avatarOf(code);
+  const { portrait, avatar } = faceArt(code, expr);
   const src = [portrait, avatar].find(url => url && !failed.includes(url));
   // 圖包下載期間若切換說話者，不讓前一個人的臉留在畫面上。
   const [, refresh] = useState(0);

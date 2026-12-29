@@ -12,7 +12,7 @@ import { changedTalk, has } from '../engine/quest.ts';
 import { beatNow, retell } from '../engine/retell.ts';
 import type { SaveData } from '../save/types.ts';
 import { sawFlags, townOf } from './aims.ts';
-import { PEOPLE } from './art.ts';
+import { actorCode } from './art.ts';
 import { AskName } from './Coda.tsx';
 import { folkAt, folkName, foeById, heardIn, quests, scriptOf } from './content.ts';
 import { Sign } from './Folk.tsx';
@@ -90,7 +90,7 @@ function Talk({ play, save, o }: Page<'talk'>) {
   const lines = [...(o.hello ? [o.hello] : []), ...(o.o.tended ?? []), ...(o.o.tended && !o.o.changed ? [] : words(o.o)), ...(o.o.left ?? []).flatMap((t) => t.talk ?? []), ...(echo ? [echo.text] : [])];
   const sign = folkAt(zone.id)?.signs.find((s) => s.on === o.o.id);
   // 說到一半離開，不算聽過；再按一次就從頭說
-  return <><Bubble key={o.line} below={sign && o.line === 0 && save.settings.sea !== 'off' ? <Sign sign={sign} /> : <CloseUp of={o.o} />} who={folkName(o.o.name)} face={o.o.kind === 'npc' ? PEOPLE[o.o.name] ?? '' : undefined} text={gentleText(lines[o.line]!)}
+  return <><Bubble key={o.line} below={sign && o.line === 0 && save.settings.sea !== 'off' ? <Sign sign={sign} /> : <CloseUp of={o.o} />} who={folkName(o.o.name)} face={o.o.kind === 'npc' ? actorCode(o.o) : undefined} text={gentleText(lines[o.line]!)}
     onNext={() => {
       if (o.line + 1 < lines.length) return show({ ...o, line: o.line + 1 });
       if (echo) act({ type: 'flag', flag: echo.flag });

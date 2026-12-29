@@ -83,7 +83,7 @@ import juvenileBack from '../../../assets/map/juvenile-back.webp';
 import type { ZoneObject } from '../../content/schema.ts';
 import { PERSON_FOOT, SHEET_SCALE } from '../../../assets/map/scale.ts';
 import { frosted } from '../../../assets/map/verge/frost.ts';
-import { GROWN, PEOPLE } from '../art.ts';
+import { actorCode } from '../art.ts';
 import { includeGestures } from '../../../assets/map/gestures/index.ts';
 import { NPC, TRACE } from '../art-list.ts';
 import { fits } from '../../../assets/map/traces/sheet.ts';
@@ -203,7 +203,7 @@ const oldTown: Record<string,string> = {
 export function bodyOf(o: ZoneObject): string {
   if (o.kind === 'building' && oldTown[o.sprite]) return 'town-' + oldTown[o.sprite];
   if (o.kind === 'npc') {
-    const id = (GROWN.has(o.sprite.split('|')[0]!.replace('npc-', '')) ? undefined : PEOPLE[o.name]) ?? settle(o.sprite);
+    const id = actorCode(o) || settle(o.sprite);
     const own = 'npc-' + (id === 'boy' && o.name === '小布' ? 'bram' : id);
     if (SHEETS[own] && !(id === 'innkeeper' && o.name === '伙房的大嬸')) return own;
     const original = settle(o.sprite);

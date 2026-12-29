@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test';
 import { zones } from '../src/ui/content.ts';
 import plots from '../src/content/plots.json';
 import { isBlocked, TILE } from '../src/engine/map.ts';
-import { aloft, fading, perch, tagCenter } from '../src/ui/world/aloft.ts';
+import { aloft, fading, labelSpot, perch, tagCenter } from '../src/ui/world/aloft.ts';
 import { Glade } from '../src/ui/world/glade.ts';
 import { SCALE } from '../src/engine/realm.ts';
 import { TUNE } from '../src/engine/roam/tune.ts';
@@ -94,4 +94,18 @@ test('失名者徘徊的地方離菜圃夠遠，名牌不會壓在菜圃上', ()
     });
   });
   expect(near).toEqual([]);
+});
+
+test('鎮民名牌避開任務記號、先出現的名字和介面，太擠時不移到別人頭上', () => {
+  for (const width of [320, 390, 412, 1024]) {
+    const view = { left: 340, right: 340 + width, top: 100, bottom: 650 }, x = 340 + width / 2;
+    const seal = { left: x - 19, right: x + 19, top: 276, bottom: 320 };
+    const spot = labelSpot(x, 320, 62, 20, view, [seal])!;
+    expect(spot.left).toBeGreaterThan(seal.right);
+    expect(labelSpot(x, 320, 62, 20, view, [seal, spot])!.right).toBeLessThan(seal.left);
+    expect(labelSpot(x, 320, 62, 20, view, [view])).toBeNull();
+    expect(labelSpot(x, 110, 62, 20, view, [])).toBeNull();
+    expect(labelSpot(339, 320, 62, 20, view, [])).toBeNull();
+    expect(labelSpot(341, 320, 62, 20, view, [])!.left).toBeGreaterThan(view.left);
+  }
 });
