@@ -155,6 +155,7 @@
 | 文件 | 內容 |
 |---|---|
 | [world-map.md](world-map.md) | 大地圖設計 |
+| [placing-kit.md](placing-kit.md) 🔒 | 地景物件的尺度、腳點、試放與實景複驗 |
 | [road-contract.md](road-contract.md) 🔒 | 重新鋪路要守的事：公里數、天數、方向、橋與水、路邊故事的地形、要跟著搬的檔 |
 | [roads080/](roads080/README.md) 🔒 | 0.8.0 定案的新路網：每段路、橋、路口故事、舊存檔的座標，什麼時候打開，和要改的字 |
 | [ruins090/](ruins090/plan.md) 🔒 | 0.9.0 遺跡放在哪裡、怎麼玩、看到什麼；給 Codex 的[審閱單](ruins090/review.md) |
