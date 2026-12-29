@@ -29,7 +29,7 @@
 ```sh
 bun assets/ref/span080/paths/ecology.ts
 bun assets/ref/span080/paths/ecology.ts --write
-bun assets/ref/span080/paths/ecology.ts --samples > /workspace/span080/paths/ecology-detail.csv
+bun assets/ref/span080/paths/ecology.ts --samples > /tmp/ecology-detail.csv
 ```
 
 未帶 `--write` 時，表格與重算結果不同就會報錯。座標格式錯誤、非有限值、權重超界、地表或地磚色盤未正規化及路心受阻都會使檢查失敗。回查表列出的坡段或交界供判讀，並非要求全部移除。

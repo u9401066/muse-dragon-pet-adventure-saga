@@ -27,3 +27,14 @@ git apply --check assets/ref/span080/paths/endpoints.patch
 PORT=5091 bun assets/ref/span080/site.ts
 PORT=5091 node assets/ref/span080/shoot.cjs /tmp/route-inspection
 ```
+
+## 離線圖冊
+
+拍完全套之後可在專案根目錄重製。逐點資料約 200 MB，圖冊約 40 MB，都放在遊戲目錄外。產生時核對每條路的三組樣點數與里程、逐點欄位、圖冊地點與清冊。截圖與清冊的 SHA-256 不同時會標示待複查，請確認差異後再更新清冊。
+
+```sh
+bun assets/ref/span080/paths/ecology.ts --samples > /tmp/route-inspection/samples.csv
+node assets/ref/span080/report.cjs /tmp/route-inspection/samples.csv /tmp/route-inspection /tmp/route-inspection/atlas080.html
+```
+
+用瀏覽器開啟輸出的 atlas080.html。點照片下方的「看附近生態」，可沿該段前後拖曳，對照路心與兩側。圖表顯示季初的地理適性，樹木和岩石以已登記的素材種類標示。判斷突變請以原始精度計算的 alerts.csv 為準。
