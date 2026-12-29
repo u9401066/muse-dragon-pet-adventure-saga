@@ -1,0 +1,181 @@
+﻿代號,種類,道路,地點,座標X,座標Y,圖鍵,區域額外預載,實景 SHA256,淨景 SHA256
+bay-mouth,橋梁,bay-road,河口長橋（暫名）,631.22,1121.64,span-causeway span-arch span-pier span-wall,10,1ab498fcfa80518bfa257e173feeac4ab290d31c3070c853a0c0137e1525044f,
+fifth-long,斷橋,fifth-road-2,斷橋・大（暫名）,647.46,893.2,span-pier span-ford,8,4becdae9c2d3ef091e3783df4e04afe2aa523e45315c4605efd0ea3f93411726,
+study,橋梁,apprentice,習字橋,669,860.82,span-causeway span-arch span-pier span-wall,6,27d0948b154291a167938535fd55aba0d0e936f66fb90351b38945fb36d2f35c,
+arch,橋梁,post-road,石弓橋,685.03,828.09,span-stone span-arch span-wall,5,f9f0317313f8c32e099c22257316640fec93e1dd9a33f1a418191d2f86270852,
+tea,橋梁,tea-road-1,奉茶橋,679.03,752.41,span-causeway span-arch span-pier span-wall,8,a300b03fcda98beb83dcc3b3cba463f745555acfc604a824487e11d7b13fdfba,
+rain,橋梁,library-tower,聽雨橋,167.18,843.55,span-causeway span-arch span-pier span-wall,4,c90a1f4c23fb5f6f4e637cc6cad2d8af443f4499b710145e40709d7016a7a803,
+bell,橋梁,pass-bridge,繫鐘橋,870.26,1022.85,span-causeway span-arch span-pier span-wall,9,61649382f9b4ca66a58cc0d5c36150c22297508af8e959227eacfad2d4b375cf,
+pear-gate,橋梁,pass-gate,梨坡橋（暫名）,861.23,1000.59,span-causeway span-arch span-pier span-wall,9,3ded502e4a1859c4a8ebbc1cadb5501b8d3af21a39501b98f59db6430fab29f2,
+ferry,橋梁,post-ferry,舊渡橋,864.82,948.94,span-causeway span-arch span-pier span-wall,7,c261a7b8cde7c34e3f85d19c3195ee453859a43f976975ac2591706bf44c5f37,
+gale-span,橋梁,cloud-road-2,風切橋（暫名）,735.37,623.69,span-wood span-rope span-pile,3,92a6af7de2e978b3fea5ce7a9b590ea9e03748cd2886661da8d3d26624aafd5b,
+reed,橋梁,harbor-road-3,蘆花橋,599.86,914.11,span-wood span-rope span-pile,3,d2df2e5eaad59c86a7a43d9fb1fe732ec888db14a02c55caff0ca371e037aa2d,
+confluence,橋梁,tea-road-1,匯流橋,675.68,754.68,span-wood span-rope span-pile,8,f276a75771de1504a0c09d501a9abb5d929db8aedab9045de7a93de76d6f90cd,
+paper,橋梁,inn-west-2,抄紙橋,342.5,691.61,span-wood span-rope span-pile,8,dbdef5df207c133877ac682b87a62bbbdecf6e3cb8130155585afdf5368baf73,
+ridge-ford,橋梁,candle-glass,山腳橋,363.04,1057.95,span-wood span-rope span-pile,3,f826296944abb879f74dbe4d456d7cf274521276af87f805c295405232260e6b,
+grain-cart,橋梁,mill-river-2,糧車橋,616.52,738.93,span-wood span-rope span-pile,4,974d67c26d1bdadbaaeaa540a274ef9bb8c470e1c6a39fd9718eb0d396b4ba79,
+upper-royal,橋梁,cloud-road-2,上河橋（暫名）,682.25,627.2,span-wood span-rope span-pile,3,e9bb728fbe3e01fffdb6e2876736df57a5a9b02e278387933a06f75306640a81,
+south-inn,橋梁,inn-candle,歸店橋,444.1,785.69,span-wood span-rope span-pile,6,fff4f3fb4a027b35798c88031e0889eb8f98a26fe6e539ed770116a4ac2b18f7,
+west-fork,橋梁,foothill,西支橋（暫名）,535.57,696.5,span-wood span-rope span-pile,3,b6eeb77937e3d2d8e46b4d3302b688572c0082bb00a603a121341e4eedf79962,
+valley-east,橋梁,dry-road-2,谷東橋（暫名）,845.77,1079.27,span-wood span-rope span-pile,4,19dc75ec9a137a1912d129802c75f2f144c0abdd34cc37f2fa84e3b754ffc332,
+banyan,橋梁,post-ferry,榕蔭橋（暫名）,837.54,872.5,span-wood span-rope span-pile,6,637c0a2bbca45118a98f87d61de4917988db9e187c54a4d9de813c5d1ef3323d,
+post-gate,橋梁,post-road,哨前橋（暫名）,783.437,839.437,span-wood span-rope span-pile,4,1eff1d650b78fcff7e808bc77e0342a480b373367c17350a47b571ecab5fbe4a,
+store-south,橋梁,scale-north,北倉南橋（暫名）,594.28,357.28,span-wood span-rope span-pile,9,66060b1ea5d702d97bd68871e6e0487aa76b6bf34e728d0bbac170a8cd7a656f,
+harbor-east,橋梁,bay-road,港東橋（暫名）,598.5,1111.82,span-wood span-rope span-pile,9,52a283a3cdde0ab147a29de7af657118a6bf7f0e62bebb6b127f3f76ae0cbe4c,
+oyster,橋梁,west-coast-1,蚵棚橋（暫名）,483.58,1207.08,span-wood span-rope span-pile,3,fdfd3e6dce0a445d70df0a6d87e94651fbcf53972835f66da734f2f1581d0c51,
+harbor-north,橋梁,harbor-road-4,港北橋（暫名）,590.33,1087.33,span-wood span-rope span-pile,6,e0cc164e4a350e5cf8c5ea41d8d7b679a14eb313b4eab934fb1e846c3dd720c0,
+twelfth,橋梁,haul-road-2,十二彎橋（暫名）,648.2,412,span-stone span-arch span-wall,5,8b853e333c5765f34b6b28fb1e35170cb0f362827afecca76ae912bf87ab4e1e,
+long-bend,橋梁,long-bend,東彎橋（暫名）,995.35,1156,span-wood span-rope span-pile,4,c950e9a2b54c295ab14c9ca3f74b6ecb1435516c5ca6d78d6ae81250b2ff69b2,
+small-06,橋梁,candle-glass,（未取名）,426.4,984,span-stone span-arch span-wall,3,1615e5678f4ba6d984e7e1923b8adbc7bef2da8e48bf8a6f13876aa63afbe605,
+small-08,橋梁,cliff-star-2,（未取名）,1009.73,448.77,span-stone span-arch span-wall,3,8b8a22484783ffce4a7e979605c66b9fcefa306484601ea7b8535ec0743d8f7e,
+small-09,橋梁,paper-library,（未取名）,318.07,718.07,span-stone span-arch span-wall,8,96448305ecf87ba6a36f93f7f9d03720ba4cf884f069231de6bc0c2ca70d48c9,
+small-10,橋梁,tower-hill,（未取名）,583.97,333.03,span-stone span-arch span-wall,8,23b441092400a6ff77e81ffe54b138c3ca8941a8bafa182c942eccb1aa8898e7,
+small-11,踏石,pasture-ferry,（未取名）,854.85,633.15,span-ford,2,635affc399f943ade3a901d39cbfbc37954b7ce109a7e0668013f9b7a0ab1516,
+fourth-4,橋梁,inn-mines,第四號路第四橋（暫名）,441.12,533.88,span-wood span-rope span-pile,7,bd7a5edf8275f374016a437f82429656000c9537ae7ac3e65fa6045ee75cc29a,
+small-12,橋梁,mines,（未取名）,451.87,523.13,span-stone span-arch span-wall,7,4619156cb45b67fd683a0231c64f480b43eeff0cb676772851c78a622f5529a0,
+small-13,橋梁,pass-west,（未取名）,454.68,520.32,span-stone span-arch span-wall,7,bc9a21744d7d362084b50359e34f1540cf9eb24578a91b3219dbff222bb96711,
+persimmon,橋梁,watch-climb,柿風橋,800.15,671.27,span-wood span-rope span-pile,3,ee92340a48c1160316dfef4bc3f894c4c39eb29dbd471d1fd3a050ff0def25e4,
+small-14,橋梁,south-shore-4,（未取名）,768.53,1161.97,span-stone span-arch span-wall,3,c5eaf842d861298a969e36cde62f889ac611fcbc4ec1ed6fac615b3fcc8a3cc8,
+grey-rope,渡口,grey-ferry,灰渡拉繩渡口（暫名）,1006.94,1007.04,span-wood span-pile span-ferry,3,8338e4b62aef874b41eec1753409da774f165cb6a448dadb94ef444750f60f9c,
+rice-husk,橋梁,foothill,穀殼橋,575.63,652.65,span-stone span-arch span-wall,9,33b27cc1a51cfd6615f4cfbe5ac2474cf0af1b52b05d035fd111a13b55e30197,
+wheel,橋梁,mill-river-3,聽磨橋,578.26,638.42,span-wood span-rope span-pile,9,bdd3363afde5c6ac3876b2b2b7b7319b4a039ab78d921fd1f557e4b18605e960,
+fifth-short,斷橋,fifth-road-1,斷橋・小（暫名）,560.5,846,span-pier span-ford,2,0331bee81db3166c51d74db2ef88a0163ac7eab90606fb544f50da3f45d8196b,
+coal-brook,橋梁,coal-road,薄冰溪小橋（暫名）,764.99,788.51,span-wood span-rope span-pile,3,ebfd63fc2656191b812bbf099e5a6c49b989df5e57d44441ce60841de92aee4f,
+fourth-2,橋梁,inn-mines,第四號路第二橋（暫名）,427.32,609.68,span-wood span-rope span-pile,3,94e56743157162e03135f8bcc1ca001bc12e0564646f8d95cddc8e918801c1ec,
+fourth-1,橋梁,inn-mines,第四號路第一橋（暫名）,436.75,653.25,span-wood span-rope span-pile,3,f84744d2074e103bfb2ba7b5a03151578678ca3d523fd90dc95f4e5421887107,
+fourth-3,橋梁,inn-mines,第四號路第三橋（暫名）,438.63,555.87,span-wood span-rope span-pile,7,089ae56ee67f27383c224068ebb1a49e1d5cbe99833fb2fe514b4caae50eb472,
+stele,橋梁,east-gate,石碑橋（暫名）,611.33,800.48,span-stone span-arch span-wall span-marker,5,f2c443434643d6419f7341e20099cf662d27cf6849a456d1e706e180048fcedb,
+story-stone,橋梁,cape-path,四村石橋（暫名）,1031.5,1256.9,span-stone span-arch span-wall,4,a51c590d57367bae565a9efac8a6d10e4fba275b3a6c73dca878e188e6684b96,
+second-arch,橋梁,village-12,第二村小拱橋,989.8,1245,span-stone span-arch span-wall,4,0b0802b2623ce16175ea25bfeb9c3945c69a1cbabdd4f799501cfce0e1b0998d,
+pear-stone,橋梁,pear-village,梨坡關外石橋（暫名）,881.44,999.13,span-stone span-arch span-wall,9,14fa2cfdb06e27e0cf58fa745c586d2137278ea7bb0af3422cc93cf4644c9750,
+gale-01,踏石,gale-1,（未取名）,684.01,447.99,span-ford,1,8c4e9dcedc2c1fd6de69e4f971a7a2bacc934d167f1424021fcb8d985926c06e,
+gale-02,踏石,gale-1,（未取名）,837.02,467.98,span-ford,1,ec5641964e4f2cf9804207b73080c3b94733561d0cd9ae7f5e801cb0814a48d4,
+gale-03,踏石,gale-2,（未取名）,955.11,520.15,span-ford,1,3732c43cc23eb7edb1571c658e73513c4adb044312a9508cae5a9cbc4c062c0c,
+north-brook,踏石,north-path,（未取名）,620.03,484,span-ford,2,389ef139ca2f2d751fe921ab7db871ce9208e0addaaa3abccdcebc2bcc756bf8,
+millbrook-ford,踏石,cloud-road-1,石磨溪踏石,585.41,628.14,span-ford,9,fe06cc6151ba8f7849c5c5ba05a2d2f020c09ea500d6f896161e329662d18053,
+second-ford,踏石,village-bridge,第二村溪踏石,1032.7,1247.36,span-ford,4,f4376a0e41d3fca2e5ae46be6a908a031480f9aa15e812dcbbe6f4349cd319da,
+drain-02,涵洞,mines,C02・銀脊大道,566.48,619.52,drain-granite drain-banks,10,e0e01948983793936a4d1f9ae719623088c913e3455090beababc2e2b450dcde,736192bf3eecc589edd9af3aff922b132c9414002262a92fe84057bbce61e61e
+drain-03,涵洞,pear-village,C03・晚梨村到灰渡,890.5,999.87,drain-sandstone drain-banks,9,587923a915261ed09c72a3def3c6b19124b3d4da29b4ca56a825498e647e023a,2ed96cc6c35dc0c8df35d870499ec583e739d1ebbf70c9fbdf83a1f5ececf4ea
+drain-04,路肩石板,haul-road-1,C04・銀脊大道,587.76,339.5,drain-granite,9,b3c2e6fe14afdad5330fc0ef761480dc5f7cbfd8a6317bcbdd0d78a4e926d350,3a3f7afcd4e1d9e7e1d3d45163834f25345220181c4519f923e969e6aece97a5
+drain-05,路肩石板,long-bend,C05・舊河原大道,942.88,1125.88,drain-sandstone,3,f492f1dd682410809d9e73eb93f4e44b4e54be958555bcb80176bf79443f1e43,2d2c09a349f3ebfd74790e73bee4dc1f8a3e19ada5c6da4b057d2b13981611ec
+drain-06,踏石,north-bank-west,C06・北岸車轍,876.86,976.86,span-ford,9,cdd33f292619b7dbf2ab35f4e2d45056a7faeeda3376eff7c97391f701123343,6b7c6704dc3d7cb977850308662df14ee6c60af199a54f9b81a842bc99a08e5c
+drain-07,路肩石板,long-bend,C07・舊河原大道,994,1164,drain-basalt,4,48f3084432884fd006ebcd404bc3bc80512106fb2bc7e3f8dc5aef5d0813a3c7,3b5b6de1b693af8c969eba34f09b6ec210119e009a4ae77594ef521bd2069251
+drain-08,路肩石板,inn-east,C08・低語林大道（第一號、第六號）,444.99,770.49,drain-granite,6,c53ab6cb9bf87bb6a35467901293c53ccd8c367af83edee73708027f02dd42a4,7d7033f3de2996d340dc72bddb2f6b1f7b7a18fda5738160158ced2924f69364
+drain-09,路肩石板,foothill,C09・山腳運糧道（第二號）,446,763.19,drain-sandstone,6,07049f320c02f6d3752d76644434175736a2cfff18630181150a6e81bedd12ab,26a642f5bd55e973b0eaa9e65984cbd367e735120c87574fe7cc6fb825ec532a
+drain-10,踏石,pasture-ferry,C10・草原南下路,881.99,895.27,span-ford,6,cdf412649e9489b342a36aead386a0bb6c08aede59958b73bdccfedbb9014a99,88d6f8050b7d339a04106f70a3500e93f0b2a5bc849aff70094570f9595ed329
+drain-11,路肩石板,haul-road-2,C11・銀脊大道,606.33,344,drain-slate,9,df9e0a32de11b60be716c723792c2c40e63723ecf486924cdebbf13e2c65574b,98498ca1d87369a34f4a8328eb10b2ca2d46a17bbc7c5490bac3a2e2cb813a4c
+drain-12,路肩石板,haul-road-2,C12・銀脊大道,609.7,344,drain-slate,9,95997ee128613e4a9a671f988c936490d3fb3ffa0d8f2c39199b40daf126044c,cfd5ac78e545fa54515e93dfe675ad5bba36262f2ce9b0bcd89d6e6e1ede072b
+drain-13,路肩石板,paper-library,C13・低語林大道（第一號、第六號）,319.58,715.58,drain-slate,8,9f33450cd03e2ae48dd4d0246fbe6331185a8fd4f9e1ac1d280671086b45115a,12836f4aed177247aa88b3f1f1caceed8f5d58d2cea37942373888d46f526fee
+drain-14,路肩石板,pass-west,C14・銀脊大道,561.1,475.5,drain-granite,2,33261ddf0d2d1be0e390cb7885e36360ac8aa05fe998406a7e9b81b991e8df59,449908329b7938837fd20c4d20b59df8f24af2cfe87a67ae2cc6d926cbc12c15
+drain-15,路肩石板,haul-road-2,C15・銀脊大道,624.52,377.5,drain-slate,8,204def76fa3a3746805ddfb05a474c2aa01776d8c2e8c052b196f2aef9f9c4e2,4730c5d120cb051fa3d1128b5273e0020bdf36f88c4b469d6ef04996158df234
+drain-20,路肩石板,pass-east-1,C20・銀脊大道,622.5,456.93,drain-limestone,2,1f61cdbbed5ce69e9b61d36e70251a3f172ff42f316589d7274933aa4c380d2b,8ff89fccc1c35cddbd5cc1b7279d0af4752381bfd3ee3ebc58a65876c93cc1b7
+drain-21,路肩石板,paper-library,C21・低語林大道（第一號、第六號）,313.58,725.58,drain-slate,8,4d71b78e534729f7e7639805f4cac1abd5c1a118b5371fc5dff23ec63b48147f,b1092896d77f15f1d559ca261fc9f3443fd9ccd408d3df0e14659143bb921a14
+drain-24,路肩石板,inn-candle,C24・旅店南路（第三號）,452.52,863.98,drain-cobble,1,171d87fc224f1aa9f6b23589a2f8a2a0c20cad71270e32fc3cd859de2b84f9fb,717f81755cf52ccef28ba88b54da189c1dc51860ae84a2988071c639281e865c
+drain-25,路肩石板,watch-climb,C25・風切高原大道,834.82,631.68,drain-slate,2,4d4cd00641971df1614d3a76240ab3b014b0bf1e50f90caf056e35fe93d9a03d,6b40dea6ab744dfedd0a6e668826e5b241401357400adbbbe3105afec3ed10e1
+drain-29,路肩石板,tea-road-1,C29・風切高原大道,631.5,762.08,drain-limestone,10,916c5f676f80cf9db326f4e83fbce5c865ba562b683c399bb949b89010f3c229,4feb799924ae60a8af0ad9498f5925f274298461f37e26f530071b8347e1ded5
+drain-30,路肩石板,paper-library,C30・低語林大道（第一號、第六號）,267.33,777.33,drain-limestone,1,fa829c225b46cd6f98f9e3c2d3fa47d1bc5e172353c4f88ee9ca2926004e2482,b179b48110fef2e360ed4fd2d63eb604c54076eba49bdf76de33396f1e90e718
+drain-32,路肩石板,harbor-road-4,C32・三燈灣大道,587.75,1095.75,drain-limestone,4,a93d971df155fe8c95a3ca066c697a466361373eb7cbfe9c460d676807a91823,ea90f719b462b39ce631187dfe65c2ff6410cc36cef9902a0973ce052754f8af
+drain-34,路肩石板,pass-west,C34・銀脊大道,552.05,479.95,drain-slate,2,c0dcf6a5d69846869dece355fddfad9f9d9bc4c90553d1b4cfe9c8c775b0ecad,3daf6d160844f48468fa9b636350b4d2e5b7546ab62276791a64cbd780873669
+drain-35,路肩石板,mill-river-2,C35・銀脊大道,616.83,743.5,drain-limestone,4,2eddea511ad7ee16d32d512a4fbc30afb28d31a9a07515df1b37f74ac1baa932,77c58c43c70dca251780f0eab2ca9b0a68e6e2155c67951690b83d5b612ddb1a
+drain-36,路肩石板,post-ferry,C36・舊河原大道,812.5,848.13,drain-limestone,5,c2e0440d35e583162b209a2dbc3ab6e55e7b21e9fe4388747bf63a38691dc292,5efde22b96653425417c52ea4cebcc208205b5629fd9087e0c90ea4097d9f2cd
+drain-38,路肩石板,library-tower,C38・低語林大道（第一號、第六號）,220.5,807.49,drain-slate,1,63a6476fa2f0234c97afce8e76060597dc4475a0e62d7432c6930424ea71348b,6d469a19d03e2f904d8d31db9ef94ef22006077c8f1dac0075c7b7534e224763
+drain-40,路肩石板,pass-west,C40・銀脊大道,512.19,494,drain-slate,2,37e8d2bcd19575b335073ffafdd8d30975b5291c48f4d3aa8f74a057a2a949be,5cc5a8efb133b5feb8051b0c125394ccd989ee44fc8973b7f00a721c51cd70cf
+drain-41,路肩石板,paper-library,C41・低語林大道（第一號、第六號）,325.5,706.2,drain-cobble,8,d25b026b581b6c7ed139fcd8e6c78518ca1a4cb0a045de8f7914bf298c21498b,c70776ad921d65fb2d3f08326b60c95d234c3d56e8c259eb9f43263195f43d53
+drain-42,路肩石板,pasture-cliff,C42・風切高原大道,969.21,591.21,drain-slate,2,4f0167e005c318721e2e8de7320f16392cf4e11adbdab9b6cab869ee5a38a3be,2afff06b62d38127c65ae2ad8ae0ca571b7019e534a2755708d655c46b23a91d
+drain-45,路肩石板,paper-library,C45・低語林大道（第一號、第六號）,324,708.85,drain-slate,8,908b98577b2f7a85bfdfe68bcebacc3473966883a067a544670e83f52c1ade3a,7941eaedf0c29ebdc5a0e825bfed3b6c9f472c43bb420c31afb89b136e584474
+drain-48,路肩石板,pass-west,C48・銀脊大道,509.87,495.5,drain-slate,2,dca903419dd756f27d54bb33579c076121814fbe231524a8dd455c1b7bd3caae,b96cf9155498bccce671f5dead3687bda17d9ae6c698c9ba8a335ce8aa73983e
+drain-51,路肩石板,mines,C51・銀脊大道,519,580.25,drain-limestone,2,905ee346f9dbe73bfd1584cecbf33579be283e64cfaa22deafdce3a074fe0a9d,ac3531a7f921bc4cabc685225651de79e646aa6933f2b5b511f5beee09460a43
+drain-52,路肩石板,cloud-road-3,C52・風切高原大道,837.5,629,drain-slate,2,4cedccaaf92729a89088b121eb81f9e23e182ef7ffda1235faef5cc8f86f62df,c07810186f01b5bdc35c7c832d5ec4b16ac3800bb58d41685adcdd43ba1db88d
+drain-53,路肩石板,post-road,C53・舊河原大道,753.5,840.69,drain-limestone,4,3d994ca348ebe6713a7f0631794ae8727fd5c3f2bcce19a8f9d6b24cbc107b8a,986988b9e05e5de5fce861c2d9940fc2d396d757d1e660b420221c986e95bf76
+drain-56,路肩石板,apprentice,C56・學徒庭路,698,901.83,drain-cobble,1,b572a6fb07a53f08c4eb31bf44a31b78a9511e213659cf4731275053664fd265,3c8cc900cfa1cb490b842082b669339097520e8be58d87e94d5d255854209e60
+drain-58,路肩石板,bridge-mill,C58・舊河原大道,910.35,1108.35,drain-cobble,3,32a8be6c9edc003e5dd94a66565c21e24f6bd05bf878c4cfa3b439c76576fdd3,c7b9d07bdf543a984fb296005294802cfa3beeccaf303b220f36b3e20e4db09e
+drain-59,路肩石板,mines,C59・銀脊大道,512.45,578.05,drain-slate,2,e11579c8f1b89b60065c19d20729ede905fc5577e39bb3bbba45d9b64b72bbab,34c96e0c1219ac1388d2253d8f20247b05d5ab99217ac2786eb588874c02ecc7
+drain-60,路肩石板,harbor-road-4,C60・三燈灣大道,587.84,1098.34,drain-limestone,4,5c74afcaf9e7c143c393cb1421b38cb9d454da5cf9327c40b915d859b408b117,c5ac4234750e468cdcd373a4e61ca0639263102ebab70a9c74ac59c0863d0d5f
+drain-61,路肩石板,bay-road,C61・東海岸路,627.98,1120.52,drain-basalt,10,444126a9f4df89ac98677b68bba7500b11d82c070091b38e3e3aae9cfe52367f,82861968b9848e26c759a766580fedd0ebfa8d1109122fa6e1dfa6c1876f9e24
+drain-62,路肩石板,mines,C62・銀脊大道,533.5,584.37,drain-limestone,4,8a5b84294f1ab106763c47e6d024397df7d95bfac48a1fc2c99dfe09e9c7dde6,6dede3b86775673822f41e68b320205fb6596b06871e15bb07aeebc7459fdcfa
+drain-63,路肩石板,post-ferry,C63・舊河原大道,846.1,888,drain-cobble,6,5601691613eb2589c6645d5a53bb3b0c31516d8a497a3702c3a9ade2b05b71d8,e4db8500d12d4bbfefee1c41ec81f19f9d219d71892cda95632608b3d46a5757
+drain-64,路肩石板,bridge-mill,C64・舊河原大道,881.5,1079.04,drain-cobble,4,137aefee110f82dad1d6af6963631c8e7408f15271e4abad2cb4a132ada15baf,d7579167be8d210bdd588fcd409a62e958a8acbef4fc8f46580c2708641a50ca
+drain-66,路肩石板,mill-river-2,C66・銀脊大道,615.89,735.39,drain-limestone,4,72bcfbb0051e48d69980dc891b70f5136e59cbbbfc23ed514b8f31d23dc67fa7,fd90ae4c811e407c57152a701ff79b7eeb106122e7e3993043381e5db88462a2
+drain-67,路肩石板,inn-west-1,C67・低語林大道（第一號、第六號）,413.57,759.07,drain-cobble,6,bf478bf6f07cb7c35e999e91ff1608d052a6a1b4a20e5b1c956f261a7b44e241,00a0f7f8378fd069e1f67d9ec8d56cebb4cd65835bd492ae5f47da7f0a4d553c
+drain-68,路肩石板,pass-west,C68・銀脊大道,554.49,479.01,drain-slate,2,edce7f181db6b9396a65dd1aa7c20eec0174ad018ccfda88a880f764e44d71be,38ea8bea9b91bcc5527c72349eb52e353cd8b7c8d27367e28eb9d9c6946e32a6
+drain-71,路肩石板,dry-road-2,C71・乾河路,865.52,1078.02,drain-cobble,4,b5205941b2d86de4d7d9027ccdb4e6e1d5c4897d61332a7aa4818abe9075696c,2d53a9fbb7db5f7228fbe346be7e94b1a7bea2f7269f50a6c27b3361062b6a77
+w3-uphill-water,路口,mines,會爬坡的水,540.8,597.8,r1-01,4,fdae84f3edf4572999ec99210a371a8746f03da505c8b21db720d6d38e6deed4,
+w3-names-under-bridge,路口,mines,橋下的魚回不了家,517.9,573.6,r1-02,2,90692cc8afa1bca93efad6fe8f87542e7ea5fe43593a08bb02a8c1cc602dabfc,
+w3-extra-bowl,路口,mines,第八個碗,475.7,548.9,r1-03,7,562630ddadceb3c5a7cc4ccf4001020fa36feb16d02bb752edb142e3886c2174,
+w5-shells-on-the-ridge,路口,pass-west,三號吊籃,470.1,520.1,r1-04 fork080-cloud-spire,8,ffb1af53f97e79b9aa7fc48347227f64b3b39699a0d67f4ae6e1b93f410b6c64,
+w3-red-rope-in-fog,路口,pass-west,霧裡的紅繩,518.8,484.4,r1-05,2,1eb8427831794352f29a7257af598a882d79b581ad2a7d0a234c098e286a0ecf,
+w5-empty-fold,路口,pass-west,沒有羊的羊圈,587.1,477.4,r1-06,4,3d042f1c8ed2307b164c16d17b54d274f7fa1a8b514177ca6507fb289737daea,
+w5-tracks-going-in,路口,pass-east-2,只進不出的腳印,638.4,443.7,r1-07,5,e5ba41c9730f359e43cb4f3933270b0ec6fa536775b6ced1449ce5e43334675e,
+w5-both-shorter,路口,haul-road-2,哪條路比較近,628.8,399,r1-08,5,e6312b990acd14e56587692e9ac8a5596dba03e85193291130bb637b69d9e5a5,
+w3-rain-on-the-other-side,路口,haul-road-2,山那邊在下雨,621.5,361.2,r1-09 fork080-ridge,9,aa5f04801dc36e1c766aa85d00d6bd13ebef43700cc45fec6e867f43dd3af8ae,
+w5-three-names-one-peak,路口,tower-hill,一座山，三個名字,585.4,325,r1-10,8,b66bfe520bf96d86fb90aa959dccd0a89be9a91775502de24bfba8441168e587,
+w3-roots-at-the-door,路口,inn-west-1,老屋和大樹,417.3,766,r2-01,6,e827a8ad8bd4bbfad1f5255768d9dc923f10cf7f39eb7def1c02408570bd7a1f,
+w3-dots-on-the-window,路口,inn-west-1,點滿白點的窗,388.7,740.9,r2-02,1,fd6790a5a87ee6527794dc47288187945fe7d44310771d4cfe86a530afca38ec,
+w3-sir-log,路口,inn-west-1,木頭爵士,353.9,714.6,r2-03,8,f0f18bccfd13632fff3c8590a3c97521b4984d74c245165d29dd4a84f871f4bb,
+w5-blue-comes-late,路口,paper-library,洛蒂的染坊,325.1,694.8,r2-04,8,ea2899a289f853c0f742986bf7e2ebf0777a0b47caf2f03ddc60684d39d285b1,
+w5-the-box-that-smells,路口,paper-library,不怕蟲的老木箱,302.6,730.5,r2-05,5,d086de13a4f61ad5fdaaf93277c0a1534377bcd71ba0ed9242b52785953041f9,
+w3-umbrella-older-than-kings,路口,paper-library,長眼睛的樹,274.1,762.7,r2-06,1,72d037a37f2687dcb2d2e8c57a9435ce36ac175b4f332fb76c5e8959c621b0e1,
+w5-bitten-tea,路口,paper-library,被蟲咬過的茶,239.4,789.9,r2-07,2,23e0c203736779e042d59b0d80bed0b06829e8b5fc7afb17a61a614c82088ffc,
+w5-four-coats,路口,library-tower,四衣樹的畫像,208.4,818.4,r2-08,5,def385d0c4400b7e7ba278599c00b1bb807432b072919e0dbb05563ea1b6095f,
+w3-paper-from-bark,路口,library-tower,瑟琳做紙寫信,173.8,843.1,r2-09,4,6ade5c922b7c3b1833a70cafaf59fa8e4f5ad97f62949039b830ce2db15eb2d1,
+w5-the-little-tower-of-words,路口,library-tower,瓦倫撿字紙,170.8,855.5,r2-10,4,c1503630a4825177c48fd948eefaccb255a0404a5179465f7cba402f819a9e5a,
+w3-hired-the-wind,路口,watch-climb,雷米找風,787.6,671.5,r3-01,3,6fbd110d02f2247c3e6e4911e9b641775e59d413cfcc24d362cb28d59a55cc14,
+w5-no-mason-was-here,路口,watch-climb,石柱要繳稅,824.4,652.1,r3-02,5,f4f0c8bf3a9f8fc56eaf8cfe111459c62ff6b23a7063bcbadfe8ad077c0d85ac,
+w3-walking-pinecone,路口,cloud-road-3,會走的松果,847.3,614.8,r3-03,2,2b18cf6b9f95e34a6777350aa68823352050efea1db9bc3fbc544f615cf86e95,
+w3-the-lake-that-goes-away,路口,pasture-cliff,地圖上的湖,889.8,605.8,r3-04,2,2a12f907a6ee4f1dcd13769745502bae1f1f5db17d2d43de450c07856abb2dca,
+w5-letters-in-the-grass,路口,pasture-cliff,草叢裡的暗號,900.5,593.8,r3-05,1,d2df211b6ada4067e39853024c8fc03072e2577b2b1da95dcc2ab8b536bf88e4,
+w5-people-who-lean,路口,pasture-cliff,斜著走的人,909.8,606.4,r3-06 fork080-wind-bank,1,7a1c01a372853bd08ddadad098a0b3b9710e7189d68ec0494144a51dd5833b60,
+w3-left-by-the-ice,路口,pasture-cliff,溪邊的小房客,977.8,596.7,r3-07 fork080-cold-brook,2,973903151e8ae1b252540f111ca6f62ac04c5f51abc3eafc51bfdef4f3d5fcdd,
+w5-borrowed-road,路口,cliff-star-2,借路鷹,1024.5,532.9,r3-08,1,44f775b6d743a1a3d5fd2f4f05718ac5d8bd4207ab2805ca027f016d0016a24b,
+w5-a-word-to-stop-the-wind,路口,cliff-star-2,埡口的鎮風石,1024.2,502.5,r3-09,0,d1d6a54853bb710d8a03000c9bab5eb88222b42782f3b3fcb0aa505d788411d2,
+w3-two-honest-bells,路口,cliff-star-2,法比安賣新鈴,1005.4,457.7,r3-10,3,0ca8262ce5be30417e8391adf79187ec40d1c487c525cfe433582152152043bb,
+w3-river-that-carries,路口,post-ferry,河水變灰了,816.3,857.2,r4-01,6,a905494751b61279441a61705010f44da01426e31b117dd7e429fdd6af58b971,
+w3-village-with-two-stories,路口,post-ferry,古洛村的名字,831.7,873.9,r4-02,6,b3dbb6d97e29d6a390d6dbaface3e50bb58e37a27da2df0d7e98fca880805383,
+w3-last-on-the-ferry,路口,post-ferry,渡船只剩一個位子,846.9,877.8,r4-03 fork080-far-jetty,7,95ab58bf5d018408789a9616c5224eb8f15c1c8ce3cb109f0c7670ff27b6bf73,
+w5-the-sea-moved-out,路口,dry-road-1,麥田裡的碼頭,640,1090,r4-04 fork080-wheat,6,abb617f56f28b152b4551e32acb94022b22631ddeb787d01057784a352dfe29d,
+w3-broken-tiles-white-salt,路口,shore-1,尤娜專收破碗,700,1145,r4-05 fork080-salt-pans,3,4b64edd0816229f98c690558bcfbcc5f599464f0b025471e1be4bcdeb9b21665,
+w5-after-the-big-wind,路口,pass-bridge,奧拉不敲鐘,875.5,1031.5,r4-06,9,5de62561841d272030320facf733e4ee12895a3b0999165c7b5380e283fb1ac9,
+w3-well-that-bites,路口,pass-bridge,地窖裡的龍,873.5,1051.2,r4-07,8,6e020ef4cecadf4bf362694557d8172d9f205622429fc4d67f24d25688335314,
+w5-no-name-on-the-stone,路口,bridge-mill,四個村子搶恩人,919.9,1121.2,r4-08 fork080-sluice,3,37c60e66646126ce69370561a55981d64d2263e78c6f5545ed835c224736a090,
+w5-numbered-villages,路口,long-bend,編了號的村子,991.1,1149.1,r4-09,4,4ee5151913ef7cf136c2ae7ad67fc497daf2cad37c813e6c49b23b4527a1fd08,
+w5-whose-fault-was-the-bridge,路口,long-bend,都怪那座橋,1000.4,1162.4,r4-10,4,76b738f8e1c6e5695564ecac654bcaef3810c9a68719a7c0905f19786249f6db,
+w3-a-rope-please,路口,west-coast-1,幫安格斯修船,578.2,1139.1,r5-01,5,bb19fe964a96aef4d1c102e89daa7cfe024ae170a9c034ad2ba0006e8af1e60e,
+w5-heart-shaped-wall,路口,west-coast-1,維克補石牆,540.1,1172,r5-02,0,c05fe946ba70ac50ce45a8ff702bf08c568883cfd8c6b86798ceca6ede6eeb0e,
+w3-three-bowls,路口,west-coast-1,艾德娜阿嬤的三個碗,494.9,1203.3,r5-03,3,478afb3b203b5b82a5c261854f8d046de3544bc1708c0ce8349f742d57731deb,
+w3-house-to-let,路口,west-coast-2,空屋出租,466.4,1247.1,r5-04,3,9d602a5023e65d926337c3e2332a34ba51c5e75908ade9f62f462a30229ada69,
+w5-counting-in-the-fog,路口,west-coast-2,在霧裡數數,413.8,1265.6,r5-05,0,d2ff36737385934a392586501d3999767ea900f10462cba20897b31d72c33772,
+w3-fish-that-keeps-its-word,路口,west-coast-2,守信用的魚,367.2,1277,r5-06,0,88a31ad0a6b0791cc2b7ecf5c41041d2443b16719fdb6a4eab09624fbb4f1daa,
+w5-measuring-the-queen,路口,west-coast-2,量女王的脖子,323,1258,r5-07,0,5377ea656d710247057946acd8491c8150a861358d68fe73c17af83e47cb5b2a,
+w5-before-the-bell,路口,west-coast-2,敲鐘之前,286.3,1261,r5-08,1,14069f3a6b23527c033a918ea1c115cbc86019b2cae20c73fc10b28a9077879a,
+w3-full-moon-crossing,路口,west-coast-2,讓螃蟹先過馬路,272.7,1226.8,r5-09 fork080-windbreak,2,7e1c6e2e47c9be69604495543a5661d790ebeaf71b295df6c67b645e77cb71b0,
+w5-lamp-owed,路口,west-coast-2,欠了五十年的燈,262.3,1212.5,r5-10 fork080-black-reef,3,4f5261d088e57fd1e27fffcde91a4c591e87d085a55ab97d39ac5856d47506ac,
+thousand-steps,小站,mines,千階田,541.3,586.8,st-thousand-steps,4,e7e0f0312032d8e4c68e71fd314bb58cf4c0c70ec01e6ddc083af233a9e13638,
+switchback,小站,mines,之字坡,485.6,562.5,st-switchback,9,ec27a472594e36836c028051926a2c7b3d98516202005086532e14e910bd7248,
+smoking-vale,小站,pass-west,冒煙谷,491.9,502.7,st-smoking-vale,5,b24e8f2cda4373dda2926134367176eed35d5055096ead284f4c4ff626e6a93c,
+swaying-bridge,小站,pass-west,搖橋村,555.1,478.8,st-swaying-bridge,2,131ecf7bbe50769064e5e6a7fb46cfcf920fcd4a977be743b71ac11015f87876,
+seashell-pass,小站,pass-west,貝殼山口,615.2,462.4,st-seashell-pass,2,58981882070ed7b3f15009fdfd59182a61529139bf6b759e976936a73518059c,
+cloud-sea-hut,小站,haul-road-2,雲海小屋,625.7,383.6,st-cloud-sea-hut,8,7a2edefe7543e541f182ee38db367c7b5a55eff50dc693c797392ce37324fec1,
+flower-carts,小站,inn-west-1,花車營地,392.9,755.1,st-flower-carts,1,91d5b020783c434caf04a4d8ed1bd2b478803b02002c9b8c325fb1787c2745bb,
+jelly-well,小站,inn-west-1,涼凍井,376.1,729.7,st-jelly-well,4,7f062ccc003a73c826aa65790ffccfc7a5aba0c685ff79ea812a1ca0b81c6655,
+green-bamboo,小站,paper-library,青竹渡,319.4,715.9,st-green-bamboo,8,23375361ce91700ca795611d1afbba2530c73043776f1a9c33a3843672ee8a54,
+oldest-tree,小站,paper-library,杉王驛,269.4,775.4,st-oldest-tree,1,a13097a9286d3ba995c684379aae63d8a1920a68fba15d5be525f22160c65cdf,
+covered-walk,小站,library-tower,雨廊街,195.4,821.4,st-covered-walk,5,0001a9f6f3546cae64d2c294359381c6978628afb531f4acd8b6673c67aceaef,
+persimmon-racks,小站,watch-climb,晒柿場,809,663,st-persimmon-racks,4,0fbb80fd752f8195c6159befaaaab01826a4ff7cd5f18737b9736ec4cb9d0a86,
+walled-garden,小站,watch-climb,牆裡的菜園,832.5,636.8,st-walled-garden,5,864b7b3dcb462385950848ca414a86d3a5aa6a7ee6169a616a2e9d5e5667b0f2,
+gold-lily-slope,小站,pasture-cliff,金針坡,945,601.2,st-gold-lily-slope,3,1d283c2c9a8824e9047aa44727ac2d6af191403cf8d23b2a21b289ab13b31c9f,
+marble-gorge,小站,cliff-star-2,白紋峽,1023.8,551,st-marble-gorge fork080-marble-stream,1,916cbd4e761cb3133d6ec1ed5bfa90070ffd1b10de488b05b082fd9f1d0bdebb,
+lights-out-hill,小站,cliff-star-2,熄燈坡,1018.8,514,st-lights-out-hill,1,9f16a0935be2741c9c83e18e68c7b7ddbf2459e49468a78cbc861cea15e5785b,
+banyan-market,小站,post-ferry,大榕集市,832.1,864.3,st-banyan-market,6,53e295e9e413a292e2dc34ed1801fdd48740065008c614c2292ce0d6421cfcc1,
+hundred-ponds,小站,post-ferry,百塘田,846.5,901.9,st-hundred-ponds,10,fa3e38f56cf00483a6310588978e72b67ec6b316a36c99191e8dd6c936fc76d5,
+melon-sandbar,小站,ferry-pass-1,沙洲瓜田,873.4,978,st-melon-sandbar fork080-gravel-bar,9,8dd91fa7cab3d9ac4cf352aef20c742028ef0639ab3a73f188b791fbc352fd8c,
+ox-sugar-mill,小站,bridge-mill,牛磨糖坊,914.1,1130.9,st-ox-sugar-mill,3,78a1f98e144da91c3a32bb581d31cca787deb42f50d1d4b7128618b8d917d61e,
+moon-gullies,小站,long-bend,月牙荒地,950.5,1189.6,st-moon-gullies,0,82c7325be457b1b352c240db1c2ebddb749a9cfcf4ccc3223fdd66ff38d50fca,
+long-net-beach,小站,west-coast-1,長繩灘,555.8,1141.2,st-long-net-beach,0,8dd6d6cbf801e85e335195624992dac48cc78900d0c3c03a9e747416f4523a55,
+oyster-racks,小站,west-coast-2,蚵棚村,482.1,1209.8,st-oyster-racks,3,dd84c568ffa1fe33cd214ce7d9422989a119520d1d5ab8e1449910cc67dcb2ef,
+hanging-pencils,小站,west-coast-2,懸筆林,358.2,1273.1,st-hanging-pencils,0,28b7e52814e53b9916597c0d7d6b95231989e764b83c920e55e9420bcb9fceec,
+dark-beach,小站,west-coast-2,不點燈的沙灘,265.7,1201,st-dark-beach,3,2e4db70ee3ece1710a0eb299c27efa613e00eb476363793e33b404be7fadf756,
+spoonbill-marsh,小站,west-coast-2,湯匙鳥澤,284,1180,st-spoonbill-marsh fork080-marsh,3,e0c02e83b689370f9d65df1bcaa261f5a60303432de25e77d4395eb7bbcb0d46,
+turtle-back-isle,小站,lane-reef,龜背島,559.6,1319.6,st-turtle-back-isle,0,d272cc4d7ad44ac428811aed74bbb8ebba4b9acd45f657de7323052550510701,
+seven-storey-light,小站,lane-tide,七層石塔,542.2,1419.7,st-seven-storey-light,0,3cb7798e8b71105653de3963ee7518ef501c2d5a9d0137a734e7474df2e90e0e,
+free-tea,小站,tea-road-2a,奉茶亭,691.3,747.4,st-free-tea,7,2e2e90f91fb43ba6584a1bf4061172f73272f28b5f80145d572ee522515db776,
+lantern-market,小站,candle-market,提燈夜市,588.3,960,st-lantern-market,0,6cd8c25fd67bfad1ce092a8a0ba7c43e39ff02482afe30c138203ce50b24cdc3,

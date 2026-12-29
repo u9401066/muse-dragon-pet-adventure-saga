@@ -1,4 +1,5 @@
 /** 0.8.2 獨立驗算。只接同座標的端點，拒絕把近岸、平行道路或隔水的兩個端點自動焊接。 */
+import { segments } from './travel.ts';
 import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { length, paceOf, SCALE, type Pt } from '../../../../src/engine/realm.ts';
@@ -71,9 +72,7 @@ for(const r of land){
   facts.push({road:r.id,mist,km:km(r),shortest:there});
 }
 for(const j of journeys){
-  const i=grades.indexOf(j.grade),ids=j.segments.slice();
-  if(j.from==='梨坡關' && ['pass-bridge','pass-gate'].includes(ids[0]!))ids.unshift('pass-spur');
-  if(j.to==='梨坡關' && ['ferry-pass-2','pass-gate'].includes(ids.at(-1)!))ids.push('pass-spur');
+  const i=grades.indexOf(j.grade),ids=segments(j);
   let here=j.from,total=0,kind='陸路';
   for(const id of ids){
     if(id==='雪地（不畫線）'){
