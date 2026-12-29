@@ -1,0 +1,2021 @@
+{
+ "unit": "座標 1 單位＝250 公尺，x 往東、y 往南",
+ "rule": "集水 450 平方公里以上架橋；200 到 450 小橋或淺灘；更小用涵洞。面積取 hydro/burn_h05.area",
+ "bridges": [
+  {
+   "id": "bay-mouth",
+   "name": "河口長橋（暫名）",
+   "status": "新的",
+   "at": [
+    631.22,
+    1121.64
+   ],
+   "road": "bay-road",
+   "kmAlongRoad": 11.37,
+   "river": "王城河",
+   "catchmentKm2": 13579,
+   "widthM": 108,
+   "widthFrom": "Codex 水文的河寬",
+   "angleDeg": 76,
+   "zMid": 0.1,
+   "opens": "一開始只到騎士校場",
+   "type": "石墩長橋（河寬 45 公尺以上，中間要立墩）",
+   "rank": "橋",
+   "roadName": "東海岸路"
+  },
+  {
+   "id": "fifth-long",
+   "name": "斷橋・大（暫名）",
+   "status": "新的",
+   "at": [
+    647.46,
+    893.2
+   ],
+   "road": "fifth-road-2",
+   "kmAlongRoad": 12.49,
+   "river": "王城河",
+   "catchmentKm2": 9117,
+   "widthM": 67,
+   "widthFrom": "Codex 水文的河寬",
+   "angleDeg": 81,
+   "zMid": 84.1,
+   "opens": "國一〈門閂在我們這一邊〉",
+   "type": "只剩橋墩的斷橋；旁邊放踏石過水",
+   "rank": "橋",
+   "roadName": "第五號路"
+  },
+  {
+   "id": "study",
+   "name": "習字橋",
+   "status": "沿用舊代號",
+   "movedKm": 0.1,
+   "oldAt": [
+    668.7765,
+    861.0899
+   ],
+   "at": [
+    669.0,
+    860.82
+   ],
+   "road": "apprentice",
+   "kmAlongRoad": 17.52,
+   "river": "王城河",
+   "catchmentKm2": 9069,
+   "widthM": 67,
+   "widthFrom": "Codex 水文的河寬",
+   "angleDeg": 80,
+   "zMid": 108.7,
+   "opens": "一開始",
+   "type": "石墩長橋（河寬 45 公尺以上，中間要立墩）",
+   "rank": "橋",
+   "roadName": "學徒庭路"
+  },
+  {
+   "id": "arch",
+   "name": "石弓橋",
+   "status": "沿用舊代號",
+   "movedKm": 4.4,
+   "oldAt": [
+    689.0072,
+    811.0556
+   ],
+   "at": [
+    685.03,
+    828.09
+   ],
+   "road": "post-road",
+   "kmAlongRoad": 15.41,
+   "river": "王城河",
+   "catchmentKm2": 8991,
+   "widthM": 67,
+   "widthFrom": "Codex 水文的河寬",
+   "angleDeg": 87,
+   "zMid": 131.9,
+   "opens": "一開始",
+   "type": "石橋",
+   "rank": "橋",
+   "roadName": "舊河原大道"
+  },
+  {
+   "id": "tea",
+   "name": "奉茶橋",
+   "status": "沿用舊代號",
+   "movedKm": 0.2,
+   "oldAt": [
+    679.359,
+    753.1317
+   ],
+   "at": [
+    679.03,
+    752.41
+   ],
+   "road": "tea-road-1",
+   "kmAlongRoad": 16.69,
+   "river": "王城河",
+   "catchmentKm2": 5837,
+   "widthM": 57,
+   "widthFrom": "Codex 水文的河寬",
+   "angleDeg": 83,
+   "zMid": 173.0,
+   "opens": "一開始",
+   "type": "石墩長橋（河寬 45 公尺以上，中間要立墩）",
+   "rank": "橋",
+   "roadName": "風切高原大道"
+  },
+  {
+   "id": "rain",
+   "name": "聽雨橋",
+   "status": "沿用舊代號",
+   "movedKm": 6.2,
+   "oldAt": [
+    191.0588,
+    850.6469
+   ],
+   "at": [
+    167.18,
+    843.55
+   ],
+   "road": "library-tower",
+   "kmAlongRoad": 20.62,
+   "river": "墨水河",
+   "catchmentKm2": 5000,
+   "widthM": 65,
+   "widthFrom": "Codex 水文的河寬",
+   "angleDeg": 69,
+   "zMid": 7.8,
+   "opens": "一開始",
+   "type": "石墩長橋（河寬 45 公尺以上，中間要立墩）",
+   "rank": "橋",
+   "roadName": "低語林大道（第一號、第六號）"
+  },
+  {
+   "id": "bell",
+   "name": "繫鐘橋",
+   "status": "沿用舊代號",
+   "movedKm": 2.4,
+   "oldAt": [
+    873.8079,
+    1026.6218
+   ],
+   "at": [
+    881.47,
+    1032.38
+   ],
+   "road": "pass-bridge",
+   "kmAlongRoad": 8.28,
+   "river": "灰河",
+   "catchmentKm2": 3345,
+   "widthM": 47,
+   "widthFrom": "Codex 水文的河寬",
+   "angleDeg": 69,
+   "zMid": 45.1,
+   "opens": "一開始",
+   "type": "石墩長橋（河寬 45 公尺以上，中間要立墩）",
+   "rank": "橋",
+   "roadName": "舊河原大道"
+  },
+  {
+   "id": "pear-gate",
+   "name": "梨坡橋（暫名）",
+   "status": "新的",
+   "at": [
+    861.23,
+    1000.59
+   ],
+   "road": "pass-gate",
+   "kmAlongRoad": 1.13,
+   "river": "灰河",
+   "catchmentKm2": 3261,
+   "widthM": 49,
+   "widthFrom": "Codex 水文的河寬",
+   "angleDeg": 79,
+   "zMid": 62.9,
+   "opens": "國一〈門閂在我們這一邊〉",
+   "type": "石墩長橋（河寬 45 公尺以上，中間要立墩）",
+   "rank": "橋",
+   "roadName": "第五號路"
+  },
+  {
+   "id": "ferry",
+   "name": "舊渡橋",
+   "status": "沿用舊代號",
+   "movedKm": 1.0,
+   "oldAt": [
+    865.2714,
+    945.087
+   ],
+   "at": [
+    864.82,
+    948.94
+   ],
+   "road": "post-ferry",
+   "kmAlongRoad": 11.65,
+   "river": "灰河",
+   "catchmentKm2": 3190,
+   "widthM": 49,
+   "widthFrom": "Codex 水文的河寬",
+   "angleDeg": 73,
+   "zMid": 82.7,
+   "opens": "一開始",
+   "type": "石墩長橋（河寬 45 公尺以上，中間要立墩）",
+   "rank": "橋",
+   "roadName": "舊河原大道"
+  },
+  {
+   "id": "gale-span",
+   "name": "風切橋（暫名）",
+   "status": "新的",
+   "at": [
+    735.37,
+    623.69
+   ],
+   "road": "cloud-road-2",
+   "kmAlongRoad": 25.72,
+   "river": "風切河",
+   "catchmentKm2": 3083,
+   "widthM": 44,
+   "widthFrom": "0.8×√集水面積估計",
+   "angleDeg": 76,
+   "zMid": 429.6,
+   "opens": "四年級〈看不見的河〉",
+   "type": "多墩木橋",
+   "rank": "橋",
+   "roadName": "牧場路"
+  },
+  {
+   "id": "reed",
+   "name": "蘆花橋",
+   "status": "沿用舊代號",
+   "movedKm": 2.6,
+   "oldAt": [
+    591.3519,
+    908.1609
+   ],
+   "at": [
+    599.86,
+    914.11
+   ],
+   "road": "harbor-road-3",
+   "kmAlongRoad": 10.45,
+   "river": "南溪",
+   "catchmentKm2": 2958,
+   "widthM": 44,
+   "widthFrom": "0.8×√集水面積估計",
+   "angleDeg": 71,
+   "zMid": 125.4,
+   "opens": "一開始",
+   "type": "多墩木橋",
+   "rank": "橋",
+   "roadName": "三燈灣大道"
+  },
+  {
+   "id": "confluence",
+   "name": "匯流橋",
+   "status": "沿用舊代號",
+   "movedKm": 0.1,
+   "oldAt": [
+    675.5733,
+    754.4955
+   ],
+   "at": [
+    675.68,
+    754.68
+   ],
+   "road": "tea-road-1",
+   "kmAlongRoad": 15.67,
+   "river": "石磨溪",
+   "catchmentKm2": 2865,
+   "widthM": 43,
+   "widthFrom": "0.8×√集水面積估計",
+   "angleDeg": 58,
+   "zMid": 174.7,
+   "opens": "一開始",
+   "type": "多墩木橋",
+   "rank": "橋",
+   "roadName": "風切高原大道"
+  },
+  {
+   "id": "paper",
+   "name": "抄紙橋",
+   "status": "沿用舊代號",
+   "movedKm": 0.1,
+   "oldAt": [
+    342.6552,
+    691.3615
+   ],
+   "at": [
+    342.5,
+    691.61
+   ],
+   "road": "inn-west-2",
+   "kmAlongRoad": 2.19,
+   "river": "墨水河",
+   "catchmentKm2": 2651,
+   "widthM": 34,
+   "widthFrom": "Codex 水文的河寬",
+   "angleDeg": 85,
+   "zMid": 207.1,
+   "opens": "一開始",
+   "type": "多墩木橋",
+   "rank": "橋",
+   "roadName": "低語林大道（第一號、第六號）"
+  },
+  {
+   "id": "reed-isle",
+   "name": "蘆洲橋（暫名）",
+   "status": "新的",
+   "at": [
+    897.0,
+    1191.78
+   ],
+   "road": "south-shore-4",
+   "kmAlongRoad": 42.45,
+   "river": "直接入海的無名溪",
+   "catchmentKm2": 2126,
+   "widthM": 37,
+   "widthFrom": "0.8×√集水面積估計",
+   "angleDeg": 57,
+   "zMid": 6.5,
+   "opens": "六年級〈誰下的命令〉讀完",
+   "type": "多墩木橋",
+   "rank": "橋",
+   "roadName": "東海岸路"
+  },
+  {
+   "id": "ridge-ford",
+   "name": "山腳橋",
+   "status": "沿用舊代號",
+   "movedKm": 2.1,
+   "oldAt": [
+    355.7505,
+    1053.7006
+   ],
+   "at": [
+    363.04,
+    1057.95
+   ],
+   "road": "candle-glass",
+   "kmAlongRoad": 49.5,
+   "river": "南嶺東谷",
+   "catchmentKm2": 1982,
+   "widthM": 36,
+   "widthFrom": "0.8×√集水面積估計",
+   "angleDeg": 61,
+   "zMid": 32.6,
+   "opens": "一開始",
+   "type": "多墩木橋",
+   "rank": "橋",
+   "roadName": "玻璃匠村路"
+  },
+  {
+   "id": "grain-cart",
+   "name": "糧車橋",
+   "status": "沿用舊代號",
+   "movedKm": 13.2,
+   "oldAt": [
+    575.2254,
+    706.2181
+   ],
+   "at": [
+    616.52,
+    738.93
+   ],
+   "road": "mill-river-2",
+   "kmAlongRoad": 8.8,
+   "river": "石磨溪",
+   "catchmentKm2": 1896,
+   "widthM": 35,
+   "widthFrom": "0.8×√集水面積估計",
+   "angleDeg": 50,
+   "zMid": 188.5,
+   "opens": "一開始",
+   "type": "多墩木橋",
+   "rank": "橋",
+   "roadName": "銀脊大道"
+  },
+  {
+   "id": "upper-royal",
+   "name": "上河橋（暫名）",
+   "status": "新的",
+   "at": [
+    682.25,
+    627.2
+   ],
+   "road": "cloud-road-2",
+   "kmAlongRoad": 12.25,
+   "river": "王城河",
+   "catchmentKm2": 1719,
+   "widthM": 25,
+   "widthFrom": "Codex 水文的河寬",
+   "angleDeg": 87,
+   "zMid": 402.1,
+   "opens": "四年級〈看不見的河〉",
+   "type": "多墩木橋",
+   "rank": "橋",
+   "roadName": "牧場路"
+  },
+  {
+   "id": "south-inn",
+   "name": "歸店橋",
+   "status": "沿用舊代號",
+   "movedKm": 33.7,
+   "oldAt": [
+    538.8052,
+    881.3873
+   ],
+   "at": [
+    444.1,
+    785.69
+   ],
+   "road": "inn-candle",
+   "kmAlongRoad": 2.87,
+   "river": "南溪",
+   "catchmentKm2": 407,
+   "widthM": 16,
+   "widthFrom": "0.8×√集水面積估計",
+   "angleDeg": 53,
+   "zMid": 141.2,
+   "opens": "一開始",
+   "type": "小木橋",
+   "rank": "小橋",
+   "note": "原本那條燭匠街路拿掉了，搬到旅店南邊、第三號路過南溪的地方。代號不變",
+   "roadName": "旅店南路（第三號）"
+  },
+  {
+   "id": "west-fork",
+   "name": "西支橋（暫名）",
+   "status": "新的",
+   "at": [
+    535.57,
+    696.5
+   ],
+   "road": "foothill",
+   "kmAlongRoad": 16.15,
+   "river": "石磨溪的無名支流",
+   "catchmentKm2": 1600,
+   "widthM": 32,
+   "widthFrom": "0.8×√集水面積估計",
+   "angleDeg": 80,
+   "zMid": 234.1,
+   "opens": "一開始",
+   "type": "多墩木橋",
+   "rank": "橋",
+   "roadName": "山腳運糧道（第二號）"
+  },
+  {
+   "id": "valley-east",
+   "name": "谷東橋（暫名）",
+   "status": "新的",
+   "at": [
+    845.77,
+    1079.27
+   ],
+   "road": "dry-road-2",
+   "roadName": "乾河路",
+   "kmAlongRoad": 52.87,
+   "river": "直接入海的無名溪",
+   "catchmentKm2": 1554,
+   "widthM": 32,
+   "widthFrom": "0.8×√集水面積估計",
+   "angleDeg": 69,
+   "zMid": 45.4,
+   "opens": "五年級〈河搬走了〉",
+   "type": "多墩木橋",
+   "rank": "橋"
+  },
+  {
+   "id": "banyan",
+   "name": "榕蔭橋（暫名）",
+   "status": "新的",
+   "at": [
+    837.54,
+    872.5
+   ],
+   "road": "post-ferry",
+   "kmAlongRoad": 12.98,
+   "river": "灰河的無名支流",
+   "catchmentKm2": 1292,
+   "widthM": 29,
+   "widthFrom": "0.8×√集水面積估計",
+   "angleDeg": 58,
+   "zMid": 140.5,
+   "opens": "一開始",
+   "type": "多墩木橋",
+   "rank": "橋",
+   "roadName": "舊河原大道"
+  },
+  {
+   "id": "post-gate",
+   "name": "哨前橋（暫名）",
+   "status": "新的",
+   "at": [
+    782.69,
+    839.5
+   ],
+   "road": "post-road",
+   "kmAlongRoad": 2.6,
+   "river": "灰河的無名支流",
+   "catchmentKm2": 963,
+   "widthM": 25,
+   "widthFrom": "0.8×√集水面積估計",
+   "angleDeg": 45,
+   "zMid": 150.2,
+   "opens": "一開始",
+   "type": "多墩木橋",
+   "rank": "橋",
+   "roadName": "舊河原大道"
+  },
+  {
+   "id": "store-south",
+   "name": "北倉南橋（暫名）",
+   "status": "新的",
+   "at": [
+    594.28,
+    357.28
+   ],
+   "road": "scale-north",
+   "kmAlongRoad": 11.35,
+   "river": "北倉出海谷的無名支流",
+   "catchmentKm2": 898,
+   "widthM": 24,
+   "widthFrom": "0.8×√集水面積估計",
+   "angleDeg": 57,
+   "zMid": 1230.5,
+   "opens": "六年級，往衡塔那一段",
+   "type": "多墩木橋",
+   "rank": "橋",
+   "roadName": "往衡塔的小徑"
+  },
+  {
+   "id": "harbor-east",
+   "name": "港東橋（暫名）",
+   "status": "新的",
+   "at": [
+    598.5,
+    1111.82
+   ],
+   "road": "bay-road",
+   "kmAlongRoad": 2.79,
+   "river": "直接入海的無名溪",
+   "catchmentKm2": 887,
+   "widthM": 24,
+   "widthFrom": "0.8×√集水面積估計",
+   "angleDeg": 80,
+   "zMid": 1.4,
+   "opens": "一開始只到騎士校場",
+   "type": "多墩木橋",
+   "rank": "橋",
+   "roadName": "東海岸路"
+  },
+  {
+   "id": "oyster",
+   "name": "蚵棚橋（暫名）",
+   "status": "新的",
+   "at": [
+    484.16,
+    1206.5
+   ],
+   "road": "west-coast-1",
+   "kmAlongRoad": 42.1,
+   "river": "直接入海的無名溪",
+   "catchmentKm2": 756,
+   "widthM": 22,
+   "widthFrom": "0.8×√集水面積估計",
+   "angleDeg": 47,
+   "zMid": 0.0,
+   "opens": "一開始",
+   "type": "多墩木橋",
+   "rank": "橋",
+   "roadName": "三燈灣海岸路"
+  },
+  {
+   "id": "harbor-north",
+   "name": "港北橋（暫名）",
+   "status": "新的",
+   "at": [
+    590.33,
+    1087.33
+   ],
+   "road": "harbor-road-4",
+   "kmAlongRoad": 33.13,
+   "river": "直接入海的無名溪",
+   "catchmentKm2": 727,
+   "widthM": 22,
+   "widthFrom": "0.8×√集水面積估計",
+   "angleDeg": 60,
+   "zMid": 20.7,
+   "opens": "一開始",
+   "type": "多墩木橋",
+   "rank": "橋",
+   "roadName": "三燈灣大道"
+  },
+  {
+   "id": "twelfth",
+   "name": "十二彎橋（暫名）",
+   "status": "新的",
+   "at": [
+    648.2,
+    412.0
+   ],
+   "road": "haul-road-2",
+   "kmAlongRoad": 36.68,
+   "river": "北倉出海谷的無名支流",
+   "catchmentKm2": 700,
+   "widthM": 21,
+   "widthFrom": "0.8×√集水面積估計",
+   "angleDeg": 52,
+   "zMid": 1641.1,
+   "opens": "一開始",
+   "type": "單跨石拱橋（在雪崩落下來的地方，木橋撐不住；冬天橋會被埋）",
+   "rank": "橋",
+   "roadName": "銀脊大道"
+  },
+  {
+   "id": "long-bend",
+   "name": "東彎橋（暫名）",
+   "status": "新的",
+   "at": [
+    995.35,
+    1156.0
+   ],
+   "road": "long-bend",
+   "kmAlongRoad": 28.65,
+   "river": "直接入海的無名溪",
+   "catchmentKm2": 544,
+   "widthM": 19,
+   "widthFrom": "0.8×√集水面積估計",
+   "angleDeg": 68,
+   "zMid": 22.1,
+   "opens": "一開始",
+   "type": "多墩木橋",
+   "rank": "橋",
+   "roadName": "舊河原大道"
+  },
+  {
+   "id": "small-06",
+   "name": "（未取名）",
+   "status": "新的",
+   "at": [
+    426.4,
+    984.0
+   ],
+   "road": "candle-glass",
+   "kmAlongRoad": 24.05,
+   "river": "南嶺東谷的無名支流",
+   "catchmentKm2": 385,
+   "widthM": 16,
+   "widthFrom": "0.8×√集水面積估計",
+   "angleDeg": 81,
+   "zMid": 75.8,
+   "opens": "一開始",
+   "type": "小木橋或鋪石淺灘",
+   "rank": "小橋",
+   "roadName": "玻璃匠村路"
+  },
+  {
+   "id": "small-08",
+   "name": "（未取名）",
+   "status": "新的",
+   "at": [
+    1009.73,
+    448.77
+   ],
+   "road": "cliff-star-2",
+   "kmAlongRoad": 33.82,
+   "river": "直接入海的無名溪",
+   "catchmentKm2": 314,
+   "widthM": 14,
+   "widthFrom": "0.8×√集水面積估計",
+   "angleDeg": 90,
+   "zMid": 2262.3,
+   "opens": "一開始",
+   "type": "小木橋或鋪石淺灘",
+   "rank": "小橋",
+   "roadName": "風切高原大道"
+  },
+  {
+   "id": "small-09",
+   "name": "（未取名）",
+   "status": "新的",
+   "at": [
+    318.07,
+    718.07
+   ],
+   "road": "paper-library",
+   "kmAlongRoad": 8.2,
+   "river": "墨水河的無名支流",
+   "catchmentKm2": 268,
+   "widthM": 13,
+   "widthFrom": "0.8×√集水面積估計",
+   "angleDeg": 57,
+   "zMid": 152.6,
+   "opens": "一開始",
+   "type": "小木橋或鋪石淺灘",
+   "rank": "小橋",
+   "roadName": "低語林大道（第一號、第六號）"
+  },
+  {
+   "id": "small-10",
+   "name": "（未取名）",
+   "status": "新的",
+   "at": [
+    583.97,
+    333.03
+   ],
+   "road": "tower-hill",
+   "kmAlongRoad": 1.25,
+   "river": "北倉出海谷的無名支流",
+   "catchmentKm2": 258,
+   "widthM": 13,
+   "widthFrom": "0.8×√集水面積估計",
+   "angleDeg": 84,
+   "zMid": 1139.4,
+   "opens": "一開始",
+   "type": "小木橋或鋪石淺灘",
+   "rank": "小橋",
+   "roadName": "銀脊大道"
+  },
+  {
+   "id": "small-11",
+   "name": "（未取名）",
+   "status": "新的",
+   "at": [
+    854.85,
+    633.15
+   ],
+   "road": "pasture-ferry",
+   "kmAlongRoad": 4.63,
+   "river": "灰河的無名支流",
+   "catchmentKm2": 257,
+   "widthM": 13,
+   "widthFrom": "0.8×√集水面積估計",
+   "angleDeg": 45,
+   "zMid": 1689.6,
+   "opens": "四年級〈草船〉",
+   "type": "小木橋或鋪石淺灘",
+   "rank": "小橋",
+   "roadName": "草原南下路"
+  },
+  {
+   "id": "fourth-4",
+   "name": "第四號路第四橋（暫名）",
+   "status": "新的",
+   "at": [
+    441.12,
+    533.88
+   ],
+   "road": "inn-mines",
+   "kmAlongRoad": 35.43,
+   "river": "墨水河的無名支流",
+   "catchmentKm2": 239,
+   "widthM": 12,
+   "widthFrom": "0.8×√集水面積估計",
+   "angleDeg": 36,
+   "zMid": 785.1,
+   "opens": "三年級〈五條大路〉",
+   "type": "小木橋（故事要三座以上的橋）",
+   "rank": "小橋",
+   "roadName": "旅店北路（第四號）"
+  },
+  {
+   "id": "small-12",
+   "name": "（未取名）",
+   "status": "新的",
+   "at": [
+    451.87,
+    523.13
+   ],
+   "road": "mines",
+   "kmAlongRoad": 42.99,
+   "river": "墨水河的無名支流",
+   "catchmentKm2": 238,
+   "widthM": 12,
+   "widthFrom": "0.8×√集水面積估計",
+   "angleDeg": 73,
+   "zMid": 913.8,
+   "opens": "一開始",
+   "type": "小木橋或鋪石淺灘",
+   "rank": "小橋",
+   "roadName": "銀脊大道"
+  },
+  {
+   "id": "small-13",
+   "name": "（未取名）",
+   "status": "新的",
+   "at": [
+    454.68,
+    520.32
+   ],
+   "road": "pass-west",
+   "kmAlongRoad": 1.17,
+   "river": "墨水河的無名支流",
+   "catchmentKm2": 238,
+   "widthM": 12,
+   "widthFrom": "0.8×√集水面積估計",
+   "angleDeg": 46,
+   "zMid": 928.4,
+   "opens": "一開始",
+   "type": "小木橋或鋪石淺灘",
+   "rank": "小橋",
+   "roadName": "銀脊大道"
+  },
+  {
+   "id": "persimmon",
+   "name": "柿風橋",
+   "status": "沿用舊代號",
+   "movedKm": 0.6,
+   "oldAt": [
+    799.7018,
+    668.7546
+   ],
+   "at": [
+    800.15,
+    671.27
+   ],
+   "road": "watch-climb",
+   "kmAlongRoad": 10.04,
+   "river": "灰河",
+   "catchmentKm2": 228,
+   "widthM": 13,
+   "widthFrom": "Codex 水文的河寬",
+   "angleDeg": 74,
+   "zMid": 543.8,
+   "opens": "一開始",
+   "type": "小木橋（水淺時可以涉水）",
+   "rank": "小橋",
+   "roadName": "風切高原大道"
+  },
+  {
+   "id": "small-14",
+   "name": "（未取名）",
+   "status": "新的",
+   "at": [
+    768.53,
+    1161.97
+   ],
+   "road": "south-shore-4",
+   "kmAlongRoad": 3.25,
+   "river": "直接入海的無名溪",
+   "catchmentKm2": 215,
+   "widthM": 12,
+   "widthFrom": "0.8×√集水面積估計",
+   "angleDeg": 80,
+   "zMid": 52.2,
+   "opens": "六年級〈誰下的命令〉讀完",
+   "type": "小木橋或鋪石淺灘",
+   "rank": "小橋",
+   "roadName": "東海岸路"
+  },
+  {
+   "id": "grey-rope",
+   "name": "灰渡拉繩渡口（暫名）",
+   "status": "新的",
+   "at": [
+    1006.94,
+    1007.04
+   ],
+   "road": "grey-ferry",
+   "kmAlongRoad": 2.55,
+   "river": "灰渡河口灣",
+   "catchmentKm2": 198,
+   "widthM": 11,
+   "widthFrom": "0.8×√集水面積估計",
+   "angleDeg": 87,
+   "zMid": 5.4,
+   "opens": "國一〈還熱的麵包〉",
+   "type": "拉繩渡口（潮灣，水面比河道寬得多）",
+   "rank": "渡口",
+   "roadName": "灰渡渡口"
+  },
+  {
+   "id": "rice-husk",
+   "name": "穀殼橋",
+   "status": "沿用舊代號",
+   "movedKm": 0.0,
+   "oldAt": [
+    575.5408,
+    652.4927
+   ],
+   "at": [
+    575.63,
+    652.65
+   ],
+   "road": "foothill",
+   "kmAlongRoad": 0.97,
+   "river": "石磨溪",
+   "catchmentKm2": 145,
+   "widthM": 10,
+   "widthFrom": "0.8×√集水面積估計",
+   "angleDeg": 79,
+   "zMid": 400.8,
+   "opens": "一開始",
+   "type": "石橋",
+   "rank": "小橋",
+   "roadName": "山腳運糧道（第二號）"
+  },
+  {
+   "id": "wheel",
+   "name": "聽磨橋",
+   "status": "沿用舊代號",
+   "movedKm": 0.1,
+   "oldAt": [
+    578.0106,
+    638.8155
+   ],
+   "at": [
+    578.26,
+    638.42
+   ],
+   "road": "mill-river-3",
+   "kmAlongRoad": 3.61,
+   "river": "石磨溪",
+   "catchmentKm2": 96,
+   "widthM": 8,
+   "widthFrom": "0.8×√集水面積估計",
+   "angleDeg": 56,
+   "zMid": 438.7,
+   "opens": "一開始",
+   "type": "小木橋",
+   "rank": "小橋",
+   "roadName": "銀脊大道"
+  },
+  {
+   "id": "fifth-short",
+   "name": "斷橋・小（暫名）",
+   "status": "新的",
+   "at": [
+    560.5,
+    846.0
+   ],
+   "road": "fifth-road-1",
+   "kmAlongRoad": 26.73,
+   "river": "南溪的無名支流",
+   "catchmentKm2": 88,
+   "widthM": 8,
+   "widthFrom": "0.8×√集水面積估計",
+   "angleDeg": 83,
+   "zMid": 163.9,
+   "opens": "國一〈門閂在我們這一邊〉",
+   "type": "只剩橋墩的斷橋；旁邊放踏石過水",
+   "rank": "小橋",
+   "roadName": "第五號路"
+  },
+  {
+   "id": "coal-brook",
+   "name": "薄冰溪小橋（暫名）",
+   "status": "新的",
+   "at": [
+    764.99,
+    788.51
+   ],
+   "road": "coal-road",
+   "roadName": "運炭路",
+   "kmAlongRoad": 18.75,
+   "river": "灰河的無名支流",
+   "catchmentKm2": 195,
+   "widthM": 11,
+   "widthFrom": "0.8×√集水面積估計",
+   "angleDeg": 73,
+   "zMid": 285.7,
+   "opens": "三年級〈從不外出〉",
+   "type": "小木橋",
+   "rank": "小橋"
+  },
+  {
+   "id": "fourth-2",
+   "name": "第四號路第二橋（暫名）",
+   "status": "新的",
+   "at": [
+    427.32,
+    609.68
+   ],
+   "road": "inn-mines",
+   "kmAlongRoad": 15.82,
+   "river": "墨水河的無名支流",
+   "catchmentKm2": 31,
+   "widthM": 4,
+   "widthFrom": "0.8×√集水面積估計",
+   "angleDeg": 24,
+   "zMid": 492.7,
+   "opens": "三年級〈五條大路〉",
+   "type": "小木橋（故事要三座以上的橋）",
+   "rank": "小橋",
+   "roadName": "旅店北路（第四號）"
+  },
+  {
+   "id": "fourth-1",
+   "name": "第四號路第一橋（暫名）",
+   "status": "新的",
+   "at": [
+    436.75,
+    653.25
+   ],
+   "road": "inn-mines",
+   "kmAlongRoad": 4.38,
+   "river": "石磨溪的無名支流",
+   "catchmentKm2": 29,
+   "widthM": 4,
+   "widthFrom": "0.8×√集水面積估計",
+   "angleDeg": 58,
+   "zMid": 392.0,
+   "opens": "三年級〈五條大路〉",
+   "type": "小木橋（故事要三座以上的橋）",
+   "rank": "小橋",
+   "roadName": "旅店北路（第四號）"
+  },
+  {
+   "id": "fourth-3",
+   "name": "第四號路第三橋（暫名）",
+   "status": "新的",
+   "at": [
+    438.63,
+    555.87
+   ],
+   "road": "inn-mines",
+   "kmAlongRoad": 29.8,
+   "river": "墨水河的無名支流",
+   "catchmentKm2": 24,
+   "widthM": 4,
+   "widthFrom": "0.8×√集水面積估計",
+   "angleDeg": 32,
+   "zMid": 724.1,
+   "opens": "三年級〈五條大路〉",
+   "type": "小木橋（故事要三座以上的橋）",
+   "rank": "小橋",
+   "roadName": "旅店北路（第四號）"
+  },
+  {
+   "id": "stele",
+   "name": "石碑橋（暫名）",
+   "status": "新的",
+   "at": [
+    611.2,
+    800.9
+   ],
+   "road": "east-gate",
+   "river": "東門外的水溝（現在地圖上沒有水，要補畫一條護城小溝）",
+   "catchmentKm2": 0,
+   "widthM": 6,
+   "widthFrom": "故事需要，不是算的",
+   "opens": "一開始",
+   "type": "小石橋，橋頭立石碑",
+   "rank": "小橋",
+   "basis": "ch-g3-millstone-wall t01",
+   "roadName": "銀脊大道",
+   "kmAlongRoad": 2.83
+  },
+  {
+   "id": "story-stone",
+   "name": "四村石橋（暫名）",
+   "status": "新的",
+   "at": [
+    1031.5,
+    1256.9
+   ],
+   "road": "cape-path",
+   "river": "第二村溪",
+   "catchmentKm2": 78,
+   "widthM": 7,
+   "widthFrom": "離橋最近的溪 2.5 公里",
+   "opens": "六年級，跟四村路一起",
+   "type": "小石橋",
+   "rank": "小橋",
+   "basis": "q6-milestone-twelve（路塔到橋舊路 12、新路 15）",
+   "roadName": "旗臺小徑",
+   "kmAlongRoad": 0.0
+  },
+  {
+   "id": "second-arch",
+   "name": "第二村小拱橋",
+   "status": "地圖上已經有的地標",
+   "at": [
+    989.8,
+    1245
+   ],
+   "road": "village-12",
+   "river": "第二村溪",
+   "catchmentKm2": 1,
+   "widthM": 3,
+   "widthFrom": "估計",
+   "opens": "六年級〈誰下的命令〉讀完",
+   "type": "小拱橋",
+   "rank": "小橋",
+   "roadName": "四村路",
+   "kmAlongRoad": 1.19
+  },
+  {
+   "id": "pear-stone",
+   "name": "梨坡關外石橋（暫名）",
+   "status": "新的",
+   "at": [
+    881.44,
+    999.13
+   ],
+   "road": "pear-village",
+   "river": "關門外的小溝（現在地圖上沒有水，要補畫）",
+   "catchmentKm2": 0,
+   "widthM": 4,
+   "widthFrom": "故事需要，不是算的",
+   "opens": "一開始",
+   "type": "小石橋",
+   "rank": "小橋",
+   "basis": "口訣：先過石橋、再下坡、坡底有井。這 8 公里只能有這一座橋，3.7 公里處的溪（176 平方公里）用踏石過",
+   "roadName": "晚梨村到灰渡",
+   "kmAlongRoad": 1.37
+  },
+  {
+   "id": "gale-01",
+   "name": "（未取名）",
+   "status": "新的",
+   "at": [
+    684.01,
+    447.99
+   ],
+   "road": "gale-1",
+   "kmAlongRoad": 7.56,
+   "river": "小溪",
+   "catchmentKm2": 281,
+   "widthM": 13,
+   "widthFrom": "0.8×√集水面積估計",
+   "angleDeg": 80,
+   "type": "踏石或獨木橋",
+   "rank": "小橋",
+   "opens": "五年級〈崖線〉",
+   "roadName": "歪樹路"
+  },
+  {
+   "id": "gale-02",
+   "name": "（未取名）",
+   "status": "新的",
+   "at": [
+    837.02,
+    467.98
+   ],
+   "road": "gale-1",
+   "kmAlongRoad": 51.2,
+   "river": "小溪",
+   "catchmentKm2": 304,
+   "widthM": 14,
+   "widthFrom": "0.8×√集水面積估計",
+   "angleDeg": 80,
+   "type": "踏石或獨木橋",
+   "rank": "小橋",
+   "opens": "五年級〈崖線〉",
+   "roadName": "歪樹路"
+  },
+  {
+   "id": "gale-03",
+   "name": "（未取名）",
+   "status": "新的",
+   "at": [
+    955.11,
+    520.15
+   ],
+   "road": "gale-2",
+   "kmAlongRoad": 32.23,
+   "river": "風切河",
+   "catchmentKm2": 346,
+   "widthM": 15,
+   "widthFrom": "0.8×√集水面積估計",
+   "angleDeg": 52,
+   "type": "踏石或獨木橋",
+   "rank": "小橋",
+   "opens": "五年級〈崖線〉",
+   "roadName": "歪樹路"
+  },
+  {
+   "id": "north-brook",
+   "name": "（未取名）",
+   "status": "新的",
+   "at": [
+    620.03,
+    484.0
+   ],
+   "road": "north-path",
+   "river": "王城河的無名支流",
+   "catchmentKm2": 395,
+   "widthM": 16,
+   "widthFrom": "0.8×√集水面積估計",
+   "angleDeg": 62,
+   "type": "踏石或獨木橋",
+   "rank": "小橋",
+   "opens": "六年級，往衡塔那一段",
+   "roadName": "往衡塔的小徑",
+   "kmAlongRoad": 37.78
+  }
+ ],
+ "culverts": [
+  {
+   "at": [
+    452.5,
+    782.83
+   ],
+   "road": "stable-lane",
+   "river": "南溪的無名支流",
+   "catchmentKm2": 191,
+   "widthM": 11
+  },
+  {
+   "at": [
+    566.48,
+    619.52
+   ],
+   "road": "mines",
+   "river": "石磨溪的無名支流",
+   "catchmentKm2": 189,
+   "widthM": 11
+  },
+  {
+   "at": [
+    890.5,
+    999.87
+   ],
+   "road": "pear-village",
+   "river": "灰河的無名支流",
+   "catchmentKm2": 176,
+   "widthM": 11
+  },
+  {
+   "at": [
+    587.76,
+    339.5
+   ],
+   "road": "haul-road-1",
+   "river": "北倉出海谷的無名支流",
+   "catchmentKm2": 175,
+   "widthM": 11
+  },
+  {
+   "at": [
+    942.88,
+    1125.88
+   ],
+   "road": "long-bend",
+   "river": "直接入海的無名溪",
+   "catchmentKm2": 173,
+   "widthM": 11
+  },
+  {
+   "at": [
+    876.86,
+    976.86
+   ],
+   "road": "north-bank-west",
+   "river": "灰河的無名支流",
+   "catchmentKm2": 143,
+   "widthM": 10
+  },
+  {
+   "at": [
+    994.0,
+    1164.0
+   ],
+   "road": "long-bend",
+   "river": "直接入海的無名溪",
+   "catchmentKm2": 140,
+   "widthM": 9
+  },
+  {
+   "at": [
+    444.99,
+    770.49
+   ],
+   "road": "inn-east",
+   "river": "南溪的無名支流",
+   "catchmentKm2": 139,
+   "widthM": 9
+  },
+  {
+   "at": [
+    446.0,
+    763.19
+   ],
+   "road": "foothill",
+   "river": "南溪的無名支流",
+   "catchmentKm2": 101,
+   "widthM": 8
+  },
+  {
+   "at": [
+    881.99,
+    895.27
+   ],
+   "road": "pasture-ferry",
+   "river": "東丘溪",
+   "catchmentKm2": 100,
+   "widthM": 8
+  },
+  {
+   "at": [
+    606.33,
+    344.0
+   ],
+   "road": "haul-road-2",
+   "river": "北倉出海谷的無名支流",
+   "catchmentKm2": 94,
+   "widthM": 8
+  },
+  {
+   "at": [
+    609.7,
+    344.0
+   ],
+   "road": "haul-road-2",
+   "river": "北倉出海谷的無名支流",
+   "catchmentKm2": 94,
+   "widthM": 8
+  },
+  {
+   "at": [
+    319.58,
+    715.58
+   ],
+   "road": "paper-library",
+   "river": "墨水河的無名支流",
+   "catchmentKm2": 89,
+   "widthM": 8
+  },
+  {
+   "at": [
+    561.1,
+    475.5
+   ],
+   "road": "pass-west",
+   "river": "王城河的無名支流",
+   "catchmentKm2": 88,
+   "widthM": 8
+  },
+  {
+   "at": [
+    624.52,
+    377.5
+   ],
+   "road": "haul-road-2",
+   "river": "北倉出海谷的無名支流",
+   "catchmentKm2": 85,
+   "widthM": 7
+  },
+  {
+   "at": [
+    805.17,
+    980.33
+   ],
+   "road": "fifth-road-3",
+   "river": "直接入海的無名溪",
+   "catchmentKm2": 85,
+   "widthM": 7
+  },
+  {
+   "at": [
+    585.4,
+    628.11
+   ],
+   "road": "cloud-road-1",
+   "river": "石磨溪",
+   "catchmentKm2": 84,
+   "widthM": 7
+  },
+  {
+   "at": [
+    876.0,
+    939.39
+   ],
+   "road": "pasture-ferry",
+   "river": "灰河的無名支流",
+   "catchmentKm2": 81,
+   "widthM": 7
+  },
+  {
+   "at": [
+    767.02,
+    1110.52
+   ],
+   "road": "school-floor",
+   "river": "直接入海的無名溪",
+   "catchmentKm2": 74,
+   "widthM": 7
+  },
+  {
+   "at": [
+    622.5,
+    456.93
+   ],
+   "road": "pass-east-1",
+   "river": "王城河的無名支流",
+   "catchmentKm2": 73,
+   "widthM": 7
+  },
+  {
+   "at": [
+    313.58,
+    725.58
+   ],
+   "road": "paper-library",
+   "river": "墨水河的無名支流",
+   "catchmentKm2": 69,
+   "widthM": 7
+  },
+  {
+   "at": [
+    598.62,
+    375.12
+   ],
+   "road": "scale-north",
+   "river": "北倉出海谷的無名支流",
+   "catchmentKm2": 69,
+   "widthM": 7
+  },
+  {
+   "at": [
+    1032.7,
+    1247.36
+   ],
+   "road": "village-bridge",
+   "river": "第二村溪",
+   "catchmentKm2": 66,
+   "widthM": 6
+  },
+  {
+   "at": [
+    452.52,
+    863.98
+   ],
+   "road": "inn-candle",
+   "river": "南溪的無名支流",
+   "catchmentKm2": 66,
+   "widthM": 6
+  },
+  {
+   "at": [
+    834.82,
+    631.68
+   ],
+   "road": "watch-climb",
+   "river": "灰河的無名支流",
+   "catchmentKm2": 65,
+   "widthM": 6
+  },
+  {
+   "at": [
+    878.37,
+    904.13
+   ],
+   "road": "pasture-ferry",
+   "river": "灰河的無名支流",
+   "catchmentKm2": 65,
+   "widthM": 6
+  },
+  {
+   "at": [
+    333.37,
+    1264.63
+   ],
+   "road": "west-coast-2",
+   "river": "直接入海的無名溪",
+   "catchmentKm2": 60,
+   "widthM": 6
+  },
+  {
+   "at": [
+    701.98,
+    1168.5
+   ],
+   "road": "pier-lane",
+   "river": "直接入海的無名溪",
+   "catchmentKm2": 59,
+   "widthM": 6
+  },
+  {
+   "at": [
+    631.5,
+    762.08
+   ],
+   "road": "tea-road-1",
+   "river": "石磨溪的無名支流",
+   "catchmentKm2": 56,
+   "widthM": 6
+  },
+  {
+   "at": [
+    267.33,
+    777.33
+   ],
+   "road": "paper-library",
+   "river": "墨水河的無名支流",
+   "catchmentKm2": 52,
+   "widthM": 6
+  },
+  {
+   "at": [
+    680.22,
+    1136.28
+   ],
+   "road": "shore-1",
+   "river": "直接入海的無名溪",
+   "catchmentKm2": 52,
+   "widthM": 6
+  },
+  {
+   "at": [
+    587.75,
+    1095.75
+   ],
+   "road": "harbor-road-4",
+   "river": "直接入海的無名溪",
+   "catchmentKm2": 51,
+   "widthM": 6
+  },
+  {
+   "at": [
+    608.5,
+    388.53
+   ],
+   "road": "scale-north",
+   "river": "北倉出海谷的無名支流",
+   "catchmentKm2": 51,
+   "widthM": 6
+  },
+  {
+   "at": [
+    552.05,
+    479.95
+   ],
+   "road": "pass-west",
+   "river": "王城河的無名支流",
+   "catchmentKm2": 50,
+   "widthM": 6
+  },
+  {
+   "at": [
+    616.83,
+    743.5
+   ],
+   "road": "mill-river-2",
+   "river": "石磨溪的無名支流",
+   "catchmentKm2": 50,
+   "widthM": 6
+  },
+  {
+   "at": [
+    812.5,
+    848.13
+   ],
+   "road": "post-ferry",
+   "river": "灰河的無名支流",
+   "catchmentKm2": 48,
+   "widthM": 6
+  },
+  {
+   "at": [
+    681.0,
+    917.01
+   ],
+   "road": "fifth-road-2",
+   "river": "王城河的無名支流",
+   "catchmentKm2": 48,
+   "widthM": 6
+  },
+  {
+   "at": [
+    220.5,
+    807.49
+   ],
+   "road": "library-tower",
+   "river": "墨水河的無名支流",
+   "catchmentKm2": 47,
+   "widthM": 5
+  },
+  {
+   "at": [
+    856.86,
+    644.0
+   ],
+   "road": "pasture-ferry",
+   "river": "灰河的無名支流",
+   "catchmentKm2": 45,
+   "widthM": 5
+  },
+  {
+   "at": [
+    512.19,
+    494.0
+   ],
+   "road": "pass-west",
+   "river": "墨水河的無名支流",
+   "catchmentKm2": 44,
+   "widthM": 5
+  },
+  {
+   "at": [
+    325.5,
+    706.2
+   ],
+   "road": "paper-library",
+   "river": "墨水河的無名支流",
+   "catchmentKm2": 44,
+   "widthM": 5
+  },
+  {
+   "at": [
+    969.21,
+    591.21
+   ],
+   "road": "pasture-cliff",
+   "river": "風切河的無名支流",
+   "catchmentKm2": 43,
+   "widthM": 5
+  },
+  {
+   "at": [
+    881.13,
+    864.37
+   ],
+   "road": "pasture-ferry",
+   "river": "灰河的無名支流",
+   "catchmentKm2": 43,
+   "widthM": 5
+  },
+  {
+   "at": [
+    594.31,
+    354.31
+   ],
+   "road": "scale-north",
+   "river": "北倉出海谷的無名支流",
+   "catchmentKm2": 43,
+   "widthM": 5
+  },
+  {
+   "at": [
+    324.0,
+    708.85
+   ],
+   "road": "paper-library",
+   "river": "墨水河的無名支流",
+   "catchmentKm2": 39,
+   "widthM": 5
+  },
+  {
+   "at": [
+    696.0,
+    1143.88
+   ],
+   "road": "shore-1",
+   "river": "直接入海的無名溪",
+   "catchmentKm2": 39,
+   "widthM": 5
+  },
+  {
+   "at": [
+    1001.0,
+    1008.5
+   ],
+   "road": "grey-ferry",
+   "river": "灰渡河口灣的無名支流",
+   "catchmentKm2": 37,
+   "widthM": 5
+  },
+  {
+   "at": [
+    509.87,
+    495.5
+   ],
+   "road": "pass-west",
+   "river": "墨水河的無名支流",
+   "catchmentKm2": 36,
+   "widthM": 5
+  },
+  {
+   "at": [
+    817.5,
+    1196.11
+   ],
+   "road": "south-shore-4",
+   "river": "直接入海的無名溪",
+   "catchmentKm2": 36,
+   "widthM": 5
+  },
+  {
+   "at": [
+    998.96,
+    1006.5
+   ],
+   "road": "north-bank-east",
+   "river": "灰渡河口灣的無名支流",
+   "catchmentKm2": 36,
+   "widthM": 5
+  },
+  {
+   "at": [
+    519.0,
+    580.25
+   ],
+   "road": "mines",
+   "river": "石磨溪的無名支流",
+   "catchmentKm2": 35,
+   "widthM": 5
+  },
+  {
+   "at": [
+    837.5,
+    629.0
+   ],
+   "road": "cloud-road-3",
+   "river": "灰河的無名支流",
+   "catchmentKm2": 33,
+   "widthM": 5
+  },
+  {
+   "at": [
+    753.5,
+    840.69
+   ],
+   "road": "post-road",
+   "river": "灰河的無名支流",
+   "catchmentKm2": 31,
+   "widthM": 4
+  },
+  {
+   "at": [
+    698.08,
+    925.42
+   ],
+   "road": "south-field-1",
+   "river": "王城河的無名支流",
+   "catchmentKm2": 30,
+   "widthM": 4
+  },
+  {
+   "at": [
+    696.73,
+    926.77
+   ],
+   "road": "fifth-road-2",
+   "river": "王城河的無名支流",
+   "catchmentKm2": 30,
+   "widthM": 4
+  },
+  {
+   "at": [
+    698.0,
+    901.83
+   ],
+   "road": "apprentice",
+   "river": "王城河的無名支流",
+   "catchmentKm2": 29,
+   "widthM": 4
+  },
+  {
+   "at": [
+    674.69,
+    1136.19
+   ],
+   "road": "shore-1",
+   "river": "直接入海的無名溪",
+   "catchmentKm2": 29,
+   "widthM": 4
+  },
+  {
+   "at": [
+    910.35,
+    1108.35
+   ],
+   "road": "bridge-mill",
+   "river": "直接入海的無名溪",
+   "catchmentKm2": 28,
+   "widthM": 4
+  },
+  {
+   "at": [
+    512.45,
+    578.05
+   ],
+   "road": "mines",
+   "river": "石磨溪的無名支流",
+   "catchmentKm2": 27,
+   "widthM": 4
+  },
+  {
+   "at": [
+    587.84,
+    1098.34
+   ],
+   "road": "harbor-road-4",
+   "river": "直接入海的無名溪",
+   "catchmentKm2": 27,
+   "widthM": 4
+  },
+  {
+   "at": [
+    627.98,
+    1120.52
+   ],
+   "road": "bay-road",
+   "river": "直接入海的無名溪",
+   "catchmentKm2": 26,
+   "widthM": 4
+  },
+  {
+   "at": [
+    533.5,
+    584.37
+   ],
+   "road": "mines",
+   "river": "石磨溪的無名支流",
+   "catchmentKm2": 24,
+   "widthM": 4
+  },
+  {
+   "at": [
+    846.1,
+    888.0
+   ],
+   "road": "post-ferry",
+   "river": "灰河的無名支流",
+   "catchmentKm2": 23,
+   "widthM": 4
+  },
+  {
+   "at": [
+    881.5,
+    1079.04
+   ],
+   "road": "bridge-mill",
+   "river": "直接入海的無名溪",
+   "catchmentKm2": 23,
+   "widthM": 4
+  },
+  {
+   "at": [
+    881.5,
+    1083.33
+   ],
+   "road": "old-straight-1",
+   "river": "直接入海的無名溪",
+   "catchmentKm2": 23,
+   "widthM": 4
+  },
+  {
+   "at": [
+    615.89,
+    735.39
+   ],
+   "road": "mill-river-2",
+   "river": "石磨溪的無名支流",
+   "catchmentKm2": 22,
+   "widthM": 4
+  },
+  {
+   "at": [
+    413.57,
+    759.07
+   ],
+   "road": "inn-west-1",
+   "river": "南溪的無名支流",
+   "catchmentKm2": 21,
+   "widthM": 4
+  },
+  {
+   "at": [
+    554.49,
+    479.01
+   ],
+   "road": "pass-west",
+   "river": "王城河的無名支流",
+   "catchmentKm2": 20,
+   "widthM": 4
+  },
+  {
+   "at": [
+    631.64,
+    528.0
+   ],
+   "road": "north-path",
+   "river": "小溪",
+   "catchmentKm2": 21,
+   "widthM": 4
+  },
+  {
+   "at": [
+    622.36,
+    491.0
+   ],
+   "road": "north-path",
+   "river": "小溪",
+   "catchmentKm2": 34,
+   "widthM": 5
+  },
+  {
+   "at": [
+    865.52,
+    1078.02
+   ],
+   "road": "dry-road-2",
+   "river": "小溪",
+   "catchmentKm2": 37,
+   "widthM": 5
+  },
+  {
+   "at": [
+    814.5,
+    458.14
+   ],
+   "road": "gale-1",
+   "river": "小溪",
+   "catchmentKm2": 23,
+   "widthM": 4
+  },
+  {
+   "at": [
+    845.0,
+    474.5
+   ],
+   "road": "gale-2",
+   "river": "小溪",
+   "catchmentKm2": 20,
+   "widthM": 4
+  },
+  {
+   "at": [
+    942.5,
+    512.75
+   ],
+   "road": "gale-2",
+   "river": "小溪",
+   "catchmentKm2": 21,
+   "widthM": 4
+  },
+  {
+   "at": [
+    946.96,
+    515.0
+   ],
+   "road": "gale-2",
+   "river": "小溪",
+   "catchmentKm2": 24,
+   "widthM": 4
+  }
+ ],
+ "dropped": [
+  {
+   "id": "lake-gate",
+   "name": "湖口橋（暫名）",
+   "oldRoad": "west-road-2"
+  },
+  {
+   "id": "valley-north",
+   "name": "谷北橋（暫名）",
+   "oldRoad": "pear-coast-3"
+  },
+  {
+   "id": "straight-south",
+   "name": "直路橋（暫名）",
+   "oldRoad": "tower-straight-2"
+  },
+  {
+   "id": "rope-end",
+   "name": "紅繩橋（暫名）",
+   "oldRoad": "rope-path-2"
+  },
+  {
+   "id": "glass-west",
+   "name": "玻璃橋（暫名）",
+   "oldRoad": "west-coast-3"
+  },
+  {
+   "id": "small-01",
+   "name": "（未取名）",
+   "oldRoad": "gale-road-2"
+  },
+  {
+   "id": "small-02",
+   "name": "（未取名）",
+   "oldRoad": "ore-road"
+  },
+  {
+   "id": "small-03",
+   "name": "（未取名）",
+   "oldRoad": "gale-road-2"
+  },
+  {
+   "id": "small-05",
+   "name": "（未取名）",
+   "oldRoad": "scale-south-2"
+  },
+  {
+   "id": "small-07",
+   "name": "（未取名）",
+   "oldRoad": "gale-road-1"
+  },
+  {
+   "id": "small-15",
+   "name": "（未取名）",
+   "oldRoad": "tower-straight-3"
+  },
+  {
+   "id": "small-16",
+   "name": "（未取名）",
+   "oldRoad": "tower-straight-3"
+  }
+ ]
+}

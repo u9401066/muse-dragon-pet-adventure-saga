@@ -1,0 +1,4810 @@
+{
+ "unit": "座標 1 單位＝250 公尺；距離都是公里；最近的路不含航線和封住的舊路；最近的路只算一開始就開的",
+ "forks": [
+  {
+   "region": "銀脊山脈",
+   "fork": 0,
+   "id": "w3-uphill-water",
+   "title": "會爬坡的水",
+   "grade": 3,
+   "mouth": [
+    545.9,
+    594.6
+   ],
+   "at": [
+    540.8,
+    597.8
+   ],
+   "mouthRoad": "mines",
+   "need": "路旁水溝或小溪、大樹、上坡",
+   "action": "搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    560.9,
+    599.0
+   ],
+   "oldNearest": {
+    "km": 3.1,
+    "road": "mines",
+    "roadName": "銀脊大道",
+    "level": "大道",
+    "opens": "一開始",
+    "at": [
+     549.66,
+     603.78
+    ]
+   },
+   "oldFits": false,
+   "oldEvidence": "海拔 526、草原、坡度 1%、離集水 100 以上的水 3.4 公里（石磨溪的無名支流，115 平方公里）、離小溪 3.0 公里（24 平方公里）",
+   "autoMouth": [
+    553.5,
+    609.7
+   ],
+   "autoFits": false,
+   "suggestMouth": [
+    545.9,
+    594.6
+   ],
+   "suggestAt": [
+    540.8,
+    597.8
+   ],
+   "moveKm": 5.0,
+   "suggestNearest": {
+    "km": 1.5,
+    "road": "mines",
+    "roadName": "銀脊大道",
+    "level": "大道",
+    "opens": "一開始",
+    "at": [
+     545.91,
+     594.65
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 547、坡度 2%、6 公里內沒有集水 100 以上的水、離小溪 0.6 公里（41 平方公里）（複核重量）",
+   "nearestBridge": {
+    "km": 13.8,
+    "id": "wheel",
+    "name": "聽磨橋"
+   },
+   "checked": "原建議離千階田小站只有 1.2 公里，太擠，沿路挪開"
+  },
+  {
+   "region": "銀脊山脈",
+   "fork": 1,
+   "id": "w3-names-under-bridge",
+   "title": "橋下的魚回不了家",
+   "grade": 3,
+   "mouth": [
+    516.0,
+    579.3
+   ],
+   "at": [
+    517.9,
+    573.6
+   ],
+   "mouthRoad": "mines",
+   "need": "可以架小木橋的溪",
+   "action": "搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    522.8,
+    579.1
+   ],
+   "oldNearest": {
+    "km": 0.6,
+    "road": "mines",
+    "roadName": "銀脊大道",
+    "level": "大道",
+    "opens": "一開始",
+    "at": [
+     522.15,
+     581.21
+    ]
+   },
+   "oldFits": false,
+   "oldEvidence": "海拔 763、草原、坡度 7%、離集水 100 以上的水 13.9 公里（石磨溪的無名支流，116 平方公里）、離小溪 0.9 公里（34 平方公里）",
+   "autoMouth": [
+    516.2,
+    579.4
+   ],
+   "autoFits": true,
+   "suggestMouth": [
+    516.0,
+    579.3
+   ],
+   "suggestAt": [
+    517.9,
+    573.6
+   ],
+   "moveKm": 1.8,
+   "suggestNearest": {
+    "km": 1.5,
+    "road": "mines",
+    "roadName": "銀脊大道",
+    "level": "大道",
+    "opens": "一開始",
+    "at": [
+     516.09,
+     579.31
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 844、草原、坡度 5%、離集水 100 以上的水 15.7 公里（石磨溪的無名支流，116 平方公里）、離小溪 0.3 公里（34 平方公里）",
+   "nearestBridge": {
+    "km": 20.3,
+    "id": "fourth-3",
+    "name": "第四號路第三橋（暫名）"
+   }
+  },
+  {
+   "region": "銀脊山脈",
+   "fork": 2,
+   "id": "w3-extra-bowl",
+   "title": "第八個碗",
+   "grade": 3,
+   "mouth": [
+    472.8,
+    554.1
+   ],
+   "at": [
+    475.7,
+    548.9
+   ],
+   "mouthRoad": "mines",
+   "need": "會下大雪的山上",
+   "action": "搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    480.1,
+    535.5
+   ],
+   "oldNearest": {
+    "km": 4.5,
+    "road": "mines",
+    "roadName": "銀脊大道",
+    "level": "大道",
+    "opens": "一開始",
+    "at": [
+     464.42,
+     544.37
+    ]
+   },
+   "oldFits": true,
+   "oldEvidence": "海拔 1147、乾草坡、坡度 9%、離集水 100 以上的水 7.2 公里（墨水河的無名支流，238 平方公里）、離小溪 7.2 公里（238 平方公里）",
+   "autoMouth": [
+    473.0,
+    554.2
+   ],
+   "autoFits": true,
+   "suggestMouth": [
+    472.8,
+    554.1
+   ],
+   "suggestAt": [
+    475.7,
+    548.9
+   ],
+   "moveKm": 3.5,
+   "suggestNearest": {
+    "km": 1.5,
+    "road": "mines",
+    "roadName": "銀脊大道",
+    "level": "大道",
+    "opens": "一開始",
+    "at": [
+     472.51,
+     553.94
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 954、乾草坡、坡度 5%、離集水 100 以上的水 8.8 公里（墨水河的無名支流，238 平方公里）、離小溪 6.2 公里（20 平方公里）",
+   "nearestBridge": {
+    "km": 8.8,
+    "id": "small-12",
+    "name": "（未取名）"
+   }
+  },
+  {
+   "region": "銀脊山脈",
+   "fork": 3,
+   "id": "w5-shells-on-the-ridge",
+   "title": "三號吊籃",
+   "grade": 5,
+   "mouth": [
+    466.6,
+    515.2
+   ],
+   "at": [
+    470.1,
+    520.1
+   ],
+   "mouthRoad": "pass-west",
+   "need": "山腳，抬頭是雲裡的山頂",
+   "action": "搬",
+   "sure": false,
+   "doubt": "地形對，抬頭看不看得到雲要看畫面。",
+   "oldAt": [
+    463.8,
+    519.2
+   ],
+   "oldNearest": {
+    "km": 0.4,
+    "road": "pass-west",
+    "roadName": "銀脊大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     462.89,
+     517.91
+    ]
+   },
+   "oldFits": false,
+   "oldEvidence": "海拔 986、乾草坡、坡度 3%、離集水 100 以上的水 1.4 公里（墨水河的無名支流，238 平方公里）、離小溪 1.4 公里（238 平方公里）",
+   "autoMouth": [
+    461.7,
+    518.6
+   ],
+   "autoFits": false,
+   "suggestMouth": [
+    466.6,
+    515.2
+   ],
+   "suggestAt": [
+    470.1,
+    520.1
+   ],
+   "moveKm": 1.6,
+   "suggestNearest": {
+    "km": 1.5,
+    "road": "pass-west",
+    "roadName": "銀脊大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     466.66,
+     515.25
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 1052、乾草坡、坡度 6%、離集水 100 以上的水 2.7 公里（墨水河的無名支流，238 平方公里）、離小溪 2.7 公里（238 平方公里）",
+   "nearestBridge": {
+    "km": 3.9,
+    "id": "small-13",
+    "name": "（未取名）"
+   }
+  },
+  {
+   "region": "銀脊山脈",
+   "fork": 4,
+   "id": "w3-red-rope-in-fog",
+   "title": "霧裡的紅繩",
+   "grade": 3,
+   "mouth": [
+    520.6,
+    490.2
+   ],
+   "at": [
+    518.8,
+    484.4
+   ],
+   "mouthRoad": "pass-west",
+   "need": "前面是很深的山谷",
+   "action": "搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    521.4,
+    486.0
+   ],
+   "oldNearest": {
+    "km": 0.9,
+    "road": "pass-west",
+    "roadName": "銀脊大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     522.46,
+     489.64
+    ]
+   },
+   "oldFits": false,
+   "oldEvidence": "海拔 1488、乾草坡、坡度 4%、離集水 100 以上的水 8.6 公里（墨水河的無名支流，108 平方公里）、離小溪 2.4 公里（24 平方公里）",
+   "autoMouth": [
+    520.3,
+    490.2
+   ],
+   "autoFits": true,
+   "suggestMouth": [
+    520.6,
+    490.2
+   ],
+   "suggestAt": [
+    518.8,
+    484.4
+   ],
+   "moveKm": 0.8,
+   "suggestNearest": {
+    "km": 1.5,
+    "road": "pass-west",
+    "roadName": "銀脊大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     520.49,
+     490.21
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 1506、乾草坡、坡度 7%、離集水 100 以上的水 8.1 公里（墨水河的無名支流，108 平方公里）、離小溪 2.6 公里（20 平方公里）",
+   "nearestBridge": {
+    "km": 18.4,
+    "id": "small-13",
+    "name": "（未取名）"
+   }
+  },
+  {
+   "region": "銀脊山脈",
+   "fork": 5,
+   "id": "w5-empty-fold",
+   "title": "沒有羊的羊圈",
+   "grade": 5,
+   "mouth": [
+    587.9,
+    471.5
+   ],
+   "at": [
+    587.1,
+    477.4
+   ],
+   "mouthRoad": "pass-west",
+   "need": "老林子",
+   "action": "不用搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    590.7,
+    479.7
+   ],
+   "oldNearest": {
+    "km": 1.9,
+    "road": "pass-west",
+    "roadName": "銀脊大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     591.9,
+     472.15
+    ]
+   },
+   "oldFits": true,
+   "oldEvidence": "海拔 1281、雲霧林、坡度 4%、離集水 100 以上的水 1.4 公里（王城河的無名支流，309 平方公里）、離小溪 1.4 公里（309 平方公里）",
+   "autoMouth": [
+    582.2,
+    471.3
+   ],
+   "autoFits": false,
+   "suggestMouth": [
+    587.9,
+    471.5
+   ],
+   "suggestAt": [
+    587.1,
+    477.4
+   ],
+   "moveKm": 1.1,
+   "suggestNearest": {
+    "km": 1.5,
+    "road": "pass-west",
+    "roadName": "銀脊大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     588.03,
+     471.54
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 1278、雲霧林、坡度 3%、離集水 100 以上的水 1.0 公里（王城河的無名支流，294 平方公里）、離小溪 1.0 公里（294 平方公里）",
+   "nearestBridge": {
+    "km": 8.4,
+    "id": "north-brook",
+    "name": "（未取名）"
+   }
+  },
+  {
+   "region": "銀脊山脈",
+   "fork": 6,
+   "id": "w5-tracks-going-in",
+   "title": "只進不出的腳印",
+   "grade": 5,
+   "mouth": [
+    641.4,
+    448.9
+   ],
+   "at": [
+    638.4,
+    443.7
+   ],
+   "mouthRoad": "pass-east-2",
+   "need": "雪山上的糧屋",
+   "action": "不用搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    640.2,
+    442.8
+   ],
+   "oldNearest": {
+    "km": 1.5,
+    "road": "pass-east-2",
+    "roadName": "銀脊大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     643.24,
+     447.79
+    ]
+   },
+   "oldFits": true,
+   "oldEvidence": "海拔 1649、乾草坡、坡度 5%、離集水 100 以上的水 7.9 公里（北倉出海谷的無名支流，700 平方公里）、離小溪 4.4 公里（45 平方公里）",
+   "autoMouth": [
+    641.4,
+    448.9
+   ],
+   "autoFits": true,
+   "suggestMouth": [
+    641.4,
+    448.9
+   ],
+   "suggestAt": [
+    638.4,
+    443.7
+   ],
+   "moveKm": 0.5,
+   "suggestNearest": {
+    "km": 1.5,
+    "road": "pass-east-2",
+    "roadName": "銀脊大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     641.53,
+     448.84
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 1623、乾草坡、坡度 6%、離集水 100 以上的水 7.9 公里（王城河的無名支流，101 平方公里）、離小溪 4.0 公里（45 平方公里）",
+   "nearestBridge": {
+    "km": 8.3,
+    "id": "twelfth",
+    "name": "十二彎橋（暫名）"
+   }
+  },
+  {
+   "region": "銀脊山脈",
+   "fork": 7,
+   "id": "w5-both-shorter",
+   "title": "哪條路比較近",
+   "grade": 5,
+   "mouth": [
+    634.5,
+    395.2
+   ],
+   "at": [
+    628.8,
+    399.0
+   ],
+   "mouthRoad": "haul-road-2",
+   "need": "左翻山脊、右沿溪的山裡岔路",
+   "action": "搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    637.5,
+    387.3
+   ],
+   "oldNearest": {
+    "km": 1.5,
+    "road": "haul-road-2",
+    "roadName": "銀脊大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     631.73,
+     388.51
+    ]
+   },
+   "oldFits": false,
+   "oldEvidence": "海拔 1568、乾草坡、坡度 13%、離集水 100 以上的水 3.6 公里（北倉出海谷的無名支流，752 平方公里）、離小溪 2.6 公里（74 平方公里）",
+   "autoMouth": [
+    633.8,
+    395.6
+   ],
+   "autoFits": true,
+   "suggestMouth": [
+    634.5,
+    395.2
+   ],
+   "suggestAt": [
+    628.8,
+    399.0
+   ],
+   "moveKm": 3.6,
+   "suggestNearest": {
+    "km": 1.7,
+    "road": "haul-road-2",
+    "roadName": "銀脊大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     634.64,
+     395.37
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 1322、坡度 4%、離集水 100 以上的水 0.2 公里（748 平方公里）、離小溪 0.2 公里（748 平方公里）（複核重量）",
+   "nearestBridge": {
+    "km": 5.8,
+    "id": "twelfth",
+    "name": "十二彎橋（暫名）"
+   },
+   "checked": "車道後段重畫，路口跟著移到新線上；最近的路原本標成六年級才開的西坡雪路，改標車道"
+  },
+  {
+   "region": "銀脊山脈",
+   "fork": 8,
+   "id": "w3-rain-on-the-other-side",
+   "title": "山那邊在下雨",
+   "grade": 3,
+   "mouth": [
+    616.1,
+    358.6
+   ],
+   "at": [
+    621.5,
+    361.2
+   ],
+   "mouthRoad": "haul-road-2",
+   "need": "山脊，兩邊各一坡",
+   "action": "搬",
+   "sure": false,
+   "doubt": "車道兩邊一上一下，不是真正的山脊線。",
+   "oldAt": [
+    610.5,
+    362.8
+   ],
+   "oldNearest": {
+    "km": 1.0,
+    "road": "haul-road-2",
+    "roadName": "銀脊大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     614.47,
+     362.28
+    ]
+   },
+   "oldFits": false,
+   "oldEvidence": "海拔 1323、乾草坡、坡度 3%、離集水 100 以上的水 2.5 公里（北倉出海谷的無名支流，892 平方公里）、離小溪 1.1 公里（27 平方公里）",
+   "autoMouth": [
+    614.6,
+    361.7
+   ],
+   "autoFits": false,
+   "suggestMouth": [
+    616.1,
+    358.6
+   ],
+   "suggestAt": [
+    621.5,
+    361.2
+   ],
+   "moveKm": 2.8,
+   "suggestNearest": {
+    "km": 0.3,
+    "road": "haul-road-2",
+    "roadName": "銀脊大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     621.59,
+     362.2
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 1426、乾草坡、坡度 10%、離集水 100 以上的水 3.9 公里（北倉出海谷的無名支流，100 平方公里）、離小溪 1.6 公里（25 平方公里）",
+   "nearestBridge": {
+    "km": 6.9,
+    "id": "store-south",
+    "name": "北倉南橋（暫名）"
+   }
+  },
+  {
+   "region": "銀脊山脈",
+   "fork": 9,
+   "id": "w5-three-names-one-peak",
+   "title": "一座山，三個名字",
+   "grade": 5,
+   "mouth": [
+    581.4,
+    329.4
+   ],
+   "at": [
+    585.4,
+    325.0
+   ],
+   "mouthRoad": "tower-hill",
+   "need": "山腳路口，看得到最高的山",
+   "action": "搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    600.5,
+    328.5
+   ],
+   "oldNearest": {
+    "km": 2.9,
+    "road": "haul-road-2",
+    "roadName": "銀脊大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     599.17,
+     339.97
+    ]
+   },
+   "oldFits": true,
+   "oldEvidence": "海拔 1241、乾草坡、坡度 6%、離集水 100 以上的水 2.6 公里（北倉出海谷的無名支流，172 平方公里）、離小溪 2.6 公里（172 平方公里）",
+   "autoMouth": [
+    584.7,
+    334.1
+   ],
+   "autoFits": true,
+   "suggestMouth": [
+    581.4,
+    329.4
+   ],
+   "suggestAt": [
+    585.4,
+    325.0
+   ],
+   "moveKm": 3.9,
+   "suggestNearest": {
+    "km": 1.5,
+    "road": "tower-hill",
+    "roadName": "銀脊大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     581.17,
+     329.22
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 1197、坡度 9%、離集水 100 以上的水 0.8 公里（224 平方公里）、離小溪 0.8 公里（224 平方公里）（複核重量）",
+   "nearestBridge": {
+    "km": 2.0,
+    "id": "small-10",
+    "name": "（未取名）"
+   },
+   "checked": "原建議離北倉鎮只有 0.9 公里，太擠，沿路挪開"
+  },
+  {
+   "region": "低語林",
+   "fork": 0,
+   "id": "w3-roots-at-the-door",
+   "title": "老屋和大樹",
+   "grade": 3,
+   "mouth": [
+    418.9,
+    760.2
+   ],
+   "at": [
+    417.3,
+    766.0
+   ],
+   "mouthRoad": "inn-west-1",
+   "need": "樹林",
+   "action": "搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    415.1,
+    776.5
+   ],
+   "oldNearest": {
+    "km": 4.2,
+    "road": "inn-west-1",
+    "roadName": "低語林大道（第一號、第六號）",
+    "level": "大道",
+    "opens": "一開始",
+    "at": [
+     419.7,
+     760.47
+    ]
+   },
+   "oldFits": true,
+   "oldEvidence": "海拔 195、樹林、坡度 0%、離集水 100 以上的水 0.4 公里（南溪的無名支流，113 平方公里）、離小溪 0.4 公里（113 平方公里）、林地 100%",
+   "autoMouth": [
+    419.4,
+    760.4
+   ],
+   "autoFits": true,
+   "suggestMouth": [
+    418.9,
+    760.2
+   ],
+   "suggestAt": [
+    417.3,
+    766.0
+   ],
+   "moveKm": 2.7,
+   "suggestNearest": {
+    "km": 1.5,
+    "road": "inn-west-1",
+    "roadName": "低語林大道（第一號、第六號）",
+    "level": "大道",
+    "opens": "一開始",
+    "at": [
+     418.95,
+     760.26
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 199、樹林、坡度 0%、離集水 100 以上的水 2.7 公里（南溪的無名支流，104 平方公里）、離小溪 0.6 公里（29 平方公里）、林地 100%",
+   "nearestBridge": {
+    "km": 8.3,
+    "id": "south-inn",
+    "name": "歸店橋"
+   }
+  },
+  {
+   "region": "低語林",
+   "fork": 1,
+   "id": "w3-dots-on-the-window",
+   "title": "點滿白點的窗",
+   "grade": 3,
+   "mouth": [
+    383.5,
+    743.8
+   ],
+   "at": [
+    388.7,
+    740.9
+   ],
+   "mouthRoad": "inn-west-1",
+   "need": "樹林",
+   "action": "不用搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    381.2,
+    737.3
+   ],
+   "oldNearest": {
+    "km": 0.2,
+    "road": "inn-west-1",
+    "roadName": "低語林大道（第一號、第六號）",
+    "level": "大道",
+    "opens": "一開始",
+    "at": [
+     380.46,
+     737.66
+    ]
+   },
+   "oldFits": true,
+   "oldEvidence": "海拔 240、樹林、坡度 0%、離集水 100 以上的水 11.8 公里（南溪的無名支流，100 平方公里）、離小溪 6.4 公里（34 平方公里）、林地 100%",
+   "autoMouth": [
+    383.5,
+    743.8
+   ],
+   "autoFits": true,
+   "suggestMouth": [
+    383.5,
+    743.8
+   ],
+   "suggestAt": [
+    388.7,
+    740.9
+   ],
+   "moveKm": 2.1,
+   "suggestNearest": {
+    "km": 1.5,
+    "road": "inn-west-1",
+    "roadName": "低語林大道（第一號、第六號）",
+    "level": "大道",
+    "opens": "一開始",
+    "at": [
+     383.56,
+     743.84
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 238、樹林、坡度 0%、離集水 100 以上的水 10.0 公里（南溪的無名支流，100 平方公里）、離小溪 5.2 公里（34 平方公里）、林地 100%",
+   "nearestBridge": {
+    "km": 16.9,
+    "id": "paper",
+    "name": "抄紙橋"
+   }
+  },
+  {
+   "region": "低語林",
+   "fork": 2,
+   "id": "w3-sir-log",
+   "title": "木頭爵士",
+   "grade": 3,
+   "mouth": [
+    358.5,
+    710.7
+   ],
+   "at": [
+    353.9,
+    714.6
+   ],
+   "mouthRoad": "inn-west-1",
+   "need": "樹林",
+   "action": "搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    350.8,
+    722.1
+   ],
+   "oldNearest": {
+    "km": 3.3,
+    "road": "inn-west-1",
+    "roadName": "低語林大道（第一號、第六號）",
+    "level": "大道",
+    "opens": "一開始",
+    "at": [
+     360.22,
+     712.61
+    ]
+   },
+   "oldFits": true,
+   "oldEvidence": "海拔 224、樹林、坡度 0%、離集水 100 以上的水 5.5 公里（墨水河，2676 平方公里）、離小溪 1.3 公里（53 平方公里）、林地 100%",
+   "autoMouth": [
+    358.8,
+    711.1
+   ],
+   "autoFits": true,
+   "suggestMouth": [
+    358.5,
+    710.7
+   ],
+   "suggestAt": [
+    353.9,
+    714.6
+   ],
+   "moveKm": 2.0,
+   "suggestNearest": {
+    "km": 1.5,
+    "road": "inn-west-1",
+    "roadName": "低語林大道（第一號、第六號）",
+    "level": "大道",
+    "opens": "一開始",
+    "at": [
+     358.46,
+     710.68
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 229、樹林、坡度 1%、離集水 100 以上的水 5.1 公里（墨水河，2670 平方公里）、離小溪 2.3 公里（20 平方公里）、林地 100%",
+   "nearestBridge": {
+    "km": 6.4,
+    "id": "paper",
+    "name": "抄紙橋"
+   }
+  },
+  {
+   "region": "低語林",
+   "fork": 3,
+   "id": "w5-blue-comes-late",
+   "title": "洛蒂的染坊",
+   "grade": 5,
+   "mouth": [
+    330.1,
+    698.1
+   ],
+   "at": [
+    325.1,
+    694.8
+   ],
+   "mouthRoad": "paper-library",
+   "need": "樹林",
+   "action": "搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    322.0,
+    683.7
+   ],
+   "oldNearest": {
+    "km": 3.6,
+    "road": "paper-library",
+    "roadName": "低語林大道（第一號、第六號）",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     334.66,
+     690.62
+    ]
+   },
+   "oldFits": true,
+   "oldEvidence": "海拔 253、樹林、坡度 1%、離集水 100 以上的水 5.4 公里（墨水河，2648 平方公里）、離小溪 2.2 公里（24 平方公里）、林地 100%",
+   "autoMouth": [
+    330.9,
+    696.9
+   ],
+   "autoFits": true,
+   "suggestMouth": [
+    330.1,
+    698.1
+   ],
+   "suggestAt": [
+    325.1,
+    694.8
+   ],
+   "moveKm": 2.9,
+   "suggestNearest": {
+    "km": 1.5,
+    "road": "paper-library",
+    "roadName": "低語林大道（第一號、第六號）",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     330.13,
+     698.05
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 220、坡度 1%、離集水 100 以上的水 3.5 公里（2662 平方公里）、離小溪 0.1 公里（42 平方公里）（複核重量）",
+   "nearestBridge": {
+    "km": 4.4,
+    "id": "paper",
+    "name": "抄紙橋"
+   },
+   "checked": "原建議離羊皮紙坊 2.0 公里，稍擠，沿路挪開"
+  },
+  {
+   "region": "低語林",
+   "fork": 4,
+   "id": "w5-the-box-that-smells",
+   "title": "不怕蟲的老木箱",
+   "grade": 5,
+   "mouth": [
+    307.5,
+    734.0
+   ],
+   "at": [
+    302.6,
+    730.5
+   ],
+   "mouthRoad": "paper-library",
+   "need": "樹林",
+   "action": "搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    294.7,
+    731.1
+   ],
+   "oldNearest": {
+    "km": 3.1,
+    "road": "paper-library",
+    "roadName": "低語林大道（第一號、第六號）",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     305.03,
+     737.76
+    ]
+   },
+   "oldFits": true,
+   "oldEvidence": "海拔 213、樹林、坡度 3%、離集水 100 以上的水 3.7 公里（墨水河，734 平方公里）、離小溪 3.3 公里（27 平方公里）、林地 100%",
+   "autoMouth": [
+    307.4,
+    734.2
+   ],
+   "autoFits": true,
+   "suggestMouth": [
+    307.5,
+    734.0
+   ],
+   "suggestAt": [
+    302.6,
+    730.5
+   ],
+   "moveKm": 2.0,
+   "suggestNearest": {
+    "km": 1.5,
+    "road": "paper-library",
+    "roadName": "低語林大道（第一號、第六號）",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     307.51,
+     734.05
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 171、樹林、坡度 4%、離集水 100 以上的水 2.4 公里（墨水河，734 平方公里）、離小溪 2.8 公里（69 平方公里）、林地 100%",
+   "nearestBridge": {
+    "km": 5.0,
+    "id": "small-09",
+    "name": "（未取名）"
+   }
+  },
+  {
+   "region": "低語林",
+   "fork": 5,
+   "id": "w3-umbrella-older-than-kings",
+   "title": "長眼睛的樹",
+   "grade": 3,
+   "mouth": [
+    278.7,
+    766.6
+   ],
+   "at": [
+    274.1,
+    762.7
+   ],
+   "mouthRoad": "paper-library",
+   "need": "樹林",
+   "action": "搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    259.9,
+    745.8
+   ],
+   "oldNearest": {
+    "km": 6.8,
+    "road": "paper-library",
+    "roadName": "低語林大道（第一號、第六號）",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     282.76,
+     760.7
+    ]
+   },
+   "oldFits": true,
+   "oldEvidence": "海拔 261、樹林、坡度 1%、離集水 100 以上的水 7.4 公里（墨水河，3665 平方公里）、離小溪 5.1 公里（21 平方公里）、林地 100%",
+   "autoMouth": [
+    278.5,
+    766.8
+   ],
+   "autoFits": true,
+   "suggestMouth": [
+    278.7,
+    766.6
+   ],
+   "suggestAt": [
+    274.1,
+    762.7
+   ],
+   "moveKm": 5.5,
+   "suggestNearest": {
+    "km": 1.5,
+    "road": "paper-library",
+    "roadName": "低語林大道（第一號、第六號）",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     278.65,
+     766.56
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 117、樹林、坡度 5%、離集水 100 以上的水 1.9 公里（墨水河，3665 平方公里）、離小溪 1.6 公里（81 平方公里）、林地 100%",
+   "nearestBridge": {
+    "km": 15.7,
+    "id": "small-09",
+    "name": "（未取名）"
+   }
+  },
+  {
+   "region": "低語林",
+   "fork": 6,
+   "id": "w5-bitten-tea",
+   "title": "被蟲咬過的茶",
+   "grade": 5,
+   "mouth": [
+    242.7,
+    794.9
+   ],
+   "at": [
+    239.4,
+    789.9
+   ],
+   "mouthRoad": "paper-library",
+   "need": "溪邊四畦、坡上六畦",
+   "action": "搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    238.4,
+    785.1
+   ],
+   "oldNearest": {
+    "km": 2.6,
+    "road": "paper-library",
+    "roadName": "低語林大道（第一號、第六號）",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     244.67,
+     793.52
+    ]
+   },
+   "oldFits": false,
+   "oldEvidence": "海拔 262、樹林、坡度 0%、離集水 100 以上的水 6.3 公里（墨水河，263 平方公里）、離小溪 1.8 公里（20 平方公里）、林地 100%",
+   "autoMouth": [
+    244.2,
+    793.9
+   ],
+   "autoFits": false,
+   "suggestMouth": [
+    242.7,
+    794.9
+   ],
+   "suggestAt": [
+    239.4,
+    789.9
+   ],
+   "moveKm": 1.2,
+   "suggestNearest": {
+    "km": 1.5,
+    "road": "paper-library",
+    "roadName": "低語林大道（第一號、第六號）",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     242.69,
+     794.87
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 263、坡度 0%、離集水 100 以上的水 5.5 公里（274 平方公里）、離小溪 1.5 公里（20 平方公里）（複核重量）",
+   "nearestBridge": {
+    "km": 22.5,
+    "id": "rain",
+    "name": "聽雨橋"
+   },
+   "checked": "原建議離封印書庫 1.6 公里，稍擠，沿路挪開"
+  },
+  {
+   "region": "低語林",
+   "fork": 7,
+   "id": "w5-four-coats",
+   "title": "四衣樹的畫像",
+   "grade": 5,
+   "mouth": [
+    205.1,
+    813.3
+   ],
+   "at": [
+    208.4,
+    818.4
+   ],
+   "mouthRoad": "library-tower",
+   "need": "樹林",
+   "action": "不用搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    214.5,
+    814.5
+   ],
+   "oldNearest": {
+    "km": 1.0,
+    "road": "library-tower",
+    "roadName": "低語林大道（第一號、第六號）",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     213.63,
+     810.54
+    ]
+   },
+   "oldFits": true,
+   "oldEvidence": "海拔 201、樹林、坡度 1%、離集水 100 以上的水 6.6 公里（墨水河，4166 平方公里）、離小溪 1.5 公里（47 平方公里）、林地 100%",
+   "autoMouth": [
+    205.4,
+    813.2
+   ],
+   "autoFits": true,
+   "suggestMouth": [
+    205.1,
+    813.3
+   ],
+   "suggestAt": [
+    208.4,
+    818.4
+   ],
+   "moveKm": 1.8,
+   "suggestNearest": {
+    "km": 1.5,
+    "road": "library-tower",
+    "roadName": "低語林大道（第一號、第六號）",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     205.16,
+     813.32
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 188、樹林、坡度 1%、離集水 100 以上的水 6.4 公里（墨水河，4228 平方公里）、離小溪 3.0 公里（47 平方公里）、林地 100%",
+   "nearestBridge": {
+    "km": 12.1,
+    "id": "rain",
+    "name": "聽雨橋"
+   }
+  },
+  {
+   "region": "低語林",
+   "fork": 8,
+   "id": "w3-paper-from-bark",
+   "title": "瑟琳做紙寫信",
+   "grade": 3,
+   "mouth": [
+    168.5,
+    840.4
+   ],
+   "at": [
+    173.8,
+    843.1
+   ],
+   "mouthRoad": "library-tower",
+   "need": "大樹下的院子，溪水可以洗",
+   "action": "搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    186.2,
+    862.3
+   ],
+   "oldNearest": {
+    "km": 5.7,
+    "road": "library-tower",
+    "roadName": "低語林大道（第一號、第六號）",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     164.42,
+     855.51
+    ]
+   },
+   "oldFits": false,
+   "oldEvidence": "海拔 115、樹林、坡度 6%、離集水 100 以上的水 3.0 公里（墨水河，4759 平方公里）、離小溪 1.4 公里（26 平方公里）、林地 100%",
+   "autoMouth": [
+    169.8,
+    838.2
+   ],
+   "autoFits": true,
+   "suggestMouth": [
+    168.5,
+    840.4
+   ],
+   "suggestAt": [
+    173.8,
+    843.1
+   ],
+   "moveKm": 5.7,
+   "suggestNearest": {
+    "km": 1.5,
+    "road": "library-tower",
+    "roadName": "低語林大道（第一號、第六號）",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     168.56,
+     840.3
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 15、樹林、坡度 2%、離集水 100 以上的水 1.0 公里（墨水河，4857 平方公里）、離小溪 1.1 公里（119 平方公里）、離海 14.7 公里、林地 100%",
+   "nearestBridge": {
+    "km": 1.7,
+    "id": "rain",
+    "name": "聽雨橋"
+   }
+  },
+  {
+   "region": "低語林",
+   "fork": 9,
+   "id": "w5-the-little-tower-of-words",
+   "title": "瓦倫撿字紙",
+   "grade": 5,
+   "mouth": [
+    165.0,
+    853.9
+   ],
+   "at": [
+    170.8,
+    855.5
+   ],
+   "mouthRoad": "library-tower",
+   "need": "樹林，剛過一座橋，溪流到海",
+   "action": "搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    154.1,
+    877.5
+   ],
+   "oldNearest": {
+    "km": 0.1,
+    "road": "library-tower",
+    "roadName": "低語林大道（第一號、第六號）",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     153.74,
+     877.39
+    ]
+   },
+   "oldFits": false,
+   "oldEvidence": "海拔 239、樹林、坡度 1%、離集水 100 以上的水 8.7 公里（墨水河，119 平方公里）、離小溪 4.0 公里（23 平方公里）、離海 11.4 公里、林地 100%",
+   "autoMouth": [
+    153.5,
+    878.2
+   ],
+   "autoFits": false,
+   "suggestMouth": [
+    165.0,
+    853.9
+   ],
+   "suggestAt": [
+    170.8,
+    855.5
+   ],
+   "moveKm": 6.9,
+   "suggestNearest": {
+    "km": 1.5,
+    "road": "library-tower",
+    "roadName": "低語林大道（第一號、第六號）",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     164.99,
+     853.69
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 71、坡度 6%、離集水 100 以上的水 1.9 公里（118 平方公里）、離小溪 1.9 公里（118 平方公里）（複核重量）",
+   "nearestBridge": {
+    "km": 3.1,
+    "id": "rain",
+    "name": "聽雨橋"
+   },
+   "checked": "最近的路原本標成五年級才開的湖西路，改標一開始就走得到的書塔段"
+  },
+  {
+   "region": "風切高原",
+   "fork": 0,
+   "id": "w3-hired-the-wind",
+   "title": "雷米找風",
+   "grade": 3,
+   "mouth": [
+    790.5,
+    676.8
+   ],
+   "at": [
+    787.6,
+    671.5
+   ],
+   "mouthRoad": "watch-climb",
+   "need": "沒有人的草坡，風大",
+   "action": "搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    788.3,
+    666.1
+   ],
+   "oldNearest": {
+    "km": 2.6,
+    "road": "watch-climb",
+    "roadName": "風切高原大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     793.74,
+     674.83
+    ]
+   },
+   "oldFits": false,
+   "oldEvidence": "海拔 599、草原、坡度 3%、離集水 100 以上的水 2.6 公里（灰河，114 平方公里）、離小溪 2.4 公里（25 平方公里）",
+   "autoMouth": [
+    788.7,
+    677.7
+   ],
+   "autoFits": true,
+   "suggestMouth": [
+    790.5,
+    676.8
+   ],
+   "suggestAt": [
+    787.6,
+    671.5
+   ],
+   "moveKm": 1.4,
+   "suggestNearest": {
+    "km": 1.5,
+    "road": "watch-climb",
+    "roadName": "風切高原大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     790.41,
+     676.8
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 610、草原、坡度 3%、離集水 100 以上的水 3.1 公里（灰河，132 平方公里）、離小溪 2.8 公里（30 平方公里）",
+   "nearestBridge": {
+    "km": 3.1,
+    "id": "persimmon",
+    "name": "柿風橋"
+   }
+  },
+  {
+   "region": "風切高原",
+   "fork": 1,
+   "id": "w5-no-mason-was-here",
+   "title": "石柱要繳稅",
+   "grade": 5,
+   "mouth": [
+    820.1,
+    648.0
+   ],
+   "at": [
+    824.4,
+    652.1
+   ],
+   "mouthRoad": "watch-climb",
+   "need": "高高的草地",
+   "action": "搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    826.9,
+    663.8
+   ],
+   "oldNearest": {
+    "km": 3.8,
+    "road": "watch-climb",
+    "roadName": "風切高原大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     814.51,
+     654.66
+    ]
+   },
+   "oldFits": true,
+   "oldEvidence": "海拔 901、樹林、坡度 7%、離集水 100 以上的水 0.5 公里（灰河的無名支流，258 平方公里）、離小溪 0.5 公里（258 平方公里）",
+   "autoMouth": [
+    820.1,
+    648.0
+   ],
+   "autoFits": true,
+   "suggestMouth": [
+    820.1,
+    648.0
+   ],
+   "suggestAt": [
+    824.4,
+    652.1
+   ],
+   "moveKm": 3.0,
+   "suggestNearest": {
+    "km": 1.5,
+    "road": "watch-climb",
+    "roadName": "風切高原大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     820.08,
+     648.03
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 997、雲霧林、坡度 7%、離集水 100 以上的水 2.0 公里（灰河的無名支流，257 平方公里）、離小溪 1.7 公里（74 平方公里）",
+   "nearestBridge": {
+    "km": 7.7,
+    "id": "persimmon",
+    "name": "柿風橋"
+   }
+  },
+  {
+   "region": "風切高原",
+   "fork": 2,
+   "id": "w3-walking-pinecone",
+   "title": "會走的松果",
+   "grade": 3,
+   "mouth": [
+    850.3,
+    620.0
+   ],
+   "at": [
+    847.3,
+    614.8
+   ],
+   "mouthRoad": "cloud-road-3",
+   "need": "山坡",
+   "action": "不用搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    849.6,
+    614.5
+   ],
+   "oldNearest": {
+    "km": 1.3,
+    "road": "cloud-road-3",
+    "roadName": "風切高原大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     852.26,
+     618.79
+    ]
+   },
+   "oldFits": true,
+   "oldEvidence": "海拔 1832、高草原、坡度 8%、離集水 100 以上的水 4.3 公里（灰河的無名支流，256 平方公里）、離小溪 2.7 公里（20 平方公里）",
+   "autoMouth": [
+    850.3,
+    620.0
+   ],
+   "autoFits": true,
+   "suggestMouth": [
+    850.3,
+    620.0
+   ],
+   "suggestAt": [
+    847.3,
+    614.8
+   ],
+   "moveKm": 0.6,
+   "suggestNearest": {
+    "km": 1.5,
+    "road": "cloud-road-3",
+    "roadName": "風切高原大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     850.12,
+     620.08
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 1796、高草原、坡度 8%、離集水 100 以上的水 4.6 公里（灰河的無名支流，256 平方公里）、離小溪 2.2 公里（20 平方公里）",
+   "nearestBridge": {
+    "km": 5.0,
+    "id": "small-11",
+    "name": "（未取名）"
+   }
+  },
+  {
+   "region": "風切高原",
+   "fork": 3,
+   "id": "w3-the-lake-that-goes-away",
+   "title": "地圖上的湖",
+   "grade": 3,
+   "mouth": [
+    889.4,
+    599.8
+   ],
+   "at": [
+    889.8,
+    605.8
+   ],
+   "mouthRoad": "pasture-cliff",
+   "need": "會乾掉的湖：平坦的低處",
+   "action": "搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    895.0,
+    607.6
+   ],
+   "oldNearest": {
+    "km": 2.0,
+    "road": "pasture-cliff",
+    "roadName": "風切高原大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     894.87,
+     599.56
+    ]
+   },
+   "oldFits": false,
+   "oldEvidence": "海拔 2157、高草原、坡度 2%、離集水 100 以上的水 6.1 公里（灰河的無名支流，173 平方公里）、離小溪 6.1 公里（173 平方公里）",
+   "autoMouth": [
+    887.2,
+    599.9
+   ],
+   "autoFits": true,
+   "suggestMouth": [
+    889.4,
+    599.8
+   ],
+   "suggestAt": [
+    889.8,
+    605.8
+   ],
+   "moveKm": 1.4,
+   "suggestNearest": {
+    "km": 1.5,
+    "road": "pasture-cliff",
+    "roadName": "風切高原大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     889.5,
+     599.82
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 2142、坡度 1%、離集水 100 以上的水 5.8 公里（173 平方公里）、離小溪 5.8 公里（173 平方公里）（複核重量）",
+   "nearestBridge": {
+    "km": 11.1,
+    "id": "small-11",
+    "name": "（未取名）"
+   },
+   "checked": "原建議離雲上牧場 2.0 公里，稍擠，沿路挪開"
+  },
+  {
+   "region": "風切高原",
+   "fork": 4,
+   "id": "w5-letters-in-the-grass",
+   "title": "草叢裡的暗號",
+   "grade": 5,
+   "mouth": [
+    900.0,
+    599.8
+   ],
+   "at": [
+    900.5,
+    593.8
+   ],
+   "mouthRoad": "pasture-cliff",
+   "need": "山坡草叢",
+   "action": "搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    928.7,
+    592.7
+   ],
+   "oldNearest": {
+    "km": 2.0,
+    "road": "pasture-cliff",
+    "roadName": "風切高原大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     929.55,
+     600.67
+    ]
+   },
+   "oldFits": false,
+   "oldEvidence": "海拔 2205、高草原、坡度 1%、離集水 100 以上的水 6.5 公里（風切河的無名支流，101 平方公里）、離小溪 5.6 公里（22 平方公里）",
+   "autoMouth": [
+    927.4,
+    600.9
+   ],
+   "autoFits": false,
+   "suggestMouth": [
+    900.0,
+    599.8
+   ],
+   "suggestAt": [
+    900.5,
+    593.8
+   ],
+   "moveKm": 7.1,
+   "suggestNearest": {
+    "km": 1.5,
+    "road": "pasture-cliff",
+    "roadName": "風切高原大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     900.02,
+     599.78
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 2189、高草原、坡度 2%、離集水 100 以上的水 7.2 公里（風切河，901 平方公里）、離小溪 7.6 公里（20 平方公里）",
+   "nearestBridge": {
+    "km": 15.1,
+    "id": "small-11",
+    "name": "（未取名）"
+   }
+  },
+  {
+   "region": "風切高原",
+   "fork": 5,
+   "id": "w5-people-who-lean",
+   "title": "斜著走的人",
+   "grade": 5,
+   "mouth": [
+    910.0,
+    600.4
+   ],
+   "at": [
+    909.8,
+    606.4
+   ],
+   "mouthRoad": "pasture-cliff",
+   "need": "東北邊有一道土坡的村子",
+   "action": "搬",
+   "sure": false,
+   "doubt": "複核量過：村子東北邊只比村口高 2 公尺，這一帶大道旁都是平的。故事只要一道「羊打個呵欠就翻過去」的矮土坡，在東北邊補畫即可。",
+   "oldAt": [
+    968.6,
+    611.3
+   ],
+   "oldNearest": {
+    "km": 4.7,
+    "road": "pasture-cliff",
+    "roadName": "風切高原大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     961.98,
+     593.88
+    ]
+   },
+   "oldFits": false,
+   "oldEvidence": "海拔 2215、高草原、坡度 1%、離集水 100 以上的水 9.7 公里（直接入海的無名溪，101 平方公里）、離小溪 3.5 公里（22 平方公里）",
+   "autoMouth": [
+    966.4,
+    592.2
+   ],
+   "autoFits": false,
+   "suggestMouth": [
+    910.0,
+    600.4
+   ],
+   "suggestAt": [
+    909.8,
+    606.4
+   ],
+   "moveKm": 14.8,
+   "suggestNearest": {
+    "km": 1.5,
+    "road": "pasture-cliff",
+    "roadName": "風切高原大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     909.93,
+     600.4
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 2229、高草原、坡度 1%、離集水 100 以上的水 7.5 公里（灰河的無名支流，144 平方公里）、離小溪 6.9 公里（49 平方公里）",
+   "nearestBridge": {
+    "km": 15.3,
+    "id": "small-11",
+    "name": "（未取名）"
+   },
+   "checked": "位置可以，土坡要補畫"
+  },
+  {
+   "region": "風切高原",
+   "fork": 6,
+   "id": "w3-left-by-the-ice",
+   "title": "溪邊的小房客",
+   "grade": 3,
+   "mouth": [
+    979.5,
+    591.0
+   ],
+   "at": [
+    977.8,
+    596.7
+   ],
+   "mouthRoad": "pasture-cliff",
+   "need": "山上很冰的小溪",
+   "action": "搬",
+   "sure": false,
+   "doubt": "搬到金針坡和雷痕崖中間的小溪邊，離舊位置 7 公里。",
+   "oldAt": [
+    1006.9,
+    604.0
+   ],
+   "oldNearest": {
+    "km": 3.7,
+    "road": "pasture-cliff",
+    "roadName": "風切高原大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     1008.48,
+     589.48
+    ]
+   },
+   "oldFits": false,
+   "oldEvidence": "海拔 2204、高草原、坡度 2%、離集水 100 以上的水 4.6 公里（直接入海的無名溪，101 平方公里）、離小溪 4.5 公里（20 平方公里）",
+   "autoMouth": [
+    1005.0,
+    589.3
+   ],
+   "autoFits": false,
+   "suggestMouth": [
+    979.5,
+    591.0
+   ],
+   "suggestAt": [
+    977.8,
+    596.7
+   ],
+   "moveKm": 7.5,
+   "suggestNearest": {
+    "km": 1.5,
+    "road": "pasture-cliff",
+    "roadName": "風切高原大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     979.67,
+     591.06
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 2215、高草原、坡度 0%、離集水 100 以上的水 9.1 公里（風切河的無名支流，100 平方公里）、離小溪 1.0 公里（38 平方公里）",
+   "nearestBridge": {
+    "km": 20.0,
+    "id": "gale-03",
+    "name": "（未取名）"
+   }
+  },
+  {
+   "region": "風切高原",
+   "fork": 7,
+   "id": "w5-borrowed-road",
+   "title": "借路鷹",
+   "grade": 5,
+   "mouth": [
+    1018.5,
+    532.4
+   ],
+   "at": [
+    1024.5,
+    532.9
+   ],
+   "mouthRoad": "cliff-star-2",
+   "need": "長滿芒草的山脊",
+   "action": "搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    1027.4,
+    533.0
+   ],
+   "oldNearest": {
+    "km": 2.2,
+    "road": "cliff-star-2",
+    "roadName": "風切高原大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     1018.52,
+     532.22
+    ]
+   },
+   "oldFits": true,
+   "oldEvidence": "海拔 2293、高草原、坡度 1%、離集水 100 以上的水 10.6 公里（風切河，100 平方公里）、離小溪 7.0 公里（25 平方公里）、離海 6.3 公里",
+   "autoMouth": [
+    1016.4,
+    553.2
+   ],
+   "autoFits": false,
+   "suggestMouth": [
+    1018.5,
+    532.4
+   ],
+   "suggestAt": [
+    1024.5,
+    532.9
+   ],
+   "moveKm": 0.7,
+   "suggestNearest": {
+    "km": 1.5,
+    "road": "cliff-star-2",
+    "roadName": "風切高原大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     1018.51,
+     532.37
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 2296、坡度 1%、6 公里內沒有集水 100 以上的水、離小溪 6.5 公里（26 平方公里）、離海 6.8 公里（複核重量）",
+   "nearestBridge": {
+    "km": 17.6,
+    "id": "gale-03",
+    "name": "（未取名）"
+   },
+   "checked": "原建議和白紋峽小站疊在一起（0.3 公里），改回離舊位置最近的山脊"
+  },
+  {
+   "region": "風切高原",
+   "fork": 8,
+   "id": "w5-a-word-to-stop-the-wind",
+   "title": "埡口的鎮風石",
+   "grade": 5,
+   "mouth": [
+    1018.3,
+    503.5
+   ],
+   "at": [
+    1024.2,
+    502.5
+   ],
+   "mouthRoad": "cliff-star-2",
+   "need": "埡口、崖邊",
+   "action": "不用搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    1023.0,
+    496.0
+   ],
+   "oldNearest": {
+    "km": 1.7,
+    "road": "cliff-star-2",
+    "roadName": "風切高原大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     1016.81,
+     498.83
+    ]
+   },
+   "oldFits": true,
+   "oldEvidence": "海拔 2320、高草原、坡度 4%、離集水 100 以上的水 9.5 公里（風切河，100 平方公里）、離小溪 3.4 公里（31 平方公里）、離海 8.7 公里",
+   "autoMouth": [
+    1018.4,
+    504.3
+   ],
+   "autoFits": true,
+   "suggestMouth": [
+    1018.3,
+    503.5
+   ],
+   "suggestAt": [
+    1024.2,
+    502.5
+   ],
+   "moveKm": 1.7,
+   "suggestNearest": {
+    "km": 1.5,
+    "road": "cliff-star-2",
+    "roadName": "風切高原大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     1018.27,
+     503.53
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 2282、高草原、坡度 2%、離集水 100 以上的水 9.1 公里（風切河，100 平方公里）、離小溪 3.0 公里（31 平方公里）、離海 7.7 公里",
+   "nearestBridge": {
+    "km": 13.9,
+    "id": "small-08",
+    "name": "（未取名）"
+   }
+  },
+  {
+   "region": "風切高原",
+   "fork": 9,
+   "id": "w3-two-honest-bells",
+   "title": "法比安賣新鈴",
+   "grade": 3,
+   "mouth": [
+    1011.3,
+    458.6
+   ],
+   "at": [
+    1005.4,
+    457.7
+   ],
+   "mouthRoad": "cliff-star-2",
+   "need": "山裡的下坡路",
+   "action": "不用搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    1007.6,
+    465.6
+   ],
+   "oldNearest": {
+    "km": 0.5,
+    "road": "cliff-star-2",
+    "roadName": "風切高原大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     1009.68,
+     466.05
+    ]
+   },
+   "oldFits": true,
+   "oldEvidence": "海拔 2327、高草原、坡度 2%、離集水 100 以上的水 3.4 公里（直接入海的無名溪，282 平方公里）、離小溪 2.8 公里（20 平方公里）、離海 14.0 公里",
+   "autoMouth": [
+    1011.5,
+    457.1
+   ],
+   "autoFits": true,
+   "suggestMouth": [
+    1011.3,
+    458.6
+   ],
+   "suggestAt": [
+    1005.4,
+    457.7
+   ],
+   "moveKm": 2.1,
+   "suggestNearest": {
+    "km": 1.5,
+    "road": "cliff-star-2",
+    "roadName": "風切高原大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     1011.27,
+     458.79
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 2276、高草原、坡度 2%、離集水 100 以上的水 1.4 公里（直接入海的無名溪，282 平方公里）、離小溪 1.1 公里（20 平方公里）",
+   "nearestBridge": {
+    "km": 2.5,
+    "id": "small-08",
+    "name": "（未取名）"
+   }
+  },
+  {
+   "region": "舊河原",
+   "fork": 0,
+   "id": "w3-river-that-carries",
+   "title": "河水變灰了",
+   "grade": 3,
+   "mouth": [
+    820.0,
+    852.5
+   ],
+   "at": [
+    816.3,
+    857.2
+   ],
+   "mouthRoad": "post-ferry",
+   "need": "灰色的河，上游，坡",
+   "action": "不用搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    813.4,
+    861.5
+   ],
+   "oldNearest": {
+    "km": 2.8,
+    "road": "post-ferry",
+    "roadName": "舊河原大道",
+    "level": "大道",
+    "opens": "一開始",
+    "at": [
+     820.24,
+     852.69
+    ]
+   },
+   "oldFits": true,
+   "oldEvidence": "海拔 155、草原、坡度 2%、離集水 100 以上的水 0.7 公里（灰河的無名支流，1204 平方公里）、離小溪 1.3 公里（51 平方公里）",
+   "autoMouth": [
+    820.0,
+    852.5
+   ],
+   "autoFits": true,
+   "suggestMouth": [
+    820.0,
+    852.5
+   ],
+   "suggestAt": [
+    816.3,
+    857.2
+   ],
+   "moveKm": 1.3,
+   "suggestNearest": {
+    "km": 1.5,
+    "road": "post-ferry",
+    "roadName": "舊河原大道",
+    "level": "大道",
+    "opens": "一開始",
+    "at": [
+     819.97,
+     852.48
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 148、草原、坡度 0%、離集水 100 以上的水 0.5 公里（灰河的無名支流，1208 平方公里）、離小溪 1.1 公里（51 平方公里）",
+   "nearestBridge": {
+    "km": 6.5,
+    "id": "banyan",
+    "name": "榕蔭橋（暫名）"
+   }
+  },
+  {
+   "region": "舊河原",
+   "fork": 1,
+   "id": "w3-village-with-two-stories",
+   "title": "古洛村的名字",
+   "grade": 3,
+   "mouth": [
+    837.6,
+    872.6
+   ],
+   "at": [
+    831.7,
+    873.9
+   ],
+   "mouthRoad": "post-ferry",
+   "need": "路旁就好",
+   "action": "不用搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    837.3,
+    880.4
+   ],
+   "oldNearest": {
+    "km": 0.8,
+    "road": "post-ferry",
+    "roadName": "舊河原大道",
+    "level": "大道",
+    "opens": "一開始",
+    "at": [
+     839.92,
+     878.48
+    ]
+   },
+   "oldFits": true,
+   "oldEvidence": "海拔 140、草原、坡度 0%、離集水 100 以上的水 1.9 公里（灰河的無名支流，1293 平方公里）、離小溪 2.5 公里（21 平方公里）",
+   "autoMouth": [
+    843.9,
+    884.0
+   ],
+   "autoFits": true,
+   "suggestMouth": [
+    837.6,
+    872.6
+   ],
+   "suggestAt": [
+    831.7,
+    873.9
+   ],
+   "moveKm": 2.1,
+   "suggestNearest": {
+    "km": 1.5,
+    "road": "post-ferry",
+    "roadName": "舊河原大道",
+    "level": "大道",
+    "opens": "一開始",
+    "at": [
+     837.55,
+     872.58
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 145、草原、坡度 0%、離集水 100 以上的水 0.9 公里（灰河的無名支流，1289 平方公里）、離小溪 4.7 公里（21 平方公里）",
+   "nearestBridge": {
+    "km": 1.5,
+    "id": "banyan",
+    "name": "榕蔭橋（暫名）"
+   }
+  },
+  {
+   "region": "舊河原",
+   "fork": 2,
+   "id": "w3-last-on-the-ferry",
+   "title": "渡船只剩一個位子",
+   "grade": 3,
+   "mouth": [
+    842.1,
+    881.4
+   ],
+   "at": [
+    846.9,
+    877.8
+   ],
+   "mouthRoad": "post-ferry",
+   "need": "渡口，兩岸都有碼頭的大河",
+   "action": "搬",
+   "sure": false,
+   "doubt": "放在集水 1,304 平方公里的灰河支流旁，河只寬約 29 公尺；故事裡渡一趟要二十分鐘。灰河寬 49 公尺，在舊渡口西岸 (861,946)，但那樣會和下一個麥田的先後對調。",
+   "oldAt": [
+    850.4,
+    930.5
+   ],
+   "oldNearest": {
+    "km": 0.7,
+    "road": "post-ferry",
+    "roadName": "舊河原大道",
+    "level": "大道",
+    "opens": "一開始",
+    "at": [
+     852.84,
+     929.49
+    ]
+   },
+   "oldFits": false,
+   "oldEvidence": "海拔 165、草原、坡度 2%、離集水 100 以上的水 4.0 公里（灰河，3163 平方公里）、離小溪 6.1 公里（144 平方公里）",
+   "autoMouth": [
+    851.3,
+    923.1
+   ],
+   "autoFits": false,
+   "suggestMouth": [
+    842.1,
+    881.4
+   ],
+   "suggestAt": [
+    846.9,
+    877.8
+   ],
+   "moveKm": 13.2,
+   "suggestNearest": {
+    "km": 1.5,
+    "road": "post-ferry",
+    "roadName": "舊河原大道",
+    "level": "大道",
+    "opens": "一開始",
+    "at": [
+     842.04,
+     881.37
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 131、草原、坡度 1%、離集水 100 以上的水 0.8 公里（灰河的無名支流，1304 平方公里）、離小溪 2.5 公里（23 平方公里）",
+   "nearestBridge": {
+    "km": 2.7,
+    "id": "banyan",
+    "name": "榕蔭橋（暫名）"
+   },
+   "checked": "順序對，河偏小，要主人選"
+  },
+  {
+   "region": "舊河原",
+   "fork": 3,
+   "id": "w5-the-sea-moved-out",
+   "title": "麥田裡的碼頭",
+   "grade": 5,
+   "mouth": [
+    646.8,
+    1100.4
+   ],
+   "at": [
+    640,
+    1090
+   ],
+   "mouthRoad": "dry-road-1",
+   "need": "大片麥田，附近沒有河也沒有海",
+   "action": "搬",
+   "sure": true,
+   "doubt": "照主人定的位置，支路比別的路口長一倍",
+   "oldAt": [
+    877.2,
+    961.2
+   ],
+   "oldNearest": {
+    "km": 2.3,
+    "road": "ferry-pass-1",
+    "roadName": "舊河原大道",
+    "level": "大道",
+    "opens": "一開始",
+    "at": [
+     868.0,
+     961.2
+    ]
+   },
+   "oldFits": false,
+   "oldEvidence": "海拔 87、淤土、坡度 3%、離集水 100 以上的水 1.2 公里（灰河的無名支流，122 平方公里）、離小溪 1.2 公里（122 平方公里）",
+   "autoMouth": [
+    868.0,
+    957.3
+   ],
+   "autoFits": false,
+   "suggestMouth": [
+    646.8,
+    1100.4
+   ],
+   "suggestAt": [
+    640,
+    1090
+   ],
+   "moveKm": 10.9,
+   "suggestNearest": {
+    "km": 3.1,
+    "road": "dry-road-1",
+    "roadName": "乾河路",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     646.8,
+     1100.4
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 172、草原、坡度 0%、離集水 100 以上的水 5.0 公里（灰河，3163 平方公里）、離小溪 6.9 公里（144 平方公里）",
+   "nearestBridge": {
+    "km": 8.2,
+    "id": "bay-mouth",
+    "name": "河口長橋（暫名）"
+   },
+   "owner": "主人 2026-12-28 定：往北移到 (640,1090)，離海 8.55 公里；原建議 (846.6,930.1) 作廢",
+   "side": "從乾河路前段的麥田口走田裡進去，三公里"
+  },
+  {
+   "region": "舊河原",
+   "fork": 4,
+   "id": "w3-broken-tiles-white-salt",
+   "title": "尤娜專收破碗",
+   "grade": 3,
+   "mouth": [
+    697.6,
+    1146.1
+   ],
+   "at": [
+    700.0,
+    1145.0
+   ],
+   "mouthRoad": "shore-1",
+   "need": "晒鹽的池子",
+   "action": "搬",
+   "sure": false,
+   "doubt": "沿大道找不到靠海的地方。建議搬離大道，放在三燈灣東岸 (700,1145)，旁邊是河口到東岸碼頭的路，離海 1 公里；引擎要讓這一個路口不照公式排。",
+   "oldAt": [
+    866.7,
+    990.6
+   ],
+   "oldNearest": {
+    "km": 1.5,
+    "road": "ferry-pass-2",
+    "roadName": "舊河原大道",
+    "level": "大道",
+    "opens": "一開始",
+    "at": [
+     872.25,
+     988.76
+    ]
+   },
+   "oldFits": false,
+   "oldEvidence": "海拔 75、草原、坡度 2%、離集水 100 以上的水 1.2 公里（灰河，3229 平方公里）、離小溪 1.4 公里（25 平方公里）",
+   "autoMouth": [
+    874.4,
+    995.1
+   ],
+   "autoFits": false,
+   "suggestMouth": [
+    697.6,
+    1146.1
+   ],
+   "suggestAt": [
+    700.0,
+    1145.0
+   ],
+   "moveKm": 56.8,
+   "suggestNearest": {
+    "km": 0.7,
+    "road": "shore-1",
+    "roadName": "東海岸路",
+    "level": "小徑",
+    "opens": "一開始只到騎士校場",
+    "at": [
+     697.58,
+     1146.07
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 1、海岸、坡度 0%、離集水 100 以上的水 15.4 公里（直接入海的無名溪，215 平方公里）、離小溪 0.4 公里（20 平方公里）、離海 1.1 公里",
+   "nearestBridge": {
+    "km": 17.6,
+    "id": "small-14",
+    "name": "（未取名）"
+   }
+  },
+  {
+   "region": "舊河原",
+   "fork": 5,
+   "id": "w5-after-the-big-wind",
+   "title": "奧拉不敲鐘",
+   "grade": 5,
+   "mouth": [
+    881.3,
+    1033.0
+   ],
+   "at": [
+    875.5,
+    1031.5
+   ],
+   "mouthRoad": "pass-bridge",
+   "need": "河邊堤岸、河灘",
+   "action": "搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    865.2,
+    1040.5
+   ],
+   "oldNearest": {
+    "km": 3.8,
+    "road": "pass-bridge",
+    "roadName": "舊河原大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     880.45,
+     1041.1
+    ]
+   },
+   "oldFits": false,
+   "oldEvidence": "海拔 80、草原、坡度 0%、離集水 100 以上的水 4.0 公里（灰河，3320 平方公里）、離小溪 3.9 公里（20 平方公里）",
+   "autoMouth": [
+    881.3,
+    1033.0
+   ],
+   "autoFits": true,
+   "suggestMouth": [
+    881.3,
+    1033.0
+   ],
+   "suggestAt": [
+    875.5,
+    1031.5
+   ],
+   "moveKm": 3.4,
+   "suggestNearest": {
+    "km": 1.5,
+    "road": "pass-bridge",
+    "roadName": "舊河原大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     881.32,
+     1032.93
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 48、溪岸、坡度 0%、離集水 100 以上的水 0.6 公里（灰河，3320 平方公里）、離小溪 0.6 公里（20 平方公里）",
+   "nearestBridge": {
+    "km": 1.5,
+    "id": "bell",
+    "name": "繫鐘橋"
+   }
+  },
+  {
+   "region": "舊河原",
+   "fork": 6,
+   "id": "w3-well-that-bites",
+   "title": "地窖裡的龍",
+   "grade": 3,
+   "mouth": [
+    879.3,
+    1052.4
+   ],
+   "at": [
+    873.5,
+    1051.2
+   ],
+   "mouthRoad": "pass-bridge",
+   "need": "山坡上的冷泉井",
+   "action": "搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    871.2,
+    1064.8
+   ],
+   "oldNearest": {
+    "km": 1.3,
+    "road": "pass-bridge",
+    "roadName": "舊河原大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     876.42,
+     1065.5
+    ]
+   },
+   "oldFits": false,
+   "oldEvidence": "海拔 46、草原、坡度 1%、離集水 100 以上的水 6.4 公里（灰河，3642 平方公里）、離小溪 3.2 公里（20 平方公里）",
+   "autoMouth": [
+    884.7,
+    1069.5
+   ],
+   "autoFits": false,
+   "suggestMouth": [
+    879.3,
+    1052.4
+   ],
+   "suggestAt": [
+    873.5,
+    1051.2
+   ],
+   "moveKm": 3.4,
+   "suggestNearest": {
+    "km": 1.5,
+    "road": "pass-bridge",
+    "roadName": "舊河原大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     879.32,
+     1052.45
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 69、坡度 1%、離集水 100 以上的水 4.8 公里（3372 平方公里）、離小溪 4.6 公里（25 平方公里）（複核重量）",
+   "nearestBridge": {
+    "km": 5.1,
+    "id": "bell",
+    "name": "繫鐘橋"
+   },
+   "checked": "東橋北邊的大路移回故道西邊，路口跟著移"
+  },
+  {
+   "region": "舊河原",
+   "fork": 7,
+   "id": "w5-no-name-on-the-stone",
+   "title": "四個村子搶恩人",
+   "grade": 5,
+   "mouth": [
+    913.9,
+    1121.6
+   ],
+   "at": [
+    919.9,
+    1121.2
+   ],
+   "mouthRoad": "bridge-mill",
+   "need": "老石橋、水圳、四村的田",
+   "action": "搬",
+   "sure": false,
+   "doubt": "老石橋和水圳要補畫，附近只有小溪。",
+   "oldAt": [
+    918.0,
+    1142.8
+   ],
+   "oldNearest": {
+    "km": 2.8,
+    "road": "long-bend",
+    "roadName": "舊河原大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     920.74,
+     1131.92
+    ]
+   },
+   "oldFits": false,
+   "oldEvidence": "海拔 54、草原、坡度 1%、離集水 100 以上的水 6.6 公里（直接入海的無名溪，114 平方公里）、離小溪 6.3 公里（75 平方公里）",
+   "autoMouth": [
+    914.1,
+    1130.0
+   ],
+   "autoFits": false,
+   "suggestMouth": [
+    913.9,
+    1121.6
+   ],
+   "suggestAt": [
+    919.9,
+    1121.2
+   ],
+   "moveKm": 5.4,
+   "suggestNearest": {
+    "km": 1.5,
+    "road": "bridge-mill",
+    "roadName": "舊河原大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     913.91,
+     1121.53
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 32、坡度 0%、離集水 100 以上的水 2.9 公里（114 平方公里）、離小溪 1.0 公里（22 平方公里）（複核重量）",
+   "nearestBridge": {
+    "km": 18.6,
+    "id": "reed-isle",
+    "name": "蘆洲橋（暫名）"
+   },
+   "checked": "原建議離牛磨糖坊 2.1 公里，稍擠，沿路挪開"
+  },
+  {
+   "region": "舊河原",
+   "fork": 8,
+   "id": "w5-numbered-villages",
+   "title": "編了號的村子",
+   "grade": 5,
+   "mouth": [
+    996.8,
+    1151.2
+   ],
+   "at": [
+    991.1,
+    1149.1
+   ],
+   "mouthRoad": "long-bend",
+   "need": "一條河，兩岸各一村",
+   "action": "搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    999.5,
+    1138.7
+   ],
+   "oldNearest": {
+    "km": 0.2,
+    "road": "long-bend",
+    "roadName": "舊河原大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     1000.26,
+     1138.5
+    ]
+   },
+   "oldFits": false,
+   "oldEvidence": "海拔 33、草原、坡度 0%、離集水 100 以上的水 4.1 公里（直接入海的無名溪，529 平方公里）、離小溪 1.3 公里（20 平方公里）",
+   "autoMouth": [
+    994.8,
+    1132.1
+   ],
+   "autoFits": false,
+   "suggestMouth": [
+    996.8,
+    1151.2
+   ],
+   "suggestAt": [
+    991.1,
+    1149.1
+   ],
+   "moveKm": 3.3,
+   "suggestNearest": {
+    "km": 1.5,
+    "road": "long-bend",
+    "roadName": "舊河原大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     996.83,
+     1151.08
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 23、草原、坡度 0%、離集水 100 以上的水 0.8 公里（直接入海的無名溪，529 平方公里）、離小溪 1.2 公里（25 平方公里）",
+   "nearestBridge": {
+    "km": 2.0,
+    "id": "long-bend",
+    "name": "東彎橋（暫名）"
+   }
+  },
+  {
+   "region": "舊河原",
+   "fork": 9,
+   "id": "w5-whose-fault-was-the-bridge",
+   "title": "都怪那座橋",
+   "grade": 5,
+   "mouth": [
+    994.4,
+    1161.5
+   ],
+   "at": [
+    1000.4,
+    1162.4
+   ],
+   "mouthRoad": "long-bend",
+   "need": "河，上游有新橋，路口",
+   "action": "搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    991.5,
+    1164.5
+   ],
+   "oldNearest": {
+    "km": 0.6,
+    "road": "long-bend",
+    "roadName": "舊河原大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     993.69,
+     1165.06
+    ]
+   },
+   "oldFits": true,
+   "oldEvidence": "海拔 21、草原、坡度 0%、離集水 100 以上的水 0.0 公里（直接入海的無名溪，134 平方公里）、離小溪 0.0 公里（134 平方公里）",
+   "autoMouth": [
+    957.9,
+    1193.6
+   ],
+   "autoFits": false,
+   "suggestMouth": [
+    994.4,
+    1161.5
+   ],
+   "suggestAt": [
+    1000.4,
+    1162.4
+   ],
+   "moveKm": 2.3,
+   "suggestNearest": {
+    "km": 1.5,
+    "road": "long-bend",
+    "roadName": "舊河原大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     994.43,
+     1161.49
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 21、坡度 0%、離集水 100 以上的水 0.2 公里（151 平方公里）、離小溪 0.2 公里（151 平方公里）（複核重量）",
+   "nearestBridge": {
+    "km": 2.0,
+    "id": "long-bend",
+    "name": "東彎橋（暫名）"
+   },
+   "checked": "故事是渡船夫告上游的新木橋，原建議離能划渡船的河 5 公里；改到東彎橋下游的河邊"
+  },
+  {
+   "region": "三燈灣",
+   "fork": 0,
+   "id": "w3-a-rope-please",
+   "title": "幫安格斯修船",
+   "grade": 3,
+   "mouth": [
+    578.2,
+    1137.5
+   ],
+   "at": [
+    578.2,
+    1139.1
+   ],
+   "mouthRoad": "west-coast-1",
+   "need": "海邊，離海 1 公里以內",
+   "action": "搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    555.5,
+    1106.1
+   ],
+   "oldNearest": {
+    "km": 8.0,
+    "road": "west-coast-1",
+    "roadName": "三燈灣海岸路",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     587.2,
+     1111.25
+    ]
+   },
+   "oldFits": false,
+   "oldEvidence": "海拔 69、草原、坡度 1%、離集水 100 以上的水 5.4 公里（直接入海的無名溪，110 平方公里）、離小溪 5.2 公里（48 平方公里）、離海 8.6 公里",
+   "autoMouth": [
+    576.5,
+    1137.5
+   ],
+   "autoFits": true,
+   "suggestMouth": [
+    578.2,
+    1137.5
+   ],
+   "suggestAt": [
+    578.2,
+    1139.1
+   ],
+   "moveKm": 10.0,
+   "suggestNearest": {
+    "km": 0.4,
+    "road": "west-coast-1",
+    "roadName": "三燈灣海岸路",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     578.18,
+     1137.5
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 0、坡度 0%、6 公里內沒有集水 100 以上的水、6 公里內沒有小溪、離海 0.2 公里（複核重量）",
+   "nearestBridge": {
+    "km": 8.5,
+    "id": "harbor-east",
+    "name": "港東橋（暫名）"
+   },
+   "checked": "原建議的支路盡頭在海裡，縮回沙灘上"
+  },
+  {
+   "region": "三燈灣",
+   "fork": 1,
+   "id": "w5-heart-shaped-wall",
+   "title": "維克補石牆",
+   "grade": 5,
+   "mouth": [
+    538.3,
+    1170.2
+   ],
+   "at": [
+    540.1,
+    1172.0
+   ],
+   "mouthRoad": "west-coast-1",
+   "need": "海邊，離海 1 公里以內",
+   "action": "搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    522.3,
+    1153.2
+   ],
+   "oldNearest": {
+    "km": 5.8,
+    "road": "west-coast-1",
+    "roadName": "三燈灣海岸路",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     538.78,
+     1169.73
+    ]
+   },
+   "oldFits": false,
+   "oldEvidence": "海拔 89、草原、坡度 0%、離集水 100 以上的水 15.5 公里（直接入海的無名溪，112 平方公里）、離小溪 5.5 公里（28 平方公里）、離海 6.5 公里",
+   "autoMouth": [
+    539.3,
+    1169.2
+   ],
+   "autoFits": true,
+   "suggestMouth": [
+    538.3,
+    1170.2
+   ],
+   "suggestAt": [
+    540.1,
+    1172.0
+   ],
+   "moveKm": 6.5,
+   "suggestNearest": {
+    "km": 0.6,
+    "road": "west-coast-1",
+    "roadName": "三燈灣海岸路",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     538.3,
+     1170.2
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 0、沙丘、坡度 0%、離集水 100 以上的水 16.4 公里（直接入海的無名溪，756 平方公里）、離小溪 10.8 公里（28 平方公里）、離海 0.1 公里",
+   "nearestBridge": {
+    "km": 16.4,
+    "id": "oyster",
+    "name": "蚵棚橋（暫名）"
+   }
+  },
+  {
+   "region": "三燈灣",
+   "fork": 2,
+   "id": "w3-three-bowls",
+   "title": "艾德娜阿嬤的三個碗",
+   "grade": 3,
+   "mouth": [
+    493.8,
+    1201.0
+   ],
+   "at": [
+    494.9,
+    1203.3
+   ],
+   "mouthRoad": "west-coast-1",
+   "need": "海邊，離海 1 公里以內",
+   "action": "搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    479.1,
+    1169.8
+   ],
+   "oldNearest": {
+    "km": 7.7,
+    "road": "west-coast-1",
+    "roadName": "三燈灣海岸路",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     502.26,
+     1189.84
+    ]
+   },
+   "oldFits": false,
+   "oldEvidence": "海拔 45、草原、坡度 1%、離集水 100 以上的水 4.1 公里（直接入海的無名溪，112 平方公里）、離小溪 0.2 公里（22 平方公里）、離海 8.1 公里",
+   "autoMouth": [
+    493.6,
+    1201.2
+   ],
+   "autoFits": true,
+   "suggestMouth": [
+    493.8,
+    1201.0
+   ],
+   "suggestAt": [
+    494.9,
+    1203.3
+   ],
+   "moveKm": 9.3,
+   "suggestNearest": {
+    "km": 0.6,
+    "road": "west-coast-1",
+    "roadName": "三燈灣海岸路",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     493.77,
+     1201.07
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 0、沙丘、坡度 0%、離集水 100 以上的水 2.7 公里（直接入海的無名溪，756 平方公里）、離小溪 2.4 公里（32 平方公里）、離海 0.1 公里",
+   "nearestBridge": {
+    "km": 2.8,
+    "id": "oyster",
+    "name": "蚵棚橋（暫名）"
+   }
+  },
+  {
+   "region": "三燈灣",
+   "fork": 3,
+   "id": "w3-house-to-let",
+   "title": "空屋出租",
+   "grade": 3,
+   "mouth": [
+    465.3,
+    1244.8
+   ],
+   "at": [
+    466.4,
+    1247.1
+   ],
+   "mouthRoad": "west-coast-2",
+   "need": "海邊，離海 1 公里以內",
+   "action": "搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    446.6,
+    1217.5
+   ],
+   "oldNearest": {
+    "km": 6.5,
+    "road": "west-coast-2",
+    "roadName": "三燈灣海岸路",
+    "level": "小徑",
+    "opens": "一開始",
+    "at": [
+     450.53,
+     1243.15
+    ]
+   },
+   "oldFits": false,
+   "oldEvidence": "海拔 47、草原、坡度 1%、離集水 100 以上的水 5.8 公里（直接入海的無名溪，167 平方公里）、離小溪 5.8 公里（167 平方公里）、離海 7.0 公里",
+   "autoMouth": [
+    465.3,
+    1244.8
+   ],
+   "autoFits": true,
+   "suggestMouth": [
+    465.3,
+    1244.8
+   ],
+   "suggestAt": [
+    466.4,
+    1247.1
+   ],
+   "moveKm": 8.9,
+   "suggestNearest": {
+    "km": 0.6,
+    "road": "west-coast-2",
+    "roadName": "三燈灣海岸路",
+    "level": "小徑",
+    "opens": "一開始",
+    "at": [
+     465.21,
+     1244.81
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 0、海岸、坡度 0%、離集水 100 以上的水 10.8 公里（直接入海的無名溪，751 平方公里）、離小溪 10.8 公里（21 平方公里）、離海 0.1 公里",
+   "nearestBridge": {
+    "km": 11.1,
+    "id": "oyster",
+    "name": "蚵棚橋（暫名）"
+   }
+  },
+  {
+   "region": "三燈灣",
+   "fork": 4,
+   "id": "w5-counting-in-the-fog",
+   "title": "在霧裡數數",
+   "grade": 5,
+   "mouth": [
+    413.3,
+    1264.1
+   ],
+   "at": [
+    413.8,
+    1265.6
+   ],
+   "mouthRoad": "west-coast-2",
+   "need": "海邊，離海 1 公里以內",
+   "action": "搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    405.7,
+    1224.4
+   ],
+   "oldNearest": {
+    "km": 9.8,
+    "road": "west-coast-2",
+    "roadName": "三燈灣海岸路",
+    "level": "小徑",
+    "opens": "一開始",
+    "at": [
+     427.47,
+     1256.86
+    ]
+   },
+   "oldFits": false,
+   "oldEvidence": "海拔 106、草原、坡度 1%、離集水 100 以上的水 6.2 公里（直接入海的無名溪，156 平方公里）、離小溪 2.1 公里（87 平方公里）、離海 10.5 公里",
+   "autoMouth": [
+    413.7,
+    1263.9
+   ],
+   "autoFits": true,
+   "suggestMouth": [
+    413.3,
+    1264.1
+   ],
+   "suggestAt": [
+    413.8,
+    1265.6
+   ],
+   "moveKm": 10.5,
+   "suggestNearest": {
+    "km": 0.4,
+    "road": "west-coast-2",
+    "roadName": "三燈灣海岸路",
+    "level": "小徑",
+    "opens": "一開始",
+    "at": [
+     413.28,
+     1264.07
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 0、坡度 0%、6 公里內沒有集水 100 以上的水、6 公里內沒有小溪、離海 0.2 公里（複核重量）",
+   "nearestBridge": {
+    "km": 23.0,
+    "id": "oyster",
+    "name": "蚵棚橋（暫名）"
+   },
+   "checked": "原建議的支路盡頭在海裡，縮回沙灘上"
+  },
+  {
+   "region": "三燈灣",
+   "fork": 5,
+   "id": "w3-fish-that-keeps-its-word",
+   "title": "守信用的魚",
+   "grade": 3,
+   "mouth": [
+    367.4,
+    1275.4
+   ],
+   "at": [
+    367.2,
+    1277.0
+   ],
+   "mouthRoad": "west-coast-2",
+   "need": "海邊，離海 1 公里以內",
+   "action": "搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    353.7,
+    1259.1
+   ],
+   "oldNearest": {
+    "km": 3.5,
+    "road": "west-coast-2",
+    "roadName": "三燈灣海岸路",
+    "level": "小徑",
+    "opens": "一開始",
+    "at": [
+     353.7,
+     1273.0
+    ]
+   },
+   "oldFits": false,
+   "oldEvidence": "海拔 67、草原、坡度 2%、離集水 100 以上的水 21.7 公里（直接入海的無名溪，156 平方公里）、離小溪 2.6 公里（59 平方公里）、離海 3.9 公里",
+   "autoMouth": [
+    358.6,
+    1273.1
+   ],
+   "autoFits": false,
+   "suggestMouth": [
+    367.4,
+    1275.4
+   ],
+   "suggestAt": [
+    367.2,
+    1277.0
+   ],
+   "moveKm": 5.6,
+   "suggestNearest": {
+    "km": 0.4,
+    "road": "west-coast-2",
+    "roadName": "三燈灣海岸路",
+    "level": "小徑",
+    "opens": "一開始",
+    "at": [
+     367.36,
+     1275.44
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 0、坡度 0%、6 公里內沒有集水 100 以上的水、離小溪 8.1 公里（60 平方公里）、離海 0.2 公里（複核重量）",
+   "nearestBridge": {
+    "km": 34.1,
+    "id": "oyster",
+    "name": "蚵棚橋（暫名）"
+   },
+   "checked": "原建議的支路盡頭在海裡，也離懸筆林小站太近，沿岸挪開"
+  },
+  {
+   "region": "三燈灣",
+   "fork": 6,
+   "id": "w5-measuring-the-queen",
+   "title": "量女王的脖子",
+   "grade": 5,
+   "mouth": [
+    323.0,
+    1260.5
+   ],
+   "at": [
+    323.0,
+    1258.0
+   ],
+   "mouthRoad": "west-coast-2",
+   "need": "海邊，離海 1 公里以內",
+   "action": "搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    314.7,
+    1232.9
+   ],
+   "oldNearest": {
+    "km": 6.6,
+    "road": "west-coast-2",
+    "roadName": "三燈灣海岸路",
+    "level": "小徑",
+    "opens": "一開始",
+    "at": [
+     308.86,
+     1258.74
+    ]
+   },
+   "oldFits": false,
+   "oldEvidence": "海拔 76、草原、坡度 3%、離集水 100 以上的水 27.8 公里（直接入海的無名溪，156 平方公里）、離小溪 8.6 公里（21 平方公里）、離海 7.3 公里",
+   "autoMouth": [
+    306.0,
+    1258.5
+   ],
+   "autoFits": true,
+   "suggestMouth": [
+    323.0,
+    1260.5
+   ],
+   "suggestAt": [
+    323.0,
+    1258.0
+   ],
+   "moveKm": 6.6,
+   "suggestNearest": {
+    "km": 0.6,
+    "road": "west-coast-2",
+    "roadName": "三燈灣海岸路",
+    "level": "小徑",
+    "opens": "一開始",
+    "at": [
+     322.99,
+     1260.51
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 2、海岸、坡度 1%、離集水 100 以上的水 28.1 公里（直接入海的無名溪，156 平方公里）、離小溪 2.7 公里（21 平方公里）、離海 1.0 公里",
+   "nearestBridge": {
+    "km": 42.3,
+    "id": "oyster",
+    "name": "蚵棚橋（暫名）"
+   }
+  },
+  {
+   "region": "三燈灣",
+   "fork": 7,
+   "id": "w5-before-the-bell",
+   "title": "敲鐘之前",
+   "grade": 5,
+   "mouth": [
+    288.6,
+    1259.8
+   ],
+   "at": [
+    286.3,
+    1261.0
+   ],
+   "mouthRoad": "west-coast-2",
+   "need": "海邊，離海 1 公里以內",
+   "action": "搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    277.7,
+    1213.9
+   ],
+   "oldNearest": {
+    "km": 3.6,
+    "road": "west-coast-2",
+    "roadName": "三燈灣海岸路",
+    "level": "小徑",
+    "opens": "一開始",
+    "at": [
+     263.41,
+     1212.04
+    ]
+   },
+   "oldFits": false,
+   "oldEvidence": "海拔 57、草原、坡度 1%、離集水 100 以上的水 28.1 公里（鏡湖出湖河的無名支流，103 平方公里）、離小溪 5.1 公里（27 平方公里）、離海 4.1 公里",
+   "autoMouth": [
+    268.7,
+    1227.0
+   ],
+   "autoFits": true,
+   "suggestMouth": [
+    288.6,
+    1259.8
+   ],
+   "suggestAt": [
+    286.3,
+    1261.0
+   ],
+   "moveKm": 12.0,
+   "suggestNearest": {
+    "km": 0.6,
+    "road": "west-coast-2",
+    "roadName": "三燈灣海岸路",
+    "level": "小徑",
+    "opens": "一開始",
+    "at": [
+     288.49,
+     1259.73
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 0、海岸、坡度 0%、離集水 100 以上的水 36.7 公里（直接入海的無名溪，156 平方公里）、離小溪 11.4 公里（21 平方公里）、離海 0.2 公里",
+   "nearestBridge": {
+    "km": 51.3,
+    "id": "oyster",
+    "name": "蚵棚橋（暫名）"
+   }
+  },
+  {
+   "region": "三燈灣",
+   "fork": 8,
+   "id": "w3-full-moon-crossing",
+   "title": "讓螃蟹先過馬路",
+   "grade": 3,
+   "mouth": [
+    271.1,
+    1228.7
+   ],
+   "at": [
+    272.7,
+    1226.8
+   ],
+   "mouthRoad": "west-coast-2",
+   "need": "樹林和海中間的石頭路",
+   "action": "搬",
+   "sure": false,
+   "doubt": "整條海岸都沒有樹林緊靠海的地方，要在路北邊補畫一小片防風林。",
+   "oldAt": [
+    264.3,
+    1155.8
+   ],
+   "oldNearest": {
+    "km": 8.6,
+    "road": "west-coast-2",
+    "roadName": "三燈灣海岸路",
+    "level": "小徑",
+    "opens": "一開始",
+    "at": [
+     288.22,
+     1180.78
+    ]
+   },
+   "oldFits": false,
+   "oldEvidence": "海拔 127、草原、坡度 0%、離集水 100 以上的水 19.3 公里（鏡湖出湖河的無名支流，331 平方公里）、離小溪 5.2 公里（21 平方公里）、離海 5.6 公里",
+   "autoMouth": [
+    285.7,
+    1185.6
+   ],
+   "autoFits": false,
+   "suggestMouth": [
+    271.1,
+    1228.7
+   ],
+   "suggestAt": [
+    272.7,
+    1226.8
+   ],
+   "moveKm": 17.9,
+   "suggestNearest": {
+    "km": 0.6,
+    "road": "west-coast-2",
+    "roadName": "三燈灣海岸路",
+    "level": "小徑",
+    "opens": "一開始",
+    "at": [
+     271.04,
+     1228.66
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 3、海岸、坡度 1%、離集水 100 以上的水 31.5 公里（鏡湖出湖河的無名支流，103 平方公里）、離小溪 8.0 公里（27 平方公里）、離海 1.0 公里",
+   "nearestBridge": {
+    "km": 47.9,
+    "id": "ridge-ford",
+    "name": "山腳橋"
+   }
+  },
+  {
+   "region": "三燈灣",
+   "fork": 9,
+   "id": "w5-lamp-owed",
+   "title": "欠了五十年的燈",
+   "grade": 5,
+   "mouth": [
+    263.3,
+    1212.7
+   ],
+   "at": [
+    262.3,
+    1212.5
+   ],
+   "mouthRoad": "west-coast-2",
+   "need": "海邊，離海 1 公里以內",
+   "action": "搬",
+   "sure": false,
+   "doubt": "要看得到礁石上的燈塔，那座燈要另外畫或搬到 (258,1196) 外海。",
+   "oldAt": [
+    269.1,
+    1125.9
+   ],
+   "oldNearest": {
+    "km": 14.5,
+    "road": "west-coast-2",
+    "roadName": "三燈灣海岸路",
+    "level": "小徑",
+    "opens": "一開始",
+    "at": [
+     288.22,
+     1180.78
+    ]
+   },
+   "oldFits": false,
+   "oldEvidence": "海拔 89、草原、坡度 1%、離集水 100 以上的水 13.5 公里（鏡湖出湖河的無名支流，691 平方公里）、離小溪 8.5 公里（24 平方公里）、離海 11.1 公里",
+   "autoMouth": [
+    269.8,
+    1132.6
+   ],
+   "autoFits": false,
+   "suggestMouth": [
+    263.3,
+    1212.7
+   ],
+   "suggestAt": [
+    262.3,
+    1212.5
+   ],
+   "moveKm": 21.7,
+   "suggestNearest": {
+    "km": 0.2,
+    "road": "west-coast-2",
+    "roadName": "三燈灣海岸路",
+    "level": "小徑",
+    "opens": "一開始",
+    "at": [
+     263.26,
+     1212.71
+    ]
+   },
+   "suggestFits": true,
+   "suggestEvidence": "海拔 0、坡度 0%、6 公里內沒有集水 100 以上的水、離小溪 4.4 公里（35 平方公里）、離海 0.2 公里（複核重量）",
+   "nearestBridge": {
+    "km": 46.1,
+    "id": "ridge-ford",
+    "name": "山腳橋"
+   },
+   "checked": "原建議和不點燈的沙灘小站疊在一起（0.6 公里內），往南沿岸挪開"
+  }
+ ],
+ "stations": [
+  {
+   "id": "thousand-steps",
+   "name": "千階田",
+   "at": [
+    541.3,
+    586.8
+   ],
+   "need": "一塊比一塊低的梯田",
+   "action": "不動",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    541.3,
+    586.8
+   ],
+   "oldNearest": {
+    "km": 0.6,
+    "road": "mines",
+    "roadName": "銀脊大道",
+    "level": "大道",
+    "opens": "一開始",
+    "at": [
+     539.79,
+     588.74
+    ]
+   },
+   "oldFits": true,
+   "oldEvidence": "海拔 604、草原、坡度 3%、離集水 100 以上的水 9.0 公里（石磨溪的無名支流，116 平方公里）、離小溪 1.9 公里（23 平方公里）",
+   "suggestAt": [
+    541.3,
+    586.8
+   ],
+   "moveKm": 0.0,
+   "suggestNearest": {
+    "km": 0.6,
+    "road": "mines",
+    "roadName": "銀脊大道",
+    "level": "大道",
+    "opens": "一開始",
+    "at": [
+     539.79,
+     588.74
+    ]
+   },
+   "suggestEvidence": "海拔 603、草原、坡度 3%、離集水 100 以上的水 9.0 公里（石磨溪的無名支流，116 平方公里）、離小溪 2.0 公里（23 平方公里）"
+  },
+  {
+   "id": "switchback",
+   "name": "之字坡",
+   "at": [
+    485.6,
+    562.5
+   ],
+   "need": "山腳車站、斜斜上山的坡",
+   "action": "搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    496.0,
+    553.9
+   ],
+   "oldNearest": {
+    "km": 3.4,
+    "road": "mines",
+    "roadName": "銀脊大道",
+    "level": "大道",
+    "opens": "一開始",
+    "at": [
+     485.58,
+     562.53
+    ]
+   },
+   "oldFits": true,
+   "oldEvidence": "海拔 1067、雲霧林、坡度 8%、離集水 100 以上的水 13.3 公里（墨水河的無名支流，238 平方公里）、離小溪 4.5 公里（21 平方公里）",
+   "suggestAt": [
+    485.6,
+    562.5
+   ],
+   "moveKm": 3.4,
+   "suggestNearest": {
+    "km": 0.0,
+    "road": "mines",
+    "roadName": "銀脊大道",
+    "level": "大道",
+    "opens": "一開始",
+    "at": [
+     485.57,
+     562.52
+    ]
+   },
+   "suggestEvidence": "海拔 877、草原、坡度 4%、離集水 100 以上的水 12.2 公里（墨水河的無名支流，400 平方公里）、離小溪 7.1 公里（22 平方公里）"
+  },
+  {
+   "id": "smoking-vale",
+   "name": "冒煙谷",
+   "at": [
+    491.9,
+    502.7
+   ],
+   "need": "噴白煙的山坡、旁邊有高坡",
+   "action": "不動",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    491.9,
+    502.7
+   ],
+   "oldNearest": {
+    "km": 0.6,
+    "road": "pass-west",
+    "roadName": "銀脊大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     493.13,
+     504.9
+    ]
+   },
+   "oldFits": true,
+   "oldEvidence": "海拔 1325、乾草坡、坡度 5%、離集水 100 以上的水 2.3 公里（墨水河的無名支流，108 平方公里）、離小溪 1.8 公里（47 平方公里）",
+   "suggestAt": [
+    491.9,
+    502.7
+   ],
+   "moveKm": 0.0,
+   "suggestNearest": {
+    "km": 0.6,
+    "road": "pass-west",
+    "roadName": "銀脊大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     493.13,
+     504.9
+    ]
+   },
+   "suggestEvidence": "海拔 1324、乾草坡、坡度 5%、離集水 100 以上的水 2.3 公里（墨水河的無名支流，108 平方公里）、離小溪 1.8 公里（47 平方公里）"
+  },
+  {
+   "id": "swaying-bridge",
+   "name": "搖橋村",
+   "at": [
+    555.1,
+    478.8
+   ],
+   "need": "吊橋，底下要有溪",
+   "action": "搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    557.0,
+    482.9
+   ],
+   "oldNearest": {
+    "km": 1.2,
+    "road": "pass-west",
+    "roadName": "銀脊大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     555.11,
+     478.68
+    ]
+   },
+   "oldFits": false,
+   "oldEvidence": "海拔 1388、乾草坡、坡度 7%、離集水 100 以上的水 2.2 公里（王城河的無名支流，105 平方公里）、離小溪 1.1 公里（20 平方公里）",
+   "suggestAt": [
+    555.1,
+    478.8
+   ],
+   "moveKm": 1.1,
+   "suggestNearest": {
+    "km": 0.0,
+    "road": "pass-west",
+    "roadName": "銀脊大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     555.06,
+     478.7
+    ]
+   },
+   "suggestEvidence": "海拔 1334、乾草坡、坡度 4%、離集水 100 以上的水 1.8 公里（王城河的無名支流，105 平方公里）、離小溪 0.1 公里（27 平方公里）"
+  },
+  {
+   "id": "seashell-pass",
+   "name": "貝殼山口",
+   "at": [
+    615.2,
+    462.4
+   ],
+   "need": "山口、崖角",
+   "action": "不動",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    615.2,
+    462.4
+   ],
+   "oldNearest": {
+    "km": 0.0,
+    "road": "pass-west",
+    "roadName": "銀脊大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     615.21,
+     462.42
+    ]
+   },
+   "oldFits": true,
+   "oldEvidence": "海拔 1097、乾草坡、坡度 14%、離集水 100 以上的水 2.6 公里（王城河的無名支流，101 平方公里）、離小溪 1.6 公里（20 平方公里）",
+   "suggestAt": [
+    615.2,
+    462.4
+   ],
+   "moveKm": 0.0,
+   "suggestNearest": {
+    "km": 0.0,
+    "road": "pass-west",
+    "roadName": "銀脊大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     615.21,
+     462.42
+    ]
+   },
+   "suggestEvidence": "海拔 1098、乾草坡、坡度 14%、離集水 100 以上的水 2.6 公里（王城河的無名支流，101 平方公里）、離小溪 1.6 公里（20 平方公里）"
+  },
+  {
+   "id": "cloud-sea-hut",
+   "name": "雲海小屋",
+   "at": [
+    625.7,
+    383.6
+   ],
+   "need": "山上看得見雲海",
+   "action": "不動",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    625.7,
+    383.6
+   ],
+   "oldNearest": {
+    "km": 0.9,
+    "road": "haul-road-2",
+    "roadName": "銀脊大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     625.02,
+     380.0
+    ]
+   },
+   "oldFits": true,
+   "oldEvidence": "海拔 1444、乾草坡、坡度 3%、離集水 100 以上的水 2.0 公里（北倉出海谷的無名支流，769 平方公里）、離小溪 1.5 公里（85 平方公里）",
+   "suggestAt": [
+    625.7,
+    383.6
+   ],
+   "moveKm": 0.0,
+   "suggestNearest": {
+    "km": 0.9,
+    "road": "haul-road-2",
+    "roadName": "銀脊大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     625.02,
+     380.0
+    ]
+   },
+   "suggestEvidence": "海拔 1444、乾草坡、坡度 3%、離集水 100 以上的水 2.0 公里（北倉出海谷的無名支流，769 平方公里）、離小溪 1.5 公里（85 平方公里）"
+  },
+  {
+   "id": "flower-carts",
+   "name": "花車營地",
+   "at": [
+    392.9,
+    755.1
+   ],
+   "need": "路旁就好",
+   "action": "不動",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    392.9,
+    755.1
+   ],
+   "oldNearest": {
+    "km": 0.2,
+    "road": "inn-west-1",
+    "roadName": "低語林大道（第一號、第六號）",
+    "level": "大道",
+    "opens": "一開始",
+    "at": [
+     393.22,
+     754.3
+    ]
+   },
+   "oldFits": true,
+   "oldEvidence": "海拔 224、樹林、坡度 0%、離集水 100 以上的水 6.5 公里（南溪的無名支流，100 平方公里）、離小溪 1.9 公里（34 平方公里）、林地 100%",
+   "suggestAt": [
+    392.9,
+    755.1
+   ],
+   "moveKm": 0.0,
+   "suggestNearest": {
+    "km": 0.2,
+    "road": "inn-west-1",
+    "roadName": "低語林大道（第一號、第六號）",
+    "level": "大道",
+    "opens": "一開始",
+    "at": [
+     393.22,
+     754.3
+    ]
+   },
+   "suggestEvidence": "海拔 224、樹林、坡度 0%、離集水 100 以上的水 6.5 公里（南溪的無名支流，100 平方公里）、離小溪 1.9 公里（34 平方公里）、林地 100%"
+  },
+  {
+   "id": "jelly-well",
+   "name": "涼凍井",
+   "at": [
+    376.1,
+    729.7
+   ],
+   "need": "路旁就好",
+   "action": "搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    368.1,
+    734.9
+   ],
+   "oldNearest": {
+    "km": 2.4,
+    "road": "inn-west-1",
+    "roadName": "低語林大道（第一號、第六號）",
+    "level": "大道",
+    "opens": "一開始",
+    "at": [
+     376.17,
+     729.89
+    ]
+   },
+   "oldFits": true,
+   "oldEvidence": "海拔 236、樹林、坡度 0%、離集水 100 以上的水 10.9 公里（墨水河，2676 平方公里）、離小溪 4.2 公里（20 平方公里）、林地 100%",
+   "suggestAt": [
+    376.1,
+    729.7
+   ],
+   "moveKm": 2.4,
+   "suggestNearest": {
+    "km": 0.0,
+    "road": "inn-west-1",
+    "roadName": "低語林大道（第一號、第六號）",
+    "level": "大道",
+    "opens": "一開始",
+    "at": [
+     376.07,
+     729.72
+    ]
+   },
+   "suggestEvidence": "海拔 244、樹林、坡度 0%、離集水 100 以上的水 11.8 公里（墨水河，2670 平方公里）、離小溪 5.9 公里（20 平方公里）、林地 100%"
+  },
+  {
+   "id": "green-bamboo",
+   "name": "青竹渡",
+   "at": [
+    319.4,
+    715.9
+   ],
+   "need": "河邊",
+   "action": "搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    307.2,
+    708.1
+   ],
+   "oldNearest": {
+    "km": 3.6,
+    "road": "paper-library",
+    "roadName": "低語林大道（第一號、第六號）",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     319.28,
+     716.07
+    ]
+   },
+   "oldFits": true,
+   "oldEvidence": "海拔 210、樹林、坡度 0%、離集水 100 以上的水 0.2 公里（墨水河的無名支流，235 平方公里）、離小溪 0.2 公里（235 平方公里）、林地 100%",
+   "suggestAt": [
+    319.4,
+    715.9
+   ],
+   "moveKm": 3.6,
+   "suggestNearest": {
+    "km": 0.0,
+    "road": "paper-library",
+    "roadName": "低語林大道（第一號、第六號）",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     319.39,
+     715.89
+    ]
+   },
+   "suggestEvidence": "海拔 155、樹林、坡度 1%、離集水 100 以上的水 0.6 公里（墨水河的無名支流，267 平方公里）、離小溪 0.1 公里（88 平方公里）、林地 100%"
+  },
+  {
+   "id": "oldest-tree",
+   "name": "杉王驛",
+   "at": [
+    269.4,
+    775.4
+   ],
+   "need": "大樹、坡上、樹林",
+   "action": "搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    260.0,
+    765.0
+   ],
+   "oldNearest": {
+    "km": 3.5,
+    "road": "paper-library",
+    "roadName": "低語林大道（第一號、第六號）",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     269.58,
+     775.24
+    ]
+   },
+   "oldFits": true,
+   "oldEvidence": "海拔 247、樹林、坡度 2%、離集水 100 以上的水 4.2 公里（墨水河，106 平方公里）、離小溪 0.9 公里（52 平方公里）、林地 100%",
+   "suggestAt": [
+    269.4,
+    775.4
+   ],
+   "moveKm": 3.5,
+   "suggestNearest": {
+    "km": 0.0,
+    "road": "paper-library",
+    "roadName": "低語林大道（第一號、第六號）",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     269.4,
+     775.4
+    ]
+   },
+   "suggestEvidence": "海拔 79、樹林、坡度 4%、離集水 100 以上的水 1.0 公里（墨水河，122 平方公里）、離小溪 0.7 公里（52 平方公里）、林地 100%"
+  },
+  {
+   "id": "covered-walk",
+   "name": "雨廊街",
+   "at": [
+    195.4,
+    821.4
+   ],
+   "need": "路旁就好",
+   "action": "搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    204.9,
+    835.0
+   ],
+   "oldNearest": {
+    "km": 4.1,
+    "road": "library-tower",
+    "roadName": "低語林大道（第一號、第六號）",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     195.28,
+     821.48
+    ]
+   },
+   "oldFits": true,
+   "oldEvidence": "海拔 107、樹林、坡度 5%、離集水 100 以上的水 3.1 公里（墨水河，4242 平方公里）、離小溪 2.4 公里（21 平方公里）、林地 100%",
+   "suggestAt": [
+    195.4,
+    821.4
+   ],
+   "moveKm": 4.1,
+   "suggestNearest": {
+    "km": 0.0,
+    "road": "library-tower",
+    "roadName": "低語林大道（第一號、第六號）",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     195.4,
+     821.4
+    ]
+   },
+   "suggestEvidence": "海拔 177、樹林、坡度 1%、離集水 100 以上的水 7.2 公里（墨水河，4290 平方公里）、離小溪 5.9 公里（21 平方公里）、林地 100%"
+  },
+  {
+   "id": "persimmon-racks",
+   "name": "晒柿場",
+   "at": [
+    809.0,
+    663.0
+   ],
+   "need": "山坡",
+   "action": "不動",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    809.0,
+    663.0
+   ],
+   "oldNearest": {
+    "km": 0.1,
+    "road": "watch-climb",
+    "roadName": "風切高原大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     808.73,
+     662.82
+    ]
+   },
+   "oldFits": true,
+   "oldEvidence": "海拔 641、草原、坡度 8%、離集水 100 以上的水 2.5 公里（灰河，128 平方公里）、離小溪 1.1 公里（75 平方公里）",
+   "suggestAt": [
+    809.0,
+    663.0
+   ],
+   "moveKm": 0.0,
+   "suggestNearest": {
+    "km": 0.1,
+    "road": "watch-climb",
+    "roadName": "風切高原大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     808.73,
+     662.82
+    ]
+   },
+   "suggestEvidence": "海拔 641、草原、坡度 8%、離集水 100 以上的水 2.5 公里（灰河，128 平方公里）、離小溪 1.1 公里（75 平方公里）"
+  },
+  {
+   "id": "walled-garden",
+   "name": "牆裡的菜園",
+   "at": [
+    832.5,
+    636.8
+   ],
+   "need": "路旁就好",
+   "action": "搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    839.9,
+    641.9
+   ],
+   "oldNearest": {
+    "km": 2.3,
+    "road": "watch-climb",
+    "roadName": "風切高原大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     832.43,
+     636.82
+    ]
+   },
+   "oldFits": true,
+   "oldEvidence": "海拔 1356、高草原、坡度 8%、離集水 100 以上的水 1.1 公里（灰河的無名支流，257 平方公里）、離小溪 1.1 公里（257 平方公里）",
+   "suggestAt": [
+    832.5,
+    636.8
+   ],
+   "moveKm": 2.2,
+   "suggestNearest": {
+    "km": 0.0,
+    "road": "watch-climb",
+    "roadName": "風切高原大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     832.46,
+     636.77
+    ]
+   },
+   "suggestEvidence": "海拔 1279、高草原、坡度 9%、離集水 100 以上的水 3.3 公里（灰河的無名支流，257 平方公里）、離小溪 0.4 公里（74 平方公里）"
+  },
+  {
+   "id": "gold-lily-slope",
+   "name": "金針坡",
+   "at": [
+    945.0,
+    601.2
+   ],
+   "need": "種滿花的山坡",
+   "action": "不動",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    945.0,
+    601.2
+   ],
+   "oldNearest": {
+    "km": 0.9,
+    "road": "pasture-cliff",
+    "roadName": "風切高原大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     944.19,
+     597.69
+    ]
+   },
+   "oldFits": true,
+   "oldEvidence": "海拔 2226、高草原、坡度 1%、離集水 100 以上的水 6.6 公里（風切河的無名支流，101 平方公里）、離小溪 5.9 公里（70 平方公里）",
+   "suggestAt": [
+    945.0,
+    601.2
+   ],
+   "moveKm": 0.0,
+   "suggestNearest": {
+    "km": 0.9,
+    "road": "pasture-cliff",
+    "roadName": "風切高原大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     944.19,
+     597.69
+    ]
+   },
+   "suggestEvidence": "海拔 2226、高草原、坡度 1%、離集水 100 以上的水 6.6 公里（風切河的無名支流，101 平方公里）、離小溪 5.9 公里（70 平方公里）"
+  },
+  {
+   "id": "marble-gorge",
+   "name": "白紋峽",
+   "at": [
+    1023.8,
+    551.0
+   ],
+   "need": "半山腰走道、下面一條青綠色的溪",
+   "action": "不動",
+   "sure": false,
+   "doubt": "附近 16 公里內沒有集水 20 平方公里以上的溪。位置不動，在走道下面補畫一條小溪。",
+   "oldAt": [
+    1023.8,
+    551.0
+   ],
+   "oldNearest": {
+    "km": 1.7,
+    "road": "cliff-star-2",
+    "roadName": "風切高原大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     1016.9,
+     550.02
+    ]
+   },
+   "oldFits": false,
+   "oldEvidence": "海拔 2322、高草原、坡度 0%、離集水 100 以上的水 12.6 公里（風切河，100 平方公里）、離小溪 10.0 公里（25 平方公里）、離海 8.8 公里",
+   "suggestAt": [
+    1023.8,
+    551.0
+   ],
+   "moveKm": 0.0,
+   "suggestNearest": {
+    "km": 1.7,
+    "road": "cliff-star-2",
+    "roadName": "風切高原大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     1016.9,
+     550.02
+    ]
+   },
+   "suggestEvidence": "海拔 2322、高草原、坡度 0%、離集水 100 以上的水 12.6 公里（風切河，100 平方公里）、離小溪 10.0 公里（25 平方公里）、離海 8.8 公里"
+  },
+  {
+   "id": "lights-out-hill",
+   "name": "熄燈坡",
+   "at": [
+    1018.8,
+    514.0
+   ],
+   "need": "坡頂矮石屋，雷痕崖到星塔的正中間",
+   "action": "不動",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    1018.8,
+    514.0
+   ],
+   "oldNearest": {
+    "km": 0.3,
+    "road": "cliff-star-2",
+    "roadName": "風切高原大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     1017.74,
+     513.81
+    ]
+   },
+   "oldFits": true,
+   "oldEvidence": "海拔 2258、高草原、坡度 1%、離集水 100 以上的水 7.3 公里（風切河，100 平方公里）、離小溪 2.9 公里（31 平方公里）、離海 8.4 公里",
+   "suggestAt": [
+    1018.8,
+    514.0
+   ],
+   "moveKm": 0.0,
+   "suggestNearest": {
+    "km": 0.3,
+    "road": "cliff-star-2",
+    "roadName": "風切高原大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     1017.74,
+     513.81
+    ]
+   },
+   "suggestEvidence": "海拔 2258、高草原、坡度 1%、離集水 100 以上的水 7.3 公里（風切河，100 平方公里）、離小溪 2.8 公里（31 平方公里）、離海 8.4 公里"
+  },
+  {
+   "id": "banyan-market",
+   "name": "大榕集市",
+   "at": [
+    832.1,
+    864.3
+   ],
+   "need": "路旁就好",
+   "action": "搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    824.9,
+    872.1
+   ],
+   "oldNearest": {
+    "km": 2.7,
+    "road": "post-ferry",
+    "roadName": "舊河原大道",
+    "level": "大道",
+    "opens": "一開始",
+    "at": [
+     832.27,
+     864.43
+    ]
+   },
+   "oldFits": true,
+   "oldEvidence": "海拔 153、草原、坡度 1%、離集水 100 以上的水 1.3 公里（灰河的無名支流，1268 平方公里）、離小溪 5.0 公里（51 平方公里）",
+   "suggestAt": [
+    832.1,
+    864.3
+   ],
+   "moveKm": 2.7,
+   "suggestNearest": {
+    "km": 0.0,
+    "road": "post-ferry",
+    "roadName": "舊河原大道",
+    "level": "大道",
+    "opens": "一開始",
+    "at": [
+     832.12,
+     864.28
+    ]
+   },
+   "suggestEvidence": "海拔 148、草原、坡度 0%、離集水 100 以上的水 1.3 公里（灰河的無名支流，1271 平方公里）、離小溪 5.4 公里（51 平方公里）"
+  },
+  {
+   "id": "hundred-ponds",
+   "name": "百塘田",
+   "at": [
+    846.5,
+    901.9
+   ],
+   "need": "池塘、水門、溝",
+   "action": "搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    847.6,
+    907.3
+   ],
+   "oldNearest": {
+    "km": 0.1,
+    "road": "post-ferry",
+    "roadName": "舊河原大道",
+    "level": "大道",
+    "opens": "一開始",
+    "at": [
+     847.33,
+     907.4
+    ]
+   },
+   "oldFits": false,
+   "oldEvidence": "海拔 146、草原、坡度 1%、離集水 100 以上的水 4.9 公里（灰河，1514 平方公里）、離小溪 4.3 公里（47 平方公里）",
+   "suggestAt": [
+    846.5,
+    901.9
+   ],
+   "moveKm": 1.4,
+   "suggestNearest": {
+    "km": 0.0,
+    "road": "post-ferry",
+    "roadName": "舊河原大道",
+    "level": "大道",
+    "opens": "一開始",
+    "at": [
+     846.5,
+     901.9
+    ]
+   },
+   "suggestEvidence": "海拔 142、草原、坡度 1%、離集水 100 以上的水 4.9 公里（灰河，1513 平方公里）、離小溪 3.5 公里（23 平方公里）"
+  },
+  {
+   "id": "melon-sandbar",
+   "name": "沙洲瓜田",
+   "at": [
+    873.4,
+    978.0
+   ],
+   "need": "河邊、大半乾掉的河床",
+   "action": "不動",
+   "sure": false,
+   "doubt": "離灰河舊河道與北岸口都近，位置不動。乾河床要畫出來。",
+   "oldAt": [
+    873.4,
+    978.0
+   ],
+   "oldNearest": {
+    "km": 1.1,
+    "road": "ferry-pass-1",
+    "roadName": "舊河原大道",
+    "level": "大道",
+    "opens": "一開始",
+    "at": [
+     869.15,
+     979.34
+    ]
+   },
+   "oldFits": false,
+   "oldEvidence": "海拔 91、草原、坡度 2%、離集水 100 以上的水 0.8 公里（灰河的無名支流，141 平方公里）、離小溪 0.8 公里（141 平方公里）",
+   "suggestAt": [
+    873.4,
+    978.0
+   ],
+   "moveKm": 0.0,
+   "suggestNearest": {
+    "km": 1.1,
+    "road": "ferry-pass-1",
+    "roadName": "舊河原大道",
+    "level": "大道",
+    "opens": "一開始",
+    "at": [
+     869.15,
+     979.34
+    ]
+   },
+   "suggestEvidence": "海拔 91、草原、坡度 2%、離集水 100 以上的水 0.8 公里（灰河的無名支流，141 平方公里）、離小溪 0.8 公里（141 平方公里）"
+  },
+  {
+   "id": "ox-sugar-mill",
+   "name": "牛磨糖坊",
+   "at": [
+    914.1,
+    1130.9
+   ],
+   "need": "路旁就好",
+   "action": "不動",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    914.1,
+    1130.9
+   ],
+   "oldNearest": {
+    "km": 0.0,
+    "road": "bridge-mill",
+    "roadName": "舊河原大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     914.15,
+     1130.9
+    ]
+   },
+   "oldFits": true,
+   "oldEvidence": "海拔 42、草原、坡度 0%、離集水 100 以上的水 5.1 公里（直接入海的無名溪，114 平方公里）、離小溪 3.8 公里（22 平方公里）",
+   "suggestAt": [
+    914.1,
+    1130.9
+   ],
+   "moveKm": 0.0,
+   "suggestNearest": {
+    "km": 0.0,
+    "road": "bridge-mill",
+    "roadName": "舊河原大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     914.15,
+     1130.9
+    ]
+   },
+   "suggestEvidence": "海拔 42、草原、坡度 0%、離集水 100 以上的水 5.1 公里（直接入海的無名溪，114 平方公里）、離小溪 3.8 公里（22 平方公里）"
+  },
+  {
+   "id": "moon-gullies",
+   "name": "月牙荒地",
+   "at": [
+    950.5,
+    1189.6
+   ],
+   "need": "灰白色尖尖的山",
+   "action": "不動",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    950.5,
+    1189.6
+   ],
+   "oldNearest": {
+    "km": 1.6,
+    "road": "long-bend",
+    "roadName": "舊河原大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     956.21,
+     1192.73
+    ]
+   },
+   "oldFits": true,
+   "oldEvidence": "海拔 95、惡地、坡度 1%、離集水 100 以上的水 10.9 公里（直接入海的無名溪，119 平方公里）、離小溪 9.7 公里（56 平方公里）",
+   "suggestAt": [
+    950.5,
+    1189.6
+   ],
+   "moveKm": 0.0,
+   "suggestNearest": {
+    "km": 1.6,
+    "road": "long-bend",
+    "roadName": "舊河原大道",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     956.21,
+     1192.73
+    ]
+   },
+   "suggestEvidence": "海拔 95、惡地、坡度 1%、離集水 100 以上的水 10.9 公里（直接入海的無名溪，119 平方公里）、離小溪 9.7 公里（56 平方公里）"
+  },
+  {
+   "id": "long-net-beach",
+   "name": "長繩灘",
+   "at": [
+    555.8,
+    1141.2
+   ],
+   "need": "沙灘",
+   "action": "搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    531.2,
+    1133.2
+   ],
+   "oldNearest": {
+    "km": 6.5,
+    "road": "west-coast-1",
+    "roadName": "三燈灣海岸路",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     555.84,
+     1141.03
+    ]
+   },
+   "oldFits": false,
+   "oldEvidence": "海拔 96、草原、坡度 0%、離集水 100 以上的水 13.0 公里（直接入海的無名溪，110 平方公里）、離小溪 8.9 公里（20 平方公里）、離海 7.3 公里",
+   "suggestAt": [
+    555.8,
+    1141.2
+   ],
+   "moveKm": 6.5,
+   "suggestNearest": {
+    "km": 0.0,
+    "road": "west-coast-1",
+    "roadName": "三燈灣海岸路",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     555.79,
+     1141.2
+    ]
+   },
+   "suggestEvidence": "海拔 6、沙丘、坡度 2%、離集水 100 以上的水 12.6 公里（直接入海的無名溪，887 平方公里）、離小溪 12.7 公里（41 平方公里）、離海 0.7 公里"
+  },
+  {
+   "id": "oyster-racks",
+   "name": "蚵棚村",
+   "at": [
+    482.1,
+    1209.8
+   ],
+   "need": "海邊棚子、蚵架",
+   "action": "搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    453.1,
+    1205.3
+   ],
+   "oldNearest": {
+    "km": 7.3,
+    "road": "west-coast-1",
+    "roadName": "三燈灣海岸路",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     482.2,
+     1209.4
+    ]
+   },
+   "oldFits": false,
+   "oldEvidence": "海拔 30、草原、坡度 0%、離集水 100 以上的水 4.0 公里（直接入海的無名溪，409 平方公里）、離小溪 3.6 公里（20 平方公里）、離海 7.9 公里",
+   "suggestAt": [
+    482.1,
+    1209.8
+   ],
+   "moveKm": 7.3,
+   "suggestNearest": {
+    "km": 0.0,
+    "road": "west-coast-2",
+    "roadName": "三燈灣海岸路",
+    "level": "小徑",
+    "opens": "一開始",
+    "at": [
+     482.15,
+     1209.81
+    ]
+   },
+   "suggestEvidence": "海拔 0、海岸、坡度 0%、離集水 100 以上的水 0.8 公里（直接入海的無名溪，752 平方公里）、離小溪 1.2 公里（33 平方公里）、離海 0.5 公里"
+  },
+  {
+   "id": "hanging-pencils",
+   "name": "懸筆林",
+   "at": [
+    358.2,
+    1273.1
+   ],
+   "need": "海邊木棧道、泥地",
+   "action": "搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    360.1,
+    1249.7
+   ],
+   "oldNearest": {
+    "km": 5.9,
+    "road": "west-coast-2",
+    "roadName": "三燈灣海岸路",
+    "level": "小徑",
+    "opens": "一開始",
+    "at": [
+     358.42,
+     1273.08
+    ]
+   },
+   "oldFits": false,
+   "oldEvidence": "海拔 99、草原、坡度 1%、離集水 100 以上的水 19.0 公里（直接入海的無名溪，156 平方公里）、離小溪 2.1 公里（59 平方公里）、離海 6.5 公里",
+   "suggestAt": [
+    358.2,
+    1273.1
+   ],
+   "moveKm": 5.9,
+   "suggestNearest": {
+    "km": 0.0,
+    "road": "west-coast-2",
+    "roadName": "三燈灣海岸路",
+    "level": "小徑",
+    "opens": "一開始",
+    "at": [
+     358.2,
+     1273.07
+    ]
+   },
+   "suggestEvidence": "海拔 0、海岸、坡度 0%、離集水 100 以上的水 23.2 公里（直接入海的無名溪，156 平方公里）、離小溪 5.9 公里（59 平方公里）、離海 0.6 公里"
+  },
+  {
+   "id": "dark-beach",
+   "name": "不點燈的沙灘",
+   "at": [
+    265.7,
+    1201.0
+   ],
+   "need": "沙灘旅店、窗口朝海",
+   "action": "搬",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    278.2,
+    1200.4
+   ],
+   "oldNearest": {
+    "km": 1.6,
+    "road": "west-coast-2",
+    "roadName": "三燈灣海岸路",
+    "level": "小徑",
+    "opens": "一開始",
+    "at": [
+     274.65,
+     1195.07
+    ]
+   },
+   "oldFits": false,
+   "oldEvidence": "海拔 86、草原、坡度 2%、離集水 100 以上的水 25.2 公里（鏡湖出湖河的無名支流，103 平方公里）、離小溪 2.5 公里（27 平方公里）、離海 4.1 公里",
+   "suggestAt": [
+    265.7,
+    1201.0
+   ],
+   "moveKm": 3.1,
+   "suggestNearest": {
+    "km": 0.0,
+    "road": "west-coast-2",
+    "roadName": "三燈灣海岸路",
+    "level": "小徑",
+    "opens": "一開始",
+    "at": [
+     265.72,
+     1201.02
+    ]
+   },
+   "suggestEvidence": "海拔 6、海岸、坡度 2%、離集水 100 以上的水 27.1 公里（鏡湖出湖河的無名支流，103 平方公里）、離小溪 1.5 公里（33 平方公里）、離海 1.0 公里"
+  },
+  {
+   "id": "spoonbill-marsh",
+   "name": "湯匙鳥澤",
+   "at": [
+    284,
+    1180
+   ],
+   "need": "水鳥溼地、看得到海岸",
+   "action": "搬",
+   "sure": true,
+   "doubt": "放在溼地東緣，海岸路從旁邊繞過去；離海 7 公里，剛好「遠遠的海岸上有燈」。離海要不要更近，看主人。",
+   "oldAt": [
+    264.9,
+    1180.0
+   ],
+   "oldNearest": {
+    "km": 4.5,
+    "road": "west-coast-2",
+    "roadName": "三燈灣海岸路",
+    "level": "小徑",
+    "opens": "一開始",
+    "at": [
+     275.0,
+     1194.83
+    ]
+   },
+   "oldFits": false,
+   "oldEvidence": "海拔 85、溼地、坡度 4%、離集水 100 以上的水 23.4 公里（鏡湖出湖河的無名支流，207 平方公里）、離小溪 3.7 公里（34 平方公里）、離海 2.8 公里",
+   "suggestAt": [
+    284,
+    1180
+   ],
+   "moveKm": 4.8,
+   "suggestNearest": {
+    "km": 1.1,
+    "road": "west-coast-2",
+    "roadName": "三燈灣海岸路",
+    "level": "小徑",
+    "opens": "一開始",
+    "at": [
+     288.22,
+     1180.8
+    ]
+   },
+   "suggestEvidence": "海拔 117、溼地、坡度 1%、離集水 100 以上的水 20.2 公里（鏡湖出湖河的無名支流，103 平方公里）、離小溪 4.8 公里（20 平方公里）、離海 7.1 公里"
+  },
+  {
+   "id": "turtle-back-isle",
+   "name": "龜背島",
+   "at": [
+    559.6,
+    1319.6
+   ],
+   "need": "海上的島或礁石，在航線旁",
+   "action": "不動（在海上，靠航線）",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    559.6,
+    1319.6
+   ],
+   "oldNearest": null,
+   "oldFits": true,
+   "suggestAt": [
+    559.6,
+    1319.6
+   ],
+   "moveKm": 0
+  },
+  {
+   "id": "seven-storey-light",
+   "name": "七層石塔",
+   "at": [
+    542.2,
+    1419.7
+   ],
+   "need": "海上的島或礁石，在航線旁",
+   "action": "不動（在海上，靠航線）",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    542.2,
+    1419.7
+   ],
+   "oldNearest": null,
+   "oldFits": true,
+   "suggestAt": [
+    542.2,
+    1419.7
+   ],
+   "moveKm": 0
+  },
+  {
+   "id": "free-tea",
+   "name": "奉茶亭",
+   "at": [
+    691.3,
+    747.4
+   ],
+   "need": "路旁就好",
+   "action": "不動",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    691.3,
+    747.4
+   ],
+   "oldNearest": {
+    "km": 0.1,
+    "road": "tea-road-2a",
+    "roadName": "風切高原大道",
+    "level": "大道",
+    "opens": "一開始",
+    "at": [
+     691.16,
+     747.05
+    ]
+   },
+   "oldFits": true,
+   "oldEvidence": "海拔 229、草原、坡度 3%、離集水 100 以上的水 3.3 公里（王城河，5836 平方公里）、離小溪 3.5 公里（21 平方公里）",
+   "suggestAt": [
+    691.3,
+    747.4
+   ],
+   "moveKm": 0.0,
+   "suggestNearest": {
+    "km": 0.1,
+    "road": "tea-road-2a",
+    "roadName": "風切高原大道",
+    "level": "大道",
+    "opens": "一開始",
+    "at": [
+     691.16,
+     747.05
+    ]
+   },
+   "suggestEvidence": "海拔 230、草原、坡度 3%、離集水 100 以上的水 3.3 公里（王城河，5836 平方公里）、離小溪 3.5 公里（21 平方公里）"
+  },
+  {
+   "id": "lantern-market",
+   "name": "提燈夜市",
+   "at": [
+    588.3,
+    960.0
+   ],
+   "need": "路旁就好",
+   "action": "不動",
+   "sure": true,
+   "doubt": "",
+   "oldAt": [
+    588.3,
+    960.0
+   ],
+   "oldNearest": {
+    "km": 0.1,
+    "road": "candle-market",
+    "roadName": "旅店南路（第三號）",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     588.71,
+     959.6
+    ]
+   },
+   "oldFits": true,
+   "oldEvidence": "海拔 164、草原、坡度 1%、離集水 100 以上的水 10.3 公里（南溪，103 平方公里）、離小溪 8.1 公里（30 平方公里）",
+   "suggestAt": [
+    588.3,
+    960.0
+   ],
+   "moveKm": 0.0,
+   "suggestNearest": {
+    "km": 0.1,
+    "road": "candle-market",
+    "roadName": "旅店南路（第三號）",
+    "level": "車路",
+    "opens": "一開始",
+    "at": [
+     588.71,
+     959.6
+    ]
+   },
+   "suggestEvidence": "海拔 164、草原、坡度 1%、離集水 100 以上的水 10.3 公里（南溪，103 平方公里）、離小溪 8.1 公里（30 平方公里）"
+  }
+ ]
+}

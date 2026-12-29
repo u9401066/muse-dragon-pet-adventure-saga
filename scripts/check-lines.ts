@@ -16,7 +16,6 @@ export function suspects(text: string, spoken: boolean): string[] {
   const p = pieces(text), found = TICS.filter(([, re]) => re.test(text)).map(([name]) => name);
   if (spoken && p.length >= 2 && p.filter((s) => s.length <= 5).length >= 2) found.push('碎句');
   if (spoken && p.length === 1 && p[0]!.length <= 4) found.push('太短');
-  if (text.length > 90) found.push('太長');
   return found;
 }
 
