@@ -58,6 +58,8 @@ export function inspect(z: Zone, room: string|null, images: Map<string,{sha:stri
 
 export function engineSignature(){
   return digest(['assets/map/scale.ts','assets/map/ratio048/facades.ts','src/ui/world/ZoneScene.ts',
+  'src/ui/world/walker.ts','src/ui/world/aloft.ts','src/ui/world/ground.ts',
+  'assets/map/millstone/streets.ts','assets/map/streets/index.ts',
   'assets/map/rooms069/rooms.ts','assets/map/rooms069/floor.ts','assets/map/terrain048/wood.ts',
   'assets/ref/scene-check071/contract.ts'].map(f=>digest(readFileSync(f))).join());
 }

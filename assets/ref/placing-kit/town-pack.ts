@@ -3,7 +3,7 @@ import {loadWorld} from '../../../scripts/check-quests.ts';
 import {present} from '../../../src/engine/map.ts';
 import {scenes} from '../roomqa069/scenes.ts';
 
-const world=loadWorld(),focus=process.argv[2]!=='all';
+const world=loadWorld(),focus=!['all','night'].includes(process.argv[2]??'focus');
 const work=[];
 for(const town of world.zones.slice().sort((a,b)=>Number(b.id==='three-lamps-harbor')-Number(a.id==='three-lamps-harbor'))){
   const targets:Record<string,string[]>={

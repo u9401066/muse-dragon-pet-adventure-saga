@@ -1,5 +1,7 @@
 # 美術交叉審查與領件
 
+[0.8.2 原圖、步態與城鎮實景複驗](round4.md) 收錄這輪的範圍、結果和重拍方式。
+
 從專案根目錄執行。只在開發時使用，不增加玩家要下載的檔案。先同步主線與工作分支。開工前看 [交班串 #33](https://github.com/u9401066/muse-dragon-pet-adventure-saga/issues/33) 及 [畫單](../../../docs/codex-tasks.md)。
 
 ```sh

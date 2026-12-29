@@ -10,14 +10,22 @@ for(const line of read(join(folder,'all.jsonl'))){
  const entry=JSON.parse(line);
  if(entry.state!=='pass')current.set(entry.file,entry);
 }
-const first=new Set(read(join(import.meta.dir,'first.csv')).slice(1).map(l=>l.split('"')[1]));
+// 每筆記錄只佔一行。原圖與用途相同時，也要讓核對原因跟上最新評語。
+const fields=(line:string)=>line.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/).map(s=>
+ s.startsWith('"')&&s.endsWith('"')?s.slice(1,-1).replaceAll('""','"'):s);
+const first=new Set<string>();
+for(const line of read(join(import.meta.dir,'first.csv')).slice(1)){
+ const [file,sha,,note]=fields(line);
+ assert(file&&!first.has(file)&&current.get(file)?.sha===sha&&current.get(file)?.note===note,'首批重複或評語已更新 '+file);
+ first.add(file);
+}
 const totals=new Map<string,number>();
 const stale:string[]=[];
 for(const line of read(join(import.meta.dir,'triage.csv')).slice(1)){
- const [group,tag,file,,,,sha,context]=line.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/);
+ const [group,tag,file,,,note,sha,context]=fields(line);
  assert(group&&file&&['優先','核對','等定稿'].includes(group));
  const item=current.get(file);
- if(!item||item.state!=='review'||item.sha!==sha||item.context!==context)stale.push(file);
+ if(!item||item.state!=='review'||item.sha!==sha||item.context!==context||item.note!==note)stale.push(file);
  assert.equal(tag==='首批',first.has(file));first.delete(file);
  totals.set(group,(totals.get(group)??0)+1);
  current.delete(file);
