@@ -34,7 +34,7 @@ import { Boarding } from '../../engine/ferry.ts';
 import { follow, ontoDeck, walk } from '../../engine/kingdom-walk.ts';
 import { habitatElevation } from '../../engine/landform/ecology.ts';
 import { latLon } from '../../engine/map.ts';
-import { offRoad, wayfinding, type Way } from '../../engine/foot.ts';
+import { offRoad, wayfinding, wayHint, type Way } from '../../engine/foot.ts';
 import { paceOf, sample, SCALE, STROLL, type Pt, type Realm } from '../../engine/realm.ts';
 import { Country, type Mark, type Tale } from './country.ts';
 import { Detour } from './detour.ts';
@@ -261,7 +261,8 @@ export class KingdomScene extends Phaser.Scene {
       const step = work.next();
       if (!step.done) continue;
       this.plan = null;
-      if (!step.value.path.length) emit('hint', '從這裡走不過去。先自己找到大路，再按「沿路走」。');
+      const say = wayHint(this.d.realm.k.geo, [this.party.x / S, this.party.y / S], step.value);
+      if (say) emit('hint', say);
       this.setOff([this.party.x / S, this.party.y / S], to, step.value);
       return;
     } while (performance.now() < until);

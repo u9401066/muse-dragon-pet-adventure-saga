@@ -85,7 +85,7 @@ const DRAWN = 2 / 3;
 const stopOf = (z: Zone) => stopNamed((hostOf(z) ?? z).name).at;
 const WHY: Record<Exclude<Ride, 'ok'>, string> = {
   here: '你現在就在這裡。', unknown: '還沒去過。第一次要自己走，走到了，驛馬才認得路。',
-  closed: '時候還沒到，路口封著。', wild: '這裡沒有大道，驛馬走不進來。先走回大道上，再叫牠。',
+  closed: '時候還沒到，路口封著。', wild: '這裡沒有大道，驛馬走不進來。按「沿路走」先回到大道上，再叫牠。',
 };
 
 export function RealmMap({ head, save, at, zone, target, onRide, onWalk, onSeek }: { /** 面板的分頁列 */ head: ReactNode; save: SaveData; at: readonly [number, number]; /** 人在城鎮裡時，是哪一座 */ zone: Zone | null; target: Zone | undefined; onRide: (z: Zone) => void; /** 沿著大道自己走過去；人在城鎮裡時沒有 */ onWalk?: ((z: Zone) => void) | undefined; /** 帶路去找住下來的失名者 */ onSeek?: Seek }) {

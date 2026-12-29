@@ -87,6 +87,13 @@ export function align(b: Span,p: Body) {
   const over=side-Math.max(b.lo-flare,Math.min(b.hi+flare,side));
   p.x+=b.s*over; p.y-=b.c*over;
 }
+/** 大地圖上這一點在橋的欄杆外面、還不到橋頭的旁邊：從這裡上不了橋，也站不住 */
+export function beyondRail(r: Realm,x: number,y: number): boolean {
+  const b=onBridge(r,x*SCALE,y*SCALE);
+  if(!b)return false;
+  const side=(y*SCALE-b.y)*b.c-(x*SCALE-b.x)*b.s;
+  return side<b.lo || side>b.hi;
+}
 export function walking(r:Realm,from:Body,p:Body,allow:(b:Crossing)=>boolean) {
   const b=onBridge(r,p.x,p.y);
   if(!b)return true;
