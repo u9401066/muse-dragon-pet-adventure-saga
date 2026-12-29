@@ -9,6 +9,7 @@ import { rockFace, shoreEntry, approachByPass } from './landform/relief.ts';
 import connectors from '../content/maps/kingdom-crossroads.json';
 import { expandRoad, type Corridor, type Crossroad } from './crossroads.ts';
 import { aroundGate } from './avenue.ts';
+import { roped, spread, type Barrier, type Laid, type OldRoad, type Span } from './laid.ts';
 import { cutOff } from './landform/townwater.ts';
 /**
  * 能走進去的王國：由全圖的同一份地理（kingdom-shape.json）算出河岸、路面、山腳與森林。
@@ -121,6 +122,12 @@ export class Realm {
   /** 看得到、走得到的路。還沒打開的那幾條是空的，後面的序號不會跟著變 */
   readonly roads: Lines;
   readonly crossroads: readonly Crossroad[];
+  /** 封住的舊路：看得到，不算路 */
+  readonly old: readonly OldRoad[] = [];
+  /** 攔路的繩子 */
+  readonly barriers: readonly Barrier[] = [];
+  /** 走得過去、但是長滿草看不到路的那幾截：第幾條路、從第幾點到第幾點 */
+  readonly bare: readonly (readonly Span[])[] = [];
   readonly rivers: Lines;
   readonly coast: Lines;
   readonly trails: Lines;
@@ -139,35 +146,21 @@ export class Realm {
   /** 大道旁的小站；海上的蓋在自己的小島上 */
   readonly stations: readonly (Station & { isle: Pt | null })[];
 
-  constructor(readonly k: Kingdom, shape: Shape, private grid: Terrain, stations: readonly Station[] = [], waterAt?: (r: Realm) => (x: number, y: number) => boolean, routes: readonly Corridor[] = connectors) {
+  constructor(readonly k: Kingdom, shape: Shape, private grid: Terrain, stations: readonly Station[] = [], waterAt?: (r: Realm) => (x: number, y: number) => boolean, routes: readonly Corridor[] = connectors, /** 照資料鋪的路網；沒有就照底圖算 */ readonly laid?: Laid) {
     const center: Pt = [k.center.at[0], k.center.at[1]];
     this.stops = [k.center, k.practice, ...k.villages, ...k.regions.flatMap((r) => r.stops)].map((s) => ({ name: s.name, at: [s.at[0], s.at[1]] as Pt }));
     this.near = this.stops;
     this.far = [...(k.later ?? []).filter((s) => !s.within), k.finale].map((s) => ({ name: s.name, at: [s.at[0], s.at[1]] as Pt }));
     const still = this.stops.map((s) => s.at);
-    // 往北的大道繞過城堡東側，不從城牆底下穿過去
-    const leave = (pts: readonly Pt[]): Pt[] => { const far = pts.filter((p) => hypot(p[0] - center[0], p[1] - center[1]) > 26); return far[0]![1] < center[1] - 18 && abs(far[0]![0] - center[0]) < 20 ? [center, [center[0] + 11, center[1] + 0.5], [center[0] + 13, center[1] - 12], ...far] : [...pts]; };
-    const harbor = k.regions[4]!.stops[0]!.at, glass = k.villages.find((v) => v.id === 'glass-lake')!.at;
-    const shoreline: Pt[] = [[harbor[0], harbor[1]], [548, 1120], [503, 1158], [452, 1205], [396, 1236], [340, 1252], [290, 1218], [266, 1180], [258, 1146], [266, 1116], [292, 1096], [glass[0], glass[1]]];
-    const lines = [...shape.roads.map((r, i) => aroundGate(wind(leave(r.pts), i * 2.1 + 1, 1, still), center, r.id)), ...shape.lanes.map((l, i) => schoolRoad(wind(l, i * 1.7 + 8, 0.9, still))), wind(shoreline, 4.4, 0.8, still)];
-    this.shore = lines.length - 1;
-    const north=shape.roads.findIndex(r=>r.id==='silver-ridge');
-    if(north>=0)lines[north]=grainRoad(lines[north]!);
-    const east=shape.roads.findIndex(r=>r.id==='old-riverbed');
-    if(east>=0)lines[east]=westBank(lines[east]!);
-    lines[this.shore]=lakeside(lines[this.shore]!);
-    // 離大道有一段的地方（學徒庭），補一條岔路過去
-    const trunk = new Lines(lines), ids = [...shape.roads.map((r) => r.id), ...shape.lanes.map((_, i) => `lane-${i}`), 'shore'];
-    for (const p of still) { if (trunk.near(p[0], p[1], 3)) continue; const hit = trunk.near(p[0], p[1], 60); if (hit) { ids.push(`spur-${lines.length}`); lines.push(wind([hit.at, p], 7, 0.5, [hit.at, p])); } }
-    // 往灰渡的路一直都在，只是蓋在白霧底下
-    const gate = trunk.near(this.far[0]!.at[0], this.far[0]!.at[1], 60);
-    if (gate) ids.push('mist-road'), lines.push(wind([gate.at, ...this.far.slice(gate.d < 3 ? 1 : 0).map((s) => s.at)], 11, 0.9, [gate.at, ...this.far.map((s) => s.at)]));
+    const plan = laid ? spread(laid) : null, built = plan ? { lines: plan.lines, ids: laid!.roads.map((r) => r.id), avenues: plan.avenues, shore: laid!.shore, joined: [] } : this.trace(shape, center, still, routes), { lines, avenues } = built;
+    if (plan) { this.old = laid!.old; this.barriers = laid!.barriers.filter((b) => !b.until); this.bare = plan.bare; }
+    this.shore = built.shore;
     // 聯絡道列在所有舊路之後，保留五區大道、海岸線及橋的序號。只建一次完整的格狀索引。
-    this.crossroads = routes.map(expandRoad);
-    this.roads = new Lines([...lines, ...this.crossroads.map(r=>r.pts)]);
-    this.roadIds = [...ids, ...this.crossroads.map((r) => r.id)];
+    this.crossroads = laid ? laid.roads.map((r, i) => ({ id: r.id, name: r.name, pts: lines[i]! })).slice(5).filter((r, i) => i + 5 !== laid.shore && r.id !== 'mist-road') : built.joined;
+    this.roads = new Lines([...lines, ...built.joined.map(r=>r.pts)]);
+    this.roadIds = [...built.ids, ...built.joined.map((r) => r.id)];
     const shores = [shape.land, ...shape.isles].map((p) => wind(p, 3.3, 0.5, [], true)), main = new Area(shores);
-    this.stations = stations.map((s) => { const hit = this.roads.near(s.at[0], s.at[1], 12), at: Pt = hit ? hit.at : [s.at[0], s.at[1]]; return { ...s, at: [at[0], at[1]] as [number, number], isle: main.has(at[0], at[1]) ? null : [at[0], at[1] - 8.4] as Pt }; });
+    this.stations = stations.map((s) => { const moved = laid?.stations[s.id]; return moved ? { ...s, at: [moved[0], moved[1]] as [number, number] } : s; }).map((s) => { const hit = this.roads.near(s.at[0], s.at[1], 12), at: Pt = hit ? hit.at : [s.at[0], s.at[1]]; return { ...s, at: [at[0], at[1]] as [number, number], isle: main.has(at[0], at[1]) ? null : [at[0], at[1] - 8.4] as Pt }; });
     const isles = this.stations.flatMap((s, i) => (s.isle ? [Array.from({ length: 34 }, (_, n) => { const a = (n / 34) * Math.PI * 2, r = 6.6 + 0.7 * sin(a * 3 + i) + 0.4 * sin(a * 5 + i * 2); return [s.isle![0] + Math.cos(a) * r, s.isle![1] + sin(a) * r * 0.72] as Pt; })] : []));
     this.land = new Area([...shores, ...isles]);
     this.coast = new Lines([...shores, ...isles], true);
@@ -179,12 +172,16 @@ export class Realm {
     this.woods = new Area([wind(shape.forest, 9, 2, [], true)]);
     this.homes = [...k.regions.flatMap((r, biome) => (biome === 4 ? r.stops.slice(0, 1) : r.stops).map((s, i) => ({ biome: biome === 0 && i === 0 ? 5 : biome, at: [s.at[0], s.at[1]] as Pt }))), ...[k.center, k.practice, ...k.villages].map((s) => ({ biome: 5, at: [s.at[0], s.at[1]] as Pt }))];
     this.ways = k.regions.map((r, i) => {
-      const line = lines[i]!, near = (p: readonly number[]) => line.reduce((b, q, j) => (hypot(q[0] - p[0]!, q[1] - p[1]!) < hypot(line[b]![0] - p[0]!, line[b]![1] - p[1]!) ? j : b), 0);
+      const line = avenues[i]!, near = (p: readonly number[]) => line.reduce((b, q, j) => (hypot(q[0] - p[0]!, q[1] - p[1]!) < hypot(line[b]![0] - p[0]!, line[b]![1] - p[1]!) ? j : b), 0);
       const from = near(r.stops[0]!.at), pts = line.slice(from);
       return { pts, marks: r.stops.map((s) => length(line.slice(from, near(s.at) + 1))), total: length(pts) };
     });
     const spots: Spot[] = [], trails: Pt[][] = [];
-    k.regions.forEach((_, region) => {
+    laid?.spots.forEach(({ mouth, at }, i) => {
+      spots.push({ region: floor(i / 10), fork: i % 10, mouth, at });
+      trails.push(wind([mouth, [(mouth[0] + at[0]) / 2, (mouth[1] + at[1]) / 2], at], i, 0.12, [mouth, at]));
+    });
+    if (!laid) k.regions.forEach((_, region) => {
       const { pts, marks } = this.ways[region]!, coast = lines[this.shore]!, along = region === 4 ? coast : pts, total = length(along);
       for (let fork = 0; fork < 10; fork++) {
         // 十個路口平均分在四站之間；第 0、3、6、9 個貼近站口，所以各往前挪一點
@@ -201,12 +198,34 @@ export class Realm {
     this.creek = waterAt?.(this);
   }
 
+  /** 照底圖描路：五條大道、兩條支道、海岸大道、往灰渡的路，再加聯絡道 */
+  private trace(shape: Shape, center: Pt, still: readonly Pt[], routes: readonly Corridor[]): { lines: Pt[][]; ids: string[]; avenues: Pt[][]; shore: number; joined: Crossroad[] } {
+    // 往北的大道繞過城堡東側，不從城牆底下穿過去
+    const leave = (pts: readonly Pt[]): Pt[] => { const far = pts.filter((p) => hypot(p[0] - center[0], p[1] - center[1]) > 26); return far[0]![1] < center[1] - 18 && abs(far[0]![0] - center[0]) < 20 ? [center, [center[0] + 11, center[1] + 0.5], [center[0] + 13, center[1] - 12], ...far] : [...pts]; };
+    const harbor = this.k.regions[4]!.stops[0]!.at, glass = this.k.villages.find((v) => v.id === 'glass-lake')!.at;
+    const shoreline: Pt[] = [[harbor[0], harbor[1]], [548, 1120], [503, 1158], [452, 1205], [396, 1236], [340, 1252], [290, 1218], [266, 1180], [258, 1146], [266, 1116], [292, 1096], [glass[0], glass[1]]];
+    const lines = [...shape.roads.map((r, i) => aroundGate(wind(leave(r.pts), i * 2.1 + 1, 1, still), center, r.id)), ...shape.lanes.map((l, i) => schoolRoad(wind(l, i * 1.7 + 8, 0.9, still))), wind(shoreline, 4.4, 0.8, still)];
+    const shoreAt = lines.length - 1;
+    const north=shape.roads.findIndex(r=>r.id==='silver-ridge');
+    if(north>=0)lines[north]=grainRoad(lines[north]!);
+    const east=shape.roads.findIndex(r=>r.id==='old-riverbed');
+    if(east>=0)lines[east]=westBank(lines[east]!);
+    lines[shoreAt]=lakeside(lines[shoreAt]!);
+    // 離大道有一段的地方（學徒庭），補一條岔路過去
+    const trunk = new Lines(lines), ids = [...shape.roads.map((r) => r.id), ...shape.lanes.map((_, i) => `lane-${i}`), 'shore'];
+    for (const p of still) { if (trunk.near(p[0], p[1], 3)) continue; const hit = trunk.near(p[0], p[1], 60); if (hit) { ids.push(`spur-${lines.length}`); lines.push(wind([hit.at, p], 7, 0.5, [hit.at, p])); } }
+    // 往灰渡的路一直都在，只是蓋在白霧底下
+    const gate = trunk.near(this.far[0]!.at[0], this.far[0]!.at[1], 60);
+    if (gate) ids.push('mist-road'), lines.push(wind([gate.at, ...this.far.slice(gate.d < 3 ? 1 : 0).map((s) => s.at)], 11, 0.9, [gate.at, ...this.far.map((s) => s.at)]));
+    return { lines, ids, avenues: lines.slice(0, 5), shore: shoreAt, joined: routes.map(expandRoad) };
+  }
+
   /**
    * 關著 shut 這幾條路的王國。路面、路邊故事、小站和橋一起收起來，沿路走、驛馬、失名者的巢都問同一份。
    * 山水仍是原來那一份，不重算；依 Realm 記住的結果（橋面、農地、地磚）各記各的，不會混在一起。
    */
   without(shut: ReadonlySet<string>): Realm {
-    const all = this.whole, ids = all.roadIds.filter((id) => shut.has(id));
+    const all = this.whole, ids = [...all.roadIds, ...all.old.map((o) => o.id)].filter((id) => shut.has(id));
     if (!ids.length) return all;
     const known = all.views.get(ids.join());
     if (known) return known;
@@ -216,7 +235,7 @@ export class Realm {
     const joined = all.spots.map((s) => !!roads.near(s.mouth[0], s.mouth[1], HALF.road));
     // graph 是沿路走的路網，記在原來那一份上，這裡要自己重算
     Object.assign(r, {
-      closed: ids.join(), roads, crossroads: all.crossroads.filter((c) => !off.has(c.id)), graph: undefined,
+      closed: ids.join(), roads, old: all.old.filter((o) => !off.has(o.id)), barriers: all.laid?.barriers.filter((b) => !b.until || off.has(b.until)) ?? [], crossroads: all.crossroads.filter((c) => !off.has(c.id)), graph: undefined,
       spots: all.spots.filter((_, i) => joined[i]), trails: new Lines(all.trails.lines.map((l, i) => (joined[i] ? l : []))),
       bridges: all.bridges.filter((b) => !off.has(all.roadIds[b.line]!)),
     });
@@ -313,6 +332,7 @@ export class Realm {
       if (this.stops.some((s) => within(s.at[0] - x, s.at[1] - y, 9))) return 'b';
       const r = this.roads.near(x, y, 7); return r ? 'b' : '~';
     }
+    if (this.barriers.length && roped(this.barriers, x, y)) return '^';
     // 這裡只判斷是否小於 0.12 或大於 2.4，截到 2.5 仍能分辨所有邊界。
     const v = this.verge(x, y, 2.5);
     if (v < 0.12) return '=';
@@ -383,7 +403,13 @@ export class Realm {
   route(from: Pt, to: Pt): Pt[] {
     if (!this.graph) {
       const pts: Pt[] = [], links: number[][] = [], ends: number[] = [];
-      for (const l of [...this.roads.lines, ...this.trails.lines]) { if (!l.length) continue; const base = pts.length; l.forEach((p, i) => { pts.push(p); links.push([]); if (i) { links[base + i]!.push(base + i - 1); links[base + i - 1]!.push(base + i); } }); ends.push(base, pts.length - 1); }
+      // 重鋪的路網裡，小徑只從岔口進出；尾端碰到另一個彎，不可以當近路
+      for (const [n, l] of [...this.roads.lines, ...this.trails.lines].entries()) { if (!l.length) continue; const base = pts.length; l.forEach((p, i) => { pts.push(p); links.push([]); if (i) { links[base + i]!.push(base + i - 1); links[base + i - 1]!.push(base + i); } }); ends.push(base); if (!this.laid || n < this.roads.lines.length) ends.push(pts.length - 1); }
+      // 重鋪的路網裡，兩條路在半路交會，共用的那一點就是路口
+      if (this.laid) {
+        const met = new Map<string, number>();
+        pts.forEach((p, i) => { const key = p.join(), j = met.get(key); if (j === undefined) met.set(key, i); else { links[i]!.push(j); links[j]!.push(i); } });
+      }
       // 端點只接 1.6 單位內的路。首次按「沿路走」時暫借格網找鄰點，
       // 同距離仍選原始序號最小的點，建完圖不再保留這份索引。
       const cells = new Map<number, number[]>(), size = Lines.CELL;

@@ -95,6 +95,7 @@ export function placeIndex(progress:SaveData['progress'], shown:readonly string[
       note:s.isle?'沿著航線找這座小島。船要從哪一面靠岸？':mapHint(s.at),image:STATION[s.id]});
   }
   for(const b of spans(r)){
+    if(!b.gate.verse)continue; // 還沒取名的新橋
     const at:Pt=[b.x/SCALE,b.y/SCALE];
     const arm=feeders.near(...at,1);
     bridge(b.gate,at,arm?tributaries[arm.line]!.name:channelAt(r,at)?.name??'大道');

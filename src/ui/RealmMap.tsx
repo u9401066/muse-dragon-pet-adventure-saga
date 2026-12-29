@@ -46,7 +46,9 @@ const EasternMist=memo(function EasternMist({r,step,hydro}:{r:Realm;step:number;
   const road=r.roads.lines.find(line=>line.at(-1)?.[0]===a && line.at(-1)?.[1]===b);
   const d=road && visible(road);
   // 故事打開的路，底圖上沒有印
-  const late=lateRoads(r).map(visible).join('');
+  const late=lateRoads(r), byLand=late.filter(l=>r.isLand(...l[l.length>>1]!)).map(visible).join(''), bySea=late.filter(l=>!r.isLand(...l[l.length>>1]!)).map(visible).join('');
+  // 封住的舊路只剩一點痕跡
+  const old=r.old.map(o=>visible(o.pts)).join('');
   const bay=townStreams.find(s=>s.name==='灰渡河口灣')!;
   return <svg className="river-lines" viewBox={`0 0 ${kingdom.size.join(' ')}`} aria-hidden="true">
     <defs><radialGradient id="atlas-mist">
@@ -56,7 +58,9 @@ const EasternMist=memo(function EasternMist({r,step,hydro}:{r:Realm;step:number;
     </radialGradient></defs>
     <g fill="none" strokeLinejoin="round">
       {!hydro && step>0 && <path d={visible(bay.path)} stroke="#317793" strokeWidth="1.65"/>}
-      {late && <><path d={late} stroke="#f4e7b8" strokeWidth="6.3" opacity=".9"/><path d={late} stroke="#874127" strokeWidth="3.2"/></>}
+      {old && <path d={old} stroke="#6d5a3a" strokeWidth="2.4" strokeDasharray="2 6" opacity=".75"/>}
+      {byLand && <><path d={byLand} stroke="#f4e7b8" strokeWidth="6.3" opacity=".9"/><path d={byLand} stroke="#874127" strokeWidth="3.2"/></>}
+      {bySea && <path d={bySea} stroke="#fff2c6" strokeWidth="2.6" strokeDasharray="5 6"/>}
       {d && <><path d={d} stroke="#744625" strokeWidth="5.5"/><path d={d} stroke="#eed69b" strokeWidth="3.6"/></>}
     </g>
     <ellipse cx={a+east} cy={b} rx={118*1.12*size} ry={96*1.12*size} fill="url(#atlas-mist)"/>

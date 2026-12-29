@@ -28,7 +28,7 @@ afterEach(() => { realmFor(fresh()); });
 test('名單上的故事和路都找得到；一條都沒列時，就是原來那一份王國', () => {
   const all = realm().whole;
   expect(new Set(all.roadIds).size).toBe(all.roads.lines.length);
-  for (const [id, o] of Object.entries(openings)) { expect(all.roadIds).toContain(id); expect(scriptOf(o.story).nodes).toBeTruthy(); }
+  for (const [id, o] of Object.entries(openings)) { expect([...all.roadIds, ...all.old.map((q) => q.id)]).toContain(id); expect(scriptOf(o.story).nodes).toBeTruthy(); }
   // 有路要等故事，站在上面的舊存檔就得搬
   if (Object.keys(openings).length) expect(net).not.toBe('');
   expect(realmFor(fresh(), {})).toBe(all);

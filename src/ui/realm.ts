@@ -15,8 +15,10 @@ import { type RoadTrace, roadTraceSchema, type Trace, stationFileSchema, wayside
 import waysidesJson from '../content/maps/kingdom-waysides.json';
 import openingsJson from '../content/maps/kingdom-openings.json';
 import movesJson from '../content/maps/kingdom-moves.json';
+import laidJson from '../content/maps/kingdom-laid.json';
 import { apart } from '../engine/company.ts';
 import { waterAt } from '../engine/creeks.ts';
+import { laidIn, without } from '../engine/laid.ts';
 import { shutIn, type Openings } from '../engine/openings.ts';
 import { Realm, type Pt, type Shape } from '../engine/realm.ts';
 import { netOf, resettle, type Relaying } from '../engine/resettle.ts';
@@ -30,6 +32,8 @@ import { traceApproach } from '../engine/road-interactions.ts';
 import type { Mark, Tale } from './world/country.ts';
 import type { SpotMark } from './world/link.ts';
 
+/** 照資料鋪好的路網（content/maps/kingdom-laid.json）；空的就照底圖算 */
+const laid = laidIn(laidJson);
 export const stations = stationFileSchema.parse(stationsJson).stations;
 /** 大道旁的觀察牌；看過的記在旗標裡，手札「沿路看見的」翻得到 */
 export const { waysides, past } = waysideFileSchema.parse(waysidesJson);
@@ -47,14 +51,16 @@ export const originalPages: RoadPage[] = [
     return { ...v, name: v.action.slice(1), look: old?.look ?? v.look, note: old?.note ?? v.note ?? '' };
   }),
 ];
-export const roadPages = [...originalPages, ...onTheRoad(pictures), ...bankSurvey, ...borderPosts, ...borderWildlife, ...schoolPosts, ...cleftPosts, ...junctionPosts];
+export const roadPages: RoadPage[] = [...originalPages, ...onTheRoad(pictures), ...bankSurvey, ...borderPosts, ...borderWildlife, ...schoolPosts, ...cleftPosts, ...junctionPosts]
+  // 路重鋪過，路邊的東西跟著搬
+  .map((w) => { const to = laid?.marks[w.id]; return to ? { ...w, at: [to.at[0], to.at[1]], art: to.art ? [to.art[0], to.art[1]] : w.art } : w; });
 /** 從路上撤下的舊牌子，只給手札用。 */
 export const pastPages = past.map((w) => ({ ...w, url: WAYSIDE[w.id]! }));
 export const pageAt = new Map(roadPages.map(w => [w.id, w]));
 export const lookedAt = (id: string) => `saw:way-${id}`;
 let built: Realm | null = null;
 /** 現在這一本存檔的王國。第一次用到時才算，之後共用；換一本或故事往前了，用 realmFor 換 */
-export const realm = (): Realm => (built ??= new Realm(kingdom, shape as unknown as Shape, terrain, stations, waterAt));
+export const realm = (): Realm => (built ??= new Realm(kingdom, shape as unknown as Shape, terrain, stations, waterAt, undefined, laid));
 /** 哪些路要等故事打開（content/maps/kingdom-openings.json） */
 export const openings: Openings = openingsJson as Openings;
 /** 路重鋪過幾次、舊存檔怎麼搬（content/maps/kingdom-moves.json） */
@@ -67,7 +73,7 @@ export const realmFor = (p: SaveData['progress'], list: Openings = openings): Re
 /** 故事剛打開了一條路，畫面上的地圖還是舊的 */
 export const roadsOpened = (p: SaveData['progress'], drawn: Realm): boolean => viewOf(p, openings) !== drawn;
 /** 後來才打開的路，已經開了的。底圖只印一開始就有的路，這幾條另外描上去 */
-export const lateRoads = (r: Realm, list: Openings = openings): readonly (readonly Pt[])[] => r.roads.lines.filter((l, i) => l.length > 0 && r.roadIds[i]! in list);
+export const lateRoads = (r: Realm, list: Openings = openings): readonly (readonly Pt[])[] => r.roads.lines.flatMap((l, i) => (l.length > 0 && r.roadIds[i]! in list ? (r.bare[i]?.length ? without(l, r.bare[i]) : [l]) : []));
 /** 翻開存檔時人站在大地圖的哪裡：站不住的挪到旁邊；路重鋪過就搬到新的路上，net 是要記下來的路網代號 */
 export function standing(save: SaveData, at: Pt, list: readonly Relaying[] = moves): { at: [number, number]; net?: string } {
   const r = realmFor(save.progress), pos = save.player.mapPos;
@@ -75,7 +81,7 @@ export function standing(save: SaveData, at: Pt, list: readonly Relaying[] = mov
 }
 
 /** 大道旁的痕跡：做完的事，走在路上也看得到（docs/traces.md） */
-export const roadTraces: RoadTrace[] = marksJson.traces.map((t) => roadTraceSchema.parse(t));
+export const roadTraces: RoadTrace[] = marksJson.traces.map((t) => roadTraceSchema.parse(t)).map((t) => { const to = laid?.marks[t.id]; return to ? { ...t, at: [to.at[0], to.at[1]] } : t; });
 export const marksIn = (p: SaveData['progress']): RoadTrace[] => activeTraces({ traces: roadTraces }, p, 0);
 /** 走近時當成一件可以讀的東西 */
 export const markObject = (t: RoadTrace | Trace): ZoneObject => ({ id: t.id, kind: t.kind === 'npc' ? 'npc' : 'clue', sprite: artOf(t), name: t.name ?? '', at: [0, 0], talk: t.talk });

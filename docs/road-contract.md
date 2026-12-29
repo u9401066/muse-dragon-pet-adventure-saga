@@ -455,6 +455,23 @@
 - 不必升存檔版本，除非改了五大區的順序或數量。
 - 測試要放：每區起點、中段、終點、橋上、渡船上、白霧邊、已拿掉的路上，各一份舊存檔。
 
+### 照資料鋪路
+
+規劃好的座標（`routes.json`、`bridges.json`、`crossings.json`）放在同一個資料夾，工具照著鋪。答案改了只換資料，不改程式。
+
+```sh
+bun scripts/lay-roads.ts <資料夾> --dry              # 只列會改什麼、哪些搬不動
+bun scripts/lay-roads.ts <資料夾> --apply --pictures # 寫進工作樹，重算岩壁格，重畫兩張全圖
+bun scripts/lay-roads.ts <資料夾> --check            # 用遊戲自己的走路程式走過每段旅程
+bun scripts/lay-roads.ts --undo                      # 整個放回去
+```
+
+- 路網寫在 `src/content/maps/kingdom-laid.json`，讀法在 `src/engine/laid.ts`。檔案是 `{}` 時照底圖算，一格也不變。
+- 一起寫的還有 `kingdom-openings.json`（哪條路等哪段故事）、`kingdom-moves.json`（舊存檔加一筆）、`kingdom-crags.json`（岩壁格）。
+- 橋用代號對回 `crossings.ts` 的名字和橋名詩。新橋還沒有名字，先做成直接走過去，工具會列出來。遊戲裡沒有水的地方不放橋。
+- 放回去用的原檔在 `dist/laid-before/`。還原以前不要刪 `dist/`。
+- 工具不改 `progress.roads` 的進度，也不改字、不畫新圖。
+
 ## 鋪完路要自動驗的
 
 建議加一支測試，表裡每一列是「從、到、最短、最長、要經過、最少幾座橋」。先放這幾列：

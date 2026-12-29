@@ -336,7 +336,7 @@ export class KingdomScene extends Phaser.Scene {
     const v = hold.on ? 0 : (STROLL * (1 + boots.pace) * dt) / 1000 / S;
     const p = walk(realm, paths, this.party, go.x * v, go.y * v, mayPass, hold.on ? undefined : { boarding: this.boarding, pushing: pushed, goal: this.path.at(-1), path: this.path }), { offer } = p;
     if (p.barred) { this.halt(); this.pace.stop(); paths.release(); }
-    if (p.entered) emit('hint', p.entered.gate.name);
+    if (p.entered?.gate.name) emit('hint', p.entered.gate.name);
     const sky = this.sky = skyAt(sun, p.x, p.y);
     const gust = gustOf(sky), past = this.clock ? time - this.clock : 0;
     // 停住時不走；強風時樹和飛絮走得快一點
