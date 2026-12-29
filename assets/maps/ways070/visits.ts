@@ -155,7 +155,7 @@ export const visits: readonly Visit[] = [
     action: '看鐘架上的繩結', look: '敲鐘的繩子綁起來了，旁邊掛了一塊木板和一支小木槌。隔壁的寶寶這幾天剛學會睡整晚，全村說好了，先改敲木板。' },
   { id: 'roadside-31', region: 'old-riverbed', url: pic31, at: [895.094, 1109.171], reach: 1.5, art: [896.594,1108.89], tall: 1.73,
     action: '問榨糖的師傅', look: '「我煮糖的時候，孩子都守在鍋子旁邊。等我把糖倒完，他們就拿竹片來刮鍋底。我每次都故意留一點點。」' },
-  { id: 'roadside-32', region: 'old-riverbed', url: pic32, at: [991.933, 1159.929], reach: 1.5, art: [993.134,1161.214], tall: 1.46,
+  { id: 'roadside-32', region: 'old-riverbed', url: pic32, at: [991.933, 1159.929], reach: 1.5, art: [993.417,1161.497], tall: 1.46,
     action: '看翻過來的門牌', look: '門牌的正面只有一個數字，背面卻刻得滿滿的：一棵樹、兩間屋子，還有一條通到水井的小路。屋主怕寄信的人找不到，乾脆把地圖刻在後面。' },
   { id: 'roadside-33', region: 'old-riverbed', url: pic33, at: [969.594, 1219.942], reach: 1.5, art: [970.994,1219.761], tall: 1.73,
     action: '問修路的石匠', look: '「這塊石頭要翻過來鋪。你看，底下刻著人家的姓。朝上放，大家天天踩，過幾年就磨不見了。」' },

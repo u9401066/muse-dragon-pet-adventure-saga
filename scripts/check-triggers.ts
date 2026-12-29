@@ -1,5 +1,6 @@
 #!/usr/bin/env bun
 /** 用遊戲的判斷走一輪，不讀玩家存檔。主線與委託另有 tests/trigger.smoke.ts 逐幕走。 */
+import { checkPlacements } from './check-placements.ts';
 import { bridgeFlags, flagOf, towns } from '../src/content/crossings.ts';
 import { fieldIds as fieldTalks } from '../src/content/field-talks.ts';
 import { spans } from '../src/engine/bridges.ts';
@@ -16,6 +17,8 @@ import { seasons } from '../assets/map/daylight/calendar.ts';
 
 export function checkTriggers(query?: string) {
   const r = realm(), errors: string[] = [], detail: string[] = [];
+  const placement = checkPlacements(r, query);
+  errors.push(...placement.errors); detail.push(...placement.detail);
   const ids = fieldIds(), known = new Set(ids), old = oldFarmIds(), farms = cultivatedSites(r);
   const count = new Map<string, number>();
   for (const p of farms) {

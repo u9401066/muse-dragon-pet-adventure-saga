@@ -98,7 +98,7 @@ const RULES: Rule[] = [
   { pattern: /^(src\/ui\/(FoeBook|StoryPanel)|src\/content\/(story|quests|roads|foes)|tests\/foebook)/, label: '證詞關與圖鑑', tests: ['./tests/foebook.smoke.ts'] },
   { pattern: /^(src\/ui\/(BattlePanel|battle\/)|src\/engine\/duel|tests\/(battle-words|duel-hand|first-tap))/, label: '戰鬥畫面', tests: ['./tests/battle-words.smoke.ts', './tests/first-tap.smoke.ts', './tests/architecture.smoke.ts', './tests/duel.smoke.ts', './tests/duel-hand.smoke.ts', './assets/battle/encounters/grade.smoke.ts'] },
   { pattern: /^(assets\/runtime\/capacity|scripts\/art-packs|src\/ui\/(Lineage|useBattle|world\/index))/, label: '圖包與戰鬥貼圖', tests: ['./assets/runtime/capacity/capacity.smoke.ts', './tests/packs.smoke.ts'] },
-  { pattern: /^(src\/engine\/retell|src\/ui\/(Novel|Retelling|StoryPanel|Telling|sprites|useTravel)|src\/content\/(story|quests|roads|schema)|scripts\/(stretches|volume)|tests\/(retell|faces))/, label: '連讀頁與往回看', tests: ['./tests/retell.smoke.ts', './tests/faces.smoke.ts'] },
+  { pattern: /^(scripts\/(check-actors|actors-pending)|assets\/(portraits|avatars)|src\/ui\/(Face\.|art\.|avatars\.|world\/props)|src\/engine\/retell|src\/ui\/(Novel|Retelling|StoryPanel|Telling|sprites|useTravel)|src\/content\/(story|quests|roads|schema)|scripts\/(stretches|volume)|tests\/(retell|faces))/, label: '連讀頁與往回看', tests: ['./tests/retell.smoke.ts', './tests/faces.smoke.ts'] },
   { pattern: /^(src\/engine\/(retell|quest)|src\/content\/(schema|quests\/m7-(beds-and-boats|before-daybreak|open-granary|last-shift))|tests\/relive)/, label: '重演灰渡那一夜', tests: ['./tests/relive.smoke.ts'] },
   // 立盾平常幾顆星、紅牌子時幾顆，寫在這三個檔的句子裡；測試讀檔比對
   { pattern: /^src\/ui\/(first-tips|Campfire|Guide)/, label: '說到立盾的句子', tests: ['./tests/battle-words.smoke.ts'] },
@@ -149,7 +149,7 @@ const RULES: Rule[] = [
   // 走完整部作品要十來秒，只在改到「碰到什麼會演哪一段」的程式時跑；臺詞怎麼改都不影響
   { pattern: /^(src\/(engine\/(trigger|quest|retell|company)|ui\/aims)\.ts|tests\/trigger)/, label: '同一件事不演兩次', tests: ['./tests/trigger.smoke.ts'] },
   { pattern: /^(scripts\/check-triggers|src\/(engine\/(world-events|overheard)|content\/crossings|ui\/(useNotice|usePlay|useTravel|useStory|Inside|peek|roaming|Overheard|crossing))|tests\/world-events)/, label: '世界事件與轉場', tests: ['./tests/world-events.smoke.ts', './tests/observation-trigger.smoke.ts', './tests/crossing.smoke.ts', './tests/overheard.smoke.ts'] },
-  { pattern: /^(scripts\/check-triggers|src\/(engine\/trigger|ui\/(Inside|Nearby|Wayside|peek|realm|nature\/|world\/(hinterland|exploration)))|assets\/map\/road051|tests\/observation-trigger)/, label: '路旁觀察觸發', tests: ['./tests/observation-trigger.smoke.ts'] },
+  { pattern: /^(scripts\/check-(placements|triggers)|assets\/maps\/ways070|src\/(engine\/trigger|ui\/(Inside|Nearby|Wayside|peek|realm|nature\/|world\/(hinterland|exploration)))|assets\/map\/road051|tests\/observation-trigger)/, label: '路旁觀察觸發', tests: ['./tests/observation-trigger.smoke.ts'] },
   { pattern: /^(src\/ui\/world\/(gait|walker)|assets\/map\/(party|folk066)\/|tests\/gait)/, label: '走路的步伐', tests: ['./tests/gait.smoke.ts'] },
   // 每一張受影響的地圖走一遍：小田、名字石、一起蓋的東西和任務都擺上去，擋不擋路只在這裡查
   { pattern: /^(src\/(engine\/(map|quest|trace|trail|plots|stones|mends|company|retell|reach)\.ts|content\/(maps\/(?!streets|kingdom)|quests\/|story\/|traces\/|roads\/|plots|stones|mends|schema)|save\/types)|data\/curriculum-map|scripts\/(check-quests|quest-progress)|assets\/map\/aisles\/|tests\/check-quests)/, label: '任務總檢查', tests: ['./tests/check-quests.smoke.ts'] },

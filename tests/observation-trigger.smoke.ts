@@ -7,7 +7,8 @@ import { apply } from '../src/save/actions.ts';
 import { content } from '../src/ui/content.ts';
 import { handy, Nearby } from '../src/ui/Nearby.tsx';
 import { Lookout, WaysideBook } from '../src/ui/Wayside.tsx';
-import { lookedAt } from '../src/ui/realm.ts';
+import { checkPlacements } from '../scripts/check-placements.ts';
+import { lookedAt, pageAt, realm } from '../src/ui/realm.ts';
 import { newMark, roadTrigger } from '../src/ui/nature/observations.ts';
 import type { Play } from '../src/ui/usePlay.ts';
 import { onPage } from './page.ts';
@@ -67,4 +68,12 @@ test('追趕及城門優先，未知代號不擋路，岩壁獨行、不同潮�
   expect(check('field-relic-track')?.kind).toBe('read');
   save.progress.flags.push(lookedAt('field-relic-track-step'));
   expect(check('field-relic-track')?.kind).toBe('hidden');
+});
+
+test('蚵棚村路邊可以讀潮池圖，也可以問漁人。換回原本長在草地的海葵就要攔下', () => {
+  const item = pageAt.get('roadside-61')!, walker = pageAt.get('roadside-64')!;
+  const old = { ...item, art: [472.349,1184.595] as [number,number], tall: .72 };
+  expect(checkPlacements(realm(), undefined, [item,walker]).errors).toEqual([]);
+  expect(checkPlacements(realm(), undefined, [old]).errors[0]).toContain('潮池');
+  expect(checkPlacements(realm(), undefined, [{...item, id:'new-site'}]).errors[0]).toContain('未登錄');
 });

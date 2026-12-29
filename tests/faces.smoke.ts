@@ -135,3 +135,18 @@ test('露露讀到六年級以後換成大一點的樣子；載入圖時不需�
   s.progress.flags.push(volumeFlag(6));
   expect(lulu()).toEqual(['npc-lulu-grown']);
 });
+
+import { actorRegressions, checkActors } from '../scripts/check-actors.ts';
+
+test('從每次出場反查頭像與地圖。沿路故事不可退成首字，葛倫和葛蘭不共用臉', () => {
+  const report = checkActors();
+  expect(actorRegressions(report)).toEqual([]);
+  const road = report.uses.filter(u=>/^[ws][3-7]-/.test(u.source));
+  expect(road.length).toBeGreaterThan(0);
+  expect(road.filter(u=>!u.face)).toEqual([]);
+  const glen = road.filter(u=>u.source==='s3-ten-empty-shells' && u.name==='葛倫');
+  expect(new Set(glen.map(u=>u.face))).toEqual(new Set(['neutral','determined','surprised','sad'].map(e=>'glen-'+e+'.webp')));
+  expect(glen.every(u=>u.state==='指定表情')).toBeTrue();
+  expect(report.spots.some(s=>s.room)).toBeTrue();
+  expect(report.spots.some(s=>s.path.length)).toBeTrue();
+});

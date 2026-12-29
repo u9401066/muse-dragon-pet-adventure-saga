@@ -76,7 +76,7 @@ for(const fps of [30,60]) for(const reverse of [false,true]) {
     const path = (via ? [...r.route(p,via),...r.route(via,to)] : r.route(p,to)).filter((_,i)=>i%2===0);
     assert(path.length);
     path.push(to);
-    let step = 0, last = 0;
+    let step = 0, last = 0, lastVisible = 0;
     const intervals: number[] = [];
     const found = new Set<string>();
     const tick = Math.ceil(fps*.14), speed=STROLL/SCALE/fps;
@@ -87,14 +87,16 @@ for(const fps of [30,60]) for(const reverse of [false,true]) {
         if(id && (stop || pageIds.has(id)) && !found.has(id)) {
           if(found.size) {
             intervals.push((step-last)/fps);
-            if((step-last)/fps>30)console.log('長段',Array.from(found).at(-1),id,(step-last)/fps);
-            longest=Math.max(longest,(step-last)/fps);
+            if((step-lastVisible)/fps>30)console.log('長段',Array.from(found).at(-1),id,(step-lastVisible)/fps);
+            longest=Math.max(longest,(step-lastVisible)/fps);
             if((step-last)/fps<15) console.log('短段',Array.from(found).at(-1),id,(step-last)/fps);
             shortest=Math.min(shortest,(step-last)/fps);
           }
           last=step;found.add(id);
           if(!stop&&pageIds.has(id))seen.add(id);
         }
+        // 和現役路網巡檢一致，空檔從上一個按鈕消失才開始算。
+        if(id && (stop || pageIds.has(id))) lastVisible=step;
       }
       const k=speed/dist(p,q), next=r.step(...p,(q[0]-p[0])*k,(q[1]-p[1])*k);
       p=[next.x,next.y];
@@ -105,7 +107,7 @@ for(const fps of [30,60]) for(const reverse of [false,true]) {
     assert(Math.max(...intervals)-Math.min(...intervals)>1, "整條道路接近等距 "+to);
     assert(stops.some(s=>dist(s.at,to)<3.6 && found.has(s.name)), '終點沒有按鈕 '+to);
   }
-  console.log(fps,reverse?'回程':'去程',seen.size,'處，間隔秒數',shortest.toFixed(2),longest.toFixed(2));
+  console.log(fps,reverse?'回程':'去程',seen.size,'處，最短兩站間隔',shortest.toFixed(2),'最長無按鈕空檔',longest.toFixed(2));
   // 野外踏查須自己離開大道，分開重播，不能用支線補大道的互動間隔。
   for(const site of bankSurvey){
     assert(!seen.has(site.id),site.name+' 誤觸大道');
@@ -123,6 +125,24 @@ for(const fps of [30,60]) for(const reverse of [false,true]) {
       }
     }
     assert(seen.has(site.id),site.name);
+  }
+  // 東境村落、海角旗臺、北哨與瘦羊縫是離開大道後才看得到的地點。
+  // 由互動範圍外步行靠近，不得借用這幾站縮短大道的空檔。
+  for(const site of roadPages.filter(p=>['border-arch','border-flag','border-raft','school-north','cleft-sign','cleft-inside','cleft-outside','cleft-pen'].includes(p.id))){
+    let reached=false;
+    const speed=STROLL/SCALE/fps, tick=Math.ceil(fps*.14);
+    for(let side=0;side<16&&!reached;side++){
+      const a=(side+(reverse?8:0))*Math.PI/8, dx=Math.cos(a), dy=Math.sin(a);
+      let x=site.at[0]+dx*3.5,y=site.at[1]+dy*3.5;
+      if(!r.dryLand(x,y)||nearestMark(marks,x,y)?.id===site.id)continue;
+      for(let frame=0;frame<fps*3;frame++){
+        const p=r.step(x,y,-dx*speed,-dy*speed);
+        x=p.x;y=p.y;
+        if(frame%tick===0&&!nearestPlace(stops,x,y)&&nearestMark(marks,x,y)?.id===site.id){reached=true;break;}
+      }
+    }
+    assert(reached,site.name+' 走近仍看不到按鈕');
+    seen.add(site.id);
   }
   assert.deepEqual(seen,pageIds);
   assert(longest<=30);

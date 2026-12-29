@@ -7184,3 +7184,13 @@ OpenAI ImageGen 原創，Sharp 分切與編碼。六件鎧甲依序為正面、�
 | `notes/q3-first-loaf.webp` | 手札小註「會吹氣的小幫手」 | 960x640 WebP | 36056 | `1b56d0efbc5829a71ec847cac6c014d81f644da930e6f9092cac469ded30cbc7` | ImageGen 原創鋼筆淡彩手稿，ImageMagick 分圖及 WebP 封裝，標示由程式疊字 |
 | `notes/q3-honey-at-bottom.webp` | 手札小註「熱茶為什麼化得快」 | 960x640 WebP | 27734 | `44adfc898269f07fc71d254e73751f373d76b193e2efb5748fa4b868b556a43e` | ImageGen 原創鋼筆淡彩手稿，ImageMagick 分圖及 WebP 封裝，標示由程式疊字 |
 | `notes/w3-left-by-the-ice.webp` | 手札小註「山椒魚」 | 960x640 WebP | 50350 | `c45b2c2f1d4027d21e2121154071dc5fa8045223cc0f930ba8ac5bf6a327c0a7` | ImageGen 原創鋼筆淡彩手稿，ImageMagick 分圖及 WebP 封裝，標示由程式疊字 |
+| `avatars/casey.webp` | 對話頭像・凱西 | 256×256 WebP | 17200 | `932c4b8484541c7076cc9ee3961d7f90c3c8ec8ef8416f7cfc75f67540b74490` | Codex 以 ImageGen 依人物設定原創 |
+| `avatars/lala.webp` | 對話頭像・菈菈 | 256×256 WebP | 20280 | `5dcdcef78e097f93420840395dd147c6c00604c17e68ea11ea662e7f04e8a2ec` | Codex 以 ImageGen 依人物設定原創 |
+| `avatars/nick.webp` | 對話頭像・尼克 | 256×256 WebP | 18910 | `4a96eeb5d0c882c8d832e331ce130ccb4c5142d9ee56ee96df736a12f5fd0fe5` | Codex 以 ImageGen 依人物設定原創 |
+| `avatars/jonah.webp` | 對話頭像・約拿 | 256×256 WebP | 18598 | `7cef55ce9b71e2baa8e6340ccc0fc1b9ccd0d6710374db4af0d611d4b55fcb0e` | Codex 以 ImageGen 依人物設定原創 |
+| `avatars/pot-seller.webp` | 對話頭像・賣鍋人 | 256×256 WebP | 18940 | `9fd99f9fc6d220fe125cda528cc067567e569a4be08baefa22710c3d252f0ddf` | Codex 以 ImageGen 依人物設定原創 |
+| `avatars/dom.webp` | 對話頭像・多姆 | 256×256 WebP | 18936 | `9fa7263e361a1c6e3ffc141974a7678f1499c3e45d174c9f5e1424b88b213c6b` | Codex 以 ImageGen 依人物設定原創 |
+| `portraits/glen-neutral.webp` | 葛倫（平常） | 627×627 WebP | 78332 | `28f803a5d53a63043c8586b1e57c94bc329d948026b0b7895793bf2add784027` | Codex 以 ImageGen 依人物設定原創 |
+| `portraits/glen-determined.webp` | 葛倫（質問） | 627×627 WebP | 77740 | `c25457e3177da038dc19b2d65f93a6bfac85729ded10480803b9c0ce5079dd53` | Codex 以 ImageGen 依人物設定原創 |
+| `portraits/glen-surprised.webp` | 葛倫（吃驚） | 627×627 WebP | 78828 | `8cd1bb2c4e3edafdbb1ee73b276ea21216ba2121471663aaf0b011577a9256d6` | Codex 以 ImageGen 依人物設定原創 |
+| `portraits/glen-sad.webp` | 葛倫（自責） | 627×627 WebP | 78754 | `b1f6599c9d08a4c209d82c2b21c6d9fbffebc106c2397b39fdd4367b55edfdff` | Codex 以 ImageGen 依人物設定原創 |
