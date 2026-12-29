@@ -55,7 +55,7 @@ import { cleared } from '../../../assets/map/streets/index.ts';
 import { drawRoom, groundLayers, type Tiles } from './ground.ts';
 import { INK } from './ink.ts';
 import { PLOT } from '../../engine/plots.ts';
-import { perch } from './aloft.ts';
+import { perch, tagCenter } from './aloft.ts';
 import { ABOVE_DECK, attire, boots, buttons, deck, emit, hold, mayPass, stick, type Near, type Ground, type Patch } from './link.ts';
 import { overlaps, sheltered } from '../../../assets/map/sightline/view.ts';
 import { detailOf, openedKey } from '../../../assets/map/details.ts';
@@ -686,10 +686,12 @@ export class ZoneScene extends Phaser.Scene {
     for (const a of this.actors) {
       const { tag, img } = a;
       if (!tag) continue;
-      const y = img.y - (a.rise ?? 62), box = { left: img.x - tag.displayWidth / 2, right: img.x + tag.displayWidth / 2, top: y - tag.displayHeight, bottom: y };
+      const x = tagCenter(img.x, tag.displayWidth, l, this.cameras.main.worldView.width);
+      if (x === null) { tag.setAlpha(0); continue; }
+      const y = img.y - (a.rise ?? 62), box = { left: x - tag.displayWidth / 2, right: x + tag.displayWidth / 2, top: y - tag.displayHeight, bottom: y };
       const { lift, alpha } = perch(box, others, under), first = a.lift === undefined;
       a.lift = first ? lift : a.lift! + (lift - a.lift!) * ease;
-      tag.setPosition(img.x, y - a.lift + (this.d.still ? 0 : Math.sin(time / 400) * 2)).setAlpha(first ? alpha : tag.alpha + (alpha - tag.alpha) * ease);
+      tag.setPosition(x, y - a.lift + (this.d.still ? 0 : Math.sin(time / 400) * 2)).setAlpha(first ? alpha : tag.alpha + (alpha - tag.alpha) * ease);
     }
   }
 

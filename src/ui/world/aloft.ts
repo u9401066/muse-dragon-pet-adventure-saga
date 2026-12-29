@@ -6,6 +6,13 @@ const NEAR = 30;
 /** 讓得比這個還多（畫面像素），那個地方已經在按鈕後面了，名字跟著淡掉 */
 const FAR = 56;
 
+/** 名牌貼近左右邊時先往內靠。人物中心離開畫面就收起，避免錯指另一個人。 */
+export function tagCenter(x:number, width:number, left:number, span:number):number|null {
+  const edge = width / 2 + 8;
+  if (x < left || x > left + span || span < edge * 2) return null;
+  return Math.max(left + edge, Math.min(x, left + span - edge));
+}
+
 /** 要往上移多少才不疊到。讓開一個又碰到下一個就再讓；不會往下，下面是人和屋頂 */
 export function aloft(name: Patch, others: Iterable<Patch>, gap = 3): number {
   const beside = [...others].filter((o) => o.left < name.right + gap && o.right > name.left - gap), tall = name.bottom - name.top;

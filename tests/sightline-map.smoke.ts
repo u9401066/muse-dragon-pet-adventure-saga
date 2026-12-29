@@ -2,12 +2,26 @@ import { expect, test } from 'bun:test';
 import { zones } from '../src/ui/content.ts';
 import plots from '../src/content/plots.json';
 import { isBlocked, TILE } from '../src/engine/map.ts';
-import { aloft, fading, perch } from '../src/ui/world/aloft.ts';
+import { aloft, fading, perch, tagCenter } from '../src/ui/world/aloft.ts';
 import { Glade } from '../src/ui/world/glade.ts';
 import { SCALE } from '../src/engine/realm.ts';
 import { TUNE } from '../src/engine/roam/tune.ts';
 
 const person = (x: number, y: number) => ({ x, y, depth: y, visible: true, alpha: 1 });
+
+test('窄螢幕兩側的名牌要讀得完，避開任務記號，不能跟著鏡頭留在場外', () => {
+  for (const width of [320,390,412]) {
+    const left=235, right=left+width;
+    const x=tagCenter(left+10,100,left,width)!;
+    expect(x-50).toBe(left+8);
+    expect(tagCenter(right-8,100,left,width)!+50).toBe(right-8);
+    const mark={left:left+82,right:left+95,top:88,bottom:100};
+    expect(perch({left:x-50,right:x+50,top:82,bottom:102},[mark],[]).lift).toBeGreaterThan(0);
+    expect(tagCenter(left-1,100,left,width)).toBeNull();
+    expect(tagCenter(right+1,100,left,width)).toBeNull();
+    expect(tagCenter(left+50,width,left,width)).toBeNull();
+  }
+});
 // 沒有 frame 的立牌只比外框，不必真的有圖
 const tree = (x: number, y: number, height = 150) => ({ x, y, depth: y, visible: true, active: true, displayWidth: 120, displayHeight: height, originY: 1 }) as never;
 
