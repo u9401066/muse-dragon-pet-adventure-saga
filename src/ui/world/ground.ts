@@ -102,7 +102,8 @@ export function* groundLayers<S extends Sheetlike>(zone: Zone, rows: number, sca
     if (kinds.has('dirt') || kinds.has('cobble')) {
       // 換馬亭蓋在草地上，路緣照它出現以前的彎度畫（牆格是 engine/map.ts 的 present 補的）。當成硬牆會在屋頂旁露出一塊方形草地
       const late = zone.objects.find((o) => o.id === 'relay-house'), [x, y] = late?.at ?? [0, 0], [w, h] = late?.size ?? [0, 0];
-      const bank = (c: number, r: number) => c >= x && c < x + w && r >= y && r < y + h ? '.' : cell(c, r);
+      // 雪蓋住岩石格，上面看不到岩盤的底色。路邊碰到岩石也照雪地收成彎邊，不留方角
+      const bank = (c: number, r: number) => c >= x && c < x + w && r >= y && r < y + h || snowy && cell(c, r) === '#' ? '.' : cell(c, r);
       dirtRoad(g,cols,rows,bank,is('dirt','cobble'),is('dirt'),texture(g,tiles('dirt'),1.37,1.12),snowy);
     }
     if (kinds.has('cobble')) cover(g,cols,rows,is('cobble'),texture(g,tiles('cobble'),1,.84),-2,9,snowy ? '#6d7f9c99' : '#4a3a22cc',3);

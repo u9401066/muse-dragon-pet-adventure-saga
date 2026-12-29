@@ -242,13 +242,12 @@ img.stone { object-fit: contain; }
 /* 小站：全圖上的小字，與手札裡的木章 */
 .sheetmap .camp { position: absolute; transform: translate(-50%, -50%); font-size: 11px; line-height: 1; padding: 3px 5px; border-radius: 9px; color: #6b2c1c; background: #f7ecd0d9; border: 1px solid #a5482f8c; white-space: nowrap; pointer-events: none; }
 /* 城鎮的圈往上提一點，圈底不壓到寫在下面的地名；插著大頭針的那一座就不必再畫圈 */
-.atlas-window .sheetmap .stop::before { transform: translateY(calc(-9px * var(--pin))) scale(var(--pin)); }
+.atlas-window .sheetmap .stop::before { transform: translateY(calc(var(--up, -9px) * var(--pin))) scale(var(--pin)); }
 .atlas-window .sheetmap .stop.mine::before { display: none; }
-/* 「你在這裡」是一根大頭針，針尖對著腳下，不會蓋住寫在地點下面的名字；任務記號讓到旁邊 */
-.sheetmap i { position: absolute; width: 22px; height: 22px; margin: -22px 0 0; box-sizing: border-box; border-radius: 50% 50% 50% 0; background: radial-gradient(circle, #fff6e0 0 3.5px, var(--red) 4px); border: 2.5px solid #fff6e0; box-shadow: 0 0 0 2px var(--ink); transform-origin: 0 100%; transform: rotate(-45deg) scale(var(--pin)); }
-.atlas-window .sheetmap .stop.mine > b { left: calc(50% + 26px * var(--pin)); }
+/* 「你在這裡」是一根大頭針，針尖對著腳下，圓頭和任務記號往不蓋到地名的那一邊讓（map-names.ts） */
+.sheetmap i { position: absolute; width: 22px; height: 22px; margin: -22px 0 0; box-sizing: border-box; border-radius: 50% 50% 50% 0; background: radial-gradient(circle, #fff6e0 0 3.5px, var(--red) 4px); border: 2.5px solid #fff6e0; box-shadow: 0 0 0 2px var(--ink); transform-origin: 0 100%; transform: rotate(calc(-45deg + var(--lean, 0deg))) scale(var(--pin)); }
 .atlas-window .sheetmap .camp { transform: translate(-50%, -50%) scale(var(--pin)); }
-.atlas-window .sheetmap .stop > b { top: calc(22px - 29px * var(--pin)); transform: translate(-50%, -50%) scale(var(--pin)); }
+.atlas-window .sheetmap .stop > b { left: calc(50% + var(--mx, 0px) * var(--pin)); top: calc(22px + var(--my, -29px) * var(--pin)); transform: translate(-50%, -50%) scale(var(--pin)); }
 /* 王國全圖的工具列在紙張外，縮放不會擋住地名。 */
 .atlas-window { flex: 1; min-height: 128px; position: relative; overflow: clip; touch-action: none; cursor: grab; background: #d6c39e55; }
 .atlas-window:active { cursor: grabbing; }

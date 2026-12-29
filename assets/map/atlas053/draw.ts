@@ -204,6 +204,7 @@ for(const {name,x,y,file,w,h} of places){
   // 星塔周圍的 2,400 公尺閉合線很小，入口圓點縮在圈內。
   const small=topo&&name==='星塔';
   towns+=`<circle cx="${x}" cy="${y}" r="${small?1.6:3.6}" fill="#fdf0be" stroke="#582a1c" stroke-width="${small?1:1.8}"/>`;
+  // 地名搬家時，src/ui/map-names.ts 也要跟著改，大頭針和問號才讓得開
   if(name==='長明城')labels+=text(600,850,name,34,red,6);
   else if(name==='北倉鎮')labels+=text(638,345,name,18);
   else if(name==='騎士校場')labels+=text(681,1106,name,18);

@@ -14,7 +14,9 @@ test('全境戶外泥路仍通過各格中心，橋面、山壁、樹叢、石�
     const cols=floor.rows[0]!.length;
     const {is}=surface(floor,rows);
     const road=is('dirt','cobble');
-    const loops=contours(cols,rows,road,(c,r)=>floor.rows[Math.min(r,floor.rows.length-1)]![c]!);
+    // 積雪時岩石格也照雪地收邊（ground.ts），路面一樣要通過格心
+    for (const rock of ['#','.']) {
+    const loops=contours(cols,rows,road,(c,r)=>floor.rows[Math.min(r,floor.rows.length-1)]![c]!.replace('#',rock));
     for (let r=0;r<rows;r++) for (const step of [-6,0,6]) {
       const y=(r+.5)*T+step, hits:number[]=[];
       for (const ring of loops) {
@@ -31,6 +33,7 @@ test('全境戶外泥路仍通過各格中心，橋面、山壁、樹叢、石�
         if(inside && step===0) soil++;
         if(step===0) checked++;
       }
+    }
     }
     const dirt=is('dirt');
     for(const run of lanes(cols,rows,dirt)) for(const {x,y} of run) {

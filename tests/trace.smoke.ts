@@ -1,7 +1,7 @@
 /** 世界的痕跡：做完的事要留在畫面上（docs/traces.md） */
 import { describe, expect, test } from 'bun:test';
 import { traceFileSchema, type TraceFile, type Zone, type ZoneObject } from '../src/content/schema.ts';
-import { activeTraces, leaveTraces, shareOf, stageOf } from '../src/engine/trace.ts';
+import { activeTraces, artOf, leaveTraces, shareOf, stageOf } from '../src/engine/trace.ts';
 import { defaultSave } from '../src/save/types.ts';
 import { objectsOf } from '../src/engine/map.ts';
 import { freshIn, sawFlags, townOf, viewOf } from '../src/ui/aims.ts';
@@ -10,6 +10,7 @@ import '../src/ui/packs-all.ts';
 import { scripts } from '../src/ui/content.ts';
 import { markObject, marksIn, realm, roadTraces } from '../src/ui/realm.ts';
 import { bodyOf, SHEETS } from '../src/ui/world/props.ts';
+import { CLOSE } from '../src/ui/Telling.tsx';
 import { checkPlaces, loadWorld } from '../scripts/check-quests.ts';
 
 const file = (traces: object[]): TraceFile => traceFileSchema.parse({ zone: 'town', stages: [0, 0.34, 0.67, 1].map((share) => ({ share, text: '一句話', see: ['一件事'] })), traces });
@@ -18,6 +19,10 @@ const town = { id: 'town', story: 'ch-town', spawn: [1, 1], rows: ['....', '....
 const progress = (...done: string[]) => { const p = defaultSave().progress; for (const d of done) { const [id, ending] = d.split(':'); p.story[id!] = { beat: 1, at: null, ending: ending ?? 'end', turns: [] }; } return p; };
 
 describe('世界的痕跡', () => {
+  test('要數數量的東西查看時會放大：番薯三個階段和麥苗都認得，借同一張圖的馬鈴薯不放大', () => {
+    const near = traceFiles.flatMap((f) => f.traces).filter((t) => CLOSE[artOf(t)]).map((t) => t.name);
+    expect(near.sort()).toEqual(['冒芽的番薯', '分出去的番薯枝', '爬上窗框的番薯藤', '結霜的麥苗'].sort());
+  });
   test('做完才出現；不同的結局留下不同的東西', () => {
     const f = file([prop, { ...prop, id: 'tr-a', ending: 'a' }, { ...prop, id: 'tr-b', ending: 'b' }]);
     expect(activeTraces(f, progress(), 0)).toEqual([]);

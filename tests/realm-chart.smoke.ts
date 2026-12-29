@@ -15,6 +15,8 @@ import { inferredStreams } from '../src/engine/landform/network.ts';
 import { Lines, type Pt } from '../src/engine/realm.ts';
 import { brooks } from '../src/engine/landform/brooks.ts';
 import { townStreams } from '../src/engine/landform/townwater.ts';
+import { DRAWN, MARK, markSides, nameBoxes, pinAt, RING, ringLift } from '../src/ui/map-names.ts';
+import { stopNamed } from '../src/ui/content.ts';
 import { easternPath } from '../src/engine/landform/eastern-bed.ts';
 
 const none=()=>{};
@@ -151,4 +153,26 @@ test('水文圖各河段箭頭兩端都在同一條河心上，箭頭指向下�
       }
     }
   } finally {r.retreat(previous);}
+});
+
+test('全圖上，城鎮的圈、任務記號和「你在這裡」的圓頭都不蓋住地名；梨坡關、舊渡口、東橋遺址擠在一起也一樣',()=>{
+  type Round={at:Pt;r:number};
+  for(const topo of [false,true]) for(const step of [0,1,2,3]) {
+    const far=FAR.filter(f=>f.step<=step), names=nameBoxes(topo,far);
+    const covers=(o:Round)=>names.some(([l,t,r,b])=>Math.hypot(o.at[0]-Math.min(Math.max(o.at[0],l),r),o.at[1]-Math.min(Math.max(o.at[1],t),b))<o.r-1);
+    const stops=zones.filter(z=>stopNamed(z.name)&&!FAR.some(f=>f.name===z.name&&f.step>step)).map(z=>({at:stopNamed(z.name).at as Pt,mark:true,name:z.name}))
+      .filter((s,i,all)=>all.findIndex(o=>o.at.join()===s.at.join())===i);
+    expect(stops.length).toBeGreaterThan(20);
+    for(const {at,name} of stops) if(covers({at:[at[0],at[1]+ringLift(at,names)/DRAWN],r:RING/DRAWN})) throw Error(`${name}的圈蓋住地名`);
+    // 站在每一站、以及梨坡關西邊的路上（那裡離三個地名都很近）
+    for(const me of [...stops.map(s=>s.at),[873.4,978.3] as const]) {
+      const {turn,head}=pinAt(me,names), tip=Math.hypot(head.at[0]-me[0],head.at[1]-me[1]);
+      if(covers(head)) throw Error(`大頭針蓋住地名：${me} 倒向 ${turn}`);
+      expect(tip*DRAWN).toBeCloseTo(15.6,5);
+      markSides(stops,names,head).forEach(([dx,dy],i)=>{
+        const s=stops[i]!, at:Pt=[s.at[0]+dx/DRAWN,s.at[1]+dy/DRAWN];
+        if(covers({at,r:MARK/DRAWN})) throw Error(`${s.name}的記號蓋住地名（站在 ${me}）`);
+      });
+    }
+  }
 });

@@ -17,6 +17,7 @@ import { townStreams } from '../engine/landform/townwater.ts';
 import { MIST, type Pt, type Realm } from '../engine/realm.ts';
 import mapImage from '../../assets/maps/kingdom.webp';
 import type { Zone } from '../content/schema.ts';
+import { DRAWN, farWord, markSides, MARK, nameBoxes, pinAt, ringLift, type Box } from './map-names.ts';
 import { rideTo, visited, type Ride } from '../engine/chart.ts';
 import { onOffer, stateOf, trackedOf, sealed } from '../engine/quest.ts';
 import type { SaveData } from '../save/types.ts';
@@ -30,6 +31,7 @@ import { lateRoads, realm, realmFor, stampOf } from './realm.ts';
 import './homes.css';
 
 const bend = [877,940] as const;
+const farShown=(r:Realm,step:number)=>FAR.filter(p=>p.step<=step && !r.fade(...p.at));
 
 // 底圖不印灰渡支路和河口灣。從行走地圖取回露出白霧的部分，各圖層共用。
 const EasternMist=memo(function EasternMist({r,step,hydro}:{r:Realm;step:number;hydro:boolean}){
@@ -65,13 +67,12 @@ const EasternMist=memo(function EasternMist({r,step,hydro}:{r:Realm;step:number;
     </g>
     <ellipse cx={a+east} cy={b} rx={118*1.12*size} ry={96*1.12*size} fill="url(#atlas-mist)"/>
     {!east && <text x={a} y={b+8} textAnchor="middle" letterSpacing="4" fontSize={20*size} fill="#897960">此處無圖</text>}
-    {/* 梨坡關和晚梨村相距只有 32 格，地名向兩側讓，灰渡的字避開河口灣。 */}
-    {FAR.filter(p=>p.step<=step && !r.fade(...p.at)).map(({name,at:[x,y],step})=>
+    {farShown(r,step).map((p)=>{ const {name,at:[x,y]}=p, [u,v,size]=farWord(p); return (
       <g key={name}>
         <circle cx={x} cy={y} r="3.6" fill="#fdf0be" stroke="#582a1c" strokeWidth="1.8"/>
-        <text x={x+(step===1?-18:22)} y={y+29} fontSize="19" fontWeight="700" textAnchor="middle"
+        <text x={u} y={v} fontSize={size} fontWeight="700" textAnchor="middle"
           fill="#422712" stroke="#f6e7bf" strokeWidth="4.5" paintOrder="stroke">{name}</text>
-      </g>)}
+      </g>);})}
   </svg>;
 });
 
@@ -87,8 +88,6 @@ function Channels(){
   </svg>;
 }
 
-/** 小圖照這個大小排：一格 2/3 像素，正好是打開全圖時的樣子。再縮小，小圖和挪開的距離會一起縮，排法不變 */
-const DRAWN = 2 / 3;
 const stopOf = (z: Zone) => stopNamed((hostOf(z) ?? z).name).at;
 const WHY: Record<Exclude<Ride, 'ok'>, string> = {
   here: '你現在就在這裡。', unknown: '還沒去過。第一次要自己走，走到了，驛馬才認得路。',
@@ -133,14 +132,19 @@ export function RealmMap({ head, save, at, zone, target, onRide, onWalk, onSeek 
     return { z, been, goal: goal?.id === z.id, taken: here.filter((o) => o.state === 'taken').length, open: been ? here.filter((o) => o.state === 'open').length : 0 };
   }).filter((s) => s.been || s.goal || (s.z.closed && !sealed(s.z, progress)));
   const camps = realm().stations.filter((s) => !realm().fade(...(s.isle ?? s.at)) && progress.flags.includes(stampOf(s.id)));
-  /** 我就站在這裡：小旗子插在上面，任務記號讓到旁邊 */
+  // 大頭針和任務記號都讓開地名
+  const pinned = useMemo(() => {
+    const names: Box[] = [...nameBoxes(topo, farShown(realm(), realm().mistStep)), ...camps.map((s): Box => { const [x, y] = s.isle ?? s.at, half = s.name.length * 5.5 / DRAWN; return [x - half, y - 8.5 / DRAWN, x + half, y + 8.5 / DRAWN]; })], pin = pinAt(me, names);
+    return { ...pin, lifts: spots.map((s) => ringLift(stopOf(s.z), names)), sides: markSides(spots.map((s) => ({ at: stopOf(s.z), mark: s.goal || s.taken + s.open > 0 })), names, pin.head) };
+  }, [topo, realm().mistStep, me.join(), camps.length, spots.map((s) => [s.z.id, s.goal, s.taken, s.open]).join()]);
+  /** 我就站在這裡：大頭針插在上面，不必再畫圈 */
   const mine = (z: Zone) => { const [x, y] = stopOf(z); return Math.hypot(x - me[0], y - me[1]) < 12; };
   // 住下來的失名者。小圖避開城鎮、任務記號、小站的字和孩子站的地方，用細線牽回牠住的地方
   const homes = useMemo(() => lodges({ progress }), [progress]), dens = hydro || peaks || compare ? [] : homes, lodge = !pick && dens.find((h) => h.id === den);
   const shifts = useMemo(() => spread(homes.map((h) => h.at), [
-    { at: [me[0], me[1] - 15 / DRAWN], r: 15 }, ...spots.flatMap(({ z, goal, taken, open }) => { const [x, y] = stopOf(z); return [{ at: [x, y - 9 / DRAWN] as const, r: 13 }, ...(goal || taken || open ? [{ at: [x + (mine(z) ? 26 / DRAWN : 0), y - 29 / DRAWN] as const, r: 12 }] : [])]; }),
+    { at: pinned.head.at, r: 15 }, ...spots.flatMap(({ z, goal, taken, open }, i) => { const [x, y] = stopOf(z), [dx, dy] = pinned.sides[i]!; return [{ at: [x, y + pinned.lifts[i]! / DRAWN] as const, r: 13 }, ...(goal || taken || open ? [{ at: [x + dx / DRAWN, y + dy / DRAWN] as const, r: MARK }] : [])]; }),
     ...camps.flatMap((s) => { const [x, y] = s.isle ?? s.at, half = s.name.length * 5.5; return [-half, 0, half].map((dx) => ({ at: [x + dx / DRAWN, y] as const, r: 9 })); }),
-  ], DRAWN), [homes, me.join(), camps.length, spots.map((s) => [s.z.id, s.goal, s.taken, s.open]).join()]);
+  ], DRAWN), [homes, camps.length, pinned]);
   const info = pick && spots.find((s) => s.z.id === pick.id)!, ride = pick && rideTo(pick, zone?.id ?? null, road, progress), following = trackedOf(quests, progress);
   const css = ([x, y]: readonly [number, number]) => ({ left: `${(x / W) * 100}%`, top: `${(y / H) * 100}%` });
   const location = pick ? stopOf(pick) : probe ?? me;
@@ -176,11 +180,11 @@ export function RealmMap({ head, save, at, zone, target, onRide, onWalk, onSeek 
         {peaks && <MountainChart at={location} level={level}/>}
         {dens.map((h, i) => { const [dx, dy] = shifts[i]!, { left, top } = css(h.at); return <button key={h.id} type="button" className={`stop foe-pin ${lodge && lodge.id === h.id ? 'on' : ''}`} aria-label={`${h.name}，住在${h.where}`}
           style={{ '--x': left, '--y': top, '--dx': dx, '--dy': dy, '--long': Math.hypot(dx, dy), '--turn': `${Math.atan2(-dy, -dx)}rad` } as CSSProperties} onClick={() => { setPin(undefined); setPick(null); setDen(h.id); }}><u /><FoeFace id={h.id} /></button>; })}
-        {!hydro && !peaks && spots.map((s) => <button key={s.z.id} type="button" className={`stop ${s.been ? 'been' : ''} ${pick === s.z ? 'on' : ''} ${mine(s.z) ? 'mine' : ''}`} style={css(stopOf(s.z))} aria-label={s.z.name} onClick={() => {setPin(undefined);setDen('');setPick(s.z);}}>
+        {!hydro && !peaks && spots.map((s, i) => <button key={s.z.id} type="button" className={`stop ${s.been ? 'been' : ''} ${pick === s.z ? 'on' : ''} ${mine(s.z) ? 'mine' : ''}`} style={{ ...css(stopOf(s.z)), '--up': `${pinned.lifts[i]}px`, '--mx': `${pinned.sides[i]![0]}px`, '--my': `${pinned.sides[i]![1]}px` } as CSSProperties} aria-label={s.z.name} onClick={() => {setPin(undefined);setDen('');setPick(s.z);}}>
           {s.goal ? <b className="main">！</b> : s.taken ? <b className="taken">！</b> : s.open ? <b className="open">？</b> : null}</button>)}
         {!hydro && !peaks && camps.map((s) => <span key={s.id} className="camp" style={css(s.isle ?? s.at)}>{s.name}</span>)}
         {(topo || pin) && probe && !pick && !realm().fade(...probe) && <span className="probe" aria-label="測量點" style={css(probe)} />}
-        <i style={css(me)} aria-label="你在這裡" /></ZoomSheet>
+        <i style={{ ...css(me), '--lean': `${pinned.turn}deg` } as CSSProperties} aria-label="你在這裡" /></ZoomSheet>
       {/* 點了住下來的那一隻，下面就說牠；矮的手機放不下兩段字 */}
       {!lodge && <p className="reading" aria-live="polite">{compare && !pick && !probe ? riverCaption : topo ?
         hidden ? '白霧遮住了這一帶，先到別處量量看。' :

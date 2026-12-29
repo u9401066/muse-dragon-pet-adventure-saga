@@ -41,8 +41,8 @@ function FieldVisit({entry,flags,onClose,onSkip}:{entry:Note;flags:readonly stri
       {open && prior.map(old=><details key={old.id}><summary>上回看到的　{old.name}</summary><p>{old.kind==='沿路生態'?old.look:old.note}</p></details>)}
     </div>
     <div className="row">
-      {!open && <button type="button" className="quiet" onClick={()=>setOpen(true)}>{entry.inspect}</button>}
-      <button type="button" data-back className="go" onClick={open?onClose:onSkip}>{open?'記進手札':'先離開'}</button>
+      <button type="button" data-back className={open?'go':'quiet'} onClick={open?onClose:onSkip}>{open?'記進手札':'先離開'}</button>
+      {!open && <button type="button" className="go" onClick={()=>setOpen(true)}>{entry.inspect}</button>}
     </div>
   </section>;
 }

@@ -90,7 +90,7 @@ function Talk({ play, save, o }: Page<'talk'>) {
   const lines = [...(o.hello ? [o.hello] : []), ...(o.o.tended ?? []), ...(o.o.tended && !o.o.changed ? [] : words(o.o)), ...(o.o.left ?? []).flatMap((t) => t.talk ?? []), ...(echo ? [echo.text] : [])];
   const sign = folkAt(zone.id)?.signs.find((s) => s.on === o.o.id);
   // 說到一半離開，不算聽過；再按一次就從頭說
-  return <><Bubble key={o.line} below={sign && o.line === 0 && save.settings.sea !== 'off' ? <Sign sign={sign} /> : <CloseUp sprite={o.o.sprite} name={o.o.name} />} who={folkName(o.o.name)} face={o.o.kind === 'npc' ? PEOPLE[o.o.name] ?? '' : undefined} text={gentleText(lines[o.line]!)}
+  return <><Bubble key={o.line} below={sign && o.line === 0 && save.settings.sea !== 'off' ? <Sign sign={sign} /> : <CloseUp of={o.o} />} who={folkName(o.o.name)} face={o.o.kind === 'npc' ? PEOPLE[o.o.name] ?? '' : undefined} text={gentleText(lines[o.line]!)}
     onNext={() => {
       if (o.line + 1 < lines.length) return show({ ...o, line: o.line + 1 });
       if (echo) act({ type: 'flag', flag: echo.flag });
@@ -114,17 +114,19 @@ export function Telling({ play, save }: { play: Play; save: SaveData }) {
 }
 
 /** 數量是線索的東西，只有玩家看它時才用同一張透明圖放大。換階段不沿用上一張。 */
-function CloseUp({ sprite, name }: { sprite: string; name: string }) {
-  const key = sprite.split('|')[0];
-  const src = key === 'trace-wheat-ankle' || key === 'trace-potato-vine' || key === 'trace-potato-cup'
-    ? TRACE[key.slice(6)] : undefined;
-  return src ? <Plate key={src} src={src} name={name} /> : null;
+export function CloseUp({ of: { sprite, name } }: { of: ZoneObject }) {
+  const tall = CLOSE[sprite], src = tall && TRACE[sprite.slice(6).split('|')[0]!];
+  return src ? <Plate key={src} src={src} name={name} tall={tall} /> : null;
 }
+/** 哪幾樣會放大、放到多高（像素）。連備用的圖一起認：市集的馬鈴薯也借用番薯枝那張圖，它不放大。番薯枝是橫的一排，放矮一點 */
+export const CLOSE: Record<string, number> = { 'trace-wheat-ankle|detail-floor-sprout': 300, 'trace-potato-cup|detail-window-pot': 300, 'trace-potato-vine|detail-window-pot': 300, 'trace-potato-cuttings|detail-window-pot': 140 };
 
-function Plate({ src, name }: { src: string; name: string }) {
+function Plate({ src, name, tall }: { src: string; name: string; tall: number }) {
   const url = useArt(src);
   return url ? <img src={url} alt={name} style={{
-    display: 'block', height: 'min(34vh, 300px)', maxWidth: '96%', objectFit: 'contain',
-    margin: '0 auto 8px', pointerEvents: 'none', filter: 'drop-shadow(0 3px 5px #24130980)',
+    display: 'block', height: `min(34vh, ${tall}px)`, maxWidth: '96%', objectFit: 'contain', boxSizing: 'border-box',
+    // 墊一張紙，數的時候才不會和後面的房間混在一起
+    padding: 10, background: '#f7ecd0f0', border: '2px solid #a5815088', borderRadius: 10,
+    margin: '0 auto 8px', pointerEvents: 'none', boxShadow: '0 3px 8px #24130980',
   }} /> : null;
 }
