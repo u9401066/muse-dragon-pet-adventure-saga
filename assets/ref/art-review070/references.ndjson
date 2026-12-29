@@ -310,3 +310,6 @@
 {"file":"assets/ref/roads080/south.jpg","sha":"c30890d1d1778516ab5a333b29470d13e0f50c5dd485cfca6d2e0a8eb5ffb486","use":"開發參考","note":"南部路網分區，海岸線、水路和陸路另列。"}
 {"file":"assets/ref/roads080/west.jpg","sha":"d71421adcd33e4bdd3ca31adfd373f88a44df44e832b1011b08628ecda91a4ae","use":"開發參考","note":"西側路網分區，確認鏡湖周圍的分歧與接岸位置。"}
 {"file":"assets/ref/ruins090/map.jpg","sha":"2d89b560851715a436b655b10ce986b9f6b6e60c561e944d85783ad55d839e3e","use":"開發參考","note":"十九處遺跡位置與分區的討論圖，內容另見 13761e44 的審查意見，非正式場景美術。"}
+{"file":"assets/ref/art-review070/proof080/clues.jpg","sha":"f8c7ae73bfbb5f559ec060870ff422ab376df74727e5c0e8234bf08d5f830c47","use":"開發參考","note":"七井番薯與衡塔麥苗的物證放大實景，下方為裝備與任務原圖對照。"}
+{"file":"assets/ref/art-review070/proof080/room.jpg","sha":"f6c062ccb95b28e4ddfcbbcb9948410438797fa79f36e2fe2f3a33945018e7b3","use":"開發參考","note":"洗衣房與晚鐘號艙內各一組前後對照，核對船肋、燈具與人物通路。"}
+{"file":"assets/ref/art-review070/proof080/street.jpg","sha":"68e1007f8ad22731a96e452136ad223af2c5f86aa2f1b037c46074cb88d82d23","use":"開發參考","note":"同一門階敲門前後，染坊藍線巢與五雛遷上屋簷，依序對照直式實景。"}
