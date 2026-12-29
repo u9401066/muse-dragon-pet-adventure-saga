@@ -1,5 +1,5 @@
 import { animalArt } from '../../../../src/ui/world/fauna.ts';
-import { sitesOf } from '../../../map/road051/observations.ts';
+import { sitesOf,walkOf } from '../../../map/road051/observations.ts';
 import { TownPaths } from '../../../../src/engine/walls.ts';
 import { nearestPlace } from '../../../../src/engine/road-interactions.ts';
 import { Survey, wayside } from '../../../../src/ui/world/survey.ts';
@@ -134,9 +134,9 @@ async function batch(start:number,n:number){
     try{await tile(t)}catch(err){failed.push({i:tiles[t]!.i,j:tiles[t]!.j,error:String(err)})}
   }
 }
-function result(){return {fields:sitesOf(world).map(s=>s.road),blocked,scannedProps,junctions,roadTiles,doors:ground.entries.length,dock,water,sharp,strongest,tiles:tiles.length,lines:lanes.length,joins,tested,masked,checks,extra,failed,holes,seams,bends}}
+function result(){return {walks:walkOf(world).stops.map(s=>s.id),fields:sitesOf(world).map(s=>s.road),blocked,scannedProps,junctions,roadTiles,doors:ground.entries.length,dock,water,sharp,strongest,tiles:tiles.length,lines:lanes.length,joins,tested,masked,checks,extra,failed,holes,seams,bends}}
 async function photo(x:number,y:number,w=390,h=390,field?:string){
-  const site=field ? sitesOf(world).find(s=>s.road===field) : undefined;
+  const site=field ? sitesOf(world).find(s=>s.road===field)??walkOf(world).stops.find(s=>s.id===field) : undefined;
   if(field && !site)throw Error('沒有觀察位置 '+field);
   if(site) {
     x=site.at[0]*S;y=site.at[1]*S;
