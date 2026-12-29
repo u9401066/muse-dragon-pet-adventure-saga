@@ -3,6 +3,14 @@
  * 這裡的圖以每格 96 px 繪製，縮放是 .5（docs/codex-tasks.md〈七井礦場：搬走的人留下的地方〉）。
  */
 export const fits = {
+  // 室內的湯碗寬約 27 像素。室外的小石圈與泥鞋各占一格。
+  'judge-bowl': { scale: .17, foot: .97 },
+  'warm-place': { scale: .16, foot: .97 },
+  'ugly-soup': { scale: .16, foot: .97 },
+  'cold-pot': { scale: .2, foot: .97 },
+  'cat-pot': { scale: .2, foot: .97 },
+  'wheat-crack': { scale: .2, foot: .97 },
+  'grass-shoes': { scale: .15, foot: .97 },
   // 晾鞋架留在一格內。杯碗和盆栽用一格內的桌面，窗框掛信要容得下木夾。
   'shoe-rails': { scale: .23, foot: .97 },
   'joanna-sprout': { scale: .19, foot: .97 },

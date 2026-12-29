@@ -62,310 +62,317 @@ import trace29 from '../../assets/map/traces/button-dish.webp';
 import trace30 from '../../assets/map/traces/castle-together.webp';
 import trace31 from '../../assets/map/traces/cat-hole-bucket.webp';
 import trace32 from '../../assets/map/traces/cat-on-shift.webp';
-import trace33 from '../../assets/map/traces/chalk-game.webp';
-import trace34 from '../../assets/map/traces/chicks-line.webp';
-import trace35 from '../../assets/map/traces/chicks-three.webp';
-import trace36 from '../../assets/map/traces/chime-free.webp';
-import trace37 from '../../assets/map/traces/chime-two-rounds.webp';
-import trace38 from '../../assets/map/traces/chopstick-pot.webp';
-import trace39 from '../../assets/map/traces/circle-prints.webp';
-import trace40 from '../../assets/map/traces/clean-stone.webp';
-import trace41 from '../../assets/map/traces/cloak-hook.webp';
-import trace42 from '../../assets/map/traces/cloth-arrow.webp';
-import trace43 from '../../assets/map/traces/cloth-strips.webp';
-import trace44 from '../../assets/map/traces/coin-bowl.webp';
-import trace45 from '../../assets/map/traces/cork-line.webp';
-import trace46 from '../../assets/map/traces/cough-sheet.webp';
-import trace47 from '../../assets/map/traces/covered-tea.webp';
-import trace48 from '../../assets/map/traces/crate-bowl.webp';
-import trace49 from '../../assets/map/traces/crawl-crab.webp';
-import trace50 from '../../assets/map/traces/crumb-mouse.webp';
-import trace51 from '../../assets/map/traces/crumbs-sill.webp';
-import trace52 from '../../assets/map/traces/crust-dish.webp';
-import trace53 from '../../assets/map/traces/crutch.webp';
-import trace54 from '../../assets/map/traces/cup-flower.webp';
-import trace55 from '../../assets/map/traces/cup-stack.webp';
-import trace56 from '../../assets/map/traces/dandelion-bare.webp';
-import trace57 from '../../assets/map/traces/dandelion.webp';
-import trace58 from '../../assets/map/traces/deck-potato-1.webp';
-import trace59 from '../../assets/map/traces/deck-potato-2.webp';
-import trace60 from '../../assets/map/traces/deck-potato-3.webp';
-import trace61 from '../../assets/map/traces/dipped-candles.webp';
-import trace62 from '../../assets/map/traces/donkey-clinic.webp';
-import trace63 from '../../assets/map/traces/double-bow-boat.webp';
-import trace64 from '../../assets/map/traces/drag-marks.webp';
-import trace65 from '../../assets/map/traces/dragon-cushion.webp';
-import trace66 from '../../assets/map/traces/dragon-rolls.webp';
-import trace67 from '../../assets/map/traces/ducks-afloat.webp';
-import trace68 from '../../assets/map/traces/duty-box.webp';
-import trace69 from '../../assets/map/traces/dyed-yarn.webp';
-import trace70 from '../../assets/map/traces/ear-cap.webp';
-import trace71 from '../../assets/map/traces/edge-bell.webp';
-import trace72 from '../../assets/map/traces/egg-barrel.webp';
-import trace73 from '../../assets/map/traces/eggshell.webp';
-import trace74 from '../../assets/map/traces/empty-lodge.webp';
-import trace75 from '../../assets/map/traces/evening-bench.webp';
-import trace76 from '../../assets/map/traces/faceless-knight.webp';
-import trace77 from '../../assets/map/traces/feather-pole-hats.webp';
-import trace78 from '../../assets/map/traces/ferry-picture.webp';
-import trace79 from '../../assets/map/traces/filled-hole.webp';
-import trace80 from '../../assets/map/traces/fire-ring.webp';
-import trace81 from '../../assets/map/traces/flower-pots.webp';
-import trace82 from '../../assets/map/traces/flower-sill.webp';
-import trace83 from '../../assets/map/traces/fog-bottle.webp';
-import trace84 from '../../assets/map/traces/foot-prints-line.webp';
-import trace85 from '../../assets/map/traces/four-seeds.webp';
-import trace86 from '../../assets/map/traces/fourth-rule.webp';
-import trace87 from '../../assets/map/traces/framed-replies.webp';
-import trace88 from '../../assets/map/traces/glove-flower.webp';
-import trace89 from '../../assets/map/traces/gloves-nail-single.webp';
-import trace90 from '../../assets/map/traces/gloves-nail.webp';
-import trace91 from '../../assets/map/traces/goat-on-table.webp';
-import trace92 from '../../assets/map/traces/goose-ferry.webp';
-import trace93 from '../../assets/map/traces/green-cape.webp';
-import trace94 from '../../assets/map/traces/green-thread.webp';
-import trace95 from '../../assets/map/traces/gull-chicks.webp';
-import trace96 from '../../assets/map/traces/gull-eggs.webp';
-import trace97 from '../../assets/map/traces/gull-hop.webp';
-import trace98 from '../../assets/map/traces/half-door-horse.webp';
-import trace99 from '../../assets/map/traces/half-feather-hat.webp';
-import trace100 from '../../assets/map/traces/hanging-lantern-iron.webp';
-import trace101 from '../../assets/map/traces/happy-mackerel.webp';
-import trace102 from '../../assets/map/traces/hat-branch.webp';
-import trace103 from '../../assets/map/traces/hat-hooks.webp';
-import trace104 from '../../assets/map/traces/hat-on-thorn.webp';
-import trace105 from '../../assets/map/traces/hen-nest.webp';
-import trace106 from '../../assets/map/traces/hen-on-eggs.webp';
-import trace107 from '../../assets/map/traces/hoist-lamp.webp';
-import trace108 from '../../assets/map/traces/hoof-flowers.webp';
-import trace109 from '../../assets/map/traces/horn-spoons.webp';
-import trace110 from '../../assets/map/traces/ink-bottles.webp';
-import trace111 from '../../assets/map/traces/ink-flowers.webp';
-import trace112 from '../../assets/map/traces/inn-signs-blank.webp';
-import trace113 from '../../assets/map/traces/inn-signs.webp';
-import trace114 from '../../assets/map/traces/iron-face.webp';
-import trace115 from '../../assets/map/traces/iron-pot-drum.webp';
-import trace116 from '../../assets/map/traces/iron-pot.webp';
-import trace117 from '../../assets/map/traces/jar-open.webp';
-import trace118 from '../../assets/map/traces/jar-red-yarn.webp';
-import trace119 from '../../assets/map/traces/joanna-sprout.webp';
-import trace120 from '../../assets/map/traces/kettles-row.webp';
-import trace121 from '../../assets/map/traces/key-and-hat.webp';
-import trace122 from '../../assets/map/traces/key-board.webp';
-import trace123 from '../../assets/map/traces/kneel-board.webp';
-import trace124 from '../../assets/map/traces/knots-stone.webp';
-import trace125 from '../../assets/map/traces/ladder-step.webp';
-import trace126 from '../../assets/map/traces/lamp-height.webp';
-import trace127 from '../../assets/map/traces/lamp-rest.webp';
-import trace128 from '../../assets/map/traces/lamp-rings.webp';
-import trace129 from '../../assets/map/traces/laundry-line.webp';
-import trace130 from '../../assets/map/traces/letter-planks.webp';
-import trace131 from '../../assets/map/traces/little-moths.webp';
-import trace132 from '../../assets/map/traces/luffa-1.webp';
-import trace133 from '../../assets/map/traces/luffa-2.webp';
-import trace134 from '../../assets/map/traces/luffa-3.webp';
-import trace135 from '../../assets/map/traces/luo-letter.webp';
-import trace136 from '../../assets/map/traces/magpie-one.webp';
-import trace137 from '../../assets/map/traces/magpie-twigs.webp';
-import trace138 from '../../assets/map/traces/magpie-two.webp';
-import trace139 from '../../assets/map/traces/map-carved.webp';
-import trace140 from '../../assets/map/traces/map-chalk.webp';
-import trace141 from '../../assets/map/traces/map-on-chest.webp';
-import trace142 from '../../assets/map/traces/market-stall.webp';
-import trace143 from '../../assets/map/traces/melon-flower.webp';
-import trace144 from '../../assets/map/traces/melon-fruit.webp';
-import trace145 from '../../assets/map/traces/melon-seedling.webp';
-import trace146 from '../../assets/map/traces/milepost-gift.webp';
-import trace147 from '../../assets/map/traces/mill-post-notches.webp';
-import trace148 from '../../assets/map/traces/mittens-nail.webp';
-import trace149 from '../../assets/map/traces/name-roll.webp';
-import trace150 from '../../assets/map/traces/narrow-prints.webp';
-import trace151 from '../../assets/map/traces/net-hammock.webp';
-import trace152 from '../../assets/map/traces/nightcap.webp';
-import trace153 from '../../assets/map/traces/note-line.webp';
-import trace154 from '../../assets/map/traces/note-pouch.webp';
-import trace155 from '../../assets/map/traces/oar-rest.webp';
-import trace156 from '../../assets/map/traces/old-cart-track.webp';
-import trace157 from '../../assets/map/traces/old-hoist.webp';
-import trace158 from '../../assets/map/traces/old-shaft.webp';
-import trace159 from '../../assets/map/traces/onion-strings.webp';
-import trace160 from '../../assets/map/traces/open-doors.webp';
-import trace161 from '../../assets/map/traces/open-notebook.webp';
-import trace162 from '../../assets/map/traces/padded-pole.webp';
-import trace163 from '../../assets/map/traces/paper-pinned.webp';
-import trace164 from '../../assets/map/traces/paper-wings.webp';
-import trace165 from '../../assets/map/traces/paper-wyverns.webp';
-import trace166 from '../../assets/map/traces/patch-blanket.webp';
-import trace167 from '../../assets/map/traces/patch-curtain.webp';
-import trace168 from '../../assets/map/traces/patched-net.webp';
-import trace169 from '../../assets/map/traces/path-bent.webp';
-import trace170 from '../../assets/map/traces/path-narrow.webp';
-import trace171 from '../../assets/map/traces/path-wide.webp';
-import trace172 from '../../assets/map/traces/paw-card.webp';
-import trace173 from '../../assets/map/traces/pea-barrel-1.webp';
-import trace174 from '../../assets/map/traces/pea-barrel-2.webp';
-import trace175 from '../../assets/map/traces/pea-barrel-3.webp';
-import trace176 from '../../assets/map/traces/pear-blanket.webp';
-import trace177 from '../../assets/map/traces/pear-old.webp';
-import trace178 from '../../assets/map/traces/pear-peel.webp';
-import trace179 from '../../assets/map/traces/pear-sprout.webp';
-import trace180 from '../../assets/map/traces/pear-strings.webp';
-import trace181 from '../../assets/map/traces/pear-tub-quilt.webp';
-import trace182 from '../../assets/map/traces/pear-tub.webp';
-import trace183 from '../../assets/map/traces/pear-twig.webp';
-import trace184 from '../../assets/map/traces/pen-by-cover.webp';
-import trace185 from '../../assets/map/traces/pie-slice.webp';
-import trace186 from '../../assets/map/traces/pillows-rail.webp';
-import trace187 from '../../assets/map/traces/pinwheels.webp';
-import trace188 from '../../assets/map/traces/plank-table.webp';
-import trace189 from '../../assets/map/traces/plot-0.webp';
-import trace190 from '../../assets/map/traces/plot-1.webp';
-import trace191 from '../../assets/map/traces/plot-2.webp';
-import trace192 from '../../assets/map/traces/plot-3.webp';
-import trace193 from '../../assets/map/traces/plot-bean-sprout-1.webp';
-import trace194 from '../../assets/map/traces/plot-bean-sprout-2.webp';
-import trace195 from '../../assets/map/traces/plot-bean-sprout-3.webp';
-import trace196 from '../../assets/map/traces/plot-cabbage-1.webp';
-import trace197 from '../../assets/map/traces/plot-cabbage-2.webp';
-import trace198 from '../../assets/map/traces/plot-cabbage-3.webp';
-import trace199 from '../../assets/map/traces/plot-loofah-1.webp';
-import trace200 from '../../assets/map/traces/plot-loofah-2.webp';
-import trace201 from '../../assets/map/traces/plot-loofah-3.webp';
-import trace202 from '../../assets/map/traces/plot-millet-1.webp';
-import trace203 from '../../assets/map/traces/plot-millet-2.webp';
-import trace204 from '../../assets/map/traces/plot-millet-3.webp';
-import trace205 from '../../assets/map/traces/plot-mint-1.webp';
-import trace206 from '../../assets/map/traces/plot-mint-2.webp';
-import trace207 from '../../assets/map/traces/plot-mint-3.webp';
-import trace208 from '../../assets/map/traces/plot-peanut-1.webp';
-import trace209 from '../../assets/map/traces/plot-peanut-2.webp';
-import trace210 from '../../assets/map/traces/plot-peanut-3.webp';
-import trace211 from '../../assets/map/traces/plot-potato-1.webp';
-import trace212 from '../../assets/map/traces/plot-potato-2.webp';
-import trace213 from '../../assets/map/traces/plot-potato-3.webp';
-import trace214 from '../../assets/map/traces/plot-pumpkin-1.webp';
-import trace215 from '../../assets/map/traces/plot-pumpkin-2.webp';
-import trace216 from '../../assets/map/traces/plot-pumpkin-3.webp';
-import trace217 from '../../assets/map/traces/plot-radish-1.webp';
-import trace218 from '../../assets/map/traces/plot-radish-2.webp';
-import trace219 from '../../assets/map/traces/plot-radish-3.webp';
-import trace220 from '../../assets/map/traces/plot-scallion-1.webp';
-import trace221 from '../../assets/map/traces/plot-scallion-2.webp';
-import trace222 from '../../assets/map/traces/plot-scallion-3.webp';
-import trace223 from '../../assets/map/traces/plot-strawberry-1.webp';
-import trace224 from '../../assets/map/traces/plot-strawberry-2.webp';
-import trace225 from '../../assets/map/traces/plot-strawberry-3.webp';
-import trace226 from '../../assets/map/traces/plot-sunflower-1.webp';
-import trace227 from '../../assets/map/traces/plot-sunflower-2.webp';
-import trace228 from '../../assets/map/traces/plot-sunflower-3.webp';
-import trace229 from '../../assets/map/traces/plot-sweet-potato-1.webp';
-import trace230 from '../../assets/map/traces/plot-sweet-potato-2.webp';
-import trace231 from '../../assets/map/traces/plot-sweet-potato-3.webp';
-import trace232 from '../../assets/map/traces/plot-tomato-1.webp';
-import trace233 from '../../assets/map/traces/plot-tomato-2.webp';
-import trace234 from '../../assets/map/traces/plot-tomato-3.webp';
-import trace235 from '../../assets/map/traces/plot-water-spinach-1.webp';
-import trace236 from '../../assets/map/traces/plot-water-spinach-2.webp';
-import trace237 from '../../assets/map/traces/plot-water-spinach-3.webp';
-import trace238 from '../../assets/map/traces/plot-wheat-1.webp';
-import trace239 from '../../assets/map/traces/plot-wheat-2.webp';
-import trace240 from '../../assets/map/traces/plot-wheat-3.webp';
-import trace241 from '../../assets/map/traces/poem-box.webp';
-import trace242 from '../../assets/map/traces/post-stone-horse.webp';
-import trace243 from '../../assets/map/traces/potato-cup.webp';
-import trace244 from '../../assets/map/traces/potato-cuttings.webp';
-import trace245 from '../../assets/map/traces/potato-vine.webp';
-import trace246 from '../../assets/map/traces/price-pegs.webp';
-import trace247 from '../../assets/map/traces/puddle-prints.webp';
-import trace248 from '../../assets/map/traces/question-jar.webp';
-import trace249 from '../../assets/map/traces/queue-goose.webp';
-import trace250 from '../../assets/map/traces/quiet-sheet.webp';
-import trace251 from '../../assets/map/traces/rabbit-gate.webp';
-import trace252 from '../../assets/map/traces/red-buoys.webp';
-import trace253 from '../../assets/map/traces/rice-cake-wall.webp';
-import trace254 from '../../assets/map/traces/roasted-apples.webp';
-import trace255 from '../../assets/map/traces/robin-stake.webp';
-import trace256 from '../../assets/map/traces/rock-flower.webp';
-import trace257 from '../../assets/map/traces/rope-knot.webp';
-import trace258 from '../../assets/map/traces/rope-mat.webp';
-import trace259 from '../../assets/map/traces/rope-ring.webp';
-import trace260 from '../../assets/map/traces/scale-hung.webp';
-import trace261 from '../../assets/map/traces/shark-bread.webp';
-import trace262 from '../../assets/map/traces/sheets-in-frame.webp';
-import trace263 from '../../assets/map/traces/shell-game.webp';
-import trace264 from '../../assets/map/traces/shoe-rack.webp';
-import trace265 from '../../assets/map/traces/shoe-rails.webp';
-import trace266 from '../../assets/map/traces/shoe-row.webp';
-import trace267 from '../../assets/map/traces/shout-line.webp';
-import trace268 from '../../assets/map/traces/six-stones.webp';
-import trace269 from '../../assets/map/traces/small-bell-board.webp';
-import trace270 from '../../assets/map/traces/small-broom-flowers.webp';
-import trace271 from '../../assets/map/traces/smithy-wooden-horse.webp';
-import trace272 from '../../assets/map/traces/smoke-stool.webp';
-import trace273 from '../../assets/map/traces/snow-bricks.webp';
-import trace274 from '../../assets/map/traces/snow-house.webp';
-import trace275 from '../../assets/map/traces/snow-ring.webp';
-import trace276 from '../../assets/map/traces/snow-well.webp';
-import trace277 from '../../assets/map/traces/snowdrop-bloom.webp';
-import trace278 from '../../assets/map/traces/snowdrop-bud.webp';
-import trace279 from '../../assets/map/traces/snowdrop-tip.webp';
-import trace280 from '../../assets/map/traces/snowmen-line.webp';
-import trace281 from '../../assets/map/traces/soup-mark.webp';
-import trace282 from '../../assets/map/traces/sour-apples.webp';
-import trace283 from '../../assets/map/traces/sparrow-bath.webp';
-import trace284 from '../../assets/map/traces/spoil-heap.webp';
-import trace285 from '../../assets/map/traces/sprout-cup.webp';
-import trace286 from '../../assets/map/traces/staff-rack.webp';
-import trace287 from '../../assets/map/traces/stake-row.webp';
-import trace288 from '../../assets/map/traces/step-board.webp';
-import trace289 from '../../assets/map/traces/stone-chime.webp';
-import trace290 from '../../assets/map/traces/stone-path.webp';
-import trace291 from '../../assets/map/traces/stone-ring-lock.webp';
-import trace292 from '../../assets/map/traces/stone-sun.webp';
-import trace293 from '../../assets/map/traces/stool-blanket.webp';
-import trace294 from '../../assets/map/traces/stool-bowl.webp';
-import trace295 from '../../assets/map/traces/stool.webp';
-import trace296 from '../../assets/map/traces/stools-teapot.webp';
-import trace297 from '../../assets/map/traces/stove-cat.webp';
-import trace298 from '../../assets/map/traces/straw-bales.webp';
-import trace299 from '../../assets/map/traces/strawberry-basket.webp';
-import trace300 from '../../assets/map/traces/swallow-chicks.webp';
-import trace301 from '../../assets/map/traces/swallow-dye-1.webp';
-import trace302 from '../../assets/map/traces/swallow-dye-2.webp';
-import trace303 from '../../assets/map/traces/swallow-mud.webp';
-import trace304 from '../../assets/map/traces/swallow-nest.webp';
-import trace305 from '../../assets/map/traces/swallow-row.webp';
-import trace306 from '../../assets/map/traces/sword-hung.webp';
-import trace307 from '../../assets/map/traces/tag-line.webp';
-import trace308 from '../../assets/map/traces/thread-tails.webp';
-import trace309 from '../../assets/map/traces/three-spoons.webp';
-import trace310 from '../../assets/map/traces/thunder-chick.webp';
-import trace311 from '../../assets/map/traces/tiny-boats.webp';
-import trace312 from '../../assets/map/traces/todays-milk.webp';
-import trace313 from '../../assets/map/traces/toy-dragon.webp';
-import trace314 from '../../assets/map/traces/trim-grass.webp';
-import trace315 from '../../assets/map/traces/two-cups.webp';
-import trace316 from '../../assets/map/traces/two-lids.webp';
-import trace317 from '../../assets/map/traces/two-maps-window.webp';
-import trace318 from '../../assets/map/traces/two-pots.webp';
-import trace319 from '../../assets/map/traces/two-ribbons.webp';
-import trace320 from '../../assets/map/traces/two-sticks.webp';
-import trace321 from '../../assets/map/traces/two-way-sign.webp';
-import trace322 from '../../assets/map/traces/waiting-bowl.webp';
-import trace323 from '../../assets/map/traces/warm-bowl.webp';
-import trace324 from '../../assets/map/traces/waving-figure.webp';
-import trace325 from '../../assets/map/traces/well-new-rope.webp';
-import trace326 from '../../assets/map/traces/wheat-ankle.webp';
-import trace327 from '../../assets/map/traces/wheat-door.webp';
-import trace328 from '../../assets/map/traces/wheat-seed.webp';
-import trace329 from '../../assets/map/traces/wheat-short.webp';
-import trace330 from '../../assets/map/traces/wheat-six.webp';
-import trace331 from '../../assets/map/traces/white-sheet.webp';
-import trace332 from '../../assets/map/traces/whose-turn.webp';
-import trace333 from '../../assets/map/traces/window-hat.webp';
-import trace334 from '../../assets/map/traces/word-stone.webp';
-import trace335 from '../../assets/map/traces/wyvern-asleep.webp';
-import trace336 from '../../assets/map/traces/yellow-dog.webp';
+import trace33 from '../../assets/map/traces/cat-pot.webp';
+import trace34 from '../../assets/map/traces/chalk-game.webp';
+import trace35 from '../../assets/map/traces/chicks-line.webp';
+import trace36 from '../../assets/map/traces/chicks-three.webp';
+import trace37 from '../../assets/map/traces/chime-free.webp';
+import trace38 from '../../assets/map/traces/chime-two-rounds.webp';
+import trace39 from '../../assets/map/traces/chopstick-pot.webp';
+import trace40 from '../../assets/map/traces/circle-prints.webp';
+import trace41 from '../../assets/map/traces/clean-stone.webp';
+import trace42 from '../../assets/map/traces/cloak-hook.webp';
+import trace43 from '../../assets/map/traces/cloth-arrow.webp';
+import trace44 from '../../assets/map/traces/cloth-strips.webp';
+import trace45 from '../../assets/map/traces/coin-bowl.webp';
+import trace46 from '../../assets/map/traces/cold-pot.webp';
+import trace47 from '../../assets/map/traces/cork-line.webp';
+import trace48 from '../../assets/map/traces/cough-sheet.webp';
+import trace49 from '../../assets/map/traces/covered-tea.webp';
+import trace50 from '../../assets/map/traces/crate-bowl.webp';
+import trace51 from '../../assets/map/traces/crawl-crab.webp';
+import trace52 from '../../assets/map/traces/crumb-mouse.webp';
+import trace53 from '../../assets/map/traces/crumbs-sill.webp';
+import trace54 from '../../assets/map/traces/crust-dish.webp';
+import trace55 from '../../assets/map/traces/crutch.webp';
+import trace56 from '../../assets/map/traces/cup-flower.webp';
+import trace57 from '../../assets/map/traces/cup-stack.webp';
+import trace58 from '../../assets/map/traces/dandelion-bare.webp';
+import trace59 from '../../assets/map/traces/dandelion.webp';
+import trace60 from '../../assets/map/traces/deck-potato-1.webp';
+import trace61 from '../../assets/map/traces/deck-potato-2.webp';
+import trace62 from '../../assets/map/traces/deck-potato-3.webp';
+import trace63 from '../../assets/map/traces/dipped-candles.webp';
+import trace64 from '../../assets/map/traces/donkey-clinic.webp';
+import trace65 from '../../assets/map/traces/double-bow-boat.webp';
+import trace66 from '../../assets/map/traces/drag-marks.webp';
+import trace67 from '../../assets/map/traces/dragon-cushion.webp';
+import trace68 from '../../assets/map/traces/dragon-rolls.webp';
+import trace69 from '../../assets/map/traces/ducks-afloat.webp';
+import trace70 from '../../assets/map/traces/duty-box.webp';
+import trace71 from '../../assets/map/traces/dyed-yarn.webp';
+import trace72 from '../../assets/map/traces/ear-cap.webp';
+import trace73 from '../../assets/map/traces/edge-bell.webp';
+import trace74 from '../../assets/map/traces/egg-barrel.webp';
+import trace75 from '../../assets/map/traces/eggshell.webp';
+import trace76 from '../../assets/map/traces/empty-lodge.webp';
+import trace77 from '../../assets/map/traces/evening-bench.webp';
+import trace78 from '../../assets/map/traces/faceless-knight.webp';
+import trace79 from '../../assets/map/traces/feather-pole-hats.webp';
+import trace80 from '../../assets/map/traces/ferry-picture.webp';
+import trace81 from '../../assets/map/traces/filled-hole.webp';
+import trace82 from '../../assets/map/traces/fire-ring.webp';
+import trace83 from '../../assets/map/traces/flower-pots.webp';
+import trace84 from '../../assets/map/traces/flower-sill.webp';
+import trace85 from '../../assets/map/traces/fog-bottle.webp';
+import trace86 from '../../assets/map/traces/foot-prints-line.webp';
+import trace87 from '../../assets/map/traces/four-seeds.webp';
+import trace88 from '../../assets/map/traces/fourth-rule.webp';
+import trace89 from '../../assets/map/traces/framed-replies.webp';
+import trace90 from '../../assets/map/traces/glove-flower.webp';
+import trace91 from '../../assets/map/traces/gloves-nail-single.webp';
+import trace92 from '../../assets/map/traces/gloves-nail.webp';
+import trace93 from '../../assets/map/traces/goat-on-table.webp';
+import trace94 from '../../assets/map/traces/goose-ferry.webp';
+import trace95 from '../../assets/map/traces/grass-shoes.webp';
+import trace96 from '../../assets/map/traces/green-cape.webp';
+import trace97 from '../../assets/map/traces/green-thread.webp';
+import trace98 from '../../assets/map/traces/gull-chicks.webp';
+import trace99 from '../../assets/map/traces/gull-eggs.webp';
+import trace100 from '../../assets/map/traces/gull-hop.webp';
+import trace101 from '../../assets/map/traces/half-door-horse.webp';
+import trace102 from '../../assets/map/traces/half-feather-hat.webp';
+import trace103 from '../../assets/map/traces/hanging-lantern-iron.webp';
+import trace104 from '../../assets/map/traces/happy-mackerel.webp';
+import trace105 from '../../assets/map/traces/hat-branch.webp';
+import trace106 from '../../assets/map/traces/hat-hooks.webp';
+import trace107 from '../../assets/map/traces/hat-on-thorn.webp';
+import trace108 from '../../assets/map/traces/hen-nest.webp';
+import trace109 from '../../assets/map/traces/hen-on-eggs.webp';
+import trace110 from '../../assets/map/traces/hoist-lamp.webp';
+import trace111 from '../../assets/map/traces/hoof-flowers.webp';
+import trace112 from '../../assets/map/traces/horn-spoons.webp';
+import trace113 from '../../assets/map/traces/ink-bottles.webp';
+import trace114 from '../../assets/map/traces/ink-flowers.webp';
+import trace115 from '../../assets/map/traces/inn-signs-blank.webp';
+import trace116 from '../../assets/map/traces/inn-signs.webp';
+import trace117 from '../../assets/map/traces/iron-face.webp';
+import trace118 from '../../assets/map/traces/iron-pot-drum.webp';
+import trace119 from '../../assets/map/traces/iron-pot.webp';
+import trace120 from '../../assets/map/traces/jar-open.webp';
+import trace121 from '../../assets/map/traces/jar-red-yarn.webp';
+import trace122 from '../../assets/map/traces/joanna-sprout.webp';
+import trace123 from '../../assets/map/traces/judge-bowl.webp';
+import trace124 from '../../assets/map/traces/kettles-row.webp';
+import trace125 from '../../assets/map/traces/key-and-hat.webp';
+import trace126 from '../../assets/map/traces/key-board.webp';
+import trace127 from '../../assets/map/traces/kneel-board.webp';
+import trace128 from '../../assets/map/traces/knots-stone.webp';
+import trace129 from '../../assets/map/traces/ladder-step.webp';
+import trace130 from '../../assets/map/traces/lamp-height.webp';
+import trace131 from '../../assets/map/traces/lamp-rest.webp';
+import trace132 from '../../assets/map/traces/lamp-rings.webp';
+import trace133 from '../../assets/map/traces/laundry-line.webp';
+import trace134 from '../../assets/map/traces/letter-planks.webp';
+import trace135 from '../../assets/map/traces/little-moths.webp';
+import trace136 from '../../assets/map/traces/luffa-1.webp';
+import trace137 from '../../assets/map/traces/luffa-2.webp';
+import trace138 from '../../assets/map/traces/luffa-3.webp';
+import trace139 from '../../assets/map/traces/luo-letter.webp';
+import trace140 from '../../assets/map/traces/magpie-one.webp';
+import trace141 from '../../assets/map/traces/magpie-twigs.webp';
+import trace142 from '../../assets/map/traces/magpie-two.webp';
+import trace143 from '../../assets/map/traces/map-carved.webp';
+import trace144 from '../../assets/map/traces/map-chalk.webp';
+import trace145 from '../../assets/map/traces/map-on-chest.webp';
+import trace146 from '../../assets/map/traces/market-stall.webp';
+import trace147 from '../../assets/map/traces/melon-flower.webp';
+import trace148 from '../../assets/map/traces/melon-fruit.webp';
+import trace149 from '../../assets/map/traces/melon-seedling.webp';
+import trace150 from '../../assets/map/traces/milepost-gift.webp';
+import trace151 from '../../assets/map/traces/mill-post-notches.webp';
+import trace152 from '../../assets/map/traces/mittens-nail.webp';
+import trace153 from '../../assets/map/traces/name-roll.webp';
+import trace154 from '../../assets/map/traces/narrow-prints.webp';
+import trace155 from '../../assets/map/traces/net-hammock.webp';
+import trace156 from '../../assets/map/traces/nightcap.webp';
+import trace157 from '../../assets/map/traces/note-line.webp';
+import trace158 from '../../assets/map/traces/note-pouch.webp';
+import trace159 from '../../assets/map/traces/oar-rest.webp';
+import trace160 from '../../assets/map/traces/old-cart-track.webp';
+import trace161 from '../../assets/map/traces/old-hoist.webp';
+import trace162 from '../../assets/map/traces/old-shaft.webp';
+import trace163 from '../../assets/map/traces/onion-strings.webp';
+import trace164 from '../../assets/map/traces/open-doors.webp';
+import trace165 from '../../assets/map/traces/open-notebook.webp';
+import trace166 from '../../assets/map/traces/padded-pole.webp';
+import trace167 from '../../assets/map/traces/paper-pinned.webp';
+import trace168 from '../../assets/map/traces/paper-wings.webp';
+import trace169 from '../../assets/map/traces/paper-wyverns.webp';
+import trace170 from '../../assets/map/traces/patch-blanket.webp';
+import trace171 from '../../assets/map/traces/patch-curtain.webp';
+import trace172 from '../../assets/map/traces/patched-net.webp';
+import trace173 from '../../assets/map/traces/path-bent.webp';
+import trace174 from '../../assets/map/traces/path-narrow.webp';
+import trace175 from '../../assets/map/traces/path-wide.webp';
+import trace176 from '../../assets/map/traces/paw-card.webp';
+import trace177 from '../../assets/map/traces/pea-barrel-1.webp';
+import trace178 from '../../assets/map/traces/pea-barrel-2.webp';
+import trace179 from '../../assets/map/traces/pea-barrel-3.webp';
+import trace180 from '../../assets/map/traces/pear-blanket.webp';
+import trace181 from '../../assets/map/traces/pear-old.webp';
+import trace182 from '../../assets/map/traces/pear-peel.webp';
+import trace183 from '../../assets/map/traces/pear-sprout.webp';
+import trace184 from '../../assets/map/traces/pear-strings.webp';
+import trace185 from '../../assets/map/traces/pear-tub-quilt.webp';
+import trace186 from '../../assets/map/traces/pear-tub.webp';
+import trace187 from '../../assets/map/traces/pear-twig.webp';
+import trace188 from '../../assets/map/traces/pen-by-cover.webp';
+import trace189 from '../../assets/map/traces/pie-slice.webp';
+import trace190 from '../../assets/map/traces/pillows-rail.webp';
+import trace191 from '../../assets/map/traces/pinwheels.webp';
+import trace192 from '../../assets/map/traces/plank-table.webp';
+import trace193 from '../../assets/map/traces/plot-0.webp';
+import trace194 from '../../assets/map/traces/plot-1.webp';
+import trace195 from '../../assets/map/traces/plot-2.webp';
+import trace196 from '../../assets/map/traces/plot-3.webp';
+import trace197 from '../../assets/map/traces/plot-bean-sprout-1.webp';
+import trace198 from '../../assets/map/traces/plot-bean-sprout-2.webp';
+import trace199 from '../../assets/map/traces/plot-bean-sprout-3.webp';
+import trace200 from '../../assets/map/traces/plot-cabbage-1.webp';
+import trace201 from '../../assets/map/traces/plot-cabbage-2.webp';
+import trace202 from '../../assets/map/traces/plot-cabbage-3.webp';
+import trace203 from '../../assets/map/traces/plot-loofah-1.webp';
+import trace204 from '../../assets/map/traces/plot-loofah-2.webp';
+import trace205 from '../../assets/map/traces/plot-loofah-3.webp';
+import trace206 from '../../assets/map/traces/plot-millet-1.webp';
+import trace207 from '../../assets/map/traces/plot-millet-2.webp';
+import trace208 from '../../assets/map/traces/plot-millet-3.webp';
+import trace209 from '../../assets/map/traces/plot-mint-1.webp';
+import trace210 from '../../assets/map/traces/plot-mint-2.webp';
+import trace211 from '../../assets/map/traces/plot-mint-3.webp';
+import trace212 from '../../assets/map/traces/plot-peanut-1.webp';
+import trace213 from '../../assets/map/traces/plot-peanut-2.webp';
+import trace214 from '../../assets/map/traces/plot-peanut-3.webp';
+import trace215 from '../../assets/map/traces/plot-potato-1.webp';
+import trace216 from '../../assets/map/traces/plot-potato-2.webp';
+import trace217 from '../../assets/map/traces/plot-potato-3.webp';
+import trace218 from '../../assets/map/traces/plot-pumpkin-1.webp';
+import trace219 from '../../assets/map/traces/plot-pumpkin-2.webp';
+import trace220 from '../../assets/map/traces/plot-pumpkin-3.webp';
+import trace221 from '../../assets/map/traces/plot-radish-1.webp';
+import trace222 from '../../assets/map/traces/plot-radish-2.webp';
+import trace223 from '../../assets/map/traces/plot-radish-3.webp';
+import trace224 from '../../assets/map/traces/plot-scallion-1.webp';
+import trace225 from '../../assets/map/traces/plot-scallion-2.webp';
+import trace226 from '../../assets/map/traces/plot-scallion-3.webp';
+import trace227 from '../../assets/map/traces/plot-strawberry-1.webp';
+import trace228 from '../../assets/map/traces/plot-strawberry-2.webp';
+import trace229 from '../../assets/map/traces/plot-strawberry-3.webp';
+import trace230 from '../../assets/map/traces/plot-sunflower-1.webp';
+import trace231 from '../../assets/map/traces/plot-sunflower-2.webp';
+import trace232 from '../../assets/map/traces/plot-sunflower-3.webp';
+import trace233 from '../../assets/map/traces/plot-sweet-potato-1.webp';
+import trace234 from '../../assets/map/traces/plot-sweet-potato-2.webp';
+import trace235 from '../../assets/map/traces/plot-sweet-potato-3.webp';
+import trace236 from '../../assets/map/traces/plot-tomato-1.webp';
+import trace237 from '../../assets/map/traces/plot-tomato-2.webp';
+import trace238 from '../../assets/map/traces/plot-tomato-3.webp';
+import trace239 from '../../assets/map/traces/plot-water-spinach-1.webp';
+import trace240 from '../../assets/map/traces/plot-water-spinach-2.webp';
+import trace241 from '../../assets/map/traces/plot-water-spinach-3.webp';
+import trace242 from '../../assets/map/traces/plot-wheat-1.webp';
+import trace243 from '../../assets/map/traces/plot-wheat-2.webp';
+import trace244 from '../../assets/map/traces/plot-wheat-3.webp';
+import trace245 from '../../assets/map/traces/poem-box.webp';
+import trace246 from '../../assets/map/traces/post-stone-horse.webp';
+import trace247 from '../../assets/map/traces/potato-cup.webp';
+import trace248 from '../../assets/map/traces/potato-cuttings.webp';
+import trace249 from '../../assets/map/traces/potato-vine.webp';
+import trace250 from '../../assets/map/traces/price-pegs.webp';
+import trace251 from '../../assets/map/traces/puddle-prints.webp';
+import trace252 from '../../assets/map/traces/question-jar.webp';
+import trace253 from '../../assets/map/traces/queue-goose.webp';
+import trace254 from '../../assets/map/traces/quiet-sheet.webp';
+import trace255 from '../../assets/map/traces/rabbit-gate.webp';
+import trace256 from '../../assets/map/traces/red-buoys.webp';
+import trace257 from '../../assets/map/traces/rice-cake-wall.webp';
+import trace258 from '../../assets/map/traces/roasted-apples.webp';
+import trace259 from '../../assets/map/traces/robin-stake.webp';
+import trace260 from '../../assets/map/traces/rock-flower.webp';
+import trace261 from '../../assets/map/traces/rope-knot.webp';
+import trace262 from '../../assets/map/traces/rope-mat.webp';
+import trace263 from '../../assets/map/traces/rope-ring.webp';
+import trace264 from '../../assets/map/traces/scale-hung.webp';
+import trace265 from '../../assets/map/traces/shark-bread.webp';
+import trace266 from '../../assets/map/traces/sheets-in-frame.webp';
+import trace267 from '../../assets/map/traces/shell-game.webp';
+import trace268 from '../../assets/map/traces/shoe-rack.webp';
+import trace269 from '../../assets/map/traces/shoe-rails.webp';
+import trace270 from '../../assets/map/traces/shoe-row.webp';
+import trace271 from '../../assets/map/traces/shout-line.webp';
+import trace272 from '../../assets/map/traces/six-stones.webp';
+import trace273 from '../../assets/map/traces/small-bell-board.webp';
+import trace274 from '../../assets/map/traces/small-broom-flowers.webp';
+import trace275 from '../../assets/map/traces/smithy-wooden-horse.webp';
+import trace276 from '../../assets/map/traces/smoke-stool.webp';
+import trace277 from '../../assets/map/traces/snow-bricks.webp';
+import trace278 from '../../assets/map/traces/snow-house.webp';
+import trace279 from '../../assets/map/traces/snow-ring.webp';
+import trace280 from '../../assets/map/traces/snow-well.webp';
+import trace281 from '../../assets/map/traces/snowdrop-bloom.webp';
+import trace282 from '../../assets/map/traces/snowdrop-bud.webp';
+import trace283 from '../../assets/map/traces/snowdrop-tip.webp';
+import trace284 from '../../assets/map/traces/snowmen-line.webp';
+import trace285 from '../../assets/map/traces/soup-mark.webp';
+import trace286 from '../../assets/map/traces/sour-apples.webp';
+import trace287 from '../../assets/map/traces/sparrow-bath.webp';
+import trace288 from '../../assets/map/traces/spoil-heap.webp';
+import trace289 from '../../assets/map/traces/sprout-cup.webp';
+import trace290 from '../../assets/map/traces/staff-rack.webp';
+import trace291 from '../../assets/map/traces/stake-row.webp';
+import trace292 from '../../assets/map/traces/step-board.webp';
+import trace293 from '../../assets/map/traces/stone-chime.webp';
+import trace294 from '../../assets/map/traces/stone-path.webp';
+import trace295 from '../../assets/map/traces/stone-ring-lock.webp';
+import trace296 from '../../assets/map/traces/stone-sun.webp';
+import trace297 from '../../assets/map/traces/stool-blanket.webp';
+import trace298 from '../../assets/map/traces/stool-bowl.webp';
+import trace299 from '../../assets/map/traces/stool.webp';
+import trace300 from '../../assets/map/traces/stools-teapot.webp';
+import trace301 from '../../assets/map/traces/stove-cat.webp';
+import trace302 from '../../assets/map/traces/straw-bales.webp';
+import trace303 from '../../assets/map/traces/strawberry-basket.webp';
+import trace304 from '../../assets/map/traces/swallow-chicks.webp';
+import trace305 from '../../assets/map/traces/swallow-dye-1.webp';
+import trace306 from '../../assets/map/traces/swallow-dye-2.webp';
+import trace307 from '../../assets/map/traces/swallow-mud.webp';
+import trace308 from '../../assets/map/traces/swallow-nest.webp';
+import trace309 from '../../assets/map/traces/swallow-row.webp';
+import trace310 from '../../assets/map/traces/sword-hung.webp';
+import trace311 from '../../assets/map/traces/tag-line.webp';
+import trace312 from '../../assets/map/traces/thread-tails.webp';
+import trace313 from '../../assets/map/traces/three-spoons.webp';
+import trace314 from '../../assets/map/traces/thunder-chick.webp';
+import trace315 from '../../assets/map/traces/tiny-boats.webp';
+import trace316 from '../../assets/map/traces/todays-milk.webp';
+import trace317 from '../../assets/map/traces/toy-dragon.webp';
+import trace318 from '../../assets/map/traces/trim-grass.webp';
+import trace319 from '../../assets/map/traces/two-cups.webp';
+import trace320 from '../../assets/map/traces/two-lids.webp';
+import trace321 from '../../assets/map/traces/two-maps-window.webp';
+import trace322 from '../../assets/map/traces/two-pots.webp';
+import trace323 from '../../assets/map/traces/two-ribbons.webp';
+import trace324 from '../../assets/map/traces/two-sticks.webp';
+import trace325 from '../../assets/map/traces/two-way-sign.webp';
+import trace326 from '../../assets/map/traces/ugly-soup.webp';
+import trace327 from '../../assets/map/traces/waiting-bowl.webp';
+import trace328 from '../../assets/map/traces/warm-bowl.webp';
+import trace329 from '../../assets/map/traces/warm-place.webp';
+import trace330 from '../../assets/map/traces/waving-figure.webp';
+import trace331 from '../../assets/map/traces/well-new-rope.webp';
+import trace332 from '../../assets/map/traces/wheat-ankle.webp';
+import trace333 from '../../assets/map/traces/wheat-crack.webp';
+import trace334 from '../../assets/map/traces/wheat-door.webp';
+import trace335 from '../../assets/map/traces/wheat-seed.webp';
+import trace336 from '../../assets/map/traces/wheat-short.webp';
+import trace337 from '../../assets/map/traces/wheat-six.webp';
+import trace338 from '../../assets/map/traces/white-sheet.webp';
+import trace339 from '../../assets/map/traces/whose-turn.webp';
+import trace340 from '../../assets/map/traces/window-hat.webp';
+import trace341 from '../../assets/map/traces/word-stone.webp';
+import trace342 from '../../assets/map/traces/wyvern-asleep.webp';
+import trace343 from '../../assets/map/traces/yellow-dog.webp';
 import road0 from '../../assets/ref/expedition/mine.webp';
 import road1 from '../../assets/ref/expedition/r1-01.webp';
 import road2 from '../../assets/ref/expedition/r1-02.webp';
@@ -6200,310 +6207,317 @@ export const TRACE: Readonly<Record<string, string>> = {
   'castle-together': trace30,
   'cat-hole-bucket': trace31,
   'cat-on-shift': trace32,
-  'chalk-game': trace33,
-  'chicks-line': trace34,
-  'chicks-three': trace35,
-  'chime-free': trace36,
-  'chime-two-rounds': trace37,
-  'chopstick-pot': trace38,
-  'circle-prints': trace39,
-  'clean-stone': trace40,
-  'cloak-hook': trace41,
-  'cloth-arrow': trace42,
-  'cloth-strips': trace43,
-  'coin-bowl': trace44,
-  'cork-line': trace45,
-  'cough-sheet': trace46,
-  'covered-tea': trace47,
-  'crate-bowl': trace48,
-  'crawl-crab': trace49,
-  'crumb-mouse': trace50,
-  'crumbs-sill': trace51,
-  'crust-dish': trace52,
-  'crutch': trace53,
-  'cup-flower': trace54,
-  'cup-stack': trace55,
-  'dandelion-bare': trace56,
-  'dandelion': trace57,
-  'deck-potato-1': trace58,
-  'deck-potato-2': trace59,
-  'deck-potato-3': trace60,
-  'dipped-candles': trace61,
-  'donkey-clinic': trace62,
-  'double-bow-boat': trace63,
-  'drag-marks': trace64,
-  'dragon-cushion': trace65,
-  'dragon-rolls': trace66,
-  'ducks-afloat': trace67,
-  'duty-box': trace68,
-  'dyed-yarn': trace69,
-  'ear-cap': trace70,
-  'edge-bell': trace71,
-  'egg-barrel': trace72,
-  'eggshell': trace73,
-  'empty-lodge': trace74,
-  'evening-bench': trace75,
-  'faceless-knight': trace76,
-  'feather-pole-hats': trace77,
-  'ferry-picture': trace78,
-  'filled-hole': trace79,
-  'fire-ring': trace80,
-  'flower-pots': trace81,
-  'flower-sill': trace82,
-  'fog-bottle': trace83,
-  'foot-prints-line': trace84,
-  'four-seeds': trace85,
-  'fourth-rule': trace86,
-  'framed-replies': trace87,
-  'glove-flower': trace88,
-  'gloves-nail-single': trace89,
-  'gloves-nail': trace90,
-  'goat-on-table': trace91,
-  'goose-ferry': trace92,
-  'green-cape': trace93,
-  'green-thread': trace94,
-  'gull-chicks': trace95,
-  'gull-eggs': trace96,
-  'gull-hop': trace97,
-  'half-door-horse': trace98,
-  'half-feather-hat': trace99,
-  'hanging-lantern-iron': trace100,
-  'happy-mackerel': trace101,
-  'hat-branch': trace102,
-  'hat-hooks': trace103,
-  'hat-on-thorn': trace104,
-  'hen-nest': trace105,
-  'hen-on-eggs': trace106,
-  'hoist-lamp': trace107,
-  'hoof-flowers': trace108,
-  'horn-spoons': trace109,
-  'ink-bottles': trace110,
-  'ink-flowers': trace111,
-  'inn-signs-blank': trace112,
-  'inn-signs': trace113,
-  'iron-face': trace114,
-  'iron-pot-drum': trace115,
-  'iron-pot': trace116,
-  'jar-open': trace117,
-  'jar-red-yarn': trace118,
-  'joanna-sprout': trace119,
-  'kettles-row': trace120,
-  'key-and-hat': trace121,
-  'key-board': trace122,
-  'kneel-board': trace123,
-  'knots-stone': trace124,
-  'ladder-step': trace125,
-  'lamp-height': trace126,
-  'lamp-rest': trace127,
-  'lamp-rings': trace128,
-  'laundry-line': trace129,
-  'letter-planks': trace130,
-  'little-moths': trace131,
-  'luffa-1': trace132,
-  'luffa-2': trace133,
-  'luffa-3': trace134,
-  'luo-letter': trace135,
-  'magpie-one': trace136,
-  'magpie-twigs': trace137,
-  'magpie-two': trace138,
-  'map-carved': trace139,
-  'map-chalk': trace140,
-  'map-on-chest': trace141,
-  'market-stall': trace142,
-  'melon-flower': trace143,
-  'melon-fruit': trace144,
-  'melon-seedling': trace145,
-  'milepost-gift': trace146,
-  'mill-post-notches': trace147,
-  'mittens-nail': trace148,
-  'name-roll': trace149,
-  'narrow-prints': trace150,
-  'net-hammock': trace151,
-  'nightcap': trace152,
-  'note-line': trace153,
-  'note-pouch': trace154,
-  'oar-rest': trace155,
-  'old-cart-track': trace156,
-  'old-hoist': trace157,
-  'old-shaft': trace158,
-  'onion-strings': trace159,
-  'open-doors': trace160,
-  'open-notebook': trace161,
-  'padded-pole': trace162,
-  'paper-pinned': trace163,
-  'paper-wings': trace164,
-  'paper-wyverns': trace165,
-  'patch-blanket': trace166,
-  'patch-curtain': trace167,
-  'patched-net': trace168,
-  'path-bent': trace169,
-  'path-narrow': trace170,
-  'path-wide': trace171,
-  'paw-card': trace172,
-  'pea-barrel-1': trace173,
-  'pea-barrel-2': trace174,
-  'pea-barrel-3': trace175,
-  'pear-blanket': trace176,
-  'pear-old': trace177,
-  'pear-peel': trace178,
-  'pear-sprout': trace179,
-  'pear-strings': trace180,
-  'pear-tub-quilt': trace181,
-  'pear-tub': trace182,
-  'pear-twig': trace183,
-  'pen-by-cover': trace184,
-  'pie-slice': trace185,
-  'pillows-rail': trace186,
-  'pinwheels': trace187,
-  'plank-table': trace188,
-  'plot-0': trace189,
-  'plot-1': trace190,
-  'plot-2': trace191,
-  'plot-3': trace192,
-  'plot-bean-sprout-1': trace193,
-  'plot-bean-sprout-2': trace194,
-  'plot-bean-sprout-3': trace195,
-  'plot-cabbage-1': trace196,
-  'plot-cabbage-2': trace197,
-  'plot-cabbage-3': trace198,
-  'plot-loofah-1': trace199,
-  'plot-loofah-2': trace200,
-  'plot-loofah-3': trace201,
-  'plot-millet-1': trace202,
-  'plot-millet-2': trace203,
-  'plot-millet-3': trace204,
-  'plot-mint-1': trace205,
-  'plot-mint-2': trace206,
-  'plot-mint-3': trace207,
-  'plot-peanut-1': trace208,
-  'plot-peanut-2': trace209,
-  'plot-peanut-3': trace210,
-  'plot-potato-1': trace211,
-  'plot-potato-2': trace212,
-  'plot-potato-3': trace213,
-  'plot-pumpkin-1': trace214,
-  'plot-pumpkin-2': trace215,
-  'plot-pumpkin-3': trace216,
-  'plot-radish-1': trace217,
-  'plot-radish-2': trace218,
-  'plot-radish-3': trace219,
-  'plot-scallion-1': trace220,
-  'plot-scallion-2': trace221,
-  'plot-scallion-3': trace222,
-  'plot-strawberry-1': trace223,
-  'plot-strawberry-2': trace224,
-  'plot-strawberry-3': trace225,
-  'plot-sunflower-1': trace226,
-  'plot-sunflower-2': trace227,
-  'plot-sunflower-3': trace228,
-  'plot-sweet-potato-1': trace229,
-  'plot-sweet-potato-2': trace230,
-  'plot-sweet-potato-3': trace231,
-  'plot-tomato-1': trace232,
-  'plot-tomato-2': trace233,
-  'plot-tomato-3': trace234,
-  'plot-water-spinach-1': trace235,
-  'plot-water-spinach-2': trace236,
-  'plot-water-spinach-3': trace237,
-  'plot-wheat-1': trace238,
-  'plot-wheat-2': trace239,
-  'plot-wheat-3': trace240,
-  'poem-box': trace241,
-  'post-stone-horse': trace242,
-  'potato-cup': trace243,
-  'potato-cuttings': trace244,
-  'potato-vine': trace245,
-  'price-pegs': trace246,
-  'puddle-prints': trace247,
-  'question-jar': trace248,
-  'queue-goose': trace249,
-  'quiet-sheet': trace250,
-  'rabbit-gate': trace251,
-  'red-buoys': trace252,
-  'rice-cake-wall': trace253,
-  'roasted-apples': trace254,
-  'robin-stake': trace255,
-  'rock-flower': trace256,
-  'rope-knot': trace257,
-  'rope-mat': trace258,
-  'rope-ring': trace259,
-  'scale-hung': trace260,
-  'shark-bread': trace261,
-  'sheets-in-frame': trace262,
-  'shell-game': trace263,
-  'shoe-rack': trace264,
-  'shoe-rails': trace265,
-  'shoe-row': trace266,
-  'shout-line': trace267,
-  'six-stones': trace268,
-  'small-bell-board': trace269,
-  'small-broom-flowers': trace270,
-  'smithy-wooden-horse': trace271,
-  'smoke-stool': trace272,
-  'snow-bricks': trace273,
-  'snow-house': trace274,
-  'snow-ring': trace275,
-  'snow-well': trace276,
-  'snowdrop-bloom': trace277,
-  'snowdrop-bud': trace278,
-  'snowdrop-tip': trace279,
-  'snowmen-line': trace280,
-  'soup-mark': trace281,
-  'sour-apples': trace282,
-  'sparrow-bath': trace283,
-  'spoil-heap': trace284,
-  'sprout-cup': trace285,
-  'staff-rack': trace286,
-  'stake-row': trace287,
-  'step-board': trace288,
-  'stone-chime': trace289,
-  'stone-path': trace290,
-  'stone-ring-lock': trace291,
-  'stone-sun': trace292,
-  'stool-blanket': trace293,
-  'stool-bowl': trace294,
-  'stool': trace295,
-  'stools-teapot': trace296,
-  'stove-cat': trace297,
-  'straw-bales': trace298,
-  'strawberry-basket': trace299,
-  'swallow-chicks': trace300,
-  'swallow-dye-1': trace301,
-  'swallow-dye-2': trace302,
-  'swallow-mud': trace303,
-  'swallow-nest': trace304,
-  'swallow-row': trace305,
-  'sword-hung': trace306,
-  'tag-line': trace307,
-  'thread-tails': trace308,
-  'three-spoons': trace309,
-  'thunder-chick': trace310,
-  'tiny-boats': trace311,
-  'todays-milk': trace312,
-  'toy-dragon': trace313,
-  'trim-grass': trace314,
-  'two-cups': trace315,
-  'two-lids': trace316,
-  'two-maps-window': trace317,
-  'two-pots': trace318,
-  'two-ribbons': trace319,
-  'two-sticks': trace320,
-  'two-way-sign': trace321,
-  'waiting-bowl': trace322,
-  'warm-bowl': trace323,
-  'waving-figure': trace324,
-  'well-new-rope': trace325,
-  'wheat-ankle': trace326,
-  'wheat-door': trace327,
-  'wheat-seed': trace328,
-  'wheat-short': trace329,
-  'wheat-six': trace330,
-  'white-sheet': trace331,
-  'whose-turn': trace332,
-  'window-hat': trace333,
-  'word-stone': trace334,
-  'wyvern-asleep': trace335,
-  'yellow-dog': trace336,
+  'cat-pot': trace33,
+  'chalk-game': trace34,
+  'chicks-line': trace35,
+  'chicks-three': trace36,
+  'chime-free': trace37,
+  'chime-two-rounds': trace38,
+  'chopstick-pot': trace39,
+  'circle-prints': trace40,
+  'clean-stone': trace41,
+  'cloak-hook': trace42,
+  'cloth-arrow': trace43,
+  'cloth-strips': trace44,
+  'coin-bowl': trace45,
+  'cold-pot': trace46,
+  'cork-line': trace47,
+  'cough-sheet': trace48,
+  'covered-tea': trace49,
+  'crate-bowl': trace50,
+  'crawl-crab': trace51,
+  'crumb-mouse': trace52,
+  'crumbs-sill': trace53,
+  'crust-dish': trace54,
+  'crutch': trace55,
+  'cup-flower': trace56,
+  'cup-stack': trace57,
+  'dandelion-bare': trace58,
+  'dandelion': trace59,
+  'deck-potato-1': trace60,
+  'deck-potato-2': trace61,
+  'deck-potato-3': trace62,
+  'dipped-candles': trace63,
+  'donkey-clinic': trace64,
+  'double-bow-boat': trace65,
+  'drag-marks': trace66,
+  'dragon-cushion': trace67,
+  'dragon-rolls': trace68,
+  'ducks-afloat': trace69,
+  'duty-box': trace70,
+  'dyed-yarn': trace71,
+  'ear-cap': trace72,
+  'edge-bell': trace73,
+  'egg-barrel': trace74,
+  'eggshell': trace75,
+  'empty-lodge': trace76,
+  'evening-bench': trace77,
+  'faceless-knight': trace78,
+  'feather-pole-hats': trace79,
+  'ferry-picture': trace80,
+  'filled-hole': trace81,
+  'fire-ring': trace82,
+  'flower-pots': trace83,
+  'flower-sill': trace84,
+  'fog-bottle': trace85,
+  'foot-prints-line': trace86,
+  'four-seeds': trace87,
+  'fourth-rule': trace88,
+  'framed-replies': trace89,
+  'glove-flower': trace90,
+  'gloves-nail-single': trace91,
+  'gloves-nail': trace92,
+  'goat-on-table': trace93,
+  'goose-ferry': trace94,
+  'grass-shoes': trace95,
+  'green-cape': trace96,
+  'green-thread': trace97,
+  'gull-chicks': trace98,
+  'gull-eggs': trace99,
+  'gull-hop': trace100,
+  'half-door-horse': trace101,
+  'half-feather-hat': trace102,
+  'hanging-lantern-iron': trace103,
+  'happy-mackerel': trace104,
+  'hat-branch': trace105,
+  'hat-hooks': trace106,
+  'hat-on-thorn': trace107,
+  'hen-nest': trace108,
+  'hen-on-eggs': trace109,
+  'hoist-lamp': trace110,
+  'hoof-flowers': trace111,
+  'horn-spoons': trace112,
+  'ink-bottles': trace113,
+  'ink-flowers': trace114,
+  'inn-signs-blank': trace115,
+  'inn-signs': trace116,
+  'iron-face': trace117,
+  'iron-pot-drum': trace118,
+  'iron-pot': trace119,
+  'jar-open': trace120,
+  'jar-red-yarn': trace121,
+  'joanna-sprout': trace122,
+  'judge-bowl': trace123,
+  'kettles-row': trace124,
+  'key-and-hat': trace125,
+  'key-board': trace126,
+  'kneel-board': trace127,
+  'knots-stone': trace128,
+  'ladder-step': trace129,
+  'lamp-height': trace130,
+  'lamp-rest': trace131,
+  'lamp-rings': trace132,
+  'laundry-line': trace133,
+  'letter-planks': trace134,
+  'little-moths': trace135,
+  'luffa-1': trace136,
+  'luffa-2': trace137,
+  'luffa-3': trace138,
+  'luo-letter': trace139,
+  'magpie-one': trace140,
+  'magpie-twigs': trace141,
+  'magpie-two': trace142,
+  'map-carved': trace143,
+  'map-chalk': trace144,
+  'map-on-chest': trace145,
+  'market-stall': trace146,
+  'melon-flower': trace147,
+  'melon-fruit': trace148,
+  'melon-seedling': trace149,
+  'milepost-gift': trace150,
+  'mill-post-notches': trace151,
+  'mittens-nail': trace152,
+  'name-roll': trace153,
+  'narrow-prints': trace154,
+  'net-hammock': trace155,
+  'nightcap': trace156,
+  'note-line': trace157,
+  'note-pouch': trace158,
+  'oar-rest': trace159,
+  'old-cart-track': trace160,
+  'old-hoist': trace161,
+  'old-shaft': trace162,
+  'onion-strings': trace163,
+  'open-doors': trace164,
+  'open-notebook': trace165,
+  'padded-pole': trace166,
+  'paper-pinned': trace167,
+  'paper-wings': trace168,
+  'paper-wyverns': trace169,
+  'patch-blanket': trace170,
+  'patch-curtain': trace171,
+  'patched-net': trace172,
+  'path-bent': trace173,
+  'path-narrow': trace174,
+  'path-wide': trace175,
+  'paw-card': trace176,
+  'pea-barrel-1': trace177,
+  'pea-barrel-2': trace178,
+  'pea-barrel-3': trace179,
+  'pear-blanket': trace180,
+  'pear-old': trace181,
+  'pear-peel': trace182,
+  'pear-sprout': trace183,
+  'pear-strings': trace184,
+  'pear-tub-quilt': trace185,
+  'pear-tub': trace186,
+  'pear-twig': trace187,
+  'pen-by-cover': trace188,
+  'pie-slice': trace189,
+  'pillows-rail': trace190,
+  'pinwheels': trace191,
+  'plank-table': trace192,
+  'plot-0': trace193,
+  'plot-1': trace194,
+  'plot-2': trace195,
+  'plot-3': trace196,
+  'plot-bean-sprout-1': trace197,
+  'plot-bean-sprout-2': trace198,
+  'plot-bean-sprout-3': trace199,
+  'plot-cabbage-1': trace200,
+  'plot-cabbage-2': trace201,
+  'plot-cabbage-3': trace202,
+  'plot-loofah-1': trace203,
+  'plot-loofah-2': trace204,
+  'plot-loofah-3': trace205,
+  'plot-millet-1': trace206,
+  'plot-millet-2': trace207,
+  'plot-millet-3': trace208,
+  'plot-mint-1': trace209,
+  'plot-mint-2': trace210,
+  'plot-mint-3': trace211,
+  'plot-peanut-1': trace212,
+  'plot-peanut-2': trace213,
+  'plot-peanut-3': trace214,
+  'plot-potato-1': trace215,
+  'plot-potato-2': trace216,
+  'plot-potato-3': trace217,
+  'plot-pumpkin-1': trace218,
+  'plot-pumpkin-2': trace219,
+  'plot-pumpkin-3': trace220,
+  'plot-radish-1': trace221,
+  'plot-radish-2': trace222,
+  'plot-radish-3': trace223,
+  'plot-scallion-1': trace224,
+  'plot-scallion-2': trace225,
+  'plot-scallion-3': trace226,
+  'plot-strawberry-1': trace227,
+  'plot-strawberry-2': trace228,
+  'plot-strawberry-3': trace229,
+  'plot-sunflower-1': trace230,
+  'plot-sunflower-2': trace231,
+  'plot-sunflower-3': trace232,
+  'plot-sweet-potato-1': trace233,
+  'plot-sweet-potato-2': trace234,
+  'plot-sweet-potato-3': trace235,
+  'plot-tomato-1': trace236,
+  'plot-tomato-2': trace237,
+  'plot-tomato-3': trace238,
+  'plot-water-spinach-1': trace239,
+  'plot-water-spinach-2': trace240,
+  'plot-water-spinach-3': trace241,
+  'plot-wheat-1': trace242,
+  'plot-wheat-2': trace243,
+  'plot-wheat-3': trace244,
+  'poem-box': trace245,
+  'post-stone-horse': trace246,
+  'potato-cup': trace247,
+  'potato-cuttings': trace248,
+  'potato-vine': trace249,
+  'price-pegs': trace250,
+  'puddle-prints': trace251,
+  'question-jar': trace252,
+  'queue-goose': trace253,
+  'quiet-sheet': trace254,
+  'rabbit-gate': trace255,
+  'red-buoys': trace256,
+  'rice-cake-wall': trace257,
+  'roasted-apples': trace258,
+  'robin-stake': trace259,
+  'rock-flower': trace260,
+  'rope-knot': trace261,
+  'rope-mat': trace262,
+  'rope-ring': trace263,
+  'scale-hung': trace264,
+  'shark-bread': trace265,
+  'sheets-in-frame': trace266,
+  'shell-game': trace267,
+  'shoe-rack': trace268,
+  'shoe-rails': trace269,
+  'shoe-row': trace270,
+  'shout-line': trace271,
+  'six-stones': trace272,
+  'small-bell-board': trace273,
+  'small-broom-flowers': trace274,
+  'smithy-wooden-horse': trace275,
+  'smoke-stool': trace276,
+  'snow-bricks': trace277,
+  'snow-house': trace278,
+  'snow-ring': trace279,
+  'snow-well': trace280,
+  'snowdrop-bloom': trace281,
+  'snowdrop-bud': trace282,
+  'snowdrop-tip': trace283,
+  'snowmen-line': trace284,
+  'soup-mark': trace285,
+  'sour-apples': trace286,
+  'sparrow-bath': trace287,
+  'spoil-heap': trace288,
+  'sprout-cup': trace289,
+  'staff-rack': trace290,
+  'stake-row': trace291,
+  'step-board': trace292,
+  'stone-chime': trace293,
+  'stone-path': trace294,
+  'stone-ring-lock': trace295,
+  'stone-sun': trace296,
+  'stool-blanket': trace297,
+  'stool-bowl': trace298,
+  'stool': trace299,
+  'stools-teapot': trace300,
+  'stove-cat': trace301,
+  'straw-bales': trace302,
+  'strawberry-basket': trace303,
+  'swallow-chicks': trace304,
+  'swallow-dye-1': trace305,
+  'swallow-dye-2': trace306,
+  'swallow-mud': trace307,
+  'swallow-nest': trace308,
+  'swallow-row': trace309,
+  'sword-hung': trace310,
+  'tag-line': trace311,
+  'thread-tails': trace312,
+  'three-spoons': trace313,
+  'thunder-chick': trace314,
+  'tiny-boats': trace315,
+  'todays-milk': trace316,
+  'toy-dragon': trace317,
+  'trim-grass': trace318,
+  'two-cups': trace319,
+  'two-lids': trace320,
+  'two-maps-window': trace321,
+  'two-pots': trace322,
+  'two-ribbons': trace323,
+  'two-sticks': trace324,
+  'two-way-sign': trace325,
+  'ugly-soup': trace326,
+  'waiting-bowl': trace327,
+  'warm-bowl': trace328,
+  'warm-place': trace329,
+  'waving-figure': trace330,
+  'well-new-rope': trace331,
+  'wheat-ankle': trace332,
+  'wheat-crack': trace333,
+  'wheat-door': trace334,
+  'wheat-seed': trace335,
+  'wheat-short': trace336,
+  'wheat-six': trace337,
+  'white-sheet': trace338,
+  'whose-turn': trace339,
+  'window-hat': trace340,
+  'word-stone': trace341,
+  'wyvern-asleep': trace342,
+  'yellow-dog': trace343,
 };
 export const ROAD: Readonly<Record<string, string>> = {
   'mine': road0,

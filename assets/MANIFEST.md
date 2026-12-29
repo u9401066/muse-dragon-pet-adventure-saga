@@ -1756,7 +1756,7 @@
 | `map/prop-tower.webp` | C3 長明城・長明塔 | 720×990 WebP，透明背景 | 77334 | `05d53bb5902ae3571d9fc9dc8f357504da29567a2033fabaf5c49e95b5957858` | ImageGen，依小地圖既有建築繪製，石砌塔身、塔頂明火、正門透出暗縫，正面無影，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
 | `map/prop-bell.webp` | C3 長明城・早課鐘架 | 256×368 WebP，透明背景 | 47336 | `f89472a29f3f634734a8fbf6dabbd91fac0329356306e8773aca10d217061585` | ImageGen，依小地圖既有建築繪製，紅瓦木架、青銅鐘與麻繩，正面無影，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
 | `map/bldg-school.webp` | C3 長明城・學徒庭 | 576×640 WebP，透明背景 | 96794 | `aa3bc1f0aa64545d33b6d354113e4b4a7d777576049ce2e8048b82af99740db4` | ImageGen，依小地圖既有建築繪製，尖拱窗、門上無字木書牌，正面無影，Codex 以 ImageGen 依原圖寫實重繪，ImageMagick 製版 |
-| `scenes/ch-g0-last-line--t00.webp` | 序章〈最後一行〉章回頁 | 1080×720 WebP，不透明 | 207308 | `12ce3dbe9b470f19b5561a05eb098c519201ecf3092c33c3567ac282e8ea71b6` | ImageGen、ImageMagick，長明城清晨的燭匠吹熄街燈，孩子抱書跑過石板路，水彩墨線淡入羊皮紙 |
+| `scenes/ch-g0-last-line--t00.webp` | 序章〈最後一行〉章回頁 | 1080×720 WebP，不透明 | 202610 | `c3b4c90dbc74ce123a2315bd3cef9a48950777dd8091dadd71188ec62c3c0b00` | ImageGen 原創、ImageMagick 製版。照威廉立繪畫出捲髮、短鬍、肩上蠟痕與銅頭熄燈桿。街燈剛熄，爸爸在街對面用長桿指向學徒庭。黃斗篷學徒抱書跑過濕石板路。 |
 | `map/npc-lulu-back.webp` | 露露背面立牌 | 512×768 WebP，透明背景 | 4802 | `22efeeb0a5a92172aeee83589001c46fc681b334e7feaef7d0ab4f05d1da6eac` | ImageGen 原創，ImageMagick 製版。每公尺 128 像素，腳底對齊 0.94 |
 | `map/npc-lulu-side.webp` | 露露右側面立牌 | 512×768 WebP，透明背景 | 4452 | `27e8a0e9ab4a12c155f3930328ae08a9f93bd075acf613d223f4767d913c38de` | ImageGen 原創，ImageMagick 製版。每公尺 128 像素，腳底對齊 0.94 |
 | `map/npc-lulu.webp` | 露露正面立牌 | 512×768 WebP，透明背景 | 5320 | `bb55f9ff14dfab2517c63ec2b9105b9976aa84ccb1b42ccba14095a3324c0816` | ImageGen 原創，ImageMagick 製版。每公尺 128 像素，腳底對齊 0.94 |
@@ -3127,8 +3127,8 @@
 | `scenes/ch-g3-missing-sign--s01.webp` | 章回插圖，少一支的路標 | 1080×720 WebP | 108546 | `5ff5c186b0de1b856396ad901ab11b21c7141632d7780a52731f7a38f87bd51a` | ImageGen 原創、ImageMagick 製版。中古奇幻寫實手繪，參照既有人物與章回插圖，無字羊皮紙邊。仰看木柱頂端：六個方孔，五支木牌，一個孔空著，看得見後面的天空 |
 | `scenes/ch-g3-missing-sign--t02.webp` | 章回插圖，慢慢唱的歌 | 1080×720 WebP | 121000 | `ab3773df42f82eb9d670017d686683795fe2b45c45017377cc62040253316a40` | ImageGen 原創、ImageMagick 製版。中古奇幻寫實手繪，參照既有人物與章回插圖，無字羊皮紙邊。雨夜，提燈照著草裡兩道老車轍，希爾薇與孩子踩著一樣的步子，小龍跑得太前面；路越遠越白 |
 | `scenes/ch-g3-missing-sign--t04.webp` | 章回插圖，六號房的鑰匙 | 1080×720 WebP | 110126 | `c9ef5ffa991b1a63cce12d84da1ddf941582f71c8944c287598023f8a0f6675b` | ImageGen 原創、ImageMagick 製版。中古奇幻寫實手繪，參照既有人物與章回插圖，無字羊皮紙邊。夜裡的大廳，桌上排開一圈鑰匙，哈洛的手停在第六把上；窗邊的老客人望著外頭的黑 |
-| `scenes/ch-g3-missing-sign--x01.webp` | 章回插圖，少一支的路標 | 1080×720 WebP | 143382 | `6948215f009be2e75729b4b44b207bd94d5d2e43ee68994b9ef5c54741718d37` | ImageGen 原創、ImageMagick 製版。中古奇幻寫實手繪，參照既有人物與章回插圖，無字羊皮紙邊。六支木牌都在柱子上，朝東南的那支是空白的，指著淡成白色的路 |
-| `scenes/ch-g3-missing-sign--y01.webp` | 章回插圖，少一支的路標 | 1080×720 WebP | 163470 | `e19d8e5411c430b7d905426ca023bde341c4eebc1d5da0102322dfc07366d4bc` | ImageGen 原創、ImageMagick 製版。中古奇幻寫實手繪，參照既有人物與章回插圖，無字羊皮紙邊。傍晚，空著的孔裡掛著一盞小燈；窗裡看得見一支空白木牌靠在窗台，旁邊四根釘子 |
+| `scenes/ch-g3-missing-sign--x01.webp` | 章回插圖，少一支的路標 | 1080×720 WebP，不透明 | 215310 | `8b3696cbcf2764e0d9bc212fb6ff9ded7c7b2965c55e7b9a18efc1f36d62ca1a` | ImageGen 原創、ImageMagick 製版。由上數第四層裝上淺色新木牌，舊牌保持左、右、左、右、左五個方向。每支牌四根釘子扣在柱上，右下角都刻著三道小水波，柱腳另留一張紙。 |
+| `scenes/ch-g3-missing-sign--y01.webp` | 章回插圖，少一支的路標 | 1080×720 WebP，不透明 | 209764 | `afc3504f54c6d828351b353d52cad1a8a6cfaeb9bbd9f3168041204879a6e8bd` | ImageGen 原創、ImageMagick 製版。小燈掛鉤從第四層原孔伸出，上三支、下兩支舊木牌方向與 s01 一致。窗臺上另放四根鐵釘，空白新牌右下角可見班諾的三道小水波。 |
 | `scenes/ch-g5-missing-word--t01.webp` | 章回插圖，第一章　今日不賣派 | 1080×720 WebP | 132790 | `a920555d6b757e49dee8ad3257128b8755e3a194aecd994f4c158215f0af16d0` | ImageGen 原創、ImageMagick 製版。中古奇幻寫實手繪，參照既有人物與章回插圖，無字羊皮紙邊。傍晚的林中空地，三層石樓爬滿藤蔓，每扇窗嵌著鐵欄；最高一排窗裡一小團光貼著書架 |
 | `scenes/ch-g5-missing-word--t03.webp` | 章回插圖，第三章　回家的字 | 1080×720 WebP | 72082 | `2bd4038d98c93957359677d90a74fb504993c125809abc37e3a407b44143aa17` | ImageGen 原創、ImageMagick 製版。中古奇幻寫實手繪，參照既有人物與章回插圖，無字羊皮紙邊。往日影像：書蠹的低視角，只看得見一雙指尖有墨的手，正把摺起來的信縫進厚書的書背，針腳歪歪的。**不可畫出臉與長袍** |
 | `scenes/ch-g5-missing-word--t05.webp` | 章回插圖，第五章　三個很好的理由 | 1080×720 WebP | 92570 | `c125807532ea4ddfcb0aea8676cdfc69d1dcbd0d1ffbed88aa3c5b071d206d98` | ImageGen 原創、ImageMagick 製版。中古奇幻寫實手繪，參照既有人物與章回插圖，無字羊皮紙邊。月光下的井邊石桌，老人把手從兩張紙上收回來，放在膝上；諾拉站得直直的 |
@@ -3697,7 +3697,7 @@
 | `scenes/s3-sweating-wall--a04.webp` | 〈會流汗的牆〉a04 | 1080×720 WebP，不透明 | 209644 | `55eacb23b4b80696661d34af9ba3cd973d7b346e69bf61de9a286d58b420bb4e` | ImageGen 原創、ImageMagick 製版。上田積水映雲，中田乾裂，下田還有人倒退著插秧。 |
 | `scenes/s3-sweating-wall--b06.webp` | 〈會流汗的牆〉b06 | 1080×720 WebP，不透明 | 218672 | `0ac67cd184440d0ab0f0396ec54eee5ca87f879329ec50d759decf84a9320033` | ImageGen 原創、ImageMagick 製版。大家捧著碗等到入夜，看見黑白石牆交界鑽出一滴水。 |
 | `scenes/ch-g7-bread-still-hot--b05.webp` | 〈麵包還是熱的〉b05 | 1080×720 WebP，不透明 | 201444 | `56ca11826c7dbbaf01a4be976f5a4a0844992ca113b09e41b49c9b81c70729fe` | ImageGen 原創、ImageMagick 製版。炘妮和孩子並肩跪著，從最底下開始讀，小龍用尾巴擋風。 |
-| `scenes/ch-g5-empty-chair--t01.webp` | 〈司庫的空椅子〉t01 | 1080×720 WebP，不透明 | 207824 | `7d1d98a2770388cecf641a529d467987665b93b78e1b954748d8f5ddf5fa7ec0` | ImageGen 原創、ImageMagick 製版。礦場糧倉前排隊領糧，鐵牌握在手裡，井邊還留著手印。 |
+| `scenes/ch-g5-empty-chair--t01.webp` | 〈司庫的空椅子〉t01 | 1080×720 WebP，不透明 | 214430 | `f91ab9b211f025888948ef8d8f56d152703782029a99fd23cf916bc029ee8025` | ImageGen 原創、ImageMagick 製版。領糧桌旁另有穿藍衣的男孩，沒拿鐵牌，雙手緊抓空袋。黃斗篷孩子兩手空空，身後領糧的人握著鐵牌，井邊保留煤灰掌印。 |
 | `scenes/m6-beside-the-gate--b14.webp` | 〈希爾薇走回長明塔〉b14 | 1080×720 WebP，不透明 | 163176 | `e2aec4b5397707e6e4b314ee4ed65cba5f515531219fd474dc8cce62d20dc3ad` | ImageGen 原創、ImageMagick 製版。塔門燈火照著雨中的石碑，希爾薇手指停在兩道刻痕上。 |
 | `scenes/m6-not-one-less--a03.webp` | 〈五個人簽下的假話〉a03 | 1080×720 WebP，不透明 | 208358 | `b02a9b106c9a03e47f0e503ca619dc51726a85f531cb3d92102c264b94040401` | ImageGen 原創、ImageMagick 製版。書架前的希爾薇聽到「那個地方」，原本撥著緞帶的手停了下來。 |
 | `scenes/m6-who-cried--a13a.webp` | 〈蛋裡聽見有人哭〉a13a | 1080×720 WebP，不透明 | 156230 | `2ce8129840d9430146973e390068551b88b6fd2290e68a514973c4bfc3bf0000` | ImageGen 原創、ImageMagick 製版。星圖旁的厚手套，食指有一圈淺色補線。 |
@@ -3713,7 +3713,7 @@
 | `scenes/ch-g4-unseen-river--a04.webp` | 〈羊走到看不見的河邊〉a04 | 1080×720 WebP，不透明 | 219058 | `e4df37670f21b5669a744f8f271482872f13cce524759f67d9208df683d54ca9` | ImageGen 原創、ImageMagick 製版。一片羊毛中間只露出一根小小的龍角，巴肯伸手攔住希爾薇。 |
 | `scenes/ch-g4-clean-paper--t02.webp` | 〈紙坊把舊紙刮得雪白〉t02 | 1080×720 WebP，不透明 | 191528 | `d24fee1b0578136879bb93ee18720791fd964f2e63c36f54f46f13128f108f1f` | ImageGen 原創、ImageMagick 製版。抽屜裡的六枝筆排好隊，諾拉把小石頭往最短的那枝筆旁挪。 |
 | `scenes/ch-g4-grass-boat--a04.webp` | 〈舊渡口的船停在草地上〉a04 | 1080×720 WebP，不透明 | 217302 | `99d6ce13016aea292402aacefe693bd98385c3ab6945762bae3e0155250a06c5` | ImageGen 原創、ImageMagick 製版。船夫照舊划著槳，槳葉掃過一整片芒花。 |
-| `scenes/ch-g4-grass-boat--d04.webp` | 〈舊渡口的船停在草地上〉d04 | 1080×720 WebP，不透明 | 176598 | `886cc69c6edd77000e4db24b8a6a10b7866b0464575d88a6e09b0e4c71410856` | ImageGen 原創、ImageMagick 製版。歐黛提著一盞燈，孩子和龍停在石階邊，前方只剩一片白。 |
+| `scenes/ch-g4-grass-boat--d04.webp` | 〈舊渡口的船停在草地上〉d04 | 1080×720 WebP，不透明 | 92618 | `f71913d02f0bf72a68dd1c0af402d50ccab573692ddcb37e93fc4b093d9adfa5` | ImageGen 原創、ImageMagick 製版。改用側景，石階從左上往右下沒入白霧。孩子一手扶石、一手拉小龍，歐黛從後方把燈探低，照亮霧前的末階。 |
 | `scenes/s3-two-hands--a08.webp` | 〈我有兩隻手〉a08 | 1080×720 WebP，不透明 | 218710 | `11b150ca2fe96de680cb1af2a1b4a6fc12a97e160ab61a1edda1febce7f4a7af` | ImageGen 原創、ImageMagick 製版。大家向岸上合力拉網，小龍咬住繩尾，老水手用一隻手拉。 |
 | `scenes/s3-two-hands--b03.webp` | 〈我有兩隻手〉b03 | 1080×720 WebP，不透明 | 206716 | `d27e624836936adee3daf5038080c629459fa509f60ca8da07e6a5b62f92689e` | ImageGen 原創、ImageMagick 製版。賣鍋人高舉雙手，小龍也舉起四隻腳，莫伊拉笑得蹲了下來。 |
 | `scenes/m6-four-villages--c03a.webp` | 〈四個村子一戶一戶問〉c03a | 1080×720 WebP，不透明 | 209158 | `615136c7e450725bafa1ff00dd671d76c23c1f6c9982a056b87e9851f7ab857e` | ImageGen 原創、ImageMagick 製版。井邊的老街圖邊角已經摸黑了，街旁多了狗、長凳和一棵柿子樹。 |
@@ -4195,7 +4195,7 @@
 | `scenes/m6-hundred-copies--d18.webp` | 〈錯字也抄了一百份〉d18 | 1080×720 WebP，不透明 | 136514 | `6f2b07f4210eeb05b1998ca893f9fb7d7de4a9050fb9e3274be387057a4cef61` | ImageGen 原創、ImageMagick 製版。只剩一張斜桌亮著燈，老人扳開寫僵了的手指。 |
 | `scenes/m6-i-do-not-agree--d17a.webp` | 〈羅德交出關門的鑰匙〉d17a | 1080×720 WebP，不透明 | 187188 | `edd9b104181323753a016d43598e36276de26243a91ecde00002966c5df3719a` | ImageGen 原創、ImageMagick 製版。里程石旁，老元帥向霧中的人揮手。 |
 | `scenes/ch-g4-eighth-well--d24.webp` | 〈第八口井的水最甜〉d24 | 1080×720 WebP，不透明 | 140540 | `2690cdbe0299eaa9bac0a3cfd39dfbb934d3d79cc0b90e1148d2c183974928ce` | ImageGen 原創、ImageMagick 製版。礦工們拿著帽子，沿著長桌站成兩排。小龍也站在椅子上，兩頰鼓鼓的。 |
-| `scenes/ch-g4-unseen-river--d05.webp` | 〈羊走到看不見的河邊〉d05 | 1080×720 WebP，不透明 | 126940 | `eaeba7e784d69d0cdec440657cd7bc970a15e005929e9b9da32a1b4db898fbb8` | ImageGen 原創、ImageMagick 製版。小龍用前腳壓住排得整整齊齊的紅毛線頭。 |
+| `scenes/ch-g4-unseen-river--d05.webp` | 〈羊走到看不見的河邊〉d05 | 1080×720 WebP，不透明 | 219594 | `8690b4f106bdf58fdc1a98115984ab55df5392c13f4d582964850ccd2445adb5` | ImageGen 原創、ImageMagick 製版。披紅斗篷的小龍壓著線頭，二十段紅毛線上下端完整入畫。下端齊平，前四段長，第五段起十六段約短一半。 |
 | `scenes/ch-g5-silent-granary--t05.webp` | 〈葛蘭大人的帳本〉t05 | 1080×720 WebP，不透明 | 118012 | `e364e96cf1070b08e015bc36aa05fb45d3f51557850a346eff3b74ce03bb5ce1` | ImageGen 原創、ImageMagick 製版。第一場雪裡，巴特扛著鹽袋，石墩上多了一道白痕。 |
 | `scenes/ch-g6-eight-ships--b01.webp` | 〈潮塔的八條大船〉b01 | 1080×720 WebP，不透明 | 108896 | `078939e3be4d270a68c071ed2693c5d79cb5ce1687ec5cef145eea61e807207d` | ImageGen 原創、ImageMagick 製版。老船匠把手貼上龍骨，身後一排船頭都漆著白線。 |
 | `scenes/ch-g6-eight-ships--c03t.webp` | 〈潮塔的八條大船〉c03t | 1080×720 WebP，不透明 | 112358 | `04b42bc5edabc017d7a9a58c93474f9f785ad34f749f358ca410f0dbc67c6494` | ImageGen 原創、ImageMagick 製版。瑪芮把銅片擦亮了，孩子和小龍的臉倒映在上頭。 |
@@ -4761,7 +4761,7 @@
 | `scenes/s5-thirty-jars-too-many--e02.webp` | 〈石塔多了三十罐油〉e02 | 1080×720 WebP，不透明 | 105698 | `62e59f985601fd1f9523fd88d803863d42f310dd8e1dd0c0c70472ca157b5904` | ImageGen 原創、ImageMagick 製版。維吉爾趴在簿子上睡著了，女孩抱著油罐，看著牆上的紙條摀嘴笑。 |
 | `scenes/s5-tidy-stone-coins--d03.webp` | 〈太整齊的石錢〉d03 | 1080×720 WebP，不透明 | 160760 | `8c99269e2261d05ea3f445ef75aec9726c3349689c7ff36d733700e918f3eb3d` | ImageGen 原創、ImageMagick 製版。紙上的裂縫和岩壁上的裂縫對上了，石頭上卻多了一枚小石錢。 |
 | `scenes/s5-who-was-cut-first--e04.webp` | 〈三個徒弟看岩壁〉e04 | 1080×720 WebP，不透明 | 170748 | `f45a9567dcd6075aec992339f421807d212f31461c418237385390f0c63f651d` | ImageGen 原創、ImageMagick 製版。細細的裂縫穿過岩面上的刻痕，魯道站在繩子後頭笑了。 |
-| `scenes/ch-g0-last-line--b12.webp` | 〈書上的字不見了〉b12 | 1080×720 WebP，不透明 | 144576 | `dd728ed16be9c3afc777fcdfd5916cb525676476b973b20c96ccdb717d28abbb` | ImageGen 原創、ImageMagick 製版。希爾薇替小龍扣好新縫的紅斗篷，桌上攤著一本嶄新的手札。 |
+| `scenes/ch-g0-last-line--b12.webp` | 〈書上的字不見了〉b12 | 1080×720 WebP，不透明 | 212272 | `b7527504911746ea143688f0433a1249517688202472f24f5abfa0a5f6a57b0a` | ImageGen 原創、ImageMagick 製版。希爾薇在石砌城門廳替小龍扣好緋紅斗篷。壁炬暖光落在銀甲上，木桌上看得見裁剩的布角、線軸和手札自然的毛邊。 |
 | `scenes/m3-banked-fire--b14a.webp` | 〈封好的爐火〉b14a | 1080×720 WebP，不透明 | 99056 | `422b0c9d0ab64ed1533af117616d2ac500f6b3772f4d55c5d987c3273e8ece32` | ImageGen 原創、ImageMagick 製版。尤安伸手摸了摸封好的爐門，哈根在一旁看著他。 |
 | `scenes/m3-eleventh-ring--c06.webp` | 〈解開第十一個風鈴〉c06 | 1080×720 WebP，不透明 | 102370 | `8d435a985a86ed262f3e8132a97f56be4edcb9d14b89ffb6a391215ef9c7c1e3` | ImageGen 原創、ImageMagick 製版。舊藍布翻到裡面，湊近火光才看見那行同色的針腳。 |
 | `scenes/m3-five-roads--e01.webp` | 〈羅德修的五條大路〉e01 | 1080×720 WebP，不透明 | 137522 | `81c44b72bb42dcd7c1b8baf7a5c587707b35befc9742c49858d238a5ccdfc365` | ImageGen 原創、ImageMagick 製版。四碗湯壓著地圖的四個角，孩子湊近了看那兩條灰線。 |
@@ -5159,10 +5159,10 @@
 | `scenes/s5-the-nose-that-quit--a03.webp` | 〈庫伯聞不到臭味了〉a03 | 1080×720 WebP，不透明 | 119398 | `40991287280f982600c76ac43d9c2bd2c5592d9c0e733ece7eeaaa6348beec95` | ImageGen 原創、ImageMagick 製版。粗繩後的山坡上冒著白煙，岩縫裡結著一層亮黃的晶體。 |
 | `scenes/s5-thirty-jars-too-many--b04.webp` | 〈石塔多了三十罐油〉b04 | 1080×720 WebP，不透明 | 104844 | `759f0b745682967f18d9ddf55757f8bfe23b0e151474be61921adcf4343cc41e` | ImageGen 原創、ImageMagick 製版。油燈照著桌面，男人拿起羽毛筆，一行一行記下來。 |
 | `scenes/s5-tidy-stone-coins--b02.webp` | 〈太整齊的石錢〉b02 | 1080×720 WebP，不透明 | 114506 | `975702e8bfbf4bf29a4604d320b80249986a6d398c82ad4f11958a5014b5f373` | ImageGen 原創、ImageMagick 製版。小龍低下頭，用爪尖摸了摸石頭上的圓圈。 |
-| `scenes/ch-g0-last-line--g05.webp` | 〈書上的字不見了〉g05 | 1080×720 WebP，不透明 | 99138 | `47d69f74e11d4d26372be7879c481f2dff3eed8e075a4c31c915dfe48e9e3585` | ImageGen 原創、ImageMagick 製版。派遣單封好了，桌邊還探出個小腦袋。 |
+| `scenes/ch-g0-last-line--g05.webp` | 〈書上的字不見了〉g05 | 1080×720 WebP，不透明 | 195662 | `fd89df7d1324cbd4e709c94dcc83500e40805e4694010d98e60f126643d75825` | ImageGen 原創、ImageMagick 製版。封蠟與綁繩保留，白色小龍探頭，金角、長吻、細鱗及扣著桌沿的前爪都與上一頁相合，頸後露出新披風。 |
 | `scenes/ch-g3-eleventh-chime--p01.webp` | 〈第十一個風鈴〉p01 | 1080×720 WebP，不透明 | 99692 | `b87eb02ec84dd332a126f5a908a45ad6757fbef5208e3626ebe9b95c71a52320` | ImageGen 原創、ImageMagick 製版。塔頂的紅旗迎風飄揚，山坡上的芒草也跟著彎下腰。 |
-| `scenes/ch-g3-eleventh-chime--p02.webp` | 〈第十一個風鈴〉p02 | 1080×720 WebP，不透明 | 95760 | `6e495cf601587c988272f7831d3d3fcd8e4ab0ddc6af3a4871aa64ba6256317f` | ImageGen 原創、ImageMagick 製版。守塔人伸出手指，輕輕推了推風鈴。 |
-| `scenes/ch-g3-eleventh-chime--p03.webp` | 〈第十一個風鈴〉p03 | 1080×720 WebP，不透明 | 84704 | `ee5c92c8094f51b2c930b1b0e9c3747669e23d9582c42247d415266345b0b042` | ImageGen 原創、ImageMagick 製版。結霜的窗邊，攤開的簿子上多了一枚爪印。 |
+| `scenes/ch-g3-eleventh-chime--p02.webp` | 〈第十一個風鈴〉p02 | 1080×720 WebP，不透明 | 212512 | `710bae1fcbe59fe5cde0e66712aa3a84f94a796813662531077e317beb909b01` | ImageGen 原創、ImageMagick 製版。比對 t03 與奧登頭像，保留高額、後梳灰髮、白長眉、無鬚的瘦臉和靛藍布扣外衣。指尖正輕推銅鈴，窗臺上留著筆墨與風向簿。 |
+| `scenes/ch-g3-eleventh-chime--p03.webp` | 〈第十一個風鈴〉p03 | 1080×720 WebP，不透明 | 166648 | `08e5c7f34b5c5471632db496365e71d5a97c8d07c305e8e08947a8b1bfe03c49` | ImageGen 原創、ImageMagick 製版。題圖線索隨圖定位。表格六欄九列，一月的圓圈、三四月的三角和十四年前整排問號都依當頁課文排列。圖例放在頁面左下，避開沾了茶的腳印。 |
 | `scenes/ch-g3-harbor-bowl--p01.webp` | 〈第五個碗〉p01 | 1080×720 WebP，不透明 | 33864 | `49f473d225dc071b3e0363eaff86d69f7bd32dd77e4249f595f818cbedc10417` | ImageGen 原創、ImageMagick 製版。漢克提著燈，往霧裡的棧橋望去。 |
 | `scenes/ch-g3-harbor-bowl--p02.webp` | 〈第五個碗〉p02 | 1080×720 WebP，不透明 | 68644 | `fbae3d092e57c184aeaaccebf2d33a0eeab1113c6155ca883a0917e06471d985` | ImageGen 原創、ImageMagick 製版。船上的人合力把鐵錨放進海裡。 |
 | `scenes/m3-line-46--p01.webp` | 〈一百車麥子〉p01 | 1080×720 WebP，不透明 | 197378 | `9411f15b21fdae2e7ca9078de2669f95ebda20fb629d978d5bb29d2e55f7fab6` | ImageGen 原創、ImageMagick 製版。五塔過冬歌 |
@@ -5240,10 +5240,10 @@
 | `scenes/ch-g4-clean-paper--p01.webp` | 〈紙坊把舊紙刮得雪白〉p01 | 1080×720 WebP，不透明 | 90250 | `1c309b7a1b44dd5a6eb6644b866c18672b887507540b2b89d799cba732901906` | ImageGen 原創、ImageMagick 製版。戴著皮手套的學徒仔細磨平木架上的羊皮。 |
 | `scenes/ch-g4-eighth-well--p01.webp` | 〈第八口井的水最甜〉p01 | 1080×720 WebP，不透明 | 127526 | `952d4d1f5550545da6eee39ebe84bdcb5cb911fc5c27153ec18fa85e136ae016` | ImageGen 原創、ImageMagick 製版。礦場的水井旁排起了領水的隊伍。 |
 | `scenes/ch-g4-flour-bin--p01.webp` | 〈燈船的麵粉桶是空的〉p01 | 1080×720 WebP，不透明 | 92752 | `0f8a22a4dbfea4e67b69f139e755973260e3d5a98629ae4f9d861aee993ed07c` | ImageGen 原創、ImageMagick 製版。船上的提燈亮著，旁邊攤開一本畫著船的簿子。 |
-| `scenes/ch-g4-grass-boat--p01.webp` | 〈舊渡口的船停在草地上〉p01 | 1080×720 WebP，不透明 | 126218 | `bf73e011caca57752c80332f9c491fbbca7428bc6d73647231de08b191c07b25` | ImageGen 原創、ImageMagick 製版。渡船上擠著羊、雞和狗，還有人伸手遞出一枚錢幣。 |
+| `scenes/ch-g4-grass-boat--p01.webp` | 〈舊渡口的船停在草地上〉p01 | 1080×720 WebP，不透明 | 214688 | `40c4cd4127fe2e8766f96f50e0fff3afd058fbd64669a167b088857c74961534` | ImageGen 原創、ImageMagick 製版。羊欄前掌心有兩枚銅幣，蓋緊的雞籠隔在羊和狗之間，免費過渡的狗在另一側坐好。 |
 | `scenes/ch-g4-unseen-river--p01.webp` | 〈羊走到看不見的河邊〉p01 | 1080×720 WebP，不透明 | 142192 | `77847a42b355f70d60f563ca98d55e443000558b9c098712fc3d2358b8e98f9b` | ImageGen 原創、ImageMagick 製版。羊往山坡上跑去，牧人拿著手杖跟在後頭。 |
 | `scenes/ch-g5-cliff-line--p01.webp` | 〈那天到底有沒有打雷〉p01 | 1080×720 WebP，不透明 | 84006 | `08aa31f0fa166b0fd024c341cf35af870794de85323950deea2eced21a64e1ce` | ImageGen 原創、ImageMagick 製版。燈光穿過紙張，照出一道細細的亮痕。 |
-| `scenes/ch-g5-cliff-line--p02.webp` | 〈那天到底有沒有打雷〉p02 | 1080×720 WebP，不透明 | 114686 | `d8255f203e6dc3c74e53c12bcca8ab87c0fcdf274e7f94d20e20a13b618e21bf` | ImageGen 原創、ImageMagick 製版。雨打在窗上，籃子裡的毛線團旁夾著一片焦黑的木片。 |
+| `scenes/ch-g5-cliff-line--p02.webp` | 〈那天到底有沒有打雷〉p02 | 1080×720 WebP，不透明 | 206478 | `e9d1e9d56e64c12efc62e4c661bc7d49ed1985d1abb0a1dbcda14d782b404950` | ImageGen 原創、ImageMagick 製版。窗邊毛線籃裡保留焦黑樹皮，左方牧杖露出彎頭，杖身十六道刀痕逐一可數。 |
 | `scenes/ch-g5-cliff-line--p03.webp` | 〈那天到底有沒有打雷〉p03 | 1080×720 WebP，不透明 | 105044 | `97f1950a2ba1ed59a700f768e3ab42ec71135d5114c93a043d2faf8c24e266a9` | ImageGen 原創、ImageMagick 製版。席恩和葛妲坐在一起，各拿著一張紙細讀。 |
 | `scenes/ch-g5-empty-chair--p01.webp` | 〈司庫的空椅子〉p01 | 1080×720 WebP，不透明 | 115098 | `3e6530bbb1d502b56e8593fce766103c40f864fa5178d32a6840cbb4f3b79c9d` | ImageGen 原創、ImageMagick 製版。一袋袋糧食堆在廊下，帳冊和印章擺在桌上。 |
 | `scenes/ch-g5-empty-chair--p02.webp` | 〈司庫的空椅子〉p02 | 1080×720 WebP，不透明 | 95420 | `ff75fa1ddd5bec9d9301f2a45db1a011e218ea478867c93832a07b958ffcaf88` | ImageGen 原創、ImageMagick 製版。舊木箱裡，兩張泛黃的紙中間躺著一把鑰匙。 |
@@ -6430,9 +6430,9 @@
 | `scenes/m3-eleventh-ring--t02.webp` | 主線章回頁〈慢了半拍〉 | 1080×720 WebP | 181520 | `e70fd6b306e366b50f48d4b9fd06f648c64fa66e54f083dfba79493bacc6e187` | ImageGen 原創，ImageMagick 分切製版。依 m3-eleventh-ring 的 t02 劇情與人物設定繪製 |
 | `scenes/ch-g3-never-out--t01.webp` | 主線章回頁〈沒有人答的點名〉 | 1080×720 WebP | 182066 | `4d37634bdeebcfa101a0939648bd970a90d9fba73fea913d81132ad17c5c7587` | ImageGen 原創，ImageMagick 分切製版。依 ch-g3-never-out 的 t01 劇情與人物設定繪製 |
 | `scenes/ch-g3-never-out--t02.webp` | 主線章回頁〈兩針和一個空碗〉 | 1080×720 WebP | 176346 | `54d80d129ecff54cb0ea509e9164e5450b0610b2f1312241c3f1f315eaddd138` | ImageGen 原創，ImageMagick 分切製版。依 ch-g3-never-out 的 t02 劇情與人物設定繪製 |
-| `scenes/ch-g3-never-out--t03.webp` | 主線章回頁〈她自己答的〉 | 1080×720 WebP | 205716 | `d6504fc95de40a7d0ea65b38f4443a9926ccaa6979a17f80e66e217c49e21061` | ImageGen 原創，ImageMagick 分切製版。依 ch-g3-never-out 的 t03 劇情與人物設定繪製 |
+| `scenes/ch-g3-never-out--t03.webp` | 主線章回頁〈她自己答的〉 | 1080×720 WebP，不透明 | 212400 | `465f81c1befd792122b0799727dca570cccff21c53264e9ce7c87c411928b1a9` | ImageGen 原創、ImageMagick 製版。從哈根帽子掉出的三顆豆子全落在淺色天空前，和張開的五指隔著一段距離。紅旗、坐在車上的補衣女人與喊話的小龍都留在場內。 |
 | `scenes/m3-eleventh-ring--t01.webp` | 主線章回頁〈風在發脾氣〉 | 1080×720 WebP | 164964 | `0bb749d9a878677ee97dbf097a4aa223de9706c3883b489a7291716d13dbbad5` | ImageGen 原創，ImageMagick 分切製版。依 m3-eleventh-ring 的 t01 劇情與人物設定繪製 |
-| `scenes/ch-g5-low-tide--c01.webp` | 主線章回頁〈走在海的地板上〉 | 1080×720 WebP | 191698 | `39a0df5fbc4cfce3cf1ce012ecf4bb2e5b4efd2f0a76b8ad6a17f526ea208f5d` | ImageGen 原創，ImageMagick 分切製版。依 ch-g5-low-tide 的 c01 劇情與人物設定繪製 |
+| `scenes/ch-g5-low-tide--c01.webp` | 主線章回頁〈走在海的地板上〉 | 1080×720 WebP，不透明 | 210718 | `89a9d5680b6a62e83beced5c8f8d7f6685d46892dec95fe9bcff30d404dc2176` | ImageGen 原創、ImageMagick 製版。圓頭皮靴印跟著船長走向海，另一列方頭鐵靴印從海裡上岸，凹處積水反光，止於石堆旁，沒有回程腳印。兩列都沒有規則鞋底紋。 |
 | `scenes/ch-g5-low-tide--f01.webp` | 主線章回頁〈多走了一半〉 | 1080×720 WebP | 200788 | `33a6ec51dd6676f35a8d54aa9ee21edb184484055d5703adfa07d7c361686560` | ImageGen 原創，ImageMagick 分切製版。依 ch-g5-low-tide 的 f01 劇情與人物設定繪製 |
 | `scenes/ch-g5-low-tide--t03.webp` | 主線章回頁〈旗桿上的東西〉 | 1080×720 WebP | 188844 | `c576822fd16bd3c4c2e5e286b3613e519100223ad87c81d4bae985554cd00c60` | ImageGen 原創，ImageMagick 分切製版。依 ch-g5-low-tide 的 t03 劇情與人物設定繪製 |
 | `scenes/m5-how-long-dark--e01.webp` | 主線章回頁〈兩座燈〉 | 1080×720 WebP | 138708 | `0a655b6ab8dc077229c8c55023e7444da9bb4ee28b0373cb4ceacb2c73a973f7` | ImageGen 原創，ImageMagick 分切製版。依 m5-how-long-dark 的 e01 劇情與人物設定繪製 |
@@ -7555,3 +7555,10 @@ OpenAI ImageGen 原創，Sharp 分切與編碼。六件鎧甲依序為正面、�
 | `map/npc-donkey-doctor.webp` | 騎驢子的醫生・正面 | 512×768 WebP，透明背景 | 10854 | `4e9f144f4aef76f477b655ff9f23c5a61555e974f7b7c8d75c579b42b8d83b80` | ImageGen 原創、ImageMagick 製版。醫生站在抄寫廳，灰短鬍、深棕大衣、藥箱與胸袋的單子都清楚。對話說驢子在室外等。 |
 | `map/npc-donkey-doctor-side.webp` | 騎驢子的醫生・側面 | 512×768 WebP，透明背景 | 8224 | `caf69df527047fcbe6a2ee86d5de146f03b7718aceb97dab0d4c1be78d4266ac` | ImageGen 原創、ImageMagick 製版。醫生朝右，近側右手提藥箱，灰短鬍、大衣銅釦與泥靴同正面。 |
 | `map/npc-donkey-doctor-back.webp` | 騎驢子的醫生・背面 | 512×768 WebP，透明背景 | 9990 | `7a0c8844664f21e66bebbea45b47de4a3e056e58121358460d996d37947ab8d4` | ImageGen 原創、ImageMagick 製版。醫生背後保留深棕長大衣與背部腰帶，皮藥箱提在畫面右側。 |
+| `map/traces/judge-bowl.webp` | 世界的痕跡・封印書庫／戶外／蘿達 | 168×152 WebP，透明背景 | 11752 | `0f2f924b50d4ca9eb8400a260341cd865b98a8c61cd619603c49bac794f76d12` | ImageGen 原創、ImageMagick 製版。〈兩鍋湯〉兩邊都好結局的紀念碗。外壁一側可辨紫洋蔥，另一側有紅豆，未誤用鐵鍋。 |
+| `map/traces/warm-place.webp` | 世界的痕跡・東橋遺址／客棧／客棧的長桌（西頭） | 168×161 WebP，透明背景 | 11276 | `314831f77211955af13d05bc6750bee66d70e5f2aeacbdeb22eba872d798684b` | ImageGen 原創、ImageMagick 製版。客棧長桌留給來客的白粥有米粒和熱氣，碗下沒有旅店老闆的字條。 |
+| `map/traces/ugly-soup.webp` | 世界的痕跡・七井礦場／伙房／煮湯的大爐子 | 168×161 WebP，透明背景 | 11820 | `1f90cd8227dae91453400d1a495de2e3dab2ae28d91a9409e9af778fb60d3f4d` | ImageGen 原創、ImageMagick 製版。七井伙房的清湯中能看見厚薄、方圓不同的蘿蔔，沒有混入紙條。 |
+| `map/traces/cold-pot.webp` | 世界的痕跡・灰渡／戶外／麵包店 | 144×171 WebP，透明背景 | 11288 | `604374b29f4fca6dca68df5bc5515b955811b85fe4bca7219a7981ed6e383593` | ImageGen 原創、ImageMagick 製版。巴特留在麵包店前的舊鐵鍋只有一個，鍋蓋合著，沒有熱氣。 |
+| `map/traces/cat-pot.webp` | 世界的痕跡・潮塔／戶外／船塢 | 212×170 WebP，透明背景 | 16392 | `02546379586cc3b7652e618bad04adde8b10d695aa7e0f9613ffddf39c44ae78` | ImageGen 原創、ImageMagick 製版。船棚的大鍋旁另有一個小鍋，兩只都盛湯。小鍋掛一張紙牌，文字由對話說明。 |
+| `map/traces/wheat-crack.webp` | 世界的痕跡・七井礦場／戶外 | 216×150 WebP，透明背景 | 16686 | `fbe214b27c05387abaad16b30c668976f0d690356f166b96bad3e0599072aef0` | ImageGen 原創、ImageMagick 製版。七井戶外石縫裡的嫩葉尚未結穗，外圍繞著碎石，地面沒有木杯。 |
+| `map/traces/grass-shoes.webp` | 世界的痕跡・東橋遺址／戶外／亮著燈的客棧 | 304×72 WebP，透明背景 | 14728 | `0450ac6768978934d801f28246dbfd92b83470e9ca37332dc5aa17b8a509ca43` | ImageGen 原創、ImageMagick 製版。東橋牆邊的鞋底沾滿河泥。前三雙繫帶，靠右兩雙有翻口和銅扣，符合兩位對岸來客。 |

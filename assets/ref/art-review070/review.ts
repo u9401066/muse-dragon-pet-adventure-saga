@@ -70,7 +70,10 @@ function identity(file:string) {
   if(file.startsWith('assets/scenes/')){
     const [chapter,node]=id.split('--');
     // 題圖由底圖與對應的圖層組成。動到一題的數字或圖形，只重驗這張。
-    const ink=sceneInk(file,(id,at)=>(scripts.get(id)?.[at] as {prompt?:string}|undefined)?.prompt);
+    const ink=sceneInk(file,(source,at)=>{
+      const node=scripts.get(source)?.[at] as {type:string;prompt?:string;text?:string}|undefined;
+      return node?.type==='choice'?node.prompt:node?.type==='passage'?node.text:undefined;
+    });
     const layer=ink ? [ink.alt, renderToStaticMarkup(ink.ink)] : [];
     return {group:'pages/'+chapter,ref:[scenes.get(id),scripts.get(chapter!)?.[node!],...layer]};
   }
