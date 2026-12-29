@@ -8,11 +8,13 @@ import { length, paceOf, SCALE as S, type Pt, type Realm } from '../src/engine/r
 import { wayfoot } from '../src/engine/foot.ts';
 import { TownPaths } from '../src/engine/walls.ts';
 import { spans } from '../src/engine/bridges.ts';
-import { openings, realm } from '../src/ui/realm.ts';
+import { openings, realm, taleAt } from '../src/ui/realm.ts';
 import type { Survey } from './lay-roads.ts';
 
 const { hypot, max, min, round } = Math;
 const GRADES: Readonly<Record<string, number>> = { 一開始: 2, 三年級: 3, 四年級: 4, 五年級: 5, 六年級: 6, 國一: 7 };
+/** 比規劃多走超過幾公里，就算沒有照規劃的路走到 */
+const ROUND = 10;
 const say = (p: Pt) => `(${round(p[0])},${round(p[1])})`;
 /** 照路線一小步一小步走。走不動就回報卡在哪裡，走得到是 null */
 export function stroll(r: Realm, walls: TownPaths, from: Pt, path: readonly Pt[]): Pt | null {
@@ -25,7 +27,9 @@ export function stroll(r: Realm, walls: TownPaths, from: Pt, path: readonly Pt[]
   return null;
 }
 
-export function check(s: Survey): string {
+/** bad 是不合格的項目；有一項，指令的離開碼就不是 0 */
+export function check(s: Survey): { text: string; bad: string[] } {
+  const faults: string[] = [];
   const all = realm(), out: string[] = [`# 走一遍：${s.version}`, ''], worlds = new Map<number, { r: Realm; walls: TownPaths }>();
   // 白霧到國一才退。六年級以前要照蓋著霧的樣子走
   const world = (v: number) => { let w = worlds.get(v); if (!w) { const r = all.without(shutAfter(openings, v)).retreat(v < 7 ? 0 : 4); worlds.set(v, w = { r, walls: new TownPaths(r) }); } return w; };
@@ -36,17 +40,26 @@ export function check(s: Survey): string {
     const { r } = world(v), lines = r.roads, on = (q: Survey['roads'][number]) => { const m = q.pts[q.pts.length >> 1]!; return (lines.near(...m, 0.6)?.d ?? 9) < 0.6; };
     const walkable = s.roads.filter((q) => q.kind !== '渡口'), due = walkable.filter((q) => q.openKey !== 'NEVER' && (q.openKey === 'START' || Number(q.openKey.slice(1)) <= v));
     const miss = due.filter((q) => !on(q)), early = walkable.filter((q) => !due.includes(q) && on(q)); wrong += miss.length + early.length;
+    if (miss.length + early.length) faults.push(`${name}：沒開到 ${miss.map((q) => q.id).join('、') || '無'}，早開了 ${early.map((q) => q.id).join('、') || '無'}`);
     out.push(`| ${name} | ${due.length} 段 | ${miss.map((q) => q.id).join('、') || '無'} | ${early.map((q) => q.id).join('、') || '無'} | ${r.old.length} 條、繩子 ${r.barriers.length} |`);
   }
+  // 讀到那個年級，那個年級的小站和路口故事就要在地圖上
+  const whole = all.whole, hidden: string[] = [];
+  whole.stations.forEach((q) => { if (!world(q.grade).r.stations.some((k) => k.id === q.id)) hidden.push(`小站「${q.name}」是 ${q.grade} 年級的，旁邊的路那時候還沒開`); });
+  whole.spots.forEach((q) => { const t = taleAt(q); if (t && !world(t.grade).r.spots.some((k) => k.region === q.region && k.fork === q.fork)) hidden.push(`路口故事〈${t.title}〉是 ${t.grade} 年級的，旁邊的路那時候還沒開`); });
+  out.push('', '## 該看得到的小站和路口故事', '', ...(hidden.length ? hidden.map((h) => `- ${h}`) : ['- 每個年級的都看得到'])); faults.push(...hidden);
   // 旅程
   out.push('', '## 旅程', '', '| 從 | 到 | 年級 | 規劃公里 | 遊戲公里 | 差 | 故事要 | 走得到 |', '| --- | --- | --- | --- | --- | --- | --- | --- |');
   let reached = 0, close = 0, fits = 0, widest = 0;
   for (const j of s.journeys) {
     const { r, walls } = world(GRADES[j.grade]!), a = s.nodes[j.from]!, b = s.nodes[j.to]!, way = wayfoot(r, a, b), km = length([a, ...way.path, ...(way.whole ? [b] : [])]) / 4;
     const stuck = way.path.length ? stroll(r, walls, a, way.path) : a, ok = way.whole && !stuck, d = km - j.km, need = j.needKm;
+    const pass = s.journeyOk?.find((q) => q.from === j.from && q.to === j.to && q.grade === j.grade);
+    const off = !ok ? '走不到' : d > ROUND ? `要繞遠路：規劃 ${j.km.toFixed(1)} 公里，遊戲裡 ${km.toFixed(1)} 公里` : null;
+    if (off && !pass) faults.push(`${j.grade}「${j.from}到${j.to}」${off}，也不在核可的名單上（lay.json 的 journeyOk）`);
     if (ok) reached++; if (Math.abs(d) <= 1) close++; if (!need || (km >= need[0]! - 0.05 && km <= need[1]! + 0.05)) fits++;
     widest = max(widest, Math.abs(d));
-    out.push(`| ${j.from} | ${j.to} | ${j.grade} | ${j.km.toFixed(1)} | ${km.toFixed(1)} | ${d >= 0 ? '+' : ''}${d.toFixed(1)} | ${need ? need.join('–') : '—'} | ${ok ? '是' : stuck ? `卡在 ${say(stuck)}` : '帶不到'} |`);
+    out.push(`| ${j.from} | ${j.to} | ${j.grade} | ${j.km.toFixed(1)} | ${km.toFixed(1)} | ${d >= 0 ? '+' : ''}${d.toFixed(1)} | ${need ? need.join('–') : '—'} | ${ok ? '是' : stuck ? `卡在 ${say(stuck)}` : '帶不到'}${off && pass ? `（主人同意：${pass.why}）` : ''} |`);
   }
   out.splice(2, 0, `旅程 ${s.journeys.length} 段：走得到 ${reached} 段，和規劃差 1 公里以內 ${close} 段，合故事要的 ${fits} 段，差最多 ${widest.toFixed(1)} 公里。年級開路不對的 ${wrong} 段。`, '');
   // 落腳處
@@ -58,5 +71,7 @@ export function check(s: Survey): string {
   // 從岔口走到故事那裡
   r.spots.forEach((q) => { const w = wayfoot(r, q.mouth, q.at); if (!w.whole || stroll(r, world(7).walls, q.mouth, w.path)) bad.push(`路口故事 ${q.region}/${q.fork} ${say(q.at)} 從岔口走不進去`); });
   out.push('', `## 落腳處（岔口 ${r.spots.length} 個、小站 ${r.stations.length} 個、橋 ${spans(r).length} 座）`, '', ...(bad.length ? bad.map((b) => `- ${b}`) : ['- 沒有站在水裡、岩壁裡或路外的']));
-  return out.join('\n') + '\n';
+  faults.push(...bad);
+  out.splice(2, 0, faults.length ? `**不合格 ${faults.length} 項：**\n\n${faults.map((f) => `- ${f}`).join('\n')}` : '全部合格。', '');
+  return { text: out.join('\n') + '\n', bad: faults };
 }

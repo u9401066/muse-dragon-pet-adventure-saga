@@ -1,32 +1,33 @@
 #!/usr/bin/env bun
 /**
  * 照規劃好的座標鋪路：bun scripts/lay-roads.ts <資料夾> [--dry|--apply|--undo|--check] [--pictures] [--out <資料夾>]。
- * 資料夾裡要有 routes.json、bridges.json、crossings.json。規劃改了只換資料，不必改這支程式。
+ * 資料夾裡要有 routes.json、bridges.json、crossings.json，還可以有 lay.json（牌子改立在哪條路、哪幾段旅程可以走不到）。
+ * 規劃改了只換資料，不必改這支程式。
  *   --dry      （預設）只列出會改什麼、哪些搬不動要人看，一個檔都不寫
- *   --apply    寫進工作樹，再重算岩壁格；加 --pictures 連兩張全圖一起重畫（要 ImageMagick 和 Chromium，路徑寫在 CHROME_BIN）
+ *   --apply    寫進工作樹，再重算岩壁格。規劃寫得不完整就停下來，一個檔都不寫；加 --pictures 連兩張全圖一起重畫（要 ImageMagick 和 Chromium，路徑寫在 CHROME_BIN）
  *   --undo     把上一次 --apply 動過的檔原封不動放回去
- *   --check    套好以後用遊戲自己的走路程式驗：旅程、里程、每個年級開的路、岔口的落腳處
+ *   --check    套好以後用遊戲自己的走路程式驗：旅程、里程、每個年級開的路和故事、岔口的落腳處。有一項不對，離開碼就不是 0
  * 流程和還要人做的事在 docs/road-contract.md〈照資料鋪路〉。
  */
 import '../src/ui/packs-all.ts';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import kingdomShape from '../src/content/maps/kingdom-shape.json';
-import type { Laid, LaidRoad, Span } from '../src/engine/laid.ts';
+import { laidIn, type Laid, type LaidRoad, type Span } from '../src/engine/laid.ts';
 import { creekHalf, channels, feeders } from '../src/engine/landform/streams.ts';
 import { tributaries } from '../src/engine/landform/tributaries.ts';
 import { waterAt } from '../src/engine/creeks.ts';
 import type { Openings } from '../src/engine/openings.ts';
-import type { Relaying, Stretch } from '../src/engine/resettle.ts';
+import { netOf, type Relaying, type Stretch } from '../src/engine/resettle.ts';
 import { onBridge } from '../src/engine/bridges.ts';
 import { HALF, length, Realm, SCALE, type Pt, type Shape } from '../src/engine/realm.ts';
-import { kingdom, terrain } from '../src/ui/content.ts';
-import { realm, roadPages, roadTraces, stations } from '../src/ui/realm.ts';
+import { kingdom, scriptOf, terrain } from '../src/ui/content.ts';
+import { pagesBefore, stations, tracesBefore } from '../src/ui/realm.ts';
 
 type P = [number, number];
 interface Segment { id: string; road: string; name: string; level: string; kind: string; look: string; from: string; to: string; pts: P[]; km: number; openKey: string; openStory: { id: string; when: 'during' | 'after' } | null; drawnKm?: number[][] }
 interface Crossing { id: string; at: P; road: string; type: string; rank: string; river: string; status?: string; name?: string }
-interface Place { id: string; title?: string; name?: string; region?: string; fork?: number; mouth?: P; at: P; doubt: string; sure: boolean }
+interface Place { id: string; title?: string; name?: string; region?: string; fork?: number; grade?: number; mouth?: P; at: P; doubt: string; sure: boolean }
 /** 規劃資料用到的欄位；其他的是給人看的 */
 export interface Survey {
   roads: Segment[]; nodes: Record<string, P>; avenues: { name: string; segments: string[] }[];
@@ -38,17 +39,34 @@ export interface Survey {
   version: string;
   bridges: Crossing[]; culverts: { at: P; road: string }[];
   forks: Place[]; stations: Place[];
+  /** 拿掉的橫路上那幾面觀察牌改立在哪條新路旁：併進哪條就跟到哪條；沒有併的寫 near，立在牌子說的小站附近 */
+  follow?: Readonly<Record<string, { road: string; near?: string }>>;
+  /** 主人同意先走不到、或先繞遠路的旅程。沒寫在這裡的，--check 就不過 */
+  journeyOk?: { from: string; to: string; grade: string; why: string }[];
 }
-export interface Laying { laid: Laid; openings: Openings; moves: Relaying; /** 搬不動、要人看的 */ see: string[]; /** 會改什麼 */ told: string[] }
+/** 已經鋪在遊戲裡的那一份 */
+export interface Prior { realm: Realm; net: string }
+export interface Laying { laid: Laid; openings: Openings; /** 舊存檔：原本的路換過來；已經鋪過一次的，再加從上一份換過來 */ moves: Relaying[]; /** 規劃寫得不完整，不能鋪 */ stop: string[]; /** 搬不動、要人看的 */ see: string[]; /** 會改什麼 */ told: string[] }
 
 const { abs, atan2, cos, hypot, sin, max, min, round } = Math;
 const far = (a: Pt, b: Pt) => hypot(a[0] - b[0], a[1] - b[1]);
 const neat = (p: Pt): P => [round(p[0] * 100) / 100, round(p[1] * 100) / 100];
 const say = (p: Pt) => `(${round(p[0])},${round(p[1])})`;
-const VOLUME: Record<string, number> = { g3: 3, g4: 4, g5: 5, g6: 6, g7: 7 };
+/** 故事在第幾卷：代號裡就有年級（ch-g6-…、m6-…、q6-…） */
+const volumeOf = (story: string): number => Number(/^(?:ch-g|[a-z])([3-7])/.exec(story)?.[1] ?? 0);
+const known = (story: string): boolean => { try { return !!scriptOf(story).nodes; } catch { return false; } };
+/** 這一段的開路條件哪裡寫得不對；沒有問題是 null。寫錯了照樣鋪，路會變成一開始就開 */
+function badKey({ openKey: key, openStory: story }: Pick<Segment, 'openKey' | 'openStory'>): string | null {
+  if (!/^(START|NEVER|g[3-7])$/.test(key)) return `openKey 寫的是「${key}」，看不懂`;
+  if (key === 'START') return story ? '寫著一開始就開，又寫了等哪段故事' : null;
+  if (!story) return key === 'NEVER' ? null : `寫著 ${key} 才開，但是沒寫哪一段故事`;
+  if (!known(story.id)) return `等的故事 ${story.id} 找不到`;
+  if (story.when !== 'during' && story.when !== 'after') return `openStory.when 要寫 during 或 after`;
+  return key !== 'NEVER' && volumeOf(story.id) !== Number(key.slice(1)) ? `寫著 ${key} 才開，等的故事 ${story.id} 卻不是那個年級的` : null;
+}
 export const survey = (dir: string): Survey => {
   const read = (f: string) => JSON.parse(readFileSync(join(dir, f), 'utf8')) as object;
-  return { ...read('bridges.json'), ...read('crossings.json'), ...read('routes.json') } as Survey;
+  return { ...read('bridges.json'), ...read('crossings.json'), ...read('routes.json'), ...(existsSync(join(dir, 'lay.json')) ? read('lay.json') : {}) } as Survey;
 };
 /** 原本的王國，不管現在鋪了沒有：換位置、認舊橋都拿它當起點 */
 export const former = (): Realm => new Realm(kingdom, kingdomShape as unknown as Shape, terrain, stations, waterAt);
@@ -140,15 +158,14 @@ function weld(run: readonly Segment[], id: string, avenue: boolean): { road: Lai
   return { road: { id, name: run[0]!.name.replace(/（.*）/, ''), pts, ...(thin.length ? { thin } : {}), ...(trail.length ? { trail } : {}), ...(bare.length ? { bare } : {}) }, at };
 }
 
-/** 拿掉的橫路上那幾面觀察牌改立在哪條新路旁：併進哪條就跟到哪條；沒有併的，立在牌子說的地方附近 */
-const FOLLOW: Readonly<Record<string, { road: string; near?: string }>> = { tea: { road: 'coal-road' }, pond: { road: 'post-ferry', near: '百塘田' } };
 /** 這幾種牌子說的是某一條河、某一面岩壁，搬到別處字就不對了。離路太遠只報告，不動 */
 const FIXED = /^(bank|cleft|school|border)-/;
 
-export function lay(s: Survey, was: Realm = former()): Laying {
-  const see: string[] = [], told: string[] = [], by = new Map(s.roads.map((q) => [q.id, q]));
+export function lay(s: Survey, was: Realm = former(), prior?: Prior): Laying {
+  const see: string[] = [], told: string[] = [], stop: string[] = [], by = new Map(s.roads.map((q) => [q.id, q]));
   // 兩頭對齊路口，接在同一個路口的路才會共用同一點
   for (const q of s.roads) { q.pts[0] = s.nodes[q.from]!; q.pts[q.pts.length - 1] = s.nodes[q.to]!; }
+  for (const q of s.roads) { const bad = badKey(q); if (bad) stop.push(`路「${q.name}」（${q.id}）${bad}`); }
   // ── 路 ──
   const sea = (q: Segment) => q.kind === '航線', key = (q: Segment) => `${sea(q) ? 'sea' : q.road}/${q.openStory?.id ?? ''}/${q.openStory?.when ?? ''}`;
   const walkable = s.roads.filter((q) => q.openKey !== 'NEVER' && q.kind !== '渡口'), taken = new Set<string>(), roads: LaidRoad[] = [], where = new Map<string, { road: number; span: Span }>(), openings: Record<string, { story: string; when: 'during' | 'after'; volume: number }> = {};
@@ -156,13 +173,13 @@ export function lay(s: Survey, was: Realm = former()): Laying {
     const { road, at } = weld(run, id, avenue);
     for (const [seg, span] of at) { taken.add(seg); where.set(seg, { road: roads.length, span }); }
     roads.push(road);
-    const { openKey, openStory } = run[0]!;
-    if (openKey !== 'START') { if (openStory) openings[id] = { story: openStory.id, when: openStory.when, volume: VOLUME[openKey]! }; else see.push(`路「${road.name}」（${id}）寫著 ${openKey} 才開，但是沒寫哪一段故事`); }
+    const { openStory } = run[0]!;
+    if (openStory) openings[id] = { story: openStory.id, when: openStory.when, volume: volumeOf(openStory.id) };
   };
   s.avenues.forEach((a, i) => {
     const mine = a.segments.filter((id) => !taken.has(id)).map((id) => by.get(id)!), runs = chain(mine);
-    if (runs.length !== 1) see.push(`${a.name}去掉和別條共用的，剩下 ${runs.length} 截，接不成一條`);
-    if (mine.some((q) => q.openKey !== 'START')) see.push(`${a.name}有一段一開始沒有打開，五境大道要一直走得通`);
+    if (runs.length !== 1) stop.push(`${a.name}去掉和別條共用的，剩下 ${runs.length} 截，接不成一條`);
+    if (a.segments.some((id) => by.get(id)!.openKey !== 'START')) stop.push(`${a.name}有一段一開始沒有打開，五境大道要一直走得通`);
     // 從長明城那一頭走到塔
     const run = runs[0]!, order = a.segments.indexOf(run[0]!.id) <= a.segments.indexOf(run.at(-1)!.id);
     put(order ? run : chain(run.map((q) => ({ ...q, from: q.to, to: q.from, pts: q.pts.slice().reverse() })).reverse())[0]!, kingdom.regions[i]!.id, true);
@@ -188,7 +205,7 @@ export function lay(s: Survey, was: Realm = former()): Laying {
   for (const [i, q] of roads.entries()) told.push(`路 ${i} ${q.id}「${q.name}」${(length(q.pts) / 4).toFixed(1)} 公里，${openings[q.id] ? `等〈${openings[q.id]!.story}〉${openings[q.id]!.when === 'after' ? '讀完' : '讀到'}` : '一開始就開'}`);
   // ── 封住的舊路與攔路的繩子 ──
   const old = s.roads.filter((q) => q.openKey === 'NEVER').map((q) => {
-    if (q.openStory) openings[q.id] = { story: q.openStory.id, when: q.openStory.when, volume: 6 };
+    if (q.openStory) openings[q.id] = { story: q.openStory.id, when: q.openStory.when, volume: volumeOf(q.openStory.id) };
     return { id: q.id, name: q.name, pts: q.pts.map(neat) };
   });
   const towns = [...was.k.regions.flatMap((q) => q.stops), ...was.k.villages, was.k.center, was.k.practice, was.k.finale, ...(was.k.later ?? [])].map((q) => q.at as unknown as P);
@@ -203,15 +220,25 @@ export function lay(s: Survey, was: Realm = former()): Laying {
   // ── 路口故事與小站 ──
   const spots: { mouth: P; at: P }[] = [];
   const order = (q: Place) => was.k.regions.findIndex((w) => w.name === q.region) * 10 + q.fork!;
+  /** 離這裡最近、那個年級已經打開的路。接到比故事晚開的路上，孩子讀到那個年級時就看不到那個故事 */
+  const beside = (p: Pt, grade: number) => {
+    const all = roads.map((w) => ({ ...foot(w.pts, p), id: w.id, name: w.name, from: openings[w.id]?.volume ?? 2 })), first = (list: typeof all) => list.reduce((a, b) => (b.d < a.d ? b : a)), any = first(all);
+    return any.from <= grade ? { hit: any, late: null } : { hit: first(all.filter((q) => q.from <= grade)), late: any };
+  };
   for (const q of [...s.forks].sort((a, b) => order(a) - order(b))) {
-    const hit = roads.map((w) => foot(w.pts, q.mouth!)).reduce((a, b) => (b.d < a.d ? b : a));
+    const { hit, late } = beside(q.mouth!, q.grade ?? 7);
+    if (late) told.push(`故事〈${q.title}〉（${q.id}）是 ${q.grade} 年級的，旁邊的「${late.name}」（${late.id}）${late.from} 年級才開，岔口改接到「${hit.name}」（${hit.id}）${say(hit.at)}`);
     if (hit.d > 1) see.push(`故事〈${q.title}〉（${q.id}）的岔口離最近的路 ${(hit.d / 4).toFixed(1)} 公里`);
     spots[order(q)] = { mouth: neat(hit.at), at: q.at };
     if (q.doubt) see.push(`故事〈${q.title}〉（${q.id}）${say(q.at)}：${q.doubt}`);
   }
   if (spots.filter(Boolean).length !== was.spots.length) see.push(`路口故事只有 ${spots.filter(Boolean).length} 個，應該有 ${was.spots.length} 個`);
   const moved: Record<string, P> = {};
-  for (const q of s.stations) { const from = was.stations.find((w) => w.id === q.id); if (!from) see.push(`小站「${q.name}」（${q.id}）遊戲裡沒有`); else if (!from.isle) { moved[q.id] = q.at; if (q.doubt) see.push(`小站「${q.name}」${say(q.at)}：${q.doubt}`); } }
+  for (const q of s.stations) { const from = was.stations.find((w) => w.id === q.id); if (!from) see.push(`小站「${q.name}」（${q.id}）遊戲裡沒有`); else if (!from.isle) {
+    const { hit, late } = beside(q.at, from.grade);
+    moved[q.id] = late && late.d < 12 ? neat(hit.at) : q.at;
+    if (late && late.d < 12) (hit.d > 12 ? see : told).push(`小站「${q.name}」（${q.id}）是 ${from.grade} 年級的，旁邊的「${late.name}」（${late.id}）${late.from} 年級才開，改放在 ${(hit.d / 4).toFixed(1)} 公里外的「${hit.name}」（${hit.id}）旁 ${say(hit.at)}`);
+    if (q.doubt) see.push(`小站「${q.name}」${say(q.at)}：${q.doubt}`); } }
   told.push(`路口故事 ${spots.length} 個、陸上小站 ${Object.keys(moved).length} 個照新位置放`);
   // ── 橋與涵洞。水面照遊戲裡畫得出來的算 ──
   const bridges: Laid['bridges'][number][] = [], culverts: Laid['culverts'][number][] = [], wet = roads.map((q) => fords(was, q.pts)), free = new Set(wet.flat());
@@ -286,7 +313,50 @@ export function lay(s: Survey, was: Realm = former()): Laying {
   for (const q of s.signs) see.push(`路牌「${q.name}」${say(q.at)}（${q.place}）：還沒有圖，也還沒接到地圖上`);
   for (const q of s.roads.filter((w) => w.kind === '渡口')) see.push(`「${q.name}」（${q.id}）沒有鋪成路：一鋪就能走過水面。灰渡過河照原本的渡口`);
   const net = new Bun.CryptoHasher('sha256').update(JSON.stringify([roads, spots, moved])).digest('hex').slice(0, 8);
-  return { laid: { ...draft, marks }, openings, moves: { net: `road-${net}`, stretches }, see, told };
+  const laid: Laid = { ...draft, marks }, moves: Relaying[] = [{ from: '', net: `road-${net}`, stretches }];
+  if (prior && prior.net !== moves[0]!.net) {
+    const again = restitch(prior.realm, future(laid)); moves.push({ from: prior.net, net: moves[0]!.net, stretches: again });
+    told.push(`已經鋪過 ${prior.net}：那一版的存檔另外算 ${again.filter((q) => q.to || q.now).length} 截，從那一版的路換過來`);
+  }
+  return { laid, openings, moves, stop, see, told };
+}
+/** 上一次鋪的換到這一次：路沒有動的留在原地；改走新線的照走了幾成換；拿掉的送到最近還在的那一頭 */
+export function restitch(from: Realm, to: Realm): Stretch[] {
+  const near = (p: Pt) => { for (const reach of [1, 12, 60, 400]) { const hit = to.roads.near(...p, reach); if (hit) return hit; } return null; }, out: Stretch[] = [], kept: P[][] = [];
+  for (const line of from.roads.lines) {
+    let run: P[] = [], stay: P[] = [];
+    const close = () => {
+      if (run.length > 1) {
+        const [a, b] = [near(run[0]!), near(run.at(-1)!)], same = a && b && a.d < 1 && b.d < 1 && a.line === b.line ? to.roads.lines[a.line]! : null, f = same && foot(same, run[0]!).gone, g = same && foot(same, run.at(-1)!).gone;
+        const now = same ? between(same, min(f!, g!), max(f!, g!)) : null;
+        // 兩頭都接在同一條新路上才照比例換；繞了一大圈的不是改線，是拿掉
+        if (now && length(now) > 1 && length(now) < length(run) * 3) out.push({ was: thinOut(run), now: thinOut(f! < g! ? now : now.reverse()) });
+        else {
+          const half = length(run) / 2, ends = [a, b].map((h) => (h && h.d < 1 ? neat(h.at) : null)), other = ends[0] ?? ends[1] ?? neat(near(along(run, half).at)?.at ?? to.k.center.at as unknown as Pt);
+          out.push({ was: thinOut(between(run, 0, half)), to: ends[0] ?? other }, { was: thinOut(between(run, half, length(run))), to: ends[1] ?? other });
+        }
+      }
+      run = [];
+    };
+    line.forEach((p, i) => {
+      const on = (to.roads.near(...p, 1)?.d ?? 9) < 0.6;
+      if (!on) { if (!run.length && i) run.push([...line[i - 1]!] as P); run.push([...p] as P); if (stay.length > 1) kept.push(stay); stay = []; return; }
+      if (run.length) { run.push([...p] as P); close(); }
+      stay.push([...p] as P);
+    });
+    close(); if (stay.length > 1) kept.push(stay);
+  }
+  // 留著的路從拿掉的旁邊經過時，也要寫出來，站在上面的人才不會被當成站在拿掉的那條
+  const gone = out.map((q) => q.was);
+  for (const line of kept) {
+    let part: P[] = [];
+    for (const p of [...line, null]) {
+      if (p && gone.some((w) => foot(w, p).d < 5)) { part.push(p); continue; }
+      if (part.length > 1) out.push({ was: thinOut(part) });
+      part = [];
+    }
+  }
+  return out;
 }
 /** 水心：從涉水處往兩旁找離水中線最近的路點 */
 function centre(r: Realm, w: { at: P; angle: number; kind: string; wide: number }): P {
@@ -298,7 +368,7 @@ function centre(r: Realm, w: { at: P; angle: number; kind: string; wide: number 
 /** 路邊的東西跟著路搬。指定的照指定；原本就在路旁的貼到新路上；路改遠了的照走了幾成換 */
 function place(s: Survey, was: Realm, draft: Laid, shifts: readonly { line: number; from: number; to: number; now: P[] }[], see: string[], told: string[]): Record<string, { at: Pt; art?: Pt }> {
   const r = future(draft).retreat(4), out: Record<string, { at: Pt; art?: Pt }> = {}, fixed = new Map([...s.moveSights, ...s.moveTraces].map((q) => [q.id, q.to]));
-  const things = [...roadPages.map((w) => ({ id: w.id, name: w.name, at: w.at as Pt, art: w.art as Pt | undefined, tall: w.tall ?? 1.9, region: w.region })), ...roadTraces.map((t) => ({ id: t.id, name: t.name ?? t.id, at: t.at as Pt, art: undefined, tall: 1, region: '' }))];
+  const things = [...pagesBefore.map((w) => ({ id: w.id, name: w.name, at: w.at as Pt, art: w.art as Pt | undefined, tall: w.tall ?? 1.9, region: w.region })), ...tracesBefore.map((t) => ({ id: t.id, name: t.name ?? t.id, at: t.at as Pt, art: undefined, tall: 1, region: '' }))];
   const busy: { at: Pt; r: number }[] = [...r.stops.map((q) => ({ at: q.at, r: 9 })), ...r.stations.map((q) => ({ at: q.at as Pt, r: 9 })), ...r.spots.flatMap((q) => [{ at: q.at, r: 5.2 }, { at: q.mouth, r: 4.2 }]), ...r.barriers.map((q) => ({ at: q.at, r: 4 }))];
   /** 圖放得下：不壓路、不泡水、不進岩壁 */
   const fits = (at: Pt, tall: number, sea = false): boolean => {
@@ -316,7 +386,7 @@ function place(s: Survey, was: Realm, draft: Laid, shifts: readonly { line: numb
       busy.push({ at: w.at, r: 4 }); continue;
     }
     // 拿掉的橫路：跟著併進去的那條
-    const follow = FOLLOW[w.region]; let want: { at: P; angle: number } | undefined, how = '';
+    const follow = s.follow?.[w.region]; let want: { at: P; angle: number } | undefined, how = '';
     if (order) { const h = r.roads.near(...order, 3); want = { at: h ? [...h.at] as P : order, angle: h?.angle ?? 0 }; how = '照規劃指定'; }
     else if (follow && s.roads.some((q) => q.id === follow.road)) {
       const line = s.roads.find((q) => q.id === follow.road)!.pts, group = things.filter((q) => q.region === w.region), i = group.indexOf(w), post = follow.near && r.stations.find((q) => q.name === follow.near);
@@ -358,25 +428,40 @@ function place(s: Survey, was: Realm, draft: Laid, shifts: readonly { line: numb
 export { fords, foot, future, say, wetness };
 
 // ── 指令 ──
-const ROOT = resolve(import.meta.dir, '..'), MAPS = 'src/content/maps/', KEEP = join(ROOT, 'dist/laid-before');
+const ROOT = resolve(import.meta.dir, '..'), MAPS = 'src/content/maps/';
+/** 放回去用的原檔放在 git 自己的資料夾：不會進提交，清 dist 也不會跟著不見 */
+const KEEP = resolve(ROOT, String(Bun.spawnSync(['git', 'rev-parse', '--git-path', 'laid-before'], { cwd: ROOT }).stdout).trim() || '.laid-before');
 const FILES = ['laid', 'openings', 'moves', 'crags'].map((n) => `${MAPS}kingdom-${n}.json`), PICTURES = ['assets/maps/kingdom.webp', 'assets/maps/kingdom-height.webp'];
 const run = (...cmd: string[]) => { const t0 = performance.now(), { exitCode, stdout, stderr } = Bun.spawnSync(cmd, { cwd: ROOT }); if (exitCode) throw Error(`${cmd.join(' ')} 失敗：\n${stdout}${stderr}`); console.log(`  ${cmd.slice(0, 3).join(' ')}：${((performance.now() - t0) / 1000).toFixed(1)} 秒  ${String(stdout).trim().split('\n').at(-1) ?? ''}`); };
 
+const laidNow = (root: string): Laid | undefined => laidIn(JSON.parse(readFileSync(join(root, FILES[0]!), 'utf8')) as object);
+const git = (root: string, ...args: string[]) => Bun.spawnSync(['git', ...args], { cwd: root });
+/** 沒有鋪過回傳空的；鋪著、但是原檔不見了就報錯，說怎麼用 git 拿回來 */
 export function undo(root = ROOT, keep = KEEP): string[] {
-  if (!existsSync(join(keep, 'files.json'))) return [];
+  if (!existsSync(join(keep, 'files.json'))) {
+    if (!laidNow(root)) return [];
+    const all = [...FILES, ...PICTURES], old = git(root, 'show', `HEAD:${FILES[0]}`), inHead = !old.exitCode && !!laidIn(JSON.parse(String(old.stdout)) as object);
+    const back = inHead ? `鋪好的路已經提交了。先找是哪一筆：\n  git log --oneline -- ${FILES[0]}\n再拿那一筆的前一筆：\n  git checkout <那一筆>^ -- ${all.join(' ')}` : `從上一筆提交拿回來（這幾個檔沒提交的改動會不見）：\n  git checkout HEAD -- ${all.join(' ')}`;
+    throw Error(`路還鋪著，但是備份不見了（${keep}）。\n${back}`);
+  }
   const files = JSON.parse(readFileSync(join(keep, 'files.json'), 'utf8')) as string[];
   files.forEach((f, i) => writeFileSync(join(root, f), readFileSync(join(keep, String(i)))));
   rmSync(keep, { recursive: true }); return files;
 }
-/** 先留一份原本的，再寫 */
+/** 先留一份原本的，再寫。規劃不完整就一個檔都不碰 */
 export function write(l: Laying, root = ROOT, keep = KEEP, also: readonly string[] = []): void {
-  if (existsSync(keep)) throw Error('上一次鋪的還在，先跑 --undo');
+  if (l.stop.length) throw Error(`規劃還不能鋪：\n- ${l.stop.join('\n- ')}`);
+  if (existsSync(keep)) {
+    // 上一次鋪的已經提交、出版，那份備份就用不到了；還沒提交的要先還原，不然會拿鋪好的當原本的
+    if (git(root, 'diff', '--quiet', 'HEAD', '--', ...FILES).exitCode) throw Error('上一次鋪的還在，先跑 --undo');
+    rmSync(keep, { recursive: true });
+  }
   const files = [...FILES, ...also], json = (v: unknown) => JSON.stringify(v) + '\n';
   mkdirSync(keep, { recursive: true });
   files.forEach((f, i) => writeFileSync(join(keep, String(i)), readFileSync(join(root, f))));
   writeFileSync(join(keep, 'files.json'), JSON.stringify(files));
   const moves = JSON.parse(readFileSync(join(root, FILES[2]!), 'utf8')) as Relaying[];
-  writeFileSync(join(root, FILES[0]!), json(l.laid)); writeFileSync(join(root, FILES[1]!), JSON.stringify(l.openings, null, 1) + '\n'); writeFileSync(join(root, FILES[2]!), json([...moves, l.moves]));
+  writeFileSync(join(root, FILES[0]!), json(l.laid)); writeFileSync(join(root, FILES[1]!), JSON.stringify(l.openings, null, 1) + '\n'); writeFileSync(join(root, FILES[2]!), json([...moves.filter((m) => m.from && m.from !== l.moves[0]!.net), ...l.moves.slice().reverse()]));
 }
 function paint(): void {
   for (const [f, flag] of [['kingdom', []], ['kingdom-height', ['--terrain']]] as const) {
@@ -388,15 +473,15 @@ function paint(): void {
 
 if (import.meta.main) {
   const args = process.argv.slice(2), dir = args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--out'), out = args.includes('--out') ? args[args.indexOf('--out') + 1]! : null, has = (f: string) => args.includes(f);
-  if (has('--undo')) { const files = undo(); console.log(files.length ? `放回 ${files.length} 個檔：\n  ${files.join('\n  ')}` : '沒有鋪過，不用還原'); process.exit(0); }
+  if (has('--undo')) { let files: string[] = []; try { files = undo(); } catch (e) { console.error((e as Error).message); process.exit(1); } console.log(files.length ? `放回 ${files.length} 個檔：\n  ${files.join('\n  ')}` : '沒有鋪過，不用還原'); process.exit(0); }
   if (!dir) { console.error('要給規劃資料的資料夾，例如 bun scripts/lay-roads.ts <資料夾> --dry'); process.exit(1); }
   const data = survey(resolve(dir));
-  if (has('--check')) { const { check } = await import('./lay-roads-check.ts'), text = check(data); if (out) { mkdirSync(out, { recursive: true }); writeFileSync(join(out, 'check.md'), text); } console.log(text); process.exit(0); }
-  const l = lay(data), text = `# 鋪路：${data.version}\n\n## 會改什麼\n\n${l.told.map((t) => `- ${t}`).join('\n')}\n\n## 搬不動、要人看的（${l.see.length}）\n\n${l.see.map((t) => `- ${t}`).join('\n')}\n`;
+  if (has('--check')) { const { check } = await import('./lay-roads-check.ts'), { text, bad } = check(data); if (out) { mkdirSync(out, { recursive: true }); writeFileSync(join(out, 'check.md'), text); } console.log(text); process.exit(bad.length ? 1 : 0); }
+  const old = laidNow(ROOT), l = lay(data, former(), old && { realm: future(old), net: netOf(JSON.parse(readFileSync(join(ROOT, FILES[2]!), 'utf8')) as Relaying[]) }), text = `# 鋪路：${data.version}\n\n## 會改什麼\n\n${l.told.map((t) => `- ${t}`).join('\n')}\n\n${l.stop.length ? `## 不能鋪，規劃要先改（${l.stop.length}）\n\n${l.stop.map((t) => `- ${t}`).join('\n')}\n\n` : ''}## 搬不動、要人看的（${l.see.length}）\n\n${l.see.map((t) => `- ${t}`).join('\n')}\n`;
   if (out) { mkdirSync(out, { recursive: true }); writeFileSync(join(out, 'dry.md'), text); }
   console.log(text);
   if (has('--apply')) {
-    write(l, ROOT, KEEP, has('--pictures') ? PICTURES : []);
+    try { write(l, ROOT, KEEP, has('--pictures') ? PICTURES : []); } catch (e) { console.error(`沒有鋪，一個檔都沒動。${(e as Error).message}`); process.exit(1); }
     try { run('bun', 'scripts/crag-grid.ts'); if (has('--pictures')) paint(); } catch (e) { undo(); console.error(`${(e as Error).message}\n已經全部放回去`); process.exit(1); }
     console.log('鋪好了。看完跑 bun scripts/lay-roads.ts --undo 可以整個放回去');
   }

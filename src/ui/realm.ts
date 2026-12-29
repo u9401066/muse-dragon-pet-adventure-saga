@@ -51,9 +51,9 @@ export const originalPages: RoadPage[] = [
     return { ...v, name: v.action.slice(1), look: old?.look ?? v.look, note: old?.note ?? v.note ?? '' };
   }),
 ];
-export const roadPages: RoadPage[] = [...originalPages, ...onTheRoad(pictures), ...bankSurvey, ...borderPosts, ...borderWildlife, ...schoolPosts, ...cleftPosts, ...junctionPosts]
-  // 路重鋪過，路邊的東西跟著搬
-  .map((w) => { const to = laid?.marks[w.id]; return to ? { ...w, at: [to.at[0], to.at[1]], art: to.art ? [to.art[0], to.art[1]] : w.art } : w; });
+/** 路重鋪以前，路邊的東西原本在哪裡。重鋪都從這裡算起，鋪第二次才不會越搬越偏 */
+export const pagesBefore: readonly RoadPage[] = [...originalPages, ...onTheRoad(pictures), ...bankSurvey, ...borderPosts, ...borderWildlife, ...schoolPosts, ...cleftPosts, ...junctionPosts];
+export const roadPages: RoadPage[] = pagesBefore.map((w) => { const to = laid?.marks[w.id]; return to ? { ...w, at: [to.at[0], to.at[1]], art: to.art ? [to.art[0], to.art[1]] : w.art } : w; });
 /** 從路上撤下的舊牌子，只給手札用。 */
 export const pastPages = past.map((w) => ({ ...w, url: WAYSIDE[w.id]! }));
 export const pageAt = new Map(roadPages.map(w => [w.id, w]));
@@ -81,7 +81,8 @@ export function standing(save: SaveData, at: Pt, list: readonly Relaying[] = mov
 }
 
 /** 大道旁的痕跡：做完的事，走在路上也看得到（docs/traces.md） */
-export const roadTraces: RoadTrace[] = marksJson.traces.map((t) => roadTraceSchema.parse(t)).map((t) => { const to = laid?.marks[t.id]; return to ? { ...t, at: [to.at[0], to.at[1]] } : t; });
+export const tracesBefore: readonly RoadTrace[] = marksJson.traces.map((t) => roadTraceSchema.parse(t));
+export const roadTraces: RoadTrace[] = tracesBefore.map((t) => { const to = laid?.marks[t.id]; return to ? { ...t, at: [to.at[0], to.at[1]] } : t; });
 export const marksIn = (p: SaveData['progress']): RoadTrace[] => activeTraces({ traces: roadTraces }, p, 0);
 /** 走近時當成一件可以讀的東西 */
 export const markObject = (t: RoadTrace | Trace): ZoneObject => ({ id: t.id, kind: t.kind === 'npc' ? 'npc' : 'clue', sprite: artOf(t), name: t.name ?? '', at: [0, 0], talk: t.talk });

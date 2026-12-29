@@ -247,8 +247,8 @@ export class KingdomScene extends Phaser.Scene {
   walkTo(to: Pt): boolean {
     const { realm } = this.d, here: Pt = [this.party.x / S, this.party.y / S];
     this.country.paths.release(); this.stalled = 0;
-    // 要去的地方或現在站的地方不在路上，就要穿過原野（engine/foot.ts）。一口氣算完，手機會停住一兩秒
-    this.path = []; this.plan = offRoad(realm, to) || offRoad(realm, here) ? { to, work: wayfinding(realm, here, to) } : null;
+    // 要去的地方或現在站的地方不在路上，或兩邊的路接不起來，就要穿過原野（engine/foot.ts）。一口氣算完，手機會停住一兩秒
+    this.path = []; this.plan = offRoad(realm, to) || offRoad(realm, here) || !realm.route(here, to).length ? { to, work: wayfinding(realm, here, to) } : null;
     if (!this.plan) return this.setOff(here, to);
     this.goal = to; this.detour.drop(); emit('guiding', true);
     return true;

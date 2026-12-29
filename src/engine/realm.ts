@@ -305,7 +305,7 @@ export class Realm {
   /** 白霧現在退到第幾步 */
   get faded(): number { return this.mist; }
   /** 白霧退到第幾步；露出來的城鎮才走得到。只在走上大地圖以前叫 */
-  retreat(step: number): this { this.mist = clamp(step, 0, MIST.length - 1); this.stops = [...this.near, ...this.far.filter((s) => this.fade(s.at[0], s.at[1]) < 0.02)]; return this; }
+  retreat(step: number): this { const to = clamp(step, 0, MIST.length - 1); if (to !== this.mist) this.graph = undefined; this.mist = to; this.stops = [...this.near, ...this.far.filter((s) => this.fade(s.at[0], s.at[1]) < 0.02)]; return this; }
   /** 走不上去的岩壁：高程算出來的陡坡，加上南嶺和環形谷的岩面 */
   crag(x: number, y: number): boolean { return steepRock(x, y) || rockFace(x, y) > 0.5; }
   /** 山有多深，0–1，只給畫面和地貌用，不管能不能走；從全圖的地形格內插，邊界才不會一格一格 */
@@ -398,9 +398,9 @@ export class Realm {
     const leg = max(0, marks.filter((m) => m <= best).length - 1); return leg >= 3 ? 1 : (leg + (best - marks[leg]!) / (marks[leg + 1]! - marks[leg]!)) / 3;
   }
 
-  private graph?: { pts: Pt[]; links: number[][] };
-  /** 沿著路走到 to：回傳一串路點。起點先走到最近的路上 */
-  route(from: Pt, to: Pt): Pt[] {
+  /** 走得通的路點。part 是第幾塊接在一起的路；重鋪的路網裡，被白霧蓋住的點是 -1，帶路當作沒有 */
+  private graph?: { pts: Pt[]; links: number[][]; part: Int32Array } | undefined;
+  private paths(): { pts: Pt[]; links: number[][]; part: Int32Array } {
     if (!this.graph) {
       const pts: Pt[] = [], links: number[][] = [], ends: number[] = [];
       // 重鋪的路網裡，小徑只從岔口進出；尾端碰到另一個彎，不可以當近路
@@ -434,33 +434,62 @@ export class Realm {
         }
         if (b >= 0) { links[e]!.push(b); links[b]!.push(e); }
       }
-      this.graph = { pts, links };
-    }
-    const { pts, links } = this.graph;
-    const nearest = (at: Pt) => {
-      const [x,y]=at, inside=insideRim(at);
-      let b = 0, d = Infinity;
+      // 白霧是一道牆，路線要停在霧外面。原本的路網只有往灰渡的盡頭在霧裡，照舊不管，帶路才會一步都不變
+      const part = new Int32Array(pts.length).map((_, i) => (this.laid && this.fade(...pts[i]!) >= 0.55 ? -1 : 0));
+      let parts = 0;
       for (let i = 0; i < pts.length; i++) {
-        const p = pts[i]!, dx = p[0] - x, dy = p[1] - y;
-        if (abs(dx) >= d || abs(dy) >= d) continue;
-        const q = hypot(dx, dy);
-        if (q < d && insideRim(p)===inside) { b = i; d = q; }
+        if (part[i]) continue;
+        const left = [i]; part[i] = ++parts;
+        while (left.length) for (const j of links[left.pop()!]!) if (!part[j]) { part[j] = parts; left.push(j); }
       }
-      return b;
-    };
+      this.graph = { pts, links, part };
+    }
+    return this.graph;
+  }
+  /** 離 at 最近的路點是第幾個；環形谷裡外各找各的，附近沒有就是 -1 */
+  private nearest(at: Pt): number {
+    const { pts, part } = this.paths(), [x, y] = at, inside = insideRim(at);
+    let b = -1, d = Infinity;
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i]!, dx = p[0] - x, dy = p[1] - y;
+      if (part[i]! < 0 || abs(dx) >= d || abs(dy) >= d) continue;
+      const q = hypot(dx, dy);
+      if (q < d && insideRim(p) === inside) { b = i; d = q; }
+    }
+    return b;
+  }
+  /** 這裡的路是第幾塊。同一塊才沿著路走得到；沒有路可以走是 -1 */
+  part(at: Pt): number { const i = this.nearest(at); return i < 0 ? -1 : this.paths().part[i]!; }
+  /** 第 part 塊的路上，離 at 最近的一點 */
+  closest(at: Pt, part: number): Pt | null {
+    const g = this.paths(); let best: Pt | null = null, d = Infinity;
+    g.pts.forEach((p, i) => { const q = g.part[i] === part ? hypot(p[0] - at[0], p[1] - at[1]) : Infinity; if (q < d) { d = q; best = p; } });
+    return best;
+  }
+  /** 接不起來的兩塊路，離得最近的那兩點。路點很密，隔幾點看一個就夠 */
+  gap(from: number, to: number): readonly [Pt, Pt] | null {
+    const { pts, part } = this.paths(), side = (k: number) => pts.filter((_, i) => part[i] === k && !(i % 4)), others = side(to); let best: readonly [Pt, Pt] | null = null, d = Infinity;
+    for (const p of side(from)) for (const q of others) { const dx = p[0] - q[0], dy = p[1] - q[1], e = dx * dx + dy * dy; if (e < d) { d = e; best = [p, q]; } }
+    return best;
+  }
+  /** 沿著路走到 to：回傳一串路點，起點先走到最近的路上。沿著路走不到就是空的 */
+  route(from: Pt, to: Pt): Pt[] {
+    const { pts, links, part } = this.paths(), nearest = (at: Pt) => this.nearest(at);
     const water=(x:number,y:number)=>this.ground(x,y)==='~';
     const entry=backFromCart(from,water);
     from=entry.at(-1)??from;
     const start=nearest(from);
+    if (start < 0) return [];
     const shore=shoreEntry(from,pts[start]!,water);
-    const a = shore ? nearest(shore) : start, z = nearest(to), dist = new Float64Array(pts.length).fill(Infinity), prev = new Int32Array(pts.length).fill(-1), open = new Set([a]);
+    const z = nearest(to), bank = shore ? nearest(shore) : start, a = part[bank] === part[z] ? bank : start;
+    if (z < 0 || part[a] !== part[z]) return [];
+    const dist = new Float64Array(pts.length).fill(Infinity), prev = new Int32Array(pts.length).fill(-1), open = new Set([a]);
     dist[a] = 0;
     while (open.size) {
       let i = -1; for (const j of open) if (i < 0 || dist[j]! < dist[i]!) i = j;
       open.delete(i); if (i === z) break;
-      for (const j of links[i]!) { const d = dist[i]! + hypot(pts[j]![0] - pts[i]![0], pts[j]![1] - pts[i]![1]); if (d < dist[j]!) { dist[j] = d; prev[j] = i; open.add(j); } }
+      for (const j of links[i]!) { if (part[j]! < 0) continue; const d = dist[i]! + hypot(pts[j]![0] - pts[i]![0], pts[j]![1] - pts[i]![1]); if (d < dist[j]!) { dist[j] = d; prev[j] = i; open.add(j); } }
     }
-    if (a !== z && prev[z]! < 0) return [];
     const way: Pt[] = []; for (let i = z; i >= 0; i = prev[i]!) way.push(pts[i]!);
     way.reverse();
     // 站在兩橋中間時，最近的路點可能在背後那座橋上。仍保留路點個數與轉角順序，

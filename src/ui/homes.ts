@@ -19,7 +19,9 @@ export function lodges({ progress }: Pick<SaveData, 'progress'>, only?: string):
   const at = footing((x, y) => r.ground(x, y), paceOf), land = { at, habitat: (x: number, y: number) => hauntAt(r, x, y) };
   // 用孩子去過的地方說：城鎮，和蓋過木章的小站。還沒去過的名字不提早說出來
   const been = zones.filter((z) => !hostOf(z) && visited(z, progress)).map((z) => z.name);
-  const known = [...r.stops.filter((s) => been.includes(s.name)), ...stations.flatMap((s) => (progress.flags.includes(stampOf(s.id)) ? [{ name: s.name, at: s.at as Pt }] : []))];
+  // 路重鋪過，小站跟著搬，方位要照搬過的位置說。沒重鋪時照原本的座標，說法一個字都不變
+  const placed = r.whole.laid ? r.whole.stations : stations;
+  const known = [...r.stops.filter((s) => been.includes(s.name)), ...placed.flatMap((s) => (progress.flags.includes(stampOf(s.id)) ? [{ name: s.name, at: s.at as Pt }] : []))];
   return settledIn(progress.settled).filter((s) => (!only || s.id === only) && kinds.some((k) => k.id === s.id)).flatMap((s): Lodge[] => {
     const home = rehome(s, land);
     if (r.fade(...home) > 0.01) return [];
