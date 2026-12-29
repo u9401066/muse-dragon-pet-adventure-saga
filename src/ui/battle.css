@@ -22,7 +22,7 @@
 .clock { position: relative; flex: 1; height: 26px; border: 1.5px solid var(--ink); border-radius: 4px; background: #fffaea; overflow: hidden; } .clock i { position: absolute; inset: 0 auto 0 0; background: #dcb765; } .clock em { position: relative; display: block; text-align: center; font: 700 14px/23px var(--sans); font-variant-numeric: tabular-nums; } .clock.late { border-color: var(--red); } .status > .soft { flex: 1; }
 .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; } .skills.next { grid-template-columns: repeat(3, 1fr) 1.35fr; } .skills .go { padding: 4px; }
 .skill { min-height: 50px; padding: 3px; border: var(--line); border-radius: 6px; background: #f3d98a; font-weight: 700; line-height: 1.25; } .skill small { display: block; font-size: 13px; } .skill.breath:enabled { background: #eda65a; } .skill.combo:enabled { background: var(--red); color: #fff6e0; } .skill:disabled { background: transparent; border: 1.5px dashed #3a281788; color: var(--soft); font-weight: 400; }
-.desk .scroll > * + * { margin-top: 10px; } .desk .scroll > :empty { margin-top: 0; } .prompt { font-size: 19px; line-height: 1.65; white-space: pre-line; } .figure { display: block; max-width: 100%; max-height: 190px; margin-inline: auto; background: #fff; }
+.desk .scroll > * + * { margin-top: 10px; } .desk .scroll > :empty { margin-top: 0; } .prompt { font-size: calc(19px * var(--t)); line-height: 1.65; white-space: pre-line; } .figure { display: block; max-width: 100%; max-height: 190px; margin-inline: auto; background: #fff; }
 .kit { display: flex; gap: 8px; } .kit button { min-height: 40px; padding: 2px 12px; border: 1.5px solid var(--ink); border-radius: 6px; background: var(--deep); font-size: 15px; font-weight: 700; } .kit small { margin-left: 6px; font-weight: 400; }
 
 /* 換裝在開戰之前，不占用讀題時間。 */
@@ -52,7 +52,7 @@
 .whole span { display: block; }
 .desk { overflow-y: auto; }
 /* 長題目：1 縮小行距，2 以上把戰鬥畫面往上推，讓選項都看得到。 */
-.battle:is([data-fit="1"], [data-fit="2"]) .prompt { font-size: 17px; line-height: 1.45; }
+.battle:is([data-fit="1"], [data-fit="2"]) .prompt { font-size: calc(17px * var(--t)); line-height: 1.45; }
 .battle:is([data-fit="1"], [data-fit="2"]) .choices { gap: 6px; }
 .battle:is([data-fit="1"], [data-fit="2"]) .choice { min-height: 46px; padding: 6px 10px; line-height: 1.38; }
 .battle[data-fit="2"] .bars { min-height: 35%; }
@@ -62,7 +62,7 @@
 @media (max-height: 700px) {
   .battle .desk { line-height: 1.4; padding-top: 7px; gap: 6px; }
   .battle .warn { font-size: 13px; }
-  .battle .prompt { font-size: 17px; line-height: 1.45; }
+  .battle .prompt { font-size: calc(17px * var(--t)); line-height: 1.45; }
   /* 兩行放得下的選項並排，留出技能列。長句維持單欄捲動。 */
   .battle .brief-options .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
   .battle .brief-options .choice {

@@ -1,5 +1,12 @@
+/** 排版：劇本的字不動，只在印出來的時候處理。純函式 */
+
+/** 燈語簿用小黑點隔開字，中間沒有空格。讓它在點和下一個字之間換行，字和點都不會從中間切開 */
+export const dotted = (text: string): string => text.replace(/●(?=[A-Za-z])/g, '●\u200b');
+/** 用一長排全形空格推到右邊的署名：回傳去掉空格的字。整句話不算，那是表格裡的一欄 */
+export const signer = (line: string): string | undefined => /^　{8,}([^　。，？！][^。，？！]{0,17})$/.exec(line)?.[1];
+
 /**
- * 引號一層套一層時，裡外輪流用「」和『』（docs/ebook.md「引號」）。只在印出來的時候換，劇本的字不動。純函式。
+ * 引號一層套一層時，裡外輪流用「」和『』（docs/ebook.md「引號」）。
  */
 const walk = (text: string, carry: boolean): string | null => {
   const open: string[] = [];

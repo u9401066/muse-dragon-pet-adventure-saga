@@ -30,7 +30,7 @@ function Tale(page: Page<'story'>) {
   return !o.again && askName(save, o.script) ? <AskName onSkip={() => act({ type: 'flag', flag: ASKED })} onLeave={() => { show(null); trip.redress(); }} /> : <Pages {...page} />;
 }
 function Pages({ play, save, o }: Page<'story'>) {
-  const { shelf: { book, act }, notice: { tell, cheer }, walk: { world, zone }, trip, story, battle, show } = play, { redress } = trip;
+  const { shelf: { book, act }, notice: { tell, cheer, setAside }, walk: { world, zone }, trip, story, battle, show } = play, { redress } = trip;
   const { stand, keep, resume } = story, script = scriptOf(o.script), { quest, tale } = script;
   const progress = () => book.current!.save.progress;
   /** 走完一段：先停下來，下一段在別的地方 */
@@ -46,7 +46,7 @@ function Pages({ play, save, o }: Page<'story'>) {
     const before = townOf(zone, save.progress), { gains, refused } = act({ type: 'ending', chapter: o.script, ending }), after = townOf(zone, progress());
     if (refused) return show(null); // 連點兩下：第一下已經完成了
     const left = after?.traces.filter((t) => t.name && !before?.traces.includes(t)) ?? [];
-    if (left.length) setTimeout(() => tell(after!.stage > before!.stage ? after!.text : `${zone.name}有些地方不一樣了，會閃的就是`), 3600);
+    if (left.length) setAside({ zone: zone.id, text: after!.stage > before!.stage ? after!.text : `${zone.name}有些地方不一樣了，會閃的就是` });
     if (o.again) tell(`〈${script.title}〉這一次怎麼走的，也寫進手札了`);
     else if (quest || tale) tell(`${script.title}　${gainText(gains)}`, 'completed');
     else cheer(gains);

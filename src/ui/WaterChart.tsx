@@ -6,7 +6,9 @@ import { brooks } from '../engine/landform/brooks.ts';
 import { heights } from '../engine/landform/index.ts';
 import { inferredStreams } from '../engine/landform/network.ts';
 import { islandPeak, onIsland } from '../engine/landform/island.ts';
+import { kingdom } from './content.ts';
 import { realm } from './realm.ts';
+import levels from '../../assets/maps/kingdom-height.webp';
 
 const local=new Lines(surveyStreams.map(s=>s.path));
 
@@ -194,6 +196,24 @@ export function readWater(at:Pt):{at:Pt;note?:string;name?:string}|undefined {
   return {at:test.at,note:(north?'北海谷　':'')+'推估流向'+dest+'。'};
 }
 
+// 等高線底圖上印字的地方，位置照 assets/map/atlas053/draw.ts。溪流畫完以後，把這幾塊底圖再蓋回來，線就不會穿過地名。
+type Name=readonly [x:number,y:number,letters:number,size:number,space?:number,turn?:number];
+const moved:Readonly<Record<string,Name>>={
+  長明城:[600,850,3,34,6], 北倉鎮:[638,345,3,18], 騎士校場:[681,1106,4,18], 星塔:[973,437,2,20],
+  舊渡口:[816,971,3,21], 東橋遺址:[820,1068,4,21], 衡塔:[521,320,2,21], 路塔:[964,1276,2,21],
+};
+const names=():Name[]=>[
+  ...[...kingdom.regions.flatMap(r=>r.stops),...kingdom.villages,kingdom.practice,kingdom.center]
+    .map(({name,at:[x,y]}):Name=>moved[name] ?? [x!,y!+26,name.length,22]),
+  [512,405,4,22,5],[937,513,4,22,4],[393,620,3,19,3,-67],[792,762,2,20,5,72],[895,1154,2,15,3,81],[278,1065,2,17],
+  [178,530,3,17],[351,904,4,17,2,-66],[978,819,3,17,2,48],
+];
+/** 字的外框，留一點紙邊 */
+const frameOf=([x,y,letters,size,space=1,turn=0]:Name)=>{
+  const w=letters*(size+space)+size*.2;
+  return {x:-w/2,y:-size*.98,width:w,height:size*1.28,rx:size*.2,transform:`translate(${x} ${y}) rotate(${turn})`};
+};
+
 export const WaterChart=memo(function WaterChart(){
   const {strokes,courses}=chart();
   return <svg className="river-lines" viewBox="0 0 1200 1680" role="img" aria-label="水文圖，箭頭指向下游，淺藍細線為推估溪流">
@@ -207,6 +227,8 @@ export const WaterChart=memo(function WaterChart(){
       {courses.map(({d,minor,survey},i)=><path key={i} d={d} stroke={survey?'#398cb3':'#005779'} strokeWidth={minor?2.6:4.5}/>)}
       {courses.map(({marks,survey},i)=><path key={i} d={marks} stroke="#ffefb2" strokeWidth="1.3" fill={survey?'#28769b':'#003457'}/>)}
     </g>
+    <clipPath id="water-names">{names().map((n,i)=><rect key={i} {...frameOf(n)}/>)}</clipPath>
+    <image href={levels} width={kingdom.size[0]} height={kingdom.size[1]} clipPath="url(#water-names)"/>
   </svg>;
 });
 

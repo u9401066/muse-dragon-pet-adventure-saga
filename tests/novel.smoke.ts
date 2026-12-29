@@ -5,7 +5,10 @@ import '../src/ui/packs-all.ts';
 import { novelIndex } from '../scripts/novel.ts';
 import type { Volume } from '../src/engine/novel.ts';
 import { lay, lead, LAST, quoted, readAll, route, words } from '../src/engine/novel.ts';
-import { nested } from '../src/engine/quotes.ts';
+import { nested } from '../src/engine/typeset.ts';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { paras } from '../src/ui/paras.tsx';
 import { retell } from '../src/engine/retell.ts';
 import { quests, scriptOf, scripts, tales, zones } from '../src/ui/content.ts';
 import { finishedOf } from '../src/ui/book/Novel.tsx';
@@ -69,6 +72,13 @@ describe('內文', () => {
     expect(nested('「匙的前面是「一」。」')).toBe('「匙的前面是『一』。」');
     expect(nested('「第一段。\n\n「第二段。」')).toBe('「第一段。\n\n「第二段。」');
     expect(nested('（只寫了一個字）\n「下')).toBe('（只寫了一個字）\n「下');
+  });
+  test('燈語的長行可以折，用空格推到右邊的署名真的靠右', () => {
+    const page = renderToStaticMarkup(createElement('div', null, paras(`岸答：No●●●Help\n\n你們比我熟。\n${'　'.repeat(22)}漢克\n${'　'.repeat(15)}不可以。大船會撞破。`)));
+    expect(page).toContain('No●●●\u200bHelp');
+    expect(page).toContain('你們比我熟。<span class="by">漢克</span>');
+    // 對照表的下半句也空很多格，那不是署名
+    expect(page).not.toContain('不可以。大船會撞破。</span>');
   });
   test('整本書每一段的「」『』都成對，兩層不會一樣；一個人連說好幾段的，最後一段才關', () => {
     // 故意寫到一半的字條：第七次只寫了一個「下」字

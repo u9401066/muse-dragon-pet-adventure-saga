@@ -4,7 +4,7 @@ import { gentleText } from '../../assets/gentle/display.ts';
 import type { FolkFile, Zone } from '../content/schema.ts';
 import { choreAt, roundOf, taskOf, TIP } from '../engine/folk.ts';
 import { judge, type Hand } from '../engine/hands-core.ts';
-import { nested } from '../engine/quotes.ts';
+import { nested } from '../engine/typeset.ts';
 import type { GameAction } from '../save/actions.ts';
 import type { SaveData } from '../save/types.ts';
 import { sound } from './audio.ts';

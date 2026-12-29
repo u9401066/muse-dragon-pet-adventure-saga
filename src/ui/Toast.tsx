@@ -6,7 +6,7 @@ import type { Notice } from './useNotice.ts';
 import { covering } from './world/link.ts';
 
 export function Toast({ notice: { toast }, overlay: o, free }: { notice: Notice; overlay: Overlay | null; free: boolean }) {
-  return toast && o?.kind !== 'battle' && o?.kind !== 'meet' && (toast.quest
+  return toast && o?.kind !== 'battle' && o?.kind !== 'meet' && !(toast.town && !free) && (toast.quest
     ? <div key={toast.id} ref={covering} className="sealed"><QuestBanner state={toast.quest} title={gentleText(toast.text)} /></div>
     : <p key={toast.id} ref={covering} className={free ? 'toast under' : 'toast'} role="status">{gentleText(toast.text)}</p>);
 }

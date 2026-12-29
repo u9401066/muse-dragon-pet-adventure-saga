@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { gentleText } from '../../assets/gentle/display.ts';
 import type { Zone } from '../content/schema.ts';
 import { nextOf, paidOf } from '../engine/mends.ts';
-import { nested } from '../engine/quotes.ts';
+import { nested } from '../engine/typeset.ts';
 import type { GameAction } from '../save/actions.ts';
 import type { SaveData } from '../save/types.ts';
 import { sound } from './audio.ts';

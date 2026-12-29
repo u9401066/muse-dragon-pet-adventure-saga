@@ -4,7 +4,7 @@
  */
 import type { StoryNode, Zone } from '../content/schema.ts';
 import type { Told } from './retell.ts';
-import { nested } from './quotes.ts';
+import { nested } from './typeset.ts';
 import { turnOf } from './retell.ts';
 
 export interface Script { id: string; nodes: Readonly<Record<string, StoryNode>>; beats: Zone['beats'] }
