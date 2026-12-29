@@ -83,3 +83,10 @@ test('大道旁留下的東西：照大地圖自己找圖的規則，每一件�
   expect(marks.filter((m) => wayside([m] as never).length !== 1).map((m) => `${m.id}：${m.sprite}`)).toEqual([]);
   expect(marks.length).toBeGreaterThan(20);
 });
+
+test('只有幾座鎮有的房子和船，別的鎮不載：長明城曾經白佔 8 MB 貼圖', () => {
+  const kept = (id: string) => zoneSheets(spritesOf(zones.find((z) => z.id === id)!)), few = ['inn', 'mill', 'granary', 'bin', 'boat-hull', 'fishrack'];
+  expect(kept('everlight').filter((k) => few.includes(k))).toEqual([]);
+  expect(kept('millstone')).toEqual(expect.arrayContaining(['mill', 'granary']));
+  expect(kept('three-lamps-harbor')).toEqual(expect.arrayContaining(['inn', 'boat-hull', 'fishrack']));
+});

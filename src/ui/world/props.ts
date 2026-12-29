@@ -172,7 +172,9 @@ const PARTY = ['player', 'sylvie', 'dragon', 'juvenile'];
 export const partySheets = (): string[] => Object.keys(SHEETS).filter((k) => PARTY.includes(base(k)));
 export const suitSheets = (suit?: string): string[] => Object.keys(suits).filter((k) => !suit || k === suit).flatMap((k) => [k, `${k}-side`, `${k}-back`]);
 /** 進這個地區要用的圖：地面、樹石、房屋共用；人物只載入會出場的 */
-const RARE = ['old-dragon', 'ground-snow', 'tower', 'bell', 'school', 'brazier', 'cart', 'gravestone', 'haystack', 'noticeboard', 'stall', 'smithy'];
+const RARE = ['old-dragon', 'ground-snow', 'tower', 'bell', 'school', 'brazier', 'cart', 'gravestone', 'haystack', 'noticeboard', 'stall', 'smithy',
+  // 只有幾座鎮有：以前每座鎮都載，長明城白佔 8 MB
+  'inn', 'mill', 'granary', 'bin', 'boat-hull', 'fishrack'];
 export function zoneSheets(sprites: readonly string[]): string[] {
   const here = new Set(sprites.map((s) => base(settle(s))));
   includeGestures(here);
