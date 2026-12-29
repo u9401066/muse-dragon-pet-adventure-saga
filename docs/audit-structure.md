@@ -122,6 +122,7 @@
 | 舊 iPhone 沒有的函式（底線 Safari 15.4） | `tests/old-phone.smoke.ts`，照清單查，清單上沒有的擋不到 |
 | 故事留下的東西、任務加的人和物找不到圖 | `tests/left-art.smoke.ts`，一件一件交給 `ZoneScene` 自己擺 |
 | 任務寫的「第幾天」、一共多久，和故事不同 | `tests/quest-days.smoke.ts`，登記在 `data/quest-days.tsv` |
+| 題庫的答案標錯一格，和解說或算式對不上 | `tests/bank.smoke.ts`，看過沒有錯的登記在 `data/bank-seen.tsv`；抓得到幾成見 `docs/difficulty.md` 第 6 節 |
 | 測試自己寫短時限、拿真時鐘比快慢、坐著等、自己借全域 | `tests/habits.smoke.ts`，舊的例外在 `tests/habits.tsv`，總數不可以比上一次提交多。查得到哪些寫法，見下面「第五次」 |
 
 **共用工具在 `tests/kit/`，寫新測試時先看有沒有現成的：**

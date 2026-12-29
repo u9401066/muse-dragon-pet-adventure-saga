@@ -30,6 +30,7 @@
     "content": "bun run scripts/list-content.ts",
     "novel": "bun run scripts/novel.ts",
     "balance": "bun run scripts/balance.ts",
+    "bank": "bun run scripts/bank-doubts.ts",
     "pace": "bun run scripts/pace.ts",
     "legacy-save": "bun run scripts/legacy-save.ts",
     "volume": "bun run scripts/volume.ts",

@@ -158,7 +158,7 @@ const RULES: Rule[] = [
   { pattern: /^(src\/(engine\/(company|crest|closing|growth)|save\/(actions|schema|server|types)|content\/story\/ch-g0-)|tests\/(company|crest))/, label: '離隊與龍巢的紋章', tests: ['./tests/company.smoke.ts', './tests/crest.smoke.ts'] },
   { pattern: /^(src\/(engine\/react|ui\/audio|content\/(maps\/|schema))|tests\/react)/, label: '東西會回應', tests: ['./tests/react.smoke.ts'] },
   { pattern: /^(src\/ui\/world\/(ferry|walker|link)|tests\/ferry-motion)/, label: '搭船的動作', tests: ['./tests/ferry-motion.smoke.ts'] },
-  { pattern: /^(src\/content\/(questions\/|banks|schema)|data\/(questions\/|curriculum)|tests\/(bank|curriculum))/, label: '題庫數量與課綱', tests: ['./tests/bank.smoke.ts', './tests/curriculum.smoke.ts'] },
+  { pattern: /^(src\/content\/(questions\/|banks|schema)|data\/(questions\/|curriculum|bank-seen)|scripts\/bank-doubts|tests\/(bank|curriculum))/, label: '題庫數量、課綱與答案', tests: ['./tests/bank.smoke.ts', './tests/curriculum.smoke.ts'] },
   { pattern: /^(src\/(content\/(roads\/|maps\/kingdom|schema)|ui\/(road\/|realm)|engine\/quest)|assets\/maps\/expedition\/|tests\/road)/, label: '走長路', tests: ['./tests/road.smoke.ts'] },
   // 把遊戲接起來玩一小段：搭驛馬、落敗回城、用東西回家再出城，地圖放棄，存檔寫不進去
   { pattern: /^(src\/(ui\/(use(Travel|Battle|Walk|Play|Shelf|Notice)|crossing|App|Safe|Hud|Sheets|loop-guard|storage|edition|flow|cover|inside-door|world-door|world\/(index|veil|nap|link))|save\/(book|actions|types)|engine\/kingdom-walk)|assets\/items\/checks\/consumables|tests\/play)/, label: '接起來玩一小段', tests: ['./tests/play.smoke.ts'] },
