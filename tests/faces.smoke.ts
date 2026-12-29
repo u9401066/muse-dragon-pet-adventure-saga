@@ -150,3 +150,17 @@ test('從每次出場反查頭像與地圖。沿路故事不可退成首字，�
   expect(report.spots.some(s=>s.room)).toBeTrue();
   expect(report.spots.some(s=>s.path.length)).toBeTrue();
 });
+
+test('船廚、紙坊學徒和旅人各用自己的圖，改稱呼後不換臉', () => {
+  const codes = ['las', 'waiting-man', 'paper-boy', 'cook', 'edd', 'cabin-boy', 'big-apprentice', 'nico', 'euan', 'mill-master',
+    'hemm', 'old-sailor', 'boot-soldier', 'joanna', 'opal', 'jacob', 'old-penman', 'pia', 'gowen', 'hather'];
+  const names = Object.entries(PEOPLE).filter(([, id]) => codes.includes(id));
+  expect(new Set(names.map(([, id]) => id)).size).toBe(codes.length);
+  for (const [name, id] of names) {
+    const speaker = faceOf('visitor', { visitor: name });
+    const line = renderToStaticMarkup(createElement(Bubble, { who: name, face: speaker, text: '你好。', onNext: () => {} }));
+    expect(line, name).toContain('/avatars/' + id + '.webp');
+  }
+  expect(PEOPLE['喝茶的人']).toBe('waiting-man');
+  expect(PEOPLE['等路的人']).toBe('waiting-man');
+});

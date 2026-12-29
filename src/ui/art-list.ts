@@ -568,45 +568,65 @@ import avatars4 from '../../assets/avatars/becca.webp';
 import avatars5 from '../../assets/avatars/benno.webp';
 import avatars6 from '../../assets/avatars/bern.webp';
 import avatars7 from '../../assets/avatars/bess.webp';
-import avatars8 from '../../assets/avatars/book-girl.webp';
-import avatars9 from '../../assets/avatars/braid-girl.webp';
-import avatars10 from '../../assets/avatars/bran.webp';
-import avatars11 from '../../assets/avatars/cairn-man.webp';
-import avatars12 from '../../assets/avatars/casey.webp';
-import avatars13 from '../../assets/avatars/cian-boy.webp';
-import avatars14 from '../../assets/avatars/cian.webp';
-import avatars15 from '../../assets/avatars/clerk.webp';
-import avatars16 from '../../assets/avatars/cora.webp';
-import avatars17 from '../../assets/avatars/cyrus.webp';
-import avatars18 from '../../assets/avatars/dom.webp';
-import avatars19 from '../../assets/avatars/dorn.webp';
-import avatars20 from '../../assets/avatars/dugan.webp';
-import avatars21 from '../../assets/avatars/elaine.webp';
-import avatars22 from '../../assets/avatars/finn.webp';
-import avatars23 from '../../assets/avatars/granny-ink.webp';
-import avatars24 from '../../assets/avatars/hunter.webp';
-import avatars25 from '../../assets/avatars/innkeeper.webp';
-import avatars26 from '../../assets/avatars/jamie.webp';
-import avatars27 from '../../assets/avatars/jonah.webp';
-import avatars28 from '../../assets/avatars/kober.webp';
-import avatars29 from '../../assets/avatars/lala.webp';
-import avatars30 from '../../assets/avatars/marin.webp';
-import avatars31 from '../../assets/avatars/martha.webp';
-import avatars32 from '../../assets/avatars/molly.webp';
-import avatars33 from '../../assets/avatars/nick.webp';
-import avatars34 from '../../assets/avatars/old-courier.webp';
-import avatars35 from '../../assets/avatars/otis.webp';
-import avatars36 from '../../assets/avatars/pella.webp';
-import avatars37 from '../../assets/avatars/pip.webp';
-import avatars38 from '../../assets/avatars/pot-seller.webp';
-import avatars39 from '../../assets/avatars/rowan.webp';
-import avatars40 from '../../assets/avatars/salt-peddler.webp';
-import avatars41 from '../../assets/avatars/shepherd.webp';
-import avatars42 from '../../assets/avatars/shipwright.webp';
-import avatars43 from '../../assets/avatars/teacher.webp';
-import avatars44 from '../../assets/avatars/torben.webp';
-import avatars45 from '../../assets/avatars/wind-granny.webp';
-import avatars46 from '../../assets/avatars/window-boy.webp';
+import avatars8 from '../../assets/avatars/big-apprentice.webp';
+import avatars9 from '../../assets/avatars/book-girl.webp';
+import avatars10 from '../../assets/avatars/boot-soldier.webp';
+import avatars11 from '../../assets/avatars/braid-girl.webp';
+import avatars12 from '../../assets/avatars/bran.webp';
+import avatars13 from '../../assets/avatars/cabin-boy.webp';
+import avatars14 from '../../assets/avatars/cairn-man.webp';
+import avatars15 from '../../assets/avatars/casey.webp';
+import avatars16 from '../../assets/avatars/cian-boy.webp';
+import avatars17 from '../../assets/avatars/cian.webp';
+import avatars18 from '../../assets/avatars/clerk.webp';
+import avatars19 from '../../assets/avatars/cook.webp';
+import avatars20 from '../../assets/avatars/cora.webp';
+import avatars21 from '../../assets/avatars/cyrus.webp';
+import avatars22 from '../../assets/avatars/dom.webp';
+import avatars23 from '../../assets/avatars/dorn.webp';
+import avatars24 from '../../assets/avatars/dugan.webp';
+import avatars25 from '../../assets/avatars/edd.webp';
+import avatars26 from '../../assets/avatars/elaine.webp';
+import avatars27 from '../../assets/avatars/euan.webp';
+import avatars28 from '../../assets/avatars/finn.webp';
+import avatars29 from '../../assets/avatars/gowen.webp';
+import avatars30 from '../../assets/avatars/granny-ink.webp';
+import avatars31 from '../../assets/avatars/hather.webp';
+import avatars32 from '../../assets/avatars/hemm.webp';
+import avatars33 from '../../assets/avatars/hunter.webp';
+import avatars34 from '../../assets/avatars/innkeeper.webp';
+import avatars35 from '../../assets/avatars/jacob.webp';
+import avatars36 from '../../assets/avatars/jamie.webp';
+import avatars37 from '../../assets/avatars/joanna.webp';
+import avatars38 from '../../assets/avatars/jonah.webp';
+import avatars39 from '../../assets/avatars/kober.webp';
+import avatars40 from '../../assets/avatars/lala.webp';
+import avatars41 from '../../assets/avatars/las.webp';
+import avatars42 from '../../assets/avatars/marin.webp';
+import avatars43 from '../../assets/avatars/martha.webp';
+import avatars44 from '../../assets/avatars/mill-master.webp';
+import avatars45 from '../../assets/avatars/molly.webp';
+import avatars46 from '../../assets/avatars/nick.webp';
+import avatars47 from '../../assets/avatars/nico.webp';
+import avatars48 from '../../assets/avatars/old-courier.webp';
+import avatars49 from '../../assets/avatars/old-penman.webp';
+import avatars50 from '../../assets/avatars/old-sailor.webp';
+import avatars51 from '../../assets/avatars/opal.webp';
+import avatars52 from '../../assets/avatars/otis.webp';
+import avatars53 from '../../assets/avatars/paper-boy.webp';
+import avatars54 from '../../assets/avatars/pella.webp';
+import avatars55 from '../../assets/avatars/pia.webp';
+import avatars56 from '../../assets/avatars/pip.webp';
+import avatars57 from '../../assets/avatars/pot-seller.webp';
+import avatars58 from '../../assets/avatars/rowan.webp';
+import avatars59 from '../../assets/avatars/salt-peddler.webp';
+import avatars60 from '../../assets/avatars/shepherd.webp';
+import avatars61 from '../../assets/avatars/shipwright.webp';
+import avatars62 from '../../assets/avatars/teacher.webp';
+import avatars63 from '../../assets/avatars/torben.webp';
+import avatars64 from '../../assets/avatars/waiting-man.webp';
+import avatars65 from '../../assets/avatars/wind-granny.webp';
+import avatars66 from '../../assets/avatars/window-boy.webp';
 import item0 from '../../assets/items/item-a-cup.webp';
 import item1 from '../../assets/items/item-ask-way-cap.webp';
 import item2 from '../../assets/items/item-attic-hoist.webp';
@@ -6358,45 +6378,65 @@ export const AVATARS: Readonly<Record<string, string>> = {
   'benno': avatars5,
   'bern': avatars6,
   'bess': avatars7,
-  'book-girl': avatars8,
-  'braid-girl': avatars9,
-  'bran': avatars10,
-  'cairn-man': avatars11,
-  'casey': avatars12,
-  'cian-boy': avatars13,
-  'cian': avatars14,
-  'clerk': avatars15,
-  'cora': avatars16,
-  'cyrus': avatars17,
-  'dom': avatars18,
-  'dorn': avatars19,
-  'dugan': avatars20,
-  'elaine': avatars21,
-  'finn': avatars22,
-  'granny-ink': avatars23,
-  'hunter': avatars24,
-  'innkeeper': avatars25,
-  'jamie': avatars26,
-  'jonah': avatars27,
-  'kober': avatars28,
-  'lala': avatars29,
-  'marin': avatars30,
-  'martha': avatars31,
-  'molly': avatars32,
-  'nick': avatars33,
-  'old-courier': avatars34,
-  'otis': avatars35,
-  'pella': avatars36,
-  'pip': avatars37,
-  'pot-seller': avatars38,
-  'rowan': avatars39,
-  'salt-peddler': avatars40,
-  'shepherd': avatars41,
-  'shipwright': avatars42,
-  'teacher': avatars43,
-  'torben': avatars44,
-  'wind-granny': avatars45,
-  'window-boy': avatars46,
+  'big-apprentice': avatars8,
+  'book-girl': avatars9,
+  'boot-soldier': avatars10,
+  'braid-girl': avatars11,
+  'bran': avatars12,
+  'cabin-boy': avatars13,
+  'cairn-man': avatars14,
+  'casey': avatars15,
+  'cian-boy': avatars16,
+  'cian': avatars17,
+  'clerk': avatars18,
+  'cook': avatars19,
+  'cora': avatars20,
+  'cyrus': avatars21,
+  'dom': avatars22,
+  'dorn': avatars23,
+  'dugan': avatars24,
+  'edd': avatars25,
+  'elaine': avatars26,
+  'euan': avatars27,
+  'finn': avatars28,
+  'gowen': avatars29,
+  'granny-ink': avatars30,
+  'hather': avatars31,
+  'hemm': avatars32,
+  'hunter': avatars33,
+  'innkeeper': avatars34,
+  'jacob': avatars35,
+  'jamie': avatars36,
+  'joanna': avatars37,
+  'jonah': avatars38,
+  'kober': avatars39,
+  'lala': avatars40,
+  'las': avatars41,
+  'marin': avatars42,
+  'martha': avatars43,
+  'mill-master': avatars44,
+  'molly': avatars45,
+  'nick': avatars46,
+  'nico': avatars47,
+  'old-courier': avatars48,
+  'old-penman': avatars49,
+  'old-sailor': avatars50,
+  'opal': avatars51,
+  'otis': avatars52,
+  'paper-boy': avatars53,
+  'pella': avatars54,
+  'pia': avatars55,
+  'pip': avatars56,
+  'pot-seller': avatars57,
+  'rowan': avatars58,
+  'salt-peddler': avatars59,
+  'shepherd': avatars60,
+  'shipwright': avatars61,
+  'teacher': avatars62,
+  'torben': avatars63,
+  'waiting-man': avatars64,
+  'wind-granny': avatars65,
+  'window-boy': avatars66,
 };
 export const ITEM: Readonly<Record<string, string>> = {
   'a-cup': item0,
