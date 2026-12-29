@@ -87,6 +87,6 @@ function inscription(src: string) {
   };
   return sceneInk(src, (id, at) => {
     const node = hasScript(id) ? scriptOf(id).nodes[at] : undefined;
-    return node?.type === 'choice' ? node.prompt : undefined;
+    return node?.type === 'choice' ? node.prompt : node?.type === 'passage' ? node.text : undefined;
   });
 }

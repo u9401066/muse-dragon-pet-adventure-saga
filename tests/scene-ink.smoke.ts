@@ -48,3 +48,13 @@ test('黑板照課文原句書寫，讓孩子自己找錯字', () => {
   const chalk = render(SCENE['m7-wrong-word--a16']!);
   expect(chalk).toContain('四月二日，天氣啨，風從南邊來。');
 });
+
+test('月份表逐行取自正文，保留當年少掉的三角與十四年前的五個問號', () => {
+  const page = render(SCENE['ch-g3-eleventh-chime--p03']!);
+  expect(page.match(/<circle /g)).toHaveLength(6);
+  expect(page.match(/stroke="#8a391d"/g)).toHaveLength(5);
+  expect(page.match(/>？<\/text>/g)).toHaveLength(5);
+  expect(page).toContain('五年前到十二年前');
+  expect(page).toContain('第十一個又會響的那個月');
+  expect(sceneInk('ch-g3-eleventh-chime--p03.webp', () => '未完成的表格')).toBeUndefined();
+});
