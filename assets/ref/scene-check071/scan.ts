@@ -1,4 +1,5 @@
 /** 從專案根目錄執行。舊清冊管原圖，新清冊管所有圖及每一個擺放位置。 */
+import { impact } from './impact.ts';
 import { verify, type Decision } from './evidence.ts';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
@@ -32,6 +33,7 @@ for(const file of raw.split('\0').filter(p=>/\.(webp|jpg|jpeg|png|svg|gif|avif|b
 const list=[...index.values()].sort((a,b)=>a.file.localeCompare(b.file,'en'));
 const maps=files.map(f=>zoneSchema.parse(f));
 const extras:unknown[][]=[];
+const variants:Parameters<typeof impact>[2]=[];
 const names=new Map<string,Set<string>>();
 function link(file:string|undefined,id:string) {
   if(!file)return;
@@ -43,6 +45,7 @@ for(const f of questFiles) {
   for(const o of q.adds??[]){
     const {file,key}=texture(o,q.zone,!o.room);
     link(file,[q.zone,o.room??'@',q.questId,o.id].join('/'));
+    variants.push({scene:[q.zone,o.room??'@','quest',q.questId].join('/'),id:o.id,signature:digest(JSON.stringify(o)),file});
     extras.push([q.zone,o.room??'@',q.questId,o.id,o.name,o.when,o.at,key,file,digest(JSON.stringify(o))]);
   }
 }
@@ -52,6 +55,7 @@ for(const f of traces) {
     const key=t.sprite||t.art?settle(artOf(t)):'', url=SHEETS[key]?.url;
     const file=url?relative(process.cwd(),url):undefined;
     link(file,[pack.zone,t.room??'@',t.from,t.id].join('/'));
+    variants.push({scene:[pack.zone,t.room??'@','trace',t.from,t.ending].join('/'),id:t.id,signature:digest(JSON.stringify(t)),file});
     extras.push([pack.zone,t.room??'@',t.from,t.id,t.name,t.ending,t.at??t.on??t.replaces,key,file,digest(JSON.stringify(t))]);
   }
 }
@@ -92,6 +96,15 @@ function status(s:typeof cases[number]){
     return existsSync(path)?readFileSync(path):undefined;
   }),r?.shots,r?.reviewer,r?.note];
 }
-csv('scenes',[['場景','名稱','版本','物件數','待查站位','待查門口','實景審核','截圖','審查人','意見'],...cases.map(s=>[s.id,s.name,s.signature,s.places.length,s.places.filter(p=>!p.stand).map(p=>p.id),s.gates.filter(g=>!g.reachable).map(g=>g.id),...status(s)])]);
+const states=new Map(cases.map(s=>[s.id,status(s)]));
+csv('scenes',[['場景','名稱','版本','物件數','待查站位','待查門口','實景審核','截圖','審查人','意見'],...cases.map(s=>[s.id,s.name,s.signature,s.places.length,s.places.filter(p=>!p.stand).map(p=>p.id),s.gates.filter(g=>!g.reachable).map(g=>g.id),...states.get(s.id)!])]);
 writeFileSync(join(dest,'scenes.json'),JSON.stringify({ruler,cases}));
 console.log({images:list.length,variants:extras.length,worlds:maps.length,scenes:cases.length/2,states:cases.length,places:parts.length,unreachable:cases.flatMap(s=>s.gates.filter(g=>!g.reachable).map(g=>s.id+' '+g.id))});
+
+const prior=process.argv.find(x=>x.startsWith('--since='))?.slice(8);
+const report=impact(list,cases,variants,new Map([...states].map(([id,row])=>[id,String(row[0])])),prior?JSON.parse(readFileSync(prior,'utf8')):undefined);
+writeFileSync(join(dest,'snapshot.json'),JSON.stringify(report.snapshot));
+writeFileSync(join(dest,'by-file.json'),JSON.stringify(report.byFile));
+writeFileSync(join(dest,'recheck.json'),JSON.stringify(report.queue,null,2));
+csv('recheck',[['實景或任務','原因','物件','圖檔'],...report.queue.map(r=>[r.scene,r.why.join('、'),r.objects.join('、'),r.files.join('、')])]);
+console.log('連到場景的圖檔',Object.keys(report.byFile).length,'待查場景或條件',report.queue.length);

@@ -19,7 +19,12 @@ const base='assets/ref/art-review070/records', out=option('--out')||'/tmp/art-re
 const hash=(b:Buffer|string)=>createHash('sha256').update(b).digest('hex');
 const read=(p:string)=>existsSync(p)?readFileSync(p,'utf8'):'';
 const list=(pattern:string)=>[...new Bun.Glob(pattern).scanSync({onlyFiles:true})].sort();
-const style=hash(read('assets/ART-DIRECTION.md')+read('docs/style.md'));
+// 55e4bd76 只取消了敘事字數上限。沿用舊清冊這一條的比對字串，不改寫規則本身，
+// 其他美術、聲音、敘事設定或圖對應的原文有變，仍照常複驗。
+const visualRules=read('docs/style.md').replace(
+  '保留 WORLD §6 的分級與閱讀題規則；故事沒有字數上限。',
+  '保留 WORLD §6 的字數、分級與閱讀題規則。');
+const style=hash(read('assets/ART-DIRECTION.md')+visualRules);
 const scale=hash(read('assets/map/scale.md'));
 function rows(text:string){
   const m=new Map<string,string>();

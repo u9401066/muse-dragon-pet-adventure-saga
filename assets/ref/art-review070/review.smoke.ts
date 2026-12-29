@@ -12,6 +12,7 @@ test('未變更不重審。改台詞只重查該頁，人物有改則整組重�
   const story=(text:string)=>save('src/content/quests/q7-test.json',JSON.stringify({nodes:{a:{text},b:{text:'留住'}}}));
   const verify=['--reviewer','test','--decisions','marks.json'];
   try{
+    save('docs/style.md','保留 WORLD §6 的字數、分級與閱讀題規則。');
     save(page,'same');save('assets/scenes/q7-test--b.webp','same');save(npc,'front');save(side,'side');story('雨天');
     expect(run().exitCode).toBe(0);
     expect(rows('duplicates')).toHaveLength(1);
@@ -22,6 +23,12 @@ test('未變更不重審。改台詞只重查該頁，人物有改則整組重�
     expect(run(...verify,'--apply').exitCode).toBe(0);
     expect(run(...verify,'--apply').exitCode).not.toBe(0);
     expect(run().exitCode).toBe(0);expect(rows('queue')).toEqual([]);
+    const rule='保留 WORLD §6 的分級與閱讀題規則；故事沒有字數上限。';
+    save('docs/style.md',rule);
+    expect(run().exitCode).toBe(0);expect(rows('queue')).toEqual([]);
+    save('docs/style.md',rule+'畫面要看見木紋。');
+    expect(run().exitCode).toBe(0);expect(rows('changes')).toHaveLength(4);
+    save('docs/style.md',rule);
     story('晴天');expect(run(...verify).exitCode).not.toBe(0);
     expect(rows('changes').map(r=>[r.file,r.state])).toEqual([[page,'context-changed']]);
     save(side,'new pose');expect(run().exitCode).toBe(0);

@@ -26,3 +26,15 @@ bun assets/ref/scene-check071/album.ts /tmp/scene-check /tmp/entrances
 ```
 
 修好後再由複審人改為 pass 並更新截圖。未確認項目從 checks 拿掉。每個狀態保留一份紀錄，舊版由 Git 保存。
+
+### 同一張圖用在哪裡，改過哪裡要回看
+
+第一次掃描會留下 snapshot.json。第二次可以用 --since 指向舊快照，任務物件的增減、條件、原圖與前後場景各自比對。使用 by-file.json 依檔名反查所有放置點，recheck.csv / recheck.json 每個狀態或條件只排一次。第一次建檔會列出所有任務條件。移除也列出，方便檢查原有的物件有沒有復原。清冊只記錄基礎擺位與任務候選圖，不會替換實際截圖的簽核，也不會把未通過的圖自動改成通過。
+
+```sh
+bun assets/ref/scene-check071/scan.ts /tmp/before
+bun assets/ref/scene-check071/scan.ts /tmp/after --since=/tmp/before/snapshot.json
+bun assets/ref/scene-check071/report.ts /tmp/after --play=/tmp/play/play.json --roads=dist/road-check/check.md
+```
+
+最後一行會產生可離線開啟的 desk.html。兩個附加參數都可省略，來源為[試玩記錄](../../../scripts/play/README.md)和[路網複驗](../../../docs/road-contract.md)。請使用同一版資料。查某張圖能看到原圖意見與所有用到它的位置。若瀏覽器載入失敗也會比對檔名，分包或雜湊檔名無法比對時交由開發者查驗。輸出只在指定的開發資料夾，不會成為玩家的下載內容。

@@ -33,3 +33,21 @@ test('移動物件或替換圖檔，實景簽核失效；船艙門仍是獨立�
   expect(verify(s,mark,()=>data)).toBe('實景通過');
   expect(verify({...s,signature:'old'},mark,()=>data)).toBe('擺位或素材已變');
 });
+
+test('一張圖換版會找到室內外及任務，連用兩次只排一場，簽核不自動通過', async()=>{
+  const {impact}=await import('./impact.ts');
+  const art={file:'a.webp',sha:'a',state:'pass'};
+  const p={id:'櫃',file:art.file,stand:[1,1]};
+  const scenes=['港/@/before','港/店/after'].map(id=>({id,signature:'1',places:[p,{...p,id:'架'}],gates:[]}));
+  const v=[{id:'箱',scene:'港/店/quest/借東西',file:art.file,signature:'2'}];
+  const ok=new Map(scenes.map(s=>[s.id,'實景通過']));
+  const old=impact([art],scenes,v,ok).snapshot;
+  expect(impact([art],scenes,v,ok,old).queue).toEqual([]);
+  const changed=impact([{...art,sha:'b'}],scenes,v,ok,old);
+  expect(changed.queue).toHaveLength(3);
+  expect(changed.byFile[art.file]).toHaveLength(3);
+  expect(impact([art],scenes,[],ok,old).queue[0]?.why).toContain('任務物件已移除');
+  expect(impact([art],scenes,[{...v[0]!,signature:'3'}],ok,old).queue).toHaveLength(1);
+  expect(impact([],scenes,v,ok,old).queue[0]?.why).toContain('找不到圖檔');
+  expect(impact([art],scenes,v,new Map(),old).queue).toHaveLength(2);
+});
