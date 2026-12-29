@@ -19,9 +19,13 @@ fs.mkdirSync(folder,{recursive:true});
     fs.writeFileSync(folder+'/'+name+'.jpg',Buffer.from(pic,'base64'));
   };
   if(photos){
-    const list=photos==='fields' ? await p.evaluate(()=>window.result().fields.map(field=>({field,h:536}))) : JSON.parse(fs.readFileSync(photos,'utf8'));
-    for(const [i,v] of list.entries())await capture(v,photos==='fields'?v.field:i);
-    if(photos==='fields')console.log('確認觀察位置與景物',list.length);
+    const fields=photos==='fields'||photos==='walks';
+    const list=fields ? await p.evaluate(k=>window.result()[k].map(field=>({field,h:536})),photos) : JSON.parse(fs.readFileSync(photos,'utf8'));
+    if(fields&&!list.length)throw Error('地圖上沒有觀察點');
+    for(const [i,v] of list.entries()) {
+      try {await capture(v,fields?v.field:i)}catch(e){console.error(e);err.push(String(e))}
+    }
+    if(fields)console.log('觀察位置與景物',list.length,'錯誤',err.length);
   }else {
     const size=await p.evaluate(()=>window.result().tiles);
     for(let i=0;i<size;i+=24){

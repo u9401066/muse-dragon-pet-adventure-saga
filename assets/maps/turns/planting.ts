@@ -12,6 +12,14 @@ export function crowds(a: Growth, b: Growth) {
   return ((a.x-b.x)/width)**2 + ((a.y-b.y)/height)**2 < 1;
 }
 
+export function crowdedBy(a: Growth, b: Growth) {
+  if (crowds(a,b)) return true;
+  // 低草與高物件在不同深度，為地形投影的相對落差多留一小圈。
+  if (lowPlant(a.key) && !lowPlant(b.key))
+    return Math.abs(a.x-b.x)<(a.w+b.w)*.44 && Math.abs(a.y-b.y)<Math.min(halo,(a.h+b.h)*.41 + 12);
+  return false;
+}
+
 export function spaced(all: Growth[], x: number, y: number, size: number) {
   const rank = all.map(a => (lowPlant(a.key) ? -1 : a.key === 'lily' ? 0 : a.h < 45 ? 2 : 1) +
     sample(Math.round(16*a.x), Math.round(16*a.y), 703));
@@ -21,11 +29,7 @@ export function spaced(all: Growth[], x: number, y: number, size: number) {
       if (i === j || Math.abs(a.x-b.x) >= halo || Math.abs(a.y-b.y) >= halo) return false;
       const priority = rank[j]! - rank[i]! || a.x - b.x || a.y - b.y || j - i;
       if (priority <= 0) return false;
-      if (crowds(a,b)) return true;
-      // 低草與高物件在不同深度，為地形投影的相對落差多留一小圈。
-      if (lowPlant(a.key) && !lowPlant(b.key))
-        return Math.abs(a.x-b.x)<(a.w+b.w)*.44 && Math.abs(a.y-b.y)<Math.min(halo,(a.h+b.h)*.41 + 12);
-      return false;
+      return crowdedBy(a,b);
     });
   });
 }

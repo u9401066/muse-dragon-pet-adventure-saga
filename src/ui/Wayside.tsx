@@ -1,3 +1,4 @@
+import { RoadProfile } from './nature/RoadProfile.tsx';
 import { fieldNote, topics, type Note } from './nature/field-notes.ts';
 /** 大道旁的觀察牌：走近讀一兩句，再翻手札小註；看過的收在手札「沿路看見的」 */
 import { useState } from 'react';
@@ -52,6 +53,7 @@ function FieldText({entry,open,reading=false}:{entry:Note;open:boolean;reading?:
     {reading && entry.group==='field-relic-track' && <Footsteps/>}
     {reading && entry.study && <p>{entry.study.prompt}</p>}
     {open && <p className="sample">{entry.note}</p>}
+    {open && entry.profile && <RoadProfile line={entry.profile}/>}
     {open && entry.remark && <Remark of={entry.remark}/>}
   </>;
 }

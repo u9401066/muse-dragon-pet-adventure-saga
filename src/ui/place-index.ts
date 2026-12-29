@@ -1,4 +1,4 @@
-import { sitesOf, relicsOf } from '../../assets/map/road051/observations.ts';
+import { sitesOf, relicsOf, walkOf } from '../../assets/map/road051/observations.ts';
 import { traces } from './world/old-shores.ts';
 import { giants } from './world/exploration.ts';
 import { fieldId, fieldNote } from './nature/field-notes.ts';
@@ -111,6 +111,11 @@ export function placeIndex(progress:SaveData['progress'], shown:readonly string[
   for(const flag of flags)if(flag.startsWith(lookedAt('field-verge-')) || flag.startsWith(lookedAt('field-relic-'))){
     const page=fieldNote(r,flag.slice(lookedAt('').length));
     if(page)fields.set(page.group,page);
+  }
+  for(const {at,mark,id,key} of walkOf(r).stops){
+    if(!seen(id)||!visible(at)||!visible(mark))continue;
+    const page=fieldNote(r,id);
+    if(page)add({kind:'自然觀察',id,at,name:page.name,image:roadFile(key),note:page.note,keyword:'路上的故事 地形 '+page.profile?.from+' '+page.profile?.to});
   }
   for(const site of sitesOf(r)){
     if(!visible(site.at) || !visible(site.mark))continue;
