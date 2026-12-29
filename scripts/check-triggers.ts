@@ -4,6 +4,7 @@ import { checkPlacements } from './check-placements.ts';
 import { bridgeFlags, flagOf, towns } from '../src/content/crossings.ts';
 import { fieldIds as fieldTalks } from '../src/content/field-talks.ts';
 import { spans } from '../src/engine/bridges.ts';
+import { Boarding, seaStops } from '../src/engine/ferry.ts';
 import { knownTalk } from '../src/engine/overheard.ts';
 import { WorldEvents } from '../src/engine/world-events.ts';
 import { overheard } from '../src/ui/content.ts';
@@ -15,8 +16,39 @@ import { lookedAt, realm, roadPages, roadTraces } from '../src/ui/realm.ts';
 import { cultivatedSites, farmAt, farmReading } from '../src/ui/world/hinterland.ts';
 import { seasons } from '../assets/map/daylight/calendar.ts';
 
+/** 沿用地圖真正的碼頭，固定先後順序，重送上一趟的回覆。 */
+function checkBoarding(query: string | undefined, errors: string[], detail: string[]) {
+  const r = realm(), piers = seaStops(r);
+  if (!piers.length) errors.push('沒有可驗證的碼頭');
+  for (const pier of piers) {
+    const world = new WorldEvents(), trip = new Boarding();
+    const x = pier.x / SCALE, y = pier.y / SCALE;
+    const step = () => r.step(x, y, .04 * Math.cos(pier.angle), .04 * Math.sin(pier.angle));
+    const next = () => trip.step(r, x, y, step(), true);
+    const line = 'race:ferry　往' + pier.destination + '　';
+    world.sync('kingdom', '自由走動');
+    const one = next(), page = {};
+    if (!one || !world.offer(one, page) || world.offer(one, page) || world.road() || world.meet('a') !== 'leave') {
+      errors.push(line + '同一步開了兩頁，或沒有邀請'); continue;
+    }
+    world.sync('kingdom', '已有畫面');
+    if (!world.answer(one, false)) errors.push(line + '重送後無法選擇留在岸上');
+    world.display(null);
+    world.sync('kingdom', '自由走動');
+    trip.step(r, x, y, { x, y }, false);
+    const two = next();
+    if (!two || !world.offer(two, {}) || world.answer(one, true) || one.choose(true) || !world.answer(two, true) || two.choose(true))
+      errors.push(line + '上一趟回覆干擾這次搭船，或接受了重複回覆');
+    const boat = { x, y };
+    trip.step(r, x, y, boat, false);
+    if (r.isLand(boat.x, boat.y)) errors.push(line + '選擇搭船後仍在岸上');
+    if (query === 'race:ferry') detail.push(line + '邀請重送 → 留在岸上 → 再次邀請 → 舊回覆 → 確認開船');
+  }
+}
+
 export function checkTriggers(query?: string) {
   const r = realm(), errors: string[] = [], detail: string[] = [];
+  checkBoarding(query, errors, detail);
   const placement = checkPlacements(r, query);
   errors.push(...placement.errors); detail.push(...placement.detail);
   const ids = fieldIds(), known = new Set(ids), old = oldFarmIds(), farms = cultivatedSites(r);

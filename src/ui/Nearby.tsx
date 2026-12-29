@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { roadTrigger, type RoadTrigger } from './nature/observations.ts';
 import { departure } from '../engine/quest.ts';
 import { gentleName, gentleText } from '../../assets/gentle/display.ts';
@@ -56,6 +57,7 @@ function InTown({ play, near, save }: { play: Play; near: Near; save: SaveData }
   // 故事先說完，才輪到幫忙；自己按了才開始
   const chore = !script && settledIn(zone, save.progress) ? choreAt(folkAt(zone.id), near.id, save.progress) : undefined;
   const touch = () => {
+    if (!play.events.available) return;
     if (near.kind === 'gate') {
       const next = near.to === 'zone' ? zoneById(near.zone!) : null;
       if (next && (next.ward || zone.ward)) return trip.enter(next, arrival(next, zone.id));
@@ -91,7 +93,7 @@ function InTown({ play, near, save }: { play: Play; near: Near; save: SaveData }
     if (!shut && !chore) world!.zoneScene.looked(near.id);
     if (!shut && (near.talk || near.left)) show({ kind: 'talk', o: near, line: 0, hello: near.kind === 'npc' ? helloFrom(zone, near.id, save.progress) : undefined });
   };
-  return <>{chore && <Act up onClick={() => show({ kind: 'chore', on: near.id })}>{chore.name}</Act>}
+  return <>{chore && <Act up onClick={() => { if (play.events.available) show({ kind: 'chore', on: near.id }); }}>{chore.name}</Act>}
     <Act story={story} onClick={touch}>{nameOf(near, zone, save)}</Act></>;
 }
 
@@ -103,42 +105,65 @@ function Roadside({ offer, show }: { offer: Exclude<RoadTrigger, null | { kind: 
     {t.kind === 'npc' ? `和${t.name}說話` : `看看${t.name}`}</Act>;
 }
 
+/** 小站和岔路共用同一趟載入。離開原處或另開一頁時，同時撤下重試和還沒到的回覆。 */
+function readRoad(play: Play, region: string, id: string, reread = false) {
+  const signal = play.events.road(), { book } = play.shelf, owner = book.current;
+  if (!signal || !owner) return;
+  play.notice.ready(() => needPacks(roadPacks(region)), () => {
+    if (owner !== book.current) return;
+    const page = reread ? { kind: 'again', script: id } as const : play.story.resume(id);
+    if (!page) return;
+    play.trip.mark();
+    play.show(page);
+  }, undefined, signal);
+}
+
 /** 小站：有故事先聽故事，沒有就蓋木章、休息 */
 function AtCamp({ play, camp, save }: { play: Play; camp: (typeof stations)[number]; save: SaveData }) {
-  const { shelf: { act, book }, notice: { tell, ready }, trip, story: { heard, resume }, show } = play;
+  const { shelf: { act, book }, notice: { tell }, trip, story: { heard } } = play;
+  const resting = useRef<AbortSignal | null>(null);
   const tale = heard !== camp.name ? nextTale(talesAt(camp.id), save.progress) : null;
-  if (tale) return <Act onClick={() => ready(() => needPacks(roadPacks(camp.region)), () => { trip.mark(); show(resume(tale.id)); })}>
+  if (tale) return <Act onClick={() => readRoad(play, camp.region, tale.id)}>
     {save.progress.story[tale.id]?.at ? '接著往下看' : '過去看看'}</Act>;
   const got = save.progress.flags.includes(stampOf(camp.id));
   const rest = () => {
+    if (!book.current || resting.current && !resting.current.aborted) return;
+    const signal = play.events.road();
+    if (!signal) return;
+    resting.current = signal;
     const all = stations.filter((s) => s.region === camp.region);
-    trip.mark(); if (!got) act({ type: 'flag', flag: stampOf(camp.id) }); act({ type: 'tick' }); void book.current!.saveNow();
+    trip.mark(); if (!got) act({ type: 'flag', flag: stampOf(camp.id) }); act({ type: 'tick' });
+    const owner = book.current;
+    void owner.saveNow().then(ok => {
+      if (resting.current === signal) resting.current = null;
+      if (!signal.aborted && owner === book.current && got && ok) tell(`在${camp.name}休息了一下，進度存好了`);
+    });
     const count = all.filter((s) => book.current!.save.progress.flags.includes(stampOf(s.id))).length;
-    tell(got ? `在${camp.name}休息了一下，進度存好了` : `手札上多了${camp.name}的木章。這一帶已經收了 ${count} 枚，一共 ${all.length} 枚`);
+    if (!got) tell(`手札上多了${camp.name}的木章。這一帶已經收了 ${count} 枚，一共 ${all.length} 枚`);
   };
   return <Act onClick={rest}>{got ? '休息一下' : '蓋木章'}</Act>;
 }
 
 function OnRoad({ play, save, offer }: { play: Play; save: SaveData; offer: RoadTrigger }) {
-  const { notice: { ready }, walk, trip, battle, story: { resume }, show } = play, { guiding, place, beside, chasing, friend } = walk;
+  const { walk, trip, battle } = play, { guiding, place, beside, chasing, friend } = walk;
+  const show: Play['show'] = page => { if (play.events.available) play.show(page); };
   const camp = place && stations.find((s) => s.name === place.name), here = zoneNamed(place?.name);
   // 沿路走時也能主動停下來看。經過城門與小站時，入口優先。
   const readable = offer && offer.kind !== 'hidden';
   const tale = !readable && !place && !guiding && beside ? taleAt(beside) : undefined, told = tale && save.progress.story[tale.id];
   // 旅伴不在身邊的時候，還沒讀完的路邊故事先不開口
   const hush = !told?.ending && apart(save.progress);
-  const reread = () => { trip.mark(); show(told?.ending ? { kind: 'again', script: tale!.id } : resume(tale!.id)); };
   return <>
-    {friend && !chasing && <Act up onClick={() => { trip.mark(); battle.befriend(friend); }}>和{gentleName(friend, foeById(friend).friend)}練習</Act>}
+    {friend && !chasing && <Act up onClick={() => { if (play.events.available) { trip.mark(); battle.befriend(friend); } }}>和{gentleName(friend, foeById(friend).friend)}練習</Act>}
     {readable && <Roadside offer={offer} show={show} />}
     {camp && <AtCamp play={play} camp={camp} save={save} />}
     {place && !camp && (here
       ? closedTo(here, save.progress)
         ? <Act onClick={() => show({ kind: 'closed', zone: here })}>看看路口的木牌</Act>
-        : <Act onClick={() => trip.enter(here)}>走進{place.name}</Act>
+        : <Act onClick={() => { if (play.events.available) trip.enter(here); }}>走進{place.name}</Act>
       : <Act onClick={() => show({ kind: 'survey', place: place.name, picked: [], q: surveyQuestion(kingdom, home, place, save.player.grade, Math.random) })}>
           {save.progress.surveyed.includes(place.name) ? '再量一次' : `測繪${place.name}`}</Act>)}
-    {tale && !hush && <Act onClick={() => ready(() => needPacks(roadPacks(kingdom.regions[beside!.region]!.id)), reread)}>
+    {tale && !hush && <Act onClick={() => readRoad(play, kingdom.regions[beside!.region]!.id, tale.id, !!told?.ending)}>
       {told?.ending ? '再讀一次' : told?.at ? '接著往下看' : '過去看看'}</Act>}
   </>;
 }

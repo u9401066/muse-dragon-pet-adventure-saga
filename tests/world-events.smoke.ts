@@ -137,3 +137,25 @@ test('失敗的換場可以重試，同一趟只抵達一次', async () => {
     expect([runs, arrived, notice.wait, notice.pending()]).toEqual([2, 1, null, false]);
   });
 });
+
+test('同一本手札闔上再翻，前次晚到的內容不會蓋回來，回封面也會撤銷', async () => {
+  let notice!: Notice;
+  function Probe() { notice = useNotice(); return null; }
+  await onPage(createElement(Probe), async (_, step) => {
+    const events = new WorldEvents(notice.pending), journal = {}, seen: string[] = [];
+    events.sync('zone', '自由走動');
+    events.display(journal);
+    const old = events.signal, request = Promise.withResolvers<void>();
+    await step(() => notice.ready(() => request.promise, () => seen.push('舊故事'), undefined, old));
+    await step(() => { events.display(null); events.display(journal); });
+    expect(old.aborted).toBe(true);
+    expect(notice.pending()).toBe(false);
+    await step(() => notice.ready(async () => {}, () => seen.push('新故事'), undefined, events.signal));
+    await step(() => request.resolve());
+    expect(seen).toEqual(['新故事']);
+    const open = events.signal;
+    events.sync('title', '封面');
+    expect(open.aborted).toBe(true);
+    expect(events.current(journal)).toBe(false);
+  });
+});

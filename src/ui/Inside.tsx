@@ -45,11 +45,12 @@ function Overlays({ play, save }: { play: Play; save: SaveData }) {
       <h2>橋頭的空石牌</h2>
       <p>守橋人指著石牌。「從前過橋的人，都會念一遍橋名。你看，連最後一個字也淡了。」</p>
       <p className="soft">替這座橋喚回名字，往後就能自由通行。</p>
-      <div className="row"><button type="button" data-back className="quiet" onClick={close}>先回岸上</button>
-        <button type="button" className="go" onClick={() => battle.fight({ bridge:o.bridge, foe:'bridge-colossus', object:null, next:null, script:null })}>替橋喚名</button></div>
+      <div className="row"><button type="button" data-back className="quiet" onClick={() => { if (play.events.current(o)) close(); }}>先回岸上</button>
+        <button type="button" className="go" onClick={() => { if (play.events.current(o)) battle.fight({ bridge:o.bridge, foe:'bridge-colossus', object:null, next:null, script:null }); }}>替橋喚名</button></div>
     </section>;
-    case 'wayside': return <Lookout key={o.id} id={o.id} flags={save.progress.flags} onSkip={close} onClose={(record = o.id) => {
-      const flag = newMark(record, book.current?.save.progress.flags ?? save.progress.flags);
+    case 'wayside': return <Lookout key={o.id} id={o.id} flags={save.progress.flags} onSkip={() => { if (play.events.current(o)) close(); }} onClose={(record = o.id) => {
+      if (!play.events.current(o) || !book.current) return;
+      const flag = newMark(record, book.current.save.progress.flags);
       if (flag) act({ type: 'flag', flag });
       close();
     }} />;
@@ -61,8 +62,8 @@ function Overlays({ play, save }: { play: Play; save: SaveData }) {
       act={(a) => { const r = act(a); if (a.type === 'haggle') cheer(r.gains); return r; }} />;
     case 'forge': return <Forge save={save} act={act} onClose={close} />;
     case 'ferry': {
-      const { destination, guided, choose } = o.offer;
-      const answer = (board: boolean) => { choose(board); close(); };
+      const { destination, guided } = o.offer;
+      const answer = (board: boolean) => { if (play.events.answer(o.offer, board)) close(); };
       return <section className="sheet low" role="dialog" aria-labelledby="ferry-heading">
         <h2 id="ferry-heading">三燈灣航線</h2>
         <p>要搭船往{destination}嗎？{guided ? '船會沿著航線前進，推動搖桿就能自己掌舵。' : '上船後，推動搖桿就能掌舵。'}</p>

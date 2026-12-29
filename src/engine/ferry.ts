@@ -47,12 +47,13 @@ type Position = { x: number; y: number };
 export interface Passage {
   destination: string;
   guided: boolean;
-  choose: (board: boolean) => void;
+  /** 只有當次邀請的第一個回覆能開船或恢復帶路。 */
+  choose: (board: boolean) => boolean;
 }
 
 /** 只攔離岸的那一步。海上讀檔、靠岸或沿岸走都不用問。 */
 export class Boarding {
-  private waiting = false;
+  private waiting: Position | null = null;
   private warned = false;
 
   constructor(private readonly hint?: (text:string)=>void) {}
@@ -92,12 +93,13 @@ export class Boarding {
       }
     }
     const destination = target?.name ?? (goal && landing(realm, path)) ?? (island ? '三燈灣主航線' : pier.destination);
-    this.waiting = true;
+    this.waiting = crossing;
     return { destination, guided: !!goal, choose: board => {
-      if (!this.waiting) return;
-      this.waiting = false;
+      if (this.waiting !== crossing) return false;
+      this.waiting = null;
       this.declined = !board;
       if (board) this.launch = crossing;
+      return true;
     } };
   }
 }

@@ -268,17 +268,17 @@ export class World {
   /** 走長路時地圖收起來；長路有自己的畫布（src/ui/road/） */
   rest(): void { this.strike(); this.veil.lift(); this.battleImages.cancel(); this.zoneScene.forget(); this.kingdomScene.forget(); this.place = null; this.towns.plan([]); this.releasePrevious(); }
   /** 戰鬥時地圖只是睡著，結束後回到原地 */
-  async battle(data: Rest<BattleInit>): Promise<boolean> {
+  async battle(data: Rest<BattleInit>, live = () => true): Promise<boolean> {
     const ready = await this.battleImages.prepare(data, {
       exists: (key) => this.game.textures.exists(key), remove: (key) => this.game.textures.remove(key), addImage: (key, img) => mount(this.game.textures, key, img),
     }, loadSheet, !this.game.scene.isActive('battle'));
-    if (!ready) return false;
+    if (!ready || !live()) return false;
     this.veil.lift();
     // 正式圖一張都沒到，才需要墨線圖；安心顯示另有替身
     if (!gentle() && !this.game.textures.exists(`art-${foeSkin(data.foe.id, data.scene)}-blank`)) {
       const { turn } = this.battleImages;
       await this.inks([data.foe.id]);
-      if (turn !== this.battleImages.turn) return false;
+      if (turn !== this.battleImages.turn || !live()) return false;
     }
     this.stir();
     // 從頭再打時地圖已經睡著了

@@ -89,7 +89,8 @@ export function look(play: Play | null): Line[] {
         if (where === 'kingdom') out.push(['遇敵條件', walk.wild.current?.inspect() ?? '尚未備妥']);
       }
       const trigger = roadTrigger(walk, shelf.save);
-      if (trigger) out.push(['路旁觸發', trigger.id + '　' + trigger.reason + (trigger.kind === 'hidden' ? '（不提示）' : '（可互動）')]);
+      if (trigger) out.push(['路旁觸發', trigger.id + '　' + trigger.reason +
+        (trigger.kind === 'hidden' ? '（不提示）' : events && !events.available ? '（' + events.state + '，暫不提示）' : '（可互動）')]);
       if (where === 'zone' && walk.near && !o) {
         const scripts = momentsOf(quests, zone, shelf.save.progress, zones).filter(m => m.object === walk.near!.id);
         out.push(['劇情觸發', walk.guiding ? '帶路中，暫不提示' : scripts.length ? scripts.map(m => at(m.script)).join(' → ') : '這個物件目前沒有待演的劇情']);

@@ -3,6 +3,7 @@ import { flagOf, type Crossing } from '../content/crossings.ts';
 import type { SaveData } from '../save/types.ts';
 import { absent } from './company.ts';
 import { fought } from './first.ts';
+import type { Passage } from './ferry.ts';
 
 type Where = 'title' | 'zone' | 'kingdom';
 export function priority(where: Where, covered: boolean, waiting: boolean, unread: boolean, turn: boolean) {
@@ -43,13 +44,50 @@ export class WorldEvents {
   private claimed: 'bridge' | 'meet' | 'ferry' | null = null;
   private turn: ReturnType<typeof priority> = '封面';
   private where: Where = 'title';
+  private page: object | null = null;
+  private lifetime: AbortController | null = null;
+  /** 手札、查閱、備戰等只對原來那一頁有效。即使闔上又開同一頁，也會拿到新的一次。 */
+  get signal() { return (this.lifetime ??= new AbortController()).signal; }
+  private reading: AbortController | null = null;
+  private readonly offers = new WeakSet<Passage>();
+  private boarding: Passage | null = null;
+  constructor(private readonly pending = () => false) {}
   last = '';
-  get state() { return this.turn; }
+  get state() {
+    if (this.where === 'title') return '封面';
+    if (this.page) return '已有畫面';
+    return this.pending() ? '等候載入' : this.turn;
+  }
+  get waiting() { return this.pending(); }
+  get available() { return this.state === '自由走動' && !this.claimed; }
+  /** 送出換頁時就讓舊頁失效，不等畫面重繪。離開尚未作答的渡口視為留在岸上。 */
+  display(page: object | null) {
+    const previous = this.lifetime;
+    this.lifetime = null;
+    this.page = page;
+    previous?.abort();
+    this.moved();
+    if (this.boarding) this.answer(this.boarding, false);
+  }
+  current(page: object) { return this.page === page; }
+  /** 走離路口，或載入途中開過別頁又闔上，這次的回覆就過期。 */
+  moved() {
+    this.reading?.abort();
+    this.reading = null;
+  }
+  road() {
+    if (this.where !== 'kingdom' || !this.available) return;
+    this.moved();
+    this.reading = new AbortController();
+    return this.reading.signal;
+  }
   sync(where: Where, turn: ReturnType<typeof priority>) {
-    if (where === 'title' || where !== this.where) this.last = '';
+    if (where === 'title' || where !== this.where) { this.last = ''; this.moved(); }
+    if (where === 'title' && this.where !== 'title') this.display(null);
     this.where = where;
     this.turn = turn;
-    this.claimed = null;
+    // 已開打時的重送不能讓野外那一隻先行離開。
+    if (this.claimed !== 'meet' || turn !== '已有畫面' || where !== 'kingdom') this.claimed = null;
   }
   bridge(b: Crossing, save: SaveData) {
     const state = bridgeState(b, save);
@@ -58,20 +96,34 @@ export class WorldEvents {
       this.last = flagOf(b) + '　' + state;
       return 'pass';
     }
-    if (this.turn !== '自由走動' || this.claimed) return 'hold';
+    if (!this.available) return 'hold';
     this.claimed = 'bridge';
     this.last = flagOf(b) + '　' + state;
     return 'ask';
   }
   ferry(destination: string) {
-    if (this.where !== 'kingdom' || this.turn !== '自由走動' || this.claimed) return false;
+    if (this.where !== 'kingdom' || !this.available) return false;
     this.claimed = 'ferry';
     this.last = '搭船前往' + destination;
     return true;
   }
+  /** 同一個邀請重送時，不能替仍在考慮的玩家拒絕。 */
+  offer(offer: Passage, page: object) {
+    if (this.offers.has(offer)) return false;
+    this.offers.add(offer);
+    if (!this.ferry(offer.destination)) { offer.choose(false); return false; }
+    this.display(page);
+    this.boarding = offer;
+    return true;
+  }
+  answer(offer: Passage, board: boolean) {
+    if (this.boarding !== offer) return false;
+    this.boarding = null;
+    return offer.choose(board);
+  }
   meet(id: string) {
     if (this.claimed === 'meet') return 'duplicate';
-    if (this.where !== 'kingdom' || this.turn !== '自由走動' || this.claimed) return 'leave';
+    if (this.where !== 'kingdom' || !this.available) return 'leave';
     this.claimed = 'meet';
     this.last = '遇敵　' + id;
     return 'fight';

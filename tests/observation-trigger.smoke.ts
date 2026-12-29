@@ -2,6 +2,9 @@ import { expect, test } from 'bun:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { checkTriggers } from '../scripts/check-triggers.ts';
+import { WorldEvents } from '../src/engine/world-events.ts';
+import { sites } from '../src/content/crossings.ts';
+import { useNotice } from '../src/ui/useNotice.ts';
 import { defaultSave } from '../src/save/types.ts';
 import { apply } from '../src/save/actions.ts';
 import { content } from '../src/ui/content.ts';
@@ -19,6 +22,64 @@ const play = { walk, notice: {}, story: {}, trip: {} } as unknown as Play;
 
 test('路旁觀察逐筆試初訪、完成、舊田塊、分支，牌子和路人仍能再看', () => {
   expect(checkTriggers(winter).errors).toEqual([]);
+});
+
+test('兩岸各重演一次舊回覆晚到，確認新航程仍能選擇搭船', () => {
+  const result = checkTriggers('race:ferry');
+  expect(result.errors).toEqual([]);
+  expect(result.detail).toHaveLength(2);
+  expect(result.detail.join()).toContain('晚鐘號');
+  expect(result.detail.join()).toContain('回頭礁');
+});
+
+test('小站連按只備一份，換頁、離站後晚到的故事不搶畫面，回來仍能讀', async () => {
+  const save = defaultSave(), bridge = sites[0]![2];
+  save.progress.restored.push('stone-ox');
+  const loads: ReturnType<typeof Promise.withResolvers<void>>[] = [], opened: string[] = [];
+  let events!: WorldEvents;
+  function Stop() {
+    const notice = useNotice();
+    if (!events) {
+      events = new WorldEvents(notice.pending);
+      events.sync('kingdom', '自由走動');
+    }
+    const at = {
+      events, walk: { ...walk, place: { name: '千階田' } }, shelf: { book: { current: { save } } },
+      trip: { mark() {} }, story: { resume: (id: string) => ({ kind: 'story', script: id }) },
+      notice: { ready: (_: unknown, then: () => void, abandon: undefined, signal: AbortSignal) => {
+        const job = Promise.withResolvers<void>();
+        loads.push(job);
+        notice.ready(() => job.promise, then, abandon, signal);
+      } },
+      show: (page: { script: string }) => { opened.push(page.script); events.display(page); },
+    } as unknown as Play;
+    return createElement(Nearby, { play: at, save });
+  }
+  await onPage(createElement(Stop), async (doc, step) => {
+    const press = () => doc.querySelector<HTMLButtonElement>('.act')!.click();
+    await step(() => { press(); press(); });
+    expect(loads).toHaveLength(1);
+    expect(events.state).toBe('等候載入');
+    expect(events.meet('a')).toBe('leave');
+    expect(events.bridge(bridge, save)).toBe('hold');
+    expect(events.ferry('晚鐘號')).toBeFalse();
+    const panel = {};
+    await step(() => { events.display(panel); loads[0]!.resolve(); });
+    expect(events.current(panel)).toBeTrue();
+    await step(() => { events.display(null); press(); });
+    await step(() => { events.moved(); loads[1]!.resolve(); });
+    expect(opened).toEqual([]);
+    await step(() => { press(); loads[2]!.resolve(); });
+    expect(opened).toEqual(['s3-sweating-wall']);
+    expect(events.meet('a')).toBe('leave');
+    events.display(null);
+    expect(events.meet('a')).toBe('fight');
+    events.display({ kind: 'meet' });
+    events.sync('kingdom', '已有畫面');
+    expect(events.meet('a')).toBe('duplicate');
+    events.sync('title', '封面');
+    expect(events.last).toBe('');
+  });
 });
 
 test('長明城南邊的麥田，先走不算數。記進手札後原地、換田和讀檔都不重複，旅伴能接著說話', async () => {
