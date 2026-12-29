@@ -13,8 +13,84 @@ let sure: Promise<boolean> = Promise.resolve(false);
 /** 解好、還沒搬進顯示卡的點陣圖。跟著原圖一起回收 */
 const waiting = new WeakMap<HTMLImageElement, ImageBitmap>();
 
-/** 只把圖檔抓到瀏覽器裡，不解開。和下面真的要用時走同一條路，才拿得到同一份 */
-export const keepFile = async (url: string): Promise<void> => { const src = await urlOf(url); if (!/^(data|blob):/.test(src)) await steady(src, { priority: 'low' }); };
+/** 讀完同一包再換下一包，小快取才不會反覆擠掉還要讀的圖。
+ * 只改進佇列的順序。普通網址與單檔版都照舊，組內也保留第一張出現的順序。 */
+export function townOrder(items: string[], source: (item: string) => string): string[] {
+  if (!items.some(item => source(item).startsWith('pack:'))) return items;
+  const batches = new Map<string, string[]>();
+  for (const item of items) {
+    const url = source(item);
+    const key = url.startsWith('pack:') ? url.slice(0, url.indexOf('/')) : url;
+    const group = batches.get(key);
+    if (group) group.push(item);
+    else batches.set(key, [item]);
+  }
+  return [...batches.values()].flat();
+}
+
+function townLimit(): number {
+  const memory = typeof navigator === 'undefined' ? undefined : (navigator as { deviceMemory?: number }).deviceMemory;
+  return ((memory ?? 0) > 4 ? 8 : 4) * 1024 * 1024;
+}
+
+/** 開場先抓長明城，進城時就把檔案交出去。只留壓縮檔，不在動畫中途解圖。
+ * 手機沒有回報容量時也用小額度。放不下的圖照常交給瀏覽器快取。 */
+export class TownFiles {
+  private readonly held = new Map<string, Blob>();
+  private readonly loading = new Map<string, { job: Promise<Blob>; keep: boolean }>();
+  private bytes = 0;
+  constructor(private readonly limit = townLimit()) {}
+
+  /** 先抓到的大屋頂不該擠掉後面的幾十張小圖。額度滿了才找最大的一張換掉。 */
+  private store(src: string, blob: Blob): void {
+    if (blob.size > this.limit) return;
+    if (this.bytes + blob.size > this.limit) {
+      let largest: string | undefined, size = blob.size;
+      for (const [url, file] of this.held) {
+        if (file.size > size) { largest = url; size = file.size; }
+      }
+      if (!largest) return;
+      this.held.delete(largest);
+      this.bytes -= size;
+    }
+    this.held.set(src, blob);
+    this.bytes += blob.size;
+  }
+
+  private read(src: string, keep: boolean): Promise<Blob> {
+    const file = this.held.get(src);
+    if (file) {
+      if (!keep) { this.held.delete(src); this.bytes -= file.size; }
+      return Promise.resolve(file);
+    }
+    const active = this.loading.get(src);
+    if (active) {
+      if (!keep) active.keep = false;
+      return active.job;
+    }
+    const entry = { job: steady(src, keep ? { priority: 'low' } : undefined), keep };
+    this.loading.set(src, entry);
+    entry.job = entry.job.then((blob) => {
+      if (entry.keep) this.store(src, blob);
+      return blob;
+    }).finally(() => this.loading.delete(src));
+    return entry.job;
+  }
+
+  async keep(url: string): Promise<void> {
+    // 圖包由 MediaCache 持有，單檔版已內嵌，都不用再複製。
+    if (url.startsWith('pack:')) await urlOf(url);
+    else if (!/^(data|blob):/.test(url)) await this.read(url, true);
+  }
+  has(src: string): boolean { return this.held.has(src) || this.loading.has(src); }
+  take(src: string): Promise<Blob> { return this.read(src, false); }
+  clear(): void {
+    this.held.clear();
+    this.bytes = 0;
+    // 不打斷還有人在等的下載，過時的圖晚到也不留下。
+    for (const entry of this.loading.values()) entry.keep = false;
+  }
+}
 
 /** 兩種搬法各搬一次，讀回來逐點比。測試圖四個角顏色不同，也有半透明 */
 async function probe(renderer: Phaser.Renderer.WebGL.WebGLRenderer): Promise<boolean> {
@@ -46,16 +122,20 @@ export function ready(game: Phaser.Game): void {
 }
 
 /** 只在確定可用、又是一般網址時才走背景解圖；單檔試玩版的圖已經在手邊，照舊 */
-async function download(from: string): Promise<{ src: string; blob: Blob | null }> {
+async function download(from: string, files?: TownFiles): Promise<{ src: string; blob: Blob | null }> {
   const src = await urlOf(from);
-  return { src, blob: !/^(data|blob):/.test(src) && await sure ? await steady(src) : null };
+  if (/^(data|blob):/.test(src)) return { src, blob: null };
+  // 沒有預抓的圖維持原載入路徑，不用進第二份佇列。
+  if (files?.has(src)) return { src, blob: await files.take(src) };
+  return { src, blob: await sure ? await steady(src) : null };
 }
 const original = async (blob: Blob): Promise<HTMLImageElement> => { const url = URL.createObjectURL(blob); try { return await loadImage(url); } finally { URL.revokeObjectURL(url); } };
 
 /** 直接貼在畫面上的圖。回傳的仍是原圖，之後要拿來畫步伐都和以前一樣。cast：影子要用的小圖有多高 */
-export async function loadSheet(from: string, cast = 0): Promise<HTMLImageElement> {
-  const { src, blob } = await download(from);
+export async function loadSheet(from: string, cast = 0, files?: TownFiles): Promise<HTMLImageElement> {
+  const { src, blob } = await download(from, files);
   if (!blob) return loadImage(src);
+  if (!(await sure)) return original(blob);
   const [img, bitmap, small] = await Promise.all([original(blob), createImageBitmap(blob, FLIPPED).catch(() => null),
     cast ? createImageBitmap(blob, { resizeHeight: cast, resizeQuality: 'medium' }).catch(() => null) : null]);
   // 比例或大小不對的（舊瀏覽器不認得縮小的選項）就不用，影子照舊從原圖畫
@@ -64,9 +144,10 @@ export async function loadSheet(from: string, cast = 0): Promise<HTMLImageElemen
   return img;
 }
 /** 進鎮就要畫到別張畫布上的圖（地面、屋舍的影子）和要裁邊的鎮民：先解開放在畫布裡，用的時候不必再解 */
-export async function loadDrawn(from: string, person = false): Promise<HTMLCanvasElement | HTMLImageElement> {
-  const { src, blob } = await download(from);
+export async function loadDrawn(from: string, person = false, files?: TownFiles): Promise<HTMLCanvasElement | HTMLImageElement> {
+  const { src, blob } = await download(from, files);
   if (!blob) return loadImage(src);
+  if (!(await sure)) return original(blob);
   let bitmap: ImageBitmap | null = null;
   try {
     bitmap = await createImageBitmap(blob);

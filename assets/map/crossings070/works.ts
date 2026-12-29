@@ -1,14 +1,14 @@
 import { selectSites } from '../road051/observations.ts';
 import { landDeck, landing } from './landing.ts';
-import { SCALE, type Realm } from '../../../src/engine/realm.ts';
-import { reaches, type Reach } from '../span080/sheet.ts';
+import { Lines, SCALE, type Realm } from '../../../src/engine/realm.ts';
+import { reaches, gullies, type Reach } from '../span080/sheet.ts';
 import { bridgeKeys } from '../span080/bridge-art/sheet.ts';
 import { forks080, forkKeys080, paintForks080 } from '../span080/forks/sheet.ts';
 import { drawDrain, drainKeys } from './drain.ts';
 import { cutDeck, drawSpan, frame, swale } from './span.ts';
 import { crossingLayers, type CrossingLayer } from './layer.ts';
 
-export const keysFor=(b:Reach)=>b.drain===undefined?bridgeKeys(b):drainKeys(b.drain);
+export const keysFor=(b:Reach)=>b.drain===undefined?bridgeKeys(b):drainKeys(b);
 
 /** 在該次路網建好、開始預載區域前呼叫。roads 包括故事已開放的渡口段，封路只能顯示遺跡。
  * 這裡不決定開路、不碰通行或存檔。船正在行進時 caller 另掛船身，渡頭只保留繩索。 */
@@ -16,12 +16,23 @@ export function installSpans(r:Realm,roads:ReadonlySet<string>,spots:ReadonlySet
   selectSites(r,roads);
   const pier=roads.has('pier-lane');
   const active=reaches.filter(b=>roads.has(b.road));
+  // 兩座相鄰的橋共用一條溪。依溪溝本身的範圍取磚，避免交會處疊色或從橋心裁斷。
+  const visible=new Set(active.filter(b=>b.water==='gully').map(b=>b.gully));
+  const channels=gullies.filter(g=>visible.has(g.id)).map(g=>{
+    const xs=g.path.map(p=>p[0]*SCALE),ys=g.path.map(p=>p[1]*SCALE),pad=g.half*SCALE+36;
+    return {g,line:new Lines([g.path]),left:Math.min(...xs)-pad,right:Math.max(...xs)+pad,top:Math.min(...ys)-pad,bottom:Math.max(...ys)+pad};
+  });
+  const sideExit=spots.has('w3-village-with-two-stories');
   const ids=forks080.filter(s=>spots.has(s.id)&&s.backdrop).map(s=>s.id);
   // 限制樹冠和大型岩石的投影，保留矮草、護岸及前後景。只在建立地磚時篩一次。
   const clearings:{x:number;y:number;w:number;h:number}[]=[];
   for(const b of active) {
-    const w=b.lane+24,h=b.beam+22,c=Math.abs(Math.cos(b.angle)),s=Math.abs(Math.sin(b.angle));
+    const w=(b.lane===63?(options.cartWidth??79):b.lane)+24,h=(b.beam||68)+22,c=Math.abs(Math.cos(b.angle)),s=Math.abs(Math.sin(b.angle));
     clearings.push({x:b.at[0]*SCALE,y:b.at[1]*SCALE-9,w:(h*c+w*s)/2,h:(w*c+h*s)/2+17});
+  }
+  for(const {g} of channels)for(const [x,y] of g.path){
+    const w=g.half*SCALE+6;
+    clearings.push({x:x*SCALE,y:y*SCALE,w,h:w});
   }
   for(const f of forks080)if(spots.has(f.id)){
     const x=f.at[0]*SCALE,y=f.at[1]*SCALE;
@@ -37,7 +48,7 @@ export function installSpans(r:Realm,roads:ReadonlySet<string>,spots:ReadonlySet
     let list=cache.get(k);
     if(!list) {
       list=active.filter(b=>{
-        const pad=b.bend?500:220;
+        const pad=220;
         return Math.abs(b.at[0]*SCALE-x-size/2)<=size/2+pad && Math.abs(b.at[1]*SCALE-y-size/2)<=size/2+pad;
       });
       if(cache.size>=128)cache.clear();
@@ -49,7 +60,10 @@ export function installSpans(r:Realm,roads:ReadonlySet<string>,spots:ReadonlySet
     clearance(X,Y,size) {
       const near=clearings.filter(b=>b.x+b.w>=X-320 && b.x-b.w<=X+size+320 && b.y+b.h>=Y-512 && b.y-b.h<=Y+size+24);
       if(!near.length)return;
-      return p=>p.h<35 || !near.some(b=>Math.abs(p.x-b.x)<p.w*.4+b.w && p.y>=b.y-b.h && p.y-p.h<b.y+b.h);
+      const streams=channels.filter(t=>t.right>=X&&t.left<=X+size&&t.bottom>=Y&&t.top<=Y+size);
+      // 矮草能貼近路肩，根部仍不能長在水中央。
+      return p=>p.h<35 ? !streams.some(t=>t.line.near(p.x/SCALE,p.y/SCALE,t.g.half)) :
+        !near.some(b=>Math.abs(p.x-b.x)<p.w*.4+b.w && p.y>=b.y-b.h && p.y-p.h<b.y+b.h);
     },
     nearby(x,y) {
       const keys=new Set<string>();
@@ -61,7 +75,8 @@ export function installSpans(r:Realm,roads:ReadonlySet<string>,spots:ReadonlySet
       return [...keys];
     },
     water(g,a,x,y,size) {
-      for(const b of tile(x,y,size)) swale(g,b,a);
+      for(const line of channels)if(line.right>=x&&line.left<=x+size&&line.bottom>=y&&line.top<=y+size)
+        swale(g,line.g,a,r);
     },
     mask(g,x,y,size) {
       for(const b of tile(x,y,size)) cutDeck(g,b);
@@ -70,12 +85,12 @@ export function installSpans(r:Realm,roads:ReadonlySet<string>,spots:ReadonlySet
       paintForks080(g,a,x,y,size,ids);
       if(pier)landDeck(g,a,x,y,size);
       for(const b of tile(x,y,size)){
-        if(b.drain===undefined)drawSpan(g,b,a,options.movingFerry?-1:0);
+        if(b.drain===undefined)drawSpan(g,b,a,options.movingFerry?-1:0,sideExit&&b.id==='banyan');
         else {
           g.save();frame(g,b);
           // 目前地磚把車路和大道都畫成 79 px，待三種路面接上再指定 63。
-          const width=b.road==='grey-ferry'?48:b.lane===63?(options.cartWidth??79):b.lane;
-          drawDrain(g,b.drain,a,width,b.width,b.flow-b.angle);
+          const width=b.lane===63?(options.cartWidth??79):b.lane;
+          drawDrain(g,b,a,width);
           g.restore();
         }
       }

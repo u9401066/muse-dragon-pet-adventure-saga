@@ -93,7 +93,9 @@ class Area {
 }
 
 /** 路旁故事的位置：從大路走一小段小路就到 */
-export interface Spot { region: number; fork: number; /** 小路口 */ mouth: Pt; /** 盡頭 */ at: Pt }
+// 新路網可指定主景底部中心相對互動點的世界像素偏移及畫寬。原路網保留自動選址。
+export type PlaceArt = readonly [dx:number, dy:number, width:number];
+export interface Spot { art?:PlaceArt; region: number; fork: number; /** 小路口 */ mouth: Pt; /** 盡頭 */ at: Pt }
 export interface Bridge { at: Pt; angle: number; line: number }
 /** 五個大區的地貌，外加都城一帶的田野 */
 export const BIOMES = ['snow', 'forest', 'wind', 'river', 'coast', 'meadow'] as const;
@@ -144,7 +146,7 @@ export class Realm {
   private homes: readonly { biome: number; at: Pt }[];
 
   /** 大道旁的小站；海上的蓋在自己的小島上 */
-  readonly stations: readonly (Station & { isle: Pt | null })[];
+  readonly stations: readonly (Station & { isle: Pt | null; art?:PlaceArt })[];
 
   constructor(readonly k: Kingdom, shape: Shape, private grid: Terrain, stations: readonly Station[] = [], waterAt?: (r: Realm) => (x: number, y: number) => boolean, routes: readonly Corridor[] = connectors, /** 照資料鋪的路網；沒有就照底圖算 */ readonly laid?: Laid) {
     const center: Pt = [k.center.at[0], k.center.at[1]];

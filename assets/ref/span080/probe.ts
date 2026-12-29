@@ -1,8 +1,7 @@
 /** 在真正的 Ground 地磚上檢查定案路線。只在開發環境注入待 Claude 接入的路線，不修改遊戲存檔。 */
 import { Lines, SCALE as S, type Pt } from '../../../src/engine/realm.ts';
-import { preview } from './preview.ts';
+import { preview, marks082 } from './preview.ts';
 import { Survey, wayside } from '../../../src/ui/world/survey.ts';
-import { travelMarks, roadTraces } from '../../../src/ui/realm.ts';
 import { TILE } from '../../../src/ui/world/land.ts';
 import { LandImages, localArt } from '../../../src/ui/world/district.ts';
 import { roadFile } from '../../../src/ui/road/art.ts';
@@ -10,7 +9,7 @@ import { STATION } from '../../../src/ui/art-list.ts';
 import { reaches } from '../../map/span080/sheet.ts';
 import { keysFor } from '../../map/crossings070/works.ts';
 import { forks080, forkKeys080 } from '../../map/span080/forks/sheet.ts';
-import { roads } from '../../../docs/roads080/routes.json';
+import { roads } from './plan082.ts';
 import boat from '../../maps/life/boat-front.webp';
 import child from '../../map/party/frames/road-3/road-3-front.webp';
 import syl from '../../map/party/frames/sylvie/sylvie-front.webp';
@@ -24,7 +23,7 @@ const r=preview();
 const seen=new Set<string>();
 const land=new LandImages(async k=>{const im=await load(roadFile(k));seen.add(k);return im});
 const plan=new Survey(r,r.faded,land.art,0),ground=plan.ground;
-const fixtures=[...plan.fixtures,...wayside(travelMarks(r,roadTraces,()=>''))];
+const fixtures=[...plan.fixtures,...wayside(marks082(r))];
 const line=[...reaches,...forks080];
 const hull=load(boat);
 const cast=Promise.all([child,syl,pet].map(load));
@@ -41,8 +40,18 @@ async function shoot(id:string) {
   const scene=land.enter(r,b.at);
   await scene.all;
   for(const k of keys)if(!scene.art[k])throw Error('缺 '+k);
-  const z=staging?(staging.road.startsWith('lane-')?.61:.81):1;
-  const centerX=px+(staging?staging.art[0]*.42:0),centerY=py-(staging?(staging.road.startsWith('lane-')?251:79):24);
+  const picture=staging?await load(staging.mouth?roadFile(staging.key):STATION[staging.id]!):undefined;
+  let z=staging?(staging.road.startsWith('lane-')?.61:.81):1;
+  let centerX=px+(staging?staging.art[0]*.42:0),centerY=py-(staging?(staging.road.startsWith('lane-')?251:79):24);
+  // 遠側小站的屋頂和近側角色腳跟必須同時入鏡。
+  if(staging&&picture){
+    const [dx,dy,w]=staging.art;
+    const left=Math.min(-42,dx-w/2),right=Math.max(42,dx+w/2);
+    const top=Math.min(-72,dy-w*picture.height/picture.width),bottom=Math.max(12,dy);
+    z=Math.min(z,350/(right-left),576/(bottom-top));
+    centerX=Math.max(px+right-175/z,Math.min(centerX,px+left+175/z));
+    centerY=Math.max(py+bottom-288/z,Math.min(centerY,py+top+288/z));
+  }
   const x0=Math.floor(centerX-195/z), y0=Math.floor(centerY-310/z);
   const extras=[]; const times=[];
   g.save();g.scale(z,z);g.translate(-x0,-y0);g.imageSmoothingQuality='high';
@@ -57,10 +66,12 @@ async function shoot(id:string) {
   }
   if(staging){
     const [dx,dy,w]=staging.art;
-    const image=await load(staging.mouth?roadFile(staging.key):STATION[staging.id]!);
+    const stand=plan.fixtures.find(f=>f.key===staging.key && Math.hypot(f.x-px-dx,f.y-py-dy)<1);
+    if(!stand||stand.width!==w)throw Error('實際主景位置與圖冊不符 '+id);
+    const image=picture!;
     extras.push({image,x:px+dx,y:py+dy,w,h:w*image.height/image.width,flip:false});
   }
-  const unoccupied='kind' in b&&b.kind==='drain'?board.toDataURL('image/jpeg',.89):undefined;
+  const unoccupied='kind' in b&&(b.id.startsWith('drain-'))?board.toDataURL('image/jpeg',.89):undefined;
   const group=await cast;
   for(const [index,image] of group.entries()){
     if(id==='grey-rope'&&index>0)continue;

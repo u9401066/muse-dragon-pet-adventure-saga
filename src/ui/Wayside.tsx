@@ -23,31 +23,80 @@ function observations(flags:readonly string[]) {
   return [...found.values()];
 }
 
-function FieldText({entry,open}:{entry:Note;open:boolean}) {
+// 這是手札裡俯看古道的草圖。兩道方孔是工匠留下的，水窪的形狀才是步伐。
+function Footsteps({point}:{point?:(i:number)=>void}) {
+  return <div style={{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:3,margin:'0 auto 6px',maxWidth:point?'100%':162}}>
+    {['第一塊','第二塊','第三塊','第四塊'].map((name,i)=>{
+      const slab=<svg viewBox="0 0 64 90" style={{display:'block',width:'100%'}} aria-hidden="true">
+        <path fill="#a99778" stroke="#614b32" d="M2 4 59 2 62 12 60 82 55 88 4 86 1 76Z"/>
+        <path fill="#d8c9a9" stroke="#614b32" d="M2 4 58 2 62 12 61 74 55 80 4 78 1 70Z"/>
+        <path fill="#725e42" d="M10 79h7v5h-7zm33 1h7v5h-7z"/>
+        <path fill="none" stroke="#ae9a78" strokeWidth="1.2" d="m2 18 13 5 5-6m9 62 6-6-2-6 9-5m19-41-5 5 2 6"/>
+        <g transform={'translate(32 '+(i%2?53:28)+') rotate('+(i===3?180:0)+')'}>
+          <path fill="#60847f" stroke="#3e514e" strokeWidth="1.5"
+            d="M-17-5Q-12-10-5-7L7-19Q9-21 8-16L4-6 21-3Q26-1 21 1L4 4 8 16Q9 21 5 17L-6 6Q-14 9-17 5T-17-5Z"/>
+          <path fill="none" stroke="#d0e2d9" strokeWidth="1.6" strokeLinecap="round" d="M-12-4l6-1 8-8M3-2l10 .6"/>
+        </g>
+      </svg>;
+      return point?<button key={name} type="button" className="quiet" aria-label={name+(i===3?'，趾尖朝左':'，趾尖朝右')}
+        style={{padding:3,minWidth:0}} onClick={()=>point(i)}>{slab}{name}</button>:<div key={name}>{slab}</div>;
+    })}
+  </div>;
+}
+
+function FieldText({entry,open,reading=false}:{entry:Note;open:boolean;reading?:boolean}) {
+  const clue=entry.kind==='沿路生態' || entry.kind==='尋古';
   return <>
-    {entry.url && (open || entry.kind!=='沿路生態') && <div className="looking short"><Plate src={entry.url}/></div>}
-    <p className="sample">{open ? (entry.kind==='沿路生態'?entry.look:'')+entry.note : entry.look}</p>
+    {entry.url && (open || !clue) && <div className="looking short"><Plate src={entry.url}/></div>}
+    {(!open || (clue && (reading || !entry.study))) && <p className="sample">{entry.look}</p>}
+    {reading && entry.group==='field-relic-track' && <Footsteps/>}
+    {reading && entry.study && <p>{entry.study.prompt}</p>}
+    {open && <p className="sample">{entry.note}</p>}
     {open && entry.remark && <Remark of={entry.remark}/>}
   </>;
 }
 
-function FieldVisit({entry,flags,onClose,onSkip}:{entry:Note;flags:readonly string[];onClose:()=>void;onSkip:()=>void}) {
-  const [open,setOpen]=useState(false);
+type SaveNote=(record?:string)=>void;
+function FieldVisit({entry,flags,onClose,onSkip}:{entry:Note;flags:readonly string[];onClose:SaveNote;onSkip:()=>void}) {
+  const [phase,setPhase]=useState<'look'|'tracks'|'study'|'result'>('look');
+  const [hint,setHint]=useState(''),[page,setPage]=useState(entry);
   const prior=observations(flags).filter(n=>n.group===entry.group && n.id!==entry.id);
+  const after=prior.at(-1)?.returnVisit,open=phase==='result';
   return <section className="sheet low">
-    <h2>{entry.name}</h2>
-    <div className="scroll" key={String(open)}>
-      <FieldText entry={entry} open={open}/>
-      {open && prior.map(old=><details key={old.id}><summary>上回看到的　{old.name}</summary><p>{old.kind==='沿路生態'?old.look:old.note}</p></details>)}
+    <h2>{page.name}</h2>
+    <div className="scroll" key={phase}>
+      {phase==='look' && after ? <p className="sample">{after}</p> :
+        phase==='tracks' ? <>
+          <p className="sample">從左往右看。水窪都有三根趾頭。找找看，哪一塊石板上的腳印跟另外三個走反了？</p>
+          <Footsteps point={i=>{
+            if(i===3){setHint('');setPhase('study');}
+            else setHint('這一步朝右，另外還有兩步也朝右。再看看哪一步迎面走來。');
+          }}/>
+        </> :
+        phase==='study' && entry.study ? <>
+          {entry.group==='field-relic-track'?<Footsteps/>:entry.url && <div className="looking short"><Plate src={entry.url}/></div>}
+          <p className="sample">{entry.study.prompt}</p>
+          <div style={{display:'grid',gap:8}}>
+            {entry.study.choices.map(c=><button key={c.label} type="button" className="quiet" onClick={()=>{
+              if(c.retry){setHint(c.retry);return;}
+              if(c.record)setPage(fieldNote(realm(),c.record)!);
+              setPhase('result');
+            }}>{c.label}</button>)}
+          </div>
+        </> : <FieldText entry={page} open={open}/>}
+      {open && prior.filter(old=>old.id!==page.id).map(old=><details key={old.id}><summary>上回看到的　{old.name}</summary>
+        <p>{old.kind==='沿路生態'?old.look:old.note}</p></details>)}
     </div>
+    {phase!=='result' && hint && <p role="status">{hint}</p>}
     <div className="row">
-      <button type="button" data-back className={open?'go':'quiet'} onClick={open?onClose:onSkip}>{open?'記進手札':'先離開'}</button>
-      {!open && <button type="button" className="go" onClick={()=>setOpen(true)}>{entry.inspect}</button>}
+      <button type="button" data-back className={open?'go':'quiet'} onClick={()=>open?onClose(page.id):onSkip()}>{open?'記進手札':'先離開'}</button>
+      {phase==='look' && <button type="button" className="go"
+        onClick={()=>setPhase(entry.group==='field-relic-track'?'tracks':entry.study?'study':'result')}>{after?'回想當時的辦法':entry.inspect}</button>}
     </div>
   </section>;
 }
 
-export function Lookout({ id, onClose, onSkip=onClose, flags=[] }: { id: string; onClose: () => void; onSkip?:()=>void; flags?:readonly string[] }) {
+export function Lookout({ id, onClose, onSkip=onClose, flags=[] }: { id: string; onClose: SaveNote; onSkip?:()=>void; flags?:readonly string[] }) {
   const [open, setOpen] = useState(false), w = pageAt.get(id)!;
   const field=id.startsWith('field-') && fieldNote(realm(),id);
   if(field) return <FieldVisit entry={field} flags={flags} onClose={onClose} onSkip={onSkip}/>;
@@ -56,7 +105,7 @@ export function Lookout({ id, onClose, onSkip=onClose, flags=[] }: { id: string;
     <div className="scroll"><Leaf of={w} open={open} short />
       {id.startsWith('nature-') && <p className="soft">翻開手札的「自然圖鑑」，找找看{w.topic}。</p>}</div>
     <div className="row">{!open && w.note && <button type="button" className="quiet" onClick={() => setOpen(true)}>翻開手札小註</button>}
-      <button type="button" data-back className="go" onClick={onClose}>繼續走</button></div>
+      <button type="button" data-back className="go" onClick={()=>onClose()}>繼續走</button></div>
   </section>;
 }
 
@@ -70,7 +119,7 @@ export function WaysideBook({ flags }: { flags: readonly string[] }) {
       <h3>{kind}</h3>
       {pages.map(w=><article key={w.id}>
         <button type="button" className="found" aria-expanded={open===w.id} onClick={()=>setOpen(open===w.id?'':w.id)}><span><b>{w.name}</b><small>{open===w.id?'收起':'翻開'}</small></span></button>
-        {open===w.id && <FieldText entry={w} open/>}
+        {open===w.id && <FieldText entry={w} open reading/>}
       </article>)}
     </section>;
   })}

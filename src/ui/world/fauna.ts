@@ -1,4 +1,6 @@
-import { edgeAnimal } from '../../../assets/map/road051/visitors.ts';
+import { edgeAnimal, foodAt, forage } from '../../../assets/map/road051/visitors.ts';
+import { habitatMix } from '../../../assets/map/road051/mix.ts';
+import { lyingOn, skyAt, whiteOn } from '../../../assets/map/daylight/weather.ts';
 import type Phaser from 'phaser';
 import { roadPages, roadTraces } from '../realm.ts';
 import { Lines, sample, SCALE, type Realm } from '../../engine/realm.ts';
@@ -78,9 +80,11 @@ function resident(r: Realm, x:number, y:number, t:number) {
 
 export function animalAt(r: Realm, x:number, y:number, t:number) {
   const first=resident(r,x,y,t);
-  if(first)return first;
-  const visitor=edgeAnimal(r,x,y,t);
-  return visitor ? animal(visitor) : undefined;
+  const visitor=first?undefined:edgeAnimal(r,x,y,t);
+  const a=first??(visitor?animal(visitor):undefined);
+  if(!a || !animalArt[a.key])return a;
+  // 路邊的固定觀察點仍按原作息出現，只讓林野訪客隨附近的食物移動。
+  return {...a,food:foodAt(habitatMix(r,x,y,whiteOn(sun),lyingOn(sun,x,y)))};
 }
 
 // 以見聞原圖和痕跡實際位置留白。只在配地磚時查附近格子，包含後來才揭露的痕跡。
@@ -90,7 +94,7 @@ export function nearMarker(x:number,y:number) {
   return !!markers.near(x,y,1.2);
 }
 
-type Member = Growth & { flock?: { seed:number; delay:number } };
+type Member = Growth & { flock?: { seed:number; delay:number }; food?: ReturnType<typeof foodAt> };
 
 // 藍鵲在林緣結伴，小白鷺沿下游岸線分開覓食。以原落點取樣，讓隔磚也能排出同一群。
 // 偏移最多 64 像素；空間不足就少一隻，不往路上、農地或水裡擠。
@@ -122,7 +126,7 @@ export function animalBand(r:Realm, host:Growth, clear:(x:number,y:number)=>bool
     }
     const size = .91 + .12*roll(134+i);
     const delay = group.length*(magpie ? .4 : 1.3) + .14*roll(138+i);
-    group.push({key:host.key,x,y,w:host.w*size,h:host.h*size,flip:roll(142+i)<.5,flock:{seed,delay}});
+    group.push({...host,x,y,w:host.w*size,h:host.h*size,flip:roll(142+i)<.5,flock:{seed,delay}});
   }
   return group.length>1 ? group : [host];
 }
@@ -150,16 +154,25 @@ export function watchAnimal(img:Image, shade:Image, g:Member, still:boolean, loa
   const {x,y} = img;
   const {key,flip:flipX} = g;
   const seed = g.flock?.seed ?? sample(Math.round(g.x), Math.round(g.y), 41);
+  const appetite = sample(Math.round(g.x),Math.round(g.y),256);
   const phase = g.flock ? 8 + seed*24 - g.flock.delay : (x + y*17) % 29;
   const hops = key === 'magpie' || key === 'dipper';
   const dir = flipX ? 1 : -1;
   const speed = key === 'dipper' ? 6 : key === 'leopard-cat' ? .85 : key === 'night-heron' ? .6 : 1.9;
   let ready = false, observed=false, retry = 0, fade = 0, t = phase, seen = 0, shadow = .8;
+  let fed=1, check=0;
   return (time:number, dt:number, fog:number, view:View, party:{x:number;y:number}, clock?:number, rough=false) => {
     // 下雪、大風時鳥都躲起來，和城裡一樣（docs/sky.md「畫面」）。山羌和石虎照常
-    const awake = active(key,sun.now,seed) && !(rough && birds.has(key));
+    const near=x > view.x-96 && x < view.right+96 && y > view.y-96 && y < view.bottom+96;
+    const up=active(key,sun.now,seed) && !(rough && birds.has(key));
+    // 不在鏡頭附近不問天氣，不合適時照原來的淡出方式躲回林裡，也不先載動物圖。
+    if(up && near && g.food && time>=check){
+      fed=forage(key,g.food,sun.term??'first',skyAt(sun,g.x/SCALE,g.y/SCALE));
+      check=time+600;
+    }
+    const awake = up && appetite<fed;
     if (!ready) {
-      if (awake && time >= retry && x > view.x-96 && x < view.right+96 && y > view.y-96 && y < view.bottom+96) {
+      if (awake && time >= retry && near) {
         retry = Infinity;
         void load().then(ok => { ready = ok; retry = time + 5000; });
       }
@@ -208,6 +221,7 @@ export function watchAnimal(img:Image, shade:Image, g:Member, still:boolean, loa
     }
     // 河烏頻頻屈膝，黑冠麻鷺靜立，石虎偶爾低頭嗅聞。
     const nod = Math.max(0,Math.cos(t*speed))**8;
-    img.rotation = (img.flipX ? 1 : -1)*(.012*Math.sin(t*3) + nod*(hops ? .14 : .046) - leap*.12);
+    const graze=g.food && (key==='muntjac'||key==='mikado'||key==='night-heron') ? fed*.09 : 0;
+    img.rotation = (img.flipX ? 1 : -1)*(.012*Math.sin(t*3) + nod*(hops ? .14 : .046+graze) - leap*.12);
   };
 }

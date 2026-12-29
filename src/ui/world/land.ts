@@ -1,4 +1,4 @@
-import { fieldScenery } from '../../../assets/map/road051/observations.ts';
+import { fieldScenery, relicsOf } from '../../../assets/map/road051/observations.ts';
 import { curvedLines } from '../../../assets/map/road051/bends.ts';
 import { routeFlora } from '../../../assets/map/road051/flora.ts';
 import { habitatMix, pickPlant } from '../../../assets/map/road051/mix.ts';
@@ -182,6 +182,12 @@ export class Ground {
     // 晝夜共用林間空隙，入夜換動物時不用抽掉大樹。
     const clearing: Growth[] = [];
     const observed:Growth[]=[];
+    for(const {key,at:[u,v],h} of relicsOf(this.realm)){
+      if(!mine(u*S,v*S))continue;
+      const count=out.length;
+      put(key,u*S,v*S,h,false);
+      if(out.length>count)observed.push(out[count]!);
+    }
     for (const a of fieldScenery(this.realm,X,Y,TILE)) {
       const {key,x,y,w,h,flip}=a;
       if(w){
@@ -191,7 +197,9 @@ export class Ground {
       }else if(mine(x,y)){
         const count=out.length;
         const winter=key==='rain-tree' && sun.term==='winter' && this.art['rain-tree-winter']?.naturalWidth;
-        put(winter?'rain-tree-winter':key,x,y,h,flip);
+        // 蜂車沿著花期走，冬季仍能找到花田的草叢。
+        const stalk=a.ref==='honeybees' && sun.term==='winter';
+        put(stalk?'reed':winter?'rain-tree-winter':key,x,y,h,flip);
         if(out.length>count)observed.push(out[count]!);
       }
     }

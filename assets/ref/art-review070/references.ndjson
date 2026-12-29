@@ -319,3 +319,8 @@
 {"file":"assets/ref/span080/details.jpg","sha":"6e5ed84674361d1b0905ca9d7cf7be8064fd87b821fa72ad5343a2b2288cc6b2","use":"開發參考","note":"涵洞、溼地、石滬和路口故事實景，檢查通行與遮擋。"}
 {"file":"assets/ref/span080/inspect/road-review.jpg","sha":"e63a560f77f56432911505bfef23140c75297f1136ea6c088516b81596ced9e4","use":"開發參考","note":"地磚巡檢修正前後實景，包含鏡湖小船、碼頭、林緣地色、運糧路及西岸彎角。"}
 {"file":"assets/ref/span080/inspect/field-review.jpg","sha":"835e42773e09ccc31725e6cdd6a24ce791aeed017555419a53eaf403c0a8c9b5","use":"開發參考","note":"東岸道路的樹冠遮擋修正前後、沿路觀察與臺灣物種小註。"}
+{"file":"assets/ref/span080/drain/cedar.webp","sha":"2850acab116ea6c38d0ad07e63daa0f84480c53ab2ae7d7a156a4f2df4999d5e","use":"開發參考","note":"原涵洞樑，改為不鋪橋，退出遊戲載入。帶樹皮的舊杉樑釘兩枚木栓，左右以石腳承托。遠側木紋沿樑延伸，可在封路處拆成兩截。"}
+{"file":"assets/ref/span080/drain/cypress.webp","sha":"ed2c54a51c6cff5edc024da4c8a501c0bb6d5a7c64dd6698f3c2f5d4a7fea771","use":"開發參考","note":"原涵洞樑，改為不鋪橋，退出遊戲載入。明亮的檜木橫樑架在兩根直柱上，兩端麻繩分得開。背面的繩股、木榫和正面柱腳相應。"}
+{"file":"assets/ref/span080/check082.jpg","sha":"d0658a4c9c4d30f9a223e3ada01c071aa841eb522ebcfc99232069cd8cfa8aa7","use":"開發參考","note":"梨坡關試鋪的十二處原比例實景縮圖。石碑橋護城溝與坡溝、溪岸接點和改道的故事路口供複驗。"}
+{"file":"assets/ref/placing-kit/door.jpg","sha":"0d1d7b5f2365aa3c2ea15ad845bc4bf52bb1c58e366439a81963412cdb228a96","use":"開發參考","note":"月牙荒地小站與倒下的城門，原址被主景遮住。候選位置超出保留區，僅供討論。"}
+{"file":"assets/ref/placing-kit/wall.jpg","sha":"54023917c3cb16ec83d970c369292f1037698cbf1ca08f7983533934664dcdc2","use":"開發參考","note":"七井礦場原點與試放老牆。標出占地、站位、雙向試走路徑。灰模待複驗。"}

@@ -1,7 +1,6 @@
 import { expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
-import { forks, stations } from '../../../../docs/roads080/crossings.json';
-import { roads } from '../../../../docs/roads080/routes.json';
+import { forks, stations, roads } from '../../../ref/span080/plan082.ts';
 import { roadTales } from '../../../../src/content/catalog.ts';
 import { regions } from '../../../../src/content/maps/kingdom.json';
 import { stations as stops } from '../../../../src/content/maps/kingdom-stations.json';

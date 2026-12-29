@@ -1,9 +1,9 @@
 import {drainage} from '../../map/height074/runoff.ts';
-import {bridges,culverts} from '../../../docs/roads080/bridges.json';
+import {bridges,culverts} from './plan082.ts';
 import type {Pt} from '../../../src/engine/realm.ts';
 /** 只在製表時用 125 公尺格複算局部水路。首、末段向外延伸至多 24 格。 */
 export function measure(){
-let result:{pts:Pt[],a:number,meters:number,index:number}[]=[];
+let result:{at:number[],pts:Pt[],a:number,meters:number,index:number}[]=[];
 drainage(.5,g=>{
 const {w,parent,count,area}=g;const xy=(p:number):Pt=>[(p%w+.5)/2,(Math.floor(p/w)+.5)/2];
 const out=[];
@@ -21,7 +21,7 @@ for (let {at,catchmentKm2:t} of [...bridges,...culverts]){
  const next=(p:number)=>{let best=0,k=-1;for(let j=-1;j<2;j++)for(let i=-1;i<2;i++){let r=p+j*w+i;if(r!==p&&parent[r]===p&&count[r]!>best){best=count[r]!;k=r}}return k}
  for(let p=k;p>=0&&pts.length<24;p=next(p))pts.unshift(xy(p));
  for(let p=k;p>=0&&parent[p]!==p&&parent[p]!>=0&&pts.length<48;){p=parent[p]!;pts.push(xy(p))}
- out.push({pts,a,meters,index:pts.findIndex(r=>r.join()===xy(k).join())});
+ out.push({at,pts,a,meters,index:pts.findIndex(r=>r.join()===xy(k).join())});
 }
 result=out;
 })

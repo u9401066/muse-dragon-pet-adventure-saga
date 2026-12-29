@@ -1,8 +1,19 @@
 import { expect, test } from 'bun:test';
+import { createElement } from 'react';
 import { roads } from '../../../docs/roads080/routes.json';
-import { sample } from '../../../src/engine/realm.ts';
-import { realm } from '../../../src/ui/realm.ts';
+import { SCALE, sample } from '../../../src/engine/realm.ts';
+import { nearestMark, nearestPlace, nearestSpot } from '../../../src/engine/road-interactions.ts';
+import { defaultSave } from '../../../src/save/types.ts';
+import { fieldId, fieldNote } from '../../../src/ui/nature/field-notes.ts';
+import { placeIndex } from '../../../src/ui/place-index.ts';
+import { lookedAt, realm, roadTraces, travelMarks } from '../../../src/ui/realm.ts';
+import { Lookout, WaysideBook } from '../../../src/ui/Wayside.tsx';
+import { fieldAt } from '../../../src/ui/world/exploration.ts';
+import { animalAt, watchAnimal } from '../../../src/ui/world/fauna.ts';
+import { onPage } from '../../../tests/page.ts';
+import { sun } from '../daylight/sun.ts';
 import { habitatMix, pickPlant } from './mix.ts';
+import { antiquities, relicsOf, selectSites, sitesOf, siteId } from './observations.ts';
 import { edgeAffinity } from './visitors.ts';
 
 const world = realm();
@@ -76,4 +87,158 @@ test('山羌在林緣逐漸出現，小白鷺守低地緩岸，兩者都不進�
   expect(weights(525).muntjac).toBeCloseTo(weights(700).muntjac/2);
   expect(weights(3100)).toEqual({egret:0,muntjac:0});
   expect(edgeAffinity({...shore,slope:.12}).egret).toBe(0);
+});
+
+test('尋古從路心或路肩都能按到，路牌、村口、任務優先，退霧不會讓未開的路露出來',()=>{
+  const before=world.mistStep;
+  try {
+    world.retreat(4);
+    const marks=travelMarks(world,roadTraces,()=>'');
+    const places=[...world.stops,...world.stations];
+    expect(relicsOf(world)).toHaveLength(antiquities.length);
+    for(const page of relicsOf(world)){
+      for(const [x,y] of [page.at,page.stop]){
+        expect(fieldAt(world,x,y,[])).toBe(page.id);
+        expect(nearestMark(marks,x,y)).toBeUndefined();
+        expect(nearestPlace(places,x,y)).toBeNull();
+        expect(nearestSpot(world.spots,x,y)).toBe(-1);
+      }
+      const note=fieldNote(world,page.id)!;
+      expect(note.remark?.sources?.[0]).toMatch(/^https:\/\//);
+      expect(note.study?.choices.some(c=>!c.retry)).toBe(true);
+    }
+    // 在獨立的路網試封路，不把試走的路段帶回原地圖。
+    const r=Object.create(world) as typeof world;
+    selectSites(r.retreat(0),new Set(['pass-west']));
+    for(const {at,id} of antiquities)if(r.fade(...at))expect(fieldAt(r,...at,[])).not.toBe(id);
+    r.retreat(4);
+    expect(relicsOf(r).map(x=>x.road)).toEqual(['pass-west','pass-west']);
+  }finally{world.retreat(before);}
+});
+
+const click=(doc:Document,text:string)=>[...doc.querySelectorAll('button')].find(b=>b.textContent?.includes(text))!.click();
+test('古道先看水窪再試腳步，兩種救法都能重讀，地圖仍只記一個點',async()=>{
+  const before=world.mistStep,{progress}=defaultSave('旅人',7);
+  const id='field-relic-track',flags=progress.flags;
+  try {
+    world.retreat(4);
+    expect(placeIndex(progress,[]).some(p=>p.id===id)).toBeFalse();
+    const visit=()=>createElement(Lookout,{id,flags,onClose:(seen=id)=>{flags.push(lookedAt(seen));},onSkip:()=>{}});
+    await onPage(visit(),async(doc,step)=>{
+      expect(doc.body.textContent).toContain('見習騎士');
+      expect(doc.querySelector('.looking')).toBeNull();
+      await step(()=>click(doc,'小水窪'));
+      expect(doc.querySelectorAll('svg')).toHaveLength(4);
+      await step(()=>click(doc,'第二塊'));
+      expect(doc.body.textContent).toContain('這一步朝右');
+      await step(()=>click(doc,'第四塊'));
+      await step(()=>click(doc,'左腳'));
+      expect(doc.body.textContent).toContain('跳起來');
+      await step(()=>click(doc,'先離開'));
+      expect(flags).not.toContain(lookedAt(id));
+    });
+    for(const [choice,key] of [['吸乾','dry'],['右腳','step']] as const){
+      await onPage(visit(),async(doc,step)=>{
+        if(key==='step')expect(doc.body.textContent).toContain('換黃狗守在他旁邊');
+        await step(()=>click(doc,key==='step'?'回想':'小水窪'));
+        await step(()=>click(doc,'第四塊'));
+        await step(()=>click(doc,choice));
+        expect(doc.body.textContent).toContain('生痕化石');
+        expect(doc.body.textContent).toContain('這是真的嗎');
+        await step(()=>click(doc,'記進手札'));
+      });
+      expect(flags).toContain(lookedAt(id+'-'+key));
+      expect(placeIndex(progress,[]).filter(p=>p.id===id)).toHaveLength(1);
+    }
+    await onPage(createElement(WaysideBook,{flags}),async(doc,step)=>{
+      await step(()=>click(doc,'溼袖子'));
+      expect(doc.body.textContent).toContain('第四塊沒動');
+      await step(()=>click(doc,'第四聲'));
+      expect(doc.body.textContent).toContain('馬槽邊才敢停');
+      expect(doc.body.textContent).not.toContain('第四塊沒動');
+    });
+  }finally{world.retreat(before);}
+});
+
+test('季節、晝夜和雨況隨翻圖時刻入手札，舊頁和新頁能一起讀，也不冒充目擊',async()=>{
+  const before=world.mistStep,was={now:sun.now,term:sun.term,weather:sun.weather};
+  const id='field-verge-harbor-road-1-summer',flags=[lookedAt(id)];
+  try {
+    sun.term='summer'; sun.now=12; sun.weather='dry';
+    const day=fieldId(id,true);
+    sun.now=22;
+    const night=fieldId(id,false);
+    sun.weather='rain';
+    const rain=fieldId(id,true);
+    expect([day,night,rain]).toEqual([id+'-day',id+'-night',id+'-rain']);
+    sun.weather='snow'; sun.term='winter';
+    expect(fieldId('field-verge-tower-hill-winter',true)).toEndWith('-snow');
+    expect(fieldNote(world,night)?.look).toContain('蜂農點了盞燈');
+    expect(fieldNote(world,day)?.look).toContain('蜂鑽進花裡');
+    await onPage(createElement(Lookout,{id:rain,flags,onClose:(page=rain)=>{flags.push(lookedAt(page));}}),async(doc,step)=>{
+      expect(doc.body.textContent).toContain('雨把花朵壓低了');
+      expect(doc.querySelector('.looking')).toBeNull();
+      await step(()=>click(doc,'翻圖'));
+      await step(()=>click(doc,'顏色'));
+      expect(doc.body.textContent).toContain('三片田都是白花');
+      await step(()=>click(doc,'幾步'));
+      expect(doc.body.textContent).toContain('蜜蜂');
+      await step(()=>click(doc,'記進手札'));
+    });
+    expect(flags).toEqual([lookedAt(id),lookedAt(rain)]);
+    await onPage(createElement(WaysideBook,{flags}),async(doc,step)=>{
+      expect(doc.querySelectorAll('.found')).toHaveLength(2);
+      await step(()=>click(doc,'下雨'));
+      expect(doc.body.textContent).toContain('雨把花朵壓低了');
+    });
+    world.retreat(4);
+    const {progress}=defaultSave('旅人',7);
+    for(const site of sitesOf(world)){
+      const key=siteId(site,site.zone==='tide'?'low':'winter');
+      progress.flags.push(lookedAt(fieldId(key,true)));
+      expect(placeIndex(progress,[]).filter(p=>p.id==='field-verge-'+site.road)).toHaveLength(1);
+    }
+  }finally{
+    world.retreat(before);
+    sun.now=was.now; sun.term=was.term;
+    if(was.weather)sun.weather=was.weather;else delete sun.weather;
+  }
+});
+
+test('林緣的黑冠麻鷺只在鏡頭內有食物時取圖，雨勢轉大或入夜會收起來',async()=>{
+  const was={now:sun.now,term:sun.term,weather:sun.weather,story:sun.story};
+  try{
+    sun.now=12; sun.term='summer'; sun.weather='dry';
+    const u=601.2,v=805,x=u*SCALE,y=v*SCALE;
+    const site=animalAt(world,u,v,.11)!;
+    expect(site.key).toBe('night-heron');
+    const img={x,y,visible:false,alpha:0,rotation:0,flipX:false};
+    let loaded=0;
+    const update=watchAnimal(img,{...img},{...site,x,y,flip:false},true,async()=>{loaded++;return true;});
+    const view={x:x-80,y:y-80,right:x+80,bottom:y+80};
+    update(0,50,1,view,{x,y});
+    expect(loaded).toBe(0);
+    delete sun.weather;
+    sun.story=[{id:'rain-at-noon',where:[{name:'林緣',at:[u,v],r:8}],rain:'light'}];
+    update(650,50,1,{...view,right:x-100},{x,y});
+    expect(loaded).toBe(0);
+    update(700,50,1,view,{x,y});
+    await Promise.resolve();
+    update(750,50,1,view,{x,y});
+    expect(loaded).toBe(1);
+    expect(img.visible).toBeTrue();
+    sun.weather='rain';
+    update(1350,50,1,view,{x,y});
+    expect(img.visible).toBeFalse();
+    delete sun.weather;
+    update(2000,50,1,view,{x,y});
+    expect(img.visible).toBeTrue();
+    sun.now=22;
+    update(2050,50,1,view,{x,y});
+    expect(img.visible).toBeFalse();
+    expect(loaded).toBe(1);
+  }finally{
+    sun.now=was.now; sun.term=was.term; sun.story=was.story;
+    if(was.weather)sun.weather=was.weather;else delete sun.weather;
+  }
 });

@@ -166,8 +166,8 @@ export class Survey {
   private pitch(): void {
     for (const s of this.realm.stations) {
       const key = STATION[s.id] ? `st-${s.id}` : STAND_IN[s.id] ?? 'stores', url = STATION[s.id] ?? roadFile(key), [x, y] = [s.at[0] * S, s.at[1] * S];
-      const [w, h] = sizes[key] ?? [256, 190], width = widthOf(s.id), height = h * width / w;
-      const [px, py] = s.isle ? [s.isle[0] * S, s.isle[1] * S + 60] : setback(this.realm, x, y, width, height, false);
+      const [w, h] = sizes[key] ?? [256, 190], width = s.art?.[2] ?? widthOf(s.id), height = h * width / w;
+      const [px, py] = s.art ? [x+s.art[0],y+s.art[1]] : s.isle ? [s.isle[0] * S, s.isle[1] * S + 60] : setback(this.realm, x, y, width, height, false);
       const gate = { at: { x, y }, x: px, y: py, width, height };
       // 市集、屋舍有實牆。觀景點、農田與離島仍照原本的地形走。
       if (!s.isle && ['cloud-sea-hut','covered-walk','walled-garden','banyan-market','ox-sugar-mill','free-tea','lantern-market'].includes(s.id)) this.walls.push([gate, 0]);

@@ -1,9 +1,9 @@
 import { test, expect } from 'bun:test';
-import { bridges, culverts } from '../../../docs/roads080/bridges.json';
-import { SCALE, type Realm } from '../../../src/engine/realm.ts';
-import { reaches } from '../span080/sheet.ts';
+import { bridges, roads, forks, stations } from '../../ref/span080/plan082.ts';
+import { HALF, Lines, SCALE, type Pt, type Realm } from '../../../src/engine/realm.ts';
+import { reaches, gullies } from '../span080/sheet.ts';
 import { forks080, forkKeys080 } from '../span080/forks/sheet.ts';
-import { world } from '../roads074/audit/routes.ts';
+import { world, distance } from '../roads074/audit/routes.ts';
 import { localArt } from '../../../src/ui/world/district.ts';
 import { terrainTones } from '../road051/transition.ts';
 import { installSpans, keysFor } from './works.ts';
@@ -12,8 +12,8 @@ import { ordinate } from './span.ts';
 
 test('過水點按代號及路位接圖，舊地圖和未開放的路不偷載新圖',()=>{
   const r=Object.create(world) as Realm;
-  expect(reaches.length).toBe(bridges.length+culverts.length);
-  expect(new Set(reaches.map(p=>p.id)).size).toBe(129);
+  expect(reaches).toHaveLength(100);
+  expect(new Set(reaches.map(p=>p.id)).size).toBe(reaches.length);
   expect(bridges.filter(b=>b.oldAt)).toHaveLength(15);
   expect(crossingLayers.has(world)).toBeFalse();
   const keys=new Set<string>();
@@ -30,14 +30,16 @@ test('過水點按代號及路位接圖，舊地圖和未開放的路不偷載�
     if('kind'in p) {
       const clear=layer.clearance(x*SCALE-256,y*SCALE-256,512)!;
       expect(clear({x:x*SCALE,y:y*SCALE,w:100,h:132})).toBeFalse();
-      expect(clear({x:x*SCALE,y:y*SCALE,w:16,h:21})).toBeTrue();
+      expect(clear({x:x*SCALE,y:y*SCALE,w:16,h:21})).toBe(p.water!=='gully');
     }
   }
-  expect(keys.size).toBe(33);
+  expect(keys.size).toBe(31);
   expect(localArt(world,600,800).some(k=>keys.has(k))).toBeFalse();
   for(const site of bridges){
+    if(site.id==='reed-isle'){expect(reaches.some(p=>p.id===site.id)).toBeFalse();continue}
     const b=reaches.find(p=>p.id===site.id)!;
-    expect([b.at,b.road]).toEqual([site.at,site.road]);
+    expect([[...b.at],b.road,b.build,b.water],site.id).toEqual([site.at,site.road,site.build,site.water]);
+    if(site.build==='ford'||site.build==='broken'||site.build==='ferry')expect(b.kind).toBe(site.build);
     expect(Number.isFinite(ordinate(b,b.beam/2))).toBeTrue();
     expect(b.kind==='ferry').toBe(b.id==='grey-rope');
   }
@@ -50,4 +52,56 @@ test('林界兩邊共用地色，從相鄰地磚折回來也不變',()=>{
     expect(a.every((v,i)=>Math.abs(v-b[i]!)<.001)).toBeTrue();
     expect(terrainTones(world,x-.001,812)).toEqual(a);
   }
+});
+
+test('過水點和通行用同一條溝，兩橋共溝、短溝、接岸和乾石床逐處核對',()=>{
+  const wet=reaches.filter(b=>b.water==='gully');
+  expect(wet).toHaveLength(32);
+  expect(gullies).toHaveLength(31);
+  expect(gullies.flatMap(g=>g.sites).sort()).toEqual(wet.map(b=>b.id).sort());
+  for(const b of wet) {
+    const g=gullies.find(c=>c.id===b.gully)!;
+    expect(g.sites,b.id).toContain(b.id);
+    expect(g.half*2*SCALE,b.id).toBe(b.width);
+    expect(g.path.some(p=>distance(b.at,p)===0),b.id).toBeTrue();
+  }
+  const channel=(id:string)=>gullies.find(g=>g.id===id)!;
+  expect(channel('small-12').sites).toEqual(['small-13','small-12']);
+  expect(channel('twelfth')).toBeDefined();
+  const pear=channel('pear-stone'),at=reaches.find(b=>b.id===pear.id)!.at;
+  for(const end of [pear.path[0]!,pear.path.at(-1)!])expect(distance(at,end)).toBeCloseTo(4,3);
+  for(const id of ['small-09','north-brook']) {
+    const g=channel(id);
+    expect(g.mouth).toBeTrue();
+    expect(world.rivers.near(...g.path.at(-1)!,HALF.river+.01)!.d,id).toBeCloseTo(HALF.river,3);
+  }
+  const dry=reaches.find(b=>b.id==='story-stone')!;
+  expect([dry.kind,dry.water,dry.width,dry.gully]).toEqual(['stone','',0,undefined]);
+});
+
+test('沿溝每二十五公尺檢查一次，兩岸避開別條路、城鎮、小站和故事地點',()=>{
+  const roadsides=[
+    ...roads.filter(r=>r.level!=='水路').map(r=>({id:r.id,axis:new Lines([r.pts as [number,number][]]),half:r.level==='小徑'?HALF.trail:HALF.road})),
+    ...forks.map(f=>({id:f.id,axis:new Lines([[f.mouth as [number,number],f.at as [number,number]]]),half:HALF.trail})),
+  ];
+  const places=[...world.stops.map(t=>({at:t.at,r:2.8})),...[...stations,...forks].map(t=>({at:t.at as [number,number],r:1.5}))];
+  const overlap=new Set<string>();
+  for(const g of gullies) {
+    const sites=reaches.filter(b=>g.sites.includes(b.id));
+    const others=roadsides.filter(r=>!sites.some(b=>b.road===r.id));
+    for(let i=1;i<g.path.length;i++){
+      const a=g.path[i-1]!,b=g.path[i]!,n=Math.ceil(distance(a,b)*10);
+      if(!n)overlap.add(g.id+' 重複溝點');
+      for(let j=0;j<=n;j++){
+        const p:Pt=[a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n];
+        for(const r of others) {
+          // 榕樹橋西側從橋面分岔，棧板跨到溪岸。
+          if(g.id==='banyan'&&r.id==='w3-village-with-two-stories'&&distance(p,sites[0]!.at)<3)continue;
+          if(r.axis.near(...p,g.half+r.half))overlap.add(g.id+' '+r.id);
+        }
+        for(const t of places)if(distance(t.at,p)<t.r+g.half)overlap.add(g.id+' '+t.at);
+      }
+    }
+  }
+  expect([...overlap]).toEqual([]);
 });

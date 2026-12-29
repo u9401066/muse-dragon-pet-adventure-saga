@@ -48,7 +48,7 @@ function Overlays({ play, save }: { play: Play; save: SaveData }) {
       <div className="row"><button type="button" data-back className="quiet" onClick={close}>先回岸上</button>
         <button type="button" className="go" onClick={() => battle.fight({ bridge:o.bridge, foe:'bridge-colossus', object:null, next:null, script:null })}>替橋喚名</button></div>
     </section>;
-    case 'wayside': return <Lookout key={o.id} id={o.id} flags={save.progress.flags} onSkip={close} onClose={() => { act({ type: 'flag', flag: lookedAt(o.id) }); close(); }} />;
+    case 'wayside': return <Lookout key={o.id} id={o.id} flags={save.progress.flags} onSkip={close} onClose={(record=o.id) => { act({ type: 'flag', flag: lookedAt(record) }); close(); }} />;
     case 'mend': return <MendSheet zone={zone} save={save} act={(a) => { const r = act(a); cheer(r.gains); trip.redress(); return !r.refused; }} onClose={close} />;
     case 'plot': return <PlotSheet zone={trip.view(zone)} save={save} act={(a) => { const r = act(a); if (a.type !== 'plant') cheer(r.gains); trip.redress(); return !r.refused; }} onClose={close} />;
     case 'stone': return <StoneSheet stone={stoneAt(zone.id)!} save={save} act={act} onClose={close} />;
