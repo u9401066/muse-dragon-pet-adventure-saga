@@ -1,5 +1,6 @@
 /** Smoke：記到單元、隔幾天再遇到、弱的單元多一點（src/engine/study.ts） */
-import { describe, expect, test } from 'bun:test';
+import { afterEach, describe, expect, test } from 'bun:test';
+import { createElement } from 'react';
 import '../src/ui/packs-all.ts';
 import type { Question } from '../src/content/schema.ts';
 import { madeBatch } from '../src/engine/made.ts';
@@ -7,7 +8,15 @@ import { dueNow, kinOf, owedBy, pickSpread, reviewed, schedule, standing, STUDY,
 import { apply } from '../src/save/actions.ts';
 import { parseSave } from '../src/save/schema.ts';
 import { defaultSave, type SaveData } from '../src/save/types.ts';
+import type { Backend } from '../src/save/book.ts';
 import { content, foes, lookup, owedQuestions, questionsFor } from '../src/ui/content.ts';
+import { Peek } from '../src/ui/Peek.tsx';
+import { hardest, KEY, MOST, tallied, tally } from '../src/ui/tally.ts';
+import { useShelf, type Shelf } from '../src/ui/useShelf.ts';
+import { drawer, giveBack, lend } from './kit/borrow.ts';
+import { onPage } from './page.ts';
+
+afterEach(giveBack);
 
 const run = (s: string): UnitRecord => [...s].reduce<UnitRecord | undefined>((u, c) => unitAfter(u, c === '1'), undefined)!;
 const at = (day: string) => new Date(`${day}T04:00:00Z`);
@@ -76,4 +85,47 @@ test('舊存檔沒有這兩格也讀得進來；單元跟著答題記下來', ()
   const s = parseSave(old); expect([s.progress.units, s.progress.review]).toEqual([{}, {}]);
   const q = questionsFor(foes[0]!, {})[0]!, unit = lookup(q.id)!.unit!;
   expect(give(s, q.id, true, '2026-12-01').progress.units[unit]).toEqual({ n: 1, ok: 1, run: '1' });
+});
+
+describe('每題答對率（src/ui/tally.ts）：只記在這臺裝置', () => {
+  const [one, two] = questionsFor(foes.find((f) => f.kind === 'stone' && f.level === 3)!, {}).filter((q) => !q.id.includes('-gen-')).map((q) => q.id) as [string, string];
+  const pick = (id: string, right: boolean) => ({ type: 'answer' as const, id, choice: right ? lookup(id)!.answer : (lookup(id)!.answer + 1) % 4 });
+  const answer = (s: SaveData, id: string, right: boolean): SaveData => { const a = pick(id, right), r = apply(s, a, at('2026-12-01'), content); tally(s, a, r); return r.save; };
+  test('只算每一本書第一次答；補對、再答一次都不算；現場出的題照種類合起來', () => {
+    lend('localStorage', drawer());
+    let s = answer(defaultSave('小騎士', 3), one, false);
+    s = answer(answer(s, one, true), one, true); s = answer(s, two, true);
+    expect(tallied()).toEqual({ [one]: [1, 0], [two]: [1, 1] });
+    answer(defaultSave('另一本', 3), one, true); expect(tallied()[one]).toEqual([2, 1]);
+    const [a, b] = madeBatch('math', 3, 6, Math.random).filter((q, _, all) => q.id.includes('-gen-') && all.some((o) => o.id !== q.id && kinOf(o.id) === kinOf(q.id))).sort((x, y) => (kinOf(x.id) < kinOf(y.id) ? -1 : 1));
+    answer(answer(s, a!.id, true), b!.id, false); expect(tallied()[kinOf(a!.id)]).toEqual([2, 1]);
+    expect(hardest(tallied()).map((r) => r.id)).not.toContain(two);
+    expect(hardest({ x: [1, 0], y: [3, 0], z: [2, 1] }).map((r) => r.id)).toEqual(['y', 'x', 'z']);
+  });
+  test('不能存、存滿了、原來的內容壞掉，都不影響答題；記太多時先放掉一直答對的', () => {
+    lend('localStorage', drawer(new Map(), true)); expect(answer(defaultSave('小騎士', 3), one, true).progress.seen[one]).toBe(1);
+    lend('localStorage', drawer(new Map([[KEY, '{壞掉']]))); expect(tallied()).toEqual({});
+    const rows = new Map([[KEY, JSON.stringify(Object.fromEntries(Array.from({ length: MOST }, (_, i) => [`q${i}x`, i === 5 ? [1, 1] : [1, 0]])))]]); lend('localStorage', drawer(rows));
+    answer(defaultSave('小騎士', 3), one, false);
+    const left = tallied(); expect([Object.keys(left).length, 'q5x' in left, one in left]).toEqual([MOST, false, true]);
+    expect(rows.get(KEY)!.length).toBeLessThan(150_000);
+  });
+  test('真的答一題：記在裝置上，存檔裡沒有；檢查面板看得到，「複製回報」不帶走', async () => {
+    const rows = new Map<string, string>(), written: string[] = []; let shelf: Shelf | null = null, copied = '';
+    lend('localStorage', drawer(rows)); lend('innerWidth', 390); lend('innerHeight', 844); lend('devicePixelRatio', 1);
+    lend('navigator', { userAgent: '', platform: '', clipboard: { writeText: async (t: string) => { copied = t; } } });
+    const backend: Backend = { where: 'device', read: async () => null, write: async (_, s) => { written.push(JSON.stringify(s)); }, remove: async () => undefined, aside: null };
+    const Room = () => { shelf = useShelf(backend); return createElement(Peek, { read: () => null }); };
+    await onPage(createElement(Room), async (doc, step) => {
+      const press = (say: string) => step(() => [...doc.querySelectorAll('button')].find((b) => b.textContent!.startsWith(say))!.click());
+      await step(() => shelf!.open(0, defaultSave('小騎士', 3)));
+      await step(() => shelf!.act(pick(one, false))); await step(() => shelf!.book.current!.saveNow());
+      expect(JSON.parse(rows.get(KEY)!)).toEqual({ [one]: [1, 0] });
+      expect(written.length).toBeGreaterThan(0); expect(written.join('')).not.toContain('tally');
+      await press('檢查'); expect(doc.body.textContent).not.toContain(one);
+      await press('每題答對率'); expect(doc.body.textContent).toContain(`${one}　0／1`); expect(doc.body.textContent).toContain(lookup(one)!.right!);
+      await press('複製回報'); expect(copied).toContain('【遊戲回報】'); expect(copied).not.toContain(one);
+      shelf!.book.current!.close();
+    });
+  });
 });
