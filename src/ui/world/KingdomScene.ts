@@ -247,8 +247,8 @@ export class KingdomScene extends Phaser.Scene {
   walkTo(to: Pt): boolean {
     const { realm } = this.d, here: Pt = [this.party.x / S, this.party.y / S];
     this.country.paths.release(); this.stalled = 0;
-    // 要去的地方或現在站的地方不在路上，就要穿過原野（engine/foot.ts）。一口氣算完，手機會停住一兩秒
-    this.path = []; this.plan = offRoad(realm, to) || offRoad(realm, here) ? { to, work: wayfinding(realm, here, to) } : null;
+    // 要去的地方或現在站的地方不在路上，或兩邊的路接不起來，就要穿過原野（engine/foot.ts）。一口氣算完，手機會停住一兩秒
+    this.path = []; this.plan = offRoad(realm, to) || offRoad(realm, here) || !realm.route(here, to).length ? { to, work: wayfinding(realm, here, to) } : null;
     if (!this.plan) return this.setOff(here, to);
     this.goal = to; this.detour.drop(); emit('guiding', true);
     return true;
@@ -336,7 +336,7 @@ export class KingdomScene extends Phaser.Scene {
     const v = hold.on ? 0 : (STROLL * (1 + boots.pace) * dt) / 1000 / S;
     const p = walk(realm, paths, this.party, go.x * v, go.y * v, mayPass, hold.on ? undefined : { boarding: this.boarding, pushing: pushed, goal: this.path.at(-1), path: this.path }), { offer } = p;
     if (p.barred) { this.halt(); this.pace.stop(); paths.release(); }
-    if (p.entered) emit('hint', p.entered.gate.name);
+    if (p.entered?.gate.name) emit('hint', p.entered.gate.name);
     const sky = this.sky = skyAt(sun, p.x, p.y);
     const gust = gustOf(sky), past = this.clock ? time - this.clock : 0;
     // 停住時不走；強風時樹和飛絮走得快一點

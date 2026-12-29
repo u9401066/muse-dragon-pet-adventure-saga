@@ -7,11 +7,11 @@ import { tended } from '../save/actions.ts';
 import { defaultSave, type SaveData } from '../save/types.ts';
 import { lookOf } from './aims.ts';
 import { sound } from './audio.ts';
-import { homeZone, kingdom, mistOf, zones } from './content.ts';
+import { homeZone, kingdom, zones } from './content.ts';
 import { gateOf, START, type Overlay } from './flow.ts';
 import { openInside } from './inside-door.tsx';
 import { needPacks, savePacks, zonePacks } from './packs.ts';
-import { placeOf, realm } from './realm.ts';
+import { placeOf, realm, standing } from './realm.ts';
 import { fontsBehind, fontsReady, smallFonts, wholeFonts } from './typeface.ts';
 import type { Notice } from './useNotice.ts';
 import type { Shelf } from './useShelf.ts';
@@ -28,16 +28,19 @@ let visit = 0;
 
 export function coverOf({ shelf, notice, walk, trip, resume, show }: Desk) {
   const { act } = shelf, { at } = walk;
-  const open = (slot: number, book: SaveData, fresh: boolean) => {
+  const open = (slot: number, book: SaveData, fresh: boolean, foot?: ReturnType<typeof standing>) => {
     const data = tended(book);
     shelf.open(slot, data);
     walk.reset();
     walk.walked.current = data.progress.walked.map((p) => [...p]);
     const pos = data.player.mapPos, road = placeOf(pos), stay = zones.find((z) => z.id === pos?.zone);
-    if (pos?.zone === 'kingdom') at.current = pos.at;
+    if (foot?.net) at.current = foot.at; // 路重鋪過，已經搬到新的路上
+    else if (pos?.zone === 'kingdom') at.current = pos.at;
     else if (road) at.current = road; // 舊版停在長路上的存檔
     else if (stay) at.current = gateOf(stay);
     else at.current = START;
+    // 搬過的馬上記下來，下次翻開就不會再搬
+    if (foot?.net) act({ type: 'move', zone: 'kingdom', at: foot.at, net: foot.net });
     if (fresh) act({ type: 'time', mode: data.settings.time }); else notice.cheer(act({ type: 'tick' }).gains);
     sun.open(data.settings.reducedMotion,shelf.book?.current?.save.daily.date ?? data.daily.date);
     if (sound.chosen !== null && sound.chosen !== data.settings.sound) act({ type: 'sound', on: sound.chosen });
@@ -47,7 +50,7 @@ export function coverOf({ shelf, notice, walk, trip, resume, show }: Desk) {
     const now = new Date();
     if (!fresh && recapDue(data, now)) { const hello = helloFrom(data, now); show({ kind: 'recap', ...(hello && { hello }) }); }
   };
-  const openBook = (slot: number, data: SaveData, fresh = false) => trip.cross(`第 ${slot} 本`, async (live) => {
+  const openBook = (slot: number, data: SaveData, fresh = false) => { let foot: ReturnType<typeof standing> | undefined; return trip.cross(`第 ${slot} 本`, async (live) => {
     visit++;
     void wholeFonts();
     await Promise.all([openInside(), needPacks([...(fresh ? zonePacks(homeZone.id) : []), ...savePacks(data)])]);
@@ -57,13 +60,14 @@ export function coverOf({ shelf, notice, walk, trip, resume, show }: Desk) {
     sun.term = undefined;
     if (z) await walk.world!.prepare(trip.spritesOf(z), z, lookOf(z, data.progress), live);
     else {
-      // 和進場一樣先退霧、找可走的岸，備的地磚才對得上。舊長路存檔可能離實際落腳點很遠。
+      // 和進場一樣先退霧、開路、找可走的岸，備的地磚才對得上。舊長路存檔可能離實際落腳點很遠。
       const pos = data.player.mapPos, at = pos?.zone === 'kingdom' ? pos.at : placeOf(pos) ?? START;
-      await trip.fetchLand(live, realm().retreat(mistOf(data.progress)).settle(...at), data);
+      foot = standing(data, at);
+      await trip.fetchLand(live, foot.at, data);
     }
     // 先等字型，免得孩子看著地圖上的字換樣子；別的都到了還沒有來，就先用手機的字型進去，到了再重畫（world/lettering.ts）
     await fontsReady();
-  }, () => open(slot, data, fresh));
+  }, () => open(slot, data, fresh, foot)); };
   return {
     openBook,
     /**

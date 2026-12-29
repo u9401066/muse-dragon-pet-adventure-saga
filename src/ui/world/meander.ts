@@ -15,7 +15,8 @@ export function curve(a:Pt,b:Pt,c:Pt) {
   return {angle:before+turn/2,side:Math.sign(turn),turn:Math.abs(turn)};
 }
 
-export function meanders(r:Realm) {
+export function meanders(world:Realm) {
+  const r=world.whole; // 河灣是地形，不跟著路開關搬家
   const held=known.get(r);
   if(held)return held;
   const all:Bank[]=[];

@@ -15,13 +15,15 @@ import { spans } from '../../../src/engine/bridges.ts';
 import { SCALE } from '../../../src/engine/realm.ts';
 /** 離線製圖。以 Realm 走得到的地點與道路為準，不重新產生地形或改動存檔。 */
 import {readFileSync} from 'node:fs';
-import {realm} from '../../../src/ui/realm.ts';
+import {openings, realm} from '../../../src/ui/realm.ts';
 import type {Pt} from '../../../src/engine/realm.ts';
 import layout from '../../maps/depth/layout.ts';
 import {landscape} from './landscape.ts';
+import {spread,without,type Span} from '../../../src/engine/laid.ts';
 import {chart} from './chart.ts';
 
-const r = realm(), k = r.k;
+// 要等故事打開的路不印在底圖上，開了以後由全圖另外描（RealmMap.tsx）
+const r = realm().without(new Set(Object.keys(openings))), k = r.k;
 const f = (n:number) => n.toFixed(1);
 const route = (a:readonly Pt[]) => 'M'+a.map(([x,y])=>f(x)+' '+f(y)).join('L');
 const coast = r.coast.lines.map(l=>route(l)+'Z').join('');
@@ -90,15 +92,30 @@ for(const l of r.cliffs.lines){
 }
 // 只列入王國公開道路。霧內三地保留事件解鎖，圖中不預印地名與支路。
 for(const trail of r.trails.lines){
+  if(!trail.length)continue;
   const d=route(trail);
   roads+=stroke(d,'#593415',3,.75)+stroke(d,'#fde5ab',1.65);
 }
-for(const [i,l] of r.roads.lines.slice(0,r.shore+1).entries()){
+for(const [i,l] of r.laid?[]:r.roads.lines.slice(0,r.shore+1).entries()){
+  if(!l.length)continue;
   const d=route(l),w=i<5?5.5:3.6;
   roads+=`<g clip-path="url(#land)">`+stroke(d,'#563313',w+4,.38)+stroke(d,'#744625',w+1.9)+stroke(d,'#eed69b',w)+stroke(d,'#fff4ca',w/2,.84)+'</g>';
   if(i===4)roads+=`<g clip-path="url(#water)">`+stroke(d,'#284451',4.7,.46)+stroke(d,'#fff2c6',2.6,1,'5 6')+'</g>';
 }
-for (const {pts} of r.crossroads) {
+// 照資料鋪的路網：大道粗，人少的幾截細，小徑斷斷續續。灰渡那條和等故事的由 RealmMap 描
+if(r.laid){
+  const {thin,trail,bare}=spread(r.laid), drawn=r.roads.lines.flatMap((l,i)=>!l.length||r.roadIds[i]==='mist-road'?[]:[{l,i}]);
+  const cut=(l:readonly Pt[],all:readonly Span[])=>all.map(([a,b])=>l.slice(a,b+1));
+  const solid=(l:readonly Pt[],w:number)=>{const d=route(l);return `<g clip-path="url(#land)">`+stroke(d,'#563313',w+4,.38)+stroke(d,'#744625',w+1.9)+stroke(d,'#eed69b',w)+stroke(d,'#fff4ca',w/2,.84)+'</g>';};
+  for(const {l,i} of drawn)for(const q of cut(l,trail[i]!)){const d=route(q);roads+=stroke(d,'#f4e7b8',4.6,.8)+stroke(d,'#874127',2.3,1,'6 5');}
+  for(const {l,i} of drawn.slice().reverse()){
+    const rest=without(l,[...thin[i]!,...trail[i]!,...(bare[i]??[])].sort((a,b)=>a[0]-b[0]));
+    if(i<5)for(const p of cut(l,thin[i]!))roads+=solid(p,3.4);
+    for(const p of rest)roads+=solid(p,i<5?5.5:3.2);
+    if(i===4)roads+=`<g clip-path="url(#water)">`+stroke(route(l),'#284451',4.7,.46)+stroke(route(l),'#fff2c6',2.6,1,'5 6')+'</g>';
+  }
+}
+for (const {pts} of r.laid?[]:r.crossroads) {
   const d=route(pts);
   roads+=stroke(d,'#f4e7b8',6.3,.9)+stroke(d,'#874127',3.2);
 }

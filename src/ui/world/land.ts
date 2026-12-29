@@ -24,6 +24,8 @@ import { riparian } from './riparian.ts';
 import { outletPath, outletHalf } from '../../engine/landform/outlet.ts';
 import { shallows, mouth, paintTarn, sourceBanks } from './riverbed.ts';
 import { paintBridgeBanks } from './bridge-banks.ts';
+import { without } from '../../engine/laid.ts';
+import { grownOver, paintBarriers, paintCulverts, paintOldRoads } from './old-roads.ts';
 import { tributaries } from '../../engine/landform/tributaries.ts';
 import { channels, creekHalf, feeders, inCreek } from '../../engine/landform/streams.ts';
 import { reachAt } from '../../engine/landform/river.ts';
@@ -612,11 +614,12 @@ export class Ground {
       verge.dress();
       yield;
       this.grid(X, Y, 11, 8, (x, y, t) => {
-        const v = realm.verge(x / S, y / S, 0.3); if (v > 0.18 || (v < -0.22 && t(3) < 0.86)) return;
+        const v = realm.verge(x / S, y / S, 0.3); if (v > 0.18 || (v < -0.22 && t(3) < 0.86) || (realm.laid && grownOver(realm, x / S, y / S))) return;
         const r = 0.45 + t(4) * 2.5; g.fillStyle = here.edge + '6d'; g.beginPath(); g.ellipse(x, y, r, 0.64 * r, t(5), 0, PI * 2); g.fill(); g.fillStyle = here.dust + 'aa'; g.fillRect(x - r * 0.6, y - 0.5 * r, r, 1);
       });
       g.restore();
     }
+    if (realm.laid) paintOldRoads(g, realm, X, Y, TILE, texture('ground-dirt', '#c39a6d'));
     yield;
     paintBridgeBanks(g, realm, X, Y, this.art, buried);
     for (const entry of this.entries) if (abs(entry.x / S - cx) < 24 && abs(entry.y / S - cy) < 24) {
@@ -657,6 +660,7 @@ export class Ground {
     for (const dock of this.docks) if (abs(dock.x-X-TILE/2)<TILE/2+110 && abs(dock.y-Y-TILE/2)<TILE/2+100) {
       for (let k=-6; k<=6; k++) jetty(g, dock.x+12*k, dock.y-21, k+6, 0);
     }
+    if (realm.laid) { paintCulverts(g, realm, X, Y, TILE); paintBarriers(g, realm, X, Y, TILE); }
     // 白蝕：地面慢慢退成沒有畫過的紙
     this.grid(X, Y, 40, 90, (x, y, t) => { const f = realm.fade(x / S, y / S); if (f > 0.02) wash(x, y, 70 + t(3) * 24, 58 + t(4) * 18, '#fdf8e8', min(0.96, f * 0.95)); });
     return el;
@@ -665,9 +669,12 @@ export class Ground {
   private ink?:Lines;
   private roadInk() {
     // 泥岩坡折角只修路面和車轍。圓弧留在原路寬內，兩端與實際行走線相切。
-    if(!this.ink)this.ink=new Lines(this.realm.roads.lines.map(path=>{
+    const { realm } = this;
+    if(!this.ink)this.ink=new Lines(realm.roads.lines.flatMap((path,n)=>{
       const i=path.findIndex(([x,y])=>abs(x-950.509)<.01 && abs(y-1189.584)<.01);
-      if(i<2 || i+2>=path.length)return path;
+      // 長滿草的那幾截走得過去，但是不畫
+      if(realm.bare[n]?.length)return without(path,realm.bare[n]);
+      if(i<2 || i+2>=path.length)return [path];
       const [c,d]=path[i]!, [x0,y0]=path[i-2]!, [x1,y1]=path[i+2]!;
       const a=c+.8*(x0-c), b=d+.8*(y0-d), e=c+.8*(x1-c), f=d+.8*(y1-d);
       const bend:Pt[]=[];
@@ -675,7 +682,7 @@ export class Ground {
         const t=k/10,u=1-t;
         bend.push([a*u*u+2*c*u*t+e*t*t,b*u*u+2*d*u*t+f*t*t]);
       }
-      return [...path.slice(0,i-1),...bend,...path.slice(i+2)];
+      return [[...path.slice(0,i-1),...bend,...path.slice(i+2)]];
     }));
     return this.ink;
   }

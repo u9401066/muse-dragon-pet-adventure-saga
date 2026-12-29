@@ -1,4 +1,5 @@
 /** 去不在路上的地方，或從那裡回到路上：中間沿著大道走，兩頭穿過原野。原本的「沿路走」只到得了路邊（realm.ts 的 route） */
+import { beyondRail } from './bridges.ts';
 import { paceOf, type Pt, type Realm } from './realm.ts';
 
 const { ceil, floor, hypot, max, min } = Math;
@@ -6,6 +7,8 @@ const { ceil, floor, hypot, max, min } = Math;
 const STEP = 0.6, NEAR = 1.1, CLOSE = 24;
 /** 最多找幾格。直接走過去的那一次少找一點，找不到就早點改走大道 */
 const MOST = 25000, SHORT = 3000;
+/** 路斷掉時要繞過整片白霧或一圈岩壁，找得遠一點 */
+const WILD = 90000;
 /** 看幾格停一下，讓畫面先動（KingdomScene.ts 每一格畫面接著算一點） */
 const BREATH = 24;
 /** 離路多遠才要另外找路。路面和城鎮照原本的走法 */
@@ -13,9 +16,9 @@ export const offRoad = (r: Realm, [x, y]: Pt): boolean => r.verge(x, y, 2) > 0.6
 
 type Spot = { c: number; d: number; g: number; f: number; back: Spot | null };
 const key = (c: number, d: number): number => (c + 4096) * 8192 + d + 4096;
-/** 從 from 往 aim 的方向一格一格找，走到 there 說可以的地方；回傳轉彎的地方。wet 是要不要走航線 */
-function* seek(r: Realm, from: Pt, aim: Pt, wet: boolean, most: number, there: (x: number, y: number) => boolean): Generator<void, Pt[] | null> {
-  const pace = (x: number, y: number): number => { const g = r.ground(x, y); return g === 'b' && !wet ? 0 : paceOf(g); };
+/** 從 from 往 aim 的方向一格一格找，走到 there 說可以的地方；回傳轉彎的地方。wet 是要不要走航線，shut 是另外不能踩的地方 */
+function* seek(r: Realm, from: Pt, aim: Pt, wet: boolean, most: number, there: (x: number, y: number) => boolean, shut?: (x: number, y: number) => boolean): Generator<void, Pt[] | null> {
+  const pace = (x: number, y: number): number => { const g = r.ground(x, y); return (g === 'b' && !wet) || shut?.(x, y) ? 0 : paceOf(g); };
   const at = (c: number, d: number): Pt => [from[0] + c * STEP, from[1] + d * STEP], paces = new Map<number, number>(), done = new Set<number>();
   const free = (c: number, d: number): number => { const k = key(c, d); let p = paces.get(k); if (p === undefined) paces.set(k, p = pace(...at(c, d))); return p; };
   // 貼著水邊和山壁走容易卡住，算遠一點
@@ -91,7 +94,7 @@ export function* wayfinding(r: Realm, from: Pt, to: Pt): Generator<void, Way> {
   if (straight) return { path: straight, whole: true };
   let road = r.route(from, to), start = from, lead: Pt[] = [];
   const along = (way: Pt[]) => way.filter((_, i) => i % 2 === 0 || i === way.length - 1);
-  if (!road.length) return { path: [], whole: false };
+  if (!road.length) return yield* across(r, from, to);
   yield;
   // 站在原野上，直直走向最近的路會被小溪擋住：先繞到路上。繞不過去就不帶，免得一直撞著水邊走
   const foot = (x: number, y: number) => paceOf(r.ground(x, y));
@@ -106,6 +109,30 @@ export function* wayfinding(r: Realm, from: Pt, to: Pt): Generator<void, Way> {
   yield;
   const gate = out.at(-1)!, way = r.route(start, gate);
   return way.length ? { path: [...lead, ...along(way), ...beside(out.reverse(), to)], whole: true } : stop;
+}
+/**
+ * 沿著路走不到：路被白霧蓋住一截、還沒打開，或山谷裡沒有路。先沿著路走到斷掉的地方，穿過原野到對面那條路，再照平常帶。
+ * 終點那裡沒有路，就從終點往外找，再倒過來走
+ */
+function* across(r: Realm, from: Pt, to: Pt): Generator<void, Way> {
+  const none: Way = { path: [], whole: false }, here = r.part(from), goal = r.part(to);
+  // 橋只能從兩頭上去，繞遠路時常會經過橋邊
+  const hop = (a: Pt, aim: Pt | null, part: number) => (aim ? seek(r, a, aim, false, WILD, (x, y) => r.verge(x, y, 1) < 0.3 && r.part([x, y]) === part, (x, y) => beyondRail(r, x, y)) : null);
+  if (goal < 0) {
+    const work = here < 0 ? null : hop(to, r.closest(to, here), here), out = work && (yield* work);
+    if (!out) return none;
+    const rest = yield* wayfinding(r, from, out.at(-1)!);
+    return rest.whole ? { path: [...rest.path, ...out.reverse(), to], whole: true } : none;
+  }
+  const near = here < 0 ? null : r.gap(here, goal);
+  // 斷掉的地方過不去，再試從現在站的地方直接走
+  for (const [start, aim] of [...(near ? [near] : []), [from, r.closest(from, goal)] as const]) {
+    const lead = start === from ? null : yield* wayfinding(r, from, start), work = !lead || lead.whole ? hop(start, aim, goal) : null, walk = work && (yield* work);
+    if (!walk) continue;
+    const rest = yield* wayfinding(r, walk.at(-1)!, to);
+    if (rest.path.length) return { path: [...(lead?.path ?? []), ...walk, ...rest.path], whole: rest.whole };
+  }
+  return none;
 }
 /** 一口氣算完：測試和不急著畫的地方用 */
 export function wayfoot(r: Realm, from: Pt, to: Pt): Way {

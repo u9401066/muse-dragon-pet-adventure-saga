@@ -2,14 +2,18 @@ import { ledgeIndex, riverStage } from '../../engine/landform/channel.ts';
 import { reachAt, streams } from '../../engine/landform/river.ts';
 import { inCreek } from '../../engine/landform/streams.ts';
 import { sample, SCALE as S, type Realm } from '../../engine/realm.ts';
+import { siteList } from '../../engine/bridges.ts';
 import type { Art } from './land.ts';
 import { curve, meanders } from './meander.ts';
 
 type Shoal = { bridge:number|undefined; x:number; y:number; angle:number; line:number; index:number; length:number; breadth:number; sand:boolean };
 const cache = new WeakMap<Realm,{sites:Shoal[]; split:Set<number>[] }>();
 
+/** 抄紙橋、石弓橋、習字橋的下游留小洲。重鋪過的路網橋序不同，改認代號 */
+const watched=(r:Realm,i:number)=>r.laid ? siteList(r).some(([x,y,g])=>['paper','arch','study'].includes(g.id)&&Math.hypot(x-r.bridges[i]!.at[0],y-r.bridges[i]!.at[1])<3) : [0,4,7].includes(i);
 /** 用中下游平直而較寬的河段。洲長是地圖像素，兩側永遠留有水道，腳下仍是原來的水面。 */
-export function shoals(r:Realm) {
+export function shoals(world:Realm) {
+  const r=world.whole; // 河洲是地形，不跟著路開關搬家
   const known=cache.get(r);
   if (known) return known;
   const sites:Shoal[]=[], split=streams.map(()=>new Set<number>()), bends=meanders(r);
@@ -19,7 +23,7 @@ export function shoals(r:Realm) {
     // 其餘候選照舊，維持既有河洲與道路的距離。
     const watches = new Map<number,number>();
     r.bridges.forEach(({at:[a,b]},bridge)=>{
-      if(![0,4,7].includes(bridge))return;
+      if(!watched(r,bridge))return;
       const center=r.rivers.near(a,b,1);
       if(center?.line!==k)return;
       const first=path.findIndex(([x,y])=>Math.hypot(x-a,y-b)<1);

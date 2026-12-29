@@ -31,7 +31,8 @@ import { defaultSave, SLOTS, type DragonStage, type SaveData, type Slot, type Su
 import '../src/ui/packs-all.ts';
 import { content, cropById, FAR, folkAt, foes, heartFoe, heartOf, itemById, kingdom, lookup, mendAt, mistOf, places, plotAt, questionsFor, quests, scriptOf, talesOn, towns, zoneById } from '../src/ui/content.ts';
 import { gateOf, rival, stopOf, versesIn, type Tune, type Wild } from '../src/ui/flow.ts';
-import { marksIn, realm, roadPages, stations } from '../src/ui/realm.ts';
+import { shutIn } from '../src/engine/openings.ts';
+import { marksIn, openings, realm, realmFor, roadPages, stations } from '../src/ui/realm.ts';
 import { perksIn, teamFor } from '../src/ui/useBattle.ts';
 import { fight, KIDS, measure, seeded } from './balance.ts';
 import { novel, type Stop } from './novel.ts';
@@ -176,10 +177,11 @@ export interface Leg { from: string; to: string; ride: string | null; seconds: n
 interface Pace { at: [number, number]; ground: string; step: number; seconds: number }
 const paths = new Map<string, Pace[]>();
 /** 沿著路從一點走到另一點，拆成一小步一小步 */
-export function pathOf(from: Pt, to: Pt, mist: number): Pace[] {
-  const key = `${from}>${to}>${mist}`, old = paths.get(key);
+export function pathOf(from: Pt, to: Pt, progress: SaveData['progress']): Pace[] {
+  // 白霧退到哪裡、哪些路開了，都照這一刻的存檔
+  const key = `${from}>${to}>${mistOf(progress)}>${[...shutIn(openings, progress)].join()}`, old = paths.get(key);
   if (old) return old;
-  const r = realm().retreat(mist), out: Pace[] = [];
+  const r = realmFor(progress), out: Pace[] = [];
   let [x, y] = from;
   for (const p of [...r.route(from, to), to]) {
     const far = Math.hypot(p[0] - x, p[1] - y), n = Math.ceil(far / 1.5);
@@ -196,9 +198,10 @@ export function pathOf(from: Pt, to: Pt, mist: number): Pace[] {
 const lasts = (p: readonly Pace[]) => p.reduce((n, x) => n + x.seconds, 0);
 /** 走在路上看得到的東西：城鎮、小站、觀察牌、路旁見聞、路邊故事的路口，還有做完的事留下的痕跡 */
 const sightsOf = (save: SaveData): Pt[] => [
-  ...realm().stops.map((s) => s.at), ...stations.map((s) => s.at),
+  // 這裡的城鎮照上一次算路時的白霧，沿用原來的算法：改成這一刻的白霧，最後三段會各多一座看得到的城鎮，數字就變了
+  ...realm().stops.map((s) => s.at), ...stations.filter((s) => realmFor(save.progress).served(...s.at)).map((s) => s.at),
   // 遊戲裡擺在路邊的見聞全部都算，和畫面用同一份清單；還在霧裡的看不到
-  ...roadPages.filter((v) => realm().retreat(mistOf(save.progress)).fade(...v.at) < 0.55).map((v) => v.at as Pt),
+  ...roadPages.filter((v) => realm().fade(...v.at) < 0.55 && realm().served(...v.at)).map((v) => v.at as Pt),
   ...realm().spots.filter((s) => !apart(save.progress) && talesOn(kingdom.regions[s.region]!.id)[s.fork]).map((s) => s.mouth), ...marksIn(save.progress).map((t) => t.at as Pt),
 ];
 /** 這段路上看得到幾件東西，以及最久有幾秒什麼都沒有 */
@@ -450,7 +453,7 @@ export function walkBook(play: Play, kid: Kid, stops: readonly Stop[], tweak: Tw
   // ── 走路 ──
   let town: Spot = { zone: '', room: null, at: [0, 0], key: '' }, road: Pt | null = null;
   const stroll = (from: Pt, to: Pt) => {
-    const path = pathOf(from, to, mistOf(save.progress)), fast = 1 + perksIn(save).pace;
+    const path = pathOf(from, to, save.progress), fast = 1 + perksIn(save).pace;
     ch().quick = Math.max(ch().quick, fast - 1);
     wilds.arrive(from);
     for (const p of path) {
@@ -463,13 +466,13 @@ export function walkBook(play: Play, kid: Kid, stops: readonly Stop[], tweak: Tw
     }
   };
   /** 離目的地最近、去過的城鎮；搭驛馬過去再走 */
-  const nearest = (to: Pt): string | null => { const mist = mistOf(save.progress); return [...new Set(visitedZones)].sort((a, b) => lasts(pathOf(gateOf(zoneById(a)), to, mist)) - lasts(pathOf(gateOf(zoneById(b)), to, mist)))[0] ?? null; };
+  const nearest = (to: Pt): string | null => [...new Set(visitedZones)].sort((a, b) => lasts(pathOf(gateOf(zoneById(a)), to, save.progress)) - lasts(pathOf(gateOf(zoneById(b)), to, save.progress)))[0] ?? null;
   const enter = (z: Zone) => {
     if (town.zone === z.id && !road) return;
     if (!visitedZones.includes(z.id)) {
-      const to = gateOf(z), here: Pt = road ?? (town.zone ? gateOf(zoneById(town.zone)) : gateOf(z)), mist = mistOf(save.progress);
+      const to = gateOf(z), here: Pt = road ?? (town.zone ? gateOf(zoneById(town.zone)) : gateOf(z));
       if (town.zone && stopOf(z) !== stopOf(zoneById(town.zone))) {
-        const hub = nearest(to)!, from = gateOf(zoneById(hub)), direct = pathOf(here, to, mist), ride = lasts(pathOf(from, to, mist)) + 1 < lasts(direct) ? hub : null, path = ride ? pathOf(from, to, mist) : direct;
+        const hub = nearest(to)!, from = gateOf(zoneById(hub)), direct = pathOf(here, to, save.progress), ride = lasts(pathOf(from, to, save.progress)) + 1 < lasts(direct) ? hub : null, path = ride ? pathOf(from, to, save.progress) : direct;
         ch().legs.push({ from: zoneById(town.zone).name, to: z.name, ride: ride && zoneById(ride).name, seconds: lasts(path), units: path.reduce((n, p) => n + p.step, 0), ...blankOf(path, sightsOf(save)), direct: lasts(direct) });
         stroll(ride ? from : here, to);
         if (play.side) act_({ type: 'survey', place: z.name }, '測繪');
@@ -514,8 +517,8 @@ export function walkBook(play: Play, kid: Kid, stops: readonly Stop[], tweak: Tw
     }
     if (s.kind === 'main') { ch().acts++; } else if (s.kind === 'side') ch().sides++; else ch().tales++;
     if (s.kind === 'tale') {
-      const t = script.tale!, g = kingdom.regions.findIndex((r) => r.id === t.region), spot = t.station ? stations.find((x) => x.id === t.station)!.at as Pt : realm().spots.find((x) => x.region === g && x.fork === t.stop! - 1)!.at;
-      const hub = gateOf(zoneById(nearest(spot)!)), mist = mistOf(save.progress), from = road && lasts(pathOf(road, spot, mist)) < lasts(pathOf(hub, spot, mist)) ? road : hub;
+      const t = script.tale!, g = kingdom.regions.findIndex((r) => r.id === t.region), spot = t.station ? stations.find((x) => x.id === t.station)!.at as Pt : realm().whole.spots.find((x) => x.region === g && x.fork === t.stop! - 1)!.at;
+      const hub = gateOf(zoneById(nearest(spot)!)), from = road && lasts(pathOf(road, spot, save.progress)) < lasts(pathOf(hub, spot, save.progress)) ? road : hub;
       stroll(from, spot); road = spot; wilds.storied();
     } else enter(q ? zoneById(q.zone) : towns.find((z) => z.story === id)!);
     still = 0; scene = s.leaf.title;
@@ -568,7 +571,7 @@ export function runAll(plays: readonly Play[] = PLAYS, kids: readonly Kid[] = KI
 const FILE = new URL('../docs/pace.md', import.meta.url);
 /** 會改到結果的數值與規則。劇本只看有哪幾篇、各有幾場戰鬥幾道題，改字不必重跑 */
 const RULE_FILES = [
-  ...['foes', 'gear', 'items', 'mends', 'shops', 'finds', 'sets', 'hearts', 'plots', 'maps/kingdom', 'maps/kingdom-stations', 'maps/kingdom-crossroads'].map((f) => `src/content/${f}.json`),
+  ...['foes', 'gear', 'items', 'mends', 'shops', 'finds', 'sets', 'hearts', 'plots', 'maps/kingdom', 'maps/kingdom-stations', 'maps/kingdom-crossroads', 'maps/kingdom-openings'].map((f) => `src/content/${f}.json`),
   ...['battle', 'breath', 'duel', 'foe', 'gear', 'growth', 'hearts', 'mends', 'reach', 'realm', 'skilltree'].map((f) => `src/engine/${f}.ts`),
   'src/engine/landform/haul.ts', 'src/save/actions.ts', 'src/ui/flow.ts', 'src/engine/bridges.ts', 'src/content/crossings.ts', 'docs/quests-g7.md', 'scripts/pace.ts', 'scripts/pace-report.ts', 'scripts/pace-wild.ts', 'src/content/haunts.json', 'src/ui/wild.ts', ...readdirSync(new URL('../src/engine/roam', import.meta.url)).filter((f) => f.endsWith('.ts')).sort().map((f) => `src/engine/roam/${f}`), 'scripts/balance.ts',
 ];

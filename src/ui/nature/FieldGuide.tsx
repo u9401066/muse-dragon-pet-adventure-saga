@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { kingdom } from '../content.ts';
-import { lookedAt, pageAt } from '../realm.ts';
+import { lookedAt, pageAt, realm } from '../realm.ts';
 import { Plate } from '../Plate.tsx';
 import { heights } from '../../engine/landform/index.ts';
 import { natureId } from './trail.ts';
@@ -23,7 +23,8 @@ const found = (e:Entry, flags:readonly string[]) => flags.includes(lookedAt(e.pa
 function Page({e, flags, pairs}:{e:Entry; flags:readonly string[]; pairs:ReturnType<typeof comparisons>}) {
   const pair=pairs.get(e.id);
   const w=pageAt.get(e.page)!, extra=pageAt.get(natureId(e.id));
-  const road=roads.find(r=>r.id===extra?.region);
+  // 路重鋪過，就照牌子現在立在哪條路旁說
+  const r=realm().whole, road=!r.laid ? roads.find(r=>r.id===extra?.region) : extra && r.laid.roads[r.roads.near(...extra.at,3)?.line??-1];
   const height=Math.round(heights().elevation(...w.at)/10)*10;
   return <div className="specimen">
     <figure>

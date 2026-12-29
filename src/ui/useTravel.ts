@@ -20,12 +20,12 @@ import { gateOf, home, START, type Overlay } from './flow.ts';
 import { spritesOf } from './sprites.ts';
 import { still } from './motion.ts';
 import { needPacks, zonePacks } from './packs.ts';
-import { marksIn, realm, roadsAt, talesIn, travelMarks } from './realm.ts';
+import { marksIn, net, realm, realmFor, roadsAt, roadsOpened, talesIn, travelMarks } from './realm.ts';
 import type { Notice } from './useNotice.ts';
 import type { Shelf } from './useShelf.ts';
-import { TOWNS, type Walk } from './useWalk.ts';
+import { townsOn, type Walk } from './useWalk.ts';
 import { prepareMist } from '../../assets/map/atlas/Mist.ts';
-import { SCALE, type Pt } from '../engine/realm.ts';
+import { SCALE, type Pt, type Realm } from '../engine/realm.ts';
 import type { Art } from './world/land.ts';
 import { landArt } from './world/country.ts';
 import { localArt } from './world/district.ts';
@@ -62,11 +62,11 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
   const hasLand = (to: Pt): boolean => !!land.current && localArt(realm(), ...to).every((k) => land.current![k]);
   /** 大地圖此刻的樣子 */
   const outside = (save: SaveData, start: Pt, art: Art): Omit<KingdomInit, 'dpr' | 'still'> => {
-    const { progress } = save, step = mistOf(progress);
+    const { progress } = save, step = mistOf(progress), r = realmFor(progress);
     return {
-      realm: realm().retreat(step), art, at: [start[0], start[1]], walked: walked.current, places: [...TOWNS, ...FAR.filter((f) => f.step <= step)],
+      realm: r, art, at: [start[0], start[1]], walked: walked.current, places: [...townsOn(r), ...FAR.filter((f) => f.step <= step)],
       tales: () => talesIn(book.current?.save.progress ?? progress),
-      marks: travelMarks(realm(), marksIn(progress), bodyOf), wild: () => walk.wild.current, big: bigOf(save),
+      marks: travelMarks(r, marksIn(progress), bodyOf), wild: () => walk.wild.current, big: bigOf(save),
       term: storyTerm(zones, progress, aimsOf(save, inside.current).mainStop),
     };
   };
@@ -109,7 +109,7 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
     if (old?.zone === id && (town || realm().isLand(...old.at) === realm().isLand(...now)) && Math.hypot(old.at[0] - now[0], old.at[1] - now[1]) < (town ? 4 : 0.5)) return;
     b.act({
       type: 'move', zone: id, at: now, walked: [...walked.current],
-      ...(id === 'kingdom' ? { road: roadsAt(now, b.save.progress.roads) ?? undefined } : { explored: [...explored.current] }),
+      ...(id === 'kingdom' ? { ...(net && { net }), road: roadsAt(now, b.save.progress.roads) ?? undefined } : { explored: [...explored.current] }),
     });
   };
   const marker = useRef(mark);
@@ -146,13 +146,15 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
       console.warn('大地圖沒有先備好，進場再畫', e);
     }), () => { if (unmoved(was, now())) arrive(); else world!.stay(); });
   };
+  /** 大地圖現在畫的是哪一份王國 */
+  const drawn = useRef<Realm | null>(null);
   /** 真的走上大地圖 */
   const arrive = () => {
     if (!land.current) return;
     if (spot.current === 'zone') marker.current();
     walk.arrive('gate');
     const init = outside(book.current!.save, at.current, land.current);
-    stops.current = init.places;
+    stops.current = init.places; drawn.current = init.realm;
     // usePlay 要等畫面換上才設季節，場景在那以前就建好了。這裡先設，備好的地磚才對得上，不會丟掉重畫
     sun.term = init.term;
     world!.kingdom(init);
@@ -239,8 +241,8 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
   useEffect(() => { if (where === 'title' || (where === 'zone' && overlay?.kind === 'story')) seek(null); }, [where, overlay]);
   /** 沿著大道自動走過去；搖桿一推就停 */
   const walkTo = (to: readonly [number, number]) => { if (!world!.kingdomScene.walkTo(to)) tell('這裡沒有路通往那邊'); };
-  // 在設定裡改了「減少動態」：關掉面板以後，地圖照新的設定重畫。要排在出發前面，重畫會清掉路線
-  useEffect(() => { if (!free) return; if (where === 'zone') world?.zoneScene.redraw(still()); else if (world?.stale && land.current) goKingdom(); }, [free]);
+  // 在設定裡改了「減少動態」，或剛讀完的故事打開了一條路：關掉面板以後，地圖照新的樣子重畫。要排在出發前面，重畫會清掉路線
+  useEffect(() => { if (!free) return; if (where === 'zone') world?.zoneScene.redraw(still()); else if (land.current && (world?.stale || (where === 'kingdom' && drawn.current && book.current && roadsOpened(book.current.save.progress, drawn.current)))) goKingdom(); }, [free]);
   useEffect(() => { const to = bound.current; if (free && to && where === 'kingdom') { bound.current = null; walkTo(to); } }, [free, where]);
   useEffect(() => { const id = errand.current; if (free && id) { errand.current = null; world!.zoneScene.guideTo(id, true); } }, [free]);
 

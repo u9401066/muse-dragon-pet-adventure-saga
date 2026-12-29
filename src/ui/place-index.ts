@@ -70,6 +70,7 @@ export const ringNote='老一輩說，這裡掉過一顆星。斷了的石拱下
 export function placeIndex(progress:SaveData['progress'], shown:readonly string[]):Place[] {
   const r=realm(), flags=new Set(progress.flags), list:Place[]=[];
   const visible=(p:Pt)=>!r.fade(...p);
+  // 路邊的東西要等路打開；城鎮、山水照舊
   const add=(p:Place)=>{if(visible(p.at))list.push(p);};
   const bridge=(gate:Crossing,at:Pt,near:string,inside=false)=>{
     const named=flags.has(flagOf(gate)), rock=gate.material==='stone';
@@ -94,6 +95,7 @@ export function placeIndex(progress:SaveData['progress'], shown:readonly string[
       note:s.isle?'沿著航線找這座小島。船要從哪一面靠岸？':mapHint(s.at),image:STATION[s.id]});
   }
   for(const b of spans(r)){
+    if(!b.gate.verse)continue; // 還沒取名的新橋
     const at:Pt=[b.x/SCALE,b.y/SCALE];
     const arm=feeders.near(...at,1);
     bridge(b.gate,at,arm?tributaries[arm.line]!.name:channelAt(r,at)?.name??'大道');
@@ -119,7 +121,7 @@ export function placeIndex(progress:SaveData['progress'], shown:readonly string[
       ...(found?{profile:[tree.start,tree.root,[2*tree.root[0]-tree.start[0],2*tree.root[1]-tree.start[1]] as Pt]}:{})});
   }
   for(const p of roadPages){
-    if(seen(p.id)&&visible(p.art))add({kind:'沿途見聞',id:'page:'+p.id,name:p.name,at:p.at,image:p.url,
+    if(seen(p.id)&&visible(p.art)&&r.served(...p.at))add({kind:'沿途見聞',id:'page:'+p.id,name:p.name,at:p.at,image:p.url,
       note:p.look+(p.note?' '+p.note:''),keyword:p.topic??''});
   }
   for(const spot of r.spots){
@@ -149,7 +151,7 @@ export function placeIndex(progress:SaveData['progress'], shown:readonly string[
   add({kind:'溪谷湖泊',id:'tarn',name:'銀脊冰斗湖',at:tarnCenter,chart:'water',note:'冰河在山裡磨出了一個像碗的凹地。雪融了，水就流進碗裡。'});
   for(const e of [...entries,...more]){
     const p=pageAt.get(seen(natureId(e.id))?natureId(e.id):e.page);
-    if(p && seen(p.id) && visible(p.art))add({kind:'自然觀察',id:'nature:'+e.id,name:e.name,at:p.at,
+    if(p && seen(p.id) && visible(p.art) && r.served(...p.at))add({kind:'自然觀察',id:'nature:'+e.id,name:e.name,at:p.at,
       image:pictures[e.id]??p.url,keyword:e.habitat,
       note:'洛恩見聞〈'+p.name+'〉。'+(pictures[e.id]?'':'圖中畫的是當地景物。')+'臺灣的'+e.habitat+'　'+e.fact+' '+e.observe});
   }

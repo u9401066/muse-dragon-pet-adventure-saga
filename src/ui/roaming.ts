@@ -43,13 +43,13 @@ export function countryOf(): Country {
   const r = realm();
   return {
     land: { at: footing((x, y) => r.ground(x, y), paceOf), habitat: (x, y) => hauntAt(r, x, y) },
-    roads: r.roads.lines.map((pts, i) => ({ id: `road${i}`, pts })),
+    roads: r.roads.lines.map((pts, i) => ({ id: `road${i}`, pts })).filter((road) => road.pts.length),
     shuns: [
       ...r.stops.map(({ at }) => ({ at, kind: 'town' as const })),
       ...r.stations.flatMap(({ at, isle }) => [at, ...(isle ? [isle] : [])].map((p) => ({ at: p as Pt, kind: 'station' as const }))),
       ...r.spots.flatMap(({ at, mouth }) => [at, mouth].map((p) => ({ at: p, kind: 'story' as const }))),
       ...[...r.bridges.map((b) => b.at), ...spans(r).map((b): Pt => [b.x / SCALE, b.y / SCALE])].map((at) => ({ at, kind: 'bridge' as const })),
-      ...roadPages.map((p) => ({ at: p.art as Pt, kind: 'sight' as const })),
+      ...roadPages.filter((p) => r.served(...p.at)).map((p) => ({ at: p.art as Pt, kind: 'sight' as const })),
     ],
   };
 }
@@ -61,7 +61,7 @@ export class Wilds {
   here: Pt = [0, 0];
   /** 住下來的，已經照現在的地形挪過 */
   homes: readonly Settled[] = [];
-  private day: string; private step0: number; private land: Country['land'];
+  private day: string; private step0: number; private roads0: string; private land: Country['land'];
   private seen: SaveData['progress'] | null = null; private known = '';
   private loaded = new Set<string>(); private busy = new Set<string>(); private failed = new Map<string, number>();
   private until = 0; private checked = 0; private loose = 0;
@@ -70,7 +70,7 @@ export class Wilds {
 
   constructor(readonly save: () => SaveData | undefined) {
     const save0 = save()!, country = countryOf();
-    this.land = country.land; this.day = taipeiDate(new Date()); this.step0 = realm().mistStep;
+    this.land = country.land; this.day = taipeiDate(new Date()); this.step0 = realm().mistStep; this.roads0 = realm().closed;
     this.roam = new Roam(country, this.dice(save0), this.cast(save0));
     this.keep(save0);
     // 上一場是輸的，重開遊戲也多安靜一下
@@ -97,11 +97,11 @@ export class Wilds {
     // 這一版不認得的（從比較新的版本退回來）先不畫，存檔裡的不動，升回來就又看得到
     this.homes = settledIn(progress.settled).filter(({ id }) => kinds.some((k) => k.id === id)).map((s) => ({ ...s, at: rehome(s, this.land) }));
   }
-  /** 過了午夜，或白霧又退了一步：住處重排 */
+  /** 過了午夜、白霧又退了一步，或打開了一條路：住處重排 */
   private renew(save: SaveData): void {
-    const day = taipeiDate(new Date()), mist = realm().mistStep;
-    if (day === this.day && mist === this.step0) return;
-    this.day = day; this.step0 = mist;
+    const day = taipeiDate(new Date()), { mistStep: mist, closed } = realm();
+    if (day === this.day && mist === this.step0 && closed === this.roads0) return;
+    this.day = day; this.step0 = mist; this.roads0 = closed;
     const country = countryOf(); this.land = country.land;
     this.roam.dawn(this.dice(save), this.cast(save), country);
     // 住下來的也照新的地形再站一次

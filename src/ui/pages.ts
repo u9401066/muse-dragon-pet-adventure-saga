@@ -5,8 +5,8 @@ import { fought } from '../engine/first.ts';
 import { nextStage } from '../engine/growth.ts';
 import { canLearn } from '../engine/skilltree.ts';
 import type { SaveData } from '../save/types.ts';
-import { missedIn, mistOf, zones } from './content.ts';
-import { realm } from './realm.ts';
+import { missedIn, zones } from './content.ts';
+import { realmFor } from './realm.ts';
 import type { DockKey } from './Dock.tsx';
 import type { Overlay } from './flow.ts';
 import { departure, unmet } from '../engine/quest.ts';
@@ -37,10 +37,7 @@ export function pagesOf({ shelf: { save, act }, walk: { where, zone }, trip, ove
     if (!tabsOf(panelOf(tab), scene).some(([id]) => id === tab)) return;
     if (tab === 'nest') act({ type: 'tick' }); else if (panelOf(tab) === 'atlas') trip.mark();
     // 在鎮裡讀檔或推進故事後，還沒有走出城就能開全圖。
-    if (tab === 'map' && save) {
-      const step = mistOf(save.progress);
-      if (realm().mistStep !== step) realm().retreat(step);
-    }
+    if (tab === 'map' && save) realmFor(save.progress);
     show({ kind: 'panel', tab, ...(say ? { say } : {}) });
   };
   /** 底部列：開著的再點一次就闔上 */

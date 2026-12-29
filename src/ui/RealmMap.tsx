@@ -14,26 +14,26 @@ import { isReef } from '../engine/landform/reefs.ts';
 import { mapHint } from './terrain-notes.ts';
 import { heights } from '../engine/landform/index.ts';
 import { townStreams } from '../engine/landform/townwater.ts';
-import { MIST, type Pt } from '../engine/realm.ts';
+import { MIST, type Pt, type Realm } from '../engine/realm.ts';
 import mapImage from '../../assets/maps/kingdom.webp';
 import type { Zone } from '../content/schema.ts';
 import { rideTo, visited, type Ride } from '../engine/chart.ts';
 import { onOffer, stateOf, trackedOf, sealed } from '../engine/quest.ts';
 import type { SaveData } from '../save/types.ts';
-import { FAR, hostOf, inMist, kingdom, mistOf, quests, stopNamed, zones } from './content.ts';
+import { FAR, hostOf, inMist, kingdom, quests, stopNamed, zones } from './content.ts';
 import { spread } from '../engine/roam/whereabouts.ts';
 import { TUNE } from '../engine/roam/tune.ts';
 import { FoeFace } from './FoeFace.tsx';
 import type { Seek } from './FoeHome.tsx';
 import { lodges } from './homes.ts';
-import { realm, stampOf } from './realm.ts';
+import { lateRoads, realm, realmFor, stampOf } from './realm.ts';
 import './homes.css';
 
 const bend = [877,940] as const;
 
 // 底圖不印灰渡支路和河口灣。從行走地圖取回露出白霧的部分，各圖層共用。
-const EasternMist=memo(function EasternMist({step,hydro}:{step:number;hydro:boolean}){
-  const r=realm(), [a,b]=kingdom.finale.at, [size,east]=MIST[step]!;
+const EasternMist=memo(function EasternMist({r,step,hydro}:{r:Realm;step:number;hydro:boolean}){
+  const [a,b]=kingdom.finale.at, [size,east]=MIST[step]!;
   const visible=(path:readonly Pt[])=>{
     let d='',pen=false;
     for(const [x,y] of path){
@@ -45,6 +45,10 @@ const EasternMist=memo(function EasternMist({step,hydro}:{step:number;hydro:bool
   };
   const road=r.roads.lines.find(line=>line.at(-1)?.[0]===a && line.at(-1)?.[1]===b);
   const d=road && visible(road);
+  // 故事打開的路，底圖上沒有印
+  const late=lateRoads(r), byLand=late.filter(l=>r.isLand(...l[l.length>>1]!)).map(visible).join(''), bySea=late.filter(l=>!r.isLand(...l[l.length>>1]!)).map(visible).join('');
+  // 封住的舊路只剩一點痕跡
+  const old=r.old.map(o=>visible(o.pts)).join('');
   const bay=townStreams.find(s=>s.name==='灰渡河口灣')!;
   return <svg className="river-lines" viewBox={`0 0 ${kingdom.size.join(' ')}`} aria-hidden="true">
     <defs><radialGradient id="atlas-mist">
@@ -54,6 +58,9 @@ const EasternMist=memo(function EasternMist({step,hydro}:{step:number;hydro:bool
     </radialGradient></defs>
     <g fill="none" strokeLinejoin="round">
       {!hydro && step>0 && <path d={visible(bay.path)} stroke="#317793" strokeWidth="1.65"/>}
+      {old && <path d={old} stroke="#6d5a3a" strokeWidth="2.4" strokeDasharray="2 6" opacity=".75"/>}
+      {byLand && <><path d={byLand} stroke="#f4e7b8" strokeWidth="6.3" opacity=".9"/><path d={byLand} stroke="#874127" strokeWidth="3.2"/></>}
+      {bySea && <path d={bySea} stroke="#fff2c6" strokeWidth="2.6" strokeDasharray="5 6"/>}
       {d && <><path d={d} stroke="#744625" strokeWidth="5.5"/><path d={d} stroke="#eed69b" strokeWidth="3.6"/></>}
     </g>
     <ellipse cx={a+east} cy={b} rx={118*1.12*size} ry={96*1.12*size} fill="url(#atlas-mist)"/>
@@ -116,7 +123,7 @@ export function RealmMap({ head, save, at, zone, target, onRide, onWalk, onSeek 
   };
   const me = zone ? stopOf(zone) : at;
   const offers = onOffer(quests, progress).filter((q) => q.thread !== 'main').map((q) => ({ q, state: stateOf(q, progress) }));
-  realm().retreat(mistOf(progress)); // 照這一本存檔算白霧，不沿用前一本，免得地名提早露出來
+  realmFor(progress); // 照這一本存檔算白霧和打開的路，不沿用前一本，免得地名提早露出來
   const road = !!zone || realm().byRoad(...at);
   // 塔前的幾張圖在長明城裡，城區也在自己的城裡，目標和委託都標在城上
   const goal = target && (hostOf(target) ?? target), inside = (zone: string, z: Zone) => zone === z.id || zones.some((o) => o.id === zone && o.ward === z.id);
@@ -161,7 +168,7 @@ export function RealmMap({ head, save, at, zone, target, onRide, onWalk, onSeek 
       {book && <Geography progress={progress} shown={spots.map(s=>s.z.name)} initial={pin} jump={jump} peaks={peaks} at={location} name={pick?.name ?? pin?.name ?? (probe ? '測量點' : zone?.name ?? '這裡')} locate={locate} summit={summit}/>}
       <ZoomSheet focus={compare ? bend : focus} onRead={topo ? read : undefined} me={me} size={kingdom.size} kmPerUnit={kingdom.geo.kmPerUnit}>
         <img key={topo ? 'terrain' : 'map'} draggable={false} src={topo ? levels : mapImage} alt={hydro ? "洛恩王國水文圖" : topo ? "洛恩王國等高線圖" : "洛恩王國全圖"} />
-        <EasternMist step={realm().mistStep} hydro={hydro}/>
+        <EasternMist r={realm()} step={realm().mistStep} hydro={hydro}/>
         {compare && <Channels/>}
         {hydro && <WaterChart key={realm().mistStep}/>}
         {peaks && <MountainChart at={location} level={level}/>}
