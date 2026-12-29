@@ -1,5 +1,7 @@
 /** 試玩版的儲存位置：登入 claude.ai 時存在個人資料區，否則存在瀏覽器 */
 import type { Backend } from '../save/book.ts';
+import type { SaveData } from '../save/types.ts';
+import { guarded } from './slot-lock.ts';
 import { keep, setAside } from './vault.ts';
 
 interface Snap { exists: boolean; data(): Record<string, unknown> | undefined; metadata: { fromCache: boolean } }
@@ -42,15 +44,26 @@ function device(): Backend | null {
     // 滿到連幾個字都寫不進去，架上的書還讀得到：照樣用裝置，寫不進去由紙條說。讀也讀不到、或一本書都沒有，才放在記憶體裡，封面會先說存不起來
     try { if (Array.from({ length: SLOTS }, (_, i) => localStorage.getItem(key(i))).every((t) => t === null)) return null; } catch { return null; }
   }
+  const read = (slot: number): unknown => {
+    const text = localStorage.getItem(key(slot));
+    if (text === null) return null;
+    try { return JSON.parse(text) as unknown; } catch { return text; }
+  };
+  const put = (slot: number, save: SaveData) => {
+    localStorage.setItem(key(slot), JSON.stringify(save));
+    void keep(save, Array.from({ length: SLOTS }, (_, i) => /"book":"([0-9a-f]+)"/.exec(localStorage.getItem(key(i)) ?? '')?.[1] ?? ''));
+  };
   return {
     where: 'device',
-    read: async (slot) => { const t = localStorage.getItem(key(slot)); if (t === null) return null; /* 壞掉的原文照樣交出去，由讀檔那一步認出來，不拖累另外兩本 */ try { return JSON.parse(t) as unknown; } catch { return t; } },
-    write: async (slot, save) => {
-      localStorage.setItem(key(slot), JSON.stringify(save));
-      // 三本書的代號直接從文字裡找，不必整本解開
-      void keep(save, Array.from({ length: SLOTS }, (_, i) => /"book":"([0-9a-f]+)"/.exec(localStorage.getItem(key(i)) ?? '')?.[1] ?? ''));
-    },
-    remove: async (slot) => localStorage.removeItem(key(slot)), aside: setAside,
+    read: async slot => read(slot),
+    write: async (slot, save) => put(slot, save),
+    remove: async slot => localStorage.removeItem(key(slot)), aside: setAside,
+    commit: (slot, expected, next) => guarded(slot, () => {
+      if (JSON.stringify(read(slot)) !== JSON.stringify(expected)) return false;
+      if (next) put(slot, next);
+      else localStorage.removeItem(key(slot));
+      return true;
+    }),
   };
 }
 function memory(): Backend {

@@ -3,16 +3,22 @@ import { Broke, Cut, Gone, Stalled, Unread, within } from '../../assets/runtime/
 import { BUILD } from './version.ts';
 
 type Look = () => Promise<{ build?: unknown }>;
-let look: Look | null = null, last = -Infinity, known = false;
+let look: Look | null = null, last = -Infinity, known = false, lookup = 0;
 /** 只有網站版會設定來源（main-packs.ts）；其他地方永遠當作沒有新版 */
-export const editionFrom = (l: Look | null): void => { look = l; last = -Infinity; known = false; };
+export const editionFrom = (l: Look | null): void => { lookup++; look = l; last = -Infinity; known = false; };
 
 const PATIENCE = 4000, GAP = 60_000;
 /** 看一眼 version.json；看不到就是 null，不知道有沒有新版 */
-async function see(now: number): Promise<boolean | null> {
+async function see(now: number, live = () => true): Promise<boolean | null> {
   if (!look) return null;
   last = now;
-  try { const { build } = await look(); return known = typeof build === 'string' && build !== BUILD; } catch { return null; }
+  const mine = ++lookup;
+  try {
+    const { build } = await look();
+    const newer = typeof build === 'string' && build !== BUILD;
+    if (mine === lookup && live()) known = newer;
+    return newer;
+  } catch { return null; }
 }
 /** 封面和鎮上的小紙條用：一分鐘最多看一次，看不到就下次再說。沒有人在等，慢一點回來也算數（剛打開時手機很忙） */
 export async function renewed(now = Date.now()): Promise<boolean> {
@@ -30,8 +36,9 @@ export const reopens = (fault: Fault, tries: number): boolean => fault === 'rene
  * 版本檔問得到，也要看這一份是怎麼沒的：在路上斷掉（Cut）的不下定論，那麼小的檔案過得去，不表示大的也過得去。
  * 沒有版本檔可問的（單機版），看不出原因就照舊說斷線。
  */
-export async function faultOf(e: unknown): Promise<Fault> {
-  const asked = !!look, newer = await within(see(Date.now()), PATIENCE).catch(() => null);
+export const faultOf = (e: unknown): Promise<Fault> => faultDuring(e, () => true);
+export async function faultDuring(e: unknown, live: () => boolean): Promise<Fault> {
+  const asked = !!look, newer = await within(see(Date.now(), live), PATIENCE).catch(() => null);
   if (newer) return 'renewed';
   if (e instanceof Gone) return 'gone';
   if (e instanceof Stalled) return 'slow';

@@ -18,6 +18,17 @@ import { voice } from './voice.ts';
 /** 從架上拿掉一本。讀不出來的，先把原文收起來，搬存檔那一頁還拿得到；收不起來就不刪，回傳 false。sure：已經帶走原檔，孩子說還是要刪 */
 export async function dropBook(b: Backend, slot: number, s: Slot | undefined, sure = false): Promise<boolean> {
   if (s && 'broken' in s) try { await setAside(slot, s.raw); } catch (e) { console.warn('原文收不起來', e); if (!sure) return false; }
+  if (b.commit) {
+    const raw = await b.read(slot);
+    if (!s || raw == null) return false;
+    if ('broken' in s) {
+      if (JSON.stringify(s.raw) !== JSON.stringify(raw)) return false;
+    } else {
+      const latest = parseSave(raw);
+      if (latest.sync.rev !== s.save.sync.rev || latest.sync.book !== s.save.sync.book || latest.sync.updatedAt !== s.save.sync.updatedAt) return false;
+    }
+    return b.commit(slot, raw, null);
+  }
   await b.remove(slot);
   return true;
 }
@@ -61,7 +72,16 @@ export function useShelf(given: Backend | undefined) {
     },
     /** 把別處搬來的存檔放進空位；由伺服器結算的地方（Muse space）不能這樣放 */
     take: backend && !backend.send ? async (slot: number, data: SaveData): Promise<boolean> => {
-      try { if (await backend.read(slot)) return false; await backend.write(slot, data); setSlots((all) => all?.map((x, i) => (i === slot ? { save: data } : x)) ?? null); return true; } catch (e) { console.warn('搬不進來', e); return false; }
+      try {
+        if (backend.commit) {
+          if (!await backend.commit(slot, null, data)) return false;
+        } else {
+          if (await backend.read(slot)) return false;
+          await backend.write(slot, data);
+        }
+        setSlots((all) => all?.map((x, i) => (i === slot ? { save: data } : x)) ?? null);
+        return true;
+      } catch (e) { console.warn('搬不進來', e); return false; }
     } : null,
     open: (slot: number, data: SaveData) => { book.current?.close(); book.current = new Book(backend!, slot, data, content, refresh); held.book = book.current; },
     close: () => { book.current?.close(); book.current = null; held.book = null; void list(backend!); },

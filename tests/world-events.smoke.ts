@@ -97,3 +97,43 @@ test('改去另一站後，較晚回來的錯誤不會把舊的重試按鈕帶�
     expect(seen).toEqual(['乙', '手札', '重試丙']);
   });
 });
+
+test('取消已失敗的換場，查版本回來也不跳出重試，重新出發時立刻清空舊提示', async () => {
+  hush();
+  let notice!: Notice;
+  function Probe() { notice = useNotice(); return null; }
+  await onPage(createElement(Probe), async (_, step) => {
+    const trip = new Crossing(() => {}), seen: string[] = [];
+    const query = Promise.withResolvers<{ build: string }>();
+    editionFrom(() => query.promise);
+    await step(() => trip.go('甲', notice.ready, async () => { throw Error('舊站'); }, () => seen.push('甲')));
+    expect(notice.pending()).toBe(true);
+    await step(() => trip.cancel());
+    await step(() => query.resolve({ build: '過期' }));
+    expect(notice.pending()).toBe(false);
+    expect(notice.wait).toBeNull();
+    editionFrom(null);
+    await step(() => trip.go('乙', notice.ready, async () => { throw Error('乙站'); }, () => seen.push('乙')));
+    expect(notice.wait?.why).toBe('乙站');
+    const retry = notice.wait!.retry!, next = Promise.withResolvers<void>();
+    await step(() => trip.go('丙', notice.ready, () => next.promise, () => seen.push('丙')));
+    expect(notice.wait).toBeNull();
+    await step(() => retry());
+    await step(() => next.resolve());
+    expect(seen).toEqual(['丙']);
+    expect(notice.pending()).toBe(false);
+  });
+});
+
+test('失敗的換場可以重試，同一趟只抵達一次', async () => {
+  hush();
+  let notice!: Notice, runs = 0, arrived = 0;
+  function Probe() { notice = useNotice(); return null; }
+  await onPage(createElement(Probe), async (_, step) => {
+    const trip = new Crossing(() => {});
+    await step(() => trip.go('渡口', notice.ready, async () => { if (++runs === 1) throw Error('渡口'); }, () => { arrived++; }));
+    const retry = notice.wait!.retry!;
+    await step(() => { retry(); retry(); });
+    expect([runs, arrived, notice.wait, notice.pending()]).toEqual([2, 1, null, false]);
+  });
+});

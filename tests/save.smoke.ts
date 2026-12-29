@@ -274,6 +274,21 @@ describe('edge：寫入', () => {
     const open = (s: SaveData) => new Book(backend, 0, s, content, () => {}, () => new Date(T0.getTime() + tick++), 60_000);
     return { box, open };
   };
+  test('兩頁同一刻按存檔，後寫者等玩家選擇後才覆寫', async () => {
+    const { box, open } = make(), first = open(defaultSave('測試', 3, T0));
+    expect(await first.saveNow()).toBe(true);
+    const a = open(parseSave(box.v)), b = open(parseSave(box.v));
+    a.act({ type: 'sound', on: false });
+    b.act({ type: 'voice', on: false });
+    expect(await Promise.all([a.saveNow(), b.saveNow()])).toEqual([true, false]);
+    const stored = parseSave(box.v);
+    expect([stored.sync.rev, stored.settings.sound, stored.settings.voice]).toEqual([2, false, true]);
+    expect(b.state).toBe('conflict');
+    expect(b.other).toEqual(stored);
+    await b.keepMine();
+    expect(parseSave(box.v).settings.voice).toBe(false);
+    for (const x of [first, a, b]) x.close();
+  });
   test('兩台裝置同時玩會停下來詢問，選擇後才覆寫', async () => {
     const { box, open } = make(), first = open(defaultSave('測試', 3, T0));
     first.act({ type: 'pet' }); await first.flush();
@@ -300,6 +315,49 @@ describe('edge：寫入', () => {
 
 describe('edge：伺服器結算（Muse space）', () => {
   const s = defaultSave('測試', 3, T0);
+  test('送出中又多一筆，換檔和立即存檔都要等到最後一批', async () => {
+    const wait = Promise.withResolvers<void>(), sizes: number[] = [];
+    let row: unknown = null;
+    const book = new Book({ where: 'cloud', aside: null, read: async () => row, write: async () => {}, remove: async () => {},
+      send: async (_, batch) => {
+        sizes.push(batch.actions.length);
+        await wait.promise;
+        return row = settleBatch(row, batch, T0, content).save;
+      } }, 0, s, content, () => {}, () => T0, 60_000);
+    for (let i = 0; i < 200; i++) book.act({ type: 'sound', on: false });
+    const auto = book.flush();
+    book.act({ type: 'voice', on: false });
+    const leave = book.saveNow();
+    expect(book.state).toBe('saving');
+    wait.resolve();
+    await auto;
+    expect(await leave).toBe(true);
+    expect(sizes).toEqual([200, 1]);
+    expect(parseSave(row).settings.voice).toBe(false);
+    expect(book.save).toEqual(parseSave(row));
+    book.close();
+  });
+  test('中間一批已結算才斷線，原批重送，尾筆不漏也不重複加經驗', async () => {
+    let row: unknown = null;
+    const sent: Batch[] = [];
+    const book = new Book({ where: 'cloud', aside: null, read: async () => row, write: async () => {}, remove: async () => {},
+      send: async (_, batch) => {
+        sent.push(batch);
+        row = settleBatch(row, batch, T0, content).save;
+        if (sent.length === 2) throw Error('回覆中斷');
+        return row;
+      } }, 0, s, content, () => {}, () => T0, 60_000);
+    for (let i = 0; i < 400; i++) book.act(i === 200 ? { type: 'win', foe: 'ox' } : { type: 'sound', on: false });
+    book.act({ type: 'voice', on: false });
+    expect(await book.saveNow()).toBe(false);
+    expect(book.state).toBe('failed');
+    expect(await book.saveNow()).toBe(true);
+    expect(sent.map(b => b.actions.length)).toEqual([200, 200, 200, 1]);
+    expect(sent[1]!.id).toBe(sent[2]!.id);
+    expect([book.save.dragon.xp, book.save.settings.voice]).toEqual([30, false]);
+    expect(book.save).toEqual(parseSave(row));
+    book.close();
+  });
   test('同一批重送不重複給獎勵；前端不能送排程專用動作；沒有存檔要先開檔', () => {
     const batch: Batch = { id: 'b1', actions: [{ type: 'win', foe: 'ox' }, { type: 'evolve', hearts: ['fire'] }], fresh: { name: '測試', grade: 3 } };
     const one = settleBatch(null, batch, T0, content), two = settleBatch(one.save, batch, T0, content);

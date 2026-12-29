@@ -2,12 +2,12 @@
  * 再按同一個地方，沿用同一趟；改去別的地方，前一趟作廢，備好了也不換場。畫面在 world/index.ts */
 
 /** 先備好內容與圖再繼續（useNotice.ts） */
-type Ready = (job: () => Promise<unknown>, then: () => void, abandon?: () => void) => void;
+type Ready = (job: () => Promise<unknown>, then: () => void, abandon?: () => void, signal?: AbortSignal) => void;
 /** 這一趟還算不算數 */
 export type Live = () => boolean;
 
 export class Crossing {
-  private turn = 0;
+  private trip: AbortController | null = null;
   /** 正在備料的那一趟要去哪裡 */
   private to: string | null = null;
   private quit: () => void = () => {};
@@ -15,17 +15,19 @@ export class Crossing {
   constructor(private drop: () => void) {}
   /** 不去了：遇敵、回封面，或是改去別的地方 */
   cancel(): void {
-    this.turn++;
+    const old = this.trip;
+    this.trip = null;
+    old?.abort(); // 出錯後查版本或等重試時，to 已清空，提示也要收掉。
     if (this.to === null) return;
     this.to = null; this.quit(); this.drop();
   }
   go(to: string, ready: Ready, prepare: (live: Live) => Promise<unknown>, then: () => void): void {
     if (this.to === to) return;
-    let mine = -1;
-    const live = () => mine === this.turn;
+    this.cancel();
+    const mine = this.trip = new AbortController();
+    const live = () => mine === this.trip;
     ready(() => {
-      this.cancel();
-      mine = this.turn; this.to = to;
+      this.to = to;
       // 作廢的那一趟馬上算完，等待的紙條才不會一直掛著
       const over = new Promise<void>((ok) => { this.quit = ok; });
       return Promise.race([over, prepare(live).catch((e: unknown) => {
@@ -37,7 +39,7 @@ export class Crossing {
       if (!live()) return;
       this.to = null;
       then();
-    }, () => { if (live()) this.cancel(); });
+    }, () => { if (live()) this.cancel(); }, mine.signal);
   }
 }
 
