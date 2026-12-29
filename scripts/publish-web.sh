@@ -30,6 +30,8 @@ keep_from() {
   fi
   # 0.7.0 以前的 release.json 沒有寫字型：整組留著，舊頁面走到才下載的章名、署名才不會變成別的字
   echo "$files" | grep -q woff2 || files="$files $(git ls-tree --name-only "$1" img/ | grep -E '\.(woff2|ttf)$' || true)"
+  # 全圖的底圖換名就會不見：舊頁面開著看地圖，底圖會空白，所以也留一版
+  files="$files $(git ls-tree --name-only "$1" img/ | grep -E '/kingdom-[a-z0-9]+\.webp$' || true)"
   local n=0 f blob
   for f in $files; do
     git ls-files --error-unmatch "$f" >/dev/null 2>&1 && continue
