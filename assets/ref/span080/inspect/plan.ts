@@ -1,7 +1,7 @@
 // 只在開發巡檢使用，世界像素與地圖格的換算集中在這裡。
 import { HALF, SCALE as S, type Pt, type Realm } from '../../../../src/engine/realm.ts';
 import { TILE } from '../../../../src/ui/world/land.ts';
-import { roads } from '../../../../docs/roads080/routes.json';
+import { roads } from '../plan082.ts';
 import { forks080 } from '../../../map/span080/forks/sheet.ts';
 export interface Line {id:string; pts:readonly Pt[]; half:number; trail:boolean}
 export interface Point {id:string; x:number; y:number; km:number; half:number; nx:number; ny:number}

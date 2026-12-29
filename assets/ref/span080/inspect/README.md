@@ -1,3 +1,23 @@
+# 0.8.2 試鋪巡檢
+
+[81 段路](interval.csv) · [42 趟步行](journeys.csv) · [117 處候選](proposed.csv) · [觀察與小註](observations.csv)
+
+在根目錄執行，預覽程式只監聽本機。三種模式分別啟動，用完先停止上一個伺服器。命令列的 Playwright 和 Chromium 為開發工具。
+
+1. `bun assets/ref/span080/inspect/ecology.ts` 和 `bun assets/ref/span080/inspect/interval.ts` 核對試鋪世界與清冊。複核資料後可個別加 `--write`。24 處季節及 3 處潮況觀察共有 108 筆，沿用 25 張對照圖。另有 4 處古物發現。舊圖只有 3 處相容的時節觀察。動物落點覆蓋仍引用 0.8.1 表，須等正式換檔複驗。
+2. `bun assets/ref/span080/site.ts`。另開終端執行 `node assets/ref/span080/shoot.cjs /tmp/scenes082`，再執行 `bun assets/ref/span080/inspect/catalog.ts /tmp/scenes082 /tmp/atlas082.html`。離線圖冊可搜尋、放大、切換 45 張淨景並試讀剖面。相同環境比對 180 張照片及圖鍵，瀏覽器和字型差異也可能改變摘要，核圖後才加 `--write`。每處額外預載圖鍵最多 10 個。
+3. `ROAD_INSPECT=1 bun assets/ref/span080/site.ts`。另開終端執行 `node assets/ref/span080/inspect/run.cjs /tmp/roads plan`。1,147 塊地磚、1,483 條接縫、96,896 處路心、647,742 處橫向讀值，橋區另計 30,530 處。3,446 件前景。沒有缺口、凸出、擋路或讀圖錯誤。最大相鄰轉角 9.17 度。四個狹角岔路和折返處另留十二張照片。
+4. `ROAD_WALK=1 bun assets/ref/span080/site.ts`。另開終端執行 `node assets/ref/span080/inspect/ride.cjs /tmp/mobile phone` 和 `node assets/ref/span080/inspect/ride.cjs /tmp/desk desktop pass-bridge w5-after-the-big-wind paper-library west-coast-1`。390 × 844 的 14 條短程共 1,327 幀，跨區 10 次，約 4,530 萬點。1024 × 720 的四條共 394 幀，約 3,079 萬點。對齊相同世界座標，在畫角色之前比較相鄰幀的靜態地景，沒發現跳圖。這項測試會強制建磚與讀回像素，無法反映手機 GPU、實際遊戲幀率或網路延遲。
+
+## 走多久才有得看
+
+退霧後每隔最多 25 公尺用地表步速累加。只算從路心能觸發的城站、支線、固定見聞與地景。忽略隨機遇敵、任務後痕跡和強制戰鬥。44 個超過 30 秒的空檔分布在 40 段，最久 239.8 秒。將路段首尾接起來後，42 趟純步行中 36 趟超過 30 秒。
+
+先在單段找出 99 處，再接續岔路合併補找 18 處。避開既有停步點、橋面和溪溝，按地勢與棲地權重試選圖鍵。候選點沿路前後每 250 公尺取樣，左右各一公里。試放後最長 29.7 秒，長明城到石磨鎮與石磨鎮到三燈港各 28.8 秒。這是依路心讀取位置的預估，還沒入正式內容。下一步要逐點配見聞、審景、核對霧牆及互動優先順序。手動繞路與尚未解鎖的旅程不能套用此值。
+
+---
+
+# 前批巡檢（0.8.1，以下為歷史記錄）
 # 王國道路實景巡檢
 
 [同一座標修正前後，左舊右新](road-review.jpg)。由上往下是鏡湖小船、東岸碼頭、山腳車路的色縫、舊運糧線的折返車轍、西岸小徑的轉角。折返處保留原道路的走向與行走範圍。

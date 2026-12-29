@@ -12,7 +12,7 @@ import { realm, travelMarks, roadTraces } from '../../../../src/ui/realm.ts';
 import { roadFile } from '../../../../src/ui/road/art.ts';
 import { LandImages } from '../../../../src/ui/world/district.ts';
 import { reaches } from '../../../map/span080/sheet.ts';
-import { preview } from '../preview.ts';
+import { preview, marks082 } from '../preview.ts';
 import { paths, walk, compare, directions, forks } from './plan.ts';
 
 const current=location.search.includes('current');
@@ -27,7 +27,7 @@ const images=new LandImages(async key=>{
 });
 const survey=new Survey(world,world.faded,images.art,0);
 const ground=survey.ground;
-const fixtures=[...survey.fixtures,...wayside(travelMarks(world,roadTraces,()=>''))];
+const fixtures=[...survey.fixtures,...wayside(current?travelMarks(world,roadTraces,()=>''):marks082(world))];
 const scatter=(i:number,j:number)=>survey.sow(i+'/'+j,fixtures);
 const blocked:{key:string;x:number;y:number;intrusion:number}[]=[];
 let scannedProps=0;

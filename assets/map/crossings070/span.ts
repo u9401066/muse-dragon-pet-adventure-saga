@@ -1,5 +1,6 @@
-import type { Reach } from '../span080/sheet.ts';
-import { SCALE, sample } from '../../../src/engine/realm.ts';
+import type { Gully, Reach } from '../span080/sheet.ts';
+import { SCALE, length, sample, type Realm } from '../../../src/engine/realm.ts';
+import { shallows } from '../../../src/ui/world/riverbed.ts';
 
 type Paint = CanvasRenderingContext2D;
 export type SpanArt = Readonly<Record<string,HTMLImageElement|undefined>>;
@@ -15,69 +16,86 @@ export function frame(g:Paint,b:Reach) {
   g.translate(b.at[0]*SCALE,b.at[1]*SCALE);
   g.rotate(b.angle);
 }
-// 小溪只補橋旁能看見的一段。溝口以細礫散開，不能看見切成一條直線的頭尾。
-export function swale(g:Paint,b:Reach,art:SpanArt) {
-  if(!b.bend)return;
+// 中線與水寬直接使用通行資料。石岸向外淡去，接到真河的溝口只消去石岸，保留水色。
+export function swale(g:Paint,b:Gully,art:SpanArt,realm:Realm) {
+  const {path,half}=b, first=path[0]!, last=path.at(-1)!, w=half*2*SCALE;
+  const seed=round(first[0]*29+first[1]*39), ditch=b.id==='stele'||b.id==='pear-stone';
   g.save();
-  g.translate(b.at[0]*SCALE,b.at[1]*SCALE);
-  // 沒畫出泥路的草原與廢道仍有土覆蓋溝身。由兩側涵口的壓頂收邊。
-  if(b.id==='drain-43'||b.id==='drain-65'){
-    const land=new Path2D(),soil=new Path2D();
-    land.rect(-1000,-1000,2000,2000);
-    soil.rect(-b.beam,-b.lane/2,b.beam*2,b.lane);
-    land.addPath(soil,new DOMMatrix().rotate(b.angle*180/Math.PI));
-    g.clip(land,'evenodd');
-  }
-  if(b.id==='drain-47'||b.id==='drain-50'){
-    // 灰渡兩條岸溝流入同一條河，在近岸停住，攔掉對岸多出來的石堤。
-    const mouth=new Path2D();
-    const dx=(1006.94-b.at[0])*SCALE,dy=(1007.04-b.at[1])*SCALE;
-    const bank=new Path2D();bank.rect(-900,-950,1800,920);
-    mouth.addPath(bank,new DOMMatrix().translate(dx,dy).rotate(-.644*180/Math.PI));
-    g.clip(mouth);
-  }
-  g.rotate(b.flow);
-  const [left,right]=b.bend;
-  const w=b.width, half=Math.min(152,42+b.lane*.52/Math.abs(Math.sin(b.angle-b.flow)));
-  const len=half+(b.id==='stele'||b.id==='pear-stone'?126:292);
-  const seed=round(b.at[0]*29+b.at[1]*39);
-  const side=(x:number)=>{
-    const t=max(0,(abs(x)-half)/(len-half));
-    const v=min(1,max(0,(abs(x)-half*.55)/95));
-    const n=sin(x*.034+seed)*.63+sin(x*.015+seed*.3)+sin(x*.076+seed)*.19;
-    return (x<0?left:right)*t*t + n*min(18,w*.72)*v;
-  };
   const bed=new Path2D();
-  for(let x=-len;x<=len+3;x+=4)bed.lineTo(x,side(x));
-  for(const [color,size] of [['#52402558',w+17],['#b09870be',w+11],['#574736c4',w+5],['#476667ee',w+1],['#699889ff',w*.76],['#84a99d9e',w*.47]] as const){
-    const l=g.createLinearGradient(-len,0,len,0);
-    l.addColorStop(0,color.slice(0,7)+'00');l.addColorStop(.25,color);l.addColorStop(.75,color);l.addColorStop(1,color.slice(0,7)+'00');
-    g.strokeStyle=l;g.lineWidth=size;g.lineJoin='round';g.stroke(bed);
+  for(const [x,y] of path)bed.lineTo(x*SCALE,y*SCALE);
+  g.lineJoin='round';
+  g.lineCap='round';
+  const bands=[
+    ['#42362248',w+12],['#92785298',w+8],['#dec898ad',w+4],
+    ['#6eaaa2ff',w],['#316e7680',w*.68],
+  ] as const;
+  for(const [color,size] of bands){
+    const l=g.createLinearGradient(first[0]*SCALE,first[1]*SCALE,last[0]*SCALE,last[1]*SCALE);
+    const clear=color.slice(0,7)+'00';
+    l.addColorStop(0,clear);
+    l.addColorStop(.12,color);
+    l.addColorStop(.88,color);
+    l.addColorStop(1,b.mouth&&size<=w?color:clear);
+    g.lineWidth=size;g.strokeStyle=l;g.stroke(bed);
   }
-  // 轉折內側多碎石、外側留深色水邊。位置穩定，不按磚塊重新擲點。
-  for(let i=0;i<145;i++){
-    const draw=(k:number)=>sample(seed,i,k);
-    const x=(draw(1)*2-1)*len, y=side(x);
-    g.globalAlpha=min(1,(len-abs(x))/(len*.3));
-    if(i%4===0){
-      g.fillStyle='#d2e6d251';
-      g.beginPath();g.ellipse(x,y+(draw(2)-.5)*w*.67,draw(3)*3+.5,.7,side(x+1)-y,0,7);g.fill();
+  // 與遊戲支流共用碎礫、水紋與落差起沫的算法。
+  const wash=(x:number,y:number,u:number,v:number,ink:string,alpha:number)=>{
+    g.save();g.translate(x,y);g.scale(u,v);
+    const light=g.createRadialGradient(0,0,0,0,0,1);
+    light.addColorStop(0,ink);light.addColorStop(1,ink+'00');
+    g.globalAlpha*=alpha;g.fillStyle=light;g.fillRect(-1,-1,2,2);
+    g.restore();
+  };
+  // 沿每段等距分布，不在地磚邊界重新擲點。岸石與蘆草朝向畫面上方。
+  const total=length(path)*SCALE;
+  let from=0;
+  for(let j=1;j<path.length;j++){
+    const [x,y]=path[j-1]!, [u,v]=path[j]!;
+    const size=Math.hypot(u-x,v-y)*SCALE, angle=Math.atan2(v-y,u-x);
+    const c=cos(angle),s=sin(angle);
+    for(let i=ceil(from/5);i*5<from+size;i++){
+      const draw=(k:number)=>sample(seed,i,k);
+      const t=i*5, d=t-from;
+      const cx=x*SCALE+d*c,cy=y*SCALE+d*s;
+      g.globalAlpha=min(1,t/48,(total-t)/48);
+      if(i%3===0)shallows(g,realm,wash,cx,cy,seed+i,angle,w/2,false,ditch?0:undefined);
+      const side=draw(4)<.5?-1:1;
+      if(!ditch&&sin(t*.07+side*seed)+draw(6)<.6)continue;
+      const offset=side*(w*.54+draw(5)*(ditch?4:9)),X=cx-s*offset,Y=cy+c*offset;
+      const rock=art[draw(7)>.43?'rock-a':'rock-b'],r=3+(ditch?9:15)*draw(8)**3;
+      g.fillStyle=draw(9)<.5?'#57453273':'#bba67996';
+      g.beginPath();g.ellipse(X,Y,r*.7,r*.36,draw(8)*.4,0,7);g.fill();
+      if(rock?.naturalWidth&&r>6)g.drawImage(rock,X-r/2,Y-r*.5,r,r*.72);
+      const herb=art['reed'];
+      if(draw(10)<.14&&herb?.naturalWidth)g.drawImage(herb,X-11,Y-16,24,19);
     }
-    const sign=draw(4)<.5?-1:1;
-    const edge=y+sign*(w*.54+draw(5)*9);
-    if(sin(x*.07+sign*seed)+draw(6)<0)continue;
-    const rock=art[draw(7)>.43?'rock-a':'rock-b'],size=3+15*draw(8)**3;
-    g.fillStyle=draw(9)<.5?'#57453273':'#bba67996';
-    g.beginPath();g.ellipse(x,edge,size*.7,size*.36,draw(8)*.4,0,7);g.fill();
-    if(rock?.naturalWidth&&size>6)g.drawImage(rock,x-size/2,edge-size*.5,size,size*.72);
-    const herb=art['reed'];
-    if(draw(10)<.14&&herb?.naturalWidth)g.drawImage(herb,x-11,edge-16,24,19);
+    from+=size;
+  }
+  g.restore();
+}
+
+// 四村石橋下是短乾床。只鋪砂礫與卵石，避開通往第二村的小徑。
+function gravel(g:Paint,b:Reach,art:SpanArt) {
+  const h=b.lane/2+64;
+  g.save();
+  g.rotate(b.flow-b.angle);
+  const soil=g.createLinearGradient(-h,0,h,0);
+  soil.addColorStop(0,'#98775100');soil.addColorStop(.35,'#78624acb');
+  soil.addColorStop(.65,'#78624acb');soil.addColorStop(1,'#98775100');
+  g.fillStyle=soil;g.beginPath();g.ellipse(0,0,h,17,0,0,7);g.fill();
+  for(let i=0;i<72;i++){
+    const x=(sample(i,901,0)*2-1)*h,y=(sample(i,901,1)-.5)*31;
+    const rock=art[i%2?'rock-a':'rock-b'], w=4+sample(i,901,2)*13;
+    g.globalAlpha=min(1,(h-abs(x))/24);
+    g.fillStyle=i%3?'#625240a9':'#ccb993';
+    g.beginPath();g.ellipse(x,y,w*.53,w*.29,0,0,7);g.fill();
+    if(rock?.naturalWidth&&w>8)g.drawImage(rock,x-w/2,y-w*.52,w,w*.7);
   }
   g.restore();
 }
 // 挖路面的遮罩留在道路的圖層內，避免原有泥路蓋到橋底與兩座斷橋的踏石。
 export function cutDeck(g:Paint,b:Reach) {
-  if(b.kind==='drain')return;
+  if(b.drain!==undefined)return;
   const h=b.beam/2-(b.kind==='ferry'?28:11);
   const shape=new Path2D();
   shape.rect(-h,-b.lane*.5-26,h*2,b.lane+52);
@@ -163,14 +181,21 @@ function ferry(g:Paint,b:Reach,a:SpanArt,progress:number) {
     shadow(g,pos,6,43,16);g.drawImage(boat,pos-41,-13,82,28);
   }
 }
-export function drawSpan(g:Paint,b:Reach,art:SpanArt,progress=0) {
+export function drawSpan(g:Paint,b:Reach,art:SpanArt,progress=0,sideExit=false) {
   g.save();frame(g,b);
   if(b.kind==='broken'||b.kind==='ford')stepping(g,b,art);
   else if(b.kind==='ferry')ferry(g,b,art,progress);
   else {
     const stone=b.kind==='stone'||b.kind==='causeway',h=b.beam/2,w=b.lane/2+7;
     const n=b.id==='bay-mouth'?4:b.kind==='causeway'?3:b.kind==='pile'?2:1;
+    if(b.id==='story-stone')gravel(g,b,art);
     shadow(g,2,10,h+22,w+26);
+    // 榕樹橋的故事小徑從橋中間向西岔出，留一段側棧道，近側欄繩必須讓出路口。
+    if(sideExit){
+      g.save();g.translate(4,w-4);g.rotate(Math.PI/2);
+      deck(g,b,art,'wood',0,-24,65,48);
+      g.restore();
+    }
     const arch=art['span-arch'];
     for(let i=0;i<n;i++){
       const u=i*b.beam/n-h,v=u+b.beam/n;
@@ -179,12 +204,18 @@ export function drawSpan(g:Paint,b:Reach,art:SpanArt,progress=0) {
         g.transform(1,(ordinate(b,v)-ordinate(b,u))/(v-u),sin(b.angle),cos(b.angle),0,0);
         g.drawImage(arch,0,0,v-u+1,min(31,(v-u)*.45+8));g.restore();
       }
-      if(i>0||!stone){
+      if((i>0||!stone)&&(!sideExit||abs(u)>34)){
         post(g,art,b,stone?'pier':'pile',u,w+ordinate(b,u)+14,stone?21:14);
       }
     }
     deck(g,b,art,stone?b.kind:'wood',-h,-w,b.beam,2*w);
-    fence(g,b,art,stone,-1,w-5);fence(g,b,art,stone,1,w-3);
+    fence(g,b,art,stone,-1,w-5);
+    if(sideExit){
+      const opening=new Path2D();
+      opening.rect(-h-16,-w,h-9,2*w+20);opening.rect(33,-w,h-17,2*w+20);
+      g.clip(opening);
+    }
+    fence(g,b,art,stone,1,w-3);
     if(b.id==='stele')post(g,art,b,'marker',-h-15,-w-6,31);
   }
   g.restore();

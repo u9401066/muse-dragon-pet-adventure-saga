@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>洛恩王國 · 橋渡與路口巡檢</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4efdf;color:#312819;font:16px/1.6 system-ui,sans-serif}header{background:#173934;color:#fff8db;padding:28px 5vw 18px}
+h1{font:600 clamp(24px,4vw,36px) serif;margin:2px 0 10px}small{font-size:13px;letter-spacing:1.5px;color:#dbc68c}nav{background:#fff8e9;padding:14px 5vw;display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:sticky;top:0;z-index:2;box-shadow:0 3px 12px #48311e1f}input,select,button{font:inherit;min-height:44px;border-radius:6px;background:white;border:1px solid #b69a69;padding:6px 12px;max-width:100%}button{cursor:pointer;background:#174d42;color:white;border-color:#174d42}main{max-width:1490px;margin:auto;padding:24px 5vw;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(238px,100%),1fr));gap:20px}figure{margin:0;background:#fffaf0;border:1px solid #d8c8aa;box-shadow:0 2px 8px #65472212;border-radius:6px;overflow:hidden}img{width:100%;height:auto;display:block;background:#e6dfc8;cursor:zoom-in}figcaption{padding:12px;overflow-wrap:anywhere}b{display:block;font-size:18px;color:#7d341f}span{display:block;color:#675742;font-size:14px}output{margin-left:auto}dialog{max-width:95vw;max-height:96vh;padding:10px;border:0;background:#fff8e9;border-radius:6px}dialog img{width:auto;max-width:88vw;max-height:73vh;margin:auto;cursor:zoom-out}dialog::backdrop{background:#0e211fe6}footer{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+</style>
+<header><small>洛恩王國　／　0.8.2 試鋪</small><h1>橋渡與路口巡檢</h1>點圖放大。座標以地圖格表示，路線與人物取自退霧後的開發場景。蘆洲橋尚待複核。</header>
+<nav><select aria-label="類別"></select><input type="search" aria-label="尋找" placeholder="地名、路段或編號"><output aria-live="polite"></output></nav>
+<style>
+details{margin:16px auto 0;background:#fffaf0;border:1px solid #d5c49e;border-radius:8px;width:90%;max-width:1340px;padding:10px 16px}
+summary{cursor:pointer;min-height:40px;line-height:2.3;color:#265043;font-weight:700}
+#trial{max-width:760px;margin:auto;padding:4px 0 16px}
+#trial select{width:100%;margin:6px 0 12px}#trial svg{width:100%;display:block}#trial p{margin:8px 0}
+#trial button{margin:0 4px 4px 0}#verdict{min-height:48px}#trial label{display:block;color:#755323}
+</style>
+<details><summary>試走路線　·　找一處停下來讀地形</summary>
+<section id="trial"><p>這裡試算退霧後的步行空檔。候選點還沒放進遊戲，時間只算沿路走，不含答題、遇敵和停留。</p>
+<label>路段<select id="route"></select></label><b id="estimate"></b>
+<label>可觀察的位置<select id="spot"></select></label>
+<span id="position"></span>
+<svg id="plot" viewBox="0 0 360 162" role="img" aria-label="沿道路前後各一公里的海拔剖面，紅點是所在位置"></svg>
+<span>每格 250 公尺。縱軸依海拔範圍調整，坡度有放大。</span>
+<p>順著路往右走一公里，會比紅點高還是低？</p>
+<div id="answers"><button>高出 5 公尺以上</button><button>差不到 5 公尺</button><button>低了 5 公尺以上</button></div>
+<p id="verdict" aria-live="polite"></p></section></details>
+<script>
+(()=>{
+ const {routes,points}=/*CANDIDATES*/;
+ const elem=id=>document.getElementById(id),route=elem('route'),spot=elem('spot');
+ for(const r of routes.filter(r=>+r[9]))route.add(new Option(r[1]+' → '+r[2]+'　'+r[0],r[0]));
+ function sketch(){
+   const p=points[+spot.value],zs=p.slice(7).map(Number),h=zs[4],delta=zs[8]-h;
+   const lo=Math.min(...zs),hi=Math.max(...zs),y=z=>120-90*(z-lo)/Math.max(1,hi-lo);
+   const pts=zs.map((z,i)=>(32+37*i)+','+y(z)).join(' ');
+   const bars=zs.map((z,i)=>'<path d="M'+(32+37*i)+' 132V25" stroke="#d5c4a9"/>').join('');
+   elem('plot').innerHTML=bars+'<polygon fill="#7f997b" opacity=".48" points="32,132 '+pts+' 328,132"/><polyline points="'+pts+'" fill="none" stroke="#19554c" stroke-width="3"/><circle cx="180" cy="'+y(h)+'" r="5" fill="#903a23"/><g text-anchor="middle" fill="#533c23" font-size="13">'+[0,4,8].map((i,k)=>'<text x="'+(32+i*37)+'" y="'+(y(zs[i])-10)+'">'+zs[i]+' m</text><text x="'+(32+i*37)+'" y="152">'+['來時','這裡','前方'][k]+'</text>').join('')+'</g>';
+   elem('position').textContent='路心（'+p[2]+'，'+p[3]+'）　路肩（'+p[4]+'，'+p[5]+'）';
+   const out=elem('verdict');out.textContent='';
+   Array.from(elem('answers').children).forEach((b,i)=>b.onclick=()=>{
+    const right=i===(delta>=5?0:delta<=-5?2:1);
+    out.textContent=(right?'看對了。':'再看看中間和右邊的數字。')+'從 '+h+' 公尺走到 '+zs[8]+' 公尺，'+(delta===0?'兩地一樣高。':(delta>0?'高了 ':'低了 ')+Math.abs(delta)+' 公尺。');
+   });
+ }
+ function change(){
+   const r=routes.find(r=>r[0]===route.value);
+   elem('estimate').textContent='最長空檔 '+r[4]+' 秒，試放 '+r[9]+' 處後為 '+r[10]+' 秒';
+   spot.replaceChildren();
+   points.map((p,i)=>[p,i]).filter(([p])=>p[0]===route.value).sort(([a],[b])=>a[1]-b[1]).forEach(([p,i])=>spot.add(new Option('從起點走約 '+(+p[1]/10).toFixed(1)+' 公里　'+({'reed':'草叢','fern':'蕨類','lily':'百合','tea':'茶樹','snow-rock':'雪岩','rock-a':'山石','rock-b':'岩塊'}[p[6]]),i)));
+   sketch();
+ }
+ route.onchange=change;spot.onchange=sketch;change();
+})();
+</script>
+<main></main>
+<dialog><img alt=""><div></div><footer><button>上一處</button><button>看淨景</button><button>下一處</button><button>關閉</button></footer></dialog>
+<script>
+const all=/*DATA*/;
+const $=s=>document.querySelector(s),list=$('main'),q=$('input'),cat=$('select'),box=$('dialog'),btn=box.querySelectorAll('button');
+let chosen=[],index=0;
+for(const s of ['全部',...new Set(all.map(p=>p.type))])cat.add(new Option(s,s));
+function show(i,bare=false){
+ index=(i+chosen.length)%chosen.length;
+ const p=chosen[index],img=box.querySelector('img');
+ img.src='data:image/jpeg;base64,'+(bare?p.bare:p.src);img.alt=p.label;
+ box.querySelector('div').textContent=p.label+'　'+p.at;
+ btn[1].hidden=!p.bare;btn[1].textContent=bare?'看人物':'看淨景';
+ btn[1].onclick=()=>show(index,!bare);
+ if(!box.open)box.showModal();
+}
+btn[0].onclick=()=>show(index-1);btn[2].onclick=()=>show(index+1);
+box.querySelector('img').onclick=btn[3].onclick=()=>box.close();
+box.onkeydown=e=>{if(e.key==='ArrowLeft')show(index-1);if(e.key==='ArrowRight')show(index+1)};
+function render(){
+ chosen=all.filter(p=>(cat.value==='全部'||p.type===cat.value)&&[p.label,p.way,p.id,p.type].join(' ').toLowerCase().includes(q.value.trim().toLowerCase()));
+ $('output').textContent=chosen.length+' / '+all.length+' 處';list.replaceChildren();
+ chosen.forEach((p,i)=>{
+ const fig=document.createElement('figure'),img=new Image(390,620),cap=document.createElement('figcaption');
+ img.alt=p.label;img.loading='lazy';img.tabIndex=0;img.src='data:image/jpeg;base64,'+p.src;img.onclick=()=>show(i);
+ img.onkeydown=e=>{if(e.key==='Enter')show(i)};
+ for(const [name,text] of [['b',p.label],['span',p.type+' · '+p.way],['span',p.id+'　'+p.at]]){
+ const t=document.createElement(name);t.textContent=text;cap.appendChild(t)}
+ fig.append(img,cap);list.appendChild(fig)
+ });
+}
+q.oninput=cat.onchange=render;render();
+</script></html>
