@@ -31,7 +31,7 @@ import { Outdoors } from '../../../assets/map/daylight/outdoors.ts';
 import { lens } from '../../../assets/maps/expedition/scale.ts';
 import { onBridge } from '../../engine/bridges.ts';
 import { Boarding } from '../../engine/ferry.ts';
-import { follow, ontoDeck, walk } from '../../engine/kingdom-walk.ts';
+import { follow, leftRoute, leftStick, ontoDeck, walk } from '../../engine/kingdom-walk.ts';
 import { habitatElevation } from '../../engine/landform/ecology.ts';
 import { latLon } from '../../engine/map.ts';
 import { offRoad, wayfinding, wayHint, type Way } from '../../engine/foot.ts';
@@ -286,6 +286,7 @@ export class KingdomScene extends Phaser.Scene {
       if (foot?.whole === false) emit('hint', '那裡隔著水或山壁，先帶你到最近的路邊。');
       this.path = this.country.paths.join(here, this.path);
       this.corners = this.country.paths.turns;
+      this.path = leftRoute(realm, this.country.paths, this.path, this.corners);
       if (!this.path.length) emit('hint', '前面有房子，繞到路旁再按「沿路走」。');
     }
     // 腳邊的故事已經看見了，不必一出發就停
@@ -344,7 +345,8 @@ export class KingdomScene extends Phaser.Scene {
     const assist = hold.on || this.path.length ? null : paths.assist(x, y, stick);
     if (assist) this.pace.stop();
     const want = hold.on ? { x: 0, y: 0 } : this.path.length ? this.steer() : stick;
-    const go = assist ?? (still || this.path.length ? want : this.pace.toward(want.x, want.y, dt));
+    const direction = !hold.on && !this.path.length && !assist && pushed ? leftStick(realm, paths, x, y, want) : want;
+    const go = assist ?? (still || this.path.length ? direction : this.pace.toward(direction.x, direction.y, dt));
     const v = hold.on ? 0 : (STROLL * (1 + boots.pace) * dt) / 1000 / S;
     const p = walk(realm, paths, this.party, go.x * v, go.y * v, mayPass, hold.on ? undefined : { boarding: this.boarding, pushing: pushed, goal: this.path.at(-1), path: this.path }), { offer } = p;
     if (p.barred) { this.halt(); this.pace.stop(); paths.release(); }

@@ -1,13 +1,13 @@
 /** 王國與鎮上的橋：架在哪裡、橋面多寬、第一次過橋要先喚回名字。名字在 content/crossings.ts */
-import { feederSites, sites, towns, type Crossing } from '../content/crossings.ts';
+import { feederSites, newGates, sites, towns, type Crossing } from '../content/crossings.ts';
 import { channels, creekHalf, feeders } from './landform/streams.ts';
 import { tributaries } from './landform/tributaries.ts';
 import { TILE } from './map.ts';
 import { HALF, SCALE, type Realm } from './realm.ts';
 
-/** 橋址表：[x, y, 名字與詩句]。照資料鋪的路網，代號認得的沿用原本的名字，新的橋還沒取名，直接走過去 */
+/** 橋址表：[x, y, 名字與詩句]。照資料鋪的路網，代號認得的沿用原本的名字，踏石不要求喚名 */
 export const siteList = (r: Realm): readonly [number, number, Crossing][] =>
-  r.laid ? r.laid.bridges.map(({ id, at, material }) => [at[0], at[1], sites.find((s) => s[2].id === id)?.[2] ?? { id, name: '', verse: '', material }]) : sites;
+  r.laid ? r.laid.bridges.map(({ id, at, material }) => [at[0], at[1], newGates.get(id) ?? sites.find((s) => s[2].id === id)?.[2] ?? { id, name: '', verse: '', material }]) : sites;
 /** 原地標落在河心，不一定落在路心。沿實際路線往兩側找橋頭，湖岸保留連續棧道。 */
 export function bridgeSites(r: Realm) {
   const list = siteList(r);

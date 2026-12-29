@@ -3,7 +3,7 @@ import { borrowFire, indoorOffsets } from '../../../assets/map/interior/sheet.ts
 import { stairDX } from '../../../assets/map/quarters090/a/sheet.ts';
 import { pearDoorOpen, towerLit } from '../../../assets/map/quarters090/sheet.ts';
 import { townBridge } from '../../engine/bridges.ts';
-import { stance } from '../../../assets/map/aisles/stance.ts';
+import { stance, visibleApproach } from '../../../assets/map/aisles/stance.ts';
 import { lettered, mapFont } from './lettering.ts';
 import { asleep, halted, type Move } from '../../engine/react.ts';
 import { nudge } from './react.ts';
@@ -485,7 +485,9 @@ export class ZoneScene extends Phaser.Scene {
       return;
     }
     const big = o.kind === 'building', cold = big && !this.d.room && this.map.ground === 'snow', key = o.kind === 'chest' && this.d.opened.includes(o.id) ? openedKey(o.id) : big && !this.d.room ? this.shell(this.map, o) : detailOf(o, this.d.completed) ?? spriteOf(o);
-    const look = this.props.look(key.startsWith('detail-') && !this.textures.exists(key) ? o.sprite : key, o.wall, cold);
+    // 任務換過的圖可能有主圖和備圖。只把已解析的單一圖鍵交給引擎。
+    const changed = o.changed && o.sprite.includes('|') && this.textures.exists(settle(o.sprite));
+    const look = this.props.look(changed || (key.startsWith('detail-') && !this.textures.exists(key)) ? settle(o.sprite) : key, o.wall, cold);
     // 磨坊的側門格是人站的位置，門框貼在左側牆上。保留門前落腳和選取圈。
     const [dx, dy] = (this.d.room && indoorOffsets[o.id]) || [0,0];
     const wallX = key === 'town-qf-mill-side' ? x - 34 : x + dx;
@@ -888,7 +890,15 @@ export class ZoneScene extends Phaser.Scene {
     a.img.setPosition(q.x, q.y + TILE / 2).setDepth(q.y + TILE / 2).setFlipX(dx > 0);
   }
   /** 只走到公開主線的互動範圍，對話、開門和開戰仍由玩家決定。 */
-  private walk: { target: string; steps: [number, number][] } | null = null;
+  /** 只在決定站位和按鈕剛出現時，查眼前的屋簷及矮牆。 */
+  private obstructed(x: number, y: number) {
+    const point = { x, y, visible: true, depth: y };
+    return this.covers.some(c => y < c.b && y > c.t - 12 && x + 12 > c.l && x - 12 < c.r && overlaps(c.img, point)) ||
+      this.sight.some(img => img.visible && img.depth > y && img.y - img.displayHeight < y &&
+        Math.abs(img.x - x) < img.displayWidth / 2 + 8 && overlaps(img, point));
+  }
+
+  private walk: { target: string; gate: boolean; steps: [number, number][] } | null = null;
 
   /** 目標還沒擺上地圖（墨線正在長回來）時先記住，畫面換好再出發 */
   private wanted: string | null = null;
@@ -931,7 +941,8 @@ export class ZoneScene extends Phaser.Scene {
       const spots = standTiles({ ...object, at }).filter(([c, r]) => !isBlocked(this.map, c, r));
       const selected = (x: number, y: number) => this.closest(x, y) === object;
       // 先試可抵達的格心。若門口搶走了按鈕，沿著同一格再挪半步，不改門的感應距離。
-      steps = route(spots.filter(([c, r]) => selected((c + .5) * TILE, (r + .5) * TILE)));
+      const choices = spots.filter(([c, r]) => selected((c + .5) * TILE, (r + .5) * TILE));
+      steps = visibleApproach(choices, route, (x, y) => this.obstructed(x, y));
       if (!steps.length) {
         steps = route(spots.filter(tile => stance(tile, selected)));
         const end = steps.at(-1);
@@ -943,7 +954,7 @@ export class ZoneScene extends Phaser.Scene {
     }
     if (!steps.length) { this.inspection.clear(); return emit('hint', '這裡走不過去，換個地方再試試。'); }
     if (gate && gate.edge && way) steps.push(way.end);
-    this.walk = { target: gate ? gate.id : id, steps };
+    this.walk = { target: gate ? gate.id : id, gate: !!gate, steps };
     emit('guiding', true);
   }
 
@@ -1049,7 +1060,9 @@ export class ZoneScene extends Phaser.Scene {
     this.clues.look(p.x, p.y); this.smell(p.x, p.y);
     emit('tread', ...this.where);
     const best = this.closest(p.x, p.y);
-    if (this.walk && best?.id === this.walk.target) this.stopWalk();
+    // 繞向視線較好的位置時，按鈕可能在屋後提早亮起。走完這一小段再停，門口照舊。
+    if (this.walk && best?.id === this.walk.target &&
+        (this.walk.gate || !this.obstructed(p.x, p.y))) this.stopWalk();
     if (best !== this.near) emit('near', (this.near = best));
     emit('fps', this.game.loop.actualFps); pace(this.game.loop.actualFps);
   }

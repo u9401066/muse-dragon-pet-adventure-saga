@@ -6,7 +6,7 @@ import { forks080, forkKeys080 } from '../span080/forks/sheet.ts';
 import { world, distance } from '../roads074/audit/routes.ts';
 import { localArt } from '../../../src/ui/world/district.ts';
 import { terrainTones } from '../road051/transition.ts';
-import { installSpans, keysFor } from './works.ts';
+import { dressRoads, installSpans, keysFor } from './works.ts';
 import { crossingLayers } from './layer.ts';
 import { ordinate } from './span.ts';
 
@@ -104,4 +104,17 @@ test('沿溝每二十五公尺檢查一次，兩岸避開別條路、城鎮、�
     }
   }
   expect([...overlap]).toEqual([]);
+});
+
+test('整合路網的路段代號跟著開路，關閉的橋不會先掛上場景', () => {
+  const reach = reaches.find(q => q.id === 'bell')!;
+  const section = { id: 'example', name: '試走', pts: [reach.at], sections: [reach.road] };
+  const view = (open: boolean): Realm => Object.assign(Object.create(world), {
+    laid: { roads: [section] }, roads: new Lines([open ? section.pts : []]), spots: [], stations: [],
+  });
+  const shut = dressRoads(view(false)), opened = dressRoads(view(true));
+  expect(crossingLayers.has(shut)).toBeFalse();
+  const layer = crossingLayers.get(opened)!;
+  for (const key of keysFor(reach)) expect(layer.nearby(...reach.at)).toContain(key);
+  expect(crossingLayers.get(dressRoads(opened))).toBe(layer);
 });

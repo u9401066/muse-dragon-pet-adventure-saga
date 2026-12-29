@@ -9,6 +9,8 @@ export type Span = readonly [number, number];
 /** 一條路。同一條路分兩次打開的，拆成兩筆；代號給 kingdom-openings.json、存檔換位置用 */
 export interface LaidRoad {
   id: string; name: string; pts: readonly Pt[];
+  /** 合併前的路段代號，橋、支路和沿路故事用它跟著道路開放。 */
+  sections?: readonly string[];
   /** 全圖上從第幾點到第幾點畫細。人少的地方細一點；走在路上看到的路一樣寬 */
   thin?: readonly Span[];
   /** 從第幾點到第幾點是小徑：全圖上斷斷續續 */

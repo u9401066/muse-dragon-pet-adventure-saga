@@ -344,7 +344,8 @@ test('從城外到林線，榕樹、紅檜、冷杉和圓柏落在能走的坡�
 
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { WaysideBook, Lookout } from '../src/ui/Wayside.tsx';
+import { lines as walkLines } from '../src/ui/nature/walk-lines.ts';
+import { FieldText, WaysideBook, Lookout } from '../src/ui/Wayside.tsx';
 import { lookedAt } from '../src/ui/realm.ts';
 import { fieldWords } from '../src/ui/nature/field-notes.ts';
 
@@ -438,5 +439,18 @@ test('冬季山路有積雪，夏天低地只在故事指定範圍內覆雪',()=
     const mix=groundCover(r,600,800,'summer',w);
     expect(mix[0]).toBeCloseTo(w);
     expect(mix.reduce((a,b)=>a+b,0)).toBeCloseTo(1);
+  }
+});
+
+test('路上故事從手札翻開，找得到開頭、結尾和剖面，順序也正確', () => {
+  expect(Object.keys(walkLines).length).toBeGreaterThan(0);
+  for (const [id, story] of Object.entries(walkLines)) {
+    const entry = fieldNote(r,id)!;
+    const page = renderToStaticMarkup(createElement(FieldText,{entry,open:true,reading:true}));
+    expect(page, id).toContain(story.look);
+    expect(page.indexOf(story.note), id).toBeGreaterThan(page.indexOf(story.look));
+    expect(page, id).toContain('<polyline');
+    const first = renderToStaticMarkup(createElement(FieldText,{entry,open:false}));
+    expect(first, id).not.toContain(story.note);
   }
 });

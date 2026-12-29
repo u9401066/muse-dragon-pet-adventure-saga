@@ -5,7 +5,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { future, former, lay, undo, write, type Survey } from '../scripts/lay-roads.ts';
-import { check, stroll } from '../scripts/lay-roads-check.ts';
+import { check, measureRide, stroll } from '../scripts/lay-roads-check.ts';
 import { sites } from '../src/content/crossings.ts';
 import { siteList, spans, walking } from '../src/engine/bridges.ts';
 import { wayfoot } from '../src/engine/foot.ts';
@@ -137,4 +137,17 @@ test('年級對不上的都說得出來：晚開的路旁不放低年級的故�
   const trip = { from: '長明城', to: '塔0', grade: '國一' }, q = plan(); q.journeys = [{ ...trip, km: 1, needKm: null, segments: [] }];
   const bad = check(q).bad.join(); expect(bad).toContain('late'); expect(bad).toContain('長明城到塔0');
   expect(check({ ...q, journeyOk: [{ ...trip, why: '測試' }] }).bad.join()).not.toContain('長明城到塔0');
+});
+
+test('跟車的里程從雪路岔口接續，不能拿一般道路繞遠的公里數替代', () => {
+  const s=plan(), road=s.roads[0]!;
+  const end=road.pts.at(-1)!, finish:[number,number]=[end[0]+4,end[1]];
+  s.nodes['雪地終點']=finish;
+  const km=length(road.pts)/4+1;
+  const j={from:road.from,to:'雪地終點',grade:'國一',km,needKm:null,segments:[road.id,'雪地（不畫線）']};
+  s.rides=[{name:'測試柴車',from:j.from,to:j.to,days:2,km,leavesRoadAt:end,offRoadKm:1,ptsOffRoad:[end,finish]}];
+  expect(measureRide(s,j,7)?.km).toBeCloseTo(km);
+  expect(measureRide(s,{...j,to:road.to},7)).toBeUndefined();
+  s.rides[0]!.ptsOffRoad[0]=finish;
+  expect(()=>measureRide(s,j,7)).toThrow('雪道頭尾');
 });

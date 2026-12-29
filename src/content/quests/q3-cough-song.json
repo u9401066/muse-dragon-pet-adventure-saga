@@ -60,7 +60,7 @@
       "sprite": "barrel",
       "name": "會走路的木桶",
       "at": [
-        9,
+        8,
         7
       ],
       "when": "before",

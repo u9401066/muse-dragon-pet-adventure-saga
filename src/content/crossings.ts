@@ -1,3 +1,4 @@
+import laid from './maps/kingdom-laid.json';
 /** 橋的名字與詩句。橋面怎麼走在 engine/bridges.ts */
 export interface Crossing { id: string; name: string; verse: string; material: 'stone' | 'wood' }
 const gate = (id: string, name: string, verse: string, stone = false): Crossing =>
@@ -30,5 +31,20 @@ export const towns: Partial<Record<string, Crossing>> = {
   'parchment-mill': gate('pulp','漉紙橋','日頭晒暖一院紙'),
   'star-tower': gate('frost','霜星橋','橋上結霜慢慢走'),
 };
+/** 只在新路網使用。三處踏石沒有橋牌，走過去不問名字。 */
+export const newGates = new Map([
+  gate('pear-gate','關下橋','白花落在馬車上',true),
+  gate('gale-span','風切橋','風吹草低見橋頭'),
+  gate('upper-royal','上河橋','溪水一夜長三尺'),
+  gate('fifth-long','斷石橋','等到水退再過河',true),
+  gate('bay-mouth','河口橋','潮來船到橋頭',true),
+  gate('second-arch','雙月橋','水裡一輪天上一輪',true),
+].map(b=>[b.id,b]));
 export const flagOf = (b: Crossing) => 'bridge:'+b.id;
 export const bridgeFlags = new Set([...sites.map(s=>flagOf(s[2])),...Object.values(towns).map(b=>flagOf(b!))]);
+
+// 存檔只認現役過水點，避免舊版手札多出尚未鋪設的橋。
+for (const {id} of (laid as {bridges?:{id:string}[]}).bridges ?? []) {
+  const b = newGates.get(id);
+  if (b) bridgeFlags.add(flagOf(b));
+}

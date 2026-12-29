@@ -1,3 +1,4 @@
+import { dressRoads } from '../../assets/map/crossings070/works.ts';
 import { cleftPosts } from './cleft-posts.ts';
 import { junctionPosts } from './junction-posts.ts';
 import { schoolPosts } from './school-posts.ts';
@@ -60,7 +61,7 @@ export const pageAt = new Map(roadPages.map(w => [w.id, w]));
 export const lookedAt = (id: string) => `saw:way-${id}`;
 let built: Realm | null = null;
 /** 現在這一本存檔的王國。第一次用到時才算，之後共用；換一本或故事往前了，用 realmFor 換 */
-export const realm = (): Realm => (built ??= new Realm(kingdom, shape as unknown as Shape, terrain, stations, waterAt, undefined, laid));
+export const realm = (): Realm => (built ??= dressRoads(new Realm(kingdom, shape as unknown as Shape, terrain, stations, waterAt, undefined, laid)));
 /** 哪些路要等故事打開（content/maps/kingdom-openings.json） */
 export const openings: Openings = openingsJson as Openings;
 /** 路重鋪過幾次、舊存檔怎麼搬（content/maps/kingdom-moves.json） */
@@ -69,7 +70,7 @@ const moves = movesJson as unknown as Relaying[];
 export const net = netOf(moves);
 const viewOf = (p: SaveData['progress'], list: Openings): Realm => realm().without(shutIn(list, p));
 /** 照這一本存檔退霧、開路。看大地圖、全圖或量路以前都從這裡拿，不要自己退霧。list 只給測試換 */
-export const realmFor = (p: SaveData['progress'], list: Openings = openings): Realm => { const r = (built = viewOf(p, list)), step = mistOf(p); return r.mistStep === step ? r : r.retreat(step); };
+export const realmFor = (p: SaveData['progress'], list: Openings = openings): Realm => { const r = (built = dressRoads(viewOf(p, list))), step = mistOf(p); return r.mistStep === step ? r : r.retreat(step); };
 /** 故事剛打開了一條路，畫面上的地圖還是舊的 */
 export const roadsOpened = (p: SaveData['progress'], drawn: Realm): boolean => viewOf(p, openings) !== drawn;
 /** 後來才打開的路，已經開了的。底圖只印一開始就有的路，這幾條另外描上去 */

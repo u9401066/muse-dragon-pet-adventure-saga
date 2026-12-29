@@ -7,7 +7,7 @@ import type { Crossing } from '../content/crossings.ts';
 import { align, onBridge, walking, type Span } from './bridges.ts';
 import { waterAt } from './creeks.ts';
 import type { Boarding, Passage } from './ferry.ts';
-import { paceOf, SCALE as S, type Pt, type Realm } from './realm.ts';
+import { HALF, Lines, paceOf, SCALE as S, type Pt, type Realm } from './realm.ts';
 import type { Point, TownPaths } from './walls.ts';
 
 const { PI, cos, sin } = Math;
@@ -61,4 +61,53 @@ export function follow(realm: Realm, walls: TownPaths, leader: Readonly<Point>):
     p.x = leader.x; p.y = leader.y;
   };
   return (p) => { walls.constrain(p); dodge(p); ontoDeck(realm, p); };
+}
+
+// 螢幕座標往下是南，向東走的左側便是北。偏移量只占半個路面的一部分，讓出路肩給夥伴。
+const track = HALF.road * .38;
+const narrow = new WeakMap<Realm, Lines>();
+function vergeLines(r: Realm) {
+  if (!r.laid) return;
+  let lines = narrow.get(r.whole);
+  if (!lines) {
+    lines = new Lines(r.laid.roads.flatMap(q => [...(q.trail ?? []), ...(q.bare ?? [])].map(([a,b]) => q.pts.slice(a,b+1))));
+    narrow.set(r.whole, lines);
+  }
+  return lines;
+}
+
+/** 靠左只改行走目標。橋上照原本的欄杆和喚名判定，野地、航線、窄徑和門前留給玩家。 */
+function safeLane(r: Realm, walls: TownPaths, x: number, y: number) {
+  return r.ground(x,y) === '=' && !r.trails.near(x,y,HALF.trail) && !vergeLines(r)?.near(x,y,HALF.trail)
+    && !onBridge(r,x*S,y*S) && !walls.against(x,y,0,0);
+}
+
+/** 自動帶路已經繞過屋牆。保留起終點、繞屋的轉折、離路段和急彎，避免抄近路切過欄杆。 */
+export function leftRoute(r: Realm, walls: TownPaths, path: readonly Pt[], corners = 0): Pt[] {
+  return path.map((p,i) => {
+    if (i <= corners || i+1 >= path.length) return p;
+    const a=path[i-1]!, b=path[i+1]!, dx=p[0]-a[0], dy=p[1]-a[1], u=b[0]-p[0], v=b[1]-p[1];
+    const before=Math.hypot(dx,dy), after=Math.hypot(u,v);
+    if (Math.min(before,after)<.1 || (dx*u+dy*v) < .8*before*after || !r.roads.near(...p,.08)) return p;
+    const x=dx/before+u/after, y=dy/before+v/after;
+    const shift=Math.min(track,.35*before,.35*after)/Math.hypot(x,y);
+    const q:Pt=[p[0]+y*shift,p[1]-x*shift];
+    if (!safeLane(r,walls,...q) || !r.roads.near(...q,HALF.road)) return p;
+    return q;
+  });
+}
+
+/** 搖桿與路同向才稍微帶往左側，斜切、轉向或放手即交還控制。 */
+export function leftStick(r: Realm, walls: TownPaths, x: number, y: number, dir: Point): Point {
+  const speed=Math.hypot(dir.x,dir.y);
+  if (speed<.55) return dir;
+  const line=r.roads.near(x,y,HALF.road*.8);
+  if (!line) return dir;
+  const dx=dir.x/speed,dy=dir.y/speed;
+  if (Math.abs(dx*Math.sin(line.angle)-dy*Math.cos(line.angle))>.075) return dir;
+  const tx=line.at[0]+track*dy,ty=line.at[1]-track*dx;
+  if (!safeLane(r,walls,x,y) || !safeLane(r,walls,tx,ty)) return dir;
+  const correction=Math.max(-.14,Math.min(.14,((tx-x)*dy-(ty-y)*dx)*.75));
+  const scale=speed/Math.hypot(1,correction);
+  return {x:(dx+dy*correction)*scale, y:(dy-dx*correction)*scale};
 }

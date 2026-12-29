@@ -13,7 +13,7 @@ import { texture } from './contract.ts';
 import { questSchema, traceFileSchema, zoneSchema } from '../../../src/content/schema.ts';
 import { present } from '../../../src/engine/map.ts';
 import { dimensions } from '../../../scripts/webp.ts';
-import { digest, inspect, ruler } from './contract.ts';
+import { digest, engineSignature, inspect, ruler } from './contract.ts';
 
 const refs=process.argv.slice(3).filter(s=>s.startsWith('--branch='));
 const dest=process.argv[2]||'/tmp/scene-check071';
@@ -55,9 +55,7 @@ for(const f of traces) {
     extras.push([pack.zone,t.room??'@',t.from,t.id,t.name,t.ending,t.at??t.on??t.replaces,key,file,digest(JSON.stringify(t))]);
   }
 }
-const engine=digest(['assets/map/scale.ts','assets/map/ratio048/facades.ts','src/ui/world/ZoneScene.ts',
-  'assets/map/rooms069/rooms.ts','assets/map/rooms069/floor.ts','assets/map/terrain048/wood.ts',
-  'assets/ref/scene-check071/contract.ts'].map(f=>digest(readFileSync(f))).join());
+const engine=engineSignature();
 const cases=maps.flatMap(z=>[null,...(z.rooms??[]).map(r=>r.id)].flatMap(room=>[false,true].map(after=>{
   const data=inspect(present(z,after),room,index);
   const id=data.scene+(after?'/after':'/before');

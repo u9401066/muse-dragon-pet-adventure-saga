@@ -1,4 +1,4 @@
-import { fieldScenery, relicsOf } from '../../../assets/map/road051/observations.ts';
+import { fieldScenery, relicsOf, walkOf } from '../../../assets/map/road051/observations.ts';
 import { curvedLines } from '../../../assets/map/road051/bends.ts';
 import { routeFlora } from '../../../assets/map/road051/flora.ts';
 import { habitatMix, pickPlant } from '../../../assets/map/road051/mix.ts';
@@ -43,7 +43,7 @@ import { cluster, hill, nearRoute } from '../../../assets/map/road051/bank.ts';
 import { shoulders } from '../../../assets/map/road051/shoulder.ts';
 import { nativeSpan } from '../../../assets/maps/turns/roadside.ts';
 import { bridgeSites } from '../../engine/bridges.ts';
-import { crowds, halo, spaced } from '../../../assets/maps/turns/planting.ts';
+import { crowdedBy, halo, spaced } from '../../../assets/maps/turns/planting.ts';
 /**
  * 王國的地面：依真實地形一塊一塊畫出來。筆法沿用 Codex 的長路（assets/maps/expedition/terrain.ts），
  * 五區的色調依位置慢慢交融，沒有接縫。只畫貼著地面的東西；會擋到人的樹石由 scatter 列出，交給場景依前後排好。
@@ -182,6 +182,13 @@ export class Ground {
     // 晝夜共用林間空隙，入夜換動物時不用抽掉大樹。
     const clearing: Growth[] = [];
     const observed:Growth[]=[];
+    // 見聞只在建磚時放一次。降雪後保留可辨認的岩塊。
+    for(const {key,mark:[u,v],h} of walkOf(this.realm).stops){
+      if(!mine(u*S,v*S))continue;
+      const count=out.length;
+      put(buried(key,u*S,v*S)?'rock-b':key,u*S,v*S,h,false);
+      if(out.length>count)observed.push(out[count]!);
+    }
     for(const {key,at:[u,v],h} of relicsOf(this.realm)){
       if(!mine(u*S,v*S))continue;
       const count=out.length;
@@ -232,6 +239,8 @@ export class Ground {
       if(a.key==='magpie' && !out.some(p=>p.h>75 && !/rock|basalt|crag/.test(p.key) && hypot(p.x-x,p.y-y)<116))return;
       const host={...a,x,y,flip:t(5)>.5};
       for (const bird of animalBand(this.realm,host,(a,b)=>!byDitch(a,b) && !cultivated(fields,a,b) && this.open(a/S,b/S,.5))) {
+        // 隨機鳥群避開見聞標記，固定的生態觀察點仍保留。
+        if (observed.some(q=>crowdedBy(q,bird))) continue;
         if (animalArt[bird.key]) clearing.push(bird);
         if (mine(bird.x,bird.y)) out.push(bird);
       }
@@ -279,7 +288,7 @@ export class Ground {
     const trail=trailClearing(X,Y,TILE);
     // 手札提到的位置保留原景物。只避開一般散景，不移動屋舍、工作物或鳥獸。
     const candidates=observed.length ? out.filter(p=>observed.includes(p)||animalArt[p.key]||props.includes(p)||
-      !observed.some(q=>crowds(p,q))) : out;
+      !observed.some(q=>crowdedBy(q,p))) : out;
     const plants=routeFlora(this.realm,this.art,spaced(trail || yards.length ? candidates.filter(tree=>
       (!trail || clearOfTrees(tree.x,tree.y,tree.h,tree.key)) && (!yards.length || clearsYard(yards,tree))) : candidates,X,Y,TILE),observed.length ? props.concat(observed) : props);
     const clear = crossingLayers.get(this.realm)?.clearance(X,Y,TILE);

@@ -1,3 +1,4 @@
+import { walking } from './walk-sites.ts';
 import { SCALE as S, type Realm, type Pt } from '../../../src/engine/realm.ts';
 import type { Term } from '../daylight/calendar.ts';
 import { skyAt, type Clock } from '../daylight/weather.ts';
@@ -91,18 +92,22 @@ function relics(r:Realm,roads?:ReadonlySet<string>) {
   });
 }
 // 每次建路網只篩一次。若沿用舊地圖，只在路心與物件都還相符的地方開放。
-const installed=new WeakMap<Realm,{step:number;roads:ReadonlySet<string>|undefined;list:readonly FieldSite[];old:ReturnType<typeof relics>}>();
+const installed=new WeakMap<Realm,{step:number;roads:ReadonlySet<string>|undefined;list:readonly FieldSite[];old:ReturnType<typeof relics>;walk:ReturnType<typeof walking>}>();
 export function selectSites(r:Realm,roads?:ReadonlySet<string>) {
   const list=sites.filter(({road,at,mark})=>
     (!roads||roads.has(road)) && r.verge(...at)<=0 && r.verge(...mark)>=1 &&
     r.dryLand(...mark,.65) && ['.','t'].includes(r.ground(...mark)));
-  installed.set(r,{step:r.faded,roads,list,old:relics(r,roads)});
+  installed.set(r,{step:r.faded,roads,list,old:relics(r,roads),walk:walking(r,roads)});
   return list;
 }
 export function sitesOf(r:Realm) {
   // 退霧會直接更新原本的 Realm，不能把初次出城時還在白霧裡的觀察點永遠排除。
   const active=installed.get(r);
   return active && active.step===r.faded ? active.list : selectSites(r,active?.roads);
+}
+export function walkOf(r:Realm){
+  sitesOf(r);
+  return installed.get(r)!.walk;
 }
 export function relicsOf(r:Realm) {
   sitesOf(r);
@@ -117,6 +122,7 @@ export function observationAt(r:Realm,x:number,y:number,term:Term,tide:()=>typeo
     if(Math.abs(x-a)>6 || r.fade(x,y))continue;
     if(Math.hypot(x-a,y-b)<1.85 || Math.hypot(x-u,y-v)<1.4)return id;
   }
+  return walkOf(r).find(x,y);
 }
 
 // 只在地磚產生時配景，讓隔壁地磚也能避開前景。鳥獸留給原有的日夜和足跡機制。

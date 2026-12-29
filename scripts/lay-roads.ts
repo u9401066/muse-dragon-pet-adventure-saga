@@ -12,6 +12,7 @@
 import '../src/ui/packs-all.ts';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { newGates } from '../src/content/crossings.ts';
 import kingdomShape from '../src/content/maps/kingdom-shape.json';
 import { laidIn, type Laid, type LaidRoad, type Span } from '../src/engine/laid.ts';
 import { creekHalf, channels, feeders } from '../src/engine/landform/streams.ts';
@@ -26,7 +27,7 @@ import { pagesBefore, stations, tracesBefore } from '../src/ui/realm.ts';
 
 type P = [number, number];
 interface Segment { id: string; road: string; name: string; level: string; kind: string; look: string; from: string; to: string; pts: P[]; km: number; openKey: string; openStory: { id: string; when: 'during' | 'after' } | null; drawnKm?: number[][] }
-interface Crossing { id: string; at: P; road: string; type: string; rank: string; river: string; status?: string; name?: string }
+interface Crossing { build?: string; id: string; at: P; road: string; type: string; rank: string; river: string; status?: string; name?: string }
 interface Place { id: string; title?: string; name?: string; region?: string; fork?: number; grade?: number; mouth?: P; at: P; doubt: string; sure: boolean }
 /** 規劃資料用到的欄位；其他的是給人看的 */
 export interface Survey {
@@ -35,7 +36,8 @@ export interface Survey {
   existingRoads: { line: number; name: string; plan: string; newRoads: string[] }[];
   oldSaves: { stretches: { line: number; fromAt: P; toAt: P; sendAt: P; sendTo: string }[] };
   moveSights: { id: string; to: P }[]; moveTraces: { id: string; to: P }[];
-  journeys: { from: string; to: string; grade: string; km: number; needKm: number[] | null; segments: string[] }[];
+  journeys: { from: string; to: string; grade: string; km: number; needKm: number[] | null; segments: string[]; source?: string }[];
+  rides?: { name: string; from: string; to: string; km: number; days: number; leavesRoadAt: P; offRoadKm: number; ptsOffRoad: P[] }[];
   version: string;
   bridges: Crossing[]; culverts: { at: P; road: string }[];
   forks: Place[]; stations: Place[];
@@ -155,7 +157,7 @@ function weld(run: readonly Segment[], id: string, avenue: boolean): { road: Lai
       let gone = 0; for (const [a, b] of [...s.drawnKm, [s.km, s.km]]) { if (a! - gone > 0.3) bare.push([near(gone), near(a!)]); gone = b!; }
     }
   }
-  return { road: { id, name: run[0]!.name.replace(/（.*）/, ''), pts, ...(thin.length ? { thin } : {}), ...(trail.length ? { trail } : {}), ...(bare.length ? { bare } : {}) }, at };
+  return { road: { id, sections: run.map(q => q.id), name: run[0]!.name.replace(/（.*）/, ''), pts, ...(thin.length ? { thin } : {}), ...(trail.length ? { trail } : {}), ...(bare.length ? { bare } : {}) }, at };
 }
 
 /** 這幾種牌子說的是某一條河、某一面岩壁，搬到別處字就不對了。離路太遠只報告，不動 */
@@ -252,7 +254,7 @@ export function lay(s: Survey, was: Realm = former(), prior?: Prior): Laying {
     free.delete(w);
     // 橋址要落在水心旁邊，引擎才認得是哪一條水
     const mid = centre(was, w);
-    bridges.push({ id: b.id, at: neat(mid), material: /石/.test(b.type) && !/木/.test(b.type.split('（')[0]!) ? 'stone' : 'wood' });
+    bridges.push({ id: b.id, at: neat(mid), material: newGates.get(b.id)?.material ?? (b.build === 'ford' || (/石/.test(b.type) && !/木/.test(b.type.split('（')[0]!)) ? 'stone' : 'wood') });
   }
   // 支流畫得比小溪寬，涵洞不夠用：沒排到橋的要補
   for (const w of [...free].filter((q) => q.kind === 'feeder')) see.push(`${say(w.at)} 路過一條支流（畫面上寬約 ${(w.wide * 250).toFixed(0)} 公尺），規劃沒有橋，先當涵洞鋪過去，要補一座橋`);
@@ -260,7 +262,9 @@ export function lay(s: Survey, was: Realm = former(), prior?: Prior): Laying {
   for (const w of [...free].filter((q) => q.kind !== 'river')) { free.delete(w); culverts.push({ at: neat(w.at), angle: round(w.angle * 1000) / 1000 }); told.push(`${say(w.at)} 路過一條小水，規劃沒列，補一個涵洞`); }
   for (const w of free) see.push(was.rivers.near(...w.at, 0.9) ? `${say(w.at)} 路直接踩過大河，規劃沒有橋` : `${say(w.at)} 路擦過大河的源頭，水面會被路蓋掉一角，那裡沒有橋`);
   told.push(`橋 ${bridges.length} 座（規劃 ${s.bridges.length}），其中舊代號 ${bridges.filter((b) => names.has(b.id)).length}／${names.size}；涵洞 ${culverts.length} 個（規劃 ${s.culverts.length}）`);
-  const fresh = bridges.filter((b) => !names.has(b.id)); if (fresh.length) see.push(`${fresh.length} 座新橋還沒有正式名字和橋名詩，先做成直接走過去：${fresh.map((b) => b.id).join('、')}`);
+  const stones = new Set(s.bridges.filter(b => b.build === 'ford').map(b => b.id));
+  told.push(`新橋喚名 ${bridges.filter(b => newGates.has(b.id)).length} 座，踏石直接通行 ${bridges.filter(b => stones.has(b.id)).length} 處`);
+  const fresh = bridges.filter((b) => !names.has(b.id) && !newGates.has(b.id) && !stones.has(b.id)); if (fresh.length) see.push(`${fresh.length} 座新橋還沒有正式名字和橋名詩，先做成直接走過去：${fresh.map((b) => b.id).join('、')}`);
 
   const draft: Laid = { roads, ways, shore: where.get(coast)!.road, spots, bridges, culverts, old, barriers, stations: moved, marks: {} };
   // 岔口落在橋面上的，沿路挪到近的橋頭：橋兩邊有欄杆，走不下去

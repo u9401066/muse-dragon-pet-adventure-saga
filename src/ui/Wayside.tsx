@@ -1,3 +1,4 @@
+import { RoadProfile } from './nature/RoadProfile.tsx';
 import { fieldNote, topics, type Note } from './nature/field-notes.ts';
 /** 大道旁的觀察牌：走近讀一兩句，再翻手札小註；看過的收在手札「沿路看見的」 */
 import { useState } from 'react';
@@ -44,14 +45,15 @@ function Footsteps({point}:{point?:(i:number)=>void}) {
   </div>;
 }
 
-function FieldText({entry,open,reading=false}:{entry:Note;open:boolean;reading?:boolean}) {
+export function FieldText({entry,open,reading=false}:{entry:Note;open:boolean;reading?:boolean}) {
   const clue=entry.kind==='沿路生態' || entry.kind==='尋古';
   return <>
     {entry.url && (open || !clue) && <div className="looking short"><Plate src={entry.url}/></div>}
-    {(!open || (clue && (reading || !entry.study))) && <p className="sample">{entry.look}</p>}
+    {(!open || (reading && entry.kind==='路上的故事') || (clue && (reading || !entry.study))) && <p className="sample">{entry.look}</p>}
     {reading && entry.group==='field-relic-track' && <Footsteps/>}
     {reading && entry.study && <p>{entry.study.prompt}</p>}
     {open && <p className="sample">{entry.note}</p>}
+    {open && entry.profile && <RoadProfile line={entry.profile}/>}
     {open && entry.remark && <Remark of={entry.remark}/>}
   </>;
 }
