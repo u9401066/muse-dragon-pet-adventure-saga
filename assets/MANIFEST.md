@@ -7139,3 +7139,9 @@ OpenAI ImageGen 原創，Sharp 分切與編碼。六件鎧甲依序為正面、�
 | `map/millstone/snow-rock-bare.webp` | 銀脊無雪岩峰，斜切岩層與苔草 | 324×315 WebP，透明背景 | 151016 | `8974179d0ed4e6e04e0921abed96cdef090269bf84095efdc8a6c84788789157` | 本專案原創，OpenAI ImageGen 參照 `map/millstone/snow-rock.webp` 改繪，保留原尺寸與腳點，無損轉檔 |
 | `map/horizon/shale-bare.webp` | 銀脊無雪山壁，層狀頁岩 | 348×193 WebP，透明背景 | 87212 | `323af72b6bd22f27bfe62546954c5a0b637b2fece289ee6fd7fa9ae891cc121e` | 本專案原創，OpenAI ImageGen 參照 `map/horizon/shale.webp` 改繪，保留原尺寸與腳點，無損轉檔 |
 | `map/horizon/pine-bare.webp` | 銀脊無雪山壁，松樹斜長在岩上 | 348×193 WebP，透明背景 | 92504 | `3af12085dc43faf209a9da20afc4dbe735c7b59d5933fbb13b71bac36c46e0f1` | 本專案原創，OpenAI ImageGen 參照 `map/horizon/pine.webp` 改繪，保留原尺寸與腳點，無損轉檔 |
+| `map/road-surface/avenue.webp` | 大道的淺赭夯土與細石 | 256×256 WebP | 29174 | `0fadcbe1d15525aaa8dc924b36671ae08d5a15a91cab4a806a0fec1e5fc65bf8` | 本專案原創，OpenAI ImageGen 圖集及週期接邊 |
+| `map/road-surface/cart.webp` | 牛車路的褐色礫土和碎稈 | 256×256 WebP | 32432 | `a7542572a64f5ed02d9c0486bfc568bf5402dcfefa3b36112b3f0ee08bace71b` | 本專案原創，OpenAI ImageGen 圖集及週期接邊 |
+| `map/road-surface/foot.webp` | 小徑的深褐腐植土、細根與落葉 | 256×256 WebP | 33156 | `c20d170879cd667fb934e0db46d5d30f025d5803033004ecb9d4497277a7af30` | 本專案原創，OpenAI ImageGen 圖集及週期接邊 |
+| `map/road-surface/grass.webp` | 草地接邊的短草、根鬚與裸土 | 256×256 WebP | 38008 | `96cd54f5aae945c9613b7da295238eccfdc57cb04c42f3c6ed05a7aa5f7859cf` | 本專案原創，OpenAI ImageGen 圖集及週期接邊 |
+| `map/road-surface/marsh.webp` | 溼地接邊的泥、草梗與淺積水 | 256×256 WebP | 31076 | `0ddbb1897b65c3e93b9c218628b997802714eaba61513467089733e09fb0154a` | 本專案原創，OpenAI ImageGen 圖集及週期接邊 |
+| `map/road-surface/snow.webp` | 雪地接邊的殘雪、碎石與壓黑的融雪 | 256×256 WebP | 30242 | `333ed5fcf6956abe35bd9bf82d6162d68037a40dc44934258398757cf60eb985` | 本專案原創，OpenAI ImageGen 圖集及週期接邊 |
