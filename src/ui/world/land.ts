@@ -1,3 +1,5 @@
+import { routeFlora } from '../../../assets/map/road051/flora.ts';
+import { habitatMix, pickPlant } from '../../../assets/map/road051/mix.ts';
 import { crossingLayers } from '../../../assets/map/crossings070/layer.ts';
 import { lyingOn, pinsOn, skyAt, snowOn } from '../../../assets/map/daylight/weather.ts';
 import { sedimentTile, soilBrush } from './substrate.ts';
@@ -153,10 +155,23 @@ export class Ground {
       if ((g !== '.' && g !== 't') || !this.open(u, v, 0.8)) return;
       const verge = this.realm.verge(u, v, 3), look = vegetationAt(this.realm,u,v);
       if (!look.trees.length) return;
-      const z=habitatElevation(u,v),key=canopy(look,z,t(8),t(7),snowOn(sun,u,v,z)),stone=/rock|basalt|crag/.test(key);
+      const z=habitatElevation(u,v), snow=snowOn(sun,u,v,z);
+      let key=canopy(look,z,t(8),t(7),snow);
+      const stone=/rock|basalt|crag/.test(key);
+      // 保留榕樹、紅檜、撞月樹和林線針葉的原生樹叢。只混植次生林，再依新樹高檢查淨空。
+      let density=look.dense;
+      if (!stone && verge>.45 && verge<3 && (key==='camphor'||key==='rain-tree'||key==='fern-tree'||key==='cypress')) {
+        const mix=habitatMix(this.realm,u,v,snowTerm(sun.term,pinsOn(sun)),lyingOn(sun,u,v));
+        const weight=Math.min(.82,(3-verge)*.62);
+        density+=(mix.density-density)*weight;
+        if(t(15)<weight){
+          const choice=pickPlant(mix,'tree',t(16));
+          if(choice && this.art[choice]?.naturalWidth) key=choice;
+        }
+      }
       const tall=stone?56+t(9)*74:crownHeight(key,z,132+t(9)*112);
       if (stone && (uphill(this.realm,u,v) || t(12)<.54)) return;
-      if (verge < 0.45 + (tall / S) * 0.22 || t(3) > look.dense * (0.36 + this.belt(x, y)) || !this.realm.dryLand(u, v, 0.55)) return;
+      if (verge < 0.45 + (tall / S) * 0.22 || t(3) > density * (0.36 + this.belt(x, y)) || !this.realm.dryLand(u, v, 0.55)) return;
       put(key, x, y, tall, t(6) > 0.5);
     });
     // 林地的樹根可能在下一塊地磚，樹冠卻在鳥獸正前方。只多看一圈稀疏的動物候選點。
@@ -233,10 +248,11 @@ export class Ground {
       if (plant && this.open(x/S, y/S, .2)) put(plant.key, x, y, plant.size, plant.flip);
     });
     out.push(...riparian(this.realm,X,Y,TILE,halo,this.art,(x,y,h)=>this.open(x/S,y/S,h/S) && !cultivated(fields,x,y)));
-    out.push(...workYards(yards,this.art));
+    const props=workYards(yards,this.art);
+    out.push(...props);
     const trail=trailClearing(X,Y,TILE);
-    const plants=spaced(trail || yards.length ? out.filter(tree=>
-      (!trail || clearOfTrees(tree.x,tree.y,tree.h,tree.key)) && (!yards.length || clearsYard(yards,tree))) : out,X,Y,TILE);
+    const plants=routeFlora(this.realm,this.art,spaced(trail || yards.length ? out.filter(tree=>
+      (!trail || clearOfTrees(tree.x,tree.y,tree.h,tree.key)) && (!yards.length || clearsYard(yards,tree))) : out,X,Y,TILE),props);
     const clear = crossingLayers.get(this.realm)?.clearance(X,Y,TILE);
     const visible = clear ? plants.filter(clear) : plants;
     if (!clearing.length) return visible;

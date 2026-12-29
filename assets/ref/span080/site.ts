@@ -1,0 +1,16 @@
+// 開發預覽只開放本機和遊戲的圖檔。
+import {resolve,relative} from 'node:path';
+const root=resolve('assets');
+const pack=await Bun.build({entrypoints:[import.meta.dir+'/probe.ts'],target:'browser',define:{'process.env.NODE_ENV':'"production"'},plugins:[{name:'art',setup(b){
+ b.onLoad({filter:/\.(webp|mp3|png|svg|jpg)$/},({path})=>({loader:'js',contents:'export default '+JSON.stringify('/'+relative(root,path))}))
+}}]});
+if(!pack.success)throw new AggregateError(pack.logs);
+const js=await pack.outputs[0]!.text();
+Bun.serve({hostname:'127.0.0.1',port:Number(process.env.PORT||5086),fetch(request){
+  const url=decodeURIComponent(new URL(request.url).pathname);
+  if(url==='/')return new Response('<!doctype html><meta charset=utf-8><body style="margin:0"><script src="/game.js"></script>',{headers:{'Content-Type':'text/html'}});
+  if(url==='/game.js')return new Response(js,{headers:{'Content-Type':'text/javascript'}});
+  const p=resolve(root,'.'+url);
+  if(!p.startsWith(root+'/')||!p.endsWith('.webp'))return new Response(null,{status:404});
+  return new Response(Bun.file(p));
+}});

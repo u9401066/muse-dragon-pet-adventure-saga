@@ -1,3 +1,4 @@
+import { terrainTones } from '../../../assets/map/road051/transition.ts';
 import { snowTerm, type Term } from '../../engine/weather.ts';
 import { habitatAt, habitatElevation, type Habitat } from '../../engine/landform/ecology.ts';
 import { lowestSnow, snowCover } from '../../engine/landform/snow.ts';
@@ -56,7 +57,7 @@ export const winterCrown = (key: string, x: number, y: number, term = sun.term) 
 export { lowestSnow, snowCover };
 
 export function groundCover(r:Realm, x:number, y:number,term?:Term,lying=0) {
-  const mix = r.biomes(x,y);
+  const mix = terrainTones(r,x,y);
   const z = habitatElevation(x,y);
   const snow = snowCover(x,y,z,term,lying);
   if (snow < mix[0]!) mix[5]! += mix[0]! - snow;

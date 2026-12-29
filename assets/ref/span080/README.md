@@ -1,0 +1,29 @@
+# 道路、橋渡與生態巡檢
+
+這份資料給整合與美術複查用。遊戲不載入本目錄。80 段開放陸路、灰渡及封路按定案圖在開發環境建圖，未改正式路網與存檔。美術有 54 處橋渡、75 道涵洞、50 處故事、30 座小站。33 張新增 WebP 搭配現有主圖、位置、朝向、材質與岸邊組件，地點數與檔案數分開計算。
+
+[地磚與角色實景](proof.jpg) · [路肩及近岸細部](details.jpg) · [逐點圖鍵與截圖摘要](scenes.csv) · [地表量測](survey.csv) · [涵洞](drain/places.csv) · [路口](forks/places.csv)
+
+## 接入
+
+先依進度建立 Realm，再從 assets/map/crossings070/works.ts 引入並呼叫
+`installSpans(realm, visibleRoadIds, visibleStoryAndStationIds, { cartWidth: 79, movingFerry: false })`，兩組代號皆為 Set。請在建立 Ground 和開始區域預載前呼叫。進度換圖時重建該 Realm 與地磚，切換窄版車道時同步傳入實際寬度。行船期間另畫船身，避免渡頭畫出兩艘船。封路只顯示遺跡，通行、喚名及上船仍由事件層處理。路旁物件用 art 的像素偏移，互動仍用 at 的格座標。
+
+內部巡檢取用與遊戲共用的 assets/map/road051/mix.ts、transition.ts、flora.ts。高度、坡度、雨量、林界和水岸可同時影響一處。16 種棲地各自保留適性，可重疊、離開後再出現。6 種地表按比例混合，17 種樹木、矮草、岩石按適性與座標穩定選取。矮草沿用已載入的圖和原有位置。巡檢以相鄰適性與配色的變化量找異常，不代表單棵樹或每一張畫面都通過人工驗收。
+
+## 複查
+
+```sh
+bun assets/ref/span080/paths/ecology.ts
+bun assets/ref/span080/paths/walk.ts
+git apply --check assets/ref/span080/paths/endpoints.patch
+```
+
+[生態與坡度核對方式](paths/ecology.md) · [尋路、水面與待處理項目](paths/README.md)。補丁只供整合者比較，未套在正式引擎。
+
+在兩個終端分別執行以下指令。第二個終端需有 Playwright，CHROMIUM 可指定瀏覽器路徑。輸出為 390 × 620 的地磚、路線與實際人物圖，無介面和存檔，灰渡另有船身。可在輸出目錄後加地點代號只複查一處。無人版供檢視涵洞口。
+
+```sh
+PORT=5091 bun assets/ref/span080/site.ts
+PORT=5091 node assets/ref/span080/shoot.cjs /tmp/route-inspection
+```
