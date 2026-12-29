@@ -91,7 +91,6 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
     (trips.current ??= new Crossing(() => world?.stay())).go(to, ready, prepare, () => flushSync(then));
   /** 不去了 */
   const halt = () => trips.current?.cancel();
-  useEffect(() => on('ferry', offer => show({ kind: 'ferry', offer })), [show]);
   useEffect(() => {
     hold.on = overlay !== null || wait !== null || where === 'title';
     // 地圖被蓋住時停下來；戰鬥和開打前那一下照常，換地方的時候也要動

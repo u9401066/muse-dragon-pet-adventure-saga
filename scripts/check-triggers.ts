@@ -1,5 +1,11 @@
 #!/usr/bin/env bun
 /** 用遊戲的判斷走一輪，不讀玩家存檔。主線與委託另有 tests/trigger.smoke.ts 逐幕走。 */
+import { bridgeFlags, flagOf, towns } from '../src/content/crossings.ts';
+import { fieldIds as fieldTalks } from '../src/content/field-talks.ts';
+import { spans } from '../src/engine/bridges.ts';
+import { knownTalk } from '../src/engine/overheard.ts';
+import { WorldEvents } from '../src/engine/world-events.ts';
+import { overheard } from '../src/ui/content.ts';
 import { SCALE } from '../src/engine/realm.ts';
 import { defaultSave } from '../src/save/types.ts';
 import { fieldIds, fieldNote, oldFarmIds } from '../src/ui/nature/field-notes.ts';
@@ -53,9 +59,35 @@ export function checkTriggers(query?: string) {
     if (offer?.kind !== ('action' in entry ? 'read' : 'talk')) errors.push(id + ' 應能再看或交談');
     if (query === id && offer) detail.push(id + '　' + offer.reason);
   }
+  const world = new WorldEvents();
+  const gates = [...spans(r).map(b => b.gate), ...Object.values(towns).flatMap(b => b ? [b] : [])];
+  for (const b of gates) {
+    const id = flagOf(b), book = defaultSave();
+    const where = Object.values(towns).includes(b) ? 'zone' : 'kingdom';
+    world.sync(where, '自由走動');
+    if (known.has(id) || !bridgeFlags.has(id)) errors.push(id + ' 橋名重複或缺少存檔代號');
+    known.add(id);
+    if (world.bridge(b, book) !== 'pass' || book.progress.flags.includes(id)) errors.push(id + ' 教學暫時通行異常');
+    book.progress.restored.push('stone-ox');
+    if (world.bridge(b, book) !== 'ask' || world.bridge(b, book) !== 'hold') errors.push(id + ' 首次喚名異常');
+    world.sync(where, '已有畫面');
+    world.sync(where, '自由走動');
+    if (world.bridge(b, book) !== 'ask') errors.push(id + ' 放棄後無法再試');
+    book.progress.flags.push(id);
+    world.sync(where, '自由走動');
+    if (world.bridge(b, book) !== 'pass') errors.push(id + ' 喚名後不通行');
+    if (query === id) detail.push(id + '　' + b.name + '　首次喚名，成功後雙向通行');
+  }
+  const lines = overheard.overheard.flatMap(e => e.talks.map(t => ({ id: t.id, versions: ['', ...(t.versions ?? []).map(v => v.key)] })));
+  for (const { id, versions } of [...lines, ...Array.from(fieldTalks.keys(), id => ({ id, versions: [''] }))]) {
+    if (known.has(id) || new Set(versions).size !== versions.length || versions.some(v => !knownTalk(overheard, id, v)))
+      errors.push(id + ' 對話代號重複或版本無法記錄');
+    known.add(id);
+    if (query === id) detail.push(id + '　旅伴對話，保留首次聽完的版本');
+  }
   if (query && !detail.length) errors.push(query + ' 不在清冊');
   return { errors, detail, summary: '觀察代號 ' + ids.length + ' 個，農田 ' + farms.length + ' 塊各驗四季，舊田塊與季節組合 ' +
-    old.length + ' 筆，可重讀的牌子 ' + roadPages.length + ' 面，沿路人物與物件 ' + roadTraces.length + ' 處' };
+    old.length + ' 筆，可重讀的牌子 ' + roadPages.length + ' 面，沿路人物與物件 ' + roadTraces.length + ' 處，喚名橋 ' + gates.length + ' 座，旅伴對話 ' + (lines.length + fieldTalks.size) + ' 段' };
 }
 
 if (import.meta.main) {

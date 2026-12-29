@@ -41,3 +41,11 @@
 - 用網址參數 `?debug=1` 打開「檢查」。大地圖的「路旁觸發」會列出觀察代號、可否互動及原因。城鎮靠近物件時，「劇情觸發」依優先順序列出目前能演的劇本。畫面只顯示當下的判斷，不存移動紀錄。
 - `bun scripts/check-triggers.ts` 檢查觀察清冊、實際田塊中心、舊存檔對應、結果分支與可重複互動。加上代號可查單一觀察，例如 `bun scripts/check-triggers.ts field-farm-castle-south-wheat-winter`。查不到代號或任何檢查失敗都會回傳非零狀態。
 - `bun run t ./tests/trigger.smoke.ts ./tests/observation-trigger.smoke.ts` 走主線與委託，再驗證路旁按鈕、離開、記錄和讀回。這些檢查不判斷實景遮擋、隨機遇敵機率或橋梁的喚名戰鬥。
+
+## 0.8.2 世界事件
+
+`src/engine/world-events.ts` 統一決定開場、升年級、轉場、橋頭、渡口與野外遭遇的優先順序。每個遊戲實例有自己的 WorldEvents。回封面清空上次事件。移動時若橋頭、渡口和失名者同時要求開畫面，先送到的生效，其他要求退回。等畫面闔上才能再試。先前已喚名的橋仍可雙向通行。教學期間和小龍休養時暫時放行，不寫喚名紀錄。
+
+主線和委託沿用 trigger.ts 的劇情順序，旅伴對話沿用 overheard.ts 的距離與間隔，野外沿用 roam 的地形、追趕、休戰與亂數。開發面板會顯示目前誰優先、上次過橋或遇敵、旅伴讓位原因與遇敵條件。顯示的安靜時間按移動累計，時間到了仍要看地點和機會。
+
+`bun scripts/check-triggers.ts bridge:mill` 可查石磨橋。整批巡檢包含現役大地圖與鎮內橋、城鎮與野外旅伴對話的代號與版本。`bun run t ./tests/world-events.smoke.ts` 另驗同一步搶畫面、雙向通行、換書、冷卻條件及轉場。遊戲不儲存這些檢查紀錄。

@@ -1,10 +1,10 @@
 /** 一本打開的書怎麼接起來：存檔、提示、走路、進出地區、故事、戰鬥、面板。先接的不必知道後接的；畫面在 App.tsx */
 import { storyTerm } from '../../assets/map/daylight/calendar.ts';
 import { sun } from '../../assets/map/daylight/sun.ts';
-import { flagOf } from '../content/crossings.ts';
-import { folkFiles, quests, scripts, traceFiles, zones } from './content.ts';
+import { WorldEvents, priority, companionState } from '../engine/world-events.ts';
+import { walks } from './walk-tip.ts';
+import { homeZone, folkFiles, quests, scripts, traceFiles, zones } from './content.ts';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { absent } from '../engine/company.ts';
 import type { Backend } from '../save/book.ts';
 import { aimsOf } from './aims.ts';
 import { coverOf } from './cover.ts';
@@ -42,12 +42,23 @@ export function usePlay(given: Backend | undefined) {
   }, [term]);
   useWeather(world, save, overlay, aims?.following?.questId ?? null);
   const trip = useTravel({ walk, shelf, notice, aims, overlay, show }), { mark, goZone, fetchZone, cross, halt, moveTo } = trip;
-  const story = useStory({ shelf, notice, aims, free: trip.free, place: walk.place?.name, show }), { stand, resume } = story;
+  const [events] = useState(() => new WorldEvents());
+  const turn = priority(walk.where, !!overlay, !!notice.wait, !!aims?.unread, !!aims?.turn);
+  useLayoutEffect(() => { events.sync(walk.where, turn); }, [events, walk.where, turn, overlay]);
+  const story = useStory({ shelf, notice, aims, free: trip.free && !notice.wait, place: walk.place?.name, show }), { stand, resume } = story;
   const battle = useBattle({ world, stage, book, zone, at, wild, arrive: walk.arrive, moveTo, act, tell, mark, show, goZone, fetchZone, cross, halt, ready, stand, resume });
   // 碰到了就開打。剛好有別的東西蓋上來，就當作躲過了
-  const meet = useRef(battle.meet), busy = useRef(false), was = useRef<Overlay | null>(null);
-  meet.current = battle.meet; busy.current = !trip.free || !!notice.wait;
-  useEffect(() => on('meet', (m) => (busy.current ? wild.current?.finish('left') : meet.current(m))), []);
+  const meet = useRef(battle.meet), was = useRef<Overlay | null>(null);
+  meet.current = battle.meet;
+  useEffect(() => on('ferry', offer => {
+    if (events.ferry(offer.destination)) show({ kind: 'ferry', offer });
+    else offer.choose(false);
+  }), [events]);
+  useEffect(() => on('meet', (m) => {
+    const next = events.meet(m.id);
+    if (next === 'leave') wild.current?.finish('left');
+    if (next === 'fight') meet.current(m);
+  }), [events]);
   useEffect(() => {
     const last = was.current?.kind; was.current = overlay;
     if (overlay || walk.where !== 'kingdom') return;
@@ -56,19 +67,17 @@ export function usePlay(given: Backend | undefined) {
     if (last === 'wayside' || last === 'talk') wild.current?.pause(2);
   }, [overlay]);
   useLayoutEffect(() => {
-    let pending = false;
     // 橋頭問一次橋名，喚回來以後永遠雙向通行。還沒贏過第一場的孩子先放行，不讓守橋人搶在教學戰前面；
     // 小龍躺著的時候沒辦法喚名，也先放行，免得過不了橋。這兩種情形都不記，下次過橋再問。
     passage.allow = (b) => {
       const save = book.current?.save;
       if (!save) return false;
-      const { flags, restored } = save.progress;
-      if (flags.includes(flagOf(b)) || !restored.length || absent('dragon', save.progress)) return true;
-      if (!pending && !overlay) { pending = true; show({ kind: 'bridge', bridge: b }); }
-      return false;
+      const next = events.bridge(b, save);
+      if (next === 'ask') show({ kind: 'bridge', bridge: b });
+      return next === 'pass';
     };
     return () => { delete passage.allow; };
-  }, [book, overlay]);
+  }, [book, events]);
   useAmbience({ walk, save, overlay, stand });
   const cover = coverOf({ shelf, notice, walk, trip, resume, show }), pages = pagesOf({ shelf, walk, trip, overlay, show });
   /** 翻開電子小說。閱讀器另外一包，按了才下載 */
@@ -82,6 +91,11 @@ export function usePlay(given: Backend | undefined) {
   /** 換上新的一版：先把站的地方和進度存好 */
   const renew = () => { trip.mark(); return changeover(risky, book.current && (() => book.current!.saveNow())); };
   const edition = { fresh: seen.fresh && !risky, later: seen.later, risky, renew };
-  return { edition, shelf, notice, walk, trip, story, battle, cover, pages, aims, novel, truth, lettered, overlay, show };
+  const { scene } = pages;
+  const companion = companionState(turn, !!book.current?.stuck || !!notice.toast,
+    scene.alone || scene.early || !save || !walks(save.progress, homeZone.story),
+    walk.where === 'kingdom' ? !!(walk.chasing || walk.friend || walk.place || walk.beside)
+      : walk.guiding || walk.near?.kind === 'foe' || !!(walk.near && walk.near.id === aims?.guide));
+  return { events, turn, companion, edition, shelf, notice, walk, trip, story, battle, cover, pages, aims, novel, truth, lettered, overlay, show };
 }
 export type Play = ReturnType<typeof usePlay>;

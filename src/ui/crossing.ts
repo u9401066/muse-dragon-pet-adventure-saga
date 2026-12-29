@@ -2,7 +2,7 @@
  * 再按同一個地方，沿用同一趟；改去別的地方，前一趟作廢，備好了也不換場。畫面在 world/index.ts */
 
 /** 先備好內容與圖再繼續（useNotice.ts） */
-type Ready = (job: () => Promise<unknown>, then: () => void) => void;
+type Ready = (job: () => Promise<unknown>, then: () => void, abandon?: () => void) => void;
 /** 這一趟還算不算數 */
 export type Live = () => boolean;
 
@@ -37,7 +37,7 @@ export class Crossing {
       if (!live()) return;
       this.to = null;
       then();
-    });
+    }, () => { if (live()) this.cancel(); });
   }
 }
 

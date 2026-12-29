@@ -22,17 +22,30 @@ export function useNotice() {
   useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(null), 2600); return () => clearTimeout(t); }, [toast]);
 
   /** 連著幾次沒送到。按了「等一下再說」又回來的也算，成功一次就重新數 */
-  const failed = useRef(0);
+  const failed = useRef(0), current = useRef<(() => void) | null>(null);
+  useEffect(() => () => current.current?.(), []);
+  const later = () => { current.current?.(); setWait(null); };
   /** 先備好內容與圖再繼續。很快就好的時候不閃出等待畫面 */
-  const ready = (job: () => Promise<unknown>, then: () => void) => {
-    const slow = setTimeout(() => setWait({ retry: null }), 180);
-    void job().then(() => { clearTimeout(slow); failed.current = 0; setWait(null); then(); }, async (e: unknown) => {
+  const ready = (job: () => Promise<unknown>, then: () => void, abandon?: () => void) => {
+    // 下一趟已經開始時，前一趟的計時器、版本查詢和重試都不能再把舊畫面蓋回來。
+    current.current?.();
+    const slow = setTimeout(() => { if (live()) setWait({ retry: null }); }, 180);
+    const cancel = () => { clearTimeout(slow); current.current = null; abandon?.(); };
+    const live = () => current.current === cancel;
+    current.current = cancel;
+    void job().then(() => {
+      if (!live()) return;
+      clearTimeout(slow); current.current = null; failed.current = 0; setWait(null); then();
+    }, async (e: unknown) => {
+      if (!live()) return;
       console.error('內容下載失敗', e);
       const fault = await faultOf(e);
+      if (!live()) return;
       clearTimeout(slow);
-      setWait({ fault, tries: failed.current++, why: e instanceof Error ? e.message : String(e), retry: () => { setWait({ retry: null }); ready(job, then); } });
+      setWait({ fault, tries: failed.current++, why: e instanceof Error ? e.message : String(e),
+        retry: () => { if (live()) { setWait({ retry: null }); ready(job, then, abandon); } } });
     });
   };
-  return { toast, wait, tell, cheer, point, aside, setAside, ready, hush: () => setToast(null), /** 網路斷了，等一下再說 */ later: () => setWait(null) };
+  return { toast, wait, tell, cheer, point, aside, setAside, ready, hush: () => setToast(null), /** 網路斷了，等一下再說 */ later };
 }
 export type Notice = ReturnType<typeof useNotice>;

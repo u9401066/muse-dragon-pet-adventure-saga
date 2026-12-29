@@ -148,6 +148,7 @@ const RULES: Rule[] = [
   { pattern: /^(scripts\/(publish-web|release|boot|build-demo|weight)|src\/ui\/(edition|Renewed|Outside|Sheets|useNotice|usePlay|packs|main-packs|Title)|src\/save\/(schema|types)|assets\/runtime\/steady|tests\/release)/, label: '開機與更新', tests: ['./tests/release.smoke.ts'] },
   // 走完整部作品要十來秒，只在改到「碰到什麼會演哪一段」的程式時跑；臺詞怎麼改都不影響
   { pattern: /^(src\/(engine\/(trigger|quest|retell|company)|ui\/aims)\.ts|tests\/trigger)/, label: '同一件事不演兩次', tests: ['./tests/trigger.smoke.ts'] },
+  { pattern: /^(scripts\/check-triggers|src\/(engine\/(world-events|overheard)|content\/crossings|ui\/(useNotice|usePlay|useTravel|useStory|Inside|peek|roaming|Overheard|crossing))|tests\/world-events)/, label: '世界事件與轉場', tests: ['./tests/world-events.smoke.ts', './tests/observation-trigger.smoke.ts', './tests/crossing.smoke.ts', './tests/overheard.smoke.ts'] },
   { pattern: /^(scripts\/check-triggers|src\/(engine\/trigger|ui\/(Inside|Nearby|Wayside|peek|realm|nature\/|world\/(hinterland|exploration)))|assets\/map\/road051|tests\/observation-trigger)/, label: '路旁觀察觸發', tests: ['./tests/observation-trigger.smoke.ts'] },
   { pattern: /^(src\/ui\/world\/(gait|walker)|assets\/map\/(party|folk066)\/|tests\/gait)/, label: '走路的步伐', tests: ['./tests/gait.smoke.ts'] },
   // 每一張受影響的地圖走一遍：小田、名字石、一起蓋的東西和任務都擺上去，擋不擋路只在這裡查

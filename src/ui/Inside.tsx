@@ -96,9 +96,10 @@ function Overlays({ play, save }: { play: Play; save: SaveData }) {
 /** 走在書裡的每一層。順序就是疊的順序 */
 export default function Inside({ play, save }: { play: Play; save: SaveData }) {
   const { shelf: { book, act }, notice, walk, trip, pages, aims, overlay: o } = play, { toast, wait } = notice, { free } = trip, { heed, scene, panel, missed } = pages;
-  const { world, where, zone, near, guiding } = walk, tipped = walks(save.progress, homeZone.story);
-  const offer = free ? roadTrigger(walk, save) : null;
-  const rides = useRef(0), quiet = free && !toast && !wait && !handy(walk, offer);
+  const { world, where, zone, guiding } = walk, tipped = walks(save.progress, homeZone.story);
+  const active = play.turn === '自由走動';
+  const offer = active ? roadTrigger(walk, save) : null;
+  const rides = useRef(0), quiet = active && !toast && !handy(walk, offer);
   // 帶路走過幾次，也算會走了
   useEffect(() => { if (guiding && !tipped && ++rides.current >= RIDES) act({ type: 'flag', flag: TIP }); }, [guiding]);
   // 鎮上變了樣的那一句：書頁都闔上、前一句也說完了，才指給孩子看
@@ -110,8 +111,7 @@ export default function Inside({ play, save }: { play: Play; save: SaveData }) {
     return () => clearTimeout(soon);
   }, [aside, free, !toast, home]);
   // 野外沿路走仍能聽見旅伴說話。城鎮帶路、任務、提示與遇敵優先。
-  const hush = !free || !!book.current?.stuck || wait || toast || scene.alone || scene.early || !tipped ||
-    (where === 'kingdom' ? !!(walk.chasing || walk.friend || walk.place || walk.beside) : guiding || near?.kind === 'foe' || (near && near.id === aims?.guide));
+  const hush = play.companion !== '等待合適的時機';
 
   return <>
     {free && <Hud play={play} />}
@@ -120,7 +120,7 @@ export default function Inside({ play, save }: { play: Play; save: SaveData }) {
       onPush={() => { if (free && book.current && !book.current.save.progress.flags.includes(TIP)) act({ type: 'flag', flag: TIP }); }} />
     {world && <Overheard reportSightings={walk.reportSightings} zone={where === 'zone' ? zone.id : where === 'kingdom' ? 'kingdom' : null} open={!hush} indoors={() => world.zoneScene.indoors} save={save} act={act} />}
     {where === 'kingdom' && <Dodge open={free && !wait} crowded={!!toast} met={o?.kind === 'meet' || o?.kind === 'battle'} save={save} act={act} />}
-    {free && <Nearby offer={offer} play={play} save={save} />}
+    {active && <Nearby offer={offer} play={play} save={save} />}
     <Toast notice={notice} overlay={o} free={free} />
     <Telling play={play} save={save} />
     <Fights play={play} save={save} />

@@ -79,6 +79,12 @@ export function look(play: Play | null): Line[] {
     const at = (script: string, from?: string) => `${script} 的 ${story[script]?.at ?? from ?? '開頭'}`;
     if (o) out.push(['畫面', o.kind === 'story' ? `劇情 ${at(o.script, o.at)}` : o.kind === 'talk' || o.kind === 'ask' ? `閒聊 ${o.o.id}` : o.kind === 'battle' ? `戰鬥 ${o.foe.id}` : o.kind === 'panel' ? `面板 ${o.tab}` : o.kind]);
     if (shelf.save && where !== 'title') {
+      const events = play.events;
+      if (events) {
+        out.push(['世界事件', events.state + (events.last ? '　上一次 ' + events.last : '')]);
+        out.push(['旅伴對話', shelf.save.settings.talk === 'off' ? '已關閉' : play.companion]);
+        if (where === 'kingdom') out.push(['遇敵條件', walk.wild.current?.inspect() ?? '尚未備妥']);
+      }
       const trigger = roadTrigger(walk, shelf.save);
       if (trigger) out.push(['路旁觸發', trigger.id + '　' + trigger.reason + (trigger.kind === 'hidden' ? '（不提示）' : '（可互動）')]);
       if (where === 'zone' && walk.near && !o) {

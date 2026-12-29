@@ -6,7 +6,7 @@ import { roadPages, realm } from './realm.ts';
 import { sun, daylight } from '../../assets/map/daylight/sun.ts';
 import { spans } from '../engine/bridges.ts';
 import { BREATH, BREATHS } from '../engine/breath.ts';
-import { fought } from '../engine/first.ts';
+import { encounterState } from '../engine/world-events.ts';
 import { hauntAt } from '../engine/roam/habitat.ts';
 import { diceOf, footing, fitted, practiceNear, rehome, Roam, type Arrival, type Body, type Country, type Gait, type Happening, type Now, type Outcome, type Rate, type Settled, type View } from '../engine/roam/index.ts';
 import { paceOf, SCALE, type Pt } from '../engine/realm.ts';
@@ -134,15 +134,26 @@ export class Wilds {
     this.here = [x, y];
     // 戰鬥沒有開成、畫面又回到路上：當作先離開，免得野外一直停著
     if (this.roam.fighting && !held) { if ((this.loose += dt) > 2) this.finish('left'); } else this.loose = 0;
-    const today = save.daily.date === this.day;
+    const state = encounterState(save, attire.resting, save.daily.date === this.day);
     const out = this.roam.step(dt, {
       kid: { x, y, vx, vy }, view, clear, hidden, rate, held, guided, left, slow, night: daylight(sun.now).night > 0.5,
-      peace: alone(save) || !fought(save), truce: today && save.daily.wild.calm,
+      peace: state === '小龍不在' || state === '等待教學戰', truce: state === '只接受主動接近',
       wait: now < this.until, rain: sky.rain > 0.15, wind: sky.wind.force > GALE, ready: this.ready, lesson: this.lesson,
     });
     if (!held && rate !== 'off') for (const id of this.roam.wanted(this.ready)) this.fetch(id, save, now);
     for (const e of out) if (e.type === 'notice' || e.type === 'face') this.warm(e.body.kind.id);
     return out;
+  }
+  /** 只在開發面板展開時取得，不改變亂數或移動時間。 */
+  inspect(): string {
+    const save = this.save();
+    if (!save) return '未開書';
+    const state = encounterState(save, attire.resting, save.daily.date === this.day);
+    if (state !== '依地點和移動判斷') return state;
+    if (this.roam.fighting) return '正在喚名';
+    if (this.chaser) return '正在靠近';
+    if (performance.now() < this.until) return '剛收起觀察或對話';
+    return this.roam.quiet > 0 ? '暫不追趕，還要走約 ' + Math.ceil(this.roam.quiet) + ' 秒' : state;
   }
   /** 還沒有人教過這個孩子怎麼躲，而且有旅伴可以說 */
   get lesson(): boolean { const save = this.save(); return !!save && dodgeTeller(save) !== null; }
