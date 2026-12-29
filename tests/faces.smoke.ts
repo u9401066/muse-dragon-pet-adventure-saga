@@ -167,6 +167,14 @@ test('從每次出場反查頭像與地圖。沿路故事不可退成首字，�
   expect(aliases.some(a=>a.name==='等路的人')).toBeTrue();
   expect(aliases.every(a=>a.code==='waiting-man')).toBeTrue();
   expect(report.spots.find(s=>s.id==='las')).toMatchObject({code:'las',face:'las.webp'});
+  // 開啟路上認識的人會同時畫出衡塔排隊的四人，確保從立牌、閒聊和實際發言都能找到同一張臉。
+  for (const code of ['peg','queue-man','queue-girl','queue-cook']) {
+    const resident = report.spots.find(s=>s.zone==='scale-tower' && s.code===code)!;
+    const lines = report.uses.filter(u=>u.code===code);
+    expect(resident.face).toMatch(new RegExp('^'+code+'[-.]'));
+    expect(lines.length).toBeGreaterThan(0);
+    expect(lines.every(u=>u.face===resident.face || u.face.startsWith(code+'-'))).toBeTrue();
+  }
   expect(report.spots.some(s=>s.shared)).toBeTrue();
   expect(crowns['npc-lulu-grown']!).toBeGreaterThan(crowns['npc-lulu']!);
   expect(report.spots.filter(s=>s.sprite.startsWith('npc-') && !(s.rise && s.rise>0))).toEqual([]);

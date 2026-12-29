@@ -7214,3 +7214,7 @@ OpenAI ImageGen 原創，Sharp 分切與編碼。六件鎧甲依序為正面、�
 | `avatars/pia.webp` | 對話頭像・皮亞 | 256×256 WebP | 24214 | `49c87bd21c7637936050cf5aaaf87d2c545d2450f0cf4ffabf22df9aee4356a0` | Codex 以 ImageGen 依人物設定原創 |
 | `avatars/gowen.webp` | 對話頭像・哥文 | 256×256 WebP | 19172 | `9be75299f7558b83d29cd0de3d065baa93a5b356178acc065f20ffdc6e5d0c11` | Codex 以 ImageGen 依人物設定原創 |
 | `avatars/hather.webp` | 對話頭像・海瑟 | 256×256 WebP | 25202 | `997441cfd07071f9f29b561df3cbc22facae88ab373e26286d5ba83e7e97e006` | Codex 以 ImageGen 依人物設定原創 |
+| `avatars/peg.webp` | 對話頭像・佩格 | 256×256 WebP | 17576 | `ac02840baa00af0c24625a959fe6b547d0ab57ae6e6166503ebef62108a0a611` | Codex 以 ImageGen 依人物設定原創 |
+| `avatars/queue-man.webp` | 對話頭像・扛空袋子的叔叔 | 256×256 WebP | 18466 | `cbc6446d7029f521ca871407474be882bf642f50006aca99cf4f31499444805e` | Codex 以 ImageGen 依人物設定原創 |
+| `avatars/queue-girl.webp` | 對話頭像・排隊的小女孩 | 256×256 WebP | 20590 | `6ab09ea0d99e2528182490157328458df294470991dd6dc62894e6373119903b` | Codex 以 ImageGen 依人物設定原創 |
+| `avatars/queue-cook.webp` | 對話頭像・煮湯的太太 | 256×256 WebP | 22708 | `0ae110539aecccc08a7e38b286c16e9af451b1c94dba5f93c8ad5bbe082209be` | Codex 以 ImageGen 依人物設定原創 |

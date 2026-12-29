@@ -78,7 +78,6 @@ everlight-oldwall	戶外	地圖	rolf	rolf
 everlight-tower	copy-room	m7-two-sheets	perry-tower	copy-boy
 everlight-tower	戶外	q7-hammo-stairs	stair-hammo	miner-hammo
 everlight-tower	戶外	q7-joyi-smith	forge-joyi	joyi
-greyford	戶外	m7-five-doors	peg-grey	peg
 greyford	戶外	m7-read-doors	miller-yorn	yorn
 greyford	戶外	m7-read-doors	sitter-liss	sitter-liss
 lamp-harbor-hill	戶外	q3-stone-says-thanks	nino	nino
@@ -138,10 +137,6 @@ scale-tower	戶外	q6-same-knife	beta	beta
 scale-tower	戶外	q6-short-crutch	dana-stand	lorren-dana
 scale-tower	戶外	q6-two-schools	dana-school	lorren-dana
 scale-tower	戶外	tr-three-beans	tr-three-beans	未對應-貝亞特
-scale-tower	戶外	地圖	peg	peg
-scale-tower	戶外	地圖	queue-kid	queue-girl
-scale-tower	戶外	地圖	soup-lady	queue-cook
-scale-tower	戶外	地圖	yona-queue	queue-man
 sealed-library	戶外	m5-seventeen-slips	slip-hat	slip-hat
 sealed-library	戶外	tr-queue-girl	tr-queue-girl	未對應-蘇珊娜
 sealed-library	戶外	tr-slow-reader	tr-slow-reader	未對應-賈維

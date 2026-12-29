@@ -614,19 +614,23 @@ import avatars50 from '../../assets/avatars/old-sailor.webp';
 import avatars51 from '../../assets/avatars/opal.webp';
 import avatars52 from '../../assets/avatars/otis.webp';
 import avatars53 from '../../assets/avatars/paper-boy.webp';
-import avatars54 from '../../assets/avatars/pella.webp';
-import avatars55 from '../../assets/avatars/pia.webp';
-import avatars56 from '../../assets/avatars/pip.webp';
-import avatars57 from '../../assets/avatars/pot-seller.webp';
-import avatars58 from '../../assets/avatars/rowan.webp';
-import avatars59 from '../../assets/avatars/salt-peddler.webp';
-import avatars60 from '../../assets/avatars/shepherd.webp';
-import avatars61 from '../../assets/avatars/shipwright.webp';
-import avatars62 from '../../assets/avatars/teacher.webp';
-import avatars63 from '../../assets/avatars/torben.webp';
-import avatars64 from '../../assets/avatars/waiting-man.webp';
-import avatars65 from '../../assets/avatars/wind-granny.webp';
-import avatars66 from '../../assets/avatars/window-boy.webp';
+import avatars54 from '../../assets/avatars/peg.webp';
+import avatars55 from '../../assets/avatars/pella.webp';
+import avatars56 from '../../assets/avatars/pia.webp';
+import avatars57 from '../../assets/avatars/pip.webp';
+import avatars58 from '../../assets/avatars/pot-seller.webp';
+import avatars59 from '../../assets/avatars/queue-cook.webp';
+import avatars60 from '../../assets/avatars/queue-girl.webp';
+import avatars61 from '../../assets/avatars/queue-man.webp';
+import avatars62 from '../../assets/avatars/rowan.webp';
+import avatars63 from '../../assets/avatars/salt-peddler.webp';
+import avatars64 from '../../assets/avatars/shepherd.webp';
+import avatars65 from '../../assets/avatars/shipwright.webp';
+import avatars66 from '../../assets/avatars/teacher.webp';
+import avatars67 from '../../assets/avatars/torben.webp';
+import avatars68 from '../../assets/avatars/waiting-man.webp';
+import avatars69 from '../../assets/avatars/wind-granny.webp';
+import avatars70 from '../../assets/avatars/window-boy.webp';
 import item0 from '../../assets/items/item-a-cup.webp';
 import item1 from '../../assets/items/item-ask-way-cap.webp';
 import item2 from '../../assets/items/item-attic-hoist.webp';
@@ -6424,19 +6428,23 @@ export const AVATARS: Readonly<Record<string, string>> = {
   'opal': avatars51,
   'otis': avatars52,
   'paper-boy': avatars53,
-  'pella': avatars54,
-  'pia': avatars55,
-  'pip': avatars56,
-  'pot-seller': avatars57,
-  'rowan': avatars58,
-  'salt-peddler': avatars59,
-  'shepherd': avatars60,
-  'shipwright': avatars61,
-  'teacher': avatars62,
-  'torben': avatars63,
-  'waiting-man': avatars64,
-  'wind-granny': avatars65,
-  'window-boy': avatars66,
+  'peg': avatars54,
+  'pella': avatars55,
+  'pia': avatars56,
+  'pip': avatars57,
+  'pot-seller': avatars58,
+  'queue-cook': avatars59,
+  'queue-girl': avatars60,
+  'queue-man': avatars61,
+  'rowan': avatars62,
+  'salt-peddler': avatars63,
+  'shepherd': avatars64,
+  'shipwright': avatars65,
+  'teacher': avatars66,
+  'torben': avatars67,
+  'waiting-man': avatars68,
+  'wind-granny': avatars69,
+  'window-boy': avatars70,
 };
 export const ITEM: Readonly<Record<string, string>> = {
   'a-cup': item0,
