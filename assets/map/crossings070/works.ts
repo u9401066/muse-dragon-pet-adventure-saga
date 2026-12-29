@@ -1,4 +1,5 @@
 import { selectSites } from '../road051/observations.ts';
+import { waterAt } from '../../../src/engine/creeks.ts';
 import { landDeck, landing } from './landing.ts';
 import { Lines, SCALE, type Realm } from '../../../src/engine/realm.ts';
 import { reaches, gullies, type Reach } from '../span080/sheet.ts';
@@ -100,15 +101,7 @@ export function installSpans(r:Realm,roads:ReadonlySet<string>,spots:ReadonlySet
   return layer;
 }
 
-/** 鋪路工具把數段縫成一條大道。依當下開放的線段掛上場景，換存檔不共用未開放的橋。 */
-export function dressRoads(r:Realm): Realm {
-  if (!r.laid || crossingLayers.has(r)) return r;
-  const active = new Set<string>();
-  r.laid.roads.forEach((road,i) => {
-    if (r.roads.lines[i]?.length) for (const id of road.sections ?? []) active.add(id);
-  });
-  // 舊底圖及沒有段號的舊試作，沿用原來的橋。
-  if (!active.size) return r;
+function placeRoadArt(r:Realm) {
   const spots = new Set<string>();
   for (const f of forks080) {
     const place = f.mouth
@@ -118,6 +111,24 @@ export function dressRoads(r:Realm): Realm {
     place.art = f.art;
     spots.add(f.id);
   }
-  installSpans(r,active,spots);
+  return spots;
+}
+
+/** 水岸跟主景共用落點。Realm 建構時先定好全境的落點，再由 waterAt 快取。 */
+export function roadWater(r:Realm) {
+  if (r.laid?.roads.some(road=>road.sections?.length)) placeRoadArt(r);
+  return waterAt(r);
+}
+
+/** 鋪路工具把數段縫成一條大道。依當下開放的線段掛上場景，換存檔不共用未開放的橋。 */
+export function dressRoads(r:Realm): Realm {
+  if (!r.laid || crossingLayers.has(r)) return r;
+  const active = new Set<string>();
+  r.laid.roads.forEach((road,i) => {
+    if (r.roads.lines[i]?.length) for (const id of road.sections ?? []) active.add(id);
+  });
+  // 舊底圖及沒有段號的舊試作，沿用原來的橋。
+  if (!active.size) return r;
+  installSpans(r,active,placeRoadArt(r));
   return r;
 }

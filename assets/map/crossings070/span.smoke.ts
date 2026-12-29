@@ -6,9 +6,27 @@ import { forks080, forkKeys080 } from '../span080/forks/sheet.ts';
 import { world, distance } from '../roads074/audit/routes.ts';
 import { localArt } from '../../../src/ui/world/district.ts';
 import { terrainTones } from '../road051/transition.ts';
-import { dressRoads, installSpans, keysFor } from './works.ts';
+import { dressRoads, installSpans, keysFor, roadWater } from './works.ts';
+import { approaches, storySite } from '../../../src/engine/creeks.ts';
 import { crossingLayers } from './layer.ts';
 import { ordinate } from './span.ts';
+
+test('路口主景先對齊圖稿，首批溪岸、帶路與顯示位置共用同一個落點',()=>{
+  const fork=forks080.find(f=>f.id==='w3-uphill-water')!;
+  for(const [sections,delta,match] of [[[fork.road],0,true],[[],0,false],[[fork.road],1,false]] as const){
+    const spot={region:fork.region!,fork:fork.fork!,at:[fork.at[0]+delta,fork.at[1]] as Pt,mouth:fork.mouth!};
+    const r=Object.create(world) as Realm;
+    Object.assign(r,{whole:r,spots:[spot],stations:[],laid:{roads:[{sections}]}});
+    const wet=roadWater(r), place=approaches(r)[0]!;
+    expect(place.site).toBe(storySite(r,r.spots[0]!));
+    expect(r.spots[0]!.art).toEqual(match?fork.art:undefined);
+    if(match){
+      const [x,y,width]=fork.art;
+      expect(place.site).toMatchObject({x:spot.at[0]*SCALE+x,y:spot.at[1]*SCALE+y,width});
+      expect(roadWater(r)).toBe(wet);
+    }
+  }
+});
 
 test('過水點按代號及路位接圖，舊地圖和未開放的路不偷載新圖',()=>{
   const r=Object.create(world) as Realm;

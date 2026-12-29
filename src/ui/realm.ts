@@ -1,4 +1,4 @@
-import { dressRoads } from '../../assets/map/crossings070/works.ts';
+import { dressRoads, roadWater } from '../../assets/map/crossings070/works.ts';
 import { cleftPosts } from './cleft-posts.ts';
 import { junctionPosts } from './junction-posts.ts';
 import { schoolPosts } from './school-posts.ts';
@@ -18,7 +18,6 @@ import openingsJson from '../content/maps/kingdom-openings.json';
 import movesJson from '../content/maps/kingdom-moves.json';
 import laidJson from '../content/maps/kingdom-laid.json';
 import { apart } from '../engine/company.ts';
-import { waterAt } from '../engine/creeks.ts';
 import { laidIn, without } from '../engine/laid.ts';
 import { shutIn, type Openings } from '../engine/openings.ts';
 import { Realm, type Pt, type Shape } from '../engine/realm.ts';
@@ -61,7 +60,7 @@ export const pageAt = new Map(roadPages.map(w => [w.id, w]));
 export const lookedAt = (id: string) => `saw:way-${id}`;
 let built: Realm | null = null;
 /** 現在這一本存檔的王國。第一次用到時才算，之後共用；換一本或故事往前了，用 realmFor 換 */
-export const realm = (): Realm => (built ??= dressRoads(new Realm(kingdom, shape as unknown as Shape, terrain, stations, waterAt, undefined, laid)));
+export const realm = (): Realm => (built ??= dressRoads(new Realm(kingdom, shape as unknown as Shape, terrain, stations, roadWater, undefined, laid)));
 /** 哪些路要等故事打開（content/maps/kingdom-openings.json） */
 export const openings: Openings = openingsJson as Openings;
 /** 路重鋪過幾次、舊存檔怎麼搬（content/maps/kingdom-moves.json） */

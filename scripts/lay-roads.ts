@@ -18,6 +18,7 @@ import { laidIn, type Laid, type LaidRoad, type Span } from '../src/engine/laid.
 import { creekHalf, channels, feeders } from '../src/engine/landform/streams.ts';
 import { tributaries } from '../src/engine/landform/tributaries.ts';
 import { waterAt } from '../src/engine/creeks.ts';
+import { roadWater } from '../assets/map/crossings070/works.ts';
 import type { Openings } from '../src/engine/openings.ts';
 import { netOf, type Relaying, type Stretch } from '../src/engine/resettle.ts';
 import { onBridge } from '../src/engine/bridges.ts';
@@ -72,7 +73,7 @@ export const survey = (dir: string): Survey => {
 };
 /** 原本的王國，不管現在鋪了沒有：換位置、認舊橋都拿它當起點 */
 export const former = (): Realm => new Realm(kingdom, kingdomShape as unknown as Shape, terrain, stations, waterAt);
-const future = (laid: Laid): Realm => new Realm(kingdom, kingdomShape as unknown as Shape, terrain, stations, waterAt, undefined, laid);
+const future = (laid: Laid): Realm => new Realm(kingdom, kingdomShape as unknown as Shape, terrain, stations, roadWater, undefined, laid);
 
 /** 折線上離 p 最近的一點：第幾點之後、走了多遠、離多遠 */
 function foot(line: readonly Pt[], p: Pt): { at: P; d: number; gone: number; angle: number } {
