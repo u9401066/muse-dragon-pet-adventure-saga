@@ -191,3 +191,24 @@ test('瘦羊縫兩口對準岩臺，四處見聞可沿地表靠近，手札的�
     }
   }
 });
+
+import { BOARD, BOARD_ASPECT } from '../assets/maps/wayside/board.ts';
+import { PER_METER } from '../assets/map/scale.ts';
+import { travelMarks } from '../src/ui/realm.ts';
+
+test('三燈港陸路遠離海水的潮池與鹽田只展示圖解，連牌框都不占車道', () => {
+  const marks = travelMarks(r, [], () => '');
+  for (const id of ['roadside-38', 'roadside-61']) {
+    const page = pageAt.get(id)!, view = marks.find(m => m.id === id)?.view;
+    expect(view?.tall, id).toBeNull();
+    expect(page.look).toContain('木牌');
+    expect(view?.url).toBe(page.url);
+    expect(nearestMark(marks,...page.at)?.id).toBe(id);
+    const [x,y] = view!.at, h = BOARD * PER_METER / SCALE, foot = waysideGround(id,null).foot;
+    for (let i=0; i<=12; i++) for (let j=0; j<=12; j++) {
+      const u = x + (i/12-.5)*h*BOARD_ASPECT, v = y + (j/12-foot)*h;
+      expect(r.dryGround(u,v,.1),id).toBeTrue();
+      expect(r.verge(u,v,3),id).toBeGreaterThan(.18);
+    }
+  }
+});

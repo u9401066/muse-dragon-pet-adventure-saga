@@ -67,10 +67,10 @@ import pic66 from './66.webp';
 import pic67 from './67.webp';
 import pic68 from './68.webp';
 
-/** 路旁見聞。at 是大道上的互動點，art 是預先檢查整張圖淨空的路肩落腳點。tall 以公尺計。 */
+/** 路旁見聞。at 是大道上的互動點，art 是預先檢查整張圖淨空的路肩落腳點。tall 以公尺計，null 代表把原圖裱在解說牌上。 */
 export interface Visit {
   id: string; region: string; url: string; at: [number, number]; reach: number;
-  art: [number, number]; tall: number; action: string; look: string;
+  art: [number, number]; tall: number | null; action: string; look: string;
   /** 手札小註的題目：直接寫那樣東西真正的名字 */
   topic?: string; note?: string; /** 給審稿看，畫面上不顯示 */ source?: string;
 }
@@ -168,8 +168,8 @@ export const visits: readonly Visit[] = [
     action: '看送貨的牛車', look: '這輛牛車的輪子上綁了一圈舊草繩。趕車的人都是半夜送貨，輪子包起來，走在石板路上就只有沙沙的聲音，不會吵醒大家。' },
   { id: 'roadside-37', region: 'three-lamps', url: pic37, at: [586.414, 1006.581], reach: 1.5, art: [587.914,1007.1], tall: 1.73,
     action: '問挑鹽人', look: '「籃子空了也會響。你聽，前面叩叩叩，是籃子撞到扁擔。後面噹噹噹，是我放便當的碗，它在提醒我肚子餓了。」' },
-  { id: 'roadside-38', region: 'three-lamps', url: pic38, at: [590.057, 1057.419], reach: 1.5, art: [588.557,1057.791], tall: 1.24,
-    action: '看鹽田的水門', look: '水門只開一條小縫，讓海水慢慢流進田裡。隔壁那一格昨天已經晒乾了，白白的，像下過霜。晒鹽的人說，不要急，太陽會幫忙。',
+  { id: 'roadside-38', region: 'three-lamps', url: pic38, at: [590.057, 1057.419], reach: 1.5, art: [588.157,1057.791], tall: null,
+    action: '看鹽田水門圖', look: '木牌上畫著海邊的鹽田。水門只開了一條小縫，海水從底下流進來。旁邊有人用炭筆寫了兩行字：「水放多了，明天還是水。這回聽阿公的。」',
     topic: '用瓦片鋪的鹽田', note: '臺南北門的井仔腳有一片很老的鹽田，地上鋪滿破掉的瓦片。把海水引進來，太陽把水晒乾，鹽就留在瓦片上了。', source: 'https://www.swcoast-nsa.gov.tw/zh-tw/attraction/details/369' },
   { id: 'roadside-39', region: 'three-lamps', url: pic39, at: [598.345, 1150.615], reach: 1.5, art: [599.945,1150.515], tall: 1,
     action: '看測深繩', look: '繩子上隔一段就打一個結，最下面綁著一塊重重的鉛。船員把它丟進海裡，數一數沉下去幾個結，就知道水有多深。鉛塊上還黏著海底的泥巴。' },
@@ -220,8 +220,8 @@ export const visits: readonly Visit[] = [
     action: '看船匠的木樣', look: '這塊彎彎的木板上有一排小洞，是船匠用來比的。船的左邊照著鑽一次，翻過來，右邊再鑽一次，兩邊的洞就會一樣高。' },
   { id: 'white-claw', region: 'three-lamps', url: pic60, at: [504.909, 1157.145], reach: 1.5, art: [503.809,1156.195], tall: 1.5,
     action: '看白夾子的螃蟹', look: '木牌上畫著一隻小螃蟹。牠一邊的夾子很小，另一邊又大又白，好像在跟人招手。旁邊有船員留下的一行字：「a white claw」。claw 是夾子，white 是白色。' },
-  { id: 'roadside-61', region: 'three-lamps', url: pic61, at: [473.349, 1185.379], reach: 1.5, art: [472.349,1184.595], tall: 0.72,
-    action: '看潮池邊的石頭', look: '石頭縫裡開了一朵紅色的小花。海水一退，花瓣全部縮進去，變成一團溼溼的小球。蚵棚村的孩子說：「它不是花，它會吃東西！」',
+  { id: 'roadside-61', region: 'three-lamps', url: pic61, at: [473.349, 1185.379], reach: 1.5, art: [472.049,1184.295], tall: null,
+    action: '看蚵棚村的潮池圖', look: '蚵棚村的孩子在木牌上畫了海邊的潮池。石縫裡有朵紅花，底下歪歪斜斜寫著：「我昨天看見牠抓到一隻小蝦。誰還說牠是花？」',
     topic: '海葵', note: '這是海葵，牠是動物，住在海邊的石頭縫裡。看起來像花瓣的是牠的觸手，用來抓東西吃。離開水的時候，牠會把觸手縮起來，整隻變小。在海邊看到，看看就好，不要用手去戳。', source: 'https://www.montereybayaquarium.org/animals/animals-a-to-z/aggregating-anemone' },
   { id: 'roadside-62', region: 'three-lamps', url: pic62, at: [428.787, 1219.36], reach: 1.5, art: [428.187,1218.279], tall: 1.73,
     action: '問巡蚵棚的人', look: '「這些串蚵殼的繩子都是我綁的。我在這一條上面多綁了紅布，船轉彎的時候先找它，就不會撞上去。」',
@@ -231,9 +231,9 @@ export const visits: readonly Visit[] = [
   { id: 'roadside-64', region: 'three-lamps', url: pic64, at: [321.885, 1244.439], reach: 1.5, art: [322.285,1243.258], tall: 1.73,
     action: '問牽船的漁人', look: '「你有沒有看到我的狗？我下海拉船的時候會把鞋子脫掉，牠每次都幫我收到船底下去。今天還好，我先拿起來了。」' },
   { id: 'roadside-65', region: 'three-lamps', url: pic65, at: [299.908, 1227.901], reach: 1.5, art: [301.108,1227.197], tall: 1.32,
-    action: '看遮住的燈籠', look: '這盞燈朝海的那一面，多蓋了一層厚厚的布，只照得到路，照不到沙灘。點燈的人說：「晚上有客人要從海裡上來，牠們怕亮。」' },
+    action: '看遮住的燈籠', look: '提燈的人正往海邊走。他把燈籠遮了半邊。「到了沙灘，燈光只能照著腳下。晚上有客人要從海裡上來，牠們怕亮。」' },
   { id: 'roadside-66', region: 'three-lamps', url: pic66, at: [260.345, 1136.012], reach: 1.5, art: [259.045,1136.281], tall: 1.23,
-    action: '問看鳥的孩子', look: '「我以為牠們的湯匙掉到水裡，低著頭一直找。等牠抬起頭，我才看清楚，湯匙就長在牠的臉上！」',
+    action: '問看鳥的孩子', look: '「昨天在湯匙鳥澤，我以為牠們的湯匙掉到水裡，低著頭一直找。等牠抬起頭，我才看清楚，湯匙就長在牠的臉上！」',
     topic: '嘴巴像湯匙的鳥', note: '這種鳥真的有，叫做黑面琵鷺。牠把扁扁的嘴放進淺淺的水裡，左右掃來掃去，碰到魚就夾住。牠們秋天飛到南方，春天再回北方，有一大半都在臺灣過冬，臺南最多。', source: 'https://www.bird.org.tw/basicpage/5684' },
   { id: 'roadside-67', region: 'three-lamps', url: pic67, at: [287.999, 1096.408], reach: 1.5, art: [287.299,1095.433], tall: 0.75,
     action: '看蘆葦編的籃子', look: '籃子裡墊著厚厚的蘆葦葉，隔成六格，一格放一個玻璃杯。編籃子的人搖一搖給你聽，一點聲音都沒有，他才肯讓人帶走。' },

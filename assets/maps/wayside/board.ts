@@ -2,6 +2,8 @@
 const K = 4, W = 66, H = 60;
 /** 木牌連腳的高度，公尺 */
 export const BOARD = 1.9;
+/** 道路巡檢用裝裱後的外框，不用畫紙的長寬比。 */
+export const BOARD_ASPECT = W / H;
 
 export function boardOf(pic: HTMLImageElement): HTMLCanvasElement {
   const el = document.createElement('canvas');

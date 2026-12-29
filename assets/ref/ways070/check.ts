@@ -10,9 +10,11 @@ import { FAR, places } from '../../../src/ui/content.ts';
 import { START } from '../../../src/ui/flow.ts';
 import { journeys } from '../../map/roads074/journeys.ts';
 import { realm, roadTraces, waysides, roadPages, travelMarks } from '../../../src/ui/realm.ts';
+import { BOARD, BOARD_ASPECT } from '../../maps/wayside/board.ts';
+import { waysideGround } from '../../maps/wayside/ground.ts';
 import { visits } from '../../maps/ways070/visits.ts';
 import { nearestMark, nearestPlace } from '../../../src/engine/road-interactions.ts';
-import { PER_METER, PERSON_FOOT } from '../../map/scale.ts';
+import { PER_METER } from '../../map/scale.ts';
 
 const r = realm().retreat(3), ids = new Set(visits.map(v => v.id));
 const marks = travelMarks(r,roadTraces,t=>t.sprite??'');
@@ -35,7 +37,8 @@ for (const [i,v] of visits.entries()) {
   const data = readFileSync(v.url);
   assert.equal(data.length,+bytes!);
   assert.equal(createHash('sha256').update(data).digest('hex'),sha);
-  const [w,h] = dim!.split('x').map(Number), height = v.tall*PER_METER/SCALE;
+  const [w,h] = dim!.split('x').map(Number), height = (v.tall ?? BOARD)*PER_METER/SCALE;
+  const width = height * (v.tall === null ? BOARD_ASPECT : w!/h!), foot = waysideGround(v.id,v.tall).foot;
   const sea = i>=38 && i<=43;
   assert.equal(r.ground(...v.at),sea?'b':'=',v.id);
   assert(dist(v.art,v.at) <= 3.5);
@@ -43,7 +46,7 @@ for (const [i,v] of visits.entries()) {
   assert.equal(nearestMark(marks,...v.art)?.id,v.id);
   assert(r.fade(...v.at)<.55 && r.fade(...v.art)<.55);
   for(let a=0;a<=12;a++) for(let b=0;b<=12;b++) {
-    const x=v.art[0]+(a/12-.5)*height*w!/h!, y=v.art[1]+(b/12-PERSON_FOOT)*height;
+    const x=v.art[0]+(a/12-.5)*width, y=v.art[1]+(b/12-foot)*height;
     assert(sea ? !r.isLand(x,y) : r.dryGround(x,y,.1),v.id+' 水陸不合');
     clearance=Math.min(clearance,r.verge(x,y,3));
     assert(clearance>.18,v.id+' 壓到路');

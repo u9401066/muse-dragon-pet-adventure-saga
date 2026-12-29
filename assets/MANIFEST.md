@@ -528,7 +528,7 @@
 | `maps/ways070/35.webp` | 路旁見聞，問賣燈的婆婆 | 202×284 WebP | 16136 | `58bf8e5d504e66a9af53740921b5f3e242c8ca0497c15046f6c9614db3f92416` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
 | `maps/ways070/36.webp` | 路旁見聞，看送貨的牛車 | 300×271 WebP | 41450 | `e969f6b66348a453cecf0724a0f240786f1ae154324df8d7ef732ac2196b3b7e` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
 | `maps/ways070/37.webp` | 路旁見聞，問挑鹽人 | 192×284 WebP | 17200 | `581896386fa15ed8716f2fad05e207d80e25fff019a006e7dd768f8ed994fdb6` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
-| `maps/ways070/38.webp` | 路旁見聞，看鹽田的水門 | 294×300 WebP | 43390 | `a4de8ea9755307b1675656d678d08b583c5460aba5088c2e37e3eab41b08cc80` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/38.webp` | 路旁見聞，鹽田水門圖解說牌 | 294×300 WebP | 43390 | `a4de8ea9755307b1675656d678d08b583c5460aba5088c2e37e3eab41b08cc80` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
 | `maps/ways070/39.webp` | 路旁見聞，看測深繩 | 300×290 WebP | 31936 | `6c44c5f2e9ea74f64d6782a5510345706fa135ace6c036f15d0d52e0db700e86` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
 | `maps/ways070/40.webp` | 路旁見聞，問掌舵的船員 | 417×420 WebP | 46960 | `b54657551b5a130f7b1cb79d4500e42cc22410d10ffcaf85248cf4368fd1c419` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
 | `maps/ways070/41.webp` | 路旁見聞，看海上的浮標 | 217×300 WebP | 20562 | `ea0c8560b092b986c6d2d95d9428d2c5f8319e3567412a5cf76e2aadcbeb1139` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
@@ -551,7 +551,7 @@
 | `maps/ways070/58.webp` | 路旁見聞，問擦盾牌的見習騎士 | 150×284 WebP | 14296 | `6b5f2795de00f1fd86af1ae030696a6f8dcbffd15e8733cc76aa23f442fe6e43` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
 | `maps/ways070/59.webp` | 路旁見聞，看船匠的木樣 | 300×248 WebP | 23128 | `bd868c6bba41ec482742c5f359e3c02b701d82f0da0782eddba5ebef696e63f8` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
 | `maps/ways070/60.webp` | 路旁見聞，看白夾子的螃蟹 | 300×280 WebP | 31642 | `0a16c3e33198a379c046791f3f135d802a878bd6a3febde9e8a0e0a4dfbf4bb0` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
-| `maps/ways070/61.webp` | 路旁見聞，看潮池邊的石頭 | 300×286 WebP | 30684 | `e9e4e64bae31ac2d7072102149fb696fc38ad1f4a604c265b12f8b79db25556c` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
+| `maps/ways070/61.webp` | 路旁見聞，蚵棚村的潮池圖解說牌 | 300×286 WebP | 30684 | `e9e4e64bae31ac2d7072102149fb696fc38ad1f4a604c265b12f8b79db25556c` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
 | `maps/ways070/62.webp` | 路旁見聞，問巡蚵棚的人 | 162×284 WebP | 18284 | `459168d2349d3088bdc297e5c61b7663143b2cde90691b09e8bcfcab438f3bbf` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
 | `maps/ways070/63.webp` | 路旁見聞，看漂來的浮球 | 300×291 WebP | 30966 | `816739c4728235cf094936c5c945e3b0dd814f2aa52cd1f9f8fadfebf5452793` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
 | `maps/ways070/64.webp` | 路旁見聞，問牽船的漁人 | 161×284 WebP | 14516 | `634c71da1827d1d926d53dca021b9a61c61b3aca415810d3b4b39e67f47e4b4f` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
