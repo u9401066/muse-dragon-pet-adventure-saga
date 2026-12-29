@@ -36,7 +36,7 @@ export function useRenewed(place: string): { fresh: boolean; later: () => void }
 export function Unsent({ why, what, onRetry }: { why: unknown; what: string; onRetry: () => void }) {
   const [fault, setFault] = useState<Fault | null>(null);
   useEffect(() => { let live = true; void faultOf(why).then((f) => { if (live) setFault(f); }); return () => { live = false; }; }, [why]);
-  return <UnsentLine newer={fault === 'renewed'} broken={fault === 'broken'} what={what} onRetry={onRetry} />;
+  return <UnsentLine newer={fault === 'renewed'} broken={fault === 'broken' || fault === 'unread'} what={what} onRetry={onRetry} />;
 }
 export function UnsentLine({ newer, broken = false, what, onRetry }: { newer: boolean; /** 網路是通的，是遊戲自己出錯 */ broken?: boolean; what: string; onRetry: () => void }) {
   const { risky, said, press } = useReopen();

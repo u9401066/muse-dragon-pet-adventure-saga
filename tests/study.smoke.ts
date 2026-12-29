@@ -11,7 +11,7 @@ import { defaultSave, type SaveData } from '../src/save/types.ts';
 import type { Backend } from '../src/save/book.ts';
 import { content, foes, lookup, owedQuestions, questionsFor } from '../src/ui/content.ts';
 import { Peek } from '../src/ui/Peek.tsx';
-import { hardest, KEY, MOST, tallied, tally } from '../src/ui/tally.ts';
+import { BOOKS, forgetMissed, hardest, KEY, MISSED, MOST, PER_BOOK, tallied, tally } from '../src/ui/tally.ts';
 import { useShelf, type Shelf } from '../src/ui/useShelf.ts';
 import { drawer, giveBack, lend } from './kit/borrow.ts';
 import { onPage } from './page.ts';
@@ -101,6 +101,23 @@ describe('每題答對率（src/ui/tally.ts）：只記在這臺裝置', () => {
     answer(answer(s, a!.id, true), b!.id, false); expect(tallied()[kinOf(a!.id)]).toEqual([2, 1]);
     expect(hardest(tallied()).map((r) => r.id)).not.toContain(two);
     expect(hardest({ x: [1, 0], y: [3, 0], z: [2, 1] }).map((r) => r.id)).toEqual(['y', 'x', 'z']);
+  });
+  test('答錯、到「寫錯的題」答對劃掉、又遇到同一題：還是只算第一次；別本書照算，書拿掉就一起忘記', () => {
+    const rows = new Map<string, string>(); lend('localStorage', drawer(rows));
+    const book = (id: string) => { const s = defaultSave('小騎士', 3); return { ...s, sync: { ...s.sync, book: id } }; };
+    const strike = (s: SaveData): SaveData => { const a = { ...pick(one, true), strike: true as const }, r = apply(s, a, at('2026-12-01'), content); tally(s, a, r); return r.save; };
+    const struck = strike(answer(book('甲'), one, false)); expect([struck.progress.wrongBook, struck.progress.seen[one]]).toEqual([[], undefined]);
+    const s = answer(struck, one, true); expect(tallied()).toEqual({ [one]: [1, 0] });
+    // 再錯一次、再劃掉，也還是同一次
+    answer(strike(answer(struck, one, false)), one, true); expect(tallied()).toEqual({ [one]: [1, 0] });
+    answer(book('乙'), one, true); expect(tallied()[one]).toEqual([2, 1]);
+    expect(JSON.stringify(s)).not.toContain(MISSED); expect(JSON.parse(rows.get(MISSED)!)).toEqual({ 甲: [one] });
+    forgetMissed('甲'); expect(JSON.parse(rows.get(MISSED)!)).toEqual({});
+    // 不會越記越多；內容壞掉也照常答題
+    rows.set(MISSED, JSON.stringify(Object.fromEntries(Array.from({ length: BOOKS }, (_, i) => [`b${i}`, Array.from({ length: PER_BOOK }, (_, k) => `q${k}`)]))));
+    answer(book('b0'), one, false); answer(book('丙'), one, false);
+    const kept = JSON.parse(rows.get(MISSED)!) as Record<string, string[]>; expect(Object.keys(kept)).toEqual(['b2', 'b3', 'b0', '丙']); expect([kept.b0!.length, kept.b0!.at(-1)]).toEqual([PER_BOOK, one]);
+    rows.set(MISSED, '{壞掉'); answer(book('丁'), one, false); expect(JSON.parse(rows.get(MISSED)!)).toEqual({ 丁: [one] });
   });
   test('不能存、存滿了、原來的內容壞掉，都不影響答題；記太多時先放掉一直答對的', () => {
     lend('localStorage', drawer(new Map(), true)); expect(answer(defaultSave('小騎士', 3), one, true).progress.seen[one]).toBe(1);

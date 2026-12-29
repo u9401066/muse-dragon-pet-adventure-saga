@@ -9,6 +9,10 @@ export class Gone extends Error {}
 export class Unread extends Error {}
 /** 停在半路，沒有成功也沒有失敗 */
 export class Stalled extends Error {}
+/** 這一份在路上斷掉，或根本連不上。訊號差時常常是大的檔案斷掉、小的過得去，所以不能說網路是好的 */
+export class Cut extends Error {}
+/** 東西送到了，或伺服器回了錯誤碼：是遊戲或網站自己出錯 */
+export class Broke extends Error {}
 /** 最多等這麼久。下載本身不會停，之後到了還是有用 */
 export async function within<T>(job: Promise<T>, ms: number, say = '太久沒有回應'): Promise<T> {
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -25,7 +29,7 @@ async function once(url: string, how?: RequestInit): Promise<Blob> {
   alive();
   try {
     const res = await Promise.race([fetch(url, { ...how, signal: stop.signal }), stalled]);
-    if (!res.ok) throw new (res.status === 404 ? Gone : Error)(`下載 ${url} 失敗：${res.status}`);
+    if (!res.ok) throw new (res.status === 404 ? Gone : Broke)(`下載 ${url} 失敗：${res.status}`);
     const type = res.headers.get('content-type') ?? '';
     if (!res.body) return await Promise.race([res.blob(), stalled]);
     const reader = res.body.getReader(), parts: BlobPart[] = [];
@@ -35,6 +39,8 @@ async function once(url: string, how?: RequestInit): Promise<Blob> {
       alive(); parts.push(value as BlobPart);
     }
     return new Blob(parts, { type });
+  } catch (e) {
+    throw e instanceof Gone || e instanceof Broke || e instanceof Stalled ? e : new Cut(`下載 ${url} 斷掉了：${e instanceof Error ? e.message : String(e)}`, { cause: e });
   } finally { clearTimeout(timer); }
 }
 

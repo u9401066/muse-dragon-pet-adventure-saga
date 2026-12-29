@@ -53,7 +53,7 @@ import { cleared } from '../../../assets/map/streets/index.ts';
 import { drawRoom, groundLayers, type Tiles } from './ground.ts';
 import { INK } from './ink.ts';
 import { PLOT } from '../../engine/plots.ts';
-import { aloft, fading } from './aloft.ts';
+import { perch } from './aloft.ts';
 import { ABOVE_DECK, attire, boots, buttons, deck, emit, hold, mayPass, stick, type Near, type Ground, type Patch } from './link.ts';
 import { overlaps, sheltered } from '../../../assets/map/sightline/view.ts';
 import { detailOf, openedKey } from '../../../assets/map/details.ts';
@@ -655,7 +655,7 @@ export class ZoneScene extends Phaser.Scene {
     for (const m of this.marks) { const { pin, text } = m, at = this.spotOf(pin.id); if (!at) continue; m.at = at; text.setPosition(at[0], at[1] - (this.d.still ? 0 : 4 + Math.sin(time / 200) * 4)); if (pin.shy) text.setVisible(!!this.d.room || Math.hypot(at[0] - this.party.x, at[1] - this.party.y) < TILE * 2.6); }
   }
 
-  /** 失名者的名牌寫在頭上。碰到「？」、菜圃或畫面下面的按鈕，就再往上一點 */
+  /** 失名者的名牌寫在頭上。碰到「？」、菜圃或畫面下面的按鈕，就再往上一點；要移太遠的改成淡掉（aloft.ts 的 perch） */
   private label(time: number, delta: number): void {
     const { x: l, y: t } = this.cameras.main.worldView, ease = this.d.still ? 1 : Math.min(1, delta / 160), others: Patch[] = [];
     // 記號上下晃八點，照晃到最高的時候算
@@ -668,9 +668,9 @@ export class ZoneScene extends Phaser.Scene {
       const { tag, img } = a;
       if (!tag) continue;
       const y = img.y - (a.rise ?? 62), box = { left: img.x - tag.displayWidth / 2, right: img.x + tag.displayWidth / 2, top: y - tag.displayHeight, bottom: y };
-      const to = aloft(box, [...others, ...under]);
-      a.lift = a.lift === undefined ? to : a.lift + (to - a.lift) * ease;
-      tag.setPosition(img.x, y - a.lift + (this.d.still ? 0 : Math.sin(time / 400) * 2)).setAlpha(under.length ? fading(aloft(box, under)) : 1);
+      const { lift, alpha } = perch(box, others, under), first = a.lift === undefined;
+      a.lift = first ? lift : a.lift! + (lift - a.lift!) * ease;
+      tag.setPosition(img.x, y - a.lift + (this.d.still ? 0 : Math.sin(time / 400) * 2)).setAlpha(first ? alpha : tag.alpha + (alpha - tag.alpha) * ease);
     }
   }
 

@@ -9,7 +9,7 @@ import { content } from './content.ts';
 import { held } from './held.ts';
 import { settled } from './stale-page.ts';
 import { openBackend, SLOTS } from './storage.ts';
-import { tally } from './tally.ts';
+import { forgetMissed, tally } from './tally.ts';
 import type { Slot } from './Title.tsx';
 import { thoughts } from './thoughts.ts';
 import { setAside } from './vault.ts';
@@ -55,7 +55,7 @@ export function useShelf(given: Backend | undefined) {
     remove: async (slot: number, sure?: boolean): Promise<boolean> => {
       const s = slots?.[slot];
       try { if (!await dropBook(backend!, slot, s, sure)) return false; } catch (e) { console.warn('刪不掉', e); setError(true); return true; }
-      if (s && 'save' in s) thoughts.forget(s.save.sync.book);
+      if (s && 'save' in s) { thoughts.forget(s.save.sync.book); forgetMissed(s.save.sync.book); }
       void list(backend!);
       return true;
     },

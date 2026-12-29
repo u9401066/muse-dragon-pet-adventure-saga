@@ -47,7 +47,7 @@ function instruments() {
 export function useWalk({ book, tell }: { book: RefObject<Book | null>; tell: (text: string) => void }) {
   const stage = useRef<HTMLDivElement>(null);
   const [world, setWorld] = useState<World | null>(null);
-  /** boot：這臺裝置開不起來；其他的是那一包沒有送到，還可以再試（Late.tsx） */
+  /** boot：送到了，啟動時出錯；其他的是那一包沒有送到，還可以再試（Late.tsx） */
   const [failed, setFailed] = useState<Fault | 'boot' | null>(null), [lost, setLost] = useState(false), [tries, setTries] = useState(0);
   const here = useRef(true);
   const [where, setWhere] = useState<Where>('title');

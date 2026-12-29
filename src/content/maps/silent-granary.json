@@ -439,7 +439,7 @@
       "sprite": "siren",
       "name": "芬恩貨車旁的船首像",
       "at": [
-        3,
+        4,
         19
       ],
       "foe": "prow-siren"

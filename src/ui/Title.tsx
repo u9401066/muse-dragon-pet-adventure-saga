@@ -19,7 +19,7 @@ import { textOf } from './vault.ts';
 import { STAMP } from './version.ts';
 import { BookName, Cover, Opening, SHOTS, useArt } from './Opening.tsx';
 import type { Fault } from './edition.ts';
-import { Late } from './Late.tsx';
+import { Late, Unbooted } from './Late.tsx';
 
 /** broken：讀不懂的存檔，原檔保留；later：是更新的遊戲寫的 */
 export type Slot = { save: SaveData } | { broken: true; raw: unknown; later: boolean } | null;
@@ -85,7 +85,7 @@ export function Load({ slots, where, ready, onOpen, onRemove, onCarry, onBack }:
 const quiet = (save: SaveData) => !(sound.chosen ?? save.settings.sound) || undefined;
 
 export function Title({ slots, where, ready, failed, tries = 0, onAgain, error, onOpen, onNew, onDrawn, onAhead, onLettered, onPractice, onNovel, onTruth, onRemove, onRetry, onTake, fresh = false }: {
-  slots: Slot[] | null; where: Backend['where']; ready: boolean; /** boot：這臺裝置開不起來；其他的是遊戲世界還沒有送到 */ failed: Fault | 'boot' | null; tries?: number; /** 再抓一次遊戲世界 */ onAgain: () => void; error: boolean;
+  slots: Slot[] | null; where: Backend['where']; ready: boolean; /** boot：送到了，啟動時出錯；其他的是遊戲世界還沒有送到 */ failed: Fault | 'boot' | null; tries?: number; /** 再抓一次遊戲世界 */ onAgain: () => void; error: boolean;
   onOpen: (slot: number) => void; onNew: (slot: number) => void; /** 封面的圖到了、也能按了：在背後先抓整套字型和隊伍的圖 */ onDrawn: (/** 最近玩的那一本 */ last?: SaveData) => void; /** 看開場時，在背後先準備第一章 */ onAhead: () => void; /** 要翻到字比封面多的頁：等整套字型到了，或決定先用手機的字型，才叫 then */ onLettered: (then: () => void) => void; onPractice: () => void; /** 翻開電子小說 */ onNovel: () => void; /** 真的有這種事 */ onTruth: (who: Who) => void; onRemove: (slot: number, sure?: boolean) => Promise<boolean>; onRetry: () => void; onTake: ((slot: number, save: SaveData) => Promise<boolean>) | null; /** 有新的一版 */ fresh?: boolean;
 }) {
   /** 開場播完要做什麼：watch 回到選單，new 開新的一本 */
@@ -101,11 +101,11 @@ export function Title({ slots, where, ready, failed, tries = 0, onAgain, error, 
   const empty = slots?.findIndex((s) => s === null) ?? -1, used = slots?.some((s) => s !== null) ?? false, last = latest(slots), read = keptIn(slots).some(({ save }) => readAll(save.progress));
   if (opening) return <Opening {...(opening === 'new' && { onLoaded: onAhead })} onDone={() => { const next = opening; setOpening(null); if (next === 'new') onNew(empty); }} />;
   const back = (to: Leaf = 'front') => <button type="button" data-back className="quiet" onClick={() => turn(to)}>返回</button>;
-  const late = failed && failed !== 'boot' && <Late fault={failed} tries={tries} onRetry={onAgain} />;
+  const late = failed && failed !== 'boot' && <Late fault={failed} tries={tries} kept={used} onRetry={onAgain} />;
   const noise = <SoundChoice on={loud} onChange={(on) => { sound.enable(on); setLoud(on); }} />;
 
   const pages: Record<Leaf, () => ReactNode> = {
-    front: () => failed === 'boot' ? <p className="note">這臺裝置無法啟動遊戲畫面，請換一個瀏覽器再試。</p>
+    front: () => failed === 'boot' ? <Unbooted kept={used} />
       : error ? <><p className="note">暫時讀不到存檔。你的進度沒有消失，請稍後再試。</p><button type="button" className="go" onClick={onRetry}>再試一次</button></>
       : !slots ? <p>正在找你的書…</p>
       : <>

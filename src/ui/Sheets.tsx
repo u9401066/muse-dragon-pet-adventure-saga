@@ -39,6 +39,7 @@ const FAULT: Record<Fault, readonly [title: string, say: string]> = {
   gone: ['這一頁還沒送到', '不是網路的問題，是遊戲少了一份檔案。請把這一頁拍下來，拿給大人看。'],
   unread: ['這一頁讀不懂', '不是網路的問題，是裡面的字亂掉了。先重新打開一次；還是這樣，就把這一頁拍下來，拿給大人看。'],
   slow: ['這一頁還在路上', '網路很慢，或是停住了。可以再等一次，也可以重新打開。'],
+  cut: ['這一頁還沒送到', '有一份檔案沒有送到。先再試一次。'],
   broken: ['這一頁打不開', '網路是通的，是遊戲自己出了錯。先重新打開一次；還是這樣，就把這一頁拍下來，拿給大人看。'],
   net: ['這一頁還沒送到', '網路好像斷了。'],
 };
@@ -47,7 +48,7 @@ const STUCK: Partial<Record<Fault, string>> = { renewed: '先再試一次。', s
 export function Waiting({ wait: { retry, fault = 'net', why, tries = 0 }, onLater }: { /** 下載失敗了才有 retry */ wait: Wait; onLater: () => void }) {
   const { risky, said, press } = useReopen();
   if (!retry) return <section className="sheet low top" role="status" data-back="hold"><p>翻到下一頁……</p></section>;
-  const newer = fault === 'renewed', unread = fault === 'unread', open = !risky && (unread || reopens(fault, tries));
+  const newer = fault === 'renewed', unread = fault === 'unread', open = !risky && reopens(fault, tries);
   return <section className="sheet low top" role="status" data-back="hold"><h2>{FAULT[fault][0]}</h2>
     <p>{(risky && STUCK[fault]) || FAULT[fault][1]}{risky ? UNKEPT : '你的進度都還在。'}</p>{said && <p><b>{said}</b></p>}{why && !newer && <small className="serial">{why}</small>}
     <div className="row"><button type="button" data-back className="quiet" onClick={onLater}>等一下再說</button>{!(open && unread) && <button type="button" className={open ? 'quiet' : 'go'} onClick={retry}>再試一次</button>}</div>

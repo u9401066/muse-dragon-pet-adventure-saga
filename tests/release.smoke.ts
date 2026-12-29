@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { createElement, type ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { Gone, patience, steadyJson, Unread } from '../assets/runtime/steady.ts';
+import { Cut, Gone, patience, steadyJson, Unread } from '../assets/runtime/steady.ts';
 import { bootBody, LONG, NEWEST, SAY, SLOW } from '../scripts/boot.ts';
 import { heavy } from '../scripts/doctor.ts';
 import { breaks, judge, probes, readBack, shapeOf, type Shape } from '../scripts/release-check.ts';
@@ -151,10 +151,22 @@ describe('換版', () => {
     editionFrom(async () => { throw new TypeError('Failed to fetch'); }); expect(await faultOf(oops)).toBe('net');
     editionFrom(async () => JSON.parse('<html>請先登入</html>') as { build?: unknown }); expect(await faultOf(oops)).toBe('net');
     const at = (risky: boolean, page: ReactElement) => renderToStaticMarkup(createElement(EditionContext.Provider, { value: { risky, renew: async () => null } }, page)), nop = () => undefined;
-    const pages = (risky: boolean) => [createElement(Waiting, { wait: { retry: nop, fault: 'broken' }, onLater: nop }), createElement(UnsentLine, { newer: false, broken: true, what: '沒送到。', onRetry: nop }), createElement(Late, { fault: 'broken', tries: 0, onRetry: nop })].map((p) => at(risky, p));
+    const pages = (risky: boolean) => [createElement(Waiting, { wait: { retry: nop, fault: 'broken' }, onLater: nop }), createElement(UnsentLine, { newer: false, broken: true, what: '沒送到。', onRetry: nop }), createElement(Late, { fault: 'broken', tries: 0, kept: true, onRetry: nop })].map((p) => at(risky, p));
     for (const html of [...pages(false), ...pages(true)]) { expect(html).toContain('網路是通的'); expect(html).not.toContain('斷了'); expect(html).toContain('再試一次</button>'); }
     for (const html of pages(false)) { expect(html).toContain('重新打開</button>'); expect(html).toMatch(/都還在/); }
     for (const html of pages(true)) { expect(html).not.toContain('重新打開</button>'); expect(html).not.toMatch(/都還在/); }
+  });
+  test('翻書時抓內容：登入頁不說是字亂掉；送到一半斷掉不下定論；伺服器出錯才說遊戲出錯', async () => {
+    const was = { ...patience }; Object.assign(patience, { tries: 1 });
+    const lose = async (get: () => Promise<Response>) => { lend('fetch', get); try { return await steadyJson('x').then(() => null, (e: unknown) => e); } finally { giveBack(); } };
+    try {
+      const portal = await lose(async () => new Response('<html>請先登入</html>')), half = await lose(async () => new Response(new ReadableStream({ start(c) { c.enqueue(new Uint8Array(9)); c.error(new TypeError('network error')); } })));
+      const off = await lose(async () => { throw new TypeError('Failed to fetch'); }), down = await lose(async () => new Response('', { status: 500 }));
+      expect(portal).toBeInstanceOf(Unread); expect(half).toBeInstanceOf(Cut); expect(off).toBeInstanceOf(Cut);
+      editionFrom(async () => JSON.parse('<html>請先登入</html>') as { build?: unknown }); for (const e of [portal, half, off]) expect(await faultOf(e)).toBe('net');
+      editionFrom(async () => ({ build: BUILD })); expect(await Promise.all([portal, half, off, down].map(faultOf))).toEqual(['unread', 'cut', 'cut', 'broken']);
+      const say = renderToStaticMarkup(createElement(Waiting, { wait: { retry: () => undefined, fault: 'cut' }, onLater: () => undefined })); expect(say).not.toMatch(/網路|出了錯/); expect(say).toContain('再試一次</button>');
+    } finally { Object.assign(patience, was); }
   });
   test('網路太慢、資料停住：就算版本檔問得到，也不說是遊戲出錯', async () => {
     stop(); editionFrom(async () => ({ build: BUILD })); const was = { ...patience }; Object.assign(patience, { tries: 1 });
