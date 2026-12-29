@@ -1,3 +1,4 @@
+import { observations } from './nature/observations.ts';
 import { RoadProfile } from './nature/RoadProfile.tsx';
 import { fieldNote, topics, type Note } from './nature/field-notes.ts';
 /** 大道旁的觀察牌：走近讀一兩句，再翻手札小註；看過的收在手札「沿路看見的」 */
@@ -13,16 +14,6 @@ const Leaf = ({ of: w, open, short }: { of: Pick<RoadPage, 'id' | 'name' | 'look
   {open && cleftWalls[w.id] && <div className="looking short"><Plate src={cleftWalls[w.id]!} /></div>}
   {open && w.note && <Remark of={{ title: w.topic ?? w.name, text: w.note }} />}
 </>;
-
-const prefix=lookedAt('field-');
-function observations(flags:readonly string[]) {
-  const found=new Map<string,Note>();
-  for(const flag of flags)if(flag.startsWith(prefix)){
-    const note=fieldNote(realm(),flag.slice(lookedAt('').length));
-    if(note)found.set(note.id,note);
-  }
-  return [...found.values()];
-}
 
 // 這是手札裡俯看古道的草圖。兩道方孔是工匠留下的，水窪的形狀才是步伐。
 function Footsteps({point}:{point?:(i:number)=>void}) {

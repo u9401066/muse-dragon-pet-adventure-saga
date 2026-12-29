@@ -132,7 +132,7 @@ export function farmReading(place:string,crop:Crop,term:Term) {
 }
 type Farm = { place:string; crop:Crop; x:number; y:number; rx:number; ry:number };
 const farms = new WeakMap<Realm,Farm[]>();
-function cultivatedSites(r:Realm) {
+export function cultivatedSites(r:Realm): readonly Readonly<Farm>[] {
   const old=farms.get(r);
   if(old)return old;
   const list:Farm[]=paddies.map(p=>({...p,crop:'rice'}));

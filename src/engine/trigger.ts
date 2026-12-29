@@ -41,3 +41,10 @@ export const mayEnd = (told: (Told & { again?: unknown }) | undefined): boolean 
 /** 名字已經找回來的對手：在地圖上打的、在故事裡打的都算，牠不會再擋路 */
 export const calmedIn = (objects: readonly ZoneObject[], p: Pick<Progress, 'restored'>): string[] =>
   objects.flatMap((o) => (o.foe && p.restored.includes(o.foe) ? [o.id] : []));
+
+/** 同一觀察可有幾種結果。答錯重試與中途離開都不算完成，還有新結果才讓路旁再次提示。 */
+export function observationState(records: readonly string[], seen: (id: string) => boolean) {
+  if (!records.length) return '沒有可記錄的結果';
+  const done = records.filter(seen).length;
+  return done === records.length ? '已記進手札' : done ? '還有其他結果' : '尚未記錄';
+}

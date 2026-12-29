@@ -1,4 +1,4 @@
-import { fieldId, fieldNote } from './nature/field-notes.ts';
+import { roadTrigger, type RoadTrigger } from './nature/observations.ts';
 import { departure } from '../engine/quest.ts';
 import { gentleName, gentleText } from '../../assets/gentle/display.ts';
 /** 走路時底下的行動按鈕：腳邊有什麼就做什麼。鎮上看手邊的物件，大地圖上依序是住下來的失名者、路旁的東西、小站、城鎮、小路 */
@@ -20,8 +20,8 @@ import { sound } from './audio.ts';
 import { foeById, folkAt, folkName, foundAt, kingdom, quests, talesAt, zoneById, zoneNamed, zones } from './content.ts';
 import { home } from './flow.ts';
 import { needPacks, roadPacks } from './packs.ts';
-import { markObject, roadTraces, stampOf, stations, taleAt, pageAt, realm } from './realm.ts';
-import { dragonBeside, metNoOne } from './met.ts';
+import { markObject, stampOf, stations, taleAt } from './realm.ts';
+import { metNoOne } from './met.ts';
 import type { Play } from './usePlay.ts';
 import { attire, pressing, type Near } from './world/link.ts';
 import { partNow } from './SkyDial.tsx';
@@ -95,13 +95,10 @@ function InTown({ play, near, save }: { play: Play; near: Near; save: SaveData }
     <Act story={story} onClick={touch}>{nameOf(near, zone, save)}</Act></>;
 }
 
-/** 路旁的觀察牌。有一隻失名者正在過來時先收起來，免得躲的時候按到 */
-const signOf = (id: string) => pageAt.get(id) ?? (id.startsWith('field-') && fieldNote(realm(), id));
-/** 路旁的觀察牌，或做過的事留下的痕跡 */
-function Roadside({ id, save, show }: { id: string; save: SaveData; show: Play['show'] }) {
-  const sign = signOf(id);
-  if (sign) return <Act onClick={() => { sound.play('page'); show({ kind: 'wayside', id: fieldId(id, dragonBeside(save)) }); }}>{sign.action}</Act>;
-  const t = roadTraces.find((e) => e.id === id)!;
+/** 可重讀的牌子、當下尚有新結果的觀察，或做過的事留下的痕跡。 */
+function Roadside({ offer, show }: { offer: Exclude<RoadTrigger, null | { kind: 'hidden' }>; show: Play['show'] }) {
+  if (offer.kind === 'read') return <Act onClick={() => { sound.play('page'); show({ kind: 'wayside', id: offer.id }); }}>{offer.label}</Act>;
+  const t = offer.trace;
   return <Act onClick={() => { sound.play('page'); show({ kind: 'talk', o: markObject(t), line: 0 }); }}>
     {t.kind === 'npc' ? `和${t.name}說話` : `看看${t.name}`}</Act>;
 }
@@ -122,18 +119,18 @@ function AtCamp({ play, camp, save }: { play: Play; camp: (typeof stations)[numb
   return <Act onClick={rest}>{got ? '休息一下' : '蓋木章'}</Act>;
 }
 
-function OnRoad({ play, save }: { play: Play; save: SaveData }) {
-  const { notice: { ready }, walk, trip, battle, story: { resume }, show } = play, { guiding, wayside, place, beside, chasing, friend } = walk;
+function OnRoad({ play, save, offer }: { play: Play; save: SaveData; offer: RoadTrigger }) {
+  const { notice: { ready }, walk, trip, battle, story: { resume }, show } = play, { guiding, place, beside, chasing, friend } = walk;
   const camp = place && stations.find((s) => s.name === place.name), here = zoneNamed(place?.name);
   // 沿路走時也能主動停下來看。經過城門與小站時，入口優先。
-  const readable = wayside && !place && !(chasing && signOf(wayside));
+  const readable = offer && offer.kind !== 'hidden';
   const tale = !readable && !place && !guiding && beside ? taleAt(beside) : undefined, told = tale && save.progress.story[tale.id];
   // 旅伴不在身邊的時候，還沒讀完的路邊故事先不開口
   const hush = !told?.ending && apart(save.progress);
   const reread = () => { trip.mark(); show(told?.ending ? { kind: 'again', script: tale!.id } : resume(tale!.id)); };
   return <>
     {friend && !chasing && <Act up onClick={() => { trip.mark(); battle.befriend(friend); }}>和{gentleName(friend, foeById(friend).friend)}練習</Act>}
-    {readable && <Roadside id={wayside} save={save} show={show} />}
+    {readable && <Roadside offer={offer} show={show} />}
     {camp && <AtCamp play={play} camp={camp} save={save} />}
     {place && !camp && (here
       ? closedTo(here, save.progress)
@@ -147,11 +144,11 @@ function OnRoad({ play, save }: { play: Play; save: SaveData }) {
 }
 
 /** 底下有行動按鈕：旅伴先不說話，免得把字遮住 */
-export const handy = ({ where, near, guiding, place, beside, wayside, chasing, friend }: Pick<Play['walk'], 'where' | 'near' | 'guiding' | 'place' | 'beside' | 'wayside' | 'chasing' | 'friend'>): boolean =>
-  where === 'kingdom' ? !!(place || beside || wayside || chasing || friend) : !!near && !guiding;
+export const handy = ({ where, near, guiding, place, beside, wayside, chasing, friend }: Pick<Play['walk'], 'where' | 'near' | 'guiding' | 'place' | 'beside' | 'wayside' | 'chasing' | 'friend'>, offer?: RoadTrigger): boolean =>
+  where === 'kingdom' ? !!(place || beside || (offer === undefined ? wayside : offer && offer.kind !== 'hidden') || chasing || friend) : !!near && !guiding;
 
-export function Nearby({ play, save }: { play: Play; save: SaveData }) {
+export function Nearby({ play, save, offer = roadTrigger(play.walk, save) }: { play: Play; save: SaveData; offer?: RoadTrigger }) {
   const { where, near, guiding } = play.walk;
-  if (where === 'kingdom') return <OnRoad play={play} save={save} />;
+  if (where === 'kingdom') return <OnRoad offer={offer} play={play} save={save} />;
   return !guiding && near && <InTown play={play} near={near} save={save} />;
 }
