@@ -1,3 +1,4 @@
+import { edgeAnimal } from '../../../assets/map/road051/visitors.ts';
 import type Phaser from 'phaser';
 import { roadPages, roadTraces } from '../realm.ts';
 import { Lines, sample, SCALE, type Realm } from '../../engine/realm.ts';
@@ -48,7 +49,7 @@ export function roadsideAnimals(x:number,y:number,tile:number) {
 }
 
 
-export function animalAt(r: Realm, x:number, y:number, t:number) {
+function resident(r: Realm, x:number, y:number, t:number) {
   const site = vegetationAt(r,x,y);
   const river = riverNear(r,x,y,3.8);
   if (site === vegetation.sea || site === vegetation.frost) return;
@@ -73,6 +74,13 @@ export function animalAt(r: Realm, x:number, y:number, t:number) {
   if (site === vegetation.meadow && t < .18) return shape('night-heron',15,20);
   if (key === 'leopard-cat') return z < 800 && t > .87 ? shape(key,25,19.5) : undefined;
   if (key && t < .68) return key === 'night-heron' ? shape(key,15,20) : shape(key,26,30);
+}
+
+export function animalAt(r: Realm, x:number, y:number, t:number) {
+  const first=resident(r,x,y,t);
+  if(first)return first;
+  const visitor=edgeAnimal(r,x,y,t);
+  return visitor ? animal(visitor) : undefined;
 }
 
 // 以見聞原圖和痕跡實際位置留白。只在配地磚時查附近格子，包含後來才揭露的痕跡。

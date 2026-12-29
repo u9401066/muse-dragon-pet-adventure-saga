@@ -1,5 +1,6 @@
 import type { Sheet } from '../../../../src/ui/world/props.ts';
 import pears from './pears.webp';
+import openPears from './pears-open.webp';
 import socks from './socks.webp';
 import barrels from './barrels.webp';
 import chairs from './chairs.webp';
@@ -36,6 +37,7 @@ export const houses: Record<string, Record<string, string>> = {
 // 每戶的基準取門檻或棚柱底。門前擺的籃子、木桶和椅子均留在三格屋寬內。
 export const art: Record<string, Sheet> = {
   'qf-pears': { url: pears, scale: .44, foot: 354/366 },
+  'qf-pears-open': { url: openPears, scale: .44, foot: 354/366 },
   'qf-socks': { url: socks, scale: .447, foot: 394/408, windows: [[-40, 44], [40, 44], [0, 99]] },
   'qf-barrels': { url: barrels, scale: .44, foot: 354/366 },
   'qf-chairs': { url: chairs, scale: .44, foot: 328/338 },

@@ -1,3 +1,7 @@
+import { bridgeFiles } from '../../../assets/map/span080/bridge-art/sheet.ts';
+import { forkFiles080 } from '../../../assets/map/span080/forks/sheet.ts';
+import { drainFiles } from '../../../assets/map/span080/drain/sheet.ts';
+import camphorWinter from '../../../assets/map/millstone/camphor-winter.webp';
 import winterCrown from '../../../assets/map/millstone/rain-tree-winter.webp';
 import banyan from '../../../assets/map/millstone/banyan.webp';
 import cedar from '../../../assets/map/millstone/red-cypress.webp';
@@ -88,7 +92,8 @@ import tea from '../../../assets/map/millstone/tea.webp';
 import tideline from '../../../assets/map/millstone/tideline.webp';
 
 const FILES: Readonly<Record<string, string>> = {
-  banyan, 'red-cypress':cedar, juniper,
+  ...bridgeFiles, ...drainFiles, ...forkFiles080,
+  'camphor-winter': camphorWinter, banyan, 'red-cypress':cedar, juniper,
   'range-bar':bar, 'range-cut':cut,
   'range-spring':rangespring, 'range-wall':rangewall, 'range-cascade':rangecascade, 'range-gravel':rangegravel, 'range-silt':rangesilt,
   'range-snow':rangesnow, 'range-slate':rangeslate, 'range-forest':rangeforest, 'range-ochre':rangeochre,

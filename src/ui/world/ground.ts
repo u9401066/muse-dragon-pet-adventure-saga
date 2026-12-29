@@ -2,7 +2,7 @@ import { windowWall } from '../../../assets/map/living049/light.ts';
 /** 地面：草地、泥路、卵石、石板、水岸與室內地板。先畫可拼接的材質，再依格子剪出自然的邊緣，一層層疊上去 */
 import type { Zone } from '../../content/schema.ts';
 import { cover, surface, texture, vergeLight } from '../../../assets/map/terrain048/terrain.ts';
-import { coping, recess, threshold, wallShade } from '../../../assets/map/terrain048/interior.ts';
+import { coping, hull, recess, threshold, wallShade } from '../../../assets/map/terrain048/interior.ts';
 import { deck, interior } from '../../../assets/map/terrain048/wood.ts';
 import { TILE, tileAt } from '../../engine/map.ts';
 import type { Sheetlike } from './board.ts';
@@ -143,25 +143,16 @@ export function* groundLayers<S extends Sheetlike>(zone: Zone, rows: number, sca
 }
 
 /** 室內：石牆、木樑、拱窗與地板。牆的正面只畫在看得到地板的那一側 */
-export function drawRoom(zone: Zone, scale: number, tiles: Tiles): HTMLCanvasElement {
+export function drawRoom(zone: Zone, scale: number, tiles: Tiles, heel?: number, shut=false): HTMLCanvasElement {
   const cols = zone.rows[0]!.length, rows = zone.rows.length, W = cols * T, H = rows * T;
   const at = (c: number, r: number) => tileAt(zone, c, r), floor = (c: number, r: number) => '_:D'.includes(zone.rows[r]?.[c] ?? 'W');
   return canvas(W, H, scale, (ink) => {
     const g = ink.g, wood = tiles('plank'), stone = tiles('flag');
     g.fillStyle = '#17110c'; g.fillRect(0, 0, W, H);
-    const floorShape=interior(g,zone,wood,stone);
+    const floorShape=interior(g,zone,wood,stone,heel);
     const {l,right,top,dug,windows} = windowWall(zone);
     const x0 = l * T, x1 = right * T, y1 = top * T, y0 = y1 - 92;
-    // 後牆：下半石砌，上半灰泥與木樑；地窖整面都是石頭
-    g.fillStyle = dug ? '#7d7565' : '#cdb88c'; g.fillRect(x0, y0, x1 - x0, 92);
-    g.save(); g.beginPath(); g.rect(x0, y0, x1 - x0, 92); g.clip(); for (let i = 0; i < 26; i++) ink.blot(ink.rnd(x0, x1), ink.rnd(y0, y1), ink.rnd(14, 34), i % 2 ? '#6d5a3a' : '#efe0b8', 0.12); g.restore();
-    const course = dug ? y0 : y1 - 34;
-    g.fillStyle = texture(g,stone,.83,.54);
-    g.fillRect(x0,course,x1-x0,y1-course);
-    const shade=g.createLinearGradient(0,course,0,y1);
-    shade.addColorStop(0,'#372717ce');shade.addColorStop(.36,'#5846384c');shade.addColorStop(1,'#3324197e');
-    g.fillStyle=shade;g.fillRect(x0,course,x1-x0,y1-course);
-    const oak = texture(g,wood,1.44,.75), copingStone = texture(g,stone,.83,.54);
+    const oak = texture(g,wood,1.44,.75), copingStone = heel === undefined ? texture(g,stone,.83,.54) : oak;
     const beam = (a:number,b:number,w:number,h:number) => {
       g.save();g.translate(a,b);
       g.fillStyle='#24160b56';g.fillRect(3,4,w,h);
@@ -173,11 +164,23 @@ export function drawRoom(zone: Zone, scale: number, tiles: Tiles): HTMLCanvasEle
       g.strokeStyle=INK;g.lineWidth=1.3;g.strokeRect(0,0,w,h);
       g.restore();
     };
-    if (!dug) {
-      for (let c = l; c <= right; c += 2) beam(Math.min(c * T, x1 - 8) - (c === l ? 0 : 4), y0, 8, 58);
-      beam(x0, course - 6, x1 - x0, 7);
-      // 拱窗：外面的天光。前面擺著高家具的位置不開窗
-      for (const cx of windows) recess(g,zone,oak,cx,course-12);
+    if (heel !== undefined) hull(g,oak,x0,x1,y1,windows,heel);
+    else {
+      // 後牆：下半石砌，上半灰泥與木樑；地窖整面都是石頭
+      g.fillStyle = dug ? '#7d7565' : '#cdb88c'; g.fillRect(x0, y0, x1 - x0, 92);
+      g.save(); g.beginPath(); g.rect(x0, y0, x1 - x0, 92); g.clip(); for (let i = 0; i < 26; i++) ink.blot(ink.rnd(x0, x1), ink.rnd(y0, y1), ink.rnd(14, 34), i % 2 ? '#6d5a3a' : '#efe0b8', 0.12); g.restore();
+      const course = dug ? y0 : y1 - 34;
+      g.fillStyle = texture(g,stone,.83,.54);
+      g.fillRect(x0,course,x1-x0,y1-course);
+      const shade=g.createLinearGradient(0,course,0,y1);
+      shade.addColorStop(0,'#372717ce');shade.addColorStop(.36,'#5846384c');shade.addColorStop(1,'#3324197e');
+      g.fillStyle=shade;g.fillRect(x0,course,x1-x0,y1-course);
+      if (!dug) {
+        for (let c = l; c <= right; c += 2) beam(Math.min(c * T, x1 - 8) - (c === l ? 0 : 4), y0, 8, 58);
+        beam(x0, course - 6, x1 - x0, 7);
+        // 拱窗：外面的天光。前面擺著高家具的位置不開窗
+        for (const cx of windows) recess(g,zone,oak,cx,course-12,shut);
+      }
     }
     beam(x0 - 6, y0 - 6, x1 - x0 + 12, 9);
     // 牆腳與兩側的陰影，讓房間有深度

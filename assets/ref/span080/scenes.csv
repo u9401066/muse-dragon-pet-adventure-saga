@@ -1,0 +1,210 @@
+﻿代號,類別,名稱,路段,當地新增圖鍵,本景區域預載張數,人物版 SHA256,淨景 SHA256
+bay-mouth,橋渡,河口長橋（暫名）,bay-road,span-causeway span-arch span-pier span-wall,11,c73769763c6fc65cf39f3b722d8638bd51ec834d46d75d8e364ebcc4fad2b7c4,
+fifth-long,橋渡,斷橋・大（暫名）,fifth-road-2,span-pier span-ford,10,d893745ff7279b3ec1badef716a74eac067e4c348f34ec08c5f38a6c82090077,
+study,橋渡,習字橋,apprentice,span-causeway span-arch span-pier span-wall,6,27d0948b154291a167938535fd55aba0d0e936f66fb90351b38945fb36d2f35c,
+arch,橋渡,石弓橋,post-road,span-stone span-arch span-wall,5,f9f0317313f8c32e099c22257316640fec93e1dd9a33f1a418191d2f86270852,
+tea,橋渡,奉茶橋,tea-road-1,span-causeway span-arch span-pier span-wall,9,7da3224214eb951e386d5e8912fda33ced571b643f9080aa96d09afedb0b3060,
+rain,橋渡,聽雨橋,library-tower,span-causeway span-arch span-pier span-wall,4,c90a1f4c23fb5f6f4e637cc6cad2d8af443f4499b710145e40709d7016a7a803,
+bell,橋渡,繫鐘橋,pass-bridge,span-causeway span-arch span-pier span-wall,9,57441afb148ebb15667d67a0d79a92787acc22306cd69b2b16e3aa01a886d998,
+pear-gate,橋渡,梨坡橋（暫名）,pass-gate,span-causeway span-arch span-pier span-wall,8,1fceaec4fc7bb48a6ca72a644ca4b8e93f3fbf63a14ed304856b100f102d8c1d,
+ferry,橋渡,舊渡橋,post-ferry,span-causeway span-arch span-pier span-wall,9,c261a7b8cde7c34e3f85d19c3195ee453859a43f976975ac2591706bf44c5f37,
+gale-span,橋渡,風切橋（暫名）,cloud-road-2,span-wood span-rope span-pile,3,f6236804e17125c186d263770f468bdff3a5c7eb20ebcb048d3b115c7959156d,
+reed,橋渡,蘆花橋,harbor-road-3,span-wood span-rope span-pile,3,d2df2e5eaad59c86a7a43d9fb1fe732ec888db14a02c55caff0ca371e037aa2d,
+confluence,橋渡,匯流橋,tea-road-1,span-wood span-rope span-pile,9,4d5b73d57e58868cf911fc20442201345da0b380d687100883e038a0778b71ec,
+paper,橋渡,抄紙橋,inn-west-2,span-wood span-rope span-pile,9,dbdef5df207c133877ac682b87a62bbbdecf6e3cb8130155585afdf5368baf73,
+reed-isle,橋渡,蘆洲橋（暫名）,south-shore-4,span-wood span-rope span-pile,3,84f504efdae896754321cf763813b844f5aaca8e976d2a1320bd34d68460869f,
+ridge-ford,橋渡,山腳橋,candle-glass,span-wood span-rope span-pile,3,f826296944abb879f74dbe4d456d7cf274521276af87f805c295405232260e6b,
+grain-cart,橋渡,糧車橋,mill-river-2,span-wood span-rope span-pile,5,3d9828a96933ba01c788c2dfadc816e7846feaedb34212aa36f5346412c98f11,
+upper-royal,橋渡,上河橋（暫名）,cloud-road-2,span-wood span-rope span-pile,3,5c6a76b3fcbe478d0ae462ce25a12c48532369cb670e90c7f257a73cd54aa9a3,
+south-inn,橋渡,歸店橋,inn-candle,span-wood span-rope span-pile,7,fff4f3fb4a027b35798c88031e0889eb8f98a26fe6e539ed770116a4ac2b18f7,
+west-fork,橋渡,西支橋（暫名）,foothill,span-wood span-rope span-pile,3,12a4c2468877fd009816bee5cc8231a708bee2572793dcea2e643916da8c2c85,
+valley-east,橋渡,谷東橋（暫名）,dry-road-2,span-wood span-rope span-pile,6,84426427b51e526926a9d6542b8734433ef4a2e27d9938c7740a84844b704c8a,
+banyan,橋渡,榕蔭橋（暫名）,post-ferry,span-wood span-rope span-pile,7,fa49ab74cae536f37968818eb6f9f5c182615b76303edcf3fa00da63239a7b79,
+post-gate,橋渡,哨前橋（暫名）,post-road,span-wood span-rope span-pile,5,f87901dbe90846258e648964a8dac1e175947975f11edd948f925abd04523d64,
+store-south,橋渡,北倉南橋（暫名）,scale-north,span-wood span-rope span-pile,11,55ef183dce42e88d30e2503a1ce4af96c2c45fc6937c6c69b6a75546c90cc2c8,
+harbor-east,橋渡,港東橋（暫名）,bay-road,span-wood span-rope span-pile,10,6e603309cf2b0f1ab8832dd950e13b86fb93fb5148c36d6ad05caade2aaf2693,
+oyster,橋渡,蚵棚橋（暫名）,west-coast-1,span-wood span-rope span-pile,3,3c54ccf91065d11084c9443a65c18cf170604f94275e4491c5abe3ba941d72c9,
+harbor-north,橋渡,港北橋（暫名）,harbor-road-4,span-wood span-rope span-pile,7,f713fa7dba1593a9290ad299adc35f1c5217257f008681b85af3430bc881b1b9,
+twelfth,橋渡,十二彎橋（暫名）,haul-road-2,span-stone span-arch span-wall,6,b65cc136cddaa86255b07f67d0c99626b5b8111a970222ca3e5d9852d5811366,
+long-bend,橋渡,東彎橋（暫名）,long-bend,span-wood span-rope span-pile,5,f4abbf1ee9dfde75f9374fb9132b3091fbacb12bab811dc975c823fb487e4d71,
+small-06,橋渡,（未取名）,candle-glass,span-stone span-arch span-wall,3,7d157199612a1cce30285a106e1692347abb3e7df24bd4eed3bae9b6cf07a964,
+small-08,橋渡,（未取名）,cliff-star-2,span-stone span-arch span-wall,3,f6ea216ae4ac12eb25cdf9e4243c1f2b746e93ae7cf0276d3cbcc5fc5c98b119,
+small-09,橋渡,（未取名）,paper-library,span-stone span-arch span-wall,9,feb03715ea88c8595619820de7ff55ffbb0a9b59f873859983465d0e53217ace,
+small-10,橋渡,（未取名）,tower-hill,span-stone span-arch span-wall,10,9462d1ebdede2eaf07ddb900341ee38418233267d72c5c29ff7af873ace9b9f6,
+small-11,橋渡,（未取名）,pasture-ferry,span-stone span-arch span-wall,5,2118469a2d1340c534ca83b81bd58b08233545b10c897441a687e919ab17b529,
+fourth-4,橋渡,第四號路第四橋（暫名）,inn-mines,span-wood span-rope span-pile,7,98b56b0a2c75812147fbc4c49462173e9ca2b2ff0ce42eceaef373028fe26721,
+small-12,橋渡,（未取名）,mines,span-stone span-arch span-wall,7,ba131bf46547e641a51b7cabc6b4345d6321cbb2a5edfa5850e25255fe45423c,
+small-13,橋渡,（未取名）,pass-west,span-stone span-arch span-wall,7,68f561e1926a787997ed61d3dbb1fda2b2ad70ba3f5792ae6acdc5da4cb38449,
+persimmon,橋渡,柿風橋,watch-climb,span-wood span-rope span-pile,3,99d5c42512fb7f695158dd1ca94860447d3d8f9d0a832a2f762e1a37f02c6af1,
+small-14,橋渡,（未取名）,south-shore-4,span-stone span-arch span-wall,5,1ad69e83839c3d9df7c89dd5c82b44ccf3849a85a214aa3014fd1f269f775c9b,
+grey-rope,橋渡,灰渡拉繩渡口（暫名）,grey-ferry,span-wood span-pile span-ferry,6,50e94fdf28427a51be8181dd63424475023a233277a14cadb84d5c8350b2fedb,
+rice-husk,橋渡,穀殼橋,foothill,span-stone span-arch span-wall,9,e35a4e96d0ddb956273c896a78c3816eba8ae47135b2e4edaf7dd7924921477f,
+wheel,橋渡,聽磨橋,mill-river-3,span-wood span-rope span-pile,9,95e913e1939e4631ada521c816442b3e5782dd2238c63557469c64d3eb0b393f,
+fifth-short,橋渡,斷橋・小（暫名）,fifth-road-1,span-pier span-ford,2,738d36f13c76f24061438610579a2e162e682ea28d68599433a99858cefb597f,
+coal-brook,橋渡,薄冰溪小橋（暫名）,coal-road,span-wood span-rope span-pile,3,3a311ee04aa20c15b2afd133c860d674b32d0205a0445c0fd3d0d702ab0c69bd,
+fourth-2,橋渡,第四號路第二橋（暫名）,inn-mines,span-wood span-rope span-pile,3,879ccab36068fcaf617a8bbea86d6363dcabf53d662c0ee4d4be2e8056bbb50d,
+fourth-1,橋渡,第四號路第一橋（暫名）,inn-mines,span-wood span-rope span-pile,3,3e3099c07a89f4684353a1cfc531d68b13b743f3565104adbb376fadb42ee032,
+fourth-3,橋渡,第四號路第三橋（暫名）,inn-mines,span-wood span-rope span-pile,7,01664b47aec507517931258f4f04696f77241eca830be8c535cea5ee8e996426,
+stele,橋渡,石碑橋（暫名）,east-gate,span-stone span-arch span-wall span-marker,6,3b116d6a2db6b66c76641874064470f033223a6fc08abf74fdf6119a58c03b0e,
+story-stone,橋渡,四村石橋（暫名）,cape-path,span-stone span-arch span-wall,5,300ce065d2e9e7a103e1451b105e715a19a8f44af5afe6fb899d34e985f31fe3,
+second-arch,橋渡,第二村小拱橋,village-12,span-stone span-arch span-wall,5,b07c609c2ebc2cefbf7a124ce92881268d1a6c02e2855b94e9c169bac67fafe5,
+pear-stone,橋渡,梨坡關外石橋（暫名）,pear-village,span-stone span-arch span-wall,8,832074e95479129ed5ffee1e4eb6e22cb846bccb0b98934fbdf8f81f5369bf81,
+gale-01,橋渡,（未取名）,gale-1,span-ford,1,af3c93753ce802845d605e2a492b8b7a7f26c5db921bc265f0153e4f0f363985,
+gale-02,橋渡,（未取名）,gale-1,span-ford,4,7c3803f98b769bf872bcbbea129e42acbdb0f9e112ca9b9e7c8621d54fc248f1,
+gale-03,橋渡,（未取名）,gale-2,span-ford,3,987916317d36e713cccee7acdc7ba3517572ea308ccc2d495d661b85ad15465b,
+north-brook,橋渡,（未取名）,north-path,span-ford,4,36d205cacd4ad129980e59d2a67823156cb73a2856847a025bda35e8096c446c,
+drain-01,涵洞,C01・南溪的無名支流,stable-lane,drain-sandstone drain-banks,7,76c6a517f333e3cdbf8d8cd9f17259143c7f709f7825226b54b9b513b8d1b652,6a4da09e6b065eb823c8ddb8fb391d309d3c3b1cd9ae6608d7b6a6fbc0554325
+drain-02,涵洞,C02・石磨溪的無名支流,mines,drain-granite drain-banks,10,5a7c2ca7610245e273ba674fab29d288908d754dba587d8dba8ba19fcbf9be72,3e2eb6988875033425f47b0055a6e706ea9f89063d563f04cc27906ed7933d87
+drain-03,涵洞,C03・灰河的無名支流,pear-village,drain-sandstone drain-banks,8,ca20f6f3956b10b5386854174372591b6ddacc5004571566206ad82e91d1fc8b,b3476a9e2fd8fae097d253db9366fe13de8fdc0738fd2582b913dcf2f5130b2d
+drain-04,涵洞,C04・北倉出海谷的無名支流,haul-road-1,drain-granite drain-banks,11,652e84e1c4cea18e5cc0077eb3e1a300e76f51a17e308872c1f6a7dfcda4d73a,4fa291392f2f2bb6aa67c41b615d169c483e5c0efc45f074aab85f32b9e76db5
+drain-05,涵洞,C05・直接入海的無名溪,long-bend,drain-sandstone drain-banks,4,eecad4d977971a6db505a284028c939c21cf7e3bf4cd62e1fbf259d0a9248d3d,baf291ddde6c82bae64330cc1400d4d131dd2cc4b6f9a9d186fa168e918442bb
+drain-06,涵洞,C06・灰河的無名支流,north-bank-west,drain-sandstone drain-banks,9,d24c4bd3d6f66a21148c365a9290174ea1b107d1e8c127dddc5c7d509ead0e84,b42b50734f4e07550573d958dfe91f47f8a6c29c08d79b3a738a292b45c73479
+drain-07,涵洞,C07・直接入海的無名溪,long-bend,drain-basalt drain-banks,5,bf756148c9b7b8377c62e64a993dd97cd3b0f66c7ddbb6e6210b3f9de8d732ae,155b14c79cfbb5949114444d0c35e28a6c1220978314c71b9dfa39163480a038
+drain-08,涵洞,C08・南溪的無名支流,inn-east,drain-granite drain-banks,7,634c7e824d0ce89078fc46f68d9353c30378965b6d71808d9623434c7ac51c23,7f0756f3df5cdf32708e4526c26879660ff212a9fff006699e497d6fe305c3b4
+drain-09,涵洞,C09・南溪的無名支流,foothill,drain-sandstone drain-banks,7,9281b90781019d3edf5b9e3e117b848c313a442260aa54c58cf78d5107f2d122,f373bda00c6fd3dbd78a6810190955996fac2f16068eb98733b361830a86b294
+drain-10,涵洞,C10・東丘溪,pasture-ferry,drain-sandstone drain-banks,8,7afd085bdc7d3b63c7d80dc0c3cb75b235debffffad1c39591745a909d90fb01,09121d696b1ebffa99586f5e439b4aa6f03477f88d1b6944128ebde44c755f1c
+drain-11,涵洞,C11・北倉出海谷的無名支流,haul-road-2,drain-slate drain-banks,11,019623ebd941552661a5a60232bd974889c7e0fd4c2f4a82e7f42a5947ebc656,1a8edb64d4d4b76bdddd323bf2889e5d4bd85f2fc12d006ad821852d10474fc4
+drain-12,涵洞,C12・北倉出海谷的無名支流,haul-road-2,drain-slate drain-banks,11,32eec2b034953532db74e73ee71be934a41e00750aac674c7365fc1a9c5a3835,d94219d2cc9c0776cd35f9dfc21ba8834bf6b9736b1ff6c4c16919211565522e
+drain-13,涵洞,C13・墨水河的無名支流,paper-library,drain-cedar drain-banks,9,7b1e2819b38ce7833b6a6ca8f3c488a1358c7c0c48a4d9779842eb10f1862201,1a943e18772ee7d4a3865aadc1a51af07f0ecc796da059debae3f476253bb1b1
+drain-14,涵洞,C14・王城河的無名支流,pass-west,drain-granite drain-banks,3,bd93b98538e9bc65128f6b5e8c962690b289b7a5df4e3ff26c7aea9f9b784f86,bb1a21f11ae90fb5bdd3f59fcb99d8531d75029d38762855df33f1c493ca0ddd
+drain-15,涵洞,C15・北倉出海谷的無名支流,haul-road-2,drain-slate drain-banks,10,919b0c9ec0b0a48e6872b6411539fc25f663b4272b0049341260834c5134f057,50c17bf6e8248ca7fc0f9a33f048081b75beb55080e21581d3cb86253f894f9c
+drain-16,涵洞,C16・直接入海的無名溪,fifth-road-3,drain-cypress drain-banks,2,bca4a987c5e244cd7968887e6f6371a3e59c7fdc155b3b67606d1e42f4f8c9e3,38d7caf8f708096334d79e754a84351190fd5273ada1da99eb647d93f558fbf3
+drain-17,涵洞,C17・石磨溪,cloud-road-1,drain-sandstone drain-banks,9,d6f8372a0dfbd9a8d70ca6360dff4118066b5e3e428335e5b8dcba28213a2b03,e05342217ed5a9ae43a608a08c472457847e2cc75e35b9500dc36ce386b2281a
+drain-18,涵洞,C18・灰河的無名支流,pasture-ferry,drain-cypress drain-banks,9,dbe5709619b230d3076d9f148f07cbed011aae0769aebe347dc5868aa8c6871b,ce92a95e4fe14fbda09cd7b59ce0e0c6db1c167cebf9b94f6cca2d42b6a877b2
+drain-19,涵洞,C19・直接入海的無名溪,school-floor,drain-cobble drain-banks,2,b8cedbf5f47206ce59f05a014116925902e1e945c5d15d7dcb10137a5a11bd51,c0f1049bc12b7bc66231961c411ff0bc47fe183fd199c94eac12c8f2f93d35ca
+drain-20,涵洞,C20・王城河的無名支流,pass-east-1,drain-limestone drain-banks,4,bc30bbd4fdb8020ba089e92dee1395866f75ac3976007dec1eb762ddfc4f2bad,0e3b79958400dc5346bec104fa749d9bf3f39afd28d6c76ed47e1cd256ebd430
+drain-21,涵洞,C21・墨水河的無名支流,paper-library,drain-cedar drain-banks,9,9ae6fa199d33e72420329c1d4ce73d004dff9d57c2160f580ebfd15b7a7b004a,613d705d608caf8cbc88b73bad5089f89a96380cbe0d9f19e56265ef9c9f508c
+drain-22,涵洞,C22・北倉出海谷的無名支流,scale-north,drain-slate drain-banks,11,e4a1c9fcc429eccd0addf7a250c789cd675cc4eb7e8b384742f8cf1e5c8d1ab9,7b90e416c63dfb7e603292f43ad8aba0a3753e15d628f1411663e8369cea3e34
+drain-23,涵洞,C23・第二村溪,village-bridge,drain-cobble drain-banks,5,040d25b598d8263ceaeaea80eb585ab03704351f72ae5cb8978f8fb6a604d99e,5f4ad4d1af3c915bc07dc02b7d37ed448074b47337afcc44f13770bded378d20
+drain-24,涵洞,C24・南溪的無名支流,inn-candle,drain-cypress drain-banks,2,0551a3c035901bafb0ab6cf3221a92cf81e790174d66d6d5b2dd5035bcaeb1af,24f1848db978d29eabc9858046845882bae24567d5f392bfe007e7dafcd8e2ca
+drain-25,涵洞,C25・灰河的無名支流,watch-climb,drain-slate drain-banks,5,7ef0f0484c706476e8d9dff78739a7c00a73582dc7745d6747dee1b9facf9da6,f0e6bb4f83846b14fc53ef8f9925301bf0a0be2148797baf16d6635591ff0415
+drain-26,涵洞,C26・灰河的無名支流,pasture-ferry,drain-cobble drain-banks,9,1ab214cb4d3a43926b3beb956822eb3b7a185d5f880a252689da7b96b5f1c90d,e61be64050c021cc425161d4067e88ab96085f35f665b81bd1a78873e10bc3d5
+drain-27,涵洞,C27・直接入海的無名溪,west-coast-2,drain-basalt drain-banks,2,4fd64e53aaf8014e5887ef3ac4e6750b3ded88c5a4c383b4119ba6b588aac45e,938bb1b7e24f2082a6b3bb06e25c1ad47521ba01257e3afd6a92d472a0a64a73
+drain-28,涵洞,C28・直接入海的無名溪,pier-lane,drain-cypress drain-banks,4,6885a94f18e56498863b20da206d40d1d8df646546d46aae59a9cf49ac38fc6a,d54125e715f66b58ba638947d9b530d9cb921a8fc9f6b997ed5ccee5638b35bf
+drain-29,涵洞,C29・石磨溪的無名支流,tea-road-1,drain-limestone drain-banks,11,63847bc83b830ade5d08e217f2a75ce216b3551b9768d4b9e8a4fac3de83aaf5,3e0307b4cac5c6c82798a4abf53169f754c32c6ade239f3fdd9c27068ff11ff0
+drain-30,涵洞,C30・墨水河的無名支流,paper-library,drain-cedar drain-banks,2,70fa5c3c1b5566566734eb407ab7d92d25c3025a246fabff4941554c7f9ccfb1,87e6d92a5b0e9633a6c4aeb7ba127c50b4bdf11b7c11231ddd6041a2169d306a
+drain-31,涵洞,C31・直接入海的無名溪,shore-1,drain-basalt drain-banks,8,eac5eab47bfc0ce78979b8891835ee6695d8466d1abd711d3450489882cb89cf,30d2e57e61f48487e3588cabc8faace372582914379725164af265619d90d659
+drain-32,涵洞,C32・直接入海的無名溪,harbor-road-4,drain-limestone drain-banks,5,1ae939013de77ae1d04a172920e8b3a36148292e93b5ab7736744413365577c8,133e00153574ffb8068eb9d0fa2ecfc08d6ba2fdb5aaa282c4c8766651a01ea1
+drain-33,涵洞,C33・北倉出海谷的無名支流,scale-north,drain-slate drain-banks,10,1f52ea5573e2fa120c1319f0b28f0833ea2dfe9cfda8f62213679d12a5dea941,9200607cdc04d3f584efb7843ca3bea429930706e0722b61af4e4d8d52d8eadd
+drain-34,涵洞,C34・王城河的無名支流,pass-west,drain-slate drain-banks,3,956573d45511262d49ae00a2673204c965b7738e2c6a0df449cdbafbea8cfceb,610d856de770ce25ae5ec428f8f0b3d8668c8f7be37bdbc5b4a64e627272b687
+drain-35,涵洞,C35・石磨溪的無名支流,mill-river-2,drain-limestone drain-banks,5,bdb3c01aad89d5cbcd1901b7318efad73490a51b84c610d6a64ebe619b2ad094,303549cf4ef3f92c5924d22eb1458a519655c9ce4611ec3adaff0207f31449b1
+drain-36,涵洞,C36・灰河的無名支流,post-ferry,drain-limestone drain-banks,6,d81f410367474c0c3d16048ce2aef1bdbfdf449406492b568f8373778af8642f,31bec2b12aff0fa441c080d045691396be16088a47ed16d1b0a45b3a69b4960a
+drain-37,涵洞,C37・王城河的無名支流,fifth-road-2,drain-cypress drain-banks,5,d6d9e2b30c6f4596d0386f62d88d82bbd925ce7a17cf7250c79dbb67f038cd39,a8de1b0e75fd9935735998e2a9c45e45bf63bdfc1242fdb09375f6fb892fe763
+drain-38,涵洞,C38・墨水河的無名支流,library-tower,drain-slate drain-banks,2,fd8dcea6e81e0ddecff71560e00c797a27abf70a042c518ae9b7b10ed6dfc51d,c9bfc355f2215ef67468591f37569f9439ac08287c7818c57988d9f2f2292a02
+drain-39,涵洞,C39・灰河的無名支流,pasture-ferry,drain-slate drain-banks,5,31a48a54e80ad9849a077a567eb049143408ceef4323af7d6180d2796d0b34cb,e8224edb365617b0adabc68a338630f4a850b41cc4aa3d8164c22befb86c9756
+drain-40,涵洞,C40・墨水河的無名支流,pass-west,drain-slate drain-banks,3,850f0a17cd0c621ee03d94dc7117646bf108df59720bf95d046efc92d527631d,09d20b416cd45d2cbe3b6198144e0e264e45c05bbb9f460e71d034088d3c03c8
+drain-41,涵洞,C41・墨水河的無名支流,paper-library,drain-cypress drain-banks,9,ff6bed64ee2ce93854f4a6586f4f046b70d3831df35555fb272ebaaf92479694,1cdce645027386d3318569e5da5c6f8fd89f8551b44e9488c1999a5fdbd92a7f
+drain-42,涵洞,C42・風切河的無名支流,pasture-cliff,drain-slate drain-banks,3,ea4bfb24ca809fd2c6c204e319763664baa952b90cdb7eb113c3c2fe6d7445d8,a8bf4142da85283af6bd50171bbba0faae92c05c8a20174755eab0a082ccaafc
+drain-43,涵洞,C43・灰河的無名支流,pasture-ferry,drain-cobble drain-banks,7,18ab67790b5e97e44573b89309990d6921dd38a81cdbbe617fd76271e2d27b42,5a6e8c31a0d9837f546d721330b30776f174a74e28d3f681ebc64a06a6d1be7b
+drain-44,涵洞,C44・北倉出海谷的無名支流,scale-north,drain-cedar drain-banks,11,fd82b2c80e90f2a92c06bc737040f655b8437d0b3f7029a910702c9448e0cf66,e861aa4c1508fd9331cc4294e02fa4a3ac394e25649739e66be28bf2e3816515
+drain-45,涵洞,C45・墨水河的無名支流,paper-library,drain-cypress drain-banks,9,6767f69787a7ce07ad043dc5173de990da70456e58e0eaed51f5aeaea3906f62,013abed78691a6ad07ba15c74bd98fc61e7e1809a8ef8dde585c5a8dd4706cfb
+drain-46,涵洞,C46・直接入海的無名溪,shore-1,drain-basalt drain-banks,4,75c5e0e71034717d954fe5b14e0031fea3f431d7a6d9a584b53eb16836d866ce,59d6eb0217337ad818c7268bbaa1ad232cf4ee08e5b118a68e38739d04b522d9
+drain-47,涵洞,C47・灰渡河口灣的無名支流,grey-ferry,drain-cobble drain-banks,6,103fd46ac3ee973fda0b355f8c7f2e954a80a8ac2e524c7c9c87369b1e8cb27a,122218dd6fc8950f680b9e8a41cc3e37b3031c8f44481de1271e1d8cb7e58ee0
+drain-48,涵洞,C48・墨水河的無名支流,pass-west,drain-slate drain-banks,3,d3744fc3fe09a6238ab540221ddc059d92db0e1b0e93f30dc08f75bc7153d801,b67e9454ad7cd2b353bb29753b4834cd7390c09548b4ad6108eeebebf5c6396d
+drain-49,涵洞,C49・直接入海的無名溪,south-shore-4,drain-basalt drain-banks,2,8c1edbcabb6a7781ef9cf1caae7ff84c7e4b9a5a561eddf08f80576ceb106f49,93c422e88323e24c15e29d5e48e5015b97f0388d2071f315fcce937926ac8d4d
+drain-50,涵洞,C50・灰渡河口灣的無名支流,north-bank-east,drain-cedar drain-banks,6,70d94a2def2d989263a2199d34abf851c3c108cedad15422a74101c555720672,7c724ee2ac862b40adc623a30c036821144c547188917db1ed06c550c7510098
+drain-51,涵洞,C51・石磨溪的無名支流,mines,drain-limestone drain-banks,3,9839a404345032a1f497f423a90a6340ec7fb21a1ad673fceed710d3909260b9,4110443961626eb175be59f56f154a8432eb03970873a7fc6cee5445f03cce08
+drain-52,涵洞,C52・灰河的無名支流,cloud-road-3,drain-slate drain-banks,5,043e8ce5f65b4b7aeab9d05b9a7f1dfdfc00d3111829e982a9a3a10a7812bb77,d645f19b26efd7c54e4ebdde478d7eb6dede2cba508f80a7ebf5fbae1b01d102
+drain-53,涵洞,C53・灰河的無名支流,post-road,drain-limestone drain-banks,5,0adb627ccf445c78f86c911617f88b41a8f1a57d01e29968c009ba088d517dc1,a575a406041e5bd656c1c8b4d583304eff758339cef7c837005362f77f1ffe60
+drain-54,涵洞,C54・王城河的無名支流,south-field-1,drain-cypress drain-banks,3,2d7913e6600b494a9dfa6c11c47c89e8155cb41c7c3afa31bac001db1515882a,5ba8df83f5ecfe69d6e46b502f2786b3a3b87d2dd154e69ee57813a09ed5a62c
+drain-55,涵洞,C55・王城河的無名支流,fifth-road-2,drain-cypress drain-banks,3,e8bb8981de4e1bf24827e45376a9c888bae5b7cfa21d0fd98808cc91f194c854,6cd1aaaa7c345eea7d3d0152ddf6d25d793f8f8b43ce1b62345b8a1ed1db30a9
+drain-56,涵洞,C56・王城河的無名支流,apprentice,drain-cobble drain-banks,3,6bc76daf7bf42667072bf23a18b6e224a1f50f89e9cbb7c7f3f8e2386ea63335,172755b4a0574c9906c6c00faae905bbfb83c0ee0212237aa6cc9ea18c1604f8
+drain-57,涵洞,C57・直接入海的無名溪,shore-1,drain-basalt drain-banks,8,b876736287fa5df66498445500237b92a331e893e75230a9474c86140ffac1dc,5baa4cdbf7b9e3ae1d0cd814924151fffae1d7840e77df248473b3e6e500dd35
+drain-58,涵洞,C58・直接入海的無名溪,bridge-mill,drain-cobble drain-banks,5,b652992842b0b97c9ec9c7279c1e05fe88e44b903dc3143a64e6e109ccff7d75,f7cb666ff9be1b00b116f70c7783d3d2e15f563f03f7c4d4f3b558afb63e4c46
+drain-59,涵洞,C59・石磨溪的無名支流,mines,drain-slate drain-banks,3,09819444b048790cc32665f698280fdab54c4c11cfd2684f4ef71821cbb4957f,ba68103dea7e4f0962d1a4521c064c44a2bc0243f5f542b04599dc1a33b5f488
+drain-60,涵洞,C60・直接入海的無名溪,harbor-road-4,drain-limestone drain-banks,5,95b39bc9a90fdcb8ba7b67f22db9593c10c7a7066bd67395734c373422374708,c05505f783f47725bcd373c56a65c6343b2317de73e1588efcdeabdace32b8fd
+drain-61,涵洞,C61・直接入海的無名溪,bay-road,drain-basalt drain-banks,11,60bbdceecdc3d6d1e64f8e11cd95c2939e7efa331bbebcfbaa0fb702a8a34e96,05b0628325eb2323f2c4fdf0182dba003b4d915255440576cd1e3057b9731e02
+drain-62,涵洞,C62・石磨溪的無名支流,mines,drain-limestone drain-banks,4,6e49c91a5fb99583302831568c11d8802ea717422a4ac326532be88d0165fefa,a6d93fd300d65be4f7ad0b95f21a4936b35a526ea9e06f43c688fa02628f91cf
+drain-63,涵洞,C63・灰河的無名支流,post-ferry,drain-cobble drain-banks,7,127a2b80df6da5e2d60f0d32d04be3ebb6c149f0d55469b0e5a8509157c67f36,224edb3e76e6b0b41188d702ea9141cae9efa039a8b6f3ba8d0e27f46b85c2b2
+drain-64,涵洞,C64・直接入海的無名溪,bridge-mill,drain-cobble drain-banks,10,e7e54975fc4d03ba32d781fb9d694056af4fe9f7bbf95171d9b5a79a1a42d904,6f7c254af380c138e8ecc0a41a90c7ddbf0036c2ec39c20779e2d26d3798a7a0
+drain-65,涵洞,C65・直接入海的無名溪,old-straight-1,drain-cedar drain-banks,6,55f71bcc5292a5ac2674a2dc14a2641dfe2c5ce694e75dcec3400ef4267ca3a4,df70a78cc63db75e9efadb28b8219089e85e0a061d7390e1091aebc7447b0856
+drain-66,涵洞,C66・石磨溪的無名支流,mill-river-2,drain-limestone drain-banks,5,d3e86c7cf06147c66e986d35faa373083e04ac99c74d6f98b5cd7148ef057215,5f95a442144b774d15bfb8d260527bc9ea6edf3a7801028cf2befa1b7fa51212
+drain-67,涵洞,C67・南溪的無名支流,inn-west-1,drain-cobble drain-banks,7,4eaacfc7c89a8f8172f5373f6dbfba0acbde6adff9e654db4ebda68f98e4717f,bc349e4d3e5133892f9bdce8ec051a121647d192fd21dbc55b87d65d93134f0d
+drain-68,涵洞,C68・王城河的無名支流,pass-west,drain-slate drain-banks,3,e661a0eb663a7931c8db39b00186e938d56a34f5fcde23c969e6f4fb211f7067,f626665bca90e3a135ad4c8f6669a33ef93461b212117efc2ff20e2e4dc3c614
+drain-69,涵洞,C69・小溪,north-path,drain-cedar drain-banks,2,845b206708d55e83395e27c2536a8ee59ca664d11e10320ee0f671f7b43c757a,3bfa5a16522b43477d667448b0bc4ec26c46b46209374dccbdaf0a652502b608
+drain-70,涵洞,C70・小溪,north-path,drain-cedar drain-banks,4,556503ca0b52fa59f8eed179701902da504492e91a64df3aa046837eb821eb9c,3dd7382c07edcdc0972c11458d8b4ac96474c4369022773415bae7952305deb3
+drain-71,涵洞,C71・小溪,dry-road-2,drain-cobble drain-banks,10,97e629d99faab14c88e426b5c8eea1e2eb2c885f9582b1f1cec28b06e3c59a56,35c14eddd5c3856697dbba9cec9a747a80a7c8fa3f437e7468feea56391e406e
+drain-72,涵洞,C72・小溪,gale-1,drain-slate drain-banks,4,1805d580de701684cf5d8ca289a1c7747f4cec6fc726255c15ee45c0debeb457,138bb513c4cc0688cd7823b14ee5014372cdb397623ec710eecc73fa8b161bb8
+drain-73,涵洞,C73・小溪,gale-2,drain-cedar drain-banks,4,74ef47e1d458e98c7ed2e251ace07b4d9e9282b62535d0bc498f189a97fb5285,e2ee749c405aa16fb2add9c2f7646c9b1224515368cd3ad9a4f19dc479504ba0
+drain-74,涵洞,C74・小溪,gale-2,drain-slate drain-banks,3,41f04275e94aeb08c9fca45db9dcb47c6afc5b140f239cb155cf9d9999b95716,dde3c6aeb898b2d729b5b6b9c467bfac8adb14e21127ed75dd1958f0162cebca
+drain-75,涵洞,C75・小溪,gale-2,drain-slate drain-banks,3,ae310246f1e76d149724e03bb7aa08db39f817d98dec95a42d0cf0ade53b98d0,865cf0865c6967f62ac89bc6f3ae2db18cf18568ba3b1c198d875ccaaeae97f0
+w3-uphill-water,路口,會爬坡的水,mines,,4,ff1eaa20e6b71784f10fcd7d08ee032881ff0fcc4e083cdf3e0b9255be54988c,
+w3-names-under-bridge,路口,橋下的魚回不了家,mines,,3,57eb4b1a53a111227686ca35d6554f072b2e8c4fcda04e0ba622658512d0c0d0,
+w3-extra-bowl,路口,第八個碗,mines,,7,a98a23312e3b97a81e378623afe1da47e85e3570f4f8dcbe091ccb75c776f3f3,
+w5-shells-on-the-ridge,路口,三號吊籃,pass-west,fork080-cloud-spire,9,73d432b2ec84e5c5719502bb59fad06a816003783c952b699130e6a21212d35f,
+w3-red-rope-in-fog,路口,霧裡的紅繩,pass-west,,3,0ebf4703ed9ca889de1a5b7c576711df2e35d68393df7eb6988858cb841bef02,
+w5-empty-fold,路口,沒有羊的羊圈,pass-west,,6,80d5d7e9fb3d23e33767efc5534c309210e502d45aa6e2b9e6c1d0b26b9c1c14,
+w5-tracks-going-in,路口,只進不出的腳印,pass-east-2,,6,d6929e0cf3f8487856a8aec94097912057f2bdd618050e288453136771405227,
+w5-both-shorter,路口,哪條路比較近,haul-road-2,,6,9f97e4e95d0b644a274fce0fe0374df050e4c42bb56e817ec0d8e8aa03351169,
+w3-rain-on-the-other-side,路口,山那邊在下雨,haul-road-2,fork080-ridge,11,ad0f61c9ef7e208c472ce1f0053140c1af6632395398b6f7f75aafb9cf814977,
+w5-three-names-one-peak,路口,一座山，三個名字,tower-hill,,10,4247f97e2013e73901a24b43cbc4bde231d91d71f8b453fb8ad675c71d1e393e,
+w3-roots-at-the-door,路口,老屋和大樹,inn-west-1,,7,1768b8d1d3d0f3619bcb83697b9786349ada91860e0f6e06d0d28d1ae99fcb27,
+w3-dots-on-the-window,路口,點滿白點的窗,inn-west-1,,2,70fd786ea7efa918e32b79e09f781d8281871b99e4d07fd5dbbb6a23d4a0844f,
+w3-sir-log,路口,木頭爵士,inn-west-1,,9,d325630c7dd1f2df4622b3b47ddc7cc394b66e587af19718400c4e0dbae6e795,
+w5-blue-comes-late,路口,洛蒂的染坊,paper-library,,9,49b1405466c9495b17bda000b2b9491c772cfb02123fb6d311baf904a3ded4ca,
+w5-the-box-that-smells,路口,不怕蟲的老木箱,paper-library,,6,7c44290d31ccdb58996be7d6faf252512005b2e3506b5215e8d3279b1e070604,
+w3-umbrella-older-than-kings,路口,長眼睛的樹,paper-library,,2,27bbf82ca24a974f22b9fa363d8fae163ef3a525e71bdaa2f280ac5768303e48,
+w5-bitten-tea,路口,被蟲咬過的茶,paper-library,,3,fe34c4785c21067a9161405ee4270dd586dae32a9f5e9aa37b666e072b1a19be,
+w5-four-coats,路口,四衣樹的畫像,library-tower,,6,def385d0c4400b7e7ba278599c00b1bb807432b072919e0dbb05563ea1b6095f,
+w3-paper-from-bark,路口,瑟琳做紙寫信,library-tower,,4,6ade5c922b7c3b1833a70cafaf59fa8e4f5ad97f62949039b830ce2db15eb2d1,
+w5-the-little-tower-of-words,路口,瓦倫撿字紙,library-tower,,4,c1503630a4825177c48fd948eefaccb255a0404a5179465f7cba402f819a9e5a,
+w3-hired-the-wind,路口,雷米找風,watch-climb,,3,6fbd110d02f2247c3e6e4911e9b641775e59d413cfcc24d362cb28d59a55cc14,
+w5-no-mason-was-here,路口,石柱要繳稅,watch-climb,,8,29653d7b0f35a02f568d576ce56cb1a2ef63ca27061f85b7b6e5dfc933196017,
+w3-walking-pinecone,路口,會走的松果,cloud-road-3,,5,59fc3620c54496dae0db4cf1ea329095a64b3bbc51a64b5e575aa70e2032e41d,
+w3-the-lake-that-goes-away,路口,地圖上的湖,pasture-cliff,,4,1fdeca75d9540a250bed8dfce3a1107b6ba11d4a57d451d3859380cf6c8a615f,
+w5-letters-in-the-grass,路口,草叢裡的暗號,pasture-cliff,,1,0eb98003b27511d50fa562b42d256f66c259d5912d97dd87fd339e5df5860c20,
+w5-people-who-lean,路口,斜著走的人,pasture-cliff,fork080-wind-bank,1,81c441acf2fad8c6b7ce74317972075ef78b7450000bcaf7e550463836c2443d,
+w3-left-by-the-ice,路口,溪邊的小房客,pasture-cliff,fork080-cold-brook,3,c40deffe1462e52272bcad39f82311105a8eedd9809047ebed6eb50eabff28e2,
+w5-borrowed-road,路口,借路鷹,cliff-star-2,,1,b5f2488b7a49a980901b5e3e2c1284ea835e1a37d2c3c5f9d88352e1d01c1e6d,
+w5-a-word-to-stop-the-wind,路口,埡口的鎮風石,cliff-star-2,,0,279a4e41f7039ec40037f3f89db72ba19c3db27cac8f4ce49512e7020ecc0407,
+w3-two-honest-bells,路口,法比安賣新鈴,cliff-star-2,,3,60b68948358c9cc1595b6934da3f6fd87b5c7ccf63419f3941b1a90c40023a6a,
+w3-river-that-carries,路口,河水變灰了,post-ferry,,7,b2762951fd0c42bf1599ee65998cf78e3a4f0ac2447bd3a71ab3d5a05e301edd,
+w3-village-with-two-stories,路口,古洛村的名字,post-ferry,,7,a80af4e8ad36d746cd5f11814101acbd0e99cf6e866f0d4dc923f78f880686f9,
+w3-last-on-the-ferry,路口,渡船只剩一個位子,post-ferry,fork080-far-jetty,8,44d33cc2afa75fed194b964304275a83ec60b63dea5b7e790708aa10634d3953,
+w5-the-sea-moved-out,路口,麥田裡的碼頭,dry-road-1,fork080-wheat,7,abb617f56f28b152b4551e32acb94022b22631ddeb787d01057784a352dfe29d,
+w3-broken-tiles-white-salt,路口,尤娜專收破碗,shore-1,fork080-salt-pans,4,4600dcfed197b19b043f1d1ef68cee9bd38b5ee5fa96044776d3dcb2687f316c,
+w5-after-the-big-wind,路口,奧拉不敲鐘,pass-bridge,,8,63262954c1995911c1caa692d68af1f4d9932b132572ec73b10b521153e97982,
+w3-well-that-bites,路口,地窖裡的龍,pass-bridge,,10,44417b4e9e6c8fd51b69d2a0dda8e42444a9f3b2564b79488626d274a6bd4eaf,
+w5-no-name-on-the-stone,路口,四個村子搶恩人,bridge-mill,fork080-sluice,4,e0060c811bb53818801e54c34c62f1cac8e25cc07d20847e6751b93d66761868,
+w5-numbered-villages,路口,編了號的村子,long-bend,,5,48be34768b0010cb984127c5d606abc745c1927456a0b6c391cc99d04c355961,
+w5-whose-fault-was-the-bridge,路口,都怪那座橋,long-bend,,5,335aced4b355595d1391fca143826d34db112ded3dd7bde0b5a3227b2f63cd77,
+w3-a-rope-please,路口,幫安格斯修船,west-coast-1,,6,07b1675bab9bce9cd30d977355cbeb168f588619856e0eb1411284dd4205e47e,
+w5-heart-shaped-wall,路口,維克補石牆,west-coast-1,,0,04b465db6a33fc64eaa28df5472a9d3d4291c9cdb29c382c0bed03bffe3e94c1,
+w3-three-bowls,路口,艾德娜阿嬤的三個碗,west-coast-1,,3,81b77f4e4e538fad4e1c9e6b9e0f860f87b551be0a2a6b4462c516bb1c41942e,
+w3-house-to-let,路口,空屋出租,west-coast-2,,3,88648dc9b7b147db0a8c262373b704337589314a79b79561e33d90abac0ad98b,
+w5-counting-in-the-fog,路口,在霧裡數數,west-coast-2,,0,2dcb571ccdc4f0260506d238abe4b2c9dffef280c0c337b3a58980589ccbb4ef,
+w3-fish-that-keeps-its-word,路口,守信用的魚,west-coast-2,,2,b24afc91442a9d593458cfb0a244caac12a9dcfbd3f462cb99a21fc2ebdf16fa,
+w5-measuring-the-queen,路口,量女王的脖子,west-coast-2,,2,26c8c885672a08f05d4a19b0f62fdce8333fae5e214809905952b30bdcb80d6d,
+w5-before-the-bell,路口,敲鐘之前,west-coast-2,,1,765c3eefca4c3baaf469196f86ebf40e5db5fcf0aab966ab7de48520d851fd37,
+w3-full-moon-crossing,路口,讓螃蟹先過馬路,west-coast-2,fork080-windbreak,2,a98cceb5529653d1c97185233e6cef79f65c70851a6e69916d3c4850cd16895f,
+w5-lamp-owed,路口,欠了五十年的燈,west-coast-2,fork080-black-reef,3,c5b0f656bd4da03766952068cbd17b617f1160e21e117d08b623961d54229961,
+thousand-steps,小站,千階田,mines,,4,c52b2c93270303524aa7bda60cf7761b94a768e3e23f7a8e043e47e6997defe8,
+switchback,小站,之字坡,mines,,10,4b6971e2b29379f5bd8378e600e2757fec17ca77abe1680784face2baddb171b,
+smoking-vale,小站,冒煙谷,pass-west,,6,6cee8facc4e5e99fdfcbb6ba32daf45ad2cf528d16d0dc6190605905714407b1,
+swaying-bridge,小站,搖橋村,pass-west,,3,9e5e0f89d73460be6c99ca8913caf331b207fd9f99b5b0dd63af4a6b25ef6972,
+seashell-pass,小站,貝殼山口,pass-west,,4,c5112a26fcf505020fc9d42107a675239eb3bf3e1b1c0416763afcc215b07de1,
+cloud-sea-hut,小站,雲海小屋,haul-road-2,,10,fbbff702194a83f73a1dc41356604b4dd65bf7c946a323ce3126e6ad97aaccc6,
+flower-carts,小站,花車營地,inn-west-1,,2,9d9a471748d53f82c9267fe461b9b1fafcbb784eec1a3f00e26be5a03cb6aab7,
+jelly-well,小站,涼凍井,inn-west-1,,5,2e655266976a4b60ec177ec4cce02d5734a04c93d2044806802fa84df93dc43d,
+green-bamboo,小站,青竹渡,paper-library,,9,e2c1c9ba3c8776103c0a1eb1dffc6f9bac187e2f02cef6f31a7a7317fb589c2a,
+oldest-tree,小站,杉王驛,paper-library,,2,f1392abad5022f806fb9ae84d82ec5e01df51c98863bf8ac78035c47b2a54b6f,
+covered-walk,小站,雨廊街,library-tower,,6,ecc01adc6b605b8b722f58901c0469cf7ddab837d610f5caf14f9a5fcd80402e,
+persimmon-racks,小站,晒柿場,watch-climb,,5,f928483bcdc3b816f70df1ab29b3beeb4d9a228807afcf4b1289ef3a4842dfc1,
+walled-garden,小站,牆裡的菜園,watch-climb,,8,cb4fd4b4dd89d1493e9ea5acf5ccc5ba61ae147668df18e4e963976a5a6f7682,
+gold-lily-slope,小站,金針坡,pasture-cliff,,4,c0b76e6fa393d3e72aa0338ec9baee67eef12f6b3db1e99793da2b3d108a9836,
+marble-gorge,小站,白紋峽,cliff-star-2,fork080-marble-stream,1,e5a2a3196a8a78c3f9d6b1b192167ff39e417b40d64233b7920ecdb6886cced5,
+lights-out-hill,小站,熄燈坡,cliff-star-2,,1,9eec0cbc4378fa1067f5d8551251e19bc5e3bd1d5d555853b9bc88a9be67fc7f,
+banyan-market,小站,大榕集市,post-ferry,,7,cf6ad45199fa602cf2a29e8fdb6a05c63827c2e82542023ec1cedd1ddf5b5a77,
+hundred-ponds,小站,百塘田,post-ferry,,12,b37c77a4e1fec0d61d81dad95694bc29f97a839ccfe3119c3709a56e146cec99,
+melon-sandbar,小站,沙洲瓜田,ferry-pass-1,fork080-gravel-bar,9,6fa6df5fc64989c1702dc2fcd542fe354fbc7a11d7a5f4c509e78c142b51b73d,
+ox-sugar-mill,小站,牛磨糖坊,bridge-mill,,4,bfb1d9e1e4919f7a212a9124b7576ef72af81b3e475ebbb31b55676a82434aaa,
+moon-gullies,小站,月牙荒地,long-bend,,0,f960054b8db8aa69eeefb8180fa598281bc9c2fa67d3b887366f4dc90318c88b,
+long-net-beach,小站,長繩灘,west-coast-1,,0,760dc472732a8e74c37ee5429c0134370b1e448ac887725ae5036cc2addefd95,
+oyster-racks,小站,蚵棚村,west-coast-2,,3,b7e2711c31ffcf03b43b9a5ac194a912c470d0c0d57e51aa17abef016d5c8f83,
+hanging-pencils,小站,懸筆林,west-coast-2,,2,25f8f6f7c7bc8d86395a58af63d6e43a8e68fb69fb37db25c00332a91ac41aac,
+dark-beach,小站,不點燈的沙灘,west-coast-2,,3,5b82a06155b177f27030667c08811b8d9f5eca169c9ff49b5bdd6cab4cf65201,
+spoonbill-marsh,小站,湯匙鳥澤,west-coast-2,fork080-marsh,3,e0c02e83b689370f9d65df1bcaa261f5a60303432de25e77d4395eb7bbcb0d46,
+turtle-back-isle,小站,龜背島,lane-reef,,0,c3bb63eab20564ce91d468b2bb3c3ef78e48f60197f5b9c38a5df34780678700,
+seven-storey-light,小站,七層石塔,lane-tide,,0,5ab4cfea6aa3e77f5fca36f42971db56581df2abd6d8947d65964e77c01b935d,
+free-tea,小站,奉茶亭,tea-road-2a,,7,2e2e90f91fb43ba6584a1bf4061172f73272f28b5f80145d572ee522515db776,
+lantern-market,小站,提燈夜市,candle-market,,0,116f68fc69970a92c57076eca1897705a0f1ef434046a83e02a1e0e8f682fd4d,

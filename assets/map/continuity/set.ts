@@ -1,4 +1,4 @@
-import { towerLit } from '../quarters090/sheet.ts';
+import { pearDoorOpen, towerLit } from '../quarters090/sheet.ts';
 import type Phaser from 'phaser';
 import type { ZoneObject } from '../../../src/content/schema.ts';
 import type { Lights } from '../../../src/ui/world/air.ts';
@@ -7,7 +7,7 @@ import { detailOf } from '../details.ts';
 /** 同一個人只換台詞時，保留正在走的腳步。要重畫的狀態包含物件上的字、掛件和任務專用圖。 */
 export function appearance(o: ZoneObject, done: readonly string[], fresh: readonly string[]) {
   return JSON.stringify([o.kind, o.name, o.sprite, o.at, o.size, o.path, o.height, o.foe, o.buried,
-    o.changed, o.wall, o.id==='lamp-stairs' && towerLit(done), o.left?.map(t => [t.id, t.sprite, t.art, t.at]), detailOf(o, done),
+    o.changed, o.wall, o.id==='lamp-stairs' && towerLit(done), o.id==='opal-house' && pearDoorOpen(done), o.left?.map(t => [t.id, t.sprite, t.art, t.at]), detailOf(o, done),
     o.id === 'king-dog' && done.includes('q5-king-retires'), o.id === 'pw-simon' && done.includes('q5-purple-words'), fresh.includes(o.id)]);
 }
 

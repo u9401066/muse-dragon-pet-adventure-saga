@@ -1,7 +1,7 @@
 import type Phaser from 'phaser';
 import type { Zone } from '../../../src/content/schema.ts';
 import { TILE } from '../../../src/engine/map.ts';
-import { scenerySheets, towns } from '../millstone/scenery.ts';
+import { scenerySheets, townKey, towns } from '../millstone/scenery.ts';
 import { SHEET_SCALE } from '../scale.ts';
 
 /** 用建築原圖的透明輪廓，沿午後的光向把屋脊和煙囪投到路面。
@@ -16,7 +16,7 @@ export function buildingShade(g: CanvasRenderingContext2D, zone: Zone, textures:
   ctx.scale(.5,.5);
   for (const o of zone.objects) {
     if (o.kind !== 'building' || !houses[o.id]) continue;
-    const key = 'town-' + houses[o.id], sheet = scenerySheets[key];
+    const key = townKey('town-' + houses[o.id], zone.ground === 'snow'), sheet = scenerySheets[key];
     if (!sheet || !textures.exists(key)) continue;
     const img = textures.get(key).getSourceImage() as HTMLImageElement;
     const [a,b] = o.size ?? [1,1], scale = sheet.scale ?? SHEET_SCALE;

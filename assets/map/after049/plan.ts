@@ -156,14 +156,17 @@ export function positions(map: Zone, room: string | null, done: readonly string[
 }
 
 // 已掛在建築上的故事物件，按建築中線和窗臺離地高度校正。沿用原圖和原本的互動格。
-const windows: Record<string, { host: string; key: string; dx: number; up: number; width: number }> = {
-  'tower-square': { host: 'last-tower', key: 'trace-glove-flower', dx: -4, up: 114, width: 35 },
+const windows: Record<string, { host: string; keys: string[]; dx: number; up: number; width: number }> = {
+  'tower-square': { host: 'last-tower', keys: ['trace-glove-flower'], dx: -4, up: 114, width: 35 },
+  'everlight-eastgate': { host: 'dye-yard', keys: ['trace-swallow-dye-1', 'trace-swallow-dye-2'], dx: 44, up: 39, width: 39 },
 };
 
 export function windowOf(map: Zone) {
   const w = windows[map.id];
   if (!w) return;
   const o: ZoneObject | undefined = map.objects.find(item => item.id === w.host);
-  if (!o?.size || o.buried || !o.left?.some(t => artOf(t).split('|')[0] === w.key)) return;
-  return { key: w.key, x: (o.at[0] + o.size[0] / 2) * TILE + w.dx, y: (o.at[1] + o.size[1]) * TILE - w.up, width: w.width };
+  if (!o?.size || o.buried) return;
+  const key = w.keys.find(k => o.left?.some(t => artOf(t).split('|')[0] === k));
+  if (!key) return;
+  return { key, x: (o.at[0] + o.size[0] / 2) * TILE + w.dx, y: (o.at[1] + o.size[1]) * TILE - w.up, width: w.width };
 }

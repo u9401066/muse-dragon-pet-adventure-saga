@@ -22,7 +22,7 @@ export const missedCount = (save: SaveData | null | undefined): number => (save 
 
 export function pagesOf({ shelf: { save, act }, walk: { where, zone }, trip, overlay: o, show }: Reader) {
   /** 底部列要提醒的事 */
-  const town = where === 'zone', gate = town && save ? departure(zone, save.progress) : null, alone = town && save ? unmet(zone, save.progress, zones) : !save;
+  const town = where === 'zone', gate = town && save ? departure(zone, save.progress, zones) : null, alone = town && save ? unmet(zone, save.progress, zones) : !save;
   const heed = save && {
     // 還沒遇見她以前，不提她
     sylvie: !alone && !absent('sylvie', save.progress) && canLearn(save, 'sylvie'), dragon: canLearn(save, 'dragon'),

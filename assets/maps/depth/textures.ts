@@ -1,3 +1,7 @@
+import towerBare from './tower-scale-bare.webp';
+import archBare from './scale-tower-bare.webp';
+import cliffBare from './thunder-cliff-bare.webp';
+import cliffSnow from './thunder-cliff-snow.webp';
 import arrow from './arrow.webp';
 import basalt from './basalt.webp';
 import bookTower from './book-tower.webp';
@@ -68,4 +72,11 @@ export const textures: Readonly<Record<string, string>> = {
   'tide-tower': tideTower,
   'turnback-reef': turnbackReef,
   'waystone': waystone,
+};
+
+/** 行走時的圓塔與索引裡的拱塔各沿用自己的腳點。雷痕崖兩季都在內陸。 */
+export const landmarks: Readonly<Record<string, { bare: string; snow?: string }>> = {
+  'tower-scale': { bare: towerBare },
+  'scale-tower': { bare: archBare },
+  'thunder-cliff': { bare: cliffBare, snow: cliffSnow },
 };

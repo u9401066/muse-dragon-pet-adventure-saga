@@ -35,13 +35,21 @@ export function shoulders(g: Brush, realm: Realm, look: (x: number, y: number, t
     // 同方向繞行的四邊形相疊，讓岔路共用一個土面，不在交會處多疊一層暗色。
     if (previous && n === previous.n + 1 && Math.hypot(x - previous.x, y - previous.y) < 13) {
       const [a, d] = previous.edges, [b, c] = p.edges;
-      rim.moveTo(a.x, a.y); rim.lineTo(b.x, b.y); rim.lineTo(c.x, c.y); rim.lineTo(d.x, d.y);
-      rim.closePath();
+      // 回頭彎的內輪會交叉。路肩只接往前的兩片，極窄處留土路本身的圓頭。
+      const facing=p.nx*previous.nx+p.ny*previous.ny;
+      const forward=(a:Point,b:Point)=>(b.x-a.x)*(x-previous!.x)+(b.y-a.y)*(y-previous!.y)>0;
+      if(facing<.68){previous=p;return}
+      if(forward(a,b)){
+        rim.moveTo(a.x,a.y);rim.lineTo(b.x,b.y);rim.lineTo(x,y);rim.lineTo(previous.x,previous.y);rim.closePath();
+      }
+      if(forward(d,c)){
+        rim.moveTo(previous.x,previous.y);rim.lineTo(x,y);rim.lineTo(c.x,c.y);rim.lineTo(d.x,d.y);rim.closePath();
+      }
       for (let i = 0; i < 2; i++) {
         const side = sides[i]!, track = tracks[i]!;
         const rut = (q: Row) => side * (14 + drift(q.n, side, 12, 77) * 4) + q.wheel;
         const u = rut(previous), v = rut(p);
-        if (drift(n, side, 8, 111) > .3) {
+        if (facing>.94 && (side===-1?forward(a,b):forward(d,c)) && drift(n, side, 8, 111) > .3) {
           track.moveTo(previous.x + previous.nx * u, previous.y + previous.ny * u);
           track.lineTo(x + p.nx * v, y + p.ny * v);
         }

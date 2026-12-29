@@ -34,9 +34,17 @@ export const beatOf = (q: Quest, p: Progress) => stepOf(q.questId, q.beats, p);
 /** 現在走到哪一步；走完的沒有下一步。改版後步數可能變多或變少，舊存檔只記得當時的步數 */
 export function stepOf<T>(id: string, beats: readonly T[], p: Pick<Progress, 'story'>): T | undefined { const s = p.story[id]; return s?.ending ? undefined : beats[beatNow(beats.length, s)]; }
 
+type Journey = Pick<Progress, 'story'> & Partial<Pick<SaveData['progress'], 'questsDone' | 'mapUnlocked'>>;
+// v1 還沒有逐幕紀錄，孵化主線和已開放的野外地區一起作證。電子寵物的等級不作通行證。
+const legacyJourney = (p:Journey) => !!p.questsDone?.includes('main-01-hatch') && !!p.mapUnlocked?.length;
+
 /** 初次離開王都。與希爾薇談完就開始同行，等家人送行才開城門。
  * 使用正式進度，重讀的 again 和其他支線都不影響隊伍。 */
-export function departure(z: Zone, p: Pick<Progress, 'story'>) {
+export function departure(z: Zone, p: Journey, zones: readonly Zone[] = []) {
+  // 城區借用母城的序章。認得外地的主線就已經上過路，回頭補讀不關城門。
+  if (z.ward) z = zones.find(city => city.id === z.ward) ?? z;
+  if (z.home && !p.story[z.story]?.ending && (legacyJourney(p) || zones.some(o => !o.home && !o.ward && p.story[o.story])))
+    return { alone: false, locked: false, next: undefined };
   const first = p.story[z.story];
   if (!z.home || first?.ending) return { alone: false, locked: false, next: undefined };
   const meeting = z.beats.findIndex(b => b.object === 'sylvie');
@@ -45,10 +53,10 @@ export function departure(z: Zone, p: Pick<Progress, 'story'>) {
 }
 
 /** 序章是後來才加的：沒有序章紀錄、別的故事卻已經開始，就是早就上路的舊存檔 */
-const setOut = (home: Zone, p: Pick<Progress, 'story'>): boolean => !p.story[home.story] && Object.keys(p.story).length > 0;
+const setOut = (home: Zone, p: Journey): boolean => !p.story[home.story] && (legacyJourney(p) || Object.keys(p.story).length > 0);
 /** 還沒遇見希爾薇和小龍。去過城外的舊存檔早就認識她們，回頭補看序章時也不會忽然不見。城區借用城的那一章，不算去過城外 */
 export const unmet = (z: Zone, p: Pick<Progress, 'story'>, zones: readonly Zone[]): boolean =>
-  departure(z, p).alone && !setOut(z, p) && !zones.some((o) => !o.home && !o.ward && p.story[o.story]);
+  departure(z, p, zones).alone;
 
 /** 一個地方同時進行（等人接或已接下）的支線上限。再多，孩子就不知道該先找誰 */
 export const AT_ONCE = 4;

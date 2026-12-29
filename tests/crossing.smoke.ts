@@ -218,7 +218,7 @@ async function trips(place: 'zone' | 'kingdom') {
   const { veil } = cloth(), towns = new TownSheets();
   const scenes: Record<string, unknown> = {
     kingdom: { floor: () => nap(40), ahead: () => nap(20), hang: async () => {}, forget() {} },
-    zone: { forget() {}, again() {}, prepareFloor: (z: Zone, ready: Promise<void>) => { painted.set(z.id, (painted.get(z.id) ?? 0) + 1); return ready; }, finishAhead: () => nap(40), adorn: async () => {}, horizon: async () => {} },
+    zone: { forget() {}, again() {}, settled: (z: Zone) => z, prepareFloor: (z: Zone, ready: Promise<void>) => { painted.set(z.id, (painted.get(z.id) ?? 0) + 1); return ready; }, finishAhead: () => nap(40), adorn: async () => {}, horizon: async () => {} },
   };
   const w = Object.assign(Object.create(World.prototype), {
     dpr: 1, place, veil, nap: { stir() {} }, battleImages: { cancel() {} }, towns, lists: new Map(), party: async () => {}, faces: async () => {},
@@ -311,10 +311,10 @@ test('同一座鎮重新進場，地面和拼好的房子留著；換一座就�
 /** 畫布只要拿得到就好，這裡不真的畫 */
 const paper = () => ({ width: 0, height: 0, getContext: () => null });
 /** 借一張假的 document 來勘地 */
-async function plot(work: (tools: Pick<typeof import('../src/ui/world/survey.ts'), 'survey' | 'nursery' | 'tallOf'> & { giants: typeof import('../src/ui/world/exploration.ts').giants; r: Realm }) => void) {
+async function plot(work: (tools: Pick<typeof import('../src/ui/world/survey.ts'), 'survey' | 'fixturePicture' | 'nursery' | 'tallOf'> & { giants: typeof import('../src/ui/world/exploration.ts').giants; r: Realm }) => void) {
   lend('document', { createElement: paper });
-  const [{ survey, nursery, tallOf }, { realm }, { giants }] = await Promise.all([import('../src/ui/world/survey.ts'), import('../src/ui/realm.ts'), import('../src/ui/world/exploration.ts')]);
-  work({ survey, nursery, tallOf, giants, r: realm().retreat(4) });
+  const [{ survey, nursery, tallOf, fixturePicture }, { realm }, { giants }] = await Promise.all([import('../src/ui/world/survey.ts'), import('../src/ui/realm.ts'), import('../src/ui/world/exploration.ts')]);
+  work({ survey, nursery, tallOf, fixturePicture, giants, r: realm().retreat(4) });
 }
 
 test('勘地：同一個大區沿用同一份，換了大區就重來；圖後來才到，樹石要重新排', () => plot(({ survey, r }) => {
@@ -351,4 +351,19 @@ test('巨木、導引石堆、校場和借景都在勘地裡；樹石不留在�
   const textures = shelf();
   expect([...nursery(textures as never, { camphor: {}, 'range-wall': {}, grain: {} } as never, { crossings: [] } as never)]).toEqual([]);
   expect(textures.keys.size).toBe(0);
+}));
+
+test('衡塔、內陸雷痕崖與巨樟依所在地掛雪，預載和到場用同一張圖', () => plot(({ survey, fixturePicture, r }) => {
+  const { fixtures } = survey(r, {}, 4);
+  for (const [key, bare, snow] of [
+    ['tower-scale', 'tower-scale-bare', 'tower-scale'],
+    ['relief-thunder-cliff', 'thunder-cliff-bare', 'thunder-cliff-snow'],
+    ['camphor', 'camphor', 'camphor-winter'],
+  ] as const) {
+    const f = fixtures.find(f => f.key === key && (key !== 'camphor' || f.way))!;
+    const dry = fixturePicture(f, 'summer'), cold = fixturePicture(f, 'winter');
+    expect(dry.id).not.toBe(cold.id);
+    expect(dry.url.endsWith('/' + bare + '.webp')).toBe(true);
+    expect(cold.url.endsWith('/' + snow + '.webp')).toBe(true);
+  }
 }));

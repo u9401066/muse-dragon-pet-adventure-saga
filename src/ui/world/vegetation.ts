@@ -1,9 +1,10 @@
-import type { Term } from '../../../assets/map/daylight/calendar.ts';
+import { terrainTones } from '../../../assets/map/road051/transition.ts';
+import { snowTerm, type Term } from '../../engine/weather.ts';
 import { habitatAt, habitatElevation, type Habitat } from '../../engine/landform/ecology.ts';
 import { lowestSnow, snowCover } from '../../engine/landform/snow.ts';
 import { SCALE, type Realm } from '../../engine/realm.ts';
 import { sun } from '../../../assets/map/daylight/sun.ts';
-import { snowOn } from '../../../assets/map/daylight/weather.ts';
+import { lyingOn, pinsOn, snowOn } from '../../../assets/map/daylight/weather.ts';
 
 // 只取 LAND_ART 裡已解碼的立牌。重複的樹種代表權重，空地以密度控制。
 function stand(dense:number, lush:number, trees:string[], low:string[], wildlife:string[] = []) {
@@ -40,11 +41,23 @@ const TENDER: ReadonlySet<string> = new Set(['lily','fern','tea','fern-tree']);
 /** x、y 是世界像素 */
 export const buried = (key:string, x:number, y:number) => TENDER.has(key) && snowOn(sun,x/SCALE,y/SCALE,habitatElevation(x/SCALE,y/SCALE))>=.5;
 
+/** 預載先照存檔季節，進場後和地面共用故事積雪與雪線。 */
+function coverAt(x: number, y: number, term: Term | undefined) {
+  return snowCover(x, y, habitatElevation(x, y), snowTerm(term, pinsOn(sun)), lyingOn(sun, x, y));
+}
+export const covered = (x: number, y: number, term = sun.term) => coverAt(x, y, term) >= .5;
+
+/** 欒樹按季換葉，樟樹在樹蕨退去的雪線開始掛雪。座標為世界像素。 */
+const forestSnow = .08;
+export const winterCrown = (key: string, x: number, y: number, term = sun.term) =>
+  (key === 'rain-tree' && term === 'winter') || (key === 'camphor' && coverAt(x / SCALE, y / SCALE, term) > forestSnow)
+    ? key + '-winter' : undefined;
+
 // 積雪的規則在 engine，天氣和畫面問同一份。
 export { lowestSnow, snowCover };
 
 export function groundCover(r:Realm, x:number, y:number,term?:Term,lying=0) {
-  const mix = r.biomes(x,y);
+  const mix = terrainTones(r,x,y);
   const z = habitatElevation(x,y);
   const snow = snowCover(x,y,z,term,lying);
   if (snow < mix[0]!) mix[5]! += mix[0]! - snow;
@@ -61,7 +74,7 @@ export function groundCover(r:Realm, x:number, y:number,term?:Term,lying=0) {
 export function canopy(stand:ReturnType<typeof vegetationAt>, z:number, roll:number, mix:number, snow=0) {
   const pick=stand.trees[Math.floor(roll*stand.trees.length)]!;
   // 雪線底下已經有一點雪的地方，不站樹蕨
-  const base=pick==='fern-tree' && snow>.08 ? 'cypress' : pick;
+  const base=pick==='fern-tree' && snow>forestSnow ? 'cypress' : pick;
   const level=z+(mix-.5)*340;
   if(stand===vegetation.grove || stand===vegetation.meadow) {
     if(level<620 && roll<.29)return 'banyan';

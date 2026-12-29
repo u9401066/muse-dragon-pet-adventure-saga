@@ -34,6 +34,7 @@ for (const part of parts) {
 }
 
 export const towerLit=(done:readonly string[])=>done.includes('m6-first-hello');
+export const pearDoorOpen=(done:readonly string[])=>done.includes('ch-g7-two-say-the-same');
 export function streetDetail(o:ZoneObject,done:readonly string[]){
   if(o.kind!=='clue')return;
   if(o.id==='great-lamp')return towerLit(done)?'town-qc-great-lit':'town-qc-great-dark';

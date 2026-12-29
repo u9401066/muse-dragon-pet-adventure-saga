@@ -1,5 +1,5 @@
 import { fieldAt } from './exploration.ts';
-import { lowestSnow } from './vegetation.ts';
+import { lowestSnow, winterCrown } from './vegetation.ts';
 import { seasonalCrown } from './rain-tree.ts';
 import { sedimentTile } from './substrate.ts';
 import { habitatElevation } from '../../engine/landform/ecology.ts';
@@ -37,7 +37,7 @@ import { roadFile } from '../road/art.ts';
 import { loadImage } from './figures.ts';
 import { type Ground, TILE, type Art, type Growth } from './land.ts';
 import { loadSheet, mount } from './sheet.ts';
-import { hangPicture, idOf, nursery, wayside, type Fixture, type Mark, type Stock, type Survey, type Tale } from './survey.ts';
+import { fixturePicture, hangPicture, idOf, nursery, wayside, type Fixture, type Mark, type Stock, type Survey, type Tale } from './survey.ts';
 import { animalArt, watchAnimal } from './fauna.ts';
 import { district, LandImages } from './district.ts';
 import { footShade } from './walker.ts';
@@ -60,7 +60,7 @@ export function cityGate(home: boolean) {
 }
 
 /** 地面、樹石與橋的原圖，隨大區增減。只畫進地面的用一般載法；會當立牌的在背景解好，搬進顯示卡那一刻才不必等 */
-export const landArt = new LandImages(k=>/^(ground|range)-|^(otter|footbridge|stone-bridge)$/.test(k) ? loadImage(roadFile(k)) : loadSheet(roadFile(k), CAST));
+export const landArt = new LandImages(k=>/^(ground|range|span|drain|fork080)-|^(otter|footbridge|stone-bridge)$/.test(k) ? loadImage(roadFile(k)) : loadSheet(roadFile(k), CAST));
 
 /** 名字的上緣：地標寫在屋頂上方，路口故事寫在圖的下緣 */
 const nameTop = (f: Fixture, img: Phaser.GameObjects.Image): number => f.y + (f.gate || f.key==='relief-knights' ? -img.displayHeight - 32 : 4);
@@ -213,14 +213,15 @@ export class Country {
     const shades:Image[] = [];
     const used = new Set<string>(), release:(()=>void)[]=[];
     const missing = new Set<string>();
-    const texture = (sprite:string) => {
-      const season=sprite==="rain-tree" && sun.term && sun.term!=="first" ? sun.term : undefined;
-      if(season==='winter' && !this.art['rain-tree-winter']) {
-        missing.add('rain-tree-winter');
-        landArt.winterTree();
+    const texture = (sprite: string, x: number, y: number) => {
+      const season = sprite === 'rain-tree' && sun.term && sun.term !== 'first' ? sun.term : undefined;
+      const crown = winterCrown(sprite, x, y);
+      if (crown && !this.art[crown]) {
+        missing.add(crown);
+        void landArt.winterTree(crown);
       }
-      const winter=season==='winter' && this.art['rain-tree-winter'];
-      const id = `land-${sprite}`+(season && (season!=="winter" || winter)?"-"+season:"");
+      const winter = crown && this.art[crown];
+      const id = 'land-' + (winter ? crown : season && season !== 'winter' ? sprite + '-' + season : sprite);
       // 以一片林地為單位借圖。同種樹只記一次，跨磚共用直到最後一塊退場。
       if (!used.has(id)) {
         if (!scene.textures.exists(id)) {
@@ -240,7 +241,7 @@ export class Country {
       const url = animalArt[g.key], y = g.y - this.relief.lift(g.x,g.y);
       if (url) {
         // 鳥落在站石上。共用既有岸石圖與分區回收，缺圖時鳥仍能站在乾岸。
-        const perch=(g.key==='dipper'||g.key==='kingfisher') && texture('rock-a');
+        const perch=(g.key==='dipper'||g.key==='kingfisher') && texture('rock-a', g.x, g.y);
         if (perch) shades.push(scene.add.image(g.x,y,perch).setOrigin(.5,.97).setDisplaySize(29,12).setDepth(g.y-.2));
         const feet=perch?y-8:y;
         const animal = scene.add.image(g.x,feet,'__WHITE').setDepth(g.y).setVisible(false);
@@ -258,7 +259,7 @@ export class Country {
         this.animals.set(animal,watchAnimal(animal,shade,g,this.still,()=>this.inhabit(animal,g,url),highlight));
         return animal;
       }
-      const id = texture(g.key);
+      const id = texture(g.key, g.x, g.y);
       if (!id) return;
       const tree = scene.add.image(g.x, y, id).setOrigin(0.5, 0.97).setDepth(g.y).setFlipX(g.flip).setDisplaySize(g.w, g.h);
       if (lowPlant(g.key)) return tree.setDepth(-6);
@@ -297,6 +298,11 @@ export class Country {
       this.term=sun.term;
       this.draft.keep([]);
       this.plan.resetPlants();
+      // 只撤下確實要換圖的地標，沿用下方的視野與貼圖借還。
+      for (const [f, item] of this.built) if (item.img.texture.key !== idOf(f)) {
+        item.parts.forEach(p => p.destroy());
+        this.built.delete(f);
+      }
       // 舊樹保留到新圖就緒，沿用每幀的林地預算。
       const mountain=(key:string)=>{
         const [i,j]=key.split('/').map(Number) as [number,number];
@@ -397,7 +403,7 @@ export class Country {
     if (release) court.parts.at(-1)!.once('destroy',release);
   }
   private async raise(f: Fixture): Promise<void> {
-    const { scene } = this, id = idOf(f);
+    const { scene } = this, { id, url, source } = fixturePicture(f);
     this.pending.add(f);
     const loading = !scene.textures.exists(id);
     let warm = false;
@@ -406,11 +412,12 @@ export class Country {
         const gate = id === 'relief-castle' ? outside : undefined;
         if (gate) outside = undefined;
         // 先備好的，或是和樹石共用同一張原圖的，馬上就能擺
-        const kept = this.stock.art.get(id) ?? gate?.image ?? this.art[f.key];
+        if (source && source !== f.key) await landArt.winterTree(source);
+        const kept = this.stock.art.get(id) ?? gate?.image ?? (source ? this.art[source] : undefined);
         warm = !!kept;
         // 在背景解好再搬。以前搬的那一刻才在主執行緒解，城門一張就要停好幾格
-        const img = kept ?? ((gate && await gate.pending) || await loadSheet(f.url, CAST));
-        if (this.gone || !this.wanted.has(f)) return;
+        const img = kept ?? ((gate && await gate.pending) || await loadSheet(url, CAST));
+        if (this.gone || !this.wanted.has(f) || id !== idOf(f)) return;
         if (!scene.textures.exists(id)) {
           hangPicture(scene.textures, f, img);
           this.own(id, true);
@@ -449,7 +456,7 @@ export class Country {
       this.write(f, item);
       this.built.set(f, item);
       if (f.key === 'relief-castle') void this.terraceFor(f,item).catch(e=>console.warn('外城沿用原景',e));
-    } catch (e) { console.warn('地標稍後再畫', f.key, e); } finally { if (this.built.has(f) || !this.wanted.has(f)) this.pending.delete(f); else setTimeout(() => this.pending.delete(f), 5000); }
+    } catch (e) { console.warn('地標稍後再畫', f.key, e); } finally { if (this.built.has(f) || !this.wanted.has(f) || id !== idOf(f)) this.pending.delete(f); else setTimeout(() => this.pending.delete(f), 5000); }
   }
   /** 站到樹或屋子後面，輪廓也要看得見的，除了隊伍還有誰 */
   watch = (body: Phaser.GameObjects.Image, reach: number): (() => void) => this.sight.watch(body, reach);

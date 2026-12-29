@@ -1,3 +1,4 @@
+import { rooms } from './rooms.ts';
 import type Phaser from 'phaser';
 import type { Zone } from '../../../src/content/schema.ts';
 import type { Lights } from '../../../src/ui/world/air.ts';
@@ -14,6 +15,7 @@ const known = new Map(zoneSheets([]).map(key => [SHEETS[key]!.url, key]));
 /** 僅沿用各區一定會留著的共用貼圖，不能借用下一幀就要卸下的前一區圖。裝飾另讀，轉場後不保留，不加入鎮上的互動清單。 */
 export function dressRoom(scene: Phaser.Scene, props: Props, map: Zone, room: string, lights: Lights, cover: (img: Image) => void) {
   const items = furnishings(map, room);
+  const heel = rooms[map.id+'/'+room]?.heel ?? 0;
   const { textures } = scene;
   const made = new Set<string>();
   let live = true;
@@ -30,7 +32,9 @@ export function dressRoom(scene: Phaser.Scene, props: Props, map: Zone, room: st
     const spare = solid ? props.look(w > 48 ? 'sacks' : 'barrel') : undefined;
     let img: Image | undefined;
     function put(source: string, origin: number) {
-      img ??= scene.add.image(x, y, source).setDepth(solid ? y - 3 : -7);
+      img ??= scene.add.image(x, y, source).setDepth(solid || layer === 'attached' ? y - 3 : -7);
+      if (solid) img.setRotation(heel);
+      if (id === 'cargo') img.setFlipX(true);
       img.setTexture(source).setOrigin(.5, origin);
       img.setScale(w / img.width);
     }

@@ -3,7 +3,8 @@ import '../../../src/ui/packs-all.ts';
 import {World} from '../../../src/ui/world/index.ts';
 import {activeTraces,leaveTraces} from '../../../src/engine/trace.ts';
 import {spritesOf} from '../../../src/ui/sprites.ts';
-import {foes,traceFiles} from '../../../src/ui/content.ts';
+import {dress} from '../../../src/engine/quest.ts';
+import {foes,traceFiles,quests} from '../../../src/ui/content.ts';
 import {bodyOf} from '../../../src/ui/world/props.ts';
 import {gateOf} from '../../../src/ui/flow.ts';
 import {objectsOf} from '../../../src/engine/map.ts';
@@ -11,12 +12,14 @@ import {sceneryKeys} from '../../../assets/map/millstone/scenery.ts';
 const world=await World.boot(document.querySelector('.stage'));
 window.zones=zones.map(z=>[z.id,z.rooms?.map(r=>r.id)]);
 window.world=world;
-window.show=async (id,room,at=null,restored=false,finished=null)=>{
+window.show=async (id,room,at=null,restored=false,finished=null,endings={})=>{
  const base=present(zones.find(a=>a.id===id),restored);
  const completed=finished??(restored&&id==='tide-tower'?['m6-first-hello']:[]);
  const file=traceFiles.find(t=>t.zone===id);
- const story=Object.fromEntries(completed.map(q=>[q,{beat:1,at:null,ending:'end',turns:[]}]));
- const z=finished&&file?leaveTraces(base,activeTraces(file,{story,flags:{}},0)):base;
+ const story=Object.fromEntries(completed.map(q=>[q,{beat:1,at:null,ending:endings[q]??'end',turns:[]}]));
+ const progress={story,flags:[],seen:{},wrongBook:[]};
+ const town=finished?dress(base,quests.filter(q=>completed.includes(q.questId)),progress):base;
+ const z=finished&&file?leaveTraces(town,activeTraces(file,progress,0)):town;
  await world.prepare(finished?spritesOf(base):[...sceneryKeys(id),...(z.ground?['ground-'+z.ground]:[]),...objectsOf(z).map(o=>bodyOf(o))],z);
  world.zone({zone:z,completed,foes,childGrade:4,restored,still:true,alone:false,unmet:false,gate:gateOf(base),dpr:1,calmed:[],opened:[],at,big:1,room,quiet:true});
 }

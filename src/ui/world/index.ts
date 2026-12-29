@@ -24,7 +24,7 @@ import { KingdomScene, type KingdomInit } from './KingdomScene.ts';
 import { attire, emit } from './link.ts';
 import { REHEARSAL, Rehearsal, strikeRehearsal } from './rehearsal.ts';
 import { skyPack } from './skies.ts';
-import { partySheets, SHEETS, suitSheets, zoneSheets } from './props.ts';
+import { partySheets, SHEETS, suitSheets, townSheets } from './props.ts';
 import { ZoneScene, type ZoneInit } from './ZoneScene.ts';
 
 type Rest<T> = Omit<T, 'dpr' | 'still'>;
@@ -150,7 +150,7 @@ export class World {
   private async sheets(keys: readonly string[], local = false): Promise<void> {
     const { textures } = this.game;
     await Promise.all(keys.filter((k) => !textures.exists(k)).map(async (key) => {
-      const { url } = SHEETS[key]!, queue = local && casters.has(key) ? this.shadows : this.images;
+      const { url } = SHEETS[key]!, queue = local && casters.has(key.split('~')[0]!) ? this.shadows : this.images;
       if (key.startsWith('npc-')) this.drawn.set(url, true); else if (DRAWN.test(key)) this.drawn.set(url, false);
       const line = FIGURES[key], img = await queue.get(url).catch(() => (line ? loadImage(dataUri(line)).catch(() => null) : null));
       if (!img || textures.exists(key)) return;
@@ -162,7 +162,7 @@ export class World {
   }
   /** 開場還在播：先把一個地區的圖檔抓到瀏覽器裡，不解圖也不畫，免得開場一頓一頓。走進去時（prepare）再畫。go 說不行就停 */
   async fetchTown(sprites: readonly string[], ground: string | undefined, go: () => boolean): Promise<void> {
-    const urls = [...new Set([...partySheets(), ...zoneSheets(ground ? [...sprites, `ground-${ground}`] : sprites)].map((k) => SHEETS[k]!.url))];
+    const urls = [...new Set([...partySheets(), ...townSheets(sprites, ground)].map((k) => SHEETS[k]!.url))];
     const lane = async () => { for (let url = urls.shift(); url && go(); url = urls.shift()) await keepFile(url).catch(() => undefined); };
     await Promise.all([lane(), lane(), lane(), lane()]);
   }
@@ -174,10 +174,12 @@ export class World {
    * live：這一趟還算不算數（crossing.ts）。
    */
   async prepare(sprites: readonly string[], zone?: ZoneInit['zone'], now: { map?: ZoneInit['zone']; calmed?: readonly string[] } = {}, live: Live = () => true): Promise<void> {
-    const map = now.map ?? zone;
+    const next = now.map ?? zone;
+    // 原地重進仍沿用腳下的地面，不能預載另一季的屋頂又收掉現用圖。
+    const map = next && this.place === 'zone' ? this.zoneScene.settled(next) : next;
     this.stir();
     // 故事說積了雪，雪地的圖也要備
-    const keys = sprites.length ? zoneSheets(map?.ground ? [...sprites, `ground-${map.ground}`] : sprites) : [];
+    const keys = sprites.length ? townSheets(sprites, map?.ground) : [];
     const lost = [...(zone?.objects ?? []).flatMap((o) => o.foe ?? []), ...sprites.flatMap((s) => /^(.+)-(?:blank|restored)$/.exec(s)?.[1] ?? [])];
     const list = [...keys, ...lost.flatMap((id) => [`${id}-blank`, `${id}-restored`])];
     if (zone) this.lists.set(zone.id, list);

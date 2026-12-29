@@ -2,6 +2,8 @@
 import { canWarm, mayFetch } from '../../assets/runtime/media.ts';
 import { prepareMist } from '../../assets/map/atlas/Mist.ts';
 import { sun } from '../../assets/map/daylight/sun.ts';
+import { safePosition } from '../engine/map.ts';
+import { departure } from '../engine/quest.ts';
 import { SCALE } from '../engine/realm.ts';
 import { tended } from '../save/actions.ts';
 import { defaultSave, type SaveData } from '../save/types.ts';
@@ -26,6 +28,14 @@ type Desk = { shelf: Shelf; notice: Notice; walk: Walk; trip: Travel; resume: St
 /** 第幾次停在封面。翻開書就換一號，封面閒著時的備料看到換了就停手，不跟翻書搶網路，也不動地圖正在用的圖 */
 let visit = 0;
 
+/** 第一筆自動存檔可能比回報座標早。下載前就定好落腳點，免得先載野外、進去又缺城內圖。
+ * 正常城內座標照留，舊版已在外地走主線的書不會被送回來。 */
+export function openingSave(data: SaveData): SaveData {
+  if (data.player.mapPos?.zone === homeZone.id || !departure(homeZone, data.progress, zones).locked) return data;
+  const mapPos = { zone: homeZone.id, at: safePosition(homeZone) };
+  return { ...data, player: { ...data.player, mapPos } };
+}
+
 export function coverOf({ shelf, notice, walk, trip, resume, show }: Desk) {
   const { act } = shelf, { at } = walk;
   const open = (slot: number, book: SaveData, fresh: boolean, foot?: ReturnType<typeof standing>) => {
@@ -44,30 +54,34 @@ export function coverOf({ shelf, notice, walk, trip, resume, show }: Desk) {
     if (fresh) act({ type: 'time', mode: data.settings.time }); else notice.cheer(act({ type: 'tick' }).gains);
     sun.open(data.settings.reducedMotion,shelf.book?.current?.save.daily.date ?? data.daily.date);
     if (sound.chosen !== null && sound.chosen !== data.settings.sound) act({ type: 'sound', on: sound.chosen });
-    if (pos && stay) trip.goZone(stay, pos.at);
-    else if (fresh) { trip.goZone(homeZone); show(resume(homeZone.story)); }
+    if (fresh) { trip.goZone(homeZone); show(resume(homeZone.story)); }
+    else if (pos && stay) trip.goZone(stay, pos.at);
     else trip.goKingdom();
     const now = new Date();
     if (!fresh && recapDue(data, now)) { const hello = helloFrom(data, now); show({ kind: 'recap', ...(hello && { hello }) }); }
   };
-  const openBook = (slot: number, data: SaveData, fresh = false) => { let foot: ReturnType<typeof standing> | undefined; return trip.cross(`第 ${slot} 本`, async (live) => {
-    visit++;
-    void wholeFonts();
-    await Promise.all([openInside(), needPacks([...(fresh ? zonePacks(homeZone.id) : []), ...savePacks(data)])]);
-    const z = fresh ? homeZone : zones.find((e) => e.id === data.player.mapPos?.zone);
-    if (!live()) return;
-    // 剛才翻開別本又不去了，季節可能還是那一本的
-    sun.term = undefined;
-    if (z) await walk.world!.prepare(trip.spritesOf(z), z, lookOf(z, data.progress), live);
-    else {
-      // 和進場一樣先退霧、開路、找可走的岸，備的地磚才對得上。舊長路存檔可能離實際落腳點很遠。
-      const pos = data.player.mapPos, at = pos?.zone === 'kingdom' ? pos.at : placeOf(pos) ?? START;
-      foot = standing(data, at);
-      await trip.fetchLand(live, foot.at, data);
-    }
-    // 先等字型，免得孩子看著地圖上的字換樣子；別的都到了還沒有來，就先用手機的字型進去，到了再重畫（world/lettering.ts）
-    await fontsReady();
-  }, () => open(slot, data, fresh, foot)); };
+  const openBook = (slot: number, book: SaveData, fresh = false) => {
+    const data = openingSave(book);
+    let foot: ReturnType<typeof standing> | undefined;
+    return trip.cross(`第 ${slot} 本`, async (live) => {
+      visit++;
+      void wholeFonts();
+      await Promise.all([openInside(), needPacks([...(fresh ? zonePacks(homeZone.id) : []), ...savePacks(data)])]);
+      const z = fresh ? homeZone : zones.find((e) => e.id === data.player.mapPos?.zone);
+      if (!live()) return;
+      // 剛才翻開別本又不去了，季節可能還是那一本的
+      sun.term = undefined;
+      if (z) await walk.world!.prepare(trip.spritesOf(z), z, lookOf(z, data.progress), live);
+      else {
+        // 和進場一樣先退霧、開路、找可走的岸，備的地磚才對得上。舊長路存檔可能離實際落腳點很遠。
+        const pos = data.player.mapPos, at = pos?.zone === 'kingdom' ? pos.at : placeOf(pos) ?? START;
+        foot = standing(data, at);
+        await trip.fetchLand(live, foot.at, data);
+      }
+      // 先等字型，免得孩子看著地圖上的字換樣子；別的都到了還沒有來，就先用手機的字型進去，到了再重畫（world/lettering.ts）
+      await fontsReady();
+    }, () => open(slot, data, fresh, foot));
+  };
   return {
     openBook,
     /**
@@ -89,6 +103,7 @@ export function coverOf({ shelf, notice, walk, trip, resume, show }: Desk) {
         if (mayFetch()) await openInside();
         if (mayFetch()) await walk.world?.party();
         if (!last) return;
+        last = openingSave(last);
         for (const id of savePacks(last)) { if (!idle() || !canWarm()) return; await needPacks([id]); }
         const pos = last.player.mapPos;
         if (pos?.zone === 'kingdom' && idle() && canWarm()) { landArt.enter(realm(), pos.at); await prepareMist(kingdom.size, SCALE); }

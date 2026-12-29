@@ -150,3 +150,23 @@ test('長明城每段的城門、旅伴、主線與帶路一致，重讀不會�
   expect(departure(home,p)).toMatchObject({locked:false,alone:false});
   expect(departure(zones.find(z=>!z.home)!,defaultSave().progress)).toMatchObject({locked:false,alone:false});
 });
+
+test('城區入口沿用城門條件，舊版已在石磨鎮走主線的孩子可回城重讀再出門', () => {
+  const home = zones.find(z=>z.home)!, market = zones.find(z=>z.ward===home.id)!;
+  const p = defaultSave().progress;
+  p.story[home.story] = { beat: 4, at: 'd01', ending: null, turns: [] };
+  expect(departure(market, p, zones)).toMatchObject({ alone:false, locked:true, next:{object:'father'} });
+  p.story[home.story]!.ending='first-page';
+  expect(departure(market,p,zones).locked).toBeFalse();
+  p.story[home.story]!.ending=null;
+  p.story[zones.find(z=>z.id==='millstone')!.story] = { beat: 1, at: null, ending: null, turns: [] };
+  expect(departure(home,p,zones).locked).toBeFalse();
+});
+
+test('最早一版的書以孵化主線和開放地區一起確認，龍等級或單一委託都不能放行', () => {
+  const home = zones.find(z=>z.home)!, p = defaultSave().progress;
+  p.questsDone.push('main-01-hatch');
+  expect(departure(home,p,zones).locked).toBeTrue();
+  p.mapUnlocked.push('text-forest');
+  expect(departure(home,p,zones)).toMatchObject({ alone:false, locked:false });
+});
