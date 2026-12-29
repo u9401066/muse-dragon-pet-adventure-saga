@@ -10,8 +10,9 @@ import { files as traces } from '../src/content/traces/index.ts';
 import millstone from '../src/content/maps/millstone.json';
 import everlight from '../src/content/maps/everlight.json';
 import { questSchema, storyChapterSchema, traceFileSchema, zoneSchema } from '../src/content/schema.ts';
+import { crowns } from '../assets/map/town048/crowns.ts';
 import { objectsOf } from '../src/engine/map.ts';
-import { PEOPLE, faceOf, avatarOf, portraitOf } from '../src/ui/art.ts';
+import { actorCode, faceArt, PEOPLE, faceOf, avatarOf, portraitOf } from '../src/ui/art.ts';
 import { Bubble } from '../src/ui/StoryPanel.tsx';
 import { Novel } from '../src/ui/Novel.tsx';
 import { bodyOf, isDrawn, SHEETS, zoneSheets } from '../src/ui/world/props.ts';
@@ -131,16 +132,26 @@ test('露露讀到六年級以後換成大一點的樣子；載入圖時不需�
   expect(list).not.toContain('view(');
   const z = zones.find((x) => x.id === 'everlight')!, s = defaultSave('試', 3, new Date());
   const lulu = () => objectsOf(viewOf(z, s.progress)).filter((o) => o.name === '露露').map(bodyOf);
+  const chat = () => {
+    const lulu = objectsOf(viewOf(z, s.progress)).find(o => o.id === 'lulu')!;
+    return renderToStaticMarkup(createElement(Bubble, { who:lulu.name, face:actorCode(lulu), text:'回來啦。', onNext:() => {} }));
+  };
   expect(lulu()).toEqual(['npc-lulu']);
+  expect(chat()).toContain('lulu-neutral.webp');
   s.progress.flags.push(volumeFlag(6));
   expect(lulu()).toEqual(['npc-lulu-grown']);
+  expect(chat()).toContain('lulu-grown-neutral.webp');
+  expect(actorCode({ name: '北坡的老樹人', sprite: 'old-treant-blank' })).toBe('old-treant-blank');
+  expect(actorCode({ name: '不認識的孩子', sprite: 'girl' })).toBe('');
+  expect(faceArt('').src).toBeUndefined();
 });
 
-import { actorRegressions, checkActors } from '../scripts/check-actors.ts';
+import { actorEntries, actorRegressions, checkActors } from '../scripts/check-actors.ts';
 
 test('從每次出場反查頭像與地圖。沿路故事不可退成首字，葛倫和葛蘭不共用臉', () => {
   const report = checkActors();
   expect(actorRegressions(report)).toEqual([]);
+  expect(actorRegressions({...report, mapPending:'鎮上\t戶外\t地圖\tnewcomer\tnew\n'})).toHaveLength(1);
   const road = report.uses.filter(u=>/^[ws][3-7]-/.test(u.source));
   expect(road.length).toBeGreaterThan(0);
   expect(road.filter(u=>!u.face)).toEqual([]);
@@ -148,5 +159,37 @@ test('從每次出場反查頭像與地圖。沿路故事不可退成首字，�
   expect(new Set(glen.map(u=>u.face))).toEqual(new Set(['neutral','determined','surprised','sad'].map(e=>'glen-'+e+'.webp')));
   expect(glen.every(u=>u.state==='指定表情')).toBeTrue();
   expect(report.spots.some(s=>s.room)).toBeTrue();
-  expect(report.spots.some(s=>s.path.length)).toBeTrue();
+  const walkers = report.spots.filter(s=>s.path.length);
+  expect(walkers.length).toBeGreaterThanOrEqual(42);
+  expect(walkers.every(s=>s.motion.kind === '巡路' && s.motion.frames > 0 && s.motion.nightSpeed < s.motion.speed && s.scale && s.scale > 0)).toBeTrue();
+  expect(report.spots.find(s=>s.id==='father')?.motion).toMatchObject({kind:'動作',action:'npc-william-light'});
+  const aliases = actorEntries(report, '喝茶的人');
+  expect(aliases.some(a=>a.name==='等路的人')).toBeTrue();
+  expect(aliases.every(a=>a.code==='waiting-man')).toBeTrue();
+  expect(report.spots.find(s=>s.id==='las')).toMatchObject({code:'las',face:'las.webp'});
+  // 開啟路上認識的人會同時畫出衡塔排隊的四人，確保從立牌、閒聊和實際發言都能找到同一張臉。
+  for (const code of ['peg','queue-man','queue-girl','queue-cook']) {
+    const resident = report.spots.find(s=>s.zone==='scale-tower' && s.code===code)!;
+    const lines = report.uses.filter(u=>u.code===code);
+    expect(resident.face).toMatch(new RegExp('^'+code+'[-.]'));
+    expect(lines.length).toBeGreaterThan(0);
+    expect(lines.every(u=>u.face===resident.face || u.face.startsWith(code+'-'))).toBeTrue();
+  }
+  expect(report.spots.some(s=>s.shared)).toBeTrue();
+  expect(crowns['npc-lulu-grown']!).toBeGreaterThan(crowns['npc-lulu']!);
+  expect(report.spots.filter(s=>s.sprite.startsWith('npc-') && !(s.rise && s.rise>0))).toEqual([]);
+});
+
+test('船廚、紙坊學徒和旅人各用自己的圖，改稱呼後不換臉', () => {
+  const codes = ['las', 'waiting-man', 'paper-boy', 'cook', 'edd', 'cabin-boy', 'big-apprentice', 'nico', 'euan', 'mill-master',
+    'hemm', 'old-sailor', 'boot-soldier', 'joanna', 'opal', 'jacob', 'old-penman', 'pia', 'gowen', 'hather'];
+  const names = Object.entries(PEOPLE).filter(([, id]) => codes.includes(id));
+  expect(new Set(names.map(([, id]) => id)).size).toBe(codes.length);
+  for (const [name, id] of names) {
+    const speaker = faceOf('visitor', { visitor: name });
+    const line = renderToStaticMarkup(createElement(Bubble, { who: name, face: speaker, text: '你好。', onNext: () => {} }));
+    expect(line, name).toContain('/avatars/' + id + '.webp');
+  }
+  expect(PEOPLE['喝茶的人']).toBe('waiting-man');
+  expect(PEOPLE['等路的人']).toBe('waiting-man');
 });

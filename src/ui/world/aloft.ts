@@ -31,3 +31,21 @@ export function perch(name: Patch, marks: readonly Patch[], under: readonly Patc
   const own = under.length ? aloft(name, under) : 0, lift = marks.length ? aloft(name, [...marks, ...under]) : own;
   return lift - own > NEAR ? { lift: own, alpha: 0 } : { lift, alpha: fading(own) };
 }
+
+/** 城鎮名牌優先置中。火漆印或問號佔住頭頂時可略偏向左右，仍要貼近本人。
+ * 放不下就沿用下方的互動按鈕，不將名字搬到另一人頭上。 */
+export function labelSpot(x:number, head:number, w:number, h:number, view:Patch, taken:readonly Patch[]):Patch|null {
+  const cx = tagCenter(x,w,view.left,view.right-view.left);
+  if (cx === null || head < view.top+h || head > view.bottom) return null;
+  const gap = 3;
+  const offsets = [cx, x+w/2+23, x-w/2-23];
+  for (const center of offsets) {
+    const left=center-w/2, right=left+w;
+    if (left < view.left+6 || right > view.right-6 || Math.abs(center-x)>60) continue;
+    const box={left,right,top:head-h,bottom:head};
+    const lift=aloft(box,taken,gap);
+    if (lift > 18 || box.top-lift < view.top+gap) continue;
+    return {...box,top:box.top-lift,bottom:box.bottom-lift};
+  }
+  return null;
+}

@@ -18,6 +18,8 @@ const gestures: Readonly<Record<string, Gesture | undefined>> = {
   'reed-maker': { base: 'npc-jarro', idle: 'npc-jarro', action: 'npc-jarro-play', pauseNear: true, rhythm: [7200, 5100] },
 };
 
+export const gestureOf = (id: string) => gestures[id];
+
 /** 特殊姿態只畫一張。腳底仍須對準，三向檢查只套用於平時的立牌。 */
 export const gestureImages = new Set(Object.values(gestures).flatMap(g => g ? [g.idle, g.action].filter(key => key !== g.base) : []));
 
@@ -32,7 +34,7 @@ export function includeGestures(here: Set<string>): void {
 
 /** 使用場景時間，不另開計時器。減少動態時只留最容易辨認的姿態。 */
 export function gestureFrame(id: string, near: boolean, time: number, still: boolean, completed?: readonly string[]): string | undefined {
-  const g = gestures[id];
+  const g = gestureOf(id);
   if (!g || (id === 'pw-simon' && completed?.includes('q5-purple-words'))) return undefined;
   if (still) return id === 'salt-milo' ? g.idle : g.action;
   if (!g.rhythm) return near ? g.action : g.idle;

@@ -12,7 +12,8 @@ import { crestOf } from '../engine/crest.ts';
 import { habitOf } from '../engine/paths.ts';
 import { callOf, petName } from '../engine/names.ts';
 import type { SaveData } from '../save/types.ts';
-import { PEOPLE, portraitOf } from './art.ts';
+import { older } from './aims.ts';
+import { actorCode, portraitOf } from './art.ts';
 import { NameLine } from './Coda.tsx';
 import { DeskContext } from './desk.ts';
 import { DragonFigure } from './DragonFigure.tsx';
@@ -37,7 +38,7 @@ function Rename({ had }: { /** 現在的名字；還沒取是空字串 */ had: s
 export function Companions({ save, alone }: { save: SaveData; alone: boolean }) {
   const { progress, dragon, sylvie } = save, p = perksOf(save.equipment, (id) => forged(itemById(id), progress.tempered), progress.lifted, sets, sylvie), s = statsOf(save, p);
   const powers = ([['劍技', p.slash, percent], ['龍息', p.breath, percent], ['受到的傷害', p.guard, (n: number) => percent(-n)], ['作答時間', p.time, percent], ['走路速度', p.pace, percent], ['探路範圍', p.sight, percent], ['額外星莓', p.berry, String], ['開場星星', p.stars, String], ['每場可劃掉選項', p.hint, (n: number) => `${n} 次`]] as const).filter(([, n]) => n !== 0);
-  const met = zones.filter((z) => (z.ward ? visited(z, progress) : progress.story[z.story])).map((z) => ({ z, who: [...new Set(objectsOf(z).filter((o) => o.kind === 'npc' && o.name !== '希爾薇').map((o) => o.name))] })).filter((m) => m.who.length > 0);
+  const met = zones.filter((z) => (z.ward ? visited(z, progress) : progress.story[z.story])).map((z) => ({ z, who: [...new Map(objectsOf(older(z, progress)).filter((o) => o.kind === 'npc' && o.name !== '希爾薇').map((o) => [o.name, actorCode(o)] as const))] })).filter((m) => m.who.length > 0);
   const crest = crestOf(save), habit = habitOf(habits, progress), arts = skillsOf(save, 'dragon').map((x) => x.id);
   const card = (code: string, name: string, lines: ReactNode, face?: ReactNode) => { const art = portraitOf(code); return <article className="mate">{face || (art && <img src={art} alt="" />)}<div><p><b>{name}</b></p>{lines}</div></article>; };
   return <>
@@ -59,7 +60,7 @@ export function Companions({ save, alone }: { save: SaveData; alone: boolean }) 
     {!alone && <h3>裝備和技能帶來的力量</h3>}
     {alone ? null : powers.length === 0 ? <p className="soft">還沒有穿戴裝備。打開行囊，就能替{her()}和小龍換上。</p> : <ul className="powers">{powers.map(([name, n, show]) => <li key={name}><span>{name}</span><b>{(show as (n: number) => string)(n)}</b></li>)}</ul>}
     {met.length > 0 && <h3>路上認識的人</h3>}
-    {met.map(({ z, who }) => <article key={z.id}><p><b>{z.name}</b></p><div className="faces">{who.map(name => <figure key={name}><Face code={PEOPLE[name] ?? ''} name={folkName(name)} /><figcaption>{folkName(name)}</figcaption></figure>)}</div></article>)}
+    {met.map(({ z, who }) => <article key={z.id}><p><b>{z.name}</b></p><div className="faces">{who.map(([name, code]) => <figure key={name}><Face code={code} name={folkName(name)} /><figcaption>{folkName(name)}</figcaption></figure>)}</div></article>)}
   </>;
 }
 

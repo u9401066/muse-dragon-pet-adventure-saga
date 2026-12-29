@@ -1,6 +1,6 @@
 /** 對話有確定的下一句才預備圖片。與遊戲共用圖包，不另存一份圖包或語音。 */
 import type { Script } from '../../src/ui/content.ts';
-import { avatarOf, faceOf, portraitOf, taleArt } from '../../src/ui/art.ts';
+import { faceArt, faceOf, taleArt } from '../../src/ui/art.ts';
 import { canWarm, media } from './media.ts';
 
 type Text = Pick<Script, 'id' | 'cast' | 'nodes'>;
@@ -17,7 +17,7 @@ export function upcoming(story: Text, at: string, until?: string): string[] {
       if (plate) urls.add(plate);
       if (node.type === 'line') {
         const code = faceOf(node.speaker, story.cast);
-        const portrait = portraitOf(code, node.expr) ?? avatarOf(code);
+        const portrait = faceArt(code, node.expr).src;
         if (portrait) urls.add(portrait);
       }
       if (urls.size >= 2) break;

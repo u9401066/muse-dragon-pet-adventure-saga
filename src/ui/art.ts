@@ -1,6 +1,7 @@
 import { sceneFor } from '../../assets/gentle/scenes.ts';
 /** 對話立繪與小說頁插圖。圖放進資料夾後執行 bun run content 就會登記；沒有半身立繪的人物改用專屬小圖 */
-export { avatarOf } from './avatars.ts';
+import { avatarOf } from './avatars.ts';
+export { avatarOf };
 import { PORTRAIT, SCENE } from './art-list.ts';
 import hill from '../../assets/map/height074/optic/hill.webp';
 
@@ -127,11 +128,23 @@ export const portraitOf = (code: string, expr = 'neutral'): string | undefined =
   for (const e of [expr, ...(NEAR[expr] ?? []), 'neutral']) { const art = PORTRAIT[`${code}-${e}`]; if (art) return art; }
   return undefined;
 };
+/** 顯示、預載與出場巡檢都依同一順序找同一個人。離線時仍可退到他自己的小圖。 */
+export function faceArt(code: string, expr = 'neutral') {
+  const portrait = portraitOf(code, expr), avatar = avatarOf(code);
+  return { portrait, avatar, src: portrait ?? avatar };
+}
+
 /** 劇本裡的說話者 → 立繪代號。用通用小人登場的人一定要查名字，免得兩個人共用一張臉 */
 export const faceOf = (speaker: string, cast?: Readonly<Record<string, string | undefined>>): string => { if (/-(blank|restored)$/.test(speaker)) return speaker; /* 失名者用自己戰鬥前後的圖 */ const name = cast?.[speaker]; return name && !GROWN.has(speaker) ? PEOPLE[name] ?? '' : speaker; };
 
 /** 長大以後另外畫一張的人：代號就是圖名，不照名字找從前的樣子 */
 export const GROWN: ReadonlySet<string> = new Set(['lulu-grown', 'lulu-old']);
+
+/** 年齡和失名狀態由場景決定。其餘只查正式姓名，不能拿通用村民立牌當人物代號。 */
+export function actorCode(o: { name: string; sprite: string }): string {
+  const key = o.sprite.split('|', 1)[0]!.replace(/^npc-/, '');
+  return GROWN.has(key) || /-(blank|restored)$/.test(key) ? key : PEOPLE[o.name] ?? '';
+}
 
 /** 劇情插圖：assets/scenes/<章節編號>--<節點>.webp。小說頁、閱讀、旁白與臺詞都能放，沒有圖就只顯示文字 */
 /** 分支結尾共用構圖，將來有單獨插圖時優先使用。 */

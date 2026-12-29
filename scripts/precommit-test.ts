@@ -28,7 +28,7 @@ interface Rule {
 }
 
 const RULES: Rule[] = [
-  { pattern: /^(src\/ui\/world\/(glade|aloft|country|ZoneScene)\.|assets\/map\/sightline\/view|tests\/sightline-map)/, label: '擋住人的樹與名字讓位', tests: ['./tests/sightline-map.smoke.ts'] },
+  { pattern: /^(src\/ui\/world\/(glade|aloft|country|ZoneScene|resident-labels)\.|assets\/map\/sightline\/view|tests\/sightline-map)/, label: '擋住人的樹與名字讓位', tests: ['./tests/sightline-map.smoke.ts'] },
   { pattern: /^(docs\/roads080\/|assets\/map\/(span080|crossings070)\/|src\/ui\/world\/(district|land\.|land-art))/, label: '新路橋涵與路口', tests: ['./assets/map/crossings070/span.smoke.ts','./assets/map/span080/drain/drain.smoke.ts','./assets/map/span080/forks/forks.smoke.ts'] },
   { pattern: /^(src\/ui\/world\/(props|ZoneScene)|assets\/map\/road051\/town-trees)/, label: '城鎮樹木載入', tests: ['./assets/map/road051/town-trees.smoke.ts'] },
   { pattern: /^(assets\/map\/(relief080|route-depth)|src\/ui\/world\/(land\.|range|ridgeline|gorge|country|KingdomScene|riverbed|tarn))/, label: '山谷投影', tests: ['./assets/map/relief080/range.smoke.ts','./assets/map/route-depth/depth.smoke.ts'] },
@@ -98,7 +98,7 @@ const RULES: Rule[] = [
   { pattern: /^(src\/ui\/(FoeBook|StoryPanel)|src\/content\/(story|quests|roads|foes)|tests\/foebook)/, label: '證詞關與圖鑑', tests: ['./tests/foebook.smoke.ts'] },
   { pattern: /^(src\/ui\/(BattlePanel|battle\/)|src\/engine\/duel|tests\/(battle-words|duel-hand|first-tap))/, label: '戰鬥畫面', tests: ['./tests/battle-words.smoke.ts', './tests/first-tap.smoke.ts', './tests/architecture.smoke.ts', './tests/duel.smoke.ts', './tests/duel-hand.smoke.ts', './assets/battle/encounters/grade.smoke.ts'] },
   { pattern: /^(assets\/runtime\/capacity|scripts\/art-packs|src\/ui\/(Lineage|useBattle|world\/index))/, label: '圖包與戰鬥貼圖', tests: ['./assets/runtime/capacity/capacity.smoke.ts', './tests/packs.smoke.ts'] },
-  { pattern: /^(scripts\/(check-actors|actors-pending)|assets\/(portraits|avatars)|src\/ui\/(Face\.|art\.|avatars\.|world\/props)|src\/engine\/retell|src\/ui\/(Novel|Retelling|StoryPanel|Telling|sprites|useTravel)|src\/content\/(story|quests|roads|schema)|scripts\/(stretches|volume)|tests\/(retell|faces))/, label: '連讀頁與往回看', tests: ['./tests/retell.smoke.ts', './tests/faces.smoke.ts'] },
+  { pattern: /^(scripts\/(check-actors|actor-heights|actors-pending)|assets\/map\/town048\/crowns\.ts|assets\/(portraits|avatars)|src\/ui\/(Face\.|art\.|avatars\.|world\/props)|src\/engine\/retell|src\/ui\/(Novel|Retelling|StoryPanel|Telling|sprites|useTravel)|src\/content\/(story|quests|roads|schema)|scripts\/(stretches|volume)|tests\/(retell|faces))/, label: '連讀頁與往回看', tests: ['./tests/retell.smoke.ts', './tests/faces.smoke.ts'] },
   { pattern: /^(src\/engine\/(retell|quest)|src\/content\/(schema|quests\/m7-(beds-and-boats|before-daybreak|open-granary|last-shift))|tests\/relive)/, label: '重演灰渡那一夜', tests: ['./tests/relive.smoke.ts'] },
   // 立盾平常幾顆星、紅牌子時幾顆，寫在這三個檔的句子裡；測試讀檔比對
   { pattern: /^src\/ui\/(first-tips|Campfire|Guide)/, label: '說到立盾的句子', tests: ['./tests/battle-words.smoke.ts'] },
