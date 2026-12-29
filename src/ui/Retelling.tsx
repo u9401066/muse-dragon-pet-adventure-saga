@@ -8,6 +8,7 @@ import { faceOf, taleArt } from './art.ts';
 import { foeById, plateOf, type Script } from './content.ts';
 import { Plate } from './Plate.tsx';
 import { named } from '../engine/names.ts';
+import { nested } from '../engine/quotes.ts';
 import { DeskContext } from './desk.ts';
 import { DragonNow } from './DragonFigure.tsx';
 import { Entry } from './Entry.tsx';
@@ -15,7 +16,7 @@ import { Face } from './Face.tsx';
 import { Lookout } from './LookoutCall.tsx';
 
 // 只改閱讀時顯示的字，孩子取的名字、作答和劇情紀錄都照原樣保留。
-const display = (text: string) => gentle() ? gentleText(text) : text;
+const display = (text: string) => nested(gentle() ? gentleText(text) : text);
 const paras = (text: string) => text.split('\n\n').map((p, i) => <p key={i} className={p.includes('\n') ? 'verse' : undefined}>{p}</p>);
 
 /** 重演往事的標籤：哪些是我們試排的，哪些當年真的發生過 */

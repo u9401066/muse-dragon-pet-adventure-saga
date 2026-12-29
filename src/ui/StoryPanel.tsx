@@ -2,6 +2,7 @@ import { gentleText } from '../../assets/gentle/display.ts';
 import { gentle } from '../../assets/gentle/mode.ts';
 /** 劇情：旁白、對話、殘卷與閱讀題、選擇。逐節點走完一段劇本 */
 import { actNote, actTitle } from './saga.ts';
+import { nested } from '../engine/quotes.ts';
 import { spotOf, type Spot } from '../engine/spot.ts';
 import { steady } from '../engine/steady.ts';
 import { logged, tried } from '../engine/tries.ts';
@@ -53,8 +54,8 @@ export function Bubble({ who, face, text, onNext, below }: { who: string; /** �
   );
 }
 
-/** 有的證詞自己帶了引號，不再包一層 */
-const quoted = (s: string) => (s.startsWith('「') && s.endsWith('」') ? s : `「${s}」`);
+/** 有的證詞自己帶了引號，不再包一層；裡面還有引號的，換成雙引號 */
+const quoted = (s: string) => nested(s.startsWith('「') && s.endsWith('」') ? s : `「${s}」`);
 
 type Term = { word: string; meaning: string };
 
@@ -114,7 +115,7 @@ export function Page({ node, grade = 3, ink, found, art, tale, sea, done, keep, 
       {sea && <div className="aids"><ReadAloud id={sea.key} text={gentleText(node.text)} />{sea.zh && <button type="button" className={beside ? 'quiet small on' : 'quiet small'} aria-pressed={beside} onClick={() => setBeside(!beside)}>中文對照</button>}</div>}
       <Veil ink={ink} text={gentleText(node.text)} art={plate} again={q > 0 || from > 0 || spot !== undefined}><div className="scroll" ref={box} onScroll={note} onLoadCapture={back} onPointerDown={() => { touched.current = true; }} onWheel={() => { touched.current = true; }}>
         {plate}
-        <Prose text={dotted(gentleText(node.text))} terms={(node.glossary ?? []).map(({word,meaning}) => ({word: gentleText(word), meaning: gentleText(meaning)}))} onWord={setWord} zh={zh} en={!!sea} letter={hand === 'letter'} grade={grade} />
+        <Prose text={dotted(nested(gentleText(node.text)))} terms={(node.glossary ?? []).map(({word,meaning}) => ({word: gentleText(word), meaning: gentleText(meaning)}))} onWord={setWord} zh={zh} en={!!sea} letter={hand === 'letter'} grade={grade} />
       </div></Veil>
       {word && <p className="gloss" role="status"><b>{word.word}</b>　{word.meaning}</p>}
       <button type="button" className="go" data-back={esc || undefined} onClick={onDone}>{done}</button>

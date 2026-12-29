@@ -4,6 +4,7 @@ import novelJson from '../../content/novel.json';
 import type { StoryNode } from '../../content/schema.ts';
 import { lay, quoted, words, type Leaf, type Para, type Volume } from '../../engine/novel.ts';
 import { named, petName, UNNAMED } from '../../engine/names.ts';
+import { nested } from '../../engine/quotes.ts';
 import { retell } from '../../engine/retell.ts';
 import { gentle } from '../../../assets/gentle/mode.ts';
 import { gentleName, gentleText } from '../../../assets/gentle/display.ts';
@@ -23,7 +24,7 @@ const BOOK = novelJson as unknown as Volume[];
 const LINES = (['main', 'side'] as const).map((k) => BOOK.flatMap((v) => v[k].flatMap((s) => s.leaves.map((leaf) => ({ leaf, section: s, volume: v.volume, side: k === 'side' })))));
 type Spot = (typeof LINES)[number][number];
 const spotOf = (id: string): Spot | undefined => LINES.flat().find((s) => s.leaf.id === id);
-const show = (text: string) => (gentle() ? gentleText(text) : text);
+const show = (text: string) => nested(gentle() ? gentleText(text) : text);
 const NTH = ['一', '二', '三', '四', '五'];
 const paras = (text: string) => text.split('\n\n').map((p, i) => <p key={i} className={p.includes('\n') ? 'verse' : undefined}>{p}</p>);
 

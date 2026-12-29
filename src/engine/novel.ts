@@ -4,6 +4,7 @@
  */
 import type { StoryNode, Zone } from '../content/schema.ts';
 import type { Told } from './retell.ts';
+import { nested } from './quotes.ts';
 import { turnOf } from './retell.ts';
 
 export interface Script { id: string; nodes: Readonly<Record<string, StoryNode>>; beats: Zone['beats'] }
@@ -73,15 +74,25 @@ export type Para = { id: string } & (
   | { kind: 'diary'; title: string; text: string }
   | { kind: 'mark'; of: 'tried' | 'record' });
 
-const QUESTION = /[^。！？…]*？[」』]?$/;
-/** 選擇題的提示裡，留下敘事的部分，拿掉問孩子要怎麼選的那一句 */
+/** 最後一句從哪裡開始。引號還沒關就不算說完，關引號算在前一句 */
+const lastFrom = (text: string): number => {
+  let deep = 0, from = 0;
+  for (const m of text.matchAll(/[「『]|[。！？…]*[」』]|[。！？…]+/g)) {
+    if (/^[「『]/.test(m[0])) { deep++; continue; }
+    if (/[」』]$/.test(m[0])) deep--;
+    const end = m.index + m[0].length;
+    if (deep <= 0 && end < text.length && /[。！？…][」』]*$/.test(text.slice(0, end))) from = end;
+  }
+  return from;
+};
+/** 選擇題的提示裡，留下敘事的部分，拿掉問孩子要怎麼選的那一句。引號裡的問句是角色說的話，留著 */
 export const lead = (prompt: string): string => {
-  const rest = prompt.trim().replace(QUESTION, '').trim();
+  const text = prompt.trim(), rest = text.endsWith('？') ? text.slice(0, lastFrom(text)).trim() : text;
   if (/^(把|照|依|請|選|找出|將)/.test(rest)) return '';
   return /[。！？…」』]$/.test(rest) ? rest : '';
 };
 /** 台詞放進引號，裡面原有的引號換成雙引號 */
-export const quoted = (text: string): string => /^[（“]/.test(text) && !/[\p{Script=Han}]/u.test(text.replace(/“[^”]*”/g, '')) ? text : `「${text.replace(/「/g, '『').replace(/」/g, '』')}」`;
+export const quoted = (text: string): string => /^[（“]/.test(text) && !/[\p{Script=Han}]/u.test(text.replace(/“[^”]*”/g, '')) ? text : nested(`「${text}」`);
 const spoken = (text: string): boolean => /^[「“]/.test(text) && /[」”]$/.test(text);
 
 /** 把走過的節點排成書上的段落。閱讀題與操作說明不進書裡 */
