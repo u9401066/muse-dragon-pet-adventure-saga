@@ -41,13 +41,13 @@ import { TownPaths } from '../../engine/walls.ts';
 import { figureScale, PER_METER, PERSON_FOOT, SHEET_SCALE } from '../../../assets/map/scale.ts';
 import type { Party } from './walker.ts';
 import { BOARD } from '../../../assets/maps/wayside/board.ts';
-import { roadFile } from '../road/art.ts';
+import { landArt } from './land-images.ts';
 import { loadImage } from './figures.ts';
 import { type Ground, TILE, type Art, type Growth } from './land.ts';
 import { loadSheet, mount } from './sheet.ts';
 import { fixturePicture, hangPicture, idOf, nursery, wayside, type Fixture, type Mark, type Stock, type Survey, type Tale } from './survey.ts';
 import { animalArt, watchAnimal } from './fauna.ts';
-import { district, LandImages } from './district.ts';
+import { district } from './district.ts';
 import { footShade } from './walker.ts';
 import { Glade } from './glade.ts';
 
@@ -67,8 +67,7 @@ export function cityGate(home: boolean) {
   void pending.then(image => { if (image && outside?.pending === pending) outside.image = image; });
 }
 
-/** 地面、樹石與橋的原圖，隨大區增減。只畫進地面的用一般載法；會當立牌的在背景解好，搬進顯示卡那一刻才不必等 */
-export const landArt = new LandImages(k=>lowPlant(k) || /^(ground|range|span|drain|fork080)-|^(otter|footbridge|stone-bridge)$/.test(k) ? loadImage(roadFile(k)) : loadSheet(roadFile(k), CAST));
+export { landArt };
 
 /** 名字的上緣：地標寫在屋頂上方，路口故事寫在圖的下緣 */
 const nameTop = (f: Fixture, img: Phaser.GameObjects.Image): number => f.y + (f.gate || f.key==='relief-knights' ? -img.displayHeight - 32 : 4);

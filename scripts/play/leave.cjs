@@ -7,7 +7,7 @@ const want=process.argv.slice(2).length?process.argv.slice(2):['line','passage',
 const pickOf=type=>{for(const q of quests){const z=zones.find(z=>z.id===q.zone);if(!z||(q.adds??[]).length||(q.needs??[]).some(n=>!n.startsWith('done:')))continue;
  for(const[i,b]of q.beats.entries()){const o=z.objects.find(o=>o.id===b.object&&!o.when&&!o.until&&!o.buried&&o.kind!=='chest');if(!o)continue;
   const seen=new Set(),line=[b.at];while(line.length){const id=line.shift();if(id===b.until||seen.has(id)||!q.nodes[id])continue;seen.add(id);const n=q.nodes[id];if(n.type===type)return{q,z,i,o,id};line.push(...[n.next,...(n.options??[]).map(x=>x.next)].filter(Boolean))}}}};
-(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader']});let bad=0;
+(async()=>{const b=await chromium.launch({executablePath:process.env.CHROMIUM,args:['--use-gl=swiftshader','--enable-unsafe-swiftshader']});let bad=0;
 const run=async type=>{const f=pickOf(type);if(!f)return console.log(type,'沒有合適的例子');const{q,z,i,o,id}=f;
  const d=J(R+'dev-saves/newbie.json');d.player.grade=z.grade;d.progress.flags.push('tip-walk');d.progress.tracked=q.questId;d.dragon.lastTick=d.sync.updatedAt=new Date().toISOString();
  const done=(n,k=0)=>{if(k>40)return;const[,sid,e]=n.split(':');const s=quests.find(x=>x.questId===sid);if(d.progress.story[sid]?.ending)return;for(const m of s?.needs??[])if(m.startsWith('done:'))done(m,k+1);const st=s??J(R+`src/content/story/${sid}.json`);d.progress.story[sid]={beat:0,at:null,ending:e??Object.values(st.nodes).find(x=>x.type==='ending').endingId,turns:[]}};

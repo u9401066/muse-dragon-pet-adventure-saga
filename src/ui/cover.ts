@@ -21,7 +21,7 @@ import type { Story } from './useStory.ts';
 import type { Travel } from './useTravel.ts';
 import type { Walk } from './useWalk.ts';
 import { helloFrom, recapDue } from './welcome.ts';
-import { landArt } from './world/country.ts';
+import { landArt } from './world/land-images.ts';
 
 type Desk = { shelf: Shelf; notice: Notice; walk: Walk; trip: Travel; resume: Story['resume']; show: (o: Overlay | null) => void };
 

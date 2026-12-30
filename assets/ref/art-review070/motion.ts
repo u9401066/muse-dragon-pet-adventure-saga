@@ -8,7 +8,8 @@ const digest=(a:unknown)=>createHash('sha256').update(JSON.stringify(a)).digest(
 const code=(path:string)=>existsSync(path)?readFileSync(path,'utf8'):null;
 export function motions(entries: Source[], old: Map<string,Mark>) {
   const shared=['assets/map/scale.md','assets/map/scale.ts','src/ui/world/gait.ts','src/ui/world/walker.ts'].map(code);
-  const party=['play','files'].map(f=>code('assets/map/party/frames/'+f+'.ts'));
+  // 隊伍依速度與縱向投影調步幅。鎮民用 folk066/step.ts 換算步距，兩者分開複審。
+  const party=['assets/map/party/frames/play.ts','assets/map/party/frames/files.ts','src/ui/world/gait-clock.ts'].map(code);
   const folk=['atlas','originals','step','travel'].map(f=>code('assets/map/folk066/'+f+'.ts'));
   const groups=new Map<string,Source[]>();
   for(const e of entries) {

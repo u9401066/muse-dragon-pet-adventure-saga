@@ -120,7 +120,13 @@ function some(s: ZodTypeAny): unknown {
 type Read = (raw: unknown) => unknown;
 /** 現在讀進來有、舊的讀進來沒有的欄位 */
 function missing(now: unknown, old: unknown, path: string): string[] {
-  if (now === null || typeof now !== 'object' || Array.isArray(now)) return [];
+  if (now === null || typeof now !== 'object') return [];
+  if (Array.isArray(now)) {
+    if (!Array.isArray(old)) return [path];
+    // 報欄位而不印出存檔內容。沿用存檔順序，相同的缺欄交給 readBack 去重。
+    const item = path + '[]';
+    return now.flatMap((v, i) => i < old.length ? missing(v, old[i], item) : [item]);
+  }
   if (old === null || typeof old !== 'object') return [path];
   return Object.entries(now).flatMap(([k, v]) => (v === undefined ? [] : k in old && (old as Loose)[k] !== undefined ? missing(v, (old as Loose)[k], path ? `${path}.${k}` : k) : [path ? `${path}.${k}` : k]));
 }

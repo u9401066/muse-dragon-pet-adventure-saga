@@ -76,7 +76,7 @@ export function tileUse(r: Realm, X: number, Y: number) {
   const farms = plotsAt(r, X-300, Y-300, TILE+600);
   farms.push(...hinterland(r, X-300, Y-300, TILE+600), ...paddies);
   return landUse(r, X, Y, TILE, {
-    farms, byDitch, nearMarker,
+    farms, cultivated, byDitch, nearMarker,
     clearOfTrees: trailClearing(X-64, Y-64, TILE+128) ? clearOfTrees : undefined,
   });
 }

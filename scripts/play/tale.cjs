@@ -2,7 +2,7 @@
 const {chromium}=require('playwright');const {inspect}=require('./layout.cjs');const fs=require('fs');const R=require('path').resolve(__dirname,'../..')+'/';const U=process.env.GAME||'http://localhost:4180/';const pick=0;
 const SPOTS=JSON.parse(require('child_process').execFileSync('bun',['-e',"const {realm}=await import('./src/ui/realm.ts');console.log(JSON.stringify(realm().spots))"],{cwd:R,encoding:'utf8'}));
 const J=f=>JSON.parse(fs.readFileSync(f)),K=J(R+'src/content/maps/kingdom.json');const bank={};
-(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader']});
+(async()=>{const b=await chromium.launch({executablePath:process.env.CHROMIUM,args:['--use-gl=swiftshader','--enable-unsafe-swiftshader']});
 for(const id of process.argv.slice(2)){const T=J(R+`src/content/roads/${id}.json`),nodes=T.nodes,qs={};for(const n of Object.values(nodes))for(const q of n.questions??[])qs[q.prompt]=q.choices[q.answer];
 const region=K.regions.findIndex(r=>r.id===T.region);globalThis.wrong=0;globalThis.turn={};
 const c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});const p=await c.newPage();p.setDefaultTimeout(12000);let n=0,bad=0;const s=()=>p.screenshot({path:`${id}-${String(++n).padStart(2,'0')}.png`});

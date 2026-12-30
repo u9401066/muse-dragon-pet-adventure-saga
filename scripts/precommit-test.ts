@@ -70,7 +70,7 @@ const RULES: Rule[] = [
   { pattern: /^(src\/(ui\/|save\/carry|engine\/growth|content\/(maps\/|story\/ch-g0-))|assets\/(gentle\/Control|map\/daylight\/SkyChoice|runtime\/(steady|media))|scripts\/(boot|weight|fonts\/)|tests\/cover-font)/, label: '封面的小字型', tests: ['./tests/cover-font.smoke.ts'] },
   // 動手題沿用各科的句型與字詞表，戰鬥抽題也要確認沒有混進來
   { pattern: /^(src\/engine\/(hands|gen\.ts|made|mathgen|chinesegen-(words|lines)|englishgen-(core|words))|src\/save\/(actions|server)|src\/ui\/(Hands|Practice|content)|data\/knowledge\/|tests\/hands)/, label: '動手題', tests: ['./tests/hands.smoke.ts'] },
-  { pattern: /^(src\/engine\/(landform\/haul|roam\/)|src\/content\/haunts|src\/ui\/wild\.|src\/content\/(foes|gear|items|shops|finds|sets|hearts|plots|mends|crossings|goods\/|quests\/|story\/|roads\/|maps\/kingdom)|src\/engine\/(battle|breath|bridges|duel|foe|gear|growth|hearts|mends|reach|realm|skilltree)\.ts|src\/save\/actions|src\/ui\/flow|assets\/battle\/encounters\/road|assets\/maps\/ways070\/visits|docs\/(pace\.md|quests-g7)|scripts\/(pace|balance|novel|volume)|tests\/pace)/, label: '全書步調', tests: ['./tests/pace.smoke.ts'] },
+  { pattern: /^(src\/engine\/(landform\/haul|roam\/)|src\/content\/haunts|src\/ui\/wild\.|src\/content\/(foes|gear|items|shops|finds|sets|hearts|plots|mends|crossings|goods\/|quests\/|story\/|roads\/|maps\/kingdom)|src\/engine\/(battle|breath|bridges|duel|foe|gear|growth|hearts|mends|reach|realm|skilltree)\.ts|src\/save\/actions|src\/ui\/(flow|battle\/team)|assets\/battle\/encounters\/road|assets\/maps\/ways070\/visits|docs\/(pace\.md|quests-g7)|scripts\/(pace|balance|novel|volume)|tests\/pace)/, label: '全書步調', tests: ['./tests/pace.smoke.ts'] },
   { pattern: /^src\/engine\/made\.ts/, label: '現出的題目', tests: ['./tests/pool.smoke.ts'] },
   { pattern: /^(src\/(engine|ui)\/sand\/|tests\/sand)/, label: '沙盤', tests: ['./tests/sand.smoke.ts'] },
   { pattern: /^src\/dragon\//, label: '養成', tests: ['./tests/engine.smoke.ts', './tests/engine.edge.ts'] },
@@ -142,6 +142,7 @@ const RULES: Rule[] = [
   { pattern: /^(package\.json$|scripts\/proof|data\/(canon|proof)\/|src\/content\/(schema|truth))/, label: '文字合約', tests: ['./tests/proof.smoke.ts'] },
   { pattern: /^src\/content\/(readings\/|schema)/, label: '書庫', tests: ['./tests/reading.smoke.ts'] },
   { pattern: /^(src|assets|scripts\/modules)[/.].*tsx?$/, label: '模組界線', tests: ['./tests/architecture.smoke.ts'] },
+  { pattern: /^(scripts\/(kit\/|modules\.|check-placements\.)|src\/content\/road-visits\.|tests\/developer-kit\.|package\.json|assets\/ref\/art-review070\/(motion|record)\.)/, label: '開發套件與生態見聞清冊', tests: ['./tests/developer-kit.smoke.ts'] },
   { pattern: /^daemon\//, label: 'daemon', tests: ['./tests/engine.smoke.ts'] },
   { pattern: /^tests\/(kit|page)/, label: '測試共用的工具', tests: ['./tests/kit.smoke.ts'] },
   { pattern: /^(scripts\/(passed|precommit-test|lanes|queue|typecheck|scope)|tests\/(passed|precommit))/, label: '提交檢查自己', tests: ['./tests/passed.smoke.ts', './tests/precommit.smoke.ts'] },
