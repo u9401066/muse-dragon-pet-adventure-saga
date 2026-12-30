@@ -104,7 +104,7 @@ export class KingdomScene extends Phaser.Scene {
   async floor(data: KingdomInit): Promise<void> {
     this.forget();
     const { stock, textures, turn } = this, plan = stock.plan = planOf(data), term = stock.term = 'term' in data ? data.term : sun.term, [x, y, w, h] = this.frame(data, plan);
-    stock.story=sun.story;
+    stock.startGround();
     const fixtures = [...plan.fixtures, ...wayside(data.marks)], box = sweep(x, y, w, h);
     const { open } = this;
     const fetch = async (id: string, url: string, cast: number) => { if (!open && textures.exists(id)) return; const img = await loadSheet(url, cast).catch(() => null); if (img && turn === this.turn) stock.art.set(id, img); };
@@ -119,6 +119,7 @@ export class KingdomScene extends Phaser.Scene {
     await this.steadily((function* () {
       for (const key of groundKeys(x, y, w, h, 80, TILE)) {
         const [i, j] = key.split('/').map(Number) as [number, number], soil = yield* plan.ground.layers(i, j, true, term);
+        if (!stock.sameGround()) return;
         flush(soil); yield;
         const sheet = plan.relief.project(soil, i, j);
         flush(sheet); stock.soil.set(key, { soil, sheet }); yield;
@@ -129,7 +130,7 @@ export class KingdomScene extends Phaser.Scene {
   async ahead(data: KingdomInit): Promise<void> {
     const { textures, stock, open } = this, { plan } = stock;
     if (!plan) return;
-    stock.story=sun.story;
+    if (!stock.sameGround()) return;
     const fixtures = [...plan.fixtures, ...wayside(data.marks)], box = sweep(...this.frame(data, plan));
     const lend = (key: string, low: boolean) => { const id = (low ? UNDER : 'land-') + key, img = data.art[key]; if (img?.naturalWidth && (open || !textures.exists(id))) stock.art.set(id, img); };
     const tree = (g: { key: string; x: number; y: number }, low = false) => {

@@ -132,7 +132,8 @@ export function paintMeadow(g: Brush, r: Realm, X: number, Y: number, tile: numb
       const u = x/SCALE, v = y/SCALE, z = habitatElevation(u,v);
       if (z >= 4000) continue;
       const snow = snowCover(u,v,z,white,lyingOn(sun,u,v));
-      if (snow >= .5 || t(3) < snow*2) continue;
+      // 融雪時先露出枯草尖，再長成低草叢。保留每叢的位置，直到厚雪蓋住。
+      if (snow >= .92 || t(3) < snow*snow) continue;
       const soil = sedimentAt(r,u,v,z);
       if (soil === 'badland' || soil === 'mudflat' || soil === 'silt') continue;
       const cover = at(x,y), belt = forestBelt(x,y), shade = forestFloor(cover,belt,x,y);
@@ -154,13 +155,13 @@ export function paintMeadow(g: Brush, r: Realm, X: number, Y: number, tile: numb
       const autumn = z >= lowestSnow || soil ? term === 'winter' ? .42 : term === 'first' ? .19 : 0 : 0;
       const dry = .04 + cover[2]!*.36 + cover[4]!*.35 + coast*.24 + autumn + .2*(1-growth)
         + min(.24,max(-.2,(1080-rain)/1100));
-      const row = t(6) < max(shade,.55*wet) ? 2 : t(7) < dry ? 1 : 0;
+      const row = t(21)<min(1,snow*1.9) ? 1 : t(6) < max(shade,.55*wet) ? 2 : t(7) < dry ? 1 : 0;
       const col = floor(t(8)*variants), tall = span*(.49 + t(9)*.22);
       brush ??= brushes(density);
       g.globalAlpha = (.73 + t(10)*.25) * (1-snow) * (1-.2*shade);
       g.drawImage(brush, col*width*density, row*height*density, width*density, height*density,
         x-span/2, y-tall*.56, span, tall);
-      if (span<39 || t(11)>.08+.45*growth || z>3150 || use.nearMarker(u,v)) continue;
+      if (t(22)<snow*2 || span<39 || t(11)>.08+.45*growth || z>3150 || use.nearMarker(u,v)) continue;
       const damp = z<2450 && !coast && soil!=='dune' && t(12)<wet*.73+shade*.27;
       const litter = art['ground-litter'];
       if (litter?.naturalWidth && snow<.1 && !coast && soil!=='dune' && t(13)<.34+shade*.42) {

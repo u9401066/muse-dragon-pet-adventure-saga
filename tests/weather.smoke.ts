@@ -13,7 +13,7 @@ import { snowCover } from '../src/engine/landform/snow.ts';
 import { streams } from '../src/engine/landform/river.ts';
 import { channels, feeders } from '../src/engine/landform/streams.ts';
 import { sample, SCALE, type Pt } from '../src/engine/realm.ts';
-import { holds, pinsOf, snowTerm, weatherAt, type Pin, type Term, type When } from '../src/engine/weather.ts';
+import { holds, lyingAt, pinsOf, snowTerm, weatherAt, type Pin, type Term, type When } from '../src/engine/weather.ts';
 import type { SaveData } from '../src/save/types.ts';
 import { kingdom, quests, towns, zones } from '../src/ui/content.ts';
 import { passed } from '../src/engine/quest.ts';
@@ -50,6 +50,25 @@ test('故事表對得上劇本：每一幕、每一段、每一句原句都還�
     return gap < .5 ? [] : [`${p.id}：${place} 離最近的岔路口 ${gap.toFixed(1)} 單位，路口搬過了`];
   }));
   expect(far).toEqual([]);
+});
+
+test('石磨鎮往穀殼橋，雪一路變薄，故事裡的鎮中心和半雪線仍在原地', () => {
+  const story = [pin('g3-mill-snow-ground')];
+  const road = realm().roads;
+  expect(lyingAt(story,575,632)).toBe(1);
+  expect(lyingAt(story,575,647.5)).toBeCloseTo(.5,5);
+  expect(lyingAt(story,575,661)).toBe(0);
+  for (const term of ['second','winter'] as const) {
+    let previous = 1;
+    for (let y=641; y<=651; y++) {
+      const x = road.near(579,y,4)!.at[0];
+      const now = snowCover(x,y,habitatElevation(x,y),term,lyingAt(story,x,y));
+      expect(now).toBeLessThan(previous);
+      expect(previous-now).toBeLessThan(.12);
+      previous = now;
+    }
+    expect(previous).toBeLessThan(.2);
+  }
 });
 
 describe('沒有故事的時候，和原來的雨一樣', () => {

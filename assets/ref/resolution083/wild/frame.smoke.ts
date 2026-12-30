@@ -1,3 +1,10 @@
+import { sun } from '../../../map/daylight/sun.ts';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { fixturePicture, Stock } from '../../../../src/ui/world/survey.ts';
+import { localArt } from '../../../../src/ui/world/district.ts';
+import { SCALE } from '../../../../src/engine/realm.ts';
+import { joinery } from '../../../map/crossings070/craft.ts';
 import { expect, test } from 'bun:test';
 import { deckLayout, deckScale } from '../../../map/crossings070/deck.ts';
 import { formKey, sourceHeight } from '../../../maps/grounding/community.ts';
@@ -55,4 +62,60 @@ test('林地原畫重製後仍沿用舊樹高與佔地，欒樹冬季不會疊�
   expect(formKey('rain-tree','summer')).toBe('form-rain-tree');
   expect(formKey('fir-snow','winter')).toBe('form-snow');
   expect(size(clearTown['town-fir-snow']!)).toEqual(size(roadFile('fir-snow')));
+});
+
+test('四季逐件核對實際原檔，只有同址的老信差與天氣牌能共用同一幅畫', () => {
+  const files=new Map<string,string>();
+  for(const mist of [0,1,2,3,4]) {
+    const {fixtures}=inspect(mist);
+    for(const term of ['first','winter','second','summer'] as const) {
+      const seen=new Map<string,string>(), textures=new Map<string,string>();
+      for(const f of fixtures) {
+        const {id,url}=fixturePicture(f,term);
+        const hash=files.get(url)??createHash('sha256').update(readFileSync(url)).digest('hex');
+        files.set(url,hash);
+        const where=[f.key,f.x,f.y].join('/');
+        if(seen.has(hash)){
+          expect(seen.get(hash),where).toBe(where);
+          expect(['mark-npc-old-courier','mark-detail-forecast-board']).toContain(f.key);
+        }
+        if(textures.has(id))expect(textures.get(id),id).toBe(where);
+        seen.set(hash,where);
+        textures.set(id,where);
+      }
+      expect(seen.size).toBe(fixtures.length-2);
+      expect(textures.size).toBe(seen.size);
+    }
+  }
+});
+
+test('正式橋址逐座預讀自己的材料，橋面與前欄即使斜放仍能在手機上分開繪製',()=>{
+  const {plan,world}=inspect();
+  const shapes=new Set<string>();
+  for (const b of plan.ground.crossings) {
+    const local=localArt(world,b.x/SCALE,b.y/SCALE);
+    const {stone,timber,post,bank,wear,bays,radius,rise}=joinery(b);
+    expect(local,b.gate.id).toContain('span-masonry');
+    if(!stone)expect(local,b.gate.id).toContain('span-lumber');
+    shapes.add([stone,timber,post,bank,wear,bays].join('/'));
+    expect(Math.max(radius,rise)*4).toBeLessThanOrEqual(2048);
+    expect(radius*rise*16*8).toBeLessThan(7*1024*1024);
+  }
+  expect(shapes.size).toBe(plan.ground.crossings.length);
+});
+
+test('進場時天氣先後抵達，乾地不能冒充雪地，同一份積雪換存檔物件仍可沿用',()=>{
+  const before=sun.story, stock=new Stock();
+  try {
+    sun.story=[];
+    stock.startGround();
+    const here={name:'穀殼橋旁',at:[579,647] as [number,number],r:14};
+    sun.story=[{id:'early',where:[here],lying:true}];
+    expect(stock.sameGround()).toBeFalse();
+    stock.startGround();
+    sun.story=[{id:'after',where:[{...here}],lying:true}];
+    expect(stock.sameGround()).toBeTrue();
+    stock.forget();
+    expect(stock.sameGround()).toBeFalse();
+  } finally {sun.story=before;}
 });

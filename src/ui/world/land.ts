@@ -1,3 +1,5 @@
+import { stampDetail } from '../../../assets/maps/grounding/scatter.ts';
+import { drifts } from '../../../assets/map/daylight/drifts.ts';
 import { forestBelt, germination } from '../../../assets/maps/turns/stand.ts';
 import { forestSoil, sourceHeight } from '../../../assets/maps/grounding/community.ts';
 import { forestFloor, undergrowth } from '../../../assets/maps/grounding/understory.ts';
@@ -360,7 +362,7 @@ export class Ground {
     };
     const stamp = (key: string, x: number, y: number, w: number, h: number, flip: boolean) => {
       const img = this.art[key]; if (!img?.naturalWidth || x + w < x0 || x - w > x0 + full || y < y0 || y - h > y0 + full || buried(key,x,y)) return;
-      g.save(); g.translate(x, y); if (flip) g.scale(-1, 1); g.drawImage(img, -w / 2, -h, w, h); g.restore();
+      g.save(); g.translate(x, y); if (flip) g.scale(-1, 1); stampDetail(g,img,key,x,y,w,h); g.restore();
     };
     const line = (p: Path2D, color: string | CanvasPattern, width: number) => { g.lineWidth = width; g.strokeStyle = color; g.stroke(p); };
 
@@ -375,11 +377,11 @@ export class Ground {
     };
     const place = (h: Paint) => { h.imageSmoothingEnabled = true; h.imageSmoothingQuality = 'high'; h.drawImage(this.mask, X - step, Y - step, N * step, N * step); };
     g.fillStyle = texture('ground-grass', '#839053'); rect();
-    for (const [index, key] of [[0, 'ground-snow'], [4, 'ground-dirt']] as const) {
-      if (!near.some((w) => w[index]! > 0.12)) continue;
+    // 雪只在植被上方鋪一次。以前草底先上一層雪，半雪線還沒到就整片刷白了。
+    if (near.some(w=>w[4]!>.12)) {
       const h = this.layer.getContext('2d')!; h.setTransform(1, 0, 0, 1, 0, 0); h.clearRect(0, 0, full, full); h.translate(PAD - X, PAD - Y);
-      spread((w) => [0, 0, 0, min(1, max(0, (w[index]! - 0.12) * 1.7)) * (index === 4 ? 0.82 : 1)]); h.globalCompositeOperation = 'source-over'; place(h);
-      h.globalCompositeOperation = 'source-in'; h.fillStyle = texture(key, index ? '#e3c988' : '#d1dce5'); h.fillRect(x0, y0, full, full); h.globalCompositeOperation = 'source-over';
+      spread((w) => [0, 0, 0, min(1, max(0, (w[4]! - 0.12) * 1.7)) * .82]); h.globalCompositeOperation = 'source-over'; place(h);
+      h.globalCompositeOperation = 'source-in'; h.fillStyle = texture('ground-dirt', '#e3c988'); h.fillRect(x0, y0, full, full); h.globalCompositeOperation = 'source-over';
       g.drawImage(this.layer, x0, y0);
     }
     spread((w) => { const a = w.reduce((s, n, k) => s + n * LOOK[k]!.tint[3], 0), c = [0, 1, 2].map((q) => w.reduce((s, n, k) => s + n * LOOK[k]!.tint[q]! * LOOK[k]!.tint[3], 0) / (a || 1)); return [c[0]!, c[1]!, c[2]!, a]; });
@@ -460,11 +462,11 @@ export class Ground {
     if(snowy){
       const h=this.layer.getContext('2d')!;
       h.save();h.resetTransform();h.clearRect(0,0,full,full);h.translate(PAD-X,PAD-Y);
-      spread(w=>[0,0,0,w[0]!]);
-      h.globalCompositeOperation='source-over';place(h);
+      h.globalCompositeOperation='source-over';
+      drifts(this.mask,h,X,Y,TILE,near);
       h.globalCompositeOperation='source-in';
       h.fillStyle=texture('ground-snow','#e1e6ed');h.fillRect(x0,y0,full,full);h.restore();
-      g.save();g.globalAlpha=.68;g.drawImage(this.layer,x0,y0);g.restore();
+      g.save();g.globalAlpha=.94;g.drawImage(this.layer,x0,y0);g.restore();
     }
     if(snowy) this.grid(X,Y,54,100,(x,y,t)=>{
       const u=x/S,v=y/S, z=habitatElevation(u,v);
@@ -473,11 +475,6 @@ export class Ground {
       const w=18+30*t(5);
       wash(x,y+2,w,16,'#667890',.22*strength);
       wash(x,y-3,w,15,'#fafbfe',.42*strength);
-      if(t(4)<.22*strength && realm.verge(u,v,2)>.6){
-        const span=18+t(7)*29;
-        stamp('rock-b',x,y,span,.43*span,t(1)>.5);
-        wash(x-3,y-6,span,.25*span,'#f4fcff',.85*strength);
-      }
     });
     if(hillshade(g,this.mask,realm,X,Y,TILE)) escarpment(g,this.mask,this.layer,this.art,X,Y,TILE);
     yield;

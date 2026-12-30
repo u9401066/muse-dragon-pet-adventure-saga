@@ -13,8 +13,8 @@ export function size(file: string) {
   if (!shape) throw Error('讀不到原圖尺寸 ' + file);
   return shape;
 }
-export function inspect() {
-  const world = realm().retreat(4);
+export function inspect(mist=4) {
+  const world = realm().retreat(mist);
   const art = Object.fromEntries(LAND_ART.map(key => {
     const [width, height] = size(roadFile(key));
     return [key, { width, height, naturalWidth: width, naturalHeight: height }];

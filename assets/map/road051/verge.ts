@@ -1,6 +1,7 @@
 import { spans } from '../../../src/engine/bridges.ts';
 import type { LandUse } from './land-use.ts';
 import { roped } from '../../../src/engine/laid.ts';
+import { snowCover } from '../../../src/engine/landform/snow.ts';
 import { inCreek } from '../../../src/engine/landform/streams.ts';
 import { HALF, SCALE as S, sample, type Lines, type Realm } from '../../../src/engine/realm.ts';
 import type { Term } from '../../../src/engine/weather.ts';
@@ -72,7 +73,10 @@ export function vergePlants(r: Realm, view: Verge, roads: SamplePoint[], trails:
       if (t(0) > (.28+.87*patch)*(.68+.32*open)*(small ? 1.2 : 1)) continue;
       const u = a/S, v = b/S;
       if (!r.dryLand(u,v,.1) || inCreek(u,v,.1)) continue;
-      const { plants, lush, weights, elevation, rain } = habitatMix(r,u,v,view.white,lyingOn(sun,u,v));
+      // 先按夏天的地貌決定長草、露岩的位置，再讓當季積雪蓋住。若直接拿冬天的植被
+      // 機率抽籤，被雪埋住的每叢草都會變成一顆石頭，剛好沿取樣線排成一列。
+      const { plants, lush, weights, elevation, rain } = habitatMix(r,u,v,'summer');
+      const snow = snowCover(u,v,elevation,view.white,lyingOn(sun,u,v));
       const sea = max(shore(a,b),weights.海岸,weights.沙丘);
       const wet = max(weights.河岸,weights.溼地,weights.溪谷);
       const stone = max(sea,wet*.72,weights.岩坡,weights.乾坡,weights.雪地);
@@ -91,6 +95,12 @@ export function vergePlants(r: Realm, view: Verge, roads: SamplePoint[], trails:
         const image = view.art[key];
         if (!image?.naturalWidth || !image.naturalHeight) return;
         const h = min(height,image.naturalHeight/2);
+        if (snow>0) {
+          // 草尖比地上的落葉晚埋，矮小的碎石最先被雪蓋住。
+          const tip = frame!==undefined ? .1 : key==='reed' ? 1 : key.startsWith('rock-') ? .88 : .5;
+          const exposed = min(1,h/26 + .7*t(height<13 ? 24 : 25));
+          if (snow >= tip*exposed) return;
+        }
         const w = h*(frame===undefined ? image.naturalWidth/image.naturalHeight : 2);
         const radius = hypot(w,h)/2;
         // 僅細葉和碎石能進入路緣。最遠的一片葉也須落在沿路取樣預留的 104 像素內。
@@ -103,7 +113,7 @@ export function vergePlants(r: Realm, view: Verge, roads: SamplePoint[], trails:
         if (frame!==undefined) clump.frame = frame;
         out.push(clump);
       };
-      if (t(5)<(.33+.47*max(shade,wet,damp))*(1-.72*sea) && weights.雪地<.1 && elevation<3400) {
+      if (t(5)<(.33+.47*max(shade,wet,damp))*(1-.72*sea) && snow<.1 && elevation<3400) {
         const row = t(6)<wet ? 3 : t(7)<weights.冷杉林 ? 2 : t(8)<max(shade,damp) ? 0 : 1;
         place('ground-litter',14+t(9)*9,1+t(10)*6,slip,t(11)<.5,row*3+floor(t(12)*3));
       }

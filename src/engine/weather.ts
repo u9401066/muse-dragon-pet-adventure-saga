@@ -212,8 +212,22 @@ const falls = (p: Pin, x: number) => RAIN[p.rain!] * (p.eastOnly ? smooth((x - p
 /** 停住的地方。水面每一格都要問，所以只看這一欄 */
 export const stillAt = (story: readonly Pin[], x: number, y: number): boolean => { for (const p of story) if (p.still && cover(p, x, y) === 1) return true; return false; };
 
-/** 故事說地上有雪：範圍裡是 1，往外慢慢變成 0 */
-export const lyingAt = (story: readonly Pin[], x: number, y: number): number => { let w = 0; for (const p of story) if (p.lying) w = max(w, cover(p, x, y)); return w; };
+/** 故事積雪：鎮中心仍全白，半雪線跟原本的天氣範圍一致。沿著坡地從深雪走到草地，
+ * 背陰處、風積處的融雪帶較寬。風雨和停止時間仍用原來的三格邊緣。 */
+export function lyingAt(story: readonly Pin[], x: number, y: number): number {
+  let snow = 0;
+  for (const pin of story) if (pin.lying) for (const { at, r } of pin.where) {
+    const edge = r + EDGE / 2, d = hypot(x-at[0], y-at[1]) - edge;
+    const band = min(10, edge*.62);
+    if (d >= band*1.3) continue;
+    if (d <= -band*1.3) return 1;
+    const slope = clamp(.5 + (habitatElevation(x,y+2)-habitatElevation(x,y-2))/300);
+    const drift = .09*sin(.63*x+.22*y)+.055*cos(.39*x-.74*y);
+    const half = band * (1+drift+(slope-.5)*.26);
+    snow = max(snow, smooth(.5 - .5*d/half));
+  }
+  return snow;
+}
 
 /** 山上照哪一季的雪線：故事下過今年第一場雪，就照冬天的（pinsOf 的 WHITE） */
 export const snowTerm = (term: Term | undefined, story: readonly Pin[]): Term => (story.some((p) => p.id === WHITE) ? 'winter' : term ?? 'first');

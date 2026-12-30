@@ -14,6 +14,7 @@ import { cultivated, plotsAt } from '../../maps/route-land/fields.ts';
 import { footprint } from '../../maps/turns/footprint.ts';
 import { roadSurface } from './surface.ts';
 import { storyBend } from './bends.ts';
+import { sun } from '../daylight/sun.ts';
 import { shoulders } from './shoulder.ts';
 
 const r = realm();
@@ -102,4 +103,19 @@ test('路緣只留低芽細石，避開車轍、橋臺、田埂、故事圈與�
     }
   }
   expect(edge).toBeGreaterThan(0);
+});
+
+test('石磨鎮往穀殼橋，雪蓋過草叢不會沿路冒出一排新石頭', () => {
+  const before = sun.story;
+  try {
+    sun.story = [];
+    const clear = around(579.28,647.65);
+    sun.story = [{id:'g3-mill-snow-ground',lying:true,where:[{name:'石磨鎮',at:[575,632],r:14}]}];
+    const snow = around(579.28,647.65);
+    const rocks = (plants:Growth[]) => plants.filter(p=>p.key.startsWith('rock-'));
+    expect(snow.length).toBeGreaterThan(0);
+    expect(snow.length).toBeLessThan(clear.length);
+    expect(rocks(snow).length).toBeGreaterThan(0);
+    for (const stone of rocks(snow)) expect(rocks(clear)).toContainEqual(stone);
+  } finally { sun.story = before; }
 });

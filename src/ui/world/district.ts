@@ -1,3 +1,7 @@
+import { sun } from '../../../assets/map/daylight/sun.ts';
+import { pinsOn, laidOn } from '../../../assets/map/daylight/weather.ts';
+import { spans } from '../../engine/bridges.ts';
+import { SCALE } from '../../engine/realm.ts';
 import { crossingLayers } from '../../../assets/map/crossings070/layer.ts';
 import { lowestSnow } from './vegetation.ts';
 import { yardArt, yardArtNear } from './hinterland.ts';
@@ -48,8 +52,16 @@ export function localArt(r:Realm, u:number, v:number) {
   }
   const near = (p?:Pt) => p && Math.hypot(p[0]-x,p[1]-y)<reach;
   const groups = new Set(yardArtNear(r,x,y));
+  // 正式路網沿用舊橋址。橋材在附近才預讀，兩岸共用，離區照常歸還。
+  if (!crossingLayers.has(r)) for (const b of spans(r)) {
+    if (Math.hypot(b.x/SCALE-x,b.y/SCALE-y)>=reach) continue;
+    groups.add('span-masonry');
+    if (b.gate.material!=='stone') groups.add('span-lumber');
+  }
   for (const k of crossingLayers.get(r)?.nearby(x,y) ?? []) groups.add(k);
-  if (peak >= lowestSnow) groups.add('snowfield');
+  // 低地劇情也會積雪，預讀範圍含融雪帶，不能只看海拔。
+  if (peak >= lowestSnow || pinsOn(sun).some(p=>p.lying && p.where.some(({at,r})=>
+    Math.hypot(x-at[0],y-at[1])<reach+r+16))) groups.add('snowfield');
   // 遠山會取更北的稜線。低於遠景高度的路肩只需所在地的岩色。
   if (peak >= ridgeSeen) {
     groups.add('snow-ridges');
@@ -78,7 +90,7 @@ export function localArt(r:Realm, u:number, v:number) {
 }
 
 /** 平常只當立牌用的：樹、橋面、山羊和攤車。其他的都會畫進地面，沒到齊以前地磚不能動筆。例外的兩處在 BAKED */
-const STANDING = new Set([...forms,...LOOK.flatMap((l) => l.trees), 'ground-cobble', 'footbridge', 'stone-bridge', 'prop-sheep-gray', 'prop-cart']);
+const STANDING = new Set([...forms,...LOOK.flatMap((l) => l.trees), 'ground-cobble', 'footbridge', 'stone-bridge', 'span-lumber', 'span-masonry', 'prop-sheep-gray', 'prop-cart']);
 
 /** 湖心島的樹和岩、冰斗湖岸的雪岩直接畫進地磚。第一眼會鋪到這兩處時，這幾張也要先等到，不然那塊地磚會一直少掉它們 */
 const BAKED: readonly (readonly [Pt, (key: string) => boolean])[] = [
@@ -131,13 +143,16 @@ export class LandImages {
 
   // 保留前一區，沿區界來回不重抓。卸下原圖參照時，畫面內的立牌另有 Phaser 負責。
   private area?:number;
+  private weather='';
   private layer?: ReturnType<typeof crossingLayers.get>;
   private here = new Set<string>();
   private last = new Set<string>();
   private select(r:Realm,x:number,y:number) {
     const next=district(x,y);
     const layer = crossingLayers.get(r);
-    if(next!==this.area || layer!==this.layer) {
+    const weather=laidOn(sun);
+    if(next!==this.area || layer!==this.layer || weather!==this.weather) {
+      this.weather=weather;
       this.layer = layer;
       this.area=next;
       this.last=this.here;
