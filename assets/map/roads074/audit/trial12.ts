@@ -6,9 +6,34 @@ import { leftRoute } from '../../../../src/engine/kingdom-walk.ts';
 import { indexMarks, nearestMark, nearestPlace } from '../../../../src/engine/road-interactions.ts';
 import { journeys } from '../journeys.ts';
 
+import { readFileSync } from 'node:fs';
+import { relative } from 'node:path';
+import { dimensions } from '../../../../scripts/webp.ts';
+import { vergePages } from '../../../../src/ui/realm.ts';
+import { boundsFor } from '../../../../assets/maps/ways085/sheet.ts';
+
 const placed=live;
 const candidates=live.filter(p=>p.id.startsWith('verge-'));
 const initial=loadSites();
+// 同時比對路段代號、存檔代號、原圖尺寸、可見範圍與遊戲比例。清冊不能只對筆數。
+function checkLedger() {
+  const csv=readFileSync(import.meta.dir+'/ledger12.csv','utf8').trim().split(/\r?\n/).slice(1);
+  const expected=new Set(csv);
+  assert.equal(csv.length,vergePages.length);
+  const files=new Set<string>();
+  for (const p of vergePages) {
+    const at=initial.find(q=>q.at[0]===p.at[0]&&q.at[1]===p.at[1]);
+    const [x,y,w,h,width,height,foot]=boundsFor.get(p.url)!;
+    const path=relative(process.cwd(),p.url);
+    assert.deepEqual(dimensions(readFileSync(p.url)),[width,height],p.id+' 圖片尺寸改變');
+    const row=[at?.id,p.id,p.kind,p.name,path,width,height,x,y,w,h,foot,p.tall].join(',');
+    assert(expected.delete(row),p.id+' 和清冊不符 '+row);
+    files.add(path);
+  }
+  assert.equal(expected.size,0);
+  console.log('遊戲與圖冊',csv.length,'處，原圖',files.size,'張');
+}
+checkLedger();
 assert.equal(candidates.length,initial.length);
 const nearby=indexMarks(placed);
 const before=indexMarks(pages);
@@ -53,13 +78,18 @@ function sample(line:readonly Pt[],extra:boolean) {
   const newRows=rows.filter(v=>candidates.some(c=>c.id===v.id));
   const best=new Map<string,number>();
   for(const row of newRows)best.set(row.id,Math.max(best.get(row.id)??0,row.b-row.a));
-  return {rows:[...best.keys()],brief:[...best].filter(([,d])=>d<1),mid:max('mid'),enter:max('enter'),blank,
+  return {offers:rows.map(v=>v.id),rows:[...best.keys()],brief:[...best].filter(([,d])=>d<1),mid:max('mid'),enter:max('enter'),blank,
     min:Math.min(...best.values()),late:gaps.filter(g=>g.mid>12||g.enter+.19>12)};
 }
 const f=(n:number)=>Number.isFinite(n)?n.toFixed(2):'—';
 function compare(name:string,lines:readonly (readonly Pt[])[],baseline=false){
   const reports=lines.map(l=>sample(l,!baseline));
   const seen=new Set(reports.flatMap(s=>s.rows));
+  if(name==='遊戲路心'||baseline){
+    const offered=new Set(reports.flatMap(s=>s.offers));
+    const readings=placed.filter(s=>offered.has(s.id)).length;
+    console.log('路心沿線共',offered.size,'處，其中見聞',readings,'處，城站',offered.size-readings,'處');
+  }
   const max=(key:'mid'|'enter'|'blank')=>f(Math.max(...reports.map(s=>s[key])));
   console.log([name,seen.size,max('mid'),max('enter'),max('blank'),f(Math.min(...reports.map(x=>x.min)))].join('\t'));
   const brief=reports.flatMap(v=>v.brief);

@@ -21,7 +21,7 @@ const limit=12, tick=.14, step=.025;
 
 // 先核對看過牌子後還有按鈕。只驗自由走動，不把追逐或旅伴離隊當作可讀故事的狀態。
 const seen=defaultSave();
-seen.progress.flags.push(...marks.map(p=>lookedAt(p.id)));
+seen.progress.flags.push(...placed.map(p=>lookedAt(p.id)));
 for(const m of placed){
   const offer=roadTrigger({where:'kingdom',wayside:m.id,place:null,chasing:false},seen);
   assert.equal(offer?.kind,'read','已讀見聞無法再開 '+m.id);
@@ -112,7 +112,7 @@ const rows=w.spots.flatMap((s,i)=>{
 });
 
 const f=(v:number)=>v.toFixed(3);
-console.log('退霧後',w.spots.length,'條故事支線，沿主路兩側各查一次，試放候選',placed.length-marks.length,'處。');
+console.log('退霧後',w.spots.length,'條故事支線，沿主路兩側各查一次，新增見聞',placed.length-marks.length,'處。');
 for(const mode of modes)for(const tail of [false,true]){
   const set=rows.filter(p=>p.mode===mode&&(p.to==='無鈕終點')===tail);
   if(!set.length)continue;
