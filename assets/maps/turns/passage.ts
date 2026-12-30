@@ -11,6 +11,7 @@ const gap=(a:Point,b:Point)=>Math.hypot(a.x-b.x,a.y-b.y);
 /** 只收實際畫出的物件。磚被重排或卸載時，阻擋也同時更新。 */
 export class SceneryPassage {
   private readonly tiles=new Map<string,Footprint[]>();
+  private readonly fixed=new Set<Footprint>();
   private readonly nearby:Footprint[]=[];
   private bend:{goal:Point; start:Point; way:Point[]}|undefined;
   constructor(private readonly span:number,private readonly realm:Realm,private readonly marks:readonly Mark[]){}
@@ -26,8 +27,16 @@ export class SceneryPassage {
     if(feet.length)this.tiles.set(key,feet);
     else this.tiles.delete(key);
   }
+  // 獨立立牌與地磚的載入時機不同。落腳範圍跟著立牌走，不會被同格重種樹時覆寫。
+  standing(tree:Growth,fixtures:readonly Fixture[]){
+    const root=footprint(tree);
+    if(!root||!treeClearance(tree,fixtures,this.realm,this.marks))return;
+    this.fixed.add(root);
+    this.release();
+    return ()=>{if(this.fixed.delete(root))this.release()};
+  }
   drop(key:string){if(this.tiles.delete(key))this.release()}
-  clear(){this.tiles.clear();this.nearby.length=0;this.release()}
+  clear(){this.tiles.clear();this.fixed.clear();this.nearby.length=0;this.release()}
   release(){this.bend=undefined}
 
   // 每步只查線段涵蓋的磚和最多一次繞行的餘量。保留既有地形、屋牆、橋梁及渡船判定。
@@ -40,11 +49,12 @@ export class SceneryPassage {
       const cell=this.tiles.get(i+'/'+j);
       if(cell)for(const f of cell)list.push(f);
     }
+    for(const f of this.fixed)list.push(f);
     return list;
   }
 
   avoid(from:Readonly<Point>,to:Point,allowed:(p:Point)=>boolean):Point {
-    if(!this.tiles.size||from.x===to.x&&from.y===to.y)return to;
+    if((!this.tiles.size&&!this.fixed.size)||from.x===to.x&&from.y===to.y)return to;
     const list=this.collect(from,to,MAX_FOOTPRINT_RADIUS*2);
     if(!list.length||!blockedByFootprints(list,from.x,from.y,to.x,to.y))return to;
     return footprintStep(list,from.x,from.y,to.x-from.x,to.y-from.y,(_x,_y,x,y)=>allowed({x,y}));
@@ -53,7 +63,7 @@ export class SceneryPassage {
   /** 路線比已載入的地磚長。只看前方兩格，遇到樹群才選一側繞行。
    * 兩個轉折之間維持同一側，免得在兩棵樹的切線間來回打轉。 */
   ahead(from:Point,to:Point,allowed:(p:Point)=>boolean):Point|undefined {
-    if(!this.tiles.size)return;
+    if((!this.tiles.size&&!this.fixed.size))return;
     const known=this.bend;
     if(known&&known.goal.x===to.x&&known.goal.y===to.y){
       while(known.way.length&&gap(from,known.way[0]!)<=5)known.way.shift();

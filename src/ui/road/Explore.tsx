@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 /** 點哪邊都能看到結果。換一種做法不扣東西，也不更改故事。 */
-const choices: Record<string, readonly [string,string,string,string]> = {
+export const choices: Readonly<Record<string, readonly [string,string,string,string]>> = {
   'verge-silver-ridge-rut-chip':['沿著缺角比','兩道刻痕都伸到斷口。要是找到另一半，就能接接看了。','翻看背面','背面沾著一點白粉，和車輪裡卡的粉一樣細。'],
   'verge-silver-ridge-resting-paws':['數左邊的趾印','左邊的石面缺了一角。那裡原本印著什麼，已經看不出了。','比右邊的印子','右邊多留了一個小圓點，偏偏印在趾頭後面。'],
   'verge-silver-ridge-stone-chord':['敲最左邊','咚。手裡的木槌跟著輕輕跳了一下。','敲最右邊','叮！尾音拖得長長的，連山壁都回了一聲。'],

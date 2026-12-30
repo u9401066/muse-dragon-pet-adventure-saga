@@ -17,7 +17,7 @@ import { storyBend } from './bends.ts';
 import { shoulders } from './shoulder.ts';
 
 const r = realm();
-const art = Object.fromEntries(['reed','tea','fern','rock-a','rock-b','ground-litter'].map(key => {
+const art = Object.fromEntries(['reed','tea','fern','lily','rock-a','rock-b','ground-litter'].map(key => {
   const [naturalWidth,naturalHeight] = dimensions(readFileSync(roadFile(key)))!;
   return [key,{naturalWidth,naturalHeight}];
 })) as Art;
@@ -55,6 +55,9 @@ test('沿大路走到林間與三燈灣，路肩長出在地草石，跨磚與�
   expect(shore.some(a => a.key==='reed')).toBeTrue();
   expect(shore.some(a => a.key.startsWith('rock-'))).toBeTrue();
   expect(around(...r.k.center.at)).toHaveLength(0);
+  const fork = around(612.85161,794.43176);
+  expect(fork.some(a => a.key==='fern' || a.key==='lily')).toBeTrue();
+  expect(fork.some(a => a.key.startsWith('枯葉'))).toBeTrue();
   expect(around(485.13,778.28)).toEqual(grove);
   expect(draw(485*S,778*S,{})).toHaveLength(0);
   let count = 0;
@@ -74,7 +77,7 @@ test('路緣只留低芽細石，避開車轍、橋臺、田埂、故事圈與�
   const farms = plotsAt(r,0,0,80000);
   const bridges = spans(r);
   let edge = 0;
-  for (const [u,v] of [[485.13,778.28],[521,1153.25],[610,752],[631,380],
+  for (const [u,v] of [[612.85161,794.43176],[485.13,778.28],[521,1153.25],[610,752],[631,380],
     ...bridges.slice(0,4).map(b => [b.x/S,b.y/S] as const)] as const) {
     for (const a of around(u,v)) {
       const x = a.x, y = a.y-a.h/2, room = Math.hypot(a.w,a.h)/2;
@@ -83,6 +86,7 @@ test('路緣只留低芽細石，避開車轍、橋臺、田埂、故事圈與�
       expect(wide).toBeGreaterThanOrEqual(-8);
       expect(thin).toBeGreaterThanOrEqual(-6);
       if (Math.min(wide,thin)<0) {
+        expect(a.key.startsWith('rock-')).toBeTrue();
         expect(a.h).toBeLessThanOrEqual(13);
         edge++;
       }

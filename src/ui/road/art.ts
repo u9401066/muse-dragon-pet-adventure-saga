@@ -72,6 +72,7 @@ import fernTree from '../../../assets/map/millstone/fern-tree.webp';
 import firSnow from '../../../assets/map/millstone/fir-snow.webp';
 import fisher from '../../../assets/map/millstone/fisher.webp';
 import grain from '../../../assets/map/millstone/grain.webp';
+import wheatTerrace from '../../../assets/maps/route-land/wheat-terrace.webp';
 import ivyinn from '../../../assets/map/millstone/ivyinn.webp';
 import leopardCat from '../../../assets/map/millstone/leopard-cat.webp';
 import lily from '../../../assets/map/millstone/lily.webp';
@@ -93,6 +94,7 @@ import tea from '../../../assets/map/millstone/tea.webp';
 import tideline from '../../../assets/map/millstone/tideline.webp';
 
 const FILES: Readonly<Record<string, string>> = {
+  'wheat-terrace': wheatTerrace,
   ...woodlandArt, ...bridgeFiles, ...drainFiles, ...forkFiles080,
   'camphor-winter': camphorWinter, banyan, 'red-cypress':cedar, juniper,
   'range-bar':bar, 'range-cut':cut,

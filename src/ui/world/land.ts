@@ -47,7 +47,7 @@ import { stationPaths } from '../../../assets/map/banks054/stations.ts';
 import { showsPunt, stopGround } from '../../../assets/map/banks054/stops.ts';
 import { storyGround } from '../../../assets/map/banks054/banks.ts';
 import { cluster, hill, nearRoute } from '../../../assets/map/road051/bank.ts';
-import { shoulders } from '../../../assets/map/road051/shoulder.ts';
+import { shoulders, wheelTrace } from '../../../assets/map/road051/shoulder.ts';
 import { nativeSpan } from '../../../assets/maps/turns/roadside.ts';
 import { bridgeSites } from '../../engine/bridges.ts';
 import { crowdedBy, halo, spaced } from '../../../assets/maps/turns/planting.ts';
@@ -757,6 +757,7 @@ export class Ground {
         const r = 0.45 + t(4) * 2.5; g.fillStyle = here.edge + '6d'; g.beginPath(); g.ellipse(x, y, r, 0.64 * r, t(5), 0, PI * 2); g.fill(); g.fillStyle = here.dust + 'aa'; g.fillRect(x - r * 0.6, y - 0.5 * r, r, 1);
       });
       verge.grow({X,Y,tile:TILE,art:this.art,road:lane,trail:path,white,stamp,use});
+      wheelTrace(g,X,Y,TILE);
       g.restore();
     }
     if (realm.laid) paintOldRoads(g, realm, X, Y, TILE, texture('ground-dirt', '#c39a6d'));

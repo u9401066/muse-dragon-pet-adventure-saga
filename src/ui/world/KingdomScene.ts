@@ -1,3 +1,4 @@
+import { waterAtTerraces } from '../../../assets/maps/route-land/fields.ts';
 import { clipScenery } from '../../../assets/maps/turns/frustum.ts';
 import { alternative, formsFor } from '../../../assets/maps/grounding/community.ts';
 import { UNDER } from '../../../assets/maps/grounding/forest.ts';
@@ -419,7 +420,7 @@ export class KingdomScene extends Phaser.Scene {
     if (!hold.on && (this.path.length || assist) && (go.x || go.y) && went < v * 0.05) {
       if ((this.stalled += dt) > 900) { this.stalled = 0; this.halt(); paths.release(); }
     } else this.stalled = 0;
-    this.shadows.strength = reliefWeight(realm, p.x * S, p.y * S);
+    this.shadows.strength = Math.max(.76,reliefWeight(realm, p.x * S, p.y * S)) * (1-.53*sky.cloud-.23*sky.fog);
     this.party.ringStrength = 1 - .62 * this.shadows.strength;
     this.herd ??= this.d.wild?.()?.draw({ scene: this, still, lift: this.country.relief.lift, watch: this.country.watch, dpr: this.d.dpr }) ?? null;
     this.herd?.update({ x: p.x, y: p.y, dt: delta, held: hold.on || document.hidden, guided: this.path.length > 0, left: this.left, sky });
@@ -428,7 +429,9 @@ export class KingdomScene extends Phaser.Scene {
     this.compose(false);
     const shore = this.shoreAt(p.x, p.y), { sea: clouds } = this.skies;
     // 雲海真的畫出來了才調淡
-    this.daylight.veil = 1 - .9 * clouds * (1 - Math.max(0, Math.min(1, (this.daylight.light.night - .45) / .5)));
+    const {night,dawn,dusk}=this.daylight.light;
+    // 清晨保住朝陽色，逆光仍要看得清樹幹與草層。入夜不減照明對比。
+    this.daylight.veil = (1-.32*dawn-.14*dusk)*(1 - .9 * clouds * (1 - Math.max(0, Math.min(1, (night - .45) / .5))));
     this.daylight.update(delta, this.party, hold.on);
     this.ridges(dt,hold.on);
     this.clouds?.update(dt, hold.on || sky.still, this.daylight.light, Math.min(1, sky.fog * 1.25), clouds);
@@ -503,7 +506,15 @@ export class KingdomScene extends Phaser.Scene {
       this.ripples.draw(realm, view, t, (x, y, w, wave) => {
         g.lineStyle(1.6, 0xeafffb, 0.44 * wave).beginPath().arc(x, y, w, Math.PI * 1.27, Math.PI * 1.73).strokePath();
       }, this.river.crest, this.river);
-      if (!still && !this.sky.still) spray(g,realm,view,t);
+      if (!still && !this.sky.still) {
+        spray(g,realm,view,t);
+        if(this.d.art['wheat-terrace']?.naturalWidth && this.daylight.light.night<.8)
+          waterAtTerraces(realm,view,sun.term??'first',t,this.country.relief.lift,(x,y,phase)=>{
+            const alpha=.58*Math.sin(Math.PI*phase)*(1-this.daylight.light.night);
+            g.lineStyle(1,0xfffcde,alpha).beginPath().arc(x,y,2+phase*5,.48,2.55).strokePath();
+            g.fillStyle(0xf1fff8,alpha).fillEllipse(x+1,y-12+phase*12,1.8,3.4);
+          });
+      }
       if (!still) this.sunflecks.draw(this.litter.clear(), t-this.halted/1000, this.daylight.light, this.sky, (sun.term??'first')==='first', this.country.feet);
     }
     if (still) return;

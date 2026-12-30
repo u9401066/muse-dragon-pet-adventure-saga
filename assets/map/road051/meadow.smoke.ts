@@ -25,7 +25,7 @@ test('三燈灣與田邊草叢在兩種畫質下同址，跨磚仍接續，積�
         const x = a+w/2, y = b+h*.56;
         expect(cultivated(fields,x,y)).toBeFalse();
         expect(['.', 't']).toContain(r.ground(x/S,y/S));
-        expect(r.verge(x/S,y/S)*S).toBeGreaterThanOrEqual(w/2);
+        expect(r.verge(x/S,y/S)*S).toBeGreaterThanOrEqual(Math.hypot(w/2,h*.56));
         marks.push([x,y,sx/density,sy/density,w,h]);
       },
     } as unknown as CanvasRenderingContext2D;
@@ -42,4 +42,28 @@ test('三燈灣與田邊草叢在兩種畫質下同址，跨磚仍接續，積�
   const yard = hinterland(r,0,0,80000)[0]!;
   expect(draw(yard.x-256,yard.y-256,1).length).toBeGreaterThan(0);
   expect(draw(575*S-256,425*S-256,1,'winter')).toHaveLength(0);
+  // 長明城外三岔口整片草坡畫進地磚。兩種畫質共用同一組林床和蕨叢。
+  const fork = (density:number) => {
+    const x = 612.85161*S-256, y = 794.43176*S-256;
+    const fern = {naturalWidth:170,naturalHeight:129} as HTMLImageElement;
+    const litter = {naturalWidth:768,naturalHeight:512} as HTMLImageElement;
+    const marks: number[][] = [];
+    const g = {
+      save() {}, restore() {},
+      drawImage(image:unknown,...args:number[]) {
+        if (image!==fern && image!==litter) return;
+        const [a,b,w,h] = args.slice(-4) as [number,number,number,number];
+        const u = (a+w/2)/S, v = (b+h/2)/S;
+        expect(r.verge(u,v)*S).toBeGreaterThanOrEqual(Math.hypot(w,h)/2);
+        marks.push([Number(image===fern),a,b,w,h]);
+      },
+    } as unknown as CanvasRenderingContext2D;
+    paintMeadow(g,r,x,y,tile,{fern,'ground-litter':litter},density,
+      (a,b)=>groundCover(r,a/S,b/S,'first'),'first','first',tileUse(r,x,y));
+    return marks;
+  };
+  const slope = fork(1);
+  expect(slope.some(([kind]) => kind===1)).toBeTrue();
+  expect(slope.some(([kind]) => kind===0)).toBeTrue();
+  expect(fork(1.5)).toEqual(slope);
 });

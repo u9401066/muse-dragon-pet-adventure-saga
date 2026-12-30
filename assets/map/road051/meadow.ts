@@ -17,9 +17,9 @@ const { min, max, floor, sin, cos } = Math;
 
 // 低地的青葉、乾坡的芒草和林下的短葉。根隙、背光、葉面、受光葉緣、枯莖。
 const inks = [
-  ['#28270f', '#43491b', '#839133', '#dbdc79', '#cea451'],
-  ['#37280e', '#71501b', '#aa8731', '#ffe693', '#e7bd70'],
-  ['#101909', '#21311b', '#577535', '#bbc963', '#ae7935'],
+  ['#1a2211', '#30431c', '#758e32', '#eced83', '#c89848'],
+  ['#30200d', '#584619', '#9c8236', '#ffe693', '#e7bd70'],
+  ['#101908', '#142e1b', '#476c29', '#c5d65a', '#ae7935'],
 ] as const;
 const width = 80, height = 52, variants = 8;
 let sheet: HTMLCanvasElement | undefined;
@@ -30,18 +30,25 @@ function dab(g: Brush, row: number, col: number) {
   const [soil, shade, leaf, light, straw] = inks[row]!;
   let n = 0;
   const roll = () => sample(col, ++n, 8631);
-  const wind = .26 + roll() * .36, spread = 7 + roll() * 14;
-  const count = 8 + floor(roll() * 9);
+  const wind = roll() * .62 - .31, spread = 14 + roll() * 6;
+  const count = 15 + floor(roll() * 9);
   const tilt = roll() * .46 - .23;
   const roots = Array.from({length:count}, (_, i) => {
-    const x = (roll() * 2 - 1) * (i < 5 ? spread : 27);
-    const y = (roll() * 2 - 1) * (i < 5 ? 5 : 12) + x * tilt;
-    const h = i < 5 ? 8 + 8 * roll() : 3 + 6 * roll();
+    const x = (roll() * 2 - 1) * (i < 7 ? spread : 29);
+    const y = (roll() * 2 - 1) * (i < 7 ? 6 : 13) + x * tilt;
+    const h = i < 7 ? 11 + 7 * roll() : 4 + 6 * roll();
     return {x, y, h};
   }).sort((a,b) => a.y - b.y);
   const shadow = g.createRadialGradient(0, 0, 0, 0, 0, 1);
-  shadow.addColorStop(0, soil + 'cc');
+  shadow.addColorStop(0, soil + 'f7');
+  shadow.addColorStop(.5, shade + '93');
   shadow.addColorStop(1, soil + '00');
+  // 相連的草根在凹處積成暗底。草葉長短錯開，最外層只有幾片葉尖。
+  g.save();
+  g.scale(39, 22);
+  g.fillStyle = shadow;
+  g.fillRect(-1,-1,2,2);
+  g.restore();
   for (const {x, y, h} of roots) {
     g.save();
     g.translate(x + h * .19, y + 1);
@@ -52,19 +59,33 @@ function dab(g: Brush, row: number, col: number) {
     const blades = 4 + floor(h * .62);
     for (let k = 0; k < blades; ++k) {
       const splay = roll() * 2 - 1, a = x + splay * h * .38;
-      const rise = h * (.56 + roll() * .65) * (1 - .4 * Math.abs(splay));
-      const bend = (splay * .8 + wind) * rise;
-      const u = a + bend, v = y - rise, b = a + bend * .28, c = y - rise * (.65 + roll() * .44);
-      const w = .6 + roll() * (row === 2 ? 2.6 : 1.6);
-      g.fillStyle = k < 3 ? shade + 'dc' : roll() < .28 ? straw + 'b3' : leaf + 'ed';
+      const rise = h * (.66 + roll() * .51) * (1 - .56 * Math.abs(splay));
+      const bend = (splay * .72 + wind) * h;
+      const u = a + bend, v = y - rise, b = a + bend * .28, c = y - h * (.68 + roll() * .38);
+      const w = .52 + roll() * (row === 2 ? 2.2 : 1.27);
+      g.fillStyle = k < 4 ? shade : roll() < (row===1 ? .32 : .09) ? straw + 'ca' : leaf + 'ed';
       g.beginPath(); g.moveTo(a,y);
       g.quadraticCurveTo(b - w, c, u, v);
       g.quadraticCurveTo(b + w, c, a + .5, y); g.fill();
       if (k < 3 || roll() < .47) continue;
-      g.strokeStyle = light + 'c4';
-      g.lineWidth = .46 + roll() * .42;
+      g.strokeStyle = light + 'd0';
+      g.lineWidth = .45 + roll() * .43;
       g.beginPath(); g.moveTo(u, v);
       g.quadraticCurveTo((u+b-w)*.5, (v+c)*.5, (u+2*(b-w)+a)*.25, (v+2*c+y)*.25); g.stroke();
+    }
+  }
+  // 零星的白花與紫花只開在向陽草叢中。花序位置跟著同一支花莖。
+  if (row===0 && col%4===1) for (let k=0; k<8; ++k) {
+    const x=roll()*21-11, y=roll()*7;
+    const a=x+roll()*9-4, b=y-11-10*roll();
+    g.strokeStyle=shade;
+    g.lineWidth=.9;
+    g.beginPath(); g.moveTo(x,y); g.quadraticCurveTo(x,b+4,a,b); g.stroke();
+    for (let i=0;i<3;i++) {
+      const u=a+roll()*4-2, v=b+roll()*4-2;
+      g.fillStyle=col===1 ? '#b296b0' : '#ded8bf';
+      g.beginPath(); g.arc(u,v,1.25,0,Math.PI*2); g.fill();
+      g.fillStyle='#fff7c4'; g.fillRect(u-1,v-1.4,1.25,1.25);
     }
   }
   for (let k = 0; k < 32; ++k) {
@@ -90,6 +111,7 @@ function brushes(density: number) {
   for (let row = 0; row < inks.length; ++row) for (let col = 0; col < variants; ++col) {
     g.save();
     g.translate(width * (col + .5), height * row + 29);
+    g.beginPath(); g.rect(1-width/2,-28,width-2,height-2); g.clip();
     dab(g, row, col);
     g.restore();
   }
@@ -117,29 +139,39 @@ export function paintMeadow(g: Brush, r: Realm, X: number, Y: number, tile: numb
       // 林帶以下的風痕是斜向的。長草集在背風窪地，短葉穿插在乾草之間。
       const drift = .5 + .22*sin(x/91+y/55) + .17*cos(y/28-x/53) + .11*sin(x/23+y/17);
       const open = use.wild(x,y), coast = use.shore(x,y);
-      const growth = min(1, (.03 + drift*.83 + belt*.34) * (.45+.55*open));
+      const rain = annualRain(u,v);
+      const wet = min(1,max(0,(rain-850)/650+shade*.28+.32*(drift-.5)));
+      // 城外田埂也會積水；常修剪的路旁仍有低矮草皮，朝林緣逐漸長高。
+      const growth = min(1,(.08+drift*.78+belt*.31+wet*.26)*(.81+.19*open));
       const sparse = soil === 'dune' ? .38 : z > 3150 ? .28 : 1;
-      if (t(4) > (.26 + growth*.92) * sparse * (1-.27*coast)) continue;
+      if (t(4) > (.43 + growth*.91) * sparse * (1-.27*coast)) continue;
       const ground = r.ground(u,v);
       if (ground !== '.' && ground !== 't') continue;
       const margin = r.verge(u,v,1)*SCALE;
-      const span = min(margin*1.8, (30 + growth*30 + 21*t(5)) * (z > 3150 ? .66 : 1));
-      if (span < 21 || !r.dryLand(u,v,.5*span/SCALE) || inCreek(u,v,.5*span/SCALE)) continue;
+      const span = min(margin*1.55, (42 + growth*33 + 19*t(5)) * (z > 3150 ? .66 : 1));
+      if (span < 15 || !r.dryLand(u,v,.65*span/SCALE) || inCreek(u,v,.65*span/SCALE)) continue;
       // 低地四季沿用常綠底色，只有換季時會重畫的高地和沙丘換葉。
       const autumn = z >= lowestSnow || soil ? term === 'winter' ? .42 : term === 'first' ? .19 : 0 : 0;
-      const dry = .15 + cover[2]!*.36 + cover[4]!*.35 + coast*.24 + autumn + .22*(1-growth)
-        + min(.24,max(-.2,(1080-annualRain(u,v))/1100));
-      const row = t(6) < shade ? 2 : t(7) < dry ? 1 : 0;
-      const col = floor(t(8)*variants), tall = span*(.4 + t(9)*.34)*(row === 2 ? .79 : 1);
+      const dry = .04 + cover[2]!*.36 + cover[4]!*.35 + coast*.24 + autumn + .2*(1-growth)
+        + min(.24,max(-.2,(1080-rain)/1100));
+      const row = t(6) < max(shade,.55*wet) ? 2 : t(7) < dry ? 1 : 0;
+      const col = floor(t(8)*variants), tall = span*(.49 + t(9)*.22);
       brush ??= brushes(density);
-      g.globalAlpha = (.46 + t(10)*.42) * (.8+.2*open) * (1-snow) * (1-.21*shade);
+      g.globalAlpha = (.73 + t(10)*.25) * (1-snow) * (1-.2*shade);
       g.drawImage(brush, col*width*density, row*height*density, width*density, height*density,
         x-span/2, y-tall*.56, span, tall);
-      if (growth < .56 || t(11) > .15 || z > 3150) continue;
-      const accent = row === 2 ? art.fern : art.reed;
-      if (!accent?.naturalWidth) continue;
-      const w = span*(.17 + .13*t(12)), h = w*accent.naturalHeight/accent.naturalWidth;
-      g.drawImage(accent,x-w*.5,y-h*.84,w,h);
+      if (span<39 || t(11)>.08+.45*growth || z>3150 || use.nearMarker(u,v)) continue;
+      const damp = z<2450 && !coast && soil!=='dune' && t(12)<wet*.73+shade*.27;
+      const litter = art['ground-litter'];
+      if (litter?.naturalWidth && snow<.1 && !coast && soil!=='dune' && t(13)<.34+shade*.42) {
+        const bed = z>2400 ? 2 : damp ? t(14)<.48 ? 3 : 0 : 1;
+        g.drawImage(litter,floor(t(15)*3)*256,bed*128,256,128,x-span*.44,y-span*.19,span*.88,span*.42);
+      }
+      const accent = damp ? art.fern : t(16)<.4 ? art[t(17)<.48?'rock-a':'rock-b']
+        : z<2250 && t(18)<.45 ? art.lily : art.reed;
+      if (!accent?.naturalWidth || !accent.naturalHeight) continue;
+      const w = span*(damp ? .31+.24*t(19) : .13+.17*t(19)), h = w*accent.naturalHeight/accent.naturalWidth;
+      g.drawImage(accent,x-w*.5,y-h*.73,w,h);
     }
   }
   g.restore();

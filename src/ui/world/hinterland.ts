@@ -8,7 +8,7 @@ import { paddies, paddyOnTile } from './field-corner.ts';
 import { rootsBed, meadow } from './crops.ts';
 import type { Art, Growth } from './land.ts';
 
-export const yardArt = ['grain','prop-dorn-cart','prop-cart','logs','roots','prop-fishrack','rope'];
+export const yardArt = ['grain','wheat-terrace','prop-dorn-cart','prop-cart','logs','roots','prop-fishrack','rope'];
 type Work = 'wheat'|'radish'|'mine'|'empty'|'tea'|'roots'|'grain'|'fish'|'pasture'|'wood';
 type Yard = ReturnType<typeof plotsAt>[number] & { town:string; work:Work; side:number };
 type Paint = CanvasRenderingContext2D;
@@ -173,7 +173,10 @@ const props:Record<Work,readonly [key:string,meters:number,x:number,y:number][]>
 
 export function yardArtNear(r:Realm,x:number,y:number):string[] {
   const needed = new Set<string>();
-  if (plotsAt(r,(x-50)*SCALE,(y-50)*SCALE,100*SCALE).some(p=>p.kind==='wheat')) needed.add('grain');
+  if (plotsAt(r,(x-50)*SCALE,(y-50)*SCALE,100*SCALE).some(p=>p.kind==='wheat')) {
+    needed.add('grain');
+    needed.add('wheat-terrace');
+  }
   for (const p of plan(r)) if (hypot(p.x/SCALE-x,p.y/SCALE-y)<50)
     for (const [key] of props[p.work]) if (yardArt.includes(key)) needed.add(key);
   return [...needed];

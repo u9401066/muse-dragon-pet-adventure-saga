@@ -353,7 +353,7 @@ export class Country {
         shades.push(this.root(g.key, x, y, g.y, w, h, g.flip,origin,undefined,shown,choice?.col).setAlpha(.8));
       }
       tree.setData('sway', /banyan|camphor|cypress|fern|rain|taiwania|fir/.test(g.key) ? sample(Math.round(g.x), Math.round(g.y), 3) * 6 : null);
-      if (g.h > 52 && reliefWeight(this.realm, g.x, g.y) > .1) this.shadows.track(tree, 'tree');
+      if (g.h > 52 && (choice || plan || reliefWeight(this.realm, g.x, g.y) > .1)) this.shadows.track(tree, 'tree');
       return tree;
     });
     this.uproot(key);
@@ -564,7 +564,13 @@ export class Country {
         if (way?.flatten) item.shade.displayHeight = width * .22;
         parts.push(item.shade);
       }
-      if (f.key==='taiwania' || f.key==='camphor' && way?.tall) this.shadows.track(img,'tree');
+      if (f.trunk!==undefined) {
+        img.setOrigin(f.trunk,foot);
+        const trunk={key:'camphor',x:f.x,y:f.y,w:img.displayWidth,h:img.displayHeight,flip:false};
+        const releaseTree=this.passage.standing(trunk,this.fixtures.filter(a=>a!==f));
+        if(releaseTree)img.once('destroy',releaseTree);
+        this.shadows.track(img,'tree');
+      } else if (f.key==='taiwania' || f.key==='camphor' && way?.tall) this.shadows.track(img,'tree');
       else if (!field && reliefWeight(this.realm, f.x, f.y) > .1 && !way?.tall)
         this.shadows.track(img, f.resident ? 'folk' : img.displayHeight > 112 ? 'house' : 'verge');
       this.write(f, item);
@@ -583,7 +589,7 @@ export class Country {
       for (const g of this.groves.get(`${i}/${j}`)?.images ?? []) if (g.depth > 0 && !this.animals.has(g)) yield g;
     for (const [f, { img }] of this.built) if (this.woody(f)) yield img;
   }
-  private woody = (f: Fixture): boolean => !!f.way?.tall && !!this.art[f.key];
+  private woody = (f: Fixture): boolean => !!f.way?.tall && (f.trunk!==undefined||!!this.art[f.key]);
   /** 樹梢隨風輕擺；被擋住的人還會在樹前面描出輪廓 */
   /** halted：在時間停住的地方待了多久。樹從停住的那一刻接著晃。gust：強風，0 到 1，樹晃得大。rough：下雪或大風，鳥躲起來 */
   update(time: number, party: Party, halted = 0, gust = 0, rough = false): void {

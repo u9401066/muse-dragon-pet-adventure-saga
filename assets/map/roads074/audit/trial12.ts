@@ -7,6 +7,7 @@ import { indexMarks, nearestMark, nearestPlace } from '../../../../src/engine/ro
 import { journeys } from '../journeys.ts';
 
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { relative } from 'node:path';
 import { dimensions } from '../../../../scripts/webp.ts';
 import { vergePages } from '../../../../src/ui/realm.ts';
@@ -20,12 +21,18 @@ function checkLedger() {
   const csv=readFileSync(import.meta.dir+'/ledger12.csv','utf8').trim().split(/\r?\n/).slice(1);
   const expected=new Set(csv);
   assert.equal(csv.length,vergePages.length);
-  const files=new Set<string>();
+  const files=new Set<string>(), owners=new Map<string,string>();
   for (const p of vergePages) {
     const at=initial.find(q=>q.at[0]===p.at[0]&&q.at[1]===p.at[1]);
     const [x,y,w,h,width,height,foot]=boundsFor.get(p.url)!;
     const path=relative(process.cwd(),p.url);
-    assert.deepEqual(dimensions(readFileSync(p.url)),[width,height],p.id+' 圖片尺寸改變');
+    const bytes=readFileSync(p.url);
+    assert.deepEqual(dimensions(bytes),[width,height],p.id+' 圖片尺寸改變');
+    assert(path.startsWith('assets/maps/ways085/'),p.id+' 未使用專屬原圖');
+    const digest=createHash('sha256').update(bytes).digest('hex');
+    assert(!owners.has(digest),p.id+' 和 '+owners.get(digest)+' 的原圖完全相同');
+    owners.set(digest,p.id);
+    assert(bytes.toString('ascii',12,16)==='VP8X' && (bytes[20]! & 16),p.id+' 缺少透明圖層');
     const row=[at?.id,p.id,p.kind,p.name,path,width,height,x,y,w,h,foot,p.tall].join(',');
     assert(expected.delete(row),p.id+' 和清冊不符 '+row);
     files.add(path);
