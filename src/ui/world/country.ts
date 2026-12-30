@@ -1,3 +1,4 @@
+import { SceneryPassage } from '../../../assets/maps/turns/passage.ts';
 import { bedding, alternative, formRoot, fitForm, formsFor } from '../../../assets/maps/grounding/community.ts';
 import { forestFoot, lowSize, mountForest, mountLow, rootOf, ROOTS, UNDER } from '../../../assets/maps/grounding/forest.ts';
 import { deckLayout, deckScale } from '../../../assets/map/crossings070/deck.ts';
@@ -113,6 +114,7 @@ export class Country {
   private span = 0;
   private wanted = new Set<Fixture>();
   readonly paths: TownPaths;
+  private readonly passage: SceneryPassage;
   private fixtures: Fixture[] = [];
   private built = new Map<Fixture, Landmark>();
   private pending = new Set<Fixture>();
@@ -135,7 +137,8 @@ export class Country {
     if (stock.plan !== plan || stock.term !== sun.term || laidOn({term:sun.term,story:stock.story??[]})!==laidOn(sun)) stock.clear(scene.textures);
     this.relief = plan.relief; this.ground = plan.ground; this.span = plan.span;
     this.sight = new Sight(scene, party); this.glade = new Glade(still);
-    this.paths = new TownPaths(realm);
+    this.passage = new SceneryPassage(TILE, realm, marks);
+    this.paths = new TownPaths(realm, this.passage);
     for (const [gate, dx] of plan.walls) this.paths.add(gate, dx);
     this.tides=new Tides(scene,realm,still);
     // 地面烘焙只用原圖，樹石也等真正出現在視野附近才上傳。
@@ -310,6 +313,7 @@ export class Country {
       return tree;
     });
     this.uproot(key);
+    this.passage.register(key, layout, growth, this.fixtures);
     if(missing.size) this.sparse.set(key,missing);
     this.groves.set(key, {rainTree:layout.some(g=>g.key==='rain-tree'||g.key==='rain-tree-winter'),images:growth.filter((g):g is Image=>!!g).concat(shades),release});
   };
@@ -319,6 +323,7 @@ export class Country {
     trees.images.forEach(g => g.destroy());
     for (const leave of trees.release) leave();
     this.seasonalTrees.delete(key);
+    this.passage.drop(key);
     this.groves.delete(key);
     this.sparse.delete(key);
   }
@@ -585,5 +590,5 @@ export class Country {
     }
     this.sight.paint();
   }
-  destroy(): void { this.gone = true; this.edge.plan([], []); this.draft.keep([]); this.groves.clear(); this.wanted.clear(); for (const k of [...this.tiles.keys()]) this.drop(k); this.built.clear(); this.local.clear(); }
+  destroy(): void { this.gone = true; this.edge.plan([], []); this.draft.keep([]); this.groves.clear(); this.passage.clear(); this.wanted.clear(); for (const k of [...this.tiles.keys()]) this.drop(k); this.built.clear(); this.local.clear(); }
 }

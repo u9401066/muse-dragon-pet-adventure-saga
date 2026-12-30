@@ -1,5 +1,5 @@
 /**
- * 王國地圖上能走到哪裡，只在這裡決定：白霧、水與斷崖（realm.ts）→ 屋牆（walls.ts）→ 橋（bridges.ts）→ 上船（ferry.ts）。
+ * 王國地圖上能走到哪裡，只在這裡決定：白霧、水與斷崖（realm.ts）→ 屋牆與樹石（walls.ts）→ 橋（bridges.ts）→ 上船（ferry.ts）。
  * 只算位置，不碰畫面。一步從 walk 進出；畫面照回報停步、說話或問要不要搭船。
  * 之後有新的窄路，也是在這條路上加一段，不要在場景裡另外攔。
  */
@@ -60,7 +60,13 @@ export function follow(realm: Realm, walls: TownPaths, leader: Readonly<Point>):
     }
     p.x = leader.x; p.y = leader.y;
   };
-  return (p) => { walls.constrain(p); dodge(p); ontoDeck(realm, p); };
+  return (p) => {
+    walls.constrain(p);
+    dodge(p);
+    const end = walls.avoidScenery(leader, p);
+    if (end !== p) { p.x = end.x; p.y = end.y; dodge(p); }
+    ontoDeck(realm, p);
+  };
 }
 
 // 螢幕座標往下是南，向東走的左側便是北。偏移量只占半個路面的一部分，讓出路肩給夥伴。
