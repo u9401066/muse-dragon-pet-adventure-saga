@@ -1,0 +1,45 @@
+import { tileUse } from '../../../src/ui/world/land.ts';
+import { afterEach, expect, test } from 'bun:test';
+import { giveBack, lend } from '../../../tests/kit/borrow.ts';
+import { SCALE as S } from '../../../src/engine/realm.ts';
+import { realm } from '../../../src/ui/realm.ts';
+import { groundCover } from '../../../src/ui/world/vegetation.ts';
+import { plotsAt, cultivated } from '../../maps/route-land/fields.ts';
+import { hinterland } from '../../../src/ui/world/hinterland.ts';
+import { paintMeadow } from './meadow.ts';
+
+afterEach(giveBack);
+
+test('三燈灣與田邊草叢在兩種畫質下同址，跨磚仍接續，積雪埋住草葉', () => {
+  const r = realm(), tile = 512;
+  const ink = new Proxy({ createRadialGradient: () => ({addColorStop() {}}) },
+    {get: (o, k) => Reflect.get(o,k) ?? (() => {})});
+  lend('document', {createElement: () => ({getContext: () => ink})});
+  const draw = (X: number, Y: number, density: number, term: 'first'|'winter' = 'first') => {
+    const fields = plotsAt(r,X,Y,tile).concat(hinterland(r,X,Y,tile));
+    const marks: number[][] = [];
+    const g = {
+      save() {}, restore() {},
+      drawImage(_: unknown, sx: number, sy: number, _w: number, _h: number,
+        a: number, b: number, w: number, h: number) {
+        const x = a+w/2, y = b+h*.56;
+        expect(cultivated(fields,x,y)).toBeFalse();
+        expect(['.', 't']).toContain(r.ground(x/S,y/S));
+        expect(r.verge(x/S,y/S)*S).toBeGreaterThanOrEqual(w/2);
+        marks.push([x,y,sx/density,sy/density,w,h]);
+      },
+    } as unknown as CanvasRenderingContext2D;
+    paintMeadow(g,r,X,Y,tile,{},density,(x,y) => groundCover(r,x/S,y/S,term),term,term,tileUse(r,X,Y));
+    return marks;
+  };
+  const X = 49*tile, Y = 108*tile;
+  const coast = draw(X,Y,1);
+  expect(coast.length).toBeGreaterThan(70);
+  expect(draw(X,Y,1.5)).toEqual(coast);
+  const seam = (rows: number[][]) => rows.filter(([x]) => Math.abs(x!-X)<20);
+  expect(seam(coast).length).toBeGreaterThan(0);
+  expect(seam(draw(X-tile,Y,1))).toEqual(seam(coast));
+  const yard = hinterland(r,0,0,80000)[0]!;
+  expect(draw(yard.x-256,yard.y-256,1).length).toBeGreaterThan(0);
+  expect(draw(575*S-256,425*S-256,1,'winter')).toHaveLength(0);
+});

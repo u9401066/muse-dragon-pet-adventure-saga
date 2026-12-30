@@ -1,0 +1,101 @@
+import { afterEach, beforeEach, expect, test } from 'bun:test';
+import { readFileSync } from 'node:fs';
+import { dimensions } from '../../../scripts/webp.ts';
+import { spans } from '../../../src/engine/bridges.ts';
+import { approaches } from '../../../src/engine/creeks.ts';
+import { inCreek } from '../../../src/engine/landform/streams.ts';
+import { HALF, SCALE as S } from '../../../src/engine/realm.ts';
+import { realm } from '../../../src/ui/realm.ts';
+import { roadFile } from '../../../src/ui/road/art.ts';
+import { Ground, TILE, tileUse, type Art, type Growth } from '../../../src/ui/world/land.ts';
+import { LOOK } from '../../../src/ui/world/land-art.ts';
+import { giveBack, lend } from '../../../tests/kit/borrow.ts';
+import { cultivated, plotsAt } from '../../maps/route-land/fields.ts';
+import { footprint } from '../../maps/turns/footprint.ts';
+import { roadSurface } from './surface.ts';
+import { storyBend } from './bends.ts';
+import { shoulders } from './shoulder.ts';
+
+const r = realm();
+const art = Object.fromEntries(['reed','tea','fern','rock-a','rock-b','ground-litter'].map(key => {
+  const [naturalWidth,naturalHeight] = dimensions(readFileSync(roadFile(key)))!;
+  return [key,{naturalWidth,naturalHeight}];
+})) as Art;
+const ground: Ground = Object.assign(Object.create(Ground.prototype), {realm:r,art});
+const { lane:road, path:trail } = roadSurface(r);
+
+beforeEach(() => lend('Path2D',class { moveTo() {} lineTo() {} closePath() {} }));
+afterEach(giveBack);
+
+// 走實際地磚的全路取樣和圖集裁切流程，記錄新添的低草、礫石和枯枝。
+function draw(X: number, Y: number, images = art) {
+  const plots: Growth[] = [];
+  let x = 0, y = 0, flip = false;
+  const brush = {
+    save() {}, restore() {}, scale() { flip = true; },
+    translate(a:number,b:number) { x=a; y=b; flip=false; },
+    drawImage(_:unknown, u:number, v:number, _w:number, _h:number, _x:number, _y:number, w:number, h:number) {
+      plots.push({key:'枯葉'+(u/256+v/128*3),x,y,w,h,flip});
+    },
+  } as unknown as CanvasRenderingContext2D;
+  const verge = shoulders(brush,r,() => LOOK[1]!,'',() => {});
+  ground['along'](road,X,Y,10,verge.collect);
+  ground['along'](trail,X,Y,10,verge.trail);
+  verge.grow({X,Y,tile:TILE,art:images,road,trail,white:'first',use:tileUse(r,X,Y),
+    stamp(key,x,y,w,h,flip) { plots.push({key,x,y,w,h,flip}); }});
+  return plots;
+}
+const around = (u:number,v:number) => draw(u*S-TILE/2,v*S-TILE/2);
+
+test('沿大路走到林間與三燈灣，路肩長出在地草石，跨磚與折返仍是同一叢', () => {
+  const grove = around(485.13,778.28), shore = around(521,1153.25);
+  expect(grove.some(a => a.key==='fern')).toBeTrue();
+  expect(grove.some(a => a.key==='tea')).toBeTrue();
+  expect(grove.some(a => a.key.startsWith('枯葉'))).toBeTrue();
+  expect(shore.some(a => a.key==='reed')).toBeTrue();
+  expect(shore.some(a => a.key.startsWith('rock-'))).toBeTrue();
+  expect(around(...r.k.center.at)).toHaveLength(0);
+  expect(around(485.13,778.28)).toEqual(grove);
+  expect(draw(485*S,778*S,{})).toHaveLength(0);
+  let count = 0;
+  for (const [u,v] of [[485.13,778.28],[521,1153.25],[748.99,701.23]] as const) {
+    const X = Math.round(u*S/TILE)*TILE, Y = Math.floor(v*S/TILE)*TILE;
+    const seam = (a:Growth) => Math.abs(a.x-X)<a.w/2;
+    const left = draw(X-TILE,Y).filter(seam);
+    expect(draw(X,Y).filter(seam)).toEqual(left);
+    count += left.length;
+  }
+  expect(count).toBeGreaterThan(0);
+});
+
+test('路緣只留低芽細石，避開車轍、橋臺、田埂、故事圈與水面', () => {
+  const coast = approaches(r).find(q => q.id===41)!;
+  const paths = storyBend(r,coast);
+  const farms = plotsAt(r,0,0,80000);
+  const bridges = spans(r);
+  let edge = 0;
+  for (const [u,v] of [[485.13,778.28],[521,1153.25],[610,752],[631,380],
+    ...bridges.slice(0,4).map(b => [b.x/S,b.y/S] as const)] as const) {
+    for (const a of around(u,v)) {
+      const x = a.x, y = a.y-a.h/2, room = Math.hypot(a.w,a.h)/2;
+      const wide = ((road.near(x/S,y/S,3)?.d ?? 3)-HALF.road)*S-room;
+      const thin = ((trail.near(x/S,y/S,3)?.d ?? 3)-HALF.trail)*S-room;
+      expect(wide).toBeGreaterThanOrEqual(-8);
+      expect(thin).toBeGreaterThanOrEqual(-6);
+      if (Math.min(wide,thin)<0) {
+        expect(a.h).toBeLessThanOrEqual(13);
+        edge++;
+      }
+      expect(footprint(a)).toBeNull();
+      expect(r.dryLand(x/S,y/S,room/S)).toBeTrue();
+      expect(inCreek(x/S,y/S,room/S)).toBeFalse();
+      expect(cultivated(farms,x,y)).toBeFalse();
+      expect(bridges.some(b => Math.abs((x-b.x)*b.c+(y-b.y)*b.s)<b.span/2+room &&
+        Math.abs((y-b.y)*b.c-(x-b.x)*b.s)<72+room)).toBeFalse();
+      expect(Math.hypot(x-coast.spot.at[0]*S,y-coast.spot.at[1]*S)).toBeGreaterThanOrEqual(31+room);
+      for (const line of [coast.bed,paths])
+        expect(line.some(p => Math.hypot(x-p.x,y-p.y)<p.radius+room)).toBeFalse();
+    }
+  }
+  expect(edge).toBeGreaterThan(0);
+});

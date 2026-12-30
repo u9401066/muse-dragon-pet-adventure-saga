@@ -1,10 +1,13 @@
+import type { RoadProbe } from '../road051/surface.ts';
 import { ferryGround } from './wharf.ts';
 import { sample, type Realm } from '../../../src/engine/realm.ts';
 import { approaches, type Approach, type Bed } from '../../../src/engine/creeks.ts';
+import { storyBend, type StoryStep } from '../road051/bends.ts';
 
 type Paint = CanvasRenderingContext2D;
 type Stamp = (key:string,x:number,y:number,w:number,h:number,flip:boolean)=>void;
 type Ink = string | CanvasPattern;
+type TrailTone = { road:string; dust:string };
 const { abs, PI, atan2, cos, sin } = Math;
 
 // 各層一次填滿。所有紋理和岸邊小物使用世界座標，跨地磚不重新抽樣。
@@ -65,22 +68,69 @@ function channel(g:Paint, q:Approach, stamp:Stamp, visible:(p:Bed,pad:number)=>b
     }
   }
 }
-function footpath(g:Paint,path:Bed[],id:number,soil:Ink) {
-  for (const n of [13,9,6,3]) band(g,path,n,'#57391f1a');
-  band(g,path,0,soil); band(g,path,0,'#bd8c5c45'); band(g,path,-5,'#f3d19626');
-  for (const [i,p] of path.entries()) {
-    const a=path[i-1]??p,b=path[i+1]??p,angle=atan2(b.y-a.y,b.x-a.x);
-    for (const sign of [-1,1]) {
-      const r=sign*(p.radius+sample(i,id,sign+31)*9-4),x=p.x-sin(angle)*r,y=p.y+cos(angle)*r;
-      const size=1+sample(id,i,sign+65)*3;
-      oval(g,x,y,size,size*.6,'#59483280'); oval(g,x,y-1,size*.85,size*.35,'#ebcf958f');
+// 各層共用同一條弧線，沿法線描兩岸。越接近圖腳，留下的土色越少。
+function ribbon(path:readonly StoryStep[],extra:number,reach:number,scale=1) {
+  const shape=new Path2D(), last=Math.ceil(reach*(path.length-1));
+  for(const side of [1,-1])for(let i=0;i<=last;i++){
+    const j=side===1?i:last-i, p=path[j]!, t=j/(path.length-1);
+    const taper=Math.sqrt(Math.max(0,Math.min(1,(reach-t)*8)));
+    const fringe=Math.min(1,j/6)*(.75*sin(j*.54+side)+.5*sin(p.x*.33+p.y*.21));
+    const w=side*taper*Math.max(0,Math.min(p.room,p.radius*scale+extra+fringe));
+    const x=p.x+w*p.nx,y=p.y+w*p.ny;
+    if(i===0&&side===1)shape.moveTo(x,y);else shape.lineTo(x,y);
+  }
+  shape.closePath();
+  return shape;
+}
+
+function footpath(g:Paint,path:readonly StoryStep[],q:Approach,soil:Ink,tone:TrailTone,probe?:RoadProbe) {
+  g.save();
+  const {id}=q;
+  const bed = ribbon(path, 0, 1);
+  // 同色底土分段淡出。接縫只上土色，沒有橫越支路的深色圈。
+  g.fillStyle=soil;
+  g.globalAlpha=.17; g.fill(ribbon(path,5,1));
+  g.globalAlpha=.23;
+  const finish=probe?.beforeBed(g,id,path,bed);
+  g.fill(bed);
+  finish?.();
+  g.globalAlpha=.36; g.fill(ribbon(path,0,.9));
+  g.globalAlpha=.53; g.fill(ribbon(path,0,.79));
+  g.globalAlpha=1; g.fill(ribbon(path,0,.68));
+  g.fillStyle=tone.road+'44'; g.fill(ribbon(path,0,.83));
+  g.fillStyle=tone.dust+'20'; g.fill(ribbon(path,0,.75,.8));
+  // 碎石疏密沿著整條彎道取樣，不沿圓盤排成一圈。
+  for(const [i,p] of path.entries())for(const side of [-1,1]){
+    const t=(n:number)=>sample(id,i,n+side*11);
+    if(t(2)<.57)continue;
+    const size=.7+t(3)**2*2.5;
+    const w=p.radius*(.42+.7*t(4));
+    if(w+size+1>p.room)continue;
+    const x=p.x+side*w*p.nx,y=p.y+side*w*p.ny;
+    oval(g,x,y,size,size*.56,'#67452659');
+    oval(g,x-size*.14,y-size*.37,size*.72,size*.31,tone.dust+'92');
+  }
+  // 轉身去看岸邊地標的人只踩鬆了幾小塊土。碎步由故事圈往圖腳走，留在乾岸上。
+  const tip=path.at(-1)!, end=q.path.at(-1)!;
+  if(Math.hypot(tip.x-end.x,tip.y-end.y)>1){
+    for(let i=5;i<q.path.length-1;i++){
+      const p=q.path[i]!, t=(n:number)=>sample(id,i,n+54);
+      const x=p.x+10*t(0)-5, y=p.y+7*t(1)-3.5;
+      if(!q.ditch && q.bed.some(b=>Math.hypot(b.x-x,b.y-y)<b.radius+13))continue;
+      oval(g,x,y,7+6*t(2),4+3*t(3),tone.road+'24');
+      if(t(4)>.35){
+        oval(g,x,y,2+t(5)*2,1.5,'#69442944');
+        oval(g,x,y-1,1+t(6)*2,.75,tone.dust+'62');
+      }
     }
   }
+  g.restore();
 }
-export function storyGround(g:Paint,r:Realm,X:number,Y:number,tile:number,soil:Ink,stamp:Stamp) {
+export function storyGround(g:Paint,r:Realm,X:number,Y:number,tile:number,soil:Ink,stamp:Stamp,
+  lookAt?:(x:number,y:number,t:number)=>TrailTone,probe?:RoadProbe) {
   const visible=(p:{x:number;y:number},pad:number)=>abs(p.x-X-tile/2)<tile/2+pad && abs(p.y-Y-tile/2)<tile/2+pad;
   for (const q of approaches(r)) {
-    const {bed,site,path,terrain,id}=q;
+    const {bed,site,terrain,id}=q;
     if (!visible(site,q.inlet ? 1950 : 980)) continue;
     if (bed.length) {
       if (bed.some(p=>visible(p,215))) channel(g,q,stamp,visible);
@@ -94,16 +144,8 @@ export function storyGround(g:Paint,r:Realm,X:number,Y:number,tile:number,soil:I
         oval(g,x,y,3,2,'#81664784');
       }
     }
-    if (!site.dock) {
-      footpath(g,path,id,soil);
-      // 道路末端鬆散的腳印和碎石，把光圈接回前庭。
-      const p=path[0]!;
-      for(let i=0;i<36;i++) {
-        const x=p.x+sample(id,i,56)*62-31, y=p.y+sample(id,i,91)*42-13;
-        oval(g,x,y,5+sample(id,i,83)*7,4,'#a8805320');
-        oval(g,x,y,1+sample(id,i,68)*2,1,'#ffe6ae50');
-      }
-    }
+    const path=storyBend(r,q), start=path[0];
+    if(start)footpath(g,path,q,soil,lookAt?.(start.x,start.y,.5)??{road:'#c89a6a',dust:'#fff0c0'},probe);
     if (terrain==='bridge') {
       // 木匠還沒鋪完橋板，對岸只留小段被草蓋住的工徑。
       for (let n=0;n<22;n++) {

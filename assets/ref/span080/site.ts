@@ -3,11 +3,6 @@ import {resolve,relative} from 'node:path';
 const root=resolve(import.meta.dir,'..','..');
 const inspect=process.env.ROAD_INSPECT==="1";
 const pack=await Bun.build({entrypoints:[import.meta.dir+(inspect?"/inspect/scan.ts":process.env.ROAD_WALK==="1"?"/inspect/ride.ts":"/probe.ts")],target:'browser',define:{'process.env.NODE_ENV':'"production"'},plugins:[{name:'art',setup(b){
- if(inspect)b.onLoad({filter:/src\/ui\/world\/land\.ts$/},async ({path})=>{
-   const source=await Bun.file(path).text(),mark="for (const [p, w] of lanes) line(p, soil, w);";
-   if(!source.includes(mark))throw Error("地磚繪法已變，請同步更新取樣位置");
-   return {loader:"ts",contents:source.replace(mark,mark+"window.readRoad(g,lanes);")};
- });
  b.onLoad({filter:/\.(webp|mp3|png|svg|jpg|woff2|ttf|css)$/},({path})=>({loader:'js',contents:'export default '+JSON.stringify('/'+relative(root,path))}))
 }}]});
 if(!pack.success)throw new AggregateError(pack.logs);

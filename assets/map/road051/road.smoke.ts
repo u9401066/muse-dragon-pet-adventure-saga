@@ -1,3 +1,5 @@
+import { trampled, turnSpace, pebbleMargin } from './tread.ts';
+import { roadSurface } from './surface.ts';
 import { curvedLines } from './bends.ts';
 import { Lines, type Pt } from '../../../src/engine/realm.ts';
 import { roads } from '../../../docs/roads080/routes.json';
@@ -74,4 +76,26 @@ test('兩版實際路網的弧線折返不變，端點與岔口留在原地，�
       expect(max).toBeLessThan(half*.16);
     }
   }
+});
+
+test('土路邊緣起伏不吃掉行走帶，急彎讓車轍淡出，石滬前不排一圈碎石', () => {
+  const width = HALF.trail*SCALE;
+  let previous = trampled(0, 1);
+  for (let n=1; n<256; n++) {
+    const w=trampled(n, 1);
+    expect(w).toBeGreaterThanOrEqual(width);
+    expect(w).toBeLessThan(width+6);
+    expect(Math.abs(w-previous)).toBeLessThan(2.2);
+    previous=w;
+  }
+  const road = new Lines([[[0,0],[10,0],[2,1]]]);
+  const wear = turnSpace(road);
+  expect(wear(10*SCALE,0)).toBe(0);
+  expect(wear(0,0)).toBe(1);
+  expect(wear(8*SCALE,0)).toBeGreaterThan(0);
+  expect(wear(8*SCALE,0)).toBeLessThan(1);
+  const surface = roadSurface(world);
+  expect(roadSurface(world)).toBe(surface);
+  const [x,y] = surface.path.lines[41]!.at(-1)!;
+  expect(pebbleMargin(surface.lane,surface.path,x*SCALE,y*SCALE+width)).toBe(.3);
 });

@@ -4,7 +4,10 @@ import { forestFloor, undergrowth } from '../../../assets/maps/grounding/underst
 import { paintContact } from '../../../assets/maps/grounding/contact.ts';
 import { rootOf } from '../../../assets/maps/grounding/forest.ts';
 import { fieldScenery, relicsOf, walkOf } from '../../../assets/map/road051/observations.ts';
-import { curvedLines } from '../../../assets/map/road051/bends.ts';
+import { pebbleMargin } from '../../../assets/map/road051/tread.ts';
+import { landUse } from '../../../assets/map/road051/land-use.ts';
+import { paintMeadow } from '../../../assets/map/road051/meadow.ts';
+import { roadSurface, type RoadProbe } from '../../../assets/map/road051/surface.ts';
 import { routeFlora } from '../../../assets/map/road051/flora.ts';
 import { habitatMix, pickPlant } from '../../../assets/map/road051/mix.ts';
 import { crossingLayers } from '../../../assets/map/crossings070/layer.ts';
@@ -22,8 +25,8 @@ import { cascades, riverEdge } from './gorge.ts';
 import { animalArt, animalAt, animalBand, roadsideAnimals, nearMarker } from './fauna.ts';
 import { hillshade, escarpment, uphill, shelf, cleftRim } from './range.ts';
 import { cleftEnds, northLookout, school, schoolGate } from '../../engine/landform/school.ts';
-import { byDitch, fieldCorner } from './field-corner.ts';
-import { habitatElevation, sedimentAt } from '../../engine/landform/ecology.ts';
+import { byDitch, fieldCorner, paddies } from './field-corner.ts';
+import { habitatElevation } from '../../engine/landform/ecology.ts';
 import { snowTerm } from '../../engine/weather.ts';
 import { buried, canopy, standForWinter, crownHeight, groundCover, snowCover, vegetationAt } from './vegetation.ts';
 import { raft } from '../../engine/landform/cape-journey.ts';
@@ -34,7 +37,6 @@ import { riparian } from './riparian.ts';
 import { outletPath, outletHalf } from '../../engine/landform/outlet.ts';
 import { shallows, mouth, paintTarn, sourceBanks } from './riverbed.ts';
 import { paintBridgeBanks } from './bridge-banks.ts';
-import { without } from '../../engine/laid.ts';
 import { grownOver, paintBarriers, paintCulverts, paintOldRoads } from './old-roads.ts';
 import { tributaries } from '../../engine/landform/tributaries.ts';
 import { channels, creekHalf, feeders, inCreek } from '../../engine/landform/streams.ts';
@@ -62,6 +64,16 @@ import { LOOK, type Look } from './land-art.ts';
 
 export type Art = Record<string, HTMLImageElement>;
 export const TILE = 512;
+
+/** 草甸和路肩共用外擴的田界，地磚交界兩側也看得到同一座農舍。 */
+export function tileUse(r: Realm, X: number, Y: number) {
+  const farms = plotsAt(r, X-300, Y-300, TILE+600);
+  farms.push(...hinterland(r, X-300, Y-300, TILE+600), ...paddies);
+  return landUse(r, X, Y, TILE, {
+    farms, byDitch, nearMarker,
+    clearOfTrees: trailClearing(X-64, Y-64, TILE+128) ? clearOfTrees : undefined,
+  });
+}
 const S = SCALE, PAD = 2, { abs, cos, floor, hypot, max, min, sin, PI } = Math;
 type Paint = CanvasRenderingContext2D;
 
@@ -315,8 +327,8 @@ export class Ground {
   }
 
   /** 畫一塊地面，邊緣多畫 PAD 像素，拼起來沒有縫 */
-  tile(i: number, j: number): HTMLCanvasElement {
-    const draft = this.layers(i, j);
+  tile(i: number, j: number, probe?: RoadProbe): HTMLCanvasElement {
+    const draft = this.layers(i, j, false, sun.term, probe);
     let part = draft.next();
     while (!part.done) part = draft.next();
     return part.value;
@@ -325,7 +337,7 @@ export class Ground {
   /** 只有 el 與 g 隨筆畫跨幀。共用的 mask、layer 必須在同段內建好並貼完，
    * 這樣縮放或轉向時就能插隊製作另一塊前景地磚。
    * term：照哪一季畫作物。平常就是現在這一季；開存檔以前先備地磚時，故事的季節還沒換上，要另外給。 */
-  *layers(i: number, j: number, background = false, term = sun.term): Generator<void, HTMLCanvasElement> {
+  *layers(i: number, j: number, background = false, term = sun.term, probe?: RoadProbe): Generator<void, HTMLCanvasElement> {
     // 道路、田埂、石縫直接在高密度畫布落筆。柔邊遮罩仍共用原尺寸的暫存畫布。
     const el = document.createElement('canvas'); el.width = el.height = (TILE + PAD * 2) * this.density;
     const g = el.getContext('2d', { alpha: false })!, X = i * TILE, Y = j * TILE, realm = this.realm;
@@ -427,13 +439,17 @@ export class Ground {
     });
 
     if (nearRoute(realm, X, Y, TILE, 164)) this.grid(X, Y, 134, 164, (x, y) => hill(realm, x, y, lookAt(x, y, .5), wash));
-    const fields = plotsAt(realm, X, Y, TILE);
+    const fields = plotsAt(realm, X, Y, TILE), yards=hinterland(realm,X,Y,TILE);
+    // 先讓植被沿著坡面長，再蓋上田畦、砂岸、河水與人踩出來的路。
+    yield;
+    const use=tileUse(realm,X,Y);
+    paintMeadow(g,realm,X,Y,TILE,this.art,this.density,at,term,white,use);
+    yield;
     if(sedimentTile(X,Y,TILE)) {
       this.grid(X,Y,47,110,soilBrush(g,realm,term,wash,stamp,(u,v)=>skyAt(sun,u,v).water));
     }
     terraces(g, this.layer, fields, this.art,term);
     fieldCorner(g, this.layer, this.art, X, Y, TILE,term);
-    const yards=hinterland(realm,X,Y,TILE);
     drawHinterland(g,this.layer,yards,this.art,term);
     fields.push(...yards);
 
@@ -703,7 +719,9 @@ export class Ground {
         mask.addPath(deck,new DOMMatrix().translate(b.x,b.y).rotate(b.angle*180/PI));
         g.clip(mask,'evenodd');
       }
-      const lane = curvedLines(this.roadInk(), HALF.road), road = strokes(lane, X, Y, 150), trail = strokes(curvedLines(realm.trails, HALF.trail), X, Y, 110), wide = HALF.road * S * 2, thin = HALF.trail * S * 2, soil = texture('ground-dirt', '#c39a6d'), lanes = [[road, wide], [trail, thin]] as const;
+      const { lane, path } = roadSurface(realm);
+      const road = strokes(lane, X, Y, 150), trail = strokes(path, X, Y, 110);
+      const wide = HALF.road * S * 2, thin = HALF.trail * S * 2, soil = texture('ground-dirt', '#c39a6d'), lanes = [[road, wide], [trail, thin]] as const;
       // 用相同的世界格網替路面上色。相鄰地磚的中心可能分屬森林和草原。
       const tone=(key:'road'|'edge'|'dust',alpha:number)=>{
         const colors=LOOK.map(l=>parseInt(l[key].slice(1),16));
@@ -722,20 +740,23 @@ export class Ground {
       };
       const verge = shoulders(g, realm, lookAt, soil, wash);
       this.along(lane, X, Y, 10, verge.collect);
+      this.along(path, X, Y, 10, verge.trail);
       verge.lay();
-      const fringe=tone('edge',28);
-      for (const extra of [24, 14, 6]) line(trail, fringe, thin + extra);
+      const fringe=tone('edge',17);
+      for (const extra of [21, 12, 6]) line(trail, fringe, thin + extra);
       for (const [p, w] of lanes) line(p, soil, w);
+      probe?.readRoad(g, lanes, path);
       const tint=tone('road',68),dust=tone('dust',32);
       for (const [p, w] of lanes) { line(p, tint, w); line(p, dust, w * .8); }
       yield;
       verge.dress();
       yield;
       this.grid(X, Y, 11, 8, (x, y, t) => {
-        const v = realm.verge(x / S, y / S, 0.3); if (v > 0.18 || (v < -0.22 && t(3) < 0.86) || (realm.laid && grownOver(realm, x / S, y / S))) return;
+        const v = pebbleMargin(lane,path,x,y); if (v > 0.18 || (v < -0.22 && t(3) < 0.86) || (realm.laid && grownOver(realm, x / S, y / S))) return;
         const here=lookAt(x,y,.5);
         const r = 0.45 + t(4) * 2.5; g.fillStyle = here.edge + '6d'; g.beginPath(); g.ellipse(x, y, r, 0.64 * r, t(5), 0, PI * 2); g.fill(); g.fillStyle = here.dust + 'aa'; g.fillRect(x - r * 0.6, y - 0.5 * r, r, 1);
       });
+      verge.grow({X,Y,tile:TILE,art:this.art,road:lane,trail:path,white,stamp,use});
       g.restore();
     }
     if (realm.laid) paintOldRoads(g, realm, X, Y, TILE, texture('ground-dirt', '#c39a6d'));
@@ -752,30 +773,8 @@ export class Ground {
 
 
     yield;
-    // ── 草與花 ──
-    if (!wet || coast) {
-      // ground 已排除離路緣不到 0.12 的點，草地所需的 0.1 不必再次搜尋整片道路。
-      const clear = (x: number, y: number) => { if (cultivated(fields, x, y)) return false; const c = realm.ground(x / S, y / S); return (c === '.' || c === 't') && !(coast && realm.coast.near(x / S, y / S, 0.5)); };
-      const mud=sedimentTile(X,Y,TILE);
-      this.grid(X, Y, 26, 42, (x, y, t) => {
-        const l = lookAt(x, y, t(9)); if (t(3) > 0.62 * l.lush || !clear(x, y)) return;
-        const u=x/S,v=y/S,z=habitatElevation(u,v);
-        if(z>=4000 || (snowCover(u,v,z,white,lyingOn(sun,u,v))>t(11)))return;
-        if(z>3150 && t(12)<.65)return;
-        if(mud && z<280){
-          const soil=sedimentAt(realm,u,v,z);
-          if(soil && soil!=='marsh' && t(12)<.89)return;
-        }
-        if(t(14)<.94*forestFloor(at(x,y),forestBelt(x,y),x,y))return;
-        const a = t(4) * 8 + 3; g.strokeStyle = t(5) > 0.52 ? l.dust + '62' : l.edge + '4b'; g.lineWidth = 0.9; g.beginPath();
-        for (let k = 0; k < 4; k++) { const u = x + k * 1.5, lean = (t(13) - .5) * 9 + (l === LOOK[2] ? 6 : 0);
-          g.moveTo(u, y); g.quadraticCurveTo(u + lean * .24, y - a * .53, u + lean + k * 2 - 3, y - a * (.42 + .64*t(6 + k))); }
-        g.stroke();
-      });
-    }
-    yield;
     stationPaths(g, realm, X, Y, TILE);
-    storyGround(g, realm, X, Y, TILE, texture('ground-dirt', '#c39a6d'), stamp);
+    storyGround(g, realm, X, Y, TILE, texture('ground-dirt', '#c39a6d'), stamp, lookAt, probe);
     // 舊河原霧邊兩處鹽堆、漂流木用棧板托住，避開交岔的道路。
     for (const dock of this.docks) if (abs(dock.x-X-TILE/2)<TILE/2+110 && abs(dock.y-Y-TILE/2)<TILE/2+100) {
       for (let k=-6; k<=6; k++) jetty(g, dock.x+12*k, dock.y-21, k+6, 0);
@@ -786,13 +785,6 @@ export class Ground {
     // 白蝕：地面慢慢退成沒有畫過的紙
     this.grid(X, Y, 40, 90, (x, y, t) => { const f = realm.fade(x / S, y / S); if (f > 0.02) wash(x, y, 70 + t(3) * 24, 58 + t(4) * 18, '#fdf8e8', min(0.96, f * 0.95)); });
     return el;
-  }
-
-  /** 要畫出來的路。長滿草的那幾截走得過去，但是不畫；彎角由 curvedLines 修圓 */
-  private shown?: Lines;
-  private roadInk(): Lines {
-    const { realm } = this;
-    return this.shown ??= realm.bare.some((s) => s.length) ? new Lines(realm.roads.lines.flatMap((l, n) => (realm.bare[n]?.length ? without(l, realm.bare[n]) : [l]))) : realm.roads;
   }
 
   /** 沿著附近的折線每隔幾像素走一步；n 是全線的編號，換一塊也不會變 */
