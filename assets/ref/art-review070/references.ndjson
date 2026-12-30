@@ -79,10 +79,10 @@
 {"file":"assets/ref/expedition/r5-09.webp","sha":"b7ca1fa00829b773c4027bab9a200184a8043714a6d766a53e4fff62821cdd48","use":"開發參考","note":"紅繩前螃蟹成列，尺寸近樁寬，地圖須調比例。"}
 {"file":"assets/ref/expedition/r5-10.webp","sha":"46dc48d6f98326a61a4a8c3a59e3469ca8b462dc0554bbc66f050293d755e43d","use":"開發參考","note":"白燈塔在黑礁與斷木上，勿誤作潮塔正式定位。"}
 {"file":"assets/ref/expedition/tower-book.webp","sha":"58e6e334e7f4a5e91b07b2248baa868188aa3fc1a518c5d0309445c4f2d7349f","use":"開發參考","note":"書塔被巨樹根包圍，正面暖窗，門前留路。"}
-{"file":"assets/ref/expedition/tower-road.webp","sha":"6a552652876677c2c2254d5a816105c4b32d46d09c5f90fce9f93236be1546af","use":"開發參考","note":"路塔紅瓦、羅盤與外旋梯清楚，舊圖標需核內陸塔和海角旗臺分工。"}
+{"file":"assets/ref/expedition/tower-road.webp","sha":"110240526e8c58d755223387b940ca22e77aabd0220a89bc39d2db13fed3b3f5","use":"遊戲近景","note":"內陸路塔的紅瓦、羅盤與外旋梯對齊門圈，和海角旗臺有別。"}
 {"file":"assets/ref/expedition/tower-scale.webp","sha":"564d6bafbe54bef4e454f36acfe15f820d8456549669bdcf0e7c99c1a6742fab","use":"開發參考","note":"衡塔巨秤覆雪，象徵比例大，切勿當實體秤比例。"}
 {"file":"assets/ref/expedition/tower-star.webp","sha":"4dff072977ac9bcf558881a44e4e93d2ba18698bee9db6dbbd0f1ba7c80025e6","use":"開發參考","note":"星塔藍綠圓頂金星盤，旗幟定向，晝夜風景需核光向。"}
-{"file":"assets/ref/expedition/tower-tide.webp","sha":"16bc9323f4234d2173a1d3cf306cec440fc4f0bc5e838ce8dd525becece5c92e","use":"開發參考","note":"潮塔頂燈常亮，苔痕較深，和礁上白塔須分辨。"}
+{"file":"assets/ref/expedition/tower-tide.webp","sha":"32e25f20b41cf96729308e7e453ea81e830f907caaea03380a5d9bb8a7bdacc5","use":"遊戲近景","note":"潮塔高燈室向海，石腳接回院落，黃光與青苔可辨。"}
 {"file":"assets/ref/farewell069/ending.jpg","sha":"accb4c22bd893da5c55f42097cf8509b6c89c835e050810d0e4253779dba8e22","use":"開發參考","note":"石磨鎮尾聲頁嵌山村遠景，文字與完成鈕為舊介面。"}
 {"file":"assets/ref/farewell069/story.jpg","sha":"d2380992a125471530cc92f7856c38314b3c083e277c9a481a4a87d1a815a5f6","use":"開發參考","note":"六格送別圖含交繩、紅圍巾、六蛋和橋頭遠望，只能回原圖引用。"}
 {"file":"assets/ref/first-gate069/gate.jpg","sha":"7e604e68f336ebdf17cddf9c7c0930dbe8a912dfb2f0f8d8ff98a7b93749193f","use":"開發參考","note":"城門前兩人站直路，出城確認與任務框為舊流程。"}
@@ -325,3 +325,6 @@
 {"file":"assets/ref/placing-kit/door.jpg","sha":"0d1d7b5f2365aa3c2ea15ad845bc4bf52bb1c58e366439a81963412cdb228a96","use":"開發參考","note":"月牙荒地小站與倒下的城門，原址被主景遮住。候選位置超出保留區，僅供討論。"}
 {"file":"assets/ref/placing-kit/wall.jpg","sha":"54023917c3cb16ec83d970c369292f1037698cbf1ca08f7983533934664dcdc2","use":"開發參考","note":"七井礦場原點與試放老牆。標出占地、站位、雙向試走路徑。灰模待複驗。"}
 {"file":"assets/ref/placing-kit/town-stops.jpg","sha":"afa55c4a723876f256acc601e0cc8ce9ef41d5a6759766b91f92187ac6a4d523","use":"開發參考","note":"城鎮任務與屋簷避讓實走十五趟。情境與試走方式見 docs/placing-kit.md。"}
+{"file":"docs/images/woodland.webp","sha":"88bb7fdb231696a97ad4767a2594de0685e3bba05072c9162a7ed0f16d6ca0d9","use":"文件截圖","note":"林內和路肩有腐植土與林下景物，同一視角依季節顯示欒樹果莢和落葉後的細枝。"}
+{"file":"docs/images/field-focus.webp","sha":"f777f843ba7d789c36603a3103237eb994a719ddd183438d6eac76c90aa4fd9f","use":"文件截圖","note":"長明城南邊麥田，對照行走鏡頭調整前後的視野及田埂。"}
+{"file":"docs/images/actors-233.webp","sha":"37ba29e319c23492c0d2adc2c69c3188c86aec9b8d5751ec94f22409c43317c2","use":"文件截圖","note":"對話頭像與人物名冊對照，同一個人在街頭和室內的位置另驗。"}

@@ -6,17 +6,30 @@ import { cut } from '../../../src/ui/world/board.ts';
 import { BED, SIDE, SOUTH } from './bounds.ts';
 export { BED, NORTH, SIDE, SKYLINE, SOUTH } from './bounds.ts';
 
+// 與開場的相機一樣固定倍率。預繪、進場、北口取樣和水面著色都必須取到同一組切片。
+const memory = typeof navigator === 'undefined' ? undefined : (navigator as { deviceMemory?: number }).deviceMemory;
+const density = typeof window === 'undefined' || (memory ?? 4) <= 2 ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+
 /** 場外地面只給畫筆讀。人物、出口、尋路和存檔都用原圖。floor 已經含北邊和兩側，南邊另外多畫 SOUTH 列。 */
-export function outskirts(zone: Zone) {
+export function outskirts(zone: Zone, ratio = density) {
   const rows = zone.rows.map(row => row[0]!.repeat(SIDE) + row + row.at(-1)!.repeat(SIDE));
   rows.unshift(...Array<string>(BED).fill(rows[0]!));
   const floor = {
     ...zone, rows, objects: zone.objects.map(o => ({ ...o, at: [o.at[0]+SIDE, o.at[1]+BED] as [number, number] })),
   };
-  // 每格幾個像素沿用外框加寬以前的算法，畫質和從前一樣。加寬以後整片超過 4096，切成幾塊畫。
+  // 低密度與小記憶體裝置沿用原本的 4096 上限。高密度時只補到相機需要的解析度。
   const wide = rows[0]!.length, high = rows.length + SOUTH;
-  const cell = Math.min(TILE*2, Math.floor(4096 / Math.max(zone.rows[0]!.length + 4, zone.rows.length + 10)));
-  return { floor, scale: cell / TILE, high, parts: cut(wide, high, cell) };
+  const base = Math.min(TILE*2, Math.floor(4096 / Math.max(zone.rows[0]!.length + 4, zone.rows.length + 10)));
+  // 用舊地面最大的約 72 MiB 當預算，連切片重疊的像素一起算。每格仍用整數像素。
+  const limit = 72 * 1024 * 1024 / 4;
+  const upper = Math.floor(Math.sqrt(limit / (wide * high)));
+  let cell = Math.max(base, Math.min(upper, TILE * 2, Math.ceil(TILE * ratio)));
+  let parts = cut(wide, high, cell);
+  while (cell > base && parts.reduce((sum, p) => sum + p.w * p.h, 0) > limit) {
+    cell--;
+    parts = cut(wide, high, cell);
+  }
+  return { floor, scale: cell / TILE, high, parts };
 }
 
 /** 迎風岩脊有高低、裂縫和背風的小片樹叢，避免逐格重複同一座尖峰。 */

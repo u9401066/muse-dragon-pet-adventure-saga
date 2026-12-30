@@ -1,4 +1,6 @@
+import { bedding, alternative, formRoot, fitForm, formsFor } from '../../../assets/maps/grounding/community.ts';
 import { forestFoot, lowSize, mountForest, mountLow, rootOf, ROOTS, UNDER } from '../../../assets/maps/grounding/forest.ts';
+import { deckLayout, deckScale } from '../../../assets/map/crossings070/deck.ts';
 import { fieldAt } from './exploration.ts';
 import { lowestSnow, winterCrown } from './vegetation.ts';
 import { seasonalCrown } from './rain-tree.ts';
@@ -153,9 +155,13 @@ export class Country {
       const turn = Math.atan2(Math.sin(angle),Math.cos(angle));
       const a = Math.abs(turn)>Math.PI/2 ? turn-Math.sign(turn)*Math.PI : turn;
       const stone = gate.material==='stone', key = stone?'arch-span':'wood-span';
-      const scale = (span+12)/(stone?430:410);
+      const scale = deckScale(stone,span);
       scene.add.image(x,y,key).setRotation(a).setScale(scale,.5).setDepth(-7);
-      if (Math.abs(a)<1.12) scene.add.image(x,y,key+'-rail').setRotation(a).setScale(scale,.5).setDepth(y+span/2+50);
+      if (Math.abs(a)<1.12) {
+        const { edge, rail } = deckLayout(stone);
+        // 裁掉欄杆上方空白後，仍繞橋面中心旋轉。
+        scene.add.image(x,y,key+'-rail').setOrigin(.5,-edge/rail).setRotation(a).setScale(scale,.5).setDepth(y+span/2+50);
+      }
     }
     this.fixtures = [...plan.fixtures, ...wayside(marks)].map((f) => {
       const { spot } = f; if (!spot) return f;
@@ -210,12 +216,14 @@ export class Country {
     return true;
   }
   /** 林地排好才確定哪些樹石真的站得住。每次種下來只查一次，樹腳跟著立牌越過磚邊。 */
-  private root(key: string, x: number, y: number, groundY: number, w: number, h: number, flip: boolean, foot = .97, base?: number) {
+  private root(key: string, x: number, y: number, groundY: number, w: number, h: number, flip: boolean, foot = .97, base?: number, second = false, column?: number) {
     if (!this.scene.textures.exists(ROOTS)) {
-      for (const _ of mountForest(this.scene.textures)) { /* 直接讀檔時沒有預備畫面 */ }
+      for (const _ of mountForest(this.scene.textures, this.art['ground-litter'])) { /* 直接讀檔時沒有預備畫面 */ }
       this.own(ROOTS);
     }
-    const [kind, width, center, bottom] = rootOf(key), u = x/S, v = groundY/S;
+    const [kind,...original] = rootOf(key);
+    const [width, center, bottom] = second ? formRoot(key,sun.term) ?? original : original;
+    const u = x/S, v = groundY/S;
     const snow = snowOn(sun, u, v, habitatElevation(u,v)) >= .5;
     const at = snow ? 'snow' : habitatAt(this.realm, u, v).id;
     const surface = at === 'snow' ? 'snow' : at === 'shore' || at === 'dune' ? 'sand' :
@@ -225,7 +233,8 @@ export class Country {
     const px = x + (center-.5)*w*(flip ? -1 : 1);
     // 有設定的路肩物件已量過落點，保留原有的腳點與底寬。
     const measured = kind === 'prop' && base !== undefined;
-    return forestFoot(this.scene, px, y + (measured ? 0 : (bottom-foot)*h), w*(measured ? base : width), kind, surface, flip);
+    const bed = kind === 'tree' && base===undefined ? bedding(this.realm,key,at,px,groundY,w,h,column) : undefined;
+    return forestFoot(this.scene, px, y + (measured ? 0 : (bottom-foot)*h), w*(measured ? base : width), kind, surface, flip,bed);
   }
 
   private plant = (key: string): void => {
@@ -258,7 +267,9 @@ export class Country {
       }
       return id;
     };
-    const growth = this.plan.sow(key, this.fixtures).map((g) => {
+    const layout = this.plan.sow(key, this.fixtures);
+    const forms = formsFor(layout,sun.term);
+    const growth = layout.map((g) => {
       const url = animalArt[g.key], y = g.y - this.relief.lift(g.x,g.y);
       if (url) {
         // 鳥落在站石上。共用既有岸石圖與分區回收，缺圖時鳥仍能站在乾岸。
@@ -280,18 +291,26 @@ export class Country {
         this.animals.set(animal,watchAnimal(animal,shade,g,this.still,()=>this.inhabit(animal,g,url),highlight));
         return animal;
       }
-      const low = lowPlant(g.key), id = texture(g.key, g.x, g.y, low);
+      const choice = forms.get(g);
+      const form = choice?.second ? alternative(g.key,sun.term,winterCrown(g.key,g.x,g.y)) : undefined;
+      const second = form && this.art[form]?.naturalWidth ? this.art[form] : undefined;
+      if(form && !second){
+        missing.add(form);
+        if(form==='form-winter')void landArt.winterTree(form);
+      }
+      const low = lowPlant(g.key), id = texture(second && form ? form : g.key, g.x, g.y, low);
       if (!id) return;
-      const tree = scene.add.image(g.x, y, id).setOrigin(0.5, 0.97).setDepth(g.y).setFlipX(g.flip).setDisplaySize(g.w, g.h);
+      const {w,h} = second ? fitForm(g,second) : g;
+      const tree = scene.add.image(g.x, y, id).setOrigin(0.5, 0.97).setDepth(g.y).setFlipX(g.flip).setDisplaySize(w,h);
       if (low) return lowSize(tree, g.h, this.art[g.key]!);
-      shades.push(this.root(g.key, g.x, y, g.y, g.w, g.h, g.flip).setAlpha(.8));
+      shades.push(this.root(g.key, g.x, y, g.y, w, h, g.flip,.97,undefined,!!second,choice?.col).setAlpha(.8));
       tree.setData('sway', /banyan|camphor|cypress|fern|rain|taiwania|fir/.test(g.key) ? sample(Math.round(g.x), Math.round(g.y), 3) * 6 : null);
       if (g.h > 52 && reliefWeight(this.realm, g.x, g.y) > .1) this.shadows.track(tree, 'tree');
       return tree;
     });
     this.uproot(key);
     if(missing.size) this.sparse.set(key,missing);
-    this.groves.set(key, {rainTree:[...used].some(id=>id.startsWith("land-rain-tree")),images:growth.filter((g):g is Image=>!!g).concat(shades),release});
+    this.groves.set(key, {rainTree:[...used].some(id=>id.startsWith("land-rain-tree")||id==="land-form-rain-tree"||id==="land-form-autumn"||id==="land-form-winter"),images:growth.filter((g):g is Image=>!!g).concat(shades),release});
   };
   private uproot(key:string) {
     const trees=this.groves.get(key);
@@ -454,7 +473,9 @@ export class Country {
       const parts: Phaser.GameObjects.GameObject[] = [img];
       const release = this.local.use(id);
       if (release) img.once('destroy', release);
-      img.setScale(scale).setDepth(f.y - sill(f.key, img.displayHeight));
+      if (f.gate && f.key.startsWith('st-')) img.setDisplaySize(f.gate.width, f.gate.height);
+      else img.setScale(scale);
+      img.setDepth(f.y - sill(f.key, img.displayHeight));
       // 有地基的建築已把接地陰影畫進地面，避免再疊一層放大的腳影。
       const field = f.key==='relief-knights';
       if (field) img.setDisplaySize(boroughs.騎士校場!.width,boroughs.騎士校場!.height).setDepth(-4);

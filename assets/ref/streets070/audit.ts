@@ -20,7 +20,9 @@ for (const [area, list] of Object.entries({ city, ridge, common })) {
     assert(!seen.has(sha) && manifest.includes(sha), path);
     seen.add(sha);
     const [w,h] = dimensions(data)!;
-    assert(w === item.tiles[0] * 96 && item.scale === .5 && item.foot === 1, path);
+    // 柴棚也會借給其他城鎮作為大穀倉，改以四倍密度製版，佔地仍是兩格。
+    const density = area === 'ridge' && item.id === 'shed' ? 4 : 2;
+    assert(w === item.tiles[0] * 48 * density && item.scale === 1/density && item.foot === 1, path);
     if ('door' in item) assert((item.door[1] - item.door[0]) * item.scale === 61 && item.door[1] <= h, path);
     const { exitCode, stdout } = Bun.spawnSync(['magick', '-limit', 'thread', '1', 'assets/' + path, '-alpha', 'extract', '-depth', '8', 'gray:-']);
     assert.equal(exitCode, 0);

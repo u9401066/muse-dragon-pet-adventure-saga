@@ -1,0 +1,72 @@
+import { expect,test } from 'bun:test';
+import { readFileSync } from 'node:fs';
+import { dimensions } from '../../../scripts/webp.ts';
+import { habitats } from '../../../src/engine/landform/ecology.ts';
+import { realm } from '../../../src/ui/realm.ts';
+import { SCALE } from '../../../src/engine/realm.ts';
+import { roadFile } from '../../../src/ui/road/art.ts';
+import { LAND_ART } from '../../../src/ui/world/land-art.ts';
+import { vegetation } from '../../../src/ui/world/vegetation.ts';
+import { sharpen } from '../../ref/resolution083/material.ts';
+import { woodlandArt } from '../../map/woodland/sheet.ts';
+import { alternative, bedding, crowns, fitForm, formKey, forms, formsFor, habitatBed, humus, species } from './community.ts';
+
+test('生態清單、手札棲地、樹種與四季圖檔都找得到對應的畫',()=>{
+  expect(Object.keys(habitatBed).sort()).toEqual(Object.keys(habitats).sort());
+  for(const v of Object.values(vegetation))for(const key of v.trees){
+    if(!/rock|basalt|crag/.test(key))expect(crowns[species(key)],key).toBeDefined();
+  }
+  for(const [key,file] of Object.entries(woodlandArt)){
+    expect(LAND_ART).toContain(key);
+    expect(roadFile(key)).toBe(file);
+    expect(dimensions(readFileSync(file))![0]).toBeGreaterThan(200);
+    expect(readFileSync(file).length).toBeGreaterThan(8000);
+  }
+  expect(Object.keys(woodlandArt).sort()).toEqual([...forms,'ground-litter','ground-humus'].sort());
+  expect(dimensions(readFileSync(woodlandArt['ground-litter']))).toEqual([768,512]);
+  expect(formKey('rain-tree','winter')).toBe('form-winter');
+  expect(formKey('rain-tree','first')).toBe('form-autumn');
+  expect(alternative('camphor','winter','camphor-winter')).toBeUndefined();
+  expect(formKey('fir-snow','winter')).toBe('form-snow');
+});
+
+test('相鄰同種樹交錯長，從另一側回來，樹形與尺寸仍相同',()=>{
+  for(const key of Object.keys(crowns)){
+    const trees=[0,1,2].map(i=>({x:83+i*126,y:212,key,w:164,h:233,flip:false}));
+    const picked=formsFor(trees,'summer');
+    expect(picked).toEqual(formsFor([...trees].reverse(),'summer'));
+    expect(picked.get(trees[0]!)!.second).not.toBe(picked.get(trees[1]!)!.second);
+    expect(picked.get(trees[0]!)!.second).toBe(picked.get(trees[2]!)!.second);
+    expect(picked.get(trees[0]!)!.col).not.toBe(picked.get(trees[1]!)!.col);
+    const trio=formsFor(trees.map((g,i)=>({...g,x:60*i})),'summer');
+    expect(new Set([...trio.values()].map(t=>t.col)).size).toBe(3);
+    const [width,height]=dimensions(readFileSync(roadFile(formKey(key,'summer')!)))!;
+    const draw=fitForm(trees[0]!,{width,height});
+    expect(draw.w).toBeLessThanOrEqual(164.001);expect(draw.h).toBeLessThanOrEqual(233.001);
+    expect(draw.h*2).toBeLessThanOrEqual(height);expect(draw.w/draw.h).toBeCloseTo(width/height);
+  }
+});
+test('落葉層由林緣往裡漸深，雪地、泥灘和路中央都不長整叢蕨',()=>{
+  const r=realm();
+  const trend=[0,.2,.4,.6,.8].map(n=>humus([0,n,0,0,0,1-n],.55));
+  for(let i=1;i<trend.length;i++)expect(trend[i]!).toBeGreaterThan(trend[i-1]!);
+  for(const at of ['sea','snow','mudflat','frost','dune'] as const)
+    expect(bedding(r,'camphor',at,366*SCALE,709*SCALE,210,215)).toBeUndefined();
+  for(const l of [...r.roads.lines,...r.trails.lines]){
+    const [x,y]=l[Math.floor(l.length/2)]!;
+    expect(bedding(r,'banyan','grove',x*SCALE,y*SCALE,200,210)).toBeUndefined();
+  }
+  expect(bedding(r,'camphor','grove',366*SCALE,709*SCALE,200,211)?.row).toBe(0);
+});
+test('製圖銳化保留透明邊、明暗極值與透明度',()=>{
+  const p=new Uint8Array(5*5*4).fill(100);
+  for(let i=3;i<p.length;i+=4)p[i]=255;
+  p.fill(80,44,47);p.fill(170,52,55);
+  const q=sharpen(p,5,5);
+  expect(q[48]).toBeLessThan(100);
+  expect(q[52]).toBe(170);
+  expect(q[44]).toBe(80);
+  p[47]=0;
+  expect(sharpen(p,5,5)[48]).toBe(100);
+  expect(sharpen(p,5,5)[47]).toBe(0);
+});

@@ -1,0 +1,353 @@
+地區	房間	圖層	來源	取樣寬高	兩倍畫布需求	倍率	備註
+book-tower	外	每格地面	分塊繪製	96×96	96×96	1	原 96 像素，RGBA 53.5518 → 53.5518 MiB，含重疊
+book-tower	外	遠景	map/horizon/sealed-library.webp	2172×354	2172×354	1	早期逐行拉高後再放至 480 像素
+book-tower	外	山腳林帶	直接繪製	3800×212	3800×212	1	原本固定最高 1.5 倍密度
+book-tower	外	石砌院落 stair-tower	map/ground-stone.webp	512×512	256×215.04	0.5	每次重複，原本一張鋪滿 288×192
+book-tower	copy-hall	室內地板	直接繪製	1632×1152	1632×1152	1	地板按兩倍密度繪製
+book-tower	copy-hall	屋後	map/verge/wood.webp	1254×627	1254×627	1	中央保持原畫，邊角另接，原倍率 1.3078
+book-tower	copy-hall	門前	map/verge/wood.webp	1254×627	1254×627	1	中央保持原畫，邊角另接，原倍率 1.3078
+book-tower	window-room	室內地板	直接繪製	1152×960	1152×960	1	地板按兩倍密度繪製
+book-tower	window-room	屋後	map/verge/wood.webp	1254×627	1160×580	0.925	完整圖取上下各一半
+book-tower	window-room	門前	map/verge/wood.webp	1254×627	1254×627	1	完整圖取上下各一半
+book-tower	back-room	室內地板	直接繪製	1152×864	1152×864	1	地板按兩倍密度繪製
+book-tower	back-room	屋後	map/verge/wood.webp	1254×627	1160×580	0.925	完整圖取上下各一半
+book-tower	back-room	門前	map/verge/wood.webp	1254×627	1254×627	1	完整圖取上下各一半
+book-tower	guest-room	室內地板	直接繪製	1440×960	1440×960	1	地板按兩倍密度繪製
+book-tower	guest-room	屋後	map/verge/wood.webp	1254×627	1254×627	1	中央保持原畫，邊角另接，原倍率 1.1547
+book-tower	guest-room	門前	map/verge/wood.webp	1254×627	1254×627	1	中央保持原畫，邊角另接，原倍率 1.1547
+chime-watch	外	每格地面	分塊繪製	96×96	96×96	1	原 93 像素，RGBA 63.4721 → 67.629 MiB，含重疊
+chime-watch	外	遠景	map/horizon/chime-watch.webp	2172×354	2172×354	1	早期逐行拉高後再放至 480 像素
+chime-watch	外	山腳林帶	直接繪製	3992×212	3992×212	1	原本固定最高 1.5 倍密度
+chime-watch	外	石砌院落 watch-tower	map/ground-stone.webp	512×512	256×215.04	0.5	每次重複，原本一張鋪滿 480×288
+chime-watch	watch-hall	室內地板	直接繪製	1344×1056	1344×1056	1	地板按兩倍密度繪製
+chime-watch	watch-hall	屋後	map/verge/wood.webp	1254×627	1254×627	1	中央保持原畫，邊角另接，原倍率 1.0781
+chime-watch	watch-hall	門前	map/verge/wood.webp	1254×627	1254×627	1	中央保持原畫，邊角另接，原倍率 1.1547
+chime-watch	tower-top	室內地板	直接繪製	1248×1248	1248×1248	1	地板按兩倍密度繪製
+chime-watch	tower-top	屋後	map/verge/wood.webp	1254×627	1254×627	1	完整圖取上下各一半
+chime-watch	tower-top	門前	map/verge/wood.webp	1254×627	1254×627	1	完整圖取上下各一半
+cloud-pasture	外	每格地面	分塊繪製	96×96	96×96	1	原 96 像素，RGBA 71.2881 → 71.2881 MiB，含重疊
+cloud-pasture	外	遠景	map/horizon/chime-watch.webp	2172×354	2172×354	1	早期逐行拉高後再放至 480 像素
+cloud-pasture	外	山腳林帶	直接繪製	4096×199	4376×212	1.0684	原本固定最高 1.5 倍密度
+cloud-pasture	barn-room	室內地板	直接繪製	1248×960	1248×960	1	地板按兩倍密度繪製
+cloud-pasture	barn-room	屋後	map/verge/wood.webp	1254×627	1254×627	1	完整圖取上下各一半
+cloud-pasture	barn-room	門前	map/verge/wood.webp	1254×627	1254×627	1	完整圖取上下各一半
+cloud-pasture	barken-room	室內地板	直接繪製	1056×864	1056×864	1	地板按兩倍密度繪製
+cloud-pasture	barken-room	屋後	map/verge/wood.webp	1254×627	1064×532	0.8485	完整圖取上下各一半
+cloud-pasture	barken-room	門前	map/verge/wood.webp	1254×627	1064×532	0.8485	完整圖取上下各一半
+crossroads-inn	外	每格地面	分塊繪製	96×96	96×96	1	原 96 像素，RGBA 42.8526 → 42.8526 MiB，含重疊
+crossroads-inn	外	遠景	map/horizon/crossroads-inn.webp	2172×354	2172×354	1	早期逐行拉高後再放至 480 像素
+crossroads-inn	外	山腳林帶	直接繪製	3224×212	3224×212	1	原本固定最高 1.5 倍密度
+crossroads-inn	inn-hall	室內地板	直接繪製	1152×864	1152×864	1	地板按兩倍密度繪製
+crossroads-inn	inn-hall	屋後	map/verge/wood.webp	1254×627	1160×580	0.925	完整圖取上下各一半
+crossroads-inn	inn-hall	門前	map/verge/wood.webp	1254×627	1254×627	1	完整圖取上下各一半
+crossroads-inn	stable-hall	室內地板	直接繪製	960×768	960×768	1	地板按兩倍密度繪製
+crossroads-inn	stable-hall	屋後	map/verge/wood.webp	1254×627	968×484	0.7719	完整圖取上下各一半
+crossroads-inn	stable-hall	門前	map/verge/wood.webp	1254×627	1080×540	0.8612	完整圖取上下各一半
+crossroads-inn	relay-post	室內地板	直接繪製	960×768	960×768	1	地板按兩倍密度繪製
+crossroads-inn	relay-post	屋後	map/verge/wood.webp	1254×627	968×484	0.7719	完整圖取上下各一半
+crossroads-inn	relay-post	門前	map/verge/wood.webp	1254×627	1080×540	0.8612	完整圖取上下各一半
+east-bridge	外	每格地面	分塊繪製	92×92	96×96	1.0435	原 89 像素，RGBA 66.6034 → 71.1647 MiB，含重疊
+east-bridge	外	遠景	map/horizon/east-bridge.webp	2172×354	2172×354	1	早期逐行拉高後再放至 480 像素
+east-bridge	外	山腳林帶	直接繪製	4096×199	4376×212	1.0684	原本固定最高 1.5 倍密度
+east-bridge	inn-hall	室內地板	直接繪製	1248×1056	1248×1056	1	地板按兩倍密度繪製
+east-bridge	inn-hall	屋後	map/verge/wood.webp	1254×627	1254×627	1	完整圖取上下各一半
+east-bridge	inn-hall	門前	map/verge/wood.webp	1254×627	1254×627	1	完整圖取上下各一半
+east-post	外	每格地面	分塊繪製	96×96	96×96	1	原 93 像素，RGBA 63.4721 → 67.629 MiB，含重疊
+east-post	外	遠景	map/horizon/east-post.webp	2172×354	2172×354	1	早期逐行拉高後再放至 480 像素
+east-post	外	山腳林帶	直接繪製	3992×212	3992×212	1	原本固定最高 1.5 倍密度
+east-post	mess-room	室內地板	直接繪製	1248×864	1248×864	1	地板按兩倍密度繪製
+east-post	mess-room	屋後	map/verge/wood.webp	1254×627	1254×627	1	完整圖取上下各一半
+east-post	mess-room	門前	map/verge/wood.webp	1254×627	1254×627	1	完整圖取上下各一半
+east-post	guard-room	室內地板	直接繪製	1344×960	1344×960	1	地板按兩倍密度繪製
+east-post	guard-room	屋後	map/verge/wood.webp	1254×627	1254×627	1	中央保持原畫，邊角另接，原倍率 1.0781
+east-post	guard-room	門前	map/verge/wood.webp	1254×627	1254×627	1	中央保持原畫，邊角另接，原倍率 1.1547
+east-post	laundry-room	室內地板	直接繪製	1152×864	1152×864	1	地板按兩倍密度繪製
+east-post	laundry-room	屋後	map/verge/wood.webp	1254×627	1160×580	0.925	完整圖取上下各一半
+east-post	laundry-room	門前	map/verge/wood.webp	1254×627	1254×627	1	完整圖取上下各一半
+evening-bell	外	每格地面	分塊繪製	96×96	96×96	1	原 96 像素，RGBA 68.1915 → 68.1915 MiB，含重疊
+evening-bell	外	遠景	map/horizon/three-lamps-harbor.webp	2172×354	2172×354	1	早期逐行拉高後再放至 480 像素
+evening-bell	galley	室內地板	直接繪製	1344×960	1344×960	1	地板按兩倍密度繪製
+evening-bell	galley	屋後	map/verge/deck.webp	1024×512	1024×512	1	中央保持原畫，邊角另接，原倍率 1.3203
+evening-bell	galley	門前	map/verge/deck.webp	1024×512	1024×512	1	中央保持原畫，邊角另接，原倍率 1.4141
+evening-bell	store	室內地板	直接繪製	1056×864	1056×864	1	地板按兩倍密度繪製
+evening-bell	store	屋後	map/verge/port.webp	1254×627	1064×532	0.8485	完整圖取上下各一半
+evening-bell	store	門前	map/verge/port.webp	1254×627	1064×532	0.8485	完整圖取上下各一半
+everlight-eastgate	外	每格地面	分塊繪製	84×84	96×96	1.1429	原 75 像素，RGBA 57.3681 → 71.9466 MiB，含重疊
+everlight-eastgate	外	遠景	map/horizon/everlight.webp	2172×354	2172×354	1	早期逐行拉高後再放至 480 像素
+everlight-eastgate	外	山腳林帶	直接繪製	4096×191	4568×212	1.1152	原本固定最高 1.5 倍密度
+everlight-eastgate	stair-room	室內地板	直接繪製	1152×960	1152×960	1	地板按兩倍密度繪製
+everlight-eastgate	stair-room	屋後	map/verge/wood.webp	1254×627	1160×580	0.925	完整圖取上下各一半
+everlight-eastgate	stair-room	門前	map/verge/wood.webp	1254×627	1254×627	1	完整圖取上下各一半
+everlight-market	外	每格地面	分塊繪製	83×83	96×96	1.1566	原 81 像素，RGBA 67.7048 → 71.0863 MiB，含重疊
+everlight-market	外	遠景	map/horizon/everlight.webp	2172×354	2172×354	1	早期逐行拉高後再放至 480 像素
+everlight-market	外	山腳林帶	直接繪製	4096×176	4952×212	1.209	原本固定最高 1.5 倍密度
+everlight-market	long-hall	室內地板	直接繪製	1824×1152	1824×1152	1	地板按兩倍密度繪製
+everlight-market	long-hall	屋後	map/verge/wood.webp	1254×627	1254×627	1	中央保持原畫，邊角另接，原倍率 1.4609
+everlight-market	long-hall	門前	map/verge/wood.webp	1254×627	1254×627	1	中央保持原畫，邊角另接，原倍率 1.4609
+everlight-oldwall	外	每格地面	分塊繪製	92×92	96×96	1.0435	原 89 像素，RGBA 66.6034 → 71.1647 MiB，含重疊
+everlight-oldwall	外	遠景	map/horizon/everlight.webp	2172×354	2172×354	1	早期逐行拉高後再放至 480 像素
+everlight-oldwall	外	山腳林帶	直接繪製	4096×199	4376×212	1.0684	原本固定最高 1.5 倍密度
+everlight-oldwall	quiet-room	室內地板	直接繪製	1152×864	1152×864	1	地板按兩倍密度繪製
+everlight-oldwall	quiet-room	屋後	map/verge/wood.webp	1254×627	1160×580	0.925	完整圖取上下各一半
+everlight-oldwall	quiet-room	門前	map/verge/wood.webp	1254×627	1254×627	1	完整圖取上下各一半
+everlight-tower	外	每格地面	分塊繪製	96×96	96×96	1	原 96 像素，RGBA 53.2706 → 53.2706 MiB，含重疊
+everlight-tower	外	遠景	map/horizon/everlight.webp	2172×354	2172×354	1	早期逐行拉高後再放至 480 像素
+everlight-tower	外	山腳林帶	直接繪製	3608×212	3608×212	1	原本固定最高 1.5 倍密度
+everlight-tower	外	石砌院落 palace-7	map/ground-stone.webp	512×512	256×215.04	0.5	每次重複，原本一張鋪滿 864×384
+everlight-tower	外	石砌院落 ever-tower	map/ground-stone.webp	512×512	256×215.04	0.5	每次重複，原本一張鋪滿 480×288
+everlight-tower	round-room	室內地板	直接繪製	1344×1056	1344×1056	1	地板按兩倍密度繪製
+everlight-tower	round-room	屋後	map/verge/wood.webp	1254×627	1254×627	1	中央保持原畫，邊角另接，原倍率 1.0781
+everlight-tower	round-room	門前	map/verge/wood.webp	1254×627	1254×627	1	中央保持原畫，邊角另接，原倍率 1.1547
+everlight-tower	copy-room	室內地板	直接繪製	960×768	960×768	1	地板按兩倍密度繪製
+everlight-tower	copy-room	屋後	map/verge/wood.webp	1254×627	968×484	0.7719	完整圖取上下各一半
+everlight-tower	copy-room	門前	map/verge/wood.webp	1254×627	1080×540	0.8612	完整圖取上下各一半
+everlight-tower	class-room7	室內地板	直接繪製	1152×864	1152×864	1	地板按兩倍密度繪製
+everlight-tower	class-room7	屋後	map/verge/wood.webp	1254×627	1160×580	0.925	完整圖取上下各一半
+everlight-tower	class-room7	門前	map/verge/wood.webp	1254×627	1254×627	1	完整圖取上下各一半
+everlight	外	每格地面	分塊繪製	93×93	96×96	1.0323	原 89 像素，RGBA 65.0912 → 71.0677 MiB，含重疊
+everlight	外	遠景	map/horizon/everlight.webp	2172×354	2172×354	1	早期逐行拉高後再放至 480 像素
+everlight	外	山腳林帶	直接繪製	4096×203	4280×212	1.0449	原本固定最高 1.5 倍密度
+everlight	外	石砌院落 tower	map/ground-stone.webp	512×512	256×215.04	0.5	每次重複，原本一張鋪滿 480×288
+everlight	外	石砌院落 palace	map/ground-stone.webp	512×512	256×215.04	0.5	每次重複，原本一張鋪滿 864×480
+everlight	throne-hall	室內地板	直接繪製	1248×1344	1248×1344	1	地板按兩倍密度繪製
+everlight	throne-hall	屋後	map/verge/wood.webp	1254×627	1254×627	1	完整圖取上下各一半
+everlight	throne-hall	門前	map/verge/wood.webp	1254×627	1254×627	1	完整圖取上下各一半
+everlight	classroom	室內地板	直接繪製	1152×864	1152×864	1	地板按兩倍密度繪製
+everlight	classroom	屋後	map/verge/wood.webp	1254×627	1160×580	0.925	完整圖取上下各一半
+everlight	classroom	門前	map/verge/wood.webp	1254×627	1254×627	1	完整圖取上下各一半
+everlight	my-kitchen	室內地板	直接繪製	960×768	960×768	1	地板按兩倍密度繪製
+everlight	my-kitchen	屋後	map/verge/wood.webp	1254×627	968×484	0.7719	完整圖取上下各一半
+everlight	my-kitchen	門前	map/verge/wood.webp	1254×627	1080×540	0.8612	完整圖取上下各一半
+greyford	外	每格地面	分塊繪製	92×92	96×96	1.0435	原 89 像素，RGBA 66.6034 → 71.1647 MiB，含重疊
+greyford	外	遠景	map/horizon/silent-granary.webp	2172×354	2172×354	1	早期逐行拉高後再放至 480 像素
+greyford	外	山腳林帶	直接繪製	4096×199	4376×212	1.0684	原本固定最高 1.5 倍密度
+greyford	外	石砌院落 bell-tower7	map/ground-stone.webp	512×512	256×215.04	0.5	每次重複，原本一張鋪滿 480×288
+greyford	外	石砌院落 lamp-tower	map/ground-stone.webp	512×512	256×215.04	0.5	每次重複，原本一張鋪滿 480×288
+greyford	bakery-room	室內地板	直接繪製	960×768	960×768	1	地板按兩倍密度繪製
+greyford	bakery-room	屋後	map/verge/wood.webp	1254×627	968×484	0.7719	完整圖取上下各一半
+greyford	bakery-room	門前	map/verge/wood.webp	1254×627	1080×540	0.8612	完整圖取上下各一半
+greyford	roll-room	室內地板	直接繪製	1056×768	1056×768	1	地板按兩倍密度繪製
+greyford	roll-room	屋後	map/verge/wood.webp	1254×627	1064×532	0.8485	完整圖取上下各一半
+greyford	roll-room	門前	map/verge/wood.webp	1254×627	1080×540	0.8612	完整圖取上下各一半
+greyford	blue-room	室內地板	直接繪製	960×768	960×768	1	地板按兩倍密度繪製
+greyford	blue-room	屋後	map/verge/wood.webp	1254×627	968×484	0.7719	完整圖取上下各一半
+greyford	blue-room	門前	map/verge/wood.webp	1254×627	1080×540	0.8612	完整圖取上下各一半
+greyford	lamp-room7	室內地板	直接繪製	864×768	864×768	1	地板按兩倍密度繪製
+greyford	lamp-room7	兩側	map/verge/wood.webp	125.4×768	125.4×768	1	僅寬度超出房間才顯示，480 寬時每側露出 24，原倍率 1.2249
+greyford	lamp-room7	屋後	map/verge/wood.webp	1254×627	872×436	0.6954	完整圖取上下各一半
+greyford	lamp-room7	門前	map/verge/wood.webp	1254×627	1080×540	0.8612	完整圖取上下各一半
+lamp-harbor-hill	外	每格地面	分塊繪製	90×90	96×96	1.0667	原 85 像素，RGBA 63.1846 → 70.8289 MiB，含重疊
+lamp-harbor-hill	外	遠景	map/horizon/three-lamps-harbor.webp	2172×354	2172×354	1	早期逐行拉高後再放至 480 像素
+lamp-harbor-hill	外	山腳林帶	直接繪製	4096×199	4376×212	1.0684	原本固定最高 1.5 倍密度
+lamp-harbor-hill	pickle-hall	室內地板	直接繪製	864×768	864×768	1	地板按兩倍密度繪製
+lamp-harbor-hill	pickle-hall	兩側	map/verge/port.webp	125.4×768	125.4×768	1	僅寬度超出房間才顯示，480 寬時每側露出 24，原倍率 1.2249
+lamp-harbor-hill	pickle-hall	屋後	map/verge/port.webp	1254×627	872×436	0.6954	完整圖取上下各一半
+lamp-harbor-hill	pickle-hall	門前	map/verge/port.webp	1254×627	1080×540	0.8612	完整圖取上下各一半
+lamp-harbor-quay	外	每格地面	分塊繪製	85×85	96×96	1.1294	原 85 像素，RGBA 71.571 → 71.571 MiB，含重疊
+lamp-harbor-quay	外	遠景	map/horizon/three-lamps-harbor.webp	2172×354	2172×354	1	早期逐行拉高後再放至 480 像素
+lamp-harbor-quay	外	山腳林帶	直接繪製	4096×163	5336×212	1.3027	原本固定最高 1.5 倍密度
+lamp-harbor-quay	trade-hall	室內地板	直接繪製	1056×864	1056×864	1	地板按兩倍密度繪製
+lamp-harbor-quay	trade-hall	屋後	map/verge/port.webp	1254×627	1064×532	0.8485	完整圖取上下各一半
+lamp-harbor-quay	trade-hall	門前	map/verge/port.webp	1254×627	1064×532	0.8485	完整圖取上下各一半
+late-pear	外	每格地面	分塊繪製	96×96	96×96	1	原 96 像素，RGBA 68.0508 → 68.0508 MiB，含重疊
+late-pear	外	遠景	map/horizon/crossroads-inn.webp	2172×354	2172×354	1	早期逐行拉高後再放至 480 像素
+late-pear	外	山腳林帶	直接繪製	4096×208	4184×212	1.0215	原本固定最高 1.5 倍密度
+late-pear	conrad-room	室內地板	直接繪製	960×768	960×768	1	地板按兩倍密度繪製
+late-pear	conrad-room	屋後	map/verge/wood.webp	1254×627	968×484	0.7719	完整圖取上下各一半
+late-pear	conrad-room	門前	map/verge/wood.webp	1254×627	1080×540	0.8612	完整圖取上下各一半
+late-pear	inn-hall	室內地板	直接繪製	1056×768	1056×768	1	地板按兩倍密度繪製
+late-pear	inn-hall	屋後	map/verge/wood.webp	1254×627	1064×532	0.8485	完整圖取上下各一半
+late-pear	inn-hall	門前	map/verge/wood.webp	1254×627	1080×540	0.8612	完整圖取上下各一半
+millstone	外	每格地面	分塊繪製	96×96	96×96	1	原 96 像素，RGBA 34.7725 → 34.7725 MiB，含重疊
+millstone	外	遠景	map/horizon/millstone.webp	2172×354	2172×354	1	早期逐行拉高後再放至 480 像素
+millstone	外	山腳林帶	直接繪製	2648×212	2648×212	1	原本固定最高 1.5 倍密度
+millstone	granary-hall	室內地板	直接繪製	960×960	960×960	1	地板按兩倍密度繪製
+millstone	granary-hall	屋後	map/verge/wood.webp	1254×627	968×484	0.7719	完整圖取上下各一半
+millstone	granary-hall	門前	map/verge/wood.webp	1254×627	1064×532	0.8485	完整圖取上下各一半
+millstone	rose-home	室內地板	直接繪製	864×768	864×768	1	地板按兩倍密度繪製
+millstone	rose-home	兩側	map/verge/wood.webp	125.4×768	125.4×768	1	僅寬度超出房間才顯示，480 寬時每側露出 24，原倍率 1.2249
+millstone	rose-home	屋後	map/verge/wood.webp	1254×627	872×436	0.6954	完整圖取上下各一半
+millstone	rose-home	門前	map/verge/wood.webp	1254×627	1080×540	0.8612	完整圖取上下各一半
+millstone	mill-hall	室內地板	直接繪製	960×768	960×768	1	地板按兩倍密度繪製
+millstone	mill-hall	屋後	map/verge/wood.webp	1254×627	968×484	0.7719	完整圖取上下各一半
+millstone	mill-hall	門前	map/verge/wood.webp	1254×627	1080×540	0.8612	完整圖取上下各一半
+millstone	schoolroom	室內地板	直接繪製	1056×768	1056×768	1	地板按兩倍密度繪製
+millstone	schoolroom	屋後	map/verge/wood.webp	1254×627	1064×532	0.8485	完整圖取上下各一半
+millstone	schoolroom	門前	map/verge/wood.webp	1254×627	1080×540	0.8612	完整圖取上下各一半
+millstone	empty-house	室內地板	直接繪製	864×768	864×768	1	地板按兩倍密度繪製
+millstone	empty-house	兩側	map/verge/wood.webp	125.4×768	125.4×768	1	僅寬度超出房間才顯示，480 寬時每側露出 24，原倍率 1.2249
+millstone	empty-house	屋後	map/verge/wood.webp	1254×627	872×436	0.6954	完整圖取上下各一半
+millstone	empty-house	門前	map/verge/wood.webp	1254×627	1080×540	0.8612	完整圖取上下各一半
+north-store	外	每格地面	分塊繪製	96×96	96×96	1	原 96 像素，RGBA 42.8526 → 42.8526 MiB，含重疊
+north-store	外	遠景	map/horizon/silent-granary.webp	2172×354	2172×354	1	早期逐行拉高後再放至 480 像素
+north-store	外	山腳林帶	直接繪製	3224×212	3224×212	1	原本固定最高 1.5 倍密度
+north-store	外	石砌院落 scale-tower	map/ground-stone.webp	512×512	256×215.04	0.5	每次重複，原本一張鋪滿 480×288
+north-store	tower-hall	室內地板	直接繪製	1344×960	1344×960	1	地板按兩倍密度繪製
+north-store	tower-hall	屋後	map/verge/wood.webp	1254×627	1254×627	1	中央保持原畫，邊角另接，原倍率 1.0781
+north-store	tower-hall	門前	map/verge/wood.webp	1254×627	1254×627	1	中央保持原畫，邊角另接，原倍率 1.1547
+north-store	north-bin	室內地板	直接繪製	1248×960	1248×960	1	地板按兩倍密度繪製
+north-store	north-bin	屋後	map/verge/wood.webp	1254×627	1254×627	1	完整圖取上下各一半
+north-store	north-bin	門前	map/verge/wood.webp	1254×627	1254×627	1	完整圖取上下各一半
+old-ferry	外	每格地面	分塊繪製	96×96	96×96	1	原 96 像素，RGBA 71.2881 → 71.2881 MiB，含重疊
+old-ferry	外	遠景	map/horizon/east-bridge.webp	2172×354	2172×354	1	早期逐行拉高後再放至 480 像素
+old-ferry	外	山腳林帶	直接繪製	4096×199	4376×212	1.0684	原本固定最高 1.5 倍密度
+old-ferry	ferry-room	室內地板	直接繪製	1056×864	1056×864	1	地板按兩倍密度繪製
+old-ferry	ferry-room	屋後	map/verge/wood.webp	1254×627	1064×532	0.8485	完整圖取上下各一半
+old-ferry	ferry-room	門前	map/verge/wood.webp	1254×627	1064×532	0.8485	完整圖取上下各一半
+old-ferry	soldier-room	室內地板	直接繪製	1056×864	1056×864	1	地板按兩倍密度繪製
+old-ferry	soldier-room	屋後	map/verge/wood.webp	1254×627	1064×532	0.8485	完整圖取上下各一半
+old-ferry	soldier-room	門前	map/verge/wood.webp	1254×627	1064×532	0.8485	完整圖取上下各一半
+parchment-mill	外	每格地面	分塊繪製	96×96	96×96	1	原 96 像素，RGBA 65.0948 → 65.0948 MiB，含重疊
+parchment-mill	外	遠景	map/horizon/sealed-library.webp	2172×354	2172×354	1	早期逐行拉高後再放至 480 像素
+parchment-mill	外	山腳林帶	直接繪製	4096×208	4184×212	1.0215	原本固定最高 1.5 倍密度
+parchment-mill	mill-hall	室內地板	直接繪製	1440×1056	1440×1056	1	地板按兩倍密度繪製
+parchment-mill	mill-hall	屋後	map/verge/wood.webp	1254×627	1254×627	1	中央保持原畫，邊角另接，原倍率 1.1547
+parchment-mill	mill-hall	門前	map/verge/wood.webp	1254×627	1254×627	1	中央保持原畫，邊角另接，原倍率 1.1547
+parchment-mill	cellar-room	室內地板	直接繪製	1152×960	1152×960	1	地板按兩倍密度繪製
+parchment-mill	cellar-room	屋後	map/verge/vault.webp	1254×627	1160×580	0.925	完整圖取上下各一半
+parchment-mill	cellar-room	門前	map/verge/vault.webp	1254×627	1254×627	1	完整圖取上下各一半
+parchment-mill	store-room	室內地板	直接繪製	1152×960	1152×960	1	地板按兩倍密度繪製
+parchment-mill	store-room	屋後	map/verge/wood.webp	1254×627	1160×580	0.925	完整圖取上下各一半
+parchment-mill	store-room	門前	map/verge/wood.webp	1254×627	1254×627	1	完整圖取上下各一半
+pear-pass	外	每格地面	分塊繪製	96×96	96×96	1	原 96 像素，RGBA 53.2706 → 53.2706 MiB，含重疊
+pear-pass	外	遠景	map/horizon/east-post.webp	2172×354	2172×354	1	早期逐行拉高後再放至 480 像素
+pear-pass	外	山腳林帶	直接繪製	3608×212	3608×212	1	原本固定最高 1.5 倍密度
+pear-pass	gate-room	室內地板	直接繪製	1056×768	1056×768	1	地板按兩倍密度繪製
+pear-pass	gate-room	屋後	map/verge/wood.webp	1254×627	1064×532	0.8485	完整圖取上下各一半
+pear-pass	gate-room	門前	map/verge/wood.webp	1254×627	1080×540	0.8612	完整圖取上下各一半
+pear-pass	rest-room	室內地板	直接繪製	960×768	960×768	1	地板按兩倍密度繪製
+pear-pass	rest-room	屋後	map/verge/wood.webp	1254×627	968×484	0.7719	完整圖取上下各一半
+pear-pass	rest-room	門前	map/verge/wood.webp	1254×627	1080×540	0.8612	完整圖取上下各一半
+road-tower	外	每格地面	分塊繪製	96×96	96×96	1	原 96 像素，RGBA 56.3672 → 56.3672 MiB，含重疊
+road-tower	外	遠景	map/horizon/crossroads-inn.webp	2172×354	2172×354	1	早期逐行拉高後再放至 480 像素
+road-tower	外	山腳林帶	直接繪製	3992×212	3992×212	1	原本固定最高 1.5 倍密度
+road-tower	map-room	室內地板	直接繪製	1728×1152	1728×1152	1	地板按兩倍密度繪製
+road-tower	map-room	屋後	map/verge/wood.webp	1254×627	1254×627	1	中央保持原畫，邊角另接，原倍率 1.3844
+road-tower	map-room	門前	map/verge/wood.webp	1254×627	1254×627	1	中央保持原畫，邊角另接，原倍率 1.4609
+road-tower	boot-room	室內地板	直接繪製	1152×864	1152×864	1	地板按兩倍密度繪製
+road-tower	boot-room	屋後	map/verge/wood.webp	1254×627	1160×580	0.925	完整圖取上下各一半
+road-tower	boot-room	門前	map/verge/wood.webp	1254×627	1254×627	1	完整圖取上下各一半
+scale-tower	外	每格地面	分塊繪製	96×96	96×96	1	原 96 像素，RGBA 53.5518 → 53.5518 MiB，含重疊
+scale-tower	外	遠景	map/horizon/millstone.webp	2172×354	2172×354	1	早期逐行拉高後再放至 480 像素
+scale-tower	外	山腳林帶	直接繪製	3800×212	3800×212	1	原本固定最高 1.5 倍密度
+scale-tower	外	石砌院落 tower-door	map/ground-stone.webp	512×512	256×215.04	0.5	每次重複，原本一張鋪滿 480×288
+scale-tower	tower-floor	室內地板	直接繪製	1440×1056	1440×1056	1	地板按兩倍密度繪製
+scale-tower	tower-floor	屋後	map/verge/wood.webp	1254×627	1254×627	1	中央保持原畫，邊角另接，原倍率 1.1547
+scale-tower	tower-floor	門前	map/verge/wood.webp	1254×627	1254×627	1	中央保持原畫，邊角另接，原倍率 1.1547
+scale-tower	account-room	室內地板	直接繪製	1152×864	1152×864	1	地板按兩倍密度繪製
+scale-tower	account-room	屋後	map/verge/wood.webp	1254×627	1160×580	0.925	完整圖取上下各一半
+scale-tower	account-room	門前	map/verge/wood.webp	1254×627	1254×627	1	完整圖取上下各一半
+sealed-library	外	每格地面	分塊繪製	96×96	96×96	1	原 96 像素，RGBA 44.4024 → 44.4024 MiB，含重疊
+sealed-library	外	遠景	map/horizon/sealed-library.webp	2172×354	2172×354	1	早期逐行拉高後再放至 480 像素
+sealed-library	外	山腳林帶	直接繪製	3032×212	3032×212	1	原本固定最高 1.5 倍密度
+sealed-library	library-hall	室內地板	直接繪製	1344×1056	1344×1056	1	地板按兩倍密度繪製
+sealed-library	library-hall	屋後	map/verge/wood.webp	1254×627	1254×627	1	中央保持原畫，邊角另接，原倍率 1.0781
+sealed-library	library-hall	門前	map/verge/wood.webp	1254×627	1254×627	1	中央保持原畫，邊角另接，原倍率 1.1547
+sealed-library	scriptorium	室內地板	直接繪製	1152×864	1152×864	1	地板按兩倍密度繪製
+sealed-library	scriptorium	屋後	map/verge/wood.webp	1254×627	1160×580	0.925	完整圖取上下各一半
+sealed-library	scriptorium	門前	map/verge/wood.webp	1254×627	1254×627	1	完整圖取上下各一半
+sealed-library	bindery-room	室內地板	直接繪製	864×768	864×768	1	地板按兩倍密度繪製
+sealed-library	bindery-room	兩側	map/verge/wood.webp	125.4×768	125.4×768	1	僅寬度超出房間才顯示，480 寬時每側露出 24，原倍率 1.2249
+sealed-library	bindery-room	屋後	map/verge/wood.webp	1254×627	872×436	0.6954	完整圖取上下各一半
+sealed-library	bindery-room	門前	map/verge/wood.webp	1254×627	1080×540	0.8612	完整圖取上下各一半
+sealed-library	notice-room	室內地板	直接繪製	1152×864	1152×864	1	地板按兩倍密度繪製
+sealed-library	notice-room	屋後	map/verge/wood.webp	1254×627	1160×580	0.925	完整圖取上下各一半
+sealed-library	notice-room	門前	map/verge/wood.webp	1254×627	1254×627	1	完整圖取上下各一半
+seven-wells	外	每格地面	分塊繪製	96×96	96×96	1	原 96 像素，RGBA 65.0948 → 65.0948 MiB，含重疊
+seven-wells	外	遠景	map/horizon/east-post.webp	2172×354	2172×354	1	早期逐行拉高後再放至 480 像素
+seven-wells	外	山腳林帶	直接繪製	4096×208	4184×212	1.0215	原本固定最高 1.5 倍密度
+seven-wells	kitchen-room	室內地板	直接繪製	1248×960	1248×960	1	地板按兩倍密度繪製
+seven-wells	kitchen-room	屋後	map/verge/wood.webp	1254×627	1254×627	1	完整圖取上下各一半
+seven-wells	kitchen-room	門前	map/verge/wood.webp	1254×627	1254×627	1	完整圖取上下各一半
+seven-wells	dirk-room	室內地板	直接繪製	1056×864	1056×864	1	地板按兩倍密度繪製
+seven-wells	dirk-room	屋後	map/verge/wood.webp	1254×627	1064×532	0.8485	完整圖取上下各一半
+seven-wells	dirk-room	門前	map/verge/wood.webp	1254×627	1064×532	0.8485	完整圖取上下各一半
+seven-wells	mira-room	室內地板	直接繪製	1056×864	1056×864	1	地板按兩倍密度繪製
+seven-wells	mira-room	屋後	map/verge/wood.webp	1254×627	1064×532	0.8485	完整圖取上下各一半
+seven-wells	mira-room	門前	map/verge/wood.webp	1254×627	1064×532	0.8485	完整圖取上下各一半
+seven-wells	hemm-room	室內地板	直接繪製	1056×864	1056×864	1	地板按兩倍密度繪製
+seven-wells	hemm-room	屋後	map/verge/wood.webp	1254×627	1064×532	0.8485	完整圖取上下各一半
+seven-wells	hemm-room	門前	map/verge/wood.webp	1254×627	1064×532	0.8485	完整圖取上下各一半
+seven-wells	mine-room	室內地板	直接繪製	1248×960	1248×960	1	地板按兩倍密度繪製
+seven-wells	mine-room	屋後	map/verge/wood.webp	1254×627	1254×627	1	完整圖取上下各一半
+seven-wells	mine-room	門前	map/verge/wood.webp	1254×627	1254×627	1	完整圖取上下各一半
+silent-granary	外	每格地面	分塊繪製	96×96	96×96	1	原 96 像素，RGBA 36.6006 → 36.6006 MiB，含重疊
+silent-granary	外	遠景	map/horizon/silent-granary.webp	2172×354	2172×354	1	早期逐行拉高後再放至 480 像素
+silent-granary	外	山腳林帶	直接繪製	2648×212	2648×212	1	原本固定最高 1.5 倍密度
+silent-granary	cellar	室內地板	直接繪製	864×768	864×768	1	地板按兩倍密度繪製
+silent-granary	cellar	兩側	map/verge/vault.webp	125.4×768	125.4×768	1	僅寬度超出房間才顯示，480 寬時每側露出 24，原倍率 1.2249
+silent-granary	cellar	屋後	map/verge/vault.webp	1254×627	872×436	0.6954	完整圖取上下各一半
+silent-granary	cellar	門前	map/verge/vault.webp	1254×627	1080×540	0.8612	完整圖取上下各一半
+silent-granary	bunk-hall	室內地板	直接繪製	1344×960	1344×960	1	地板按兩倍密度繪製
+silent-granary	bunk-hall	屋後	map/verge/wood.webp	1254×627	1254×627	1	中央保持原畫，邊角另接，原倍率 1.0781
+silent-granary	bunk-hall	門前	map/verge/wood.webp	1254×627	1254×627	1	中央保持原畫，邊角另接，原倍率 1.1547
+silent-granary	counting-room	室內地板	直接繪製	960×768	960×768	1	地板按兩倍密度繪製
+silent-granary	counting-room	屋後	map/verge/wood.webp	1254×627	968×484	0.7719	完整圖取上下各一半
+silent-granary	counting-room	門前	map/verge/wood.webp	1254×627	1080×540	0.8612	完整圖取上下各一半
+silent-granary	lower-cellar	室內地板	直接繪製	1248×960	1248×960	1	地板按兩倍密度繪製
+silent-granary	lower-cellar	屋後	map/verge/vault.webp	1254×627	1254×627	1	完整圖取上下各一半
+silent-granary	lower-cellar	門前	map/verge/vault.webp	1254×627	1254×627	1	完整圖取上下各一半
+star-tower	外	每格地面	分塊繪製	96×96	96×96	1	原 96 像素，RGBA 55.8047 → 55.8047 MiB，含重疊
+star-tower	外	遠景	map/horizon/thunder-cliff.webp	2172×354	2172×354	1	早期逐行拉高後再放至 480 像素
+star-tower	外	山腳林帶	直接繪製	3608×212	3608×212	1	原本固定最高 1.5 倍密度
+star-tower	star-room	室內地板	直接繪製	1440×1056	1440×1056	1	地板按兩倍密度繪製
+star-tower	star-room	屋後	map/verge/snow.webp	1254×627	1254×627	1	中央保持原畫，邊角另接，原倍率 1.1547
+star-tower	star-room	門前	map/verge/snow.webp	1254×627	1254×627	1	中央保持原畫，邊角另接，原倍率 1.1547
+star-tower	barrel-room	室內地板	直接繪製	1152×864	1152×864	1	地板按兩倍密度繪製
+star-tower	barrel-room	屋後	map/verge/snow.webp	1254×627	1160×580	0.925	完整圖取上下各一半
+star-tower	barrel-room	門前	map/verge/snow.webp	1254×627	1254×627	1	完整圖取上下各一半
+three-lamps-harbor	外	每格地面	分塊繪製	96×96	96×96	1	原 96 像素，RGBA 44.4024 → 44.4024 MiB，含重疊
+three-lamps-harbor	外	遠景	map/horizon/three-lamps-harbor.webp	2172×354	2172×354	1	早期逐行拉高後再放至 480 像素
+three-lamps-harbor	外	山腳林帶	直接繪製	3032×212	3032×212	1	原本固定最高 1.5 倍密度
+three-lamps-harbor	inn-hall	室內地板	直接繪製	1056×864	1056×864	1	地板按兩倍密度繪製
+three-lamps-harbor	inn-hall	屋後	map/verge/port.webp	1254×627	1064×532	0.8485	完整圖取上下各一半
+three-lamps-harbor	inn-hall	門前	map/verge/port.webp	1254×627	1064×532	0.8485	完整圖取上下各一半
+three-lamps-harbor	shed-hall	室內地板	直接繪製	960×768	960×768	1	地板按兩倍密度繪製
+three-lamps-harbor	shed-hall	屋後	map/verge/port.webp	1254×627	968×484	0.7719	完整圖取上下各一半
+three-lamps-harbor	shed-hall	門前	map/verge/port.webp	1254×627	1080×540	0.8612	完整圖取上下各一半
+thunder-cliff	外	每格地面	分塊繪製	96×96	96×96	1	原 96 像素，RGBA 47.3585 → 47.3585 MiB，含重疊
+thunder-cliff	外	遠景	map/horizon/thunder-cliff.webp	2172×354	2172×354	1	早期逐行拉高後再放至 480 像素
+thunder-cliff	外	山腳林帶	直接繪製	3224×212	3224×212	1	原本固定最高 1.5 倍密度
+thunder-cliff	stone-home	室內地板	直接繪製	960×768	960×768	1	地板按兩倍密度繪製
+thunder-cliff	stone-home	屋後	map/verge/wood.webp	1254×627	968×484	0.7719	完整圖取上下各一半
+thunder-cliff	stone-home	門前	map/verge/wood.webp	1254×627	1080×540	0.8612	完整圖取上下各一半
+thunder-cliff	star-room	室內地板	直接繪製	864×768	864×768	1	地板按兩倍密度繪製
+thunder-cliff	star-room	兩側	map/verge/wood.webp	125.4×768	125.4×768	1	僅寬度超出房間才顯示，480 寬時每側露出 24，原倍率 1.2249
+thunder-cliff	star-room	屋後	map/verge/wood.webp	1254×627	872×436	0.6954	完整圖取上下各一半
+thunder-cliff	star-room	門前	map/verge/wood.webp	1254×627	1080×540	0.8612	完整圖取上下各一半
+thunder-cliff	fire-house	室內地板	直接繪製	960×768	960×768	1	地板按兩倍密度繪製
+thunder-cliff	fire-house	屋後	map/verge/wood.webp	1254×627	968×484	0.7719	完整圖取上下各一半
+thunder-cliff	fire-house	門前	map/verge/wood.webp	1254×627	1080×540	0.8612	完整圖取上下各一半
+tide-tower	外	每格地面	分塊繪製	96×96	96×96	1	原 96 像素，RGBA 54.9595 → 54.9595 MiB，含重疊
+tide-tower	外	遠景	map/horizon/turnback-reef.webp	2172×354	2172×354	1	早期逐行拉高後再放至 480 像素
+tide-tower	外	山腳林帶	直接繪製	3992×212	3992×212	1	原本固定最高 1.5 倍密度
+tide-tower	dock-hall	室內地板	直接繪製	1728×1152	1728×1152	1	地板按兩倍密度繪製
+tide-tower	dock-hall	屋後	map/verge/port.webp	1254×627	1254×627	1	中央保持原畫，邊角另接，原倍率 1.3844
+tide-tower	dock-hall	門前	map/verge/port.webp	1254×627	1254×627	1	中央保持原畫，邊角另接，原倍率 1.4609
+tide-tower	lamp-room	室內地板	直接繪製	1248×960	1248×960	1	地板按兩倍密度繪製
+tide-tower	lamp-room	屋後	map/verge/port.webp	1254×627	1254×627	1	完整圖取上下各一半
+tide-tower	lamp-room	門前	map/verge/port.webp	1254×627	1254×627	1	完整圖取上下各一半
+tower-square	外	每格地面	分塊繪製	96×96	96×96	1	原 96 像素，RGBA 53.2706 → 53.2706 MiB，含重疊
+tower-square	外	遠景	map/horizon/everlight.webp	2172×354	2172×354	1	早期逐行拉高後再放至 480 像素
+tower-square	外	山腳林帶	直接繪製	3608×212	3608×212	1	原本固定最高 1.5 倍密度
+tower-square	外	石砌院落 palace-7	map/ground-stone.webp	512×512	256×215.04	0.5	每次重複，原本一張鋪滿 864×384
+tower-square	外	石砌院落 last-tower	map/ground-stone.webp	512×512	256×215.04	0.5	每次重複，原本一張鋪滿 480×288
+tower-square	page-room	室內地板	直接繪製	1344×1056	1344×1056	1	地板按兩倍密度繪製
+tower-square	page-room	屋後	map/verge/wood.webp	1254×627	1254×627	1	中央保持原畫，邊角另接，原倍率 1.0781
+tower-square	page-room	門前	map/verge/wood.webp	1254×627	1254×627	1	中央保持原畫，邊角另接，原倍率 1.1547
+tower-square	sleep-room	室內地板	直接繪製	1152×864	1152×864	1	地板按兩倍密度繪製
+tower-square	sleep-room	屋後	map/verge/wood.webp	1254×627	1160×580	0.925	完整圖取上下各一半
+tower-square	sleep-room	門前	map/verge/wood.webp	1254×627	1254×627	1	完整圖取上下各一半
+turnback-reef	外	每格地面	分塊繪製	94×94	96×96	1.0213	原 89 像素，RGBA 63.5791 → 70.916 MiB，含重疊
+turnback-reef	外	遠景	map/horizon/turnback-reef.webp	2172×354	2172×354	1	早期逐行拉高後再放至 480 像素
+turnback-reef	外	山腳林帶	直接繪製	4096×208	4184×212	1.0215	原本固定最高 1.5 倍密度
+turnback-reef	外	石砌院落 lighthouse	map/ground-stone.webp	512×512	256×215.04	0.5	每次重複，原本一張鋪滿 480×288
+turnback-reef	cabin	室內地板	直接繪製	1056×864	1056×864	1	地板按兩倍密度繪製
+turnback-reef	cabin	屋後	map/verge/deck.webp	1024×512	1024×512	1	中央保持原畫，邊角另接，原倍率 1.0391
+turnback-reef	cabin	門前	map/verge/deck.webp	1024×512	1024×512	1	中央保持原畫，邊角另接，原倍率 1.0391
+turnback-reef	captain-room	室內地板	直接繪製	1056×864	1056×864	1	地板按兩倍密度繪製
+turnback-reef	captain-room	屋後	map/verge/port.webp	1254×627	1064×532	0.8485	完整圖取上下各一半
+turnback-reef	captain-room	門前	map/verge/port.webp	1254×627	1064×532	0.8485	完整圖取上下各一半
+turnback-reef	lamp-room	室內地板	直接繪製	1152×960	1152×960	1	地板按兩倍密度繪製
+turnback-reef	lamp-room	屋後	map/verge/port.webp	1254×627	1160×580	0.925	完整圖取上下各一半
+turnback-reef	lamp-room	門前	map/verge/port.webp	1254×627	1254×627	1	完整圖取上下各一半

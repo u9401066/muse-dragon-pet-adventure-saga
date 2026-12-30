@@ -14,11 +14,11 @@ export const atlasFraction = (km:number) => km / (size[0]! * geo.kmPerUnit);
 
 // 量到門拱內緣的原圖高度。一般門約二公尺，倉門、船廠及坑口留給推車出入。
 const portals:Record<string, [number,number]> = {
-  mill:[214,1.9], stores:[131,2.65], ivyinn:[93,1.96], binder:[95,1.98], academy:[72,2.1],
+  mill:[214,1.9], stores:[131,2.65], ivyinn:[186,1.96], binder:[190,1.98], academy:[72,2.1],
   beacon:[87,2], 'bld-stable':[261,2.65], dome:[104,1.98], 'bld-old-beacon':[230,1.96],
-  quayinn:[94,2], fisher:[100,2], shipyard:[194,3.85], mine:[205,3.65],
+  quayinn:[188,2], fisher:[100,2], shipyard:[194,3.85], mine:[205,3.65],
   'tower-scale':[116,2.16], 'tower-book':[100,2.02], 'tower-star':[101,2.04],
-  'tower-road':[88,1.94], 'tower-tide':[93,1.96],
+  'tower-road':[132,1.94], 'tower-tide':[139.5,1.96],
 };
 // 其餘按外框高度標定，原圖長寬比保持不變。
 const heights:Record<string,number> = {

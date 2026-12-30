@@ -15,6 +15,12 @@ export function foeOf(sprite: string) {
   return foe && { foe, pose: pose as 'blank' | 'restored' };
 }
 const TALL = 200;
+/** 高大的失名者需留足兩倍畫素與呼吸的 2%。其餘沿用原有的貼圖預算。 */
+export function mapPixels(id: string): number {
+  const body = id.replace(/^gentle-/, '');
+  const meters = foes.find(f => f.id === body)?.height ?? 0;
+  return Math.max(TALL, Math.ceil(meters * PER_METER * 2 * 1.02));
+}
 const gentleKeys = new Map<string, string>();
 // 不同遊戲實例有各自的貼圖庫。舊存檔仍在下載的圖不可誤當成新實例已經載好。
 const pending = new WeakMap<Phaser.Textures.TextureManager, Map<string, Promise<string | null>>>();
@@ -38,7 +44,7 @@ export function foeOnMap(textures: Phaser.Textures.TextureManager, id: string, p
   if (!busy) pending.set(textures, busy = new Map());
   let job = busy.get(key);
   if (!job) {
-    job = thumbnail(url).then(canvas => {
+    job = thumbnail(url, mapPixels(id)).then(canvas => {
       if (!textures.exists(key)) fixedCanvas(textures, key, canvas);
       return key;
     }).catch(() => null).finally(() => busy.delete(key));
@@ -64,31 +70,31 @@ export async function inkOnMap(textures: Phaser.Textures.TextureManager, id: str
 
 /** 交給瀏覽器非同步解碼原畫，避免用小畫布找透明邊時才同步解整張戰鬥圖。
  * 封包圖與舊裝置沿用原本的讀法。若瀏覽器不支援此格式，共用同一份下載。 */
-export async function thumbnail(url: string): Promise<HTMLCanvasElement> {
-  if (typeof createImageBitmap !== 'function') return shrink(await loadImage(url));
+export async function thumbnail(url: string, height = TALL): Promise<HTMLCanvasElement> {
+  if (typeof createImageBitmap !== 'function') return shrink(await loadImage(url), height);
   const src = await urlOf(url);
-  if (/^(data|blob):/.test(src)) return shrink(await loadImage(src));
+  if (/^(data|blob):/.test(src)) return shrink(await loadImage(src), height);
   const blob = await steady(src);
   const bitmap = await createImageBitmap(blob).catch(() => null);
   if (bitmap) {
-    try { return shrink(bitmap); } finally { bitmap.close(); }
+    try { return shrink(bitmap, height); } finally { bitmap.close(); }
   }
   const local = URL.createObjectURL(blob);
-  try { return shrink(await loadImage(local)); } finally { URL.revokeObjectURL(local); }
+  try { return shrink(await loadImage(local), height); } finally { URL.revokeObjectURL(local); }
 }
 
-function shrink(img: HTMLImageElement | ImageBitmap): HTMLCanvasElement {
+function shrink(img: HTMLImageElement | ImageBitmap, height: number): HTMLCanvasElement {
   const k = 256 / img.height, w = Math.round(img.width * k), rough = paint(w, 256, (g) => g.drawImage(img, 0, 0, w, 256), true);
   const { data } = rough.getContext('2d')!.getImageData(0, 0, w, 256);
   let [x0, y0, x1, y1] = [w, 256, 0, 0];
   for (let i = 3; i < data.length; i += 4) if (data[i]! > 40) { const x = (i >> 2) % w, y = Math.floor((i >> 2) / w); x0 = Math.min(x0, x); x1 = Math.max(x1, x + 1); y0 = Math.min(y0, y); y1 = Math.max(y1, y + 1); }
   if (x1 <= x0 || y1 <= y0) return rough;
-  const sw = x1 - x0, sh = y1 - y0, W = Math.round((sw / sh) * TALL);
-  return paint(W, TALL, (g) => g.drawImage(img, x0 / k, y0 / k, sw / k, sh / k, 0, 0, W, TALL));
+  const sw = x1 - x0, sh = y1 - y0, W = Math.round((sw / sh) * height);
+  return paint(W, height, (g) => g.drawImage(img, x0 / k, y0 / k, sw / k, sh / k, 0, 0, W, height));
 }
 function paint(w: number, h: number, draw: (g: CanvasRenderingContext2D) => void, willReadFrequently = false): HTMLCanvasElement {
   const el = document.createElement('canvas'); el.width = w; el.height = h;
   const g = el.getContext('2d', { willReadFrequently })!; g.imageSmoothingQuality = 'high'; draw(g);
   return el;
 }
-export const scaleOf = (meters: number): number => (meters * PER_METER) / TALL;
+export const scaleOf = (meters: number, pixels = TALL): number => (meters * PER_METER) / pixels;

@@ -1,3 +1,4 @@
+import { forestSoil, humus, sourceHeight } from '../../../assets/maps/grounding/community.ts';
 import { paintContact } from '../../../assets/maps/grounding/contact.ts';
 import { rootOf } from '../../../assets/maps/grounding/forest.ts';
 import { fieldScenery, relicsOf, walkOf } from '../../../assets/map/road051/observations.ts';
@@ -121,7 +122,7 @@ export class Ground {
          cleftEnds.some(([u,v])=>abs(u-x/S)<3 && abs(y/S-v-.3)<3.6)) return;
       // 雪線上的孤峰圖有平底，改由地磚連續岩脊和風積雪呈現。
       if (/^(snow-rock|crag|basalt)$/.test(key) && habitatElevation(x/S,y/S)>2800 && this.art['range-snow']?.naturalWidth)return;
-      h = nativeSpan(h,img.height);
+      h = nativeSpan(h,sourceHeight(key,img.height));
       out.push({ key, x, y, h, w: (h * img.width) / img.height, flip });
     } };
     const fields = plotsAt(this.realm, X-350, Y-350, TILE+700);
@@ -393,6 +394,21 @@ export class Ground {
     if (background) flush(el);
     yield;
     slopes(g, this.mask, X, Y, TILE);
+    // 林地的腐植土從樹間一直延伸到路肩。與地形同一遮罩，路、水和耕田在這一層上開出去。
+    if(this.art['ground-humus']?.naturalWidth && near.some(w=>w[1]!>.06)){
+      const h=this.layer.getContext('2d')!;
+      h.save();h.resetTransform();h.clearRect(0,0,full,full);h.translate(PAD-X,PAD-Y);
+      spread((w,k)=>[0,0,0,.74*humus(w,this.belt(X+(k%N-.5)*step,Y+(floor(k/N)-.5)*step))]);
+      h.globalCompositeOperation='source-over';place(h);
+      h.globalCompositeOperation='source-in';h.fillStyle=texture('ground-humus','#604d2f');
+      h.fillRect(x0,y0,full,full);h.restore();
+      g.drawImage(this.layer,x0,y0);
+    }
+    const litter=this.art['ground-litter'];
+    if(litter?.naturalWidth)this.grid(X,Y,82,122,(x,y,t)=>{
+      const strength=humus(at(x,y),this.belt(x,y));
+      if(strength>.01)forestSoil(g,litter,wash,x,y,t,strength,habitatElevation(x/S,y/S));
+    });
 
     if (nearRoute(realm, X, Y, TILE, 164)) this.grid(X, Y, 134, 164, (x, y) => hill(realm, x, y, lookAt(x, y, .5), wash));
     const fields = plotsAt(realm, X, Y, TILE);
@@ -734,6 +750,7 @@ export class Ground {
           const soil=sedimentAt(realm,u,v,z);
           if(soil && soil!=='marsh' && t(12)<.89)return;
         }
+        if(t(14)<.94*humus(at(x,y),this.belt(x,y)))return;
         const a = t(4) * 8 + 3; g.strokeStyle = t(5) > 0.52 ? l.dust + '62' : l.edge + '4b'; g.lineWidth = 0.9; g.beginPath();
         for (let k = 0; k < 4; k++) { const u = x + k * 1.5, lean = (t(13) - .5) * 9 + (l === LOOK[2] ? 6 : 0);
           g.moveTo(u, y); g.quadraticCurveTo(u + lean * .24, y - a * .53, u + lean + k * 2 - 3, y - a * (.42 + .64*t(6 + k))); }

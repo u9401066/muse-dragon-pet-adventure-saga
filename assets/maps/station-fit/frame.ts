@@ -6,6 +6,16 @@ import { stops } from './measure.ts';
 const ease = (t: number) => t * t * (3 - 2 * t);
 export const widthOf = (id: string) => (stops[id]?.width ?? 8) * PER_METER;
 
+/** 小站原有的取景框。換上較密的原畫時，沿用舊寬高比計算地基，整數取樣的尾差不改變腳底、牆面與鏡頭。 */
+export const stationFrames: Readonly<Record<string, readonly [number, number]>> = {
+  'st-thousand-steps': [576, 612], 'st-switchback': [512, 512],
+  'st-oldest-tree': [640, 606], 'st-covered-walk': [704, 581],
+  'st-gold-lily-slope': [576, 295], 'st-lights-out-hill': [512, 273],
+  'st-banyan-market': [768, 465], 'st-hundred-ponds': [576, 382],
+  'st-melon-sandbar': [512, 583], 'st-moon-gullies': [640, 467],
+  'st-oyster-racks': [640, 349], 'st-hanging-pencils': [576, 324],
+};
+
 /** 小站停靠點在路上。取景同時保留隊伍、主景和路邊住民，靠近時緩緩拉遠。 */
 export function framing(x: number, y: number, w: number, h: number, gate?: Gate) {
   const base = lens(w, h);

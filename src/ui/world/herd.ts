@@ -210,7 +210,7 @@ export class Herd {
     const a: Actor = { img, shade, ring: null, tag: null, id, pose, tall, shown: 0, phase: (x * 7 + y * 3) % 6, live: true, off: () => undefined };
     void foeOnMap(scene.textures, foeSkin(id, 'kingdom'), pose).then((key) => {
       if (!key || !img.active || !scene.textures.exists(key)) return;
-      img.setTexture(key).setOrigin(0.5, 0.97).setScale(scaleOf(meters));
+      img.setTexture(key).setOrigin(0.5, 0.97).setScale(scaleOf(meters, img.height));
       a.off = this.stage.watch(img, Math.min(35, img.displayWidth * 0.3));
       shade.setDisplaySize(Math.max(30, img.displayWidth * 0.8), Math.max(30, img.displayWidth * 0.8) * 0.3);
     });

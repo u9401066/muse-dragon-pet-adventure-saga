@@ -8,12 +8,14 @@ import { tarnCenter } from '../../engine/landform/alpine.ts';
 import { islandArt } from './island.ts';
 import { meanders } from './meander.ts';
 import type { Pt, Realm } from '../../engine/realm.ts';
+import { forms, highForms } from '../../../assets/maps/grounding/community.ts';
 import { LAND_ART, LOOK, winterCrowns } from './land-art.ts';
 import type { Art } from './land.ts';
 
 // 地磚烘焙用的圖可以延後，會交給 Phaser 建立牌的樹石保留在共用包。
 // 網站逐張取，舊分包版也不可為了取平地順便解開所有山水。
 export function landPack(key: string) {
+  if (highForms.has(key)) return 'ridges';
   if (key.startsWith('span-')) return 'deck080';
   if (key.startsWith('drain-')) return 'drain080';
   if (key.startsWith('fork080-')) return 'verge080';
@@ -75,7 +77,7 @@ export function localArt(r:Realm, u:number, v:number) {
 }
 
 /** 平常只當立牌用的：樹、橋面、山羊和攤車。其他的都會畫進地面，沒到齊以前地磚不能動筆。例外的兩處在 BAKED */
-const STANDING = new Set([...LOOK.flatMap((l) => l.trees), 'ground-cobble', 'footbridge', 'stone-bridge', 'prop-sheep-gray', 'prop-cart']);
+const STANDING = new Set([...forms,...LOOK.flatMap((l) => l.trees), 'ground-cobble', 'footbridge', 'stone-bridge', 'prop-sheep-gray', 'prop-cart']);
 
 /** 湖心島的樹和岩、冰斗湖岸的雪岩直接畫進地磚。第一眼會鋪到這兩處時，這幾張也要先等到，不然那塊地磚會一直少掉它們 */
 const BAKED: readonly (readonly [Pt, (key: string) => boolean])[] = [

@@ -41,8 +41,9 @@ function paint(g: Brush, img: Source, face: View, i: number) {
       const len = Math.hypot(bx-ax,by-ay);
       g.beginPath(); g.moveTo(-width/2,0); g.quadraticCurveTo(0,-8,width/2,0);
       g.lineTo(width/2,len); g.quadraticCurveTo(0,len+8,-width/2,len); g.closePath(); g.clip();
-      g.drawImage(img, 181 + (side ? 76 : back ? 62 : 65), 536 + (side ? 128 : back ? 144 : 136),
-        15, side ? 23 : 19, -width / 2, -4, width, len + 9);
+      // 最長一步連接縫約 45.2 像素，兩倍畫素顯示時需取足 23 像素的褲管。
+      g.drawImage(img, 181 + (side ? 76 : back ? 62 : 66), 536 + (side ? 128 : back ? 142 : 133),
+        15, 23, -width / 2, -4, width, len + 9);
       g.restore();
     }
     bone(hip,rise,kx,ky,18);

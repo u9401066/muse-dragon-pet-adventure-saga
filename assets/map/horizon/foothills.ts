@@ -58,8 +58,9 @@ function picture(textures: Phaser.Textures.TextureManager, id: string, zone: Zon
  * 整條山脊烘在一張窄帶，底端接地，既不延伸到場內，也不需要逐格重繪。 */
 export function foothills(zone: Zone, textures: Phaser.Textures.TextureManager, dpr: number) {
   const canvas = document.createElement('canvas');
-  const scale = Math.min(1.5, Math.max(1.25, dpr));
   const width = ridgeWidth(zone);
+  // 林帶只是一條窄圖。直接從本地樹石按相機倍率畫，寬城保留 4096 的單張上限。
+  const scale = Math.min(4096 / width, 2, Math.max(1.25, dpr));
   canvas.width = Math.ceil(scale * width);
   canvas.height = Math.ceil(scale * RISE);
   const g = canvas.getContext('2d')!;

@@ -1,3 +1,4 @@
+import { sourceHeight } from '../../../assets/maps/grounding/community.ts';
 import { approaches, type Bed } from '../../engine/creeks.ts';
 import { sun } from '../../../assets/map/daylight/sun.ts';
 import { spans } from '../../../assets/map/kingdom048/segments.ts';
@@ -70,7 +71,7 @@ export function riparian(r: Realm, X: number, Y: number, tile: number, halo: num
             if (buried(key,px,py)) continue;
             const img = art[key];
             if (!img?.naturalWidth || !img.naturalHeight) continue;
-            const h = nativeSpan(shelf?42+sample(n,id,442)*37:height(key,sample(n,id,442)),img.naturalHeight);
+            const h = nativeSpan(shelf?42+sample(n,id,442)*37:height(key,sample(n,id,442)),sourceHeight(key,img.naturalHeight));
             const w = h*img.naturalWidth/img.naturalHeight;
             const room = Math.hypot(w,h)/2 + 3;
             const offset = side*(half + room + 3 + sample(n,id,443)*21);

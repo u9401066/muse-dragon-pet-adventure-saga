@@ -52,7 +52,7 @@ export function mapFigure(img: Picture, id: string, zone: string, height: number
     const tall = height * PER_METER, calm = gentle(), skin = foeSkin(id, zone);
     const show = (key: string) => {
       img.setTexture(key).setOrigin(.5, .97);
-      resize(img, scaleOf(height));
+      resize(img, scaleOf(height, img.height));
       label?.(tall + 8);
     };
     const sketch = () => {

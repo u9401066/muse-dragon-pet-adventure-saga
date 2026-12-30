@@ -6,6 +6,20 @@
 
 | 檔案 | 用途 | 尺寸 / 格式 | 位元組 | SHA-256 | 來源與授權 |
 |---|---|---|---|---|---|
+| `map/woodland/form-autumn.webp` | 臺灣欒樹秋果第二樹形 | 468×382 WebP，透明背景 | 66664 | `e1b9e9348e92158a6eb9f1dc9ac47a7c8ae538f1ad7f160e056515e487004e44` | OpenAI ImageGen 原創，依生態配置製作、分切與素材銳化，WebP |
+| `map/woodland/litter.webp` | 闊葉林、林緣、針葉林和溪畔的林下小景，三欄四列 | 768×512 WebP，透明背景 | 134332 | `f9f671248ddaac365c264555f262e530dfedd3fe2feb36764e6a5d12c9062c8d` | OpenAI ImageGen 原創，依生態配置製作、分切與素材銳化，WebP |
+| `map/woodland/form-snow.webp` | 覆雪冷杉第二樹形 | 272×462 WebP，透明背景 | 45184 | `d759de7c60068609d5cb9c322207173e958dbe1fa3ee164dc042e099d0899688` | OpenAI ImageGen 原創，依生態配置製作、分切與素材銳化，WebP |
+| `map/woodland/form-red-cypress.webp` | 斷梢紅檜第二樹形 | 448×460 WebP，透明背景 | 59490 | `bba6a07905ecac229de824c9fc9a2574e1aaebad394df48d6614dacfba3dad6a` | OpenAI ImageGen 原創，依生態配置製作、分切與素材銳化，WebP |
+| `map/woodland/form-rain-tree.webp` | 臺灣欒樹綠葉第二樹形 | 462×412 WebP，透明背景 | 71662 | `74f41be86c7c120389bd61615569c7f510eb2b89c85c95ae3e661f905fd57e9f` | OpenAI ImageGen 原創，依生態配置製作、分切與素材銳化，WebP |
+| `map/woodland/form-camphor.webp` | 雙幹樟樹第二樹形 | 456×384 WebP，透明背景 | 62964 | `2de2e6d399ce8a2710cdc3d4f80d62fec1134a3164725ab83b62080f2fd75ce1` | OpenAI ImageGen 原創，依生態配置製作、分切與素材銳化，WebP |
+| `map/woodland/humus.webp` | 林床的苔蘚、腐植土與落葉 | 512×512 WebP | 89668 | `40f929e1322d4b51cf6fdfde0c2f605b75ae925d55892decf55699d881098aca` | OpenAI ImageGen 原創，依生態配置製作、分切與素材銳化，WebP |
+| `map/woodland/form-taiwania.webp` | 臺灣杉第二樹形 | 324×536 WebP，透明背景 | 61948 | `b7a8d06033aa8e00ad75acdcf642f3188b106ca791a4ac8d628cc369ee941c1c` | OpenAI ImageGen 原創，依生態配置製作、分切與素材銳化，WebP |
+| `map/woodland/form-cypress.webp` | 雙幹扁柏第二樹形 | 452×452 WebP，透明背景 | 79018 | `d33aa1b1cd6a6b3c58f15e0cd93a6c13bec74bf9c580266a748534f5d665eea4` | OpenAI ImageGen 原創，依生態配置製作、分切與素材銳化，WebP |
+| `map/woodland/form-juniper.webp` | 風剪圓柏第二樹形 | 300×186 WebP，透明背景 | 24242 | `2deb2e1e29a3f786eaf504f2f64f505c81eda99c849613247c4f037607a9a380` | OpenAI ImageGen 原創，依生態配置製作、分切與素材銳化，WebP |
+| `map/woodland/form-banyan.webp` | 垂氣根榕樹第二樹形 | 420×352 WebP，透明背景 | 58782 | `af18f13928f552334db4cf87437c1620305c08e624222de234a5d90e93af0bb2` | OpenAI ImageGen 原創，依生態配置製作、分切與素材銳化，WebP |
+| `map/woodland/form-winter.webp` | 臺灣欒樹冬枝第二樹形 | 444×390 WebP，透明背景 | 55642 | `66eb62dba2a0a62a35cdd1fda9924d79253a6e373b3b5fdf426a6c698532ebaf` | OpenAI ImageGen 原創，依生態配置製作、分切與素材銳化，WebP |
+| `map/woodland/form-fir.webp` | 疏枝冷杉第二樹形 | 348×452 WebP，透明背景 | 40070 | `013fad3db50f684a9ee768bb4e4ada6e0b9b6cb98dc6c01d6b90ed14195aca4a` | OpenAI ImageGen 原創，依生態配置製作、分切與素材銳化，WebP |
+| `map/woodland/form-fern-tree.webp` | 傘形樹蕨第二樹形 | 386×428 WebP，透明背景 | 52972 | `23d89e95f6ff9bc43ddc97d6be973799d4b48d6017568e21a5eb9e45e7d56f1d` | OpenAI ImageGen 原創，依生態配置製作、分切與素材銳化，WebP |
 | `portraits/angie-determined.webp` | 國一支線 安琪 堅定 | 331×345 WebP，透明背景 | 31244 | `93ed9129befd4131ec3ecb38b368df166d4d2e7a34de896e667007cb4ffde1f0` | OpenAI ImageGen 原創，依原角色換表情，ImageMagick 分切轉檔 |
 | `portraits/angie-excited.webp` | 國一支線 安琪 興奮 | 332×344 WebP，透明背景 | 32044 | `2299b84b515ead45d19586cd833f87b46defac2322f1918245c3ee74b0808639` | OpenAI ImageGen 原創，依原角色換表情，ImageMagick 分切轉檔 |
 | `portraits/annie-excited.webp` | 國一支線 安妮 興奮 | 345×346 WebP，透明背景 | 33236 | `e542ed920959b0657d0bbea79191aabc706e7224dfaa462be850575c5b8358f2` | OpenAI ImageGen 原創，依原角色換表情，ImageMagick 分切轉檔 |
@@ -469,27 +483,27 @@
 | `maps/depth/waystone.webp` | 王國行走圖，羅盤指路石 | 172×228 WebP，透明背景 | 15686 | `eec87e9bbaaed140f49cd95150b5bb7d006f301dd89fb8407ead8b6c05f6da54` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，羅盤指路石 |
 | `maps/stations/persimmon-racks.webp` | 王國小站，曬柿場 | 576×253 WebP，透明背景 | 78634 | `b61d79bc2ea8d71b2a7f086a295f38bbed8185f0e3d031f881a5537a3c593611` | ImageGen、ImageMagick，中古寫實微俯視，左上光，三層木架與滿鋪橘紅柿果的圓竹篩 |
 | `maps/stations/walled-garden.webp` | 王國小站，牆裡的菜園 | 576×294 WebP，透明背景 | 76860 | `f81652059e1c825c09085b2595d126439f122ca17812ed68e523a9e543755445` | ImageGen、ImageMagick，中古寫實微俯視，左上光，多孔石牆圍成蜂窩格，葉菜和豆架各占一格 |
-| `maps/stations/gold-lily-slope.webp` | 王國小站，金針坡主景 | 576×295 WebP，透明背景 | 83490 | `43562ef29370dbca7c2f707441240c39c7bf573df188f3e8b43eb78d2215f120` | ImageGen 依本專案原圖改繪，Sharp 拆圖轉檔，未開的黃綠花苞、四朵金針花與曬花竹蓆 |
+| `maps/stations/gold-lily-slope.webp` | 王國小站，金針坡主景 | 947×485 WebP，透明背景 | 148238 | `5796785bffe14f6d51fa7f51ffb56429610ca2e2096122f156a291fd47384c63` | OpenAI ImageGen 原創，參照本作原畫重製，WebP |
 | `maps/stations/marble-gorge.webp` | 王國小站，白紋峽 | 640×599 WebP，透明背景 | 88212 | `e3f2ba53b400c475c67c15ea954ac4609668ee968ae1687a1425cd57dd81c494` | ImageGen、ImageMagick，中古寫實微俯視，左上光，白紋大理岩夾溪與半山鑿出的護欄步道 |
-| `maps/stations/lights-out-hill.webp` | 王國小站，熄燈坡 | 512×273 WebP，透明背景 | 60206 | `907cca71849e47002b6a3e9cf41f1b6a68c4a7d2dd74a7d325a808fba6edb6fb` | ImageGen、ImageMagick，中古寫實微俯視，左上光，木板闔窗的矮石屋與木架觀星筒 |
+| `maps/stations/lights-out-hill.webp` | 王國小站，熄燈坡 | 737×393 WebP，透明背景 | 107810 | `987b9b5ab492bc3f03be4fb8315c79ea75c99a41d8affa94a00e64fe8be02ae8` | OpenAI ImageGen 原創，高解析原稿重新縮編，WebP |
 | `maps/depth/cairn.webp` | 王國行走圖，紅旗石堆 | 194×228 WebP，透明背景 | 14914 | `9a3e00236693e5869c05410c45dd25e118955f751069be8e297f321613ef941e` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，紅旗石堆 |
 | `maps/stations/flower-carts.webp` | 王國小站，低語林，花車營地主景 | 512×347 WebP，透明背景 | 75494 | `b895959c5d3b6d929c2cfb6a8788f0d77349352691f6a65db5666a0b5e8797d4` | ImageGen 原創、ImageMagick 裁切轉檔，每公尺 64 像素 |
 | `maps/stations/jelly-well.webp` | 王國小站，低語林，涼凍井主景 | 448×402 WebP，透明背景 | 80336 | `b890bd3f5e35ade302a5f9570253201e6788c2024167a0cf349f05328269c965` | ImageGen 原創、ImageMagick 裁切轉檔，每公尺 64 像素 |
 | `maps/stations/green-bamboo.webp` | 王國小站，低語林，青竹渡主景 | 512×529 WebP，透明背景 | 84132 | `91c7bca80dee74c97b9442fe84321fe621793307a0febb25761739a603568c6d` | ImageGen 原創、ImageMagick 轉檔，每公尺 64 像素。中古寫實，正面微俯視、左上光，竹林編匠小屋、門前竹籃、淺河與中間缺一根竹子的竹筏 |
-| `maps/stations/oldest-tree.webp` | 王國小站，低語林，杉王驛主景 | 640×606 WebP，透明背景 | 89212 | `5a81e0249c4c9718a648fe5dac636e18fc96826b0de3a663ff86591664cc6b4f` | ImageGen 原創、ImageMagick 裁切轉檔，每公尺 64 像素 |
-| `maps/stations/covered-walk.webp` | 王國小站，低語林，雨廊街主景 | 704×581 WebP，透明背景 | 85824 | `4b585cd40e553ed040acfe4b1456e842ddd8c41d120f6d11b022c435e28bed7b` | ImageGen 原創、ImageMagick 裁切轉檔，每公尺 64 像素 |
+| `maps/stations/oldest-tree.webp` | 王國小站，低語林，杉王驛主景 | 753×713 WebP，透明背景 | 149712 | `c51912ac5834d515db3fe583321106973fd1a0e195c8e6c627eb075a29502241` | OpenAI ImageGen 原創，參照本作原畫重製，WebP |
+| `maps/stations/covered-walk.webp` | 王國小站，低語林，雨廊街主景 | 767×633 WebP，透明背景 | 148078 | `17d56948b2f8c62d87878548c085f02014873eb34096ae93d471af75936d4911` | OpenAI ImageGen 原創，參照本作原畫重製，WebP |
 | `maps/depth/lantern.webp` | 王國行走圖，驛路油燈 | 160×228 WebP，透明背景 | 15830 | `7a66aa896df62d39e88bbf88b9f4978f76c69489e8dc2e50b3a28576e65f650e` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，驛路油燈 |
 | `maps/depth/shelter.webp` | 王國行走圖，歇腳亭 | 222×206 WebP，透明背景 | 21170 | `a37053fc37bb0a232642c6b90a8e3c9dfb99ee5e1f8b0033a03c467f3f17fb59` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，歇腳亭 |
 | `maps/depth/arrow.webp` | 王國行走圖，百合指路石 | 174×228 WebP，透明背景 | 16570 | `a015fcbdc6f3e6344041861a4e471d46068dad468af5eb22a8d11941f4484978` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，百合指路石 |
 | `maps/depth/cypress.webp` | 王國行走圖，臺灣紅檜 | 222×224 WebP，透明背景 | 27624 | `bbc2abff47b5b26edbd2055937976401afd1b6c0f281f3355c8d1d76bd83dad3` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，臺灣紅檜 |
-| `maps/stations/banyan-market.webp` | 王國小站，大榕集市 | 768×465 WebP，透明背景 | 88738 | `f8730fb32f730b01c87d1deb4ac9f07a1a340aa2a99635c5515f8bbb6d74202d` | ImageGen、ImageMagick，中古寫實微俯視，左上光，老榕氣根下三座彩布棚攤位 |
-| `maps/stations/hundred-ponds.webp` | 王國小站，百塘田 | 576×382 WebP，透明背景 | 88840 | `7d52c8d5cd658168d6f1245baa8744208f7ff727589a766042a51e0bd406403a` | ImageGen、ImageMagick，中古寫實微俯視，左上光，石砌埤塘、手搖閘與木石閘屋 |
-| `maps/stations/melon-sandbar.webp` | 王國小站，沙洲瓜田 | 512×583 WebP，透明背景 | 89472 | `898274bf5eccf0e545e1d8ee532e7e4b7e557e17d74870e726c94b7116b02126` | ImageGen、ImageMagick，中古寫實微俯視，左上光，瓜藤間的高腳草頂瓜寮與木梯 |
+| `maps/stations/banyan-market.webp` | 王國小站，大榕集市 | 806×488 WebP，透明背景 | 146328 | `ecf0c85b3bba8bb19979cd46f973a82fae15c55841d5c599e8c0b994264c1846` | OpenAI ImageGen 原創，高解析原稿重新縮編，WebP |
+| `maps/stations/hundred-ponds.webp` | 王國小站，百塘田 | 775×514 WebP，透明背景 | 146598 | `28b5f9e3bc389f1db22ac3ca5c41b732c47c012d5049ec6d6062280f28562427` | OpenAI ImageGen 原創，高解析原稿重新縮編，WebP |
+| `maps/stations/melon-sandbar.webp` | 王國小站，沙洲瓜田 | 649×739 WebP，透明背景 | 146634 | `f13059c392ddc39f30d5f836637fa47aa68f83ba9e85034319bea212d194964a` | OpenAI ImageGen 原創，參照本作原畫重製，WebP |
 | `maps/stations/ox-sugar-mill.webp` | 王國小站，牛磨糖坊 | 704×409 WebP，透明背景 | 89666 | `a682522d3e76590969f5bc2771bd7f8c18c9c9af6359f3d2311d2a7d771d784c` | ImageGen、ImageMagick，中古寫實微俯視，左上光，錐形茅棚下的牛力雙石磨和三口糖鍋 |
-| `maps/stations/moon-gullies.webp` | 王國小站，月牙荒地 | 640×467 WebP，透明背景 | 87402 | `98a1fcaf16774e7c0b5bca53aeb90bfece1b29a524038e4bd6662da8d9dc2483` | ImageGen、ImageMagick，中古寫實微俯視，左上光，泥岩尖脊與深溝下的泥磚屋及刺竹 |
+| `maps/stations/moon-gullies.webp` | 王國小站，月牙荒地 | 714×521 WebP，透明背景 | 125254 | `5d041bfaa41bcd760c2b067c18c67178d8ee39e6faa8928e592498f40c1e1583` | OpenAI ImageGen 原創，高解析原稿重新縮編，WebP |
 | `maps/depth/basalt.webp` | 王國行走圖，六角玄武岩 | 214×228 WebP，透明背景 | 20494 | `4c68adc16ac4588e0ee233cb6feda1786a7b7246348f8b1d87972f3291154436` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，六角玄武岩 |
-| `maps/stations/thousand-steps.webp` | 王國小站，銀脊山脈，千階田主景 | 576×612 WebP，透明背景 | 88946 | `3726d6d1425bb49da65d937e8a17382a1153772dbd5e1851097c73060120dbab` | ImageGen 原創、ImageMagick 裁切轉檔，每公尺 64 像素 |
-| `maps/stations/switchback.webp` | 王國小站，銀脊山脈，之字坡主景 | 512×512 WebP，透明背景 | 88580 | `f4d9df68e47e252ebd7cf62dfe30a77251d946c825d1af532e9570fe06d24e0f` | ImageGen 原創、ImageMagick 轉檔，每公尺 64 像素。中古寫實，正面微俯視、左上光，苔岩山坡上三處折返軌、紅柄轉轍器、木車擋和轉轍小屋 |
+| `maps/stations/thousand-steps.webp` | 王國小站，銀脊山脈，千階田主景 | 640×680 WebP，透明背景 | 146984 | `559cbe6bbdecee7c64ca54058b63fa35bd5e3b8854f8df48f4b0f6cbb72a5b81` | OpenAI ImageGen 原創，高解析原稿重新縮編，WebP |
+| `maps/stations/switchback.webp` | 王國小站，銀脊山脈，之字坡主景 | 848×848 WebP，透明背景 | 149378 | `013c6209a6298b7e3ed29b33774f318a97bb133775eece32e63dab7aa3e02fb2` | OpenAI ImageGen 原創，高解析原稿重新縮編，WebP |
 | `maps/stations/smoking-vale.webp` | 王國小站，冒煙谷主景 | 512×486 WebP，透明背景 | 88508 | `8cb2d525c42e4d9c1ef25f4c5451416ad72af97c719b1c16269e3fc68acfcaa7` | ImageGen 依本專案原圖改繪，Sharp 拆圖轉檔，繩欄隔開噴氣區與通風石棚，另以小火煮蛋 |
 | `maps/ways070/01.webp` | 路旁見聞，看分水木 | 320×203 WebP | 21742 | `660e1ae8a3e5b81fe7e28f25cfac4476283080c45613789e2108f213a890af44` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
 | `maps/ways070/02.webp` | 路旁見聞，問背穀袋的腳夫 | 171×320 WebP | 13720 | `10a84d4f60968259b6197d5aacaeb8d92b859ab02e2e7f916c6142ea7a0fcda7` | [Codex 以 ImageGen 原創](ref/ways070/README.md) |
@@ -562,11 +576,11 @@
 | `maps/stations/swaying-bridge.webp` | 王國小站，銀脊山脈，搖橋村主景 | 576×476 WebP，透明背景 | 73412 | `890b381fc85bcf0453bdab91fa078a3952e986e13011142e37c58795781799b8` | ImageGen 原創、ImageMagick 裁切轉檔，每公尺 64 像素 |
 | `maps/stations/seashell-pass.webp` | 王國小站，貝殼山口主景 | 512×474 WebP，透明背景 | 89110 | `513efa1c26942a7f93dd97c3a560dfaf3749b4481c516b13603a40ad77f29fd2` | ImageGen 依本專案原圖改繪，Sharp 拆圖轉檔，岩層內大小各異的貨幣石切面 |
 | `maps/stations/cloud-sea-hut.webp` | 王國小站，銀脊山脈，雲海小屋主景 | 512×401 WebP，透明背景 | 69808 | `a39624f5049dde0af96f4049f518c90e41079bbd9bc92996247c8dfe9c9fb64c` | ImageGen 原創、ImageMagick 裁切轉檔，每公尺 64 像素 |
-| `maps/depth/fir.webp` | 王國行走圖，高山冷杉 | 208×228 WebP，透明背景 | 24432 | `4e539e60e360c570c6070c02f0721662016506dee0538f5454fe049afdccd8dd` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，高山冷杉 |
-| `maps/depth/stone-bridge.webp` | 王國行走圖，青苔石橋 | 306×136 WebP，透明背景 | 18598 | `127830dce11a6c01711cb84f0e594d131eb15a565472377b48e11e614c5b880b` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，青苔石橋 |
+| `maps/depth/fir.webp` | 王國行走圖，高山冷杉 | 364×399 WebP，透明背景 | 67376 | `39d20c3ebffc8b54353d2845205f28eeea1a23134d908bd6a8e6f83920e382ea` | OpenAI ImageGen 原創，參照本作原畫重製，WebP |
+| `maps/depth/stone-bridge.webp` | 王國行走圖，青苔石橋 | 612×272 WebP，透明背景 | 65368 | `16ebc2f4e0f89afb75e9c3f5b816a50a6d81c61e9b43835001c7fca5489cfacf` | OpenAI ImageGen 原創，參照本作原畫重製，WebP |
 | `maps/stations/long-net-beach.webp` | 王國小站，長繩灘主景 | 576×231 WebP，透明背景 | 62392 | `d1dc2adf3e4eed4f2797de83c80e93ff960aabc0fb72cf41b41a3bb7b79b953c` | ImageGen 原創，ImageMagick 切圖轉檔，中古奇幻寫實城外景物 |
-| `maps/stations/oyster-racks.webp` | 王國小站，蚵棚村主景 | 640×349 WebP，透明背景 | 71802 | `cb2818d9ef343b35fecd85f358817723f0ae01c0015edee86fcce7a8c6702c8b` | ImageGen 原創，ImageMagick 切圖轉檔，中古奇幻寫實城外景物 |
-| `maps/stations/hanging-pencils.webp` | 王國小站，懸筆林主景 | 576×324 WebP，透明背景 | 82298 | `c1f14355137fa44c13cfde9ab73e85be72c3423d0cce6985c9437162300791c9` | ImageGen 原創，ImageMagick 切圖轉檔，中古奇幻寫實城外景物 |
+| `maps/stations/oyster-racks.webp` | 王國小站，蚵棚村主景 | 739×403 WebP，透明背景 | 125302 | `b9537fd314856d6025d8c791aa398cd831beda81726e05d8316c137851701f6a` | OpenAI ImageGen 原創，高解析原稿重新縮編，WebP |
+| `maps/stations/hanging-pencils.webp` | 王國小站，懸筆林主景 | 896×504 WebP，透明背景 | 145578 | `f8e3b83a920aedcb7ce1a0b405d11538e3f294ecb17fa712a5ef0620dc3fe9b7` | OpenAI ImageGen 原創，參照本作原畫重製，WebP |
 | `maps/stations/dark-beach.webp` | 王國小站，不點燈的沙灘主景 | 512×227 WebP，透明背景 | 40810 | `29f5eb8a1b444c8432a610559556d16dd9de4c5cfd1a0baa0a5cb8f1af460fe4` | ImageGen 原創，ImageMagick 切圖轉檔，中古奇幻寫實城外景物 |
 | `maps/stations/spoonbill-marsh.webp` | 王國小站，湯匙鳥澤主景 | 576×260 WebP，透明背景 | 73380 | `cbba9f1e51a11a82d5840534bdc5ee578652c58750181221dde2197db4432575` | ImageGen 原創，ImageMagick 切圖轉檔，中古奇幻寫實城外景物 |
 | `maps/stations/turtle-back-isle.webp` | 王國小站，龜背島主景 | 896×213 WebP，透明背景 | 52460 | `f3e2ad0959f06f5726405be4a3153c2f8d038e496d13e342cb6d16f0e29cd61c` | ImageGen 原創，ImageMagick 切圖轉檔，中古奇幻寫實城外景物 |
@@ -580,7 +594,7 @@
 | `maps/depth/cloud-pasture.webp` | 王國行走圖，雲上牧場 | 1320×866 WebP，透明背景 | 423732 | `54bdf66d74fe790e8867cd901c62920037faa9bd214875193e8d21c6b7d4ff9f` | ImageGen 原創，WebP 透明街廓。雲上牧場，門檻、入口與燈位見 maps/boroughs/streets.ts。 |
 | `maps/depth/east-post.webp` | 王國行走圖，東境哨站 | 1320×866 WebP，透明背景 | 404976 | `9c74c3201239731bca7c0e8022fd2691f8e2faf4b89a5c602ffdb0824c12cea5` | ImageGen 原創，WebP 透明街廓。東境哨站，門檻、入口與燈位見 maps/boroughs/streets.ts。 |
 | `maps/depth/old-ferry.webp` | 王國行走圖，舊渡口 | 1320×827 WebP，透明背景 | 401638 | `a8ef81606cde4e4e52e09c7dfa3b1d695098a52f142eb4032190eb952b58d48f` | ImageGen 原創，WebP 透明街廓。舊渡口，門檻、入口與燈位見 maps/boroughs/streets.ts。 |
-| `maps/depth/east-bridge.webp` | 王國行走圖，東橋遺址 | 356×312 WebP，透明背景 | 48566 | `97009de5550267f9b9924994a394d692cb009782b2d269bfb546f701835ffe1d` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，東橋遺址 |
+| `maps/depth/east-bridge.webp` | 王國行走圖，東橋遺址 | 890×780 WebP，透明背景 | 230456 | `a5e4f9fa814b08524d42d2cbb2e4ce17ac0f9206af8a859d47b780ddf548d1f4` | OpenAI ImageGen 原創，參照本作原畫重製，WebP |
 | `maps/depth/glass-lake.webp` | 王國行走圖，玻璃匠村 | 1200×768 WebP，透明背景 | 405246 | `08fd6a518cc56c2686247798f6338fd2ebf43dc2eb738b153f9f3352a35dab0b` | ImageGen 原創，WebP 透明街廓。玻璃匠村，門檻、入口與燈位見 maps/boroughs/streets.ts。 |
 | `maps/depth/knights.webp` | 環形谷，騎士校場、古石拱與馬廄 | 1536×1024 WebP，透明背景 | 493442 | `8c9610c822a57ef842e98a126d3c6cfece4363ba5b86fcf3df3efd55649ef23c` | ImageGen 原創及馬廄局部重繪，WebP 透明街廓。騎士校場改用兩捆繩紮乾草，門檻、入口與燈位見 maps/boroughs/streets.ts。 |
 | `maps/depth/book-tower.webp` | 王國行走圖，書塔 | 348×386 WebP，透明背景 | 63808 | `37fb7f5678a84cc6a91cfcbceedcfafd56ba9a8f3d82578cea23ceb2cc79b6e6` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，書塔 |
@@ -677,8 +691,8 @@
 | `map/crossings070/timber.webp` | 王國長路繩欄木橋 | 368×592 WebP | 72876 | `9d562dad16162c1dfdca7d9436971be4aa11d52c170f90ebbeca87e216e4f89c` | [Codex 以 ImageGen 原創](ref/bridge-audit070/README.md) |
 | `maps/depth/tide-tower.webp` | 王國行走圖，潮塔 | 356×386 WebP，透明背景 | 38612 | `f4669dd78a125f487b6e774cdd47bdeaea772e2950d6798a731147869d3d301f` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，潮塔 |
 | `maps/depth/lantern-street.webp` | 王國行走圖，燭匠街 | 1280×839 WebP，透明背景 | 429068 | `5a7e1894e0abaa6aadbe1859f2e6da94356a1512ad6d24efc891537bd726291b` | ImageGen 原創，WebP 透明街廓。燭匠街，門檻、入口與燈位見 maps/boroughs/streets.ts。 |
-| `maps/depth/evening-bell.webp` | 王國行走圖，晚鐘號 | 332×386 WebP，透明背景 | 54752 | `bae3429f5059fd42a1c4b33e6f1f95ca80f9b34e2c97a0d115c94ef3959eacbd` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，晚鐘號 |
-| `maps/depth/turnback-reef.webp` | 王國行走圖，回頭礁 | 376×386 WebP，透明背景 | 46672 | `22b4882cf751afdfd74446baaad7aaf36b82451f17409e45b8e4e07f1e6dd839` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，回頭礁 |
+| `maps/depth/evening-bell.webp` | 王國行走圖，晚鐘號 | 830×965 WebP，透明背景 | 233076 | `76c1bd2b014ef7de2638a97a80c6569786832bb06c501b1bba875ff8720e1e9e` | OpenAI ImageGen 原創，參照本作原畫重製，WebP |
+| `maps/depth/turnback-reef.webp` | 王國行走圖，回頭礁 | 940×965 WebP，透明背景 | 232474 | `d7a32a71b268eb3b202196e539d950b18313e336f0e908c8aa33fddfa2817eea` | OpenAI ImageGen 原創，參照本作原畫重製，WebP |
 | `maps/depth/summit.webp` | 王國行走圖，銀脊群峰 | 376×382 WebP，透明背景 | 47144 | `2031ed076a79d0654b21d1b6986d2ee1b18860b1f75b821772d9e13b021ca111` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，銀脊群峰 |
 | `maps/depth/castle.webp` | 大地圖・大地圖的長明城，舊城堡層層疊在山丘上，石龍在右 | 1463x1075 WebP，透明背景 | 429094 | `1afe18104ff83cb69902869b1b7809d92916e7723e9e0b523658b668800bdbe2` | ImageGen 原創、ImageMagick 製版。中古奇幻、左上日光，寫實石材與臺灣山林。 |
 | `maps/depth/millstone.webp` | 大地圖行走・石磨鎮 | 1536×1024 WebP，透明背景 | 492382 | `b3f43d54e4d4fcf01060dc505bc019413b4afb46e7b36dddff1a03eb868abcf0` | ImageGen 參照鎮內磨坊外觀繪製，ImageMagick 轉檔。木輪、糧倉、民居、鐘樓與樟樹，門高約 270 像素，底端錨點 0.97 |
@@ -2793,28 +2807,28 @@
 | `map/millstone/bank-b.webp` | 溪岸芒草 | 512×103 WebP | 30786 | `38071bc32e04db8203e3db11d129713191f3e519ad4d5c61eafcd0dd23c6b199` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，沿河草叢與圓石 |
 | `map/millstone/bank-c.webp` | 溪岸野花 | 512×93 WebP | 27264 | `3d1f3487d3f3b0ac2d203151ffc4a234601ab7abda74f291a404060a8a6ee8b6` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，白花繞著鵝卵石 |
 | `map/millstone/beacon.webp` | 長明塔 | 248×350 WebP | 31724 | `475a5b1d8adb798f506bf4052fc8a83817d65668569b653dc8eefffa2892668d` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，白石雉堞與鏤鐵火盆 |
-| `map/millstone/binder.webp` | 裝訂坊 | 283×338 WebP | 36004 | `5bad612e579a735eac07066e0d6bad32492c0f9ad79c1225d0feb1197d7d8633` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，紅藤與深色窗板 |
+| `map/millstone/binder.webp` | 裝訂坊 | 566×676 WebP，透明背景 | 116418 | `1ed921487ed2b0bebed4af89440a9c81ef00d87120e102d95a31448054fe54dd` | OpenAI ImageGen 原創，參照本作原畫重製，WebP |
 | `map/millstone/bridge.webp` | 石磨鎮石橋 | 390×372 WebP | 55944 | `aed7cf451df3c7dc740aa1629019103cee3478e4001466385af36c79142bc616` | [Codex 以 ImageGen 原創](ref/bridge-audit070/README.md) |
-| `map/millstone/camphor.webp` | 老樟樹 | 324×316 WebP | 52544 | `6da18a5beda4d93be636ef89ff89925bd71544818cc5f01c3b05abad8ac24e75` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，低海拔闊葉巨木 |
+| `map/millstone/camphor.webp` | 老樟樹 | 648×632 WebP，透明背景 | 174466 | `17dc6d8dbce912b3c9ec0118dd101189e4ba6e83ea3717d89c1ad097c28a70fe` | OpenAI ImageGen 原創，參照本作原畫重製，WebP |
 | `map/millstone/candles.webp` | 燭火商鋪 | 294×328 WebP | 36808 | `e8fd0970cde4a8e533fcea4b13ff1884483e09b0e6371315534d885dbc0462db` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，猩紅雨篷下的暖黃蠟燭店 |
 | `map/millstone/cottage.webp` | 葛妲的石屋 | 312×343 WebP | 33880 | `634e6b141a7d2f77b90474a006ccfa61e729c3bf5c58f5ba718ab67729eeac1e` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，背風雪屋、木柴和煙囪 |
 | `map/millstone/crag.webp` | 溪谷岩壁 | 304×324 WebP | 39916 | `9f63c7dfa9ab583c9ce356bfef5f0c20e03dea879cfe7d0daf89a1096dbf4d52` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，帶苔山壁 |
-| `map/millstone/cypress.webp` | 扁柏 | 305×324 WebP | 43738 | `add06936e748043f6f34e5a287a5574d8647b9b058893c920e3f966d2506f310` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，風吹彎曲的老樹 |
+| `map/millstone/cypress.webp` | 扁柏 | 610×648 WebP，透明背景 | 147322 | `8588f20d102398ccaa2292d43388280f4c3f703ab7d52679c5341c2b880a38f8` | OpenAI ImageGen 原創，參照本作原畫重製，WebP |
 | `map/millstone/dome.webp` | 觀星小屋 | 326×326 WebP | 39088 | `9a6bda9bcb0be0f019476e25deb53380270fb4604acf0736b89864b406386a86` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，覆雪石屋與銅穹頂 |
-| `map/millstone/fern-tree.webp` | 筆筒樹 | 323×324 WebP | 43240 | `543506f2264d7297f31ad04fc8e9c0c48e7d9f22fe45e37be7f39332598e0840` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，臺灣原生樹蕨，放射狀大葉 |
+| `map/millstone/fern-tree.webp` | 筆筒樹 | 646×648 WebP，透明背景 | 166078 | `31ab1a5f9fd379174befaa5b701699bab6a253a83825129f648c88da890c2e53` | OpenAI ImageGen 原創，參照本作原畫重製，WebP |
 | `map/millstone/fern.webp` | 蕨草 | 170×129 WebP | 15388 | `090f52d7fb457df7c43c2e209fab6422aea80fc3eab37aed0426ecae8cd6a307` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，溼潤坡地蕨草 |
-| `map/millstone/fir-snow.webp` | 雪杉 | 260×324 WebP | 38502 | `17e0a8f039be43aabd4cbaa4ae803fcd140cbbe722cc6ec372c5f38cc4845314` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，雪覆山林 |
+| `map/millstone/fir-snow.webp` | 雪杉 | 455×567 WebP，透明背景 | 102150 | `887ddb02be1ad77df3fd14adca465b8942c767772bca6b80c711172ee7d7b009` | OpenAI ImageGen 原創，參照本作原畫重製，WebP |
 | `map/millstone/fisher.webp` | 補網人家 | 327×307 WebP | 35024 | `a110510f005d491fef3036c2be289fe15f5b53210672860476b93c1c7f41e292` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，灰藍木板與曬網 |
 | `map/millstone/rice.webp` | 垂穗稻捆，水田手札 | 151×170 WebP | 16336 | `f6cb802cafe793010eebb9772f781754ede644befd0fd7a7161289ff4f110b45` | ImageGen 原創、ImageMagick 製版 |
-| `map/millstone/banyan.webp` | 低地榕樹與氣根 | 312×271 WebP | 46882 | `cace6ac3f8aa0db3e35753c5bf0dbc1153ebb1c7d4a4b84d68f4c558b6e8e01a` | ImageGen 原創、ImageMagick 製版 |
-| `map/millstone/red-cypress.webp` | 山地紅檜 | 260×294 WebP | 42106 | `b897a9527da178ce564fb9ab13d67a9ce0536d9984229b9b2f1062fb775154c7` | ImageGen 原創、ImageMagick 製版 |
+| `map/millstone/banyan.webp` | 低地榕樹與氣根 | 624×542 WebP，透明背景 | 143902 | `f9283b09a11859af444c8117412635b93aa4173f6c9e079e079e20c25a6c16d6` | OpenAI ImageGen 原創，參照本作原畫重製，WebP |
+| `map/millstone/red-cypress.webp` | 山地紅檜 | 520×588 WebP，透明背景 | 128644 | `0af30c13e80d254cb5a6fe3faffd3897eb4d45c844bb31684797f642703bd29a` | OpenAI ImageGen 原創，參照本作原畫重製，WebP |
 | `map/millstone/juniper.webp` | 高山圓柏 | 219×159 WebP | 20418 | `bd96b900c52bd919eb1678305b292a20477f956045bf9d88f60d4b7516ddbe5b` | ImageGen 原創、ImageMagick 製版 |
 | `map/relief080/frost.webp` | 林線以上的雪岩 | 750×373 WebP | 73996 | `254ba1dffcaed35f4edc114b7a49a4a0f6ba8ef601e25a34db63b188cf3f713b` | ImageGen 原創、ImageMagick 製版 |
 | `map/relief080/saddle.webp` | 雙峰間的鞍部 | 750×373 WebP | 73192 | `0f813e2b43aed73698995d3d627d401c065762cb232f8bffdf7d88822ad3a93d` | ImageGen 原創、ImageMagick 製版 |
 | `map/millstone/grain.webp` | 直立有芒的麥捆 | 151×170 WebP | 11354 | `031742c0e16eacb12b27f5c65695455ec28278319b01c293fac3ba430fb9ab3d` | ImageGen 原創、ImageMagick 製版 |
 | `map/millstone/granary.webp` | 石磨鎮糧倉 | 1152×576 WebP | 137774 | `4307ab148b4a1e7ca4dff1dfaa721e9e332103391b01fb9e334ca2f7b0cbdcf9` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，赤瓦糧倉，刻字處留白 |
 | `map/millstone/herbs.webp` | 藥草鋪 | 336×302 WebP | 38304 | `96ee40908fd51356bd037d5a4ff3685a1d3d472a0680330f18548eea48441a29` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，鼠尾草綠屋瓦與藥草盆栽 |
-| `map/millstone/ivyinn.webp` | 岔路旅店 | 338×321 WebP | 42812 | `4ed3ab7358cb1afa4a38f094fa07081d2ba18d79c359612415f1d7de0c12988a` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，赤瓦、檐燈、垂藤 |
+| `map/millstone/ivyinn.webp` | 岔路旅店 | 676×642 WebP，透明背景 | 135114 | `ed17e2ed490e21e86ac45a1b7c5478ac7b98666b2282b63841c7809d5959980b` | OpenAI ImageGen 原創，參照本作原畫重製，WebP |
 | `map/millstone/jetty-planks.webp` | 碼頭板面 | 288×144 WebP | 12998 | `0b37b23990fbc747ee9e0b3dd0c8e435f8a028c0ae607f65b0534928a5b41e65` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，連續實木橫板 |
 | `map/millstone/jetty.webp` | 棧橋 | 366×528 WebP | 75754 | `ad44be84b2e394525a326c6e9009a60c90332c9a317f9467616e6f3c38678507` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，橡木繫纜樁與盤繩 |
 | `map/millstone/leopard-cat.webp` | 林邊貓 | 168×131 WebP | 13744 | `edca8285abc49c6ef784725ee40f21269a3696777d73b6bb5cccb70d9fc4bbc3` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，低地草叢間的石虎，耳背白斑及額白線 |
@@ -2824,8 +2838,8 @@
 | `map/millstone/night-heron.webp` | 木頭爵士 | 132×176 WebP | 9646 | `a2e016a665e940f1e97f22fefa8a7488221bb4a76ab247b5e0838d002b303adc` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，黑冠麻鷺靜立草地 |
 | `map/millstone/otter.webp` | 夜泳客 | 168×64 WebP | 5690 | `734882162e5060fa3920eaca7007ad50f06b6fe3de558012ba228c599769d47c` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，歐亞水獺在水面露出頭背 |
 | `map/millstone/pots.webp` | 陶盆 | 170×168 WebP | 17588 | `90e98eba0cfd6b65379116f0aa98119b6e2f68b04200a77a6093d4e9c40f2311` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，庭前種植香草 |
-| `map/millstone/quayinn.webp` | 港口旅店 | 379×309 WebP | 43052 | `94d17738d65f3f842b0541525fc66cc6ab68fa77c0bee93f5ef4bacacdbc910b` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，藍百葉窗與雙燈 |
-| `map/millstone/rain-tree.webp` | 四衣樹 | 324×320 WebP | 47980 | `3a509dd1668e460cc16908b75bef74d5d0dc2aeca4802f3c07c62d2e05183ae2` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，臺灣欒樹秋季黃花與粉紅蒴果 |
+| `map/millstone/quayinn.webp` | 港口旅店 | 758×618 WebP，透明背景 | 138718 | `78257150b1c24631df270b8ab521bc27c0a1f670a1b111b9fe7c63b02478375c` | OpenAI ImageGen 原創，參照本作原畫重製，WebP |
+| `map/millstone/rain-tree.webp` | 四衣樹 | 567×560 WebP，透明背景 | 144996 | `3cb9e9bbdbedbe16fb30a5192cca082d6184fd644b0fb73e7b901669463930f1` | OpenAI ImageGen 原創，參照本作原畫重製，WebP |
 | `map/millstone/reed.webp` | 芒草 | 170×158 WebP | 19650 | `a5e3e1e3865c76834ec43b8eedb2e97ee70479c3611bd71d800d9c66ed9f38d7` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，隨風傾斜的草穗 |
 | `map/millstone/roots.webp` | 救荒根 | 156×119 WebP | 8832 | `e9b1f36c44cdf5fd87dfa79e90e4c825bfa3c3af94595fa68b934d9960ede819` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，竹籃中的紅皮番薯 |
 | `map/millstone/rope.webp` | 繩桶 | 134×170 WebP | 10768 | `9dfee7733e96c013b1e039c95830c8f31b23fbfdc1ed805f655ebcedd41f99bc` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，木桶上盤著船索 |
@@ -2834,7 +2848,7 @@
 | `map/millstone/shipyard.webp` | 船匠棚 | 336×296 WebP | 32554 | `8ea77db1e26b3d049be5c3678e5135ffaa07230294d2f39b36886e853b48152e` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，未完工的船與敞開木棚 |
 | `map/millstone/snow-rock.webp` | 雪岩 | 324×315 WebP | 36980 | `04387a66416cac844d29f8985f37d129c26d867d7e1af444c3a37a284ab34115` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，積雪斷層 |
 | `map/millstone/stores.webp` | 無聲穀窖 | 361×236 WebP | 32998 | `4cb319670976e987e6ebdb5a9f53fd985af5940bbb0241a577cbb5df38dbfd76` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，積雪倉頂、空倉厚木門 |
-| `map/millstone/taiwania.webp` | 撞月樹 | 249×424 WebP | 39082 | `ec6f4d19b14e5f409831b194948def8b6c8adb771e56796610f7754e7cf99dd9` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，高大的臺灣杉 |
+| `map/millstone/taiwania.webp` | 撞月樹 | 498×848 WebP，透明背景 | 147432 | `2d50ab5958b3e6f350a0492b5d8629cc0117ba401a0d38acd5194741778fafa1` | OpenAI ImageGen 原創，參照本作原畫重製，WebP |
 | `map/millstone/tea.webp` | 茶叢 | 170×136 WebP | 14146 | `a01f52f878da60d57d9d6a08e439963744aa09a8d556014af3fcb3f1c279568f` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，深綠山茶 |
 | `map/millstone/tideline.webp` | 海堤 | 512×81 WebP | 21796 | `0effbb6381a7c165ffd14c164fb7e8072a9aa594630800373ef1d6845aa4bbf7` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，玄武岩與藻類 |
 | `map/millstone/vacant.webp` | 空屋 | 576×632 WebP | 71738 | `11a131946c4a870fc81ca009d48b25bc101ca8992ee607155eb784a5dd0d5abe` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，木窗閉合，冷色石牆 |
@@ -3082,10 +3096,10 @@
 | `items/item-berry-lattice.webp` | 當地食物，紅果格子派 | 256×256 WebP，透明背景 | 20998 | `a81038ca4aff190dd4b4ceab207f9cde730fbf93624c3b44299983f6434b63a8` | ImageGen 原創、ImageMagick 製版，中古奇幻寫實靜物，紅果格子派。 |
 | `ref/expedition/mine.webp` | 五境行旅近景，七井礦場坑口 | 550×500 WebP | 122342 | `3fd01a19cbb4875cdf4271528f6f4e03793f86d78f42a442b921560c262e5f0f` | ImageGen 原創，ImageMagick 分格及轉檔。僅供離線試走。 |
 | `ref/expedition/tower-book.webp` | 五境行旅近景，書塔 | 488×500 WebP | 144018 | `58e6e334e7f4a5e91b07b2248baa868188aa3fc1a518c5d0309445c4f2d7349f` | ImageGen 原創，ImageMagick 分格及轉檔。僅供離線試走。 |
-| `ref/expedition/tower-road.webp` | 五境行旅近景，路塔 | 324×520 WebP | 79260 | `6a552652876677c2c2254d5a816105c4b32d46d09c5f90fce9f93236be1546af` | ImageGen 原創，ImageMagick 分格及轉檔。僅供離線試走。 |
+| `ref/expedition/tower-road.webp` | 五境行旅近景，路塔 | 486×780 WebP，透明背景 | 115226 | `110240526e8c58d755223387b940ca22e77aabd0220a89bc39d2db13fed3b3f5` | OpenAI ImageGen 原創，參照本作原畫重製，WebP |
 | `ref/expedition/tower-scale.webp` | 五境行旅近景，衡塔 | 320×500 WebP | 75956 | `564d6bafbe54bef4e454f36acfe15f820d8456549669bdcf0e7c99c1a6742fab` | ImageGen 原創，ImageMagick 分格及轉檔。僅供離線試走。 |
 | `ref/expedition/tower-star.webp` | 五境行旅近景，星塔 | 350×502 WebP | 76400 | `4dff072977ac9bcf558881a44e4e93d2ba18698bee9db6dbbd0f1ba7c80025e6` | ImageGen 原創，ImageMagick 分格及轉檔。僅供離線試走。 |
-| `ref/expedition/tower-tide.webp` | 五境行旅近景，潮塔 | 296×522 WebP | 61480 | `16bc9323f4234d2173a1d3cf306cec440fc4f0bc5e838ce8dd525becece5c92e` | ImageGen 原創，ImageMagick 分格及轉檔。僅供離線試走。 |
+| `ref/expedition/tower-tide.webp` | 五境行旅近景，潮塔 | 444×783 WebP，透明背景 | 86638 | `32e25f20b41cf96729308e7e453ea81e830f907caaea03380a5d9bb8a7bdacc5` | OpenAI ImageGen 原創，參照本作原畫重製，WebP |
 | `scenes/m3-eighteen-letters--b04.webp` | 章回插圖，第六格的十八封信 | 1080×720 WebP | 163454 | `c7ee2833f9627100cf9bcc86f6310f9d378c318c5c49965829299e7b99b25217` | ImageGen 原創、ImageMagick 製版。中古奇幻寫實手繪，參照既有人物與章回插圖，無字羊皮紙邊。塌了一角的石屋外，地上畫著一條線，孩子站在線外，舉著一張摺過兩次的紙，對準破牆裡斜掉的木柱比角度；小龍兩眼都閉著。沒有孩子越過那條線，希爾薇站在完好的左半邊門口 |
 | `scenes/m3-eighteen-letters--c12.webp` | 章回插圖，第六格的十八封信 | 1080×720 WebP | 130580 | `96c72c3f74a6bb77f3a07527daaefc8184f6598a1e802ea10fbaf3d7e251bcc5` | ImageGen 原創、ImageMagick 製版。中古奇幻寫實手繪，參照既有人物與章回插圖，無字羊皮紙邊。破屋頂照進一道光，木箱張開長著木牙齒的蓋子，擋在第六排信格前面，背後的信排得整整齊齊；老信使張著空手，一塊油布掉在地上 |
 | `scenes/m3-eighteen-letters--d20.webp` | 章回插圖，第六格的十八封信 | 1080×720 WebP | 128250 | `6793765b06c518358fbc21203ae0b4d79920f34a93694f610dfcfe130b6278a5` | ImageGen 原創、ImageMagick 製版。中古奇幻寫實手繪，參照既有人物與章回插圖，無字羊皮紙邊。復名的木箱把一把小鑰匙推到老信使腳邊，十八封信在乾淨的木板上排成三排，旁邊單獨一封壓著白色蘆花。信封上不要畫字 |
@@ -6665,7 +6679,7 @@
 | `map/streets/ridge/back-b.webp` | 銀脊山脈後排屋頂 | 768×133 WebP | 43760 | `cc4716d4149efa123de6f9cf7cc9a7ce2505fea529a406733149ba3d10bd986e` | OpenAI ImageGen 原創，提示詞見 [街景 ridge-rows](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
 | `map/streets/ridge/empty-a.webp` | 銀脊山脈空屋 | 288×287 WebP | 43704 | `cd847e37d488fe43315c449043076dd4b5b88d4b1d50bfd0aede65e70eb45bec` | OpenAI ImageGen 原創，提示詞見 [街景 ridge-aux](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
 | `map/streets/ridge/empty-b.webp` | 銀脊山脈空屋 | 288×244 WebP | 32576 | `93d5f23230e0409b852e1166206daca0e342d4c971576b1a49dd3d59ddb637cc` | OpenAI ImageGen 原創，提示詞見 [街景 ridge-aux](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
-| `map/streets/ridge/shed.webp` | 銀脊山脈柴房 | 192×166 WebP | 18572 | `b6f6efcb06d53c90ded0e7e8c79609871d85c84511644a81633803407df32fa7` | OpenAI ImageGen 原創，提示詞見 [街景 ridge-aux](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
+| `map/streets/ridge/shed.webp` | 銀脊山脈柴房 | 384×332 WebP，透明背景 | 39962 | `0e1215efc10ae2c7ebfaaaa55063663718656c101299f19810f6b7ecf4317292` | OpenAI ImageGen 原創，高解析原稿重新縮編，WebP |
 | `map/streets/ridge/alley.webp` | 銀脊山脈窄巷 | 192×233 WebP | 23944 | `7388b68571f280538f524ae1167d0e0652e360b7b3e1ce33400f17567bc0b646` | OpenAI ImageGen 原創，提示詞見 [街景 ridge-aux](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
 | `map/streets/ridge/wall-a.webp` | 銀脊山脈圍牆 | 288×96 WebP | 18222 | `be0c8290b58427cff84aa7423e59633335dc0acf4fe339bec329045be79366da` | OpenAI ImageGen 原創，提示詞見 [街景 ridge-land](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
 | `map/streets/ridge/wall-b.webp` | 銀脊山脈圍牆 | 288×128 WebP | 20034 | `5f0735cde87e2c29ecb1c6525444e11144b52d5d25e68d294439b341cad79d7f` | OpenAI ImageGen 原創，提示詞見 [街景 ridge-land](ref/streets070/prompts.txt)，ImageMagick 轉檔 |
@@ -7007,7 +7021,7 @@ OpenAI ImageGen 原創，Sharp 分切與編碼。六件鎧甲依序為正面、�
 | `map/fauna083/magpie.webp` | 王國野外 臺灣藍鵲 | 104×103 WebP，透明背景 | 4470 | `44bcb44237c33347d1607c85ac3389c1ac9e7c6e2a393c298d32bcc7e4b788fc` | OpenAI ImageGen 原創，ImageMagick 分切轉檔 |
 | `map/fauna083/mikado.webp` | 王國野外 帝雉 | 104×70 WebP，透明背景 | 3350 | `19359a9f3ea87ba816a6d19b7a632aee02e8d59b5da57da86f6a8a979eff7334` | OpenAI ImageGen 原創，ImageMagick 分切轉檔 |
 | `map/fauna083/muntjac.webp` | 王國野外 山羌 | 104×102 WebP，透明背景 | 5712 | `ca7dcbde052ff259fe026b5e9e64eaa00eb934ac240992dfd239ecc19f8e0d4d` | OpenAI ImageGen 原創，ImageMagick 分切轉檔 |
-| `map/millstone/rain-tree-winter.webp` | 野外臺灣欒樹冬姿 | 324×320 WebP，透明背景 | 61528 | `3564b5b58fc641492dbcf371a2a61a05dc8f8b69a91fa8c8e8f4af1f0fbdabb8` | OpenAI ImageGen 原創，參考本作欒樹，枝幹留幾串乾蒴果與枯葉、無雪無地影，ImageMagick 縮圖轉檔 |
+| `map/millstone/rain-tree-winter.webp` | 野外臺灣欒樹冬姿 | 567×560 WebP，透明背景 | 166906 | `37e4145310aa23564514633a7768977875c78fafebe10d043f64b9396d323a06` | OpenAI ImageGen 原創，參照本作原畫重製，WebP |
 | `map/quarters090/a/qa-book-stair.webp` | 石造旋梯窗沿塔身上升，和書塔的樹冠能分辨 | 192×466 WebP | 48332 | `48839fc8839668d693acbb650229361fd6ce2fa6d361d1126fadc8d64169c1b8` | 本專案原創，含既有場景素材改繪 |
 | `map/quarters090/a/qa-candles.webp` | 燭臺、紅瓦和低屋頂可辨，後街從屋脊上方通過 | 420×288 WebP | 69312 | `9e0f88c80223afed26e7f5b1fba7c82b20bf24689a8488d9c2473deb86da3bb3` | 本專案原創，含既有場景素材改繪 |
 | `map/quarters090/a/qa-east-gate.webp` | 雙垛石門與院牆底色一致 | 264×271 WebP | 40586 | `140477a50adcd35df32b30896cd05d30a7f2e1fab47085dc7b18e63e4a8b8dd4` | 本專案原創，含既有場景素材改繪 |
@@ -7126,7 +7140,7 @@ OpenAI ImageGen 原創，Sharp 分切與編碼。六件鎧甲依序為正面、�
 | `maps/depth/scale-tower-bare.webp` | 衡塔地名索引，融雪後的石峰與金秤拱塔 | 362×386 WebP，透明背景 | 147714 | `7cb6b6be35c535d6bab873937cf00bf38e44d5275eb2436ad7a372322d64227c` | 本專案原創，OpenAI ImageGen 參照 `maps/depth/scale-tower.webp` 改繪，保留原尺寸與腳點，無損轉檔 |
 | `maps/depth/thunder-cliff-bare.webp` | 內陸雷痕崖，乾燥山腳與岩面雷痕 | 480×360 WebP，透明背景 | 206124 | `f20524ad62d5e144c6beec4006a44a67ca4f4e1dcdd06c68d1b58d8a6facf995` | 本專案原創，OpenAI ImageGen 參照 `maps/depth/thunder-cliff.webp` 改繪，保留原尺寸與腳點，無損轉檔 |
 | `maps/depth/thunder-cliff-snow.webp` | 內陸雷痕崖，冬季岩棚覆雪，山腳留裸岩 | 480×360 WebP，透明背景 | 207524 | `c64eec80ab07b22bc2202f0597d38a928a1d6c3294110bb84c6f66297caecd96` | 本專案原創，OpenAI ImageGen 參照 `maps/depth/thunder-cliff.webp` 改繪，保留原尺寸與腳點，無損轉檔 |
-| `map/millstone/camphor-winter.webp` | 冬季老樟樹，樹冠承雪，保留分枝、根盤與葉色 | 324×316 WebP，透明背景 | 162676 | `f00a2d899d8fc61187b5f5297032b3eaf338133ff9fab0a95d88315b8a518c31` | 本專案原創，OpenAI ImageGen 參照 `map/millstone/camphor.webp` 改繪，保留原尺寸與腳點，無損轉檔 |
+| `map/millstone/camphor-winter.webp` | 冬季老樟樹，樹冠承雪，保留分枝、根盤與葉色 | 648×632 WebP，透明背景 | 147472 | `c94b933724a2f08c0430975a9f8e64215ceb6646b12e3ce6fd7a30962bbef82e` | OpenAI ImageGen 原創，高解析原稿重新縮編，WebP |
 | `map/millstone/stores-bare.webp` | 無雪閉門倉，木瓦、雙環門和石腳 | 361×236 WebP，透明背景 | 122558 | `a50bb8572540b2c5543570311ab97a01f56265526f795f511e08f28db901e241` | 本專案原創，OpenAI ImageGen 參照 `map/millstone/stores.webp` 改繪，保留原尺寸與腳點，無損轉檔 |
 | `map/quarters090/c/count-bare.webp` | 無聲穀窖帳房，木瓦下的燈與木牌 | 362×273 WebP，透明背景 | 147774 | `64f8e058e337320812b40c37cbe8b4574a4310f826d3fccf825d7527ced57420` | 本專案原創，OpenAI ImageGen 參照 `map/quarters090/c/count.webp` 改繪，保留原尺寸與腳點，無損轉檔 |
 | `map/quarters090/c/prints-bare.webp` | 無聲穀窖地窖，木瓦下的手印與麻繩 | 362×275 WebP，透明背景 | 149760 | `671c996a40f69b696dbe7505c78267ac43b635b1941f7f85da6ad8817eabea41` | 本專案原創，OpenAI ImageGen 參照 `map/quarters090/c/prints.webp` 改繪，保留原尺寸與腳點，無損轉檔 |
@@ -7135,7 +7149,7 @@ OpenAI ImageGen 原創，Sharp 分切與編碼。六件鎧甲依序為正面、�
 | `map/streets/snow/lodge-bare.webp` | 銀脊無雪街屋，拱門右置、斜頂與門前小杉 | 326×235 WebP，透明背景 | 138276 | `6f55248bfac6d407fad8447de6bb18e4d6f2bf7d94dfefe716cb5c81d8cf151a` | 本專案原創，OpenAI ImageGen 參照 `map/streets/snow/lodge.webp` 改繪，保留原尺寸與腳點，無損轉檔 |
 | `map/streets/snow/cottage-bare.webp` | 銀脊無雪街屋，石砌煙囪及柴堆 | 312×276 WebP，透明背景 | 130232 | `6e304c50be0fe0d7b8e6bc645eeec5a715a8a379735352f31ebb3337a843136c` | 本專案原創，OpenAI ImageGen 參照 `map/streets/snow/cottage.webp` 改繪，保留原尺寸與腳點，無損轉檔 |
 | `map/streets/snow/hut-bare.webp` | 銀脊無雪街屋，低矮石屋與門前灌木 | 312×252 WebP，透明背景 | 124450 | `ee90fdd722e5f06607c2dad27d717b066447bdf2254e5f3223d27384bd926cbd` | 本專案原創，OpenAI ImageGen 參照 `map/streets/snow/hut.webp` 改繪，保留原尺寸與腳點，無損轉檔 |
-| `map/millstone/fir-snow-bare.webp` | 銀脊無雪杉木，枝條層疊 | 260×324 WebP，透明背景 | 119432 | `895d4455a300cb5126e2d4da5a516f2ae5527d960a6dcf5700431541d4460f03` | 本專案原創，OpenAI ImageGen 參照 `map/millstone/fir-snow.webp` 改繪，保留原尺寸與腳點，無損轉檔 |
+| `map/millstone/fir-snow-bare.webp` | 銀脊無雪杉木，枝條層疊 | 455×567 WebP，透明背景 | 110822 | `f77f9efce11b1be46d2438451f9af5e7ecfa5fa40fd9521e4d40c617642ce71d` | OpenAI ImageGen 原創，參照本作原畫重製，WebP |
 | `map/millstone/snow-rock-bare.webp` | 銀脊無雪岩峰，斜切岩層與苔草 | 324×315 WebP，透明背景 | 151016 | `8974179d0ed4e6e04e0921abed96cdef090269bf84095efdc8a6c84788789157` | 本專案原創，OpenAI ImageGen 參照 `map/millstone/snow-rock.webp` 改繪，保留原尺寸與腳點，無損轉檔 |
 | `map/horizon/shale-bare.webp` | 銀脊無雪山壁，層狀頁岩 | 348×193 WebP，透明背景 | 87212 | `323af72b6bd22f27bfe62546954c5a0b637b2fece289ee6fd7fa9ae891cc121e` | 本專案原創，OpenAI ImageGen 參照 `map/horizon/shale.webp` 改繪，保留原尺寸與腳點，無損轉檔 |
 | `map/horizon/pine-bare.webp` | 銀脊無雪山壁，松樹斜長在岩上 | 348×193 WebP，透明背景 | 92504 | `3af12085dc43faf209a9da20afc4dbe735c7b59d5933fbb13b71bac36c46e0f1` | 本專案原創，OpenAI ImageGen 參照 `map/horizon/pine.webp` 改繪，保留原尺寸與腳點，無損轉檔 |

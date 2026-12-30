@@ -17,7 +17,7 @@ import { PER_METER } from '../../../assets/map/scale.ts';
 import { boroughs } from '../../../assets/maps/boroughs/index.ts';
 import { landmarks, textures as RELIEF } from '../../../assets/maps/depth/textures.ts';
 import { objectScale, stops as TOWNS } from '../../../assets/maps/expedition/scale.ts';
-import { arrange, framing, widthOf } from '../../../assets/maps/station-fit/frame.ts';
+import { arrange, framing, stationFrames, widthOf } from '../../../assets/maps/station-fit/frame.ts';
 import { sizes } from '../../../assets/maps/station-fit/sizes.ts';
 import { setback } from '../../../assets/maps/station-fit/verge.ts';
 import scaleTable from '../../../assets/maps/stations/prop-widths.ts';
@@ -51,6 +51,11 @@ export interface Mark { id: string; roadside?: readonly [number, number] | undef
 export interface Fixture { /** 路口故事；名字要看讀過沒有，進場時才寫 */ spot?: { region: number; fork: number };  /** 地圖物件的立牌（world/props.ts） */ sheet?: Sheet; key: string; url: string; x: number; y: number; /** 指定寬度；沒有時照門的高度換算 */ width?: number; label?: () => string; main?: boolean; resident?: boolean; gate?: Gate; /** 觀察牌與路旁見聞的落腳點，tall 為 null 時裱在木牌上 */ way?: ReturnType<typeof waysideGround> }
 /** 沒有街景可用的地方，直接用全圖上的那座建築 */
 const LANDMARKS: Readonly<Record<string, readonly [key: string, width: number]>> = { 石磨鎮: ['millstone', 362], 長明城: ['castle', 620], 學徒庭: ['practice', 380], 玻璃匠村: ['glass-lake', 372], 騎士校場: ['knights', 380], 燭匠街: ['lantern-street', 352], 晚鐘號: ['evening-bell', 348], 回頭礁: ['turnback-reef', 390], 東橋遺址: ['east-bridge', 372], 雷痕崖: ['thunder-cliff', 430] };
+
+// 這三處的近景原本有額外退讓。取景寬度固定在原來的世界尺度，不隨美術換檔拉近。
+const FRAME_WIDTH: Readonly<Record<string, number>> = {
+  'relief-east-bridge': 356, 'relief-evening-bell': 332, 'relief-turnback-reef': 376,
+};
 
 /** 白霧裡的三座：主景還沒畫好，先借現成的 */
 const FAR_TOWNS: Readonly<Record<string, readonly [string, string, string, string]>> = { 北倉鎮: ['stores', 'grain', 'prop-cart', 'prop-crate'], 梨坡關: ['bld-stable', 'prop-stone-wall', 'prop-crate', 'prop-dead-tree'], 晚梨村: ['stores', 'grain', 'prop-cart', 'camphor'], 灰渡: ['quayinn', 'rope', 'prop-anchor', 'rain-tree'] };
@@ -167,7 +172,7 @@ export class Survey {
   private pitch(): void {
     for (const s of this.realm.stations) {
       const key = STATION[s.id] ? `st-${s.id}` : STAND_IN[s.id] ?? 'stores', url = STATION[s.id] ?? roadFile(key), [x, y] = [s.at[0] * S, s.at[1] * S];
-      const [w, h] = sizes[key] ?? [256, 190], width = s.art?.[2] ?? widthOf(s.id), height = h * width / w;
+      const [w, h] = stationFrames[key] ?? sizes[key] ?? [256, 190], width = s.art?.[2] ?? widthOf(s.id), height = h * width / w;
       const [px, py] = s.art ? [x+s.art[0],y+s.art[1]] : s.isle ? [s.isle[0] * S, s.isle[1] * S + 60] : setback(this.realm, x, y, width, height, false);
       const gate = { at: { x, y }, x: px, y: py, width, height };
       // 市集、屋舍有實牆。觀景點、農田與離島仍照原本的地形走。
@@ -189,7 +194,7 @@ export class Survey {
     let gate: Gate | undefined, dist = 440, source = Infinity;
     for (const f of this.fixtures) if (f.gate) {
       const d = Math.hypot(f.gate.at.x - x, f.gate.at.y - y);
-      if (d < dist) { gate = f.gate; dist = d; source = sizes[f.key]?.[0] ?? Infinity; }
+      if (d < dist) { gate = f.gate; dist = d; source = FRAME_WIDTH[f.key] ?? stationFrames[f.key]?.[0] ?? sizes[f.key]?.[0] ?? Infinity; }
     }
     if (gate && gate.at.x === this.realm.k.center.at[0]*S && gate.at.y === this.realm.k.center.at[1]*S)
       return atGate(x - gate.at.x, y - gate.at.y, w, h);
@@ -299,7 +304,7 @@ export function hangPicture(textures: Textures, f: Fixture, img: HTMLImageElemen
 /** 立牌大約多高。進場以前要知道哪些看得到 */
 export const tallOf = (f: Fixture): number => f.gate?.height ?? (f.key === 'relief-knights' ? boroughs.騎士校場!.height : f.way?.tall ? f.way.tall * PER_METER : 192);
 
-/** 橋面：第一次走上大地圖時搬進顯示卡，之後進城也留著（合計約 2.5 MB），出城就不必重搬。一次一張。
+/** 橋面：第一次走上大地圖時搬進顯示卡，之後進城也留著（合計約 1.7 MB），出城就不必重搬。一次一張。
  * 樹石不放在這裡：山水和農舍的圖一多，全部留著會超過手機的量，由大地圖照看得到的範圍借還（country.ts 的 local）。 */
 export function* nursery(textures: Textures, art: Art, ground: Ground): Generator<void> {
   for (const stone of [true, false]) {
@@ -331,7 +336,7 @@ export class Stock {
     }
     // 移交地磚時一格格備好樹腳，避免進入林地的第一幀同時繪製所有地表。
     if (this.plan && typeof document !== 'undefined' && !textures.exists(ROOTS)) {
-      yield* mountForest(textures);
+      yield* mountForest(textures, this.plan.art['ground-litter']);
       this.hung.add(ROOTS); yield;
     }
     const byId = new Map(fixtures.map(f => [fixturePicture(f, this.term).id, f]));

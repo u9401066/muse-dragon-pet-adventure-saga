@@ -35,7 +35,7 @@ export const ridge = [
   { url: back_b, id: "back-b", tiles: [8,2], foot: 1, scale: 0.5, windows: [[-168,15],[-88,14],[-1,13],[82,11],[170,16]] },
   { url: empty_a, id: "empty-a", tiles: [3,2], foot: 1, scale: 0.5, windows: [[-27,93],[30,94]], door: [157,279] },
   { url: empty_b, id: "empty-b", tiles: [3,2], foot: 1, scale: 0.5, windows: [[-35,44],[41,46]], door: [113,235] },
-  { url: shed, id: "shed", tiles: [2,2], foot: 1, scale: 0.5, windows: [] },
+  { url: shed, id: "shed", tiles: [2,2], foot: 1, scale: 0.25, windows: [] },
   { url: alley, id: "alley", tiles: [2,2], foot: 1, scale: 0.5, windows: [[-26,79],[25,79]] },
   { url: wall_a, id: "wall-a", tiles: [3,1], foot: 1, scale: 0.5, windows: [] },
   { url: wall_b, id: "wall-b", tiles: [3,1], foot: 1, scale: 0.5, windows: [] },

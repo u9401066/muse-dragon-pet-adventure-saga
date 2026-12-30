@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
 import { realm } from '../../../src/ui/realm.ts';
 import { Lines, type Pt, SCALE } from '../../../src/engine/realm.ts';
-import { framing, widthOf } from './frame.ts';
+import { framing, stationFrames, widthOf } from './frame.ts';
 import { stops } from './measure.ts';
 import { sizes } from './sizes.ts';
 import { setback } from './verge.ts';
@@ -11,10 +11,18 @@ test('三十站有兩件小物，主景與隊伍在手機直幅內，走遠後�
   expect(r.stations.length).toBe(30);
   for (const s of r.stations) {
     expect(stops[s.id]!.items.length).toBe(2);
-    const [a, b] = sizes['st-' + s.id]!;
+    const key = 'st-' + s.id;
+    const [a, b] = stationFrames[key] ?? sizes[key]!;
     const x = s.at[0] * SCALE, y = s.at[1] * SCALE, w = widthOf(s.id), h = b * w / a;
     const [u, v] = s.isle ? [s.isle[0] * SCALE, s.isle[1] * SCALE + 60] : setback(r, x, y, w, h, false);
     const gate = { at: { x, y }, x: u, y: v, width: w, height: h };
+    if (stationFrames[key]) {
+      const [pixels, rows] = sizes[key]!;
+      expect(Math.abs(rows - pixels * b / a), s.name).toBeLessThan(.5);
+      const need = framing(x, y, 480, 1024, gate).zoom * 2;
+      expect(pixels, s.name).toBeGreaterThanOrEqual(w * need);
+      expect(rows, s.name).toBeGreaterThanOrEqual(h * need);
+    }
     for (const [width, height] of [[320, 568], [390, 844]] as const) {
       const f = framing(x, y, width, height, gate);
       const left = width / 2 + (u - x - w / 2 + f.dx) * f.zoom;
