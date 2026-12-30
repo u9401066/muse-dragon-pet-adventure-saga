@@ -6,8 +6,8 @@ import { habitats, habitatAt, habitatElevation } from '../../../../src/engine/la
 import { TILE, type Growth } from '../../../../src/ui/world/land.ts';
 import { animalArt } from '../../../../src/ui/world/fauna.ts';
 import { covered, vegetation, winterCrown } from '../../../../src/ui/world/vegetation.ts';
-import { beds, highForms, bedding, hillside, crowns, fitForm, formsFor, alternative, formRoot, habitatBed, species } from '../../../maps/grounding/community.ts';
-import { rootOf } from '../../../maps/grounding/forest.ts';
+import {shapes} from '../../../maps/grounding/variants.ts';
+import { beds, highForms, bedding, hillside, crowns, fitForm, formsFor, alternative, habitatBed, species } from '../../../maps/grounding/community.ts';
 import { sun } from '../../../map/daylight/sun.ts';
 import { habitatMix } from '../../../map/road051/mix.ts';
 import { district, localArt } from '../../../../src/ui/world/district.ts';
@@ -25,7 +25,10 @@ const atlas=Object.values(habitats).map(({id,name,plants,animals})=>{
   return [id,name,unique([...plants]),unique(v.trees),unique(v.low),unique([...animals]),unique(v.wildlife),bed===null?'留白':beds[bed],v.dense,v.lush];
 });
 write('habitats',[['棲地','名稱','手札植物','基礎樹岩池','低草石池','手札動物','基礎動物池','林下優先','樹岩密度','低草石密度'],...atlas]);
-write('trees',[['樹種','鍵','原畫樹形','第二樹形','季節原畫','季節調色','使用限制'],...Object.entries(crowns).map(([key,c])=>[c.name,key,c.second?2:1,c.second??'—',c.seasonal??'—',key==='rain-tree'?'春、夏':'—',key==='fir'?'山區分包，積雪有 form-snow':c.high?'山區分包':key==='rain-tree'?'另有秋果 form-autumn、落葉 form-winter':'依棲地與雪量'])]);
+write('trees',[['樹種','鍵','樹形組合','第二樹形','季節原畫','其他季節圖','使用限制','主輪廓'],...Object.entries(crowns).map(([key,c])=>{
+  const list=shapes[key]!;
+  return [c.name,key,list.length,list[1]!.green??list[1]!.art,list[0]!.winter??'—',unique(list.flatMap(t=>[t.green,t.winter].filter((k):k is string=>!!k))),c.high?'山區分包':'依棲地與雪量',new Set(list.map(t=>t.family)).size];
+})]);
 function* points(line:readonly Pt[]){
   let gap=0;
   for(let i=1;i<line.length;i++){
@@ -41,9 +44,9 @@ function plot(i:number,j:number){
   const layout=plan.sow(i+'/'+j,fixtures),forms=formsFor(layout,sun.term,TILE);
   return layout.map(g=>({g,choice:forms.get(g)}));
 }
-type Plant={g:Growth; shape:string; bed:string};
+type Plant={g:Growth; shape:string; family:number; bed:string};
 const byTree=new Map(Object.keys(crowns).map(key=>[key,{
-  road:0,wild:0,groups:[] as number[],pairs:0,same:0,twins:0,slopes:new Set<string>(),under:new Set<string>()
+  road:0,wild:0,groups:[] as number[],pairs:0,similar:0,same:0,twins:0,slopes:new Set<string>(),under:new Set<string>()
 }]));
 function screen(u:number,v:number,road=false){
   const x=u*S,y=v*S,{zoom}=plan.camera(x,y,390,844);
@@ -65,17 +68,18 @@ function screen(u:number,v:number,road=false){
         continue;
       }
       const winter=winterCrown(g.key,g.x,g.y);
-      const wish=choice?.second?alternative(g.key,sun.term,winter):undefined;
+      const wish=choice?alternative(g.key,sun.term,winter,choice.slot):undefined;
       const alt=wish&&(!highForms.has(wish)||pack.has(wish))?wish:undefined;
-      const {w,h}=alt?fitForm(g,plan.art[alt]!):g;
-      const center=alt?formRoot(g.key,sun.term)![1]:rootOf(g.key)[2],px=g.x+(center-.5)*w*(g.flip?-1:1);
+      const shape=alt??winter??g.key;
+      const {w,h}=fitForm(g,plan.art[shape]!,shape),px=g.x;
+      const family=shapes[species(g.key)]![alt&&choice?choice.slot:0]!.family;
       const habitat=covered(g.x/S,g.y/S)?'snow':habitatAt(r,g.x/S,g.y/S).id;
       const b=bedding(r,g.key,habitat,px,g.y,w,h,choice?.col);
       if(b){
         const radius=b.span*.61/S;
         if(r.verge(px/S,g.y/S,2)<radius||!r.dryLand(px/S,g.y/S,radius)||inCreek(px/S,g.y/S,radius))throw Error('林下景物越界 '+px+','+g.y);
       }
-      seen.push({g,shape:alt??winter??g.key,bed:b?beds[b.row]+(b.col+1):''});
+      seen.push({g,shape,family,bed:b?beds[b.row]+(b.col+1):''});
     }
   }
   const counts=new Map<string,number>();
@@ -91,19 +95,20 @@ function screen(u:number,v:number,road=false){
     stat[road?'road':'wild']++;
     stat.groups.push(count);
   }
-  let same=0,identical=0,twins=0;
+  let same=0,identical=0,twins=0,similar=0;
   for(let i=0;i<seen.length;i++)for(let j=i+1;j<seen.length;j++){
     const a=seen[i]!,b=seen[j]!;
     if(species(a.g.key)!==species(b.g.key)||Math.hypot(a.g.x-b.g.x,a.g.y-b.g.y)>245)continue;
     same++;
     const stat=byTree.get(species(a.g.key))!;
     stat.pairs++;
+    if(a.family===b.family){similar++;stat.similar++;}
     if(a.shape===b.shape){
       identical++;stat.same++;
       if(a.bed===b.bed){twins++;stat.twins++;}
     }
   }
-  return {seen,low,animals,same,identical,twins};
+  return {seen,low,animals,same,identical,twins,similar};
 }
 // 陸路不穿過每種棲地。另取離道路遠近不一的地點，帳上保留沒有植被的海域、裸岩及沙丘。
 const wild=new Map(Object.values(habitats).map(h=>[h.id,[] as Pt[]] as const));
@@ -131,8 +136,8 @@ for(const [id,picks]of wild){
   }
 }
 write('biomes-'+season,wildRows);
-const rows:unknown[][]=[['路段','格座標','棲地','海拔','樹','原畫樹形','林下叢','低草石','近鄰同種','近鄰同樹形','近鄰同樹形同林下','優先複看','樹圖','林下','草石','動物']];
-let same=0,identical=0,twins=0,trees=0,planted=0,review=0;
+const rows:unknown[][]=[['路段','格座標','棲地','海拔','樹','原畫樹形','林下叢','低草石','近鄰同種','近鄰同樹形','近鄰同樹形同林下','優先複看','樹圖','林下','草石','動物','同冠近鄰']];
+let same=0,identical=0,twins=0,similar=0,trees=0,planted=0,review=0;
 const forest=new Set<string>();
 for(const [kind,lines] of [['大道',r.roads.lines],['小徑',r.trails.lines]] as const){
   for(const [id,line] of lines.entries())for(const [u,v] of points(line)){
@@ -147,15 +152,15 @@ for(const [kind,lines] of [['大道',r.roads.lines],['小徑',r.trails.lines]] a
     if(!t&&!p.low.length&&habitatMix(r,u,v,season).weights.森林>.65&&!covered(u,v))flags.push('林帶空窗');
     if(flags.length)review++;
     p.seen.forEach(a=>forest.add(a.shape));
-    trees+=t;planted+=b;same+=p.same;identical+=p.identical;twins+=p.twins;
-    rows.push([kind+(id+1),u.toFixed(2)+','+v.toFixed(2),at.name,Math.round(habitatElevation(u,v)),t,new Set(shapes).size,b,p.low.length,p.same,p.identical,p.twins,flags.join('、'),unique(shapes),unique(litter),unique(p.low),unique(p.animals)]);
+    trees+=t;planted+=b;same+=p.same;similar+=p.similar;identical+=p.identical;twins+=p.twins;
+    rows.push([kind+(id+1),u.toFixed(2)+','+v.toFixed(2),at.name,Math.round(habitatElevation(u,v)),t,new Set(shapes).size,b,p.low.length,p.same,p.identical,p.twins,flags.join('、'),unique(shapes),unique(litter),unique(p.low),unique(p.animals),p.similar]);
   }
 }
 write('views-'+season,rows);
-write('usage-'+season,[['樹種','鍵','陸路視窗','補樣視窗','同框九成值','同框最高','同種近鄰','同形近鄰','同景近鄰','坡向','林下圖','陸路總視窗'],
+write('usage-'+season,[['樹種','鍵','陸路視窗','補樣視窗','同框九成值','同框最高','同種近鄰','同形近鄰','同景近鄰','坡向','林下圖','陸路總視窗','同冠近鄰'],
  ...[...byTree].map(([key,s])=>{
    s.groups.sort((a,b)=>a-b);
    return [crowns[key]!.name,key,s.road,s.wild,s.groups[Math.ceil(s.groups.length*.9)-1]??0,
-     s.groups.at(-1)??0,s.pairs,s.same,s.twins,unique([...s.slopes]),unique([...s.under]),rows.length-1];
+     s.groups.at(-1)??0,s.pairs,s.same,s.twins,unique([...s.slopes]),unique([...s.under]),rows.length-1,s.similar];
  })]);
-console.log({season,windows:rows.length-1,offRoad:wildRows.length-1,tiles:cache.size,trees,planted,same,identical,twins,review,forest:[...forest]});
+console.log({season,windows:rows.length-1,offRoad:wildRows.length-1,tiles:cache.size,trees,planted,same,identical,twins,similar,review,forest:[...forest]});

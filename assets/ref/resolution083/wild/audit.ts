@@ -13,7 +13,7 @@ import { roadFile } from '../../../../src/ui/road/art.ts';
 import { TILE, type Growth } from '../../../../src/ui/world/land.ts';
 import { animalArt } from '../../../../src/ui/world/fauna.ts';
 import { winterCrown } from '../../../../src/ui/world/vegetation.ts';
-import { alternative, bedding, beds, fitForm, formsFor, formRoot, highForms } from '../../../maps/grounding/community.ts';
+import { alternative, bedding, beds, fitForm, formsFor, highForms } from '../../../maps/grounding/community.ts';
 import { seasons } from '../../../map/daylight/calendar.ts';
 import { district, localArt } from '../../../../src/ui/world/district.ts';
 import { rootOf } from '../../../maps/grounding/forest.ts';
@@ -125,19 +125,19 @@ for (const term of ['first','winter','second','summer'] as const) {
     for (const g of plants) {
       const pos=at(g), z=habitatElevation(...pos);
       const winter=winterCrown(g.key,g.x,g.y,term);
-      const candidate=forms.get(g)?.second ? alternative(g.key,term,winter) : undefined;
+      const choice=forms.get(g);
+      const candidate=choice ? alternative(g.key,term,winter,choice.slot) : undefined;
       const form=candidate && available(candidate,pos) ? candidate : undefined;
       const key=form ?? winter ?? g.key;
-      const {w,h}=form ? fitForm(g,plan.art[form]!) : g;
+      const {w,h}=choice ? fitForm(g,plan.art[key]!,key) : g;
       if (w>g.w+1e-6 || h>g.h+1e-6) throw Error('換樹形後超過配置範圍 '+key);
       if ((growth.get(key)?.h ?? 0)<h) {
         const note='抽樣最大高度，'+seasons[term].name+'，海拔 '+Math.round(z)+' 公尺';
         growth.set(key,{...g,w,h,key,note});
       }
-      const [kind,,center]=rootOf(g.key);
+      const [kind]=rootOf(g.key);
       if (kind!=='tree' || snowOn(sun,...pos,z)>=.5) continue;
-      const root=form ? formRoot(g.key,term) : undefined;
-      const foot=g.x+((root?.[1]??center)-.5)*w*(g.flip?-1:1);
+      const foot=g.x;
       const bed=bedding(world,g.key,habitatAt(world,...pos).id,foot,g.y,w,h,forms.get(g)?.col);
       if (!bed) continue;
       const patch=beds[bed.row]+'-'+bed.col;

@@ -1,3 +1,4 @@
+import { alternative, formsFor } from '../../../assets/maps/grounding/community.ts';
 import { UNDER } from '../../../assets/maps/grounding/forest.ts';
 import { lowPlant } from '../../../assets/maps/turns/roadside.ts';
 import { flush, inSlices } from '../../../assets/runtime/slices.ts';
@@ -129,12 +130,25 @@ export class KingdomScene extends Phaser.Scene {
     const lend = (key: string, low: boolean) => { const id = (low ? UNDER : 'land-') + key, img = data.art[key]; if (img?.naturalWidth && (open || !textures.exists(id))) stock.art.set(id, img); };
     const tree = (g: { key: string; x: number; y: number }, low = false) => {
       const winter = winterCrown(g.key, g.x, g.y, stock.term);
-      if (winter) void landArt.winterTree(winter);
+      if (winter) void landArt.tree(winter);
       lend(winter ?? g.key, low);
     };
     await this.steadily((function* () {
       yield* nursery(textures, data.art, plan.ground);
-      for (const key of canopy(box, plan.span, TILE)) { for (const g of plan.sow(key, fixtures)) if (!animalArt[g.key]) tree(g, lowPlant(g.key)); yield; }
+      for (const key of canopy(box, plan.span, TILE)) {
+        const plants=plan.sow(key,fixtures), picks=formsFor(plants,stock.term,TILE);
+        for (const g of plants) {
+          if (animalArt[g.key]) continue;
+          const pick=picks.get(g);
+          const form=pick && alternative(g.key,stock.term,winterCrown(g.key,g.x,g.y,stock.term),pick.slot);
+          if (!form) tree(g,lowPlant(g.key));
+          else {
+            void landArt.tree(form);
+            lend(form,false);
+          }
+        }
+        yield;
+      }
       for (const f of fixtures) if (LAND_ART.includes(f.key) && seen(f, box) && fixturePicture(f, stock.term).source) tree(f);
     })());
     await Promise.race([this.pictures, new Promise((ok) => setTimeout(ok, 200))]);

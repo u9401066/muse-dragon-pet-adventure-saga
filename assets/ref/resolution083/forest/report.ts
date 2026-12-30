@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { roadFile } from '../../../../src/ui/road/art.ts';
 import { seasons } from '../../../map/daylight/calendar.ts';
 import {partsOf,shortlist,type Key} from './recipes.ts';
+import { shapes } from '../../../maps/grounding/variants.ts';
 import { forms } from '../../../maps/grounding/community.ts';
 
 const out=process.argv[2];
@@ -33,6 +34,6 @@ const guides=Object.fromEntries(trees.map(([name,key])=>{
 const plan=rows('plan');
 const drafts=Object.fromEntries(plan.map(([,id])=>[id,shortlist(id as Key).map(r=>partsOf(r).join(''))]));
 const proof='data:image/webp;base64,'+readFileSync(import.meta.dir+'/../../../../docs/images/woodland.webp').toString('base64');
-const data=JSON.stringify({trees,habitats,samples,pictures,proof,plan,drafts,guides}).replaceAll('<','\\u003c');
+const data=JSON.stringify({trees,habitats,samples,pictures,proof,plan,drafts,guides,shapes}).replaceAll('<','\\u003c');
 writeFileSync(out,read('report.html').replace('<!-- 清冊資料 -->',()=>data));
 console.log('已匯出',out,trees.length,'種樹',habitats.length,'種棲地',samples.reduce((n,s)=>n+s.road.length+s.wild.length,0),'個取樣');

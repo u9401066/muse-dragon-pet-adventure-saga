@@ -100,7 +100,7 @@ export const sizes: Readonly<Record<string, readonly [number, number]>> = {
   'ivyinn': [676, 642],
   'jetty-planks': [288, 144],
   'jetty': [366, 528],
-  'juniper': [219, 159],
+  'juniper': [438, 318],
   'leopard-cat': [168, 131],
   'lily': [154, 170],
   'logs': [170, 111],

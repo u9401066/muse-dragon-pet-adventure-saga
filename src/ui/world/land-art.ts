@@ -1,4 +1,4 @@
-import { forms } from '../../../assets/maps/grounding/community.ts';
+import { forms, seasonalForms } from '../../../assets/maps/grounding/community.ts';
 import { bridgeFiles } from '../../../assets/map/span080/bridge-art/sheet.ts';
 import { forkFiles080 } from '../../../assets/map/span080/forks/sheet.ts';
 import { drainFiles } from '../../../assets/map/span080/drain/sheet.ts';
@@ -16,6 +16,6 @@ export const LOOK: readonly Look[] = [
   { tint: [255, 240, 188, 0.34], shade: '#886532', light: '#fff4ca', road: '#b47538', dust: '#fff0bd', edge: '#835838', water: '#22748a', trees: ['basalt', 'cypress', 'fern-tree', 'cypress', 'crag'], low: ['reed', 'fern', 'lily', 'rock-b'], dense: 0.3, lush: 0.45 },
   { tint: [132, 153, 55, 0.22], shade: '#48501a', light: '#edd371', road: '#c79a5e', dust: '#fff0c0', edge: '#5c4426', water: '#4c8a90', trees: ['camphor', 'cypress', 'rain-tree', 'fir', 'camphor'], low: ['fern', 'tea', 'reed', 'lily', 'rock-b'], dense: 0.4, lush: 0.85 },
 ];
-export const winterCrowns = ['rain-tree-winter', 'camphor-winter','form-winter'];
+export const winterCrowns = ['rain-tree-winter', 'camphor-winter',...seasonalForms];
 export const LAND_ART = [...new Set([...Object.keys(bridgeFiles),...Object.keys(forkFiles080),...Object.keys(drainFiles),...ledges,...riverArt,...yardArt,'ground-litter','ground-humus',...forms,...winterCrowns,'banyan','red-cypress','juniper','ground-grass', 'ground-snow', 'ground-dirt', 'ground-cobble', 'footbridge', 'stone-bridge', 'otter', 'prop-sheep-gray', ...LOOK.flatMap((l) => [...l.trees, ...l.low])])];
 

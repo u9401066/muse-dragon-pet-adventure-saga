@@ -6,20 +6,72 @@
 
 | 檔案 | 用途 | 尺寸 / 格式 | 位元組 | SHA-256 | 來源與授權 |
 |---|---|---|---|---|---|
-| `map/woodland/form-autumn.webp` | 臺灣欒樹秋果第二樹形 | 468×382 WebP，透明背景 | 66664 | `e1b9e9348e92158a6eb9f1dc9ac47a7c8ae538f1ad7f160e056515e487004e44` | OpenAI ImageGen 原創，依生態配置製作、分切與素材銳化，WebP |
+| `map/woodland/form-banyan-3.webp` | 榕樹・丙 | 450×381 WebP，透明背景 | 58992 | `e69ebb313e118803511f1edd006b765b63673e0d2cd1df891b3ab9e358c79e6c` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-banyan-4.webp` | 榕樹・丁 | 450×381 WebP，透明背景 | 53036 | `cb5103094ab473301fbcb5968721bf4d1f3edfa78c1661cbcb9256bf72c9378d` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-banyan-5.webp` | 榕樹・戊 | 450×290 WebP，透明背景 | 38444 | `476b43ca900a2ed8aa7c8d4aa048b5370809719555677d9d92ccedf91c9cd9d8` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-banyan-6.webp` | 榕樹・己 | 450×378 WebP，透明背景 | 64160 | `2a55f22e4f987326465a5702294f51589f265490290599648d2fc5b476593c7d` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-banyan-7.webp` | 榕樹・庚 | 450×378 WebP，透明背景 | 77872 | `dc34f27965232607cc3c4c7d611e84e07711a990624d70d17f4d70eabd694026` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-camphor-winter.webp` | 樟樹・乙・覆雪 | 450×420 WebP，透明背景 | 47282 | `e1d89e11e8be50caea5301a92ff0d05551e820d45b8ffdfa1fdd06a16127e0f3` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-camphor-3.webp` | 樟樹・丙 | 438×450 WebP，透明背景 | 31468 | `b0f69795c65f2d3107bc83f9ae34894b106300619ece8247f3ab01c08bc60770` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-camphor-3-winter.webp` | 樟樹・丙・覆雪 | 438×450 WebP，透明背景 | 28744 | `16f6cc5ec4eb03abe4b618e759d588e8b8b60552d88ccf4ca69f02e6996dc9cf` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-camphor-4.webp` | 樟樹・丁 | 438×450 WebP，透明背景 | 56884 | `7e45fa5252d1313da204370684080bf0f7264917b01f5a09a448f289d0429258` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-camphor-4-winter.webp` | 樟樹・丁・覆雪 | 438×450 WebP，透明背景 | 55162 | `5cb32ed975f0c887f5ade5b109d7b8d04127f50b9ee4c7c24e70ed9cce38900d` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-camphor-5.webp` | 樟樹・戊 | 450×302 WebP，透明背景 | 43248 | `814f26d846610e8669b3e79e10ce15411ec5cd625052b196c75e50c0fe812e51` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-camphor-5-winter.webp` | 樟樹・戊・覆雪 | 450×302 WebP，透明背景 | 37220 | `46b8aa5fa39459c1be4854410bd5615166c1618e94a18b3320adb7a92b69ed39` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-leaf.webp` | 臺灣欒樹・甲・綠葉 | 450×404 WebP，透明背景 | 44328 | `9019e8091117bb3af790aa77209bca6694b7686e5bb73c3ae6b1582ce211dacf` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-rain-tree-3.webp` | 臺灣欒樹・丙・秋果 | 450×425 WebP，透明背景 | 52784 | `52fd9b5b8d08b9914bee2f0f9e221ec4244d1e4e974a29936135769e356fad0e` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-rain-tree-3-leaf.webp` | 臺灣欒樹・丙・綠葉 | 450×425 WebP，透明背景 | 52702 | `7b3add1fca42d363370779dfa9aabe8821b68283c0965e36c7922904e67e7e41` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-rain-tree-3-winter.webp` | 臺灣欒樹・丙・冬枝 | 450×425 WebP，透明背景 | 29352 | `7e20ae0013e8d3df0725b015a51820d8607c3665f887517c38077e7bc55a351f` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-rain-tree-4.webp` | 臺灣欒樹・丁・秋果 | 450×364 WebP，透明背景 | 52296 | `a1b5554e20b53c7c13d2ec47f281ded4f5fb043156aaeebb4ee5495525aca6ef` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-rain-tree-4-leaf.webp` | 臺灣欒樹・丁・綠葉 | 450×364 WebP，透明背景 | 48262 | `c53391504e80b63dfb04c11bc0be7500e5deea8402c07a7982b60a86d9b16bf2` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-rain-tree-4-winter.webp` | 臺灣欒樹・丁・冬枝 | 450×364 WebP，透明背景 | 46346 | `1d938d95bef42d90a4300068e51772b37de27ff2feaf3c29b761e7582ac9e313` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-rain-tree-5.webp` | 臺灣欒樹・戊・秋果 | 317×450 WebP，透明背景 | 40576 | `f022a17f76a3b1d7924de9b11b6d4b5cf7ac2d3bf06947c398e661a1f88abc32` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-rain-tree-5-leaf.webp` | 臺灣欒樹・戊・綠葉 | 317×450 WebP，透明背景 | 36072 | `23f00d35e1c155e6a3d37cc18285b898c6e3eed155d5127a91c85074f5ec370f` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-rain-tree-5-winter.webp` | 臺灣欒樹・戊・冬枝 | 317×450 WebP，透明背景 | 29224 | `630ab538bda817df120cfd75571bd5c002e436f9a7ae9034492d228628817b7a` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-fern-tree-3.webp` | 樹蕨・丙 | 410×450 WebP，透明背景 | 45038 | `ec724fd7b3e3f5594f8aa988d0b60de696ac22b8ce611b81cc6bef774398486c` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-fern-tree-4.webp` | 樹蕨・丁 | 410×450 WebP，透明背景 | 57626 | `010508c6d51461638a303281fb057a946a1aff7ee9583ea81dc8cf92b9ecc68a` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-fern-tree-5.webp` | 樹蕨・戊 | 450×424 WebP，透明背景 | 79630 | `f9f400d8a829d7d3483efac4c75661acac1213b5bcf9a2ec13cbb1de3e841e0c` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-fern-tree-6.webp` | 樹蕨・己 | 450×424 WebP，透明背景 | 64160 | `d43f0606212d4d631643c992dff8ac1be717d37758fd180e7531c2d8e2e4b534` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-cypress-3.webp` | 扁柏・丙 | 442×450 WebP，透明背景 | 50050 | `77d83b6f2390eec20602f98b86fa85e17bf0c8a84f162ad1e7eff58b1302c7ff` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-cypress-4.webp` | 扁柏・丁 | 442×450 WebP，透明背景 | 47640 | `5ecba2c2f8785a11909273b92bc21cdae0fa83b1e24bd0d5544906b2211531ae` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-cypress-5.webp` | 扁柏・戊 | 442×450 WebP，透明背景 | 56242 | `eb27d963dc8876cd187e08fe05b7bebecdc1d8ccbbcda3ea2fdf031b4a11ff73` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-cypress-6.webp` | 扁柏・己 | 442×450 WebP，透明背景 | 53978 | `bb205b2760df98a71c1a87ac42f469118b2fe5acb1e6fee7bf4bac70faf090ab` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-red-cypress-3.webp` | 紅檜・丙 | 403×450 WebP，透明背景 | 64002 | `64f5c1c4fef77ff745048e98ef24e05b8bc7b6de591febb8000f0c68bba7fb53` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-red-cypress-4.webp` | 紅檜・丁 | 403×450 WebP，透明背景 | 62342 | `7318a2b7b9b611af6e7e324bbad0f247ba985ede4956c77de6f143b53aad6183` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-taiwania-3.webp` | 臺灣杉・丙 | 355×564 WebP，透明背景 | 79482 | `45ba147ffb027722f5af5f89b5d612829fe2a0d580f050d5c6cf347e862ba429` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-taiwania-4.webp` | 臺灣杉・丁 | 355×564 WebP，透明背景 | 71178 | `e138286cfe67d139e8a673af0fec12a44ce9f71e7b3471db06f8a5505ad1abfc` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-fir-3.webp` | 冷杉・丙 | 406×475 WebP，透明背景 | 50800 | `2d8a02b353157dbbaa43ec029d37ec699c42db07ce12ee8bfa50a22b78a67506` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-fir-3-snow.webp` | 冷杉・丙・覆雪 | 406×475 WebP，透明背景 | 55236 | `9957d9951f232c9de596b4d42b61e607b9f85b66db28e7fe00acc773ea464765` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-fir-4.webp` | 冷杉・丁 | 406×475 WebP，透明背景 | 38240 | `e17cee72ccef1ec77e5a4fa50004d67d21f9c6a75d0235ca0845d45b6c968795` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-fir-4-snow.webp` | 冷杉・丁・覆雪 | 406×475 WebP，透明背景 | 43102 | `f6a021b76d9a44551f979b9cb01e367762488ea4a9b30a50e26a989fb99deeda` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-fir-5.webp` | 冷杉・戊 | 406×475 WebP，透明背景 | 38672 | `57e99ce48165859538c5c8b5f1f58da26cd3d7a7754f49627240f503604e692b` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-fir-5-snow.webp` | 冷杉・戊・覆雪 | 406×475 WebP，透明背景 | 39452 | `b0364a1beb05bfccf19df85c6fe772a0ed3234db14934a74751a8eccf5a35f25` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-fir-6.webp` | 冷杉・己 | 406×475 WebP，透明背景 | 45582 | `0cb2b60f6e66335cc8623d446343a5b8a22157eb38edd87300a400c1848eb808` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-fir-6-snow.webp` | 冷杉・己・覆雪 | 406×475 WebP，透明背景 | 51092 | `92b33120d07bcc1eaa51fd61efa00d092f9b9e8542599107becc53a603d0d180` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-fir-7.webp` | 冷杉・庚 | 406×475 WebP，透明背景 | 19408 | `b135e07cfa8a73a7589f76249b396f98f71557df3b2c041ebfb4ab9e6512a0d3` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-fir-7-snow.webp` | 冷杉・庚・覆雪 | 406×475 WebP，透明背景 | 18432 | `0527c22a1bf3881eb690f37493eb4042ad47144be5394b529f413ec708724747` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-fir-8.webp` | 冷杉・辛 | 406×475 WebP，透明背景 | 72782 | `a196202b5636d3e5c4a569822b6a3c7c47158df69895d34badfc4324641a70dc` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-fir-8-snow.webp` | 冷杉・辛・覆雪 | 406×475 WebP，透明背景 | 71474 | `8fedb4b46a8eb8b3c62e78b47aa6b6ef9e7969ef0f2185bf8c55ed7c62dc1f6a` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-juniper-3.webp` | 圓柏・丙 | 352×220 WebP，透明背景 | 23660 | `0761202586f784b3a43fe4749592154da670e019b0ec3675103cae964876dbe3` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-juniper-4.webp` | 圓柏・丁 | 352×220 WebP，透明背景 | 19102 | `911373a9e42a5c70c1abc74393116428d7399e56cbe56c205d52b86e099355c1` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-juniper-5.webp` | 圓柏・戊 | 352×220 WebP，透明背景 | 14094 | `940ab130b789f7d8a962afa2799876819428bdbeef94c18ffb268c4b79c12b4b` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-juniper-6.webp` | 圓柏・己 | 352×220 WebP，透明背景 | 21118 | `0e867e0fcbd11158657162487d067fdc6e1696f8adc4c4ef740a7079c8b3ee41` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-juniper-7.webp` | 圓柏・庚 | 352×220 WebP，透明背景 | 30572 | `4a503423b2b410d60a2d042c86389bad4ddedf6a1183fe2041d49b1ebd21c94d` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-juniper-8.webp` | 圓柏・辛 | 352×220 WebP，透明背景 | 31800 | `ad89b9e0a54ede1f1ddd588f1774986a3178f4c72137e993047f578f873d2598` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-autumn.webp` | 臺灣欒樹・乙・秋果 | 399×450 WebP，透明背景 | 45836 | `c2b0bba06f639669c78d72686cd556bc70923503e7b202af5890c01844cb4233` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
 | `map/woodland/litter.webp` | 闊葉林、林緣、針葉林和溪畔的林下小景，三欄四列 | 768×512 WebP，透明背景 | 134332 | `f9f671248ddaac365c264555f262e530dfedd3fe2feb36764e6a5d12c9062c8d` | OpenAI ImageGen 原創，依生態配置製作、分切與素材銳化，WebP |
-| `map/woodland/form-snow.webp` | 覆雪冷杉第二樹形 | 272×462 WebP，透明背景 | 45184 | `d759de7c60068609d5cb9c322207173e958dbe1fa3ee164dc042e099d0899688` | OpenAI ImageGen 原創，依生態配置製作、分切與素材銳化，WebP |
-| `map/woodland/form-red-cypress.webp` | 斷梢紅檜第二樹形 | 448×460 WebP，透明背景 | 59490 | `bba6a07905ecac229de824c9fc9a2574e1aaebad394df48d6614dacfba3dad6a` | OpenAI ImageGen 原創，依生態配置製作、分切與素材銳化，WebP |
-| `map/woodland/form-rain-tree.webp` | 臺灣欒樹綠葉第二樹形 | 462×412 WebP，透明背景 | 71662 | `74f41be86c7c120389bd61615569c7f510eb2b89c85c95ae3e661f905fd57e9f` | OpenAI ImageGen 原創，依生態配置製作、分切與素材銳化，WebP |
-| `map/woodland/form-camphor.webp` | 雙幹樟樹第二樹形 | 456×384 WebP，透明背景 | 62964 | `2de2e6d399ce8a2710cdc3d4f80d62fec1134a3164725ab83b62080f2fd75ce1` | OpenAI ImageGen 原創，依生態配置製作、分切與素材銳化，WebP |
+| `map/woodland/form-snow.webp` | 冷杉・乙・覆雪 | 406×475 WebP，透明背景 | 46782 | `016c534a081e61122e80ce59c2fcea2939968b6effffc67adbd32af2262e3e01` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-red-cypress.webp` | 紅檜・乙 | 403×450 WebP，透明背景 | 62170 | `59f8447cc7af91170a478cc7008bc1b41d172d5340a31af215ce805b8e666962` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-rain-tree.webp` | 臺灣欒樹・乙・綠葉 | 399×450 WebP，透明背景 | 45382 | `0a2ef08541082a16d4a6a5ff63d245cccbd4a0dd76ad71909c073bfe2d6735f5` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-camphor.webp` | 樟樹・乙 | 450×420 WebP，透明背景 | 52992 | `873170eeaa705f978cf0767529486f4fe9d626039f18f0df39c56db80b20c5e4` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
 | `map/woodland/humus.webp` | 林床的苔蘚、腐植土與落葉 | 512×512 WebP | 89668 | `40f929e1322d4b51cf6fdfde0c2f605b75ae925d55892decf55699d881098aca` | OpenAI ImageGen 原創，依生態配置製作、分切與素材銳化，WebP |
-| `map/woodland/form-taiwania.webp` | 臺灣杉第二樹形 | 324×536 WebP，透明背景 | 61948 | `b7a8d06033aa8e00ad75acdcf642f3188b106ca791a4ac8d628cc369ee941c1c` | OpenAI ImageGen 原創，依生態配置製作、分切與素材銳化，WebP |
-| `map/woodland/form-cypress.webp` | 雙幹扁柏第二樹形 | 452×452 WebP，透明背景 | 79018 | `d33aa1b1cd6a6b3c58f15e0cd93a6c13bec74bf9c580266a748534f5d665eea4` | OpenAI ImageGen 原創，依生態配置製作、分切與素材銳化，WebP |
-| `map/woodland/form-juniper.webp` | 風剪圓柏第二樹形 | 300×186 WebP，透明背景 | 24242 | `2deb2e1e29a3f786eaf504f2f64f505c81eda99c849613247c4f037607a9a380` | OpenAI ImageGen 原創，依生態配置製作、分切與素材銳化，WebP |
-| `map/woodland/form-banyan.webp` | 垂氣根榕樹第二樹形 | 420×352 WebP，透明背景 | 58782 | `af18f13928f552334db4cf87437c1620305c08e624222de234a5d90e93af0bb2` | OpenAI ImageGen 原創，依生態配置製作、分切與素材銳化，WebP |
-| `map/woodland/form-winter.webp` | 臺灣欒樹冬枝第二樹形 | 444×390 WebP，透明背景 | 55642 | `66eb62dba2a0a62a35cdd1fda9924d79253a6e373b3b5fdf426a6c698532ebaf` | OpenAI ImageGen 原創，依生態配置製作、分切與素材銳化，WebP |
-| `map/woodland/form-fir.webp` | 疏枝冷杉第二樹形 | 348×452 WebP，透明背景 | 40070 | `013fad3db50f684a9ee768bb4e4ada6e0b9b6cb98dc6c01d6b90ed14195aca4a` | OpenAI ImageGen 原創，依生態配置製作、分切與素材銳化，WebP |
-| `map/woodland/form-fern-tree.webp` | 傘形樹蕨第二樹形 | 386×428 WebP，透明背景 | 52972 | `23d89e95f6ff9bc43ddc97d6be973799d4b48d6017568e21a5eb9e45e7d56f1d` | OpenAI ImageGen 原創，依生態配置製作、分切與素材銳化，WebP |
+| `map/woodland/form-taiwania.webp` | 臺灣杉・乙 | 355×564 WebP，透明背景 | 70700 | `008ca99a41540ecd97d77b7f04cc7c3c4d22d1ba533a01a6e439abaac35d5cc0` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-cypress.webp` | 扁柏・乙 | 442×450 WebP，透明背景 | 48914 | `480a2836e989fcc9a88254f4a527a74e1fbc840585f538382b8463838d3138f4` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-juniper.webp` | 圓柏・乙 | 352×220 WebP，透明背景 | 22730 | `101799459408d346aa431d1838a1b006ad7868f778bbf90064d9a4271fce10d4` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-banyan.webp` | 榕樹・乙 | 450×381 WebP，透明背景 | 62218 | `33bc8bd1c7c1d93447d3d0d4cb91ee6f26d69e2e4931a5698739917945986d0c` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-winter.webp` | 臺灣欒樹・乙・冬枝 | 399×450 WebP，透明背景 | 43708 | `429ea805e7829ad437bfbcf1317766f0bc3d7a3b8c51c3dbe00f9b06129b295b` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-fir.webp` | 冷杉・乙 | 406×475 WebP，透明背景 | 41088 | `7ecdf09377c70278f56f1e7555fd672bddfac029683921bb58589a617758c136` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/woodland/form-fern-tree.webp` | 樹蕨・乙 | 410×450 WebP，透明背景 | 47414 | `09c105aa5285dc5c8e510d08387728efc1740996029808203cc39d5feaba338b` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
 | `portraits/angie-determined.webp` | 國一支線 安琪 堅定 | 331×345 WebP，透明背景 | 31244 | `93ed9129befd4131ec3ecb38b368df166d4d2e7a34de896e667007cb4ffde1f0` | OpenAI ImageGen 原創，依原角色換表情，ImageMagick 分切轉檔 |
 | `portraits/angie-excited.webp` | 國一支線 安琪 興奮 | 332×344 WebP，透明背景 | 32044 | `2299b84b515ead45d19586cd833f87b46defac2322f1918245c3ee74b0808639` | OpenAI ImageGen 原創，依原角色換表情，ImageMagick 分切轉檔 |
 | `portraits/annie-excited.webp` | 國一支線 安妮 興奮 | 345×346 WebP，透明背景 | 33236 | `e542ed920959b0657d0bbea79191aabc706e7224dfaa462be850575c5b8358f2` | OpenAI ImageGen 原創，依原角色換表情，ImageMagick 分切轉檔 |
@@ -576,7 +628,7 @@
 | `maps/stations/swaying-bridge.webp` | 王國小站，銀脊山脈，搖橋村主景 | 576×476 WebP，透明背景 | 73412 | `890b381fc85bcf0453bdab91fa078a3952e986e13011142e37c58795781799b8` | ImageGen 原創、ImageMagick 裁切轉檔，每公尺 64 像素 |
 | `maps/stations/seashell-pass.webp` | 王國小站，貝殼山口主景 | 512×474 WebP，透明背景 | 89110 | `513efa1c26942a7f93dd97c3a560dfaf3749b4481c516b13603a40ad77f29fd2` | ImageGen 依本專案原圖改繪，Sharp 拆圖轉檔，岩層內大小各異的貨幣石切面 |
 | `maps/stations/cloud-sea-hut.webp` | 王國小站，銀脊山脈，雲海小屋主景 | 512×401 WebP，透明背景 | 69808 | `a39624f5049dde0af96f4049f518c90e41079bbd9bc92996247c8dfe9c9fb64c` | ImageGen 原創、ImageMagick 裁切轉檔，每公尺 64 像素 |
-| `maps/depth/fir.webp` | 王國行走圖，高山冷杉 | 364×399 WebP，透明背景 | 67376 | `39d20c3ebffc8b54353d2845205f28eeea1a23134d908bd6a8e6f83920e382ea` | OpenAI ImageGen 原創，參照本作原畫重製，WebP |
+| `maps/depth/fir.webp` | 冷杉・甲 | 364×399 WebP，透明背景 | 34296 | `d0cc3d292f2a6774a8659321f5780f24bc9ac080de6cd88547f5d1625e367adc` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
 | `maps/depth/stone-bridge.webp` | 王國行走圖，青苔石橋 | 612×272 WebP，透明背景 | 65368 | `16ebc2f4e0f89afb75e9c3f5b816a50a6d81c61e9b43835001c7fca5489cfacf` | OpenAI ImageGen 原創，參照本作原畫重製，WebP |
 | `maps/stations/long-net-beach.webp` | 王國小站，長繩灘主景 | 576×231 WebP，透明背景 | 62392 | `d1dc2adf3e4eed4f2797de83c80e93ff960aabc0fb72cf41b41a3bb7b79b953c` | ImageGen 原創，ImageMagick 切圖轉檔，中古奇幻寫實城外景物 |
 | `maps/stations/oyster-racks.webp` | 王國小站，蚵棚村主景 | 739×403 WebP，透明背景 | 125302 | `b9537fd314856d6025d8c791aa398cd831beda81726e05d8316c137851701f6a` | OpenAI ImageGen 原創，高解析原稿重新縮編，WebP |
@@ -2809,20 +2861,20 @@
 | `map/millstone/beacon.webp` | 長明塔 | 248×350 WebP | 31724 | `475a5b1d8adb798f506bf4052fc8a83817d65668569b653dc8eefffa2892668d` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，白石雉堞與鏤鐵火盆 |
 | `map/millstone/binder.webp` | 裝訂坊 | 566×676 WebP，透明背景 | 116418 | `1ed921487ed2b0bebed4af89440a9c81ef00d87120e102d95a31448054fe54dd` | OpenAI ImageGen 原創，參照本作原畫重製，WebP |
 | `map/millstone/bridge.webp` | 石磨鎮石橋 | 390×372 WebP | 55944 | `aed7cf451df3c7dc740aa1629019103cee3478e4001466385af36c79142bc616` | [Codex 以 ImageGen 原創](ref/bridge-audit070/README.md) |
-| `map/millstone/camphor.webp` | 老樟樹 | 648×632 WebP，透明背景 | 174466 | `17dc6d8dbce912b3c9ec0118dd101189e4ba6e83ea3717d89c1ad097c28a70fe` | OpenAI ImageGen 原創，參照本作原畫重製，WebP |
+| `map/millstone/camphor.webp` | 樟樹・甲 | 648×632 WebP，透明背景 | 114716 | `c3f37241b2db96f5b111941ed637c9be8634234d947bee2062dc18d942e5c1d4` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
 | `map/millstone/candles.webp` | 燭火商鋪 | 294×328 WebP | 36808 | `e8fd0970cde4a8e533fcea4b13ff1884483e09b0e6371315534d885dbc0462db` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，猩紅雨篷下的暖黃蠟燭店 |
 | `map/millstone/cottage.webp` | 葛妲的石屋 | 312×343 WebP | 33880 | `634e6b141a7d2f77b90474a006ccfa61e729c3bf5c58f5ba718ab67729eeac1e` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，背風雪屋、木柴和煙囪 |
 | `map/millstone/crag.webp` | 溪谷岩壁 | 304×324 WebP | 39916 | `9f63c7dfa9ab583c9ce356bfef5f0c20e03dea879cfe7d0daf89a1096dbf4d52` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，帶苔山壁 |
-| `map/millstone/cypress.webp` | 扁柏 | 610×648 WebP，透明背景 | 147322 | `8588f20d102398ccaa2292d43388280f4c3f703ab7d52679c5341c2b880a38f8` | OpenAI ImageGen 原創，參照本作原畫重製，WebP |
+| `map/millstone/cypress.webp` | 扁柏・甲 | 610×648 WebP，透明背景 | 82094 | `3f368cd4480f6c24b55345a73dda0db99148b6e334c3f0af86d040e76f934c0c` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
 | `map/millstone/dome.webp` | 觀星小屋 | 326×326 WebP | 39088 | `9a6bda9bcb0be0f019476e25deb53380270fb4604acf0736b89864b406386a86` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，覆雪石屋與銅穹頂 |
-| `map/millstone/fern-tree.webp` | 筆筒樹 | 646×648 WebP，透明背景 | 166078 | `31ab1a5f9fd379174befaa5b701699bab6a253a83825129f648c88da890c2e53` | OpenAI ImageGen 原創，參照本作原畫重製，WebP |
+| `map/millstone/fern-tree.webp` | 樹蕨・甲 | 646×648 WebP，透明背景 | 99134 | `bb54fc035b3447b6e2cae3eb445520bf59dd96d9f49168f6f5b63a410ca38c20` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
 | `map/millstone/fern.webp` | 蕨草 | 170×129 WebP | 15388 | `090f52d7fb457df7c43c2e209fab6422aea80fc3eab37aed0426ecae8cd6a307` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，溼潤坡地蕨草 |
-| `map/millstone/fir-snow.webp` | 雪杉 | 455×567 WebP，透明背景 | 102150 | `887ddb02be1ad77df3fd14adca465b8942c767772bca6b80c711172ee7d7b009` | OpenAI ImageGen 原創，參照本作原畫重製，WebP |
+| `map/millstone/fir-snow.webp` | 冷杉・甲・覆雪 | 455×567 WebP，透明背景 | 65012 | `88b00f50572da278a827e9e629598b9176038b5bb71d59bd7aaae89f2ca9176d` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
 | `map/millstone/fisher.webp` | 補網人家 | 327×307 WebP | 35024 | `a110510f005d491fef3036c2be289fe15f5b53210672860476b93c1c7f41e292` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，灰藍木板與曬網 |
 | `map/millstone/rice.webp` | 垂穗稻捆，水田手札 | 151×170 WebP | 16336 | `f6cb802cafe793010eebb9772f781754ede644befd0fd7a7161289ff4f110b45` | ImageGen 原創、ImageMagick 製版 |
-| `map/millstone/banyan.webp` | 低地榕樹與氣根 | 624×542 WebP，透明背景 | 143902 | `f9283b09a11859af444c8117412635b93aa4173f6c9e079e079e20c25a6c16d6` | OpenAI ImageGen 原創，參照本作原畫重製，WebP |
-| `map/millstone/red-cypress.webp` | 山地紅檜 | 520×588 WebP，透明背景 | 128644 | `0af30c13e80d254cb5a6fe3faffd3897eb4d45c844bb31684797f642703bd29a` | OpenAI ImageGen 原創，參照本作原畫重製，WebP |
-| `map/millstone/juniper.webp` | 高山圓柏 | 219×159 WebP | 20418 | `bd96b900c52bd919eb1678305b292a20477f956045bf9d88f60d4b7516ddbe5b` | ImageGen 原創、ImageMagick 製版 |
+| `map/millstone/banyan.webp` | 榕樹・甲 | 624×542 WebP，透明背景 | 80364 | `cf13b7b9d0c04be69ff20ff6c0a88aaefe4ada9ed2dede91681ecb65fa4c5e32` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/millstone/red-cypress.webp` | 紅檜・甲 | 520×588 WebP，透明背景 | 99364 | `137d88c6f86ca5f8359603ca858062fd6c3ff9e4c4789717442b681008884041` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
+| `map/millstone/juniper.webp` | 圓柏・甲 | 438×318 WebP，透明背景 | 28774 | `4464206d3d5c614da7d109adfe575de8099339126776dd5f44982f8247b8b592` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
 | `map/relief080/frost.webp` | 林線以上的雪岩 | 750×373 WebP | 73996 | `254ba1dffcaed35f4edc114b7a49a4a0f6ba8ef601e25a34db63b188cf3f713b` | ImageGen 原創、ImageMagick 製版 |
 | `map/relief080/saddle.webp` | 雙峰間的鞍部 | 750×373 WebP | 73192 | `0f813e2b43aed73698995d3d627d401c065762cb232f8bffdf7d88822ad3a93d` | ImageGen 原創、ImageMagick 製版 |
 | `map/millstone/grain.webp` | 直立有芒的麥捆 | 151×170 WebP | 11354 | `031742c0e16eacb12b27f5c65695455ec28278319b01c293fac3ba430fb9ab3d` | ImageGen 原創、ImageMagick 製版 |
@@ -2839,7 +2891,7 @@
 | `map/millstone/otter.webp` | 夜泳客 | 168×64 WebP | 5690 | `734882162e5060fa3920eaca7007ad50f06b6fe3de558012ba228c599769d47c` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，歐亞水獺在水面露出頭背 |
 | `map/millstone/pots.webp` | 陶盆 | 170×168 WebP | 17588 | `90e98eba0cfd6b65379116f0aa98119b6e2f68b04200a77a6093d4e9c40f2311` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，庭前種植香草 |
 | `map/millstone/quayinn.webp` | 港口旅店 | 758×618 WebP，透明背景 | 138718 | `78257150b1c24631df270b8ab521bc27c0a1f670a1b111b9fe7c63b02478375c` | OpenAI ImageGen 原創，參照本作原畫重製，WebP |
-| `map/millstone/rain-tree.webp` | 四衣樹 | 567×560 WebP，透明背景 | 144996 | `3cb9e9bbdbedbe16fb30a5192cca082d6184fd644b0fb73e7b901669463930f1` | OpenAI ImageGen 原創，參照本作原畫重製，WebP |
+| `map/millstone/rain-tree.webp` | 臺灣欒樹・甲・秋果 | 567×560 WebP，透明背景 | 63880 | `f25d1bc6a4fffd71117d839f93eb11afdbba2fd8bea70f39d469274e3f022df6` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
 | `map/millstone/reed.webp` | 芒草 | 170×158 WebP | 19650 | `a5e3e1e3865c76834ec43b8eedb2e97ee70479c3611bd71d800d9c66ed9f38d7` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，隨風傾斜的草穗 |
 | `map/millstone/roots.webp` | 救荒根 | 156×119 WebP | 8832 | `e9b1f36c44cdf5fd87dfa79e90e4c825bfa3c3af94595fa68b934d9960ede819` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，竹籃中的紅皮番薯 |
 | `map/millstone/rope.webp` | 繩桶 | 134×170 WebP | 10768 | `9dfee7733e96c013b1e039c95830c8f31b23fbfdc1ed805f655ebcedd41f99bc` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，木桶上盤著船索 |
@@ -2848,7 +2900,7 @@
 | `map/millstone/shipyard.webp` | 船匠棚 | 336×296 WebP | 32554 | `8ea77db1e26b3d049be5c3678e5135ffaa07230294d2f39b36886e853b48152e` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，未完工的船與敞開木棚 |
 | `map/millstone/snow-rock.webp` | 雪岩 | 324×315 WebP | 36980 | `04387a66416cac844d29f8985f37d129c26d867d7e1af444c3a37a284ab34115` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，積雪斷層 |
 | `map/millstone/stores.webp` | 無聲穀窖 | 361×236 WebP | 32998 | `4cb319670976e987e6ebdb5a9f53fd985af5940bbb0241a577cbb5df38dbfd76` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，積雪倉頂、空倉厚木門 |
-| `map/millstone/taiwania.webp` | 撞月樹 | 498×848 WebP，透明背景 | 147432 | `2d50ab5958b3e6f350a0492b5d8629cc0117ba401a0d38acd5194741778fafa1` | OpenAI ImageGen 原創，參照本作原畫重製，WebP |
+| `map/millstone/taiwania.webp` | 臺灣杉・甲 | 498×848 WebP，透明背景 | 133826 | `9ea4098040db6a856f29d66ada06fe9ffd338847032e268d29550c82dfc85c15` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
 | `map/millstone/tea.webp` | 茶叢 | 170×136 WebP | 14146 | `a01f52f878da60d57d9d6a08e439963744aa09a8d556014af3fcb3f1c279568f` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，深綠山茶 |
 | `map/millstone/tideline.webp` | 海堤 | 512×81 WebP | 21796 | `0effbb6381a7c165ffd14c164fb7e8072a9aa594630800373ef1d6845aa4bbf7` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，玄武岩與藻類 |
 | `map/millstone/vacant.webp` | 空屋 | 576×632 WebP | 71738 | `11a131946c4a870fc81ca009d48b25bc101ca8992ee607155eb784a5dd0d5abe` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，木窗閉合，冷色石牆 |
@@ -7021,7 +7073,7 @@ OpenAI ImageGen 原創，Sharp 分切與編碼。六件鎧甲依序為正面、�
 | `map/fauna083/magpie.webp` | 王國野外 臺灣藍鵲 | 104×103 WebP，透明背景 | 4470 | `44bcb44237c33347d1607c85ac3389c1ac9e7c6e2a393c298d32bcc7e4b788fc` | OpenAI ImageGen 原創，ImageMagick 分切轉檔 |
 | `map/fauna083/mikado.webp` | 王國野外 帝雉 | 104×70 WebP，透明背景 | 3350 | `19359a9f3ea87ba816a6d19b7a632aee02e8d59b5da57da86f6a8a979eff7334` | OpenAI ImageGen 原創，ImageMagick 分切轉檔 |
 | `map/fauna083/muntjac.webp` | 王國野外 山羌 | 104×102 WebP，透明背景 | 5712 | `ca7dcbde052ff259fe026b5e9e64eaa00eb934ac240992dfd239ecc19f8e0d4d` | OpenAI ImageGen 原創，ImageMagick 分切轉檔 |
-| `map/millstone/rain-tree-winter.webp` | 野外臺灣欒樹冬姿 | 567×560 WebP，透明背景 | 166906 | `37e4145310aa23564514633a7768977875c78fafebe10d043f64b9396d323a06` | OpenAI ImageGen 原創，參照本作原畫重製，WebP |
+| `map/millstone/rain-tree-winter.webp` | 臺灣欒樹・甲・冬枝 | 567×560 WebP，透明背景 | 78430 | `533315b019dfae6f89c59f89a4bb22df80a50fb1f475c7d6eaedb55b236f06e8` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
 | `map/quarters090/a/qa-book-stair.webp` | 石造旋梯窗沿塔身上升，和書塔的樹冠能分辨 | 192×466 WebP | 48332 | `48839fc8839668d693acbb650229361fd6ce2fa6d361d1126fadc8d64169c1b8` | 本專案原創，含既有場景素材改繪 |
 | `map/quarters090/a/qa-candles.webp` | 燭臺、紅瓦和低屋頂可辨，後街從屋脊上方通過 | 420×288 WebP | 69312 | `9e0f88c80223afed26e7f5b1fba7c82b20bf24689a8488d9c2473deb86da3bb3` | 本專案原創，含既有場景素材改繪 |
 | `map/quarters090/a/qa-east-gate.webp` | 雙垛石門與院牆底色一致 | 264×271 WebP | 40586 | `140477a50adcd35df32b30896cd05d30a7f2e1fab47085dc7b18e63e4a8b8dd4` | 本專案原創，含既有場景素材改繪 |
@@ -7140,7 +7192,7 @@ OpenAI ImageGen 原創，Sharp 分切與編碼。六件鎧甲依序為正面、�
 | `maps/depth/scale-tower-bare.webp` | 衡塔地名索引，融雪後的石峰與金秤拱塔 | 362×386 WebP，透明背景 | 147714 | `7cb6b6be35c535d6bab873937cf00bf38e44d5275eb2436ad7a372322d64227c` | 本專案原創，OpenAI ImageGen 參照 `maps/depth/scale-tower.webp` 改繪，保留原尺寸與腳點，無損轉檔 |
 | `maps/depth/thunder-cliff-bare.webp` | 內陸雷痕崖，乾燥山腳與岩面雷痕 | 480×360 WebP，透明背景 | 206124 | `f20524ad62d5e144c6beec4006a44a67ca4f4e1dcdd06c68d1b58d8a6facf995` | 本專案原創，OpenAI ImageGen 參照 `maps/depth/thunder-cliff.webp` 改繪，保留原尺寸與腳點，無損轉檔 |
 | `maps/depth/thunder-cliff-snow.webp` | 內陸雷痕崖，冬季岩棚覆雪，山腳留裸岩 | 480×360 WebP，透明背景 | 207524 | `c64eec80ab07b22bc2202f0597d38a928a1d6c3294110bb84c6f66297caecd96` | 本專案原創，OpenAI ImageGen 參照 `maps/depth/thunder-cliff.webp` 改繪，保留原尺寸與腳點，無損轉檔 |
-| `map/millstone/camphor-winter.webp` | 冬季老樟樹，樹冠承雪，保留分枝、根盤與葉色 | 648×632 WebP，透明背景 | 147472 | `c94b933724a2f08c0430975a9f8e64215ceb6646b12e3ce6fd7a30962bbef82e` | OpenAI ImageGen 原創，高解析原稿重新縮編，WebP |
+| `map/millstone/camphor-winter.webp` | 樟樹・甲・覆雪 | 648×632 WebP，透明背景 | 99728 | `eb3272964aa083fb4c08e5b98bbd8a2d4488e954e56aaea6933851d4d4456855` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
 | `map/millstone/stores-bare.webp` | 無雪閉門倉，木瓦、雙環門和石腳 | 361×236 WebP，透明背景 | 122558 | `a50bb8572540b2c5543570311ab97a01f56265526f795f511e08f28db901e241` | 本專案原創，OpenAI ImageGen 參照 `map/millstone/stores.webp` 改繪，保留原尺寸與腳點，無損轉檔 |
 | `map/quarters090/c/count-bare.webp` | 無聲穀窖帳房，木瓦下的燈與木牌 | 362×273 WebP，透明背景 | 147774 | `64f8e058e337320812b40c37cbe8b4574a4310f826d3fccf825d7527ced57420` | 本專案原創，OpenAI ImageGen 參照 `map/quarters090/c/count.webp` 改繪，保留原尺寸與腳點，無損轉檔 |
 | `map/quarters090/c/prints-bare.webp` | 無聲穀窖地窖，木瓦下的手印與麻繩 | 362×275 WebP，透明背景 | 149760 | `671c996a40f69b696dbe7505c78267ac43b635b1941f7f85da6ad8817eabea41` | 本專案原創，OpenAI ImageGen 參照 `map/quarters090/c/prints.webp` 改繪，保留原尺寸與腳點，無損轉檔 |
@@ -7149,7 +7201,7 @@ OpenAI ImageGen 原創，Sharp 分切與編碼。六件鎧甲依序為正面、�
 | `map/streets/snow/lodge-bare.webp` | 銀脊無雪街屋，拱門右置、斜頂與門前小杉 | 326×235 WebP，透明背景 | 138276 | `6f55248bfac6d407fad8447de6bb18e4d6f2bf7d94dfefe716cb5c81d8cf151a` | 本專案原創，OpenAI ImageGen 參照 `map/streets/snow/lodge.webp` 改繪，保留原尺寸與腳點，無損轉檔 |
 | `map/streets/snow/cottage-bare.webp` | 銀脊無雪街屋，石砌煙囪及柴堆 | 312×276 WebP，透明背景 | 130232 | `6e304c50be0fe0d7b8e6bc645eeec5a715a8a379735352f31ebb3337a843136c` | 本專案原創，OpenAI ImageGen 參照 `map/streets/snow/cottage.webp` 改繪，保留原尺寸與腳點，無損轉檔 |
 | `map/streets/snow/hut-bare.webp` | 銀脊無雪街屋，低矮石屋與門前灌木 | 312×252 WebP，透明背景 | 124450 | `ee90fdd722e5f06607c2dad27d717b066447bdf2254e5f3223d27384bd926cbd` | 本專案原創，OpenAI ImageGen 參照 `map/streets/snow/hut.webp` 改繪，保留原尺寸與腳點，無損轉檔 |
-| `map/millstone/fir-snow-bare.webp` | 銀脊無雪杉木，枝條層疊 | 455×567 WebP，透明背景 | 110822 | `f77f9efce11b1be46d2438451f9af5e7ecfa5fa40fd9521e4d40c617642ce71d` | OpenAI ImageGen 原創，參照本作原畫重製，WebP |
+| `map/millstone/fir-snow-bare.webp` | 冷杉・甲・城鎮退雪 | 455×567 WebP，透明背景 | 57130 | `f7c428374880494460b20b30e0478b60d2d726f81d21bac967daba3567595164` | OpenAI ImageGen 原創，依根盤定位縮編並銳化實體紋理，WebP |
 | `map/millstone/snow-rock-bare.webp` | 銀脊無雪岩峰，斜切岩層與苔草 | 324×315 WebP，透明背景 | 151016 | `8974179d0ed4e6e04e0921abed96cdef090269bf84095efdc8a6c84788789157` | 本專案原創，OpenAI ImageGen 參照 `map/millstone/snow-rock.webp` 改繪，保留原尺寸與腳點，無損轉檔 |
 | `map/horizon/shale-bare.webp` | 銀脊無雪山壁，層狀頁岩 | 348×193 WebP，透明背景 | 87212 | `323af72b6bd22f27bfe62546954c5a0b637b2fece289ee6fd7fa9ae891cc121e` | 本專案原創，OpenAI ImageGen 參照 `map/horizon/shale.webp` 改繪，保留原尺寸與腳點，無損轉檔 |
 | `map/horizon/pine-bare.webp` | 銀脊無雪山壁，松樹斜長在岩上 | 348×193 WebP，透明背景 | 92504 | `3af12085dc43faf209a9da20afc4dbe735c7b59d5933fbb13b71bac36c46e0f1` | 本專案原創，OpenAI ImageGen 參照 `map/horizon/pine.webp` 改繪，保留原尺寸與腳點，無損轉檔 |

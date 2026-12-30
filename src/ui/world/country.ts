@@ -216,13 +216,13 @@ export class Country {
     return true;
   }
   /** 林地排好才確定哪些樹石真的站得住。每次種下來只查一次，樹腳跟著立牌越過磚邊。 */
-  private root(key: string, x: number, y: number, groundY: number, w: number, h: number, flip: boolean, foot = .97, base?: number, second = false, column?: number) {
+  private root(key: string, x: number, y: number, groundY: number, w: number, h: number, flip: boolean, foot = .97, base?: number, form?: string, column?: number) {
     if (!this.scene.textures.exists(ROOTS)) {
       for (const _ of mountForest(this.scene.textures, this.art['ground-litter'])) { /* 直接讀檔時沒有預備畫面 */ }
       this.own(ROOTS);
     }
     const [kind,...original] = rootOf(key);
-    const [width, center, bottom] = second ? formRoot(key,sun.term) ?? original : original;
+    const [width, center, bottom] = form ? formRoot(form) ?? original : original;
     const u = x/S, v = groundY/S;
     const snow = snowOn(sun, u, v, habitatElevation(u,v)) >= .5;
     const at = snow ? 'snow' : habitatAt(this.realm, u, v).id;
@@ -247,7 +247,7 @@ export class Country {
       const crown = winterCrown(sprite, x, y);
       if (crown && !this.art[crown]) {
         missing.add(crown);
-        void landArt.winterTree(crown);
+        void landArt.tree(crown);
       }
       const winter = crown && this.art[crown];
       const id = (low ? UNDER : 'land-') + (winter ? crown : season && season !== 'winter' ? sprite + '-' + season : sprite);
@@ -292,25 +292,26 @@ export class Country {
         return animal;
       }
       const choice = forms.get(g);
-      const form = choice?.second ? alternative(g.key,sun.term,winterCrown(g.key,g.x,g.y)) : undefined;
-      const second = form && this.art[form]?.naturalWidth ? this.art[form] : undefined;
-      if(form && !second){
+      const form = choice ? alternative(g.key,sun.term,winterCrown(g.key,g.x,g.y),choice.slot) : undefined;
+      const variant = form && this.art[form]?.naturalWidth ? this.art[form] : undefined;
+      if(form && !variant){
         missing.add(form);
-        if(form==='form-winter')void landArt.winterTree(form);
+        void landArt.tree(form);
       }
-      const low = lowPlant(g.key), id = texture(second && form ? form : g.key, g.x, g.y, low);
+      const low = lowPlant(g.key), id = texture(variant && form ? form : g.key, g.x, g.y, low);
       if (!id) return;
-      const {w,h} = second ? fitForm(g,second) : g;
-      const tree = scene.add.image(g.x, y, id).setOrigin(0.5, 0.97).setDepth(g.y).setFlipX(g.flip).setDisplaySize(w,h);
+      const shown = choice ? (variant ? form! : id.slice('land-'.length)) : undefined;
+      const {x,w,h,foot:origin} = shown ? fitForm(g,variant ?? this.art[shown] ?? this.art[g.key]!,shown) : {x:g.x,w:g.w,h:g.h,foot:.97};
+      const tree = scene.add.image(x, y, id).setOrigin(0.5, origin).setDepth(g.y).setFlipX(g.flip).setDisplaySize(w,h);
       if (low) return lowSize(tree, g.h, this.art[g.key]!);
-      shades.push(this.root(g.key, g.x, y, g.y, w, h, g.flip,.97,undefined,!!second,choice?.col).setAlpha(.8));
+      shades.push(this.root(g.key, x, y, g.y, w, h, g.flip,origin,undefined,shown,choice?.col).setAlpha(.8));
       tree.setData('sway', /banyan|camphor|cypress|fern|rain|taiwania|fir/.test(g.key) ? sample(Math.round(g.x), Math.round(g.y), 3) * 6 : null);
       if (g.h > 52 && reliefWeight(this.realm, g.x, g.y) > .1) this.shadows.track(tree, 'tree');
       return tree;
     });
     this.uproot(key);
     if(missing.size) this.sparse.set(key,missing);
-    this.groves.set(key, {rainTree:[...used].some(id=>id.startsWith("land-rain-tree")||id==="land-form-rain-tree"||id==="land-form-autumn"||id==="land-form-winter"),images:growth.filter((g):g is Image=>!!g).concat(shades),release});
+    this.groves.set(key, {rainTree:layout.some(g=>g.key==='rain-tree'||g.key==='rain-tree-winter'),images:growth.filter((g):g is Image=>!!g).concat(shades),release});
   };
   private uproot(key:string) {
     const trees=this.groves.get(key);
@@ -452,7 +453,7 @@ export class Country {
         const gate = id === 'relief-castle' ? outside : undefined;
         if (gate) outside = undefined;
         // 先備好的，或是和樹石共用同一張原圖的，馬上就能擺
-        if (source && source !== f.key) await landArt.winterTree(source);
+        if (source && source !== f.key) await landArt.tree(source);
         const kept = this.stock.art.get(id) ?? gate?.image ?? (source ? this.art[source] : undefined);
         warm = !!kept;
         // 在背景解好再搬。以前搬的那一刻才在主執行緒解，城門一張就要停好幾格

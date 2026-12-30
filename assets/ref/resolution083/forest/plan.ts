@@ -7,9 +7,9 @@ const path=import.meta.dir+'/';
 const rows=(file:string)=>readFileSync(path+file+'.tsv','utf8').trimEnd().split('\n').slice(1).map(line=>line.split('\t'));
 const lines=(table:unknown[][])=>table.map(row=>row.join('\t')).join('\n')+'\n';
 const seasonsUsed=Object.keys(seasons).map(term=>rows('usage-'+term));
-const production:unknown[][]=[['樹種','樹鍵','目前完整樹形','單季最多陸路視窗','單季最多補樣視窗','同框九成值','同框最高','先做幾種主輪廓','尚缺主輪廓','四季同種近鄰','其中同形','規則通過候選','已驗收分件組合']];
+const production:unknown[][]=[['樹種','樹鍵','目前完整樹形','單季最多陸路視窗','單季最多補樣視窗','同框九成值','同框最高','先做幾種主輪廓','尚缺主輪廓','四季同種近鄰','其中同形','規則通過候選','千株計畫已驗收','現用整樹組合']];
 const draft:unknown[][]=[['樹種','配方代碼',...kit,'狀態']];
-for(const [name,id,art] of rows('trees')){
+for(const [name,id,combinations,,,,,art] of rows('trees')){
   const key=id as Key;
   const samples=seasonsUsed.map(t=>t.find(r=>r[1]===id)!);
   if(samples.some(r=>!r))throw Error('缺少樹種取樣 '+name);
@@ -20,7 +20,7 @@ for(const [name,id,art] of rows('trees')){
   const target=Math.min(6,Math.max(2,peak(4)+(rate>=.20?2:rate>=.05?1:0)));
   const pool=proposals(key);
   if(pool.length!==new Set(pool.map(signature)).size)throw Error('重複配方 '+name);
-  production.push([name,id,art,peak(2),peak(3),peak(4),peak(5),target,Math.max(0,target-Number(art)),total(6),total(7),pool.length,0]);
+  production.push([name,id,art,peak(2),peak(3),peak(4),peak(5),target,Math.max(0,target-Number(art)),total(6),total(7),pool.length,0,combinations]);
   for(const r of shortlist(key)){
     const parts=partsOf(r);
     draft.push([name,key+'-'+parts.join('-'),...parts,'待分件與實景驗收']);

@@ -3,11 +3,8 @@ import { renameSync, writeFileSync } from 'node:fs';
 
 // 只收這批原畫的輸出規格。禁止拿已壓縮的遊戲圖回頭再銳化。
 const sizes: Record<string, [number,number]> = {
-  camphor:[648,632], 'camphor-winter':[648,632], taiwania:[498,848],
-  'form-camphor':[456,384], 'form-fern-tree':[386,428], 'form-rain-tree':[462,412],
-  'form-banyan':[420,352], 'form-red-cypress':[448,460], 'form-fir':[348,452],
+  // 樹形含換季版已交由 forest/bake.ts 統一編製。
   litter:[768,512], humus:[512,512],
-  'form-snow':[272,462],'form-winter':[444,390],'form-cypress':[452,452],'form-juniper':[300,186],'form-taiwania':[324,536],'form-autumn':[468,382],
 };
 
 /** 僅在原畫縮編的最後一步加強實體紋理。鄰域含透明像素、極強反差及平坦處照原樣。 */
@@ -33,7 +30,7 @@ if(import.meta.main){
   const [w,h]=sizes[key]!,size=w+'x'+h;
   const args={maxBuffer:12*1024*1024};
   const raw=execFileSync('magick',[file,'-resize',size+'!','-depth','8','rgba:-'],args);
-  const dest='assets/map/'+(key.startsWith('form-')||key==='litter'||key==='humus'?'woodland/':'millstone/')+key+'.webp';
+  const dest='assets/map/woodland/'+key+'.webp';
   const encoded=execFileSync('magick',['-size',size,'-depth','8','rgba:-','-quality','82','-define','webp:alpha-quality=82','-define','webp:method=6','webp:-'],{...args,input:sharpen(raw,w,h)});
   writeFileSync(dest+'.tmp',encoded);
   renameSync(dest+'.tmp',dest);

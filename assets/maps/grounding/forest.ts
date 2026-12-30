@@ -1,3 +1,4 @@
+import { footprints } from './variants.ts';
 import type Phaser from 'phaser';
 import { fixedCanvas } from '../../map/kingdom048/edge.ts';
 import { paintContact, type Surface } from './contact.ts';
@@ -7,16 +8,13 @@ type Kind = 'tree' | 'stone' | 'grass' | 'prop';
 type Root = readonly [kind: Kind, width: number, center: number, bottom: number];
 // 依原圖下緣實體像素量根寬、中心與落點（全幅比例）。相機縮放、坡度和風擺都不重算。
 const bases: Readonly<Record<string, Root>> = {
-  banyan: ['tree', .64, .54, .96], camphor: ['tree', .41, .46, .97], cypress: ['tree', .54, .36, .97],
-  'red-cypress': ['tree', .52, .54, .97], 'rain-tree': ['tree', .34, .49, .97], 'rain-tree-winter': ['tree', .34, .49, .97],
-  taiwania: ['tree', .61, .51, .96], 'fern-tree': ['tree', .18, .52, .97], juniper: ['tree', .67, .5, .855],
-  fir: ['tree', .6, .47, .94], 'fir-snow': ['tree', .2, .51, .98],
   crag: ['stone', .75, .42, .96], basalt: ['stone', .74, .5, .93], 'snow-rock': ['stone', .69, .56, .96],
   'rock-a': ['stone', .7, .51, .94], 'rock-b': ['stone', .79, .49, .94],
   lily: ['grass', .41, .48, .96], fern: ['grass', .58, .46, .94], tea: ['grass', .28, .51, .96], reed: ['grass', .45, .31, .95],
 };
+const treeRoots:Record<string,Root>=Object.fromEntries(Object.entries(footprints).map(([key,foot])=>[key,['tree',...foot] as const]));
 const prop: Root = ['prop', .71, .5, .96];
-export const rootOf = (key: string): Root => bases[key] ?? prop;
+export const rootOf = (key: string): Root => treeRoots[key] ?? bases[key] ?? prop;
 
 // 原來沒有腳影的低草、小石，用原尺寸將薄影烘到圖腳。原圖和腳影一起翻轉，只佔一張立牌。
 // 與路旁固定地標、鳥的棲石分開命名，避免同一張原圖被錯套兩次。

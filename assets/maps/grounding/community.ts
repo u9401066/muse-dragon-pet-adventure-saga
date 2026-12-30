@@ -5,40 +5,43 @@ import type { Growth } from '../../../src/ui/world/land.ts';
 import type { Term } from '../../map/daylight/calendar.ts';
 import { inCreek } from '../../../src/engine/landform/streams.ts';
 
-// 同種樹可有不同樹形，積雪、落葉與春夏換色另外記。角度、大小和左右翻轉都不計入張數。
-interface Crown {
-  name:string; second?:string; seasonal?:string; high?:boolean;
-  root?:readonly [width:number, center:number, bottom:number];
-}
-export const crowns: Readonly<Record<string,Crown>> = {
-  banyan:{name:'榕樹',second:'form-banyan',root:[.49,.46,.92]},
-  camphor:{name:'樟樹',second:'form-camphor',root:[.39,.56,.96],seasonal:'camphor-winter'},
-  'rain-tree':{name:'臺灣欒樹',second:'form-rain-tree',root:[.24,.42,.94],seasonal:'rain-tree-winter'},
-  'fern-tree':{name:'樹蕨',second:'form-fern-tree',root:[.29,.51,.96]},
-  cypress:{name:'扁柏',second:'form-cypress',root:[.57,.395,.95]},
-  'red-cypress':{name:'紅檜',second:'form-red-cypress',root:[.5,.38,.92],high:true},
-  taiwania:{name:'臺灣杉',second:'form-taiwania',root:[.55,.53,.97],high:true},
-  fir:{name:'冷杉',second:'form-fir',root:[.35,.38,.92],seasonal:'fir-snow',high:true},
-  juniper:{name:'圓柏',second:'form-juniper',root:[.59,.64,.9],high:true},
+import { footprints, shapes } from './variants.ts';
+
+// 圖鍵、季節圖與根盤由同一份製圖表產生。生態規則始終用樹種鍵。
+export const crowns:Readonly<Record<string,{name:string;high?:boolean}>>={
+  banyan:{name:'榕樹'},camphor:{name:'樟樹'},'rain-tree':{name:'臺灣欒樹'},
+  'fern-tree':{name:'樹蕨'},cypress:{name:'扁柏'},'red-cypress':{name:'紅檜',high:true},
+  taiwania:{name:'臺灣杉',high:true},fir:{name:'冷杉',high:true},juniper:{name:'圓柏',high:true},
 };
-export const species = (key:string) => key==='fir-snow'?'fir':key.replace(/-winter$/,'');
-export const forms=[...Object.values(crowns).flatMap(c=>c.second?[c.second]:[]),'form-autumn','form-winter','form-snow'];
-export const formKey=(key:string,term?:Term)=>key==='fir-snow'?'form-snow':key==='rain-tree'?
-  (term==='winter'?'form-winter':term==='second'||term==='summer'?'form-rain-tree':'form-autumn'):crowns[key]?.second;
-export function formRoot(key:string,term?:Term){
-  switch(formKey(key,term)){
-    case 'form-autumn':return [.47,.63,.94] as const;
-    case 'form-winter':return [.48,.58,.92] as const;
-    case 'form-snow':return [.48,.58,.94] as const;
-    default:return crowns[key]?.root;
-  }
+export const species=(key:string)=>key==='fir-snow'?'fir':key.replace(/-winter$/,'');
+export const forms=Object.keys(footprints).filter(key=>key.startsWith('form-'));
+export const highForms=new Set<string>();
+for(const [key,list] of Object.entries(shapes))if(crowns[key]?.high){
+  for(const {art,winter} of list)for(const id of [art,winter])if(id?.startsWith('form-'))highForms.add(id);
 }
-export const alternative=(key:string,term:Term|undefined,winter?:string)=>
-  winter==='camphor-winter'?undefined:formKey(key,term);
+// 每種保留基本外觀。低地額外的樹形等確定附近種到才讀，山區與冬枝另有分區。
+export const extraForms = new Set(Object.entries(shapes).flatMap(([key,list])=>
+  crowns[key]?.high ? [] : list.flatMap(({art,green},i)=>[
+    ...(i>=2?[art]:[]), ...(green?[green]:[]),
+  ])));
+export const seasonalForms=forms.filter(key=>key.endsWith('-winter'));
+// 欒樹以故事季節換葉，樟樹看當地積雪，冷杉由林線決定是否披雪。
+export function formKey(key:string,term?:Term,slot=1,winter?:string){
+  const profile=shapes[species(key)]?.[slot];
+  if(!profile)return;
+  if(profile.winter&&(winter||key==='fir-snow'||key.endsWith('-winter')||(key==='rain-tree'&&term==='winter')))return profile.winter;
+  if(profile.green&&(term==='second'||term==='summer'))return profile.green;
+  return profile.art;
+}
+export const formRoot=(form:string)=>footprints[form];
+// 第一株與原本季節圖繼續使用通用貼圖路徑。
+export function alternative(key:string,term:Term|undefined,winter?:string,slot=1){
+  const id=formKey(key,term,slot,winter);
+  return id===key||id===winter?undefined:id;
+}
 // 畫得更細不會讓舊有的植株佔地或長高。
-const designHeight:Readonly<Record<string,number>>={cypress:324,'fern-tree':324,banyan:271,'fir-snow':324,camphor:316,taiwania:424,fir:228,'red-cypress':294,'rain-tree':320,'rain-tree-winter':320};
+const designHeight:Readonly<Record<string,number>>={juniper:159,cypress:324,'fern-tree':324,banyan:271,'fir-snow':324,camphor:316,taiwania:424,fir:228,'red-cypress':294,'rain-tree':320,'rain-tree-winter':320};
 export function sourceHeight(key:string,h:number){return Math.min(h,designHeight[key]??h);}
-export const highForms=new Set([...Object.values(crowns).flatMap(c=>c.high&&c.second?[c.second]:[]),'form-snow']);
 export const beds=['闊葉林下','向陽林緣','針葉林下','溪畔苔石'] as const;
 type Bed=0|1|2|3;
 // 裸岩、海水與沙丘不強塞林下植物。表內數字對應原畫的列；混生帶仍可依樹種換成針葉。
@@ -63,18 +66,28 @@ function firstForm(g:Growth,span:number) {
 export function formsFor(tile:readonly Growth[],term:Term|undefined,span:number) {
   const batch=tile.filter(g=>formKey(g.key,term))
     .sort((a,b)=>a.y-b.y||a.x-b.x);
-  const picked=new Map<Growth,{second:boolean;col:number}>();
+  const picked=new Map<Growth,{slot:number;col:number}>();
   for(const [i,g] of batch.entries()){
-    let near:Growth|undefined, best=310**2;
+    const a=Math.round(g.x),b=Math.round(g.y),key=species(g.key),list=shapes[key]!;
+    const start=Number(firstForm(g,span));
+    const costs=list.map(({family})=>Number((family&1)!==start));
+    // 相同冠形即使接了另一副根盤，行走時仍容易認成同一棵。先錯開樹冠，再選幹根。
     for(let j=i-1;j>=0;j--){
       const q=batch[j]!;
       if(g.y-q.y>310)break;
-      if(q.key!==g.key)continue;
+      if(species(q.key)!==key)continue;
       const d=(q.x-g.x)**2+(q.y-g.y)**2;
-      if(d<best){near=q;best=d;}
+      if(d>=310**2)continue;
+      const n=picked.get(q)!.slot;
+      for(let k=0;k<list.length;k++)if(list[k]!.family===list[n]!.family){
+        costs[k]=costs[k]!+(k===n?12:8)*(2-d/310**2);
+      }
     }
-    const a=Math.round(g.x),b=Math.round(g.y);
-    const second=near?!picked.get(near)!.second:firstForm(g,span);
+    let slot=Math.floor(sample(a,b,7181)*list.length);
+    for(let j=1,first=slot;j<list.length;j++){
+      const k=(first+j)%list.length;
+      if(costs[k]!<costs[slot]!)slot=k;
+    }
     // 三種林下構圖先避開同樹形的近鄰，再避開別種樹下剛用過的圖。雪地仍由 bedding 留白。
     const cost=[0,0,0];
     for(let j=i-1;j>=0;j--){
@@ -83,7 +96,7 @@ export function formsFor(tile:readonly Growth[],term:Term|undefined,span:number)
       const d=(q.x-g.x)**2+(q.y-g.y)**2;
       if(d>245**2)continue;
       const other=picked.get(q)!;
-      const weight=q.key!==g.key?1:other.second===second?16:4;
+      const weight=q.key!==g.key?1:other.slot===slot?16:4;
       cost[other.col]=cost[other.col]!+weight*(2-d/245**2);
     }
     const seed=Math.floor(sample(a,b,714)*3);
@@ -92,14 +105,18 @@ export function formsFor(tile:readonly Growth[],term:Term|undefined,span:number)
       const option=(seed+k)%3;
       if(cost[option]!<cost[col]!)col=option;
     }
-    picked.set(g,{second,col});
+    picked.set(g,{slot,col});
   }
   return picked;
 }
 
-export function fitForm(g:Growth, img:{width:number;height:number}) {
-  const k=Math.min(g.w/img.width,g.h/img.height,.5);
-  return {w:img.width*k,h:img.height*k};
+// 勘地留的是以腳點為中心的空間。歪幹樹按較遠的樹冠邊界縮放，翻面時仍踩在原位。
+export function fitForm(g:Growth, img:{width:number;height:number}, key?:string) {
+  const [,center,foot]=footprints[key??g.key]??[1,.5,.97];
+  const dx=(center-.5)*(g.flip?-1:1);
+  const k=Math.min(g.w/(1+2*Math.abs(dx))/img.width,g.h/img.height,.5);
+  const w=img.width*k,h=img.height*k;
+  return {w,h,x:g.x-dx*w,foot};
 }
 
 // 北半球，濕潤的背陽坡比較能留住蕨葉。平地不論坡向，針葉林、裸岩和水濱各自保留原來的限制。

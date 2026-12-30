@@ -1,3 +1,6 @@
+import { LandImages, landPack } from '../../../src/ui/world/district.ts';
+import { footprints, shapes } from './variants.ts';
+import { rootOf } from './forest.ts';
 import { habitatMix } from '../../map/road051/mix.ts';
 import { TILE } from '../../../src/ui/world/land.ts';
 import { inspect } from '../../ref/resolution083/wild/survey.ts';
@@ -30,7 +33,7 @@ test('生態清單、手札棲地、樹種與四季圖檔都找得到對應的�
   expect(dimensions(readFileSync(woodlandArt['ground-litter']))).toEqual([768,512]);
   expect(formKey('rain-tree','winter')).toBe('form-winter');
   expect(formKey('rain-tree','first')).toBe('form-autumn');
-  expect(alternative('camphor','winter','camphor-winter')).toBeUndefined();
+  expect(alternative('camphor','winter','camphor-winter')).toBe('form-camphor-winter');
   expect(formKey('fir-snow','winter')).toBe('form-snow');
 });
 
@@ -39,8 +42,9 @@ test('相鄰同種樹交錯長，從另一側回來，樹形與尺寸仍相同',
     const trees=[0,1,2].map(i=>({x:83+i*126,y:212,key,w:164,h:233,flip:false}));
     const picked=formsFor(trees,'summer',TILE);
     expect(picked).toEqual(formsFor([...trees].reverse(),'summer',TILE));
-    expect(picked.get(trees[0]!)!.second).not.toBe(picked.get(trees[1]!)!.second);
-    expect(picked.get(trees[0]!)!.second).toBe(picked.get(trees[2]!)!.second);
+    const family=trees.map(t=>shapes[key]![picked.get(t)!.slot]!.family);
+    expect(family[0]).not.toBe(family[1]);
+    expect(family[1]).not.toBe(family[2]);
     expect(picked.get(trees[0]!)!.col).not.toBe(picked.get(trees[1]!)!.col);
     const trio=formsFor(trees.map((g,i)=>({...g,x:60*i})),'summer',TILE);
     expect(new Set([...trio.values()].map(t=>t.col)).size).toBe(3);
@@ -94,7 +98,7 @@ test('霧林雪線上的撞月樹過冬仍是同一棵，落雪不把它換成�
       const across=(tile:string,x:number,y:number)=>{
         const plants=plan.sow(tile,fixtures);
         const tree=plants.find(g=>Math.round(g.x)===x&&Math.round(g.y)===y)!;
-        return formsFor(plants,term,TILE).get(tree)!.second;
+        return shapes[tree.key]![formsFor(plants,term,TILE).get(tree)!.slot]!.family;
       };
       expect(across('48/47',25042,24196)).not.toBe(across('49/47',25108,24091));
       expect(across('49/47',25139,24194)).not.toBe(across('48/47',25078,24386));
@@ -113,4 +117,61 @@ test('林下混生和大地圖讀同一套坡度，平地、向陽和背陽都�
     else if(Math.abs(exposure)>.15)faces.add(exposure<0?'背陽':'向陽');
   }
   expect(faces.size).toBe(3);
+});
+
+test('九種新樹的同株不同季共用幹型，根盤、分包和原圖逐一對得上',()=>{
+  expect(Object.keys(shapes)).toEqual(Object.keys(crowns));
+  const keys=new Set<string>();
+  for(const [key,trees] of Object.entries(shapes)){
+    expect(trees.length).toBeGreaterThanOrEqual(2);
+    const plots=Array.from({length:96},(_,i)=>({key,x:i*133,y:231,w:180,h:200,flip:false}));
+    const picked=formsFor(plots,'first',TILE);
+    expect(new Set(Array.from(picked.values(),t=>t.slot)).size).toBe(trees.length);
+    const snow=plots.map(t=>({...t,key:key==='fir'?'fir-snow':key==='rain-tree'?'rain-tree-winter':key}));
+    expect(Array.from(formsFor(snow,'winter',TILE).values(),t=>t.slot)).toEqual(Array.from(picked.values(),t=>t.slot));
+    for(const [index,t] of trees.entries()){
+      for(const k of [t.art,t.green,t.winter]){
+        if(!k)continue;
+        expect(keys.has(k)).toBe(false); keys.add(k);
+        expect(LAND_ART).toContain(k);
+        const foot=footprints[k]!;
+        expect(rootOf(k)).toEqual(['tree',...foot]);
+        expect(foot[2]>.78&&foot[2]<=1).toBe(true);
+        expect(dimensions(readFileSync(roadFile(k)))![0]).toBeGreaterThan(200);
+      }
+      expect(formKey(key,'first',index)).toBe(t.art);
+      if(key==='rain-tree')expect(formKey(key,'second',index)).toBe(t.green!);
+      if(t.winter)expect(formKey(key==='fir'?'fir-snow':key,'winter',index,key==='camphor'?'camphor-winter':undefined)).toBe(t.winter);
+    }
+  }
+  expect([...keys].sort()).toEqual(Object.keys(footprints).sort());
+});
+
+test('歪幹翻面仍踩在同一點，樹冠兩側與每張季節圖都在勘地範圍內',()=>{
+  for (const [key,[,center,foot]] of Object.entries(footprints)){
+    const [width,height]=dimensions(readFileSync(roadFile(key)))!;
+    for(const flip of [true,false]){
+      const g={x:500,y:350,key,w:175,h:200,flip};
+      const fitted=fitForm(g,{width,height},key);
+      expect(fitted.x+(center-.5)*fitted.w*(flip?-1:1)).toBeCloseTo(g.x);
+      expect(fitted.foot).toBe(foot);
+      expect(2*Math.abs(fitted.x-g.x)+fitted.w).toBeLessThanOrEqual(g.w+1e-6);
+      expect(fitted.h).toBeLessThanOrEqual(g.h+1e-6);
+    }
+  }
+});
+
+test('額外樹形依實際需求才下載，兩塊地共用一次，走遠會回收',async()=>{
+  const r=realm(),sent:string[]=[];
+  const cache=new LandImages(async key=>{sent.push(key);return {naturalWidth:2} as HTMLImageElement;});
+  const id=shapes.banyan![3]!.art;
+  expect(landPack(id)).toBe('woodland');
+  await cache.enter(r,[366,709]).all;
+  expect(sent.some(k=>landPack(k)==='woodland')).toBe(false);
+  await Promise.all([cache.tree(id),cache.tree(id)]);
+  expect(sent.filter(k=>k===id)).toHaveLength(1);
+  await cache.enter(r,[390,709]).all;
+  expect(cache.art[id]).toBeDefined();
+  await cache.enter(r,[420,709]).all;
+  expect(cache.art[id]).toBeUndefined();
 });
