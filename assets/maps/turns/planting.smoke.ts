@@ -22,3 +22,18 @@ test('跨區塊不重疊，回頭與反向載入保留相同的樹，花避讓�
   expect(new Set(original)).toEqual(new Set(spaced(plants.toReversed(),0,0,1024)));
   for (const a of original) for (const b of original) if (a !== b) expect(crowds(a,b)).toBe(false);
 });
+
+test('密生處保留樹冠交疊，林隙仍留空。反向載入不改變兩側樹位',()=>{
+  const eligible=new Set<boolean>();
+  for(let i=12;i<36;i++)for(let j=12;j<36;j++){
+    const x=i*512,y=j*512+220;
+    const left={x:x-39,y,key:'banyan',w:155,h:175,flip:false};
+    const right={...left,x:x+39,y:y+23,key:'camphor'};
+    const pair=[left,right];
+    const result=spaced(pair,x-512,y-220,512).concat(spaced(pair,x,y-220,512));
+    eligible.add(result.length===2);
+    expect(new Set(result)).toEqual(new Set(spaced(pair.toReversed(),x-512,y-220,1024)));
+    expect(crowds(left,{...right,x:x-35})).toBe(true);
+  }
+  expect(eligible.size).toBe(2);
+});

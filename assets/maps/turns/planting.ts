@@ -1,3 +1,4 @@
+import { competes, woody } from './stand.ts';
 import { lowPlant } from './roadside.ts';
 import { sample } from '../../../src/engine/realm.ts';
 import type { Growth } from '../../../src/ui/world/land.ts';
@@ -6,6 +7,7 @@ import type { Growth } from '../../../src/ui/world/land.ts';
 export const halo = 116;
 export function crowds(a: Growth, b: Growth) {
   const small = Math.min(a.h,b.h) < 45;
+  if (!small && woody(a) && woody(b)) return competes(a,b,halo);
   // 樹冠可前後錯落，避免相同輪廓疊在一起。低矮的花與動物留空間。
   const width = Math.min(halo,(a.w+b.w) * (small ? .4 : a.key === b.key ? .38 : .3));
   const height = Math.min(halo,(a.h+b.h) * (small ? .38 : .25));

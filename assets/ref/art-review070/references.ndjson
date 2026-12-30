@@ -445,3 +445,5 @@
 {"file":"assets/ref/resolution083/forest/pilot/proof/atlas.webp","sha":"6d0185c0f71266d82ae3898d0ffc9b36f1d8624b8dc2236b4c6d00bea768fe08","use":"文件截圖","note":"榕樹千株試作，圖鑑沿路逐株對照，舊河原前十二株。"}
 {"file":"assets/ref/resolution083/forest/pilot/proof/edge.webp","sha":"50690a807b21bb1aa6803f89b4929b9d76c370eaa2f8e6d7c91c735c43b74947","use":"文件截圖","note":"榕樹千株試作，林緣，長明城西側（586，798）。"}
 {"file":"assets/ref/resolution083/forest/pilot/proof/wood.webp","sha":"6e9fcba72448264c07d57c45cc5823bcccab6755ffafde94c35cc26697769e0c","use":"文件截圖","note":"榕樹千株試作，低語林方向（489，779）。"}
+{"file":"assets/ref/resolution083/forest/density/road.webp","sha":"d2d38f084fe6bfb5d3e55cb25612ae5fd1616bf874b555a9c76cfaf53d0452ca","use":"文件截圖","note":"野外林木疏密調整，林地巡檢與實景對讀。"}
+{"file":"assets/ref/resolution083/forest/density/example.webp","sha":"03fd10ebe450d58d839104cf334869f0d04932a4532af2b048ca28760fa45982","use":"文件截圖","note":"野外林木疏密調整，林地巡檢與實景對讀。"}

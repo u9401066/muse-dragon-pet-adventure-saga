@@ -70,7 +70,12 @@ export function formsFor(tile:readonly Growth[],term:Term|undefined,span:number)
   for(const [i,g] of batch.entries()){
     const a=Math.round(g.x),b=Math.round(g.y),key=species(g.key),list=shapes[key]!;
     const start=Number(firstForm(g,span));
-    const costs=list.map(({family})=>Number((family&1)!==start));
+    // 樹蕨只有一個葉輪，四塊地磚的交會處很容易看出同一張圖。
+    // 各磚可獨立算出靠角落的優先冠形，遇到同磚鄰株仍以錯開為先。
+    const corner=key==='fern-tree'&&Math.abs(g.x/span-Math.round(g.x/span))<.2
+      &&Math.abs(g.y/span-Math.round(g.y/span))<.2;
+    const preferred=corner ? (Math.floor(g.x/span)&1)*4+(Math.floor(g.y/span)&1) : undefined;
+    const costs=list.map(({family})=>Number(preferred===undefined ? (family&1)!==start : preferred!==family));
     // 相同冠形即使接了另一副根盤，行走時仍容易認成同一棵。先錯開樹冠，再選幹根。
     for(let j=i-1;j>=0;j--){
       const q=batch[j]!;
