@@ -2,12 +2,12 @@ import { expect, test } from 'bun:test';
 import { SCALE as S } from '../../../src/engine/realm.ts';
 import { inCreek } from '../../../src/engine/landform/streams.ts';
 import { realm } from '../../../src/ui/realm.ts';
-import { TILE } from '../../../src/ui/world/land.ts';
+import { TILE, type Art } from '../../../src/ui/world/land.ts';
 import { sun } from '../../map/daylight/sun.ts';
 import { inspect } from '../../ref/resolution083/wild/survey.ts';
 import { footprint } from '../turns/footprint.ts';
 import { woody } from '../turns/stand.ts';
-import { companionLimit, forestFloor } from './understory.ts';
+import { companionLimit, forestFloor, undergrowth } from './understory.ts';
 import { forestSoil } from './community.ts';
 
 test('霧林、溪畔、草地與沿途地標的伴生植物不新設碰撞，折返時仍在原地', () => {
@@ -70,4 +70,36 @@ test('林床穿越磚界不斷開，積雪上不鋪落葉，枝葉和苔石不�
   }
   expect(rows.has(3)).toBeTrue();
   expect(rows.has(0)).toBeTrue();
+});
+
+test('同一片樹冠下，積雪只埋住原有的蕨與茶叢，融雪後仍在原處', () => {
+  const world = realm(), mist = world.mistStep, story = sun.story, term = sun.term;
+  const X = 505.71*S-TILE/2, Y = 534.9*S-TILE/2;
+  const trees = Array.from({length:9},(_,i)=>({
+    key:'cypress',x:X+96+160*(i%3),y:Y+96+160*Math.floor(i/3),w:92,h:128,flip:false,
+  }));
+  const image = {naturalWidth:170,naturalHeight:129} as HTMLImageElement;
+  const art:Art = {fern:image,tea:image,reed:image};
+  const low = () => undergrowth(world,art,trees,[],X,Y,TILE,()=>true);
+  try {
+    world.retreat(4);
+    sun.term = 'first';
+    sun.story = [];
+    const dry = low();
+    expect(dry.length).toBeGreaterThan(0);
+    let last = dry;
+    for (const gap of [18,16,14,12,10,8]) {
+      sun.story = [{id:'g3-mill-snow-ground',lying:true,where:[{name:'霧林',at:[505.71,534.9-gap],r:14}]}];
+      const plants = low();
+      for (const plant of plants) expect(last).toContainEqual(plant);
+      last = plants;
+    }
+    expect(last).toHaveLength(0);
+    sun.story = [];
+    expect(low()).toEqual(dry);
+  } finally {
+    sun.story = story;
+    sun.term = term;
+    world.retreat(mist);
+  }
 });

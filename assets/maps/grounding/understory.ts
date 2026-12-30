@@ -2,7 +2,7 @@ import { SCALE, sample, type Realm } from '../../../src/engine/realm.ts';
 import { inCreek } from '../../../src/engine/landform/streams.ts';
 import type { Art, Growth } from '../../../src/ui/world/land.ts';
 import { sun } from '../../map/daylight/sun.ts';
-import { lyingOn, whiteOn } from '../../map/daylight/weather.ts';
+import { snowOn } from '../../map/daylight/weather.ts';
 import { habitatMix } from '../../map/road051/mix.ts';
 import { standAt, woody } from '../turns/stand.ts';
 import { humus } from './community.ts';
@@ -22,12 +22,11 @@ type Permit=(x:number,y:number,room:number)=>boolean;
 // 喬木排好後，試種在樹冠下有光的兩側。只加既有的小植株，原本的樹位、鳥獸及人行範圍不重排。
 export function undergrowth(r:Realm,art:Art,trees:readonly Growth[],halo:readonly Growth[],
   X:number,Y:number,size:number,open:Permit) {
-  const added:Growth[]=[];
+  const added:Growth[]=[],visible:Growth[]=[];
   // 同磚只避讓已經排定的景物。鄰磚不必提早生成，改用既有的外圈候選保守避讓。
   const outside=halo.filter(p=>p.x<X||p.x>=X+size||p.y<Y||p.y>=Y+size);
-  const season=whiteOn(sun);
   for(const tree of trees) {
-    if(!woody(tree)||tree.h<68||tree.key==='fir-snow'||tree.key==='juniper')continue;
+    if(!woody(tree)||tree.h<68||tree.key==='juniper')continue;
     const a=Math.round(tree.x),b=Math.round(tree.y),roll=(k:number)=>sample(a,b,8360+k);
     const shade=standAt(tree.x,tree.y);
     if(roll(0)>.57+.41*shade)continue;
@@ -37,13 +36,15 @@ export function undergrowth(r:Realm,art:Art,trees:readonly Growth[],halo:readonl
       const y=tree.y+5+roll(4+i)*33;
       if(x<X||y<Y||x>=X+size||y>=Y+size)continue;
       const u=x/SCALE,v=y/SCALE;
-      const mix=habitatMix(r,u,v,season,lyingOn(sun,u,v)),weights=mix.weights;
-      if(mix.lush<.22||weights.雪地>=.5||weights.海岸>.55||weights.乾坡>.65||
-         weights.沙丘>.25||weights.河口>.5||weights.岩坡>.72)continue;
+      // 先按無雪時的棲地保留每棵樹下的空間。邊緣比林內稀疏，各叢退到不同位置。
+      const mix=habitatMix(r,u,v,'summer'),weights=mix.weights;
+      const edge=Math.max(weights.海岸/.55,weights.乾坡/.65,weights.沙丘/.25,weights.河口/.5,weights.岩坡/.72);
+      const chance=Math.min(1,mix.lush/.44,(1-edge)*3);
+      if(roll(6+i)>=chance)continue;
       // 溪谷和林內偏蕨類，山茶在霧林有光的空隙，芒草沿開闊處及岸線分布。
       const bank=Math.max(weights.河岸,weights.溼地);
       const mild=Math.max(0,Math.min(1,(mix.rain-900)/370,(2100-mix.elevation)/600));
-      const damp=mild*shade*weights.草原*(1-weights.雪地*2);
+      const damp=mild*shade*weights.草原;
       let total=0,key:typeof plants[number]|undefined;
       for(const [j,k] of plants.entries()){
         if(!art[k]?.naturalWidth||!art[k]?.naturalHeight)continue;
@@ -70,10 +71,14 @@ export function undergrowth(r:Realm,art:Art,trees:readonly Growth[],halo:readonl
       const overlaps=(p:Growth)=>p!==tree&&Math.abs(p.x-x)<(p.w+w)*.46+4&&
         p.y>y-h-6&&p.y-p.h<y+8;
       if(trees.some(overlaps)||outside.some(overlaps)||added.some(overlaps))continue;
-      added.push({key,x,y,w,h,flip:roll(18)<.5,under:true});
+      const plant:Growth={key,x,y,w,h,flip:roll(18)<.5,under:true};
+      added.push(plant);
+      // 雪埋矮蕨時仍要保留位置，不能改種在樹的另一側，也不能讓其他草叢補上。
+      const tip=(key==='reed' ? .95 : .5)*(.55+.45*roll(19));
+      if(snowOn(sun,u,v,mix.elevation)<tip)visible.push(plant);
       break;
     }
     if(added.length>=companionLimit)break;
   }
-  return added;
+  return visible;
 }

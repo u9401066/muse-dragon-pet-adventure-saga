@@ -45,6 +45,7 @@ function terrainNode(r: Realm, x: number, y: number) {
     pasture: region[2]!,
     lake: +r.isLake(x, y),
     marsh: +(soil === 'marsh'), mud: +(soil === 'mudflat' || soil === 'silt'),
+    mudflat: +(soil === 'mudflat'), silt: +(soil === 'silt'),
     dune: +(soil === 'dune'), rock: +(soil === 'badland'),
   };
 }
@@ -68,12 +69,80 @@ function field(r: Realm, x: number, y: number) {
   return (k: keyof Node) => (a[k] * (1-u) + b[k] * u) * (1-v) + (c[k] * (1-u) + d[k] * u) * v;
 }
 
+// 沉積區外還有兩格的內插範圍。草叢、泥沙刷和換季重畫都用同一個外框。
+export function nearSediment(west:number,north:number,east:number,south:number) {
+  return (south>983 && north<1212 && west<352)
+    || (south>1078 && north<1212 && west<580 && east>476)
+    || (south>883 && north<1282 && west<1122 && east>808);
+}
+const bare = { marsh:0, mudflat:0, silt:0, dune:0, badland:0 };
+/** 王國格座標。五種地表共用同一批取樣，剩下的權重留給原地表。 */
+export function sedimentMix(r:Realm,x:number,y:number):Readonly<typeof bare> {
+  if (!nearSediment(x,y,x,y)) return bare;
+  return sedimentWeights(field(r,x,y));
+}
+function sedimentWeights(sample: ReturnType<typeof field>) {
+  return {
+    marsh:sample('marsh'), mudflat:sample('mudflat'), silt:sample('silt'),
+    dune:sample('dune'), badland:sample('rock'),
+  };
+}
+
 /** 中央差分與地貌圖使用同一尺度。地圖 y 往南增大，南向下坡時 south 為正。 */
 export function terrainSlope(r:Realm,x:number,y:number){
   const east=habitatElevation(x-4,y)-habitatElevation(x+4,y);
   const south=habitatElevation(x,y-4)-habitatElevation(x,y+4);
   const length=hypot(east,south);
   return {slope:length/(8000*r.k.geo.kmPerUnit),south:length?south/length:0};
+}
+
+// 迎風坡的冷杉林往下接霧林，背風坡則提早接上疏林。往上先縮成矮曲林，
+// 再讓出高山草坡。每個高度都是一段混生帶，林線跟著當地雨量、風勢起伏。
+function forestBands(z: number, rain: number, limit: number) {
+  const damp = rise(875, 1200, rain);
+  const fir = rise(1800, 2120, z) * (1-damp) + rise(1970, 2550, z) * damp;
+  const scrub = rise(limit - 260, limit + 130, z);
+  const bare = rise(min(limit + 50, 3200), 3500, z);
+  return { damp, fir, scrub, bare };
+}
+
+// 匯流口兩支溪都能給附近的坡腳補水，換了最近的水道也不會跳色。
+function banks(r: Realm, x: number, y: number, lake: number) {
+  const coast = r.coast.near(x, y, 9)?.d ?? 9;
+  const river = r.rivers.near(x, y, 6)?.d ?? 6;
+  const stream = min(channels.near(x, y, 4)?.d ?? 4, feeders.near(x, y, 4)?.d ?? 4);
+  const bank = max(fall(HALF.river, 6, river), fall(.6, 4, stream), lake);
+  return { coast, river, stream, bank, shore:fall(.5, 9, coast) };
+}
+
+/** 樹冠與腳邊低草共用一份配比。只查長年氣候，季節和故事降雪不移動樹根。 */
+export function standWeights(r: Realm, x: number, y: number) {
+  const z = habitatElevation(x, y), rain = annualRain(x, y);
+  const { damp, fir, scrub, bare } = forestBands(z, rain, forestLimit(x,y));
+  const frost = rise(3690, 4200, z);
+  const wooded = (1-bare) * (1-scrub);
+  const sample = field(r,x,y);
+  const sediment = sedimentWeights(sample);
+  const {marsh, silt, mudflat, badland, dune} = sediment;
+  const water = banks(r,x,y,sample('lake'));
+  const land = max(0, 1-marsh-silt-mudflat-badland-dune);
+  const waterside = land * water.bank * fall(2050,2500,z);
+  const ravine = waterside * rise(680,1180,z);
+  const shore = (land-waterside) * water.shore * fall(800,1800,z);
+  const inland = land-waterside-shore;
+  const foothill = inland * wooded * (1-fir);
+  const pasture = foothill * sample('pasture') * rise(720, 1290, z);
+  const hill = rise(730, 1210, z);
+  const plain = (foothill-pasture) * (1-hill);
+  const cloud = (foothill-pasture) * hill * damp;
+  const green = plain * rise(690, 1050, rain);
+  const grove = green * max(sample('woods'), rise(1150, 1490, rain));
+  return {
+    ...sediment, shore, ravine, stream: waterside-ravine,
+    meadow: green-grove, grove, pasture, dry: (plain-green) + (foothill-pasture) * hill * (1-damp),
+    cloud, fir: inland * wooded * fir, scrub: inland * (1-bare) * scrub,
+    alpine: inland * bare * (1-frost), frost: inland * bare * frost,
+  };
 }
 
 /**
@@ -86,17 +155,14 @@ export function habitatMix(r: Realm, x: number, y: number, term?: Term, lying = 
   const {slope} = terrainSlope(r,x,y);
   const flat = fall(.025, .10, slope), humid = rise(800, 1550, rain);
   const steep = rise(.05, .23, slope), high = rise(500, 1550, z);
-  const limit = forestLimit(x, y), alpine = rise(limit - 230, limit + 180, z);
+  const limit = forestLimit(x, y), bands = forestBands(z,rain,limit);
+  const alpine = max(bands.scrub, bands.bare);
 
   // 與畫面共用河湖、山溪及支流的空間索引。同類河段共用漸淡半徑，
   // 匯流口換了最近的線時，兩側的權重仍然連續。
-  const coast = r.coast.near(x, y, 9)?.d ?? 9;
-  const onLand = r.isLand(x, y);
-  const shore = fall(.5, 9, coast), sea = onLand ? 0 : rise(0, 2, coast);
-  const river = r.rivers.near(x, y, 6)?.d ?? 6;
-  const stream = min(channels.near(x, y, 4)?.d ?? 4, feeders.near(x, y, 4)?.d ?? 4);
-  const lake = sample('lake');
-  const bank = max(fall(HALF.river, 6, river), fall(.6, 4, stream), lake) * (1-sea);
+  const lake = sample('lake'), onLand = r.isLand(x,y);
+  const {coast, river, stream, shore, bank: humidBank} = banks(r,x,y,lake);
+  const sea = onLand ? 0 : rise(0, 2, coast), bank = humidBank * (1-sea);
   const valley = bank * max(steep, rise(620, 1350, z));
   const mud = sample('mud'), reeds = sample('marsh'), dune = sample('dune');
   const estuary = shore * bank * flat;
@@ -105,7 +171,7 @@ export function habitatMix(r: Realm, x: number, y: number, term?: Term, lying = 
   const dry = fall(690, 1080, rain) * (1 - max(bank, marsh)) * (1 - sea);
   const open = sample('pasture') * high;
   const cloud = rise(750, 1300, z) * fall(2100, 2650, z) * humid * (1 - .8 * open);
-  const fir = rise(1840, 2570, z) * (1 - alpine);
+  const fir = bands.fir * (1 - alpine);
   const grove = max(sample('woods'), .74 * rise(1180, 1650, rain), cloud, fir);
   const forest = grove * (1 - .82 * open) * (1 - .8 * marsh) * (1 - .84 * shore) *
     (1 - .76 * rock) * (1 - alpine) * (1 - max(lake, sea));
@@ -121,7 +187,7 @@ export function habitatMix(r: Realm, x: number, y: number, term?: Term, lying = 
     rise(0, 1.1, tarn.near(x, y, 1.1)?.d ?? 1.1) *
     rise(HALF.river, HALF.river+1, river) * rise(.8, 1.8, stream) : 0;
   const density = land * unit(.14 + .8 * forest + .17 * bank) *
-    (1 - max(.91 * marsh, .84 * rock, .82 * shore, rise(limit, limit + 400, z)));
+    (1 - max(.91 * marsh, .84 * rock, .82 * shore, bands.bare, rise(limit, limit + 400, z)));
   const lush = land * (.32 + .68 * max(humid, bank, marsh, grass)) * (1 - .82 * rock) * (1 - .94 * snow);
   const mild = fall(750, 1450, z), tender = fall(0, .5, snow);
   const branch = land * (1 - max(rock, shore, marsh, alpine));
@@ -136,7 +202,7 @@ export function habitatMix(r: Realm, x: number, y: number, term?: Term, lying = 
     // 〈哪條路比較近〉以 1500 公尺為界。撞月樹不能出現在這條線下。
     taiwania: branch * cloud * rise(1500, 1790, z),
     fir: branch * fir * (1 - snow), 'fir-snow': branch * fir * snow,
-    juniper: land * rise(limit - 330, limit, z) * fall(limit + 80, limit + 420, z),
+    juniper: land * rise(limit - 330, limit, z) * (1-bands.bare),
     reed: land * max(grass, bank, marsh, shore) * fall(3100, 3750, z),
     fern: land * shade * (.35 + .65 * humid) * fall(2000, 2600, z) * tender,
     tea: branch * max(forest, cloud) * rise(120, 650, z) * fall(1730, 2310, z) * tender,

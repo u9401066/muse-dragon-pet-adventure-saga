@@ -21,6 +21,7 @@ export interface Verge {
 }
 type Clump = Growth & { frame?: number };
 const { abs, hypot, min, max, floor } = Math;
+const smooth = (t:number) => t*t*(3-2*t);
 function surroundings(r: Realm, { X, Y, tile, road, trail, use }: Verge) {
   const {near,byDitch,nearMarker,clearOfTrees,farms,places,pools,wild,shore}=use;
   const sites = places.filter(q => near(q.site.x,q.site.y,480) && r.spots.includes(q.spot))
@@ -63,14 +64,17 @@ export function vergePlants(r: Realm, view: Verge, roads: SamplePoint[], trails:
   for (const small of [false,true]) {
     const half = (small ? HALF.trail : HALF.road)*S;
     for (const {x,y,n,nx,ny} of small ? trails : roads) {
-      // 兩岸錯開取樣。沿路一段約百像素共用保水程度，留下裸土與成片生長的空間。
+      // 兩側錯開取樣。沿路每百像素取一個保水樣點，在兩點間平滑過渡。
       const side = n%2 ? -1 : 1, t = (k: number) => sample(n,side,(small ? 9270 : 9230)+k);
       const a = x+side*nx*(half+17), b = y+side*ny*(half+17);
       const open = wild(a,b);
       if (!open) continue;
-      const patch = .64*sample(floor(n/10),side,9251)+.36*forestBelt(a,b);
+      const center = (n-4.5)/10, i = floor(center), blend = smooth(center-i);
+      const moisture = (1-blend)*sample(i,side,9251)+blend*sample(i+1,side,9251);
+      const patch = .64*moisture+.36*forestBelt(a,b);
       // 城門和田埂內部維持淨空。才離開田界的地方先長一段短草，離城遠才有高芒。
-      if (t(0) > (.28+.87*patch)*(.68+.32*open)*(small ? 1.2 : 1)) continue;
+      const fringe = smooth(min(1,open*4));
+      if (t(0) >= (.28+.87*patch)*(.68+.32*open)*fringe*(small ? 1.2 : 1)) continue;
       const u = a/S, v = b/S;
       if (!r.dryLand(u,v,.1) || inCreek(u,v,.1)) continue;
       // 先按夏天的地貌決定長草、露岩的位置，再讓當季積雪蓋住。若直接拿冬天的植被
@@ -89,7 +93,7 @@ export function vergePlants(r: Realm, view: Verge, roads: SamplePoint[], trails:
       const sum = reed+fern+tea+(view.art.lily?.naturalWidth ? plants.lily*.58 : 0);
       const pick = t(2)*sum;
       const herb = pick<reed ? 'reed' : pick<reed+fern ? 'fern' : pick<reed+fern+tea ? 'tea' : 'lily';
-      const green = sum>.09 && t(3)<(.36+.48*lush)*(1-.55*stone);
+      const green = t(3)<(.36+.48*lush)*(1-.55*stone)*min(1,sum/.18);
       const slip = (t(4)-.5)*17;
       const place = (key: string, height: number, gap: number, along: number, flip: boolean, frame?: number) => {
         const image = view.art[key];
@@ -98,7 +102,7 @@ export function vergePlants(r: Realm, view: Verge, roads: SamplePoint[], trails:
         if (snow>0) {
           // 草尖比地上的落葉晚埋，矮小的碎石最先被雪蓋住。
           const tip = frame!==undefined ? .1 : key==='reed' ? 1 : key.startsWith('rock-') ? .88 : .5;
-          const exposed = min(1,h/26 + .7*t(height<13 ? 24 : 25));
+          const exposed = min(1,h/13)*(.62+.38*t(height<13 ? 24 : 25));
           if (snow >= tip*exposed) return;
         }
         const w = h*(frame===undefined ? image.naturalWidth/image.naturalHeight : 2);
@@ -113,7 +117,8 @@ export function vergePlants(r: Realm, view: Verge, roads: SamplePoint[], trails:
         if (frame!==undefined) clump.frame = frame;
         out.push(clump);
       };
-      if (t(5)<(.33+.47*max(shade,wet,damp))*(1-.72*sea) && snow<.1 && elevation<3400) {
+      const litter = (.33+.47*max(shade,wet,damp))*(1-.72*sea)*min(1,max(0,(3400-elevation)/400));
+      if (t(5)<litter && snow<.1) {
         const row = t(6)<wet ? 3 : t(7)<weights.冷杉林 ? 2 : t(8)<max(shade,damp) ? 0 : 1;
         place('ground-litter',14+t(9)*9,1+t(10)*6,slip,t(11)<.5,row*3+floor(t(12)*3));
       }

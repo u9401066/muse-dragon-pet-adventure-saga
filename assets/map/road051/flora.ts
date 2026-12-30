@@ -2,8 +2,6 @@ import { SCALE, sample, type Realm } from '../../../src/engine/realm.ts';
 import type { Art, Growth } from '../../../src/ui/world/land.ts';
 import { buried } from '../../../src/ui/world/vegetation.ts';
 import { lowPlant, nativeSpan } from '../../maps/turns/roadside.ts';
-import { sun } from '../daylight/sun.ts';
-import { lyingOn, whiteOn } from '../daylight/weather.ts';
 import { habitatMix } from './mix.ts';
 
 // 芒草、蕨草、山茶及兩種小石均已在常駐的地表圖中，腳點與地圖立牌相同。
@@ -19,7 +17,6 @@ export function routeFlora(
   realm: Realm, art: Art, plants: Growth[], props: readonly Growth[] = [],
 ): Growth[] {
   let result: Growth[] | undefined;
-  const season = whiteOn(sun);
   for (const [i, item] of plants.entries()) {
     const { key, x, y, w, h } = item;
     if (h >= 42 || !lowPlant(key) || props.includes(item)) continue;
@@ -30,7 +27,8 @@ export function routeFlora(
     if (chance >= .8) continue;
     const u = x / SCALE, v = y / SCALE, margin = realm.verge(u, v, 4);
     if (margin <= 0 || chance >= (4 - margin) * .52) continue;
-    const mix = habitatMix(realm, u, v, season, lyingOn(sun, u, v));
+    // 用無雪的棲地挑一次。雪埋住蕨類和山茶時，空出來的位置不補種芒草。
+    const mix = habitatMix(realm, u, v, 'summer');
     const pool = key.startsWith('rock-') ? stones : herbs;
 
     // 草叢和露岩沿坡分群。用世界座標起伏，跨過地磚時不換整片的顏色。
@@ -46,7 +44,7 @@ export function routeFlora(
       total += weight;
       if (sample(a, b, 2092 + j) * total < weight) selected = candidate;
     }
-    if (selected === key || buried(selected, x, y)) continue;
+    if (selected === key) continue;
     // 只縮小，不移動根部。保持已通過路肩、石堆、田界和樹冠檢查的外框。
     const image = art[selected]!;
     const scale = Math.min(w / image.naturalWidth, nativeSpan(h, image.naturalHeight) / image.naturalHeight);
@@ -54,4 +52,9 @@ export function routeFlora(
     result[i] = { ...item, key: selected, w: image.naturalWidth * scale, h: image.naturalHeight * scale };
   }
   return result ?? plants;
+}
+
+/** 道旁、林緣與岸邊都排好後才遮住嫩葉。雪埋的草仍占著原位，退雪就能在原處露出。 */
+export function aboveSnow(plants:Growth[]) {
+  return plants.filter(p=>!buried(p.key,p.x,p.y));
 }

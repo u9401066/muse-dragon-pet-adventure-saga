@@ -45,6 +45,8 @@ export class SeasonGround {
     this.old = { picture, id, textures: scene.textures, wait, time: 0 };
   }
 
+  get waiting(){ return this.old?.time===0; }
+
   step(dt: number, stale: ReadonlySet<string>) {
     const old = this.old;
     if (!old) return;
@@ -61,5 +63,70 @@ export class SeasonGround {
     delete this.old;
     picture.destroy();
     if (textures.exists(id)) textures.remove(id);
+  }
+}
+
+type Leaf = { image:Image; source:string };
+export type Foliage = Map<string,Leaf>;
+type Change = { key:string; image:Image; alpha:number; next:Image|undefined; time:number; leave:(()=>void)|undefined };
+type Window = { x:number; y:number; width:number; height:number };
+
+function inView(image:Image,view:Window) {
+  const left=image.x-image.displayWidth*image.originX, top=image.y-image.displayHeight*image.originY;
+  return left<view.x+view.width && left+image.displayWidth>view.x &&
+    top<view.y+view.height && top+image.displayHeight>view.y;
+}
+
+/** 只讓換葉、掛雪或埋入雪中的植株交替。匯入新碰撞表後，舊株只剩影像，
+ * 仍在原本的景深，不能擋路。借原圖或現有草叢圖集，絕不另烘一張全景。 */
+export class SeasonFoliage {
+  private fading=new Set<Change>();
+  private entering=new Map<Image,{key:string; time:number; alpha:number}>();
+
+  replace(key:string,old:Foliage,fresh:Foliage,view:Window,use:(id:string)=>(()=>void)|undefined) {
+    this.drop(key);
+    const keep=new Set<Image>();
+    for(const [site,{image,source}] of old){
+      const next=fresh.get(site);
+      if(next?.source===source || !image.active || !image.visible || !inView(image,view))continue;
+      // 一次只保留眼前少量植物。原本的地圖貼圖、單株與草叢圖集各自沿用原來的回收方式。
+      if(this.fading.size>=64)continue;
+      const leave=image.texture.key.startsWith('scatter-') ? undefined : use(source);
+      this.fading.add({key,image,alpha:image.alpha,next:next?.image,time:0,leave});
+      keep.add(image);
+    }
+    for(const [site,{image}] of fresh){
+      const prior=old.get(site);
+      if((prior && !keep.has(prior.image)) || !inView(image,view))continue;
+      this.entering.set(image,{key,time:0,alpha:0});
+    }
+    return keep;
+  }
+
+  private finish(item:Change) {
+    this.fading.delete(item);
+    item.image.destroy();
+    item.leave?.();
+  }
+
+  step(dt:number,waiting:boolean) {
+    const amount=waiting?0:Math.min(75,dt)/TURN;
+    for(const [image,item] of this.entering) {
+      const t=item.time=Math.min(1,item.time+amount);
+      item.alpha=t*t*(3-2*t);
+      if(t>=1 || !image.active)this.entering.delete(image);
+    }
+    for(const item of this.fading){
+      const t=item.time=Math.min(1,item.time+amount);
+      if(t>=1 || !item.image.active){this.finish(item);continue;}
+      if(item.next?.active)item.image.setRotation(item.next.rotation).setVisible(item.next.visible);
+      item.image.setAlpha(item.alpha*(1-t*t*(3-2*t)));
+    }
+  }
+
+  of(image:Image) { return this.entering.get(image)?.alpha ?? 1; }
+  drop(key?:string) {
+    for(const item of this.fading)if(key===undefined || item.key===key)this.finish(item);
+    for(const [image,item] of this.entering)if(key===undefined || item.key===key)this.entering.delete(image);
   }
 }

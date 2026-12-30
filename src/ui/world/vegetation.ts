@@ -1,8 +1,10 @@
 import { terrainTones } from '../../../assets/map/road051/transition.ts';
+import { standWeights } from '../../../assets/map/road051/mix.ts';
 import { snowTerm, type Term } from '../../engine/weather.ts';
 import { habitatAt, habitatElevation, type Habitat } from '../../engine/landform/ecology.ts';
 import { lowestSnow, snowCover } from '../../engine/landform/snow.ts';
-import { SCALE, type Realm } from '../../engine/realm.ts';
+import { SCALE, sample, type Realm } from '../../engine/realm.ts';
+import { waterAt } from '../../engine/creeks.ts';
 import { sun } from '../../../assets/map/daylight/sun.ts';
 import { lyingOn, pinsOn, snowOn } from '../../../assets/map/daylight/weather.ts';
 
@@ -32,14 +34,33 @@ export const vegetation = {
   meadow: stand(.39,.76,['camphor','rain-tree','camphor'],['reed','lily','reed','rock-b'],['leopard-cat']),
 } satisfies Record<Habitat['id'],ReturnType<typeof stand>>;
 
-export function vegetationAt(r:Realm, x:number, y:number) {
-  return vegetation[habitatAt(r,x,y).id];
+const belts = ['marsh','silt','mudflat','badland','dune','shore','stream','ravine',
+  'meadow','grove','pasture','dry','cloud','fir','scrub','alpine','frost'] as const;
+
+// 鳥獸和手札仍以原棲地為準。布景才傳入同一株固定的亂數，挑相鄰林帶的樹草，
+// 疏密則取所有林帶的加權平均。潮間帶、泥灘和溪岸可以混生，水面不放陸生植株。
+export function vegetationAt(r:Realm, x:number, y:number, roll?:number) {
+  if (roll === undefined) return vegetation[habitatAt(r,x,y).id];
+  if (!r.dryGround(x,y) || waterAt(r)(x,y)) return vegetation.sea;
+  const weights = standWeights(r,x,y);
+  let dense = 0, lush = 0, sum = 0;
+  let choice = vegetation.sea;
+  for (const key of belts) {
+    const part = weights[key], stand = vegetation[key];
+    dense += part * stand.dense;
+    lush += part * stand.lush;
+    if (sum <= roll && roll < sum + part) choice = stand;
+    sum += part;
+  }
+  return {dense,lush,trees:choice.trees,low:choice.low,wildlife:choice.wildlife};
 }
 
-/** 冬天積雪過半就看不到的：百合、蕨、茶樹、樹蕨。乾芒草和石頭留在雪地上，和城鎮一樣 */
+/** 百合、蕨、茶樹、樹蕨在積雪兩到五成間逐株被蓋住。芒草和石頭留在雪地上。 */
 const TENDER: ReadonlySet<string> = new Set(['lily','fern','tea','fern-tree']);
-/** x、y 是世界像素 */
-export const buried = (key:string, x:number, y:number) => TENDER.has(key) && snowOn(sun,x/SCALE,y/SCALE,habitatElevation(x/SCALE,y/SCALE))>=.5;
+// 取整到世界像素，鄰磚和重訪都用同一個深淺。坡向、天候和故事仍只問原本的雪線。
+const shelter = (x:number, y:number) => sample(Math.round(x),Math.round(y),357);
+export const buried = (key:string, x:number, y:number) => TENDER.has(key) &&
+  snowOn(sun,x/SCALE,y/SCALE,habitatElevation(x/SCALE,y/SCALE)) >= .2 + .3*shelter(x,y);
 
 /** 預載先照存檔季節，進場後和地面共用故事積雪與雪線。 */
 function coverAt(x: number, y: number, term: Term | undefined) {
@@ -48,13 +69,13 @@ function coverAt(x: number, y: number, term: Term | undefined) {
 export const covered = (x: number, y: number, term = sun.term) => coverAt(x, y, term) >= .5;
 
 /** 欒樹按季換葉，樟樹在樹蕨退去的雪線開始掛雪。座標為世界像素。 */
-const forestSnow = .08;
+const forestSnow = (x:number,y:number) => .04 + .08*shelter(x,y);
 // 主樹要能在這道坡上越冬。以同一套雪線和坡向查冬季常態，劇情裡一場雪不會種出另一種樹。
 export function standForWinter(key:string,u:number,v:number,z:number){
-  return key==='fern-tree' && snowCover(u,v,z,'winter')>forestSnow ? 'cypress' : key;
+  return key==='fern-tree' && snowCover(u,v,z,'winter')>forestSnow(u*SCALE,v*SCALE) ? 'cypress' : key;
 }
 export const winterCrown = (key: string, x: number, y: number, term = sun.term) =>
-  (key === 'rain-tree' && term === 'winter') || (key === 'camphor' && coverAt(x / SCALE, y / SCALE, term) > forestSnow)
+  (key === 'rain-tree' && term === 'winter') || (key === 'camphor' && coverAt(x / SCALE, y / SCALE, term) > forestSnow(x,y))
     ? key + '-winter' : undefined;
 
 // 積雪的規則在 engine，天氣和畫面問同一份。
@@ -64,43 +85,32 @@ export function groundCover(r:Realm, x:number, y:number,term?:Term,lying=0) {
   const mix = terrainTones(r,x,y);
   const z = habitatElevation(x,y);
   const snow = snowCover(x,y,z,term,lying);
-  if (snow < mix[0]!) mix[5]! += mix[0]! - snow;
-  else if (snow > mix[0]!) {
-    const scale = (1-snow)/(1-mix[0]!);
-    for (let k=1; k<mix.length; k++) mix[k]! *= scale;
-  }
+  if (snow>0) for (let k=1; k<mix.length; k++) mix[k]! *= 1-snow;
   mix[0] = snow;
   return mix;
 }
 
 // 林帶邊界隨固定的地點亂數錯開，過坡時兩種樹會混生。
 // 只在配置地磚時選一次。水岸、草場和背風乾坡都保留原有的低密度。
-export function canopy(stand:ReturnType<typeof vegetationAt>, z:number, roll:number, mix:number, snow=0) {
-  const pick=stand.trees[Math.floor(roll*stand.trees.length)]!;
+export function canopy({trees}:ReturnType<typeof vegetationAt>, z:number, roll:number, mix:number, snow=0) {
+  const pick=trees[Math.floor(roll*trees.length)]!;
   const level=z+(mix-.5)*340;
-  if(stand===vegetation.grove || stand===vegetation.meadow) {
+  if(trees===vegetation.grove.trees || trees===vegetation.meadow.trees) {
     if(level<620 && roll<.29)return 'banyan';
-    if(level>935 && stand===vegetation.grove && roll<.45)return 'cypress';
+    if(level>935 && trees===vegetation.grove.trees && roll<.45)return 'cypress';
     return pick;
   }
-  if(stand===vegetation.cloud) {
+  if(trees===vegetation.cloud.trees) {
     if(level<970 && roll<.45)return 'camphor';
-    if(level>=2190 && roll<.78)return 'fir';
+    if(level>=2190 && roll<.78)return snow>mix*.5?'fir-snow':'fir';
     if(level>=1380 && roll<.37)return 'red-cypress';
-    // 〈哪條路比較近〉的高度題以一千五百公尺為界。混生亂數不能把撞月樹帶下山。
-    // 高處抽到的樹蕨改用臺灣杉，四季共用同一個結果。
-    if(z>=1500)return pick==='cypress'?'cypress':'taiwania';
+    // 〈哪條路比較近〉以一千五百公尺為界。山腰的扁柏間逐漸混入撞月樹，
+    // 只在界線上方增加，不讓整片山坡在同一條等高線上換樹。
+    if(pick==='fern-tree' && z>=1500)return z-1500>mix*100?'taiwania':'cypress';
   }
-  if(stand===vegetation.frost || stand===vegetation.alpine)
+  if(trees===vegetation.frost.trees || trees===vegetation.alpine.trees)
     return snow>mix?'snow-rock':pick==='snow-rock'?'crag':pick;
-  if(stand===vegetation.scrub) {
-    if(level<3200 && roll<.14)return snow>mix*.5?'fir-snow':'fir';
-    return pick;
-  }
-  if(stand===vegetation.fir) {
-    if(level>=2980 && roll<.3)return 'juniper';
-    if(pick==='fir' && snow>mix*.5)return 'fir-snow';
-  }
+  if(pick==='fir' && snow>mix*.5)return 'fir-snow';
   return pick;
 }
 

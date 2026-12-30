@@ -7,8 +7,9 @@ import { realm } from '../../../src/ui/realm.ts';
 import { roadFile } from '../../../src/ui/road/art.ts';
 import type { Art, Growth } from '../../../src/ui/world/land.ts';
 import { buried } from '../../../src/ui/world/vegetation.ts';
+import { sun } from '../daylight/sun.ts';
 import { cluster } from './bank.ts';
-import { routeFlora } from './flora.ts';
+import { routeFlora, aboveSnow } from './flora.ts';
 
 // 只量圖幅，不建畫布。路肩採用新路網，原本的道路與存檔留在原地。
 const routes = roads.filter(r => r.openKey !== 'NEVER' && r.level !== '水路').map(r => ({
@@ -50,4 +51,13 @@ test('全路網沿路抽查草叢，折返與換磚不換位置，草株不超�
   expect(changes).toBeGreaterThan(0);
   expect(routeFlora(world, {}, plants)).toEqual(plants);
   expect(routeFlora(world, art, plants, plants)).toEqual(plants);
+  const before = sun.story;
+  try {
+    sun.story = [{id:'g3-mill-snow-ground',lying:true,where:[{name:'全圖',at:[575,632],r:2000}]}];
+    const snow = aboveSnow(routeFlora(world,art,plants));
+    expect(snow.length).toBeLessThan(display.length);
+    expect(snow.length).toBeGreaterThan(0);
+    const roots = new Map(display.map(p=>[p.x+'/'+p.y,p]));
+    for (const plant of snow) expect(plant).toEqual(roots.get(plant.x+'/'+plant.y)!);
+  } finally { sun.story = before; }
 });

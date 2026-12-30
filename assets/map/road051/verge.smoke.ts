@@ -29,7 +29,7 @@ beforeEach(() => lend('Path2D',class { moveTo() {} lineTo() {} closePath() {} })
 afterEach(giveBack);
 
 // 走實際地磚的全路取樣和圖集裁切流程，記錄新添的低草、礫石和枯枝。
-function draw(X: number, Y: number, images = art) {
+function draw(X: number, Y: number, images = art, open?: number) {
   const plots: Growth[] = [];
   let x = 0, y = 0, flip = false;
   const brush = {
@@ -42,7 +42,9 @@ function draw(X: number, Y: number, images = art) {
   const verge = shoulders(brush,r,() => LOOK[1]!,'',() => {});
   ground['along'](road,X,Y,10,verge.collect);
   ground['along'](trail,X,Y,10,verge.trail);
-  verge.grow({X,Y,tile:TILE,art:images,road,trail,white:'first',use:tileUse(r,X,Y),
+  const use = tileUse(r,X,Y);
+  if (open !== undefined) use.wild=()=>open;
+  verge.grow({X,Y,tile:TILE,art:images,road,trail,white:'first',use,
     stamp(key,x,y,w,h,flip) { plots.push({key,x,y,w,h,flip}); }});
   return plots;
 }
@@ -116,6 +118,14 @@ test('石磨鎮往穀殼橋，雪蓋過草叢不會沿路冒出一排新石頭',
     expect(snow.length).toBeGreaterThan(0);
     expect(snow.length).toBeLessThan(clear.length);
     expect(rocks(snow).length).toBeGreaterThan(0);
-    for (const stone of rocks(snow)) expect(rocks(clear)).toContainEqual(stone);
+    for (const plant of snow) expect(clear).toContainEqual(plant);
   } finally { sun.story = before; }
+});
+
+test('城門外的路肩從淨空漸漸長出草石，不在第一個可種的位置整排冒出來', () => {
+  const count = (open:number) => draw(485.13*S-TILE/2,778.28*S-TILE/2,art,open).length;
+  expect(count(0)).toBe(0);
+  expect(count(.000001)).toBe(0);
+  expect(count(.125)).toBeGreaterThan(0);
+  expect(count(.125)).toBeLessThan(count(.25));
 });

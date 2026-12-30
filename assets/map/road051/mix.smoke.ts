@@ -2,6 +2,7 @@ import { expect, test } from 'bun:test';
 import { createElement } from 'react';
 import { roads } from '../../../docs/roads080/routes.json';
 import { SCALE, sample } from '../../../src/engine/realm.ts';
+import { habitatAt, habitatElevation } from '../../../src/engine/landform/ecology.ts';
 import { nearestMark, nearestPlace, nearestSpot } from '../../../src/engine/road-interactions.ts';
 import { defaultSave } from '../../../src/save/types.ts';
 import { fieldId, fieldNote } from '../../../src/ui/nature/field-notes.ts';
@@ -10,6 +11,7 @@ import { lookedAt, realm, roadTraces, travelMarks } from '../../../src/ui/realm.
 import { Lookout, WaysideBook } from '../../../src/ui/Wayside.tsx';
 import { fieldAt } from '../../../src/ui/world/exploration.ts';
 import { animalAt, watchAnimal } from '../../../src/ui/world/fauna.ts';
+import { buried, canopy, groundCover, vegetation, vegetationAt, winterCrown } from '../../../src/ui/world/vegetation.ts';
 import { onPage } from '../../../tests/page.ts';
 import { sun } from '../daylight/sun.ts';
 import { habitatMix, pickPlant } from './mix.ts';
@@ -17,6 +19,52 @@ import { antiquities, relicsOf, selectSites, sitesOf, siteId } from './observati
 import { edgeAffinity } from './visitors.ts';
 
 const world = realm();
+
+test('從低地、惡地、溪岸到銀脊雪岩，每隔二十五公尺檢查林帶交界的樹冠、低草與退雪後的地色',()=>{
+  const zones = new Set<string>();
+  let jump=0, tones=0;
+  for(const [a,b,y] of [[460,530,548],[476,530,570],[960,970,1206.66],[336,354,702],
+    [490,520,330],[742,800,421.28],[498,516,350]] as const) {
+    let prev: {dense:number;lush:number;ground:number[]} | undefined;
+    for(let i=a*10; i<=b*10; i++){
+      const x=i/10, stand=vegetationAt(world,x,y,sample(i,y,22));
+      if (stand===vegetation.sea) { prev=undefined; continue; }
+      zones.add(habitatAt(world,x,y).id);
+      const {dense,lush} = stand, ground=groundCover(world,x,y,'summer');
+      if(prev){
+        jump=Math.max(jump,Math.abs(dense-prev.dense),Math.abs(lush-prev.lush));
+        for(let k=0;k<ground.length;k++) tones=Math.max(tones,Math.abs(ground[k]!-prev.ground[k]!));
+      }
+      prev={dense,lush,ground};
+      if(!stand.trees.length) continue;
+      const z=habitatElevation(x,y), key=canopy(stand,z,sample(i,y,8),sample(i,y,7));
+      if(z<1500 && key==='taiwania') throw Error('撞月樹長到山腳了');
+      if(z>=3500 && !/rock|crag/.test(key)) throw Error('碎石坡上還有樹 '+key);
+    }
+  }
+  expect([...zones]).toEqual(expect.arrayContaining(['grove','dry','cloud','fir','scrub','alpine','frost','stream','badland']));
+  expect(jump).toBeLessThan(.08);
+  expect(tones).toBeLessThan(.04);
+});
+
+test('樹冠掛雪和低草覆雪在同一坡面錯開，轉身回看仍是同一株，退雪後地表露出原來的色調',()=>{
+  const term=sun.term;
+  try {
+    const patch=()=>Array.from({length:48},(_,i)=>[
+      !!winterCrown('camphor',513*SCALE+i,573*SCALE),
+      buried('fern',529*SCALE+i,567*SCALE),
+    ]);
+    sun.term='winter';
+    const plants=patch();
+    for (const k of [0,1]) expect(new Set(plants.map(p=>p[k])).size).toBe(2);
+    sun.term='summer';
+    expect(patch().flat().some(Boolean)).toBeFalse();
+    const base=groundCover(world,529,567,'summer'), dust=groundCover(world,529,567,'winter');
+    for(let k=1;k<base.length;k++)expect(dust[k]!).toBeCloseTo(base[k]!*(1-dust[0]!),8);
+    sun.term='winter';
+    expect(patch()).toEqual(plants);
+  } finally { sun.term=term; }
+});
 
 test('低地溪岸有林蔭和蕨草，河口保留兩岸與海邊的地貌', () => {
   const bank = habitatMix(world, 340, 702, 'first');
@@ -53,6 +101,7 @@ test('海上、冰斗湖心與湖岸水面都不放草木，跨季節重訪同�
     expect(water.density + water.lush).toBe(0);
     expect(pickPlant(water, 'tree', .3)).toBeUndefined();
     expect(pickPlant(water, 'low', .8)).toBeUndefined();
+    expect(vegetationAt(world,x,y,.5)).toBe(vegetation.sea);
   }
   const summer = habitatMix(world, 735, 470, 'summer');
   const winter = habitatMix(world, 735, 470, 'winter');

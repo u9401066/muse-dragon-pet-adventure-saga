@@ -3,18 +3,22 @@ import { afterEach, expect, test } from 'bun:test';
 import { giveBack, lend } from '../../../tests/kit/borrow.ts';
 import { SCALE as S } from '../../../src/engine/realm.ts';
 import { realm } from '../../../src/ui/realm.ts';
-import { groundCover } from '../../../src/ui/world/vegetation.ts';
+import { habitatElevation } from '../../../src/engine/landform/ecology.ts';
+import { sun } from '../daylight/sun.ts';
 import { plotsAt, cultivated } from '../../maps/route-land/fields.ts';
 import { hinterland } from '../../../src/ui/world/hinterland.ts';
 import { paintMeadow } from './meadow.ts';
 
 afterEach(giveBack);
-
-test('三燈灣與田邊草叢在兩種畫質下同址，跨磚仍接續，積雪埋住草葉', () => {
-  const r = realm(), tile = 512;
+function canvas() {
   const ink = new Proxy({ createRadialGradient: () => ({addColorStop() {}}) },
     {get: (o, k) => Reflect.get(o,k) ?? (() => {})});
   lend('document', {createElement: () => ({getContext: () => ink})});
+}
+
+test('三燈灣與田邊草叢在兩種畫質下同址，跨磚仍接續，積雪埋住草葉', () => {
+  canvas();
+  const r = realm(), tile = 512;
   const draw = (X: number, Y: number, density: number, term: 'first'|'winter' = 'first') => {
     const fields = plotsAt(r,X,Y,tile).concat(hinterland(r,X,Y,tile));
     const marks: number[][] = [];
@@ -29,7 +33,7 @@ test('三燈灣與田邊草叢在兩種畫質下同址，跨磚仍接續，積�
         marks.push([x,y,sx/density,sy/density,w,h]);
       },
     } as unknown as CanvasRenderingContext2D;
-    paintMeadow(g,r,X,Y,tile,{},density,(x,y) => groundCover(r,x/S,y/S,term),term,term,tileUse(r,X,Y));
+    paintMeadow(g,r,X,Y,tile,{},density,term,term,tileUse(r,X,Y));
     return marks;
   };
   const X = 49*tile, Y = 108*tile;
@@ -39,6 +43,20 @@ test('三燈灣與田邊草叢在兩種畫質下同址，跨磚仍接續，積�
   const seam = (rows: number[][]) => rows.filter(([x]) => Math.abs(x!-X)<20);
   expect(seam(coast).length).toBeGreaterThan(0);
   expect(seam(draw(X-tile,Y,1))).toEqual(seam(coast));
+  const horizontal = (rows:number[][]) => rows.filter(([,y]) => Math.abs(y!-Y)<20);
+  expect(horizontal(coast).length).toBeGreaterThan(0);
+  expect(horizontal(draw(X,Y-tile,1))).toEqual(horizontal(coast));
+  // 山腰的草高隨林線漸降。比較舊界線上下各五十公尺，不讓整片草叢突然矮三分之一。
+  const slopeRows = draw(452*S-256,420*S-256,1);
+  const meanSpan = (start:number) => {
+    const widths = slopeRows.flatMap(([x,y,,,w])=>{
+      const z = habitatElevation(x!/S,y!/S);
+      return z>=start && z<start+50 ? [w!] : [];
+    });
+    expect(widths.length).toBeGreaterThan(8);
+    return widths.reduce((a,b)=>a+b)/widths.length;
+  };
+  expect(Math.abs(meanSpan(3100)-meanSpan(3150))).toBeLessThan(10);
   const yard = hinterland(r,0,0,80000)[0]!;
   expect(draw(yard.x-256,yard.y-256,1).length).toBeGreaterThan(0);
   expect(draw(575*S-256,425*S-256,1,'winter')).toHaveLength(0);
@@ -58,12 +76,44 @@ test('三燈灣與田邊草叢在兩種畫質下同址，跨磚仍接續，積�
         marks.push([Number(image===fern),a,b,w,h]);
       },
     } as unknown as CanvasRenderingContext2D;
-    paintMeadow(g,r,x,y,tile,{fern,'ground-litter':litter},density,
-      (a,b)=>groundCover(r,a/S,b/S,'first'),'first','first',tileUse(r,x,y));
+    paintMeadow(g,r,x,y,tile,{fern,'ground-litter':litter},density,'first','first',tileUse(r,x,y));
     return marks;
   };
   const slope = fork(1);
   expect(slope.some(([kind]) => kind===1)).toBeTrue();
   expect(slope.some(([kind]) => kind===0)).toBeTrue();
   expect(fork(1.5)).toEqual(slope);
+});
+
+test('霧林雪緣只埋住原有草石，海風漸強時蕨葉與落葉分批退去', () => {
+  canvas();
+  const r = realm(), X = 505.71*S-256, Y = 534.9*S-256;
+  const art = Object.fromEntries(['reed','fern','rock-a','rock-b','lily','ground-litter']
+    .map(key=>[key,{key,naturalWidth:170,naturalHeight:129} as unknown as HTMLImageElement]));
+  const draw = (coast:number) => {
+    const marks = new Set<string>();
+    const g = {
+      save() {}, restore() {},
+      drawImage(image:{key?:string},...args:number[]) {
+        marks.add([image.key??'草',...args.slice(-4)].join('/'));
+      },
+    } as unknown as CanvasRenderingContext2D;
+    paintMeadow(g,r,X,Y,512,art,1,'first','first',{...tileUse(r,X,Y),shore:()=>coast});
+    return marks;
+  };
+  const before = sun.story;
+  try {
+    sun.story = [];
+    const dry = draw(0);
+    const leaves = (n:number) => [...draw(n)].filter(k=>k.startsWith('fern/')||k.startsWith('ground-litter/')).length;
+    expect(draw(.000001)).toEqual(dry);
+    expect(leaves(0)).toBeGreaterThan(leaves(.5));
+    expect(leaves(.5)).toBeGreaterThan(0);
+    expect(leaves(1)).toBe(0);
+    sun.story = [{id:'g3-mill-snow-ground',lying:true,where:[{name:'霧林',at:[505.71,518.9],r:14}]}];
+    const snow = draw(0);
+    expect(snow.size).toBeGreaterThan(0);
+    expect(snow.size).toBeLessThan(dry.size);
+    expect([...snow].filter(key=>!dry.has(key))).toEqual([]);
+  } finally { sun.story = before; }
 });

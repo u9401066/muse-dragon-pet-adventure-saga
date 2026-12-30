@@ -1,3 +1,5 @@
+import { riparian } from '../../../../src/ui/world/riparian.ts';
+import { TILE } from '../../../../src/ui/world/land.ts';
 import { sun } from '../../../map/daylight/sun.ts';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -7,7 +9,7 @@ import { SCALE } from '../../../../src/engine/realm.ts';
 import { joinery } from '../../../map/crossings070/craft.ts';
 import { expect, test } from 'bun:test';
 import { deckLayout, deckScale } from '../../../map/crossings070/deck.ts';
-import { formKey, sourceHeight } from '../../../maps/grounding/community.ts';
+import { formKey, sourceHeight, species } from '../../../maps/grounding/community.ts';
 import { nativeSpan } from '../../../maps/turns/roadside.ts';
 import { sizes } from '../../../maps/station-fit/sizes.ts';
 import { roadFile } from '../../../../src/ui/road/art.ts';
@@ -118,4 +120,60 @@ test('進場時天氣先後抵達，乾地不能冒充雪地，同一份積雪�
     stock.forget();
     expect(stock.sameGround()).toBeFalse();
   } finally {sun.story=before;}
+});
+
+test('河心禁種不會抹掉兩岸植被，跨磚與回頭重畫仍留在原來的岸上',()=>{
+  const {world,plan}=inspect();
+  const plants=(i:number,j:number,halo=0)=>riparian(world,i*TILE,j*TILE,TILE,halo,plan.art,()=>true);
+  let total=0, herbs=0, shared=0;
+  for(const line of world.rivers.lines){
+    const p=line[Math.floor(line.length/2)]!;
+    const a=Math.floor(p[0]*SCALE/TILE),b=Math.floor(p[1]*SCALE/TILE);
+    for(let i=a-1;i<=a+1;i++)for(let j=b-1;j<=b+1;j++){
+      const crop=plants(i,j);
+      total+=crop.length;
+      const west=plants(i-1,j,96);
+      for(const g of crop){
+        const u=g.x/SCALE,v=(g.y-g.h/2)/SCALE;
+        expect(world.dryLand(u,v,0)).toBeTrue();
+        if(['reed','lily','fern','tea'].includes(g.key))herbs++;
+        if(g.x>=i*TILE+96)continue;
+        shared++;
+        expect(west).toContainEqual(g);
+      }
+    }
+  }
+  expect(total).toBeGreaterThan(30);
+  expect(herbs).toBeGreaterThan(10);
+  expect(shared).toBeGreaterThan(0);
+});
+
+test('穀殼橋、林緣、草原、高山和草澤降雪後不冒出新草石，雪退後原株復現',()=>{
+  const {plan,fixtures}=inspect();
+  const saved={term:sun.term,story:sun.story};
+  try {
+    sun.term='first';
+    for(const [x,y] of [[579.28,647.65],[484.377,546.867],[827.872,654.791],[505.71,534.9],[323,1088]] as const){
+      const take=()=>{
+        plan.resetPlants();
+        const result=new Map<string,string>();
+        const a=Math.floor(x*SCALE/TILE),b=Math.floor(y*SCALE/TILE);
+        for(let i=a-1;i<=a+1;i++)for(let j=b-1;j<=b+1;j++){
+          for(const g of plan.sow(i+'/'+j,fixtures)){
+            if(Math.abs(g.x/SCALE-x)>6 || Math.abs(g.y/SCALE-y)>11)continue;
+            result.set(g.x+'/'+g.y,species(g.key));
+          }
+        }
+        return result;
+      };
+      sun.story=[];
+      const bare=take();
+      sun.story=[{id:'snow',where:[{name:'山道',at:[x,y],r:24}],lying:true}];
+      const covered=take();
+      expect(covered.size).toBeLessThan(bare.size);
+      for(const [root,kind] of covered)expect(bare.get(root)).toEqual(kind);
+      sun.story=[];
+      expect(take()).toEqual(bare);
+    }
+  } finally {sun.term=saved.term;sun.story=saved.story;}
 });

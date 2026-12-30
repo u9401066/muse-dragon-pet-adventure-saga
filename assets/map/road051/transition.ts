@@ -14,7 +14,14 @@ export function terrainTones(r: Realm, x: number, y: number): number[] {
     if (value) return value;
     const original = r.biomes(i,j);
     const {weights: w, ground: soil} = habitatMix(r,i,j,'summer');
-    const hues = [0,w.森林 + .4*w.霧林, .28*w.乾坡, soil.gravel*.6+soil.mud, soil.sand, w.草原+.1];
+    // 舊地圖的「雪區」只標出北方山區。退雪後要露出原來的林地、岩坡和草場。
+    // 先算無雪的底色，這樣跨過冬季雪線時，地表紋理的比例不會跟著改變。
+    const north = original[0]!, shade = north * w.森林, stone = (north-shade) * w.岩坡;
+    original[0] = 0;
+    original[1]! += shade;
+    original[3]! += stone;
+    original[5]! += north-shade-stone;
+    const hues = [0,w.森林 + .4*w.霧林, .28*w.乾坡, Math.max(soil.gravel,w.岩坡)*.6+soil.mud, soil.sand, w.草原+.1];
     // 保留各境原本的主色，水邊轉為溼土，山腳多碎石，沙丘逐漸露出淺色。
     const sum = hues.reduce((a,b)=>a+b,0);
     value = original.map((v,k)=>.68*v+.32*hues[k]!/sum);

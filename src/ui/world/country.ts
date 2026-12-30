@@ -21,7 +21,7 @@ import { outlook } from './ridgeline.ts';
 import { lettered, mapFont } from './lettering.ts';
 import { prepareTerrace, takeTerrace, terrace } from '../../../assets/map/watch050/terrace.ts';
 import { sheet as watchSheet } from '../../../assets/map/watch050/layout.ts';
-import { SeasonGround } from '../../../assets/map/daylight/thaw.ts';
+import { SeasonGround, SeasonFoliage, type Foliage } from '../../../assets/map/daylight/thaw.ts';
 import { TileDraft, groundKeys, groundPlan, nextFrame } from '../../../assets/map/kingdom048/draft.ts';
 import { fixedCanvas, EdgeWork } from '../../../assets/map/kingdom048/edge.ts';
 import { MapTextures } from '../../../assets/map/kingdom048/residency.ts';
@@ -107,6 +107,7 @@ export class Country {
   private seasonalTrees = new Set<string>();
   private stale = new Set<string>();
   private readonly thaw = new SeasonGround();
+  private readonly leaves = new SeasonFoliage();
   private bare = new Map<string,Set<string>>();
   private sparse = new Map<string,Set<string>>();
   private tiles = new Map<string, Image>();
@@ -115,7 +116,7 @@ export class Country {
   private area?: number;
   private lastView?: { x: number; y: number };
   private resumeTile = () => this.draft.resume();
-  private groves = new Map<string, { rainTree:boolean; images:Image[]; release:(()=>void)[] }>();
+  private groves = new Map<string, { rainTree:boolean; foliage:Foliage; images:Image[]; release:(()=>void)[] }>();
   private span = 0;
   private wanted = new Set<Fixture>();
   readonly paths: TownPaths;
@@ -278,6 +279,7 @@ export class Country {
     };
     const layout = this.plan.sow(key, this.fixtures);
     const forms = formsFor(layout,sun.term,TILE);
+    const foliage:Foliage=new Map();
     const scatter=new Scatter();
     const growth = layout.map((g) => {
       const url = animalArt[g.key], y = g.y - this.relief.lift(g.x,g.y);
@@ -322,6 +324,9 @@ export class Country {
       const shown = choice && !cached ? (variant ? form! : id.slice('land-'.length)) : undefined;
       const {x,w,h,foot:origin} = cached ?? (shown ? fitForm(g,variant ?? this.art[shown] ?? this.art[g.key]!,shown) : {x:g.x,w:g.w,h:g.h,foot:.97});
       const tree = scene.add.image(x, y, id).setOrigin(0.5, origin).setDepth(g.y).setFlipX(g.flip).setDisplaySize(w,h);
+      if (!this.still && !plan && (choice || low || /^(fir|camphor|rain-tree|fern-tree|cypress)/.test(g.key))) {
+        foliage.set(g.x+'/'+g.y,{image:tree,source:id});
+      }
       if (low) {
         lowSize(tree,g.h,this.art[g.key]!);
         scatter.add(tree,g);
@@ -359,18 +364,22 @@ export class Country {
       return tree;
     });
     scatter.finish();
-    this.uproot(key);
+    const prior=this.groves.get(key);
+    const retained=prior && this.seasonalTrees.has(key) && !this.still ?
+      this.leaves.replace(key,prior.foliage,foliage,scene.cameras.main.worldView,id=>this.local.use(id)) : undefined;
+    this.uproot(key,retained);
     this.passage.register(key, layout, growth, this.fixtures);
     if(missing.size) this.sparse.set(key,missing);
-    this.groves.set(key, {rainTree:layout.some(g=>g.key==='rain-tree'||g.key==='rain-tree-winter'),images:growth.filter((g):g is Image=>!!g).concat(shades),release});
+    this.groves.set(key, {foliage,rainTree:layout.some(g=>g.key==='rain-tree'||g.key==='rain-tree-winter'),images:growth.filter((g):g is Image=>!!g).concat(shades),release});
   };
-  private uproot(key:string) {
+  private uproot(key:string,retained?:ReadonlySet<Image>) {
+    if(!retained)this.leaves.drop(key);
     const trees=this.groves.get(key);
     if (!trees) return;
     trees.images.forEach(g => {
       this.changing.get(g)?.before.destroy();
       this.changing.delete(g);
-      g.destroy();
+      if(!retained?.has(g))g.destroy();
     });
     for (const leave of trees.release) leave();
     this.seasonalTrees.delete(key);
@@ -616,6 +625,7 @@ export class Country {
   update(time: number, party: Party, halted = 0, gust = 0, rough = false): void {
     this.edge.step(this.plant, this.draft.start, this.resumeTile);
     this.thaw.step(this.scene.game.loop.delta,this.stale);
+    this.leaves.step(this.scene.game.loop.delta,this.thaw.waiting);
     const cam = this.scene.cameras.main, view = cam.worldView;
     if(!this.banyans.step(view))this.nursery.step(view);
     this.tides.update(time,view);
@@ -677,7 +687,7 @@ export class Country {
         this.sight.check(g);
         continue;
       }
-      let clear=alpha*this.glade.of(g);
+      let clear=alpha*this.glade.of(g)*this.leaves.of(g);
       const change=this.changing.size && this.changing.get(g);
       if(change){
         change.progress=Math.min(1,change.progress+dt/240);
@@ -698,5 +708,5 @@ export class Country {
     }
     this.sight.paint();
   }
-  destroy(): void { this.gone = true; this.edge.plan([], []); this.draft.keep([]); this.thaw.clear(); this.bridges.clear(); this.nursery.clear(); this.banyans.clear(); this.changing.clear(); this.groves.clear(); this.passage.clear(); this.wanted.clear(); for (const k of [...this.tiles.keys()]) this.drop(k); this.built.clear(); this.local.clear(); }
+  destroy(): void { this.gone = true; this.edge.plan([], []); this.draft.keep([]); this.thaw.clear(); this.leaves.drop(); this.bridges.clear(); this.nursery.clear(); this.banyans.clear(); this.changing.clear(); this.groves.clear(); this.passage.clear(); this.wanted.clear(); for (const k of [...this.tiles.keys()]) this.drop(k); this.built.clear(); this.local.clear(); }
 }
