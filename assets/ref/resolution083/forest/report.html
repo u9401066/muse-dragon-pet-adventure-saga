@@ -38,7 +38,7 @@ figure{margin:0;flex:1;text-align:center}figure img{width:100%;height:140px;obje
 <p class="note">下表只套用樹種篩選。各季只統計有該樹種的視窗，取第 90 百分位的最大值。沿路出現率達 5% 多留一種，達 20% 多留兩種。首批先抓 2 至 6 種，屬於製作建議。近鄰欄含道路與補樣。</p>
 <section id="goals"></section>
 <p><strong>分件試算</strong>　每種樹先規劃 6 組連根樹幹、5 組頂冠、左右各 5 組側枝和 6 組前景枝層。各組用相同的接點和光向。不能靠鏡射、縮放、調色、下雪或地面配景湊數。</p>
-<p>4,500 個排列 → 排除兩側相同、合併左右對調的組合 → 1,800 組 → 再排除不相容的冠幅、枝層和露幹條件。下方可逐筆看首批選出的配方，編號不是完成的圖片。</p>
+<p>4,500 個排列 → 排除兩側相同、合併左右對調的組合 → 1,800 組 → 再排除不相容的冠幅、枝層和露幹條件。下方可逐筆看首批選出的配方，編號代表待畫的組合。樹蕨的 1,362 組候選，最多能淘汰 362 組。若淘汰三成，約剩 953 組，須按撞形原因補畫。</p>
 <p><label>試算樹種 <select id="kit"></select></label>　<label>配方編號 <input type="number" id="number" min="1" max="1000" value="1"></label></p>
 <section id="combination" aria-live="polite"></section>
 <p class="note">每種要有至少 1,000 組完成驗收。分件尚待繪製，原畫接點、縮小後的輪廓、樹根接地與場景審查都通過才能列入成品。</p>
@@ -60,7 +60,7 @@ figure{margin:0;flex:1;text-align:center}figure img{width:100%;height:140px;obje
 <script id="data" type="application/json"><!-- 清冊資料 --></script>
 <script>
 const el=id=>document.getElementById(id);
-const {samples,trees,habitats,pictures,proof,plan,drafts}=JSON.parse(el('data').textContent);
+const {samples,trees,habitats,pictures,proof,plan,drafts,guides}=JSON.parse(el('data').textContent);
 samples.forEach(({name},i)=>el('season').add(new Option(name,i)));
 habitats.forEach(h=>el('place').add(new Option(h[1],h[1])));
 trees.forEach(t=>el('species').add(new Option(t[0],t[1])));
@@ -69,8 +69,13 @@ trees.forEach(t=>el('kit').add(new Option(t[0],t[1])));
 function kitSample(){
   const i=el('number').valueAsNumber,k=el('kit').value;
   if(!Number.isInteger(i)||i<1||i>1000){el('combination').textContent='請輸入 1 到 1000 的整數。';return}
-  const [stem,top,left,right,front]=drafts[k][i-1].split('');
-  table('combination','幹根 頂冠 左側枝 右側枝 前景枝層 狀態',[[stem,top,left,right,front,'待繪製與驗收']]);
+  const guide=guides[k];
+  const pieces=[guide.stem,guide.top,guide.side,guide.side,guide.front];
+  const labels=Array.from(drafts[k][i-1],(s,j)=>s+' '+pieces[j][Number(s)-1]);
+  table('combination','幹根 頂冠 左側枝 右側枝 前景枝層 狀態',[[...labels,'待繪製與驗收']]);
+  const tip=document.createElement('p');
+  tip.textContent='畫師複核　'+guide.note;
+  el('combination').append(tip);
 }
 el('kit').addEventListener('change',kitSample);
 el('number').addEventListener('input',kitSample);

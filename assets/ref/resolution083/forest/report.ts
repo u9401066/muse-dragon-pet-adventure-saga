@@ -15,9 +15,24 @@ const samples=Object.entries(seasons).map(([term,{name}])=>({
 }));
 const keys=[...trees.flatMap(t=>[t[1]!,t[4]!].filter(a=>a!=='—')),...forms,'ground-litter'];
 const pictures=Object.fromEntries(keys.map(k=>[k,'data:image/webp;base64,'+readFileSync(roadFile(k)).toString('base64')]));
+// 原畫規格與清冊共用一份姿態表。欄數、禁配或名稱缺漏時，拒絕匯出錯誤的繪製指示。
+const anatomy=read('anatomy.md').split(/^### /m);
+const guides=Object.fromEntries(trees.map(([name,key])=>{
+  const section=anatomy.find(s=>s.split('\n')[0]!.trim()===name+' '+key);
+  if(!section)throw Error('找不到原畫規格 '+key);
+  const note=section.match(/^禁配.+$/m)?.[0];
+  const part=(label:string,count:number)=>{
+    const line=section.split('\n').find(s=>s.startsWith('| '+label+' |'));
+    const names=line?.split('|')[2]?.trim().split('、');
+    if(!names||names.length!==count||names.some(n=>!n.trim()))throw Error(name+'的'+label+'需有 '+count+' 件');
+    return names;
+  };
+  if(!note)throw Error(name+'缺禁配條件');
+  return [key,{note,stem:part('幹根',6),top:part('頂冠',5),side:part('左／右側枝',5),front:part('前景枝層',6)}];
+}));
 const plan=rows('plan');
 const drafts=Object.fromEntries(plan.map(([,id])=>[id,shortlist(id as Key).map(r=>[r.trunk,r.top,r.left,r.right,r.front].join(''))]));
 const proof='data:image/webp;base64,'+readFileSync(import.meta.dir+'/../../../../docs/images/woodland.webp').toString('base64');
-const data=JSON.stringify({trees,habitats,samples,pictures,proof,plan,drafts}).replaceAll('<','\\u003c');
+const data=JSON.stringify({trees,habitats,samples,pictures,proof,plan,drafts,guides}).replaceAll('<','\\u003c');
 writeFileSync(out,read('report.html').replace('<!-- 清冊資料 -->',()=>data));
 console.log('已匯出',out,trees.length,'種樹',habitats.length,'種棲地',samples.reduce((n,s)=>n+s.road.length+s.wild.length,0),'個取樣');
