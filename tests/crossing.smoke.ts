@@ -355,14 +355,18 @@ test('巨木、導引石堆、校場和借景都在勘地裡；樹石不留在�
   expect(textures.keys.size).toBe(0);
 }));
 
-test('衡塔、內陸雷痕崖與巨樟依所在地掛雪，預載和到場用同一張圖', () => plot(({ survey, fixturePicture, r }) => {
+test('衡塔、內陸雷痕崖與巨樟依所在地掛雪，預載和到場用同一張圖', () => plot(({ survey, fixturePicture, giants, r }) => {
   const { fixtures } = survey(r, {}, 4);
+  // 南嶺霧林和長明城外共用同一樹種。照地標根盤找巨樟，兩地各自驗雪線。
+  const [gx,gy] = giants.find(g=>g.key==='camphor')!.root;
+  const low = fixtures.find(f=>f.key==='camphor' && f.trunk!==undefined)!;
+  expect(fixturePicture(low,'winter').url.endsWith('/camphor.webp')).toBe(true);
   for (const [key, bare, snow] of [
     ['tower-scale', 'tower-scale-bare', 'tower-scale'],
     ['relief-thunder-cliff', 'thunder-cliff-bare', 'thunder-cliff-snow'],
     ['camphor', 'camphor', 'camphor-winter'],
   ] as const) {
-    const f = fixtures.find(f => f.key === key && (key !== 'camphor' || f.way))!;
+    const f = fixtures.find(f => f.key === key && (key !== 'camphor' || (f.x === gx*48 && f.y === gy*48)))!;
     const dry = fixturePicture(f, 'summer'), cold = fixturePicture(f, 'winter');
     expect(dry.id).not.toBe(cold.id);
     expect(dry.url.endsWith('/' + bare + '.webp')).toBe(true);

@@ -6,6 +6,8 @@
 
 | 檔案 | 用途 | 尺寸 / 格式 | 位元組 | SHA-256 | 來源與授權 |
 |---|---|---|---|---|---|
+| `map/route-depth/old-camphor.webp` | 長明城外岔路・探向車道的老樟 | 540×720 WebP，透明背景 | 193156 | `9ac3adc0b17f8718e641e0d2593be1f324f916ba18cc79a3dd79677b0ab458cf` | OpenAI ImageGen 原創，專案使用 |
+| `maps/route-land/wheat-terrace.webp` | 大道麥田・四季梯田與竹筒石圳 | 872×872 WebP，透明背景 | 244128 | `55ffc359edccf8895f91bde4e69fa68a29c6de11712015537f8b39369fc5b2fd` | OpenAI ImageGen 原創，專案使用 |
 | `maps/ways085/w085-001.webp` | 沿路見聞・車轍裡的石片 | 268×261 WebP，透明背景 | 38358 | `3dab213c73792d703757c4a7b3a016d46444907de9131cf6a6f8d3fb19e0bba2` | OpenAI ImageGen 原創，專案使用 |
 | `maps/ways085/w085-002.webp` | 沿路見聞・路肩的半截磨石 | 272×263 WebP，透明背景 | 35988 | `9684836f710b65d345ea09454d31abc0a0c22b09f2fb8a3a56f6ba648f7757c3` | OpenAI ImageGen 原創，專案使用 |
 | `maps/ways085/w085-003.webp` | 沿路見聞・石溝裡的竹筒 | 283×281 WebP，透明背景 | 37698 | `b055dc6c5bfae5cb5398635d51c1c044703df272508948dfa6c8999b3539ba4a` | OpenAI ImageGen 原創，專案使用 |

@@ -1,3 +1,4 @@
+import camphor from '../../../assets/map/route-depth/old-camphor.webp';
 import { mountForest, mountLow, ROOTS, UNDER } from '../../../assets/maps/grounding/forest.ts';
 import type { Pin } from "../../engine/weather.ts";
 import { traces } from './old-shores.ts';
@@ -49,7 +50,7 @@ const southPost = schoolPosts.find((p) => p.id === 'school-south')!;
 export interface Tale { region: number; fork: number; title: string; done: boolean }
 /** 大道旁走近就能讀的東西。痕跡用 sprite（立牌）；觀察牌用 view，圖擺在路外，at 仍是路上讀得到的位置 */
 export interface Mark { id: string; sea?: boolean | undefined; roadside?: readonly [number, number] | undefined; reach?: number | undefined; at: readonly [number, number]; sprite?: string; view?: { url: string; at: readonly [number, number]; tall: number | null } }
-export interface Fixture { bounds?: ArtBounds; /** 路口故事；名字要看讀過沒有，進場時才寫 */ spot?: { region: number; fork: number };  /** 地圖物件的立牌（world/props.ts） */ sheet?: Sheet; key: string; url: string; x: number; y: number; /** 指定寬度；沒有時照門的高度換算 */ width?: number; label?: () => string; main?: boolean; resident?: boolean; gate?: Gate; /** 觀察牌與路旁見聞的落腳點，tall 為 null 時裱在木牌上 */ way?: ReturnType<typeof waysideGround> }
+export interface Fixture { /** 有實際樹幹的地標，標出圖中樹心的水平位置 */ trunk?: number; bounds?: ArtBounds; /** 路口故事；名字要看讀過沒有，進場時才寫 */ spot?: { region: number; fork: number };  /** 地圖物件的立牌（world/props.ts） */ sheet?: Sheet; key: string; url: string; x: number; y: number; /** 指定寬度；沒有時照門的高度換算 */ width?: number; label?: () => string; main?: boolean; resident?: boolean; gate?: Gate; /** 觀察牌與路旁見聞的落腳點，tall 為 null 時裱在木牌上 */ way?: ReturnType<typeof waysideGround> }
 /** 沒有街景可用的地方，直接用全圖上的那座建築 */
 const LANDMARKS: Readonly<Record<string, readonly [key: string, width: number]>> = { 石磨鎮: ['millstone', 362], 長明城: ['castle', 620], 學徒庭: ['practice', 380], 玻璃匠村: ['glass-lake', 372], 騎士校場: ['knights', 380], 燭匠街: ['lantern-street', 352], 晚鐘號: ['evening-bell', 348], 回頭礁: ['turnback-reef', 390], 東橋遺址: ['east-bridge', 372], 雷痕崖: ['thunder-cliff', 430] };
 
@@ -105,6 +106,14 @@ export class Survey {
       this.fixtures.push({ spot: { region: s.region, fork: s.fork }, key, url: roadFile(key), x: site.x, y: site.y, ...(/^r\d-/.test(key) ? { width: site.width } : {}) });
     }
     this.pitch();
+    // 城外車道分岔，枝葉向路面伸，兩邊車轍和路西刻痕石片留空。勘地和行走共用樹心。
+    for (const [key, x, y, height, width, trunk, foot] of [
+      ['south-camphor', 616.76, 798.18, 356, 267, .658, .902],
+      ['camphor', 617.48, 791.78, 261, 268, .5, .97],
+    ] as const) if (!realm.fade(x,y)) {
+      this.fixtures.push({key, url:key==='south-camphor'?camphor:roadFile(key), x:x*S, y:y*S, width, trunk,
+        way:{tall:height/PER_METER, foot, inset:3, shade:.42, flatten:true}});
+    }
     // 與附近樹木共用一張原圖。王國圖上以樹冠高度表達相對量級，樹根跟地面起伏。
     for(const {root:[x,y],size,key,aspect} of giants) if(!realm.fade(x,y)) {
       this.fixtures.push({key, url:roadFile(key), x:x*S, y:y*S, width:size*aspect,

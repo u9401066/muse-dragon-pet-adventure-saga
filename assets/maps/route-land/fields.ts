@@ -146,6 +146,9 @@ function riceRow(g: Brush, term: Term, w: number, depth: number, edge: (a:number
   }
 }
 
+// 麥田圖的四格依序是收割、出苗、抽穗和翻土，裁掉各格上下留白。
+const wheatFrames = { first:[0,72], second:[436,72], summer:[0,490], winter:[436,490] } as const;
+
 /** 參照石砌梯田。田埂上緣朝光，背面有石縫和投影。港外換成迎風的草坡與海蝕岩棚。 */
 export function terraces(ground: Brush, layer: HTMLCanvasElement, fields: Plot[], art: Record<string, HTMLImageElement>, term:Term='first') {
   if (!fields.length) return;
@@ -155,10 +158,17 @@ export function terraces(ground: Brush, layer: HTMLCanvasElement, fields: Plot[]
   g.setTransform(1, 0, 0, 1, 0, 0);
   g.clearRect(0, 0, layer.width, layer.height);
   g.lineJoin = g.lineCap = 'round';
-  for (const { x, y, rx, ry, seed, kind, upland } of fields) {
+  for (const { x, y, rx, ry, seed, kind, upland, place } of fields) {
     if (kind === 'wheat') {
       ground.save();ground.translate(x,y);
-      wheatBed(ground,seed,rx,ry,term,art.grain);
+      // 大道兩側的麥田讓竹筒朝向路肩，聚落有車的旱田沿用原有田畦。
+      const terrace = place ? art['wheat-terrace'] : undefined;
+      if (terrace?.naturalWidth) {
+        const [u,v] = wheatFrames[term];
+        const half = rx + 14;
+        if (seed > 0) ground.scale(-1,1);
+        ground.drawImage(terrace,u,v,436,316,-half,-ry,2*half,2*ry+32);
+      } else wheatBed(ground,seed,rx,ry,term,art.grain);
       ground.restore();continue;
     }
     const tide = kind === 'coast', rice = kind === 'rice';
@@ -314,5 +324,25 @@ export function embankment(g: Brush, realm: Realm, X: number, Y: number, tile: n
   for (const [dx, dy, width, ink] of [[6, 8, 18, '#3123141c'], [4, 5, 10, '#3527132f'], [2, 3, 4, '#37220e48'], [-3, -2, 3, '#f2dca044']] as const) {
     g.save(); g.translate(dx, dy); g.lineWidth = HALF.road * SCALE * 2 + width;
     g.strokeStyle = ink; g.stroke(road); g.restore();
+  }
+}
+
+// 晃動的亮點貼在竹筒落水處。四格各自量到石溝，以免冬耕時水光落在田埂上。
+const drops = { first:[182,165-36], second:[180,165-36], summer:[182,372-245], winter:[180,371-245] } as const;
+const channels = new WeakMap<Realm, Plot[]>();
+export function waterAtTerraces(r: Realm, view: {x:number;y:number;right:number;bottom:number},
+  term: Term, seconds: number, lift: (x:number,y:number)=>number, sparkle:(x:number,y:number,phase:number)=>void) {
+  let plots=channels.get(r);
+  if(!plots) {
+    plots=farmland(r).filter(p=>p.kind==='wheat'&&!!p.place);
+    channels.set(r,plots);
+  }
+  const [u,v]=drops[term];
+  for(const p of plots) {
+    const x=p.x+(p.seed>0?-1:1)*(u/109-1)*(p.rx+14);
+    if(x<view.x-12||x>view.right+12)continue;
+    const y=p.y-p.ry+v/158*(2*p.ry+32);
+    if(y<view.y-12||y>view.bottom+100)continue;
+    sparkle(x,y-lift(x,y),(seconds*1.62+abs(p.seed)*.37)%1);
   }
 }

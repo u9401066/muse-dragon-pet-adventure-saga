@@ -1,5 +1,6 @@
 import type Phaser from 'phaser';
 import { PERSON_FOOT } from '../scale.ts';
+import { CrownShades } from './crown-shade.ts';
 import { thin } from './thin.ts';
 import type { Light } from '../daylight/sun.ts';
 
@@ -138,18 +139,21 @@ export class Shadows {
   private next = 0;
   private budget = new ShadowBudget();
   private steps?: StepShadows;
+  private crowns?: CrownShades;
   constructor(private scene: Phaser.Scene, private light: () => Light) {
     if (scene.sys.settings.key === 'kingdom') this.steps = new StepShadows(scene.textures, scene.game.canvas.ownerDocument);
     scene.events.on('postupdate', this.paint, this);
     scene.events.once('shutdown', () => {
       scene.events.off('postupdate', this.paint, this);
       this.steps?.clear();
+      this.crowns?.clear();
       for (const slot of this.slots) scene.textures.remove(slot.ink.key);
       this.team.clear(); this.subjects.clear(); this.active.clear(); this.free.length = this.slots.length = 0;
     });
   }
 
   track(body: Image, kind: Kind) {
+    if (kind==='tree' && body.displayHeight>=97 && this.scene.sys.settings.key==='kingdom') this.crowns ??= new CrownShades(this.scene);
     const group = kind === 'team' ? this.team : this.subjects;
     if (group.has(body)) return;
     group.set(body, kind);
@@ -183,12 +187,15 @@ export class Shadows {
   }
 
   private paint(time: number) {
-    if (!this.strength && !this.active.size) return;
+    if (!this.strength && !this.active.size && !this.crowns) return;
     // Phaser 的動畫時間會把慢幀抹平，降載要看兩次畫面之間真正經過的時間。
     this.budget.tick(this.scene.game.loop.rawDelta);
     const view = this.scene.cameras.main.worldView, light = this.light();
     const scan = time >= this.next;
-    if (scan) this.next = time + 120;
+    if (scan) {
+      this.next = time + 120;
+      this.crowns?.paint(this.subjects,view,light,this.strength*(.72+.28*this.budget.scenery));
+    }
     this.pass(this.team, true, view, light);
     if (!scan && this.budget.scenery > 0) return;
     if (!this.strength || !this.budget.scenery || light.night >= .99) {
@@ -199,6 +206,11 @@ export class Shadows {
   private pass(group: Map<Image, Kind>, team: boolean, view: Phaser.Geom.Rectangle, light: Light) {
     let budget = 3;
     for (const [body, kind] of group) {
+      // 高樹已用共用的漏光樹蔭。不要再為同一棵樹讀圖、產生第二張整株輪廓。
+      if (kind==='tree' && this.crowns && body.displayHeight>=97) {
+        this.release(body);
+        continue;
+      }
       const pad = team ? 80 : Math.min(230, 32 + body.displayHeight * .72);
       if (this.strength <= 0 || !body.visible || body.alpha <= .02 || light.night >= .99 || body.x < view.x - pad || body.x > view.right + pad ||
           body.y < view.y - pad || body.y > view.bottom + 24) {
