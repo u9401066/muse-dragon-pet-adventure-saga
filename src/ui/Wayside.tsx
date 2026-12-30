@@ -1,3 +1,6 @@
+import { readRoad } from './road/read.ts';
+import { Explore } from './road/Explore.tsx';
+import { boundsFor } from '../../assets/maps/ways085/sheet.ts';
 import { glimpses } from './road/glimpses.ts';
 import { FieldSketch } from './nature/FieldSketch.tsx';
 import { observations } from './nature/observations.ts';
@@ -11,7 +14,7 @@ import { lookedAt, pageAt, pastPages, realm, roadPages, type RoadPage } from './
 import { Remark } from './Notes.tsx';
 
 const Leaf = ({ of: w, open, short }: { of: Pick<RoadPage, 'id' | 'name' | 'look' | 'note' | 'topic' | 'url'>; open: boolean; /** 翻開小註時把圖縮小，字才放得下 */ short?: boolean }) => <>
-  <div className={open && short ? 'looking short' : 'looking'}><Plate src={w.url} /></div>
+  <div className={open && short ? 'looking short' : 'looking'}><Plate src={w.url} crop={w.id.startsWith('verge-')?boundsFor.get(w.url):undefined} alt={w.name} /></div>
   {w.look.split('\n').map((p) => <p className="sample" key={p}>{p}</p>)}
   {open && cleftWalls[w.id] && <div className="looking short"><Plate src={cleftWalls[w.id]!} /></div>}
   {open && w.note && <Remark of={{ title: w.topic ?? w.name, text: w.note }} />}
@@ -96,23 +99,29 @@ function FieldVisit({entry,flags,onClose,onSkip}:{entry:Note;flags:readonly stri
   </section>;
 }
 
-export function Lookout({ id, onClose, onSkip=onClose, flags=[] }: { id: string; onClose: SaveNote; onSkip?:()=>void; flags?:readonly string[] }) {
-  const [open, setOpen] = useState(false), w = pageAt.get(id) ?? glimpses.get(id);
+export function Lookout({ id, onClose, onSkip=onClose, flags=[], withDragon=true }: { withDragon?:boolean; id: string; onClose: SaveNote; onSkip?:()=>void; flags?:readonly string[] }) {
+  const [open, setOpen] = useState(false), entry = pageAt.get(id);
+  const visit=entry && readRoad(entry,withDragon), w=visit ?? glimpses.get(id);
   const field=id.startsWith('field-') && fieldNote(realm(),id);
   if(field) return <FieldVisit entry={field} flags={flags} onClose={onClose} onSkip={onSkip}/>;
   if (!w) return <section className="sheet low"><button type="button" className="go" data-back onClick={onSkip}>繼續走</button></section>;
+  const already=flags.includes(lookedAt(id));
+  const look=w.look;
+  const again=already && visit?.again;
   return <section className="sheet low">
     <h2>{w.name}</h2>
-    <div className="scroll"><Leaf of={w} open={open} short />
+    <div className="scroll"><Leaf of={{...w,look:again || look}} open={open} short />
+      {again && <details><summary>第一次來的時候</summary><p className="sample">{look}</p></details>}
+      {visit?.kind==='探索' && !open && <Explore key={id} id={id}/>}
       {id.startsWith('nature-') && <p className="soft">翻開手札的「自然圖鑑」，找找看{w.topic}。</p>}</div>
     <div className="row">{!open && w.note && <button type="button" className="quiet" onClick={() => setOpen(true)}>翻開手札小註</button>}
       <button type="button" data-back className="go" onClick={()=>onClose()}>繼續走</button></div>
   </section>;
 }
 
-export function WaysideBook({ flags }: { flags: readonly string[] }) {
+export function WaysideBook({ flags, withDragon=true }: { flags: readonly string[]; withDragon?:boolean }) {
   const [open, setOpen] = useState(''), read = new Set(flags), seen = (w: { id: string }) => read.has(lookedAt(w.id));
-  const old = pastPages.filter(seen), found = [...roadPages.filter(seen), ...Array.from(glimpses.values()).filter(seen), ...old];
+  const old = pastPages.filter(seen), found = [...roadPages.filter(seen).map(p=>readRoad(p,withDragon)), ...Array.from(glimpses.values()).filter(seen), ...old];
   const fields=observations(flags);
   if (!found.length && !fields.length) return null;
   return <>{topics.map(kind=>{

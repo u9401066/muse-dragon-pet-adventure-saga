@@ -522,7 +522,16 @@ export class Country {
       const { way } = f;
       const y = way ? f.y - this.relief.lift(f.x, f.y) : f.y;
       const foot = way?.foot ?? f.sheet?.foot ?? (f.resident ? PERSON_FOOT : .97);
-      const img = scene.add.image(f.x, y, id).setOrigin(.5, foot);
+      // 人物立牌的透明區有時佔了三分之二。沿用同一張紋理，比例尺只量實體。
+      const img = scene.add.image(f.x, y, id);
+      if (f.bounds) {
+        const [x,y,w,h,sw,sh]=f.bounds;
+        const texture=img.texture, source=texture.source[0]!;
+        const sx=source.width/sw, sy=source.height/sh;
+        if (!texture.has('visible')) texture.add('visible',0,Math.floor(x*sx),Math.floor(y*sy),Math.floor(w*sx),Math.floor(h*sy));
+        img.setFrame('visible');
+      }
+      img.setOrigin(.5, foot);
       const scale = f.sheet ? f.sheet.scale ?? SHEET_SCALE : f.resident ? figureScale(f.key) : way ? (way.tall ?? BOARD) * PER_METER / img.height : f.width ? f.width / img.width : objectScale(f.key, img.height);
       const parts: Phaser.GameObjects.GameObject[] = [img];
       const release = this.local.use(id);

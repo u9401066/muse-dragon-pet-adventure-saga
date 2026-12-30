@@ -1,5 +1,7 @@
 import { dressRoads, roadWater } from '../../assets/map/crossings070/works.ts';
 import { cleftPosts } from './cleft-posts.ts';
+import { imageFor } from '../../assets/maps/ways085/sheet.ts';
+import { roadVisits } from '../content/road-visits.ts';
 import { junctionPosts } from './junction-posts.ts';
 import { schoolPosts } from './school-posts.ts';
 import { borderPosts, borderWildlife } from './border-posts.ts';
@@ -39,6 +41,7 @@ export const stations = stationFileSchema.parse(stationsJson).stations;
 export const { waysides, past } = waysideFileSchema.parse(waysidesJson);
 // 追花的蜂車與白夾子的螃蟹沿用舊的手札旗標與小註，地圖各只擺一張圖。
 export interface RoadPage {
+  kind?: string; sea?: boolean; again?: string; solo?: string;
   id: string; region: string; name: string; action: string; look: string; topic?: string; note: string; url: string;
   at: [number, number]; art: [number, number]; tall: number | null; reach?: number;
 }
@@ -51,9 +54,13 @@ export const originalPages: RoadPage[] = [
     return { ...v, name: v.action.slice(1), look: old?.look ?? v.look, note: old?.note ?? v.note ?? '' };
   }),
 ];
+// 這批座標量自重鋪後的路，不能再套用舊位置換算。
+export type RoadListing = RoadPage | (Omit<RoadPage, "look"|"note"|"again"|"solo"> & { look?:never; note?:never });
+export const vergePages: RoadListing[] = roadVisits.map(v=>({...v,url:imageFor.get(v.id)!}));
 /** 路重鋪以前，路邊的東西原本在哪裡。重鋪都從這裡算起，鋪第二次才不會越搬越偏 */
 export const pagesBefore: readonly RoadPage[] = [...originalPages, ...onTheRoad(pictures), ...bankSurvey, ...borderPosts, ...borderWildlife, ...schoolPosts, ...cleftPosts, ...junctionPosts];
-export const roadPages: RoadPage[] = pagesBefore.map((w) => { const to = laid?.marks[w.id]; return to ? { ...w, at: [to.at[0], to.at[1]], art: to.art ? [to.art[0], to.art[1]] : w.art } : w; });
+const previous: RoadPage[] = pagesBefore.map((w) => { const to = laid?.marks[w.id]; return to ? { ...w, at: [to.at[0], to.at[1]], art: to.art ? [to.art[0], to.art[1]] : w.art } : w; });
+export const roadPages: RoadListing[] = [...previous, ...vergePages];
 /** 從路上撤下的舊牌子，只給手札用。 */
 export const pastPages = past.map((w) => ({ ...w, url: WAYSIDE[w.id]! }));
 export const pageAt = new Map(roadPages.map(w => [w.id, w]));
@@ -89,7 +96,7 @@ export const markObject = (t: RoadTrace | Trace): ZoneObject => ({ id: t.id, kin
 /** 一個地方的痕跡要先備好的圖。人的立牌照名字找，只備 sprite 會變成黑色方塊 */
 export const traceSheets = (traces: readonly Trace[]): string[] => traces.flatMap((t) => (t.sprite ? [settle(artOf(t)), bodyOf(markObject(t))] : []));
 
-const views = roadPages.map(w => ({ id: w.id, at: w.at, reach: w.reach, view: { url: w.url, at: w.art, tall: w.tall } }));
+const views = roadPages.map(w => ({ id: w.id, at: w.at, reach: w.reach, sea: w.sea, view: { url: w.url, at: w.art, tall: w.tall } }));
 /** 同一份落點供遊戲與道路重播使用。先篩掉未解鎖的痕跡，再依當下白霧範圍決定是否顯示。 */
 export function travelMarks(r: Realm, traces: readonly RoadTrace[], sprite: (o: ZoneObject) => string): Mark[] {
   return [

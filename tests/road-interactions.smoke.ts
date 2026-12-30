@@ -1,3 +1,6 @@
+import { readRoad } from '../src/ui/road/read.ts';
+import { roadNotes } from '../src/content/road-notes.ts';
+import { finds } from '../src/ui/road/Explore.tsx';
 import { expect, test } from 'bun:test';
 import { nearestMark, nearestPlace, nearestSpot } from '../src/engine/road-interactions.ts';
 import { paceOf, Realm, type Pt, type Shape } from '../src/engine/realm.ts';
@@ -64,5 +67,35 @@ test('從同岸大道走到圖前，往返皆可通行，三個港灣與島上�
       throw Error(m.id+' 走不到 '+b);
     }
     walk(m.roadside!,m.at); walk(m.at,m.roadside!);
+  }
+});
+
+import { indexMarks } from '../src/engine/road-interactions.ts';
+import { vergePages } from '../src/ui/realm.ts';
+import { boundsFor, imageFor } from '../assets/maps/ways085/sheet.ts';
+
+test('見聞、圖腳與手札一一對上，航線的見聞只在船上出現',()=>{
+  r.retreat(4);
+  const all=marks(), near=indexMarks(all);
+  expect(vergePages).toHaveLength(247);
+  expect([...finds].sort()).toEqual(vergePages.filter(p=>p.kind==='探索').map(p=>p.id).sort());
+  expect(vergePages.filter(p=>p.sea)).toHaveLength(16);
+  expect(imageFor.size).toBe(vergePages.length);
+  expect(new Set(vergePages.map(p=>p.name)).size).toBe(vergePages.length);
+  expect(roadNotes.size).toBe(vergePages.length);
+  for(const entry of vergePages){
+    const p=readRoad(entry,true),solo=readRoad(entry,false);
+    expect(solo.look+(solo.again??''),p.id).not.toContain('小龍');
+    expect(p.url,p.id).toBeTruthy();
+    const [x,y,w,h,sw,sh,foot]=boundsFor.get(p.url)!;
+    expect(x>=0 && y>=0 && w>0 && h>0 && x+w<=sw && y+h<=sh && foot>0 && foot<=1,p.id).toBeTrue();
+    expect(p.note && p.look && p.topic && p.again && p.again!==p.look,p.id).toBeTrue();
+    if(p.look.includes('小龍'))expect(p.solo && !p.solo.includes('小龍'),p.id).toBeTrue();
+    for(const [u,v] of [p.art,p.at]){
+      const sea=r.ground(u,v)==='b';
+      expect(p.sea,p.id).toBe(sea);
+      expect(nearestMark(near(u,v,sea),u,v)?.id,p.id).toBe(p.id);
+      expect(near(u,v,!sea).some(m=>m.id===p.id),p.id).toBeFalse();
+    }
   }
 });

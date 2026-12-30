@@ -1,15 +1,21 @@
-/** 離線試走。只把擬議中的按鈕加入查詢，不改事件、存檔、圖檔或路網。 */
+/** 離線重播遊戲的實際按鈕、圖腳和格網，與提案基準對照。 */
 import { strict as assert } from 'node:assert';
-import { w as r, walls as paths, towns, marks as pages, loadSites, type Site } from './slots12.ts';
+import { w as r, walls as paths, towns, marks as pages, loadSites, live } from './slots12.ts';
 import { SCALE, STROLL, paceOf, type Pt } from '../../../../src/engine/realm.ts';
 import { leftRoute } from '../../../../src/engine/kingdom-walk.ts';
-import { nearestMark, nearestPlace } from '../../../../src/engine/road-interactions.ts';
+import { indexMarks, nearestMark, nearestPlace } from '../../../../src/engine/road-interactions.ts';
 import { journeys } from '../journeys.ts';
 
-const candidates: Site[]=loadSites();
-const placed=[...pages,...candidates.map(({id,at,mark,reach})=>({id,at,reach,view:{at:mark}}))];
+const placed=live;
+const candidates=live.filter(p=>p.id.startsWith('verge-'));
+const initial=loadSites();
+assert.equal(candidates.length,initial.length);
+const nearby=indexMarks(placed);
+const before=indexMarks(pages);
 assert.equal(new Set(placed.map(s=>s.id)).size,placed.length,'既有與候選點的代號必須各自獨立');
 for(const item of candidates){
+  const chosen=initial.find(p=>p.at[0]===item.at[0] && p.at[1]===item.at[1]);
+  assert.deepEqual(item.view?.at,chosen?.mark,item.id+' 圖腳偏移');
   assert.equal(r.ground(...item.at)==='b',item.sea,item.id+' 水陸錯置');
   assert.ok(!nearestPlace(towns,...item.at,paths)&&nearestMark(placed,...item.at)?.id===item.id,item.id+' 中心被其他按鈕蓋住');
 }
@@ -19,7 +25,7 @@ type Run={id:string;a:number;b:number};
 function sample(line:readonly Pt[],extra:boolean) {
   const rows:Run[]=[];
   let total=0, current:Run|undefined;
-  const marks=extra?placed:pages;
+  const query=extra?nearby:before;
   for(let k=1;k<line.length;k++){
     const a=line[k-1]!,b=line[k]!,dx=b[0]-a[0],dy=b[1]-a[1];
     const d=Math.hypot(dx,dy),n=Math.ceil(d/.04);
@@ -28,7 +34,7 @@ function sample(line:readonly Pt[],extra:boolean) {
       const pace=paceOf(r.ground(x,y));
       assert(pace>0,'路面阻斷 '+x+' '+y);
       const dt=d/n*SCALE/(pace*STROLL*speed);
-      const id=nearestPlace(towns,x,y,paths)?.name??nearestMark(marks,x,y)?.id;
+      const id=nearestPlace(towns,x,y,paths)?.name??nearestMark(query(x,y,r.ground(x,y)==='b'),x,y)?.id;
       if(!id)current=undefined;
       else if(id!==current?.id){current={id,a:total,b:total};rows.push(current)}
       total+=dt;
@@ -65,7 +71,7 @@ function compare(name:string,lines:readonly (readonly Pt[])[],baseline=false){
 const roads=r.roads.lines;
 console.log('路線\t遇見新點\t亮鈕中點最大間隔\t亮起瞬間最大間隔\t最久無鈕\t新點最短亮鈕');
 compare('原路心',roads,true);
-const runs=[compare('試排路心',roads),compare('正向靠左',roads.map(l=>leftRoute(r,paths,l))),
+const runs=[compare('遊戲路心',roads),compare('正向靠左',roads.map(l=>leftRoute(r,paths,l))),
   compare('反向靠左',roads.map(l=>leftRoute(r,paths,[...l].reverse())))];
 for(const [from,to] of [['長明城','石磨鎮'],['石磨鎮','三燈港'],['長明城','三燈港'],...Object.values(journeys)] as [string,string][]){
   const a=towns.find(t=>t.name===from)!.at,b=towns.find(t=>t.name===to)!.at;

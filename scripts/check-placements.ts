@@ -2,7 +2,7 @@
 import { type Pt, type Realm } from '../src/engine/realm.ts';
 import { habitatAt } from '../src/engine/landform/ecology.ts';
 import { sites } from '../assets/map/road051/observations.ts';
-import { type RoadPage, roadPages, roadTraces } from '../src/ui/realm.ts';
+import { type RoadListing, roadPages, roadTraces } from '../src/ui/realm.ts';
 
 type Setting = '人物'|'陸上物件'|'解說牌'|'航線'|'海岸'|'溪岸'|'潮池'|'鹽田';
 // 既有 68 處依原畫單逐一列出。新見聞需要明訂用途，不能只靠名字猜。
@@ -19,7 +19,7 @@ const uses: Record<Setting,string[]> = {
 };
 const requirements = new Map((Object.keys(uses) as Setting[]).flatMap(s=>uses[s].map(id=>[id,s] as const)));
 
-export function checkPlacements(r: Realm, query?: string, pages: readonly RoadPage[] = roadPages) {
+export function checkPlacements(r: Realm, query?: string, pages: readonly RoadListing[] = roadPages) {
   const errors: string[] = [], detail: string[] = [];
   function inspect(id: string, at: Pt, art: Pt, use: Setting, board = false) {
     const [x,y] = art, here = habitatAt(r,x,y), land = r.isLand(x,y), coast = r.coast.near(x,y,100);
@@ -38,7 +38,7 @@ export function checkPlacements(r: Realm, query?: string, pages: readonly RoadPa
     if (use==='溪岸' && here.id!=='stream' && here.id!=='ravine' && !r.rivers.near(x,y,5)) fail('找不到相接的溪岸');
   }
   for (const p of pages) {
-    const use = requirements.get(p.id) ?? (p.id.startsWith('nature-') && p.tall===null ? '解說牌' : undefined);
+    const use:Setting|undefined = p.kind && p.sea!==undefined ? (p.sea?'航線':p.kind==='人物'?'人物':'陸上物件') : requirements.get(p.id) ?? (p.id.startsWith('nature-') && p.tall===null ? '解說牌' : undefined);
     if (!use) { errors.push(p.id+' 未登錄地景用途'); continue; }
     inspect(p.id,p.at,p.art,use,p.tall===null && use!=='解說牌');
   }

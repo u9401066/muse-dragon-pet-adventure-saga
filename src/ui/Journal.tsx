@@ -1,3 +1,4 @@
+import { dragonBeside } from './met.ts';
 import { useLookup } from './Words.tsx';
 import { RubbingBook } from '../../assets/ui/legacy/Legacy.tsx';
 import { gentleText } from '../../assets/gentle/display.ts';
@@ -111,7 +112,7 @@ export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDicta
       {roads.map((r) => <article key={r.id}><p><b>{r.name}</b></p><p className="soft">{r.end ? '從這頭走到了那頭' : `最遠走到${r.far}`}，路邊的小路看過 {r.forks} 條，一共有 10 條。</p>
         {tales.filter((t) => t.region === r.id && t.stop && progress.story[t.taleId]).sort((a, b) => a.stop! - b.stop!).map((t) => <p key={t.taleId}>〈{gentleText(t.title)}〉{progress.story[t.taleId]!.ending ? '' : '　還沒聽完'} {reread(t.taleId)}</p>)}</article>)}
       <CropShelf grown={progress.grown} />
-      <WaysideBook flags={progress.flags} />
+      <WaysideBook flags={progress.flags} withDragon={dragonBeside(save)} />
       {people.length > 0 && <h3>想起來的人</h3>}
       {people.map((p) => <article key={p.name}><p><b>{p.name}</b></p><p>{p.note}</p></article>)}
       {stamps.length + roads.length + people.length === 0 && !progress.flags.some(f=>f.startsWith(lookedAt('field-')) || f.startsWith(lookedAt('glimpse-'))) && ![...roadPages, ...pastPages].some((w) => progress.flags.includes(lookedAt(w.id))) && <p className="soft">走過的大道、收到的旅行木章和想起來的人，都會記在這裡。</p>}

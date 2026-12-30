@@ -16,7 +16,7 @@ import '../src/ui/packs-all.ts';
 import { roadTales } from '../src/content/catalog.ts';
 import { folkAt, mendAt, traceFiles, itemById, kingdom, quests, zones } from '../src/ui/content.ts';
 import { SKILL_ART, STATION, WAYSIDE } from '../src/ui/art-list.ts';
-import { markObject, past, roadTraces, stations, traceSheets, waysides } from '../src/ui/realm.ts';
+import { markObject, past, vergePages, roadTraces, stations, traceSheets, waysides } from '../src/ui/realm.ts';
 import { roadFile, roadKeys } from '../src/ui/road/art.ts';
 import { landPack } from '../src/ui/world/district.ts';
 import { LAND_ART } from '../src/ui/world/land-art.ts';
@@ -155,6 +155,14 @@ export function artPacks(): Record<string, string[]> {
     if (into && out[into] && size(name) < (cut ? 1024 : 64) * 1024) { out[into].push(...out[name]!); delete out[name]; }
   }
   splitTownArt(out);
+  // 先借用已經登記的地景、立牌和物件包。其餘跟著各段路載入，不重複塞進首載。
+  const registered=new Set(Object.values(out).flat());
+  for(const p of vergePages){
+    const file=resolve(p.url);
+    if(registered.has(file)) continue;
+    put('verge-'+p.region,file);
+    registered.add(file);
+  }
   return out;
 }
 

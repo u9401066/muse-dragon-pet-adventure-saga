@@ -5,12 +5,13 @@ import { sceneInk } from './scene-ink.ts';
 import { useEffect, useMemo, useState } from 'react';
 import { urlNow, urlOf } from './bundle.ts';
 
-export function Plate({ src }: { src: string }) {
+type PictureProps = { src:string; crop?:readonly number[] | undefined; alt?:string | undefined };
+export function Plate({src,crop,alt}:PictureProps) {
   // 換圖時連同前一張和刻字一起卸下，安心顯示或慢連線都不閃過前一頁。
-  return <PageImage key={src} src={src} />;
+  return <PageImage key={src} src={src} crop={crop} alt={alt} />;
 }
 
-function PageImage({ src }: { src: string }) {
+function PageImage({src,crop,alt}: PictureProps) {
   const [url, setUrl] = useState(() => urlNow(src)), [gone, setGone] = useState(false);
   useEffect(() => {
     if (url) return;
@@ -27,6 +28,9 @@ function PageImage({ src }: { src: string }) {
   }, [src]);
   if (gone) return null;
   if (!url) return <div className="plate wait" aria-hidden="true" />;
+  if (crop) return <svg className="plate" role="img" aria-label={alt} viewBox={crop.slice(0,4).join(' ')} style={{display:'block'}}>
+    <image href={url} width={crop[4]} height={crop[5]} onError={()=>setGone(true)} />
+  </svg>;
   // 直接網址版也先排好插圖高度。小物、圖鑑和安心遠景仍依各自比例排版。
   const webScene = !src.startsWith('data:') && src.includes('/scenes/');
   const image = <img className="plate" decoding="async" loading={webScene ? 'lazy' : 'eager'} src={url}
