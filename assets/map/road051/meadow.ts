@@ -7,7 +7,6 @@ import type { LandUse } from './land-use.ts';
 import type { Art } from '../../../src/ui/world/land.ts';
 import { forestBelt } from '../../maps/turns/stand.ts';
 import { forestFloor } from '../../maps/grounding/understory.ts';
-import { cultivated } from '../../maps/route-land/fields.ts';
 import { sun } from '../daylight/sun.ts';
 import { lyingOn } from '../daylight/weather.ts';
 
@@ -106,7 +105,7 @@ export function paintMeadow(g: Brush, r: Realm, X: number, Y: number, tile: numb
     for (let i = floor((X-pad)/step); i*step < X+tile+pad; ++i) {
       const t = (k: number) => sample(i, j, 8541+k);
       const x = (i+t(1))*step, y = (j+t(2))*step;
-      if (use.byDitch(x,y) || cultivated(use.farms,x,y)) continue;
+      if (use.byDitch(x,y) || use.cultivated(use.farms,x,y)) continue;
       const u = x/SCALE, v = y/SCALE, z = habitatElevation(u,v);
       if (z >= 4000) continue;
       const snow = snowCover(u,v,z,white,lyingOn(sun,u,v));
