@@ -1,9 +1,14 @@
 import { PER_METER } from '../../map/scale.ts';
 import { size, geo } from '../../../src/content/maps/kingdom.json';
 
-// 縮放只有鏡頭一處。解析度只決定畫布取樣數，不改變腳程、屋門或尺標。
+// 離開城門時最多回到城鎮的 1:1 尺標，寬螢幕多看一段路。小螢幕仍能拉遠。
 export const lens = (width:number,height:number) =>
-  Math.max(.66,Math.min(1.28,width/340,(height-150)/545));
+  Math.max(.66,Math.min(1,width/340,(height-150)/545));
+
+// 只提高地面筆畫的取樣數。保留兩個世界像素的出血，1.5 倍時正好是三個實體像素。
+// 不跟著鏡頭縮放重做。低記憶體裝置沿用原圖量，其餘最多 774²，避免整批改畫 1032²。
+export const groundDensity = (dpr: number, memoryGB?: number) =>
+  dpr >= 1.5 && (memoryGB === undefined || memoryGB > 2) ? 1.5 : 1;
 export const span = (meters:number) => meters * PER_METER;
 export const atlasFraction = (km:number) => km / (size[0]! * geo.kmPerUnit);
 

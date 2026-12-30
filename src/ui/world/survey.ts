@@ -89,9 +89,9 @@ export class Survey {
   readonly fixtures: Fixture[] = [];
   private readonly layout = new PlantLayout();
   private known = '';
-  constructor(readonly realm: Realm, readonly step: number, readonly art: Art, readonly area: number) {
-    this.ground = new Ground(realm, art);
-    this.relief = new Relief(realm, TILE, reliefWeight);
+  constructor(readonly realm: Realm, readonly step: number, readonly art: Art, readonly area: number, density = 1) {
+    this.ground = new Ground(realm, art, density);
+    this.relief = new Relief(realm, TILE, reliefWeight, density);
     this.settle();
     for (const s of realm.spots) {
       const key = landmarkOf(s.region, s.fork), site = storySite(realm, s);
@@ -239,8 +239,9 @@ export class Survey {
 let latest: Survey | undefined;
 /** 白霧退了一步、換了大區才重新勘地；只留最近的一份。
  * area 是大區代號（district.ts）：山水的圖隨大區增減，用的一直是同一個 art 物件，只看物件會以為沒變。 */
-export function survey(realm: Realm, art: Art, area: number): Survey {
-  if (latest?.realm !== realm || latest.step !== realm.faded || latest.art !== art || latest.area !== area) latest = new Survey(realm, realm.faded, art, area);
+export function survey(realm: Realm, art: Art, area: number, density = 1): Survey {
+  if (latest?.realm !== realm || latest.step !== realm.faded || latest.art !== art || latest.area !== area || latest.ground.density !== density)
+    latest = new Survey(realm, realm.faded, art, area, density);
   return latest;
 }
 

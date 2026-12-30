@@ -91,7 +91,7 @@ export class Ground {
   readonly crossings: ReturnType<typeof bridgeSites>;
   readonly entries: Entrance[] = [];
   readonly docks: { x:number; y:number }[] = [];
-  constructor(readonly realm: Realm, private art: Art) { this.crossings = crossingLayers.has(realm) ? [] : bridgeSites(realm); this.layer.width = this.layer.height = TILE + PAD * 2; }
+  constructor(readonly realm: Realm, private art: Art, readonly density = 1) { this.crossings = crossingLayers.has(realm) ? [] : bridgeSites(realm); this.layer.width = this.layer.height = TILE + PAD * 2; }
 
   /** 林緣疏密：連續的起伏，樹才會成群而不是平均撒開 */
   private belt(x: number, y: number): number { return 0.54 + 0.22 * sin(x / 156 + y / 227) + 0.15 * cos(x / 81 - y / 62) + 0.1 * sin(x / 314 + y / 410); }
@@ -312,8 +312,10 @@ export class Ground {
    * 這樣縮放或轉向時就能插隊製作另一塊前景地磚。
    * term：照哪一季畫作物。平常就是現在這一季；開存檔以前先備地磚時，故事的季節還沒換上，要另外給。 */
   *layers(i: number, j: number, background = false, term = sun.term): Generator<void, HTMLCanvasElement> {
-    const el = document.createElement('canvas'); el.width = el.height = TILE + PAD * 2;
+    // 道路、田埂、石縫直接在高密度畫布落筆。柔邊遮罩仍共用原尺寸的暫存畫布。
+    const el = document.createElement('canvas'); el.width = el.height = (TILE + PAD * 2) * this.density;
     const g = el.getContext('2d', { alpha: false })!, X = i * TILE, Y = j * TILE, realm = this.realm;
+    g.scale(this.density, this.density);
     g.translate(PAD - X, PAD - Y); g.lineJoin = g.lineCap = 'round';
     const x0 = X - PAD, y0 = Y - PAD, full = TILE + PAD * 2, rect = () => g.fillRect(x0, y0, full, full);
     const texture = (key: string, base: string): string | CanvasPattern => { let p = this.patterns.get(key); if (!p && this.art[key]?.naturalWidth) { p = g.createPattern(this.art[key]!, 'repeat')!; this.patterns.set(key, p); } return p ?? base; };

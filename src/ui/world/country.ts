@@ -180,7 +180,7 @@ export class Country {
       if(missing.size)this.bare.set(key,missing);
       this.plan.hang(scene.textures, key, kept);
     }
-    const img = scene.add.image(i * TILE + TILE / 2, j * TILE + TILE / 2, id).setDepth(-10);
+    const img = scene.add.image(i * TILE + TILE / 2, j * TILE + TILE / 2, id).setScale(1 / this.ground.density).setDepth(-10);
     this.tiles.set(key, img);
   }
   private animalTime=0;
@@ -353,8 +353,8 @@ export class Country {
     for (const [key,missing] of this.bare) if (landArt.recovered(missing)) this.stale.add(key);
     for (const k of groundKeys(x, y, w, h, 80, TILE)) if (!this.tiles.has(k)) this.draft.finish(k);
     // 每次查視野時，地磚和一整排樹可能同時要補。保留必畫範圍，外圍改分幀準備。
-    // 小視窗只保留一磚的折返餘裕，仍涵蓋 330 預繪帶和另外 96 像素的轉彎緩衝。
-    const keep = Math.min(w,h) <= 620 ? TILE : 800;
+    // 小視窗及高密度地面只保留一磚的折返餘裕，仍涵蓋 330 預繪帶和另外 96 像素的轉彎緩衝。
+    const keep = this.ground.density > 1 || Math.min(w,h) <= 620 ? TILE : 800;
     const plan = groundPlan(x, y, w, h, TILE, this.tiles, this.lastView, keep);
     this.lastView = { x, y };
     for(const k of this.stale) if(plan.keep(k)) plan.queue.push(k);

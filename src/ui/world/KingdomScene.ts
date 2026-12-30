@@ -30,7 +30,7 @@ import { Motes } from './fx/motes.ts';
 import Phaser from 'phaser';
 import { Trail as GroundTrail } from '../../../assets/map/atlas/Trail.ts';
 import { Outdoors } from '../../../assets/map/daylight/outdoors.ts';
-import { lens } from '../../../assets/maps/expedition/scale.ts';
+import { groundDensity, lens } from '../../../assets/maps/expedition/scale.ts';
 import { onBridge } from '../../engine/bridges.ts';
 import { Boarding } from '../../engine/ferry.ts';
 import { follow, leftRoute, leftStick, ontoDeck, walk } from '../../engine/kingdom-walk.ts';
@@ -69,7 +69,10 @@ function aim(plan: Survey, x: number, y: number, w: number, h: number) {
 /** 立牌有沒有碰到這個範圍 */
 const seen = (f: Fixture, box: ReturnType<typeof sweep>): boolean => { const half = (f.gate?.width ?? f.width ?? 144) / 2; return f.x + half > box.left && f.x - half < box.right && f.y > box.top && f.y - tallOf(f) < box.bottom; };
 /** 這一趟的勘地。備料和進場都從這裡拿，算出來才會是同一份 */
-const planOf = ({ realm, art, at }: KingdomInit): Survey => survey(realm, art, district(...realm.settle(...at)));
+function planOf({ realm, art, at, dpr }: KingdomInit): Survey {
+  const memory = typeof navigator === 'undefined' ? undefined : (navigator as { deviceMemory?: number }).deviceMemory;
+  return survey(realm, art, district(...realm.settle(...at)), groundDensity(dpr, memory));
+}
 
 export class KingdomScene extends Phaser.Scene {
   private readonly stock = new Stock();
